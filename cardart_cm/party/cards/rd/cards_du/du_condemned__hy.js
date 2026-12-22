@@ -1,23 +1,15 @@
 'use strict';
-// Noose (urgent2 2026-12-22): a poacher's wire snare for an ankle. A wood's edge by moonlight. Close to us he crouches behind an oak and knocks in the last peg with a mallet -> a small bright wire loop stands across the deer path, no higher than a boot -> far down the
-// moonlit path three armed foes come on, lantern in front, straight toward it. Anchor: the loop on the ground. Nothing hangs, nothing is near a neck.
-// Layers: sky, wood -> path -> foes -> grass -> him -> loop, pegs, mallet -> near grass.
-const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), Y = require('../parts_x2'), { hy, f, smooth, INK } = K;
+// Noose (urgent2, second try 2026-12-22): a rabbit snare. The foot of a hedge at first light, close to the ground. A little run comes out of a gap in the hedge -> across it stands one small loop of brass wire, made off on a stout peg, dew on it -> his gloved hand is just drawing back from it.
+// No people, nothing hangs. Anchor: the loop. Layers: sky, hedge, run -> snare -> grass -> sleeve, glove -> near grass.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A3 = require('../parts_al3'), X = require('../parts_x1'), Y = require('../parts_x2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('du_condemned', { land: [690, 220] }), lit = '#d4e8e0', LN = [744, 304]; Y.woodEdge(C, { moon: [880, 104], gy: 330 });
-  Y.trodden(C, [[790, 334], [770, 364], [716, 420], [640, 500], [590, 660]], [26, 48, 84, 132, 220]);
-  for (const [x, y, w, s] of [[566, 356, 13, 2], [980, 360, 17, 4], [470, 372, 19, 6], [1056, 392, 30, 7]]) Y.oakTrunk(C, x, y, w, { sd: x < 880 ? 1 : -1, seed: s, col: '#26322f' });
-  Y.grass(C, [[-10, 690, 344, 352, 150, 16], [770, 1130, 346, 356, 110, 16], [-10, 640, 392, 402, 130, 26], [760, 1130, 396, 408, 90, 26]]);
-  // the three, coming on
-  PV.halo(C, LN, 170, 0.8, '#ffc870');
-  { const M = Y.foe(C, [[852, 382], [850, 350], [846, 316], [838, 286], [832, 270]], 0.29, -1, { L: LN, lit: '#ffd8a0', seed: 7, rimW: 2.4, alw: 2 }); M.axe([856, 292], [878, 304], [880, 282], -84, 44, 26, 1, 40); }
-  { const M = Y.foe(C, [[664, 392], [664, 358], [664, 322], [666, 290], [668, 272]], 0.3, 1, { L: LN, lit: '#ffd8a0', seed: 4, rimW: 2.4, alw: 2 }); M.cleaver([650, 294], [628, 310], [630, 284], -96, -1, 1.2); }
-  { const M = Y.foe(C, [[764, 412], [764, 370], [762, 328], [756, 288], [750, 268]], 0.36, -1, { L: [720, 340], lit: '#ffd8a0', seed: 5, rimW: 2.8, alw: 2.2 }); M.sword([784, 294], [812, 318], [822, 346], 64, 70, 5); M.arm([742, 296], [716, 312], [696, 300], 'fist'); PV.cageLantern(C, [694, 340], 0.34, 0, { glow: 210 }); X.line(C, [[694, 304], [694, 316]], 3, INK); }
-  Y.oakTrunk(C, 40, 600, 74, { sd: 1, seed: 9, col: '#222a28' });
-  // him, down on one knee
-  const g = [444, 330], h2 = [424, 350], o = { at: [204, 458], scale: 1.16, hide: ['rapier', 'dagger'] }; const R = U.fit(C, 'duelist', { torso: 36, head: -26, cape: 6, sash: 10 }, o, { n: g, f: h2, feet: { n: [318, 610], f: [66, 612] } }); K.lit(C, () => R.draw(), { dx: 7, dy: 3, rim: '#d4e8e0' });
-  Y.peg(C, [546, 572], 72, -3, 25); Y.peg(C, [752, 566], 66, 6, 23); Y.wireSnare(C, [644, 518], 54, [750, 512]);
-  Y.mallet(C, g, [514, 262]); R.top(['hand_f']); R.top(['hand_n']); for (const [x, y, a, b] of [[556, 306, 566, 336], [574, 292, 588, 320], [536, 318, 542, 346]]) X.line(C, [[x, y], [a, b]], 3.4, '#f4ecd0', 0.8);
-  Y.grass(C, [[-10, 440, 612, 606, 90, 46], [770, 1130, 612, 604, 90, 44], [560, 770, 616, 614, 26, 20], [440, 560, 614, 612, 14, 22]], { seed: 8 });
-  PV.flipCard(C); return C.svg();
+  const C = hy.card('du_condemned', { land: [600, 420] }); Y.hedgeBank(C); const G = { lit: '#f4e0b0', dark: '#0c1410', mid: '#4a6044' };
+  Y.grass(C, [[-10, 560, 420, 432, 120, 34], [760, 1130, 416, 420, 110, 34], [-10, 430, 480, 500, 90, 46], [720, 1130, 470, 480, 100, 46]], G);
+  PV.halo(C, [610, 440], 170, 0.5, '#fff0c8'); Y.rabbitSnare(C, [588, 446], 74, [742, 536], 110); Y.grass(C, [[690, 800, 546, 546, 26, 34], [530, 640, 530, 530, 10, 16]], G);
+  // his hand, going away to the left
+  const wr = [212, 446], a = -14, u = [Math.cos(a / 57.3), Math.sin(a / 57.3)], H = A3.gloveHand(C, wr, a, 1.35, { sk: '#544c48', fg: { thumb: { d: -26, b: [18], w: 31 }, index: { d: -10, b: [14, 18] }, middle: { d: 2, b: [18, 22] }, ring: { d: 10, b: [24, 26] }, little: { d: 20, b: [26, 28] } } }); C.raw('<ellipse cx="300" cy="560" rx="230" ry="20" fill="#000" opacity="0.45" filter="url(#soft)"/>'); H.draw();
+  { const at = d => [wr[0] - u[0] * d, wr[1] - u[1] * d], n = [-u[1], u[0]]; A.tube(C, [at(330), at(180), at(70)], 150, 124, { col: '#4a3c3a', dark: '#120c0b', lite: '#e8c0a0', w: 7, cap: 'flat', lx: 1 }); A.tube(C, [at(120), at(50), at(-30)], 168, 112, { col: '#5e4030', dark: '#170d08', lite: '#ffd4a4', w: 7, cap: 'flat', lx: 1 }); for (const [d, z] of [[-24, 57], [108, 80]]) { const m = at(d), e = 10; for (const [c, w] of [[INK, 17], ['#7a563e', 10], ['#ffe0b8', 2]]) X.line(C, [[m[0] + n[0] * z, m[1] + n[1] * z], [m[0] + u[0] * e, m[1] + u[1] * e], [m[0] - n[0] * z, m[1] - n[1] * z]], w, c); } for (let i = 0; i < 7; i++) { const m = at(-10 + i * 18), y = -30; X.line(C, [[m[0] + n[0] * y, m[1] + n[1] * y], [m[0] - u[0] * 9 + n[0] * y, m[1] - u[1] * 9 + n[1] * y]], 3.4, '#ffd8a8', 0.8); } for (const o of [-0.5, 0.05, 0.5]) X.line(C, [[at(300)[0] + n[0] * 84 * o, at(300)[1] + n[1] * 84 * o], [at(150)[0] + n[0] * 68 * o, at(150)[1] + n[1] * 68 * o]], 5, '#160d0a', 0.6); }
+  for (const [x, y] of [[474, 372], [500, 396], [486, 420]]) X.line(C, [[x, y], [x + 24, y - 5]], 4, '#fff4d8', 0.7);
+  Y.grass(C, [[-10, 520, 616, 608, 130, 70], [700, 1130, 616, 606, 110, 66], [520, 700, 618, 616, 26, 30]], Object.assign({ seed: 8 }, G)); for (let i = 0; i < 26; i++) { const x = (i * 97 + 40) % 1110, y = 548 + (i * 37) % 50; if (x > 520 && x < 700) continue; X.holyDrop(C, [x, y], 3 + (i % 3), [0, 1], 1.2); }
+  return C.svg();
 };

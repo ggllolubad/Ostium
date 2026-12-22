@@ -113,3 +113,6 @@
 - The rig's bare forearm standing up out of its cuff is crude: `elbowSleeve(C, R, side, { from: 0.2-0.3, to: 0.5 })` before the hand goes on top, every time an arm folds upright. A fist with a rag at the end of a thick sleeve reads as a boot: rubbing = an open `gloveHand` laid along the limb.
 - Bark on an arm = `barkLong` (four long tapering plates lapping, steel between, gauntlet and elbow bare); square or round ends read as firewood. No loose hand without its arm in sight: leave it out. A bag with a loop is a handbag: one thin loose strap.
 - FINAL bark on an arm = `barkLames` (broad plates wrapped right round, lapping toward the wrist, then `B.top(['upperarm_n'])` over the elbow end): barkPlates and barkLong read as logs or firewood at 117 px. Keep the plates' pale front edges as plain curves: zigzags make the S-jag. A cuff stops at the hand: elbowSleeve to 0.8.
+
+## Urgent batch 2, 2026-12-22 (white_work): parts_x2.js
+- narrowStreet, flungSheet (one wide clear sheet BEHIND the foes), petal. Water on the foes = thin runs with a drop at the end; torn tongues over shoulders = rags or icicles, `drip`s = icing. Keep petals and drops 38 px off every eye.

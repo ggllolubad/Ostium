@@ -1,20 +1,20 @@
 'use strict';
-// Whip (urgent2 2026-12-22). A post road at evening. A foe bars it with its sword up -> from the verge she sends the long whip out over everybody's heads: it cracks round the raised BLADE and jerks it aside -> the stroke is held up, and the Duelist and the Bulwark go surging past under it, down the road.
-// The lash is on the steel, a good way above the foe. Anchor: the coil on the blade. Layers: sky, inn, road -> foe, sword -> lash -> her, handle -> the two running.
+// Whip (urgent2, second try 2026-12-22). The post road at evening, from the box of a wagon. Below us the backs of two dark horses in harness, ears forward, the reins running out to them -> her arm swings the long coach whip over from the right and it cracks in the empty air above the team -> ahead, the Bulwark and
+// the Duelist break into a run down the road. It touches nothing. Anchor: the crack of the whip in the sky. Layers: road, evening -> the two running -> horses -> reins, front board -> whip -> her arm.
 const K = require('../r2kit'), PV = require('../parts_pv'), A = require('../parts_al'), W = require('../parts_bw'), U = require('../parts_du2'), O = require('../parts_or2'), X = require('../parts_x1'), Y = require('../parts_x2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('or_accelerate', { land: [560, 260] }), L = [470, 330], lit = '#ffd4a4'; Y.postRoad(C);
-  const wr = [622, 226], a = -76, l = 186, u = [Math.cos(a / 57.2958), Math.sin(a / 57.2958)], B = d => [wr[0] + u[0] * d, wr[1] + u[1] * d];
-  const M = Y.foe(C, [[520, 538], [528, 462], [530, 388], [520, 322], [506, 284]], 0.62, 1, { L: [420, 300], lit, eyes: 'wide', seed: 5, head: -10 }); M.arm([500, 336], [452, 390], [424, 344], 'open', true);
-  const lash = [[414, 142], [470, 82], [520, 62], [576, 80], [B(124)[0] - 6, B(124)[1] + 4]];
-  M.arm([548, 332], [614, 320], wr, null); W.sword(C, wr, B(l), { w: 11 }); M.grip(wr, a);
-  Y.whipLash(C, lash, 6.5, 4.6); for (const d of [116, 126, 136]) { const p = B(d), n = [-u[1], u[0]]; X.line(C, [[p[0] - n[0] * 15, p[1] - n[1] * 15 + 4], [p[0], p[1] + 5], [p[0] + n[0] * 15, p[1] + n[1] * 15 - 3]], 13, INK); X.line(C, [[p[0] - n[0] * 15, p[1] - n[1] * 15 + 4], [p[0], p[1] + 5], [p[0] + n[0] * 15, p[1] + n[1] * 15 - 3]], 8, '#6a4028'); X.line(C, [[p[0] - n[0] * 13, p[1] - n[1] * 13 + 2], [p[0], p[1] + 3], [p[0] + n[0] * 12, p[1] + n[1] * 12 - 5]], 2, '#ffdca8', 0.8); }
-  { const p = B(136); Y.whipLash(C, [[p[0] + 14, p[1] - 2], [p[0] + 50, p[1] - 22], [p[0] + 74, p[1] + 4], [p[0] + 104, p[1] - 14]], 4, 1.4, { n: 40 }); const e = [p[0] + 106, p[1] - 15]; for (let i = 0; i < 7; i++) { const t = (i * 51 - 150) / 57.3; X.line(C, [[e[0] + Math.cos(t) * 12, e[1] + Math.sin(t) * 12], [e[0] + Math.cos(t) * (26 + (i % 3) * 9), e[1] + Math.sin(t) * (26 + (i % 3) * 9)]], 4.4, '#fff6dc', 0.95); } }
-  // her, on the verge
-  const g = [368, 196], o = { at: [150, 470], scale: 1.18 }, R = O.orac(C, 'oracle_chronomancer', { torso: 2, head: -4 }, o, { n: [236, 400], f: g }); R.draw(); A.tube(C, [[346, 218], [382, 180], [416, 140]], 17, 13, { col: '#5a3420', dark: '#1a0c06', lite: '#e8b080', w: 4 }); for (const t of [0.52, 0.74, 0.92]) { const p = [346 + 70 * t, 218 - 78 * t]; X.line(C, [[p[0] - 8, p[1] - 6], [p[0] + 8, p[1] + 7]], 4, '#c8a064'); } R.topF();
-  // the two who go past
-  const him = W.him(C, { torso: 14, head: 0 }, { at: [1000, 318], scale: 0.66, feet: { n: [1070, 494], f: [908, 482] } }, { n: { to: [1078, 268], grip: -64, mace: true }, f: { to: [1072, 320], grip: 0 } }); C.raw('<ellipse cx="976" cy="534" rx="130" ry="13" fill="#000" opacity="0.5" filter="url(#soft)"/>'); him.draw();
-  const hg = [914, 330], o2 = { at: [790, 370], scale: 0.82, hide: ['rapier', 'dagger'] }, D = U.fit(C, 'duelist', { torso: 26, head: -12, cape: 12, sash: 30 }, o2, { n: hg, f: [716, 350], feet: { n: [880, 562], f: [668, 536] }, heel: { f: 30 } }); C.raw('<ellipse cx="820" cy="606" rx="140" ry="13" fill="#000" opacity="0.55" filter="url(#soft)"/>'); K.lit(C, () => D.draw(), { dx: -5, dy: 3, rim: lit }); U.rapier(C, hg, -70, 176, { k: 0.95 }); D.top(['hand_n']);
-  for (const [x, y, w] of [[640, 566, 60], [600, 590, 80], [690, 596, 50]]) C.raw(`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="13" fill="#f0c8a0" opacity="0.5" filter="url(#soft)"/>`); for (const [x, y, z] of [[600, 470, 60], [620, 500, 80], [590, 530, 70]]) X.line(C, [[x + 60, y], [x + 60 - z * 0.5, y + 1]], 3.4, '#ffe8c4', 0.55);
-  PV.flipCard(C); return C.svg();
+  const C = hy.card('or_accelerate', { land: [470, 120] }), lit = '#ffd4a4'; Y.postRoad(C, { v: [470, 300] });
+  // the two, ahead
+  C.raw('<ellipse cx="520" cy="440" rx="220" ry="9" fill="#000" opacity="0.5" filter="url(#soft)"/>'); const him = W.him(C, { torso: 14, head: 0 }, { at: [382, 330], scale: 0.38, feet: { n: [420, 432], f: [330, 424] } }, { n: { to: [428, 302], grip: -64, mace: true }, f: { to: [424, 332], grip: 0 } }); him.draw();
+  const D = U.fit(C, 'duelist', { torso: 24, head: -10, cape: 24, sash: 26 }, { at: [672, 336], scale: 0.4, hide: ['rapier', 'dagger'] }, { n: [732, 320], f: [634, 326], feet: { n: [722, 432], f: [616, 420] }, heel: { f: 30 } }); K.lit(C, () => D.draw(), { dx: -3, dy: 2, rim: lit }); U.rapier(C, [732, 320], -66, 62, { k: 0.5 }); D.top(['hand_n']);
+  // the team
+  const h1 = Y.horseBack(C, [262, 508], 1.0, { col: '#6a4634', turn: 0.3, seed: 3, lx: 1 }), h2 = Y.horseBack(C, [540, 512], 1.02, { col: '#4e4040', turn: -0.2, seed: 7, lx: 1 });
+  // front board of the box, the reins over it to the horses' bits
+  C.raw(`<path d="M-10,572Q560,540 1130,572V640H-10Z" fill="#5a3e2a" stroke="${INK}" stroke-width="7"/><path d="M-10,574Q560,542 1130,574" stroke="#ffd8a8" stroke-width="4" fill="none" opacity="0.8" transform="translate(0,5)"/>`); for (let i = 0; i < 16; i++) X.line(C, [[i * 74, 592 + (i % 3) * 4], [i * 74 + 60, 591 + (i % 2) * 5]], 2.6, '#1c100a', 0.6);
+  const rein = [[h1.bit(1), h1.ring(1)], [h2.bit(-1), h2.ring(-1)], [h2.bit(1), h2.ring(1)], [h1.bit(-1), h1.ring(-1)]].map(([a, b], i) => [a, b, [(b[0] + 836) / 2, (b[1] + 452) / 2 + 34 + i * 5], [836, 454]]);
+  // her arm and the whip
+  const o = { at: [1000, 560], scale: 1.3, mirror: true }, g = [806, 226], R = O.orac(C, 'oracle_chronomancer', { torso: 4, head: -6 }, o, { n: [836, 452], f: g }); R.draw(); for (const q of rein) for (const [k, w] of [[INK, 10], ['#7a4c30', 6], ['#ffd8a8', 1.6]]) X.line(C, q, w, k); R.hand('n'); const e = [716, 116]; A.tube(C, [[824, 250], [770, 180], e], 18, 13, { col: '#5a3420', dark: '#1a0c06', lite: '#e8b080', w: 4 }); for (const t of [0.5, 0.72, 0.92]) { const p = [824 - 108 * t, 250 - 134 * t]; X.line(C, [[p[0] - 8, p[1] + 6], [p[0] + 8, p[1] - 6]], 4, '#c8a064'); }
+  Y.whipLash(C, [[716, 116], [650, 54], [560, 44], [470, 84], [400, 78], [352, 108]], 6.4, 1.6); { const p = [348, 110]; PV.halo(C, p, 90, 0.8, '#fff0d0'); for (let i = 0; i < 9; i++) { const t = i * 40 / 57.3; X.line(C, [[p[0] + Math.cos(t) * 15, p[1] + Math.sin(t) * 15], [p[0] + Math.cos(t) * (34 + (i % 3) * 14), p[1] + Math.sin(t) * (34 + (i % 3) * 14)]], 5.4, '#fff6dc', 0.95); } }
+  R.topF();
+  return C.svg();
 };

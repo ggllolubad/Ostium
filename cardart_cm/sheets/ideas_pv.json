@@ -58,8 +58,8 @@
  "pv_cleansing_flame": "He grips a wounded companion's forearm and holds the long cut over a candle flame, his eyes fixed on a foe beyond the companion's shoulder.",
  "pv_the_long_hunt": "A broken trail of ash, bootprints and snapped charms winds over a dawn heath to him, standing with hat bowed over a fallen witch.",
  "pv_called_shot": "Seen through a great hourglass, he holds his aim while the falling thread of sand crosses exactly at the point of his bolt.",
- "pv_execution_bolt": "A foe the Duelist has already cut kneels bleeding with one hand on the ground, and the heavy bolt is a hand from its chest as the Duelist walks clear.",
- "pv_lined_up": "Down the stock of his own bow, a bill's hook hauls a stumbling foe by the neck onto the line where three more already stand.",
+ "pv_execution_bolt": "A foe with a chalk cross on its breast charges across a torchlit courtyard, axe high, and his great bolt is an arm's length from the mark.",
+ "pv_lined_up": "Down his own spanned bow: four armed foes charge down a steep village lane one behind another, the first tripping on a tipped cart's shafts.",
  "pv_spark_rod": "A copper-headed bolt strikes a soaked foe, and lightning runs down the wet folds, off the drips and across the puddle into the next.",
  "pv_reliquary_bolt": "A bolt flies with a tiny gold house-shrine for a head, a silk-bound finger bone inside and the Vessel's colours glowing through its crystal panes.",
  "pv_dipped_quarrel": "His gloved fist lowers a bolt's head into a flask held in the Alchemist's glove, the green dose creeping up the iron.",
@@ -80,5 +80,6 @@
  "pv_siege_engine": "A giant crossbow on a wheeled carriage, wound and loaded, its trip cord in his hand.",
  "pv_asperges": "At a chapel door the Pursuivant flicks his sprinkler, and every drop of holy water that lands burns a small smoking hole in the foe's cloak.",
  "pv_accusing_shot": "From the gallery of a court the Pursuivant has shot a bolt with a writ on it, nailing the charge to the breast of the foe in the dock.",
- "pv_ordeal_by_water": "The foe's own reflection stands up out of a cloister pool and points at it while the Pursuivant writes it down."
+ "pv_ordeal_by_water": "The foe's own reflection stands up out of a cloister pool and points at it while the Pursuivant writes it down.",
+ "pv_brand": "In a ford below a mill he drives a glowing flame-shaped iron into the raised shield of a dripping foe, and the wet wood burns and steams."
 }

@@ -182,3 +182,4 @@ party/cards/rd/parts_pv.js (`A`) unless another file is named. The previous long
 - Places: garth + pool, gorgeDay + plankBridge, marketHall (cam). Things: waterFoe (a foe made of water; its own arms), rings, ledger, fireBeam, sparksUp. Quill = plume (parts_or2 quillPen has a red nib: at small size a lit match).
 - A file of foes and one bolt: stand him lower than they are, or the line runs through their hoods. Exit wounds as straight fanned strokes = red arrows (use A.gobs). Few flames set one by one on a beam = stickers (many, overlapping, rooted together).
 - Splash at a figure's foot: an even crown = a lotus or a cup; draw only its ragged top edge.
+- Second half: millFord, brandIron + burnMark, courtSteps, steepLane + tippedCart, ownBow (his own view down a spanned bow; V is where it points, put it at the first foe's breast, never lower). The iron at breast height, not the belt.

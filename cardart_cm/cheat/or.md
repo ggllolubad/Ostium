@@ -53,3 +53,4 @@
 - Places: cattlePen (cow), postRoad. Things: whipLash (tapered braid), rope through a cleaver's hanging hole (steelCleaver returns q: hole = q(94, 4)).
 - Stances used: upright, both hands on a level rope; whip arm up and forward (chronomancer). Rope and lash end on steel only, 60 px or more from any hood.
 - A second hero's blade must not end at the hip of the one in front: carry it upright.
+- Second half: loomField + overKnot (s 21: at 34 the knot opened into a ring), hands = parts_al3 gloveHand with bare skin and PINCH, sleeves drawn AFTER the hands. Second try: horseBack (a harnessed horse from the box, behind and above; light coat or the volume is lost), sliding stall door = plankLeaf with its free edge toward her. Open palms on a door: orac open 'nf', wn / wf about -55.

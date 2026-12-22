@@ -53,3 +53,4 @@
 - Places: hearthRoom (cam; clip draws outside its door), loftWindow (out / frame / sill) + cot, lychGate, desertGate. Things: waxDoll ('top' | 'bot' = the old half), plume (real feather), tieOn, coffinShade, wicket, plankLeaf, goatSkull (over M.headC), nail.
 - Stances used: two fists apart over a fire; both hands up at a cord (near hand on the feather, low, or the sleeve covers her mouth); both hands on a gate's edge; leaning out round a gate.
 - Reads caught: smooth feathers = surfboards or fairy lights (splits, barbs, down: plume); wax runs with beads under a hem = legs; a coffin shadow drawn straight at us = a hexagon (slant it, longer than wide); her behind a barred gate = in a cage (solid boards).
+- Second half: stoneHill, hagStone (inHole, lip), hexGas (use this, not hexSmoke: a furry scarf), plateCoat, sackDoll (sits on an edge). Blood blobs on a doll's nose = a clown.

@@ -1,67 +1,23 @@
 'use strict';
-// Rosewater (al_white_work): the White Work, the washing. Chain: the alchemist holds his bottle of rosewater up at
-// head height, upended over the nearest of three foes standing close in a line -> a silvery stream falls from its
-// mouth onto the foe's hood, twisting and breaking into beads, rose petals carried down in it -> it washes down the
-// foe's front and spreads across the floor in a bright sheet under all three, wetting their skirts, petals floating
-// in it (Apply Water to the target and the foes beside it, then Conjoin).
-// Stance TEND (2nd and last; Field Dressing is the first): full figure, standing; near arm hanging; far arm bent in an
-// L, upper arm forward, forearm up, the bottle upended in the fist at head height.
-// Anchors: the floor line y = 598; the foes stand on it; the alchemist stands on it (his feet measured); his far fist
-// is solved to a point ahead of his face; the bottle is pinned FROM the fist (held by its neck, mouth down); the
-// first foe is placed so its hood's crown lies under the mouth (its measured head point); the stream runs from the
-// mouth to the hood; the runs start on the hood; the floor sheet lies on the floor line from the first foe's foot to
-// past the last.
-// Layers: the sheet of rosewater on the floor -> floor shadows -> the foes -> wet on them (runs, shine) -> foe eyes ->
-// the alchemist -> the bottle -> his far fist again round its neck -> the stream -> the splash on the hood -> petals.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, INK, smooth } = K;
+// Rosewater (urgent2 2026-12-22). A narrow street by day. From an upper window he heaves over a wide copper basin -> its rosewater goes out in one broad torn sheet, clear, faintly pink, full of petals -> and crashes over three armed foes in the street below, arms thrown up, soaked.
+// Anchor: the sheet. Layers: street -> foes -> sheet, splashes -> window wall -> him -> basin -> fists.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), U = require('../parts_du2'), E3 = require('../parts_el3'), X = require('../parts_x1'), Y = require('../parts_x2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_white_work', { land: [640, 200] });
-  P.inkDefs(C);
-  const dbg = process.env.AL_DBG || '/dev/null', r = C.r, floorY = 598;
-  const SILVER = { body: '#b4c2cc', core: '#ffffff', shade: '#3e4e5c', foam: '#e8f0f4' };
-  // ---- the alchemist, full figure at the left
-  const scale = 0.97, base = { head: -2, torso: -2 }, o0 = { scale, hide: ['flask'], hand: 'hand_f' };
-  const R00 = A.hero(C, base, Object.assign({ at: [210, 400] }, o0)), low = Math.max(R00.J('foot_n')[1], R00.J('foot_f')[1]) + 8;
-  const o = Object.assign({ at: [210, 400 + floorY - low] }, o0), R0 = A.hero(C, base, o), hip = R0.J('pelvis'), shf = R0.J('upperarm_f'), hd = R0.J('head');
-  P.ground(C, hip[0], 190, floorY + 4, 0.55);
-  // near arm hanging; far fist up ahead of his face
-  const bn = A.reach(C, base, 'n', [hip[0] - 4, hip[1] + 44], Object.assign({ bend: [-90, 0] }, o), { ua: [-180, 180, 6], fa: [-150, 150, 6] });
-  const fTarget = [hd[0] + 130, hd[1] + 10];
-  const bf = A.reach(C, bn.pose, 'f', fTarget, o, { ua: [-180, 180, 4], fa: [-170, 170, 4] });
-  const R = A.hero(C, bf.pose, o), ff = R.fist('f');
-  // ---- the rosewater bottle, its cork drawn (the cut-out clipped below the cork, image y > 152): held by its neck,
-  // image (205, 250), upended, its mouth, image (205, 152), pointing down and a little forward
-  const gI = [205, 660], mI = [205, 152], sb = 0.15, Hb = A.hold(C, 'al_white_work', gI, mI, ff, 26, 508 * sb, { skip: true });
-  const mouth = Hb.at(mI);
-  // ---- the foes close in a line: the first placed so its hood's crown is under the mouth
-  const F0p = hy.foe(hy.card('al_white_work', { land: [640, 200] }), 'recoil', { at: [0, floorY + 10], h: 360 });
-  const dx0 = mouth[0] + 250 - F0p.head[0];
-  const foes = [[dx0, 360, 'recoil'], [dx0 + 190, 400, 'stand'], [dx0 + 370, 380, 'stand']];
-  A.puddle(C, [dx0 + 200, floorY + 6], 360, 20, { body: '#6a7a88', lit: '#dce6ee', glint: '#ffffff' });
-  const FS = foes.map(([x, h, pose]) => { P.ground(C, x, 170, floorY + 4, 0.4); return hy.foe(C, pose, { at: [x, floorY + 10], h }); });
-  const hood = [FS[0].head[0] + 2, FS[0].head[1] - 30];
-  A.drench(C, FS[0], hood, 300, { col: SILVER, runs: 5, drips: 3, film: 0 });
-  FS.slice(1).forEach(F => A.drench(C, F, [F.chest[0], floorY - 110], 100, { col: SILVER, runs: 3, drips: 0, film: 0 }));
-  FS.forEach(F => A.foeEyes(C, F));
-  R.put();
-  A.pinClip(C, 'al_white_work', [[0, 152], [410, 152], [410, 1011], [0, 1011]], Hb.ip, Hb.cp, Hb.a, Hb.s);
-  require('../rig').rigFig(C, 'alchemist', bf.pose, { at: o.at, scale, rot: C.tilt, hide: o.hide, only: ['hand_f'] });
-  // ---- the stream: a thread at the bottle's lip that swells as it falls, twists, and breaks into drops just above
-  // the hood; it lands in a pale splash thrown up and forward off the hood (the drops catch the light)
-  const WAT = { body: '#c8d6e2', core: '#ffffff', shade: '#71889a', edge: '#1c2a36' };
-  const path = A.arc(mouth, [hood[0] - 2, hood[1] - 4], 34, 9);
-  A.glassStream(C, path, 3, 22, { breakAt: 0.8, nb: 4, twists: 2, ph: 0.25, col: WAT });
-  // the splash thrown up off the hood's crown, leaning on the way the stream came
-  A.splashUp(C, [hood[0] + 4, hood[1] + 6], 64, { lean: 0.5, fingers: 6, spread: 2.5, lk: 0.55, heart: 0.2, spray: 16, col: WAT });   // short tongues, many drops: long necked tongues round a ball read as a squid
-  FS.slice(0, 2).forEach(F => A.foeEyes(C, F));   // eyes again over the splash (foe eyes stay visible)
-  // rose petals: cupped, a broad uneven top edge (no notch: a notched petal read as a heart), deep pink at the base fading to blush at the edge, a crease down them
-  const pg = 'pt' + C.id_(); C.def(`<radialGradient id="${pg}" cx="0.5" cy="0.95" r="0.95"><stop offset="0" stop-color="#b0405a"/><stop offset="0.55" stop-color="#e48aa2"/><stop offset="1" stop-color="#f8cad6"/></radialGradient>`);
-  const petal = (c, a, s2, curl = 0) => C.raw(`<g transform="translate(${f(c[0])},${f(c[1])}) rotate(${f(a)}) scale(${f(s2)},${f(s2 * (1 - curl))})"><path d="M-1,13C-6,11 -15,3 -15,-5C-15,-11 -10,-14 -3,-13.5C3,-15 11,-13 14,-7C16,0 7,11 -1,13Z" fill="url(#${pg})" stroke="#5a1a2a" stroke-width="1.4" stroke-linejoin="round"/><path d="M0,12Q-1,0 0,-9" stroke="#a8405a" stroke-width="1.1" fill="none" opacity="0.7"/><path d="M-12,-9Q-4,-15 9,-11" stroke="#fff4f6" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`);
-  // three coming down beside the stream (turning as they fall), two thrown up in the splash, five floating on the sheet
-  [[0.3, -30, 1.25, 0.1], [0.55, 26, 1.15, 0.4], [0.78, -34, 1.3, 0.2]].forEach(([t, oy, s2, cu]) => { const i = Math.round(t * (path.length - 1)); petal([path[i][0], path[i][1] + oy], r() * 360, s2, cu); });
-  petal([hood[0] + 34, hood[1] - 92], 60, 1.05, 0.3); petal([hood[0] - 58, hood[1] - 30], -40, 1.0, 0.5);
-  for (let j = 0; j < 5; j++) petal([dx0 - 60 + j * 92 + r() * 30, floorY - 6 + (r() - 0.5) * 8], r() * 360, 1.15, 0.55);
-  const hits = FS.map(F => F.head);
-  require('fs').appendFileSync(dbg, `white bn ${bn.d.toFixed(1)} bf ${bf.d.toFixed(1)} ff ${ff.map(Math.round)} mouth ${mouth.map(Math.round)} hits ${hits.map(h => h.map(Math.round))}\n`);
+  const C = hy.card('al_white_work', { land: [700, 330] }), L = [640, 60], lit = '#fff0dc', r = PV.rng11(7); Y.narrowStreet(C);
+  const fc0 = [], F = (s, k, fc, o) => { const M = Y.foe(C, s, k, fc, Object.assign({ L, lit, eyes: 'wide', rimW: 3.2 }, o)); fc0.push(...M.eyesAt); return M; }, clear = (x, y, d) => fc0.every(e => Math.hypot(e[0] - x, e[1] - y) > d);
+  // the sheet: out of the rim, over in one arc behind and among them; torn tongues of it come down over their shoulders
+  const m = [398, 196]; Y.flungSheet(C, [[[[m[0] + 10, m[1] - 20], [540, 140], [680, 176], [780, 260], [820, 380]], [58, 70, 84, 84, 50, 12], 3], [[[m[0], m[1] + 6], [500, 190], [600, 250], [640, 340], [646, 440]], [40, 62, 76, 60, 30, 6], 5], [[[m[0] + 20, m[1] - 40], [600, 94], [810, 136], [930, 230], [990, 340]], [26, 44, 52, 50, 28, 5], 7]], { seed: 4 });
+  { const M = F([[930, 500], [930, 440], [926, 378], [914, 324], [900, 296]], 0.52, -1, { seed: 6, head: 10 }); M.arm([908, 334], [866, 330], [848, 272], 'open'); M.cleaver([938, 336], [984, 356], [1000, 402], 74, -1, 1.15); }
+  { const M = F([[540, 520], [542, 456], [544, 392], [546, 334], [550, 304]], 0.54, 1, { seed: 3, head: 12 }); M.arm([524, 344], [488, 330], [492, 272], 'open', true); M.sword([562, 346], [600, 396], [592, 444], 82, 100, 7); }
+  { const M = F([[738, 588], [740, 508], [738, 428], [730, 356], [720, 318]], 0.66, -1, { seed: 5, head: 12 }); M.arm([706, 372], [646, 366], [628, 290], 'open', true); M.axe([764, 372], [826, 376], [834, 306], -80, 82, 52, 1, 64); }
+  for (const [p, l] of [[[508, 322], [[-14, 60, 3], [2, 96, 4], [16, 44, 3]]], [[676, 352], [[-18, 90, 4], [-4, 50, 3], [10, 130, 4]]], [[780, 352], [[-20, 110, 4], [-4, 60, 3], [14, 150, 5]]], [[944, 322], [[-14, 80, 3], [0, 120, 4], [14, 50, 3]]]]) for (const [dx, L0, w] of l) { const x = p[0] + dx, y = p[1] + Math.abs(dx) * 0.4; X.line(C, [[x, y], [x + 2, y + L0 * 0.5], [x - 1, y + L0]], w, '#f0c8d0', 0.7); X.line(C, [[x - 1, y + 4], [x, y + L0 * 0.5]], w * 0.4, '#ffffff', 0.9); X.holyDrop(C, [x - 1, y + L0 + 3], w * 1.2, [0, 1], 1.4); }
+  for (const [x, y, k] of [[560, 306, 0.9], [728, 316, 1.2], [908, 300, 0.9]]) { const n = []; for (let i = 0; i < 13; i++) { const a = (-170 + 160 * i / 12 + r() * 10) / 57.3, l = (26 + r() * 46) * k; n.push([x + Math.cos(a) * l, y - 44 + Math.sin(a) * l, 2.4 + r() * 4.4, a, 1.6]); } A.gobs(C, n, { body: '#e8c0c6', lite: '#ffffff', deep: '#8a5a66' }); }
+  for (let i = 0; i < 46; i++) { const t = r(), x = 470 + t * 500, y = 130 + Math.pow(t, 1.4) * 150 + r() * 260; if (clear(x, y, 34)) X.holyDrop(C, [x, y], 2 + r() * 4.4, [0.3, 1], 1.4); } for (const [x, y, w] of [[540, 526, 96], [740, 594, 130], [930, 506, 90]]) C.raw(`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w * 0.12}" fill="#e8c8cc" stroke="#8a5a66" stroke-width="3" opacity="0.6"/>`);
+  for (const [x, y, a, R] of [[474, 172, 20, 17], [540, 128, -40, 15], [566, 226, 70, 18], [628, 176, 130, 16], [676, 252, -20, 19], [752, 190, 60, 15], [800, 270, 160, 17], [860, 204, -70, 14], [604, 330, 30, 15], [700, 156, 200, 14], [828, 132, 100, 13], [906, 262, 20, 14], [640, 420, 80, 14], [790, 380, -30, 15], [500, 260, 140, 14], [690, 602, 90, 14], [600, 536, 70, 12], [858, 520, 100, 12]]) clear(x, y, 38) && Y.petal(C, [x, y], a, R, { seed: Math.round(x) % 7 });
+  // the house he is in, its window, him leaning out
+  C.raw(`<path d="M-10,-10H372V640H-10Z" fill="#a88e74" stroke="${INK}" stroke-width="7"/>`); for (let i = 0; i < 60; i++) { const x = r() * 360, y = r() * 612; X.line(C, [[x, y], [x + 18, y + 3]], 2.2, r() < 0.5 ? '#5a4636' : '#f0dcbc', 0.35); } C.raw(`<rect x="40" y="26" width="280" height="330" fill="#1c1412" stroke="${INK}" stroke-width="7"/>`); PV.halo(C, [170, 180], 190, 0.35, '#e8a860'); for (const [a, b, w] of [[[356, 640], [356, -20], 34], [[22, 640], [22, -20], 30], [[-20, 420], [372, 420], 34], [[190, 420], [190, 640], 26], [[40, 600], [180, 440], 20], [[340, 600], [204, 440], 20], [[-20, 12], [380, 12], 34]]) Y.beam(C, a, b, w);
+  const g1 = [330, 176], g2 = [356, 250], o = { at: [168, 392], scale: 1.0, hide: ['flask'] }, R = A.fig(C, { torso: 14, head: 8 }, o, { n: g2, f: g1 }); PV.log('al_white_work', `dn ${R.dn} df ${R.df}`); K.lit(C, () => R.draw(), { dx: 7, dy: 3, rim: lit });
+  C.raw(`<rect x="34" y="372" width="300" height="250" fill="#a88e74"/>`); for (let i = 0; i < 30; i++) { const x = 40 + r() * 280, y = 410 + r() * 190; X.line(C, [[x, y], [x + 18, y + 3]], 2.2, r() < 0.5 ? '#5a4636' : '#f0dcbc', 0.35); } for (const [a, b, w] of [[[-20, 430], [372, 430], 30], [[190, 430], [190, 640], 26], [[44, 600], [180, 446], 20], [[336, 600], [204, 446], 20]]) Y.beam(C, a, b, w); Y.beam(C, [20, 366], [350, 366], 30, { t: 12 }); C.raw(`<path d="M36,384H320V404H36Z" fill="#7a624e" stroke="${INK}" stroke-width="4"/>`);
+  E3.copperBowl(C, m, 22, 92, { inside: '#d8a8a8' }); A2.elbowSleeve(C, R, 'n'); R.top(['hand_f']); R.top(['hand_n']);
   return C.svg();
 };
