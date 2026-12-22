@@ -30,7 +30,7 @@ All lose the ray-and-cloud backdrop for a real place. The hero does the thing, w
 25. sour_milk: she flings a pail of curdled milk: sheet, curds, drips, over a foe and its neighbours. PLACE: dairy.
 26. toll_the_hour "Curfew": a big cast bell seen from below, round mouth, clapper; under it the lights of a street go out one by one and a foe with them. PLACE: town at nightfall.
 27. turn_the_glass "Glamour": a painted mask fitted to the foe's face; it strikes the wrong foe. PLACE: carnival stage.
-28. weeping_sores: the foe tears its own bandages off, raw sores down its arm, as her thrown curse-dust settles; it is armed. PLACE: leper gate, open road.
+28. weeping_sores: raw open sores down a foe's bared flank; she draws the bandage off. PLACE: leper gate.
 29. whipping_boy: she beats a big straw scarecrow in a field with a carpet-beater, straw flying; it wears no black hood; far off across the furrows the armed foe doubles up at each blow. PLACE: autumn field.
 30. whispered_name: her lips at the ear of a doll held large; the foe far down the hall turns as if called. PLACE: empty hall.
 31. witching_hour: she strikes the last stroke on a standing clock with her staff; moon in the window, three foes caught in the doorway. PLACE: farmhouse stair.
@@ -42,7 +42,7 @@ All lose the ray-and-cloud backdrop for a real place. The hero does the thing, w
 5. or_cut_the_cord: done in the urgent batch (the Fate's thread).
 6. or_dread_vision: she throws her cloak wide and its night lining shows the foe its own burial. PLACE: hill grave.
 7. or_eclipse: a black sun; real shadow sweeps over three foes, light left only on their edges. PLACE: standing field at noon.
-8. or_entrails: she reads the entrails of a dead crow laid open in a wide silver dish; in the dark wet of it an armed foe's shape can be seen. No body on a slab. PLACE: haruspex's temple.
+8. or_entrails: a foe laid dead on a slab, cloth sagging, contact shadow; she reads what lies in a dish. PLACE: haruspex's temple.
 9. or_guiding_word: her hand round a speaking horn at the elementalist's ear; his cupped flame grows. PLACE: quiet cloister walk.
 10. or_hasten: she drives the crank of a big orrery; the planets blur. PLACE: orrery room.
 ## Batch or-b2 (10)

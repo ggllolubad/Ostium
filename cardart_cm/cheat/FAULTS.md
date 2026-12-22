@@ -83,10 +83,13 @@ sheets, render with rb.sh pr pr_<calling>) before planning a card.
 - Two cards of one calling with the same layout (cover at the left, the foe at the right) read as a repeat even if the
   stance code differs.
 
-> **RULING (Cole, 2026-12-22 07:45): the 35 restaged cards already in the game STAY as they are (he saw every before/after). The general bans below are still not approved.**
-> **ON HOLD (Cole, 2026-12-22 07:33): he never asked for morbid imagery to be taken out of the card art. The bans on nooses, gallows, ropes, bound, hauled, branded, executed or
-> tortured foes were Claude's own decision during the overnight run, not his. Do not apply them, and do not restage or tone down any card for them, until he rules.
-> The versions from before the run are in the game repo at c9ea4866 (assets/art/cards/<id>.jpg). Pictures in sheets/bplus_*.md rewritten for these bans: see git history before 04:26, 12-22.**
+> **RULING (Cole, 2026-12-22 07:48). This replaces every content ban written in the night of 12-21/22.**
+> - The foes MAY be hurt: shot, cut, bled, burned, frozen, killed, sick. Morbid and gory is fine.
+> - The one thing to avoid is a picture that reads as slavery or a hanging (a possible dog whistle, because the foes are black hooded figures): a foe in a noose or on a gallows, led or tied by a
+>   rope, cord or chain, shackled or collared, whipped, or branded. Find another picture for those cards. A noose or gallows with nobody in it is acceptable to him.
+> - The 35 restaged cards in the game stay as they are. Card names stay unless he says so (Noose is now Snare).
+> - Anything else that seems doubtful (gas, executions, witch-hunt themes): draw it as the card asks and mention it to him. Never restage a passed card without asking.
+> - Not affected: crude shapes, real hate symbols, and all drawing-quality faults.
 
 ## 11. Crude readings (2026-12-22): automatic "do not ship"
 Look at every card at 117 px for a staging someone could snigger at. Three got through before this rule. Nobody stands or kneels directly behind a bent, crawling or
@@ -99,9 +102,7 @@ No rope, cord or chain round any figure's neck, and none dragged or hung by one:
 No three upright bars crossed by two or three level bars (Iron Guard emblem): a grille has five or more bars and a frame. No armless, round-topped column foes (old template): crude.
 No smooth upright column of water with a round foaming head (a fountain): crude. Water rises as a low curling wave or a thin torn crown (2026-12-22).
 No foe bound at the wrists, hauled by rope or chain, strung up, or whipped at a post: with these black figures it recalls slavery and lynching (2026-12-22).
-No rope, chain or crook may touch a foe or end near one, and no foe's fist may close round a shaft (2026-12-22).
 No fist round any upright candle, rod or neck with a face near it; no limb entering a round hole (2026-12-22).
-No gas or smoke filling a closed room with figures in it, and nobody shutting a door on them: recalls a gas chamber. Gas only outdoors or in a place open to the sky (2026-12-22).
 The Alchemist's bare elbow standing upright out of its cuff reads as crude: whenever the arm bends sharply draw elbowSleeve over it down to the glove (2026-12-22).
 
 ## 13. Foes with weapons (2026-12-22, urgent batch 2)

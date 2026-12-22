@@ -7,10 +7,13 @@
 > logical groups; prune after every shipment. Report only big milestones.
 
 
-> **RULING (Cole, 2026-12-22 07:45): the 35 restaged cards already in the game STAY as they are (he saw every before/after). The general bans below are still not approved.**
-> **ON HOLD (Cole, 2026-12-22 07:33): he never asked for morbid imagery to be taken out of the card art. The bans on nooses, gallows, ropes, bound, hauled, branded, executed or
-> tortured foes were Claude's own decision during the overnight run, not his. Do not apply them, and do not restage or tone down any card for them, until he rules.
-> The versions from before the run are in the game repo at c9ea4866 (assets/art/cards/<id>.jpg). Pictures in sheets/bplus_*.md rewritten for these bans: see git history before 04:26, 12-22.**
+> **RULING (Cole, 2026-12-22 07:48). This replaces every content ban written in the night of 12-21/22.**
+> - The foes MAY be hurt: shot, cut, bled, burned, frozen, killed, sick. Morbid and gory is fine.
+> - The one thing to avoid is a picture that reads as slavery or a hanging (a possible dog whistle, because the foes are black hooded figures): a foe in a noose or on a gallows, led or tied by a
+>   rope, cord or chain, shackled or collared, whipped, or branded. Find another picture for those cards. A noose or gallows with nobody in it is acceptable to him.
+> - The 35 restaged cards in the game stay as they are. Card names stay unless he says so (Noose is now Snare).
+> - Anything else that seems doubtful (gas, executions, witch-hunt themes): draw it as the card asks and mention it to him. Never restage a passed card without asking.
+> - Not affected: crude shapes, real hate symbols, and all drawing-quality faults.
 
 ## 0000. Session 7 (2026-12-21/22, overnight): where it stands (end of session 7, 06:20 PT, 12-22)
 - DONE and live: every B and C card of every calling; the ALCHEMIST, the BULWARK and the DUELIST are finished; sheets/urgent.md and sheets/urgent2.md (cards that recalled lynching, slavery,
@@ -20,10 +23,8 @@
   Order: hx-b2/b3, or-b1..b3 + vessel, pv-b1/b2, the 7 Elementalist. Then the Billman (new redraws may start).
 - WAITING FOR COLE: sheets/for_cole.md (witch-hunt cards, card names, the Oracle's chest dial, 17 pillar-shaped foes, self-cutting cards, the old frost burst on 37
   Elementalist cards). Do not touch those without his answer.
-- HARD STOPS (FAULTS 11 to 13): the foes are BLACK HOODED FIGURES. Nothing may hang, noose, bind, haul, whip, brand, drown or shut them in, or line them up to be shot; no foe
-  near a rope, chain or whip at all (at 117 px it reads as hauled); no burning cross; no figure beside an oven; no gas in a closed room. Foes are armed and fighting.
-  No sharp three-stroke zigzag in any crack (sig rune), no post under a bare peaked roof (tyr rune), no small pale pointed hood near flames. Gore: a slit, never an open hole.
-  Crude: bare upright forearm (use elbowSleeve), fists on upright shafts near a face, anything pale and rounded at lap height. Judge every card at 117 px too.
+- HARD STOPS: the ruling above, plus FAULTS 11 to 13 (crude shapes: bare upright forearm, fists on upright shafts near a face, anything pale and rounded at lap height; real hate symbols: sharp
+  three-stroke zigzag cracks, a post under a bare peaked roof). Judge every card at 117 px too.
 - What works: a full REDRAW in a real place from a two-line picture written by the director; no plan step. About two thirds pass (A-) first time, the rest after one round
   of named faults. One batch of 10-13 and its fixes (about 600k tokens) per helper, then a fresh one. The reviewer stays warm; if a restart loses her, give a fresh one REVIEW_BRIEF.md.
 - Blind sets: `python3 sheets/audit/blind.py <round> B:id ... G:id ...` (id@course for an element version) -> /tmp/bl/<round>_N.jpg. To look: `sheets/mix.py code:id ...` -> /tmp/pp/m_N.jpg.
