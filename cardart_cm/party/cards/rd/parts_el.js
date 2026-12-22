@@ -43,14 +43,14 @@ function aimFar(C, pose, at, scale, ang, o = {}, lean = 25) { let best;
   for (let h = o.hmin ?? -90; h <= (o.hmax ?? 90); h += 2) { const p = Object.assign({}, pose, { hand_f: h }), R = hero(C, p, at, scale, o), ax = R.gripAxis(lean), d = Math.abs(((Math.atan2(ax[1], ax[0]) * 180 / Math.PI - ang) % 360 + 540) % 360 - 180); if (!best || d < best.d) best = { d, h }; }
   return Object.assign({}, pose, { hand_f: best.h }); }
 // the courses' marks: hand-cut angular signs of our own (2026-12-22). NO real runes: the old set had the sig, odal and life runes in it,
-// which are used as hate symbols. fire: a peak with a flame in it; water: the same turned over with two wave strokes; frost: three
-// hanging chevrons; lightning: a five-stroke jag under a bar; toxin: a drop with a stroke through it; void: a hollow lozenge in a lozenge;
+// which are used as hate symbols. fire: a peak with a flame in it; water: three waves, one over another (a turned-down triangle in red wax has loaded uses); frost: three
+// hanging chevrons; lightning: three slanting strokes of unequal length falling from a bar; toxin: a drop with a stroke through it; void: a hollow lozenge in a lozenge;
 // ward: a gate with its bar. Never draw a single S-jag, a lozenge with feet, a stave with raised or fallen arms, a hooked cross or a wheel.
 const RUNES = {
   fire: [[[-28, 44], [0, -48], [28, 44], [-28, 44]], [[0, 26], [-8, 8], [0, -12], [8, 8], [0, 26]]],
-  water: [[[-28, -44], [0, 48], [28, -44], [-28, -44]], [[-14, -16], [-5, -24], [5, -16], [14, -24]]],
+  water: [[[-32, -26], [-16, -42], [0, -26], [16, -42], [32, -26]], [[-32, 6], [-16, -10], [0, 6], [16, -10], [32, 6]], [[-32, 38], [-16, 22], [0, 38], [16, 22], [32, 38]]],
   frost: [[[-26, -46], [0, -24], [26, -46]], [[-26, -14], [0, 8], [26, -14]], [[-26, 18], [0, 46], [26, 18]]],
-  lightning: [[[-30, -46], [30, -46]], [[-26, -22], [-13, 40], [0, -22], [13, 40], [26, -22]]],
+  lightning: [[[-30, -46], [30, -46]], [[-12, -26], [-26, 16]], [[8, -26], [-10, 48]], [[28, -26], [14, 16]]],
   toxin: [[[0, -48], [26, 12], [0, 44], [-26, 12], [0, -48]], [[-34, 28], [34, -8]]],
   void: [[[0, -48], [34, 0], [0, 48], [-34, 0], [0, -48]], [[0, -20], [14, 0], [0, 20], [-14, 0], [0, -20]]],
   ward: [[[-26, 48], [-26, -30], [0, -48], [26, -30], [26, 48]], [[-26, 6], [26, 6]]],
