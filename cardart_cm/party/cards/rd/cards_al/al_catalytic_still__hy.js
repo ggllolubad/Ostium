@@ -1,80 +1,34 @@
 'use strict';
-// Catalytic Still, redo (al_catalytic_still). Chain: across the nave a foe striped in the six courses flares in a
-// Conjunction -> its flare is the card's one light: the rays and the warm light on the copper come from it, and the
-// still on the alchemist's back answers: its condenser coil, lit and fogged, runs a glowing catalyst down a copper
-// drip-pipe drawn off its top turn and run forward along his side to a little tap in front of his chest -> a bright drop falls from the tap
-// into the flask he holds up under it, which is filling with the glowing catalyst: a Steam Flask brewed (Rite: each
-// Conjunction, Brew a Steam Flask). No dashed lines: the link is the flare's light and the stream of drops.
-// Stance FLICK (2nd and last): from the knees up, side on, upright; near elbow at the hip, forearm forward, the flask
-// held upright by its neck under the tap; far arm hidden behind him.
-// Anchors: the coil and its outlet are the rig's own (measured off a gridded render of the rig at rest: coil centre
-// (-102, -87) and outlet (-120, -23) from the pelvis, in rig units, mapped through the figure's scale and tilt); the
-// drip-pipe starts on the coil's top turn (coil centre lifted 34 px) and runs forward, falling a little, to the tap
-// 86 px ahead of the pelvis at the coil's height (as high as his near fist can hold a flask under it: the rig's hand
-// reaches no lower than the hip, so the old outlet behind the hip is out of reach); the flask's mouth is set plumb under the tap; his near fist is solved onto the
-// flask's neck; the drops fall plumb from the tap's mouth into the flask's mouth; the card's light sits on the burst.
-// Layers: the foe -> its flare -> foe eyes -> the alchemist -> warm light and fog on the coil -> the drip-pipe and tap
-// -> his near forearm again (over the pipe) -> the flask -> his near fist again (fingers round the neck) -> the drops
-// -> the glow in the flask.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, INK, smooth } = K;
+// Catalytic Still (repair 2026-12-21): a still life in his workshop. A copper still stands on a little brick furnace; the fire boils it; the
+// steam goes up into the head, over the swan neck and down through the cooling jacket, which drips; his gloved fist holds a flask up under the
+// spout and it is filling with white steam. (Brew a Steam Flask.)
+// Layers: wall, shelves -> bench -> furnace -> pot, head -> neck, jacket -> steam -> flask -> his arm -> his fist over the flask's neck.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, INK, smooth } = K;
 module.exports = () => {
-  const floorY = 600, F0 = { at: [930, floorY + 10], h: 400 };
-  const C = hy.card('al_catalytic_still', { land: [925, 330] });
-  P.inkDefs(C);
-  const dbg = process.env.AL_DBG || '/dev/null', r = C.r;
-  // the foe across the nave, bursting: its six courses thrown out of it at once
-  P.ground(C, 940, 180, floorY + 4, 0.4);
-  const F = hy.foe(C, 'stand', F0);
-  const bc = [F.chest[0] + 6, F.chest[1] + 10];
-  const COURSES = ['#ff7a20', '#8ad0f0', '#f0d020', '#2a6ad0', '#5ab030', '#9a40d0'];
-  C.glow(bc[0], bc[1], 200, '#ffd090', 0.7);
-  // the burst: tongues of flame in the six course colours thrown out of its chest, mostly outward and up, of uneven
-  // length and curl (no even star), a white-hot heart, sparks
-  // the Conjunction: the foe striped in the six courses, every stripe flaring out of its edges at once, a white-hot
-  // flash at its heart
-  { const xs = F.outline.map(q => q[0]), x0 = Math.min(...xs) - 20, x1 = Math.max(...xs) + 20, CC = [['#ff7a20', '#ffe0a0'], ['#8ad0f0', '#f0fbff'], ['#f0d020', '#fffbd0'], ['#2a6ad0', '#bcd8ff'], ['#5ab030', '#d8ffb0'], ['#9a40d0', '#ecc8ff']];
-    A.onFoe(C, F, () => { CC.forEach(([c, hi], i) => { const y = F.head[1] + 70 + i * 46, d = `M${f(x0)},${f(y)}Q${f((x0 + x1) / 2)},${f(y + 16)} ${f(x1)},${f(y - 6)}`;
-      C.raw(`<path d="${d}" stroke="${c}" stroke-width="30" fill="none" opacity="0.55" filter="${A.blurF(C, 8)}"/><path d="${d}" stroke="${c}" stroke-width="17" fill="none"/><path d="${d}" stroke="${hi}" stroke-width="5" fill="none" opacity="0.9"/>`); }); });
-    CC.forEach(([c, hi], i) => { for (const back of [false, true]) { const q = A.frontAt(F, F.head[1] + 74 + i * 46, back); if (!q) continue;
-      let rays = ''; for (let k = 0; k < 5; k++) { const a = Math.atan2(q.n[1], q.n[0]) + (k - 2) * 0.36, L = 26 + r() * 26; rays += `M${f(q.p[0] + Math.cos(a) * 6)},${f(q.p[1] + Math.sin(a) * 6)}L${f(q.p[0] + Math.cos(a) * L)},${f(q.p[1] + Math.sin(a) * L)}`; }
-      C.raw(`<path d="${rays}" stroke="${c}" stroke-width="5" stroke-linecap="round" opacity="0.85"/><path d="${rays}" stroke="${hi}" stroke-width="2" stroke-linecap="round"/>`); } });
-    C.raw(`<circle cx="${f(bc[0])}" cy="${f(bc[1])}" r="70" fill="#fff8e8" opacity="0.85" filter="${A.blurF(C, 16)}"/><circle cx="${f(bc[0])}" cy="${f(bc[1])}" r="30" fill="#ffffff" opacity="0.9" filter="${A.blurF(C, 6)}"/>`); }
-  for (let i = 0; i < 10; i++) { const a = -Math.PI + r() * Math.PI * 1.4, d = 90 + r() * 70; require('../surf').ember(C, [bc[0] + Math.cos(a) * d, bc[1] + Math.sin(a) * d], 3 + r() * 3); }
-  A.foeEyes(C, F);
-  // the alchemist, from the knees up, side on; the still on his back
-  const scale = 1.1, at = [450, 425], tilt = C.tilt || 0, cs = Math.cos(tilt * Math.PI / 180), sn = Math.sin(tilt * Math.PI / 180);
-  const rp = q => [at[0] + (q[0] * cs - q[1] * sn) * scale, at[1] + (q[0] * sn + q[1] * cs) * scale];
-  const coil = rp([-102, -87]), outlet = rp([-120, -23]), tank = rp([-84, -200]), tap = [at[0] + 72, coil[1] - 38];
-  const GOLD = { body: '#ffc860', core: '#fffbe8', shade: '#a8601a' };
-  const kf = 1.45, tm = [tap[0] + 12, tap[1] + 20], fm = [tm[0], tm[1] + 26];
-  const base = { head: 2 }, o = { at, scale, hide: ['flask', 'upperarm_f', 'forearm_f', 'hand_f'], hand: 'hand_n' };
-  const bn = A.reach(C, base, 'n', [fm[0] + 2, fm[1] + 30 * kf], Object.assign({ bend: [-150, -20] }, o), { ua: [-180, 180, 4], fa: [-170, 60, 4] });
-  const R = A.hero(C, bn.pose, o), nf = R.fist('n');
-  R.put();
-  // the still in the flare's light: a warm wash on the tank and coil, the coil fogged and beaded with condensation
-  C.glow(tank[0] + 20, tank[1], 120, '#ffd8a0', 0.4);
-  C.glow(coil[0], coil[1], 70, '#fff0c8', 0.45);
-  for (let j = 0; j < 16; j++) { const q = [coil[0] + (r() - 0.5) * 64, coil[1] + (r() - 0.5) * 74], rr = 2 + r() * 2.5; C.raw(`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="${f(rr)}" fill="#e8f0f4" stroke="#5a6a74" stroke-width="0.8" opacity="0.85"/><circle cx="${f(q[0] - rr * 0.3)}" cy="${f(q[1] - rr * 0.3)}" r="${f(rr * 0.35)}" fill="#fff"/>`); }
-  P.puffs(C, [coil[0] - 26, coil[1] - 30], 100, { n: 4, w: 30, op: 0.55, drift: -0.35 });
-  // the drip-pipe: from the coil's outlet forward along his belt line to a little brass tap at his front
-  const p0 = [coil[0] + 26, coil[1] - 48], pipe = [p0, [p0[0] + 50, p0[1] + 6], [tap[0] - 60, tap[1] + 2], [tap[0], tap[1]]];
-  A.tube(C, pipe, 17, 16, { lx: 1, col: '#b8693a', dark: '#3a1a0c', lite: '#f6c08a' });
-  for (const t of [0.35, 0.7]) { const q = A.lerp2(pipe[2], pipe[3], t); C.raw(`<path d="M${f(q[0] - 3)},${f(q[1] - 9)}l0,18" stroke="${INK}" stroke-width="5"/><path d="M${f(q[0] - 3)},${f(q[1] - 9)}l0,18" stroke="#6a4a2a" stroke-width="2.4"/>`); }
-  // the tap: a brass elbow turning down, a key on top, its mouth just above the flask
-  A.tube(C, [[tap[0] - 4, tap[1]], [tap[0] + 10, tap[1] + 4], tm], 22, 14, { lx: 1, col: '#c8a050', dark: '#4a3010', lite: '#fff0b0' });
-  C.raw(`<path d="M${f(tap[0] + 4)},${f(tap[1] - 10)}l0,-16m-13,0l26,0" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M${f(tap[0] + 4)},${f(tap[1] - 10)}l0,-16m-13,0l26,0" stroke="#e0b860" stroke-width="4.6" stroke-linecap="round"/>`);
-  R.over(['forearm_n']);
-  // the flask held up under the tap, filling with the glowing catalyst
-  C.glow(fm[0], fm[1] + 76 * kf, 80, '#fff4d0', 0.55);
-  A.flask(C, fm, kf, { liq: '#ffd070', level: fm[1] + 72 * kf, cork: false, tint: '#fff2d8' });
-  // the catalyst glows: a bright core in the liquid
-  C.raw(`<ellipse cx="${f(fm[0])}" cy="${f(fm[1] + 88 * kf)}" rx="${f(18 * kf)}" ry="${f(10 * kf)}" fill="#fffbe8" opacity="0.7" filter="${A.blurF(C, 5)}"/>`);
-  require('../rig').rigFig(C, 'alchemist', bn.pose, { at, scale, rot: C.tilt, hide: o.hide, only: ['hand_n'] });   // no halo: its pale rim read as a loop over the flask
-  // the drops: one swelling on the tap's mouth, one falling, one striking the surface with a ring
-  A.bead(C, [tm[0], tm[1] + 6], 6.5, [0, 1], GOLD);
-  A.bead(C, [tm[0], tm[1] + 20], 4.5, [0, 1], GOLD);
-  C.glow(tm[0], tm[1] + 16, 22, '#fff2c0', 0.6);
-  { const sy = fm[1] + 72 * kf; C.raw(`<ellipse cx="${f(fm[0])}" cy="${f(sy + 1)}" rx="9" ry="2.5" fill="none" stroke="#fffbe8" stroke-width="1.6" opacity="0.9"/>`); }
-  require('fs').appendFileSync(dbg, `still bn ${bn.d.toFixed(1)} nf ${nf.map(Math.round)} coil ${coil.map(Math.round)} outlet ${outlet.map(Math.round)} tap ${tap.map(Math.round)} mouth ${fm.map(Math.round)} bot ${Math.round(fm[1] + 108 * kf)} tilt ${tilt}\n`);
+  const C = hy.card('al_catalytic_still', { land: [300, 400] }), CU = { col: '#b0643a', dark: '#2c1008', lite: '#f4b888', spec: '#fff0d8', lx: -1 };
+  A.workshop(C, { L: [270, 430], shelves: [[590, 1100, 176, 1.05]], by: 488, bf: 548 });
+  const T = A.firebox(C, [262, 520], 300, 150);
+  // the pot: a squat boiler, riveted, then the round head the steam gathers in
+  const pot = A.lathe(C, [262, 362], [[0, 88], [22, 112], [60, 122], [96, 104], [120, 62], [134, 44]], Object.assign({ e: 0.2, bounce: '#ff9a40', kb: 0.6 }, CU)); A.seam(C, pot, 62, { nr: 11, rr: 5 }); A.seam(C, pot, 10, { nr: 0 });
+  const head = A.lathe(C, [262, 238], [[0, 44], [8, 52], [16, 40], [34, 60], [62, 66], [90, 46], [108, 20]], Object.assign({ e: 0.2 }, CU)); A.seam(C, head, 20, { nr: 0 });
+  // the neck: up out of the head, over, and long down to the spout, narrowing
+  const neck = [[266, 142], [280, 104], [330, 80], [404, 92], [500, 136], [600, 186], [690, 228], [738, 258], [752, 292]];
+  A.tube(C, neck, 44, 17, Object.assign({ w: 3.4 }, CU));
+  // the water jacket round the middle of the run: a fat sleeve with collars, a wet rag over it, dripping
+  const J = [[428, 104], [500, 137], [580, 176]]; A.tube(C, J, 76, 70, { col: '#7a6a58', dark: '#1c140e', lite: '#d8c8a8', w: 3.6 });
+  for (const [p, t] of [[J[0], 80], [J[2], 76]]) { const u = [0.905, 0.425], n = [-u[1], u[0]]; A.tube(C, [[p[0] - n[0] * t / 2, p[1] - n[1] * t / 2], [p[0] + n[0] * t / 2, p[1] + n[1] * t / 2]], 17, 17, Object.assign({ w: 3 }, CU)); }
+  PV.wetRuns(C, [470, 158], [[0, 30, 5], [40, 44, 6], [78, 34, 5]]); for (const [x, y, z] of [[484, 246, 6], [512, 300, 7], [546, 268, 5], [512, 384, 6.5], [548, 420, 5]]) PV.bead(C, [x, y], z, [0, 1]);
+  C.raw('<ellipse cx="520" cy="506" rx="62" ry="9" fill="#a8c4d0" opacity="0.4"/><ellipse cx="508" cy="503" rx="30" ry="4" fill="#eaf4f8" opacity="0.6"/>');
+  // his arm, coming in from the right; the flask under the spout
+  const m = [758, 306], base = [m[0] + 14, m[1] + 206], prof = [[0, 52], [16, 78], [54, 92], [92, 76], [122, 34], [146, 21], [198, 19], [206, 27]], grip = [m[0] + 6, m[1] + 48];
+  const o = { at: [1066, 560], scale: 1.5, mirror: true, hide: ['flask', 'still'] }, R = A.fig(C, { torso: 14, head: 4 }, o, { n: grip, f: [850, 462] });
+  
+  K.lit(C, () => R.draw()); C.raw('<ellipse cx="772" cy="516" rx="96" ry="11" fill="#000" opacity="0.6" filter="url(#soft)"/>');
+  PV.halo(C, [768, 440], 150, 0.5, '#f0e8d8');
+  A.glassVessel(C, base, 4, prof, { tint: '#dfe8e8', far: '#3c4a4c', rimDark: '#1c2628', lite: '#ffffff', w: 4, inside: (C2, L) => { const r = PV.rng11(6); C2.raw('<rect x="-100" y="-30" width="200" height="60" fill="#9ab4c0" opacity="0.8"/>'); for (let i = 0; i < 46; i++) { const t = r(), y = -8 - t * 170, w = 78 * (1 - t * 0.75); C2.raw(`<ellipse cx="${f((r() - 0.5) * 2 * w * 0.8)}" cy="${f(y)}" rx="${f(14 + (1 - t) * 26)}" ry="${f(10 + (1 - t) * 16)}" fill="${r() < 0.7 ? '#f4f8fa' : '#b4c8d2'}" opacity="${f(0.25 + r() * 0.3)}" filter="url(#soft)"/>`); }
+    for (const [x, y, q] of [[-40, -40, 22], [10, -58, 28], [44, -34, 18], [-14, -92, 20], [20, -108, 14]]) C2.raw(`<path d="M${x - q},${y}a${q},${q * 0.8} 0 1 1 ${q * 1.7},${q * 0.35}" stroke="#ffffff" stroke-width="5" fill="none" opacity="0.6" stroke-linecap="round" filter="url(#soft)"/>`); } });
+  // the jet from the spout into its mouth, and what escapes round it
+  PV.steamJet(C, [[752, 292], [756, 312], [760, 330]], 9, 13, { op: 0.9, seed: 3 }); PV.steamJet(C, [[754, 300], [720, 282], [694, 240], [700, 196]], 10, 26, { op: 0.42, seed: 9 }); PV.steamJet(C, [[762, 300], [800, 276], [822, 226]], 8, 22, { op: 0.34, seed: 12 });
+  R.top(['hand_n']);
   return C.svg();
 };

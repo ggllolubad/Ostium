@@ -1,36 +1,34 @@
 'use strict';
-// Crucible. Chain: the foe cowers, soaked, its arms over its hood -> the alchemist, close on it, holds the crucible out at the full
-// reach of his arm over its head and tips it -> the molten metal goes over the crucible's rim in a bright rope -> it
-// strikes the wet hood: the water on the foe goes to lightning, forks of it running down the soaked cloak from where
-// the metal lands (Deal 4; all Water on the target becomes Lightning).
-// Anchors: the crucible sits in the rig's measured far fist; the rope starts at the low point of its traced mouth
-// (trace/al__al_base_to_gold.json) and ends on the foe's measured crown; the forks start there and run to points of
-// the foe's own outline.
-// Layers: foe -> wet on it (clipped) -> the forks -> the rope of metal and its splash -> the alchemist -> crucible -> fist.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, poly, smooth, INK } = K;
+// Base to Gold, "Crucible" (repair 2026-12-21). A foundry, the furnace mouth roaring behind: he has a white-hot crucible in the jaws of long
+// tongs and tips it over the foe's shoulder -> the molten metal comes down heavy, clings, sheets down the wet mantle and breast and hangs in
+// beads that burn -> where it meets the water in the cloth a few small arcs jump. The foe buckles under it, hood and eyes clear.
+// Drawn with him at the left and turned over at the end: he pours from the right. Layers: foundry -> foe -> metal on it -> pour -> him -> tongs,
+// crucible -> fists.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_base_to_gold', { land: [700, 260] });
-  P.inkDefs(C);
-  const F = hy.foe(C, 'cower', { at: [770, 612], h: 470 }), crown = [F.top[0] - 6, F.top[1] + 6];
-  A.drench(C, F, [F.top[0], F.top[1]], 190, { runs: 6, drips: 2, film: 0.14 });
-  const scale = 0.9, at = [330, 598 - 262 * scale], base = { torso: 6, head: 6, thigh_f: -14, shin_f: 10, thigh_n: 12 }, o = { at, scale, hide: ['flask'], hand: 'hand_f' };
-  const best = A.reach(C, base, 'f', [crown[0] - 150, crown[1] - 96], Object.assign({ bend: [-60, 0] }, o), { ua: [-180, 180, 4], fa: [-150, 60, 4] });
-  const R = A.hero(C, best.pose, o), fist = R.fist('f');
-  const id = 'al_base_to_gold', H = A.hold(C, id, [380, 760], [350, 90], fist, 14, 96, { skip: true });
-  const rim = A.tracedAt(id, 'mouth', H), lip = rim.reduce((b, q) => (q[0] + q[1] > b[0] + b[1] ? q : b));
-  // the water on it gone to lightning: forks from where the metal lands, down the soaked cloak to its own outline
-  for (const q of [F.front, F.outline[12], F.chest]) C.raw(A.FXR.bolt(C.r, [crown[0] + 6, crown[1] + 10], [q[0] + (q[0] < crown[0] ? 8 : -8), q[1]]));
-  // the rope of metal: over the rim, falling, bright; it spatters where it lands
-  C.glow(crown[0], crown[1], 64, '#ffd870', 0.5);
-  A.stream(C, [lip, [lip[0] + 14, lip[1] + 10], [A.lerp2(lip, crown, 0.6)[0] + 10, A.lerp2(lip, crown, 0.6)[1]], crown], 15, 9, { thick: true, col: A.GOLD, lw: 2 });
-  A.burst(C, crown, 58, { dir: -Math.PI / 2, spread: 3.2, n: 6, drops: 3, sag: 0.8, heart: 0.3, col: A.GOLD, shift: 1 });
-  P.ground(C, at[0] + 10, 150, 600, 0.45);
-  R.put();
-  A.pin(C, id, H.ip, H.cp, H.a, H.s);
-  // the metal standing in the crucible's mouth, run to its low side, white-hot
-  const cl = 'cg' + C.id_(); C.def(`<clipPath id="${cl}"><path d="${A.DL(rim, true)}"/></clipPath>`);
-  C.raw(`<g clip-path="url(#${cl})"><path d="${A.DL(rim, true)}" fill="#3a1c0c"/><path d="${A.DL(rim.map(q => A.lerp2(q, lip, 0.4)), true)}" fill="${A.GOLD.body}"/><path d="${A.DL(rim.map(q => A.lerp2(q, lip, 0.7)), true)}" fill="${A.GOLD.core}" opacity="0.85"/></g><path d="${A.DL(rim, true)}" fill="none" stroke="${INK}" stroke-width="2.2"/>`);
-  R.over(['hand_f']);
-  A.foeEyes(C, F);
-  return C.svg();
+  const C = hy.card('al_base_to_gold', { land: [560, 200] }), L = [600, 160], lit = '#ffc070', r = PV.rng11(7);
+  A.foundry(C, { mouth: [900, 360] });
+  const F = { spine: [[742, 616], [738, 520], [752, 430], [740, 348], [714, 304]], k: 0.98, face: -1, head: 14, L, lit, eyes: 'wide', seed: 6, glow: 0.3, near: { el: [660, 506], wr: [600, 560], hand: 'open', sh: [716, 392] }, far: { el: [860, 430], wr: [884, 520], hand: 'open', sh: [786, 372] } }, M = PV.cloakAt(C, F);
+  PV.halo(C, [760, 300], 330, 0.6, '#ff9a3a'); PV.cloak(C, F);
+  // the metal: a cap over the back shoulder, sheeting down in tongues, thick beaded ends
+  const hit = [796, 366], cap = smooth([[722, 372], [744, 360], [776, 362], [806, 364], [834, 380], [858, 406], [872, 440], [862, 462], [846, 440], [828, 432], [818, 452], [798, 466], [784, 436], [766, 424], [752, 442], [734, 420]], true, 0.9);
+  A.molten(C, cap, [{ p: [790, 430], L: 140, w: 70, dx: -8 }, { p: [744, 410], L: 84, w: 40, dx: -16 }, { p: [826, 410], L: 92, w: 44, dx: 6 }, { p: [864, 410], L: 132, w: 36, dx: 14 }, { p: [812, 440], L: 56, w: 36 }], { seed: 11 });
+  for (const [x, y, H, W, n] of [[784, 566, 60, 18, 7], [742, 492, 44, 14, 6], [846, 512, 52, 14, 6]]) PV.blaze(C, [x, y], H, W, n, { char: false, seed: n + x });
+  // him and the crucible on its tongs
+  const o = { at: [262, 420], scale: 1.0, hide: ['flask'] }, cr = [690, 176], pv0 = [560, 214], ua = [0.96, -0.28], gN = [398, 262], gF = [462, 243], R = A.fig(C, { torso: 14, head: -4, apron: -10, thigh_n: 12, thigh_f: -24, shin_f: 12 }, o, { n: gN, f: gF });
+   for (const q of ['foot_n', 'foot_f']) { const e = R.J(q); C.raw(`<ellipse cx="${f(e[0] + 10)}" cy="${f(Math.min(604, e[1] + 14))}" rx="54" ry="9" fill="#000" opacity="0.55" filter="url(#soft)"/>`); }
+  K.lit(C, () => R.draw());
+  const IR = { col: '#4a4642', dark: '#141110', lite: '#b8a890', lx: 1, bounce: '#ff9a40' }, T = (x, y, a) => [cr[0] + x * Math.cos(a) - y * Math.sin(a), cr[1] + x * Math.sin(a) + y * Math.cos(a)], tip = 1.12;   // tip: how far the crucible is turned over
+  A.tube(C, [[352, 268], gN, gF, pv0, [610, 184], [650, 134], [700, 122]], 13, 10, Object.assign({ w: 3 }, IR));
+  // the pour, drawn before the crucible's lip
+  const lip = T(36, -66, tip); A.moltenPour(C, [lip, [lip[0] + 26, lip[1] + 10], [lip[0] + 40, lip[1] + 40], [lip[0] + 44, lip[1] + 90], [hit[0], hit[1] + 6]], 62, 17); for (const [dx, dy, z] of [[-46, -14, 7], [-26, -34, 5], [34, -26, 6], [56, -8, 5], [-62, 10, 4], [18, -48, 3.6]]) { C.raw(`<path d="M${hit[0] + dx * 0.3},${hit[1]}Q${hit[0] + dx * 0.6},${hit[1] + dy * 1.4} ${hit[0] + dx},${hit[1] + dy}" stroke="#ff9a30" stroke-width="${z * 0.9}" fill="none" stroke-linecap="round"/><circle cx="${hit[0] + dx}" cy="${hit[1] + dy}" r="${z}" fill="#ffd880" stroke="#b8501a" stroke-width="2"/>`); }
+  PV.halo(C, cr, 170, 0.7, '#ffb04a');
+  C.g(`translate(${cr[0]},${cr[1]}) rotate(${f(tip * 180 / Math.PI)})`, C2 => { const v = A.lathe(C2, [0, 62], [[0, 36], [10, 44], [60, 56], [104, 62], [120, 60], [128, 66]], { e: 0.3, col: '#8a5a44', dark: '#2a1008', lite: '#ffb070', lx: 1, bounce: '#ff8a30', top: 'open', inside: '#ffd070', w: 4 }); C2.raw(`<ellipse cx="0" cy="-66" rx="52" ry="13" fill="#fff2c0"/><path d="M-50,-66q50,18 100,0" stroke="#ff9a30" stroke-width="4" fill="none"/>`); A.seam(C2, v, 96, { nr: 0 }); C2.raw(`<path d="M-44,34q44,20 88,0M-52,-16q52,22 104,0" stroke="#ffb868" stroke-width="3" fill="none" opacity="0.45"/><path d="M-20,-34l10,22l-6,20M22,8l8,20" stroke="#ff9a40" stroke-width="3" fill="none" opacity="0.8"/>`); });
+  A.tube(C, [[352, 280], [gN[0] + 4, gN[1] + 10], [gF[0] + 4, gF[1] + 8], pv0, [600, 236], [640, 250], [690, 246]], 13, 11, Object.assign({ w: 3 }, IR)); PV.rivet ? C.raw(`<circle cx="${pv0[0]}" cy="${pv0[1] + 3}" r="10" fill="#6a625a" stroke="${INK}" stroke-width="3"/><circle cx="${pv0[0] - 3}" cy="${pv0[1]}" r="3" fill="#ffe0b0"/>`) : 0;
+  R.top(['hand_f', 'hand_n']);
+  // arcs where it meets the wet cloth: few, short, sharp
+  const arc = (a, b, s) => { const q = [a], n = 5; for (let i = 1; i < n; i++) { const t = i / n; q.push([a[0] + (b[0] - a[0]) * t + (r() - 0.5) * s, a[1] + (b[1] - a[1]) * t + (r() - 0.5) * s]); } q.push(b); const d = 'M' + q.map(p => p.map(f).join(',')).join('L'); C.raw(`<path d="${d}" stroke="#6a8aff" stroke-width="10" fill="none" opacity="0.5" filter="url(#soft)"/><path d="${d}" stroke="#bcd0ff" stroke-width="4.4" fill="none" stroke-linejoin="round"/><path d="${d}" stroke="#ffffff" stroke-width="2" fill="none" stroke-linejoin="round"/>`); };
+  arc([742, 480], [694, 520], 22); arc([846, 420], [896, 382], 24); arc([770, 440], [716, 420], 22); arc([862, 500], [906, 540], 22); arc([836, 304], [880, 270], 20);
+  for (let i = 0; i < 16; i++) { const a = -Math.PI * r(), k = 40 + r() * 90; PV.fleck(C, [hit[0] + Math.cos(a) * k, hit[1] - 10 + Math.sin(a) * k * 0.8], 2 + r() * 2.6, [Math.cos(a), Math.sin(a)]); }
+  PV.flipCard(C); return C.svg();
 };

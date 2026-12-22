@@ -1,59 +1,27 @@
 'use strict';
-// Chaser. Chain (wide two-shot): the duelist, at left, throws his head back and downs the dose the alchemist poured
-// him -> the alchemist, turned toward him to see it go down, does not even look round: he flings the emptied bottle back
-// over his own shoulder -> it tumbles end over end across the room and is about to crack on the foe's hood
-// ("One for the hero, one for the foe. Both thrown hard.") (Deal 5; Dosed: deal 3 more).
-// Stance: TOSS (new): full figure facing LEFT (toward the duelist), the near arm flung up and back over his shoulder,
-// fist open-high behind his head where the bottle has just left it; the far arm hidden. (Unlike WINDUP, the body faces
-// away from the target and the throw has already gone.)
-// 3D: the duelist faces right (toward the alchemist and the foe beyond), nearer the left edge; the alchemist faces left,
-// his back to the foe; the bottle flies from behind his head, over the gap, to the foe at right, which faces left.
-// Anchors: one floor line for all; the duelist's mouth measured off his head's drawn box, the flask's mouth on it, his
-// fist solved onto the flask's body; the alchemist's near fist solved to a point up and behind his head; the bottle's
-// path an arc from that fist to the foe's measured hood front; the bottle drawn on that arc near its end.
-// Layers: backdrop -> floor -> the foe -> the alchemist -> the duelist (nearer the left edge, apart from the
-// alchemist: a gap between them) -> his flask and fist -> the arc's trail -> the bottle -> the foe's eyes again.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, poly, smooth, INK } = K;
-const g = v => (+v).toFixed(2);
+// Chaser (repair 2026-12-21). A tavern cellar, barrels stacked behind. He has just drunk one off (the tankard still in his far fist, held out to
+// the side, its last drops flying) and the second he breaks over the foe's hood: the bottle bursts on the crown, glass and red drink flying,
+// and the foe buckles at the knees. (Deal 5; Dosed: 3 more.)
+// Tight two-figure shot, him at the left, big. Layers: cellar -> foe -> tankard arm, him -> drink running down the hood -> bottle, shards -> fist.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_chaser', { land: [760, 260] });
-  P.inkDefs(C);
-  const FL = 584, dbg = process.env.AL_DBG || '/dev/null';
-  S.floorFade(C, FL - 30, { col: '#3a2a1e', op: 0.75, band: 100 });
-  // ---- the foe at right
-  P.ground(C, 940, 170, FL + 6, 0.5);
-  const F = hy.foe(C, 'stand', { at: [950, FL + 10], h: 430 });
-  // ---- the alchemist, facing left, centre-left
-  const asc = 0.84, abase = { newRest: true, torso: -4, head: 4 }, ah = ['flask', 'upperarm_f', 'forearm_f', 'hand_f'];
-  const A00 = A.hero(C, abase, { at: [560, 400], scale: asc, hide: ah, mirror: true }), alow = Math.max(A00.bbox('shin_n')[3], A00.bbox('shin_f')[3]);
-  const oa = { at: [560, 400 + FL - alow], scale: asc, hide: ah, mirror: true }, A0 = A.hero(C, abase, oa), ahb = A0.bbox('head');
-  const an = A.reach(C, abase, 'n', [ahb[2] + 96, ahb[1] + 34], oa, { ua: [-180, 180, 6], fa: [-160, 160, 6] });
-  const R = A.hero(C, an.pose, oa), nf = R.fist('n');
-  // ---- the duelist, facing right, at the left, head thrown back, the dose at his lips
-  const bsc = 0.86, bbase = { newRest: true, torso: -12, head: -40 }, bh = ['rapier', 'dagger'];
-  const B00 = A.hero(C, bbase, { cls: 'duelist', at: [230, 400], scale: bsc, hide: bh });
-  const blow = Math.max(B00.J('foot_n')[1], B00.J('foot_f')[1]) + 8, ob = { cls: 'duelist', at: [230, 400 + FL - blow], scale: bsc, hide: bh };
-  const B0 = A.hero(C, bbase, ob), bhb = B0.bbox('head'), mouth = [bhb[2] - 14, bhb[1] + (bhb[3] - bhb[1]) * 0.66];
-  // the flask upended at his lips: its mouth at the lips, its body up and out; the grip a hand's breadth up it
-  const fA = -58 * Math.PI / 180, grip = [mouth[0] + Math.cos(fA) * 40 + 4, mouth[1] + Math.sin(fA) * 40];
-  const bn = A.reach(C, bbase, 'n', grip, Object.assign({ bend: [-160, -30] }, ob), { ua: [-180, 180, 4], fa: [-170, 170, 4] });
-  const B = A.hero(C, bn.pose, ob), bf = B.fist('n');
-  // ---- draw, back to front
-  P.ground(C, R.J('pelvis')[0], 170, FL + 2, 0.45);
-  R.put();
-  P.ground(C, B.J('pelvis')[0], 160, FL + 2, 0.45);
-  B.put();
-  // the duelist's flask: a small green phial, upended, its mouth at his lips
-  A.flask(C, mouth, 0.62, { liq: '#8a2a1e', level: mouth[1] - 50, cork: false, a: 180 + 32 });
-  B.over(['hand_n']);
-  // the empty bottle: thrown from behind the alchemist's head, tumbling along an arc to the foe's hood
-  const hood = A.frontAt(F, F.head[1] - 20).p, path = A.arc([nf[0] + 10, nf[1] - 10], [hood[0] - 10, hood[1]], 16, 10);
-  A.trail(C, path[7], [path[7][0] - path[5][0], path[7][1] - path[5][1]], { n: 3, len: 110, spread: 22, w: 4, op: 0.4 });
-  for (const i of [3, 5]) C.raw(`<circle cx="${g(path[i][0])}" cy="${g(path[i][1])}" r="2.4" fill="#e8d8b8" opacity="0.5"/>`);
-  A.flask(C, path[7], 0.74, { liq: '#8a2a1e', level: path[7][1] + 200, cork: false, a: 130 });
-  // a last drop shaken out of it as it turns
-  A.bead(C, [path[7][0] - 30, path[7][1] + 26], 4, [0.4, 1], { body: '#8a2a1e', core: '#f0a090', shade: '#3a0a06' });
-  A.foeEyes(C, F);
-  require('fs').appendFileSync(dbg, `chaser an ${an.d.toFixed(1)} nf ${nf.map(Math.round)} ahead ${ahb.map(Math.round)} bn ${bn.d.toFixed(1)} bf ${bf.map(Math.round)} mouth ${mouth.map(Math.round)} bhead ${bhb.map(Math.round)}\n`);
+  const C = hy.card('al_chaser', { land: [700, 200] }), L = [600, 70], lit = '#ffc888', r = PV.rng11(5);
+  A.tavern(C, {});
+  const F = { spine: [[908, 690], [926, 570], [916, 456], [880, 364], [846, 322]], k: 1.12, face: -1, head: 24, L, lit, eyes: 'shut', seed: 7, glow: 0.32, near: { el: [786, 570], wr: [716, 498], hand: 'open', sh: [858, 436] }, far: { el: [1036, 520], wr: [1064, 622], hand: 'open', sh: [928, 426] } }, m0 = PV.cloakAt(C, F), crown = m0.H(-24, -168); PV.halo(C, [860, 270], 330, 0.4, '#ffb060'); PV.cloak(C, F);
+  const o = { at: [292, 512], scale: 1.36, hide: ['flask', 'apron'] }, fist = [crown[0] - 98, crown[1] - 84], tk = [548, 470], R = A.fig(C, { torso: 16, head: -2, thigh_n: 10, thigh_f: -26 }, o, { n: fist, f: tk });
+   K.lit(C, () => R.draw());
+  // the tankard, drained, tipped out at his side: staves of pewter, a handle through his fist, the last drops leaving it
+  C.g(`translate(${tk[0] + 58},${tk[1] + 14}) rotate(122)`, C2 => { const v = A.lathe(C2, [0, 52], [[0, 46], [8, 48], [90, 40], [104, 42]], { e: 0.32, col: '#8a8a88', dark: '#242428', lite: '#f0ece0', lx: -1, top: 'open', inside: '#241410', w: 4 }); A.seam(C2, v, 12, { nr: 0, groove: '#1c1c20', lip: '#fff4dc' }); A.seam(C2, v, 88, { nr: 0, groove: '#1c1c20', lip: '#fff4dc' }); });
+  A.tube(C, [[tk[0] + 44, tk[1] - 40], [tk[0] - 2, tk[1] - 30], [tk[0] - 12, tk[1] + 14], [tk[0] + 18, tk[1] + 40]], 14, 12, { col: '#8a8a88', dark: '#242428', lite: '#f0ece0', w: 3 });
+  for (const [x, y, z] of [[120, 66, 6], [126, 96, 5], [112, 128, 6.5]]) A.bead(C, [tk[0] + x, tk[1] + y], z, [0.1, 1], { body: '#b8722a', core: '#fff0c0', shade: '#5a300c' }); R.top(['hand_f']);
+  // the drink breaking over the hood: up and out from the crown, and running down it
+  const WN = { body: '#b8722a', deep: '#3a1c08', lite: '#fff0c0', beads: { body: '#b8722a', core: '#fff0c0', shade: '#5a300c' } }; PV.halo(C, crown, 170, 0.6, '#ffb070');
+  A.meltRopes(C, [[-34, 24, 66, 30], [-8, 16, 176, 36], [20, 14, 78, 34], [50, 10, 58, 30], [82, 26, 96, 34], [108, 30, 50, 26]].map(([x, y, l, w]) => ({ p: [crown[0] + x, crown[1] + y], L: l, w, dx: x * 0.3 })), { col: WN.body, rim: WN.deep, lite: '#fff0c0', seed: 8, lw: 2, drops: false, join: smooth([[crown[0] - 52, crown[1] + 26], [crown[0] - 28, crown[1] - 6], [crown[0] + 14, crown[1] - 18], [crown[0] + 66, crown[1] - 8], [crown[0] + 108, crown[1] + 26], [crown[0] + 84, crown[1] + 40], [crown[0] + 30, crown[1] + 18], [crown[0] - 20, crown[1] + 40]], true, 0.9) });
+  A.breakOn(C, [crown[0] + 4, crown[1] - 6], 170, Object.assign({ seed: 9, core: 0.62, foam: [1, 0.5], grains: 40, g0: 0.12, angs: [[-168, 0.7, 0.13], [-140, 0.55, 0.15], [-100, 0.62, 0.13], [-76, 0.98, 0.17], [-50, 0.74, 0.15], [-30, 1.08, 0.18], [-8, 0.8, 0.14], [12, 0.56, 0.13]] }, WN));
+  // the bottle: its neck in his fist, its belly gone on the crown
+  const d = [fist[0] - crown[0], fist[1] - crown[1]], ba = Math.atan2(d[0], -d[1]) * 180 / Math.PI, l = Math.hypot(...d), base = [crown[0] - d[0] / l * 34, crown[1] - d[1] / l * 34], G = { tint: '#5a8a4a', far: '#1c3018', rimDark: '#0c180a', lite: '#f0ffe0' };
+  A.glassVessel(C, base, ba, [[0, 40], [14, 48], [84, 48], [112, 28], [130, 18], [186, 16], [196, 21]], Object.assign({ brk: { h: 54, amp: 15, n: 9 }, w: 4, inside: C2 => C2.raw('<rect x="-80" y="-104" width="160" height="110" fill="#a8641e" opacity="0.75"/>') }, G));
+  for (const [x, y, a, z, v] of [[-70, 34, 200, 34, 0], [40, -92, 280, 46, 1], [92, -66, 330, 30, 2], [140, -22, 20, 36, 0], [-26, -132, 236, 18, 1], [78, -150, 318, 28, 0], [176, -84, 350, 22, 1], [-104, 70, 140, 22, 2], [150, 40, 60, 26, 1]]) A.glassShard(C, [crown[0] + x, crown[1] + y], a, z, { tint: '#6a9a54', dark: '#1c3018', glint: '#ffffff', v });
+  R.top(['hand_n']);
   return C.svg();
 };

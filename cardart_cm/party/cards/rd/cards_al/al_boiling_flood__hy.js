@@ -1,53 +1,43 @@
 'use strict';
-// Boiling Flood. Chain: the alchemist has the big copper kettle up in both fists (the near fist on its bail, the far
-// fist under its base) and tips it right over -> the boiling water comes out of the spout in one heavy stream ->
-// strikes the floor and goes out along it in a scalding flood -> the flood washes in round every foe's feet and breaks
-// up their cloaks in a splash, steam boiling off it all along (deal 3 to every foe; Water to every foe).
-// Anchors: the kettle hangs from the measured near fist by its bail's top (a point of the cut-out) with its spout tipped
-// down toward the floor; the far fist is solved onto a point of the kettle's base (mapped); the stream starts at the
-// spout's tip (mapped) and lands on the floor line; the flood runs along the floor line from there; each splash stands
-// on the floor at a foe's measured front.
-// Layers: back foes -> front foe -> the alchemist -> kettle -> both fists -> stream -> flood (over the foes' feet) ->
-// splashes -> steam -> eyes.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), CK = require('../../card_kit'), { hy, f, poly, smooth, INK } = K;
+// Boiling Flood (repair 2026-12-21). The great stair of a stone hall. At its head he has put his boot and both hands to an iron cauldron and
+// heaved it over -> the boiling water comes down the steps as one real sheet, white where it breaks at every tread -> it takes the legs from
+// under three foes on the stair: one going over backward, one down on its hands, one sliding away at the foot; steam everywhere.
+// 3D: the stair runs down from the upper right to the lower left, seen from the front and above (its far side is up and to the left, so tread and
+// riser both show); he is above, facing left. Layers: hall, stair -> him -> cauldron -> water,
+// tread by tread -> foes from the top down, foam round each -> steam.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_boiling_flood', { land: [760, 420] });
-  P.inkDefs(C);
-  const floorY = 598, dbg = process.env.AL_DBG || '/dev/null', r = C.r;
-  const F3 = hy.foe(C, 'stand', { at: [1030, 612], h: 400, back: true }), F2 = hy.foe(C, 'recoil', { at: [880, 612], h: 412, back: true });
-  const F1 = hy.foe(C, 'recoil', { at: [720, 612], h: 446 });
-  // the alchemist, whole, the kettle up before his chest
-  const scale = 0.84, at = [210, floorY - 275 * scale], base = { torso: 10, head: 10, thigh_n: -10, thigh_f: 12 }, o = { at, scale, hide: ['flask'], hand: 'hand_n' };
-  const bn = A.reach(C, base, 'n', [392, 232], Object.assign({ bend: [-165, 0] }, o), { ua: [-180, 60, 4], fa: [-170, 40, 4] });
-  const R0 = A.hero(C, bn.pose, o), nf = R0.fist('n');
-  const id = 'al_boiling_flood', gTop = [742, 22], spI = [18, 566], baseI = [1160, 820];
-  const H = A.hold(C, id, gTop, spI, nf, 70, 150, { flip: true, skip: true }), spout = H.at(spI), under = H.at(baseI);
-  const bf = A.reach(C, bn.pose, 'f', under, o, { ua: [-120, 150, 4], fa: [-150, 60, 4] });
-  const R = A.hero(C, bf.pose, o), ff = R.fist('f');
-  P.ground(C, at[0] + 10, 170, floorY + 4, 0.45);
-  R.put();
-  A.pin(C, id, H.ip, H.cp, H.a, H.s, { flip: true });
-  R.over(['hand_n', 'hand_f']);
-  // the stream: heavy out of the spout, falling to the floor in a curve, a crown thrown up where it lands
-  const land = [spout[0] + 60, floorY - 10], HOT = { body: '#6f9fc6', core: '#f2f8fc', shade: '#1c3854', foam: '#e4f0f8' };
-  A.pour(C, [spout, [spout[0] + 30, spout[1] + 24], [spout[0] + 50, spout[1] + (land[1] - spout[1]) * 0.5], [land[0] + 4, land[1] - 40], land], 22, 36, { body: HOT.body, core: HOT.core, shade: HOT.shade, drops: 3, tongues: 3, end: 0.9, twist: [0.35, 0.7] });
-  A.crown(C, [land[0] + 4, land[1] - 8], 46, 50, { body: HOT.body, core: HOT.core, shade: HOT.shade, lean: 0.25, n: 5 });
-  // the flood along the floor: a body of water surging forward from where the stream lands, rising as it goes, its top
-  // in rolling crests that curl forward with foam on them, dark in its depth; running off the right of the frame
-  const x0 = land[0] - 50, x1 = 1130, n = 60, lm = S.lumps(r, n + 1, 3), top = [];
-  for (let i = 0; i <= n; i++) { const t = i / n, x = x0 + (x1 - x0) * t, crest = Math.pow(Math.max(0, Math.sin(t * Math.PI * 4.6 + 0.9)), 4), h = (16 + 58 * Math.pow(Math.min(1, t * 1.6), 0.8)) * (0.6 + 0.5 * lm[i]) + 26 * crest * Math.min(1, t * 3); top.push([x, floorY - h]); }
-  top[0][1] = floorY + 4; const T = CK.catmull(top, 4), body = [...T, [x1, 640], [x0, 640]];
-  const gid = C.lin(HOT.foam, HOT.shade, 90, [[0, '#d6e8f4'], [0.14, HOT.body], [0.6, '#2c5274'], [1, '#14283c']]);
-  C.raw(`<path d="${A.DL(body, true)}" fill="${gid}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>`);
-  // foam lips on the crests and a lit line along the top; troughs between them shaded
-  C.raw(`<path d="${A.DL(T.map(q => [q[0], q[1] + 4]).slice(2))}" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="40 10 16 12" opacity="0.9"/>`);
-  for (let i = 6; i < T.length - 6; i++) { const q = T[i], a2 = T[i - 3], b2 = T[i + 3]; if (q[1] < a2[1] - 3 && q[1] < b2[1] - 3 && r() < 0.6) C.raw(`<path d="${smooth([[q[0] - 20, q[1] + 8], [q[0] - 6, q[1] - 4], [q[0] + 10, q[1] - 2], [q[0] + 16, q[1] + 8], [q[0] + 6, q[1] + 6], [q[0] - 4, q[1] + 10]], true, 0.8)}" fill="#f4f9fc" stroke="${INK}" stroke-width="1.6"/>`); }
-  for (let i = 4; i < T.length - 4; i += 7) { const q = T[i]; C.raw(`<path d="M${f(q[0] - 18)},${f(q[1] + 20 + r() * 10)}q14,-9 30,-2" fill="none" stroke="#cfe4f2" stroke-width="2" opacity="0.6"/>`); }
-  // where it breaks on each foe: a splash thrown up its cloak from its front at the floor
-  for (const [F, R2, k] of [[F1, 96, 1], [F2, 74, 2], [F3, 66, 3]]) { const fx = Math.min(...F.outline.map(q => q[0])); A.burst(C, [fx + 18, floorY - 46], R2, { dir: -Math.PI / 2 + 0.25, spread: 1.7, n: 5, drops: 3, col: HOT, shift: k, sag: 0.6, heart: 0.28, wk: 1.25 }); }
-  // steam boiling off it all along
-  for (const [x, h, w] of [[land[0] + 20, 140, 26], [land[0] + 160, 110, 22], [F1.front[0] + 70, 170, 30], [F2.front[0] + 60, 150, 28], [F3.front[0] + 70, 120, 24]]) S.smoke(C, [[x, floorY - 50], [x - 10, floorY - 50 - h * 0.4], [x + 14, floorY - 50 - h * 0.75], [x - 6, floorY - 50 - h]], w, { col: '#eef2f4', shade: '#8a959c', op: 0.6 });
-  for (const F of [F1, F2, F3]) A.foeEyes(C, F);
-  require('fs').appendFileSync(dbg, `flood bn ${bn.d.toFixed(1)} bf ${bf.d.toFixed(1)} nf ${nf.map(Math.round)} ff ${ff.map(Math.round)} spout ${spout.map(Math.round)} under ${under.map(Math.round)}\n`);
+  const C = hy.card('al_boiling_flood', { land: [640, 200] }), L = [880, 90], lit = '#ffdca8', r = PV.rng11(9), D = q => 'M' + q.map(p => p.map(f).join(',')).join('L') + 'Z';
+  PV.stoneRoom(C, { floorY: null, L: [900, 110], R: 860, warm: '#9a7a58', cold: '#17130f', bw: 120, bh: 62, seed: 12 });
+  // tall arched window behind him, a hanging banner's worth of dark at the left: a hall, not a cellar
+  { const w = (x, h) => { const q = [[x - 46, 236]]; for (let i = 0; i <= 12; i++) { const t = Math.PI * (1 - i / 12); q.push([x + Math.cos(t) * 46, h - Math.sin(t) * 58]); } q.push([x + 46, 236]); return q; }; for (const [x, h] of [[230, 106], [520, 106]]) { PV.halo(C, [x, 130], 170, 0.35, '#ffe0a8'); C.raw(`<path d="${D(w(x, h).map(p => [x + (p[0] - x) * 1.3, p[1] - 12 + (p[1] > 200 ? 26 : 0)]))}" fill="#6a5844" stroke="${INK}" stroke-width="4"/><path d="${D(w(x, h))}" fill="#e8d0a0" stroke="${INK}" stroke-width="4"/><path d="M${x},60V236M${x - 46},120H${x + 46}M${x - 46},176H${x + 46}" stroke="#1c140e" stroke-width="6"/>`); } }
+  // the stair: treads run right across, stepping down to the left; each has a lit top and a dark riser
+  const N = 6, xs = [800, 672, 536, 392, 238, 74], ys = [420, 458, 498, 540, 584, 630], O = [-70, -104], S = (p, q = 0) => [p[0] + O[0] * (1 - q), p[1] + O[1] * (1 - q)]; C.raw(`<path d="${D([S([1200, 420]), S([800, 420]), ...xs.slice(1).flatMap((x, i) => [S([xs[i], ys[i + 1]]), S([x, ys[i + 1]])]), [-60, 660], [1140, 660]])}" fill="#0a0705" opacity="0.6" filter="url(#soft)"/>`);
+  const id = 'st' + C.id_(); C.def(`<linearGradient id="${id}" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#b8966c"/><stop offset="1" stop-color="#5a4836"/></linearGradient><linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a5440"/><stop offset="1" stop-color="#2c221a"/></linearGradient>`);
+  const tread = i => { const x = xs[i], y = ys[i], xr = i ? xs[i - 1] : 1240, yb = i < N - 1 ? ys[i + 1] : 700; C.raw(`<path d="${D([[x, y], [xr, y], S([xr, y]), S([x, y])])}" fill="url(#${id})" stroke="${INK}" stroke-width="3.4"/><path d="${D([[x, y], S([x, y]), S([x, yb]), [x, yb]])}" fill="#4a3a2c" stroke="${INK}" stroke-width="3.4"/><path d="${D([[x, y], [1200, y], [1200, yb + 4], [x, yb + 4]])}" fill="url(#${id}r)" stroke="${INK}" stroke-width="3.4"/><path d="M${x},${y + 2}H${xr}" stroke="#ffe8bc" stroke-width="3" opacity="0.5"/>`); for (let j = 0; j < 5; j++) { const q = x + 60 + j * 118 + r() * 40; C.raw(`<path d="M${f(q)},${y + 4}V${yb}" stroke="#120d09" stroke-width="3" opacity="0.6"/>`); } }; for (let i = 0; i < N; i++) tread(i);
+  // him at the head of it, boot on the cauldron's side
+  const cd = [772, 296], o = { at: [912, 232], scale: 0.56, mirror: true, hide: ['flask', 'apron'] }, R = A.fig(C, { torso: 18, head: 0, thigh_f: -72, shin_f: 50, thigh_n: 12, shin_n: 4 }, o, { n: [cd[0] + 66, cd[1] - 58], f: [cd[0] + 34, cd[1] - 82] });
+   const e = R.J('foot_n'); C.raw(`<ellipse cx="${f(e[0] - 10)}" cy="${f(e[1] + 8)}" rx="46" ry="7" fill="#000" opacity="0.6" filter="url(#soft)"/>`); K.lit(C, () => R.draw());
+  // the water: ONE sheet poured over the stair's own profile; q 0 at the far side of the flight, 1 at our side
+  const prof = q => { const p = []; for (let i = 0; i < N; i++) { const x = xs[i], y = ys[i], xr = i ? xs[i - 1] : 830, yb = i < N - 1 ? ys[i + 1] : 720, l = 8; for (const e of [[xr - 26, y - l + 2], [(x + xr) / 2, y - l - 4], [x + 10, y - l - 2], [x - 14, y + 1], [x - 22, (y + yb) / 2 - 4], [x - 24, yb - 12]]) p.push(S(e, q)); } return p; };
+  const foam = (a, b, R0, k = 1) => { const n = Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / (R0 * 0.16)); let s = '', w = '', h = ''; for (let j = 0; j <= n; j++) { if (r() < 0.16) continue; const t = j / n, x = a[0] + (b[0] - a[0]) * t + (r() - 0.5) * R0, y = a[1] + (b[1] - a[1]) * t - Math.pow(r(), 1.6) * R0 * 1.5 * k, q = R0 * (0.08 + Math.pow(r(), 1.7) * 0.4); s += `<circle cx="${f(x + 1)}" cy="${f(y + 2.4)}" r="${f(q * 1.06)}"/>`; w += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(q)}"/>`; if (q > R0 * 0.34) h += `<circle cx="${f(x - q * 0.25)}" cy="${f(y - q * 0.3)}" r="${f(q * 0.5)}"/>`; } C.raw(`<g fill="#3e6e82" opacity="0.8">${s}</g><g fill="#c4dee8">${w}</g><g fill="#ffffff" opacity="0.9">${h}</g>`); };
+  { const w = 'wt' + C.id_(), near = PV.curve(prof(1), 150), far = PV.curve(prof(0), 150); C.def(`<linearGradient id="${w}" gradientUnits="userSpaceOnUse" x1="800" y1="380" x2="120" y2="600"><stop offset="0" stop-color="#a8d0de"/><stop offset="0.5" stop-color="#5e98b0"/><stop offset="1" stop-color="#3e7088"/></linearGradient>`); const d = 'M' + [...far, ...near.slice().reverse()].map(p => p.map(f).join(',')).join('L') + 'Z', bodyD = 'M' + [...near, [760, 660], ...[]].map(p => p.map(f).join(',')).join('L');
+    // our side of it: water standing in front of the risers, seen through
+    C.raw(`<path d="${d}" fill="url(#${w})" stroke="#1c3c4c" stroke-width="7" stroke-linejoin="round"/><path d="${d}" fill="url(#${w})"/>`);
+    for (let j = 0; j < 90; j++) { const q = Math.pow(r(), 0.8), c = PV.curve(prof(q), 150), a = Math.floor(r() * 120), e = a + 14 + Math.floor(r() * 50), z = c.slice(a, e).map((p, i) => [p[0], p[1] + 1.6 * Math.sin(i * 0.6 + j)]); if (z.length < 6) continue; const li = r() < 0.66; C.raw(`<path d="${'M' + z.map(p => p.map(f).join(',')).join('L')}" stroke="${li ? '#f0fafd' : '#28566a'}" stroke-width="${f(1.4 + r() * (li ? 4 : 5))}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${f(0.35 + r() * 0.45)}"/>`); }
+    for (let i = 0; i < N - 1; i++) { const y = ys[i + 1], x = xs[i] - 24; foam(S([x, y - 14], 0.02), S([x, y - 6], 1), 20, 0.8); foam(S([xs[i] + 4, ys[i] - 12], 0.05), S([xs[i] + 4, ys[i] - 8], 0.98), 8, 0.6); foam(S([x - 34, y - 14], 0.1), S([x - 40, y - 8], 0.95), 9, 0.8); }
+    for (let i = 0; i < N; i++) for (let j = 0; j < 7; j++) { const xr = i ? xs[i - 1] : 800, q = xs[i] + 12 + r() * (xr - xs[i] - 40), l = 10 + r() * 34; C.raw(`<path d="M${f(q)},${ys[i] - 6}q3,${f(l * 0.6)} -2,${f(l)}" stroke="${r() < 0.6 ? '#b8dcea' : '#5e98b0'}" stroke-width="${f(3 + r() * 5)}" fill="none" stroke-linecap="round" opacity="0.8"/>`); } }
+  // the cauldron, over on its side at the edge, its last great gout leaving it
+  C.g(`translate(${cd[0]},${cd[1]}) rotate(-104)`, C2 => { const v = A.lathe(C2, [0, 78], [[0, 30], [14, 62], [54, 86], [104, 80], [134, 66], [146, 76]], { e: 0.36, col: '#4a4a4c', dark: '#0e0e10', lite: '#c8c0b0', lx: 1, top: 'open', inside: '#16242c', w: 4.4, bounce: '#ffb060' }); A.seam(C2, v, 112, { nr: 0, lip: '#d8d0c0', groove: '#08080a' }); A.seam(C2, v, 96, { nr: 9, rr: 4, col: '#6a6a6c', lip: '#e8e0d0', groove: '#08080a' }); const h = v.at(100, -0.62); C2.raw(`<path d="M${h[0] - 24},${h[1]}q-4,44 26,44t24,-44" stroke="${INK}" stroke-width="15" fill="none"/><path d="M${h[0] - 24},${h[1]}q-4,44 26,44t24,-44" stroke="#7a7470" stroke-width="8" fill="none"/>`); });
+  C.raw('<g transform="translate(-20,-26)">'); C.raw(`<path d="${smooth([[772, 282], [732, 292], [700, 326], [682, 372], [664, 410], [706, 420], [752, 404], [786, 394], [790, 370], [772, 340]], true, 0.8)}" fill="#8cc0d2" stroke="#1c3c4c" stroke-width="3.4"/>`); for (const [o, w2, c] of [[0, 6, '#f8fdff'], [14, 3, '#f8fdff'], [26, 5, '#34687e'], [38, 3, '#e4f4fa'], [50, 4, '#34687e']]) C.raw(`<path d="${smooth([[764 + o * 0.2, 294 + o], [728 + o * 0.6, 312 + o * 0.9], [704 + o, 350 + o * 0.6], [690 + o * 1.4, 404]], false)}" stroke="${c}" stroke-width="${w2}" fill="none" stroke-linecap="round" opacity="0.75"/>`); foam([650, 416], [790, 398], 20, 1); C.raw('</g>');
+  // the foes: over backward; down on its hands; sliding off the foot
+  const foes = [{ spine: [[628, 410], [576, 392], [520, 362], [474, 320], [454, 294]], k: 0.6, face: 1, head: -30, seed: 5, near: { el: [540, 274], wr: [578, 214], hand: 'open', sh: [500, 328] }, far: { el: [426, 376], wr: [396, 440], hand: 'open', sh: [480, 350] } },
+    { spine: [[340, 506], [352, 444], [342, 380], [306, 332], [276, 316]], k: 0.62, face: -1, head: 26, seed: 14, near: { el: [250, 408], wr: [206, 468], hand: 'open', sh: [302, 362] }, far: { el: [388, 318], wr: [402, 250], hand: 'open', sh: [332, 350] } },
+    { spine: [[172, 590], [140, 544], [106, 486], [82, 424], [78, 394]], k: 0.66, face: 1, head: 14, seed: 22, near: { el: [158, 462], wr: [206, 508], hand: 'open', sh: [96, 442] }, far: { el: [30, 396], wr: [22, 318], hand: 'open', sh: [72, 436] } }];
+  for (const [x, y, h, sd] of [[690, 330, 250, 23], [560, 380, 330, 28], [420, 440, 380, 31], [240, 480, 420, 35], [110, 520, 440, 38]]) PV.steamJet(C, [[x, y], [x - 30, y - h * 0.3], [x + 20, y - h * 0.65], [x - 16, y - h]], 34, 78, { op: 0.42, seed: sd });
+  foes.forEach((q, i) => { const F = Object.assign({ L, lit, eyes: 'wide', glow: 0.26, shadow: false }, q); PV.halo(C, q.spine[2], 150, 0.35, '#d8ecf4'); PV.cloak(C, F); const b = q.spine[0]; foam([b[0] - 72, b[1] + 6], [b[0] + 60, b[1] + (i ? 8 : 0)], 18, 1); });
+  for (let i = 0; i < 46; i++) { const p = [120 + r() * 640, 0], t = (p[0] - 120) / 640; p[1] = 580 - t * 190 - r() * 80; PV.bead(C, p, 2 + r() * 4.4, [-0.7, 0.5 - r()]); }
+  // steam
+  for (const [x, y, h, s] of [[716, 330, 220, 3], [606, 400, 170, 8], [436, 470, 250, 11], [262, 540, 300, 15]]) PV.steamJet(C, [[x, y], [x - 26, y - h * 0.35], [x + 10, y - h * 0.7], [x - 20, y - h]], 20, 46, { op: 0.24, seed: s });
   return C.svg();
 };

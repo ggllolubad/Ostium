@@ -39,3 +39,9 @@
   their eyes off the hood: use 'stand'.
 - Helpers: glassStream, clearBead, splashUp, fireDrop, rainDrop, bubo, brimstone, blueFire, wispFire.
 - More passed references: al_spagyric_rain.png, al_rat_swarm.png, al_white_work.png.
+
+- REPAIRS 2026-12-21: arms with parts_al `fig(C, base, {at, scale, mirror, hide}, {n, f})`: exact two-bone solve, instant (no `reach` search); R.dn / R.df = px short, R.top(['hand_n'])
+  redraws a fist without the pale arc. Bent figures: hide 'apron' (or give apron a counter-turn). Mirrored works.
+- New places (one card each so far): workshop + firebox + shelf, foundry, ossuary, tavern + caskEnd. New stuff: slagOn, meltRopes (give `join`, the body the ropes hang from, or they read
+  as golf tees), molten + moltenPour, rotPatch, sulphur, skull, voidBreath, fireAlong (one fire along a line), seaSheet, breakOn (angs: few, short, wide lobes; even spokes read as a star or flower).
+- A stair seen flat from the side hides its water behind the foes: draw it obliquely, far edge up and back toward the foot, so tread and riser both show.
