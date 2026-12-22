@@ -168,3 +168,6 @@ party/cards/rd/parts_pv.js (`A`) unless another file is named. The previous long
 - A dark foe in a dark room: put a light halo BEHIND it, do not lighten its cloth (a lighter cloak takes the wall's colour and looks see-through).
 - Ironwork on a hood: lay it in the hood's frame (`cloakAt(...).H`), away from the hood's outline (a strap along the outline becomes a hoop).
 - A named head (silver, bodkin) must be out in the open, a hand short of the foe or through it, never buried.
+- WATER AND STEAM, final standard (after review): a pour = `A.pourSheet(C, lip, landing, w)` (thin at the lip, translucent twisting film, ropes, then drops; needs 150 px of fall);
+  waterSheet on a short pour reads as a cocoon or squid (its core is inked by 'fig'). Steam = `A.steamJet(C, pts, w0, w1, { op, licks })`: ONE soft body, brightest at its source,
+  thinning, licks peeling off; through a file of foes draw it whole behind them and again thinner over their breasts. steamCloud's wisps read as ribbons or worms: do not use it.
