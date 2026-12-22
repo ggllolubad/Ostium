@@ -2,8 +2,8 @@
 The Pursuivant ones with a real place already (line_them_up, recant, silence_the_caster) keep it: fix only the fault. The rest lose the ray-and-cloud backdrop.
 His bow: A.bow3 / A.bowman; water: pourSheet, waterDrop; script: A.writ (never ruled dashes).
 ## Batch pv-b1 (14)
-1. pv_accusing_shot: from a gallery he looses a bolt with the writ pinned and streaming on its shaft; it nails the writ to the foe's breast. PLACE: court gallery.
-2. pv_asperges: close: he flicks the sprinkler; round drops burn small smoking holes in the foe's robe. PLACE: chapel porch.
+1. pv_accusing_shot: done.
+2. pv_asperges: done.
 3. pv_aspergill: one wide arc of flung drops comes down on a row of three foes; the sprinkler large in the near fist. PLACE: processional way.
 4. pv_bolt_after_bolt: four bolts already stand in the foe, the fifth on its way, empty strings of motion at his hands. PLACE: stair tower.
 5. pv_book_of_names: STILL: the great book on a stand, a quill in his gloved hand striking out a name in red; the struck line smokes. PLACE: record room.
@@ -14,7 +14,7 @@ His bow: A.bow3 / A.bowman; water: pourSheet, waterDrop; script: A.writ (never r
 10. pv_goats_foot_lever: close: the lever hooked on a real bow's string, his fists hauling it home. PLACE: bench in a gatehouse.
 11. pv_line_them_up: only: drop the pike head; thicken the bolt through all three.
 12. pv_no_sanctuary: he hauls a hung wayside shrine off its post by the rope, charms strung on it; the foes who hid there lose their cover. PLACE: crossroads in rain.
-13. pv_ordeal_by_fire: a foe's hand is held to a bar of glowing iron on a brazier; or the hot bar carried on tongs; no grid that reads as a window. PLACE: ordeal ground before a church.
+13. pv_ordeal_by_fire: he walks through a bed of glowing coals toward an armed foe that will not follow him, a hot bar carried on tongs before him; its guilt shows as its own robe begins to smoulder. PLACE: ordeal ground before a church, open sky.
 14. pv_overdraw: string drawn far back to his fist, prod bent past its line and cracking, splinters. PLACE: butts range.
 ## Batch pv-b2 (14)
 15. pv_pursuivants_writ: he unrolls a long scripted writ from a town hall step; foes in the crowd are the only ones without faces. PLACE: town square.
@@ -22,14 +22,14 @@ His bow: A.bow3 / A.bowman; water: pourSheet, waterDrop; script: A.writ (never r
 17. pv_set_the_pavise: he slams the pavise's foot down; the duelist crouches readable behind it; bolts strike the front. PLACE: siege trench.
 18. pv_show_your_hand: he kicks over a dressed altar table; the hidden poppet flies out of the foe's sleeve; bow side-on. PLACE: false chapel.
 19. pv_silence_the_caster: only: solid separate hands, the spell dying to smoke between them.
-20. pv_sprinkle_the_line: walking past four kneeling foes he flings one long sheet of drops along them. PLACE: riverside ford. (Keep apart from aspergill: other side, other angle.)
+20. pv_sprinkle_the_line: four armed foes come across the ford in line; walking the bank he flings one long torn sheet of drops along them. Nobody kneels. (Keep apart from aspergill: other side, other angle.) PLACE: riverside ford.
 21. pv_steady_hands: close: both hands lay a bolt in the groove; a drop of sweat; nothing shakes. PLACE: attic window over a street.
 22. pv_the_arbalest: he throws the cover off a huge steel arbalest on its stand. PLACE: tower armoury.
-23. pv_the_pricking: a foe's bared forearm held on the table, the needle at the mark. PLACE: examination room.
-24. pv_under_oath: a foe's solid hand pressed flat on an open book by his gauntlet; light bites it. PLACE: oath table.
+23. pv_the_pricking: nobody held. He holds a long silver needle up to the light, close to us; in its eye, tiny and sharp, stands the foe. PLACE: examination room by a window.
+24. pv_under_oath: an open book lies on a stand between them; the foe has struck its own hand on it and the page bites light into the palm; he only watches. PLACE: oath table.
 25. pv_vow_of_silver: STILL: a silver bolt lies across an open scripted book, its shadow under it. PLACE: altar with a candle.
 26. pv_watchful: he sits awake by one clean candle, bow across his knees; the shutters show eyes. PLACE: guest-house room.
-27. pv_wet_the_kindling: he throws a full bucket in one sheet over a stacked pyre; the foe's torch dies. PLACE: square with a stake.
+27. pv_wet_the_kindling: NO stake. A foe with a torch is about to light a thatched house; he throws a full bucket in one sheet over torch and thatch. PLACE: village street at night.
 28. pv_writ_of_accusation: he nails a scripted writ to a door by a dagger; the foe's own shadow is on the wood. PLACE: house door at night.
 ## Batch el-b1 (12): attuned ones in all versions (cat "attuned" in cards.json)
 1. el_afterglow: he warms his course-lit hands over the last coals of a brazier seated on the floor; they glow with {C}. PLACE: guardhouse.
@@ -40,8 +40,8 @@ His bow: A.bow3 / A.bowman; water: pourSheet, waterDrop; script: A.writ (never r
 6. el_clouded_sight: he lifts a globe of clouded {C}; its light falls over four foes who grope. PLACE: foggy quay.
 7. el_count_the_colours: he tells beads of six colours on a string, foes behind counted by the same light. PLACE: cloister cell.
 8. el_crib_notes: he reads the script on his own forearm, sleeve pushed up, back to the wall while a foe passes. PLACE: school corridor.
-9. el_deep_cold: one rising crust of ice shuts a foe in to the eyes. PLACE: frozen well.
-10. el_flashover: he throws a torch into a room full of haze; it all goes at once. PLACE: tapestry room.
+9. el_deep_cold: the foe is wading in to attack and one rising crust of ice locks it to the breast, sword still up. PLACE: open frozen mere.
+10. el_flashover: NOT a room. Heat haze lies over a dry field; he throws a torch and the whole field front goes at once before charging foes. PLACE: stubble field at dusk.
 11. el_flung_ink: a big bristle brush flung out; one long uneven spatter of {C} across three foes. PLACE: painter's loft.
 12. el_frost_the_swing: a foe's whole sword arm, solid, crusts with ice in mid swing over him. PLACE: winter orchard.
 ## Batch el-b2 (11)

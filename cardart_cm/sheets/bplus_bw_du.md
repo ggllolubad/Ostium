@@ -25,24 +25,24 @@ All lose the ray-and-cloud backdrop for a real place, or (marked STILL) an objec
 1. du_all_in: full body behind it, rapier through the foe to the hilt, the robe folding round the blade, the point out of its back. PLACE: fencing hall.
 2. du_bloodmist "Blood Cup": he flings a stemmed cup of blood in three foes' eyes; an uneven fan of drops and mist. PLACE: banquet hall.
 3. du_bowl_passed_round "Leechcraft": black wet leeches, tapered and curling, on his bared forearm and the bowl's rim. PLACE: sick-room window.
-4. du_drag_them_up "Shackle": NO foe on a chain. He has snapped an open iron shackle on the foe's SWORD (blade and guard) and wrenches the weapon out of its hand by the chain. PLACE: dungeon stair.
+4. du_drag_them_up: done in urgent2.
 5. du_drag_to_the_block: done in the urgent batch (no rope).
-6. du_drain_the_bowl: he holds a plain rimmed bowl under the foe's opened wrist, blood filling it. PLACE: barber's back room.
+6. du_drain_the_bowl: he turns a thrust aside with a plain rimmed bowl and the same stroke opens the foe's sword arm: the blood sheets into the bowl. Both on their feet, foe armed. PLACE: barber's back room.
 7. du_duellists_eye "Master's Eye": over the foe's shoulder at his face, very close: one eye lit; in the foreground the weak seam at the foe's neck, sharp as he sees it. PLACE: duelling ground, mist.
 8. du_fall_back_in_guard "Buckler": a full foe blade glances off his buckler with a scrape of sparks as he gives ground. PLACE: quay steps.
-9. du_final_judgment: the foe kneels across a solid block, robe hanging; his blade comes down as a great bell swings above. PLACE: market square.
+9. du_final_judgment: NO kneeling, no block. High on a market cross he leaps down, blade in both hands, on an armed foe that looks up too late; a great bell swings above. PLACE: market square.
 10. du_find_the_gap: the foe wears plates; the point enters the one lit seam. Close. PLACE: tournament field.
-11. du_full_letting: one deep cut and the whole pour into a wide basin; no streak. PLACE: bath-house vault.
+11. du_full_letting: one deep cut across a charging foe; the whole pours down into the empty bath below it; no streak. Foe armed, upright. PLACE: bath-house, open roof.
 12. du_hot_iron: he draws a white-hot blade out of a brazier heaped with coals. PLACE: guardroom at night.
 ## Batch du-b2 (11)
 13. du_light_feet: he leaps over a full sweeping sword. PLACE: table-top in a hall.
-14. du_no_quarter: he throws the burning white flag down before a kneeling foe, blade at its hood. PLACE: hill fort.
+14. du_no_quarter: NO kneeling foe. He cuts the white flag in two on its staff as three armed foes come over the wall. PLACE: hill fort.
 15. du_open_guard "Invitation": a thrown gauntlet lies large in front, between the foe's feet and us; he waits, arms wide, across the floor. PLACE: courtyard at noon.
 16. du_pronounce_sentence "Verdict": he reads a curling lettered writ aloud from the bench; the foe before him, unbound, turns to flee. PLACE: court room.
 17. du_quickstep: his foot trail in dust shows him gone from under a falling axe and already behind it. PLACE: granary floor.
 18. du_ride_the_lightning: one bold bolt, him at the end of it, blade through the foe. PLACE: storm on a tower roof.
-19. du_serrated_rhythm "Bonesaw": a straight bow-saw with a real grip bites the foe's arm on a table. PLACE: ship's surgeon's cockpit.
+19. du_serrated_rhythm: "Bonesaw": in a fight: his saw-toothed blade is locked in the foe's axe haft and rips through wood and glove, sawdust and blood. No table. PLACE: ship's deck.
 20. du_two_blades_one_heart: close: rapier and dagger crossed before his face, light running down both. PLACE: chapel vigil.
 21. du_untouchable: three blades cut where he was; he bends away between them. PLACE: narrow bridge.
-22. du_weigh_the_wound: he lowers a lead weight on a thick cord into the foe's long wound, reading the depth. PLACE: surgeon's chamber.
+22. du_weigh_the_wound: the foe, wounded and still coming, is seen through the pans of a small brass balance he holds up: a lead weight in one, a drop of its blood in the other, and the blood is heavier. No cord. PLACE: surgeon's chamber.
 23. du_wipe_the_blade: from the waist: the blade slides home into the scabbard, a red cloth in the other hand, a fallen foe behind. PLACE: road at sunset.
