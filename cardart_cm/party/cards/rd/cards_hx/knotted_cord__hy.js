@@ -1,40 +1,14 @@
 'use strict';
-// Knotted Cord. Chain: the Hexweaver throws both arms up and pulls her knotted cord taut between her fists, over her
-// head -> a foe's cleaver comes down on it -> the blade bites into the seventh knot, the big one, and stops dead: the
-// cord dips under the blow and a few fibres spring from the knot, but nothing gets through (Block; Ward: "Seven knots,
-// and nothing gets through the seventh").
-// Anchors: her two fists (measured from the rig). The cord runs from fist to fist through the point where the blade
-// lands; the foe is placed FROM that point: its cleaver's tip stands in the seventh knot. The six small knots are spaced
-// along the cord's own length either side of it.
-// Layers: foe and its cleaver -> hero -> cord, knots (the seventh over the blade's tip) -> her fists again, over the
-// cord -> the cord's loose ends -> sprung fibres.
-const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_hx'), S = require('../surf'), { hy, f } = K;
-const CORD = { col: '#c9ae7e', dark: '#5a4024', lite: '#f2e0b4' };
+// Knotted Cord (hx-b1 2026-12-22). A rope-walk, by day. She has stepped in front of the alchemist with a thick cord pulled taut between her fists, one high, one low, at arm's length -> the foe's sword comes down across it and is stopped dead,
+// half sunk in the one fat knot. Anchor: the blade in the knot. Layers: walk -> alchemist -> her -> foe -> cord, back of the knot -> blade -> front of the knot -> fists.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), U = require('../parts_du2'), O = require('../parts_or2'), X = require('../parts_x1'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('knotted_cord', { land: [560, 250] }); P.inkDefs(C);
-  const sc = 1.3, o = { at: [338, 656], scale: sc, rot: 0, hide: ['pin', 'poppet'] };
-  const pose = { torso: -10, head: -18, upperarm_n: -150, forearm_n: 40, upperarm_f: 22, forearm_f: -62 };
-  const R0 = X.probe(pose, o), Fn = X.fist(R0, 'n'), Ff = X.fist(R0, 'f');
-  // where the blow lands: on the cord, nearer her far fist; the cord dips there
-  const tk = 0.66, K7 = [Fn[0] + (Ff[0] - Fn[0]) * tk, Fn[1] + (Ff[1] - Fn[1]) * tk + 15];
-  // the foe, from that point: the tip of its cleaver stands in the knot
-  const m = hy.foe(C, 'hack', { at: [0, 0], h: 560, measure: true });
-  const F = hy.foe(C, 'hack', { at: [K7[0] - m.blade[0] + 3, K7[1] - m.blade[1] - 3], h: 560 });
-  X.draw(C, pose, o);
-  // the cord: fist to fist through the knot, straight either side of it (it is pulled taut), its ends tucked in the fists
-  const pth = [Fn, K7, Ff], Lseg = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
-  S.rope(C, [Fn, X.lerp(Fn, K7, 0.5), K7], 10, Object.assign({ res: 4 }, CORD)); S.rope(C, [K7, X.lerp(K7, Ff, 0.5), Ff], 10, Object.assign({ res: 4 }, CORD));
-  // six small knots: four on the long side, two on the short, none under a fist
-  const a1 = X.deg([K7[0] - Fn[0], K7[1] - Fn[1]]), a2 = X.deg([Ff[0] - K7[0], Ff[1] - K7[1]]);
-  [0.19, 0.4, 0.57, 0.79].forEach((t, i) => X.knot(C, X.lerp(Fn, K7, t), [12, 13.5, 11.5, 13][i], a1 + [-8, 12, -14, 6][i], CORD));
-  [0.4, 0.72].forEach((t, i) => X.knot(C, X.lerp(K7, Ff, t), [13, 11.5][i], a2 + [14, -10][i], CORD));
-  // the seventh: twice the size, the blade's tip buried in it
-  X.knot(C, [K7[0], K7[1] + 3], 22, (a1 + a2) / 2 - 6, CORD);
-  // the loose ends hang from the bottom of each fist
-  for (const [Q, sg] of [[Fn, -1], [Ff, 1]]) { const tail = [[Q[0] + sg * 3, Q[1] + 20], [Q[0] + sg * 9, Q[1] + 58], [Q[0] + sg * 4, Q[1] + 98]]; S.rope(C, tail, 9, CORD); X.fray(C, [tail[2][0], tail[2][1] + 3], 90, 17); }
-  X.draw(C, pose, o, { only: ['hand_n'] }); X.draw(C, pose, o, { only: ['hand_f'] });
-  // fibres sprung from the seventh knot where the edge bit
-  for (const [dx, dy, an, L] of [[-16, -12, -150, 17], [-6, -19, -100, 14], [15, 16, 40, 16], [-18, 12, 165, 13]]) X.fray(C, [K7[0] + dx, K7[1] + dy], an, L);
-  if (process.env.HXDBG) console.warn('  HY knotted_cord: ' + ['Fn', Fn.map(Math.round), 'Ff', Ff.map(Math.round), 'K7', K7.map(Math.round), 'top', F.top.map(Math.round)].join(' '));
+  const C = hy.card('knotted_cord', { land: [640, 260] }), L = [760, 90], lit = '#ffecc4', gF = [706, 146], gN = [628, 392], kn = U.L2(gF, gN, 0.5), a = U.ang(gF, gN); X.ropeWalk(C);
+  const al = A.fig(C, { torso: 14, head: 10, thigh_n: 8, thigh_f: -14 }, { cls: 'alchemist', at: [176, 372], scale: 0.84, hide: ['flask'] }, { n: [250, 250], f: [262, 300] }); C.raw('<ellipse cx="190" cy="610" rx="120" ry="11" fill="#000" opacity="0.5" filter="url(#soft)"/>'); K.lit(C, () => al.draw(), { dx: 5, dy: 3, rim: '#ffecc4' });
+  const M = PV.cloak(C, { spine: [[1066, 640], [1060, 540], [1036, 430], [996, 340], [946, 286]], k: 1.04, face: -1, head: -4, L, lit, eyes: 'slit', seed: 5, glow: 0.14, wind: 0.3 });
+  const o = { at: [430, 396], scale: 1.12, hide: ['pin', 'poppet'] }; U.feetShadow(C, [340, 540], 604); const R = U.fit(C, 'hexweaver', { torso: 8, head: 0 }, o, { n: gN, f: gF, feet: { n: [346, 584], f: [530, 584] } }); K.lit(C, () => R.draw(), { dx: 6, dy: 3, rim: '#ffecc4' });
+  U.ropeLine(C, [[gF[0] + 12, gF[1] - 32], gF, kn, gN, [gN[0] - 10, gN[1] + 24], [gN[0] - 14, gN[1] + 40]], 19); X.bigKnot(C, kn, a, 46, 'back'); const h = [900, 184], t = [584, 354]; W.sword(C, h, t, { w: 17 }); X.bigKnot(C, kn, a, 46, 'front');
+  PV.sleeve(C, [970, 350], [1016, 250], [h[0] + 22, h[1] - 8], 1.0, { col: M.col, rim: M.rim, op: 0.9, hand: null, drop: 0, lw: 3 }); PV.gripFist(C, [h[0] + 4, h[1] - 2], [h[0] - t[0], h[1] - t[1]], 1.04, { rim: '#ffecc4', op: 0.9 });
+  O.knockLines(C, [kn[0] + 14, kn[1] - 10], 52, 5); { const r = PV.rng11(5); for (let i = 0; i < 12; i++) { const g = -2.6 + r() * 2.2, q = 46 + r() * 50, x = kn[0] + Math.cos(g) * q, y = kn[1] + Math.sin(g) * q; X.line(C, [[x, y], [x + 8, y - 6 - r() * 6], [x + 16 + r() * 8, y - 2]], 2.4, '#d8bc84'); } } R.top(['hand_f']); R.top(['hand_n']);
   return C.svg();
 };

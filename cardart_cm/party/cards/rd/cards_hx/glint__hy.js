@@ -1,38 +1,16 @@
 'use strict';
-// Glint. Chain: the Hexweaver holds her rivet spectacles out at arm's length by the rivet that joins them, the glasses
-// hanging from her fist between her and a foe -> the foe looks into the glass -> the glass looks back harder: in each
-// lens its own hooded stare is thrown back at it, bigger and brighter -> a hard glint breaks off the rim, and its
-// splinters of light fly into the foe's eyes: it throws its arms up over its hood (Ward; Thorns).
-// Anchor: her near fist (solved straight out in front of her). The spectacles hang FROM it (trace point 'rivet' pinned
-// in the fist). The reflections are drawn inside each traced lens (trace/hx__glint.json: lensL, lensR), clipped to it; the
-// glint sits on the right lens's own rim, on the side toward the foe; the foe is placed from the lenses' height.
-// Layers: foe -> hero -> spectacles -> her fist again, over the rivet -> reflections -> glint and its splinters.
-const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_hx'), S = require('../surf'), { hy, f } = K;
+// Glint (hx-b1 2026-12-22). Sunset at a ruined gable. Up on the broken end of the wall she tips one round hand mirror to the low sun -> it comes off the glass as one hard white blaze down into the foe's hood -> the foe, club forgotten,
+// twists its head away and throws a sleeve across its eyes. Anchor: the mirror. Layers: country, sun -> foe -> wall -> her -> mirror -> beam -> fist.
+const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../parts_bw'), U = require('../parts_du2'), E4 = require('../parts_el4'), X = require('../parts_x1'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('glint', { land: [640, 300] }); P.inkDefs(C);
-  const sc = 1.24, o = { at: [196, 440], scale: sc, rot: 0, hide: ['pin', 'poppet', 'upperarm_f', 'forearm_f', 'hand_f'] };
-  const base = { torso: -20, head: -18, thigh_f: 24, shin_f: -24, thigh_n: 6, shin_n: -6 };
-  const near = X.reach(base, o, 'n', [520, 236], { sh: [-120, 0], el: [0, 85] }), Fn = near.c, pose = near.pose;
-  const id = 'glint', T = X.feats(id), gs = 0.33, sp = X.pinPlan(id, T.points.rivet, [Fn[0] + 5, Fn[1] + 7], -41, gs);
-  const LL = X.region(sp, 'lensL'), LR = X.region(sp, 'lensR'), cL = X.centroid(LL), cR = X.centroid(LR);
-  // the foe: its eyes level with the lenses, a little way off
-  const m = hy.foe(C, 'cower', { at: [0, 0], h: 500, measure: true });
-  const F = hy.foe(C, 'cower', { at: [cR[0] + 330 - m.head[0], cR[1] + 16 - m.head[1]], h: 500 });
-  X.draw(C, pose, o);
-  sp.put(C);
-  X.draw(C, pose, o, { only: ['hand_n'] });
-  // in each lens: the foe's own stare thrown back, larger: its hood as a dark shape, two eyes burning in it
-  const refl = (L, c, dx, k) => { const cid = 'ln' + C.id_(), rx = (Math.max(...L.map(q => q[0])) - Math.min(...L.map(q => q[0]))) / 2; C.def(`<clipPath id="${cid}"><path d="${X.D(L, true)}"/></clipPath>`);
-    const x = c[0] + dx * rx, y = c[1] + rx * 0.12, w = rx * 0.62 * k, er = rx * 0.14 * k;
-    C.raw(`<g clip-path="url(#${cid})"><path d="M${f(x - w)},${f(y + rx * 1.4)}C${f(x - w * 1.05)},${f(y - w * 0.4)} ${f(x - w * 0.7)},${f(y - w * 1.25)} ${f(x)},${f(y - w * 1.3)}C${f(x + w * 0.7)},${f(y - w * 1.25)} ${f(x + w * 1.05)},${f(y - w * 0.4)} ${f(x + w)},${f(y + rx * 1.4)}Z" fill="#120a16" opacity="0.86"/>`
-      + [-1, 1].map(sg => `<ellipse cx="${f(x + sg * w * 0.36 - w * 0.1)}" cy="${f(y - w * 0.36)}" rx="${f(er * 1.25)}" ry="${f(er)}" fill="${C.pal[3]}"/><ellipse cx="${f(x + sg * w * 0.36 - w * 0.1)}" cy="${f(y - w * 0.36)}" rx="${f(er * 2.2)}" ry="${f(er * 1.8)}" fill="${C.pal[3]}" opacity="0.28"/>`).join('')
-      + `</g>`); };
-  refl(LL, cL, 0.42, 0.8); refl(LR, cR, -0.06, 1.12);
-  // the glint: on the right lens's own rim, at the point of it nearest the foe's eyes; its splinters fly at those eyes
-  const aim = X.norm([F.head[0] - cR[0], F.head[1] - 6 - cR[1]]), g = LR.reduce((b, q) => ((q[0] - cR[0]) * aim[0] + (q[1] - cR[1]) * aim[1] > (b[0] - cR[0]) * aim[0] + (b[1] - cR[1]) * aim[1] ? q : b)), gp = [g[0] + aim[0] * 5, g[1] + aim[1] * 5 - 20];
-  X.glint(C, gp, 84, -22);
-  const eye = [F.head[0] - 26, F.head[1] + 2];
-  for (const [t0, t1, dy, w] of [[0.2, 0.52, -16, 3.4], [0.36, 0.74, 8, 4], [0.58, 0.9, -5, 3]]) X.splinter(C, [gp[0] + (eye[0] - gp[0]) * t0, gp[1] + (eye[1] - gp[1]) * t0 + dy], [gp[0] + (eye[0] - gp[0]) * t1, gp[1] + (eye[1] - gp[1]) * t1 + dy * 0.6], w);
-  if (process.env.HXDBG) console.warn('  HY glint: ' + ['near', near.a, near.b, near.d.toFixed(1), 'cL', cL.map(Math.round), 'cR', cR.map(Math.round), 'head', F.head.map(Math.round)].join(' '));
+  const C = hy.card('glint', { land: [640, 260] }), sun = [980, 330], L = sun, lit = '#ffd090', m = [500, 150], face = [770, 330]; X.gableRuin(C, { sun });
+  X.ruinWall(C, [[-30, 250, -20, 30], [-30, 226, 30, 80], [-30, 150, 80, 128], [-30, 104, 128, 178], [-30, 96, 178, 230], [-30, 110, 230, 282], [-30, 128, 282, 332], [-30, 150, 332, 384]], { L: sun });
+  // the beam: narrow at the glass, wide at the hood, hard-edged near its source and lost past the foe
+  { const id = 'gb' + C.id_(), a = [m[0] + 14, m[1] + 12]; C.def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${a[0]}" y1="${a[1]}" x2="840" y2="370"><stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="0.6" stop-color="#fff4cc" stop-opacity="0.6"/><stop offset="1" stop-color="#ffe8b0" stop-opacity="0"/></linearGradient>`); C.raw(`<path d="${U.D([[a[0] + 6, a[1] - 20], [868, 268], [812, 420], [a[0] - 12, a[1] + 22]])}" fill="url(#${id})"/><path d="${U.D([[a[0], a[1] - 8], [820, 306], [790, 366], [a[0] - 4, a[1] + 10]])}" fill="url(#${id})"/>`); }
+  const M = PV.cloak(C, { spine: [[850, 640], [858, 540], [860, 440], [836, 360], [800, 312]], k: 0.98, face: -1, head: -20, L: [560, 200], lit: '#fff0d0', eyes: 'shut', seed: 5, glow: 0.16, wind: 0.3, far: { el: [930, 470], wr: [958, 560], hand: 'open' } });
+  PV.sleeve(C, [826, 392], [740, 424], [752, 300], 0.96, { col: M.col, rim: '#fff4d8', op: 1, hand: 'fist', drop: 6, lw: 3.4 });
+  X.ruinWall(C, [[-30, 330, 452, 504], [-30, 392, 504, 556], [-30, 440, 556, 640]], { L: sun, seed: 8 }); W.rubble(C, 420, 620, 612, 34, { light: '#ffc890', L: sun, n: 16, size: 32, seed: 6 });
+  const o = { at: [226, 286], scale: 0.86, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 8, head: 6 }, o, { n: [250, 262], f: [414, 172], feet: { n: [176, 436], f: [290, 436] } }); U.feetShadow(C, [180, 300], 452, 0.8); K.lit(C, () => R.draw(), { dx: 7, dy: 2, rim: '#ffe0a0' });
+  PV.halo(C, m, 130, 0.7, '#fffbe0'); { const H = E4.handMirror(C, m, 74, 48, 52, 44); H.inside(() => { C.raw(`<rect x="${m[0] - 80}" y="${m[1] - 80}" width="160" height="160" fill="#f0a860"/><rect x="${m[0] - 80}" y="${m[1] + 20}" width="160" height="80" fill="#6a3c34"/>`); PV.halo(C, m, 90, 1, '#fff0c0'); }); H.frame(); } { const g = [m[0] + 10, m[1] + 8]; C.raw(`<ellipse cx="${g[0]}" cy="${g[1]}" rx="34" ry="32" fill="#ffffff" filter="url(#soft)"/><ellipse cx="${g[0]}" cy="${g[1]}" rx="20" ry="19" fill="#ffffff"/>`); for (const [a, l, w] of [[-74, 96, 6], [106, 70, 5], [18, 60, 5], [198, 52, 4]]) { const t = a * U.D2, n = [-Math.sin(t), Math.cos(t)]; C.raw(`<path d="M${f(g[0] - n[0] * w)},${f(g[1] - n[1] * w)}L${f(g[0] + Math.cos(t) * l)},${f(g[1] + Math.sin(t) * l)}L${f(g[0] + n[0] * w)},${f(g[1] + n[1] * w)}Z" fill="#fffbe8" opacity="0.9"/>`); } } R.top(['hand_f']);
   return C.svg();
 };

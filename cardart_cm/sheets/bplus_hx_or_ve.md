@@ -24,22 +24,22 @@ All lose the ray-and-cloud backdrop for a real place. The hero does the thing, w
 20. ring_the_bell "Clapper": a huge church bell on its beam; she hauls the clapper by a cord to strike it. PLACE: belfry.
 21. rushlight: a rushlight held to a foe's hood: cloth scorches, its face lit from below. PLACE: smoky cottage.
 ## Batch hx-b3 (10)
-22. scapegoat: a goat skull jammed down over the foe's hood, red rag tied to a horn, she drives it off with a switch. PLACE: village edge, desert track.
+22. scapegoat: a goat skull jammed down over the foe's hood, red rag tied to a horn; it blunders off into the waste while she shuts the gate behind it. No switch, no rope. PLACE: village gate, desert track.
 23. silver_lie: a mirror-bright salver shows the foe crowned; behind it she lifts its own shield away. PLACE: dining hall.
 24. sin_eater: she bites into a crusted loaf laid on the breast of the lying alchemist, dark stuff going from him into it. PLACE: laying-out room.
 25. sour_milk: she flings a pail of curdled milk: sheet, curds, drips, over a foe and its neighbours. PLACE: dairy.
 26. toll_the_hour "Curfew": a big cast bell seen from below, round mouth, clapper; under it the lights of a street go out one by one and a foe with them. PLACE: town at nightfall.
 27. turn_the_glass "Glamour": a painted mask fitted to the foe's face; it strikes the wrong foe. PLACE: carnival stage.
 28. weeping_sores: raw open sores down a foe's bared flank; she draws the bandage off. PLACE: leper gate.
-29. whipping_boy: she lashes a straw boy tied to a post; the same stripes open and smoulder on the foe. PLACE: schoolroom.
+29. whipping_boy: NO post, no lash on a figure. She beats a big straw doll over a table edge with a carpet-beater, straw flying; the foe across the room doubles up at each blow, seams of its robe bursting with straw-coloured light. PLACE: schoolroom.
 30. whispered_name: her lips at the ear of a doll held large; the foe far down the hall turns as if called. PLACE: empty hall.
 31. witching_hour: she strikes the last stroke on a standing clock with her staff; moon in the window, three foes caught in the doorway. PLACE: farmhouse stair.
 ## Batch or-b1 (10)
-1. or_accelerate "Whip": a long tapering whip cracks round the foe's sword wrist; companions surge past. PLACE: post road.
+1. or_accelerate "Whip": a long tapering whip cracks round the foe's raised SWORD and jerks it aside; companions surge past. The lash never touches the foe. PLACE: post road.
 2. or_blind_spot: a cloak and hat stand like a person and take the axe; the duelist, stooped low, is already out by the other side. PLACE: coat-hung passage.
 3. or_candle_both_ends: a round waxy candle held level, small wick flames at both ends, wax running over her fingers. PLACE: study before dawn.
 4. or_collapse: a foe, its shape still clear, folds and is dragged into a black hole at its own breast. PLACE: observatory floor.
-5. or_cut_the_cord "Cut Short": great shears, fingers in their loops, close on the red thread from which a foe hangs like a puppet. PLACE: puppet loft.
+5. or_cut_the_cord: done in the urgent batch (the Fate's thread).
 6. or_dread_vision: she throws her cloak wide and its night lining shows the foe its own burial. PLACE: hill grave.
 7. or_eclipse: a black sun; real shadow sweeps over three foes, light left only on their edges. PLACE: standing field at noon.
 8. or_entrails: a foe laid on a slab, cloth sagging, contact shadow; she reads what lies in a dish. PLACE: haruspex's temple.
@@ -55,7 +55,7 @@ All lose the ray-and-cloud backdrop for a real place. The hero does the thing, w
 17. or_reading_the_knots: one bold knot works itself round the foe's body as she ties it small in her hands. PLACE: net loft.
 18. or_spent_candles: a floor of guttered candles, smoke drifting over two sleeping companions near us. PLACE: vigil chapel.
 19. or_spill_the_ink: an ink bottle knocked over a map, black with a red edge, runs toward small figures drawn on it. PLACE: map table.
-20. or_stall: a rope thrown taut from a post to the foe's raised wrist, her heel on the end. PLACE: cattle pen.
+20. or_stall: a rope thrown round the foe's CLEAVER, not its wrist, pulled taut to a post, her heel on the end. PLACE: cattle pen.
 ## Batch or-b3 (10) + Vessel (5)
 21. or_starlit_ward "Starlight": a big star lantern raised over the bulwark; starlight falls and pools on him. PLACE: mountain hut.
 22. or_stopped_clock: her finger stops a great pendulum; the foe hangs in mid swing. PLACE: hall of a long-case clock.

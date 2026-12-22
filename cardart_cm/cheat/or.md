@@ -44,6 +44,7 @@
   Slicing a figure sideways for a stutter = a broken screen: use whole solid copies, each with its own rim colour. Clock numerals get muddled: plain bars, double at 12, 3, 6, 9. A brass bob with a boss in its middle = a cymbal.
 
 ## Urgent batch, 2026-12-22 (dread_vision, cut_the_cord): parts_x1.js
-- Places: hillGrave, puppetLoft (cam). Things: openCoffin (who lies in it drawn by fn), shears (rings under the fists: put `up` / `dn` rings where the arms reach, then R.topF / R.topN), toy (horse, bird, fish), wristRope.
+- Places: hillGrave, spinRoom (cam). Things: openCoffin (who lies in it drawn by fn), shears (rings under the fists: put `up` / `dn` rings where the arms reach, then R.topF / R.topN), ashAway (a figure going to ash from the feet up).
+- NOT for foes: puppetLoft, wristRope (foes strung up or bound are out, FAULTS 12).
 - A picture inside cloth: clip to the cloth, draw it bright, then long soft folds over it. Foe seen from behind close up (rear: true, both sleeves drawn after) is a good way to look with it.
 - Shears must end short of the hood: over the face they read as stabbing. Stances used: cloak flung wide, far arm out; two fists in shear rings.

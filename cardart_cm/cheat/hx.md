@@ -37,3 +37,11 @@
 - Stances used: leaning back on a level staff; letting go, arm low; organ held, both hands on it; hugging a shell, mouth in it; down-haul on a rope from a parapet; leaning back on a cord, fists at the chin.
 - Wrong reads caught: a staff held at the hip toward a foe = crude (fists at the breast, staff sloping down); a foe's hand with one finger up (`point`, seen from the back) = a rude gesture (use open); a rope's tail hanging before her skirt or between legs = crude (carry it off to one side or leave it out);
   small crustSore = coins or lemon slices (use blotch); hood lying level = eyes one over the other (keep the spine's last piece above 45 deg); hoods seen from behind along the bottom edge = rounded posts (show faces, shoulders, an arm); body() on square blocks = lit boxes (use block).
+## Batch hx-b1, 2026-12-22 (11 cards; things and places in parts_x1.js)
+- Places used once each: threshBarn (cam), armourYard, innRoom, sideChapel, bogHut, yewYard, gableRuin + ruinWall, barrowChamber, ropeWalk (cam), limeWall, longGallery (cam).
+- Things: ashHeap (along any line), silverShield and tallGlass (fn draws the reflection), tallyStick (deep notches, thumb-blood), payShade (shadow with a hand out), snuffer, blackArm (a rig arm turned black, its drawing kept), graveSlab (cutL carves on its top), handPrint, bigKnot (back, blade, front), goldCrown, antlerComb, clayPot, goldRing, sheaf, helm, tableTop.
+- Stances used: sprinkling from a standing stoop; behind a shield; two-handed smash over a table; leaning on a book, snuffer out; arm sunk in a breast; bent over a slab, candle down; on a wall, mirror out; lifting a crown; cord high and low; hand coming off a hood; both arms round a frame.
+- Her skirt's loose strip beside a raised thigh: pose skirt: 14 to 24 tucks it in.
+- A reflection must share the blade: draw the same cleaver twice, clipped at the glass. Mirror a foe's drawing about the point of contact.
+- Wrong reads caught: strands wrapped round an arm = tentacles (use veinTree under and past the elbow); a white disc with rays = a star, no mirror (show the frame, small glare inside); hand prints from square blocks = bricks (rounded pads); a tall candle under a pointed snuffer = crude (short and thick);
+  whelk mouth with big ridges = teeth in a jaw (fine short ones).

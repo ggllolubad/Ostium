@@ -1,36 +1,14 @@
 'use strict';
-// Silvered Shield (backed_with_silver). Chain: the Hexweaver braces behind a kite shield whose face she has backed with
-// silver -> silver thorns stand out all round its rim -> a foe's cleaver comes down on the shield and stops, and the
-// foe's wrist is torn on the thorns ("A mirror is only glass until you back it.").
-// Anchor: the shield's traced face and rim (trace/hx__backed_with_silver.json). The silver is laid inside the traced
-// face, the boss on its traced centre, the thorns along the traced rim line pointing out of it; the foe is placed so
-// that its blade lands on the rim's upper right (fitted so its feet stay on the floor); her far fist is solved onto the shield's left rim.
-// Layers: hero -> shield -> silver face and boss -> thorns -> her far fist on the rim -> foe -> steel cleaver -> the
-// glint at the bite.
-const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_hx'), { hy, f } = K;
+// Silvered Shield (hx-b1 2026-12-22). An armourer's yard by day. She has thrown herself before the duelist with a shield polished like water, both arms and a shoulder behind it -> the foe's cleaver comes down on it and meets its own
+// reflection edge to edge, the foe's face behind it. Anchor: where the two edges meet. Layers: yard -> duelist -> her -> shield, reflection -> foe -> cleaver -> its fist.
+const K = require('../r2kit'), PV = require('../parts_pv'), HX = require('../parts_hx'), U = require('../parts_du2'), O = require('../parts_or2'), X = require('../parts_x1'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('backed_with_silver', { land: [620, 220] }); P.inkDefs(C);
-  const SH = X.feats('backed_with_silver'), ss = 0.37, sa = -10;
-  const sp = X.pinPlan('backed_with_silver', SH.points.c, [575, 372], sa, ss);
-  const face = X.region(sp, 'face'), rim = X.region(sp, 'rim'), out = X.region(sp, 'out');
-  // the rim point the blade lands on: the rim's highest point right of the centre
-  const tr = rim.filter(q => q[1] < sp.cp[1] - 50 && q[1] > sp.cp[1] - 110).sort((p, q) => q[0] - p[0])[0];
-  // her: braced behind it, knees bent, leaning into it; far fist on the shield's left rim
-  const lr = rim.filter(q => Math.abs(q[1] - (sp.cp[1] - 30)) < 40).sort((p, q) => p[0] - q[0])[0];
-  const sc = 1.1, o = { at: [285, 400], scale: sc, rot: 0, hide: ['poppet', 'pin'] };
-  const base = { torso: 14, head: -18, thigh_n: -40, shin_n: 44, thigh_f: 26, shin_f: 10 };
-  const far = X.reach(base, o, 'f', [lr[0] + 6, lr[1]], { sh: [-80, 220], el: [-130, 120], step: 3 });
-  const near = X.reach(far.pose, o, 'n', [sp.cp[0] - 20, sp.cp[1] + 20], { sh: [-160, 60], el: [-120, 120], step: 3 }), pose = near.pose;
-  X.draw(C, pose, o);
-  sp.put(C);
-  X.silverFace(C, face, sp.cp, 42);
-  // the foe: hacking down from the right, its blade on the top right of the rim
-  const Fo = hy.foeAt(C, 'hack', 'blade', [tr[0] + 4, tr[1] + 10], { h: 500, fit: true, feet: 612 });
-  const fu = X.norm([Fo.hand[0] - Fo.elbow[0], Fo.hand[1] - Fo.elbow[1]]), cl = X.steelCleaver(C, Fo.hand, fu, 1, Fo.s * 1.1);
-  const th = X.thorns(C, rim, 48, 30);
-  X.draw(C, pose, o, { only: ['hand_f'] });
-  // the blow stopped dead on the rim: a hard glint where steel meets silver
-  X.glint(C, cl.bite, 46, -30);
-  if (process.env.HXDBG) console.warn('  HY backed_with_silver: far ' + far.d.toFixed(1) + ' near ' + near.d.toFixed(1) + ' tr ' + tr.map(Math.round) + ' bite ' + cl.bite.map(Math.round) + ' lr ' + lr.map(Math.round));
+  const C = hy.card('backed_with_silver', { land: [640, 260] }), L = [700, 60], lit = '#fff0d0'; X.armourYard(C); U.feetShadow(C, [120, 250], 590);
+  const D = U.fit(C, 'duelist', { torso: 20, head: 6, cape: 12 }, { at: [180, 400], scale: 0.9, hide: ['rapier', 'dagger'] }, { n: [262, 330], f: [270, 270], feet: { n: [110, 560], f: [250, 560] } }); K.lit(C, () => D.draw(), { dx: 5, dy: 3, rim: '#fff0d0' }); U.rapier(C, [262, 330], 100, 200, { k: 0.9 }); D.top(['hand_n']);
+  const o = { at: [436, 396], scale: 1.12, hide: ['pin', 'poppet'] }; U.feetShadow(C, [350, 520], 604); const R = U.fit(C, 'hexweaver', { torso: 12, head: 0 }, o, { n: [622, 366], f: [634, 262], feet: { n: [350, 584], f: [520, 584] } }); K.lit(C, () => R.draw(), { dx: 6, dy: 3, rim: '#fff0d0' });
+  const hit = [758, 226], w = [872, 180], u = [-0.94, 0.34], Fo = { spine: [[1016, 640], [1012, 530], [992, 420], [964, 330], [920, 278]], k: 1.04, face: -1, head: 4, L, lit, eyes: 'slit', seed: 5, glow: 0.14, wind: 0.2 };
+  X.silverShield(C, [704, 330], 104, 196, () => { C.raw('<g transform="translate(1502,0) scale(-1,1)" opacity="0.92">'); PV.cloak(C, { ...Fo, k: 0.74, spine: [[880, 620], [878, 540], [868, 450], [850, 390], [822, 350]], shadow: false, lit: '#d8ecf8' }); HX.steelCleaver(C, [846, 206], u, -1, 0.95); C.raw('</g>'); }); 
+  const M = PV.cloak(C, Fo); const cl = HX.steelCleaver(C, w, u, -1, 1.12); U.LOG('bite ' + JSON.stringify(cl.bite) + ' edge ' + JSON.stringify(cl.edge)); PV.sleeve(C, [958, 340], [990, 236], [w[0] + 26, w[1] - 6], 1.0, { col: M.col, rim: M.rim, op: 0.9, hand: null, drop: 0, lw: 3 }); PV.gripFist(C, w, u, 1.0, { rim: '#fff0d0', op: 0.9 });
+  O.knockLines(C, hit, 14, 5); PV.halo(C, hit, 80, 0.7, '#ffffff');
   return C.svg();
 };

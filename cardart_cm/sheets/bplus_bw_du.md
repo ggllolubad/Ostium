@@ -25,8 +25,8 @@ All lose the ray-and-cloud backdrop for a real place, or (marked STILL) an objec
 1. du_all_in: full body behind it, rapier through the foe to the hilt, the robe folding round the blade, the point out of its back. PLACE: fencing hall.
 2. du_bloodmist "Blood Cup": he flings a stemmed cup of blood in three foes' eyes; an uneven fan of drops and mist. PLACE: banquet hall.
 3. du_bowl_passed_round "Leechcraft": black wet leeches, tapered and curling, on his bared forearm and the bowl's rim. PLACE: sick-room window.
-4. du_drag_them_up "Shackle": both fists haul a chain; a foe is dragged up a stair by its wrist. PLACE: dungeon stair.
-5. du_drag_to_the_block "Headsman's Block": he hauls the foe down by a rope at its neck to a huge scarred block with the axe in it. PLACE: scaffold.
+4. du_drag_them_up "Shackle": NO foe on a chain. He has snapped an open iron shackle on the foe's SWORD (blade and guard) and wrenches the weapon out of its hand by the chain. PLACE: dungeon stair.
+5. du_drag_to_the_block: done in the urgent batch (no rope).
 6. du_drain_the_bowl: he holds a plain rimmed bowl under the foe's opened wrist, blood filling it. PLACE: barber's back room.
 7. du_duellists_eye "Master's Eye": over the foe's shoulder at his face, very close: one eye lit; in the foreground the weak seam at the foe's neck, sharp as he sees it. PLACE: duelling ground, mist.
 8. du_fall_back_in_guard "Buckler": a full foe blade glances off his buckler with a scrape of sparks as he gives ground. PLACE: quay steps.
@@ -38,7 +38,7 @@ All lose the ray-and-cloud backdrop for a real place, or (marked STILL) an objec
 13. du_light_feet: he leaps over a full sweeping sword. PLACE: table-top in a hall.
 14. du_no_quarter: he throws the burning white flag down before a kneeling foe, blade at its hood. PLACE: hill fort.
 15. du_open_guard "Invitation": a thrown gauntlet lies large in front, between the foe's feet and us; he waits, arms wide, across the floor. PLACE: courtyard at noon.
-16. du_pronounce_sentence "Verdict": he reads a curling lettered writ aloud to a foe held in a dock. PLACE: court room.
+16. du_pronounce_sentence "Verdict": he reads a curling lettered writ aloud from the bench; the foe before him, unbound, turns to flee. PLACE: court room.
 17. du_quickstep: his foot trail in dust shows him gone from under a falling axe and already behind it. PLACE: granary floor.
 18. du_ride_the_lightning: one bold bolt, him at the end of it, blade through the foe. PLACE: storm on a tower roof.
 19. du_serrated_rhythm "Bonesaw": a straight bow-saw with a real grip bites the foe's arm on a table. PLACE: ship's surgeon's cockpit.
