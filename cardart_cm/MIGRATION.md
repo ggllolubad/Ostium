@@ -7,20 +7,25 @@
 > logical groups; prune after every shipment. Report only big milestones.
 
 
-## 0000. Session 7 (2026-12-21/22, overnight): where it stands
-- DONE and live: every B and C card of Alchemist, Bulwark, Vessel, Duelist, Oracle, Hexweaver, shared; Elementalist all 35.
-- DONE too: the 21 Elementalist cards of sheets/el_unshipped.md (all live in every course), Alchemist batch al-b1.
-- NOW: sheets/urgent.md (live cards with a loaded or crude reading, or graded B/C on a second look).
-- THEN: the B+ cards, from the director's picture lists (each batch 10-14 cards, places named): sheets/bplus_al.md, bplus_bw_du.md, bplus_hx_or_ve.md, bplus_pv_el.md.
-  Order: al-b1..b3, bw-b1/b2, du-b1/b2, hx-b1..b3, or-b1..b3 + vessel, pv-b1/b2, el-b1/b2. When these are done: the Billman (new redraws may start).
+## 0000. Session 7 (2026-12-21/22, overnight): where it stands (updated 05:15 PT, 12-22)
+- DONE and live: every B and C card of every calling; the ALCHEMIST is finished; sheets/urgent.md and sheets/urgent2.md (cards that recalled lynching, slavery,
+  a gas chamber or were crude) are finished; Hexweaver batch hx-b1.
+- LEFT in QUEUE.tsv: only B+ cards: Bulwark 18, Duelist 21, Hexweaver 13, Oracle 26, Pursuivant 26, Vessel 5, Elementalist 7. Every one has a picture written:
+  sheets/bplus_bw_du.md, bplus_hx_or_ve.md, bplus_pv_el.md (already rewritten under the new hard stops). Skip the lines marked done and ids no longer in the queue.
+  Order: bw-b1 (being drawn, helper11), bw-b2, du-b1/b2, hx-b2/b3, or-b1..b3 + vessel, pv-b1/b2, the 7 Elementalist. Then the Billman (new redraws may start).
+- WAITING FOR COLE: sheets/for_cole.md (witch-hunt cards, card names, the Oracle's chest dial, 17 pillar-shaped foes, self-cutting cards, the old frost burst on 37
+  Elementalist cards). Do not touch those without his answer.
+- HARD STOPS (FAULTS 11 to 13): the foes are BLACK HOODED FIGURES. Nothing may hang, noose, bind, haul, whip, brand, drown or shut them in, or line them up to be shot; no foe
+  near a rope, chain or whip at all (at 117 px it reads as hauled); no burning cross; no figure beside an oven; no gas in a closed room. Foes are armed and fighting.
+  Crude: bare upright forearm (use elbowSleeve), fists on upright shafts near a face, anything pale and rounded at lap height. Judge every card at 117 px too.
 - What works: a full REDRAW in a real place from a two-line picture written by the director; no plan step. About two thirds pass (A-) first time, the rest after one round
-  of named faults. Two or three batches per helper, then a fresh one (~600-700k tokens). The reviewer stays warm; address her by agent id after a restart.
-- Blind sets: `python3 sheets/audit/blind.py <round> B:id ... G:id ...` (id@course for an element version) -> /tmp/bl/<round>_N.jpg.
+  of named faults. One batch of 10-13 and its fixes (about 600k tokens) per helper, then a fresh one. The reviewer stays warm; if a restart loses her, give a fresh one REVIEW_BRIEF.md.
+- Blind sets: `python3 sheets/audit/blind.py <round> B:id ... G:id ...` (id@course for an element version) -> /tmp/bl/<round>_N.jpg. To look: `sheets/mix.py code:id ...` -> /tmp/pp/m_N.jpg.
 - Ship: done.py out/<B> ids; ship.py ids (ALWAYS name ids); mkimport.py (new files need .import); artcheck.py; commit with Patch-Note; push; prune.py.
 - Attuned Elementalist cards (cat "attuned" in cards.json): plain file (= fire) + six versions, `rb.sh el '<id>@<course>'`, `sheets/versions.py <ids>` + `sheets/pairs_v.py <ids>` to look.
-- Hard stops learned tonight (FAULTS 11 and 12): crude stagings; real runes, hate symbols, salutes. Marks for the courses: RUNES in parts_el.js (our own).
-- Tools: parts_bw `him`, parts_vs2 `monk`, parts_du2 `fit`, parts_el2 `mage` and the course kit, parts_el3 `cam` (projected places), cheat sheets al, bw, vs, du, hx, or, el2.
-- Question that catches most faults: "what animal, plant, tool or object could this effect be?"
+- Marks for the courses: RUNES in parts_el.js (our own). Tools: parts_bw `him`, parts_vs2 `monk`, parts_du2 `fit`, parts_el2 `mage` and the course kit, parts_el3 `cam`
+  (projected places), parts_al2/al3 (places, fire, glass), parts_x1/x2 (tonight's restages: crane, horses, pool, market hall, lane). bw_pine_and_iron needs party/cards/rd/x2_obj/.
+- Question that catches most faults: "what animal, plant, tool, body part or sign could this effect be?"
 
 ## 000. Next step (2026-12-21, 20:00, end of session 6)
 - The Pursuivant has nothing below B+ (28 cards keep one named fault each). Left in QUEUE.tsv: 124 at B or C (Alchemist 33,
