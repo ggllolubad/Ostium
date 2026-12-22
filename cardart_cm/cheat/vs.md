@@ -21,3 +21,5 @@
 - Things: ewer, stoneBowl, reliquary, thurible (censer), curfew, sticks, log, mouthOrgan, bolt, arrowBreak, crack. Places used once: baptistery, templeSteps, siegeCloister, aisle, guestHearth, lampWard, threshFloor,
   winterWood, snowHut, hilltop, altar; dark cell (stoneRoom).
 - Wrong reads caught: blanket with three slashes = loaf; coals with a pale dot = eyes; long softGas with few lobes = green beads (n 80); blazeAlong on a long thin path = thorn branch (use PV.flames laid over by the wind); even blue stripes = bars.
+- 2026-12-21, last five (parts_du2): `lightFall` / `lightPool` / `lightSplash` (his grace running like water), `fireFall` (poured fire: torn tongues, no outline), `censer` (foot, bowl, peaked pierced lid; slots as leaves: arched ones read as letters D and B),
+  `breath` (a thin breath). A palm laid on a head from the front always hides the face: use the shoulder.

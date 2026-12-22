@@ -28,3 +28,5 @@
 - Places used once each: stable, hilltop at midsummer, spinLoft, stoneRing, corridor, countingHouse.
 - Wrong reads caught: torn strips under a flying shade = a dragon's legs; round shiny sores = wax seals or roses; dark chips = leaves or bats (pale slivers); short ember ticks on logs = arrows; a thumb laid over the palm with a square end = pasted on (draw it under the palm);
   a halo over a foe's breast makes it see-through (0.36 at most).
+- Second look: strength drawn out of an arm = `U.fibre` strands that run along the sleeve and fall in with each other (converging spokes read as a rake, crab or spider). A thing pulled through an opening: draw it twice, clipped each side of the near rim (bind_the_fear).
+  `U.gush` = thin vomit or water thrown in one arc, no outline.

@@ -33,3 +33,12 @@
   foot bboxes sit ~300 px below the hem at scale 1: place by foot/shin only. S.knot reads as a bead: use cordKnot.
 - Used: crouch x2 (limit), face-to-face two-shot x2 (limit).
 - More passed references: or_red_knot.png, or_scarlet_line.png, or_spill_the_ink.png.
+## Repair batch, 2026-12-21: use parts_or2.js
+- `O.orac(C, 'oracle' | 'oracle_augur' | 'oracle_chronomancer' | 'oracle_fatebinder', { torso, head }, { at, scale, mirror, hide }, { n, f, open: 'n'|'f'|'nf', wn, wf, off })`: both arms real and exact (the rig has no far upper arm: the far one is the near
+  arm's drawing on the far shoulder, darker). It hides robe_front, hourglass and staff itself. At scale 1: hips at `at`, head top -300, near shoulder (-34, -138), a fist reaches about 178, sole +300. R.draw(), R.topN() / R.topF(), R.F.top(['hand_n']) = the far hand alone.
+- `palm(C, wrist, deg, k, { skin, spread, curl, flip })` = an open bare hand for anybody (used for the Hexweaver too: hide hand_n / hand_f and draw it at R.J('hand_n')).
+- Birds: `bird(C, middle, deg, length, 'shrike' | 'magpie', { near, far wings, tail, feet, head, gape, inBeak })`, real layered feathers. `wing` and `feather` alone for others.
+- Things: thorn, thornLimbs, prey, waterBasin (inside(fn) draws a reflection), redThread, wound, snarl, cutLetter + redLetter, desk, quillPen, gear, pendulum, lever, handBell, ring, fieldDrum, knuckle, pouch, stoneJar, muckBurst.
+- Places used once each: heath, wellHouse, crossroads, loomRoom, scriptorium, clockTower, plagueStreet, tent, demijohns (cellar).
+- Wrong reads caught: muck in tapering streaked jets from one point = lettuce or celery; five lobes = a glove; one long lobe = a dinosaur's neck. Use a lumpy mass with bubbles, sticky strings and loose gobs. A torn jar rim in even zigzags = an egg hatching or teeth.
+  Slicing a figure sideways for a stutter = a broken screen: use whole solid copies, each with its own rim colour. Clock numerals get muddled: plain bars, double at 12, 3, 6, 9. A brass bob with a boss in its middle = a cymbal.

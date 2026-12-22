@@ -1,43 +1,15 @@
 'use strict';
-// Shrike. Chain: the Augur (seen close, her head at the lower right, lifted) has spent every omen -> her shrike, the
-// butcher bird, dives from her across the dark, every knucklebone from her pouch tumbling in its violet wake -> it
-// drives its beak into the foe's breast -> the foe is thrown back, bleeding (spend all Omen, deal more per Omen spent).
-// Anchor: the foe's own drawn outline. The impact point is on its front edge at chest height (O.spanAt on hy.foe's
-// outline); the bird is pinned by its traced beak tip (trace/or__or_fulfil_the_omen.json: the bird alone without its
-// perch twig and legs, clipped to that outline) a little inside that point, turned so its body runs back up along the
-// line it dived down; the wake continues that line back toward her.
-// Layers: floor -> the foe (thrown back) -> the wake and the bones in it -> the shrike (clipped to its traced outline)
-// -> the foe's breast again over the beak's tip (clip: the outline, near the tip) -> the wound, blood flung and running
-// -> the Augur's head and shoulders, close, at the lower right.
-const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), O = require('../parts_or'), CK = require('../../card_kit'), { hy, f, smooth } = K;
+// Fulfil the Omen, "Shrike" (repair 2026-12-21). A lone thorn tree on a heath, small prey already hung on it. The crow-wife's arm goes up and out -> the omen comes as a
+// huge grey shrike, black-masked, wings wide -> its claws in the foe's breast, it drives him backward on to the long thorns, which come out through him.
+// Anchor: the foe's breast. Layers: heath, tree, its prey -> foe -> thorn points through him -> crow-wife -> shrike.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), O = require('../parts_or2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const id = 'or_fulfil_the_omen', F = O.feats(id);
-  const C = hy.card(id, { land: [470, 280] }); P.inkDefs(C);
-  O.flags(C, 400, { vp: [560, -300], lp: [380, 580], lr: 520, col: '#5e5652', lop: 0.4 });
-  // the foe at the left, facing right (toward her), thrown back by the strike
-  const fo = { at: [330, 612], h: 520, flip: true }, Fm = hy.foe(C, 'recoil', Object.assign({ measure: true }, fo)), pg = O.foePoly(Fm);
-  hy.foe(C, 'recoil', fo); P.ground(C, fo.at[0], 120, 610, 0.5);
-  const cy = Fm.chest[1] + 10, sp = O.spanAt(pg, cy), hit = [sp[1] - 5, cy];   // its front (right) edge, a little in
-  // the dive: from the upper right down to the hit; the bird's body runs back up along it
-  const dir = O.norm([1, -0.62]), L = 340, sc = L / Math.hypot(F.points.tail[0] - F.points.beak[0], F.points.tail[1] - F.points.beak[1]);
-  const H = O.along(id, F.points.beak, F.points.tail, hit, O.ang([0, 0], dir), L);
-  // the wake: a violet-dark streak running back from the tail toward her, the spent knucklebones tumbling in it
-  const tail = H.at(F.points.tail), trk = []; for (let k = 0; k <= 10; k++) trk.push([tail[0] - dir[0] * 60 + dir[0] * k * 46, tail[1] - dir[1] * 60 + dir[1] * k * 46 + Math.sin(k * 0.5) * 6]);
-  O.wake(C, trk, 90, '#4a2264', { lines: 4, op: 0.85, lite: '#c8a8ec' });
-  for (const [t, a, k] of [[0.18, 30, 1.6], [0.34, -60, 1.45], [0.5, 110, 1.3], [0.66, 10, 1.15], [0.8, -120, 1.0]]) { const q = trk[Math.round(t * 10)], off = (t * 37 % 1 - 0.5) * 40; O.knuckle(C, [q[0] - dir[1] * off, q[1] + dir[0] * off], a, k); }
-  // the shrike, clipped to its traced outline (no perch, no legs)
-  O.drawLit(C, H, { clip: F.regions.bird });
-  // the beak's tip in the breast: the foe's fill again over it, inside the outline and near the tip only
-  { const cid = 'bk' + C.id_(), c2 = 'bc' + C.id_(); C.def(`<clipPath id="${cid}"><path d="${smooth(Fm.outline, true, 0.75)}"/></clipPath><clipPath id="${c2}"><circle cx="${f(hit[0])}" cy="${f(hit[1])}" r="12"/></clipPath>`);
-    C.raw(`<g clip-path="url(#${c2})"><g clip-path="url(#${cid})"><path d="${smooth(Fm.outline, true, 0.75)}" fill="${O.foeFill(C)}"/></g></g>`); }
-  // the wound where it went in: a dark puncture with a wet rim, blood flung back off the strike and running down
-  const ent = [sp[1] - 2, cy];
-  C.raw(`<ellipse cx="${f(ent[0] - 2)}" cy="${f(ent[1] + 2)}" rx="7" ry="10" fill="#2a0204" stroke="#7a0a08" stroke-width="2.4"/>`);
-  P.blood(C, [ent[0] - 6, ent[1] + 12], 9, { runs: 2, run: 60, fleck: 0 });
-  for (const [dx, dy, r] of [[16, 22, 4.5], [30, 34, 3.5], [8, 44, 3], [42, 26, 2.6]]) P.bloodDrop(C, [ent[0] + dx, ent[1] + dy], r);
-  // the Augur, close at the lower right: head and shoulders only, mirrored (facing left, toward the strike), head lifted
-  const o = { cls: 'oracle_augur', at: [1010, 860], scale: 2.3, mirror: true, hide: ['hourglass', 'upperarm_n', 'forearm_n', 'hand_n', 'upperarm_f', 'forearm_f', 'hand_f'] };
-  const Ra = O.hero(C, { torso: 4, head: -16 }, o); Ra.put();
-  if (process.env.OR_DBG) require('fs').writeFileSync('/tmp/claude-0/-home-claude/468462dd-895a-51d0-ac72-374b4b2146de/scratchpad/orx/dbg_fo.txt', JSON.stringify({ hit, tail, head: Ra.bbox('head'), fhead: Fm.head, sc }));
-  C._R = Ra; return C.svg();
+  const C = hy.card('or_fulfil_the_omen', { land: [520, 280] }), L = [470, 300], lit = '#e8ccb0'; O.heath(C);
+  O.thornLimbs(C, [[[[1090, 640], [1062, 500], [1040, 380], [1066, 240], [1040, 110], [1060, -20]], 48, 20], [[[1050, 400], [960, 300], [860, 236], [760, 214]], 20, 5], [[[1046, 180], [960, 110], [850, 74], [740, 84]], 16, 4], [[[1056, 300], [1110, 220], [1140, 190]], 14, 7], [[[1046, 470], [980, 440], [910, 440]], 15, 6]], { len: 52, seed: 6 });
+  O.prey(C, [1006, 156], 1.15); O.prey(C, [1098, 258], 1, 'mouse'); 
+  const F = { spine: [[742, 650], [768, 556], [812, 470], [858, 408], [912, 352]], k: 1.08, face: -1, head: -8, L, lit, eyes: 'wide', seed: 6, glow: 0.3, far: { el: [900, 500], wr: [958, 566], hand: 'open' } }; PV.halo(C, [840, 380], 260, 0.35, '#e8c8a8'); const M = PV.cloak(C, F); PV.sleeve(C, [812, 452], [716, 516], [636, 470], 1.06, { col: M.col, rim: M.rim, op: 0.9, hand: 'open', lw: 3.2 });
+  for (const [x, y, a, l] of [[846, 500, 192, 84], [882, 446, 200, 66], [800, 572, 186, 70]]) { U.runs(C, [[x - l * 0.2, y + 4, 60, 5], [x - l * 0.05, y + 6, 34, 4]]); O.thorn(C, [x, y], a, l, 9, { wet: 0.8, lit: '#f0d8b8' }); }
+  const o = { cls: 'oracle_augur', at: [196, 424], scale: 1.12 }, R = O.orac(C, 'oracle_augur', { torso: 4, head: -14 }, o, { n: [342, 172], open: 'n', sp: 0.5, cu: 0.1, wn: 8 }); C.raw('<ellipse cx="190" cy="600" rx="150" ry="14" fill="#000" opacity="0.5" filter="url(#soft)"/>'); R.draw();
+  O.bird(C, [628, 324], 22, 262, 'shrike', { up: 1, feet: [776, 446], head: 14, gape: 16, tail: { a: 176, L: 0.62, sp: 24 }, far: { E: [0.3, -0.5], Z: [0.46, -0.86], a0: -62, a1: -150, Lp: 0.86, Ls: 0.62 }, near: { E: [-0.06, -0.48], Z: [-0.1, -0.92], a0: -112, a1: -196, Lp: 0.98, Ls: 0.72 } });
+  return C.svg();
 };

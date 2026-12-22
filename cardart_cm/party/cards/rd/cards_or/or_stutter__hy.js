@@ -1,33 +1,16 @@
 'use strict';
-// Stutter. Chain: the Oracle thrusts her hand bell low at a foe and snaps it -> its toll will not come out whole: the
-// one void note leaves the bell's mouth (traced) three times over, each piece shorter and thinner than the last
-// (Echo: it sounds again) -> the last of it opens on the foe's chest as Void, and the foe starts back.
-// Anchor: her fist (rig): the bell's handle lies in it by the traced grip, its axis aimed from the fist through the
-// traced middle of its mouth at the foe. The broken note runs on that same axis from the mouth to the foe's own drawn
-// front edge; the foe is placed FROM the end of that line.
-// Layers: foe -> the broken note -> the bell (and the two places it has just been, shaken) -> the Oracle (fist over
-// the handle) -> the void opening on the foe.
-const K = require('../r2kit'), P = require('../r2parts'), O = require('../parts_or'), { hy, f } = K;
+// Stutter (repair 2026-12-21). A plague street, shutters closed. Close to us she swings a heavy hand-bell: it is seen at both ends of its swing, the clapper striking each
+// time -> the ring goes out as broken arcs, the same one again and again -> the foe holds its head, its outline jerked into three. Anchor: the bell's mouth.
+// Layers: street -> foe's copies, foe -> arcs -> far bell -> her -> near bell -> her fist.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), U = require('../parts_du2'), O = require('../parts_or2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('or_stutter', { land: [330, 320] }); P.inkDefs(C);
-  const id = 'or_stutter', F = O.feats(id), G = F.points;
-  const o = { at: [860, 338], scale: 1.0, mirror: true, hide: ['hourglass', 'upperarm_f', 'forearm_f', 'hand_f', 'robe_front'] }, pose = { torso: 15, head: 4, upperarm_n: 10, forearm_n: 84, hand_n: -38 };
-  const R = O.hero(C, pose, o), fist = R.fist('n'), ax = R.gripAxis('n');
-  // the bell's axis: the grip's own line turned by the wrist toward the foe
-  const aim = Math.atan2(ax[1], ax[0]) * 180 / Math.PI - 38, Lg = Math.hypot(G.mouthDark[0] - G.grip[0], G.mouthDark[1] - G.grip[1]);
-  const H = O.along(id, G.grip, G.mouthDark, fist, aim, Lg * 0.24), mouth = H.at(G.mouthDark), u = [Math.cos(aim * Math.PI / 180), Math.sin(aim * Math.PI / 180)];
-  const reachL = 300, end = [mouth[0] + u[0] * reachL, mouth[1] + u[1] * reachL];
-  // the foe faces her (flipped): its front is its right edge; measured from its own outline, then set so that edge
-  // stands just short of the note's end
-  const fo = { h: 470, flip: true }, m = hy.foe(C, 'recoil', Object.assign({ at: [0, 612], measure: true }, fo)), sp = O.spanAt(O.foePoly(m), end[1]);
-  const Fo = hy.foe(C, 'recoil', Object.assign({ at: [end[0] + 22 - sp[1], 612] }, fo));
-  P.ground(C, end[0] - 60, 120, 606, 0.45);
-  P.ground(C, 860, 150, 640, 0.4);
-  // the note, broken: three rifts on one line, each shorter and thinner
-  for (const [t0, t1, w] of [[0.06, 0.38, 30], [0.48, 0.7, 21], [0.8, 0.93, 13]]) { const a = O.lerp(mouth, end, t0), b = O.lerp(mouth, end, t1), m = O.lerp(a, b, 0.5); C.efStroke('void', [a, [m[0], m[1] - 5], b], w); }
-  for (const [da, op] of [[9, 0.16], [-7, 0.28]]) O.pin(C, id, H.ip, H.cp, H.a + da, H.s, { op, filter: null, lit: false });
-  O.drawPin(C, H);
-  R.put();
-  C.ef('void', [end[0] - 6, end[1]], 46, u);
-  C._R = R; return C.svg();
+  const C = hy.card('or_stutter', { land: [560, 260] }), L = [560, 200], lit = '#dcd6e4'; O.plagueStreet(C);
+  const mk = (dx, dy, x) => ({ spine: [[858, 660], [862, 550], [850, 450], [854, 380], [872, 312]].map(p => [p[0] + dx, p[1] + dy]), k: 1.12, face: -1, head: 12, L, lit, eyes: 'wide', seed: 6, glow: 0.26, shadow: false, near: { sh: [812 + dx, 404 + dy], el: [722 + dx, 350 + dy], wr: [772 + dx, 250 + dy], hand: 'open' }, far: { sh: [910 + dx, 400 + dy], el: [1006 + dx, 350 + dy], wr: [950 + dx, 236 + dy], hand: 'open', flip: true }, nearTop: true });
+  PV.halo(C, [900, 300], 330, 0.35, '#e0d8ec'); for (const [dx, dy, col] of [[132, -26, '#8478ac'], [68, 14, '#b4a8d0'], [0, 0, lit]]) PV.cloak(C, Object.assign(mk(dx, dy), { lit: col }));
+  const g = [404, 306], m1 = [560, 356], m0 = [300, 60];
+  for (const [R, o] of [[150, 1], [214, 0.8], [282, 0.6], [350, 0.42]]) O.ring(C, [470, 290], R, -44, 44, o); 
+  O.handBell(C, g, [534, 146], 150, { ghost: true, clap: 28 });
+  const o = { at: [186, 510], scale: 1.5 }, R = O.orac(C, 'oracle', { torso: 8, head: 4 }, o, { n: g, f: [330, 470] }); R.draw();
+  O.handBell(C, g, [566, 416], 172, { clap: -26 }); K.lit(C, () => R.top(['hand_n'])); O.knockLines(C, [540, 486], 10); O.knockLines(C, [598, 182], 10, 7); 
+  return C.svg();
 };

@@ -9,7 +9,7 @@ module.exports = () => {
   const kn = A.fig(C, { torso: 6, head: -14, apron: 0, thigh_n: 6, shin_n: 84, thigh_f: -76, shin_f: 74 }, { cls: 'alchemist', at: [456, 452], scale: 0.84, hide: ['flask', 'apron'] }, { n: [604, 330], f: [620, 306] }); K.lit(C, () => kn.draw());
   const hb = kn.bbox('head'), hd = [(hb[0] + hb[2]) / 2 + 4, hb[1] + 12]; PV.halo(C, hd, 130, 0.5, '#ffd87a');
   const at = [772, 356], s = 0.94, mk = c => M.monk(c, { torso: 10, head: -12 }, { at, scale: s, mirror: true, legs: { n: { a: [842, 562] }, f: { a: [712, 566] } } }, c === C ? arms : {}); let arms; const m = mk(new (require('../kit').Card)('x', { back: false })).mouth(), cup = [m[0] - 22, m[1] - 4];
-  arms = { n: { to: [cup[0] - 8, cup[1] + 36], grip: -70, bend: 1, len: 1.05 }, f: { to: [hd[0] + 26, hd[1] - 22], open: true, curl: 0.4, spread: 0.3, bend: 1, len: 1.4, wrist: -14 } };
+  arms = { n: { to: [cup[0] - 8, cup[1] + 36], grip: -70, bend: 1, len: 1.05 }, f: { to: [hd[0] + 26, hd[1] + 96], open: true, curl: 0.45, spread: 0.3, bend: 1, len: 1.4, wrist: 8 } };
   const R = mk(C); R.shadow(780, 598, 140); R.draw({ near: false }); R.top('f', ['hand']); R.veins('f', 'gold', 1);
   // the cup, tipped to his mouth
   C.g(`translate(${f(cup[0])},${f(cup[1])}) rotate(52)`, C2 => A.lathe(C2, [0, 78], [[0, 24], [5, 23], [12, 8], [34, 6], [42, 14], [54, 28], [76, 36], [84, 37]], { e: 0.28, col: '#c89a44', dark: '#2e1c08', lite: '#ffe8a8', lx: -1, top: 'open', inside: '#3a5a14', w: 4 }));
