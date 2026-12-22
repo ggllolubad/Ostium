@@ -1,41 +1,22 @@
 'use strict';
-// Sour Milk. Chain: the Hexweaver heaves her bowl of curdled milk at the foes' line (near fist on its rim, far fist
-// under its foot, the bowl tipped mouth-first toward them) -> the milk leaves over the bowl's low lip as one slung
-// body, curds and all -> it breaks over the hood of the middle foe (the target takes most) and its torn ends reach the
-// foe on either side -> it lies on their hoods and runs down their cloaks: sour, green, Toxin on all three.
-// Anchor: her near fist. The bowl's traced left rim end (trace/hx__sour_milk.json: rimL) is pinned ON that fist; the
-// far fist is then solved to the bowl's traced foot; the milk starts at the low end of the traced milk face (pool) and
-// ends on the middle foe's measured crown; each foe is drenched from its own crown inside its own outline.
-// Layers: foes -> hero -> bowl -> near fist again over the rim -> milk in flight -> milk on the foes -> their eyes.
-const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_hx'), AL = require('../parts_al'), CK = require('../../card_kit'), { hy, f, smooth } = K;
-const MILK = { body: '#b9bd7c', core: '#f6f6d8', shade: '#5c6230', foam: '#eef0c8' };
+// Sour Milk (hx-b3 2026-12-22). A cool stone dairy by morning. From the right she heaves a whole pail of milk gone sour, one hand on its ear, one under its foot -> it leaves the lip as one broad torn sheet full of curds and breaks over the middle foe's hood, hanging off it in ropes and lumps -> what flies on spatters the one on either side, both cringing.
+// Anchor: the sheet. Layers: dairy -> side foes -> middle foe -> coat on it -> her -> pail -> sheet, curds -> fists.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), Y = require('../parts_x2'), A3 = require('../parts_al3'), H = require('../parts_hx3'), { hy, f, smooth, INK } = K;
+const MILK = { body: '#f4f0da', low: '#d8d8a4', lite: '#ffffff', deep: '#54582c' };
 module.exports = () => {
-  const C = hy.card('sour_milk', { land: [640, 300] }); P.inkDefs(C);
-  const sc = 1.08, o = { at: [204, 408], scale: sc, rot: 0, hide: ['pin', 'poppet'] };
-  const Fs = [hy.foe(C, 'stand', { at: [1044, 612], h: 400, back: true }), hy.foe(C, 'stand', { at: [928, 616], h: 384 }), hy.foe(C, 'stand', { at: [806, 618], h: 340 })];
-  // her near fist, then the bowl from it, then her far fist to the bowl's foot
-  const base = { torso: -16, head: -10, thigh_f: 24, shin_f: -24 };
-  const near = X.reach(base, o, 'n', [372, 262], { sh: [-80, 30], el: [-60, 85] }), Fn = near.c;
-  const id = 'sour_milk', T = X.feats(id), bs = 0.186, rot = 24;
-  const bowl = X.pinPlan(id, [T.points.rimL[0] + 44, T.points.rimL[1] + 8], Fn, rot, bs);
-  const foot = bowl.at([430, 950]);   // under the bowl's belly, short of its foot (the foot itself is beyond her reach)
-  const far = X.reach(near.pose, o, 'f', foot, { sh: [0, 220], el: [-220, 60] }), pose = far.pose;
-  X.draw(C, pose, o);
-  bowl.put(C);
-  // what is left in the bowl is the same pale sour milk that is in the air: the traced milk face, lit
-  const poolC = X.region(bowl, 'pool'), pcx = X.centroid(poolC);
-  C.raw(`<path d="${X.D(poolC, true)}" fill="#dcdea6" opacity="0.86"/><path d="${X.D(poolC.map(q => [pcx[0] + (q[0] - pcx[0]) * 0.8, pcx[1] + (q[1] - pcx[1]) * 0.8]).filter(q => q[1] < pcx[1] - 4))}" fill="none" stroke="${MILK.core}" stroke-width="2.4" stroke-linecap="round" opacity="0.6"/>`);
-  X.draw(C, pose, o, { only: ['hand_n'] });
-  // the milk: from the low end of the traced milk face, slung up and over onto the middle foe's crown
-  const pool = X.region(bowl, 'pool'), lip = pool.reduce((a, q) => (q[0] > a[0] ? q : a), pool[0]), Ft = Fs[1], land = [Ft.top[0] + 18, Ft.top[1] - 12];
-  for (const F of [Fs[0], Fs[2]]) AL.drench(C, F, [F.top[0], F.top[1] + 4], 96, { col: MILK, runs: 3, drips: 1, film: 0.4 });
-  AL.drench(C, Ft, [Ft.top[0], Ft.top[1] + 2], 170, { col: MILK, runs: 6, drips: 2, film: 0.55 });
-  const sl = AL.slosh(C, AL.arc([lip[0] - 10, lip[1] - 4], land, 70, 7), 58, { col: MILK, start: 0.46, head: 0.5, fingers: 4, drops: 3, fan: 1.3, flen: 1.5, sag: 0.7, endT: 0.9 });
-  // curds: soft lumps of uneven size carried in the milk and left on the hoods
-  const curd = (p, r) => { const d = smooth(CK.blob(C.r, p, r, 8, 0.45, 0.9), true, 0.8); C.raw(`<path d="${d}" fill="#f2f0d2" stroke="#4a4e22" stroke-width="1.5"/><path d="${smooth(CK.blob(C.r, [p[0] + r * 0.2, p[1] + r * 0.3], r * 0.55, 6, 0.4, 0.9), true, 0.8)}" fill="#c6c68c" opacity="0.7"/>`); };
-  const n = sl.Pp.length; for (const [t, dy, r] of [[0.3, -3, 5], [0.46, 6, 8], [0.58, -8, 6], [0.7, 4, 9.5], [0.8, -6, 6.5]]) { const q = sl.Pp[Math.round(t * (n - 1))]; curd([q[0], q[1] + dy], r); }
-  for (const [F, dx, dy, r] of [[Ft, 20, 20, 7], [Ft, 34, 44, 5]]) AL.onFoe(C, F, () => curd([F.top[0] + dx, F.top[1] + dy], r));   // on the back of the target's hood, clear of its eyes
-  for (const F of Fs) AL.foeEyes(C, F);
-  if (process.env.HXDBG) console.warn('  HY sour_milk: ' + ['near', near.a, near.b, near.d.toFixed(1), 'far', far.a, far.b, far.d.toFixed(1), 'Fn', Fn.map(Math.round), 'foot', foot.map(Math.round), 'lip', lip.map(Math.round), 'land', land.map(Math.round)].join(' '));
+  const C = hy.card('sour_milk', { land: [380, 250] }), L = [500, 130], lit = '#f0f8e0'; H.dairy(C);
+  { H.shade(C, 104, 596, 100); const M = Y.foe(C, [[92, 612], [92, 520], [88, 430], [70, 354], [52, 312]], 0.86, 1, { L, lit, eyes: 'wide', seed: 9, head: -12 }); M.arm([94, 366], [160, 400], [176, 316], 'open'); }
+  { H.shade(C, 560, 600, 90); const M = Y.foe(C, [[560, 640], [560, 570], [554, 500], [544, 446], [548, 408]], 0.72, 1, { L, lit, eyes: 'wide', seed: 7, head: 16 }); M.arm([572, 462], [640, 500], [640, 424], 'open'); M.arm([530, 462], [474, 498], [462, 440], 'open', true); }
+  H.shade(C, 330, 606, 130); const M = Y.foe(C, [[330, 660], [330, 560], [326, 460], [316, 370], [322, 312]], 1.06, 1, { L, lit, eyes: 'wide', seed: 5, head: 6, rimW: 4 }); M.arm([360, 398], [452, 446], [452, 340], 'open'); M.arm([282, 400], [200, 456], [168, 372], 'open', true);
+  const o = { at: [916, 412], scale: 1.14, mirror: true, hide: ['pin', 'poppet'] }, gf = [672, 270], gn = [800, 390]; H.shade(C, 920, 606, 180); const R = U.fit(C, 'hexweaver', { torso: 10, head: 2 }, o, { n: gn, f: gf, feet: { n: [830, 596], f: [1040, 590] } }); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit });
+  const P = H.pail(C, [788, 356], 197, 132, 72);
+  // on the hood and shoulders: a thin coat running down in threads and ropes; then what is still in the air: three tongues webbed together, torn, with light through the gaps, and the splash where it breaks
+  const MR = { ink: '#54582c', col: '#f0ecd2', lite: '#ffffff', dot: '#ffffff' }, run = (q, w, k) => H.bloodRun(C, q, w, k, MR);
+  for (const [q, w, k] of [[[[282, 170], [268, 210], [262, 262], [266, 318]], 8, 1], [[[298, 146], [288, 190], [286, 244]], 7, 2], [[[312, 130], [306, 200], [310, 280], [306, 344]], 9, 3], [[[326, 126], [326, 170], [330, 214]], 6, 4], [[[340, 130], [348, 164], [350, 190]], 7, 5], [[[362, 146], [384, 184], [404, 228], [408, 292]], 7, 6], [[[270, 372], [262, 420], [266, 486]], 8, 7], [[[250, 378], [240, 410], [242, 440]], 6, 8], [[[392, 384], [398, 430], [394, 496]], 7, 9], [[[374, 378], [372, 404], [376, 426]], 6, 10], [[[534, 334], [524, 366], [528, 398]], 6, 11], [[[552, 328], [556, 356], [560, 372]], 6, 12], [[[62, 216], [58, 240], [62, 262]], 6, 13], [[[76, 226], [84, 256], [86, 292]], 6, 14]]) run(q, w, k);
+  const m = P.mouth, sh = (q, w, k) => A.ribD(q, w, 60, 0.42, k);
+  A3.wetMass(C, [sh([[m[0] + 4, m[1] - 32], [608, 214], [530, 148], [440, 120], [346, 126]], [22, 32, 25, 23, 22], 3), sh([[m[0] + 2, m[1]], [606, 270], [534, 212], [462, 186], [400, 176]], [28, 25, 27, 15, 5], 5), sh([[m[0] + 2, m[1] + 32], [606, 330], [570, 312], [540, 324]], [18, 19, 13, 12], 7), sh([[620, 210], [604, 254], [610, 306]], [26, 15, 22], 6), sh([[520, 142], [500, 176], [510, 206]], [18, 10, 16], 12), sh([[430, 118], [426, 156], [440, 184]], [15, 7, 10], 13), smooth([[270, 178], [262, 160], [284, 132], [302, 126], [306, 104], [322, 116], [340, 98], [352, 112], [372, 104], [388, 132], [398, 168], [386, 172], [362, 146], [328, 136], [296, 150]], true, 0.6), smooth([[232, 392], [246, 372], [270, 364], [288, 372], [270, 386], [250, 392]], true, 0.8), smooth([[362, 378], [388, 374], [414, 390], [400, 396], [378, 390]], true, 0.8), smooth([[46, 218], [62, 206], [84, 216], [92, 236], [72, 234]], true, 0.8)], Object.assign({ tear: 7, freq: 0.026, r: 6, seed: 4, edge: 2.6 }, MILK));
+  for (const [x, y, r, a] of [[262, 92, 10, -150], [226, 74, 7, -155], [300, 66, 9, -120], [334, 44, 7, -100], [376, 60, 8, -70], [232, 128, 9, -175], [192, 112, 6, -170], [208, 172, 8, 150], [160, 158, 7, 160], [428, 74, 7, -60], [476, 252, 8, 120], [444, 236, 6, 130], [508, 262, 6, 110], [566, 262, 0.1, 0]]) H.flung(C, [x, y], r, a);
+  for (const [x, y, r, k] of [[610, 220, 15, 1], [566, 170, 18, 2], [494, 134, 14, 3], [446, 122, 17, 4], [390, 118, 14, 5], [334, 120, 17, 6], [560, 238, 16, 7], [480, 196, 13, 8], [544, 324, 13, 13], [286, 156, 12, 14], [388, 160, 11, 15], [254, 380, 11, 16], [396, 386, 11, 17], [120, 168, 8, 19], [606, 312, 14, 21], [68, 220, 9, 22], [310, 262, 9, 23]]) H.curd(C, [x, y], r, k);
+  R.top(['hand_f']); R.top(['hand_n']);
   return C.svg();
 };

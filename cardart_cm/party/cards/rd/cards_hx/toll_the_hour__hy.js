@@ -1,53 +1,15 @@
 'use strict';
-// Curfew (toll_the_hour). Chain: the Hexweaver holds a long staff out in both fists -> from the iron hook at its tip the
-// copper curfew bell hangs, swung hard so it tolls -> the toll rings down from its mouth onto the foe under it, which
-// sinks to its knees ("The bell does not ask whose hour it is").
-// Anchor: her two measured fists. The staff runs through both (the line from the near fist to the far fist, carried
-// on to its tip); the hook is drawn at the tip, the bell's traced loop point (trace/hx__toll_the_hour.json 'hang') is
-// pinned on the hook's lowest point, its traced mouth gives the toll's source and direction; the foe kneels under it.
-// Layers: foe -> hero -> staff (over her body) -> both fists redrawn over the staff -> bell -> hook over the bell's loop
-// -> clapper under the mouth -> toll crescents.
-const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_hx'), { hy, f, INK } = K;
+// Curfew (toll_the_hour; hx-b3 2026-12-22). A town street at nightfall, looking up under the great curfew bell slung over it. She hangs her whole weight on its rope, both hands over her head -> the clapper swings and strikes the lip -> and down the street the lights go out one after another, nearest first, each with a thread of smoke -> the foe has just been reached: it sinks, its lantern dead, its eyes going out like the windows.
+// Anchor: the bell's mouth. Layers: sky, street -> smoke -> foe -> her -> rope -> beam -> bell, clapper -> fists.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), Y = require('../parts_x2'), H = require('../parts_hx3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('toll_the_hour', { land: [800, 300] }); P.inkDefs(C);
-  // her: at the left, leaning back a little against the weight held out
-  const sc = 1.12, o = { at: [190, 372], scale: sc, rot: 0, hide: ['poppet', 'pin'] };
-  const base = { torso: -8, head: -6, thigh_n: -16, shin_n: 12, thigh_f: 20, shin_f: -6 };
-  const NT = [267, 404], FT = [377, 312];
-  const near = X.reach(base, o, 'n', NT, { sh: [-150, 40], el: [-90, 90], step: 3 });
-  const far = X.reach(near.pose, o, 'f', FT, { sh: [-60, 200], el: [-120, 90], step: 3 }), pose = far.pose;
-  const R = X.probe(pose, o), fn = X.fist(R, 'n'), ff = X.fist(R, 'f');
-  // the staff: through both fists, butt end behind the near fist, tip far out over the foe
-  const u = X.norm([ff[0] - fn[0], ff[1] - fn[1]]), at = t => [fn[0] + u[0] * t, fn[1] + u[1] * t];
-  const butt = at(-120), tip = at(450);
-  // the hook at the tip: an iron crook curling forward and down; the bell hangs from its lowest inside point
-  const hk = [[0, 0], [16, -16], [40, -18], [56, 0], [54, 26], [40, 40], [26, 34]].map(q => [tip[0] + q[0], tip[1] + q[1]]);
-  const hang = [tip[0] + 44, tip[1] + 40];
-  // the bell: swung out toward the right as it tolls; its loop on the hook
-  const F = X.feats('toll_the_hour'), sb = 0.225, ab = -20;
-  const bp = X.pinPlan('toll_the_hour', F.points.hang, hang, ab, sb);
-  const mL = bp.at(F.points.mouthL), mR = bp.at(F.points.mouthR), mid0 = [(mL[0] + mR[0]) / 2, (mL[1] + mR[1]) / 2];
-  // the foe: cowering at the right, arms over its hood under the toll
-  const Fo = hy.foe(C, 'cower', { at: [1050, 606], h: 420 });
-  X.draw(C, pose, o);
-  // staff: ash wood, a dark ferrule at the butt
-  P.haft(C, butt, tip, { r: 11, col: '#6e5034' });
-  X.draw(C, pose, o, { only: ['hand_n', 'hand_f'] });
-  // the swing: brushed trails behind the bell's lower edge, round the hook it swings from (back toward her)
-  for (const [q, k] of [[mL, 1], [bp.at([F.points.mouthL[0] + 40, F.points.mouthL[1] - 300]), 0.7]]) { const tp = hy.swingArc(hang, q, -30, 10).reverse();
-    tp.slice(1).forEach((p2, i) => { const p1 = tp[i], t = i / (tp.length - 1); C.raw(`<path d="M${f(p1[0])},${f(p1[1])}L${f(p2[0])},${f(p2[1])}" stroke="${C.pal[3]}" stroke-width="${f(7 * k * (1 - t) + 1)}" stroke-linecap="round" opacity="${f((0.55 * (1 - t)) * 100) / 100}" filter="url(#kRough)"/>`); }); }
-  bp.put(C);
-  // clapper: an iron ball swung out at the low side of the mouth (inside the bell's own frame)
-  X.inPin(C, bp, C2 => { const r0 = [F.points.mouthC[0] + 150, F.points.mouthC[1] + 6], b = [F.points.mouthC[0] + 190, F.points.mouthC[1] + 150];
-    X.clapperRod(C2, r0, b, 30); X.clapperBall(C2, b, 86); });
-  // the hook over the loop
-  C.raw(`<path d="${X.D(hk)}" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`
-    + `<path d="${X.D(hk)}" fill="none" stroke="#5e626a" stroke-width="7" stroke-linecap="round"/>`
-    + `<path d="${X.D(hk.slice(0, 4))}" fill="none" stroke="#b8bcc4" stroke-width="2.4" stroke-linecap="round" transform="translate(-1,-2)"/>`);
-  // the toll: down and out from the mouth onto the foe
-  const mid = [(mL[0] + mR[0]) / 2, (mL[1] + mR[1]) / 2], dn = X.norm([Fo.head[0] - mid[0], Fo.head[1] - mid[1]]);
-  const bc = X.centroid(X.region(bp, 'body')), dt = X.norm([Fo.head[0] - bc[0], Fo.head[1] + 40 - bc[1]]);
-  X.toll(C, bc, dt, { n: 3, r0: 158, dr: 46, spread: 0.55, w: 13, op: 0.8 });
-  if (process.env.HXDBG) console.warn('  HY toll_the_hour: near ' + near.d.toFixed(1) + ' far ' + far.d.toFixed(1) + ' fn ' + fn.map(Math.round) + ' ff ' + ff.map(Math.round) + ' tip ' + tip.map(Math.round) + ' mouth ' + mid.map(Math.round) + ' foe top ' + Fo.top.map(Math.round) + ' s ' + Fo.s.toFixed(4));
+  const C = hy.card('toll_the_hour', { land: [600, 300] }), lit = '#ffc890'; const c = H.curfewStreet(C, (s, i, k) => i < 4 ? true : i === 4 ? (k === 0 || k === 3 ? 'dying' : k !== 1) : false);
+  c.wins.filter(w => !w.on && (w.k === 1 || w.k === 3)).forEach((w, j) => H.snuffed(C, [w.m[0], w.m[1] - w.z * 0.2], w.z * 0.8, { seed: j + 2, w: 2 + w.z / 40 }));
+  H.shade(C, 850, 600, 130); const M = Y.foe(C, [[880, 660], [876, 580], [868, 510], [848, 452], [820, 416]], 0.84, -1, { L: [600, 400], lit, eyes: 'none', seed: 5, head: 10, rimW: 3.6 }); M.arm([826, 470], [752, 508], [702, 556], 'open', true); C.raw('<ellipse cx="776" cy="394" rx="9" ry="8" fill="#c86a30"/><ellipse cx="776" cy="396" rx="5" ry="4" fill="#ffb870"/><ellipse cx="744" cy="400" rx="7" ry="6" fill="#5a2c1c"/>'); H.snuffed(C, [744, 396], 110, { seed: 4, w: 8, op: 0.8 }); H.snuffed(C, [776, 388], 90, { seed: 7, w: 6, op: 0.6 });
+  H.shade(C, 640, 584, 40, 8); H.hangLamp(C, [640, 548], 1.05, undefined, false); H.snuffed(C, [640, 504], 100, { seed: 9, w: 7, op: 0.7 });
+  const o = { at: [196, 420], scale: 0.98, hide: ['pin', 'poppet'] }, gn = [352, 168], gf = [376, 118]; H.shade(C, 200, 602, 150); const R = U.fit(C, 'hexweaver', { torso: -6, head: -6 }, o, { n: gn, f: gf, feet: { n: [150, 594], f: [262, 594] } }); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit });
+  X.oakBeam(C, [-20, 20], [1140, 20], 44, { t: 16 }); U.ropeLine(C, [[408, 50], [398, 78], gf, gn, [358, 216], [374, 268], [366, 316]], 11, { col: '#b8986a' }); X.frayedEnd(C, [366, 312], 30, 2, 10); X.body(C, 'M390,34L426,34L422,62Q408,74 394,62Z', { col: '#4c5056', dark: '#0e0f12', lite: '#f0e0c8', w: 5, r: 6 }); PV.rivet(C, [408, 48], 7, '#9a9ea4');
+  H.bellBelow(C, [646, 200], 196, 240, 6, [520, 282], { e: 0.38, R: 34 }); H.clang(C, [646, 214], 168, 17, [222, 252], { w: 7 }); H.clang(C, [646, 214], 14, 17, [222, 252], { w: 7 });
+  R.top(['hand_f']); R.top(['hand_n']);
   return C.svg();
 };

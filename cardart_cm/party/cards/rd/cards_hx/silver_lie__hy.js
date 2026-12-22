@@ -1,30 +1,14 @@
 'use strict';
-// Silver Lie. Chain: the foe holds up its round buckler of polished silver (its Block: the silver that "tells you you're
-// safe") -> the Hexweaver grabs the buckler's near rim in both fists and, leaning right back, wrenches it off the foe's
-// arm -> the foe is dragged stumbling after it, its guard gone; the stolen silver flashes in her hands (Take the
-// target's Block; apply Hex).
-// Anchor: the buckler (X.silverBuckler, drawn: dished polished face, rolled rim, rivets, boss, its thickness showing on
-// the far side, a mirror streak and a catch-light). The foe is placed from it (hy.foeAt: the foe's hand on the
-// buckler's back, its forearm running into the buckler's far edge); her two fists are solved onto two measured points of
-// the buckler's near rim (rim(t)), and drawn again over the rim so the fingers close over it.
-// Layers: foe -> hero (pin and poppet hidden) -> buckler -> both fists again.
-const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_hx'), { hy, f } = K;
+// Silver Lie (hx-b3 2026-12-22). A great dining hall by night. She holds a silver dish off the table up before the foe, polished like water -> in it the foe sees itself crowned, gold light on its hood, and puts out a hand to it -> and under the dish, unseen, her other hand is lifting its own shield away off its slack arm.
+// Anchor: the crowned face in the dish. Layers: hall -> her -> shield -> foe -> its arms -> dish -> fists.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), Y = require('../parts_x2'), H = require('../parts_hx3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('silver_lie', { land: [640, 380] }); P.inkDefs(C);
-  const B = [622, 440], Rb = 114, sq = 0.52, ba = -10;
-  // the foe, dragged forward after its buckler: hand on the buckler's back
-  const F = hy.foeAt(C, 'pulled', 'hand', [B[0] + 18, B[1] + 6], { h: 540, F: [[-120, -400], [-214, -330]], feet: 638, fit: true });
-  const sc = 1.42, o = { at: [345, 540], scale: sc, rot: 0, hide: ['poppet', 'pin'] };
-  const base = { torso: -22, head: -8, thigh_n: 22, shin_n: -10, thigh_f: -30, shin_f: 26, hand_n: 30, hand_f: 30 };
-  // the buckler's near rim, measured before it is drawn (the same geometry silverBuckler uses)
-  const ra = ba * Math.PI / 180, rim = t => [B[0] + Math.cos(t) * Rb * sq * Math.cos(ra) - Math.sin(t) * Rb * Math.sin(ra), B[1] + Math.cos(t) * Rb * sq * Math.sin(ra) + Math.sin(t) * Rb * Math.cos(ra)];
-  const tn = rim(Math.PI * 1.18), tf = rim(Math.PI * 0.84);   // near fist on the upper rim, far fist on the lower
-  const near = X.reach(base, o, 'n', [tn[0] - 6, tn[1]], { sh: [-150, 30], el: [-40, 120], step: 4 });
-  const far = X.reach(near.pose, o, 'f', [tf[0] - 6, tf[1]], { sh: [-40, 200], el: [-120, 80], step: 4 }), pose = far.pose;
-  X.draw(C, pose, o);
-  X.lit(C, () => X.silverBuckler(C, B, Rb, { sq, a: ba, away: 1, glintR: 0 }));
-  X.draw(C, pose, o, { only: ['hand_n', 'hand_f'] });
-  X.glint(C, rim(-Math.PI * 0.62), 40, -25);
-  if (process.env.HXDBG) console.warn('  HY silver_lie: ' + ['near', near.a, near.b, near.d.toFixed(1), 'far', far.a, far.b, far.d.toFixed(1), 'foe hand', F.hand.map(Math.round)].join(' '));
+  const C = hy.card('silver_lie', { land: [560, 250] }), L = [560, 230], lit = '#ffcf90'; H.diningHall(C);
+  const o = { at: [912, 420], scale: 1.18, mirror: true, hide: ['pin', 'poppet'] }, gf = [690, 180], gn = [748, 452]; H.shade(C, 910, 606, 170); const R = U.fit(C, 'hexweaver', { torso: 4, head: 4 }, o, { n: gn, f: gf, feet: { n: [860, 620], f: [1010, 612] } }); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit });
+  PV.roundShield(C, [660, 470], 92, 100, 8, { seed: 5, lit: '#ffd9a0' }); R.top(['hand_n']);
+  const M = Y.foe(C, [[196, 760], [200, 620], [212, 500], [238, 392], [262, 326]], 1.2, 1, { L, lit, eyes: 'wide', seed: 5, head: -4, rimW: 4.4, alw: 3.6 }); 
+  M.arm([276, 410], [372, 508], [500, 470], 'open', true); M.arm([214, 420], [300, 440], [398, 352], 'open', true);
+  H.salver(C, [566, 226], 150, 158, 4, Q => { PV.halo(C, [566, 200], 190, 0.9, '#ffe49a'); const s = { spine: [[600, 640], [598, 520], [594, 430], [588, 350], [578, 296]], k: 0.94, face: -1, head: -2, L: [500, 120], lit: '#fff0c0', eyes: 'open', seed: 5, shadow: false, glow: 0.2 }; PV.cloak(C, s); X.goldCrown(C, [574, 172], 72, -4); });
+  R.top(['hand_f']);
   return C.svg();
 };

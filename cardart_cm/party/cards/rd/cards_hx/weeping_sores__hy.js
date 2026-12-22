@@ -1,33 +1,18 @@
 'use strict';
-// Weeping Sores. Chain: the foe, reeling, has an open cut in its flank, bleeding -> the Hexweaver leans in and
-// sifts grave dirt out of her fist into it -> the dirt settles in the open cut -> the cut weeps green ("An open cut is an open door": Toxin, more for each Bleed).
-// Anchor: the wound, on the foe's real front edge (X.foeSpan at its measured front point, a little inside). Her far
-// fist is solved onto a point straight above the wound, and the dirt falls from that fist into it; her near fist is
-// solved onto her belt pouch.
-// Layers: foe -> the wound (gash, blood runs, green weeping) -> hero -> the dirt sifting -> dirt lying in the cut.
-const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_hx'), { hy, f } = K;
+// Weeping Sores (hx-b3 2026-12-22). Before the shut gate of a leper-house on a wet green day. The foe's robe is open down its side from armpit to hip, its arm flung up out of the way -> she draws off the long stained bandage, one hand high -> under it the bared flank is raw: six open sores, each weeping yellow and red down over the next.
+// Anchor: the flank. Layers: gate -> foe -> bared flesh, sores -> cloth edge -> its arms -> her -> bandage -> fists.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), HX = require('../parts_hx'), X = require('../parts_x1'), Y = require('../parts_x2'), H = require('../parts_hx3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('weeping_sores', { land: [700, 260] }); P.inkDefs(C);
-  const F = hy.foe(C, 'recoil', { at: [810, 612], h: 540 });
-  const yw = F.front[1] + 92, sp = X.foeSpan(F, yw), w = [sp[0] + 40, yw];
-  // the cut: a slanting gash, old blood run down from it, and green pus weeping over the blood
-  X.bloodRun(C, [[w[0] + 4, w[1] + 20], [w[0] + 8, w[1] + 70], [w[0] + 4, w[1] + 120]], 13, 6);
-  X.bloodRun(C, [[w[0] + 18, w[1] + 26], [w[0] + 22, w[1] + 60], [w[0] + 26, w[1] + 92]], 10, 5);
-  X.gash(C, [[w[0] - 12, w[1] - 64], [w[0] + 2, w[1] - 6], [w[0] + 20, w[1] + 50]], 24);
-  X.bloodRun(C, [[w[0] + 10, w[1] + 22], [w[0] + 14, w[1] + 54], [w[0] + 12, w[1] + 80]], 10, 5, { fill: '#5a7a1a', edge: '#1a2406', lite: '#c8f08a', glint: '#f0ffd0' });
-  C.glow(w[0] + 6, w[1], 70, '#7ad04a', 0.45);
-  // her: a step back from it; far arm out at shoulder height, the fist straight above the cut, the dirt sifting out of
-  // the bottom of it; near fist at her belt pouch, where the dirt came from
-  const sc = 1.3, o = { at: [410, 496], scale: sc, rot: 0, hide: ['poppet', 'pin'] };
-  const base = { torso: 6, head: 6, thigh_n: -12, shin_n: 8, thigh_f: 14, shin_f: -4, hand_n: 0, hand_f: 30 };
-  const far = X.reach(base, o, 'f', [w[0] - 18, w[1] - 150], { sh: [-160, 120], el: [-80, 100], step: 3 });
-  const pv = X.probe(far.pose, o).J('pelvis');
-  const near = X.reach(far.pose, o, 'n', [pv[0] + 60, pv[1] - 20], { sh: [-140, 140], el: [-100, 100], step: 3 }), pose = near.pose;
-  X.draw(C, pose, o);
-  const fF = X.fist(X.probe(pose, o), 'f');
-  X.sift(C, [fF[0] + 6, fF[1] + 18], [w[0] - 2, w[1] - 30], { n: 140, spread: 0.18 });
-  // the dirt ground into the cut: a dark crumbled smear over its upper lip
-  const r = C.r; let s2 = ''; for (let i = 0; i < 26; i++) { const t = r(), p = [w[0] - 6 + 20 * t + (r() - 0.5) * 12, w[1] - 36 + 64 * t + (r() - 0.5) * 10]; s2 += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(1.6 + r() * 2.6)}" fill="${r() < 0.3 ? '#8a6a46' : '#3a2818'}" stroke="#120a04" stroke-width="0.6"/>`; } C.raw(s2);
-  if (process.env.HXDBG) console.warn('  HY weeping_sores: ' + ['near', near.d.toFixed(1), 'far', far.d.toFixed(1), 'w', w.map(Math.round), 'fF', fF.map(Math.round)].join(' '));
+  const C = hy.card('weeping_sores', { land: [740, 400] }), L = [420, 60], lit = '#e4ecc0'; H.leperGate(C);
+  const M = Y.foe(C, [[866, 800], [872, 640], [876, 480], [872, 330], [846, 236]], 1.36, -1, { L, lit, eyes: 'wide', seed: 5, head: -10, rimW: 4.6, alw: 4, near: { sh: [916, 330], el: [1052, 270], wr: [984, 132], hand: 'open', flip: true }, far: { sh: [800, 330], el: [690, 356], wr: [664, 258], hand: 'open', flip: true } });
+  const fl = [[768, 344], [812, 330], [872, 334], [914, 356], [930, 430], [926, 520], [914, 640], [778, 640], [760, 540], [758, 430]], fd = smooth(fl, true, 0.8);
+  C.raw(`<path d="${fd}" fill="#040303" stroke="#040303" stroke-width="22"/>`); X.body(C, fd, { col: '#a08876', dark: '#2c1c20', lite: '#f4e8c4', w: 5, r: 30, sh: [-14, 8], inside: () => { for (const q of [[[764, 380], [820, 402], [900, 388]], [[760, 446], [830, 470], [920, 452]], [[764, 512], [830, 540], [926, 520]]]) { X.line(C, q, 13, '#5c4444', 0.45, 'filter="url(#soft)"'); X.line(C, q.map(p => [p[0], p[1] - 11]), 5, '#f4e4c8', 0.4, 'filter="url(#soft)"'); } A.veinTree(C, [922, 370], 150, 130, 4, { seed: 4, cols: ['#4a2434', '#7a4450'], op: 0.6 }); A.veinTree(C, [924, 520], 200, 120, 4, { seed: 7, cols: ['#4a2434', '#7a4450'], op: 0.6 }); } });
+  for (const [x, y, a, b, d, w, k] of [[890, 376, 22, 14, 60, 50, 3], [812, 384, 36, 19, -14, 60, 5], [872, 456, 44, 24, 20, 70, 9], [796, 500, 24, 17, 70, 46, 11], [886, 548, 30, 18, -20, 40, 13]]) H.ulcer(C, [x, y], a, b, d, w, k);
+  for (const [q, w] of [[[[762, 334], [752, 420], [754, 520], [770, 640]], [16, 24, 22, 14]], [[[916, 344], [944, 430], [946, 520], [926, 650]], [14, 24, 26, 18]]]) { const d = A.ribD(q, w, 40, 0.1, 5); C.raw(`<path d="${d}" fill="#0c0807" stroke="${lit}" stroke-width="3.6"/>`); X.line(C, q.map(p => [p[0] + 3, p[1]]), 2, '#5c5440', 0.6); }
+  // what is still wound round it, lower down
+  H.linen(C, [[752, 588], [840, 606], [944, 584]], 44, { end: false, stains: [[0.3, 16], [0.7, 20]], seed: 7 });
+  const o = { at: [206, 470], scale: 1.3, hide: ['pin', 'poppet'] }, gn = [440, 214], gf = [562, 352], R = U.fit(C, 'hexweaver', { torso: 0, head: 2 }, o, { n: gn, f: gf }); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit });
+  H.linen(C, [[812, 556], [764, 548], [690, 492], [616, 412], gf, [506, 278], gn, [412, 250], [404, 330], [428, 410], [414, 490]], 50, { tw: [0.36, 0.74], stains: [[0.06, 22], [0.14, 18, 'pus'], [0.22, 24], [0.31, 16], [0.5, 20], [0.62, 16, 'pus'], [0.84, 20], [0.94, 16]], seed: 4 });
+  R.top(['hand_f']); R.top(['hand_n']);
   return C.svg();
 };

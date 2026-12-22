@@ -1,37 +1,17 @@
 'use strict';
-// Crow Skull (pact_of_bones). Chain: the Hexweaver thrusts her fist up and drives the crow skull's beak through it
-// -> the beak stands out of the far side of her hand, wet -> her blood runs down the beak's point and down her raised
-// forearm (Lose 9 HP: the price of the pact; the vigour comes later).
-// Anchor: her measured near fist (X.fist), solved straight up above her head. The skull is pinned so a point 62% of the
-// way along its traced upper-beak line (trace/hx__pact_of_bones.json) lands on the fist, the beak running down-left
-// through it; the blood starts at the beak's measured exit point and tip and runs down the forearm's measured edge.
-// Layers: hero -> crow skull (beak behind the fingers) -> near hand redrawn over the beak -> blood welling at the entry
-// and exit, running down the beak's point and down the forearm -> drops falling.
-const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_hx'), { hy, f } = K;
+// Crow Skull (pact_of_bones; hx-b2 2026-12-22). High in a rookery at nightfall, close. She holds a crow's skull as big as her own head out by its back, beak clear -> over it her other hand, open, cut across the palm -> her blood falls on the brow, runs down into the eye pit and along the beak. A rook on the bough looks round.
+// Anchor: the skull. Layers: sky, tree -> her -> hand behind the skull -> skull -> fingers -> cut palm -> blood.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), T3 = require('../parts_du3'), A3 = require('../parts_al3'), E6 = require('../parts_el6'), H = require('../parts_hx3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('pact_of_bones', { land: [470, 150] }); P.inkDefs(C);
-  const sc = 1.45, o = { at: [470, 620], scale: sc, rot: 0, hide: ['poppet', 'pin'] };
-  const base = { torso: -2, head: 14, thigh_n: -6, shin_n: 4, thigh_f: 8, shin_f: -2 };
-  const R0 = X.probe(base, o), shN = R0.J('upperarm_n');
-  // near arm thrust straight up: the fist above the head, a little forward of the shoulder
-  const near = X.reach(base, o, 'n', [shN[0] + 30, shN[1] - 232], { sh: [-200, 60], el: [-120, 120], step: 3 });
-  const far = X.reach(near.pose, o, 'f', [R0.J('upperarm_f')[0] + 18, R0.J('upperarm_f')[1] + 290], { sh: [-80, 220], el: [-130, 100], step: 3 }), pose = far.pose;
-  const R = X.probe(pose, o), fn = X.fist(R, 'n'), fa = X.forearm(R, 'n');
-  X.draw(C, pose, o);
-  // the skull: the beak through the fist, the skull out ahead of her (up and to the right), the point down-left
-  const S = X.feats('pact_of_bones'), bl = S.lines.beak, th = bl[Math.round((bl.length - 1) * 0.62)];
-  const ss = 0.2, ang = -30;
-  const sk = X.pin(C, 'pact_of_bones', th, [fn[0] + 4, fn[1] - 2], ang, ss, { flip: true });
-  X.draw(C, pose, o, { only: ['hand_n'] });
-  const tip = sk.at(S.points.beakTip), exitP = sk.at(bl[Math.round((bl.length - 1) * 0.8)]), entry = sk.at(bl[Math.round((bl.length - 1) * 0.45)]);
-  // blood: welling where the beak goes in and comes out, down the beak's point to drip off its tip
-  P.blood(C, [exitP[0], exitP[1] + 2], 9, { runs: 0, fleck: 2 });
-  X.bloodRun(C, [exitP, X.lerp(exitP, tip, 0.5), [tip[0], tip[1] + 2]], 6, 3, { bead: true });
-  P.blood(C, [entry[0], entry[1] + 3], 8, { runs: 0, fleck: 1 });
-  // and down her raised forearm from the wrist toward the elbow, on its near edge, in two runs
-  X.bloodRun(C, [fa.at(0.98, 0.4), fa.at(0.75, 0.55), fa.at(0.5, 0.45), fa.at(0.3, 0.6)], 7, 4);
-  X.bloodRun(C, [fa.at(0.95, -0.2), fa.at(0.78, -0.3), fa.at(0.62, -0.2)], 5, 3);
-  for (const [dy, r] of [[34, 5], [78, 4]]) P.bloodDrop(C, [tip[0] - 2, tip[1] + dy], r);
-  if (process.env.HXDBG) console.warn('  HY pact_of_bones: near ' + near.d.toFixed(1) + ' far ' + far.d.toFixed(1) + ' fist ' + fn.map(Math.round) + ' head ' + R.J('head').map(Math.round) + ' tip ' + tip.map(Math.round) + ' skull eye ' + sk.at(S.points.eye).map(Math.round));
+  const C = hy.card('pact_of_bones', { land: [620, 360] }), lit = '#ffc4b0', sk = '#a88c74'; H.rookTree(C);
+  const wn = [452, 470], wf = [540, 178], o = { at: [196, 574], scale: 1.46, hide: ['pin', 'poppet', 'hand_n', 'hand_f'] }, R = U.fit(C, 'hexweaver', { torso: 6, head: 2 }, o, { n: wn, f: wf }); K.lit(C, () => R.draw(), { dx: 8, dy: 4, rim: lit });
+  const Q = H.crowSkull(C, [596, 398], 102, 8);
+  // blood on the bone, from where it falls: down the brow into the pit, over the case, along the beak
+  C.raw(`<path d="${smooth([[-0.2, -0.99], [0.1, -1.04], [0.42, -0.98], [0.66, -0.8], [0.5, -0.74], [0.34, -0.8], [0.12, -0.84], [-0.06, -0.86]].map(p => Q(...p)), true, 0.9)}" fill="#a01c12" stroke="#2c0403" stroke-width="3.5"/>`); C.raw(`<path d="${smooth([[0.0, -0.96], [0.3, -0.96], [0.5, -0.86]].map(p => Q(...p)), false)}" stroke="#ff9a80" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.8"/>`);
+  for (const [q, w, k] of [[[[0.26, -0.86], [0.3, -0.6], [0.26, -0.34], [0.32, 0.0]], 9, 1], [[[-0.02, -0.9], [-0.2, -0.56], [-0.28, -0.1], [-0.24, 0.3]], 7, 2], [[[0.6, -0.78], [0.96, -0.5], [1.4, -0.3], [1.52, 0.1], [1.5, 0.5], [1.52, 0.72]], 7, 3], [[[0.46, -0.8], [0.6, -0.5]], 6, 4]]) H.bloodRun(C, q.map(p => Q(...p)), w, k);
+  const HN = E6.hand6(C, wn, -22, 0.74, { sk, light: 0, side: -1, fg: { thumb: { d: -34, b: [-22], w: 34 }, index: { d: -2, b: [16, 20] }, middle: { d: 8, b: [16, 20] }, ring: { d: 17, b: [14, 20] }, little: { d: 26, b: [12, 18] } } }); HN.draw();
+  const HF = E6.hand6(C, wf, 14, 0.74, { sk, light: 0, side: 1, palm: true, fg: { thumb: { d: -50, b: [10] }, index: { d: -8, b: [4, 6] }, middle: { d: 0, b: [4, 6] }, ring: { d: 8, b: [4, 6] }, little: { d: 16, b: [6, 8] } } }); HF.draw();
+  T3.slit(C, [HF.P(26, 6), HF.P(60, 14), HF.P(96, 8), HF.P(126, -14)], 9); for (const [q, w, k] of [[[[48, 14], [52, 40], [42, 62], [40, 88]], 7, 5], [[[86, 11], [80, 36], [70, 60]], 6, 6], [[[112, -4], [108, 16], [102, 30]], 4.5, 7]]) H.bloodRun(C, q.map(p => HF.P(...p)), w, k);
+  for (const [x, y, r] of [[572, 268, 5], [566, 290, 8], [598, 254, 6], [592, 282, 5]]) H.bloodDrop(C, [x, y], r);
   return C.svg();
 };
