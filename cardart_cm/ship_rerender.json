@@ -258,8 +258,8 @@
 "blight_bloom": "out/foe_all/blight_bloom.jpg",
 "borrowed_malice": "out/hx/borrowed_malice.jpg",
 "borrowed_strength": "out/hx/borrowed_strength.jpg",
-"bw_aegis_of_the_door": "out/foe_all/bw_aegis_of_the_door.jpg",
-"bw_breath_of_the_north": "out/foe_all/bw_breath_of_the_north.jpg",
+"bw_aegis_of_the_door": "out/bw/bw_aegis_of_the_door.jpg",
+"bw_breath_of_the_north": "out/bw/bw_breath_of_the_north.jpg",
 "bw_cold_iron": "out/bw/bw_cold_iron.jpg",
 "bw_come_and_take_it": "out/bw/bw_come_and_take_it.jpg",
 "bw_frozen_bulwark": "out/bw/bw_frozen_bulwark.jpg",
@@ -273,7 +273,7 @@
 "bw_pine_and_iron": "out/bw/bw_pine_and_iron.jpg",
 "bw_rime_coat": "out/bw/bw_rime_coat.jpg",
 "bw_the_door_does_not_fall": "out/bw/bw_the_door_does_not_fall.jpg",
-"bw_the_long_night": "out/foe_all/bw_the_long_night.jpg",
+"bw_the_long_night": "out/bw/bw_the_long_night.jpg",
 "bw_the_scourged_hand": "out/foe_all/bw_the_scourged_hand.jpg",
 "bw_windbreak": "out/bw/bw_windbreak.jpg",
 "bw_winter_vigil": "out/foe_all/bw_winter_vigil.jpg",
@@ -449,5 +449,10 @@
 "or_knot": "out/or/or_knot.jpg",
 "or_accelerate": "out/or/or_accelerate.jpg",
 "bw_bramble_wall": "out/bw/bw_bramble_wall.jpg",
-"bw_break_the_bench": "out/bw/bw_break_the_bench.jpg"
+"bw_break_the_bench": "out/bw/bw_break_the_bench.jpg",
+"bw_into_the_breach": "out/bw/bw_into_the_breach.jpg",
+"bw_k_scourge": "out/bw/bw_k_scourge.jpg",
+"bw_welded_barbs": "out/bw/bw_welded_barbs.jpg",
+"bw_rose_of_iron": "out/bw/bw_rose_of_iron.jpg",
+"bw_stand_fast": "out/bw/bw_stand_fast.jpg"
 }
