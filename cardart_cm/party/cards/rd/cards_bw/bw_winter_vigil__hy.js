@@ -1,18 +1,14 @@
 'use strict';
-// Winter Vigil. Chain: the vigil candles stand in the snow through the night -> the cold is so deep their flames have
-// frozen where they stood, into still flames of ice that still give light -> that light lies over the whole company
-// (every hero gains Block) -> out at its edge the foes stand frosted (Frost on every foe).
-const K = require('../r2kit'), P = require('../r2parts'), FX = require('../../element_fx'), { hy, f, poly, smooth } = K;
+// Winter Vigil (batch bw-b2, 2026-12-22). A roofed wayside cross by a snowed road at blue dusk. Thick candles have been stood in the snow before it, and their light lies warm on the snow and in their own wax -> he is down on one knee in full armour a few paces off, head bowed, both hands on the raised knee, and has been there so long that snow and frost have settled along his back and helm.
+// Anchor: the tallest flame. Drawn facing right, then flipped. Layers: dusk, hills, cross -> back candles -> him, snow on him -> front candles, snow.
+const K = require('../r2kit'), P2 = require('../r2parts'), PV = require('../parts_pv'), W = require('../parts_bw'), B = require('../parts_bw3'), B4 = require('../parts_bw4'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('bw_winter_vigil', { land: [560, 220], course: 'frost' }); P.inkDefs(C);
-  for (const [x, hh] of [[110, 400], [990, 440], [880, 380]]) { const F = hy.foe(C, 'stand', { at: [x, 610], h: hh, back: true }); P.frostFoe(C, F); }
-  C.glow(560, 300, 340, '#bfe0f0', 0.35);
-  const id = 'bw_winter_vigil', at = [540, 380], h = 400;
-  K.obj(C, id, { at, h });
-  // each wick holds a flame of ice: a pale clear crystal in a flame's shape, a cold light round it
-  for (const [q, s] of [[[0.36, 0.02], 1.1], [[0.12, 0.33], 0.8], [[0.63, 0.45], 0.75]]) { const p = P.objFr(id, at, h, 0, q); C.glow(p[0], p[1] - 30, 70 * s, '#dff2ff', 0.6);
-    P.at(C, [p[0], p[1] - 4], 0, s, C2 => { C2.cel(smooth([[0, 0], [-16, -20], [-12, -46], [-2, -72], [4, -50], [16, -30], [14, -8]], true, 0.7), '#d8eef8', { w: 3.5, light: poly([[-8, -20], [-2, -64], [2, -40]]), li: 'rgba(255,255,255,0.8)', tone: 0.15 }); C2.line('M0,-8L-2,-50', { w: 1.5, col: '#6a8a9a', op: 0.7 }); }); }
-  P.drift(C, at[0] - 280, at[0] + 280, 600, 34);
-  P.snow(C, 50);
-  return C.svg();
+  const C = hy.card('bw_winter_vigil', { land: [660, 420] }); P2.inkDefs(C); B4.wayside(C, { p: [876, 512], h: 430, L: [680, 510] });
+  B4.thickCandle(C, [764, 528], 96, 19, 4); B4.thickCandle(C, [1012, 544], 84, 19, 8);
+  const pose = { torso: 20, head: 22 }, o = { at: [300, 420], scale: 0.88, feet: { n: [140, 560], f: [398, 564] }, lit: { dx: -8, dy: 3, rim: '#ffc880' } }, R0 = W.him(C, pose, o, {}), kn = R0.J('shin_f');
+  const R = W.him(C, pose, o, { n: { to: [kn[0] - 22, kn[1] - 36], len: 1.25, bend: 1, open: true, spread: 0.2, curl: 0.5 }, f: { to: [kn[0] + 2, kn[1] - 30], len: 1.3, bend: 1, open: true, spread: 0.2, curl: 0.5 } });
+  C.raw('<ellipse cx="290" cy="600" rx="240" ry="16" fill="#0c1a30" opacity="0.55" filter="url(#soft)"/>'); R.draw();
+  for (const [bn, d] of [['torso', 17], ['head', 14]]) W.settle(C, () => R.only([bn]), d, { seed: d }); W.settle(C, () => R.top('n', ['upper']), 12, { seed: 5 }); W.settle(C, () => R.only(['foot_n', 'shin_n']), 10, { seed: 7 });
+  B4.thickCandle(C, [690, 580], 132, 25, 5); B4.thickCandle(C, [812, 594], 104, 24, 7); B4.thickCandle(C, [930, 592], 72, 21, 9);
+  B.footSnow(C, [[-20, 604], [120, 598], [300, 606], [470, 612]], 18, { seed: 5 }); P2.snow(C, 56); PV.flipCard(C); return C.svg();
 };

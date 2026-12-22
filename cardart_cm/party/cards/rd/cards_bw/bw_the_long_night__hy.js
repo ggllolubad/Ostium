@@ -1,25 +1,18 @@
 'use strict';
-// The Long Night. Chain: the torch is driven into the snow at the camp's edge and burns on through the night: a real
-// flame on its pitch-soaked head, its light a warm pool on the snow -> the cold presses in all round it: rime creeps up
-// its haft, icicles hang under its head, frost lies on the snow up to the edge of the light -> out in the dark the eyes
-// wait; the one foe that came close and struck stands crusted with frost (each strike: Frost, then Volatile Water).
-const K = require('../r2kit'), P = require('../r2parts'), FX = require('../../element_fx'), { hy, f, poly, smooth, capsule } = K;
+// The Long Night (batch bw-b2, 2026-12-22). A crossroads buried in snow, dead of night, snow falling. He stands alone in the middle of it with one torch held up as high as he can reach, its fire wrapped right round the pitched head, and his mace low in the other hand -> its light lies on the snow in a ring, and at the ring's edge, on every side, armed hooded things have stopped: half of each in the light, half in the dark.
+// Anchor: the torch head. Layers: night, trees, snow -> far foes -> finger-post -> him -> torch -> fist -> near foes at the frame's edges -> snow.
+const K = require('../r2kit'), P2 = require('../r2parts'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), B4 = require('../parts_bw4'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('bw_the_long_night', { land: [520, 300], course: 'frost' }); P.inkDefs(C);
-  K.eyes(C, [[110, 260, 1, 0.8], [210, 470, 1.3, 0.9], [960, 150, 0.7, 0.6], [330, 110, 0.6, 0.5], [800, 120, 0.6, 0.5]]);
-  const id = 'bw_the_long_night', h = 520, rot = 12, foot = P.objFr(id, [0, 0], h, rot, [0.92, 0.95]), at = [500 - foot[0], 604 - foot[1]], Fr = q => P.objFr(id, at, h, rot, q), top = Fr([0.2, 0.02]);   // its foot driven into the snow at x 500
-  // the warm pool of light on the snow, then the snow
-  C.raw(`<ellipse cx="${f(at[0])}" cy="590" rx="330" ry="40" fill="#ffc870" opacity="0.35" filter="url(#soft2)"/>`);
-  C.glow(top[0], top[1] + 20, 260, '#ffb050', 0.45);
-  P.drift(C, 150, 800, 602, 30);
-  K.obj(C, id, { at, h, rot });
-  P.rimeOn(C, id, at, h, rot, 'left', 0.45, 0.95, 9); P.rimeOn(C, id, at, h, rot, 'right', 0.45, 0.95, 9);
-  P.iciclesUnder(C, id, at, h, rot, 0, 1, 34, { keep: (x, y) => y < 0.3 });
-  // the flame: the game's own fire on its head
-  C.raw(FX.impact(C.r, 'fire', [top[0] + 10, top[1] + 10], 70, { dir: [0.2, -1] }));
-  P.puffs(C, [top[0] + 20, top[1] - 100], 120, { w: 30, n: 5, drift: 0.4, col: '#6a645c', shade: '#1a1612', op: 0.55 });
-  const F = hy.foe(C, 'recoil', { at: [900, 610], h: 460 }); P.frostFoe(C, F, 16);
-  P.drift(C, 760, 1060, 604, 22);
-  P.snow(C, 30);
+  const C = hy.card('bw_the_long_night', { land: [640, 120] }), L = [716, 146], lit = '#ffbe78'; P2.inkDefs(C); B4.snowCross(C, { L });
+  const sp = (x, y, k, b = 0) => [[x, y], [x + b * 0.1, y - 98 * k], [x + b * 0.4, y - 198 * k], [x + b * 0.8, y - 286 * k], [x + b, y - 330 * k]], F = (s, k, face, o, fn) => { const M = Y.foe(C, s, k, face, Object.assign({ L, lit, rimW: 3, glow: 0.2 }, o)); fn(M); };
+  F(sp(250, 462, 0.42, 8), 0.42, 1, { seed: 4 }, M => { M.axe([236, 344], [214, 316], [228, 280], -100, 56, 40, 1, 40); M.arm([264, 346], [288, 368], [312, 356], 'open'); });
+  F(sp(790, 456, 0.36, -7), 0.36, -1, { seed: 7 }, M => { M.sword([778, 352], [752, 370], [734, 352], -108, 84, 6); });
+  F(sp(912, 494, 0.52, -12), 0.52, -1, { seed: 9 }, M => { M.cleaver([928, 346], [966, 318], [956, 262], -104, -1, 1.1); M.arm([886, 350], [856, 376], [828, 356], 'open'); });
+  B4.fingerPost(C, [384, 480], 226);
+  const R = W.him(C, { torso: -4, head: -8 }, { at: [540, 356], scale: 0.77, feet: { n: [478, 548], f: [602, 544] }, lit: { dx: -6, dy: 6, rim: '#ffd090' } }, { n: { to: [452, 362], mace: true, grip: 104, len: 1.3, bend: -1 }, f: { to: [674, 250], len: 1.45, bend: 1, grip: -72 } });
+  R.shadow(600); R.farArm(); B4.torch(C, [644, 316], [720, 148], { k: 0.8, lean: 10 }); R.draw({ far: false }); R.top('f', ['fore', 'hand'], true);
+  F(sp(66, 640, 0.98, 26), 0.98, 1, { seed: 5, rimW: 4 }, M => { M.arm([112, 410], [170, 474], [226, 440], 'open'); });
+  F(sp(1090, 664, 0.98, -26), 1.0, -1, { seed: 12, rimW: 4, eyes: 'slit' }, M => { M.sword([1036, 424], [964, 480], [908, 436], -112, 190, 11); });
+  P2.snow(C, 90);
   return C.svg();
 };

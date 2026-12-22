@@ -43,3 +43,11 @@
 - Wrong reads caught: spiral gusts of thin lines = wire; mud thrown as thick ropes = hands or dung (dirty water + clods); mud as points = stakes; frost fronds on a wall = fir twigs or feathers (W.frostCreep); a row of frost teeth on a hand = a mouth; even zigzag breaks in boards = a mouth; lens-shaped splinters = leaves; blood wedges beside a fist = a bow tie.
 - Blue fills must be strong (#4f86b4, not #6c8094): the card's grade turns greyish blue to brown.
 - Stances used: planted behind a leaf, mace back; close, buckler punched up; bent double, mace down; leaning back on a horn; carrying a block at the chest; close, fist on a blade; legs only; beam on the shoulder.
+
+## Batch bw-b2 and four sent back, 2026-12-22: parts_bw4.js
+- Places, once each: penitentChapel, coldForge, burningField, snowCross, overGate + merlons, wheelYard, smithyDoorWinter, wayside.
+- Things: greatBoot (side on, strap, buckle, heel, toe cap: his rig's boots read as stone pillars when this big), mudBurst, blast (wind as a fan of thin broken streaks), scourge, ironRose (3D), anvilTop, siegeCart, ashStorm, torch, fingerPost, watchSkull (its own seated jaw; A.skull with jaw: false), tongs, hotBarb, thickCandle, scaleBit / scaleCrust.
+- Foes in blowing snow: haze only in the layer behind them (haze: 0 in front), or they turn see-through.
+- Mud or water never straight up: at 66 degrees or less, or a spurt with a clod over it reads crude. Nothing he grips in his near or far hand level with the belt: raise it to the chest.
+- Snow on him: W.settle on torso, head, upper arm and shin, each on its own.
+- A hammer landing on his own arm hides the arm and the helm: show it lifted, with the crust already bursting.
