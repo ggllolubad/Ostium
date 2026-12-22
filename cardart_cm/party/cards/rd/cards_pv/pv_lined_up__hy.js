@@ -37,7 +37,7 @@ module.exports = () => {
     A.fbar(C, [hs, A.lerp2(hs, B([-40, 0]), 0.5), B([-6, 0])], [22, 20, 17], { pal: A.PAL.wood, t: 5, grain: 9, seed: 4 });
     for (const y of [-6, 6]) C.cel(Dp([[-70, y - 2], [2, y - 2.5], [2, y + 2.5], [-70, y + 2]]), '#5a6066', { w: 1.6, tone: 0.2, hatch: 0, rough: false }); C.cel(Dp([[-10, -10], [44, -8], [44, 8], [-10, 10]]), '#4a4e54', { w: 2.6, tone: 0.24, hatch: 0, rough: false }); for (const x of [0, 18, 36]) A.rivet(C, B([x, 0]), 3, '#8a8a86');
     // the hooked foe again over the haft and socket; then the hook, over its nape
-    C.raw(`<path d="${K.smooth(F.outline, true, 0.75)}" fill="#0a0605" stroke="#e8a868" stroke-width="3.4" stroke-opacity="0.85"/>`); require('../parts_al').foeEyes(C, F);
+    if (F.cloak) F.dress(C, { col: '#0a0605', rim: '#e8a868', lw: 3.4, op: 0.85 }); else C.raw(`<path d="${K.smooth(F.outline, true, 0.75)}" fill="#0a0605" stroke="#e8a868" stroke-width="3.4" stroke-opacity="0.85"/>`); require('../parts_al').foeEyes(C, F);
     { const cl = A.curve([[708, 124], [744, 138], [764, 172], [756, 212], [726, 238], [690, 236]], 30), U = [], V = []; cl.forEach((p, i) => { const a = cl[Math.max(0, i - 1)], b = cl[Math.min(30, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, n = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l], t = i / 30, w = 12.5 * Math.pow(1 - t, 0.62) + 0.6; U.push([p[0] + n[0] * w, p[1] + n[1] * w]); V.push([p[0] - n[0] * w, p[1] - n[1] * w]); }); const d = 'M' + U.concat(V.slice().reverse()).map(p => p.map(f)).join('L') + 'Z';
       // cloth: the collar gathered into the hook's mouth, puckers running into it, a fold standing up over its inner edge
       C.def(`<clipPath id="fb"><path d="${K.smooth(F.outline, true, 0.75)}"/></clipPath>`); C.raw('<g clip-path="url(#fb)">');

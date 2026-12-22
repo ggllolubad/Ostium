@@ -23,7 +23,8 @@ module.exports = () => {
   // the striking arm given a firm rim of the light, so the blow reads against the dark (the stock rim is faint there)
   const body = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', 0.1), shA = X.lerp(T.shoulder, T.collar, 0.4);
   const armD = K.capsule(shA, T.elbow, 30 * T.s, 24 * T.s) + K.capsule(T.elbow, T.hand, 24 * T.s, 18 * T.s);
-  C.raw(`<path d="${armD}" fill="none" stroke="${C.pal[3]}" stroke-width="8" stroke-opacity="1" stroke-linejoin="round"/><path d="${armD}" fill="${body}"/>`);
+  if (T.cloak) require('../parts_pv').sleeve(C, shA, T.elbow, T.hand, T.s * 0.86, { col: hy.cloakCol(C), rim: C.pal[3], op: 1, drop: 18 });
+  else C.raw(`<path d="${armD}" fill="none" stroke="${C.pal[3]}" stroke-width="8" stroke-opacity="1" stroke-linejoin="round"/><path d="${armD}" fill="${body}"/>`);
   const cl = X.steelCleaver(C, T.hand, u, 1, T.s * 1.15);
   X.cut(C, [cl.bite[0] - 14, cl.bite[1] - 10], [cl.bite[0] + 30, cl.bite[1] + 22], 11, { col: '#c8a0ff', glow: 0.6, lip: true });
   // the mask: a third of the foe's height, its eye holes on the foe's head, turned to the foe's eye line

@@ -366,7 +366,7 @@ function pool(C, c, rx, ry, { col = '#4a0608', mid = '#6e0e0c', lite = '#e8908a'
 module.exports.pool = pool;
 
 // the fill colour hy.foe gives a (front) foe on this card, so a flap of its body can be drawn over something
-const foeFill = C => { const { DK } = require('./kit'), pal = C.pal; return DK.mix(DK.mix(pal[1], pal[0], 0.3), '#000000', 0.1); };
+const foeFill = C => { if (require('./hy').CLOAK()) return require('./hy').cloakCol(C); const { DK } = require('./kit'), pal = C.pal; return DK.mix(DK.mix(pal[1], pal[0], 0.3), '#000000', 0.1); };
 module.exports.foeFill = foeFill;
 
 // ---- a long forged iron nail (a spike) driven into the floor: its point buried at tip (on the floor), its shank

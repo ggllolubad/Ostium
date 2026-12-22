@@ -68,7 +68,7 @@ function pinPart(C, id, ip, cp, a, s, partPoly, o = {}) { const cid = 'pp' + C.i
 const at = (ip, cp, a, s, flip) => q => P.pinAt(ip, cp, a, s, q, flip);
 
 // ---- the game's own fire standing on a base point (fx_real.fire), W wide and H tall
-const fire = (C, base, W, H, o = {}) => { P.inkDefs(C); C.raw(FXR.fire(C.r, base, W, H, o)); };
+const fire = (C, base, W, H, o = {}) => { P.inkDefs(C); C.raw(require('./hy').keepFire(C, FXR.fire(C.r, base, W, H, o))); };
 
 
 // ---- a hewn timber from a to b (card points), hw its half-width: wood with a shaded under side, a lit upper edge and

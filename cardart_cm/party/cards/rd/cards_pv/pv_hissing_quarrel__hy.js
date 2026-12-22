@@ -13,6 +13,8 @@ module.exports = () => {
   // ---- foe two, far off
   Object.assign(hy.FOE_POSES, { pv_fold: { lean: 15, head: 34 }, pv_far: { lean: -7, head: -14 } });
   C.raw('<ellipse cx="1000" cy="556" rx="80" ry="11" fill="#000" opacity="0.55" filter="url(#soft)"/>');
+  // it throws up an arm against the spray
+  A.sleeve(C, [1010, 344], [1052, 306], [1040, 262], 0.48, { col: '#07090c', rim: '#9ac8e4', op: 0.6, hand: 'open', drop: 0, lw: 2.4 });
   const F2 = A.darkFoe(C, 'pv_far', { at: [992, 556], h: 292 }, { rim: '#9ac8e4', op: 0.6 });
   // ---- water: a tongue of it from p along a, tapering, waving, breaking into drops along its own line under gravity
   const throwW = (p, a, L, w, { op = 0.6, drops = 5, g = 0.00082, bright = 1 } = {}) => { const N = 18, ph = r() * 6, sw = 10 + r() * 22, ax = Math.cos(a), ay = Math.sin(a), at = t => { const s = L * t, o = Math.sin(t * 4.2 + ph) * sw * Math.sin(Math.min(1.57, t * 2.6)); return [p[0] + ax * s - ay * o, p[1] + ay * s + ax * o + g * s * s]; }, up = [], dn = [], ce = [];
@@ -25,8 +27,11 @@ module.exports = () => {
   for (const [a, L, w] of [[-0.62, 200, 22], [-0.36, 330, 34], [-0.16, 420, 26], [0.02, 360, 40]]) throwW([hit[0] + 60, hit[1] - 14], a, L, w, { op: 0.42, drops: 6 });
   // ---- foe one
   A.halo(C, [hit[0] - 10, hit[1]], 250, 0.85, '#7cc8ff');
+  // both hands thrown out by the blow: the far one up past its hood, the near one clutching at the shaft
+  A.sleeve(C, [556, 330], [652, 226], [622, 132], 1.08, { col: '#07090c', rim: '#9ac8e4', op: 0.8, hand: 'open', drop: 0 });
   const h = 800, F1 = A.blackFoe(C, 'pv_fold', { at: [590, 890], h }, { col: '#07090c', rim: '#9ac8e4', op: 0.85 });
   { const cid = 'f1' + C.id_(); C.def(`<clipPath id="${cid}"><path d="${K.smooth(F1.outline, true, 0.75)}"/></clipPath>`); C.raw(`<g clip-path="url(#${cid})">`); for (const [q, o] of [['M470,300Q560,330 640,470', 0.3], ['M470,318Q530,400 560,612', 0.32], ['M462,330Q486,440 480,612', 0.3]]) C.raw(`<path d="${q}" stroke="#a8daf4" stroke-width="2.4" fill="none" opacity="${o}" stroke-linecap="round"/>`); C.raw('</g>'); }
+  A.sleeve(C, [508, 392], [416, 500], [330, 418], 1.12, { col: '#0a0d11', rim: '#9ac8e4', op: 0.85, hand: 'open', drop: 26, flip: true });
   // ---- the heart of the burst, then the heavy part: forward and low, in front of the body
   // the water leaves the wound past the head in separate ropes, none like its neighbour: heavy ones low, thin ones between, gaps
   const o0 = [hit[0] + 52, hit[1] + 12];

@@ -25,7 +25,7 @@ module.exports = () => {
   const V = hy.heroProbe(C, 'vessel', { torso: 34, head: 22 }, { at: [660, 470], scale: 0.62, mirror: true }); V.draw();   // cowering, turned away from the foe
   // the foe with its back to us, its eyes painted out, then its reaching arm out toward the ally
   const F = hy.foe(C, 'stand', { at: [FX, 700], h: Fh, flip: true });
-  { const DK = require('../../dyn_kit'), D = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', 0.55); C.raw(`<path d="${K.smooth(F.outline, true, 0.75)}" fill="${D}" stroke="${C.pal[3]}" stroke-width="5" stroke-opacity="0.6"/>`); }   // solid and dark, seen from behind (no eyes)
+  { const DK = require('../../dyn_kit'), D = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', 0.55); if (F.cloak) F.dress(C, { behind: true }); else C.raw(`<path d="${K.smooth(F.outline, true, 0.75)}" fill="${D}" stroke="${C.pal[3]}" stroke-width="5" stroke-opacity="0.6"/>`); }   // solid and dark, seen from behind (no eyes)
   const vb = V.bbox('head'), reachTo = [vb[0] - 70, vb[1] + 50];   // stopped a hand short of him
   { const DK = require('../../dyn_kit'); const C0 = C.pal[1]; A.foeArm(C, [F.shoulder[0] - 8, F.shoulder[1] + 30], [(F.shoulder[0] + reachTo[0]) / 2, Math.max(F.shoulder[1], reachTo[1]) + 36], reachTo, Fk * 0.9, { hand: 'open', dark: 0.55 }); }
   // the bolt's head out of its back toward us, along the line from him (coming out toward the camera, so short)

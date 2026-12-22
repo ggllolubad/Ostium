@@ -128,7 +128,9 @@ function chip(C, p, a, s = 1, col = '#7a7468') { at(C, p, a, s, C2 => C2.cel(pol
 
 // ---- steam or vapour as painted puffs: rising clusters of soft rounded lobes, lit on top and shaded under, thinning and
 // drifting as they climb, with a few inked curls on their edges (the woodcut steam curl)
-function puffs(C, b, H, { col = '#ece8de', shade = '#8e8a80', drift = 0.25, n = 7, w = 70, op = 0.85, curls = 0 } = {}) {
+// a big bank of smoke is held back over foes (they are solid); small puffs of steam off a foe are left as drawn
+function puffs(C, b, H, o = {}) { return H < 170 ? puffs0(C, b, H, o) : require('./hy').keep(C, () => puffs0(C, b, H, o), 0.3); }
+function puffs0(C, b, H, { col = '#ece8de', shade = '#8e8a80', drift = 0.25, n = 7, w = 70, op = 0.85, curls = 0 } = {}) {
   const pts = []; for (let i = 0; i < n; i++) { const t = i / (n - 1); pts.push([b[0] + drift * H * t + Math.sin(t * 5 + C.r()) * w * 0.35 * t, b[1] - H * t]); }
   pts.forEach((q, i) => { const t = i / (n - 1), R = w * (0.45 + t * 0.8), a = op * (1 - t * 0.8);
     for (let k = 0; k < 3; k++) { const c = [q[0] + (C.r() - 0.5) * R, q[1] + (C.r() - 0.5) * R * 0.5], rr = R * (0.5 + C.r() * 0.4);

@@ -18,7 +18,7 @@ module.exports = () => {
   // the foe, in the air: the skirts of its cloak thrown back, leaning down at him
   const F = { spine: [[1050, 440], [974, 402], [892, 326], [818, 246], [768, 182]], w: [150, 112, 88, 82, 42], k: 0.8, face: -1, head: -26, L: [820, 60], lit: '#f0e2b8', seed: 12, eyes: 'slit', glow: 0.55, shadow: false, folds: 6, far: { el: [706, 288], wr: [628, 262], hand: 'open', flip: true } };
   A.cloak(C, F); const M = A.cloakAt(C, F), t = A.crossings(M.outline, m0, u)[0], en = P1(t + 26), L = 176;
-  { const el = [946, 214], wr = [968, 122], ux = [-0.62, -0.78]; HX.steelCleaver(C, [wr[0] - 2, wr[1] - 16], ux, -1, 0.9, {}); A.sleeve(C, [848, 244], el, wr, 0.8, { col: M.col.startsWith('url') ? '#120d0a' : M.col, rim: '#f0e2b8', op: 0.8, drop: 26 }); }
+  { const el = [958, 252], wr = [1000, 172], ux = [-0.55, -0.835]; HX.steelCleaver(C, [wr[0] - 2, wr[1] - 16], ux, -1, 0.9, {}); A.sleeve(C, [848, 244], el, wr, 0.8, { col: M.col.startsWith('url') ? '#120d0a' : M.col, rim: '#f0e2b8', op: 0.8, drop: 26 }); }
   A.streak(C, P1(4), P1(t - 40), 20, { lines: 4 });
   A.pierce(C, en, u, 1, { runs: [[2, 64], [-8, 28]], lit: '#f0dcb0' }); A.bolt(C, P1(t + 26 + 66), u, L, { w: 14, keep: [65, L + 9], vane: '#f0e4c0' });
   A.bowman(C, Q, o, b3);

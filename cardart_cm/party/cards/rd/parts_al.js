@@ -97,7 +97,7 @@ function trail(C, p, dir, { n = 5, len = 170, spread = 90, w = 6, op = 0.5, col 
     P.dry(C, [s0, [s0[0] - u[0] * L * 0.5, s0[1] - u[1] * L * 0.5], [s0[0] - u[0] * L, s0[1] - u[1] * L]], w, col || C.pal[3], { dry: 1, body: false, op: op * (0.7 + C.r() * 0.3), bristles: 3 }); } }
 const FXR = require('../fx_real');
 // real fire (fx_real.fire) at base, W wide and H high
-const fire = (C, base, W, H, o = {}) => C.raw(FXR.fire(C.r, base, W, H, o));
+const fire = (C, base, W, H, o = {}) => C.raw(require('./hy').keepFire(C, FXR.fire(C.r, base, W, H, o)));
 // a thin pour of liquid along pts (one continuous ribbon, w0 at the source to w1 at the end): inked edge, a dark
 // shade side, a lit core streak, no beads (for a stream poured or drunk; P.liquid is for thrown sheets)
 function ribbon(C, pts, w0, w1, { body = '#7a1420', core = '#e88a8a', shade = '#2a0406' } = {}) { const KK = require('../card_kit'), Pp = KK.catmull(pts, 10), N = KK.normals(Pp), L = [], Rr = [], M = [];
@@ -310,7 +310,7 @@ function run(C, p, len, w, col) { const r = C.r, w1 = (r() - 0.5) * w * 2.4, w2 
 // outline, thicker and brighter at the crown), runs of uneven length down the cloak below the sheet, a wet shine on the
 // rim of the hood, and drips falling from its hem. at = the point the liquid struck; depth = how far down the sheet lies
 function drench(C, F, at, depth = 150, o = {}) { const col = Object.assign({}, WATER, o.col || {}), r = C.r, { runs = 5, wide = 1, drips = 2, film = 0.34 } = o, xs = F.outline.map(q => q[0]), x0 = Math.min(...xs), x1 = Math.max(...xs), Wf = (x1 - x0) * wide, cx = at[0];
-  const gid = 'dr' + C.id_(); C.def(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="${g(at[1])}" x2="0" y2="${g(at[1] + depth * 1.15)}"><stop offset="0" stop-color="${col.foam}" stop-opacity="${g(film * 1.4)}"/><stop offset="0.45" stop-color="${col.body}" stop-opacity="${film}"/><stop offset="1" stop-color="${col.body}" stop-opacity="0"/></linearGradient>`);
+  const gid = 'dr' + C.id_(); C.def(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="${g(at[1])}" x2="0" y2="${g(at[1] + depth * 1.15)}">${require('./hy').CLOAK() && !C.ghost ? `<stop offset="0" stop-color="${col.body}" stop-opacity="0"/><stop offset="0.35" stop-color="${col.foam}" stop-opacity="${g(film * 0.34)}"/><stop offset="0.6" stop-color="${col.body}" stop-opacity="${g(film * 0.3)}"/>` : `<stop offset="0" stop-color="${col.foam}" stop-opacity="${g(film * 1.4)}"/><stop offset="0.45" stop-color="${col.body}" stop-opacity="${film}"/>`}<stop offset="1" stop-color="${col.body}" stop-opacity="0"/></linearGradient>`);
   onFoe(C, F, () => {
     C.raw(`<rect x="${g(cx - Wf)}" y="${g(at[1] - 60)}" width="${g(Wf * 2)}" height="${g(depth * 1.2 + 60)}" fill="url(#${gid})"/>`);
     // runs of uneven length and width down the cloak, starting at uneven heights inside the wet
@@ -477,7 +477,7 @@ module.exports = { GOLD, FEN, hull, barkSheath, dustBurst, herbBunch, QS, qsFill
 // real fire (fx_real.fire) in the house colours: embers orange, never red (the deep red tips and contour of fx_real
 // are taken to burnt orange and brown)
 const FIRE_O = [['#fffdf0', '#ffe8a8'], ['#ffffff', '#fff2c0'], ['#fff6d8', '#ffeab0'], ['#5a1206', '#6e3008'], ['#b8360e', '#c8661c'], ['#a02a0c', '#c0601a'], ['#6a1808', '#7a3a0c'], ['#e2561a', '#ec8a2c'], ['#c0400f', '#cc6a1e'], ['#5a1606', '#5a2a08']];
-const fireO = (C, base, W, H, o = {}) => { let s = FXR.fire(C.r, base, W, H, o); for (const [a, b] of FIRE_O) s = s.split(a).join(b); C.raw(s); };
+const fireO = (C, base, W, H, o = {}) => { let s = FXR.fire(C.r, base, W, H, o); for (const [a, b] of FIRE_O) s = s.split(a).join(b); C.raw(require('./hy').keepFire(C, s)); };
 // pitch flung in one heavy body along pts (the lip it left first, the foe it struck last). It is thick and glossy: it
 // leaves the lip as a heavy sheet, turns once in the air (narrowing where it shows its edge), opens broad again, and
 // past `tear` of the way it has thinned and torn into ropes that run on, stretched, along the flight: the leading rope
@@ -1437,7 +1437,7 @@ function brimstone(C, p, k, a = 0, { lx = -1 } = {}) {
 }
 // brimstone's flame: the stock fire (fx_real) recoloured blue (sulphur burns blue), white at its root
 const FIRE_B = [['#fffdf0', '#f2f8ff'], ['#fff6d8', '#e4f0ff'], ['#fff4c0', '#dcecff'], ['#fff0c0', '#d0e4ff'], ['#ffe9a8', '#b8d4ff'], ['#ffe08a', '#a8c8ff'], ['#ffd27a', '#98bcff'], ['#ffd468', '#88b0ff'], ['#ffb050', '#6a98f8'], ['#ffb040', '#6a98f8'], ['#ffa238', '#5a88f0'], ['#ff9a40', '#5a88f0'], ['#ff8a30', '#4a78e8'], ['#ee7a28', '#3e6ae0'], ['#e2561a', '#3458d0'], ['#c0400f', '#2a48b8'], ['#b8360e', '#2a44b0'], ['#a02a0c', '#22389a'], ['#6a1808', '#141e60'], ['#5a1606', '#101850'], ['#5a1206', '#101850']];
-const blueFire = (C, base, W, H, o = {}) => { let s = FXR.fire(C.r, base, W, H, o); for (const [a, b] of FIRE_B) s = s.split(a).join(b); C.raw(s); };
+const blueFire = (C, base, W, H, o = {}) => { let s = FXR.fire(C.r, base, W, H, o); for (const [a, b] of FIRE_B) s = s.split(a).join(b); C.raw(require('./hy').keepFire(C, s)); };
 // a tongue of brimstone's flame from base (w wide, h tall, leaning lean px at its tip): blue, white-blue at the root,
 // darker and see-through toward its ragged tip, a soft blue glow round it
 function blueFlame(C, base, w, h, { lean = 0, op = 0.95, n = 3 } = {}) {
@@ -1452,7 +1452,7 @@ function blueFlame(C, base, w, h, { lean = 0, op = 0.95, n = 3 } = {}) {
 }
 // a marsh light: the stock fire recoloured the pale cold green-white of a will-o'-the-wisp
 const FIRE_W = FIRE_B.map(([a, b]) => [a, ({ '#f2f8ff': '#f4fff6', '#e4f0ff': '#e8fff0', '#dcecff': '#dcffe8', '#d0e4ff': '#ccf8dc', '#b8d4ff': '#b0f0c8', '#a8c8ff': '#9ae8b8', '#98bcff': '#88e0ac', '#88b0ff': '#78d8a0', '#6a98f8': '#5ac88a', '#5a88f0': '#4ab87c', '#4a78e8': '#3aa870', '#3e6ae0': '#309a66', '#3458d0': '#288a5a', '#2a48b8': '#1e7a4e', '#2a44b0': '#1c7048', '#22389a': '#165a3a', '#141e60': '#0c3020', '#101850': '#0a2818' })[b] || b]);
-const wispFire = (C, base, W, H, o = {}) => { C.raw(`<ellipse cx="${g(base[0])}" cy="${g(base[1] - H * 0.4)}" rx="${g(W * 1.1)}" ry="${g(H * 0.75)}" fill="#a8ffcc" opacity="0.28" filter="${blurF(C, Math.max(3, W * 0.4))}"/>`); let s = FXR.fire(C.r, base, W, H, o); for (const [a, b] of FIRE_W) s = s.split(a).join(b); C.raw(s); };
+const wispFire = (C, base, W, H, o = {}) => { C.raw(`<ellipse cx="${g(base[0])}" cy="${g(base[1] - H * 0.4)}" rx="${g(W * 1.1)}" ry="${g(H * 0.75)}" fill="#a8ffcc" opacity="0.28" filter="${blurF(C, Math.max(3, W * 0.4))}"/>`); let s = FXR.fire(C.r, base, W, H, o); for (const [a, b] of FIRE_W) s = s.split(a).join(b); C.raw(require('./hy').keepFire(C, s)); };
 module.exports = Object.assign(module.exports, { brimstone, blueFlame, blueFire, wispFire });
 
 // ---- batch 10 (flasks): a drawn glass vessel, whole or broken, and the shards of one

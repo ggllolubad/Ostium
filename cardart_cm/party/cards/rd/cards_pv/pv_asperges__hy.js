@@ -23,7 +23,7 @@ module.exports = () => {
   const hits = [[0.1, 30], [0.32, 70], [0.55, 26], [0.78, 96], [0.95, 48]].map(([t, inset]) => { const i = Math.min(side.length - 2, Math.floor(t * (side.length - 1))), q = A.lerp2(side[i], side[i + 1], (t * (side.length - 1)) % 1); return [q[0] - inset, q[1] + 6]; });   // spread over the hood and shoulder, in from the edge
   // the foe solid and dark (the palette's grey made it read as a ghost): its own outline repainted darker over it, its
   // light rim kept
-  { const DK = require('../../dyn_kit'), D = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', 0.5); C.raw(`<path d="${K.smooth(F.outline, true, 0.75)}" fill="${D}" stroke="${C.pal[3]}" stroke-width="4" stroke-opacity="0.6"/>`);
+  { const DK = require('../../dyn_kit'), D = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', 0.5); if (F.cloak) F.dress(); else C.raw(`<path d="${K.smooth(F.outline, true, 0.75)}" fill="${D}" stroke="${C.pal[3]}" stroke-width="4" stroke-opacity="0.6"/>`);
     AL.foeEyes(C, F); }
   // ---- the ward skin, broken where the drops struck
   const cid = 'aw' + C.id_(), mk = 'am' + C.id_(), gid = 'ag' + C.id_();

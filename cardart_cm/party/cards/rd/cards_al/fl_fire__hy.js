@@ -36,7 +36,8 @@ module.exports = () => {
   for (const [dx, W, H] of [[0, 76, 140], [48, 60, 110], [-50, 46, 84], [88, 36, 62]]) { const x = hit[0] + dx, cy = crownY(x); if (isFinite(cy)) A.fireO(C, [x, cy + 12], W, H, { n: 3, smoke: 0, embers: 1 }); }
   // the hood's own dark over the flames' roots below the spill line (the fire burns on top, not in front of the face)
   const DK = require('../kit').DK, Dc = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', 0.1);
-  A.onFoe(C, F, () => C.raw(`<path d="${smooth([...lo.map(q => [q[0], q[1] + 2]), [lo[lo.length - 1][0] - 80, lo[lo.length - 1][1] + 400], [lo[0][0] + 120, lo[0][1] + 400]], true, 0.5)}" fill="${Dc}"/>`));
+  if (F.cloak) { const lw = 'lw' + C.id_(); C.def(`<clipPath id="${lw}"><path d="${smooth([...lo.map(q => [q[0], q[1] + 2]), [lo[lo.length - 1][0] - 80, lo[lo.length - 1][1] + 400], [lo[0][0] + 120, lo[0][1] + 400]], true, 0.5)}"/></clipPath>`); C.raw(`<g clip-path="url(#${lw})">`); F.dress(); C.raw('</g>'); }
+  else A.onFoe(C, F, () => C.raw(`<path d="${smooth([...lo.map(q => [q[0], q[1] + 2]), [lo[lo.length - 1][0] - 80, lo[lo.length - 1][1] + 400], [lo[0][0] + 120, lo[0][1] + 400]], true, 0.5)}" fill="${Dc}"/>`));
   C.raw(`<path d="${smooth(lo, false, 0.5)}" fill="none" stroke="#2a0a02" stroke-width="3" opacity="0.9"/><path d="${smooth(lo.map(q => [q[0], q[1] - 6]), false, 0.5)}" fill="none" stroke="#ffd890" stroke-width="2.4" opacity="0.6"/>`);
   // runs of the oil down the front of the hood from the spill's lower edge, each ending in a bead
   for (const [i, len, w] of [[lo.length - 2, 120, 6.5], [lo.length - 5, 70, 5.5], [Math.floor(lo.length / 2) - 1, 46, 5]]) if (lo[i]) A.run(C, [lo[i][0], lo[i][1] - 2], len, w, OIL);

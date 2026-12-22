@@ -245,6 +245,9 @@ function foeArm(C, sh, el, wr, k = 0.85, { hand = 'fist', gdir, back = false, da
   for (let i = 0; i <= 5; i++) { const t = i / 5; push(lerp2(sh, el, t), n1, (31 - 7 * t) * k * (i === 0 ? 1.05 : 1)); }
   const ne = nrm([n1[0] + n2[0], n1[1] + n2[1]]); push(el, ne, 23 * k);
   for (let i = 1; i <= 6; i++) { const t = i / 6; push(lerp2(el, wr, t), n2, (23 + 4 * Math.sin(Math.PI * Math.min(1, t * 1.6)) - 11 * t) * k); }
+  if (hy.CLOAK()) {   // the draped foe's arm: a loose sleeve and a real hand on the same shoulder, elbow and wrist
+    sleeve(C, sh, el, wr, k * 0.92, { col: hy.cloakCol(C, back), rim: pal[3], op: back ? 0.45 : 0.8, hand: hand === 'open' ? 'open' : 'fist', drop: 20, lw: 3, flip: (el[0] - sh[0]) * (wr[1] - el[1]) - (el[1] - sh[1]) * (wr[0] - el[0]) < 0 });
+    return { el, wr, hand: [wr[0] + u2[0] * 15 * k, wr[1] + u2[1] * 15 * k], u: u2, n: n2, at: t => lerp2(el, wr, t) }; }
   const armP = [...L, ...R.slice().reverse()];
   const d = K.smooth(armP, true, 0.6);
   // the hand, beyond the wrist along the forearm
@@ -641,7 +644,8 @@ Object.assign(module.exports, { wardShell });
 // ---- batch 9 helpers ----------------------------------------------------------------------------------------------
 // a stock foe repainted solid (FAULTS 5): its outline filled with the foe dark, a lit rim (rim colour, opacity op), eyes
 function solidFoe(C, F, { rim, op = 0.55, eyes = true, dark = 0.42, w = 4 } = {}) {
-  const DK = require('../dyn_kit'), AL = require('./parts_al'), col = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', dark);
+  const DK = require('../dyn_kit'), AL = require('./parts_al'), col = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', F.cloak ? Math.max(dark, 0.6) : dark);
+  if (F.cloak) { F.dress(C, { col, rim, op, lw: w, eyes }); return col; }
   C.raw(`<path d="${K.smooth(F.outline, true, 0.75)}" fill="${col}" stroke="${rim || C.pal[3]}" stroke-width="${w}" stroke-opacity="${op}" stroke-linejoin="round"/>`);
   if (eyes) AL.foeEyes(C, F);
   return col;
@@ -712,6 +716,7 @@ Object.assign(module.exports, { solidFoe, wardSkin, wardGutter, charm, cord, cur
 // a stock foe drawn in its pose (arms included) but darkened to the solid foe dark (FAULTS 5), its body rim and eyes
 // put back bright: returns hy.foe's measure
 function darkFoe(C, pose, o, { k = 0.42, rim, op = 0.55, eyes = true } = {}) {
+  if (hy.CLOAK()) { const F = hy.foe(C, pose, Object.assign({}, o, { measure: true })); F.dress(C, { col: foeBlack(C, k), rim, op, lw: 3.4, eyes }); return F; }
   const AL = require('./parts_al'); if (!C._dkf) { C._dkf = 1; C.def(`<filter id="dkfoe" x="-20%" y="-20%" width="140%" height="140%"><feColorMatrix type="matrix" values="${k} 0 0 0 0  0 ${k} 0 0 0  0 0 ${k} 0 0  0 0 0 1 0"/></filter>`); }
   C.raw('<g filter="url(#dkfoe)">'); const F = hy.foe(C, pose, o); C.raw('</g>');
   C.raw(`<path d="${K.smooth(F.outline, true, 0.75)}" fill="none" stroke="${rim || C.pal[3]}" stroke-width="3" stroke-opacity="${op}" stroke-linejoin="round"/>`);
@@ -911,7 +916,8 @@ function smokeMass(C, lobes, { fire, reach = 420, cold = '#a7a9ae', mid = '#6c6a
     C.raw(`<g opacity="${g(op * (0.72 + 0.28 * dp))}">` + el(x + r * 0.05, y + r * 0.16, r * 1.12, r * 1.02, gD, 0.75) + el(x, y, r, r * 0.9, gM, 1) + el(x - ux * r * 0.28 - r * 0.08, y - r * 0.34, r * 0.66, r * 0.46, gC, 0.35 + 0.4 * dp) + (w > 0.02 ? el(x + ux * r * 0.4, y + uy * r * 0.42, r * 0.7, r * 0.5, gW, 0.95 * w) : '') + '</g>'); } }
 Object.assign(module.exports, { rng11, tongueD, flames, fleck, coalBed, smokeMass });
 // a soft round glow with a true fall-off (no disc edge)
-function halo(C, p, r, op = 0.5, col = '#ff8a30') { const k = '_h' + col; if (!C[k]) { C[k] = 'hl' + C.id_(); C.def(`<radialGradient id="${C[k]}"><stop offset="0" stop-color="${col}" stop-opacity="0.9"/><stop offset="0.35" stop-color="${col}" stop-opacity="0.35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`); }
+function halo(C, p, r, op, col) { return r > 90 ? hy.keep(C, () => halo0(C, p, r, op, col), 0.4) : halo0(C, p, r, op, col); }
+function halo0(C, p, r, op = 0.5, col = '#ff8a30') { const k = '_h' + col; if (!C[k]) { C[k] = 'hl' + C.id_(); C.def(`<radialGradient id="${C[k]}"><stop offset="0" stop-color="${col}" stop-opacity="0.9"/><stop offset="0.35" stop-color="${col}" stop-opacity="0.35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`); }
   C.raw(`<circle cx="${g(p[0])}" cy="${g(p[1])}" r="${g(r)}" fill="url(#${C[k]})" opacity="${g(op)}"/>`); }
 // the black a darkFoe body is painted in (its filter works in linear light), so an arm can match it exactly
 function foeBlack(C, k = 0.42) { const DK = require('../dyn_kit'), D = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', 0.1), h = D.startsWith('#') ? [1, 3, 5].map(i => parseInt(D.slice(i, i + 2), 16)) : D.match(/\d+/g).map(Number);
@@ -957,7 +963,7 @@ function bead(C, p, r, dir = [0, 1], { long = 1.2, op = 0.8 } = {}) { const a = 
   if (r < 2.2) { C.raw(el(1, `fill="#b4defa" opacity="${g(op)}"`)); return; }
   C.raw(el(1.15, `fill="#7cc0ea" opacity="${g(op * 0.35)}" filter="url(#soft)"`) + el(1, `fill="url(#${C[id]})" opacity="${g(op)}"`)); if (r > 3.4) C.raw(`<path d="M${g(p[0] - r * 0.5)},${g(p[1] - r * 0.28)}Q${g(p[0] - r * 0.2)},${g(p[1] - r * 0.72)} ${g(p[0] + r * 0.32)},${g(p[1] - r * 0.6)}" stroke="#f4fcff" stroke-width="${g(Math.max(0.7, r * 0.15))}" fill="none" stroke-linecap="round" opacity="0.8"/>`); }
 // a foe filled solid: its outline in near-black with a rim, eyes on top (FAULTS 5, on dark grounds where darkFoe sinks)
-function blackFoe(C, pose, o, { col = '#0a0605', rim = '#ffb060', op = 0.85, lw = 3.4 } = {}) { const F = hy.foe(C, pose, Object.assign({}, o, { measure: true })); C.raw(`<path d="${K.smooth(F.outline, true, 0.75)}" fill="${col}" stroke="${rim}" stroke-width="${lw}" stroke-opacity="${op}" stroke-linejoin="round"/>`); require('./parts_al').foeEyes(C, F); return F; }
+function blackFoe(C, pose, o, { col = '#0a0605', rim = '#ffb060', op = 0.85, lw = 3.4 } = {}) { const F = hy.foe(C, pose, Object.assign({}, o, { measure: true })); if (F.cloak) { F.dress(C, { col, rim, op, lw }); return F; } C.raw(`<path d="${K.smooth(F.outline, true, 0.75)}" fill="${col}" stroke="${rim}" stroke-width="${lw}" stroke-opacity="${op}" stroke-linejoin="round"/>`); require('./parts_al').foeEyes(C, F); return F; }
 // a wound burnt clean through cloth at c (scale s), its far lip toward u: a tall uneven oval, dark, fire showing low
 // inside, a broken ember edge, charred flaps bent out along u (from burning_quarrel, passed)
 function burntHole(C, c, u, s = 1, { seed = 5, rot = -0.2, flaps = true } = {}) { const r = rng11(seed), N = 26, jag = Array.from({ length: N }, () => 0.87 + r() * 0.27), E = k => Array.from({ length: N }, (_, i) => { const a = i / N * Math.PI * 2, x = Math.cos(a) * 19 * k * s * jag[i], y = Math.sin(a) * 37 * k * s * jag[i]; return [c[0] + x * Math.cos(rot) - y * Math.sin(rot), c[1] + x * Math.sin(rot) + y * Math.cos(rot)]; }), edge = E(1), d = smooth(edge, true, 0.7), id = 'bh' + C.id_(), sx = u[0] < 0 ? -1 : 1;
@@ -1230,3 +1236,9 @@ function nave(C, { fy = 486, win = [[150, 150], [420, 150], [930, 150]], stone =
   for (const w of win) { const o = W(w, 15), i2 = W(w); C.raw(`<path fill-rule="evenodd" d="${P2(o)}${P2(i2)}" fill="${mix(stone, '#c8d4dc', 0.3)}" stroke="${INK}" stroke-width="3"/><path d="M${i2.slice(9).map(p => p.map(f).join(',')).join('L')}" stroke="#e4eef4" stroke-width="3" fill="none" opacity="0.6"/><path d="M${w[0]},430V230M${w[0]},236Q${w[0] - w[1] * 0.12},160 ${w[0] - w[1] * 0.34},130M${w[0]},236Q${w[0] + w[1] * 0.12},160 ${w[0] + w[1] * 0.34},130" stroke="${INK}" stroke-width="13" fill="none"/><path d="M${w[0]},430V230M${w[0]},236Q${w[0] - w[1] * 0.12},160 ${w[0] - w[1] * 0.34},130M${w[0]},236Q${w[0] + w[1] * 0.12},160 ${w[0] + w[1] * 0.34},130" stroke="${mix(stone, '#c8d4dc', 0.3)}" stroke-width="7.5" fill="none"/>`); }
   flagFloor(C, { floorY: fy, L: [L[0], 400], R: 760, floorWarm: '#6a7074', floorCold: '#111315', joint: '#0a0b0c' }); }
 Object.assign(module.exports, { flipCard, barn, nave });
+// armUp: a rig arm that must read against his own dark coat: drawn again over everything, a stop lighter, with a hard light
+// rim. bones: e.g. ['forearm_n', 'hand_n'] ; o: the figure options (hide, skip) ;
+// cut: as in figDraw (the stray sleeve point of run 22).
+function armUp(C, R, pose, bones, o = {}, cut, k = 1.55) { if (!C._lift) { C._lift = 'lf' + C.id_(); C.def(`<filter id="${C._lift}" x="-150%" y="-150%" width="400%" height="400%"><feColorMatrix type="matrix" values="${k} 0 0 0 0.03  0 ${k} 0 0 0.025  0 0 ${k} 0 0.02  0 0 0 1 0" result="c"/><feMorphology in="SourceAlpha" operator="dilate" radius="2.4" result="d"/><feFlood flood-color="#120a06"/><feComposite in2="d" operator="in" result="ink"/><feMorphology in="SourceAlpha" operator="dilate" radius="4" result="e"/><feFlood flood-color="#f0c890" flood-opacity="0.5"/><feComposite in2="e" operator="in" result="rim"/><feMerge><feMergeNode in="rim"/><feMergeNode in="ink"/><feMergeNode in="c"/></feMerge></filter>`); }
+  C.raw(`<g filter="url(#${C._lift})">`); figDraw(C, R, pose, { hide: [...(o.hide || []), 'crossbow'], skip: o.skip || [], bow: 'loosed', only: bones, filter: null, cut }); C.raw('</g>'); }
+Object.assign(module.exports, { armUp });

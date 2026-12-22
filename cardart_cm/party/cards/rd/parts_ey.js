@@ -89,7 +89,7 @@ const lerp4 = (A, B, t) => A.map((p, i) => lerp(p, B[i], t)).slice(1, -1);
 // ---- fire in the set's orange: the game's own flame (fx_real.fire through element_fx.impact) standing on base
 function flame(C, base, R = 40, { dir = [0.1, -1] } = {}) { C.raw(`<g class="ef">${FX.impact(C.r, 'fire', [base[0], base[1] - R * 0.9], R, { dir })}</g>`); }
 // a body of flame W wide and H tall standing on base (the game's fx_real.fire, its own orange), without its smoke
-function fire(C, base, W, H, o = {}) { C.raw(`<g class="ef">${require('../fx_real').fire(C.r, base, W, H, Object.assign({ smoke: 0, n: 4, drift: 0.1 }, o))}</g>`); }
+function fire(C, base, W, H, o = {}) { C.raw(`<g class="ef">${require('./hy').keepFire(C, require('../fx_real').fire(C.r, base, W, H, Object.assign({ smoke: 0, n: 4, drift: 0.1 }, o)))}</g>`); }
 // a spark thrown off something burning: a small tapering orange fleck, its hot head at p, its tail trailing back
 // along -v (never a line with a dot on its end: that reads as a pin)
 function spark(C, p, v, w = 2.4) { const L = Math.hypot(v[0], v[1]) || 1, u = [v[0] / L, v[1] / L], n = [-u[1], u[0]], t = [p[0] - v[0], p[1] - v[1]];

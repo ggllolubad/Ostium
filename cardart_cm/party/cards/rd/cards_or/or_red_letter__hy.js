@@ -40,7 +40,7 @@ module.exports = () => {
     C2.def(`<filter id="${bl}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter><mask id="${mk}" maskUnits="userSpaceOnUse" x="0" y="0" width="906" height="747"><rect x="478" y="236" width="204" height="156" fill="#fff" filter="url(#${bl})"/></mask>`);
     C2.raw(`<g mask="url(#${mk})"><use href="#${O.def(C, id)}" transform="translate(0,-256)"/></g>`); });
   // the margin: two red ticks already there (the round's Primes), each at the start of its line
-  for (const nm of ['l0', 'l2']) { const q = H.at(F.lines[nm][0]); O.inkStroke(C, [[q[0] - 22, q[1] + 1], [q[0] - 14, q[1] - 1], [q[0] - 5, q[1] - 2]], 5, Object.assign({ pool: false }, RED));   // a short rubric dash (not a check mark) }
+  for (const nm of ['l0', 'l2']) { const q = H.at(F.lines[nm][0]); O.inkStroke(C, [[q[0] - 22, q[1] + 1], [q[0] - 14, q[1] - 1], [q[0] - 5, q[1] - 2]], 5, Object.assign({ pool: false }, RED)); }   // a short rubric dash (not a check mark)
   // the red line along the marked line, from the margin to the nib
   const red = mark.filter(q => q[0] <= nibI[0]).map(q => H.at([q[0], q[1] + 2]));
   O.inkStroke(C, red, 7, RED);

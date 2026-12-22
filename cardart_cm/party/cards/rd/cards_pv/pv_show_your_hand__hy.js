@@ -68,6 +68,7 @@ module.exports = () => {
       g += `<path d="M-20,-20L16,-8" stroke="#2a2d30" stroke-width="2.6"/><path d="M-20,-20L16,-8" stroke="#a8aeb4" stroke-width="1" opacity="0.8"/><circle cx="-21" cy="-20" r="3.4" fill="#3a3e42" stroke="${ink}" stroke-width="1.2"/>`;
       C2.raw(g); });
     { const w2 = [wr[0] + 6, wr[1] + 30]; A.foeArm(C, [w2[0] + 4, w2[1] + 30], w2, wr, k, { hand: 'fist' }); }   // its fist closed round the doll's waist, over it
+  }
   R.put();
   A.log('pv_show_your_hand', `sole ${sole.map(Math.round)} piv ${pivC.map(Math.round)} th ${thD.toFixed(1)} FL ${FLr.toFixed(0)}`);
   return C.svg();

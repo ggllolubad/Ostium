@@ -44,10 +44,11 @@ module.exports = () => {
   const nn = [u[1] * side, -u[0] * side], hand = [bite[0] - (u[0] * 116 + nn[0] * 44) * k, bite[1] - (u[1] * 116 + nn[1] * 44) * k], elb = [hand[0] - 40 * k, hand[1] - 130 * k];
   C.raw(`<rect x="${f(gx0)}" y="${f(gy0)}" width="${f(gx1 - gx0)}" height="${f(gy1 - gy0)}" fill="#6a7c96" opacity="0.16"/>`);
   // the forearm (the foe's own colour and rim, as hy.foe draws limbs), raised, coming in over the glass's upper edge
-  C.raw(`<path d="${K.capsule(elb, hand, 24 * Rf.s, 19 * Rf.s)}" fill="#1a1018" stroke="${C.pal[3]}" stroke-width="4" stroke-opacity="0.7"/>`);
+  if (Rf.cloak) require('../parts_pv').sleeve(C, [elb[0] - 6 * k, elb[1] - 60 * k], elb, hand, Rf.s, { col: '#0c080c', rim: C.pal[3], op: 0.8, drop: 10 });
+  else C.raw(`<path d="${K.capsule(elb, hand, 24 * Rf.s, 19 * Rf.s)}" fill="#1a1018" stroke="${C.pal[3]}" stroke-width="4" stroke-opacity="0.7"/>`);
   { const q = (a2, b2) => [hand[0] + 6 + (u[0] * a2 + nn[0] * b2) * k, hand[1] + 8 + (u[1] * a2 + nn[1] * b2) * k]; C.raw(`<path d="${X.D([q(-50, -8), q(108, -12), q(118, 46), q(20, 44)], true)}" fill="#05040a" opacity="0.55"/>`); }
   const bl = X.steelCleaver(C, hand, u, side, k);
-  C.raw(`<circle cx="${f(hand[0])}" cy="${f(hand[1])}" r="${f(22 * Rf.s)}" fill="#1a1018" stroke="${C.pal[3]}" stroke-width="3" stroke-opacity="0.7"/>`);
+  if (!Rf.cloak) C.raw(`<circle cx="${f(hand[0])}" cy="${f(hand[1])}" r="${f(22 * Rf.s)}" fill="#1a1018" stroke="${C.pal[3]}" stroke-width="3" stroke-opacity="0.7"/>`);
   X.cut(C, [bl.bite[0] - 4, bl.bite[1] - 2], [bl.bite[0] + 26, bl.bite[1] + 10], 6, { glow: 0.6 });
   C.raw('</g>');
   X.glassTop(C, glass, cid, { glintR: 20 });

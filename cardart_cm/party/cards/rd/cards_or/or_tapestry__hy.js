@@ -33,6 +33,7 @@ module.exports = () => {
   // pale outline, pale wool eyes
   const fh = 300, feet = fy1 - 18, xs = [fx0 + 58, fx0 + 212, fx0 + 310], poses = ['stand', 'doubled', 'stand'], Fs = xs.map((x, i) => hy.foe(C, poses[i], { at: [x, feet], h: fh - (i === 1 ? 0 : 16), measure: true }));
   for (const Fm of Fs) { const d = smooth(Fm.outline, true, 0.75);
+    if (Fm.cloak) { Fm.dress(C, { col: '#1e1a30', rim: '#c8b88a', lw: 2.4 }); continue; }   // woven: its folds in the thread's own pale colour
     C.raw(`<path d="${d}" fill="#1e1a30"/><path d="${d}" fill="none" stroke="#c8b88a" stroke-width="2.4" stroke-dasharray="5 3"/>`);
     for (const dx of [-11, 6]) C.raw(`<circle cx="${f(Fm.head[0] + dx * fh / 600 * 1.6)}" cy="${f(Fm.head[1] - 2)}" r="3.6" fill="#e8dcb8"/>`); }
   // the weave over everything in the field: warp lines running down, the cloth's crossing hatch

@@ -16,7 +16,7 @@ module.exports = () => {
   
   C.raw(`<rect width="1120" height="612" fill="url(#${dk})"/>`);
   const Fh = 500, Fk = Fh / 600, F = hy.foe(C, 'stand', { at: [960, 612], h: Fh });
-  { const DK = require('../../dyn_kit'); C.raw(`<path d="${K.smooth(F.outline, true, 0.75)}" fill="${DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000', 0.4)}" stroke="#e08a3a" stroke-width="4" stroke-opacity="0.5"/>`); AL.foeEyes(C, F); }   // solid; its edge lit by the fire
+  { const DK = require('../../dyn_kit'); if (F.cloak) F.dress(C, { rim: '#e08a3a' }); else C.raw(`<path d="${K.smooth(F.outline, true, 0.75)}" fill="${DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000', 0.4)}" stroke="#e08a3a" stroke-width="4" stroke-opacity="0.5"/>`); AL.foeEyes(C, F); }   // solid; its edge lit by the fire
   // its shield arm and the shield up before it
   const sc = [F.shoulder[0] - 60 * Fk, F.chest[1] - 40 * Fk], Rs = 80 * Fk * 1.3;
   A.foeArm(C, [F.shoulder[0] + 10, F.shoulder[1] + 30 * Fk], [F.shoulder[0] - 20, F.chest[1] + 30], [sc[0] + 20, sc[1] + 10], Fk, { hand: 'fist' });

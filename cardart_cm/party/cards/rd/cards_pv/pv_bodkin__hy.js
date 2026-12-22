@@ -27,7 +27,7 @@ module.exports = () => {
   Q.R.put();
   A.trailBack(C, [hit[0] - u[0] * 70, hit[1] - u[1] * 70], u, 160, { n: 3, spread: 7, op: 0.45 });
   // paint out the stock eyes: we see the back of its hood
-  { const DK = require('../../dyn_kit'), D = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', 0.1); C.raw(`<ellipse cx="${f(F.head[0] + 6 * Fk)}" cy="${f(F.head[1] - 2)}" rx="${f(26 * Fk)}" ry="${f(14 * Fk)}" fill="${D}"/>`); }
+  { const DK = require('../../dyn_kit'), D = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', 0.1); if (F.cloak) F.dress(C, { behind: true }); else C.raw(`<ellipse cx="${f(F.head[0] + 6 * Fk)}" cy="${f(F.head[1] - 2)}" rx="${f(26 * Fk)}" ry="${f(14 * Fk)}" fill="${D}"/>`); }
   // ---- its raised arm: from its near (right) shoulder, the elbow out and down, the forearm up to the grip behind the
   // buckler's middle
   const sh = [F.shoulder[0] + 6 * Fk, F.shoulder[1] + 30 * Fk], grip = [bc[0] - rx * 0.2, bc[1] + ry * 0.12], el = [sh[0] + 70 * Fk, sh[1] + 120 * Fk];

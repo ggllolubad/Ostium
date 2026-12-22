@@ -1,6 +1,6 @@
 'use strict';
-// Incendiary Quarrel (repair 2026-12-21). A hayfield after dark. At the right, facing left, the loosed bow low in his near fist,
-// far forearm thrown up beside his face against the flare -> the pitch-wrapped bolt has gone in and out of the first foe, leaving a
+// Incendiary Quarrel (repair 2026-12-21). A hayfield after dark. At the right, facing left, the loosed bow at his hip, both
+// fists on it -> the pitch-wrapped bolt has gone in and out of the first foe, leaving a
 // burning hole that is climbing its cloak -> and is buried, still blazing, in the second (Pierce, carrying Fire), with the
 // rick behind it beginning to catch.
 // 3D: he, foe one and foe two stand on one line, 4 m and 8 m apart. All light in the picture is the fire's.
@@ -18,7 +18,7 @@ module.exports = () => {
   rick(74, 516, 216, 238, 8, 300);
   // ---- him measured: far forearm up by the brim, bow low
   const o = { at: [936, 366], scale: s, rot: 0, free: true, mirror: true, bow: 'loosed', skip: [A.RUN.pavise, A.RUN.guige] }, base = { torso: -7, head: -6, thigh_f: -14, shin_f: 10, thigh_n: 12 }, R0 = A.hero(C, base, o), sh = R0.J('upperarm_n'), hj = R0.J('head');
-  const Q = A.aim(C, base, o, { butt: [sh[0] - 2 * s, sh[1] + 108 * s], deg: 176, far: false, ua: [-180, 180, 6], fa: [-160, 40, 6], wrist: [-120, 120] }), rf = A.reach(C, Q.pose, 'f', [hj[0] - 104 * s, hj[1] - 22 * s], o, { ua: [-180, 180, 6], fa: [-150, 150, 6] }), b3 = { s, state: 'loosed', cant: 42, span: 1.25 }, m0 = A.bow3(C, Q.B, b3).muzzle, u = Q.B.dir, P1 = a => [m0[0] + u[0] * a, m0[1] + u[1] * a];
+  const Q = A.aim(C, base, o, { butt: [sh[0] - 2 * s, sh[1] + 108 * s], deg: 176, ua: [-180, 180, 6], fa: [-160, 40, 6], wrist: [-120, 120] }), b3 = { s, state: 'loosed', cant: 42, span: 1.25 }, m0 = A.bow3(C, Q.B, b3).muzzle, u = Q.B.dir, P1 = a => [m0[0] + u[0] * a, m0[1] + u[1] * a];
   const LT = [396, 330], fl = '#ff9c48';
   const F2 = { spine: [[206, 586], [204, 484], [186, 388], [158, 312], [176, 256]], k: 0.72, face: 1, head: 12, L: LT, lit: fl, col0: '#070403', seed: 14, eyes: 'wide', glow: 0.42, wind: 0.1, far: { el: [244, 256], wr: [286, 184], hand: 'open' }, near: { el: [240, 424], wr: [306, 460], hand: 'open' } }, F1 = { spine: [[592, 604], [562, 496], [546, 392], [526, 304], [552, 244]], k: 0.82, face: 1, head: 14, L: [420, 330], lit: fl, col0: '#070403', seed: 5, eyes: 'wide', glow: 0.36, far: { el: [612, 268], wr: [664, 200], hand: 'open' }, near: { el: [486, 424], wr: [448, 500], hand: 'open', flip: true } };
   const M2 = A.cloakAt(C, F2), M1 = A.cloakAt(C, F1), t2 = A.crossings(M2.outline, m0, u)[0], ts = A.crossings(M1.outline, m0, u), en2 = P1(t2 + 20), ex1 = P1(ts[ts.length - 1]), en1 = P1(ts[0] + 22), L = 190, tail = P1(t2 + 20 + 56 - L), up = Math.atan2(-u[1], -u[0]) * 180 / Math.PI;
@@ -37,11 +37,13 @@ module.exports = () => {
   { const q = A.rng11(12), a = [ex1[0], ex1[1]], b = tail, l = []; for (let i = 0; i < 12; i++) { const t = i / 11, p = A.lerp2(a, b, t); l.push({ b: [p[0], p[1] + (q() - 0.5) * 8], a: -8 - q() * 30, L: 24 + 34 * Math.abs(t - 0.45) + q() * 22, w: 9 + q() * 8, s: (q() - 0.5) * 12, ph: q() * 6 }); } A.streak(C, a, b, 13, { col: '#ffb050', lines: 3, op: 0.9 }); A.flames(C, l, { glow: 0.3 }); }
   // foe one: gone through. Out of its far side the cloth is torn and alight; on our side the hole it went in by, burning upward
   A.streak(C, P1(4), P1(ts[0] - 2), 13, { col: '#ffcf90', lines: 3, op: 0.6 }); A.tear(C, ex1, u, 42, { n: 6, col: '#160a05', lit: '#ff9a40' }); A.cloak(C, F1);
-  blaze([ex1[0] + 14, ex1[1] + 8], 92, 20, 7, 8, -20); { const e = [en1[0] - 6, en1[1]];  blaze([e[0] - 14, e[1] - 22], 136, 26, 10, 11, -26); A.burntHole(C, e, [-u[0], u[1]], 0.95, { seed: 6, flaps: false }); }
+  blaze([ex1[0] + 2, ex1[1] - 2], 64, 14, 5, 8, -40); { const e = [en1[0] - 6, en1[1]];  A.burntHole(C, e, [-u[0], u[1]], 1.15, { seed: 6, flaps: false }); blaze([e[0] - 34, e[1] - 58], 96, 18, 7, 11, -30);
+    // the way it went, seen: a line of fire in at the hole on our side and out of the torn one on the other
+    A.streak(C, P1(ts[0] - 130), [e[0] + 4, e[1]], 15, { col: '#ffd9a0', lines: 3, op: 0.95 }); }
   for (let i = 0; i < 46; i++) { const p = [100 + r() * 640, 90 + r() * 330]; if (i % 3 === 0) A.halo(C, p, 12, 0.6, '#ff8a30'); A.fleck(C, p, 1.3 + r() * 2.2, [0.2 - r() * 0.4, -1], 3 + r() * 3); }
   // him
   { const a = R0.J('foot_f'), b = R0.J('foot_n'), y = Math.max(a[1], b[1]) + 14; for (const q of [a, b]) C.raw(`<ellipse cx="${f(q[0] + 14)}" cy="${f(y)}" rx="54" ry="8" fill="#000" opacity="0.6" filter="url(#soft)"/>`); }
-  const R = A.hero(C, rf.pose, o); A.bowman(C, { pose: rf.pose, R, B: Q.B }, o, b3, { overF: [] });
-  A.log('pv_incendiary_quarrel', `d ${Q.d.toFixed(1)} rf ${rf.d.toFixed(1)} en1 ${en1.map(Math.round)} ex1 ${ex1.map(Math.round)} en2 ${en2.map(Math.round)} m ${m0.map(Math.round)} head ${R.bbox('head').map(Math.round)}`);
+  A.bowman(C, Q, o, b3);
+  A.log('pv_incendiary_quarrel', `d ${Q.d.toFixed(1)} df ${Q.df.toFixed(1)} en1 ${en1.map(Math.round)} ex1 ${ex1.map(Math.round)} en2 ${en2.map(Math.round)} m ${m0.map(Math.round)} head ${R0.bbox('head').map(Math.round)}`);
   return C.svg();
 };

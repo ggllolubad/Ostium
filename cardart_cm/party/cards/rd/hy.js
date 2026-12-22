@@ -39,6 +39,7 @@ function tiltOf(id, want, C) { const [lo, hi, d] = TILT[typeOf(id)]; if (want ==
 function card(id, { land, course } = {}) {
   const cs = courseOf(id, course), pal = palOf(id, cs);
   const C = new Card(id, { seed: seedOf(id), pal, focus: land || [840, 300], course: ELEM.includes(cs) ? cs : undefined });
+  const glow = C.glow; C.glow = function (...a) { return keep(C, () => glow.apply(C, a)); };
   C.course = cs; C.tilt = tiltOf(id); C.kind = typeOf(id); C.cardId = id; C.land = land || [840, 300];
   return C;
 }
@@ -166,9 +167,10 @@ function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false, measu
   let body = [[-92, 0], [-98, -150], [-82, -320], [-62, -420], [-46, -462]];
   if (Q.stagger) body = [[-150, 0], [-130, -120], [-82, -320], [-62, -420], [-46, -462]];
   if (Q.kneel) body = [[-150, 0], [-168, -80], [-120, -150], [-82, -320], [-62, -420], [-46, -462]];
-  // FOE=cloak (off by default): the draped foe of the Pursuivant repairs in place of this one; same calls, poses and points
-  const CK = process.env.FOE === 'cloak';
-  const hood = CK ? [[-56, -500], [-54, -556], [-14, -594], [42, -608], [66, -556], [58, -486]] : [[-50, -500], [-44, -566], [-12, -600], [26, -592], [50, -548], [54, -486]];
+  // the draped foe (Cole, 2026-12-21: every card). FOE=plain draws the old smooth pillar, for comparison. Same calls, poses
+  // and measured points; only the hood's own outline is peaked.
+  const CK = CLOAK();
+  const hood = CK ? [[-56, -500], [-54, -556], [-14, -594], [40, -602], [65, -554], [58, -486]] : [[-50, -500], [-44, -566], [-12, -600], [26, -592], [50, -548], [54, -486]];
   const back_ = [[64, -430], [86, -320], [100, -150], [96, 0]];
   const outline = body.map(T).concat(hood.map(H)).concat(back_.map(T));
   const shapes = [], edges = [];
@@ -188,8 +190,9 @@ function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false, measu
     shapes.push(poly([[w[0] - n[0] * 7, w[1] - n[1] * 7], [w[0] + u[0] * 100 - n[0] * 7, w[1] + u[1] * 100 - n[1] * 7], [w[0] + u[0] * 112 + n[0] * 44, w[1] + u[1] * 112 + n[1] * 44], [w[0] + u[0] * 34 + n[0] * 40, w[1] + u[1] * 34 + n[1] * 40], [w[0] + n[0] * 8, w[1] + n[1] * 8]])); }
   const nArm = (Q.B ? 1 : 0) + (Q.F ? 1 : 0) + 1;
   const rimOp = back ? 0.3 : 0.6, eyeOp = back ? 0.6 : 0.95, er = pose === 'cower' || pose === 'fallen' ? 0.55 : 1;
+  const ckArgs = { C, at, s, flip, back, body, back_, outline, T, H, Q, D, weapon: shapes.slice(nArm), edges, er, eyeOp };
   if (!measure) C.g(`translate(${f(at[0])},${f(at[1])}) scale(${(flip ? -s : s).toFixed(4)},${s.toFixed(4)})`, C2 => {   // 4 decimals: f() rounds a scale to 1, which drew foes up to 7% off the points this returns
-    if (CK) { cloakBody(C2, { C, at, s, flip, back, body, back_, outline, T, H, Q, D, weapon: shapes.slice(nArm), edges, er, eyeOp }); return; }
+    if (CK) { cloakBody(C2, ckArgs); return; }
     // the rim first, every shape stroked, then the fills over it, so only the outline of the whole figure shows
     for (const d of shapes) C2.fill(d, D, 1, `stroke="${pal[3]}" stroke-width="${f(5 / s)}" stroke-opacity="${rimOp}" stroke-linejoin="round"`);
     for (const d of shapes) C2.fill(d, D);
@@ -199,22 +202,38 @@ function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false, measu
   const toCard = p => [at[0] + p[0] * s * (flip ? -1 : 1), at[1] + p[1] * s], hd = toCard(H([0, -530])), outlineC = outline.map(toCard);
   if (!measure && (hd[0] < 70 || hd[0] > 1050 || hd[1] < 80 || hd[1] > 540)) warn(C, `foe head at ${hd.map(Math.round)} outside the window`);
   if (!measure) (C._heads = C._heads || []).push(hd);
-  return { outline: outlineC, facing: flip ? 1 : -1, head: toCard(H([0, -530])), chest: toCard(T([-20, -360])), hand: Q.F ? toCard(T(Q.F[1])) : null, elbow: Q.F ? toCard(T(Q.F[0])) : null, fore: Q.F ? toCard(T(mul2(add2(Q.F[0], Q.F[1]), 0.5))) : null, blade: Q.cleaver ? toCard(T(add2(Q.F[1], mul2(norm2(sub2(Q.F[1], Q.F[0])), Q.weapon === 'sword' ? 190 : Q.weapon === 'hammer' ? 96 : 110)))) : null, top: toCard(H([0, -600])), front: toCard(T([-90, -300])), shoulder: toCard(T([-70, -420])), collar: toCard(T([-16, -468])), s };
+  if (!measure) { keepOut(C, outlineC); logFoe(C); }
+  // dress: the foe drawn again (or for the first time, after measure) with its own colours: { col, rim, lw, op, eyes, arms, behind }.
+  // For cards and helpers that used to repaint F.outline as one flat shape.
+  const dress = (C3 = C, o = {}) => { keepOut(C3, outlineC); logFoe(C3); return C3.g(`translate(${f(at[0])},${f(at[1])}) scale(${(flip ? -s : s).toFixed(4)},${s.toFixed(4)})`, C2 => cloakBody(C2, Object.assign({}, ckArgs, { C: C3 }, { over: o }))); };
+  return { cloak: CK, dress, outline: outlineC, facing: flip ? 1 : -1, head: toCard(H([0, -530])), chest: toCard(T([-20, -360])), hand: Q.F ? toCard(T(Q.F[1])) : null, elbow: Q.F ? toCard(T(Q.F[0])) : null, fore: Q.F ? toCard(T(mul2(add2(Q.F[0], Q.F[1]), 0.5))) : null, blade: Q.cleaver ? toCard(T(add2(Q.F[1], mul2(norm2(sub2(Q.F[1], Q.F[0])), Q.weapon === 'sword' ? 190 : Q.weapon === 'hammer' ? 96 : 110)))) : null, top: toCard(H([0, -600])), front: toCard(T([-90, -300])), shoulder: toCard(T([-70, -420])), collar: toCard(T([-16, -468])), s };
 }
 
-// the FOE=cloak drawing, in the foe's own frame, on the outline and transforms foe() has already worked out: near-black cloth lit
+// FOE_LOG=<file>: note every card that draws a stock foe (sheets/audit/foe_cards.tsv is made from it)
+const logFoe = C => { const id = C.cardId || C.id; if (process.env.FOE_LOG && id && !C._fl) { C._fl = 1; fs.appendFileSync(process.env.FOE_LOG, id + '\n'); } };
+const CLOAK = () => process.env.FOE !== 'plain';
+// the cloth a foe of this card is cut from (its unlit black), for an arm drawn apart from its body
+const cloakCol = (C, back = false) => { const DKm = DK.mix; return DKm(DKm(DKm(C.pal[1], C.pal[0], 0.3), '#000000', back ? 0.4 : 0.1), '#000000', back ? 0.72 : 0.62); };
+// foes are solid: light and smoke laid over a foe after it is drawn are held back inside its outline (keep), so they show
+// beside it and not through it. A card about ghosts or vanishing sets C.ghost = true and is left alone.
+function keepOut(C, outline) { if (CLOAK() && !C.ghost && C.def) (C._keep = C._keep || []).push(smooth(outline, true, 0.75)); }
+function keepId(C, level = 0.22) { if (!C._keep || C.ghost || !CLOAK()) return null; const k = Math.round(level * 255), key = C._keep.length + ':' + k; C._km = C._km || {}; if (!C._km[key]) { C._km[key] = 'ko' + C.id_(); C.def(`<mask id="${C._km[key]}" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1520" height="1012"><rect x="-200" y="-200" width="1520" height="1012" fill="#fff"/>${C._keep.map(d => `<path d="${d}" fill="rgb(${k},${k},${k})"/>`).join('')}</mask>`); } return C._km[key]; }
+function keep(C, fn, level) { const id = keepId(C, level); if (!id) return fn(); C.raw(`<g mask="url(#${id})">`); const v = fn(); C.raw('</g>'); return v; }
+// the wide glow that fx_real.fire lays round itself, held back the same way (the flames themselves are untouched)
+function keepFire(C, s) { const id = keepId(C, 0.25); return id ? s.replace(/<ellipse [^>]*opacity="0\.42"[^>]*\/>/, m => `<g mask="url(#${id})">${m}</g>`) : s; }
+// the drawing, in the foe's own frame, on the outline and transforms foe() has already worked out: near-black cloth lit
 // from the card's light (C.land), folds down the lean, a short cape, a peaked hood with a dark hollow, sleeves where the pose has arms
-function cloakBody(C2, { C, at, s, flip, back, body, back_, outline, T, H, Q, D, weapon, edges, er, eyeOp }) {
+function cloakBody(C2, { C, at, s, flip, back, body, back_, outline, T, H, Q, D, weapon, edges, er, eyeOp, over = {} }) {
   const PV = require('./parts_pv'), pal = C.pal, m = DK.mix, id = 'fk' + C.id_(), lp = v => v / s, sd = ((C.land || [at[0] - 1, 0])[0] >= at[0] ? 1 : -1) * (flip ? -1 : 1), dim = back ? 0.55 : 1, r = require('./kit').rng(1 + Math.round(Math.abs(at[0] * 7 + at[1])));
-  const base = m(D, '#000000', back ? 0.72 : 0.62), hot = m(base, pal[3], back ? 0.1 : 0.2), rimHi = pal[3], cx = T([0, -300])[0];
-  C.def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(cx + sd * 100)}" y1="0" x2="${f(cx - sd * 100)}" y2="0"><stop offset="0" stop-color="${hot}"/><stop offset="0.35" stop-color="${m(base, hot, 0.35)}"/><stop offset="0.75" stop-color="${base}"/></linearGradient><linearGradient id="${id}r" gradientUnits="userSpaceOnUse" x1="${f(cx + sd * 110)}" y1="0" x2="${f(cx - sd * 110)}" y2="0"><stop offset="0" stop-color="${rimHi}" stop-opacity="${0.95 * dim}"/><stop offset="1" stop-color="${rimHi}" stop-opacity="${0.42 * dim}"/></linearGradient>`);
+  const base = over.col || m(D, '#000000', back ? 0.72 : 0.62), rimHi = over.rim || pal[3], hot = m(base, rimHi, (back ? 0.1 : 0.2) * (over.col ? 0.6 : 1)), op = over.op != null ? over.op / 0.75 : 1, lw = over.lw || 4.4, cx = T([0, -300])[0];
+  C.def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(cx + sd * 100)}" y1="0" x2="${f(cx - sd * 100)}" y2="0"><stop offset="0" stop-color="${hot}"/><stop offset="0.35" stop-color="${m(base, hot, 0.35)}"/><stop offset="0.75" stop-color="${base}"/></linearGradient><linearGradient id="${id}r" gradientUnits="userSpaceOnUse" x1="${f(cx + sd * 110)}" y1="0" x2="${f(cx - sd * 110)}" y2="0"><stop offset="0" stop-color="${rimHi}" stop-opacity="${Math.min(1, 0.95 * dim * op)}"/><stop offset="1" stop-color="${rimHi}" stop-opacity="${Math.min(1, 0.42 * dim * op)}"/></linearGradient>`);
   const col = `url(#${id})`, rim = `url(#${id}r)`, st = (d, w, c, op) => C2.raw(`<path d="${d}" fill="none" stroke="${c}" stroke-width="${f(w)}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`);
   const arm = (sh, A) => { const e = T(A[0]), w = T(A[1]), u = norm2(sub2(w, e)); PV.sleeve(C2, T(sh), e, add2(w, mul2(u, -10)), 0.8, { col, rim, op: 1, hand: weapon.length && A === Q.F ? 'fist' : 'open', drop: 22, lw: lp(3.2), flip: A === Q.B }); };
-  if (Q.B) arm([40, -430], Q.B);
+  if (Q.B && over.arms !== false) arm([40, -430], Q.B);
   // body and hood in one outline, a worn hem
   const a0 = outline[outline.length - 1], b0 = outline[0], hem = [1, 2, 3, 4, 5, 6].map(i => { const t = i / 7; return [a0[0] + (b0[0] - a0[0]) * t, a0[1] + (b0[1] - a0[1]) * t + (i % 2 ? 7 : -4)]; });
   const bd = smooth([...outline, ...hem], true, 0.75); C.def(`<clipPath id="${id}c"><path d="${bd}"/></clipPath>`);
-  C2.raw(`<path d="${bd}" fill="${col}" stroke="${rim}" stroke-width="${f(lp(4.4))}" stroke-linejoin="round"/><g clip-path="url(#${id}c)">`);
+  C2.raw(`<path d="${bd}" fill="${col}" stroke="${rim}" stroke-width="${f(lp(lw))}" stroke-linejoin="round"/><g clip-path="url(#${id}c)">`);
   // folds: from the cape's edge to the hem, spaced between the body's own front and back edges
   const ex = (L, y) => { const q = L.slice().sort((p, z) => p[1] - z[1]); for (let i = 1; i < q.length; i++) if (y <= q[i][1]) { const t = (y - q[i - 1][1]) / (q[i][1] - q[i - 1][1] || 1); return q[i - 1][0] + (q[i][0] - q[i - 1][0]) * Math.max(0, t); } return q[q.length - 1][0]; };
   const at2 = (o, y) => { const a = ex(body, y), b = ex(back_, y); return T([a + (b - a) * o, y]); }, big = s > 0.34;
@@ -222,11 +241,14 @@ function cloakBody(C2, { C, at, s, flip, back, body, back_, outline, T, H, Q, D,
   // the cape over the shoulders: its edge, the shadow under it
   { const q = []; for (let i = 0; i <= 8; i++) { const o = -0.06 + 1.12 * i / 8; q.push(at2(o, -372 - 26 * Math.pow(2 * o - 1, 2) + (i % 2 ? 9 : -5) * (0.6 + r() * 0.8))); } const d = smooth(q, false, 0.8); st(smooth(q.map(p => [p[0], p[1] + 9]), false, 0.8), 20, '#000', 0.5); st(d, lp(2.8), rim, 0.85); if (big) for (const o of [0.25, 0.55, 0.8]) { const e = smooth([at2(o, -446), at2(o, -410), at2(o, -380)], false); st(e, 7, '#000', 0.6); st(smooth([at2(o, -446), at2(o, -410), at2(o, -380)].map(p => [p[0] + sd * 4, p[1]]), false), Math.max(2, lp(1.1)), rim, 0.3); } }
   C2.raw('</g>');
-  // hood: its lower edge, two creases, the hollow, the brim
-  st(smooth([[-57, -494], [-30, -462], [10, -452], [44, -462], [60, -488]].map(H), false, 0.85), lp(2.8), rim, 0.8);
+  // hood: its lower edge, two creases, the hollow, the brim (over.behind: seen from behind, so cloth only)
+  st(smooth([[-56, -494], [-34, -474], [-6, -450], [20, -456], [44, -468], [60, -488]].map(H), false, 0.6), lp(2.2), rim, 0.5);
   if (big) for (const q of [[[44, -600], [46, -550], [38, -486]], [[28, -598], [36, -546], [28, -478]]]) { st(smooth(q.map(H), false), 7, '#000', 0.6); st(smooth(q.map(p => H([p[0] + sd * 4, p[1]])), false), Math.max(2, lp(1.1)), rim, 0.35); }
-  C2.raw(`<path d="${smooth([[-50, -548], [-32, -578], [-4, -584], [18, -562], [25, -526], [14, -488], [-10, -472], [-38, -484], [-52, -514]].map(H), true, 0.85)}" fill="#030202"/>`); st(smooth([[-34, -577], [-4, -585], [19, -562], [26, -526], [15, -488], [-10, -471], [-34, -481]].map(H), false, 0.85), lp(2.6), rim, 0.9);
-  for (const [x, y, e] of [[-20, -532, 7.5], [8, -534, 6.5]]) { const p = H([x, y]); C2.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(e * er)}" fill="${pal[3]}" opacity="${eyeOp}"/>`); }
+  if (over.behind) for (const q of [[[24, -596], [8, -544], [6, -474]], [[8, -594], [-18, -540], [-24, -480]], [[-14, -590], [-40, -540], [-44, -490]]]) { st(smooth(q.map(H), false), 7, '#000', 0.6); st(smooth(q.map(p => H([p[0] + sd * 4, p[1]])), false), Math.max(2, lp(1.1)), rim, 0.35); }
+  else { C2.raw(`<path d="${smooth([[-50, -548], [-32, -578], [-4, -584], [18, -562], [25, -526], [14, -490], [-8, -464], [-36, -482], [-52, -514]].map(H), true, 0.75)}" fill="#030202"/>`); // the brim: bright over the brow and down the cheek, gone before the chin (a lit curve under two eyes reads as a smile)
+    st(smooth([[-46, -562], [-32, -579], [-4, -586], [19, -563], [26, -528]].map(H), false, 0.85), lp(2.6), rim, 0.9); st(smooth([[26, -528], [24, -508], [16, -490]].map(H), false, 0.85), lp(1.8), rim, 0.45); }
+  if (over.eyes !== false && !over.behind) for (const [x, y, e] of [[-20, -532, 7.5], [8, -534, 6.5]]) { const p = H([x, y]); C2.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(e * er)}" fill="${pal[3]}" opacity="${eyeOp}"/>`); }
+  if (over.arms === false) return;
   for (const d of weapon) C2.fill(d, D, 1, `stroke="${pal[3]}" stroke-width="${f(lp(4))}" stroke-opacity="${back ? 0.3 : 0.6}" stroke-linejoin="round"`);
   for (const [a, b] of edges) st(`M${f(a[0])},${f(a[1])}L${f(b[0])},${f(b[1])}`, lp(5), pal[3], back ? 0.35 : 0.75);
   if (Q.F) arm([-40, -430], Q.F);
@@ -300,4 +322,4 @@ const V = {
 // (degrees, screen: -90 is straight up), ending where the head is now; for trails and smears that follow the swing
 function swingArc(pivot, head, back = 110, n = 9) { const r = Math.hypot(head[0] - pivot[0], head[1] - pivot[1]), a1 = Math.atan2(head[1] - pivot[1], head[0] - pivot[0]), a0 = a1 - back * Math.PI / 180, pts = [];
   for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n, rr = r * (0.92 + 0.08 * i / n); pts.push([pivot[0] + Math.cos(a) * rr, pivot[1] + Math.sin(a) * rr]); } return pts; }
-module.exports = { card, hero, heroProbe, hit, stream, fall, E, foeAt, swingArc, foe, obj, V, palOf, typeOf, courseOf, FOE_POSES, ELEM };
+module.exports = { card, hero, heroProbe, hit, stream, fall, E, foeAt, swingArc, foe, obj, V, palOf, typeOf, courseOf, FOE_POSES, ELEM, CLOAK, cloakCol, keep, keepFire };
