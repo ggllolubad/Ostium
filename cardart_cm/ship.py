@@ -21,6 +21,11 @@ if len(sys.argv) > 1: src = {k: p for k, p in src.items() if k in sys.argv[1:]} 
 new = upd = skip = 0; skipped = []
 for k, p in sorted(src.items()):
     art = cd[k].get('art', k); dst = f'{G}/assets/art/cards/{art}.jpg'
+    EL = ('fire', 'water', 'frost', 'lightning', 'toxin', 'void'); vs = {e: f'{p[:-4]}_{e}.jpg' for e in EL}
+    # an attuned card ships its plain picture and all six element versions together, and only when named on the command line
+    if len(sys.argv) > 1 and all(os.path.exists(v) for v in vs.values()):
+        for e, v in vs.items(): shutil.copy(v, f'{G}/assets/art/cards/{art}_{e}.jpg')
+        shutil.copy(p, dst); upd += 1; continue
     if any(os.path.exists(f'{G}/assets/art/cards/{art}_{e}.jpg') for e in ('fire', 'water', 'frost', 'lightning', 'toxin', 'void')): skip += 1; skipped.append(k); continue   # exact element names: or_bind_fate is another card, not a variant of or_bind
     if os.path.exists(dst): upd += 1
     else: new += 1

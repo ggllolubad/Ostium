@@ -9,7 +9,7 @@ W,H=800,437; out=[]
 for s in range(0,len(S),4):
     im=Image.new('RGB',(2*W+8,2*(H+24)),(20,20,20)); d=ImageDraw.Draw(im)
     for j,x in enumerate(S[s:s+4]):
-        B,k=x.split(':'); base=k.split('@')[0]
+        B,k=x.split(':'); base=k.split('@')[0]; k=k.replace('@','_')   # id@course = that element's version
         p=f'/home/claude/ostium/assets/art/cards/{cd[base].get("art",base)}.jpg' if B=='G' else (f'{CM}out/{B}/_full/{k}.png' if os.path.exists(f'{CM}out/{B}/_full/{k}.png') else f'{CM}out/{B}/{k}.jpg')
         X,Y=(j%2)*(W+8),(j//2)*(H+24); im.paste(Image.open(p).convert('RGB').resize((560,306),Image.LANCZOS).resize((W,H),Image.LANCZOS),(X,Y+22)); d.text((X+4,Y+6),f'{s+j+1}. {cd[base]["name"]}',fill=(255,255,0))
     f=f'/tmp/bl/{r}_{s//4}.jpg'; im.save(f,quality=88); out.append(f)
