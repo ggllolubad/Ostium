@@ -134,9 +134,6 @@ elementalist	el_stored_breath	B+	Upright bellows read as an easel or harp; round
 elementalist	el_turn_the_page	B+	Three stock flames sit along the page corner; use one burning edge curling and blackening, and make the runes larger.	todo
 elementalist	el_warding_sigil	B+	Dome is a hard glass bell and the attacker's weapon is a loose broken shape; show a clear blow glancing off.	todo
 elementalist	el_wet_the_nib	B+	Inked blade is thin and the blue barely shows; crop in on hand and blade, with ink coating the steel.	todo
-hexweaver	bind_the_fear	B	Horseshoe hangs on a loose plank strip in mid-air. Rope lashes the foe's arm but not the horseshoe, whose role is unclear.	todo
-hexweaver	bonfire	B	Fire is flat clip-art. Foes overlap with see-through orange rims, the middle one showing through its neighbours. Dolls are tiny.	todo
-hexweaver	borrowed_strength	B	Glowing yellow worm links a jug to a bent scythe shape, with a loose cleaver on the foe. Nothing shows strength being taken.	todo
 hexweaver	ash_circle	B+	Ash ring breaks into two bands; draw one thick, soft ash circle with one gap closing.	todo
 hexweaver	backed_with_silver	B+	Shield is flat pale planking; polish it to bright silver with a reflection and show the foe's fingers round the cleaver handle.	todo
 hexweaver	bad_bargain	B+	Notched stick reads as a saw and a small stock burst hides the hit; enlarge the tally notches and show a crack.	todo
@@ -168,14 +165,7 @@ hexweaver	weeping_sores	B+	Only one thin sore at the foe's edge; show several ra
 hexweaver	whipping_boy	B+	Smoke ribbon winding from doll to foe reads as a worm; cut it and let the foe smoulder where the doll burns.	todo
 hexweaver	whispered_name	B+	Two ideas share the space: doll and blank scroll; enlarge the doll at the lips and drop or write on the scroll.	todo
 hexweaver	witching_hour	B+	Clock hangs from a loose branch, unrelated to the witch's raised arm; have them strike it, and make midnight glow.	todo
-oracle	or_fulfil_the_omen	B	Shrike is a flat wingless lump with its beak hidden; trailing bones are unexplained. Give it spread wings and a hooked beak.	todo
-oracle	or_glimpse_ahead	B	Lens frame reads as a frying pan or hand mirror on a pale sheet. The vision inside is a tiny upside-down shape.	todo
-oracle	or_ill_omen	B	Magpie is a dark lump merging with the foe's arm: no spread wings, nothing in its beak. Oracle just stands.	todo
-oracle	or_red_knot	B	No tangle: a neat twisted cord lies along the floor, its upper end pasted over the robe. Right half is empty.	todo
 oracle	or_red_letter	B	Letter is a flat framed board with ruled wavy lines. Two hands float at its edge with a thin pen.	todo
-oracle	or_small_hours	B	Chest clock is tiny and the oracle cropped. Foes are faint slabs on a lumpy strip with unexplained ember dots.	todo
-oracle	or_stutter	B	Black blots, purple cracks and a hole on the foe are unexplained; they do not read as broken bell sound.	todo
-oracle	or_the_bone_pouch	B	Belt of identical knucklebones on a thin line runs through three stiff small figures and reads as bunting. Pouch, the named thing, is small.	todo
 oracle	or_accelerate	B+	Whip is a thick bent pipe with a stock spark at the end; taper it and wrap it round the wrist.	todo
 oracle	or_blind_spot	B+	Decoy cloak reads as an empty coat on a pole; let it stand like a real person, with the oracle clearly slipping away beneath.	todo
 oracle	or_candle_both_ends	B+	Stock flames look like torches on a beam; use small wick flames and make the candle rounder and waxier.	todo
@@ -234,9 +224,6 @@ pursuivant	pv_vow_of_silver	B+	Page text is ruled dashes; use real script as on 
 pursuivant	pv_watchful	B+	Candle flame is ragged and detached from the wick; seat one clean flame on it.	todo
 pursuivant	pv_wet_the_kindling	B+	Water breaks into dotted beads and the straw is small; throw one sheet from the bucket and enlarge the wet kindling.	todo
 pursuivant	pv_writ_of_accusation	B+	text is uniform dashes; use script as on Standing Accusation	todo
-shared	bad_batch	B	Cracked jar is tiny under the fist; green vapour smears over arm and chest. Right half empty. Make the jar the largest shape.	todo
-vessel	ve_tip_the_bowl	C	No bowl shown: a fat blue tentacle grows from a blank wrist and claws the foe. Both hands are loose pieces.	todo
-vessel	ve_censer	B	Censer sits in a stock ground fire, wrapped by a yellow worm of smoke. Raised arm is a boxy sleeve with a loose hand.	todo
 vessel	ve_draw_breath	B	Chain of stock flame patches runs from the ally's chest to the palm; no breath is shown and the fire looks like an attack.	todo
 vessel	ve_overfill	B	Forearm, blue-banded wrist and hands are separate pieces that do not join; raised hand floats at the face. Nothing is seen overflowing.	todo
 vessel	ve_take_into_me	B	Pouring hand and green-cuffed forearm are loose pieces not joined to the sleeves. Arms cross at the cup; seated legs fold oddly.	todo
