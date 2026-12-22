@@ -106,3 +106,4 @@
 - Liquids: `drip` (no top edge: it grows out of what it hangs on), `mass` (bodies + their drips as ONE outline), `slimeFlow` (no holes: two holes = a face), `slimePatch` (lopsided; flat with legs = a table), `soaked` / `takeV` instead of the kit's take for water and toxin. The kit's `rivulet` has a flared flat top = golf tees: do not use it.
 - Liquid or void candle flame = `upFlame`, upright, ONE tip (bent = a bird's beak; two tips = a whale's tail). A round window with a cross bar = a cross in a circle: use a square lattice.
 - A sign must stay clear: draw it again over its own flames.
+- Loose or tilted letters: no s, t, v (S-jag, crossed stave with a hook, Z) and broken strokes never touching each other (`scriptStream` does this). Zoom to 3x on any flying script before reporting.
