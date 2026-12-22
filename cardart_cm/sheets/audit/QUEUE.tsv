@@ -1,6 +1,4 @@
 # calling	card	grade	fault	status. Blind grades 2026-12-21, Ironbound = A. Remove a row when its fix ships (done.py).
-alchemist	al_athanor	B+	Two outlets confuse it; drop the steam jet and keep the furnace-mouth fire, now with a glow on the robe.	todo
-alchemist	al_bandolier	B+	Belt is stretched like a harp with five tiny bottles hanging on strings; seat larger flasks in leather loops along it.	todo
 alchemist	al_elixir_of_life	B+	Ampoule reads as a horn or light beam into the eye; give it glass edges, a drawn neck and one gold drop.	todo
 alchemist	al_fen_water	B+	Yellow fumes are noodle strands hiding the hood; use short broken vapour and keep both eyes visible.	todo
 alchemist	al_flash_pan	B+	Stock flames are pasted over the robe and a ball-smoke puff floats free; let one white flash do the work.	todo
@@ -68,21 +66,16 @@ duelist	du_two_blades_one_heart	B+	Only a pose with two thin blades; crop closer
 duelist	du_untouchable	B+	Dodge streaks cut across the foe's body like bandages; trail them behind the duelist's own body instead.	todo
 duelist	du_weigh_the_wound	B+	Plumb weight has a detached slash streak above it; remove the streak and thicken the cord to the fist.	todo
 duelist	du_wipe_the_blade	B+	Sword and scabbard are small and dark across the leg; crop to the waist so the blade sliding home is the subject.	todo
-elementalist	el_brim_over	B+	Blue overflow outlines the font like piping; let water sheet over the rim, and make the dripping hand's forearm solid.	todo
-elementalist	el_cascade	B+	Cascade is a thin broken thread and the ewer handle misses the fist; pour a wide falling sheet over the burning foe.	todo
 elementalist	el_clinker	B+	The clinker in the tongs is a small purple-green lump nobody could name; enlarge it as a glowing, glassy, pitted slag.	todo
 elementalist	el_crib_notes	B+	Raised hand floats above the scroll-like forearm; join the wrist, and write the notes on skin rather than a separate paper tube.	todo
 elementalist	el_deep_cold	B+	Ice patches on the foe look like gem stickers with blue halos; encase the body in one rising crust of ice.	todo
 elementalist	el_flashover	B+	Coloured flames on the robe read as small pasted icons, and the torch rests on an open palm; close the fingers round it.	todo
-elementalist	el_flung_ink	B+	Brush reads as a brass nozzle; show bristles, and make the gold spatter on the foes uneven instead of identical blots.	todo
 elementalist	el_frost_the_swing	B+	Frosted arms are broken white pieces with the sword detached from the hand; keep one solid arm crusted with ice.	todo
-elementalist	el_hold_the_breath	B+	Escaping breath is a flat white leaf shape; make it a curling wisp, and round the gourd's faceted outline.	todo
 elementalist	el_paper_spill	B+	Flames of spill and candle merge in one stock patch; draw one clean flame passing to the folded paper's tip.	todo
 elementalist	el_perpetual_working	B+	Label hides the middle of the bottle and the tubes are thin; drop the label and thicken the glass loops with moving water.	todo
 elementalist	el_scrawl	B+	Burning scrawl on the foe is a fat orange worm; make it thin written strokes of glowing fire with charred edges.	todo
 elementalist	el_sigil_on_the_door	B+	Door floats tilted with the knight hidden behind it; set it upright on the ground and enlarge the glowing ward.	todo
 elementalist	el_sigils_on_the_skin	B+	Tablet is small and covered by the hand; enlarge it, with a stylus gripped in the fingers and script cut into the wax.	todo
-elementalist	el_stored_breath	B+	Upright bellows read as an easel or harp; round the leather bag, show its pleats, and grip both handles.	todo
 elementalist	el_turn_the_page	B+	Three stock flames sit along the page corner; use one burning edge curling and blackening, and make the runes larger.	todo
 elementalist	el_warding_sigil	B+	Dome is a hard glass bell and the attacker's weapon is a loose broken shape; show a clear blow glancing off.	todo
 elementalist	el_wet_the_nib	B+	Inked blade is thin and the blue barely shows; crop in on hand and blade, with ink coating the steel.	todo

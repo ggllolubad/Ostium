@@ -45,7 +45,7 @@ function aimFar(C, pose, at, scale, ang, o = {}, lean = 25) { let best;
 // the courses' marks: hand-cut angular signs of our own (2026-12-22). NO real runes: the old set had the sig, odal and life runes in it,
 // which are used as hate symbols. fire: a peak with a flame in it; water: three waves, one over another (a turned-down triangle in red wax has loaded uses); frost: three
 // hanging chevrons; lightning: three slanting strokes of unequal length falling from a bar; toxin: a drop with a stroke through it; void: a hollow lozenge in a lozenge;
-// ward: a portcullis, three bars and two crossbars (the old gate read as a letter A; el_ward_sigil was drawn with it: do not re-render that card casually). Never draw a single S-jag, a lozenge with feet, a stave with raised or fallen arms, a hooked cross or a wheel.
+// ward: a shield with a boss. (Not a gate: letter A. Not a portcullis of three bars and crossbars: close to a fascist prison-bar emblem. el_ward_sigil was drawn with the old gate: do not re-render it casually.) Never draw a single S-jag, a lozenge with feet, a stave with raised or fallen arms, a hooked cross or a wheel.
 const RUNES = {
   fire: [[[-28, 44], [0, -48], [28, 44], [-28, 44]], [[0, 26], [-8, 8], [0, -12], [8, 8], [0, 26]]],
   water: [[[-32, -26], [-16, -42], [0, -26], [16, -42], [32, -26]], [[-32, 6], [-16, -10], [0, 6], [16, -10], [32, 6]], [[-32, 38], [-16, 22], [0, 38], [16, 22], [32, 38]]],
@@ -53,7 +53,7 @@ const RUNES = {
   lightning: [[[-30, -46], [30, -46]], [[-12, -26], [-26, 16]], [[8, -26], [-10, 48]], [[28, -26], [14, 16]]],
   toxin: [[[0, -48], [26, 12], [0, 44], [-26, 12], [0, -48]], [[-34, 28], [34, -8]]],
   void: [[[0, -48], [34, 0], [0, 48], [-34, 0], [0, -48]], [[0, -20], [14, 0], [0, 20], [-14, 0], [0, -20]]],
-  ward: [[[-26, -40], [-26, 40]], [[0, -40], [0, 50]], [[26, -40], [26, 40]], [[-36, -22], [36, -22]], [[-36, 14], [36, 14]]],
+  ward: [[[-30, -44], [30, -44], [30, 4], [0, 50], [-30, 4], [-30, -44]], [[0, -22], [12, -14], [12, 0], [0, 8], [-12, 0], [-12, -14], [0, -22]]],
 };
 // a rune's strokes placed on the card: centre c, about s tall, turned a, squashed sx/sy (to lie on a tilted face)
 function runePts(course, c, s, { a = 0, sx = 1, sy = 1 } = {}) { const k = s / 100, r = a * Math.PI / 180;

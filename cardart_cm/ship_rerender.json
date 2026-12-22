@@ -1,6 +1,6 @@
 {
 "al_aqua_fortis": "out/al/al_aqua_fortis.jpg",
-"al_athanor": "out/foe_all/al_athanor.jpg",
+"al_athanor": "out/al/al_athanor.jpg",
 "al_bandolier": "out/al/al_bandolier.jpg",
 "al_base_to_gold": "out/al/al_base_to_gold.jpg",
 "al_black_bile": "out/al/al_black_bile.jpg",
@@ -427,5 +427,12 @@
 "el_brass_gauge": "out/el/el_brass_gauge.jpg",
 "el_clouded_sight": "out/el/el_clouded_sight.jpg",
 "el_count_the_colours": "out/el/el_count_the_colours.jpg",
-"el_lend_the_nib": "out/el/el_lend_the_nib.jpg"
+"el_lend_the_nib": "out/el/el_lend_the_nib.jpg",
+"el_stored_breath": "out/el/el_stored_breath.jpg",
+"el_shared_pot": "out/el/el_shared_pot.jpg",
+"el_pressure": "out/el/el_pressure.jpg",
+"el_hold_the_breath": "out/el/el_hold_the_breath.jpg",
+"el_flung_ink": "out/el/el_flung_ink.jpg",
+"el_brim_over": "out/el/el_brim_over.jpg",
+"el_cascade": "out/el/el_cascade.jpg"
 }
