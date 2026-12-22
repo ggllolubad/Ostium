@@ -110,3 +110,5 @@
 - An arm behind another's back: hide the rig hand, draw `gloveHand` at the armpit over the body, then the other's near arm on top again.
 - Bark on a rig's own arm: `barkPlates` with ink 0.55 and half widths about 5 px less than the limb; whole card closer with A2.zoom. Falling animals: six at most, thrown out in an arc, 0.6 size.
 - New: waterBag (not goatSkin: a piglet), leanTo + charcoalPit (open-air, use for hot work near foes), treeStump.
+- The rig's bare forearm standing up out of its cuff is crude: `elbowSleeve(C, R, side, { from: 0.2-0.3, to: 0.5 })` before the hand goes on top, every time an arm folds upright. A fist with a rag at the end of a thick sleeve reads as a boot: rubbing = an open `gloveHand` laid along the limb.
+- Bark on an arm = `barkLong` (four long tapering plates lapping, steel between, gauntlet and elbow bare); square or round ends read as firewood. No loose hand without its arm in sight: leave it out. A bag with a loop is a handbag: one thin loose strap.

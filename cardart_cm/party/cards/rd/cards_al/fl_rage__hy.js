@@ -1,13 +1,13 @@
 'use strict';
 // Mead, fl_rage (B+ pass 2026-12-22). A camp by night against the wall of a ruined house, a great fire burning low in front. He drinks from a big horn held high and slanting -> the firelight throws his own shadow from his boots
-// across the ground and up the wall, far bigger than he is, pack and all, and the shadow of the horn lies on its head and makes it horned. Layers: wall -> shadow -> him -> horn, mead -> fist -> fire.
+// across the ground and up the wall, far bigger than he is, pack and all, drinking as he drinks. Layers: wall -> shadow -> him -> horn, mead -> fist -> fire.
 const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('fl_rage', { land: [620, 330] }), lit = '#ffb068'; A3.campWall(C, { L: [620, 300] }); const r = PV.rng11(5);
   const S = 0.62, HW = 50, o = { at: [772, 420], scale: S, mirror: true, hide: ['flask'] }, base = { torso: -10, head: -14, thigh_n: 8, shin_n: 4, thigh_f: -12, shin_f: 8 }, X = () => new (require('../kit').Card)('x', { back: false }), R0 = A.fig(X(), base, o, {}), h = R0.bbox('head'), m = [h[0] - 2, h[3] - 40 * S - 8], e = [m[0] - 110, m[1] - 66], hx = A3.drinkHorn(X(), m, e, HW, -48), g = hx.at(0.5), R = A.fig(C, base, o, { f: [g[0], g[1] + 6], n: null }), ft = [772, 602]; PV.log('fl_rage', `df ${R.df} head ${h.map(Math.round)}`);
   // his shadow: over the ground from the boots, then up the wall, one and a half times his size
-  const k = 1.29, d = [-370, 0], wx = x => ft[0] + d[0] + (x - ft[0]) * k; C.raw(`<path d="${smooth([[722, 594], [832, 602], [wx(812), 490], [wx(716), 490]], true, 0.2)}" fill="#120806" opacity="0.8"/>`);
-  A3.clip(C, 'M-10,-10H1130V496H-10Z', () => A3.castBlack(C, () => { R.draw(); A3.drinkHorn(C, [m[0] + 30, m[1] - 34], [e[0] + 34, e[1] - 38], HW * 0.9, -48); }, { o: ft, k, d, op: 0.9, col: '#120806' }));
+  const k = 1.35, d = [-370, 0], wx = x => ft[0] + d[0] + (x - ft[0]) * k; C.raw(`<path d="${smooth([[722, 594], [832, 602], [wx(812), 490], [wx(716), 490]], true, 0.2)}" fill="#120806" opacity="0.8"/>`);
+  A3.clip(C, 'M-10,-10H1130V496H-10Z', () => A3.castBlack(C, () => { R.draw(); A3.drinkHorn(C, m, e, HW, -48); }, { o: ft, k, d, op: 0.9, col: '#120806' }));
   A2.shadow(C, 772, 600, 110, 11); K.lit(C, () => R.draw(), { dx: 6, dy: 3, rim: lit });
   A3.drinkHorn(C, m, e, HW, -48); A.gobs(C, [[m[0] - 6, m[1] + 34, 5, 1.57, 1.7], [m[0] - 14, m[1] + 60, 3.6, 1.57, 1.6], [m[0] + 2, m[1] + 74, 3, 1.57, 1.5]], { body: '#d8902c', lite: '#fff0b8', deep: '#3a1c08' }); R.top(['hand_f']);
   // the fire: close to us at the right, low, all one body
