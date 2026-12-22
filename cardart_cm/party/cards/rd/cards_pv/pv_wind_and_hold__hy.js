@@ -1,28 +1,19 @@
 'use strict';
-// Wind and Hold. Reversed, close on the bow. Chain: the Pursuivant (mirrored, at the right) holds the spanned bow level
-// before his chest, head bent to it -> his far hand lays a long war-bolt into the groove (much longer than his quarrels,
-// a heavy square head, long vanes), its head reaching out past the prod -> his near fist on the stock presses the horn
-// nut closed over the string (the nut drawn turning into its catch, a short arc on it) (Span; next Shot Pierce 3).
-// Anchors: the bow is the rig's (bow 'empty': spanned, no bolt); the war-bolt is drawn in the measured groove from the
-// nut to past the prod; the far fist solved onto the bolt's middle.
-// Layers: figure (bow empty) -> war-bolt in the groove -> far fist over it -> the nut's turn arc.
+// Wind and Hold (repair 2026-12-21). Winter daylight in a timbered tower loft, him close at the right, facing left. The bow is wound:
+// the windlass is still hooked on at its butt, its two cords run taut to the hooks on the string, the string hard back on the nut, the
+// steel bent -> with his free hand he lays a thick war-bolt down into the groove (Pierce for the next Shot).
+// 3D: the bow lies level before him, nose to the left, rolled toward us so its top face, groove, string and nut show.
+// Layers: loft, window -> him -> bow3 (spanned, empty) -> windlass cords, drum, cranks -> far fist -> near limb -> bolt -> near fist.
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_wind_and_hold', { land: [260, 140] });
-  P.inkDefs(C);
-  const s = 1.8, base = { head: 22, torso: 8 }, o = { at: [960, 660], scale: s, mirror: true, bow: 'empty' };
-  const R0 = A.hero(C, base, o), B0 = A.bow(R0);
-  const Q = A.aim(C, base, o, { butt: [B0.butt[0] - 10, B0.butt[1] - 120], deg: 180 + 6, ua: [-180, 180, 4], fa: [-160, 40, 4], bend: [-150, 5], wrist: [-180, 180], far: false });
-  const B = Q.B, tail = B.boltTail, dir = B.dir, Lw = 2.3 * 101.28 * 0.847 * s, tip = [tail[0] + dir[0] * Lw, tail[1] + dir[1] * Lw];
-  const mid = [tail[0] + dir[0] * Lw * 0.22, tail[1] + dir[1] * Lw * 0.22 - 6];
-  const rf = A.reach(C, Q.pose, 'f', mid, o, { ua: [-180, 180, 4], fa: [-150, 20, 4] });
-  const R = A.hero(C, rf.pose, o); R.put();
-  // being laid in: its head already in the groove past the prod, its tail still up in his far fist, coming down into it
-  const ff = R.fist('f'), hd = B.at(3.95, -11), d0 = [hd[0] - ff[0], hd[1] - ff[1]], dl = Math.hypot(...d0), du = [d0[0] / dl, d0[1] / dl];
-  A.bolt(C, [hd[0] + du[0] * 30, hd[1] + du[1] * 30], du, dl + 110, { head: 'heavy', w: 15, halo: 3, vane: ['#5a3a22', '#e2d4ae'] });
-  R.over(['hand_f']);
-  // the nut turning shut over the string: a short arc round it
-  { const n = B.nut, pts = []; for (let i = 0; i <= 8; i++) { const a = -2.4 + i * 0.22; pts.push([n[0] + Math.cos(a) * 30, n[1] + Math.sin(a) * 30]); } P.dry(C, pts, 4, '#f0e4cc', { dry: 1, body: false, op: 0.8, bristles: 3 }); }
-  A.log('pv_wind_and_hold', `d ${Q.d.toFixed(1)} rf ${rf.d.toFixed(1)} nut ${B.nut.map(Math.round)} tip ${tip.map(Math.round)} head ${R.bbox('head').map(Math.round)}`);
+  const C = hy.card('pv_wind_and_hold', { land: [300, 200] }), s = 1.16, base = { torso: 6, head: 16 }, o = { at: [868, 510], scale: s, rot: 0, free: true, mirror: true, bow: 'loosed', skip: [A.RUN.pavise, A.RUN.guige], hide: ['crossbow'] };
+  A.loft(C, { win: [96, 60, 176, 250], seed: 4 });
+  const a = 176 * Math.PI / 180, B = { butt: [872, 396], dir: [Math.cos(a), Math.sin(a)] }, S2 = 1.3, b3 = { s: S2, state: 'empty', cant: 56, span: 1.3, drop: 0 }, X = A.bow3(C, B, b3), gF = X.P(1.28, -12, 0), bt = [X.P(2.35, 46, 0), X.P(4.3, 46, 0)], gN = [650, 334];
+  const Qf = A.reach(C, base, 'f', gF, Object.assign({ bend: [-150, 0] }, o)), Qn = A.reach(C, Qf.pose, 'n', gN, Object.assign({ bend: [-150, 0] }, o)), R = A.hero(C, Qn.pose, o), hn = R.fist('n');
+  A.log('pv_wind_and_hold', `f ${Qf.d.toFixed(1)} n ${Qn.d.toFixed(1)} hn ${hn.map(Math.round)} nut ${X.nutP.map(Math.round)} el ${R.J('forearm_n').map(Math.round)} head ${R.bbox('head').map(Math.round)} nose ${X.nose.map(Math.round)}`);
+  R.put(); X.back(); A.windlassOn(C, X, { s: S2, nutAt: 2.2 });
+  A.figDraw(C, R, Qn.pose, { hide: ['crossbow'], skip: o.skip, bow: 'loosed', only: ['hand_f'], filter: null }); X.front();
+  { const d = [X.u[0], X.u[1]], L = 322, tip = [hn[0] + d[0] * 214, hn[1] + d[1] * 214 + 2]; C.raw('<g filter="url(#fig)">'); A.bolt(C, tip, d, L, { w: 21, head: 'heavy', vane: ['#f4ead0', '#c8ac78'] }); C.raw('</g>'); }
+  { const e = R.J('forearm_n'), w = R.J('hand_n'), l = Math.hypot(e[0] - w[0], e[1] - w[1]), v = [(e[0] - w[0]) / l, (e[1] - w[1]) / l], n = v[0] > 0 ? [v[1], -v[0]] : [-v[1], v[0]], q = (a, b) => [e[0] + v[0] * a + n[0] * b, e[1] + v[1] * a + n[1] * b], SP = [q(-52, 25), q(60, 25), q(60, 160), q(-52, 160)]; A.armUp(C, R, Qn.pose, ['upperarm_n', 'forearm_n', 'hand_n'], o, { 22: SP }); A.figDraw(C, R, Qn.pose, { hide: ['crossbow'], bow: 'loosed', skip: [...Array.from({ length: 24 }, (_, i) => i), 25], filter: null }); }   // the sleeve's stray point cut away (THE SPIKE)
   return C.svg();
 };

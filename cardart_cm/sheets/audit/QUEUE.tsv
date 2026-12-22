@@ -15,7 +15,6 @@ alchemist	al_fume_hood	B	Gas is flat rows of soft yellow balls that read as bush
 alchemist	al_infect_the_wound	B	Slop is a solid green tongue starting outside the basin. Make a sheet pouring off the lip that breaks into gobs.	todo
 alchemist	al_marsh_lights	B	Foes stand in a row with identical green stock flames on their hoods and button boils. No marsh; reads as three candles.	todo
 alchemist	al_potash	B	Ash arcs as a pale even ribbon from a small shovel. Foe's chest is a flat green splat; the link is unclear.	todo
-alchemist	al_pour_it_out	B	Flask sits lost behind the alchemist's head and glove. Two even green tubes run from it; foe's head goes see-through under slab arms.	todo
 alchemist	al_powder_pot	B	Flat hard-edged stock fire with red tips swallows the foe. The pot is three shards and the thrower strolls by unconcerned.	todo
 alchemist	al_prima_materia	B	Rainbow bars with bristle ends read as neon rings. Cauldron and paddle are good; let the thick brew simply bury the foe.	todo
 alchemist	al_putrefaction	B	Toadstools are clean clip-art standing in a dark tray with two stock flames, stuck on the robe rather than growing from it.	todo
@@ -136,9 +135,7 @@ duelist	du_two_blades_one_heart	B+	Only a pose with two thin blades; crop closer
 duelist	du_untouchable	B+	Dodge streaks cut across the foe's body like bandages; trail them behind the duelist's own body instead.	todo
 duelist	du_weigh_the_wound	B+	Plumb weight has a detached slash streak above it; remove the streak and thicken the cord to the fist.	todo
 duelist	du_wipe_the_blade	B+	Sword and scabbard are small and dark across the leg; crop to the waist so the blade sliding home is the subject.	todo
-elementalist	el_chimney_fire	C	Blurry orange arch joins stock flames pasted on four identical foe heads and a chimney top. Caster only gawks.	todo
 elementalist	el_every_colour	C	Rainbow smear crosses three merged outline foes dotted with coloured paint blots. Window floats without a wall; the caster stands lost in between.	todo
-elementalist	el_flashover	C	Foe is a pale translucent shroud with coloured paint splats. Flat clip-art fire sits behind it like a crown.	todo
 elementalist	el_prism_ward	C	Prism reads as a paper fan. Rainbow is a kinked ribbon passing behind the caster, cut in two. Figures overlap; foes carry blots.	todo
 elementalist	el_blot_spread	B	Page is a flat hung board with ruled wavy lines. Three blank foes stand before it with identical blots; the spread reads as stripes.	todo
 elementalist	el_burn_the_notes	B	Rainbow smear runs across the foes' faces like a lens flare. Stock flame on stiff fanned pages. Foes are now solid.	todo
@@ -199,7 +196,6 @@ hexweaver	bonfire	B	Fire is flat clip-art. Foes overlap with see-through orange 
 hexweaver	borrowed_strength	B	Glowing yellow worm links a jug to a bent scythe shape, with a loose cleaver on the foe. Nothing shows strength being taken.	todo
 hexweaver	burnt_offering	B	Bone ends in a stock burst that hides the hit. Fire on the stand is small and murky; offering and attack do not connect.	todo
 hexweaver	hand_it_back	B	Two hunched figures merge at left. Hand's flames are tiny; purple smoke is a fat sausage beside small floating eye marks.	todo
-hexweaver	knell	B	Bell is tiny inside a flat shed shape behind the witch's head. Three foes overlap as outlines, with nooses that do not connect.	todo
 hexweaver	settle_up	B	Bundle of sticks reads as a bird or broken fence. Tally sticks fly as identical tubes into four pasted stock bursts.	todo
 hexweaver	ash_circle	B+	Ash ring breaks into two bands; draw one thick, soft ash circle with one gap closing.	todo
 hexweaver	backed_with_silver	B+	Shield is flat pale planking; polish it to bright silver with a reflection and show the foe's fingers round the cleaver handle.	todo
@@ -220,7 +216,6 @@ hexweaver	mirror_shard	B+	Shard is a faceted grey stone tied to the shield; make
 hexweaver	pact_of_bones	B+	Beak is hidden in the fist, so it reads as a bone club; hold the back of the skull, beak clear.	todo
 hexweaver	passing_bell	B+	Four foes at different depths stand in one ruled row; stagger them and let the bell's sound visibly bend the nearest.	todo
 hexweaver	ring_the_bell	B+	Great bell hangs from one hand; hang it from a beam and enlarge the clapper being hauled by the cord.	todo
-hexweaver	rushlight	B+	Rushlight is a hair-thin stick with a detached stock flame; thicken the rush and holder and seat a slim flame on its tip.	todo
 hexweaver	scapegoat	B+	Goat skull is pasted beside the foe's head, facing us; seat it over the hood with the rope tied to a horn.	todo
 hexweaver	silver_lie	B+	Reads as a plain shield; polish it to a mirror showing the foe's false reflection.	todo
 hexweaver	sin_eater	B+	Loaf at the waist reads as a stool or drum; give it crust, scoring and a bite, and raise it to the mouth.	todo
@@ -246,7 +241,6 @@ oracle	or_collapse	B+	Foe shrinks into confusing white spikes and a wing shape; 
 oracle	or_cut_the_cord	B+	Tiny hand sits on the shears' pivot instead of gripping the handles.	todo
 oracle	or_dread_vision	B+	Vision is a dark starry cloth hidden behind the robe; spread it wider toward the foe and show the dreadful image in it.	todo
 oracle	or_eclipse	B+	Small copies of the eclipse on each foe read as buttons; drop them and let real shadow fall across the foes.	todo
-oracle	or_entrails	B+	Fallen foe behind the dish is a flat blob with a slab arm; give it folds, a limp hand and a floor that fades.	todo
 oracle	or_guiding_word	B+	Speaking horn is held by no visible grip and floats between the two; put a hand round it. Flame floats over the listener's palm.	todo
 oracle	or_hasten	B+	Spinning device is hard to name; make it a clear orrery or clock wheel with motion trailing from the pushed arm.	todo
 oracle	or_hasty_reckoning	B+	Tipped hourglass's glass and spilling sand are garbled shapes; draw two clear bulbs, one cracked with sand pouring out.	todo
@@ -269,15 +263,7 @@ oracle	or_unmaking	B+	Breastplate edge unravels as neat grey scallops; make visi
 oracle	or_unwritten	B+	Book is edge-on in crossed hands and the rust chips are unexplained; show the name scraped away as the foe crumbles.	todo
 oracle	or_woven_mantle	B+	Mantle's points cover the allies' heads; lift it so faces show, and make the cloth fall behind and round them.	todo
 oracle	or_written_ahead	B+	Oracle is small and stiff; bring the scroll forward as the largest shape with legible script running toward us.	todo
-pursuivant	pv_bodkin	B	The named bolt is a sliver through a tiny shield. Largest shape is the foe's back, with a kinked slab arm; hunter is tiny.	todo
-pursuivant	pv_clean_the_lock	B	no string; right fist's arm lost against the coat; lock is one pale disc	todo
 pursuivant	pv_cleansing_rain	B	Saint's arms are loose tubes with elbows apart. Water is a thin rod. Burning foe at left links only by a faint trickle.	todo
-pursuivant	pv_double_charge	B	no string; stock a plain plank; two bolts blur into one; fists don't grip	todo
-pursuivant	pv_kill_shot	B	Exit wound reads as a bristle brush. Hunter is tiny at far right, crossbow a grey knot.	todo
-pursuivant	pv_lantern_quarrel	B	Hunter is tiny. Bolt is buried in flat stock flame with no lantern visible. Foe hides behind a small shield.	todo
-pursuivant	pv_line_them_up	B	Two ideas compete: the bolt through the first foe and a hooked polearm on the second. Crossbow head is a tangle on the foe.	todo
-pursuivant	pv_long_shot	B	Too many small figures. The arc ends on the middle foe while a tiny far foe holds a loose bolt; target unclear.	todo
-pursuivant	pv_patient_aim	B	Prone body is a stiff standing figure laid flat with a board-like skirt. Rest stones float; crossbow tip almost touches the first foe.	todo
 pursuivant	pv_recant	B	Pale arc from knight to foe with leaf scraps is unreadable. Writ at far left is tiny. No clear cause and effect.	todo
 pursuivant	pv_scald_the_line	B	Steam is an opaque white smear over the foes. The bolt is tiny, and the tiled floor is bare and ruled.	todo
 pursuivant	pv_searching_gaze	B	Cracked lens-shaped sheet beside the foe is unexplained. Allies are tiny and dim. Hunter's large face looks past it all.	todo
@@ -286,10 +272,7 @@ pursuivant	pv_siege_engine	B	Reads as a hand crossbow tied to a sawhorse. Needs 
 pursuivant	pv_silence_the_caster	B	Foe's body is a pale see-through bell with a floating dark arm; bridle merges with hood and gloves, so gagging does not read.	todo
 pursuivant	pv_stripped_bare	B	Foe is an unreadable bent lump; the garment pulled off its head reads as a sack and merges with the hunter's hands.	todo
 pursuivant	pv_tinder	B	fire-steel floats and reads as a drawer handle; box a plain grey block; flint almost invisible	todo
-pursuivant	pv_volley	B	Cart's crossbows point away while three bolts fly at right from nowhere, with the hunter blocking the join. Bolts look identical and pasted.	todo
-pursuivant	pv_wind_and_hold	B	crossbow head a tangle; bow limbs don't read; bolt rests on the fist; nothing shows winding	todo
 pursuivant	pv_witness_against_it	B	Pale bow shapes and embers on the accused's body cannot be identified. The three witnesses merge into one block.	todo
-pursuivant	pv_yield_ground	B	hunter and knight overlap; crossbow pokes the knight's back; no retreat shown	todo
 pursuivant	pv_accusing_shot	B+	Writ pinned on the bolt is lost in the crossbow; fly it on the bolt itself. Cracked glass ward is unexplained.	todo
 pursuivant	pv_asperges	B+	Drop lines, puffs and curled scorch shapes on the foe read as shells; use plain droplets that burn small smoking holes.	todo
 pursuivant	pv_aspergill	B+	Holy water is a chain of dots; throw it as one arc of drops falling on the row.	todo
@@ -303,12 +286,10 @@ pursuivant	pv_goats_foot_lever	B+	Lever floats with a scrap of string; show it h
 pursuivant	pv_name_the_witch	B+	Writ's text is ruled dashes and the paper scraps on the foe are unexplained; enlarge the writ with a legible name.	todo
 pursuivant	pv_no_sanctuary	B+	Loose charms scatter round the rope as icons; string them on the rope and show the shrine tipping as it is pulled.	todo
 pursuivant	pv_ordeal_by_fire	B+	brand reads as a window; handle passes behind without joining	todo
-pursuivant	pv_ordeal_by_water	B+	Basin reads as a toilet; make it a stone font or tub with the foe's head forced under the surface.	todo
 pursuivant	pv_overdraw	B+	string straight and slack; pull it back to the hand	todo
 pursuivant	pv_pavise	B+	Crossbow over the shield collapses into a grey knot; turn it side-on so the bow limbs read.	todo
 pursuivant	pv_pursuivants_writ	B+	Writ's text is ruled dashes; write real script. Foes' smoking heads are unexplained.	todo
 pursuivant	pv_set_the_pavise	B+	Ally behind the pavise is only a small head and a stray sword; crouch a readable figure clearly in its cover.	todo
-pursuivant	pv_show_your_hand	B+	Too many tiny flying objects; keep the kicked altar, two candles and the doll, larger.	todo
 pursuivant	pv_silvered_quarrel	B+	Glass dome before the foe is unexplained and the crossbow is a grey knot; turn it side-on and simplify the ward.	todo
 pursuivant	pv_sprinkle_the_line	B+	Holy water is a wandering chain of dots; throw it as one arc of drops falling on the row.	todo
 pursuivant	pv_steady_hands	B+	crossbow head tangled	todo

@@ -409,3 +409,59 @@ pv_show_your_hand sole 525,367 piv 711,590 th 19.5 FL 590
 pv_ordeal_by_water rn 14.9 rf 1.2 fist 663,302 head 625,375 elbow 751,259
 pv_siege_quarrel d 0.7 m 356,285 F 785,464 eyes 924,257
 pv_bodkin d 0.6 df 2.5 hit 612,220 tip 807,216 u -1.00,0.02 head 905,151,977,222
+pv_bodkin hit 284,371 e 372
+pv_bodkin hit 284,371 e 372
+pv_bodkin hit 299,423 e 358
+pv_yield_ground d 1.6 df 24.1 bw head:630,124,760,259 torso:572,193,736,420 foot_f:788,538,872,598 foot_n:417,530,488,605 feet 305,536 -10,489
+pv_yield_ground d 0.9 df 51.0 bw head:631,168,742,282 torso:582,226,722,419 foot_f:765,519,837,571 foot_n:450,512,511,576 feet 269,526 -4,496
+pv_yield_ground d 0.2 df 30.8 bw head:655,168,766,282 torso:606,226,746,419 foot_f:789,519,861,571 foot_n:474,512,535,576 feet 256,537 71,540
+pv_long_shot d 0.8 df 1.3 m 779,93 feet 857,314 942,311
+pv_long_shot d 0.8 df 1.3 m 779,93 feet 857,314 942,311
+pv_patient_aim d 0.9 df 3.4 hj 414,442 low 525 feet 18,313 74,534
+pv_patient_aim d 0.9 df 3.4 hj 440,448 low 531 feet 5,424 32,488
+pv_patient_aim d 0.9 df 3.2 hj 427,458 low 535 feet 23,436 48,495
+pv_line_them_up d 1.1 df 0.9 m 715,236 at330 333,283
+pv_line_them_up bf 0.9 bn 2.3
+pv_line_them_up d 1.1 df 0.9 m 715,236 at330 333,283
+pv_line_them_up bf 0.9 bn 2.3
+pv_wind_and_hold f 7.7 n 101.8 hn 599,382 nut 564,436 head 646,82,841,290 nose 345,466
+pv_line_them_up shin 572
+pv_line_them_up d 0.7 df 2.2 m 694,281 at330 331,313
+pv_line_them_up bf 2.6 bn 2.3
+pv_volley nose 862,305 tips 943,374 779,373
+pv_volley f 7.0 n 167.4 gN 859,461 hn 741,343 sh 620,204
+pv_line_them_up shin 590
+pv_line_them_up d 0.8 df 1.5 m 739,329 at330 332,371
+pv_volley f 4.6 n 2.8 gN 740,351 hn 742,349 sh 613,245
+pv_double_charge nut 602,329 tips 483,594 577,60 nose 310,294
+pv_line_them_up bf 2.1 bn 2.6
+pv_line_them_up shin 590
+pv_line_them_up d 0.8 df 1.5 m 739,329 at330 332,371
+pv_line_them_up bf 0.2 bn 8.9
+pv_wind_and_hold f 9.7 n 7.7 hn 685,353 nut 623,408 head 668,72,863,280 nose 423,435
+pv_volley f 4.9 n 6.9 gN 765,355 hn 770,349 sh 641,245
+pv_double_charge f hand 788,324 elbow 940,351 sh 1114,350
+pv_double_charge n hand 445,342 elbow 511,507 sh 543,694
+pv_double_charge nut 602,329 tips 483,594 577,60 nose 310,294
+pv_clean_the_lock f 10.8 n 10.4 hn 493,441 hf 636,329 nut 528,437 head 416,124,610,332 el 359,469
+pv_line_them_up shin 590
+pv_line_them_up d 0.8 df 1.5 m 739,329 at330 332,371
+pv_line_them_up bf 0.2 bn 8.9
+pv_wind_and_hold f 12.1 n 7.7 hn 685,353 nut 623,400 el 807,406 head 668,72,863,280 nose 423,427
+pv_volley f 4.9 n 6.9 gN 765,355 hn 770,349 sh 641,245
+pv_double_charge f hand 788,324 elbow 940,351 sh 1114,350
+pv_double_charge n hand 445,342 elbow 511,507 sh 543,694
+pv_double_charge nut 602,329 tips 483,594 577,60 nose 310,294
+pv_clean_the_lock f 9.7 n 8.7 hn 462,416 hf 539,266 nut 502,407 head 360,96,554,304 el 328,443
+pv_wind_and_hold f 12.1 n 11.2 hn 650,323 nut 623,400 el 771,375 head 668,72,863,280 nose 423,427
+pv_double_charge f hand 788,324 elbow 940,351 sh 1114,350
+pv_double_charge n hand 445,342 elbow 511,507 sh 543,694
+pv_double_charge nut 602,329 tips 483,594 577,60 nose 310,294
+pv_clean_the_lock f 9.9 n 11.3 hn 437,413 hf 526,284 nut 502,407 head 360,96,554,304 el 303,441
+pv_patient_aim d 0.9 df 3.2 hj 427,458 low 535 feet 23,436 48,495
+pv_wind_and_hold f 12.1 n 11.2 hn 650,323 nut 623,400 el 771,375 head 668,72,863,280 nose 423,427
+pv_wind_and_hold f 12.1 n 11.2 hn 650,323 nut 623,400 el 771,375 head 668,72,863,280 nose 423,427
+pv_wind_and_hold f 12.1 n 11.2 hn 650,323 nut 623,400 el 771,375 head 668,72,863,280 nose 423,427
+pv_wind_and_hold f 12.1 n 11.2 hn 650,323 nut 623,400 el 771,375 head 668,72,863,280 nose 423,427
+pv_yield_ground d 0.2 df 30.8 bw head:656,172,761,281 torso:609,228,742,412 foot_f:784,508,852,557 foot_n:482,501,541,562 feet 256,537 71,540
+pv_bodkin hit 283,425 e 358

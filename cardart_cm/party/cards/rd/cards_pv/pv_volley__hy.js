@@ -1,46 +1,29 @@
 'use strict';
-// Volley. Wide. Chain: a rack on the tail of a cart holds his loaded crossbows ready, three left in it, broadside, prods
-// across, each spanned with a bolt in it -> he has just fired one (his bow still at his cheek, loosed) and will drop it
-// for the next -> three bolts already in the air in a spread toward the foes off the right edge, their trails at
-// slightly different angles (X shots). Stance: RACK (turned to the rack, reaching for the next bow), not FIRE.
-// The rack: two timber uprights and two cross-rails on the cart's tail-board, the bows lying across the rails with their
-// stocks angled up (fewer, bigger bows: three, drawn by me with fbar forms so they read at 117 px).
-// Layers: floor (fades) -> cart (wheel, tail-board) -> rack -> bows in it -> him -> bolts in the air and trails.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), { hy, f, INK } = K;
+// Volley (repair 2026-12-21). On a palisade's fighting platform in blue dusk: a rack of ready bows stands behind him, spanned and
+// loaded, nose up, on pegs along the stakes -> the bow in his far hand has just loosed -> without looking round his near hand is on
+// the stock of the next -> and the bolts go out one behind the other along one line into the foe at the end of it.
+// 3D: he faces left; the rack stands at the right against the stakes, a pace behind him; the line is the loosed bow's own.
+// Layers: sky, stakes, planks -> rack, three bows -> foe -> him, loosed bow -> near fist on the next bow -> streak, bolts.
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_volley', { land: [940, 200] });
-  P.inkDefs(C);
-  const floorY = 590; S.floorFade(C, 450, { col: '#3e3226', op: 0.85, band: 100 });
-  // the cart's tail: a big spoked wheel and the tail-board
-  { const wc = [170, 470], wr = 110; C.raw(`<circle cx="${wc[0]}" cy="${wc[1]}" r="${wr}" fill="none" stroke="${INK}" stroke-width="26"/><circle cx="${wc[0]}" cy="${wc[1]}" r="${wr}" fill="none" stroke="#6a4a30" stroke-width="18"/><circle cx="${wc[0]}" cy="${wc[1]}" r="${wr - 4}" fill="none" stroke="#a07a52" stroke-width="2" stroke-dasharray="40 30"/>`);
-    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; A.fbar(C, [[wc[0] + Math.cos(a) * 22, wc[1] + Math.sin(a) * 22], [wc[0] + Math.cos(a) * (wr - 8), wc[1] + Math.sin(a) * (wr - 8)]], 12, { pal: A.PAL.wood, t: 3 }); }
-    A.rivet(C, wc, 22, '#5a5048'); }
-  A.fbar(C, [[30, 400], [420, 392]], 44, { pal: A.PAL.wood, t: 22, grain: 6, seed: 2 });
-  // the rack: two uprights, two rails
-  for (const x of [70, 360]) A.fbar(C, [[x, 392], [x + 6, 160]], 22, { pal: A.PAL.wood, t: 8, grain: 3, seed: x });
-  for (const y of [180, 290]) A.fbar(C, [[50, y + 6], [392, y]], 18, { pal: A.PAL.wood, t: 6, grain: 3, seed: y });
-  // three loaded crossbows across the rails, broadside: tiller angled up-right, prod across, string to the nut, a bolt
-  const xbow = (butt, ang, L) => { const u = [Math.cos(ang * Math.PI / 180), Math.sin(ang * Math.PI / 180)], n = [-u[1], u[0]], T = (a, b = 0) => [butt[0] + u[0] * a + n[0] * b, butt[1] + u[1] * a + n[1] * b];
-    const pr = T(L * 0.86), span = 110, tA = T(L * 0.86 - 30, -span), tB = T(L * 0.86 - 30, span), nut = T(L * 0.55);
-    for (const tp of [tA, tB]) C.raw(`<path d="M${f(tp[0])},${f(tp[1])}L${f(nut[0])},${f(nut[1])}" stroke="#2e2416" stroke-width="5.4"/><path d="M${f(tp[0])},${f(tp[1])}L${f(nut[0])},${f(nut[1])}" stroke="#cbbd98" stroke-width="3.4"/>`);
-    A.fbar(C, [T(0), T(L * 0.5), T(L)], [26, 22, 20], { pal: A.PAL.wood, t: 8, grain: 3, seed: Math.round(butt[1]) });
-    A.fbar(C, [tA, T(L * 0.86 - 8, -span * 0.5), pr, T(L * 0.86 - 8, span * 0.5), tB], [10, 13, 15, 13, 10], { pal: A.PAL.steel, t: 4 });
-    A.bolt(C, T(L * 1.02, -3), u, L * 0.5, { w: 7, vane: '#e2d4ae' });
-    C.raw(`<ellipse cx="${f(nut[0])}" cy="${f(nut[1])}" rx="7" ry="5" fill="#d2c6a8" stroke="${INK}" stroke-width="1.4"/>`); };
-  xbow([80, 278], -58, 210); xbow([200, 284], -64, 210); xbow([318, 290], -70, 210);
-  // him beside the cart: the bow he just fired dropped at his feet, turning to the rack, his near hand closing on the
-  // stock of the next loaded bow (not another shot from the cheek: FIRE is used up)
-  const s = 0.74, base = { torso: -6, head: -10 }, o = { at: [470, 400], scale: s, hide: ['crossbow'] };
-  const grab = [350, 290];   // the stock of the rightmost bow in the rack
-  const rn = A.reach(C, base, 'n', grab, Object.assign({ mirror: true }, o), { ua: [-180, 180, 4], fa: [-150, 20, 4] });
-  const R = A.hero(C, rn.pose, Object.assign({ mirror: true }, o)); R.put();
-  // the dropped bow on the floor at his feet, a bolt fallen beside it
-  A.fbar(C, [[560, floorY - 6], [720, floorY + 8]], 20, { pal: A.PAL.wood, t: 6, grain: 3 });
-  A.fbar(C, [[690, floorY - 36], [706, floorY + 2], [722, floorY + 38]], 10, { pal: A.PAL.steel, t: 3 });
-  // three bolts in flight in a spread toward the foes off the right edge, far out
-  const m = [700, 200];
-  for (const [x, y, a] of [[1100, 120, -6], [1020, 210, -2], [1090, 300, 3]]) { const u = [Math.cos(a * Math.PI / 180), Math.sin(a * Math.PI / 180)], tp = [x, y];
-    A.bolt(C, tp, u, 120, { w: 9, halo: 2.5, vane: '#e2d4ae' }); A.trailBack(C, [tp[0] - u[0] * 130, tp[1] - u[1] * 130], u, 200, { n: 3, spread: 6, op: 0.35 }); }
-  A.log('pv_volley', `rn ${rn.d.toFixed(1)} head ${R.bbox('head').map(Math.round)}`);
+  const C = hy.card('pv_volley', { land: [360, 260] }), s = 0.72, lit = '#c8d4e8';
+  A.palisade(C, { seed: 5 });
+  // the rack: two posts, two rails; bows stand in it nose up, seen square on
+  const up = (x, y, st, k = 0.62) => { const X = A.bow3(C, { butt: [x, y], dir: [0.02, -1] }, { s: k, state: st, cant: 86, span: 1.02, drop: 0, vane: '#f0e4c0', head: 'heavy', boltW: 13 }); X.back(); X.front(); return X; };
+  const wood = { base: '#5a5048', dark: '#1a1614', lite: '#8e8276', edge: '#c8ccd4' };
+  A.fbar(C, [[640, 300], [1112, 298]], 24, { pal: wood, t: 7, grain: 5, seed: 3 }); A.fbar(C, [[640, 424], [1112, 422]], 30, { pal: wood, t: 9, grain: 6, seed: 6 }); for (const x of [834, 974]) for (const y of [300, 423]) { A.rivet(C, [x - 6, y], 4, '#8a929c'); A.rivet(C, [x + 6, y], 4, '#8a929c'); }
+  const n1 = up(764, 428, 'loaded', 0.57), n2 = up(904, 428, 'loaded', 0.57), n3 = up(1044, 428, 'loaded', 0.57);
+  for (const x of [764, 904, 1044]) for (const d of [-17, 17]) A.fbar(C, [[x + d, 406], [x + d, 438]], 9, { pal: wood, t: 4, grain: 1, seed: x + d });
+  const o = { at: [632, 382], scale: s, rot: 0, free: true, mirror: true, bow: 'loosed', skip: [A.RUN.pavise, A.RUN.guige], hide: ['crossbow'] }, base = { torso: 4, head: 4, thigh_f: -18, shin_f: 10, thigh_n: 14, shin_n: 4 };
+  const R0 = A.hero(C, base, o), a = 178 * Math.PI / 180, B = { butt: [646, 336], dir: [Math.cos(a), Math.sin(a)] }, b3 = { s, state: 'loosed', cant: 42, span: 1.2, drop: 0 }, X = A.bow3(C, B, b3), gN = n1.P(1.5, 0, 0), gF = X.P(1.6, -10, 0);
+  const Qf = A.reach(C, base, 'f', gF, Object.assign({ bend: [-150, 0] }, o)), Qn = A.reach(C, Qf.pose, 'n', gN, Object.assign({ bend: [-150, 150] }, o)), R = A.hero(C, Qn.pose, o);
+  A.log('pv_volley', `f ${Qf.d.toFixed(1)} n ${Qn.d.toFixed(1)} gN ${gN.map(Math.round)} hn ${R.fist('n').map(Math.round)} sh ${R.J('upperarm_n').map(Math.round)}`);
+  const m0 = X.muzzle, u = X.u, P1 = d => [m0[0] + u[0] * d, m0[1] + u[1] * d];
+  const F = { spine: [[150, 592], [144, 510], [134, 430], [118, 356], [98, 312]], k: 0.68, face: 1, head: -4, L: [480, 100], lit, eyes: 'wide', glow: 0.24, seed: 9, far: { el: [196, 330], wr: [220, 262], hand: 'open' } }, X1 = A.crossings(A.cloakAt(C, F).outline, m0, u)[0];
+  A.streak(C, P1(4), P1(X1 - 90), 12, { lines: 3, op: 0.6, col: '#dfe8f4' });
+  A.cloak(C, F); A.pierce(C, P1(X1 + 32), u, 0.7, { runs: [[0, 80], [8, 44]], lit, seed: 4 }); A.bolt(C, P1(X1 + 66), u, 126, { w: 10, head: 'heavy', keep: [35, 136], vane: ['#f4ead0', '#c8b48c'] });
+  A.bolt(C, P1(X1 - 92), u, 100, { w: 10, head: 'heavy', halo: 2, vane: ['#f4ead0', '#c8b48c'] });
+  for (const q of ['foot_f', 'foot_n']) { const e = R0.J(q); C.raw(`<ellipse cx="${f(e[0] - 8)}" cy="${f(e[1] + 16)}" rx="44" ry="7" fill="#000" opacity="0.55" filter="url(#soft)"/>`); }
+  R.put(); X.back(); A.figDraw(C, R, Qn.pose, { hide: ['crossbow'], skip: o.skip, bow: 'loosed', only: ['hand_f'], filter: null }); X.front(); A.armUp(C, R, Qn.pose, ['forearm_n', 'hand_n'], o);
   return C.svg();
 };

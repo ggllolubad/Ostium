@@ -1,49 +1,26 @@
 'use strict';
-// Clean the Lock. Close crop at the waist, seated. Chain: the Pursuivant sits with the crossbow across his lap (his far
-// fist steadying its fore-end) -> a bodkin bolt's needle point held like a pick in his near fist -> prising a rusted,
-// fouled bolt up out of the lock (the horn nut and its slot behind it) -> rust flakes and grit falling off it; two more
-// fouled bolts already discarded on the bench beside him (all Fouled Bolts taken out).
-// 3D: the bow lies across his thighs pointing right, seen a little from above so the tiller's top face, its groove and
-// the nut show; drawn by me (fbar forms). Anchors: the far fist solved onto the fore-end, the near fist onto a point
-// just above and behind the nut; the bodkin runs from that fist down to the slot under the fouled bolt's tail.
-// Layers: figure (seated, bow hidden) -> bench edge and discarded bolts -> tiller, groove, nut -> fouled bolt -> bodkin ->
-// fists over -> rust flakes.
+// Clean the Lock (repair 2026-12-21). Night, a fire in the wood. He sits by it with his bow across his lap, bent over its lock: the far
+// hand tips a little oil flask and a drop is on its way to the nut -> the near hand rubs it in with a rag gone black -> two fouled
+// bolts, rusted and bent, lie thrown out beside the fire.
+// 3D: he faces right, toward the fire; the bow lies butt left, nose right, rolled to show its top: groove, string, nut; trigger below.
+// Layers: wood, fire -> him -> bow3 (loosed) -> rag -> near fist -> flask, far fist -> drop -> fouled bolts in front.
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_clean_the_lock', { land: [860, 120] });
-  P.inkDefs(C);
-  const s = 1.6, base = { thigh_n: -82, shin_n: 84, thigh_f: -82, shin_f: 84, torso: 14, head: 22 }, o = { at: [400, 470], scale: s, hide: ['crossbow'] };
-  const R0 = A.hero(C, base, o), pv = R0.J('pelvis');
-  // the bow across the lap: butt at his left, the nut in front of his belly, the fore-end out to the right
-  const lap = [pv[0] + 60, pv[1] - 40], dir = [Math.cos(-8 * Math.PI / 180), Math.sin(-8 * Math.PI / 180)], n = [-dir[1], dir[0]];
-  const T = (a, b = 0) => [lap[0] + dir[0] * a + n[0] * b, lap[1] + dir[1] * a + n[1] * b];
-  const nut = T(120, -6);
-  const rf = A.reach(C, base, 'f', T(330, -20), o, { ua: [-180, 180, 4], fa: [-150, 20, 4] });
-  const rn = A.reach(C, rf.pose, 'n', [nut[0] - 30, nut[1] - 110], o, { ua: [-180, 180, 4], fa: [-150, 20, 4] });
-  const R = A.hero(C, rn.pose, o); R.put();
-  // the bench he sits on, its edge, and two fouled bolts discarded on it: rusted heads, bent, the vanes gone
-  A.fbar(C, [[0, 560], [1120, 548]], 40, { pal: A.PAL.wood, t: 18, grain: 6, seed: 3 });
-  for (const [x, y, a] of [[90, 548, -4], [180, 552, 6]]) A.bolt(C, [x + 150, y], [Math.cos(a * Math.PI / 180), Math.sin(a * Math.PI / 180)], 150, { w: 9, shaft: '#6a5038', vane: '#3a2a1a' });
-  // the tiller with its groove, the nut, the prod off the right edge
-  { const pts = []; for (let i = 0; i <= 12; i++) { const t = i / 12 - 0.5; pts.push(T(560 - 90 * Math.pow(Math.abs(t) * 2, 1.6), t * 520)); } A.fbar(C, pts, pts.map((_, i) => 26 - 10 * Math.abs(i / 6 - 1)), { pal: A.PAL.steel, t: 7, dents: 2, seed: 7 }); }   // the prod across the nose, bowed (its string off: unspanned for cleaning)
-  A.fbar(C, [T(-180), T(200), T(600)], [70, 64, 58], { pal: A.PAL.wood, t: 18, grain: 8, seed: 5 });
-  C.raw(`<path d="M${f(T(130, -6)[0])},${f(T(130, -6)[1])}L${f(T(620, -6)[0])},${f(T(620, -6)[1])}" stroke="#1a0e06" stroke-width="12" stroke-linecap="round"/>`);
-  C.raw(`<ellipse cx="${f(nut[0])}" cy="${f(nut[1])}" rx="20" ry="15" fill="#d2c6a8" stroke="${INK}" stroke-width="2.4"/><path d="M${f(nut[0] - 10)},${f(nut[1] - 6)}q8,-6 18,0" stroke="#f4ead4" stroke-width="2" fill="none"/><rect x="${f(nut[0] - 4)}" y="${f(nut[1] - 16)}" width="8" height="12" fill="#3a2e20"/>`);
-  // the fouled bolt: rusted orange-brown, its head crusted, its shaft dark and swollen, wedged in the groove at the nut
-  // and being prised up (its tail lifted out of the slot)
-  const fu = [Math.cos(-20 * Math.PI / 180), Math.sin(-20 * Math.PI / 180)], ftip = T(150, -20), fhead = [ftip[0] + fu[0] * 300, ftip[1] + fu[1] * 300];
-  A.bolt(C, fhead, fu, 300, { w: 15, head: 'iron', shaft: '#6a4428', vane: '#3a2a1a', halo: 3 });
-  // rust crusted on it: blistered orange-brown scabs along the shaft and over the head
-  for (let i = 0; i < 12; i++) { const p = [ftip[0] + fu[0] * (40 + i * 22), ftip[1] + fu[1] * (40 + i * 22) + (i % 2 ? 3 : -3)], r = 5 + (i % 3) * 2, pp = []; for (let k = 0; k < 6; k++) { const t = k / 6 * Math.PI * 2; pp.push([p[0] + Math.cos(t) * r * (0.7 + 0.3 * Math.sin(k * 2.1 + i)), p[1] + Math.sin(t) * r * 0.6]); }
-    C.raw(`<path d="M${pp.map(q => f(q[0]) + ',' + f(q[1])).join('L')}Z" fill="${i % 2 ? '#9a4e1c' : '#b8622a'}" stroke="#3a1a08" stroke-width="1.2"/>`); }
-  // the bodkin: a long four-sided needle head on its shaft, held in his near fist, its point under the fouled bolt's tail
-  const nf = R.fist('n'), pt = T(140, -14), d0 = [pt[0] - nf[0], pt[1] - nf[1]], dl = Math.hypot(...d0), du = [d0[0] / dl, d0[1] / dl];
-  A.bolt(C, pt, du, dl + 120, { w: 10, head: 'silver', vane: '#e2d4ae', halo: 2 });
-  R.over(['hand_n']); R.over(['hand_f']);
-  // rust flakes falling: small flat chips of rust, irregular, with an edge and a lit face
-  let z = 5; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
-  for (let i = 0; i < 16; i++) { const c = [pt[0] + 10 + rnd() * 140, pt[1] + 20 + rnd() * 130], r = 4 + rnd() * 6, a = rnd() * 6, pts = []; for (let k = 0; k < 5; k++) { const t = a + k / 5 * Math.PI * 2, rr = r * (0.5 + rnd() * 0.6); pts.push([c[0] + Math.cos(t) * rr, c[1] + Math.sin(t) * rr * 0.6]); }
-    C.raw(`<path d="${'M' + pts.map(p => f(p[0]) + ',' + f(p[1])).join('L')}Z" fill="${rnd() < 0.5 ? '#9a4e1c' : '#7a3a14'}" stroke="${INK}" stroke-width="1.2"/><path d="M${f(pts[0][0])},${f(pts[0][1])}L${f(pts[1][0])},${f(pts[1][1])}" stroke="#d8884a" stroke-width="1.2"/>`); }
-  A.log('pv_clean_the_lock', `rf ${rf.d.toFixed(1)} rn ${rn.d.toFixed(1)} nut ${nut.map(Math.round)} head ${R.bbox('head').map(Math.round)}`);
+  const C = hy.card('pv_clean_the_lock', { land: [900, 380] }), s = 1.2, base = { torso: 8, head: 24, thigh_n: -80, shin_n: 84, thigh_f: -84, shin_f: 84 }, o = { at: [332, 532], scale: s, rot: 0, free: true, bow: 'loosed', skip: [A.RUN.pavise, A.RUN.guige], hide: ['crossbow'] };
+  A.woods(C, { gy: 470, L: [930, 420], seed: 19, lit: '#f0a050', mist: '#5a3420', dark: '#0c0808' });
+  { const p = [986, 556]; A.halo(C, [p[0], p[1] - 80], 420, 0.8, '#ff9a40'); for (const [a, b] of [[[900, 566], [1060, 540]], [[912, 540], [1074, 568]], [[950, 580], [1022, 528]]]) A.fbar(C, [a, b], 22, { pal: { base: '#3a2416', dark: '#0e0705', lite: '#7a4a28', edge: '#ffb060' }, t: 7, grain: 3, seed: a[0] }); A.blaze(C, [986, 556], 210, 120, 12, { seed: 6 }); }
+  const a = -5 * Math.PI / 180, S2 = 1.5, B = { butt: [218, 446], dir: [Math.cos(a), Math.sin(a)] }, b3 = { s: S2, state: 'loosed', cant: 58, span: 1.0, drop: 0 }, X = A.bow3(C, B, b3), nut = X.nutP, gN = X.P(1.6, 24, 4), gF = [nut[0] + 26, nut[1] - 132];
+  const Qf = A.reach(C, base, 'f', gF, Object.assign({ bend: [-150, 0] }, o)), Qn = A.reach(C, Qf.pose, 'n', gN, Object.assign({ bend: [-150, 0] }, o)), R = A.hero(C, Qn.pose, o), hn = R.fist('n'), hf2 = R.fist('f');
+  A.log('pv_clean_the_lock', `f ${Qf.d.toFixed(1)} n ${Qn.d.toFixed(1)} hn ${hn.map(Math.round)} hf ${hf2.map(Math.round)} nut ${nut.map(Math.round)} head ${R.bbox('head').map(Math.round)} el ${R.J('forearm_n').map(Math.round)}`);
+  R.put(); X.back(); X.front();
+  { const q = (a, l) => X.P(2.2 + a, 18, l); C.raw('<g filter="url(#fig)">'); C.cel(K.smooth([q(-0.3, -13), q(0.3, -13), q(0.36, 0), q(0.3, 13), q(-0.3, 13), q(-0.36, 0)], true, 0.4), '#6a737a', { w: 3.4, tone: 0.25, hatch: 0 }); for (const a of [-0.27, 0.27]) A.rivet(C, q(a, 0), 3.4, '#a8b2ba'); C.cel(K.smooth(Array.from({ length: 16 }, (_, i) => { const p = X.P(2.2 + Math.cos(i / 8 * Math.PI) * 0.17, 22, Math.sin(i / 8 * Math.PI) * 11.5); return p; }), true, 1), '#e8dcba', { w: 3.6, tone: 0.3, hatch: 0 }); C.raw(`<path d="M${X.P(2.24, 22, -10).map(f)}L${X.P(2.24, 22, 10).map(f)}" stroke="#3a2a16" stroke-width="6"/>`); C.raw('</g>'); }
+  // the rag: pale linen gone black where it has worked, hanging down over the stock's side from under his fist
+  { const c = [hn[0] + 6, hn[1] + 4], q = [[-36, -18], [0, -27], [42, -16], [54, 10], [50, 48], [24, 96], [6, 66], [-24, 58], [-40, 22]].map(e => [c[0] + e[0], c[1] + e[1]]); C.raw('<g filter="url(#fig)">'); C.cel(K.smooth(q, true, 0.7), '#a4947a', { w: 4, tone: 0.3, hatch: 0.1 }); for (const e of [[-18, 20, -14, 50], [22, 18, 26, 74]]) C.raw(`<path d="M${c[0] + e[0]},${c[1] + e[1]}Q${c[0] + e[0] + 7},${c[1] + 40} ${c[0] + e[2]},${c[1] + e[3]}" stroke="#4a3c2a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M${c[0] + e[0] + 5},${c[1] + e[1]}Q${c[0] + e[0] + 12},${c[1] + 40} ${c[0] + e[2] + 5},${c[1] + e[3] - 4}" stroke="#f4e4c0" stroke-width="2.4" fill="none" stroke-linecap="round"/>`); C.raw(`<ellipse cx="${c[0] + 26}" cy="${c[1] + 2}" rx="17" ry="13" fill="#1c140c" opacity="0.8" filter="url(#soft)"/><ellipse cx="${c[0] - 14}" cy="${c[1] + 42}" rx="11" ry="15" fill="#1c140c" opacity="0.55" filter="url(#soft)"/>`); C.raw('</g>'); }
+  A.armUp(C, R, Qn.pose, ['forearm_n'], o); A.armUp(C, R, Qn.pose, ['hand_n'], o);
+  // the flask, neck down, in his far fist; the drop; the oil already shining on the nut
+  const m = A.oilFlask(C, [hf2[0] + 6, hf2[1] + 2], [nut[0] - hf2[0] + 6, nut[1] - hf2[1]], 1.0); A.armUp(C, R, Qn.pose, ['hand_f'], o);
+  { const d = [nut[0] + 2, (m[1] + nut[1]) / 2 - 4]; C.raw(`<path d="M${m[0]},${m[1]}Q${m[0] - 2},${m[1] + 10} ${d[0]},${d[1] - 16}" stroke="#e8a83c" stroke-width="3" fill="none"/><path d="M${d[0]},${d[1] - 20}C${d[0] + 3},${d[1] - 6} ${d[0] + 10},${d[1] - 2} ${d[0] + 10},${d[1] + 5}A10,10 0 1 1 ${d[0] - 10},${d[1] + 5}C${d[0] - 10},${d[1] - 2} ${d[0] - 3},${d[1] - 6} ${d[0]},${d[1] - 20}Z" fill="#e8a83c" stroke="#3a1e06" stroke-width="2.6"/><path d="M${d[0] - 5},${d[1] + 3}q1,-7 4,-9" stroke="#fff2c8" stroke-width="2.6" fill="none" stroke-linecap="round"/>`); C.raw(`<path d="${K.smooth([[nut[0] - 14, nut[1] + 2], [nut[0], nut[1] - 9], [nut[0] + 20, nut[1] - 2], [nut[0] + 24, nut[1] + 12], [nut[0] + 6, nut[1] + 12]], true, 0.9)}" fill="#e8a83c" opacity="0.6"/><path d="M${nut[0] - 6},${nut[1] - 1}q8,-7 18,-2" stroke="#fff6d8" stroke-width="3.4" fill="none" stroke-linecap="round"/>`); }
+  // thrown out: two fouled bolts
+  for (const [x, y, an, L] of [[706, 528, 5, 170], [736, 590, -9, 184]]) A.fouled(C, [x, y], [Math.cos(an * Math.PI / 180), Math.sin(an * Math.PI / 180)], L, x, 12);
   return C.svg();
 };

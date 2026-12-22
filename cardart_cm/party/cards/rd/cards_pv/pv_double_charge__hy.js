@@ -1,42 +1,25 @@
 'use strict';
-// Double Charge. Reversed close crop from above. Chain: the Pursuivant (mirrored, cropped at the right: shoulder, both
-// fists) holds the bow level before him -> one bolt already lies in the tiller's groove -> his far fist forces a second
-// bolt in beside it, pressing it down by its tail -> iron grinds on iron where the two heads bind at the groove's mouth:
-// bright scrape marks on both heads, a short spray of orange sparks, the groove's edge splintering (+6, but a Fouled Bolt).
-// 3D: seen from above and in front, so the tiller's top face and its groove show as a band; the two bolts lie side by
-// side, the second riding up on the first's edge. Bolts different: the first plain iron with leather vanes, the second
-// a broad head with pale feather vanes. Drawn by me from the measured near fist; the far fist solved onto the second
-// bolt's tail.
-// Layers: figure (bow hidden) -> prod (behind) -> tiller with groove -> bolt 1 -> bolt 2 -> scrape and sparks -> splinters
-// -> far fist over bolt 2's tail -> near fist over the stock.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), X = require('../parts_ex'), { hy, f, INK } = K;
+// Double Charge (repair 2026-12-21). Straight down onto a scarred bench by candlelight: his bow lies on it, wound, the string hard back
+// on the nut -> one bolt is in the groove already -> and his fist is laying a second in beside it, tight against the first; the steel is
+// bent further than it should be and a strand of the string has let go.
+// 3D: seen from above, so the prod shows its whole curve; the butt is toward him at the lower right, both his arms come in from there.
+// Layers: bench, candle, tallow -> bow3 (cant 84) -> far fist round the fore-end -> near limb -> bolts -> near fist on the second.
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_double_charge', { land: [300, 160] });
-  P.inkDefs(C);
-  const s = 2.0, o = { at: [1120, 610], scale: s, mirror: true, hide: ['crossbow'] };
-  const R0 = A.hero(C, {}, o), fn = R0.fist('n');
-  // the tiller runs from the near fist to the left and a little up
-  const dir = [-Math.cos(14 * Math.PI / 180), -Math.sin(14 * Math.PI / 180)], n = [-dir[1], dir[0]];
-  const T = (a, b = 0) => [fn[0] + dir[0] * a + n[0] * b, fn[1] + dir[1] * a + n[1] * b];
-  const tail2 = T(240, 30);
-  const rf = A.reach(C, {}, 'f', [tail2[0] + 6, tail2[1] - 14], o, { ua: [-180, 180, 4], fa: [-150, 20, 4] });
-  const R = A.hero(C, rf.pose, o); R.put();
-  const PRx = 880;
-  // the prod across the tiller's nose, seen from above: a steel bar spanning the card, bowed back
-  { const pts = []; for (let i = 0; i <= 12; i++) { const t = i / 12 - 0.5, a = PRx - 150 * Math.pow(Math.abs(t) * 2, 1.6); pts.push(T(a, t * 560)); } A.fbar(C, pts, pts.map((_, i) => 30 - 10 * Math.abs(i / 6 - 1)), { pal: A.PAL.steel, t: 8, dents: 2, seed: 5 }); }
-  // the tiller: its top face (lit) with the groove down its middle, its near side face in shade
-  A.fbar(C, [T(-60), T(400), T(PRx + 30)], [110, 104, 96], { pal: A.PAL.wood, t: 22, grain: 9, seed: 6 });
-  C.raw(`<path d="M${f(T(0, 0)[0])},${f(T(0, 0)[1])}L${f(T(PRx, 0)[0])},${f(T(PRx, 0)[1])}" stroke="#1a0e06" stroke-width="30" stroke-linecap="round"/><path d="M${f(T(0, -13)[0])},${f(T(0, -13)[1])}L${f(T(PRx, -13)[0])},${f(T(PRx, -13)[1])}" stroke="#b08a62" stroke-width="2" opacity="0.8"/>`);
-  // bolt 1 in the groove (plain iron, dark leather vanes), bolt 2 forced in beside it, riding up on its edge
-  const b1 = A.bolt(C, T(PRx - 40, -8), dir, 560, { w: 16, head: 'iron', vane: '#5a3a22', halo: 2 });
-  A.bolt(C, T(PRx - 110, 24), dir, 560, { w: 16, head: 'broad', vane: '#e2dcd0', shaft: '#c09a64', halo: 2 });
-  // where the heads bind: scrape marks bright on both, sparks thrown up and out, the groove's lip splintered
-  const bind = T(PRx - 150, 10);
-  for (const k of [-1, 1]) for (let i = 0; i < 3; i++) { const p = T(PRx - 170 + i * 14, 8 + k * 10); C.raw(`<path d="M${f(p[0])},${f(p[1])}l${f(dir[0] * 14)},${f(dir[1] * 14)}" stroke="#ffffff" stroke-width="1.6" opacity="0.9"/>`); }
-  A.sparks(C, bind, [-n[0] * 0.6 - dir[0] * 0.4, -n[1] - 0.4], 74, { n: 15, sp: 75, seed: 4 });
-  X.woodChip(C, T(PRx - 160, 70), 30, 0.9); X.woodChip(C, T(PRx - 120, 90), -20, 0.7);
-  { const a = T(PRx - 200, 36), b = T(PRx - 90, 36); C.raw(`<path d="M${f(a[0])},${f(a[1])}L${f(A.lerp2(a, b, 0.3)[0])},${f(A.lerp2(a, b, 0.3)[1] + 8)}L${f(A.lerp2(a, b, 0.6)[0])},${f(A.lerp2(a, b, 0.6)[1] + 2)}L${f(b[0])},${f(b[1] + 10)}" stroke="#e0c08a" stroke-width="4" fill="none"/>`); }
-  R.over(['hand_f']); R.over(['hand_n']);
-  A.log('pv_double_charge', `rf ${rf.d.toFixed(1)} fn ${fn.map(Math.round)} ff ${R.fist('f').map(Math.round)} bind ${bind.map(Math.round)}`);
+  const C = hy.card('pv_double_charge', { land: [330, 300] }), a = 188 * Math.PI / 180, S2 = 1.9;
+  A.bench(C, { L: [250, 120], seed: 4 });
+  A.candle(C, [204, 132], 1.2);
+  const B = { butt: [962, 386], dir: [Math.cos(a), Math.sin(a)] }, b3 = { s: S2, state: 'empty', cant: 80, span: 1.12, drop: 0 }, X = A.bow3(C, B, b3);
+  C.raw(`<g opacity="0.55" filter="url(#soft)" transform="translate(14,26)"><path d="M${X.P(0, 0, 0).map(f)}L${X.P(4, 0, 0).map(f)}" stroke="#000" stroke-width="66"/><path d="M${X.tipF.map(f)}Q${X.P(4.1, 0, 0).map(f)} ${X.tipN.map(f)}" stroke="#000" stroke-width="26" fill="none"/></g>`);
+  X.back(); X.front();
+  // the two bolts, side by side in the one groove, nocks on the string
+  const bl = (l, dx, head, vane, w) => { const q0 = X.P(2.2 + 0.14 + dx, 22, l), q1 = X.P(4.12 + dx, 22, l); A.bolt(C, q1, [q1[0] - q0[0], q1[1] - q0[1]], Math.hypot(q1[0] - q0[0], q1[1] - q0[1]), { w, head, vane }); return t => [q0[0] + (q1[0] - q0[0]) * t, q0[1] + (q1[1] - q0[1]) * t]; };
+  C.raw('<g filter="url(#fig)">'); bl(-8.5, 0, 'heavy', ['#f4ead0', '#d8c8a0'], 15); const b2 = bl(9.5, 0.06, 'heavy', ['#b04a30', '#8a3422'], 15); C.raw('</g>');
+  // his fists: rig limbs only
+  const gN = b2(0.44), gF = X.P(1.05, 10, 0), straight = (sd, want) => { let best = null; for (let q = -170; q <= 170; q += 5) { const L = A.limb(C, 'pursuivant', sd, [500, 300], 0, 1, { pose: { ['forearm_' + sd]: q } }), a1 = A.ang(L.J('upperarm_' + sd), L.J('forearm_' + sd)), d = Math.abs(A.wrapD(a1 - want)); if (!best || d < best.d) best = { d, q }; } return { ['forearm_' + sd]: best.q }; };
+  const S3 = 1.62, pn = straight('n', 14), pf = straight('f', -12), n = A.limb(C, 'pursuivant', 'n', [gN[0] + 4, gN[1] + 14], -112, S3, { pose: pn, up: true }), ff = A.limb(C, 'pursuivant', 'f', gF, 190, S3, { pose: pf, up: true });
+  const SP = [[340, 440], [452, 486], [470, 506], [474, 530], [470, 640], [340, 640]];   // the sleeve's stray point (cheat sheet: THE SPIKE)
+  for (const [L, sd] of [[ff, 'f'], [n, 'n']]) { A.figDraw(C, L.R, sd === 'n' ? pn : pf, { only: ['upperarm_' + sd, 'forearm_' + sd, 'hand_' + sd], bow: 'loosed', cut: sd === 'n' ? { 21: SP, 22: SP } : undefined }); A.log('pv_double_charge', `${sd} hand ${L.J('hand_' + sd).map(Math.round)} elbow ${L.J('forearm_' + sd).map(Math.round)} sh ${L.J('upperarm_' + sd).map(Math.round)}`); }
+  A.log('pv_double_charge', `nut ${X.nutP.map(Math.round)} tips ${X.tipN.map(Math.round)} ${X.tipF.map(Math.round)} nose ${X.nose.map(Math.round)}`);
   return C.svg();
 };

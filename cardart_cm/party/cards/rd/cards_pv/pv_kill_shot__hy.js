@@ -1,47 +1,27 @@
 'use strict';
-// Kill Shot. Stance FLIGHT (2/2: the bolt is the subject, him small). Reversed, wide, open dark.
-// Chain: the Pursuivant, small at the far right, has loosed -> the bolt has gone clean through the big foe in front of
-// him and is bursting out of its back: the cloak torn and flaring outward round the exit, blood thrown out in a spray,
-// a flash of light from the wound lighting the foe's back -> the bolt flies on along the same line, out of the light,
-// at the file of three foes beyond (smaller and darker: further off, standing on the same line), only now turning.
-// 3D: the line runs level from his muzzle away to the left; the beyond-foes stand deeper (their feet higher), each
-// sized so its chest sits on the line (cheat: h = h0 * (floor - yLine) / (floor - M.chest)).
-// Anchors: aim() for him; the exit from crossings() of the big foe's outline; the beyond-foes sized onto the line.
-// Layers: dark -> floor -> beyond-foes -> big foe -> exit light -> tear + spray -> bolt + trail -> him.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), { hy, f, INK } = K;
-hy.FOE_POSES.pv_ks_turn = { lean: -6, head: 10 };
+// Kill Shot (repair 2026-12-21). In a tithe barn, against the light of its open door: one bolt has come in with the daylight, gone
+// through the far foe, which is buckling round the hole -> crossed the floor -> and gone in at the breast of the near one and out of
+// its back, toward us, whole, huge, wet to the vanes; the foe is lifted onto its toes, arms flung wide, head thrown back.
+// 3D: we stand behind the near foe, low; the line runs from the door at the far right to the lower left, over our shoulder.
+// Layers: barn wall, door, straw -> far foe, streak -> near foe from behind -> torn cloth -> shaft, blood -> head.
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_kill_shot', { land: [470, 330] });
-  P.inkDefs(C);
-  S.floorFade(C, 430, { col: '#2a221c', op: 0.88, band: 100 });
-  const s = 0.42, o = { at: [1010, 446], scale: s, mirror: true, bow: 'loosed' };
-  const R0 = A.hero(C, {}, o), hj = R0.J('head');
-  const Q = A.aim(C, {}, o, { butt: [hj[0] - 22 * s, hj[1] - 40 * s], deg: 180, ua: [-180, 180, 6], fa: [-160, 40, 6], bend: [-150, 5], wrist: [-180, 180] });
-  const m = Q.B.boltTip, y = m[1], u = [-1, 0];
-  // the file beyond, deeper: feet higher, chests on the line, dark
-  for (const [x, ft, h0] of [[80, 512, 330], [225, 520, 340], [370, 528, 350]]) { const M = hy.foe(C, 'stand', { at: [x, ft], h: h0, flip: true, back: true, measure: true }), h = Math.round(h0 * (ft - y) / (ft - M.chest[1]));
-    hy.foe(C, x === 370 ? 'pv_ks_turn' : 'stand', { at: [x, ft], h, flip: true, back: true }); }
-  C.raw(`<rect x="0" y="0" width="440" height="612" fill="url(#ksd)"/>`); C.def(`<linearGradient id="ksd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>`);
-  // the big foe, its back to the left
-  const F = hy.foe(C, 'recoil', { at: [690, 612], h: 540, flip: true });
-  const ts = A.crossings(F.outline, m, u), en = [m[0] - ts[0], y], ex = [m[0] - ts[ts.length - 1], y];
-  P.blood(C, [en[0] - 6, en[1] + 3], 9, { runs: 1, run: 40, fleck: 0 });
-  // the flash at the exit, lighting the back of its cloak
-  C.def(`<radialGradient id="ksf"><stop offset="0" stop-color="#fff4d8" stop-opacity="0.85"/><stop offset="0.35" stop-color="#ffd090" stop-opacity="0.35"/><stop offset="1" stop-color="#ffb060" stop-opacity="0"/></radialGradient>`);
-  C.raw(`<ellipse cx="${f(ex[0] - 10)}" cy="${f(y)}" rx="120" ry="95" fill="url(#ksf)"/>`);
-  // the cloak torn and flaring outward round the exit: big ragged flaps bent out along the bolt's line
-  A.tear(C, ex, u, 84, { n: 8, seed: 4 }); A.tear(C, [ex[0] + 6, y - 10], u, 54, { n: 5, seed: 9, lit: '#d8b890' }); A.tear(C, [ex[0] + 4, y + 14], u, 46, { n: 4, seed: 13 });
-  // blood thrown out in a widening spray, drops of many sizes, and shreds of cloth
-  let z = 7; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
-  for (let i = 0; i < 16; i++) { const a = (rnd() - 0.5) * 0.9, d = 30 + rnd() * 150, r = 2.4 + rnd() * 4.2 * (1 - d / 220); P.bloodDrop(C, [ex[0] - Math.cos(a) * d, y + Math.sin(a) * d * 0.8], Math.max(2.2, r)); }
-  for (let i = 0; i < 4; i++) { const p = [ex[0] - 40 - rnd() * 110, y - 30 + rnd() * 60], a = rnd() * 3; C.raw(`<path d="M${f(p[0])},${f(p[1])}l${f(8 * Math.cos(a))},${f(8 * Math.sin(a))}l${f(-6)},${f(7)}l${f(-7 * Math.cos(a))},${f(-5)}Z" fill="#1e1714" stroke="#8a7660" stroke-width="1.2"/>`); }
-  // the bolt, just clear of the back, flying on; its trail back into the wound and on from his bow to the entry
-  const L = 1.9 * 101.28 * 0.62, tail = [ex[0] - 26, y], tip = [tail[0] - L, y];
-  A.trailBack(C, tail, [-1, 0], 0.01, { n: 1, op: 0 });
-  A.trailBack(C, [tail[0] + 30, y], u, 30, { n: 3, spread: 8, op: 0.5 });
-  A.bolt(C, tip, u, L, { w: 12, halo: 3, vane: '#e2d4ae' });
-  A.trailBack(C, [en[0] + 6, y], u, Math.max(40, m[0] - en[0] - 40), { n: 3, spread: 6, op: 0.4 });
-  Q.R.put();
-  A.log('pv_kill_shot', `d ${Q.d.toFixed(1)} y ${Math.round(y)} en ${Math.round(en[0])} ex ${Math.round(ex[0])} tip ${tip.map(Math.round)}`);
+  const C = hy.card('pv_kill_shot', { land: [900, 260] }), lit = '#ffeec4', LT = [930, 240], r = A.rng11(6);
+  A.barn(C, { L: [900, 160], seed: 21, base: [104, 84, 60], posts: [], rails: [70], shafts: [330, 560] });
+  A.barnDoor(C, { x0: 836, x1: 1040, y0: 112, fy: 440 });
+  const u = [-0.925, 0.38], o0 = [566, 404], P1 = a => [o0[0] + u[0] * a, o0[1] + u[1] * a];
+  const F2 = { spine: [[958, 468], [960, 396], [950, 326], [930, 268], [910, 234]], k: 0.55, face: -1, head: 6, L: [960, 120], lit, eyes: 'wide', seed: 6, glow: 0.2, rimW: 2.4, far: { el: [896, 348], wr: [870, 384], hand: 'open' } };
+  A.cloak(C, F2);
+  A.pierce(C, P1(-372), u, 0.45, { runs: [[0, 90], [10, 50]], lit, seed: 3 }); C.raw(`<path d="M${P1(-368).map(f)}L${P1(-60).map(f)}" stroke="#fff6dc" stroke-width="13" opacity="0.4" filter="url(#soft)"/><path d="M${P1(-368).map(f)}L${P1(-60).map(f)}" stroke="#fffaea" stroke-width="5" stroke-linecap="round"/>`);
+  const F = { spine: [[690, 650], [676, 540], [640, 420], [622, 320], [636, 246]], k: 1.06, face: 1, head: 6, L: LT, lit, seed: 17, glow: 0.24, rear: true, wind: 0.1, near: { sh: [712, 330], el: [806, 446], wr: [846, 506], hand: 'open' }, far: { sh: [540, 330], el: [446, 262], wr: [402, 146], hand: 'open' } };
+  A.cloak(C, F);
+  // where it comes out: a ragged dark mouth in the cloth, wet, strips of cloak dragged out along the shaft
+  C.raw(`<path d="${K.smooth([[600, 352], [622, 376], [616, 420], [592, 446], [560, 440], [546, 404], [562, 366]], true, 0.6)}" fill="#1c0504" stroke="#050101" stroke-width="6"/><path d="${K.smooth([[596, 364], [610, 384], [604, 418], [584, 434], [562, 426], [556, 402], [570, 374]], true, 0.6)}" fill="#6a120b"/>`);
+  for (const [dx, l, w] of [[4, 170, 8], [-16, 110, 6], [18, 82, 6], [-30, 60, 5]]) A.bleed(C, [584 + dx, 436], l, w, dx + 31);
+  const strip = (o, l, w, sag) => { const n = [-u[1], u[0]], b = [o0[0] + 22 + n[0] * o, o0[1] - 8 + n[1] * o], q = t => [b[0] + u[0] * l * t + n[0] * sag * t * t, b[1] + u[1] * l * t + n[1] * sag * t * t], up = [], dn = []; for (let i = 0; i <= 8; i++) { const t = i / 8, e = q(t), ww = w * (1 - t * 0.75) * (0.85 + r() * 0.3); up.push([e[0] - n[0] * ww, e[1] - n[1] * ww]); dn.unshift([e[0] + n[0] * ww, e[1] + n[1] * ww]); } C.raw(`<path d="${K.smooth([...up, ...dn], true, 0.6)}" fill="#0d0908" stroke="${lit}" stroke-width="1.8" stroke-opacity="0.5"/>`); };
+  strip(-34, 128, 13, -26); strip(32, 150, 14, 30); strip(-20, 84, 10, -8);
+  A.burstBolt(C, P1(-14), P1(276), P1(474), { w0: 14, w1: 24, W: 50 });
+  strip(16, 96, 10, 6);
+  for (let i = 0; i < 26; i++) { const d = 60 + r() * 330, o = (r() - 0.5) * (70 + d * 0.62), n = [-u[1], u[0]]; if (Math.abs(o) < 34 + d * 0.06) continue; const p = P1(d); P.bloodDrop(C, [p[0] + n[0] * o, p[1] + n[1] * o], 2.4 + r() * 3 + d * 0.012); }
   return C.svg();
 };
