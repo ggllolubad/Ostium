@@ -171,7 +171,7 @@
 "pv_from_the_ashes": "out/pv/pv_from_the_ashes.jpg",
 "pv_overdraw": "out/pv/pv_overdraw.jpg",
 "pv_double_charge": "out/pv/pv_double_charge.jpg",
-"pv_watchful": "out/foe_all/pv_watchful.jpg",
+"pv_watchful": "out/pv/pv_watchful.jpg",
 "pv_long_shot": "out/pv/pv_long_shot.jpg",
 "pv_clean_the_lock": "out/pv/pv_clean_the_lock.jpg",
 "pv_break_the_circle": "out/pv/pv_break_the_circle.jpg",
@@ -218,7 +218,7 @@
 "pv_incendiary_quarrel": "out/pv/pv_incendiary_quarrel.jpg",
 "pv_wet_the_kindling": "out/pv/pv_wet_the_kindling.jpg",
 "pv_pitch_soaked_bolt": "out/pv/pv_pitch_soaked_bolt.jpg",
-"pv_sprinkle_the_line": "out/foe_all/pv_sprinkle_the_line.jpg",
+"pv_sprinkle_the_line": "out/pv/pv_sprinkle_the_line.jpg",
 "pv_brand": "out/pv/pv_brand.jpg",
 "pv_kindling_line": "out/foe_all/pv_kindling_line.jpg",
 "pv_cleansing_rain": "out/pv/pv_cleansing_rain.jpg",
@@ -376,7 +376,7 @@
 "or_entrails": "out/or/or_entrails.jpg",
 "knell": "out/hx/knell.jpg",
 "el_chimney_fire": "out/el/el_chimney_fire.jpg",
-"el_flashover": "out/foe_all/el_flashover.jpg",
+"el_flashover": "out/el/el_flashover.jpg",
 "bw_cinder_wall": "out/bw/bw_cinder_wall.jpg",
 "bw_last_ditch": "out/bw/bw_last_ditch.jpg",
 "bw_hair_shirt": "out/bw/bw_hair_shirt.jpg",
@@ -475,5 +475,8 @@
 "ve_banked_fire": "out/vs/ve_banked_fire.jpg",
 "ve_feretory": "out/vs/ve_feretory.jpg",
 "ve_hearth_cakes": "out/vs/ve_hearth_cakes.jpg",
-"ve_mend_the_seals": "out/vs/ve_mend_the_seals.jpg"
+"ve_mend_the_seals": "out/vs/ve_mend_the_seals.jpg",
+"el_clinker": "out/el/el_clinker.jpg",
+"el_crib_notes": "out/el/el_crib_notes.jpg",
+"el_paper_spill": "out/el/el_paper_spill.jpg"
 }

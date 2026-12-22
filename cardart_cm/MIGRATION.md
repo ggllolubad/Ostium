@@ -1,12 +1,12 @@
-# Card-art redraw: start a new chat here (updated 2026-12-21)
+# Card-art redraw: start a new chat here (updated 2026-12-22, 10:00 PT)
 
 ## Paste this as the first message of the new chat
-> Continue the Ostium card-art consistency pass: finish every redone card (sheets/audit/QUEUE.tsv) before any new redraw. Set up the workspace from the
-> `cardart-workspace` branch of ggllolubad/ostium (its README.md), then read cardart_cm/MIGRATION.md and follow it. Keep usage low: one drawing helper and one
-> independent reviewer, both kept warm with SendMessage; review every card at full size before it ships; push in
-> logical groups; prune after every shipment. Report only big milestones.
+> Continue the Ostium card art. The redraw of all redone cards is finished; what is left are the touch-ups in section 0000 and then the Billman. Set up the workspace from the
+> `cardart-workspace` branch of ggllolubad/ostium (its README.md), then read cardart_cm/MIGRATION.md (sections 0000 and Ruling only) and cardart_cm/sheets/for_cole.md. Start by asking me
+> the open questions in for_cole.md, one short list. Keep usage low: one drawing helper and one independent reviewer, both kept warm with SendMessage; look at every card full size before
+> it ships; push in few, larger groups. Report only big milestones.
 
-
+## Ruling
 > **RULING (Cole, 2026-12-22 07:48). This replaces every content ban written in the night of 12-21/22.**
 > - The foes MAY be hurt: shot, cut, bled, burned, frozen, killed, sick. Morbid and gory is fine.
 > - The one thing to avoid is a picture that reads as slavery or a hanging (a possible dog whistle, because the foes are black hooded figures): a foe in a noose or on a gallows, led or tied by a
@@ -15,28 +15,28 @@
 > - Anything else that seems doubtful (gas, executions, witch-hunt themes): draw it as the card asks and mention it to him. Never restage a passed card without asking.
 > - Not affected: crude shapes, real hate symbols, and all drawing-quality faults.
 
-## 0000. Session 7 (2026-12-21/22, overnight): where it stands (end of session 7, 06:20 PT, 12-22)
-- DONE and live: every B and C card of every calling; the ALCHEMIST, the BULWARK and the DUELIST are finished; sheets/urgent.md and sheets/urgent2.md (cards that recalled lynching, slavery,
-  a gas chamber or were crude) are finished; Hexweaver batch hx-b1.
-- LEFT in QUEUE.tsv: only B+ cards (77): Hexweaver 13, Oracle 26, Pursuivant 26, Vessel 5, Elementalist 7. Every one has a picture written:
-  sheets/bplus_bw_du.md, bplus_hx_or_ve.md, bplus_pv_el.md (already rewritten under the new hard stops). Skip the lines marked done and ids no longer in the queue.
-  Order: hx-b2/b3, or-b1..b3 + vessel, pv-b1/b2, the 7 Elementalist. Then the Billman (new redraws may start).
-- WAITING FOR COLE: sheets/for_cole.md (witch-hunt cards, card names, the Oracle's chest dial, 17 pillar-shaped foes, self-cutting cards, the old frost burst on 37
-  Elementalist cards). Do not touch those without his answer.
-- HARD STOPS: the ruling above, plus FAULTS 11 to 13 (crude shapes: bare upright forearm, fists on upright shafts near a face, anything pale and rounded at lap height; real hate symbols: sharp
-  three-stroke zigzag cracks, a post under a bare peaked roof). Judge every card at 117 px too.
-- What works: a full REDRAW in a real place from a two-line picture written by the director; no plan step. About two thirds pass (A-) first time, the rest after one round
-  of named faults. One batch of 10-13 and its fixes (about 600k tokens) per helper, then a fresh one. The reviewer stays warm; if a restart loses her, give a fresh one REVIEW_BRIEF.md.
-- Blind sets: `python3 sheets/audit/blind.py <round> B:id ... G:id ...` (id@course for an element version) -> /tmp/bl/<round>_N.jpg. To look: `sheets/mix.py code:id ...` -> /tmp/pp/m_N.jpg.
-- Ship: done.py out/<B> ids; ship.py ids (ALWAYS name ids); mkimport.py (new files need .import); artcheck.py; commit with Patch-Note; push; prune.py.
-- Attuned Elementalist cards (cat "attuned" in cards.json): plain file (= fire) + six versions, `rb.sh el '<id>@<course>'`, `sheets/versions.py <ids>` + `sheets/pairs_v.py <ids>` to look.
-- Marks for the courses: RUNES in parts_el.js (our own). Tools: parts_bw `him`, parts_vs2 `monk`, parts_du2 `fit`, parts_el2 `mage` and the course kit, parts_el3 `cam`
-  (projected places), parts_al2/al3 (places, fire, glass), parts_x1/x2 (tonight's restages: crane, horses, pool, market hall, lane), parts_bw3/bw4 (mud, ice wall, forge, shrine), parts_du3 (torn sheet, slit, red water). bw_pine_and_iron needs party/cards/rd/x2_obj/.
-- ZIGZAG CRACKS: softened in parts_al.js skull and parts_du2.js plaster (all users re-rendered). NOT yet checked: other shared crack, stone and ice code (parts_bw chapel, parts_al3 campWall,
-  parts_pv hall, parts_bw3 ice) and cards shipped before 12-22; look for sharp three-stroke jags when a card is open anyway.
-- PACE: du-b1 and du-b2 took one helper (helper12) 15 and 8 minutes; a short brief, the pictures and the hard stops are enough.
-- BUILDS: a push while one is queued cancels the queued one: push in few, larger groups. tests/settings_test.gd ("and comes to rest where it started") failed once at
-  016dd5bd: a 0.3 s timing check on the screen shake, not the art; the next build passed the same files.
+## 0000. Where it stands
+- DONE and live: every redone card of all nine callings but the Billman. sheets/audit/QUEUE.tsv is empty. Everything graded A- or better by the reviewer.
+- Changed by Cole today: Noose is Snare; Iron Collar is Confessional (new picture); Witch's Bridle is a horse's bridle; four books turned to face the one who writes.
+- NEXT, touch-ups (ask him first where marked ASK):
+  1. ASK: everything in sheets/for_cole.md.
+  2. Golf-tee drips: `rivulet` in parts_el2.js (flat, flared top) is used by older Elementalist water and toxin cards: replace with `drip` / `mass` / `takeV` of parts_ve3.js, re-render, compare.
+  3. Zigzag cracks (sig rune): cleaned in parts_al.js skull, parts_du2.js plaster and the Bulwark set; other shared crack, stone and ice code not yet searched.
+  4. Books and writs: a page faces whoever reads or writes it (Cole). pv_pursuivants_writ still faces us: it is held up as a proclamation; turn it part-way like pv_recant if he wants.
+- THEN: the Billman, 104 cards without art (`bm_`), the first new redraws. See "Billman step 0" and the watch-list in section 0 below. Decide all stances and places in one table first.
+- What works: the director writes a two-line picture with a real PLACE; the helper draws at once, no plan step; the director looks at every card full size; the reviewer grades blind;
+  one round of named faults; ship. 10-15 cards a batch, two batches per helper (about 650k tokens), then a fresh helper with the same short brief. Two helpers on different callings can
+  run side by side if each has its own parts file. About 75% pass first time.
+- Brief to copy for a helper: read AGENT_TASK.md (skip its plan step), FAULTS.md (ruling, 11 to 13), the calling's cheat sheet, API_shared.md, three passed cards; new helpers in a NEW
+  parts file; no shipping or committing; check at full size and at 117 px; report once.
+- Look: `sheets/mix.py code:id ...` -> /tmp/pp/m_N.jpg; element versions `sheets/versions.py <ids>` -> /tmp/pp/v_<id>.jpg. Blind set: `sheets/audit/blind.py <round> code:id ... G:id`.
+  Before and after against any commit: `sheets/ba.py` (edit its lists).
+- Ship: done.py out/<B> ids; ship.py ids (ALWAYS name ids); mkimport.py; artcheck.py; commit with Patch-Note; push; prune.py. A name change: data/cards.json, data/audio_events.json (desc),
+  docs/design/names/renames_round3.csv, then tools/content/check_data.py.
+- Attuned Elementalist cards (cat "attuned"): plain file (= fire) + six versions.
+- BUILDS: a push while one is queued cancels the queued one. tests/settings_test.gd ("and comes to rest where it started") failed once on timing, not because of art.
+- Newest tools: parts_x1/x2 (crane, horses, pool, lane), parts_bw3/bw4, parts_du3/du4, parts_hx3, parts_or3 (books on a desk, sleeves with hands), parts_pv3 (confessional, horse, writs),
+  parts_ve3 (drips, ice crust, slag). `ang` in parts_bw.js is radians, `U.ang` in parts_du2.js degrees.
 - Question that catches most faults: "what animal, plant, tool, body part or sign could this effect be?"
 
 ## 000. Next step (2026-12-21, 20:00, end of session 6)
