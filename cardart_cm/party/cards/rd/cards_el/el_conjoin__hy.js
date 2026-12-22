@@ -1,32 +1,19 @@
 'use strict';
-// Reed Pen. Close on the hand: only his forearm, closed far fist and the pen enter from the left (his head and body
-// are wholly out of the frame: the camera is pulled in past them).
-// Chain: the elementalist holds the reed pen in his fist, close above the nib, nib on the foe's breast -> across the
-// fire ink already brushed there he draws a fresh stroke of water ink -> where the two strokes cross the inks meet
-// (Conjoin): fire and water scald, and steam boils up off the crossing alone (Scald).
-// Anchors: the pen lies along his far fist's own axis, the fist closed on it a hand's breadth above the nib (the pen's
-// image points through that placement give the nib); the foe is placed FROM the nib; both strokes are clipped to its
-// cloak. Layers: foe; strokes; hero; pen; his fist over it; flash and steam.
-const K = require('../r2kit'), P = require('../r2parts'), EL = require('../parts_el'), { hy, f, poly, smooth } = K;
-module.exports = () => {
-  const id = 'el_conjoin', C = hy.card(id, { land: [640, 280], course: 'water' });
-  P.inkDefs(C);
-  const sc = 3.0, o = { hide: ['sign', 'book'], hand: 'hand_f', hmin: -150, hmax: 150 }, base = Object.assign({ torso: 0, head: 0, upperarm_f: -70, forearm_f: 60, thigh_n: 6, shin_n: 8, thigh_f: 20 }, EL.HANG);
-  // the fist set at a chosen point; the body out of the frame to the left
-  const g0 = EL.hero(C, base, [0, 0], sc, o).grip(), at = [332 - g0[0], 392 - g0[1]], pose = EL.aimFar(C, base, at, sc, -152, o, 0);
-  const R = EL.hero(C, pose, at, sc, o), g = R.grip(), ax = R.gripAxis(0), d = [-ax[0], -ax[1]];
-  // the pen: image grip point a little above the nib, its nib on along the fist's axis
-  const gI = [236, 524], nI = [12, 738], s = 0.27 * sc / 2.4, a = Math.atan2(d[1], d[0]) * 180 / Math.PI - Math.atan2(nI[1] - gI[1], nI[0] - gI[0]) * 180 / Math.PI, T = q => P.pinAt(gI, g, a, s, q), nib = T(nI);
-  const F = EL.foeOn(C, 'stand', [nib[0] + 8, nib[1]], 0.04, { h: 560 });   // the foe is placed FROM the nib: it rests just inside its front edge
-  const cr = [nib[0] + 74, nib[1] - 30];
-  EL.inFoe(C, F, () => { EL.inkStroke(C, [[cr[0] - 50, cr[1] - 104], [cr[0] - 24, cr[1] - 46], [cr[0] + 2, cr[1] + 6], [cr[0] + 20, cr[1] + 70], [cr[0] + 50, cr[1] + 112]], 30, 'fire', { drips: 1 });
-    // the fresh water stroke, drawn from up and right down to the nib, crossing it
-    EL.inkStroke(C, [[cr[0] + 100, cr[1] - 66], [cr[0] + 54, cr[1] - 26], [cr[0] + 4, cr[1] + 4], [nib[0] + 6, nib[1] + 2]], 28, 'water', { tail: false, drips: 1 }); });
-  R.put();
-  EL.pin(C, id, gI, g, a, s, { filter: 'url(#fig)' });
-  R.over(['hand_f']);
-  // the meeting: a hot flash at the crossing and steam boiling up off it (kept clear of the foe's eyes)
-  C.glow(cr[0], cr[1], 60, '#ffd8a0', 0.6);
-  P.puffs(C, [cr[0] + 14, cr[1] - 18], 190, { w: 50, n: 6, drift: 0.75, col: '#eef0ec', shade: '#7a8a96', op: 0.85, curls: 0 });
+// Reed Pen (repair 2026-12-22). A hall of old mosaics: with a reed pen as long as his forearm he has drawn one stroke right across the foe's breast, from a patch of the course at one shoulder to a patch of the next at the other ->
+// each course runs in along the line from its own end -> in the middle they meet and break out. The foe is backed against a column, one arm flung round it.
+// Anchor: the stroke on the breast; the pen's nib is at its end, the fist on the pen. Layers: hall -> foe -> patches, stroke -> outbreak -> him -> pen -> fist.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), { hy, f, smooth } = K;
+module.exports = (course = 'fire') => {
+  const C = hy.card('el_conjoin', { land: [430, 400], course }), nx = M.NEXT[course], cl = M.CC[course][3]; E4.mosaicHall(C, {});
+  PV.halo(C, [380, 300], 330, 0.4, '#d8c8a0'); const F = PV.cloak(C, { spine: [[440, 860], [440, 700], [430, 550], [402, 392], [360, 290]], w: [104, 102, 104, 106, 46], k: 1.4, face: 1, head: -26, L: [560, 420], lit: cl, eyes: 'wide', seed: 6, glow: 0.3, far: { el: [572, 600], wr: [596, 700], hand: 'fist' }, near: { el: [180, 500], wr: [104, 396], hand: 'open' } });
+  const a = [284, 462], b = [546, 394], m = [416, 446], q = PV.curve([a, [350, 474], m, [486, 424], b], 40), av = F.eyesAt.map(e => [...e, 50]);
+  M.take(C, course, F, { c: [m[0] - 10, m[1] + 120], r: 44 }, { k: 0.5 });
+  M.hit(C, course, a, 34, { dir: [1, 0.3], avoid: av, seed: 4 }); M.hit(C, nx, [b[0] - 6, b[1] + 6], 32, { dir: [-1, 0.3], avoid: av, seed: 7 });
+  E4.inkStroke(C, q.slice(20), 25, nx, { flip: true, seed: 6 }); E4.inkStroke(C, q.slice(0, 21), 25, course);
+  M.hit(C, course, [m[0] - 20, m[1] + 4], 50, { dir: [0.4, 1], avoid: av, seed: 5 }); M.hit(C, nx, [m[0] + 22, m[1] - 6], 48, { dir: [-0.4, 1], avoid: av, seed: 8 });
+  const g = -64, l = 236, dq = d => [b[0] + 4 + Math.cos(g * Math.PI / 180) * d, b[1] - 2 + Math.sin(g * Math.PI / 180) * d], fist = dq(112);
+  const R = M.mage(C, { torso: 12, head: 2 }, { at: [946, 668], scale: 1.46, mirror: true, course, legs: null, bag: false }, { n: { to: fist, grip: g, bend: 1, len: 1.2 }, f: { to: [812, 588], grip: 20, bend: 1, len: 1 } });
+  R.draw({ near: false }); R.eye(); E4.reedPen(C, dq(0), g, l, 20); R.top('n'); R.veins('n');
   return C.svg();
 };
+module.exports.courses = true;
