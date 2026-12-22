@@ -19,7 +19,7 @@ module.exports = () => {
   const B = Z.book3(C, [438, 470], [27, 49], [226, -6], [-3, -24], { bow: 0.95, th: 0.5 }), Lp = (u, v) => B(-1, 1 - u, v), Rp = (u, v) => B(1, u, v);   // u along a line as he reads it (far to near), v from the head to the foot
   { const gt = [0, 0.33, 0.66, 1].map(v => B(1, 0, v)); X.line(C, gt, 22, '#3a2410', 0.55, 'filter="url(#soft)"'); X.line(C, gt, 6, '#1c0f06'); X.line(C, gt.map(p => [p[0] + 3, p[1] + 9]), 3, '#fff6d8', 0.8); }
   const row = (M, v0, v1, n, green, u1 = 0.92) => Z.script(C, M, { rows: n, u0: 0.14, u1, v0, v1, h: 0.03, step: 0.05, w: 2.1, ragged: 0.1, seed: n + Math.round(v0 * 90) + (green ? 3 : 0), col: green ? '#0a7a54' : '#3a2414', glow: green ? '#7fffd0' : null });
-  row(Lp, 0.05, 0.42, 5, true); row(Lp, 0.42, 0.95, 7, false); row(Rp, 0.05, 0.53, 6, true); row(Rp, 0.53, 0.62, 1, true, 0.5);
+  row(Lp, 0.05, 0.42, 5, true); row(Lp, 0.42, 0.62, 3, false); row(Rp, 0.05, 0.53, 6, true); row(Rp, 0.53, 0.62, 1, true, 0.5);
   const nib = Rp(0.5, 0.58); PV.log('pv_iron_collar', JSON.stringify(nib));
   // the breath, out at the holes beside its mouth, down on to the head of the page
   for (const [p, e, w] of [[H(3, 1), [600, 446], 8], [H(2, 2), [632, 466], 11], [H(3, 2), [650, 486], 8]]) PV.steamJet(C, [p, [p[0] - 34, p[1] - 6], [(p[0] + e[0]) / 2 - 14, (p[1] + e[1]) / 2 - 30], [e[0] + 8, e[1] - 34], e], w, w * 2.2, { op: 0.8, col: '#a8ffdc', cool: '#3ca880', hot: '#e8fff4', seed: 3 + w, licks: [[0.35, 44, -18], [0.6, 40, -10]] });

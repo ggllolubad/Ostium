@@ -1,38 +1,14 @@
 'use strict';
-// Steady Hands. Chain: the Pursuivant has just spanned his bow (string on the nut, no bolt yet) -> he holds it raised
-// before him, the muzzle up, and bows his head against it, eyes shut, the string an inch from
-// his face -> a long slow breath: a short soft pale puff from his mouth that drifts over the taut string and thins to
-// nothing (Shed stress). No foe; a quiet backdrop.
-// 3D: the bow is held raised before him along his facing, butt at the hip, muzzle up at 38 deg, so the string and nut
-// come up under his bowed face. Close crop: chest up.
-// Anchors: aim() keeps the butt at its rest place at the hip and lifts the tiller to -38 deg, the far hand on the fore-end; the head is bowed
-// toward the nut; the closed eyelid is drawn over the rig's own eye (measured in the head's frame: the iris at rig
-// [357, 199]); the breath leaves the rig's own mouth (rig [378, 236]).
-// Layers: figure (bow 'empty') -> eyelid -> breath.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
+// Steady Hands (pv-b2, 2026-12-22). An attic at first light, the dormer open on the roofs across the street. Close at the right he leans over his spanned bow; one fist holds the stock, the other lays the bolt down into its groove -> a drop of sweat hangs from his brow, another has fallen on the stock -> nothing else moves.
+// Anchor: the bolt going into the groove. Layers: attic, window -> him -> bow -> bolt -> fists -> sweat.
+const K = require('../r2kit'), PV = require('../parts_pv'), X = require('../parts_x1'), Z = require('../parts_pv3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_steady_hands', { land: [230, 80] });
-  P.inkDefs(C);
-  const s = 1.6, base = { head: 30, torso: 16 }, o = { at: [360, 690], scale: s, bow: 'empty' };
-  const R0 = A.hero(C, base, o), B0 = A.bow(R0);
-  // the bow raised from the low ready: the butt kept at the hip, the muzzle lifted to 38 deg so the nut and string come
-  // up under his bowed face
-  const Q = A.aim(C, base, o, { butt: B0.butt, deg: -38, fa: [-160, 40, 6], bend: [-150, 5], wrist: [-150, 150] });
-  const R = Q.R; R.put();
-  // the rig draws the bow behind his head; here it is held in front of his chest and chin, so it and both fists go over
-  R.over(['crossbow', 'hand_f']); R.over(['hand_n']);
-  // the shut eye: a lid of his skin over the eye, its lash line a dark curve along its lower edge
-  const eye = R.P('head', [357, 199]), ea = Math.atan2(R.P('head', [367, 199])[1] - eye[1], R.P('head', [367, 199])[0] - eye[0]) * 180 / Math.PI, es = 0.62 * s;
-  C.raw(`<g transform="translate(${f(eye[0])},${f(eye[1])}) rotate(${f(ea)}) scale(${es})"><path d="M-8,-4Q0,-8 8,-4L8,2Q0,4 -8,2Z" fill="#6e4a3a"/><path d="M-8,1.5Q0,4.5 8,1.5" stroke="#140a06" stroke-width="2.2" fill="none"/><path d="M-6,-4.5Q0,-7.5 6,-4.5" stroke="#a87a62" stroke-width="1" fill="none" opacity="0.6"/></g>`);
-  // the breath: a few soft pale lobes from his mouth, drifting out over the string and down a little, each larger and
-  // fainter than the last, gone within a hand's length
-  const m = R.P('head', [380, 238]), B = Q.B, toward = [B.nut[0] - m[0], B.nut[1] - m[1]], tl = Math.hypot(toward[0], toward[1]) || 1, d = [1, 0.12], dl = Math.hypot(d[0], d[1]), u = [d[0] / dl, d[1] / dl];
-  // soft lobes (cool, lit on top, a cool shade under each, as the set's steam puffs), growing and fading as they go
-  const CK = require('../../card_kit');
-  for (const [t, r, op, wob] of [[10, 10, 0.85, 0], [30, 16, 0.75, 3], [56, 22, 0.58, -4], [88, 28, 0.4, 5], [124, 33, 0.22, -3], [160, 36, 0.1, 4]]) {
-    const c = [m[0] + u[0] * t - u[1] * wob, m[1] + u[1] * t + u[0] * wob];
-    for (let k = 0; k < 2; k++) { const cc = [c[0] + (C.r() - 0.5) * r * 0.6, c[1] + (C.r() - 0.5) * r * 0.4], d = CK.pathD(CK.blob(C.r, cc, r * (0.7 + C.r() * 0.3), 12, 0.3, 0.75), true);
-      C.raw(`<path d="${d}" fill="#6a7a86" opacity="${f(op * 0.35)}" transform="translate(2,${f(r * 0.25)})" filter="url(#soft)"/><path d="${d}" fill="#e8f0f4" opacity="${f(op)}" filter="url(#soft)"/>`); } }
-  A.log('pv_steady_hands', `d ${Q.d.toFixed(1)} df ${Q.df.toFixed(1)} slide ${Q.slide} nut ${B.nut.map(Math.round)} prod ${B.prod.map(Math.round)} mouth ${m.map(Math.round)} eye ${eye.map(Math.round)} head ${R.bbox('head').map(Math.round)}`);
+  const C = hy.card('pv_steady_hands', { land: [430, 380] }), lit = '#ffe4b8'; Z.atticRoom(C);
+  const s = 1.62, B = { butt: [884, 498], dir: [-1, -0.06] }, bw = PV.bow3(C, B, { s, cant: 68, state: 'empty', span: 1.05 }), P = bw.P;
+  const R = Z.him(C, { torso: 30, head: 6 }, { at: [962, 640], scale: 1.42, mirror: true }, { n: P(1.35, -14, 8), f: P(2.86, 50, 0) }, { lit, dx: -5 }); PV.log('sh', JSON.stringify([P(2.2, 18, 0), P(3.42, 0, 0), R.J('head')])); R.put();
+  bw.back(); bw.front(); { const a = P(2.36, 56, 0), b = P(4.0, 40, 0), l = Math.hypot(b[0] - a[0], b[1] - a[1]); PV.bolt(C, b, [(b[0] - a[0]) / l, (b[1] - a[1]) / l], l, { w: 20, head: 'heavy', vane: '#f4e4bc' }); }
+  R.over(['hand_f']); R.over(['hand_n']);
+  // the sweat: beads at his temple, one hanging off his nose, one burst on the stock
+  { const b = R.bbox('head'), q = (x, y) => [b[0] + (b[2] - b[0]) * x, b[1] + (b[3] - b[1]) * y]; PV.log('sh', JSON.stringify(b)); const n = q(0.40, 0.76); X.holyDrop(C, [n[0], n[1] + 17], 7.5, [0, 1], 1.6); for (const [x, y, w] of [[0.6, 0.66, 3.8]]) X.holyDrop(C, q(x, y), w, [0, 1], 1.4); const z = [n[0] + 2, P(1.9, 14, 0)[1]]; for (const [dx, dy] of [[-13, -7], [12, -9]]) X.line(C, [[z[0] + dx * 0.4, z[1] + dy * 0.3], [z[0] + dx, z[1] + dy]], 3.4, '#f4fbff'); C.raw(`<ellipse cx="${f(z[0])}" cy="${f(z[1] + 1)}" rx="13" ry="4.6" fill="#dcf0fc" stroke="#6a8ca0" stroke-width="1.6"/>`); }
   return C.svg();
 };

@@ -7,10 +7,10 @@ module.exports = (course = 'fire') => {
   PV.halo(C, J, 420, course === 'void' ? 0.35 : 0.5, cl);
   const F = Y.foe(C, [[214, 830], [216, 690], [214, 540], [206, 430], [214, 346]], 1.62, 1, { L: J, lit: cl, eyes: 'wide', seed: 5, head: -6, rimW: 5, glow: 0.3 });
   PV.sleeve(C, [276, 520], [388, 600], [436, 486], 1.3, { col: F.col, rim: F.rim, op: 0.9, drop: 0, lw: 4, hand: 'open' }); 
-  const p = [742, 330], h0 = [1018, 446], h1 = [998, 528];
+  const p = [742, 330], h0 = [1030, 506], h1 = [966, 590];
   V.smelterTongs(C, J, R0, p, h0, h1, 'back'); const T = V.clinkerLump(C, M, J, R0, course); V.comesOut(C, M, E4, T, J, R0, course, E6);
-  const R = M.mage(C, { torso: 12, head: 2 }, { at: [1110, 660], scale: 1.5, mirror: true, course, legs: null, bag: false }, { n: { to: [950, 491], grip: 218, bend: 1, len: 1.2 }, f: { to: [916, 403], grip: 203, bend: 1, len: 1 } });
-  R.draw({ near: false }); V.smelterTongs(C, J, R0, p, h0, h1, 'front'); R.top('f', ['hand']); R.top('n'); R.eye(); R.veins('n');
+  const R = M.mage(C, { torso: 12, head: 2 }, { at: [1112, 628], scale: 1.5, mirror: true, course, legs: null, bag: false }, { n: { to: [902, 516], grip: 229, bend: 1, len: 1.2 }, f: { to: [886, 418], grip: 211, bend: 1, len: 1.1 } });
+  R.draw({ near: false }); V.smelterTongs(C, J, R0, p, h0, h1, 'front'); R.top('f', ['hand']); R.top('n'); R.eye(); R.veins('n'); PV.flipCard(C);
   return C.svg();
 };
 module.exports.courses = true;

@@ -1,67 +1,15 @@
 'use strict';
-// Show Your Hand. Stance KICK (2/2): unmirrored, medium (break_the_circle was reversed, wide, over a floor circle).
-// Chain: the Pursuivant drives his sole into the edge of the foe's ritual table -> it tips over away from him, pivoting
-// on its far legs, its cloth sliding -> its two burning candles fly off it -> behind it the foe recoils, and the hand it kept hidden is flung up: in its fist, a little
-// bound straw poppet (shown up: its hand revealed).
-// 3D: the table between them, side-on; his kicking sole on the top's near edge (contact: the edge dents the cloth);
-// the foe a stride behind the table.
-// Anchors: his kicking foot measured (front-most point of the far shin); the table placed so its near top corner sits on
-// that point, turned 28 deg about its far foot; the foe's arm through its measured shoulder; the poppet in its fist.
-// Layers: floor -> foe -> table (far legs, top, cloth, near legs) -> candles and charms -> foe's raised arm + poppet ->
-// him (his boot over the table's edge).
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), AL = require('../parts_al'), { hy, f, INK } = K;
+// Show Your Hand (pv-b2, 2026-12-22). A shed got up as a chapel, its window only painted cloth. He puts his boot to the false altar, bow up and spanned across him -> table, cloth and candles go over at the foe behind it -> it throws up its arms, and out of its wide sleeve flies what it was hiding there: a straw poppet stuck with pins.
+// Anchor: the poppet in the air. Drawn with him at the left, turned at the end. Layers: shed -> foe -> altar -> him, bow -> candles, poppet.
+const K = require('../r2kit'), PV = require('../parts_pv'), X = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), S2 = require('../parts_hx2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_show_your_hand', { land: [640, 260] });
-  P.inkDefs(C);
-  S.floorFade(C, 470, { col: '#3e3226', op: 0.85, band: 90 });
-  const s = 0.78, o = { at: [262, 360], scale: s }, base = { thigh_f: -76, shin_f: 2, torso: -18 };
-  const R = A.hero(C, base, o), sole = R.pts('shin_f').reduce((a, q) => q[0] > a[0] ? q : a);
-  // the foe behind the table
-  const F = hy.foe(C, 'recoil', { at: [900, 604], h: 470 });
-  // ---- the table, in its own frame (upright: floor y 0, top at -150, x 0..260), turned 28 deg about its far foot
-  // the tip angle is solved so the far foot stands on his measured floor while the near top corner sits on his sole
-  const FLr = R.pts('shin_n').reduce((a, q) => Math.max(a, q[1]), 0) - 2, corner = [0, -150], piv = [244, 0], TS = 1.0;
-  let th = 0; for (let t = 0; t <= 60; t += 0.5) { const r = t * Math.PI / 180, dy = TS * ((corner[0] - piv[0]) * Math.sin(r) + (corner[1] - piv[1]) * Math.cos(r)); if (Math.abs(sole[1] - dy - FLr) < Math.abs(sole[1] - TS * ((corner[0] - piv[0]) * Math.sin(th) + (corner[1] - piv[1]) * Math.cos(th)) - FLr)) th = r; }
-  const rot = p => [p[0] * Math.cos(th) - p[1] * Math.sin(th), p[0] * Math.sin(th) + p[1] * Math.cos(th)];
-  const d = rot([corner[0] - piv[0], corner[1] - piv[1]]).map(v => v * TS), pivC = [sole[0] + 6 - d[0], sole[1] - d[1]], thD = th * 180 / Math.PI;
-  C.raw(`<ellipse cx="${f(pivC[0])}" cy="${f(pivC[1] + 4)}" rx="70" ry="8" fill="#000" opacity="0.45"/>`);
-  C.raw(`<g transform="translate(${f(pivC[0])},${f(pivC[1])}) rotate(${f(thD)}) scale(${TS}) translate(${-piv[0]},${-piv[1]})">`);
-  const wood = { base: '#5a3c26', dark: '#24140a', lite: '#8a6444', edge: '#b88a60' }, woodD = { base: '#3a2616', dark: '#140a04', lite: '#5a4030', edge: '#7a5a40' };
-  A.fbar(C, [[34, -150], [40, 0]], 16, { pal: woodD, t: 4 }); A.fbar(C, [[256, -150], [262, 0]], 16, { pal: woodD, t: 4 });
-  A.fbar(C, [[-6, -150], [266, -150]], 18, { pal: wood, t: 10, grain: 5, seed: 3 });
-  // the cloth: dark red, over the top and hanging at both ends in soft folds, sliding toward the low end
-  C.raw(`<path d="M-10,-162Q130,-170 270,-160L282,-104Q270,-96 262,-110Q256,-92 246,-108L250,-148Q130,-150 0,-150L-4,-130Q-12,-120 -18,-134Z" fill="#6a1a14" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/><path d="M20,-164Q130,-172 250,-162" stroke="#c86048" stroke-width="2" fill="none" opacity="0.6"/><path d="M262,-150l6,40M272,-150l4,44" stroke="#2a0806" stroke-width="2"/>`);
-  A.fbar(C, [[18, -142], [12, 0]], 18, { pal: wood, t: 5, grain: 2, seed: 4 }); A.fbar(C, [[240, -142], [246, 0]], 18, { pal: wood, t: 5, grain: 2, seed: 5 });
-  A.fbar(C, [[16, -60], [244, -60]], 10, { pal: wood, t: 3 });   // stretcher
-  C.raw('</g>');
-  // ---- its two altar candles flung off, still burning, big enough to be the second thing seen
-  for (const [x, y, a, L] of [[604, 214, -52, 96], [716, 330, 38, 82]]) { const r = a * Math.PI / 180, u = [Math.sin(r), -Math.cos(r)], n = [-u[1], u[0]], q = (d, w) => [x + u[0] * d + n[0] * w, y + u[1] * d + n[1] * w], tp = q(L / 2, 0);
-    A.halo(C, [tp[0], tp[1] - 20], 110, 0.8, '#ffb050'); C.cel(K.smooth([q(-L / 2, -17), q(L * 0.2, -16), q(L / 2 - 4, -15), q(L / 2 + 3, 0), q(L / 2 - 6, 15), q(0, 16), q(-L / 2, 17)], true, 0.35), '#e6d6ac', { w: 3.4, tone: 0.28, hatch: 0, rough: false }); C.raw(`<path d="M${q(L / 2 - 8, -9).map(f)}L${q(-L / 2 + 10, -10).map(f)}" stroke="#fffaf0" stroke-width="5" stroke-linecap="round" opacity="0.8"/><path d="M${q(L / 2 - 2, 9).map(f)}Q${q(L / 2 - 18, 14).map(f)} ${q(L / 2 - 34, 10).map(f)}" stroke="#b8a070" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${tp.map(f)}L${q(L / 2 + 11, 1).map(f)}" stroke="#1a0c06" stroke-width="3.4" stroke-linecap="round"/>`);
-    const w = q(L / 2 + 8, 0); A.flames(C, [{ b: [w[0], w[1] + 5], a: -90 - a * 0.35, L: 62, w: 25, s: 7, ph: x }, { b: [w[0] - 4, w[1] + 4], a: -112 - a * 0.35, L: 34, w: 15, s: 4, ph: 2 }], { glow: 0.45 }); for (let k = 0; k < 3; k++) P.at(C, [x - u[0] * (40 + k * 17) + n[0] * (22 - k * 14), y - u[1] * (40 + k * 17) + 14 + k * 9], 0, 1, C2 => C2.raw(`<ellipse cx="0" cy="0" rx="${4.6 - k}" ry="${5.6 - k}" fill="#f0e4c0" stroke="#5a4628" stroke-width="1.4"/>`)); }
-  // ---- the foe's hidden hand flung up, a straw poppet in its fist
-  { const sh = [F.shoulder[0] + 12, F.shoulder[1] + 24], k = 470 / 600, col = hy.cloakCol(C), hc = [sh[0] - 84, sh[1] - 156];
-    A.sleeve(C, sh, [sh[0] - 104, sh[1] - 44], [hc[0] + 2, hc[1] + 20], k * 0.96, { col, rim: C.pal[3], op: 0.85, hand: null, drop: 0 });
-    // the poppet: a straw doll held up by its body: a round bound head, a cord at the neck and the waist, straw arms and
-    // legs splayed with frayed ends, an iron pin driven through its chest; about the size of the foe's head
-    P.at(C, [hc[0], hc[1] + 16], -6, 1.9, C2 => {
-      const straw = '#d2b064', strawD = '#8a6a30', ink = INK, fray = (x, y, ang, n = 5) => Array.from({ length: n }, (_, i) => { const a = ang + (i - (n - 1) / 2) * 0.22, L = 9 + (i % 2) * 4; return `<path d="M${x},${y}l${f(Math.cos(a) * L)},${f(Math.sin(a) * L)}" stroke="${straw}" stroke-width="2" stroke-linecap="round"/><path d="M${x},${y}l${f(Math.cos(a) * L)},${f(Math.sin(a) * L)}" stroke="${strawD}" stroke-width="0.7" opacity="0.8"/>`; }).join('');
-      let g = '';
-      // legs: two bundles splaying down from the waist, frayed feet
-      for (const sg of [-1, 1]) g += `<path d="M${sg * 3},0L${sg * 20},34L${sg * 13},38L${-sg * 1},2Z" fill="${straw}" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>` + fray(sg * 17, 37, Math.PI / 2 + sg * 0.5, 4);
-      // arms: one bundle across the shoulders, splayed ends
-      g += `<path d="M-30,-24L30,-27L31,-19L-30,-16Z" fill="${straw}" stroke="${ink}" stroke-width="1.8"/>` + fray(-30, -20, Math.PI + 0.1) + fray(31, -23, -0.1);
-      // the body: a bound bundle from neck to waist, strands down it
-      g += `<path d="M-9,-30L9,-30L11,2L-11,2Z" fill="${straw}" stroke="${ink}" stroke-width="2"/>` + [-6, -2, 2, 6].map(x => `<path d="M${x},-28L${x * 1.1},0" stroke="${strawD}" stroke-width="1" opacity="0.8"/>`).join('');
-      // head: a round knot of straw, strands curving over it
-      g += `<circle cx="0" cy="-42" r="13" fill="${straw}" stroke="${ink}" stroke-width="2"/><path d="M-9,-50Q0,-58 9,-50M-12,-42Q0,-50 12,-42M-10,-34Q0,-40 10,-34" stroke="${strawD}" stroke-width="1" fill="none"/>`;
-      // cords at the neck and the waist, red thread
-      g += `<path d="M-10,-30L10,-30" stroke="#5a0e0a" stroke-width="3.4"/><path d="M-11,-2L11,-2" stroke="#5a0e0a" stroke-width="3.4"/><path d="M10,-30q6,4 4,10" stroke="#5a0e0a" stroke-width="1.8" fill="none"/>`;
-      // the pin through its chest
-      g += `<path d="M-20,-20L16,-8" stroke="#2a2d30" stroke-width="2.6"/><path d="M-20,-20L16,-8" stroke="#a8aeb4" stroke-width="1" opacity="0.8"/><circle cx="-21" cy="-20" r="3.4" fill="#3a3e42" stroke="${ink}" stroke-width="1.2"/>`;
-      C2.raw(g); });
-    A.gripFist(C, [hc[0], hc[1] - 2], [0.1, -1], k * 1.0, { col, rim: C.pal[3], op: 0.85 });   // its fist closed round the doll's waist; head and arms above it, legs below
-  }
-  R.put();
-  A.log('pv_show_your_hand', `sole ${sole.map(Math.round)} piv ${pivC.map(Math.round)} th ${thD.toFixed(1)} FL ${FLr.toFixed(0)}`);
-  return C.svg();
+  const C = hy.card('pv_show_your_hand', { land: [500, 250] }), lit = '#ffd8a0', L = [560, 120]; Z.falseChapel(C);
+  const M = Y.foe(C, [[930, 604], [936, 512], [946, 420], [956, 336], [946, 292]], 0.8, -1, { L, lit, eyes: 'wide', seed: 5, head: -14, rimW: 4 }); M.arm([968, 340], [1046, 320], [1064, 226], 'open', true); M.arm([930, 346], [838, 352], [796, 268], 'open');
+  Z.altarTable(C, [786, 596], 24, 300, 190);
+  const s = 0.86, bt = [214, 214], d = [0.985, -0.17], bw = PV.bow3(C, { butt: bt, dir: d }, { s: 0.94, cant: 62, state: 'loaded', span: 1.2, head: 'heavy' }), R = Z.him(C, { torso: -12, head: 8 }, { at: [250, 340], scale: s }, { n: bw.P(1.05, -14, 6), f: bw.P(2.5, -16, 0), feet: { n: [214, 586], f: [476, 420] } }, { lit }); PV.log('syh', JSON.stringify([R.J('foot_f')])); C.raw('<ellipse cx="226" cy="604" rx="90" ry="11" fill="#000" opacity="0.6" filter="url(#soft)"/>'); R.put(); bw.back(); R.over(['hand_f']); bw.front(); R.over(['hand_n']);
+  // what was on the altar
+  for (const [x, y, a] of [[596, 270, 58], [768, 330, 84]]) C.g(`translate(${x},${y}) rotate(${a})`, C2 => Z.taperLit(C2, [0, 0], 74, 24, { glow: 120, op: 0.7, pan: false }));
+  // the poppet, out of the sleeve
+  PV.arcStreak(C, [[790, 232], [772, 196], [752, 160]], 4, 26, { col: '#ffe8c0', op: 0.35 }); PV.halo(C, [716, 130], 130, 0.6, '#ffe0a8'); { const D = S2.strawDoll(C, [660, 62], -128, 158, { seed: 4 }); for (const [x, y, a] of [[-0.05, 0.4, 200], [0.06, 0.46, -20], [0.02, 0.3, -60]]) { const q = D.Q(x, y), t = a / 57.3, e = [q[0] + Math.cos(t) * 40, q[1] + Math.sin(t) * 40]; X.line(C, [q, e], 6, INK); X.line(C, [q, e], 2.8, '#e8ecf0'); C.raw(`<circle cx="${f(e[0])}" cy="${f(e[1])}" r="6" fill="#a8201c" stroke="${INK}" stroke-width="2.6"/>`); } }
+  PV.flipCard(C); return C.svg();
 };

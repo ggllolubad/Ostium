@@ -199,3 +199,14 @@ party/cards/rd/parts_pv.js (`A`) unless another file is named. The previous long
 - A held lever or handle must end well below his chin, and its grip be wrapped, not a smooth shaft. Rope tails end short at the fist, never down his front.
 - A far file of hooded foes carries spears, not torches (torchlit pointed hoods).
 - Drops: skip a circle of 84 k round each foe's eyes, or they read as more eyes.
+
+## 15. Batch pv-b, second half, 2026-12-22 (Z = parts_pv3.js)
+- A BOOK FACES ITS READER. On a desk with him in profile: book3(C, foot of the spine, ex = toward us, ey = from him to the head, ez), script rows with u from far to near, v from the head to the foot. From his own eyes: his arm from the bottom edge.
+- A QUILL IS ONE STRAIGHT THING: `Z.quillPen(C, nib, fist, length, width)`, then the fist over it. Never plume + a separate line.
+- His forearm over a table: clip R.over(['upperarm_f', 'forearm_f']) to below the table's far edge; without the clip the sleeve's end shows.
+- A foe seated behind a table: neck 150 px above its edge, and start the near arm at the shoulder's front corner, or the mantle's tip reads as a nose.
+- Water: tongues longer than half the sheet = a squid (thrownSheet web 0.8); fanned strokes where it lands = skeleton hands; crowns = ice. Drops leaping and wetRuns instead. A level sheet must start as streaks, solid only later, or it is a hose.
+- Waders: clip the foe at its waterline, never cover it with a patch of water.
+- Horse: horseHead (profile, left), snort. PLACES: forgeYard, openHeath, siegeTrench, falseChapel, riverFord, atticRoom, towerArmoury, examRoom, oathRoom, candleAltar, guestRoom, duskSquare, nightDoor.
+- THINGS: thornTree, wardPeel, deadSpell, paviseBack, altarTable, waterSweep, bowStand, flungCloth, bareForearm, pricker, witchMark, flatHand, silverBolt, pyreStack, pailAt, thrownSheet, hoodShade.
+- windlassOn: set `turn` so no crank handle stands before his lap. No two iron rings on a bar, no lock or bridle on a foe.
