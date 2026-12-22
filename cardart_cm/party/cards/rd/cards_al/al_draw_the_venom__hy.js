@@ -1,58 +1,23 @@
 'use strict';
-// Bezoar (al_draw_the_venom). Chain (close crop: the alchemist's goggled face at the left edge, the foe's hood at the
-// right, the stone between them): the foe stands close at the right, a
-// swollen green sore on the front of its shoulder -> the alchemist leans in from the left, his near arm raised and
-// bent, and presses a bezoar (a polished, banded stone in a silver claw) onto the sore with his fist ->
-// the venom is drawn up out of the sore into the stone: green beads rising from the sore's split into the stone,
-// whose lower half has gone green with what it has taken; the sore has gone slack (Remove all Toxin from the target;
-// it takes 1, a hero heals per stack).
-// Stance MACRO (new): an extreme close crop; only his face, shoulder and the far fist (pressing the stone on the
-// other figure) are in frame; the arms' silhouette is out of frame.
-// Anchors: the sore sits on the foe's measured front edge; the near fist is solved to a point just short of the sore
-// (the stone between them); the stone is drawn from the measured fist to the sore; the chain hangs from the mount
-// below the fist.
-// Layers: backdrop -> the foe -> the sore -> the rising venom -> the alchemist -> the stone and its claw -> his far
-// fist again over the stone's back -> the foe's eyes again.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, poly, smooth, INK } = K;
-const VEN = { body: '#6aa83a', core: '#e0f6a0', shade: '#1e3a10' };
+// Draw the Venom, "Bezoar" (repair 2026-12-21). An infirmary, cots under a tall window. He has the foe back against the light and lets a great
+// bezoar down on its chain against its chest -> rough, hairy, banded stone in a claw mount -> the venom in it is dragged out through the cloth in
+// green threads and soaks into the stone, which is stained from that side. It hurts: the foe arches, hands wrenched open.
+// Layers: wall, window, cots -> foe -> venom under the cloth -> him -> threads -> stone, chain -> fist.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_draw_the_venom', { land: [640, 260] });
-  P.inkDefs(C);
-  // a close crop: everything below is drawn at twice size about the stone (Z = the zoom; the press point lands at
-  // (600, 320))
-  const Z = 2, ZC = [744, 330];
-  C.raw(`<g transform="translate(${600 - ZC[0] * Z},${320 - ZC[1] * Z}) scale(${Z})">`);
-  // the foe, close at the right, cropped at the thighs
-  C.raw(`<radialGradient id="dvg" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#b8c070" stop-opacity="0.45"/><stop offset="1" stop-color="#b8c070" stop-opacity="0"/></radialGradient><ellipse cx="730" cy="320" rx="260" ry="280" fill="url(#dvg)"/>`);
-  const F = hy.foe(C, 'recoil', { at: [740, 740], h: 560 });
-  const fe = A.frontAt(F, F.head[1] + 70), sore = [fe.p[0] + 26, fe.p[1]];
-  const B = A.bubo(C, sore, 30, { ripe: 1, lx: -1, sq: 0.8, a: -70 });
-  // the alchemist: leaning in, the near fist solved to just short of the sore
-  const scale = 1.08, base = { newRest: true, torso: 16, head: -8 }, o0 = { at: [400, 560], scale, hand: 'hand_f', hide: ['flask'] };
-  const sh0 = A.hero(C, base, o0).J('upperarm_f'), o = Object.assign({}, o0, { at: [400 + (sore[0] - 190) - sh0[0], 560 + (sore[1] + 60) - sh0[1]] });
-  const press = [B.head[0] - 46, B.head[1] + 4];
-  const bn = A.reach(C, base, 'f', press, Object.assign({ bend: [-150, -60] }, o), { ua: [-180, 180, 6], fa: [-150, 150, 6] });
-  const R = A.hero(C, bn.pose, o), nf = R.fist('f');
-  // the stone: from the fist to the sore, an egg of polished concretion, banded, its lower half gone green
-  const u0 = [B.head[0] - nf[0], B.head[1] - nf[1]], ul = Math.hypot(u0[0], u0[1]), u = [u0[0] / ul, u0[1] / ul], sc = [nf[0] + u[0] * (ul * 0.62), nf[1] + u[1] * (ul * 0.62)];
-  const ang = Math.atan2(u[1], u[0]) * 180 / Math.PI;
-  // the venom drawn up out of the sore toward the stone: short beads rising off the split
-  for (const [dx, dy, r] of [[-4, -18, 5], [8, -30, 4], [-10, -38, 3.4], [2, -48, 2.8]]) A.bead(C, [B.head[0] + dx, B.head[1] + dy], r, [-u[0], -u[1] - 0.6], VEN);
-  R.put();
-  A.inImg(C, [0, 0], sc, ang, 1.3, C2 => {
-    const egg = smooth([[-30, 0], [-24, -22], [0, -28], [26, -20], [34, 0], [26, 20], [0, 28], [-24, 22]], true, 0.6);
-    C2.def(`<radialGradient id="bzg" cx="0.38" cy="0.3" r="0.75"><stop offset="0" stop-color="#c8b48a"/><stop offset="0.45" stop-color="#7a6444"/><stop offset="1" stop-color="#2e2416"/></radialGradient><linearGradient id="bzv" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#6aa83a" stop-opacity="0.8"/><stop offset="0.3" stop-color="#6aa83a" stop-opacity="0.3"/><stop offset="0.45" stop-color="#6aa83a" stop-opacity="0"/><stop offset="1" stop-color="#6aa83a" stop-opacity="0"/></linearGradient><clipPath id="bzc"><path d="${egg}"/></clipPath>`);
-    C2.raw(`<path d="${egg}" fill="url(#bzg)" stroke="${INK}" stroke-width="2.6"/><g clip-path="url(#bzc)">`
-      + [16, 22, 28].map(r => `<ellipse cx="4" cy="2" rx="${r * 1.15}" ry="${r}" fill="none" stroke="#3a2c18" stroke-width="1.3" opacity="0.6"/>`).join('')
-      + `<rect x="-40" y="-40" width="80" height="80" fill="url(#bzv)"/></g>`
-      + `<ellipse cx="-6" cy="-14" rx="9" ry="4" fill="#fff8e8" opacity="0.9" transform="rotate(-20 -6 -14)"/>`);
-    // the silver claw: three prongs from a collar at the fist's end up over the stone's back
-    for (const y of [-14, 0, 14]) C2.raw(`<path d="M-34,${y * 0.4}Q-26,${y * 1.3} -10,${y * 1.6}" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-34,${y * 0.4}Q-26,${y * 1.3} -10,${y * 1.6}" stroke="#c8ccd4" stroke-width="2.6" fill="none" stroke-linecap="round"/>`);
-    C2.cel(poly([[-44, -8], [-32, -8], [-32, 8], [-44, 8]]), '#a8acb4', { w: 2.2, hatch: 0 });
-  });
-  R.over(['hand_f']);
-  A.foeEyes(C, F);
-  C.raw('</g>');
-  require('fs').appendFileSync(process.env.AL_DBG || '/dev/null', `bezoar bn ${bn.d.toFixed(1)} nf ${nf.map(Math.round)} sore ${B.head.map(Math.round)} head ${R.bbox('head').map(Math.round)} foehead ${F.head.map(Math.round)}\n`);
+  const C = hy.card('al_draw_the_venom', { land: [600, 300] }), L = [640, 90], lit = '#dfe6c0', r = PV.rng11(7);
+  A.workshop(C, { L: [560, 120], R: 900, wall: '#77745e', hot: '#d8d8b0', dark: '#15150f', shelves: [[850, 1110, 170, 0.8]], bench: false, seed: 9 }); PV.flagFloor(C, { floorY: 470, L: [520, 300], R: 800, floorWarm: '#6c6852', floorCold: '#191812', joint: '#0f0e0a' });
+  A.tallWindow(C, 600, 92, 74, 300, {}); A.tallWindow(C, 122, 84, 80, 290, { spill: null }); A.cot(C, 560, 800, 520, { k: 0.92 }); A.cot(C, 20, 250, 512, { k: 0.86, seed: 7 });
+  const F = { spine: [[352, 650], [368, 530], [384, 420], [360, 320], [318, 272]], k: 1.16, face: 1, head: -16, L, lit, eyes: 'wide', seed: 6, glow: 0.26, near: { el: [300, 520], wr: [226, 566], hand: 'open', sh: [340, 400] }, far: { el: [470, 250], wr: [470, 140], hand: 'open', sh: [400, 350] } }, M = PV.cloakAt(C, F); PV.cloak(C, F);
+  const st = [566, 372], R0 = 74, hit = [478, 380];
+  // the venom under the cloth, all of it drawn to one place
+  A.clipTo(C, M.outline, () => { [[336, 560, 9], [416, 606, 8], [304, 452, 7], [452, 548, 7], [352, 396, 8], [400, 336, 6], [390, 500, 9]].forEach(([x, y, w], i) => { A.oozeThread(C, [x, y], [hit[0] - 6, hit[1] + (i - 3) * 9], w, { seed: 3 + i * 5, amp: 22, glow: 0.22, body: '#466e1e' }); }); });
+  const o = { at: [900, 482], scale: 1.22, mirror: true, hide: ['flask', 'apron'] }, tp = [st[0] + 34, 116], R = A.fig(C, { torso: 14, head: 4, thigh_f: -30, shin_f: 18, thigh_n: 16 }, o, { n: tp, f: [712, 440] }); K.lit(C, () => R.draw());
+  // drawn through the weave, across the gap, into the stone
+  PV.halo(C, [500, 380], 90, 0.7, '#a0e050'); [[-62, -52], [-40, -30], [-18, -20], [2, 4], [24, 18], [46, 36], [66, 52]].forEach(([y0, y1], i) => A.oozeThread(C, [hit[0] - 30 - r() * 20, hit[1] + y0], [st[0] - 50, st[1] + y1], 9 + r() * 7, { seed: 9 + i * 3, amp: 9, glow: 0.12 }));
+  A.bezoar(C, st, R0, { stain: -1, a: -4, seed: 5 });
+  A.gobs(C, [[-66, -40, 9], [-72, -14, 12], [-70, 14, 10], [-62, 38, 12], [-46, 58, 8]].map(([x, y, z]) => [st[0] + x, st[1] + y, z, 0.2, 1.7]), { body: '#5a8a26', lite: '#d8f890', deep: '#1c360a' });
+  A.meltRopes(C, [{ p: [st[0] - 30, st[1] + 66], L: 58, w: 16 }, { p: [st[0] - 8, st[1] + 78], L: 34, w: 14 }], { col: '#4a7a22', rim: '#142408', lite: '#d8f890', lw: 1.6, seed: 3 });
+  const top = [st[0] - 7, st[1] - R0 * 1.46]; PV.chainLinks(C, [[top[0], top[1] - 4], [st[0] + 10, 190], [tp[0], tp[1] + 6]], { lk: 14, w: 5, col: '#a8a290' }); PV.chainLinks(C, [[tp[0] + 4, tp[1] + 22], [tp[0] + 14, tp[1] + 62], [tp[0] + 8, tp[1] + 92]], { lk: 14, w: 5, col: '#8a8474' }); R.top(['hand_n']);
   return C.svg();
 };

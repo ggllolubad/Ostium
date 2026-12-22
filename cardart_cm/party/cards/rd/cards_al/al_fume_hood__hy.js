@@ -1,40 +1,31 @@
 'use strict';
-// Fume Hood. Chain: a yellow-green fume rolls in on the alchemist from both sides -> he has the waxed hood on: its
-// hem pulled down to his brow by his far fist, his eyes under it, its mantle over his shoulders and pack -> the fume
-// parts round the hood and goes by (Gain 3 Ward, and Block in the back ranks).
-// Anchors: the hood is placed from the rig's own head (its dome over his crown, measured from the head's box); the
-// opening for his face is cut from the rig's own eye point (hem a brow's height above the eye); the far fist is
-// solved onto the hem's front corner.
-// Layers: fume behind -> the alchemist -> the hem's shadow on his face -> hood and mantle (face opening cut out) ->
-// far forearm and fist over the hem -> fume in front, low, and the wisps.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, f, poly, smooth, INK } = K;
+// Fume Hood (repair 2026-12-21). A timbered mine tunnel filling with yellow-green gas. He has gone down on his hunkers under a heavy hood of
+// waxed leather, a riveted frame with a thick glass plate before his face, one fist hauling its skirt shut -> the gas rolls up the tunnel at him,
+// meets the leather and parts, over his back and along the floor, and none of it gets in. (Ward and Block for himself.)
+// Layers: tunnel -> gas behind -> him -> hood, plate -> fist -> gas in front.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_fume_hood', { land: [540, 240] });
-  P.inkDefs(C);
-  const scale = 1.2, at = [470, 716], base = { torso: 4, head: 4, upperarm_n: 4, forearm_n: 0 }, o = { at, scale, hide: ['flask'], hand: 'hand_f' };
-  const R0 = A.hero(C, base, o), hb = R0.bbox('head'), E = R0.eye(), k = (hb[2] - hb[0]) / 117;
-  // the hood: dome top a little above his crown and a little back of the middle of his head
-  const id = 'al_fume_hood', hs = 0.39 * k, ha = 10, ipH = [468, 15], cpH = [(hb[0] + hb[2]) / 2 + 12 * k, hb[1] - 16 * k], cr = Math.cos(-ha * Math.PI / 180), sr = Math.sin(-ha * Math.PI / 180), inv = q => { const d = [(q[0] - cpH[0]) / hs, (q[1] - cpH[1]) / hs]; return [ipH[0] + d[0] * cr - d[1] * sr, ipH[1] + d[0] * sr + d[1] * cr]; };
-  // the face opening, from his own eye: the hem from the hood's peak back along his brow, down behind his cheek, forward under his beard
-  const KK = require('../../card_kit'), notchC = KK.catmull([[150, -52], [100, -36], [46, -22], [4, -15], [-22, 0], [-30, 36], [-26, 76], [-6, 112], [36, 136], [90, 150], [170, 168]].map(([x, y]) => [E[0] + x * k, E[1] + y * k]), 5), nI = notchC.map(inv);
-  const hemGrip = [E[0] + 92 * k, E[1] - 30 * k];
-  const bf = A.reach(C, base, 'f', hemGrip, o, { ua: [-90, 150, 4], fa: [-150, 90, 4] });
-  const R = A.hero(C, bf.pose, o);
-  require('fs').appendFileSync('/tmp/claude-0/-home-claude/468462dd-895a-51d0-ac72-374b4b2146de/scratchpad/alw/dbg.txt', `hood reach ${bf.d.toFixed(1)} E ${E.map(Math.round)} hb ${hb.map(Math.round)} k ${k.toFixed(3)} elbow ${R.J('forearm_f').map(Math.round)}\n`);
-  const FU = { col: '#a9b04a', shade: '#4a5620', op: 0.8 }, top = [cpH[0], cpH[1]];
-  // the fume behind him: two bodies of it, one from each side, lifting over the hood and away
-  S.smoke(C, [[top[0] - 120, top[1] + 150], [top[0] - 150, top[1] + 50], [top[0] - 250, top[1] - 30], [top[0] - 470, top[1] - 20], [top[0] - 620, top[1] + 60]], 120, FU);
-  S.smoke(C, [[top[0] + 190, top[1] + 150], [top[0] + 220, top[1] + 40], [top[0] + 320, top[1] - 40], [top[0] + 520, top[1] - 30], [top[0] + 680, top[1] + 40]], 120, FU);
-  S.smoke(C, [[top[0] - 60, top[1] - 70], [top[0] - 10, top[1] - 130], [top[0] + 90, top[1] - 170], [top[0] + 220, top[1] - 200]], 60, Object.assign({}, FU, { op: 0.6 }));
-  R.put();
-  // the hem's shadow across his brow
-  C.raw(`<path d="M${f(E[0] - 18 * k)},${f(E[1] - 6 * k)}L${f(E[0] + 44 * k)},${f(E[1] - 14 * k)}" stroke="#140c06" stroke-width="${f(13 * k)}" stroke-linecap="round" opacity="0.5" filter="url(#soft)"/>`);
-  A.shard(C, id, [[-600, -600], [1600, -600], [1600, nI[0][1]], ...nI, [1600, nI[nI.length - 1][1]], [1600, 1600], [-600, 1600]], ipH, cpH, ha, hs, { body: '#7a6048', band: 9 });
-  R.over(['forearm_f', 'hand_f']);
-  // the fume in front, low: he stands in it to the chest, and it goes by on both sides of him
-  S.smoke(C, [[-30, 606], [220, 590], [470, 604], [720, 588], [1150, 600]], 84, FU);
-  S.smoke(C, [[top[0] - 230, 560], [top[0] - 300, 520], [top[0] - 420, 500], [top[0] - 560, 540]], 110, FU);
-  S.smoke(C, [[top[0] + 270, 560], [top[0] + 350, 520], [top[0] + 470, 510], [top[0] + 620, 550]], 110, FU);
-  for (const w of [[[top[0] - 190, top[1] + 60], [top[0] - 150, top[1] - 10], [top[0] - 176, top[1] - 60]], [[top[0] + 214, top[1] + 40], [top[0] + 180, top[1] - 30], [top[0] + 206, top[1] - 80]]]) C.raw(`<path d="${smooth(w, false, 0.8)}" fill="none" stroke="#d2d88a" stroke-width="2.6" stroke-linecap="round" opacity="0.5"/>`);
+  const C = hy.card('al_fume_hood', { land: [300, 240] }), L = [330, 210], r = PV.rng11(4), lit = '#e8d890';
+  A.tunnel(C, { L });
+  PV.steamJet(C, [[-40, 300], [160, 270], [330, 250], [470, 190], [640, 100], [860, 60]], 120, 80, { op: 0.42, seed: 4, col: '#d8d468', cool: '#8a8a38', hot: '#f8f4a0' });
+  // him, down on one knee, head bowed into it
+  const o = { at: [734, 462], scale: 1.18, mirror: true, hide: ['flask', 'apron', 'still'] }, R = A.fig(C, { torso: 26, head: 6, thigh_f: -86, shin_f: 92, thigh_n: -8, shin_n: 92 }, o, { n: [596, 450], f: [630, 500] });
+  C.raw('<ellipse cx="720" cy="596" rx="270" ry="22" fill="#000" opacity="0.65" filter="url(#soft)"/>'); K.lit(C, () => R.draw());
+  const h = R.bbox('head'), hc = [(h[0] + h[2]) / 2, (h[1] + h[3]) / 2]; PV.log('al_fume_hood', `head ${h.map(Math.round)}`);
+  // the hood: peaked over the helmet, falling in heavy folds past the shoulders to the knee, its skirt dragged together in front by his fist
+  const X = (x, y) => [hc[0] + x, hc[1] + y], hood = [X(-70, -84), X(-20, -122), X(40, -128), X(104, -92), X(160, -20), X(226, 80), X(290, 200), X(318, 300), X(270, 326), X(210, 312), X(150, 330), X(90, 312), X(30, 326), X(-20, 300), X(-52, 262), [604, 462], [582, 450], X(-96, 130), X(-104, 60), X(-106, -10), X(-100, -54)], hd = smooth(hood, true, 0.75), id = 'hd' + C.id_();
+  const pl = [X(-104, -46), X(-46, -58), X(-20, -30), X(-16, 28), X(-44, 58), X(-100, 50)], pd = smooth(pl, true, 0.35);   // the plate, seen three-quarters on
+  C.def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(hc[0] - 120)}" y1="${f(hc[1] - 60)}" x2="${f(hc[0] + 300)}" y2="${f(hc[1] + 160)}"><stop offset="0" stop-color="#8a6a42"/><stop offset="0.3" stop-color="#5e452b"/><stop offset="0.7" stop-color="#34261a"/><stop offset="1" stop-color="#1a130d"/></linearGradient><clipPath id="${id}c"><path d="${hd}"/></clipPath>`);
+  PV.halo(C, [hc[0] - 20, hc[1] + 60], 300, 0.35, '#f0e090'); C.raw(`<path fill-rule="evenodd" d="${hd}${pd}" fill="url(#${id})" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="${smooth([...hood.slice(17), ...hood.slice(0, 6)], false, 0.75)}" stroke="${lit}" stroke-width="4" fill="none" opacity="0.8" transform="translate(3,4)"/><g clip-path="url(#${id}c)">`);
+  for (const [q, w] of [[[X(20, -110), X(44, -40), X(60, 60), X(56, 180), X(80, 320)], 13], [[X(84, -84), X(120, 0), X(150, 120), X(160, 320)], 14], [[X(140, -10), X(186, 90), X(226, 200), X(236, 320)], 12], [[X(-6, 70), X(4, 140), X(-10, 210), X(20, 320)], 12], [[[610, 454], X(-20, 150), X(20, 100), X(40, 70)], 11], [[[614, 462], X(10, 200), X(70, 170), X(120, 160)], 12], [[[612, 470], X(-6, 246), X(30, 260), X(60, 320)], 11]]) { const d = smooth(q, false); C.raw(`<path d="${d}" stroke="#0c0805" stroke-width="${w * 1.8}" fill="none" opacity="0.45" filter="url(#soft)" stroke-linecap="round"/><path d="${d}" stroke="#0c0805" stroke-width="${w * 0.45}" fill="none" stroke-linecap="round" opacity="0.8"/><path d="${d}" stroke="#d8b884" stroke-width="3" fill="none" opacity="0.42" stroke-linecap="round" transform="translate(-7,1)"/>`); }
+  for (let i = 0; i < 60; i++) { const p = X(-90 + r() * 380, -110 + r() * 420); C.raw(`<path d="M${p.map(f)}q${f(r() * 10)},${f(-4 + r() * 8)} ${f(8 + r() * 12)},${f(-3 + r() * 6)}" stroke="${r() < 0.5 ? '#0c0805' : '#c8a470'}" stroke-width="1.6" fill="none" opacity="0.4"/>`); } C.raw('</g>');
+  // a stitched seam over the crown
+  { const q = PV.curve([X(-40, -100), X(20, -92), X(80, -60), X(130, 10), X(180, 100)], 40); C.raw(`<path d="${smooth(q, false)}" stroke="#1a1009" stroke-width="3" fill="none"/>`); for (let i = 1; i < 40; i += 2) C.raw(`<path d="M${f(q[i][0] - 5)},${f(q[i][1] + 5)}l9,-9" stroke="#d8c090" stroke-width="2.4" opacity="0.8"/>`); }
+  // plate: brass frame with rivets, thick glass over his face, the gas shining in it
+  C.raw(`<path d="${pd}" fill="#a8b878" opacity="0.2"/><path d="M${X(-92, -30).map(f)}L${X(-56, -42).map(f)}M${X(-94, -6).map(f)}L${X(-34, -34).map(f)}M${X(-60, 44).map(f)}L${X(-28, 20).map(f)}" stroke="#fdffe0" stroke-width="6" stroke-linecap="round" opacity="0.6"/><path d="${pd}" fill="none" stroke="${INK}" stroke-width="22" stroke-linejoin="round"/><path d="${pd}" fill="none" stroke="#a8803c" stroke-width="15" stroke-linejoin="round"/><path d="${pd}" fill="none" stroke="#f0d898" stroke-width="3" stroke-linejoin="round" transform="translate(-3,-4)" opacity="0.8"/>`);
+  { const c = PV.curve([...pl, pl[0]], 60); for (let i = 0; i < 60; i += 5) C.raw(`<circle cx="${f(c[i][0])}" cy="${f(c[i][1])}" r="4.4" fill="#6a4a1c" stroke="${INK}" stroke-width="1.8"/><circle cx="${f(c[i][0] - 1.4)}" cy="${f(c[i][1] - 1.6)}" r="1.5" fill="#fff0c0"/>`); }
+  R.top(['hand_n']);
+  // the gas: comes in one roll, breaks on the hood, goes over it and under it
+  A.gasRoll(C, [[-80, 330], [80, 316], [220, 306], [330, 262], [400, 170], [470, 78], [580, 20], [760, 14]], 104, 24, { seed: 5, n: 40, fade: [[480, 150], [800, 0]] }); A.gasRoll(C, [[-80, 450], [120, 456], [280, 486], [420, 540], [560, 580], [760, 596]], 96, 22, { seed: 8, n: 36, fade: [[430, 520], [820, 600]] });
   return C.svg();
 };

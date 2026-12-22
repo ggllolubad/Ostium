@@ -45,3 +45,10 @@
 - New places (one card each so far): workshop + firebox + shelf, foundry, ossuary, tavern + caskEnd. New stuff: slagOn, meltRopes (give `join`, the body the ropes hang from, or they read
   as golf tees), molten + moltenPour, rotPatch, sulphur, skull, voidBreath, fireAlong (one fire along a line), seaSheet, breakOn (angs: few, short, wide lobes; even spokes read as a star or flower).
 - A stair seen flat from the side hides its water behind the foes: draw it obliquely, far edge up and back toward the foot, so tread and riser both show.
+- Second round, same day. Liquids: `meltRopes` drips now end in round beads, no points (rim: null where they hang from a sheet, or their roots show as tees); `spurts` = thin tapering water, only for
+  water: with thick stuff its tongues read as an aloe plant, use `gobs` / `gobArc` (blobs and broken strings). Foam = `froth`. Gas and thick smoke = `gasRoll` (torn inked edge, fade); `inkBreath` for void only
+  (reads as feathers in yellow). Powder, ash, spores = `siftFan`. Lime or snow settled on a foe = `limeOn`. A fire along a line = `blazeAlong` (one body, colours change along it). Mould = `rotPatch`, dull.
+- Thick brew = `sludgeMass` (one silhouette, a few staggered folds): separate lobes read as stacked stones, parallel folds as a tent. More: boil, blister, bezoar, capFungus, bracketFungus, clothSplit, sackDown,
+  bottleShard, bottleFoot, windfall. `handPaths(C, X => PV.sleeve(X, ...))` gives a foe's arm and hand as clip paths (to lay slag, scorch, wet on them).
+- Places used once each: tunnel, yard + well, orchard, quarry, cave, hearth (kitchen), infirmary (workshop pale + tallWindow + cot). Over-the-shoulder shot: `cloak({ rear: true })` at k 1.6 with the hurt arm level,
+  so the hand does not cover what lands on it.

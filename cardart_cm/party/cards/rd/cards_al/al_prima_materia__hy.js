@@ -1,97 +1,28 @@
 'use strict';
-// Cauldron (al_prima_materia), redo. Chain: the alchemist stands behind his iron cauldron of prima materia (the grey
-// first matter all six courses came from) and heaves his long paddle up out of it in both fists -> the paddle's blade
-// comes up over the far rim and the grey matter flies off it as heavy ropes that stretch and break into drops (no
-// single mass: nothing in it can read as a creature), while more of it hangs off the blade in drips back into the pot
-// -> the ropes strike a foe striped in the six courses -> every stripe flares at once (Conjoin 1, plus 1 per course).
-// Stance SWINGUP (2nd and last; Hurled Pitch is the first): leaning back a little, near fist low on the shaft at the
-// chest, far fist higher up it, the paddle angled up and out toward the foe; here waist-up behind the cauldron.
-// Anchors: the floor line y = 598; the cauldron's three legs stand on it, a small fire between them; the paddle's
-// line runs from behind the near rim (its handle end hidden by the cauldron) up to the blade over the far rim; both
-// fists are solved onto points of that line; the blade is built on the line's end; every rope of matter starts on a
-// point of the blade's far edge and ends on the foe's drawn front edge (A.frontAt); the drips start on the blade's
-// lower edge and fall plumb; the stripes are clipped to the foe's own outline.
-// Layers: the foe -> its course stripes and flare (clipped to it) -> eyes -> the alchemist (the cauldron hides him
-// below the chest) -> the paddle's shaft -> both fists over it -> the fire, legs and cauldron (body, ears, the
-// churned matter inside) -> the blade, its coat of matter and the drips -> the flung ropes and drops -> their splats
-// on the foe -> foe eyes again.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, INK, smooth } = K;
+// Prima Materia, "Cauldron" (repair 2026-12-21). A cave, a great cauldron on its fire. From behind it he heaves a paddle-load of the thick
+// grey-brown brew over the side -> it buries the foe to the eyes, slumping down it in folds, a few dull streaks of colour still turning in it. The
+// foe, close to us at the left, sinks under the weight.
+// Layers: cave -> him -> foe -> brew on it -> fire, cauldron -> paddle, falling brew -> fists.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_prima_materia', { land: [760, 300] });
-  P.inkDefs(C);
-  const floorY = 598, dbg = process.env.AL_DBG || '/dev/null', r = C.r;
-  const PASTE = { body: '#7c766a', core: '#c4bdae', shade: '#2e2a24' };
-  // the foe, striped in the six courses, each stripe flaring
-  P.ground(C, 900, 240, floorY + 4, 0.5);
-  const F = hy.foe(C, 'recoil', { at: [920, 612], h: 500 });
-  const xs = F.outline.map(q => q[0]), x0 = Math.min(...xs) - 20, x1 = Math.max(...xs) + 20;
-  const COURSES = [['#ff7a20', '#ffe0a0'], ['#8ad0f0', '#f0fbff'], ['#f0d020', '#fffbd0'], ['#2a6ad0', '#bcd8ff'], ['#5ab030', '#d8ffb0'], ['#9a40d0', '#ecc8ff']];
-  A.onFoe(C, F, () => { COURSES.forEach(([c, hi], i) => { const y = F.head[1] + 70 + i * 56, sag = 18, d = `M${f(x0)},${f(y)}Q${f((x0 + x1) / 2)},${f(y + sag)} ${f(x1)},${f(y - 6)}`;
-    C.raw(`<path d="${d}" stroke="${c}" stroke-width="36" fill="none" opacity="0.55" filter="${A.blurF(C, 8)}"/><path d="${d}" stroke="${c}" stroke-width="20" fill="none"/><path d="${d}" stroke="${hi}" stroke-width="6" fill="none" opacity="0.9"/>`); }); });
-  // the flare: each stripe bursts at the foe's front edge in its own colour
-  COURSES.forEach(([c, hi], i) => { const y = F.head[1] + 70 + i * 56 + 4, q = A.frontAt(F, y); if (!q) return; C.glow(q.p[0], q.p[1], 46, c, 0.8);
-    let rays = ''; for (let k = 0; k < 5; k++) { const a = Math.atan2(q.n[1], q.n[0]) + (k - 2) * 0.38, L = 22 + r() * 22; rays += `M${f(q.p[0] + Math.cos(a) * 6)},${f(q.p[1] + Math.sin(a) * 6)}L${f(q.p[0] + Math.cos(a) * L)},${f(q.p[1] + Math.sin(a) * L)}`; }
-    C.raw(`<path d="${rays}" stroke="${c}" stroke-width="5" stroke-linecap="round" opacity="0.8"/><path d="${rays}" stroke="${hi}" stroke-width="2" stroke-linecap="round"/>`); });
-  A.foeEyes(C, F);
-  // the cauldron's placement (drawn later): its body's base above the legs
-  const cb = [400, floorY - 46];
-  const CP = [[0, 46], [14, 94], [44, 128], [86, 136], [118, 124], [130, 116], [136, 120], [140, 124]];
-  const cau0 = A.lathe(C, cb, CP, { draw: false, e: 0.26 }), M = cau0.top.c;
-  // the paddle's line: from its handle end (behind the near rim) up to the blade's root over the far rim
-  const Lo = [M[0] - 120, M[1] + 30], Bt = [M[0] + 150, M[1] - 190], pl = Math.hypot(Bt[0] - Lo[0], Bt[1] - Lo[1]), pd = [(Bt[0] - Lo[0]) / pl, (Bt[1] - Lo[1]) / pl], pn = [pd[1], -pd[0]];
-  const onP = s0 => [Lo[0] + pd[0] * pl * s0, Lo[1] + pd[1] * pl * s0];
-  // the alchemist behind it, waist up over the rim, leaning back a little; near fist low on the shaft, far fist high
-  const scale = 1.15, at = [300, 560], base = { torso: -6, head: 2 }, o = { at, scale, hide: ['flask'], hand: 'hand_n' };
-  const tLo = onP(0.3), tHi = onP(0.62);
-  const bn = A.reach(C, base, 'n', tLo, Object.assign({ bend: [-170, 0] }, o), { ua: [-180, 120, 3], fa: [-170, 60, 3] });
-  const bf = A.reach(C, bn.pose, 'f', tHi, o, { ua: [-150, 180, 3], fa: [-160, 60, 3] });
-  const R = A.hero(C, bf.pose, o), nf = R.fist('n'), ff = R.fist('f');
-  R.put();
-  const WOOD = { lx: 1, col: '#8a5a30', dark: '#2a1608', lite: '#e0b07a', spec: '#fff0d8' };
-  A.tube(C, [Lo, onP(0.5), Bt], 15, 14, WOOD);
-  R.over(['hand_n', 'hand_f']);
-  // the fire under it, between the legs, and the legs: three stubby iron feet
-  A.fireO(C, [cb[0] + 6, floorY], 120, 70, { n: 4, smoke: 0, embers: 3 });
-  const IRON = { lx: 1, col: '#3a3a3e', dark: '#0e0e10', lite: '#9a9aa4', spec: '#e8e8f0', e: 0.26, rimLit: '#c8c8d0', sp: 30, ks: 0.6 };
-  for (const uu of [-0.7, 0.05, 0.75]) { const q = cau0.at(10, uu); A.tube(C, [q, [q[0] + uu * 14, floorY - 20], [q[0] + uu * 20, floorY + 2]], 18, 14, IRON); }
-  // the cauldron: black iron, round-bellied, a thick lip; the grey matter heaving inside round the paddle
-  const cau = A.lathe(C, cb, CP, Object.assign({ top: 'open', inside: '#6c6a64', w: 3.6 }, IRON));
-  { const tc = cau.top, cid = 'cm' + C.id_(); C.def(`<clipPath id="${cid}"><ellipse cx="${f(tc.c[0])}" cy="${f(tc.c[1])}" rx="${f(tc.rx * 0.92)}" ry="${f(tc.ry * 0.88)}"/></clipPath>`);
-    C.raw(`<g clip-path="url(#${cid})"><ellipse cx="${f(tc.c[0] - 10)}" cy="${f(tc.c[1] - 4)}" rx="${f(tc.rx * 0.7)}" ry="${f(tc.ry * 0.6)}" fill="#a8a6a0" opacity="0.8" filter="${A.blurF(C, 6)}"/>`);
-    for (let i = 0; i < 6; i++) { const q = [tc.c[0] + (r() - 0.5) * tc.rx * 1.4, tc.c[1] + (r() - 0.5) * tc.ry * 1.2], rr = 5 + r() * 9; C.raw(`<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="${f(rr)}" ry="${f(rr * 0.6)}" fill="#bcbab2" stroke="#3a3a36" stroke-width="1.6"/><path d="M${f(q[0] - rr * 0.5)},${f(q[1] - rr * 0.25)}q${f(rr * 0.4)},${f(-rr * 0.3)} ${f(rr * 0.8)},0" stroke="#f4f2ea" stroke-width="1.4" fill="none"/>`); }
-    C.raw('</g>');
-    // ears on the rim and the iron bail standing up behind
-    for (const sd of [-1, 1]) { const q = cau.at(130, sd * 0.98); C.raw(`<circle cx="${f(q[0] + sd * 6)}" cy="${f(q[1])}" r="10" fill="none" stroke="${INK}" stroke-width="7"/><circle cx="${f(q[0] + sd * 6)}" cy="${f(q[1])}" r="10" fill="none" stroke="#5a5a60" stroke-width="3.5"/>`); } }
-  // the blade: a broad oak paddle blade on the shaft's end, its face to us, rounded at the tip; the matter coats its
-  // upper half and hangs off its lower edge in drips back into the cauldron
-  const BL = 150, BW = 40, bp = (s0, k) => [Bt[0] + pd[0] * BL * s0 + pn[0] * k, Bt[1] + pd[1] * BL * s0 + pn[1] * k];
-  const blade = [bp(-0.06, -10), bp(0.08, -BW * 0.86), bp(0.5, -BW), bp(0.9, -BW * 0.82), bp(1.0, -BW * 0.3), bp(1.0, BW * 0.3), bp(0.9, BW * 0.82), bp(0.5, BW), bp(0.08, BW * 0.86), bp(-0.06, 10)];
-  { const bd = smooth(blade, true, 0.5), gi = 'pb' + C.id_(), q0 = bp(0.5, BW), q1 = bp(0.5, -BW);
-    C.def(`<linearGradient id="${gi}" gradientUnits="userSpaceOnUse" x1="${f(q0[0])}" y1="${f(q0[1])}" x2="${f(q1[0])}" y2="${f(q1[1])}"><stop offset="0" stop-color="#e0b07a"/><stop offset="0.45" stop-color="#9a6838"/><stop offset="1" stop-color="#3a200c"/></linearGradient>`);
-    C.raw(`<path d="${bd}" fill="url(#${gi})" stroke="${INK}" stroke-width="3.2"/>`);
-    let gr = ''; for (let j = 0; j < 4; j++) { const k = -BW * 0.6 + j * BW * 0.4, a = bp(0.04, k * 0.9), b = bp(0.94, k); gr += `M${f(a[0])},${f(a[1])}L${f(b[0])},${f(b[1])}`; }
-    C.raw(`<path d="${gr}" stroke="#4a2a10" stroke-width="1.4" opacity="0.6"/>`); }
-  // the coat of matter on the blade: lumpy, over its tip and down its lower (far) face, wet-lit
-  { const cp = []; const NC = 16;
-    for (let i = 0; i <= NC; i++) { const s0 = 0.5 + 0.56 * i / NC, k = BW * (s0 > 0.95 ? Math.max(0.1, 0.82 - (s0 - 0.95) * 7) : 0.95) + 5 + 6 * Math.abs(Math.sin(i * 1.7)); cp.push(bp(Math.min(s0, 1.06), k)); }
-    for (let i = NC; i >= 0; i--) { const s0 = 0.42 + 0.64 * i / NC, k = -BW * (s0 > 0.95 ? Math.max(0.1, 0.82 - (s0 - 0.95) * 7) : 0.95) - 5 - 7 * Math.abs(Math.sin(i * 2.3)); cp.push(bp(Math.min(s0, 1.06), k)); }
-    // its back edge across the blade: ragged, where the matter ends on the wood
-    cp.push(bp(0.48, -BW * 0.3), bp(0.56, BW * 0.1), bp(0.5, BW * 0.6));
-    C.raw(`<path d="${smooth(cp, true, 0.5)}" fill="${PASTE.body}" stroke="${INK}" stroke-width="2.8"/>`);
-    for (const [s0, k, rr] of [[0.66, 12, 11], [0.82, -14, 13], [0.94, 10, 9], [0.74, -26, 8]]) { const q = bp(s0, k);
-      C.raw(`<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="${f(rr)}" ry="${f(rr * 0.75)}" fill="#8e887c" stroke="#3a362e" stroke-width="1.6"/><path d="M${f(q[0] - rr * 0.6)},${f(q[1] - rr * 0.2)}q${f(rr * 0.5)},${f(-rr * 0.6)} ${f(rr * 1.1)},${f(-rr * 0.3)}" stroke="#ece6d8" stroke-width="2" fill="none" stroke-linecap="round"/>`); } }
-  // drips hanging plumb off the blade's lower edge, falling back into the cauldron
-  for (const [s0, L] of [[0.62, 70], [0.8, 46], [0.45, 98]]) { const q = bp(s0, -BW * 0.95); A.stream(C, [q, [q[0] + 2, q[1] + L * 0.5], [q[0] + 4, q[1] + L]], 12, 6, { thick: true, twists: 1, breakAt: 0.72, beads: 2, col: PASTE }); }
-  // the flung matter: a short sheet leaves the blade's tip and tears into tongues of uneven length; heavy blobs of
-  // uneven size fly on ahead and beside it, falling as they go; two reach the foe and burst on it
-  const tip = bp(1.04, 0), hitA = A.frontAt(F, F.chest[1] - 10), hitB = A.frontAt(F, F.chest[1] + 90);
-  const path = [tip, [tip[0] + 50, tip[1] - 8], [(tip[0] + hitA.p[0]) / 2 + 10, (tip[1] + hitA.p[1]) / 2 - 24], [hitA.p[0] - 50, hitA.p[1] - 26], [hitA.p[0] - 8, hitA.p[1] - 6]];
-  A.pitchSheet(C, path, 54, { tear: 0.42, ropes: 4, drips: 1, gobs: 3, w0: 0.8, col: { body: '#7c766a', core: '#ddd6c6', shade: '#2e2a24', foam: '#a8a294' } });
-  for (const [tt, off, rr] of [[0.42, 52, 8], [0.6, 74, 6], [0.78, 104, 9]]) { const q = [tip[0] + (hitB.p[0] - tip[0]) * tt, tip[1] + (hitB.p[1] - tip[1]) * tt + off - 30]; A.bead(C, q, rr, [0.3, 1], PASTE); }
-  // where it strikes: splats of matter on the cloak, a drip from each
-  A.onFoe(C, F, () => { P.splat(C, [hitA.p[0] + 22, hitA.p[1] + 2], 40, PASTE.body); P.splat(C, [hitB.p[0] + 18, hitB.p[1] + 6], 28, PASTE.body); });
-  A.bead(C, [hitA.p[0] + 10, hitA.p[1] + 50], 6, [0, 1], PASTE); A.bead(C, [hitB.p[0] + 6, hitB.p[1] + 44], 5, [0, 1], PASTE);
-  A.foeEyes(C, F);
-  require('fs').appendFileSync(dbg, `cauldron bn ${bn.d.toFixed(1)} bf ${bf.d.toFixed(1)} nf ${nf.map(Math.round)} ff ${ff.map(Math.round)} M ${M.map(Math.round)} Bt ${Bt.map(Math.round)} head ${R.bbox('head').map(Math.round)}\n`);
+  const C = hy.card('al_prima_materia', { land: [560, 420] }), L = [600, 500], r = PV.rng11(6), lit = '#ffc088';
+  A.cave(C, { L: [600, 470], fy: 508 }); PV.halo(C, [600, 480], 420, 0.6, '#ff9a4a');
+  const u = [-0.915, -0.4], h0 = [792, 312], P = t => [h0[0] + u[0] * t, h0[1] + u[1] * t], o = { at: [888, 396], scale: 1.02, mirror: true, hide: ['flask', 'apron'] }, R = A.fig(C, { torso: 14, head: 0, thigh_f: -20, thigh_n: 18 }, o, { n: P(0), f: P(96) }); K.lit(C, () => R.draw(), { dx: 7, dy: -5, rim: '#ffb070' });
+  // the foe, knees going, head up out of it
+  const F = { spine: [[262, 700], [258, 590], [252, 480], [262, 390], [280, 344]], k: 1.2, face: 1, head: -14, L: [620, 420], lit, eyes: 'wide', seed: 8, glow: 0.3, far: { el: [420, 420], wr: [462, 330], hand: 'open', sh: [320, 430] }, near: { el: [130, 520], wr: [84, 594], hand: 'open', sh: [206, 440] } }; const M = PV.cloak(C, F);
+  // the brew: from the hem of the heap up; the last lobes over the crown and down over the brow, the eyes left looking out
+  { const E = M.eyesAt, c = [(E[0][0] + E[1][0]) / 2, (E[0][1] + E[1][1]) / 2], X = (x, y) => [c[0] + x, c[1] + y], top = [X(44, -40), X(34, -84), X(-10, -124), X(-70, -122), X(-116, -80), X(-128, -10), X(-140, 60), X(-176, 130), X(-190, 210), X(-196, 300), X(-90, 330), X(40, 316), X(130, 290), X(126, 220), X(96, 160), X(74, 100), X(66, 50), X(20, 34), X(-34, 32), X(-50, 0), X(-40, -30), X(0, -34)];
+    A.sludgeMass(C, top, [[X(-128, 0), X(-92, 26), X(-52, 24)], [X(-84, -112), X(-40, -84), X(10, -92), X(30, -78)], [X(-120, -56), X(-86, -38), X(-52, -44)], [X(70, 84), X(30, 74), X(-30, 92), X(-66, 72)], [X(-150, 92), X(-104, 128), X(-46, 120)], [X(100, 160), X(56, 142), X(-10, 168), X(-60, 214)], [X(-186, 190), X(-140, 232), X(-86, 236), X(-50, 262)], [X(126, 240), X(74, 224), X(30, 252), X(-6, 296)]], { seed: 6, tongues: [[-160, 300, 60, 46], [-96, 316, 40, 40], [-20, 316, 54, 44], [60, 300, 70, 46], [112, 270, 80, 36], [70, 60, 60, 30], [120, 210, 50, 26]].map(([x, y, l, w]) => ({ p: X(x, y), L: l, w })) }); }
+  // the cauldron: iron, three-legged, the brew heaped in it, fire under
+  const cc = [598, 596]; C.raw(`<ellipse cx="${cc[0]}" cy="604" rx="220" ry="20" fill="#000" opacity="0.7" filter="url(#soft)"/>`); A.blazeAlong(C, [[470, 612], [540, 604], [600, 602], [670, 604], [730, 612]], 84, 50, { n: 26, seed: 8, lean: 0, stops: [[0, '#a8561a', '#e2872c', '#ffd27a', '#fff3cc'], [1, '#a8561a', '#e2872c', '#ffd27a', '#fff3cc']] });
+  for (const x of [-116, 0, 118]) A.tube(C, [[cc[0] + x * 0.8, 540], [cc[0] + x, 584], [cc[0] + x * 1.08, 622]], 26, 18, { col: '#3a3634', dark: '#0a0808', lite: '#c09070', w: 3.4 });
+  const v = A.lathe(C, [cc[0], 582], [[0, 70], [24, 132], [80, 168], [140, 164], [176, 142], [186, 160], [198, 158]], { e: 0.24, col: '#46413e', dark: '#0c0a0a', lite: '#c8b098', lx: 1, top: 'open', inside: '#2a2219', bounce: '#ff8a30', kb: 0.8, w: 5 }); A.seam(C, v, 150, { nr: 11, rr: 5, col: '#5a5450', lip: '#ffd0a0', groove: '#080606' });
+  for (const s of [-1, 1]) C.raw(`<path d="M${cc[0] + s * 158},${582 - 120}q${s * 40},6 ${s * 34},44t${s * -30},24" stroke="${INK}" stroke-width="16" fill="none"/><path d="M${cc[0] + s * 158},${582 - 120}q${s * 40},6 ${s * 34},44t${s * -30},24" stroke="#5a5450" stroke-width="8" fill="none"/>`);
+  { const id = 'br' + C.id_(), t = v.top; C.def(`<clipPath id="${id}"><path d="M${t.c[0] - t.rx * 0.95},${t.c[1]}V240H${t.c[0] + t.rx * 0.95}V${t.c[1]}A${t.rx * 0.95},${t.ry * 0.92} 0 0 1 ${t.c[0] - t.rx * 0.95},${t.c[1]}Z"/></clipPath>`); C.raw(`<g clip-path="url(#${id})">`); A.sludge(C, [[t.c[0], t.c[1] + 4, t.rx, t.ry * 1.05, 0], [t.c[0] - 70, t.c[1] - 8, 74, 26, -6], [t.c[0] + 60, t.c[1] - 2, 84, 24, 6]], { seed: 9 }); C.raw('</g>'); for (const [x, y, z] of [[-24, 6, 13], [92, 12, 9], [30, -12, 7]]) C.raw(`<ellipse cx="${t.c[0] + x}" cy="${t.c[1] + y}" rx="${z}" ry="${z * 0.7}" fill="#8a7c62" stroke="#241d14" stroke-width="2.6"/><path d="M${t.c[0] + x - z * 0.5},${t.c[1] + y - z * 0.2}q${z * 0.4},${-z * 0.4} ${z},0" stroke="#efe4c8" stroke-width="2.4" fill="none"/>`); }
+  PV.steamJet(C, [[620, 380], [650, 300], [610, 210], [650, 110]], 40, 70, { op: 0.34, seed: 5, col: '#d8ccb4', cool: '#8a7c68', hot: '#ffe8c8' });
+  // the paddle, tipped over its load; what is on it and what has just left it
+  PV.fbar(C, [P(-70), P(300)], 17, { pal: { base: '#7a5a38', dark: '#1e1208', lite: '#b48c5c', edge: '#ffd0a0' }, t: 5, grain: 5, seed: 5 }); { const n = [-u[1], u[0]], Q = (a, b) => { const p = P(a); return [p[0] + n[0] * b, p[1] + n[1] * b]; }; C.cel(smooth([Q(284, -10), Q(316, -34), Q(400, -40), Q(440, -26), Q(444, 22), Q(400, 36), Q(316, 32), Q(284, 10)], true, 0.5), '#8a6840', { w: 4.5, tone: 0.3, hatch: 0.2 }); C.raw(`<path d="M${Q(300, -20).map(f)}L${Q(430, -28).map(f)}" stroke="#ffe0b0" stroke-width="3" opacity="0.6"/>`); }
+  const b = P(384); { const X = (x, y) => [b[0] + x, b[1] + y]; A.sludgeMass(C, [X(64, 14), X(58, -26), X(20, -56), X(-30, -54), X(-70, -26), X(-80, 14), X(-64, 44), X(-30, 34), X(0, 44), X(34, 30)], [[X(-74, 0), X(-40, 14), X(-6, 6)], [X(56, -10), X(20, -14), X(-16, -34)]], { seed: 9, tongues: [{ p: X(-58, 34), L: 80, w: 44, dx: -10 }, { p: X(-24, 30), L: 130, w: 40, dx: -8 }, { p: X(10, 34), L: 60, w: 34 }] }); } A.gobs(C, [[b[0] - 60, b[1] + 130, 14, 1.7], [b[0] + 24, b[1] + 118, 9, 1.6], [b[0] - 96, b[1] + 60, 8, 2]], { body: '#5e523f', lite: '#d8c8a8', deep: '#241d14' });
+  R.top(['hand_f', 'hand_n']);
   return C.svg();
 };

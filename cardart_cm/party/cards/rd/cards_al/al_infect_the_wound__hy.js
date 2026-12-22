@@ -1,43 +1,29 @@
 'use strict';
-// Foul Basin. Chain: the alchemist heaves the basin of foul green water in both hands, tipping it over its far rim ->
-// the water leaves it in one thick green body -> it lands square on the open, bleeding gash in the foe's chest ->
-// the foulness goes into the wound: the blood running from it runs green (Apply 1 Toxin, plus 1 per Bleed).
-// Anchors: the basin is held by its cloth-draped rim in the rig's measured near fist, its far rim in the measured far
-// fist; the water starts at the low end of the basin's traced water (trace/al__al_infect_the_wound.json) and ends on
-// the gash; the gash is placed from the foe's own front outline; all that lies on the foe is clipped to the foe.
-// Layers: foe -> gash and its runs (clipped) -> eyes -> the alchemist -> basin -> both fists over its rims -> the thrown
-// water -> its burst on the gash -> green runs below it.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, poly, smooth, INK } = K;
-const FOUL = { body: '#7d9632', core: '#eef4b8', shade: '#34420f', foam: '#c3d184' };
+// Infect the Wound, "Foul Basin" (repair 2026-12-21). Seen over the foe's shoulder: a yard with a well, evening. The foe holds up a hurt arm, the
+// bandage half off and blood through it. Across from us he swings a wide basin with both hands -> the slop goes over the lip in a sheet, breaks into
+// gobs and strings and comes down on the open arm.
+// Layers: yard, well -> him, basin -> sheet -> foe from behind, its arm, bandage, blood -> what lands on it -> fists.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_infect_the_wound', { land: [760, 300] });
-  P.inkDefs(C);
-  const F = hy.foe(C, 'recoil', { at: [900, 612], h: 480 }), hit = A.lerp2(F.shoulder, F.front, 0.5), fr = F.outline.slice(0, 5).slice().sort((p, q) => p[1] - q[1]), frontAt = y => { for (let i = 0; i < fr.length - 1; i++) if (y >= fr[i][1] && y <= fr[i + 1][1]) return fr[i][0] + (fr[i + 1][0] - fr[i][0]) * (y - fr[i][1]) / (fr[i + 1][1] - fr[i][1]); return y < fr[0][1] ? fr[0][0] : fr[fr.length - 1][0]; };
-  // the gash: a long open cut slanting across the chest, a hand inside the foe's front edge, bleeding in three runs
-  const gc = [frontAt(hit[1]) + 46, hit[1] + 6], gu = [Math.cos(1.0), Math.sin(1.0)], gn = [-gu[1], gu[0]], G = (t, s) => [gc[0] + gu[0] * t + gn[0] * s, gc[1] + gu[1] * t + gn[1] * s];
-  A.onFoe(C, F, () => {
-    for (const [t, len, w] of [[30, 150, 4.2], [8, 96, 3.2], [-14, 190, 3.6]]) A.run(C, G(t, 3), len, w, A.WINE);
-    C.raw(`<path d="${smooth([G(-46, 0), G(-18, -9), G(16, -10), G(48, 0), G(16, 9), G(-18, 8)], true, 0.8)}" fill="#7a100a" stroke="#1c0403" stroke-width="2.4"/><path d="${smooth([G(-34, 0), G(-10, -4), G(14, -4), G(36, 0), G(12, 3), G(-10, 3)], true, 0.8)}" fill="#2a0504"/><path d="${smooth([G(-30, -6), G(-6, -11), G(22, -10)], false, 0.8)}" stroke="#f08070" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.85"/>`);
-  });
-  A.foeEyes(C, F);
-  // the alchemist from the thighs up, leaning into the heave
-  const scale = 1.08, at = [214, 470], base = { torso: 12, head: 2 }, o = { at, scale, hide: ['flask'], hand: 'hand_n' };
-  const bn = A.reach(C, base, 'n', [at[0] + 96, at[1] - 110], Object.assign({ bend: [-165, 0] }, o), { ua: [-180, 60, 4], fa: [-170, 40, 4] });
-  const R1 = A.hero(C, bn.pose, o), nf = R1.fist('n');
-  const id = 'al_infect_the_wound', H = A.hold(C, id, [1170, 440], [30, 440], nf, 15, 300, { skip: true, flip: true });
-  const bf = A.reach(C, bn.pose, 'f', H.at([640, 100]), o, { ua: [-90, 150, 4], fa: [-150, 60, 4] });
-  const R = A.hero(C, bf.pose, o);
-  R.put();
-  A.pin(C, id, H.ip, H.cp, H.a, H.s, { flip: true });
-  R.over(['hand_n', 'hand_f']);
-  // the water: it gathers at the low end of the basin, goes over the rim in one body and lands on the gash
-  const water = A.tracedAt(id, 'water', H), low = water.reduce((b, q) => (q[0] > b[0] ? q : b)), lip = H.at([34, 452]);
-  const wcl = 'fb' + C.id_(); C.def(`<clipPath id="${wcl}"><path d="${A.DL(water, true)}"/></clipPath>`);
-  C.raw(`<g clip-path="url(#${wcl})"><path d="${A.DL(water.map(q => A.lerp2(q, low, 0.3)), true)}" fill="${FOUL.body}" opacity="0.9"/><path d="${A.DL(water.map(q => A.lerp2(q, low, 0.3)).slice(0, 10))}" fill="none" stroke="${FOUL.core}" stroke-width="2.6" opacity="0.7" stroke-linecap="round"/></g>`);
-  const land = G(0, -4), gap = land[0] - lip[0];
-  A.slosh(C, [A.lerp2(low, lip, 0.4), lip, [lip[0] + gap * 0.3, lip[1] - 34], [lip[0] + gap * 0.62, lip[1] - 30 + (land[1] - lip[1]) * 0.4], [lip[0] + gap * 0.9, lip[1] + (land[1] - lip[1]) * 0.86], land], 92, { head: 0.66, fingers: 0, drops: 0, start: 0.22, tear: 2, endT: 1, col: FOUL });
-  A.burst(C, land, 70, { dir: -2.2, spread: 3.2, n: 6, drops: 3, heart: 0.26, sag: 0.6, col: FOUL });
-  A.onFoe(C, F, () => { for (const [t, len, w] of [[20, 120, 4], [-4, 170, 3.4]]) A.run(C, G(t, 12), len, w, FOUL); });
-  require('fs').appendFileSync(process.env.AL_DBG || '/dev/null', `basin reach n ${bn.d.toFixed(1)} f ${bf.d.toFixed(1)} nf ${nf.map(Math.round)} lip ${lip.map(Math.round)} land ${land.map(Math.round)}\n`);
+  const C = hy.card('al_infect_the_wound', { land: [560, 330] }), L = [620, 60], lit = '#f4e0ac', r = PV.rng11(5), SL = { body: '#6c6a2e', lite: '#d8d68c', deep: '#26260e' }, BD = { body: '#6c6a2e', core: '#d8d68c', shade: '#26260e' };
+  A.yard(C, {}); A.well(C, [676, 462], 0.86);
+  const bs = [778, 262], ba = -58, th = ba * Math.PI / 180, o = { at: [934, 378], scale: 0.98, mirror: true, hide: ['flask', 'apron'] }, B = (x, y) => [bs[0] + x * Math.cos(th) - y * Math.sin(th), bs[1] + x * Math.sin(th) + y * Math.cos(th)];
+  const R = A.fig(C, { torso: 20, head: -2, thigh_f: -40, shin_f: 24, thigh_n: 22, shin_n: 10 }, o, { n: B(66, -6), f: B(-30, 30) }); for (const q of ['foot_n', 'foot_f']) { const e = R.J(q); C.raw(`<ellipse cx="${f(e[0] - 10)}" cy="${f(e[1] + 14)}" rx="56" ry="9" fill="#000" opacity="0.5" filter="url(#soft)"/>`); } K.lit(C, () => R.draw());
+  // the basin: wide, shallow, tinned, rusted at the rim, slop still sliding out of it
+  C.g(`translate(${bs[0]},${bs[1]}) rotate(${ba})`, C2 => { const v = A.lathe(C2, [0, 34], [[0, 48], [10, 58], [44, 92], [52, 98]], { e: 0.42, col: '#7c7a70', dark: '#1e1c18', lite: '#e8e4d0', lx: 1, top: 'open', inside: '#3a3818', w: 4.4 }); C2.raw(`<ellipse cx="-14" cy="-16" rx="72" ry="28" fill="${SL.body}"/><path d="M-76,-12q40,-18 110,-10" stroke="${SL.lite}" stroke-width="4" fill="none" opacity="0.7"/>`); const rr = PV.rng11(3); for (let i = 0; i < 26; i++) { const q = v.at(30 + rr() * 20, -0.9 + rr() * 1.8); C2.raw(`<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="${f(3 + rr() * 8)}" ry="${f(2 + rr() * 4)}" fill="#7a4420" opacity="0.5"/>`); } });
+  const lip = B(-86, -30); A.seaSheet(C, [[lip[0] + 22, lip[1] - 16], [lip[0] - 30, lip[1] - 26], [626, 222], [566, 282], [540, 350]], 46, 40, Object.assign({ seed: 5, op: 0.97, edge: 0, dropCol: BD }, SL)); A.meltRopes(C, [{ p: [506, 340], L: 70, w: 26, dx: -12 }, { p: [528, 346], L: 132, w: 34, dx: -16 }, { p: [554, 342], L: 94, w: 28, dx: -6 }, { p: [576, 326], L: 60, w: 22 }, { p: [612, 250], L: 66, w: 20, dx: -4 }, { p: [648, 246], L: 80, w: 20, dx: -4 }], { col: SL.body, rim: null, lite: SL.lite, seed: 7 });
+  // the foe from behind, close to us, its bad arm up before it
+  const F = { spine: [[214, 860], [212, 700], [214, 560], [226, 440], [236, 384]], k: 1.62, face: 1, head: -4, rear: true, L, lit, seed: 8, glow: 0.3, near: { el: [392, 556], wr: [588, 474], hand: 'open', sh: [300, 490] }, far: { el: [70, 640], wr: [30, 700], hand: null, sh: [140, 520] } }; PV.cloak(C, F);
+  { const a = [392, 556], b = [588, 474], l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], n = [-u[1], u[0]], P2 = (t, w) => [a[0] + u[0] * l * t + n[0] * w, a[1] + u[1] * l * t + n[1] * w], hw = t => 53 - 13 * t;
+    // the linen: turns that sag and gap, one end hanging loose; the wound open between them
+    const wd = smooth([P2(0.36, -20), P2(0.48, -34), P2(0.64, -26), P2(0.72, -8), P2(0.62, 10), P2(0.46, 8)], true, 0.9);
+    for (const [t0, s, w] of [[0.18, 0.1, 0.13], [0.3, 0.07, 0.1], [0.76, 0.08, 0.12], [0.88, 0.06, 0.1]]) { const h = hw(t0) + 4, q = smooth([P2(t0 - w / 2, -h), P2(t0 + s * 0.4 - w / 2, 0), P2(t0 + s - w / 2, h), P2(t0 + s + w / 2, h), P2(t0 + s * 0.4 + w / 2, 0), P2(t0 + w / 2, -h)], true, 0.35); C.cel(q, '#cfc4a4', { w: 3.4, tone: 0.35, hatch: 0.12 }); C.raw(`<path d="M${P2(t0, -h + 6).map(f)}L${P2(t0 + s, h - 6).map(f)}" stroke="#6a5e44" stroke-width="2" opacity="0.6"/>`); }
+    C.raw(`<path d="${wd}" fill="#1a0504" stroke="#8a1c14" stroke-width="12" stroke-linejoin="round"/><path d="${wd}" fill="#6a120c" stroke="#c84a34" stroke-width="3"/><path d="M${P2(0.44, -18).map(f)}Q${P2(0.54, -14).map(f)} ${P2(0.64, -14).map(f)}" stroke="#ff9a80" stroke-width="3" fill="none" opacity="0.7" stroke-linecap="round"/>`); for (const [t, w, z] of [[0.32, 6, 20], [0.76, 2, 22], [0.22, -16, 12]]) { const q = P2(t, w); C.raw(`<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="${z}" ry="${z * 0.6}" fill="#8a1a12" opacity="0.7" transform="rotate(${f(Math.atan2(n[1], n[0]) * 57.3)} ${f(q[0])} ${f(q[1])})"/>`); }
+    const e = P2(0.2, 54), T = smooth([e, [e[0] + 18, e[1] + 40], [e[0] - 4, e[1] + 78], [e[0] + 16, e[1] + 120], [e[0] + 34, e[1] + 112], [e[0] + 18, e[1] + 76], [e[0] + 42, e[1] + 36], [e[0] + 26, e[1] - 6]], true, 0.8); C.cel(T, '#c4b896', { w: 3, tone: 0.35, hatch: 0.1 }); for (const [t, w, l2, z] of [[0.46, 12, 90, 7], [0.6, 14, 60, 6]]) PV.bleed(C, P2(t, w), l2, z, t * 9);
+    // the slop on it: a clinging mass over the wound, strings off its edge
+    const S = smooth([P2(0.42, -52), P2(0.58, -60), P2(0.76, -50), P2(0.86, -28), P2(0.72, -20), P2(0.7, 4), P2(0.58, -12), P2(0.5, 14), P2(0.42, -14), P2(0.32, -26)], true, 0.9); A.meltRopes(C, [{ p: P2(0.52, 4), L: 104, w: 30 }, { p: P2(0.7, -4), L: 84, w: 24 }, { p: P2(0.38, -20), L: 60, w: 20 }, { p: P2(0.62, -14), L: 150, w: 26 }], { col: SL.body, rim: SL.deep, lite: SL.lite, join: S, seed: 5, lw: 2 }); C.raw(`<path d="M${P2(0.46, -46).map(f)}Q${P2(0.6, -54).map(f)} ${P2(0.74, -42).map(f)}" stroke="${SL.lite}" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>`);
+  }
+  A.gobs(C, [[596, 180, 15, 2.6], [556, 214, 11, 2.4], [520, 262, 13, 2.2], [482, 330, 9, 2], [612, 330, 11, 1.8], [598, 392, 8, 1.7], [560, 170, 6, 2.6], [500, 214, 6, 2.4], [456, 400, 8, 1.8], [510, 440, 12, 1.7], [476, 452, 7, 1.6], [430, 500, 5, 1.6], [562, 462, 8, 1.6], [604, 448, 5, 1.6], [648, 200, 7, 2.8]], SL);
+  R.top(['hand_f', 'hand_n']);
   return C.svg();
 };

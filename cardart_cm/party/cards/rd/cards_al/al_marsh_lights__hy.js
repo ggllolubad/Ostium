@@ -1,67 +1,29 @@
 'use strict';
-// Marsh Lights (al_marsh_lights). Chain: in the fen, the alchemist leans on his crook staff, a lantern hanging from its
-// hook with its little door open -> out of it drift the marsh lights, pale cold green flames, one after another ->
-// each settles on a sick foe standing in the black fen water and burns there on its hood, guttering (Apply Volatile
-// Fire to every foe that has Toxin) -> their light lies in the water.
-// Stance STAFF (new): full figure, standing; near arm hanging; far fist at the chest on the upright staff planted
-// beside him.
-// Anchors: the floor (the fen's edge) at y = 590; his feet measured onto it; the far fist is solved to a point ahead of
-// his chest; the staff is drawn THROUGH the measured fist, its foot on the floor and its crook above his head; the
-// lantern hangs plumb from the crook's measured hook; the wisps' paths start at the lantern's open door and end on
-// each foe's measured crown, where its flame burns; the reflections lie in the pool under each flame.
-// Layers: the fen pool -> reflections of the flames -> floor shadows -> the foes -> their sores -> the flames on their
-// hoods -> foe eyes -> the alchemist -> the staff -> the lantern -> his far fist again -> the wisps in flight.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, INK, smooth, poly } = K;
+// Marsh Lights (repair 2026-12-21). A drowned marsh at night. He stands close to us with his back half turned, the tank on his shoulders, and holds
+// a hook-pole lantern out over the black water -> pale green will-o'-the-wisps come loose from it and drift across -> three foes wade among the
+// reeds at three depths: one alight along the shoulder and staring at it, one swatting, one turning away.
+// Layers: marsh -> far foe, reeds -> middle foe -> near foe -> wisps -> him, pole, lantern -> bank grass.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_marsh_lights', { land: [700, 200] });
-  P.inkDefs(C);
-  const dbg = process.env.AL_DBG || '/dev/null', r = C.r, floorY = 590;
-  // ---- the fen pool the foes stand in, and the foes
-  const xs = [620, 800, 980], hs = [360, 390, 350];
-  A.pool(C, [800, floorY + 8], 360, 22, { glow: '#8ae8b0', body: '#0e1a16', lit: '#3a5a4c' });
-  const FS = xs.map((x, i) => hy.foe(C, i === 1 ? 'stand' : 'stand', { at: [x, floorY + 14], h: hs[i] }));
-  // the reflections of the flames, broken by ripples
-  FS.forEach(F => { const x = F.head[0]; C.raw(`<ellipse cx="${f(x)}" cy="${f(floorY + 12)}" rx="26" ry="6" fill="#a8ffcc" opacity="0.45" filter="${A.blurF(C, 3)}"/><path d="M${f(x - 20)},${f(floorY + 10)}h40M${f(x - 12)},${f(floorY + 16)}h26" stroke="#c8ffe0" stroke-width="2" opacity="0.7"/>`); });
-  // their sickness: a swelling or two on each
-  FS.forEach((F, i) => { const y = F.chest[1] + 20 + i * 10, a = A.frontAt(F, y), b = A.frontAt(F, y, true); A.bubo(C, [a.p[0] + (b.p[0] - a.p[0]) * 0.4, y], 14 + (i % 2) * 4, { ripe: 0.4, lx: -1 }); });
-  // the flames burning on their hoods
-  FS.forEach((F, i) => A.wispFire(C, [F.top[0] + 2, F.top[1] + 14], 42, 74 + i * 8));
-  FS.forEach(F => A.foeEyes(C, F));
-  // ---- the alchemist at the left, leaning on the staff
-  const scale = 0.92, base = { head: 4, torso: 3 }, o0 = { scale, hide: ['flask'], hand: 'hand_f' };
-  const R00 = A.hero(C, base, Object.assign({ at: [180, 400] }, o0)), low = Math.max(R00.J('foot_n')[1], R00.J('foot_f')[1]) + 8;
-  const o = Object.assign({ at: [180, 400 + floorY - low] }, o0), R0 = A.hero(C, base, o), hip = R0.J('pelvis'), shf = R0.J('upperarm_f');
-  const bn = A.reach(C, base, 'n', [hip[0] - 2, hip[1] + 44], Object.assign({ bend: [-60, 0] }, o), { ua: [-180, 180, 6], fa: [-150, 150, 6] });
-  const bf = A.reach(C, bn.pose, 'f', [shf[0] + 92, shf[1] + 56], o, { ua: [-180, 180, 4], fa: [-170, 170, 4] });
-  const R = A.hero(C, bf.pose, o), ff = R.fist('f');
-  P.ground(C, hip[0] + 30, 210, floorY + 4, 0.55);
-  R.put();
-  // the staff: plumb through the fist, foot on the floor, crook above
-  const foot = [ff[0] + 4, floorY + 2], topY = 96, sx = t => foot[0] + (ff[0] - foot[0]) * (foot[1] - t) / Math.max(1, foot[1] - ff[1]);
-  const crk = [[sx(topY + 20), topY + 20], [sx(topY), topY - 4], [sx(topY) + 14, topY - 30], [sx(topY) + 40, topY - 36], [sx(topY) + 60, topY - 20], [sx(topY) + 62, topY + 2], [sx(topY) + 54, topY + 16]];
-  A.tube(C, [foot, [sx((foot[1] + topY) / 2), (foot[1] + topY) / 2], [sx(topY + 20), topY + 20]], 12, 11, { col: '#6a4a2a', dark: '#1e1008', lite: '#b08a5a', spec: '#f0dcc0', w: 2.6, bands: 10 });
-  A.tube(C, crk, 11, 9, { col: '#6a4a2a', dark: '#1e1008', lite: '#b08a5a', spec: '#f0dcc0', w: 2.6, bands: 10, cap: 'round' });
-  // the lantern hangs plumb from the hook's end by its ring
-  const hook = crk[crk.length - 1], ringC = [hook[0], hook[1] + 8], Lt = [hook[0], hook[1] + 12], lw = 48, lh = 68;   // the cap's tip sits in the ring
-  C.raw(`<circle cx="${f(ringC[0])}" cy="${f(ringC[1])}" r="8" fill="none" stroke="${INK}" stroke-width="5"/><circle cx="${f(ringC[0])}" cy="${f(ringC[1])}" r="8" fill="none" stroke="#7a7e84" stroke-width="2"/>`);
-  { const x = Lt[0], y = Lt[1];
-    C.raw(`<circle cx="${f(x)}" cy="${f(y + lh * 0.55)}" r="70" fill="#b8ffd8" opacity="0.3" filter="${A.blurF(C, 18)}"/>`);
-    // cap: a cone with a rim; body: four panes in an iron frame, the near-right pane swung open as a door
-    C.raw(`<path d="${poly([[x - lw * 0.6, y + 14], [x, y - 6], [x + lw * 0.6, y + 14]])}" fill="#3a3e44" stroke="${INK}" stroke-width="2.6"/><path d="M${f(x - lw * 0.62)},${f(y + 15)}h${f(lw * 1.24)}" stroke="${INK}" stroke-width="5"/><path d="M${f(x - 6)},${f(y + 2)}l8,4" stroke="#9aa0a6" stroke-width="2"/>`);
-    const gl = 'lg' + C.id_(); C.def(`<radialGradient id="${gl}" cx="0.5" cy="0.6" r="0.6"><stop offset="0" stop-color="#ffffff"/><stop offset="0.4" stop-color="#c8ffe0"/><stop offset="1" stop-color="#4ab87c"/></radialGradient>`);
-    C.raw(`<rect x="${f(x - lw / 2)}" y="${f(y + 16)}" width="${lw}" height="${lh - 22}" fill="url(#${gl})" stroke="${INK}" stroke-width="3"/><path d="M${f(x)},${f(y + 16)}v${lh - 22}" stroke="#2a2e34" stroke-width="3"/>`);
-    A.wispFire(C, [x - 8, y + lh - 10], 14, 22);
-    C.raw(`<path d="${poly([[x - lw * 0.56, y + lh - 6], [x + lw * 0.56, y + lh - 6], [x + lw * 0.4, y + lh + 4], [x - lw * 0.4, y + lh + 4]])}" fill="#3a3e44" stroke="${INK}" stroke-width="2.6"/>`);
-    // the open door: the right-hand pane swung out toward the foes on its hinge
-    C.raw(`<path d="${poly([[x + lw / 2, y + 16], [x + lw / 2 + 24, y + 22], [x + lw / 2 + 24, y + lh - 2], [x + lw / 2, y + lh - 6]])}" fill="#d8ffe8" fill-opacity="0.25" stroke="${INK}" stroke-width="2.6"/><path d="M${f(x + lw / 2 + 6)},${f(y + 24)}v${lh - 34}" stroke="#ffffff" stroke-width="1.6" opacity="0.6"/>`); }
-  require('../rig').rigFig(C, 'alchemist', bf.pose, { at: o.at, scale, rot: C.tilt, hide: o.hide, only: ['hand_f'] });
-  // ---- the marsh lights drifting out of the door to the foes, one after another, small and wavering
-  const door = [Lt[0] + lw / 2 + 26, Lt[1] + lh * 0.55];
-  // (one still leaving the door, two strung out on their way at different heights and sizes, each with a faint wake)
-  for (const [i, t, w2, h2, lift] of [[0, 0.18, 12, 20, 30], [1, 0.52, 18, 30, 90], [2, 0.38, 14, 24, 150]]) { const F = FS[i], end = [F.top[0], F.top[1] - 20], mid = [(door[0] + end[0]) / 2, Math.min(door[1], end[1]) - lift], Bz = tt => [(1 - tt) * (1 - tt) * door[0] + 2 * tt * (1 - tt) * mid[0] + tt * tt * end[0], (1 - tt) * (1 - tt) * door[1] + 2 * tt * (1 - tt) * mid[1] + tt * tt * end[1]];
-    const q = Bz(t), wk = [0.02, 0.06, 0.1, 0.14].map(d => Bz(Math.max(0, t - d)));
-    C.raw(`<path d="${smooth([...wk.reverse(), q], false, 0.8)}" stroke="#b8ffd8" stroke-width="4" fill="none" opacity="0.3" stroke-linecap="round" filter="${A.blurF(C, 2)}"/>`);
-    A.wispFire(C, [q[0], q[1] + h2 * 0.45], w2, h2); }
-  require('fs').appendFileSync(dbg, `marsh bn ${bn.d.toFixed(1)} bf ${bf.d.toFixed(1)} ff ${ff.map(Math.round)} hook ${hook.map(Math.round)} tops ${FS.map(F => F.top.map(Math.round))}\n`);
+  const C = hy.card('al_marsh_lights', { land: [470, 190] }), r = PV.rng11(6), lit = '#b8e0a0', LG = '#a8f0a0';
+  PV.marsh(C, { seed: 12, sky: ['#0e1618', '#3c5a50'], water: ['#36544a', '#070d0e'], tree: '#141e1c', gy: 318 }); C.raw('<rect x="-10" y="-10" width="1140" height="640" fill="#060c0c" opacity="0.36"/>'); PV.steamJet(C, [[1160, 330], [800, 322], [500, 330], [260, 326]], 26, 14, { op: 0.3, seed: 5, col: '#a8c4b0', cool: '#5a7a6a', hot: '#c8e0c8' });
+  const lamp = [452, 196], reeds = (x, y, k, n, sd) => { const q = PV.rng11(sd); for (let i = 0; i < n; i++) { const a = x + (q() - 0.5) * 120 * k, h = (70 + q() * 90) * k, b = (q() - 0.5) * 40 * k, d = `M${f(a)},${f(y + q() * 10 * k)}Q${f(a + b * 0.2)},${f(y - h * 0.6)} ${f(a + b)},${f(y - h)}`; C.raw(`<path d="${d}" stroke="#060a08" stroke-width="${f(6 * k)}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${q() < 0.5 ? '#4a5c40' : '#6a7c50'}" stroke-width="${f(3 * k)}" fill="none" stroke-linecap="round"/>`); if (q() < 0.45) C.raw(`<path d="M${f(a + b)},${f(y - h - 2)}l${f(b * 0.12)},${f(-24 * k)}" stroke="#060a08" stroke-width="${f(12 * k)}" stroke-linecap="round"/><path d="M${f(a + b)},${f(y - h - 2)}l${f(b * 0.12)},${f(-24 * k)}" stroke="#5a4428" stroke-width="${f(7.5 * k)}" stroke-linecap="round"/>`); } };
+  const wade = (x, y, w) => { for (const k of [1, 1.45, 2]) C.raw(`<ellipse cx="${x}" cy="${y}" rx="${w * k}" ry="${w * k * 0.17}" fill="none" stroke="#c0e8b8" stroke-width="${2.2 / k}" opacity="${0.5 / k}"/>`); C.raw(`<path d="M${x - w * 0.9},${y + 3}h${w * 1.8}v${w}h${-w * 1.8}Z" fill="#0e1b18" opacity="0.96"/>`); };
+  // will-o'-the-wisps: a pale heart in a soft lick of green, a thin tail back the way it came, its light lying on the water
+  const wisp = (p, k, a = 0, sd = 1) => { PV.halo(C, p, 62 * k, 0.75, '#58d060'); C.raw(`<g transform="translate(${f(p[0])},${f(p[1])}) rotate(${a}) scale(${k})">`); const q = PV.rng11(sd), L = Array.from({ length: 5 }, (_, i) => ({ b: [(i - 2) * 4.4, 9], a: -90 + (i - 2) * 9 + (q() - 0.5) * 14, L: 30 + q() * 30 - Math.abs(i - 2) * 8, w: 15, s: 7, ph: q() * 6 })); PV.flames(C, L, { cols: ['#2a7a3c', '#5cc468', '#b8f8a8', '#f8fff0'], glow: 0.3 }); C.raw('<ellipse cx="0" cy="6" rx="12" ry="11" fill="#f4fff0" opacity="0.92"/></g>'); };
+  const shine = (x, y, w) => { for (let i = 0; i < 5; i++) C.raw(`<path d="M${f(x - w * (1 - i * 0.16) + r() * 10)},${f(y + i * 7)}h${f(w * (1.7 - i * 0.3))}" stroke="#a8f0a0" stroke-width="2.4" opacity="${f(0.5 - i * 0.08)}" stroke-linecap="round"/>`); };
+  reeds(1070, 372, 0.6, 14, 4); reeds(640, 360, 0.5, 11, 8); reeds(900, 366, 0.45, 9, 14);
+  const FB = { spine: [[806, 440], [806, 400], [808, 352], [818, 316], [828, 300]], k: 0.42, face: 1, head: 8, L: [560, 280], lit, eyes: 'open', seed: 4, glow: 0.26, shadow: false, near: { el: [786, 352], wr: [772, 316], hand: 'open', sh: [806, 332] } }; PV.halo(C, [816, 340], 110, 0.4, '#5a8a68'); PV.cloak(C, FB); wade(806, 412, 46);
+  const FC = { spine: [[952, 520], [946, 456], [936, 390], [944, 330], [960, 304]], k: 0.64, face: -1, head: -8, L: [840, 220], lit, eyes: 'wide', seed: 9, glow: 0.26, shadow: false, near: { el: [866, 332], wr: [848, 258], hand: 'open', sh: [926, 356] }, far: { el: [1016, 356], wr: [1034, 420], hand: 'open', sh: [964, 350] } }; PV.halo(C, [946, 380], 170, 0.45, '#5a8a68'); PV.cloak(C, FC); wade(950, 474, 70);
+  reeds(1080, 486, 0.9, 12, 21);
+  const FA = { spine: [[642, 660], [640, 580], [632, 500], [644, 428], [660, 396]], k: 0.82, face: -1, head: 18, L: [560, 330], lit, eyes: 'wide', seed: 15, glow: 0.28, shadow: false, near: { el: [576, 540], wr: [560, 466], hand: 'open', sh: [616, 460] }, far: { el: [716, 520], wr: [748, 566], hand: 'open', sh: [668, 452] } }; PV.halo(C, [640, 480], 200, 0.45, '#5a8a68'); PV.cloak(C, FA); wade(642, 586, 88);
+  // alight: the green fire has caught along its shoulder
+  A.blazeAlong(C, [[648, 452], [676, 440], [706, 446], [726, 470]], 74, 34, { n: 15, seed: 4, lean: 8, stops: [[0, '#1e6a34', '#4cb85c', '#b0f4a0', '#f6fff0'], [1, '#1e6a34', '#4cb85c', '#b0f4a0', '#f6fff0']] });
+  // the drift of them, from the lantern outward
+  [[526, 262, 0.72, 30], [604, 322, 0.9, 14], [588, 220, 0.6, 26], [700, 248, 0.78, 18], [862, 330, 0.66, -8], [786, 196, 0.55, 20], [880, 226, 0.72, -20], [1040, 262, 0.62, 10]].forEach(([x, y, k, a], i) => wisp([x, y], k, a, 3 + i)); shine(604, 432, 40); shine(800, 470, 46); shine(1040, 440, 34); shine(520, 470, 40);
+  // him, close, cut by the frame
+  const o = { at: [150, 560], scale: 1.42, hide: ['flask'] }, gN = [296, 330], R = A.fig(C, { torso: 8, head: 4 }, o, { n: gN, f: [238, 420] }), u = [0.66, -0.75], PO = t => [gN[0] + u[0] * t, gN[1] + u[1] * t]; PV.halo(C, [470, 220], 260, 0.55, '#70d878'); K.lit(C, () => R.draw(), { dx: 7, rim: '#c8ffc0' });
+  PV.fbar(C, [PO(-190), PO(170)], 15, { pal: { base: '#6a5236', dark: '#1c130a', lite: '#a08458', edge: '#d8f0b0' }, t: 4, grain: 5, seed: 6 }); A.tube(C, [PO(166), PO(196), [PO(196)[0] + 26, PO(196)[1] + 2], [lamp[0] + 2, 194]], 9, 6, { col: '#5a5e58', dark: '#141614', lite: '#d8f0d0', w: 3 }); PV.cageLantern(C, [lamp[0] + 2, 190], 0.86, 8, { col: '#a8f890', glow: 200 }); C.raw('<ellipse cx="446" cy="262" rx="24" ry="33" fill="#4cc060" opacity="0.6" style="mix-blend-mode:hue"/>'); wisp([447, 262], 0.8, 0, 40); R.top(['hand_f', 'hand_n']);
+  PV.grassFront(C, { seed: 5, edge: [[-20, 596], [140, 600], [330, 608], [470, 622]], n: 70, lit: '#a8d090', dark: '#0a100c', h: 44 }); reeds(400, 640, 1.2, 10, 33);
   return C.svg();
 };

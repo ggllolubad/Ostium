@@ -1,44 +1,25 @@
 'use strict';
-// Toadstool (al_putrefaction). Chain: the alchemist has heaved a sod of rotten earth grown with toadstools two-handed
-// at a soaked foe -> it has burst on the foe's chest and stuck there, clods flying off it (Deal 2) -> the toadstools
-// stand out of the foe's cloak and the water it was soaked in has gone green with their rot, running down it (Water
-// turned to Toxin) -> the rot smoulders: fire licks up out of the burst sod (Apply 2 Fire).
-// Anchors: the sod (drawn: the cut-out's tan caps did not read as toadstools) sits on the foe's measured chest; the green wet is clipped to the
-// foe's outline from that point down; the clods fly out from the mound's mapped edge; the fire stands on the mound's
-// mapped top; the heave's trail runs from the measured fists to the mound.
-// Layers: foe -> the green wet and runs (clipped) -> eyes -> the sod and its toadstools -> the fire on it -> clods ->
-// the alchemist -> his trail.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), CK = require('../../card_kit'), { hy, f, poly, smooth, INK } = K;
+// Putrefaction, "Toadstool" (repair 2026-12-21). A wood at night, a rotting log. He squats by the log and blows spores off his open palm -> they
+// drift, smouldering orange, into the foe -> and the foe stoops, one hand to the ground, as brackets and caps break OUT of its back and shoulder
+// through split cloth: browns and sick greens, some torn, all sizes.
+// Layers: wood -> foe -> splits -> fungus, far to near -> log, him -> spores.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_putrefaction', { land: [800, 300] });
-  P.inkDefs(C);
-  const floorY = 598, dbg = process.env.AL_DBG || '/dev/null', r = C.r;
-  const F = hy.foe(C, 'recoil', { at: [850, 612], h: 474 }), hit = A.lerp2(F.chest, F.front, 0.25);
-  // the water it was soaked in, gone green with the rot: a wet sheet over the cloak from the hit down, runs below it
-  A.drench(C, F, [hit[0] + 20, hit[1] - 30], 190, { col: A.FEN, runs: 6, drips: 2, film: 0.42 });
-  // the sod, burst on its chest and stuck: a splat of black rotten earth against the cloak, crumbling at its edge, lit
-  // along its top; the toadstools standing out of it, each its own height and lean
-  const sod = CK.blob(r, hit, 62, 16, 0.42, 0.72, -0.3), H = { at: q => [hit[0] + (q[0] - 470) * 0.24, hit[1] + (q[1] - 880) * 0.24] };
-  C.raw(`<path d="${A.DL(CK.catmull(sod.concat([sod[0]]), 3), true)}" fill="#2e2016" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/><path d="${smooth(sod.filter(q => q[1] < hit[1]).sort((a2, b2) => a2[0] - b2[0]).map(q => [q[0], q[1] + 4]), false, 0.8)}" fill="none" stroke="#7a5e40" stroke-width="5" stroke-linecap="round" opacity="0.8"/>`);
-  for (let i = 0; i < 6; i++) { const q = [hit[0] + (r() - 0.5) * 80, hit[1] + (r() - 0.5) * 40]; C.raw(`<path d="${A.DL(CK.blob(r, q, 4 + r() * 4, 6, 0.5, 0.8), true)}" fill="#4a3624" stroke="#140c06" stroke-width="1"/>`); }
-  for (const [dx, dy, a2, h2, w2] of [[-30, -10, -118, 110, 68], [12, -18, -88, 150, 84], [40, 0, -58, 86, 56]]) A.toadstool(C, [hit[0] + dx, hit[1] + dy], a2, h2, w2);
-  // the rot smoulders: fire licking up out of the sod round the stalks' feet, orange, a little smoke
-  for (const [p, w, h] of [[[hit[0] - 40, hit[1] + 20], 34, 54], [[hit[0] + 34, hit[1] + 26], 40, 62]]) A.fireO(C, p, w, h, { n: 2, smoke: 0.25, drift: 0.3, embers: 4, bare: true });
-  // clods of earth flying off where it burst
-  for (const [q, dx, dy, k] of [[[40, 860], -70, -40, 1], [[90, 960], -60, 30, 0.8], [[900, 840], 50, -60, 0.9], [[760, 990], 40, 50, 0.7], [[400, 1000], -10, 70, 0.75]]) { const p = H.at(q), c = [p[0] + dx, p[1] + dy], b = CK.blob(r, c, 9 * k, 8, 0.5, 0.8);
-    C.raw(`<path d="${A.DL(b, true)}" fill="#3e2c1c" stroke="${INK}" stroke-width="2"/><path d="M${f(c[0] - 5 * k)},${f(c[1] - 4 * k)}q5,-4 10,-1" stroke="#8a6c4a" stroke-width="2" fill="none" stroke-linecap="round"/>`); }
-  A.foeEyes(C, F);
-  // the alchemist, whole, both arms out forward together at the end of the heave
-  const scale = 0.86, at = [236, floorY - 275 * scale], base = { torso: 16, head: 8, thigh_n: -16, thigh_f: 14 }, o = { at, scale, hide: ['flask'], hand: 'hand_n' };
-  const bn = A.reach(C, base, 'n', [470, 252], Object.assign({ bend: [-165, 0] }, o), { ua: [-180, 60, 4], fa: [-170, 40, 4] });
-  const bf = A.reach(C, bn.pose, 'f', [462, 226], o, { ua: [-120, 150, 4], fa: [-150, 60, 4] });
-  const R = A.hero(C, bf.pose, o), nf = R.fist('n'), ff = R.fist('f');
-  P.ground(C, at[0] + 10, 170, floorY + 4, 0.45);
-  R.put();
-  // the sod's flight: a few dry strokes from the fists toward the foe, and a crumb or two shed on the way
-  const mid = A.lerp2(nf, hit, 0.5), path = [[nf[0] + 30, nf[1] - 10], [mid[0], mid[1] - 60], [hit[0] - 120, hit[1] - 30]];
-  for (const [dy, w, op] of [[0, 5, 0.5], [16, 3.5, 0.35]]) P.dry(C, path.map(q => [q[0], q[1] + dy]), w, '#d8c8a8', { dry: 1, body: false, op, bristles: 3 });
-  for (const t of [0.45, 0.7]) { const q = A.lerp2(path[1], path[2], t); C.raw(`<path d="${A.DL(CK.blob(r, [q[0], q[1] + 14], 4.5, 7, 0.5, 0.8), true)}" fill="#3e2c1c" stroke="${INK}" stroke-width="1.6"/>`); }
-  require('fs').appendFileSync(dbg, `putrefaction bn ${bn.d.toFixed(1)} bf ${bf.d.toFixed(1)} nf ${nf.map(Math.round)} ff ${ff.map(Math.round)} hit ${hit.map(Math.round)} head ${R.bbox('head').map(Math.round)}\n`);
+  const C = hy.card('al_putrefaction', { land: [640, 300] }), L = [660, 200], r = PV.rng11(9), lit = '#d8d8a0';
+  PV.woods(C, { gy: 486, L: [640, 250], lit: '#a8b878', mist: '#4c5a40', dark: '#0e120d', seed: 8, near: [] }); PV.halo(C, [330, 260], 340, 0.4, '#98a868');
+  const F = { spine: [[230, 640], [214, 530], [230, 420], [300, 336], [382, 318]], w: [104, 100, 96, 96, 48], k: 1.18, face: 1, head: 24, L, lit, eyes: 'wide', seed: 7, glow: 0.28, near: { el: [430, 480], wr: [462, 584], hand: 'open', sh: [340, 400] }, far: { el: [470, 440], wr: [536, 520], hand: 'open', sh: [352, 372] } }, M = PV.cloakAt(C, F); PV.cloak(C, F);
+  A.clipTo(C, M.outline, () => A.rotPatch(C, [[170, 420, 30], [200, 350, 26], [250, 440, 22], [160, 520, 24]], { seed: 4, stalks: 0.8 }));
+  // where it breaks out: along the back's edge and over the shoulder, each through its own split, leaning the way it pushed
+  const ang = (i) => { const a = M.at(i, -1), b = M.at(i, -0.6); return Math.atan2(a[1] - b[1], a[0] - b[0]) * 180 / Math.PI; }, put = (i, o, fn, sp) => { const p = M.at(i, o), a = ang(i); if (sp) A.clothSplit(C, p, a + 90, sp, sp * 0.2); fn(p, a); }, BR = { col: '#7a5a3c', lite: '#d0ac7c', dark: '#22140c' }, GN = { col: '#66703c', lite: '#c4cc88', dark: '#1a2010' }, OC = { col: '#96703a', lite: '#ecc884', dark: '#2c1a0a' }, RD = { col: '#84392a', lite: '#d89070', dark: '#280e0a' };
+  put(12, -0.86, (p, a) => A.bracketFungus(C, p, a + 8, 62, {}), 0); put(9.4, -0.88, (p, a) => A.bracketFungus(C, p, a + 4, 78, { col: '#6e6a44', lite: '#d0cc98' }), 0); put(6.6, -0.9, (p, a) => A.bracketFungus(C, p, a, 54, {}), 0);
+  put(15, -0.8, (p, a) => A.capFungus(C, p, a + 82, 66, 74, Object.assign({ seed: 3, torn: 1 }, BR)), 60); put(18.4, -0.86, (p, a) => A.capFungus(C, p, a + 96, 100, 96, Object.assign({ seed: 5, bell: 0.5 }, OC)), 70); put(20.6, -0.7, (p, a) => A.capFungus(C, p, a + 74, 58, 48, Object.assign({ seed: 9, bell: 0.9 }, GN)), 44); put(22.4, -0.84, (p, a) => A.capFungus(C, p, a + 100, 82, 66, Object.assign({ seed: 12, torn: 1, bell: 0.7 }, GN)), 54); put(24, -0.8, (p, a) => A.capFungus(C, p, a + 88, 46, 38, Object.assign({ seed: 15, warts: 4 }, RD)), 34);
+  put(17, -0.42, (p, a) => A.capFungus(C, p, a + 92, 50, 54, Object.assign({ seed: 21, bell: 0.55 }, BR)), 56); put(20, -0.24, (p, a) => A.capFungus(C, p, a + 80, 38, 34, Object.assign({ seed: 24, bell: 0.9 }, OC)), 38); put(13.6, -0.3, (p, a) => A.capFungus(C, p, a + 96, 44, 40, Object.assign({ seed: 28, torn: 1 }, GN)), 44); put(15.6, -0.02, (p, a) => A.capFungus(C, p, a + 78, 30, 26, Object.assign({ seed: 31, bell: 0.8 }, BR)), 30); put(10.6, -0.5, (p, a) => A.bracketFungus(C, p, a + 20, 40, { col: '#8a7446', lite: '#e8d49c' }), 34); put(11.4, -0.06, (p, a) => A.capFungus(C, p, a + 90, 34, 30, Object.assign({ seed: 35, warts: 3 }, RD)), 30);
+  // the log he squats by, soft with rot, its own small crop on it
+  { const c = PV.curve([[640, 566], [820, 552], [1000, 556], [1150, 548]], 30), D = [...c.map(p => [p[0], p[1] - 34 + (r() - 0.5) * 8]), ...c.slice().reverse().map(p => [p[0], p[1] + 40 + (r() - 0.5) * 6])]; C.raw('<ellipse cx="900" cy="600" rx="300" ry="16" fill="#000" opacity="0.6" filter="url(#soft)"/>'); C.cel(smooth(D, true, 0.6), '#4e4230', { w: 4.5, tone: 0.45, hatch: 0.35 }); for (let i = 0; i < 40; i++) { const p = c[Math.floor(r() * 30)], o = -24 + r() * 56; C.raw(`<path d="M${f(p[0])},${f(p[1] + o)}q${f(16 + r() * 20)},${f(-4 + r() * 8)} ${f(40 + r() * 40)},0" stroke="${r() < 0.7 ? '#140f0a' : '#b8a878'}" stroke-width="2.6" fill="none" opacity="0.6"/>`); } const e = c[0]; C.raw(`<ellipse cx="${f(e[0] + 4)}" cy="${f(e[1] + 4)}" rx="20" ry="38" fill="#8a7450" stroke="${INK}" stroke-width="4"/><ellipse cx="${f(e[0] + 4)}" cy="${f(e[1] + 6)}" rx="11" ry="24" fill="#120c08"/>`); }
+  const o = { at: [872, 436], scale: 1.06, mirror: true, hide: ['flask', 'apron'] }, bp = { torso: 18, head: 6, thigh_f: -96, shin_f: 108, thigh_n: -30, shin_n: 108 }, R0 = A.fig(C, bp, o, {}), hb = R0.bbox('head'), palm = [hb[0] - 34, hb[1] + (hb[3] - hb[1]) * 0.86], R = A.fig(C, bp, o, { n: palm, f: [hb[0] + 10, hb[3] + 110] }); K.lit(C, () => R.draw());
+  A.capFungus(C, [742, 534], -8, 34, 40, Object.assign({ seed: 41 }, OC)); A.capFungus(C, [716, 540], 10, 22, 24, Object.assign({ seed: 43 }, GN)); A.capFungus(C, [1030, 524], 6, 40, 46, Object.assign({ seed: 45, torn: 1 }, BR));
+  // the spores off his palm: a fine brown sift with embers in it
+  C.raw(`<ellipse cx="${f(palm[0] - 16)}" cy="${f(palm[1] - 24)}" rx="26" ry="9" fill="#8a5a2c" stroke="${INK}" stroke-width="2.4"/>`); A.siftFan(C, [[palm[0] - 26, palm[1] - 26], [640, palm[1] - 60], [540, palm[1] - 40], [420, 220], [300, 250]], 12, 74, { seed: 6, n: 620, cinders: 46, op: 0.34, puff: '#a8784a', cols: ['#d8a060', '#8a5a34', '#e8c890', '#5a3a20'], big: 0.7 });
+  for (let i = 0; i < 26; i++) PV.fleck(C, [140 + r() * 260, 190 + r() * 200], 1.4 + r() * 2.4, [0.3, -1], 3);
   return C.svg();
 };

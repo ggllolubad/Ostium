@@ -13,7 +13,6 @@ module.exports = () => {
   // the metal: a cap over the back shoulder, sheeting down in tongues, thick beaded ends
   const hit = [796, 366], cap = smooth([[722, 372], [744, 360], [776, 362], [806, 364], [834, 380], [858, 406], [872, 440], [862, 462], [846, 440], [828, 432], [818, 452], [798, 466], [784, 436], [766, 424], [752, 442], [734, 420]], true, 0.9);
   A.molten(C, cap, [{ p: [790, 430], L: 140, w: 70, dx: -8 }, { p: [744, 410], L: 84, w: 40, dx: -16 }, { p: [826, 410], L: 92, w: 44, dx: 6 }, { p: [864, 410], L: 132, w: 36, dx: 14 }, { p: [812, 440], L: 56, w: 36 }], { seed: 11 });
-  for (const [x, y, H, W, n] of [[784, 566, 60, 18, 7], [742, 492, 44, 14, 6], [846, 512, 52, 14, 6]]) PV.blaze(C, [x, y], H, W, n, { char: false, seed: n + x });
   // him and the crucible on its tongs
   const o = { at: [262, 420], scale: 1.0, hide: ['flask'] }, cr = [690, 176], pv0 = [560, 214], ua = [0.96, -0.28], gN = [398, 262], gF = [462, 243], R = A.fig(C, { torso: 14, head: -4, apron: -10, thigh_n: 12, thigh_f: -24, shin_f: 12 }, o, { n: gN, f: gF });
    for (const q of ['foot_n', 'foot_f']) { const e = R.J(q); C.raw(`<ellipse cx="${f(e[0] + 10)}" cy="${f(Math.min(604, e[1] + 14))}" rx="54" ry="9" fill="#000" opacity="0.55" filter="url(#soft)"/>`); }
@@ -27,8 +26,8 @@ module.exports = () => {
   A.tube(C, [[352, 280], [gN[0] + 4, gN[1] + 10], [gF[0] + 4, gF[1] + 8], pv0, [600, 236], [640, 250], [690, 246]], 13, 11, Object.assign({ w: 3 }, IR)); PV.rivet ? C.raw(`<circle cx="${pv0[0]}" cy="${pv0[1] + 3}" r="10" fill="#6a625a" stroke="${INK}" stroke-width="3"/><circle cx="${pv0[0] - 3}" cy="${pv0[1]}" r="3" fill="#ffe0b0"/>`) : 0;
   R.top(['hand_f', 'hand_n']);
   // arcs where it meets the wet cloth: few, short, sharp
-  const arc = (a, b, s) => { const q = [a], n = 5; for (let i = 1; i < n; i++) { const t = i / n; q.push([a[0] + (b[0] - a[0]) * t + (r() - 0.5) * s, a[1] + (b[1] - a[1]) * t + (r() - 0.5) * s]); } q.push(b); const d = 'M' + q.map(p => p.map(f).join(',')).join('L'); C.raw(`<path d="${d}" stroke="#6a8aff" stroke-width="10" fill="none" opacity="0.5" filter="url(#soft)"/><path d="${d}" stroke="#bcd0ff" stroke-width="4.4" fill="none" stroke-linejoin="round"/><path d="${d}" stroke="#ffffff" stroke-width="2" fill="none" stroke-linejoin="round"/>`); };
-  arc([742, 480], [694, 520], 22); arc([846, 420], [896, 382], 24); arc([770, 440], [716, 420], 22); arc([862, 500], [906, 540], 22); arc([836, 304], [880, 270], 20);
+  const bolt = (a, b, s, w) => { const q = [a], n = 6; for (let i = 1; i < n; i++) { const t = i / n; q.push([a[0] + (b[0] - a[0]) * t + (r() - 0.5) * s, a[1] + (b[1] - a[1]) * t + (r() - 0.5) * s]); } q.push(b); const d = 'M' + q.map(p => p.map(f).join(',')).join('L'); C.raw(`<path d="${d}" stroke="#6a8aff" stroke-width="${w * 4}" fill="none" opacity="0.45" filter="url(#soft)"/><path d="${d}" stroke="#c4d6ff" stroke-width="${w}" fill="none" stroke-linejoin="round"/><path d="${d}" stroke="#ffffff" stroke-width="${w * 0.45}" fill="none"/>`); return q; };
+  for (const [a, b, c] of [[[738, 418], [690, 478], [712, 500]], [[868, 452], [884, 508], [858, 520]], [[756, 470], [724, 540], [752, 552]], [[838, 470], [822, 548], [846, 566]]]) { const q = bolt(a, b, 16, 2.8); bolt(q[3], c, 10, 1.7); PV.halo(C, a, 16, 0.8, '#dfe8ff'); C.raw(`<circle cx="${b[0]}" cy="${b[1]}" r="3" fill="#eaf0ff"/>`); }
   for (let i = 0; i < 16; i++) { const a = -Math.PI * r(), k = 40 + r() * 90; PV.fleck(C, [hit[0] + Math.cos(a) * k, hit[1] - 10 + Math.sin(a) * k * 0.8], 2 + r() * 2.6, [Math.cos(a), Math.sin(a)]); }
   PV.flipCard(C); return C.svg();
 };

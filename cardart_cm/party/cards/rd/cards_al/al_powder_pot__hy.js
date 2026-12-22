@@ -1,33 +1,28 @@
 'use strict';
-// Powder Pot. Chain: the alchemist has thrown the black pot of powder, its fuse burnt down, and stands braced back
-// from it, arms down -> it has gone off at the feet of the two foes in front: the pot bursts apart, its sherds and its
-// fused neck flying -> the blast of fire and powder smoke takes both foes (Deal 3 and 1 Fire to ranks 1 and 2).
-// Anchors: the blast is placed FROM the front foe's own front outline (at its foot); the fire on each foe stands on
-// that foe's outline; the line of the throw starts at the rig's measured far fist.
-// Layers: rear foe -> front foe -> smoke -> the blast -> fire on each foe -> sherds and the neck -> the alchemist.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, poly, smooth, INK } = K;
+// Powder Pot (repair 2026-12-21). An open road at dusk. A clay pot of powder has gone off on the ground between two foes -> a round flash, thick torn
+// smoke, clay sherds, short uneven flame -> one is thrown over backward, one is flung round and down. Near us he has got behind an overturned
+// cart, down on one knee with an arm over his helmet.
+// Layers: sky, hills, road -> smoke -> foes -> flash, flame, sherds -> him -> cart, wheel.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_powder_pot', { land: [720, 400] });
-  P.inkDefs(C);
-  const F2 = hy.foe(C, 'cower', { at: [966, 612], h: 430, back: true });
-  const F1 = hy.foe(C, 'recoil', { at: [770, 612], h: 452 }), b = [F1.front[0] - 6, 560];
-  P.puffs(C, [b[0] + 10, b[1] - 60], 330, { w: 96, n: 8, drift: 0.16, col: '#5a534c', shade: '#1c1814', op: 0.8 });
-  C.glow(b[0], b[1] - 60, 230, '#ffe9a8', 0.8);
-  A.fire(C, [b[0] + 10, b[1] + 40], 300, 300, { n: 7, smoke: 0.7, drift: 0.12, embers: 26 });
-  A.fire(C, [F1.chest[0] + 10, F1.chest[1] + 90], 70, 130, { n: 3, smoke: 0, drift: 0.3, embers: 5, bare: true });
-  A.fire(C, [F2.front[0] + 10, F2.front[1] + 120], 70, 130, { n: 3, smoke: 0, drift: 0.3, embers: 5, bare: true });
-  // the flash of it: hard bright rays out of the heart of the blast, uneven
-  for (let i = 0; i < 14; i++) { const a = -Math.PI * (0.04 + 0.92 * (i + C.r() * 0.6) / 14), d0 = 70 + C.r() * 40, d1 = 190 + C.r() * 170; C.line(`M${f(b[0] + Math.cos(a) * d0)},${f(b[1] - 60 + Math.sin(a) * d0)}L${f(b[0] + Math.cos(a) * d1)},${f(b[1] - 60 + Math.sin(a) * d1)}`, { w: 2 + C.r() * 4, col: '#ffe9a8', op: 0.55 }); }
-  A.foeEyes(C, F1); A.foeEyes(C, F2, 0.6);
-  // the pot blown apart: its neck and fuse going up whole, three sherds of its black belly out of the fire
-  const id = 'al_powder_pot';
-  A.shard(C, id, [[250, -10], [470, -10], [520, 200], [600, 330], [400, 380], [240, 330], [200, 200]], [360, 200], [b[0] - 60, b[1] - 330], -34, 0.2, { body: '#8a6a50', band: 16, filter: null });
-  for (const [dx, dy, a, k, v] of [[-200, -150, -20, 1.7, 0], [150, -290, 60, 1.4, 1], [-150, -30, 110, 1.2, 2]]) A.sherd(C, [b[0] + dx, b[1] + dy], a, k, { v, glaze: '#34302e', clay: '#8a6a50', band: '#5c5650' });
-  // the alchemist, braced back from it
-  const scale = 0.88, at = [200, 598 - 262 * scale], pose = { torso: -12, head: -8, thigh_f: -22, shin_f: 12, thigh_n: 16, shin_n: 4, upperarm_f: 132, forearm_f: 34, upperarm_n: 14, forearm_n: -8 }, o = { at, scale, hide: ['flask'], hand: 'hand_f' };
-  const R = A.hero(C, pose, o), fist = R.fist('f');
-  P.dry(C, A.arc([fist[0] + 20, fist[1] - 30], [b[0] - 40, b[1] - 40], 210, 9), 5, C.pal[3], { dry: 1, body: false, op: 0.4, bristles: 3 });
-  P.ground(C, at[0] + 10, 150, 600, 0.45);
-  R.put();
+  const C = hy.card('al_powder_pot', { land: [360, 400] }), L = [350, 420], r = PV.rng11(8), lit = '#ffd098', D = q => 'M' + q.map(p => p.map(f).join(',')).join('L') + 'Z';
+  PV.nightSky(C, { moon: null, stars: 6, hor: 360, top: '#2a2a34', low: '#b07a50', glow: '#ffd0a0', clouds: 9, seed: 5, roofs: [[[-10, 380], [-10, 300], [160, 276], [380, 306], [620, 268], [860, 300], [1130, 262], [1130, 380]], [[-10, 380], [-10, 340], [240, 326], [520, 348], [820, 324], [1130, 344], [1130, 380]]], tone: ['#4a3a38', '#34282a'] });
+  PV.turf(C, { gy: 356, L: [360, 400], lit: '#c89a60', mid: '#4e4030', seed: 6 });
+  C.def('<linearGradient id="rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a48"/><stop offset="1" stop-color="#4a3626"/></linearGradient>'); C.raw(`<path d="${smooth([[560, 356], [600, 356], [640, 400], [760, 480], [980, 640], [-160, 640], [120, 500], [380, 410]], true, 0.4)}" fill="url(#rd)" opacity="0.95"/>`); for (const q of [[[570, 360], [440, 420], [220, 510], [-20, 610]], [[590, 360], [600, 430], [640, 520], [720, 630]]]) C.raw(`<path d="${smooth(q, false)}" stroke="#2a1c12" stroke-width="13" fill="none" opacity="0.5" filter="url(#soft)"/><path d="${smooth(q, false)}" stroke="#d8a870" stroke-width="2" fill="none" opacity="0.4"/>`);
+  const c = [350, 486]; PV.halo(C, [c[0], c[1] - 70], 420, 0.85, '#ffb050');
+  // smoke, thick and torn, rolling up and out of it
+  const SM = { body: '#6a5e54', shade: '#241e1c', lite: '#a08670', edge: '#1a1412', op: 0.96, tear: 22 }; A.gasRoll(C, [[340, 430], [300, 340], [250, 250], [230, 150], [280, 50], [330, -30]], 70, 130, Object.assign({ seed: 5, n: 34 }, SM)); A.gasRoll(C, [[360, 430], [400, 330], [440, 240], [430, 150], [400, 60]], 60, 110, Object.assign({ seed: 9, n: 28 }, SM));
+  const F1 = { spine: [[246, 520], [196, 500], [146, 456], [112, 394], [102, 360]], k: 0.8, face: 1, head: -34, L, lit, eyes: 'wide', seed: 5, glow: 0.34, shadow: false, near: { el: [176, 356], wr: [206, 282], hand: 'open', sh: [130, 412] }, far: { el: [52, 440], wr: [18, 500], hand: 'open', sh: [106, 414] } }, F2 = { spine: [[462, 520], [508, 486], [552, 436], [596, 404], [626, 400]], k: 0.78, face: 1, head: 30, L, lit, eyes: 'shut', seed: 12, glow: 0.34, shadow: false, near: { el: [612, 490], wr: [668, 530], hand: 'open', sh: [578, 440] }, far: { el: [556, 340], wr: [524, 268], hand: 'open', sh: [574, 400] } }; C.raw('<ellipse cx="190" cy="556" rx="130" ry="15" fill="#000" opacity="0.5" filter="url(#soft)"/><ellipse cx="560" cy="552" rx="130" ry="14" fill="#000" opacity="0.5" filter="url(#soft)"/>'); PV.cloak(C, F1); PV.cloak(C, F2);
+  // the flash: round, white at the heart; short flame thrown out of it low and uneven
+  C.def('<radialGradient id="fsh"><stop offset="0" stop-color="#fffdf0"/><stop offset="0.3" stop-color="#ffefb0"/><stop offset="0.55" stop-color="#ffb84a" stop-opacity="0.9"/><stop offset="0.8" stop-color="#e87a24" stop-opacity="0.45"/><stop offset="1" stop-color="#d8601a" stop-opacity="0"/></radialGradient>'); C.raw(`<circle cx="${c[0]}" cy="${c[1] - 62}" r="146" fill="url(#fsh)"/>`);
+  A.blazeAlong(C, [[262, 520], [310, 510], [350, 500], [400, 510], [446, 522]], 96, 56, { n: 22, seed: 7, lean: 0, stops: [[0, '#a8561a', '#e2872c', '#ffd27a', '#fff3cc'], [1, '#a8561a', '#e2872c', '#ffd27a', '#fff3cc']] });
+  C.raw(`<ellipse cx="${c[0]}" cy="536" rx="150" ry="16" fill="#120a06" opacity="0.6" filter="url(#soft)"/>`); for (const [x, y, a, k, v] of [[238, 330, 30, 0.66, 0], [300, 250, 80, 0.56, 1], [412, 236, 200, 0.7, 2], [474, 340, 140, 0.6, 0], [500, 262, 20, 0.44, 1], [212, 430, 300, 0.5, 2], [360, 190, 110, 0.42, 0], [330, 552, 10, 0.6, 1], [412, 560, 190, 0.52, 2], [270, 560, 80, 0.4, 0]]) A.sherd(C, [x, y], a, k, { v, glaze: '#8a5a3a' });
+  for (let i = 0; i < 40; i++) { const a = -Math.PI * r(), k = 100 + r() * 210; PV.fleck(C, [c[0] + Math.cos(a) * k, c[1] - 50 + Math.sin(a) * k * 0.9], 1.4 + r() * 3, [Math.cos(a), Math.sin(a)], 3 + r() * 5); }
+  // him, near us, down behind the cart
+  const o = { at: [1016, 446], scale: 1.06, mirror: true, hide: ['flask', 'apron'] }, R0 = A.fig(C, { torso: 30, head: 14, thigh_f: -92, shin_f: 104, thigh_n: 4, shin_n: 88 }, o, {}), hb = R0.bbox('head'), R = A.fig(C, { torso: 30, head: 14, thigh_f: -92, shin_f: 104, thigh_n: 4, shin_n: 88 }, o, { n: [hb[0] + 62, hb[1] + 4], f: [hb[0] - 6, hb[3] + 70] }); K.lit(C, () => R.draw(), { rim: '#ffb870' });
+  // the cart on its side: its bed of planks toward the blast, a wheel in the air, a shaft along the ground
+  const w = { pal: { base: '#6a4a30', dark: '#1c1008', lite: '#a87c50', edge: '#ffc890' }, t: 8, grain: 8 }; PV.fbar(C, [[640, 596], [900, 572]], 22, Object.assign({ seed: 2 }, w)); const T = [[676, 330], [852, 306], [886, 600], [700, 612]]; C.raw(`<path d="${D(T)}" fill="#2c1c10" stroke="${INK}" stroke-width="5"/>`); for (let i = 0; i < 6; i++) { const t0 = i / 6 + 0.01, t1 = (i + 1) / 6 - 0.01, a = (t, z) => [T[0][0] + (T[1][0] - T[0][0]) * t + ((T[3][0] - T[0][0]) + ((T[2][0] - T[1][0]) - (T[3][0] - T[0][0])) * t) * z, T[0][1] + (T[1][1] - T[0][1]) * t + ((T[3][1] - T[0][1]) + ((T[2][1] - T[1][1]) - (T[3][1] - T[0][1])) * t) * z]; C.cel(D([a(t0, i % 2 ? -0.03 : 0), a(t1, i % 2 ? -0.02 : 0.02), a(t1, 1), a(t0, 1)]), `rgb(${[106, 76, 48].map(v => Math.round(v * (1.1 - i * 0.09)))})`, { w: 3, tone: 0.25, hatch: 0.16 }); }
+  PV.fbar(C, [[664, 392], [872, 368]], 18, Object.assign({ seed: 3 }, w)); PV.fbar(C, [[678, 528], [886, 512]], 18, Object.assign({ seed: 4 }, w)); C.raw(`<path d="${D([[676, 330], [664, 336], [688, 612], [700, 612]])}" fill="#ffb860" opacity="0.7"/>`); PV.cartWheel(C, [694, 246], 84, { dark: false }); PV.fbar(C, [[694, 246], [724, 390]], 20, Object.assign({ seed: 6 }, w)); C.raw(`<circle cx="694" cy="246" r="15" fill="#4a3a2c" stroke="${INK}" stroke-width="4"/>`);
+  R.top(['hand_n']);
   return C.svg();
 };
