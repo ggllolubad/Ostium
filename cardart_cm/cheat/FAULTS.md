@@ -83,6 +83,10 @@ sheets, render with rb.sh pr pr_<calling>) before planning a card.
 - Two cards of one calling with the same layout (cover at the left, the foe at the right) read as a repeat even if the
   stance code differs.
 
+> **ON HOLD (Cole, 2026-12-22 07:33): he never asked for morbid imagery to be taken out of the card art. The bans on nooses, gallows, ropes, bound, hauled, branded, executed or
+> tortured foes were Claude's own decision during the overnight run, not his. Do not apply them, and do not restage or tone down any card for them, until he rules.
+> The versions from before the run are in the game repo at c9ea4866 (assets/art/cards/<id>.jpg). Pictures in sheets/bplus_*.md rewritten for these bans: see git history before 04:26, 12-22.**
+
 ## 11. Crude readings (2026-12-22): automatic "do not ship"
 Look at every card at 117 px for a staging someone could snigger at. Three got through before this rule. Nobody stands or kneels directly behind a bent, crawling or
 hunched figure; no face at another figure's hip or rear; no stream, spout or held object that starts at hip or lap height; no single arc of liquid from a standing man.

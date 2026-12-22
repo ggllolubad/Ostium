@@ -7,6 +7,10 @@
 > logical groups; prune after every shipment. Report only big milestones.
 
 
+> **ON HOLD (Cole, 2026-12-22 07:33): he never asked for morbid imagery to be taken out of the card art. The bans on nooses, gallows, ropes, bound, hauled, branded, executed or
+> tortured foes were Claude's own decision during the overnight run, not his. Do not apply them, and do not restage or tone down any card for them, until he rules.
+> The versions from before the run are in the game repo at c9ea4866 (assets/art/cards/<id>.jpg). Pictures in sheets/bplus_*.md rewritten for these bans: see git history before 04:26, 12-22.**
+
 ## 0000. Session 7 (2026-12-21/22, overnight): where it stands (end of session 7, 06:20 PT, 12-22)
 - DONE and live: every B and C card of every calling; the ALCHEMIST, the BULWARK and the DUELIST are finished; sheets/urgent.md and sheets/urgent2.md (cards that recalled lynching, slavery,
   a gas chamber or were crude) are finished; Hexweaver batch hx-b1.
