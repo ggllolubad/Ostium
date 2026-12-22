@@ -1,37 +1,23 @@
 'use strict';
-// Flint. Close, breast up: the flint lying on his open near palm, his far fist bringing the steel down across it.
-// Chain: the elementalist strikes his steel down the flint's edge -> a shower of sparks leaps from the blow -> they fly
-// out over the whole line of foes -> each spark that lands sets the ink on a foe's breast flaring (the attuned course to
-// every foe, then a Volatile of another).
-// Anchors: the flint lies on his near palm (the stone's own image point); the steel's tip is on the flint's edge (image
-// points of both) and its butt in his far fist; every spark starts at that contact and ends on a foe's ink, which is on
-// the foe's measured breast.
-// Layers: far foes and their ink; hero; flint; his palm's fingers over the stone; steel; his fist over it; sparks; flares.
-const K = require('../r2kit'), P = require('../r2parts'), EL = require('../parts_el'), FX = require('../../element_fx'), { hy, f, poly, smooth } = K;
-module.exports = () => {
-  const id = 'el_chain_of_ink', C = hy.card(id, { land: [640, 300], course: 'fire' });
-  P.inkDefs(C);
-  const Fs = [hy.foe(C, 'recoil', { at: [800, 608], h: 400 }), hy.foe(C, 'stand', { at: [930, 604], h: 380, back: true }), hy.foe(C, 'stand', { at: [1046, 600], h: 350, back: true })];
-  const inks = Fs.map((F, i) => EL.onFoe(F, 0.6, 0.4));
-  Fs.forEach((F, i) => EL.inFoe(C, F, () => EL.inkBlot(C, inks[i], 20 - i * 2, 'fire', { runs: 1 + (i % 2), a: i * 40 })));
-  const sc = 1.9, at = [120, 760], o = { hide: ['sign', 'book'], hand: 'hand_n' };
-  let pose = { torso: 8, head: 4, thigh_n: -10, shin_n: 12, thigh_f: 10, hand_n: 74, hand_f: -30 };
-  pose = EL.reachPt(C, pose, at, sc, o, '_n', R0 => R0.palm(), [440, 506], { sh: [-70, 10], el: [40, 130] }).pose;
-  const pm = EL.hero(C, pose, at, sc, o).palm(), s = 0.25, cI = [420, 300], T = q => P.pinAt(cI, [pm[0] + 6, pm[1] - 26], -8, s, q), hit = T([700, 96]);
-  // the steel: the cut-out's own striker, its point on the flint's upper edge, its butt up and back in his fist
-  const tI = [955, 404], bI = [1236, 356], sL = 0.42, ang = -58, butt = [hit[0] + Math.cos(ang * Math.PI / 180) * Math.hypot(bI[0] - tI[0], bI[1] - tI[1]) * sL, hit[1] + Math.sin(ang * Math.PI / 180) * Math.hypot(bI[0] - tI[0], bI[1] - tI[1]) * sL];
-  pose = EL.reachPt(C, pose, at, sc, o, '_f', R0 => R0.grip(), [butt[0] + 10, butt[1] - 30], { sh: [-150, -40], el: [0, 72] }).pose;
-  const R = EL.hero(C, pose, at, sc, o), g = R.grip(), sa = Math.atan2(g[1] - hit[1], g[0] - hit[0]) * 180 / Math.PI - Math.atan2(bI[1] - tI[1], bI[0] - tI[0]) * 180 / Math.PI, ss = Math.max(0.62, Math.hypot(g[0] - hit[0], g[1] - hit[1]) / Math.hypot(bI[0] - tI[0], bI[1] - tI[1]));   // the steel runs on through his fist and out above it
-  R.put();
-  EL.pinPart(C, id, cI, [pm[0] + 6, pm[1] - 26], -8, s, [[-10, -10], [900, -10], [900, 546], [-10, 546]]);
-  R.over(['hand_n']);
-  EL.pinPart(C, id, tI, hit, sa, ss, [[930, 300], [1270, 300], [1270, 460], [930, 460]]);
-  R.over(['hand_f']);
-  for (const k of [0, 1]) P.dry(C, [[g[0] + 8 + k * 16, g[1] - 80 - k * 6], [g[0] + 2 + k * 12, g[1] - 40 - k * 4]], 5, C.pal[3], { dry: 1, op: 0.5, bristles: 3, body: false });   // the blow coming down
-  // the sparks: a hot flash at the contact, then each spark's own arc out to a foe's ink (and a few that fall short)
-  C.glow(hit[0], hit[1], 60, '#ffd890', 0.95); EL.glow(C, hit, 110, 'fire', 0.6);
-  inks.forEach((q, i) => { const pts = [], ap = [(hit[0] + q[0]) / 2, Math.min(hit[1], q[1]) - 70 - i * 34]; for (let k = 0; k <= 8; k++) { const t = k / 8; pts.push([(1 - t) ** 2 * hit[0] + 2 * t * (1 - t) * ap[0] + t * t * q[0], (1 - t) ** 2 * hit[1] + 2 * t * (1 - t) * ap[1] + t * t * (q[1] - 6)]); }
-    EL.spark(C, pts.slice(2), { w: 6 - i }); C.raw(FX.impact(C.r, 'fire', [q[0] + 2, q[1] - 22], 30 - i * 4, { dir: [1, -0.4] })); });
-  for (const [dx, dy, L, w] of [[60, -60, 40, 4], [96, -20, 34, 3], [70, 30, 30, 3.4], [130, -70, 28, 2.6], [40, -96, 30, 3]]) EL.spark(C, [[hit[0] + dx * 0.25, hit[1] + dy * 0.25], [hit[0] + dx * 0.7, hit[1] + dy * 0.7 - 6], [hit[0] + dx + L * 0.5, hit[1] + dy + L * 0.2]], { w });
+// Flint (repair 2026-12-21). Down a mine gallery: near us at the right he cracks two big flints together at arm's length -> the course leaps from the stroke to the first foe, from it across the gallery to the second,
+// and from that to a third far down the rails. Near one doubled up, second flung against the props, third turning to run.
+// Anchor: the stroke. Layers, far to near: gallery -> third foe -> leap -> second foe -> leap -> first foe -> leap -> him, flints, fists.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), { hy, f, smooth } = K;
+module.exports = (course = 'fire') => {
+  const C = hy.card('el_chain_of_ink', { land: [430, 300], course }), [c0, c1, c2, cl] = M.CC[course], c = E.mineGallery(C, {}), kk = z => c.s(z) * 1.8 / 490;
+  const pC = c.P(-0.52, 0, 6.0), pB = c.P(-1.02, 0, 2.35), pA = c.P(0.24, 0, 3.0), S = [610, 262], kC = kk(6.0) * 1.1, kB = kk(2.35), kA = kk(3.0), Card = require('../kit').Card;
+  const oC = { bend: [10, 0, -8, -20, -30], dy: [0, 0, 4, 8, 12], face: -1, head: 10, L: pB, lit: cl, eyes: 'open', seed: 3, glow: 0.34, near: { el: [-90, -210], wr: [-130, -140], hand: 'open', sh: [-20, -240] } };
+  const oB = { bend: [0, -2, -10, -30, -42], dy: [0, 2, 4, 8, 12], face: 1, head: 2, L: [440, 330], lit: cl, eyes: 'wide', seed: 5, glow: 0.32, far: { el: [70, -200], wr: [96, -130], hand: 'open', sh: [0, -240] }, near: { el: [-96, -170], wr: [-120, -70], hand: 'open', sh: [-60, -240] } };
+  const oA = { bend: [6, 0, -14, -20, -6], dy: [0, 2, 8, 16, 22], face: 1, head: 0, L: S, lit: cl, eyes: 'slit', seed: 7, glow: 0.32, near: { el: [60, -130], wr: [10, -84], hand: 'fist', sh: [-6, -230] } };
+  const M0 = (p, k, o) => { const X = new Card('x', { back: false }); X.pal = C.pal; return E.stand(X, p, k, o); }, qB = M0(pB, kB, oB).at(18.5, 0.7), qA = M0(pA, kA, oA).at(19, 0.75);
+  const FC = E.stand(C, pC, kC, oC), qC = FC.at(20, -0.2); M.take(C, course, FC, { c: [qC[0], qC[1] + 46], r: 30 }, {}); M.cast(C, course, qB, qC, { w: 40, k: 0.5, seed: 7, sag: -26 }); M.hit(C, course, qC, 32, { dir: [1, 0], seed: 4, avoid: FC.eyesAt.map(e => [...e, 14]) }); E.eyes(C, FC, kC);
+  const FB = E.stand(C, pB, kB, oB); M.take(C, course, FB, { c: FB.at(11, 0.1), r: 72 }, { seed: 8 });
+  const FA = E.stand(C, pA, kA, oA); M.take(C, course, FA, { c: FA.at(11, 0.1), r: 58 }, { seed: 5 }); M.cast(C, course, FA.at(18, -0.7), qB, { w: 62, k: 0.75, seed: 9, sag: -14 }); M.hit(C, course, qB, 58, { dir: [-1, 0], seed: 6, avoid: FB.eyesAt.map(e => [...e, 30]) });
+  M.cast(C, course, S, qA, { w: 62, k: 0.8, seed: 12 }); M.hit(C, course, qA, 56, { dir: [-1, 0.2], seed: 9, avoid: FA.eyesAt.map(e => [...e, 26]) }); E.eyes(C, FB, kB); E.eyes(C, FA, kA * 1.1);
+  // him, close at the right
+  const n = [S[0] + 58, S[1] + 48], fr = [S[0] + 66, S[1] - 42], R = M.mage(C, { torso: 10, head: -4 }, { at: [1010, 640], scale: 1.62, mirror: true, course, legs: null, bag: false }, { n: { to: [n[0] + 28, n[1] + 26], grip: 118, bend: 1, len: 1.15 }, f: { to: [fr[0] + 34, fr[1] - 18], grip: 60, bend: -1, len: 1.3 } });
+  R.farArm(); R.draw({ far: false, near: false }); E.flint(C, fr, 146, 58, { seed: 3 }); R.top('f', ['hand']); E.flint(C, n, 220, 58, { seed: 5 }); R.top('n', null, true); R.eye(); R.veins('n'); R.veins('f', course, 0.8, 0.7, 1.1);
+  M.light(C, course, S, 130, 0.9); PV.halo(C, S, 46, 1, '#ffffff'); for (let i = 0; i < 9; i++) { const a = (150 + i * 28) * Math.PI / 180, l = 34 + (i % 3) * 16; C.raw(`<path d="${M.taper([[S[0] + Math.cos(a) * 12, S[1] + Math.sin(a) * 12], [S[0] + Math.cos(a) * l, S[1] + Math.sin(a) * l]], 6, 0.6)}" fill="#fffbe8"/>`); }
   return C.svg();
 };
+module.exports.courses = true;

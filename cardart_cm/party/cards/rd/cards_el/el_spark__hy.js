@@ -1,34 +1,19 @@
 'use strict';
-// Spark. Close on the hand and the pan. Chain: the elementalist holds the ember pan out by its handle, its coals glowing -> one spark jumps from the
-// coals and flies in a falling arc (its hot trail behind it) -> it lands on the fire ink already wet on the foe's breast
-// -> the ink catches and flares where the spark touched it (Volatile: a stack ready to go off).
-// Anchors: the pan's handle lies in his far fist along the fist's axis; the spark leaves a coal (the pan's image point) and
-// lands on the ink, which is on the foe's measured breast. Layers: foe; ink; hero; pan; coals; his fist; spark; flare.
-const K = require('../r2kit'), P = require('../r2parts'), EL = require('../parts_el'), FX = require('../../element_fx'), { hy, f, poly, smooth } = K;
-module.exports = () => {
-  const id = 'el_spark', C = hy.card(id, { land: [860, 330], course: 'fire' });
-  P.inkDefs(C);
-  // close on the hand and the pan: the fist set at a chosen point, the body out of the frame to the left
-  const o = { hide: ['sign', 'book'], hand: 'hand_f', hmax: 130 }, sc = 2.3, base = Object.assign({ torso: 4, head: 6, upperarm_f: -58, forearm_f: 16, thigh_n: 6, shin_n: 8, thigh_f: 26, shin_f: 6 }, EL.HANG);
-  const g0 = EL.hero(C, base, [0, 0], sc, o).grip(), at = [170 - g0[0], 250 - g0[1]], pose = EL.aimFar(C, base, at, sc, 17.6, o);
-  const R = EL.hero(C, pose, at, sc, o), ax = R.gripAxis(25);
-  const g = R.grip(), gI = [1200, 66], bI = [460, 300], s = 0.36, a = Math.atan2(ax[1], ax[0]) * 180 / Math.PI - Math.atan2(bI[1] - gI[1], -(bI[0] - gI[0])) * 180 / Math.PI;
-  const T = q => P.pinAt(gI, g, a, s, q, true);
-  const F = hy.foe(C, 'stand', { at: [960, 606], h: 500 });
-  // the fire ink already on its breast
-  const ink = EL.onFoe(F, 0.56, 0.42);   // on its measured breast, clipped to its cloak
-  EL.inFoe(C, F, () => EL.inkBlot(C, ink, 30, 'fire', { runs: 2 }));
-    R.put();
-  EL.pin(C, id, gI, g, a, s, { flip: true, filter: 'url(#fig)' });
-  // live coals in the ash: glowing lumps under a skin of ash
-  EL.glow(C, T([560, 170]), 110, 'fire', 0.7);
-  for (const [q, r] of [[[400, 170], 26], [[520, 150], 30], [[640, 185], 28], [[750, 160], 24], [[470, 215], 22], [[590, 225], 24], [[830, 195], 20]]) EL.ember(C, T(q), r * s * 2.7);
-  R.over(['hand_f']);
-  // the spark: off the coals, up and over in a falling arc, onto the ink
-  const s0 = T([600, 160]), apex = [(s0[0] + ink[0]) / 2, Math.min(s0[1], ink[1]) - 120], pts = [];
-  for (let i = 0; i <= 10; i++) { const t = i / 10; pts.push([(1 - t) * (1 - t) * s0[0] + 2 * t * (1 - t) * apex[0] + t * t * (ink[0] - 6), (1 - t) * (1 - t) * s0[1] + 2 * t * (1 - t) * apex[1] + t * t * (ink[1] - 8)]); }
-  EL.spark(C, pts, { w: 10 });
-  // the ink catching where it landed
-  C.raw(FX.impact(C.r, 'fire', [ink[0] + 4, ink[1] - 30], 42, { dir: [1, -0.4] }));
+// Spark (repair 2026-12-21). A wine cellar, his fist big in the foreground: the thumb has just snapped up -> one bright grain of the course has left the nail in a rising arc -> it has come down on the
+// shoulder of a foe walking off down the vault and gone off, small and fierce; the foe wrenches round under it, clutching the arm.
+// Anchor: the thumbnail and the foe's shoulder. Layers: cellar -> foe -> hit -> arc and grain -> him -> the big fist.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), { hy, f, smooth } = K;
+module.exports = (course = 'fire') => {
+  const C = hy.card('el_spark', { land: [760, 250], course }), cl = M.CC[course][3], c = E.wineCellar(C, {});
+  const p = c.P(0.5, 0, 2.05), k = c.s(2.05) * 1.8 / 490, sh0 = [p[0] - 70 * k, p[1] - 270 * k];
+  PV.halo(C, [p[0], p[1] - 260 * k], 300, 0.5, '#8a6a48');
+  const F = E.stand(C, p, k, { bend: [10, 2, -10, 0, 22], dy: [0, 0, 4, 8, 14], face: 1, head: -4, L: sh0, lit: cl, eyes: 'slit', seed: 4, glow: 0.3, far: { el: [120, -170], wr: [150, -78], hand: 'open', sh: [40, -240] }, near: { el: [64, -156], wr: [-34, -204], hand: 'open', sh: [50, -236] } });
+  const q = F.at(23.6, -0.96); M.take(C, course, F, { c: [q[0] + 34, q[1] + 84], r: 40 }, {}); M.hit(C, course, q, 62, { dir: [0.6, 0.8], avoid: F.eyesAt.map(e => [...e, 30]) });
+  const at = [120, 700], R = M.mage(C, { torso: 8, head: -6 }, { at, scale: 1.75, course, legs: null, bag: false }, { n: { to: [404, 470], open: true, bend: 1, len: 1.1 } }), wr = [404, 470], H = E.handFist(C, wr, -12, 1.12, { side: 1, thumb: 'up', course });
+  R.draw({ near: false }); R.eye();
+  // the grain's way: up off the nail and down on the shoulder
+  const n = H.nail, way = PV.curve([n, [n[0] + 70, n[1] - 96], [(n[0] + q[0]) / 2 + 26, Math.min(n[1], q[1]) - 92], [q[0] - 40, q[1] - 44], q], 60); PV.arcStreak(C, way.slice(3, 53), 1.5, 9, { col: M.CC[course][1], op: 0.75 }); const g = way[15], g1 = way[18]; M.grain(C, course, g, 17, { dir: [g1[0] - g[0], g1[1] - g[1]], tail: 5 }); M.light(C, course, n, 70, 0.8);
+  R.top('n', ['mouth', 'fore', 'sleeve'], true); H.draw(); R.veins('n', course, 1, 0.46, 0.95);
   return C.svg();
 };
+module.exports.courses = true;
