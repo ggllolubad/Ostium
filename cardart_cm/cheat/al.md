@@ -103,3 +103,10 @@
 - Things: goatSkin, acidHoles, pelican + glassTube, bigTongs, ratRun (nose +x, so falling = a about 90), linstock, tongFlask, fallenChair, sickVeins, noteBook, quickGlass, silverBead, fallingQuill, firePot, manShadow, drinkHorn, saltBottle, stoneBowl, poultice. A round brick furnace with ring lines only = a beehive: bricks and iron bands.
 - A lying or half-raised figure: head at the helper's breast with a clear gap, or at 117 px it lies in his lap (snatch: duelist mirrored, rot 40).
 - Stances used: arm high wringing a skin; leaning over a parapet, flask; both arms up, sack; one knee, long tongs; one knee, linstock down; one knee, arm under another's shoulders, flask; tongs out level; reading from a notebook; tiny on a walk, after a throw; head back, horn; standing beside, bottle held low; bent over a bowl, close.
+
+## Last fixes (2026-12-22)
+- Fire or liquid on a foe: never a level run across an upright one (a burning cross). One lopsided splash on one shoulder, streaks of unlike length down that side (its own tornFire, eat 0), pieces thrown outward (`firePot(..., { at: { neck, sherds } })`).
+- A figure's own shadow on a wall = `castBlack` of the same draw calls, 1.3 x about the boots and moved, clipped at the wall's foot, plus a dark strip on the ground from the boots. An invented shape reads as someone standing there.
+- An arm behind another's back: hide the rig hand, draw `gloveHand` at the armpit over the body, then the other's near arm on top again.
+- Bark on a rig's own arm: `barkPlates` with ink 0.55 and half widths about 5 px less than the limb; whole card closer with A2.zoom. Falling animals: six at most, thrown out in an arc, 0.6 size.
+- New: waterBag (not goatSkin: a piglet), leanTo + charcoalPit (open-air, use for hot work near foes), treeStump.

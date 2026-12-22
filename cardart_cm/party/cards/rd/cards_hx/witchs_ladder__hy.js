@@ -1,40 +1,17 @@
 'use strict';
-// Witch's Ladder. Chain: the Hexweaver has knotted a long cord round the foe's neck, hanging down its front -> into it,
-// knot by knot, she ties a feather for every course the foe bears: fire, frost, lightning, water, toxin -> kneeling back
-// from it, holding the ladder's end taut, she knots in the last, a void-violet one ("A feather knotted in for every ill. Count them as you tie.").
-// Anchor: the foe's Hex knot (X.hexCord, measured from its outline). The ladder runs from it, taut with a little sag,
-// down to the point between her two fists (each solved onto the cord's end, one either side); its knots sit at even
-// steps along it and each feather hangs straight down from its knot.
-// Layers: foe -> its Hex cord -> the ladder cord -> feathers -> knots over their quills -> hero (kneeling) -> the last
-// feather in her fists -> her fists redrawn over the cord.
-const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_hx'), S = require('../surf'), { hy, f } = K;
-const CORD = { col: '#c4a878', dark: '#5a4024', lite: '#f0dcae' };
-const COURSE = [['#d0662a', '#5a1a06'], ['#d8eaf4', '#4a6a84'], ['#e8cc48', '#6a5010'], ['#3a7ab8', '#0e2448'], ['#6aa83a', '#1e3a0c']], VOID = ['#8a5ac8', '#2a1046'];
+// Witch's Ladder (urgent2 2026-12-22). A loft at dusk, its wide window open on the lane. From nail to nail across the top of the window runs a knotted cord with six bright feathers, one for each course; she is tying in the last one -> out in the lane, well below it, an armed foe staggers,
+// and on its robe six patches burn, each in a feather's colour. The cord never leaves the window. Anchor: the row of feathers. Layers: planks, view (sky, cots, lane, foe) -> frame -> cord, feathers -> her -> her fists.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), Y = require('../parts_x2'), { hy, f, smooth, INK } = K;
+const COL = [['#e87a28', '#fff0b4'], ['#3f9cc8', '#e6fbff'], ['#b8e4f8', '#ffffff'], ['#f0d048', '#fffbe0'], ['#8cc030', '#eeffa0'], ['#8a4ad0', '#e8ccff']];
 module.exports = () => {
-  const C = hy.card('witchs_ladder', { land: [760, 280] }); P.inkDefs(C);
-  const F = hy.foe(C, 'stand', { at: [870, 612], h: 560 });
-  const kn = X.hexCord(C, F, { w: 7 }).knot;
-  // her: kneeling well back from it, both fists together in front of her chest, holding the ladder's end up taut
-  const floor = 604, sc = 1.3, o = { at: [330, floor - 115 * sc], scale: sc, rot: 0, hide: ['poppet', 'pin'] };
-  const base = { thigh_n: -6, shin_n: 80, thigh_f: -58, shin_f: 44, torso: 10, head: -6, hand_n: -10, hand_f: -10 };
-  const end = [566, 346];
-  const near = X.reach(base, o, 'n', [end[0] - 16, end[1] + 10], { sh: [-140, 60], el: [-60, 100], step: 3 });
-  const far = X.reach(near.pose, o, 'f', [end[0] + 16, end[1] - 6], { sh: [-120, 160], el: [-80, 120], step: 3 }), pose = far.pose;
-  const Rp = X.probe(pose, o), fn = X.fist(Rp, 'n'), ff = X.fist(Rp, 'f'), e2 = X.lerp(fn, ff, 0.5);
-  // the ladder: from the knot on the foe's neck down to between her fists, taut with a slight sag
-  const mid = X.lerp(kn, e2, 0.5); mid[1] += 14;
-  const lad = [kn, X.lerp(kn, mid, 0.5), mid, X.lerp(mid, e2, 0.5), e2], at = t => { const P2 = t < 0.5 ? X.lerp(kn, mid, t * 2) : X.lerp(mid, e2, t * 2 - 1); return P2; };
-  S.rope(C, lad, 6, CORD);
-  // the feathers tied in so far, one per course, each hanging from its knot (straight down, a little swung)
-  const tied = []; for (let i = 0; i < 5; i++) { const q = at(0.12 + i * 0.16); tied.push(q); X.feather(C, [q[0], q[1] + 4], 84 + (i % 2 ? 9 : -7), 84, COURSE[i][0], { dark: COURSE[i][1] }); }
-  for (const q of tied) X.knot(C, q, 8, 30, CORD);
-  X.knot(C, kn, 9, 0, CORD);
-  X.draw(C, pose, o);
-  // the last feather, void-violet, its quill between her fists, being knotted in
-  X.feather(C, [e2[0] + 2, e2[1] + 6], 96, 82, VOID[0], { dark: VOID[1] });
-  X.knot(C, e2, 9, 70, CORD);
-  S.rope(C, [[e2[0] - 6, e2[1] + 4], [e2[0] - 18, e2[1] + 30], [e2[0] - 14, e2[1] + 56]], 5, CORD); X.fray(C, [e2[0] - 14, e2[1] + 56], 90, 8);
-  X.draw(C, pose, o, { only: ['hand_n', 'hand_f'] });
-  if (process.env.HXDBG) console.warn('  HY witchs_ladder: ' + ['near', near.d.toFixed(1), 'far', far.d.toFixed(1), 'kn', kn.map(Math.round), 'e2', e2.map(Math.round)].join(' '));
+  const C = hy.card('witchs_ladder', { land: [800, 330] }), L = [900, 260], q = [440, 1080, 84, 556], w = Y.loftWindow(C, q, { L: [760, 260] });
+  w.out(() => { PV.halo(C, [980, 340], 300, 0.8, '#ffe0a8'); C.raw(`<path d="${smooth([[430, 372], [560, 340], [720, 366], [900, 344], [1090, 370], [1090, 460], [430, 460]], true, 0.5)}" fill="#6a5468"/>`); for (const [x, y, a, b, s] of [[520, 440, 120, 150, 2], [640, 420, 80, 100, 3], [1020, 440, 130, 160, 4]]) Y.cot(C, [x, y], a, b, { seed: s }); const id = 'ln' + C.id_(); C.def(`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a08078"/><stop offset="1" stop-color="#3a2c30"/></linearGradient>`); C.raw(`<path d="${smooth([[430, 440], [640, 422], [900, 426], [1090, 440]], false)}V600H430Z" fill="url(#${id})"/>`); Y.grass(C, [[440, 660, 446, 440, 40, 14], [960, 1090, 446, 450, 30, 14]], { lit: '#e8c0a0', dark: '#1c1418', mid: '#5a4650' });
+    const M = Y.foe(C, [[850, 640], [848, 570], [838, 500], [820, 440], [800, 404]], 0.5, -1, { L, lit: '#ffd8b0', eyes: 'wide', seed: 6, head: 4 }); M.arm([798, 452], [738, 474], [700, 426], 'open', true); M.cleaver([856, 450], [910, 476], [944, 432], -52, 1, 1.2);
+    [[812, 490], [858, 498], [806, 540], [836, 466], [872, 548], [838, 534]].forEach(([x, y], i) => { const [a, b] = COL[i]; PV.halo(C, [x, y], 40, 0.55, a); C.raw(`<ellipse cx="${x}" cy="${y + 1}" rx="13" ry="7" fill="${b}" stroke="${a}" stroke-width="4"/>`); PV.flames(C, [{ b: [x - 6, y + 3], a: -100, L: 26, w: 12, s: 4, ph: i }, { b: [x + 7, y + 3], a: -80, L: 23, w: 11, s: -4, ph: i + 2 }, { b: [x, y + 5], a: -90, L: 38, w: 16, s: 4, ph: i + 1 }], { cols: [a, a, b, '#ffffff'], glow: 0 }); }); });
+  w.frame(); w.sill();
+  const cord = [[424, 122], [476, 166], [600, 192], [770, 198], [940, 182], [1098, 118]]; const c = U.ropeLine(C, cord, 10, { col: '#c0a070' }); Y.nail(C, [424, 120], 1.2); Y.nail(C, [1098, 116], 1.2); for (const e of [[424, 122, 60], [1098, 118, 120]]) U.frayed(C, [e[0], e[1] + 6], e[2] + 30, 26, 7, 4);
+  const fea = (p, a, col, i) => { Y.plume(C, [p[0], p[1] + 8], 90 + a, 112, 21, col, { seed: 4 + i * 3, bend: i % 2 ? 0.09 : -0.09 }); Y.tieOn(C, p); }, at = x => c.reduce((m, p) => Math.abs(p[0] - x) < Math.abs(m[0] - x) ? p : m); [[1020, 5], [928, 4], [836, 3], [744, 2], [652, 1]].forEach(([x, i], j) => fea(at(x), (j % 2 ? 6 : -7), COL[i][0], i)); 
+  const o = { at: [252, 476], scale: 1.3, hide: ['pin', 'poppet'] }, n = [506, 262], fr = [574, 180], R = U.fit(C, 'hexweaver', { torso: 4, head: -10 }, o, { n, f: fr }); K.lit(C, () => R.draw(), { dx: 8, dy: 3, rim: '#ffd8b0' });
+   fea(at(530), 2, COL[0][0], 0); R.top(['hand_f']); R.top(['forearm_n', 'hand_n']);
   return C.svg();
 };

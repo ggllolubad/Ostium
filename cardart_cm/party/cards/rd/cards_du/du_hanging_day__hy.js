@@ -1,34 +1,22 @@
 'use strict';
-// Hanging Day. Chain: the marked foe stands on a stool under the gallows (the card's own), its neck in the noose ->
-// the duelist kicks the stool out from under it, his leg still high from the kick, all his gathered speed in it
-// (Finisher) -> the stool flies away tumbling (its path streaked) -> the foe drops and hangs in the noose, its feet off
-// the floor (Execute every Marked foe).
-// Anchor: the gallows beam (a point of the pinned cut-out): the rope drops from it; the foe hangs under it; the noose
-// is fitted to the foe's own neck (its outline's span). Layers: gallows, foe, rope, knot, loop, stool, hero.
-const K = require('../r2kit'), P = require('../r2parts'), D = require('../parts_du'), { hy, f, poly, INK } = K;
+// Hanging Day (urgent2 2026-12-22). A harbour quay at first light under a treadwheel crane. He slashes the hoist rope where it is made fast on the crane's post -> its cut end leaps away up the post -> the netted load of building stone and casks,
+// let go, comes down -> on three armed foes, each with his chalk cross on the breast, who look up too late. Nobody is tied to anything. Anchor: the load.
+// Layers: harbour, quay -> wheel, post, jib -> load's shadow, foes -> load -> him, blade -> rope ends.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), Y = require('../parts_x2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('du_hanging_day', { land: [760, 300] });
-  const id = 'du_hanging_day', M = K.meta(id), gh = 590, s = gh / M.h, gat = [700, 612 - gh / 2 + 4], ip = [M.w / 2, M.h / 2], toC = q => P.pinAt(ip, gat, 0, s, q, true);
-  P.ground(C, 700, 200);
-  // the gallows without its own hanging rope (clipped out below the beam): a shorter drop is drawn to the foe's neck
-  const cid = 'gl' + C.id_(); C.def(`<clipPath id="${cid}"><path d="M${[[0, 0], [669, 0], [669, 150], [520, 150], [520, 1100], [0, 1100]].map(q => toC(q).map(f).join(',')).join('L')}Z"/></clipPath>`);
-  K.lit(C, () => D.pin(C, id, ip, gat, 0, s, { clip: cid, flip: true, filter: 'url(#fig)' }));
-  const top = toC([560, 118]);
-  // the foe hanging, feet clear of the floor
-  const F = hy.foe(C, 'stand', { at: [top[0] - 14, 560], h: 430 });
-  // the loop is fitted to the foe's own neck: the outline's span at collar height
-  const ny = F.collar[1] - 2, sp = D.spanAt(D.foePoly(F), ny), nk = [(sp[0] + sp[1]) / 2, ny], rx = (sp[1] - sp[0]) / 2 + 5, ry = 14;
-  D.rope(C, [top, [top[0] + 1, (top[1] + nk[1]) / 2], [nk[0] + rx - 8, nk[1] - 60]], 7);
-  P.at(C, [nk[0] + rx - 8, nk[1] - 33], 0, 1, C2 => { for (let i = 0; i < 6; i++) { const y = -27 + i * 9; C2.cel(`M-12,${y - 4}C-12,${y - 8} 12,${y - 8} 12,${y - 4}L12,${y + 4}C12,${y + 8} -12,${y + 8} -12,${y + 4}Z`, '#b08a52', { w: 3, hatch: 0, tone: 0.2 }); } });
-  { const tr = -6 * Math.PI / 180, arc = []; for (let i = 0; i <= 8; i++) { const a = Math.PI * (1 - i / 8), x = rx * Math.cos(a), y = ry * 1.25 * Math.sin(a); arc.push([nk[0] + x * Math.cos(tr) - y * Math.sin(tr), nk[1] + x * Math.sin(tr) + y * Math.cos(tr)]); } D.rope(C, arc, 7); }
-  // the duelist, his leg high from the kick, and the stool flying from under the foe
-  const pose = { torso: -16, head: 6, thigh_n: -74, shin_n: 10, thigh_f: 10, shin_f: 10, upperarm_n: 20, forearm_n: -10, upperarm_f: -60, forearm_f: -30, cape: 10 };
-  const R = hy.heroProbe(C, 'duelist', pose, { at: [300, 450], scale: 1.0, hide: ['rapier', 'dagger', 'upperarm_f', 'forearm_f', 'hand_f'], hand: 'hand_n' });
-  const st = [F.outline[0][0] + 230, 420];
-  C.streaks({ from: [st[0] - 70, st[1] + 30], dir: [-1, 0.6], n: 5, len: 140, spread: 60, col: C.pal[3], op: 0.5 });
-  P.at(C, st, 40, 0.9, C2 => { C2.cel(poly([[-56, -12], [56, -12], [56, 6], [-56, 6]]), '#7a5434', { w: 4, light: poly([[-54, -10], [54, -10], [54, -5], [-54, -5]]), hatch: 0.2 });
-    for (const [x0, x1] of [[-44, -58], [44, 58], [-14, -20]]) C2.cel(poly([[x0 - 6, 6], [x0 + 6, 6], [x1 + 6, 70], [x1 - 6, 70]]), '#5e3e24', { w: 3.5, hatch: 0.3 }); });
-  P.ground(C, 330, 190);
-  K.lit(C, () => R.draw());
+  const C = hy.card('du_hanging_day', { land: [740, 250] }), L = [860, 250], lit = '#ffdcae'; Y.quay(C, { sun: [900, 326] });
+  Y.treadwheel(C, [92, 262], 196); Y.beam(C, [118, 640], [100, 262], 30); Y.beam(C, [404, 640], [404, -20], 40); Y.beam(C, [404, 236], [900, -120], 34); Y.beam(C, [404, 60], [640, 74], 18);
+  // the load's shadow on the stones and the three under it
+  C.raw(`<ellipse cx="770" cy="566" rx="330" ry="40" fill="#0c080a" opacity="0.62" filter="url(#soft)"/>`);
+  const F = (s, k, fc, o) => Y.foe(C, s, k, fc, Object.assign({ L, lit, eyes: 'wide' }, o));
+  { const M = F([[620, 578], [618, 520], [612, 462], [600, 412], [588, 384]], 0.5, 1, { head: -20, seed: 3 }); Y.chalkX(C, [616, 448], 21, 4); M.arm([632, 418], [668, 408], [676, 362], 'open'); M.axe([586, 424], [548, 466], [536, 512], 62, 74, 40, -1, 60); }
+  { const M = F([[1004, 582], [1008, 524], [1014, 466], [1028, 414], [1040, 388]], 0.5, -1, { head: -20, seed: 6 }); Y.chalkX(C, [1004, 450], 21, -6); M.arm([992, 420], [954, 400], [938, 350], 'open', true); M.sword([1038, 426], [1072, 470], [1062, 516], 118, 100, 7); }
+  { const M = F([[806, 598], [806, 538], [808, 478], [808, 424], [806, 396]], 0.53, -1, { head: -24, seed: 5 }); Y.chalkX(C, [802, 468], 23, 2); M.arm([780, 432], [750, 414], [758, 366], 'open', true); M.cleaver([840, 434], [882, 424], [890, 376], -66, 1, 1.1); }
+  Y.netLoad(C, [806, 8], 326, 280); for (const [x, y0, y1] of [[676, -10, 90], [722, -10, 46], [892, -10, 46], [938, -10, 96], [974, 0, 150], [640, 10, 150]]) X.line(C, [[x, y0], [x + 1, y1]], 4, '#fff0d4', 0.55); U.ropeLine(C, [[830, -20], [800, -12], [806, 4]], 10);
+  // him
+  const g = [344, 262], o = { at: [212, 336], scale: 0.95, hide: ['rapier', 'dagger'] }; U.feetShadow(C, [118, 316], 592); const R = U.fit(C, 'duelist', { torso: 14, head: 0, cape: 24, sash: 18 }, o, { n: g, f: [112, 300], feet: { n: [306, 554], f: [104, 554] } }); K.lit(C, () => R.draw(), { dx: 7, dy: 3, rim: '#ffdcae' });
+  // the rope: made fast on the cleat, its cut end flying up
+  X.body(C, smooth([[380, 372], [430, 368], [432, 380], [412, 388], [396, 388], [378, 384]], true, 0.6), { col: '#5a5a5e', lite: '#fff0dc', w: 4, r: 4 }); for (let i = 0; i < 4; i++) U.ropeLine(C, [[388 + (i % 2) * 4, 366 + i * 7], [405, 372 + i * 6], [424 - (i % 2) * 4, 364 + i * 7]], 9); U.ropeLine(C, [[412, 366], [416, 340], [424, 318]], 11); U.frayed(C, [424, 316], -70, 30, 13, 4); U.ropeLine(C, [[424, -20], [422, 70], [434, 150], [474, 180], [506, 150]], 11); U.frayed(C, [506, 150], -50, 32, 13, 7);
+  PV.arcStreak(C, [[262, 20], [380, 40], [480, 110], [530, 186], [546, 240]], 2, 15, { col: '#fff4dc', op: 0.75 }); U.rapier(C, g, -5, 206, { k: 1.1 }); R.top(['hand_n']);
   return C.svg();
 };

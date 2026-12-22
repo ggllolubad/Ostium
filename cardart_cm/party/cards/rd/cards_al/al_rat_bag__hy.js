@@ -11,9 +11,10 @@ module.exports = () => {
   const sh = (x, y, k) => A2.shadow(C, x, y + 27 * k, 62 * k, 7, 0.6);
   C.raw(`<ellipse cx="500" cy="556" rx="330" ry="44" fill="#0a0604" opacity="0.5" filter="url(#soft)"/>`);
   // the run across the floor: rows by depth, close by the sack and thinning toward the foes, every one its own way round
-  for (const [x, y, k, a, fl, pose] of [[660, 484, 0.62, 4, 1, 'run'], [576, 488, 0.6, -6, 1, 'leap'], [488, 494, 0.6, 3, 1, 'run'], [620, 508, 0.7, -4, 1, 'run'], [716, 504, 0.68, 8, 0, 'run'], [530, 518, 0.7, 6, 1, 'leap'], [436, 520, 0.68, -3, 1, 'run'], [680, 532, 0.78, 5, 1, 'leap'], [588, 540, 0.8, -8, 1, 'run'], [494, 550, 0.8, 4, 1, 'run'], [392, 552, 0.78, 10, 1, 'leap'], [742, 548, 0.8, -5, 1, 'run'], [650, 568, 0.9, 6, 1, 'run'], [550, 580, 0.92, -4, 1, 'leap'], [446, 588, 0.92, 3, 1, 'run'], [330, 584, 0.88, -10, 1, 'run'], [742, 594, 0.96, 2, 1, 'run'], [644, 606, 1.0, -3, 1, 'sit'], [520, 616, 1.02, 5, 1, 'run']]) { sh(x, y, k); rat([x, y], a, k, { flip: !!fl, pose }); }
-  const mo = [702, 356]; for (const [x, y, a, k] of [[-30, 156, 118, 0.76], [26, 160, 72, 0.76], [-6, 126, 98, 0.76], [-38, 100, 80, 0.72], [36, 106, 112, 0.74], [2, 84, 84, 0.72], [38, 58, 104, 0.72], [-40, 46, 74, 0.72]]) rat([mo[0] + x, mo[1] + y], a, k, { pose: 'leap' });
-  A.sackDown(C, cN, cF, 232, { seed: 4 }); for (const [x, y, a, k] of [[-36, 0, 100, 0.72], [2, 18, 82, 0.78], [36, 2, 112, 0.72], [-14, -14, 64, 0.66], [20, -16, 94, 0.66]]) rat([mo[0] + x, mo[1] + y], a, k, { pose: 'leap' });
+  for (const [x, y, k, a, fl, pose] of [[488, 494, 0.6, 3, 1, 'run'], [436, 520, 0.68, -3, 1, 'run'], [588, 540, 0.8, -8, 1, 'run'], [494, 550, 0.8, 4, 1, 'run'], [392, 552, 0.78, 10, 1, 'leap'], [742, 548, 0.8, -5, 1, 'run'], [650, 568, 0.9, 6, 1, 'run'], [550, 580, 0.92, -4, 1, 'leap'], [446, 588, 0.92, 3, 1, 'run'], [330, 584, 0.88, -10, 1, 'run'], [742, 594, 0.96, 2, 1, 'run'], [644, 606, 1.0, -3, 1, 'sit'], [520, 616, 1.02, 5, 1, 'run']]) { sh(x, y, k); rat([x, y], a, k, { flip: !!fl, pose }); }
+  // seven of them in the air, each tumbling its own way, air between
+  const mo = [702, 356]; A.sackDown(C, cN, cF, 226, { seed: 4 });
+  for (const [x, y, a, k, fl, pose] of [[694, 366, 84, 0.6, 0, 'leap'], [628, 384, 158, 0.6, 0, 'leap'], [738, 434, 118, 0.6, 0, 'leap'], [566, 420, -28, 0.62, 1, 'run'], [664, 446, 28, 0.62, 0, 'leap'], [508, 452, 200, 0.62, 0, 'leap']]) rat([x, y], a, k, { pose, flip: !!fl });
   R.top(['hand_f', 'hand_n']);
   return C.svg();
 };
