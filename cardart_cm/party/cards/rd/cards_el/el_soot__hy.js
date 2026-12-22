@@ -8,9 +8,9 @@ module.exports = (course = 'fire') => {
   const ctr = [610, 262], F = { spine: [[1080, 760], [1066, 600], [1030, 450], [960, 330], [896, 266]], k: 1.42, face: -1, head: 6, L: ctr, lit: cl, eyes: 'slit', seed: 5, glow: 0.34, near: { el: [900, 600], wr: [800, 520], hand: 'open', sh: [990, 420] } }; PV.halo(C, [860, 260], 340, 0.4, '#b8a888'); const Q = PV.cloak(C, F), face = Q.headC;
   const wr = [330, 440], H = E.handCup(C, wr, -8, 0.92, { course }), pm = H.P(74, -40);
   // the soot: a thin start at the palm, a great rolling black mass at the face
-  const way = [pm, [pm[0] + 60, pm[1] - 34], [ctr[0] - 40, ctr[1] + 40], ctr, [ctr[0] + 90, ctr[1] - 40]]; PV.halo(C, ctr, 330, 0.5, '#c8b898'); const g = [ctr[0] + 4, ctr[1] + 4]; E.sootCloud(C, way, 18, 168, { seed: 7, g, glow: cl });
+  const way = [pm, [pm[0] + 60, pm[1] - 34], [ctr[0] - 40, ctr[1] + 40], ctr, [ctr[0] + 90, ctr[1] - 40]]; PV.halo(C, ctr, 330, 0.5, '#c8b898'); const g = [ctr[0] + 4, ctr[1] + 4]; E.faceClip(C, Q, () => { E.sootCloud(C, way, 18, 168, { seed: 7, g, glow: cl });
   M.hit(C, course, [ctr[0] + 6, ctr[1] + 6], 108, { dir: [1, -0.4], avoid: Q.eyesAt }); for (const [x, y, z] of [[-120, 66, 7], [-70, 20, 9], [104, -60, 9], [60, 90, 7], [130, 30, 6]]) M.grain(C, course, [ctr[0] + x, ctr[1] + y], z, { seed: x + 200 });
-  E.sootCloud(C, way, 18, 168, { seed: 7, g, glow: cl, part: 'front' });
+  E.sootCloud(C, way, 18, 168, { seed: 7, g, glow: cl, part: 'front' }); });
   E.eyes(C, Q, 1.42, { slit: true, tilt: 12 });
   const R = M.mage(C, { torso: 4, head: -14 }, { at: [96, 700], scale: 1.5, course, legs: null, bag: false }, { n: { to: wr, open: true, bend: 1, len: 1 } }); R.draw({ near: false }); R.eye();
   { const m = R.mouth(); U(C, [m, [(m[0] + pm[0]) / 2, (m[1] + pm[1]) / 2 - 8], [pm[0] + 8, pm[1] - 6]]); }

@@ -22,7 +22,7 @@ module.exports = (course = 'fire') => {
   A.tube(C, [[fist[0] - 10, fist[1] - 62], [fist[0] + 2, fist[1] + 82]], 15, 15, { col: '#8a5a34', dark: '#241206', lite: '#e0a868', w: 3 }); for (const [x, y] of [[-12, -68], [3, 88]]) C.raw(`<circle cx="${f(fist[0] + x)}" cy="${f(fist[1] + y)}" r="11" fill="#b08040" stroke="#120804" stroke-width="3"/>`); R.top('f', ['hand']); R.top('n'); R.veins('n'); R.eye();
   const F3 = E.stand(C, nr, kk(1.85), { bend: [4, 2, -8, -30, -52], dy: [0, 2, 6, 12, 18], face: 1, head: 12, L: [nr[0] + 60, 200], lit: cl, eyes: 'slit', seed: 7, glow: 0.3, near: { el: [70, -150], wr: [20, -210], hand: 'open', sh: [-30, -236] } });
   // letters tear loose along the lower edge and fall as the course
-  const T = [[0.22, F3.at(18, 0.7), 50, F3], [0.5, F1.at(18.5, 0.7), 38, F1], [0.68, F2.at(18, 0.66), 50, F2]];
+  const T = [[0.22, F3.at(18, 0.7), 50, F3], [0.62, F1.at(15.5, 0.8), 34, F1], [0.95, F2.at(14.5, -0.2), 46, F2]];
   for (const [t, q, w, F] of T) { const a = S.low(t), k = w / 74; M.take(C, course, F, { c: [q[0], q[1] + w * 1.4], r: w * 0.86 }, { seed: Math.round(t * 20) }); M.cast(C, course, [a[0], a[1] + 4], [q[0], q[1] - 8], { w: w * 1.5, k: k * 0.9, seed: Math.round(t * 30), avoid: F.eyesAt }); M.hit(C, course, q, w * 0.78, { dir: [0, 1], seed: 3 + Math.round(t * 9), avoid: F.eyesAt.map(e => [...e, 26]) }); }
   E.eyes(C, F1, kk(3.6)); E.eyes(C, F2, kk(2.7)); E.eyes(C, F3, kk(1.85));
   for (let i = 0; i < 22; i++) { const b = T[i % 3], a = S.low(b[0] + (r() - 0.5) * 0.16), t = Math.pow(r(), 1.4) * 0.8, p = [a[0] + (b[1][0] - a[0]) * t + (r() - 0.5) * 70, a[1] + (b[1][1] - a[1]) * t]; E.letter(C, p, 12 + r() * 9, (r() - 0.5) * 120, course, r); }

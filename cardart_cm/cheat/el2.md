@@ -33,3 +33,15 @@
 - Wrong reads caught: coals with white cracks = footballs; a thumb straight up = thumbs-up (lean it forward); a wax lip in front of a seal = a mouth; toxin with bubbles on top = frog, heaped with drips under = mushroom; two water jets and a base = a vase with a face;
   even torn points hanging = fangs; ribbons of water = towels; soot as few big lobes = a lump of coal; rows of one zigzag as script = NNNN.
 - The raised near arm hides his face: keep fists below the chin or use the far arm (sheaf). NEXT = fire, water, frost, lightning, toxin, void.
+
+## The kit after review, 2026-12-22 (rules; do not go back)
+- Call `take` BEFORE `hit`: take registers the foe's outline, and toxin, void and the frost crust of a hit then lie clipped ON that cloth. No take = the hit is drawn free in the air (no creases).
+- Frost: `chunk` = blocky prism with a chisel end; several roots, mixed lean and length, crust (`rime` with fr: 0) over the feet. Never pointed splinters from one point (cannabis leaf), no fern fringe round it. `splinter` only in flight (cast).
+- Toxin: `splat` = thin torn film, one or two thick places, `rivulet` runs from different heights. No dome (jellyfish, mushroom), no two bright lumps side by side (frog), no hole in a blob (mask).
+- Void: `voidHole` = black hole, soft torn edge, thin broken light, soft creases running in. Thin dark spikes round it = spider; straight points = amethyst; chips = falling rocks. `light` for void is dimmed inside the kit so foes stay solid.
+- Water on cloth: `wet` = darkened patch, three or four runs, one forked, one broken into drops. Even parallel strands = fringe.
+- `lick`: water `well` (full bulge, never hollow underneath: crescents read as claws or birds), toxin `ooze` (flat, one long run), void `wisps` (soft, one way; hard edges = cat, bat), frost chunks.
+- Toxin sweep = `puddle`, flat, `part: [[x, y, half width]]` = where foes stand in it: call it BEFORE drawing those foes. Without feet in them the gaps read as eyes.
+- parts_el3: `handFlick` (coin flick, thumb's side: forefinger a hook, thumb over it; thumb drawn without an outline at its root), `faceClip(C, Q, fn)` (matter going INTO a hood), `stamp` (flat disc, short dark handle; the old handSeal = toilet plunger), `decay` (pages: ink running, bites; two round bites = eyes),
+  `squeeze` (uneven spurts, small in the middle), printPress `px` (platen's width).
+- A horn held level at his face = a trumpet: arm out, its point curling DOWN away from him. Glow under wax = soft patches, no lines (teeth).
