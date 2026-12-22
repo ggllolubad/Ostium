@@ -2,7 +2,7 @@
 // Draw Breath (repair 2026-12-22). An infirmary by lamplight: the duelist lies fevered on a bench; he bends close over the man and breathes in -> the sickness leaves
 // the open mouth as a thin torn stream of ember-lit vapour -> into his own; his throat glows with it. Anchor: the duelist's mouth.
 // Layers: ward, lamp -> bench, pillow, duelist -> blanket -> him -> stream -> his near hand on the man's breast.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), M = require('../parts_vs2'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), M = require('../parts_vs2'), U = require('../parts_du2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('ve_draw_breath', { land: [560, 300] }), r = PV.rng11(5);
   M.lampWard(C, { lamp: [700, 110] });
@@ -17,8 +17,8 @@ module.exports = () => {
   const a = dm(44, -236), b = R.H([348, 246]);
   R.draw({ far: false });
   const th = R.throat(); PV.halo(C, th, 110, 0.9, '#ff8a2a'); PV.halo(C, th, 46, 0.9, '#fff0b0'); R.heart('fire', 44, 0.7);
-  const st = [a, [a[0] - 16, a[1] - 34], [(a[0] + b[0]) / 2 + 24, (a[1] + b[1]) / 2 + 8], [b[0] + 26, b[1] + 14], b]; PV.halo(C, st[2], 130, 0.6, '#ff9a48'); A.softGas(C, st, 13, 11, { seed: 6, body: '#e89048', shade: '#8a3c1c', lite: '#ffe8b8', op: 0.95, n: 34, curls: 9, wisps: 8, tear: 22, core: '#fff0c0' });
-  for (let i = 0; i < 26; i++) { const c = PV.curve(st, 40), q = c[Math.floor(r() * 40)]; PV.fleck(C, [q[0] + (r() - 0.5) * 44, q[1] + (r() - 0.5) * 34], 1.6 + r() * 3, [b[0] - a[0], b[1] - a[1]], 3); }
+  const st = [a, [a[0] - 16, a[1] - 34], [(a[0] + b[0]) / 2 + 24, (a[1] + b[1]) / 2 + 8], [b[0] + 26, b[1] + 14], b]; PV.halo(C, st[2], 130, 0.6, '#ff9a48'); U.breath(C, st, 6, 13, { col: '#ffd8a0', shade: '#a8562c', op: 0.95 });
+  for (let i = 0; i < 7; i++) { const c = PV.curve(st, 40), q = c[Math.floor(r() * 40)]; PV.fleck(C, [q[0] + (r() - 0.5) * 44, q[1] + (r() - 0.5) * 34], 1.6 + r() * 3, [b[0] - a[0], b[1] - a[1]], 3); }
   R.veins('n', 'fire', 0.6);
   return C.svg();
 };
