@@ -1,12 +1,6 @@
 # calling	card	grade	fault	status. Blind grades 2026-12-21, Ironbound = A. Remove a row when its fix ships (done.py).
 bulwark	bw_aegis_of_the_door	B+	Door floats tilted with no wall or arch; set it in a stone church doorway.	todo
-bulwark	bw_barbed_plate	B+	Buckler reads as a saw blade; dish it, add a central spike and hand position, and show the foe's arm impaled.	todo
-bulwark	bw_bramble_wall	B+	Canes are thin and widely spaced in empty ground; thicken and tangle them into a dense mass across the frame.	todo
-bulwark	bw_break_the_bench	B+	Stock flame sits where the bench breaks; replace with splintering wood and flying shards so the smash is the subject.	todo
 bulwark	bw_breath_of_the_north	B+	Wind from the horn is stiff straight bristles; use curling gusts carrying snow that bend the foes back.	todo
-bulwark	bw_cold_iron	B+	Lock is a flat plate; give it side thickness and frost across the face.	todo
-bulwark	bw_frozen_bulwark	B+	Wall is a flat upright panel with no depth, floating like a signboard; show side thickness and seat it in snow.	todo
-bulwark	bw_grit_your_teeth	B+	Foe's blade is a short dark stub lost in the sparks; make a clear blade caught in the closed gauntlet.	todo
 bulwark	bw_into_the_breach	B+	hardly any mud; cake the sole and add a wet splash	todo
 bulwark	bw_k_bar_the_door	B+	Stock burst hides the blade's edge; show the cleaver biting into the bar with splinters, and set the door in a wall.	todo
 bulwark	bw_k_scourge	B+	stray pale arc above the head	todo

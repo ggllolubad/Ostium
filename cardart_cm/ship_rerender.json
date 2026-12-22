@@ -260,11 +260,11 @@
 "borrowed_strength": "out/hx/borrowed_strength.jpg",
 "bw_aegis_of_the_door": "out/foe_all/bw_aegis_of_the_door.jpg",
 "bw_breath_of_the_north": "out/foe_all/bw_breath_of_the_north.jpg",
-"bw_cold_iron": "out/foe_all/bw_cold_iron.jpg",
+"bw_cold_iron": "out/bw/bw_cold_iron.jpg",
 "bw_come_and_take_it": "out/bw/bw_come_and_take_it.jpg",
-"bw_frozen_bulwark": "out/foe_all/bw_frozen_bulwark.jpg",
+"bw_frozen_bulwark": "out/bw/bw_frozen_bulwark.jpg",
 "bw_glacier_wall": "out/bw/bw_glacier_wall.jpg",
-"bw_grit_your_teeth": "out/foe_all/bw_grit_your_teeth.jpg",
+"bw_grit_your_teeth": "out/bw/bw_grit_your_teeth.jpg",
 "bw_hot_rivet": "out/bw/bw_hot_rivet.jpg",
 "bw_iron_maiden": "out/bw/bw_iron_maiden.jpg",
 "bw_k_bar_the_door": "out/foe_all/bw_k_bar_the_door.jpg",
@@ -370,7 +370,7 @@
 "witchs_ladder": "out/hx/witchs_ladder.jpg",
 "el_frost_the_swing": "out/foe_all/el_frost_the_swing.jpg",
 "or_forestalled": "out/foe_all/or_forestalled.jpg",
-"bw_barbed_plate": "out/foe_all/bw_barbed_plate.jpg",
+"bw_barbed_plate": "out/bw/bw_barbed_plate.jpg",
 "du_cupping_glass": "out/du/du_cupping_glass.jpg",
 "rushlight": "out/foe_all/rushlight.jpg",
 "or_entrails": "out/foe_all/or_entrails.jpg",
@@ -447,5 +447,7 @@
 "fl_haste": "out/al/fl_haste.jpg",
 "blood_on_the_poppets": "out/hx/blood_on_the_poppets.jpg",
 "or_knot": "out/or/or_knot.jpg",
-"or_accelerate": "out/or/or_accelerate.jpg"
+"or_accelerate": "out/or/or_accelerate.jpg",
+"bw_bramble_wall": "out/bw/bw_bramble_wall.jpg",
+"bw_break_the_bench": "out/bw/bw_break_the_bench.jpg"
 }
