@@ -9,7 +9,7 @@ module.exports = () => {
   { const [p, k] = at(0.02, 5.0), q = (x, y) => [p[0] + x * k, p[1] + y * k]; H.shade(C, p[0], p[1], 90 * k); const M = Y.foe(C, [q(20, 0), q(8, -96), q(-10, -186), q(-44, -262), q(-74, -298)], k, 1, { L, lit, eyes: 'wide', head: -14, seed: 6, rimW: 2.6, alw: 2.6 }); M.arm(q(20, -250), q(70, -196), q(66, -276), 'open'); M.arm(q(-96, -236), q(-160, -190), q(-196, -236), 'open', true); }
   H.hangLamp(C, c.P(0, 2.2, 6.3), 0.5, c.P(0, 2.66, 6.3)[1]); H.hangLamp(C, c.P(0, 2.2, 3.2), 1, c.P(0, 2.66, 3.2)[1]);
   const o = { at: [926, 402], scale: 1.12, mirror: true, hide: ['pin', 'poppet'] }, fs = [716, 266], a = 52; H.shade(C, 934, 600, 170);
-  const R = U.fit(C, 'hexweaver', { torso: 8, head: 2 }, o, { n: fs, f: [874, 372], feet: { n: [824, 588], f: [1034, 578] } });
+  const R = U.fit(C, 'hexweaver', { torso: 8, head: 2, skirt: 22 }, o, { n: fs, f: [874, 372], feet: { n: [824, 588], f: [1034, 578] } });
   const dir = [-Math.sin(a * Math.PI / 180), Math.cos(a * Math.PI / 180)], h = [fs[0] + dir[0] * 58, fs[1] + dir[1] * 58], m = [h[0] + dir[0] * 166, h[1] + dir[1] * 166];
   H.clang(C, m, 186, 44, [120, 172, 226, 282]);
   { const M = Y.foe(C, [[116, 670], [108, 580], [112, 500], [146, 434], [188, 386]], 0.94, 1, { L: [560, 300], lit, eyes: 'wide', seed: 5, head: 16, rimW: 4 }); M.arm([128, 458], [190, 536], [172, 420], 'open', true); }

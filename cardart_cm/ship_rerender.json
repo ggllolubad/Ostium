@@ -357,7 +357,7 @@
 "silver_lie": "out/foe_all/silver_lie.jpg",
 "sour_milk": "out/foe_all/sour_milk.jpg",
 "toll_the_hour": "out/foe_all/toll_the_hour.jpg",
-"turn_the_glass": "out/foe_all/turn_the_glass.jpg",
+"turn_the_glass": "out/hx/turn_the_glass.jpg",
 "twist_the_pin": "out/foe_all/twist_the_pin.jpg",
 "twofold_curse": "out/hx/twofold_curse.jpg",
 "ve_ember_bowl": "out/vs/ve_ember_bowl.jpg",
@@ -372,7 +372,7 @@
 "or_forestalled": "out/foe_all/or_forestalled.jpg",
 "bw_barbed_plate": "out/bw/bw_barbed_plate.jpg",
 "du_cupping_glass": "out/du/du_cupping_glass.jpg",
-"rushlight": "out/foe_all/rushlight.jpg",
+"rushlight": "out/hx/rushlight.jpg",
 "or_entrails": "out/foe_all/or_entrails.jpg",
 "knell": "out/hx/knell.jpg",
 "el_chimney_fire": "out/el/el_chimney_fire.jpg",
@@ -461,5 +461,9 @@
 "du_bowl_passed_round": "out/du/du_bowl_passed_round.jpg",
 "du_quickstep": "out/du/du_quickstep.jpg",
 "du_two_blades_one_heart": "out/du/du_two_blades_one_heart.jpg",
-"du_wipe_the_blade": "out/du/du_wipe_the_blade.jpg"
+"du_wipe_the_blade": "out/du/du_wipe_the_blade.jpg",
+"sin_eater": "out/hx/sin_eater.jpg",
+"mirror_shard": "out/hx/mirror_shard.jpg",
+"pact_of_bones": "out/hx/pact_of_bones.jpg",
+"whispered_name": "out/hx/whispered_name.jpg"
 }

@@ -8,7 +8,7 @@ module.exports = () => {
   let M2; c.inDoor(() => { st(-0.78, 4.3, { seed: 7, head: -4, face: -1, rimW: 2.6 }, (M, q) => { M.arm(q(46, -250), q(96, -214), q(104, -300), 'open'); }, [-20, -14, 0, 14, 22]); PV.halo(C, [300, 200], 170, 0.35, '#b468ff'); st(-1.1, 3.3, { seed: 9, head: -10 }, (M, q) => { M2 = [M, q]; }, [6, 4, -2, -12, -22]); }); c.jamb(); M2[0].arm(M2[1](44, -236), M2[1](78, -132), [410, 318], 'open', true);
   PV.halo(C, [120, 190], 210, 0.35, '#b468ff'); st(-1.68, 2.5, { seed: 5, head: 0, rimW: 4 }, (M, q) => { M.cleaver(q(46, -236), q(96, -150), q(126, -76), 38, 1, 1.0); }, [-26, -14, -2, 6, 8]);
   PV.halo(C, c.P(0.42, 1.95, 2.36), 360, 0.75, '#e0b8ff'); const cp = c.P(0.42, 0, 2.36), T = H.longClock(C, cp, 0.92);
-  const o = { at: [886, 338], scale: 1.08, mirror: true, hide: ['pin', 'poppet'] }, gf = [738, 246], gn = [820, 284], hit = [684, 214], top = [1000, 368], R = U.fit(C, 'hexweaver', { torso: 6, head: 2 }, o, { n: gn, f: gf, feet: { n: [852, 524], f: [956, 472] } }); H.shade(C, 850, 560, 60, 8); H.shade(C, 950, 508, 50, 7); K.lit(C, () => R.draw(), { dx: 8, dy: 3, rim: '#ecd4ff' });
+  const o = { at: [886, 338], scale: 1.08, mirror: true, hide: ['pin', 'poppet'] }, gf = [738, 246], gn = [820, 284], hit = [684, 214], top = [1000, 368], R = U.fit(C, 'hexweaver', { torso: 6, head: 2, skirt: 22 }, o, { n: gn, f: gf, feet: { n: [852, 524], f: [956, 472] } }); H.shade(C, 850, 560, 60, 8); H.shade(C, 950, 508, 50, 7); K.lit(C, () => R.draw(), { dx: 8, dy: 3, rim: '#ecd4ff' });
   H.stroke(C, [644, 202], 62, { arc: [-100, 100], n: 8 }); H.thornStaff(C, top, hit, 9); H.clang(C, T.face, 180, 34, [104, 146, 192], { w: 7, col: '#f0dcff' });
   R.top(['hand_f']); R.top(['forearm_n', 'hand_n']);
   return C.svg();
