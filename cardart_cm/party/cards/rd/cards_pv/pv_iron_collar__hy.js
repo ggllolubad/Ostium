@@ -12,13 +12,18 @@ module.exports = () => {
   for (const [i, j, k] of [[1, 1, 1.35], [2, 1, 1.2]]) { const p = H(i, j); PV.halo(C, p, 60, 0.9, '#ffd890'); C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="${10 * k}" ry="${12.5 * k}" fill="#fff4c8"/>`); }
   Z.fingerHook(C, H(1, 2), 1.25, 2, { a: 8 }); Z.fingerHook(C, H(0, 2), 1.4, 2, { a: 8 });
   Z.drawnCurtain(C, [1030, 1180, -20], [1112, 300], 640, { side: 1, lite: '#b8d0a0' });
-  const s = 0.95, o = { at: [312, 514], scale: s }, R = Z.him(C, { torso: 12, head: 8, thigh_n: -78, thigh_f: -82, shin_n: 80, shin_f: 84 }, o, { n: [532, 392], f: [436, 436] }, { lit }); R.put();
-  // the desk and the book
-  const q = [[430, 488], [900, 500], [760, 428], [396, 424]]; X.body(C, 'M' + q.map(p => p.join(',')).join('L') + 'Z', { col: '#8a5c38', dark: '#1a0f08', lite: '#ffd49a', w: 5 }); PV.fbar(C, [[426, 498], [660, 504], [902, 510]], 26, { pal: Z.WD, t: 9, grain: 8 });
-  const B = Z.book3(C, [562, 482], [122, 3], [-6, -98], [0, -20], {}); for (const sd of [-1, 1]) Z.script(C, (u, v) => B(sd, sd > 0 ? u : 1 - u, v), { rows: 6, h: 0.05, u0: 0.12, u1: 0.9, v0: 0.08, v1: 0.92, step: 0.022, col: sd > 0 ? '#0c6a4c' : '#3a2414', glow: sd > 0 ? '#7fffd0' : null, seed: 4 + sd });
-  // the breath, out at the holes beside its mouth, down on to the page
-  for (const [p, e, w] of [[H(3, 1), [608, 404], 8], [H(2, 2), [640, 430], 11], [H(3, 2), [664, 450], 8]]) PV.steamJet(C, [p, [p[0] - 34, p[1] - 6], [(p[0] + e[0]) / 2 - 24, (p[1] + e[1]) / 2 - 26], [e[0] + 8, e[1] - 34], e], w, w * 2.2, { op: 0.8, col: '#a8ffdc', cool: '#3ca880', hot: '#e8fff4', seed: 3 + w, licks: [[0.35, 44, -18], [0.6, 40, -10]] });
-  PV.halo(C, [650, 430], 90, 0.4, '#7fffd0');
-  const g = R.fistAt('n'); Y.plume(C, [g[0] + 4, g[1] + 4], -112, 128, 13, '#f0e8d4', { seed: 5 }); X.line(C, [[574, 432], [g[0] + 4, g[1] + 4]], 5, '#2a1c12'); X.line(C, [[572, 431], [g[0] + 2, g[1] + 4]], 2, '#f0e8d4'); R.over(['forearm_n', 'hand_n']); R.over(['hand_f']);
+  const s = 0.95, o = { at: [312, 514], scale: s }, R = Z.him(C, { torso: 12, head: 8, thigh_n: -78, thigh_f: -82, shin_n: 80, shin_f: 84 }, o, { n: [500, 456], f: [444, 424] }, { lit }); R.put();
+  // the desk, and the book lying on it turned to HIM: foot toward him, head toward the screen, spine running away from him; his right page is the one nearer us
+  const q = [[424, 530], [914, 548], [762, 426], [366, 416]]; X.body(C, 'M' + q.map(p => p.join(',')).join('L') + 'Z', { col: '#8a5c38', dark: '#1a0f08', lite: '#ffd49a', w: 5 }); Z.grain(C, [q[3], q[2], q[1], q[0]], 9, { seed: 6, op: 0.3 }); PV.fbar(C, [[420, 541], [660, 549], [916, 558]], 26, { pal: Z.WD, t: 9, grain: 8 });
+  C.raw(`<path d="M430,520L690,528L700,540L440,534Z" fill="#000" opacity="0.6" filter="url(#soft)"/>`);
+  const B = Z.book3(C, [438, 470], [27, 49], [226, -6], [-3, -24], { bow: 0.95, th: 0.5 }), Lp = (u, v) => B(-1, 1 - u, v), Rp = (u, v) => B(1, u, v);   // u along a line as he reads it (far to near), v from the head to the foot
+  { const gt = [0, 0.33, 0.66, 1].map(v => B(1, 0, v)); X.line(C, gt, 22, '#3a2410', 0.55, 'filter="url(#soft)"'); X.line(C, gt, 6, '#1c0f06'); X.line(C, gt.map(p => [p[0] + 3, p[1] + 9]), 3, '#fff6d8', 0.8); }
+  const row = (M, v0, v1, n, green, u1 = 0.92) => Z.script(C, M, { rows: n, u0: 0.14, u1, v0, v1, h: 0.03, step: 0.05, w: 2.1, ragged: 0.1, seed: n + Math.round(v0 * 90) + (green ? 3 : 0), col: green ? '#0a7a54' : '#3a2414', glow: green ? '#7fffd0' : null });
+  row(Lp, 0.05, 0.42, 5, true); row(Lp, 0.42, 0.95, 7, false); row(Rp, 0.05, 0.47, 5, true); row(Rp, 0.47, 0.57, 1, true, 0.5);
+  const nib = Rp(0.52, 0.525); PV.log('pv_iron_collar', JSON.stringify(nib));
+  // the breath, out at the holes beside its mouth, down on to the head of the page
+  for (const [p, e, w] of [[H(3, 1), [600, 446], 8], [H(2, 2), [632, 466], 11], [H(3, 2), [650, 486], 8]]) PV.steamJet(C, [p, [p[0] - 34, p[1] - 6], [(p[0] + e[0]) / 2 - 14, (p[1] + e[1]) / 2 - 30], [e[0] + 8, e[1] - 34], e], w, w * 2.2, { op: 0.8, col: '#a8ffdc', cool: '#3ca880', hot: '#e8fff4', seed: 3 + w, licks: [[0.35, 44, -18], [0.6, 40, -10]] });
+  PV.halo(C, [622, 470], 80, 0.45, '#7fffd0');
+  const g = R.fistAt('n'); Y.plume(C, [g[0] + 4, g[1] - 4], -108, 128, 13, '#f0e8d4', { seed: 5 }); X.line(C, [nib, [g[0] + 6, g[1] - 2]], 5.5, '#2a1c12'); X.line(C, [nib, [g[0] + 6, g[1] - 2]], 2.6, '#f0e8d4'); C.raw(`<ellipse cx="${f(g[0])}" cy="${f(g[1] + 20)}" rx="34" ry="8" fill="#2a1a0c" opacity="0.5" filter="url(#soft)"/>`); R.over(['forearm_n', 'hand_n']); R.over(['hand_f']);
   return C.svg();
 };
