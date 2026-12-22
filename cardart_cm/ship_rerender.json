@@ -341,7 +341,7 @@
 "or_ill_omen": "out/or/or_ill_omen.jpg",
 "or_late_blow": "out/foe_all/or_late_blow.jpg",
 "or_read_the_bones": "out/foe_all/or_read_the_bones.jpg",
-"or_red_letter": "out/foe_all/or_red_letter.jpg",
+"or_red_letter": "out/or/or_red_letter.jpg",
 "or_second_hand": "out/foe_all/or_second_hand.jpg",
 "or_stall": "out/foe_all/or_stall.jpg",
 "or_stolen_hour": "out/foe_all/or_stolen_hour.jpg",
@@ -393,5 +393,7 @@
 "ve_kindling": "out/vs/ve_kindling.jpg",
 "ve_bear_it": "out/vs/ve_bear_it.jpg",
 "ve_censer": "out/vs/ve_censer.jpg",
-"or_small_hours": "out/or/or_small_hours.jpg"
+"or_small_hours": "out/or/or_small_hours.jpg",
+"ve_overfill": "out/vs/ve_overfill.jpg",
+"ve_take_into_me": "out/vs/ve_take_into_me.jpg"
 }

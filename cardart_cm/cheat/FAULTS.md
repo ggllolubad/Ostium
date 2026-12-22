@@ -82,3 +82,7 @@ sheets, render with rb.sh pr pr_<calling>) before planning a card.
 - A foe arm drawn as one straight flat bar reads as a stick: give it a bend, taper and volume, or use hy.foe's own arm.
 - Two cards of one calling with the same layout (cover at the left, the foe at the right) read as a repeat even if the
   stance code differs.
+
+## 11. Crude readings (2026-12-22): automatic "do not ship"
+Look at every card at 117 px for a staging someone could snigger at. Three got through before this rule. Nobody stands or kneels directly behind a bent, crawling or
+hunched figure; no face at another figure's hip or rear; no stream, spout or held object that starts at hip or lap height; no single arc of liquid from a standing man.
