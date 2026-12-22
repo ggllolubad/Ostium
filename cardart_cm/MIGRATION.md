@@ -7,6 +7,17 @@
 > logical groups; prune after every shipment. Report only big milestones.
 
 
+## 0000. Session 7 (2026-12-22): where it stands
+- DONE and live: Alchemist (33 repaired; 4 stay at B+ in the queue), Bulwark (17 of 22 live; numbing_cold, thorn_hedge, briar_mail,
+  shoulder_their_burden, patched_with_lead in a last fix round). Blind grades: nearly all A- or A.
+- WORKING: Vessel batch ve-1 (12 cards, code vs). THEN Duelist 7, Oracle 8, Hexweaver 6, bad_batch (sheet of current art: rebuild with the snippet in
+  sheets/audit/blind.py style), then the 35 Elementalist (each needs six element versions if <art>_<element>.jpg exist), then every B+ fault.
+- What works: a full REDRAW in a real place from a two-line picture written by the director (fault, DRAW, PLACE), 11-12 cards per message; no plan step.
+  First pass about 60-75 per cent at A-; the rest pass after one round of named faults. Two batches per helper, then a fresh one (~700k tokens).
+- Blind sets: `python3 sheets/audit/blind.py <round> B:id ... G:id ...` (B = batch code, G = shipped anchor) -> /tmp/bl/<round>_N.jpg.
+- ship.py now takes ids: ALWAYS give them (without ids it also copies cards still being repaired).
+- Question that catches most faults: "what animal, plant or object could this effect be?"
+
 ## 000. Next step (2026-12-21, 20:00, end of session 6)
 - The Pursuivant has nothing below B+ (28 cards keep one named fault each). Left in QUEUE.tsv: 124 at B or C (Alchemist 33,
   Elementalist 35, Bulwark 22, Vessel 12, Oracle 8, Duelist 7, Hexweaver 6, shared 1) and 193 at B+ with one named fault.
