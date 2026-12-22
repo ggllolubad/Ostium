@@ -22,20 +22,20 @@ Keep the present idea unless a line says otherwise; the fault named in the queue
 18. al_fulminating_gold: a pinch of gold grains flung; six small separate detonations stud the foe with smoke and pits. PLACE: goldsmith's shop.
 19. al_ironbark_rub: he rubs a dark salve down the bulwark's bare-plated arm and bark spreads over it in ridged plates; one solid arm, clear edge. PLACE: oak wood camp.
 20. al_lance_the_boil: he stands at the foe's SIDE with a long lance; the boil on its shoulder gives in ropes and drops over the foe before it. (ripen is an orchard and a boil: other angle, other foe pose.) PLACE: lazar-house gate.
-21. al_liquid_courage: he hands a big bottle of bright amber spirit up to the duelist on the steps; shadow of what waits above. PLACE: stair below a lit door.
+21. al_liquid_courage: DONE and live.
 22. al_magnum_opus: a great open chest crammed with flasks, rolls, tools, straw; he lifts out one glowing vessel; light on his face. PLACE: attic.
 23. al_measured_dose: he pours to the line of a big glass measure held by the bulwark; both vessels large and clear of the armour. PLACE: apothecary counter.
 24. al_miasma_jar: a big jar cracked open on the flags in the foreground pours yellow gas; two solid foes half swallowed; he pulls a door shut. PLACE: cellar stair.
 25. al_miasmatic_cloud: he swings a smoking pot in an iron cradle; one low rolling cloud with torn edges crosses three foes. PLACE: plague street (or_stutter's from the other end, by day).
 26. al_panacea: a twisted unicorn horn, plain spiral, dipped in the duelist's pewter cup; the green poison in it clears in a ring. PLACE: feast table.
 ## Batch al-b3 (12)
-27. al_pour_it_out: he empties a flask over the hood of a foe that has him by the collar; liquid sheets over the cloth. PLACE: alley steps.
+27. al_pour_it_out: he stands two steps up and empties a flask, arm high, over the hood of a foe lunging at him from below, its hand on the rail, not on him; liquid sheets over the cloth and eats it. PLACE: alley steps.
 28. al_rat_bag: he shakes a heaving sack out; a mass of lit-backed rats pours over the floor and up two foes. PLACE: granary.
 29. al_red_work: a tall glass pelican with two looping arms over coals; he feeds the fire with tongs, red light through him, drops run back down the arms. PLACE: vaulted furnace room.
-30. al_slow_match: the big glowing end of a match-cord in his fist touches the gas round three foes and it lights. PLACE: mine shaft foot.
+30. al_slow_match: the glowing end of a match-cord wound on a short forked linstock touches the gas round three foes and it lights; the cord stays in his hand, nowhere near a foe. PLACE: mine shaft foot.
 31. al_snatch_from_the_door: the duelist lies on a black threshold with grey light behind; he hauls him back by the wrist and holds the flask to his mouth. PLACE: the door itself.
 32. al_superheat: a flask over a white fire in tongs, boiling hard, held close to the foe, whose robe smoulders and chars on that side. PLACE: glassblower's furnace.
-33. al_untested_dose: he tips a violently violet dose into the strapped duelist's mouth; the first change shows (veins, one eye bright). PLACE: chair in a bare room.
+33. al_untested_dose: the duelist drinks it himself, head back, glass in his own hand, no straps; the first change shows (veins, one eye bright); the alchemist watches with a notebook. PLACE: bare room, chair kicked over.
 34. fl_firepot: a round clay pot with a burning rag strikes the foe and breaks into liquid fire. PLACE: palisade by night. (powder_pot is a road and a cart.)
 35. fl_haste: still life: a sand-glass filled with quicksilver, one clean outline, silver racing through the waist, already spilling; beside it a dropped quill still in the air. PLACE: desk by a window.
 36. fl_rage: he drinks from a horn; behind him on the lit wall his shadow stands up horned and huge. PLACE: camp wall by a big fire.

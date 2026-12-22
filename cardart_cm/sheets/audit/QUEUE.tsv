@@ -45,7 +45,6 @@ duelist	du_all_in	B+	Lunge ends in a tiny stab; show the blade driven through an
 duelist	du_bloodmist	B+	Cup reads as a bucket; show fingers round its stem or base, and let blood spatter unevenly rather than in single blots.	todo
 duelist	du_bowl_passed_round	B+	Leeches read as pickles; make them black, wet, tapered and curling, with one biting at the hand or bowl rim.	todo
 duelist	du_drag_them_up	B+	Chain runs to the duelist's hip with the hands hidden; show both fists hauling it.	todo
-duelist	du_drag_to_the_block	B+	Rope pull is ruled straight and the block sits small and low; drag the foe's neck toward a larger block and axe.	todo
 duelist	du_drain_the_bowl	B+	Bowl has two skewer-like rod handles and reads as a saucepan; give it a plain rim or real lugs.	todo
 duelist	du_duellists_eye	B+	Gaze is shown as pale thread lines from the eye; drop them and make the marked weak point on the foe larger.	todo
 duelist	du_fall_back_in_guard	B+	Foe's blade is a short dark stub; show a full blade glancing off the buckler's face.	todo
@@ -71,19 +70,11 @@ elementalist	el_flashover	B+	Coloured flames on the robe read as small pasted ic
 elementalist	el_frost_the_swing	B+	Frosted arms are broken white pieces with the sword detached from the hand; keep one solid arm crusted with ice.	todo
 elementalist	el_paper_spill	B+	Flames of spill and candle merge in one stock patch; draw one clean flame passing to the folded paper's tip.	todo
 elementalist	el_scrawl	B+	Burning scrawl on the foe is a fat orange worm; make it thin written strokes of glowing fire with charred edges.	todo
-hexweaver	ash_circle	B+	Ash ring breaks into two bands; draw one thick, soft ash circle with one gap closing.	todo
-hexweaver	bad_bargain	B+	Notched stick reads as a saw and a small stock burst hides the hit; enlarge the tally notches and show a crack.	todo
-hexweaver	borrowed_malice	B+	Purple hand meets the foe in a small spark; enlarge it and show dark stuff being drawn from the foe into the arm.	todo
-hexweaver	corpse_candle	B+	Foe behind the candle is a green see-through shape; keep the hood dark and solid, lit green only on its near edge.	todo
-hexweaver	echoing_hex	B+	Speaking shell is a flat pale fan shape; give it a horn or shell mouth with depth, and let the rings reach the foe.	todo
 hexweaver	hags_finger	B+	Rope runs hand to hand and the finger-like staff floats past the near fist; show it gripped and pulling the foe.	todo
-hexweaver	knell	B+	Bell-cote reads as a birdhouse on a post, and the witch's rope never reaches the bell; run it up to the headstock.	todo
 hexweaver	knotted_cord	B+	Foe's blade is a short dark stub over the cord; show the blade biting into one big knot.	todo
-hexweaver	martyrs_pin	B+	Hand itself is barely red; soak fingers and palm so the red hand is the main shape, and drop the glinting pin.	todo
 hexweaver	mirror_shard	B+	Shard is a faceted grey stone tied to the shield; make it a jagged bright mirror with a reflection in it.	todo
 hexweaver	pact_of_bones	B+	Beak is hidden in the fist, so it reads as a bone club; hold the back of the skull, beak clear.	todo
 hexweaver	passing_bell	B+	Four foes at different depths stand in one ruled row; stagger them and let the bell's sound visibly bend the nearest.	todo
-hexweaver	ring_the_bell	B+	Great bell hangs from one hand; hang it from a beam and enlarge the clapper being hauled by the cord.	todo
 hexweaver	rushlight	B+	Rushlight only hovers near the foe; bring the flame to the hood and show cloth scorching or the face lit.	todo
 hexweaver	scapegoat	B+	Goat skull is pasted beside the foe's head, facing us; seat it over the hood with the rope tied to a horn.	todo
 hexweaver	silver_lie	B+	Reads as a plain shield; polish it to a mirror showing the foe's false reflection.	todo
