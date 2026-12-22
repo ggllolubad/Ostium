@@ -1,5 +1,5 @@
 'use strict';
-// Book of Names (pv-b1, 2026-12-22). A record room by candle, shelves of ledgers to the roof. Close on the great book lying open on its stand: a page of names in one big hand, most already struck out in red -> his gloved hand comes in from the right with the quill and draws the red line through the next one -> the struck name smokes.
+// Book of Names (pv-b1, 2026-12-22). A record room by candle, shelves of ledgers to the roof. Close on the great book lying open on its stand: a page of names in one big hand, most already struck out in red -> his own arm reaches up from the bottom edge (we stand where he stands, so the book faces him and us) and the quill draws the red line through the next one -> the struck name smokes.
 // Anchor: the nib at the end of the red line. Layers: room, stand, candle -> book, names -> red lines, smoke -> arm, quill, fist.
 const K = require('../r2kit'), PV = require('../parts_pv'), X = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
@@ -13,7 +13,9 @@ module.exports = () => {
   const nib = Rr(0.66, hit[0] - 0.02); Z.strikeRed(C, Rr, 0.07, 0.66, hit[0] - 0.02, 12, { seed: 5 });
   for (const [u, h, dx] of [[0.16, 150, -24], [0.34, 210, 20], [0.52, 170, -14]]) { const p = Rr(u, hit[0] - 0.03); PV.halo(C, p, 24, 0.7, '#ff7a3c'); PV.steamJet(C, [p, [p[0] + dx * 0.5, p[1] - h * 0.4], [p[0] + dx * -0.4, p[1] - h * 0.75], [p[0] + dx, p[1] - h]], 7, 19, { op: 0.95, col: '#c8bcb0', cool: '#6c625c', hot: '#ffc890', seed: h }); }
   for (const [a, b, w] of [[0.1, 0.19, 3], [0.24, 0.29, 2], [0.31, 0.42, 3.4], [0.47, 0.6, 4]]) { const q = [Rr(a, hit[0] - 0.012), Rr((a + b) / 2, hit[0] - 0.009), Rr(b, hit[0] - 0.012)]; X.line(C, q, w * 3, '#ff8a30', 0.5, 'filter="url(#soft)"'); X.line(C, q, w, '#ffd890', 0.95); }
-  const g = [nib[0] + 74, nib[1] - 76], A1 = PV.limb(C, 'pursuivant', 'n', g, 152, 1.55, { mirror: true, up: true, pose: { forearm_n: 66 } }); PV.log('book', JSON.stringify([nib, g, A1.J('forearm_n'), A1.J('upperarm_n')]));
-  { const cp = [[920, 80], [1090, 80], [1052, 192], [1012, 212], [970, 236], [930, 200]]; PV.figDraw(C, A1.R, { forearm_n: 66 }, { only: ['upperarm_n', 'forearm_n', 'hand_n'], bow: 'loosed', cut: { 21: cp, 22: cp } }); } Y.plume(C, [g[0] - 6, g[1] + 6], -64, 230, 24, '#f4ecd8', { seed: 5, bend: -0.1 }); X.line(C, [nib, [g[0] - 4, g[1] + 4]], 9, INK); X.line(C, [nib, [g[0] - 4, g[1] + 4]], 5, '#efe4c8'); X.line(C, [nib, [nib[0] + 12, nib[1] - 12]], 5, '#b8180e'); A1.draw(['hand_n']);
+  // his own arm, up from the bottom edge: we stand where he stands
+  const PZ = { forearm_n: 66 }, g = [nib[0] + 72, nib[1] + 62], A1 = PV.limb(C, 'pursuivant', 'n', g, -120, 2.3, { up: true, pose: PZ }); PV.log('book', JSON.stringify([nib, g, A1.J('forearm_n'), A1.J('upperarm_n')]));
+  C.raw(`<path d="${smooth([[g[0] - 50, g[1] + 30], [g[0] + 20, g[1] + 60], [980, 620], [860, 640]], true)}" fill="#1a0e06" opacity="0.5" filter="url(#soft2)"/>`);
+  PV.figDraw(C, A1.R, PZ, { only: ['upperarm_n', 'forearm_n', 'hand_n'], bow: 'loosed' }); Y.plume(C, [g[0] + 6, g[1] - 8], -48, 250, 28, '#f4ecd8', { seed: 5, bend: 0.1 }); X.line(C, [nib, g], 11, INK); X.line(C, [nib, g], 6, '#efe4c8'); X.line(C, [nib, [nib[0] + 14, nib[1] + 12]], 6, '#b8180e'); PV.figDraw(C, A1.R, PZ, { only: ['hand_n'], bow: 'loosed', filter: null });
   return C.svg();
 };
