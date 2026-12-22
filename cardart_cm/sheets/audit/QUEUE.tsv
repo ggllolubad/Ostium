@@ -52,13 +52,7 @@ bulwark	bw_the_long_night	B+	Torch head is a flat bundle with stock fire tipped 
 bulwark	bw_undying_watch	B+	Lower jaw is offset and too large, as if from another skull; seat it at the hinge and add bone texture.	todo
 bulwark	bw_welded_barbs	B+	Barbs are tiny and only along one edge; set large iron barbs across the face with one glowing weld at the tongs.	todo
 bulwark	bw_winter_vigil	B+	Flames are flat white paper leaves; give them a warm core and glow lighting the wax.	todo
-duelist	du_bleed_the_line	B	Sword stops well short of the foes. The cuts are identical pasted lips with ruled drips.	todo
-duelist	du_cupping_glass	B	Cup is a big faint jar with a loose white rim stuck to a blank silhouette. No skin drawn up inside.	todo
-duelist	du_find_your_feet	B	No idea beyond a fencing pose. Pale outlined strips on the floor and rubble at the heels cannot be identified.	todo
 duelist	du_let_the_fever_out	B	Large see-through bottle sits behind the duelist's fist and face. Pour is a thread; green vapour columns hide the knight.	todo
-duelist	du_open_every_vein	B	Fleam fan at right is a small unreadable cluster of blades. Pasted identical wounds; two actions compete. Enlarge the fleam in the fist.	todo
-duelist	du_reckless_lunge	B	Foe's body hides the thrust, so a trailing boot sticks out like a stump. Blade tip is a tiny stub at left.	todo
-duelist	du_second_wind	B	Breath is drawn as four pale hoses with ribbed ends, reading as tentacles or trumpets. Heavy smoke bars at left have no source.	todo
 duelist	du_all_in	B+	Lunge ends in a tiny stab; show the blade driven through and the robe folding round it.	todo
 duelist	du_bloodmist	B+	Cup reads as a bucket; show fingers round its stem or base, and let blood spatter unevenly rather than in single blots.	todo
 duelist	du_bowl_passed_round	B+	Leeches read as pickles; make them black, wet, tapered and curling, with one biting at the hand or bowl rim.	todo
@@ -143,9 +137,6 @@ elementalist	el_wet_the_nib	B+	Inked blade is thin and the blue barely shows; cr
 hexweaver	bind_the_fear	B	Horseshoe hangs on a loose plank strip in mid-air. Rope lashes the foe's arm but not the horseshoe, whose role is unclear.	todo
 hexweaver	bonfire	B	Fire is flat clip-art. Foes overlap with see-through orange rims, the middle one showing through its neighbours. Dolls are tiny.	todo
 hexweaver	borrowed_strength	B	Glowing yellow worm links a jug to a bent scythe shape, with a loose cleaver on the foe. Nothing shows strength being taken.	todo
-hexweaver	burnt_offering	B	Bone ends in a stock burst that hides the hit. Fire on the stand is small and murky; offering and attack do not connect.	todo
-hexweaver	hand_it_back	B	Two hunched figures merge at left. Hand's flames are tiny; purple smoke is a fat sausage beside small floating eye marks.	todo
-hexweaver	settle_up	B	Bundle of sticks reads as a bird or broken fence. Tally sticks fly as identical tubes into four pasted stock bursts.	todo
 hexweaver	ash_circle	B+	Ash ring breaks into two bands; draw one thick, soft ash circle with one gap closing.	todo
 hexweaver	backed_with_silver	B+	Shield is flat pale planking; polish it to bright silver with a reflection and show the foe's fingers round the cleaver handle.	todo
 hexweaver	bad_bargain	B+	Notched stick reads as a saw and a small stock burst hides the hit; enlarge the tally notches and show a crack.	todo
