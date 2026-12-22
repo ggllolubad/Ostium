@@ -23,3 +23,5 @@
 - Wrong reads caught: blanket with three slashes = loaf; coals with a pale dot = eyes; long softGas with few lobes = green beads (n 80); blazeAlong on a long thin path = thorn branch (use PV.flames laid over by the wind); even blue stripes = bars.
 - 2026-12-21, last five (parts_du2): `lightFall` / `lightPool` / `lightSplash` (his grace running like water), `fireFall` (poured fire: torn tongues, no outline), `censer` (foot, bowl, peaked pierced lid; slots as leaves: arched ones read as letters D and B),
   `breath` (a thin breath). A palm laid on a head from the front always hides the face: use the shoulder.
+- Overflow: one arc from his body to the floor at waist height reads as a man relieving himself; equal spills under a round rim read as a stool. Use a held bowl with a visible DARK stone body, thin runs on it, and one broad torn fall behind it (ve_overfill).
+- The duelist lying down: head 15 gives a true profile with the nose straight up (ve_draw_breath).
