@@ -11,5 +11,5 @@
 - Places used once each: alley in rain, barber's shop, gorge with rope bridge, stable yard, slaughterhouse, rooftops, frosted field.
 - Stances used: follow-through on back foot, arm level (Lacerate); bent behind a bench; landing on one knee, blade up; boot on trough, arm down to a collar; close crop, arm low forward; body flat out in the air; up from one knee, rising thrust.
 
-## Urgent batch, 2026-12-22 (drag_to_the_block, restaged): parts_x1.js
-- Place: scaffold (town roofs, rail, boards). Thing: chopBlock (draw it after his legs, he kneels up on it from behind). No rope on any foe. Stance used: leaning over the block, far fist in a cloak, blade cocked back. Creases in gripped cloth run to the fist and stay off the face.
+## Urgent batch, 2026-12-22 (drag_to_the_block, second staging): parts_x1.js
+- Place: scaffold (town roofs, rail, boards). Thing: chopBlock, big in the near foreground, the axe's edge down in its top (battleAxe with the haft low, W 88). The foe is driven back by a level sword and looks round at the block: nobody touches, nobody kneels. Stance used: walking forward behind a level blade.

@@ -45,3 +45,5 @@
 - A reflection must share the blade: draw the same cleaver twice, clipped at the glass. Mirror a foe's drawing about the point of contact.
 - Wrong reads caught: strands wrapped round an arm = tentacles (use veinTree under and past the elbow); a white disc with rays = a star, no mirror (show the frame, small glare inside); hand prints from square blocks = bricks (rounded pads); a tall candle under a pointed snuffer = crude (short and thick);
   whelk mouth with big ridges = teeth in a jaw (fine short ones).
+- Fix round, 2026-12-22: hagFinger beckons, never hooks or hauls. A hand near a candle holds the dish's ring, face away from the flame. A hand on a breast lies flat, no hole or rim round it. Whelk mouth: chipped lip, no ticks at all; a clear gap to her lips. Rope's loose end = ropeCoil beside her.
+  greatBell: clap(...) then rim() so the near lip lies over the rod. Cord = ropeLine 11 with tightKnot ('back', blade, 'front') and frayedEnd. Blood on a wrist = streaks of unlike length drawn over the hand's root, no outline. furrow = a dragged foot. A foe's hanging hand goes to its side, clear of the lap.

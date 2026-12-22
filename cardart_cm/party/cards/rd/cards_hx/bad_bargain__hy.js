@@ -3,7 +3,7 @@
 // the foe drops over its cups -> and on the wall behind her the creditor's shadow already holds out a hand. Anchor: the crack. Layers: inn, shadow -> foe -> her -> table, cups -> tally halves -> fists -> splinters.
 const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), H2 = require('../parts_hx2'), X = require('../parts_x1'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('bad_bargain', { land: [420, 250] }), L = [760, 300], lit = '#ffcc90', br = [388, 226], fN = [722, 148], fF = [642, 170]; X.innRoom(C); X.payShade(C, [1050, 470], 0.92, { face: -1, op: 0.75 });
+  const C = hy.card('bad_bargain', { land: [420, 250] }), L = [760, 300], lit = '#ffcc90', br = [388, 226], fN = [722, 148], fF = [642, 170]; X.innRoom(C); X.payShade(C, [1070, 560], 1.0, { face: -1, op: 0.75 });
   const M = PV.cloak(C, { spine: [[220, 740], [226, 640], [244, 530], [282, 440], [332, 384]], k: 1.1, face: 1, head: 16, L, lit, eyes: 'shut', seed: 5, glow: 0.14 });
   const o = { at: [850, 486], scale: 1.24, mirror: true, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 26, head: 4 }, o, { n: fN, f: fF }); K.lit(C, () => R.draw(), { dx: -6, dy: 3, rim: '#ffd8a0' });
   X.tableTop(C, 500, 600); PV.sleeve(C, [250, 470], [330, 560], [440, 528], 1.04, { col: M.col, rim: M.rim, op: 0.9, hand: 'open', drop: 4, lw: 3 });
