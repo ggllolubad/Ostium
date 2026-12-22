@@ -1,7 +1,7 @@
 # Card-art redraw: start a new chat here (updated 2026-12-21)
 
 ## Paste this as the first message of the new chat
-> Continue the Ostium card-art redraw: the Billman's 104 cards next (the Pursuivant is finished). Set up the workspace from the
+> Continue the Ostium card-art consistency pass: finish every redone card (sheets/audit/QUEUE.tsv) before any new redraw. Set up the workspace from the
 > `cardart-workspace` branch of ggllolubad/ostium (its README.md), then read cardart_cm/MIGRATION.md and follow it. Keep usage low: one drawing helper and one
 > independent reviewer, both kept warm with SendMessage; review every card at full size before it ships; push in
 > logical groups; prune after every shipment. Report only big milestones.
@@ -9,15 +9,21 @@
 
 ## 00. NOW (2026-12-21 evening): the consistency pass. Read this before section 0
 - RULE (Cole, 2026-12-21): NO new redraws (the Billman included) until every card already redone is finalized at one consistent quality.
-- Every redone card has a blind grade (sheets/audit/grades_2026-12-21.json); the work list is sheets/audit/QUEUE.tsv (card, grade,
-  fault, status). Bar: nothing below B+, and every B+ with a named fault gets it fixed. Mark rows `passed <date>` as they ship.
-- Reviewer calibration: hidden repeats came back identical. Keep it blind (numbered shuffled sheets, 4-8 anchors, key withheld).
-- 12 Pursuivant repairs are drawn and graded (9 at A- or better, 3 at B+: hasty_reload, kill_zone, incendiary_quarrel) but NOT SHIPPED:
-  they use a new foe (parts_pv `cloak`: peaked hood, face hollow, folds, hands), which clashes with the plain stock foe elsewhere.
-  WAITING FOR COLE: adopt the new foe everywhere (hy.js switch FOE=cloak is a drop-in for hy.foe) or keep the plain one.
-- parts_pv `bow3`/`bowman`: the readable crossbow. Use it on every card whose bow is a grey knot.
-- 45 Elementalist redraws were never shipped (each needs six element versions); 25 of them grade below B+, so repair first, then make
-  the variants (only 4 card files take a course today). or_bind and knell were held back by a ship.py bug, now fixed: ship them after repair.
+- RULING (Cole, 2026-12-21): the new hooded foe is on every card. It is the default in hy.foe / hy.foeAt (FOE=plain draws the old one);
+  parts_pv `cloak` + `sleeve` are for a foe with its own pose. Shipped on 236 cards (living-ink 7ae2b1cd).
+- Work list: sheets/audit/QUEUE.tsv (calling, card, grade, fault). Bar: nothing below B+, and every B+ with a named fault fixed. Remove a
+  row when its fix ships. All grades: sheets/audit/grades_2026-12-21.json.
+- Loop that works: helper repairs about 12 cards against their named faults -> director looks at every one full size -> reviewer grades
+  them blind with 4-8 anchors -> ship. Twelve repairs moved from B to A-/A this way.
+- Tools: parts_pv `bow3`/`bowman` (readable crossbow: use on every grey-knot bow), `cloak`, `sleeve`, `flames`, `smokeMass`, waterSheet;
+  sheets/before_after.py (shipped against new, four per sheet); bulk renders six cards per browser (a crash loses little).
+- Only ship ids that are in the redone set (grades file). Other ids have half-finished sources in cards_*: rendering those changes heroes
+  and pictures nobody reviewed.
+- Not renderable: or_accelerate, bw_shed_the_rime (cut-outs missing), or_small_hours, or_stroke_of_twelve (chestClock is empty).
+- 45 Elementalist redraws never shipped (each needs six element versions, <art>_<element>.jpg); 25 grade below B+: repair first, then make
+  the versions (only 4 card files take a course today). knell and or_bind were held back by a ship.py bug, now fixed.
+- Hand-drawn plain foes still to convert: pv_brand, pv_stripped_bare, pv_pitch_soaked_bolt, pv_silence_the_caster, or_collapse;
+  eyes-in-the-dark hoods: bw_k_come_on_then, bw_undying_watch, bw_last_ditch, bw_draw_their_eyes, bw_the_long_night, pv_siege_engine.
 
 ## 0. Latest (2026-12-21, end of session 6)
 - PURSUIVANT COMPLETE: 105 of 105 in the game (living-ink). Billman 0 of 104: START HERE, batch code bm.
