@@ -15,3 +15,13 @@
   rings drawn round a hole in mail = roses; evenly packed slag = a stone wall; hair as broad outlined locks = feathers (three-pointed tufts + fine hairs, no outline); thin long rivet = a hot
   sword (short, fat); a round stain on a bandage = heart or cross; red specks in a dark neck hole = a face with eyes; an ice cap over an axe = a mushroom (draw the axe first, slab over its edge).
 - Stances used: bent over tongs; leaning, arm out over cup; shoulder to door; chest out, arms wide; trudging bent; braced behind a wall, mace up; close sledge blow; heaving a leaf shut; ditch, mace up, far arm out.
+
+## Batch bw-2 (2026-12-22)
+- Rime and snow: `rimeShell(C, fn, { part: 'back', r })` = a crust past an outline (r 3-6; 12 swallows the figure); `whiten(C, fn, { k, grad })` = hoar on whatever fn draws, ink kept;
+  `settle(C, fn, d)` = snow on every upward edge, call it bone by bone (best look for snowed-on figures). part 'front' patches read as camouflage or birch bark on dark cloaks: only on him, coarse, cover < 0.45.
+  `ferns` = window frost on a surface (always clip to the arm: A.handPaths); `crust` = a thin lip; `icicle`; `iceBurst` = one flying to pieces.
+- Things: breastplate (use instead of cuirass; hang it tilted from one strap: upright in a trough it reads as a pot), stem (long winding briar, `under`; no rings drawn over its ends: roses), linkMail (open rings),
+  breakingWheel, club, chips, sword, plankBench, leadRoll, oxYoke + blackSack, battleDoor (splits, blades), rubble, hedge, saintBanner, flatSnow (driven) next to windSnow (streaming).
+- Arms from outside the frame: a him() per arm, its shoulder at x -40..-70, then R.top('n', ['upper', 'fore', 'hand'], true). A second him() arm set in the picture without its body reads as a severed arm.
+- An axe that bites: choose the bite, then eye = bite - normal * W, haft back from there; sd -1 / 1 decides which way the edge faces.
+- Places used once each: execHill, iceCellar, plumberShop, willowBank, eaveHall, hillRoad, breach (gatehouse), sunkenLane, churchWall, moorStones, clearing.

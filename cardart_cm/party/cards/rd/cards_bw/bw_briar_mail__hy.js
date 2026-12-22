@@ -15,12 +15,12 @@ module.exports = () => {
   PV.roundShield(C, [1012, 400], 84, 88, 0, { side: 1, seed: 6, lit: '#f0e8c8' });
   // the shirt on its stand
   const N = [640, 134], k = 1.12; W.mailShirt(C, N, k, { L: [900, 60], R: 620 }); const Q = (x, y) => [N[0] + x * k, N[1] + y * k], q = l => l.map(e => Q(...e));
-  C.raw('<g filter="url(#fig)">'); const cane = (l, w, o, un = []) => W.briar(C, q(l), w, Object.assign({ L, every: 40, under: un }, o));
-  cane([[-120, 218], [-134, 262], [-176, 286], [-214, 270], [-232, 236]], 10, { seed: 29, tip: true });
-  cane([[126, 216], [138, 268], [178, 300], [200, 350], [184, 392]], 10, { seed: 33, tip: true });
-  cane([[-140, 372], [-104, 366], [-70, 326], [-52, 250], [-10, 180], [34, 118], [70, 60], [96, 6], [150, -26], [186, -12]], 12, { seed: 21, every: 46, tip: true }, [[0.3, 0.37], [0.6, 0.66]]);
-  cane([[78, 300], [58, 262], [30, 226], [-10, 128], [-46, 96], [-66, 58], [-52, 18], [-14, -4], [-22, -52], [-70, -78], [-104, -60]], 11, { seed: 14, every: 46, tip: true, holes: [false, false] }, [[0, 0.06], [0.2, 0.27], [0.42, 0.485]]);
-  cane([[-88, 48], [-112, 92], [-134, 128], [-128, 176], [-104, 204]], 9, { seed: 41 }, [[0, 0.12], [0.86, 1]]); C.raw('</g>');
+  C.raw('<g filter="url(#fig)">'); const st = (l, w, o) => W.stem(C, q(l), w, Object.assign({ L }, o));
+  // four living stems: from under the skirt up across the breast and out at the neck; round the waist and out at the right cuff; down the left sleeve and out at the cuff; a thin one over the right shoulder
+  st([[84, 316], [50, 332], [14, 300], [-46, 262], [-78, 222], [-50, 176], [0, 158], [44, 128], [40, 84], [2, 60], [-14, 22], [-6, -28], [-48, -62], [-104, -56], [-138, -84]], 9, { seed: 21, fromDark: true, under: [[0.3, 0.36], [0.56, 0.62], [0.73, 0.77]], leaves: [[0.2, 1, 30], [0.9, -1, 28]] });
+  st([[-84, 322], [-50, 316], [-40, 262], [-6, 226], [30, 206], [74, 178], [70, 128], [94, 92], [118, 124], [116, 184], [130, 232], [176, 268], [214, 256], [240, 286]], 8.5, { seed: 33, fromDark: true, under: [[0.17, 0.22], [0.41, 0.47], [0.66, 0.76]], leaves: [[0.3, -1, 30], [0.92, 1, 26]] });
+  st([[-46, 116], [-70, 74], [-98, 72], [-116, 112], [-100, 156], [-122, 196], [-132, 240], [-176, 262], [-206, 238], [-244, 252]], 7.5, { seed: 41, fromDark: true, under: [[0.17, 0.22], [0.45, 0.62]], leaves: [[0.84, -1, 26]] });
+  st([[30, 60], [58, 26], [62, -14], [96, -44], [132, -34], [160, -58]], 6, { seed: 47, fromDark: true, every: 36 }); C.raw('</g>');
   // the foe, snatching its hand back
   const wr = [396, 206], F = { spine: [[236, 620], [226, 530], [196, 440], [160, 360], [128, 316]], k: 1.06, face: 1, head: -14, L, lit: '#e8dcb0', eyes: 'wide', seed: 5, glow: 0.16, near: { el: [330, 330], wr, hand: 'open', sh: [196, 400] }, far: { el: [262, 470], wr: [334, 520], hand: 'open', sh: [200, 380] } };
   PV.halo(C, [230, 330], 300, 0.35, '#c8c0a0'); PV.cloak(C, F);

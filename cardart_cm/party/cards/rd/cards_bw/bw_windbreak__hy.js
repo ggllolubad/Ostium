@@ -1,19 +1,24 @@
 'use strict';
-// Windbreak. Chain: the bulwark plants his feet and braces his door out into the north wind for the hero sheltering
-// behind him -> the gale of frost breaks on the door and pours round its edges; snow banks against its foot and rime
-// crusts its weather edge -> the foes coming at them through the gale are frosted (Frost to every foe that means to attack).
-const K = require('../r2kit'), P = require('../r2parts'), FX = require('../../element_fx'), { hy, f, poly, smooth, capsule } = K;
+// Windbreak (repair 2026-12-22). An open moor in a blizzard, standing stones: the snow comes flat from the right, breaks white on his planted door and streams over it
+// -> in the calm wedge behind him the hexweaver crouches, cloak still, not a flake near her. Side view. Anchor: the door, its outer face to the wind.
+// Layers: moor, stones -> far wind -> calm wedge -> hexweaver -> him -> door -> the snow breaking on it, over it, banked at its foot.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('bw_windbreak', { land: [760, 260], course: 'frost' }); P.inkDefs(C);
-  const F = hy.foe(C, 'reach', { at: [990, 610], h: 450 }); P.frostFoe(C, F, 14);
-  const pose = { torso: 12, head: 8, thigh_n: -40, shin_n: 40, thigh_f: 30, shin_f: 20, upperarm_f: -10, forearm_f: -4 };
-  const R = P.bulwark(C, pose, [400, 500], 0.86, { hide: ['mace'] });
-  R.put();
-  // the door's weather edge (its right side) crusted with rime, snow banked against its foot
-  const D = R.pts('door'), right = D.filter(q => q[0] > Math.max(...D.map(p => p[0])) - 24).sort((a, b) => a[1] - b[1]);
-  if (right.length > 2) P.rime(C, right, 16);
-  P.drift(C, 560, 900, 600, 34);
-  for (let i = 0; i < 10; i++) { const y = 80 + C.r() * 460, x = 800 + C.r() * 300; P.dry(C, [[x, y], [x - 140, y + (y < 300 ? -30 : 30)]], 6, '#e8eef2', { dry: 1, body: false, op: 0.45, bristles: 4 }); }
-  P.snow(C, 50, -0.4);
+  const C = hy.card('bw_windbreak', { land: [360, 380] }), r = PV.rng11(8);
+  W.moorStones(C); W.flatSnow(C, [[[[1180, 90], [900, 84], [600, 96], [300, 80], [-60, 96]], 70, 110, 0.6], [[[1180, 260], [1020, 262], [860, 256], [760, 230]], 70, 60, 0.6]], { seed: 4 });
+  // the calm behind him: still air, a little warmer
+  PV.halo(C, [300, 440], 250, 0.35, '#ffe0b0');
+  const e = A.fig(C, { torso: 20, head: 8 }, { cls: 'hexweaver', at: [270, 528], scale: 0.86, hide: ['thigh_n', 'shin_n', 'foot_n', 'thigh_f', 'shin_f', 'foot_f'] }, {}); C.raw(`<ellipse cx="262" cy="586" rx="150" ry="14" fill="#1c3450" opacity="0.6" filter="url(#soft)"/>`); K.lit(C, () => e.draw());
+  const o = { at: [566, 352], scale: 0.95, feet: { n: [438, 560], f: [628, 562] } }, R = W.him(C, { torso: 20, head: 0 }, o, { n: { to: [728, 372], open: true, curl: 0.3, len: 1.4, bend: 1, spread: 0.35 }, f: { to: [738, 212], open: true, curl: 0.3, len: 1.45, bend: 1, spread: 0.35 } });
+  R.shadow(604); R.draw();
+  // the door, edge on to us and turned a little: its planted foot, its strapped face to the wind
+  const q = [[748, 76], [806, 92], [842, 604], [780, 612]]; W.battleDoor(C, [q[0], q[1], q[2], q[3]], { seed: 4, planks: 3, th: 16 }); R.top('n', ['hand']); R.top('f', ['hand']);
+  // snow plastered on its windward edge, and the blast breaking there
+  const wx = t => 822 + 36 * t, wy = t => 92 + 512 * t; W.crust(C, [[748, 74], [776, 80], [822, 94]], 14, { seed: 3 });
+  C.raw(`<path d="${smooth([[812, 96], [836, 110], [850, 190], [866, 300], [872, 420], [898, 520], [960, 606], [846, 612], [838, 480], [830, 300], [818, 150]], true, 0.8)}" fill="#dcebf4" stroke="#33567a" stroke-width="3.4"/><path d="${smooth([[818, 104], [838, 130], [852, 240], [862, 380], [884, 500], [936, 600], [890, 604], [858, 480], [846, 300]], true, 0.8)}" fill="#ffffff" opacity="0.8"/>`);
+  for (const t of [0.12, 0.34, 0.56, 0.78]) { const p = [wx(t) + 8, wy(t)]; PV.halo(C, p, 88, 0.5, '#f0f8ff'); for (let i = 0; i < 24; i++) { const a = -Math.PI * (0.15 + r() * 0.7), k = 14 + r() * 96, z = 1 + r() * 2.6; C.raw(`<circle cx="${f(p[0] + Math.cos(a) * k * 0.8 + 14)}" cy="${f(p[1] + Math.sin(a) * k)}" r="${f(z)}" fill="#fff" opacity="${f(0.4 + r() * 0.5)}"/>`); } }
+  // the flat blast; then thrown up over the door and streaming away high above them
+  W.flatSnow(C, [[[[1180, 180], [1060, 184], [950, 176], [860, 120], [800, 40]], 60, 90, 0.95], [[[1180, 330], [1080, 332], [980, 330], [890, 312]], 80, 110, 0.95], [[[1180, 470], [1080, 472], [980, 470], [900, 460]], 60, 80, 0.95], [[[880, 130], [800, 46], [690, 18], [500, 26], [260, 60], [-60, 150]], 34, 170, 0.95], [[[830, 70], [700, 34], [480, 50], [220, 110], [-60, 230]], 22, 70, 0.8]], { seed: 9 });
+  W.driftOver(C, [[-20, 584], [150, 574], [280, 566], [400, 584], [500, 602], [700, 604], [820, 590], [900, 560], [1000, 556], [1140, 540]]);
   return C.svg();
 };
