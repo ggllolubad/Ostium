@@ -1702,3 +1702,5 @@ ve:ve_exhale 426f732db8537acbb2d45cb9247299f0
 al:fl_salts e92a853102bf9db7c68c4f5fd4cf2bf2
 el:el_bright_margin@fire e8171a2daee479cc5402112dfc68e854
 el:el_bright_margin@void 98bab090fa30ef013baf980c9d2ba165
+el:el_blotting_sand@water 9728ed5a96789204aff4af18fad589b0
+el:el_brass_reservoir@toxin 5875ffe91796a19de57a03dadb6fea86
