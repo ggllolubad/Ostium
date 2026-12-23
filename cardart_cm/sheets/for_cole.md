@@ -125,3 +125,5 @@ No question, done in the repairs: or_bird_bone_ward, pv_clean_the_lock, ve_last_
 - DECIDED: Gatebreaker: the crowned foe wore the Bulwark's helm: now a visored one.
 - NOT A FAULT: cards of his attuned element show that element, also where the name says fire (Chimney Fire at Poison shows slime).
 - (23 Dec, midday) ALL 1,057 CARDS ARE FINISHED. The merge waits for his word.
+- (23 Dec, 11:56) COLE on "is sharp-4k final, and may I merge the cards with it into living-ink?": "yes and yes", then "sharp 4k is finalized i think", "check tho". CHECKED: NOT final. Commits still arriving at 11:56; its art/process/HANDOFF.md lists as open: characters lit by their room, 22 rooms below the mark, four worlds in work (Silence, Pyre, Garden, Sky), 18 or so foes to repair, a blind review, the full test run, cover and banner. MERGE HELD. His yes to the merge stands for when that list is done; tell him before pushing.
+- QUESTIONS 1 and 2 (hem sign, Vessel's skin) are NOT answered by this; ask again.
