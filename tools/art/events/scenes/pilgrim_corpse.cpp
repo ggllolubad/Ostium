@@ -8,7 +8,7 @@
 #include "more.h"
 static float silt(float x, float z) { return .055f * ns(V(x * .9f, 1, z * .9f)) + .020f * ns(V(x * 3.1f, 3, z * 2.4f)) + .006f * sinf(z * 34 + 3 * ns(V(x * 2, 0, z * 2))) * ss(-.02f, .03f, .055f * ns(V(x * .9f, 1, z * .9f))) + .05f * ss(.6f, 1.6f, x) ; }
 void build() {
-  camera({-.95f, 1.16f, -.98f}, {.16f, .03f, .38f}, 54); sun({-.70f, .55f, .30f}, 1.2f, 8); lamp({.95f, .55f, -1.1f}, 0xffb873, 1.7f, 3.4f, 1, 6); look("\"sun\":\"#a8c2c8\",\"sunk\":1.35,\"near\":1.35,\"amb\":\"#2e3e46\",\"ambk\":0.6,\"air\":\"#26363c\",\"airz\":[1.9,5],\"airk\":0.9,\"fill\":\"#607a84\",\"fillk\":0.25,\"bg\":\"#26363c\",\"sheen\":0.8");
+  camera({-.95f, 1.16f, -.98f}, {.16f, .03f, .38f}, 54); sun({-.70f, .55f, .30f}, 1.2f, 8); lamp({.95f, .55f, -1.1f}, 0xffb873, 1.7f, 3.4f, 1, 6); look("\"sun\":\"#a8c2c8\",\"sunk\":1.35,\"near\":1.35,\"amb\":\"#2e3e46\",\"ambk\":0.6,\"air\":\"#26363c\",\"airz\":[1.9,5],\"airk\":0.9,\"fill\":\"#607a84\",\"fillk\":0.25,\"bg\":\"#26363c\",\"sheen\":0.45");
   sky(0x2b3c42, 0x10181c);
   ground(mat(MUD, 0x4a4436, 0x635a47, .8f, 34), silt, .7f).paint = [](Sf &s) { s.al = s.al * mixf(1, .72f, ss(.02f, -.03f, s.p.y)); };
   Mat wat = mat(WATER, 0x0c1416, 0x141e1e, 1, 110); add({0, 0, 0}, 1e6f, wat, [](v3 p) { return p.y + .004f - .0016f * ns(V(p.x * 7, 0, p.z * 11)); }).paint = [](Sf &s) { s.mirror *= .8f; s.clear = .45f; };

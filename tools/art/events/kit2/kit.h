@@ -117,7 +117,7 @@ template <class F> static void at(v3 t, F f) { at(t, I3(), f); }
 template <class F> static void one(F f) { int o = GID; GID = NID++; f(); GID = o; }
 static v3 W(v3 q) { return toW(TS.back(), q); }                       // this space's point, in the world
 // add a shape: c, r a ball that holds all of it (own space). f(q): distance in own space. Returns it, to set .paint, .k (step care), .tex
-static Obj &add(v3 c, float r, Mat m, std::function<float(v3)> f) { Obj *o = new Obj; o->f = f; o->T = TS.back(); o->c = toW(o->T, c); o->r = r; o->m = m; o->id = GID ? GID : NID++; o->seed = NSEED; NSEED += 1.37f; OB.push_back(o); return *o; }
+static Obj &add(v3 c, float r, Mat m, std::function<float(v3)> f) { Obj *o = new Obj; o->f = f; o->T = TS.back(); o->c = toW(o->T, c); o->r = r; o->m = m; o->id = GID ? GID : NID++; if (m.k == GLOW && r < .025f) o->pen = 0; /* motes, sparks, flakes: no line round them */ o->seed = NSEED; NSEED += 1.37f; OB.push_back(o); return *o; }
 // ---------------------------------------------------------------- the camera and the lights
 struct Cam { v3 e; M3 R; float f; } CAM; static int PW = 600, PH = 540;
 static void camera(v3 eye, v3 look, float fov, float tilt = 0) { v3 z = nrm(look - eye), x = nrm(cross(V(0, 1, 0), z)), y = cross(z, x); M3 R = {x, y, z}; CAM = {eye, mulM(R, roll(tilt)), PW / 2 / tanf(fov * PI / 360)}; }

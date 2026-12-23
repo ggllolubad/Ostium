@@ -83,7 +83,7 @@ def tone(G, L, S, x0, y0, mirror=False):
     sp = G[..., 14] * G[..., 17]; sp = ss(.10, .22, sp + wob * .05) * .55 + ss(.35, .5, sp + wob * .06) * .6
     out = out + sp[..., None] * L["sheen"] * col
     # own light: a little of it only lifts the shading, a lot of it stands for it; the least trace (under .01) marks a sky, which is not lit at all
-    em = G[..., 18:19]; k = np.where((em > 0) & (em < .0105), 1, ss(.25, .55, em)); out = np.where(em > 0, (out + al * em * 1.4) * (1 - k) + al * (1 + em) * k, out)
+    em = G[..., 18:19]; k = np.where(G[..., 21:22] < -.5, 1, ss(.25, .55, em)); out = np.where(em > 0, (out + al * em * 1.4) * (1 - k) + al * (1 + em) * k, out)
     return out, t2
 
 
@@ -110,7 +110,7 @@ def hatch(G, t, L, S, x0, y0):
         if (tt < k + .1).any():
             v = along(noise(t.shape, x0, y0, .95 * S * g, seed), np.cos(a + ang), np.sin(a + ang), .5 * S, 4); v = v / .115   # .115: its spread after five doublings
             lim = 1.75 - 2.0 * ss(k + .10, k - .22, tt); H = np.maximum(H, amp * ss(lim, lim + .55, v) * ss(k + .10, k - .02, tt))
-    return H * L["hatch"][1] * G[..., 21]
+    return H * L["hatch"][1] * np.maximum(G[..., 21], 0)
 
 
 def lines(G, L, S, x0, y0, SS=1):
@@ -132,7 +132,7 @@ def lines(G, L, S, x0, y0, SS=1):
     for r_, k_ in ((2.2, .72), (1.3, .45)):
         r = r_ * S * .5; e = int(np.ceil(r)) + 1; core = (di >= r).astype(np.uint8); K = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * e + 1, 2 * e + 1)); bits = cv2.dilate(core, K) == 0
         bits = cv2.dilate(bits.astype(np.uint8), np.ones((3, 3), np.uint8), iterations=max(1, int(round(.5 * S)))) > 0; thin = np.where(bits, k_, thin)
-    thin = cv2.GaussianBlur(thin, (0, 0), .5 * S); pen = cv2.erode(np.ascontiguousarray(np.maximum(G[..., 22], 0)), np.ones((3, 3), np.uint8), iterations=max(1, int(round(.5 * S)))) if (G[..., 22] < .99).any() else 1
+    thin = cv2.GaussianBlur(thin, (0, 0), .5 * S); pen = cv2.erode(np.ascontiguousarray(np.maximum(G[..., 22], 0)), np.ones((3, 3), np.uint8), iterations=max(1, int(round(1.5 * S)))) if (G[..., 22] < .99).any() else 1
     pen = np.where(G[..., 4] > 0, pen, 1) if np.ndim(pen) else 1
     wv = 1 + .38 * noise(Z.shape, x0, y0, 7 * S, 21) + .3 * noise(Z.shape, x0, y0, 26 * S, 22)
     lo, hi = L["line"]; ink = np.zeros(Z.shape, np.float32)
@@ -146,7 +146,7 @@ def lines(G, L, S, x0, y0, SS=1):
 
 
 def draw(G, L, S, x0, y0, SS=1):
-    G = np.asarray(G, np.float32); col, t = tone(G, L, S, x0, y0); H = hatch(G, t, L, S, x0, y0) * np.where((G[..., 18] > 0) & (G[..., 18] < .0105), 0, ss(.4, .1, G[..., 18])); ink, pale = lines(G, L, S, x0, y0, SS); I = rgb(L["ink"])
+    G = np.asarray(G, np.float32); col, t = tone(G, L, S, x0, y0); H = hatch(G, t, L, S, x0, y0) * ss(.4, .1, G[..., 18]); ink, pale = lines(G, L, S, x0, y0, SS); I = rgb(L["ink"])
     grit = noise(t.shape, x0, y0, max(SS, .34 * S), 31) * .5 + noise(t.shape, x0, y0, max(SS, .9 * S), 32) * .5
     col = col * (1 + .10 * grit[..., None])
     col = col + pale[..., None] * L["edge"] * (.05 + col * .9) * (.35 + t[..., None])
@@ -162,6 +162,11 @@ def draw(G, L, S, x0, y0, SS=1):
 def main():
     pre, out, S = sys.argv[1], sys.argv[2], float(sys.argv[3]); X0, Y0 = (float(sys.argv[4]), float(sys.argv[5])) if len(sys.argv) > 5 else (0, 0)
     L = dict(LOOK, **json.load(open(pre + ".look.json"))); G, R, T, A = [read(pre + k) for k in (".g", ".r", ".t", ".s")]
+    G = np.array(G)   # a single ray that slipped into a crack no wider than itself makes a row of black dots: it takes the facts of the surface round it
+    Zf = np.where(G[..., 4] > 0, G[..., 0], 1e3).astype(np.float32); nb = [np.roll(Zf, d, (0, 1)) for d in ((-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1))]
+    deep = sum((n < Zf * .985 - .002).astype(np.int8) for n in nb) >= 6; deep[0] = deep[-1] = False; deep[:, 0] = deep[:, -1] = False
+    for (dy, dx) in ((0, -1), (-1, 0), (0, 1), (1, 0)):
+        y, x = np.nonzero(deep); ok = (~deep[y + dy, x + dx]) & (Zf[y + dy, x + dx] < Zf[y, x] * .985 - .002); y, x = y[ok], x[ok]; G[y, x] = G[y + dy, x + dx]; deep[y, x] = False
     SS = int(os.environ.get("INK_SS", "2")); OS = S; S = S * SS; cf = L["camf"]; w0, h0 = G.shape[1], G.shape[0]; aqs = A.shape[1] * OS / w0 if A is not None else 1
     gl = G[..., 22] < 0; BL = None   # lightning and the like (pen -1) throws a glow of its own round it, drawn at half size
     if gl.any():
