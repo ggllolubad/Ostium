@@ -1,0 +1,51 @@
+{
+ "base": "foe_grip_caster",
+ "intents": {"A Song No One Hears": "hex", "Full Voice": "full", "Rocking": "guard"},
+ "hex": {"dur": 1.1, "impact": 0.5, "fx": "hex", "still": 0.9, "plant": true, "release": 0.5, "keys": [
+  {"t": 0.3, "e": "out", "b": {"a_torso": 2, "a_head": 5, "b_torso": -1, "b_head": -4}, "s": {"void": [0, 3]}},
+  {"t": 0.5, "e": "io", "b": {"a_torso": -4, "a_head": -9, "b_torso": 3, "b_head": 8}, "s": {"void": [0, -3]}},
+  {"t": 0.76, "e": "io", "b": {"a_torso": -4, "a_head": -10, "b_torso": 3, "b_head": 9}, "s": {"void": [0, -6]}}
+ ]},
+ "full": {"dur": 1.35, "impact": 0.54, "fx": "hex", "still": 0.9, "plant": true, "release": 0.54, "keys": [
+  {"t": 0.3, "e": "out", "b": {"a_torso": 3, "a_head": 7.5, "b_torso": -1.5, "b_head": -6}, "s": {"void": [0, 3]}},
+  {"t": 0.54, "e": "io", "b": {"a_torso": -6, "a_head": -13.5, "b_torso": 4.5, "b_head": 12}, "s": {"void": [0, -4.5]}},
+  {"t": 0.76, "e": "io", "b": {"a_torso": -6, "a_head": -15, "b_torso": 4.5, "b_head": 13.5}, "s": {"void": [0, -9]}}
+ ]},
+ "guard": {"dur": 1.2, "impact": 0.4, "fx": "ward", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.2, "e": "io", "b": {"a_torso": 6, "b_torso": 6, "a_head": -3, "b_head": -3}, "s": {"void": [4.2, 0]}},
+  {"t": 0.42, "e": "io", "b": {"a_torso": -5, "b_torso": -5, "a_head": 2.5, "b_head": 2.5}, "s": {"void": [-3.5, 0]}},
+  {"t": 0.64, "e": "io", "b": {"a_torso": 5, "b_torso": 5, "a_head": -2.5, "b_head": -2.5}, "s": {"void": [3.5, 0]}},
+  {"t": 0.84, "e": "io", "b": {"a_torso": -3, "b_torso": -3, "a_head": 1.5, "b_head": 1.5}, "s": {"void": [-2.1, 0]}}
+ ]},
+ "hit": {"dur": 0.42, "still": 0.7, "plant": true, "keys": [
+  {"t": 0.14, "e": "snap", "off": [-10, 0], "b": {"a_torso": -4, "b_torso": -4, "a_head": -6, "b_head": -3}, "s": {"void": [-8, 0]}},
+  {"t": 0.5, "e": "out", "off": [-4, 0], "b": {"a_torso": -1, "b_torso": -1}}
+ ]},
+ "strike": {"dur": 1.1, "impact": 0.5, "fx": "hex", "still": 0.9, "plant": true, "release": 0.5, "keys": [
+  {"t": 0.3, "e": "out", "b": {"a_torso": 2, "a_head": 5, "b_torso": -1, "b_head": -4}, "s": {"void": [0, 3]}},
+  {"t": 0.5, "e": "io", "b": {"a_torso": -4, "a_head": -9, "b_torso": 3, "b_head": 8}, "s": {"void": [0, -3]}},
+  {"t": 0.76, "e": "io", "b": {"a_torso": -4, "a_head": -10, "b_torso": 3, "b_head": 9}, "s": {"void": [0, -6]}}
+ ]},
+ "heavy": {"dur": 1.35, "impact": 0.54, "fx": "hex", "still": 0.9, "plant": true, "release": 0.54, "keys": [
+  {"t": 0.3, "e": "out", "b": {"a_torso": 3, "a_head": 7.5, "b_torso": -1.5, "b_head": -6}, "s": {"void": [0, 3]}},
+  {"t": 0.54, "e": "io", "b": {"a_torso": -6, "a_head": -13.5, "b_torso": 4.5, "b_head": 12}, "s": {"void": [0, -4.5]}},
+  {"t": 0.76, "e": "io", "b": {"a_torso": -6, "a_head": -15, "b_torso": 4.5, "b_head": 13.5}, "s": {"void": [0, -9]}}
+ ]},
+ "sweep": {"dur": 1.35, "impact": 0.54, "fx": "hex", "still": 0.9, "plant": true, "release": 0.54, "keys": [
+  {"t": 0.3, "e": "out", "b": {"a_torso": 3, "a_head": 7.5, "b_torso": -1.5, "b_head": -6}, "s": {"void": [0, 3]}},
+  {"t": 0.54, "e": "io", "b": {"a_torso": -6, "a_head": -13.5, "b_torso": 4.5, "b_head": 12}, "s": {"void": [0, -4.5]}},
+  {"t": 0.76, "e": "io", "b": {"a_torso": -6, "a_head": -15, "b_torso": 4.5, "b_head": 13.5}, "s": {"void": [0, -9]}}
+ ]},
+ "protect": {"dur": 1.2, "impact": 0.4, "fx": "ward", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.2, "e": "io", "b": {"a_torso": 6, "b_torso": 6, "a_head": -3, "b_head": -3}, "s": {"void": [4.2, 0]}},
+  {"t": 0.42, "e": "io", "b": {"a_torso": -5, "b_torso": -5, "a_head": 2.5, "b_head": 2.5}, "s": {"void": [-3.5, 0]}},
+  {"t": 0.64, "e": "io", "b": {"a_torso": 5, "b_torso": 5, "a_head": -2.5, "b_head": -2.5}, "s": {"void": [3.5, 0]}},
+  {"t": 0.84, "e": "io", "b": {"a_torso": -3, "b_torso": -3, "a_head": 1.5, "b_head": 1.5}, "s": {"void": [-2.1, 0]}}
+ ]},
+ "rouse": {"dur": 1.2, "impact": 0.4, "fx": "buff", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.2, "e": "io", "b": {"a_torso": 6, "b_torso": 6, "a_head": -3, "b_head": -3}, "s": {"void": [4.2, 0]}},
+  {"t": 0.42, "e": "io", "b": {"a_torso": -5, "b_torso": -5, "a_head": 2.5, "b_head": 2.5}, "s": {"void": [-3.5, 0]}},
+  {"t": 0.64, "e": "io", "b": {"a_torso": 5, "b_torso": 5, "a_head": -2.5, "b_head": -2.5}, "s": {"void": [3.5, 0]}},
+  {"t": 0.84, "e": "io", "b": {"a_torso": -3, "b_torso": -3, "a_head": 1.5, "b_head": 1.5}, "s": {"void": [-2.1, 0]}}
+ ]}
+}

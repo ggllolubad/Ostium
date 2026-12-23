@@ -1,1 +1,16 @@
-{"base": "foe_beast", "belly": 13, "heavy": {"dur": 0.98, "fx": "melee", "still": 0.9, "plant": true, "impact": 0.6, "keys": [{"t": 0.4, "e": "out", "off": [-8, 0], "sq": 0.96, "b": {"neck": 14, "head": 8}, "g": {"jaw": -6, "tail": 14}}, {"t": 0.6, "e": "snap", "off": [26, 0], "sq": 1.02, "b": {"neck": -6, "head": -4}, "g": {"jaw": 30, "tail": -16}}, {"t": 0.8, "e": "out", "off": [18, 0], "b": {"neck": -3.6, "head": -2.4}, "g": {"jaw": 8, "tail": -6}}]}, "death": {"dur": 1.5, "still": 1, "plant": true, "hold": true, "keys": [{"t": 0, "e": "lin"}, {"t": 0.13, "e": "snap", "off": [-8, 0], "g": {"head": -9, "jaw": 14, "tail": 10}}, {"t": 0.42, "e": "in", "off": [2, 0], "b": {"head": 2.8000000000000003}, "g": {"jaw": 6, "tail_fall": 0.35}, "drop": 0.55}, {"t": 0.68, "e": "in", "off": [4, 0], "b": {"head": 5.6000000000000005, "neck": 7.0}, "g": {"jaw": 12, "tail_fall": 0.85}, "drop": 1}, {"t": 0.76, "e": "out", "off": [4, 0], "b": {"head": 7.0, "neck": 8.4}, "g": {"jaw": 8.399999999999999, "tail_fall": 0.95}, "drop": 0.95}, {"t": 1.0, "e": "in", "off": [4, 0], "b": {"head": 14, "neck": 14}, "g": {"jaw": 12, "tail_fall": 1}, "drop": 1}]}}
+{
+ "base": "foe_beast",
+ "belly": 34,
+ "heavy": {"dur": 0.98, "fx": "melee", "still": 0.9, "plant": true, "impact": 0.6, "keys": [
+  {"t": 0.4, "e": "out", "off": [-8, 0], "sq": 0.96, "b": {"neck": 14, "head": 8}, "g": {"jaw": -6, "tail": 14}},
+  {"t": 0.6, "e": "snap", "off": [26, 0], "sq": 1.02, "b": {"neck": -6, "head": -4}, "g": {"jaw": 30, "tail": -16}},
+  {"t": 0.8, "e": "out", "off": [18, 0], "b": {"neck": -3.6, "head": -2.4}, "g": {"jaw": 8, "tail": -6}}
+ ]},
+ "death": {"dur": 1.6, "hold": true, "still": 1, "plant": true, "z": [[0.42, 1, {"12_head": 6.4}]], "keys": [
+  {"t": 0.12, "e": "snap", "off": [-8, 0], "g": {"head": -9, "jaw": 14, "tail": 10}},
+  {"t": 0.36, "e": "io", "drop": 0.3, "b": {"neck": 2, "head": 4}, "s": {"neck": [4, 0]}},
+  {"t": 0.6, "e": "in", "drop": 1, "b": {"neck": 8, "head": -2}, "g": {"tail_fall": 0.6}, "s": {"neck": [-46, 4]}},
+  {"t": 0.68, "e": "out", "drop": 0.92, "b": {"neck": 8, "head": -2}, "g": {"tail_fall": 0.7}, "s": {"neck": [-50, 4]}},
+  {"t": 1, "e": "in", "drop": 1, "b": {"neck": 8, "head": 4}, "g": {"tail_fall": 1}, "s": {"neck": [-56, 6]}}
+ ]}
+}

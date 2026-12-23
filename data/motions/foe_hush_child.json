@@ -1,36 +1,68 @@
 {
  "base": "foe_mass_rooted",
- "death": {
-  "dur": 1.2,
-  "hold": true,
-  "still": 1.0,
-  "keys": [
-   {
-    "t": 0.2,
-    "e": "snap",
-    "lean": -3,
-    "sq": 1.02,
-    "b": {
-     "fist": -12
-    }
-   },
-   {
-    "t": 0.6,
-    "e": "io",
-    "lean": 1,
-    "b": {
-     "fist": 10
-    }
-   },
-   {
-    "t": 1.0,
-    "e": "in",
-    "lean": 4,
-    "sq": 0.98,
-    "b": {
-     "fist": 38
-    }
-   }
-  ]
- }
+ "death": {"dur": 1.5, "hold": true, "still": 1, "keys": [
+  {"t": 0.14, "e": "snap", "b": {"board": -5, "head": -6, "fist": -20}},
+  {"t": 0.3, "e": "io", "b": {"board": 5, "head": 6, "fist": 16}},
+  {"t": 0.62, "e": "in", "b": {"board": -80, "head": -6, "fist": 10, "strap": 60}, "s": {"board": [110, -24]}},
+  {"t": 0.69, "e": "out", "b": {"board": -75, "head": 0, "fist": 20, "strap": 80}, "s": {"board": [110, -30]}},
+  {"t": 0.78, "e": "in", "b": {"board": -81, "head": 6, "fist": 26, "strap": 70}, "s": {"board": [110, -24]}},
+  {"t": 1, "e": "io", "b": {"board": -81, "head": 10, "fist": 34, "strap": 76}, "s": {"board": [110, -24]}}
+ ]},
+ "hex": {"dur": 1.2, "impact": 0.44, "fx": "hex", "still": 0.9, "release": 0.44, "keys": [
+  {"t": 0.2, "e": "io", "b": {"board": -5, "head": -3}},
+  {"t": 0.36, "e": "io", "b": {"board": -6, "head": -4, "fist": -14}},
+  {"t": 0.44, "e": "snap", "off": [4, 0], "b": {"board": 6, "head": 5, "fist": 20}},
+  {"t": 0.49, "e": "io", "b": {"head": -4, "fist": -8}},
+  {"t": 0.55, "e": "io", "b": {"head": 5, "fist": 18}},
+  {"t": 0.61, "e": "io", "b": {"head": -4, "fist": -8}},
+  {"t": 0.67, "e": "io", "b": {"head": 5, "fist": 18}},
+  {"t": 0.86, "e": "io", "b": {"board": -1, "head": 0, "fist": 0}}
+ ]},
+ "heavy": {"dur": 1.3, "impact": 0.46, "fx": "melee", "still": 0.9, "release": 0.46, "keys": [
+  {"t": 0.2, "e": "io", "b": {"board": -8, "head": -3}},
+  {"t": 0.36, "e": "io", "b": {"board": -9.6, "head": -4, "fist": -14}},
+  {"t": 0.46, "e": "snap", "off": [6.4, 0], "b": {"board": 9.6, "head": 5, "fist": 20}},
+  {"t": 0.51, "e": "io", "b": {"head": -4, "fist": -8}},
+  {"t": 0.57, "e": "io", "b": {"head": 5, "fist": 18}},
+  {"t": 0.63, "e": "io", "b": {"head": -4, "fist": -8}},
+  {"t": 0.69, "e": "io", "b": {"head": 5, "fist": 18}},
+  {"t": 0.86, "e": "io", "b": {"board": -1.6, "head": 0, "fist": 0}}
+ ]},
+ "strike": {"dur": 0.95, "impact": 0.44, "fx": "melee", "still": 0.9, "release": 0.44, "keys": [
+  {"t": 0.2, "e": "io", "b": {"board": -7, "head": -3}},
+  {"t": 0.36, "e": "io", "b": {"board": -8.4, "head": -4, "fist": -14}},
+  {"t": 0.44, "e": "snap", "off": [5.6, 0], "b": {"board": 8.4, "head": 5, "fist": 20}},
+  {"t": 0.49, "e": "io", "b": {"head": -4, "fist": -8}},
+  {"t": 0.55, "e": "io", "b": {"head": 5, "fist": 18}},
+  {"t": 0.61, "e": "io", "b": {"head": -4, "fist": -8}},
+  {"t": 0.67, "e": "io", "b": {"head": 5, "fist": 18}},
+  {"t": 0.86, "e": "io", "b": {"board": -1.4, "head": 0, "fist": 0}}
+ ]},
+ "guard": {"dur": 0.8, "impact": 0.35, "fx": "ward", "still": 0.9, "keys": [
+  {"t": 0.35, "e": "io", "b": {"board": -9, "head": 4, "fist": 22}},
+  {"t": 0.72, "e": "io", "b": {"board": -8, "head": 4, "fist": 20}}
+ ]},
+ "rouse": {"dur": 1, "impact": 0.45, "fx": "buff", "still": 0.9, "keys": [
+  {"t": 0.25, "e": "io", "b": {"board": 5, "head": 3}},
+  {"t": 0.5, "e": "io", "b": {"board": -5, "head": -4}},
+  {"t": 0.75, "e": "io", "b": {"board": 4, "head": 3}}
+ ]},
+ "step": {"dur": 0.45, "still": 0.9, "keys": [
+  {"t": 0.3, "e": "io", "b": {"board": 4}},
+  {"t": 0.7, "e": "io", "b": {"board": -3}}
+ ]},
+ "sweep": {"dur": 1.3, "impact": 0.46, "fx": "melee", "still": 0.9, "release": 0.46, "keys": [
+  {"t": 0.2, "e": "io", "b": {"board": -8, "head": -3}},
+  {"t": 0.36, "e": "io", "b": {"board": -9.6, "head": -4, "fist": -14}},
+  {"t": 0.46, "e": "snap", "off": [6.4, 0], "b": {"board": 9.6, "head": 5, "fist": 20}},
+  {"t": 0.51, "e": "io", "b": {"head": -4, "fist": -8}},
+  {"t": 0.57, "e": "io", "b": {"head": 5, "fist": 18}},
+  {"t": 0.63, "e": "io", "b": {"head": -4, "fist": -8}},
+  {"t": 0.69, "e": "io", "b": {"head": 5, "fist": 18}},
+  {"t": 0.86, "e": "io", "b": {"board": -1.6, "head": 0, "fist": 0}}
+ ]},
+ "protect": {"dur": 0.8, "impact": 0.35, "fx": "ward", "still": 0.9, "keys": [
+  {"t": 0.35, "e": "io", "b": {"board": -9, "head": 4, "fist": 22}},
+  {"t": 0.72, "e": "io", "b": {"board": -8, "head": 4, "fist": 20}}
+ ]}
 }

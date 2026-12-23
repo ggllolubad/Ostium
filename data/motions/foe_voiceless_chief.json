@@ -1,7 +1,19 @@
 {
  "base": "foe_grip_caster",
  "weapon": "f",
- "dyn": {
-  "tallies": "plumb"
- }
+ "dyn": {"tallies": "plumb"},
+ "intents": {"Hold the Line": "protect", "An Order": "rouse", "Bind the Wounds": "rouse"},
+ "protect": {"dur": 0.85, "impact": 0.35, "fx": "ward", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.35, "e": "io", "pel": [-4, 8], "off": [-8, 0], "b": {"torso": -3, "head": -4}, "aim": {"w": [-14, -58, -90], "o": [70, 20, "rest"]}},
+  {"t": 0.72, "e": "io", "pel": [-3, 7], "off": [-7, 0], "b": {"torso": -2, "head": -3}, "aim": {"w": [-12, -56, -88], "o": [70, 22, "rest"]}}
+ ]},
+ "guard": {"dur": 0.7, "impact": 0.32, "fx": "ward", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.32, "e": "io", "pel": [-6, 12], "off": [-10, 0], "b": {"torso": 4, "head": 6}, "aim": {"w": [24, -50, -80], "o": [72, 10, "rest"]}},
+  {"t": 0.7, "e": "io", "pel": [-5, 11], "off": [-8, 0], "b": {"torso": 3, "head": 5}, "aim": {"w": [24, -48, -78], "o": [72, 12, "rest"]}}
+ ]},
+ "rouse": {"dur": 1, "impact": 0.46, "fx": "buff", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.22, "e": "io", "pel": [0, 8], "b": {"torso": 4, "head": 4}, "aim": {"w": [30, -10, -40], "o": ["rest", "rest", "rest"]}},
+  {"t": 0.46, "e": "out", "pel": [0, -6], "b": {"torso": -6, "head": -10}, "aim": {"w": [-40, -72, -96], "o": ["rest", "rest", "rest"]}},
+  {"t": 0.74, "e": "io", "pel": [0, -4], "b": {"torso": -5, "head": -8}, "aim": {"w": [-38, -70, -92], "o": ["rest", "rest", "rest"]}}
+ ]}
 }

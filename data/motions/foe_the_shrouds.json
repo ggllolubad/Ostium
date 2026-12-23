@@ -1,1 +1,67 @@
-{"base": "foe_humanoid_rooted", "yard": {"dur": 1.2, "keys": [{"t": 0.4, "e": "out", "b": {}, "s": {"yard": [10, -8], "m1_pelvis": [10, -8], "m2_pelvis": [10, -8]}}, {"t": 0.6, "e": "snap", "b": {}, "s": {"yard": [-20, 6], "m1_pelvis": [-20, 6], "m2_pelvis": [-20, 6]}}, {"t": 0.82, "e": "out", "b": {}}], "impact": 0.6, "still": 0.9, "fx": "melee"}, "drop": {"dur": 1.2, "keys": [{"t": 0.3, "e": "out", "s": {"m1_pelvis": [0, -10]}}, {"t": 0.55, "e": "in", "s": {"m1_pelvis": [80, 130]}, "b": {"m1_torso": -14}}, {"t": 0.75, "e": "out", "s": {"m1_pelvis": [70, 118]}, "b": {"m1_torso": -8}}], "impact": 0.55, "still": 0.9, "fx": "melee"}, "icicles": {"dur": 1.0, "keys": [{"t": 0.2, "e": "io", "s": {"yard": [0, -6], "m1_pelvis": [0, -6], "m2_pelvis": [0, -6]}}, {"t": 0.35, "e": "io", "s": {"yard": [0, 6], "m1_pelvis": [0, 6], "m2_pelvis": [0, 6]}}, {"t": 0.5, "e": "io", "s": {"yard": [0, -6], "m1_pelvis": [0, -6], "m2_pelvis": [0, -6]}}, {"t": 0.65, "e": "io", "s": {"yard": [0, 6], "m1_pelvis": [0, 6], "m2_pelvis": [0, 6]}}], "impact": 0.5, "still": 0.9, "fx": "hex_all"}, "sail_ho": {"dur": 1.0, "keys": [{"t": 0.4, "e": "io", "b": {"spyglass": -12}}, {"t": 0.8, "e": "io", "b": {"spyglass": -14}}], "impact": 0.45, "still": 0.9, "fx": "hex"}, "haul": {"dur": 1.1, "keys": [{"t": 0.4, "e": "io", "sq": 0.98, "b": {"web": -1.5}, "s": {"yard": [0, 12], "m1_pelvis": [0, 12], "m2_pelvis": [0, 12]}}, {"t": 0.8, "e": "io", "sq": 0.98, "b": {"web": -1.5}, "s": {"yard": [0, 12], "m1_pelvis": [0, 12], "m2_pelvis": [0, 12]}}], "impact": 0.45, "still": 0.9, "fx": "ward"}, "part": {"dur": 1.3, "keys": [{"t": 0.4, "e": "out", "g": {"spread": -6}, "sq": 0.99}, {"t": 0.6, "e": "snap", "g": {"spread": 12}, "sq": 1.02}, {"t": 0.85, "e": "out", "g": {"spread": 3}}], "impact": 0.6, "still": 0.9, "fx": "quake"}, "intents": {"The Lower Yard Swings": "yard", "A Topman Drops": "drop", "Icicles Fall": "icicles", "Sail Ho": "sail_ho", "Haul Taut": "haul", "The Web Parts": "part", "Cut Loose": "drop"}, "death": {"dur": 1.9, "still": 1, "plant": true, "hold": true, "keys": [{"t": 0.16, "e": "snap", "b": {"web": -0.5}}, {"t": 0.52, "e": "in", "sq": 1.0, "b": {"m2_head": 7.2, "m3_head": 7.2, "m4_head": 7.2, "m5_head": 7.2, "m6_head": 7.2, "m7_head": 7.2, "m1_head": 7.2}}, {"t": 0.84, "e": "in", "sq": 1, "b": {"m2_head": 16, "m3_head": 16, "m4_head": 16, "m5_head": 16, "m6_head": 16, "m7_head": 16, "m1_head": 16}}, {"t": 1.0, "e": "out", "sq": 1.005, "b": {"m2_head": 15.5, "m3_head": 15.5, "m4_head": 15.5, "m5_head": 15.5, "m6_head": 15.5, "m7_head": 15.5, "m1_head": 15.5}}]}}
+{
+ "base": "foe_humanoid_rooted",
+ "yard": {"dur": 1.2, "impact": 0.6, "still": 0.9, "fx": "melee", "keys": [
+  {"t": 0.4, "e": "out", "b": {}, "s": {"yard": [10, -8], "m1_pelvis": [10, -8], "m2_pelvis": [10, -8]}},
+  {"t": 0.6, "e": "snap", "b": {}, "s": {"yard": [-20, 6], "m1_pelvis": [-20, 6], "m2_pelvis": [-20, 6]}},
+  {"t": 0.82, "e": "out", "b": {}}
+ ]},
+ "drop": {"dur": 1.2, "impact": 0.55, "still": 0.9, "fx": "melee", "keys": [
+  {"t": 0.3, "e": "out", "s": {"m1_pelvis": [0, -10]}},
+  {"t": 0.55, "e": "in", "s": {"m1_pelvis": [80, 130]}, "b": {"m1_torso": -14}},
+  {"t": 0.75, "e": "out", "s": {"m1_pelvis": [70, 118]}, "b": {"m1_torso": -8}}
+ ]},
+ "icicles": {"dur": 1, "impact": 0.5, "still": 0.9, "fx": "hex_all", "keys": [
+  {"t": 0.2, "e": "io", "s": {"yard": [0, -6], "m1_pelvis": [0, -6], "m2_pelvis": [0, -6]}},
+  {"t": 0.35, "e": "io", "s": {"yard": [0, 6], "m1_pelvis": [0, 6], "m2_pelvis": [0, 6]}},
+  {"t": 0.5, "e": "io", "s": {"yard": [0, -6], "m1_pelvis": [0, -6], "m2_pelvis": [0, -6]}},
+  {"t": 0.65, "e": "io", "s": {"yard": [0, 6], "m1_pelvis": [0, 6], "m2_pelvis": [0, 6]}}
+ ]},
+ "sail_ho": {"dur": 1, "impact": 0.45, "still": 0.9, "fx": "hex", "keys": [
+  {"t": 0.4, "e": "io", "b": {"spyglass": -12}},
+  {"t": 0.8, "e": "io", "b": {"spyglass": -14}}
+ ]},
+ "haul": {"dur": 1.1, "impact": 0.45, "still": 0.9, "fx": "ward", "keys": [
+  {"t": 0.4, "e": "io", "sq": 0.98, "b": {"web": -1.5}, "s": {"yard": [0, 12], "m1_pelvis": [0, 12], "m2_pelvis": [0, 12]}},
+  {"t": 0.8, "e": "io", "sq": 0.98, "b": {"web": -1.5}, "s": {"yard": [0, 12], "m1_pelvis": [0, 12], "m2_pelvis": [0, 12]}}
+ ]},
+ "part": {"dur": 1.3, "impact": 0.6, "still": 0.9, "fx": "quake", "keys": [
+  {"t": 0.4, "e": "out", "g": {"spread": -6}, "sq": 0.99},
+  {"t": 0.6, "e": "snap", "g": {"spread": 12}, "sq": 1.02},
+  {"t": 0.85, "e": "out", "g": {"spread": 3}}
+ ]},
+ "intents": {"The Lower Yard Swings": "yard", "A Topman Drops": "drop", "Icicles Fall": "icicles", "Sail Ho": "sail_ho", "Haul Taut": "haul", "The Web Parts": "part", "Cut Loose": "drop"},
+ "death": {"dur": 2.6, "hold": true, "still": 1, "free": true, "keys": [
+  {"t": 0.1, "e": "snap", "b": {"web": -1.2}},
+  {"t": 0.16, "e": "io", "b": {"m4_pelvis": 0}, "s": {"m4_pelvis": [0, 0]}},
+  {"t": 0.18, "e": "io", "b": {"web": 0.8}},
+  {"t": 0.24, "e": "io", "b": {"m2_pelvis": 0}, "s": {"m2_pelvis": [0, 0]}},
+  {"t": 0.3, "e": "io", "b": {"web": -0.6}},
+  {"t": 0.3, "e": "io", "b": {"m1_pelvis": 0}, "s": {"m1_pelvis": [0, 0]}},
+  {"t": 0.35, "e": "in", "b": {"m4_pelvis": 79.12, "m4_upperarm_n": -20, "m4_upperarm_f": 14, "m4_head": 12}, "s": {"m4_pelvis": [0, 46.55]}},
+  {"t": 0.38, "e": "io", "b": {"m3_pelvis": 0}, "s": {"m3_pelvis": [0, 0]}},
+  {"t": 0.4, "e": "out", "b": {"m4_pelvis": 86.48}, "s": {"m4_pelvis": [0, 44.55]}},
+  {"t": 0.45, "e": "io", "b": {"web": 0.3}},
+  {"t": 0.45, "e": "in", "b": {"m4_pelvis": 92}, "s": {"m4_pelvis": [0, 46.55]}},
+  {"t": 0.46, "e": "io", "b": {"m7_pelvis": 0}, "s": {"m7_pelvis": [0, 0]}},
+  {"t": 0.46, "e": "in", "b": {"m2_pelvis": -72.24, "m2_upperarm_n": 30, "m2_upperarm_f": -24, "m2_head": -14}, "s": {"m2_pelvis": [9, 89.5]}},
+  {"t": 0.5, "e": "in", "b": {"m1_pelvis": -82.56, "m1_upperarm_n": 30, "m1_upperarm_f": -24, "m1_head": -14}, "s": {"m1_pelvis": [0, 60.5]}},
+  {"t": 0.51, "e": "out", "b": {"m2_pelvis": -78.96}, "s": {"m2_pelvis": [10.12, 87.5]}},
+  {"t": 0.54, "e": "io", "b": {"m5_pelvis": 0}, "s": {"m5_pelvis": [0, 0]}},
+  {"t": 0.55, "e": "out", "b": {"m1_pelvis": -90.24}, "s": {"m1_pelvis": [0, 58.5]}},
+  {"t": 0.56, "e": "in", "b": {"m2_pelvis": -84}, "s": {"m2_pelvis": [11.25, 89.5]}},
+  {"t": 0.58, "e": "in", "b": {"m3_pelvis": 63.64, "m3_upperarm_n": -20, "m3_upperarm_f": 14, "m3_head": 12}, "s": {"m3_pelvis": [0, 57.15]}},
+  {"t": 0.6, "e": "io", "b": {"m6_head": 4, "yard": 0, "m6_torso": 0}},
+  {"t": 0.6, "e": "in", "b": {"m1_pelvis": -96}, "s": {"m1_pelvis": [0, 60.5]}},
+  {"t": 0.63, "e": "in", "b": {"m7_pelvis": -70.52, "m7_upperarm_n": 30, "m7_upperarm_f": -24, "m7_head": -14}, "s": {"m7_pelvis": [-1.4, 18.15]}},
+  {"t": 0.63, "e": "out", "b": {"m3_pelvis": 69.56}, "s": {"m3_pelvis": [0, 55.15]}},
+  {"t": 0.68, "e": "out", "b": {"m7_pelvis": -77.08}, "s": {"m7_pelvis": [-1.57, 16.15]}},
+  {"t": 0.68, "e": "in", "b": {"m3_pelvis": 74}, "s": {"m3_pelvis": [0, 57.15]}},
+  {"t": 0.71, "e": "in", "b": {"m5_pelvis": 73.96, "m5_upperarm_n": -20, "m5_upperarm_f": 14, "m5_head": 12}, "s": {"m5_pelvis": [0, 17.75]}},
+  {"t": 0.73, "e": "in", "b": {"m7_pelvis": -82}, "s": {"m7_pelvis": [-1.75, 18.15]}},
+  {"t": 0.76, "e": "out", "b": {"m5_pelvis": 80.84}, "s": {"m5_pelvis": [0, 15.75]}},
+  {"t": 0.8, "e": "in", "b": {"yard": 5, "m6_head": 26, "m6_torso": 12}},
+  {"t": 0.81, "e": "in", "b": {"m5_pelvis": 86}, "s": {"m5_pelvis": [0, 17.75]}},
+  {"t": 0.86, "e": "out", "b": {"yard": 3.6}},
+  {"t": 1, "e": "io", "b": {"yard": 4.6, "m6_head": 30, "m6_torso": 16, "web": 0.3, "m4_pelvis": 92, "m2_pelvis": -84, "m1_pelvis": -96, "m4_upperarm_n": -20, "m4_upperarm_f": 14, "m4_head": 12, "m3_pelvis": 74, "m7_pelvis": -82, "m2_upperarm_n": 30, "m2_upperarm_f": -24, "m2_head": -14, "m1_upperarm_n": 30, "m1_upperarm_f": -24, "m1_head": -14, "m5_pelvis": 86, "m3_upperarm_n": -20, "m3_upperarm_f": 14, "m3_head": 12, "m7_upperarm_n": 30, "m7_upperarm_f": -24, "m7_head": -14, "m5_upperarm_n": -20, "m5_upperarm_f": 14, "m5_head": 12}, "s": {"m4_pelvis": [0, 46.55], "m2_pelvis": [11.25, 89.5], "m1_pelvis": [0, 60.5], "m3_pelvis": [0, 57.15], "m7_pelvis": [-1.75, 18.15], "m5_pelvis": [0, 17.75]}}
+ ]}
+}

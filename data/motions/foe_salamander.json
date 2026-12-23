@@ -1,0 +1,11 @@
+{
+ "base": "foe_beast",
+ "belly": 14,
+ "death": {"dur": 1.6, "hold": true, "still": 1, "plant": true, "keys": [
+  {"t": 0.12, "e": "snap", "off": [-6, 0], "g": {"head": -13, "jaw": 14}},
+  {"t": 0.36, "e": "io", "drop": 0.4, "b": {"tail_1": -3, "tail_2": 4}, "g": {"head": 2, "jaw": 5}},
+  {"t": 0.6, "e": "in", "drop": 1, "b": {"tail_1": 0, "tail_2": 0}, "g": {"head": 10, "jaw": 10}},
+  {"t": 0.67, "e": "out", "drop": 0.85, "g": {"head": 7, "jaw": 7}},
+  {"t": 1, "e": "in", "drop": 1, "b": {"tail_1": 1}, "g": {"head": 20, "jaw": 12}}
+ ]}
+}

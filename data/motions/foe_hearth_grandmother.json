@@ -1,97 +1,55 @@
 {
  "base": "foe_humanoid",
  "tether": {"thread": {"to": "mask", "end": [348.8, 750.5]}},
- "needle": {
-  "dur": 0.9,
-  "keys": [
-   {
-    "t": 0.38,
-    "e": "out",
-    "b": {
-     "upperarm_n": 177.0,
-     "forearm_n": 135.0,
-     "hand_n": 25.6,
-     "torso": -6,
-     "head": -3
-    }
-   },
-   {
-    "t": 0.5,
-    "e": "snap",
-    "off": [
-     16,
-     0
-    ],
-    "b": {
-     "upperarm_n": -23.0,
-     "forearm_n": 95.0,
-     "hand_n": 57.6,
-     "torso": 8
-    }
-   },
-   {
-    "t": 0.72,
-    "e": "out",
-    "b": {
-     "upperarm_n": -18.0,
-     "forearm_n": 85.0,
-     "hand_n": 55.6,
-     "torso": 5
-    }
-   }
-  ],
-  "impact": 0.5,
-  "still": 0.9,
-  "fx": "pierce"
- },
- "stitch": {
-  "dur": 1.1,
-  "keys": [
-   {
-    "t": 0.25,
-    "e": "snap",
-    "b": {
-     "upperarm_n": -13.0,
-     "forearm_n": 95.0,
-     "hand_n": 60.6
-    }
-   },
-   {
-    "t": 0.38,
-    "e": "out",
-    "b": {
-     "upperarm_n": 27.0,
-     "forearm_n": -15.0,
-     "hand_n": 35.6
-    }
-   },
-   {
-    "t": 0.5,
-    "e": "snap",
-    "b": {
-     "upperarm_n": -13.0,
-     "forearm_n": 95.0,
-     "hand_n": 60.6
-    }
-   },
-   {
-    "t": 0.62,
-    "e": "out",
-    "b": {
-     "upperarm_n": 27.0,
-     "forearm_n": -15.0,
-     "hand_n": 35.6
-    }
-   }
-  ],
-  "impact": 0.5,
-  "still": 0.8,
-  "fx": "hex"
- },
- "intents": {
-  "Long Needle": "needle",
-  "The Stitch": "stitch",
-  "Two Stitches": "stitch",
-  "The Cold Hearth": "stitch"
- }
+ "needle": {"dur": 0.9, "impact": 0.5, "still": 0.9, "fx": "pierce", "keys": [
+  {"t": 0.38, "e": "out", "b": {"upperarm_n": 177, "forearm_n": 135, "hand_n": 25.6, "torso": -6, "head": -3}},
+  {"t": 0.5, "e": "snap", "off": [16, 0], "b": {"upperarm_n": -23, "forearm_n": 95, "hand_n": 57.6, "torso": 8}},
+  {"t": 0.72, "e": "out", "b": {"upperarm_n": -18, "forearm_n": 85, "hand_n": 55.6, "torso": 5}}
+ ]},
+ "stitch": {"dur": 1.1, "impact": 0.5, "still": 0.8, "fx": "hex", "keys": [
+  {"t": 0.25, "e": "snap", "b": {"upperarm_n": -13, "forearm_n": 95, "hand_n": 60.6}},
+  {"t": 0.38, "e": "out", "b": {"upperarm_n": 27, "forearm_n": -15, "hand_n": 35.6}},
+  {"t": 0.5, "e": "snap", "b": {"upperarm_n": -13, "forearm_n": 95, "hand_n": 60.6}},
+  {"t": 0.62, "e": "out", "b": {"upperarm_n": 27, "forearm_n": -15, "hand_n": 35.6}}
+ ]},
+ "intents": {"Long Needle": "needle", "The Stitch": "stitch", "Two Stitches": "stitch", "The Cold Hearth": "stitch", "Come to Be Fitted": "rouse", "Fit the Mask": "rouse"},
+ "strike": {"dur": 0.9, "impact": 0.5, "still": 0.9, "fx": "pierce", "keys": [
+  {"t": 0.38, "e": "out", "b": {"upperarm_n": 177, "forearm_n": 135, "hand_n": 25.6, "torso": -6, "head": -3}},
+  {"t": 0.5, "e": "snap", "off": [16, 0], "b": {"upperarm_n": -23, "forearm_n": 95, "hand_n": 57.6, "torso": 8}},
+  {"t": 0.72, "e": "out", "b": {"upperarm_n": -18, "forearm_n": 85, "hand_n": 55.6, "torso": 5}}
+ ]},
+ "heavy": {"dur": 1.1, "impact": 0.5, "still": 0.8, "fx": "melee", "keys": [
+  {"t": 0.25, "e": "snap", "b": {"upperarm_n": -13, "forearm_n": 95, "hand_n": 60.6}},
+  {"t": 0.38, "e": "out", "b": {"upperarm_n": 27, "forearm_n": -15, "hand_n": 35.6}},
+  {"t": 0.5, "e": "snap", "b": {"upperarm_n": -13, "forearm_n": 95, "hand_n": 60.6}},
+  {"t": 0.62, "e": "out", "b": {"upperarm_n": 27, "forearm_n": -15, "hand_n": 35.6}}
+ ]},
+ "sweep": {"dur": 1.1, "impact": 0.5, "still": 0.8, "fx": "melee", "keys": [
+  {"t": 0.25, "e": "snap", "b": {"upperarm_n": -13, "forearm_n": 95, "hand_n": 60.6}},
+  {"t": 0.38, "e": "out", "b": {"upperarm_n": 27, "forearm_n": -15, "hand_n": 35.6}},
+  {"t": 0.5, "e": "snap", "b": {"upperarm_n": -13, "forearm_n": 95, "hand_n": 60.6}},
+  {"t": 0.62, "e": "out", "b": {"upperarm_n": 27, "forearm_n": -15, "hand_n": 35.6}}
+ ]},
+ "rouse": {"dur": 1.2, "impact": 0.5, "fx": "buff", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.22, "e": "io", "b": {"torso": 3, "head": 6}},
+  {"t": 0.5, "e": "io", "b": {"torso": -3, "head": -6, "masks": -5}, "aim": {"o": [70, 8, "rest"]}},
+  {"t": 0.62, "e": "io", "b": {"masks": 5}, "aim": {"o": [70, 6, "rest"]}},
+  {"t": 0.78, "e": "io", "b": {"torso": -2, "head": -4, "masks": -3}, "aim": {"o": [72, 10, "rest"]}}
+ ]},
+ "protect": {"dur": 0.9, "impact": 0.35, "fx": "ward", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.35, "e": "io", "off": [-6, 0], "b": {"torso": 5, "head": 8}},
+  {"t": 0.72, "e": "io", "off": [-5, 0], "b": {"torso": 4, "head": 7}}
+ ]},
+ "death": {"dur": 1.6, "hold": true, "still": 1, "plant": true, "keys": [
+  {"t": 0.14, "e": "snap", "b": {"torso": -3, "head": -10, "masks": -8, "needle": -6}},
+  {"t": 0.5, "e": "io", "sq": 0.95, "b": {"torso": 8, "head": 18, "masks": 10, "hood": 6}, "aim": {"w": [88, 60, 96], "o": [62, 30, "rest"]}},
+  {"t": 0.62, "e": "io", "sq": 0.93, "b": {"torso": 10, "head": 22, "masks": -6, "hood": 8}, "aim": {"w": [92, 72, 108], "o": [62, 30, "rest"]}},
+  {"t": 1, "e": "io", "sq": 0.88, "b": {"torso": 14, "head": 28, "masks": 3, "hood": 12}, "aim": {"w": [96, 84, 118], "o": [60, 26, "rest"]}}
+ ]},
+ "hex": {"dur": 1.1, "impact": 0.5, "still": 0.8, "fx": "hex", "keys": [
+  {"t": 0.25, "e": "snap", "b": {"upperarm_n": -13, "forearm_n": 95, "hand_n": 60.6}},
+  {"t": 0.38, "e": "out", "b": {"upperarm_n": 27, "forearm_n": -15, "hand_n": 35.6}},
+  {"t": 0.5, "e": "snap", "b": {"upperarm_n": -13, "forearm_n": 95, "hand_n": 60.6}},
+  {"t": 0.62, "e": "out", "b": {"upperarm_n": 27, "forearm_n": -15, "hand_n": 35.6}}
+ ]}
 }

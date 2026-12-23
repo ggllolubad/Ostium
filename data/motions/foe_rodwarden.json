@@ -1,15 +1,46 @@
 {
  "base": "foe_grip_polearm",
- "planted": {
-  "pole": [
-   102,
-   880
-  ]
- },
- "lift_in": [
-  "strike",
-  "heavy",
-  "sweep",
-  "shoot"
- ]
+ "tips": {"pole": [95, 226]},
+ "planted": {"pole": [102, 880]},
+ "lift_in": ["strike", "heavy", "sweep", "shoot", "plant", "hex", "rouse"],
+ "wrist": 90,
+ "intents": {"Plant the Pole": "plant", "The Strike Comes Down": "rouse", "Frozen Ground": "hex", "Mend the Rods": "guard"},
+ "strike": {"dur": 0.85, "impact": 0.5, "fx": "melee", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.32, "e": "out", "pel": [-10, 4], "off": [-10, 0], "lean": -1, "b": {"torso": -9, "head": 6}, "aim": {"w": [48.9, -41.4, -112]}},
+  {"t": 0.38, "e": "io", "pel": [-11, 4], "off": [-10, 0], "lean": -1, "b": {"torso": -10, "head": 6}, "aim": {"w": [48.4, -43.4, -118]}},
+  {"t": 0.5, "e": "lin", "pel": [18, 14], "off": [28, 0], "lean": 2, "b": {"torso": 9, "head": -6}, "aim": {"w": [36.2, -2.5, -8]}},
+  {"t": 0.6, "e": "out", "pel": [17, 14], "off": [28, 0], "lean": 2, "b": {"torso": 10, "head": -6}, "aim": {"w": [36.2, 2, -2]}},
+  {"t": 0.74, "e": "io", "pel": [14, 12], "off": [22, 0], "lean": 1, "b": {"torso": 7, "head": -4}, "aim": {"w": [37.7, -0.1, -6]}}
+ ]},
+ "heavy": {"dur": 1.1, "impact": 0.58, "fx": "melee", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.32, "e": "out", "pel": [-12.5, 4], "off": [-12.5, 0], "lean": -1, "b": {"torso": -11.25, "head": 6}, "aim": {"w": [48.9, -41.4, -112]}},
+  {"t": 0.46, "e": "io", "pel": [-13.75, 4], "off": [-12.5, 0], "lean": -1, "b": {"torso": -12.5, "head": 6}, "aim": {"w": [48.4, -43.4, -118]}},
+  {"t": 0.58, "e": "lin", "pel": [22.5, 14], "off": [35, 0], "lean": 2, "b": {"torso": 11.25, "head": -6}, "aim": {"w": [36.2, -2.5, 10]}},
+  {"t": 0.68, "e": "out", "pel": [21.25, 14], "off": [35, 0], "lean": 2, "b": {"torso": 12.5, "head": -6}, "aim": {"w": [36.2, 2, 16]}},
+  {"t": 0.82, "e": "io", "pel": [17.5, 12], "off": [27.5, 0], "lean": 1, "b": {"torso": 8.75, "head": -4}, "aim": {"w": [37.7, -0.1, 12]}}
+ ]},
+ "plant": {"dur": 1, "impact": 0.54, "fx": "melee", "still": 0.9, "plant": true, "release": 0.54, "keys": [
+  {"t": 0.3, "e": "out", "pel": [-4, -6], "b": {"torso": -7.2, "head": -8}, "aim": {"w": [36.3, -27.1, -90]}},
+  {"t": 0.44, "e": "io", "pel": [-4, -7], "b": {"torso": -8.4, "head": -9}, "aim": {"w": [34.5, -29.5, -90]}},
+  {"t": 0.54, "e": "lin", "pel": [6, 18], "off": [6, 0], "b": {"torso": 9.6, "head": 8}, "aim": {"w": [44.7, 6.8, -90]}},
+  {"t": 0.78, "e": "io", "pel": [5, 14], "off": [5, 0], "b": {"torso": 7.2, "head": 6}, "aim": {"w": [44.4, 8.9, -90]}}
+ ]},
+ "hex": {"dur": 1, "impact": 0.54, "fx": "hex", "still": 0.9, "plant": true, "release": 0.54, "keys": [
+  {"t": 0.3, "e": "out", "pel": [-4, -6], "b": {"torso": -6, "head": -8}, "aim": {"w": [36.3, -27.1, -90]}},
+  {"t": 0.44, "e": "io", "pel": [-4, -7], "b": {"torso": -7, "head": -9}, "aim": {"w": [34.5, -29.5, -90]}},
+  {"t": 0.54, "e": "lin", "pel": [6, 18], "off": [6, 0], "b": {"torso": 8, "head": 8}, "aim": {"w": [44.7, 6.8, -90]}},
+  {"t": 0.78, "e": "io", "pel": [5, 14], "off": [5, 0], "b": {"torso": 6, "head": 6}, "aim": {"w": [44.4, 8.9, -90]}}
+ ]},
+ "rouse": {"dur": 1.2, "impact": 0.52, "fx": "melee", "still": 0.9, "plant": true, "release": 0.52, "keys": [
+  {"t": 0.3, "e": "io", "pel": [0, 10], "b": {"torso": 4, "head": 2}, "aim": {"w": [45.2, -1.7, -90]}},
+  {"t": 0.52, "e": "snap", "pel": [2, -6], "b": {"torso": -8, "head": -16}, "aim": {"w": [25.6, -33.5, -86]}},
+  {"t": 0.78, "e": "io", "pel": [2, -5], "b": {"torso": -7, "head": -15}, "aim": {"w": [26.7, -32.6, -88]}}
+ ]},
+ "sweep": {"dur": 1.1, "impact": 0.58, "fx": "melee", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.32, "e": "out", "pel": [-12.5, 4], "off": [-12.5, 0], "lean": -1, "b": {"torso": -11.25, "head": 6}, "aim": {"w": [48.9, -41.4, -112]}},
+  {"t": 0.46, "e": "io", "pel": [-13.75, 4], "off": [-12.5, 0], "lean": -1, "b": {"torso": -12.5, "head": 6}, "aim": {"w": [48.4, -43.4, -118]}},
+  {"t": 0.58, "e": "lin", "pel": [22.5, 14], "off": [35, 0], "lean": 2, "b": {"torso": 11.25, "head": -6}, "aim": {"w": [36.2, -2.5, 10]}},
+  {"t": 0.68, "e": "out", "pel": [21.25, 14], "off": [35, 0], "lean": 2, "b": {"torso": 12.5, "head": -6}, "aim": {"w": [36.2, 2, 16]}},
+  {"t": 0.82, "e": "io", "pel": [17.5, 12], "off": [27.5, 0], "lean": 1, "b": {"torso": 8.75, "head": -4}, "aim": {"w": [37.7, -0.1, 12]}}
+ ]}
 }

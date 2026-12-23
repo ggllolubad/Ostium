@@ -1,0 +1,11 @@
+{
+ "base": "foe_beast",
+ "dyn": {"shaft": "plumb"},
+ "death": {"dur": 1.6, "hold": true, "still": 1, "plant": true, "keys": [
+  {"t": 0.12, "e": "snap", "off": [-10, 0], "b": {"neck": -8, "head": -12}, "g": {"jaw": 12}},
+  {"t": 0.3, "e": "io", "b": {"spine_1": 4.08, "spine_2": 1.2, "neck": 3.12, "head": 1.92, "leg_fn_1": -3.6, "leg_fn_2": 5.28, "leg_ff_1": -3.12, "leg_ff_2": 6, "tail": -3.12}, "g": {"jaw": 4}, "s": {"spine_1": [0, 10]}},
+  {"t": 0.58, "e": "in", "b": {"spine_1": 34, "spine_2": 10, "neck": 26, "head": 16, "leg_fn_1": -30, "leg_fn_2": 44, "leg_ff_1": -26, "leg_ff_2": 50, "tail": -26}, "g": {"jaw": 16}, "s": {"spine_1": [-40, 112]}},
+  {"t": 0.65, "e": "out", "b": {"spine_1": 31.96, "spine_2": 9.4, "neck": 24.44, "head": 15.04, "leg_fn_1": -28.2, "leg_fn_2": 41.36, "leg_ff_1": -24.44, "leg_ff_2": 47, "tail": -24.44}, "g": {"jaw": 10}, "s": {"spine_1": [-40, 100]}},
+  {"t": 1, "e": "io", "b": {"spine_1": 35.7, "spine_2": 10.5, "neck": 27.3, "head": 30, "leg_fn_1": -31.5, "leg_fn_2": 46.2, "leg_ff_1": -27.3, "leg_ff_2": 52.5, "tail": -27.3}, "g": {"jaw": 16}, "s": {"spine_1": [-42, 118]}}
+ ]}
+}

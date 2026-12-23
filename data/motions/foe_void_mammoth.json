@@ -1,0 +1,21 @@
+{
+ "base": "foe_beast",
+ "belly": 150,
+ "heavy": {"dur": 1.15, "impact": 0.58, "fx": "melee", "still": 0.9, "plant": true, "lift": ["leg_fn_1", "leg_ff_1"], "keys": [
+  {"t": 0.34, "e": "out", "off": [-14, 0], "b": {"spine_1": -9, "neck": 4, "leg_fn_1": -22, "leg_fn_2": 40, "leg_fn_3": -14, "leg_ff_1": -14, "leg_ff_2": 30, "leg_ff_3": -10, "trunk_1": -30, "trunk_2": -24}},
+  {"t": 0.48, "e": "io", "off": [-14, 0], "b": {"spine_1": -9.54, "neck": 4.24, "leg_fn_1": -23.32, "leg_fn_2": 42.4, "leg_fn_3": -14.84, "leg_ff_1": -14.84, "leg_ff_2": 31.8, "leg_ff_3": -10.6, "trunk_1": -31.8, "trunk_2": -25.44}},
+  {"t": 0.58, "e": "lin", "off": [26, 0], "sq": 0.98, "b": {"spine_1": 3, "neck": 4, "leg_fn_1": 0, "leg_fn_2": 0, "leg_fn_3": 0, "leg_ff_1": 0, "leg_ff_2": 0, "leg_ff_3": 0, "trunk_1": 10, "trunk_2": 8}},
+  {"t": 0.68, "e": "out", "off": [26, 0], "b": {"spine_1": 0, "neck": 4, "leg_fn_1": 0, "leg_fn_2": 0, "leg_fn_3": 0, "leg_ff_1": 0, "leg_ff_2": 0, "leg_ff_3": 0, "trunk_1": 10, "trunk_2": 8}},
+  {"t": 0.82, "e": "io", "off": [18, 0], "b": {"spine_1": 1.2, "neck": 1.6, "leg_fn_1": 0, "leg_fn_2": 0, "leg_fn_3": 0, "leg_ff_1": 0, "leg_ff_2": 0, "leg_ff_3": 0, "trunk_1": 4, "trunk_2": 3.2}}
+ ]},
+ "intents": {"Trample": "heavy", "Tusk": "strike", "Trunk Swing": "sweep", "Trumpet of the Void": "hex"},
+ "death": {"dur": 2, "hold": true, "still": 1, "plant": true, "keys": [
+  {"t": 0.1, "e": "snap", "off": [-10, 0], "b": {"neck": -6, "trunk_1": -20}, "g": {"jaw": 8}},
+  {"t": 0.3, "e": "io", "lean": 2, "drop": 0.22, "b": {"neck": 2, "head": -6, "trunk_1": -14, "trunk_2": -12}},
+  {"t": 0.58, "e": "in", "drop": 1, "b": {"spine_1": 4, "neck": 0, "head": -22, "trunk_1": -12, "trunk_2": -16, "trunk_3": 10, "tail": 4}},
+  {"t": 0.65, "e": "out", "drop": 0.93, "b": {"spine_1": 3.4, "neck": 0, "head": -20, "trunk_1": -10, "trunk_2": -14}},
+  {"t": 0.74, "e": "in", "drop": 1, "b": {"neck": 0, "head": -22}},
+  {"t": 1, "e": "io", "drop": 1.02, "b": {"spine_1": 4.4, "neck": 1, "head": -22, "trunk_1": -12, "trunk_2": -16, "trunk_3": 14, "tail": 6}}
+ ]},
+ "floor_free": ["spine_1", "spine_2", "neck", "head", "trunk_1", "trunk_2", "trunk_3", "tusk_n", "tusk_f", "ear"]
+}

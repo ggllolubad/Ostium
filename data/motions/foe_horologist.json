@@ -1,18 +1,40 @@
 {
  "base": "foe_grip_caster",
- "dyn": {
-  "watch": "plumb",
-  "sleeve_f": "plumb"
- },
- "planted": {
-  "cane": [
-   254,
-   819
-  ]
- },
- "lift_in": [
-  "strike",
-  "heavy",
-  "sweep"
- ]
+ "dyn": {"watch": "plumb", "sleeve_f": "plumb"},
+ "planted": {"cane": [254, 819]},
+ "lift_in": ["strike", "heavy", "sweep"],
+ "weapon": "n",
+ "intents": {"Click of the Watch": "click", "Wind the Watch": "wind", "Rewind": "wind", "Turn Back the Hands": "wind", "Escapement Spark": "strike"},
+ "click": {"dur": 1, "impact": 0.5, "fx": "hex", "still": 0.9, "plant": true, "release": 0.5, "keys": [
+  {"t": 0.3, "e": "io", "b": {"torso": -3, "head": 5}, "aim": {"o": [52, -66, "rest"]}},
+  {"t": 0.42, "e": "io", "b": {"torso": -3, "head": 5}, "aim": {"o": [54, -68, "rest"]}},
+  {"t": 0.5, "e": "snap", "pel": [5, 5], "off": [6, 0], "b": {"torso": 6, "head": -3}, "aim": {"o": [22, -34, "rest"]}},
+  {"t": 0.76, "e": "io", "pel": [4, 4], "off": [5, 0], "b": {"torso": 5, "head": -2}, "aim": {"o": [24, -36, "rest"]}}
+ ]},
+ "wind": {"dur": 1.2, "impact": 0.5, "fx": "buff", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.2, "e": "io", "b": {"torso": 2, "head": 6}, "aim": {"o": [44, -60, "rest"]}},
+  {"t": 0.34, "e": "io", "b": {"torso": 3, "head": 8}, "aim": {"o": [40, -70, "rest"]}},
+  {"t": 0.46, "e": "io", "b": {"torso": 2, "head": 7}, "aim": {"o": [45, -60, "rest"]}},
+  {"t": 0.58, "e": "io", "b": {"torso": 3, "head": 8}, "aim": {"o": [40, -70, "rest"]}},
+  {"t": 0.72, "e": "io", "b": {"torso": -3, "head": -5}, "aim": {"o": [24, -72, "rest"]}},
+  {"t": 0.84, "e": "io", "b": {"torso": -2, "head": -4}, "aim": {"o": [26, -70, "rest"]}}
+ ]},
+ "hex": {"dur": 1, "impact": 0.5, "fx": "hex", "still": 0.9, "plant": true, "release": 0.5, "keys": [
+  {"t": 0.3, "e": "io", "b": {"torso": -3, "head": 5}, "aim": {"o": [52, -66, "rest"]}},
+  {"t": 0.42, "e": "io", "b": {"torso": -3, "head": 5}, "aim": {"o": [54, -68, "rest"]}},
+  {"t": 0.5, "e": "snap", "pel": [5, 5], "off": [6, 0], "b": {"torso": 6, "head": -3}, "aim": {"o": [22, -34, "rest"]}},
+  {"t": 0.76, "e": "io", "pel": [4, 4], "off": [5, 0], "b": {"torso": 5, "head": -2}, "aim": {"o": [24, -36, "rest"]}}
+ ]},
+ "rouse": {"dur": 1.2, "impact": 0.5, "fx": "buff", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.2, "e": "io", "b": {"torso": 2, "head": 6}, "aim": {"o": [44, -60, "rest"]}},
+  {"t": 0.34, "e": "io", "b": {"torso": 3, "head": 8}, "aim": {"o": [40, -70, "rest"]}},
+  {"t": 0.46, "e": "io", "b": {"torso": 2, "head": 7}, "aim": {"o": [45, -60, "rest"]}},
+  {"t": 0.58, "e": "io", "b": {"torso": 3, "head": 8}, "aim": {"o": [40, -70, "rest"]}},
+  {"t": 0.72, "e": "io", "b": {"torso": -3, "head": -5}, "aim": {"o": [24, -72, "rest"]}},
+  {"t": 0.84, "e": "io", "b": {"torso": -2, "head": -4}, "aim": {"o": [26, -70, "rest"]}}
+ ]},
+ "protect": {"dur": 0.8, "impact": 0.35, "fx": "ward", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.35, "e": "io", "off": [-8, 0], "b": {"torso": -3, "head": 4}, "aim": {"o": [34, -66, "rest"]}},
+  {"t": 0.72, "e": "io", "off": [-6, 0], "b": {"torso": -2, "head": 3}, "aim": {"o": [35, -66, "rest"]}}
+ ]}
 }

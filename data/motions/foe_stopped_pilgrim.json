@@ -1,18 +1,50 @@
 {
  "base": "foe_grip_polearm",
- "planted": {
-  "staff": [
-   91,
-   473
-  ]
- },
- "lift_in": [
-  "strike",
-  "heavy",
-  "sweep",
-  "shoot"
- ],
- "dyn": {
-  "gourd": "plumb"
- }
+ "planted": {"staff": [91, 473]},
+ "lift_in": ["strike", "heavy", "sweep", "shoot"],
+ "dyn": {"gourd": "plumb"},
+ "tips": {"staff": [122, 114]},
+ "wrist": 90,
+ "intents": {"Utterly Still": "guard", "Staff Blow": "strike", "Upward Stare": "stare"},
+ "strike": {"dur": 0.85, "impact": 0.5, "fx": "melee", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.32, "e": "out", "pel": [-6, 3], "off": [-6, 0], "b": {"torso": -8, "head": 4}, "aim": {"w": [56.4, -52.1, -124]}},
+  {"t": 0.38, "e": "io", "pel": [-6, 3], "off": [-6, 0], "b": {"torso": -9, "head": 4}, "aim": {"w": [56, -55.1, -132]}},
+  {"t": 0.5, "e": "lin", "pel": [10, 8], "off": [18, 0], "lean": 2, "b": {"torso": 8, "head": -4}, "aim": {"w": [42.1, -4.5, -10]}},
+  {"t": 0.6, "e": "out", "pel": [10, 8], "off": [18, 0], "lean": 2, "b": {"torso": 9, "head": -4}, "aim": {"w": [42.3, 1.3, -2]}},
+  {"t": 0.74, "e": "io", "pel": [8, 7], "off": [14, 0], "lean": 1, "b": {"torso": 6, "head": -3}, "aim": {"w": [44.9, -0.8, -6]}}
+ ]},
+ "heavy": {"dur": 1.1, "impact": 0.58, "fx": "melee", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.32, "e": "out", "pel": [-7.8, 3], "off": [-7.8, 0], "b": {"torso": -10.4, "head": 4}, "aim": {"w": [56.4, -52.1, -124]}},
+  {"t": 0.46, "e": "io", "pel": [-7.8, 3], "off": [-7.8, 0], "b": {"torso": -11.7, "head": 4}, "aim": {"w": [56, -55.1, -132]}},
+  {"t": 0.58, "e": "lin", "pel": [13, 8], "off": [23.4, 0], "lean": 2, "b": {"torso": 10.4, "head": -4}, "aim": {"w": [42.1, -4.5, 4]}},
+  {"t": 0.68, "e": "out", "pel": [13, 8], "off": [23.4, 0], "lean": 2, "b": {"torso": 11.7, "head": -4}, "aim": {"w": [42.3, 1.3, 12]}},
+  {"t": 0.82, "e": "io", "pel": [10.4, 7], "off": [18.2, 0], "lean": 1, "b": {"torso": 7.8, "head": -3}, "aim": {"w": [44.9, -0.8, 8]}}
+ ]},
+ "stare": {"dur": 1.3, "impact": 0.5, "fx": "hex", "still": 0.9, "plant": true, "release": 0.5, "keys": [
+  {"t": 0.5, "e": "io", "b": {"torso": -7, "head": -16}, "aim": {"w": ["rest", "rest", "rest"], "o": [-64, -70, "rest"]}},
+  {"t": 0.8, "e": "io", "b": {"torso": -7, "head": -16}, "aim": {"w": ["rest", "rest", "rest"], "o": [-66, -74, "rest"]}}
+ ]},
+ "guard": {"dur": 1, "impact": 0.3, "fx": "ward", "still": 1, "plant": true, "keys": [
+  {"t": 0.3, "e": "io", "pel": [0, 2], "b": {"torso": 1, "head": -2}},
+  {"t": 0.8, "e": "io", "pel": [0, 2], "b": {"torso": 1, "head": -2}}
+ ]},
+ "sweep": {"dur": 1.1, "impact": 0.58, "fx": "melee", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.32, "e": "out", "pel": [-7.8, 3], "off": [-7.8, 0], "b": {"torso": -10.4, "head": 4}, "aim": {"w": [56.4, -52.1, -124]}},
+  {"t": 0.46, "e": "io", "pel": [-7.8, 3], "off": [-7.8, 0], "b": {"torso": -11.7, "head": 4}, "aim": {"w": [56, -55.1, -132]}},
+  {"t": 0.58, "e": "lin", "pel": [13, 8], "off": [23.4, 0], "lean": 2, "b": {"torso": 10.4, "head": -4}, "aim": {"w": [42.1, -4.5, 4]}},
+  {"t": 0.68, "e": "out", "pel": [13, 8], "off": [23.4, 0], "lean": 2, "b": {"torso": 11.7, "head": -4}, "aim": {"w": [42.3, 1.3, 12]}},
+  {"t": 0.82, "e": "io", "pel": [10.4, 7], "off": [18.2, 0], "lean": 1, "b": {"torso": 7.8, "head": -3}, "aim": {"w": [44.9, -0.8, 8]}}
+ ]},
+ "hex": {"dur": 1.3, "impact": 0.5, "fx": "hex", "still": 0.9, "plant": true, "release": 0.5, "keys": [
+  {"t": 0.5, "e": "io", "b": {"torso": -7, "head": -16}, "aim": {"w": ["rest", "rest", "rest"], "o": [-64, -70, "rest"]}},
+  {"t": 0.8, "e": "io", "b": {"torso": -7, "head": -16}, "aim": {"w": ["rest", "rest", "rest"], "o": [-66, -74, "rest"]}}
+ ]},
+ "rouse": {"dur": 1.3, "impact": 0.5, "fx": "buff", "still": 0.9, "plant": true, "release": 0.5, "keys": [
+  {"t": 0.5, "e": "io", "b": {"torso": -7, "head": -16}, "aim": {"w": ["rest", "rest", "rest"], "o": [-64, -70, "rest"]}},
+  {"t": 0.8, "e": "io", "b": {"torso": -7, "head": -16}, "aim": {"w": ["rest", "rest", "rest"], "o": [-66, -74, "rest"]}}
+ ]},
+ "protect": {"dur": 1, "impact": 0.3, "fx": "ward", "still": 1, "plant": true, "keys": [
+  {"t": 0.3, "e": "io", "pel": [0, 2], "b": {"torso": 1, "head": -2}},
+  {"t": 0.8, "e": "io", "pel": [0, 2], "b": {"torso": 1, "head": -2}}
+ ]}
 }
