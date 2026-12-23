@@ -1,0 +1,71 @@
+event	grade	form	material	construction	detail	character	finish	cap	grade_once_faults_are_fixed	redraw_list	faults_and_cure(picture_px_1200x1080)	round4_grade
+baths_scalding_font	B	-1	0	0	+1	+1	0		B+	carried figures, small shirt, stripes on the rim	Children that carry the bowl are faceless lumps with mitten arms (590,960; 445,840): carve brow, curls, fingers under the rim. Small shirt is a cardboard cut-out (685,85): shoulder seams, creases, a tie. Red stripes run off the cloth and lie on the stone rim (290,590)	B
+bog_offering	B	-1	0	0	+1	+1	0		B+	skin, joints, hair; CONTENT note	Body is a jointed doll in polished brown plastic: arms bend at a square corner, thighs start as cut cylinders with no hip (1020,360 on the arm; 610,420 and 650,575): shrunken leather over bone, hips and buttock joined. Hair is a helmet plate (130,590): matted red bog hair. CONTENT, for the owner: a brown-skinned man, neck ring, bound ankles; make him plainly a bog mummy (black-brown tanned hide, flattened skull, peat over half of him) and leave the rope off the ankles	D
+figurehead	B	-1	0	0	+1	+2	0		B+	hips and skirt, frozen tears on the ice, dotted cracks	Hips are two swollen globes that read as a pumpkin or a backside (745,540): carve straight folds from the waist, one knee pressing through. Frozen tears are identical white beads (600,1020): fewer, drop-shaped, some broken, some stuck together. Ice cracks break into dots (180,760; 960,1020): one unbroken ink line	B
+fleet_loaded_gun	B	0	0	-1	+1	+2	+1		B+	face and cap, hand on the linstock, smoke, far sails	Face is a mask pushed into a red frame with a hard rim (925,325): cap pulled over real hair, ears, a shadow under the edge. Hand under the linstock is fingers with no palm and the stick lies on it (890,545): fist closed round the stick. Rolled sails of the far ship are black beads on a pole (445,395)	B
+hive_queens_portion	B	0	0	0	+1	+1	0		A-	shape of the cell, drip	Seal and hands are good now, but the cell is a long flesh-coloured column with a round end and a white drip: at play size it reads as a phallus (610,480 down to 710,985). Make it short and pear-shaped with a dimpled wax skin, hang it by a broad root from the comb, and let the jelly well out all round the seal, amber-white, not from the tip	B
+lantern_keeper	B	0	0	0	+1	+2	0		B+	shawl, apron, hand on the lantern	Shawl is still a balloon with one great bulge (840,670): folds falling from the shoulders, ends crossed and tied. Apron is a stiff board with a sawn top (710,910): gathered at a string, bent over the knees. Her hand lies on the lid, there is no ring (515,330): fingers through a ring, lantern hanging from it	B
+pilgrim_corpse	B	-1	0	0	+1	+1	0		B+	head, silt, jacket	He has no head to find: nothing shows between pack and shoulder (720,310): the back of a head and wet hair in the silt. Silt is a flat biscuit with a ruled edge (395,910): soft lip, ripples, footprints. Jacket shines like rubber (540,530)	B-
+pyre_ash_reader	B	-1	0	0	+1	+2	0		B+	shoulders and sleeves, legs, falling ash	Shoulders and upper arms are blown-up bags, wider than the sieve (480,550; 830,625): cloth hanging from bony shoulders. Shins meet in one level beam between two ball knees (670,925): two crossed legs with calf and ankle. Falling ash is three straight grey bands (240,865): thin curling dust	B
+pyre_unfinished_saint	B	-1	0	0	0	+1	0		B+	chest, burning edge, empty hall	Shirt is a stuffed dummy: hard plates on shoulders and breast (590,395): thin shift over ribs and collarbone, pulled by the chain. Burning edge is an orange ribbon laid round the waist (575,550): eaten black edge with small sparks. Charred legs are cobblestones (515,780): long split char along the bone	B-
+rime_meltwater_font	B	0	+1	-1	+1	+1	0		B+	arm in the ice, frozen lip	Arm in the ice is a hollow pipe with an open end above the ice (840,500): sink it, blurred by the ice, the sleeve or shoulder going on below. Frozen lip on the right is a row of knuckle bones (1020,395; 1080,710): one frozen fall, ribs that thin to points, clear at the edge. Drops at the spout are beads (1310,565)	B
+ships_galley	B	0	-1	0	+1	+1	0		B+	ice block, hacked hole, squiggles	Ice is a see-through curtain shaped like a vase, not a mass of ice (its edge 290,360 to 395,960): cracked face, white bruises, blue depth, a flat wall-to-wall front. Hacked hole is still a lump of glowing balls (540,730): broken shelf edges and chips on the floor. Loose pale squiggles float everywhere in it (660,745; 410,265)	B
+abbess_ghost	B+	+1	+1	0	+1	+2	+1		A-	mask and face	Mask's black mouth slit and her own mouth cross behind the lattice: two faces melt (515,480)	B+
+barrow_paid_mourner	B+	+1	+1	0	+2	+2	+1		A-	mourner's near arm	Near side of her is one smooth bell: no shoulder, no arm (910,745)	B+
+barrow_quicklime_pit	B+	+1	+1	+1	+2	+2	+1		A-	crow, stones in the walls	Crow is stiff: one flat fan of a wing and a peg for a tail (710,670)	B
+coast_false_light	B+	+1	0	0	+1	+2	+1		A-	grass, pole edge, ship's lights	Grass is big smooth pads with loose hairs laid over them (960,910); black dots stand off the pole's left edge (770,240)	D
+coast_wreckers_table	B+	+1	+1	0	+2	+2	+1		A-	red-coated man's neck and shoulders, boots on the table	Head of the man in red sits on a red mound with no neck or far arm to follow (625,530)	B+
+cocooned_knight	B+	+1	+1	+1	+1	+2	+1		A-	orange belly spot, breast seam	Orange glow on his hip is a flat round stain (470,610): larvae or light behind silk	D
+collapsed_stair	B+	+1	+1	0	+1	+1	+1		A-	contour lines on the steps, crumbs on the wall edges	Steps carry map contour lines (780,1020); mortar edges of both walls crumble into black bits (305,625; 890,455)	B+
+confession_fire	B+	+1	+1	+1	+1	+2	0		A-	black flames	Black flames stand like cut slate, no movement or edge light (720,410)	B
+corpse_cart	B+	+1	+1	0	+1	+2	+1		A-	living man's face cloth	Cloth clings to his face like wet rubber: no edge where cloth ends and skin starts (320,505)	B
+drowned_guest	B+	+1	+1	0	+1	+2	+1		A-	wrists, bubbles	Both wrists have a round knob as if the hand were plugged on (910,370; 220,370)	B
+eel_nest	B+	+1	+1	+1	+1	+2	0		A-	big eel's mouth, neck joint	Mouth is a flat red patch with black dots (635,750); skin changes at a ruled seam behind the head (720,610)	C
+fairy_ring	B+	+1	+1	0	+1	+2	0		A-	petals, ground	Petals in the air are still black-ringed seeds (755,385; 995,450); ground is camouflage blotches (720,985)	B+
+fallen_feather	B+	+1	+1	0	+1	+2	0		A-	clouds, dotted joints	Joints of the flagstones break into rows of dots (300,935; 960,830); clouds are cushions	D
+fleet_paymaster	B+	+1	+1	+1	+2	+2	+1		A-	money sack, rime on the table	Spilled sack at the lower left is a see-through jelly with coins floating in it (215,1010)	B+
+flooded_armory	B+	+1	+1	0	+2	+1	+1		A-	scabbard on the blade	Scabbard and belt are tied round the blade itself (655,515): hang them on the next peg	B+
+foundry_cooling_rack	B+	+1	+1	+1	+1	+2	+1		A-	blade edges	Edges of the straight blades wobble like torn paper (700,480; 330,600)	B+
+frozen_campfire	B+	+1	0	+1	+1	+2	0		A-	flames, ice dome	Flames in the ice are flat paper leaves (590,575); dome's foot is a ruled bag edge (590,950)	B
+frozen_scout	B+	+1	+1	0	+1	+2	+1		A-	staff, melt water	Ice on the staff is rows of nails (350,300); rings in the melt water are ruled (625,960)	B+
+garden_sleeper	B+	+1	+1	0	+2	+2	+1		A-	roots at the head	Roots are bent pipes with corners, the heap at his head reads as sticks (335,780)	B
+gardeners_journal	B+	+1	+1	0	+2	+2	+1		A-	root writing	Roots that take over the writing are bits of bent wire (745,590)	D
+hag_kettle	B+	+1	+1	0	+1	+1	+1		A-	three candle flames	Three candle flames still stand between the coals, burning on nothing (625,970; 485,900; 775,900)	B+
+hive_stung_man	B+	+1	+1	+1	+1	+2	+1		A-	bulb of the sting	Bulb of the sting is a round gold ball and reads as a brooch (605,520): torn sac, pulsing, a rag of wasp flesh	B
+honey_cell	B+	+1	+1	0	+1	+1	+1		A-	loose dark curls, dotted cell edges	Loose dark curls lie over cells and air alike (710,230; 830,575)	B+
+lightning_rod	B+	+1	+1	0	+1	+1	+1		A-	lightning	Bolt is still flat white strips with twigs, and turns level at the top left (265,35); it lights nothing on the rocks	B+
+listening_stone	B+	+1	+1	0	+1	+2	0		A-	footprints, ear's tragus	Footprints stand up like clay pebbles instead of sinking in (290,1045; 730,935); tragus is a steel ball (590,390)	B
+pits_yellow_seam	B+	+1	+1	0	+2	+2	0		A-	dead miner's neckcloth	His neckcloth has the brimstone's pattern and reads as a wide yellow grin (140,710): plain grey cloth, yellow dust in the folds	B
+plague_doctor	B+	0	0	+1	+1	+1	+1		A-	body under the coat, crackle on the skirt	Coat skirt has a net of cracks like old paint (670,670); torso is one dark lump with no chest to follow (565,385)	B
+rift_edge	B+	+1	+1	0	+1	+2	+1		A-	lids, loose white scrap	Loose white scrap floats at the left lip of the tear (290,425); lids are striped like wrapped cloth (515,265)	B
+rime_hanging_climber	B+	+1	+1	0	+1	+2	+1		A-	icicles, white chips	Icicles hang from strings of knobs pinned to the ice (840,170; 180,265)	B+
+silence_warm_place	B+	+1	+1	0	+1	+2	+1		A-	grass, second hand	Grass is one bent stroke stamped over everything (480,575)	B
+singing_well	B+	+1	+1	+1	+1	+2	0		A-	hair in the water	Hair is combs of bent wire (515,480; 650,670): wet strands that clump and thin out	B
+sky_scales	B+	+1	+1	+1	+1	+1	+1		A-	clouds, pegs of the beam	Clouds are cushions of one size (240,900); marks inside the beam read as broken teeth (470,190)	D
+sky_unfinished_chord	B+	+1	+1	0	+1	+2	+1		A-	wrists, pillars	Front angel's wrists are thinner than the thumbs and end in a round knob (830,790; 985,865); pillars are plain pipes	B-
+spire_astronomers_supper	B+	+1	+1	0	+2	+2	0		A-	steam, near man's arms	Frozen steam is still thick white worms (685,780; 875,565); folded blue arms are one coil (240,670)	B
+spire_late_arrival	B+	0	+1	0	+1	+2	+1		A-	fist and lantern ring, scratches on the pillar	Fist is a lump sitting on the lantern's lid: no ring or handle in it (510,625)	B
+starving_survivor	B+	0	+1	0	+2	+2	+1		A-	his right sleeve and shoulder	Right sleeve is a box laid level from the neck, no shoulder in it (540,480)	A-
+steam_vent	B+	+1	+1	-1	+2	+2	+1		A-	tripod, bedroll	Tripod has two legs only, it would fall over (480,155): a third leg going back into the glow	D
+storm_capacitor	B+	+1	+1	0	+1	+1	+1		A-	burnt hand	Torn-off hand on the ball still cannot be read: a pale open tube (550,65): five burnt fingers clamped round the ball	B+
+tide_shrine	B+	+1	+1	0	+1	+2	+1		A-	black drips	Drips hang stiff in the air and stop before the slab (545,745; 725,890)	B+
+unburnt_relic	B+	+1	+1	0	+1	+2	0		A-	black flames, wrist in the ash	Black flames are cut slate again (270,590); wrist ends like a glove standing on the ash (550,790)	B
+wreck_hold	B+	+1	0	+1	+2	+2	0		A-	bales	Bales still look like cracked boulders (910,420; 1045,575): sacking weave, stitches, sag under the rope	B+
+abandoned_anvil	A-	+1	+1	+1	+1	+2	+1		A-	gloves	Gloves have the same fold and tilt (420,430; 515,430)	B+
+baths_anointing_room	A-	+1	+1	+1	+1	+1	+1		A-	labels	One label size and slant on every bottle	A-
+bone_scribe	A-	+1	+1	+1	+2	+2	+1		A-	torn collar	Collar on the chair side is a scalloped brown bubble (575,335)	A-
+canary_cage	A-	+1	+1	+1	+1	+1	+1		A-	bird's eye	Eye is a round black button with a ring (590,275): almond lid, small glint	B+
+drowned_chapel	A-	+1	+1	+1	+1	+2	+1		A-	small gold figures, cloth edge	Little gold figures in the arches are still keyholes with a ball (390,600)	A-
+foundry_shift_bell	A-	+1	+1	+1	+1	+2	+1		A-	near smith's chest	Near smith's shirt front is one stiff plate (830,695)	B+
+garden_grafting_bench	A-	+1	+1	+1	+2	+2	+1		A-	ground behind	Ground behind the bench is one flat grey-violet sheet (960,300)	D
+grave_goods	A-	+1	+1	+1	+2	+2	+1		A-	seal	Mark on the seal cannot be read (640,515)	A-
+mire_hags_washing	A-	+1	+1	+1	+1	+2	+1		A-	skin's arms, basket	Arms of the skin hang as stiff as sticks (550,395; 760,395)	B
+mire_punt	A-	+1	+1	+1	+1	+2	+1		A-	moss cushion	Moss on the seat is a round pudding (750,515)	B+
+pits_lamp_room	A-	+1	+1	+1	+1	+2	+1		A-	stains	Pale stains under the pegs are one brush stroke in even rows	A-
+powder_cache	A-	+1	+1	+1	+1	+1	+1		A-	wrist	Wrist is too thin for hand and sleeve (900,985)	B+
+silence_tongueless_bell	A-	+1	+1	+1	+1	+2	+1		A-	figures on the bell	Figures round the bell are keyholes (575,265)	B+
+star_chart	A-	+1	+1	+1	+2	+2	+1		A-	lettering	STILL is lettered by one hand and one stamp; let it get worse	A-
+stopped_clock	A-	+1	+1	+1	+1	+2	+1		A-	numerals	X, IX and XI are drawn like hourglasses, their ends joined by bars (480,245; 440,400)	B
+towel_cupboard	A-	+1	+1	+1	+1	+1	+1		A-	glove	White glove at the back still reads as a small ghost (560,370)	A-
+anchor:foundry_floor	A-	0	0	0	0	0	0		A-	anchor	anchor, came back at its mark	
+anchor:smithy_panel	A-	0	0	0	0	0	0		A-	anchor	anchor, came back at its mark	

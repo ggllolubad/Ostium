@@ -1,0 +1,110 @@
+figure	world	grade	form	material	construction	detail	character	finish	cap	grade_once_faults_are_fixed	redraw_list	faults_and_cure(thousandths_of_the_figure)	wrong_in_game_poses	earlier_grade
+cold_star	silence	B	+1	0	0	+2	+2	0		B+	slit of the eye, two people, rim	1 Slit is a flat ruled bar with a black box for a pupil: it reads as a letter slot (480,440): curved lids, a wet edge, iris cut by the lid. 2 The two people are cut-outs: egg mittens, straight coats, feet side by side (720,840; 800,880): shoulders under the fur, one hand up against the light. 3 Rim is one even white ring: let it flare and break		new
+struck_shepherd	hive	B+	+1	+1	0	+2	+2	0		A-	fist on the crook, idle hand	1 Near fist does not hold the crook: fingers stand up beside the shaft, no thumb crosses it (450,440): shaft through a closed fist, thumb over it. 2 Far hand hangs limp against the ram's horn (480,360): under his cloak, or round the shaft as well		new
+censer_deacon	pyre	B+	+1	+1	-1	+2	+2	+1		A-	which arm is which, near sleeve, bowl hand	1 Near sleeve hangs open and empty (800,480 of 1000) while its fist seems to come from the far side (430,330): let the forearm be seen leaving that sleeve. 2 Bowl hand is a dark claw under the bowl (500,570): thumb on the rim, a light edge on the fingers	sweep: censer flies up under his arm and its flames burn downward	new
+faggot_bearer	pyre	B+	+1	+1	-1	+2	+2	+1		A-	how the load is carried, hands	1 Frame stands off his back and touches him with one corner only (560,640): two straps over the shoulders and the frame's foot on his hips. 2 Both hands are one lump under the chin (150,560): let them pull on those straps	strike, heavy, sweep: he only leans, no blow	new
+frozen_saint	silence	B+	+1	+1	0	+2	+2	+1		A-	frozen hands, near arm	1 Hands in their block of ice read as one huge glove, as large as his head (230,370 of 1000): show two hands palm to palm inside, clear hard ice corners, light through the edge. 2 Forearm meets the block with no wrist: ice closes round a wrist you can see		new
+lemming_drift	silence	B+	+1	+1	0	+1	+1	0		A-	bodies, hole, eyes and feet	1 At play size it reads as a pile of pebbles: lemmings are three stamps lying alike: some climb, fall, stand up, one stretched long. 2 Eyes and feet vanish: dark feet, one glint an eye. 3 Hole (260,560 of 1000) has an even ring of black: show cut bodies along its edge	heavy: whole heap lifts off the snow; attacks only stretch it	new
+silent_singers	silence	B+	0	+1	0	+2	+2	0		A-	mouths, clasped arms	1 Open mouths are solid black slugs and read as moustaches (both faces): show teeth, tongue and a lit lip under the black. 2 Four forearms and hands tangle at (560,480): gap between the pairs, one hand clearly round one wrist	strike, heavy, sweep: the black breath sits on the second one's eye	new
+snow_house_builder	silence	B+	+1	+1	0	+1	+2	0		A-	raised near shoulder, thumb, mouth	1 Raised sleeve ends in a straight hem laid on the chest (500,480): no shoulder, no armpit: lift the coat with the arm, folds running up to the shoulder. 2 Mitt under the block is one thumb without a hand (650,160). 3 Open mouth reads as a moustache	strike, heavy, sweep: block is never brought down	new
+porter_of_heaven	sky	B+	+1	+1	-1	+2	+2	+1		A-	near elbow, hand on the key	1 Near elbow does not join: a loose gold wedge stands between mail sleeve and forearm (600,430) and the forearm starts from a dark patch: one upper arm coming out of the sleeve, one bent elbow. 2 Fingers, key shaft and lightning are one knot (420,400): move the lightning off the hand, dark gap between fingers	heavy, strike, sweep, rouse: near arm and key ring cover his face	new
+skywreck_knight	sky	B+	+1	+1	0	+2	+2	0		A-	sword hand, far fist, helmet	1 Sword hand and hilt are melted into one gold lump (middle of the figure, 620,520 of 1000): let it be fused, but show four finger ridges over the grip and a dark line where hand ends and hilt starts. 2 Far fist is a ball hanging under the blade with no wrist: tie it to the shield arm. 3 Helmet is twice too large and has no neck: cut it by a fifth, show the gorget	rouse: near elbow opens dark	new
+frozen_halberdier	spire	B+	+1	+1	0	+2	+2	0		A-	near sleeve, neck of the axe	1 Near sleeve is a flat box from shoulder to belt with a slit in it, and the gloved forearm sticks out of its side (600,400 of 1000): one sleeve that bends at an elbow, folds pulled to the inner bend. 2 Halberd passes from in front of the chest to behind the shoulder: show it lying ON the shoulder, cloth pressed in		new
+antlered_mother	garden	A-	+1	+1	+1	+2	+2	+1		A-	black branches	Branches in front and behind have one thickness	gore: a loose tuft stands up on the withers	new
+beekeeper	garden	A-	+1	+1	+1	+2	+2	0		A-	near shoulder	Near shoulder is still an egg	hex, protect: skep upside down; heavy: smoke pours downward; rouse, strike, sweep: far elbow is an open dark hole	B+
+blight_dryad	garden	A-	+1	+1	+1	+2	+2	+1		A-	bark	Bark plates are one size		new
+flower_strewer	garden	A-	0	+1	+1	+2	+2	0		A-	neck, face	Neck is a post; face is a man's	hex, protect: basket hangs upside down in the air above her fist, roses stay in it	B+
+green_lion	garden	A-	+1	+2	+1	+2	+2	+1		A-	mouth	Mouth is lost behind the roots, the head still leans to a bear		B+
+lady_of_the_bower	garden	A-	+1	+1	+1	+2	+2	+1		A-	roses	One rose repeated round the arch		new
+ladys_fool	garden	A-	+1	+1	+1	+2	+2	0		A-	far hip hand	Pale fingers show behind the near elbow and belong to nobody		B+
+mole_catcher	garden	A-	+1	+1	+1	+2	+2	+1		A-	fists	Both fists are four equal bars	heavy, strike, sweep, hit_heavy, rouse, shoot: far fist is empty in the air; guard, hex, protect: spade upside down	A-
+moth_witch	garden	A-	+1	+1	+1	+1	+2	+1		A-	fingers	Fingers of the raised hand are five equal rods		A-
+orchard_picker	garden	A-	+1	+1	+1	+2	+1	+1		A-	near hand	Near hand is as big as the basket it lies in		A-
+pond_swan	garden	A-	+1	+1	+1	+2	+1	+1		A-	body feathers	Feathers on the body still lie like shingles		B
+scarecrow	garden	A-	+1	+1	+1	+2	+1	+1		A-	arms	Arms are straight tubes	heavy, strike, sweep: stake pulls out of the ground and sticks out behind like a tail	A-
+spore_deer	garden	A-	+1	+1	+1	+2	+2	+1		A-	eye	Eye is a pale disc in a black ring	death: near hind leg ends in a flat brown disc, front leg folds up over the shoulder	new
+the_gardener	garden	A-	+1	+1	+1	+2	+2	+1		A-	near arm	Near upper arm is a flat grey board	guard, heavy, hex, protect, rouse, strike, sweep: shears come apart at the bolt into two loose blades	A-
+thorn_knight	garden	A-	+1	+1	+1	+2	+2	+1		A-	vine at the visor	Vine starts at the visor's edge from nothing		B+
+truffle_boar	garden	A-	+1	+1	+1	+2	+2	+1		A-	fur, legs	Hide is one stroke stamped all over		new
+antlion	hive	A-	+1	+1	+1	+2	+2	+1		A-	head	Head is a plain brown board		new
+cicada_under_the_road	hive	A-	+1	+1	+1	+2	+2	+1		A-	forelegs	Pale forelegs are smooth tubes		new
+courier	hive	A-	+1	+1	+1	+2	+2	+1		A-	rider's hand	Fingers on the case are four bars	strike, heavy, sweep: no blow to be seen, crop hidden behind the horse's neck	new
+dowser	hive	A-	+1	+1	+1	+2	+2	+1		A-	near sleeve	Near sleeve is straight as a pipe to the elbow	guard: fork disappears behind his head; heavy, hex, protect, rouse: far hand has let go of its prong	new
+highwayman	hive	A-	+1	+1	+1	+2	+2	+1		A-	gloves	Both gloves are the same four bars		new
+procession	hive	A-	+1	+1	+1	+2	+2	+1		A-	nest	One paper scale all over the nest		new
+road_centipede	hive	A-	+1	+1	+1	+2	+1	+1		A-	legs	Raised legs are one drawing in a row		new
+road_warden	hive	A-	+1	+1	+1	+2	+2	+1		A-	near sleeve	Near sleeve is a square box		new
+spire_termites	hive	A-	+1	+1	+1	+2	+2	+1		A-	earth	Earth is one pebble pattern		new
+tinker	hive	A-	+1	+1	+1	+2	+2	+1		A-	far hand	Far fist on the strap is lost in the beard's shadow		new
+ash_pardoner	pyre	A-	+1	+1	+1	+2	+2	+1		A-	open hand	Fingers of the open hand stick together		new
+ash_penitent	pyre	A-	+2	+1	+1	+2	+2	+1		A-	neck	Raised upper arm covers the neck in one bulge	heavy, hex: chains of the scourge go through the floor; five poses: black wedge at the near shoulder (preview only)	new
+belfry_bats	pyre	A-	+1	+1	+1	+2	+2	+1		A-	bats	Two bats are one drawing		new
+bellows_sister	pyre	A-	+1	+1	+1	+2	+2	+1		A-	near shoulder	Shoulder cloth is a ball with no arm in it		new
+candle_wraith	pyre	A-	+1	+1	+1	+1	+2	+1		A-	jaw	Lower jaw is a second jaw of wax, hard to read		new
+charred_destrier	pyre	A-	+1	+1	+1	+2	+2	+1		A-	legs	Legs are plain beside the cloth	death: does not fall	new
+cinder_hound	pyre	A-	+1	+1	+1	+2	+2	+1		A-	legs	Legs are smooth under a shaggy back	heavy, hex, rouse, strike, sweep: loose pale chip between thigh and shin of the near hind leg; death: does not fall	new
+confessor	pyre	A-	+1	+1	+1	+2	+2	+1		A-	near hand	Near hand and the rosary are one tangle		new
+familiar	pyre	A-	+1	+1	+1	+2	+2	+1		A-	forelegs	Two forelegs and the hanging board tangle		new
+iron_bull	pyre	A-	+1	+1	+1	+2	+2	+1		A-	holes with faces	Three faces in one round hatch are one face		new
+pyre_knight	pyre	A-	+1	+1	+1	+2	+2	+1		A-	near arm	Near elbow guard reads as a fist	death, guard, heavy, strike, sweep: foot of the shield goes through the floor; mace swings hidden behind the shield's fire	new
+pyre_seraph	pyre	A-	+1	+1	+1	+2	+2	+1		A-	wing bones	Wing bones are pipes with ball joints		new
+questioner	pyre	A-	+1	+1	+1	+2	+2	+1		A-	stump of the far hand	Stump on the brazier reads as a cut pipe at first look: a ring of charred skin and bone round the hole		new
+recanter	pyre	A-	+1	+1	+1	+2	+2	+1		A-	two fists	Fists on the brand are one above the other in one grey	strike, heavy, sweep: he only leans; the brand never moves forward	new
+saint_unending	pyre	A-	+1	+1	+1	+2	+2	+1		A-	face	Face is small and grey against the gold		new
+scold	pyre	A-	+1	+1	+1	+2	+2	+1		A-	hands in the board	Far hand is lost behind the near one	strike, heavy, sweep: he only leans, no blow	new
+unburnt_inquisitor	pyre	A-	+1	+1	+1	+2	+2	+1		A-	book hand	Fingers on the book are pale rods	death: a corner of the robe goes through the floor; rouse: book is laid on his own mitre	new
+drum_seer	silence	A-	+1	+1	+1	+2	+2	+1		A-	near sleeve, mouth	Near sleeve is a level roll; open mouth reads as a moustache	GROUND IS WRONG (474, feet at 832). heavy, hex, sweep: black patch on the near sleeve (preview only)	new
+hearth_grandmother	silence	A-	+1	+1	+1	+2	+2	+1		A-	far hand	Hand on the mask is thin and flat	GROUND IS WRONG (474, foot of the tent at 961). strike, sweep: the hand with the mask leads and the needle stays back	new
+hollow_wanderer	silence	A-	+1	+1	+1	+2	+2	+1		A-	far mitten	Far mitten at the chest strap cannot be named	rouse: black patch at the near armpit on the pose sheet (preview only, see report)	new
+hush_child	silence	A-	+1	+1	+1	+2	+2	+1		A-	face	Face is an old man's more than a child's	heavy, strike, rouse: neck stretches into a bare strip of cloth between chin and collar	new
+ice_fisher	silence	A-	+1	+1	+1	+2	+2	+1		A-	sitting leg	Hip and thigh are lost under the elbow	rouse: forearm goes behind the hood, so hand and jig stick out of the top of his head; heavy, hex, death: lure goes through the ice; strike, rouse: black patch at the shoulder (preview only)	new
+lead_dog	silence	A-	+1	+1	+1	+1	+1	+1		A-	trace	Trace ends in the air behind him		new
+pale_hunter	silence	A-	+1	+1	+1	+2	+2	+1		A-	draw hand	Draw hand hides where string and arrow meet	heavy, strike, sweep, hit_heavy, death: bow swings level with its string hanging in a loose V while the arrow stays at his cheek	new
+rime_shade	silence	A-	+1	+1	+1	+2	+2	+1		A-	torn hole in the face	Hole in the face shows the room and reads as an eye: fine, but give it a rim		new
+silence_stag	silence	A-	+1	+1	+1	+2	+2	+1		A-	neck	Neck joins the chest without a throat		new
+sledge_hauler	silence	A-	+1	+1	+1	+2	+2	+1		A-	plait	Plait flies out level in front of the face	GROUND IS WRONG (474, sledge at 650). strike, heavy: he leans, no blow	new
+starless_eye	silence	A-	+1	+1	+1	+1	+2	+1		A-	lid ends	Ends of the lids are cut like planks		new
+unspoken_bear	silence	A-	+2	+1	+1	+2	+2	+1		A-	holes	Hair at the belly hole is cut by a smooth ring: show severed hair ends along it	death: does not fall	new
+voiceless_chief	silence	A-	+1	+1	+1	+2	+2	+1		A-	mouth	Open mouth reads as a moustache from afar: lighter lips, a tongue	GROUND IS WRONG (474, feet at 832). protect: near arm is flung out behind his back	new
+void_mammoth	silence	A-	+2	+1	+1	+1	+2	+1		A-	hump hole	Round hole in the hump with its black crescent looks like a big eye at play size: move it or let it break the outline	death: does not fall	new
+choir_of_eyes	sky	A-	+1	+1	+1	+2	+2	+1		A-	stalks	Stalks end in the air in frayed threads		new
+fallen_angel	sky	A-	+1	+1	+1	+2	+2	+1		A-	far hand	Far hand at the belly holds nothing		new
+fourfold_beast	sky	A-	+1	+1	+1	+2	+2	+1		A-	four faces	Three broken faces cannot be told apart at play size		new
+herald_of_heaven	sky	A-	+1	+1	+1	+2	+2	+1		A-	near arm	White band on the upper arm reads as a bone laid on it		new
+putto	sky	A-	+1	+1	+1	+1	+2	+1		A-	broken feet	Stumps of the feet are rounded like dough: broken edges, hollow metal	shoot: arrow never leaves the string	new
+rift_crawler	sky	A-	+1	+1	+1	+2	+2	+1		A-	head	Gold teeth and head make a block that is hard to read		new
+rift_hound	sky	A-	+1	+1	+1	+1	+2	+1		A-	cloth on the back	Star cloth lies on him like paint, no edge standing off the ribs	death: does not fall	new
+rift_leviathan	sky	A-	+2	+1	+1	+2	+2	+1		A-	torn sky	Edge of the tear is folded lilac cloth of one tone	strike, sweep: head goes up and back instead of forward	new
+scorched_doves	sky	A-	+1	+1	+1	+2	+1	+1		A-	birds	Two pairs of birds share a pose		new
+shattered_god	sky	A-	+1	+2	+1	+2	+2	+1		A-	chips	Chips of gold are one shape all round her		new
+star_lighter	sky	A-	+1	+1	+1	+2	+2	+1		A-	near sleeve	Near sleeve is a bag		new
+storm_shade	sky	A-	+1	+1	+1	+1	+2	+1		A-	jaw, back foot	Mouth and jaw are lost in the net of light		new
+throne_lion	sky	A-	+2	+1	+1	+2	+2	+1		A-	hind legs	Hind paws overlap in one lump		new
+thunder_seraph	sky	A-	+1	+1	+1	+2	+2	+1		A-	arms at the face	Two arms, spear and head crowd into one gold knot	strike, heavy, sweep: spear stays in the sky, only the wings move	new
+weigher_of_souls	sky	A-	+1	+1	+1	+2	+2	+1		A-	hands	Hands at the beam's ends are tiny		new
+wheel_of_thrones	sky	A-	+2	+1	+1	+2	+2	+1		A-	loose scraps	Loose scrap and lead strip hang in the gap of the rim	death: does not fall, attacks only stretch it	new
+clock_jack	spire	A-	+1	+1	+1	+2	+2	+1		A-	far hand	Far hand on the belly is pale and flat		new
+clock_sentry	spire	A-	+1	+1	+1	+2	+2	+1		A-	near glove	Near glove hangs like a mitten		new
+ephemeris_clerk	spire	A-	+1	+1	+1	+2	+2	+1		A-	hands	Pen hand is a pale knot	strike, heavy, sweep: pen stabs his own almanac	new
+gate_mastiff	spire	A-	+1	+1	+1	+2	+2	+1		A-	rump	Rump is a ball set behind the hips		new
+gear_spider	spire	A-	+1	+1	+1	+2	+1	+1		A-	spring	Blue spring in the wheel is a ringed target	heavy: all feet off the floor	new
+gin_ox	spire	A-	+1	+1	+1	+2	+2	+1		A-	beam	Beam rests on the neck without pressing the hair		new
+horologist	spire	A-	+1	+1	+1	+2	+2	+1		A-	hand on the stick	Hand on the stick is too small	hex: handle comes off the walking stick; protect, rouse: stick stands by itself, his hand is elsewhere	new
+last_hour	spire	A-	+2	+1	+1	+2	+2	+1		A-	hands of the clock	Hour hand and its ice are one dark lump		new
+patroness	spire	A-	+1	+1	+1	+2	+2	+1		A-	far hand	Hand under the spyglass is a dark knot	heavy, hex, sweep: black band on the near sleeve (preview only)	new
+patroness_monkey	spire	A-	+1	+1	+1	+2	+2	+1		A-	eye	Eye is too large and round		new
+rime_colossus	spire	A-	+1	+2	+1	+2	+2	+1		A-	back leg	Back leg is lost behind the robe		new
+rodwarden	spire	A-	+1	+1	+1	+2	+2	+1		A-	far hand	Far arm hangs like a glove	heavy, strike, sweep: he strikes with the claw foot, gold tip at his own face; rouse: rod stands alone, hand goes up empty	new
+speculum_bearer	spire	A-	+1	+1	+1	+2	+2	+1		A-	near sleeve	Plaid lies flat over the arm's folds		new
+stilled_college	spire	A-	+2	+1	+1	+2	+2	+1		A-	right slope	Right slope is one dark mass of sleeves		new
+stopped_pilgrim	spire	A-	+1	+1	+1	+2	+2	+1		A-	near hand	Fingers on the staff are lost in frost	heavy, strike, sweep: he thrusts with the foot of the staff, knob and gourd at his own chest; rouse: staff stays at his belt while the hand goes up empty	new
+anchor:hexweaver__mirrorhex		B+	0	0	0	0	0	0		A-	anchor	anchor: far arm starts behind the face (the one B+ allowed)		new
+anchor:hexweaver__mirrorhex		B+	0	0	0	0	0	0		A-	anchor	anchor: far arm starts behind the face (the one B+ allowed)		new
+anchor:bulwark__last_bastion		A-	0	0	0	0	0	0		A-	anchor	anchor, came back at its mark		new
+anchor:bulwark__last_bastion		A-	0	0	0	0	0	0		A-	anchor	anchor, came back at its mark		new
+anchor:vessel		A-	0	0	0	0	0	0		A-	anchor	anchor, came back at its mark		new
+anchor:vessel		A-	0	0	0	0	0	0		A-	anchor	anchor, came back at its mark		new
+check:eel_catcher		A-	0	0	0	0	0	0		A-	check	check piece, same grade as before		new
+check:eel_catcher		A-	0	0	0	0	0	0		A-	check	check piece, same grade as before		new
+check:talos_sentinel		A-	0	0	0	0	0	0		A-	check	check piece, same grade as before		new
+check:talos_sentinel		A-	0	0	0	0	0	0		A-	check	check piece, same grade as before		new
