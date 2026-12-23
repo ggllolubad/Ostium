@@ -13,6 +13,6 @@ for f in sorted(os.listdir(CM+'out/t1')):
     if b in skip or b not in cd: print('left',k); continue
     d=G+'assets/art/cards/'+cd[b].get('art',b)+e+'.jpg'
     if not os.path.exists(d): print('no live',k); continue
-    if Image.open(CM+'out/t1/'+f).size!=(560,306): print('size',k); continue
+    if Image.open(CM+'out/t1/'+f).size!=(840,459): print('size',k); continue
     shutil.copy(CM+'out/t1/'+f,d);n+=1;ids.append(k)
 json.dump(ids,open(CM+'sheets/interim_t1.json','w'));print(n)
