@@ -1700,7 +1700,7 @@ put(k, "blow", clip(1.1, [
 ], impact=0.58, still=0.9, fx="hex_all"))
 put(k, "canes", clip(0.95, [
     K(0.4, "out", b=A(k, ("f", -12, -96), torso=-6)),
-    K(0.55, "snap", b=A(k, ("f", 18, 6), torso=6)),
+    K(0.55, "snap", b=A(k, ("f", 14, -20), torso=6)),
 ], impact=0.55, still=0.9, fx="melee", plant=True))
 put(k, "mirror", clip(1.0, [
     K(0.4, "io", b=A(k, ("n", 44, -30, "mirror", 90), head=-5)),
@@ -1793,6 +1793,17 @@ ruler("pond_swan", "foe_flier", {
     ], hold=True, still=1.0),
 }, {})
 R["pond_swan"]["protect"] = R["pond_swan"]["guard"]
+
+# ------------------------------------------------------------------ the two deer of the garden (2026-12-23, with their new drawings)
+# They go down as every beast does, but not so low that the folded hind knee would sink into the ground.
+def _down(k, base="foe_beast"):
+    d = json.load(open(os.path.join(OUT, base + ".json")))["death"]
+    for key in d["keys"]:
+        if "drop" in key:
+            key["drop"] = round(key["drop"] * k, 3)
+    return d
+ruler("spore_deer", "foe_beast", {"death": _down(0.89)}, {})
+R["antlered_mother"]["death"] = _down(0.93)
 
 # moves that share a signature clip with another of the same ruler's moves
 MORE = {
