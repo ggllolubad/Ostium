@@ -4,4 +4,5 @@
 #   keepers <ky_x|folk_x>...       the abbey's people        event <id>...   event pictures
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 1.5 pit_crawler timberman shrine_bearer
+figures --px 1.5 obsidian_maiden skald fire_setter
+figures --px 1.5 berserker twin_seeress
