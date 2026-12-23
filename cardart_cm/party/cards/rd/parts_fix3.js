@@ -62,7 +62,7 @@ function sleeveArm(C, M, sh, el, wr, Q) { const k = M.k, l = Math.hypot(wr[0] - 
   PV.foeHand(C, [wr[0] + u[0] * 5, wr[1] + u[1] * 5], u, k * 1.12, { type: 'open', col: '#0c0807', rim: M.rim, op: 0.9, lw: 2.4 });
   clothArm(C, M, sh, el, wr, [35 * k, 34 * k, 25 * k], { lw: 3.4 }); C.raw(`<path d="${smooth([[sh[0] - 44, sh[1] - 52], [sh[0] + 4, sh[1] - 40], [sh[0] + 14, sh[1] + 4], [sh[0] - 4, sh[1] + 44], [sh[0] - 40, sh[1] + 46]], true, 0.6)}" fill="#0c0807"/>`);
   // where the iron bites: the cloth is drawn tight from the crook's side across the arm
-  for (const [t, a, b, o] of [[0.78, 21, -14, 0.8], [0.6, 24, -20, 0.7], [0.42, 25, -8, 0.55]]) { const q = [F(t, a), F(t - 0.07, (a + b) / 2), F(t - 0.03, b)].map(p => [...p]); line(C, q.map(p => [p[0], p[1] + 4]), 6, '#000', 0.9); line(C, q, 2.8, M.rim, o); } }
+  for (const [a, b, o] of [[F(0.56, -23), F(0.2, 19), 0.75], [F(0.74, -20), F(0.5, 20), 0.5]]) { const q = [a, L2(L2(a, b, 0.5), F(0.3, -8), 0.12), b]; line(C, q.map(p => [p[0] - 1, p[1] + 5]), 6, '#000', 0.9); line(C, q, 2.8, M.rim, o); } }
 module.exports.sleeveArm = sleeveArm;
 // bentArm: one of his arms seen from the front, elbow out, the forearm coming back in to a hand on something before his chest: draw it before frontBulwark, whose spaulder covers its top. sd = -1 | 1 only sets the light
 function bentArm(C, sh, el, wr, [r0, r1, r2], { lit = '#eef6f8' } = {}) { const { capsule } = require('./kit'), B2 = require('./parts_bm2'), O = (col, r = 9, w = 5) => ({ col, dark: '#12151a', lite: lit, w, r, sh: [-4, 5], kl: 0.6 }), at = (a, b, t, y) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; return [a[0] + (b[0] - a[0]) * t - u[1] * y, a[1] + (b[1] - a[1]) * t + u[0] * y]; };
@@ -71,6 +71,18 @@ function bentArm(C, sh, el, wr, [r0, r1, r2], { lit = '#eef6f8' } = {}) { const 
   body(C, `M${f(el[0] - r1 * 1.12)},${f(el[1])}a${f(r1 * 1.12)},${f(r1 * 1.05)} 0 1 0 ${f(r1 * 2.24)},0a${f(r1 * 1.12)},${f(r1 * 1.05)} 0 1 0 ${f(-r1 * 2.24)},0Z`, O('#757c86')); PV.rivet(C, el, 3.4, '#c8ced2'); line(C, [[el[0] - r1 * 0.6, el[1] - r1 * 0.5], [el[0], el[1] - r1 * 0.72], [el[0] + r1 * 0.6, el[1] - r1 * 0.5]], 2.4, lit, 0.7); }
 // stuckBarb: one of his barbs left in a wound: its thick, snapped root out in the air at b, tapering down to where it goes in at p; the cloth puckered round it
 function stuckBarb(C, M, b, p, w, { lit = '#fff4d0' } = {}) { const l = Math.hypot(p[0] - b[0], p[1] - b[1]), u = [(p[0] - b[0]) / l, (p[1] - b[1]) / l], n = [-u[1], u[0]], a = Math.atan2(u[1], u[0]) / D2, Q = (x, y) => [b[0] + u[0] * x + n[0] * y, b[1] + u[1] * x + n[1] * y];
-  C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="12" ry="16" transform="rotate(${f(a)} ${f(p[0])} ${f(p[1])})" fill="#1a0403" stroke="${M.rim}" stroke-width="2.4"/>`);
+  C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="9" ry="12" transform="rotate(${f(a)} ${f(p[0])} ${f(p[1])})" fill="#1a0403" stroke="#5a0c0a" stroke-width="3"/>`);
   const d = PL([Q(-7, -w * 0.9), Q(3, -w * 0.4), Q(-9, -w * 0.1), Q(1, w * 0.35), Q(-4, w), Q(l * 0.5, w * 0.62), Q(l + 3, w * 0.22), Q(l + 3, -w * 0.22), Q(l * 0.5, -w * 0.62)]); body(C, d, { col: '#8a9198', dark: '#1c1e24', lite: lit, w: 4.4, r: w * 0.4 }); line(C, [Q(4, -w * 0.42), Q(l * 0.6, -w * 0.28), Q(l, -1)], 3, '#ffffff', 0.85); C.raw(`<path d="${PL([Q(-7, -w * 0.9), Q(3, -w * 0.4), Q(-9, -w * 0.1), Q(1, w * 0.35), Q(-4, w), Q(5, w * 0.6), Q(7, 0), Q(4, -w * 0.6)])}" fill="#f4f0e4" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`); line(C, [Q(l - 6, -w * 0.5), Q(l, 0), Q(l - 5, w * 0.5)], 4, '#a81a14', 0.95); }
 Object.assign(module.exports, { bentArm, stuckBarb });
+// overEdge: parts_grip's gauntlet over an edge, without its own glow, which washed out the forearm running into it (use with a plain R.draw(), far arm and all)
+const riv = (C, p, R) => C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(R)}" fill="#c8c4b8" stroke="#12151a" stroke-width="1.8"/>`);
+function overEdge(C, p, deg, k = 1, { n = 4, lit = '#e8e0cc', flip = false } = {}) {
+  const s = 0.4 * k; C.raw(`<g><g transform="translate(${f(p[0])},${f(p[1])}) rotate(${f(deg - 90)}) scale(${f(s * (flip ? -1 : 1))},${f(s)})">`);
+  const O = { col: '#807c74', dark: '#15130f', lite: lit, w: 9, r: 14, sh: [-8, 8], kl: 0.7 };
+  body(C, smooth([[-72, 2], [-76, -36], [-34, -58], [44, -58], [80, -36], [74, 4], [0, 12]], true, 0.6), O); line(C, [[-64, -22], [0, -34], [68, -22]], 6, '#15130f', 0.7);
+  for (let i = n - 1; i >= 0; i--) { const x = -54 + i * 36, L = [62, 74, 70, 56][i], d = smooth([[x - 16, -12], [x + 16, -14], [x + 18, L * 0.4], [x + 14, L * 0.86], [x, L], [x - 14, L * 0.86], [x - 18, L * 0.4]], true, 0.6);
+    C.raw(`<path d="${d}" transform="translate(8,12)" fill="#0a0705" opacity="0.5"/>`); body(C, d, { ...O, col: i % 2 ? '#8c877e' : '#7b776f', w: 8, r: 9, sh: [-5, 7] });
+    for (const t of [0.2, 0.56]) { line(C, [[x - 15, L * t], [x, L * t + 7], [x + 15, L * t]], 6, '#15130f', 0.9); line(C, [[x - 12, L * t + 8], [x, L * t + 14], [x + 12, L * t + 8]], 3.4, lit, 0.6); } riv(C, [x, -1], 4.6); }
+  C.raw('</g></g>');
+}
+module.exports.overEdge = overEdge;

@@ -9,9 +9,9 @@ module.exports = () => {
   // the elementalist, upright, close in behind him and partly covered by him
   Z.soft(C, 1000, 594, 70, 9, 0.5); const e = A.fig(C, { torso: -10, head: -8, thigh_n: 8, thigh_f: -8 }, { cls: 'elementalist', at: [1010, 384], scale: 0.81, mirror: true, hide: ['sign'] }, { n: [970, 322], f: [958, 282] }); 
   const o = { at: [788, 350], scale: 0.95, mirror: true, feet: { n: [888, 556], f: [682, 558] }, lit: { rim: '#a8946c' } }, R = W.him(C, { torso: 8, head: -4 }, o, { n: { to: [906, 292], open: true, spread: 0.5, len: 1.3, bend: -1 }, f: { to: [532, 240], len: 1.42, bend: 1, grip: -84 } });
-  R.shadow(600); R.top('f', ['upper', 'fore'], true); R.draw({ far: false }); BM.litUp(C, () => e.draw(), { dx: 5, dy: 4, rim: '#fff0c0', k: 1.3, sat: 1.15 }); F3.again(R, { far: false });
+  R.shadow(600); R.draw(); BM.litUp(C, () => e.draw(), { dx: 5, dy: 4, rim: '#fff0c0', k: 1.3, sat: 1.15 }); R.only(['foot_n']); R.top('n', ['fore', 'hand'], true);
   Z.hisDoor(C, [[428, 62], [528, 80], [528, 566], [428, 594]], { edge: 'l', th: [-24, -8], back: true, lx: 1 }); OE.strapGrip(C, [500, 238], 90, 1.35, { len: 128 }); const u = [(pt[0] - bt[0]), (pt[1] - bt[1])], a = Math.atan2(u[1], u[0]) * 57.3, h = [502, 133.6];
   Z.splitOut(C, h, a, 28); C.raw(`<defs><clipPath id="spx"><rect x="${h[0] - 4}" y="0" width="400" height="612"/></clipPath></defs><g clip-path="url(#spx)">`); Z.spear(C, bt, pt, { w: 13, hl: 92, hw: 18 }); C.raw('</g>'); Z.splitOut(C, h, a, 26, { part: 'front' });
-  R.top('f', ['upper', 'fore'], true); OE.overEdge(C, [515, 239], 180, 1.12); R.only(['head', 'torso']); R.top('n', null); R.top('n', ['hand'], true);
+  R.top('f', ['fore']); F3.overEdge(C, [515, 239], 180, 1.12);
   return C.svg();
 };

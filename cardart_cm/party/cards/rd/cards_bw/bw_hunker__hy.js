@@ -7,9 +7,9 @@ module.exports = () => {
   const q = [[572, 236], [688, 212], [702, 570], [598, 590]]; F2.bigWave(C, [[574, 214], [580, 320], [590, 460], [600, 590]]);
   // the part that goes by behind him
   Z.runOff(C, [[600, 440], [700, 420], [800, 428], [920, 416], [1040, 428], [1150, 414]], { seed: 5, y1: 540 }); Z.foam(C, [[620, 440], [720, 420], [830, 428], [930, 416], [1040, 428], [1150, 414]], [30, 24, 22, 20, 14, 10], 0, { seed: 8, n: 110, bits: 1.2 }); Z.foam(C, [[900, 498], [1000, 486], [1150, 492]], 7, 5, { seed: 18, n: 30 });
-  const R = W.him(C, { torso: 24, head: -26 }, { at: [856, 404], scale: 0.82, mirror: true, feet: { n: [946, 536], f: [742, 540] } }, { n: { to: [712, 396], len: 1.4, bend: 1, grip: -84 }, f: { to: [706, 296], len: 1.4, bend: -1, grip: -84 } });
-  R.draw(); Z.hisDoor(C, q, { edge: 'r', th: [24, 8], top: [24, 8], kn: 'l', lx: -1 }); OE.overEdge(C, [692, 296], 180, 1.0);
-  Z.silt(C, [952, 566], 96, 30, { seed: 3 }); Z.silt(C, [738, 570], 92, 30, { seed: 6 });
+  Z.soft(C, 976, 584, 60, 7, 0.75); const R = W.him(C, { torso: 24, head: -26 }, { at: [886, 402], scale: 0.82, mirror: true, feet: { n: [984, 540], f: [762, 540] } }, { n: { to: [706, 408], len: 1.7, bend: 1 }, f: { to: [716, 300], len: 1.75, bend: 1 } });
+  F2.noFists(C, R, () => R.draw()); Z.hisDoor(C, q, { edge: 'r', th: [24, 8], top: [24, 8], kn: 'l', lx: -1 }); OE.overEdge(C, [696, 300], 180, 1.0); OE.overEdge(C, [704, 408], 180, 1.0);
+  Z.silt(C, [752, 572], 92, 28, { seed: 6 });
   // the wave on the planks: its head bursts wide on the top corner and is thrown back over itself, low and broad; white churn down the edge
   Z.foam(C, [[300, 160], [390, 122], [470, 118], [530, 150]], 9, 30, { seed: 11, n: 70 });
   // where it meets the boards: torn, in pieces, no column

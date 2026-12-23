@@ -1,17 +1,18 @@
 'use strict';
-// Open Every Vein, "Fleam" (repair 2026-12-21). A slaughterhouse, cold light, hooks and sides of beef. Close on the duelist: the brass-cased fleam huge in his near fist,
-// its stub cutter wet -> it has just opened the near foe's forearm from wrist to elbow; the foe behind already clutches its opened neck. Anchor: the fist with the fleam.
-// Layers: room, beef, hooks -> second foe -> near foe -> its arm, opened -> him -> fleam -> his fist.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), { hy, f, smooth, INK } = K;
+// Open Every Vein, "Fleam" (live repair 2026-12-22). A butcher's cutting room by day: sawdust, a knife rack, a block; two sides of meat tied over an oak rail behind HIM alone. Close on the duelist: the brass-cased fleam in his near fist,
+// its stub cutter wet -> it has just opened the near foe's forearm from wrist to elbow, and that foe grips the arm with its other hand; the foe behind already clutches its opened neck, its cleaver sunk. Anchor: the fist with the fleam.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), D5 = require('../parts_du5'), F5 = require('../parts_fix5'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('du_open_every_vein', { land: [560, 200] }), L = [560, 118], lit = '#cfe0da'; U.slaughterhouse(C, { L });
-  for (const [x, h, m, d, s] of [[330, 330, 1, 0.62, 3], [960, 350, -1, 0.7, 6]]) { U.meatHook(C, [x, 66], 44, 0.8); U.carcass(C, [x - 4 * m, 112], h, m, { dim: d, seed: s }); } for (const x of [430, 716, 1070]) U.meatHook(C, [x, 128 + (x % 50)], 44, 1);
-  const F2 = { spine: [[1040, 660], [1032, 540], [1022, 430], [1024, 360], [1046, 292]], k: 0.98, face: -1, head: -14, L, lit, eyes: 'wide', seed: 8, glow: 0.3, near: { sh: [1070, 380], el: [1100, 484], wr: [1010, 352], hand: 'fist' }, nearTop: true }; PV.halo(C, [1030, 300], 230, 0.3, '#c8dcd4'); PV.cloak(C, F2); U.runs(C, [[988, 364, 60, 5], [1006, 374, 116, 7], [1026, 370, 78, 5.5], [1044, 360, 42, 4]]); PV.foeHand(C, [1012, 354], [-0.75, -0.6], 0.96, { type: 'fist', col: '#0c0908', rim: '#b8ccc4', op: 0.9 });
-  const F1 = { spine: [[852, 720], [846, 580], [822, 460], [806, 390], [804, 318]], k: 1.16, face: -1, head: 4, L, lit, eyes: 'wide', seed: 4, glow: 0.3, shadow: false }; PV.halo(C, [800, 260], 280, 0.35, '#c8dcd4'); const M = PV.cloak(C, F1);
-  // its arm, flung up across it, laid open from the wrist to the elbow
-  const sh = [786, 440], el = [660, 494], wr = [596, 336]; PV.sleeve(C, sh, el, wr, 1.22, { col: M.col, rim: M.rim, op: 0.9, hand: 'open', drop: 20, lw: 3.4 });
-  const p = t => U.L2(el, wr, t); U.rent(C, [[p(0.02)[0] + 8, p(0.02)[1] - 6], [p(0.35)[0] - 6, p(0.35)[1]], [p(0.7)[0] + 6, p(0.7)[1]], [p(1)[0] + 2, p(1)[1] + 6]], 15, [], { seed: 5, lit, flap: 0 }); U.runs(C, [[p(0.78)[0] + 14, p(0.78)[1] + 6, 60, 5], [p(0.5)[0] + 16, p(0.5)[1] + 6, 120, 7], [p(0.24)[0] + 14, p(0.24)[1] + 4, 170, 8], [p(0.1)[0] + 8, p(0.1)[1] + 4, 96, 6]]);
-  const o = { at: [70, 772], scale: 2, hide: ['rapier', 'dagger'] }, g0 = [394, 446], a = -26, R = U.fit(C, 'duelist', { torso: 12, head: 0, cape: 6 }, o, { n: g0, f: [-90, 560], aimN: a }); K.lit(C, () => R.draw(), { dx: 6, dy: 5, rim: '#dcece4' });
-  const T = U.fleam(C, g0, a, 236, { k: 1.12, sd: -1 }); A.gobs(C, [[T.tip[0] + 20, T.tip[1] - 22, 8, -0.9, 1.7], [T.tip[0] + 6, T.tip[1] - 52, 5, -1.2, 1.6], [T.tip[0] + 44, T.tip[1] - 34, 4, -0.6, 1.4]], { body: '#a01c12', lite: '#ff9a80', deep: '#3a0605' }); U.runs(C, [[T.end[0] - 26, T.end[1] + 20, 54, 7]]); R.top(['hand_n']);
+  const C = hy.card('du_open_every_vein', { land: [560, 200] }), L = [596, 112], lit = '#cfe0da'; F5.butcherRoom(C, { L });
+  F5.meatRail(C, -30, 330, 44, [[30, 330, 1, 0.8, 3], [292, 300, -1, 0.7, 6]]); F5.corbel(C, 330, 44); F5.knifeRack(C, 374, 128, 132); F5.chopStump(C, 556, 512, 130, 90);
+  const F2 = { spine: [[1012, 640], [1008, 540], [1002, 440], [1004, 380], [1016, 322]], k: 0.84, face: -1, head: -10, L, lit, eyes: 'wide', seed: 8, glow: 0.3 }; PV.halo(C, [1000, 300], 230, 0.35, '#c8dcd4'); const M2 = Y.foe(C, F2.spine, F2.k, -1, F2);
+  M2.cleaver([1050, 400], [1096, 462], [1082, 506], 112, 1, 0.86); D5.limb5(C, M2, [966, 404], [936, 486], [984, 388], 0.84); U.runs(C, [[976, 384, 60, 5], [992, 392, 112, 6.5], [1010, 388, 74, 5]]); PV.foeHand(C, [984, 386], [0.62, -0.78], 0.8, { type: 'fist', col: '#0c0908', rim: '#b8ccc4', op: 0.9 });
+  const F1 = { spine: [[836, 720], [830, 580], [808, 460], [794, 390], [792, 318]], k: 1.12, face: -1, head: 4, L, lit, eyes: 'wide', seed: 4, glow: 0.3, shadow: false }; PV.halo(C, [790, 260], 280, 0.35, '#c8dcd4'); const M = PV.cloak(C, F1);
+  const sh = [774, 440], el = [660, 494], wr = [596, 336]; PV.sleeve(C, sh, el, wr, 1.22, { col: M.col, rim: M.rim, op: 0.9, hand: 'open', drop: 20, lw: 3.4 });
+  const p = t => U.L2(el, wr, t); U.rent(C, [[p(0.16)[0] + 8, p(0.16)[1] - 6], [p(0.4)[0] - 4, p(0.4)[1]], [p(0.7)[0] + 6, p(0.7)[1]], [p(1)[0] + 2, p(1)[1] + 6]], 15, [], { seed: 5, lit, flap: 0 }); U.runs(C, [[p(0.78)[0] + 14, p(0.78)[1] + 6, 60, 5], [p(0.5)[0] + 16, p(0.5)[1] + 6, 90, 7], [p(0.24)[0] + 14, p(0.24)[1] + 4, 118, 7]]);
+  // its other arm comes across and grips the cut one below the elbow
+  D5.limb5(C, M, [866, 436], [850, 568], [722, 502], 1.12, { hand: 'fist' });
+  const o = { at: [118, 772], scale: 2, hide: ['rapier', 'dagger'] }, g0 = [444, 428], a = -26, R = U.fit(C, 'duelist', { torso: 12, head: 0, cape: 6 }, o, { n: g0, f: [-42, 560], aimN: a }); K.lit(C, () => R.draw(), { dx: 6, dy: 5, rim: '#dcece4' });
+  const T = U.fleam(C, g0, a, 184, { k: 0.98, sd: -1 }); A.gobs(C, [[T.tip[0] + 16, T.tip[1] - 26, 7, -0.9, 1.7], [T.tip[0] + 2, T.tip[1] - 54, 4.4, -1.2, 1.6]], { body: '#a01c12', lite: '#ff9a80', deep: '#3a0605' }); R.top(['hand_n']);
   return C.svg();
 };

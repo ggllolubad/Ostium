@@ -1,0 +1,4 @@
+# Live cards, SERIOUS and RESTAGE from the audit. Rules as live_repairs.md.
+bm_trade_places | (Trade Places) SERIOUS - Right foe's near arm (left of its hood) ends in a smooth rounded stub with no hand. Draw the forearm and a hand, or tuck the arm wholly under the robe.
+bm_step_up | (Step Up) SERIOUS - The Bulwark's gripped forearm is see-through (the window shows) and its hand is only a few white strokes. Draw forearm, cuff and hand solid beyond the Billman's grip: this is the card's whole idea.
+bm_the_schiltron | (The Schiltron) SERIOUS - The rear men are ghosts: one is an empty glowing outline, others stop at the chest, all without arms or legs. Draw fewer (five or six), every one whole and solid. - Upper right bill starts in a man's face; other bills have no haft or hands. Give each a haft and a grip. - Upper foe is tiny and hangs in the field. Larger, feet on the ground.

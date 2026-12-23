@@ -19,9 +19,9 @@ module.exports = () => {
   for (const t of [0.3, 0.55, 0.8]) C.raw(`<path d="M${f(E[0] + (Dn[0] - E[0]) * t)},${f(E[1] + (Dn[1] - E[1]) * t)}l0,${f(62 - 32 * t)}" stroke="#1a0f08" stroke-width="2" opacity="0.6"/>`);
   { const t = [6, -9], up = p => [p[0] + t[0], p[1] + t[1]]; C.cel(D([Fh, E, Dn, up(Dn), up(E), up(Fh)], true), '#b08a60', { w: 3.5, tone: 0.05, hatch: 0 }); C.cel(D([Cn, Dn, up(Dn), [Cn[0] + 9, Cn[1] - 2]], true), '#a98660', { w: 3.5, tone: 0.05, hatch: 0 }); }
   // him, sitting up: hips on the coffin's floor
-  const rim = t => [B[0] + (Cn[0] - B[0]) * t, B[1] + (Cn[1] - B[1]) * t], far = t => [E[0] + (Dn[0] - E[0]) * t, E[1] + (Dn[1] - E[1]) * t], gN = rim(0.52), gF = far(0.62);
-  const R = W.him(C, { torso: 14, head: -8 }, { at: [372, 540], scale: 1.02, rot: -4, hide: ['bedroll', 'thigh_n', 'shin_n', 'foot_n', 'thigh_f', 'shin_f', 'foot_f'] }, { n: { to: [gN[0] - 6, gN[1] - 20], len: 1.45, bend: 1 }, f: { to: [gF[0], gF[1] - 14], len: 1.45, bend: 1, grip: 4 } });
-  const cp = 'dl' + C.id_(); C.def(`<clipPath id="${cp}"><rect x="0" y="0" width="1120" height="${f(B[1] + hw - 8)}"/></clipPath>`); C.raw(`<g clip-path="url(#${cp})">`); R.draw({ near: false }); C.raw('</g>');
+  const rim = t => [B[0] + (Cn[0] - B[0]) * t, B[1] + (Cn[1] - B[1]) * t], far = t => [E[0] + (Dn[0] - E[0]) * t, E[1] + (Dn[1] - E[1]) * t], gN = rim(0.64), gF = far(0.76);
+  const R = W.him(C, { torso: 14, head: -8 }, { at: [372, 540], scale: 1.02, rot: -4, hide: ['bedroll', 'thigh_n', 'shin_n', 'foot_n', 'thigh_f', 'shin_f', 'foot_f'] }, { n: { to: [gN[0] - 6, gN[1] - 20], len: 1.45, bend: 1 }, f: { to: [gF[0] + 4, gF[1] + 6], len: 1.5, bend: 1 } });
+  const cp = 'dl' + C.id_(); C.def(`<clipPath id="${cp}"><rect x="0" y="0" width="1120" height="${f(B[1] + hw - 8)}"/></clipPath>`); C.raw(`<g clip-path="url(#${cp})">`); R.draw({ near: false }); C.raw('</g>'); Q4.unlit(() => R.top('f', ['hand']));
   // the near walls: head-end plank, the slanted shoulder plank, the long side
   const wall = (a, b, col, sh) => { C.cel(D([a, b, dn(b), dn(a)], true), col, { w: 5, shadow: D([[a[0], a[1] + hw * 0.84], [b[0], b[1] + hw * 0.84], dn(b), dn(a)], true), sh: `rgba(20,10,4,${sh})`, hatch: 0.22, tone: 0.16, light: D([a, b, [b[0], b[1] + 9], [a[0], a[1] + 9]], true), li: 'rgba(255,236,200,0.22)' });
     C.raw(`<path d="M${f(a[0])},${f(a[1] + hw * 0.5)}L${f(b[0])},${f(b[1] + hw * 0.5)}" stroke="#1a0f08" stroke-width="2.4" opacity="0.75"/>`);
@@ -30,9 +30,9 @@ module.exports = () => {
   // the rim's top face, with the holes and splinters where the lid's nails tore out
   const th = [WW * kx * 0.1, -WW * ky * 0.1], in_ = p => [p[0] + th[0], p[1] + th[1]];
   C.cel(D([A, B, Cn, in_(Cn), in_(B), in_(A)], true), '#b8946a', { w: 3.5, tone: 0.05, hatch: 0 });
-  for (const t of [0.08, 0.26, 0.74, 0.94]) { const p = [B[0] + (Cn[0] - B[0]) * t + 3, B[1] + (Cn[1] - B[1]) * t - 3]; C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="3.4" ry="2.4" fill="#140a06"/><path d="M${f(p[0] - 5)},${f(p[1] - 1)}l-4,-9l5,6zM${f(p[0] + 4)},${f(p[1] - 2)}l6,-8l-1,8z" fill="#c9a77c" stroke="#140a06" stroke-width="1.2"/>`); }
+  for (const t of [0.08, 0.26, 0.84, 0.95]) { const p = [B[0] + (Cn[0] - B[0]) * t + 3, B[1] + (Cn[1] - B[1]) * t - 3]; C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="3.4" ry="2.4" fill="#140a06"/><path d="M${f(p[0] - 5)},${f(p[1] - 1)}l-4,-9l5,6zM${f(p[0] + 4)},${f(p[1] - 2)}l6,-8l-1,8z" fill="#c9a77c" stroke="#140a06" stroke-width="1.2"/>`); }
   // his near arm in one piece, shoulder to rim, the fingers over it
-  R.top('n', ['upper', 'fore'], true); G2.overEdge(C, [gN[0], gN[1] - 8], 90, 1.2);
+  Q4.unlit(() => R.top('n', ['upper', 'fore'])); G2.overEdge(C, [gN[0], gN[1] - 8], 90, 1.2);
   // pulled nails on the floor
   for (const [x, y, an] of [[846, 560, 24], [930, 540, -150], [1040, 566, 200]]) P.at(C, [x, y], an, 1, C2 => { C2.cel(poly([[0, -2.5], [30, -1.2], [30, 1.2], [0, 2.5]]), '#8a8e94', { w: 2.5, tone: 0, rough: false }); C2.raw('<circle cx="0" cy="0" r="5" fill="#9a9ea4" stroke="#140a06" stroke-width="2"/>'); });
   return C.svg();

@@ -9,7 +9,7 @@ module.exports = () => {
   { const k = 0.84, M0 = { rim: lit }; BM.foeLeg(C, M0, [256, 520], [236, 582], [130, 592], 178, k * 0.86); BM.foeLeg(C, M0, [312, 520], [404, 512], [398, 588], 8, k * 0.9);
     const M = Y.foe(C, [[276, 560], [268, 516], [274, 482], [288, 452], [296, 436]], k, 1, { L, lit, seed: 8, eyes: 'none', shadow: false, w: [92, 94, 92, 92, 42] }); Z.robeOver(C, M, [288, 520], [404, 506], [212, 578], [412, 562], { lit });
     M.arm([332, 466], [410, 470], [450, 414], 'open'); M.sword([222, 470], [138, 500], [90, 448], 254, 118, 9); C.raw('<path d="M196,436C198,414 212,398 236,394L276,404L270,452L212,456Z" fill="#0e0907"/>'); Z.line(C, [[146, 471], [158, 478], [176, 486]], 3.4, lit, 0.9); Z.spaulder(C, [222, 462], 0.92, 1, 6, { lit }); }
-  const R = W.him(C, { torso: 14, head: 2 }, { at: [906, 378], scale: 0.86, mirror: true, feet: { n: [1030, 552], f: [776, 556] } }, { n: { to: [700, 216], len: 1.45, bend: 1, grip: 60, maxBend: 100 }, f: { to: [706, 30], len: 1.5, bend: -1 } });  R.shadow(598); F2.noFists(C, R, () => R.draw());
+  const R = W.him(C, { torso: 14, head: 2 }, { at: [906, 378], scale: 0.86, mirror: true, feet: { n: [1030, 552], f: [776, 556] } }, { n: { to: [692, 206], len: 1.45, bend: 1, grip: 60, maxBend: 100 }, f: { to: [706, 30], len: 1.5, bend: -1 } });  R.shadow(598); F2.noFists(C, R, () => R.draw());
   // the door comes down steep, held by its two long edges
   const P = Z.door(C, [[704, 48], [742, 150], [308, 302], [270, 200]], [4, 26], { L, seed: 11, bands: [0.1, 0.5, 0.9], hits: [[0.4, 0.3, 0.09]] });
   { const a = P(0, 0.045), b = P(1, 0.17); overEdge(C, [a[0], a[1] + 2], 70, 1.05); overEdge(C, [b[0] + 4, b[1] + 24], 250, 1.05); }

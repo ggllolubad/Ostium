@@ -307,3 +307,21 @@ du_red_hands	tilt 0 outside attack 2..8, clamped
 du_hanging_day	tilt 0 outside attack 2..8, clamped
 du_heading_stroke	tilt 0 outside attack 2..8, clamped
 du_heavy_sentence	tilt 0 outside attack 2..8, clamped
+du_close_the_measure	tilt 0 outside attack 2..8, clamped
+du_close_the_measure	tilt 0 outside attack 2..8, clamped
+du_hanging_day	tilt 0 outside attack 2..8, clamped
+du_heading_stroke	tilt 0 outside attack 2..8, clamped
+du_heading_stroke	anatomy: ankle_f turned -53 degrees from rest (allowed -50..50)
+du_heavy_sentence	tilt 0 outside attack 2..8, clamped
+du_mercy_stroke	tilt 0 outside attack 2..8, clamped
+du_mercy_stroke	anatomy: ankle_n turned -55 degrees from rest (allowed -50..50)
+du_mercy_stroke	anatomy: ankle_f turned -71 degrees from rest (allowed -50..50)
+du_forked_blade	tilt 0 outside attack 2..8, clamped
+du_measure_the_neck	tilt 0 outside attack 2..8, clamped
+du_square_tip	tilt 0 outside attack 2..8, clamped
+du_square_tip	anatomy: ankle_f turned -57 degrees from rest (allowed -50..50)
+du_make_an_example	tilt 0 outside attack 2..8, clamped
+du_let_the_fever_out	head 411,36,494,142 not wholly in the window
+du_open_guard	head 504,41,560,121 not wholly in the window
+du_the_endless_measure	anatomy: ankle_f turned -70 degrees from rest (allowed -50..50)
+du_hanging_day	tilt 0 outside attack 2..8, clamped

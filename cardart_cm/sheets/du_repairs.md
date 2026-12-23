@@ -75,3 +75,13 @@ du_square_tip | RESTAGE: the blade widening toward us reads as an obelisk with a
 du_measure_the_neck | bow-legged callipers: legs curve out and in again to the tips, big hinge and scale, handle through the fist and out below (a Y on a fist = a slingshot); tips just either side of the NECK, not the shoulders
 du_next_in_line | guard and grip in at the left; blade lies flat on the bench, his other hand holds it down; fingers wrap the file's handle; file seated in one clean notch, both walls seen
 du_carry_out_the_sentence | rear arm; mill on a bank with a reflection, moved clear of blade and guard; blood on the blade a ragged smear that wraps the edge and drips
+### ALL THE REST (after m5 and m6), one finisher. Elbows: never an outlined disc at the joint (sawn log, doll's joint): ONE continuous sleeve, rounded outer corner, two or three folds inside the bend.
+du_close_the_measure | raised arm as ONE dark sleeve, solid from collar to cuff, same cloth as the other arm (see also ROUND 4 above)
+du_drink_and_dance | sword arm the same; the ponytail ends in a clear tapering tip
+du_hundred_touches | see ROUND 4 above (the dwarf); slits a third longer
+du_slip_and_cut | the pale vertical band across the dagger forearm (light behind the cape's edge showing on the arm): gone, only a thin rim on the outer edge
+du_closing_whirl | the thin pale line left of the right foe's haft, above and below the fist: delete
+du_quick_hands | lower glove's cuff centred on the forearm, same angle
+du_foul_blood | the wound = an open slit in torn cloth, not an oval with a highlight; both ropes thin out, twist and break into the drops, no blunt jagged ends
+du_opened_seam | stuffing = soft uneven lumps of wool bulging from the slit, inner shading, a few loose threads, no fans; the cleaver wrist solid black between fist and cuff
+du_telltale | (arm done) blood on the axe: a thin smear along the edge, one or two short runs (now a tongue); boot prints greyer

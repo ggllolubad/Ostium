@@ -172,3 +172,63 @@ bm_long_days_work	CLEAN	CLEAN
 bm_force_the_haft	CLEAN	CLEAN
 bm_sweep_the_line	FIX	FIX - Both forearms come from the near shoulder; the far one has none. Bring the far arm across the chest from its own shoulder. - Swing trail ends well away from the blade. Lead it into the blade's edge.
 bm_shoulder_check	FIX	FIX - His shoulder does not touch the foe: shock lines, but a gap between. Drive the shoulder plate into the foe's chest. - The robed hero stands with knees bent as if on a chair (same part as Road Warden). Straighten.
+bm_trade_places	SERIOUS	SERIOUS - Right foe's near arm (left of its hood) ends in a smooth rounded stub with no hand. Draw the forearm and a hand, or tuck the arm wholly under the robe.
+bm_rivermans_habit	CLEAN	CLEAN
+bm_hauled_to_judgement	FIX	FIX - Hero's front fist sits on the haft with no forearm to it: a gap of haft and wall between fist and chest. Show the far forearm running from elbow to cuff below the haft.
+bm_drag_down	CLEAN	CLEAN
+bm_the_long_gaff	FIX	FIX - Hook lies on the shield's face over the top rim and catches nothing (same as Bill and Hook). Put its point behind the rim, shield tipping toward him. - Rear elbow is cut by the left edge. Move him in.
+bm_gaff_wound	FIX	FIX - Haft vanishes at the shoulder plate, and the rear fist below it lies on the plate, holding nothing that can be seen. Run the haft over the plate and through the fist to the butt. - Blood strands are straight bars with ball ends. Thin them, let them sag and break into drops.
+bm_unhorse	CLEAN	CLEAN
+bm_over_the_top	FIX	FIX (+ grip) - Blade lies on the near foe's hood and hides its tip: looks like it strikes the wrong foe. Raise the bill, or lower that foe, for a clear gap. - Tall foe has no arms and reads as a post. Give it raised hands or a weapon.
+bm_lead_by_the_nose	FIX	FIX - Foe's near fist lies on its other forearm, not on the pole. Bring the pole in front of that arm and through both fists.
+bm_hold_the_rank	CLEAN	CLEAN (finish: axe shadow is cut by the lintel)
+bm_soak_and_hold	FIX	FIX - Only one hand is on the bill: the far arm folds up behind his neck and its hand is never seen, while the middle of the haft crosses him unheld. Bring the far fist onto the haft at the belt.
+bm_catch_and_drag	CLEAN	CLEAN
+bm_through_the_gap	CLEAN	CLEAN
+bm_fishermans_knot	FIX	FIX - The knot is built of short bars with closed round ends: reads as sausages, and cannot be followed. Draw one continuous rope, over and under, every end hidden beneath a turn. - Pastel lumps on rope, hook and stone read as sweets. Make them grey barnacles or remove.
+bm_shield_and_spear	FIX	FIX (+ wrist) - Haft runs across the FRONT of the Bulwark's arm and chest, as if pinning him. Lay it over his shoulder plate, or behind him. - His fist is closed beside the shield's edge, not holding it. Wrap the fingers round the edge or a strap.
+bm_shove_back	FIX	FIX - Foe's chest is see-through between spike and blade (water and snow show), so it looks cut in two. Fill solid, lay frost on top.
+bm_net_and_bill	CLEAN	CLEAN
+bm_reel_in	FIX	FIX - Hook lies on the shield's face over the rim and catches nothing (as The Long Gaff). Point behind the rim. - Foe's axe is cut by the top edge. Lower it.
+bm_into_the_press	FIX	FIX - Waiting foes at the bottom hide each other's faces with their own fists and read as one black lump. Two foes, spaced, weapons to the side of the hoods. - The purple strip from hook to hand explains nothing. Remove it, or make it plainly a stole round the dragged foe's shoulders. - The dragged foe's hem, legs and the candles run together. Clear the candles off the legs.
+bm_hooked	CLEAN	CLEAN
+bm_cover	FIX	FIX - Foe's lower forearm closes in a round end laid over its own fingers: reads as a stump with a fist behind it. Taper the forearm into the wrist, whole fist in front.
+bm_second_wind_for_two	FIX	FIX - The two fallen foes read as slugs or sacks: no legs, tiny hoods. Use the lying foe with hood, arm and boots (as in Catch and Drag).
+bm_their_fight_is_mine	FIX	FIX - The three reflected foes have mitten stubs for hands, weapons standing on them. Draw small fists round the handles. - The lantern bearer at the left is a headless piece of coat: nobody can tell who it is. Show the face, or leave only the fist and lantern.
+bm_borrowed_thorns	FIX	FIX - The briar round the bill turns in hard corners and stands off the steel: reads as bent wire or a paper clip. Round, tight turns touching haft and blade.
+bm_lean_in	FIX	FIX (+ grip, very wide here) - Billman's far upper arm is a board with a rounded free end beside his chest. Seat it under the shoulder and mail. - His front boot fades to nothing. Draw it solid. - Foe's sword is cut by the top edge. Lower it.
+bm_wide_swing	CLEAN	CLEAN
+bm_steady_them	FIX	FIX (+ wrist) - Same board-like far upper arm, its round end lying on top of the mail. Seat it under the shoulder.
+bm_two_as_one	FIX	FIX (+ grip) - The bill's front half starts from a cut end in the middle of his chest, and no front hand holds it. One straight haft, far fist on it before the chest. - Foe's axe is cut by the top edge. Lower it.
+bm_feed_the_line	FIX	FIX - The crossbow is a long tube at the eye with no bow arms: reads as a gun or telescope. Turn it so the bow shows as a clear crosspiece with its string. - The gorget reads as a scallop shell or bib. Plain plate collar round the neck.
+bm_hack	FIX	FIX - He stabs with the spike; the blade cuts nothing. Bring the blade's edge down into the ice. - Foe's axe is cut by the top edge. Lower it.
+bm_hold_them_up	FIX	FIX - Flames on the roof beams are a row of separate drops, some clear of the beam: read as candles. Join them at the base along the timber. - Billman's front shin and boot are see-through. Fill solid.
+bm_ease_their_burden	FIX	FIX - The purple stream is a dark smear over his arm and reads as a scarf. Lift it clear of the arm, lighter, leaving her and entering his chest. - Her front hand dissolves into loose white finger strokes. Draw it whole. - A lantern is hidden behind the bill's blade; bits of ring and frame stick out. Move it to clear wall.
+bm_step_up	SERIOUS	SERIOUS - The Bulwark's gripped forearm is see-through (the window shows) and its hand is only a few white strokes. Draw forearm, cuff and hand solid beyond the Billman's grip: this is the card's whole idea.
+bm_take_the_front	CLEAN	CLEAN
+bm_crack_the_shell	CLEAN	CLEAN
+bm_the_schiltron	SERIOUS	SERIOUS - The rear men are ghosts: one is an empty glowing outline, others stop at the chest, all without arms or legs. Draw fewer (five or six), every one whole and solid. - Upper right bill starts in a man's face; other bills have no haft or hands. Give each a haft and a grip. - Upper foe is tiny and hangs in the field. Larger, feet on the ground.
+bm_brothers_in_the_line	CLEAN	CLEAN
+bm_over_two_shoulders	FIX	FIX - Foe's left forearm has a round closed end with fingertips behind it (same part as Cover). Taper to a wrist, whole hand in front. - The Duelist's turned face is blank, with no eye or beard: reads as a mask. Add brow, eye and beard, or turn the head fully away.
+bm_rotate	FIX	FIX - Bulwark's near forearms are snow-coloured, see-through. Fill with steel. - He holds a bar with two steel lumps: reads as a hammer. Show the door's top edge with some of its face and planks. - Lower foe's axe haft runs into its hood and the head is cut by the bottom edge. Move it out and up. - A stray brown wedge with a white corner lies beside each foe's hood. Remove.
+bm_batter	CLEAN	CLEAN
+bm_grindstone	CLEAN	CLEAN
+bm_sundering_blow	FIX	FIX - Haft runs across the hero's face and hides both eyes. Raise it above the brim. - The foe wears the cross-faced great helm (as in Stab Through the Gap): reads as our own Bulwark. Black hood above the split breastplate.
+bm_drag_over_the_rocks	CLEAN	CLEAN
+bm_two_rank_sweep	CLEAN	CLEAN
+bm_gatebreaker	FIX	FIX - The king's hand shows four fingers and no thumb, and the flying plates cover the palm and half the blade: a muddle at card size. Add the thumb, fewer plates, palm and point in clear view. - The gate is hardly broken, so the name does not read. Tear a wide gap in the bars.
+bm_breaking_wheel	FIX	FIX - Swing trail wipes out the middle foe's shoulder and chest, so its axe arm hangs loose. Pass the trail behind it, or draw arm and chest solid over it. - Left foe's open hand is a white outline with no fill. Fill black. - A shield shard lies on the left foe's face. Move it clear.
+bm_shatterpoint	FIX	FIX - The flying shoulder plate reads as a beetle or a helmet. Smaller, curved, with its strap and hollow side showing. - Foe's axe is cut by the top edge. Lower it.
+bm_hoarfrost_edge	CLEAN	CLEAN
+bm_feed_them_the_point	FIX	FIX (+ grip, very wide here) - Foe's axe is cut by the top edge. Lower it. - Arrow stops short of its own wound; the blood hangs below it by itself. Sink the shaft, start the blood there.
+bm_notch_the_edge	FIX	FIX (heavy) - Filing arm ends at the shoulder in a big rounded free end laid over the plate: a board, not an arm. Seat it under the shoulder plate. - File crosses the flat of the blade; the notches are on the edge above it. Set the file in a notch, filings falling from there.
+bm_splinter_their_line	FIX	FIX (+ wrist) - Foes' whole hems show below the water lines, so they hover on the water. End the robes at the waterline. - Second foe's axe is cut by the top edge. Lower it.
+bm_shatter_the_guard	FIX	FIX - Foe's left forearm has a round closed end with fingertips behind it (same part as Cover). Taper to a wrist, whole hand in front.
+bm_shell_breaker	CLEAN	CLEAN
+bm_rime_splitter	CLEAN	CLEAN
+bm_peel_the_plate	FIX	FIX - Only one hand is on the bill: the haft stops at his chest and the far fist is never seen (as Soak and Hold). Haft straight through, far fist on it. - The peeled plate reads as a beetle or a helmet (as Shatterpoint). Show its hollow side and keep it against the arm it leaves.
+bm_into_their_reach	FIX	FIX (+ grip) - Hook lies on the shield's face over the rim and catches nothing (as The Long Gaff). Point behind the rim.
+bm_bill_overhead	FIX	FIX - Far hand is only a cuff behind the haft, no fingers. Bring the fingers round the front.
+bm_wall_and_wedge	FIX	FIX (+ wrist) - Haft passes in FRONT of the Bulwark's hips and his door, so the wall protects nothing. Run it over the door's top or past its edge. - Near foe's hand on its belly is faint outline only. Fill black, clear fingers.
+bm_tarred_edge	FIX	FIX - Tar and fire hide the blade: reads as a torch or a burning ham. Keep blade, hook and beak outlined in steel, tar only along the edge. - Flames are separate drops standing on the haft. Join them at the base, rising from the tar.
+bm_hook_the_shield	CLEAN	CLEAN

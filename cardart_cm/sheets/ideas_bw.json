@@ -56,10 +56,10 @@
  "bw_hold_the_line": "One of the two pillars at a bridge gate has fallen, and he stands on its empty plinth with his door upright, as tall and square as the one still standing, while a crowd with blades waits at the far end.",
  "bw_interpose": "In a library gallery he steps between a foe and the elementalist: the thrown spear stands in his door with its point through before his helm, and his other arm is held out across them.",
  "bw_over_the_rim": "Seen from the ground in front of his door: he rises over its top edge under a storm sky, one gauntlet on the rim, his mace drawn back over his shoulder.",
- "bw_shield_rim": "Close up, one gauntlet over his door's edge and the other through its strap, he drives its bare iron end into a foe's raised axe arm, and the forearm breaks over it as the axe flies off.",
+ "bw_shield_rim": "Both arms behind his levelled door, one hand in its strap, he drives its iron-bound end into a foe's raised arm, and the axe flies off into the dark.",
  "bw_still_standing": "In a burnt orchard full of arrows, more of them in the door strapped to his back, he is bowed but on his feet, one palm on a charred trunk and an arm pressed to his wounded ribs.",
  "bw_unbroken": "In a roofless hall he stands beside an empty throne split in two, both gauntlets on his door, which has one great fresh crack that stops short of the foot.",
- "bw_penitents_blow": "By one candle in a dim apse he bows his helm and folds his gauntlets, and the iron-thorned prayer beads wound through his fingers draw thin blood.",
+ "bw_penitents_blow": "By one candle in a dim apse he bows his helm with his gauntlets pressed together, and iron-thorned prayer beads wound twice round them draw thin blood.",
  "bw_bloodied_oath": "By the altar candles his gauntlet closes on the bare iron edge of his door, and blood runs down the planks past the marks carved in them.",
  "bw_spiked_boss": "In an inn yard he slams his door forward and the great spike on its iron boss goes through a foe's shield and stops a hand from its breast.",
  "bw_draw_their_eyes": "Under a church bell tower at evening he beats the ring handle of his door with the mace; dust and rooks fly, and all four foes in the yard have turned to look at him.",
@@ -69,7 +69,7 @@
  "bw_sanctuary": "He fills the lit doorway of a snowed church with a hand on each jamb, the oracle and the duelist close behind him, and two foes stopped outside.",
  "bw_vanguard": "In a sea cave he leads the duelist and the oracle through thigh-deep water toward the foes, door first, mace up, a wave breaking along the door's foot.",
  "bw_spiteful_guard": "A big forged caltrop with one bloody point stands on wet cobbles; the foe who trod on it limps away past the foot of his door.",
- "bw_windward_shield": "On a cliff path in a blizzard he braces his back against his door, snow packed hard on its far side, and the duelist huddles in the still air before him.",
+ "bw_windward_shield": "In a mountain blizzard he braces his snow-packed door against the wind, and an ally shelters in the still air behind it.",
  "bw_hold_through_the_night": "On a snowy hilltop, under a sky that runs from sunset to full night, he and his door stand as one dark shape, snow to the knees, a small horn lantern burning on the door's hook.",
  "bw_the_anvil": "His door lies across a great anvil with his shoulder under the other end; a foe's hammer comes down on it and the iron head bursts in two.",
  "bw_hedge_of_spikes": "At dusk in a war camp the company stands behind a breast-high hedge of sharpened stakes while he swings the mace overhead to drive in the last one.",
@@ -86,7 +86,7 @@
  "bw_the_ledger_of_wounds": "In black rain the old scars on his door glow red behind him, and the mace that has gathered their light comes down on a foe's hood and knocks it off its feet.",
  "bw_shatter_the_line": "Three foes stand frozen in a row of ice blocks on a castle moat: his swung door has burst the first, is cracking the second where its rim lands, and the third is still whole.",
  "bw_rake_of_thorns": "By torchlight he drags his barbed forearm across a foe's painted shield, and five uneven trenches open in the wood behind the barbs.",
- "bw_scourged_back": "In a barrack room at first light he sits with his back to us, old healed scars pale across it, one open hand on the crown of his helm on its stand.",
+ "bw_scourged_back": "In a barrack room the empty back plate of his armour stands on its stand, its steel crossed with old lash marks, his helm on the bench beside it.",
  "bw_break_the_ice": "On a frozen river among birches he drives the rimed edge of his door down into the ice, and the rift it opens tips two armed foes into the black water.",
  "bw_brittle": "His mace has only touched the middle of a foe's frozen breastplate and it breaks like a window from that point, a piece of it falling out.",
  "bw_frostbite_bash": "In a hailstorm on a heath he holds his door over his head for a roof while the biggest hailstone of all comes down and crushes a foe's hood sideways.",
@@ -99,5 +99,5 @@
  "bw_barbed_haft": "On a candlelit work table his fist is closed on a mace whose haft is wound with a barbed iron strap; the lowest barbs have cut through his glove and it bleeds.",
  "bw_barbs_left_in": "On a river path he wrenches his barbed forearm up out of a foe's shoulder, dragging its cloak out in long folds; one barb snaps, two have broken off and stay in.",
  "bw_crown_of_iron_thorns": "A crown of wound iron rods and welded barbs lies on a folded red cloth on a chapel altar in window light, one barb wet and its blood run down to the stone.",
- "bw_scar_tissue": "His great helm hangs on a broken post on the castle wall at sunset, dented and welded, with one bright new cut and blood run from under its rim."
+ "bw_scar_tissue": "His great helm stands alone on the coping stone of a castle wall at sunset, dented and welded, with one bright new cut and blood run from under its rim."
 }

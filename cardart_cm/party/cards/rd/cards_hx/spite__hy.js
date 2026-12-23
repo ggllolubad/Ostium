@@ -3,11 +3,12 @@
 // Anchor: the pail going over at her foot. Layers: yard -> foe, boots -> her -> milk -> pail -> her kicking leg, arms.
 const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), H = require('../parts_hx3'), J = require('../parts_hx4'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('spite', { land: [470, 500] }), lit = '#fff0cc'; J.dairyYard(C);
-  H.shade(C, 222, 596, 170); const M = Y.foe(C, [[206, 594], [206, 494], [206, 386], [222, 290], [256, 238]], 1.08, 1, { L: [560, 60], lit, eyes: 'wide', seed: 4, rimW: 4, head: 14, shadow: false }); M.arm([244, 334], [330, 402], [388, 340], 'open'); M.arm([158, 338], [92, 420], [66, 340], 'open', true);
-  J.bootToe(C, [196, 598], 1, 0.95); J.bootToe(C, [270, 602], 1, 1.05);
-  const o = { at: [812, 420], scale: 1.04, mirror: true, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 4, head: -16, skirt: 22, foot_n: -40 }, o, { n: [900, 372], f: [668, 330], feet: { n: [648, 500], f: [836, 606] } }); H.shade(C, 840, 608, 90); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit });
-  const P = H.pail(C, [592, 520], 176, 140, 68), mk = J.milkOut(C, P, 250, 590); J.milkTongue(C, mk, 588);
+  const C = hy.card('spite', { land: [470, 500] }), lit = '#fff0cc'; J.dairyYard(C); J.churn(C, [1052, 452], 0.9);
+  const g = 570; H.shade(C, 222, g, 170); const M = Y.foe(C, [[226, g - 6], [226, g - 104], [226, 374], [242, 280], [276, 228]], 1.06, 1, { L: [560, 60], lit, eyes: 'wide', seed: 4, rimW: 4, head: 20, shadow: false }); M.arm([264, 324], [350, 392], [408, 330], 'open'); M.arm([178, 328], [116, 410], [92, 336], 'open', true);
+  J.bootToe(C, [192, g + 2], 1, 1.05); J.bootToe(C, [276, g + 4], 1, 1.2);
+  const o = { at: [820, 402], scale: 1.04, mirror: true, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 4, head: -16, skirt: 22, foot_n: -20 }, o, { n: [950, 402], f: [636, 268], feet: { n: [668, 482], f: [850, 588] } }); H.shade(C, 856, 590, 90); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit });
+  const P = H.pail(C, [624, 470], 157, 140, 68, { inside: '#4a3a22' }); J.milkOut(C, P, 170, g + 16); J.milkLap(C, [212, g + 6], 40, { seed: 3 }); J.milkLap(C, [302, g + 8], 46, { seed: 8 });
   R.top(['thigh_n', 'shin_n', 'foot_n']);
+  J.greenLips(C, R, -12, 1.04, true); J.armSores(C, R, 1.04);
   return C.svg();
 };

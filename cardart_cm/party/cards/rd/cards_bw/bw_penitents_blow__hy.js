@@ -1,14 +1,15 @@
 'use strict';
 // Penance (id bw_penitents_blow; batch bw-A, redrawn 2026-12-22, repaired the same day). A dim apse at night, one candle on the altar's end at his side. Very close: he has bowed his helm and laid his gauntlets together before his breast ->
-// a string of iron prayer beads, each with its thorns, runs between the fingers and over the back of one hand, and he has shut them on it -> where a thorn has gone in between the plates, thin blood runs down. Nobody else there. Anchor: the clasp. Light from the left, from the candle.
-// Layers: apse, candle -> him from the front (helm, throat, breast) -> outer fingers -> the string -> inner fingers -> crossed thumbs -> blood.
+// one string of iron prayer beads, each with its thorns, is wound twice round both hands, and he presses them together on it -> blood runs down from the thorns. Nobody else there. Anchor: the hands. Light from the left, from the candle.
+// We see the hands three-quarter: little-finger edges to us, thumbs at his chest. Layers: apse, candle -> him from the front -> soft shadow -> forearms -> the string's turns behind -> hands -> its turns in front -> blood.
 const K = require('../r2kit'), B2 = require('../parts_bm2'), Z = require('../parts_bw5'), F2 = require('../parts_fix2'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('bw_penitents_blow', { land: [600, 400] }), c = [614, 452], k = 1.16; Z.candleApse(C, { at: [146, 486], h: 236 });
+  const C = hy.card('bw_penitents_blow', { land: [600, 400] }), c = [642, 442], k = 1.2; Z.candleApse(C, { at: [146, 486], h: 236 });
   B2.rigged(C, () => Z.frontBulwark(C, [612, 282], 1.52, { rest: true, lit: '#ffd8a0' }), { lit: '#ffc880', dx: -5, dy: 4, k: 1.0 });
-  Z.soft(C, c[0] + 16, c[1] + 24, 280, 180, 0.72);
-  // the string: out from between two fingers of the lit hand, over its back and round; again from between the dark hand's fingers
-  let A1, B1, Q; B2.rigged(C, () => { Q = F2.prayerHands(C, c, k, { weave: (q, m, i) => { if (m < 0 && i === 1) A1 = F2.thornString(C, [q(-22, -84), q(-34, -46), q(-54, -4), q(-74, 40), q(-88, 58)], 11.5, 33, { aim: j => [20, 60, 70, 170][j % 4] }); if (m > 0 && i === 1) B1 = F2.thornString(C, [q(22, -58), q(36, -28), q(58, 8), q(86, 36)], 11.5, 33, { aim: j => [170, 110, 80][j % 3] }); } }); }, { lit: '#ffd090', dx: -5, dy: 4, k: 1.08, wob: 2 });
-  for (const [t, l, w] of [[A1[2].tips[0], 92, 5.4], [B1[1].tips[0], 96, 5]]) Z.redRuns(C, [[t[0], t[1] - 2, l, w]]);
+  C.raw(`<ellipse cx="${c[0]}" cy="${c[1] + 20}" rx="230" ry="190" fill="#000" opacity="0.42" style="filter:blur(46px)"/>`);
+  // one string of beads, wound twice round both hands: its turns at the back first, the hands, then the turns across the front
+  let Q; const L = []; B2.rigged(C, () => { Q = F2.prayerTurned(C, c, k, { behind: q => { for (const e of [[q(40, 6), q(54, 26), q(44, 50)], [q(-94, 14), q(-106, 32), q(-94, 50)], [q(40, 66), q(56, 86), q(46, 106)], [q(-92, 74), q(-108, 92), q(-96, 112)]]) F2.thornString(C, e, 11, 30, { aim: i => 190 + i * 150 }); } }); }, { lit: '#ffd090', dx: -5, dy: 4, k: 1.08, wob: 2 });
+  for (const [q, o] of [[[Q(-95, 26), Q(-60, 40), Q(-14, 46), Q(24, 38), Q(46, 26)], 0], [[Q(-96, 88), Q(-60, 101), Q(-12, 107), Q(26, 99), Q(48, 86)], 2]]) L.push(F2.thornString(C, q, 13, 38, { aim: i => [84, 262, 96, 278, 88][(i + o) % 5] }));
+  const low = b => b.tips.reduce((a, t) => t[1] > a[1] ? t : a); for (const [a, b, l, w] of [[0, 1, 44, 9], [0, 2, 96, 11], [0, 3, 36, 8], [1, 1, 50, 9]]) { const e = low(L[a][b]); F2.drip(C, [e[0], e[1] - 6], l, w, a * 5 + b, { fall: 0 }); }
   return C.svg();
 };

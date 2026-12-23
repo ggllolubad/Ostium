@@ -14,7 +14,7 @@ const g = [696, 272], ha = 167; let M; const R = W.him(C, { torso: -32, head: 22
   }
   R.shadow(598); R.draw();
   // the hook goes round behind the foe's forearm, inside the wide sleeve: the arm is dragged out and up, its cloth bunched in the crook, the beak's point out through it in front
-  { const Q = F3.hedgeHook(C, g, ha, -1, 1), w = Q(262, 6); F3.sleeveArm(C, M, [272, 380], [424, 462], [w[0], w[1] + 2], Q); F3.hedgeHook(C, g, ha, -1, 1, { part: 'tip' }); R.top('n', ['hand']); }
-  { const P = Z.door(C, [[1026, 126], [1108, 146], [1100, 580], [1016, 596]], [-22, 4], { L: [400, 200], seed: 5 }), p = P(0, 0.385); overEdge(C, [p[0] - 21, p[1] + 3], 4, 1.05); }
+  { const Q = F3.hedgeHook(C, g, ha, -1, 1), w = Q(272, 6); F3.sleeveArm(C, M, [272, 380], [424, 462], [w[0], w[1] + 2], Q); F3.hedgeHook(C, g, ha, -1, 1, { part: 'tip' }); R.top('n', ['hand']); }
+  { const P = Z.door(C, [[1026, 126], [1108, 146], [1100, 580], [1016, 596]], [-22, 4], { L: [400, 200], seed: 5 }), p = P(0, 0.385); F3.overEdge(C, [p[0] - 21, p[1] + 3], 4, 1.05); }
   return C.svg();
 };
