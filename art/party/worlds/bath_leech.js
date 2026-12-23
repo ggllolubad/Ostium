@@ -43,7 +43,7 @@ function bathLeech() {
 
   f.bone('seg_1'); { const s = [[50, 790], [44, 779], [50, 763], [66, 744], [86, 735], [106, 744], [120, 760], [136, 772], [142, 782], [138, 790], [96, 793]]; f.part(s, flesh(f, p, { maxShade: 9 })); clip(f, s, () => { for (const [x0, x1] of [[56, 70], [70, 79], [88, 90], [104, 100], [120, 109], [132, 118]]) { const q = [[x0, 791], [lerp([x0], [x1], 0.45)[0], 777], [x1, 748]]; f.stroke(q, 3, p.dd, { op: 0.65 }); f.stroke(q.map(z => add(z, [5, 0])), 2.4, p.l, { op: 0.55 }); } }); f.line([[48, 789], [66, 792], [96, 793], [126, 792], [140, 789]], 3.4, INK); }
   // ---- what has happened to it
-  f.bone('seg_3'); { const c = B.at(ix[3] + 3, 0.35); sore(f, [add(c, [-22, -4]), add(c, [-6, -12]), add(c, [14, -9]), add(c, [24, 2]), add(c, [8, 9]), add(c, [-12, 8])], sk, { dir: [1, 0.1], amp: 4 }); peel(f, add(c, [-14, 6]), add(c, [12, 7]), 44, sk, { lean: -4 }); }
+  f.bone('seg_3'); { const c = B.at(ix[3] + 3, 0.35); sore(f, [add(c, [-8, -30]), add(c, [7, -34]), add(c, [15, -14]), add(c, [12, 10]), add(c, [2, 20]), add(c, [-9, 6]), add(c, [-13, -14])], sk, { dir: [0.1, 1], amp: 4 }); peel(f, add(c, [-9, 10]), add(c, [11, 11]), 40, sk, { lean: -6 }); }
   f.bone('seg_2'); blister(f, [[196, 690, 8], [210, 684, 5], [184, 700, 4.5]], sk);
   f.bone('seg_4'); { const c = B.at(ix[5] - 1, 0.5); blister(f, [[c[0], c[1], 7], [c[0] + 9, c[1] + 10, 5]], sk); }
   // the bangle, sunk in a waist of its own making
