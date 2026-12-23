@@ -24,3 +24,16 @@ no rendering, seconds per figure). tmp/motion/post.py --write <key> repairs doub
 - Slag Slave: the chain from hand to collar ends in the air when the arm swings (reads as a loose chain).
 Not faulty: keepers (small angles), folk (walk, sweep), Tidewarden, Anvil Titan, Talos, Storm-Catcher, Coke-Heaver, Sparkblind Smith, Siren,
 Salamander, Rimeburnt Thrall, Crypt Rats (both), Wreck Crab, Blight Snails, Best Families, Firstbreaker, Simmering Matron, Stilt Hall.
+
+# Day shift, 2026-12-23 (foefixA): Drowned, Foundry, Baths, Pits, Mire
+Tools: `python3 /home/claude/team/pz.py -s 0.8 <key> ...` every clip at its worst frame from the work tree, no import, about 3 s a foe. `python3 /home/claude/team/take.py <key> ...` puts a
+GitHub final together whole (a hand-over holds only CHANGED files: after a local cut the rest in your tree are drafts; mixed rigs look like missing rims).
+## Why elbows tore
+side(J, d, r) ends a piece in a half round past the joint. r must be HALF THE LIMB'S WIDTH there. limb2 uses 1.5 times that: two square corners at every sharp bend. `kit_foefix.limbR` = limb2
+with the right cut, a soft root (o.root) and an inner outline that turns where the two halves meet (a sharply bent arm drew a loop across itself). Used by Smith, Talos, Arc Smith, Nymph, Lapdog, Miner, Burner, Boy, Tender, Wire Drawer.
+## New set keys (scripts/motion_player.gd)
+floor_free [bones left alone at the floor], kneels (no sinking pelvis), no_lean (something on wheels stands beside it), tips {prop: working end}, tether {chain: {to, end}} (made fast at both ends),
+clip key off_floor (a hovering foe lands when it dies). dyn "plumb" for kettles, "upright"-like springs for flames. A pole that would pierce the floor takes the nearest turn that clears it and keeps to that side.
+## Cured
+Warden's kelp and Tender's kettle hang; Burner's flame burns upright (own bone); Hurrier's tub stays level and chained; Anchor Brute's chain passes behind his chest; Pit Boy keeps his sack;
+Grasping Deep's cut end; Bellringer's rope; Flier family lands; Abbess, Wire Drawer, Guild Warden sets.

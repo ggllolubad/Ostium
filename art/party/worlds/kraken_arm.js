@@ -53,7 +53,7 @@ function graspingDeep() {
 
   // ---- the forearm: one outline from the water to the wrist
   // its + side in this file is the back edge (screen-left as built, away from the light), - the lit front edge
-  const TT = tube([[404, 1372], A0, M, Wr, hF([[40, 0]])[0]], [440, 420, 330, 226, 236], { curve: true, bq: [[1, 0.35, 0.06, 0.5], [2, 0.96, 0.02, 0.1]], bp: [[1, 0.7, 0.1, 0.5], [2, 0.7, 0.05, 0.2]], steps: 12 });
+  const TT = tube([[404, 1400], A0, M, Wr, hF([[40, 0]])[0]], [440, 420, 330, 226, 236], { curve: true, bq: [[1, 0.35, 0.06, 0.5], [2, 0.96, 0.02, 0.1]], bp: [[1, 0.7, 0.1, 0.5], [2, 0.7, 0.05, 0.2]], steps: 12 });
   const T0 = { S: TT.S, poly: TT.poly, at: (t, v) => TT.at(t, -v), band: (a, b, u, v, m) => { const q = w => t => -(typeof w === 'function' ? w(t) : w); return TT.band(a, b, q(u), q(v), m); } };
   const drawArm = () => { const d = f.part(T0.poly, look(SK, { cast: false })); clip(f, d, () => {
     const c = SK, g = (p, w, op = 0.75) => { const q = p.map(v => T0.at(...v)); f.stroke(q, w, c.d, { op }); f.stroke(q.map(v => add(v, [w * 0.12, 0])), w * 0.35, c.dd, { op: op * 0.6 }); f.stroke(p.map(v => T0.at(v[0], v[1] - 0.08)), w * 0.6, c.l, { op: op * 0.6 }); };
