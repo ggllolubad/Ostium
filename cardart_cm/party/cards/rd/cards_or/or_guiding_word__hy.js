@@ -16,6 +16,8 @@ module.exports = () => {
   const a = [752, 334], b = [500, 282], g = [668, 304], R = Q.seer(C, { at: [862, 604], scale: 1.42, mirror: true, torso: 6, head: 2, lit: { dx: 5, dy: 5, rim: '#fff0c8' } }, { n: { to: g, hand: 'fist', abs: -106 }, f: { to: [574, 338], hand: 'cup', abs: 200, dir: [0, 1] } });
   // his far hand carries the bell from below, thumb up over it; the near fist closes round the tube: fingers over the front, their ends gone over its top edge
   const top = [[560, 262], [620, 284], [650, 290], [672, 295], [694, 302], [740, 316]], cl = `M${top.map(p => p.map(v => v.toFixed(1)).join(',')).join('L')}L1200,316V700H400V262Z`;
-  HL(C, 0, () => R.wrap(() => { R.arm('f'); R.body(); N.speakHorn(C, a, b, 54, { bend: 14 }); VZ.digit(C, [[611, 344], [606, 322], [596, 307]], 11, 8.4, { col: '#b4a48c', ink: 3 }); clip(C, cl, () => R.arm('n')); }));
+  void cl; const kn = 'M400,330L640,330L650,317L668,313L684,316L700,324L712,336L1200,340V700H400Z';
+  HL(C, 0, () => R.wrap(() => { R.arm('f'); R.body(); N.speakHorn(C, a, b, 54, { bend: 14 }); VZ.digit(C, [[611, 344], [606, 322], [596, 307]], 11, 8.4, { col: '#b4a48c', ink: 3 }); clip(C, kn, () => R.arm('n')); // the near hand from the knuckles down; then its fingers, across the front and over the tube's top edge, and the thumb against it from below
+    VZ.digit(C, [[650, 351], [637, 338], [629, 323]], 8.4, 6.6, { col: '#b4a48c', ink: 3 }); for (const q of [[[696, 326], [697, 312], [692, 300]], [[682, 321], [682, 307], [677, 295]], [[667, 319], [667, 304], [662, 290]], [[653, 321], [652, 304], [647, 287]]]) VZ.digit(C, q, 8.2, 6.8, { col: '#b4a48c', ink: 3, nail: false }); }));
   return C.svg();
 };

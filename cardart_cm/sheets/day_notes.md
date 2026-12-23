@@ -13,3 +13,6 @@
 - Ironbound (bw_pine_and_iron): the reviewer twice asks for bare iron on the hoops: NOT done, this is the picture Cole named as the standard; only its two foes were touched.
 - To hand out, m137 rows: 1 du_blade_wheel, 3 du_condemned, 6 bm_ease_their_burden, 8 pv_ash_on_the_wind, 11 pv_kill_shot, 13 du_open_guard, 15 bm_two_as_one, 16 bw_k_scourge, 19 du_close_the_measure, 21 du_the_headsmans_round, 22 pv_pursuivants_writ, 23 bm_shatterpoint, 25 du_let_the_fever_out, 26 bw_bleed_for_them, 28 du_closing_whirl
 - FULL-SIZE LOOK, Oracle complete (all her cards): the rest sound.
+- FULL-SIZE LOOK, World and shared (27): sound. To check at 3x: w_barrow_burial_axe, scratches on the blade (none may be a rune).
+- FULL-SIZE LOOK, Elementalist (64 cards not in a builder's hands, one version each): sound but for: el_glass_halo (pale pink halo lines over the Bulwark's own arms: halo behind the whole figure only).
+- HERO, for Cole: one of the small signs on the Elementalist's hem is a cross in a ring (seen in el_ring_turn, el_strike_the_ring, el_steady_nerves, el_cascade). FAULTS bars that sign on shields. Heroes are not changed here without his word: asked in for_cole.md.

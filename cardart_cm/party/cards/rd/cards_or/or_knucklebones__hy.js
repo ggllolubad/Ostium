@@ -24,7 +24,7 @@ module.exports = () => {
   const fx = 300, fy = 516; C.raw(`<ellipse cx="${fx + 6}" cy="${fy + 4}" rx="150" ry="13" fill="#0c0406" opacity="0.7" ${SOFT}/>`);
   const Lm = { rim: '#ffb478' }; B.foeLeg(C, Lm, [fx - 34, 410], [fx - 42, 450], [fx - 46, fy - 26], 2, 0.8); B.foeLeg(C, Lm, [fx + 40, 410], [fx + 58, 446], [fx + 66, fy - 22], 2, 0.86);
   const M = Y.foe(C, [[fx + 4, 470], [fx - 2, 392], [fx - 2, 304], [fx + 14, 214], [fx + 34, 168]], 0.98, 1, { L: [612, 366], lit, eyes: 'open', seed: 7, head: 26, rimW: 4, glow: 0.34, shadow: false, near: { sh: [fx + 60, 246], el: [fx + 118, 322], wr: [fx + 184, 264], hand: 'open', drop: 0 } });
-  Q.foeAxe(C, M, [fx - 52, 236], [fx - 146, 222], [fx - 138, 142], 0.98, -112, 84, { W: 66, sd: 1, back: 78 });
+  Q.foeAxe(C, M, [fx - 52, 236], [fx - 142, 246], [fx - 146, 172], 0.98, -112, 84, { W: 66, sd: 1, back: 78 });
   // the bones, bouncing: each with the knock of dust where it last struck and the path it took
   const dust = (x, y, k) => { C.raw(`<ellipse cx="${x}" cy="${y}" rx="${70 * k}" ry="${10 * k}" fill="#0c0406" opacity="0.6" ${SOFT}/>`); for (const [a, b, z] of [[-52, -6, 18], [-34, -14, 15], [48, -7, 19], [30, -14, 13], [66, -3, 12]]) C.raw(`<ellipse cx="${x + a * k}" cy="${y + b * k}" rx="${z * k}" ry="${z * 0.6 * k}" fill="#f0c8a0" opacity="0.6" ${SOFT}/>`); for (const [a, l] of [[-155, 40], [-128, 30], [-52, 32], [-24, 42]]) { const t = a * U.D2; line(C, [[x + Math.cos(t) * 46 * k, y + Math.sin(t) * 22 * k], [x + Math.cos(t) * (46 + l) * k, y + Math.sin(t) * (22 + l) * k]], 3 * k, '#ffe0b0', 0.75); } };
   const arc = (q, w) => C.raw(`<path d="${A.ribD(q, [0.5, w * 0.4, w * 0.75, w], 30, 0, 3)}" fill="#fff0cc" opacity="0.42"/>`);
