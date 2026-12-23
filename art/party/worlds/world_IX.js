@@ -1804,7 +1804,7 @@ module.exports = {
   heroes: [
     { key: 'barrow_king', name: 'The Barrow King', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: barrowKing },
     { key: 'barrow_thane', name: 'Barrow Thane', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: barrowThane },
-    { key: 'rot_witch', name: 'Rot Witch', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: rotWitch },
+    { key: 'rot_witch', name: 'Rot Witch', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: require('./rot_witch').rotWitch },
     { key: 'barrow_draugr', name: 'Barrow Draugr', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: draugr },
     { key: 'frostbitten_leper', name: 'Frostbitten Leper', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: leper },
     { key: 'mould_wight', name: 'Mould Wight', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: mouldWight },
