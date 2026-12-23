@@ -8,3 +8,8 @@
 - FULL-SIZE LOOK, Duelist (1120 px, the last 40): sound but for: du_turn_of_the_wrist (flying sword's tip on the top edge); du_st_elmos_fire (flame on his sword cut by the top edge); du_give_ground (pale jagged fish-tail shape, the stream's end behind the log at 690,410); du_staunch (wound: rounder, slanting, ragged)
 - FULL-SIZE LOOK, Vessel (sheets 0 to 27, 56 cards): sound but for: ve_double_spit (two big flames are the same drawing twice, stiff as tents: different heights, curved tips); ve_shelter (hailstones fine; one stone cut by the top edge is fine)
 - Vessel, sheets 28 to 43 (31 cards): sound but for: ve_six_rays (the lightning ray is two crossing zigzags = a chain of diamonds, and its hit a stick man: one crooked bolt with short twigs, take18-style hit)
+- FULL-SIZE LOOK, Oracle (sheets 0 to 16, 34 cards): sound but for: or_knucklebones (foe's axe touches the top edge), or_scarlet_line (blood up the robe is one straight red spear: thinner, broken, rounder source)
+- 23 Dec: LM (Billman builder) paused in its list of fifteen small cures (bw_barbed_plate ... du_staunch); resume it by message. At most FOUR builders at once (Cole).
+- Ironbound (bw_pine_and_iron): the reviewer twice asks for bare iron on the hoops: NOT done, this is the picture Cole named as the standard; only its two foes were touched.
+- To hand out, m137 rows: 1 du_blade_wheel, 3 du_condemned, 6 bm_ease_their_burden, 8 pv_ash_on_the_wind, 11 pv_kill_shot, 13 du_open_guard, 15 bm_two_as_one, 16 bw_k_scourge, 19 du_close_the_measure, 21 du_the_headsmans_round, 22 pv_pursuivants_writ, 23 bm_shatterpoint, 25 du_let_the_fever_out, 26 bw_bleed_for_them, 28 du_closing_whirl
+- FULL-SIZE LOOK, Oracle complete (all her cards): the rest sound.

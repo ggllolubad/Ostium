@@ -1049,3 +1049,14 @@ el:el_scatter_ink@water
 el:el_turn_the_page@fire
 el:el_hold_the_breath@fire
 bw:bw_breath_of_the_north
+bw:bw_the_scourged_hand
+ve:ve_warm_breath
+ve:ve_mantle
+ve:ve_feretory
+ve:ve_last_log
+ve:ve_tip_the_bowl
+ve:ve_second_mouthful
+sh:aff_fleet
+pv:pv_set_the_pavise
+pv:pv_wet_the_kindling
+pv:pv_cleansing_rain

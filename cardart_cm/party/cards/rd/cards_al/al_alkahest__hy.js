@@ -3,7 +3,7 @@
 // his arm right out over it and pours from a squat lead-stoppered flask -> the solvent has eaten a ragged hole clean through the iron, its edges
 // gone thin, melted metal running off its lower lip, and behind the hole there is nothing left but the foe itself. The foe bends back, eyes wide.
 // Layers: sky, merlons, wall walk -> foe -> eaten breast -> shield with its hole -> foe's fist on the rim -> pour -> him -> flask -> his fist.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M4 = require('../parts_al4'), A5 = require('../parts_al5'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M4 = require('../parts_al4'), A5 = require('../parts_al5'), Y1 = require('../parts_aly'), { hy, f, smooth, INK } = K;
 const Y = '#e8f08a', YL = '#fbffd8', YD = '#8a9a2c';
 module.exports = () => {
   const C = hy.card('al_alkahest', { land: [640, 200] }), L = [480, 60], lit = '#e8dcb8', r = PV.rng11(5);
@@ -29,8 +29,7 @@ module.exports = () => {
   // what runs off its lower lip
   { const lip = [3, 4, 5, 6, 7, 8].map(i => hole[i]); A.meltRopes(C, [[4, 80, 30], [5, 128, 40], [6, 70, 30], [7, 108, 36]].map(([i, l, z]) => ({ p: [hole[i][0], hole[i][1] + 2], L: l, w: z })), { col: '#59625f', rim: '#0e1210', lite: YL, seed: 6, lw: 2, join: smooth([...lip.map(p => [p[0], p[1] - 5]), ...lip.slice().reverse().map((p, i) => [p[0], p[1] + 9 + (i % 2) * 5])], true, 0.8) }); C.raw(`<path d="${smooth(lip.map(p => [p[0], p[1] - 4]), false)}" stroke="${YL}" stroke-width="3" fill="none"/>`); }
   // the foe's fist over the shield's edge
-  { const g = Q(0.95, 0.42); A5.foeArm(C, M, [872, 372], [912, 470], [g[0] + 12, g[1] + 12], 0.92, { hand: 'fist', r: [36, 31, 22], lw: 4, rim: lit, col: '#15100c' }); }
-  PV.gripFist(C, Q(0.95, 0.42), [0.35, 1], 0.92, { col: '#15100c', rim: lit, op: 0.85 });
+  { const g = Q(0.74, 0.7); Y1.foeBend(C, [884, 356], [962, 446], [g[0] + 26, g[1] - 4], 0.94, { rim: lit, col: '#15100c' }); PV.gripFist(C, g, [0.35, 1], 0.96, { col: '#15100c', rim: lit, op: 0.9 }); }
   // him: right in, arm out over the shield
   const m = [672, 208], pu = [0.46, 0.888], o = { at: [358, 440], scale: 1.12, hide: ['flask', 'apron'] }, gp = [m[0] - pu[0] * 42, m[1] - pu[1] * 42], nk = Math.atan2(pu[1], pu[0]) * 57.3, R = M4.man(C, { torso: 26, head: -10, thigh_n: 14, thigh_f: -34, shin_f: 22, shin_n: 8 }, { ...o, fore: [1, 1.3], lit: { dx: 5, dy: 3, rim: lit } }, { n: { to: gp, grip: nk + 180 }, f: { to: [574, 132], hand: 'under', turn: -4, fore: [0.75, 1.05] } });
   
@@ -38,8 +37,9 @@ module.exports = () => {
   // the flask: squat, thick glass, its lead stopper hanging by a wire; what is in it glows a sick yellow
   const dir = [m[0] - gp[0], m[1] - gp[1]], a = Math.atan2(dir[1], dir[0]) * 180 / Math.PI + 90, Ld = Math.hypot(...dir), T = 34, u = [dir[0] / Ld, dir[1] / Ld], base = [m[0] - u[0] * 158, m[1] - u[1] * 158];
   PV.halo(C, [base[0] + u[0] * 60, base[1] + u[1] * 60], 110, 0.45, Y);
-  A.glassVessel(C, base, a, [[0, 40], [14, 58], [50, 64], [84, 50], [104, 27], [146, 24], [158, 32]], { tint: '#d8dc90', far: '#4a5020', rimDark: '#23260c', lite: '#ffffff', w: 4, inside: C2 => { C2.raw(`<path d="M-80,-40Q0,-74 80,-96V-200H-80Z" fill="${Y}" opacity="0.75" transform="rotate(0)"/><path d="M-80,-44Q0,-78 80,-100" stroke="${YL}" stroke-width="5" fill="none"/>`); for (let i = 0; i < 12; i++) C2.raw(`<circle cx="${f((r() - 0.5) * 80)}" cy="${f(-70 - r() * 60)}" r="${f(2 + r() * 4)}" fill="none" stroke="${YL}" stroke-width="2"/>`); } });
-  R.put({ arms: 'n' });
+  A.glassVessel(C, base, a, [[0, 40], [14, 58], [50, 64], [84, 50], [104, 27], [146, 24], [158, 32]], { tint: '#d8dc90', far: '#4a5020', rimDark: '#23260c', lite: '#ffffff', w: 4, inside: C2 => { // the glass is tilted, what is in it is not: a level top, everything below it gathered at the neck
+    const lv = 46; C2.raw(`<g transform="rotate(${f(-a)})"><rect x="-120" y="${lv}" width="240" height="180" fill="${Y}" opacity="0.8"/><rect x="-120" y="${lv + 34}" width="240" height="160" fill="${YD}" opacity="0.4" filter="url(#soft)"/><ellipse cx="14" cy="${lv}" rx="62" ry="7" fill="${YL}" stroke="${YD}" stroke-width="2.4"/>`); for (let i = 0; i < 11; i++) C2.raw(`<circle cx="${f(8 + (r() - 0.3) * 56)}" cy="${f(lv + 14 + r() * 48)}" r="${f(2 + r() * 3)}" fill="none" stroke="${YL}" stroke-width="2"/>`); C2.raw('</g>'); } });
+  R.put({ arms: 'n' }); Y1.bright(C, () => R.put({ arms: 'n' }), 1.4, [gp[0] - 60, gp[1] - 50, 100, 96]);
   // the pour: thin at the lip, running to the hole's top, thick and slow
   const top = hole[15]; A.liquidBody ? 0 : 0; const pts = [[m[0] + 4, m[1] + 2], [m[0] + 26, m[1] + 16], [m[0] + 38, m[1] + 48], [top[0] - 4, top[1] + 6]]; { const q = PV.curve(pts, 30), U = [], V = []; q.forEach((p, i) => { const t = i / 30, z = 4 + 7 * Math.sin(t * 5 + 0.4) * 0.35 + 5 * t; U.push([p[0] - z, p[1]]); V.unshift([p[0] + z, p[1] + 2]); }); const d = smooth([...U, ...V], true, 0.8); C.raw(`<path d="${d}" fill="${YD}" stroke="#2c300c" stroke-width="5"/><path d="${d}" fill="${Y}"/><path d="${smooth(U.slice(2, 26).map(p => [p[0] + 4, p[1]]), false)}" stroke="#ffffff" stroke-width="2.6" fill="none"/>`); }
   // thin fumes off the bite

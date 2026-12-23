@@ -1,0 +1,20 @@
+'use strict';
+// Six Rays. On a spur of rock over the morning mist he lifts a gilded sun disc in both hands; six shafts leave it, wide apart, each another course: each strikes one of the six foes round him.
+// Anchor: the disc. Layers: sunrise, mist -> ledges -> foes -> shafts, hits -> spur -> him -> disc -> his hands.
+const K = require('../r2kit'), PV = require('../parts_pv'), EL = require('../parts_el2'), E6 = require('../parts_el6'), M = require('../parts_ve4'), V = require('../parts_ve4a'), B = require('../parts_ve5'), C6 = require('../parts_ve6'), F9 = require('../parts_ve9'), H = require('../parts_ve11'), X = require('../parts_fxb'), { hy } = K;
+module.exports = () => { const C = hy.card('ve_six_rays', { land: [560, 90] }), lit = '#ffdf98', D = [560, 84], R0 = 46; F9.sunSpur(C, {});
+  F9.crag(C, [[-20, 402], [60, 392], [140, 400], [156, 424], [160, 470], [174, 496], [268, 497], [282, 514], [284, 640], [-20, 640]], { seed: 5, col: '#6a5a5c', lx: 1 }); F9.crag(C, [[1140, 396], [1080, 388], [990, 394], [958, 408], [946, 446], [916, 470], [900, 640], [1140, 640]], { seed: 8, col: '#6a5a5c' });
+  F9.crag(C, [[-20, 590], [120, 584], [300, 572], [420, 580], [700, 578], [860, 570], [1000, 582], [1140, 588], [1140, 650], [-20, 650]], { seed: 12, col: '#5c4e52', cuts: 14, lx: 1 });
+  const shaft = (c, h, sd) => { const u = [h[0] - D[0], h[1] - D[1]], l = Math.hypot(...u); F9.courseBeam(C, c, [D[0] + u[0] / l * (R0 + 20), D[1] + u[1] / l * (R0 + 20)], h, 8, 34, { seed: sd }); };
+  [['frost', [98, 262]], ['fire', [384, 412]], ['water', [704, 412]], ['toxin', [904, 420]], ['lightning', [1040, 262]]].forEach(([c, h], i) => shaft(c, h, i + 4)); shaft('void', [232, 372], 9);
+  const FO = [[[80, 404], 250, 1, 'frost', 3], [[368, 590], 300, 1, 'fire', 4], [[724, 590], 300, -1, 'water', 6], [[908, 600], 304, -1, 'toxin', 7], [[1058, 398], 240, -1, 'lightning', 8], [[222, 500], 226, 1, 'void', 5]];
+  // each takes it its own way: hand before the eyes, sword up, sword over the head, thrown back with the hand out, sword aside, reeling
+  const LEAN = [[0, 0, -6, -14, -20], [0, 0, -6, -14, -20], [0, 0, 4, 10, 16], [0, 3, 10, 22, 36], [0, 0, -6, -14, -20], [0, -2, -8, -18, -30]], FG = FO.map(([p, Ht, s, c, sd], i) => ({ F: B.foe(C, p, Ht, s, { bend: LEAN[i].map(v => v * Ht / 300), head: [-8, -8, 8, 12, -8, -20][i], L: D, lit, eyes: 'wide', seed: sd, far: null }), c, H: Ht, s, p }));
+  FG.forEach(({ F, H: Ht, s, p }, i) => { const k = Ht / 300, q = (x, y) => [p[0] + s * x * k, p[1] - y * k], sw = (e, w, a) => F.sword(F.sh(1), e, w, a, 92 * k, 7 * k), op = (e, w, a, x = {}) => V.foeArm(C, F, F.sh(1), e, w, Object.assign({ open: a, curl: 0.12 }, x), 0.62 * k);
+    [() => op(q(60, 146), q(60, 188), -82, { flip: true }), () => sw(q(56, 118), q(66, 150), -76), () => sw(q(72, 170), q(66, 222), -62), () => op(q(58, 134), q(70, 178), -104), () => sw(q(58, 118), q(74, 150), -110), () => op(q(52, 118), q(66, 86), 62)][i](); });
+  const hits = FG.map(({ F, H, s, p }) => { const q = F.at(17, 0.3); return [q[0], q[1]]; });
+  FG.forEach(({ F, c, H }, i) => { const h = hits[i], u = [h[0] - D[0], h[1] - D[1]], l = Math.hypot(...u), from = [D[0] + u[0] / l * (R0 + 34), D[1] + u[1] / l * (R0 + 34)]; E6.take6(C, c, F, { c: [h[0], h[1] + 60 * H / 300], r: 44 * H / 300 }, { k: 0.8, seed: i + 3 }); B.noWash(C, () => E6.hit6(C, c, h, 46 * H / 300, { dir: u.map(v => v / l), avoid: F.eyesAt, seed: i + 9 })); });
+  F9.crag(C, [[404, 640], [424, 596], [456, 570], [474, 546], [520, 536], [610, 539], [650, 548], [664, 578], [700, 600], [716, 640]], { seed: 6, col: '#7a6864', cuts: 12 });
+  const sc = 0.565, at = [552, 540 - 316 * sc + 6], lt = { dx: 4, rim: '#ffe4a4' }, R = M.monk(C, { torso: -2, head: -10 }, { at, scale: sc, lit: lt }, { n: { to: [D[0] - 33, D[1] + 40], grip: 40, view: 'palm', bend: -1, drop: 30 }, f: { to: [D[0] + 35, D[1] + 38], grip: -42, view: 'palm', bend: 1, drop: 36 } });
+  R.shadow(552, 542, 120); H.crisp(C, () => R.draw(), { k: 1.16 }); F9.sunDisc(C, D, R0, {}); H.crisp(C, () => { R.top('f', ['hand']); R.top('n', ['hand']); }, { k: 1.16 });
+  return C.svg(); };
