@@ -1,0 +1,214 @@
+{
+"key": "sleeper_under_the_hold",
+"source": "worlds/world_VIII_b_sleeper_under_the_hold",
+"scale": 0.6,
+"canvas": [
+1440,
+960
+],
+"ground": 942.0,
+"flip": true,
+"ink": [
+-182.0,
+20.67,
+1824.0,
+961.33
+],
+"full_box": [
+-182.0,
+0.0,
+2006.0,
+961.33
+],
+"bones": {
+"body": {
+"pivot": [
+1260.0,
+900.0
+],
+"parent": null
+},
+"head": {
+"pivot": [
+306.0,
+672.0
+],
+"parent": "body"
+},
+"upperarm": {
+"pivot": [
+553.2,
+558.0
+],
+"parent": "body"
+},
+"forearm": {
+"pivot": [
+508.8,
+70.8
+],
+"parent": "upperarm"
+},
+"hand": {
+"pivot": [
+316.8,
+280.8
+],
+"parent": "forearm"
+},
+"bucket": {
+"pivot": [
+298.8,
+502.8
+],
+"parent": "hand"
+}
+},
+"layers": [
+{
+"name": "00_body",
+"bone": "body",
+"z": 0,
+"pos": [
+224.4,
+214.2
+],
+"size": [
+1538.67,
+746.67
+]
+},
+{
+"name": "01_head",
+"bone": "head",
+"z": 1,
+"pos": [
+-181.8,
+352.8
+],
+"size": [
+582.0,
+608.67
+]
+},
+{
+"name": "02_upperarm",
+"bone": "upperarm",
+"z": 2,
+"pos": [
+429.6,
+21.0
+],
+"size": [
+216.0,
+588.0
+]
+},
+{
+"name": "03_forearm",
+"bone": "forearm",
+"z": 3,
+"pos": [
+276.0,
+21.6
+],
+"size": [
+284.67,
+338.67
+]
+},
+{
+"name": "04_hand",
+"bone": "hand",
+"z": 4,
+"pos": [
+243.6,
+259.2
+],
+"size": [
+154.0,
+264.0
+]
+},
+{
+"name": "05_bucket",
+"bone": "bucket",
+"z": 5,
+"pos": [
+258.0,
+496.8
+],
+"size": [
+74.0,
+189.33
+]
+},
+{
+"name": "06_root",
+"bone": "root",
+"z": 6,
+"pos": [
+-178.2,
+843.6
+],
+"size": [
+2002.0,
+117.33
+]
+},
+{
+"name": "upperarm_rim",
+"bone": "upperarm",
+"z": 1.6,
+"pos": [
+438.67,
+24.0
+],
+"size": [
+117.33,
+201.33
+]
+},
+{
+"name": "forearm_rim",
+"bone": "forearm",
+"z": 1.6,
+"pos": [
+464.67,
+70.67
+],
+"size": [
+96.67,
+168.0
+]
+},
+{
+"name": "forearm_rim2",
+"bone": "forearm",
+"z": 2.6,
+"pos": [
+277.33,
+285.33
+],
+"size": [
+74.67,
+34.0
+]
+},
+{
+"name": "hand_rim",
+"bone": "hand",
+"z": 2.6,
+"pos": [
+279.33,
+258.0
+],
+"size": [
+76.0,
+52.0
+]
+}
+],
+"relit": true,
+"px": 1.5
+}
