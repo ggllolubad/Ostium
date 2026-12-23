@@ -68,6 +68,9 @@ func setup(set_name: String, f: float, seed_phase := 0.0, rig: BoneRig = null) -
 				# (Cole, 2026-12-07: the Weeping Nun's robe turned 40 degrees and jerked about)
 				if set_d.get("floor", []).has(b):
 					continue
+				# a jaw is not laid on the floor like a pole: lifted off it, it went up through the snout (2026-12-23: a dying eel-kin)
+				if String(b) == "jaw" or String(b) == "cope":   # nor is a cope: it flew out like a plank (the Abbess of Salt)
+					continue
 				_long_props[b] = _far_point(rig, String(b))   # may rest on the floor as drawn: it may not go further
 			for b in B:
 				var lo := -INF
@@ -190,7 +193,7 @@ func _resolve_groups(rig: BoneRig) -> void:
 	for b in B:
 		var nm := String(b)
 		if nm.contains("jaw") or nm.contains("chelicera") or nm.contains("mandible") or nm.contains("beak"):
-			jaw.append([nm, _sign(rig, nm, kids)])
+			jaw.append([nm, _jaw_weight(rig, nm, kids)])
 		elif nm == "head" or nm.contains("neck"):
 			head.append([nm, _sign(rig, nm, kids) * (0.6 if nm.contains("neck") else 1.0)])
 		if nm.contains("wing"):
@@ -530,6 +533,16 @@ func _sign(rig: BoneRig, b: String, kids: Dictionary) -> float:
 	var v := Vector2(-d.y, d.x)   # where a clockwise turn sends the tip
 	return 1.0 if v.dot(Vector2(1.0, 0.6)) >= 0.0 else -1.0
 
+## A lower jaw's weight on the "jaw" channel: positive always opens it (2026-12-23). _sign read a jaw drawn hanging open, more
+## than about 30 degrees below the level, as one to be swung toward the foe, which is up: some thirty beasts bit, howled and
+## died with the lower jaw thrown up through the snout. A jaw drawn open has less way left to go, so it opens half as far.
+## Pairs that close from the sides (an antlion's jaws, a spider's chelicerae) keep _sign.
+func _jaw_weight(rig: BoneRig, b: String, kids: Dictionary) -> float:
+	var old := _sign(rig, b, kids)
+	if b != "jaw" or old > 0.0:
+		return old
+	return 0.5
+
 ## Turns a sampled pose's group channels into bone angles (and "spread" into shifts: the parts of a swarm or a
 ## cluster moving out from its centre, or in toward it).
 func _expand(p: Dictionary, gr: Dictionary = {}) -> Dictionary:
@@ -648,6 +661,8 @@ func apply(rig: BoneRig, delta: float) -> void:
 		pose.sq = 0.0
 		pose.b.erase("pelvis")
 	if pose.pel != Vector2.ZERO:
+		if pose.pel.y > 0.0 and act.is_empty() and _robed(rig):
+			pose.pel.y *= 0.4   # nor do the knees fold out through the cloth at every blow taken
 		sh["pelvis"] = sh.get("pelvis", Vector2.ZERO) + pose.pel
 	rig.shifts = sh
 	rig.offset = rig.base_offset + pose.off * rig.ds
@@ -673,6 +688,9 @@ func apply(rig: BoneRig, delta: float) -> void:
 	_floor(rig)
 	if set_d.get("floor_props", false):
 		_floor_props(rig)
+	if _robe_known > 0:
+		_robe_angle = float(rig.angles.get(_robe_bone, 0.0))
+	_tuck_hands(rig, z)
 	rig.z_over = z
 	rig.hide_layers = hide
 	rig.queue_redraw()
@@ -963,10 +981,10 @@ const DYN_PRESETS := {
 	"strap": {"g": 0.35, "z": 0.45, "max": 10.0, "i": 0.5, "f": 3.0},   # packs, satchels, aprons, bedrolls
 }
 const GRAVITY := 2200.0   # rig px per s^2 (a figure is about 400 rig px tall)
-const FOE_DYN := [["cape", ["cape", "cloak", "mantle", "shroud"]], ["hair", ["hair", "beard", "mane", "plume"]],
+const FOE_DYN := [["cape", ["cape", "cope", "cloak", "mantle", "shroud"]], ["hair", ["hair", "beard", "mane", "plume"]],
 	["cloth", ["rag", "banner", "sash", "scarf", "veil", "tassel", "streamer", "ribbon", "robe_back", "tabard"]],
 	["skirt", ["skirt", "apron", "kilt"]],
-	["hang", ["chain", "rope", "lantern", "lamp", "censer", "cage", "bucket", "keys", "sack", "noose", "pendant", "hourglass", "scales", "amulet"]]]
+	["hang", ["chain", "rope", "lantern", "lamp", "censer", "cage", "bucket", "keys", "sack", "noose", "pendant", "hourglass", "scales", "amulet", "rosary"]]]
 
 func _resolve_dynamics(rig: BoneRig) -> void:
 	var B: Dictionary = rig.bones()
@@ -1268,8 +1286,37 @@ func _step_feet(rig: BoneRig, pose: Dictionary, delta: float, hold_steps: bool) 
 		elif stepping < max_steps and f.anchor.distance_to(want) > (STEP_AT * 3.0 if hold_steps else STEP_AT):
 			f.step = {"from": f.anchor, "t": 0.0}
 			stepping += 1
+		if _robed(rig):   # under a robe to the floor the feet go with it: a leg left behind stood outside the hem, cut off at the knee
+			var keep: Variant = rig.angles.get(_robe_bone, 0.0)
+			rig.angles[_robe_bone] = _robe_angle   # where the hem swung to a frame ago
+			var hem: float = (rig.bone_xform(_robe_bone, {}) * Vector2(B[o[0]].pivot[0], (want - pose.off).y)).x - B[o[0]].pivot[0] + want.x
+			rig.angles[_robe_bone] = keep
+			var free_x := 5.0 + 70.0 * maxf(_robe_gap, 0.0)
+			pos.x = clampf(pos.x, hem - free_x, hem + free_x)
 		out[o[0]] = pos - pose.off
 	return out
+
+var _robe_known := 0   # 1 yes, -1 no
+var _robe_bone := ""
+var _robe_angle := 0.0
+var _robe_gap := 0.0   # how far the hem hangs above the floor, as a share of the canvas: a leg shows that much more
+## A foe in a skirt or robe that reaches the floor (2026-12-23: the Weeping Nun's bare shin stood beside her when she was hit).
+func _robed(rig: BoneRig) -> bool:
+	if _robe_known == 0:
+		_robe_known = -1
+		if facing < 0.0:
+			for l in rig.rig.layers:
+				var b := String(l.bone)
+				var gap: float = (rig.ground() - float(l.pos[1]) - float(l.size[1])) / float(rig.rig.canvas[1])
+				if gap > 0.15 or float(l.size[1]) < 0.28 * float(rig.rig.canvas[1]) or not (_matches(b, ["skirt", "robe", "gown", "habit"]) or b == "pelvis" or b == "torso"):
+					continue
+				if not (rig.bones().has("thigh_n") and rig.bones().has("thigh_f")):
+					continue
+				if _robe_known < 0 or gap < _robe_gap:
+					_robe_known = 1
+					_robe_bone = b
+					_robe_gap = gap
+	return _robe_known > 0
 
 # ------------------------------------------------------------------ two-handed holds (2026-12-04)
 const LONG_PROPS := ["staff", "spear", "pole", "hook", "axe", "hammer", "scythe", "sword", "rapier", "halberd", "pike",
@@ -1363,6 +1410,59 @@ func _slid_grip(rig: BoneRig, g: Dictionary, target: Vector2) -> Vector2:
 	var disc := bq * bq - ((base - sh).length_squared() - reach * reach)
 	var t: float = (-bq + sqrt(disc)) if disc >= 0.0 else -bq
 	return base + dir * clamp(t, full * 0.35, full)
+
+## The fingers of a far hand are drawn over what it steadies (a rod across the body, a book) while its arm lies behind the
+## body. Once a foe's swing has carried that hand away from both its drawn place and the other hand, its fingers go back
+## with the arm: they used to float by themselves over the coat or the face (2026-12-23: the Hookline Fisher, the Guild
+## Warden, the Drowned Choirboy).
+var _tuck := {}   # side -> {"names": layers, "z": where they go, "at": hand at rest from the shoulder's bone, "o": from the other hand}
+var _tuck_ready := false
+
+func _tuck_hands(rig: BoneRig, z: Dictionary) -> void:
+	if facing > 0.0 or rig.layer_tex.is_empty():
+		return
+	var B: Dictionary = rig.bones()
+	if not _tuck_ready:
+		_tuck_ready = true
+		for side in ["n", "f"]:
+			var H: String = "hand_" + side
+			var F: String = "forearm_" + side
+			var O: String = "hand_f" if side == "n" else "hand_n"
+			if not (B.has(H) and B.has(F) and B.has("torso")):
+				continue
+			var under := -INF
+			var body := INF
+			for l in rig.rig.layers:
+				var lb := String(l.bone)
+				if lb == F or (lb != H and B.has(lb) and B[lb].parent == H):
+					under = maxf(under, float(l.z))
+			for l in rig.rig.layers:
+				if ["torso", "head", "skirt", "apron"].has(String(l.bone)) and float(l.z) > under:
+					body = minf(body, float(l.z))
+			var names := []
+			for l in rig.rig.layers:
+				if String(l.bone) == H and float(l.z) > body:
+					names.append(l.name)
+			if names.is_empty():
+				continue
+			var ph := Vector2(B[H].pivot[0], B[H].pivot[1])
+			_tuck[side] = {"names": names, "z": under + 0.5, "h": ph, "other": O if B.has(O) else ""}
+	for side in _tuck:
+		var held := false
+		for g in grips:
+			held = held or (String(g.side) == side and _let_go_w() < 0.5)
+		if held:
+			continue
+		var t: Dictionary = _tuck[side]
+		var cache := {}
+		var now: Vector2 = rig.bone_xform("hand_" + side, cache) * (t.h as Vector2)
+		var away: float = now.distance_to(rig.bone_xform("torso", cache) * (t.h as Vector2))
+		if t.other != "":
+			away = minf(away, now.distance_to(rig.bone_xform(String(t.other), cache) * (t.h as Vector2)))
+		if away > 24.0:
+			for n in t.names:
+				if not z.has(n):
+					z[n] = float(t.z)
 
 ## A clip may let the off hand go of a two-handed prop for a while ("let_go": [from, to] as fractions of the clip;
 ## the Pursuivant points or throws with the hand that steadies his crossbow): 1 while it is free, eased in and out

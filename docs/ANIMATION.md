@@ -125,6 +125,19 @@ except thin ink lines. `import_living_ink.py` runs it on every rig it imports. R
 tools/art/limb_dedupe.py [key ...]` (`--dry` lists). `sailor()` in `art/party/worlds/kit_VII_b.js` also cuts a bent
 elbow on its bisector at the source.
 
+Since 2026-12-23 it also knows a beast's legs in numbered bones (`leg_hn_1` > `leg_hn_2`), and clears loose ink beside a joint.
+
+## Redrawn figures in motion (2026-12-23)
+
+- **Joints.** `tools/art/joint_rims.py` lays an ink line under the cut edge of every joint (`<bone>_rim` layers, hidden at rest),
+  so a bent elbow has a contour. `figures_dense.py --redrawn` runs it; by hand: `python3 tools/art/joint_rims.py <key>`.
+- **Jaws** always open downward on a positive `jaw` (`_jaw_weight`), and are not laid on the floor like a pole.
+- **Long robes** (`_robed`): under a hem near the floor the feet go with the robe instead of standing where they were.
+- **Far hands** (`_tuck_hands`): fingers drawn over what they steady go back behind the body once a swing carries the hand away.
+- **Copes** hang like capes; a rosary hangs like a chain. Single corrections (`FIGURE` in `tools/anim/foe_motions.py`): the Grasping Deep's
+  chain is fast at both ends, the Steam Wraith and the Mould-Sitter are rooted, the Weeping Nun's tears fall plumb.
+- When drawing: nothing on a limb's layer that belongs to the floor or to another part (a shadow, a rope that ends on the hip).
+
 ## Rulers (2026-12-04)
 
 All 45 rulers have a set of their own (`tools/anim/ruler_motions.py`), built on their body plan's archetype: the Drowned

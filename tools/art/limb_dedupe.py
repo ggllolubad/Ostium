@@ -24,6 +24,7 @@ Q = 90
 PAIRS = [("upperarm", "forearm"), ("forearm", "hand"), ("thigh", "shin"), ("shin", "foot"),
          ("upperarm", "lowerarm"), ("lowerarm", "hand")]
 COL_TOL = 20      # max channel difference for two pixels to count as the same drawing (matched within a pixel, so WebP noise stays under it)
+CHAIN_R = 0.8     # the disk kept whole round a beast's joint, in limb widths (0.5 for a man's: his joints are slimmer than his limbs)
 MIN_FAR = 0.04    # pairs with less doubled art than this (share of the child's pixels, away from the joint) are left alone
 
 
@@ -36,6 +37,12 @@ def pairs_of(bones):
     out = []
     for b, v in bones.items():
         p = v.get("parent")
+        nb, np_ = re.match(r"^(.*\D)(\d+)$", b), re.match(r"^(.*\D)(\d+)$", p or "")
+        if nb and np_ and nb.group(1) == np_.group(1) and int(nb.group(2)) == int(np_.group(2)) + 1 and re.match(r"(leg|arm|limb)", b):
+            # a beast's leg in numbered bones (leg_hn_1 > leg_hn_2 > leg_hn_3), since 2026-12-23: every haunch was in two layers
+            kids = [k for k, w in bones.items() if w.get("parent") == b]
+            out.append((p, b, kids[0] if len(kids) == 1 else None))
+            continue
         sb, sp = _split(b), _split(p or "")
         if not sb or not sp or sb[0] != sp[0] or sb[2] != sp[2]:
             continue
@@ -45,11 +52,42 @@ def pairs_of(bones):
     return out
 
 
+def _specks(ims, by_bone, at, prs, shape, px=1.0):
+    """Clears the loose ink a copy leaves beside a joint: small islands of one bone's layer that lie wholly over (or under)
+    the other bone's paint at rest, so the still figure keeps its look and nothing hangs in the air when the limb bends."""
+    out = set()
+    solid = {}
+    for b in {b for p in prs for b in p}:
+        m = np.zeros(shape, bool)
+        for n in by_bone.get(b, []):
+            x, y = at[n]; h, w = ims[n].shape[:2]
+            m[y:y + h, x:x + w] |= ims[n][..., 3] > 200
+        solid[b] = m
+    for a, b in prs:
+        for bone, other in ((a, b), (b, a)):
+            for n in by_bone.get(bone, []):
+                al = ims[n][..., 3]
+                lab, k = ndi.label(al > 24, structure=np.ones((3, 3)))
+                if k < 2:
+                    continue
+                idx = np.arange(1, k + 1)
+                size = ndi.sum(np.ones_like(lab), lab, index=idx)
+                x, y = at[n]; h, w = al.shape
+                cover = ndi.mean(ndi.binary_dilation(solid[other], iterations=1)[y:y + h, x:x + w], lab, index=idx)
+                bad = idx[(size < 140 * px * px) & (size < 0.1 * size.max()) & (cover > 0.8)]
+                if len(bad):
+                    mm = ndi.binary_dilation(np.isin(lab, bad), iterations=2) & (~np.isin(lab, idx[size >= 140 * px * px]))
+                    ims[n][..., 3][mm] = 0
+                    out.add(n)
+    return out
+
+
 def dedupe(key, write=True, verbose=False):
     jp = os.path.join(ROOT, "data", "rigs_li", key + ".json")
     rig = json.load(open(jp))
     bones, layers = rig.get("bones", {}), rig.get("layers", [])
     d = os.path.join(ROOT, "assets", "art", "rigs_li", key)
+    px = float(rig.get("scale", 0.6)) / 0.6   # figures_dense works on a grid as dense as its pictures
     prs = pairs_of(bones)
     if not prs:
         return []
@@ -95,7 +133,7 @@ def dedupe(key, write=True, verbose=False):
         dist_c = np.hypot(cx - J[0], cy - J[1])
         ln = dist_c.max()
         thick = len(cx) / max(ln, 1.0)
-        r = max(0.5 * thick, 6.0)
+        r = max((CHAIN_R if re.search(r"\d$", ch) else 0.5) * thick, 6.0)
         dU = J - piv(par)
         if gch is not None and np.hypot(*(piv(gch) - J)) > 0.25 * ln:
             dF = piv(gch) - J
@@ -238,6 +276,8 @@ def dedupe(key, write=True, verbose=False):
                 m = bad[y:y + h, x:x + w] & (ims[n][..., 3] != orig[n][..., 3])
                 ims[n][..., 3][m] = orig[n][..., 3][m]
         changed = {n for n in changed if (ims[n][..., 3] != orig[n][..., 3]).any()}
+    if ndi is not None:
+        changed |= _specks(ims, by_bone, at, [(a, b) for a, b, _ in prs], (H, W), px)
     if write:
         for n in changed:
             Image.fromarray(ims[n], "RGBA").save(os.path.join(d, n + ".webp"), quality=Q, method=6, exact=True)   # exact: keep the colour under cleared pixels, or WebP bleeds it into their neighbours

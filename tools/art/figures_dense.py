@@ -21,6 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import import_living_ink as L
 import limb_dedupe as D
+import joint_rims
 ROOT, PARTY = L.ROOT, os.path.join(L.ROOT, "art", "party")
 OUT = os.path.join(PARTY, "out")
 WARN = 5.0
@@ -85,6 +86,8 @@ def one(job):
             old = new
         else:
             why = []
+            had_rims = any("_rim" in l["name"] for l in old["layers"])   # laid under the joints afterwards (joint_rims.py)
+            old["layers"] = [l for l in old["layers"] if "_rim" not in l["name"]]
             A_, B_ = {l["name"] for l in old["layers"]}, {l["name"] for l in new["layers"]}
             if A_ != B_:
                 why.append(f"layers {sorted(A_ ^ B_)[:6]}")
@@ -129,6 +132,8 @@ def one(job):
                 os.remove(f)
         json.dump(old, open(jp, "w"), indent=0)
         shutil.rmtree(tmp)
+        if redrawn or had_rims:
+            joint_rims.rims(ROOT, key, [(a_, b_) for a_, b_, _ in D.pairs_of(old["bones"])])
         return key, f"done, {note}, {time.time() - t0:.0f}s"
     except Exception as e:   # noqa: BLE001 - report and go on with the rest
         return key, f"FAILED {e}"

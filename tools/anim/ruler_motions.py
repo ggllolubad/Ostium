@@ -1713,6 +1713,28 @@ R["anvil_titan"]["floor_rotate"] = False   # his hammer is lifted with him, neve
 for _kk in R["anvil_titan"]["full_blow"]["keys"]:
     _kk.pop("lean", None)
 
+# ------------------------------------------------------------------ round seven (2026-12-23, with the king's new drawing)
+# The far end of his sceptre is its foot, so the angles above had the foot strike the heroes and the gilt head swing into his own
+# face. Here the angle is the foot's still (the head points the other way): it goes up over his fist, then comes down level
+# across his knees, head first.
+k = "drowned_king"
+put(k, "backhand", clip(1.0, [
+    K(0.36, "out", b=A(k, ("f", -8, -58, "sceptre", 84), torso=-6, head=-4)),
+    K(0.44, "lin", b=A(k, ("f", -10, -60, "sceptre", 82), torso=-7, head=-4)),
+    K(0.56, "snap", b=A(k, ("f", 30, 22, "sceptre", -178), torso=8, head=2)),
+    K(0.78, "out", b=A(k, ("f", 34, 28, "sceptre", -174), torso=6, head=2)),
+], impact=0.56, still=0.9, fx="melee"))
+put(k, "long_backhand", clip(1.15, [
+    K(0.4, "out", b=A(k, ("f", -16, -68, "sceptre", 78), torso=-9, head=-6)),
+    K(0.5, "lin", b=A(k, ("f", -18, -70, "sceptre", 76), torso=-9, head=-6)),
+    K(0.62, "snap", b=A(k, ("f", 25, 14, "sceptre", -179), torso=12, head=3)),
+    K(0.84, "out", b=A(k, ("f", 30, 20, "sceptre", -175), torso=9, head=2)),
+], impact=0.62, still=0.9, fx="quake"))
+put(k, "decree", clip(1.1, [
+    K(0.45, "io", b=A(k, ("f", -22, -62, "sceptre", 92), ("n", 40, -20), torso=-6, head=-12)),
+    K(0.75, "io", b=A(k, ("f", -24, -64, "sceptre", 93), ("n", 42, -22), torso=-6, head=-14)),
+], impact=0.55, still=0.9, fx="hex_all"))
+
 # moves that share a signature clip with another of the same ruler's moves
 MORE = {
     "rat_king": {"Roll Forward": "pour", "The Seethe": "pour"},

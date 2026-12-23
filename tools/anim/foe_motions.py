@@ -324,6 +324,16 @@ def plan_of(B):
     return plan
 
 
+# single figures' corrections (2026-12-23): a chain made fast at both ends does not swing; a figure rising from a crack in
+# the floor does not tip the floor; tears fall straight down
+FIGURE = {
+    "kraken_arm": {"dyn": {"chain": {"g": 0.0, "z": 0.9, "max": 1.0, "i": 0.0, "f": 4.0}}},
+    "mould_sitter": {"seated": True},   # cast to his plinth
+    "steam_wraith": {"seated": True},
+    "weeping_nun": {"dyn": {"tears": {"g": 1.0, "z": 0.9, "max": 60.0, "i": 0.1, "f": 4.0}}},
+}
+
+
 def figure_files():
     """A set of its own for each foe that changes something on top of its archetype or grip: a hold the arm cannot keep
     (NO_GRIPS), a seated, kneeling or mounted pose (the grip's rooted set), shooting (draw and loose for every blow), a
@@ -333,6 +343,8 @@ def figure_files():
     extra = foe_grips.specials(E)
     for key in NO_GRIPS:
         extra.setdefault(key, {})["grips"] = []
+    for key, x in FIGURE.items():
+        extra.setdefault(key, {}).update(x)
     for key, x in sorted(extra.items()):
         B = json.load(open(os.path.join(OUT, "..", "rigs_li", key + ".json")))["bones"]
         d = {"base": assign.get(key, "foe_" + plan_of(B))}
@@ -340,6 +352,8 @@ def figure_files():
             d["base"] += "_rooted"
         if "grips" in x:
             d["grips"] = []
+        if "dyn" in x:
+            d["dyn"] = x["dyn"]
         if x.get("dual"):
             d["dual"] = True
         if "slots" in x:
