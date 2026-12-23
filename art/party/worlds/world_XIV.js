@@ -1688,7 +1688,7 @@ module.exports = {
     { key: 'fungal_husk', name: 'Fungal Husk', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./fungal_husk').build },
     { key: 'thorn_knight', name: 'Thorn Knight', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: thornKnight },
     { key: 'spore_deer', name: 'Spore Deer', tier: 'large', w: 1100, h: TIERS.large[1], flip: true, build: sporeDeer },
-    { key: 'moth_witch', name: 'Moth Witch', tier: 'human', w: 900, h: TIERS.human[1], flip: true, build: mothWitch },
+    { key: 'moth_witch', name: 'Moth Witch', tier: 'human', w: 900, h: TIERS.human[1], flip: true, build: require('./moth_witch').build },
     { key: 'root_horror', name: 'Root Horror', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: require('./root_horror').build },
     { key: 'blight_dryad', name: 'Blight Dryad', tier: 'elite', w: 1100, h: 1500, flip: true, build: blightDryad },
   ],
