@@ -2251,7 +2251,7 @@ function procession() {
 module.exports = {
   heroes: [
     { key: 'procession', name: 'The Procession', tier: 'ruler', w: 2400, h: 2400, flip: true, build: require('./procession').build },
-    { key: 'cicada_under_the_road', name: 'The Cicada Under the Road', tier: 'ruler', w: 2000, h: 2600, flip: true, build: cicadaUnderTheRoad },
+    { key: 'cicada_under_the_road', name: 'The Cicada Under the Road', tier: 'ruler', w: 2000, h: 2600, flip: true, build: require('./cicada_under_the_road').build },
     { key: 'courier', name: 'The Courier', tier: 'elite', w: 1900, h: 1500, flip: true, build: require('./courier').build },
     { key: 'road_centipede', name: 'Road Centipede', tier: 'elite', w: 2200, h: 1400, flip: true, build: require('./road_centipede').build },
     { key: 'dowser', name: 'The Dowser', tier: 'human', w: 600, h: 820, flip: true, build: require('./dowser').build },

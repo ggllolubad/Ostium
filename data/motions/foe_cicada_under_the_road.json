@@ -167,5 +167,69 @@
   "The Paving Heaves": "heave",
   "Venom Beak": "forelegs",
   "The Shell Creaks": "heave"
+ },
+ "death": {
+  "dur": 1.6,
+  "hold": true,
+  "still": 1.0,
+  "keys": [
+   {
+    "t": 0.17,
+    "e": "out",
+    "b": {
+     "adult": -7,
+     "adult_head": -14,
+     "wing_f": -10,
+     "wing_n": -8,
+     "aleg_n": -16,
+     "aleg_f": -20
+    }
+   },
+   {
+    "t": 0.62,
+    "e": "in",
+    "b": {
+     "adult": 20,
+     "adult_head": 26,
+     "wing_f": -46,
+     "wing_n": -12,
+     "aleg_n": 26,
+     "aleg_f": 30,
+     "shell": 1.5,
+     "foreleg_n": 4,
+     "foreleg_f": 4
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "b": {
+     "adult": 17,
+     "adult_head": 32,
+     "wing_f": -62,
+     "wing_n": -16,
+     "aleg_n": 32,
+     "aleg_f": 38,
+     "shell": 1,
+     "foreleg_n": 4,
+     "foreleg_f": 4
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "io",
+    "b": {
+     "adult": 19,
+     "adult_head": 30,
+     "wing_f": -70,
+     "wing_n": -17,
+     "aleg_n": 34,
+     "aleg_f": 40,
+     "shell": 1,
+     "foreleg_n": 4,
+     "foreleg_f": 4
+    }
+   }
+  ]
  }
 }
