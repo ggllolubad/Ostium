@@ -1159,7 +1159,7 @@ func show_title() -> void:
 	hud.visible = false
 	_title_ui()
 
-## From the courtyard back to the title: the reverse of "Enter the abbey", the view rising into the sky.
+## From the courtyard back to the title: the reverse of "Enter the abbey", the view drawing back from the yard.
 func back_to_title() -> void:
 	if title_ui != null:
 		return
@@ -1210,63 +1210,62 @@ func _title_ui() -> void:
 	title_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(title_ui)
 	move_child(title_ui, get_child_count() - 2)
-	# moonlight: a cold wash from the top of the sky, fading out before the roofs
-	var wash := TextureRect.new()
-	var wg := GradientTexture2D.new()
-	wg.gradient = Gradient.new()
-	wg.gradient.set_color(0, Color(0.05, 0.07, 0.14, 0.55))
-	wg.gradient.set_color(1, Color(0.05, 0.07, 0.14, 0.0))
-	wg.fill_from = Vector2(0, 0)
-	wg.fill_to = Vector2(0, 1)
-	wg.width = 16
-	wg.height = 256
-	wash.texture = wg
-	wash.size = Vector2(1600, 760)
-	Stage.bleed(wash, Stage.LEFT | Stage.RIGHT | Stage.TOP)
-	wash.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	wash.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	title_ui.add_child(wash)
-	# dusk settling on the rooftops: the sky painting's roof silhouettes and the courtyard's own roofs meet here
-	var low := TextureRect.new()
-	var lg := GradientTexture2D.new()
-	lg.gradient = Gradient.new()
-	lg.gradient.set_color(0, Color(0.03, 0.02, 0.015, 0.0))
-	lg.gradient.set_color(1, Color(0.03, 0.02, 0.015, 0.78))
-	lg.gradient.add_point(0.45, Color(0.03, 0.02, 0.015, 0.55))
-	lg.fill_from = Vector2(0, 0)
-	lg.fill_to = Vector2(0, 1)
-	lg.width = 16
-	lg.height = 256
-	low.texture = lg
-	low.position = Vector2(0, 700)
-	low.size = Vector2(1600, 300)
-	Stage.bleed(low, Stage.LEFT | Stage.RIGHT | Stage.BOTTOM)
-	low.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	low.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	title_ui.add_child(low)
-	# a dusk shadow down the left third, so the type holds against the clouds
-	var dusk := TextureRect.new()
-	var dg := GradientTexture2D.new()
-	dg.gradient = Gradient.new()
-	dg.gradient.set_color(0, Color(0.03, 0.02, 0.015, 0.82))
-	dg.gradient.set_color(1, Color(0.03, 0.02, 0.015, 0.0))
-	dg.fill_from = Vector2(0.15, 0.5)
-	dg.fill_to = Vector2(1, 0.5)
-	dg.width = 256
-	dg.height = 16
-	dusk.texture = dg
-	dusk.size = Vector2(980, 1000)
-	Stage.bleed(dusk, Stage.LEFT | Stage.TOP | Stage.BOTTOM)
-	dusk.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	dusk.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	title_ui.add_child(dusk)
+	# real darkness down the left for the lettering and the menu, gone before the moon by the bell tower; the ground just
+	# dims at the foot, so the line of small print holds over the wet stones (2026-12-23)
+	for w in [[Rect2(1, 0, 759, 1000), Vector2(0, 0.5), Vector2(1, 0.5), [[0.0, 0.97], [0.46, 0.94], [0.72, 0.60], [0.88, 0.16], [1.0, 0.0]], Stage.TOP | Stage.BOTTOM],
+			[Rect2(0, 800, 1600, 200), Vector2(0.5, 0), Vector2(0.5, 1), [[0.0, 0.0], [0.7, 0.26], [1.0, 0.48]], Stage.LEFT | Stage.RIGHT | Stage.BOTTOM]]:
+		var wash := TextureRect.new()
+		var wg := GradientTexture2D.new()
+		wg.gradient = Gradient.new()
+		wg.gradient.offsets = PackedFloat32Array(w[3].map(func(p): return p[0]))
+		wg.gradient.colors = PackedColorArray(w[3].map(func(p): return Color(0.020, 0.022, 0.036, p[1])))
+		wg.fill_from = w[1]
+		wg.fill_to = w[2]
+		wg.width = 256
+		wg.height = 256
+		wash.texture = wg
+		wash.position = w[0].position
+		wash.size = w[0].size
+		Stage.bleed(wash, w[4])
+		wash.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		wash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		title_ui.add_child(wash)
+	var far := ColorRect.new()   # and the same dark on past the stage's edge, in a wide window
+	far.color = Color(0.020, 0.022, 0.036, 0.97)
+	far.size = Vector2(1, 1000)
+	far.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Stage.bleed(far, Stage.LEFT | Stage.TOP | Stage.BOTTOM)
+	title_ui.add_child(far)
+	# the rose window and the open door burning: their light on the air round them (added, so nothing under it is veiled)
+	for g in [[Vector2(1085, 500), 250.0, 0.30], [Vector2(1085, 762), 190.0, 0.24]]:
+		var glow := TextureRect.new()
+		var gg := GradientTexture2D.new()
+		gg.gradient = Gradient.new()
+		gg.gradient.offsets = PackedFloat32Array([0.0, 0.28, 0.6, 1.0])
+		gg.gradient.colors = PackedColorArray([1.0, 0.62, 0.18, 0.0].map(func(k): return Color(1.0, 0.52, 0.20, k * g[2])))
+		gg.fill = GradientTexture2D.FILL_RADIAL
+		gg.fill_from = Vector2(0.5, 0.5)
+		gg.fill_to = Vector2(1.0, 0.5)
+		gg.width = 256
+		gg.height = 256
+		glow.texture = gg
+		glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		glow.size = Vector2.ONE * g[1] * 2.0
+		glow.position = g[0] - glow.size / 2.0
+		glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var add := CanvasItemMaterial.new()
+		add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		glow.material = add
+		title_ui.add_child(glow)
 	var L := 130.0   # the left margin the title and menu share
-	var t := _shadow_label("Ostium", 150, UiStyle.font_bl)
-	t.position = Vector2(L - 8, 96)
-	t.size = Vector2(800, 190)
-	t.add_theme_color_override("font_color", Color("ecdfc2"))
-	t.add_theme_constant_override("shadow_outline_size", 10)
-	t.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.75))
+	# the name, cut and gilded like the boards over the abbey's doors (art/abbey_mock/yard3d/title_art.py: drawn at three
+	# pixels to a stage pixel, so it is sharp on a 4K screen)
+	var t := TextureRect.new()
+	t.texture = load("res://assets/art/hub/title_word.webp")
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.position = Vector2(L - 46, 74)
+	t.size = Vector2(620, 230)
 	title_ui.add_child(t)
 	var st := _shadow_label("The Abbey of the Threshold", 32, UiStyle.font_it)
 	st.position = Vector2(L - 4, 250)
@@ -1316,25 +1315,6 @@ func _title_ui() -> void:
 	sl.size = Vector2(500, 30)
 	sl.add_theme_color_override("font_color", Color("9c8d70"))
 	title_ui.add_child(sl)
-	# a radial vignette over everything, so the corners fall away and the eye settles on the title and the moon
-	var vig := TextureRect.new()
-	var vg := GradientTexture2D.new()
-	vg.gradient = Gradient.new()
-	vg.gradient.set_color(0, Color(0.02, 0.015, 0.01, 0.0))
-	vg.gradient.set_color(1, Color(0.02, 0.015, 0.01, 0.6))
-	vg.gradient.add_point(0.55, Color(0.02, 0.015, 0.01, 0.0))
-	vg.fill = GradientTexture2D.FILL_RADIAL
-	vg.fill_from = Vector2(0.55, 0.4)
-	vg.fill_to = Vector2(1.15, 1.05)
-	vg.width = 256
-	vg.height = 160
-	vig.texture = vg
-	vig.size = Vector2(1600, 1000)
-	Stage.bleed(vig)
-	vig.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	vig.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	title_ui.add_child(vig)
-	title_ui.move_child(vig, 3)   # under the type, over the sky washes
 	var k := 0
 	for c in title_ui.get_children():
 		c.modulate.a = 0.0
@@ -1389,28 +1369,17 @@ func _title_item(text: String, pos: Vector2, cb: Callable, fs := 30, lead := fal
 
 ## A thin gilt rule with a lozenge at its centre, under the title.
 func _title_rule(pos: Vector2, w: float) -> Control:
-	var c := Control.new()
-	c.position = pos
-	c.size = Vector2(w, 14)
+	var c := TextureRect.new()
+	c.texture = load("res://assets/art/hub/title_rule.webp")   # a penman's rule (title_art.py)
+	c.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for side in [0, 1]:
-		var ln := ColorRect.new()
-		ln.color = Color(0.80, 0.66, 0.40, 0.6)
-		ln.size = Vector2(w / 2 - 14, 1)
-		ln.position = Vector2(0 if side == 0 else w / 2 + 14, 7)
-		c.add_child(ln)
-	var lz := ColorRect.new()
-	lz.color = GILT
-	lz.size = Vector2(8, 8)
-	lz.pivot_offset = Vector2(4, 4)
-	lz.rotation = PI / 4
-	lz.position = Vector2(w / 2 - 4, 3)
-	c.add_child(lz)
+	c.size = Vector2(340, 30) * (w / 320.0)
+	c.position = pos - Vector2(10, 8) * (w / 320.0)
 	return c
 
 func _set_pan(v: float) -> void:
-	if ring != null:   # the yard tilts up into its own sky (the old painted sky is not used with it)
-		ring.lift = v
+	if ring != null:   # the title stands back from the yard (AbbeyRing.title; the old painted sky is not used with it)
+		ring.title = v / TITLE_PAN
 		cam.position.y = 0.0
 		Lighting.set_shift(Vector2.ZERO)
 		return

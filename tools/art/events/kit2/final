@@ -1,6 +1,6 @@
 #!/bin/bash
 # final <scene>... : the picture the game shows, 1200 x 1080, into assets/art/events/<scene>.webp (queued as an ordinary job; 5 to 10 minutes each)
-H=$(cd "$(dirname "$0")" && pwd); R=$(cd "$H/../../../.." && pwd); O=${EV_OUT:-/tmp/events}; mkdir -p "$O"; Q=/home/claude/team/r; [ -x $Q ] || Q=""
+H=$(cd "$(dirname "$0")" && pwd); R=$(cd "$H/../../../.." && pwd); O=${EV_OUT:-/tmp/events}; mkdir -p "$O"; Q=""   # the caller queues: r --event kit2/final <id>
 for s in "$@"; do cd "$H/../scenes" && g++ -std=c++17 -O3 -march=native -ffast-math -fopenmp -I"$H" -o "$O/$s.final" "$s.cpp" || exit 1; cd "$O"; mkdir -p f_$s; T0=$(date +%s); export OMP_NUM_THREADS=2
   $Q bash -c "cd f_$s && ../$s.final $s 2 && python3 '$H/ink.py' $s $s.png 2" && python3 -c "
 from PIL import Image

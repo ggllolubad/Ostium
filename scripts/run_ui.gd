@@ -1348,6 +1348,17 @@ func _header(parent: Control, at := Vector2(60, 20)) -> void:
 		rl.append(UiStyle.icon_tag(id, 24) + " " + Run.C.relics[id].name)
 	_rich("[i]relics (%d/%d):[/i] %s" % [r.relics.size(), Run.relic_cap(), ", ".join(rl) if rl.size() > 0 else "none"], at + Vector2(0, 52), Vector2(1100, 26), 15, parent)
 
+## A square picture centred on c, inside another control.
+func _tex_in(parent: Control, path: String, c: Vector2, px: float) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = load(path)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.size = Vector2(px, px)
+	t.position = c - t.size / 2.0
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(t)
+	return t
+
 const MAP_INK := Color("2b1d12")
 const MAP_RUB := Color("9c3d2b")
 const LEGEND := [["start", "Threshold"], ["combat", "Fight"], ["elite", "Elite"], ["event", "Event"], ["merchant", "Merchant"], ["shrine", "Shrine"],
@@ -1448,6 +1459,9 @@ func show_map() -> void:
 	var fresh := screen_kind != "map"
 	_screen()
 	screen_kind = "map"
+	# the table the chart is unrolled on, wider and taller than the stage so any window is filled
+	# (tools/art/inksdf/table.cpp)
+	_tex("res://assets/art/map/table.webp", Vector2(-400, -120), Vector2(2400, 1240))
 	var top := _panel(Vector2(16, 8), Vector2(1568, 92))
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_header(screen)
@@ -1461,13 +1475,19 @@ func show_map() -> void:
 	if UiStyle.dark:
 		chart.modulate = Color(0.8, 0.76, 0.7)
 	screen.add_child(chart)
-	var sheet := TextureRect.new()
-	sheet.texture = load("res://assets/art/map/sheet.png")
-	sheet.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	sheet.position = Vector2(20, 104)
-	sheet.size = Vector2(1560, 812)
-	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	chart.add_child(sheet)
+	# the old folded chart, then what its maker inked there for this world: coast, hills and what lives in them
+	# (tools/art/chart/chart.py; the other screens are written on the plain sheet, sheet.png)
+	for pic in ["chart", "land/" + wk]:
+		var pth := "res://assets/art/map/%s.webp" % pic
+		if not ResourceLoader.exists(pth):
+			continue
+		var sheet := TextureRect.new()
+		sheet.texture = load(pth)
+		sheet.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		sheet.position = Vector2(20, 104)
+		sheet.size = Vector2(1560, 812)
+		sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		chart.add_child(sheet)
 	var cart := TextureRect.new()
 	cart.texture = load("res://assets/art/map/cartouche.png")
 	cart.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -1491,6 +1511,11 @@ func show_map() -> void:
 	# the chart's rooms keep clear of the sheet's rule (Cole, 2026-12-02): the first column sat against the left edge
 	var pos := func(n: Dictionary) -> Vector2: return Vector2(150 + n.layer * (1300.0 / (Run.layers() - 1)), 116 + n.x * 790)
 	var nexts := Run.next_nodes()
+	# the vellum is scraped back under every mark, so no coast or hill runs through one
+	for id in nodes:
+		var n0: Dictionary = nodes[id]
+		var sc := _tex_in(chart, "res://assets/art/map/scrape.png", pos.call(n0), 132.0 if n0.revealed or n0.visited else 104.0)
+		sc.modulate.a = 0.95 if n0.revealed or n0.visited else 0.8
 	var roads := Control.new()
 	roads.size = size
 	roads.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -152,17 +152,17 @@ static func _at(path: Array, s: float) -> Vector2:
 ## A yard point (metres, feet on the ground) on screen: [position, px per metre, depth]; depth <= 0 if behind the eye.
 func project(p: Vector2, y := 0.0) -> Array:
 	var d := p.length()
-	var rel := wrapf(atan2(p.x, p.y) - ring.heading, -PI, PI)
+	var rel := wrapf(atan2(p.x, p.y) - ring.view_heading(), -PI, PI)
 	var xc := d * sin(rel)
 	var zc := d * cos(rel)
 	# pitched up by the title's lift, as the yard's shader is (shaders/abbey_ring.gdshader view_dir)
-	var ph := atan(ring.lift / AbbeyRing.FL)
+	var ph := atan(ring.lift / ring.view_fl)
 	var yc := y - eye
 	var yp := yc * cos(ph) - zc * sin(ph)
 	var zp := zc * cos(ph) + yc * sin(ph)
 	if zp < 0.5:
 		return [Vector2.ZERO, 0.0, -1.0]
-	return [Vector2(800.0 + AbbeyRing.FL * xc / zp, 600.0 - AbbeyRing.FL * yp / zp), AbbeyRing.FL / zp, zp]
+	return [ring.view_eye + Vector2(xc, -yp) * ring.view_fl / zp, ring.view_fl / zp, zp]
 
 func _warmth(p: Vector2) -> float:
 	var w := 0.0
@@ -181,7 +181,7 @@ const YARD_AMB := 0.34                       # the night sky's fill: a figure wi
 const YARD_AMB_COL := Color(0.5, 0.56, 0.78)
 func _view_dir(v: Vector3) -> Vector3:
 	var h := Vector2(v.x, v.z).length()
-	var a := atan2(v.x, v.z) - ring.heading
+	var a := atan2(v.x, v.z) - ring.view_heading()
 	return Vector3(h * sin(a), -v.y, -h * cos(a)).normalized()
 
 ## How lit the ground is where a figure stands, read off the yard's own picture (Cole, 2026-12-07: the figures looked
@@ -242,7 +242,7 @@ func _lights_at(p: Vector2) -> Array:
 
 func _process(delta: float) -> void:
 	# the picture's hatching slides with the view as it turns: the figures' hatching with it (figure_ink)
-	var hoff := Vector2(ring.heading * AbbeyRing.FL, 0.0)
+	var hoff := Vector2(ring.view_heading() * AbbeyRing.FL, 0.0)
 	for P in people:
 		var mm: ShaderMaterial = (P.keeper.ink_mat if P.has("keeper") else P.spr.material)
 		if mm != null:
@@ -255,8 +255,8 @@ func _process(delta: float) -> void:
 		if P.has("keeper"):
 			var kp := project(P.at)
 			var kn: Node2D = P.node
-			var krel := wrapf(atan2(P.at.x, P.at.y) - ring.heading, -PI, PI)
-			kn.visible = kp[2] > 0.5 and absf(krel) < 1.05
+			var krel := wrapf(atan2(P.at.x, P.at.y) - ring.view_heading(), -PI, PI)
+			kn.visible = kp[2] > 0.5 and absf(krel) < 1.25
 			if kn.visible:
 				kn.position = kp[0]
 				if P.has("mat"):
@@ -308,8 +308,8 @@ func _process(delta: float) -> void:
 		var pr := project(pos)
 		var node: Node2D = P.node
 		var zc: float = pr[2]
-		var rel := wrapf(atan2(pos.x, pos.y) - ring.heading, -PI, PI)
-		node.visible = zc > 0.5 and absf(rel) < 1.05
+		var rel := wrapf(atan2(pos.x, pos.y) - ring.view_heading(), -PI, PI)
+		node.visible = zc > 0.5 and absf(rel) < 1.25
 		if not node.visible:
 			continue
 		node.position = pr[0]

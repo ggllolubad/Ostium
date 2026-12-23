@@ -367,6 +367,58 @@
 164.0,
 20.67
 ]
+},
+{
+"name": "upperarm_f_rim",
+"bone": "upperarm_f",
+"z": 1.6,
+"pos": [
+71.33,
+278.67
+],
+"size": [
+12.0,
+14.0
+]
+},
+{
+"name": "upperarm_n_rim",
+"bone": "upperarm_n",
+"z": 14.6,
+"pos": [
+240.0,
+284.67
+],
+"size": [
+15.33,
+14.0
+]
+},
+{
+"name": "forearm_n_rim",
+"bone": "forearm_n",
+"z": 14.6,
+"pos": [
+230.0,
+274.0
+],
+"size": [
+10.67,
+14.67
+]
+},
+{
+"name": "forearm_n_rim2",
+"bone": "forearm_n",
+"z": 15.6,
+"pos": [
+283.33,
+326.0
+],
+"size": [
+11.33,
+13.33
+]
 }
 ],
 "relit": true,

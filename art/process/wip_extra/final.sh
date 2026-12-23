@@ -1,0 +1,8 @@
+#!/bin/bash
+# renders and ships the Fleet's foes one by one; done ones are listed in final.done
+T=/home/claude/team/tmp/fleetA; cd /home/claude/ostium; export NODE_PATH=$(npm root -g); touch $T/final.done
+declare -A NAME=([the_broadside]="the Broadside" [the_shrouds]="the Shrouds" [walrus_brute]="the Walrus Brute" [ice_edge_orca]="the Ice-Edge Orca" [powder_monkey]="the Powder Monkey" [rime_gulls]="the Rime Gulls" [white_bear]="the White Bear" [ships_surgeon]="the Ship's Surgeon" [sea_lice]="the Sea Lice" [ice_eel]="the Ice Eel" [frost_selkie]="the Frost Selkie" [fleet_marine]="the Fleet Marine" [icewed_captain]="the Ice-Wed Captain" [frozen_whaler]="the Frozen Whaler" [capstan_gang]="the Capstan Gang" [sailmaker]="the Sailmaker" [leviathan_ice]="the Leviathan in the Ice" [deck_hand]="the Drowned Deckhand" [galley_cook]="the Galley Cook")
+for e in ${@:-walrus_brute:1.5 powder_monkey:2.5 the_broadside:1.5 the_shrouds:1.5 leviathan_ice:1.5 white_bear:1.5 ice_edge_orca:1.5 icewed_captain:1.5 ships_surgeon:1.5 frost_selkie:1.5 deck_hand:1.5 frozen_whaler:1.5 fleet_marine:1.5 rime_gulls:2.5 sea_lice:2 ice_eel:1.5 sailmaker:1.5 galley_cook:1.5 capstan_gang:1.5}; do k=${e%:*}; px=${e#*:}; grep -qx $k $T/final.done && continue
+ r=$(/home/claude/team/r python3 tools/art/figures_dense.py --jobs 1 --px $px --redrawn $k 2>&1 | tail -2); echo "$(date +%T) $k $r"; case "$r" in *"done,"*) ;; *) continue;; esac
+ printf '%s redrawn: 4K pictures\n\nPatch-Note: The Icebound Fleet: %s has been redrawn.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n' "${NAME[$k]}" "${NAME[$k]}" > $T/msg_$k.txt
+ python3 /home/claude/team/tmp/rimeA/shipm.py $T/msg_$k.txt $k 2>&1 | tail -1 && echo $k >> $T/final.done; done
