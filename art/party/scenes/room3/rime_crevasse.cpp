@@ -32,7 +32,7 @@ IN float halfW(float y, float z) { float w = 5.15f - 1.0f * ss(5, 11, z) - 1.75f
 static float wallL(v3 p) { return (p.x - midX(p.z) + halfW(p.y, p.z)) * .93f + .30f * ns(p * .33f + V(0, 0, 3)); }
 static float wallR(v3 p) { return (midX(p.z) + halfW(p.y, p.z) - p.x) * .93f + .30f * ns(p * .33f + V(7, 2, 0)); }
 static float air(v3 p) { return fminf(fminf(wallL(p), wallR(p)), smax(26.6f - p.z, p.y - 13.5f, 1.f)); }
-static float relief(v3 q) { float k = ss(1.4f, .2f, q.y); return iceWall(q, UP, YT, .35f + .6f * k, q.x > midX(q.z) ? 5 : 2, 1 - .45f * k); }
+static float relief(v3 q) { float k = ss(1.4f, .2f, q.y); return iceWall(q, UP, YT, .35f + .6f * k, q.x > midX(q.z) ? 11 : 2, 1 - .45f * k); }
 struct Bl { v3 p, r; float t, s; }; static std::vector<Bl> BLK;
 static const v2 WIND = {.86f, -.51f};
 static float floorY(float x, float z, float y) { float d = drift(x, z, y, WIND, .46f, 4), k = ss(1.0f, 4.0f, fabsf(x - midX(z) - .3f)); float h = -.12f + d * (.50f + .8f * k) - .05f * ss(.35f, .15f, fabsf(x - midX(z) - .25f * sinf(z * .9f)) - .15f) * ss(12.5f, 11, z) + .55f * sq(ss(2.6f, 5.2f, fabsf(x - midX(z)) + .12f * (z - 6))) ; if (z > 9) h += .10f * ss(9, 14, z) + .3f * ns(V(x * .5f, 3, z * .5f)) * ss(9, 13, z); for (auto &b : BLK) h = fmaxf(h, banked(x, z, b.p + V(.25f * b.r.x, 0, -.1f), b.r.x * 2.3f, b.r.y * .62f)); h -= .20f * sq(ss(1.25f, .2f, len2((x - 2.75f) / 1.25f, (z - 11.6f) / 1.6f))); return h; }
@@ -80,14 +80,14 @@ static const Lamp LAMPS[] = {
 };
 #define NLAMP 4
 static void surf(Sf &s) { int id0 = s.id; bool fore = s.id >= 2000; s.id %= 1000; v3 p = s.p;
-  if (s.id == ICE) { bool L = wallL(p) < wallR(p); v3 q = L ? onto(wallL, p, wallL(p)) : onto(wallR, p, wallR(p)); iceSurf(s, q, UP, YT, 1.15f, .55f - .35f * ss(3, 10, p.y) + .25f * ss(1.6f, .3f, p.y), .9f, L ? 2 : 5); float soot = ss(9, 2, len(p - VENT)); s.al = mix3(s.al, V(.10f, .09f, .09f), .5f * soot * ss(-.4f, .4f, ns(p * 1.3f))); }
+  if (s.id == ICE) { bool L = wallL(p) < wallR(p); v3 q = L ? onto(wallL, p, wallL(p)) : onto(wallR, p, wallR(p)); iceSurf(s, q, UP, YT, 1.15f, .55f - .35f * ss(3, 10, p.y) + .25f * ss(1.6f, .3f, p.y), .9f, L ? 2 : 11); float soot = ss(9, 2, len(p - VENT)); s.al = mix3(s.al, V(.10f, .09f, .09f), .5f * soot * ss(-.4f, .4f, ns(p * 1.3f))); }
   else if (s.id == FORE_ICE) { iceSurf(s, p, UP, .42f, .6f, .45f, 1, 9); s.gv = s.gv * .55f; }
   else if (s.id == SNOW) { snowSurf(s, .15f + .85f * ss(9, 17, p.z)); if (p.z < 12 && s.px < .02f) { float tx = p.x - midX(p.z) - .25f * sinf(p.z * .9f), st = p.z / .62f; int i = (int)floorf(st); float fx = tx - ((i & 1) ? .13f : -.13f) - .06f * (h1(i, 3) - .5f), fz = (st - i - .5f) * .62f; float f = len2(fx / .075f, fz / .16f); if (h1(i, 5) > .18f) { s.al = s.al * mixf(1, .74f, ss(1.1f, .8f, f)); s.ln = fmaxf(s.ln, .5f * ss(.14f, .03f, fabsf(f - 1)) * (fz < .05f)); } } }
   else if (s.id == BRIDGE) { snowSurf(s, 0); float in = ss(.1f, -.5f, s.n.y); s.gv = s.gv + V(.10f, .21f, .29f) * in; Year y = years(p, V(0, 1, .1f), .16f, 3); s.ln = .4f * ss(.012f, .004f, y.line) * (s.n.y < .6f); s.al = mix3(s.al, V(.55f, .62f, .67f), .4f * ss(.03f, 0, y.line)); }
   else if (s.id == BLOCK) { if (s.n.y > .62f + .12f * ns(p * 6)) snowSurf(s); else iceSurf(s, p + V(3, 0, 3), UP, .3f, .42f, .5f, .5f, 7); }
   else if (s.id == ICICLE) icicleSurf(s);
   else if (s.id == SKY) { float y = ss(3, 26, p.y); s.al = mix3(V(.42f, .55f, .64f), V(.70f, .80f, .86f), y) * (1 + .05f * ns(p * .25f)); s.em = V(.01f, .01f, .01f); s.sky = 1; }
-  else if (s.id == GLASS) { Crust c = crustPlates(p, fore ? .34f : .62f, fore ? 3 : 1); glassSurf(s, c.h); float hot = fore ? .75f * ss(.0f, .5f, ns(p * 1.6f + V(2, 0, 0)) + .3f) : ss(3.4f, 1.2f, p.y) * (.55f + .45f * ss(.9f, .3f, fabsf(p.x))); ember(s, c.seam, (fore ? .014f : .04f) * (.6f + .8f * h1((int)(c.h * 999))), fore ? hot * ss(.05f, .45f, ns(p * .9f + V(4, 2, 0))) : hot * ss(-.1f, .35f, ns(p * .8f))); if (!fore && fabsf(p.x) < .75f && p.z > 22.4f && p.y < 2.8f) ember(s, .1f, 1, 1.1f - .22f * p.y); if (fore) rimed(s, .36f, V(-.3f, 0, 0)); }
+  else if (s.id == GLASS) { Crust c = crustPlates(p, fore ? .34f : .62f, fore ? 3 : 1); glassSurf(s, c.h); float hot = fore ? .75f * ss(.0f, .5f, ns(p * 1.6f + V(2, 0, 0)) + .3f) : ss(3.4f, 1.2f, p.y) * (.55f + .45f * ss(.9f, .3f, fabsf(p.x))); ember(s, c.seam, (fore ? .014f : .04f) * (.6f + .8f * h1((int)(c.h * 999))), fore ? hot * 1.25f * ss(-.35f, .20f, ns(p * .9f + V(4, 2, 0))) : hot * ss(-.1f, .35f, ns(p * .8f))); if (!fore && fabsf(p.x) < .75f && p.z > 22.4f && p.y < 2.8f) ember(s, .1f, 1, 1.1f - .22f * p.y); if (fore) rimed(s, .36f, V(-.3f, 0, 0)); }
   else if (s.id == ASHBED) { s.al = mix3(V(.17f, .165f, .17f), V(.34f, .33f, .33f), .5f + .5f * ns(p * 5)) * (1 + .2f * ns(p * 20)); Vo o = voro(p * 11.f); float r = len2((p.x - 2.75f) / 1.05f, (p.z - 11.6f) / 1.35f); if (o.r < .30f * ss(1, .2f, r) + .05f) ember(s, o.a, .52f, .95f * ss(1.1f, .1f, r)); }
   else if (s.id == BONE) { s.al = V(.74f, .70f, .60f) * (1 + .15f * ns(p * 12)); }
   else if (s.id == WOOD) { s.al = hex(0x6a5038) * (1 + .3f * grain(p.x, p.y, 3)); if (s.n.y > .5f) s.al = V(.85f, .9f, .93f); }
