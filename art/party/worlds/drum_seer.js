@@ -73,7 +73,7 @@ function drumSeer() {
   G.hanks([[h([-0.3, -0.1], [-0.46, 0.2], [-0.56, 0.5], [-0.66, 0.92]), 20, 2], [h([-0.26, 0.0], [-0.36, 0.3], [-0.42, 0.6], [-0.44, 1.0]), 20, 1], [h([-0.16, 0.0], [-0.24, 0.26], [-0.26, 0.5], [-0.24, 0.8]), 15, 1]], P5.HOARY, { ink: 1.7 });
 
   // ================= the headdress: a cap of hide, a band, two young antlers lashed to it, strips over the brow
-  f.bone('headdress'); { const tw = P5.WOOD.map((c, i) => mix(c, P5.BONE[i], 0.45));
+  f.bone('head')/* not on its own bone: the motions swing whatever is named like a head or a horn, and it came off his skull when he died */; { const tw = P5.WOOD.map((c, i) => mix(c, P5.BONE[i], 0.45));
     // far antler behind the cap, then the near one
     const ant = (o, dk, k) => { const F = q => q.map(p => add(o, [p[0] * k, p[1] * k])); for (const [q, w] of [[[[13, -40], [30, -52], [50, -56]], [4.4, 3.4, 1.4]], [[[8, -78], [-10, -92], [-22, -112]], [4, 3, 1.2]], [[[4, -8], [24, -12], [40, -26]], [4.6, 3.6, 1.4]], [[[12, -104], [26, -118], [44, -124]], [3.4, 2.8, 1.2]]]) horn(f, G, F(q), w.map(v => v * k), tw, { dark: dk, root: true }); horn(f, G, F([[-2, 4], [8, -26], [14, -58], [8, -92], [18, -138]]), [7, 6, 5.4, 4.4, 1.6].map(v => v * k), tw, { dark: dk, cast: true }); };
     ant(h([0.2, -0.52])[0], 0.3, 0.92);
