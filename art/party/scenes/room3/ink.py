@@ -1,0 +1,175 @@
+"""room3/ink.py: draws a marched room (march.h, main.h) in the house style.
+
+    python3 ink.py <prefix> <out.png> <scale> <group 0|1|2> <look.json> [x0 y0]
+
+In: <prefix>.g (what the camera sees), .r (what the water mirrors), .s (lit air). Out: one layer as a picture.
+The rules of the look, the same for every room:
+  outline   where one thing stands in front of another: heavy where the step in depth is big, light where it is small
+  crease    where a surface folds inward: a thin line. Where it folds outward and faces the light: a pale worn edge, no line
+  tone      light is cut into a few steps with firm, slightly ragged edges (cel), a little of the smooth light kept underneath
+  hatch     strokes in the half-dark, crossed in the dark; they turn with the surface (top, side, left, right)
+  air       far things lose contrast and lean to the air's colour; shafts of light are laid over
+Every width is in room units, so the picture is the same at any scale."""
+import json, os, sys
+import numpy as np, cv2
+cv2.setNumThreads(int(os.environ.get("OMP_NUM_THREADS", "1")))
+NCH = 24
+LOOK = dict(
+    ink="#0b0a0c", shadow="#101a24", air="#22343c", airz=[9, 30], airk=.5, sun="#dfeeea", sunk=1.5, lampk=1.25, fill="#6b7c88", fillk=.2, amb="#33424e", ambk=.42,
+    steps=5, soft=.24, smooth=.22, gamma=.62, shaft="#cfe4e2", shaftk=2.6, hatch=[2.3, .32], hatchat=[.42, .2], line=[.55, 1.15], edge=.5,
+    water="#060b10", mirror=.75, vig=.35, quiet=[235, 430, .0], sat=1.0, sheen=.5, forek=.6,
+    glow=1.0, volk=1.0, volcel=.5)   # glow: light from inside things; volk, volcel: how thick lit steam lies, how much it is cut into tones
+
+
+def rgb(h): return np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], np.float32) / 255
+def ss(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+
+
+def read(f):
+    if not os.path.exists(f): return None
+    h = np.fromfile(f, "<i4", 3)
+    return np.memmap(f, "<f4", "r", 12, (h[1], h[0], h[2]))
+
+
+_N = {}
+def noise(shape, x0, y0, cell, seed):
+    """smooth noise -1..1, the same at the same place of the picture whatever tile is being drawn; cell in pixels"""
+    k = (seed, 401)
+    if k not in _N: _N[k] = np.random.default_rng(seed).random((401, 401), np.float32) * 2 - 1
+    h, w = shape
+    xs = ((np.arange(w, dtype=np.float32) + x0) / cell) % 400; ys = ((np.arange(h, dtype=np.float32) + y0) / cell) % 400
+    mx, my = np.meshgrid(xs, ys)
+    return cv2.remap(_N[k], mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_WRAP)
+
+
+def sh(a, dx, dy):
+    return cv2.warpAffine(a, np.float32([[1, 0, dx], [0, 1, dy]]), (a.shape[1], a.shape[0]), flags=cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
+
+
+def near(mask):
+    """distance in pixels to the nearest marked pixel"""
+    if not mask.any(): return np.full(mask.shape, 1e4, np.float32)
+    return cv2.distanceTransform((~mask).astype(np.uint8), cv2.DIST_L2, 5)
+
+
+def tone(G, L, S, x0, y0, mirror=False):
+    """colour of every point, before lines"""
+    sh_ = G.shape[:2]; Z = G[..., 0]; ao = G[..., 13]; al = G[..., 5:8]
+    wob = noise(sh_, x0, y0, 5 * S, 3) * .5 + noise(sh_, x0, y0, 1.7 * S, 4) * .35
+    lum = L["sunk"] * G[..., 8] + L["lampk"] * G[..., 9]
+    lit = np.clip(lum + L["fillk"] * G[..., 19] * (.35 + .65 * ao), 0, 4) * (.45 + .55 * ao)
+    t = np.clip(lit, 0, 1.25) ** L["gamma"]
+    N = L["steps"]; q = t * N + wob * .3; f = q - np.floor(q)
+    cel = (np.floor(q) + ss(.5 - L["soft"], .5 + L["soft"], f)) / N
+    t2 = np.clip(cel * (1 - L["smooth"]) + t * L["smooth"], 0, 1.3)
+    # the light's own colour: sun and lamps by their share, the weak fill for the rest
+    w = np.stack([L["sunk"] * G[..., 8], L["lampk"] * G[..., 9], np.full(sh_, .05, np.float32)], -1); w /= w.sum(-1, keepdims=True)
+    col = w[..., :1] * rgb(L["sun"]) + w[..., 1:2] * G[..., 10:13] + w[..., 2:] * rgb(L["fill"])
+    out = al * (rgb(L["amb"]) * L["ambk"] * (.35 + .65 * ao[..., None]) + col * t2[..., None] * 1.55)
+    out = out + (rgb(L["shadow"]) * .30) * (1 - np.clip(t2, 0, 1))[..., None] ** 2 * (al.mean(-1, keepdims=True) > .02)
+    sp = G[..., 14] * G[..., 17]; sp = ss(.10, .22, sp + wob * .05) * .55 + ss(.35, .5, sp + wob * .06) * .6
+    out = out + sp[..., None] * L["sheen"] * col
+    if G.shape[-1] > 20 and (gv := np.clip(G[..., 20:23], 0, 4) * L["glow"]).any():
+        m = gv.max(-1); q = m * 9 + wob * .3; f = q - np.floor(q); q = (np.floor(q) + ss(.5 - L["soft"], .5 + L["soft"], f)) / 9; out = out + gv * ((.55 * q + .45 * m) / np.maximum(m, 1e-4))[..., None]; t2 = np.clip(t2 + m * .8, 0, 1.3)
+    out = np.where(G[..., 18:19] > 0, al * (1 + G[..., 18:19]), out)
+    return out, t2
+
+
+def hatch(G, t, L, S, x0, y0):
+    """pen strokes in the half-dark, turned with the surface"""
+    h, w = t.shape; X, Y = np.meshgrid(np.arange(w, dtype=np.float32) + x0, np.arange(h, dtype=np.float32) + y0)
+    gap = L["hatch"][0] * S; jit = noise(t.shape, x0, y0, 9 * S, 11) * .55 + noise(t.shape, x0, y0, 40 * S, 12) * 1.2
+    nx, ny = G[..., 1], G[..., 2]
+    def st(ang, k=1.0):
+        p = (X * np.cos(ang) + Y * np.sin(ang)) / (gap * k) + jit; f = np.abs(p - np.floor(p) - .5) * 2   # 1 at a stroke's middle
+        return ss(1 - .62, 1 - .30, f)
+    top = ny > .72; left = ~top & (nx > .35); right = ~top & (nx < -.35)
+    a = np.where(top, st(1.45), np.where(left, st(.95), np.where(right, st(2.2), st(.78)))); b = np.where(top, st(1.05), np.where(left, st(2.3), np.where(right, st(.85), st(2.36))))
+    fade = noise(t.shape, x0, y0, 14 * S, 13) * .10
+    k1, k2 = L["hatchat"]; H = a * ss(k1 + .08, k1 - .10, t + fade) * .8; H = np.maximum(H, b * ss(k2 + .06, k2 - .08, t + fade))
+    return H * L["hatch"][1]
+
+
+def lines(G, L, S, x0, y0):
+    """ink (0..1) and pale worn edges (0..1)"""
+    Z = np.where(G[..., 4] > 0, G[..., 0], 60).astype(np.float32); iz = 1 / Z; n = G[..., 1:4]; id_ = G[..., 4]
+    h = max(1, int(round(.3 * S))); J = np.zeros(Z.shape, np.float32); cvx = np.zeros(Z.shape, np.float32); cnc = np.zeros(Z.shape, np.float32)
+    for dx, dy in ((h, 0), (0, h)):
+        a, b = sh(iz, dx, dy), sh(iz, -dx, -dy); J = np.maximum(J, np.abs(a + b - 2 * iz) * Z)
+        na, nb = sh(n, dx, dy), sh(n, -dx, -dy); d = (nb - na); ang = 1 - (na * nb).sum(-1)      # nb is the surface on the right (or below)
+        s = d[..., 0] if dx else -d[..., 1]                                                      # normals opening outward: an outer edge
+        cvx = np.maximum(cvx, np.where(s > 0, ang, 0)); cnc = np.maximum(cnc, np.where(s <= 0, ang, 0))
+    idj = np.zeros(Z.shape, bool)
+    for dx, dy in ((1, 0), (0, 1)): idj |= sh(id_, dx, dy) != id_
+    zf = np.clip(7.5 / cv2.erode(Z, np.ones((3, 3))), .62, 1.7)
+    # a thing's outline is drawn by where it ends, and heavier the bigger the drop behind it
+    e1 = (J > .012) | idj; e2 = J > .055; e3 = J > .22
+    wv = 1 + .38 * noise(Z.shape, x0, y0, 7 * S, 21) + .3 * noise(Z.shape, x0, y0, 26 * S, 22)
+    lo, hi = L["line"]; ink = np.zeros(Z.shape, np.float32)
+    for m, wd, op in ((e1, lo, .8), (e2, (lo + hi) / 2, .95), (e3, hi, 1)):
+        d = near(m); wpx = np.maximum(wd * S * zf * wv * .5, .55); ink = np.maximum(ink, op * np.clip(wpx + .5 - d, 0, 1))
+    c = (cnc > .10) & (J <= .055); d = near(cv2.erode(c.astype(np.uint8), np.ones((2, 2))) > 0) if S > 2 else near(c)
+    ink = np.maximum(ink, .62 * np.clip(np.maximum(lo * .55 * S * zf * wv * .5, .4) + .5 - d, 0, 1) * ss(-.9, -.1, noise(Z.shape, x0, y0, 20 * S, 23)))
+    ink = np.maximum(ink, G[..., 16] * .85)
+    pale = ss(.10, .5, cvx) * (J < .2); pale = cv2.GaussianBlur(pale, (0, 0), max(.3, .22 * S)) * ss(-.7, .3, noise(Z.shape, x0, y0, 12 * S, 24))
+    return ink, np.clip(pale * 1.3, 0, 1)
+
+
+def draw(G, L, S, x0, y0):
+    G = np.asarray(G, np.float32); col, t = tone(G, L, S, x0, y0); H = hatch(G, t, L, S, x0, y0) * (G[..., 18] <= 0); ink, pale = lines(G, L, S, x0, y0); I = rgb(L["ink"])
+    grit = noise(t.shape, x0, y0, max(1, .34 * S), 31) * .5 + noise(t.shape, x0, y0, max(1, .9 * S), 32) * .5
+    col = col * (1 + .10 * grit[..., None])
+    col = col + pale[..., None] * L["edge"] * (.05 + col * .9) * (.35 + t[..., None])
+    col = col * (1 - H[..., None]) + I * H[..., None]
+    z0, z1 = L["airz"]; k = np.clip((G[..., 0] - z0) / (z1 - z0), 0, 1) ** .8 * L["airk"] * (1 - G[..., 23])
+    ink = ink * (1 - k * .75)
+    col = col * (1 - ink[..., None]) + I * ink[..., None]
+    col = col * (1 - k[..., None]) + rgb(L["air"]) * k[..., None]
+    return col
+
+
+def main():
+    pre, out, S, grp, look = sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
+    X0, Y0 = (float(sys.argv[6]), float(sys.argv[7])) if len(sys.argv) > 7 else (0, 0)
+    L = dict(LOOK, **json.load(open(look))); G, R, A = read(pre + ".g"), read(pre + ".r") if grp == 0 else None, read(pre + ".s") if grp == 0 else None
+    Vl = read(pre + ".v") if grp == 0 else None
+    H, W = G.shape[:2]; img = np.zeros((H, W, 4 if grp else 3), np.uint8); T, M = 1100, int(24 * S); ox, oy = int(X0 * S), int(Y0 * S)
+    if A is not None:
+        A = cv2.GaussianBlur(np.array(A[..., 0]), (0, 0), 1.6)
+    if Vl is not None:
+        VQ = Vl.shape[1] / (W / S); Vl = cv2.GaussianBlur(np.array(Vl), (0, 0), 1.7)
+    wid = L.get("water_id", 2)
+    for ty in range(0, H, T):
+        for tx in range(0, W, T):
+            y0, y1, x0, x1 = max(0, ty - M), min(H, ty + T + M), max(0, tx - M), min(W, tx + T + M); g = np.array(G[y0:y1, x0:x1])
+            if grp and not (np.floor(g[..., 4] / 1000) == grp).any(): continue
+            px, py = x0 + ox, y0 + oy; c = draw(g, L, S, px, py)
+            Yu = (np.arange(y0, y1, dtype=np.float32)[:, None] + oy) / S; Xu = (np.arange(x0, x1, dtype=np.float32)[None] + ox) / S
+            if R is not None and (g[..., 4] == wid).any():
+                w = g[..., 4] == wid; r = draw(np.array(R[y0:y1, x0:x1]), dict(L, line=[L["line"][0] * .8, L["line"][1] * .7], hatch=[L["hatch"][0], L["hatch"][1] * .6]), S, px, py)
+                r = np.where(R[y0:y1, x0:x1, 4:5] > 0, r, rgb(L["shaft"])); gr = np.clip(-g[..., 1:2] * 0 + 1 - np.abs(g[..., 2:3]) * 0, 0, 1)
+                Zw = g[..., 0]; gz = 1.4 / np.hypot(Zw, 1.4); fres = .10 + .90 * (1 - gz) ** 2.2
+                # the mirrored light breaks into flat strokes: contrast up, darks fall to black
+                r = np.clip((r - .035) * 1.25, 0, 1); wc = rgb(L["water"]) + r * (fres * L["mirror"])[..., None]
+                crest = noise(w.shape, px, py / 1.0, 6 * S, 51)
+                c = np.where(w[..., None], wc, c); d = near(w) if False else None
+                e = np.zeros(w.shape, bool); e |= (sh(g[..., 4], 0, 1) != g[..., 4]) & w; dl = near(e); c = np.where((w & (dl < .9 * S))[..., None], c * .4 + rgb("#7f979a") * .28 * ss(-.4, .5, crest)[..., None], c)
+            if Vl is not None:   # steam and smoke, cut into a few tones
+                mx, my = np.meshgrid((np.arange(x0, x1, dtype=np.float32) + .5) / S * VQ - .5, (np.arange(y0, y1, dtype=np.float32) + .5) / S * VQ - .5); vv = cv2.remap(Vl, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+                a = np.clip(vv[..., 3], 1e-4, 1); vc = np.clip(vv[..., :3], 0, 4) / a[..., None]; q = a * 7 + noise(a.shape, px, py, 5 * S, 42) * .22; a2 = (np.floor(q) + ss(.32, .68, q - np.floor(q))) / 7; a = np.clip((L["volcel"] * a2 + (1 - L["volcel"]) * a) * L["volk"], 0, 1); c = c * (1 - a[..., None]) + vc * a[..., None]
+            if A is not None:
+                mx, my = np.meshgrid((np.arange(x0, x1, dtype=np.float32) + .5) / S * .5 - .5, (np.arange(y0, y1, dtype=np.float32) + .5) / S * .5 - .5); a = cv2.remap(A, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+                a = np.clip(a * L["shaftk"], 0, 1); q = a * 6 + noise(a.shape, px, py, 5 * S, 41) * .25; a2 = (np.floor(q) + ss(.3, .7, q - np.floor(q))) / 6; a = .55 * a2 + .45 * a
+                c = c + (rgb(L["shaft"]) - c * .4) * a[..., None]
+            if grp == 0:
+                v = 1 - L["vig"] * (np.abs(Xu / 1480 - .5) * 2) ** 2.6; c = c * v[..., None]; qa, qb, qk = L["quiet"]; c = c * (1 - qk * ss(qa - 30, qa + 30, Yu) * ss(qb + 60, qb, Yu))[..., None]
+            if grp == 2: c = c * L['forek']
+            m = np.mean(c, -1, keepdims=True); c = np.clip(m + (c - m) * L["sat"], 0, 1)
+            sy, sx = slice(ty - y0, min(H, ty + T) - y0), slice(tx - x0, min(W, tx + T) - x0); img[ty:min(H, ty + T), tx:min(W, tx + T), :3] = (c[sy, sx][..., ::-1] * 255 + .5).astype(np.uint8)
+            if grp:
+                own = (np.floor(g[..., 4] / 1000) == grp); al = np.clip(1.2 - near(own) / (.5 * S * L["line"][1]), 0, 1); al = np.where(own, 1, al)
+                img[ty:min(H, ty + T), tx:min(W, tx + T), 3] = (al[sy, sx] * 255).astype(np.uint8)
+    cv2.imwrite(out, img, [cv2.IMWRITE_PNG_COMPRESSION, 3]); print("inked", out, W, H)
+
+
+main()
