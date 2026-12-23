@@ -137,7 +137,7 @@ const face = [[0.02, -0.56], [0.17, -0.5], [0.26, -0.38], [0.305, -0.22], [0.318
   // ================= what has crumbled off her, holding where it broke
   f.bone('chips'); { const bit = (c, r, a, t = LF, k = 1.4) => { const e = 1.25 + f.r() * 0.7, W = jag(f, c, r * e, 4 + Math.floor(f.r() * 2), 0.3, a, 0.42 / e + 0.16).map(p => p.slice(0, 2)); shell(f, W, [egg(c, r * 1.5, r * 1.3, a, r * 0.8), ridge([add(c, rot([-r, 0], a)), add(c, rot([r, 0], a))], [r * 0.2, r * 0.2], 0.9)], [-r * 0.34, r * 0.26], { k, t, so: so({ step: 3, pen: 1.4, soft: 6, hatch: 9 }), leaf: { cracks: 2, chips: 2, laps: 1 } }); };
     for (const [x, y, r, a] of [[1100, 640, 34, 0.4], [1164, 700, 18, 1.2], [1128, 566, 13, 2], [1090, 1010, 26, 0.7], [1150, 960, 14, 0.2], [470, 580, 28, 1], [418, 640, 14, 2], [1080, 470, 17, 0.5], [1420, 1180, 22, 0.3], [1466, 1120, 12, 1], [1470, 1270, 15, 2], [330, 800, 20, 0.6], [1250, 880, 15, 1.4], [540, 480, 13, 0.4], [280, 900, 10, 1], [1190, 1040, 11, 0.2]]) bit([x, y], r, a);
-    for (let i = 0; i < 34; i++) flake(f, [rnd(f, 260, 1480), rnd(f, 420, 1480)], rnd(f, 6, 12)); }
+    for (let i = 0; i < 60; i++) { const p = [rnd(f, 260, 1490), rnd(f, 420, 1480)], s = rnd(f, 6, 12); if (p[0] > 440 + Math.max(0, 620 - p[1]) * 0.1 && p[0] < (p[1] > 1060 ? 1400 : 1080)) continue; flake(f, p, s); } }
   return S.tidy(f);
 }
 module.exports = { build: god, heroes: [{ key: 'shattered_god', name: 'The Shattered God', tier: 'ruler', w: 1600, h: 1600, flip: true, build: god }] };

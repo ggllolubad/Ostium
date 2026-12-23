@@ -13,8 +13,8 @@ const GY = 1370, V = ['#b096ec', '#4b3a78', '#1f1738', '#0c0818', '#030206'], VF
 function leviathan() {
   const f = new Fig(S.base(1502, 1400, { inkW: 2.3, inkHeavy: 5.6 }));
   const ctrl = [[196, 1010], [286, 1140], [440, 1232], [640, 1248], [838, 1176], [944, 1000], [906, 818], [752, 706], [600, 610], [540, 470], [604, 330], [730, 262]], hw = [84, 98, 112, 118, 114, 106, 99, 92, 86, 80, 74, 70], R = F3.rib(ctrl, hw, 10), N = ctrl.length - 1;
-  const uAt = p => R.near(p), cu = [0, 0.13, 0.27, 0.41, 0.545, 0.665, 0.775, 0.885, 1].map((u, i) => u), ctrl2 = [[220, 356], [340, 250], [470, 236], [548, 318], [530, 420], [500, 520]], R2 = F3.rib(ctrl2, [66, 74, 76, 72, 66, 60], 10);
-  f.joint('tear', [240, 700]); for (let i = 1; i <= 8; i++) f.joint('seg_' + i, R.at(cu[i - 1]).p, i > 1 ? 'seg_' + (i - 1) : 'tear'); const HC = [796, 246]; f.joint('head', [728, 262], 'seg_8').joint('jaw', [772, 300], 'head').joint('coil_1', R2.at(0.02).p, 'tear').joint('coil_2', R2.at(0.5).p, 'coil_1');
+  const uAt = p => R.near(p), cu = [0, 0.13, 0.27, 0.41, 0.545, 0.665, 0.775, 0.885, 1].map((u, i) => u), ctrl2 = [[220, 356], [340, 250], [470, 236], [550, 322], [552, 450], [600, 584], [716, 690]], R2 = F3.rib(ctrl2, [66, 74, 76, 70, 60, 54, 48], 10);
+  f.joint('tear', [240, 700]); for (let i = 1; i <= 8; i++) f.joint('seg_' + i, R.at(cu[i - 1]).p, i > 1 ? 'seg_' + (i - 1) : 'tear'); const HC = [796, 246]; f.joint('head', [728, 262], 'seg_8').joint('jaw', [772, 300], 'head').joint('coil_1', R2.at(0.02).p, 'tear').joint('coil_2', R2.at(0.4).p, 'coil_1');
   f.bone('root'); S.footing(f, [610, GY + 2], 470, { ry: 15, chips: 0 }); for (const [x, s] of [[1010, 9], [1040, 6], [930, 7], [120, 8]]) S.flake(f, [x, GY + 3], s, 0.1);
   const so = (x = {}) => Object.assign({ step: 4, pen: 1.7, soft: 22, th: TH, hatch: 11 }, x);
 
@@ -41,7 +41,7 @@ function leviathan() {
       rimlit(f, I, { w: far ? 3 : 4.6, col: far ? VIO.d : VIO.m, hot: far ? VIO.m : VIO.l, len: 24, keep: p => dot(sub(p, qa.p), qa.d) > 8 && dot(sub(qb.p, p), qb.d) > 8 }); rimlit(f, I, { w: far ? 2 : 3, dir: mul(f.L, -1), col: VIO.d, hot: VIO.m, len: 12, gap: 14, keep: p => dot(sub(p, qa.p), qa.d) > 8 && dot(sub(qb.p, p), qb.d) > 8 }); if (o.after) o.after(I); };
     if (o.root) S.fade(f, o.root[0], o.root[1], body); else body(); };
   // the turn of it that is still behind
-  len('coil_1', R2, 0, 0.5, VF, { far: true, root: [[214, 380], [330, 270]], fin: 54 }); len('coil_2', R2, 0.5, 1, VF, { far: true, fin: 48 });
+  len('coil_1', R2, 0, 0.4, VF, { far: true, root: [[214, 380], [330, 270]], fin: 54 }); len('coil_2', R2, 0.4, 1, VF, { far: true, fin: 40 });
   const lid = ['#a48bd6', '#5b4691', '#2b2047', '#140e24', '#060409'], EY = (u, v, r, da, o) => { const q = R.at(u), p = R.on(u, v); eye(f, p, r, Math.atan2(q.d[1], q.d[0]) + da, Object.assign({ lid, thick: 0.36, lash: 'none' }, o)); };
   len('seg_1', R, 0, cu[1], V, { root: [[214, 1040], [320, 1180]] });
   for (let i = 2; i <= 8; i++) { const o = { fin: i === 8 ? 58 : 74 };

@@ -1,5 +1,5 @@
 {
- "base": "foe_mass",
+ "base": "foe_mass_rooted",
  "idle": {
   "dur": 5.0,
   "keys": [
@@ -158,5 +158,213 @@
   "The Burns Flare": "shatter",
   "An Open Hand Falls": "grasp",
   "The Burns": "grasp"
+ },
+ "death": {
+  "dur": 2.4,
+  "keys": [
+   {
+    "t": 0.1,
+    "e": "snap",
+    "s": {
+     "head": [
+      0,
+      -12
+     ],
+     "nimbus": [
+      0,
+      -8
+     ],
+     "chest": [
+      0,
+      -5
+     ],
+     "hand_f": [
+      0,
+      -10
+     ],
+     "chips": [
+      0,
+      -10
+     ]
+    }
+   },
+   {
+    "t": 0.34,
+    "e": "in",
+    "s": {
+     "head": [
+      4,
+      60
+     ],
+     "nimbus": [
+      0,
+      -30
+     ],
+     "chest": [
+      0,
+      44
+     ],
+     "tooth": [
+      0,
+      16
+     ],
+     "hand_f": [
+      6,
+      140
+     ],
+     "chips": [
+      0,
+      40
+     ],
+     "arm_n": [
+      0,
+      4
+     ]
+    },
+    "b": {
+     "head": 14,
+     "nimbus": -8,
+     "chest": 3,
+     "hand_f": 14
+    }
+   },
+   {
+    "t": 0.56,
+    "e": "in",
+    "s": {
+     "head": [
+      44,
+      298
+     ],
+     "nimbus": [
+      0,
+      0
+     ],
+     "chest": [
+      4,
+      96
+     ],
+     "tooth": [
+      0,
+      34
+     ],
+     "hand_f": [
+      14,
+      288
+     ],
+     "chips": [
+      0,
+      92
+     ],
+     "arm_n": [
+      4,
+      8
+     ],
+     "mantle": [
+      6,
+      0
+     ]
+    },
+    "b": {
+     "head": 56,
+     "nimbus": -22,
+     "chest": 7,
+     "hand_f": 5,
+     "mantle": -2
+    }
+   },
+   {
+    "t": 0.66,
+    "e": "out",
+    "s": {
+     "head": [
+      46,
+      286
+     ],
+     "nimbus": [
+      0,
+      6
+     ],
+     "chest": [
+      4,
+      92
+     ],
+     "tooth": [
+      0,
+      34
+     ],
+     "hand_f": [
+      14,
+      280
+     ],
+     "chips": [
+      0,
+      98
+     ],
+     "arm_n": [
+      4,
+      7
+     ],
+     "mantle": [
+      7,
+      0
+     ]
+    },
+    "b": {
+     "head": 60,
+     "nimbus": -25,
+     "chest": 6,
+     "hand_f": 8,
+     "mantle": -3
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "in",
+    "s": {
+     "head": [
+      48,
+      300
+     ],
+     "nimbus": [
+      0,
+      10
+     ],
+     "chest": [
+      4,
+      98
+     ],
+     "tooth": [
+      0,
+      36
+     ],
+     "hand_f": [
+      14,
+      288
+     ],
+     "chips": [
+      0,
+      106
+     ],
+     "arm_n": [
+      4,
+      8
+     ],
+     "mantle": [
+      7,
+      0
+     ]
+    },
+    "b": {
+     "head": 63,
+     "nimbus": -27,
+     "chest": 7,
+     "hand_f": 5,
+     "mantle": -3
+    }
+   }
+  ],
+  "hold": true,
+  "still": 1.0
  }
 }
