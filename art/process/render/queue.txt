@@ -4,25 +4,6 @@
 #   keepers <ky_x|folk_x>...       the abbey's people        event <id>...   event pictures
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-room stair
-room fleet_ice
-room baths_pool
-room baths_cistern
-room foundry_roof
-room brine_grotto
-room silence_camp
-room silence_tundra
-room silence_boss
-room silence_shrine
-room silence_rift
-room nave
-room throne
-room ossuary
-room garden_heart
-room rime_breach
-room sky_boss
-room sky_gate
-room rime_glacier
-room pits_shaft
-room fleet_boss
-room belfry
+figures --px 1.5 wrecker drowned_bosun storm_harpy
+figures --px 1.5 lighthouse_keeper harpy_matron
+figures --px 2 tide_crab
