@@ -5,21 +5,4 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-event _bird _people abandoned_anvil abbess_ghost
-event barrow_paid_mourner barrow_quicklime_pit baths_anointing_room baths_scalding_font
-event bog_offering bone_scribe canary_cage coast_false_light
-event coast_wreckers_table cocooned_knight collapsed_stair confession_fire
-event corpse_cart drowned_chapel drowned_guest eel_nest
-event fairy_ring fallen_feather figurehead fleet_loaded_gun
-event fleet_paymaster flooded_armory foundry_cooling_rack foundry_shift_bell
-event frozen_campfire frozen_scout garden_grafting_bench garden_sleeper
-event gardeners_journal grave_goods hag_kettle hive_queens_portion
-event hive_stung_man honey_cell lantern_keeper lightning_rod
-event listening_stone mire_hags_washing mire_punt pilgrim_corpse
-event pits_lamp_room pits_yellow_seam plague_doctor powder_cache
-event pyre_ash_reader pyre_unfinished_saint rift_edge rime_hanging_climber
-event rime_meltwater_font ships_galley silence_tongueless_bell silence_warm_place
-event singing_well sky_scales sky_unfinished_chord spire_astronomers_supper
-event spire_late_arrival star_chart starving_survivor steam_vent
-event stopped_clock storm_capacitor tide_shrine towel_cupboard
-event unburnt_relic wreck_hold
+figures --px 1.5 stilt_fowler
