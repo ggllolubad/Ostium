@@ -1,0 +1,175 @@
+{
+"key": "hush_child",
+"source": "worlds/world_XII_b_hush_child",
+"scale": 0.6,
+"canvas": [
+360,
+492
+],
+"ground": 471.6,
+"flip": true,
+"ink": [
+46.0,
+248.5,
+239.5,
+481.5
+],
+"full_box": [
+0.0,
+0.0,
+360.0,
+492.0
+],
+"bones": {
+"board": {
+"pivot": [
+181.2,
+470.4
+],
+"parent": null
+},
+"head": {
+"pivot": [
+179.4,
+367.14
+],
+"parent": "board"
+},
+"fist": {
+"pivot": [
+140.4,
+382.62
+],
+"parent": "board"
+},
+"hoop": {
+"pivot": [
+182.04,
+326.46
+],
+"parent": "board"
+},
+"charms": {
+"pivot": [
+175.74,
+266.16
+],
+"parent": "hoop"
+},
+"strap": {
+"pivot": [
+139.92,
+397.02
+],
+"parent": "board"
+}
+},
+"layers": [
+{
+"name": "00_root",
+"bone": "root",
+"z": 0,
+"pos": [
+117.6,
+465.6
+],
+"size": [
+122.0,
+13.0
+]
+},
+{
+"name": "01_strap",
+"bone": "strap",
+"z": 1,
+"pos": [
+46.2,
+388.8
+],
+"size": [
+104.5,
+89.5
+]
+},
+{
+"name": "02_board",
+"bone": "board",
+"z": 2,
+"pos": [
+129.6,
+288.0
+],
+"size": [
+102.5,
+190.0
+]
+},
+{
+"name": "03_head",
+"bone": "head",
+"z": 3,
+"pos": [
+145.8,
+302.4
+],
+"size": [
+65.5,
+69.0
+]
+},
+{
+"name": "04_fist",
+"bone": "fist",
+"z": 4,
+"pos": [
+117.6,
+350.4
+],
+"size": [
+30.5,
+48.0
+]
+},
+{
+"name": "05_hoop",
+"bone": "hoop",
+"z": 5,
+"pos": [
+126.0,
+248.4
+],
+"size": [
+108.0,
+100.0
+]
+},
+{
+"name": "06_charms",
+"bone": "charms",
+"z": 6,
+"pos": [
+148.2,
+253.2
+],
+"size": [
+63.5,
+41.0
+]
+},
+{
+"name": "07_board",
+"bone": "board",
+"z": 7,
+"pos": [
+118.8,
+462.0
+],
+"size": [
+115.0,
+18.0
+]
+}
+],
+"relit": true,
+"px": 2.0
+}
