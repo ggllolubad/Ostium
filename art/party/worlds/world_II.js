@@ -1596,6 +1596,6 @@ module.exports = {
     { key: 'fen_hag', name: 'Fen Hag', tier: 'human', w: 600, h: 820, flip: true, build: require('./fen_hag').fenHag },
     { key: 'mire_toad', name: 'Mire Toad', tier: 'small', w: 600, h: 820, flip: true, build: require('./mire_toad').mireToad },
     { key: 'leech_swarm', name: 'Leech Swarm', tier: 'small', w: 600, h: 820, flip: true, build: require('./leech_swarm').leechSwarm },
-    { key: 'fen_lurker', name: 'Fen Lurker', tier: 'large', w: 900, h: 1100, flip: true, build: fenLurker },
+    { key: 'fen_lurker', name: 'Fen Lurker', tier: 'large', w: 900, h: 1100, flip: true, build: require('./fen_lurker').fenLurker },
   ],
 };
