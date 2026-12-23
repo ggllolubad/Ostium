@@ -57,7 +57,7 @@ static v3 sky(float x, float y) { float n = ns(V(x * .0032f, y * .013f, 1)) + .5
 static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p, no = V(0, 0, 0);
   if (id0 == SKY_ID) { float z = fmaxf(-s.v.z, .05f); s.al = sky(-s.v.x / z * 652, -s.v.y / z * 652); s.sky = 1; }
   else if (s.id == SNOW) { snowSurf(s); s.al = V(1, 1, 1) * (dot(s.al, V(.33f, .33f, .33f))) * 1.02f; s.gv = s.gv * .4f; float w = fr(dot(p, V(.9f, 0, .44f)) * 1.7f + 1.3f * ns(p * V(.6f, 0, 1.6f))); if (s.px < .02f) s.ln = fmaxf(s.ln, .22f * ss(.05f, .015f, fminf(w, 1 - w)) * ss(.0f, .4f, ns(p * V(.8f, 0, 1.4f)))); if (id0 < 1000 && p.z < 13) { float ho = hearthHole(p.x, p.z); if (ho < .12f && (s.n.y < .7f || ho < 0)) taken(s, -1); else if (ho < .06f) taken(s, .02f); } }
-  else if (s.id == DARK) { taken(s, -1); }
+  else if (s.id == DARK) { taken(s, -1); if (len2(p.x - HE.x, p.z - HE.z) > 2.2f) s.wet = 0; }   // the hearth is the void; tent doors and mask slits are only dark
   else if (s.id == TENT) { const Tn *b = TN; float bd = 99; for (auto &t : TN) { float d = len2(p.x - t.p.x, p.z - t.p.z) - t.R; if (d < bd) bd = d, b = &t; } v3 q = rotY(p - b->p, b->turn); float a = atan2f(q.x, -q.z); hideSurf(s, a * b->R * (1 - .8f * q.y / b->H) + b->s * 3, q.y * 1.15f, b->s, .30f + .5f * ss(.9f, .1f, q.y)); taken(s, tentHole(q, *b)); }
   else if (s.id == MASK) { s.al = mix3(V(.50f, .47f, .41f), V(.72f, .69f, .62f), h1((int)floorf(p.x / .75f), 3)) * (1 + .15f * fbm(p * 7.f, 2)); float st = fr(p.y * 26); s.ln = .3f * ss(.15f, .05f, fabsf(st - .5f)) * (fabsf(fr(p.x * 1.3f) - .5f) < .03f); }
   else if (s.id == STONE_) { s.al = V(.27f, .275f, .29f) * (1 + .3f * fbm(p * 4.f, 3)); rimed(s, .5f, no); }

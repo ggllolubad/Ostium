@@ -3,7 +3,7 @@
 #define NB(c, r) (len(p - (c)) - (r))
 static float ledgeTop(v3 p) { return 2.12f + .05f * ns(p * 1.3f); }
 // ---- far: on the wall and the ledge
-static const v3 LA = {-4.75f, 3.7f, 8.1f}, LB = {-1.1f, 3.75f, 11.6f};          // the swaddling line: an iron peg in the wall, a turn round the pillar
+static const v3 LA = {-4.75f, 3.7f, 8.1f}, LB = {-.72f, 3.80f, 11.9f};          // the swaddling line: an iron peg in the wall, a turn round the pillar
 static const struct { float u, w, l; int k; float s; } WASH[] = {{.13f, .17f, .62f, 0, 1}, {.27f, .34f, .86f, 1, 2}, {.42f, .13f, 1.02f, 3, 3}, {.55f, .36f, .58f, 2, 4}, {.71f, .30f, .8f, 1, 6}, {.85f, .14f, .8f, 3, 7}};
 static const struct { v3 a; float l, w, s; } WEEDS[] = {{{-4.55f, 1.95f, 8.f}, .7f, .05f, 1}, {{-4.4f, 1.95f, 8.9f}, .45f, .06f, 2}, {{-4.1f, 1.95f, 9.9f}, .8f, .05f, 3}, {{3.1f, 5.6f, 11.4f}, 1.5f, .07f, 4}, {{3.45f, 5.7f, 11.3f}, 1.0f, .06f, 5}, {{6.1f, 5.4f, 11.2f}, 1.7f, .07f, 6}, {{5.8f, 5.5f, 11.3f}, .9f, .06f, 7}, {{2.5f, 5.3f, 10.8f}, .8f, .06f, 8}};
 static void farThings(H &h, v3 p) {

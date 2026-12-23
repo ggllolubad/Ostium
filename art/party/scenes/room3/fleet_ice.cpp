@@ -65,6 +65,6 @@ static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; int k = 0;
   else if (s.id == SPLASH) { iceSurf(s, p, V(0, 1, 0), .5f, .5f, .25f, .5f, 5); s.al = mix3(s.al, V(.60f, .68f, .73f), .5f); s.gv = s.gv * .38f; }
   else if (s.id == BLOCK) { iceSurf(s, p, V(.1f, 1, 0), .3f, .5f, .4f, .75f, 7); if (s.n.y > .75f) snowSurf(s); }
   else if (s.id == ICICLE) { icicleSurf(s); s.gv = s.gv * .5f; } else if (s.id == FARS) { s.al = hex(0x3a424b); s.wet = 0; }
-  else if (s.id == WOODM) { woodSurf(s, p.x + .2f * p.y, p.y * 1.3f + p.z, hex(0x33302e), hex(0x5b5450), 0); rimed(s, id0 >= 2000 ? .6f : .5f + .5f * ss(.35f, .7f, s.n.y), WINDY); } else if (s.id == IRON) { ironSurf(s); rimed(s, .3f, WINDY); } else if (s.id == ROPE_) { s.al = hex(0x66717c); rimed(s, .6f, WINDY); }
+  else if (s.id == WOODM) { woodSurf(s, p.x + .2f * p.y, p.y * 1.3f + p.z, hex(0x33302e), hex(0x5b5450), 0); rimed(s, id0 >= 2000 ? .6f : .5f + .5f * ss(.35f, .7f, s.n.y), WINDY); } else if (s.id == IRON) { ironSurf(s); rimed(s, .3f, WINDY); } else if (s.id == ROPE_) { s.al = hex(0xa3aeb6); rimed(s, .8f, WINDY); }
   s.id = id0; }
 #include "main.h"

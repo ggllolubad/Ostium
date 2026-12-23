@@ -3,7 +3,7 @@
 // round piers on the left with the aisle behind them, a round apse at the end, right of the middle, and high in its wall the
 // great wheel window. The light comes in through the wheel, down over the dais, and lies on the wet floor in the wheel's own shape.
 // Under the window hangs the cloth of estate, seven lengths of blue velvet gone to rags; his carpet still runs down the steps.
-#include "stone.h"
+#include "surf.h"
 #include "things.h"
 enum { WALL = 1, WATER, PIER, FLOOR, STEP_, CLOTH, CARPET, GLASS, LEAD, GOLD, WOODM, IRON, CORAL, KELP, VOIDID, SILT, ROOF, SKY, DARKD };
 #define WATER_ID 2

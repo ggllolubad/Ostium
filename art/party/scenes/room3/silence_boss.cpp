@@ -34,7 +34,7 @@ static H map(v3 p) { H h = {999, 0}; int pt;
   if (VIS & 1) {
     float hole = 9; for (auto &c : {V(4.2f, 0, 17.5f), V(8.3f, 0, 20.f), V(-.6f, 0, 20.5f)}) hole = fminf(hole, tear(p.x - c.x, p.z - c.z, .62f, .50f, c.x));
     put(h, fmaxf(p.y, -fmaxf(hole, -.5f - p.y)), WATER); if (hole < .3f) { put(h, fmaxf(p.y + .10f, hole - .1f), DARK); put(h, fmaxf(fabsf(hole - .08f) - .05f, fabsf(p.y) - .035f) * .8f, SNOW); }
-    if (p.z < 62) put(h, p.y > 1.2f ? p.y - .9f : (p.y - snowH(p.x, p.z, p.y)) * .74f, SNOW); if (p.y < .4f) { float f = frostH(p.x, p.z); put(h, fmaxf(p.y - .020f - .018f * ns(p * 21.f), -f) * .7f, FROST); }
+    if (p.z < 62) put(h, p.y > 1.2f ? p.y - .9f : (p.y - snowH(p.x, p.z, p.y)) * .74f, SNOW); if (p.y < .4f) { float f = frostH(p.x, p.z); put(h, fmaxf(p.y - .020f - .014f * ns(p * 9.f), -f) * .7f, FROST); }
     if (p.z > 60) { float hy = 1.3f * ss(66, 74, p.z) + 3.4f * ss(80, 130, p.z) * (.7f + .5f * ns(V(p.x * .018f, 2, 1))) + .5f * ns(V(p.x * .08f, 5, p.z * .04f)); put(h, (p.y - hy + .4f) * .6f, SNOW); } else put(h, 63.5f - p.z, SNOW);
     if (p.z > 66 && p.z < 90 && p.x < -10 && p.x > -62) { const float X[][3] = {{-46, 78, 1}, {-40, 80, 2}, {-33, 77, 3}, {-24, 82, 4}}; for (auto &t : X) { v3 q = p - V(t[0], .9f, t[1]); if (len2(q.x, q.z) < 4) put(h, tent(q, 2.6f, 4.f, t[2], pt), TENT); else put(h, len2(q.x, q.z) - 3.4f, TENT); } } else put(h, fmaxf(fmaxf(66 - p.z, p.z - 90), fmaxf(p.x + 10, -62 - p.x)) + .4f, TENT);
     for (auto &a : AJ) { v3 q = rotY(p - a.p, a.t); if (fabsf(q.x) > a.w + .9f || fabsf(q.z) > 1.f || q.y > a.h + .6f) { put(h, fmaxf(fmaxf(fabsf(q.x) - a.w - .5f, fabsf(q.z) - .7f), q.y - a.h - .35f), ARCH); continue; } put(h, jawArch(q, a.w, a.h, a.s), ARCH);
@@ -56,7 +56,7 @@ static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p, no = V(0, 0,
   else if (s.id == WATER) { s.al = V(.05f, .055f, .07f); s.wet = 1; s.gl = 90; }
   else if (s.id == SNOW) { snowSurf(s); s.al = V(1, 1, 1) * s.al.y * 1.0f; s.gv = s.gv * .4f; }
   else if (s.id == FROST) { s.al = V(.74f, .77f, .81f) * (1 + .2f * ns(p * 30.f)); s.gv = V(.05f, .055f, .065f); float f = fr(atan2f(p.z - RC.z, p.x - RC.x) * len2(p.x - RC.x, p.z - RC.z) * 9 + 2 * ns(p * 6.f)); s.ln = .35f * ss(.16f, .05f, fminf(f, 1 - f)) * (s.px < .02f); }
-  else if (s.id == DARK) taken(s, -1);
+  else if (s.id == DARK) { taken(s, -1); if (id0 >= 2000) s.wet = 0; }
   else if (s.id == ARCH || s.id == FARCH) { ivorySurf(s, p.y); s.al = s.al * mixf(1.0f, 1.35f, ss(0, 3, p.y)); rimed(s, .42f, no); }
   else if (s.id == CHARM) ivorySurf(s, p.x + p.y); else if (s.id == TENT) { s.al = V(.42f, .40f, .37f); rimed(s, .5f, no); }
   else if (s.id == SKIN) { hideSurf(s, p.x * .7f, p.z * .7f + p.y * .5f, 4, .18f); if (id0 < 1000 && p.y < 1.4f && len(p - V(-4.15f, .30f, 10.4f)) < 1.2f) { v3 q = rotX(rotY(p - V(-4.15f, .30f, 10.4f), .35f), .30f); s.ln = 0; float r = len2(q.x, q.z), m = fminf(fabsf(r - .62f), fabsf(len2(q.x + .1f, q.z) - .22f)); s.al = V(.56f, .53f, .47f) * (1 + .15f * fbm(p * 4.f, 3)); if (m < .014f) s.al = V(.18f, .16f, .15f); taken(s, tear(q.x - .30f, q.z + .12f, .34f, .30f, 2)); } }

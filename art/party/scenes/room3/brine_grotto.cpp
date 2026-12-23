@@ -80,7 +80,7 @@ static const Lamp LAMPS[] = {
   {{4.0f, 1.9f, 10.4f}, {.72f, .90f, .92f}, 3.0f, 17, 1},   // the light thrown back off the pool and the chimney's foot
   {{4.7f, 6.6f, 12.9f}, {.82f, .95f, .94f}, 5.0f, 8, 1},     // daylight caught inside the chimney
   {{.4f, 1.5f, 19.5f}, {.50f, .68f, .74f}, 2.2f, 10, 1},     // a breath of light far back in the second chamber
-  {{-3.92f, 2.62f, 8.62f}, {1.f, .74f, .42f}, 1.9f, 4.2f, 1},      // three tallow ends still burning by the cradle: somebody comes here
+  {{-3.92f, 2.70f, 8.45f}, {1.f, .80f, .54f}, 1.35f, 4.2f, 1},      // three tallow ends still burning by the cradle: somebody comes here
   {{-.8f, 3.6f, 3.4f}, {.74f, .73f, .68f}, .9f, 15, 0},      // what little comes in behind us
 };
 #define NLAMP 5
