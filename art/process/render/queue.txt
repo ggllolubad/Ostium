@@ -5,5 +5,5 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 1.5 porter_of_heaven
-figures --px 1.5 weigher_of_souls
+figures --px 1.5 ice_edge_orca ice_eel musk_ox
+figures --px 2 pit_adder
