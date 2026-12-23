@@ -2309,7 +2309,7 @@ module.exports = {
     { key: 'the_voiceless_chief', name: 'The Voiceless Chief', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: voicelessChief },
     { key: 'ice_fisher', name: 'Ice-Fisher', tier: 'human', w: 600, h: TIERS.human[1], flip: true, build: require('./ice_fisher').build },
     { key: 'hush_child', name: 'Hush-Child', tier: 'small', w: 600, h: TIERS.small[1], flip: true, build: require('./hush_child').build },
-    { key: 'lemming_drift', name: 'Lemming Drift', tier: 'small', w: 760, h: TIERS.small[1], flip: true, build: lemmingDrift },
+    { key: 'lemming_drift', name: 'Lemming Drift', tier: 'small', w: 780, h: TIERS.small[1], flip: true, build: require('./lemming_drift').lemmingDrift },
     { key: 'lead_dog', name: 'Lead Dog', tier: 'large', w: 1100, h: TIERS.large[1], flip: true, build: require('./lead_dog').leadDog },
     { key: 'sledge_hauler', name: 'Sledge Hauler', tier: 'large', w: 1500, h: TIERS.large[1], flip: true, build: require('./sledge_hauler').build },
     { key: 'the_silent_singers', name: 'The Silent Singers', tier: 'human', w: 720, h: TIERS.human[1], flip: true, build: require('./silent_singers').build },
