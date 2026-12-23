@@ -15,7 +15,7 @@ extends Control
 ## An empty pile is the worn hollow where its cards would lie.
 
 const BACK := preload("res://assets/art/ui/card/pile_back.png")             # the card back, keyhole left out
-const CHARRED := preload("res://assets/art/ui/card/pile_back_charred.png")  # the same, burnt (tools/art/card_fx.py)
+const CHARRED := preload("res://assets/art/ui/card/pile_back_charred.png")  # the same, burnt (tools/art/ui/marks.py)
 const BELT := preload("res://assets/art/ui/card/pile_back_belt.png")        # the flasks' back: green, a flask in the ring
 const EMPTY := preload("res://assets/art/ui/card/pile_empty.png")
 const BULB_Y := 278.0 / 504.0   # the middle of the flask's bulb, down the belt card

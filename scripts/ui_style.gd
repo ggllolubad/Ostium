@@ -97,7 +97,7 @@ static func make_theme() -> Theme:
 	t.set_font("normal_font", "RichTextLabel", font_rm)
 	t.set_font("italics_font", "RichTextLabel", font_it)
 	t.set_font("bold_font", "RichTextLabel", font_sc)
-	# textured parchment buttons (tools/art/ui_tex.py), not flat fills
+	# cut slips of paper (scripts/ink_box.gd), not flat fills
 	for st in ["normal", "hover", "pressed", "disabled"]:
 		t.set_stylebox(st, "Button", tex_box({"normal": "btn_parch", "hover": "btn_parch_hover", "pressed": "btn_parch_down", "disabled": "btn_parch_off"}[st]))
 	var fb := box(PARCH_L, RED, 2)

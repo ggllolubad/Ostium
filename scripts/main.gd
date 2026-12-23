@@ -3551,9 +3551,9 @@ func _show_result() -> void:
 	dim.size = overlay.size
 	Stage.bleed(dim)
 	overlay.add_child(dim)
-	overlay.add_child(_sheet_at(Rect2(400, 222, 800, 480)))
-	UiFlair.appear(overlay, 0.3)
 	var win: bool = s.outcome == "victory"
+	overlay.add_child(_sheet_at(Rect2(400, 222, 800, 480 if win else 370)))   # a defeat has only its rounds to tell
+	UiFlair.appear(overlay, 0.3)
 	Sfx.play("victory" if win else "defeat")
 	var t := UiStyle.label("Victory" if win else "The company is lost", 72, UiStyle.font_bl, UiStyle.RED_D)
 	t.position = Vector2(0, 260)
@@ -3571,7 +3571,7 @@ func _show_result() -> void:
 	sl.size = Vector2(1600, 120)
 	sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	overlay.add_child(sl)
-	var y := 520
+	var y := 520 if win else 430
 	if crypt:
 		_crypt_result(win, y)
 		return

@@ -160,7 +160,7 @@ The bottom-right corner of a fight holds three piles (`scripts/ui_pile.gd`), eac
 - **draw**: the draw deck of the hero whose hand is open (`pile_hero()`), with its count in the door of the card back. Its hover text says how many rounds of drawing it lasts.
 - **exhausted**: that hero's cards out of the fight, charred the way an exhausted card burns when played.
 
-A pile shows one edge for every card in it, up to ten. No pile says which cards it holds, only how many. The card backs come from `tools/art/card_fx.py` (`card_back(pile=True)`, `card_back(pile=True, belt=True)`, `charred()`).
+A pile shows one edge for every card in it, up to ten. No pile says which cards it holds, only how many. The card backs come from `tools/art/ui/marks.py`.
 
 The order summary left this corner: the Chronicle button opens it beside the fight's record, the two centred between the Ordo strip and the plates.
 
@@ -215,6 +215,18 @@ A company that cannot be fielded must never end a save. Before this, a player wh
 
 Card to card there is no ink wipe: `RunUI._calm` makes `_writ` lay the sheet as it already lies (no wipe, no settling, the title not written out again), and `_deal_in` moves only the new card and its lines, a third of a second, eased. The ink still drains once, on arriving from the homecoming.
 
+## Figures lit by the room they stand in (2026-12-23)
+
+Cole: the figures looked "pasted in, not like they're really within that scene". The fight rooms are built in space with real lamps, so the light is measured there instead of guessed from the finished picture.
+
+- `tools/art/stage_light.py` (with `art/party/scenes/room3/stage_light.h`) writes `data/rooms/<room>_stage.json`: small half-float tiles over the plane the figures stand on. Right, left, above, below, front and behind: how much of its own colour a surface facing that way shows, in the pen's own tones, bounced wall colour and glowing things included. Then where the light behind leans to, the lit air, the floor with each main light taken away, its wetness, and the ground that stands before the shoes. A room whose scene or `look` changes must be measured again (`rooms_fast.py` does it).
+- `scripts/stage_light.gd` (`StageLight`) loads it when the room is set and hands it to the shaders. Nothing of it runs per frame.
+- `shaders/rig_lit`: each pixel takes the light of the side its form is turned to. `shaders/unit_lit`: the roundness of the whole body, rims from the light behind and beside, floor light on the hems, the room's black point, the air, the ground over the shoes. `shaders/stage_floor`: one strip under all figures with contact, up to three cast shadows, and reflection on wet floors.
+- The floor strip reads the figures' shape from a small second view of the fight (`StageLight.make_view`, 800 x 284) that sees only what is marked with `StageLight.mark` (visibility layer 2). A new node that should cast a shadow must be marked, and so must everything it hangs from.
+- The effects' lights (`RoomLight.fx_*`) are laid on top as before. A room without a measurement keeps the older lights read off the painting.
+- Figures stand on `FLOOR_Y` 632 and plates hang `UiUnit.PLATE_DROP` below the feet, so that the floor shows between.
+- For comparisons: `OSTIUM_STAGE=0` turns only this off, `OSTIUM_FLAT=1` all fight lighting. Pictures: `tests/scene_shot.gd` (`PARTS=1` lays the parts on one after another), motion and hover: `tests/scene_motion.gd`.
+
 ## Version
 
 `PatchNotes.version_line()` gives "Ostium 0.10.0 · Playtest · 10 Dec 2026 · 858b1c6": the project's version (`project.godot` `config/version`, to be raised by hand), then the build date and commit from the notes the workflow packs into each build ("local build" without them). It is shown on the title screen and at the foot of the settings sheet.
@@ -238,6 +250,28 @@ NOLESSONS=1 godot --path . --rendering-driver opengl3 --resolution 1600x1000 --s
 
 Both pipelines are Node scripts rendered with Playwright (Chromium), plus Python post-processing (Pillow, numpy). Rendered outputs are not committed under `art/`. They regenerate from the scripts, and only the game-ready results live in `assets/`.
 
+## Interaction feedback (UiFeel, 2026-12-23)
+
+What a player's act on a screen feels like is in one file, `scripts/ui_feel.gd`: one small gesture for an act, tied to what happens in this world, and nothing for most acts (a plain button already squashes and clicks; tabs, pages, the map and the fight have their own). Everything is drawn on UiFeel's own layer over the screens, takes no mouse, and goes away by itself.
+
+| Call, before the screen redraws itself | What is seen |
+|---|---|
+| `UiFeel.paid({"icon": id})` or `({"card": id})` | coins from the purse to the price, the thing into the satchel at the window's foot |
+| `UiFeel.refused()` / `UiFeel.holds()` | the price shakes, red / the thing pressed holds, one low knock |
+| `UiFeel.taken({...}, to)` | a card slides to its hero, a relic or gear into the satchel |
+| `UiFeel.seal()` | the order's seal pressed on what was pressed (`hold` 0.06 when the page is about to go: its words stay under the seal a moment) |
+| `UiFeel.burn(card)`, `honed(card, rect)`, `struck(rune)`, `blot()`, `set_down()` | a struck card burns, an upgraded one takes its seal, a rune is struck in, ink soaks in at a choice, dust |
+| `UiFeel.unseal(at)` | large: a seal cracks and falls off something new; any press ends it |
+| `UiFeel.shop_act(...)` | the Abbey's shops: wafers, then the keeper's own touch (sparks, seal, chalk) |
+
+- **Figures** that change go through `UiFeel.count(label, key, value, "%d")` (or `count_in` for several in one rich text): they roll from what was last shown under that key, tint for a moment, and end on the true number, also when the screen is drawn again in the middle. `UiFeel.price(label)` marks a price so a refusal finds it.
+- A clicked button that is disabled shakes a little by itself; give it the meta `feel_quiet` if it should not.
+- An act with its own sound calls `UiFeel.hush()` (most of the calls above do), and the button's click stays silent.
+- One medium gesture at a time; repeats inside a second are smaller. Keep it so: no shaking screens, no bouncing figures, gold only for coins.
+- Settings, Game, **Interface effects** (`ui_effects`: `"full"`, `"subtle"`); Reduced motion counts as subtle. Then figures roll and prices redden, and nothing else moves.
+- Co-op: `Coop.run_click` and `_s_press` tell UiFeel whose press is being played, so each player sees only their own gestures.
+- Pictures: `tools/art/ui/feel.py`. Test: `tests/feel_test.gd` (leaks, clicks passing through, true sums, the settings, co-op). Film: `tests/feel_film.gd`.
+
 ## Controls (Ink)
 
 Buttons are not plain boxes. `scripts/ink.gd` (class `Ink`) dresses them and `UiFlair` calls `Ink.auto` on every Button
@@ -254,5 +288,23 @@ is left alone.
 - `Ink.tongue(b, on)`: leather index tongues beside a book (ShopPanel `_tongues`).
 - `Ink.choice_row(...)`: inline option words, the chosen one in red with a pen stroke (settings, filters).
 
-`auto` decides by the words: `is_back`, `is_decline` and `is_onward` list them. Art: `tools/art/ui_controls.py`
-draws into `assets/art/ui/ink/` at 2x.
+`auto` decides by the words: `is_back`, `is_decline` and `is_onward` list them.
+
+### What controls are drawn with (2026-12-23)
+
+Nothing in the interface is one small picture stretched to its size any more; that streaked the paper and went soft at 4K.
+
+- `InkBox` (`scripts/ink_box.gd`) is a StyleBox. `InkBox.make(kind)` is paper of any size: a seamless leaf with corners and
+  torn edges laid over it (`paper` picks a torn sheet or a cut slip by its size; also `slip_sel`, ruled in red for the picked
+  one, and `field`, a place to write in). `InkBox.strip(kind, state)` is a button: a piece of a long strip and its two ends
+  (`scroll_s`, `banner`, `plate`, `tag`, `slate`, `tongue`, `wash`, `groove`). `UiStyle.tex_box("btn_parch")` still works and
+  gives paper.
+- `InkFace.dress(button, kind)` (`scripts/ink_face.gd`) puts a strip on a button and fades hover, press and disabled into one
+  another. A screen never swaps a button's picture itself.
+- A panel or screen drawn again in place calls `UiFlair.pass_over(self)` first: what did not change stays still, what did
+  passes over in a fifth of a second. What throbs or flickers runs by the clock, not from its creation.
+- Art: `tools/art/ui/` (`kit.py` materials and pens, `boxes.py` paper, `strips.py` buttons, `marks.py` card backs and small
+  marks, `blackletter.py` the title face's own k and x), 2.5 px per stage px and more. Needs cv2, scipy and cairocffi. The
+  pointing hands and portrait rings: `tools/art/ui_controls.py`.
+- To look at all of it: `tests/ui_tour.gd` (groups title settings buttons cards abbey chapter prepare run rewards end dialogs
+  fight; `SHOT_SIZE` for the window).
