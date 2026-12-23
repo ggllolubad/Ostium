@@ -107,3 +107,12 @@
 - Liquid or void candle flame = `upFlame`, upright, ONE tip (bent = a bird's beak; two tips = a whale's tail). A round window with a cross bar = a cross in a circle: use a square lattice.
 - A sign must stay clear: draw it again over its own flames.
 - Loose or tilted letters: no s, t, v (S-jag, crossed stave with a hook, Z) and broken strokes never touching each other (`scriptStream` does this). Zoom to 3x on any flying script before reporting.
+
+## parts_el21.js (builder EM, 2026-12-23): third repairs, eighteen cards
+- Cut at the belt: only cards with `legs: null`. Take it out: the rig's own skirt runs on past the frame.
+- `sleeveOver21(C, m, s)` after `m.top(s, ['fore', 'hand'])`: the forearm comes OUT of the sleeve (else a plank over the elbow). Rig open hands under big drawn hands peep out: `m.draw({ near: false, far: false })`.
+- Fingers from behind a big thing: tips14 clipped by a bumped line just outside the thing's outline, that line inked (el_hold_the_breath); a separate "back of the hand" there reads as a lid. Round horn or handle: fist where it is thinnest (`hornSpine21`), or give the pot a handle (`potHandle21`).
+- Turning a ring: the other hand from above, thumb on one end of the seal, forefinger on the other, the rest short (el_turn_the_ring); `ring21` big signet with its band.
+- Liquid: `spray21` (torn strands, water | toxin, for a throw or a fall), `inkFall21` (a pour). `letters21` = whole letters that grow. Warp over 10 on them = lightning.
+- `swap21` drops or changes strings of a shared place; `sail21`, `snow21` (tree feet), `tree21`, `noKneeShade21` (kneeling robe without the square of shade), `edgeFire21`, `yard21`, `meadow21`.
+- M.take toxin under a hit = maple leaf: leave it out on small foes. The stoa, tannery, salt pans (windmill behind his head) had stray things: look behind every head.

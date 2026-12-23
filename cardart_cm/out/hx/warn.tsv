@@ -583,3 +583,18 @@ graveyard_dirt	tilt 0 outside attack 2..8, clamped
 graveyard_dirt	anatomy: ankle_n turned 62 degrees from rest (allowed -50..50)
 graveyard_dirt	anatomy: ankle_f turned -56 degrees from rest (allowed -50..50)
 take_the_rot	upperarm_n crosses the face
+pass_it_on	anatomy: shoulder_n at -79 degrees (allowed -75..190)
+rotting_word	tilt 0 outside attack 2..8, clamped
+death_watch	hand_n crosses the face
+bear_the_burden	head 398,33,486,225 not wholly in the window
+bear_the_burden	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)
+blood_debt_token	head 105,123,598,621 not wholly in the window
+bind_the_fear	upperarm_n crosses the face
+bind_the_fear	anatomy: ankle_n turned -94 degrees from rest (allowed -50..50)
+bind_the_fear	anatomy: elbow_f at -171 degrees (allowed -160..81)
+bind_the_fear	anatomy: hip_f at 150 degrees (allowed -65..140)
+blood_offering	anatomy: ankle_n turned -74 degrees from rest (allowed -50..50)
+the_witchs_glass	head -9,-137,32,-92 not wholly in the window
+the_witchs_glass	head -2,-150,22,-108 not wholly in the window
+the_witchs_glass	head -4,-141,46,-70 not wholly in the window
+the_witchs_glass	head -7,-134,43,-64 not wholly in the window

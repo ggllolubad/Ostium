@@ -1017,3 +1017,13 @@ bw:bw_k_scourge
 bw:bw_winter_without_end
 bw:bw_flagellants_cord
 bw:bw_knock_off_the_scale
+el:el_grand_conjunction@fire
+el:el_brim_over@lightning
+du:du_red_hands
+el:el_burn_the_notes@water
+bm:bm_soak_and_hold
+el:el_deep_cold
+bm:bm_over_the_top
+el:el_clean_copy@lightning
+el:el_hair_trigger@void
+el:el_clean_copy@fire

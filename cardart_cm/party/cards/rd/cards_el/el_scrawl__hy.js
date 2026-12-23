@@ -6,7 +6,7 @@ const Z = require('../parts_el21'), K = require('../r2kit'), PV = require('../pa
 const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 // what flies across the alley and lands: its own stuff (water and slime as a torn spray, never a body), whole letters in it that grow toward the foe, what it does to the cloth, the burst
 function strike(C, course, F, p, path) { const av = F.eyesAt.map(e => [...e, 54]), wet = course === 'water' || course === 'toxin';
-  V.takeV(C, M, E6, course, F, { c: course === 'toxin' ? [p[0] + 84, p[1] + 128] : [p[0] + 50, p[1] + 96], r: 58 }, { seed: 6 });
+  T18(C, course, F, p, 62, () => V.takeV(C, M, E6, course, F, { c: course === 'toxin' ? [p[0] + 84, p[1] + 128] : [p[0] + 50, p[1] + 96], r: 58 }, { seed: 6 }), { drift: 0.5 });
   if (wet) Z.spray21(C, course, path, 58, { seed: 5, down: course === 'toxin' ? 0.8 : 0.5 }); else M.cast(C, course, path[0], p, { path, w: course === 'lightning' ? 60 : 76, seed: 5 });
   if (course === 'toxin') { E6.hit6(C, course, p, 62, { dir: [0.8, 0.5], avoid: av, seed: 5 }); const r = PV.rng11(4); A.gobs(C, Array.from({ length: 12 }, () => { const a = r() * 6.28, l = 62 + r() * 50; return [p[0] + Math.cos(a) * l, p[1] + Math.sin(a) * l * 0.8, 2.5 + r() * 5, a, 1.4]; }).filter(q => av.every(e => Math.hypot(e[0] - q[0], e[1] - q[1]) > 60)), { body: '#86ba2c', deep: '#20380a', lite: '#f0ffb0', seed: 4 }); } else E6.hit6(C, course, p, 62, { dir: [0.8, 0.5], avoid: av, seed: 5 });
   Z.letters21(C, course, path, { L14: X.letter14, avoid: [...F.eyesAt.map(e => [...e, 44]), [...p, 30]] }); }

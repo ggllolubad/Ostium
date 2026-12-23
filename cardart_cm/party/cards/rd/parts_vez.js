@@ -20,3 +20,24 @@ X.armGrip = (C, w, ga, m, fa, h, k, part, { col = '#6a655e', plate = '#8f8f90', 
   // fingers: from under the arm up over its near side
   for (const [x, l, sl] of [[25, 0.8, 5], [11.5, 0.98, 3], [-2.5, 1, 1], [-16, 0.9, -1]]) X.digit(C, [A(x + 2, H + 9), A(x, H * 0.45), A(x - sl * 0.6, H - l * H * 1.35 - 1), A(x - sl * 1.2, H - l * H * 1.35 - 9)], 7.6 * k, 6 * k, { col: plate, steel: true, dk, lt: lit, ink: 2.6 });
   X.digit(C, [A(-20, -H - 9), A(-6, -H - 5), A(9, -H + 3), A(17, -H + 9)], 8 * k, 6.4 * k, { col: plate, steel: true, dk, lt: lit, ink: 2.6 }); };
+
+// clasp: two men hold each other by the wrist, forearm to forearm. w = the mailed man's wrist, ga = the way his forearm runs to the hand (deg); v = the bare man's wrist, fa = the way HIS forearm runs back to his elbow (deg); k size.
+// part 'back' (steel palm behind the bare wrist) | 'hand' (the bare hand over the steel wrist: back of the hand, fingers round its near side and under) | 'front' (steel fingers from below over the bare wrist, thumb over the top)
+X.clasp = (C, w, ga, v, fa, k, part, { col = '#c4a184', plate = '#8f8f90', lit = '#efe6d0', h = 11 } = {}) => { const W = FR(w, ga, k), A = FR(v, fa, k), sdk = mix('#6a655e', INK, 0.6);
+  if (part === 'back') { P(C, S([W(-6, -13), W(6, -15), A(14, -h - 10), A(40, -h - 7), A(48, -h), A(48, h + 6), A(36, h + 12), A(10, h + 13), W(4, 14), W(-6, 13)], true, 0.6), mix(plate, INK, 0.3), ST(5)); L(C, [W(2, -11), A(16, -h - 6), A(38, -h - 4)], 3 * k, lit, 0.5); return; }
+  if (part === 'hand') { const H0 = FR(v, ga + 180, k), H = (x, y) => H0(x, -y), hd = mix(col, INK, 0.62), hl = mix(col, '#fff3d8', 0.5), o = { col, dk: hd, lt: hl, nail: false, ink: 2.6 };
+    P(C, S([A(8, -h * 0.9), H(-2, -11), H(14, -17), H(30, -19), H(42, -15), H(45, -4), H(40, 9), H(32, 18), H(14, 15), H(-2, 11), A(8, h * 0.9)], true, 0.7), col, ST(5));
+    for (const [a, b, c] of [[[29, 13], [35, 21], [33, 27]], [[35, 7], [45, 16], [44, 25]], [[40, -3], [54, 7], [55, 20]], [[41, -12], [60, -5], [65, 11]]]) X.digit(C, [H(...a), H(...b), H(...c)], 6.6 * k, 5.4 * k, o);
+    // the back of the hand laid over the finger roots, so that knuckles and hand are one
+    P(C, S([H(-2, -9), H(14, -14), H(30, -16), H(40, -12), H(42, -3), H(37, 8), H(29, 14), H(14, 11), H(-2, 9)], true, 0.7), col); P(C, S([H(0, 3), H(14, 6), H(27, 11), H(29, 14), H(14, 12), H(-2, 9)], true, 0.7), hd, 'opacity="0.45"');
+    for (const [a, b] of [[[8, -5], [36, -9]], [[8, -1], [35, -2]], [[8, 3], [31, 6]]]) L(C, [H(...a), H((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 1), H(...b)], 1.5 * k, hd, 0.5); for (const q of [[41, -10], [41, -1], [35, 8], [28, 13]]) { const p = H(...q); L(C, [H(q[0] - 1, q[1] - 5), H(q[0] + 3, q[1]), H(q[0], q[1] + 4)], 1.5 * k, hd, 0.75); L(C, [H(q[0] - 4, q[1] - 2), H(q[0] - 2, q[1] - 1)], 2.6 * k, hl, 0.6); void p; }
+    X.digit(C, [H(8, -13), H(26, -22), H(43, -23), H(56, -19)], 7 * k, 5.4 * k, Object.assign({}, o, { nail: true })); L(C, [H(-4, -8), H(12, -13), H(26, -14)], 3 * k, hl, 0.5); return; }
+  for (const [x, l, sl] of [[46, 0.8, 5], [33.5, 0.98, 3], [20.5, 1, 1], [8, 0.9, -1]]) X.digit(C, [A(x + 2, h + 9), A(x, h * 0.45), A(x - sl * 0.6, h - l * h * 1.35 - 1), A(x - sl * 1.2, h - l * h * 1.35 - 8)], 7.2 * k, 5.8 * k, { col: plate, steel: true, dk: sdk, lt: lit, ink: 2.6 });
+  X.digit(C, [A(2, -h - 9), A(15, -h - 5), A(29, -h + 2), A(37, -h + 8)], 7.6 * k, 6 * k, { col: plate, steel: true, dk: sdk, lt: lit, ink: 2.6 }); };
+
+// cupFingers: four fingers of a hand that holds a cup from below, laid over its front. c = the cup's middle, a = its tilt (deg, 0 = upright), h = half its width, k size (1 = finger 13 px thick); at = where along the cup the hand's middle lies (px, + towards the mouth); o: digit colours
+X.cupFingers = (C, c, a, h, k, at = 0, o = {}) => { const A = FR(c, a), H = h, col = o.col || '#c4a184', dk = o.dk || mix(col, INK, 0.62), y0 = i => -(at + i * 11.6 * k);
+  // the palm under the cup, going down into the wrist
+  P(C, S([A(H * 0.62, y0(2.1)), A(H * 0.62, y0(-2.1)), A(H + 12 * k, y0(-2.1)), A(H + 24 * k, y0(-1)), A(H + 24 * k, y0(1)), A(H + 12 * k, y0(2.1))], true, 0.5), col, ST(3.4));
+  for (const [i, l] of [[1.5, 0.78], [0.5, 0.95], [-0.5, 1], [-1.5, 0.86]]) { const y = y0(i), r = l * H * 1.25; X.digit(C, [A(H + 4 * k, y + k), A(H * 0.52, y), A(H - r * 0.74, y - k), A(H - r, y - 1.4 * k)], 6.2 * k, 5 * k, Object.assign({ nail: false, ink: 1.8 }, o)); }
+  P(C, S([A(H + 1 * k, y0(1.9)), A(H + 1 * k, y0(-1.9)), A(H + 13 * k, y0(-1.8)), A(H + 13 * k, y0(1.8))], true, 0.5), col); L(C, [A(H + 3 * k, y0(1.7)), A(H + 5 * k, y0(0)), A(H + 3 * k, y0(-1.7))], 1.4 * k, dk, 0.6); };
