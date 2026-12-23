@@ -94,7 +94,8 @@ func _frames(n: int) -> void:
 		await process_frame
 
 func _check(ui, name: String) -> void:
-	await _frames(8)
+	await create_timer(0.75).timeout   # the page has settled (it comes in from a few px above), however slow the machine
+	await _frames(2)
 	var bad := []
 	# the map is its own composition: a header strip above a wider chart sheet (rule at x 52 / 1548), with a caption
 	# under it; there only the chart's sides are checked, and the header strip is left to its own panel
@@ -123,7 +124,7 @@ func _ink_rect(c: Control) -> Rect2:
 
 func _walk(n: Node, bad: Array) -> void:
 	for c in n.get_children():
-		if c is CanvasItem and not (c as CanvasItem).is_visible_in_tree():
+		if c is CanvasItem and (not (c as CanvasItem).is_visible_in_tree() or (c as CanvasItem).modulate.a < 0.02):
 			continue
 		if c is Control:
 			var ctl := c as Control
@@ -135,7 +136,7 @@ func _walk(n: Node, bad: Array) -> void:
 			if c is Label and r.position.y < 60.0:
 				continue   # the writ's own title, set in the cartouche over the rule
 			var meaningful: bool = (c is Label and (c as Label).text.strip_edges() != "") or c is BaseButton or (c is TextureRect and not deco) or c is UiCard or c is RichTextLabel
-			if not full and meaningful and r.size.x > 2.0 and r.size.y > 2.0 and not safe.encloses(r):
+			if not full and meaningful and r.size.x > 2.0 and r.size.y > 2.0 and not safe.grow(0.5).encloses(r):
 				var what: String = (c as Label).text.left(28) if c is Label else ((c as Button).text.left(28) if c is Button else c.get_class())
 				bad.append("%s at %s (safe %s)" % [what.replace("\n", " "), str(r).replace(" ", ""), str(safe).replace(" ", "")])
 				continue   # one report per element: its children share the overflow

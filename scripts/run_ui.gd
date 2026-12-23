@@ -8,6 +8,8 @@ var screen: Control
 var msg := ""
 var _quill := 1.0          # how much of the road just walked is inked (0..1), and the rings after it
 var _quill_at := ""        # the room the quill last drew a road into
+var _quill_tw: Tween
+var _roads: Control
 var screen_kind := ""      # "map" while the chart is up: it is unrolled only when it is first taken out
 
 const TYPE_INFO := {
@@ -230,6 +232,14 @@ func _coop_banner(who: int) -> void:
 	screen.add_child(slip)
 
 # ================================================================== helpers
+## A screen built again in place of itself (a purchase, a treatment, a tab): `_place` names the screen on show, `_same`
+## is true while its next copy is built. The old picture passes over into the new one (UiFlair.pass_over), and what has
+## not changed is left alone: no ink wipe, no settling in, no title written out again, no bar poured from empty.
+var _place := ""
+var _same := false
+var _next_place := ""      # set by the callers that name their own place (the writ, the prepare screen)
+var _bar_was := {}         # what each bar on this place last showed, by where it stands
+
 func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
 	screen_kind = ""
 	if main != null and main.board != null:
@@ -246,7 +256,15 @@ func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
 		bgp = "res://assets/art/hub/hub_bg.png"
 		if not Run.r.is_empty():
 			bgp = "res://assets/art/rooms/%s_far.png" % Data.WORLDS[Run.r.get("world", "drowned")].rooms[1]
+	var place := _next_place if _next_place != "" else ("" if bare else "screen:%s|%s|%s" % [title, sub, bgp])
+	_next_place = ""
+	_same = place != "" and place == _place and screen != null and is_instance_valid(screen) and is_visible_in_tree()
+	_place = place
+	if not _same:
+		_bar_was = {}
 	if screen != null and is_instance_valid(screen):
+		if _same and not screen.has_meta("church_doors"):   # the church passes over in its own way (show_hub)
+			UiFlair.pass_over(self)
 		screen.queue_free()
 	visible = true
 	main.visible = true
@@ -301,6 +319,7 @@ func _lbl(text: String, pos: Vector2, sz: Vector2, fs := 17, font: FontFile = nu
 	l.position = pos
 	l.size = sz
 	(parent if parent != null else screen).add_child(l)
+	l.size = sz   # again now its width is known: the first time it took the height of its words stacked one under another
 	return l
 
 func _ibtn(icon_id: String, text: String, pos: Vector2, sz: Vector2, cb: Callable, parent: Node = null, tip := "") -> Button:
@@ -398,14 +417,64 @@ func _wear(por: Control, h: Dictionary) -> void:
 	if frac < 0.8 or h.get("dead", false):
 		UiFlair.cameo(por, frac, h.get("dead", false), true, false)
 
+## A word to the player on a slip of parchment at the foot of the stage, under the sheet (above the door's panel in the
+## church). It belongs to the run's screens as a whole, so a screen drawn again under it does not take it away.
+var _toast_slip: Control = null
 func _toast(t: String) -> void:
 	if t == "":
 		return
-	var l := _lbl(t, Vector2(300, 946), Vector2(1000, 40), 18, UiStyle.font_it, UiStyle.RED_D)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var tw := l.create_tween()
+	if _toast_slip != null and is_instance_valid(_toast_slip):
+		_toast_slip.queue_free()
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 10, Vector2(20, 3)))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.z_index = 90
+	p.add_child(UiStyle.label(t, 18, UiStyle.font_it, UiStyle.RED_D))
+	add_child(p)
+	_toast_slip = p
+	p.size = p.get_combined_minimum_size()
+	var y := 690.0 if is_instance_valid(screen) and screen.has_meta("church_doors") else 956.0
+	p.position = Vector2(roundf(800.0 - p.size.x / 2.0), y + 10.0)
+	p.modulate.a = 0.0
+	var tw := p.create_tween()
+	tw.tween_property(p, "modulate:a", 1.0, 0.18)
+	tw.parallel().tween_property(p, "position:y", y, 0.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_interval(3.0)
-	tw.tween_property(l, "modulate:a", 0.0, 1.0)
+	tw.tween_property(p, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(p.queue_free)
+
+## The dark laid over a screen while a sheet asks something on top of it, coming up softly.
+func _dusk() -> ColorRect:
+	var dim := ColorRect.new()
+	dim.color = Color(0.05, 0.03, 0.02, 0.74)
+	dim.size = Vector2(1600, 1000)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	Stage.bleed(dim)
+	screen.add_child(dim)
+	return dim
+
+## Everything on the screen from child `from` on comes up together (a sheet laid over what was there).
+func _rise(from: int) -> void:
+	for k in range(from, screen.get_child_count()):
+		var c := screen.get_child(k) as Control
+		if c == null:
+			continue
+		c.modulate.a = 0.0
+		var tw := c.create_tween()
+		tw.tween_property(c, "modulate:a", 1.0, 0.2)
+		if not c.has_meta("stage_bleed"):
+			var y := c.position.y
+			c.position.y = y + 12.0
+			tw.parallel().tween_property(c, "position:y", y, 0.26).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+## Takes such a sheet away again: its parts fade together and are gone.
+func _sink(parts: Array) -> void:
+	for n in parts:
+		if is_instance_valid(n):
+			_no_mouse(n)
+			var tw: Tween = n.create_tween()
+			tw.tween_property(n, "modulate:a", 0.0, 0.16)
+			tw.tween_callback(n.queue_free)
 
 # ================================================================== hub
 var hub_party: Array = ["bulwark", "duelist", "elementalist"]
@@ -637,18 +706,17 @@ var crypt_offer_open := false
 ## open from its button.
 func _crypt_offer() -> void:
 	crypt_offer_open = true
-	var dim := ColorRect.new()
-	dim.color = UiStyle.DIM
-	dim.size = Vector2(1600, 1000)
-	Stage.bleed(dim)
-	screen.add_child(dim)
-	var p := _panel(Vector2(250, 230), Vector2(1100, 384))
+	var from := screen.get_child_count()
+	_dusk()
+	_panel(Vector2(250, 230), Vector2(1100, 384))
 	# the vignette: the stair down from the top, the Abbot's candle held out over it (a manuscript illustration)
 	_tex("res://assets/art/ui/vignettes/crypt_offer.png", Vector2(280, 262), Vector2(512, 320))
+	_keyline(Vector2(280, 262), Vector2(512, 320))
 	_lbl("The crypt beneath the church", Vector2(820, 262), Vector2(500, 44), 30, UiStyle.font_bl, UiStyle.RED_D)
-	_lbl("\u201cBefore you open a door, come down to the crypt with me. Rats and worse live under these flags, nothing the order cannot handle. Four short fights, and you will know the Ordo before it matters.\u201d The Abbot", Vector2(820, 316), Vector2(500, 120), 18, UiStyle.font_it, UiStyle.INK)
+	_lbl("\u201cBefore you open a door, come down to the crypt with me. Rats and worse live under these flags, nothing the order cannot handle. Four short fights, and you will know the Ordo before it matters.\u201d\nThe Abbot", Vector2(820, 316), Vector2(500, 120), 18, UiStyle.font_it, UiStyle.INK)
 	_btn("Go down to the crypt (combat tutorial)", Vector2(820, 446), Vector2(500, 60), _go_crypt, null, "A fixed company of Bulwark, Duelist and Elementalist. Full health between fights. The order pays %d Ostia the first time." % int(Data.CRYPT.get("gift", 30)))
 	_btn("Skip it", Vector2(820, 520), Vector2(500, 60), _skip_crypt, null, "Tips will come in your first real fight instead. The crypt stays open: its side door is at the right end of the church.")
+	_rise(from)
 
 func _go_crypt() -> void:
 	Run.meta.crypt_offered = true
@@ -659,6 +727,8 @@ func _go_crypt() -> void:
 func _skip_crypt() -> void:
 	Run.meta.crypt_offered = true
 	Run.meta_save()
+	crypt_offer_open = false
+	UiFlair.pass_over(self)   # the sheet fades off the church
 	show_hub()
 	Tutor.offer("church")
 
@@ -715,10 +785,12 @@ func show_prepare() -> void:
 	var bgp := "res://assets/art/rooms/%s_far.webp" % room
 	if not ResourceLoader.exists(bgp):
 		bgp = "res://assets/art/rooms/%s_far.png" % room
-	_screen("", "", bgp)
+	_next_place = "prepare:" + bgp
+	_screen("", "", bgp, true)
+	UiFlair.wipe(get_tree(), "prepare:" + bgp)
 	# the writ: one sheet of parchment laid over the world's own backdrop
 	var shade := ColorRect.new()
-	shade.color = Color(0.08, 0.05, 0.03, 0.55)
+	shade.color = Color(0.08, 0.05, 0.03, 0.42)
 	shade.size = size
 	Stage.bleed(shade)
 	screen.add_child(shade)
@@ -726,6 +798,8 @@ func show_prepare() -> void:
 	# header cartouche: the world, its door and its two courses
 	_tex("res://assets/art/map/cartouche.png", Vector2(470, 40), Vector2(660, 94))
 	var t := _lbl(w.name, Vector2(470, 50), Vector2(660, 70), 40, UiStyle.font_bl, UiStyle.RED_D)
+	if _same:
+		t.set_meta("no_flair", true)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var sub := _lbl("Door %s  ·  %s  ·  %s and %s, the %s" % [ROMAN[int(w.story)], w.act_name, String(w.pair[0]).capitalize(), String(w.pair[1]).capitalize(), w.conjunction],
@@ -796,19 +870,17 @@ func show_prepare() -> void:
 			var rsg := _suggested("ruler:" + String(c.ruler))
 			_lbl(rsg if rsg != "" else "Rank %s of the world's rulers" % ROMAN[ci], Vector2(176, y + 27), Vector2(320, 22), 14, UiStyle.font_sc if rsg != "" else UiStyle.font_it, UiStyle.RED_D if rsg != "" else UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
 			if on:
-				_tex("res://assets/art/ui/seal.png", Vector2(500, y + 8), Vector2(38, 38))
+				_tex("res://assets/art/ui/seal_door.png", Vector2(500, y + 8), Vector2(38, 38))
 		var wy := qy + coms.size() * 58 + 6
 		if Demo.active():
 			_lbl(Demo.RULER_NOTE, Vector2(110, wy), Vector2(440, 44), 14, UiStyle.font_it, UiStyle.BROWN)
 			wy += 50
-		var q := _panel(Vector2(110, wy), Vector2(440, 836 - wy))
-		q.add_theme_stylebox_override("panel", UiStyle.box(UiStyle.PARCH_L, UiStyle.INK, 1))
-		_lbl("The writ", Vector2(126, wy + 8), Vector2(400, 22), 15, UiStyle.font_sc, UiStyle.BROWN)
-		_lbl("\u201c%s\u201d" % chosen.text, Vector2(126, wy + 32), Vector2(408, 836 - wy - 40), 16, UiStyle.font_it, UiStyle.INK)
+		_panel(Vector2(110, wy), Vector2(440, 836 - wy))
+		_lbl("The writ", Vector2(126, wy + 11), Vector2(400, 22), 15, UiStyle.font_sc, UiStyle.BROWN)
+		_lbl("\u201c%s\u201d" % chosen.text, Vector2(126, wy + 36), Vector2(408, 836 - wy - 44), 16, UiStyle.font_it, UiStyle.INK)
 	else:
 		# a shape with no ruler: what it is, how it ends, what it pays; it clears no world and opens no door
-		var q := _panel(Vector2(110, qy), Vector2(440, 836 - qy))
-		q.add_theme_stylebox_override("panel", UiStyle.box(UiStyle.PARCH_L, UiStyle.INK, 1))
+		_panel(Vector2(110, qy), Vector2(440, 836 - qy))
 		_lbl(String(shp.name), Vector2(126, qy + 10), Vector2(408, 28), 21, UiStyle.font_sc, UiStyle.RED_D)
 		_lbl(String(shp.text), Vector2(126, qy + 42), Vector2(408, 150), 16, UiStyle.font_it, UiStyle.INK)
 		var facts := "Ends at: %s\nBest for: %s\nNo ruler waits: the world is not cleared and no door opens." % [shp.get("final_name", "the end of the road"), shp.focus]
@@ -839,7 +911,7 @@ func show_prepare() -> void:
 		else:
 			var rs := _lbl("walks for %s" % String(h.reason).to_lower(), Vector2(x, y + 212), Vector2(222, 24), 15, UiStyle.font_it, UiStyle.BROWN)
 			rs.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_icon_count("s_stress", "Stress %d" % int(h.stress), Vector2(x + 30, y + 244), UiStyle.RED_D)
+		_icon_count("s_stress", "Stress %d" % int(h.stress), Vector2(x + 30, y + 244), UiStyle.RED_D if int(h.stress) >= 50 else UiStyle.BROWN)
 		var inj: Array = h.get("injuries", [])
 		if inj.is_empty():
 			_lbl("unhurt", Vector2(x + 126, y + 246), Vector2(90, 24), 15, UiStyle.font_it, UiStyle.GREEN)
@@ -856,7 +928,7 @@ func show_prepare() -> void:
 	for a in Run.C.ascension:
 		if vows.has(a.id):
 			any = true
-			_tex("res://assets/art/ui/seal.png", Vector2(1094, vy + 2), Vector2(26, 26))
+			_tex("res://assets/art/ui/seal_door.png", Vector2(1094, vy + 2), Vector2(26, 26))
 			var vl := _lbl("%s. %s" % [a.name, a.text], Vector2(1128, vy), Vector2(366, 60), 15, UiStyle.font_it, UiStyle.INK)
 			vy += max(34, int(vl.get_minimum_size().y) + 8)
 	if not any:
@@ -900,7 +972,7 @@ func show_prepare() -> void:
 	go.add_theme_font_size_override("font_size", 32)
 	UiStyle.red_button(go)
 	go.disabled = go.disabled or party.size() < int(Abbey.A.party_min)
-	_tex("res://assets/art/ui/seal.png", Vector2(1062, 698), Vector2(76, 76))
+	_tex("res://assets/art/ui/seal_door.png", Vector2(1062, 698), Vector2(76, 76))
 	_btn("Back to the doors", Vector2(1094, 790), Vector2(196, 44), show_hub)
 	_btn("Back to the yard", Vector2(1298, 790), Vector2(196, 44), func(): main._show_menu())
 	if not deck_view.is_empty():
@@ -924,9 +996,13 @@ func _writ(title: String, sub: String, world := "", ink := "") -> void:
 	var bgp := "res://assets/art/rooms/%s_far.webp" % room
 	if not ResourceLoader.exists(bgp):
 		bgp = "res://assets/art/rooms/%s_far.png" % room
+	var place := "writ:%s|%s" % [title, sub]
+	if _calm and _place.begins_with("writ:%s|" % title):
+		_place = place   # the next card on the same sheet
+	_next_place = place
 	_screen("", "", bgp, true)
 	if not _calm:
-		UiFlair.wipe(get_tree(), "writ:%s|%s" % [title, sub])
+		UiFlair.wipe(get_tree(), place)
 	var shade := ColorRect.new()
 	shade.color = Color(0.08, 0.05, 0.03, 0.42)
 	shade.size = size
@@ -935,7 +1011,7 @@ func _writ(title: String, sub: String, world := "", ink := "") -> void:
 	if title == "":
 		return   # untitled run screens (the map) bring their own sheet
 	# the writ is laid on the table and its contents set out on it, a beat apart (2026-12-02)
-	if not _calm:
+	if not _calm and not _same:
 		UiFlair.settle.call_deferred(screen, 2)
 	_tex("res://assets/art/map/sheet.png", Vector2(46, 22), Vector2(1508, 940))
 	# the title's cartouche sits wholly inside the sheet's ruled border (2026-12-10: it rode up over the torn top edge)
@@ -948,7 +1024,7 @@ func _writ(title: String, sub: String, world := "", ink := "") -> void:
 	var t := _lbl(title, Vector2(480, 72), Vector2(640, 66), 38, UiStyle.font_bl, UiStyle.RED_D)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	if _calm:
+	if _calm or _same:
 		t.set_meta("no_flair", true)   # the same title on the same sheet: it is not written out again
 	if sub != "":
 		var sl := _lbl(sub, Vector2(240, 150), Vector2(1120, 24), 17, UiStyle.font_it, UiStyle.BROWN)
@@ -958,6 +1034,22 @@ func _writ(title: String, sub: String, world := "", ink := "") -> void:
 func _counter(icon_id: String, text: String, pos: Vector2, fs := 22) -> void:
 	screen.add_child(UiStyle.icon_rect(icon_id, pos, fs + 18))
 	_lbl(text, pos + Vector2(fs + 24, 4), Vector2(220, fs + 12), fs, UiStyle.font_sc, UiStyle.INK)
+
+## What the company carries that this stop trades in, in one line at the sheet's top right, level with the title.
+## what: [[icon id, count], ...]
+func _purse(what: Array) -> void:
+	UiStyle.load_fonts()
+	var x := SHEET_R
+	for k in range(what.size() - 1, -1, -1):
+		var t := str(what[k][1])
+		var w: float = UiStyle.font_sc.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+		x -= w
+		var l := _lbl(t, Vector2(x, 90), Vector2(w + 6, 34), 22, UiStyle.font_sc, UiStyle.INK)
+		l.autowrap_mode = TextServer.AUTOWRAP_OFF
+		x -= 46.0
+		var ic := UiStyle.icon_rect(String(what[k][0]), Vector2(x, 86), 40)
+		screen.add_child(ic)
+		x -= 26.0
 
 ## A section heading on the sheet: small caps with a hairline rule running to the right.
 func _section(text: String, pos: Vector2, w: float) -> void:
@@ -1005,8 +1097,17 @@ func _go(text: String, pos: Vector2, sz: Vector2, cb: Callable) -> Button:
 ## A bar (HP, stress) as liquid in an engraved channel that seeps in when the screen opens, value written over it.
 func _tbar(pos: Vector2, w: float, frac: float, fill: String, text: String) -> Label:
 	const BH := 26.0
-	screen.add_child(InkBar.make("stress" if fill == "bar_violet" else "hp", pos, Vector2(w, BH), frac, true, fill != "bar_violet" and frac <= 0.0))
-	var l := _lbl(text, pos + Vector2(0, 1), Vector2(w, BH), 17, UiStyle.font_sc, UiStyle.HI)
+	const NECK := 46.0   # the ampoule's neck and tip, past the end of what it can hold (shaders/ink_bar)
+	var kind := "stress" if fill == "bar_violet" else "hp"
+	var key := "%d,%d" % [int(pos.x), int(pos.y)]
+	var was: float = _bar_was.get(key, -1.0) if _same else -1.0
+	var bar := InkBar.make(kind, pos, Vector2(w, BH), was if was >= 0.0 else frac, was < 0.0, kind == "hp" and frac <= 0.0)
+	screen.add_child(bar)
+	if was >= 0.0 and frac > 0.0:
+		bar.set_value(clampf(frac, 0.0, 1.0))   # the screen is drawn again in place: the liquid moves from where it stood
+	_bar_was[key] = clampf(frac, 0.0, 1.0)
+	var l := _lbl(text, pos + Vector2(0, 1), Vector2(w - NECK, BH), 17, UiStyle.font_sc, UiStyle.HI)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.add_theme_color_override("font_outline_color", UiStyle.INK)
@@ -1053,12 +1154,7 @@ func _attune_row(h: Dictionary, pos: Vector2) -> void:
 		var el: String = Data.ELEMENTS[i]
 		var at := Vector2(x0 + i * 34, pos.y)
 		if i == now:
-			var ring := Panel.new()
-			ring.add_theme_stylebox_override("panel", UiStyle.box(Color(0.61, 0.24, 0.17, 0.12), UiStyle.RED_D, 2))
-			ring.position = at - Vector2(3, 3)
-			ring.size = Vector2(36, 36)
-			ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			screen.add_child(ring)
+			_tex("res://assets/art/ui/ink/ring_gilt.png", at - Vector2(5, 5), Vector2(40, 40))
 		var b := TextureButton.new()
 		b.texture_normal = load("res://assets/art/icons/e_%s.png" % el)
 		b.ignore_texture_size = true
@@ -1074,7 +1170,21 @@ func _attune_row(h: Dictionary, pos: Vector2) -> void:
 		var ii := i
 		if may:
 			b.pressed.connect(func(): _set_attune(hid, ii))
+			b.pivot_offset = Vector2(15, 15)
+			_lift(b, 1.12, Color.WHITE)
 		screen.add_child(b)
+
+## A picture that is pressed grows a little under the pointer and brightens to `lit`, and eases back when it leaves.
+func _lift(b: Control, by := 1.12, lit := Color.WHITE) -> void:
+	var rest := b.modulate
+	b.mouse_entered.connect(func():
+		var tw := b.create_tween().set_parallel()
+		tw.tween_property(b, "scale", Vector2(by, by), 0.14).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tw.tween_property(b, "modulate", lit, 0.14))
+	b.mouse_exited.connect(func():
+		var tw := b.create_tween().set_parallel()
+		tw.tween_property(b, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tw.tween_property(b, "modulate", rest, 0.2))
 
 ## The starting deck a hero brings (Cole, 2026-12-08): the standard starter or a path deck bought at the Chapter
 ## House. One ruled line under the hero; a click moves to the next deck it owns, and the tooltip lists the ten cards.
@@ -1141,12 +1251,7 @@ func _deck_chooser() -> void:
 	var co: Coop = main.coop
 	if co != null and co.session() and not co.is_host:
 		may = co.owner_of_hero(h) == co.my_slot
-	var dim := ColorRect.new()
-	dim.color = Color(0.05, 0.03, 0.02, 0.72)
-	dim.size = size
-	dim.mouse_filter = Control.MOUSE_FILTER_STOP
-	Stage.bleed(dim)
-	screen.add_child(dim)
+	_dusk()
 	_panel(Vector2(170, 90), Vector2(1260, 820)).mouse_filter = Control.MOUSE_FILTER_STOP
 	_lbl("%s%s starting deck" % [h.name, "'" if String(h.name).ends_with("s") else "'s"], Vector2(170, 110), Vector2(1260, 44), 32, UiStyle.font_bl, UiStyle.RED_D).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_lbl("%s · level %d" % [Data.HEROES[h.key].name, int(h.level)], Vector2(170, 154), Vector2(1260, 24), 16, UiStyle.font_it, UiStyle.BROWN).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1330,12 +1435,8 @@ func _abandon_ask() -> void:
 	var rout := Run.in_fight()
 	var found: Array = [] if rout else Run.finds()
 	var keep := [0 if not found.is_empty() else -1]   # which find comes home (boxed, so the buttons below share it)
-	var dim := ColorRect.new()
-	dim.color = UiStyle.DIM
-	dim.size = Vector2(1600, 1000)
-	Stage.bleed(dim)
-	dim.mouse_filter = Control.MOUSE_FILTER_STOP
-	screen.add_child(dim)
+	var from := screen.get_child_count()
+	var dim := _dusk()
 	var p := _panel(Vector2(360, 250), Vector2(880, 500))
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	var parts: Array = [dim, p]
@@ -1351,10 +1452,7 @@ func _abandon_ask() -> void:
 	if Run.pressed_on():
 		body += "\n\n[color=#9c3d2b]This is the second descent: the first one's Ostia are halved too. Its Tooth and doors are kept.[/color]"
 	parts.append(_rich("[center]%s[/center]" % body, Vector2(410, 340), Vector2(780, 230), 17 if Run.pressed_on() else 19))
-	var close := func():
-		for n in parts:
-			if is_instance_valid(n):
-				n.queue_free()
+	var close := func(): _sink(parts)
 	if not found.is_empty():
 		# one find comes home: the button names it, and each press moves on to the next
 		var kb := _btn("", Vector2(450, 580), Vector2(700, 48), func(): pass, null, "The one thing the company carries home. Press to choose another.")
@@ -1377,6 +1475,7 @@ func _abandon_ask() -> void:
 			Run.r = {}   # the descent stays saved and unread, as it was before this sheet opened
 	parts.append(_btn("Break and run" if rout else "Turn back", Vector2(450, 660), Vector2(340, 60), turn, null, "End the descent now, with the cost above."))
 	parts.append(_btn("Keep the descent", Vector2(810, 660), Vector2(340, 60), keep_on, null, "Leave it saved, to continue later."))
+	_rise(from)
 
 ## Where a saved descent picks up: the room being resolved, or the map.
 func resume_screen() -> void:
@@ -1601,12 +1700,20 @@ func show_map() -> void:
 		for id in nexts:
 			_ring(roads, pos.call(nodes[id]), 38.0, MAP_RUB, String(id), clamp((_quill - 0.55) / 0.45, 0.0, 1.0))
 	)
-	if _quill_at != String(Run.r.at):
+	if _quill_tw != null and _quill_tw.is_valid():
+		_quill_tw.kill()
+	if _quill_at == String(Run.r.at):
+		_quill = 1.0   # drawn again before the pen was done: the road and the rings stand finished
+	else:
 		_quill_at = String(Run.r.at)
 		_quill = 0.0
-		var qt := roads.create_tween()
-		qt.tween_interval(0.25)
-		qt.tween_method(func(v: float): _quill = v; if is_instance_valid(roads): roads.queue_redraw(), 0.0, 1.0, 1.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		_roads = roads   # held here, not in the tween, which can outlive the chart
+		_quill_tw = create_tween()
+		_quill_tw.tween_interval(0.25)
+		_quill_tw.tween_method(func(v: float):
+			_quill = v
+			if is_instance_valid(_roads):
+				_roads.queue_redraw(), 0.0, 1.0, 1.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	if _lock():
 		# co-op: anyone may chart a course on the sheet, in their ink (Cole, 2026-12-02); the host moves the company
 		map_ink = _ChartInk.new()
@@ -1646,8 +1753,7 @@ func show_map() -> void:
 		var back_tip: String = "  (back along the road)" if nexts.has(id) and int(n.layer) < Run.current_layer() else ""
 		b.tooltip_text = (("The ruler: " + Data.ENEMIES[ruler].name) if n.type == "boss" and ruler != "" and Data.ENEMIES.has(ruler) else "") + ("%s%s%s" % [info[0] if not (n.type == "boss" and ruler != "") else "", (" (%s)" % n.final_name) if n.get("final", false) else "", " · corrupted by the rising water" if n.get("corrupted", false) else ""]) + back_tip if shown else "Unscouted" + back_tip
 		if not b.disabled:
-			b.mouse_entered.connect(func(): b.scale = Vector2(1.14, 1.14))
-			b.mouse_exited.connect(func(): b.scale = Vector2.ONE)
+			_lift(b, 1.14)
 			b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		var nid: String = id
 		b.set_meta("sfx_hover", "map.node.hover")
@@ -1802,10 +1908,14 @@ func after_fight(s: Dictionary) -> void:
 		Run.save()
 	# what the room paid: gold and experience as inked tallies
 	if sum.won:
-		_tex("res://assets/art/icons/gold.png", Vector2(600, 180), Vector2(54, 54))
-		_lbl("+%d gold" % sum.gold, Vector2(660, 190), Vector2(160, 36), 26, UiStyle.font_sc, UiStyle.INK)
-		_tex("res://assets/art/icons/ostia.png", Vector2(830, 180), Vector2(54, 54))
-		_lbl("+%d experience" % sum.xp, Vector2(890, 190), Vector2(220, 36), 26, UiStyle.font_sc, UiStyle.INK)
+		# one line, centred: gold with its coins, experience with the open book
+		var pays := [["gold", "+%d gold" % sum.gold], ["studied", "+%d experience" % sum.xp]]
+		var widths := pays.map(func(q): return UiStyle.font_sc.get_string_size(q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x)
+		var px: float = 800.0 - (widths[0] + widths[1] + 2.0 * 62.0 + 44.0) / 2.0
+		for k in 2:
+			_tex("res://assets/art/icons/%s.png" % pays[k][0], Vector2(px, 184), Vector2(54, 54))
+			_lbl(pays[k][1], Vector2(px + 62, 193), Vector2(widths[k] + 8, 36), 26, UiStyle.font_sc, UiStyle.INK).autowrap_mode = TextServer.AUTOWRAP_OFF
+			px += widths[k] + 62.0 + 44.0
 	_rule(Vector2(110, 256), 1380, 1)
 	# the company as it stands after the room: portrait, HP, stress, and what changed
 	var heroes: Array = Run.r.heroes
@@ -1835,7 +1945,7 @@ func after_fight(s: Dictionary) -> void:
 			continue
 		var bw: float = min(280.0, cw - 40.0)
 		_tbar(Vector2(cx - bw / 2, 608), bw, float(h.hp) / Run.max_hp(h), "bar_red", "HP %d / %d" % [int(h.hp), Run.max_hp(h)])
-		_tbar(Vector2(cx - bw / 2, 642), bw, float(h.stress) / 100.0, "bar_violet", "Stress %d" % int(h.stress))
+		_tbar(Vector2(cx - bw / 2, 642), bw, float(h.stress) / 200.0, "bar_violet", "Stress %d" % int(h.stress))
 		var ny := 682.0
 		for t in notes.get(hi, []):
 			var nl := _lbl(String(t).get_slice(": ", 1) if ": " in String(t) else String(t), Vector2(x + 10, ny), Vector2(cw - 20, 44), 19, UiStyle.font_it, UiStyle.RED_D)
@@ -1857,8 +1967,10 @@ func show_event(n: Dictionary) -> void:
 	# the event opens with an illuminated initial, and is written onto the page
 	var t := _rich("[i]" + UiFlair.initial(e.text, 58) + "[/i]", Vector2(STORY_X, 196), Vector2(STORY_W, 230), 24)
 	UiFlair.write_in(t, 1.1, 0.25)
-	_page_rule(Vector2(STORY_X, 440))
-	var y := 468.0
+	# the choices follow the words, and the whole page stands level with the picture
+	var ry: float = clampf(196.0 + t.get_content_height() + 30.0, 330.0, 440.0)
+	_page_rule(Vector2(STORY_X, ry))
+	var y := ry + 28.0
 	for o in e.options:
 		var ok := Run.option_ok(o)
 		var label := String(o.label)
@@ -1929,6 +2041,10 @@ func _story_art(path: String, pos: Vector2, sz: Vector2) -> void:
 	var pic := _tex(path, pos, sz)
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	pic.clip_contents = true
+	_keyline(pos, sz)
+
+## A picture's edge on the page: an ink border and a finer line inside it.
+func _keyline(pos: Vector2, sz: Vector2) -> void:
 	for k in [[0.0, 2.5, UiStyle.INK], [5.0, 1.0, Color(UiStyle.INK, 0.5)]]:
 		var fr := ReferenceRect.new()
 		fr.border_color = k[2]
@@ -1952,14 +2068,17 @@ func _page_rule(pos: Vector2) -> void:
 	screen.add_child(lz)
 
 ## Costs and gains with their icons: "1 Light" becomes the candle icon and 1, "25 gold" the coin and 25, and so on.
-const _ICON_WORDS := {"gold": "gold", "light": "light", "food": "food", "medicine": "medicine", "tools": "tools", "stress": "s_stress", "ostia": "ostia"}
+const _ICON_WORDS := {"gold": "gold", "light": "light", "food": "food", "medicine": "medicine", "tools": "tools", "tool": "tools", "stress": "s_stress", "ostia": "ostia"}
 func _with_icons(t: String) -> String:
-	var re := RegEx.create_from_string("(\\d+%?)\\s+(max HP|HP|[A-Za-z]+)")
+	var re := RegEx.create_from_string("([+\u2212-]?\\d+%?)\\s+(max HP|HP|[A-Za-z]+)")
 	var out := t
 	for m in re.search_all(t):
 		var word := m.get_string(2).to_lower()
 		if _ICON_WORDS.has(word):
-			out = out.replace(m.get_string(0), "%s %s %s" % [UiStyle.icon_tag(_ICON_WORDS[word], 22), m.get_string(1), m.get_string(2)])
+			var unit := m.get_string(2).to_lower()
+			if unit == "tools" and m.get_string(1).trim_prefix("+").trim_prefix("-") == "1":
+				unit = "tool"
+			out = out.replace(m.get_string(0), "%s\u00a0%s\u00a0%s" % [UiStyle.icon_tag(_ICON_WORDS[word], 22), m.get_string(1), unit])
 	return out
 
 ## A choice on the story page: its name in small capitals, then (if the label carries one) what it costs or does, in
@@ -1979,6 +2098,8 @@ func _slip(label: String, pos: Vector2, w: float, cb: Callable, ok := true, h :=
 	var b := _btn(label, pos, Vector2(w, h), cb)
 	b.disabled = not ok
 	b.clip_text = true   # its words are hidden (the label below draws them); they must not widen the slip
+	b.size = Vector2(w, h)
+	b.set_deferred("size", Vector2(w, h))   # dressing it can widen it again
 	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_disabled_color", "font_focus_color"]:
 		b.add_theme_color_override(k, Color(0, 0, 0, 0))   # the label below draws the text
 	var rl := RichTextLabel.new()
@@ -1989,7 +2110,7 @@ func _slip(label: String, pos: Vector2, w: float, cb: Callable, ok := true, h :=
 	rl.add_theme_font_override("normal_font", UiStyle.font_sc)
 	rl.add_theme_font_override("italics_font", UiStyle.font_it)
 	rl.add_theme_font_size_override("normal_font_size", 23)
-	rl.add_theme_font_size_override("italics_font_size", 18)
+	rl.add_theme_font_size_override("italics_font_size", 18 if w > 400.0 else 17)
 	rl.add_theme_color_override("default_color", UiStyle.INK if ok else Color(UiStyle.INK, 0.45))
 	var bb := head
 	if tail != "":
@@ -2022,7 +2143,7 @@ func show_merchant() -> void:
 	next_who = 0   # co-op: anyone may buy (first click wins); a card goes to its hero's player
 	_writ("The Merchant", "He trades in what %s gives back." % Run.world_name().replace("The ", "the "), "", "merchant")
 	Tutor.offer.call_deferred("merchant")
-	_counter("gold", str(Run.r.gold), Vector2(1260, 150))
+	_purse([["gold", Run.r.gold]])
 	# --- the cards, by hero
 	var by_hero := {}
 	for c in st.cards:
@@ -2075,7 +2196,7 @@ func show_merchant() -> void:
 	var cols := [[132.0, 430.0, "Wares", 870.0], [598.0, 410.0, "The Belt and Supplies", 870.0], [1044.0, 424.0, "Services", FOOT_Y - 18.0]]
 	for c in cols:
 		_panel(Vector2(c[0] - 12, ly - 8), Vector2(c[1] + 24, float(c[3]) - ly + 8)).modulate = Color(1, 1, 1, 0.92)
-		_section(c[2], Vector2(c[0], ly), c[1])
+		_section(c[2], Vector2(c[0], ly + 2), c[1])
 	var rh := 48.0
 	var y: float = ly + 38
 	for g in st.gear:
@@ -2108,13 +2229,13 @@ func show_merchant() -> void:
 		y += rh
 	y = ly + 38
 	who = 1
-	_ware("strike", "Strike a card", "remove one card from a deck", Run.price(50), Vector2(cols[2][0], y), cols[2][1], func(): _pick_removal(Run.price(50), show_merchant), "Choose any hero's card to remove for good.")
+	_ware("cull", "Strike a card", "remove one card from a deck", Run.price(50), Vector2(cols[2][0], y), cols[2][1], func(): _pick_removal(Run.price(50), show_merchant), "Choose any hero's card to remove for good.")
 	y += rh
 	# Rules v2, rule 19: the merchant also upgrades a card for 60 gold
 	for h in Run.living():
 		var hh: Dictionary = h
 		who = _owner(h)
-		_ware("upgrade", "Upgrade: %s" % String(h.name).split(" ")[0], "one copy of one card", Run.price(60), Vector2(cols[2][0], y), cols[2][1], func():
+		_ware("n_forge", "Upgrade: %s" % String(h.name).split(" ")[0], "one copy of one card", Run.price(60), Vector2(cols[2][0], y), cols[2][1], func():
 			if Run.r.gold < Run.price(60):
 				_no_gold()
 				return
@@ -2159,11 +2280,8 @@ func _price_tag(price: int, pos: Vector2) -> void:
 ## One line of a ledger: the thing's icon large, its name, a line on what it is, and its price at the right.
 ## The whole line is the button; the tooltip says what it does.
 func _ware(icon_id: String, name: String, line: String, price: int, pos: Vector2, w: float, cb: Callable, tip: String) -> void:
-	var b := _btn("", pos, Vector2(w, 46), cb, null, tip)
-	b.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
-	b.add_theme_stylebox_override("hover", UiStyle.tex_box("btn_parch_hover", 10, Vector2(4, 4)))
-	b.add_theme_stylebox_override("pressed", UiStyle.tex_box("btn_parch_down", 10, Vector2(4, 4)))
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var b := _btn("", pos, Vector2(w, 45), cb, null, tip)
+	Ink.row(b, false)   # a line of the ledger: ruled under, a breath of red under the pointer
 	if UiStyle.icon(icon_id) != null:
 		var ic := UiStyle.icon_rect(icon_id, pos + Vector2(4, 3), 40)
 		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2177,12 +2295,6 @@ func _ware(icon_id: String, name: String, line: String, price: int, pos: Vector2
 	ic2.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	screen.add_child(ic2)
 	_lbl(str(price), pos + Vector2(w - 62, 9), Vector2(60, 28), 20, UiStyle.font_sc, UiStyle.INK if Run.r.gold >= price else UiStyle.RED_D).mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var rule := ColorRect.new()
-	rule.color = Color(0.17, 0.11, 0.07, 0.25)
-	rule.position = pos + Vector2(4, 47)
-	rule.size = Vector2(w - 8, 1)
-	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	screen.add_child(rule)
 
 func _no_gold() -> void:
 	_toast("Not enough gold.")
@@ -2269,11 +2381,9 @@ func _pick_removal(cost: int, back: Callable, sel := -1) -> void:
 		var h: Dictionary = alive[i]
 		var k := i
 		var tb := _btn(h.name, Vector2(SHEET_L, ty), Vector2(230, 150), func(): _pick_removal(cost, back, k))
-		for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
 			tb.add_theme_color_override(c, Color(0, 0, 0, 0))
-		if i == sel:
-			tb.add_theme_stylebox_override("normal", UiStyle.tex_box("slip_sel"))
-			tb.add_theme_stylebox_override("hover", UiStyle.tex_box("slip_sel"))
+		Ink.row(tb, i == sel)
 		_oval(h, Vector2(SHEET_L + 76, ty + 10), 78, false)
 		var nl := _lbl(h.name, Vector2(SHEET_L, ty + 104), Vector2(230, 24), 18, UiStyle.font_sc, UiStyle.RED_D if i == sel else UiStyle.INK)
 		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -2299,15 +2409,7 @@ func _pick_removal(cost: int, back: Callable, sel := -1) -> void:
 		var cv := _card(cc, pts[i], sc, func(): _toast(Run.remove_card(hh, cc, cost)); back.call())
 		_magnify(cv)
 		if int(count[cc]) > 1:   # copies: one card shown, a wax-red "x3" on its top corner (part of the card, so it rides on top)
-			var xl := UiStyle.label("\u00d7%d" % int(count[cc]), 22, UiStyle.font_sc, Color("f3e8cf"))
-			xl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			xl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			xl.add_theme_stylebox_override("normal", UiStyle.box(UiStyle.RED_D, UiStyle.INK, 2))
-			xl.position = Vector2(UiCard.W - 34, -24)
-			xl.size = Vector2(46, 30)
-			xl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			xl.z_index = 3
-			cv.add_child(xl)
+			_copies(cv, int(count[cc]))
 	_btn("Back", FOOT_R, Vector2(220, 52), back)
 
 # ================================================================== shrine and camps
@@ -2651,6 +2753,8 @@ func _json_anchors(p: String) -> Dictionary:
 ## so a reload shows the box open with the same spoils instead of a second cache.
 const CACHE_S := 0.46                    # the art's frame is drawn at about twice the stage's size
 const CACHE_O := Vector2(217, 80)        # where the frame's origin sits on the stage
+const CACHE_S2 := 0.395                  # open, the lid stands tall: the view draws back so it clears the words above
+const CACHE_O2 := Vector2(299, 184)
 var _cache_rig: Control = null
 var _cache_pry_cb := Callable()          # the pry, for tests and shots
 
@@ -2661,13 +2765,15 @@ func show_cache(n: Dictionary) -> void:
 	_screen("", "", STAGE_GROUND, true)
 	UiFlair.wipe(get_tree(), "cache:%s" % Run.r.get("at", ""))
 	var A: Dictionary = _cache_anchors()
-	var at := func(p) -> Vector2: return CACHE_O + Vector2(p[0], p[1]) * CACHE_S
+	var o0 := CACHE_O2 if opened else CACHE_O
+	var s0 := CACHE_S2 if opened else CACHE_S
+	var at := func(p) -> Vector2: return o0 + Vector2(p[0], p[1]) * s0
 	_stage_backdrop(at.call(A.lidTop) + Vector2(-260, -170))
 	# the box: its layers in one frame
 	var rig := Control.new()
 	rig.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	rig.position = CACHE_O
-	rig.scale = Vector2(CACHE_S, CACHE_S)
+	rig.position = o0
+	rig.scale = Vector2(s0, s0)
 	screen.add_child(rig)
 	_cache_rig = rig
 	var frame := Vector2(A.frame[0], A.frame[1])
@@ -2685,6 +2791,10 @@ func show_cache(n: Dictionary) -> void:
 	var on_box := _cache_glow(at.call(A.lidTop) + Vector2(-200, -120), 520.0, Color(1.0, 0.7, 0.4, 0.22))
 	on_box.material = CanvasItemMaterial.new()
 	(on_box.material as CanvasItemMaterial).blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	screen.remove_child(on_box)   # it lies on the box, and draws back with it
+	rig.add_child(on_box)
+	on_box.position = (on_box.position - o0) / s0
+	on_box.size /= s0
 	var sl := _stage_title("A Hidden Cache", "hidden", "Behind a fall of loose stones, a strongbox sealed with rust and pitch. Someone meant to come back for it." if not opened else String(n.cache_spoils.text))
 	if opened:
 		_spoils_row(n.cache_spoils.gains, Vector2(440, 770), 720, Vector2(-1, -1), 190.0)
@@ -2704,10 +2814,11 @@ func show_cache(n: Dictionary) -> void:
 		var text := Run.hidden_cache()
 		n.cache_spoils = {"text": text, "gains": Run.gains.duplicate(true)}
 		Run.save()
-		tl_count.text = "%d tools" % int(Run.r.supplies.get("tools", 0))
+		var left := int(Run.r.supplies.get("tools", 0))
+		tl_count.text = "%d tool%s" % [left, "" if left == 1 else "s"]
 		_cache_pry(n, rig, A, sl)
 	_cache_pry_cb = pry
-	slips.append(_slip("Pry it open (1 tools): %s" % holds, Vector2(250, 840), 540, pry, tools >= 1))
+	slips.append(_slip("Pry it open (1 tool): %s" % holds, Vector2(250, 840), 540, pry, tools >= 1))
 	Ink.scroll(slips[-1])
 	if tools < 1:
 		slips[0].tooltip_text = "The company has no tools. Merchants and the camp's market sell them."
@@ -2722,7 +2833,7 @@ func show_cache(n: Dictionary) -> void:
 		var bb: Array = A.bbox_closed
 		hit.position = at.call([bb[0], bb[1]])
 		hit.size = (at.call([bb[2], bb[3]]) - hit.position)
-		hit.tooltip_text = "Pry it open (1 tools)"
+		hit.tooltip_text = "Pry it open (1 tool)"
 		hit.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		var closed: Control = rig.get_node("closed")
 		hit.mouse_entered.connect(func(): closed.modulate = Color(1.12, 1.06, 0.98))
@@ -2737,7 +2848,7 @@ func show_cache(n: Dictionary) -> void:
 ## the wood groans), then the third tears the hasp out: the shut box gives way to the open one with a puff of dust and a
 ## jolt, the bar drops away, and the goods rise out of the box's mouth and settle on their tiles in front of it.
 func _cache_pry(n: Dictionary, rig: Control, A: Dictionary, line: Label) -> void:
-	var at := func(p) -> Vector2: return CACHE_O + Vector2(p[0], p[1]) * CACHE_S
+	var at := func(p) -> Vector2: return CACHE_O2 + Vector2(p[0], p[1]) * CACHE_S2   # where things stand once it is open
 	var bf: Array = A.bar_frame
 	var bar := TextureRect.new()
 	bar.texture = load("res://assets/art/cache/bar.webp")
@@ -2775,11 +2886,16 @@ func _cache_pry(n: Dictionary, rig: Control, A: Dictionary, line: Label) -> void
 		opn.pivot_offset = Vector2(A.foot[0], A.foot[1])
 		opn.create_tween().tween_property(opn, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		_cache_dust(at.call(A.seam), at.call(A.hinge))
-		var sh := rig.create_tween()
-		for k in 5:
-			sh.tween_property(rig, "position", CACHE_O + Vector2(randf_range(-5, 5), randf_range(-4, 4)), 0.035)
-		sh.tween_property(rig, "position", CACHE_O, 0.05)
-		line.text = String(n.cache_spoils.text)
+		# the view draws back from the standing lid, still shaking from the wrench
+		rig.create_tween().tween_method(func(u: float):
+			var e := 1.0 - pow(1.0 - u, 3.0)
+			var j := maxf(0.0, 1.0 - u * 2.2) * (0.0 if UiStyle.reduced_motion() else 1.0)
+			rig.scale = Vector2.ONE * lerpf(CACHE_S, CACHE_S2, e)
+			rig.position = CACHE_O.lerp(CACHE_O2, e) + Vector2(sin(u * 71.0) * 5.0, cos(u * 57.0) * 4.0) * j, 0.0, 1.0, 0.45)
+		var lt := line.create_tween()   # the words give way to what was found
+		lt.tween_property(line, "modulate:a", 0.0, 0.15)
+		lt.tween_callback(func(): line.text = String(n.cache_spoils.text))
+		lt.tween_property(line, "modulate:a", 1.0, 0.3)
 		var fall := bar.create_tween().set_parallel(true)
 		fall.tween_property(bar, "rotation", 0.5, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		fall.tween_property(bar, "position", home + dir * 500.0 + Vector2(0, 260), 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -2918,7 +3034,7 @@ func _cache_outline(l: Label) -> void:
 ## The company's tools, top right: the icon and the count.
 func _cache_tools(n: int) -> Label:
 	screen.add_child(UiStyle.icon_rect("tools", Vector2(1340, 36), 44))
-	var l := _lbl("%d tools" % n, Vector2(1392, 44), Vector2(160, 30), 22, UiStyle.font_sc, UiStyle.CREAM)
+	var l := _lbl("%d tool%s" % [n, "" if n == 1 else "s"], Vector2(1392, 44), Vector2(160, 30), 22, UiStyle.font_sc, UiStyle.CREAM)
 	_cache_outline(l)
 	return l
 
@@ -3017,8 +3133,7 @@ func show_field_camp() -> void:
 	_writ("Field Camp", Run.world_name(), "", "camp")
 	Tutor.offer.call_deferred("camp")
 	_story_art(_vignette("field_camp"), STORY_ART_POS, Vector2(STORY_ART_SIZE.x, 300))
-	_counter("food", str(Run.r.supplies.food), Vector2(1330, 150))
-	_counter("tools", str(Run.r.supplies.get("tools", 0)), Vector2(1330, 196))
+	_purse([["food", Run.r.supplies.food], ["tools", Run.r.supplies.get("tools", 0)]])
 	# the company round the fire, under the picture: how each stands before the night
 	var hs := Run.living()
 	var cw: float = STORY_ART_SIZE.x / maxf(1.0, hs.size())
@@ -3027,7 +3142,7 @@ func show_field_camp() -> void:
 		var cx: float = STORY_ART_POS.x + cw * i + cw / 2
 		_oval(h, Vector2(cx - 50, 520), 100)
 		_tbar(Vector2(cx - 80, 670), 160, float(h.hp) / Run.max_hp(h), "bar_red", "%d / %d" % [int(h.hp), Run.max_hp(h)])
-		_tbar(Vector2(cx - 80, 702), 160, float(h.stress) / 100.0, "bar_violet", "Stress %d" % int(h.stress))
+		_tbar(Vector2(cx - 80, 702), 160, float(h.stress) / 200.0, "bar_violet", "Stress %d" % int(h.stress))
 	var t := _rich("[i]" + UiFlair.initial("Two food to make camp. Choose how the night is spent.", 58) + "[/i]", Vector2(STORY_X, 196), Vector2(STORY_W, 150), 24)
 	UiFlair.write_in(t, 0.7, 0.2)
 	_page_rule(Vector2(STORY_X, 340))
@@ -3169,6 +3284,24 @@ static func _no_mouse(n: Node) -> void:
 	for c in n.get_children():
 		_no_mouse(c)
 
+## "x3" pressed into a drop of red wax on the card's top corner: how many copies of it the deck holds.
+func _copies(cv: UiCard, n: int) -> void:
+	var seal := TextureRect.new()
+	seal.texture = load("res://assets/art/ui/seal.png")
+	seal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	seal.position = Vector2(UiCard.W - 38, -13)
+	seal.size = Vector2(48, 48)
+	seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	seal.z_index = 3
+	var l := UiStyle.label("\u00d7%d" % n, 21, UiStyle.font_sc, Color("f8ead0"))
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.size = Vector2(48, 45)
+	l.add_theme_color_override("font_outline_color", Color(0.25, 0.03, 0.02, 0.9))
+	l.add_theme_constant_override("outline_size", 5)
+	seal.add_child(l)
+	cv.add_child(seal)
+
 ## Card positions for n cards in `area`: the largest scale that fits, rows centred, the block a little above the
 ## middle. The last entry holds the scale in x (callers read pts[-1].x).
 func _grid(n: int, area: Rect2) -> Array:
@@ -3268,8 +3401,7 @@ func show_waypoint() -> void:
 	_place_music("camp")
 	_writ("The Camp", "A dry chapter house the living still hold.", "", "waypoint")
 	Tutor.offer.call_deferred("waypoint")
-	_counter("gold", str(Run.r.gold), Vector2(1170, 150))
-	_counter("medicine", str(Run.r.supplies.medicine), Vector2(1330, 150))
+	_purse([["gold", Run.r.gold], ["medicine", Run.r.supplies.medicine]])
 	var y := 196
 	var L := SHEET_L
 	var W := SHEET_R - SHEET_L
@@ -3281,7 +3413,7 @@ func show_waypoint() -> void:
 		_lbl("%s \u00b7 level %d" % [Data.HEROES[h.key].subclasses[h.subclass] if h.subclass != "" else Data.HEROES[h.key].name, h.level], Vector2(L + 114, y + 42), Vector2(330, 24), 17, UiStyle.font_it, UiStyle.BROWN)
 		var mhp := Run.max_hp(h)
 		var hp_l := _tbar(Vector2(L + 114, y + 76), 160, float(h.hp) / mhp, "bar_red", "%d / %d" % [int(h.hp), mhp])
-		var st_l := _tbar(Vector2(L + 284, y + 76), 140, float(h.stress) / 100.0, "bar_violet", "Stress %d" % int(h.stress))
+		var st_l := _tbar(Vector2(L + 284, y + 76), 140, float(h.stress) / 200.0, "bar_violet", "Stress %d" % int(h.stress))
 		if h.injuries.size() > 0:
 			_lbl("Injured: " + ", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name)), Vector2(L + 440, y + 14), Vector2(200, 90), 16, UiStyle.font_it, UiStyle.RED_D)
 		var bx := SHEET_R - 16 - 2 * 320 - 12
@@ -3356,14 +3488,15 @@ func show_forge() -> void:
 	for h in Run.living():
 		_panel(Vector2(SHEET_L, y), Vector2(SHEET_R - SHEET_L, 120))
 		_oval(h, Vector2(SHEET_L + 16, y + 12), 80, false)
-		_lbl(h.name, Vector2(SHEET_L + 108, y + 44), Vector2(170, 30), 20, UiStyle.font_sc)
+		var nl := _lbl(h.name, Vector2(SHEET_L + 112, y + 4), Vector2(172, 112), 20, UiStyle.font_sc)
+		nl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		var x := SHEET_L + 290
 		var any := false
 		for slot in Run.SLOTS:
 			if not h.gear[slot].is_empty():
 				any = true
 		if not any:
-			_lbl("No gear to set runes in. Gear comes from spoils and the Market.", Vector2(SHEET_L + 290, y + 44), Vector2(800, 30), 18, UiStyle.font_it, UiStyle.BROWN)
+			_lbl("No gear to set runes in. Gear comes from spoils and the Market.", Vector2(SHEET_L + 300, y + 4), Vector2(800, 112), 18, UiStyle.font_it, UiStyle.BROWN).vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		for slot in Run.SLOTS:
 			var it: Dictionary = h.gear[slot]
 			if it.is_empty():
@@ -3446,6 +3579,31 @@ func _swap_for_basic(p: Dictionary, h: Dictionary, kind: String, picks: Array, c
 	Run.r.pending[0] = {"kind": "swap", "hero": p.hero, "card": cid, "picks": picks, "from": kind}
 	Run.save()
 	show_reward()
+
+## One talent of the three: its picture, its name and what it gives, on a leaf that lifts under the pointer.
+func _talent(id: String, t: Dictionary, pos: Vector2, sz: Vector2, cb: Callable) -> void:
+	var b := _btn("%s\n%s" % [t.name, t.text], pos, sz, cb)
+	b.clip_text = true
+	b.size = sz
+	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_disabled_color", "font_focus_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(k, Color(0, 0, 0, 0))   # the labels below draw the words
+	for st in [["normal", "btn_parch"], ["hover", "btn_parch_hover"], ["pressed", "btn_parch_down"], ["hover_pressed", "btn_parch_down"], ["disabled", "btn_parch"]]:
+		b.add_theme_stylebox_override(st[0], UiStyle.tex_box(st[1], 14))
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.pivot_offset = sz / 2.0
+	_lift(b, 1.025)
+	b.add_child(UiStyle.icon_rect(id, Vector2(sz.x / 2.0 - 56, 18), 112))
+	var y := 142.0
+	for w in [[String(t.name), 26, UiStyle.font_sc, UiStyle.RED_D, 36.0], [String(t.text), 20, UiStyle.font_it, UiStyle.INK, 56.0]]:
+		var l := UiStyle.label(w[0], w[1], w[2], w[3])
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.position = Vector2(20, y)
+		l.size = Vector2(sz.x - 40, w[4])
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		l.set_meta("no_flair", true)
+		b.add_child(l)
+		y += w[4] + 2.0
 
 ## Which Basic card gives way to `incoming`: the new card on the left, each different Basic in the deck on the right.
 func _basic_pick(h: Dictionary, incoming: String, picked: Callable, back: Callable) -> void:
@@ -3609,9 +3767,9 @@ func show_reward() -> void:
 			var subs: Dictionary = Data.HEROES[h.key].subclasses
 			var dp := String(h.get("run_deck_path", ""))
 			var i := 0
-			var x0 := 800 - subs.size() * 235
+			var x0 := 800 - (subs.size() * 464 - 24) / 2   # centred: panels of 440, 24 between
 			for sk in subs:
-				var x := x0 + i * 470
+				var x := x0 + i * 464
 				_panel(Vector2(x, 210), Vector2(440, 600))
 				_lbl(subs[sk], Vector2(x, 228), Vector2(440, 44), 30, UiStyle.font_bl, UiStyle.RED_D).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 				var tx: Array = Run.C.subclass_text.get(sk, ["no passive", "no passive", "no passive"])
@@ -3624,15 +3782,15 @@ func show_reward() -> void:
 					var hk: String = dp + ">" + String(sk)
 					var seen: bool = Run.meta.get("hybrids_seen", []).has(hk)
 					more += "\n[b]With your %s deck:[/b] %s" % [Paths.path(dp).get("name", dp), Paths.hybrid_text(hk) if seen else "a hybrid passive, found by walking it."]
-				_rich("[b]Level 4:[/b] %s\n[b]Level 7:[/b] %s\n[b]Level 10:[/b] %s" % tx + more, Vector2(x + 24, 280), Vector2(392, 250), 14)
+				_rich("[b]Level 4:[/b] %s\n[b]Level 7:[/b] %s\n[b]Level 10:[/b] %s" % tx + more, Vector2(x + 22, 278), Vector2(396, 266), 16)
 				var cards := []
 				for cid in Data.CARDS:
 					if Data.CARDS[cid].get("sub", "") == sk:
 						cards.append(cid)
 				for j in min(3, cards.size()):
-					_card(cards[j], Vector2(x + 40 + j * 122, 540), 0.6)
+					_magnify(_card(cards[j], Vector2(x + 220 - 1.5 * UiCard.W * 0.62 - 12 + j * (UiCard.W * 0.62 + 12), 550), 0.62))
 				var key: String = sk
-				_go("Become " + subs[sk], Vector2(x + 60, 732), Vector2(320, 60), func(): h.subclass = key; Run.path_taken(h); next.call())
+				_go("Become " + subs[sk], Vector2(x + 60, 736), Vector2(320, 56), func(): h.subclass = key; Run.path_taken(h); next.call())
 				i += 1
 		"talent":
 			var h: Dictionary = Run.r.heroes[p.hero]
@@ -3650,13 +3808,11 @@ func show_reward() -> void:
 			for i in 3:
 				var k: String = picks[i]
 				var t: Dictionary = Run.C.talents[k]
-				var tb := _btn("%s\n%s" % [t.name, t.text], Vector2(170 + i * 430, 500), Vector2(400, 150), func():
+				_talent(k, t, Vector2(800 - 630 + i * 430, 500), Vector2(400, 250), func():
 					h.talents.append(k)
 					if t.has("remove"):
 						Run.r.pending.insert(1, {"kind": "remove", "hero": p.hero})
 					next.call())
-				tb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-				tb.add_theme_font_size_override("font_size", 19)
 		"swap":
 			# the new card is taken; the player picks which Basic card it replaces (Back returns to the same choices)
 			var h: Dictionary = Run.r.heroes[p.hero]
@@ -3686,10 +3842,47 @@ func show_reward() -> void:
 			next.call()
 
 # ================================================================== roster
+## What the company carries, in one line, and its relics at the line's end: by name while there is room, else as
+## pictures that tell their names.
+func _stores(pos: Vector2) -> void:
+	var r := Run.r
+	var I := func(k: String) -> String: return UiStyle.icon_tag(k, 24)
+	var left := "%s gold [b]%d[/b]   %s food [b]%d[/b]   %s light [b]%d[/b]   %s medicine [b]%d[/b]   %s tools [b]%d[/b]   \u00b7   doom [b]%d[/b] (level %d)" % \
+		[I.call("gold"), r.gold, I.call("food"), r.supplies.food, I.call("light"), r.supplies.light, I.call("medicine"), r.supplies.medicine, I.call("tools"), r.supplies.tools, r.doom, Run.doom_level()]
+	if int(r.supplies.light) <= 0:
+		left += "   \u00b7   [color=#9c3d2b]darkness: foes +1 Might[/color]"
+	if Run.shape().has("pilgrim"):
+		left += "   \u00b7   pilgrim heart [b]%d[/b] of %d" % [int(r.pilgrim), int(Run.shape().pilgrim)]
+	_rich(left, pos, Vector2(900, 30), 17)
+	var names: bool = r.relics.size() <= 2
+	var x := SHEET_R
+	for k in range(r.relics.size() - 1, -1, -1):
+		var rd: Dictionary = Run.C.relics[r.relics[k]]
+		if names:
+			var w: float = UiStyle.font_rm.get_string_size(String(rd.name), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+			x -= w
+			var nl := _lbl(String(rd.name), Vector2(x, pos.y + 2), Vector2(w + 6, 24), 16, UiStyle.font_rm)
+			nl.autowrap_mode = TextServer.AUTOWRAP_OFF
+			nl.tooltip_text = String(rd.text)
+			nl.mouse_filter = Control.MOUSE_FILTER_PASS
+			x -= 4.0
+		x -= 28.0
+		var ic := UiStyle.icon_rect(r.relics[k], Vector2(x, pos.y), 28)
+		ic.mouse_filter = Control.MOUSE_FILTER_PASS
+		ic.tooltip_text = "%s\n%s" % [rd.name, rd.text]
+		screen.add_child(ic)
+		x -= 14.0
+	var head := "relics %d of %d" % [r.relics.size(), Run.relic_cap()] + ("" if r.relics.is_empty() else ":")
+	var hw: float = UiStyle.font_it.get_string_size(head, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+	_lbl(head, Vector2(x - hw, pos.y + 2), Vector2(hw + 6, 24), 16, UiStyle.font_it, UiStyle.BROWN).autowrap_mode = TextServer.AUTOWRAP_OFF
+
 func show_roster() -> void:
 	Telemetry.where("descent: roster")
-	_writ("The Company", "")
-	_header(screen, Vector2(SHEET_L, 132))
+	var what: String = Run.shape().name
+	if Run.shape_id() == "hunt" and Data.ENEMIES.has(String(Run.r.get("commission", ""))):
+		what += ": " + Data.ENEMIES[Run.r.commission].name
+	_writ("The Company", what + "  \u00b7  " + Run.world_name() + ("  \u00b7  second descent" if Run.pressed_on() else ""))
+	_stores(Vector2(SHEET_L, 180))
 	var back := func(): (show_waypoint() if Run.node(Run.r.at).type == "waypoint" and Run.r.get("resolving", "") != "" else show_map())
 	_btn("Back", FOOT_R, Vector2(220, 52), back)   # every Back stands in the same place, foot right
 	var y := 214
@@ -3710,7 +3903,7 @@ func show_roster() -> void:
 		_lbl(h.name, Vector2(252, y + 10), Vector2(420, 28), 21, UiStyle.font_sc, UiStyle.INK)
 		_lbl("%s \u00b7 level %d \u00b7 xp %d%s \u00b7 grit %d" % [Data.HEROES[h.key].subclasses[h.subclass] if h.subclass != "" else Data.HEROES[h.key].name, h.level, h.xp, (" / %d" % need) if need > 0 else "", Run.grit(h)], Vector2(252, y + 38), Vector2(420, 24), 16, UiStyle.font_it, UiStyle.BROWN)
 		_tbar(Vector2(252, y + 68), 200, float(h.hp) / Run.max_hp(h), "bar_red", "%d / %d" % [int(h.hp), Run.max_hp(h)])
-		_tbar(Vector2(462, y + 68), 160, float(h.stress) / 100.0, "bar_violet", "Stress %d" % int(h.stress))
+		_tbar(Vector2(462, y + 68), 160, float(h.stress) / 200.0, "bar_violet", "Stress %d" % int(h.stress))
 		_rich(("[i]" + ", ".join(stl) + "[/i]\n" if stl.size() > 0 else "") + (("[color=#9c3d2b]Injured: " + ", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name)) + "[/color]") if h.injuries.size() > 0 else ""), Vector2(252, y + 100), Vector2(420, 50), 14)
 		var gx := 690
 		for slot in Run.SLOTS:
@@ -3725,10 +3918,12 @@ func show_roster() -> void:
 		var counts := {}
 		for cid in Run.full_deck(h):
 			counts[cid] = counts.get(cid, 0) + 1
-		_rich("[i]Deck (%d):[/i] " % Run.full_deck(h).size() + ", ".join(counts.keys().map(func(k): return Data.CARDS[k].name + ((" x%d" % counts[k]) if counts[k] > 1 else ""))), Vector2(990, y + 12), Vector2(SHEET_R - 1004, 130), 14)
+		_rich("[i]Deck (%d):[/i] " % Run.full_deck(h).size() + ", ".join(counts.keys().map(func(k): return String(Data.CARDS[k].name) + (("\u00a0\u00d7%d" % counts[k]) if counts[k] > 1 else ""))), Vector2(990, y + 12), Vector2(SHEET_R - 1010, 130), 15)
 		y += 154
 	var sx := 100
 	_lbl("Pack:", Vector2(SHEET_L, 832), Vector2(80, 26), 17, UiStyle.font_sc)
+	if Run.r.stash.is_empty():
+		_lbl("nothing spare", Vector2(SHEET_L + 60, 832), Vector2(400, 26), 17, UiStyle.font_it, UiStyle.BROWN)
 	sx = int(SHEET_L) + 70
 	for it in Run.r.stash:
 		var gd: Dictionary = Run.C.gear[it.id]
@@ -3749,7 +3944,8 @@ func show_roster() -> void:
 		mb.disabled = not _may(who)
 		screen.add_child(mb)
 		sx += 210
-	_lbl("Belt: %s" % (", ".join(Run.r.belt.map(func(k): return Data.CARDS[k].name)) if Run.r.belt.size() > 0 else "empty"), Vector2(SHEET_L, 864), Vector2(900, 26), 16, UiStyle.font_it)
+	_lbl("Belt:", Vector2(SHEET_L, 862), Vector2(80, 26), 17, UiStyle.font_sc).autowrap_mode = TextServer.AUTOWRAP_OFF
+	_lbl(", ".join(Run.r.belt.map(func(k): return Data.CARDS[k].name)) if Run.r.belt.size() > 0 else "empty", Vector2(SHEET_L + 60, 862), Vector2(900, 26), 17, UiStyle.font_it, UiStyle.INK if Run.r.belt.size() > 0 else UiStyle.BROWN).autowrap_mode = TextServer.AUTOWRAP_OFF
 	_toast(msg)
 	msg = ""
 
@@ -3790,7 +3986,7 @@ func show_threshold() -> void:
 		var rd: Dictionary = Run.C.relics[gift]
 		screen.add_child(UiStyle.icon_rect(gift, Vector2(cx, gy), 56))
 		_lbl("Waiting at the threshold", Vector2(cx + 68, gy - 2), Vector2(300, 22), 14, UiStyle.font_it, UiStyle.BROWN)
-		_lbl(String(rd.name), Vector2(cx + 68, gy + 18), Vector2(300, 26), 19, UiStyle.font_sc, UiStyle.GOLD_D)
+		_lbl(String(rd.name), Vector2(cx + 68, gy + 18), Vector2(300, 26), 19, UiStyle.font_sc, Color("7d5a12"))
 		var gt := _lbl(String(rd.text), Vector2(cx + 68, gy + 44), Vector2(300, 40), 14, UiStyle.font_it, UiStyle.INK)
 		gt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		gy += 96
@@ -3813,9 +4009,7 @@ func show_threshold() -> void:
 		var by := 242.0 + float(i / cols) * (bh + 6.0)
 		var on: bool = w == thr_world
 		var b := _btn("", Vector2(bx, by), Vector2(bw, bh), func(): thr_world = w; show_threshold(), null, String(wd.get("lead", "")))
-		if on:
-			b.add_theme_stylebox_override("normal", UiStyle.tex_box("slip_sel"))
-			b.add_theme_stylebox_override("hover", UiStyle.tex_box("slip_sel"))
+		Ink.row(b, on)
 		_lbl(String(wd.name), Vector2(bx + 18, by + 6), Vector2(bw - 30, 24), 18 if cols == 1 else 16, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var tag := "Door %s" % ROMAN[int(wd.story)]
 		if not Run.door_open(w):
@@ -3824,21 +4018,20 @@ func show_threshold() -> void:
 			tag += " · here"
 		elif Run.meta.get("cleared", []).has(w):
 			tag += " · cleared"
-		_lbl(tag, Vector2(bx + 18, by + bh - 26), Vector2(bw - 30, 20), 14, UiStyle.font_it, UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_lbl(tag, Vector2(bx + 18, by + 30), Vector2(bw - 30, 20), 14, UiStyle.font_it, UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
 	# the chosen world, under the doors: its courses and what is known of it
 	var rows := int(ceil(float(worlds.size()) / cols))
 	var qy := 242.0 + rows * (bh + 6.0) + 14.0
 	if qy < 640.0:
 		var cw: Dictionary = Data.WORLDS[thr_world]
 		var q := _panel(Vector2(wx, qy), Vector2(420, 800 - qy))
-		q.add_theme_stylebox_override("panel", UiStyle.box(UiStyle.PARCH_L, UiStyle.INK, 1))
 		_lbl(String(cw.name), Vector2(wx + 16, qy + 10), Vector2(388, 28), 21, UiStyle.font_sc, UiStyle.RED_D)
 		_lbl("%s and %s, the %s" % [String(cw.pair[0]).capitalize(), String(cw.pair[1]).capitalize(), cw.conjunction], Vector2(wx + 16, qy + 40), Vector2(388, 22), 15, UiStyle.font_it, UiStyle.BROWN)
 		var txt := String(cw.get("blurb", ""))
 		if not Run.door_open(thr_world):
 			txt = String(cw.get("lead", "")) + "\n\n" + txt   # a door never walked: how the road leads there
 		var bl := _lbl(txt, Vector2(wx + 16, qy + 72), Vector2(388, 800 - qy - 84), 17, UiStyle.font_it, UiStyle.INK)
-		bl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		q.size.y = minf(800.0 - qy, 72.0 + bl.get_combined_minimum_size().y + 20.0)   # the leaf is as long as what is on it
 	_rule(Vector2(wx + 440, 196), 620, 1, true)
 	# --- the commission
 	var sx := wx + 460.0
@@ -3851,9 +4044,7 @@ func show_threshold() -> void:
 		var on: bool = k == thr_shape
 		var kk: String = k
 		var sb := _btn("", Vector2(sx, sy), Vector2(sw, 52), func(): thr_shape = kk; show_threshold(), null, "%s\n%s\nBest for: %s." % [sh.name, sh.text, sh.focus])
-		if on:
-			sb.add_theme_stylebox_override("normal", UiStyle.tex_box("slip_sel"))
-			sb.add_theme_stylebox_override("hover", UiStyle.tex_box("slip_sel"))
+		Ink.row(sb, on)
 		_lbl(String(sh.name), Vector2(sx + 18, sy + 5), Vector2(sw - 30, 24), 18, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_lbl("%d layers · %s" % [int(sh.layers), sh.focus], Vector2(sx + 18, sy + 28), Vector2(sw - 30, 20), 14, UiStyle.font_it, UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		sy += 58
@@ -3870,9 +4061,7 @@ func show_threshold() -> void:
 			var c: Dictionary = coms[ci]
 			var on: bool = String(c.ruler) == thr_ruler
 			var rb := _btn("", Vector2(sx, sy), Vector2(sw, 48), func(): thr_ruler = String(c.ruler); show_threshold(), null, String(c.text))
-			if on:
-				rb.add_theme_stylebox_override("normal", UiStyle.tex_box("slip_sel"))
-				rb.add_theme_stylebox_override("hover", UiStyle.tex_box("slip_sel"))
+			Ink.row(rb, on)
 			_ruler_thumb(String(c.ruler), Vector2(sx + 10, sy + 3), Vector2(46, 42))
 			_lbl(String(c.name), Vector2(sx + 62, sy + 11), Vector2(sw - 70, 26), 17, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
 			sy += 52
@@ -3898,7 +4087,7 @@ func show_end() -> void:
 	var depth := Run.current_layer()
 	var o := Run.end_run()
 	var turned := String(Run.r.outcome) == "abandoned"
-	_screen("The Door Closes Behind You" if won else ("The Company Turns Back" if turned else "The Deep Keeps Them"), "%s · depth %d of %d · %d fights won" % [(Run.shape().name + ": " + Data.ENEMIES[Run.r.commission].name) if Run.shape_id() == "hunt" and String(Run.r.get("commission", "")) != "" and Data.ENEMIES.has(Run.r.commission) else Run.shape().name, depth, Run.layers() - 1, Run.r.fights_won])
+	_screen("The Door Closes Behind You" if won else ("The Company Turns Back" if turned else "The Deep Keeps Them"), "%s · depth %d of %d · %d %s won" % [(Run.shape().name + ": " + Data.ENEMIES[Run.r.commission].name) if Run.shape_id() == "hunt" and String(Run.r.get("commission", "")) != "" and Data.ENEMIES.has(Run.r.commission) else Run.shape().name, depth, Run.layers() - 1, Run.r.fights_won, "fight" if int(Run.r.fights_won) == 1 else "fights"])
 	var lines := ["+%d ostia (now %d)" % [o, Run.meta.ostia]]
 	var first: Dictionary = Run.r.get("first", {})
 	if not first.is_empty():
@@ -3911,15 +4100,15 @@ func show_end() -> void:
 			lines.append("[color=#9c3d2b]The first descent's %d ostia are halved, and nothing found below comes home.[/color]" % fo)
 		for wk in first.get("opened", []):
 			if Demo.world_in_demo(wk):
-				lines.append("[color=#a9822f]A door unsealed: %s.[/color]" % Data.WORLDS[wk].name)
+				lines.append("[color=#7d5a12]A door unsealed: %s.[/color]" % Data.WORLDS[wk].name)
 		lines += first.get("lines", [])
 	for wk in Run.r.get("opened", []):
 		if not Demo.world_in_demo(wk):
 			continue   # the demo's next door stays shut; the end-of-demo sheet says why
-		lines.append("[color=#a9822f]A door unseals: %s.[/color]" % Data.WORLDS[wk].name)
+		lines.append("[color=#7d5a12]A door unseals: %s.[/color]" % Data.WORLDS[wk].name)
 		lines.append("[i]%s[/i]" % UiFlair.initial(Data.WORLDS[wk].lead, 38))
 	if Run.r.get("road_done", false):
-		lines.append("[color=#a9822f]The road is walked. Every door now stands open, and you may cast lots.[/color]")
+		lines.append("[color=#7d5a12]The road is walked. Every door now stands open, and you may cast lots.[/color]")
 		lines.append("[i]%s[/i]" % UiFlair.initial(Data.STORY.finale, 38))
 	if Run.r.get("vessel_unlocked", false):
 		lines.append("[color=#8a7fb0]At the edge of the torn sky the Prismatic stops, and the six inks run up the skin and do not fuse. Something comes home that is not quite the one who left. The Vessel joins the order.[/color]")
@@ -3929,11 +4118,11 @@ func show_end() -> void:
 	var fresh: Array = Run.r.get("new_cards", [])
 	if not fresh.is_empty():
 		var whose := "Lucan's Ledger" if not Run.guest else "%s's Ledger" % main.coop.slot_name(1)
-		lines.append("[color=#a9822f]%s unsealed in %s. Each is shown before you go home.[/color]" % ["A new card is" if fresh.size() == 1 else "%d new cards are" % fresh.size(), whose])
+		lines.append("[color=#7d5a12]%s unsealed in %s. Each is shown before you go home.[/color]" % ["A new card is" if fresh.size() == 1 else "%d new cards are" % fresh.size(), whose])
 	if Run.guest and not Unlocks.own.get("pending_unlocks", []).is_empty():
 		# co-op shares unlock progress (2026-12-09): the guest's own save earns its own cards, shown at home
 		var n: int = Unlocks.own.pending_unlocks.size()
-		lines.append("[color=#a9822f]Your own Ledger: %s. You will see %s after your next descent at home.[/color]" % ["1 new card" if n == 1 else "%d new cards" % n, "it" if n == 1 else "them"])
+		lines.append("[color=#7d5a12]Your own Ledger: %s. You will see %s after your next descent at home.[/color]" % ["1 new card" if n == 1 else "%d new cards" % n, "it" if n == 1 else "them"])
 	lines += Run.r.get("gift_lines", [])
 	lines += Run.r.get("home_lines", [])
 	lines += Run.r.log.slice(max(0, Run.r.log.size() - 6))
@@ -3960,7 +4149,7 @@ func show_end() -> void:
 			Run.meta_save()
 			_demo_complete()
 		else:
-			_rich("[center][color=#a9822f]The next door, and thirteen after it, are in the full game.[/color][/center]", Vector2(250, 812), Vector2(1100, 30), 17)
+			_rich("[center][color=#7d5a12]The next door, and thirteen after it, are in the full game.[/color][/center]", Vector2(250, 812), Vector2(1100, 30), 17)
 
 ## The card unlock screen (Cole, 2026-12-09): after a descent, each card it unsealed is shown one at a time, full size,
 ## with what the company did to earn it. Then home.
@@ -4006,7 +4195,7 @@ func show_unlocks(cards: Array, why: Dictionary, i: int, calm := false, back := 
 	var earned := String(why.get(cid, t.get("text", "")))
 	big.append(_lbl(earned, Vector2(760, 378), Vector2(660, 96), 30, UiStyle.font_bl, UiStyle.INK, leaf))
 	if not why.has(cid) and not t.is_empty() and int(t.get("need", 1)) > 1:
-		_lbl("%d of %d" % [min(Unlocks.progress(t), int(t.need)), int(t.need)], Vector2(760, 476), Vector2(660, 30), 20, UiStyle.font_it, UiStyle.GOLD, leaf)
+		_lbl("%d of %d" % [min(Unlocks.progress(t), int(t.need)), int(t.need)], Vector2(760, 476), Vector2(660, 30), 20, UiStyle.font_it, UiStyle.BROWN, leaf)
 	var up: Dictionary = c.get("up", {})
 	var info := "It can now turn up among the spoils and in the merchant's stock for the %s." % who
 	if String(up.get("text", "")) != "":
@@ -4096,12 +4285,7 @@ func show_unlock_summary(cards: Array, why: Dictionary, pg := 0, calm := false) 
 ## The end of the browser demo (Cole, 2026-12-06): shown over the homecoming the first time a Drowned ruler falls.
 ## Says plainly that this was a slice and where the rest is; the player can keep playing the first world.
 func _demo_complete() -> void:
-	var dim := ColorRect.new()
-	dim.color = Color(0.05, 0.03, 0.02, 0.6)
-	dim.size = Vector2(1600, 1000)
-	Stage.bleed(dim)
-	dim.mouse_filter = Control.MOUSE_FILTER_STOP
-	screen.add_child(dim)
+	var dim := _dusk()
 	var p := _panel(Vector2(300, 170), Vector2(1000, 640))
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	var parts: Array = [dim, p]
@@ -4113,10 +4297,7 @@ func _demo_complete() -> void:
 		+ "the callings you have not unlocked yet, and co-op for up to four players. It is free to download for Windows and Mac, "
 		+ "and the itch app keeps it up to date.\n\n"
 		+ "[i]Your progress here stays in this browser. The download starts its own save.[/i][/center]", Vector2(350, 270), Vector2(900, 300), 20))
-	var close := func():
-		for n in parts:
-			if is_instance_valid(n):
-				n.queue_free()
+	var close := func(): _sink(parts)
 	parts.append(_go("Get the full game (free)", Vector2(370, 600), Vector2(420, 70), Demo.open_full_game))
 	parts.append(_btn("Join the Discord", Vector2(810, 600), Vector2(420, 70), func(): OS.shell_open(Demo.DISCORD), null, "Bug reports, feedback, co-op partners and every build's patch notes"))
 	parts.append(_btn("Keep playing the demo", Vector2(590, 700), Vector2(420, 56), close, null, "Back to the homecoming. The Drowned Kingdom stays open for more descents."))

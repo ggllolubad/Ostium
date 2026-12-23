@@ -150,14 +150,14 @@ def base(S):
 def writ(S):
     """sheet.png: the same paper without a map, for every screen that is written on it (1508 x 940)"""
     global SW, SH
-    SW, SH = 1508, 940; w, h = int(SW * S), int(SH * S); pg, cr, ed = paper(w, h, S, 23, (3, 3), 9, stains=((1345, 120, 60, .5), (160, 830, 84, .5)), wax=((1330, 838, 5.2), (1341, 850, 2.6)), soot=((190, 210, 33, .40),), wear=.8, dark_edge=.95, wrinkle=.30, mottle=.50, fold=.55, holes=False); P = Pen(w, h, S, 6); a = IN
+    SW, SH = 1508, 940; w, h = int(SW * S), int(SH * S); pg, cr, ed = paper(w, h, S, 23, (3, 3), 9, stains=((1345, 120, 60, .36), (160, 830, 84, .34)), wear=.8, dark_edge=.95, wrinkle=.30, mottle=.50, fold=.55, holes=False); P = Pen(w, h, S, 6); a = IN
     for d, wd, k in ((0, 2.1, .95), (5, .7, .8)): P.line([(a + d, a + d), (SW - a - d, a + d)], wd, k, .5, 0, step=16); P.line([(SW - a - d, a + d), (SW - a - d, SH - a - d)], wd, k, .5, 0, step=16); P.line([(SW - a - d, SH - a - d), (a + d, SH - a - d)], wd, k, .5, 0, step=16); P.line([(a + d, SH - a - d), (a + d, a + d)], wd, k, .5, 0, step=16)
     for x, sx in ((a, 1), (SW - a, -1)):   # penwork at the corners: a knot and three leaves run out along each rule
         for y, sy in ((a, 1), (SH - a, -1)):
             P.wipe(G.arc(x + sx * 2.5, y + sy * 2.5, 13, 13, 0, 360, 28)); T = lambda q: np.array([(x + sx * u, y + sy * v) for u, v in q])
             for fl in (0, 1):
-                F = (lambda q: T([(v, u) for u, v in q])) if fl else T; P.line(P.curve(F([(-6, 3), (4, -6), (15, -1), (11, 10), (0, 11), (2, 4), (16, 6), (40, 9), (58, 6)]), 7), 1.15, .9, .1); [P.line(P.curve(F([(u, 8), (u + 6, 12 + 1.5 * i), (u + 15, 11), (u + 7, 8.5), (u, 8)]), 5), .8, .85, .05, step=2) for i, u in enumerate((22, 36, 49))]
-            P.line(G.arc(x + sx * 7, y + sy * 7, 2.2, 2.2, 0, 360, 10), 1.6, .9, 0)
+                F = (lambda q: T([(v, u) for u, v in q])) if fl else T; P.line(P.curve(F([(-6, 3), (4, -6), (15, -1), (11, 10), (0, 11), (2, 4), (16, 6), (40, 9), (58, 6)]), 12), 1.15, .9, .04, step=1.1); [P.line(P.curve(F([(u, 8), (u + 6, 12 + 1.5 * i), (u + 15, 11), (u + 7, 8.5), (u, 8)]), 10), .8, .85, .03, step=.9) for i, u in enumerate((22, 36, 49))]
+            P.line(G.arc(x + sx * 7, y + sy * 7, 2.2, 2.2, 0, 360, 26), 1.6, .9, .02, step=.6)
     ik = finish(P, cr, S, 0x35210f, k=.86); al = ik[..., 3:]; return np.dstack([pg[..., :3] * (1 - al) + ik[..., :3] * al * (.55 + .45 * pg[..., :3] / .9), pg[..., 3]])
 def save(im, p, q=90): Image.fromarray((np.clip(im, 0, 1) * 255 + .5).astype(np.uint8), 'RGBA').save(p, **(dict(quality=q, method=5, alpha_quality=95) if p.endswith('webp') else dict(optimize=True))); print(p, im.shape[1::-1], os.path.getsize(p) // 1024, 'KB')
 if __name__ == '__main__':

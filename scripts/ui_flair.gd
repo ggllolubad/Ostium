@@ -110,6 +110,11 @@ static func _soak(b: Button, on: bool) -> void:
 	var tw := b.create_tween()
 	tw.tween_property(b, "self_modulate", Color(0.93, 0.89, 0.84) if on else Color(1, 1, 1), 0.18)
 
+## A sheet opened over the screen comes up in a moment instead of standing there from one frame to the next.
+static func appear(c: Control, dur := 0.14) -> void:
+	c.modulate.a = 0.0
+	c.create_tween().tween_property(c, "modulate:a", 1.0, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
 # ------------------------------------------------------------------ paper
 static func paper_material() -> ShaderMaterial:
 	if _paper == null:
@@ -213,7 +218,9 @@ static func cameo(target: Control, hp_frac := 1.0, doom := false, oval := false,
 	m.set_shader_parameter("frame_w", frame_w)
 	m.set_shader_parameter("wound", clamp((0.8 - hp_frac) / 0.7, 0.0, 1.0))
 	m.set_shader_parameter("doom", 1.0 if doom else 0.0)
-	m.set_shader_parameter("seed", Vector2(randf(), randf()))
+	# the same face is cracked in the same place each time its screen is drawn
+	var h := hash("%s|%s" % [(target as TextureRect).texture.resource_path if target is TextureRect and (target as TextureRect).texture != null else "", target.size])
+	m.set_shader_parameter("seed", Vector2(float(h % 997) / 997.0, float((h / 997) % 991) / 991.0))
 	m.set_shader_parameter("light_dir", UiCard._light_dir())
 	c.material = m
 	target.add_child(c)
@@ -295,6 +302,39 @@ static func ink_through(tree: SceneTree, then: Callable, key := "", dur_in := 0.
 	_wipe_tw.tween_method(_wipe_set, 0.0, 1.0, dur_out).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	if done.is_valid():
 		_wipe_tw.tween_callback(done)
+
+## A screen drawn again in place (a purchase, a choice picked): what the window shows now stays on top as a picture and
+## fades off whatever is built under it, so only what changed is seen to change. Call it before the rebuild, on the
+## control that holds the screen. Nothing happens without a window (the tests), or while the ink covers the screen.
+static var _over: TextureRect
+static func pass_over(host: Control, dur := 0.26) -> void:
+	if DisplayServer.get_name() == "headless" or not is_instance_valid(host) or not host.is_visible_in_tree() or covered():
+		return
+	var img := host.get_viewport().get_texture().get_image()
+	if img == null or img.is_empty():
+		return
+	if _over != null and is_instance_valid(_over):
+		_over.queue_free()   # the picture just taken has its last traces in it
+	var t := TextureRect.new()
+	t.set_meta("no_flair", true)
+	t.texture = ImageTexture.create_from_image(img)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_SCALE
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.z_index = 100
+	host.add_child(t)
+	var w := Stage.window_in(host)
+	t.position = w.position
+	t.size = w.size
+	_over = t
+	(func():   # over whatever is built after this
+		if is_instance_valid(t) and t.get_parent() != null:
+			t.get_parent().move_child(t, -1)
+			t.get_viewport().update_mouse_cursor_state()).call_deferred()   # the new button under a resting pointer lights up
+	var tw := t.create_tween()
+	tw.tween_interval(0.03)
+	tw.tween_property(t, "modulate:a", 0.0, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_callback(t.queue_free)
 
 # ------------------------------------------------------------------ ambience
 ## Dust drifting slowly through a scene's light, over a rectangle.
@@ -608,10 +648,11 @@ static func settle(parent: Node, from := 0, step := 0.02, cap := 0.35) -> void:
 			continue
 		var cc := c as Control
 		var p := cc.position
+		var a := cc.modulate.a   # a greyed card or a faint panel comes back to its own strength
 		cc.modulate.a = 0.0
 		cc.position = p + Vector2(0, -8)
 		var tw := cc.create_tween()
 		tw.tween_interval(minf(step * i, cap))
-		tw.tween_property(cc, "modulate:a", 1.0, 0.18)
+		tw.tween_property(cc, "modulate:a", a, 0.18)
 		tw.parallel().tween_property(cc, "position", p, 0.26).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		i += 1
