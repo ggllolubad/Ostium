@@ -117,3 +117,6 @@ Object.assign(module.exports, { handUp, snapSword, flyPiece, crackPost, warDrum,
 // cord: one twisted rope belt along pts
 function cord(C, pts, w = 9, { col = '#a88452', lite = '#f4d8a0' } = {}) { const cv = PV.curve(pts, 40); line(C, pts, w + 6, INK); line(C, pts, w, col); for (let i = 1; i < cv.length - 1; i += 2) { const a = cv[i - 1], b = cv[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], n = [-u[1], u[0]], c = cv[i], h = w * 0.42; line(C, [[c[0] - u[0] * 2.6 - n[0] * h, c[1] - u[1] * 2.6 - n[1] * h], [c[0] + u[0] * 2.6 + n[0] * h, c[1] + u[1] * 2.6 + n[1] * h]], 1.8, '#3a2412', 0.9); } line(C, pts.map(p => [p[0], p[1] - w * 0.26]), 1.6, lite, 0.55); }
 module.exports.cord = cord;
+// figWithout: a rig figure drawn without what lies in the shape d (a stick on the Alchemist's back), taken out BEFORE the halo is made, so that the halo has no cut edge
+function figWithout(C, d, fn) { const raw = C.raw; let t = ''; C.raw = q => { t += q; }; try { fn(); } finally { C.raw = raw; } const id = 'f3' + C.id_(); C.def(`<clipPath id="${id}"><path clip-rule="evenodd" d="M-400,-400H1520V1012H-400Z${d}"/></clipPath>`); C.raw(`<g filter="url(#fig)"><g clip-path="url(#${id})">${t.replace(/ filter="url\(#fig\)"/g, '')}</g></g>`); }
+module.exports.figWithout = figWithout;

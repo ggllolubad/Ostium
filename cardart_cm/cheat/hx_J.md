@@ -1,0 +1,11 @@
+# Hexweaver, helper J, 2026-12-22 (8 cards): parts_hx4.js
+- Places used once each: herbSill + herbSillFront (window from inside, hot noon), darkBoards + rushHolder, draperStreet, newGrave + newHeap, wetOrchard + bigTree + rotBough, farmDoor (cam; c.front() after the foes), dairyYard, ruinedBath.
+- Hands seen near: E3.handFist inside `J.plain(C, () => F.draw())` (takes the orange finger tips out), forearm `wrapArm`, seam under `wristRag`. For a fist stabbing down from the right: side -1, thumb 'over', so the thumb is on top.
+- Hands on the figure: hide hand_n, then `openHand(C, R, w, k)` or `palmUp`, k 0.4 to 0.52 at scale 1 to 1.24, then `wristRag2` over the seam (the rig's forearm ends in a dark lip under a drawn hand).
+- `headAt(R, torso + head, scale, mirror, dx, dy)` = a point of her face on the card: lips (63, -5), pipe or breath at the teeth (70, -5), eye (69, -39). `greenLips`, `armSores`.
+- Things: pinBoard, longPin / pinHead / pinHole, stabMark + stabBlood, saltLine, hornScoop, saltFall, evilFace + foeInEye, bareTree (real forking), besom, bootToe, milkOut + milkLap, churn, clayPipe (at(t) = where the fist goes), redMist, hollow, crapeRun + crapeTail, clothBolt, clod, graveSpade, fingerBone, graveBeetle, dirtBurst, rotApple, curled, rotBreath, mouldFall, flakes.
+- Stances used: kick with the near foot, near arm thrown back; upright, pipe stem in the near fist; lunge, near arm through, far arm back; crape held high, far arm back; bent forward, breath over an open palm.
+- Wrong reads caught: breath as long strands = a sheaf of grass, with lit crescents = a bramble (use lobes: smokeMass); mist with one outline = a dragon's tail (strands, soft body, no outline); milk poured as its own piece = a folded cloth (draw sheet and flood as ONE path);
+  a clay bowl with a straight foot = a goblet; a drip under a brown apple = a walnut on a stalk; a clod between a foe's eyes = a beak; a hollow in a tree trunk = crude (leave it out); regular teeth along a ragged hood = bunting (few tears, unlike); eye rings that touch = spectacles.
+- A doll lying down: C.g with matrix(0,-0.62,1,0,0,0) round B7.sewnDoll drawn upright.
+- An arm that comes from off the card must cross the frame's edge: give its elbow well outside.

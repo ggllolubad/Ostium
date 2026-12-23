@@ -112,3 +112,7 @@ No sharp three-stroke zigzag in any crack, scratch or highlight (sig rune); no p
 A book, page or writ faces whoever reads or writes it (Cole, 2026-12-22, on the Confessional), not the viewer, unless it is plainly held up to be seen. Build it on the desk plane first.
 No angular letter S (in a painted initial or on a seal): it is the sig rune. No cord with a loop near a foe (2026-12-22).
 - du log warning 'tilt 0 ... clamped': R.draw() turns 2 degrees, R.top() does not, so fists sit beside grips: set rot: 2
+- 2026-12-22: a foe NEVER wears a great helm (flat top, cross face): that is the Bulwark's head. Helmets for foes: sallet with bevor, visored bascinet, kettle hat (parts_fix1.js).
+- a foe's raised open hand: PV.sleeve lays it under a sharply bent forearm (palmless paw): use parts_fix3.handUp.
+- the hero's halo over a joint or a held thing: parts_fix2.noFists, parts_fix3.figWithout, parts_du9.under.
+- big foreground fists bring their own cuff: one cuff only, facing the forearm.
