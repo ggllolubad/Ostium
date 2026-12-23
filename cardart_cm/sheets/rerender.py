@@ -23,6 +23,7 @@ for b in fs:
             if os.path.exists(z[:-4]+'.svg'): os.remove(z[:-4]+'.svg')
             if not os.path.exists(z): print('NORENDER',b+':'+k,flush=True);continue
             if not os.path.exists(a): print('NEW',b+':'+k,flush=True);continue
-            d=ImageChops.difference(Image.open(a).convert('L'),Image.open(z).convert('L'));m=ImageStat.Stat(d).mean[0];s=sum(d.histogram()[24:])/(d.size[0]*d.size[1])
-            if s>0.0005: print('DIFF',b+':'+k,round(m,2),f'{s*100:.2f}%',flush=True)
+            q=lambda f:Image.open(f).convert('L').resize((373,204),Image.BOX)   # a third of the size: the filters shift edges by less than a pixel from run to run
+            d=ImageChops.difference(q(a),q(z));t=sum(d.histogram()[20:])
+            if t>12: print('DIFF',b+':'+k,t,flush=True)
 print('done',flush=True)

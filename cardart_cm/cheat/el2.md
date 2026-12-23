@@ -139,3 +139,11 @@
 - Wrong reads caught: four strings of one width = a green hand; closed gaps in a stream = eyes, whale; two shapes in ONE path turning opposite ways cut black holes (goo25 paints each on its own); film plus separate drips = a slab on legs; a round dot at the source = a tap or club; a fan of outlined water jets = coral, crab.
 - Lightning: `bolt25(C, pts, w, { forks, roots, w0, w1 })`, roots = where hairs gather at its source. Shadow: `smoke25(C, pts, w0, w1)` = a bank heavy at one end; `burst25` = round ragged cloud. Never the kit's flux between two foes: it loops like a chain.
 - Ward shell: `slimeShell25`, `waveShell25`, `rimeShell25` (with noLive21 round dome15). Fire line that hides another: written12 with tall 0.34 and a few single licks of unlike height.
+
+## parts_el24.js (builder EV1, 2026-12-23): effects of single element versions, seventeen cards
+- Lightning, always: `bolt24(C, pts, w, { forks: [[t, side, length]] })` (hair at the root, tapers to nothing, forks leave forward, none at the foot). Over it: `fallBolts24`, `overFoe24`, `groundBolts24`, `ring24`, `skitter24` (low sparks along ink), `cup24` (zigzag in a glass), `liveScript24` (letters that glow).
+  A burst of five to nine lines from one core = a man with arms up, whatever their lengths: let a bolt run THROUGH a cloud. M.lick lightning = twigs, stick men: do not use it.
+- Slime or water that has struck: `slime24` (runs RUNS, small ones RUNS_S: one long run, the rest stumps). Side tongues on small ones = horns, snout, tail. Floating in the air it is a whale: there ropes16 along the flight.
+- Falls: `fall24` (ropes with gaps, `fade` = it grows out of what is above), `frontSlime24` (instead of front16 for slime), `run24` (out of cracks), `overEdge24` (over a table's edge: streaks start back on the table, no line along the edge), `boxSpill24` (runs close together over a box's front = a mouth with teeth).
+- `hole24` round ragged hole; `blaze24` one fire on a chest; `fringe24` ice crust with icicles; `ice24(C, fn)` blue instead of black icicle outlines; `soot24` loose soot; `shavings24` C curls.
+- A `//` comment put into the middle of one of these long lines cuts off the rest of the line (an arm, the eyes): own line only.
