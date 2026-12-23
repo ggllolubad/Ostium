@@ -1,6 +1,7 @@
 // World I (Drowned Kingdom), batch b: local helpers. Shared files stay frozen; everything new lives here.
 'use strict';
 const K = require('../kit');
+const { unmade } = require('./unmade');
 const { E, INK } = K;
 const { add, sub, mul, lerp, rot, mix, limb, ell, lp } = E;
 
@@ -30,12 +31,7 @@ function mussel(f, c, a, s = 1) {
   f.line([add(c, rot([-5 * s, -1 * s], a)), add(c, rot([5 * s, -1 * s], a))], 0.9, '#6a7a9a', { op: 0.7 });
 }
 // a clean-rimmed void hole (not see-through): pale rim, black core, faint violet heart
-function voidHole(f, c, rx, ry, ang = 0, glow = true) {
-  if (glow) f.raw(`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${rx * 1.5}" ry="${ry * 1.5}" fill="#6a4aa0" opacity="0.22" filter="url(#soft${f.o.seed})"/>`);
-  f.part(ell(c, rx, ry, ang, 20), { fill: '#e8e2d8', shade: 0.2, inkW: 1.4, inkHeavy: 1.4, cast: false, hatch: false });
-  f.flat(ell(add(c, [rx * 0.07, ry * 0.07]), rx * 0.8, ry * 0.8, ang, 20), PAL.voidC);
-  f.flat(ell(add(c, [rx * 0.2, ry * 0.15]), rx * 0.33, ry * 0.33, ang, 12), PAL.voidH, { op: 0.9 });
-}
+function voidHole(f, c, rx, ry = rx, ang = 0) { unmade(f, c, rx, ry, ang); }   // worlds/unmade.js
 // make out[i0..i1) see-through inside `holePts` (a true hole in the silhouette). Each entry is a whole element, so the
 // wrap is XML-safe and bone runs keep their indices.
 function punch(f, i0, i1, holePts) {

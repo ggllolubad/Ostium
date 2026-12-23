@@ -132,6 +132,8 @@ def main():
             print(k, "LEFT no script for", d, flush=True)
             continue
         todo.append((k, [d] + [x for x in mp if x.startswith(d + "_") and x[len(d) + 1:] in L.ELEMENTS], mp, px, force))
+    if only:
+        todo.sort(key=lambda t: only.index(t[0]))   # in the order asked for
     with ProcessPoolExecutor(jobs) as ex:
         for i, (k, s) in enumerate(ex.map(one, todo)):
             print(f"[{i + 1}/{len(todo)}] {k}: {s}", flush=True)

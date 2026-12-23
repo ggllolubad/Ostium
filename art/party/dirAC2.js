@@ -656,10 +656,7 @@ function thrall() {
   f.bone('forearm_n');
   livid(lerp(EN, gN, 0.5), 16, 16, 4); veins(lerp(EN, gN, 0.3), 10, 12, 3);
   const vh = lp(EN, gN, 0.52, 2), va = Math.atan2(gN[1] - EN[1], gN[0] - EN[0]);
-  f.raw(`<ellipse cx="${vh[0]}" cy="${vh[1]}" rx="22" ry="18" fill="#6a4aa0" opacity="0.28" filter="url(#soft54)"/>`);
-  f.part(ell(vh, 15, 12, va, 18), { fill: '#e8e2d8', shade: 0.2, inkW: 1.4, inkHeavy: 1.4, cast: false, hatch: false }); // clean pale edge of the wound
-  f.flat(ell(add(vh, [1, 1]), 12, 9.5, va, 18), '#06050a');
-  f.flat(ell(add(vh, [3, 2]), 5, 4, va, 10), '#2a1c44', { op: 0.9 }); // the void, faintly violet at its heart
+  require('./worlds/unmade').unmade(f, vh, 13, 10.5, va);
   f.bone('hand_n');
   B.grip(f, gN, EN, pA, 28, skin, { tex: 'mottle54', texOp: 0.5, shadow: skinS, name: 'thrall near' });
   for (let i = 0; i < 3; i++) f.line([add(gN, [-14 + i * 5, -6 + i * 4]), add(gN, [-8 + i * 5, -2 + i * 4])], 0.9, INK, { op: 0.5 });

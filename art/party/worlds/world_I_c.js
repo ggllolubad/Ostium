@@ -1142,9 +1142,7 @@ function drownedChoirboy() {
   f.defs.push(`<radialGradient id="voidfade127"><stop offset="0.55" stop-color="#06050a" stop-opacity="0.95"/><stop offset="0.8" stop-color="#1a1230" stop-opacity="0.5"/><stop offset="1" stop-color="#1a1230" stop-opacity="0"/></radialGradient>`);
   // not a circle: an uneven hole in the air, longer along the line of the song, its rim present on one side and gone on the other
   const vA = hA - 0.35, vShape = k => { const r = []; for (let i = 0; i < 26; i++) { const a = Math.PI * 2 * i / 26, rr = k * (1 + 0.16 * Math.sin(3 * a + 1.1) + 0.09 * Math.sin(5 * a + 0.4)); r.push(add(vc, rot([Math.cos(a) * rr * 1.25, Math.sin(a) * rr * 0.85], vA))); } return r; };
-  f.flat(vShape(27), 'url(#voidfade127)');
-  f.flat(ell(add(vc, [2, 2]), 8, 8, 0, 12), PAL.voidH, { op: 0.9 });
-  const rim = vShape(16); f.stroke(rim.slice(15, 26).concat(rim.slice(0, 3)), 2.4, '#e8e2d8', { op: 0.85 }); f.stroke(rim.slice(5, 9), 1.2, '#e8e2d8', { op: 0.4 }); // the clean rim, there on one side, thinning to nothing on the other
+  f.flat(vShape(21), 'url(#voidfade127)');   // no rim and no violet heart: they made it an eye over his mouth (2026-12-22)
 
   // ---- the hymnal: back board to the viewer, swollen page block, brass corners green with verdigris, ribbons hanging
   f.bone('hymnal');

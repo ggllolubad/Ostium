@@ -3,6 +3,7 @@
 // drips and void holes, so the rulers read as the same world. All helpers draw into the current bone.
 'use strict';
 const K = require('../kit');
+const { unmade } = require('./unmade');
 const { E, B, INK } = K;
 const { add, sub, mul, lerp, rot, mix, limb, lp, ell, frame } = E;
 
@@ -50,12 +51,7 @@ function frond(f, a, b, w, col = P.kelpM) {
   f.line([a, lerp(a, b, 0.5), b], 1, P.kelpL, { op: 0.5 });
 }
 // a clean-rimmed void hole: pale rim, black core, faint violet heart, faint glow behind
-function voidHole(f, c, rx, ry, ang = 0, o = {}) {
-  if (o.glow !== false) f.raw(`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${rx * 1.45}" ry="${ry * 1.45}" transform="rotate(${ang * 57.3} ${c[0]} ${c[1]})" fill="#6a4aa0" opacity="0.24" filter="url(#soft${f.o.seed})"/>`);
-  f.part(ell(c, rx, ry, ang, 24), { fill: o.rim || '#e8e2d8', shade: 0.2, inkW: 1.4, inkHeavy: 1.4, cast: false, hatch: false });
-  f.flat(ell(add(c, [rx * 0.03, ry * 0.05]), rx * 0.82, ry * 0.8, ang, 24), P.void);
-  f.flat(ell(add(c, [rx * 0.12, ry * 0.12]), rx * 0.34, ry * 0.32, ang, 14), P.voidV, { op: 0.9 });
-}
+function voidHole(f, c, rx, ry = rx, ang = 0) { unmade(f, c, rx, ry, ang); }   // worlds/unmade.js
 // branching coral: bone-white or verdigris, knobbly tips, grows from base along ang (radians, screen), size s
 function coral(f, base, ang, s, col = '#c9c2ae', depth = 3) {
   const br = (p, a, l, w, d) => {

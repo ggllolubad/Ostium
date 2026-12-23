@@ -1,6 +1,7 @@
 // World I (The Drowned Kingdom), batch c: local helpers. Shared files stay frozen; everything new lives here.
 'use strict';
 const K = require('../kit');
+const { unmade } = require('./unmade');
 const { E, B, INK } = K;
 const { add, sub, mul, lerp, rot, mix, limb, ell, frame } = E;
 
@@ -32,12 +33,7 @@ function fx(f) {
   // water-puckered skin: short ink ticks
   o.pucker = (c, n, ang = 1.2, l = 8) => { for (let i = 0; i < n; i++) { const p = add(c, [(i - n / 2) * 4.5, (R() - 0.5) * 4]); f.line([p, add(p, rot([l, 0], ang))], 0.8, INK, { op: 0.45 }); } };
   // void hole: a clean pale rim, a black core, a faint violet heart and a soft violet bloom behind
-  o.voidHole = (c, rx, ry, ang = 0, op = {}) => {
-    if (op.glow !== false) f.raw(`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${rx * 1.45}" ry="${ry * 1.45}" transform="rotate(${(ang * 57.3).toFixed(1)} ${c[0]} ${c[1]})" fill="#6a4aa0" opacity="0.26" filter="url(#soft${f.o.seed})"/>`);
-    if (op.rim !== false) f.part(ell(c, rx, ry, ang, 18), { fill: op.rimCol || '#e8e2d8', shade: 0.2, inkW: 1.2, inkHeavy: 1.2, cast: false, hatch: false });
-    f.flat(ell(add(c, [0.6, 0.6]), rx * 0.8, ry * 0.8, ang, 18), PAL.voidC);
-    f.flat(ell(add(c, [rx * 0.15, ry * 0.15]), rx * 0.34, ry * 0.34, ang, 10), PAL.voidH, { op: 0.9 });
-  };
+  o.voidHole = (c, rx, ry = rx, ang = 0) => unmade(f, c, rx, ry, ang);   // worlds/unmade.js
   // kelp strand hanging plumb from p0 (screen space), with a lit edge; returns the end point
   o.kelp = (p0, len, w, sway, col = PAL.kelp, colL = PAL.kelpL) => { const pts = [p0, add(p0, [sway * 0.4, len * 0.35]), add(p0, [sway, len * 0.7]), add(p0, [sway * 0.6, len])]; f.stroke(pts, w, col); f.line(pts.slice(0, 3).map(q => add(q, [-w * 0.18, 0])), 1, colL, { op: 0.7 }); return pts[3]; };
   // verdigris and pits on metal
