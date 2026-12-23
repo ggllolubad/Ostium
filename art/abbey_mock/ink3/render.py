@@ -4,6 +4,7 @@ stands clear of what is behind it, fine where stones and boards meet), crosshatc
   S = Scene(cam=..., seed=...);  S.add(mesh, 'wood', (r, g, b), ...);  S.lamp(...);  S.moon(...);  S.shot(scale) -> picture
 Stage px are those of art/abbey_mock/room.js: a 1600 x 1000 stage drawn 160 / 100 px past each side (1920 x 1200).
 """
+import os
 import time
 import numpy as np
 import cv2
@@ -16,6 +17,15 @@ from math import floor, sqrt, exp, log, sin, cos
 OX, OY, SW, SH = 160, 100, 1920, 1200
 INK = np.array([0.050, 0.036, 0.040])
 _t0 = [time.time()]
+
+
+def big(shape, dt=np.float32):
+    """a full-size layer kept in a file, not in memory: a 4K room in many layers would otherwise need 1.6 GB of its own"""
+    import mmap, tempfile
+    n = int(np.prod(shape)) * np.dtype(dt).itemsize
+    f = tempfile.TemporaryFile(dir=os.environ.get('INK3_TMP'))
+    f.truncate(n)
+    return np.frombuffer(mmap.mmap(f.fileno(), n), dt).reshape(shape)
 
 
 def tick(s):
@@ -132,10 +142,7 @@ class Scene:
         cam = np.array([s.cam['cx'], s.cam['E'], s.cam['cz']], np.float32)
         s.view = (x0, y0, scale, W, H)
         # ---- what each pixel sees
-        prim = np.empty((H, W), np.int32)
-        Z = np.empty((H, W), np.float32)
-        N = np.empty((H, W, 3), np.float32)
-        L = np.empty((H, W, 3), np.float32)
+        prim, Z, N, L = big((H, W), np.int32), big((H, W)), big((H, W, 3)), big((H, W, 3))
         for a in range(0, H, 200):
             b = min(H, a + 200)
             gx, gy = np.meshgrid(X, Y[a:b])
@@ -152,12 +159,18 @@ class Scene:
             L[a:b] = l.reshape(b - a, W, 3)
         tick('see')
         dirs = lambda gx, gy: s.rays(gx, gy)
-        oid = np.where(prim >= 0, s.O[np.maximum(prim, 0)], -1).astype(np.int32)
-        pid = np.where(prim >= 0, s.P[np.maximum(prim, 0)], -1).astype(np.int32)
-        gx, gy = np.meshgrid(X, Y)
-        s.g = dict(prim=prim, Z=Z, oid=oid, pid=pid, tag=np.where(oid >= 0, s.ot[np.maximum(oid, 0)], 0))
+        oid, pid, tg = big((H, W), np.int32), big((H, W), np.int32), big((H, W), np.int16)
+        for a in range(0, H, 200):
+            q, m = prim[a:a + 200], prim[a:a + 200] >= 0
+            q = np.maximum(q, 0)
+            oid[a:a + 200] = np.where(m, s.O[q], -1)
+            pid[a:a + 200] = np.where(m, s.P[q], -1)
+            tg[a:a + 200] = np.where(m, s.ot[s.O[q]], 0)
+        gx, gy = np.broadcast_to(X, (H, W)), np.broadcast_to(Y[:, None], (H, W))
+        s.g = dict(prim=prim, Z=Z, oid=oid, pid=pid, tag=tg)
         if only_geo:
             return s.g
+        s.bv = None
         # ---- light, at half and quarter size (it is smooth), then laid back on the drawing
         k1 = 2 if scale > 0.8 else 1
         k2 = 4 if scale > 0.8 else 2
@@ -271,7 +284,7 @@ class Scene:
             gi = smooth(gi, N2, W2, z2, r, 0.45)
         tick('bounce')
         # ---- the drawing itself
-        wpf = np.empty((H, W, 3), np.float32)
+        wpf = big((H, W, 3))
         for a in range(0, H, 400):
             b = min(H, a + 400)
             wpf[a:b] = cam + s.rays(gx[a:b], gy[a:b]) * Z[a:b, :, None]
@@ -281,7 +294,7 @@ class Scene:
         px = 1 / (s.cam['FL'] * scale)
         soot = np.array(s.soot, np.float32)
         stn = np.array([[*q[:5], *col(q[5])] for q in s.stains] or np.zeros((0, 8)), np.float32).reshape(-1, 8)
-        out, band, lum = np.empty((H, W, 3), np.float32), np.empty((H, W), np.int32), np.empty((H, W), np.float32)
+        out, band, lum = big((H, W, 3)), big((H, W), np.int32), big((H, W))
         for a in range(0, H, 240):       # in strips, so a big picture with many lights still fits in memory
             b = min(H, a + 240)
             a0, b0 = max(0, a - 1), min(H, b + 1)
@@ -295,9 +308,11 @@ class Scene:
         ln = ink_edges(oid, pid, Z, N, wpf, band, s.oi, s.ok, lum, px)
         alpha, fine = ink_draw(ln, Z, scale, s.seed)
         out = hatch_draw(out, lum, oid, s.ok, scale, hatch)
+        del ln, band, N
         for al, st in ((fine, 0.72), (alpha, 0.95)):
-            out *= (1 - al * st)[..., None]
-            out += (al * st)[..., None] * (INK ** 2.2 * 1.0)
+            for a in range(0, H, 400):
+                k = (al[a:a + 400] * st)[..., None].astype(np.float32)
+                out[a:a + 400] = out[a:a + 400] * (1 - k) + k * (INK ** 2.2).astype(np.float32)
         tick('ink')
         s.Z, s.wpf, s.lum, s.px = Z, wpf, lum, px
         s.inkA = np.maximum(alpha, fine * 0.75)
@@ -377,22 +392,23 @@ class Scene:
 
     def finish(s, c):
         x0, y0, sc, W, H = s.view
-        c = np.maximum(c, 0) * s.expo
-        c = 1 - np.exp(-c * 1.35)
-        c = np.clip(c, 0, 1) ** (1 / 2.2)
-        # the corners falling into the dark, the lit heart of the room left alone
-        gx, gy = np.meshgrid((x0 + np.arange(W) / sc - 800) / 960, (y0 + np.arange(H) / sc - 500) / 600)
+        gx, gy = ((x0 + np.arange(W) / sc - 800) / 960).astype(np.float32)[None], ((y0 + np.arange(H) / sc - 500) / 600).astype(np.float32)[:, None]
         fx, fy = getattr(s, 'focus', (0, 0.05))
-        v = np.clip(np.hypot((gx - fx) * 0.86, gy - fy) - 0.42, 0, 1)
-        s.vigA = (1 - s.vig * v ** 1.35).astype(np.float32)
-        c *= s.vigA[..., None]
-        # grit: fine grain and a few specks, as on the figures
         r = np.random.default_rng(s.seed + 9)
-        g = r.normal(size=(H, W)).astype(np.float32)
-        g = cv2.GaussianBlur(g, (0, 0), 0.45 * max(sc, 1)) * 0.75 * max(sc, 1)
-        l = c.mean(-1)
-        c += (g * (0.012 + 0.022 * l))[..., None]
-        return np.clip(c, 0, 1)
+        g = cv2.GaussianBlur(r.standard_normal((H, W), dtype=np.float32), (0, 0), 0.45 * max(sc, 1)) * np.float32(0.75 * max(sc, 1))
+        s.vigA = np.empty((H, W), np.float32)
+        for a in range(0, H, 300):
+            q = slice(a, a + 300)
+            x = 1 - np.exp(-np.maximum(c[q], 0) * s.expo * 1.35)
+            x = np.clip(x, 0, 1) ** (1 / 2.2)
+            # the corners falling into the dark, the lit heart of the room left alone
+            v = np.clip(np.hypot((gx - fx) * 0.86, gy[q] - fy) - 0.42, 0, 1)
+            s.vigA[q] = 1 - s.vig * v ** 1.35
+            x *= s.vigA[q][..., None]
+            # grit: fine grain and a few specks, as on the figures
+            x += (g[q] * (0.012 + 0.022 * x.mean(-1)))[..., None]
+            c[q] = np.clip(x, 0, 1)
+        return c
 
 
 @njit(cache=True)
