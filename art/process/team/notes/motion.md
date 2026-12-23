@@ -40,3 +40,17 @@ Dray Horse's forelegs (cut across the bend, a folded limb must be: square to the
 ## Still left (small)
 Grasping Deep: the arm's cut end shows under the slabs in strike and hit (starting the arm higher tears its base: tried, taken back). Slag Slave: hand chain dips through the floor in heavy, strike, death.
 Powder Ogre: a smaller lump of the far thigh behind the shorts in stride. Anchor Brute: wrist skin behind the fist in heavy. Guild Warden: rod's butt a few px under the floor in death.
+
+# Day shift, 2026-12-23 (motionB): Mire, Baths, Pits, Coast
+Tools: `/home/claude/team/poses` pose sheets without the play copy. A test project must hold COPIES: a link into assets/art and `--import` rewrites every .import file there.
+## New set keys (all off unless a set names them)
+weapon "n"/"f" (which hand strikes), upright [props that never turn over], wrist / dip (most degrees the wrist breaks / the head drops), stiff_legs, planted {staff: [footx, footy]} with lift_in [clips],
+dyn "plumb" (hangs down, lags, settles) and "upright" (flames). Base foe_grip_twohand: both hands stay on the haft. A bone in dyn may be called "keys" (the loader took it for a clip: Clock Sentry had no set).
+## Drawing help: art/party/worlds/kit_motionB.js
+wrapFist (fist round a thick shaft), emptySkin, clothArm (sleeve with an elbow), foldSleeve (hard-folded sleeve).
+## Lessons
+Only what hangs is plumb: a whistle in the fist is rigid, its chain hangs. What is strapped to a shin belongs to the shin; only the tip stands on the ground. What hangs needs a bone of its own, or no set can help it.
+Headless tests return 0 with a SCRIPT ERROR in the log: grep for it.
+## Still left (small)
+Lantern Cow: rope end a few px under the floor in death, heavy, sweep. Owner: lamp tips and dips in both_hands and death. Canary Priest: thin light seam at the back of the waist, cage before the face in hit_heavy.
+Scalded Attendant: far hand leaves the towels in death. Frog Catcher: drips under the floor in death. Sin-Eater: cape stands up a little in death.
