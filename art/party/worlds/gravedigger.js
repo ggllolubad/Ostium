@@ -64,6 +64,9 @@ function build() {
     clodsAt(f, [[466, 782, 7], [490, 784, 8]]); }
   f.bone('hand_f'); F3.fist(f, CF, sa + Math.PI, WF, 50, skF, { r: 8.4, fat: 1.06, view: 'tips', thumbSide: 1, ww: 0.3, nailC: '#4b4a3c' });
 
+  // the earth he has thrown up, heaped against the blade on our side: his heel is on it, and it bears him when the spade comes out
+  f.bone('root'); { const o = [[352, 792], [366, 768], [384, 744], [404, 724], [426, 716], [446, 722], [458, 742], [470, 768], [486, 792]]; form(f, o, { fill: '#3b382d', shadow: '#1d1d19', light: '#625c48', shade: 0.24, maxShade: 12, inkW: 1.8, inkHeavy: 3.8, hatch: false, k: 0.8 }); clodsAt(f, G.strew(f, o.map(q => lerp([420, 764], q, 0.86)), 15).sort((p, q) => p[1] - q[1]).map(p => [p[0], p[1] + 3, rnd(f, 7, 10) + (p[1] - 716) * 0.06])); }
+
   // ================= near leg: up, the arch of the shoe on the tread
   leg('n', HN, KN, AN, hs, [94, 70, 42], false);
   f.bone('foot_n'); { const y = 716; G.boot(f, AN, 0.98, sh, y, { h: 60 }); B.earth(f, [AN[0] - 22, y - 16], [AN[0] + 76, y - 8], 11, 0, 24); B.rime(f, [[AN[0] + 22, 680], [AN[0] + 48, 692], [AN[0] + 72, 702]], 6); const z = [[AN[0] - 16, y - 34], [AN[0] + 6, y - 24], [AN[0] + 30, y - 30]]; f.line(z, 6, INK); f.line(z, 3, '#a59a77'); }

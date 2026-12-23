@@ -1,4 +1,98 @@
 {
  "base": "foe_grip_polearm",
- "grips": []
+ "grips": [
+  {
+   "prop": "spade",
+   "side": "n",
+   "slide": true
+  }
+ ],
+ "guard": {
+  "dur": 0.7,
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "snap",
+    "b": {
+     "torso": -9,
+     "hand_f": 9,
+     "head": 8
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "io",
+    "b": {
+     "torso": -8,
+     "hand_f": 8,
+     "head": 7
+    }
+   }
+  ],
+  "impact": 0.3,
+  "still": 0.8,
+  "fx": "ward"
+ },
+ "protect": {
+  "dur": 0.7,
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "snap",
+    "b": {
+     "torso": 7,
+     "hand_f": -7,
+     "head": -8
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "io",
+    "b": {
+     "torso": 6,
+     "hand_f": -6,
+     "head": -7
+    }
+   }
+  ],
+  "impact": 0.3,
+  "still": 0.8,
+  "fx": "ward"
+ },
+ "hex": {
+  "dur": 0.9,
+  "keys": [
+   {
+    "t": 0.35,
+    "e": "out",
+    "b": {
+     "torso": 9,
+     "hand_f": -9,
+     "head": -10
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "snap",
+    "b": {
+     "torso": -8,
+     "hand_f": 8,
+     "head": 12
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "out",
+    "b": {
+     "torso": -5,
+     "hand_f": 5,
+     "head": 8
+    }
+   }
+  ],
+  "impact": 0.5,
+  "release": 0.5,
+  "still": 0.6,
+  "fx": "hex"
+ }
 }

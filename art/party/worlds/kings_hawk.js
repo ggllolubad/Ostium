@@ -28,7 +28,7 @@ function plumage(f, region, st, len, dir, o = {}) { const L = G.strew(f, region,
 function build() {
   const f = B.fig(9271, { groundY: GY, grimeY: 99999, inkW: 1.6, inkHeavy: 3.2 }), FL = (p, c, op) => f.flat(p, c, { op });
   const oak = pal('#6d5a43', { d: '#3f3428', dd: '#1e1916', l: '#a18a66' }), hide = pal('#6b4932', { d: '#3e2a1f', dd: '#1c1411', l: '#a37a54' }), I = C.steel, S = C.silver;
-  const bx = 304, T0 = 664, Bd = [304, 588], N0 = [326, 520], SN = [288, 528], EN = [248, 552], WN = [208, 510], SF = [340, 524], EF = [374, 542], WF = [404, 502], KN = [288, 630], KF = [322, 624];
+  const bx = 304, T0 = 664, Bd = [304, 660], N0 = [326, 520], SN = [288, 528], EN = [248, 552], WN = [208, 510], SF = [340, 524], EF = [374, 542], WF = [404, 502], KN = [288, 630], KF = [322, 624];
   f.joint('block', [bx, 742]).joint('body', Bd, 'block').joint('head', N0, 'body').joint('tail', [276, 628], 'body').joint('wing_n_1', SN, 'body').joint('wing_n_2', EN, 'wing_n_1').joint('wing_n_3', WN, 'wing_n_2').joint('wing_f_1', SF, 'body').joint('wing_f_2', EF, 'wing_f_1').joint('wing_f_3', WF, 'wing_f_2').joint('leg_n', KN, 'body').joint('leg_f', KF, 'body');
 
   // ================= tail, straight down behind the block, a feather snapped, ice off its ends
