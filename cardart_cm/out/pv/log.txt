@@ -645,3 +645,7 @@ bm_feed_the_line arms 0 0 fists n 171,122 f 241,131 head 150,55,223,129 pelvis 1
 bm_feed_the_line arms 0 0 fists n 171,122 f 241,131 head 150,55,223,129 pelvis 160,210
 bm_feed_the_line arms 0 0 fists n 171,122 f 241,131 head 150,55,223,129 pelvis 160,210
 bm_feed_the_line arms 0 0 fists n 171,122 f 241,131 head 150,55,223,129 pelvis 160,210
+bm_feed_the_line arms 0 0 fists n 171,122 f 241,131 head 150,55,223,129 pelvis 160,210
+bm_feed_the_line arms 0 0 fists n 171,122 f 241,131 head 150,55,223,129 pelvis 160,210
+bm_thrust arms 0 0 fists n 338,327 f 475,279 head 259,27,409,176 pelvis 300,340
+bm_feed_the_line arms 0 0 fists n 171,122 f 241,131 head 150,55,223,129 pelvis 160,210

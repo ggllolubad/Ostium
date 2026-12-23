@@ -1,9 +1,9 @@
-# Card-art redraw: start a new chat here (updated 2026-12-22, evening)
+# Card-art redraw: start a new chat here (updated 2026-12-22, 19:00)
 
 ## Paste this as the first message of the new chat
-> Continue the Ostium card art: the Billman, from batch C. All touch-ups are finished. Set up the workspace from the `cardart-workspace` branch of ggllolubad/ostium (its README.md), then
-> read cardart_cm/MIGRATION.md (sections 0000 and Ruling only), cardart_cm/sheets/bm_pictures.md and cardart_cm/cheat/bm.md. Keep usage low: one drawing helper and one independent
-> reviewer, both kept warm with SendMessage; look at every card full size before it ships; push in few, larger groups. Report only big milestones.
+> Continue the Ostium card art: the cards that were never redrawn, starting with the Bulwark's 51. The Billman is finished. Set up the workspace from the `cardart-workspace` branch of ggllolubad/ostium (its README.md), then
+> read cardart_cm/MIGRATION.md (sections 0000 and Ruling only), cardart_cm/sheets/bw_pictures.md, cardart_cm/sheets/brief_bm.md and cardart_cm/cheat/bw.md. I have plenty of usage: run three or four builders at once and one independent
+> reviewer, all kept warm with SendMessage; look at every card full size before it ships; push in few, larger groups. Report only big milestones.
 
 ## Ruling
 > **RULING (Cole, 2026-12-22 07:48). This replaces every content ban written in the night of 12-21/22.**
@@ -15,6 +15,18 @@
 > - Not affected: crude shapes, real hate symbols, and all drawing-quality faults.
 
 ## 0000. Where it stands
+- **2026-12-22, 19:00: THE BILLMAN IS FINISHED.** All 104 cards live (C to F in bd74c980, G to J in the next art commit), every one A- or better from the blind reviewer. Every card in the game has art.
+- **USAGE (Cole, 2026-12-22, 17:36): he has a lot of usage now and wants more builders at once, same quality.** What worked: three builders with 8 cards each side by side (15 minutes), one reviewer on all of it, one round of named
+  faults to all three at once (4 minutes), then a last look. Each builder gets its own parts file and renders only its own ids (sheets/brief_bm.md, point 3). Four builders should also fit (2 CPU cores were idle most of the time).
+- **NEXT: the Bulwark's 51 never-redrawn cards: every picture is decided in sheets/bw_pictures.md** (5 groups; split it 8 cards a builder). Copy sheets/brief_bm.md to brief_bw.md and change the cheat sheet, passed cards and folder
+  (cards_bw, out/bw). Then Duelist 54, Hexweaver 51, Vessel 87, Elementalist 40, Oracle 30, Alchemist 20, Shared 40, World 67: write one picture table a calling first, the same way (sheets/interim_t1.json has the ids).
+- First-pass rate: C and D 8 of 19, E and F about 10 of 20, G and H 11 of 19, I and J 14 of 24. The faults that cost most: the hero behind a lower, bent figure (FAULTS 11); a strap or loose scrap on the hook; the break not shown at the
+  blade; things of the wrong century (light bulbs, T-shirts, wine bottles, round green helmets, ball pins); repairs that make a new fault beside the old one.
+- OPEN QUESTION for Cole: bm_guard_stance (batch B, live) shows the Oracle kneeling, blindfolded, under his levelled bill: the reviewer reads a beheading. Not restaged without asking. Same for al_triage (below).
+- Not done: the blind comparison of the Billman's cards with the rest (the reviewer had one to three shipped cards of other callings mixed into most sets: they graded the same, A- to A).
+- parts_bm2 to parts_bm7.js: helpers of this session, listed in cheat/bm.md. sheets/ship list: done.py out/bm <ids>, ship.py <ids>, mkimport.py, artcheck.py.
+
+### Older notes
 - DONE and live: every redone card of all nine callings but the Billman. sheets/audit/QUEUE.tsv is empty. Everything graded A- or better by the reviewer.
 - Changed by Cole today: Noose is Snare; Iron Collar is Confessional (new picture); Witch's Bridle is a horse's bridle; four books turned to face the one who writes.
 - 2026-12-22 afternoon (his answers: sheets/for_cole.md). LIVE in c2585f8d: all ~440 never-redrawn cards re-rendered with foe2 (hooded foe with arms: party/cards/rd/foe2.js, `C.foe2 = true` or

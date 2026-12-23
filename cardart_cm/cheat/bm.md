@@ -86,3 +86,27 @@
 - Places used: stoneHill, drain, rampart, caskCellar, snowTop, siegeTrench, moorAbove, burningFarm; iceCave, dyerYard, frozenSquare, snowfield + hurdle, armouryBench, frozenSea + serac, castleKitchen, grindShed, stormGable, netLoft.
 - Stances used: planted bill, leaning back; from behind two allies; hand on an ally's shoulder (twice); from above; face only; hug and haul; both arms overhead, beak down; level swing; haft rammed out level; rising cut; blade on a wheel; straight down at us.
 - A haft from over the head must pass above his brim: lower him or raise the butt until it does.
+
+## Batch I/J (parts_bm6.js, 2026-12-22). B6 = parts_bm6.js
+- billAt(C, butt, point, o, key = 'heel') puts the hook (or 'edge') on a card point: use it for every pull. Fist n / f along a short visible haft: f 0.97 when the near shoulder would hide the far fist.
+- Things: strapShield + strapEnd (shield from behind, torn straps), burstShield (boards flying), flatShield (seen from low), pinnedCloth (then b.upTo(190)), gritSparks (short; long ones read as straw), stoneAt, stake + foamAt, antlers, skep, bees, beanRow, marram, sack (untried).
+- Places: vineyard ({ step } = terrace), dunes, lodge ({ hw, hh } hearth), scree (returns y(x)), stakedFord, kitchenGarden, hillStreet and townBarricade (parts_x2 steepLane, narrowStreet).
+- Stances: level bill from a terrace over an ally's head; shield swung up on the hook; steep pull downhill; both arms overhead, chop over the Bulwark's helm; stride with a high butt; bill driven down beside a lying foe.
+- Failed reads: a crossbow from our own eyes (stock in front of the lap); sheared shields at the waterline = men in tubs; a boot under a long hem = skis (end the cloak at the knee, two bent legs); a cloth tuft on the hook = a hand (clothPeak hang: 0); props in front of an ally = furniture.
+- B4.halves with the crack drawn top to bottom: the first offset moves the RIGHT piece. Let one half drop and turn: two even halves read as a slit.
+
+## Batch J (parts_bm7.js), second half (2026-12-22). B7 = parts_bm7.js
+- Company: lineMan(C, x, y, s, key, lift, { reach, back, upright, over(P, at) }) = one man in step; own(C, fn, tag) gives him ids of his own (rigs of different paths in one card work); mailHood, armingCap, broadKettle, woolCap, beard over the rig's head by at(u, v). B2.bareHead leaves hat pieces on billman_shieldmate: cover them with mailHood.
+- Things: sewnDoll ({ plain: true } = faceless linen) + keepsakes (the same pins on poppet and foe), hatPin, charm7; sleevePinned + panelHole; haftSplit + wireTwist; boltThin (small, bright trail; boltFlight = huge); wetCloth, vapour, mist, sandMotes, herbBunch, foil; plateHang + doorInside (Bulwark from behind).
+- Places: waterMeadow, eyesWood(eyes list), fencingHall, clockRoof (one hour hand), hagHut({ win, herbs }), poplarAvenue, flagsTop; bathHouse (parts_el3) darkened with B3.tint.
+- Stances: level bill, walking step; two backs, bill upright; low, bill driven up into a wall; forearms only, bill down from upper right; coiled, bill back over the shoulder; lean back, hook at breast height (twice); object from above.
+- Period: smooth round helmets + level slanted bills = First World War: brims, mail, quilting, rear rank upright. No minute hand, no button eyes, no ball-headed pins.
+- Foes: robes to the ankle and a hood a quarter of the height, or they read as children; weapon out to the side, never before the lap; no ally close behind a bent foe: upright, further back, clear gap. A bolt flies from the heroes' side.
+
+## Batch I (parts_bm5.js, B5; 2026-12-22)
+- Places: fallsLedge, cryptTombs, fishMarket, tarQuay + tarKettle, forgeStep, bullPit, frozenHall, giantGate({ snapped: { bar: [y0, y1, bend, bend] } }) = broken bars. flipBack(C, fn) turns a background only.
+- Ice, wet: hailTrail (water near the blade, hail behind), frostCut (solid crust, lit lip, feathers; inside onRobe), wetGleam (no beads), drip. Fire: tarred (bill deco), bladeFire, steamBank (few small lobes). ringTrail = a full swing, thinning.
+- Breaking: burst(C, fn, [[polygon, dx, dy, turn]]), discPiece (keeps a shield's rim), openGauntlet ('hand', then .plate()), capPauldron ('in' before the bill, 'out' after), strap, popRivet, fileTool, roundNicks, glints.
+- Stances: from behind and above, bill out to one side (manBack: right fist at 0.93 with elR, or no hand shows) ; filing at an anvil, face down over the arm ; aiming along the bill at the frame's edge ; leaning back, hook under a plate.
+- Failed reads: notches side by side = a zigzag (sig): small, round, uneven; torn iron with a jagged crack = the same, keep the crack nearly straight. Square ice flakes = pixels. A loose shoulder plate beside a face = beetle, ball: flat, at its shoulder, on a strap. Thin parallel fingers = sticks.
+- Cracks from a point: at most 6 uneven rays, short forks, pieces moved 5 to 20 px; keep the figure dark, a pale tint makes a ghost.
