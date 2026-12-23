@@ -16,8 +16,10 @@ module.exports = () => {
   { const U = Z.dir(an), V = Q(1, 0), Vv = [V[0] - Q(0, 0)[0], V[1] - Q(0, 0)[1]], vl = Math.hypot(...Vv), v1 = [Vv[0] / vl, Vv[1] / vl], hole = (t, x) => { const q = Q(t, 22); return [q[0] + U[0] * x, q[1] + U[1] * x]; }, h1 = hole(0.86, 56), h2 = hole(0.5, 58), a1 = [h1[0] + v1[0] * 40 - U[0] * 22, h1[1] + v1[1] * 40 - U[1] * 22], b1 = [h2[0] - v1[0] * 36 - U[0] * 20, h2[1] - v1[1] * 36 - U[1] * 20];
     F3.tornSheet(C, M, [292, 398], a1, [356, 486], b1, { seed: 4 });
     for (const [t, x, l] of [[0.86, 56, 116], [0.5, 58, 120]]) { const p = hole(t, x), nn = [-U[1], U[0]], tp = hole(t, l); C.raw(`<ellipse cx="${p[0]}" cy="${p[1]}" rx="11" ry="7" transform="rotate(${an + 90} ${p[0]} ${p[1]})" fill="#050302" stroke="${M.rim}" stroke-width="2.6"/>`); F3.clip(C, F3.PL([[p[0] + nn[0] * 30, p[1] + nn[1] * 30], [p[0] - nn[0] * 30, p[1] - nn[1] * 30], [tp[0] - nn[0] * 30 + U[0] * 20, tp[1] - nn[1] * 30 + U[1] * 20], [tp[0] + nn[0] * 30 + U[0] * 20, tp[1] + nn[1] * 30 + U[1] * 20]]), () => W.ironSpike(C, Q(t, 22), an, l, 13, { lx: -1, lit: '#fff4d0', wet: 0.18 })); } }
-  Z.brokenBarb(C, Q(0.22, 22), an, 40, 104, 14, { gap: 24 }); { const p = [Q(0.22, 22)[0] + Z.dir(an)[0] * 52, Q(0.22, 22)[1] + Z.dir(an)[1] * 52]; PV.halo(C, p, 40, 0.6, '#fff4d0'); for (const [x, y, z] of [[26, -10, 5], [38, 8, 3.6], [-30, 12, 4], [20, 24, 3]]) C.raw(`<path d="M${p[0] + x - z},${p[1] + y}L${p[0] + x},${p[1] + y - z}L${p[0] + x + z},${p[1] + y + z * 0.4}Z" fill="#f4f0e4" stroke="${INK}" stroke-width="2"/>`); }
-  // broken off and left in
-  for (const [p, a, l] of [[[318, 446], -46, 50], [[326, 498], -24, 56]]) { Z.brokenBarb(C, p, a, l, 300, 11, { piece: false }); PV.bleed(C, [p[0], p[1] + 8], 62, 6.4, l); }
+  // the third has snapped: a jagged stump on the plate, its point spinning away
+  Z.brokenBarb(C, Q(0.2, 22), an, 32, 108, 14, { piece: false });
+  { const p = [676, 318]; W.ironSpike(C, [p[0] + 22, p[1] - 22], 128, 74, 10, { lx: -1, lit: '#fff4d0' }); for (const [x, y, z] of [[648, 262, 5], [668, 276, 3.6], [640, 284, 3.4], [690, 262, 3]]) C.raw(`<path d="M${x - z},${y}L${x},${y - z}L${x + z},${y + z * 0.4}Z" fill="#f4f0e4" stroke="${INK}" stroke-width="2"/>`); }
+  // two more stay where they went in
+  for (const [b, p, s] of [[[372, 388], [322, 444], 3], [[392, 470], [330, 498], 5]]) { PV.bleed(C, [p[0] - 2, p[1] + 8], 58, 5.6, s); F3.stuckBarb(C, M, b, p, 14); }
   return C.svg();
 };

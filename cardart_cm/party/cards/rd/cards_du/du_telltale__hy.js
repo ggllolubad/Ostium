@@ -1,21 +1,22 @@
 'use strict';
-// Telltale (helper G, 2026-12-22). A snowed-up wood by night. We stand behind him: he lifts his lantern -> a line of red drops runs away over the snow from beside him -> to one thick tree, and behind it the hem of a robe, the edge of a hood and an axe stick out.
-// Anchor: the drops, ending at the hem behind the tree. Layers: wood, snow -> foe -> tree -> drops -> his back -> lantern -> arm, fist.
-const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), B4 = require('../parts_bm4'), A = require('../parts_al'), X = require('../parts_x1'), T = require('../parts_du7'), { hy, f, INK } = K;
+// Telltale (helper G, 2026-12-22; restaged in round 3). A snowed-up wood by night. He follows a line of blood by lantern light -> it runs over the snow to an axe left leaning on a tree, its blade wet -> nobody is there, but big fresh boot prints come away from the tree and round behind him -> where the foe stands at his shoulder, cleaver up. He is the one being hunted.
+// Anchor: the wet axe in the lantern light; the foe over his shoulder. Layers: wood, snow -> tree, axe -> spots, prints -> foe -> his back, face -> sleeve -> lantern, fist.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), B4 = require('../parts_bm4'), W0 = require('../parts_bw'), A = require('../parts_al'), X = require('../parts_x1'), T3 = require('../parts_du3'), T = require('../parts_du7'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('du_telltale', { land: [860, 440] }), L = [560, 300], lit = '#ffd49a'; const W = T.snowWood(C, { L });
-  const M = Y.foe(C, [[968, 470], [962, 400], [950, 320], [936, 252], [922, 214]], 0.68, -1, { L, lit, eyes: 'open', seed: 5, head: 8, rimW: 4, glow: 0.2 });
-  M.axe([978, 268], [1034, 268], [1030, 200], -88, 78, 60, 1, 96);
-  W.trunk(866, 62, 486, '#3c3630', '#ffc880', 0.75, 1, 0);
-  C.raw(`<path d="${T.S([[770, 494], [800, 474], [850, 482], [900, 472], [950, 480], [976, 496], [930, 506], [840, 508]], 0.8)}" fill="#e8e4e4"/>`);
-  T.dropTrail(C, [[470, 640], [540, 566], [650, 528], [740, 512], [850, 514], [960, 484]], 22, 6, 13);
-  B4.backDuelist(C, [212, 330], 1.32, { turn: 1 });
+  const C = hy.card('du_telltale', { land: [980, 400] }), L = [806, 350], lit = '#ffd49a'; const W = T.snowWood(C, { L });
+  W.trunk(940, 54, 470, '#3c3630', '#ffc880', 0.75, 1, 0); C.raw(`<path d="${T.S([[856, 480], [886, 458], [930, 466], [980, 456], [1026, 466], [1060, 482], [1010, 492], [910, 494]], 0.8)}" fill="#ece6e0"/>`);
+  T.soakTrail(C, [[664, 596], [730, 542], [820, 514], [920, 512], [1010, 520], [1052, 516]], 17, 8, 13);
+  // the axe, head up against the trunk, its butt in the snow
+  { const a = [1062, 518], b = [1000, 316]; C.raw(`<path d="M1066,520L1112,528" stroke="#5c6880" stroke-width="12" opacity="0.5" filter="url(#soft)"/>`); W0.battleAxe(C, a, b, { sd: 1, W: 84 }); C.raw(`<path d="${T.S([[1034, 520], [1050, 508], [1074, 506], [1094, 520], [1064, 528]], 0.8)}" fill="#e4e2e4"/>`); C._ax = [a, b]; }
+  { const d = T.S([[1040, 292], [1062, 288], [1084, 300], [1092, 330], [1084, 356], [1066, 362], [1072, 334], [1060, 312]], 0.8); C.raw(`<path d="${d}" fill="#9c1810" stroke="#2c0403" stroke-width="2.4"/>`); X.line(C, [[1064, 296], [1080, 310], [1086, 332]], 2.6, '#ff9a80', 0.8); T.run(C, [[1074, 354], [1075, 372], [1073, 392]], 4.6); T.bead(C, [1073, 424], 4.6, { long: 1.5 }); }
+  B4.tracks(C, [[1030, 556], [940, 566], [840, 584], [740, 612], [640, 660]], 1.05, { step: 56, gauge: 17, seed: 6 });
+  const M = Y.foe(C, [[42, 900], [46, 700], [54, 520], [64, 350], [80, 236]], 1.3, 1, { L, lit, eyes: 'wide', seed: 5, head: 4, rimW: 5, glow: 0.14 });
+  M.cleaver([124, 344], [252, 290], [258, 142], -62, 1, 0.95);
+  const p = [474, 356], k = 1.2, Q = B4.backDuelist(C, p, k, { turn: 1 }); T.backFace(C, Q, k);
   // his right arm out from the shoulder, the forearm up, the lantern's ring in his fist
-  const fist = [560, 262], brown = '#3a281c', rim = '#ffd49a';
-  PV.sleeve(C, [318, 412], [484, 452], [548, 322], 1.3, { col: brown, rim, op: 0.95, drop: 0, hand: null, lw: 3.4 });
-  for (const q of [[[372, 374], [420, 386], [462, 398]], [[360, 440], [420, 462], [470, 484]], [[470, 420], [488, 440], [512, 448]], [[462, 436], [480, 462], [504, 468]], [[534, 424], [548, 392], [562, 360]]]) { X.line(C, q, 5, '#120b07', 0.8); X.line(C, q.map(z => [z[0] - 1, z[1] - 4]), 2, rim, 0.45); }
-  X.line(C, [[322, 352], [300, 384], [294, 420], [304, 456], [322, 474]], 7, '#120b07', 0.95); X.line(C, [[317, 354], [295, 385], [289, 420], [299, 457]], 2.4, rim, 0.5);
-  X.body(C, T.S([[504, 334], [526, 298], [552, 282], [588, 300], [582, 334], [560, 356], [532, 350]], 0.6), { col: '#4c382a', dark: '#160d08', lite: '#ffe0b0', w: 5, r: 7 }); X.line(C, [[512, 330], [540, 338], [574, 336]], 3, '#160d08', 0.8);
-  require('../parts_ve3').handLantern(C, [fist[0] + 8, fist[1] + 18], 1.2); PV.gripFist(C, fist, [1, 0.12], 1.3, { col: brown, rim, op: 0.95, lw: 2.6 });
+  const fist = [796, 262], brown = '#3a281c', rim = '#ffd49a';
+  T.clothSleeve(C, [586, 424], [724, 452], [784, 330], 1.16);
+  X.body(C, T.S([[750, 338], [766, 300], [788, 284], [822, 300], [820, 336], [800, 358], [772, 354]], 0.6), { col: '#4c382a', dark: '#160d08', lite: '#ffe0b0', w: 5, r: 7 }); X.line(C, [[754, 332], [780, 340], [814, 336]], 3, '#160d08', 0.8);
+  require('../parts_ve3').handLantern(C, [fist[0] + 8, fist[1] + 18], 1.2); PV.gripFist(C, fist, [1, 0.12], 1.25, { col: brown, rim, op: 0.95, lw: 2.6 });
   return C.svg();
 };

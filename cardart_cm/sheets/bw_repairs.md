@@ -65,3 +65,9 @@ bw_mace_blow | bedroll filled (the wall shows through)
 bw_unbroken | director: his arms stop as square stubs behind the gauntlets: forearms bent in to the door's top edge
 bw_vanguard | director: the oracle's two pale drips gone; the duelist's lifted front boot down into the water
 ### Only the wrist changed (look once, fix if the new wrist made a fault): bw_toll_of_the_tower, bw_ring_the_helm, bw_barbed_haft, bw_hedge_of_spikes, bw_rake_of_thorns, bw_come_and_finish_it, bw_counterweight, bw_draw_their_eyes, bw_vengeance, bw_frostbite_bash, bw_bound_with_rope
+### 3 (after m3). Clean: Shatter the Line, Anvil, Rimed Mace, Crown of Thorns, Nightwatch, Vengeance, Ring the Helm, Hailstone, Palisade, Alarum, Barbed Haft
+# A pale rim painted along a haft or across a wrist is a fault: the rim stays on the figure's outer edge only.
+bw_windward_shield | the ally's boots solid, outlined, contact shadow (now see-through)
+bw_scourged_back | the bench: flat top with visible depth, helm's rim ON it, contact shadow; the shelf behind: two uprights, level boards, or gone
+bw_counterweight | one unbroken DARK haft from the rear fist through the front fist to the mace head, forearms clearly below or behind it; no rim along haft or between the hands; the rope a little farther from his neck
+bw_answer_the_blow | pale band across his wrist gone; haft dark as on his other cards; axe foe: second sleeve, both hands clear of its face; the pale zigzag under the axe blade = a dark split along the grain starting at the blade

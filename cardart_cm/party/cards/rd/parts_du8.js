@@ -410,3 +410,8 @@ function neckGush(C, a, b, { seed = 4 } = {}) { const r = rng(seed); C.raw(`<pat
   mistSpray(C, [a[0] + 14, a[1] - 20], [[a[0] + 70, a[1] - 60], [a[0] + 120, a[1] - 20]], 26, 34, seed + 5);
   for (const [x, l, w] of [[-26, 74, 6], [6, 112, 8], [28, 54, 5]]) T3.thinRun(C, [[a[0] + x, a[1] + 8], [a[0] + x + 3, a[1] + l * 0.5], [a[0] + x - 2, a[1] + l]], w, 4 + x); mistSpray(C, [a[0] - 60, a[1] - 60], [[a[0] - 150, a[1] - 92], [a[0] - 250, a[1] - 40]], 34, 56, seed + 2); }
 Object.assign(module.exports, { foreLight, bridgeSill, bootPrints, rustFrame, droppedAxe, droppedSword, droppedCleaver, neckGush });
+// ================= round 4
+// twoHand: BOTH FISTS ON A LONG GRIP, cured once: R (from fit, near fist next to the guard or behind it as solved) is drawn whole, so the far arm runs from the far shoulder BEHIND the chest and comes out past its front edge; then the hilt; then the far fist alone over it; then the near forearm and fist. The far forearm is never drawn over the chest.
+// Needs the far fist clear of the chest's front edge: keep both fists 95 k or more ahead of the near shoulder. draw = the K.lit options, hilt = a function that draws grip and guard
+function twoHand(C, R, lit, hilt) { K.lit(C, () => R.draw(), lit); hilt(); foreLight(C, R, 'f', ['hand_f']); foreLight(C, R, 'n'); }
+Object.assign(module.exports, { twoHand });

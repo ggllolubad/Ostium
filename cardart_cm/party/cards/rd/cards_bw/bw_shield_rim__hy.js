@@ -4,18 +4,18 @@
 const K = require('../r2kit'), BM = require('../parts_bm'), PV = require('../parts_pv'), W = require('../parts_bw'), X = require('../parts_x1'), Y = require('../parts_x2'), OE = require('../parts_grip'), Z = require('../parts_bw5'), F2 = require('../parts_fix2'), { hy } = K;
 module.exports = () => {
   const C = hy.card('bw_shield_rim', { land: [850, 270] }), L = [930, 90], rim = '#ffc88c'; Z.nightCamp(C, {}); PV.halo(C, [960, 300], 340, 0.8, '#d07434');
-  const F = Y.foe(C, [[1096, 780], [1088, 640], [1068, 500], [1034, 366], [1008, 296]], 1.24, -1, { L, lit: rim, eyes: 'wide', seed: 7, head: -14, rimW: 5, glow: 0.2, shadow: false });
+  const F = Y.foe(C, [[1096, 780], [1088, 640], [1068, 500], [1034, 366], [1008, 296]], 1.24, -1, { L, lit: rim, eyes: 'wide', seed: 7, head: -14, rimW: 5, glow: 0.2, shadow: false, ak: 0.82 });
   C.g('scale(1.9)', C2 => W.battleAxe(C2, [340, 56], [262, 22], { sd: -1, W: 40 }));
   // its axe arm: shoulder, elbow, and a forearm that has folded over the rim where there is no joint
-  F.arm([896, 430], [872, 292], [786, 186], 'open'); F.arm([1016, 424], [904, 536], [884, 372], null); C.raw(`<path d="M862,330L906,330L914,400L866,400Z" fill="${F.col}"/>`); X.line(C, [[924, 336], [920, 345], [911, 353]], 3.4, rim, 0.8);
+  F.arm([890, 440], [874, 296], [792, 190], 'open'); F.arm([1024, 430], [918, 528], [890, 380], null); C.raw(`<path d="M872,316L908,322L912,400L870,400Z" fill="${F.col}"/><path d="M906,322L926,350L952,328L996,420L952,470L930,440L914,380Z" fill="${F.col}"/>`); X.line(C, [[908, 312], [909, 350], [914, 392], [926, 424], [940, 446]], 3.4, rim, 0.8);
   // the door, level, head first; its inner side to us
   const q = [[832, 462], [820, 284], [250, 326], [250, 520]], P = Z.hisDoor(C, q, { edge: 'r', th: [-10, -30], back: true, lx: 1, sk: 1.2, tally: false });
   X.body(C, F2.PL([[800, 252], [842, 248], [858, 464], [818, 470]]), { col: '#a4acb2', dark: '#22262b', lite: '#fff4dc', w: 7, r: 9, sh: [-6, 4], kl: 0.9 }); X.line(C, [[840, 252], [855, 462]], 5, '#ffffff', 0.9); for (const t of [0.12, 0.5, 0.88]) PV.rivet(C, F2.L2([818, 254], [836, 464], t), 6.4, '#d0d4d6');
-  const gn = [496, 412], gf = [608, 374]; for (const g of [gf, gn]) OE.strapGrip(C, g, 94, 1.25);
+  const gn = [474, 432], gf = [640, 326]; for (const g of [gf, gn]) OE.strapGrip(C, g, 94, 1.25);
   const R = W.him(C, { torso: 20, head: -10 }, { at: [176, 560], scale: 1.16, feet: { n: [40, 860], f: [280, 860] }, lit: { rim: '#ffd0a0' } }, { n: { to: gn, len: 1.45, bend: 1, grip: 94 }, f: { to: gf, len: 1.75, bend: 1, grip: 94 } });
-  R.top('f', null, true); R.draw({ far: false, near: false }); R.top('n', null, true);
-  // the sleeve gives round the rim: hard folds from the corner; blood
-  for (const e of [[[858, 276], [878, 282], [898, 276]], [[858, 300], [880, 312], [900, 312]], [[846, 246], [860, 234], [866, 218]]]) X.line(C, e, 3, rim, 0.8);
-  Z.redRuns(C, [[868, 312, 96, 6], [880, 322, 54, 4.4]]); BM.flecks(C, [880, 262], 10, 110, -50, { spread: 60, seed: 6, col: '#c02418' });
+  R.draw();
+  // the rim has gone into the sleeve: cloth stands up round it in hard folds and laps over the steel; the blood starts there
+  for (const [y, h, d] of [[286, 26, 14], [326, 19, 9], [364, 22, 12], [410, 20, 8]]) { const x = 844 + (y - 250) * 0.072; C.raw(`<path d="M${x + 16},${y - h}C${x - d * 0.2},${y - h * 0.9} ${x - d},${y - h * 0.3} ${x - d * 0.8},${y + 2}C${x - d * 0.4},${y + h * 0.6} ${x + 4},${y + h * 0.9} ${x + 16},${y + h}Z" fill="${F.col}"/>`); X.line(C, [[x + 12, y - h * 0.96], [x - d * 0.7, y - h * 0.4], [x - d * 0.7, y + h * 0.3], [x + 10, y + h * 0.95]], 3, rim, 0.85); X.line(C, [[x + 8, y - 2], [x + 26, y - 6], [x + 40, y - 14]], 2.6, rim, 0.6); }
+  F2.drip(C, [853, 300], 92, 9, 3); F2.drip(C, [862, 344], 130, 11, 5, { fall: 22 }); F2.drip(C, [872, 384], 60, 8, 8); BM.flecks(C, [872, 262], 9, 100, -50, { spread: 60, seed: 6, col: '#c02418' });
   return C.svg();
 };

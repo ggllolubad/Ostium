@@ -13,7 +13,7 @@ module.exports = () => {
   U.feetShadow(C, [430, 552], 590, 0.9);
   const g = [620, 264], w = [752, 218], a = Math.atan2(w[1] - g[1], w[0] - g[0]) / U.D2, q = d => [w[0] + Math.cos(a * U.D2) * d, w[1] + Math.sin(a * U.D2) * d], o = { at: [524, 346], scale: 0.84, hide: ['rapier', 'dagger'] };
   T.slashOn(C, q(-24), q(26), 10, [], { bow: 0 });
-  const R = T.fig5(C, { torso: -13, head: -8, cape: 40, sash: 34 }, o, { n: g, f: [390, 296], feet: { n: [548, 566], f: [414, 562] } }, { dx: 5, dy: 6, rim: '#ffeab4' }); T.dag(C, [394, 284], 122, 0.95, { L: 170, q: 40 }); T.rimmed(C, () => R.top(['hand_f']), { from: R.J('forearm_f'), R: 60 });
+  const R = T.fig5(C, { torso: -13, head: -8, cape: 40, sash: 34 }, o, { n: g, f: [390, 296], feet: { n: [548, 566], f: [414, 562] } }, { dx: 5, dy: 6, rim: '#ffeab4' }, { far: false }); T.rimmed(C, () => R.top(['forearm_f']), { from: R.J('forearm_f'), R: 74, r: 1.6 }); T.dag(C, [394, 284], 122, 0.95, { L: 170, q: 40 }); T.rimmed(C, () => R.top(['hand_f']), { from: R.J('forearm_f'), R: 60 });
   U.rapier(C, g, a, 190, { k: 1.45 }); T.smear(C, g, a, 190, 1.45, 0.5); R.top(['hand_n']);
   T3.thinRun(C, [q(-6), [745, 246], [742, 270], [745, 292]], 7); T3.thinRun(C, [q(12), [765, 234], [763, 250]], 5); C.raw('<path d="M746,308q6,9 0,16q-6,-7 0,-16Z" fill="#b81812" stroke="#2a0202" stroke-width="2"/>');
   return C.svg();

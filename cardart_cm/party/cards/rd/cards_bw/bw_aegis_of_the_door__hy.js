@@ -1,16 +1,16 @@
 'use strict';
 // Church Door (batch bw-b1, 2026-12-22). The west door of a church by night. The nave behind him is full of candle light -> he has taken the church's own great leaf off its hinges and stands on the step outside with it before him, his shield and theirs, his mace back over his shoulder ->
 // two armed things that came up out of the dark for the light are stopped by it: the near one, its back to us, swings an axe up; the other throws up an arm against the glare. Anchor: the leaf, planted on the step. Layers: wall, nave, orders, steps -> far foe -> him -> leaf -> his hand on its ring -> near foe.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), B = require('../parts_bw3'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), B = require('../parts_bw3'), Q4 = require('../parts_fix4'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('bw_aegis_of_the_door', { land: [560, 300] }), L = [780, 280], lit = '#ffdc9c'; B.churchDoor(C, { cx: 850, hw: 196, ys: 262, k: 1.02 });
   // two of the company, safe in the light
-  for (const [cls, x, y, sc, hide, nn, ff] of [['duelist', 1000, 398, 0.47, ['rapier', 'dagger'], [984, 398], [968, 360]], ['elementalist', 936, 402, 0.45, [], [914, 380], [906, 372]]]) { C.raw(`<ellipse cx="${x}" cy="${y + 142}" rx="46" ry="8" fill="#000" opacity="0.4" filter="url(#soft)"/>`); const h = A.fig(C, { torso: 4, head: 2, thigh_n: 10, thigh_f: -10 }, { cls, at: [x, y], scale: sc, mirror: true, hide }, { n: nn, f: ff }); K.lit(C, () => h.draw(), { dx: 4, dy: 2, rim: '#fff0c0' }); }
+  for (const [cls, x, y, sc, hide, nn, ff] of [['duelist', 1000, 398, 0.47, ['rapier', 'dagger'], [984, 398], [968, 360]], ['oracle', 930, 400, 0.45, [], [908, 372], [900, 380]]]) { C.raw(`<ellipse cx="${x}" cy="${y + 142}" rx="46" ry="8" fill="#000" opacity="0.4" filter="url(#soft)"/>`); const h = A.fig(C, { torso: 4, head: 2, thigh_n: 10, thigh_f: -10 }, { cls, at: [x, y], scale: sc, mirror: true, hide }, { n: nn, f: ff }); K.lit(C, () => h.draw(), { dx: 4, dy: 2, rim: '#fff0c0' }); }
   const Lq = [[504, 74], [656, 44], [656, 590], [504, 562]], ring = [628, 274], o = { at: [812, 338], scale: 0.76, mirror: true, feet: { n: [882, 524], f: [748, 518] }, lit: { rim: '#fff0c0' } }, R = W.him(C, { torso: 8, head: 0 }, o, { n: { to: [918, 214], mace: true, grip: -100, len: 1.4, bend: -1 }, f: { to: ring, len: 1.3, bend: 1, grip: 60 } });
   { const F = Y.foe(C, [[388, 570], [392, 484], [396, 404], [388, 340], [378, 306]], 0.68, 1, { L, lit, eyes: 'wide', seed: 6, head: 4, rimW: 3.6 }); F.sword([420, 366], [440, 440], [478, 384], -98, 210, 10); }
-  R.shadow(568); R.draw();
-  const P = B.churchLeaf(C, Lq, { ring: [0.8, 0.37], straps: [0.215, 0.8] }); C.raw('<ellipse cx="586" cy="584" rx="110" ry="10" fill="#000" opacity="0.5" filter="url(#soft)"/>');
-  R.top('f', ['fore', 'hand'], true);
-  { const F = Y.foe(C, [[150, 660], [160, 566], [172, 470], [178, 388], [176, 344]], 1.0, 1, { L, lit, seed: 5, head: 2, eyes: 'open', rimW: 4 }); F.axe([128, 430], [56, 366], [70, 250], -78, 120, 88, 1, 96); F.arm([214, 440], [262, 520], [322, 466], 'open'); }
+  const P = Q4.strapLeaf(C, Lq, { ring: [0.8, 0.37], straps: [0.215, 0.8] }); C.raw('<ellipse cx="586" cy="584" rx="110" ry="10" fill="#000" opacity="0.5" filter="url(#soft)"/>');
+  // his far arm in one piece, shoulder to ring, then the rest of him
+  R.shadow(568); R.farArm(); R.draw({ far: false });
+  { const F = Y.foe(C, [[150, 660], [160, 566], [172, 470], [178, 388], [176, 344]], 1.0, 1, { L, lit, seed: 5, head: 2, eyes: 'open', rimW: 4 }); F.axe([128, 430], [56, 366], [74, 262], -84, 128, 80, -1, 96); F.arm([214, 440], [250, 540], [284, 474], 'open'); }
   return C.svg();
 };

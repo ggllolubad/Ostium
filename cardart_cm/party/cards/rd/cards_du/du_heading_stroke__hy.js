@@ -10,4 +10,4 @@ module.exports = () => { const C = hy.card('du_heading_stroke', { land: [740, 26
   H.splitShield(C, [688, 386], { rx: 84, ry: 172, tilt: -8, cut: [[590, 262], [790, 335]], half: 27, off: [3, -14, 5] }); H.chips(C, [690, 280], -86, 170, 7, { spread: 34, k: 1.1 });
   const o = { at: [226, 306], scale: 0.92, hide: ['rapier', 'dagger'] }; U.feetShadow(C, [104, 374], 548);
   const R = U.fit(C, 'duelist', { torso: 34, head: -6, cape: 60, sash: 36 }, o, { n: g, f: H.rearOf(g, a, k), feet: { n: [366, 504], f: [92, 506] }, heel: { f: 34 } });
-  K.lit(C, () => R.draw(), { dx: 6, dy: 4, rim: '#ffe6b8' }); H.heading(C, g, a, L1, { k, part: 'hilt' }); H.foreLight(C, R, 'f'); H.foreLight(C, R, 'n'); return C.svg(); };
+  K.lit(C, () => R.draw(), { dx: 6, dy: 4, rim: '#ffe6b8' }); H.heading(C, g, a, L1, { k, part: 'hilt' }); H.foreLight(C, R, 'f', ['hand_f']); H.foreLight(C, R, 'n'); return C.svg(); };

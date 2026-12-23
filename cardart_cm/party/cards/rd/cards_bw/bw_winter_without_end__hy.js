@@ -13,7 +13,7 @@ module.exports = () => {
   foe(292, 520, 0.44, 1, { seed: 4 }, (M, q) => { M.arm(q(40, -240), q(92, -200), q(134, -236), 'open'); M.sword(q(-20, -244), q(-62, -300), q(-40, -372), -84, 82, 6); }, bank(210, 380, 494, 30));
   foe(1066, 512, 0.4, -1, { seed: 6 }, (M, q) => { M.arm(q(40, -240), q(96, -214), q(130, -262), 'fist'); M.axe(q(-20, -244), q(-70, -306), q(-52, -384), -98, 52, 34, 1, 28); }, bank(980, 1150, 488, 30));
   // him: upright, mace grounded, door at his side
-  const o = { at: [560, 336], scale: 0.93, feet: { n: [532, 586], f: [640, 580] }, lit: { rim: '#e8f4ff' } }, top = [682, 218], foot = [698, 462], ga = Math.atan2(foot[1] - top[1], foot[0] - top[0]) / Z.D2, at = t => Z.L2(top, foot, t), R = W.him(C, { torso: 0, head: 2 }, o, { n: { to: at(0.07), grip: ga, len: 1.3, bend: 1, maxBend: 100 }, f: { to: at(0.24), grip: ga, len: 1.35, bend: 1, maxBend: 100 } }), dp = [430, 372], all = () => { W.doorAt(C, dp, -3, 0.9, { mirror: true }); R.draw(); };
+  const o = { at: [560, 336], scale: 0.93, feet: { n: [532, 586], f: [640, 580] }, lit: { rim: '#e8f4ff' } }, top = [682, 218], foot = [698, 462], ga = Math.atan2(foot[1] - top[1], foot[0] - top[0]) / Z.D2, at = t => Z.L2(top, foot, t), R = W.him(C, { torso: 0, head: 2 }, o, { n: { to: at(0.07), grip: ga, len: 1.3, bend: 1, maxBend: 100 }, f: { to: at(0.27), grip: ga, len: 1.7, bend: 1, maxBend: 100 } }), dp = [430, 372], all = () => { W.doorAt(C, dp, -3, 0.9, { mirror: true }); R.draw(); };
   // frosted over, and snow only where a thing faces the sky
   const snow = (box, fn, d, sd) => { const i = 'sn' + C.id_(); C.def(`<clipPath id="${i}"><path d="M${box.map(e => e.join(',')).join('L')}Z"/></clipPath>`); C.raw(`<g clip-path="url(#${i})">`); W.settle(C, fn, d, { seed: sd }); C.raw('</g>'); };
   W.whiten(C, all, { k: 0.42 }); snow([[330, 100], [500, 100], [500, 166], [330, 166]], () => W.doorAt(C, dp, -3, 0.9, { mirror: true }), 14, 4); snow([[480, 20], [580, 20], [580, 110], [480, 110]], () => R.only(['bedroll']), 11, 8);
@@ -30,8 +30,8 @@ module.exports = () => {
   W.crust(C, [[532, 194], [552, 192], [572, 182], [590, 172]], 5, { seed: 3 }); for (const [x, y, l, w] of [[540, 194, 30, 5], [557, 190, 44, 6], [577, 180, 26, 4.6], [594, 304, 28, 5], [646, 320, 26, 4.6]]) W.icicle(C, [x, y], l, w, { seed: x });
   W.driftOver(C, [[-20, 580], [180, 574], [360, 578], [470, 572], [560, 578], [680, 566], [800, 572], [940, 580], [1140, 570]], { lit: '#e4f0fa', shade: '#54789f' });
   // one in the middle distance on the right, one close on the left
-  foe(916, 596, 0.7, -1, { seed: 12, head: 6 }, (M, q) => { M.arm(q(40, -240), q(100, -214), q(140, -262), 'open'); M.cleaver(q(-20, -244), q(-76, -300), q(-58, -386), -96, 1, 0.8); }, [[800, 600], [860, 576], [920, 568], [980, 576], [1050, 602]]);
-  foe(120, 648, 0.94, 1, { seed: 9, head: 4 }, (M, q) => { M.arm(q(40, -240), q(94, -176), q(120, -232), 'fist'); M.sword(q(-20, -244), q(-76, -316), q(-52, -404), -80, 150, 9); }, [[-20, 586], [60, 570], [150, 562], [250, 574], [350, 606]]);
+  foe(916, 596, 0.7, -1, { seed: 12, head: 6 }, (M, q) => { M.arm(q(40, -240), q(100, -214), q(140, -262), 'open'); M.sword(q(-20, -244), q(-76, -300), q(-58, -386), -96, 118, 8); }, [[800, 600], [860, 576], [920, 568], [980, 576], [1050, 602]]);
+  foe(120, 648, 0.94, 1, { seed: 9, head: 4 }, (M, q) => { M.arm(q(40, -240), q(104, -166), q(166, -206), 'open'); M.sword(q(-20, -244), q(-76, -316), q(-52, -404), -80, 150, 9); }, [[-20, 586], [60, 570], [150, 562], [250, 574], [350, 606]]);
   C.raw(`<path d="M-20,598Q280,580 560,596T1140,590V640H-20Z" fill="#5c80ac" opacity="0.8"/>`); PV.snowFall(C, 34, 3);
   return C.svg();
 };

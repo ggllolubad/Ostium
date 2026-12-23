@@ -8,5 +8,5 @@ module.exports = () => { const C = hy.card('du_second_stroke', { land: [420, 330
   const tip = [P.hx + 10, 352], a = 164, k = 1.05, g = [tip[0] - Math.cos(a * U.D2) * 372, tip[1] - Math.sin(a * U.D2) * 372]; H.heading(C, g, a, 372, { k, w: 21, part: 'blade' });
   const o = { at: [880, 392], scale: 0.98, mirror: true, hide: ['rapier', 'dagger'] }; U.feetShadow(C, [742, 1000], 606);
   const R = U.fit(C, 'duelist', { torso: 24, head: -4, cape: 54, sash: 40 }, o, { n: g, f: H.rearOf(g, a, k), feet: { n: [736, 580], f: [1016, 582] }, heel: { f: 26 } });
-  H.heading(C, g, a, 372, { k, part: 'hilt' }); K.lit(C, () => R.draw(), { dx: 5, dy: 4, rim: '#fff0c8' }); H.heading(C, g, a, 372, { k, part: 'hilt' }); H.foreLight(C, R, 'f'); H.foreLight(C, R, 'n');
+  H.heading(C, g, a, 372, { k, part: 'hilt' }); K.lit(C, () => R.draw(), { dx: 5, dy: 4, rim: '#fff0c8' }); H.heading(C, g, a, 372, { k, part: 'hilt' }); H.foreLight(C, R, 'f', ['hand_f']); H.foreLight(C, R, 'n');
   H.bigChips(C, [[520, 214, 30, -30], [604, 236, 22, 40], [470, 158, 20, 80], [560, 420, 26, 16], [500, 470, 20, -50], [630, 180, 17, 10], [610, 470, 15, 70]]); return C.svg(); };

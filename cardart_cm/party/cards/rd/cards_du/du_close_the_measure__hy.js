@@ -6,11 +6,11 @@ module.exports = () => { const C = hy.card('du_close_the_measure', { land: [600,
   const F = (s, k, o) => Y.foe(C, s, k, -1, Object.assign({ L, lit, eyes: 'wide', glow: 0.14, rimW: 4 }, o));
   const M2 = F([[1052, 660], [1048, 560], [1042, 456], [1028, 356], [1018, 306]], 0.92, { seed: 9, head: 2 }); M2.arm([1060, 392], [1100, 474], [1046, 526], null);
   T.pike(C, [1130, 552], [44, 380], 14); M2.grip([1046, 538], 189); M2.arm([1018, 398], [930, 440], [896, 514], null); M2.grip([896, 515], 189);
-  // the front one's far arm, over the shaft behind its near one
-  PV.sleeve(C, [752, 372], [900, 330], [886, 178], 1.0, { col: '#0c0807', rim: '#e8d0a0', op: 0.9, hand: null, drop: 0, lw: 3 });
+  // the front one's far arm comes up behind its hood to the shaft; the near arm from its shoulder to the shaft's end
+  PV.sleeve(C, [716, 372], [806, 296], [776, 172], 1.0, { col: '#0c0807', rim: '#e8d0a0', op: 0.9, hand: null, drop: 0, lw: 3 });
   const M1 = F([[742, 680], [738, 576], [728, 462], [702, 340], [682, 272]], 1.12, { seed: 5, head: -6 });
-  T.pike(C, [956, 172], [36, 124], 15); M1.grip([882, 168], 183); M1.arm([742, 372], [812, 316], [772, 166], null); M1.grip([772, 163], 183);
+  T.pike(C, [956, 172], [36, 124], 15); M1.grip([775, 163], 183); M1.arm([752, 384], [868, 344], [886, 176], null); M1.grip([886, 169], 183);
   const o = { at: [402, 520], scale: 1.16, hide: ['rapier', 'dagger'] }, g = [548, 412], a = -20, h = [520, 146];
   const R = U.fit(C, 'duelist', { torso: 20, head: 6, cape: 16, sash: 20 }, o, { n: g, f: h, feet: { n: [520, 760], f: [280, 760] } });
-  T4.scabbardAt(C, [352, 560], 118, 210); K.lit(C, () => R.draw(), { dx: 5, dy: 5, rim: lit }); T.rimArm(C, R, ['forearm_f', 'hand_f'], { col: '#fff0cc' });
+  T4.scabbardAt(C, [352, 560], 118, 210); { const R1 = U.fit(C, 'duelist', { torso: 20, head: 6, cape: 16, sash: 20 }, { ...o, hide: [...o.hide, 'upperarm_f', 'forearm_f', 'hand_f'] }, { n: g, feet: { n: [520, 760], f: [280, 760] } }), sh = R.J('upperarm_f'), hb = R.bbox('hand_f'), hc = [(hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2]; T.ownArm(C, sh, [sh[0] - 34, sh[1] - 92], [hc[0] - 16, hc[1] + 10], 1.12, { lit }); K.lit(C, () => R1.draw(), { dx: 5, dy: 5, rim: lit }); R.top(['hand_f']); }
   const u = Math.cos(a * U.D2), v = Math.sin(a * U.D2), e = [g[0] + u * 122, g[1] + v * 122]; T.dag(C, g, a, 130, { k: 1.5, wet: [0.6, 1] }); for (const [dx, dy, l, w, sd] of [[-4, 4, 142, 5.5, 4], [14, 12, 60, 6, 7]]) T3.thinRun(C, [[e[0] + dx, e[1] + dy], [e[0] + dx + 5, e[1] + dy + l * 0.5], [e[0] + dx + 1, e[1] + dy + l]], w, sd); R.top(['hand_n']); return C.svg(); };

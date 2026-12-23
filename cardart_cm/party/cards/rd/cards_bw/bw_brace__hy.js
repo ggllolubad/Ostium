@@ -9,8 +9,8 @@ module.exports = () => {
   const s1 = [[86, 238], [610, 92]], s2 = [[128, 286], [556, 436]];
   F3.soft(C, 160, 377, 96, 9, 0.8); const F1 = Y.foe(C, [[152, 374], [150, 296], [154, 220], [166, 162], [176, 134]], 0.66, 1, { L, lit, eyes: 'open', seed: 4, head: 8, rimW: 3.4, shadow: false }); F3.toes(C, 152, 379, 0.6, 1, F1); F3.fill(C, F1, [[176, 160], [214, 168], [232, 200], [214, 236], [176, 240]]); F1.arm([172, 196], [222, 254], [264, 188], null); F1.arm([136, 204], [92, 276], [150, 220], null); F3.fill(C, F1, [[196, 200], [236, 190], [240, 226], [204, 230]]); Z.spear(C, ...s1, { w: 12, part: 'shaft' }); F1.grip([264, 188], -15.6); F1.grip([150, 220], -15.6);
   // the nearer one, down in the water, spear over its shoulder
-  Z.ankleWater(C, [296, 588], 84); const F2 = Y.foe(C, [[296, 596], [294, 520], [300, 440], [318, 372], [332, 340]], 0.78, 1, { L, lit, eyes: 'open', seed: 7, head: 12, rimW: 3.6, shadow: false }); F3.fill(C, F2, [[214, 340], [262, 344], [330, 376], [404, 392], [402, 424], [330, 440], [222, 410]]); F2.arm([328, 404], [388, 446], [414, 386], null); Z.spear(C, ...s2, { w: 14, part: 'shaft' }); F2.grip([414, 386], 19); F2.arm([276, 420], [196, 418], [226, 321], null); F3.fill(C, F2, [[224, 330], [300, 352], [392, 384], [398, 410], [330, 424], [224, 408]]); Z.spear(C, ...s2, { w: 14, part: 'shaft' }); F2.grip([414, 386], 19); F2.grip([226, 320], 19); C.raw('<rect x="190" y="578" width="210" height="40" fill="#1c2824" opacity="0.75" filter="url(#soft)"/>');
-  const R = W.him(C, { torso: 22, head: -10 }, { at: [926, 366], scale: 0.94, mirror: true, feet: { n: [1030, 548], f: [790, 552] } }, { n: { to: [738, 388], len: 1.62, bend: 1, grip: -60 }, f: { to: [764, 268], len: 1.4, bend: -1, grip: -80 } });
+  Z.ankleWater(C, [296, 588], 84); const F2 = Y.foe(C, [[296, 596], [294, 520], [300, 440], [318, 372], [332, 340]], 0.78, 1, { L, lit, eyes: 'open', seed: 7, head: 12, rimW: 3.6, shadow: false }); F3.clothArm(C, F2, [272, 410], [194, 446], [216, 344], [29, 27, 20], { lw: 3 }); F3.clothArm(C, F2, [346, 414], [420, 470], [420, 404], [29, 27, 20], { lw: 3 }); Z.spear(C, ...s2, { w: 14, part: 'shaft' }); F2.grip([216, 317], 19); F2.grip([418, 388], 19); C.raw('<rect x="190" y="578" width="210" height="40" fill="#1c2824" opacity="0.75" filter="url(#soft)"/>');
+  const R = W.him(C, { torso: 22, head: -10 }, { at: [962, 366], scale: 0.94, mirror: true, feet: { n: [1062, 548], f: [812, 552] } }, { n: { to: [764, 396], len: 1.62, bend: 1, grip: -60 }, f: { to: [772, 270], len: 1.45, bend: -1, grip: -80 } });
   R.shadow(600); R.draw(); const q = [[506, 122], [738, 98], [760, 566], [552, 596]];
   Z.hisDoor(C, q, { edge: 'r', th: [26, 10], top: [26, 10], kn: 'l', lx: -1, scars: [[0.01, 0.0, 0.34, 0.028, 9], [0.02, 0.62, 0.3, 0.7, 6]], hits: [[0.05, 0.635, 20]] });
   OE.overEdge(C, [746, 268], 180, 1.15); C.raw('<defs><clipPath id="brS"><rect x="470" y="0" width="300" height="300"/></clipPath></defs><g clip-path="url(#brS)">'); Z.spear(C, ...s1, { w: 12, part: 'shaft' }); C.raw('</g>');
@@ -19,6 +19,6 @@ module.exports = () => {
   // the lower point has snapped on the planks and spins off
   Z.spear(C, [388, 556], [506, 498], { w: 14, hl: 96, hw: 19, brk0: true });
   Z.strikeSparks(C, [512, 124], 15, [[-150, 50, 90, 5], [30, 40, 90, 4]], { seed: 6 }); Z.strikeSparks(C, [554, 440], 15, [[120, 80, 90, 6], [-120, 40, 70, 3]], { seed: 9 });
-  Z.ankleWater(C, [656, 594], 116); Z.ankleWater(C, [1024, 582], 68); Z.wetDrops(C, [540, 590], 60, 11, 3); Z.wetDrops(C, [1070, 580], 44, 9, 5);
+  Z.ankleWater(C, [656, 594], 116); Z.ankleWater(C, [1056, 582], 60); Z.wetDrops(C, [540, 590], 60, 11, 3); Z.wetDrops(C, [1070, 580], 44, 9, 5);
   return C.svg();
 };

@@ -13,7 +13,7 @@ module.exports = () => {
   // two had turned their backs already: bodies still going, heads come round
   B.lookBack(C, Y, [[352, 566], [334, 506], [318, 446], [304, 398], [304, 372]], 0.6, -1, { L, lit, eyes: 'wide', rimW: 3.2, seed: 12 }, M => { M.cleaver([288, 414], [256, 464], [250, 514], 98, 1, 0.9); });
   B.lookBack(C, Y, [[138, 592], [120, 522], [106, 452], [96, 396], [98, 366]], 0.7, -1, { L, lit, eyes: 'wide', rimW: 3.4, seed: 3 }, M => { M.sword([76, 412], [34, 456], [44, 508], 104, 84, 9); });
-  const ring = [652, 262], R = W.him(C, { torso: 2, head: 0 }, { at: [892, 352], scale: 0.9, mirror: true, feet: { n: [968, 558], f: [822, 560] }, lit: { dx: 6, dy: 4, rim: '#ffd8a0' } }, { n: { to: [842, 262], mace: true, grip: 179, len: 1.25, bend: 1, maxBend: 110 }, f: { to: [772, 206], len: 1.3, bend: 1, grip: 4 } });
+  const ring = [652, 262], R = W.him(C, { torso: 2, head: 0 }, { at: [892, 352], scale: 0.9, mirror: true, feet: { n: [968, 558], f: [822, 560] }, lit: { dx: 6, dy: 4, rim: '#ffd8a0' } }, { n: { to: [842, 262], mace: true, grip: 179, len: 1.25, bend: 1, maxBend: 110 }, f: { to: [774, 206], len: 1.3, bend: -1, grip: 4 } });
   R.shadow(606); C.raw(`<ellipse cx="664" cy="588" rx="128" ry="13" fill="#000" opacity="0.6" filter="url(#soft)"/>`); R.draw({ near: false });
   X.frontDoor(C, [[574, 146], [752, 158], [754, 590], [570, 596]], { th: 20, seed: 6, col: '#8a6240' });
   G2.overEdge(C, [755, 204], 180, 1.0);

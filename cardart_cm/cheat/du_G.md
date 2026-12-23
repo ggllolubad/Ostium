@@ -21,3 +21,6 @@
 - Draw leaping bolts before the arc, or their dark edges cut it. No bolt over a face or through an open hand.
 - quiltCoat (removes the cloak's mantle, keeps the hood) + quiltSleeve = a foe in a real padded coat. tuft7 = curled tow, five at most. spit = separate ropes to drops (tornSheet in one colour = a hand). bledFoe = sitting, knees bent, chalk hands; use it instead of waxFoe (a pale hood is out for good).
 - Foe's forearm must run on in the hand's own line: PV.foeHand first, M.arm to just behind the wrist, then cuffBand.
+## Round 3
+- No wounded dark figure hiding while he hunts it with a lantern: the foe hunts him. backFace gives backDuelist beard, brow, eye, red lining; clothSleeve = one closed sleeve, round head, one elbow fold (two or more cross).
+- gobRope (two or three, lumpy, blobs of unlike size) + run down the robe for a thick spurt; spit still reads as grass. tornTow = stuffing. soakTrail = blood on snow. Never redraw upperarm_n whole over his shoulder cap: clip it below.

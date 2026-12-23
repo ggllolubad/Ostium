@@ -14,6 +14,6 @@ M.axe([606, 520], [520, 588], [440, 520], 158, 96, 62, -1, 70);
     M.arm([820, 540], [900, 436], [822, 330], 'open', true); Z.spaulder(C, [826, 456], 1.62, -1, 20, { lit }); }
   Z.ringing(C, c, 168, 176, { n: 5, step: 0.13, from: -178, to: 8, seed: 3, w: 6 });
   const R = W.him(C, { torso: 14, head: -4 }, { at: [-44, 640], scale: 1.36, feet: { n: [-80, 940], f: [80, 940] } }, { n: { to: [238, 404], len: 1.25, bend: 1, mace: true, grip: -36, maxBend: 104 } }); PV.halo(C, [500, 206], 120, 0.75, '#ffc070'); R.draw();
-  F3.haftEnd(C, R, 92, 19); R.top('n', ['mace', 'hand']); Z.maceOn(C, R, 1.55); Z.spit(C, [566, 200], -120, 70, { n: 8 });
+  R.top('n', ['mace']); F3.haftEnd(C, R, 92, 22); R.top('n', ['hand']); Z.maceOn(C, R, 1.55); Z.spit(C, [566, 200], -120, 70, { n: 8 });
   return C.svg();
 };
