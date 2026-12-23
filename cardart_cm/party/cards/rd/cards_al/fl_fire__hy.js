@@ -13,7 +13,7 @@
 // Layers: backdrop -> a warm glow behind -> the foe -> the oil on the hood (clipped) -> the flames on the spill -> the
 // hood's dark again under the flames' roots -> the runs -> the foe's eyes -> shards behind -> the broken flask -> the
 // oil still pouring out of its break -> shards in front -> falling burning drops.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, poly, smooth, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), PVs = require('../parts_pv'), { hy, poly, smooth, INK } = K;
 const OIL = { body: '#e0781c', core: '#fff0b0', shade: '#7a2a06', foam: '#ffd27a' };
 const g = v => (+v).toFixed(2);
 module.exports = () => {
@@ -21,7 +21,9 @@ module.exports = () => {
   C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   P.inkDefs(C);
   C.raw(`<circle cx="620" cy="230" r="300" fill="${C.rad('rgba(255,150,60,0.3)', 'rgba(0,0,0,0)', 0.5, 0.5, 0.5)}"/>`);
-  const F = hy.foe(C, 'stand', { at: [690, 1230], h: 1000, nearHand: 'fist' });
+  // its arm first, so that the hood and shoulder stand before it: a whole raised hand, warding
+  PVs.sleeve(C, [600, 640], [452, 640], [392, 486], 1.6, { col: '#110c0a', rim: '#d8b480', op: 0.9, hand: 'open', lw: 3 });
+  const F = hy.foe(C, 'stand', { at: [690, 1230], h: 1000, arms: false });
   const E = A.edgePts(F.outline);
   const crownY = x => { let yt = Infinity; for (const p of E) if (Math.abs(p[0] - x) < 5 && p[1] < F.head[1]) yt = Math.min(yt, p[1]); return yt; };
   const top = E.reduce((m, q) => q[1] < m[1] ? q : m, [0, 1e9]);

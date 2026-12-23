@@ -93,3 +93,7 @@ buried_bottle	head 449,-555,622,-369 not wholly in the window
 burn_the_poppet	tilt 0 outside attack 2..8, clamped
 blood_for_blood	tilt 0 outside attack 2..8, clamped
 blood_for_blood	anatomy: ankle_n turned 59 degrees from rest (allowed -50..50)
+blood_for_blood	tilt 0 outside attack 2..8, clamped
+blood_for_blood	anatomy: ankle_n turned 59 degrees from rest (allowed -50..50)
+blood_for_blood	tilt 0 outside attack 2..8, clamped
+blood_for_blood	anatomy: ankle_n turned 59 degrees from rest (allowed -50..50)

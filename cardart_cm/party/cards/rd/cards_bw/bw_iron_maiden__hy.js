@@ -8,7 +8,7 @@ module.exports = () => {
   W.dungeon(C, { L, chains: [] });
   // the window: high, deep, round-headed, five bars; its light falls across the wall
   { const [x, y] = [988, 66], arch = (w, t, b) => `M${x - w},${b}V${t + w}A${w},${w} 0 0 1 ${x + w},${t + w}V${b}Z`; PV.halo(C, [x, y], 330, 0.5, '#ffe8bc'); C.raw(`<path d="${arch(58, -22, 132)}" fill="#3a322a" stroke="${INK}" stroke-width="6"/><path d="${arch(42, -6, 122)}" fill="#fff0cc" stroke="${INK}" stroke-width="4"/>`); for (const b of [-28, -14, 0, 14, 28]) PV.fbar(C, [[x + b, y - 72], [x + b, y + 56]], 6, { t: 2 }); C.raw(`<path d="M${x - 42},40L${x - 42},122L420,640L760,640Z" fill="#fff0cc" opacity="0.1" filter="url(#soft)"/>`); }
-  const M = F5.ironMaiden5(C, [400, 356], 1.0, { L, lit, wet: [106, 115, 118, 203, 212, 218] });
+  const M = F5.ironMaiden5(C, [400, 356], 1.0, { L, lit, wet: [106, 115, 203, 218] });
   M.box();
   const T = Y.foe(C, [[372, 578], [378, 500], [392, 430], [404, 366], [404, 326]], 0.82, 1, { head: 8, L, lit, eyes: 'open', seed: 6, glow: 0.2, shadow: false });
   M.left();

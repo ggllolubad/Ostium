@@ -36,3 +36,14 @@ Settled: harsher cards stay; the foes may be hurt. The witch-trial theme, cut ar
 - tithe_of_blood (Cut Palm): she draws a blade through her own palm. Proposal: old Hag's tithe: a blood-filled bowl on a stone, her empty hand turned up beside it, no cut.
 - martyrs_pin (Red Hand): her own hand runs with blood. Proposal: the hand is red with dye from a vat, prints on wall and hood stay.
 Small, done in the repairs without asking: el_sulphur_match (rope behind the foe's neck out), knell (coil of rope out).
+## TO ASK NEXT (audit q20 to q26, imagery)
+- ve_censer (q23-13): gold censer chain from his fist to the black foe's neck reads as a leash
+- or_bird_bone_ward (q20-3): long beaked skull before the lap
+- pv_clean_the_lock (q26-3): two bent ribbed bolts look crude
+- ve_last_log (q24-19): log at waist height points at a bent foe's face
+- or_stolen_hour (q21-16): gold chain from her hand to the foe's waist reads as a lead
+- ve_give_back (q23-19): glowing fist at lap under a pouring vessel
+- blotted_page (q24-14): zigzag on the ink bottle, angular marks like runes
+- pv_name_the_witch (q25-3): Name the Witch: mention
+- bonfire (q24-15): Bonfire burns straw people: mention
+- burnt_offering (q24-16): Burnt Offering, straw man head down over an altar: mention

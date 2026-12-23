@@ -2,7 +2,7 @@
 // Bleed the Line, "Lacerate" (repair 2026-12-21). A narrow alley in the rain, one lantern. The duelist, on the right, draws one long cut along three foes
 // standing close in a line: the near one is already laid open and running, the next just opening, the blade ends its stroke in the third. One line, in perspective.
 // Anchor: the cut's line (world height, camera at his eyes). Layers: sky gap, walls, cobbles, lantern -> third foe -> second -> first -> cuts -> him -> blade -> his fist -> rain.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), F7 = require('../parts_fix7'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('du_bleed_the_line', { land: [700, 150] }), L = [742, 128], lit = '#ffc27a', vp = [866, 180];
   PV.nightSky(C, { moon: null, stars: 0, hor: 420, top: '#1c2634', low: '#56677a', glow: '#9ab0c4', clouds: 5, roofs: [[[770, 420], [770, 210], [800, 170], [838, 214], [838, 250], [880, 196], [930, 250], [930, 420]]], tone: ['#141a24'] });
@@ -15,11 +15,11 @@ module.exports = () => {
   const F3 = { spine: [[618, 562], [628, 470], [640, 380], [638, 326], [630, 280]], k: 0.8, face: 1, head: 2, L, lit, eyes: 'wide', seed: 5, glow: 0.4, far: { el: [560, 250], wr: [548, 168], hand: 'open' } };
   const F2 = { spine: [[424, 660], [440, 540], [448, 430], [438, 366], [428, 306]], k: 1, face: 1, head: 12, L, lit, eyes: 'open', seed: 8, glow: 0.4 };
   const F1 = { spine: [[236, 800], [226, 640], [206, 500], [182, 414], [160, 330]], k: 1.28, face: 1, head: -8, L, lit, eyes: 'wide', seed: 3, glow: 0.4, shadow: false, far: { el: [44, 236], wr: [30, 96], hand: 'open', flip: true } };
-  PV.halo(C, [560, 300], 330, 0.35, '#ffb060'); PV.cloak(C, F3); PV.halo(C, [330, 330], 200, 0.2, '#ffb060'); PV.cloak(C, F2); PV.cloak(C, F1);
+  PV.halo(C, [560, 300], 330, 0.35, '#ffb060'); PV.cloak(C, F3); PV.halo(C, [330, 330], 200, 0.2, '#ffb060'); PV.cloak(C, F2); const M1 = PV.cloak(C, F1);
   // the cut, one line at one height above the ground
   const y = x => 436 - (x - 220) * 0.232;
-  U.rent(C, [[74, y(74) + 8], [140, y(140) + 14], [220, y(220) + 8], [322, y(322) - 6]], 17, [], { seed: 6, lit });
-  U.runs(C, [[118, y(118) + 28, 70, 5], [150, y(150) + 33, 150, 7], [178, y(178) + 33, 88, 5], [214, y(214) + 30, 190, 8], [252, y(252) + 22, 104, 5.5], [284, y(284) + 12, 62, 4.5]]);
+  F7.clip(C, smooth(M1.outline, true, 0.7), () => U.rent(C, [[74, y(74) + 8], [140, y(140) + 14], [220, y(220) + 8], [322, y(322) - 6]], 17, [], { seed: 6, lit }));
+  U.runs(C, [[118, y(118) + 28, 70, 5], [150, y(150) + 33, 150, 7], [178, y(178) + 33, 88, 5], [214, y(214) + 30, 190, 8], [252, y(252) + 22, 104, 5.5]]);
   U.rent(C, [[352, y(352) + 2], [420, y(420) + 11], [510, y(510) + 2]], 10, [], { seed: 9, lit }); U.runs(C, [[398, y(398) + 18, 40, 4], [430, y(430) + 20, 74, 5], [470, y(470) + 16, 30, 3.6]]);
   // him: the stroke carried through, his weight going back off the front foot
   const g0 = [752, y(752) - 2], a = 180 - 12.2, o = { at: [894, 392], scale: 0.86, mirror: true, hide: ['rapier', 'dagger'] };

@@ -48,3 +48,10 @@ al_fester | FIX (heavy) - The lower fist is stuck on the jar's face with no arm;
 al_poultice | FIX - Nothing says poultice: a stitched pot being stirred. Show the green paste spread on cloth and laid on a wound. - Near fist is in front of the pot's handle, not on it. Fingers through it. - The pot's stitches make it leather. Plain earthenware or stone.
 al_rectify | FIX - Foe is see-through and cut by the right edge. Fill solid, move wholly in. - Bellows as in Foul Bellows, and only one handle is held. Both hands on it. - round stub; far sleeve.
 al_rat_bag | FIX - Left fist holds the sack's corner with no arm. Show the far forearm behind the sack. - round stub on both foes, forearms see-through. Fill solid.
+# ROUND 2 on the first six (m21). The arms PASS: use them everywhere. Clean: Dropper (one touch), Salt Spray.
+# On every card: no black scraps left of the old outline (beside the dropper; ragged edge on the far glove); a dark line parts the near upper arm from the back; the far arm never starts lower than its elbow could reach.
+fl_iron | the cleaver's long cutting EDGE sunk in the bark, handle running off to the foe's hand (now it pokes with its short end)
+al_fume_hood | the smooth dark lens in the fumes (reads as an eye) filled or broken; the posts behind go down to the ground; pale glint off his face
+fl_blast | bent legs and boots out of both flying foes' hems; match cord shorter
+al_hurled_pitch | both legs, two boots, a gap between; pitch one heavy uneven mass that thins and tears into lumps, no strands, no loop
+al_reagent | touch: the black scrap beside the dropper out

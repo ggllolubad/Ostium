@@ -30,3 +30,4 @@ al_powder_pot	anatomy: elbow_n at 50 degrees (allowed -160..12)
 al_powder_pot	anatomy: ankle_n turned -94 degrees from rest (allowed -50..50)
 al_lance_the_boil	tilt 0 outside attack 2..8, clamped
 al_lance_the_boil	head 249,13,342,147 not wholly in the window
+fl_salts	f falls 23 px short

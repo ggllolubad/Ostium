@@ -412,3 +412,63 @@ pv_snap_shot	FIX	FIX (trigger fist; shared only)
 pv_brace_and_loose	FIX	FIX (trigger fist) - Nothing is braced: the bow hangs in front of the stone. Rest it on the stone's top. - Front foe's right arm is see-through. Fill solid.
 pv_broadhead	FIX	FIX (trigger fist) - Foe's hand on the belly is loose outline only. Solid hand pressed to the wound. - Blood hangs as straight bars. Thinner, uneven runs.
 pv_pavise	FIX	FIX (trigger fist, round stub; shared only)
+or_unwritten	CLEAN	CLEAN [pad, tubes]
+or_red_ink	FIX	FIX [empty sleeve] - Foe is two thirds her size though her quill touches it. Same scale. - Her hat is cut by the top edge. Lower her.
+or_borrowed_time	FIX	FIX [pad] - The book lies open towards us, not to her who writes in it. Turn it to her side of the desk. - Her far elbow hangs down as a loose lump over the desk top. Rest it on the desk, forearm up to the chin.
+or_wind_the_spring	FIX	FIX - The key reads as a propeller, and both fists lie beside its wings. Two flat rings on a stem, fingers through or round them. - The barrel stands on nothing and is cut by the bottom edge. A cradle, wholly in frame.
+or_rubric_capital	CLEAN	CLEAN
+or_augury_of_birds	FIX	FIX - The third cleaver and its fist lie over the middle foe's hood. Space the three foes. - One bird's beak touches her mouth behind the staff: reads as breathed out. Move it clear. - Birds are angular pieces with one wing, one cut by the top edge. Two wings each, all in frame.
+or_skipped_tooth	CLEAN	CLEAN [wrist stub]
+or_fulfil_the_omen	FIX	FIX [pad] - Her hand is on the bird's tail, so she seems to hold it back. Hand well below or behind, open. - The wing is cut by the top edge. Lower or fold it. - The bird's feet fade into the robe. Claws on top of the cloth, digging in.
+or_cut_the_cord	FIX	FIX [pad, wrist stub] - Both fists stand beside the scissors' rings. Fingers through them. - The blades do not close on the thread: it lies over the lower one only. Thread between the two edges. - Foe's hand is loose outline. Draw it solid.
+or_unheeded_warning	SERIOUS	SERIOUS - Her near arm hangs from the back of her head: no shoulder, the sleeve starts beside the ear, the hand points down behind her. Seat it under the feather mantle. - Head sits on the chest with no neck, behind a flat block of collar. Redraw neck and collar.
+or_gathering_thread	FIX	FIX [empty sleeve] - The distaff passes behind the fist, and the thread lies across the palm. Fingers round the staff, thread from finger and thumb. - A straight vertical seam runs down the backdrop right of the spindle. Remove.
+or_blind_spot	FIX	FIX (see imagery) - The foe's second fist holds nothing below the haft. Both fists on it. - The straw man has real bare feet, so it reads as a man cut open. A stake, or straw ends out of the hem. - A red capped tube hangs from the dummy's belly. Remove, or make it plainly a sash end.
+or_collapse	FIX	FIX (heavy) [pad] - Her far hand is a torn pale scrap. Draw it whole, or hide it. - Foe's lower arm ends in a round end with no hand, and its robe cannot be told from the piece torn off. Hand on the hole's edge, robe streaming into it in one direction.
+or_tapestry	CLEAN	CLEAN [pad, far fist, round stub]
+or_dread_vision	FIX	FIX [wrist stub] - The cloak's edge is a stiff dark board laid over her mouth and arm: reads as a big knife. Soft folded cloth, face clear. - Neither fist holds the cloth. Bunch it in both hands. - The candles float before the coffin. Stand them on a step or a stone. - The dead foe is outline only. Fill solid.
+or_stolen_hour	FIX	FIX [wrist stub, empty sleeve, old foe] (see imagery) - The watch hangs beside her fist. Hold it in the palm, thumb on the rim. - The chain starts at the watch's side, not its ring. Join it to the crown.
+or_forestalled	FIX	FIX [pad, wrist stub, empty sleeve] - Near fist lies on the beam's face. Fingers round its edge from below.
+or_reverse_the_glass	FIX	FIX [far fist, old foe] - No arm leads to either fist on the sphere. Show the near sleeve coming down to it, the far one over the top. - Red scribbles at the foes' collars read as bow ties, and nothing strikes them. Remove, or a clear hit. - Swing trails end in hard square cuts. Fade them.
+or_trade_on_tomorrow	CLEAN	CLEAN
+or_quiet_hour	FIX	FIX [empty sleeve] - The taper starts clear of the fist. Through the fingers. - Her near hand is a pale chip on the ledge. Draw it flat on the stone.
+overreach	FIX	FIX [grip] - The rear leg lies level in the air: he seems to fly. Knee or toe on the floor. - The front boot is cut by the bottom edge. Raise him.
+ve_banked_fire	CLEAN	CLEAN [sash]
+lost_hour	FIX	FIX [wrist stub, far fist] - The bulbs are only four crossing lines in a wooden frame. Clear glass outline, bright edge, narrow waist. - She stands in front of a third of the glass and her fists do nothing. Move her aside, one open hand on the empty upper bulb.
+settle_up	FIX	FIX [board, cut forearm] - A bare foot pokes out of the skirt at knee height with no leg. Draw knee, shin and foot, or drop it. - Scales, candle, chessboard and four broken sticks crowd the table. Keep the sticks on a plain board.
+ve_tip_the_bowl	FIX	FIX [sash, thumb; round stub] - Both fists lie beside the bowl. One hand on the rim, one flat under it. - Foe's left hand stands behind the hood with no arm, and the hood ends in a square corner. Show the arm, round the hood.
+ledger	FIX	FIX [board] - The book is open to us, not to her who writes. Turn it to her. - It floats: a fist with no arm lies on its lower edge. Forearm under the book, or a desk.
+ve_overfill	FIX	FIX [sash, thumb] - The hands lie open in front of the bowl, the far one with no arm. Both palms on its sides, forearms shown. - The glow wipes out the front of his robe and feet. Draw him solid, light in front of him only where it falls.
+rushlight	FIX	FIX [board] - Foe's face is see-through: the wall shows in it. Fill black.
+ash_circle	CLEAN	CLEAN [board, leg, skirt strip, round stub]
+ve_hearth_cakes	FIX	FIX - The big cake hangs between two hands that do not touch it. Hand it over: thumb on top, fingers below, on both sides. - Flames stand round the griddle as separate drops, some on the sitters. Join them at the coals, under the plate only. - The cakes are as big as heads: read as loaves. Smaller and flatter, no slashes.
+whipping_boy	CLEAN	CLEAN [board, cut forearm, leg]
+grave_goods	FIX	FIX [board, cut forearm, round stub] - The third foe is two eyes and four loose finger ovals. Draw the hood's rim and a whole hand on the sill. - The second foe's body is lost behind the goods. Close its outline, clear a gap.
+ve_mend_the_seals	FIX	FIX [sash, thumb] (see imagery) - The needle is a long tusk-shaped spike held in a fist: reads as a dagger driven into his own arm. A small needle between finger and thumb. - The thread leaves the fist, not the needle. Run it through the needle's eye.
+blotted_page	CLEAN	CLEAN (finish: the bottle's bright rim and blue tone do not match the page; see imagery)
+bonfire	FIX	FIX [board, skirt strip] - The rear foe is see-through brown with a black arm that does not join it, and a hand with no arm stands on its head. Fill solid, join both arms. - The front foe's robe ends in a square cut before the fire. Run it out of the frame.
+burnt_offering	FIX	FIX [board, round stub] - Her raised arm covers her whole face. Lower the arm or move the head clear. - The other fist hangs idle. On the altar, or round the doll's second leg.
+ve_kindling	SERIOUS	SERIOUS [sash] - The far arm ends in an empty cuff: no forearm, no hand. Bring its hand under the bundle. - The bundle covers his mouth and nose. Lower it. - The cut ends read as round-headed pins. Thicker sticks, slanted cuts.
+pv_quarrel	CLEAN	CLEAN [trigger fist]
+ve_last_log	FIX	FIX [sash] - The far arm passes behind the log but its fist lies on the front. Fingers coming over the top.
+ve_cover_the_fire	CLEAN	CLEAN [sash]
+pv_break_the_circle	CLEAN	CLEAN
+pv_wind_and_hold	FIX	FIX - Nobody winds: the crank hangs free at the butt while one hand lifts a quarrel. Put that hand on the crank, quarrel already in its groove. - The quarrel is as thick as the stock. True size. - A jagged yellow-green edge runs along the forearm. Smooth warm rim.
+pv_clean_the_lock	FIX	FIX (see imagery) - The fist shows inside the oil flask (shared fault, as Eyebright). Fingers round the outside. - The two fouled bolts are bent, ribbed and thick-headed. Straight shafts, flat iron heads, flaking rust, one snapped.
+pv_shepherds_shot	SERIOUS	SERIOUS - The Vessel's far sleeve stands out beside him joined to no shoulder, its hand turned back to the chest; the near hand is a cut block on a stump (as Weigh). Draw both arms whole, shoulder to hand.
+pv_watchful	CLEAN	CLEAN (finish: the lilac shape behind the stool cannot be named)
+pv_kill_zone	FIX	FIX - The flying quarrel's tail lies on the rear flag post, so it seems nailed there. Move the post clear. - The dead foe lies on its own pale strip of grass and seems to hover. Set it in the field's grass, with a shadow.
+pv_spent_quarrels	FIX	FIX - Nothing looks spent: a full quiver and a sound quarrel. Blunted, split and bloodied quarrels in his hand. - A second arrowhead sticks out under the fist with no shaft of its own. Remove or complete it. - The glove is turned across the forearm, wrist unseen. One line from forearm to fist.
+pv_set_the_pavise	CLEAN	CLEAN [grip]
+pv_arbalest_bolt	FIX	FIX [trigger fist] - Foe's robe narrows to a point and leaves the frame: reads as a ghost's tail. Wide hem, or legs and boots off the ground.
+pv_volley	SERIOUS	SERIOUS - The arm that reaches back for the next bow is broken: a thin strip for an upper arm, then a thick mitten. Draw shoulder, upper arm, elbow, forearm and hand at true width.
+pv_overdraw	FIX	FIX - The front hand stands open beside the stock, holding nothing. Under the stock, fingers round it. - The target mounds end in a hard ruled line (FAULTS 8). Fade them into the grass.
+pv_long_shot	CLEAN	CLEAN [trigger fist]
+pv_hasty_reload	FIX	FIX - Bow's lower limb is cut by the bottom edge. Raise it. - A faint empty triangle lies on the wall behind the falling quarrel. Remove.
+pv_from_the_ashes	CLEAN	CLEAN [trigger fist]
+pv_empty_quiver	FIX	FIX (see imagery) - The marching foes are armless columns stacked into one another. Fewer, spaced, with arms and weapons.
+pv_vow_of_silver	FIX	FIX - The goblet's yellow fill spills out as a square on both sides of its stem. Clip it to the outline.
+pv_patient_aim	CLEAN	CLEAN [trigger fist]
+pv_windlass_turn	RESTAGE	RESTAGE - The same box, drums and pulley as in Windlass hang in empty air, with no bow: cannot be named. Would work: close on the butt of the upright bow, both his hands on the two cranks, cords tight to the string. Restage with Windlass, from another side. - His second fist hangs idle, and a loose jagged shard sits under the drum.
+pv_lantern_quarrel	FIX	FIX [round stub] - Both foes are the colour of the wall, outlines only. Fill solid black, lit on the lantern's side. - The small foe's arm ends in a blunt point with no hand. Draw the hand.
+pv_double_charge	FIX	FIX - The fist lies over one quarrel and holds neither. Finger and thumb round both, or the palm pressing them down. - The arms come in from two different edges: reads as two people (as Tinder). Both from the lower right. - The bow's lower limb is cut by the frame. Move it up.

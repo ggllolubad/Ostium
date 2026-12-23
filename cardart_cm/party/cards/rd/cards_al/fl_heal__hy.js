@@ -6,18 +6,16 @@
 // Anchors: the skin is drawn round the rig's measured far fist (the fist sits in its waist); the jet starts at the
 // nozzle's tip and ends at the rig's own mouth point.
 // Layers: the alchemist -> the skin's strap -> the skin -> his fist over its waist -> his open mouth -> the jet -> drops.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, poly, smooth, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), M4 = require('../parts_al4'), { hy, f, poly, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('fl_heal', { land: [560, 220] });
   P.inkDefs(C);
   const at = [330, 640], scale = 1.16, base = { head: -26, torso: -4 }, o = { at, scale, hide: ['flask'], hand: 'hand_f' };
   const R0 = A.hero(C, base, o), mouth = R0.mouth();
-  const best = A.reach(C, base, 'f', [mouth[0] + 236, mouth[1] - 128], o, { ua: [-90, 60, 4], fa: [-150, 90, 4] });
-  const R = A.hero(C, best.pose, o), fist = R.fist('f');
-  R.put();
+  const fist = [mouth[0] + 176, mouth[1] - 104], R = M4.man(C, base, { at, scale, rot: 2 }, { f: { to: fist, grip: 165, front: true, maxBend: 70, held: C2 => skin(C2) }, n: {} });
   // the skin in its own frame: nozzle tip at the origin, the bag running out along +x; the fist sits at x 122
   const th = -15, k = 1.0, GX = 122, rot = th * Math.PI / 180, toC = q => [fist[0] + ((q[0] - GX) * Math.cos(rot) - q[1] * Math.sin(rot)) * k, fist[1] + ((q[0] - GX) * Math.sin(rot) + q[1] * Math.cos(rot)) * k];
-  A.inImg(C, [GX, 0], fist, th, k, C2 => {
+  const skin = C => A.inImg(C, [GX, 0], fist, th, k, C2 => {
     // its carrying strap, hanging slack under it from the far end to the neck
     C2.raw(`<path d="M292,20C300,120 200,170 150,150C104,132 78,80 70,26" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M292,20C300,120 200,170 150,150C104,132 78,80 70,26" fill="none" stroke="#6a4426" stroke-width="4.5" stroke-linecap="round"/><path d="M292,20C300,120 200,170 150,150" fill="none" stroke="#c89a62" stroke-width="1.2" opacity="0.7"/>`);
     // the bag: nipped in at x 122 where the fist has it, a small fat bulge on the nozzle side, the belly beyond
@@ -32,7 +30,7 @@ module.exports = () => {
     A.vol(C2, smooth([[36, -15], [50, -16], [52, 16], [38, 15]], true, 0.4), '#6a4426', '#2a160a', { w: 2.8, hatch: 0.2 });
     C2.raw(`<path d="M41,-13L41,13M46,-14L46,14" stroke="#c89a62" stroke-width="1.2" opacity="0.7"/><ellipse cx="0" cy="0" rx="2.6" ry="5" fill="#2a0806" stroke="${INK}" stroke-width="1.8"/>`);
   });
-  R.over(['hand_f']);
+  R.put();
   // his open mouth, in the rig's own mouth point
   C.raw(`<ellipse cx="${f(mouth[0] - 2)}" cy="${f(mouth[1] + 2)}" rx="8" ry="10.5" transform="rotate(-20 ${f(mouth[0])} ${f(mouth[1])})" fill="#2a0806" stroke="${INK}" stroke-width="2"/><ellipse cx="${f(mouth[0] - 2)}" cy="${f(mouth[1] + 7)}" rx="4.6" ry="3.2" fill="#8a2a24"/>`);
   // the jet: out of the nozzle along its line, falling in an arc into the mouth
