@@ -7,7 +7,7 @@
 #include "people.h"
 #include "more.h"
 void build() {
-  camera({-.52f, 1.74f, -1.80f}, {.05f, 1.07f, .25f}, 49); sun({-.62f, .72f, -.62f}, 1.35f, 9); lamp({.52f, .60f, -.12f}, 0xffb468, 2.6f, 2.8f, 1, 5); look("\"sun\":\"#a9c8c8\",\"sunk\":1.3,\"near\":1.9,\"amb\":\"#30454a\",\"ambk\":0.55,\"air\":\"#142629\",\"airz\":[2.4,5.5],\"airk\":0.7,\"fill\":\"#5f8488\",\"fillk\":0.25,\"bg\":\"#081012\",\"sheen\":0.75");
+  camera({-.52f, 1.74f, -1.80f}, {.05f, 1.07f, .25f}, 49); sun({-.62f, .72f, -.62f}, 1.35f, 9); lamp({.52f, .60f, -.12f}, 0xffb468, 2.6f, 2.8f, 1, 5); lamp({-.62f, 1.78f, -.95f}, 0xa9ccc8, 1.5f, 2.6f, 1, 7); look("\"sun\":\"#a9c8c8\",\"sunk\":1.3,\"near\":1.9,\"amb\":\"#30454a\",\"ambk\":0.55,\"air\":\"#142629\",\"airz\":[2.4,5.5],\"airk\":0.7,\"fill\":\"#5f8488\",\"fillk\":0.25,\"bg\":\"#081012\",\"sheen\":0.75");
   Mat st = mat(STONE, 0x4a5552, 0x6b7268, .45f, 26), sa = mat(STONE, 0x6f776c, 0x8f9382, .4f, 24), blk = mat(PLAIN, 0x050608, 0x0a0b10, 1, 120);
   auto tide = [](Sf &s) { float y = s.p.y + .10f * ns(s.p * 3.f); barnacleOn(s, .75f * ss(.95f, .55f, y) * ss(-.4f, .4f, ns(s.p * 3.f))); mossOn(s, .15f + .5f * ss(.9f, .3f, y), 0x2f4030); s.al = s.al * mixf(1, .78f, ss(1.5f, 1.2f, y)); };
   // the wall, the niche with its shell hood, and the step

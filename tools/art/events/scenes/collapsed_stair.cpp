@@ -1,6 +1,6 @@
 // A Collapsed Stair (any world). "The way down is choked with rubble. You can dig, or you can find another way in the dark."
-// We are on the stair, our lantern set down on the tread before us. The vault has come in: ribs, bosses and wall stones have slid down
-// and wedged between the walls, and dust still hangs. Low on the left somebody was under it: an arm to the elbow, a cup out of reach.
+// We are on the stair. The one who dug here last has left a lantern burning on the fall. The vault has come in: ribs, bosses and wall stones have slid down
+// and wedged between the walls, and dust still hangs. He is still with it: an arm to the elbow, the hand a few inches from the light.
 // High on the right, under a slab that has jammed, is the other way: a black gap with a cold breath in it, and a rag on its edge.
 #include "kit.h"
 #include "build.h"
@@ -9,7 +9,7 @@
 static const float RUN = .34f, RISE = .20f, W2 = 1.12f;
 static float stepY(float z) { return -RISE * floorf(z / RUN); }
 void build() {
-  camera({-.16f, 1.22f, -.42f}, {.03f, -.02f, 1.75f}, 62); lamp({-.36f, -.085f, .62f}, 0xffb765, 7.0f, 6.5f, 1, 5); lamp({-.30f, .9f, .1f}, 0xffa858, .9f, 5, 0); lamp({.4f, 1.6f, -2.0f}, 0x7f96a8, .55f, 7, 0); look("\"near\":2.3,\"amb\":\"#2a323a\",\"ambk\":0.55,\"air\":\"#0d1014\",\"airz\":[3.2,6.5],\"airk\":0.7,\"fill\":\"#55646f\",\"fillk\":0.2,\"bg\":\"#050506\"");
+  camera({-.16f, 1.22f, -.42f}, {.03f, -.02f, 1.75f}, 62); lamp({-.12f, .045f, 1.66f}, 0xffb765, 5.0f, 5.0f, 1, 5); lamp({-.40f, 1.0f, -.2f}, 0xffa858, 1.7f, 5, 1, 6); lamp({.4f, 1.6f, -2.0f}, 0x7f96a8, .55f, 7, 0); look("\"near\":2.3,\"amb\":\"#2a323a\",\"ambk\":0.55,\"air\":\"#0d1014\",\"airz\":[3.2,6.5],\"airk\":0.7,\"fill\":\"#55646f\",\"fillk\":0.2,\"bg\":\"#050506\"");
   air(1.2f, 5.0f, [](v3 p) { float a = .5f + .5f * ns(p * 1.6f) + .4f * ns(p * 4.f); return .03f * a + .07f * sat(a) * expf(-sq((p.z - 1.9f) / .6f)); });
   Mat st = mat(STONE, 0x54524c, 0x736e62, .15f), dress = mat(STONE, 0x6a665a, 0x86806e, .12f);
   // the stair, going down away from us, each tread hollowed by feet
@@ -29,12 +29,12 @@ void build() {
   at({.40f, -.12f, 1.44f}, turn(-24, 50, 16), [&] { add({0, 0, -.02f}, .22f, dress, [](v3 p) { float r = len2(p.x, p.y), a = atan2f(p.y, p.x); return smax(fabsf(p.z - .05f) - .06f, r - .165f - .010f * cosf(a * 8), .012f); }); Person P; P.s = .92f; P.hd = V(0, 0, .02f); P.Rh = facing(V(0, 0, -1)); P.Rc = P.Rh; P.nck = P.hd - V(0, .14f, 0); Face F; F.open = 0; F.age = .2f; F.stubble = 0; F.brow = .3f; F.ears = false; head(P, F, dress); });
   // the timbers they had shored it with
   board({-.95f, -.62f, 1.30f}, {.10f, .98f, 2.10f}, .13f, .11f, OLDWOOD()); board({.05f, -.78f, 1.22f}, {.98f, .30f, 1.95f}, .12f, .10f, OLDWOOD());
-  // ---- who was under it
-  { Person P; P.s = 1; Mat sk = mat(SKIN, 0x7d7468, 0x94897a, .2f), wool = mat(CLOTH, 0x4a3f36, 0x332c27, .05f); P.wr[0] = V(-.36f, stepY(1.05f) + .048f, 1.03f); P.el[0] = V(-.52f, stepY(1.2f) + .155f, 1.30f); P.sh[0] = V(-.60f, -.42f, 1.60f); P.Rn[0] = facing(V(.42f, -.10f, -1), V(.05f, 1, 0)); P.hs[0] = RELAX; bareArm(P, 0, sk, -.003f); hand(P, 0, sk, RELAX, .0004f, 0x5a5044, 8).paint; sleeve(P, 0, wool, .016f, .03f, .74f).paint = [](Sf &s) { grime(s, .7f, 0x8a8474); bloodOn(s, .55f * ss(1.2f, 1.42f, s.p.z)); }; }
-  at({-.14f, stepY(.80f) + .036f, .80f}, turn(30, 0, 84), [&] { turned({{.0f, 0}, {.030f, .003f}, {.036f, .045f}, {.034f, .075f}, {.038f, .085f}}, .0025f, mat(IRON, 0x767c7e, 0x5c4030, 1, 40)); });
+  // ---- the one who dug here
+  { Person P; P.s = 1; Mat sk = mat(SKIN, 0x7d7468, 0x94897a, .2f), wool = mat(CLOTH, 0x4a3f36, 0x332c27, .05f); P.wr[0] = V(.135f, .000f, 1.60f); P.el[0] = V(.37f, .075f, 1.72f); P.sh[0] = V(.60f, .10f, 1.92f); P.Rn[0] = facing(V(-1, -.12f, -.30f), V(-.05f, 1, -.25f)); P.hs[0] = RELAX; bareArm(P, 0, sk, -.003f); hand(P, 0, sk, RELAX, .0004f, 0x5a5044, 8).paint; sleeve(P, 0, wool, .016f, .03f, .74f).paint = [](Sf &s) { grime(s, .7f, 0x8a8474); bloodOn(s, .50f * ss(.30f, .46f, s.p.x)); }; }
+  at({-.10f, stepY(.60f) + .036f, .60f}, turn(30, 0, 84), [&] { turned({{.0f, 0}, {.030f, .003f}, {.036f, .045f}, {.034f, .075f}, {.038f, .085f}}, .0025f, mat(IRON, 0x767c7e, 0x5c4030, 1, 40)); });
   // the rag on the edge of the gap: somebody went through
   { Obj &o = add({.12f, .40f, 1.90f}, .24f, mat(CLOTH, 0x6a2a24, 0x44201c, .05f), [](v3 p) { v3 q = p - V(.12f, .52f, 1.92f); float y = -q.y, f = .018f * sinf(q.x * 46 + 9 * y) * sat(y * 8); return fmaxf(fabsf(q.z + .02f - f + .10f * y) - .0035f, fmaxf(fabsf(q.x - .02f * sinf(y * 20)) - .055f + .10f * y + .010f * ns(V(q.x * 40, y * 40, 0)), fmaxf(-y, y - .20f + .03f * ns(V(q.x * 60, 0, 0))))); }); o.k = .5f; }
-  // ---- our lantern, on the tread
-  at({-.36f, stepY(.60f) + .345f, .62f}, yaw(20), [&] { lantern(1.0f, true); });
+  // ---- the lantern
+  at({-.12f, -.045f + .345f, 1.70f}, turn(20, 0, 3), [&] { lantern(1.0f, true); });
 }
 #include "main.h"

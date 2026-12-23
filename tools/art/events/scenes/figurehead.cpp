@@ -27,7 +27,7 @@ void build() {
     chain(hang_({-1.5f, 3.42f, -.02f}, {stemX(2.2f) + .1f, 2.45f, -.3f}, .12f), .016f);
     icicles({.9f, 2.86f, -.1f}, {-2.2f, 3.66f, -.1f}, 16, .42f, .020f, 4); icicles({.0f, 2.98f, -.32f}, {1.9f, 3.0f, -1.12f}, 15, .34f, .018f, 7);
     // ---- her. She faces along the ship's way (-X): bigger than life
-    const float S = 1.42f; at({-.36f, .40f, 0}, facing(V(-1, 0, 0)), [&] { Pose q = stand(); q.s = S; q.pel = V(0, 1.10f, .02f); q.lean = 15; q.bend = -10; q.nod = 20; q.turnH = 14; q.tilt = -4; Person P0 = solve(q); q.hand[0] = P0.cst + mul(P0.Rc, V(-.05f, .05f, .215f)) * S; q.hand[1] = P0.cst + mul(P0.Rc, V(.055f, .115f, .200f)) * S; q.fing[0] = V(-1, .45f, .02f); q.fing[1] = V(1, .42f, .02f); q.back[0] = V(.1f, .35f, 1); q.back[1] = V(-.1f, .35f, 1); q.hs[0] = q.hs[1] = OPEN; q.elb[0] = V(1, -1.0f, .05f); q.elb[1] = V(-1, -1.0f, .05f); for (int i : {0, 1}) q.foot[i] = V(i ? -.06f : .06f, .52f, -.95f), q.kne[i] = V(0, .1f, 1); Person P = solve(q);
+    const float S = 1.42f; at({-.36f, .40f, 0}, facing(V(-1, 0, 0)), [&] { Pose q = stand(); q.s = S; q.pel = V(0, 1.10f, .02f); q.lean = 15; q.bend = -10; q.nod = 20; q.turnH = 14; q.tilt = -4; Person P0 = solve(q); q.hand[0] = P0.cst + mul(P0.Rc, V(-.022f, .030f, .218f)) * S; q.hand[1] = P0.cst + mul(P0.Rc, V(.030f, .085f, .198f)) * S; q.fing[0] = V(-.66f, .80f, .0f); q.fing[1] = V(.66f, .78f, .0f); q.back[0] = V(.1f, .35f, 1); q.back[1] = V(-.1f, .35f, 1); q.hs[0] = q.hs[1] = OPEN; q.elb[0] = V(1, -1.0f, .05f); q.elb[1] = V(-1, -1.0f, .05f); for (int i : {0, 1}) q.foot[i] = V(i ? -.06f : .06f, .52f, -.95f), q.kne[i] = V(0, .1f, 1); Person P = solve(q);
       Face F; F.age = .22f; F.open = .16f; F.brow = -.8f; F.gaunt = .15f; F.stubble = 0; F.nose = .8f; F.jaw = .8f; F.wide = .97f; F.brows = 0x4a3420; F.smile = -.25f; Mat sk = oak; sk.k = WOOD;
       auto old = [](Sf &s) { frostOn(s, .15f); };
       { Obj &h = head(P, F, sk); auto pf = h.paint; h.paint = [=](Sf &s) { pf(s); s.al = s.al * .97f; frostOn(s, .06f); }; }
@@ -42,7 +42,7 @@ void build() {
     });
   });
   // the tears that fell
-  for (int i = 0; i < 54; i++) { float a = 6.28f * h1(i, 1), r = .62f * powf(h1(i, 2), .8f), R = .019f + .022f * sq(h1(i, 3)), x = -.46f + cosf(a) * r * 1.1f, z = -.40f + sinf(a) * r * .8f; pebble({x, iceH(x, z) + R * .75f, z}, R, mat(PLAIN, 0xc9d4d4, 0xf0f2ec, 1, 40), .96f); }
+  for (int i = 0; i < 54; i++) { float a = 6.28f * h1(i, 1), r = .62f * powf(h1(i, 2), .8f), R = .015f + .020f * sq(h1(i, 3)), x = -.46f + cosf(a) * r * 1.1f, z = -.40f + sinf(a) * r * .8f; pebble({x, iceH(x, z) + R * .75f, z}, R, mat(PLAIN, 0xc9d4d4, 0xf0f2ec, 1, 40), .92f); }
   // the rest of the fleet, dead in the white
   for (int k = 0; k < 4; k++) { float x = -9.f + 5.2f * k, z = 15 + 4 * h1(k, 9); at({x, 0, z}, turn(25 * k - 30, 0, 6 * (h1(k, 5) - .5f) * 2), [&] { add({0, 1, 0}, 4.2f, dark, [](v3 p) { return smax(ell(p - V(0, 1.6f, 0), V(3.8f, 2.2f, 1.2f)), p.y - 1.9f - .05f * sq(p.x), .05f); }); for (float m : {-1.6f, .9f}) { pole({m, 1.5f, 0}, {m + .1f, 7.2f - m, 0}, .11f, .05f, dark); pole({m - 1.3f, 5.0f, 0}, {m + 1.4f, 5.2f, .2f}, .05f, .04f, dark); for (int i = -2; i <= 2; i++) if (i) rod({m + .05f, 6.6f - m, 0}, {m + i * .7f, 1.9f, .6f}, .012f, dark); } }); }
 }

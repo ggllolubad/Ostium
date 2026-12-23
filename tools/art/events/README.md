@@ -6,9 +6,11 @@ things stand on things, one light casts every shadow. The old way (plate.js, pro
     kit2/kit.h                 numbers, noise, shapes, at() / add(), camera, lights, thick air
     kit2/stuff.h               materials (WOOD STONE IRON CLOTH SKIN BONE ICE WATER ...) and what happens to them: bloodOn grime soak frostOn mossOn charOnS barnacleOn
     kit2/people.h              people: poses, faces, hands, hair, clothes, shrouds
-    kit2/build.h, more.h       boards, ropes, chains, casks, wheels, walls, flags, rubble, candles, icicles | skulls, whole skeletons, lanterns, books, swords, coins, weed
+    kit2/build.h, more.h       boards, ropes, chains, casks, wheels, walls, flags, rubble, candles, icicles | skulls, whole skeletons, lanterns, books, swords, coins, weed, frost needles, drawn words
     kit2/ev <scene> <scale> [x0 y0 x1 y1]    build, march, ink. Scale 1 = 600x540 (as players see it). Draft at .6, look closely at 2 with a crop
-    kit2/final <scene>...      the game's file (1500x1350) into assets/art/events
+    kit2/final <scene>...      the game's file (1200x1080: 4K exact) into assets/art/events. 2 to 5 minutes
+    kit2/prof <scene>          which things in it eat the time
+    scenes/<world>.h           what a world is made of: its stone, its sky, its trees. Read it before drawing there
 
 ## Compose first (write it in the header)
 1. Read title, text, options and "after" lines in data/run.json. Pick **one moment**, the second something turns: she reaches the lattice, he looks up.
@@ -33,4 +35,14 @@ things stand on things, one light casts every shadow. The old way (plate.js, pro
 ## Look
 `look("\"near\":1.9,...")` sets the ink: `near` = distance (m) of the subject, where lines have full weight; `amb`/`ambk` colour and strength of the dark; `air`, `airz` [from, to], `airk` = what distance fades to; `sun`, `fill`, `fillk`, `sheen`, `vig`, `expose`.
 Look at every draft: at 600x540, then faces, hands and joins at scale 2 with a crop. Ask of each thing: what is it, what holds it, could it be something else? Two to four passes. Models: figurehead, bone_scribe, abbess_ghost.
-Drafts take 10 to 40 s; a final 5 to 10 minutes. Keep bounding balls tight and put noise behind an early return (`if (d > .06f) return d;`): that is all the speed there is.
+Drafts at .45 take 10 to 40 s. Keep bounding balls tight and put noise behind an early return (`if (d > .06f) return d;`). A shape must never claim more room than there is
+(a step in its value, a missing side): square blocks or specks in the picture mean one does.
+
+## What went wrong most often
+- A **lit lantern** throws its own bars over everything: set `shad = false` on its parts and put the lamp a hand's breadth from it.
+- `frostOn` above .08 on clothes makes camouflage; every upward face takes it. Skin: tint it blue instead.
+- `board`: `up` is the way its broad side lies. A slat lying flat along X needs `{0, 0, 1}`.
+- The sky is a ball 54 m across and rays stop at 60: a far ship stands at 35 to 45 m, scaled down. `seaAt` bends the water up to the horizon.
+- A head turned more than 60 degrees from the camera shows a hood. Check which side is lit before you turn it.
+- An arm that comes straight from the eye is a black ball: bring it in from the side.
+- Look at the full-size file, not only the draft: knots at the wrong place, balloon folds and doubled cloth show only there.

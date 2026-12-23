@@ -1,0 +1,17 @@
+// what the Plague Barrow is made of: earth fast stone laid dry, one great slab over another, roots through the roof, rime where breath would settle
+#pragma once
+#include "kit.h"
+#include "build.h"
+#include "people.h"
+#include "more.h"
+static Mat BSTONE() { return mat(STONE, 0x4a463e, 0x6e6858, .15f, 20); }
+static Mat EARTH() { return mat(MUD, 0x3a3027, 0x564839, .15f, 16); }
+static void lichen(Sf &s, float k) { Vo c = voro(s.p * 7.f + V(ns(s.p * 9.f), ns(s.p * 9.f + V(9, 0, 0)), 0) * .35f); float f = ss(.40f, .28f, c.a + .12f * ns(s.p * 30.f)) * (c.r > 1 - k); s.al = mix3(s.al, c.r > 1 - k * .3f ? hex(0x9a8a4a) : hex(0x7f8a78), .6f * f); }
+// a wall of field stones laid dry: local X-Y, looking -Z. hole(x, y) > 0 inside an opening
+static Obj &drystone(float w, float h, float thick = .4f, std::function<float(float, float)> hole = nullptr, float L = .30f, float T = .15f) { float sd = NSEED; auto cell = [=](v3 p) { return voro(V(p.x / L + .3f * ns(V(p.x * 2, p.y * 2, sd)), p.y / T + .25f * ns(V(p.x * 2.3f, p.y * 2.3f, sd + 5)), sd)); }; Obj &o = add({0, h * .5f, thick * .5f}, len(V(w * .5f, h * .5f, thick * .5f)) + .1f, BSTONE(), [=](v3 p) { float d = box(p - V(0, h * .5f, thick * .5f), V(w * .5f, h * .5f, thick * .5f), .01f); if (hole) d = smax(d, hole(p.x, p.y), .02f); if (d > .12f) return d - .06f; Vo c = cell(p); float e = c.b - c.a; return d - .055f * ss(.0f, .45f, e) * (.5f + .7f * c.r) + .030f - .006f * ns(p * 9.f) - (PX < .004f ? .0025f * ns(p * 30.f) : 0); }); o.k = .6f; o.paint = [=](Sf &s) { v3 p = toL(s.o->T, s.p); Vo c = cell(p); float e = c.b - c.a; s.al = s.al * (.72f + .55f * h1((int)(c.r * 9973))) * mixf(.35f, 1, ss(.02f, .16f, e)); s.ln = fmaxf(s.ln, .8f * ss(.07f, .02f, e)); lichen(s, .18f); frostOn(s, .16f); }; return o; }
+// one great unhewn slab, half sizes hw hh ht
+static Obj &slab(v3 c, v3 h, float rough_ = 1, Mat m = BSTONE()) { float sd = NSEED; Obj &o = add(c, len(h) + .06f, m, [=](v3 p) { v3 q = p - c; float d = box(q, h - V(.02f, .02f, .02f), .03f); if (d > .1f) return d - .03f; return d - rough_ * (.018f * ns(q * 2.6f + V(sd, 0, 0)) + .008f * ns(q * 8.f + V(0, sd, 0)) + .003f * ns(q * 26.f)); }); o.k = .75f; o.paint = [=](Sf &s) { lichen(s, .16f); frostOn(s, .16f); }; return o; }
+// the trodden floor
+static Obj &trod(float bump = 1) { return ground(EARTH(), [=](float x, float z) { return bump * (.030f * ns(V(x * 1.3f, 1, z * 1.3f)) + .012f * ns(V(x * 4, 2, z * 4)) + .004f * ns(V(x * 14, 3, z * 14))); }, .8f); }
+// roots come through the roof: a taproot from a, hair on it
+static void roots(v3 a, float l, int seed, float r = .010f, int n = 4) { Mat m = mat(WOOD, 0x4a3a2a, 0x7a6448, .1f, 18); for (int i = 0; i < n; i++) { std::vector<v3> q; v3 p = a + V(.10f * (h1(i, seed) - .5f), 0, .10f * (h1(i, seed, 1) - .5f)); float L = l * (.35f + .75f * h1(i, seed, 2)); for (int k = 0; k <= 8; k++) { float t = k / 8.f; q.push_back(p + V(.09f * ns(V(i * 7 + seed, t * 3, 1)) * t + .10f * (h1(i, seed, 5) - .5f) * t, -L * t, .08f * ns(V(i * 7 + seed, t * 3, 9)) * t)); } one([&] { for (int k = 0; k < 8; k++) { v3 u = q[k], v = q[k + 1]; float r0 = r * (1 - k / 8.4f), r1 = r * (1 - (k + 1) / 8.4f); add((u + v) * .5f, len(v - u) * .5f + r * 1.5f, m, [=](v3 p) { return cone(p, u, v, r0, r1); }); if (k > 1 && h1(i, k, seed) > .35f) { v3 e = v + V(.09f * (h1(i, k, 3) - .5f), -.05f - .06f * h1(i, k, 4), .09f * (h1(i, k, 6) - .5f)); add((v + e) * .5f, .09f, m, [=](v3 p) { return cone(p, v, e, r1 * .5f, r1 * .12f); }); } } }); } }

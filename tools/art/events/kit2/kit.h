@@ -127,7 +127,7 @@ static std::function<float(v3)> GOBO;                                  // how mu
 static void sun(v3 toLight, float I = 1, float soft = 10) { SUND = nrm(toLight); SUNI = I; SUNK = soft; }
 static void lamp(v3 p, uint32_t c, float I, float reach, int shadows = 1, float soft = 7) { LAMPS.push_back({p, hex(c), I, reach, shadows, soft}); }
 // thick air: steam, smoke, fog, lit dust. d(p): thickness 0..; it is lit by the lamps and the sun
-static std::function<float(v3)> AIR; static float AIR0 = 0, AIR1 = 10; static int AIRSH = 1;
+static std::function<float(v3)> AIR; static float AIR0 = 0, AIR1 = 10; static int AIRSH = 1; static v3 AIRCOL = {1, 1, 1};   /* its own colour: soot and storm cloud are dark */
 static void air(float z0, float z1, std::function<float(v3)> d, int shadows = 1) { AIR = d; AIR0 = z0; AIR1 = z1; AIRSH = shadows; }
 static std::string LOOKJ = "";
 static void look(const char *json) { LOOKJ = json; }                    // ink.py settings for this picture, as JSON members
