@@ -14,7 +14,7 @@ uniform vec2 pano_size = vec2(4775.0, 1244.0);
 uniform vec2 rect_origin = vec2(0.0); // this rect's top-left, in stage px
 uniform vec2 rect_size = vec2(1600.0, 1000.0);
 uniform vec2 eye = vec2(800.0, 600.0); // the view's centre column and horizon, in stage px
-uniform float lift = 0.0;              // the view tilted up by this many stage px (the title looks up into the night sky)
+uniform float lift = 0.0;              // the view tilted up by this many stage px (the title's: scripts/abbey_ring.gd)
 uniform float vignette = 0.7;
 const float SKY_ROW = 0.25;            // how far down the panorama (in its fl) its painted sky starts handing over to the open sky
 // hover: the building whose mask colour is hover_col lifts a little and is ringed in gold (yard_mask.png, pano.py --mask)
@@ -88,7 +88,11 @@ float stars(vec3 d, vec3 fc, float cell, float p, float r, float tw, float seed)
 	vec2 g = (fc.yz * 0.5 + 0.5) * n;
 	vec2 id = floor(g);
 	float h = hash3(vec3(id, fc.x * 17.0 + seed));
-	if (h > p) return 0.0;
+	if (h > p * 1.6) return 0.0;
+	// they gather in rivers and knots, with bare dark between (as the panorama's own do: yard3d/sky.h starfield)
+	vec3 cd = from_face(fc.x, (id + 0.5) / n * 2.0 - 1.0);
+	float k = smoothstep(0.42, 0.68, vnoise(cd * 3.4 + 3.0) * 0.6 + vnoise(cd * 9.0) * 0.4);
+	if (h > p * mix(0.06, 1.6, k * k)) return 0.0;
 	vec2 off = vec2(fract(h * 17.31), fract(h * 91.7)) * 0.7 + 0.15;
 	vec3 sd = from_face(fc.x, (id + off) / n * 2.0 - 1.0);
 	float dpx = length(d - sd) * 760.0;
@@ -96,27 +100,8 @@ float stars(vec3 d, vec3 fc, float cell, float p, float r, float tw, float seed)
 	b *= 1.0 - tw * (0.5 + 0.5 * sin(TIME * (1.3 + fract(h * 7.0) * 2.0) + h * 40.0));
 	return b * smoothstep(r + 0.7, max(r - 0.5, 0.0), dpx);
 }
-// one size of billow: rounded heads crowded together, each its own size
-float puff(vec2 p) {
-	vec2 i = floor(p), f = p - i;
-	float top = 0.0;
-	for (int b = -1; b <= 1; b++) for (int a = -1; a <= 1; a++) {
-		vec2 o = vec2(float(a), float(b));
-		float h = hash3(vec3(i + o, 5.0));
-		vec2 e = o + vec2(h, fract(h * 57.31)) * 0.9 + 0.05 - f;
-		float r = 0.58 + 0.40 * fract(h * 91.7);
-		top = max(top, sqrt(max(0.0, 1.0 - dot(e, e) / (r * r))) * (0.7 + 0.3 * r));
-	}
-	return top;
-}
-// the cloud deck: above 0 inside a bank
-float deck(vec2 p) {
-	float m = fbm(vec3(p * 0.95, 2.0)) - 0.535;
-	if (m < -0.16) return m;
-	return m * 0.9 + (puff(p * 3.1) * 0.60 + puff(p * 7.3 + 4.0) * 0.40 - 0.50) * 0.27;
-}
 // `up`: 0 at the panorama's top edge, 1 well clear of it
-vec3 high_sky(vec3 d, float up, vec3 base, vec2 sp) {
+vec3 high_sky(vec3 d, float up, vec3 base) {
 	vec3 c = base;
 	vec3 fc = to_face(d);
 	// the Milky Way: a band of light along a great circle, crossing the sky from the north-west, mottled, with dark lanes
@@ -126,33 +111,11 @@ vec3 high_sky(vec3 d, float up, vec3 base, vec2 sp) {
 	c += vec3(0.16, 0.16, 0.22) * mw * smoothstep(0.25, 0.75, mott) + vec3(0.03, 0.03, 0.05) * mw;
 	c -= vec3(0.03, 0.03, 0.05) * mw * smoothstep(0.55, 0.7, fbm(d * 9.5 + vec3(5.0)));
 	// stars: dust, then middling ones that twinkle, then a few bright ones
-	float s = stars(d, fc, 11.0, 0.2 + 0.6 * mw, 0.55, 0.0, 0.0) * 0.55 + stars(d, fc, 5.0, 0.5 * mw, 0.45, 0.0, 9.0) * 0.4;
-	s += stars(d, fc, 38.0, 0.32, 0.9, 0.35, 3.0);
-	s += stars(d, fc, 150.0, 0.3, 1.5, 0.15, 6.0) * 1.4;
+	float s = stars(d, fc, 11.0, 0.16 + 0.5 * mw, 0.55, 0.0, 0.0) * 0.55 + stars(d, fc, 5.0, 0.5 * mw, 0.45, 0.0, 9.0) * 0.4;
+	s += stars(d, fc, 38.0, 0.26, 0.9, 0.35, 3.0);
+	s += stars(d, fc, 150.0, 0.26, 1.5, 0.15, 6.0) * 1.4;
 	c += vec3(0.86, 0.88, 0.97) * s * up;   // thinning out toward the panorama's own painted stars
-	// cloud: banks on a flat layer overhead, drifting, in the same hand as the panorama's own (art/abbey_mock/yard3d/sky.h,
-	// 2026-12-22): heaped billows in four flat tones, lit on the side toward the moon, engraved where they are dark
-	if (d.y > 0.0) {
-		vec2 q = d.xz / max(d.y, 0.1);
-		vec2 p = q * 0.8 + vec2(TIME * 0.006, 0.0);
-		float D = deck(p);
-		if (D > -0.01) {
-			float far = length(q);
-			vec2 tm = normalize(vec2(-1.076, 1.98) - q);   // toward the moon, on the layer
-			float L = (D - deck(p + tm * 0.075)) * 5.2;
-			float az = atan(d.x, d.z);
-			float near = exp(-2.2 * abs(atan(sin(az + 0.49), cos(az + 0.49)))) * smoothstep(0.2, 1.4, far);
-			vec3 b = mix(vec3(0.050, 0.062, 0.115), vec3(0.085, 0.108, 0.185), smoothstep(-0.30, 0.02, L));
-			b = mix(b, mix(vec3(0.125, 0.155, 0.245), vec3(0.22, 0.26, 0.38), near), smoothstep(0.09, 0.13, L));
-			b = mix(b, mix(vec3(0.195, 0.235, 0.345), vec3(0.44, 0.49, 0.62), near), smoothstep(0.26, 0.30, L));
-			b = mix(b, mix(vec3(0.27, 0.315, 0.44), vec3(0.72, 0.77, 0.86), near), smoothstep(0.44, 0.48, L));
-			float ht = (sp.x * 0.72 - sp.y) / 4.4 + (vnoise(vec3(sp * 0.035, 3.0)) - 0.5) * 1.3;
-			float w = 0.17 * smoothstep(0.14, -0.22, L);
-			b *= 1.0 - 0.27 * (1.0 - smoothstep(w - 0.08, w + 0.08, abs(fract(ht) - 0.5)));
-			b = mix(b, vec3(0.03, 0.036, 0.075), 0.55 * (1.0 - smoothstep(0.004, 0.014, abs(D - 0.004))) * step(L, 0.3));
-			c = mix(c, b, smoothstep(0.0, 0.012, D) * up * mix(0.96, 0.7, smoothstep(0.7, 1.7, far)));
-		}
-	}
+	// (no cloud up here: the banks are the panorama's own, inked with it; a layer of them worked out per pixel read as shards)
 	return c;
 }
 // 2: the hovered building; 1: something that stands before it (its colour less FRONT, yard3d/bake.py), which is neither lit nor ringed; 0: elsewhere
@@ -182,7 +145,7 @@ void fragment() {
 		sky += vec3(0.067, 0.076, 0.096) * exp(-2.2 * acos(clamp(dot(d, vec3(-0.4287, 0.4078, 0.8062)), -1.0, 1.0)));   // the moon's light in the air
 		vec3 fc = to_face(d);
 		sky += (hash3(vec3(floor(fc.yz * 900.0), fc.x)) - 0.5) * vec3(0.05, 0.04, 0.02) * (1.0 - smoothstep(0.0, 0.6, rise));
-		sky = high_sky(d, smoothstep(0.0, 0.55, rise), sky, sp);
+		sky = high_sky(d, smoothstep(0.0, 0.55, rise), sky);
 		float lum = dot(c, vec3(0.3, 0.5, 0.2));
 		float skyness = v0 < 0.5 ? 1.0 : smoothstep(0.2, 0.13, lum) * smoothstep(-0.015, 0.03, c.b - c.r);
 		if (v0 >= 0.5 && dot(textureLod(mask, vec2(pq.x, v / pano_size.y), 0.0).rgb, vec3(1.0)) > 0.1) skyness = 0.0;   // never through a house (the bell tower's slates are night blue too)

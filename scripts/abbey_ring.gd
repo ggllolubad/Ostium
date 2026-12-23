@@ -33,11 +33,27 @@ const FRICTION := 5.0      # how fast a flung turn settles
 
 var heading := 0.0
 var life: YardLife
-var lift := 0.0: ## the view tilted up, in stage px (the title looks up into the sky; hub.gd _set_pan)
+## The title's view of the yard (1) or the player's own (0), and the way between them (hub.gd _set_pan): the title stands
+## further back with the church whole at right of centre, the moon by its tower and the dark at left for the menu; going in,
+## the view comes forward and down to where the player stands, turning to whatever they last faced (2026-12-23).
+const TITLE_FL := 585.0                        # stage px per radian there: a wider view, so the whole front stands in it
+const TITLE_EYE := Vector2(1085, 716)          # where its straight-ahead falls on the stage (a shifted lens: nothing leans)
+const TITLE_LIFT := 40.0
+const TITLE_HEAD := 0.0349                     # facing the church door
+var view_fl := FL
+var view_eye := Vector2(800, 600)
+var lift := 0.0
+var title := 0.0:
 	set(v):
-		lift = v
+		title = v
+		view_fl = lerpf(FL, TITLE_FL, v)
+		view_eye = Vector2(800, 600).lerp(TITLE_EYE, v)
+		lift = TITLE_LIFT * v
 		if _mat:
-			_mat.set_shader_parameter("lift", v)
+			_push()
+## the way the view looks: the player's heading, or the title's
+func view_heading() -> float:
+	return lerp_angle(heading, TITLE_HEAD, title)
 var _vel := 0.0
 var _drag := false
 var _rect: ColorRect
@@ -88,7 +104,6 @@ func _ready() -> void:
 	var split: Dictionary = meta.get("split", {})
 	_mat.set_shader_parameter("pano_size", Vector2(float(meta.get("width", tex.get_width())), float(meta.get("height", tex.get_height()))))
 	_mat.set_shader_parameter("pano_pad", float(split.get("pad", 8)))
-	_mat.set_shader_parameter("fl", FL)
 	_rect.material = _mat
 	add_child(_rect)
 	_rect.position = Vector2.ZERO
@@ -215,7 +230,10 @@ func set_heading(h: float) -> void:
 	_push()
 
 func _push() -> void:
-	_mat.set_shader_parameter("heading", heading)
+	_mat.set_shader_parameter("heading", view_heading())
+	_mat.set_shader_parameter("fl", view_fl)
+	_mat.set_shader_parameter("eye", view_eye)
+	_mat.set_shader_parameter("lift", lift)
 	_mat.set_shader_parameter("rect_origin", _rect.position)
 	_mat.set_shader_parameter("rect_size", _rect.size)
 
