@@ -77,6 +77,7 @@ function galleryRats() {
   put(13, 'run', 482, 786, 50, { c: COATS.black, sear: true, fire: true, stub: true, nod: 0.05 }); put(14, 'eat', 372, 788, 40, { c: COATS.brown, gut: true, fat: 1.2, stub: true });
   put(7, 'lunge', 188, 789, 58, { c: COATS.brown, mir: true, mange: [[1.6, 0.25, 8]], snout: true }); put(5, 'lunge', 420, 789, 72, { c: COATS.black, hackle: true, sear: true, stub: true, scar: true, snout: true });
   f.bone('root'); for (let i = 0; i < 12; i++) f.flat(ell([50 + i * 44 + f.r() * 16, 786 + (i % 3) * 2], 2.2 + f.r() * 1.8, 1.5, f.r(), 6), i % 3 ? '#140d08' : i % 2 ? '#a47c48' : SUL.c, { op: 0.9 });
-  return f;
+  // each rat asks for its bone several times over; without this a mirrored one's group opened in one layer and closed in another (broken SVG)
+  return require('./kit_foe3').tidy(f);
 }
 module.exports = { heroes: [{ key: 'gallery_rats', name: 'Gallery Rats', tier: 'small', w: 600, h: 820, flip: true, build: galleryRats }] };
