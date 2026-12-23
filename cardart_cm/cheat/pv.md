@@ -236,3 +236,14 @@ party/cards/rd/parts_pv.js (`A`) unless another file is named. The previous long
 - `V.spoilt` (a used quarrel: blunt, split, bloody, snapped, rust), `V.run` (thin blood), `V.oneFire`, `V.brokenWard`, `V.fadeEdge` / G.soft for a far edge, `V.withRaw` (change or leave out one stroke of a place without copying it), `V.bail` for Z.pailAt.
 - mix() needs six-digit colours: '#fff' comes out black. body() on small shapes: k 0.3, or it goes black. A nested filter="url(#fig)" on a thing inside his group gives it a second thick outline.
 - PLACES used: innYard (quick_quarrel), gableWindow (steady_hands), camp2 (cranequin), wetLane (spent_quarrels).
+
+## 18. Repairs after m49 and the next fourteen, 2026-12-22 night: parts_pv6.js (Q6)
+- `Q6.stuck(C, hole, u, { L, out, w, k, runs })`: a bolt standing in a body, the torn wound OVER the shaft's end; put the hole 25-50 px inside the outline or the blood hangs in the air. `Q6.planted` / `heap` / `tuft`: bolts in the ground with earth and grass over the foot. Check every hit after the last move: at the foe's mouth it is a pipe.
+- `Q6.silver` (Z.silverBolt at any size), `char` (scorched page at a fire's foot), `wisp` (thin broken smoke), `fling` (one fan of stretched drops off a sprinkler), `saint` (hooded statue), `barrel`, `bright(C, fn)` (a glove lighter before a dark wall), `breach` (walls broken course by course, clear: no fire behind him).
+- Fire on a hand or sleeve: `G.fire` BEFORE the arm, its foot hidden behind it. oneFire laid over the fist = a paper crown; two licks on the knuckles = eyes.
+- A second pass over a stone, shield or table: rim it dark (`lit.rim` '#5a4c38', or dx 0, dy 0) and clip it to where it is needed: the pale rim breaks into beads and scraps. A scrap of sky between stock and arm: a dark patch BEFORE man().put().
+- Windlass before his body: turn 285-292 shows the near crank; the far one then stands at his mouth: clip W.far below the chin. Box, cords and drums once more over the cape (top).
+- A bow on a floor: leave out '#4c5258' (its trigger lever lies beside it like a loose stick). Loose rim ends under a foe's hood: a black patch before the table.
+- A book: Z.book3 turned to him on a palm (hand 'under'), quill in 'pinch', the feather's top below his chin.
+- Bow drawn far past the nut (deep_draw): G.bow { nutAt: 1.62, draw: 1.36 } and your own nut and rack in front. A lashed red pad = a roast: green.
+- PLACES used: jettyDown (deep_draw), tiltyard (cranequin_drill), oakHide (patient_hunter), quarry (siege_quarrel), joinerShop (steady_the_stock).

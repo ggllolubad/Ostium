@@ -34,3 +34,16 @@ du_deep_cut
 du_catch_the_rhythm
 du_open_the_vein
 bm_mend_the_haft
+al_black_bile
+al_fen_water
+bm_over_the_shoulder
+du_duellists_eye
+bw_keep_the_back_rank
+al_brine_splash
+bm_vow_of_the_line
+du_turn_the_parry
+al_lance_the_boil
+du_drag_to_the_block
+bw_aegis_of_the_door
+du_cupping_glass
+al_miasma_jar

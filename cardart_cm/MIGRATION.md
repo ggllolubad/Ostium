@@ -1,4 +1,4 @@
-# Card-art redraw: start a new chat here (updated 2026-12-22, 23:05)
+# Card-art redraw: start a new chat here (updated 2026-12-22, 23:10)
 
 ## Paste this as the first message of the new chat
 > Continue the Ostium card art through the night: work without stopping until 8:00 a.m. Pacific, and do not wait for me. Set up the workspace from the `cardart-workspace` branch of ggllolubad/ostium (its README.md), then read cardart_cm/MIGRATION.md down to the end of section 0000 and the last 50 lines of cardart_cm/sheets/for_cole.md, and follow its NIGHT QUEUE.
@@ -9,7 +9,7 @@
 2. **Line B, Vessel:** his arms, girdle, thumb and sleeve stub at the source first, then `ve_pictures.md` groups A to H (85), `ve_repairs.md` (18). Brief: `brief_ve.md`.
 3. **Line C, Oracle, then Alchemist:** her arms at the source first (`or_repairs.md` says how), then `or_pictures.md` A to C (30), `or_repairs.md` (72), `al_pictures.md` (20), `al_repairs4.md` (45).
 4. **Line D, World and Shared:** `wo_pictures.md` (60, a world at a time), `sh_pictures.md` (49).
-5. **Between them, small jobs:** `m51_repairs.md` (13 Pursuivant), `m52_repairs.md`, `bw_scourge.md`, `newhero_look.md`, what is left of `pv_repairs.md`, `hx_repairs.md` "ALL (after m38)", `hx_live.md` ROUND 2, live_repairs 9, 11, 15, 18, 21, 24, blank backgrounds.
+5. **Between them, small jobs, first of all `last_round.md`** (62 cards drawn, not yet reviewed), `m54_repairs.md` (5 left; m52 is otherwise done), al_quicklime (`bw_scourge.md`, last line), `m51_repairs.md` (13 Pursuivant), `newhero_look.md`, `hx_repairs.md` "ALL (after m38)", `hx_live.md` ROUND 2, live_repairs 9, 11, 15, 18, 21, 24, blank backgrounds.
 6. **When the lists are empty:** render every finished card with the new heroes, look at each (`newhero_look.md`), then a last blind look over all 1,057.
 A builder takes 8 to 10 cards a round and its own parts file; retire it near 600,000 tokens and start a fresh one with the same brief. Copy `brief_ve.md` for a hero without a brief.
 **Staying awake:** never end a turn while no helper is running. Before a turn ends with helpers at work, set a check-in in this chat for 25 minutes later (send_later), so a lost message cannot stop the night. Save the branch after every round. The container may be lost: only what is on the branch survives (renders do not travel).
@@ -53,10 +53,10 @@ A builder takes 8 to 10 cards a round and its own parts file; retire it near 600
 **Live:** Bulwark, Billman, Duelist complete; 45 more repaired older cards (group 3, build 51259903870 passed). 1,057 cards, 0 faults in artcheck.
 **Clean, not shipped:** `sheets/live_clean.txt` (older cards), `sheets/hx_clean.txt`, `sheets/hx_wait_face.txt` (hers; face A2 is in now: look, then clean). Their renders did not travel: render again before shipping.
 **Picture tables, all decided:** el, ve, or, al, sh (shared, afflictions, tokens), wo (world). Nothing is left without a picture.
-**State of the last helpers of the old chat:** see the end of sheets/for_cole.md.
+**State of the last helpers of the old chat:** all finished and saved; nothing was half done.
 **The new Duelist is a bearded man** (pony tail, red sash). Old hand-drawn close-ups show a woman: mend them.
 **At the end:** renders again for the shared cleaver and hand; last look over all 1,057.
-**How a round goes:** builder reports -> I look at every card full size (`sheets/two.py`) -> `sheets/audit/blind.py mNN B:id ...` (next free: m54) -> strict reviewer who saw no source -> faults to the builder -> clean ids to live_clean -> ship about 40 to 60 at once (steps: README, `ship.py`, `mkimport.py`, `artcheck.py`, Patch-Note trailer, push to living-ink, both builds must pass).
+**How a round goes:** builder reports -> I look at every card full size (`sheets/two.py`) -> `sheets/audit/blind.py mNN B:id ...` (next free: m55) -> strict reviewer who saw no source -> faults to the builder -> clean ids to live_clean -> ship about 40 to 60 at once (steps: README, `ship.py`, `mkimport.py`, `artcheck.py`, Patch-Note trailer, push to living-ink, both builds must pass).
 **Do not:** let helpers write through symlinks into the game repo; edit party/dirAC2.js as if it were the game's (here it is a real file with the new head).
 
 ### Before that

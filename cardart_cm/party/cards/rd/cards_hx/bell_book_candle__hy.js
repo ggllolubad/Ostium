@@ -8,6 +8,7 @@ module.exports = () => {
   C.raw(`<ellipse cx="${f(e[0][0])}" cy="${f(e[0][1])}" rx="9" ry="8" fill="#1c1416" stroke="#6a5a58" stroke-width="2"/>`); PV.halo(C, e[1], 26, 0.5, '#ffb060'); C.raw(`<ellipse cx="${f(e[1][0])}" cy="${f(e[1][1] + 1)}" rx="7" ry="4.4" fill="#ff9a48"/><ellipse cx="${f(e[1][0])}" cy="${f(e[1][1] + 1)}" rx="3" ry="2" fill="#ffe8b0"/>`); PV.steamJet(C, [e[0], [e[0][0] - 8, e[0][1] - 40], [e[0][0] + 10, e[0][1] - 90]], 5, 16, { op: 0.5, seed: 4 });
   const gF = [410, 150], gN = [318, 128], o = { at: [160, 560], scale: 1.5, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 14, head: 10 }, o, { n: [300, 496], f: [494, 216] }); K.lit(C, () => R.draw(), { dx: 8, dy: 3, rim: '#ffd8a0' });
   X.tableTop(C, 488, 566, { col: ['#5a5248', '#c8b898', '#5e564c'] });
+  C.raw('<rect x="-10" y="598" width="1140" height="30" fill="#2c2620"/>');
   // bell
   C.raw('<ellipse cx="776" cy="530" rx="84" ry="13" fill="#000" opacity="0.5" filter="url(#soft)"/>'); X.greatBell(C, [776, 424], 100, 62, 0, { e: 0.16, lx: -1 }); A.tube(C, [[776, 412], [776, 384], [776, 352]], 20, 26, { col: '#6a4228', dark: '#1c0e06', lite: '#d89a68', w: 4 });
   // book

@@ -780,3 +780,4 @@ pv_siege_engine f 1.6 hf 880,369 tr 646,370 nose 190,304 tips 353,475 450,157
 pv_patient_hunter rn 1.5 rf 1.7 FL 539 kn 663,419 fn 673,543 head 694,78,845,227
 pv_accusing_shot d 0.3 df 2.4 deg 25 m 355,188
 pv_ordeal_by_water f 7.5 n 2.6
+eq [[465.3391451649401,471.86500598153145],[147.33914516494008,567.8650059815315]]
