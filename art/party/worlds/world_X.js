@@ -1398,14 +1398,14 @@ function hiveQueen() {
 
 module.exports = {
   heroes: [
-    { key: 'hive_queen', name: 'The Hive Queen', tier: 'ruler', w: 1600, h: 1600, flip: true, build: hiveQueen },
-    { key: 'mantis_duelist', name: 'Mantis Duelist', tier: 'elite', w: 1100, h: 1400, flip: true, build: mantisDuelist },
-    { key: 'brood_mother', name: 'Brood Mother', tier: 'elite', w: 1100, h: 1400, flip: true, build: broodMother },
-    { key: 'venom_spider', name: 'Venom Spider', tier: 'large', w: 900, h: 1100, flip: true, build: venomSpider },
-    { key: 'puppet_host', name: 'Puppet Host', tier: 'human', w: 600, h: 820, flip: true, build: puppetHost },
-    { key: 'galvanic_beetle', name: 'Galvanic Beetle', tier: 'large', w: 900, h: 1100, flip: true, build: galvanicBeetle },
-    { key: 'hive_drone', name: 'Hive Drone', tier: 'small', w: 600, h: 820, flip: true, build: hiveDrone },
-    { key: 'spire_wasps', name: 'Spire Wasps', tier: 'small', w: 600, h: 820, flip: true, build: spireWasps },
+    { key: 'hive_queen', name: 'The Hive Queen', tier: 'ruler', w: 1600, h: 1600, flip: true, build: require('./hive_queen').hiveQueen },
+    { key: 'mantis_duelist', name: 'Mantis Duelist', tier: 'elite', w: 1100, h: 1400, flip: true, build: require('./mantis_duelist').mantisDuelist },
+    { key: 'brood_mother', name: 'Brood Mother', tier: 'elite', w: 1100, h: 1400, flip: true, build: require('./brood_mother').broodMother },
+    { key: 'venom_spider', name: 'Venom Spider', tier: 'large', w: 900, h: 1100, flip: true, build: require('./venom_spider').venomSpider },
+    { key: 'puppet_host', name: 'Puppet Host', tier: 'human', w: 600, h: 820, flip: true, build: require('./puppet_host').puppetHost },
+    { key: 'galvanic_beetle', name: 'Galvanic Beetle', tier: 'large', w: 900, h: 1100, flip: true, build: require('./galvanic_beetle').galvanicBeetle },
+    { key: 'hive_drone', name: 'Hive Drone', tier: 'small', w: 600, h: 820, flip: true, build: require('./hive_drone').hiveDrone },
+    { key: 'spire_wasps', name: 'Spire Wasps', tier: 'small', w: 600, h: 820, flip: true, build: require('./spire_wasps').spireWasps },
   ],
 };
 // every figure's ground line is its canvas height minus 30 (the rig export reads groundY from the figure options)
