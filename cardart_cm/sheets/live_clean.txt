@@ -12,3 +12,9 @@ pv_point_blank
 pv_quick_quarrel
 pv_tinder
 pv_auto_da_fe
+pv_steady_hands
+pv_overdraw
+pv_heavy_quarrel
+pv_vow_of_silver
+pv_lantern_quarrel
+pv_witness_against_it
