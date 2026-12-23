@@ -1,4 +1,1 @@
-{
- "base": "foe_grip_polearm",
- "grips": []
-}
+{"base": "foe_grip_twohand", "death": {"dur": 1.4, "still": 1, "plant": true, "hold": true, "keys": [{"t": 0.16, "e": "snap", "pel": [-4, 8], "off": [-10, 0], "lean": -4, "b": {"torso": -9, "head": -12}}, {"t": 0.5, "e": "io", "pel": [2, 29], "off": [-4, 0], "b": {"torso": 12.0, "head": 12.0}}, {"t": 0.86, "e": "in", "pel": [6, 46], "b": {"torso": 24, "head": 24}}, {"t": 1.0, "e": "out", "pel": [6, 43], "b": {"torso": 23, "head": 23}}]}}

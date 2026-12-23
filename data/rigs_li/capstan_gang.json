@@ -378,6 +378,20 @@
 ],
 "parent": "fd_shin_f"
 },
+"fiddle": {
+"pivot": [
+480.0,
+252.0
+],
+"parent": "fd_torso"
+},
+"bow": {
+"pivot": [
+505.2,
+285.6
+],
+"parent": "fd_hand_n"
+},
 "g2_pelvis": {
 "pivot": [
 808.8,
@@ -1380,7 +1394,7 @@
 ],
 "size": [
 563.33,
-174.0
+170.0
 ]
 },
 {
