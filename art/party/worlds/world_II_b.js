@@ -2239,8 +2239,8 @@ module.exports = {
   heroes: [
     { key: 'stilt_hall', name: 'The Stilt Hall', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: require('./stilt_hall').build },
     { key: 'old_heron', name: 'The Old Heron', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: oldHeron },
-    { key: 'tithe_reeve', name: 'The Tithe Reeve', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: titheReeve },
-    { key: 'midden_sow', name: 'The Midden Sow', tier: 'elite', w: 1700, h: TIERS.elite[1], flip: true, build: middenSow },
+    { key: 'tithe_reeve', name: 'The Tithe Reeve', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: require('./tithe_reeve').build },
+    { key: 'midden_sow', name: 'The Midden Sow', tier: 'elite', w: 1700, h: TIERS.elite[1], flip: true, build: require('./midden_sow').build },
     { key: 'eel_catcher', name: 'Eel-Catcher', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./eel_catcher').build },
     { key: 'stilt_fowler', name: 'Stilt-Fowler', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: require('./stilt_fowler').build },
     { key: 'turf_wife', name: 'Turf-Wife', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./turf_wife').build },
