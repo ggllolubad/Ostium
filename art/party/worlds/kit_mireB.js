@@ -155,7 +155,7 @@ const grasp = (f, C, ax, W, s, p, o = {}) => { const d = norm(sub(C, W)); W3.fad
 function stainOn(f, c, rx, ry, col = '#6b3e2a', o = {}) {
   const n = 26, a0 = f.r() * 6, q = k => Array.from({ length: n }, (_, i) => { const a = i / n * 6.283, w = 0.78 + 0.16 * Math.sin(a * 3 + a0) + 0.12 * Math.sin(a * 7 + a0 * 2) + rnd(f, -0.09, 0.09); return [c[0] + Math.cos(a) * rx * w * k, c[1] + Math.sin(a) * ry * w * k]; }), e = q(1);
   f.flat(e, col, { op: o.op ?? 0.42 }); for (let i = 0; i < n; i += 3) if (f.r() < 0.75) f.stroke([e[i], e[(i + 1) % n], e[(i + 2) % n], e[(i + 3) % n]], rnd(f, 1.6, 3), mix(col, '#1a0f0c', 0.45), { op: 0.6 });
-  for (let i = 0; i < rx * ry / 26; i++) { const a = f.r() * 6.283, r = Math.sqrt(f.r()) * 0.8, z = [c[0] + Math.cos(a) * rx * r, c[1] + Math.sin(a) * ry * r]; f.flat(wob(f, ell(z, rnd(f, 2, 6), rnd(f, 1.4, 4), rnd(f, 0, 3), 7), 2), i % 3 ? mix(col, '#1a0f0c', 0.4) : col, { op: 0.42 }); }
+  const big = Math.max(1, Math.sqrt(rx * ry) / 34); for (let i = 0; i < Math.min(34, rx * ry / 26); i++) { const a = f.r() * 6.283, r = Math.sqrt(f.r()) * 0.8, z = [c[0] + Math.cos(a) * rx * r, c[1] + Math.sin(a) * ry * r]; f.flat(wob(f, ell(z, rnd(f, 2, 6) * big * 1.3, rnd(f, 1.4, 4) * big, rnd(f, -0.4, 0.4), 7), 2 * big), i % 3 ? mix(col, '#1a0f0c', 0.4) : col, { op: 0.42 / Math.sqrt(big) }); }
   for (let i = 0; i < 12; i++) { const a = f.r() * 6.283, r = rnd(f, 1.05, 1.6); f.flat(ell([c[0] + Math.cos(a) * rx * r, c[1] + Math.sin(a) * ry * r], rnd(f, 0.9, 2.8), rnd(f, 0.8, 2), a, 6), col, { op: 0.6 }); }
 }
 // loose threads at a torn edge
