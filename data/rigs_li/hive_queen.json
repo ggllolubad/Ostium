@@ -1,0 +1,461 @@
+{
+"key": "hive_queen",
+"source": "worlds/world_X_hive_queen",
+"scale": 0.6,
+"canvas": [
+960,
+960
+],
+"ground": 942.0,
+"flip": true,
+"ink": [
+42.67,
+-107.33,
+1083.33,
+961.33
+],
+"full_box": [
+0.0,
+-107.33,
+1083.33,
+1068.67
+],
+"bones": {
+"spire": {
+"pivot": [
+660.0,
+900.0
+],
+"parent": null
+},
+"body": {
+"pivot": [
+576.0,
+468.0
+],
+"parent": "spire"
+},
+"head": {
+"pivot": [
+549.6,
+600.0
+],
+"parent": "body"
+},
+"abdomen_1": {
+"pivot": [
+570.0,
+339.6
+],
+"parent": "body"
+},
+"abdomen_2": {
+"pivot": [
+507.9,
+123.84
+],
+"parent": "abdomen_1"
+},
+"abdomen_3": {
+"pivot": [
+207.72,
+69.24
+],
+"parent": "abdomen_2"
+},
+"sting": {
+"pivot": [
+92.4,
+324.0
+],
+"parent": "abdomen_3"
+},
+"wing_f": {
+"pivot": [
+624.0,
+366.0
+],
+"parent": "body"
+},
+"wing_n": {
+"pivot": [
+606.0,
+372.0
+],
+"parent": "body"
+},
+"leg_n1": {
+"pivot": [
+514.8,
+576.0
+],
+"parent": "body"
+},
+"leg_n2": {
+"pivot": [
+490.8,
+510.0
+],
+"parent": "body"
+},
+"leg_n3": {
+"pivot": [
+499.2,
+423.6
+],
+"parent": "body"
+},
+"leg_f1": {
+"pivot": [
+546.0,
+576.0
+],
+"parent": "body"
+},
+"leg_f2": {
+"pivot": [
+546.0,
+510.0
+],
+"parent": "body"
+},
+"leg_f3": {
+"pivot": [
+546.0,
+420.0
+],
+"parent": "body"
+},
+"mandible_f": {
+"pivot": [
+429.42,
+725.1
+],
+"parent": "head"
+},
+"mandible_n": {
+"pivot": [
+431.16,
+716.88
+],
+"parent": "head"
+},
+"antenna_f": {
+"pivot": [
+573.78,
+773.16
+],
+"parent": "head"
+},
+"antenna_n": {
+"pivot": [
+565.56,
+771.42
+],
+"parent": "head"
+}
+},
+"layers": [
+{
+"name": "00_spire",
+"bone": "spire",
+"z": 0,
+"pos": [
+127.2,
+-97.8
+],
+"size": [
+956.67,
+1058.67
+]
+},
+{
+"name": "01_leg_f1",
+"bone": "leg_f1",
+"z": 1,
+"pos": [
+531.6,
+558.6
+],
+"size": [
+240.0,
+265.33
+]
+},
+{
+"name": "02_leg_f2",
+"bone": "leg_f2",
+"z": 2,
+"pos": [
+532.2,
+439.2
+],
+"size": [
+282.0,
+122.0
+]
+},
+{
+"name": "03_leg_f3",
+"bone": "leg_f3",
+"z": 3,
+"pos": [
+532.2,
+176.4
+],
+"size": [
+248.67,
+270.0
+]
+},
+{
+"name": "04_wing_f",
+"bone": "wing_f",
+"z": 4,
+"pos": [
+611.4,
+-6.6
+],
+"size": [
+253.33,
+384.0
+]
+},
+{
+"name": "05_wing_n",
+"bone": "wing_n",
+"z": 5,
+"pos": [
+592.2,
+-27.0
+],
+"size": [
+326.67,
+434.0
+]
+},
+{
+"name": "06_abdomen_3",
+"bone": "abdomen_3",
+"z": 6,
+"pos": [
+42.0,
+-72.6
+],
+"size": [
+262.0,
+413.33
+]
+},
+{
+"name": "07_abdomen_2",
+"bone": "abdomen_2",
+"z": 7,
+"pos": [
+188.4,
+-109.2
+],
+"size": [
+452.67,
+343.33
+]
+},
+{
+"name": "08_abdomen_1",
+"bone": "abdomen_1",
+"z": 8,
+"pos": [
+430.8,
+105.6
+],
+"size": [
+229.33,
+271.33
+]
+},
+{
+"name": "09_sting",
+"bone": "sting",
+"z": 9,
+"pos": [
+43.8,
+286.8
+],
+"size": [
+78.0,
+212.67
+]
+},
+{
+"name": "10_body",
+"bone": "body",
+"z": 10,
+"pos": [
+438.0,
+288.6
+],
+"size": [
+306.0,
+340.67
+]
+},
+{
+"name": "11_leg_n3",
+"bone": "leg_n3",
+"z": 11,
+"pos": [
+352.8,
+207.0
+],
+"size": [
+161.33,
+244.0
+]
+},
+{
+"name": "12_leg_n2",
+"bone": "leg_n2",
+"z": 12,
+"pos": [
+277.8,
+426.6
+],
+"size": [
+228.67,
+229.33
+]
+},
+{
+"name": "13_leg_n1",
+"bone": "leg_n1",
+"z": 13,
+"pos": [
+310.8,
+535.8
+],
+"size": [
+218.67,
+269.33
+]
+},
+{
+"name": "14_leg_n2",
+"bone": "leg_n2",
+"z": 14,
+"pos": [
+351.6,
+441.0
+],
+"size": [
+80.67,
+54.0
+]
+},
+{
+"name": "15_head",
+"bone": "head",
+"z": 15,
+"pos": [
+502.8,
+576.6
+],
+"size": [
+98.67,
+126.0
+]
+},
+{
+"name": "16_antenna_f",
+"bone": "antenna_f",
+"z": 16,
+"pos": [
+154.2,
+637.8
+],
+"size": [
+440.67,
+230.67
+]
+},
+{
+"name": "17_mandible_f",
+"bone": "mandible_f",
+"z": 17,
+"pos": [
+337.2,
+720.0
+],
+"size": [
+110.67,
+77.33
+]
+},
+{
+"name": "18_head",
+"bone": "head",
+"z": 18,
+"pos": [
+403.2,
+648.6
+],
+"size": [
+238.67,
+150.67
+]
+},
+{
+"name": "19_mandible_n",
+"bone": "mandible_n",
+"z": 19,
+"pos": [
+342.0,
+699.0
+],
+"size": [
+110.67,
+76.67
+]
+},
+{
+"name": "20_antenna_n",
+"bone": "antenna_n",
+"z": 20,
+"pos": [
+127.8,
+640.2
+],
+"size": [
+442.0,
+234.0
+]
+},
+{
+"name": "21_head",
+"bone": "head",
+"z": 21,
+"pos": [
+407.4,
+651.6
+],
+"size": [
+233.33,
+132.0
+]
+},
+{
+"name": "22_mandible_n",
+"bone": "mandible_n",
+"z": 22,
+"pos": [
+337.2,
+741.0
+],
+"size": [
+14.67,
+36.0
+]
+}
+],
+"relit": true,
+"px": 1.5
+}
