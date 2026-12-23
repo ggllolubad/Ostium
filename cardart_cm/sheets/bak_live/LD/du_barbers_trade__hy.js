@@ -1,0 +1,11 @@
+'use strict';
+// Barber-Surgeon (redrawn 2026-12-22, close). A surgeon's shop, light from a leaded window. A foe has reached for him across the table -> he lays the barber's razor, its horn handle through his fist, on the forearm and draws it back, as one opens a vein -> the cut lies open behind the edge, the blood runs down the sleeve and drips into the brass bowl that stands ready.
+// Anchor: the edge in the cut. Layers: shop -> table, bowl back -> foe, its arm -> cut, runs -> razor -> him, fist -> bowl front.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), D = require('../parts_du'), D3 = require('../parts_du3'), D6 = require('../parts_du6'), Y = require('../parts_x2'), BM = require('../parts_bm'), O2 = require('../parts_or2'), X1 = require('../parts_fix1'), F3 = require('../parts_fix3'), F2 = require('../parts_fix2'), { hy } = K;
+module.exports = () => { const C = hy.card('du_barbers_trade', { land: [720, 330] }), lit = '#fff0c8', L = [540, 180]; X1.surgeonShop(C);
+  const M = Y.foe(C, [[1010, 1000], [1006, 800], [1000, 600], [988, 420], [972, 290]], 1.36, -1, { L, lit, glow: 0.14, rimW: 5, eyes: 'wide', seed: 5, head: -4, shadow: false }); 
+  const wound = () => { const cut = [[724, 452], [772, 458], [820, 468]]; D3.slit(C, cut, 15); D3.thinRun(C, [[772, 463], [770, 490], [772, 518]], 9, 3); D3.thinRun(C, [[804, 468], [803, 490], [805, 508]], 6, 5); X1.bloodDrops(C, [[772, 540, 6]]); };
+  const g = [652, 300], a = 52;
+  const R = U.fit(C, 'duelist', { torso: 20, head: -4, cape: -8 }, { at: [306, 650], scale: 1.7, hide: ['rapier', 'dagger'] }, { n: g, f: [602, 458] }); K.lit(C, () => R.draw(), { dx: -6, dy: 5, rim: lit }); M.arm([930, 400], [872, 516], [644, 466], 'open'); wound();
+  X1.razor(C, g, a, 178, 1.12, { side: 1, wet: true }); { const u = F3.dir(a), n = [-u[1], u[0]], Q = (x, y) => [g[0] + u[0] * x + n[0] * y, g[1] + u[1] * x + n[1] * y]; F3.body(C, F3.PL([Q(20, -13), Q(66, -12), Q(98, -22), Q(100, 26), Q(66, 13), Q(20, 13)]), { col: '#8e989f', dark: '#30383e', lite: '#ffffff', w: 5, r: 6 }); PV.rivet(C, Q(58, 0), 5, '#e8d49a'); } F3.clip(C, 'M516,300H760V640H468L500,450Z', () => R.top(['forearm_f'])); R.top(['hand_f']); R.top(['hand_n']);
+  D3.bowl(C, [772, 572], 78, 42, 0, { lv: 0.8, col: ['#ffe8a8', '#c89a4c', '#4a2c10'] }); return C.svg(); };

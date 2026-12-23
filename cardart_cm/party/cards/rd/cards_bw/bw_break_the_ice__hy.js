@@ -2,7 +2,7 @@
 // Brunt (helper D, 2026-12-22). A frozen river in a birch wood, wide. He has walked out on the ice behind his door -> heaves it up and drives its rimed lower edge straight down into the river with all his weight -> the ice splits from that edge, a rift opens across the river
 // and the two plates the foes stand on tip: one goes over backward, one slides feet first into black water. Anchor: the door's lower edge in the ice. Drawn facing right, then flipped (he is at the right).
 // Layers: river, birches -> rift -> plates, foes far to near -> him -> door -> his hands -> burst, thrown ice.
-const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), Z = require('../parts_bw8'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), V = require('../parts_lvb'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), Z = require('../parts_bw8'), { hy, f, smooth, INK } = K;
 const G = require('../parts_grip');
 module.exports = () => {
   const C = hy.card('bw_break_the_ice', { land: [700, 420], course: 'frost' }), L = [420, 150], lit = '#ffe8c4'; Z.birchRiver(C, { hor: 226, sun: [560, 128] });
@@ -19,7 +19,7 @@ module.exports = () => {
   { const M = Y.foe(C, [[684, 552], [708, 494], [744, 430], [784, 376], [796, 346]], 0.66, -1, { L, lit, eyes: 'wide', seed: 9, head: 10, shadow: false, rimW: 3.2 }); M.arm([800, 398], [850, 372], [880, 316], 'open'); M.sword([756, 396], [696, 372], [664, 312], -118, 104, 7); C.raw(`<path d="${Z.PL([[614, 560], [640, 546], [664, 553], [700, 546], [736, 554], [770, 544], [800, 552], [770, 578], [640, 582]])}" fill="#071a2e"/><path d="${smooth([[618, 556], [644, 545], [668, 551], [704, 545], [738, 552], [772, 544]], false)}" stroke="#e8f8ff" stroke-width="4" fill="none"/>`); W.iceBurst(C, [672, 548], 50, { seed: 14, n: 7, dir: -110, spread: 150 }); }
   // him
   const R = W.him(C, { torso: 21, head: 6 }, { at: [214, 330], scale: 0.77, feet: { n: [96, 540], f: [308, 530] }, lit: { rim: '#fff0d4' } }, { n: { to: [396, 366], len: 1.6, bend: 1, grip: 76 }, f: { to: [462, 206], len: 1.5, bend: -1, grip: 12 } }); R.shadow(574);
-  R.farArm(); R.draw({ far: false });
+  V.calm(C, () => R.farArm()); V.calm(C, () => R.draw({ far: false }));
   const D = Z.doorBox(C, [380, 206], [116, 24], [56, 318], [-26, 8], { seed: 5 }), E0 = D(0, 1), E1 = D(1, 1), m = [(E0[0] + E1[0]) / 2, (E0[1] + E1[1]) / 2];
   Z.clip(C, Z.PL([D(0, 0.7), D(1, 0.72), D(1, 1), D(0, 1)]), () => W.frostCreep(C, D(0.5, 1), [-0.16, -0.98], 104, 70, { seed: 8 })); W.crust(C, [D(0, 0.86), D(0.4, 0.83), D(1, 0.86)], 12, { seed: 4 }); W.crust(C, [D(-0.02, 0.1), D(0.5, 0.098), D(1, 0.1)], 7, { seed: 9 }); W.crust(C, [D(0, 0), D(0.5, -0.005), D(1, 0)], 10, { seed: 6 });
   G.overEdge(C, D(-0.02, 0.48), 4, 0.94); G.overEdge(C, D(0.66, -0.01), 96, 0.94);

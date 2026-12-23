@@ -2,7 +2,7 @@
 // Lead Patch (repair 2026-12-22). A roof-plumber's shop: his own dented breastplate lies propped on the bench with a gash across it; a sheet of dull lead is laid
 // over the gash and dressed down with a wooden mallet, its edges folded to the steel, nails half in; the ladle of molten lead steams beside it.
 // Anchor: the breastplate. Layers: shop -> bench -> sandbag -> breastplate, gash, lead, nails -> ladle, nails, snips -> his arms: far hand pressing the sheet, near one with the mallet.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), { hy, f, smooth, INK } = K, { mix, D } = W;
+const K = require('../r2kit'), V = require('../parts_lvb'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), { hy, f, smooth, INK } = K, { mix, D } = W;
 module.exports = () => {
   const C = hy.card('bw_patched_with_lead', { land: [540, 330] }), r = PV.rng11(5), L = [250, 140];
   W.plumberShop(C); W.leadRoll(C, [846, 322], 44, [110, -10]); W.leadRoll(C, [930, 330], 38, [100, -10]); W.leadRoll(C, [886, 262], 38, [100, -10]);

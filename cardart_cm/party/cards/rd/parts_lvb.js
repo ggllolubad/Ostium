@@ -1,0 +1,25 @@
+'use strict';
+// parts_lvb.js: helpers of the Bulwark night repair (builder LB, 2026-12-23): him without fog over his own arms and what he holds.
+// Cause: K.lit + url(#fig) lay a pale halo round WHATEVER is drawn in one go. An arm drawn a second time (R.top(..., true), farArm(), whiten(R.top)) brings its own halo and rim and lays them on the body, the prop and the other fist;
+// inside one figure the halo fills the gaps between arm and body.
+const K = require('./r2kit'), W = require('./parts_bw'), PV = require('./parts_pv'), A = require('./parts_al'), F2 = require('./parts_fix2'), { f, smooth, INK } = K, D2 = Math.PI / 180;
+const { body, line, PL, L2, riv } = F2;
+function filters(C) { if (C._lvb) return; C._lvb = 1; const pal = C.pal[3];
+  C.def(`<filter id="figq" x="-150%" y="-150%" width="400%" height="400%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="2.8" result="od"/><feFlood flood-color="#120906"/><feComposite in2="od" operator="in" result="line"/><feMerge><feMergeNode in="line"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="figc" x="-150%" y="-150%" width="400%" height="400%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="A"><feFuncA type="linear" slope="6" intercept="-4"/></feComponentTransfer><feMorphology in="A" operator="dilate" radius="11" result="hd"/><feGaussianBlur in="hd" stdDeviation="7.7" result="hb"/><feMorphology in="A" operator="dilate" radius="24" result="q1"/><feMorphology in="q1" operator="erode" radius="25" result="q2"/><feGaussianBlur in="q2" stdDeviation="1.5" result="q3"/><feFlood flood-color="${pal}" flood-opacity="0.36"/><feComposite in2="hb" operator="in" result="h0"/><feComposite in="h0" in2="q3" operator="out" result="halo"/><feMorphology in="SourceAlpha" operator="dilate" radius="2.8" result="od"/><feFlood flood-color="#120906"/><feComposite in2="od" operator="in" result="line"/><feMerge><feMergeNode in="halo"/><feMergeNode in="line"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`); }
+const swap = (C, to, litO, fn) => { filters(C); const raw = C.raw, lit = K.lit; C.raw = function (q) { return raw.call(this, String(q).split('url(#fig)').join(`url(#${to})`)); }; K.lit = (c, g, o = {}) => lit(c, g, Object.assign({}, o, litO)); try { return fn(); } finally { C.raw = raw; K.lit = lit; } };
+// still(C, fn): what fn draws of him keeps its dark outline and its tone, but has no halo and no pale rim. For every arm, fist or head drawn AGAIN over him or over a prop.
+const still = (C, fn) => swap(C, 'figq', { dx: 0, dy: 0 }, fn);
+// calm(C, fn): the figure's first drawing: halo and rim only round the outside of the whole silhouette, none in the gaps between arm and body
+const calm = (C, fn) => swap(C, 'figc', { solid: 1 }, fn);
+// whole(C, o, fn): all that fn draws of him (R.top, R.draw, noFists ...) goes in as ONE figure: one outline, one halo behind the lot, none between its pieces. o = K.lit's options
+function whole(C, o, fn) { filters(C); K.lit(C, () => { C.raw('<g filter="url(#figc)">'); const raw = C.raw, lit = K.lit; C.raw = function (q) { return raw.call(this, String(q).split(' filter="url(#fig)"').join('')); }; K.lit = (c, g) => { c.raw('<g>'); g(); c.raw('</g>'); }; try { fn(); } finally { C.raw = raw; K.lit = lit; } C.raw('</g>'); }, Object.assign({}, o, { solid: 1 })); }
+// top(C, R, side, what): R.top without fog, outline kept
+const top = (C, R, s, what = null) => still(C, () => R.top(s, what, true));
+// haftThrough: a wooden haft that runs through the middle of a fist g along deg: up towards the head, dn = the stub behind the fist
+function haftThrough(C, g, deg, up, dn, w = 11, o = {}) { const u = [Math.cos(deg * D2), Math.sin(deg * D2)], P = t => [g[0] + u[0] * t, g[1] + u[1] * t]; A.tube(C, [P(-dn), P(up * 0.5), P(up)], w, w * 0.94, Object.assign({ col: '#8a6238', dark: '#28180c', lite: '#f0cc90', lx: 1, w: 3.8 }, o)); return P; }
+// hammer: haft through the fist, a steel head across its end; strikes towards side (1 = clockwise of the haft)
+function hammer(C, g, deg, up, dn, { W: w = 40, H = 30, hw = 9, col = '#6c737b', wood = false } = {}) { const P = haftThrough(C, g, deg, up, dn, hw), u = [Math.cos(deg * D2), Math.sin(deg * D2)], n = [-u[1], u[0]], c = P(up), Q = (x, y) => [c[0] + n[0] * x + u[0] * y, c[1] + n[1] * x + u[1] * y];
+  const O = wood ? { col: '#9a7044', dark: '#3a2412', lite: '#f0cc96', w: 6, r: 10, sh: [-4, 6], kl: 0.8 } : { col, dark: '#15171b', lite: '#ffe8c4', w: 6, r: 10, sh: [-4, 6], kl: 0.8 };
+  body(C, PL([Q(-w, -H * 0.86), Q(-w * 0.8, -H), Q(w * 0.8, -H), Q(w, -H * 0.86), Q(w, H * 0.86), Q(w * 0.8, H), Q(-w * 0.8, H), Q(-w, H * 0.86)]), O); for (const s of [-0.72, 0.72]) line(C, [Q(w * s, -H * 0.94), Q(w * s, H * 0.94)], 3, '#0c0a08', 0.7); line(C, [Q(-w * 0.6, H * 0.6), Q(w * 0.6, H * 0.6)], 2.6, '#fff0d0', 0.5); return { P, Q }; }
+module.exports = { still, calm, whole, top, haftThrough, hammer, filters, body, line, PL, L2, riv, smooth, f, INK, D2 };

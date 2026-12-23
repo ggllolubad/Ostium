@@ -2,17 +2,17 @@
 // Windbreak (repair 2026-12-22). An open moor in a blizzard, standing stones: the snow comes flat from the right, breaks white on his planted door and streams over it
 // -> in the calm wedge behind him the hexweaver sits hunched with her back against his leg, looking away from him, cloak still, not a flake near her. Side view. Anchor: the door, its outer face to the wind.
 // Layers: moor, stones -> far wind -> calm wedge -> hexweaver -> him -> door -> the snow breaking on it, over it, banked at its foot.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), U = require('../parts_du2'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), V = require('../parts_lvb'), F2 = require('../parts_fix2'), OE = require('../parts_grip'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), U = require('../parts_du2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('bw_windbreak', { land: [360, 380] }), r = PV.rng11(8);
   W.moorStones(C); W.flatSnow(C, [[[[1180, 90], [900, 84], [600, 96], [300, 80], [-60, 96]], 70, 110, 0.6], [[[1180, 260], [1020, 262], [860, 256], [760, 230]], 70, 60, 0.6]], { seed: 4 });
   // the calm behind him: still air, a little warmer
   PV.halo(C, [300, 440], 250, 0.35, '#ffe0b0');
   const e = U.fit(C, 'hexweaver', { torso: 18, head: 12 }, { at: [372, 528], scale: 0.86, mirror: true, hide: ['pin', 'thigh_n', 'shin_n', 'foot_n', 'thigh_f', 'shin_f', 'foot_f'] }, { n: [264, 510], f: [250, 478] }); C.raw(`<ellipse cx="360" cy="586" rx="150" ry="14" fill="#1c3450" opacity="0.6" filter="url(#soft)"/>`); K.lit(C, () => e.draw());
-  const o = { at: [566, 352], scale: 0.95, feet: { n: [438, 560], f: [628, 562] } }, R = W.him(C, { torso: 20, head: 0 }, o, { n: { to: [728, 372], open: true, curl: 0.3, len: 1.4, bend: 1, spread: 0.35 }, f: { to: [738, 212], open: true, curl: 0.3, len: 1.45, bend: 1, spread: 0.35 } });
-  R.shadow(604); R.draw();
+  const o = { at: [566, 352], scale: 0.95, feet: { n: [438, 560], f: [628, 562] } }, R = W.him(C, { torso: 20, head: 0 }, o, { n: { to: [744, 404], len: 1.4, bend: 1 }, f: { to: [738, 286], len: 1.4, bend: 1 } });
+  R.shadow(604); V.whole(C, {}, () => F2.noFists(C, R, () => R.draw()));
   // the door, edge on to us and turned a little: its planted foot, its strapped face to the wind
-  const q = [[748, 76], [806, 92], [842, 604], [780, 612]]; W.battleDoor(C, [q[0], q[1], q[2], q[3]], { seed: 4, planks: 3, th: 16 }); R.top('n', ['hand']); R.top('f', ['hand']);
+  const q = [[748, 76], [806, 92], [842, 604], [780, 612]]; W.battleDoor(C, [q[0], q[1], q[2], q[3]], { seed: 4, planks: 3, th: 16 }); OE.overEdge(C, [760, 286], 4, 0.98); OE.overEdge(C, [768, 404], 4, 1.08);
   // snow plastered on its windward edge, and the blast breaking there
   const wx = t => 822 + 36 * t, wy = t => 92 + 512 * t; W.crust(C, [[748, 74], [776, 80], [822, 94]], 14, { seed: 3 });
   C.raw(`<path d="${smooth([[812, 96], [836, 110], [850, 190], [866, 300], [872, 420], [898, 520], [960, 606], [846, 612], [838, 480], [830, 300], [818, 150]], true, 0.8)}" fill="#dcebf4" stroke="#33567a" stroke-width="3.4"/><path d="${smooth([[818, 104], [838, 130], [852, 240], [862, 380], [884, 500], [936, 600], [890, 604], [858, 480], [846, 300]], true, 0.8)}" fill="#ffffff" opacity="0.8"/>`);

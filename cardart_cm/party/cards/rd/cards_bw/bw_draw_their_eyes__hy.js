@@ -1,7 +1,7 @@
 'use strict';
 // Clamour (batch bw-B, 2026-12-22). A church yard at evening, under the bell tower. The foes were on their way off to the left -> at the right he has set his door on its foot, its face to us, and beats the big ring handle with the mace: the ring leaps, dust jumps off the boards
 // in broken arcs, the rooks go up off the tower -> every hood in the yard has turned round to him. Anchor: the ring under the mace head. Layers: yard, tower, rooks -> arcs -> foes -> him -> door -> ring -> mace arm.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), X = require('../parts_x1'), Y = require('../parts_x2'), BM = require('../parts_bm'), Z = require('../parts_bw7'), G2 = require('../parts_grip'), B5 = require('../parts_bw5'), B = require('../parts_bw6'), F3 = require('../parts_fix3'), F2 = require('../parts_fix2'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), V = require('../parts_lvb'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), X = require('../parts_x1'), Y = require('../parts_x2'), BM = require('../parts_bm'), Z = require('../parts_bw7'), G2 = require('../parts_grip'), B5 = require('../parts_bw5'), B = require('../parts_bw6'), F3 = require('../parts_fix3'), F2 = require('../parts_fix2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('bw_draw_their_eyes', { land: [668, 300] }), L = [660, 260], lit = '#ffd8a0'; B.towerYard(C, { tx: [226, 516] });
   for (const [x, y, k, a, b] of [[600, 60, 0.95, -24, 0.8], [716, 96, 0.74, -8, -0.5], [1072, 196, 0.8, -14, 0.5], [178, 70, 0.8, 196, 0.8], [96, 128, 0.62, 208, -0.5], [1010, 92, 0.7, -20, 0.9]]) B.flyRook(C, [x, y], k, a, b);
