@@ -1745,6 +1745,55 @@ put(k, "decree", clip(1.1, [
     K(0.75, "io", b=A(k, ("f", -24, -64, "sceptre", 93), ("n", 42, -22), torso=-6, head=-14)),
 ], impact=0.55, still=0.9, fx="hex_all"))
 
+# ------------------------------------------------------------------ the pond swan (2026-12-23, with its new drawing)
+# Its wings are already thrown up at rest, so the flier's great beats swung them over its own head. Here they only open and
+# shut behind the neck: the blow is the neck's. Dying, it sits down on folded legs with the neck along the ground.
+ruler("pond_swan", "foe_flier", {
+    "idle": clip(1.6, [
+        K(0.0, "io", g={"wing": -5, "tail": -2, "head": 0}),
+        K(0.5, "io", off=[0, -2], g={"wing": 3, "tail": 3, "head": 2}),
+    ], loop=True),
+    "idle_dd": clip(1.8, [
+        K(0.0, "io", lean=1, g={"wing": -34, "head": 7}),
+        K(0.5, "io", lean=1, g={"wing": -28, "head": 9}),
+    ], loop=True),
+    "strike": clip(0.75, [
+        K(0.35, "out", off=[-16, -8], lean=-3, g={"wing": -18}, b={"neck_1": -14, "neck_2": -16, "head": 14}),
+        K(0.52, "snap", off=[62, 0], lean=4, g={"wing": 4, "jaw": -12}, b={"neck_1": 34, "neck_2": 26, "head": -34}),
+        K(0.76, "out", off=[46, 0], lean=2, g={"wing": -4}, b={"neck_1": 20, "neck_2": 14, "head": -18}),
+    ], impact=0.52, still=0.6, fx="melee"),
+    "heavy": clip(1.0, [
+        K(0.42, "out", off=[-24, -26], lean=-6, g={"wing": 8}, b={"neck_1": -20, "neck_2": -20, "head": 20}),
+        K(0.62, "snap", off=[76, 0], lean=7, g={"wing": -42, "jaw": 12}, b={"neck_1": 40, "neck_2": 30, "head": -36}),
+        K(0.82, "out", off=[56, 0], lean=3, g={"wing": -24}, b={"neck_1": 24, "neck_2": 18, "head": -22}),
+    ], impact=0.62, still=0.6, fx="melee"),
+    "sweep": clip(0.95, [
+        K(0.36, "out", off=[-12, -22], lean=-6, g={"wing": 10}, b={"neck_1": -12, "neck_2": -10, "head": 6}),
+        K(0.55, "snap", off=[46, -4], lean=5, g={"wing": -56}, b={"neck_1": 12, "neck_2": 6, "head": -6}),
+        K(0.75, "out", off=[34, -4], lean=2, g={"wing": -30}, b={"neck_1": 6}),
+    ], impact=0.55, still=0.6, fx="melee"),
+    "hex": clip(0.9, [
+        K(0.35, "out", off=[-6, -6], lean=-2, g={"wing": -14}, b={"neck_1": -10, "neck_2": -8, "head": -4}),
+        K(0.5, "snap", off=[12, -2], g={"wing": 6, "jaw": 16}, b={"neck_1": 16, "neck_2": 4, "head": -14}),
+        K(0.72, "out", off=[8, -2], g={"wing": 2, "jaw": 12}, b={"neck_1": 12, "neck_2": 2, "head": -10}),
+    ], impact=0.5, release=0.5, still=0.6, fx="hex"),
+    "rouse": clip(0.9, [
+        K(0.35, "out", off=[-4, -4], lean=-2, g={"wing": -30}, b={"neck_1": -8, "neck_2": -6}),
+        K(0.5, "snap", off=[0, -12], lean=-4, g={"wing": 5, "jaw": 12}, b={"neck_1": -3, "neck_2": -4, "head": -16}),
+        K(0.72, "out", off=[0, -6], lean=-2, g={"wing": 3, "jaw": 8}, b={"neck_1": -2, "neck_2": -3, "head": -10}),
+    ], impact=0.5, release=0.5, still=0.6, fx="hex"),
+    "guard": clip(0.7, [
+        K(0.3, "snap", off=[-12, 0], lean=-2, g={"wing": -46}, b={"neck_1": -16, "neck_2": -26, "head": 34}),
+        K(0.7, "io", off=[-10, 0], lean=-1, g={"wing": -42}, b={"neck_1": -14, "neck_2": -24, "head": 32}),
+    ], impact=0.3, still=0.8, fx="ward"),
+    "death": clip(1.1, [
+        K(0.2, "snap", off=[-12, -6], lean=-4, g={"wing": 6}, b={"neck_1": -16, "neck_2": -14, "head": -8}),
+        K(0.6, "in", off=[-6, 60], lean=3, g={"wing": -40}, b={"leg_n": 60, "leg_f": 62, "foot_n": -60, "foot_f": -62, "neck_1": 26, "neck_2": 30, "head": 10}),
+        K(1.0, "in", off=[-4, 78], lean=4, g={"wing": -48}, b={"leg_n": 80, "leg_f": 82, "foot_n": -84, "foot_f": -86, "neck_1": 68, "neck_2": 42, "head": -66}),
+    ], hold=True, still=1.0),
+}, {})
+R["pond_swan"]["protect"] = R["pond_swan"]["guard"]
+
 # moves that share a signature clip with another of the same ruler's moves
 MORE = {
     "rat_king": {"Roll Forward": "pour", "The Seethe": "pour"},
