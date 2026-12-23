@@ -85,7 +85,10 @@ IN float cylZ(v3 p, float r, float h, float e = 0) { return cylY(V(p.x, p.z, p.y
 IN float cone(v3 p, v3 a, v3 b, float ra, float rb) { v3 pa = p - a, ba = b - a; float h = sat(dot(pa, ba) / dot(ba, ba)); return len(pa - ba * h) - mixf(ra, rb, h); }
 // ---------------------------------------------------------------- what a ray finds
 struct H { float d; int id; };
-IN void put(H &h, float d, int id) { if (d < h.d) { h.d = d; h.id = id; } }
+IN void put_(H &h, float d, int id) { if (d < h.d) { h.d = d; h.id = id; } }
+// put(h, distance, id) as a macro so that the distance is worked out BEFORE the id: many shapes say by `part` which piece was hit, and
+// put(h, cask(q, .., part), part ? IRON : WOOD) as a plain call read `part` too early (stale colours: rooms2, 06:00)
+#define put(h, d, id) do { float put_d = (d); put_(h, put_d, (id)); } while (0)
 struct Sf { v3 p, n, v; int id; float Z, px; v3 al, em; float wet, ln, gl; v3 gv; float sky; };   // gv: light that comes from inside (ice, wax, glass lit from behind), added to the lit colour | sky 1: no air over it
 //   // gl: polish of a wet or metal sheen
 // the size of one picture point at the surface being looked at, metres: finer marks than this are left out
