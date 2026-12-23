@@ -9,194 +9,194 @@
 "ground": 474.0,
 "flip": true,
 "ink": [
-94.67,
-114.67,
-318.67,
-482.67
+61.0,
+23.5,
+340.5,
+480.0
 ],
-"bones": {
-"body": {
-"pivot": [
-180.0,
-255.6
-],
-"parent": null
-},
-"head": {
-"pivot": [
-161.76,
-244.08
-],
-"parent": "body"
-},
-"abdomen": {
-"pivot": [
-195.24,
-265.2
-],
-"parent": "body"
-},
-"legs": {
-"pivot": [
-170.94,
-265.5
-],
-"parent": "body"
-},
-"wing_fn": {
-"pivot": [
-170.94,
-265.5
-],
-"parent": "body"
-},
-"wing_hn": {
-"pivot": [
-180.06,
-271.26
-],
-"parent": "body"
-},
-"wing_ff": {
-"pivot": [
-182.34,
-242.88
-],
-"parent": "body"
-},
-"wing_hf": {
-"pivot": [
-191.88,
-250.32
-],
-"parent": "body"
-}
-},
-"layers": [
-{
-"name": "00_wing_hf",
-"bone": "wing_hf",
-"z": 0,
-"pos": [
-189.0,
-205.2
-],
-"size": [
-98.67,
-66.0
-]
-},
-{
-"name": "01_wing_ff",
-"bone": "wing_ff",
-"z": 1,
-"pos": [
-178.2,
-114.6
-],
-"size": [
-115.33,
-136.67
-]
-},
-{
-"name": "02_wing_hn",
-"bone": "wing_hn",
-"z": 2,
-"pos": [
-176.4,
-261.0
-],
-"size": [
-130.0,
-74.67
-]
-},
-{
-"name": "03_wing_fn",
-"bone": "wing_fn",
-"z": 3,
-"pos": [
-167.4,
-257.4
-],
-"size": [
-151.33,
-150.0
-]
-},
-{
-"name": "04_abdomen",
-"bone": "abdomen",
-"z": 4,
-"pos": [
-180.6,
-246.6
-],
-"size": [
-94.0,
-82.67
-]
-},
-{
-"name": "05_legs",
-"bone": "legs",
-"z": 5,
-"pos": [
-126.6,
-252.6
-],
-"size": [
-60.0,
-52.67
-]
-},
-{
-"name": "06_body",
-"bone": "body",
-"z": 6,
-"pos": [
-141.0,
-218.4
-],
-"size": [
-76.0,
-74.0
-]
-},
-{
-"name": "07_head",
-"bone": "head",
-"z": 7,
-"pos": [
-130.8,
-168.0
-],
-"size": [
-56.0,
-86.0
-]
-},
-{
-"name": "08_root",
-"bone": "root",
-"z": 8,
-"pos": [
-94.2,
-468.0
-],
-"size": [
-182.67,
-14.67
-]
-}
-],
-"relit": true,
 "full_box": [
 0.0,
 0.0,
 360.0,
 492.0
 ],
-"px": 1.5
+"bones": {
+"body": {
+"pivot": [
+180.0,
+256.2
+],
+"parent": null
+},
+"head": {
+"pivot": [
+154.8,
+248.4
+],
+"parent": "body"
+},
+"abdomen": {
+"pivot": [
+196.8,
+267.6
+],
+"parent": "body"
+},
+"legs": {
+"pivot": [
+170.4,
+271.2
+],
+"parent": "body"
+},
+"wing_fn": {
+"pivot": [
+176.4,
+247.2
+],
+"parent": "body"
+},
+"wing_hn": {
+"pivot": [
+187.2,
+259.2
+],
+"parent": "body"
+},
+"wing_ff": {
+"pivot": [
+169.2,
+242.4
+],
+"parent": "body"
+},
+"wing_hf": {
+"pivot": [
+180.0,
+261.6
+],
+"parent": "body"
+}
+},
+"layers": [
+{
+"name": "00_root",
+"bone": "root",
+"z": 0,
+"pos": [
+100.8,
+469.2
+],
+"size": [
+170.5,
+11.0
+]
+},
+{
+"name": "01_wing_hf",
+"bone": "wing_hf",
+"z": 1,
+"pos": [
+130.8,
+256.2
+],
+"size": [
+59.5,
+141.0
+]
+},
+{
+"name": "02_wing_ff",
+"bone": "wing_ff",
+"z": 2,
+"pos": [
+61.2,
+60.6
+],
+"size": [
+114.0,
+194.0
+]
+},
+{
+"name": "03_wing_hn",
+"bone": "wing_hn",
+"z": 3,
+"pos": [
+180.6,
+253.2
+],
+"size": [
+160.0,
+195.0
+]
+},
+{
+"name": "04_wing_fn",
+"bone": "wing_fn",
+"z": 4,
+"pos": [
+172.2,
+22.8
+],
+"size": [
+144.0,
+244.0
+]
+},
+{
+"name": "05_abdomen",
+"bone": "abdomen",
+"z": 5,
+"pos": [
+174.0,
+244.8
+],
+"size": [
+76.0,
+100.0
+]
+},
+{
+"name": "06_legs",
+"bone": "legs",
+"z": 6,
+"pos": [
+132.0,
+266.4
+],
+"size": [
+65.5,
+70.0
+]
+},
+{
+"name": "07_body",
+"bone": "body",
+"z": 7,
+"pos": [
+138.6,
+207.6
+],
+"size": [
+78.0,
+89.0
+]
+},
+{
+"name": "08_head",
+"bone": "head",
+"z": 8,
+"pos": [
+70.2,
+163.2
+],
+"size": [
+95.0,
+104.0
+]
+}
+],
+"relit": true,
+"px": 2.0
 }
