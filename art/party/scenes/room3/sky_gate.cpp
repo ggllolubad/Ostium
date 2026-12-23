@@ -10,7 +10,7 @@ enum { PAVE = 1, STONE, GILT, CLOUD, COLOS, SKYM, IRON, WOODM, ROOFM, RAIL, STAT
 #define MIDRECT 380, 200, 1200, 430
 #define FARZ 620.f
 #define STEP .64f
-#define SUN_DIR V(-.62f, .66f, -.30f)
+#define SUN_DIR V(-.86f, .46f, -.16f)      // a low cold sun from the left
 #define SUN_TOP 34.f
 #define SUN_SOFT 18.f
 #define GBOX -22.f, 26.f, -1.6f, 29.f, 2.8f, 68.f
@@ -61,7 +61,7 @@ static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; const v3 D =
       // the gateway, torn: the arch's opening and what runs on behind the towers
       float cx = GX / GZ, cy = (11.6f - 1.2f) / GZ; float t = rent(az - cx - .01f, el - cy + .02f, .335f, .345f, 2.f); if (t < 0) { float ln; float lf = fabsf(fr(atan2f(el - cy, az - cx) * 5) - .5f); (void)lf; s.al = voidEye((az - cx - .012f) / .235f, (el - cy - .012f) / .235f, -.05f, -.01f, hex(0x565a78), ln); s.ln = ln * .8f; if (t > -.012f) s.al = V(.88f, .90f, .96f); } else c = mix3(c, hex(0x5a5672), .5f * ss(.18f, 0, t)), s.al = c; break; }
     case CLOUD: cloudSurf(s, hex(0x8390a6), hex(0xf0f0ec), -.10f); s.gv = V(.045f, .05f, .065f); break;
-    case PAVE: { if (p.y < -.12f) { paleSurf(s, ashlar(p.z, p.y, .7f, 1.6f, 1.f, 9), D * .85f, L * .85f); break; } Block b; if (p.z < 47) cway(p, b); else b = Block{0, 9, .7f, .3f, 0, 0}; paleSurf(s, b, D, L); s.al = mix3(s.al, hex(0x74746e), .35f * ss(.1f, .5f, fbm(p * .7f, 4))); s.wet = .3f; burned(s, strike(p.x - 2.9f, (p.z - 9.6f) * 1.25f, 3.4f, 5)); burned(s, strike(p.x - 6.4f, (p.z - 22.f) * 1.4f, 7.f, 8)); float gb = fminf(fabsf(p.x + 5.4f), fabsf(p.x - 5.4f - .1f * (p.z - 7))); if (gb < .13f && p.z < 47 && ns(p * .9f) < .30f) { giltSurf(s, p.x, p.z, .3f); s.al = s.al * .9f; } if (gb > .13f && gb < .15f) s.ln = .6f; break; }
+    case PAVE: { if (p.y < -.12f) { paleSurf(s, ashlar(p.z, p.y, .7f, 1.6f, 1.f, 9), D * .85f, L * .85f); break; } Block b; if (p.z < 47) cway(p, b); else b = Block{0, 9, .7f, .3f, 0, 0}; paleSurf(s, b, D * .58f, L * .54f); s.al = mix3(s.al, hex(0x4c4c4a), .55f * ss(.1f, .5f, fbm(p * .7f, 4))); s.wet = .3f; burned(s, strike(p.x - 2.9f, (p.z - 9.6f) * 1.25f, 3.4f, 5)); burned(s, strike(p.x - 6.4f, (p.z - 22.f) * 1.4f, 7.f, 8)); float gb = fminf(fabsf(p.x + 5.4f), fabsf(p.x - 5.4f - .1f * (p.z - 7))); if (gb < .13f && p.z < 47 && ns(p * .9f) < .30f) { giltSurf(s, p.x, p.z, .3f); s.al = s.al * .9f; } if (gb > .13f && gb < .15f) s.ln = .6f; break; }
     case RAIL: paleSurf(s, Block{0, 9, .6f, .3f, 0, 0}, D, L); break;
     case STONE: { if (id0 >= 2000 && p.x < 0) { v3 q = p - V(-3.75f, 0, 3.9f); bool sd = fabsf(q.x) - .52f > fabsf(q.z) - .45f; paleSurf(s, ashlar(sd ? q.z : q.x, q.y, .42f, .8f, .5f, 3), D * .9f, L * .9f); if (!sd) burned(s, strike(q.x + .1f, (q.y - 1.6f) * .8f, 1.2f, 4)); break; } if (id0 >= 1000) { paleSurf(s, Block{0, 9, .6f, .3f, 0, 0}, D, L); break; } if (p.z < 40) { v3 q = rotY(p - V(-5.0f, 0, 20.4f), .22f); bool sd = fabsf(q.x) - 1.65f > fabsf(q.z) - 1.9f; paleSurf(s, ashlar(sd ? q.z : q.x, q.y, .33f, .7f, .6f, 5), D * .92f, L * .95f); break; } float x = p.x - GX, y = p.y - SPR, r = len2(x, y), a = atan2f(fabsf(x), y); if (fabsf(x) < AR + .2f || (r < AR + 2.4f && y > 0)) { paleSurf(s, voussoir(a * r, r - AR, 2.3f, .62f, .8f, x < 0 ? 3 : 7), D, L); break; } int k; float u; towerD(p, GX + (x < 0 ? -1 : 1) * (AR + TW), u, k); Block b = ashlar(u, p.y, .72f, 1.5f, .8f, 11 + k); paleSurf(s, b, D, L); burned(s, strike(p.x - GX - AR - 1.5f, (p.y - 15.f) * .5f, 7.f, 3)); break; }
     case GILT: giltSurf(s, p.x + p.z * .7f, p.y, p.z > 100 ? 6.f : p.z > 40 ? .8f : .22f); break;

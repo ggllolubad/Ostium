@@ -8,7 +8,7 @@ enum { MOSS = 1, WATER, PEAT, WOODM, OAKM, IRON, HORN, REED, HEAD, TREEM, TURF, 
 #define WATER_ID 2
 #define SKY_ID 12
 #define NEARZ 2.6f
-#define MIDRECT 380, 60, 1240, 430
+#define MIDRECT 270, 60, 1240, 430
 #define FARZ 150.f
 #define STEP .62f
 #define SUN_DIR V(.10f, .115f, 1)
@@ -51,15 +51,15 @@ static H map(v3 p) { H h = {99, 0};
     { v3 q = p - V(7.05f, .72f, 12.2f); if (len(q) < .7f) { float d = cone(q, V(.10f, -.03f, .35f), V(-.02f, .0f, -.02f), .052f, .036f); v3 w = V(-.03f, -.02f, -.05f); d = smin(d, ell(q - w, V(.045f, .028f, .055f)), .03f); for (int i = 0; i < 4; i++) { v3 a = w + V(-.032f + .021f * i, -.005f, -.045f), b = a + V(-.010f + .005f * i, -.030f - .008f * h1(i, 2), -.045f), c = b + V(0, -.040f, -.008f); d = smin(d, fminf(cone(q, a, b, .012f, .010f), cone(q, b, c, .010f, .007f)), .010f); } d = smin(d, cone(q, w + V(.03f, 0, 0), w + V(.065f, -.04f, -.04f), .012f, .008f), .012f); put(h, d * .8f, SKIN); } else put(h, len(q) - .45f, SKIN); } }
   if (VIS & 2) { const int M = 1000; int pt;
     // the lantern poles, and their lanterns
-    { static const float L[][4] = {{-3.45f, 12.2f, 2.75f, 1}, {1.35f, 15.6f, 2.6f, -1}, {-2.5f, 20.5f, 2.7f, 1}}; for (auto &l : L) { v3 q = p - V(l[0], 0, l[1]); float b = fmaxf(len2(q.x, q.z) - .75f, q.y - l[2] - .3f); if (b > .4f) { put(h, b, M + OAKM); continue; } put(h, pile(q, V(0, -.4f, 0), V(.08f * l[3], l[2], 0), .065f, 0, (int)l[1]), M + OAKM); float al; put(h, timber(q, V(-.05f * l[3], l[2] - .12f, 0), V(.58f * l[3], l[2] - .04f, 0), .06f, .06f, 0, .3f, 3, al) * .9f, M + WOODM); v3 k = q - V(.50f * l[3], l[2] - .10f, 0); float d = lantern(k * .85f, pt) / .85f; put(h, d * .9f, M + (pt == 1 ? HORN : IRON)); } }
+    { static const float L[][4] = {{-5.75f, 9.3f, 2.45f, 1}, {5.0f, 9.0f, 2.30f, -1}, {-3.45f, 12.2f, 2.75f, 1}, {1.35f, 15.6f, 2.6f, -1}, {-2.5f, 20.5f, 2.7f, 1}}; for (auto &l : L) { v3 q = p - V(l[0], 0, l[1]); float b = fmaxf(len2(q.x, q.z) - .75f, q.y - l[2] - .3f); if (b > .4f) { put(h, b, M + OAKM); continue; } put(h, pile(q, V(0, -.4f, 0), V(.08f * l[3], l[2], 0), .065f, 0, (int)l[1]), M + OAKM); float al; put(h, timber(q, V(-.05f * l[3], l[2] - .12f, 0), V(.58f * l[3], l[2] - .04f, 0), .06f, .06f, 0, .3f, 3, al) * .9f, M + WOODM); v3 k = q - V(.50f * l[3], l[2] - .10f, 0); float d = lantern(k * .85f, pt) / .85f; put(h, d * .9f, M + (pt == 1 ? HORN : IRON)); } }
     // a turf spade left standing, toadstools on a stump of bog pine
     { v3 a = V(3.55f, -.1f, 9.4f), b = V(3.75f, 1.12f, 9.5f); put(h, cone(p, a, b, .022f, .020f), M + WOODM); put(h, cone(p, b - V(.10f, 0, 0), b + V(.10f, .015f, 0), .018f, .018f), M + WOODM); put(h, box(rotZ(p - V(3.57f, .06f, 9.4f), -.16f), V(.10f, .16f, .010f), .004f), M + IRON); }
     { v3 q = p - V(-3.1f, -.05f, 9.7f); float b = len(q) - 1.f; if (b > .3f) put(h, b, M + OAKM); else { float r = len2(q.x, q.z), a = atan2f(q.z, q.x); float d = fmaxf(r - .22f - .16f * expf(-q.y * 6) * (1 + .7f * sinf(a * 5)) - .03f * sinf(a * 9), q.y - .34f - .09f * ns(V(q.x * 9, 1, q.z * 9))); for (int i = 0; i < 5; i++) { float g = i * 1.25f + .4f; d = smin(d, cone(q, V(cosf(g) * .2f, .08f, sinf(g) * .2f), V(cosf(g) * (.6f + .2f * h1(i, 2)), -.05f, sinf(g) * .55f), .075f, .03f), .06f); } put(h, d * .7f, M + OAKM); float t = toads(q - V(.02f, .30f, -.05f), .16f, .16f, 6, 3, pt); put(h, t, M + (pt ? CAP : STALK)); } }
   }
   return h; }
 static v3 volume(v3 p, float &k) { float n = fbm(V(p.x * .16f, p.y * .8f, p.z * .10f), 4); k = .055f * ss(1.5f, .0f, p.y + .8f * n) * sat(.6f + 1.2f * n) * ss(9, 18, p.z) + .0022f; float g = expf(-sq((p.x / p.z - .07f) / .34f)); return mix3(V(.17f, .19f, .14f), V(.74f, .42f, .22f), .75f * g * ss(14, 60, p.z)); }
-static const Lamp LAMPS[] = { {{-2.95f, 2.40f, 12.05f}, {1.f, .72f, .38f}, 9.0f, 11.f, 1}, {{.85f, 2.28f, 15.45f}, {1.f, .72f, .38f}, 8.0f, 10.f, 1}, {{-2.0f, 2.4f, 20.3f}, {1.f, .72f, .38f}, 6.f, 9, 0}, {{-1.f, 2.6f, 3.4f}, {.60f, .62f, .56f}, .9f, 14, 0}, {{6.f, 5.f, 40.f}, {1.f, .60f, .34f}, 2.6f, 44, 0} };
-#define NLAMP 5
+static const Lamp LAMPS[] = { {{-5.2f, 2.05f, 9.05f}, {1.f, .74f, .40f}, 8.0f, 10.f, 1}, {{4.45f, 1.92f, 8.75f}, {1.f, .74f, .40f}, 8.0f, 10.f, 1}, {{-2.95f, 2.40f, 12.05f}, {1.f, .72f, .38f}, 9.0f, 11.f, 1}, {{.85f, 2.28f, 15.45f}, {1.f, .72f, .38f}, 8.0f, 10.f, 1}, {{-2.0f, 2.4f, 20.3f}, {1.f, .72f, .38f}, 6.f, 9, 0}, {{-1.f, 2.6f, 3.4f}, {.60f, .62f, .56f}, .9f, 14, 0}, {{6.f, 5.f, 40.f}, {1.f, .60f, .34f}, 2.6f, 44, 0} };
+#define NLAMP 7
 static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; static const Sky SK = {{.30f, .27f, .19f}, {.085f, .095f, .075f}, {.15f, .155f, .125f}, {.80f, .36f, .13f}, .075f, .34f, .085f};
   switch (s.id) {
     case SKY_ID: fenSky(s, SK); { v3 d = -s.v; float az = d.x / d.z, el = d.y; s.al = s.al + V(.30f, .17f, .07f) * expf(-sq((az - .075f) / .10f) - sq((el - .012f) / .020f)); } break;

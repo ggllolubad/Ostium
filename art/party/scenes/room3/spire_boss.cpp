@@ -10,7 +10,7 @@
 #include "cold.h"
 #include "clockwork.h"
 #define SKY_ID 9
-enum { WALL = 1, WATER, FLOOR, FRAME, BELL, IRON, BRASS, RING, VOIDN, SKYN = 9, GLAZE, ICICLE, SNOW, WOOD, ROPEID, GLASSID, SAND, FTIE, FPOST };
+enum { WALL = 1, WATER, FLOOR, FRAME, BELL, IRON, BRASS, RING, VOIDN, SKYN = 9, GLAZE, ICICLE, SNOW, WOOD, ROPEID, GLASSID, SAND, FTIE, FPOST, LGLOW };
 #define MIDRECT 0, 0, 0, 0
 #define NEARZ 2.4f
 #define FARZ 40.f
@@ -52,6 +52,7 @@ static H map(v3 p) { H h = {99, 0}; if (p.z > ZW + 1.2f) return {fmaxf(.3f, p.z 
     { float w = p.x + 9.0f; if (w < .5f) { Block b = ashlar(p.z, p.y, .42f, 1.05f, .6f, 7); put(h, (w - b.out * 1.1f) * .85f, WALL); } else put(h, w - .35f, WALL); put(h, 16.8f - p.x, WALL); }
     { float di = dialIron(p, pt); put(h, di, pt ? VOIDN : GLAZE); }
     { float bd = fr(p.x / .44f), i = floorf(p.x / .44f), z0 = p.z + 7 * h1((int)i, 3), e = fminf(bd, 1 - bd) * .44f, je = fabsf(fr(z0 / 4.2f) - .5f) * 4.2f; je = 2.1f - je; float f = p.y - .012f * h1((int)i, 5) * 2 + .018f * ss(.018f, 0, fminf(e, je)) + .010f * sq((bd - .5f) * 2) - .006f * ns(V(p.x * 9, 0, p.z * .8f)); put(h, f, FLOOR); }
+    { v3 q = p - V(-5.35f, 2.75f, 8.3f); if (len2(q.x, q.z) > .8f) put(h, len2(q.x, q.z) - .55f, IRON); else { int k; put(h, q.y < .6f ? lantern(q * .6f, k) / .6f * .9f : 9.f, q.y < .6f && k ? LGLOW : IRON); put(h, cone(q, V(0, .02f, 0), V(0, 7.f, 0), .014f, .014f), IRON); } }   // somebody hung a lantern by the bell, and it burns still
     put(h, frameD(p, al, sd) * .9f, FRAME); put(h, bellBig(p) * .9f, BELL);
     // the hammer, drawn back from the bell's lip and frozen there
     if (p.x > -3.2f && p.x < -.6f && p.y > 3 && p.y < 7 && p.z < 11.4f) { put(h, cone(p, V(-1.75f, 5.9f, 10.1f), V(-1.95f, 3.95f, 10.1f), .055f, .06f), IRON); put(h, cylX(rotZ(p - V(-1.97f, 3.86f, 10.1f), .10f), .17f, .26f, .03f), IRON); put(h, cylZ(p - V(-1.75f, 5.9f, 10.1f), .10f, .5f), IRON); put(h, rope(p, V(-1.62f, 5.6f, 10.0f), V(-.9f, 3.2f, 12.6f), .014f, .05f), ROPEID); }
@@ -71,7 +72,7 @@ static H map(v3 p) { H h = {99, 0}; if (p.z > ZW + 1.2f) return {fmaxf(.3f, p.z 
 static const Lamp LAMPS[] = {
   {{9.0f, 4.6f, 14.6f}, {.72f, .86f, .96f}, 3.4f, 19, 1},      // the glass, as one great soft light
   {{-1.f, 5.6f, 3.f}, {.44f, .50f, .60f}, 1.25f, 22, 0},          // behind us
-  {{-7.2f, 2.0f, 6.5f}, {.95f, .66f, .38f}, .35f, 8, 0},         // the stairhead's far lamp, below at the left
+  {{-5.2f, 2.45f, 8.0f}, {1.f, .72f, .40f}, 4.4f, 11, 1},         // the stairhead's far lamp, below at the left
 };
 #define NLAMP 3
 static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p, no = V(0, 0, 0);
@@ -83,6 +84,7 @@ static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p, no = V(0, 0,
   else if (s.id == RING) { float a = atan2f(p.x - DX, p.y - DY); Block v = voussoir(a * (DR + .4f), len2(p.x - DX, p.y - DY) - DR - .05f, .85f, 1.05f, .5f, 4); stoneSurf(s, v, p, hex(0x474a50), hex(0x6d6f72), hex(0x5a5650), -1, 0, -9); rimed(s, .55f, no); }
   else if (s.id == FLOOR) { int i = (int)floorf(p.x / .44f); float bd = fr(p.x / .44f), z0 = p.z + 7 * h1(i, 3), je = 2.1f - fabsf(fr(z0 / 4.2f) - .5f) * 4.2f; oldWood(s, p.z, p.x, i, hex(0x33302f), hex(0x5b544c), .4f); s.al = s.al * (.8f + .4f * h1(i, (int)floorf(z0 / 4.2f), 4)); s.ln = fmaxf(s.ln, .9f * fmaxf(ss(.045f, .015f, fminf(bd, 1 - bd)), ss(.02f, .006f, je))); s.wet = .55f; s.gl = 22; for (float w : {.25f, .75f}) { float nx = (bd - w) * .44f, nz = fabsf(je - .10f); if (len2(nx, nz) < .014f) s.al = V(.08f, .08f, .09f); } rimed(s, .10f + .35f * ss(10, 15.5f, p.z), no); }
   else if (s.id == FRAME || s.id == FTIE || s.id == FPOST) { float al = p.y, sd = 1; if (s.id == FRAME) frameD(p, al, sd); else if (s.id == FTIE) al = p.x; v3 n = s.n; oldWood(s, al, fabsf(n.y) > .6f ? p.z : p.x * .7f + p.y * .5f + p.z * .4f, sd, hex(0x33261c), hex(0x65482f), .45f); s.wet = .3f; rimed(s, .40f, no); }
+  else if (s.id == LGLOW) { s.al = V(1.f, .80f, .46f); s.em = V(.3f, .3f, .3f); }
   else if (s.id == BELL) { v3 q = p - V(-4.15f, 6.55f, 10.1f); bronzeHot(s, .5f); s.al = s.al * V(.80f, .86f, .82f); float y = -q.y, a = atan2f(q.x, -q.z), u = a * 1.2f; if (y > 1.0f && y < 1.11f) { float f = fr(u / .11f); s.ln = .6f * ss(.16f, .06f, fabsf(f - .5f)) * (h1((int)floorf(u / .11f), 3) > .2f); } struck(s, strike(V(u, y, 3), .75f), .014f, ss(.9f, .1f, fabsf(u - .5f - .2f * sinf(y * 3)))); rimed(s, .34f, no); }
   else if (s.id == BRASS) { brassSurf(s, .45f); struck(s, strike(p, .6f), .010f, .8f * ss(.1f, .5f, ns(p * .9f))); rimed(s, .40f, no); }
   else if (s.id == IRON || s.id == GLAZE || s.id == VOIDN) { s.al = V(.12f, .125f, .14f) * (1 + .3f * ns(p * 6)); s.wet = .6f; s.gl = 18; if (s.id != VOIDN) rimed(s, .30f, no); }

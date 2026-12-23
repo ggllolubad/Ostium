@@ -11,9 +11,9 @@ enum { WALL = 1, WATER, SLUDGE, AQUA, SCALE_, STONE, WOOD, IRON, SKYI, CLAY, HIL
 #define MIDRECT 430, 315, 1160, 420
 #define FARZ 175.f
 #define STEP .72f
-#define SUN_DIR V(-.62f, 1, -.30f)
+#define SUN_DIR V(-.62f, .74f, .50f)      // over the far left corner: left and far wall stand in their own shade, the bed and the right wall take it
 #define SUN_TOP 15.f
-#define SUN_SOFT 9.f
+#define SUN_SOFT 26.f
 #define GBOX -13.6f, 15.f, -.7f, 14.f, 2.8f, 29.5f
 #define GCELL .10f
 #define VOLUME 1
@@ -60,7 +60,7 @@ static H map(v3 p) { H h = {99, 0};
   }
   return h; }
 static v3 volume(v3 p, float &k) { float n = fbm(V(p.x * .22f, p.y * .35f - .4f, p.z * .22f), 4); k = .028f * ss(8.f, .2f, p.y + 4 * n) * (1 + .8f * n) + .012f; return V(.80f, .82f, .79f); }
-static const Lamp LAMPS[] = { {{1.f, 9.f, 4.f}, {.86f, .90f, .88f}, 1.7f, 40, 0}, {{1.f, 7.f, 20.f}, {.90f, .92f, .88f}, 2.2f, 26, 0} };
+static const Lamp LAMPS[] = { {{1.f, 9.f, 4.f}, {.86f, .90f, .88f}, 1.0f, 40, 0}, {{1.f, 7.f, 20.f}, {.90f, .92f, .88f}, 1.2f, 26, 0} };
 #define NLAMP 2
 static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; const v3 c0 = hex(0x54534c), c1 = hex(0x82807a), cw = hex(0x806c56);
   switch (s.id) {

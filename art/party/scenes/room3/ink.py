@@ -20,7 +20,7 @@ LOOK = dict(
     steps=5, soft=.24, smooth=.22, gamma=.62, shaft="#cfe4e2", shaftk=2.6, hatch=[2.3, .32], hatchat=[.42, .2], line=[.55, 1.15], edge=.5,
     water="#060b10", mirror=.75, vig=.35, quiet=[235, 430, .0], sat=1.0, sheen=.5, forek=.6,
     mirrorsky="#9fb4b6", sky_id=-1, skyair=0,   # rooms1: what the water shows of open sky; the sky's own id (it takes no air)
-    ground=[],   # rooms1: ids that lie into one another (flags, silt, a skin of water): no outline is drawn between them
+    skin=0, ground=[],   # rooms1: ids that lie into one another (flags, silt, a skin of water): no outline is drawn between them
     emline=1.0, bloom=None, streaks=None,   # rooms3: how black the pen is on what glows; light in the air, rain and sparks: see fx.py
     skyink=1.0,   # rooms2: how strong the pen is on clouds and far things that carry s.sky (0..1)
     glow=1.0, volk=1.0, volcel=.5)   # glow: light from inside things; volk, volcel: how thick lit steam lies, how much it is cut into tones
@@ -225,6 +225,7 @@ def main():
                 Zw = g[..., 0]; gz = 1.4 / np.hypot(Zw, 1.4); fres = .10 + .90 * (1 - gz) ** 2.2
                 # the mirrored light breaks into flat strokes: contrast up, darks fall to black
                 r = np.clip((r - .035) * 1.25, 0, 1); wc = rgb(L["water"]) + r * (fres * L["mirror"])[..., None]
+                if L["skin"]: ks = np.clip(1 - g[..., 17:18], 0, 1); wc = wc * (1 - ks) + c * ks   # frost and cracks in clear ice: surf() says with wet how much of the mirror is left
                 crest = noise(w.shape, px, py / 1.0, 6 * S, 51)
                 c = np.where(w[..., None], wc, c); d = near(w) if False else None
                 e = np.zeros(w.shape, bool); e |= (sh(g[..., 4], 0, 1) != g[..., 4]) & w; dl = near(e); c = np.where((w & (dl < .9 * S))[..., None], c * .4 + rgb("#7f979a") * .28 * ss(-.4, .5, crest)[..., None], c)

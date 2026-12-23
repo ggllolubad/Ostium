@@ -12,7 +12,7 @@ enum { WALL = 1, WATER, STAIR, FLOOR, SILT, SAINT, HWALL, ROOFT, DRESS, DARK, SH
 #define FARZ 62.f
 #define GBOX -17.f, 17.f, -.8f, 19.f, 2.6f, 37.f
 #define GCELL .125f
-#define SUN_DIR V(-.42f, 1, -.34f)
+#define SUN_DIR V(-.70f, 1, -.30f)
 #define SUN_TOP 20.f
 #define SUN_SOFT 14.f
 #define GOBO(p) gobo(p)
@@ -21,7 +21,7 @@ enum { WALL = 1, WATER, STAIR, FLOOR, SILT, SAINT, HWALL, ROOFT, DRESS, DARK, SH
 #define SHAFT_Z1 34.f
 static void setup() {}
 // the surface of the sea, far up, throws a moving net of light
-static float gobo(v3 p) { float k = 20 - p.y, x = p.x - .42f * k, z = p.z - .34f * k; float w = .5f * ns(V(x * .5f, 1, z * .5f)); Vo c = voro(V(x * .62f + w, .5f, z * .62f - w)); float net = ss(.22f, .02f, c.b - c.a); return .52f + .5f * net + .34f * ns(V(x * .16f, 3, z * .16f)); }
+static float gobo(v3 p) { float k = 20 - p.y, x = p.x - .70f * k, z = p.z - .30f * k; float w = .5f * ns(V(x * .5f, 1, z * .5f)); Vo c = voro(V(x * .62f + w, .5f, z * .62f - w)); float net = ss(.22f, .02f, c.b - c.a); float u = x + 14.f - .22f * (z + 2) + .9f * ns(V(x * .22f, 6, z * .22f)), beam = ss(4.6f, 2.6f, fabsf(u - .9f)) + .55f * ss(1.6f, .7f, fabsf(u - 7.4f)); /* one broad fall of daylight across the square and the foot of the stair, a thin one beside it; the rest is dim water */ return (.12f + beam) * (.62f + .5f * net + .25f * ns(V(x * .16f, 3, z * .16f))); }
 static float ground(float z) { return z < 9.3f ? 0 : 1.62f + .20f * fmaxf(0, z - 10); }
 static const float S0 = 8.7f, SR = .2f, ST = .43f, HALF = 3.35f; static const int NS = 47;
 static float stairs(v3 p) { float t = (p.z - S0) / ST; int i = (int)clampf(floorf(t), -1, NS - 1); float d = 9; for (int k = i - 1; k <= i + 1; k++) { if (k < 0 || k >= NS) continue; float e = S0 + k * ST + .012f * ns(V(p.x * 2.3f, k * 3.1f, 1)) + .02f * ss(.3f, .6f, ns(V(p.x * 5, k * 1.7f, 4))), top = SR * (k + 1) - .012f * ss(1.6f, 0, fabsf(p.x)); d = fminf(d, smax(e - p.z, p.y - top, .025f)); } if (i >= NS - 1) d = fminf(d, p.y - SR * NS); return d; }

@@ -58,7 +58,7 @@ static float shelfEdge(float z) { return .75f + .35f * sinf(z * 1.25f + .4f) + .
 // loose stones: thick along the foot of the wall, a few elsewhere
 static float shingle(v3 p) { float k = ss(-1.9f, -3.6f, p.x + .35f * (p.z - 7)) + .55f * ss(8.6f, 10, p.z) + .8f * ss(.25f, .55f, ns(V(p.x * .7f, 9, p.z * .7f))); if (k < .05f) return 0; Vo o = voro(V(p.x * 6.5f, 2, p.z * 6.5f)); return o.r < k * .8f ? sqrtf(fmaxf(0, .2f - o.a * o.a)) * (1 + 2 * o.r) : 0; }
 static float shelfTop(v3 p) { return .012f + .034f * ns(V(p.x * .8f, 1, p.z * .7f)) + .014f * ns(V(p.x * 2.6f, 4, p.z * 2.6f)) + (PX < .03f ? .028f * shingle(p) : 0) + .42f * ss(9.3f, 11, p.z) - .05f * ss(-.3f, .7f, p.x) + .3f * ss(-3.2f, -4.6f, p.x) * ss(6, 8, p.z); }
-static float shelf(v3 p, float &edge) { float D = 0; edge = 1; float x = p.x - shelfEdge(p.z), s = smax(x * .85f, p.z - 11.4f, .8f); if (s < .5f && p.y < .1f) { Bed b = strata(V(p.x - s, p.y, p.z), SLAB, .6f); D = b.out * .9f; edge = b.edge; s -= D - .1f - .22f * expf(-sq((p.y + .3f) / .13f)) * -1; }
+static float shelf(v3 p, float &edge) { float D = 0; edge = 1; float x = p.x - shelfEdge(p.z), s = smin(smax(x * .85f, p.z - 11.4f, .8f), (p.z - 6.95f - .24f * sinf(p.x * 1.7f + .5f) - .12f * sinf(p.x * 4.1f)) * .9f, .4f);   /* the ledge goes on along our feet to the right wall */ if (s < .5f && p.y < .1f) { Bed b = strata(V(p.x - s, p.y, p.z), SLAB, .6f); D = b.out * .9f; edge = b.edge; s -= D - .1f - .22f * expf(-sq((p.y + .3f) / .13f)) * -1; }
   return smax(s, p.y - shelfTop(p), .09f); }
 static float wave(v3 p) { float r1 = len2(p.x - 2.3f, p.z - 7.2f), r2 = len2(p.x - 4.3f, p.z - 11.5f), far = ss(16, 6, p.z); return .0042f * ns(V(p.x * .9f, 0, p.z * 1.9f)) + .0011f * far * ns(V(p.x * 2.6f, 3, p.z * 6)) + .0022f * ss(6, 1, r1) * sinf(r1 * 7.f) * ss(.3f, 1.2f, r1) + .002f * ss(3.5f, .5f, r2) * sinf(r2 * 11); }
 #include "brine_things.h"
@@ -71,7 +71,7 @@ static H map(v3 p) { H h = {99, 0};
       if (hole < .4f) { if (d < -hole) { put(h, -hole, VOIDID); } else put(h, d * .55f, ROCK); if (d < hole * -1 && a - o < -.0f) h.id = VOIDID; } else put(h, d * .48f, ROCK); }
     float e; put(h, shelf(p, e), SHELF);
     if (p.y > 2.f && p.y < 7 && a < 1.7f) for (auto &q : DRIPS) { float dx = p.x - q.a.x, dz = p.z - q.a.z, r2 = dx * dx + dz * dz; if (r2 > 1) { put(h, sqrtf(r2) - .3f, DRIP); continue; } float top = roofY(q.a.x, q.a.z), t = (top - p.y + .1f) / (q.l + .1f); float d = sqrtf(r2) - q.r * (1.12f - sat(t)) * (1 + .10f * ns(V(q.l * 30, p.y * 5, 1)) + .05f * sinf(p.y * 31 + q.l * 30) + .10f * ns(V(p.x * 14, p.y * 2.5f, p.z * 14))); d = fmaxf(d, (top - q.l - p.y)); put(h, d * .8f, DRIP); }
-    put(h, (p.y - SEA - (PX < .05f ? wave(p) : 0)) * .95f, WATER); if (p.x < 1 && p.z < 9.6f) put(h, fmaxf(p.y + .016f, p.x - shelfEdge(p.z) + .3f) , WATER);   // the sea, and what it left in the hollows of the shelf
+    put(h, (p.y - SEA - (PX < .05f ? wave(p) : 0)) * .95f, WATER); if (p.z < 9.6f) put(h, fmaxf(p.y + .016f + .046f * ss(.2f, 1.f, p.x), p.z > 6.5f ? p.x - shelfEdge(p.z) + .3f : -9.f), WATER);   // the sea, and what it left in the hollows of the shelf
     farThings(h, p); }
   if (VIS & 2) midThings(h, p);
   return h; }

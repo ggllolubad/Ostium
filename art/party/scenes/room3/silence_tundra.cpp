@@ -13,7 +13,7 @@ enum { SNOW = 1, WATER, TENT, POLE, SKY, DARK, MASK, STONE_, DEER, CORD, SLED, L
 #define MIDRECT 0, 0, 0, 0
 #define NEARZ 2.2f
 #define FARZ 260.f
-#define SUN_DIR V(-.80f, .46f, -.38f)
+#define SUN_DIR V(.66f, .36f, .52f)      // the corona itself: everything is lit from its side and dark on ours, though nothing throws a shadow
 #define SUN_TOP -9.f
 #define SUN_SOFT 9.f
 #define STEP .66f
@@ -48,8 +48,8 @@ static H map(v3 p) { H h = {999, 0}; int pt;
     { v3 q = rotY(p - V(-5.6f, .06f, 12.4f), .08f); put(h, cone(q, V(-1.0f, 0, 0), V(.62f, .04f, 0), .021f, .023f), POLE); put(h, fmaxf(fabsf(q.x - .80f) * .5f + fabsf(q.y - .045f) - .10f, fabsf(q.z) - .010f) * .7f, BONE); } }
   return h; }
 static const Lamp LAMPS[] = {
-  {{34.f, 24.f, 66.f}, {.98f, 1.f, 1.f}, .95f, 180, 0},        // the corona
-  {{-2.f, 5.f, -3.f}, {.74f, .78f, .84f}, .45f, 60, 0},
+  {{34.f, 24.f, 66.f}, {.98f, 1.f, 1.f}, 1.7f, 180, 0},        // the corona
+  {{-2.f, 5.f, -3.f}, {.66f, .72f, .84f}, .62f, 60, 0},
 };
 #define NLAMP 2
 static v3 sky(float x, float y) { float n = ns(V(x * .0026f, y * .012f, 6)) + .5f * ns(V(x * .007f, y * .03f, 7)) + .25f * ns(V(x * .02f, y * .07f, 8)); float q = (n * .5f + .5f) * 5; n = (floorf(q) + ss(.35f, .65f, q - floorf(q))) / 5; v3 c = mix3(V(.42f, .44f, .475f), V(.62f, .64f, .67f), n); c = mix3(c, V(.79f, .81f, .83f), .8f * ss(85, 0, y)); return coldStar(c, x, y, 350, 214, 55, .85f); }

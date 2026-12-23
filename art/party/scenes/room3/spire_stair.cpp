@@ -14,7 +14,12 @@ enum { WALL = 1, WATER, FLOOR, STEP_, ROPEID, BRASS, CASE, FACE, BENCH, IRON, PA
 #define NEARZ 2.4f
 #define FARZ 34.f
 #define SUN_DIR V(.30f, 1, -.28f)
-#define SUN_TOP 14.f
+#define SUN_TOP 4.2f
+#define SUNHIT(p) sunhit(p)
+#define GOBO(p) sunhit2(p)
+#define SHAFT 1
+#define SHAFT_Z0 4.5f
+#define SHAFT_Z1 12.f
 #define SUN_SOFT 6.f
 #define STEP .74f
 #define GBOX -10.8f, 10.8f, -.4f, 11.6f, 2.4f, 18.f
@@ -65,11 +70,15 @@ static H map(v3 p) { H h = {99, 0}; float tr, ac; int pt;
     if (w > 1.2f && w < 1.8f && p.y > 1.5f && a > -.6f && a < .75f) { float s = (a - A0) / (A1 - A0), y = H0_ + (H1_ - H0_) * s - .12f; float u = a * 8.6f; int i = (int)floorf(u / .22f); float k = h1(i, 5), l = .10f + .55f * k * k * k; v3 q = V((fr(u / .22f) - .5f) * .22f, p.y - y, w - WD + .07f); float t = clampf(-q.y / l, 0, 1); if (k > .35f) put(h, fmaxf(len2(q.x, q.z) - .038f * powf(1 - t, 1.2f) - .002f, fmaxf(-q.y - l, q.y - .05f)) * .7f, ICICLE); } }
   return h; }
 static v3 volume(v3 p, float &k) { float r = len(p - LAMPP); v3 c = mix3(V(.075f, .10f, .15f), V(.55f, .38f, .19f), expf(-r / 2.6f)); k = .016f * (1 + .6f * ns(p * V(.4f, .7f, .4f))) + .05f * expf(-r / 1.2f) + .02f * ss(5, 11, p.y); return c; }
+// the night comes down the shaft through one high window, on the right half of the landing
+static float sunhit2(v3 p) { float x = p.x - .30f * p.y - 3.1f, z = p.z + .28f * p.y - 7.1f; return ss(1.f, .82f, fmaxf(fabsf(x) / 2.5f, fabsf(z) / 2.0f)) * ss(.05f, .10f, fabsf(fr(x / 1.25f) - .5f) * 1.25f) * ss(.05f, .10f, fabsf(fr(z / 1.4f) - .5f) * 1.4f); }
+static bool sunhit(v3 p) { return fabsf(p.x - .30f * p.y - 3.1f) < 2.6f && fabsf(p.z + .28f * p.y - 7.1f) < 2.1f; }
+static float shaftat(v3 p) { return .7f + .3f * ns(p * V(.8f, .3f, .8f)); }
 static const Lamp LAMPS[] = {
   {{-3.05f, 3.90f, 13.15f}, {1.f, .72f, .40f}, 6.6f, 18, 1},      // the Horologist's lamp
   {{-4.65f, 1.35f, 10.95f}, {1.f, .76f, .46f}, 1.0f, 5.f, 0},     // his candle
   {{.2f, 6.4f, 16.4f}, {.52f, .70f, .92f}, 1.3f, 9, 0},            // the slit window
-  {{1.f, 9.5f, 8.f}, {.40f, .55f, .80f}, 1.3f, 22, 1},              // night, from the top of the shaft
+  {{4.6f, 6.5f, 6.5f}, {.46f, .62f, .88f}, 2.4f, 15, 0},              // night, from the top of the shaft
   {{.5f, 3.2f, 2.0f}, {.62f, .56f, .50f}, .5f, 18, 0},              // behind us
 };
 #define NLAMP 5

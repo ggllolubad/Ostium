@@ -58,6 +58,7 @@ static H map(v3 p) { H h = {99, 0};
     // two rocks in the shallows
     { static const float R[3][4] = {{-3.7f, -.45f, 12.4f, 1.15f}, {5.35f, -.35f, 10.6f, .75f}, {-1.4f, -.42f, 14.2f, .6f}}; for (auto &r : R) { v3 q = p - V(r[0], r[1], r[2]); float n = len(V(q.x, q.y * .55f, q.z)) - r[3]; if (n > .7f) put(h, n - .4f, ROCK); else { v3 w = V(r[0], r[1], r[2]) + q * (r[3] / fmaxf(len(V(q.x, q.y * .55f, q.z)), .1f)); float e; put(h, (n - slateOut(w * 1.4f, .5f, e) * .45f - slateShells(w, 1.2f)) * .36f, ROCK); } } } }
   if (VIS & 2) { const int M = 1000; int k;
+    { v3 q = p - V(-3.0f, 2.2f, 7.3f); if (len2(q.x, q.z) > .8f) put(h, len2(q.x, q.z) - .55f, M + IRON); else { int k2; put(h, q.y < .6f ? lantern(q * .62f, k2) / .62f * .9f : 9.f, M + (q.y < .6f && k2 ? LAMPG : IRON)); put(h, len2(q.x, q.z) - .013f + (q.y < 0 ? 1 : 0), M + ROPE_); } }   // the wreckers' own lantern, let down from the roof
     { v3 q = p - V(-3.35f, .36f, 7.55f); if (len(q) > 1.f) put(h, len(q) - .8f, M + WOODM); else { q = rotZ(rotY(q, -.4f), .30f); float d = cask(V(q.y, q.x, q.z), .26f, .315f, .42f, k); put(h, d * .8f, M + (k == 1 ? HOOP : WOODM)); } }
     { v3 q = rotZ(rotY(p - V(-4.25f, .36f, 7.7f), .35f), -.10f); float b = box(q, V(.40f, .27f, .28f), .012f), g = fr(q.y * 7.4f + .5f); b += .010f * ss(.10f, .03f, fminf(g, 1 - g)); for (float x : {-.30f, .30f}) b = fminf(b, box(V(fabsf(q.x) - .30f, q.y, fabsf(q.z) - .285f), V(.045f, .28f, .018f), .004f)); put(h, b, M + WOODM); }
     { v3 q = p - V(.9f, .06f, 7.45f); float d = cone(q, V(-1.05f, .04f, .1f), V(.15f, .12f, -.05f), .075f, .06f); d = smin(d, cone(q, V(.15f, .12f, -.05f), V(.95f, .07f, .16f), .06f, .028f), .04f); d = smin(d, cone(q, V(.0f, .10f, 0), V(.42f, .42f, -.2f), .04f, .018f), .04f); d = smin(d, cone(q, V(-.55f, .06f, .05f), V(-.8f, .30f, -.16f), .035f, .014f), .04f); put(h, d - .008f * ns(V(p.x * 6, p.y * 30, p.z * 30)), M + DRIFT); }
@@ -66,11 +67,12 @@ static H map(v3 p) { H h = {99, 0};
 static float shaftat(v3 p) { return p.y > SEAY && p.z < 15.5f ? 1 : 0; }
 static const Lamp LAMPS[] = {
   {{-1.9f, 3.0f, 15.6f}, {.76f, .86f, .88f}, 5.0f, 17, 1},      // the glare of the storm in the cave's mouth
-  {{.9f, 1.6f, 11.2f}, {.66f, .78f, .80f}, .9f, 10, 0},         // thrown up off the water
+  {{-2.9f, 1.95f, 7.0f}, {1.f, .76f, .42f}, 4.2f, 9, 1},        // the wreckers' lantern
+  {{2.6f, 1.8f, 10.4f}, {.66f, .80f, .84f}, 2.6f, 12, 0},         // thrown up off the water
   {{3.3f, 4.2f, 15.6f}, {1, .80f, .44f}, 1.0f, 4.5f, 0},        // her lantern
   {{.4f, 3.4f, 3.2f}, {.60f, .68f, .72f}, .55f, 15, 0},
 };
-#define NLAMP 4
+#define NLAMP 5
 static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; float n2 = fbm(p * 4.f, 3);
   if (s.id == SKY) { s.al = stormSky(-s.v, -.12f, .10f, .55f, .34f, .9f, hex(0x5d6b72), hex(0x869499), hex(0xb4c0c0)); s.sky = 1; return; }
   if (s.id == ROCK) { if (id0 >= 2000) { v3 q = onto(lipD, p, lipD(p)); slateSurf(s, q * 1.7f, .3f, 0, .8f); float sh = 0, y = q.y + .12f * ns(q * 1.1f); if (y < .95f) crust(q, .8f * ss(.33f, .57f, y) * ss(.95f, .76f, y) * patchy(q), sh); if (sh > 0) s.al = mix3(hex(0x757b76), hex(0xa9aaa0), sh); } else { v3 q = onto(air, p, air(p)); if (air(p) > .55f) q = p; slateSurf(s, q, worn(p.y), 1.35f, .9f); } }

@@ -68,6 +68,7 @@ static H map(v3 p) { H h = {99, 0}; float g; int k;
   if (VIS & 1) { float d = timbers(p, g, k); put(h, d, k ? BEAM : POST);
     if (p.y > 3) put(h, roof(p), ROOF); else put(h, 3.5f - p.y, ROOF);
     float ax = fabsf(p.x); { float pl = fr(p.z / .31f), w = WX - ax; if (w < .3f) w += .010f * h1((int)floorf(p.z / .31f), p.x > 0) + .014f * ss(.05f, 0, fminf(pl, 1 - pl)); put(h, w - .02f, WALL); }
+    { v3 q = p - V(5.35f, 0, 8.7f); if (len(q) > 1.9f) put(h, len(q) - 1.5f, LOG); else { float ht2, b = cone(q, V(-.95f, .10f, -.25f), V(.95f, .26f, .20f), .13f, .11f); b = fminf(b, cone(q, V(-.35f, .09f, .35f), V(.55f, .34f, -.35f), .10f, .09f)); b = fminf(b, cone(q, V(.70f, .1f, -.4f), V(-.55f, .12f, .05f), .08f, .07f)); put(h, (b + .02f * ns(p * 9.f)) * .8f, LOG); put(h, fire(q - V(.05f, .16f, 0), .42f, .20f, .85f, 7, 2.7f, ht2), FLAME); } }   // rafters that came down on the burnt side and have not gone out
     { float b = box(V(ax - 7.25f, p.y - .25f, p.z - 21), V(.85f, .25f, 13.4f), .02f); if (b < .12f) { float bz = fr(p.z / 1.7f); b += .012f * ss(.02f, .0f, fminf(bz, 1 - bz)) + .008f * ns(p * 5); } put(h, b, BENCH); }
     // floor: flags, split open; the crack's sides go down to the fire
     if (p.y < .6f) { float s = splitD(p.x, p.z), y = 0; Block b = paving(p.x, p.z, .74f, 1.0f, .85f, 4); y = b.out + .09f * ss(.35f, .0f, s) * (h1(b.row, b.col, 8) - .25f); float sn = 0; { float r = len2((p.x + 3.5f) / 1.5f, (p.z - 16.3f) / 2.0f); sn = .75f * sq(ss(1.25f, .0f, r)) + .10f * ss(1.6f, .8f, r) + .05f * ns(p * 2.4f) * ss(1.5f, .9f, r); } float f = p.y - y; f = fmaxf(f, -(fmaxf(s, -.62f - p.y) + .06f * ns(p * 6))); put(h, f * .7f, FLOOR); if (sn > .02f) put(h, (p.y - sn) * .7f, SNOW); } else put(h, p.y - .35f, FLOOR);
@@ -94,13 +95,14 @@ static v3 volume(v3 p, float &k) { float n = fbm(p * V(.35f, .8f, .22f) + V(0, -
 static const Lamp LAMPS[] = {
   {{-.25f, .62f, 11.25f}, {1.f, .62f, .27f}, 2.7f, 20, 1},   // the hearth's near end
   {{.0f, 1.3f, 14.4f}, {1.f, .60f, .25f}, 3.2f, 22, 1},    // its middle
+  {{5.1f, .85f, 8.3f}, {1.f, .58f, .24f}, 3.4f, 12, 1},     // the fallen rafters, still burning, on the burnt side
   {{-2.35f, -.10f, 7.4f}, {1.f, .44f, .13f}, .9f, 4.2f, 0}, // the split, near and farther
   {{-2.3f, -.05f, 19.f}, {1.f, .46f, .15f}, 1.2f, 6.f, 0},
   {{0.f, 2.8f, 31.0f}, {1.f, .45f, .14f}, 2.4f, 12, 0},     // the glass doors
   {{-3.5f, 3.4f, 2.4f}, {.46f, .60f, .74f}, 1.0f, 13, 0},   // the winter behind us, on the left
   {{-7.0f, 3.0f, 14.f}, {.42f, .58f, .74f}, .8f, 9, 0},
 };
-#define NLAMP 7
+#define NLAMP 8
 static void timberSurf(Sf &s, float u, float v, float seed, float gap) { float b = burn(s.p), f = frost(s.p); v3 dark = hex(0x3a2a1e), pale = hex(0x6d5238); if (b > .55f + .2f * ns(s.p * 3)) { float heat = ss(.60f, .95f, b) * ss(-.25f, .35f, ns(s.p * .7f + V(3, 1, 0)) + .3f * (s.n.y < -.3f)); charWood(s, V(u, v, seed * .37f), heat); } else { oldWood(s, u, v, seed, dark, pale); s.al = s.al * mixf(1, .45f, ss(.25f, .6f, b)); } if (gap < .5f && s.px < .03f) s.ln = fmaxf(s.ln, .8f * ss(.009f, .002f, gap)); if (f > .02f) rimed(s, f * .95f, V(.35f, 0, -.6f)); }
 static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; int i = bayOf(p.z);
   if (s.id == POST) { float gap; v3 q = V(p.x - (p.x > 0 ? PXX : -PXX), p.y, p.z - Z0 - DZ * i); postD(q, i + (p.x > 0 ? 10 : 0), gap); timberSurf(s, p.y, fabsf(s.n.x) > fabsf(s.n.z) ? q.z + .3f : q.x, i * 3 + (p.x > 0), gap); }

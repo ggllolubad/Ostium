@@ -13,7 +13,7 @@ enum { ASHG = 1, STAKE, WOODB, IRON, FLAME, PLAC, CART, FEATH, CATH, HILLS, SKY 
 #define MIDRECT 380, 230, 1200, 430
 #define FARZ 210.f
 #define STEP .66f
-#define SUN_DIR V(-.30f, .135f, 1)
+#define SUN_DIR V(-.62f, .205f, 1)
 #define SUN_TOP 4.6f
 #define SUN_SOFT 14.f
 #define GBOX -13.f, 13.f, -.6f, 4.8f, 2.8f, 30.f
@@ -53,11 +53,11 @@ static H map(v3 p) { H h = {99, 0};
   return h; }
 static float smokeC(v3 p, v3 c, float r0, float grow, float lean, float seed) { float t = p.y - c.y; if (t < 0) return 0; float cx = c.x + lean * t + .02f * lean * t * t, r = r0 + grow * t; float d = len2(p.x - cx, p.z - c.z) / r; if (d > 1.7f) return 0; float n = fbm(V(p.x / r0 * .5f, p.y / r0 * .4f, seed), 4); return ss(1.15f + .9f * n, .35f + .9f * n, d) / (1 + .02f * t / r0); }
 static v3 volume(v3 p, float &k) { k = .0022f * ss(9.f, .0f, p.y); v3 c = V(.62f, .53f, .38f); float a = 0; if (p.z > 100) a = .16f * smokeC(p, V(24.5f, 24.f, 124.f), 3.2f, .16f, .42f, 1); else { a += 1.0f * smokeC(p, V(-5.7f, .9f, 12.5f), .28f, .10f, .55f, 2) + 1.0f * smokeC(p, V(6.4f, 1.0f, 12.1f), .28f, .10f, .5f, 3) + .9f * smokeC(p, V(1.4f, .8f, 18.1f), .3f, .09f, .5f, 4); if (p.z > 26) a += .5f * smokeC(p, V(-15.f, .8f, 34.f), .5f, .12f, .5f, 5) + .5f * smokeC(p, V(17.f, .8f, 40.f), .6f, .13f, .5f, 6); } if (a > .002f) { k += a; c = V(.085f, .075f, .085f) + V(.10f, .08f, .055f) * sat(.4f + .6f * ns(p * .3f)); } return c; }
-static const Lamp LAMPS[] = { {{-6.f, 14.f, 2.f}, {.60f, .56f, .62f}, 2.6f, 60, 0}, {{-14.f, 7.f, 40.f}, {1.f, .84f, .56f}, 3.0f, 60, 0} };
+static const Lamp LAMPS[] = { {{-6.f, 14.f, 2.f}, {.56f, .54f, .66f}, 1.5f, 60, 0}, {{-26.f, 9.f, 34.f}, {1.f, .80f, .48f}, 5.0f, 70, 0} };
 #define NLAMP 2
 static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p;
   switch (s.id) {
-    case SKY_ID: { v3 d = -s.v; float el = d.y / len2(d.x, d.z), az = d.x / d.z; float sx = az + .335f, sy = el - .128f, sd = len2(sx, sy); float n = fbm(V(az * 3.2f + .6f * el, el * 13.f, 2), 5), m = fbm(V(az * 1.3f, el * 5.f, 7), 4); v3 lo = hex(0xd8c08c), mi = hex(0x8c7c74), hi_ = hex(0x3e3842); v3 c = mix3(lo, mi, ss(.02f, .22f, el)); c = mix3(c, hi_, ss(.16f, .46f, el)); c = mix3(c, hex(0xf0dca4), .75f * expf(-sq(sd / .20f))); float cl = ss(.02f, .30f, n + .5f * m + .25f * ss(.12f, .4f, el) - .12f); v3 cc = mix3(hex(0x6c5e5c), hex(0x2c2832), ss(.05f, .4f, el)); cc = mix3(cc, hex(0xc8a470), .7f * expf(-sq(sd / .26f)) * ss(.5f, .1f, cl)); c = mix3(c, cc, .85f * cl); if (sd < .038f) c = mix3(hex(0xfff0c8), c, .55f * cl); s.al = c; s.sky = 1; break; }
+    case SKY_ID: { v3 d = -s.v; float el = d.y / len2(d.x, d.z), az = d.x / d.z; float sx = az + .62f, sy = el - .20f, sd = len2(sx, sy); float n = fbm(V(az * 3.2f + .6f * el, el * 13.f, 2), 5), m = fbm(V(az * 1.3f, el * 5.f, 7), 4); v3 lo = hex(0xd8c08c), mi = hex(0x8c7c74), hi_ = hex(0x3e3842); v3 c = mix3(lo, mi, ss(.02f, .22f, el)); c = mix3(c, hi_, ss(.16f, .46f, el)); c = mix3(c, hex(0xf0dca4), .75f * expf(-sq(sd / .20f))); float cl = ss(.02f, .30f, n + .5f * m + .25f * ss(.12f, .4f, el) - .12f); v3 cc = mix3(hex(0x6c5e5c), hex(0x2c2832), ss(.05f, .4f, el)); cc = mix3(cc, hex(0xc8a470), .7f * expf(-sq(sd / .26f)) * ss(.5f, .1f, cl)); c = mix3(c, cc, .85f * cl); if (sd < .038f) c = mix3(V(1.45f, 1.25f, .92f), c, .45f * cl); s.al = c; s.sky = 1; break; }
     case ASHG: { float n = fbm(p * 1.7f, 4); s.al = mix3(hex(0x4a4442), hex(0x7e7671), .5f + .7f * n); s.al = mix3(s.al, hex(0x2c2827), .6f * ss(.1f, .5f, ns(V(p.x * .7f, 4, p.z * .7f)))); Vo v = voro(V(p.x * 2.3f, 0, p.z * 2.3f)); if (s.px < .03f) s.ln = .35f * ss(.04f, .01f, v.b - v.a) * ss(.1f, .5f, ns(V(p.x * .5f, 8, p.z * .5f))); float st = fr(p.x * 3.1f + 1.3f * ns(V(p.x * .7f, 1, p.z)) + p.z * .9f); s.ln = fmaxf(s.ln, .28f * ss(.05f, .015f, fminf(st, 1 - st)) * ss(.15f, .4f, ns(V(p.x * 1.9f, 6, p.z * 1.2f))) * (s.px < .03f)); Vo e = voro(p * 6.f); if (e.r > .994f && e.a < .2f && p.z < 14) { s.al = hex(0xd8641c); s.em = V(.02f, .02f, .02f); } s.wet = .15f; break; }
     case STAKE: { v3 q = V(p.y, p.x, p.z); charWood(s, q, p.z < 16 ? .25f : 0); s.al = s.al * 1.25f; break; }
     case WOODB: { s.al = mix3(hex(0x2c2624), hex(0x574b44), .5f + .6f * ns(p * 9.f)); float a = fr((p.x + p.z * .7f) * 13 + p.y * 9); s.ln = .4f * ss(.15f, .05f, fminf(a, 1 - a)) * (s.px < .012f); break; }
