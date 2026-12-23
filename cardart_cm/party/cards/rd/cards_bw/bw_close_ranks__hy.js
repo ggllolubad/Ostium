@@ -1,16 +1,18 @@
 'use strict';
-// Oak Settle (batch bw-B, 2026-12-22). The long room of an inn at night. They have dragged the great settle across the floor -> three bolts have come in and stand in the oak of its high back -> behind it, shoulder to shoulder, the company: only faces, shoulders and weapons over the top rail, every one a different height.
-// Anchor: the settle's top rail (y 322). Seen from the bolts' side, square on. Light: the hearth at the left. Layers: room -> company, back to front -> settle -> bolts -> fists on the rail -> stool and spilled mug.
-const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../parts_bw'), U = require('../parts_du2'), BM = require('../parts_bm'), O2 = require('../parts_or2'), B2 = require('../parts_bm2'), G2 = require('../parts_grip'), B5 = require('../parts_bw5'), B = require('../parts_bw6'), { hy, f, smooth, INK } = K;
+// Oak Settle (batch bw-B, third round 2026-12-22). The long room of an inn at night. They have dragged the great settle across the floor and are down behind it -> three bolts have just come in, straight from where we stand, and are driven head first into the oak of its back, the boards burst round each -> over the top rail come only the tops of heads, fingers and weapons: helm, kettle hat, black hair, veil, and four pairs of eyes, looking for who shot.
+// Anchor: the settle's top rail (y 252). Square on. Light: the hearth at the left. Layers: room -> weapons -> heads -> settle -> fingers on the rail -> bolts.
+const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../parts_bw'), U = require('../parts_du2'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), G2 = require('../parts_grip'), B5 = require('../parts_bw5'), B = require('../parts_bw6'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('bw_close_ranks', { land: [560, 360] }), lit = '#ffcf90'; B.innHall(C);
-  C.raw('<rect x="130" y="120" width="880" height="330" fill="#120a06" opacity="0.45" filter="url(#soft)"/>');
-  B.clip(C, 'M-10,-10H1130V420H-10Z', () => {
-    const o = O2.orac(C, 'oracle', { torso: -10, head: -6 }, { at: [238, 420], scale: 1.0, hide: [] }, { n: [294, 270], f: [312, 372] }); BM.litUp(C, () => o.draw(), { dx: -5, dy: 4, rim: lit, k: 1.3 }); B2.pole(C, [304, 640], [288, 58], 13, { brk: false, col: '#6a4a30' }); B.body(C, B.S([[276, 66], [274, 44], [288, 28], [302, 44], [300, 66]]), { col: '#b8903c', dark: '#3a2408', lite: '#fff2b8', w: 4, r: 5 }); o.hand('n');
-    const b = BM.bill(C, [946, 640], [966, 26], { side: 1, k: 0.96, hk: 1.2 }), P = BM.man(C, { at: [832, 398], scale: 0.96, pose: { torso: 0, head: 0 }, bill: b, n: [952, 330], f: [958, 240], lit, dx: -5, noBill: true }); P.putWith(b);
-    const R = W.him(C, { torso: -2, head: -4 }, { at: [634, 402], scale: 1.0, lit: { dx: -6, dy: 4, rim: lit } }, { n: { to: [588, 296], mace: true, grip: -97, len: 1.3, bend: 1, maxBend: 110 }, f: { to: [752, 400], grip: 30, len: 1.4, bend: -1 } }); R.draw(); B.maceOver(C, R, 0.95, { lit });
-    const d = BM.duel(C, { torso: 4, head: 2 }, { at: [412, 392], scale: 0.98 }, { n: [492, 270], f: [520, 340] }, { lit, dx: -5 }); d.put(); const g = d.fist('n'); U.rapier(C, g, -87, 214, { k: 1.1 }); d.top(['hand_n']); });
-  B.oakSettle(C, { x0: 150, x1: 978, yt: 322, ys: 482 });
-  B.stuckIn(C, [352, 408], 58, 122, { seed: 3, w: 10 }); B.stuckIn(C, [590, 388], 116, 134, { seed: 6, w: 10 }); B.stuckIn(C, [806, 430], 74, 112, { seed: 9, w: 10 });
+  const C = hy.card('bw_close_ranks', { land: [560, 360] }), lit = '#ffcf90', T = 252; B.innHall(C);
+  C.raw('<rect x="130" y="70" width="880" height="330" fill="#120a06" opacity="0.5" filter="url(#soft)"/>');
+  B.clip(C, `M-10,-10H1130V${T + 40}H-10Z`, () => {
+    const b = BM.bill(C, [700, 640], [716, 22], { side: 1, k: 0.96, hk: 1.15 }); b.put(); U.rapier(C, [902, 300], -84, 226, { k: 1.1 });
+    B2.pole(C, [566, 420], [548, 112], 15, { brk: false, col: '#4c3422' }); B5.flangeHead(C, [549, 128], -93, 96, { k: 0.72, blood: false, lit });
+    B2.rigged(C, () => { B.peek(C, 'oracle', 246, T, 1.0, [0.6, 0], { a: -4 }); B.peek(C, 'kettle', 616, T + 6, 0.98, [-0.7, 0.2], { a: 5 }); B.peek(C, 'duelist', 836, T + 10, 1.0, [-0.2, 0], { a: -5 }); }, { lit, dx: -5, wob: 2.4 });
+    B2.rigged(C, () => B.peek(C, 'helm', 430, T - 6, 1.1, [0.2, 0], { a: -2 }), { lit, dx: -5, wob: 2.4 }); });
+  B.oakSettle(C, { x0: 118, x1: 1002, yt: T + 12, ys: 458 });
+  G2.overEdge(C, [336, T], 92, 1.02); G2.overEdge(C, [524, T], 88, 1.02); B.railFingers(C, 176, T + 1, 1.0, { skin: '#d0b498' }); B.railFingers(C, 700, T + 1, 1.05, { skin: '#6c4630' }); B.railFingers(C, 924, T + 1, 1.0, { skin: '#3c2a22' });
+  B.boltAtUs(C, [262, 338], [342, 430], 1.5, { seed: 3 }); B.boltAtUs(C, [556, 330], [578, 446], 1.55, { seed: 6 }); B.boltAtUs(C, [874, 346], [784, 424], 1.45, { seed: 9 });
+  C.raw('<rect x="-10" y="-10" width="1140" height="640" fill="#0c0604" opacity="0.2"/>');
   return C.svg();
 };

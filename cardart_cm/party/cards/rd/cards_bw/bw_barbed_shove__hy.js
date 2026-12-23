@@ -13,10 +13,10 @@ module.exports = () => {
   R.shadow(560); R.draw();
   const D = X.frontDoor(C, [[590, 112], [708, 146], [648, 532], [528, 514]], { th: 24, seed: 6, col: '#8a6240' });
   G2.overEdge(C, [572, 200], 8, 1.0); G2.overEdge(C, [546, 356], 8, 1.02);
-  // spikes: two columns, three rows, all square off the one face; the lower boards are bare
-  for (const v of [0.15, 0.3, 0.45]) for (const u of [0.28, 0.76]) { const p = D(u, v); B.line(C, [[p[0] + 8, p[1] + 14], [p[0] + 96, p[1] + 28]], 9, '#000', 0.35, 'filter="url(#soft)"'); W.ironSpike(C, p, 8, 118, 15, { toward: 0.1, lx: 1, lit: '#ffffff', col: '#7c848c' }); }
-  const M = Y.foe(C, [[816, 560], [806, 474], [812, 388], [838, 306], [862, 264]], 0.9, -1, { L, lit, eyes: 'wide', seed: 6, head: -4, shadow: false, far: { sh: [806, 312], el: [752, 236], wr: [784, 150], hand: 'open' } });
-  for (const [x, yy, l] of [[776, 292, 46], [752, 346, 40]]) { C.raw(`<ellipse cx="${x}" cy="${yy}" rx="9" ry="13" fill="#8c140e" stroke="#2a0405" stroke-width="3"/>`); PV.bleed(C, [x + 2, yy + 6], l, 5.4, x); }
+  // spikes: in quincunx, all square off the one face; the lower boards are bare
+  for (const [u, v] of [[0.3, 0.13], [0.8, 0.2], [0.3, 0.29], [0.8, 0.35], [0.3, 0.45]]) { const p = D(u, v); B.line(C, [[p[0] + 8, p[1] + 14], [p[0] + 96, p[1] + 28]], 9, '#000', 0.35, 'filter="url(#soft)"'); B.taperSpike(C, p, 8, 132, 13); }
+  const M = Y.foe(C, [[816, 560], [806, 474], [812, 388], [838, 306], [862, 264]], 0.9, -1, { L, lit, eyes: 'wide', seed: 6, head: -4, shadow: false, far: { sh: [806, 312], el: [782, 226], wr: [822, 146], hand: 'open' } });
+  for (const [x, yy, l] of [[754, 268, 44], [748, 330, 52]]) { C.raw(`<ellipse cx="${x}" cy="${yy}" rx="9" ry="13" fill="#8c140e" stroke="#2a0405" stroke-width="3"/>`); PV.bleed(C, [x + 2, yy + 6], l, 5.4, x); }
   M.arm([880, 320], [958, 352], [1008, 286], 'open'); W.battleAxe(C, [1014, 226], [1050, 100], { sd: -1, W: 66 });
   B3.rain(C, 46, -30);
   return C.svg();

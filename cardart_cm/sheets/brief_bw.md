@@ -24,3 +24,4 @@ CM = /home/claude/cardart_cm. In every shell first: `export NODE_PATH=$(npm root
 - Mace head: the rig's is a black lump. Use parts_bw5 `flangeHead` over it, or light its flanges; head big enough for the blow.
 - Sparks: a third of what you think; they must never cover the contact. Wood breaks in splinters, not fire.
 - Foes' fists close OVER the shaft. No foe that does nothing. Every spike seen from one viewpoint.
+- Scratch files: all helpers share one scratchpad folder. Use your own subfolder there (its name = your letter), never a script lying loose in it.

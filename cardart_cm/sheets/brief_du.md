@@ -14,3 +14,4 @@ CM = /home/claude/cardart_cm. In every shell first: `export NODE_PATH=$(npm root
 6. Max 5 render rounds a card; then leave it at its best and name the fault. Do not ship, commit or push. /home/claude/ostium is read-only. Start no agents. Delete probes.
 7. Ideas: CM/sheets/ideas_du_<your letter>.json ({id: one plain sentence}). Places, stances and lessons: CM/cheat/du_<your letter>.md, under 25 lines, in the style of cheat/du.md.
 8. Report once, at the end, under 250 words: per card its weakest point; what the table got wrong. Keep usage low: crops where a crop answers it; no narration between steps. You stay warm: the next message brings named faults or new cards.
+- Scratch files: all helpers share one scratchpad folder. Use your own subfolder there (its name = your letter), never a script lying loose in it.

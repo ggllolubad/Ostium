@@ -15,8 +15,8 @@ module.exports = () => {
   
   Z.plinth(C, 812, 1030, 512, 604, { lx: -1, seed: 5 }); Z.roundPillar(C, 921, 70, 78, 500, { lx: -1, n: 5, seed: 6 });
   Z.plinth(C, 98, 418, 512, 604, { lx: 1, seed: 8, stump: true });
-  const R = W.him(C, { torso: -3, head: 2 }, { at: [192, 304], scale: 0.655, feet: { n: [160, 462], f: [226, 462] } }, { n: { to: [118, 326], mace: true, grip: 92, len: 1.3, bend: 1 }, f: { to: [292, 216], len: 1.35, bend: 1, grip: -86 } });
-  R.shadow(496); R.draw(); { const w = R.wr_n, h = R.maceHead_n, a = Math.atan2(h[1] - w[1], h[0] - w[0]); Z.flangeHead(C, [h[0] - Math.cos(a) * 30, h[1] - Math.sin(a) * 30], a * 57.3, 56, { k: 0.9, w: 3.4 }); } Z.soft(C, 356, 502, 84, 8, 0.6); Z.hisDoor(C, [[312, 112], [420, 96], [420, 498], [312, 508]], { edge: 'l', th: [-20, -5], kn: 'r', lx: 1, sk: 0.8 }); OE.overEdge(C, [311, 216], 0, 0.85);
+  const R = W.him(C, { torso: -3, head: 2 }, { at: [192, 288], scale: 0.655, feet: { n: [160, 462], f: [226, 462] } }, { n: { to: [116, 316], mace: true, grip: 92, len: 1.3, bend: 1 }, f: { to: [292, 206], len: 1.35, bend: 1, grip: -86 } });
+  R.shadow(496); R.draw(); { const w = R.wr_n, h = R.maceHead_n, a = Math.atan2(h[1] - w[1], h[0] - w[0]); Z.flangeHead(C, [h[0] - Math.cos(a) * 30, h[1] - Math.sin(a) * 30], a * 57.3, 56, { k: 0.9, w: 3.4 }); } Z.soft(C, 356, 502, 84, 8, 0.6); Z.hisDoor(C, [[312, 112], [420, 96], [420, 498], [312, 508]], { edge: 'l', th: [-20, -5], kn: 'r', lx: 1, sk: 0.8 }); OE.overEdge(C, [311, 206], 0, 0.85);
   Z.drumStone(C, [612, 508], 34, [64, 10], { e: 0.4, seed: 4 }); Z.drumStone(C, [478, 570], 56, [104, 22], { e: 0.4, seed: 7 }); Z.capStone(C, [704, 600], 140, -14); Z.crumbs(C, [628, 600], -20, 120, 60, 8, { seed: 5, col: '#8c8a7c' });
   return C.svg();
 };

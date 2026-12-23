@@ -16,3 +16,4 @@
 - B4.thickCandle has a blue pool (made for snow): use waxCandle indoors.
 - Third round: openIce (plain wide lake), iceThorn (faceted ice spike; smooth ones with a lumpy root are crude), iceChunk / chunksOut (varied lumps, use instead of hailBits), snagCloth (cloak dragged out on points), brokenBarb (one slanted break), forkCracks (solid cracks in ice).
 - The scratchpad is shared by all helpers: keep scripts in your own subfolder, another helper's r.sh can replace yours.
+- `zoomed(C, fn, { c, to, a, k })` = a tilted, closer camera on figures drawn upright (tilt 13 deg clockwise: he leans into the charge, the foe tips back). Hood crushed under something: parts_bw7 `bend` pushing every point inside the thing's circle out to its rim. Two points of dragged cloth beside a hand = a claw.

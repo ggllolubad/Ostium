@@ -18,3 +18,7 @@
 - A split with the grain needs splitAlong; crackIn is for upright cracks only. Heel lines with clods along both sides = railway track: taper them, grass over the lips. A shadow king's tall thin crown points = hair.
 - Foe shoved back, facing left: foeLeg toe about 200; put the door and its spikes before the foe's body, so the points sink in.
 - Stances: standing on a hill, both hands on the door; one knee, door level; two-handed drive down on a stake; bent low over the door, hands hauling apart; downhill shoulder shove.
+## Third round
+- gateGrille (portcullis; hang it above him: behind bars he reads as a prisoner), armedFoeShade ({ arm, sy, shear }: on a wall, or thrown along a floor; keep 40 px between them or they melt into one), oak, brokenHammer, boltAtUs (bolt driven in, seen from behind it), peek (top of a head over a rail, facing us: helm, kettle, duelist, oracle) + eyesFront + railFingers, packedDrift, cloakWrap, cutWater (one water level for everyone, drawn after them all).
+- Mace overhead: near bend -1 when mirrored, torso 2, head -2, plain R.draw(): the head drawn again last slides the mail collar onto his chest. taperSpike = one long point; stagger the rows, or one spike ends in the next one's root and reads as a telescope. A spike hits the breast only if the door leans forward and its lower boards are bare.
+- Scratchpad is shared between helpers: keep scripts in a folder of your own (another helper's r.sh replaced mine and sent renders to out/du).

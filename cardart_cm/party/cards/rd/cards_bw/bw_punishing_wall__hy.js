@@ -1,25 +1,23 @@
 'use strict';
-// Portcullis (batch bw-B, third round 2026-12-22). A town gate square on, on a cold morning, shut by a whole iron grille from the crown of the arch to the stones; its lower half is boarded with the planks of his door and set with long square spikes. He stands on the ground behind it, a fist on a bar either side, his weight against it
-// -> one foe has run at it with a spear: the shaft has snapped, the bright head spins away; another swings an axe at the bars. Anchor: the spike the spear met. One eye for all spikes. Layers: gate -> light in the passage -> him -> grille -> planks -> fists on the bars -> spikes -> foes, spear head.
-const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), B = require('../parts_bw6'), { hy, f, smooth, INK } = K;
+// Portcullis (batch bw-B, last round 2026-12-22). A town gate square on, on a cold morning. The iron portcullis has jammed half way down, its row of points hanging over an open gap -> he stands outside, in front of it, and shuts the rest of the way himself: his door planted on the stones, set with iron points like the gate's own, the mace lifted in his other hand
+// -> one foe's lance has flown to pieces on the points and it reels; another, farther off, thinks better of it. Drawn facing right, then flipped. Anchor: the point the lance met. Layers: gate -> dark way -> hanging grille -> far foe -> him -> door, fingers -> points -> lance -> near foe.
+const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../parts_bw'), X = require('../parts_x1'), Y = require('../parts_x2'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), G2 = require('../parts_grip'), B = require('../parts_bw6'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('bw_punishing_wall', { land: [440, 380] }), G = B.gateFront(C), L = [420, 240], lit = '#fff0cc';
-  B.clip(C, G.arch, () => { C.raw(`<rect x="360" y="60" width="400" height="510" fill="${B.rad(C, [[0, '#fff0c4'], [0.4, '#c8ac7c'], [1, '#3c2f24']], [560, 260], 320)}"/><path d="M360,540H760V580H360Z" fill="#5c4a38"/>`); });
-  const xs = [406, 468, 530, 592, 654, 716], ys = [150, 262, 386, 498];
-  const R = W.him(C, { torso: 8, head: -6 }, { at: [546, 336], scale: 0.77, feet: { n: [506, 546], f: [606, 546] }, lit: { dx: -5, dy: 4, rim: '#fff4d8' } }, { n: { to: [468, 224], grip: 90, len: 1.25, bend: 1 }, f: { to: [654, 218], grip: 90, len: 1.35, bend: 1 } });
-  B.clip(C, G.arch, () => { R.shadow(572); R.draw(); });
-  B.clip(C, G.arch, () => { for (let i = 0; i < 6; i++) { const x = 376 + i * 62; C.raw(`<rect x="${x}" y="392" width="61" height="116" fill="${B.lin(C, [[0, i % 2 ? '#a07850' : '#8e6844'], [1, '#4c3420']], [0, 392, 0, 508])}" stroke="${INK}" stroke-width="4.4"/>`); for (let k = 0; k < 6; k++) { const a = x + 8 + (k * 29 + i * 13) % 46, b = 398 + (k * 41) % 50; B.line(C, [[a, b], [a + 2, b + 24], [a - 1, b + 52]], 2.2, k % 2 ? '#e8bc84' : '#2c1a0e', 0.6); } } });
-  B.gateGrille(C, G.arch, xs, ys, 560, { x0: 372, x1: 748, w: 17 });
-  R.top('n', ['hand'], true); R.top('f', ['hand'], true);
-  const eye = [560, 440]; for (const [i, j] of [[0, 2], [2, 2], [4, 2], [1, 3], [3, 3], [5, 3], [0, 1], [5, 1]]) { const x = xs[i], y = ys[j]; B.comingSpike(C, [x, y], [x + (x - eye[0]) * 0.22, y + (y - eye[1]) * 0.36 + 4], 15); }
-  C.raw('<ellipse cx="560" cy="600" rx="230" ry="12" fill="#000" opacity="0.5" filter="url(#soft)"/>');
-  // the spear: snapped at the breast's height, its head still bright in the air
-  const tip = [xs[0] + (xs[0] - 560) * 0.22, ys[2] + (ys[2] - 440) * 0.36 + 4], s0 = [-8, 414], s1 = [304, 374];
-  const M = Y.foe(C, [[150, 604], [148, 508], [146, 412], [138, 330], [136, 290]], 0.88, 1, { L, lit, eyes: 'wide', seed: 5, head: -6 });
-  M.arm([112, 348], [44, 372], [66, 405], null); M.arm([172, 350], [222, 420], [216, 386], null); B.lanceHalf(C, s0, s1, 20, 18, { seed: 5, stripe: false, col: '#c49a60' }); M.grip([66, 405], B.ang(s0, s1), 1.1); M.grip([216, 386], B.ang(s0, s1), 1.1);
-  const hq = B.FR([322, 262], -52); B.body(C, B.PL([hq(-70, -8), hq(-8, -9), hq(-8, 9), hq(-66, 8), hq(-84, 2), hq(-72, 0)]), { col: '#c49a60', dark: '#3a2010', lite: '#fff0c8', w: 4.4, r: 4 }); B.body(C, B.PL([hq(-12, -11), hq(8, -12), hq(24, -23), hq(94, 0), hq(24, 23), hq(8, 12), hq(-12, 11)]), { col: '#c4ccd4', dark: '#3a3f48', lite: '#ffffff', w: 5, r: 7 }); B.line(C, [hq(12, 0), hq(86, 0)], 3.4, '#ffffff', 0.95);
-  B2.splinters(C, [336, 362], [[-80, 34, 44, 10], [-120, 50, 40, 9], [50, 36, 46, 10], [-20, 12, 30, 7], [100, 52, 36, 8]], 8);
-  // the axe
-  { const N = Y.foe(C, [[978, 600], [962, 506], [946, 412], [930, 332], [922, 292]], 0.88, -1, { L, lit, eyes: 'open', seed: 8, head: 4, far: { sh: [900, 340], el: [850, 392], wr: [826, 344], hand: 'fist' } }); N.axe([964, 344], [1042, 306], [1032, 214], -76, 100, 74, -1, 62); }
-  return C.svg();
+  const C = hy.card('bw_punishing_wall', { land: [780, 390] }), G = B.gateFront(C, { x0: 330, x1: 790, ys: 240 }), L = [700, 260], lit = '#fff0cc';
+  B.clip(C, G.arch, () => { C.raw(`<rect x="320" y="20" width="480" height="560" fill="${B.lin(C, [[0, '#0a090b'], [0.5, '#12100f'], [1, '#3c3026']], [0, 40, 0, 570])}"/>`); PV.halo(C, [560, 420], 200, 0.35, '#d8c090');
+    B.gateGrille(C, 'M250,-60H870V400H250Z', [350, 410, 470, 530, 590, 650, 710, 770], [92, 150, 208], 236, { x0: 300, x1: 820, w: 24, tooth: 62 }); });
+  // the one who thinks better of it
+  Y.foe(C, [[142, 548], [138, 494], [130, 438], [118, 392], [116, 368]], 0.54, 1, { L, lit, eyes: 'open', seed: 11, head: -6, rimW: 2.8, far: { sh: [136, 400], el: [176, 420], wr: [184, 384], hand: 'open' } }).sword([104, 404], [76, 440], [58, 474], 118, 66, 7);
+  const R = W.him(C, { torso: 7, head: -4 }, { at: [452, 374], scale: 0.77, feet: { n: [392, 572], f: [510, 574] }, lit: { dx: 6, dy: 4, rim: lit } }, { n: { to: [352, 232], mace: true, grip: 252, len: 1.3, bend: -1, maxBend: 120 }, f: { to: [566, 368], len: 1.35, bend: 1, grip: 88 } });
+  R.shadow(608); R.draw(); B.maceOver(C, R, 0.95, { lit: '#ffffff' });
+  C.raw('<ellipse cx="640" cy="600" rx="110" ry="12" fill="#000" opacity="0.6" filter="url(#soft)"/>');
+  const D = X.frontDoor(C, [[572, 256], [728, 284], [726, 578], [566, 604]], { th: 22, seed: 6, col: '#8a6240' }); G2.overEdge(C, [552, 368], 2, 0.94);
+  const pts = [[0.28, 0.12], [0.76, 0.24], [0.28, 0.36], [0.76, 0.5], [0.28, 0.62], [0.76, 0.76]].map(([u, v]) => D(u, v)), tip = [pts[1][0] + 112, pts[1][1] + 6]; for (const p of pts) { B.line(C, [[p[0] + 6, p[1] + 14], [p[0] + 70, p[1] + 26]], 8, '#000', 0.35, 'filter="url(#soft)"'); B.taperSpike(C, p, 3, 112, 12); }
+  // the lance gone to pieces on it, the foe thrown back with the stump couched at its breast
+  const M = Y.foe(C, [[950, 602], [948, 506], [962, 410], [992, 334], [1006, 296]], 0.86, -1, { L, lit, eyes: 'wide', seed: 5, head: -12 }), s0 = [1122, 414], s1 = [880, 360];
+  M.arm([1016, 354], [1072, 424], [1050, 398], null); B.lanceHalf(C, s0, s1, 25, 22, { seed: 5, stripe: false, col: '#d8ae70' }); M.arm([962, 360], [916, 420], [936, 372], null); M.grip([1046, 397], B.ang(s0, s1), 1.08); M.grip([936, 372], B.ang(s0, s1), 1.08);
+  B.lanceHalf(C, [944, 214], [874, 196], 22, 22, { seed: 9, stripe: false, col: '#c49a60' });
+  const h = B.FR([tip[0] + 14, tip[1] - 34], 222); B.body(C, B.PL([h(-26, -9), h(4, -10), h(12, -20), h(66, 0), h(12, 20), h(4, 10), h(-26, 9), h(-36, 2), h(-24, -2)]), { col: '#c4ccd4', dark: '#3a3f48', lite: '#ffffff', w: 5, r: 6 });
+  B2.splinters(C, [858, 336], [[-150, 26, 40, 9], [-100, 56, 48, 10], [-50, 50, 40, 9], [60, 44, 46, 10], [110, 66, 40, 9], [10, 20, 34, 8]], 8);
+  PV.flipCard(C); return C.svg();
 };

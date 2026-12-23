@@ -9,9 +9,9 @@ module.exports = () => {
   { const M = Y.foe(C, [[1050, 488], [1046, 442], [1030, 392], [1004, 356], [990, 338]], 0.52, -1, { L, lit, eyes: 'wide', seed: 7, head: -6, rimW: 2.8 }); M.sword([1036, 372], [1076, 356], [1074, 304], -100, 84, 5); M.arm([990, 376], [950, 400], [916, 388], 'open'); }
   const sh = (c, R, a, o) => Z.brokenShield(C, c, R, a, Object.assign({ lit }, o));
   sh([250, 540], 86, 20, { seed: 3, sq: 0.6, bite: [-60, 46, 0.34] }); sh([830, 540], 92, -24, { kind: 'heater', seed: 4, sq: 0.7, col: '#3c5068', col2: '#c8b48c' }); sh([392, 474], 84, -36, { kind: 'kite', seed: 8, sq: 0.8, col: '#54683c', sqa: 40 }); sh([716, 470], 82, 30, { seed: 6, sq: 0.7, col: '#8c5c34', col2: '#5c2c24', bite: [-100, 46, 0.34] });
-  const R = W.him(C, { torso: -4, head: -10 }, { at: [548, 690], scale: 0.9, hide: ['thigh_n', 'shin_n', 'foot_n', 'thigh_f', 'shin_f', 'foot_f', 'pelvis'], lit: { dx: 5, dy: 6, rim: '#ffd090' } }, { n: { to: [508, 288], len: 1.6, bend: -1, grip: 80 }, f: { to: [660, 256], len: 1.6, bend: 1, grip: 80 } });
+  const R = W.him(C, { torso: -4, head: -10 }, { at: [548, 722], scale: 0.9, hide: ['thigh_n', 'shin_n', 'foot_n', 'thigh_f', 'shin_f', 'foot_f', 'pelvis'], lit: { dx: 5, dy: 6, rim: '#ffd090' } }, { n: { to: [508, 334], len: 1.6, bend: -1, grip: 80 }, f: { to: [660, 304], len: 1.6, bend: 1, grip: 80 } });
   R.farArm();
-  const O = [484, -6], u = [150, -17], v = [34, 332], D = Z.doorBox(C, O, u, v, [-20, 8], { seed: 6, bands: [0.12, 0.8] });
+  const O = [484, 42], u = [150, -17], v = [34, 332], D = Z.doorBox(C, O, u, v, [-20, 8], { seed: 6, bands: [0.12, 0.8] });
   Z.woodSplit(C, [D(0.42, -0.02), D(0.44, 0.2), D(0.4, 0.42), D(0.46, 0.62), D(0.44, 0.72)], 20);
   for (const y of [0.34, 0.41, 0.57]) { U.ropeLine(C, [[D(0, y)[0] - 18, D(0, y)[1] + 10], D(0, y), D(0.33, y + 0.024), D(0.66, y + 0.02), D(1, y - 0.004)], 12, {}); } { const k = D(0.7, 0.43); U.ropeLine(C, [[k[0] - 4, k[1] - 14], [k[0] + 10, k[1] + 2], [k[0] - 2, k[1] + 46], [k[0] + 6, k[1] + 74]], 9, {}); U.ropeLine(C, [[k[0] - 16, k[1] + 2], [k[0] + 14, k[1] - 6]], 15, { n: 12 }); }
   R.draw({ far: false }); G.overEdge(C, D(-0.02, 0.86), -4, 1.06); G.overEdge(C, D(1.0, 0.82), 176, 1.06);

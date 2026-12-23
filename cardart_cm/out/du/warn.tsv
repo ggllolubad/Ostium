@@ -1,1 +1,49 @@
 du_drag_them_up	head -137,21,-6,207 not wholly in the window
+du_all_in	tilt 0 outside attack 2..8, clamped
+du_untouchable	anatomy: waist at -46 degrees (allowed -45..75)
+du_no_quarter	tilt 0 outside attack 2..8, clamped
+du_open_guard	head 504,41,560,121 not wholly in the window
+du_first_touch	tilt 0 outside attack 2..8, clamped
+du_first_touch	tilt 0 outside attack 2..8, clamped
+du_first_touch	tilt 0 outside attack 2..8, clamped
+du_first_touch	tilt 0 outside attack 2..8, clamped
+du_lunge	tilt 0 outside attack 2..8, clamped
+du_lunge	anatomy: ankle_f turned -73 degrees from rest (allowed -50..50)
+du_lunge	tilt 0 outside attack 2..8, clamped
+du_lunge	anatomy: ankle_f turned -65 degrees from rest (allowed -50..50)
+du_lunge	tilt 0 outside attack 2..8, clamped
+du_sweep	tilt 0 outside attack 2..8, clamped
+du_sweep	anatomy: ankle_f turned -65 degrees from rest (allowed -50..50)
+du_lunge	tilt 0 outside attack 2..8, clamped
+du_sighting_cut	tilt 0 outside attack 2..8, clamped
+du_sweep	tilt 0 outside attack 2..8, clamped
+du_sweep	anatomy: ankle_f turned -65 degrees from rest (allowed -50..50)
+du_sighting_cut	tilt 0 outside attack 2..8, clamped
+du_sweep	tilt 0 outside attack 2..8, clamped
+du_sweep	anatomy: ankle_f turned -65 degrees from rest (allowed -50..50)
+du_sighting_cut	tilt 0 outside attack 2..8, clamped
+du_close_the_measure	tilt 0 outside attack 2..8, clamped
+du_close_the_measure	anatomy: ankle_f turned -51 degrees from rest (allowed -50..50)
+du_close_the_measure	tilt 0 outside attack 2..8, clamped
+du_close_the_measure	tilt 0 outside attack 2..8, clamped
+du_sighting_cut	tilt 0 outside attack 2..8, clamped
+du_slip_and_cut	tilt 0 outside attack 2..8, clamped
+du_slip_and_cut	tilt 0 outside attack 2..8, clamped
+du_slip_and_cut	tilt 0 outside attack 2..8, clamped
+du_the_crowd_watches	tilt 0 outside attack 2..8, clamped
+du_two_step	tilt 0 outside attack 2..8, clamped
+du_two_step	head 220,-762,384,-531 not wholly in the window
+du_two_step	tilt 0 outside attack 2..8, clamped
+du_two_step	head 296,-450,417,-279 not wholly in the window
+du_the_crowd_watches	tilt 0 outside attack 2..8, clamped
+du_two_step	tilt 0 outside attack 2..8, clamped
+du_two_step	head 296,-450,417,-279 not wholly in the window
+du_the_crowd_watches	tilt 0 outside attack 2..8, clamped
+du_the_crowd_watches	tilt 0 outside attack 2..8, clamped
+du_the_crowd_watches	tilt 0 outside attack 2..8, clamped
+du_bled_pale	tilt 0 outside attack 2..8, clamped
+du_untouchable	anatomy: ankle_n turned -65 degrees from rest (allowed -50..50)
+du_bled_pale	tilt 0 outside attack 2..8, clamped
+du_bled_pale	tilt 0 outside attack 2..8, clamped
+du_forked_blade	tilt 0 outside attack 2..8, clamped
+du_bled_pale	tilt 0 outside attack 2..8, clamped

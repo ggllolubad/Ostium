@@ -1,0 +1,17 @@
+'use strict';
+// Two-Step (helper E, 2026-12-22). A tavern floor seen from a hand above the boards. The steps of a dance are chalked on it in a ring round the foe's planted boots -> his boots follow them, one crossing before the other -> with each step the rapier has gone once through the hem beside him: two fresh cuts.
+// Anchor: his crossed feet on the chalk. Layers: tavern -> chalk -> foe's boots, robe -> cuts -> blade -> his legs.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), BM = require('../parts_bm'), T3 = require('../parts_du3'), T = require('../parts_du5'), { hy, f } = K;
+module.exports = () => {
+  const C = hy.card('du_two_step', { land: [600, 380] }), L = [960, 160], lit = '#ffd79a'; const c = T.danceFloor(C);
+  // the ring of steps: round the front of the foe's boots and away behind
+  for (const [x, z, a, l] of [[-0.98, 1.62, -52, true], [-0.62, 1.22, -8, false], [-0.33, 1.33, 6, true], [0.02, 1.17, -4, false], [0.4, 1.19, 10, true], [0.76, 1.36, 42, false], [0.92, 1.7, 78, true], [0.8, 2.1, 112, false], [-0.42, 2.3, 215, true]]) T.soleMark(C, c, x, z, a, { left: l, L: 0.32 }); T.stepLine(C, c, [[-0.2, 1.24], [0.2, 1.24], [0.56, 1.32], [0.74, 1.56], [0.74, 1.86]]);
+  const M0 = { rim: '#d8a868' }; C.raw('<ellipse cx="750" cy="474" rx="190" ry="20" fill="#0a0402" opacity="0.7" filter="url(#soft)"/>');
+  BM.foeLeg(C, M0, [806, 240], [808, 310], [812, 408], 170, 1.2); BM.foeLeg(C, M0, [704, 240], [698, 320], [692, 426], 186, 1.3);
+  const M = Y.foe(C, [[752, 384], [750, 230], [742, 60], [730, -110], [724, -200]], 1.42, -1, { L, lit, eyes: 'none', seed: 5, rimW: 5, glow: 0.2, folds: 6, shadow: false });
+  T.slashOn(C, [624, 300], [742, 236], 9, [[0.3, 34, 5], [0.62, 22, 4]]); T.slashOn(C, [660, 366], [812, 284], 11, [[0.22, 26, 5], [0.5, 44, 6], [0.76, 24, 4]]);
+  const o = { at: [318, 26], scale: 1.55, hide: ['rapier', 'dagger', 'cape'] }; C.raw('<ellipse cx="300" cy="534" rx="90" ry="13" fill="#0a0402" opacity="0.6" filter="url(#soft)"/><ellipse cx="450" cy="508" rx="80" ry="12" fill="#0a0402" opacity="0.6" filter="url(#soft)"/>');
+  const R = U.fit(C, 'duelist', { torso: 0, sash: 26 }, o, { feet: { n: [256, 458], f: [414, 428] }, heel: { f: 14 } }); K.lit(C, () => R.draw(), { dx: 8, dy: 6, rim: '#ffd79a' });
+  U.rapier(C, [500, -140], 56, 494, { k: 2.2, part: 'blade', wet: [0.7, 1] });
+  return C.svg();
+};

@@ -1,8 +1,8 @@
 # Card-art redraw: start a new chat here (updated 2026-12-22, 19:00)
 
 ## Paste this as the first message of the new chat
-> Continue the Ostium card art: the cards that were never redrawn, starting with the Bulwark's 51. The Billman is finished. Set up the workspace from the `cardart-workspace` branch of ggllolubad/ostium (its README.md), then
-> read cardart_cm/MIGRATION.md (sections 0000 and Ruling only), cardart_cm/sheets/bw_pictures.md, cardart_cm/sheets/brief_bm.md and cardart_cm/cheat/bw.md. I have plenty of usage: run three or four builders at once and one independent
+> Continue the Ostium card art: the cards that were never redrawn, now the Duelist's 54. The Billman and the Bulwark are finished. Set up the workspace from the `cardart-workspace` branch of ggllolubad/ostium (its README.md), then
+> read cardart_cm/MIGRATION.md (sections 0000 and Ruling only), cardart_cm/sheets/du_pictures.md, cardart_cm/sheets/brief_du.md and cardart_cm/cheat/du.md. I have plenty of usage: run three or four builders at once and one independent
 > reviewer, all kept warm with SendMessage; look at every card full size before it ships; push in few, larger groups. Report only big milestones.
 
 ## Ruling
@@ -15,6 +15,13 @@
 > - Not affected: crude shapes, real hate symbols, and all drawing-quality faults.
 
 ## 0000. Where it stands
+- **2026-12-22, 19:45: THE BULWARK IS FINISHED.** All 51 live (13efd2eb), every one A- or better from the blind reviewer, with Stand Fast and Midwinter repainted on Cole's yes ("Redo all suggested").
+- **NOW: the Duelist's 54.** Pictures decided in sheets/du_pictures.md, brief in sheets/brief_du.md. Four builders, 8 cards each, each with its own parts file (parts_du5 to parts_du8). du_untouchable (Sidestep) is redone in the same batch (Cole's yes).
+- **What worked for the Bulwark** (51 cards in about an hour): the director looks at every first draft and sends named faults with the next 5 cards; the reviewer grades 8 to 16 at a time, shipped cards mixed in; 2 to 3 rounds; the builder ends at about 550k tokens (two batches).
+  New shared helper parts_grip.js (`overEdge`, `strapGrip`): the commonest fault was a fist laid ON the door. Mace head: parts_bw5 `flangeHead`. Stage the card's NAME, not its old id.
+- **Live cards the reviewer would send back, not touched, ask Cole:** sheets/for_cole.md (Long Reach first).
+- After the Duelist: Hexweaver 51, Vessel 87, Elementalist 40, Oracle 30, Alchemist 20, Shared 40, World 67: write one picture table a calling first (sheets/interim_t1.json has the ids).
+### Before that
 - **2026-12-22, 19:00: THE BILLMAN IS FINISHED.** All 104 cards live (C to F in bd74c980, G to J in the next art commit), every one A- or better from the blind reviewer. Every card in the game has art.
 - **USAGE (Cole, 2026-12-22, 17:36): he has a lot of usage now and wants more builders at once, same quality.** What worked: three builders with 8 cards each side by side (15 minutes), one reviewer on all of it, one round of named
   faults to all three at once (4 minutes), then a last look. Each builder gets its own parts file and renders only its own ids (sheets/brief_bm.md, point 3). Four builders should also fit (2 CPU cores were idle most of the time).

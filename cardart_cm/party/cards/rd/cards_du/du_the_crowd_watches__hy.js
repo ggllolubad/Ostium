@@ -1,0 +1,15 @@
+'use strict';
+// Spectacle (batch du-F, 2026-12-22). Night, a bear-garden. We stand in the press at the ringside and see over hats and raised fists -> in the torchlit ring the foe lies fallen across its own round shield, axe out of its hand -> he stands beside it with his blade up to the far benches, and all of them are on their feet.
+// Anchor: him, bright sand round him; the crowd is the frame. Layers: night, far folk, paling, torches -> ring -> fallen foe -> him -> the near crowd.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), BM = require('../parts_bm'), T = require('../parts_du6'), T3 = require('../parts_du3'), W = require('../parts_bw'), { hy } = K;
+module.exports = () => { const C = hy.card('du_the_crowd_watches', { land: [600, 420] }), L = [560, 240], lit = '#ffcf88'; T.bearGarden(C);
+  // the foe, slumped over its own shield
+  C.raw('<ellipse cx="910" cy="514" rx="150" ry="17" fill="#2a1406" opacity="0.6" filter="url(#soft)"/><path d="M760,512Q800,500 860,508T950,514Q910,528 840,526T760,512Z" fill="#7c140c" stroke="#2a0504" stroke-width="3"/><path d="M786,513q40,-7 90,2" stroke="#ff9a80" stroke-width="3" fill="none" opacity="0.7"/>');
+  const M = Y.foe(C, [[1000, 492], [992, 446], [962, 402], [918, 372], [880, 362]], 0.7, -1, { L, lit, eyes: 'shut', seed: 5, head: 8, rimW: 3.8, glow: 0.22, shadow: false, w: [96, 98, 90, 80, 46] });
+  M.arm([906, 410], [842, 446], [764, 470], 'open'); T.lyingShield(C, [854, 464], 80, 52, 8); W.battleAxe(C, [600, 536], [478, 520], { sd: 1, W: 40 });
+  const g = [676, 166], a = -64; U.feetShadow(C, [556, 652], 500, 0.75);
+  const o = { at: [598, 296], scale: 0.68, hide: ['rapier', 'dagger'] }, R = U.fit(C, 'duelist', { torso: -4, head: -10, cape: 6, sash: 12 }, o, { n: g, f: [492, 268], feet: { n: [646, 478], f: [560, 480] } }), fb = R.bbox('hand_f'), h = [(fb[0] + fb[2]) / 2, (fb[1] + fb[3]) / 2];
+  T.steel(C, g, a, 196, { w: 9, k: 1, part: 'blade', wet: [0.5, 0.96] }); T.dag(C, h, 152, 96, { k: 0.95 }); K.lit(C, () => R.draw(), { dx: 4, dy: 4, rim: lit }); T.steel(C, g, a, 100, { k: 1, part: 'hilt' }); R.top(['hand_n', 'hand_f']);
+  // the press in front
+  const P = (x, y, k, hat, col, arm, tilt = 0, hc) => T.onlooker(C, [x, y], k, hat, { col, arm, tilt, hc }); P(396, 590, 0.62, 'cap', '#5c5a44', null, 0, '#4c5c4c'); P(536, 604, 0.6, 'bare', '#6c4a30', null, 4); P(690, 598, 0.62, 'cap', '#4a5464'); P(836, 622, 0.6, 'cap', '#6c3a2c', null, -4, '#5c4638');
+  P(250, 596, 0.86, 'straw', '#5c4a34', { el: [160, 548], h: [176, 432], t: 'fist' }, -3); P(1030, 616, 0.86, 'felt', '#54402c', { el: [1108, 560], h: [1092, 436], t: 'fist' }, 4); P(72, 610, 1.06, 'cap', '#4c3a4a', { el: [20, 500], h: [64, 380], t: 'hat' }, 3); P(916, 650, 0.8, 'bare', '#6c5030'); P(616, 662, 0.86, 'straw', '#4c4a3a', null, 3); P(440, 660, 0.84, 'felt', '#5c3a34', { el: [352, 590], h: [376, 484], t: 'fist' }, -4); P(782, 660, 0.86, 'veil', '#4c5a5c', null, 0, '#7c4034'); return C.svg(); };
