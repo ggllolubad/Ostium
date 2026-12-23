@@ -1686,7 +1686,7 @@ module.exports = {
     { key: 'twinflame_seeress', name: 'Twinflame Seeress', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: seeress },
     { key: 'fissure_worm', name: 'Fissure Worm', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: require('./fissure_worm').heroes[0].build },
     { key: 'magma_hound', name: 'Magma Hound', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: require('./magma_hound').heroes[0].build },
-    { key: 'obsidian_shieldmaiden', name: 'Obsidian Shieldmaiden', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: shieldmaiden },
+    { key: 'obsidian_shieldmaiden', name: 'Obsidian Shieldmaiden', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./obsidian_shieldmaiden').heroes[0].build },
     { key: 'steam_wraith', name: 'Steam Wraith', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./steam_wraith').heroes[0].build },
     { key: 'rimeburnt_thrall', name: 'Rimeburnt Thrall', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./rime_thrall').heroes[0].build },
   ],
