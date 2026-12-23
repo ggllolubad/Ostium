@@ -91,6 +91,6 @@ function sledgeHauler() {
   { // a band of white fox over the brow, tied behind
     const q = h([0.355, -0.2], [0.24, -0.27], [0.04, -0.27], [-0.2, -0.16], [-0.46, 0.02]); f.stroke(q.map(p => add(p, [0, 7])), 7, '#12141c', { op: 0.5 }); f.line(q, 15, INK); f.line(q, 12, P5.SMOKE[2]); ruff(f, q.map(p => add(p, [0, -3])), 15, (p, t) => rot([-0.5, -0.8], HA - t * 0.7), { k: 8, rows: [[1, 1, 1.1]] }); ruff(f, q, 12, (p, t) => rot([-0.7, 0.8], HA - t * 0.2), { k: 7, rows: [[1, 1, 1.1], [0.7, 0, 1]] }); cordTo(f, [h([-0.45, 0.02])[0], h([-0.58, 0.1])[0], h([-0.6, 0.26])[0]], 2.6); cordTo(f, [h([-0.45, 0.02])[0], h([-0.52, 0.16])[0], h([-0.5, 0.32])[0]], 2.6); }
   f.bone('braid'); Q.plait(f, [h([-0.32, 0.18])[0], [500, 398], [540, 424], [584, 428], [612, 414]], 25, 13, P5.HAIR, { inkW: 1.4, inkH: 2.8, hairs: 5 }); { const e = [614, 413]; for (const [x, y] of [[20, -8], [24, 0], [18, 8]]) f.stroke([e, add(e, [x * 0.5, y * 0.8]), add(e, [x, y])], 5, P5.HAIR[2]); G.strap([[597, 408], [602, 420], [606, 431]], 8, P5.BONE); G.strap([[546, 412], [550, 426], [552, 440]], 7, P5.BONE); G.hoar([[506, 392], [544, 412], [588, 416]], 6, [-0.2, -1]); ici(f, [[524, 432], [596, 436]], 5, 12, 42); }
-  return f;
+  f.o.groundY = 1070; return f;
 }
 module.exports = { build: sledgeHauler, heroes: [{ key: 'sledge_hauler', name: 'Sledge Hauler', tier: 'large', w: 1500, h: 1100, flip: true, build: sledgeHauler }] };

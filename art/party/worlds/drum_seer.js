@@ -110,6 +110,6 @@ function drumSeer() {
     f.stroke([hole[4], hole[5], hole[6], hole[7], hole[8], hole[9], hole[10]].map(p => lerp(p, D(HO)[0], 0.05)), 4.4, '#4b4152'); f.line([...hole, hole[0]], 2, '#140d14'); f.line(hole.slice(5, 9).map(p => lerp(p, D(HO)[0], 0.1)), 1.3, '#9a6fd0', { op: 0.75 });
     edges(f, dense(rim, 3), () => false, 1.8, 3.4); for (let i = 0; i < 22; i++) { const a = i / 22 * 6.283 + 0.1, p = D([Math.cos(a) * 1.02, Math.sin(a) * 1.01])[0], q = D([Math.cos(a) * 0.9, Math.sin(a) * 0.9])[0]; if (i % 2) cordTo(f, [p, q], 1.7, '#d5cfc0'); }   // the thongs that hold it to the hoop
     snowOn(f, G, D([-0.62, -0.86], [-0.3, -1.03], [0.06, -1.09], [0.4, -0.99]), 7); ici(f, D([-0.4, 0.98], [0.0, 1.07], [0.4, 0.98]), 5, 12, 40, { w: 5 }); const tq = D([0.86, 0.62])[0]; strip(tq, norm([-0.1, 1]), 52, 3, P5.SMOKE); strip(add(tq, [-6, 4]), norm([0.08, 1]), 44, 2.6, P5.SMOKE); leaf(add(tq, [-3, 40]), 22, 5); }
-  return f;
+  f.o.groundY = 1370; return f;
 }
 module.exports = { build: drumSeer, heroes: [{ key: 'the_drum_seer', name: 'The Drum-Seer', tier: 'elite', w: 1100, h: 1400, flip: true, build: drumSeer }] };

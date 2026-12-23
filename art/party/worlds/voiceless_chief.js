@@ -82,6 +82,6 @@ function chief() {
   { const c = add(J.WF, [18, -13]), a = -0.16, u = [Math.cos(a), Math.sin(a)], m = [-u[1], u[0]], q = (x, v) => add(add(c, mul(u, x)), mul(m, v)); f.bone('baton'); f.bone('baton');
     G.form([q(-36, -6), q(-28, -8), q(10, -6.4), q(50, -7), q(70, -8.6), q(80, -7), [...q(84, 0), 0], q(80, 7), q(70, 8.4), q(50, 7), q(10, 6.6), q(-28, 8), q(-36, 6), q(-39, 0)], [cap([q(-34, 0), q(10, 0), q(50, 0), q(76, 0)], [8, 7, 7.4, 8.6])], P5.BONE, { cast: true, o: { hatch: 0, step: 1.3 }, after: () => { for (let i = 0; i < 9; i++) f.line([q(28 + i * 4.2, -8), q(28.6 + i * 4.2, i % 5 === 4 ? 5 : -1)], 1.3, INK, { op: 0.85 }); for (let i = 0; i < 6; i++) f.line([q(30 + i * 5, 8), q(30.6 + i * 5, 3)], 1.2, INK, { op: 0.75 }); f.line([q(68, -9), q(70, 0), q(68, 9)], 1.6, INK, { op: 0.85 }); f.line([q(-26, -8), q(-24, 0), q(-26, 8)], 1.6, INK, { op: 0.85 }); f.stroke([q(24, -3), q(50, -3.6), q(66, -4)], 1.6, '#ffffff', { op: 0.6 }); } }); ici(f, [q(30, 6), q(76, 6)], 4, 12, 40, { w: 5 }); cordTo(f, [q(-34, 4), add(q(-34, 4), [-4, 18]), add(q(-34, 4), [2, 34])], 2.4);
     f.bone('hand_f'); mitt(f, G, J.WF, c, a + Math.PI, 42, { tn: P5.SEAL, smooth: true, along: true, dark: 0.04 }); ici(f, [add(c, [-14, 20]), add(c, [10, 20])], 2, 12, 28, { w: 5 }); G.hoar([add(c, [-20, -10]), add(c, [0, -20]), add(c, [18, -18])], 6, [0, -1], 0.7); }
-  return f;
+  f.o.groundY = 1370; return f;
 }
 module.exports = { build: chief, heroes: [{ key: 'the_voiceless_chief', name: 'The Voiceless Chief', tier: 'elite', w: 1100, h: 1400, flip: true, build: chief }] };
