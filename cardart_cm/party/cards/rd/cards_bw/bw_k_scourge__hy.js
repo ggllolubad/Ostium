@@ -9,8 +9,8 @@ module.exports = () => {
   const M = Y.foe(C, [[262, 690], [244, 540], [204, 400], [166, 300], [150, 250]], 0.84, 1, { L, lit, eyes: 'wide', seed: 6, head: -12, rimW: 4, glow: 0.12, alw: 3.6 });
   const R = W.him(C, { torso: -4, head: -2 }, { at: [832, 356], scale: 0.93, mirror: true, feet: { n: [910, 558], f: [742, 560] }, lit: { dx: 5, dy: 5, rim: lit } }, { n: { to: [598, 206], len: 1.6, bend: 1, grip: -110, maxBend: 100 }, f: { to: [790, 440], len: 1.4, bend: -1, mace: true, grip: 118, maxBend: 100 } }); R.shadow(606); V.calm(C, () => R.draw()); V.body(C, V.PL([[742, 176], [760, 148], [800, 124], [826, 116], [830, 136], [792, 164], [752, 190]]), { col: '#2a241f', dark: '#120d0a', lite: '#2a241f', w: 0.1, r: 4 }); V.still(C, () => R.draw()); V.top(C, R, 'n');
   const e = R.el_n, w = R.wr_n, at = (t, o) => { const l = Math.hypot(w[0] - e[0], w[1] - e[1]), u = [(w[0] - e[0]) / l, (w[1] - e[1]) / l]; return [e[0] + (w[0] - e[0]) * t + u[1] * o, e[1] + (w[1] - e[1]) * t - u[0] * o]; }, out = Math.atan2(at(0.5, 1)[1] - at(0.5, 0)[1], at(0.5, 1)[0] - at(0.5, 0)[0]) * 57.3;
-  const b = [262, 212], h = [442, 190], g1 = [352, 201], g2 = [300, 207]; M.arm([174, 330], [222, 398], g2, null);
-  const H = V.heldScourge(C, b, h, [[at(0.86, -14), -114], [at(0.6, -16), -104], [at(0.34, -18), -94], [at(0.06, -18), -82]], [[R.P('torso', [R.h.J.pelvis.pivot[0] - 4, R.h.J.pelvis.pivot[1] - 236]), -100], [R.P('torso', [R.h.J.pelvis.pivot[0] - 34, R.h.J.pelvis.pivot[1] - 222]), -72]], { lit });
-  M.arm([210, 330], [286, 352], g1, null); A.tube(C, [H.at(0.1), H.at(0.4), H.at(0.75)], 16, 17, { col: '#7a5232', dark: '#1e1008', lite: '#f0c890', w: 4.6 }); M.grip(g2, H.deg); M.grip(g1, H.deg);
+  const b = [212, 384], h = [404, 322], g1 = [308, 353], g2 = [257, 369]; M.arm([176, 332], [186, 432], g2, null);
+  const H = V.heldScourge(C, b, h, [[at(0.86, -14), -114], [at(0.6, -16), -104], [at(0.34, -18), -94], [at(0.06, -18), -82]], [[R.P('torso', [R.h.J.pelvis.pivot[0] - 4, R.h.J.pelvis.pivot[1] - 236]), -100], [R.P('torso', [R.h.J.pelvis.pivot[0] - 34, R.h.J.pelvis.pivot[1] - 222]), -72]], { lit, sag: [-4, 10, 26, 44] });
+  M.arm([212, 330], [250, 436], g1, null); A.tube(C, [H.at(0.1), H.at(0.4), H.at(0.75)], 16, 17, { col: '#7a5232', dark: '#1e1008', lite: '#f0c890', w: 4.6 }); M.grip(g2, H.deg); M.grip(g1, H.deg);
   return C.svg();
 };

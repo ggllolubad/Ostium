@@ -4,7 +4,7 @@
 const K = require('../r2kit'), V = require('../parts_lvb'), F2 = require('../parts_fix2'), W = require('../parts_bw'), PV = require('../parts_pv'), Y = require('../parts_x2'), G2 = require('../parts_grip'), Q4 = require('../parts_fix4'), { hy } = K;
 module.exports = () => {
   const C = hy.card('bw_the_scourged_hand', { land: [600, 300] }), L = [600, 120], lit = '#ffd9a0'; PV.stoneRoom(C, { floorY: null, L: [600, 230], R: 700, warm: '#8a6844', cold: '#110d0b', bw: 128, bh: 62, seed: 12 }); PV.halo(C, [600, 260], 330, 0.45, '#ffd08c');
-  const k = 1.3, M = Y.foe(C, [[930, 700], [946, 580], [940, 470], [916, 380], [904, 340]], k, -1, { L, lit, seed: 8, head: 8, eyes: 'wide', shadow: false, rimW: 4 }); M.cleaver([970, 440], [1056, 380], [1040, 236], -96, -1, 0.95);
+  const k = 1.3, M = Y.foe(C, [[930, 700], [946, 580], [940, 470], [916, 380], [904, 340]], k, -1, { L, lit, seed: 8, head: 8, eyes: 'wide', shadow: false, rimW: 4 }); M.cleaver([970, 440], [1056, 380], [1040, 236], -96, 1, 0.95);
   // the arm he has caught, its middle line, its lower edge
   const a0 = [790, 422], a1 = [566, 362], l0 = Math.hypot(a1[0] - a0[0], a1[1] - a0[1]), u = [(a1[0] - a0[0]) / l0, (a1[1] - a0[1]) / l0], dn = [u[1], -u[0]], at = (t, o) => [a0[0] + (a1[0] - a0[0]) * t + dn[0] * o, a0[1] + (a1[1] - a0[1]) * t + dn[1] * o], up = Math.atan2(-dn[1], -dn[0]) / V.D2;
   const g = at(0.62, 38), kk = 1.95, s = 0.4 * kk, R = W.him(C, { torso: 10, head: 2 }, { at: [262, 664], scale: 1.46 }, { n: { to: [g[0] + dn[0] * 26 - 4, g[1] + dn[1] * 26], len: 1.45, bend: 1 }, f: { to: [540, 574], len: 1.4, bend: 1, grip: 60, maxBend: 90 } });

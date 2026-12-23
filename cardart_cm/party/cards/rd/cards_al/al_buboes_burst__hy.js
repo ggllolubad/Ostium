@@ -3,7 +3,7 @@
 // sores of every size, and all of them go at once: green matter spatters short and ragged every way -> the two others across the aisle flinch from it.
 // At our end he turns his back on it under a raised corner of his cloak.
 // Layers: ward -> two foes -> great foe -> sores -> spatter -> him -> cloak -> fist.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), E3 = require('../parts_el3'), A2 = require('../parts_al2'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), E3 = require('../parts_el3'), A2 = require('../parts_al2'), M4 = require('../parts_al4'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_buboes_burst', { land: [640, 260] }), c = A2.pestWard(C), L = [900, 120], lit = '#e8e8a0', S = (x, z, o) => { const p = c.P(x, 0, z), k = c.s(z) * 1.8 / 490; A2.shadow(C, p[0], p[1], 110 * k, 14 * k); return E3.stand(C, p, k, Object.assign({ L, lit, glow: 0.3 }, o)); };
   S(0.98, 2.75, { bend: [10, 12, 26, 56, 80], face: -1, head: 26, eyes: 'wide', seed: 4, near: { el: [-30, -180], wr: [40, -130], hand: 'open', sh: [34, -254] }, far: { el: [140, -200], wr: [176, -120], hand: 'open', sh: [82, -250] } });
@@ -18,8 +18,8 @@ module.exports = () => {
   for (const [k, deg, re, n, sp] of [[0, -40, 150, 46, 70], [3, 0, 130, 38, 64], [12, -62, 100, 28, 64], [2, -100, 62, 16, 80], [14, -150, 104, 28, 60], [5, 20, 96, 22, 60], [10, -90, 70, 16, 70], [1, -14, 120, 20, 60]]) A2.spray(C, [SR[k][0], SR[k][1]], deg, re, { seed: 5 + k * 3, n, spread: sp });
   A.gobs(C, [[812, 330, 7, 1.4, 1.5], [838, 372, 5, 1.5, 1.7], [796, 398, 4, 1.5, 1.5], [936, 372, 7, 1.5, 1.6], [960, 420, 5, 1.5, 1.8], [920, 440, 4, 1.5, 1.4]], { body: '#7ea838', lite: '#dcf48c', deep: '#1e2c0a' });
   // him, near us, his back to it, the cloak dragged up between
-  const o = { at: [150, 600], scale: 1.08, mirror: true, hide: ['flask'] }, gN = [282, 214], R = A.fig(C, { torso: -2, head: 24 }, o, { n: gN }); PV.log('al_buboes', `dn ${R.dn} head ${R.bbox('head').map(Math.round)} sh ${R.J('upperarm_n').map(Math.round)} el ${R.J('forearm_n').map(Math.round)}`); K.lit(C, () => R.draw(), { dx: 7, dy: 3, rim: '#e8ecb0' });
-  const W = A2.drape(C, [[284, 202], [306, 224], [318, 330], [330, 470], [342, 640], [150, 640], [160, 520], [178, 430], [206, 350], [250, 268]], [[[286, 218], [276, 340], [258, 480], [246, 640]], [[294, 222], [298, 350], [292, 500], [296, 640]], [[274, 232], [236, 350], [206, 470], [196, 640]]], { seed: 5 }); W.clip(() => A.gobs(C, [[320, 372, 8, 1.4, 1.6], [326, 440, 6, 1.5, 1.8], [308, 300, 6, 1.4, 1.5]], { body: '#7ea838', lite: '#dcf48c', deep: '#1e2c0a' }));
-  R.top(['hand_n']);
+  const gN = [296, 146], R = M4.man(C, { torso: -2, head: 20 }, { at: [132, 640], scale: 1.42, mirror: true, hide: ['flask'], fore: [1, 1.15], lit: { dx: 5, dy: 3, rim: '#e8ecb0' } }, { n: { to: gN, grip: -80 } }); R.put();
+  const W = A2.drape(C, [[298, 126], [318, 146], [330, 280], [340, 440], [350, 640], [128, 640], [146, 540], [170, 440], [206, 330], [258, 206]], [[[300, 150], [290, 300], [268, 470], [252, 640]], [[308, 152], [314, 310], [304, 480], [308, 640]], [[286, 160], [238, 310], [200, 460], [186, 640]]], { seed: 5 }); W.clip(() => A.gobs(C, [[332, 352, 8, 1.4, 1.6], [338, 430, 6, 1.5, 1.8], [320, 270, 6, 1.4, 1.5]], { body: '#7ea838', lite: '#dcf48c', deep: '#1e2c0a' }));
+  R.put({ arms: 'n' });
   return C.svg();
 };

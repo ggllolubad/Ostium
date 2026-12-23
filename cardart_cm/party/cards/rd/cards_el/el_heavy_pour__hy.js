@@ -16,7 +16,7 @@ module.exports = (course = 'fire') => {
   const F = P.foe10(C, null, [], { p: [g[0] + 6, g[1] + 18], k: 0.56, lit: cl, L: [mid, 200], glow: 0.4, bend: [0, -2, 0, 8, 14], dy: [0, 4, 10, 20, 26], face: -1, head: -4, eyes: 'wide', seed: 6, rimW: 3.4, near: { sh: [46, -236], el: [138, -250], wr: [160, -344], hand: 'open' }, far: { sh: [-30, -232], el: [-112, -258], wr: [-124, -350], hand: 'open' } });
   if (course !== 'fire') P.hands16(F);
   // it breaks over hood and shoulders and runs down in front
-  { const fr = () => F.solid(() => { P.front16(C, course, F, { top: walk + 40, w: 40, s: 40, seed: 6 }); }); if (['fire', 'water', 'toxin'].includes(course)) P.keepOff20(C, F, fr); else fr(); if (course === 'fire') { P.hands20(C, F); P.flames20(C, F, 27); } if (course === 'water') P.crown20(C, F, 30); } F.eyes();
+  { const fr = () => F.solid(() => { P.front16(C, course, F, { top: walk + 40, w: 40, s: 40, seed: 6 }); }); if (['fire', 'water', 'toxin', 'frost'].includes(course)) P.keepOff20(C, F, fr); else fr(); if (course === 'fire') { P.hands20(C, F); P.flames20(C, F, 27); } if (course === 'water') P.crown20(C, F, 30); } F.eyes();
   for (const sd of [-1, 1]) P.run16(C, course, [g[0] + sd * 66, g[1] + 16], [g[0] + sd * 190, g[1] + 26], 42, { seed: 8 + sd });
   // him, over the edge of the sheet; the board he has kicked out
   m.shadow(p[0], p[1], 90); m.draw(); m.eye();

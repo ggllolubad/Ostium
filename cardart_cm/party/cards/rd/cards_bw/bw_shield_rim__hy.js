@@ -3,7 +3,7 @@
 // We stand on his side of the door: its ledges and straps face us, never its hinges or its ring. Anchor: the rim in the sleeve. Layers: camp, fires -> foe -> axe -> its arm -> door, rim -> straps -> his far arm -> him -> his near arm -> blood.
 const K = require('../r2kit'), V = require('../parts_lvb'), BM = require('../parts_bm'), PV = require('../parts_pv'), W = require('../parts_bw'), X = require('../parts_x1'), Y = require('../parts_x2'), OE = require('../parts_grip'), Z = require('../parts_bw5'), F2 = require('../parts_fix2'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('bw_shield_rim', { land: [850, 270] }), L = [930, 90], rim = '#ffc88c'; Z.nightCamp(C, {}); PV.halo(C, [960, 300], 340, 0.8, '#d07434');
+  const C = hy.card('bw_shield_rim', { land: [850, 270] }), L = [930, 90], rim = '#ffc88c'; Z.nightCamp(C, {}); C.raw('<path d="M-20,470L240,452L620,440L980,446L1140,460V640H-20Z" fill="#140e0b" filter="url(#soft)"/>'); for (let i = 0; i < 24; i++) { const x = 6 + i * 47 + (i * 37 % 19), y = 470 - (i * 29 % 23); X.line(C, [[x, 640], [x + 5, 560], [x + 9, y]], 13, '#090605'); X.line(C, [[x + 6, 620], [x + 11, 560], [x + 14, y + 8]], 1.8, '#6a4024', 0.5); } PV.halo(C, [960, 300], 340, 0.8, '#d07434');
   const F = Y.foe(C, [[1096, 780], [1088, 640], [1068, 500], [1034, 366], [1008, 296]], 1.24, -1, { L, lit: rim, eyes: 'wide', seed: 7, head: -14, rimW: 5, glow: 0.2, shadow: false, ak: 0.82 });
   C.g('scale(1.9)', C2 => W.battleAxe(C2, [340, 56], [262, 22], { sd: -1, W: 40 }));
   // its axe arm: shoulder, elbow, and a forearm that has folded over the rim where there is no joint

@@ -478,3 +478,82 @@ al_boiling_flood	n falls 19 px short
 al_plague_pyre	f grip 29 deg off what the wrist can turn
 al_plague_pyre	n grip 11 deg off what the wrist can turn
 al_boiling_flood	n falls 19 px short
+al_cauterize	n grip 17 deg off what the wrist can turn
+al_cauterize	n grip 17 deg off what the wrist can turn
+al_cauterize	n grip 12 deg off what the wrist can turn
+al_cauterize	n grip 12 deg off what the wrist can turn
+al_cauterize	n grip 12 deg off what the wrist can turn
+al_cauterize	n grip 12 deg off what the wrist can turn
+al_greek_fire	n grip 7 deg off what the wrist can turn
+al_lye_splash	f grip 11 deg off what the wrist can turn
+al_lye_splash	n grip 24 deg off what the wrist can turn
+al_black_death	f grip 23 deg off what the wrist can turn
+al_powder_charge	n falls 7 px short
+al_aqua_fortis	head 243,10,322,132 not wholly in the window
+al_bandolier	anatomy: elbow_f at 148 degrees (allowed -160..12)
+al_fen_water	f grip 18 deg off what the wrist can turn
+al_black_rot	head 325,40,380,114 not wholly in the window
+al_untested_dose	forearm_n crosses the face
+al_untested_dose	anatomy: ankle_n turned -79 degrees from rest (allowed -50..50)
+al_the_great_work	n falls 20 px short
+al_theriac	anatomy: ankle_n turned -54 degrees from rest (allowed -50..50)
+al_quintessence	f grip 17 deg off what the wrist can turn
+al_quintessence	f grip 17 deg off what the wrist can turn
+al_calx	head 206,124,528,579 not wholly in the window
+al_refill	f grip 12 deg off what the wrist can turn
+al_refill	f grip 12 deg off what the wrist can turn
+al_measured_dose	n falls 5 px short
+fl_iron	f falls 36 px short
+al_measured_dose	n falls 5 px short
+al_ripen	f grip 31 deg off what the wrist can turn
+al_ripen	n grip 23 deg off what the wrist can turn
+al_ripen	f grip 31 deg off what the wrist can turn
+al_ripen	n grip 23 deg off what the wrist can turn
+al_prima_materia	f grip 24 deg off what the wrist can turn
+al_prima_materia	f grip 24 deg off what the wrist can turn
+al_superheat	f grip 9 deg off what the wrist can turn
+al_superheat	n grip 7 deg off what the wrist can turn
+al_superheat	f grip 9 deg off what the wrist can turn
+al_superheat	n grip 7 deg off what the wrist can turn
+al_quench	n grip 18 deg off what the wrist can turn
+al_beak_mask	head 316,32,696,343 not wholly in the window
+al_triage	f grip 24 deg off what the wrist can turn
+al_triage	f grip 24 deg off what the wrist can turn
+al_solve_et_coagula	n falls 16 px short
+al_hurled_pitch	f grip 18 deg off what the wrist can turn
+al_hurled_pitch	n grip 27 deg off what the wrist can turn
+al_fen_water	f grip 8 deg off what the wrist can turn
+al_black_rot	f grip 12 deg off what the wrist can turn
+al_measured_dose	n falls 5 px short
+al_wormwood	tilt 0 outside attack 2..8, clamped
+al_liquid_courage	head 418,44,498,178 not wholly in the window
+al_wormwood	n grip 10 deg off what the wrist can turn
+al_wormwood	n grip 10 deg off what the wrist can turn
+al_wormwood	n grip 10 deg off what the wrist can turn
+al_wormwood	n grip 10 deg off what the wrist can turn
+al_miasmatic_cloud	f grip 8 deg off what the wrist can turn
+al_miasmatic_cloud	f grip 8 deg off what the wrist can turn
+al_foul_bellows	head 225,37,326,175 not wholly in the window
+al_foul_bellows	anatomy: elbow_f at -176 degrees (allowed -160..12)
+al_rectify	anatomy: ankle_n turned -92 degrees from rest (allowed -50..50)
+al_base_to_gold	f grip 8 deg off what the wrist can turn
+al_base_to_gold	n grip 31 deg off what the wrist can turn
+al_base_to_gold	f grip 8 deg off what the wrist can turn
+al_base_to_gold	n grip 31 deg off what the wrist can turn
+fl_salts	f falls 33 px short
+al_magnum_opus	n falls 6 px short
+fl_simple	f grip 32 deg off what the wrist can turn
+fl_simple	f grip 32 deg off what the wrist can turn
+fl_salts	f falls 26 px short
+al_foul_bellows	n grip 27 deg off what the wrist can turn
+al_foul_bellows	n grip 27 deg off what the wrist can turn
+fl_simple	f grip 29 deg off what the wrist can turn
+fl_simple	f grip 29 deg off what the wrist can turn
+fl_salts	f falls 37 px short
+fl_simple	f grip 29 deg off what the wrist can turn
+fl_simple	f grip 29 deg off what the wrist can turn
+al_rectify	anatomy: ankle_n turned -92 degrees from rest (allowed -50..50)
+al_base_to_gold	f grip 8 deg off what the wrist can turn
+al_base_to_gold	n grip 31 deg off what the wrist can turn
+al_base_to_gold	f grip 8 deg off what the wrist can turn
+al_base_to_gold	n grip 31 deg off what the wrist can turn

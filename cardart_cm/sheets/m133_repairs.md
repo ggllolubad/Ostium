@@ -1,3 +1,32 @@
+# Review m133
+- 1: el:el_cascade@fire
+- 2: el:el_brass_gauge@fire
+- 3: el:el_clinker@water
+- 4: el:el_clean_copy@void
+- 5: el:el_brass_gauge@frost
+- 6: el:el_blot_spread@frost
+- 7: el:el_afterglow@frost
+- 8: el:el_chain_of_ink@void
+- 9: el:el_chimney_fire@lightning
+- 10: el:el_cascade@void
+- 11: el:el_afterglow@water
+- 12: el:el_brass_gauge@toxin
+- 13: el:el_brim_over@frost
+- 14: el:el_blot_spread@toxin
+- 15: el:el_chain_of_ink@lightning
+- 16: el:el_afterglow@void
+- 17: el:el_cascade@frost
+- 18: el:el_clinker@frost
+- 19: el:el_clean_copy@toxin
+- 20: el:el_chimney_fire@toxin
+- 21: el:el_brim_over@void
+- 22: el:el_clean_copy@frost
+- 23: el:el_brim_over@water
+- 24: el:el_chain_of_ink@frost
+- 25: el:el_blot_spread@lightning
+- 26: el:el_clinker@void
+- 27: el:el_chimney_fire@void
+
 CLEAN: 5, 7, 8, 9, 10, 11, 12, 15, 16, 17, 20, 24, 27
 FIX: 1, 2, 3, 4, 6, 13, 14, 18, 19, 21, 22, 23, 25, 26
 RESTAGE: none

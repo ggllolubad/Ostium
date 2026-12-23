@@ -12,7 +12,7 @@ module.exports = (course = 'frost') => {
   F.solid(() => { for (const [i, [q, z]] of holes.entries()) E9.pit9(C, q, z, { seed: 5 + i, up: 0.6 }); });
   for (const [i, [q, z, a]] of holes.entries()) { const L = z * 3.9, s = Math.cos(a * 0.01745) > 0 ? 1 : -1; for (const [d, l, w, b] of [[-34, 0.56, 0.2, 0.2], [30, 0.62, 0.22, -0.1], [-12, 0.86, 0.25, 0.1], [11, 1.06, 0.27, 0]]) M.chunk(C, [q[0] - s * z * 0.3, q[1] + b * z], a + d + (i * 7 % 9) - 4, L * l, L * w * 0.8, { seed: i * 9 + Math.round(d) }); M.rime(C, [q[0] - s * z * 0.26, q[1]], z * 0.6, z * 0.34, { seed: 11 + i, fr: 0 }); }
   // the phial, broken on its breast, and what was in it
-  F.solid(() => X.hit10(C, 'frost', [h[0] + 4, h[1] + 8], 54, { dir: [0.7, 0.6], seed: 6, avoid: F.keep(48) })); E9.splash(C, h, 62, 200, 5); PV.halo(C, [h[0] - 40, h[1] - 40], 84, 0.5, '#e8fbff'); X.phial13(C, [h[0] - 24, h[1] - 12], 62, -143, { seed: 6, tint: '#c8ecfc' }); F.eyes();
+  F.solid(() => X.hit10(C, 'frost', [h[0] + 4, h[1] + 8], 54, { dir: [0.7, 0.6], seed: 6, avoid: F.keep(48) })); E9.splash(C, h, 62, 200, 5); PV.halo(C, [h[0] - 40, h[1] - 40], 84, 0.5, '#e8fbff'); X.phial19(C, [h[0] - 24, h[1] - 12], 62, -143, { seed: 6, tint: '#c8ecfc' }); F.eyes();
   PV.arcStreak(C, PV.curve([[R.wr_n[0] + 20, R.wr_n[1]], [400, 92], [500, 130], [h[0] - 104, h[1] - 74]], 60).slice(6, 56), 1.5, 8, { col: '#e8faff', op: 0.6 });
   return C.svg();
 };

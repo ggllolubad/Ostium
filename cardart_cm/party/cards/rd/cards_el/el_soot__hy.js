@@ -12,8 +12,9 @@ module.exports = (course = 'fire') => {
   E.sootCloud(C, way, 16, 150, { seed: 7, g, glow: cl }); if (course !== 'frost') M.hit(C, course, [ctr[0] - 4, ctr[1] + 6], 96, { dir: [1, -0.4], avoid: F0.eyesAt.map(e => [...e, 60]) }); E.sootCloud(C, way, 16, 150, { seed: 7, g, glow: cl, part: 'front' });
   if (course === 'frost') rimed(C, ctr, pm);
   const F = foe7(C, null, [], o);
-  C.raw(`<path d="M823,418L862,416L868,500L820,500Z" fill="${F.col}"/>`);   // the front corner of its cape would stick out behind the hand as a stray zigzag
-  F.arm([-26, -262], [-54, -170], [-84, -246], 'open'); if (course === 'frost') settles(C, F); F.eyes();
+  if (course === 'frost') settles(C, F); F.arm([-26, -262], [-54, -170], [-84, -246], 'open');
+  { const d = 'M817,442L818,430L830,424L852,416L870,500L822,500Z'; C.raw(`<path d="${d}" fill="${F.col}" stroke="${F.col}" stroke-width="3"/>`); }   // the front corner of its cape would stick out behind the hand as a stray zigzag
+  F.eyes();
   const R = M.mage(C, { torso: 4, head: -14 }, { at: [96, 700], scale: 1.5, course, legs: null, bag: false }, { n: { to: wr, open: true, bend: 1, len: 1 } }); R.draw({ near: false }); R.eye();
   { const m = R.H([361, 271]); breath(C, m, [pm[0] + 6, pm[1] - 10]); }
   const S = E6.sleeve6(C, R.el_n, wr, ha, 32 * hk, {}); R.top('n', ['mouth', 'fore', 'sleeve'], true);

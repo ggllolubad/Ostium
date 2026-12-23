@@ -9,9 +9,9 @@ module.exports = (course = 'fire') => {
   const d = U.fit(C, 'duelist', { torso: 4, head: 6 }, { at: [978, 604], scale: 1.4, mirror: true, hide: ['rapier', 'dagger'] }, { n: fs, f: [900, 560] });
   // the brush: its point on the blade, its handle up and back to his fist
   const ba = 62, bk = 0.62, u = [Math.cos(ba / 57.3), Math.sin(ba / 57.3)], bend = 14, off = [138 * bk, (4 + bend * 1.3) * bk], bp = [p[0] - (off[0] * u[0] - off[1] * u[1]), p[1] - 4 - (off[0] * u[1] + off[1] * u[0])], gp = [bp[0] - u[0] * 120 * bk, bp[1] - u[1] * 120 * bk];
-  const m = M.mage(C, { torso: 14, head: 4 }, { at: [104, 640], scale: 1.4, course, legs: null, bag: false }, { n: { to: gp, grip: ba, bend: 1, len: 1.12 }, f: { to: [372, 540], grip: 90, bend: 1, len: 1.1 } });
+  const m = M.mage(C, { torso: 14, head: 4 }, { at: [104, 640], scale: 1.4, course, bag: false }, { n: { to: gp, grip: ba, bend: 1, len: 1.12 }, f: { to: [372, 540], grip: 90, bend: 1, len: 1.1 } });
   PV.halo(C, [980, 300], 300, 0.3, '#14120e'); PV.halo(C, [190, 320], 300, 0.35, '#14120e'); K.lit(C, () => d.draw(), { dx: 7, dy: 3, rim: '#fff4dc' }); E4.onFig(C, () => d.draw(), () => PV.halo(C, p, 560, 1, cl), { op: 0.7, edge: [14, -4] });
-  const dr = () => m.draw({ near: false }); dr(); E4.onFig(C, dr, () => PV.halo(C, p, 520, 1, cl), { op: 0.95, edge: [-22, -6] }); m.eye(); Z.inkPot15(C, [m.wr_f[0] + 14, m.wr_f[1] + 44], 0.9, course); m.top('f', ['hand']);
+  const dr = () => m.draw({ near: false }); dr(); E4.onFig(C, dr, () => PV.halo(C, p, 520, 1, cl), { op: 0.95, edge: [-22, -6] }); m.eye(); { const q = [m.wr_f[0] + 62, m.wr_f[1] + 44]; Z.inkPot15(C, q, 0.9, course); Z.potHandle21(C, q, 0.9); } m.top('f', ['hand']);
   const B = E6.broadBlade(C, g, a, l, w); if (course === 'frost') { const e = []; for (const s of [-1, 1]) { const q = Array.from({ length: 9 }, (_, i) => B.Q(l * 1.0 * i / 8, s * w * 1.5)); e.push(...(s < 0 ? q : q.reverse())); } M.light(C, course, B.Q(l * t1 / 2, 0), 130, 0.5); require('../parts_el16').hoar16(C, [t1, t1 * 0.66, t1 * 0.33, 0.03].map(t => B.Q(l * t, 0)), w * 1.25, e, { seed: 5 }); } else E6.coat6(C, course, B, l, w, 0.03, t1); E6.plainHilt(C, g, a, { k: 0.9, l: 88 }); d.top(['hand_n']);
   E5.bigBrush(C, bp, ba, bk, course, { bend }); m.top('n'); m.veins('n');
   return C.svg();

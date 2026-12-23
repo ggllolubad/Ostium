@@ -8,7 +8,7 @@ module.exports = () => {
   const C = hy.card('al_brine_splash', { land: [420, 240] }), L = [560, 60], lit = '#dceae4', r = PV.rng11(6);
   PV.shore(C, { seed: 14, sky: ['#33464e', '#a8bcb8'], sea: ['#4e7c84', '#1e3a40'] });
   A5.foeTall(C, [92, 578], 466, { k: 0.62, bend: [6, 2, 0, -8, -14], face: 1, head: -8, L, lit, eyes: 'wide', seed: 4, glow: 0.24, armF: [[36, 316], [22, 402], { flip: true }], armN: [[146, 304], [160, 216], {}] });
-  A5.foeTall(C, [470, 556], 404, { k: 0.54, bend: [0, 0, 2, 6, 8], face: 1, head: 6, L, lit, eyes: 'wide', seed: 9, glow: 0.24, armF: [[424, 330], [420, 410], { flip: true }] });
+  A5.foeTall(C, [494, 556], 462, { k: 0.6, bend: [0, 0, 2, 6, 8], face: 1, head: 6, L, lit, eyes: 'wide', seed: 9, glow: 0.24, armF: [[440, 306], [432, 396], { flip: true }] });
   const big = A5.foeTall(C, [306, 622], 590, { k: 0.82, bend: [6, 6, 0, -22, -40], face: 1, head: -12, L, lit, eyes: 'wide', seed: 17, glow: 0.26, armN: [[210, 288], [178, 372], { flip: true }] });  F9.shoulderArm(C, big, big.at(24.4, 0.6), [404, 214], [428, 104], 0.82, {});
   const hit = [330, 372];
   const bucketMouth = () => { const a = -98 / 57.2958; return (u, v) => { const x = 62 * u, y = -56 - 21 * v; return [bk[0] + x * Math.cos(a) - y * Math.sin(a), bk[1] + x * Math.sin(a) + y * Math.cos(a)]; }; };   // u along the mouth (-1 its lower lip), v toward its far side

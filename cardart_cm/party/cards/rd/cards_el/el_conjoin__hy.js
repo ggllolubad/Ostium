@@ -6,7 +6,7 @@ const X = require('../parts_el19'), { K, A, PV, M, E4, E9, hy, f, smooth, foe10 
 const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 module.exports = (course = 'fire') => {
   const C = hy.card('el_conjoin', { land: [430, 400], course }), nx = M.NEXT[course], cl = M.CC[course][3]; X.hall19(C, {});
-  PV.halo(C, [380, 300], 330, 0.4, '#d8c8a0'); const F = foe10(C, null, [], { p: [412, 856], k: 1.5, hd: 0.62, L: [560, 420], lit: cl, glow: 0.36, face: 1, head: -14, seed: 6, bend: [10, 4, 0, -22, -36], dy: [0, 0, 2, 8, 14], eyes: 'wide', far: { sh: [48, -222], el: [92, -106], wr: [124, -160], hand: 'open' }, back: { arm: [[-66, -230], [-134, -240], [-150, -330]], axe: [-74, 84, 62, 1, 56] } });
+  PV.halo(C, [380, 300], 330, 0.4, '#d8c8a0'); const F = foe10(C, null, [], { p: [412, 856], k: 1.5, hd: 0.62, L: [560, 420], lit: cl, glow: 0.36, face: 1, head: -14, seed: 6, bend: [10, 4, 0, -22, -36], dy: [0, 0, 2, 8, 14], eyes: 'wide', far: { sh: [48, -222], el: [92, -106], wr: [124, -160], hand: 'open' }, back: { arm: [[-66, -230], [-144, -250], [-168, -346]], axe: [-100, 84, 60, 1, 56] } });
   const b = [500, 414], q = PV.curve([[262, 446], [318, 470], [384, 464], [446, 434], b], 60), m = q[31], av = F.keep(50);
   F.solid(() => { T18(C, course, F, [m[0] - 16, m[1] + 6], 48, () => X.take10(C, course, F, [m[0] - 30, m[1] + 116], 40, { seed: 5 }), { bolt: false, drift: -0.3, burn: 1 }); T18(C, nx, F, [m[0] + 18, m[1] - 2], 46, () => X.take10(C, nx, F, [m[0] + 44, m[1] + 130], 34, { seed: 8 }), { bolt: false, burn: 1 }); });
   // one long line of the pen: a blot at its start, dry and wet, and another course from its middle on
