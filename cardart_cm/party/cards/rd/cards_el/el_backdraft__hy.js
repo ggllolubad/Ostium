@@ -15,7 +15,7 @@ module.exports = (course = 'fire') => N30.frost30(() => {
   const O3 = [[2.5, 2.52], { ...base, bend: [-24, -4, 14, 34, 46], dy: [0, 0, 4, 10, 14], head: -4, seed: 11, far: { sh: [58, -284], el: [106, -206], wr: [104, -122], hand: 'open' } }];
   const p2 = c.P(2.5, 1.05, 3.7), p3 = c.P(2.28, 0.98, 2.52);
   root(() => { throwIt([m0[0] - 200, m0[1] - 60], [p2[0] - 20, p2[1]], { w: 72, sag: -22, seed: 5 }); });
-  root(() => throwIt([m0[0] + 20, m0[1] + 70], [p3[0] - 34, p3[1]], { w: 66, sag: course === 'frost' ? 46 : 8, seed: 3 }));
+  root(() => course === 'frost' ? N30.loose30(C, [[m0[0] + 10, m0[1] - 70], [690, 190], [800, 150], [884, 196], [914, 280], [p3[0] - 16, p3[1] - 6]], 36, { seed: 4, n: 62, z: 36, k0: 0.45, snow: 1.6 }) : throwIt([m0[0] + 20, m0[1] + 70], [p3[0] - 34, p3[1]], { w: 66, sag: 8, seed: 3 }));   // VF, 23 Dec: ice to the third foe goes over the second one's hood, not through him
   const F2 = foe7(C, c, ...O2), h2 = F2.at(18, 0.75);
   const F3 = foe7(C, c, ...O3), h3 = F3.at(16, 0.8);
   F3.axe([10, -284], [-44, -246], [-50, -330], -84, 92, 56, -1, 76);

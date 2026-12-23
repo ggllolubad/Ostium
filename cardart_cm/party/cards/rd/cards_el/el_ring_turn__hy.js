@@ -10,7 +10,8 @@ const ringOf = (C, course, p, R) => { const D2 = Math.PI / 180, at = (a, k) => [
   const TT = [[174, 1.8, 0.14, 5], [207, 1.42, 0.11, 7], [234, 1.16, 0.1, 0], [258, 1.3, 0.1, -6], [288, 1.14, 0.12, 0], [316, 1.44, 0.12, 6], [343, 1.18, 0.1, 0], [14, 1.6, 0.13, -5], [42, 1.24, 0.11, 5], [70, 1.36, 0.1, 4], [104, 1.16, 0.12, 0], [131, 1.4, 0.12, -6], [153, 1.12, 0.1, 0]];
   const S = []; for (let a = 0; a < 360; a += 30) S.push(A.ribD(Array.from({ length: 6 }, (_, i) => at(a - 3 + i * 7.4, 1.035)), Array.from({ length: 6 }, (_, i) => R * (0.05 + 0.028 * Math.sin((a + i * 7.4) * 0.11) + 0.012 * r())), 24, 0.05, a)); for (const [a, k, w, b] of TT) { const e = at(a + b * 1.5, k), q = [at(a, 0.99), at(a + b * 0.15, 1 + (k - 1) * 0.34), at(a + b * 0.7, 1 + (k - 1) * 0.7), e]; S.push(A.ribD(q, [w * 2.3, w * 0.95, w * 0.42, w * 0.26].map(v => v * R), 34, 0.04, a), V.dot25(e, R * w * 0.34)); if (k > 1.4) { const d = at(a + b * 1.9, k + 0.12); S.push(V.tear25(d, R * w * 0.22, Math.atan2(d[1] - e[1], d[0] - e[0]), 1.7)); if (k > 1.6) S.push(V.dot25(at(a + b * 2.1, k + 0.22), R * w * 0.14)); } }
   V.goo25(C, course, S.join(' '), E9.box([at(0, 2.3), at(90, 1.6), at(180, 2.3), at(270, 1.6)], 10), 40, { seed: 5, rag: 1.4 }); };
-module.exports = (course = 'fire') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: no blunt ice blocks, pointed crystals out of one bank of rime
+module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_ring_turn', { land: [540, 170], course }), cl = M.CC[course][3], sun = [478, 176], R = 122, glow = X.mix(cl, '#fff0d8', 0.35), c = X.stoneRing(C, { v: [478, 432], sun, glow });
   if (course === 'toxin' || course === 'void') { X.corona(C, course, sun, R, { seed: 5, skip: () => true }); ringOf(C, course, sun, R); } else X.corona(C, course, sun, R, { seed: 5 });
   const z = 2.6, k = c.s(z) * 1.8 / 606, py = 0.46; c.slab(-0.72, 0.66, z - 0.35, z + 0.4, py);
@@ -21,5 +22,5 @@ module.exports = (course = 'fire') => {
   F.arm([34, -274], [-44, -330], [18, -404], 'open'); F.eyes();
   const p = c.P(0, py, z), m = him7(C, c, [], { torso: 2, head: 2 }, { course, p, k, hipY: 296, lit: { rim: cl } }, (o, s) => ({ n: { to: [o[0] + 156 * s, o[1] - 286 * s], open: true, spread: 0.75, curl: 0.2, wrist: -4, bend: 1, len: 1 }, f: { to: [o[0] + 104 * s, o[1] - 70 * s], open: true, spread: 0.4, curl: 0.3, bend: 1 } })); m.shadow(p[0], p[1] + 2, 120); m.draw(); m.eye(); m.veins('n');
   return C.svg();
-};
+});
 module.exports.courses = true;

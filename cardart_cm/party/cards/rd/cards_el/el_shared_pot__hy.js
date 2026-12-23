@@ -4,7 +4,8 @@
 // Anchor: the pot on the board. Layers: hall -> duelist, hexweaver, him -> table -> pot, lid -> bowls -> hands -> ladle, pour -> fist.
 const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A2 = require('../parts_al2'), M = require('../parts_el2'), E4 = require('../parts_el4'), E5 = require('../parts_el5'), U = require('../parts_du2'), E6 = require('../parts_el6'), X = require('../parts_el14'), { hy, f, smooth } = K;
 const N27 = require('../parts_el27'); // VB, 23 Dec: what rises in the pot stays inside its rim
-module.exports = (course = 'fire') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: no blunt ice blocks, pointed crystals out of one bank of rime
+module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_shared_pot', { land: [560, 330], course }), cl = M.CC[course][3], [c0, c1, c2] = E5.RC[course]; E6.refectory(C); const P = [630, 536], bD = [292, 384], bH = [872, 410];
   PV.halo(C, [560, 300], 420, 0.3, '#0a0806');
   const d = U.fit(C, 'duelist', { torso: 4, head: 4 }, { at: [170, 520], scale: 1.12, hide: ['rapier', 'dagger'] }, { n: [bD[0] - 62, bD[1] + 34], f: [bD[0] - 40, bD[1] + 6] }), h = U.fit(C, 'hexweaver', { torso: 0, head: -8 }, { at: [1004, 520], scale: 1.16, mirror: true, hide: ['pin', 'poppet'] }, { n: [bH[0] + 62, bH[1] + 34], f: [bH[0] + 40, bH[1] + 6] });
@@ -18,7 +19,7 @@ module.exports = (course = 'fire') => {
   // the ladle over her bowl, and what runs from its lip
   A2.pourRun(C, [sp[0] + 26, sp[1] + 8], [bH[0] - 8, bH[1] + 2], 8, { body: course === 'void' ? '#1c0f34' : c0, lite: course === 'void' ? '#c8a0ff' : c1, deep: c2, sag: 14 }); A2.ladle(C, [gL[0] - 70, gL[1] - 40], sp, 24, 1.1, course === 'void' ? '#3a1c66' : c0); M.light(C, course, [sp[0] + 10, sp[1]], 80, 0.6); m.top('n'); m.veins('n');
   return C.svg();
-};
+});
 // what stirs in the pot: it stands on the broth and is cut off by the near side of the inner rim. Water: a round low splash, its lip rolled over, drops above it; slime: a swelling with bubbles and one run down the pot's outside; frost: one crust with crystals
 function inPot(C, cs, T) { const [x, y] = T.c, a = T.rr * 0.93, b = T.rr * 0.206, r = PV.rng11(8), G = v => v.toFixed(1), dot = (p, z) => N27.dot24(p, z); M.light(C, cs, [x + 40, y - 20], 90, 0.6);
   const inside = fn => N27.V3.clip(C, `M${x - a},-20H${x + a}V${y + 2}A${a},${b} 0 0 1 ${x - a},${y + 2}Z`, fn);

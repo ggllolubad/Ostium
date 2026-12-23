@@ -40,7 +40,8 @@ const fontHem = (C, course, F, s, i) => { const Q = (x, y) => [F.p[0] + x * s, F
   if (course === 'fire') V.flames26(C, [Q(-92, -2), Q(-50, 12), Q(0, 16), Q(50, 12), Q(92, -4)], [[0.03, 40, -104, 12, 0.2], [0.17, 96, -86, 18, 0.12], [0.3, 44, -98, 13, -0.2], [0.45, 70, -90, 15, 0.16], [0.58, 32, -80, 12, 0.2], [0.72, 118, -92, 20, -0.1], [0.86, 54, -76, 14, 0.18], [0.98, 30, -70, 10, 0]].map(([u, l, a, w, c], j) => [u, l * s * (0.7 + 0.5 * (((j * 3 + i * 5) % 8) / 8)), a, w * s, c]), { seed: 3 + i * 4, band: 10 * s, warp: 17 * s + 3, light: 0.4 });
   if (course === 'lightning') { const L = [[[-96, 4], [-58, 10], [-14, 14], [40, 12], [92, 2]], [[-100, 0], [-40, 13], [8, 14], [70, 8], [104, 0]], [[-90, 6], [-50, 12], [20, 14], [60, 10], [98, 4]]][i].map(q => Q(...q)); V.arcs26(C, L, [[16, 8, 20, 11], [9, 18, 8, 15], [20, 10, 15, 7]][i].map(v => v * s), [3.4, 2.6, 3.8, 2.2].map(v => v * s + 0.6), { seed: 3 + i * 7 }); }
   if (course === 'frost') V.crust26(C, [Q(-86, 0), Q(-40, 11), Q(20, 14), Q(86, 2)], [2, 8, 9, 8, 2].map(v => v * s), [[0.04, -116, 34, 11], [0.2, -98, 58, 15], [0.34, -82, 30, 11], [0.62, -100, 36, 12], [0.78, -78, 66, 16], [0.95, -58, 32, 11]].map(([u, a, l, w], j) => [u, a, l * s * (0.75 + 0.5 * (((j * 5 + i * 3) % 6) / 6)), w * s]), { seed: 4 + i * 3 }); };
-module.exports = (course = 'fire') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: no blunt ice blocks, pointed crystals out of one bank of rime
+module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_brim_over', { land: [620, 480], course }), cl = M.CC[course][3], c = E5.columnCrypt(C), F0 = [322, 336], R = 200, y1 = 562, T = E5.stoneFont(C, F0, R, y1, course);
   const m = him7(C, null, [], { torso: 26, head: 0 }, { p: [226, 604], k: 0.98, course, hide: ['foot_n', 'foot_f'], bag: false, lit: { rim: cl } }, { n: { to: [F0[0] + 6, F0[1] - 6], open: true, spread: 0.7, curl: 0.1, wrist: 24, bend: 1, len: 1.1 }, f: { to: [F0[0] + 178, F0[1] - 44], open: true, spread: 0.35, curl: 0.62, wrist: 34, bend: -1, len: 1.3 } });
   const at = (x, z) => c.P(x, 0, z), k = z => c.s(z) * 1.8 / 490, o = { L: [F0[0] + 160, 420], lit: cl, eyes: 'wide', glow: 0.32 };
@@ -61,5 +62,5 @@ module.exports = (course = 'fire') => {
   fontFalls(C, course, F0, R);
   m.veins('n'); m.veins('f');
   return C.svg();
-};
+});
 module.exports.courses = true;

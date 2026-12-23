@@ -5,7 +5,8 @@
 // Drawn with him at the left, turned over at the end. Anchor: hammer on the first tube. Layers: loft -> rings' far sides -> foe -> rings' near sides -> stand -> him -> hammer, hand.
 const N = require('../parts_el28'), X = require('../parts_el17'), { E9, K, A, PV, M, hy, G, lerp, foe10, him7 } = X;
 const N9 = require('../parts_el29'); // VD, 23 Dec: effects by course
-module.exports = (course = 'fire') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: no blunt ice blocks, pointed crystals out of one bank of rime
+module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_strike_the_ring', { land: [760, 300], course }), cl = M.CC[course][3], c = N.shavings24(C, () => X.luthierLoft(C)), z = 2.42, k2 = M.NEXT[course], k3 = M.NEXT[k2], k4 = M.NEXT[k3];
   X.feet(C, c, -1.3, z); X.feet(C, c, 1.5, z);
   const S = X.chimes12(C, c, { x0: -0.62, x1: 0.34, z, h: 1.86, knock: 5 }); S.frame(); const T = S.tubes();
@@ -24,5 +25,5 @@ module.exports = (course = 'fire') => {
   C.g(`translate(${G(hd[0])},${G(hd[1])}) rotate(${G(d / X.D2)})`, C2 => { C2.raw(`<path d="M-9,-20H9L11,-14V14L9,20H-9L-11,14V-14Z" fill="#c8963a" stroke="${X.INK}" stroke-width="3.6" stroke-linejoin="round"/><path d="M-6,-16H0V16H-6Z" fill="#ffeeb0" opacity="0.8"/><path d="M-11,-12H11M-11,12H11" stroke="#4a2c0c" stroke-width="2.4"/>`); });
   m.top('n'); m.eye(); m.veins('n'); M.light(C, course, [hp[0] - 6, hp[1]], 44, 1); for (const [a, l] of [[-150, 26], [-118, 34], [-84, 24], [150, 22]]) { const v = [Math.cos(a * X.D2), Math.sin(a * X.D2)]; X.ln(C, [[hp[0] - 4 + v[0] * 20, hp[1] + v[1] * 20], [hp[0] - 4 + v[0] * (20 + l), hp[1] + v[1] * (20 + l)]], 3, '#fff6dc', 0.9); }
   PV.flipCard(C); return C.svg();
-};
+});
 module.exports.courses = true;

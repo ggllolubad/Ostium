@@ -2,7 +2,8 @@
 // Almsgiving. In a church porch a robber has held out his hand; he opens both fists over it, and coins, each alive with a course, rain down on hand, arm and breast and burn there, each its own way. Behind him the Billman stands up straight.
 // Anchor: the rain of coins. Layers: porch, door, bench, lights -> Billman -> foe -> hits on it -> coins -> him on the step, hands open.
 const K = require('../r2kit'), A = require('../parts_al'), EL = require('../parts_el2'), PV = require('../parts_pv'), BM = require('../parts_bm'), E6 = require('../parts_el6'), M = require('../parts_ve4'), V = require('../parts_ve4a'), B = require('../parts_ve5'), C6 = require('../parts_ve6'), H = require('../parts_ve11'), X = require('../parts_fxb'), { hy } = K;
-module.exports = () => { const C = hy.card('ve_unclench', { land: [660, 300] }), lit = '#fff4d0'; H.almsPorch(C, {});
+const N30 = require('../parts_el30'); // VF, 23 Dec: no blunt ice blocks, pointed crystals out of one bank of rime
+module.exports = () => N30.frost30(() => { const C = hy.card('ve_unclench', { land: [660, 300] }), lit = '#fff4d0'; H.almsPorch(C, {});
   // the step before the church door
   { H.P(C, H.pl([[-10, 566], [482, 566], [534, 444], [-10, 444]]), '#a8967a', H.ST(4.4)); for (const [a, b] of [[[60, 566], [226, 444]], [[250, 566], [350, 444]]]) H.L(C, [a, b], 3, '#3c3226', 0.8); H.L(C, [[-10, 500], [510, 500]], 3, '#3c3226', 0.8); H.P(C, H.pl([[-10, 566], [482, 566], [482, 594], [-10, 594]]), '#7c6c54', H.ST(5)); H.L(C, [[-10, 570], [480, 570]], 3.4, '#fff0cc', 0.7); H.P(C, H.pl([[482, 566], [534, 444], [534, 456], [482, 594]]), '#5c4e3c', H.ST(5)); for (const x of [120, 290]) H.L(C, [[x, 568], [x - 3, 592]], 3, '#2c2218', 0.8); V.shade(C, 260, 598, 270, 8, 0.5); }
   const b = BM.bill(C, [84, 560], [84, 40], { side: -1, k: 0.79, hk: 1.3, shine: true, lift: 0.8 }), P = BM.man(C, { at: [128, 326], scale: 0.77, pose: { torso: -2, head: -2 }, feet: { n: [100, 544], f: [166, 540] }, bill: b, n: 0.63, f: null, free: { f: [196, 330] }, lit, dx: -5, noBill: true });
@@ -21,4 +22,4 @@ module.exports = () => { const C = hy.card('ve_unclench', { land: [660, 300] }),
   // two lie in its palm already
   H.courseCoin(C, [626, 372], 13, -8, 0.42, 'fire'); H.courseCoin(C, [644, 366], 13, 6, 0.42, 'void');
   H.crisp(C, () => R.draw(), { k: 1.12 });
-  return C.svg(); };
+  return C.svg(); });

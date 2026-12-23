@@ -2,7 +2,8 @@
 // Lift. At the foot of an avalanche the Bulwark is down on one knee, white with ice; he leans back and heaves him up, wrist to wrist, his other hand under the Bulwark's elbow, and the ice creeps from the plates along that arm to his own.
 // Anchor: the clasp: his bare fist round the steel wrist, the steel hand over his forearm (parts_vez wristClasp). The Bulwark gives his NEAR arm, across his chest; his far fist props on the raised knee. Layers: slope, heap -> door in the snow -> Bulwark -> frost on him -> steel palm -> him -> his hand -> steel fingers -> ice.
 const FX1 = require('../parts_fxa'), K = require('../r2kit'), PV = require('../parts_pv'), W = require('../parts_bw'), EL = require('../parts_el2'), E4 = require('../parts_el4'), M = require('../parts_ve4'), V = require('../parts_ve4a'), B = require('../parts_ve5'), D = require('../parts_ve7'), C6 = require('../parts_ve6'), X = require('../parts_fxb'), Y = require('../parts_vez'), { hy } = K, { lerp } = M;
-module.exports = () => { const C = hy.card('ve_lift', { land: [560, 260] }), lit = '#fff4dc'; D.slideFoot(C, {});
+const N30 = require('../parts_el30'); // VF, 23 Dec: no blunt ice blocks, pointed crystals out of one bank of rime
+module.exports = () => N30.frost30(() => { const C = hy.card('ve_lift', { land: [560, 260] }), lit = '#fff4dc'; D.slideFoot(C, {});
   // his door, thrown down in the heap
   W.doorAt(C, [96, 400], -16, 0.62, { lit: { rim: lit } }); D.snowBlock(C, [84, 578], 210, 118, { seed: 14 }); D.snowBlock(C, [172, 536], 90, 54, { seed: 15, a: 6 });
   C.raw('<g transform="translate(46,0)">');
@@ -22,6 +23,6 @@ module.exports = () => { const C = hy.card('ve_lift', { land: [560, 260] }), lit
   C6.iceCrust(C, [[334, 252], [350, 240], [374, 238], [394, 246]], 12, { seed: 7, hang: [] }); C6.iceCrust(C, [[414, 262], [434, 271], [456, 281]], 8, { seed: 22, hang: [] }); C6.iceCrust(C, [[490, 270], [500, 256], [508, 244]], 7, { seed: 23, hang: [] });
   R.shadow(792, 584, 80); R.shadow(594, 580, 80); FX1.crisp(C, () => R.draw()); Y.wristClasp(C, G, gB, fa, 0.92, 'tips');
   C.raw('</g>');
-  for (const [x, y, gg, l, w, sd] of [[508, 236, -20, 24, 14, 3], [530, 196, 40, 30, 17, 5], [634, 176, -50, 26, 15, 9], [600, 378, 70, 24, 13, 11], [530, 366, 20, 18, 10, 13]]) EL.chunk(C, [x, y], gg, l, w, { seed: sd });
-  return C.svg(); };
+  for (const [x, y, gg, l, w, sd] of [[508, 236, -20, 24, 14, 3], [530, 196, 40, 30, 17, 5], [634, 176, -50, 26, 15, 9], [600, 378, 70, 24, 13, 11], [530, 366, 20, 18, 10, 13]]) EL.splinter(C, [x, y], gg, l * 1.2, w, { seed: sd });
+  return C.svg(); });
 

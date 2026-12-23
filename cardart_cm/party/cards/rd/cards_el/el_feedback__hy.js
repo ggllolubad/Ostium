@@ -4,7 +4,8 @@
 const E9 = require('../parts_el9'), { K, A, PV, M, E5, E6, V3, hy, f, smooth, G, foe7, him7, iceRush, orchardPath, torrent, solid, CC, SOFT } = require('../parts_el7');
 const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 const N9 = require('../parts_el29'); // VD, 23 Dec: effects by course
-module.exports = (course = 'fire') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: no blunt ice blocks, pointed crystals out of one bank of rime
+module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_feedback', { land: [640, 280], course }), cl = M.CC[course][3], c = orchardPath(C), pm = [424, 262];
   // the way the pot came: a thin trail falling in from the foe's side
   C.raw(`<path d="${smooth([[838, 196], [720, 92], [560, 104], [446, 222]], false)}" stroke="${course === 'void' ? '#5a3a90' : cl}" stroke-width="13" fill="none" opacity="0.22" stroke-linecap="round" ${SOFT}/>`);
@@ -27,5 +28,5 @@ module.exports = (course = 'fire') => {
   E6.wardPane(C, course, [pm[0] + 10, pm[1]], 150, { sx: 0.5, sign: 0.42 }); E9.jar9(C, [506, 268], 50, -10, [[566, 178, 24, 'lip', 0.86], [604, 250, 30, 'handle', 0.9], [566, 330, 150, 'belly', 0.84], [622, 316, 60, 'belly', 0.6], [600, 372, 20, 'chip', 0.7], [520, 372, -30, 'chip', 0.8], [640, 206, 10, 'chip', 0.6]], { glow: course === 'void' ? '#a878f0' : cl });
   E9.graded(C, () => E6.hand6(C, wr, -50, 0.31, { course, side: 1, spread: 0.75, light: 0.6, fg: { thumb: { d: -62, b: [18] } } }).draw());
   return C.svg();
-};
+});
 module.exports.courses = true;

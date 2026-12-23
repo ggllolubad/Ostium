@@ -2,10 +2,11 @@
 // Codex Page (SB, 2026-12-23). The stair hall of a library, evening, a fight on the stair. A foe comes down at him, its shoulder on fire, its hip crusted with ice -> the Elementalist holds up a leaf torn from the codex right beside it: the drawing on the leaf is this foe, cleaver, stance and all, and the scribe has coloured the same two places, the burning one orange, the frozen one blue.
 // Medium, he close at the left, cut at the thigh. Anchor: the stair (cam). Layers: hall -> stair -> foe, its fire and frost -> him -> leaf -> the same foe in ink on it, marks -> his fingers over its edge.
 const K = require('../r2kit'), M2 = require('../parts_el2'), E8 = require('../parts_el8'), PV = require('../parts_pv'), G = require('../parts_wo1'), H = require('../parts_sh2'), { hy } = K;
-module.exports = () => { const C = hy.card('codex_page', { land: [820, 230] }), c = H.bookStair(C), lit = '#ffd890', tr = c.tr(4), zf = 2.75, p = c.P(tr[0] + 0.3, tr[1], zf), k = c.s(zf) * 1.76 / 490;
+const N30 = require('../parts_el30'); // VF, 23 Dec: no blunt ice blocks, pointed crystals out of one bank of rime
+module.exports = () => N30.frost30(() => { const C = hy.card('codex_page', { land: [820, 230] }), c = H.bookStair(C), lit = '#ffd890', tr = c.tr(4), zf = 2.75, p = c.P(tr[0] + 0.3, tr[1], zf), k = c.s(zf) * 1.76 / 490;
   const foe = (q, kk, x = {}) => E8.foe8(C, null, [], { p: q, k: kk, face: -1, bend: [10, 6, 0, -14, -22], dy: [0, 0, 0, 2, 4], head: -8, lit, eyes: 'wide', seed: 6, L: [400, 200], near: { sh: [-10, -250], el: [-74, -196], wr: [-128, -232], hand: 'open' }, back: { arm: [[4, -250], [104, -262], [124, -344]], cleaver: [-80, 1] }, ...x });
   const M = foe(p, k, { shadow: true }), fire = M.q(26, -262), ice = M.q(18, -120);
-  M2.take(C, 'fire', M, { c: fire, r: 58 }, { k: 0.8, seed: 4 }); M2.take(C, 'frost', M, { c: ice, r: 74 }, { k: 0.8, seed: 5 });
+  M2.take(C, 'fire', M, { c: fire, r: 58 }, { k: 0.8, seed: 4 }); M2.take(C, 'frost', M, { c: ice, r: 74 }, {}); N30.ices26(C, [[[ice[0] - 24, ice[1] + 12], 58, 6.5], [[ice[0] - 6, ice[1] + 14], 24, 4.6], [[ice[0] + 20, ice[1] + 12], 38, 5.4]], { seed: 5 }); N30.cluster30(C, ice, 54, { seed: 9, g: -96, n: 11 });
   // him
   const at = [226, 446], s = 0.98, hold = [418, 268], m = M2.mage(C, { torso: 4, head: -4 }, { at, scale: s, bag: false, lit: { dx: -5, dy: 4, rim: lit } }, { n: { to: hold, grip: -84, len: 1.1 }, f: { to: [424, 384], grip: -84, len: 1.2 } });
   H.dimmed(C, 1.16, () => m.draw());
@@ -17,4 +18,4 @@ module.exports = () => { const C = hy.card('codex_page', { land: [820, 230] }), 
     for (const [q, x, y, i] of [[[a[0] + 16, a[1] - 4], 0.93, 0.6, 1], [[b[0] + 34, b[1] - 8], 0.94, 0.78, 2]]) { const e = L.P(x, y); H.line(C, [q, [(q[0] + e[0]) / 2, e[1]], e], 2, '#3a2214', 0.8); void i; } });
   // his fingers are behind the leaf, his thumbs on its face
   G.thumbOn(C, [426, 256], -16, 0.78); G.thumbOn(C, [434, 380], -14, 0.8);
-  return C.svg(); };
+  return C.svg(); });

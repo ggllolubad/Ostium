@@ -6,7 +6,8 @@ const P = require('../parts_el10'), { K, A, PV, M, E, E4, E5, E6, hy, f, smooth,
 const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 const N25 = require('../parts_el25'); // EV2, 23 Dec: the courses' effects in single versions
 const N27 = require('../parts_el27'); // VB, 23 Dec: ice, lightning, smoke, spray of single versions
-module.exports = (course = 'fire') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: no blunt ice blocks, pointed crystals out of one bank of rime
+module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_full_measure', { land: [650, 330], course }), cl = M.CC[course][3], c = P.weighHouse(C, { v: [560, 158], H: 1.85 }), run = course !== 'frost' && course !== 'fire';
   P.bench8(C, c, { x0: -0.42, x1: 0.6, z0: 1.72, z1: 2.5 });
   const F = P.foe10(C, c, [1.12, 2.0], { lit: cl, L: [640, 340], glow: 0.3, bend: [0, 6, 20, 40, 44], dy: [0, 0, 3, 8, 12], face: -1, head: -14, eyes: 'wide', seed: 6, back: { arm: [[78, -226], [156, -250], [184, -346]], axe: [-66, 92, 64, -1, 60] }, far: { sh: [6, -232], el: [-78, -164], wr: [-116, -84], hand: 'open' } });
@@ -25,5 +26,5 @@ module.exports = (course = 'fire') => {
   if (course === 'frost') F.solid(() => N27.rimeHit27(C, h, 56, { seed: 5, a: 8 })); else if (course === 'lightning') F.solid(() => N27.strikeIn27(C, h, 74, { F, seed: 5, w: 6, side: null })); else if (course === 'void') F.solid(() => N27.voidHit27(C, h, 40, { seed: 5 })); else F.solid(() => P.hit10(C, course, h, course === 'fire' ? 66 : 58, { dir: [1, 0.2], seed: 5, avoid: F.keep(70) }));
   F.eyes();
   return C.svg();
-};
+});
 module.exports.courses = true;
