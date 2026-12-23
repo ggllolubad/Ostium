@@ -91,7 +91,7 @@ def tone(G, L, S, x0, y0, mirror=False):
     col = w[..., :1] * rgb(L["sun"]) + w[..., 1:2] * G[..., 10:13] + w[..., 2:] * rgb(L["fill"])
     out = al * (rgb(L["amb"]) * L["ambk"] * (.35 + .65 * ao[..., None]) + col * t2[..., None] * 1.55)
     out = out + (rgb(L["shadow"]) * .30) * (1 - np.clip(t2, 0, 1))[..., None] ** 2 * (al.mean(-1, keepdims=True) > .02)
-    sp = G[..., 14] * G[..., 17]; sp = ss(.10, .22, sp + wob * .05) * .55 + ss(.35, .5, sp + wob * .06) * .6
+    sp = G[..., 14] * np.maximum(G[..., 17], 0); sp = ss(.10, .22, sp + wob * .05) * .55 + ss(.35, .5, sp + wob * .06) * .6
     out = out + sp[..., None] * L["sheen"] * col
     if G.shape[-1] > 20 and (gv := np.clip(G[..., 20:23], 0, 4) * L["glow"]).any():
         m = gv.max(-1); q = m * 9 + wob * .3; f = q - np.floor(q); q = (np.floor(q) + ss(.5 - L["soft"], .5 + L["soft"], f)) / 9; out = out + gv * ((.55 * q + .45 * m) / np.maximum(m, 1e-4))[..., None]; t2 = np.clip(t2 + m * .8, 0, 1.3)
@@ -142,6 +142,25 @@ def lines(G, L, S, x0, y0):
     return ink, np.clip(pale * 1.3, 0, 1)
 
 
+def voids(c, G, V, L, S, x0, y0):
+    """the holes the void leaves (surf() gave them wet -1), drawn as party/worlds/unmade.js does on the figures: the thickness of what is left, seen on the side away from
+    the light, black behind it, a broken violet glint on the inner lip, the stone round it bruised, a few cracks. Never a pale ring: that reads as an eye."""
+    Z = G[..., 0]; m = int(26 * S); yy, xx = np.nonzero(V.any(1))[0], np.nonzero(V.any(0))[0]; h, w = V.shape
+    a, b, l, r = max(0, yy[0] - m), min(h, yy[-1] + m), max(0, xx[0] - m), min(w, xx[-1] + m); s = (slice(a, b), slice(l, r)); v, z, o = V[s], Z[s], c[s].copy(); sh_ = v.shape
+    X, Y = np.meshgrid(np.arange(sh_[1], dtype=np.float32), np.arange(sh_[0], dtype=np.float32)); px, py = x0 + l, y0 + a
+    n1 = noise(sh_, px, py, 9 * S, 61); n2 = noise(sh_, px, py, 3 * S, 62)
+    zv = cv2.dilate(np.where(v, z, 0).astype(np.float32), np.ones((2 * int(3 * S) + 1,) * 2)); beside = lambda q, zz: (~q[0]) & (q[1] > zz * .80 - .4) & (q[1] < zz * 1.1 + .4)   # the thing the hole is in, not something standing before it
+    W = np.clip(.055 * 652 / np.maximum(np.where(v, z, zv), .5), 1.3, 7) * S * (1 + .45 * n1 + .2 * n2)
+    at = lambda k: (cv2.remap(v.astype(np.uint8), X - W * k * .75, Y + W * k * .66, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE) > 0, cv2.remap(z, X - W * k * .75, Y + W * k * .66, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE))
+    q = at(1.0); lip = v & beside(q, z); src = cv2.remap(o, X - W * 1.5, Y + W * 1.3, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); q2 = at(.45); outer = v & beside(q2, z)
+    k = np.where(outer, 1.18, .66)[..., None]; o = np.where(lip[..., None], src * k + rgb("#2a2036") * .22, np.where(v[..., None], np.where(o.max(-1, keepdims=True) < .10, o * .35, o), o))
+    d = near(~(v & ~lip)); inner = v & ~lip; e = np.clip(.45 * S + .5 - near(inner), 0, 1) * lip; o = o * (1 - e[..., None]) + rgb(L["ink"]) * e[..., None]                       # the lip's inner edge
+    g = np.clip(.42 * S + .5 - np.abs(near(inner) - .95 * S), 0, 1) * lip * ss(-.02, .15, n1); o = o * (1 - .8 * g[..., None]) + rgb("#8f66c4") * .8 * g[..., None]                 # the glint, broken
+    dv = near(v); out = (~v) & (z > zv * .80 - .4) & (zv > 0); br = out * ss(2.6, .2, dv / np.maximum(W, 1)) * .5; o = o * (1 - br[..., None]) + o * rgb("#6a5a80") * br[..., None]
+    ck = np.abs(noise(sh_, px, py, 6.5 * S, 63) + .25 * n2); cr = out * ss(.10, .03, ck) * ss(4.2, 1.2, dv / np.maximum(W, 1)) * (n1 > -.15); o = o * (1 - .75 * cr[..., None]) + rgb(L["ink"]) * .75 * cr[..., None]
+    c = c.copy(); c[s] = np.where((v | out)[..., None], o, c[s]); return c
+
+
 def draw(G, L, S, x0, y0):
     G = np.array(G, np.float32); G[..., 4] = np.rint(G[..., 4])
     if G.shape[-1] < NCH: G = np.pad(G, ((0, 0), (0, 0), (0, NCH - G.shape[-1])))
@@ -158,6 +177,7 @@ def draw(G, L, S, x0, y0):
     if L["emline"] < 1: ink = np.where(G[..., 18] > 0, ink * L["emline"], ink)
     col = col * (1 - ink[..., None]) + I * ink[..., None]
     col = col * (1 - k[..., None]) + rgb(L["air"]) * k[..., None]
+    if (V := G[..., 17] < -.4).any(): col = voids(col, G, V, L, S, x0, y0)
     return col
 
 

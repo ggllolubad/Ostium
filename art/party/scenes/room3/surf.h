@@ -16,5 +16,6 @@ static void bronzeSurf(Sf &s) { float n = fbm(s.p * 4.f, 3), d = ns(V(s.p.x * 6,
 static void siltSurf(Sf &s) { v3 p = s.p; s.al = mix3(hex(0x4c5450), hex(0x62675d), .5f + .5f * ns(p * 2)) * (1 + .15f * fbm(p * 4.f, 3)); s.wet = .3f; float r = fr(p.x * 3.2f + 1.4f * ns(V(p.x, 0, p.z * 2)) + p.z * .8f); s.ln = .22f * ss(.08f, .03f, fminf(r, 1 - r)); }
 static void weedSurf(Sf &s) { v3 p = s.p; s.al = mix3(hex(0x26361f), hex(0x434f2a), .5f + .5f * ns(V(p.x * 22, p.y * 3, p.z * 22))); s.wet = .7f; s.gl = 14; float v = fr(p.x * 38 + p.z * 21 + 1.5f * ns(V(p.x * 9, p.y * 2, p.z * 9))); s.ln = .35f * ss(.14f, .05f, fminf(v, 1 - v)); }
 static void coralSurf(Sf &s) { s.al = mix3(hex(0x8f8578), hex(0xb9ab96), .5f + .5f * ns(s.p * 12)); s.wet = .4f; }
-static void voidSurf(Sf &s) { s.al = V(.006f, .006f, .010f); s.wet = 0; s.ln = 0; }
+// wet -1 tells the pen that this is the void: it draws the thickness of what is left, a bruised lip and a broken glint (ink.py, voids)
+static void voidSurf(Sf &s) { s.al = V(.006f, .006f, .010f); s.wet = -1; s.ln = 0; }
 static void ropeSurf(Sf &s) { s.al = hex(0x857a60) * (1 + .15f * fbm(s.p * 5.f, 2)); float a = fr((s.p.x + s.p.y * 1.6f + s.p.z) * 22); s.ln = .4f * ss(.2f, .1f, fminf(a, 1 - a)) * (s.px < .012f); s.wet = .1f; }

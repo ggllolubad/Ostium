@@ -16,6 +16,9 @@ static Block ashlar(float u, float v, float Hc, float L, float wear, int seed) {
   return {D, e, h, h2, i, j}; }
 // stones of an arch: `a` angle round it (radians), `rr` metres out from its inner edge, `w` the ring's depth, `n` stones per radian
 static Block voussoir(float a, float rr, float w, float n, float wear, int seed) { float c = a * n; c += .12f * sinf(c * 3.1f + seed); int j = (int)floorf(c); float f = c - j, e = fminf(fminf(f, 1 - f) / n * 1.2f, fminf(rr, w - rr)), h = h1(j, seed, 8), h2 = h1(j, seed, 9); e += .010f * wear * ns(V(a * 9, rr * 12, seed)); float o = (h - .5f) * (.02f + .05f * wear); return {mixf(-.02f - .02f * wear, o, ss(.003f, .026f, e)), e, h, h2, 0, j}; }
+// Outer corners. Two faces of relief that meet at a corner tear it into a comb of chips: let each stone's own relief die away near the corner (joints stay).
+// fx, fz: plain distances to the two faces (> 0 outside), ox, oz how far each stands out there. Use for piers, buttresses, merlons, door jambs.
+static float corner(float fx, float ox, float fz, float oz, float w = .07f, float r = .02f) { return smax(fx - ox * ss(0, w, -fz), fz - oz * ss(0, w, -fx), r); }
 // Openings seen flat, x from the middle, y from the floor. < 0 inside. hw half width, sp springing height. Pointed: k 1 equilateral, more = taller.
 static float archPointed(float x, float y, float hw, float sp, float k = 1) { x = fabsf(x); float R = hw * (1 + k); if (y < sp) return x - hw; return len2(x + (R - hw), y - sp) - R; }
 static float archRound(float x, float y, float hw, float sp) { x = fabsf(x); return y < sp ? x - hw : len2(x, y - sp) - hw; }
@@ -47,4 +50,4 @@ static float skull(v3 p) { float d = smin(ell(p - V(0, .105f, .015f), V(.073f, .
 // a long bone from a to b with knuckled ends
 static float bone(v3 p, v3 a, v3 b, float r) { v3 d = nrm(b - a), s = nrm(cross(d, V(.3f, 1, .2f))) * (r * .9f); float q = cone(p, a, b, r * .8f, r * .75f); for (int k = 0; k < 2; k++) { v3 e = k ? b : a; q = smin(q, fminf(len(p - e - s), len(p - e + s)) - r * 1.15f, r * .9f); } return q; }
 // The void: a torn absence, cut clean through whatever is there. Distance to it (< 0 inside) in the space of the wall: x, y across the hole, r its rough radius.
-static float tear(float x, float y, float rx, float ry, float seed) { float a = atan2f(y / ry, x / rx), k = len2(x / rx, y / ry); float j = .75f + .22f * sinf(a * 2 + seed) + .16f * sinf(a * 3 + seed * 2.3f) + .30f * ns(V(cosf(a) * 2.6f, sinf(a) * 2.6f, seed)) + .22f * fabsf(ns(V(cosf(a) * 7, sinf(a) * 7, seed + 5))); return (k - j) * fminf(rx, ry) * .55f; }
+static float tear(float x, float y, float rx, float ry, float seed) { float a = atan2f(y / ry, x / rx), k = len2(x / rx, y / ry); float j = .80f + .20f * sinf(a * 2 + seed) + .13f * sinf(a * 3 + seed * 2.3f) + .24f * ns(V(cosf(a) * 2.2f, sinf(a) * 2.2f, seed)) + .10f * fabsf(ns(V(cosf(a) * 5, sinf(a) * 5, seed + 5))); return (k - j) * fminf(rx, ry) * .55f; }

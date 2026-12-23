@@ -8,6 +8,10 @@
 #ifndef FARZ
 #define FARZ 40.f
 #endif
+// NSTEP: how many steps a ray may take before it counts as open sky. Too few tears the horizon and grazed walls into dashes
+#ifndef NSTEP
+#define NSTEP 640
+#endif
 #ifndef WATER_ID
 #define WATER_ID -1
 #endif
@@ -52,8 +56,8 @@ static inline float gridd(v3 p) { float x = (p.x - GB[0]) / GCELL, y = (p.y - GB
   return mixf(mixf(mixf(q[0], q[1], u), mixf(q[dy], q[dy + 1], u), v), mixf(mixf(q[dz], q[dz + 1], u), mixf(q[dz + dy], q[dz + dy + 1], u), v), w); }
 static inline float soft(v3 p) { float g = gridd(p); return g > -50 ? g : map(p).d; }   // near enough for shadows
 static bool march(v3 o, v3 d, float t0, float t1, float &t, H &h, float pxk) {
-  t = t0; for (int i = 0; i < 260 && t < t1; i++) { PX = t * pxk; float g = gridd(o + d * t); if (g > GCELL * 2.6f) { t += (g - GCELL * 1.5f) * .85f; continue; } h = map(o + d * t); if (h.d < PX * .35f + 1e-4f) return true; t += fmaxf(h.d * STEP, PX * .35f); }
-  return false; }
+  t = t0; for (int i = 0; i < NSTEP && t < t1; i++) { PX = t * pxk; float g = gridd(o + d * t); if (g > GCELL * 2.6f) { t += (g - GCELL * 1.5f) * .85f; continue; } h = map(o + d * t); if (h.d < PX * .35f + 1e-4f) return true; t += fmaxf(h.d * STEP, PX * (.35f + (i > 240 ? (i - 240) * .01f : 0))); }
+  return t < t1 && h.d < PX * 5; }   // out of steps beside something it only grazed: what it was nearest to, never open sky (square bites out of far hills round every pole)
 static v3 normal(v3 p, float e) { static const v3 k[4] = {{1, -1, -1}, {-1, -1, 1}, {-1, 1, -1}, {1, 1, 1}}; v3 n = {0, 0, 0}; for (auto &q : k) n = n + q * map(p + q * e).d; return nrm(n); }
 // light left after what stands in the way: 1 clear, 0 blocked; k: how sharp the shadow's edge is
 static float shade(v3 p, v3 d, float tmax, float k, float t0 = .05f) { float r = 1, t = t0; PX = .06f; if (GROUP == 2) tmax = fminf(tmax, 1.2f);   /* the near frame only shades itself */ for (int i = 0; i < 120 && t < tmax; i++) { float h = soft(p + d * t); r = fminf(r, k * (h + .004f) / fminf(t, k * .4f));   /* never softer than 0.4 m: a room may answer 0.5 m for things it has not looked at closely */ if (r < .02f) return 0; t += clampf(h * .55f, .03f, .28f + t * .04f); } return ss(0, 1, r); }
@@ -69,7 +73,7 @@ static void facts(v3 o, v3 rd, float t, H h, float pxk, float *f, float zk) {
   float I = 0; v3 C = {0, 0, 0}; for (int i = 0; i < NLAMP; i++) { const Lamp &l = LAMPS[i]; v3 d = l.p - q; float r = len(d); d = d * (1 / r); float k = dot(s.n, d) * .85f + .15f; if (k <= 0 || r > l.r) continue; k *= l.I * sq(1 - sq(r / l.r)) / (1 + sq(r / l.r * 3)); if (k < .004f) continue; if (l.sh) k *= shade(q, d, r - .1f, 6); I += k; C = C + l.c * k; sp += k * .8f * powf(sat(dot(s.n, nrm(d + s.v))), s.gl); }
   if (I > 1e-4f) C = C * (1 / I);
   f[0] = s.Z; f[1] = s.n.x; f[2] = s.n.y; f[3] = s.n.z; f[4] = s.id; f[5] = s.al.x; f[6] = s.al.y; f[7] = s.al.z; f[8] = sun; f[9] = I; f[10] = C.x; f[11] = C.y; f[12] = C.z;
-  f[13] = occ(s.p, s.n); f[14] = sp * s.wet; f[16] = sat(s.ln); f[17] = s.wet; f[18] = fmaxf(s.em.x, fmaxf(s.em.y, s.em.z)); f[20] = s.gv.x; f[21] = s.gv.y; f[22] = s.gv.z; f[23] = s.sky; f[19] = sat(dot(s.n, nrm(V(-.5f, .62f, -.6f)))); VIS = EYEVIS; }
+  f[13] = occ(s.p, s.n); f[14] = sp * fmaxf(s.wet, 0); f[16] = sat(s.ln); f[17] = s.wet; f[18] = fmaxf(s.em.x, fmaxf(s.em.y, s.em.z)); f[20] = s.gv.x; f[21] = s.gv.y; f[22] = s.gv.z; f[23] = s.sky; f[19] = sat(dot(s.n, nrm(V(-.5f, .62f, -.6f)))); VIS = EYEVIS; }
 static void skyfact(v3 o, v3 r, float *f) { f[4] = 0;
   #ifdef SKY_ID
   if (GROUP) return; Sf s; memset(&s, 0, sizeof s); s.p = o + r * FARZ; s.v = -r; s.n = -r; s.id = SKY_ID; s.Z = FARZ; s.px = .02f; surf(s); f[0] = FARZ * 1.2f; f[1] = -r.x; f[2] = -r.y; f[3] = -r.z; f[4] = SKY_ID; f[5] = s.al.x; f[6] = s.al.y; f[7] = s.al.z; f[13] = 1; f[18] = 1e-4f;

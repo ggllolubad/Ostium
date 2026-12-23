@@ -104,7 +104,7 @@ static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; float n1 = n
   else if (s.id == IRON) { s.al = mix3(hex(0x3c4648), hex(0x4f7264), ss(-.1f, .5f, n2 + .3f * n1)); s.wet = .8f; s.gl = 24; }
   else if (s.id == CORAL) { s.al = mix3(hex(0x8f8578), hex(0xb9ab96), .5f + .5f * ns(p * 12)); s.wet = .4f; }
   else if (s.id == KELP) { s.al = mix3(hex(0x2a3b26), hex(0x46552e), .5f + .5f * ns(V(p.x * 22, p.y * 3, p.z * 22))); s.wet = .7f; s.gl = 14; }
-  else if (s.id == VOIDID) { s.al = V(.006f, .006f, .010f); s.wet = 0; }
+  else if (s.id == VOIDID) { voidSurf(s); }
   else if (s.id == DARKD) { float b = fr(p.z / .16f); s.al = hex(0x2c2c2a) * (1 + .3f * n2); s.ln = .8f * ss(.06f, .02f, fminf(b, 1 - b)); }
   else if (s.id == ROOF) { float c = fr(p.z * .9f), r = fr(p.x * .7f + .5f * floorf(p.z * .9f)); s.al = hex(0x4a5554) * (1 + .2f * n2); s.ln = .6f * ss(.03f, .01f, fminf(fminf(c, 1 - c), fminf(r, 1 - r))); }
   s.id = id0; }
