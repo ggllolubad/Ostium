@@ -6,7 +6,7 @@
 // Geometry: the pot is a real round pot. u runs down its axis from base to mouth, v across it; ring(u) is the circle there, seen a
 // little end-on. Bands, crusts, the rim and the mouth are all taken from it. Bones as before.
 'use strict';
-const G = require('./kit_forge2');
+const G = require('./kit_motionB').steady(require('./kit_forge2'));
 const { E, INK, P, HOT, F3, clip } = G;
 const { add, sub, mul, lerp, rot, mix, lp, ell, frame, Fig, norm } = E;
 const S = 2.6, GY = 2166;

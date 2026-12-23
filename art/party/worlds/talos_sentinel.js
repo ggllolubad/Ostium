@@ -7,7 +7,7 @@
 // kilt, crest, helm, shield, spear, near arm. Bones as before.
 'use strict';
 const FX = require('./kit_foefix');
-const G = require('./kit_forge2');
+const G = require('./kit_motionB').steady(require('./kit_forge2'));
 const { E, INK, F2, F3, P, HOT, pal, clip } = G;
 const { add, sub, mul, lerp, rot, mix, lp, ell, frame, Fig, norm } = E;
 const S = 1.4, GY = 1366;

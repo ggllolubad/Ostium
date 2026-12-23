@@ -6,7 +6,7 @@
 // a rammer. The far arm is cocked in front of it, elbow out past the breast, fist drawn back to the lip. Weight on the leading leg.
 // Layers: far arm, far leg, key, bell, near leg, head, near arm. Bones as before.
 'use strict';
-const G = require('./kit_forge2');
+const G = require('./kit_motionB').steady(require('./kit_forge2'));
 const { E, INK, F2, F3, P, HOT, clip } = G;
 const { add, sub, mul, lerp, rot, mix, lp, ell, frame, Fig, norm } = E;
 const S = 1.12, GY = 1066;

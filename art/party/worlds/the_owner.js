@@ -7,7 +7,7 @@
 // Bones, parents and canvas as before (hips hold everything; coat, chain, ledger and lamp swing). The timbers stand on 'root' and do not sway.
 'use strict';
 const M = require('./kit_pits3');
-const { N, G, F3, K, E, B, INK, T, T2, V2, HOT, SUL, CHAR, SKIN, cloth, clipDraw, form, split, side, add, sub, mul, lerp, rot, mix, ell, norm, smooth, R } = M;
+const G = require('./kit_motionB').steady(M.G), { N, F3, K, E, B, INK, T, T2, V2, HOT, SUL, CHAR, SKIN, cloth, clipDraw, form, split, side, add, sub, mul, lerp, rot, mix, ell, norm, smooth, R } = M;
 const GY = 1570;
 function theOwner() {
   const f = G.big(new N.Fig(K.foeBase(457, { groundY: GY, grimeY: null, inkW: 3, inkHeavy: 7, wobble: 2.8, shadowTint: '#1e1812', mud: '#241c12' })), 2);

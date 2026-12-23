@@ -86,4 +86,8 @@ function foldSleeve(f, S, J, W, ws, t, p, bones, skin, o = {}) {
   const C = lerp(J, W, t), g = form(bones[1], J, C, ws[2] * 0.96, ws[2] * 0.9, ws[3], true, false, [[[[-0.3, 0.0], [0.2, 0.2], [0.7, 0.1]], 0.14], [[[-0.1, -0.4], [0.3, -0.16], [0.8, -0.24]], 0.13]]);
   for (const k of [0, 1]) { const c = add(C, mul(g.d, k * ws[3] * 0.2)), w = ws[3] * (1.1 - k * 0.05), h = ws[3] * 0.15, r = [[-0.5, -h * 0.7], [-0.2, -h], [0.2, -h], [0.5, -h * 0.7], [0.52, h * 0.6], [0.2, h], [-0.2, h], [-0.52, h * 0.6]].map(z => add(c, add(mul(g.n, z[0] * w), mul(g.d, z[1])))); f.part(r, B.cloth(f, p, { maxShade: h * 0.7, inkW: 1.4, inkHeavy: 2.4, castOp: 0.5 })); for (const x of [-0.24, 0.1, 0.32]) f.stroke([add(c, add(mul(g.n, x * w), mul(g.d, -h * 0.7))), add(c, add(mul(g.n, (x + 0.05) * w), mul(g.d, h * 0.7)))], 2, p.dd, { op: 0.6 }); }
 }
-module.exports = { wrapFist, emptySkin, clothArm, foldSleeve };
+// steady(kit): the kit with every drawing function given random numbers of its own, forked from the figure's by one draw. A function that draws
+// more or fewer strokes when the light stands elsewhere (kit_forge2's bronze) cannot shift what comes after it between the light passes any
+// more: those shifts showed in the game as dark blotches and cracks gone out. Use it as  const G = steady(require('./kit_forge2'))
+const steady = K => Object.fromEntries(Object.entries(K).map(([n, v]) => [n, typeof v !== 'function' ? v : function (f, ...a) { if (!f || typeof f.r !== 'function' || !f.out) return v.call(this, f, ...a); const r = f.r; f.r = E.rng(1 + Math.floor(r() * 2e9)); try { return v.call(this, f, ...a); } finally { f.r = r; } }]));
+module.exports = { wrapFist, emptySkin, clothArm, foldSleeve, steady };
