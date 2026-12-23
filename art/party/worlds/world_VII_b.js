@@ -1950,16 +1950,16 @@ function theShrouds() {
 
 module.exports = {
   heroes: [
-    { key: 'the_shrouds', name: 'The Shrouds', tier: 'ruler', w: 2000, h: 1800, flip: true, build: theShrouds },
-    { key: 'the_broadside', name: 'The Broadside', tier: 'ruler', w: 1800, h: 1800, flip: true, build: broadside },
-    { key: 'white_bear', name: 'The White Bear', tier: 'elite', w: 2300, h: 1450, flip: true, build: whiteBear },
-    { key: 'powder_monkey', name: 'Powder Monkey', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: powderMonkey },
+    { key: 'the_shrouds', name: 'The Shrouds', tier: 'ruler', w: 2000, h: 1800, flip: true, build: require('./the_shrouds').shrouds },
+    { key: 'the_broadside', name: 'The Broadside', tier: 'ruler', w: 1900, h: 1800, flip: true, build: require('./the_broadside').broadside },
+    { key: 'white_bear', name: 'The White Bear', tier: 'elite', w: 2300, h: 1450, flip: true, build: require('./white_bear').whiteBear },
+    { key: 'powder_monkey', name: 'Powder Monkey', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: require('./powder_monkey').powderMonkey },
     { key: 'sailmaker', name: 'The Sailmaker', tier: 'human', w: 900, h: TIERS.human[1], flip: true, build: sailmaker },
     { key: 'galley_cook', name: 'The Galley Cook', tier: 'human', w: 700, h: TIERS.human[1], flip: true, build: galleyCook },
     { key: 'fleet_marine', name: 'Fleet Marine', tier: 'human', w: 1000, h: TIERS.human[1], flip: true, build: fleetMarine },
-    { key: 'ice_edge_orca', name: 'Ice-Edge Orca', tier: 'large', w: 1800, h: TIERS.large[1], flip: true, build: iceEdgeOrca },
-    { key: 'ships_surgeon', name: "The Ship's Surgeon", tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: shipsSurgeon },
-    { key: 'sea_lice', name: 'Sea Lice', tier: 'small', w: 800, h: TIERS.small[1], flip: true, build: seaLice },
+    { key: 'ice_edge_orca', name: 'Ice-Edge Orca', tier: 'large', w: 1800, h: TIERS.large[1], flip: true, build: require('./ice_edge_orca').orca },
+    { key: 'ships_surgeon', name: "The Ship's Surgeon", tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: require('./ships_surgeon').surgeon },
+    { key: 'sea_lice', name: 'Sea Lice', tier: 'small', w: 800, h: TIERS.small[1], flip: true, build: require('./sea_lice').seaLice },
     { key: 'capstan_gang', name: 'Capstan Gang', tier: 'large', w: 1700, h: TIERS.large[1], flip: true, build: capstanGang },
   ],
 };
