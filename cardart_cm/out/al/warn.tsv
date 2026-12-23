@@ -415,3 +415,19 @@ al_hurled_pitch	f grip 18 deg off what the wrist can turn
 al_hurled_pitch	n grip 27 deg off what the wrist can turn
 fl_salts	f falls 33 px short
 al_transmute	tilt 0 outside attack 2..8, clamped
+al_base_to_gold	f grip 8 deg off what the wrist can turn
+al_base_to_gold	n grip 31 deg off what the wrist can turn
+al_base_to_gold	f grip 8 deg off what the wrist can turn
+al_base_to_gold	n grip 31 deg off what the wrist can turn
+al_infect_the_wound	n grip 17 deg off what the wrist can turn
+al_bandolier	anatomy: elbow_f at 148 degrees (allowed -160..12)
+al_rectify	anatomy: ankle_n turned -92 degrees from rest (allowed -50..50)
+al_aqua_fortis	head 243,10,322,132 not wholly in the window
+al_boiling_flood	n falls 19 px short
+al_alkahest	tilt 0 outside attack 2..8, clamped
+al_foul_bellows	head 225,37,326,175 not wholly in the window
+al_foul_bellows	anatomy: elbow_f at -176 degrees (allowed -160..12)
+al_wormwood	tilt 0 outside attack 2..8, clamped
+al_liquid_courage	head 418,44,498,178 not wholly in the window
+al_black_rot	head 325,40,380,114 not wholly in the window
+al_marsh_lights	tilt 0 outside attack 2..8, clamped

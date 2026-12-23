@@ -13,10 +13,10 @@ module.exports = (course = 'fire') => {
   P.strike10(C, course, [g[0], g[1] + (course === 'fire' ? 2 : 10)], 104, { seed: 5 });
   P.fall16(C, course, La, Lb, { seed: 6, z: 30, tongues: 10, k: 1.1 }); P.lip16(C, course, [gap[0] + 4, walk - 8], [gap[1] - 4, walk - 8]);
   if (course === 'void') P.back16(C, { k: 0.56, q: (x, y) => [g[0] + 6 + x * 0.56, g[1] + 18 + y * 0.56] });
-  const AR = [{ sh: [46, -236], el: [138, -250], wr: [160, -344], hand: 'open' }, { sh: [-30, -232], el: [-112, -258], wr: [-124, -350], hand: 'open' }], F = P.foe10(C, null, [], { p: [g[0] + 6, g[1] + 18], k: 0.56, lit: cl, L: [mid, 200], glow: 0.4, bend: [0, -2, 0, 8, 14], dy: [0, 4, 10, 20, 26], face: -1, head: -4, eyes: 'wide', seed: 6, rimW: 3.4, near: { sh: [46, -236], el: [138, -250], wr: [160, -344], hand: 'open' }, far: { sh: [-30, -232], el: [-112, -258], wr: [-124, -350], hand: 'open' } });
-  P.hands16(F);
+  const F = P.foe10(C, null, [], { p: [g[0] + 6, g[1] + 18], k: 0.56, lit: cl, L: [mid, 200], glow: 0.4, bend: [0, -2, 0, 8, 14], dy: [0, 4, 10, 20, 26], face: -1, head: -4, eyes: 'wide', seed: 6, rimW: 3.4, near: { sh: [46, -236], el: [138, -250], wr: [160, -344], hand: 'open' }, far: { sh: [-30, -232], el: [-112, -258], wr: [-124, -350], hand: 'open' } });
+  if (course !== 'fire') P.hands16(F);
   // it breaks over hood and shoulders and runs down in front
-  F.solid(() => { P.front16(C, course, F, { top: walk + 40, w: 40, s: 40, seed: 6 }); }); P.arms20(C, F, AR, { lick: course === 'fire' ? 30 : 0 }); F.eyes();
+  { const fr = () => F.solid(() => { P.front16(C, course, F, { top: walk + 40, w: 40, s: 40, seed: 6 }); }); if (['fire', 'water', 'toxin'].includes(course)) P.keepOff20(C, F, fr); else fr(); if (course === 'fire') { P.hands20(C, F); P.flames20(C, F, 27); } if (course === 'water') P.crown20(C, F, 30); } F.eyes();
   for (const sd of [-1, 1]) P.run16(C, course, [g[0] + sd * 66, g[1] + 16], [g[0] + sd * 190, g[1] + 26], 42, { seed: 8 + sd });
   // him, over the edge of the sheet; the board he has kicked out
   m.shadow(p[0], p[1], 90); m.draw(); m.eye();

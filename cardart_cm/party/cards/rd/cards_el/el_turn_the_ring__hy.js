@@ -1,15 +1,16 @@
 'use strict';
-// Signet (el-p2, 2026-12-22; repaired by EI, 2026-12-23). A closed carriage by night, a moonlit moor going by. Very close: his left hand lies out before him, the heavy signet on its forefinger, the band going round the finger, the seal
-// face up; finger and thumb of the other hand turn it by the two ends of the seal -> its stone wakes with the course, and the course runs up the veins of the hand it sits on.
-// Anchor: the ring on the forefinger. Layers: carriage -> him -> ring hand -> ring -> the turning finger and thumb over it.
-const Z = require('../parts_el15'), { E9, PV, M, E4, E6, hy } = Z;
+// Signet (el-p2, 2026-12-22; EI, 2026-12-23; staged anew by EM, 2026-12-23: only his two hands and a big signet). A closed carriage by night, a moonlit moor going by. Very close, over his arms (he sits at the left, out of the picture, both sleeves come in from the left edge):
+// his right hand lies out before him, a heavy signet on its forefinger, the band right round the finger; finger and thumb of the left hand come over from behind and take the seal by its two ends to turn it -> its stone wakes with the course, and the course runs up the veins of the hand.
+// Anchor: the seal. Layers: carriage -> ring hand and its sleeve -> ring -> the turning hand and its sleeve over it.
+const Z = require('../parts_el21'), { E9, PV, M, E4, E6, hy, CC } = Z;
 module.exports = (course = 'fire') => Z.softWater15(() => {
-  const C = hy.card('el_turn_the_ring', { land: [600, 380], course }), cl = M.CC[course][3]; Z.plainMoor15(C, () => E6.coachNight(C, { warm: cl }));
-  const wn = [424, 508], wf = [602, 158], ha = -7, k1 = 1.84, m = M.mage(C, { torso: 14, head: 0 }, { at: [70, 800], scale: 1.94, course }, { n: { to: wn, open: true, bend: 1, len: 1.1 }, f: { to: wf, open: true, bend: 1, len: 1.1 } });
-  const H1 = E6.hand6(C, wn, ha, k1, { course, side: 1, fg: { thumb: { d: -34, b: [18, 14] }, index: { d: -3, b: [4, 4], w: 36, seg: [52, 34, 26], y: -3 }, middle: { d: 2, b: [6, 6], y: 3 }, ring: { d: 7, b: [8, 8], y: 3 }, little: { d: 15, b: [8, 8], y: 3 } } }), rp = H1.P(138, -39);
-  const dr = () => m.draw({ near: false, far: false }); PV.halo(C, [240, 300], 330, 0.4, '#0a0808'); const el = [356, 46]; Z.arm15(C, [262, 330], el, wf, 56, 42); dr(); E4.onFig(C, dr, () => PV.halo(C, rp, 620, 1, cl), { op: 0.95, edge: [-26, -6] }); m.eye(); const S1 = E6.sleeve6(C, m.el_n, wn, ha, 48), S2 = E6.sleeve6(C, el, wf, 48, 37, { from: 0.5, col: '#5e5240', lite: '#a8997a' }); S1.back(); H1.draw(); S1.front(); m.top('n', ['sleeve']);
-  M.light(C, course, rp, 190, 0.8); Z.ring15(C, rp, ha - 3, 36 * k1, course);
-  const H2 = E6.hand6(C, wf, 56, 1.4, { course, side: -1, fg: { thumb: { d: -36, seg: [60, 58], b: [50] }, index: { d: 23, seg: [46, 40, 31], b: [-20, -40], w: 26 }, middle: { d: 14, seg: [34, 20, 12], b: [6, 6] }, ring: { d: 16, seg: [30, 18, 10], b: [6, 6] }, little: { d: 22, seg: [24, 14, 10], b: [4, 4] } } }); S2.back(); H2.draw(); S2.front(); m.only(['head']); m.eye();
+  const C = hy.card('el_turn_the_ring', { land: [600, 380], course }), cl = CC[course][3]; Z.moor21(C, () => E6.coachNight(C, { warm: cl, win: [640, 26, 1060, 316] }));
+  const k1 = 2.5, wn = [292, 474], ha = -6, H1 = E6.hand6(C, wn, ha, k1, { course, side: 1, fg: { thumb: { d: -36, b: [20, 14], seg: [40, 36] }, index: { d: -3, b: [4, 4], w: 37, seg: [58, 36, 27], y: -5 }, middle: { d: 2, b: [6, 6], y: 2 }, ring: { d: 6, b: [8, 8], y: 1 }, little: { d: 13, b: [8, 8], y: 0 } } }), rp = H1.P(142, -40);
+  const k2 = 2.15, hb = 44, seal = 63, wf = [rp[0] - 336, rp[1] - 262], H2 = E6.hand6(C, wf, hb, k2, { course, side: -1, fg: { thumb: { d: -30, seg: [58, 50], b: [44] }, index: { d: 20, seg: [50, 40, 31], b: [-22, -44], w: 26 }, middle: { d: 10, seg: [46, 30, 22], b: [-4, -12] }, ring: { d: 14, seg: [40, 26, 20], b: [-2, -10] }, little: { d: 22, seg: [30, 18, 16], b: [0, -8] } } });
+  PV.halo(C, [300, 420], 420, 0.4, '#0a0808'); M.light(C, course, rp, 420, 0.4);
+  const S1 = E6.sleeve6(C, [-120, 560], wn, ha, 27 * k1, {}), S2 = E6.sleeve6(C, [-140, -70], wf, hb, 27 * k2, { col: '#5e5240', lite: '#a8997a' }); E9.graded(C, () => { S1.back(); H1.draw(); S1.front(); });
+  M.light(C, course, rp, 260, 0.8); Z.ring21(C, rp, ha - 3, 37 * k1 * 1.04, course, { z: 1.0 });
+  E9.graded(C, () => { S2.back(); H2.draw(); S2.front(); }); void seal; void E4;
   return C.svg();
 });
 module.exports.courses = true;

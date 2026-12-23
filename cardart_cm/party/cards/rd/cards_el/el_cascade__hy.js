@@ -3,7 +3,6 @@
 // at the lowest it has turned into the next course -> that leaps off the end of the stair full on the foe at its foot, which bends back under it, its axe up.
 // Drawn with him at the left and turned over at the end. Layers: sky, trees, hill -> him -> ledges -> on each ledge, then its falls, top to bottom -> foe -> last leap -> ewer -> hands.
 const X = require('../parts_el13'), { K, A, A2, PV, M, E4, E5, E9, hy, lerp, foe10, him7 } = X;
-const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 module.exports = (course = 'fire') => {
   const C = hy.card('el_cascade', { land: [560, 330], course }), nx = M.NEXT[course], cl = M.CC[course][3], S = E5.gardenFall(C), g = S.LG;
   // the ewer lives in its own mirrored frame: X0 is its axis
@@ -18,7 +17,7 @@ module.exports = (course = 'fire') => {
   drop(nx, 2, [[366, 440, 1], [478, 516, 0.7], [548, 664, 1], [704, 740, 0.8]], 590, 14);
   // the foe at the foot; what is left leaps off the end of the stair on to it
   const F = foe10(C, null, [], { p: [914, 758], k: 1.1, hd: 0.6, face: -1, head: 14, L: [700, 430], lit: M.CC[nx][3], glow: 0.36, bend: [-10, -4, 14, 40, 56], dy: [0, 0, 4, 12, 18], eyes: 'wide', seed: 6, back: { arm: [[72, -232], [140, -258], [146, -350]], axe: [-104, 86, 62, -1, 58] } }), h = F.at(18, 0.35);
-  F.solid(() => T18(C, nx, F, h, 60, () => X.take10(C, nx, F, [h[0] + 4, h[1] + 86], 70, { seed: 5 }), { drift: -0.2 }));
+  F.solid(() => X.take10(C, nx, F, [h[0] + 4, h[1] + 86], 70, { seed: 5 }));
   F.solid(() => { const q = [[742, 474], [800, 470], [850, 484], [h[0] - 12, h[1] - 16], [h[0] + 6, h[1] + 14]]; if (nx === 'fire') X.fire10(C, q.map(([x, y], i) => [x, y - [10, 20, 24, 22, 12][i]]), q.map(([x, y], i) => [x - [0, 0, 6, 16, 16][i], y + [10, 18, 22, 20, 14][i]]), { seed: 5, lick: 0 }); else X.stream10(C, nx, q, 30, { seed: 6, w0: 0.8, end: 0.9, drops: 14 }); });
   F.front([-10, -232], [-78, -196], [-104, -280], 'open'); F.solid(() => X.hit10(C, nx, h, 60, { dir: [0.6, 0.7], seed: 5, avoid: F.keep(46) })); F.eyes();
   ew(); m.top('f', ['hand']); m.eye(); m.top('n'); m.veins('n');

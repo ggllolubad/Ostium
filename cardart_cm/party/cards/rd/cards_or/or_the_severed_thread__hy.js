@@ -18,10 +18,10 @@ module.exports = () => {
   const bc = [440, 214];
   const bl = G.ashlar(C, bc, 214, 118, { a: -8 });
   // the thread: from the block's ring over the sheave, and its broken end flying; the other end flying back to her
-  const hd = [808, 246], ta = 187, sk = 1.02, cut = [hd[0] + Math.cos(ta / 57.3) * 104 * sk, hd[1] + Math.sin(ta / 57.3) * 104 * sk], lo = [812, 408];
-  G.hair(C, [bl.ring, [416, 100], [418, 84], [398, 66], [408, 38], [430, 30], [458, 38], [496, 70], [536, 72], [570, 48], [606, 50], [632, 84], [660, 104], [682, 150], [cut[0] - 16, cut[1] - 28]], 3.6);
-  G.hair(C, [[cut[0] + 6, cut[1] + 20], [696, 286], [708, 318], [738, 336], [748, 366], [774, 392], lo], 3.6);
+  const hd = [822, 266], ta = 238, sk = 1.02, cut = [hd[0] + Math.cos(ta / 57.3) * 104 * sk, hd[1] + Math.sin(ta / 57.3) * 104 * sk], lo = [812, 408];
+  G.hair(C, [bl.ring, [416, 100], [418, 84], [398, 66], [408, 38], [430, 30], [458, 38], [496, 70], [536, 72], [570, 48], [612, 54], [648, 92], [690, 104], [722, 122], [cut[0] - 20, cut[1] - 12]], 3.6);
+  G.hair(C, [[cut[0] - 8, cut[1] + 16], [738, 226], [752, 270], [734, 312], [752, 350], [770, 390], lo], 3.6);
   // her
-  V.under(C, 944, 598, 124, 11, 0.55); const R0 = Q.seer(C, { at: [946, 340], scale: 0.86, mirror: true, torso: 0, head: -6, lit: { dx: 5, dy: 3, rim: lit } }, { n: { to: hd, hand: 'fist', k: 0.42, abs: ta + 92, dir: [0.2, 1] }, f: { to: lo, hand: 'pinch', a: 0, dir: [0.4, 1] } }); R0.draw({ mid: () => T.springShears(C, hd, ta, sk) });
+  V.under(C, 944, 598, 124, 11, 0.55); const R0 = Q.seer(C, { at: [946, 340], scale: 0.86, mirror: true, torso: 0, head: -6, lit: { dx: 5, dy: 3, rim: lit } }, { n: { to: hd, hand: 'fist', k: 0.42, abs: ta - 88, dir: [0.2, 1] }, f: { to: lo, hand: 'pinch', a: 0, dir: [0.4, 1] } }); R0.draw({ mid: () => T.springShears(C, hd, ta, sk) });
   return C.svg();
 };

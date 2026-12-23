@@ -8,10 +8,10 @@ module.exports = () => {
   B2.rigged(C, () => Z.frontBulwark(C, [612, 282], 1.52, { rest: true, lit: '#ffd8a0' }), { lit: '#ffc880', dx: -5, dy: 4, k: 1.0 });
   C.raw(`<ellipse cx="${c[0]}" cy="${c[1] + 20}" rx="230" ry="190" fill="#000" opacity="0.42" style="filter:blur(46px)"/>`);
   // one string of beads, wound twice round both hands: its turns at the back first, the hands, then the turns across the front
-  let Q; const L = []; B2.rigged(C, () => { Q = F2.prayerTurned(C, c, k, { behind: q => { for (const e of [[q(40, 6), q(54, 26), q(44, 50)], [q(-94, 14), q(-106, 32), q(-94, 50)], [q(40, 66), q(56, 86), q(46, 106)], [q(-92, 74), q(-108, 92), q(-96, 112)]]) F2.thornString(C, e, 11, 30, { aim: i => 190 + i * 150 }); } }); }, { lit: '#ffd090', dx: -5, dy: 4, k: 1.08, wob: 2 });
-  for (const [q, o] of [[[Q(-95, 26), Q(-60, 40), Q(-14, 46), Q(24, 38), Q(46, 26)], 0], [[Q(-96, 88), Q(-60, 101), Q(-12, 107), Q(26, 99), Q(48, 86)], 2]]) L.push(F2.thornString(C, q, 13, 38, { aim: i => [84, 262, 96, 278, 88][(i + o) % 5] }));
+  let Q; const L = []; B2.rigged(C, () => { Q = F2.prayerTurned(C, c, k, { behind: q => { for (const e of [[q(38, -44), q(52, -26), q(44, -4)], [q(-90, -44), q(-103, -24), q(-94, -4)], [q(40, 6), q(54, 26), q(44, 50)], [q(-94, 14), q(-106, 32), q(-94, 50)]]) F2.thornString(C, e, 11, 30, { aim: i => 190 + i * 150 }); } }); }, { lit: '#ffd090', dx: -5, dy: 4, k: 1.08, wob: 2 });
+  for (const [q, o] of [[[Q(-92, -32), Q(-58, -19), Q(-14, -13), Q(24, -21), Q(45, -32)], 0], [[Q(-95, 26), Q(-60, 40), Q(-14, 46), Q(24, 38), Q(46, 26)], 2]]) L.push(F2.thornString(C, q, 13, 38, { aim: i => [84, 262, 96, 278, 88][(i + o) % 5] }));
   // its open end hangs loose at the side, with a small iron cross
   { F2.thornString(C, [Q(46, 26), Q(72, 34), Q(84, 58), Q(82, 84)], 11.5, 36, { aim: i => 20 + i * 70 }); F2.ironCross(C, Q(82, 92), 52); }
-  const low = b => b.tips.reduce((a, t) => t[1] > a[1] ? t : a); for (const [a, b, l, w] of [[0, 1, 44, 9], [0, 2, 96, 11], [0, 3, 36, 8], [1, 1, 50, 9]]) { const e = low(L[a][b]); F2.drip(C, [e[0], e[1] - 6], l, w, a * 5 + b, { fall: 0 }); }
+  const low = b => b.tips.reduce((a, t) => t[1] > a[1] ? t : a); for (const [a, b, l, w] of [[0, 1, 40, 8], [0, 2, 48, 9], [0, 3, 30, 7], [1, 1, 34, 8], [1, 2, 42, 10]]) { const e = low(L[a][b]); F2.drip(C, [e[0], e[1] - 6], l, w, a * 5 + b, { fall: 0 }); }
   return C.svg();
 };

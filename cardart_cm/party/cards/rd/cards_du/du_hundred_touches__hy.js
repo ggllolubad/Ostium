@@ -10,7 +10,7 @@ module.exports = () => { const C = hy.card('du_hundred_touches', { land: [330, 3
   M1.arm([212, 290], [142, 296], [104, 210], null); W.sword(C, [104, 210], [58, 62], { w: 10 }); M1.grip([104, 210], -107);
   T.clothTear(C, [308, 410], 34, 100, 28, 4); T.clothTear(C, [196, 486], 34, 84, 26, 5); T.clothTear(C, [254, 540], 32, 96, 0, 6);
   // the one that told: high under the ribs, a hand pressed on it, the blood running down that side
-  T3.thinRun(C, [[212, 334], [208, 372], [211, 408], [206, 446]], 6.4, 5); T3.thinRun(C, [[225, 336], [227, 362], [224, 388]], 4.6, 9); require('../parts_du5').limb5(C, M1, [276, 300], [336, 376], [252, 348], 0.77, { hand: 'open', flip: true, fade: 92, lw: 3 });
+  T3.thinRun(C, [[212, 334], [208, 372], [211, 408], [206, 446]], 6.4, 5); T3.thinRun(C, [[225, 336], [227, 362], [224, 388]], 4.6, 9); require('../parts_du5').limb5(C, M1, [262, 308], [334, 376], [252, 348], 0.77, { hand: 'open', flip: true, fade: 92, lw: 3 });
   const o = { at: [812, 350], scale: 0.94, mirror: true, hide: ['rapier', 'dagger'] }, g = [694, 236], e = [398, 262], a = U.ang(g, e), Lb = Math.hypot(e[0] - g[0], e[1] - g[1]); U.feetShadow(C, [700, 904], 600, 1);
   // the same blade a moment ago, twice, faint: every touch comes from this one fist
   for (const [d, l, op] of [[15, 0.98, 0.26], [-13, 0.97, 0.22], [28, 0.92, 0.13]]) { C.raw(`<g opacity="${op}">`); T.steel(C, g, a + d, Lb * l, { w: 10, k: 1.3, part: 'blade' }); C.raw('</g>'); }

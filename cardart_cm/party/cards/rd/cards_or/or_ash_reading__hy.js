@@ -4,14 +4,14 @@
 // Anchor: the stylus's point, on the lid's inner corner. Layers: yard -> brazier -> ash, embers -> the eye -> her -> stylus -> her near hand.
 const { K, PV, Q, hy, f, INK, line, body, path, S, clip, rng, rg, lg, SOFT, D2, castleWard, looseAsh, under, LOG, P2 } = require('../parts_ors');
 module.exports = () => {
-  const C = hy.card('or_ash_reading', { land: [700, 380] }), r = rng(5), lit = '#ffe8d0'; castleWard(C);
+  const OZ = require('../parts_orz'), C = hy.card('or_ash_reading', { land: [700, 380] }), r = rng(5), lit = '#ffe8d0'; castleWard(C);
   // the brazier on its side, its mouth to us and to the left
   const iron = { col: '#5c5a62', dark: '#121218', lite: '#e8dcd8', w: 5, r: 11 }, pal = { base: '#54525c', dark: '#121218', lite: '#a8a4ac', edge: '#f0e4dc' }, M = [904, 408], A = -14, Z = (x, y) => [M[0] + x * Math.cos(A * D2) - y * Math.sin(A * D2), M[1] + x * Math.sin(A * D2) + y * Math.cos(A * D2)];
   under(C, 960, 506, 150, 16, 0.7);
-  const leg = (q, w) => { PV.fbar(C, q.map(p => Z(...p)), [w * 1.2, w, w * 0.9, w * 0.9], { pal, t: 3, seed: 4 }); const e = Z(...q[3]), d = Z(...q[2]), a = Math.atan2(e[1] - d[1], e[0] - d[0]), n = (x, y) => [e[0] + Math.cos(a) * x - Math.sin(a) * y, e[1] + Math.sin(a) * x + Math.cos(a) * y]; body(C, S([n(-8, -10), n(4, -15), n(12, -13), n(12, 13), n(4, 15), n(-8, 10)], 0.5), { ...iron, w: 4, r: 4 }); };
-  leg([[88, -40], [128, -66], [140, -92], [170, -104]], 7.5);
+  const leg = (q, w) => OZ.bowLeg(C, q.map(p => Z(...p)), w);
+  leg([[74, -52], [112, -80], [152, -96], [190, -98]], 6.5);
   body(C, S([Z(-14, -92), Z(30, -90), Z(78, -66), Z(104, -26), Z(108, 14), Z(86, 58), Z(40, 86), Z(-8, 92)], 0.75), { ...iron, r: 18, sh: [-9, -10], inside: () => { for (const x of [26, 66]) line(C, [Z(x, -96), Z(x + 13, 0), Z(x, 96)], 7, '#26262e', 0.8); for (const x of [26, 66]) for (const y of [-60, -20, 22, 58]) { const p = Z(x + 11 - Math.abs(y) * 0.12, y); C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="4.4" fill="#8c8890" stroke="${INK}" stroke-width="2"/>`); } } });
-  leg([[96, 20], [142, 22], [158, 0], [192, 4]], 8.5); leg([[70, 66], [106, 86], [136, 82], [164, 92]], 8.5);
+  leg([[96, 8], [138, 14], [176, 10], [210, -4]], 7.5); leg([[74, 62], [110, 92], [146, 112], [180, 120]], 7.5);
   const el = (a, b) => S(Array.from({ length: 26 }, (_, i) => { const t = i / 26 * 6.2832; return Z(-10 + Math.cos(t) * a, Math.sin(t) * b); }), 0.9); path(C, el(40, 96), '#8c8890', `stroke="${INK}" stroke-width="5"`); path(C, el(31, 84), rg(C, [[0, '#ff9c40'], [0.3, '#a8441c'], [0.75, '#2c1a1c'], [1, '#141016']], Z(-4, 50), 110), `stroke="${INK}" stroke-width="3.4"`);
   // the ash: heaped where it fell out of the mouth, run out from there in a thin drift toward her
   const hg = x => 62 * Math.exp(-Math.pow((x - 872) / 74, 2)) + 9 * Math.exp(-Math.pow((x - 740) / 90, 2)) + 3; looseAsh(C, [[448, 560, 566], [500, 538, 582], [580, 520, 594], [700, 512, 598], [800, 508, 592], [880, 506, 576], [936, 508, 560], [966, 522, 536]], hg);

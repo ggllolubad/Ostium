@@ -2,9 +2,9 @@
 // Inking (el-p2, 2026-12-22; done anew by EI, 2026-12-23). A grinder's yard. Close: the duelist holds a sword out level, the flat of it up to him; with a round painter's brush in his fist he lays the course along the steel in one stroke, from
 // the guard to where the brush is now -> behind the brush the blade is inked and alive, before it to its point the steel is still bare. In his other hand the brass pot he dips it in.
 // Anchor: the brush's wet point on the blade. Layers: yard, wheel -> duelist -> him -> pot, far fist -> blade, its coat -> hilt, duelist's fist -> brush -> his near fist.
-const Z = require('../parts_el15'), { E9, K, PV, M, E4, E5, E6, hy, f, him7 } = Z, U = require('../parts_du2');
+const Z = require('../parts_el21'), { E9, K, PV, M, E4, E5, E6, hy, f, him7 } = Z, U = require('../parts_du2');
 module.exports = (course = 'fire') => {
-  const C = hy.card('el_wet_the_nib', { land: [560, 380], course }), cl = M.CC[course][3]; Z.noCrank15(C, () => E6.grinderYard(C, { wx: 560, wy: 222, R: 150 }), [560, 222]);
+  const C = hy.card('el_wet_the_nib', { land: [560, 380], course }), cl = M.CC[course][3]; Z.noCrank15(C, () => Z.yard21(C, () => E6.grinderYard(C, { wx: 560, wy: 222, R: 150 }), { wx: 560, wy: 222, R: 150 }), [560, 222]);
   const g = [812, 426], a = 176, l = 404, w = 36, ca = Math.cos(a / 57.3), sa = Math.sin(a / 57.3), on = t => [g[0] + ca * l * t, g[1] + sa * l * t], t1 = 0.62, p = on(t1), fs = [g[0] - ca * 46, g[1] - sa * 46];
   const d = U.fit(C, 'duelist', { torso: 4, head: 6 }, { at: [978, 604], scale: 1.4, mirror: true, hide: ['rapier', 'dagger'] }, { n: fs, f: [900, 560] });
   // the brush: its point on the blade, its handle up and back to his fist

@@ -27,7 +27,7 @@ module.exports = () => {
   // the lit slit
   const eye = HD(84, -286); PV.halo(C, eye, 74, 0.95, '#ffb040'); C.raw(`<path d="M${HD(66, -288).map(f)}L${HD(104, -289).map(f)}L${HD(105, -279).map(f)}L${HD(67, -279).map(f)}Z" fill="#ffc860"/><ellipse cx="${f(eye[0])}" cy="${f(eye[1] + 1)}" rx="9" ry="4.6" fill="#fff6d8"/>`);
   // icicles, each from an edge that drips: the last plate of the pauldron, the elbow, the belt
-  W.crust(C, [[532, 194], [552, 192], [572, 182], [590, 172]], 5, { seed: 3 }); for (const [x, y, l, w] of [[540, 194, 30, 5], [557, 190, 44, 6], [577, 180, 26, 4.6], [594, 304, 28, 5], [646, 320, 26, 4.6]]) W.icicle(C, [x, y], l, w, { seed: x });
+  W.crust(C, [[532, 194], [552, 192], [572, 182], [590, 172]], 5, { seed: 3 }); for (const [x, y, l, w] of [[540, 194, 30, 5], [557, 190, 44, 6], [577, 180, 26, 4.6], [594, 304, 28, 5]]) W.icicle(C, [x, y], l, w, { seed: x });
   W.driftOver(C, [[-20, 580], [180, 574], [360, 578], [470, 572], [560, 578], [680, 566], [800, 572], [940, 580], [1140, 570]], { lit: '#e4f0fa', shade: '#54789f' });
   // one in the middle distance on the right, one close on the left
   foe(916, 596, 0.7, -1, { seed: 12, head: 6 }, (M, q) => { M.arm(q(40, -240), q(100, -214), q(140, -262), 'open'); M.sword(q(-20, -244), q(-76, -300), q(-58, -386), -96, 118, 8); }, [[800, 600], [860, 576], [920, 568], [980, 576], [1050, 602]]);

@@ -522,3 +522,8 @@ du_quick_hands	forearm_n crosses the face
 du_in_the_wake	tilt 0 outside attack 2..8, clamped
 du_quick_hands	tilt 0 outside attack 2..8, clamped
 du_quick_hands	forearm_n crosses the face
+du_bowl_passed_round	head 87,37,411,686 not wholly in the window
+du_telltale	head 454,117,783,663 not wholly in the window
+du_telltale	forearm_n crosses the face
+du_telltale	head 454,117,783,663 not wholly in the window
+du_bowl_passed_round	head 87,37,411,686 not wholly in the window

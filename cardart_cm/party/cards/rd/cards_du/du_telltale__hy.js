@@ -11,9 +11,9 @@ module.exports = () => {
   T.run(C, [[1084, 338], [1086, 362], [1085, 378]], 3.2); D9.edgeSmear(C, [[1078, 262], [1087, 286], [1091, 312], [1091, 334], [1084, 356]], 9, 1); T.bead(C, [1085, 412], 3.8, { long: 1.5 });
   T.recol(C, { '#3c5c8c': '#5c5a58', '#1c3258': '#2c2826' }, () => B4.tracks(C, [[1030, 556], [940, 566], [840, 584], [740, 612], [640, 660]], 0.74, { step: 66, gauge: 18, seed: 6 }));
   const M = Y.foe(C, [[42, 900], [46, 700], [54, 520], [64, 350], [80, 236]], 1.3, 1, { L, lit, eyes: 'wide', seed: 5, head: 4, rimW: 5, glow: 0.14 });
-  M.cleaver([124, 352], [250, 334], [264, 198], -64, 1, 0.92);
+  M.cleaver([124, 352], [250, 334], [264, 198], -64, -1, 0.92);
   // he looks at the axe; his near arm holds the lantern up toward it by its ring: elbow low, fist closed over the ring
-  const fist = [764, 262], o = { at: [462, 764], scale: 2.12, rot: 2, hide: ['rapier', 'dagger'] }, R = U.fit(C, 'duelist', { torso: 2, head: 4, cape: 4 }, o, { n: fist, f: [330, 760], aimN: -8 });
+  const fist = [806, 268], o = { at: [462, 764], scale: 2.12, rot: 2, hide: ['rapier', 'dagger'] }, R = U.fit(C, 'duelist', { torso: 2, head: 4, cape: 4 }, o, { n: fist, f: [330, 760], aimN: -8 });
   K.lit(C, () => LV.noRing(C, () => R.draw()), { dx: -6, dy: 5, rim: lit }); LV.ring(C, R);
   require('../parts_ve3').handLantern(C, [fist[0] + 6, fist[1] + 22], 1.25); K.lit(C, () => require('../parts_du8').foreLight(C, R, 'n', ['hand_n']), { dx: 0, dy: 0 });
   return C.svg();

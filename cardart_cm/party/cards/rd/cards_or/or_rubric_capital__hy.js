@@ -17,6 +17,8 @@ module.exports = () => {
   const r = C.r;
   require('../parts_ors').towerWindow(C);
   // ---- the stone it lies on: the window's own deep sill
+  // the jambs go on down beside the sill
+  C.raw('<path d="M-10,326L124,326L60,640H-10ZM1130,326L996,326L1060,640H1130Z" fill="#3a333a"/>');
   S.slab(C, -40, 1160, 300, 552, { col: '#6e685e', inset: 90, bottom: 660 });
   // the bookrest the book leans on: board behind it, a lip under it, two feet on the stone
   const OZ = require('../parts_orz'), BR = OZ.bookrest(C, [76, 904], 138, 484); BR.board(); C.raw('<g transform="translate(-40,0)">');
@@ -83,6 +85,6 @@ module.exports = () => {
     O.stylus(C, b, [-u[0], -u[1]], Math.hypot(b[0] - a[0], b[1] - a[1]), { w: 5, col: '#c8a868', dark: '#6a5428', lite: '#f4e4b4' });
     C.raw(`<path d="M${f(b[0])},${f(b[1])}l${f(-u[0] * 22 - u[1] * 3)},${f(-u[1] * 22 + u[0] * 3)}l${f(u[1] * 6)},${f(-u[0] * 6)}z" fill="#b4201a" stroke="#3a0604" stroke-width="1.2"/><ellipse cx="${b[0] - 3}" cy="${b[1] + 5}" rx="8" ry="3" fill="#9a1a14" stroke="#3a0604" stroke-width="1"/>`); }
   // ---- the ink horn: a dark cow's horn on its side, brass-bound mouth to us; the last of the red has run from its lip into a pool
-  OZ.inkHorn(C, [[976, 470], [1016, 472], [1056, 456], [1084, 426], [1090, 392]], 50, 9);
+  OZ.inkHorn(C, [[976, 470], [1016, 472], [1056, 456], [1084, 426], [1090, 392]], 50, 9, { pool: [-12, 36] });
   return C.svg();
 };

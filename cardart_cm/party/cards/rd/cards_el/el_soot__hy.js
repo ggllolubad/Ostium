@@ -2,16 +2,17 @@
 // Soot (repair 2026-12-21; repaired by EI, 2026-12-23). Before a great cold hearth: he has scooped a palmful of soot out of it and blows it hard off his flat hand -> it goes up in a thick black cloud into the face of the foe bending over
 // him -> inside the black the course kindles; the foe screws its eyes shut and throws up its hands.
 // Anchor: his lips, his palm, the foe's face on one rising line. Layers: hearth -> foe -> cloud -> what kindles in it -> him -> breath -> hand with soot.
-const F7 = require('../parts_el16'), Z = require('../parts_el15'), { E9, PV, M, E, E6, hy, G, f, smooth, foe7, lerp, SOFT } = Z;
+const F7 = require('../parts_el16'), Z = require('../parts_el21'), { E9, PV, M, E, E6, hy, G, f, smooth, foe7, lerp, SOFT } = Z;
 module.exports = (course = 'fire') => {
   const C = hy.card('el_soot', { land: [620, 270], course }), cl = M.CC[course][3]; E.greatHearth(C, {}); const r = PV.rng11(8);
-  const o = { p: [940, 880], k: 1.72, hd: 0.6, shadow: false, bend: [40, 20, -6, -34, -62], dy: [0, 0, 0, 10, 24], face: -1, head: 2, L: [600, 262], lit: cl, eyes: 'slit', seed: 5, glow: 0.34, rimW: 4, far: { sh: [20, -262], el: [88, -226], wr: [84, -318], hand: 'open', flip: true } }, F0 = foe7(Z.blank15(C), null, [], o);
+  const o = { p: [940, 880], k: 1.72, hd: 0.6, shadow: false, bend: [40, 20, -6, -34, -62], dy: [0, 0, 0, 10, 24], face: -1, head: 2, L: [600, 262], lit: cl, eyes: 'slit', seed: 5, glow: 0.34, rimW: 4, far: { sh: [20, -262], el: [74, -222], wr: [66, -314], hand: 'open', flip: true } }, F0 = foe7(Z.blank15(C), null, [], o);
   const face = F0.H(40, -62), ctr = [face[0] - 178, face[1] + 14], wr = [330, 446], ha = -10, hk = 0.8, H = E.handCup(C, wr, ha, hk, { course }), pm = H.P(74, -40);
   // the soot: a thin start at the palm, a great rolling black mass against the face; the hood is drawn over it and stays whole
   const way = [pm, [pm[0] + 54, pm[1] - 40], [ctr[0] - 60, ctr[1] + 34], ctr, [ctr[0] + 74, ctr[1] - 40]]; PV.halo(C, ctr, 300, 0.5, '#c8b898'); const g = [ctr[0] + 4, ctr[1] + 4];
   E.sootCloud(C, way, 16, 150, { seed: 7, g, glow: cl }); if (course !== 'frost') M.hit(C, course, [ctr[0] - 4, ctr[1] + 6], 96, { dir: [1, -0.4], avoid: F0.eyesAt.map(e => [...e, 60]) }); E.sootCloud(C, way, 16, 150, { seed: 7, g, glow: cl, part: 'front' });
   if (course === 'frost') rimed(C, ctr, pm);
   const F = foe7(C, null, [], o);
+  C.raw(`<path d="M823,418L862,416L868,500L820,500Z" fill="${F.col}"/>`);   // the front corner of its cape would stick out behind the hand as a stray zigzag
   F.arm([-26, -262], [-54, -170], [-84, -246], 'open'); if (course === 'frost') settles(C, F); F.eyes();
   const R = M.mage(C, { torso: 4, head: -14 }, { at: [96, 700], scale: 1.5, course, legs: null, bag: false }, { n: { to: wr, open: true, bend: 1, len: 1 } }); R.draw({ near: false }); R.eye();
   { const m = R.H([361, 271]); breath(C, m, [pm[0] + 6, pm[1] - 10]); }

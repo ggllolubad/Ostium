@@ -2,9 +2,9 @@
 // Wax Tablet (el-p2, 2026-12-22; repaired by EI, 2026-12-23: smooth columns, the writing and the sign turned to HIM, who sits at its left end). A schoolroom under an open colonnade, late sun. Bent over a big double tablet of black wax he cuts the ward sign with a bronze stylus -> the cut lines fill with the course
 // -> the sign stands up off the wax as a thin shield, and there it is again, full size, before the duelist and the oracle, who stand behind it.
 // Anchor: the sign cut in the right leaf. Layers: colonnade -> companions -> their shields -> him -> desk -> tablet -> cut sign -> small shield rising -> stylus -> fist.
-const Z = require('../parts_el15'), { K, PV, M, E4, EL, E6, hy, f } = Z, O = require('../parts_or2'), U = require('../parts_du2');
+const Z = require('../parts_el21'), { K, PV, M, E4, EL, E6, hy, f } = Z, O = require('../parts_or2'), U = require('../parts_du2');
 module.exports = (course = 'fire') => {
-  const C = hy.card('el_sigils_on_the_skin', { land: [560, 340], course }), cl = M.CC[course][3], c = Z.smoothColumns15(() => E6.stoa(C));
+  const C = hy.card('el_sigils_on_the_skin', { land: [560, 340], course }), cl = M.CC[course][3], c = Z.smoothColumns15(() => Z.meadow21(C, () => E6.stoa(C)));
   const oc = O.orac(C, 'oracle', { torso: 2, head: 4 }, { at: [1062, 322], scale: 0.7, mirror: true }, { n: [1010, 354], f: [1012, 356] }), du = U.fit(C, 'duelist', { torso: 2, head: 4 }, { at: [866, 322], scale: 0.72, mirror: true, hide: ['dagger'] }, { n: [830, 350], f: [844, 336], feet: { n: [838, 520], f: [892, 516] }, aimN: 118 });
   U.feetShadow(C, [866, 1062], 540); for (const h of [oc, du]) K.lit(C, () => h.draw(), { dx: 5, dy: 3, rim: '#ffe8b8' });
   E6.wardPane(C, course, [1008, 330], 268, { sx: 0.8, seed: 9, k: 0.9 }); E6.wardPane(C, course, [806, 338], 284, { sx: 0.8, seed: 4 });

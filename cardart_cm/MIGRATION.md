@@ -1,3 +1,9 @@
+## 00000. STATE AT 08:00, 23 DEC (read this first)
+- Usage limit stopped every helper at about 05:55; nothing ran until 08:00. Builders cut off in mid-work: lv-bw (m118, m119), lv-bm (m120, m121), lv-du (m122, m123), el-sw (lightning sweep over all el cards), el-za and el-zb (m115, m127), el-zc (m128, then m116), or-z (m125 + or_the_bone_pouch, or_read_the_bones, al_calx, ve_speak_to_all), pv-z (m117), hx-z (m126), ve-z and al-z (m124). Their sources may be half changed: render each card, look, compare with its row. Old sources: sheets/bak_live/<LB LM LD EJ EK EL EM OZ PZ HZ VZ AZ>.
+- Counts (sheets/audit/state.py and the last round of each card): 824 of 1,057 clean in their last round, 800 of them looked at by the director in the present render; 158 with a repair list; 75 not in a round (older finished Alchemist, flask, Pursuivant and a few more: they are rendered with the new heroes in out/, set them as m129 and m130).
+- Next free round number: m129. Bulwark, Billman and Duelist clean cards were looked at 780 px wide (four.py), all others at 1120.
+- Nothing pushed to living-ink.
+
 # Card-art redraw: start a new chat here (updated 2026-12-22, 23:10)
 
 ## Paste this as the first message of the new chat

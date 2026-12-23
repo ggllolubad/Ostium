@@ -3,12 +3,11 @@
 // each course runs in along the line from its own end -> in the middle they meet and break out. The foe reels back, axe up behind it, its other arm hanging. In his other hand he holds the ink pot.
 // Anchor: the stroke on the breast; the pen's nib is at its end, the fist on the pen. Layers: hall -> foe -> stroke -> outbreak -> him, pot in his far hand -> pen -> fist.
 const X = require('../parts_el13'), { K, A, PV, M, E4, E9, hy, f, smooth, foe10 } = X;
-const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 module.exports = (course = 'fire') => {
   const C = hy.card('el_conjoin', { land: [430, 400], course }), nx = M.NEXT[course], cl = M.CC[course][3]; E4.mosaicHall(C, {});
   PV.halo(C, [380, 300], 330, 0.4, '#d8c8a0'); const F = foe10(C, null, [], { p: [412, 856], k: 1.5, hd: 0.62, L: [560, 420], lit: cl, glow: 0.36, face: 1, head: -14, seed: 6, bend: [10, 4, 0, -22, -36], dy: [0, 0, 2, 8, 14], eyes: 'wide', back: { arm: [[-66, -230], [-134, -240], [-150, -330]], axe: [-74, 84, 62, 1, 56] }, far: { sh: [48, -222], el: [92, -152], wr: [86, -60], hand: 'open' } });
   const b = [500, 414], q = PV.curve([[262, 446], [318, 470], [384, 464], [446, 434], b], 60), m = q[31], av = F.keep(50);
-  F.solid(() => { T18(C, course, F, [m[0] - 16, m[1] + 6], 48, () => X.take10(C, course, F, [m[0] - 30, m[1] + 116], 40, { seed: 5 }), { bolt: false, drift: -0.3, burn: 1 }); T18(C, nx, F, [m[0] + 18, m[1] - 2], 46, () => X.take10(C, nx, F, [m[0] + 44, m[1] + 130], 34, { seed: 8 }), { bolt: false, burn: 1 }); });
+  F.solid(() => { X.take10(C, course, F, [m[0] - 30, m[1] + 116], 40, { seed: 5 }); X.take10(C, nx, F, [m[0] + 44, m[1] + 130], 34, { seed: 8 }); });
   // one long line of the pen: a blot at its start, dry and wet, and another course from its middle on
   if (nx === 'void') C.raw(`<path d="${smooth(q.slice(29).filter((_, i) => i % 5 === 0), false)}" stroke="#b070ff" stroke-width="26" fill="none" opacity="0.85" filter="url(#soft)"/>`); E4.inkStroke(C, q.slice(29), nx === 'void' ? 15 : 11, nx, { rim: 6, seed: 6, ks: [0.7, 0.5, 0.62, 0.42, 0.5, 0.3] }); E4.inkStroke(C, q.slice(0, 32), 12, course, { ks: [0.2, 0.72, 0.42, 0.6, 0.5, 0.66] });
   for (const [cs, L] of [[course, [6, 15, 23]], [nx, [39, 47, 55]]]) for (const [j, i] of L.entries()) { if (cs === 'frost') M.chunk(C, q[i], -90 + (i * 47 % 60) - 30, 16 + (i * 5 % 9), 9, { seed: i }); else if (cs === 'fire' || cs === 'lightning' || cs === 'void') M.lick(C, cs, [q[i][0], q[i][1] + 3], 44 + j * 3, { seed: i }); }

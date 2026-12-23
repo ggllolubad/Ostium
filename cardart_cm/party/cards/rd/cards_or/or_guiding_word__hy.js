@@ -7,7 +7,7 @@ module.exports = () => {
   const C = hy.card('or_guiding_word', { land: [300, 330] }); const c = OZ.cloisterWalk2(C);
   // where the ribs come down on the right-hand wall: a half column, its base and capital, under every springing
   for (const z of [7.7, 6.0, 4.3, 2.6]) { c.box(2.1, 2.3, 0, 0.18, z - 0.15, z + 0.15, '#b0a88c', { w: 2.4 }); c.rod([2.21, 0.18, z], [2.21, 1.96, z], 0.17, '#c0b494', { w: 3 }); c.box(2.08, 2.3, 1.94, 2.02, z - 0.13, z + 0.13, '#c8bc9c', { w: 2.4 }); c.box(2.0, 2.3, 2.02, 2.22, z - 0.18, z + 0.18, '#c8bc9c', { w: 3 }); }
-  const fl = [292, 428]; PV.halo(C, [fl[0], fl[1] - 60], 280, 0.6, '#ffb050'); const E6 = require('../parts_el6'), m = M.mage(C, { torso: 0, head: 2 }, { at: [500, 606], scale: 1.3, mirror: true, course: 'fire', bag: false, lit: { dx: 5, dy: 5, rim: '#ffd8a0', solid: 1 } }, { n: { to: [392, 462], open: true }, f: { to: [366, 436], open: true } });
+  const fl = [292, 428]; PV.halo(C, [fl[0], fl[1] - 60], 280, 0.6, '#ffb050'); const E6 = require('../parts_el6'), m = M.mage(C, { torso: 0, head: 2 }, { at: [500, 606], scale: 1.3, mirror: true, course: 'fire', bag: false, lit: { dx: 7, dy: 4, rim: '#ffb862', solid: 1 } }, { n: { to: [392, 462], open: true }, f: { to: [366, 436], open: true } });
   const fg = { thumb: { d: -30, b: [16, 10] }, index: { d: -2, b: [20, 18] }, middle: { d: 3, b: [22, 20] }, ring: { d: 8, b: [24, 22] }, little: { d: 15, b: [24, 22] } };
   E6.hand6(C, [m.wr_f[0] + 4, m.wr_f[1]], 184, 0.5, { course: 'fire', side: 1, light: 0, fg }).draw(); m.top('f', ['mouth', 'fore', 'sleeve']); m.draw({ far: false, near: false });
   D3.brazier(C, [fl[0], fl[1] + 30], 58, 48, 720);

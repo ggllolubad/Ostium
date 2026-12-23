@@ -1,9 +1,9 @@
 'use strict';
-// Wrench (helper D, 2026-12-22, second version). A path by a slow stream, late gold light. The foe had closed with him and his barbed forearm went into its shoulder -> he wrenches the arm up and back out of it: the cloak comes with the barbs, dragged out in long folds -> one barb is snapping between them, two have broken off already and stay in.
+// Wrench (helper D, 2026-12-22, second version). A path among willows, late gold light. The foe had closed with him and his barbed forearm went into its shoulder -> he wrenches the arm up and back out of it: the cloak comes with the barbs, dragged out in long folds -> one barb is snapping between them, two have broken off already and stay in.
 // Anchor: the snapping barb. He is at the right. Layers: path -> foe -> its dragged cloth -> him -> barbs, their points through the cloth -> the snapping one -> broken ones in the shoulder, blood.
 const K = require('../r2kit'), V = require('../parts_lvb'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), Z = require('../parts_bw8'), B3 = require('../parts_bw3'), G = require('../parts_grip'), F3 = require('../parts_fix3'), F2 = require('../parts_fix2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('bw_barbs_left_in', { land: [560, 270] }), L = [600, 120], lit = '#f4e4a8'; Z.willowPath(C, { v: [470, 292], soft: 1.6, trees: [[-2.6, 322, 3], [2.5, 318, 4], [2.6, 352, 8]] });
+  const C = hy.card('bw_barbs_left_in', { land: [560, 270] }), L = [600, 120], lit = '#f4e4a8'; F2.quietly(C, () => Z.willowPath(C, { v: [470, 292], soft: 1.6, trees: [[-2.6, 322, 3], [2.5, 318, 4], [2.6, 352, 8]] }), /#3c4c30|stroke="(#2c4438|#ffffff)"[^>]*opacity="0.6"/);
   const M = Y.foe(C, [[262, 700], [262, 590], [268, 480], [256, 384], [238, 338]], 1.14, 1, { L, lit, eyes: 'wide', seed: 6, head: -14, rimW: 4.4 });
   M.cleaver([206, 446], [106, 520], [62, 430], -128, -1, 0.9);
   const R = W.him(C, { torso: -6, head: 8 }, { at: [812, 370], scale: 1.0, mirror: true, feet: { n: [956, 584], f: [716, 590] }, lit: { rim: '#ffecb0' } }, { n: { to: [560, 142], len: 1.75, thick: 1.2, bend: 1, grip: 0 }, f: { to: [1002, 316], len: 1.5, bend: -1, mace: true, grip: 78, maxBend: 100 } });

@@ -15,6 +15,6 @@ module.exports = () => {
   const L2 = lash(0.36, 5, 4), nf = R.wr_n, ff = R.wr_f;
   V.calm(C, () => R.draw({ far: false, near: false })); V.still(C, () => R.top('f', ['upper', 'fore'], true)); V.still(C, () => R.only(['torso', 'head'], true));
   B.ropeRun(C, [L2.L, B.L2(L2.L, nf, 0.5), nf, [nf[0] - 30, nf[1] + 22], [nf[0] - 44, nf[1] + 56]], 12.5); B.ropeRun(C, [L2.R, B.L2(L2.R, ff, 0.5), ff, [ff[0] + 30, ff[1] + 8], [ff[0] + 56, ff[1] + 40]], 12.5);
-  V.still(C, () => R.top('f', ['hand'], true)); V.still(C, () => R.top('n', null, true)); F3.soft(C, 356, 540, 66, 8, 0.55); F3.overSkirt(C, R, [[266, 306], [252, 324], [247, 350], [250, 376], [264, 400]], [[264, 640], [560, 640], [560, 200], [266, 200]]); R.top('n', ['hand'], false);
+  V.still(C, () => R.top('f', ['hand'], true)); V.still(C, () => R.top('n', null, true)); F3.soft(C, 356, 540, 66, 8, 0.55); V.nearThigh(C, R, 1.13, [[258, 296], [250, 322], [250, 350], [258, 378], [276, 404]]); R.top('n', ['hand'], false);
   return C.svg();
 };

@@ -3,11 +3,10 @@
 // -> every bead that cracks against the end post sends its course on into the foe standing beyond it, which throws its hands up.
 // Layers: hall -> foe, what has hit it -> rods -> beads -> frame -> leaps from the post -> him -> near hand.
 const X = require('../parts_el13'), { K, A, PV, M, E4, E5, hy, f, foe10, him7 } = X;
-const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 module.exports = (course = 'fire') => {
   const C = hy.card('el_count_the_colours', { land: [900, 330], course }), cl = M.CC[course][3], c = E5.customsHouse(C), r = PV.rng11(6), x0 = 384, x1 = 742, B = E5.abacus(C, x0, x1, 62, 560), CO = M.COURSES.filter(x => x !== course); CO.splice(3, 0, course); const me = 3;
   const p = [958, 604], k = 0.98, y = i => B.rod(i); X.contact(C, p, k); const F = foe10(C, null, [], { p, k, hd: 0.66, face: -1, head: 14, L: [x1, y(me)], lit: cl, glow: 0.36, eyes: 'wide', seed: 7, bend: [-8, -2, 8, 26, 38], dy: [0, 0, 2, 8, 12], back: { arm: [[58, -232], [122, -256], [128, -350]], axe: [-106, 86, 62, -1, 58] } });
-  F.solid(() => T18(C, course, F, F.at(16.5, 0.5), 62, () => X.take10(C, course, F, F.at(8, 0.2), 60, { seed: 6 }), { bolt: false, drift: -0.2 }));
+  F.solid(() => X.take10(C, course, F, F.at(8, 0.2), 60, { seed: 6 }));
   // three rows have gone home already; each of them has its own mark on the foe
   const HT = [[0, F.at(21, -0.1)], [me, F.at(16.5, 0.5)], [4, F.at(6, 0.55)]]; F.solid(() => { for (const [i, q] of HT) { const cs = CO[i]; X.hit10(C, cs, q, i === me ? 62 : 40, { dir: [1, 0.2], avoid: F.keep(42), seed: i + 4 }); } }); F.eyes();
   B.back(); const gone = [3, 0, 1, 7, 4, 0], N = 7; for (let i = 0; i < 6; i++) { const cs = CO[i], g = gone[i]; if (i === me) continue; for (let j = 0; j < N - g; j++) B.bead(i, x0 + 40 + j * 35, cs, { lit: 0.3 }); for (let j = 0; j < g; j++) B.bead(i, x1 - 38 - j * 35, cs, { lit: j === 0 ? 0.7 : 0.3 }); }
