@@ -12,8 +12,11 @@ def cushion(s,x,y,w,h,d,seed,mat,**k):
     """a stuffed square lying back against the case: full in the middle, drawn in at the corners, each corner its tassel or the stump of one"""
     g=rnd(seed); sag=g.uniform(.6,1.2); tas=k.pop('tassel','#8a7138'); 
     def f(u,v):
-        a,b=u*2-1,v*2-1; p=(1-np.abs(a)**3.2)*(1-np.abs(b)**3.2); X=a*w/2*(1-.09*(1-np.abs(b))**1.0*0-.075*np.cos(b*np.pi/2)**2*np.abs(a)); Y=b*h/2*(1-.12*np.cos(a*np.pi/2)**2*np.abs(b)); z=d*p**.55-4.5*sag*np.exp(-(a/.33)**2-((b-.1)/.5)**2)+1.6*np.sin(a*9+b*4+seed)*(1-p)+1.0*np.sin(a*17-b*7)*(1-p); return X,Y,z
-    m=sheet(f,46,34,2); r=g.uniform(-7,7); tl=g.uniform(16,38); T=lambda q:q.rot('x',tl).rot('z',r).move(x,y,-34); s.put(T(m).setup(mat,seed=seed*9,**k))
+        a,b=u*2-1,v*2-1; p=(1-np.abs(a)**3.2)*(1-np.abs(b)**3.2); X=a*w/2*(1-.09*(1-np.abs(b))**1.0*0-.075*np.cos(b*np.pi/2)**2*np.abs(a)); Y=b*h/2*(1-.12*np.cos(a*np.pi/2)**2*np.abs(b)); z=d*p**.55-4.5*sag*np.exp(-(a/.33)**2-((b-.1)/.5)**2)+1.6*np.sin(a*9+b*4+seed)*(1-p)
+        for k,(ca,cb) in enumerate(((-1,-1),(1,-1),(1,1),(-1,1))):             # the stuffing pulls creases out of each corner
+            dx,dy=(a-ca)*w/2,(b-cb)*h/2; q=np.arctan2(dy*-cb,dx*-ca); r_=np.hypot(dx,dy); z=z+2.3*np.sin(q*(11+k%3*3)+seed*k)*np.exp(-((r_-17)/15)**2)
+        z=z-3.2*sag*np.exp(-((a*1.0+.12*np.sin(b*5+seed))/.055)**2)*np.exp(-(b/.62)**4)*(seed%3==0)-2.6*np.exp(-((b-.05-.18*a*np.cos(seed))/.10)**2)*np.exp(-(a/.45)**4)*(seed%3!=0); return X,Y,z
+    m=sheet(f,84,48,2); r=g.uniform(-7,7); tl=g.uniform(16,38); T=lambda q:q.rot('x',tl).rot('z',r).move(x,y,-34); s.put(T(m).setup(mat,seed=seed*9,**k))
     e=np.array([(-1,-1),(0,-1),(1,-1),(1,0),(1,1),(0,1),(-1,1),(-1,0)],float); t=np.linspace(0,1,80,endpoint=False)*4; pts=[]
     for q in t: i=int(q)*2; u=q-int(q); a=e[i]*(1-u)+e[(i+2)%8]*u; pts.append(f(np.array((a[0]+1)/2),np.array((a[1]+1)/2)))
     P=np.array([[float(c) for c in p_] for p_ in pts]); s.put(T(tube(P,1.9,7,closed=True)).setup('rope',tone=tas,lay=2.8,edge=.8))
@@ -48,7 +51,7 @@ def build():
     s.put(box(1370,17,52,4,L=12).dent(.8,26,8,2,(.3,1,1)).move(800,256,-44).setup('gildwood',rub=.6)); 
     # ---- the case: outer walls, shelves, uprights
     kw=dict(tone='#54371f',saw=0,knots=.5); s.put(plank(118,272,141,786,z=-96,d=112,seed=3,**kw),plank(1459,272,1482,786,z=-96,d=112,seed=4,**kw),plank(118,268,1482,293,z=-96,d=112,seed=5,**kw),plank(116,766,1484,790,z=-96,d=118,seed=6,**kw))
-    stuff=[('velvet',dict(tone='#471520')),('velvet',dict(tone='#4d1626')),('cope',dict()),('velvet',dict(tone='#52202a')),('silk',dict(tone='#5a4a30')),('velvet',dict(tone='#2b364c')),('velvet',dict(tone='#55182a')),('sack',dict()),('velvet',dict(tone='#2f4638')),('silk',dict(tone='#5a3f4e')),('velvet',dict(tone='#4c1822')),('velvet',dict(tone='#4a1624')),('velvet',dict(tone='#3a2a4a')),('velvet',dict(tone='#48161d')),('silk',dict(tone='#5f5238')),('velvet',dict(tone='#4d1626')),('cope2',dict()),('velvet',dict(tone='#59202c'))]
+    stuff=[('velvet',dict(tone='#48151a')),('velvet',dict(tone='#46161e')),('cope',dict()),('velvet',dict(tone='#51201f')),('silk',dict(tone='#5a4a30')),('velvet',dict(tone='#2b364c')),('velvet',dict(tone='#4a171d')),('sack',dict()),('velvet',dict(tone='#2f4638')),('silk',dict(tone='#5a3f4e')),('velvet',dict(tone='#4e191b')),('velvet',dict(tone='#40141a')),('velvet',dict(tone='#3a2a4a')),('velvet',dict(tone='#4b1815')),('silk',dict(tone='#5f5238')),('velvet',dict(tone='#46161e')),('cope2',dict()),('velvet',dict(tone='#4a1c1c'))]
     for r in range(3):
         for c in range(6):
             i=r*6+c; x,y=CX+c*CW,CY+r*CH_; s.put(sheet(lambda u,v:(x+u*CW,y+v*CH_,-90+3*np.sin(u*7+i)+3.5*np.sin(u*3+v*6+i*2)+2*np.sin(v*17+i)),30,24,1).setup('velvet',tone=('#33101a','#2d0f18','#38131c','#2b1420')[(i*7)%4],hatch=.6))
@@ -68,20 +71,18 @@ def build():
         x=118+u*1364+8*np.sin(v*3)*(u-.5); y=799+v*137+3*np.sin(u*17)*(1-v)+2.5*np.sin(u*31+1)*v; fo=6*np.sin(u*44+2*np.sin(u*9))*np.clip((v-.72)/.28,0,1); z=-14+20*np.exp(-(v/.05)**2)*0-26*np.clip((v-.74)/.26,0,1)**2+fo+3*np.sin(u*13+v*5)*(.3+.7*np.abs(u-.5)*2)+4*np.exp(-((x-1212-30*v)/7)**2)+4*np.exp(-((x-402+22*v)/7)**2); return x,y,z,u*1364,v*137
     s.put(sheet(cl,260,40,2).setup('altar',art=A))
     for i in range(112): x=128+i*12.05; l=g.uniform(10,15); s.put(tube(curve([(x,929,-30+4*np.sin(i)),(x+g.uniform(-1.5,1.5),936,-27),(x+g.uniform(-2.5,2.5),936+l,-29)],7),3.1,6,flat=.5).setup('rope',tone=('#a89a7c','#b5a78a')[i%2],lay=5,edge=.42))
-    # wax fallen from the altar candles; the crease of the press
-    for x,y,r in ((1411,866,5),): s.put(hull([(np.cos(q)*r*g.uniform(.8,1.15),np.sin(q)*r*.8,0,1.2) for q in np.arange(8)*.785],6).move(x,y,-8).setup('wax',tone='#b9ad90',edge=.5))
     return s
 def hem():
     a=Leaf(1364,137,3,4); g=a.g
-    for y,w in ((9,1.7),(27,1.7)): a.line([(4,y),(1360,y+g.uniform(-1,1))],w,'#8a1a14',.8,.4)
+    for y,w in ((95,1.7),(113,1.7)): a.line([(4,y),(1360,y+g.uniform(-1,1))],w,'#8a1a14',.8,.4)
     for i in range(75):                                    # crosses and barley ears by turns, counted-thread work, some of it unpicked
         x=14+i*18.1; 
         if g.random()<.06: continue
-        if i%3: a.line([(x-4,18),(x+4,18)],1.7,'#8a1a14',.8,.2); a.line([(x,13.5),(x,23)],1.7,'#8a1a14',.8,.2)
+        if i%3: a.line([(x-4,104),(x+4,104)],1.7,'#8a1a14',.8,.2); a.line([(x,99.5),(x,109)],1.7,'#8a1a14',.8,.2)
         else:
-            a.line([(x,24),(x,12)],1.3,'#8a1a14',.8,.2)
-            for q in (0,4,8): a.line([(x-4,12+q),(x,15+q),(x+4,12+q)],1.2,'#8a1a14',.8,.1)
-    for x in (341,682,1023): a.line([(x,34),(x+2,135)],2.4,'#6a5a42',.16,.5); a.line([(x+3,34),(x+5,135)],1.6,'#ffffff',.2,.5)
+            a.line([(x,110),(x,98)],1.3,'#8a1a14',.8,.2)
+            for q in (0,4,8): a.line([(x-4,98+q),(x,101+q),(x+4,98+q)],1.2,'#8a1a14',.8,.1)
+    for x in (341,682,1023): a.line([(x,4),(x+2,135)],2.4,'#6a5a42',.16,.5); a.line([(x+3,4),(x+5,135)],1.6,'#ffffff',.2,.5)
     return a.a
 def altar(S,art=None):
     import materials as m; o=m.cloth(S,'#b0a48b',weave=1.9,thread=.7,stain=.2,pale='#ddd2b8',dirt='#6a5a42'); q=m.sample(art,S.UV[:,0],S.UV[:,1]); o['col']=o['col']+(q[:,:3]-o['col'])*q[:,3:]; o['h']=o['h']+q[:,3]*.5; return o

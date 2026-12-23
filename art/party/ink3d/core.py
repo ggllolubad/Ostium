@@ -251,6 +251,11 @@ class Scene(list):
             else: s.append(m)
         return ms[0] if len(ms)==1 else ms
 KEY=dict(kind='dir', d=(-0.55,-0.72,0.75), i=0.72, soft=5)
+MAPS=None                     # render_tiled keeps the light's maps here from one piece to the next
+def kept(key, fn):
+    if MAPS is None: return fn()
+    if key not in MAPS: MAPS[key]=fn()
+    return MAPS[key]
 def render(scene, cam, W, H, px=1.0, lights=(KEY,), mats=None, amb=0.42, up=(0,-1,0.5), ao_n=40, ao_res=1100, sh_res=4096, crease=0.80, seed=3, bg=None,
            T=(0.17,0.36,0.66,0.92), soft=0.022, cont=0.22, shadowTint='#1d1a2a', keyTint='#fff1d6', deep=0.85, hatch=(5.2,0.62,0.40,0.24), hatchInk=0.6,
            line=(1.7,1.1,0.7), ink='#14100c', calm=None, clip=None, wob=1.5, grit=0.045, exposure=1.0, post=None, verbose=True, keep=False):
@@ -276,7 +281,7 @@ def render(scene, cam, W, H, px=1.0, lights=(KEY,), mats=None, amb=0.42, up=(0,-
             q2=np.column_stack([q[:,0],q[:,1],q[:,2]]).astype(f32); O,B,src=_clip(q2,F[bad],4.0); bi=np.where(bad)[0][src]; T3=F[bi]; mixv=lambda A:np.einsum('nij,njk->nik',B,A[T3]).reshape(-1,A.shape[1])
             Vr=np.concatenate([V,mixv(V)]).astype(f32);Rr=np.concatenate([R,mixv(R)]).astype(f32);UVr=np.concatenate([UV,mixv(UV)]).astype(f32); c2=np.einsum('nij,njk->nik',B,CN[bi])
             Fr=np.concatenate([F[~bad],np.arange(len(O)*3).reshape(-1,3)+len(V)]).astype(np.int32); CNr=np.concatenate([CN[~bad],c2]).astype(f32); fsrc=np.concatenate([np.where(~bad)[0],bi])
-    X,Y,Z=[a.astype(f32) for a in cam.project(Vr,px)]; cp=np.array([0,0,w,h] if clip is None else [(clip[0]-cam.x0)*px,(clip[1]-cam.y0)*px,(clip[2]-cam.x0)*px,(clip[3]-cam.y0)*px],np.int64); fl=fl[fsrc] if fsrc is not None else fl
+    X,Y,Z=[a.astype(f32) for a in cam.project(Vr,px)]; cp=np.array([0,0,w,h] if clip is None else [(clip[0]-cam.x0)*px,(clip[1]-cam.y0)*px,(clip[2]-cam.x0)*px,(clip[3]-cam.y0)*px],np.int64); cp=np.clip(cp,0,[w,h,w,h]).astype(np.int64); fl=fl[fsrc] if fsrc is not None else fl
     tid,zb=raster(X,Y,Z,Fr,h,w,16,fl if len(fl)>1 else np.zeros(2,np.int8),cp); zb=np.where(tid>=0,zb-50.0*fl[np.where(tid>=0,tid,0)],zb); say('seen')
     P,N,Q,U=resolve(tid,X,Y,Z,Fr,Vr,CNr,Rr,UVr,eye); hit=tid>=0; ti=np.where(hit,tid,0); ti=fsrc[ti] if fsrc is not None else ti
     top=np.where(hit,fl[tid*hit] if fsrc is None else fl[tid*hit],0); two=bool((top>0).any()) and bool((top==0).any()); F1=F[(np.concatenate([np.full(len(m.F),getattr(m,'layer',0)) for m in scene])>0)] if two else None; obj=np.where(hit,fo[ti],-1).astype(np.int32); grp=np.where(hit,fg[ti],-1).astype(np.int16); sd=fs[ti]; fp=np.where(hit,cam.foot(np.maximum(zb,1e-9)),1).astype(f32); del ti
@@ -287,8 +292,8 @@ def render(scene, cam, W, H, px=1.0, lights=(KEY,), mats=None, amb=0.42, up=(0,-
     for k in range(ao_n):
         z=(k+0.5)/ao_n; a=k*2.39996
         if isinstance(cam,Persp): z=2*z-1
-        r=np.sqrt(1-z*z); d=f32([r*np.cos(a),r*np.sin(a),z]); one[:]=0; Mx,o,sc,zz=dirmap(V,F,d,ao_res,2); _lookup(Pl,Nl,Mx,o,sc,zz,f32(2.2/sc),f32(0),1,one,tl0)
-        if two: Mx,o,sc,zz=dirmap(V,F1,d,ao_res,2); _lookup(Pl,Nl,Mx,o,sc,zz,f32(2.2/sc),f32(0),1,one,tl1)
+        r=np.sqrt(1-z*z); d=f32([r*np.cos(a),r*np.sin(a),z]); one[:]=0; Mx,o,sc,zz=kept(('ao',k,0),lambda:dirmap(V,F,d,ao_res,2)); _lookup(Pl,Nl,Mx,o,sc,zz,f32(2.2/sc),f32(0),1,one,tl0)
+        if two: Mx,o,sc,zz=kept(('ao',k,1),lambda:dirmap(V,F1,d,ao_res,2)); _lookup(Pl,Nl,Mx,o,sc,zz,f32(2.2/sc),f32(0),1,one,tl1)
         c=np.maximum(Nl@d,0)*(0.55+0.45*max(0,float(d@upv))); ao+=one*c; wt+=c
     ao=cv2.resize(cv2.GaussianBlur(ao/np.maximum(wt,1e-6),(0,0),1.0),(w,h),interpolation=cv2.INTER_LINEAR); say('open sky'); del Pl,Nl,one,wt
     # -- what each thing is made of
@@ -307,16 +312,16 @@ def render(scene, cam, W, H, px=1.0, lights=(KEY,), mats=None, amb=0.42, up=(0,-
     N2=np.empty_like(N); _bump(P,N,Hh,obj,N2)
     # -- light
     t=amb*(0.25+0.75*ao)*(1-0.55*cav); vdir=(eye-P); vdir/=np.maximum(np.linalg.norm(vdir,axis=2,keepdims=True),1e-6); cl=[]
-    for L in lights:
+    for iL,L in enumerate(lights):
         vis=np.ones((h,w),f32); lsoft=L.get('soft',5)
         if L['kind']=='dir':
             l=unit(L['d']); 
-            if L.get('cast',True): Mx,o,sc,zz=dirmap(V,F,l,sh_res); _lookup(P,N,Mx,o,sc,zz,f32(1.6/sc),f32(lsoft),12,vis,tid if not two else np.where(top==0,tid,-1).astype(np.int32))
-            if two and L.get('cast',True): Mx,o,sc,zz=dirmap(V,F1,l,sh_res); _lookup(P,N,Mx,o,sc,zz,f32(1.6/sc),f32(lsoft),12,vis,np.where(top>0,tid,-1).astype(np.int32))
+            if L.get('cast',True): Mx,o,sc,zz=kept(('sh',iL,0),lambda:dirmap(V,F,l,sh_res)); _lookup(P,N,Mx,o,sc,zz,f32(1.6/sc),f32(lsoft),12,vis,tid if not two else np.where(top==0,tid,-1).astype(np.int32))
+            if two and L.get('cast',True): Mx,o,sc,zz=kept(('sh',iL,1),lambda:dirmap(V,F1,l,sh_res)); _lookup(P,N,Mx,o,sc,zz,f32(1.6/sc),f32(lsoft),12,vis,np.where(top>0,tid,-1).astype(np.int32))
             nd=N2@l; k=np.maximum(nd,0)*vis; hv=vdir+l
         else:
             p=f32(L['p']); d=p-P; dl=np.linalg.norm(d,axis=2); d/=np.maximum(dl,1e-6)[...,None]
-            if L.get('cast',True): Mx,ff,zz=ptmap(V,F,p,min(2048,sh_res)); _ptlook(P,N,p,Mx,ff,zz,f32(L.get('bias',1.5)),f32(lsoft),12,vis,tid)
+            if L.get('cast',True): Mx,ff,zz=kept(('pt',iL),lambda:ptmap(V,F,p,min(2048,sh_res))); _ptlook(P,N,p,Mx,ff,zz,f32(L.get('bias',1.5)),f32(lsoft),12,vis,tid)
             nd=np.einsum('ijk,ijk->ij',N2,d); wr=L.get('wrap',0.15); k=np.clip((nd+wr)/(1+wr),0,1)*vis*np.clip(1-(dl/L['r'])**2,0,1)**2/(1+(dl/(L['r']*0.35))**2)*1.6; hv=vdir+d
         hv/=np.maximum(np.linalg.norm(hv,axis=2,keepdims=True),1e-6); sp=np.maximum(np.einsum('ijk,ijk->ij',N2,hv),0)**38*vis*gloss*(nd>0)
         if L.get('col') is None: t+=(k+sp*1.3)*L['i']
@@ -355,6 +360,22 @@ def render(scene, cam, W, H, px=1.0, lights=(KEY,), mats=None, amb=0.42, up=(0,-
         r=np.random.default_rng(seed); g=r.standard_normal((h,w),dtype=f32); g2=cv2.resize(r.standard_normal((int(h/px/1.6)+1,int(w/px/1.6)+1)).astype(f32),(w,h),interpolation=cv2.INTER_LINEAR); g=(g*0.45+g2*0.9)*(1-0.55*cm)
         rgb=rgb*(1+g[...,None]*grit)+g[...,None]*grit*0.10
     out['rgb']=np.clip(rgb,0,1); import resource; say('done',w,h,'peak %.1f GB'%(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1e6)); return out
+def render_tiled(scene, cam, W, H, px, calm=None, nx=4, ny=2, lap=24, **k):
+    """the same picture in pieces, laid over each other by `lap` units and faded together: about 1 GB at 4800 x 2500 instead of 3.
+    Returns uint8 rgb and the float32 mask of what is not empty."""
+    global MAPS
+    import noise; MAPS={}; h,w=int(round(H*px)),int(round(W*px)); out=np.zeros((h,w,3),np.float16); hit=np.zeros((h,w),f32); ws=np.zeros((h,w),np.float16); X0,Y0=cam.x0,cam.y0; cx=getattr(cam,'c',None); v=k.pop('verbose',True)
+    sx,sy=calm is not None and calm.shape[1]/W, calm is not None and calm.shape[0]/H
+    for j in range(ny):
+        for i in range(nx):
+            x0,x1=max(0,W*i//nx-lap),min(W,W*(i+1)//nx+lap); y0,y1=max(0,H*j//ny-lap),min(H,H*(j+1)//ny+lap); cam.x0,cam.y0=X0+x0,Y0+y0; noise.ORG[:]=[int(x0*px),int(y0*px)]
+            c=None if calm is None else calm[int(y0*sy):int(y1*sy),int(x0*sx):int(x1*sx)]; o=render(scene,cam,x1-x0,y1-y0,px,calm=c,verbose=v and i+j==0,**k); r_=o['rgb']; hh,ww=r_.shape[:2]
+            rmp=lambda n,a,b:np.minimum(np.clip((np.arange(n)+.5)/(2*lap*px),0,1) if a else np.ones(n),np.clip((n-np.arange(n)-.5)/(2*lap*px),0,1) if b else np.ones(n)); m=(rmp(hh,j>0,j<ny-1)[:,None]*rmp(ww,i>0,i<nx-1)[None]).astype(f32)
+            a,b=int(round(y0*px)),int(round(x0*px)); out[a:a+hh,b:b+ww]+=(r_*m[...,None]).astype(np.float16); hit[a:a+hh,b:b+ww]+=o['hit'].astype(f32)*m; ws[a:a+hh,b:b+ww]+=m.astype(np.float16); del o,r_,m
+            if v: print(f'  piece {j*nx+i+1} of {nx*ny}',flush=True)
+    MAPS=None; noise.ORG[:]=[0,0]; cam.x0,cam.y0=X0,Y0; rgb=np.empty((h,w,3),np.uint8)
+    for y in range(0,h,250): q=np.maximum(ws[y:y+250].astype(f32),1e-3); rgb[y:y+250]=np.clip(out[y:y+250].astype(f32)/q[...,None]*255+.5,0,255).astype(np.uint8); hit[y:y+250]/=q
+    import resource; print('  peak %.1f GB'%(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1e6)); return rgb,hit
 def save(path, rgb, a=None, q=90):
     from PIL import Image
     i=(np.clip(rgb,0,1)*255+0.5).astype(np.uint8)

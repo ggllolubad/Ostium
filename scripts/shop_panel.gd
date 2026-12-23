@@ -260,6 +260,7 @@ func _coins(from_v: int, to_v: int) -> void:
 	for i in n:
 		var w := TextureRect.new()
 		w.texture = load(SHOP_UI + "wafer.png")
+		w.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		w.size = Vector2(30, 30)
 		w.pivot_offset = Vector2(15, 15)
 		w.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1451,10 +1452,10 @@ func _build_sacristy() -> void:
 		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		t.position = Vector2(nx + 6, 96 + 66)
 		t.size = Vector2(62, 70)
-		t.modulate = Color(1.1, 1.0, 0.85) if have else Color(0.12, 0.1, 0.1, 0.25)
+		t.modulate = Color(1.1, 1.0, 0.85) if have else Color(1, 1, 1, 0)   # an empty niche is empty: its number shows, and its hint
 		if not have:
 			# an empty niche shows the world's number cut in its back, not fifteen copies of the same dark tooth
-			var nl := _lbl(ROMAN[i], Vector2(nx + 6, 96 + 82), Vector2(62, 36), 20, UiStyle.font_sc, Color(0.8, 0.66, 0.5, 0.55), HORIZONTAL_ALIGNMENT_CENTER)
+			var nl := _lbl(ROMAN[i], Vector2(nx + 6, 96 + 82), Vector2(62, 36), 20, UiStyle.font_sc, Color(0.86, 0.72, 0.54, 0.75), HORIZONTAL_ALIGNMENT_CENTER)
 			nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		t.tooltip_text = ("The Tooth of %s. It is warm." % Data.WORLDS[wk].name) if have else "%s · %s\nIts Tooth is still in its ruler's keeping." % [ROMAN[i], Data.WORLDS[wk].name]
 		t.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -1974,7 +1975,7 @@ func _build_chapter() -> void:
 	_lbl("Taken here, they bind every descent. %d of 15 may be sworn." % Run.asc_max(), Vector2(rp[0], rp[1] + 30), Vector2(rp[2], 22), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 	# what the vows pay, and the cards only a sworn company can earn (playtest 2026-12-01)
 	var pay := "%d sworn: +%d%% Ostia and +%d%% experience from every descent." % [nv, int(round((Run.vow_mult("ostia", nv) - 1.0) * 100)), int(round((Run.vow_mult("xp", nv) - 1.0) * 100))] if nv > 0 else "Each vow adds 10% Ostia and 6% experience. Some cards are earned only under vows."
-	_lbl(pay, Vector2(rp[0], rp[1] + 30 + 37 * Run.C.ascension.size() + 40), Vector2(rp[2], 40), 15, UiStyle.font_it, RUBRIC if nv > 0 else BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	_lbl(pay, Vector2(rp[0], rp[1] + 62 + 35 * Run.C.ascension.size() + 6), Vector2(rp[2], 40), 15, UiStyle.font_it, RUBRIC if nv > 0 else BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 	y = rp[1] + 62
 	for i in Run.C.ascension.size():
 		var a: Dictionary = Run.C.ascension[i]
@@ -2002,7 +2003,7 @@ func _build_chapter() -> void:
 			body.add_child(ring)
 		_lbl("%s · %s" % [ROMAN[i], a.name], Vector2(rp[0] + 40, y + 4), Vector2(250, 26), 17, UiStyle.font_sc, (RUBRIC if sworn else INK) if open else BROWN)
 		_lbl(a.text, Vector2(rp[0] + 280, y + 6), Vector2(rp[2] - 300, 26), 14, UiStyle.font_it, BROWN if open else Color(0.36, 0.28, 0.21, 0.85))
-		y += 37
+		y += 35   # fifteen vows and the line under them end above the charter's turned-up foot
 
 ## The Callings (Cole, 2026-12-17): every calling of the order, open or not, can be looked at before it is earned, so
 ## a new player knows what a name in the book means. Callings are no longer bought: each is earned by a deed (heroes.json

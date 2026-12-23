@@ -63,14 +63,15 @@ def worley(P, fx, fy, fz, seed=0, jit=0.9):
         o[i,0]=f1; o[i,1]=f2; o[i,2]=r; o[i,3]=dx0; o[i,4]=dy0; o[i,5]=dz0
     return o
 
-def img_noise(h, w, unit, seed=0, octv=3, px=1.0, ox=0.0, oy=0.0):
+ORG=[0,0]                     # where the piece being drawn starts in the whole picture, in pixels: noise laid over the picture runs on across pieces
+def img_noise(h, w, unit, seed=0, octv=3, px=1.0):
     """noise over the picture, one cell every `unit` stage units; px = pixels per unit. Built small and enlarged."""
     import cv2
-    k = max(1, int(unit*px/6)); hh, ww = h//k+2, w//k+2
-    yy, xx = np.mgrid[0:hh,0:ww].astype(np.float32)
-    P = np.stack([xx.ravel()*k/px+ox, yy.ravel()*k/px+oy, np.zeros(hh*ww,np.float32)],1).astype(np.float32)
+    k = max(1, int(unit*px/6)); i0, j0 = ORG[0]//k-2, ORG[1]//k-2; ox, oy = ORG[0]-i0*k, ORG[1]-j0*k; hh, ww = (h+oy)//k+3, (w+ox)//k+3
+    yy, xx = np.mgrid[j0:j0+hh,i0:i0+ww].astype(np.float32)
+    P = np.stack([xx.ravel()*k/px, yy.ravel()*k/px, np.zeros(hh*ww,np.float32)],1).astype(np.float32)
     n = fbm(P, 1/unit, 1/unit, 1.0, octv, seed).reshape(hh,ww)
-    return n[:h,:w] if k==1 else cv2.resize(n,(ww*k,hh*k),interpolation=cv2.INTER_CUBIC)[:h,:w]
+    return n[oy:oy+h,ox:ox+w] if k==1 else cv2.resize(n,(ww*k,hh*k),interpolation=cv2.INTER_CUBIC)[oy:oy+h,ox:ox+w]
 
 def ss(a, b, x):
     t = np.clip((x-a)/(b-a), 0, 1); return t*t*(3-2*t)

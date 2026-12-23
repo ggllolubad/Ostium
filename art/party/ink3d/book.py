@@ -53,6 +53,8 @@ def candle(x,y,z=30,h=70,r=14,seed=0,tone='#c4b184',tilt=-28,drip=1.0,flame=1.0,
     if dish: d=lathe([(6,h-6),(r+3,h-6),(r+4,h-2),(r+5,h+3),(r*2.1,h+6),(r*2.7,h+1),(r*2.8,h+3),(r*2.2,h+10),(4,h+12)],40,cap=False).dent(.8,14,seed+3); o.append(d.setup('iron',tone=iron,rust=.6)); pool=lathe([(.5,h-2),(r*1.35,h-1),(r*1.75,h+4)],30,cap=False).dent(1.4,9,seed); o.append(pool.setup('wax',tone=tone))
     for m in o: m.rot('x',tilt); m.args['lamp']=.3          # so near its own flame it would burn out
     if flame: f=tube(np.array([(0,2,0),(.4,-3,0),(0,-9,0),(-.8,-16,0),(-1.2,-24,0),(-.8,-31,0)])*flame,np.array([1.2,4.0,5.2,3.8,1.9,.3])*flame,12); f.UV=np.stack([f.V[:,0],np.clip(np.abs(f.V[:,0])/(5*flame)+np.clip(-f.V[:,1]/40/flame,0,1)*.5,0,1)],1); f.crease=80; o.append(f.setup('flame',edge=0,hatch=0))
-    base=np.array([0,-12*flame,0]); 
-    for m in o: m.V=(m.V-base+[x,y,z]).astype(np.float32)
+    for m in o: m.move(x,y+12*flame,z)
+    if flame:                                                     # the eye sees near things a little further out: put the seen flame, not the built one, on (x,y)
+        c=(o[-1].V.max(0)+o[-1].V.min(0))/2; w=1-c[2]/2600; 
+        for m in o: m.move(800+(x-800)*w-c[0],300+(y-300)*w-c[1])
     return o

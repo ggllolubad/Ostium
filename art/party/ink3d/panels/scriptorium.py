@@ -7,20 +7,20 @@ GOLDL='#a9822f'
 def leftart():
     a=Leaf(624,748,3,5); g=a.g; a.rules(34,590,40,706,19.5,op=.10); a.pricks(6,40,706,19.5)
     for i in range(32): a.script(60,58+i*19.5,g.uniform(420,520),7.5,op=.035,flip=True)
-    for d in (0,3.4): a.line([(31-d,30-d),(596+d*.4,29-d),(597+d*.4,712+d),(31-d,713+d),(31-d,30-d)],1.1 if d else .8,'#8a1a14' if d else GOLDL,.55,.35)
-    a.vine([(17+7*np.sin(k*1.55),714-k*22.6) for k in range(31)],size=6.5,gold=GOLDL,every=13,w=1.5); a.vine([(20+k*24,729+7*np.sin(k*1.5)) for k in range(24)],size=6.5,gold=GOLDL,every=13,w=1.5)
+    for d in (0,3.4): a.line([(27-d,27-d),(596+d*.4,26-d),(597+d*.4,718+d),(27-d,719+d),(27-d,27-d)],1.1 if d else .8,'#8a1a14' if d else GOLDL,.55,.35)
+    a.vine([(12+4.5*np.sin(k*1.55),712-k*22.2) for k in range(31)],size=4.6,gold=GOLDL,every=13,w=1.5); a.vine([(20+k*24,734+6*np.sin(k*1.5)) for k in range(24)],size=5.6,gold=GOLDL,every=13,w=1.5)
     a.vine([(20+k*22,16+6*np.sin(k*1.6)) for k in range(12)],size=6,every=13,w=1.4)
     # a hare with a trumpet, in the lower margin
-    X,Y=356,727; body=[(X-15,Y+2),(X-13,Y-8),(X-4,Y-11),(X+5,Y-9),(X+8,Y-15),(X+5,Y-27),(X+9,Y-28),(X+11,Y-17),(X+14,Y-28),(X+17,Y-27),(X+15,Y-15),(X+20,Y-11),(X+18,Y-7),(X+11,Y-5),(X+10,Y+4),(X+13,Y+7),(X+6,Y+7),(X+3,Y+2),(X-5,Y+3),(X-6,Y+7),(X-14,Y+7)]; a.fill(body,'#8a6a48',.9,.1); a.line(body+[body[0]],.9,op=.9,wob=.15); a.line([(X+20,Y-9),(X+34,Y-13)],1.5,GOLDL,.95,.1); a.fill([(X+33,Y-16),(X+40,Y-20),(X+41,Y-8),(X+33,Y-11)],GOLDL,.95,.1)
+    X,Y=356,734; body=[(X-15,Y+2),(X-13,Y-8),(X-4,Y-11),(X+5,Y-9),(X+8,Y-15),(X+5,Y-27),(X+9,Y-28),(X+11,Y-17),(X+14,Y-28),(X+17,Y-27),(X+15,Y-15),(X+20,Y-11),(X+18,Y-7),(X+11,Y-5),(X+10,Y+4),(X+13,Y+7),(X+6,Y+7),(X+3,Y+2),(X-5,Y+3),(X-6,Y+7),(X-14,Y+7)]; a.fill(body,'#8a6a48',.9,.1); a.line(body+[body[0]],.9,op=.9,wob=.15); a.line([(X+20,Y-9),(X+34,Y-13)],1.5,GOLDL,.95,.1); a.fill([(X+33,Y-16),(X+40,Y-20),(X+41,Y-8),(X+33,Y-11)],GOLDL,.95,.1)
     return a.a
 def rightart():
     a=Leaf(592,748,3,6); g=a.g; a.rules(30,560,40,706,19.5,op=.10); a.pricks(586,40,706,19.5)
     for i in range(32): a.script(54,58+i*19.5,g.uniform(400,490),7.5,op=.035,flip=True)
-    for d in (0,3.4): a.line([(24-d,30-d),(566+d,29-d),(567+d,712+d),(24-d,713+d),(24-d,30-d)],1.1 if d else .8,'#8a1a14' if d else GOLDL,.55,.35)
-    a.vine([(564-k*24,15+6*np.sin(k*1.5)) for k in range(23)],size=6,gold=GOLDL,every=13,w=1.4); a.vine([(34+k*23,729+6*np.sin(k*1.5)) for k in range(11)],size=6.5,gold=GOLDL,every=13,w=1.5)
-    import mesh as M; p=M.curve(np.array([(262,732),(350,725),(440,733),(545,726)],float),90); a.line(p,1.0,'#7a6a58',.55,.3)                     # here the painter stopped: lead-point only
+    for d in (0,3.4): a.line([(24-d,27-d),(570+d,26-d),(571+d,718+d),(24-d,719+d),(24-d,27-d)],1.1 if d else .8,'#8a1a14' if d else GOLDL,.55,.35)
+    a.vine([(564-k*24,15+6*np.sin(k*1.5)) for k in range(23)],size=6,gold=GOLDL,every=13,w=1.4); a.vine([(34+k*23,734+5.5*np.sin(k*1.5)) for k in range(11)],size=6.5,gold=GOLDL,every=13,w=1.5)
+    import mesh as M; p=M.curve(np.array([(264,737),(350,730),(440,738),(545,731)],float),90); a.line(p,1.0,'#7a6a58',.55,.3)                     # here the painter stopped: lead-point only
     for i in range(8,88,9): sd=1 if i%2 else -1; q=p[i]; a.line([q,(q[0]+6,q[1]-sd*6),(q[0]+12,q[1]-sd*7),(q[0]+13,q[1]-sd*3)],.8,'#7a6a58',.5,.2)
-    for i in range(3): x=578; y=200+i*150+g.uniform(-20,20); a.line([(x-6,y),(x+3,y-1),(x+5,y+5)],1.2,'#8a1a14',.65,.2); a.line([(x+3,y-1),(x-2,y+9)],1.1,'#8a1a14',.65,.2)
+    for i in range(3): x=582; y=200+i*150+g.uniform(-20,20); a.line([(x-6,y),(x+3,y-1),(x+5,y+5)],1.2,'#8a1a14',.65,.2); a.line([(x+3,y-1),(x-2,y+9)],1.1,'#8a1a14',.65,.2)
     return a.a
 def shell(S,col='#35506a'):
     import materials as m; n=len(S.R); u=S.UV; f=np.sin(u[:,0]*46); c=m.flat('#4b4a52',n)*(1+f*.10)[:,None]; r=u[:,1]; k=m.ss(.74,.66,r+m.fbm(S.P,1/7,1/7,1/7,2,3)*.12); q=m.hexc(col)*(1+m.fbm(S.P,1/4,1/4,1/4,2,5)*.2)[:,None]; c=m.mix(c,m.hexc('#a8a4a2'),m.ss(.8,1,r)*.5); return dict(col=m.wearing(S,c+(q-c)*k[:,None],None,None,'#b8b4b0'),h=f*.4*(1-k)+k*.5,gloss=.4*(1-k)+.15*k)

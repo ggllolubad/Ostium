@@ -14,14 +14,15 @@ FL=852
 def build():
     s=C.Scene(); g=rnd(5); frame(s,dish='iron',seed=3,tone='#553a27',rust=.55,fix='clamp')
     # ---- wall and floor
-    s.put(wall(30,80,1570,900,z=-74,course=(44,74),stone=(58,150),joint=7,depth=32,seed=12,tones=('#4a443b','#534a3c','#43413e','#554939','#3e3c3b'),vary=.6,crack=.6,soot=.28,irregular=.8))
+    s.put(wall(30,80,1570,945,z=-74,course=(44,74),stone=(58,150),joint=7,depth=32,seed=12,tones=('#4a443b','#534a3c','#43413e','#554939','#3e3c3b'),vary=.6,crack=.6,soot=.28,irregular=.8))
     fl=wall(60,-60,1540,230,z=-22,course=(62,92),stone=(90,210),joint=6,depth=24,seed=44,tones=('#4f4a45','#57504a','#46444a'),irregular=.35,bevel=5)
     for m in fl: m.V=np.stack([m.V[:,0],FL-m.V[:,2],m.V[:,1]],1).astype(np.float32); m.F=m.F[:,::-1].copy(); m.move(0,0,-60)
+    fl=[m for m in fl if not (m.V[:,0].mean()<540 and m.V[:,2].mean()<78)]        # the hide hangs clear to its foot: no far flags drawn over it
     ob(fl); s.put(fl)
     # ---- the hide, rolled over a pole and laced to it
     pole=tube(curve([(104,142,12),(300,136,14),(514,144,12)],30),np.linspace(9,11,30)*(1+.06*np.sin(np.arange(30)*1.7)),12).setup('oak',tone='#6a4c30',knots=0); s.put(pole)
     for x in (128,496): s.put(tube(curve([(x,118,-34),(x,150,-10),(x,158,14),(x,146,28),(x,132,28)],18),5,9).setup('iron')); s.put(nail(x,112,-36,6,int(x)))
-    H=790
+    H=782
     def hide(u,v):
         w0=np.interp(v,[0,.04,.2,.5,.72,.86,1],[122,118,112,116,110,120,142]); w1=np.interp(v,[0,.05,.3,.6,.8,.93,1],[500,506,508,502,508,498,470]); x=w0+(w1-w0)*u; e=np.minimum(u,1-u)
         y=140+v*H-10*np.sin(u*np.pi*3)*(v>.9)*(v-.9)*10+np.where(v>.93,(np.abs(u-.5)*2)**2*-46*(v-.93)/.07,0); side=np.exp(-(e/.055)**2)

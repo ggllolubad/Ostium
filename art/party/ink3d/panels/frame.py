@@ -68,9 +68,14 @@ def calm(*rects, soft=14):
 def veil(h,w):
     """the dark over the room round the frame, as the old panels had it (190..205 of 255 at the rim, thinning to 158 beside the frame)"""
     y,x=np.mgrid[0:h,0:w].astype(np.float32); u=(x/w-.5)*2; v=(y/h-.5)*2; r=np.sqrt(u*u+v*v); a=.60+.20*np.clip((r-.55)/.86,0,1)**1.2; rgb=np.zeros((h,w,3),np.float32); g=np.clip(1-r*.7,0,1)[...,None]; return rgb+g*np.float32([.045,.04,.035]),a
-def ship(name, s, px, out=None, q=90, **k):
+def ship(name, s, px, out=None, q_=90, **k):
     """render, lay on the veil, save. px 2 = 4800 x 2500 as the game wants it"""
-    kw=dict(lights=[dict(kind='dir',d=(-.5,-.75,.85),i=.72,soft=5)],verbose=True,clip=CLIP); kw.update(k); o=C.render(s,kw.pop('cam',CAM()),2400,1250,px,**kw); h,w=o['rgb'].shape[:2]; a=np.clip(o['hit'].astype(np.float32)*1.0,0,1); vr,va=veil(h,w)
-    # the frame's shadow on the room behind
-    sh=cv2.GaussianBlur(cv2.warpAffine(a,np.float32([[1,0,10*px],[0,1,16*px]]),(w,h)),(0,0),14*px)*.75; va=1-(1-va)*(1-sh); A=a+(1-a)*va; rgb=(o['rgb']*a[...,None]+vr*((1-a)*va)[...,None])/np.maximum(A,1e-4)[...,None]
-    out=out or os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../../assets/art/ui/panels',name+'.webp'); C.save(out,rgb,A,q); return o
+    kw=dict(lights=[dict(kind='dir',d=(-.5,-.75,.85),i=.72,soft=5)],verbose=True,clip=CLIP); kw.update(k);
+    if os.environ.get('INK3D_CROP'):                              # x,y,w,h in stage units: a close look at one part, quickly, no veil
+        x,y,w,h=[int(v) for v in os.environ['INK3D_CROP'].split(',')]; c=kw.pop('cam',CAM()); c.x0,c.y0=x,y; cm=kw.pop('calm',None); cm=None if cm is None else cm[max(0,y+125):y+125+h,max(0,x+400):x+400+w]; o=C.render(s,c,w,h,px,calm=cm,**kw); C.save(out,o['rgb']); return o
+    out=out or os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../../assets/art/ui/panels',name+'.webp'); rgb,a=C.render_tiled(s,kw.pop('cam',CAM()),2400,1250,px,**kw); a=np.clip(a,0,1); h,w=a.shape
+    # the frame's shadow on the room behind, then the veil under everything that is empty; in strips, to be light on memory
+    q=max(1,int(px*2)); sm=cv2.resize(a,(w//q,h//q),interpolation=cv2.INTER_AREA); u=px/q; sh=cv2.resize(cv2.GaussianBlur(cv2.warpAffine(sm,np.float32([[1,0,10*u],[0,1,16*u]]),(w//q,h//q)),(0,0),14*u),(w,h),interpolation=cv2.INTER_LINEAR)*.75; vr,va=veil(h//q,w//q); vr=cv2.resize(vr,(w,h),interpolation=cv2.INTER_LINEAR); va=cv2.resize(va,(w,h),interpolation=cv2.INTER_LINEAR); im=np.empty((h,w,4),np.uint8)
+    for y in range(0,h,250):
+        z=slice(y,y+250); A0=a[z]; v=1-(1-va[z])*(1-sh[z]); A=A0+(1-A0)*v; c=(rgb[z]/255.*A0[...,None]+vr[z]*((1-A0)*v)[...,None])/np.maximum(A,1e-4)[...,None]; im[z]=np.clip(np.dstack([c,A])*255+.5,0,255).astype(np.uint8)
+    from PIL import Image; I=Image.fromarray(im); I.save(out,quality=q_,method=4) if str(out).endswith('webp') else I.save(out)
