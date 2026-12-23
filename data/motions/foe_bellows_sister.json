@@ -1,0 +1,16 @@
+{
+ "base": "foe_grip_load",
+ "grips": [
+  {
+   "prop": "bellows_top",
+   "side": "n"
+  },
+  {
+   "prop": "bellows",
+   "side": "f"
+  }
+ ],
+ "dyn": {
+  "rosary": "plumb"
+ }
+}

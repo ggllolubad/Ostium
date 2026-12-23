@@ -2158,9 +2158,9 @@ function confessor() {
 module.exports = {
   heroes: [
     { key: 'iron_bull', name: 'The Iron Bull', tier: 'ruler', w: 2400, h: 2300, flip: true, build: ironBull },
-    { key: 'confessor', name: 'The Confessor', tier: 'ruler', w: 2000, h: 1800, flip: true, build: confessor },
-    { key: 'questioner', name: 'The Questioner', tier: 'elite', w: 1100, h: 1400, flip: true, build: questioner },
-    { key: 'bellows_sister', name: 'The Bellows Sister', tier: 'elite', w: 1600, h: 1400, flip: true, build: bellowsSister },
+    { key: 'confessor', name: 'The Confessor', tier: 'ruler', w: 2000, h: 1800, flip: true, build: require('./confessor').build },
+    { key: 'questioner', name: 'The Questioner', tier: 'elite', w: 1100, h: 1400, flip: true, build: require('./questioner').build },
+    { key: 'bellows_sister', name: 'The Bellows Sister', tier: 'elite', w: 1600, h: 1400, flip: true, build: require('./bellows_sister').build },
     { key: 'recanter', name: 'Recanter', tier: 'human', w: 600, h: 1000, flip: true, build: require('./recanter').build },
     { key: 'ash_pardoner', name: 'Ash Pardoner', tier: 'human', w: 600, h: 1000, flip: true, build: require('./ash_pardoner').build },
     { key: 'belfry_bats', name: 'Belfry Bats', tier: 'small', w: 600, h: 820, flip: true, build: belfryBats },

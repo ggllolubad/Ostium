@@ -92,4 +92,6 @@ function placard(f, c, a, w, h, o = {}) { const r = f.r, C0 = Y.C.rubric; const 
 // charcoal that is hot but not blazing: kit_pyre2's patch with its heat kept under white
 function char(f, poly, hot, o = {}) { const r = o.reach || 13; Y.charPatch(f, poly, hot, Object.assign({}, o, { crust: Object.assign({ gapHot: 3.6, heat: p => (o.heat ?? 0.74) * Math.max(0, ...hot.map(l => 1 - G.dline(p, l) / r)) }, o.crust || {}) })); }
 const foldArm = (...a) => require('./kit_bathsB').foldArm(...a);
-module.exports = Object.assign({}, B, { B, Y, Q, VH, T, FACE, fig, FLof, face, hole, rod, cord, amp, roll, shoe, lifted, wrapLeg, ashOn, burntCloth, grin, tipBurn, cuff, crack, leg, char, foldArm, scorch, script, placard, E, INK, add, sub, mul, lerp, rot, mix, lp, ell, frame, norm });
+// a figure drawn at a man's size and shown s times as large: pen, weave and grain grow with it (the elites and the ruler)
+function scaled(f, s, dx = 0, dy = 0) { f.out = f.out.map(x => `<g transform="translate(${dx} ${dy}) scale(${s})">${x}</g>`); for (const j of Object.values(f.joints)) j.pivot = [Math.round(+j.pivot[0] * s + dx), Math.round(+j.pivot[1] * s + dy)]; f.o.groundY *= s; return f; }
+module.exports = Object.assign({}, B, { B, Y, Q, VH, T, FACE, fig, FLof, face, hole, rod, cord, amp, roll, shoe, lifted, wrapLeg, ashOn, burntCloth, grin, tipBurn, cuff, crack, leg, char, foldArm, scaled, scorch, script, placard, E, INK, add, sub, mul, lerp, rot, mix, lp, ell, frame, norm });
