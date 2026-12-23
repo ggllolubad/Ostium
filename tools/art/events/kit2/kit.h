@@ -104,11 +104,11 @@ static M3 along(v3 d, v3 up = {0, 1, 0}) { v3 x = nrm(d); if (fabsf(dot(x, nrm(u
 // axes from the way it faces (+Z) and up (+Y): heads, chests, hands
 static M3 facing(v3 f, v3 up = {0, 1, 0}) { v3 z = nrm(f); if (fabsf(dot(z, nrm(up))) > .985f) up = fabsf(z.y) > .9f ? V(0, 0, 1) : V(0, 1, 0); v3 y = nrm(up - z * dot(up, z)); return {cross(y, z), y, z}; }
 // ---------------------------------------------------------------- what things are made of
-struct Sf { v3 p, q, n, v; float Z, px; v3 al, em; float wet, gl, ln, mirror, clear; int sub; float seed; const struct Obj *o; };
+struct Sf { v3 p, q, n, v; float Z, px; v3 al, em; float wet, gl, ln, mirror, clear, hat, pen; int sub; float seed; const struct Obj *o; };
 enum Kind { PLAIN, WOOD, STONE, ROCK, IRON, BRASS, GOLD, CLOTH, LEATHER, SKIN, HAIR, BONE, SNOW, ICE, MUD, WATER, GLOW, ROPE, WAX, STRAW, PAPER, VOIDK, GLASS, WEED };
 struct Mat { int k; v3 a, b; float wet = .1f, gl = 24, sc = 1; };    // a, b: its two colours; sc: scale of its marks
 static Mat mat(int k, uint32_t a, uint32_t b, float wet = .1f, float gl = 24, float sc = 1) { return {k, hex(a), hex(b), wet, gl, sc}; }
-struct Obj { std::function<float(v3)> f; Tf T; v3 c; float r; Mat m; int id; float k = .85f, seed = 0; bool shad = true, eye = true; std::function<void(Sf &)> paint; std::function<v3(v3)> tex; int sub = 0; v3 hb = {0, 0, 0}; /* half sizes of a box that holds it, if one fits better than the ball */ };
+struct Obj { std::function<float(v3)> f; Tf T; v3 c; float r; Mat m; int id; float k = .85f, seed = 0; float hat = -1 /* pen strokes in its shade: 0 none .. 1; -1: as its material has them */, pen = 1 /* its outline: 0 none (snow in the air, steam, light) .. 1 */; bool shad = true, eye = true; std::function<void(Sf &)> paint; std::function<v3(v3)> tex; int sub = 0; v3 hb = {0, 0, 0}; /* half sizes of a box that holds it, if one fits better than the ball */ };
 static std::vector<Obj *> OB; static std::vector<Tf> TS = {{I3(), {0, 0, 0}}}; static int GID = 0, NID = 1; static float NSEED = 1;
 // things placed inside at(...) live in that thing's own space
 template <class F> static void at(v3 t, M3 R, F f) { const Tf &P = TS.back(); TS.push_back({mulM(P.R, R), toW(P, t)}); f(); TS.pop_back(); }

@@ -36,7 +36,7 @@ static void bloodOn(Sf &s, float k) { k = ss(.35f, .6f, k + .25f * ns(s.p * 40.f
 static void grime(Sf &s, float k, uint32_t c = 0x1c1812) { s.al = mix3(s.al, hex(c), sat(k * (.6f + .8f * ss(-.4f, .5f, fbm(s.p * 6.f, 3))))); }
 static void soak(Sf &s, float k) { s.al = s.al * mixf(1, .52f, sat(k)); s.wet = fmaxf(s.wet, .8f * sat(k)); }
 // frost and snow lie on what faces up; frost also creeps in fine needles
-static void frostOn(Sf &s, float k) { float a = s.n.y * .6f + .35f * ns(s.p * 9.f) + .3f * ns(s.p * 31.f), f = ss(1 - k, 1.25f - k, .5f + a); f = fmaxf(f * .85f, .5f * k * ss(.35f, .5f, ns(V(s.p.x * 26, s.p.y * 90, s.p.z * 26)))); s.al = mix3(s.al, hex(0xc3d2d8), f); s.wet *= 1 - f; s.ln *= 1 - f; }
+static void frostOn(Sf &s, float k) { float up = s.n.y * .62f, a = up + .16f * ns(s.p * 5.f) + .16f * ns(s.p * 23.f) + .20f * ns(s.p * 78.f), f = ss(1 - k, 1.30f - k, .5f + a); /* it lies thin and grainy, thickest where the thing looks up */ float nd = ss(.42f, .6f, ns(V(s.p.x * 30 + s.p.z * 12, s.p.y * 110, s.p.z * 30))) * ss(-.1f, .5f, ns(s.p * 7.f)); f = fmaxf(f * (.62f + .25f * ns(s.p * 160.f)), .38f * k * nd); s.al = mix3(s.al, hex(0xb4c5ce), sat(f)); s.wet *= 1 - .8f * f; s.ln *= 1 - f; }
 static void mossOn(Sf &s, float k, uint32_t c = 0x3c4a26) { float f = ss(.60f, .70f, k + .28f * ns(s.p * 7.f) + .20f * ns(s.p * 26.f) + .14f * ns(s.p * 71.f)); s.al = mix3(s.al, hex(c) * (1 + .3f * ns(s.p * 60.f)), f * .9f); s.ln *= 1 - f; }
 static void charOnS(Sf &s, float k) { float f = ss(.4f, .7f, k + .25f * ns(s.p * 12.f)); Vo c = voro(s.p * 38.f); s.al = mix3(s.al, hex(0x15110f) * (1 + .5f * c.r), f); s.ln = fmaxf(s.ln * (1 - f), f * .7f * ss(.12f, .03f, c.b - c.a)); s.wet = mixf(s.wet, .35f, f); }
 // scattered barnacles, k 0..1

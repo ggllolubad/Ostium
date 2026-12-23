@@ -3,8 +3,8 @@
 #pragma once
 #include "stuff.h"
 struct Hit { float d; int o; };
-#define NCH 21
-// 0 Z | 1-3 normal | 4 id | 5-7 colour | 8 sun | 9 lamps' strength | 10-12 lamps' colour | 13 openness (AO) | 14 sheen | 15 mirror | 16 line | 17 wet | 18 own light | 19 rim fill | 20 clear
+#define NCH 23
+// 0 Z | 1-3 normal | 4 id | 5-7 colour | 8 sun | 9 lamps' strength | 10-12 lamps' colour | 13 openness (AO) | 14 sheen | 15 mirror | 16 line | 17 wet | 18 own light | 19 rim fill | 20 clear | 21 pen strokes in the shade | 22 strength of the outline
 #ifdef PROF
 static double PH_[8]; struct Clk { int k; unsigned long long c; Clk(int k_) : k(k_), c(__builtin_ia32_rdtsc()) {} ~Clk() { PH_[k] += __builtin_ia32_rdtsc() - c; } };
 #define CLK(k) Clk clk_(k)
@@ -24,7 +24,7 @@ static void cull(RL &L, v3 o, v3 d, float t1, float wide, int skip, bool shadow,
     TMP_.push_back({in, i}); }
   std::sort(TMP_.begin(), TMP_.end()); L.i.resize(TMP_.size()); L.t.resize(TMP_.size()); for (size_t k = 0; k < TMP_.size(); k++) { L.i[k] = TMP_[k].second; L.t[k] = TMP_[k].first; } }
 // thr: a thing farther off than this answers with its ball or box (o -1), nearer with its true shape. Shadows and closeness ask for true shapes as far as they can matter
-static inline Hit ask(const RL &L, v3 p, float t, float thr = .03f) { Hit h = {99, -1}; int n = L.i.size(); for (int k = 0; k < n; k++) { if (L.t[k] - t > h.d) break; const Obj &b = *OB[L.i[k]]; float l = b.r > 1e5f ? -1 : len(p - b.c) - b.r; if (l > h.d) continue; if (l > thr) { h.d = l + .01f; h.o = -1; continue; } v3 q = toL(b.T, p); if (b.hb.x > 0) { float e = box(q, b.hb); if (e > h.d) continue; if (e > thr) { h.d = e + .01f; h.o = -1; continue; } } float d;
+static inline Hit ask(const RL &L, v3 p, float t, float thr = .03f) { Hit h = {99, -1}; int n = L.i.size(); for (int k = 0; k < n; k++) { if (L.t[k] - t > h.d) break; const Obj &b = *OB[L.i[k]]; float l = b.r > 1e5f ? -1 : len(p - b.c) - b.r; if (l > h.d) continue; if (l > thr) { h.d = l; h.o = -1; continue; } v3 q = toL(b.T, p); if (b.hb.x > 0) { float e = box(q, b.hb); if (e > h.d) continue; if (e > thr) { h.d = e; h.o = -1; continue; } } float d;
 #ifdef PROF
     { unsigned long long c0 = __builtin_ia32_rdtsc(); d = b.f(q) * b.k; if (PROFT.empty()) PROFT.resize(OB.size() * 2); PROFT[L.i[k] * 2] += __builtin_ia32_rdtsc() - c0; PROFT[L.i[k] * 2 + 1] += 1; }
 #else
@@ -39,17 +39,19 @@ static float occ(v3 p, v3 n) { CLK(4); cull(RS, p, n, 1.2f, .7f, -1, true, cands
 static float Z1 = 60;
 static float lampAt(const Lamp &l, float r) { return l.I * sq(1 - sq(r / l.r)) / (1 + sq(r / l.r * 3)); }
 // shadows are asked for on every GRIDth point and shared between four that agree (same thing, same way up, same light); where they do not, each point asks for itself
+// how much pen a material takes in its shade: none on ice, water and light, little on snow and lime
+static float HATK(int k) { return k == ICE || k == GLASS || k == WATER || k == GLOW || k == VOIDK ? 0 : k == SNOW ? .3f : k == PLAIN || k == WAX || k == PAPER ? .6f : k == SKIN ? .8f : 1; }
 #define NV 14
 struct Know { float v[NV]; v3 n; float t; int o; };
 struct Near { const Know *k[4]; float w[4]; };
 template <class F> static float shared(const Near *N, Know *K, int c, float tol, F ask_) { if (N && c < NV) { float a = 9, b = -9, s = 0; for (int i = 0; i < 4; i++) { float v = N->k[i]->v[c]; a = fminf(a, v); b = fmaxf(b, v); s += v * N->w[i]; } if (a >= 0 && b - a < tol) return s; } float v = ask_(); if (K && c < NV) K->v[c] = v; return v; }
 static int facts(v3 o, v3 rd, float t, int ob, float pxk, float pxb, float *f, float zk, float z0, Sf &s, Near *N = 0, Know *K = 0) { CLK(5);
   const Obj &b = *OB[ob]; s.p = o + rd * t; s.px = pxb + t * pxk; PX = s.px; s.v = -rd; s.Z = z0 + t * zk; s.n = normal(b, s.p, fmaxf(s.px * .55f, .0005f)); if (dot(s.n, rd) > 0) s.n = nrm(s.n - rd * (1.02f * dot(s.n, rd))); if (K) { K->n = s.n; K->t = t; K->o = ob; } if (N) for (int i = 0; i < 4; i++) if (dot(N->k[i]->n, s.n) < .90f) { N = 0; break; }
-  s.o = &b; s.sub = b.sub; s.seed = b.seed; s.q = toL(b.T, s.p); if (b.tex) s.q = b.tex(s.q); s.em = V(0, 0, 0); s.wet = b.m.wet; s.gl = b.m.gl; s.ln = 0; s.mirror = s.clear = 0; { CLK(6); stuff(s, b.m); if (b.paint) b.paint(s); }
+  s.o = &b; s.sub = b.sub; s.seed = b.seed; s.q = toL(b.T, s.p); if (b.tex) s.q = b.tex(s.q); s.em = V(0, 0, 0); s.wet = b.m.wet; s.gl = b.m.gl; s.ln = 0; s.mirror = s.clear = 0; s.pen = b.pen; s.hat = b.hat >= 0 ? b.hat : HATK(b.m.k); { CLK(6); stuff(s, b.m); if (b.paint) b.paint(s); }
   v3 q = s.p + s.n * fmaxf(.004f, s.px * 1.5f); float sunl = 0, sp = 0, nl = dot(s.n, SUND); if (SUNI > 0 && nl > 0) { float g = GOBO ? GOBO(q) : 1; if (g > 0) sunl = SUNI * nl * g * shared(N, K, 0, .10f, [&] { return shade(q, SUND, 30, SUNK, .012f, ob, 0); }); if (sunl > 0) sp += sunl * powf(sat(dot(s.n, nrm(SUND + s.v))), s.gl); }
   float I = 0; v3 C = {0, 0, 0}; int li = 1; for (auto &l : LAMPS) { int c_ = ++li; v3 d = l.p - q; float r = len(d); if (r > l.r) continue; d = d * (1 / r); float k = dot(s.n, d) * .9f + .1f; if (k <= 0) continue; k *= lampAt(l, r); if (k < .004f) continue; if (l.sh) k *= shared(N, K, c_, .10f, [&] { return shade(q, d, r - .06f, l.soft, .012f, ob, c_); }); I += k; C = C + l.c * k; sp += k * .8f * powf(sat(dot(s.n, nrm(d + s.v))), s.gl); }
   if (I > 1e-4f) C = C * (1 / I);
-  f[0] = s.Z; f[1] = dot(s.n, CAM.R.x); f[2] = dot(s.n, CAM.R.y); f[3] = dot(s.n, CAM.R.z); f[4] = b.id + 1; f[5] = s.al.x; f[6] = s.al.y; f[7] = s.al.z; f[8] = sunl; f[9] = I; f[10] = C.x; f[11] = C.y; f[12] = C.z; f[13] = b.m.k == GLOW ? 1 : shared(N, K, 1, .08f, [&] { return occ(s.p, s.n); }); f[14] = sp * s.wet; f[15] = s.mirror; f[16] = sat(s.ln); f[17] = s.wet; f[18] = fmaxf(s.em.x, fmaxf(s.em.y, s.em.z)); f[19] = sat(dot(s.n, nrm(RIM))); f[20] = s.clear; return ob; }
+  f[0] = s.Z; f[1] = dot(s.n, CAM.R.x); f[2] = dot(s.n, CAM.R.y); f[3] = dot(s.n, CAM.R.z); f[4] = b.id + 1; f[5] = s.al.x; f[6] = s.al.y; f[7] = s.al.z; f[8] = sunl; f[9] = I; f[10] = C.x; f[11] = C.y; f[12] = C.z; f[13] = b.m.k == GLOW ? 1 : shared(N, K, 1, .08f, [&] { return occ(s.p, s.n); }); f[14] = sp * s.wet; f[15] = s.mirror; f[16] = sat(s.ln); f[17] = s.wet; f[18] = fmaxf(s.em.x, fmaxf(s.em.y, s.em.z)); f[19] = sat(dot(s.n, nrm(RIM))); f[20] = s.clear; f[21] = s.hat; f[22] = s.pen; return ob; }
 static float *mapf(const char *n, int W, int Hh, int C) { int fd = open(n, O_RDWR | O_CREAT | O_TRUNC, 0644); size_t N = 12 + (size_t)W * Hh * C * 4; if (ftruncate(fd, N)) exit(1); char *m = (char *)mmap(0, N, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0); close(fd); int h[3] = {W, Hh, C}; memcpy(m, h, 12); return (float *)(m + 12); }
 int main(int c, char **v) { float S = atof(v[2]), x0 = 0, y0 = 0, x1 = PW, y1 = PH; if (c > 6) { x0 = atof(v[3]); y0 = atof(v[4]); x1 = atof(v[5]); y1 = atof(v[6]); }
   camera({0, 1.5f, -4}, {0, 1, 0}, 50); build(); int Wd = lrintf((x1 - x0) * S), Hh = lrintf((y1 - y0) * S); float pxk = 1 / (CAM.f * S); char n[700];
@@ -74,7 +76,7 @@ int main(int c, char **v) { float S = atof(v[2]), x0 = 0, y0 = 0, x1 = PW, y1 = 
       const int N = S >= 1 ? 40 : 26; float T_ = 1, dt = (AIR1 - AIR0) / N * l; v3 a = {0, 0, 0}; float hop = h1(x, y, 5); for (int i = 0; i < N && T_ > .02f; i++) { float z = AIR0 + (AIR1 - AIR0) * (i + hop) / N; if (z > zz) break; v3 p = CAM.e + r * (z * l); float k = AIR(p); if (k < .003f) continue; v3 L = V(.10f, .10f, .11f); if (SUNI > 0) { float g = GOBO ? GOBO(p) : 1; if (g > .01f) L = L + V(1, 1, 1) * (g * SUNI * (AIRSH ? shade(p, SUND, 20, 14, .03f) : 1)); }
         for (auto &q : LAMPS) { v3 e = q.p - p; float rr = len(e); if (rr > q.r) continue; float g = lampAt(q, rr); if (g > .01f) L = L + q.c * (g * (AIRSH && q.sh ? shade(p, e * (1 / rr), rr - .08f, 9, .03f) : 1)); }
         float o = 1 - expf(-k * dt); a = a + L * AIRCOL * (T_ * o); T_ *= 1 - o; } float *g = C + ((size_t)y * w + x) * 4; g[0] = a.x; g[1] = a.y; g[2] = a.z; g[3] = 1 - T_; } }
-  snprintf(n, 700, "%s.look.json", v[1]); FILE *F = fopen(n, "w"); fprintf(F, "{%s}", LOOKJ.c_str()); fclose(F); 
+  snprintf(n, 700, "%s.look.json", v[1]); FILE *F = fopen(n, "w"); fprintf(F, "{\"camf\":%.3f%s%s}", CAM.f, LOOKJ.empty() ? "" : ",", LOOKJ.c_str()); fclose(F); 
 #ifdef PROF
   { double A_ = 0; for (size_t i = 0; i < OB.size(); i++) A_ += PROFT[i * 2 + 1]; printf("Masks %.2f\n", A_ / 1e6); } printf("Gcycles: picking %.2f  eye ray %.2f  normals %.2f  shadows %.2f  closeness %.2f  all facts %.2f  paint %.2f  air %.2f\n", PH_[0] / 1e9, PH_[1] / 1e9, PH_[2] / 1e9, PH_[3] / 1e9, PH_[4] / 1e9, PH_[5] / 1e9, PH_[6] / 1e9, PH_[7] / 1e9);
   { std::vector<std::pair<double, int>> v; double tot = 0; for (size_t i = 0; i < OB.size(); i++) { v.push_back({-PROFT[i * 2], i}); tot += PROFT[i * 2]; } std::sort(v.begin(), v.end()); for (int i = 0; i < 12 && i < (int)v.size(); i++) { const Obj &o = *OB[v[i].second]; printf("%5.1f%%  thing %d  kind %d  ball %.2f at %.2f %.2f %.2f  %.0f asks %.0f cycles each\n", -v[i].first / tot * 100, v[i].second, o.m.k, o.r, o.c.x, o.c.y, o.c.z, PROFT[v[i].second * 2 + 1], -v[i].first / PROFT[v[i].second * 2 + 1]); } }
