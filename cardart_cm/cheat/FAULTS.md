@@ -116,3 +116,5 @@ No angular letter S (in a painted initial or on a seal): it is the sig rune. No 
 - a foe's raised open hand: PV.sleeve lays it under a sharply bent forearm (palmless paw): use parts_fix3.handUp.
 - the hero's halo over a joint or a held thing: parts_fix2.noFists, parts_fix3.figWithout, parts_du9.under.
 - big foreground fists bring their own cuff: one cuff only, facing the forearm.
+- NEVER a pale cross that reaches the rim of a round shield (ringed cross, a white-power sign). Round shields: chevron, half and half, one band, plain boards.
+- (2026-12-22) parts_pv.sleeve now lays the foe's hand over the end of a sharply bent forearm: old cards are cured by a new render.

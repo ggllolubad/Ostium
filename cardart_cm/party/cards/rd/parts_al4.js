@@ -33,6 +33,8 @@ const HANDS = {
   // thumb and forefinger closed on something slight at PINCH, the other three curled into the palm
   pinch: { back: (f, c, a, s, T, o) => { const F = HF(c, a, s, o.flip); for (const [y, l] of [[0.44, 0.7], [0.2, 0.82], [-0.06, 0.9]]) finger(f, F, T, [[0.3, y - 0.04], [0.3 + l * 0.62, y - 0.02], [0.34 + l * 0.72, y + 0.26], [0.42, y + 0.34]], 0.34, 0.28); palm(f, F, T); finger(f, F, T, [[0.3, -0.4], [0.86, -0.72], [1.3, -0.72], [1.56, -0.5]], 0.36, 0.25); },
     front: (f, c, a, s, T, o) => { const F = HF(c, a, s, o.flip); finger(f, F, T, [[-0.4, -0.14], [0.2, -0.12], [0.82, -0.2], [1.36, -0.36]], 0.46, 0.27); } },
+  // round a thing wider than a rod (a bottle's body, a pestle's head, a neck of a big flask): the back of the hand on its near side, the fingers right across it and round its far edge, the thumb over the top. span: its width in hand units
+  clasp: { back: null, front: (f, c, a, s, T, o) => { const F = HF(c, a, s, o.flip), x = o.span ?? 1.5; for (const [y, l, e] of [[0.47, 0.9, 0.05], [0.2, 0.98, 0.02], [-0.08, 1, -0.02], [-0.36, 0.96, -0.04]]) finger(f, F, T, [[0.26, y], [0.26 + (x * l - 0.26) * 0.45, y - 0.04], [0.26 + (x * l - 0.26) * 0.86, y + e], [x * l + 0.06, y + 0.12]], 0.35, 0.28); finger(f, F, T, [[-0.36, -0.34], [0.06, -0.72], [0.52, -0.82], [0.94, -0.74]], 0.42, 0.27); palm(f, F, T, { q: [[-1.05, -0.56], [-0.6, -0.55], [-0.1, -0.6], [0.26, -0.54], [0.42, -0.28], [0.44, 0.2], [0.34, 0.6], [-0.1, 0.64], [-0.6, 0.52], [-1.05, 0.54]] }); } },
   // an arm that ends behind something solid
   none: { back: null, front: null },
 };
@@ -48,14 +50,14 @@ function bend(S, El, b, r) {
   return { d: [...out, ...inn], u, v, nu, nv, m, I, A, lu, lv, sharp };
 }
 // arm: S, El, W (fist centre) in figure space. a: the options of man()
-function drawArm(f, T, a, S, El, W, inCard) {
+function drawArm(f, T, a, S, El, W, inCard, split) {
   const far = a.side === 'f', dim = c => far ? mix(c, '#000', 0.1) : c, w = a.w ?? 1, roll = a.roll ?? 0.16, cut = a.cut ?? 0.44;
-  const L = len(sub(W, El)), v = norm(sub(W, El)), at = (t, o = 0) => lp(El, W, t, o), H = HANDS[a.hand || 'fist'], s = (a.s ?? (far ? 23.5 : 25.5));
+  const L = len(sub(W, El)), v = norm(sub(W, El)), at = (t, o = 0) => lp(El, W, t, o), H = HANDS[a.hand || 'fist'], s = (a.s ?? (far ? 27 : 28));
   const SK = { fill: SKIN, shadow: SKIN_S, tex: T('mottle'), texOp: 0.4 }, SH = o => Object.assign({ fill: dim(SHIRT), tex: T('weave'), texOp: 0.5 }, o);
   // hand angle: along the forearm, turned toward the held thing's line (grip: screen-figure angle of its thumb end), at most maxBend
   const fa = Math.atan2(v[1], v[0]); let ha = fa + (a.turn || 0) / D, flip = !!a.flipHand;
-  if (a.gripFig != null) { const g = B.gripAngle(W, El, a.gripFig, { quiet: true, maxBend: a.maxBend ?? 42, inline: a.inline }); ha = g.ang; flip = g.flip; if (g.off > 0.2) console.warn(`  HY arm: ${a.side} grip ${Math.round(g.off * D)} deg off what the wrist can turn`); }
-  const ho = { flip, side: a.side, spread: a.spread };
+  if (a.gripFig != null) { const g = B.gripAngle(W, El, a.gripFig, { quiet: true, maxBend: a.maxBend ?? 58, inline: a.inline }); ha = g.ang; flip = g.flip; if (g.off > 0.1) console.warn(`  HY arm: ${a.side} grip ${Math.round(g.off * D)} deg off what the wrist can turn`); }
+  const ho = { flip, side: a.side, spread: a.spread, span: a.span };
   if (!a.bare) {
     if (roll < cut) f.part(KITchain([at(roll - 0.16), at(cut + 0.12)], [41 * w, 38 * w]), SK);
     const g = bend(S, El, at(roll), [26 * w, 23.5 * w, 22 * w]);
@@ -75,10 +77,8 @@ function drawArm(f, T, a, S, El, W, inCard) {
     f.line([at(cut + 0.07, 21 * w), at(cut + 0.09, 0), at(cut + 0.07, -21 * w)], 1.2, '#8a6a4a', { op: 0.55, dash: '3 2' });
     f.stroke([at(cut + 0.2, -15 * w), at(cut + 0.24, 0), at(cut + 0.17, 13 * w)], 2.2, '#0c0604', { op: 0.7 });
   }
-  if (H.back) H.back(f, W, ha, s, T, ho);
-  if (a.held) inCard(a.held, { fist: W, ang: ha, flip, s });
-  if (H.front) H.front(f, W, ha, s, T, ho);
-  return { ha, flip, s };
+  const back = () => H.back && H.back(f, W, ha, s, T, ho), hand = () => { if (a.held) inCard(a.held, { fist: W, ang: ha, flip, s }); if (H.front) H.front(f, W, ha, s, T, ho); };
+  back(); if (split) return hand; hand();
 }
 const KITchain = (p, w, o) => require('../../kit').chain(p, w, o);
 // folds fan out of the elbow's crease and hang a little on the upper arm
@@ -93,10 +93,10 @@ function folds(f, g, r) {
 }
 
 // man(C, pose, o, { n, f, chest, last }): the whole man, posed (pose: every bone but the arms), at o.at, o.scale, o.rot (0), o.mirror, o.hide.
-// n, f: each arm, or null = the rig's own arm by pose. { to: [x, y] the fist's centre on the CARD, hand: 'fist' | 'open' | 'under' | 'pinch' | 'none', grip: angle on the card (degrees) of the
-//   held thing's end on the thumb side (fist), inline: true = the thing runs on along the forearm, turn: degrees added to the hand, elbow: -1 bends it the other way, front: true (f only) = the
+// n, f: each arm, or null = the rig's own arm by pose. { to: [x, y] the fist's centre on the CARD, hand: 'fist' | 'open' | 'under' | 'pinch' | 'clasp' (+ span) | 'none', grip: angle on the card (degrees) of the
+//   held thing's end on the thumb side (fist), inline: true = the thing runs on along the forearm, turn: degrees added to the hand, elbow: -1 bends it the other way, shift: [x, y] pushes the shoulder forward (10 at most), front: true (f only) = the
 //   far arm lies over his chest, not behind it, top: true = over his head too, held(C, { fist, dir }) draws what he holds, in card points, between palm and fingers, w: thickness, s: hand unit, roll: where the sleeve ends on the forearm }
-// chest(C): drawn on his chest, under both arms (front) ; last(C): over everything, still under his one glow.
+// both(C): a thing held in BOTH hands: drawn over both sleeves, then both hands close on it (needs f.front). chest(C): drawn on his chest, under both arms (front) ; last(C): over everything, still under his one glow.
 // Returns { put(), J(bone), P(bone, p), n: { S, E, W, dn }, f: {...}, pinch(side), scale }: card points; ask them BEFORE put() to set props.
 function man(C, pose, o, arms) {
   const cls = o.cls || 'alchemist', [mod, key, list] = figOf(cls), h = KD.hero(mod, key, Object.assign({}, pose), list), J = h.J, A0 = h.joint('pelvis'), sc = o.scale, r = (o.rot || 0) / D, sx = o.mirror ? -sc : sc;
@@ -105,19 +105,19 @@ function man(C, pose, o, arms) {
   const R = { J: n => map(h.joint(n)), P: (b, p) => map(h.at(b, p)), map, inv, scale: sc, h };
   const solve = (side, a) => { if (!a) return null; a = Object.assign({ side }, a); const [L1, L2, sg] = side === 'n' ? [110, 88, 1] : [118, 94, 1], t = inv(a.to), s0 = h.at('torso', J['upperarm_' + side].pivot); let S = s0, El, dn = 0;
     for (let i = 0; i < 3; i++) { const d0 = len(sub(t, S)), D0 = L1 + L2, st = Math.max(1, Math.min(a.stretch ?? 1.1, d0 / (D0 - 1))), l1 = L1 * st * (a.fore?.[0] ?? 1), l2 = L2 * st * (a.fore?.[1] ?? 1), d = Math.max(Math.abs(l1 - l2) + 2, Math.min(l1 + l2 - 0.5, d0)), th = Math.atan2(t[1] - S[1], t[0] - S[0]), al = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)))); El = add(S, mul([Math.cos(th + al * sg * (a.elbow || 1)), Math.sin(th + al * sg * (a.elbow || 1))], l1)); dn = Math.max(0, d0 - l1 - l2);
-      const u = norm(sub(El, S)); if (i < 2) S = add(s0, [u[0] * 5, Math.min(0, u[1]) * 9 + 0]); }
+      const u = norm(sub(El, S)); if (i < 2) S = add(s0, [u[0] * 5 + (a.shift?.[0] || 0), Math.min(0, u[1]) * 9 + (a.shift?.[1] || 0)]); }
     a.S = S; a.El = El; a.W = dn > 1 ? add(S, mul(norm(sub(t, S)), len(sub(t, S)) - dn)) : t; if (dn * sc > 4) console.warn(`  HY arm: ${side} falls ${Math.round(dn * sc)} px short`);
     if (a.grip != null) { const g = a.grip / D, p = inv(add(a.to, [Math.cos(g) * 50, Math.sin(g) * 50])), q = inv(a.to); a.gripFig = Math.atan2(p[1] - q[1], p[0] - q[0]); }
     return a; };
   const arm = { n: solve('n', arms.n), f: solve('f', arms.f) };
   for (const s of ['n', 'f']) if (arm[s]) { const a = arm[s]; R[s] = { S: map(a.S), E: map(a.El), W: map(a.W) }; }
   // where thumb and forefinger meet, for a pinch hand
-  R.pinch = s => { const a = arm[s], ha = Math.atan2(a.W[1] - a.El[1], a.W[0] - a.El[0]) + (a.turn || 0) / D, u = a.s ?? (s === 'f' ? 23.5 : 25.5); return map(HF(a.W, ha, u, !!a.flipHand)([PINCH])[0]); };
+  R.pinch = s => { const a = arm[s], ha = Math.atan2(a.W[1] - a.El[1], a.W[0] - a.El[0]) + (a.turn || 0) / D, u = a.s ?? (s === "f" ? 27 : 28); return map(HF(a.W, ha, u, !!a.flipHand)([PINCH])[0]); };
   R.put = () => { C.def(h.defs); const f = new E.Fig(base(h.f.o.seed)); f.n = UID; UID += 4000; const T = n => n + h.f.o.seed;
     const chainT = b => { const c = []; while (b && J[b]) { c.unshift(b); b = J[b].parent; } return c.filter(k => pose[k]).map(k => `rotate(${pose[k]} ${J[k].pivot[0]} ${J[k].pivot[1]})`).join(' '); };
     const flush = () => { if (f.out.length) C.raw(`<g filter="url(#wob${h.f.o.seed})">${f.out.join('\n')}</g>`); f.out = []; C.def(f.defs.join('\n')); f.defs = []; };
     const inCard = (fn, x) => { flush(); C.raw(`<g transform="${T0}">`); fn(C, x && Object.assign({}, x, { fist: map(x.fist), dir: Math.atan2(Math.sin(x.ang + r), (o.mirror ? -1 : 1) * Math.cos(x.ang + r)) * D })); C.raw('</g>'); };
-    const draw = s => { const a = arm[s]; if (!a || a.done) return; a.done = 1; drawArm(f, T, a, a.S, a.El, a.W, inCard); flush(); };
+    const later = [], pair = !!arms.both, draw = s => { const a = arm[s]; if (!a || a.done) return; a.done = 1; const z = drawArm(f, T, a, a.S, a.El, a.W, inCard, pair); if (pair) later.push(z); flush(); if (pair && later.length === (arm.n ? 1 : 0) + (arm.f ? 1 : 0)) { inCard(arms.both); for (const h2 of later) h2(); flush(); } };
     K.lit(C, () => { C.raw(`<g transform="${T1}" filter="url(#fig)">`);
       for (const run of h.f.runs()) { const b = run.bone, side = (/^(upperarm|forearm|hand)_([nf])$/.exec(b) || [])[2] || (b === 'flask' ? 'f' : null);
         if (side === 'n') { if (arm.f && arm.f.front && !arm.f.top) { if (arms.chest) inCard(arms.chest); draw('f'); } if (arm.n && !arm.n.top) draw('n'); }
@@ -150,4 +150,8 @@ function ironbark({ w = 1.06, seed = 3, end = 1.7, rows = 7, moss = 12, rags = 0
     // two splits, the bark standing up through them
     for (const [t0, t1, o, h] of [[-0.02, 0.26, 0.34, 0.2], [0.1, 0.34, -0.42, 0.15]]) { f.flat([[...M(t0, o), 1], M(t0 + 0.08, o - h), M(t1 - 0.06, o - h * 0.8), [...M(t1, o), 1], M(t1 - 0.08, o + h), M(t0 + 0.07, o + h * 0.8)], '#140c06', { stroke: INK, sw: 1.6 }); f.part([[...M(t0 + 0.03, o + 0.02), 1], M(t0 + 0.1, o - h * 0.62), M(t1 - 0.08, o - h * 0.5), [...M(t1 - 0.02, o), 1], M(t1 - 0.09, o + h * 0.62), M(t0 + 0.09, o + h * 0.5)], { fill: col, light: '#d8b88a', shadow: '#24170d', shade: 0.34, maxShade: 6, inkW: 1, cast: false, tex: T('mottle'), texOp: 0.45 }); }
     for (let i = 1; i < n - 1; i += 2) f.line([M(rags - 0.02, 1.12 - 2.24 * i / (n - 1)), M(rags * 0.55, 1.0 - 2.0 * i / (n - 1))], 1, INK, { op: 0.6 }); } }; }
-module.exports = { man, drawArm, bend, folds, finger, barkMap, ironbark, HF, HANDS, PINCH, chain: KITchain, SHIRT, GLOVE };
+// piece: anything drawn with the rig's own engine on the card: fn(f, T, B, E) in local units, put at `at`, k times as large; glow: his halo and ink under it. For a boot, a fist through a slit, a loose glove
+function piece(C, fn, { at = [0, 0], k = 1, mirror = false, rot: a = 0, glow = false, ground = 790, seed = 51, lit } = {}) { const f = new E.Fig(base(seed, { groundY: ground, grimeY: ground - 150 })); f.n = UID; UID += 4000; C.def(f.sharedDefs()); fn(f, n => n + seed, B, E); C.def(f.defs.join('\n')); K.lit(C, () => C.raw(`<g transform="translate(${at[0]},${at[1]}) rotate(${a}) scale(${mirror ? -k : k},${k})"${glow ? ' filter="url(#fig)"' : ''}><g filter="url(#wob${seed})">${f.out.join('\n')}</g></g>`), lit || {}); }
+// gloveOut: a gauntlet and hand alone, from q (hidden) to the fist at p, card points; hand and grip as in man()
+function gloveOut(C, q, p, { hand = 'fist', grip = null, k = 1.2, cut = 0.35, s = 28, mirror = false, held, turn = 0, w = 1, flipHand = false, lit } = {}) { const t = x => [(mirror ? -x[0] : x[0]) / k, x[1] / k]; piece(C, (f, T) => drawArm(f, T, { side: 'n', hand, cut, s, w, turn, flipHand, bare: () => 0, gripFig: grip == null ? null : (mirror ? Math.PI - grip / D : grip / D) }, t(q), t(q), t(p), () => held && held(C)), { k, mirror, lit }); }
+module.exports = { piece, gloveOut, man, drawArm, bend, folds, finger, barkMap, ironbark, HF, HANDS, PINCH, chain: KITchain, SHIRT, GLOVE };

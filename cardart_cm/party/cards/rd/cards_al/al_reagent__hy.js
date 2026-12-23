@@ -1,36 +1,25 @@
 'use strict';
-// Dropper. Chain: seen close, the alchemist holds the little bottle of reagent in his near fist, unstoppered -> in his
-// far fist, above it, the stopper with its glass dropping-rod, just drawn out -> one heavy drop of the reagent hangs
-// from the rod's tip and a second has let go: the dose, counted out drop by drop (Conjoin 2).
-// Anchors: the bottle sits in the rig's measured near fist; the stopper sits in the measured far fist, straight above
-// the bottle's mouth (a point of the cut-out); the rod hangs from the stopper, the drops from the rod's tip, over the mouth.
-// Layers: the alchemist -> bottle (the cut-out below its neck) -> near fist -> rod -> stopper -> far fist -> the drops.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, poly, smooth, INK } = K;
+// Dropper (redrawn 2026-12-22: the dropper could not be seen). Seen close: he holds a big glass dropper up by its rubber bulb, pinched between finger and thumb, clear against the empty
+// ground -> the reagent stands in the glass, one heavy drop hangs from the tip, one has let go -> the little bottle waits under it in his other hand, open: the dose, counted out drop by drop.
+// Anchors: everything hangs on one plumb line, x = X0: the pinch (asked of the arm), bulb, tube, drops, the bottle's mouth.
+// Layers: him, with both arms (parts_al4) -> dropper between forefinger and thumb -> bottle -> the hand round it -> drops.
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), M = require('../parts_al4'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_reagent', { land: [600, 260] });
-  P.inkDefs(C);
-  const scale = 1.6, at = [250, 740], base = { torso: 4, head: 14 }, o = { at, scale, hide: ['flask'], hand: 'hand_n' };
-  const bn = A.reach(C, base, 'n', [at[0] + 330, at[1] - 250], o, { ua: [-170, 60, 4], fa: [-150, 40, 4] });
-  const R1 = A.hero(C, bn.pose, o), nf = R1.fist('n');
-  const id = 'al_reagent', H = A.hold(C, id, [230, 760], [330, 290], nf, -84, 118, { skip: true }), mouth = H.at([338, 268]);
-  const RE = { body: '#d2622a', core: '#ffe2c0', shade: '#6a2408', foam: '#f0a070' }, top = [mouth[0] + 2, mouth[1] - 196];
-  const bf = A.reach(C, bn.pose, 'f', top, o, { ua: [-90, 150, 4], fa: [-150, 90, 4] });
-  const R = A.hero(C, bf.pose, o), ff = R.fist('f');
+  const C = hy.card('al_reagent', { land: [660, 260] }); P.inkDefs(C);
+  const RE = { body: '#d8662a', core: '#ffe2c0', shade: '#6a2408' }, o = { at: [336, 742], scale: 1.6 }, pose = { torso: 3, head: 10 };
+  const S0 = M.man(C, pose, o, { f: { to: [600, 200] } }).f.S, fA = { to: [S0[0] + 197, S0[1] - 228], hand: 'pinch', front: true, turn: 72, held: C2 => dropper(C2) }, pp = M.man(C, pose, o, { f: fA }).pinch('f'), X0 = pp[0], yb = pp[1] + 14, tip = [X0, yb + 176], my = tip[1] + 62;
+  const R = M.man(C, pose, o, { n: { to: [X0 - 64, my + 92], hand: 'clasp', span: 2.3, shift: [9, 0], held: C2 => bottle(C2) }, f: fA });
+  // the dropper: an oxblood rubber bulb, a brass collar, a clear glass tube drawn out to a fine tip, the reagent standing in its lower half
+  const dropper = C2 => { const g = 'dg' + C.id_(), tube = smooth([[X0 - 13, yb + 30], [X0 - 13.5, yb + 96], [X0 - 12, yb + 128], [X0 - 5, yb + 150], [X0 - 4, tip[1]], [X0 + 4, tip[1]], [X0 + 5, yb + 150], [X0 + 12, yb + 128], [X0 + 13.5, yb + 96], [X0 + 13, yb + 30]], true, 0.5), bulb = smooth([[X0 - 13, yb + 24], [X0 - 21, yb + 2], [X0 - 22, yb - 26], [X0 - 13, yb - 48], [X0, yb - 54], [X0 + 13, yb - 48], [X0 + 22, yb - 26], [X0 + 21, yb + 2], [X0 + 13, yb + 24]], true, 0.8);
+    C.def(`<linearGradient id="${g}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8523c"/><stop offset="0.4" stop-color="#8a2f24"/><stop offset="1" stop-color="#36100c"/></linearGradient><clipPath id="${g}c"><path d="${tube}"/></clipPath>`);
+    C2.raw(`<path d="${tube}" fill="#dfece6" fill-opacity="0.34"/><g clip-path="url(#${g}c)"><rect x="${f(X0 - 20)}" y="${f(yb + 78)}" width="40" height="120" fill="${RE.body}" opacity="0.94"/><ellipse cx="${f(X0)}" cy="${f(yb + 78)}" rx="13" ry="3.6" fill="#ffc89a"/><rect x="${f(X0 + 4)}" y="${f(yb + 80)}" width="12" height="110" fill="${RE.shade}" opacity="0.5"/></g><path d="M${f(X0 - 8)},${f(yb + 38)}L${f(X0 - 8.5)},${f(yb + 122)}" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" opacity="0.92"/><path d="M${f(X0 + 8.5)},${f(yb + 40)}L${f(X0 + 9)},${f(yb + 70)}" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/><path d="${tube}" fill="none" stroke="${INK}" stroke-width="3.6" stroke-linejoin="round"/>`);
+    C2.raw(`<path d="${bulb}" fill="url(#${g})" stroke="${INK}" stroke-width="4"/><path d="M${f(X0 - 13)},${f(yb - 34)}Q${f(X0 - 16)},${f(yb - 18)} ${f(X0 - 14)},${f(yb - 4)}" stroke="#f0a894" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.8"/><path d="${smooth([[X0 - 16, yb + 18], [X0, yb + 22], [X0 + 16, yb + 18], [X0 + 16, yb + 31], [X0, yb + 35], [X0 - 16, yb + 31]], true, 0.4)}" fill="#a8843c" stroke="${INK}" stroke-width="3"/><path d="M${f(X0 - 12)},${f(yb + 24)}Q${f(X0 - 4)},${f(yb + 27)} ${f(X0 + 4)},${f(yb + 27)}" stroke="#ffe8a8" stroke-width="2.6" fill="none" stroke-linecap="round"/>`); };
+  // the bottle: a small stout one of thick glass, wide-lipped, open, its reagent a third gone
+  const bottle = C2 => { const X = (x, y) => [X0 + x, my + y], d = smooth([X(-22, 4), X(-20, 26), X(-24, 40), X(-44, 58), X(-49, 82), X(-49, 176), X(-40, 196), X(40, 196), X(49, 176), X(49, 82), X(44, 58), X(24, 40), X(20, 26), X(22, 4)], true, 0.6), id = 'rb' + C.id_();
+    C.def(`<clipPath id="${id}"><path d="${d}"/></clipPath>`); C2.raw(`<path d="${d}" fill="#34443e"/><path d="${d}" fill="#b8d0c4" fill-opacity="0.38"/><g clip-path="url(#${id})"><rect x="${f(X0 - 60)}" y="${f(my + 80)}" width="120" height="140" fill="${RE.body}" opacity="0.92"/><ellipse cx="${f(X0)}" cy="${f(my + 80)}" rx="47" ry="8" fill="#f8a868"/><path d="M${X(26, 90).map(f)}L${X(60, 90).map(f)}L${X(60, 210).map(f)}L${X(18, 210).map(f)}Z" fill="${RE.shade}" opacity="0.45"/></g><path d="M${X(-36, 68).map(f)}Q${X(-41, 90).map(f)} ${X(-40, 118).map(f)}" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.85"/><path d="M${X(36, 66).map(f)}Q${X(41, 80).map(f)} ${X(41, 96).map(f)}" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.6"/><path d="${d}" fill="none" stroke="${INK}" stroke-width="4.4"/><ellipse cx="${f(X0)}" cy="${f(my + 4)}" rx="29" ry="8.5" fill="#1c2824" stroke="${INK}" stroke-width="3.4"/><ellipse cx="${f(X0)}" cy="${f(my + 4)}" rx="26" ry="6.6" fill="none" stroke="#dcece4" stroke-width="3" opacity="0.85"/>`); };
   R.put();
-  A.shard(C, id, [[-20, 262], [500, 262], [500, 1050], [-20, 1050]], H.ip, H.cp, H.a, H.s, { body: '#9ab0b4', band: 0.01, filter: 'url(#fig)' });
-  C.raw(`<ellipse cx="${f(mouth[0])}" cy="${f(mouth[1])}" rx="${f(52 * H.s)}" ry="${f(16 * H.s)}" transform="rotate(${f(H.a + 0)} ${f(mouth[0])} ${f(mouth[1])})" fill="#1c2a2e" stroke="${INK}" stroke-width="2"/>`);
-  R.over(['hand_n']);
-  // the dropping-rod: clear glass hanging from the stopper, wet with reagent to half its length, a small bulb at its tip
-  const tip = [ff[0] + 2, ff[1] + 112];
-  C.raw(`<path d="M${f(ff[0] - 3.5)},${f(ff[1] + 10)}L${f(tip[0] - 3)},${f(tip[1] - 6)}Q${f(tip[0])},${f(tip[1] + 5)} ${f(tip[0] + 3)},${f(tip[1] - 6)}L${f(ff[0] + 3.5)},${f(ff[1] + 10)}Z" fill="#cfe0dc" fill-opacity="0.5" stroke="${INK}" stroke-width="2"/><path d="M${f(tip[0] - 2.4)},${f(tip[1] - 56)}L${f(tip[0] - 2.4)},${f(tip[1] - 6)}Q${f(tip[0])},${f(tip[1] + 3)} ${f(tip[0] + 2.4)},${f(tip[1] - 6)}L${f(tip[0] + 2.4)},${f(tip[1] - 56)}Z" fill="${RE.body}" opacity="0.9"/><path d="M${f(ff[0] - 1.6)},${f(ff[1] + 16)}L${f(tip[0] - 1.4)},${f(tip[1] - 12)}" stroke="#ffffff" stroke-width="1.6" opacity="0.9"/>`);
-  // the stopper (the cut-out's own, above its neck) in his far fist
-  const HS = A.hold(C, id, [370, 150], [350, 262], ff, 92, 112 * H.s, { skip: true });
-  A.shard(C, id, [[-20, -20], [500, -20], [500, 262], [-20, 262]], HS.ip, HS.cp, HS.a, H.s, { body: '#6a4a2a', band: 0.01, filter: 'url(#fig)' });
-  R.over(['hand_f']);
-  // the drop hanging from the tip, swollen, and the one that has let go, over the mouth
-  const hang = smooth([[tip[0] - 3, tip[1] - 2], [tip[0] - 9, tip[1] + 12], [tip[0] - 7, tip[1] + 24], [tip[0], tip[1] + 29], [tip[0] + 7, tip[1] + 24], [tip[0] + 9, tip[1] + 12], [tip[0] + 3, tip[1] - 2]], true, 0.8);
-  C.raw(`<path d="${hang}" fill="${RE.body}" stroke="${INK}" stroke-width="2"/><path d="M${f(tip[0] + 2)},${f(tip[1] + 22)}q5,-3 5,-10" stroke="${RE.shade}" stroke-width="3" fill="none" opacity="0.5"/><ellipse cx="${f(tip[0] - 3)}" cy="${f(tip[1] + 12)}" rx="2.2" ry="4.4" fill="#ffffff" opacity="0.9"/>`);
-  A.bead(C, [tip[0] + 1, A.lerp2(tip, mouth, 0.72)[1]], 7.5, [0, 1], RE);
-  C.glow(tip[0], tip[1] + 16, 34, '#ffc890', 0.6);
+  // the drop at the tip, swollen, about to go; and the one falling into the mouth
+  const drop = (y, r, l) => C.raw(`<path d="${smooth([[X0, y - l], [X0 - r * 0.42, y - l * 0.42], [X0 - r, y + r * 0.1], [X0 - r * 0.72, y + r * 0.8], [X0, y + r * 1.08], [X0 + r * 0.72, y + r * 0.8], [X0 + r, y + r * 0.1], [X0 + r * 0.42, y - l * 0.42]], true, 0.8)}" fill="${RE.body}" stroke="${INK}" stroke-width="2.6"/><path d="M${f(X0 + r * 0.25)},${f(y + r * 0.72)}Q${f(X0 + r * 0.72)},${f(y + r * 0.4)} ${f(X0 + r * 0.62)},${f(y - r * 0.2)}" stroke="${RE.shade}" stroke-width="3" fill="none" opacity="0.6"/><ellipse cx="${f(X0 - r * 0.36)}" cy="${f(y)}" rx="${f(r * 0.2)}" ry="${f(r * 0.4)}" fill="#fff"/>`);
+  C.glow(X0, tip[1] + 14, 46, '#ffc890', 0.5); drop(tip[1] + 14, 11, 18); drop(tip[1] + 54, 8, 17);
   return C.svg();
 };

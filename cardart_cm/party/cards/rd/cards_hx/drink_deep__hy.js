@@ -4,9 +4,9 @@
 const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), Y = require('../parts_x2'), A3 = require('../parts_al3'), Z = require('../parts_hx5'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('drink_deep', { land: [560, 260] }), lit = '#ffd8a0'; Z.stillVault(C, { still: [482, 500], L: [540, 440] });
-  const M = Y.foe(C, [[960, 720], [958, 620], [944, 520], [914, 432], [882, 384]], 1.02, -1, { L: [520, 260], lit: '#c8d8a8', eyes: 'none', head: 10, seed: 5, rimW: 4, alw: 3.6, col0: '#171a18' });
+  PV.halo(C, [930, 330], 300, 0.6, '#8c8a5c'); const M = Y.foe(C, [[960, 720], [958, 620], [944, 520], [914, 432], [882, 384]], 1.02, -1, { L: [520, 260], lit: '#e4f4c4', eyes: 'none', head: 10, seed: 5, rimW: 4, alw: 3.6, col0: '#101211' });
   for (const [e, w] of [[M.eyesAt[0], 8], [M.eyesAt[1], 6.6]]) { PV.halo(C, e, 20, 0.35, '#c8d890'); C.raw(`<ellipse cx="${f(e[0])}" cy="${f(e[1])}" rx="${w}" ry="${w * 0.42}" fill="#a8b080" transform="rotate(-18 ${f(e[0])} ${f(e[1])})"/>`); }
-  M.arm([948, 446], [1034, 500], [1070, 404], 'open', true); M.arm([890, 450], [812, 560], [866, 536], 'open', false);
+  M.arm([948, 446], [1022, 502], [1050, 410], 'open', true); M.arm([890, 450], [812, 560], [866, 536], 'open', false);
   const o = { at: [206, 650], scale: 1.9, hide: ['pin', 'poppet'] }, lip = [300, 232], a = -6, k = 0.92, gn = [534, 158];
   const gas = { body: '#86c028', shade: '#28440a', lite: '#ecffa0', glow: 0.5, seed: 5, tear: 32, thin: 0.42 }; PV.halo(C, [872, 500], 90, 0.5, '#a4e040');
   A3.gasMass(C, [A.ribD([[884, 540], [838, 506], [770, 474], [716, 404], [660, 330], [600, 276], [548, 258]], [4, 24, 34, 28, 34, 32, 30], 60, 0.3, 4), A.ribD([[886, 500], [830, 462], [760, 420], [700, 330], [650, 268], [590, 250]], [2, 14, 18, 20, 18, 16], 60, 0.3, 6), A.ribD([[742, 452], [690, 448], [650, 416], [622, 424]], [10, 13, 8, 2], 30, 0.3, 8)], gas);

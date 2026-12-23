@@ -1,0 +1,7 @@
+# Live cards, SERIOUS and RESTAGE from the audit. Rules as live_repairs.md.
+or_bind | (Bind) RESTAGE - A tied tube with a bite out of it hangs in the air over a small black rip: nobody can say what it is (bone, scroll or candle), and nobody binds. Would work: the Oracle's two hands winding red thread round a cracked staff or bone, the thread pulled tight.
+or_stall | (Stall) SERIOUS (pad, wrist stub) - The far hand ends in a bare wrist cut off in mid-air: no sleeve, no arm. Draw the sleeve back to the far shoulder.
+or_foretelling | (Foretelling) RESTAGE (wrist stub) - A giant wooden glove on a waisted foot, with a hole in the palm and its thumb broken loose: cannot be read. Would work: the Oracle bent over an ally's open palm, one line glowing under her finger.
+ve_weigh | (Weigh) SERIOUS (sash) - Both hands are cut-out blocks with square ends: the near one hovers above the stump of its forearm, the far one lies on its forearm at an angle, no wrists. Draw both arms in one line to the hand. - The scale hangs from the edge of the far hand. Ring over the fingers. - A loose red shape lies on the chest. Remove.
+pv_windlass | (Windlass) RESTAGE - A box with two rope drums and a pulley hangs in empty air, no bow, no hands: nobody can name it. Would work: the windlass on the butt of the upright bow, his foot in the stirrup, both hands on the cranks, string half drawn.
+# IMAGERY of q20 to q25, to be cured in the repairs (not new pictures): see audit_q20/23/25.md

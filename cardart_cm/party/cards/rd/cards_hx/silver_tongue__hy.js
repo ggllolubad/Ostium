@@ -5,16 +5,14 @@ const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../part
 module.exports = () => {
   const C = hy.card('silver_tongue', { land: [560, 260] }), lit = '#ffd8a4', o = { L: [500, 60], lit, eyes: 'wide', rimW: 3.8, alw: 3.4 }; Z.guildSteps(C);
   const foe = (x, y, k, seed, head, fn) => { Z.shade(C, x, y + 2, 130 * k, 12); fn(Y.foe(C, [[x + 6, y], [x + 4, y - 122 * k], [x, y - 240 * k], [x - 12, y - 340 * k], [x - 40, y - 408 * k]], k, -1, { ...o, seed, head })); };
-  foe(806, 520, 0.66, 9, 0, M => { M.arm([786, 306], [742, 338], [742, 270], 'open', true); M.arm([826, 306], [872, 372], [884, 432], 'open'); });
-  foe(604, 568, 0.72, 5, 6, M => { M.arm([578, 336], [532, 378], [500, 330], 'open', true); M.arm([628, 338], [676, 410], [690, 474], 'open'); });
-  foe(1016, 574, 0.74, 7, 4, M => { M.arm([990, 336], [938, 376], [926, 306], 'open', true); M.arm([1042, 336], [1092, 400], [1084, 330], 'open'); });
-  const g = { at: [168, 292], scale: 1.0, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 4, head: -10 }, g, { n: [214, 268], f: [312, 252], feet: { n: [110, 466], f: [226, 470] } }); Z.shade(C, 110, 482, 70, 9); Z.shade(C, 232, 486, 70, 9);
-  const mo = [272, 142], c1 = Z.coil([446, 236], 84, 78, 70, 2, 0.22, { t0: 180 }), c2 = Z.coil([668, 142], 34, 14, 130, 3, 0.4, { t0: 180 }), c3 = Z.coil([872, 214], 78, 80, 70, 2, 0.22, { t0: 180 });
-  const w = 9.5, q = l => Z.quicksilver(C, l, [w * 0.9, w, w, w * 0.9]);
-  for (const c of [c1, c2, c3]) c.back.forEach(q);
-  PV.roundShield(C, [446, 236], 66, 76, -10, { seed: 4 }); PV.roundShield(C, [872, 214], 60, 72, 8, { seed: 9, wood: '#6a3a30' }); W.sword(C, [742, 160], [574, 118], { w: 11 });
-  for (const c of [c1, c2, c3]) c.front.forEach(q);
-  console.log(c1.from, c1.to, c2.from, c2.to, c3.from, c3.to);
+  foe(806, 536, 0.55, 9, -24, M => { M.arm([786, 362], [726, 366], [690, 290], 'open', true); M.arm([828, 362], [874, 418], [886, 474], 'open'); });
+  foe(578, 580, 0.59, 5, -20, M => { M.arm([558, 392], [494, 398], [454, 312], 'open', true); M.arm([600, 392], [652, 446], [668, 504], 'open'); });
+  foe(1036, 586, 0.61, 7, -26, M => { M.arm([1014, 390], [950, 398], [908, 308], 'open', true); M.arm([1058, 390], [1098, 440], [1064, 484], 'open'); });
+  const g = { at: [164, 292], scale: 1.0, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 4, head: 0 }, g, { n: [214, 268], f: [330, 236], feet: { n: [104, 466], f: [226, 470] } }); Z.shade(C, 110, 482, 70, 9); Z.shade(C, 232, 486, 70, 9);
   K.lit(C, () => R.draw(), { dx: -7, dy: 4, rim: lit });
+  const mo = [262, 121], A = Z.windLegs([434, 172], 80, 76, 74, 2.5, 0.24, 180), B = Z.windLegs([660, 116], 34, 16, 116, 2.5, 0.5, 180), D = Z.windLegs([880, 166], 76, 80, 70, 2.5, 0.24, 180), F = l => l[0].p[0], E = l => l[l.length - 1].p.slice(-1)[0];
+  const S = Z.silverRibbon(C, [Z.link(mo, [[294, 118], [322, 138], [344, 134]], F(A)), ...A, Z.link(E(A), [[536, 158], [560, 150], [584, 166], [606, 158]], F(B)), ...B, Z.link(E(B), [[736, 88], [764, 128], [790, 122]], F(D)), ...D, Z.link(E(D), [[984, 160], [1006, 184], [1034, 170]], [1062, 138])], 10.5);
+  S.far(); PV.roundShield(C, [434, 176], 62, 74, -10, { seed: 4 }); PV.roundShield(C, [880, 166], 58, 70, 8, { seed: 9, wood: '#6a3a30' }); W.sword(C, [752, 142], [548, 84], { w: 12 }); S.near();
+  for (const [x, y, r] of [[318, 168, 5], [340, 104, 4], [560, 150, 5], [792, 156, 4.5], [1086, 118, 5], [1100, 100, 3]]) Z.silverBead(C, [x, y], r);
   return C.svg();
 };

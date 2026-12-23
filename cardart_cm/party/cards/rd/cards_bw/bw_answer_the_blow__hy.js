@@ -22,7 +22,7 @@ module.exports = () => {
   R.draw({ near: false }); Q4.unlit(() => R.top('n', ['upper', 'fore'])); Z.wake(C, [[604, 588, 60], [872, 594, 80], [304, 590, 90]], { seed: 7 });
   strapGrip(C, [800, 214], 20, 0.95); Q4.unlit(() => R.top('f', ['hand']));
   // its snouted bascinet, thrown back, the jaw stove in where the flange lands
-  { const J = [368, 222]; Z.bend(C, () => F7.bascinet(C, [312, 214], 0.72, -24, 1, { lit }), (x, y) => { const d = Math.hypot(x - J[0], y - J[1]), e = Math.exp(-d * d / 700); return [x - 13 * e, y - 11 * e]; }); }
-  Z.spit(C, [420, 200], -60, 40); PV.halo(C, [388, 236], 90, 0.5, '#fff0c0'); { const m = R.maceHead_n, w = R.wr_n, l = Math.hypot(m[0] - w[0], m[1] - w[1]), v = [(m[0] - w[0]) / l, (m[1] - w[1]) / l]; Q4.darkHaft(C, [w[0] - v[0] * 32, w[1] - v[1] * 32], [m[0] - v[0] * 50, m[1] - v[1] * 50], 11); } Z.maceOn(C, R, 1.12); Q4.unlit(() => R.top('n', ['hand']));
+  { const J = [380, 204]; Z.bend(C, () => F7.bascinet(C, [320, 178], 0.74, -30, 1, { lit }), (x, y) => { const d = Math.hypot(x - J[0], y - J[1]), e = Math.exp(-d * d / 700); return [x - 15 * e, y - 13 * e]; }); for (const q of [[[366, 190], [360, 178], [350, 172]], [[352, 196], [342, 190], [334, 192]], [[384, 180], [388, 170], [386, 162]]]) { Z.line(C, q, 5, '#08090a', 0.95); Z.line(C, q.map(e => [e[0] - 2, e[1] - 1]), 2, '#ffffff', 0.8); } }
+  Z.spit(C, [404, 194], -20, 40); PV.halo(C, [388, 236], 90, 0.5, '#fff0c0'); { const m = R.maceHead_n, w = R.wr_n, l = Math.hypot(m[0] - w[0], m[1] - w[1]), v = [(m[0] - w[0]) / l, (m[1] - w[1]) / l]; Q4.darkHaft(C, [w[0] - v[0] * 32, w[1] - v[1] * 32], [m[0] - v[0] * 50, m[1] - v[1] * 50], 11); } Z.maceOn(C, R, 1.12); Q4.unlit(() => R.top('n', ['hand']));
   return C.svg();
 };

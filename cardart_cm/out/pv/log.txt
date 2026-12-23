@@ -653,3 +653,4 @@ bm_take_the_front arms 0 0 fists n 246,330 f 206,350 head 151,76,286,214 pelvis 
 al_salt_spray dn 0 df 0 feet 1145,598 754,609
 al_fume_hood head 501,94,639,251
 fl_blast dn 0 df 24.74386814323549 head 954,70,1066,229
+fl_blast dn 0 df 24.74386814323549 head 954,70,1066,229

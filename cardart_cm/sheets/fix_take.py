@@ -9,5 +9,7 @@ for f in glob.glob(p+'*_pictures.md'): used|=set(re.findall(r'(?m)^([a-z]+_\w+) 
 for l in open(p+'audit_bar.tsv'):
     i,c,t=l.rstrip('\n').split('\t',2)
     if c=='FIX' and i not in used and i not in [o[0] for o in out]: out.append((i,t))
+PREF=sys.argv[3].split(',') if len(sys.argv)>3 else None
+if PREF: out=[o for o in out if o[0].split('_')[0] in PREF]
 print(len(out),'left before this batch');out=out[:int(sys.argv[2])]
 open(p+f'live_repairs{sys.argv[1]}.md','w').write('# Live cards, FIX from the audit (brief_fix.md has the rules; grep parts_fix1-5.js for helpers already made)\n'+''.join(f'{i} | {t}\n' for i,t in out))

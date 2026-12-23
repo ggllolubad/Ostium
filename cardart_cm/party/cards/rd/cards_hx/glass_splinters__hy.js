@@ -5,7 +5,7 @@ const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../part
 module.exports = () => {
   const C = hy.card('glass_splinters', { land: [560, 260] }), lit = '#f0fcf4'; Z.glazierYard(C); const hit = [560, 258];
   Z.shade(C, 930, 600, 150, 18, 0.7); const M = Y.foe(C, [[930, 606], [934, 510], [936, 410], [926, 330], [912, 284]], 0.88, -1, { L: [560, 240], lit, eyes: 'slit', head: -4, seed: 5, rimW: 3.8, alw: 3.4 });
-  M.sword([968, 344], [1052, 384], [1064, 296], -70, 170, 10);
+  M.sword([968, 344], [1052, 384], [1056, 300], -96, 160, 10);
   M.arm([890, 344], [836, 446], [806, 412], null); PV.roundShield(C, [784, 414], 60, 96, -5, { t: 16, lit: '#eafcf6', wood: '#6a4a34', side: -1 });
   const o = { at: [216, 440], scale: 1.16, hide: ['pin', 'poppet'] }, gn = [432, 336], gf = [446, 212], R = U.fit(C, 'hexweaver', { torso: 6, head: 2 }, o, { n: gn, f: gf }); K.lit(C, () => R.draw(), { dx: 7, dy: 3, rim: lit });
   Z.clapMirror(C, gf, [548, 180], 74, hit, { seed: 4 }); Z.clapMirror(C, gn, [540, 336], 74, hit, { seed: 6 }); PV.halo(C, hit, 110, 0.85, '#ffffff');

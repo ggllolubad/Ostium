@@ -91,3 +91,10 @@ du_next_in_line | left fist: one cuff toward its forearm; the loose ends of the 
 du_square_tip | the door's black centre line and plank lines end at the arch's inner edge (now they overshoot and make a stray cross)
 du_mercy_stroke | the foe's boots come out of the robe's end, toes up (now two stumps behind it); the hood solid up to his knee, his glow stops at its edge; the great sword's own guard, grip and pommel as on the other cards
 du_measure_the_neck | NEW PICTURE (big callipers round a black figure's head recall skull-measuring; the card is not live, so no question to the owner). Same colonnade, same figures. He stands large at the left, one eye shut, and sights along his great sword held out LEVEL, the edge toward the foe down the hall: the far end of the blade lies, in our view, just below the foe's hood, taking the line of the cut; both fists on the grip near his cheek. The foe solid to the hem with a contact shadow, axe raised, its open hand thrown up. No callipers, scale, tape or cord
+### AFTER m17, the last of the set. Clean and fit: Quick Hands
+# A pale cross reaching the rim of a round shield = a white-power sign: never. Shields: chevron, half and half, one band, plain boards.
+du_measure_the_neck | sword and both hands about 45 px higher (or his head lower): the blade just under the OPEN eye, no fist at his mouth; far arm a rounded elbow, tapering forearm, cuff joined to the fist (now a square-cornered cloth)
+du_next_in_line | both fists: the fingers wrap ACROSS grip and handle (now they lie along them, the grip sticks out of the knuckles); the guard's lower end gets its knob
+du_square_tip | the shield repainted: a chevron or half and half, no cross, plug to match, plug as thin as the shield
+du_mercy_stroke | far hand: an open hand on the thigh with its forearm seen, or none; him about 40 px left so the knee is clear of the foe's hood
+du_hundred_touches | the sword arm opened at the elbow, forearm and cuff seen, grip through the fist to the pommel, no pale ring; the slits in the wall OUT (they read as feathers): two or three faint after-images of the blade toward the foe, the cuts in its robe do the counting

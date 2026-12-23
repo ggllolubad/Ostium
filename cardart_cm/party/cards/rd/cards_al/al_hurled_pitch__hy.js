@@ -12,36 +12,22 @@
 // Layers: foe -> tar splat and runs on the cloak -> its fire -> eyes -> the alchemist -> the ladle's handle -> both
 // fists over it -> the bowl (outside, rim, inside with its last pitch) -> the flying pitch -> flames trailing off it.
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), CK = require('../../card_kit'), { hy, f, poly, smooth, INK } = K;
-const A2 = require('../parts_al2');
+const M = require('../parts_al4'), A3 = require('../parts_al3');
 module.exports = () => {
   const C = hy.card('al_hurled_pitch', { land: [830, 300] });
   C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   P.inkDefs(C);
-  const floorY = 598, dbg = process.env.AL_DBG || '/dev/null';
+  const floorY = 598, _ = 0;
   const F = hy.foe(C, 'recoil', { at: [900, 612], h: 462, nearHand: 'fist', far: [[122, -320], [96, -226]] });
   const fr = F.outline.slice(0, 5).slice().sort((p, q) => p[1] - q[1]), frontAt = y => { for (let i = 0; i < fr.length - 1; i++) if (y >= fr[i][1] && y <= fr[i + 1][1]) return fr[i][0] + (fr[i + 1][0] - fr[i][0]) * (y - fr[i][1]) / (fr[i + 1][1] - fr[i][1]); return y < fr[0][1] ? fr[0][0] : fr[fr.length - 1][0]; };
   const hy0 = A.lerp2(F.chest, F.head, 0.05)[1] + 10, strike = [frontAt(hy0) + 40, hy0], SR = 70;
-  A.tarSplat(C, F, strike, SR, { runs: 2, from: Math.PI * 0.2 });
-  A.fireO(C, [strike[0] + 6, strike[1] - 8], 52, 66, { n: 3, smoke: 0.3, drift: 0.15, embers: 6 });
-  A.foeEyes(C, F);
   // the thrower, whole, leaning back at the top of the swing
-  const scale = 0.86, at = [190, floorY - 262 * 0.86], base = { torso: -9, head: -8, thigh_n: -16, shin_n: 12, thigh_f: 16, shin_f: 4 }, o = { at, scale, hide: ['flask'], hand: 'hand_f' };
-  const R0 = A.hero(C, base, o), sh = R0.J('upperarm_f');
-  const hu = [Math.cos(-30 * Math.PI / 180), Math.sin(-30 * Math.PI / 180)];   // the handle's line, up and forward
-  const ffT = [sh[0] + 140, sh[1] - 40];
-  const bf = A.reach(C, base, 'f', ffT, o, { ua: [-180, 150, 4], fa: [-150, 60, 4] });
-  const R1 = A.hero(C, bf.pose, o), ff = R1.fist('f');
-  const nfT = [ff[0] - hu[0] * 118, ff[1] - hu[1] * 118];
-  const bn = A.reach(C, bf.pose, 'n', nfT, Object.assign({ bend: [-165, 0] }, o), { ua: [-180, 60, 4], fa: [-170, 40, 4] });
-  const R = A.hero(C, bn.pose, o), nf = R.fist('n');
-  // the handle runs through both measured fists: its line is the one between them
-  const hl = Math.hypot(ff[0] - nf[0], ff[1] - nf[1]), u = [(ff[0] - nf[0]) / hl, (ff[1] - nf[1]) / hl], n = [-u[1], u[0]];
-  const tail = [nf[0] - u[0] * 30, nf[1] - u[1] * 30], neck = [ff[0] + u[0] * 120, ff[1] + u[1] * 120];
-  R.put(); for (const [sd, to] of [['f', 0.8], ['n', 0.6]]) A2.elbowSleeve(C, R, sd, { from: 0.25, to });
-  // the handle: a forged iron rod, a lit edge along its top, a ring at its tail
-  C.cel(poly([[tail[0] + n[0] * 5, tail[1] + n[1] * 5], [neck[0] + n[0] * 4, neck[1] + n[1] * 4], [neck[0] - n[0] * 4, neck[1] - n[1] * 4], [tail[0] - n[0] * 5, tail[1] - n[1] * 5]]), '#4a4440', { w: 2.4, tone: 0.1, hatch: 0, rough: false });
-  C.raw(`<path d="M${f(tail[0] - n[0] * 2)},${f(tail[1] - n[1] * 2)}L${f(neck[0] - n[0] * 2)},${f(neck[1] - n[1] * 2)}" stroke="#b8aca0" stroke-width="1.8" opacity="0.75"/><circle cx="${f(tail[0] - u[0] * 8)}" cy="${f(tail[1] - u[1] * 8)}" r="9" fill="none" stroke="${INK}" stroke-width="6"/><circle cx="${f(tail[0] - u[0] * 8)}" cy="${f(tail[1] - u[1] * 8)}" r="9" fill="none" stroke="#5a524c" stroke-width="3"/>`);
-  R.over(['hand_n', 'hand_f']);
+  const scale = 0.94, at = [186, floorY - 262 * 0.94], hu = [Math.cos(-30 * Math.PI / 180), Math.sin(-30 * Math.PI / 180)], ff = [362, 156], nf = [ff[0] - hu[0] * 116, ff[1] - hu[1] * 116], u = hu, n = [-u[1], u[0]];
+  const tail = [nf[0] - u[0] * 44, nf[1] - u[1] * 44], neck = [ff[0] + u[0] * 112, ff[1] + u[1] * 112];
+  // the handle: a forged iron rod through both fists, a lit edge along its top, a ring at its tail
+  const rod = C2 => { C2.cel(poly([[tail[0] + n[0] * 6, tail[1] + n[1] * 6], [neck[0] + n[0] * 5, neck[1] + n[1] * 5], [neck[0] - n[0] * 5, neck[1] - n[1] * 5], [tail[0] - n[0] * 6, tail[1] - n[1] * 6]]), '#5a524c', { w: 2.6, tone: 0.1, hatch: 0, rough: false });
+    C2.raw(`<path d="M${f(tail[0] - n[0] * 2.4)},${f(tail[1] - n[1] * 2.4)}L${f(neck[0] - n[0] * 2.4)},${f(neck[1] - n[1] * 2.4)}" stroke="#d0c4b4" stroke-width="2" opacity="0.8"/><circle cx="${f(tail[0] - u[0] * 9)}" cy="${f(tail[1] - u[1] * 9)}" r="9" fill="none" stroke="${INK}" stroke-width="7"/><circle cx="${f(tail[0] - u[0] * 9)}" cy="${f(tail[1] - u[1] * 9)}" r="9" fill="none" stroke="#7a7068" stroke-width="3.4"/>`); };
+  M.man(C, { torso: -9, head: -8, thigh_n: -16, shin_n: 12, thigh_f: 16, shin_f: 4 }, { at, scale }, { n: { to: nf, grip: -30 }, f: { to: ff, grip: -30, front: true }, both: rod }).put();
   // the bowl at the handle's front end, its mouth facing along the swing (up and forward), seen at an angle so its
   // inside shows: the outside is a deep half-round of iron behind the rim; the rim an ellipse; inside, dark iron with
   // its far wall lit by the fire, and the last of the pitch lying in its low side
@@ -70,12 +56,17 @@ module.exports = () => {
   // 2026-12-22: ropes and drops: one heavy rope from the lip into the splat, thick and thin along its way, a second that parts from it and lags above, two short ones torn off below, and drops between
   const T = require('../parts_tu'), along = (t0, t1, off, n = 8) => Array.from({ length: n + 1 }, (_, i) => { const t = t0 + (t1 - t0) * i / n, q = arcP(t), e = i / n; return [q[0] + Math.sin(i * 1.7 + off) * 3, q[1] + off * Math.sin(Math.PI * Math.min(1, e * 0.9)) + Math.sin(i * 2.1 + off) * 3]; }), main = along(0, 1, 0, 12); main[12] = [strike[0] + SR * 0.1, strike[1] + 4];
   const rope = (q, W, sd) => T.pitchRope(C, q, W, sd);
-  rope(along(0.2, 0.84, -46), [4, 13, 9, 15, 7, 2], 4); rope(along(0.3, 0.72, 44), [5, 14, 9, 12, 3], 7); rope(along(0.52, 0.9, 74, 6), [2, 9, 6, 10, 2], 9); rope(main, [6, 12, 22, 16, 25, 13, 19, 10, 13, 4], 3);
+  rope(along(0.2, 0.84, -46), [4, 13, 9, 15, 7, 2], 4); rope(along(0.3, 0.72, 44), [5, 14, 9, 12, 3], 7); rope(along(0.52, 0.9, 74, 6), [2, 9, 6, 10, 2], 9); rope(main, [6, 12, 22, 16, 25, 15, 20, 14, 19, 22], 3);
   T.pitchDrops(C, [[0.36, -66, 6], [0.5, -84, 8], [0.62, -70, 5], [0.7, -50, 9], [0.8, -40, 6], [0.46, 86, 7], [0.58, 112, 9], [0.7, 96, 6], [0.78, 60, 10], [0.86, 84, 7], [0.94, 50, 6], [0.92, -34, 5]].map(([t, dy, rr]) => { const q = arcP(t), q2 = arcP(t + 0.03); return [q[0], q[1] + dy, rr, Math.atan2(q2[1] - q[1] + 6, q2[0] - q[0])]; }));
   // it burns as it flies: an orange glow along its upper edge (it is alight), one flame streaming back off its crown
   const Pp = CK.catmull(main, 6), NN = CK.normals(Pp), ii = Math.round(Pp.length * 0.55), q0 = Pp[ii], up = NN[ii][1] < 0 ? NN[ii] : [-NN[ii][0], -NN[ii][1]];
   C.raw(`<path d="${A.DL(Pp.slice(Math.round(Pp.length * 0.25), Math.round(Pp.length * 0.9)).map((q, k) => { const j = k + Math.round(Pp.length * 0.25), nn = NN[j][1] < 0 ? NN[j] : [-NN[j][0], -NN[j][1]]; return [q[0] + nn[0] * 22, q[1] + nn[1] * 22]; }), false)}" fill="none" stroke="#ffb050" stroke-width="5" opacity="0.55" filter="url(#soft)"/>`);
   A.fireO(C, [q0[0] + up[0] * 20, q0[1] + up[1] * 20 + 4], 26, 46, { n: 2, smoke: 0, drift: -1.2, embers: 3, bare: true });
-  require('fs').appendFileSync(dbg, `pitch bf ${bf.d.toFixed(1)} bn ${bn.d.toFixed(1)} nf ${nf.map(Math.round)} ff ${ff.map(Math.round)} lip ${lip.map(Math.round)} head ${R.bbox('head').map(Math.round)}\n`);
+  // it lands: one wide slap of it across his breast and shoulder, clinging to the folds, thrown up in a torn lip where it struck, sagging down him in runs of unlike length
+  const q0s = strike, X = (x, y) => [q0s[0] + x, q0s[1] + y], TARB = { body: '#1a120d', low: '#0c0705', lite: '#b87c3c', deep: '#040201' };
+  A3.wetMass(C, [A.ribD([X(-26, -30), X(-4, -6), X(14, 26), X(18, 58)], [10, 30, 33, 17], 40, 0.1, 3), A.ribD([X(-14, -14), X(22, -24), X(58, -20), X(88, -2)], [18, 22, 15, 5], 40, 0.1, 7), A.ribD([X(-14, -14), X(-30, -34), X(-34, -48)], [17, 9, 3], 30, 0.06, 5), A.ribD([X(-10, 14), X(-32, 20), X(-46, 32)], [16, 9, 4], 30, 0.06, 9), A.ribD([X(18, -30), X(26, -48), X(24, -58)], [12, 6, 2], 30, 0.06, 8),
+    A3.drip(X(14, 46), 104, 8, 6), A3.drip(X(38, -2), 64, 6, 5), A3.drip(X(68, -12), 38, 5, 3), A3.drip(X(-4, 40), 52, 6, 2)], Object.assign({ tear: 6, freq: 0.05, gloss: 0.5, r: 5 }, TARB));
+  A.gobs(C, [[...X(-50, -58), 5, -2.2, 1.5], [...X(-66, -30), 7, -2.8, 1.4], [...X(-74, 4), 4, 3.1, 1.5], [...X(-62, 44), 6, 2.5, 1.5], [...X(4, -74), 4, -1.6, 1.4], [...X(-34, 66), 5, 2.0, 1.4], [...X(-88, -52), 4, -2.6, 1.5]], { body: '#17100b', lite: '#ffd29a', deep: '#040201', seed: 4 });
+  A.fireO(C, X(20, -14), 54, 62, { n: 3, smoke: 0.3, drift: 0.15, embers: 6 }); A.foeEyes(C, F);
   return C.svg();
 };

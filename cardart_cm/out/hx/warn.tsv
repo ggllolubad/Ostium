@@ -36,3 +36,32 @@ graveyard_dirt	anatomy: ankle_n turned 62 degrees from rest (allowed -50..50)
 graveyard_dirt	anatomy: ankle_f turned -56 degrees from rest (allowed -50..50)
 rotting_word	tilt 0 outside attack 2..8, clamped
 silver_tongue	head 160,16,296,160 not wholly in the window
+silver_tongue	head 153,26,308,156 not wholly in the window
+silver_tongue	head 153,26,308,156 not wholly in the window
+silver_tongue	head 153,26,308,156 not wholly in the window
+silver_tongue	head 153,26,308,156 not wholly in the window
+silver_tongue	head 153,26,308,156 not wholly in the window
+hasten_the_end	tilt 0 outside attack 2..8, clamped
+silver_tongue	head 153,26,308,156 not wholly in the window
+buried_bottle	head 243,-442,332,-316 not wholly in the window
+buried_bottle	anatomy: ankle_n turned -88 degrees from rest (allowed -50..50)
+buried_bottle	head 439,-496,620,-302 not wholly in the window
+spill_the_rot	tilt 0 outside attack 2..8, clamped
+glass_splinters	tilt 0 outside attack 2..8, clamped
+drink_deep	tilt 0 outside attack 2..8, clamped
+buried_bottle	head 243,-442,332,-316 not wholly in the window
+buried_bottle	anatomy: ankle_n turned -88 degrees from rest (allowed -50..50)
+buried_bottle	head 439,-496,620,-302 not wholly in the window
+glass_splinters	tilt 0 outside attack 2..8, clamped
+drink_deep	tilt 0 outside attack 2..8, clamped
+buried_bottle	head 239,-539,325,-416 not wholly in the window
+buried_bottle	head 471,-555,644,-369 not wholly in the window
+death_watch	hand_n crosses the face
+death_watch	anatomy: shoulder_f at -85 degrees (allowed -75..190)
+death_watch	anatomy: shoulder_f at -178 degrees (allowed -75..190)
+death_watch	anatomy: shoulder_f at -178 degrees (allowed -75..190)
+bear_the_burden	head 264,-123,327,-37 not wholly in the window
+bear_the_burden	anatomy: ankle_n turned -52 degrees from rest (allowed -50..50)
+death_watch	anatomy: shoulder_f at -178 degrees (allowed -75..190)
+bear_the_burden	head 392,18,449,92 not wholly in the window
+bear_the_burden	anatomy: ankle_n turned -54 degrees from rest (allowed -50..50)

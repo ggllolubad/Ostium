@@ -16,7 +16,7 @@ module.exports = () => {
     one(0.62, 0.28, -1, 1.2, (M, q) => { M.arm(q(0.12, 0.4), q(0.25, 0.36), q(0.21, 0.5), 'open', true); M.arm(q(-0.02, 0.4), q(-0.14, 0.28), q(-0.13, 0.42), 'open', true); }, 9);
   } });
   Z.ding(C, B.hit, 60, [120, 268], 8);
-  const g = B.g(0.5), ar = PV.limb(C, 'hexweaver', 'n', g, 158, 2.1, { pose: {} }); ar.draw();
+  const g = B.g(0.5), ar = PV.limb(C, 'hexweaver', 'n', g, 158, 2.1, { pose: { forearm_n: 104 }, up: true }); ar.draw();
   W6.snowfall(C, 70, { seed: 6 });
   return C.svg();
 };

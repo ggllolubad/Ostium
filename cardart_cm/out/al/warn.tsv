@@ -9,3 +9,14 @@ fl_iron	foe height 764 outside 330..560
 fl_iron	foe height 720 outside 330..560
 fl_iron	foe height 753 outside 330..560
 fl_iron	foe height 753 outside 330..560
+al_hurled_pitch	f grip 34 deg off what the wrist can turn
+al_hurled_pitch	n grip 43 deg off what the wrist can turn
+al_hurled_pitch	f grip 18 deg off what the wrist can turn
+al_hurled_pitch	n grip 27 deg off what the wrist can turn
+al_hurled_pitch	f grip 18 deg off what the wrist can turn
+al_hurled_pitch	n grip 27 deg off what the wrist can turn
+fl_blast	tilt 0 outside attack 2..8, clamped
+fl_blast	anatomy: ankle_n turned -90 degrees from rest (allowed -50..50)
+fl_iron	foe height 720 outside 330..560
+fl_iron	foe height 753 outside 330..560
+fl_iron	foe height 753 outside 330..560
