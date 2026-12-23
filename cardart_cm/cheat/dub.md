@@ -8,3 +8,9 @@
   a pale line or arc on the floor passing under a lunging man = crude (left out); furrows ruled in sand = boards.
 - Hammering: the haft falls at most about 38 deg with bend 1 and len 1.36, fist 0.8 of the reach away. Her knife: measure hand_n's box first, then aim the blade from it at the page.
 - Stances used: sword just drawn, empty scabbard in the far fist; tongs and mace over a bench; open hand held over a dish; two palms on a glass; lunge spent, point in the sand; over a slope, one palm flat, knife low.
+
+# Builder LD (2026-12-23): parts_lvd.js = LV. The Duelist's present parts, for any card
+- headP / headBox (a point of his real face; never R.bbox('head')), wink, noRing + ring, held (sword or dagger through a drawn fist: give fit aimN / aimF), openGlove, pinchGlove, bloodied (wet forearm and glove), armGlow (use it, not du6 rimArm: that follows every tooth of the outline and hides the pommel), wineCup (no stones: the jewelled goblet tipped over a face = a crown), trickle (one thin run), coldBreath (torn, fading).
+- "tilt 0 ... clamped" with R.top, held or foreLight = every fist drawn twice, 5 px apart (a black fringe beside it): put rot: 2 in o.
+- Head thrown back past about 30 degrees: his ear reads as an open mouth. Tip the cup instead.
+- Blood up a sleeve: one dark sheet with short round tongues and drops; torn patches = camouflage cloth.

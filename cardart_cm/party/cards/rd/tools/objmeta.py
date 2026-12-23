@@ -38,5 +38,7 @@ for f in sorted(os.listdir(d)):
     endHi = [round(cx + ax[0] * hi, 1), round(cy + ax[1] * hi, 1)]; endLo = [round(cx + ax[0] * lo, 1), round(cy + ax[1] * lo, 1)]
     out[f[:-4]] = dict(w=w, h=h, cx=round(cx, 1), cy=round(cy, 1), left=L, right=Rr, top=top, spout=spout, fill=round(float(a.mean()), 3),
                        axis=axis, endHi=endHi, endLo=endLo, thinHi=bool(wh < wl), elong=round(float(np.sqrt(ev[-1] / max(ev[0], 1e-6))), 2))
-json.dump(out, open(os.path.join(d, 'meta.json'), 'w'), indent=0)
+T = os.path.join(d, 'meta.tmp')
+with open(T, 'w') as fh: json.dump(out, fh, indent=0)
+os.replace(T, os.path.join(d, 'meta.json'))
 print(len(out), 'objects;', sum(1 for v in out.values() if v['spout']), 'with a spout side')

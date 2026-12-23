@@ -8,7 +8,7 @@ module.exports = () => {
   T.limb5(C, M, [930, 404], [1014, 480], [1010, 392], 0.94); W.sword(C, [1010, 380], [1084, 206], { w: 12 }); M.grip([1010, 384], -67);
   const c = [744, 432]; PV.roundShield(C, c, 100, 118, 6, { t: 18, side: 1, wood: '#4c6478', lit: '#f4f8fa', seed: 5 });
   for (const [q, z, w, s] of [[[660, 378], [702, 436], 3.4, 3], [[674, 458], [722, 520], 3.6, 4], [[776, 336], [822, 400], 3.4, 5], [[782, 446], [822, 498], 3, 6]]) T.slashCut(C, q, z, w, { seed: s });
-  const o = { at: [380, 384], scale: 0.9, hide: ['rapier', 'dagger'] }, g = [566, 154], e = [720, 354], a = Math.atan2(e[1] - g[1], e[0] - g[0]) / U.D2, l = Math.hypot(e[0] - g[0], e[1] - g[1]); U.feetShadow(C, [250, 520], 588, 0.9);
+  const o = { at: [380, 384], scale: 0.9, rot: 2, hide: ['rapier', 'dagger'] }, g = [566, 154], e = [720, 354], a = Math.atan2(e[1] - g[1], e[0] - g[0]) / U.D2, l = Math.hypot(e[0] - g[0], e[1] - g[1]); U.feetShadow(C, [250, 520], 588, 0.9);
   B2.swish(C, [470, 220], 286, 286, -72, 26, 52, { op: 0.85, col: '#ffffff' }); B2.trail(C, [[556, 236], [600, 284], [636, 334], [660, 378]], 26, { col: '#ffffff', op: 1 }); B2.trail(C, [[568, 330], [604, 372], [642, 416], [674, 458]], 26, { col: '#ffffff', op: 1 });
   const R = U.fit(C, 'duelist', { torso: 20, head: -10, cape: 46, sash: 42 }, o, { n: g, f: [276, 318], aimF: 104, feet: { n: [510, 566], f: [238, 566] }, heel: { f: 18 } }); K.lit(C, () => R.draw(), { dx: 5, dy: 6, rim: '#f4f8fa' }); LV.held(C, R, 'f', 104, 124, { k: 1.05, dagger: true });
   U.rapier(C, g, a, l + 8, { k: 1.45 }); R.top(['hand_n']); T.slashCut(C, [700, 328], [744, 385], 3.8, { seed: 8, bow: 0 });

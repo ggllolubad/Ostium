@@ -9,6 +9,6 @@ module.exports = () => {
   for (const [x, y, a, k] of [[566, 586, -84, 1.15], [598, 492, -80, 0.72], [636, 424, -76, 0.42]]) D9.harePrint(C, [x, y], a, k);
   // the snare: thin twisted wire in a slack oval, a running knot at its top, its tail pegged down on the right; his hand has just drawn the loop to size: finger and thumb still hold the wire at its left
   const S = F6.wireLoop(C, [604, 440], 66, 80, [742, 536], 104); Y.grass(C, [[700, 800, 546, 546, 22, 34], [522, 566, 536, 534, 9, 46], [612, 650, 532, 536, 8, 40]], G);
-  LV.pinchGlove(C, [S.left[0] + 20, S.left[1] - 2], -6, 1.12, () => S.again()); Y.grass(C, [[-10, 520, 616, 608, 130, 70], [700, 1130, 616, 606, 110, 66]], Object.assign({ seed: 8 }, G));
+  LV.pinchGlove(C, [S.left[0] + 20, S.left[1] - 2], -6, 1.12, () => { const id = 'sw' + C.id_(), n = S.q.length - 1; C.def(`<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="1120" height="612"><path d="${smooth(S.q.slice(Math.round(n * 0.46) + 1, Math.round(n * 0.8) - 1), false)}" fill="none" stroke="#fff" stroke-width="20"/></mask>`); C.raw(`<g mask="url(#${id})">`); S.again(); C.raw('</g>'); }); Y.grass(C, [[-10, 520, 616, 608, 130, 70], [700, 1130, 616, 606, 110, 66]], Object.assign({ seed: 8 }, G));
   require('../parts_al2').zoom(C, 1.36, [604, 470], [566, 386]); return C.svg();
 };

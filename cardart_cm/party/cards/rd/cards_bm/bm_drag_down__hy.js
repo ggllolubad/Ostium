@@ -9,5 +9,5 @@ module.exports = () => { const C = hy.card('bm_drag_down', { land: [520, 220] })
   const b = BM.bill(C, [1112, 222], [500, 392], { side: -1, k: 0.98, hk: 1.4 }), h = b.heel; b.put();
   BM.foeLeg(C, M0, [408, 470], [372, 540], [318, 592], 40, 0.86); BM.foeLeg(C, M0, [440, 474], [512, 566], [420, 590], 100, 0.88);
   const M = Y.foe(C, [[400, 530], [412, 458], [440, 392], [482, 336], [516, 306]], 0.88, 1, { ...F, eyes: 'wide', seed: 5, head: 14, w: [84, 88, 90, 84, 42], wind: 0.4 }); M.arm([452, 384], [470, 480], [560, 520], 'open');
-  BM.clothPeak(C, M, [524, 366], [500, 440], h, { w: 17, hang: 54, rim: '#ffd8a0' }); b.over(BM.HORN);
+  BM.clothPeak(C, M, [524, 366], [500, 440], h, { w: 17, hang: 0, rim: '#ffd8a0' }); b.over(BM.HORN);
   const P = BM.man(C, { at: [956, 386], scale: 0.88, mirror: true, pose: { torso: -18, head: 12 }, feet: { n: [1070, 562], f: [822, 572] }, bill: b, n: 0.09, f: 0.8, lit, dx: 5, noBill: true, el: { n: -1 } }); P.put(); C.def('<clipPath id="lt"><path d="M745,-20H1140V640H745Z"/></clipPath>'); C.raw('<g clip-path="url(#lt)">'); b.put(); C.raw('</g>'); LV.top(C, P, LV.ALL); return C.svg(); };

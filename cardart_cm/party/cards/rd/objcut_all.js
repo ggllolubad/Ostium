@@ -2,7 +2,7 @@
 // NOFX=1 node rd/objcut_all.js <part> <parts> : every cut-out of float_cards (bare object), missing or failing ids are skipped.
 const fs=require('fs'),path=require('path');const {chromium}=require('playwright');const sharp=require('sharp');
 const OUT='/home/claude/ostium/build/emblem2/_objcut';
-(async()=>{const SCN=require('../float_cards');const[p,n]=process.argv.slice(2).map(Number);const ids=Object.keys(SCN).filter((k,i)=>i%n===p&&typeof SCN[k]==='function'&&!fs.existsSync(path.join(OUT,k+'.png')));
+(async()=>{const SCN=require('../float_cards');const[p,n]=process.argv.slice(2).map(Number);const only=process.env.ONLY?new Set(fs.readFileSync(process.env.ONLY,'utf8').split(/\s+/)):null;const ids=Object.keys(SCN).filter(k=>!only||only.has(k)).filter((k,i)=>i%n===p&&typeof SCN[k]==='function'&&!fs.existsSync(path.join(OUT,k+'.png')));
 const b=await chromium.launch(),pg=await b.newPage({viewport:{width:1120,height:612},deviceScaleFactor:2});let ok=0;
 for(const id of ids){try{const svg=SCN[id]();if(!/<svg/.test(svg)||!/id="kObj"/.test(svg)){console.log('NOOBJ '+id);continue;}
 await pg.setContent(`<html><body style="margin:0;background:transparent">${svg}</body></html>`);

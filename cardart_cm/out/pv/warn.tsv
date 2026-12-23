@@ -438,3 +438,4 @@ pv_sprinkle_the_line	n grip 25 deg off what the wrist can turn
 pv_sprinkle_the_line	n grip 25 deg off what the wrist can turn
 pv_sprinkle_the_line	n grip 25 deg off what the wrist can turn
 pv_set_the_pavise	anatomy: ankle_n turned -105 degrees from rest (allowed -50..50)
+pv_set_the_pavise	anatomy: ankle_n turned -105 degrees from rest (allowed -50..50)

@@ -110,3 +110,9 @@
 - Stances: from behind and above, bill out to one side (manBack: right fist at 0.93 with elR, or no hand shows) ; filing at an anvil, face down over the arm ; aiming along the bill at the frame's edge ; leaning back, hook under a plate.
 - Failed reads: notches side by side = a zigzag (sig): small, round, uneven; torn iron with a jagged crack = the same, keep the crack nearly straight. Square ice flakes = pixels. A loose shoulder plate beside a face = beetle, ball: flat, at its shoulder, on a strap. Thin parallel fingers = sticks.
 - Cracks from a point: at most 6 uneven rays, short forks, pieces moved 5 to 20 px; keep the figure dark, a pale tint makes a ghost.
+
+## Repairs of 23 Dec (parts_lvm.js, LV = builder LM)
+- Front hand: a full forearm beyond the breast (f 0.82 to 0.95 of a short visible haft), elbow below or outside. Then `LV.putWith(C, P, b, to)` or `LV.top(C, P, LV.ALL)`: fists with ink, no pale rim. `LV.solid(C, fn)` for freeArm.
+- Figures side by side: his glow first (P.put()), then the others, then `LV.calm(C, () => LV.again(C, () => P.put()), 0.4)`: nobody's halo eats a boot or a hem.
+- Files of men: `LV.rank` (bill upright before him, both arms seen) for the rear; leader = `LV.elbows(() => B7.lineMan(...))` with reach 456, hk 1.2, f 0.93.
+- Duelist's far hand: low behind him (hips + [110, -45]); folded up at the shoulder its elbow plate reads as a second fist.

@@ -7,4 +7,4 @@ module.exports = () => { const C = hy.card('bm_ease_their_burden', { land: [500,
   const b = BM.bill(C, [846, 900], [840, 20], { side: 1, k: 1.22, hk: 1.3, clean: true });
   const P = BM.man(C, { at: [668, 636], scale: 1.24, mirror: true, pose: { torso: 0, head: 12 }, bill: b, n: b.haft(0.5), f: h, open: { f: 150 }, lit, dx: 5, noBill: true, el: { n: 1, f: 1 } }); orac(); P.put(); LV.calm(C, () => LV.again(C, orac), 0.4); LV.calm(C, () => LV.again(C, () => P.put()), 0.5); b.put(); LV.top(C, P, ['arm_n', 'spaulder', 'fist_n']);
   const c = P.S.f; LV.mantle(C, h, c, { lit });
-  BM.litUp(C, () => require('../parts_or2').palm(C, [h[0] + 12, h[1] + 2], 158, 1.3, { skin: '#6a4a30', spread: 0.34, curl: 0.02, flip: true }), { dx: 3, dy: 4, rim: lit, k: 1.1 }); return C.svg(); };
+  LV.calm(C, () => LV.solid(C, () => require('../parts_or2').palm(C, [h[0] + 12, h[1] + 2], 158, 1.3, { skin: '#6a4a30', spread: 0.34, curl: 0.02, flip: true })), 0.1); return C.svg(); };

@@ -527,3 +527,27 @@ du_telltale	head 454,117,783,663 not wholly in the window
 du_telltale	forearm_n crosses the face
 du_telltale	head 454,117,783,663 not wholly in the window
 du_bowl_passed_round	head 87,37,411,686 not wholly in the window
+du_duellists_eye	head 137,25,852,1209 not wholly in the window
+du_bowl_passed_round	head 87,37,411,686 not wholly in the window
+du_full_letting	anatomy: ankle_f turned -55 degrees from rest (allowed -50..50)
+du_telltale	head 454,117,783,663 not wholly in the window
+du_sighting_cut	head 194,85,569,738 not wholly in the window
+du_sighting_cut	forearm_n crosses the face
+du_quick_hands	tilt 0 outside attack 2..8, clamped
+du_quick_hands	forearm_n crosses the face
+du_red_hands	tilt 0 outside attack 2..8, clamped
+du_red_hands	head 524,191,696,582 not wholly in the window
+du_measure_the_neck	head 103,127,470,674 not wholly in the window
+du_measure_the_neck	forearm_n crosses the face
+du_in_the_wake	tilt 0 outside attack 2..8, clamped
+du_red_hands	tilt 0 outside attack 2..8, clamped
+du_red_hands	head 524,191,696,582 not wholly in the window
+du_bowl_passed_round	head 87,37,411,686 not wholly in the window
+du_red_hands	head 524,191,696,582 not wholly in the window
+du_red_hands	forearm_n crosses the face
+du_full_letting	anatomy: ankle_f turned -55 degrees from rest (allowed -50..50)
+du_oath_of_the_salle	anatomy: hip_n at 141 degrees (allowed -65..140)
+du_the_bowl_runs_over	forearm_n crosses the face
+du_the_bowl_runs_over	forearm_n crosses the face
+du_red_hands	head 488,191,660,582 not wholly in the window
+du_full_letting	anatomy: ankle_f turned -55 degrees from rest (allowed -50..50)

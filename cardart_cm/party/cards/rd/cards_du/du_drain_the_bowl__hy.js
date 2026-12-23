@@ -6,7 +6,7 @@ module.exports = () => {
   const C = hy.card('du_drain_the_bowl', { land: [660, 300] }), L = [560, 60], lit = '#ffd8a0'; F6.barberPlain(C);
   const M = Y.foe(C, [[978, 604], [970, 500], [948, 400], [910, 306], [872, 250]], 0.92, -1, { L, lit, eyes: 'wide', seed: 6, head: 0, rimW: 4, glow: 0.12, wind: 0.2 });
   F3.handUp(C, M, [944, 340], [1026, 392], [1034, 300], { flip: true });
-  const o = { at: [378, 356], scale: 0.96, hide: ['rapier', 'dagger'] }, bc = [606, 318], bf = [506, 340], bk = [238, 246];
+  const o = { at: [378, 356], scale: 0.96, rot: 2, hide: ['rapier', 'dagger'] }, bc = [606, 318], bf = [506, 340], bk = [238, 246];
   F6.foeSword(C, M, [896, 340], [766, 252], [640, 166], -138, 232, 13);
   U.feetShadow(C, [252, 500], 602); const R = U.fit(C, 'duelist', { torso: 8, head: 4, cape: 36, sash: 24 }, o, { n: bf, f: bk, aimF: -64, feet: { n: [504, 572], f: [250, 572] } }); F6.him(C, R, { dx: 5, dy: 5, rim: '#ffd8a0' });
   LV.held(C, R, 'f', -64, 224, { w: 7.6, k: 1.02, wet: [0.56, 0.98] });

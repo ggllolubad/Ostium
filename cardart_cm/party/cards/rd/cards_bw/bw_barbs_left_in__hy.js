@@ -1,7 +1,7 @@
 'use strict';
 // Wrench (helper D, 2026-12-22, second version). A path among willows, late gold light. The foe had closed with him and his barbed forearm went into its shoulder -> he wrenches the arm up and back out of it: the cloak comes with the barbs, dragged out in long folds -> one barb is snapping between them, two have broken off already and stay in.
 // Anchor: the snapping barb. He is at the right. Layers: path -> foe -> its dragged cloth -> him -> barbs, their points through the cloth -> the snapping one -> broken ones in the shoulder, blood.
-const K = require('../r2kit'), V = require('../parts_lvb'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), Z = require('../parts_bw8'), B3 = require('../parts_bw3'), G = require('../parts_grip'), F3 = require('../parts_fix3'), F2 = require('../parts_fix2'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), V = require('../parts_lvb'), VB = V, PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), Z = require('../parts_bw8'), B3 = require('../parts_bw3'), G = require('../parts_grip'), F3 = require('../parts_fix3'), F2 = require('../parts_fix2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('bw_barbs_left_in', { land: [560, 270] }), L = [600, 120], lit = '#f4e4a8'; F2.quietly(C, () => Z.willowPath(C, { v: [470, 292], soft: 1.6, trees: [[-2.6, 322, 3], [2.5, 318, 4], [2.6, 352, 8]] }), /#3c4c30|stroke="(#2c4438|#ffffff)"[^>]*opacity="0.6"/);
   const M = Y.foe(C, [[262, 700], [262, 590], [268, 480], [256, 384], [238, 338]], 1.14, 1, { L, lit, eyes: 'wide', seed: 6, head: -14, rimW: 4.4 });
@@ -13,7 +13,7 @@ module.exports = () => {
   for (const [t, l] of [[0.86, 116], [0.5, 120]]) W.ironSpike(C, Q(t, 22), an, l, 13, { lx: -1, lit: '#fff4d0' });
   // the cloth: one wide sheet of the cloak, torn out of its shoulder, spitted on the two barbs that still hold; their points come out through it
   // its own second arm, thrown out below the strip, the hand open
-  M.arm([316, 508], [424, 566], [510, 486], 'open'); F3.rent(C, M, [318, 470], 40, 62, { seed: 5, a: -14 });
+  M.arm([316, 508], [424, 566], [510, 486], 'open'); VB.rent(C, M, [318, 470], 40, 60, { seed: 5, a: -14 });
   { const U = Z.dir(an), V = Q(1, 0), Vv = [V[0] - Q(0, 0)[0], V[1] - Q(0, 0)[1]], vl = Math.hypot(...Vv), v1 = [Vv[0] / vl, Vv[1] / vl], hole = (t, x) => { const q = Q(t, 22); return [q[0] + U[0] * x, q[1] + U[1] * x]; }, h1 = hole(0.86, 56), h2 = hole(0.5, 58), a1 = [h1[0] + v1[0] * 40 - U[0] * 22, h1[1] + v1[1] * 40 - U[1] * 22], b1 = [h2[0] - v1[0] * 36 - U[0] * 20, h2[1] - v1[1] * 36 - U[1] * 20];
     const mid = [(h1[0] + h2[0]) / 2 - U[0] * 20, (h1[1] + h2[1]) / 2 - U[1] * 20]; void a1; void b1; F2.clothStrip(C, M, [318, 440], mid, { w2: Math.hypot(h1[0] - h2[0], h1[1] - h2[1]) + 44, seed: 4 });
     for (const [t, x, l] of [[0.86, 56, 116], [0.5, 58, 120]]) { const p = hole(t, x), nn = [-U[1], U[0]], tp = hole(t, l); C.raw(`<ellipse cx="${p[0]}" cy="${p[1]}" rx="11" ry="7" transform="rotate(${an + 90} ${p[0]} ${p[1]})" fill="#050302" stroke="${M.rim}" stroke-width="2.6"/>`); F3.clip(C, F3.PL([[p[0] + nn[0] * 30, p[1] + nn[1] * 30], [p[0] - nn[0] * 30, p[1] - nn[1] * 30], [tp[0] - nn[0] * 30 + U[0] * 20, tp[1] - nn[1] * 30 + U[1] * 20], [tp[0] + nn[0] * 30 + U[0] * 20, tp[1] + nn[1] * 30 + U[1] * 20]]), () => W.ironSpike(C, Q(t, 22), an, l, 13, { lx: -1, lit: '#fff4d0', wet: 0.18 })); } }
