@@ -1,7 +1,7 @@
 'use strict';
 // The Sixfold Ring (EE, 2026-12-23). A round baptistery by night, seen from its gallery. Six tall candle stands in a ring, five already burning, each with another course; he puts his finger to the sixth wick and it takes his own ->
 // the foe in the middle is lit, and touched, from six sides. No lines between them (no wheel). Everything on one floor plan. Layers: hall -> far stands -> foe -> near stands -> him, finger, sixth flame.
-const X = require('../parts_el17'), { E9, K, A, PV, M, E4, E5, E6, V3, hy, G, foe7, him7, solid, SOFT, PL } = X;
+const N = require('../parts_el24'), X = require('../parts_el17'), { E9, K, A, PV, M, E4, E5, E6, V3, hy, G, foe7, him7, solid, SOFT, PL } = X;
 module.exports = (course = 'fire') => {
   const C = hy.card('el_sixfold_ring', { land: [640, 220], course }), i0 = M.COURSES.indexOf(course), CS = Array.from({ length: 6 }, (_, k) => M.COURSES[(i0 + k) % 6]), c = X.roundBaptistery(C, { v: [640, -388] }), R = 1.92, HT = 1.22;
   // 0 = the sixth, his; then round the ring
@@ -13,7 +13,7 @@ module.exports = (course = 'fire') => {
   X.contact(C, mid, 0.62);
   const F = foe7(C, c, [0, c.zc], { L: [640, 200], lit: '#fff0d8', glow: 0.3, bend: [0, 4, 10, 20, 24], dy: [0, 0, 2, 6, 8], face: -1, head: -4, eyes: 'wide', seed: 5, near: { sh: [6, -286], el: [-72, -250], wr: [-90, -334], hand: 'open' } }); F.axe([44, -282], [112, -262], [136, -344], -78, 92, 60, -1, 64);
   // lit from six sides: each course catches where its own flame can see him
-  const spots = [[15, 0.6, 24], [21, 0.8, 17], [22, -0.25, 15], [15.5, -0.76, 18], [7.5, -0.6, 21], [5, 0.45, 22]]; spots.forEach(([a, b, r], i) => { const h = F.at(a, b); solid(C, F, () => CS[i] === 'toxin' ? X.splot17(C, h, r * (i ? 0.95 : 1.2), { seed: 3 + i }) : X.hit11(C, CS[i], h, r * (i ? 1 : 1.35), { dir: [b > 0 ? 1 : -1, 0.1], seed: 3 + i, avoid: F.keep(26) })); }); F.eyes();
+  const spots = [[15, 0.6, 24], [21, 0.8, 17], [22, -0.25, 15], [15.5, -0.76, 18], [7.5, -0.6, 21], [5, 0.45, 22]]; spots.forEach(([a, b, r], i) => { const h = F.at(a, b); solid(C, F, () => CS[i] === 'toxin' ? N.slime24(C, h, r * (i ? 1.2 : 1.35), { seed: 3 + i, h: 0.5, a: i % 2 ? -8 : 8, flip: i % 2 ? -1 : 1, drops: 10, runs: i ? N.RUNS_S : undefined })   /* EV1: no lips */ : X.hit11(C, CS[i], h, r * (i ? 1 : 1.35), { dir: [b > 0 ? 1 : -1, 0.1], seed: 3 + i, avoid: F.keep(26) })); }); F.eyes();
   for (const q of T.filter(q => q.z <= c.zc && q.i).sort((a, b) => b.z - a.z)) flame(q, stand(q));
   // his stand is the lowest: hand and cuff stay under the foot of the stand behind
   const S0 = stand(T[0]), z = 6.0, k = c.s(z) * 1.8 / 606, pm = c.P(-2.02, 0, z), a = 4, kh = 0.33, H0 = X.point17(C, [0, 0], a, kh, course), wr = [S0.wick[0] - 7 - H0.tip[0], S0.wick[1] - 2 - H0.tip[1]];

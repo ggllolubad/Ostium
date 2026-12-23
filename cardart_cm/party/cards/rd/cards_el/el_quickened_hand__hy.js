@@ -1,7 +1,8 @@
 'use strict';
 // Quickening (EE, 2026-12-23; replaces the old gear). A writing slope by one candle, very close. His hand drives the quill along the line so fast that it stands in the air four times over, each older one fainter -> under each the
 // stroke it wrote is still wet with the course -> finished pages fly off the slope. Layers: panelling -> pages in the air -> slope, sheet -> script -> three after-hands, oldest first -> the hand, its sleeve out of the frame.
-const X = require('../parts_el11'), { E9, A, PV, M, E, E5, V3, hy, G, P, ln, rect, PL, SOFT, INK, mix, rng, smooth, grad, clip, len, lerp } = X;
+const N24 = require('../parts_el24'), X = require('../parts_el11'), {   // EV1: in the lightning version the letters themselves glow
+  E9, A, PV, M, E, E5, V3, hy, G, P, ln, rect, PL, SOFT, INK, mix, rng, smooth, grad, clip, len, lerp } = X;
 module.exports = (course = 'fire') => {
   const C = hy.card('el_quickened_hand', { land: [520, 380], course }), cl = M.CC[course][3], cd = [1030, 288], n = X.studyNook(C, { L: [cd[0], cd[1] - 140] }), r = rng(6);
   // the shelf-top behind the slope: candle, ink
@@ -20,7 +21,7 @@ module.exports = (course = 'fire') => {
   const base = x => { const c = N.map(p => p[0]); let i = Math.max(0, Math.min(2, c.findIndex(v => v > x) - 1)); if (x > c[2]) i = 2; const t = (x - c[i]) / (c[i + 1] - c[i]); return N[i][1] + (N[i + 1][1] - N[i][1]) * t; };
   for (const [i, p] of N.entries()) { const last = i === 3, H = X.penHand(C, p, k, course, { seed: 4 + i, light: last ? 0.8 : 0.5, a: [-6, -3, -5, 0][i] });
     if (last) X.wetScript(C, course, X.cursive(88, 655, base, 33, { seed: 14, gap: 0.3, wide: 1.55 }), 8, { seed: 5, live: [] });;
-    if (last && course !== 'water' && course !== 'toxin') for (const [i, x] of [120, 164, 228, 300, 352, 420, 478, 540, 592, 634].entries()) M.lick(C, course, [x, base(x) - [8, 2, 12, 4, 0, 10, 2, 8, 0, 6][i]], [40, 30, 52, 36, 58, 42, 62, 46, 56, 40][i] * (course === 'void' ? 0.6 : course === 'frost' ? 0.8 : 1.05), { seed: 5 + i });
+    if (last && course === 'lightning') N24.liveScript24(C, X.cursive(88, 655, base, 33, { seed: 14, gap: 0.3, wide: 1.55 }), { seed: 5 }); else if (last && course !== 'water' && course !== 'toxin') for (const [i, x] of [120, 164, 228, 300, 352, 420, 478, 540, 592, 634].entries()) M.lick(C, course, [x, base(x) - [8, 2, 12, 4, 0, 10, 2, 8, 0, 6][i]], [40, 30, 52, 36, 58, 42, 62, 46, 56, 40][i] * (course === 'void' ? 0.6 : course === 'frost' ? 0.8 : 1.05), { seed: 5 + i });
     if (last) { H.draw(); H.sleeve([1190, 560]); } else { const id = 'gh' + C.id_(); C.def(`<linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${p[0] + 40}" y1="0" x2="${p[0] + 250}" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="${id}" maskUnits="userSpaceOnUse" x="-60" y="-60" width="1240" height="740"><rect x="-60" y="-60" width="1240" height="740" fill="url(#${id}g)"/></mask>`); C.raw(`<g mask="url(#${id})" opacity="${[0.42, 0.6, 0.78][i]}">`); H.draw(); C.raw('</g>'); } }
   X.flySheet(C, course, [124, 560], 210, 150, -13, { curl: 0.26, seed: 12, live: 4 });
   return C.svg();

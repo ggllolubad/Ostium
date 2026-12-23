@@ -14,13 +14,14 @@ module.exports = () => {
   // the stick, bound to the upper arm, its notched edge up, its long end standing free past the elbow
   const an = 9 * Math.PI / 180, L = 352, bd = q(0.62, -0.12), st = [bd[0] - Math.cos(an) * 74, bd[1] - Math.sin(an) * 74], en = [st[0] + Math.cos(an) * L, st[1] + Math.sin(an) * L];
   C.raw(`<path d="M${q(0.45, 0.4).join()}L${q(1.0, 0.1).join()}" stroke="#000" stroke-width="26" opacity="0.4" filter="url(#soft)"/>`);
-  const nt = [[0.43, 26, 0.5], [0.6, 24, 0.44], [0.685, 17, 0.3], [0.75, 27, 0.52], [0.86, 19, 0.36], [0.93, 23, 0.46]], P0 = N.tallyRod(C, en, st, 48, nt.map(([t, z, d]) => [1 - t, z, d]), 5), P = (t, o) => P0(1 - t, o);
+
   const HZ = require('../parts_hxz');
+  // her debt: a piece of split hazel with its bark on, four cuts of four different years, no row of teeth
+  HZ.hazelTally(C, [st[0], st[1] + 4], [en[0] + 6, en[1] - 6], 46, [[0.425, 'nick', true], [0.55, 'cross'], [0.75, 'cross'], [0.86, 'nick']], { bend: -13 });
   HZ.underShawl(C, R, [[92, -46], [100, -16], [86, 20], [58, 58], [28, 92], [-10, 110]].map(p => [sh[0] + p[0], sh[1] + p[1]]), arm, s, { dx: -6, dy: 4, rim: lit }, { into: [-0.82, -0.57], deep: 62, ext: 6, w: 7, top: [0.3, 1.0], both: 1.1 });
   // it has opened again: the linen drenched, the blood on its way along the stick, notch by notch, and off its end
   HZ.linenTurns(C, q, [[0.42, 0.53, 0.05], [0.63, 0.74, -0.06], [0.52, 0.65, 0.03]], { s, soaks: [[0.66, 0.05, 30, 25], [0.5, 0.45, 15, 12]], bump: [-0.1, 0.34] });
-  // only the newest notch, close by the bandage, is wet: one soaked patch in the wood between linen and notch; the older notches are dry wood. Nothing falls on the forearm: the drops come off the linen at the elbow
-  { const [t, z, d] = nt[0], e = z / L, c = P(t - 0.045, 0.1); for (const [rx, ry, col, op] of [[30, 17, '#6c2414', 0.5], [19, 11, '#7a150e', 0.8]]) C.raw(`<path d="${N.blob(PV.rng11(7), c, rx, ry, 14, 0.2)}" fill="${col}" opacity="${op}" filter="url(#soft)"/>`); C.raw(`<path d="${N.S([P(t - e * 0.36, 0.84), P(t - e * 0.06, 1.02 - 2 * d), P(t + e * 0.4, 0.84), P(t + e * 0.16, 0.5), P(t - e * 0.06, -0.12), P(t - e * 0.22, 0.4)], 0.5)}" fill="#7a150e"/>`); H.line(C, [P(t, 1.12 - 2 * d), P(t + e * 0.24, 0.74)], 1.5, '#d8705c', 0.6); }
+  // the newest cut, close by the bandage, is dark; the wood is dry; the drops come off the linen at the elbow
   { const g = q(0.7, 1.02); Z.trickle(C, [[g[0], g[1] - 5], [g[0] + 1, g[1] + 8], [g[0] - 1, g[1] + 20]], 5.6, 50, { bead: true }); H.bloodDrop(C, [g[0], g[1] + 44], 3.6); }
   PV.flipCard(C); return C.svg();
 };

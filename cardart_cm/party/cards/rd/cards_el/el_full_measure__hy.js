@@ -4,6 +4,7 @@
 // Layers: house -> foe -> bench -> measure -> level matter -> him -> board -> hands -> heap -> fall -> hits.
 const P = require('../parts_el10'), { K, A, PV, M, E, E4, E5, E6, hy, f, smooth, lerp, clip } = P;
 const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
+const N25 = require('../parts_el25'); // EV2, 23 Dec: the courses' effects in single versions
 module.exports = (course = 'fire') => {
   const C = hy.card('el_full_measure', { land: [650, 330], course }), cl = M.CC[course][3], c = P.weighHouse(C, { v: [560, 158], H: 1.85 }), run = course !== 'frost' && course !== 'fire';
   P.bench8(C, c, { x0: -0.42, x1: 0.6, z0: 1.72, z1: 2.5 });
@@ -15,7 +16,8 @@ module.exports = (course = 'fire') => {
   m.draw({ near: false }); P.plank(C, a, e, 25, { seed: 5, col: '#b48a58' });
   m.top('f', ['hand']); m.top('n'); m.eye(); m.veins('n', course, 0.7);
   const h = F.at(18.4, 0.72); F.solid(() => T18(C, course, F, h, 58, () => P.take10(C, course, F, [h[0] + 10, h[1] + 100], 56, { seed: 6 }), { bolt: false }));
-  if (run) F.solid(() => P.stream10(C, course, [q(-44, 24), q(30, 6), q(98, -6), q(150, 10), [h[0] - 40, h[1] - 6], h], 40, { seed: 6, w0: 0.45, end: 0.75, down: 0.8 }));
+  if (course === 'toxin') F.solid(() => N25.slime25(C, 'toxin', [q(104, -2), q(136, -4), [h[0] - 44, h[1] - 28], [h[0], h[1] - 4]], 44, { seed: 6, root: 0.4, split: 0.36, sag: 0.3, extra: smooth([[-86, 12], [-56, 8], [-24, -2], [10, -4], [40, -15], [74, -19], [104, -22], [128, -14], [126, 8], [106, 12], [92, 8], [74, 17], [44, 24], [0, 27], [-46, 24], [-78, 18]].map(v => q(...v)), true, 0.8) + N25.drip25(q(90, 12), 44, 4.6, () => 0.3) + N25.drip25(q(58, 22), 20, 3.4, () => 0.6) + N25.drip25(q(110, 10), 70, 4, () => 0.6) }));
+  else if (run) F.solid(() => P.stream10(C, course, [q(-44, 24), q(30, 6), q(98, -6), q(150, 10), [h[0] - 40, h[1] - 6], h], 40, { seed: 6, w0: 0.45, end: 0.75, down: 0.8 }));
   else if (course === 'fire') F.solid(() => P.fire10(C, [q(-46, 6), q(20, -14), q(84, -26), q(142, -24), [h[0] - 40, h[1] - 34], [h[0] + 6, h[1] - 8]], [q(-58, 26), q(20, 36), q(92, 28), q(132, 36), [h[0] - 48, h[1] + 24], [h[0] - 4, h[1] + 24]], { seed: 6, lick: 32, n: 9, to: 0.8 }));
   else F.solid(() => { P.pour8(C, course, [q(30, -10), q(80, -34), q(140, -36), [h[0] - 40, h[1] - 34], [h[0] + 10, h[1] - 6]], [q(-58, 20), q(20, 37), q(92, 28), q(136, 38), [h[0] - 50, h[1] + 22], [h[0] - 2, h[1] + 26]], { k: 0.8, seed: 6, soft: 0.02, tear: 0.2 }); P.tops8(C, course, [[64, 4, 40], [92, -10, 42], [24, 14, 36], [104, 8, 40]].map(([x, y, z]) => [...q(x, y), z]), { seed: 5 }); });
   F.solid(() => P.hit10(C, course, h, 58, { dir: [1, 0.2], seed: 5, avoid: F.keep(70) }));
