@@ -13,7 +13,6 @@ const ANIM := {"sweeper": "sweep", "novice": "walk", "pilgrim": "walk", "porter"
 const BASE := {   # each one's bearing, in bone degrees (negative bows a left-facing figure forward)
 	"crone": {"torso": -1.0},   # drawn bent since 2026-12-23
 	"beggar": {"torso": -5.0, "head": 3.0, "upperarm_n": 4.0},
-	"digger": {"torso": -4.0},
 	"sweeper": {"torso": -2.0, "head": -2.0},
 	"porter": {"torso": -3.0},
 }
