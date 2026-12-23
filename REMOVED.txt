@@ -1,9 +1,0 @@
-assets/art/rigs_li/gas_burner/29_forearm_n.webp
-assets/art/rigs_li/gas_burner/29_forearm_n_s.webp
-assets/art/rigs_li/gas_burner/30_forearm_n.webp
-assets/art/rigs_li/gas_burner/30_forearm_n_s.webp
-assets/art/rigs_li/gas_burner/31_hand_n.webp
-assets/art/rigs_li/gas_burner/31_hand_n_s.webp
-assets/art/rigs_li/gas_burner/32_hand_f.webp
-assets/art/rigs_li/gas_burner/32_hand_f_s.webp
-assets/art/rigs_li/gas_miner/hand_n_rim.webp
