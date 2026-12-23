@@ -29,7 +29,7 @@ Ranks: 1 is the front. Elites of scale 2.3 and up, and every ruler, take 2 ranks
 | Recanter (`recanter`) (new) | Foe | Afflicter | 2-3 | Tips the candle: black wax runs onto a hero and lights. The Confessor's summon. | On hit: shuffles back one rank, afraid to arrive. | Res fire; weak water |
 | Belfry Bats (`belfry_bats`) (new) | Foe | Attacker | 3-4 | A swarm: the swirl dives through the back rank and the bites spread Hollow Flame. | None | Res fire, void; weak physical |
 | The Familiar (`familiar`) (new) | Foe | Attacker | 1-2 | A rearing butt knocks a hero back a rank and sets Hollow Flame. | None | Res fire; weak water |
-| Faggot-Bearer (`faggot_bearer`) (new) | Foe | Defender | 1-2 | Tips the burning top bundles onto a hero; the stack on his back shields the foe behind him. | On hit: a melee attacker catches 1 Burn from the load. | Res fire; weak water |
+| Pyre-Bearer (`faggot_bearer`) (new) | Foe | Defender | 1-2 | Tips the burning top bundles onto a hero; the stack on his back shields the foe behind him. | On hit: a melee attacker catches 1 Burn from the load. | Res fire; weak water |
 | The Scold (`scold`) (new) | Foe | Afflicter | 2 | A choked cry through the mask: black flame bursts from the slot over a hero (Hollow Flame and stress). | On death: he finally says it; every hero sheds some stress. | Res fire, void; weak water |
 | Ash Pardoner (`ash_pardoner`) (new) | Foe | Support | 3-4 | Sells a pardon: lifts Hex, Mark or a course from an ally; flings a pinch of saint's ash that burns black in a hero's face. | None | Res fire; weak water |
 | Charred Destrier (`charred_destrier`) (new) | Foe | Attacker | 1 | Rears and strikes down with both forehooves; it knows the way to the stake, so it charges the hero with the most Hollow Flame. | None | Res fire, void; weak water |
@@ -63,14 +63,14 @@ Stress dealers among the 12 foes: Ash Penitent, Censer Deacon, The Scold.
 | F3 | `pyre_crypt` | Pyre Knight, Candle Wraith, Candle Wraith | Wraiths relight; water them or kill them twice. |
 | F4 | `pyre_nave` | Pyre Knight, The Scold, Censer Deacon | A guarded stress engine; reach rank 3. |
 | F5 | `pyre_stake` | Charred Destrier, The Familiar, Recanter | The Familiar knocks a hero back into the Recanter's wax. |
-| F6 | `pyre_crypt` | Faggot-Bearer, Ash Pardoner, Belfry Bats | The pardoner lifts your Hex and Mark; kill him first. |
+| F6 | `pyre_crypt` | Pyre-Bearer, Ash Pardoner, Belfry Bats | The pardoner lifts your Hex and Mark; kill him first. |
 | F7 | `pyre_nave` | The Scold, Recanter, Ash Pardoner, Belfry Bats | Four small fires; cleanse or race. |
-| F8 | `pyre_stake` | Faggot-Bearer, Cinder Hound, Belfry Bats | The bearer shields the hound; melee pays a Burn toll. |
+| F8 | `pyre_stake` | Pyre-Bearer, Cinder Hound, Belfry Bats | The bearer shields the hound; melee pays a Burn toll. |
 | E1 | `pyre_crypt` | Pyre Knight, The Unburnt Inquisitor, The Scold | The tribunal: the accused is Marked and burned; fire does nothing to him. |
 | E2 | `pyre_stake` | Pyre Seraph (1-2), Candle Wraith | Kill it with Ward up: its death scatters Hollow Flame. |
 | E3 | `pyre_crypt` | The Questioner, Recanter, Ash Pardoner | Every round adds an iron; burst him early. |
 | E4 | `pyre_nave` | Ash Penitent, The Bellows Sister, Censer Deacon | She heats every flame, the company's too; a fire build can ride her pumps. |
-| R1 | `pyre_boss` | Faggot-Bearer, Censer Deacon, The Saint Unending (3-4) | Feed the race or cleanse it; the bearer and deacon keep her burning. |
+| R1 | `pyre_boss` | Pyre-Bearer, Censer Deacon, The Saint Unending (3-4) | Feed the race or cleanse it; the bearer and deacon keep her burning. |
 | R2 | `pyre_stake` | The Iron Bull (1-2), The Familiar | Water resets its heat; the Familiar disrupts the ranks. |
 | R3 | `pyre_nave` | Pyre Knight, (empty), The Confessor (3-4) | Rank 2 fills with Recanters; buffs are spent, not stored. |
 

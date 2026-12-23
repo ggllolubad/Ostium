@@ -1,0 +1,253 @@
+figure	world	tier	form	material	construction	detail	character	finish	cap	grade	fault
+ship_breaker	coast	foe	0	0	-1	+1	0	0		B+	Hand clenched at the chest has no arm leading to it; it sits among straps in mid-torso
+eelkin	drowned	foe	-1	-1	-1	-1	0	0		C	Six clumped jointed tube legs and a lumpy rear shell; the body does not join up and reads as an insect, not eel-kin
+vessel__whole	hero	hero	-1	0	-1	0	0	0		B	Near sleeve is an empty slab and the hands grow out of the drapery with no arms behind them
+frost_selkie	fleet	elite	-1	0	0	0	0	0		B+	Bent leg is a straight tube with no knee or calf
+ephemeris_clerk	spire	foe	0	-1	0	0	0	-1		B	Fanned pages are as thick as planks, and the pale face breaks into unreadable patches
+bulwark__thornguard	hero	hero	0	0	0	0	0	0		A-	
+pump_mule	baths	foe	-1	-1	0	0	0	0		B	Legs are thin tubes with peg joints and the bare pink hide is smooth plastic; reads half pig
+ice_eel	fleet	foe	-1	0	0	0	0	0		B+	Neck is one even tube from jaw to floor with no swell of muscle
+lantern_cow	coast	foe	-1	0	0	0	0	-1		B	Hard black shadow slabs on neck, blanket and rump, thick posts for legs
+road_warden	hive	foe	0	0	0	0	0	-1		B+	Figure is so dark that face, coat and hands merge into one block
+billman__hookman	hero	hero	0	0	0	0	0	0		A-	
+hexweaver__pactbound	hero	hero	0	0	-1	0	+1	0		B+	Raised knife arm comes from behind the head with no shoulder
+starless_eye	silence	foe	-1	0	0	-1	0	0		B	Torn trail behind the ball is one flat black shape
+harpy_matron	coast	elite	-1	0	-1	0	0	0		B	Neck joins the chest as a separate cut piece; crown points float free above the band
+automaton_tender	foundry	foe	0	0	0	0	0	0		A-	
+oracle	hero	hero	-1	0	0	0	0	0		B+	Robe is a flat upright slab; no body, hip or knee under it
+the_shrouds	fleet	boss	-1	0	-1	0	0	0	D cut-off	D	CONTENT bodies hang from yard and ratlines, one head-down with a noose, and read as hanged men; two pairs of legs are cut off flat above the yard and the ropes end in air
+pursuivant__pyrewarden	hero	hero	0	0	0	0	0	0		A-	
+gas_miner	pits	foe	0	-1	0	0	0	0		B+	Bared belly is banded like wrapped cloth, not skin over gas
+fleet_marine	fleet	foe	0	0	0	0	0	-1		B+	Clean thin line and smooth uniform look newer than its neighbours; shako and musket are 1800s, not 1500s
+jotun_thane	rime	elite	-1	0	-1	+1	0	0		B	Frozen near arm is a slab that ends in a small burnt hand which does not fit its wrist
+lantern_gnats	mire	foe	0	0	0	-1	0	0		B+	Swarm is one speck stamped many times; no gnat is drawn large enough to see
+icewed_captain	fleet	elite	0	-1	0	0	+1	0		B+	Face and hat are see-through at the front, so the head washes out
+slag_slave	foundry	foe	0	0	0	0	0	-1	D slavery	D	CONTENT bare man in head cage chained at the neck, named Slag Slave: reads as slavery
+cragsman	coast	foe	-1	0	-2	0	0	0		C	He sits in mid-air: rope is cut off above, passes behind him and holds no weight
+bog_troll	mire	elite	-1	0	-1	0	0	-1		B-	Small flat face is pasted on the far arm, with no neck or shoulders to carry it
+tinker	hive	foe	0	0	0	+1	0	-1		A-	Lower legs drop into plain dark shapes
+frog_catcher	mire	foe	-1	0	0	0	0	-2		C	Whole figure is soft and blurred, no ink line; sack has smeared edges
+college_tortoise	spire	foe	-1	0	0	0	0	-1		B	White scratched years sit on the shell like a sticker; head is a grey lump
+stilled_college	spire	boss	-1	0	0	0	+1	-1	B repeat	B	The same gowned scholar is stamped about twenty times; the heap behind is a flat dark cone
+bronze_automaton	foundry	foe	0	0	-1	0	0	0		B+	Far arm is a loose hand below the chest with no forearm
+lemming_drift	silence	foe	-1	-1	0	0	-1	-1	B repeat	C	One round-backed animal stamped sixty times; reads as sheep or piglets, not lemmings
+dray_horse	foundry	elite	0	0	0	0	+1	0		A	
+glacier_wolverine	rime	foe	-1	-1	0	0	0	-1		B-	Fur on the back is a visibly tiled texture with flat pale tufts laid over it
+mantis_duelist	hive	elite	0	0	0	0	+1	0		A	
+silent_singers	silence	foe	-1	-1	0	0	+1	0		B	Furs carry a cloud-noise blotch instead of hair, and legs are equal tubes
+drum_seer	silence	elite	-1	-1	-1	+1	0	0		B-	Robe is a cloud-noise bell, no fur; far boot pushes through the snow edge
+fissure_worm	rime	foe	0	-1	0	0	0	0		B+	Skin is plain cloud noise between the rings
+bloated	drowned	foe	-1	-1	-1	0	0	0		B-	Belly is a separate egg slung in front, not part of the body; dark ringed hole on the back reads as an eye
+walrus_brute	fleet	foe	-1	0	0	0	0	-1		B	Body is a smooth cone with one stump flipper; no shoulders
+duelist__bladedancer	hero	hero	0	0	0	0	0	0		A-	
+gravedigger	barrow	foe	0	0	0	0	0	0		A-	
+leech_barber	mire	foe	-1	0	0	0	0	0		B+	Sleeves are square boxes telescoped over thin forearms
+ore_hauler	rime	foe	-1	0	0	0	0	-1	D slavery	D	CONTENT bare stooped man chained by a chain from the waist to an ore sledge, named as a thrall: reads as slavery; arms and legs are also plain tubes
+clock_sentry	spire	foe	0	0	0	0	0	0		A-	
+mother_of_brine	drowned	boss	-1	-1	0	0	0	-1	B eye	B-	Dark ringed hole on the upper arm reads as an eye; skin is cloud noise, neck is stacked rings; wet shift over large breasts is borderline CONTENT
+dead_cart	barrow	boss	0	0	0	+1	0	-1		B+	Body heap has a black empty hollow in its middle, so the pile looks like a cave
+elementalist	hero	hero	0	0	0	0	0	0		A-	
+nail_wife	foundry	foe	-1	0	0	0	+1	0		B+	Skirt balloons forward in a round bag with no legs under it
+guild_warden	foundry	foe	-1	0	0	0	0	0		B+	Torso and skirt are one straight box; upper arm is a flat panel
+drowned_merchant	coast	foe	0	0	-1	0	0	0		B+	Far boot stands alone with no leg between it and the coat
+alchemist__transmuter	hero	hero	0	0	0	0	0	0		A-	
+strand_wife	coast	elite	-1	0	-1	0	+1	0		B	Near thigh is a loose black slat laid on the skirt; corpse is folded at a pinched waist
+talos_sentinel	foundry	elite	0	0	0	0	0	0		A-	
+crucible	foundry	boss	0	0	-1	0	+1	0	D hanging	D	CONTENT three bodies hang from a beam at the right of the crucible: reads as a hanging; beam and ladder also stand on nothing
+alchemist	hero	hero	-1	0	0	0	0	0		B+	Cap sleeves are flared slabs that do not wrap the upper arm
+owner	pits	boss	0	0	0	0	+1	-1		B+	Upside-down face is a dark smudge and cannot be read
+gin_ox	spire	elite	0	-1	-1	0	0	-1		B-	Body is smooth airbrushed grey with no ink; the beam is laid across the shoulder with no yoke
+scalded_attendant	baths	foe	0	0	-1	0	0	-1		B	Hanging skin sleeves look like two spare hands at the belt; wounds are flat red patches with hard rims
+spire_termites	hive	foe	0	-1	0	0	0	0		B+	Mound carries a stamped scale tile instead of mud
+bulwark	hero	hero	0	0	0	0	0	0		A-	
+powder_mill	pits	boss	0	0	-1	0	+1	0		B+	Horse's hind legs vanish into the stone and trough; the shaft does not reach the harness
+drowned_drummer	coast	foe	-1	0	0	0	0	0		B+	Breeches are square boxes; raised leg has no knee
+salamander	foundry	foe	0	0	-1	0	0	-1		B	Orange lump behind a flat black head reads as a torn-off eye; the face is lost
+hexweaver__doomsayer	hero	hero	0	0	-1	0	0	0		B+	Raised arm comes out from behind the hat with no shoulder
+rock_octopus	coast	foe	-1	0	-1	0	0	0		B	Two raised arms are stiff straight spikes; mantle sits behind like a separate boulder
+vessel__mouth	hero	hero	-1	0	-1	0	0	0		B	Both sleeves are empty slabs and the hands stick out from behind them at the elbow
+galley_cook	fleet	foe	0	0	0	0	0	0		A-	
+invalid_countess	baths	elite	0	0	-1	0	+1	0	D slavery	D	CONTENT two brown-red, half-bare, barefoot bearers carry a white lady: reads as slaves; her upper body also stands outside the chair apart from the lap within
+rot_witch	barrow	elite	-1	-1	-1	0	0	0		B-	Upper sleeve is a floating black cylinder; blurred green patches on the robe; two pale arcs float by the bowl
+frozen_whaler	fleet	foe	0	0	0	0	0	-1		B+	Pale coat, breeches and raised sleeve are one washed grey; the arm is lost against the head
+horologist	spire	elite	0	0	0	+1	0	0		A	
+patroness_monkey	spire	foe	0	-1	0	0	0	-1		B	Fur is drawn as stiff quills around the outline; soft edges and tiny closed eyes leave the face blank
+billman__breaker	hero	hero	0	0	0	0	0	0		A-	
+tub_hurrier	pits	foe	-1	0	0	0	0	0	D slavery	D	CONTENT stooped figure chained by the waist to an ore tub, barefoot: reads as slave labour
+puppet_host	hive	foe	0	0	0	0	0	0		A-	
+unspoken_bear	silence	boss	-1	-1	-1	0	0	-1		C	Smooth airbrushed white with no ink; far arm grows out of the back, and grey-black holes sit loose on belly and elbow
+pursuivant__arbalester	hero	hero	0	0	0	0	0	0		A-	
+coke_heaver	foundry	foe	0	0	0	0	0	0		A-	
+stopped_pilgrim	spire	foe	-1	0	0	0	0	0		B+	Breeches are square boxes; greeting hand floats behind the staff top
+gas_burner	pits	foe	-1	0	0	0	0	-1		B	Hood, face and sleeves are flat slabs of one brown; the face cannot be found
+storm_catcher	foundry	boss	0	0	-1	0	+1	0		B+	The two wires meet at a bare point with no rod or bolt; lattice tower leans on nothing
+galvanic_beetle	hive	foe	0	0	0	0	0	0		A-	
+cicada_under_the_road	hive	boss	0	0	0	+1	+1	-1		B+	Black oval pit edge sticks out both sides of the paving, like a sticker base
+miasma_matriarch	pits	elite	-1	0	0	0	+1	0		B+	Ear is a flat strip stuck on the head; limp small bodies dangling below are borderline CONTENT (hanging)
+barrow_mason	barrow	foe	-1	-1	-1	0	0	0		B-	Near thigh is an open-ended slab beside the hip; cloud blotches on sleeve and apron
+wire_drawer	foundry	elite	0	0	0	0	+1	0		A	
+pursuivant	hero	hero	0	0	0	0	0	0		A-	
+plague_wolf	barrow	foe	-1	0	-1	0	0	0		B	Legs are pegs jointed like a puppet; neck and hip are plates laid on the body; tail is a separate slab
+gate_mastiff	spire	foe	-1	-1	0	0	0	-1		B-	Smooth airbrushed barrel body, no coat or ink; hip and shoulder are flat ovals
+lamprey	drowned	foe	0	0	-1	0	0	-1		B	What they are wrapped round (blue block, white ovals, boot) cannot be read; soft edges
+hush_child	silence	foe	-1	0	0	0	0	-1	C cartoon face	C	Baby face is a mask with a plain black O mouth; body is an upright capsule
+last_hour	spire	boss	0	0	0	+1	0	0		A	
+lamp_room_girl	pits	foe	-1	0	0	0	0	0		B+	Upper arm and apron are flat slabs; thin tube legs in huge shoes
+capstan_gang	fleet	foe	0	0	0	0	0	-1		B+	Pushers' heads and arms tangle in one grey; hard to count or see what they push
+vessel	hero	hero	-1	0	0	0	0	0		B+	Hanging sleeves and gown are flat upright strips with no body beneath
+mead_bearer	rime	foe	-1	-1	0	0	0	0		B	Skirt is a puffed bag; the same white speckle covers face, coat and hood alike
+tide_crab	coast	foe	0	0	0	0	0	0		A-	
+ice_edge_orca	fleet	foe	-1	0	-1	0	0	0		B	Fin curls into a claw with icicle teeth and reads as a second jaw; belly has no weight on the ice
+mire_mother	mire	boss	0	0	0	0	+1	-1		A-	Base fades into blur; softer paint than ink
+old_heron	mire	boss	0	0	0	+1	0	0	D crude	D	CONTENT hanging throat pouch is pink, veined and two-lobed at the bottom: reads as a scrotum
+elementalist__prismatic	hero	hero	0	0	0	0	0	0		A-	
+anchor_brute	drowned	foe	0	0	0	0	0	0	B eye	B	Dark ringed hole behind the shoulder reads as an eye
+hexweaver__mirrorhex	hero	hero	0	0	-1	0	0	0		B+	Raised mirror arm comes from behind the head with no shoulder
+ice_fisher	silence	foe	0	-1	0	0	0	0		B+	Furs are cloud noise; no hair or hide seams
+thrall	drowned	foe	0	0	0	0	0	0	B eye	B	Dark ringed hole on the near forearm reads as an eye; "Thrall" in the name
+mould_sitter	foundry	foe	-1	0	0	0	0	0		B+	Limbs are straight equal tubes; two pale drips hang free beside the elbows
+steam_wraith	rime	foe	-1	-1	0	0	0	-1		B-	Steam is a plain white blurred shape with a hard-cut torso set on it
+rime_thrall	rime	foe	0	0	0	0	0	-1		B+	Front half is black on brown and hides face, hands and pick; "Thrall" in the name
+gallery_rats	pits	foe	0	0	-1	0	0	0	B repeat	B	The same rat is stamped a dozen times and the pile stands on a dark triangle that touches nothing
+fire_setter	rime	foe	0	0	0	0	0	0		A-	
+the_broadside	fleet	boss	0	0	-1	+1	0	-1	D cut-off	D	Hull is sliced off flat at the left, six ropes end in empty air above, a grey sail scrap floats top left, and pale see-through ovals lie on the planks
+lead_dog	silence	foe	-1	-1	0	0	0	0		B	Legs are puppet pegs and the coat is smooth white; curled tail has a hole through it
+mounted_overseer	pits	elite	0	0	0	0	+1	0	D slavery	D	CONTENT mounted overseer with raised whip "counting heads": reads as a slave driver
+dowser	hive	foe	0	0	0	0	0	0		A-	
+bulwark__last_bastion	hero	hero	0	0	0	+1	0	0		A	
+sin_eater	mire	foe	0	0	0	0	0	-1		B+	Softer, blurrier edges than its neighbours; bread, hands and jaw melt together
+gear_spider	spire	foe	0	0	0	0	0	0		A-	
+duelist__executioner	hero	hero	0	0	0	0	0	-1		B+	Bare chest, arms and hood merge in one dark brown; CONTENT rope at the belt ends in a clear noose
+powder_monkey	fleet	foe	-1	0	0	0	0	-1		B	Thighs are square boxes with a peg knee; edges are soft and low resolution
+berserker	rime	elite	0	-1	0	0	+1	0		A-	Frozen arm is cloud noise
+snow_house_builder	silence	foe	-1	-1	0	0	0	0		B	Coat is cloud noise, arms are two straight posts that hide the face; loose dark holes on block and sleeve
+great_copper	baths	boss	-1	0	-2	+1	0	0		C	Stokers are legless eggs with hands and ears floating beside them, set in the wall with no opening round them
+skald	rime	foe	0	0	0	0	0	-1		A-	Coat and cloak go to plain black on the shadow side
+sledge_hauler	silence	foe	0	-1	0	0	0	0		B+	Coat is cloud noise with no hair or seam
+barrow_thane	barrow	elite	0	-1	0	0	0	0		B+	Corroded scales are drawn as a brown camouflage blotch over an even grid
+bath_leech	baths	foe	0	0	0	0	0	0		A-	Pink upright shaft is borderline CONTENT (crude); darken it and break the outline
+lapdog	baths	foe	-1	0	-1	0	0	0	C cartoon eye	C	Big round glossy toy eye; legs are blocks pushed on to a barrel
+venom_spider	hive	foe	0	0	0	0	0	0		A-	
+wrecker	coast	foe	0	0	0	0	0	0		A-	
+bog_body	mire	foe	0	0	0	0	0	0	D hanging	D	CONTENT dark-skinned, near-naked man with a rope looped round his neck and trailing down his back: reads as a lynching
+billman__shieldmate	hero	hero	0	0	0	0	0	0		A-	
+frostbit_leper	barrow	foe	0	0	0	0	0	0		A-	
+voiceless_chief	silence	elite	-1	-1	0	0	0	0		B	Skirt is a cloud-noise drum wider than the man; chest is a grid of blocks that reads as bricks
+elementalist__accumulator	hero	hero	0	0	0	0	0	0		A-	
+oracle__augur	hero	hero	0	0	0	0	0	0		A-	
+the_swollen	barrow	foe	-1	-1	0	0	0	0		B	Near sleeve is an open-ended slab; cloud blotches on arm and skirt
+duelist	hero	hero	0	0	0	0	0	0		A-	
+courier	hive	elite	0	-1	0	0	0	0		B+	Horse hide is smooth flat brown with no hair or hatching
+musk_ox	rime	elite	-1	0	0	0	0	-1		B	Coat is a curtain of equal straps over peg legs; a soft grey box with a straight edge shows behind the rump
+votive_pilgrim	baths	foe	-1	0	-1	0	0	0		B	Far forearm floats at the chest with no upper arm; near sleeve is a square slab
+fen_hag	mire	foe	0	0	0	+1	0	0		A	
+bellows_imp	foundry	foe	0	0	-1	0	+1	0		B+	Body hangs clear of the leg frame, and it reads as a machine before an imp
+sailmaker	fleet	foe	-1	0	0	0	0	0		B+	Rolled canvas is a solid slab and reads as a log or a giant blade
+rat_king	barrow	boss	0	0	0	0	+1	0	B repeat	B	Rats are the same few bodies stamped in rows; the tail knot in front is an unreadable tangle
+spire_wasps	hive	foe	0	0	0	0	0	0	B repeat	B	One wasp repeated six times at nearly one size and angle
+grave_worm	barrow	foe	0	0	0	0	0	0		A-	
+elementalist__catalyst	hero	hero	0	0	0	0	0	0		A-	
+twin_seeress	rime	elite	0	0	0	0	0	0		A-	
+oracle__fatebinder	hero	hero	0	0	0	+1	0	0		A	
+snow_hare	rime	foe	-1	-1	0	-1	0	-1		C	Cracked-stone net covers all of it evenly, so eye and mouth are lost and it reads as a patterned toy; blurred
+sleeper_under_the_hold	rime	boss	-1	0	-1	0	+1	-1		B-	Smooth airbrushed body; arm, knee and head cannot be sorted out, so the giant does not read
+canary_priest	pits	foe	0	0	0	0	0	0		A-	
+hive_drone	hive	foe	0	0	0	0	0	0		A-	
+hearth_grandmother	silence	boss	-1	-1	0	0	+1	-1		B-	Arms are smooth white sausages; hide is airbrushed without ink; black hole at the ear
+drowned_king	drowned	boss	-1	0	-1	0	+1	0	B eye	B	Dark ringed holes on the throne and cheek read as eyes; sleeves are cloth boxes with fists stuck on
+mire_toad	mire	foe	-1	0	0	0	0	-1		B	Head is a separate block with front legs pushed in under it; edges soft
+spark_swarm	foundry	foe	0	0	0	-1	-1	0		B	Plain cracked lump with specks round it; dark crescents have no reason
+undercroft_bats	crypt	foe	-1	0	-1	0	0	0	B repeat	B	One loaf-shaped bat repeated; each shows a single wing planted in its back
+alchemist__apothecary	hero	hero	0	0	0	0	0	0		A-	
+hearth_cat	foundry	foe	-1	-1	0	0	0	0		B	Fur is loose quills along the outline only; front legs are two straight posts in shoes
+rat_catcher	barrow	foe	-1	0	0	0	+1	0		A-	Near sleeve is an open slab
+vessel__hearth	hero	hero	0	0	0	0	0	0		A-	
+barrow_chaplain	barrow	elite	0	0	0	0	0	0		A-	
+riven_jarl	rime	boss	0	-1	-1	0	+1	0		B	Ice throne and legs carry a visible square tile; near hand hangs loose off a blade-shaped arm rest
+mold_wight	barrow	foe	0	0	0	0	0	0		A-	
+pit_boy	pits	foe	-1	-1	0	0	0	-1	D slavery	D	CONTENT brown, barefoot seven-year-old bent under a load: reads as child slave labour; sack is one stamped crescent repeated, edges blurred
+sexton_beetles	barrow	foe	0	0	0	0	0	-1	B repeat	B	One beetle stamped a dozen times and too small and streaked to read as a beetle
+leech_swarm	mire	foe	-1	0	0	0	0	-1		B	Heap is a black blob with white squiggles; leeches do not separate
+storm_harpy	coast	foe	0	0	-1	0	0	0		B+	Wing tips are fans set on the wrist with a gap; feathers do not run on from the arm
+weighman	pits	foe	-1	0	0	0	0	0		B+	Trunk, shorts and legs are straight boxes; raised arm is a level bar
+arc_smith	foundry	foe	0	0	0	0	0	0		A-	
+bellringer	drowned	foe	0	0	0	0	0	0		A-	
+crab	drowned	foe	0	0	0	+1	+1	0		A	
+anvil_titan	foundry	boss	0	0	0	+1	0	0	D cut-off	D	Waist is sliced off flat at the bottom and right side with nothing under it; both fists sit on dark ovals
+pest_house_watchman	barrow	elite	-1	0	0	0	-1	0		B	Face mask, brimmed helmet and gun-like bolt make a 1916 soldier, not a plague watchman; arm is a rubber tube
+shrine_bearer	pits	elite	0	0	0	0	+1	0		A	
+hollow_wanderer	silence	foe	0	0	0	0	0	0		A-	
+strigil_master	baths	elite	0	-1	-1	0	+1	0		B	Peeled skin gloves read as spare hands under each arm; body skin is cloud noise
+coven_mother	mire	elite	0	0	0	0	0	0		A-	
+physic_of_the_waters	baths	foe	0	0	-1	0	0	0		B+	Raised arm grows out of the top of the head; coat sleeve below hangs empty
+magma_hound	rime	foe	0	-1	0	0	0	0		B+	Rock crust on the back is a visible repeated tile
+clock_jack	spire	foe	-1	-1	0	0	0	0		B	Worn paint reads as army camouflage; trunk and legs are straight tubes
+rime_gulls	fleet	foe	-1	0	0	0	0	0	B repeat	B	Same gull four times; wings are flat boards bolted to the body
+timberman	pits	foe	0	0	0	0	0	0		A-	
+hypocaust_roaches	baths	foe	0	0	0	0	0	0	B repeat	B	One roach stamped all over a plain red cone
+brood_mother	hive	elite	0	0	0	0	0	-1		B+	Black on black: young, legs and abdomen do not separate
+aurora_moth	spire	foe	-1	0	0	0	0	0		B+	Wings are thick boards with a cut side edge; far wings missing
+crypt_rats	crypt	foe	0	0	0	0	0	-1		B+	Cleaner, smoother line and candle glow than its neighbours; rats look friendly
+highwayman	hive	foe	0	0	0	0	0	0		A-	
+pale_hunter	silence	elite	-1	0	0	0	0	-1		B	Face is a hard black rectangle; skirt and waist are flat slabs stacked on the kneeling leg
+lustral_priest	baths	foe	-1	0	0	0	0	0		B+	Scalded arm is a red capsule laid on the shoulder
+midden_sow	mire	elite	0	0	0	+1	0	-1		B+	Hide is airbrushed with soft highlights and little ink
+old_sexton	crypt	foe	-1	0	0	0	0	0		B+	Apron is a flat brown panel and the robe behind it a plain bag
+siren	drowned	foe	-1	0	-1	0	0	0		B	Hair is two flat slabs; the second hand lies on the chest with no arm
+rime_shade	silence	foe	-1	-1	0	-1	0	-1	C flat black	C	Whole figure is one flat black shape, with a round head and mitten hand
+void_mammoth	silence	elite	-1	0	0	0	+1	-1		B	Body is a flat curtain with holes cut through it; airbrushed head and pale legs have no ink
+ossuary_grub	crypt	foe	0	-1	0	0	0	0		B+	Segments are smooth metal-like gradients, not grub skin
+boiled_brute	baths	foe	0	-1	-1	0	0	0		B	Skin and shirt share one pink cloud noise; a loose hand lies on the belly
+frozen_saint	silence	foe	0	-1	0	0	0	0		B+	Robe is cloud noise and the black star is a flat black blot behind the head
+pearl_diver	drowned	elite	0	0	0	0	0	0		A-	
+kettle_crab	baths	foe	0	0	0	0	0	0		A-	
+oracle__chronomancer	hero	hero	0	0	0	0	0	0		A-	
+silence_stag	silence	foe	0	-1	0	0	0	0		B+	Smooth white hide with a few ticks; legs have no tendon or hair
+pit_crawler	pits	foe	0	0	0	0	0	0		A-	
+struck_shepherd	hive	foe	0	0	0	0	0	0		A-	
+powder_ogre	pits	elite	-1	-1	0	0	0	0		B	Thighs are two balloons with knob calves; skin is brown cloud noise
+kraken_arm	drowned	elite	0	0	0	0	+1	0	B eye	B	Dark ringed hole at the wrist reads as an eye
+barnacle_knight	drowned	foe	-1	-1	0	0	0	0		B	Body is a lumpy cloud-noise block; helm, belly and shield share one texture
+steam_nymph	baths	foe	-1	-1	0	0	0	-1		B-	Lower half is stacked white blur discs; torso has no drawn edge
+brimstone_toad	pits	foe	0	+1	0	0	0	0		A	
+frozen_halberdier	spire	foe	-1	0	0	0	0	0		A-	Raised thigh is a flat dark slab laid over the coat
+gibbeted_wrecker	coast	elite	0	0	0	0	+1	0	D hanging	D	CONTENT body in irons hanging from a gallows: is a hanging
+tithe_reeve	mire	elite	0	0	-1	0	0	-1		B	Blurred olive sack stuck on the chest has no strap and hides the body; reads as a goitre
+hypocaust_stoker	baths	foe	-1	0	0	0	-1	0		B	Thighs and arms are capped slabs; white face mask looks like a modern surgical one; near-naked man beside a chained pan is borderline CONTENT (slavery)
+cauldron_bearer	baths	elite	-1	0	0	0	0	0		B+	Calves are knobs stuck on the shin; a red-skinned, near-naked man under a yoke is borderline CONTENT (slavery)
+white_bear	fleet	elite	-1	-1	0	0	0	0		B	Fur is a visibly tiled stitch texture; small head is a separate piece on the neck
+leviathan_ice	fleet	boss	-1	0	0	0	+1	0		B+	Body loops are flat arches with a black wedge under them, not round coils
+road_centipede	hive	elite	0	0	0	0	0	-1		B+	Black on black: segments and legs do not separate
+bell_below	drowned	boss	0	0	0	+1	0	0	D hanging	D	CONTENT bound body strung up by the wrists as the clapper, seen in the oval window: reads as a hanging; the oval also reads as an eye
+kings_hawk	barrow	foe	0	0	-1	0	0	-1		B	Both wings snap at the wrist and hang like broken fans; whole bird is blurred
+rime_colossus	spire	elite	0	0	0	0	+1	0		A	
+duelist__bloodletter	hero	hero	0	0	0	0	0	0		A-	
+patroness	spire	foe	0	0	0	0	+1	0		A	
+great_refractor	spire	boss	0	0	-1	0	0	0	D cut-off	D	Pillar is sliced off flat at the top and four chains start and end in empty air, none holding the tube
+eel_catcher	mire	foe	0	0	0	0	0	-1		B+	Soft low-resolution edges; hem fringe breaks into loose pale marks
+cyclops_smith	foundry	elite	0	0	0	0	0	0		A-	
+turf_wife	mire	foe	0	0	0	0	0	0		A-	
+wind_seller	coast	boss	-1	0	0	0	0	0		B+	Hair is a bunch of stiff flat blades; knotted cord reads as a broken stick
+lighthouse_keeper	coast	elite	0	0	0	0	0	-1		B+	Lantern glow is a flat yellow oval with a clear rim that wipes out the pole
+barrow_draugr	barrow	foe	0	0	-1	0	0	0		B+	Axe arm rises behind the head with no shoulder to carry it
+burning_lung	pits	boss	-2	0	0	0	+1	0		B-	Throat is a glowing box and the back is cut to a straight vertical edge at the right, so the toad is a cube
+deck_hand	fleet	foe	0	0	0	0	0	0		A-	
+obsidian_maiden	rime	foe	0	+1	0	0	0	0		A	
+drowned_bosun	coast	foe	0	0	0	0	0	0		A-	
+votive_lamp	crypt	foe	0	0	0	0	0	0		A-	
+alchemist__plaguewright	hero	hero	0	0	0	0	0	0		A-	
+pit_adder	rime	foe	0	0	-1	0	0	-1		B	Coils do not join: the lowest is a separate brown slug; blurred
+hookline	drowned	foe	0	0	-1	0	0	0		B+	Far sleeve is an empty open tube; the hand on the rod is not in it
+stilt_fowler	mire	foe	0	0	0	0	+1	0		A	
+ships_surgeon	fleet	elite	-1	0	-1	0	+1	0		B	Apron straps are loose black bars across the chest; far leg is a flat blue panel
+fuse_imp	pits	foe	0	0	0	0	0	0		A-	
+bath_mistress	baths	elite	-1	0	0	0	0	0		B+	Near arm is three stacked capsules
+abbess	drowned	elite	-1	0	0	0	0	0	B eye	B	Dark ringed holes in the crozier and on the cloak hem read as eyes; body is an upright slab
+rodwarden	spire	elite	0	0	-1	0	0	0		B+	Ankle chain is loose links that go round nothing; far arm hangs without a shoulder
+sea_lice	fleet	foe	0	0	0	0	0	0	B repeat	B	One louse stamped over the heap; the sewn shroud beneath does not read as a body
+hexweaver	hero	hero	0	0	-1	0	0	0		B+	Raised needle arm lies on top of the hair with no shoulder
+weeping_nun	drowned	foe	-1	0	0	0	0	0	B eye	B	Dark ringed hole on the skirt reads as an eye; robe is one tube
+procession	hive	boss	0	0	0	+1	+1	-1		B+	Bearers are a dark row in which people cannot be told apart
+warden	drowned	elite	0	0	0	0	0	0		A-	
+choirboy	drowned	foe	-1	0	-1	0	0	-1	B eye	B-	Purple-black ringed blot over the mouth hides the face and reads as an eye; blurred; hand sticks out of a flat sleeve
+speculum_bearer	spire	foe	-1	-1	0	0	0	0		B	Mirror face carries a stamped wave tile and a flat white stripe; upper arm is a box

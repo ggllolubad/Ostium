@@ -55,7 +55,7 @@ BY_NAME = {
                "Mould Wight, Mould-Sitter, Rime Colossus, Storm Shade, The Invalid Countess, The Patroness's Monkey, "
                "The Scold",
     "shield": "Barnacle Knight, Obsidian Shieldmaiden, Porter of Heaven, Pyre Knight, Talos Sentinel",
-    "load": "Capstan Gang, Cauldron Bearer, Drowned Merchant, Faggot-Bearer, Lamp-Room Girl, Orchard Picker, Ore-Hauler, "
+    "load": "Capstan Gang, Cauldron Bearer, Drowned Merchant, Pyre-Bearer, Lamp-Room Girl, Orchard Picker, Ore-Hauler, "
             "Pit Boy, Powder Monkey, Powder Ogre, Sledge Hauler, Snow-House Builder, Speculum Bearer, The Bellows Sister, "
             "The Shrine-Bearer, Tub Hurrier, Turf-Wife",
 }

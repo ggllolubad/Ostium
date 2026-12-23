@@ -177,7 +177,7 @@ A cathedral of the inquisition where saints were burned. The fire took on void: 
 - **Colour:** charred black, ash grey, violet seam edges; a line of red rubric on the placard.
 - **Motion:** idle is a stamp and a bleat that shakes ash from the beard. Attack is a rearing butt that knocks a hero back a rank and sets Hollow Flame.
 
-#### Faggot-Bearer
+#### Pyre-Bearer
 
 - **Lore line:** "Every pyre needs wood. He has carried enough for nine hundred years of them."
 - **Was:** a lay brother who carried firewood to the pyres.

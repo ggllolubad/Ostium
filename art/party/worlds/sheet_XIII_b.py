@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 O = '/home/claude/party/out'
 B2 = [('world_XIII_b_iron_bull', 'The Iron Bull (ruler 3.5 at the shoulder, frame-cropped)'), ('world_XIII_b_confessor', 'The Confessor (ruler 4, frame-cropped)'),
       ('world_XIII_b_questioner', 'The Questioner (elite 2.0)'), ('world_XIII_b_bellows_sister', 'The Bellows Sister (elite 1.9)'),
-      ('world_XIII_b_charred_destrier', 'Charred Destrier (large 1.7 at the head)'), ('world_XIII_b_faggot_bearer', 'Faggot-Bearer (large 1.5)'),
+      ('world_XIII_b_charred_destrier', 'Charred Destrier (large 1.7 at the head)'), ('world_XIII_b_faggot_bearer', 'Pyre-Bearer (large 1.5)'),
       ('world_XIII_b_recanter', 'Recanter (1.0; 1.3 to the hat)'), ('world_XIII_b_scold', 'The Scold (1.0)'), ('world_XIII_b_ash_pardoner', 'Ash Pardoner (0.95)'),
       ('world_XIII_b_familiar', 'The Familiar (small 0.6 reared)'), ('world_XIII_b_belfry_bats', 'Belfry Bats (small, 0.6 swirl)')]
 B1 = [('world_XIII_saint_unending', 'The Saint Unending (ruler 3.5)'), ('world_XIII_unburnt_inquisitor', 'The Unburnt Inquisitor (elite 2.0)'),

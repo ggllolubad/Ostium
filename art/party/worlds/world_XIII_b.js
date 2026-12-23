@@ -7,7 +7,7 @@
 // Foes face left: every figure is drawn facing right with kit.foeBase (through kit_XIII.base) and flipped.
 // Built for the rig: joints first, f.bone() before every part, parts drawn whole, overlaps at the joints.
 // Seeds 1320 + index in the bible order: Iron Bull 1320, Confessor 1321, Questioner 1322, Bellows Sister 1323,
-// Recanter 1324, Belfry Bats 1325, Familiar 1326, Faggot-Bearer 1327, Scold 1328, Ash Pardoner 1329, Destrier 1330.
+// Recanter 1324, Belfry Bats 1325, Familiar 1326, Pyre-Bearer 1327, Scold 1328, Ash Pardoner 1329, Destrier 1330.
 'use strict';
 const K = require('../kit');
 const X = require('./kit_XIII_b');
@@ -527,7 +527,7 @@ function ashPardoner() {
   return f;
 }
 
-// ------------------------------------------------------------------ FAGGOT-BEARER (cast, large 1.5)
+// ------------------------------------------------------------------ PYRE-BEARER (cast, large 1.5)
 // A lay brother who carried firewood to the pyres: enough for nine hundred years of them. Immense and thick-limbed, bent
 // forward under a towering stack of bundled black sticks on a back-frame, both hands on the shoulder straps, legs braced
 // wide, weight forward over the front foot. A small head pushed forward under the load, the tonsure burned to stubble,
@@ -2165,7 +2165,7 @@ module.exports = {
     { key: 'ash_pardoner', name: 'Ash Pardoner', tier: 'human', w: 600, h: 1000, flip: true, build: ashPardoner },
     { key: 'belfry_bats', name: 'Belfry Bats', tier: 'small', w: 600, h: 820, flip: true, build: belfryBats },
     { key: 'familiar', name: 'The Familiar', tier: 'small', w: 600, h: 820, flip: true, build: familiar },
-    { key: 'faggot_bearer', name: 'Faggot-Bearer', tier: 'large', w: 900, h: 1250, flip: true, build: faggotBearer },
+    { key: 'faggot_bearer', name: 'Pyre-Bearer', tier: 'large', w: 900, h: 1250, flip: true, build: faggotBearer },
     { key: 'scold', name: 'The Scold', tier: 'human', w: 700, h: 820, flip: true, build: scold },
     { key: 'charred_destrier', name: 'Charred Destrier', tier: 'large', w: 1300, h: 1250, flip: true, build: charredDestrier },
   ],

@@ -1,0 +1,61 @@
+# The art pass: start a new chat here (2026-12-22, evening)
+
+## Paste this as the first message
+> Continue the Ostium art pass: redraws and touch-ups to the new standard. Clone ggllolubad/ostium and work on the
+> `sharp-4k` branch (never push to living-ink without asking me). Read art/process/HANDOFF.md, then GRADING.md and
+> ART_METHOD.md in the same folder. Start with the heroes and their paths, then the Abbey, then the Drowned Kingdom.
+> Show me a before-and-after sheet of each group. Another chat is finishing the 4K figure renders on the same branch:
+> pull before you push.
+
+## What Cole decided (2026-12-22)
+- Old grades are void. **Characters A-, backgrounds B+**, on GRADING.md. The redraw test decides: "if I drew this again, what
+  would change, and how much?" Nothing is perfect: every piece, the newest heroes included, gets at least one improvement.
+- There is a visible gap between Opus 5.5 and Opus 5.6 work. The heroes and all their paths need a touch-up too.
+- **Order:** heroes and paths; everything in the Abbey and the hub; the Drowned Kingdom; then each world in the order players
+  reach it. Later worlds must not look worse, but the first impression comes first.
+- **Content:** avoid only what mirrors American slavery or lynching directly. Harsh labour, chains, gibbets, bodies, cruelty fit.
+  Redraw: Bog Body, Slag Slave (picture; a new name is his to pick: propose some). Leave: Crucible, Gibbeted Wrecker,
+  Bell Below, Shrouds, Ore Hauler, Tub Hurrier, Pit Boy. Told him, no objection yet: dress and pale the Invalid Countess's
+  bearers; leave the Mounted Overseer. Renamed: Pyre-Bearer (id still `faggot_bearer`, saves use it).
+- He is fine with several builders at once now (more usage is available), quality unchanged, with an independent reviewer.
+
+## Where it stands
+- **Grades** (blind, independent): `grades/characters_2026-12-22.tsv`, `grades/rooms_2026-12-22.tsv`, one fault each. They were
+  given on the first draft of the standard, before the redraw test: use them for order and faults, and write the redraw
+  list yourself. A D marked CONTENT is void under the ruling above: grade the drawing. Not graded yet: Pyre, Garden and Sky,
+  the 14 figures in import_living_ink.DISSOLVE, the abbey (yard, rooms, keepers, shop panels, title), events.
+- Heroes below A- already: vessel, vessel__whole, vessel__mouth, hexweaver (and pactbound, doomsayer, mirrorhex), oracle, alchemist,
+  duelist__executioner. Common faults: a raised arm that grows out from behind the head with no shoulder; cap sleeves and
+  hanging sleeves as flat slabs that no arm fills; robes with no body under them.
+- **Done:** Eel-kin Biter (`party/worlds/eel_kin.js`), the first redraw and the model to follow.
+- **Abbey notes:** the shop panels in the game are the older smooth style (art/grim/panels.js); an ink set exists, never shipped
+  (party/scenes/panels_hub.js, panel_sacristy.js). Judge both and draw better ones.
+- No fight room has been drawn at the newest standard. Draw one pilot (Brine Grotto is the Drowned Kingdom's one failing room),
+  show Cole, and make it the anchor in GRADING.md.
+
+## How to redraw a figure (what worked on the Eel-kin)
+1. Read its bible entry and look at it large. Write the redraw list. Keep every bone name and parent (motions depend on
+   them); pivots may move. A tail or cloak with no bone rides on the nearest one.
+2. Put the new drawing in its own file, `party/worlds/<name>.js`, and point the old module's entry at it (`build: require(...)`).
+3. Draw the body as **one outline** and share it out to the bones with `split()`; never butt separate tubes together. Limbs over
+   two bones the same way (`limb3`). Taper wrists and ankles; give the forearm and calf one bulge each.
+4. Cloth where it meets the body has no cap: draw it with no ink, then ink only its free edges.
+5. Tell who it was in small things (his coins on a cord, a fish hook in the lip, a rag in the teeth). Eyes half shut, never round.
+6. `cd art/party && mkdir -p out/worlds && node render.js worlds/<file>`; look at 700 px high; two or three passes.
+7. `python3 tools/art/figures_dense.py --redrawn <key>` puts it in the game at 4K density with new rig data.
+8. Import, then look at it moving: tests/motion_preview.gd (how to run it is in its header), and tests/shot.gd for a fight.
+9. An independent reviewer grades it blind beside the anchors (grades/blind_sheets.py).
+
+## Tools and traps
+- `export NODE_PATH=$(npm root -g)`. Memory is 8 GB: never run the Godot import, a room render and figure renders together
+  (the import dies with exit 137). For the import add `[editor]` / `import/use_multiple_threads=false` to project.godot for
+  the run, then take it out again. A full import takes over an hour in a new container: start it first, in the background.
+- `tools/art/rooms_render.py [room]`: a room from its script into the game at 3.5x. One at a time.
+- `party/worlds/unmade.js`: the holes the void leaves. Never draw a pale ring round a dark hole: it reads as an eye.
+- `tools/art/import_living_ink.py` DISSOLVE: water, snow and pits that must thin away instead of ending in a slab.
+- `tests/art_density.gd`: lists every picture that is too coarse for a 4K screen, screen by screen.
+- Figures: layers are drawn at the size the rig data gives, so a picture may be any density (`px` in data/rigs_li).
+- Shared faults the reviewer found, worth fixing once in shared code: grey cloud noise standing in for fur, cloth and skin
+  (`mottle` too strong); a visible square texture tile on hide and ice; smooth airbrush with no ink on the big beasts;
+  in rooms, see-through fog and light polygons with hard edges, airbrushed blob clouds, ruled far floor edges.
+- Commits: `Patch-Note:` lines for what players will see (CLAUDE.md). The branch builds nothing until it is merged.

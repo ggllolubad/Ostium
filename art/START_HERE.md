@@ -4,6 +4,10 @@ Any session making or changing Ostium art reads these, in this order. Together t
 producing art at the accepted quality. When a review (Cole's or an independent agent's) finds a new fault, add the rule
 to the doc it belongs in before moving on, so it is never paid for twice.
 
+## 0. The current pass (2026-12-22 on)
+- `art/process/HANDOFF.md`: where the redraw to the newest standard stands and how to continue it.
+- `art/process/GRADING.md`: the grading standard. Every grade given before 2026-12-22 is void.
+
 ## 1. Method (all art)
 - `art/process/ART_METHOD.md`: the seven rules (measure, place from the anchor, layer back to front, volume and
   materials, look like the owner looks, fix the tool, build it real then project it) and the per-picture procedure.

@@ -6,7 +6,7 @@ it unchanged, plus `bareArm`, `bareLegRig`, `splitDraw`, `folds`, `placard`, `ca
 `worlds/sheet_XIII_b.py`. The first batch's files were not edited.
 
 Seeds 1320 to 1330 in bible order: Iron Bull 1320, Confessor 1321, Questioner 1322, Bellows Sister 1323, Recanter 1324,
-Belfry Bats 1325, Familiar 1326, Faggot-Bearer 1327, Scold 1328, Ash Pardoner 1329, Charred Destrier 1330. Every figure
+Belfry Bats 1325, Familiar 1326, Pyre-Bearer 1327, Scold 1328, Ash Pardoner 1329, Charred Destrier 1330. Every figure
 is a foe: drawn facing right with `kit_XIII.base` (kit.foeBase) and `flip: true`.
 
 Canvases (true size wins, GUIDE section 2; one pixel scale, a 1.0 human 640 px; `groundY = h - 30`, checked in every
@@ -19,7 +19,7 @@ rig.json):
 | The Questioner | elite 2.0 | 1100 x 1400 | 1370 | tier canvas |
 | The Bellows Sister | elite 1.9 | 1600 x 1400 | 1370 | the bellows are as long as she is tall |
 | Charred Destrier | large 1.7 at the head | 1300 x 1250 | 1220 | a great horse's length and height |
-| Faggot-Bearer | large 1.5 | 900 x 1250 | 1220 | the stack and its fire rise above the tier canvas (drawn 100 px higher and set down with `placeFigure`) |
+| Pyre-Bearer | large 1.5 | 900 x 1250 | 1220 | the stack and its fire rise above the tier canvas (drawn 100 px higher and set down with `placeFigure`) |
 | Recanter | human 1.0 (1.3 to the hat) | 600 x 1000 | 970 | the cone hat |
 | The Scold | human 1.0 | 700 x 820 | 790 | the board held out |
 | Ash Pardoner | human 0.95 | 600 x 1000 | 970 | the tall pole |
@@ -60,7 +60,7 @@ failed during the build and passes on the final render. Grips were measured by w
 | Ash Pardoner | pass | pass (palm up toward the buyer) | pass (pole, 5 deg inside the limit) | pass (leaning in on the front foot, the pole planted) | fixed | pass | 5: the void hole sat at the ear and read as an ear plug; moved onto the cheek with the teeth showing. |
 | The Familiar | fixed | n/a | n/a | fixed | fixed | pass | 1/4: first build was a sausage body on crouched stick legs and read as a sitting dog; rebuilt as a lean barrel (withers, croup, tucked flank) reared on straight-ish hind legs with stifle and hock. 5: the beard stood up off the chin; now it hangs plumb from the chin. The ear stood up like a horn; now it droops back. |
 | Belfry Bats | pass (one spine per bat) | n/a | n/a | pass (flying) | fixed | pass | 5: the first wings were small black splotches with the lace drawn as black paint; rebuilt bigger with finger bones over the membrane and lace holes cut right through. |
-| Faggot-Bearer | pass (head pushed forward under the load, on the neck line) | n/a | fixed | pass (bent forward over the front foot, the load over the feet) | pass | pass | 3: both strap fists were up to 62 deg off square; the far thumb now follows the strap and the near elbow sits back at his side (both within limits). |
+| Pyre-Bearer | pass (head pushed forward under the load, on the neck line) | n/a | fixed | pass (bent forward over the front foot, the load over the feet) | pass | pass | 3: both strap fists were up to 62 deg off square; the far thumb now follows the strap and the near elbow sits back at his side (both within limits). |
 | Charred Destrier | pass | n/a | n/a | fixed | pass | pass | 4: the first legs were stilts with ball joints; now muscled forearm and gaskin, a bony knee, the hock's point, flat cannons, round fetlocks, shod hooves, the near forehoof lifted. |
 
 Pose tests (the attack from each Motion line; on the mirrored rigs a positive angle turns a bone clockwise on screen):
@@ -76,12 +76,12 @@ Pose tests (the attack from each Motion line; on the mirrored rigs a positive an
 | Ash Pardoner | 19: standard + pole, tray, skirt, hat | flinging the ash (`upperarm_n 22, forearm_n 8`) | pass |
 | The Familiar | 21: spine_1 > spine_2 > neck > head > jaw, tail, 4 legs x 3, tether > stake, placard | the rearing butt (`spine_2 -14, neck -10, head -8`, forelegs) | pass; the tether lifts off the floor with the neck |
 | Belfry Bats | 12: bat_1..11, bat_12 (the rider, parented to bat_6) | the dive (each bat turned 15 to 40 deg) | pass |
-| Faggot-Bearer | 20: standard + frame > load_top, skirt, cord_1 > cord_2 | tipping the top bundles (`torso -10, frame -12, load_top -25`) | pass |
+| Pyre-Bearer | 20: standard + frame > load_top, skirt, cord_1 > cord_2 | tipping the top bundles (`torso -10, frame -12, load_top -25`) | pass |
 | Charred Destrier | 20: spine_1 > spine_2 > neck > head > jaw, tail, legs x 3, reins, scabbard | rearing (`spine_1 18`, hind legs counter-turned, forelegs folded) | pass; the hind hooves need IK to stay planted |
 
 Holds that need IK: the Recanter's far hand on the candle (the candle hangs on `hand_n`); the Scold's forearms to the
 board's holes (the board is on `head`); the Bellows Sister's hands to the two handles (the bellows is on root); the
-Faggot-Bearer's fists on the straps follow the torso (no IK for the idle, IK if the frame moves alone); the Iron Bull's
+Pyre-Bearer's fists on the straps follow the torso (no IK for the idle, IK if the frame moves alone); the Iron Bull's
 nose chain end and the Familiar's tether end on the floor; the Destrier's planted hooves when it rears.
 
 ## Gate 2: style and detail
@@ -100,18 +100,18 @@ the bible say so? The world has a church and an inquisition, so corrupted clergy
 | Ash Pardoner | pass: the pole hung with lead vials and scrolls | fingertips split and smouldering black, coat hems charred, clean hole through the cheek / none | 14 (6): crosspiece lashing, ampullae, sealed pardons, neck tray with vials, horn scoop, relic box with finger-bone, fat purse, forged bull with lead seal, pilgrim hat at the back, hood down, patches, leg wraps, broken tooth | pass | remnant: the pardoner's pole and tray | fixed (cheek hole) |
 | The Familiar | pass: small reared goat, horns lowered, tether trailing | hair burned off in patches, seams along ribs and haunch, beard smouldering, clean holes through ear and flank / none | 10 (6): placard in rubric, burnt tether, stake stub, collar and clapperless bell, straw on the horns, split hooves, brand on the haunch, shrunken udder, ringed horns, ash | pass | an animal named by the bible; pushed: fire on the hide | fixed (rebuilt body, beard, ear) |
 | Belfry Bats | pass: a swirl of lace-winged bats | wings burnt to the finger bones, membranes charred to lace with violet edges, fur smoking, ash shed, clean holes through wings, a headless bat with a clean rim / no sparkles | 8 (6): bell rope strand, hymn page scrap in a claw, a rider on another's back, a fleck of black flame on a wing, thumb claws, tail membranes, open shrieking mouths, ear stubs | pass | animals named by the bible | fixed (splotch wings) |
-| Faggot-Bearer | pass: the towering stack on the bent back | back and shoulders charred and split across the blades, ash off him, the top bundles burning black, a clean hole through the calf (cut through) / none | 13 (6): back-frame rails, withy lashing, end-on and long bundles with cut ends, leather pad, shoulder straps, kilted habit, rope belt, hatchet, willow coil, wooden clogs, leg sacking, knotted cord dragging, burned tonsure | pass | remnant: the lay brother's habit and tonsure | fixed (row-of-triangles top fire now a joined sheet; bundles read as planks, cut ends added) |
+| Pyre-Bearer | pass: the towering stack on the bent back | back and shoulders charred and split across the blades, ash off him, the top bundles burning black, a clean hole through the calf (cut through) / none | 13 (6): back-frame rails, withy lashing, end-on and long bundles with cut ends, leather pad, shoulder straps, kilted habit, rope belt, hatchet, willow coil, wooden clogs, leg sacking, knotted cord dragging, burned tonsure | pass | remnant: the lay brother's habit and tonsure | fixed (row-of-triangles top fire now a joined sheet; bundles read as planks, cut ends added) |
 | Charred Destrier | pass: tall horse with the empty saddle and the rider's legs | hide burned to charred muscle in patches, seams along neck and flanks, mane burned short and smoking, clean hole through the neck base / none | 14 (6): caparison with embroidered flame and burnt windows, chanfron with spike and eye guard, war saddle with iron-bound cantle and pommel, rider's legs cut clean at the hip, poleyn and sabaton in the stirrup, reins trailing, bit, crupper strap, girth, empty scabbard, iron shoes, split hoof | pass | remnant: the warhorse's harness; pushed: fire on the hide | fixed (stilt legs, box caparison) |
 
 Silhouettes (`sil.png`, nineteen figures): no two share a silhouette. Against the first batch: the Iron Bull (a lowered
 head and legs on a hearth) and the Confessor (a three-gabled booth) are clear of the Saint (a stake); the Questioner's
-tripod, the Bellows Sister's long wedge, the Faggot-Bearer's tower and the Recanter's cone are each unique; the Scold's
+tripod, the Bellows Sister's long wedge, the Pyre-Bearer's tower and the Recanter's cone are each unique; the Scold's
 eared mask over a level board, the Pardoner's gallows-like pole, the reared goat and the bat swirl are clear of the
 Ash Penitent, Censer Deacon and Candle Wraith; the Destrier is the only horse.
 
 Faults from GUIDE section 8 and the brief, checked per figure:
 - Tube limbs: humans use `muscleArm` and `fullLeg`/`bareLegRig`; animals use multi-joint outlines with muscle bulges.
-- Faces: shading 0.8 to 0.82 on Recanter, Pardoner, Questioner, Bellows Sister and Faggot-Bearer; the Confessor's face is
+- Faces: shading 0.8 to 0.82 on Recanter, Pardoner, Questioner, Bellows Sister and Pyre-Bearer; the Confessor's face is
   deliberately in the cowl's shadow.
 - Flames: every fire is a joined union of curling tongues; painted flames (hat, tabard, caparison) are joined bands.
 - No baked lightning, no glow, no gold.
@@ -217,7 +217,7 @@ figure changed was re-rendered, re-rigged (no MISSING JOINTS), pose-tested and l
 | Ash Pardoner | pass | pass | pass | pass | pass | pass | none. |
 | The Familiar | fixed | n/a | n/a | fixed | fixed | pass | 1: neck and head rebuilt so the crest arches over the poll and the throat stays in front of it. 4: tube body; now a goat's body over hind legs with stifle and hock angles. 5: ear void moved so it is not read as an eye. Re-checked on the butt pose. |
 | Belfry Bats | pass | n/a | n/a | pass | pass | pass | none. |
-| Faggot-Bearer | pass | n/a | pass | pass | pass | pass | none (fists close on the straps at 2x). |
+| Pyre-Bearer | pass | n/a | pass | pass | pass | pass | none (fists close on the straps at 2x). |
 | Charred Destrier | fixed | n/a | n/a | fixed | pass | pass | 1: neck geometry rebuilt (arched crest, throat ahead of it), head a long skull. 4: box body on stilts; now a deep barrel on muscled jointed legs, the near forehoof pawing, weight back. Re-checked on the rearing pose. |
 
 Seeds 1320 to 1330 in bible order, one per figure; every entry `flip: true` with the foe light; rig.json ground = canvas
@@ -234,7 +234,7 @@ forelegs), Recanter (tipping the candle), Scold (choked cry), Bellows Sister (pu
 parts stay attached and no joint opens.
 
 Holds that need IK: the Recanter's far hand on the candle (the candle rides `hand_n`); the Scold's forearms to the
-board's holes; the Bellows Sister's hands to the two handles; the Faggot-Bearer's fists on the straps if the frame moves
+board's holes; the Bellows Sister's hands to the two handles; the Pyre-Bearer's fists on the straps if the frame moves
 alone; the Iron Bull's nose-chain end and the Familiar's tether end on the floor; the Destrier's planted hind hooves and
 the reins' floor end when it rears.
 
@@ -251,7 +251,7 @@ the reins' floor end when it rears.
 | Ash Pardoner | pass | pass | pass (14) | pass | pass | pass at 2x: face, held-out hand, pole, boots and wraps. |
 | The Familiar | pass: small reared goat with the horn arching up | pass | pass (10) | pass | pass | fixed: angular head, dark at game size, sausage body. |
 | Belfry Bats | pass | pass | pass (8) | pass | pass | pass at 2x: lace wings on finger bones, pug faces, the headless bat's rim. |
-| Faggot-Bearer | pass | pass | pass (13) | pass | pass | pass at 2x: modelled head, fists on the straps, clogs. |
+| Pyre-Bearer | pass | pass | pass (13) | pass | pass | pass at 2x: modelled head, fists on the straps, clogs. |
 | Charred Destrier | pass: tall horse, empty saddle, rider's legs | pass | pass (16) | pass | pass | fixed: boxy body, cartoon head, one flat caparison. |
 
 Silhouettes (`sil.png`, all nineteen) re-checked: no two share a silhouette; the new bull (horns and hump on a hearth)
@@ -266,4 +266,4 @@ and the new goat stay clear of the first batch's hound and the stake.
 - **Destrier:** the bridle reads a little like a halter at 2x; the far legs are simple darker copies.
 - **Familiar:** at 3x the eye and nose are still simple shapes for a 110 px head.
 - **Recanter:** the tabard below the saltire is still a broad flat area (folded and scorched, but straight-sided).
-- **Questioner, Pardoner, Bats, Faggot-Bearer:** passed at 2x with no change; none of them is at the rulers' density.
+- **Questioner, Pardoner, Bats, Pyre-Bearer:** passed at 2x with no change; none of them is at the rulers' density.
