@@ -20,6 +20,11 @@
   `figures_dense.py --redrawn --px 1 <key>` runs here in 10 s to 2 min, so pose.py and strip can be used before the GitHub render.
 - The commonest reasons for B+ this morning (reviewer): the near sleeve is a shell or bag with no elbow in it; a fist drawn in front of a haft, not round it; necks are posts with an oval foot; a crowd repeats one head;
   round white eyes; everything too clean. Look for these six before you call it A-.
+- More kits made today, import freely (never edit another's): kit_mireB.js (`grasp`: a fist that closes on a pole), kit_mire3.js (`soak`, `over`: hidden wrist and ankle seams; moss, reeds), kit_hold3.js (limbs, shoes, ice and char, glass,
+  rust, straps), kit_hiveA.js (insects), kit_coastA.js (lanterns, burns), kit_harpy.js (wings, talons), kit_pithorse.js (a horse), kit_pits3.js (tufts, hose). Never let `f.r()` choose bones or layer order. End a build with `kit_foe3.tidy(f)`.
+- Motion sets learned today (notes/motion.md, end): options that keep held things upright, make poles strike with the business end, let things hang plumb with a lag, and the base `foe_grip_twohand`. Anything that hangs needs its own bone.
+  A test project needs copies, never links into the work tree. `/home/claude/team/pz.py` poses a foe in seconds.
+- The new fight light (agent `scenelight`) will light figures by the room's measured light and lay their silhouette on the floor: draw what touches the floor clearly, and keep painted glows on figures small.
 - Independent reviewer: agent `reviewer`. The director sends it your shipped work; its faults come back to you once. Fix what it names, nothing else.
 
 # Ostium art night, 2026-12-22/23: rules for every helper
