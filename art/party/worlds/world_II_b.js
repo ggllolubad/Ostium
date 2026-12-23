@@ -2245,8 +2245,8 @@ module.exports = {
     { key: 'stilt_fowler', name: 'Stilt-Fowler', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: require('./stilt_fowler').build },
     { key: 'turf_wife', name: 'Turf-Wife', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./turf_wife').build },
     { key: 'frog_catcher', name: 'Frog-Catcher', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: require('./frog_catcher').build },
-    { key: 'lantern_gnats', name: 'Lantern Gnats', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: lanternGnats },
-    { key: 'sin_eater', name: 'Sin-Eater', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: sinEater },
-    { key: 'leech_barber', name: 'Leech-Barber', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: leechBarber },
+    { key: 'lantern_gnats', name: 'Lantern Gnats', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: require('./lantern_gnats').build },
+    { key: 'sin_eater', name: 'Sin-Eater', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./sin_eater').build },
+    { key: 'leech_barber', name: 'Leech-Barber', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./leech_barber').build },
   ],
 };

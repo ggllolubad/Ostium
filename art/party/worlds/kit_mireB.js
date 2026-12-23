@@ -98,7 +98,7 @@ function leech(f, p, l, w, dx = 0, o = {}) {
 // ---- mud on a limb from a to b (b lower), h half its width, from t0 down: plates low, splashes above
 function caked(f, a, b, h, t0 = 0.4, o = {}) {
   const cols = ['#2b2119', '#43352a', '#5b4938']; const n = o.n ?? 34;
-  for (let i = 0; i < n; i++) { const t = t0 + (1.06 - t0) * Math.sqrt(f.r()), u = rnd(f, -1, 1) * h, r = (0.9 + 3.6 * (t - t0) * f.r() / (1.06 - t0)) * (o.k || 1), c = lp(a, b, t, u); f.flat([add(c, [-r * 1.3, 0]), add(c, [-r * 0.2, -r]), add(c, [r * 1.4, -r * 0.3]), add(c, [r * 0.8, r * 0.9]), add(c, [-r * 0.7, r])], cols[i % 3], { op: 0.85 }); if (c[1] > (o.max ?? 1e9)) continue; if (i % 6 === 0 && c[1] + r * 4 < (o.max ?? 1e9)) f.stroke([c, add(c, [0.5, r * 2.4]), add(c, [0, r * 4])], r * 0.9, cols[0], { op: 0.7, taper: 'start' }); }
+  for (let i = 0; i < n; i++) { const t = t0 + (1.06 - t0) * Math.sqrt(f.r()), u = rnd(f, -1, 1) * h, r = (0.9 + 3.6 * (t - t0) * f.r() / (1.06 - t0)) * (o.k || 1), c = lp(a, b, t, u); if (c[1] > (o.max ?? 1e9)) continue; f.flat([add(c, [-r * 1.3, 0]), add(c, [-r * 0.2, -r]), add(c, [r * 1.4, -r * 0.3]), add(c, [r * 0.8, r * 0.9]), add(c, [-r * 0.7, r])], cols[i % 3], { op: 0.85 }); if (i % 6 === 0 && c[1] + r * 4 < (o.max ?? 1e9)) f.stroke([c, add(c, [0.5, r * 2.4]), add(c, [0, r * 4])], r * 0.9, cols[0], { op: 0.7, taper: 'start' }); }
 }
 // old bites: two facing half moons of small scars
 function bites(f, L, p = M.skin) { for (const [x, y, r, a] of L) { const F = frame([x, y], a, r); for (const s of [1, -1]) for (let i = 0; i < 5; i++) { const t = -0.9 + i * 0.45, q = F([[Math.sin(t) * 1.1, s * (0.35 + 0.5 * Math.cos(t))]])[0]; f.flat(ell(q, r * 0.16, r * 0.12, a, 6), p.dd, { op: 0.8 }); } } }
@@ -151,6 +151,13 @@ function crop(f, hF, c, hr, len, flow, o = {}) {
 // a CLOSED hand on a bar, the back of it to us: the fingers go over the bar and turn away in their own shade. ax the bar's angle, ts +1/-1: which end of
 // it the thumb lies toward, s the hand's size as in F3.fist
 const grasp = (f, C, ax, W, s, p, o = {}) => { const d = norm(sub(C, W)); W3.fadeIn(f, add(W, mul(d, -s * 0.04)), add(W, mul(d, s * 0.26)), () => F2.grip(f, C, ax + ((o.ts ?? 1) > 0 ? 0 : Math.PI), W, s * (o.k ?? 0.8), F3.flesh(f, p, { inkW: 1.6, maxShade: s * 0.1 }), { back: true, tone: p, wrist: o.wrist ?? s * 0.3 })); };
+// a dried stain in cloth: c middle, r reach; soaked to a ragged edge that dried darkest, patchy inside, with satellites
+function stainOn(f, c, rx, ry, col = '#6b3e2a', o = {}) {
+  const n = 26, a0 = f.r() * 6, q = k => Array.from({ length: n }, (_, i) => { const a = i / n * 6.283, w = 0.78 + 0.16 * Math.sin(a * 3 + a0) + 0.12 * Math.sin(a * 7 + a0 * 2) + rnd(f, -0.09, 0.09); return [c[0] + Math.cos(a) * rx * w * k, c[1] + Math.sin(a) * ry * w * k]; }), e = q(1);
+  f.flat(e, col, { op: o.op ?? 0.42 }); for (let i = 0; i < n; i += 3) if (f.r() < 0.75) f.stroke([e[i], e[(i + 1) % n], e[(i + 2) % n], e[(i + 3) % n]], rnd(f, 1.6, 3), mix(col, '#1a0f0c', 0.45), { op: 0.6 });
+  for (let i = 0; i < rx * ry / 26; i++) { const a = f.r() * 6.283, r = Math.sqrt(f.r()) * 0.8, z = [c[0] + Math.cos(a) * rx * r, c[1] + Math.sin(a) * ry * r]; f.flat(wob(f, ell(z, rnd(f, 2, 6), rnd(f, 1.4, 4), rnd(f, 0, 3), 7), 2), i % 3 ? mix(col, '#1a0f0c', 0.4) : col, { op: 0.42 }); }
+  for (let i = 0; i < 12; i++) { const a = f.r() * 6.283, r = rnd(f, 1.05, 1.6); f.flat(ell([c[0] + Math.cos(a) * rx * r, c[1] + Math.sin(a) * ry * r], rnd(f, 0.9, 2.8), rnd(f, 0.8, 2), a, 6), col, { op: 0.6 }); }
+}
 // loose threads at a torn edge
 const threads = (f, L, col = '#a39a7e') => { for (const [x, y, l] of L) f.line([[x, y], [x + rnd(f, -3, 3), y + l * 0.5], [x + rnd(f, -4, 4), y + l]], 1.2, col, { op: 0.9 }); };
-module.exports = Object.assign({}, B, { mould, grasp, crop, toadstool, flesh, hole, hem, threads, M, fig, fo, wob, mud, blister, bracket, moss, caps, eelDry, eel, leech, caked, bites, band, cord, knot, patch, rot_ });
+module.exports = Object.assign({}, B, { mould, stainOn, grasp, crop, toadstool, flesh, hole, hem, threads, M, fig, fo, wob, mud, blister, bracket, moss, caps, eelDry, eel, leech, caked, bites, band, cord, knot, patch, rot_ });
