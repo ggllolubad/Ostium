@@ -51,6 +51,8 @@ const AMB := {
 const TITLES := {"guesthouse": ["The Hosteller", "The guest book"], "almonry": ["Brother Fenn", "The ledger"], "smithy": ["Mother Hild", "The anvil"],
 	"infirmarium": ["Sister Wenna", "The treatment table"], "cellarium": ["Godric", "The tally board"], "sacristy": ["Sister Ide", "The relic case"],
 	"scriptorium": ["Brother Lucan", "The Codex"], "chapter": ["Prior Aldric", "The charter"], "company": ["The company", "At the cross"]}
+## The size on the shelf of one of each of the goods (cel_*.png, art/party/ink3d/panels/goods.py), whatever its density.
+const CEL := {"food": Vector2(112, 84), "light": Vector2(60, 120), "medicine": Vector2(70, 130), "tools": Vector2(150, 110)}
 const SLOT_NAMES := {"weapon": "Weapon", "armor": "Armour", "trinket1": "Trinket", "trinket2": "Trinket"}
 const ROMAN := ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV"]
 
@@ -62,6 +64,7 @@ func _ready() -> void:
 	L = all.get(art, {})
 	var bg := TextureRect.new()
 	bg.texture = load(UI + "panels/%s.webp" % art)
+	bg.size = size
 	Stage.centre(bg, Vector2(2400, 1250))   # painted past the stage: its veil reaches the window's edges
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
@@ -1390,7 +1393,7 @@ func _build_cellarium() -> void:
 		var total: int = base[key] + bonus[key] + have
 		var nb: int = base[key] + bonus[key]
 		var tex: Texture2D = load(SHOP_UI + "cel_%s.png" % key)
-		var isz: Vector2 = tex.get_size() * 0.5
+		var isz: Vector2 = CEL[key]
 		var per := maxi(1, ceili(total / 3.0))
 		var inner: float = lw - 64.0
 		var stp: float = minf(isz.x * 0.95, (inner - isz.x) / maxf(1.0, per - 1)) if per > 1 else 0.0
