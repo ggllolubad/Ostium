@@ -1,0 +1,12 @@
+{
+ "base": "foe_grip_onehand",
+ "grips": [
+  {
+   "prop": "prop",
+   "side": "n"
+  }
+ ],
+ "level": {
+  "prop": 0.65
+ }
+}

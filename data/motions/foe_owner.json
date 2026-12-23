@@ -18,10 +18,7 @@
    {
     "t": 0.58,
     "e": "snap",
-    "off": [
-     16,
-     0
-    ],
+    "off": [16, 0],
     "sq": 0.97,
     "b": {
      "upperarm_n": -87.6,
@@ -53,5 +50,136 @@
   "The Lamp Drops": "both_hands",
   "Backhand": "both_hands",
   "Lift to the Chest": "both_hands"
+ },
+ "dyn": {
+  "lamp": "plumb"
+ },
+ "death": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0,
+    "e": "lin"
+   },
+   {
+    "t": 0.2,
+    "e": "snap",
+    "pel": [-4, 14],
+    "off": [-10, 0],
+    "lean": -5,
+    "g": {
+     "reach": -8.4
+    },
+    "b": {
+     "torso": 8,
+     "head": -12
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "io",
+    "pel": [4, 0.0],
+    "lean": 0.0,
+    "sq": 0.995,
+    "b": {
+     "torso": 4.199999999999999,
+     "head": 16.799999999999997
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "in",
+    "pel": [8, 0],
+    "lean": 0,
+    "sq": 0.99,
+    "g": {
+     "reach": 14
+    },
+    "b": {
+     "torso": 6,
+     "head": 24
+    }
+   }
+  ],
+  "plant": true,
+  "still": 1.0,
+  "hold": true
+ },
+ "guard": {
+  "dur": 0.7,
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "snap",
+    "pel": [-4, 10],
+    "lean": 2,
+    "sq": 0.98,
+    "g": {
+     "reach": 18.0,
+     "oreach": 18.0
+    },
+    "b": {
+     "torso": 8,
+     "head": 8
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "io",
+    "pel": [-3, 8],
+    "lean": 2,
+    "g": {
+     "reach": 16.2,
+     "oreach": 15.6
+    },
+    "b": {
+     "torso": 7,
+     "head": 7
+    }
+   }
+  ],
+  "impact": 0.3,
+  "plant": true,
+  "still": 0.9,
+  "fx": "ward"
+ },
+ "protect": {
+  "dur": 0.75,
+  "keys": [
+   {
+    "t": 0.35,
+    "e": "out",
+    "pel": [-8, 8],
+    "off": [-20, -4],
+    "lean": -3,
+    "g": {
+     "reach": 18.0,
+     "oreach": 24.0
+    },
+    "b": {
+     "torso": -6,
+     "head": -6
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "io",
+    "pel": [-6, 6],
+    "off": [-12, 0],
+    "lean": -2,
+    "g": {
+     "reach": 14.4,
+     "oreach": 20.4
+    },
+    "b": {
+     "torso": -4,
+     "head": -4
+    }
+   }
+  ],
+  "impact": 0.35,
+  "plant": true,
+  "still": 0.9,
+  "fx": "ward"
  }
 }

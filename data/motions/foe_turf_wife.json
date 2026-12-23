@@ -1,0 +1,59 @@
+{
+ "base": "foe_grip_load",
+ "grips": [
+  {
+   "prop": "stick",
+   "side": "f",
+   "slide": true
+  }
+ ],
+ "planted": {
+  "stick": [20, 474]
+ },
+ "lift_in": [],
+ "death": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0,
+    "e": "lin"
+   },
+   {
+    "t": 0.2,
+    "e": "snap",
+    "pel": [-4, 14],
+    "off": [-10, 0],
+    "lean": -5,
+    "b": {
+     "torso": 8,
+     "head": -12
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "io",
+    "pel": [4, 25.5],
+    "lean": 1.5,
+    "sq": 0.96,
+    "b": {
+     "torso": 9.799999999999999,
+     "head": 5.6
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "in",
+    "pel": [8, 34],
+    "lean": 3,
+    "sq": 0.92,
+    "b": {
+     "torso": 14,
+     "head": 8
+    }
+   }
+  ],
+  "plant": true,
+  "still": 1.0,
+  "hold": true
+ }
+}

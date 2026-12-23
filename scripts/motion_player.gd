@@ -1423,9 +1423,11 @@ func _dynamics(rig: BoneRig, delta: float) -> void:
 			var C: float = 2.0 * float(p.z) * sqrt(K)
 			var u := Vector2.from_angle(float(st.phi))
 			var throw: float = u.cross(-a) / L * float(p.i)
-			var alpha: float = -K * wrapf(float(st.phi) - phi_t, -PI, PI) - C * float(st.w) + throw
-			st.w = float(st.w) + alpha * dt
-			st.phi = float(st.phi) + float(st.w) * dt
+			var parts := ceili(maxf(C * dt, sqrt(K) * dt) / 0.6) if p.get("free", false) else 1   # a stiff one in smaller steps, or it runs wild
+			for n in parts:
+				var alpha: float = -K * wrapf(float(st.phi) - phi_t, -PI, PI) - C * float(st.w) + throw
+				st.w = float(st.w) + alpha * dt / parts
+				st.phi = float(st.phi) + float(st.w) * dt / parts
 			var own := wrapf(float(st.phi) - phi_c, -PI, PI)
 			var lim := deg_to_rad(float(p.max))
 			if abs(own) > lim:

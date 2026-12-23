@@ -119,10 +119,7 @@
   "impact": 0.66,
   "still": 0.95,
   "fx": "pierce",
-  "hits": [
-   0.4,
-   0.66
-  ],
+  "hits": [0.4, 0.66],
   "plant": true
  },
  "still": {
@@ -159,5 +156,52 @@
   "Two Strikes": "two",
   "Stand Still": "still",
   "The Crop Splits": "two"
+ },
+ "death": {
+  "dur": 1.4,
+  "keys": [
+   {
+    "t": 0,
+    "e": "lin"
+   },
+   {
+    "t": 0.2,
+    "e": "snap",
+    "sq": 0.985,
+    "b": {
+     "neck_1": -8,
+     "neck_2": 10,
+     "head": -10
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "io",
+    "sq": 0.96,
+    "b": {
+     "neck_1": 26,
+     "neck_2": -22,
+     "neck_3": -6,
+     "head": 30,
+     "wing": -4
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "in",
+    "sq": 0.9,
+    "b": {
+     "neck_1": 44,
+     "neck_2": -30,
+     "neck_3": -4,
+     "head": 40,
+     "wing": -8,
+     "body": 2
+    }
+   }
+  ],
+  "plant": true,
+  "still": 1.0,
+  "hold": true
  }
 }

@@ -1,0 +1,18 @@
+{
+ "base": "foe_grip_polearm",
+ "wrist": 35,
+ "dyn": {
+  "eel_1": "plumb",
+  "eel_2": "plumb",
+  "eel_3": "plumb",
+  "eel_4": "plumb",
+  "eel_5": "plumb",
+  "eel_6": "plumb",
+  "eel_7": "plumb",
+  "eel_8": "plumb",
+  "eel_9": "plumb",
+  "eel_10": "plumb",
+  "eel_11": "plumb",
+  "eel_12": "plumb"
+ }
+}

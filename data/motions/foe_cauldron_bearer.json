@@ -1,0 +1,17 @@
+{
+ "base": "foe_grip_load",
+ "grips": [
+  {
+   "prop": "yoke",
+   "side": "n"
+  },
+  {
+   "prop": "yoke",
+   "side": "f"
+  }
+ ],
+ "dyn": {
+  "pot_n": "plumb",
+  "pot_f": "plumb"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "base": "foe_grip_load",
+ "grips": [
+  {
+   "prop": "staff",
+   "side": "f",
+   "slide": true
+  }
+ ],
+ "planted": {
+  "staff": [201, 924]
+ },
+ "lift_in": []
+}

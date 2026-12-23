@@ -1,0 +1,7 @@
+{
+ "base": "foe_grip_polearm",
+ "wrist": 35,
+ "planted": {
+  "spear": [90, 474]
+ }
+}

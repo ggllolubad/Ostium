@@ -61,10 +61,7 @@
      "beam": -2.5
     },
     "s": {
-     "spine_1": [
-      16,
-      0
-     ]
+     "spine_1": [16, 0]
     }
    },
    {
@@ -75,10 +72,7 @@
      "beam": -1
     },
     "s": {
-     "spine_1": [
-      6,
-      0
-     ]
+     "spine_1": [6, 0]
     }
    }
   ],
@@ -91,5 +85,6 @@
   "The Full Turn": "turn",
   "Sparks off the Tyre": "turn",
   "The Trough Flashes": "kick"
- }
+ },
+ "still_base": true
 }

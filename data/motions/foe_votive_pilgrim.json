@@ -1,0 +1,58 @@
+{
+ "base": "foe_grip_polearm",
+ "wrist": 35,
+ "dyn": {
+  "votives": "plumb"
+ },
+ "stiff_legs": [
+  "thigh_f"
+ ],
+ "planted": {
+  "crutch": [110, 472]
+ },
+ "death": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0,
+    "e": "lin"
+   },
+   {
+    "t": 0.2,
+    "e": "snap",
+    "pel": [-4, 14],
+    "off": [-10, 0],
+    "lean": -5,
+    "b": {
+     "torso": 8,
+     "head": -12
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "io",
+    "pel": [4, 25.5],
+    "lean": 2.5,
+    "sq": 0.96,
+    "b": {
+     "torso": 14.0,
+     "head": 18.2
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "in",
+    "pel": [8, 34],
+    "lean": 5,
+    "sq": 0.92,
+    "b": {
+     "torso": 20,
+     "head": 26
+    }
+   }
+  ],
+  "plant": true,
+  "still": 1.0,
+  "hold": true
+ }
+}

@@ -1,4 +1,16 @@
 {
- "base": "foe_grip_polearm",
- "grips": []
+ "base": "foe_grip_twohand",
+ "grips": [
+  {
+   "prop": "pole",
+   "side": "f",
+   "slide": true
+  }
+ ],
+ "tips": {
+  "pole": [172, 32]
+ },
+ "dyn": {
+  "lantern": "plumb"
+ }
 }

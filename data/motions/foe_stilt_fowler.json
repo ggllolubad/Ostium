@@ -1,4 +1,71 @@
 {
  "base": "foe_grip_polearm",
- "grips": []
+ "wrist": 35,
+ "tips": {
+  "netpole": [119, 12]
+ },
+ "planted": {
+  "netpole": [35, 642]
+ },
+ "grips": [
+  {
+   "prop": "netpole",
+   "side": "f",
+   "slide": true
+  }
+ ],
+ "death": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0,
+    "e": "lin"
+   },
+   {
+    "t": 0.2,
+    "e": "snap",
+    "pel": [-4, 14],
+    "off": [-10, 0],
+    "lean": -5,
+    "b": {
+     "torso": 8,
+     "head": -12
+    },
+    "aim": {
+     "w": [110, 25]
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "io",
+    "pel": [4, 27.0],
+    "lean": 2.5,
+    "sq": 0.96,
+    "b": {
+     "torso": 14.0,
+     "head": 14.0
+    },
+    "aim": {
+     "w": [110, 25]
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "in",
+    "pel": [8, 36],
+    "lean": 5,
+    "sq": 0.92,
+    "b": {
+     "torso": 20,
+     "head": 20
+    },
+    "aim": {
+     "w": [110, 25]
+    }
+   }
+  ],
+  "plant": true,
+  "still": 1.0,
+  "hold": true
+ }
 }

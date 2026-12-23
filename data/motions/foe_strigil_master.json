@@ -1,0 +1,48 @@
+{
+ "base": "foe_grip_onehand",
+ "weapon": "n",
+ "wrist": 40,
+ "dyn": {
+  "glove_n": "plumb",
+  "glove_f": "plumb"
+ },
+ "protect": {
+  "dur": 0.75,
+  "keys": [
+   {
+    "t": 0.35,
+    "e": "out",
+    "pel": [-8, 8],
+    "off": [-20, -4],
+    "lean": -3,
+    "b": {
+     "torso": -6,
+     "head": -6
+    },
+    "aim": {
+     "w": [70, -30, -60],
+     "o": [70, -10]
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "io",
+    "pel": [-6, 6],
+    "off": [-12, 0],
+    "lean": -2,
+    "b": {
+     "torso": -4,
+     "head": -4
+    },
+    "aim": {
+     "w": [72, -28, -58],
+     "o": [70, -10]
+    }
+   }
+  ],
+  "impact": 0.35,
+  "plant": true,
+  "still": 0.9,
+  "fx": "ward"
+ }
+}
