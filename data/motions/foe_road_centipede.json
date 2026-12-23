@@ -1,0 +1,319 @@
+{
+ "base": "foe_coil",
+ "strike": {
+  "dur": 0.8,
+  "impact": 0.54,
+  "still": 0.85,
+  "fx": "melee",
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "off": [
+     -12,
+     0
+    ],
+    "b": {
+     "rear_1": -9,
+     "rear_2": -10,
+     "rear_3": -6,
+     "head": -8,
+     "antenna_n": -10,
+     "antenna_f": -8,
+     "claw_n": -22,
+     "claw_f": 16
+    }
+   },
+   {
+    "t": 0.54,
+    "e": "snap",
+    "off": [
+     34,
+     0
+    ],
+    "b": {
+     "rear_1": 20,
+     "rear_2": 24,
+     "rear_3": 6,
+     "head": -4,
+     "antenna_n": -26,
+     "antenna_f": -22,
+     "claw_n": 8,
+     "claw_f": -6
+    }
+   },
+   {
+    "t": 0.76,
+    "e": "out",
+    "off": [
+     26,
+     0
+    ],
+    "b": {
+     "rear_1": 13,
+     "rear_2": 16,
+     "rear_3": 5,
+     "head": 0,
+     "antenna_n": -12,
+     "antenna_f": -10
+    }
+   }
+  ]
+ },
+ "heavy": {
+  "dur": 1.0,
+  "impact": 0.6,
+  "still": 0.9,
+  "fx": "melee",
+  "keys": [
+   {
+    "t": 0.44,
+    "e": "out",
+    "off": [
+     -18,
+     0
+    ],
+    "b": {
+     "rear_1": -13,
+     "rear_2": -14,
+     "rear_3": -8,
+     "head": -12,
+     "antenna_n": -14,
+     "antenna_f": -12,
+     "claw_n": -26,
+     "claw_f": 20
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "snap",
+    "off": [
+     48,
+     0
+    ],
+    "b": {
+     "rear_1": 27,
+     "rear_2": 30,
+     "rear_3": 6,
+     "head": -8,
+     "antenna_n": -34,
+     "antenna_f": -30,
+     "claw_n": 10,
+     "claw_f": -8
+    }
+   },
+   {
+    "t": 0.82,
+    "e": "out",
+    "off": [
+     34,
+     0
+    ],
+    "b": {
+     "rear_1": 18,
+     "rear_2": 20,
+     "rear_3": 5,
+     "head": -2,
+     "antenna_n": -14,
+     "antenna_f": -12
+    }
+   }
+  ]
+ },
+ "sweep": {
+  "dur": 0.95,
+  "impact": 0.55,
+  "still": 0.85,
+  "fx": "melee",
+  "keys": [
+   {
+    "t": 0.35,
+    "e": "out",
+    "b": {
+     "rear_1": -10,
+     "rear_2": -12,
+     "rear_3": -6,
+     "head": -8,
+     "seg_b1": 2,
+     "seg_b2": 2,
+     "seg_b3": 4
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "snap",
+    "off": [
+     24,
+     0
+    ],
+    "b": {
+     "rear_1": 19,
+     "rear_2": 20,
+     "rear_3": 6,
+     "head": -4,
+     "antenna_n": -24,
+     "antenna_f": -20
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "off": [
+     14,
+     0
+    ],
+    "b": {
+     "rear_1": 9,
+     "rear_2": 12,
+     "rear_3": 8,
+     "head": 4
+    }
+   }
+  ]
+ },
+ "guard": {
+  "dur": 0.7,
+  "impact": 0.3,
+  "still": 0.9,
+  "fx": "ward",
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "snap",
+    "off": [
+     -10,
+     0
+    ],
+    "b": {
+     "rear_1": -7,
+     "rear_2": 12,
+     "rear_3": 20,
+     "head": 18,
+     "antenna_n": -10,
+     "antenna_f": -8
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "io",
+    "off": [
+     -8,
+     0
+    ],
+    "b": {
+     "rear_1": -6,
+     "rear_2": 11,
+     "rear_3": 18,
+     "head": 16
+    }
+   }
+  ]
+ },
+ "protect": {
+  "dur": 0.7,
+  "impact": 0.3,
+  "still": 0.9,
+  "fx": "ward",
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "snap",
+    "off": [
+     -10,
+     0
+    ],
+    "b": {
+     "rear_1": -7,
+     "rear_2": 12,
+     "rear_3": 20,
+     "head": 18
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "io",
+    "off": [
+     -8,
+     0
+    ],
+    "b": {
+     "rear_1": -6,
+     "rear_2": 11,
+     "rear_3": 18,
+     "head": 16
+    }
+   }
+  ]
+ },
+ "death": {
+  "dur": 1.4,
+  "hold": true,
+  "still": 1.0,
+  "keys": [
+   {
+    "t": 0.16,
+    "e": "snap",
+    "off": [
+     -10,
+     0
+    ],
+    "b": {
+     "rear_1": -10,
+     "rear_2": -12,
+     "rear_3": -10,
+     "head": -10,
+     "antenna_n": 14,
+     "antenna_f": 10
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "io",
+    "b": {
+     "rear_1": 12,
+     "rear_2": 16,
+     "rear_3": 12,
+     "head": 12,
+     "antenna_n": 6,
+     "antenna_f": 4
+    }
+   },
+   {
+    "t": 0.86,
+    "e": "in",
+    "off": [
+     8,
+     0
+    ],
+    "b": {
+     "rear_1": 50,
+     "rear_2": 33,
+     "rear_3": 2,
+     "head": -16,
+     "antenna_n": 22,
+     "antenna_f": 16,
+     "claw_n": 14,
+     "claw_f": -10
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "out",
+    "off": [
+     8,
+     0
+    ],
+    "b": {
+     "rear_1": 47,
+     "rear_2": 31,
+     "rear_3": 3,
+     "head": -12,
+     "antenna_n": 30,
+     "antenna_f": 24,
+     "claw_n": 18,
+     "claw_f": -14
+    }
+   }
+  ]
+ }
+}

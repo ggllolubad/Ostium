@@ -2253,14 +2253,14 @@ module.exports = {
     { key: 'procession', name: 'The Procession', tier: 'ruler', w: 2400, h: 2400, flip: true, build: procession },
     { key: 'cicada_under_the_road', name: 'The Cicada Under the Road', tier: 'ruler', w: 2000, h: 2600, flip: true, build: cicadaUnderTheRoad },
     { key: 'courier', name: 'The Courier', tier: 'elite', w: 1900, h: 1500, flip: true, build: courier },
-    { key: 'road_centipede', name: 'Road Centipede', tier: 'elite', w: 2200, h: 1400, flip: true, build: roadCentipede },
+    { key: 'road_centipede', name: 'Road Centipede', tier: 'elite', w: 2200, h: 1400, flip: true, build: require('./road_centipede').build },
     { key: 'dowser', name: 'The Dowser', tier: 'human', w: 600, h: 820, flip: true, build: require('./dowser').build },
     { key: 'struck_shepherd', name: 'Struck Shepherd', tier: 'human', w: 600, h: 820, flip: true, build: require('./struck_shepherd').build },
     { key: 'highwayman', name: 'Highwayman', tier: 'human', w: 600, h: 820, flip: true, build: require('./highwayman').build },
     { key: 'tinker', name: 'The Tinker', tier: 'human', w: 640, h: 960, flip: true, build: require('./tinker').build },
     { key: 'road_warden', name: 'Road-Warden', tier: 'human', w: 600, h: 1400, flip: true, build: require('./road_warden').build },
-    { key: 'spire_termites', name: 'Spire Termites', tier: 'small', w: 600, h: 820, flip: true, build: spireTermites },
-    { key: 'antlion', name: 'Antlion', tier: 'large', w: 1250, h: 1100, flip: true, build: antlion },
+    { key: 'spire_termites', name: 'Spire Termites', tier: 'small', w: 600, h: 820, flip: true, build: require('./spire_termites').build },
+    { key: 'antlion', name: 'Antlion', tier: 'large', w: 1250, h: 1100, flip: true, build: require('./antlion').build },
   ],
 };
 // every figure's ground line is its canvas height minus 30 (the rig export reads groundY from the figure options)
