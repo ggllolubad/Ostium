@@ -2,4 +2,4 @@
 'use strict';
 require('./room_kit3').room({ room: 'sky_gate', world: 'XV', look: { sky_id: 6,
   ink: '#14141c', shadow: '#2c3040', air: '#aebccc', airz: [40, 420], airk: .5, sun: '#fff4dc', sunk: .95, fill: '#a4b4cc', fillk: .20, amb: '#5a6274', ambk: .44,
-  lampk: .8, gamma: .72, vig: .38, sheen: .3, skyink: .8 } });
+  lampk: .8, gamma: .72, vig: .38, sheen: .3, skyink: .4 } });

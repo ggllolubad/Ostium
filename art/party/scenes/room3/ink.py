@@ -139,7 +139,7 @@ def lines(G, L, S, x0, y0):
     ink = np.maximum(ink, .62 * np.clip(np.maximum(lo * .55 * S * zf * wv * .5, .4) + .5 - d, 0, 1) * ss(-.9, -.1, noise(Z.shape, x0, y0, 20 * S, 23)))
     ink = np.maximum(ink, G[..., 16] * .85)
     pale = ss(.10, .5, cvx) * (J < .2); pale = cv2.GaussianBlur(pale, (0, 0), max(.3, .22 * S)) * ss(-.7, .3, noise(Z.shape, x0, y0, 12 * S, 24))
-    return ink, np.clip(pale * 1.3, 0, 1)
+    return ink, np.clip(pale * 1.3, 0, 1) * np.clip(46 / Z, 0, 1) ** 2   # worn edges fade far off: on distant steps they were white noise
 
 
 def voids(c, G, V, L, S, x0, y0):
