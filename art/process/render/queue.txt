@@ -5,7 +5,10 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 1.5 drum_seer voiceless_chief silent_singers
-figures --px 1.5 hearth_grandmother
-figures --px 1.5 sledge_hauler snow_house_builder ice_fisher
-figures --px 2 hush_child
+figures --px 1.5 blight_dryad pond_swan
+figures --px 1.5 antlered_mother
+figures --px 1.5 spore_deer mole_catcher the_gardener
+figures --px 1.5 green_lion
+figures --px 1.5 beekeeper thorn_knight ladys_fool
+figures --px 1.5 flower_strewer moth_witch
+figures --px 1.5 orchard_picker scarecrow
