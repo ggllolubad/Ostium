@@ -35,7 +35,7 @@ function vfire(f, roots, h, o = {}) {
   const mk = (t, g, dx = 0, dy = 0) => lick(add(t.p, [dx, dy]), t.h, t.w, t.lean, t.ph, { dir: t.dir, free: t.free, grow: g });
   const base = roots.length > 1 ? (g => { const L = G.alongLine(roots, Math.max(5, n), 0, 1), m = L.length - 1; return [...L.map((p, i) => add(p, [i === 0 ? -g : i === m ? g : 0, g * 0.6 + (i % 2) * s])), ...L.map((p, i) => add(p, [i === 0 ? -g : i === m ? g : 0, -h * (0.13 + 0.05 * (i % 2)) * (i === 0 || i === m ? 0.5 : 1) - g])).reverse()]; }) : null;
   // the cold line: the same body a hair wider, slid to one side so that it is thick here and gone there
-  if (base && o.base !== false) f.flat(base(0.8 * s), COLD.dim); for (const t of T) f.flat(mk(t, 0.7 * s, 0, 0).poly, COLD.dim); for (const t of T) if (t.e > 0.25 || t.free) f.flat(mk(t, 0.75 * s, (t.e > 0.62 ? 0.75 : -0.75) * s, -0.2 * s).poly, COLD.edge);
+  if (base && o.base !== false) f.flat(base(0.8 * s), COLD.dim); for (const t of T) f.flat(mk(t, 0.7 * s, 0, 0).poly, COLD.dim); for (const t of T) if (t.e > 0.25 || t.free) f.flat(mk(t, 0.75 * s, (t.e > 0.62 ? 0.75 : -0.75) * s, -0.2 * s).poly, o.edge || COLD.edge);
   if (base && o.base !== false) f.flat(base(0), COLD.black);
   const B = T.map(t => { const q = mk(t, 0); f.flat(q.poly, COLD.black); return q; });
   // inside: a second flame, hardly lighter than the first, and here and there the edge of a third
