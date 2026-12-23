@@ -5,7 +5,7 @@
 // One carries a ship's button, two share a snarl of fishing line, one drags a strip of sail, and one is dead and floating.
 // They come in over the wash low and in a stream, nearest largest. The water ends by itself. Built facing right.
 'use strict';
-const { K, E, INK, rnd, clipDraw, rib, water, foamLine, splash, jet, drip, rope } = require('./kit_foe3');
+const { K, E, INK, rnd, clipDraw, rib, water, foamLine, splash, jet, drip, rope , glow } = require('./kit_foe3');
 const V = require('./kit_VI');
 const { add, sub, mul, lerp, rot, mix, ell, frame, Fig } = E;
 const W = 600, H = 820, ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]);
@@ -35,6 +35,7 @@ function stormPetrels() {
   // the bird. c its breast, k size, t tilt; near / far wings as [wrist, tip] from the shoulder in its own units
   const bird = (c, k, t, o = {}) => {
     const col = o.col || '#3e434d', dir = o.back ? -1 : 1, F = p => p.map(q => { const r = add(c, rot([q[0] * k * dir, q[1] * k], t * dir)); return q[2] ? [...r, 1] : r; }), A = q => F([q])[0];
+    if (o.lift) { const z = A([0, -8]); glow(f, z, 86 * k, 70 * k, '#b9c6cc', o.lift); }
     if (o.far) wing(A([6, -14]), A(o.far[0]), A(o.far[1]), (o.fch || 34) * k, (o.fs ?? 1) * dir, mix(col, '#0a0c12', 0.35), { gap: 3 });
     // legs, thin and black, with webs
     const feet = []; for (const [x, kn, ft] of o.legs || [[-4, [-10, 34], [-18, 50]], [6, [4, 38], [-2, 56]]]) { const p = [A([x, 14]), A(kn), A(ft)]; f.line(p, 5 * k, INK); f.line(p, 2.6 * k, '#4b4e55'); const a = A(ft), w = o.run ? 0.1 : 0.6; const web = [a, add(a, rot([15 * k * dir, -3 * k], w * dir)), [...add(a, rot([13 * k * dir, 3 * k], w * dir)), 1], add(a, rot([14 * k * dir, 7 * k], w * dir)), [...add(a, rot([8 * k * dir, 6 * k], w * dir)), 1], add(a, rot([5 * k * dir, 10 * k], w * dir))]; f.flat(web, '#3a3c44', { stroke: INK, sw: 1.3 }); f.line([a, web[1]], 1, '#8b9098', { op: 0.7 }); feet.push(a); }
@@ -61,25 +62,25 @@ function stormPetrels() {
   };
   const J = (n, p) => f.joint(n, p, 'water');
   f.joint('water', [300, 740]);
-  const at = { 1: [128, 462], 2: [322, 432], 3: [470, 492], 4: [226, 556], 5: [392, 574], 6: [84, 584], 7: [520, 654], 8: [300, 650], 9: [150, 676], 10: [412, 708], 11: [250, 742] };
+  const at = { 1: [110, 372], 2: [300, 318], 3: [486, 420], 4: [208, 524], 5: [404, 552], 6: [66, 560], 7: [540, 640], 8: [306, 640], 9: [140, 672], 10: [424, 706], 11: [252, 742] };   // two well clear of the rest; the far ones pale with spray, the near ones dark
   for (const [i, p] of Object.entries(at)) J('bird_' + i, p); J('dead', [492, 760]); f.joint('sail', [226, 780], 'bird_11');
 
   f.bone('water'); water(f, { x0: 30, x1: 572, y: wl, d: 82, foam: 0.6 });
   foamLine(f, [[80, 730], [150, 724], [236, 732]], 8, { op: 0.7 }); foamLine(f, [[330, 728], [420, 722], [520, 730]], 9, { op: 0.75 });
 
-  f.bone('bird_1'); bird(at[1], 0.78, -0.12, { col: '#525963', far: [[14, -56], [4, -112]], near: [[-14, -52], [-46, -104]], gape: 0.25 });
-  f.bone('bird_2'); bird(at[2], 0.8, 0.34, { col: '#525963', far: [[30, -46], [64, -92]], fs: -1, near: [[-20, 34], [-44, 84]], ns: 1, under: true, gape: 0.35, legs: [[-6, [-22, 22], [-36, 30]], [0, [-16, 28], [-30, 40]]] });
-  f.bone('bird_3'); bird(at[3], 0.84, 0.05, { col: '#4d545e', far: [[24, -40], [-6, -92]], near: [[-30, -34], [-90, -50]], nch: 30, gape: 0.5, fan: 0.26 });
-  f.bone('bird_6'); bird(at[6], 0.92, -0.2, { far: [[24, 20], [30, 66]], fs: 1, near: [[4, 34], [-22, 84]], ns: 1, gape: 0.45, gap: 4, legs: [[-10, [-26, 26], [-42, 30]], [-4, [-20, 32], [-36, 40]]] });
-  f.bone('bird_4'); const b4 = bird(at[4], 0.96, 0.12, { far: [[34, -38], [64, -84]], fs: -1, near: [[-18, -44], [-76, -86]], gape: 0.2, tl: 0.2 });
-  f.bone('bird_5'); const b5 = bird(at[5], 0.98, -0.08, { far: [[20, -52], [40, -106]], fs: -1, near: [[2, -58], [18, -124]], nch: 34, gape: 0.12, gap: 5 });
+  f.bone('bird_1'); bird(at[1], 0.78, -0.12, { col: '#7b858d', far: [[14, -56], [4, -112]], near: [[-14, -52], [-46, -104]], gape: 0.25 });
+  f.bone('bird_2'); bird(at[2], 0.8, 0.34, { col: '#828c94', far: [[30, -46], [64, -92]], fs: -1, near: [[-20, 34], [-44, 84]], ns: 1, under: true, gape: 0.35, legs: [[-6, [-22, 22], [-36, 30]], [0, [-16, 28], [-30, 40]]] });
+  f.bone('bird_3'); bird(at[3], 0.84, 0.05, { col: '#747e87', far: [[24, -40], [-6, -92]], near: [[-30, -34], [-90, -50]], nch: 30, gape: 0.5, fan: 0.26 });
+  f.bone('bird_6'); bird(at[6], 0.92, -0.2, { col: '#646d76', far: [[24, 20], [30, 66]], fs: 1, near: [[4, 34], [-22, 84]], ns: 1, gape: 0.45, gap: 4, legs: [[-10, [-26, 26], [-42, 30]], [-4, [-20, 32], [-36, 40]]] });
+  f.bone('bird_4'); const b4 = bird(at[4], 0.96, 0.12, { lift: 0.26, col: '#5f6871', far: [[34, -38], [64, -84]], fs: -1, near: [[-18, -44], [-76, -86]], gape: 0.2, tl: 0.2 });
+  f.bone('bird_5'); const b5 = bird(at[5], 0.98, -0.08, { lift: 0.26, col: '#69727b', far: [[20, -52], [40, -106]], fs: -1, near: [[2, -58], [18, -124]], nch: 34, gape: 0.12, gap: 5 });
   { const q = b5.A([52, -12]); f.part(ell(q, 8, 7.4, 0.3, 12), { fill: '#8f7a46', shadow: '#40331a', light: '#cdb87c', shade: 0.4, inkW: 1.5, inkHeavy: 2, cast: false, hatch: false }); f.line(ell(q, 5, 4.6, 0.3, 12).slice(2, 9), 1.2, '#40331a'); f.stroke([add(q, [-3, 2]), add(q, [0, -3]), add(q, [3, 2])], 1.8, '#40331a'); f.flat([b5.A([47, -19]), b5.A([57, -14]), b5.A([54, -10]), b5.A([49, -15])], '#3f424a', { stroke: INK, sw: 1.2 }); }
-  f.bone('bird_8'); const b8 = bird(at[8], 1.0, 0.1, { back: true, far: [[26, -40], [40, -96]], fs: -1, near: [[-34, -36], [-86, -14]], nch: 36, gape: 0.6, ruff: 1.3, legs: [[-4, [2, 34], [-10, 52]], [6, [16, 32], [10, 54]]] });
-  f.bone('bird_7'); const b7 = bird(at[7], 0.98, -0.16, { far: [[4, -52], [-30, -104]], near: [[-32, -40], [-94, -78]], gape: 0.55, run: true, legs: [[-4, [-22, 30], [-40, 50]], [6, [16, 34], [14, 66]]] });
-  f.bone('bird_9'); const b9 = bird(at[9], 1.08, -0.1, { far: [[10, -52], [-10, -112]], gape: 0.62, ruff: 1.3, run: true, legs: [[-6, [-16, 34], [-26, 58]], [4, [12, 36], [6, 58]]] });
+  f.bone('bird_8'); const b8 = bird(at[8], 1.0, 0.1, { lift: 0.34, col: '#4d555f', back: true, far: [[26, -40], [40, -96]], fs: -1, near: [[-34, -36], [-86, -14]], nch: 36, gape: 0.6, ruff: 1.3, legs: [[-4, [2, 34], [-10, 52]], [6, [16, 32], [10, 54]]] });
+  f.bone('bird_7'); const b7 = bird(at[7], 0.98, -0.16, { lift: 0.3, col: '#565e68', far: [[4, -52], [-30, -104]], near: [[-32, -40], [-94, -78]], gape: 0.55, run: true, legs: [[-4, [-22, 30], [-40, 50]], [6, [16, 34], [14, 66]]] });
+  f.bone('bird_9'); const b9 = bird(at[9], 1.08, -0.1, { lift: 0.4, col: '#434a54', far: [[10, -52], [-10, -112]], gape: 0.62, ruff: 1.3, run: true, legs: [[-6, [-16, 34], [-26, 58]], [4, [12, 36], [6, 58]]] });
   // the broken wing: folded wrong at the wrist, dragged behind through the wash
-  { const A = b9.A, S = A([-2, -8]), Wr = A([-34, 6]), T = A([-72, 54]); wing(S, Wr, T, 34, -1, '#3e434d', { gap: 2 }); f.flat(ell(add(Wr, [0, 1]), 7, 5, 0.5, 9), '#5c1a17', { stroke: INK, sw: 1.2 }); f.stroke([add(Wr, [-3, 3]), add(Wr, [-10, -9])], 4.4, '#ddd6c4'); f.line([add(Wr, [-3, 3]), add(Wr, [-10, -9])], 1.2, INK, { op: 0.6 }); f.stroke([add(Wr, [2, 4]), add(Wr, [3, 18])], 3, '#5c1a17'); }
-  f.bone('bird_10'); const b10 = bird(at[10], 1.18, 0.02, { col: '#3a3f49', far: [[30, -40], [70, -78]], fs: -1, near: [[-22, -48], [-54, -112]], nch: 42, gape: 0.7, ruff: 1.25, run: true, gap: 3, legs: [[-6, [-20, 30], [-32, 44]], [6, [16, 30], [18, 42]]] });
+  { const A = b9.A, S = A([-2, -8]), Wr = A([-34, 6]), T = A([-72, 54]); wing(S, Wr, T, 34, -1, '#434a54', { gap: 2 }); f.flat(ell(add(Wr, [0, 1]), 7, 5, 0.5, 9), '#5c1a17', { stroke: INK, sw: 1.2 }); f.stroke([add(Wr, [-3, 3]), add(Wr, [-10, -9])], 4.4, '#ddd6c4'); f.line([add(Wr, [-3, 3]), add(Wr, [-10, -9])], 1.2, INK, { op: 0.6 }); f.stroke([add(Wr, [2, 4]), add(Wr, [3, 18])], 3, '#5c1a17'); }
+  f.bone('bird_10'); const b10 = bird(at[10], 1.18, 0.02, { lift: 0.42, col: '#353b45', far: [[30, -40], [70, -78]], fs: -1, near: [[-22, -48], [-54, -112]], nch: 42, gape: 0.7, ruff: 1.25, run: true, gap: 3, legs: [[-6, [-20, 30], [-32, 44]], [6, [16, 30], [18, 42]]] });
 
   // the snarl of line between two of them: round a wing, round a leg, a cork float in the middle of it
   f.bone('bird_4'); { const a = b4.A([-10, 6]), b = b8.A([10, -8]), m = add(lerp(a, b, 0.5), [18, 0]); const L = [b4.A([18, 10]), b4.A([-4, 20]), b4.A([-22, 4]), b4.A([-8, -12]), a, add(lerp(a, b, 0.25), [-14, 6]), m, add(m, [8, 12]), add(m, [-8, 14]), add(m, [-3, -4]), b, b8.A([-6, 12]), b8.A([-20, 0]), b8.A([-2, -14]), b8.A([14, 6])]; f.line(L, 3, INK, { op: 0.8 }); f.line(L, 1.4, '#cfcab8'); f.line([add(m, [-8, 14]), add(m, [-16, 40]), add(m, [-10, 62])], 1.4, '#cfcab8', { op: 0.9 }); f.part(ell(add(m, [2, 6]), 9, 6.5, 0.6, 10), { fill: '#86613c', shadow: '#3a2716', light: '#b08a5c', shade: 0.4, inkW: 1.4, inkHeavy: 2, cast: false }); }
@@ -92,7 +93,7 @@ function stormPetrels() {
     foamLine(f, [[420, 770], [470, 776], [540, 772], [566, 764]], 8, { op: 0.8 }); }
 
   // nearest: running on the water with a strip of sail
-  f.bone('bird_11'); const b11 = bird(at[11], 1.22, -0.12, { col: '#3a3f49', far: [[22, -48], [46, -104]], fs: -1, near: [[-34, -40], [-92, -62]], nch: 42, gape: 0.5, ruff: 1.2, run: true, gap: 2, legs: [[-6, [-20, 24], [-26, 36]], [8, [18, 26], [24, 34]]] });
+  f.bone('bird_11'); const b11 = bird(at[11], 1.22, -0.12, { lift: 0.4, col: '#3a3f49', far: [[22, -48], [46, -104]], fs: -1, near: [[-34, -40], [-92, -62]], nch: 42, gape: 0.5, ruff: 1.2, run: true, gap: 2, legs: [[-6, [-20, 24], [-26, 36]], [8, [18, 26], [24, 34]]] });
   f.bone('sail'); { const p = add(b11.feet[0], [4, -2]), q = v => v.map(z => [...add(p, z), z[2] || 0]);   // twisted tight at the leg it is caught on, spread on the water behind
     const sl = q([[6, -8], [-8, -12], [-26, -4], [-46, -8], [-74, -2], [-104, -4], [-140, 4, 1], [-126, 9, 1], [-146, 17, 1], [-112, 18], [-84, 25, 1], [-62, 17], [-38, 21, 1], [-22, 11], [-4, 9], [8, 2]]); f.part(sl, { fill: '#9a9684', shadow: '#4c4a44', light: '#cbc6b2', shade: 0.4, tex: 'weave626', texOp: 0.5, inkW: 1.6, inkHeavy: 2.8 });
     clipDraw(f, sl, () => { for (const [a, b, c] of [[[-2, -10], [-20, 0], [-44, 6]], [[-10, 4], [-34, 0], [-70, 6]], [[-40, -8], [-66, 8], [-90, 22]], [[-86, -4], [-104, 8], [-120, 16]]]) { f.stroke(q([a, b, c]), 5, '#3c3a36', { op: 0.8 }); f.stroke(q([a, b, c].map(z => [z[0] + 1, z[1] - 4])), 3, '#d8d3be', { op: 0.6 }); } });

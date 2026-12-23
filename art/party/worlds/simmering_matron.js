@@ -46,6 +46,9 @@ function simmeringMatron() {
   // =========== her body: a shift of linen boiled onto a mass of flesh
   const bod = [[470, 1210], [430, 1080], [420, 960], [452, 860], [540, 790], [660, 752], [800, 744], [950, 750], [1070, 786], [1150, 856], [1178, 960], [1170, 1080], [1130, 1210]];
   f.bone('body'); f.part([[440, 1230], [424, 1080], [470, 1010], [800, 980], [1130, 1010], [1174, 1080], [1160, 1230]], D.cloth(f, lin, { fill: '#8f8781', inkW: 2, inkHeavy: 3.6, cast: false }));
+  // the ball of each shoulder, on the trunk and behind it: under the arm at rest, it is what the arm turns on when it is lifted
+  const ball = (c, r, sg) => { f.bone('torso'); const p = Array.from({ length: 26 }, (_, i) => add(c, [Math.cos(i / 26 * 6.283) * r, Math.sin(i / 26 * 6.283) * r])), out = Array.from({ length: 15 }, (_, i) => { const t = -1.9 + i / 14 * 3.5; return add(c, [Math.cos(t) * r * sg, Math.sin(t) * r]); }); f.part(p, SK({ shade: 0, maxShade: 1, inkW: 0, inkHeavy: 0, cast: false })); clipDraw(f, p, () => { D.plane(f, [[-0.2, 1.1], [0.1, 0.5], [0.6, 0.2], [1.1, 0.0], [1.1, 1.1]].map(z => add(c, [z[0] * r * sg, z[1] * r])), skin.d, 0.7); f.stroke([[0.1, -0.86], [0.55, -0.66], [0.82, -0.3]].map(z => add(c, [z[0] * r * sg, z[1] * r])), 13, skin.l, { op: 0.6 }); f.stroke([[0.0, 0.62], [0.4, 0.5], [0.76, 0.2]].map(z => add(c, [z[0] * r * sg, z[1] * r])), 9, skin.dd, { op: 0.5 }); }); f.line(out, 4, INK); };
+  ball(add(SF, [-4, 28]), 104, 1); ball(add(SN, [2, 26]), 112, -1);
   f.bone('torso');
   const tk = Object.assign({}, D.cloth(f, lin, { inkW: 2.4, inkHeavy: 4.6, maxShade: 40, shade: 0.2, tex: 'weave331', texOp: 0.4 })); f.part(bod, tk);
   clipDraw(f, bod, () => {
