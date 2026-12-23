@@ -7,7 +7,7 @@
 // - a pen in 'pinch' runs 40 deg off the hand's own direction. Her pale halo over a black robe: SH.halo(C, 0, () => R.draw()).
 // - foe(): fcleaver / cleaver / axe: check sd by eye, the pale edge must face her: a raised blade of a foe who faces left wants sd 1.
 const R0 = require('./parts_orr'), { K, A, PV, A2, E3, Q, N, HX, Y, W, body, line, rng, PL, S, SOFT, clip, lg, rg, path, D2, L2, mix, f, INK } = R0, SH = require('./parts_sh1'), O1 = require('./parts_or'), X1 = R0.X;
-const LOG = m => require('fs').appendFileSync('/tmp/sp/OS/log.txt', m + '\n'), P2 = q => q.map(Math.round).join(',');
+const LOG = m => require('fs').appendFileSync('/tmp/or_os.log', m + '\n'), P2 = q => q.map(Math.round).join(',');
 // armOver(C, R, s, d): her arm s once more, over a table, rim or rod, seen only inside the outline d (leave her body out of d, and start it below the shoulder)
 function armOver(C, R, s, d) { SH.halo(C, 0, () => clip(C, d, () => R.wrap(() => R.arm(s)))); }
 // armFrom(C, R, s, o): the same, but the outline is found by itself: everything of the arm beyond the mantle's lap (at 'arm') or beyond the wrist (at 'hand': only the hand comes in front, the sleeve stays behind). also: a second outline to add (a forearm on a desk)

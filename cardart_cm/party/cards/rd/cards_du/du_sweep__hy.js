@@ -1,7 +1,7 @@
 'use strict';
 // Sweep (batch du-F, 2026-12-22). A salt marsh at sunset. He goes down on his front leg and brings the long blade round flat at the height of a knee -> every reed in its way is a stump, the whole band of plumes hangs in the air -> one foe has jumped, too late: the blade is through its shins; the other throws itself back.
 // Anchor: the level blade. Layers: marsh -> standing reeds -> far foe, near foe -> swish -> him -> blade -> flying plumes -> stumps.
-const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), W = require('../parts_bw'), T = require('../parts_du6'), { hy } = K;
+const K = require('../r2kit'), LV = require('../parts_lvd'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), W = require('../parts_bw'), T = require('../parts_du6'), { hy } = K;
 module.exports = () => { const C = hy.card('du_sweep', { land: [700, 460] }), L = [640, 300], lit = '#ffc878', r = PV.rng11(6); T.saltMarsh(C, { sun: [560, 296] });
   for (let i = 0; i < 13; i++) T.plainReed(C, 1064 + i * 9 + r() * 8, 580 + r() * 20, 230 + r() * 130, 6 + r() * 26, { cut: false, seed: i + 3 });
   const F0 = B2.F0(C, { L, lit, glow: 0.2 });
@@ -14,7 +14,7 @@ module.exports = () => { const C = hy.card('du_sweep', { land: [700, 460] }), L 
   const arc = Array.from({ length: 17 }, (_, i) => { const t = (196 - i * 12.6) * U.D2; return [470 + Math.cos(t) * 440, 500 + Math.sin(t) * 62]; }); B2.trail(C, arc, 34, { op: 0.7, side: -1, pw: 0.8 });
   const o = { at: [226, 420], scale: 0.96, rot: 2, hide: ['rapier', 'dagger'] }, g = [400, 482], a = 1; U.feetShadow(C, [80, 340], 600, 1);
   const R = U.fit(C, 'duelist', { torso: 52, head: -30, cape: 40, sash: 40 }, o, { n: g, f: [130, 260], feet: { n: [336, 566], f: [60, 572] }, heel: { f: 30 } });
-  T.steel(C, g, a, 372, { w: 10, part: 'blade', wet: [0.74, 0.98] }); K.lit(C, () => R.draw(), { dx: 5, dy: 4, rim: lit }); T.steel(C, g, a, 100, { k: 1.3, part: 'hilt' }); R.top(['hand_n']); T.rimArm(C, R, ['forearm_f', 'hand_f'], { col: '#ffc878' });
+  T.steel(C, g, a, 372, { w: 10, part: 'blade', wet: [0.74, 0.98] }); K.lit(C, () => R.draw(), { dx: 5, dy: 4, rim: lit }); T.steel(C, g, a, 100, { k: 1.3, part: 'hilt' }); R.top(['hand_n']); LV.armGlow(C, R, 'f', { col: '#ffc878' });
   BM.cut(C, [[674, 474], [694, 480], [716, 474]], 15, [[8, 34, 6]], { seed: 4 });
   T.bloodArc(C, [726, 474], -14, 130, 50, { seed: 5, n: 4, w: 3.4 });
   for (const [x, y, an, l, L2] of [[500, 420, -58, 40, 70], [516, 326, -80, 44, 78], [572, 410, -36, 36, 66], [586, 300, -106, 42, 78], [622, 366, -66, 36, 60], [508, 214, -52, 42, 74], [470, 176, -100, 38, 70], [566, 186, -70, 30, 54], [470, 120, -20, 34, 62]]) T.flyReed(C, [x, y], an, l, L2, x);

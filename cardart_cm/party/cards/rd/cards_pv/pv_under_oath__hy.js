@@ -1,7 +1,7 @@
 'use strict';
 // Under Oath (pv-b2, 2026-12-22). A stone chapter room, one shaft of day falling on the oath table. The foe has come to swear: its hand lies flat on the open book, and the book is turned to the foe -> from across the table he sets his gauntleted fist down on the back of that hand -> the lie bites: light burns up out of the writing between its fingers and the sleeve is smoking.
 // One man, one foe, nothing tied. Anchor: the hand on the page. Layers: room, shaft -> foe -> him -> table, book -> light -> hand, sleeve -> his fist -> smoke.
-const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), S = require('../parts_pvs'), PR = require('../parts_pvr'), G = S.G, V = require('../parts_pv5'), Q6 = require('../parts_pv6'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), P9 = require('../parts_pvz'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), S = require('../parts_pvs'), PR = require('../parts_pvr'), G = S.G, V = require('../parts_pv5'), Q6 = require('../parts_pv6'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_under_oath', { land: [560, 430] }), lit = '#ffecc0', L = [600, 260]; Z.oathRoom(C);
   const M = Y.foe(C, [[200, 740], [202, 600], [208, 460], [222, 346], [218, 286]], 1.08, 1, { L, lit, eyes: 'wide', seed: 12, head: -14, rimW: 4.4, alw: 4 }); M.arm([176, 384], [74, 452], [58, 322], 'open');
@@ -15,7 +15,7 @@ module.exports = () => {
   for (const M2 of [Lp, Rp]) Z.script(C, M2, { rows: 15, u0: 0.1, u1: 0.94, v0: 0.04, v1: 0.97, h: 0.017, step: 0.035, w: 2.3, ragged: 0.12, seed: M2 === Lp ? 4 : 9 });
   // the light under the hand
   const hc = B(1, 0.12, 0.5); PV.halo(C, hc, 130, 0.9, '#ffd070'); PV.halo(C, hc, 90, 1, '#fffbe0');
-  S.blaze(C, [498, 500], [712, 502], 112, { n: 4, seed: 8, lean: 0.14 });
+  Q6.char(C, [494, 507], [724, 506], 11, 7); { const T = (x, h, w, l, sd, sw = 1) => ({ p: [x, 507 + (sd % 3)], w, h, l, seed: sd, sw }); P9.bigFire(C, [T(512, 62, 15, 0.05, 1), T(544, 118, 20, 0.1, 2, -1), T(578, 84, 18, 0.05, 3), T(612, 138, 23, 0.02, 4), T(646, 92, 18, 0.1, 5, -1), T(676, 112, 20, 0.04, 6), T(706, 56, 14, 0.12, 7, -1)]); P9.bigFire(C, [T(528, 56, 14, 0.1, 11), T(562, 74, 15, 0.05, 12, -1), T(630, 86, 17, 0.02, 13), T(660, 60, 15, 0.1, 14), T(690, 66, 14, 0.05, 15, -1)], { bright: 1 }); }
   V.foeReach(C, [262, 350], [306, 524], [470, 518], 1.0); C.raw('<path d="M281,287Q308,306 315,340L314,372L250,372L240,330Z" fill="#0b0908"/><path d="M279,286Q307,304 315,338Q317,352 313,368" fill="none" stroke="#f8d8a0" stroke-width="3.8" stroke-linecap="round"/><path d="M153,316Q132,324 130,342Q128,362 104,384L160,384Z" fill="#0b0908"/><path d="M153,316Q132,324 130,342Q127,362 101,385" fill="none" stroke="#7c6448" stroke-width="3.8" stroke-linecap="round"/>');   // the two shoulders, over the loose ends of the mantle
   S.flatHand(C, [488, 517], -1, 1.0, { rim: '#ffd890', sq: 0.66, spread: 0.6 });
   // the page chars along the fire's foot; the fire stands up behind the whole hand, all four fingers flat on the page before it

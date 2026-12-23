@@ -7,7 +7,7 @@ module.exports = () => {
   T.dressStand(C, [1046, 536], 400, { coat: '#7c3428', dim: 0.3, lx: -1 });
   const { M, q } = T.quiltCoat(C, o => Y.foe(C, [[318, 900], [326, 700], [338, 500], [354, 330], [374, 244]], 1.36, 1, Object.assign({ L, lit, eyes: 'wide', seed: 5, head: -12, rimW: 5, glow: 0.12 }, o)));
   // the raised arm with the cleaver, the free arm flung up: the coat's own sleeves
-  { const wr = [122, 172], u = [Math.cos(-84 * U.D2), Math.sin(-84 * U.D2)]; X.line(C, [[136, 268], [128, 222], [122, 190]], 50, '#ffecc0'); X.line(C, [[136, 268], [128, 222], [122, 190]], 42, '#0d0b09'); T.quiltSleeve(C, [298, 360], [172, 344], [136, 252], 1.12); require('../parts_hx').steelCleaver(C, wr, u, 1, 1.3, {}); C.raw(`<path d="M98,196L150,196L160,243L106,262Z" fill="#0b0807"/>`); M.grip([wr[0] - u[0] * 18, wr[1] - u[1] * 18], -84); }
+  { const wr = [122, 172], u = [Math.cos(-84 * U.D2), Math.sin(-84 * U.D2)]; X.line(C, [[136, 268], [128, 222], [122, 190]], 50, '#ffecc0'); X.line(C, [[136, 268], [128, 222], [122, 190]], 42, '#0d0b09'); T.quiltSleeve(C, [298, 360], [172, 344], [136, 252], 1.12); require('../parts_hx').steelCleaver(C, wr, u, -1, 1.3, {}); C.raw(`<path d="M98,196L150,196L160,243L106,262Z" fill="#0b0807"/>`); M.grip([wr[0] - u[0] * 18, wr[1] - u[1] * 18], -84); }
   PV.foeHand(C, [606, 254], [0.3, -0.95], 1.3, { type: 'open', col: '#0d0b09', rim: '#ffecc0', op: 0.95, lw: 2.6, flip: true }); T.quiltSleeve(C, [424, 356], [556, 372], [600, 268], 1.12);
   const T1 = 0.6, p = q.at(T1), g = [732, 372], a = U.ang(g, p), len = Math.hypot(p[0] - g[0], p[1] - g[1]), Z = (v, o) => { const e = q.at(v); return [e[0] + o, e[1]]; };
   T.openSlit(C, q.at, 0.1, T1 + 0.02, 27);

@@ -1,7 +1,7 @@
 'use strict';
 // Turned Edge (helper G, 2026-12-22). A tanner's yard, the low sun behind the hides. The foe has cut down at him -> his dagger has caught the sword from outside and turned it in -> the foe's own edge has gone into the foe's own other forearm.
 // Anchor: where the foe's blade crosses its own arm. Layers: yard, hides, pits -> foe -> lower arm, wound -> foe's sword, upper fist -> his rapier low -> him -> dagger -> fist.
-const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), T3 = require('../parts_du3'), T5 = require('../parts_du5'), T = require('../parts_du7'), W = require('../parts_bw'), { hy, f } = K;
+const K = require('../r2kit'), LV = require('../parts_lvd'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), T3 = require('../parts_du3'), T5 = require('../parts_du5'), T = require('../parts_du7'), W = require('../parts_bw'), { hy, f } = K;
 module.exports = () => {
   const C = hy.card('du_blood_for_blood', { land: [650, 440] }), L = [604, 300], lit = '#ffd894'; T.tanGlow(C);
   T.glowHide(C, 668, 452, 150, 206, { a: -2, seed: 6, glow: 0.7 }); T.glowHide(C, 964, 560, 330, 520, { a: 2, seed: 4 }); T.glowHide(C, 130, 556, 300, 470, { a: -3, seed: 9 });
@@ -12,8 +12,8 @@ module.exports = () => {
   T.flat(C, A1, tip, 11, { guard: true, hl: 8.6, t1 }); M.grip(h, a, 1.05);
   T5.slashOn(C, [b[0] - 34, b[1] - 9], [b[0] + 40, b[1] + 12], 13, [], { bow: 0 }); T.inside(C, T.PL([[560, 400], [800, 400], [800, 612], [560, 612]]), () => T.flat(C, A1, tip, 11, { t1 }));
   for (const [x, y, L0, w, s] of [[-20, 4, 44, 7, 3], [0, 8, 76, 11, 5], [24, 12, 56, 7, 9]]) T3.drip(C, [b[0] + x, b[1] + y], L0, w, s);
-  const g = [486, 404], o = { at: [262, 676], scale: 1.42, hide: ['rapier', 'dagger'] }, R = U.fit(C, 'duelist', { torso: 6, head: -4, cape: 22, sash: 10 }, o, { n: g, f: [120, 402] }); T.rimArm(C, R, ['upperarm_f', 'forearm_f', 'hand_f'], '#ffd894', 3.4); K.lit(C, () => R.draw(), { dx: 6, dy: 5, rim: '#ffd894' });
-  U.rapier(C, [120, 402], -62, 330, { k: 1.6, up: 1 }); T.rimArm(C, R, ['hand_f'], '#ffd894', 2.4); T.nearRim(C, R);
+  const g = [486, 404], o = { at: [262, 676], scale: 1.42, hide: ['rapier', 'dagger'] }, R = U.fit(C, 'duelist', { torso: 6, head: -4, cape: 22, sash: 10 }, o, { n: g, f: [120, 402] });  K.lit(C, () => R.draw(), { dx: 6, dy: 5, rim: '#ffd894' });
+  U.rapier(C, [120, 402], -62, 330, { k: 1.6, up: 1 }); LV.armGlow(C, R, 'f', { col: '#ffd894', bones: ['hand_f'] }); T.nearRim(C, R);
   T5.dag(C, g, U.ang(g, c), 1.35, { L: 204, q: 54 }); R.top(['hand_n']);
   return C.svg();
 };

@@ -14,3 +14,5 @@
 - "tilt 0 ... clamped" with R.top, held or foreLight = every fist drawn twice, 5 px apart (a black fringe beside it): put rot: 2 in o.
 - Head thrown back past about 30 degrees: his ear reads as an open mouth. Tip the cup instead.
 - Blood up a sleeve: one dark sheet with short round tongues and drops; torn patches = camouflage cloth.
+- Second batch: rough (any hand-drawn glove or sleeve in the rig's rough hand), raggedCut (torn wound, one run), topDuelist (from overhead, bearded, brown cape), snowWood (real boughs), vineyardFarm, clockHands (over fix1 drumWatch), mirrorAxes (a shared helper's axe turned round).
+- Bent far forward or laid back: set hair_queue so that the tail falls (about minus the whole lean), and lay a hand over the ear when the face looks up.

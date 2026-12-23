@@ -6,7 +6,7 @@ module.exports = () => {
   const C = hy.card('du_final_judgment', { land: [720, 330] }), L = [420, 200], lit = '#ffe0a8'; T.marketSquare(C); X.greatBell(C, [964, 0], 206, 104, -15, { lx: -1 });
   C.raw('<ellipse cx="830" cy="592" rx="210" ry="22" fill="#000" opacity="0.5" filter="url(#soft)"/>');
   const M = Y.foe(C, [[862, 612], [862, 552], [856, 488], [840, 430], [820, 394]], 0.72, -1, { L, lit, eyes: 'wide', seed: 5, head: -34, rimW: 4, glow: 0.12 });
-  M.arm([814, 452], [744, 476], [704, 428], 'open', true); M.axe([882, 452], [946, 474], [990, 422], -62, 92, 64, 1, 90);
+  M.arm([814, 452], [744, 476], [704, 428], 'open', true); M.axe([882, 452], [946, 474], [990, 422], -62, 92, 64, -1, 90);
   const g = [622, 250], o = { at: [380, 280], scale: 0.86, rot: 24, hide: ['rapier', 'dagger'] }, T2 = [806, 424], d = U.ang(g, T2), u = [Math.cos(d * U.D2), Math.sin(d * U.D2)];
   PV.arcStreak(C, [[150, 190], [250, 130], [360, 104], [450, 120]], 2, 14, { col: '#fff4d4', op: 0.6 });
   const R = U.fit(C, 'duelist', { torso: 18, head: 2, cape: 66, sash: 50 }, o, { n: g, f: [g[0] - u[0] * 44, g[1] - u[1] * 44], feet: { n: [384, 470], f: [196, 420] }, heel: { n: 34, f: 50 } });

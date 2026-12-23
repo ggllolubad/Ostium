@@ -13,6 +13,6 @@ module.exports = () => {
   // the bowl stands in his near hand: fingers under it, behind the white side; thumb hooked over the rim
   T.bowl(C, bc, 104, 74, -6, { part: 'back' });
   T.redPool(C, [606, 320], 74, { crown: 1.5, e: 0.22, n: 11, big: 0.62, seed: 6 }); F6.veinCut(C, [752, 246], [654, 180], 8, { seed: 5, peak: 0.42, lit: '#ffb890', free: true, runs: [[0.5, 100, 7.5], [0.66, 112, 4.6], [0.84, 124, 5.4]] });
-  C.raw('<ellipse cx="630" cy="316" rx="30" ry="8" fill="#a81c12"/><path d="M604,318Q630,326 658,315" stroke="#ff9a80" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>'); T.bowl(C, bc, 104, 74, -6, { part: 'front' }); F6.rimThumb(C, [512, 338], 0.96);
+  C.raw('<ellipse cx="630" cy="316" rx="30" ry="8" fill="#a81c12"/><path d="M604,318Q630,326 658,315" stroke="#ff9a80" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>'); T.bowl(C, bc, 104, 74, -6, { part: 'front' }); LV.rough(C, () => F6.rimThumb(C, [512, 338], 0.96));
   PV.flipCard(C); return C.svg();
 };

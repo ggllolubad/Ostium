@@ -2,7 +2,7 @@
 // Lifeblood (repair 2026-12-22). Close, in a roadside chapel by one candle: he stands over the wounded duelist and clenches his mailed fist ->
 // his blood runs from under the gauntlet in a thin stream -> into the cup the duelist, propped against the wall, holds up in both hands.
 // Anchor: the fist; the cup is under it. Layers: chapel, candle -> him (far arm down) -> duelist -> stream -> cup -> duelist's near hand.
-const K = require('../r2kit'), F8 = require('../parts_fix8'), F5 = require('../parts_fix5'), F9 = require('../parts_fix9'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), F6 = require('../parts_fix6'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), V = require('../parts_lvb'), F8 = require('../parts_fix8'), F5 = require('../parts_fix5'), F9 = require('../parts_fix9'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), F6 = require('../parts_fix6'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('bw_bleed_for_them', { land: [330, 170] }), L = [330, 160];
   W.chapel(C, { L, door: [600, 762, 96], fy: 600 }); PV.halo(C, [330, 150], 300, 0.8, '#ffb860'); W.taper(C, [330, 213], 58, 12);
@@ -24,5 +24,7 @@ module.exports = () => {
   C.raw(`<ellipse cx="${cup[0]}" cy="${cup[1] - 46}" rx="53" ry="11" fill="#7a1216" stroke="#24060a" stroke-width="2"/><path d="M${cup[0] - 30},${cup[1] - 44}q30,9 62,-1" stroke="#ff8a78" stroke-width="2.4" fill="none" opacity="0.8"/><ellipse cx="${cup[0] + 2}" cy="${cup[1] - 46}" rx="15" ry="4" fill="none" stroke="#ffb0a0" stroke-width="2"/>`);
   F6.bowlFingers(C, [cup[0] + 62, cup[1] - 8], 1.42);
   F6.over(C, S, ['upperarm_n', 'forearm_n', 'hand_n']);
+  // no wound on the hand: the fight's blood is on his knuckles, seeps between the closed fingers and goes down in one thin run
+  V.bloodyFist(C, [[[491, 192], [474, 189]], [[488, 206], [470, 203]], [[485, 220], [468, 217]]], [[490, 186, 5, 3.4, 60], [487, 200, 6, 4, 70], [483, 214, 6.4, 4.2, 65]], [[484, 218], [480, 227], [477, 238], [477, 256], [475.6, 282], [477, 308], [476, 336], [477, cup[1] - 46]], 4);
   return C.svg();
 };

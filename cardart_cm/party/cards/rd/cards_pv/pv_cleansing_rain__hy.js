@@ -1,7 +1,7 @@
 'use strict';
 // Cleansing Rain (restaged 2026-12-23). A street of dark houses under a black cloud. At the left the hunter has thrown his blessed water up out of the sprinkler, high over the roofs -> the cloud has answered: real rain comes down over the whole street, slanting, splashing on the cobbles -> in the middle of it the Vessel stands upright, face and open hands turned up into it, and the fire along his hem goes out in steam -> at the right a foe cowers under its arm: where the rain falls on it, it smokes.
 // 3D: the hunter near at the left, the Vessel a few paces further on, the foe at the far right. Layers: street -> cloud, far rain -> foe -> Vessel, hem -> hunter -> throw -> near rain, splashes.
-const K = require('../r2kit'), T9 = require('../parts_pvt'), A = require('../parts_pv'), X1 = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), S = require('../parts_pvs'), G = S.G, V = require('../parts_pv5'), Q6 = require('../parts_pv6'), PR = require('../parts_pvr'), U = require('../parts_du2'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), T9 = require('../parts_pvt'), A = require('../parts_pv'), X1 = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), S = require('../parts_pvs'), G = S.G, V = require('../parts_pv5'), Q6 = require('../parts_pv6'), PR = require('../parts_pvr'), U = require('../parts_du2'), P9 = require('../parts_pvz'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_cleansing_rain', { land: [560, 260] }), r = A.rng11(7), VS = require('../parts_vs2'), lit = '#d4e2ec'; A.village(C, { seed: 5, gap: [430, 700], lit: 0.35 });
   // the cloud, heavy, low over the roofs, lit a little from under where the water went in
@@ -20,7 +20,7 @@ module.exports = () => {
   const s = 0.9, g = [372, 244], o = { at: [220, 394], scale: s, lit: { dx: 5, dy: 4, rim: lit } }, F = U.fit(C, 'pursuivant', { torso: -4, head: -16 }, { at: o.at, scale: s, rot: 0 }, { feet: { n: [160, 588], f: [276, 590] } }); G.soft(C, 220, 606, 130, 10, 0.7); let b;
   G.man(C, F.pose, o, { f: { to: g, hand: 'fist', grip: -58 }, n: { to: [156, 452], hand: 'fist', grip: 90 }, mid: H => { H.back('f'); H.card(() => { b = Z.sprinkler(C, g, -58, 78, 34, {}); PR.gloveFist(C, g, -58, 1.12, { fa: 140 }); }); H.arm('n'); H.back('n'); H.card(() => { const q = [156, 510]; Z.pailAt(C, q, -90, 32, 48, { lit }); C.raw('<ellipse cx="156" cy="511" rx="25" ry="7" fill="#6e94a8"/><path d="M136,510q18,-6 38,-1" stroke="#e8f6fc" stroke-width="2.4" fill="none" stroke-linecap="round"/>'); V.bail(C, q, 32, [156, 458]); }); H.hand('n'); } }).put();
   // the throw: up out of the ball in a wide fan, into the cloud
-  for (let i = 0; i < 130; i++) { const a = -1.1 + (r() + r() - 1) * 0.72, d = 34 + Math.pow(r(), 0.7) * 210, p = [b[0] + Math.cos(a) * d + d * d * 0.0006, b[1] + Math.sin(a) * d], z = 1.8 + r() * r() * 6; if (p[1] < -6) continue; C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="${f(z * 1.9)}" ry="${f(z)}" transform="rotate(${f(a * 57.3)} ${f(p[0])} ${f(p[1])})" fill="${r() < 0.6 ? '#e8f6fc' : '#a4cce0'}" opacity="0.95"/>`); }
+  P9.spray(C, b, -1.1, 0.62, 250, { n: 120, seed: 8, R0: 36, r0: 2.7 });
   rain(200, 1.4, 2.8, 40, 90, 0.6, 11);
   return C.svg();
 };

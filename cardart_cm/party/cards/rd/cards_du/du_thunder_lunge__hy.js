@@ -4,7 +4,7 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), B = require('../parts_bw3'), H = require('../parts_du8'), { hy } = K;
 module.exports = () => { const C = hy.card('du_thunder_lunge', { land: [420, 330] }), L = [420, 330], lit = '#e4e8ff'; H.floodStreet(C);
   const M = Y.foe(C, [[292, 606], [290, 530], [274, 450], [248, 376], [226, 334]], 0.8, 1, { L, lit, eyes: 'wide', glow: 0.26, rimW: 4.6, head: -18, seed: 5, wind: 0.5, shadow: false });
-  M.arm([282, 392], [338, 360], [330, 272], 'open', true); M.axe([222, 390], [132, 398], [84, 330], -96, 92, 60, -1, 70); H.wash(C, 286, 600, 130, 5);
+  M.arm([282, 392], [338, 360], [330, 272], 'open', true); M.axe([222, 390], [104, 404], [54, 326], -98, 104, 60, 1, 70); H.wash(C, 286, 600, 130, 5);
   const o = { at: [866, 412], scale: 0.94, mirror: true, hide: ['rapier', 'dagger'] }, g = [672, 390], a = 178;
   const R = U.fit(C, 'duelist', { torso: 46, head: -34, cape: 58, sash: 60 }, o, { n: g, f: [984, 262], feet: { n: [724, 588], f: [1098, 572] }, heel: { f: 26 } });
   U.rapier(C, g, a, 182, { k: 1.4 }); K.lit(C, () => R.draw(), { dx: -7, dy: -3, rim: '#eef0ff' }); R.top(['hand_n']);

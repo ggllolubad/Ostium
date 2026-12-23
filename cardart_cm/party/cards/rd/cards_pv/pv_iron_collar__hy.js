@@ -1,7 +1,7 @@
 'use strict';
 // Confessional (pv-b1, 2026-12-22; id pv_iron_collar). A dim church. In an oak confessional the Pursuivant sits in profile, hat on, his ear toward the pierced screen, quill on the open book -> beyond the screen a foe has come in by itself and leans close: eyes at the holes, finger ends through them -> what it says comes through as green breath and settles on his page as writing that still glows.
 // Its side stands open: no door, a curtain drawn back. Anchor: the breath from the screen to the page. Layers: nave, panelled back -> foe's side, foe, curtain -> screen, fingers -> him -> desk, book, breath -> fist, quill.
-const K = require('../r2kit'), PV = require('../parts_pv'), X = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), P9 = require('../parts_pvz'), PV = require('../parts_pv'), X = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_iron_collar', { land: [560, 260] }), G = Z.confessional(C), lit = '#ffd8a0', gr = '#8fe8c0', { P, H, c } = G; G.back(); Z.taperLit(C, [548, 250], 48, 19, { glow: 240 });
   // the penitent's side: its own back wall in the green light, the curtain drawn back at the right
@@ -10,9 +10,10 @@ module.exports = () => {
   G.screen();
   // its eyes at two holes, and finger ends hooked through two more
   for (const [i, j, k] of [[1, 1, 1.35], [2, 1, 1.2]]) { const p = H(i, j); PV.halo(C, p, 60, 0.9, '#ffd890'); C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="${10 * k}" ry="${12.5 * k}" fill="#fff4c8"/>`); }
-  Z.fingerHook(C, H(1, 2), 1.25, 2, { a: 8 }); Z.fingerHook(C, H(0, 2), 1.4, 2, { a: 8 });
+  P9.slatGrip(C, H(0, 2), H(1, 2), 1.15);
   Z.drawnCurtain(C, [1030, 1180, -20], [1112, 300], 640, { side: 1, lite: '#b8d0a0' });
-  const s = 0.95, o = { at: [312, 514], scale: s }, R = Z.him(C, { torso: 12, head: 8, thigh_n: -78, thigh_f: -82, shin_n: 80, shin_f: 84 }, o, { n: [526, 424], f: [444, 424] }, { lit }); R.put();
+  const SP = [[418, 300], [462, 296], [462, 366], [440, 372], [426, 364]]; // a stray point of his sleeve behind the forearm
+  const s = 0.95, o = { at: [312, 514], scale: s }, R = Z.him(C, { torso: 12, head: 8, thigh_n: -78, thigh_f: -82, shin_n: 80, shin_f: 84 }, o, { n: [526, 424], f: [520, 556] }, { lit, cut: { 22: SP, 21: SP } }); R.put();
   // the desk, and the book lying on it turned to HIM: foot toward him, head toward the screen, spine running away from him; his right page is the one nearer us
   const q = [[424, 530], [914, 548], [762, 426], [366, 416]]; X.body(C, 'M' + q.map(p => p.join(',')).join('L') + 'Z', { col: '#8a5c38', dark: '#1a0f08', lite: '#ffd49a', w: 5 }); Z.grain(C, [q[3], q[2], q[1], q[0]], 9, { seed: 6, op: 0.3 }); PV.fbar(C, [[420, 541], [660, 549], [916, 558]], 26, { pal: Z.WD, t: 9, grain: 8 });
   C.raw(`<path d="M430,520L690,528L700,540L440,534Z" fill="#000" opacity="0.6" filter="url(#soft)"/>`);
@@ -24,6 +25,6 @@ module.exports = () => {
   // the breath, out at the holes beside its mouth, down on to the head of the page
   for (const [p, e, w] of [[H(3, 1), [600, 446], 8], [H(2, 2), [632, 466], 11], [H(3, 2), [650, 486], 8]]) PV.steamJet(C, [p, [p[0] - 34, p[1] - 6], [(p[0] + e[0]) / 2 - 14, (p[1] + e[1]) / 2 - 30], [e[0] + 8, e[1] - 34], e], w, w * 2.2, { op: 0.8, col: '#a8ffdc', cool: '#3ca880', hot: '#e8fff4', seed: 3 + w, licks: [[0.35, 44, -18], [0.6, 40, -10]] });
   PV.halo(C, [622, 470], 80, 0.45, '#7fffd0');
-  const g = R.fistAt('n'); Z.quillPen(C, nib, [g[0] + 4, g[1] + 4], 112, 13, { ink: '#0a5a40', sw: 6 }); C.raw(`<ellipse cx="${f(g[0])}" cy="${f(g[1] + 20)}" rx="34" ry="8" fill="#2a1a0c" opacity="0.5" filter="url(#soft)"/>`); R.over(['forearm_n', 'hand_n']); R.over(['hand_f']);
+  const g = R.fistAt('n'); Z.quillPen(C, nib, [g[0] + 4, g[1] + 4], 112, 13, { ink: '#0a5a40', sw: 6 }); C.raw(`<ellipse cx="${f(g[0])}" cy="${f(g[1] + 20)}" rx="34" ry="8" fill="#2a1a0c" opacity="0.5" filter="url(#soft)"/>`); P9.bare(C, () => R.over(['forearm_n', 'hand_n']));
   return C.svg();
 };

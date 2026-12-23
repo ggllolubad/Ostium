@@ -3,7 +3,7 @@
 // Anchor: the wet axe in the lantern light; the foe over his shoulder. Layers: wood, snow -> tree, axe -> spots, prints -> foe -> his back, face -> sleeve -> lantern, fist.
 const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), B4 = require('../parts_bm4'), W0 = require('../parts_bw'), A = require('../parts_al'), X = require('../parts_x1'), T3 = require('../parts_du3'), T = require('../parts_du7'), D9 = require('../parts_du9'), LV = require('../parts_lvd'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('du_telltale', { land: [980, 400] }), L = [806, 350], lit = '#ffd49a'; const W = T.snowWood(C, { L });
+  const C = hy.card('du_telltale', { land: [980, 400] }), L = [806, 350], lit = '#ffd49a'; const W = LV.snowWood(C, { L });
   W.trunk(940, 54, 470, '#3c3630', '#ffc880', 0.75, 1, 0); C.raw(`<path d="${T.S([[856, 480], [886, 458], [930, 466], [980, 456], [1026, 466], [1060, 482], [1010, 492], [910, 494]], 0.8)}" fill="#ece6e0"/>`);
   T.soakTrail(C, [[664, 596], [730, 542], [820, 514], [920, 512], [1010, 520], [1052, 516]], 17, 8, 13);
   // the axe, head up against the trunk, its butt in the snow

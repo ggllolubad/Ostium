@@ -1,6 +1,6 @@
 'use strict';
 // Late Blow (OR, 2026-12-23). A clock-maker's yard on a cold clear morning, the great dial on the wall well past the hour. The foe has already swung and missed: its cleaver hangs low -> now, late, her own blow arrives: a clock-tower's long striking hammer comes over in both her fists and lands on its hood, which gives under it.
-// Anchor: the hammer's hit. Layers: yard, dial -> foe -> fall of the hammer -> her far arm -> her -> hammer -> near fist -> hit.
+// Anchor: the hammer's hit. Layers: yard, dial -> foe -> fall of the hammer -> her far arm -> her -> hammer -> near fist.
 const OF = require('../parts_orf'), { K, A, PV, N, Q, U, hy, INK, line, S, foe, L2, SOFT, rng, path, clip } = require('../parts_orr');
 module.exports = () => {
   const C = hy.card('or_late_blow', { land: [724, 190] }), lit = '#f4f0e4'; OF.swapRaw(C, () => N.clockYard(C, { dial: null }), z => /fill="#7c8aa0"|M640,220V110L652,40/.test(z), () => { OF.snowPeaks(C, [[190, 196], [290, 118], [352, 160], [440, 104], [520, 158], [580, 132], [660, 176], [760, 122], [830, 158], [930, 84], [1020, 142], [1080, 110], [1150, 150]], 226, { seed: 6, col: '#98a4b4', shade: '#74829a' }); OF.snowPeaks(C, [[190, 170], [250, 150], [340, 184], [430, 176], [560, 66], [636, 132], [690, 108], [780, 176], [860, 188], [960, 150], [1060, 184], [1150, 160]], 230, { seed: 9 }); });
@@ -13,7 +13,5 @@ module.exports = () => {
   R.draw(); const H0 = require('../parts_sh1').halo;
   // the hammer goes on without a halo: her light must not wash out the hood it lands on
   lt.dx = 1.5; lt.dy = 1.5; H0(C, 0, () => { K.lit(C, () => N.longHammer(C, bt, hd, 66), { dx: 2, dy: 2, rim: lit, solid: 1 }); clip(C, 'M404,230H560V520H404Z', () => R.wrap(() => R.arm('f'))); clip(C, 'M290,250H420V560H200V420Z', () => R.wrap(() => R.arm('n'))); });
-  // the hit: the crown of the hood pushed in under the head, three short hard lines each side
-  for (const [q, w] of [[[[822, 158], [846, 148], [872, 148]], 5], [[[826, 178], [850, 180], [868, 188]], 4]]) { line(C, q, w + 5, INK); line(C, q, w, '#fff6dc'); }
   return C.svg();
 };

@@ -13,7 +13,7 @@ module.exports = () => {
   const BA = 50, bq = (x, y) => [m[0] + x * Math.cos(BA / 57.3) - y * Math.sin(BA / 57.3), m[1] + x * Math.sin(BA / 57.3) + y * Math.cos(BA / 57.3)], g1 = bq(-122, 22), g2 = bq(-40, 58), R = M4.man(C, { torso: 14, head: 8 }, { at: [206, 392], scale: 1.0, hide: ['flask'], fore: [1, 1.3], lit: { dx: 7, dy: 3, rim: lit } }, { n: { to: g2, hand: 'clasp', span: 1.35, turn: -6 }, f: { to: g1, hand: 'open', spread: 1.25, turn: 34, front: true, fore: [1, 1.08] } }); R.put();
   C.raw(`<rect x="34" y="372" width="300" height="250" fill="#a88e74"/>`); for (let i = 0; i < 30; i++) { const x = 40 + r() * 280, y = 410 + r() * 190; X.line(C, [[x, y], [x + 18, y + 3]], 2.2, r() < 0.5 ? '#5a4636' : '#f0dcbc', 0.35); } for (const [a, b, w] of [[[-20, 430], [372, 430], 30], [[190, 430], [190, 640], 26], [[44, 600], [180, 446], 20], [[336, 600], [204, 446], 20]]) Y.beam(C, a, b, w); Y.beam(C, [20, 366], [350, 366], 30, { t: 12 }); C.raw(`<path d="M36,384H320V404H36Z" fill="#7a624e" stroke="${INK}" stroke-width="4"/>`);
   const B = F6.tipBasin(C, m, BA, 80, 98);
-  AZ.thumb(C, [bq(-126, 40), bq(-104, 44), bq(-82, 36), bq(-66, 24)], 16, 11);
+  AZ.thumb(C, [bq(-126, 40), bq(-104, 44), bq(-82, 36), bq(-66, 24)], 16, 11, { dx: 1, dy: 1 });
   // the rosewater: one broad sheet, out over the lower lip, behind the first of them and on to the second
   C.raw(`<path d="${B.mouth}" fill="#8a4a52" opacity="0.6"/>`);
   // thrown clear water, faintly pink: a veil that thins out and streaks running with it, no edge; it comes down behind and over the first of them and flies on to the second

@@ -2,7 +2,7 @@
 // Ash Reading (OS, 2026-12-23). A castle's yard at first grey light. The night watch's iron brazier has been knocked over, its short bent legs in the air -> its ash has run out of its mouth across the flags in a loose heap that thins to dust, a few specks still alive in it ->
 // the Oracle kneels at it, a hand on the stone to hold herself, and draws in the ash with a bone stylus: an eye, its upper lid just being closed -> she reads what is coming in it.
 // Anchor: the stylus's point, on the lid's inner corner. Layers: yard -> brazier -> ash, embers -> the eye -> her -> stylus -> her near hand.
-const { K, PV, Q, hy, f, INK, line, body, path, S, clip, rng, rg, lg, SOFT, D2, castleWard, looseAsh, under, LOG, P2 } = require('../parts_ors');
+const { K, PV, Q, hy, f, INK, line, body, path, S, clip, rng, rg, lg, SOFT, D2, castleWard, looseAsh, under } = require('../parts_ors');
 module.exports = () => {
   const OZ = require('../parts_orz'), C = hy.card('or_ash_reading', { land: [700, 380] }), r = rng(5), lit = '#ffe8d0'; castleWard(C);
   // the brazier on its side, its mouth to us and to the left
@@ -24,7 +24,7 @@ module.exports = () => {
   ridge(lid(1), 7, 1); ridge(lid(-1, 0.97), 7, 1); ridge(Array.from({ length: 14 }, (_, i) => { const t = i / 13 * 6.2832; return [E[0] + Math.cos(t) * 25, E[1] + Math.sin(t) * 13]; }), 5.5, 1); C.raw(`<ellipse cx="${E[0]}" cy="${E[1]}" rx="8" ry="5" fill="#18181e"/>`);
   // her, kneeling
   const tip = [E[0] - 102, E[1] - 6], ta = 66 * D2, g = [tip[0] - Math.cos(ta) * 74, tip[1] - Math.sin(ta) * 74], lt = { dx: -5, dy: 5, rim: lit }; under(C, 290, 582, 200, 15, 0.6);
-  const R = Q.seer(C, { at: [268, 392], scale: 1.3, kneel: 1, torso: 30, head: 14, lit: lt }, { n: { to: g, hand: 'pinch', abs: 24, dir: [-0.3, 1] }, f: { to: [452, 566], hand: 'flat', abs: 30, dir: [1, 0] } }); LOG(`ash g ${P2(g)} nS ${P2(R.n.S)} nE ${P2(R.n.E)} fS ${P2(R.f.S)} fE ${P2(R.f.E)}`);
+  const R = Q.seer(C, { at: [268, 392], scale: 1.3, kneel: 1, torso: 30, head: 14, lit: lt }, { n: { to: g, hand: 'pinch', abs: 24, dir: [-0.3, 1] }, f: { to: [452, 566], hand: 'flat', abs: 30, dir: [1, 0] } });
   const u = [Math.cos(ta), Math.sin(ta)], P = (s, o) => [tip[0] - u[0] * s - u[1] * o, tip[1] - u[1] * s + u[0] * o];
   R.draw({ mid: () => body(C, S([P(0, 0), P(18, -4), P(90, -5.5), P(150, -6), P(172, -10), P(188, -7), P(188, 7), P(172, 10), P(150, 6), P(90, 5.5), P(18, 4)], 0.4), { col: '#e8dcc0', dark: '#6c5c44', lite: '#ffffff', w: 4, r: 3, sh: [2, 2] }) });
   body(C, S([[tip[0] + 2, tip[1] + 5], [tip[0] + 10, tip[1] - 3], [tip[0] + 20, tip[1] + 1], [tip[0] + 18, tip[1] + 8]], 0.7), { col: '#a8aab0', dark: '#4c4e56', lite: '#fff', w: 2, r: 3 });

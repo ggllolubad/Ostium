@@ -7,7 +7,7 @@
 // neighbour and under the other in the row above. The spike runs from the hole toward us, lower right; it widens then tapers.
 // Layers: padding -> mail (row by row, interlaced) -> body shade -> ward skin -> hole -> glow -> spike -> broken links in
 // front -> ward shards.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), AL = require('../parts_al'), { hy, f, INK } = K;
+const K = require('../r2kit'), P9 = require('../parts_pvz'), P = require('../r2parts'), A = require('../parts_pv'), AL = require('../parts_al'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_silvered_bodkin', { land: [400, 230] }), r = A.rng11(3), h = [388, 226];
   const Dp = (q, c = true) => 'M' + q.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (c ? 'Z' : '');
@@ -43,7 +43,9 @@ module.exports = () => {
     C.raw(`<path d="${Dp([Q(0.06, 60), Q(0.3, 112), Q(1.02, 46), Q(0.3, 60)])}" fill="#000" opacity="0.5" filter="url(#soft2)"/>`);
     const face = (q, c0, c1, c2, a, b) => { const id = 'fc' + C.id_(); C.def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"><stop offset="0" stop-color="${c0}"/><stop offset="0.5" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`); C.raw(`<path d="${Dp(q)}" fill="url(#${id})" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>`); };
     // the round socket and neck, still in the hole
-    face([Q(-0.1, -36), Q(0.07, -39), Q(0.12, -30), Q(0.12, 30), Q(0.07, 39), Q(-0.1, 36)], '#3a4048', '#9aa2ac', '#23272d', Q(0, -38), Q(0, 38)); C.raw(`<path d="M${Q(0.066, -39).map(f)}Q${Q(0.09, 0).map(f)} ${Q(0.066, 39).map(f)}" stroke="#0e1014" stroke-width="3" fill="none"/><path d="M${Q(0.056, -38).map(f)}Q${Q(0.08, 0).map(f)} ${Q(0.056, 38).map(f)}" stroke="#dfe6ec" stroke-width="1.8" fill="none" opacity="0.7"/>`);
+    // the wooden shaft: it goes back from the socket into the dark of the hole
+    P9.shaftBack(C, Q, h);
+    face([Q(-0.012, -33), Q(0.07, -39), Q(0.12, -30), Q(0.12, 30), Q(0.07, 39), Q(-0.012, 33)], '#3a4048', '#9aa2ac', '#23272d', Q(0, -38), Q(0, 38)); C.raw(`<path d="M${Q(0.066, -39).map(f)}Q${Q(0.09, 0).map(f)} ${Q(0.066, 39).map(f)}" stroke="#0e1014" stroke-width="3" fill="none"/><path d="M${Q(0.056, -38).map(f)}Q${Q(0.08, 0).map(f)} ${Q(0.056, 38).map(f)}" stroke="#dfe6ec" stroke-width="1.8" fill="none" opacity="0.7"/>`);
     // two long faces of the square spike meeting at a ridge, the short shoulder faces behind them
     const N0 = Q(0.11, -30), N1 = Q(0.115, 2), N2 = Q(0.11, 30), S0 = Q(0.27, -82), S1 = Q(0.285, 6), S2 = Q(0.265, 84);
     face([N0, S0, S1, N1], '#7a8eaa', '#b4cae6', '#92a8c4', N0, S1); face([N1, S1, S2, N2], '#5a626c', '#424850', '#2a2e36', N1, S2);

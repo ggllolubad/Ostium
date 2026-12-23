@@ -1,7 +1,7 @@
 'use strict';
 // Book of Names (pv-b1, 2026-12-22). A record room by candle, shelves of ledgers to the roof. Close on the great book lying open on its stand: a page of names in one big hand, most already struck out in red -> his own arm reaches up from the bottom edge (we stand where he stands, so the book faces him and us) and the quill draws the red line through the next one -> the struck name smokes.
 // Anchor: the nib at the end of the red line. Layers: room, stand, candle -> book, names -> red lines, smoke -> arm, quill, fist.
-const K = require('../r2kit'), PV = require('../parts_pv'), X = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), P9 = require('../parts_pvz'), PV = require('../parts_pv'), X = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_book_of_names', { land: [560, 300] }); Z.recordRoom(C);
   // the stand: a sloped oak top
@@ -17,6 +17,6 @@ module.exports = () => {
   const PZ = { forearm_n: 66 }, g = [nib[0] + 88, nib[1] - 88], A1 = PV.limb(C, 'pursuivant', 'n', g, -121, 2.05, { up: true, pose: PZ }); PV.log('book', JSON.stringify([nib, g, A1.J('forearm_n'), A1.J('upperarm_n')]));
   const e0 = A1.J('forearm_n'), CT = { 21: [[e0[0] - 300, e0[1] - 40], [e0[0] - 62, e0[1] - 40], [e0[0] - 20, e0[1] + 40], [e0[0] + 30, e0[1] + 200], [e0[0] - 300, e0[1] + 200]] }; CT[22] = CT[21];
   C.raw(`<path d="${smooth([[g[0] - 30, g[1] + 40], [g[0] + 30, g[1] + 40], [1010, 620], [880, 640]], true)}" fill="#1a0e06" opacity="0.5" filter="url(#soft2)"/>`);
-  PV.figDraw(C, A1.R, PZ, { only: ['upperarm_n', 'forearm_n', 'hand_n'], bow: 'loosed', cut: CT }); Z.quillPen(C, nib, g, 220, 24, { ink: '#b8180e', sw: 11 }); PV.figDraw(C, A1.R, PZ, { only: ['hand_n'], bow: 'loosed', filter: null });
+  PV.figDraw(C, A1.R, PZ, { only: ['upperarm_n', 'forearm_n', 'hand_n'], bow: 'loosed', cut: CT }); Z.quillPen(C, nib, g, 220, 24, { ink: '#b8180e', sw: 11 }); P9.bare(C, () => PV.figDraw(C, A1.R, PZ, { only: ['forearm_n', 'hand_n'], bow: 'loosed', filter: null, cut: CT }));
   return C.svg();
 };

@@ -1,7 +1,7 @@
 'use strict';
 // Let the Fever Out, "Purge" (restaged 2026-12-22, round 3). A stable yard at first light. A wooden pail stands in the middle. At the right the Alchemist kneels to it, both hands on its rim, and is sick -> at the left the duelist has gone down on one knee across from them, heads level: one arm goes round behind their bowed head to a hand on the shoulder, the other holds out the cup of physic. Nobody is behind anybody.
 // Anchor: what falls between them, thinning and breaking up over the pail. Layers: yard -> duelist -> pail's inside -> Alchemist, far sleeve -> steadying hand -> stream -> pail's front -> gloves.
-const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), O = require('../parts_or2'), X1 = require('../parts_fix1'), F3 = require('../parts_fix3'), D9 = require('../parts_du9'), B4 = require('../parts_bm4'), { hy, smooth } = K;
+const K = require('../r2kit'), LV = require('../parts_lvd'), PV = require('../parts_pv'), U = require('../parts_du2'), O = require('../parts_or2'), X1 = require('../parts_fix1'), F3 = require('../parts_fix3'), D9 = require('../parts_du9'), B4 = require('../parts_bm4'), { hy, smooth } = K;
 module.exports = () => {
   const C = hy.card('du_let_the_fever_out', { land: [420, 300] }), lit = '#ffecc4', body = '#3a4a1c'; U.stableYard(C); PV.halo(C, [520, 320], 260, 0.6, '#fff0cc');
   F3.soft(C, 760, 594, 170, 12, 0.6); F3.soft(C, 330, 600, 170, 11, 0.6);
@@ -15,8 +15,8 @@ module.exports = () => {
   // the cup, the steadying hand
   const fs = H.fist('f'); X1.hornCup(C, [fs[0] + 5, fs[1] + 2], 0.86); H.top(['hand_f']);
   // his arm goes across behind their bowed head; the hand comes down on top of the near shoulder, fingers open over the sleeve
-  D9.under(C, R, ['head', 'upperarm_n', () => B4.inside(C, 'M0,196H1120V700H0ZM0,0H654V196H0Z', () => R.top(['torso']))], () => D9.coatSleeve(C, [556, 206], [610, 196], [670, 189], { k: 1, r: [23, 22, 17], lit, cuff: 1, dx: 3, dy: 4 }));
-  O.palm(C, [668, 201], 38, 1.1, { skin: '#6a5240', spread: 0.42, curl: 0.25 });
+  D9.under(C, R, ['head', 'upperarm_n', () => B4.inside(C, 'M0,196H1120V700H0ZM0,0H654V196H0Z', () => R.top(['torso']))], () => LV.rough(C, () => D9.coatSleeve(C, [556, 206], [610, 196], [670, 189], { k: 1, r: [23, 22, 17], lit, cuff: 1, dx: 0, dy: 0 })));
+  LV.openGlove(C, [668, 201], 38, 1.12, { spread: 0.42, curl: 0.25, rim: lit, dx: 2, dy: 3 });
   C.raw(`<path d="${smooth([[-50, 8], [-28, -4], [-6, -8], [18, -4], [48, 8], [20, 14], [-24, 14]].map(p => [pc[0] + p[0], pc[1] + p[1]]), true, 0.6)}" fill="${body}" stroke="#0c1004" stroke-width="3"/>`); D9.sickFall(C, [m[0] - 1, m[1] + 1], pc[1] + 2, { seed: 5 }); B.front(); R.top(['hand_f', 'hand_n']); U.LOG('fever3 ' + m.map(Math.round) + ' duel ' + H.bbox('head').map(Math.round) + ' alch ' + R.bbox('head').map(Math.round));
   return C.svg();
 };

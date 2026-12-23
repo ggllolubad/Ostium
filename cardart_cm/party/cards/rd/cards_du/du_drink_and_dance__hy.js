@@ -11,6 +11,6 @@ module.exports = () => { const C = hy.card('du_drink_and_dance', { land: [700, 1
   const R = U.fit(C, 'duelist', pose(), o, { n: cg, f: g, aimF: a, feet, flip: 'f' }), R1 = U.fit(C, 'duelist', pose(), { ...o, hide: [...o.hide, 'upperarm_f', 'forearm_f', 'hand_f'] }, { n: cg, feet }), bb = R.bbox('hand_f'), h = [(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2];
 
   K.lit(C, () => R1.draw(), { dx: -4, dy: 5, rim: lit }); LV.wineCup(C, cg, ca, k); { const m = [cg[0] + u[0] * 127 * k, cg[1] + u[1] * 127 * k], P = (x, y) => [m[0] + u[0] * x + n[0] * y, m[1] + u[1] * x + n[1] * y].join(','); B4.inside(C, `M${P(0, -90)}L${P(200, -90)}L${P(200, 90)}L${P(0, 90)}Z`, () => K.lit(C, () => H8.foreLight(C, R1, 'n', ['head']), { dx: 0, dy: 0 })); } D9.under(C, R1, ['torso', 'pelvis', 'upperarm_n', 'head'], () => K.lit(C, () => R.top(['upperarm_f', 'forearm_f', 'hand_f']), { dx: -3, dy: 4, rim: lit }));
-  T.steel(C, h, a, 214, { w: 12, k: 1.3 }); M.cleaver([1000, 396], [896, 384], [812, 236], 180, -1, 1.0); K.lit(C, () => require('../parts_du8').foreLight(C, R, 'f', ['hand_f']), { dx: 0, dy: 0 });
+  T.steel(C, h, a, 214, { w: 12, k: 1.3 }); M.cleaver([1000, 396], [896, 362], [812, 202], 180, 1, 1.0); K.lit(C, () => require('../parts_du8').foreLight(C, R, 'f', ['hand_f']), { dx: 0, dy: 0 });
   { const p = LV.headP(R0, 0.37, 0.33), q = LV.headP(R0, 0.31, 0.4); LV.trickle(C, [p, [p[0] + 2, p[1] + 14], [p[0] - 1, p[1] + 30], [p[0] + 1, p[1] + 46]], 2.6); void q; }
  LV.armGlow(C, R, 'n', { col: '#ffd08a' }); return C.svg(); };

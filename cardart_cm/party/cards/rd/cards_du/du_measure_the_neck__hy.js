@@ -5,7 +5,7 @@ const K = require('../r2kit'), U = require('../parts_du2'), Y = require('../part
 module.exports = () => { const C = hy.card('du_measure_the_neck', { land: [690, 240] }), L = [400, 200], lit = '#ffe8b8'; H.archGallery(C, { vp: [690, 194] });
   const k = 0.6, q = (x, y) => [712 + x * k, 430 - y * k]; for (const [w, h, o] of [[96, 15, 0.5], [66, 9, 0.7]]) C.raw(`<ellipse cx="${q(10, 0)[0]}" cy="432" rx="${w}" ry="${h}" fill="#000" opacity="${o}" filter="url(#soft)"/>`);
   const M = Y.foe(C, [q(8, 0), q(8, 110), q(6, 220), q(0, 320), q(-2, 374)], k, -1, { L, lit, eyes: 'wide', glow: 0.2, rimW: 4, seed: 5, head: 0 });
-  M.axe(q(52, 300), q(196, 264), q(236, 366), -80, 62, 50, 1, 66); M.arm(q(-50, 300), q(-176, 280), q(-206, 400), 'open');
+  M.axe(q(52, 300), q(196, 264), q(236, 366), -80, 62, 50, -1, 66); M.arm(q(-50, 300), q(-176, 280), q(-206, 400), 'open');
   const g = [470, 262], e = [782, q(0, 312)[1] - 1], a = U.ang(g, e), hk = 1.7, u = [Math.cos(a * U.D2), Math.sin(a * U.D2)], gd = [g[0] + u[0] * 40 * hk, g[1] + u[1] * 40 * hk];
   D9.sightBlade(C, gd, e, 27, 11);
   // both forearms come up from low elbows, so each fist closes across the grip; the far arm is built by hand behind the near one

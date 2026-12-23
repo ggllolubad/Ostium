@@ -7,7 +7,7 @@ module.exports = () => {
   const F = (s, k, fc, o) => Y.foe(C, s, k, fc, Object.assign({ L, lit, eyes: 'wide', glow: 0.12, rimW: 4 }, o));
   // the middle foe, axe already swung through and down on the far side of him; the left one's high cut gone past over the empty place; the right one's sword low and spent
   T5.bridgeDeck(C, 496);
-  const M3 = F([[868, 528], [868, 450], [864, 372], [854, 298], [842, 254]], 0.62, -1, { seed: 7, head: 2, far: { el: [916, 234], wr: [896, 148], hand: 'none' } }); W.battleAxe(C, [876, 190], [942, 58], { sd: 1, W: 62 }); M3.grip([896, 148], -64);
+  const M3 = F([[868, 528], [868, 450], [864, 372], [854, 298], [842, 254]], 0.62, -1, { seed: 7, head: 2, far: { el: [916, 234], wr: [896, 148], hand: 'none' } }); W.battleAxe(C, [876, 190], [928, 86], { sd: -1, W: 58 }); M3.grip([896, 148], -64);
   const M1 = F([[40, 592], [58, 492], [92, 396], [142, 312], [180, 262]], 0.84, 1, { seed: 3, head: 8 });
   const M2 = F([[1112, 592], [1100, 492], [1074, 396], [1030, 318], [994, 274]], 0.84, -1, { seed: 5, head: 8 });
   const o = { at: [612, 346], scale: 0.86, hide: ['rapier', 'dagger'] }, g = [724, 262], fa = [528, 316]; U.feetShadow(C, [590, 686], 576, 0.8);

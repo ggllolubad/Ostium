@@ -6,7 +6,7 @@ module.exports = () => {
   const C = hy.card('du_drag_to_the_block', { land: [560, 300] }), L = [620, 200], lit = '#ffdcb4', g = [836, 296]; { const n = C.body.length; D9.scaffoldClear(C); const at = q => C.body.findIndex((t, i) => i >= n && t.includes(q)), a = at('M560,500'), b = at('M130,500'), c = at('M700,500'), d = at('M1000,500'); C.body.splice(c, d - c); C.body.splice(a, b - a); }   // the two tents behind the sword are gone
   const o = { at: [964, 336], scale: 0.94, mirror: true, hide: ['rapier', 'dagger'] }; U.feetShadow(C, [868, 1050], 594); const R = U.fit(C, 'duelist', { torso: 10, head: 2, cape: 16, sash: 8 }, o, { n: g, f: [1010, 330], feet: { n: [872, 566], f: [1050, 558] } }); F6.him(C, R, { dx: 6, dy: 3, rim: '#ffdcb4' }); F6.rapierIn(C, R, g, 175, 232, { k: 1.1, kh: 0.98 });
   const M = Y.foe(C, [[584, 668], [568, 500], [540, 366], [508, 264], [482, 206]], 0.78, -1, { head: 12, L, lit, eyes: 'wide', seed: 5, glow: 0.14, rimW: 4 });
-  F6.noGlow(C, () => M.cleaver([466, 312], [392, 356], [346, 292], -104, 1, 1.0)); M.arm([544, 326], [606, 432], [672, 412], 'open', true);
+  F6.noGlow(C, () => M.cleaver([466, 312], [392, 356], [346, 292], -104, -1, 1.0)); M.arm([544, 326], [606, 432], [672, 412], 'open', true);
   // the block, near us, with the axe standing in it
   // no scoop in its rim (it read as a leaf): the block whole
   { const raw = C.raw; let off = false; C.raw = function (q) { if (/fill="url\(#ob\d*\w*s\)"/.test(String(q))) off = true; return off ? undefined : raw.call(C, q); }; F6.oakBlock(C, [226, 462], 176, 170, { e: 0.25 }); C.raw = raw; }

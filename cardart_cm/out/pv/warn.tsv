@@ -459,3 +459,41 @@ pv_clean_the_lock	n grip 29 deg off what the wrist can turn
 pv_incendiary_quarrel	f falls 17 px short
 pv_sprinkle_the_line	n grip 25 deg off what the wrist can turn
 pv_sprinkle_the_line	n grip 25 deg off what the wrist can turn
+pv_hunters_patience	n falls 62 px short
+pv_cleansing_rain	n falls 8 px short
+pv_cleansing_rain	f grip 17 deg off what the wrist can turn
+pv_cleansing_rain	n grip 28 deg off what the wrist can turn
+pv_cleansing_rain	n grip 28 deg off what the wrist can turn
+pv_prickers_needle	f grip 30 deg off what the wrist can turn
+pv_prickers_needle	f grip 30 deg off what the wrist can turn
+pv_the_long_hunt	f falls 41 px short
+pv_yield_ground	f falls 4 px short
+pv_dipped_quarrel	f falls 191 px short
+pv_smoke_the_witch	f grip 21 deg off what the wrist can turn
+pv_aspergill	f grip 24 deg off what the wrist can turn
+pv_aspergill	f grip 24 deg off what the wrist can turn
+pv_aspergill	n grip 13 deg off what the wrist can turn
+pv_aspergill	n grip 13 deg off what the wrist can turn
+pv_overdraw	f falls 10 px short
+pv_tinder	n falls 16 px short
+pv_tinder	n grip 8 deg off what the wrist can turn
+pv_tinder	n grip 8 deg off what the wrist can turn
+pv_cranked_tight	f grip 32 deg off what the wrist can turn
+pv_cranked_tight	f grip 32 deg off what the wrist can turn
+pv_cleansing_rain	n falls 8 px short
+pv_cleansing_rain	f grip 17 deg off what the wrist can turn
+pv_cleansing_rain	n grip 28 deg off what the wrist can turn
+pv_cleansing_rain	n grip 28 deg off what the wrist can turn
+pv_sprinkle_the_line	n grip 25 deg off what the wrist can turn
+pv_sprinkle_the_line	n grip 25 deg off what the wrist can turn
+pv_yield_ground	f falls 4 px short
+pv_hold_steady	n falls 40 px short
+pv_kill_zone	n falls 8 px short
+pv_pyre_watch	n grip 19 deg off what the wrist can turn
+pv_pyre_watch	n grip 19 deg off what the wrist can turn
+pv_yield_ground	f falls 4 px short
+pv_sprinkle_the_line	n grip 25 deg off what the wrist can turn
+pv_sprinkle_the_line	n grip 25 deg off what the wrist can turn
+pv_set_the_pavise	anatomy: ankle_n turned -105 degrees from rest (allowed -50..50)
+pv_set_the_pavise	anatomy: ankle_n turned -105 degrees from rest (allowed -50..50)
+pv_set_the_pavise	anatomy: ankle_n turned -105 degrees from rest (allowed -50..50)

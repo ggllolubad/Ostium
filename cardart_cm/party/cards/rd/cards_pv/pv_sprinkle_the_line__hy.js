@@ -12,14 +12,15 @@ module.exports = () => {
   { const k = 0.4, w = [618 + 88 * k, 304 - 286 * k], a = -66 / 57.3, u = [Math.cos(a), Math.sin(a)], nn = [u[1], -u[0]], q = (x, y) => [w[0] + (u[0] * x + nn[0] * y) * k, w[1] + (u[1] * x + nn[1] * y) * k].map(f).join(','); C.raw(`<path d="M${[q(20, -14), q(122, -16), q(122, 28), q(96, 34), q(66, 36), q(42, 34), q(21, 30)].join('L')}Z" fill="#1e2328" opacity="0.8"/>`); }
   G.bank(); const s = 0.98, g = [386, 280], FT = U.fit(C, 'pursuivant', { torso: 10, head: 6 }, { at: [196, 420], scale: s, rot: 0 }, { feet: { f: [306, 680], n: [120, 690] } }), him = x => GG.man(C, FT.pose, { at: [196, 420], scale: s, glow: 0.35, lit: { dx: -5, dy: 4, rim: lit }, ...x }, { f: { to: g, hand: 'fist', grip: -14 }, n: { to: [262, 372], hand: 'fist', grip: 10 } }).put(); him({});
   const b = Z.sprinkler(C, g, -14, 70, 30, { back: 40 }); PR.gloveFist(C, [g[0] - 2, g[1] + 1], -14, 1.14, { fa: 160 });
-  const face = p => F.some(([m, k]) => Math.hypot(p[0] - (m.eyesAt[0][0] + m.eyesAt[1][0]) / 2, p[1] - (m.eyesAt[0][1] + m.eyesAt[1][1]) / 2) < 82 * k + 10) || Math.hypot(p[0] - 666, p[1] - 160) < 40;
+  const face = p => F.some(([m, k]) => Math.hypot(p[0] - (m.eyesAt[0][0] + m.eyesAt[1][0]) / 2, p[1] - (m.eyesAt[0][1] + m.eyesAt[1][1]) / 2) < 82 * k + 10) || Math.hypot(p[0] - 666, p[1] - 160) < 40 || F.some(([m, k]) => { const e = [(m.eyesAt[0][0] + m.eyesAt[1][0]) / 2, (m.eyesAt[0][1] + m.eyesAt[1][1]) / 2]; return p[1] > e[1] - 40 * k && p[0] > e[0] - 40 * k && p[0] < e[0] + 180 * k; }); // no flying drops before a face or a breast: there only the wet marks
   PV.log('stl', JSON.stringify(b));
   Z.dropRain(C, [b[0] + 14, b[1] - 24], F.map(([m, k], i) => { const p = m.at(22, 0); return [p[0], p[1] + 30 * k, 90 * k + 12, 13 + i * 2]; }), { skip: face, yTop: 4, r0: 5.4 });
+  C.raw('<ellipse cx="990" cy="371" rx="15" ry="14" fill="#15100e"/>');
   // where it lands: wet smears on hood, shoulder and arm, uneven, a few fine drops bouncing off
   for (const [x, y, z, a, o] of [[604, 150, 3, 14, -110], [628, 182, 2.4, -14, -40], [574, 252, 2.6, 10, -160], [646, 246, 2, -10, -30],
     [716, 160, 3.6, 24, -120], [748, 206, 2.8, -10, -50], [684, 288, 3.4, 16, -160], [764, 270, 2.6, 0, -60],
     [826, 166, 4.4, 24, -120], [858, 204, 3, -14, -60], [868, 262, 3.6, -8, -40], [790, 324, 4, 24, -150], [836, 338, 2.8, 4, -90],
-    [962, 206, 5, 26, -130], [1006, 220, 3.6, -14, -60], [1012, 292, 4.4, -8, -40], [1050, 356, 4, -20, -60], [912, 396, 5, 16, -150], [950, 356, 3.4, 6, -100], [932, 436, 3, 0, -160]]) P9.wetMark(C, [x, y], z, a, o, { seed: x });
+    [962, 206, 5, 26, -130], [1006, 220, 3.6, -14, -60], [1012, 292, 4.4, -8, -40], [1050, 356, 4, -20, -60], [912, 396, 5, 16, -150], [950, 356, 3.4, 6, -100], [932, 436, 3, 0, -160]]) P9.wetMark(C, [x, y], z, a + (x % 7 - 3) * 5, o, { seed: x, n: x % 5 });
   for (const [x, y, k] of [[612, 146, 0.4], [724, 152, 0.5], [842, 158, 0.64], [990, 186, 0.84]]) S.fume(C, [x, y], 26 * k + 12, { seed: x, w: 5 * k + 2, col: '#f4f8f0', op: 0.42 });
   return C.svg();
 };
