@@ -29,8 +29,10 @@ def big(shape, dt=np.float32):
 
 
 def tick(s):
-    print('  %-10s %5.1fs' % (s, time.time() - _t0[0]), flush=True)
-    _t0[0] = time.time()
+    import resource
+    t = time.time()
+    print('  %-10s %5.1fs  %4d MB at most' % (s, t - _t0[0], resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024), flush=True)
+    _t0[0] = t
 
 
 def col(c):
@@ -106,9 +108,11 @@ class Scene:
         cr = np.concatenate([np.full(len(m.F), m.crease, np.float32) for m, *_ in ms])
         sh = np.concatenate([np.full(len(m.F), bool(a)) for m, _, a, _ in ms])
         se = np.concatenate([np.full(len(m.F), bool(a)) for m, _, _, a in ms])
-        s.V, s.F, s.T, s.O, s.P = V, F, T, O, P
+        ms = s.meshes = None       # their numbers are all in the arrays now
+        s.F, s.T, s.O, s.P = F.astype(np.int32), T, O, P
         s.N = corner_normals(V, F, cr).astype(np.float32)
-        tri = V[F].astype(np.float32)
+        tri = V.astype(np.float32)[F]
+        del V, F
         s.vis, s.shd = np.nonzero(se)[0].astype(np.int32), np.nonzero(sh)[0].astype(np.int32)
         s.bv = _rs.EmbreeScene()
         _mc.TriangleMesh(s.bv, tri[s.vis])
@@ -124,7 +128,7 @@ class Scene:
         s.ot = np.array([a[4] for a in o], np.int32)
         s.oi = np.array([a[5] for a in o], np.float32)
         s.osh = np.array([[a[6], a[7]] for a in o], np.float32)
-        print('  %d objects, %d triangles' % (len(o), len(F)))
+        print('  %d objects, %d triangles' % (len(o), len(tri)))
         tick('build')
 
     def occl(s, o, d, dist):
@@ -170,7 +174,7 @@ class Scene:
         s.g = dict(prim=prim, Z=Z, oid=oid, pid=pid, tag=tg)
         if only_geo:
             return s.g
-        s.bv = None
+        s.bv = s.N = s.T = s.F = None
         # ---- light, at half and quarter size (it is smooth), then laid back on the drawing
         k1 = 2 if scale > 0.8 else 1
         k2 = 4 if scale > 0.8 else 2
@@ -189,7 +193,7 @@ class Scene:
             return z.shape, wp.astype(np.float32), n, g, fi, z
         (h1, w1), wp1, n1, g1, f1, z1 = low(k1)
         nl = len(s.lamps) + (1 if s.moonl else 0)
-        vis = np.zeros((h1 * w1, nl), np.float32)
+        vis = big((h1 * w1, nl))
         eps = 0.004
         org = wp1 + g1 * eps
         ok = f1 >= 0
@@ -200,7 +204,7 @@ class Scene:
             ns = max(1, int(Lm['n'] * spp))
             for j in range(ns):
                 # a point on the light's ball, stirred per pixel so the edge of the shadow is soft
-                q = rnd.normal(size=(len(org), 3)).astype(np.float32)
+                q = rnd.standard_normal((len(org), 3), np.float32)
                 q /= np.linalg.norm(q, axis=1)[:, None]
                 t = (Lm['p'] + q * Lm['r']).astype(np.float32) - org
                 dl = np.linalg.norm(t, axis=1)
@@ -215,7 +219,7 @@ class Scene:
             Mn = s.moonl
             ns = max(1, int(Mn['n'] * spp))
             for j in range(ns):
-                q = Mn['d'] + rnd.normal(size=(len(org), 3)) * Mn['ang']
+                q = np.float32(Mn['d']) + rnd.standard_normal((len(org), 3), np.float32) * np.float32(Mn['ang'])
                 q = (q / np.linalg.norm(q, axis=1)[:, None]).astype(np.float32)
                 m = ok & (np.sum(q * g1, 1) > 0)
                 hit = np.ones(len(org), bool)
@@ -224,8 +228,12 @@ class Scene:
             vis[:, -1] /= ns
         vis = vis.reshape(h1, w1, nl)
         N1, W1 = n1.reshape(h1, w1, 3), wp1.reshape(h1, w1, 3)
-        for r in (1, 2):
-            vis = smooth(vis, N1, W1, z1, r, 0.25)
+        for c in range(0, nl, 6):       # a few lamps at a time
+            v = np.ascontiguousarray(vis[..., c:c + 6])
+            for r in (1, 2):
+                v = smooth(v, N1, W1, z1, r, 0.25)
+            vis[..., c:c + 6] = v
+        del v, org, q
         tick('shadows')
         # one bounce: what the rays that leave each place find, and how brightly that is lit
         (h2, w2), wp2, n2, g2, f2, z2 = low(k2)

@@ -135,10 +135,8 @@ def arcade(S, R, f, k):
     # colonnettes, their caps and feet; heads at the arches' springing
     C = []
     for x in (0.13, L / 2, L - 0.13):
-        C.append(lathe([(0.062, 0.44), (0.066, 0.47), (0.048, 0.50), (0.036, 0.52), (0.034, 0.96), (0.042, 0.975), (0.040, 0.99), (0.055, 1.05), (0.072, 1.10), (0.072, 1.14)], 16).move(x, 0, 0.235))
+        C.append(lathe([(0.062, 0.44), (0.066, 0.47), (0.048, 0.50), (0.036, 0.52), (0.034, 1.40), (0.043, 1.415), (0.040, 1.43), (0.055, 1.50), (0.076, 1.555), (0.076, 1.60)], 16).move(x, 0, 0.235))
     S.add(P(add(C)), 'stone', '#b0a690', '#8c8272', (0, 0.3, 0.6))
-    g = lambda p: smin(smin(s_ell(p, (0, 0, 0), (0.042, 0.055, 0.045)), s_ell(p, (0, -0.045, 0.012), (0.026, 0.026, 0.028)), 0.02), s_cap(p, (0, 0.008, 0.042), (0, -0.012, 0.056), 0.008, 0.011), 0.008)
-    S.add(P(sdf(g, (-0.07, -0.09, -0.06), (0.07, 0.08, 0.09), 0.009).scale(1.45, 1.45, 1.45).move(L / 2, 1.265, 0.235)), 'stone', '#a89e8a', '#8a8070', (0, 0.3, 0.4))
     S.add(P(box(0.02, L - 0.02, 1.60, 1.70, -0.02, 0.27, 0.03, (14, 2, 2), 0.004, k + 5)), 'stone', '#b0a690', '#90866f', (0.3, 0.3, 0.3))
     # the bench: slabs worn into shallow seats, their front edge rounded; a step
     B = []
@@ -190,8 +188,8 @@ def vault(S, R):
         S.add(mp(g), 'mortar', '#5a554a', ink=0.4)
         P = rib(k, np.linspace(0.02, 1, 26))
         sec = [(-0.030, -0.115), (0.030, -0.115), (0.052, -0.085), (0.045, -0.055), (0.078, -0.035), (0.085, 0.03), (0.085, 0.12), (-0.085, 0.12), (-0.085, 0.03), (-0.078, -0.035), (-0.045, -0.055), (-0.052, -0.085)]
-        m = sweep(P, sec, up=(0, 1, 0), crease=0.5)
-        m.P = m.P * 40 + (np.clip(np.linalg.norm(m.V[m.F].mean(1) - C0, axis=1), 0, 9) / 0.52).astype(int)       # cut in lengths
+        P = rib(k, np.linspace(0.02, 1, 37))
+        m = add([sweep(P[j:j + 5], sec, up=(0, 1, 0), crease=0.5) for j in range(0, 36, 4)])       # cut in lengths
         S.add(m, 'stone', '#b0a690', '#90866f', (0, 0.3, 0.25))
         # the little rib along each crown, and a gilt boss where it dies
         t = np.linspace(0.30, 1, 14)

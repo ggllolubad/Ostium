@@ -13,6 +13,8 @@ RR = 7.2
 LAMP = (-0.85, 3.0, 5.7)
 KEEPER = dict(p=(-0.75, 0, 3.75), ppm=325, flip=False)
 LAMPS = [((0.45, 1.35, 6.6), 1.2), (LAMP, 0.45), ((1.55, 1.0, 4.0), 0.7)]
+# not all from one bed: some courses buff, some stones burnt dark, some gone grey
+VARY = ((0.17, '#80684e', '#675544'), (0.13, '#4c3530', '#3e2f2c'), (0.10, '#685c54', '#54504c'))
 GOLD = ('#b48c3c', '#5e4422')
 SILVER = ('#a4a8b0', '#5c5a58')
 
@@ -24,13 +26,13 @@ def build():
     S.focus = (0.02, 0.05)
     S.amb = (0.036, 0.040, 0.056)
     S.soot = (3.8, 7.5, 0.45)
-    S.stains = [(0, 0, 4.0, 0.9, 0.3, '#241d1a'), (-2.2, 0.2, 3.5, 1.4, 0.4, '#2c211d'), (2.2, 0.2, 5.5, 1.4, 0.4, '#2c211d'), (-0.85, 4.6, 7.0, 1.1, 0.35, '#170f0e'), (2.2, 2.6, 4.0, 1.0, 0.35, '#1c1412'), (-2.2, 3.4, 5.4, 1.2, 0.3, '#2c2a20')]
+    S.stains = [(0.2, 3.55, RZ, 0.95, 0.62, '#120d0c'), (LAMP[0], LAMP[1] + 0.85, RZ, 0.8, 0.6, '#120d0c'), (RX, 2.5, 4.1, 0.75, 0.5, '#15100e'), (-RX, 0.1, 5.8, 1.3, 0.45, '#2a2820'), (0, 0, 4.0, 0.9, 0.3, '#241d1a'), (-2.2, 0.2, 3.5, 1.4, 0.4, '#2c211d'), (2.2, 0.2, 5.5, 1.4, 0.4, '#2c211d'), (-0.85, 4.6, 7.0, 1.1, 0.35, '#170f0e'), (2.2, 2.6, 4.0, 1.0, 0.35, '#1c1412'), (-2.2, 3.4, 5.4, 1.2, 0.3, '#2c2a20')]
     wl = lambda z: shell.arch(0.6, 1.5, 'round', 14, z - Z0, 1.8)
-    wall(S, 'left', RX, RZ, RH, 'red', 731, tool=0.4)
-    wall(S, 'right', RX, RZ, RH, 'red', 732, holes=[wl(4.5)], tool=0.4)
+    wall(S, 'left', RX, RZ, RH, 'red', 731, tool=0.4, vary=VARY)
+    wall(S, 'right', RX, RZ, RH, 'red', 732, holes=[wl(4.5)], tool=0.4, vary=VARY)
     AX0, AX1, AY0, AY1 = -0.62, 1.04, 1.40, 3.00
     au = A([(AX0, AY0), (AX1, AY0), (AX1, AY1), (AX0, AY1)], float)
-    wall(S, 'back', RX, RZ, RR, 'red', 733, holes=[au + (RX, 0)], tool=0.4)
+    wall(S, 'back', RX, RZ, RR, 'red', 733, holes=[au + (RX, 0)], tool=0.4, vary=VARY)
     W = onwall('right', RX, RZ)
     S.add(W(shell.dressing(shell.arch(0.6, 1.5, 'round', 14, 4.5, 1.8), 0.13, 5, 0.028, 0.14, 0.30)), 'stone', '#94867a', '#76685e', (0.4, 0.4, 0.4))
     pane(S, 'right', RX, RZ, wl(4.5), bars=(3, 2), k=0.48, depth=0.30)
@@ -60,7 +62,7 @@ def build():
     S.lamp((x, y, z), '#ff4a30', 0.85, 0.05, 6)
     S.glows.append(((x, y, z), 1.0, '#ff3018', 0.16))
     S.lamp((0.2, 2.3, 0.2), '#a8b4d4', 0.55, 0.35, 5)
-    keeper_shadow(S, (-0.95, 0, 3.75), 1.66, 0.25)
+    keeper_shadow(S, (-0.80, 0, 3.75), 1.66, 0.22)
     S.add(box(-0.42, 0.18, 0.78, 1.0, 3.58, 3.92), 'plain', see=False)
     for q, a in ((-RX, 1), (RX, -1)):
         S.add(shell.cobweb((q, 4.7, RZ - 0.02), (a, 0, 0), (0, -1, 0), 0.6, 3), 'plain', '#8a8a88', ink=0, shadow=False)
@@ -192,34 +194,40 @@ def vestments(S, R):
     yo = []
     for k, (z, c, c2) in enumerate(((3.05, '#3e2650', '#281834'), (3.78, '#6e1e1c', '#451312'), (4.50, '#26503a', '#183424'), (5.20, '#b4aa90', '#877c64'))):
         ph = R.random(3) * 6
-        top, H, hw = 2.10, 1.28 + 0.04 * R.random(), 0.40
-        # the outline: narrow at the neck, wide over the arms' ends, drawn in to a round foot
-        prof = lambda v: np.interp(v, [0, .05, .16, .45, .68, .82, .92, .975, 1.0], [.13, .26, .385, .385, .355, .295, .21, .12, .03])
+        top, H = 2.12, 1.26 + 0.05 * R.random()
+        # over the yoke: a slope from the neck out to its ends, then straight down under its own weight, gathered in pipes that open
+        # toward a round hem
+        prof = lambda v: np.interp(v, [0, .03, .08, .15, .30, .60, 1.0], [.085, .17, .29, .375, .375, .365, .385])
+        PI = 5 + int(R.integers(2))
         def f(u, v, dz=0.0):
             s = (u - .5) * 2
-            w = prof(v)
-            x = s * w
-            y = top - v * H + 0.10 * np.abs(s) ** 1.6 * np.clip(1 - v * 3, 0, 1) * -0.9 - 0.4 * (1 - np.abs(s) ** 2) * np.clip(v - .9, 0, 1)
-            fo = 0.030 * np.sin(x * 34 + ph[0] + 0.8 * np.sin(v * 3)) * np.clip(v * 1.5, 0.08, 1) + 0.016 * np.sin(x * 15 + ph[1] + v * 2)
-            zz = 0.155 + 0.05 * np.sin(np.clip(v * 1.3, 0, 1) * 3.1) - 0.10 * np.abs(s) ** 2.5 * np.clip(1 - v * .6, 0, 1) + fo
-            return z + x, y, zz + dz
-        S.add(W(thick(grid(f, 60, 46, T=lambda u, v: (v * H, (u - .5) * .8, 0 * u)), 0.008)), 'cloth', c, c2, (0, 130, 0.1, 0.05), shine=0.18, gloss=6)
+            a_ = np.abs(s)
+            x = s * prof(v)
+            y = top - 0.20 * np.clip(a_ * prof(v) / .375, 0, 1) ** 1.25 * np.clip(1.6 - v * 1.2, 0, 1) - v * H * (1 - 0.20 * a_ ** 2.3)
+            op_ = np.clip((v - .10) / .55, 0, 1) ** 0.8              # how far the pipes have opened
+            t = s * PI * 1.5 + ph[0] + 0.25 * np.sin(v * 3 + ph[1])
+            pipe = 1 - np.sqrt(np.sin(t) ** 2 + 0.02)
+            pull = 0.018 * np.sin(np.arctan2(s, v + .12) * 11 + ph[2]) * np.exp(-((v - .16) / .13) ** 2)       # creases drawn from the neck
+            zz = 0.045 + 0.105 * (1 - a_ ** 3) * np.interp(v, [0, .1, .3, 1], [.55, 1, .9, .75]) + 0.074 * op_ * pipe * (1 - 0.3 * a_) + pull
+            x = x + 0.012 * op_ * np.sin(2 * t)
+            return z + x, y + 0.012 * np.sin(t * 2) * (v > .97), zz + dz
+        S.add(W(thick(grid(f, 130, 50, T=lambda u, v: (v * H, (u - .5) * .8, 0 * u)), 0.007)), 'cloth', c, c2, (0, 130, 0.1, 0.05), shine=0.18, gloss=6)
         b = []
         def band(path, w):        # a strip of orphrey laid along a path of (x, y) on the cloth
-            P = smooth_path(np.c_[A(path, float), np.zeros(len(path))], 8)[:, :2]
+            P = smooth_path(np.c_[A(path, float), np.zeros(len(path))], 16)[:, :2]
             d = np.gradient(P, axis=0)
             d /= np.maximum(np.linalg.norm(d, axis=1), 1e-6)[:, None]
             n = np.stack([-d[:, 1], d[:, 0]], 1)
-            q = np.stack([P + n * w * t for t in (-1, -.5, 0, .5, 1)], 1)
+            q = np.stack([P + n * w * t for t in np.linspace(-1, 1, 9)], 1)
             vv = np.clip((top - q[..., 1]) / H, 0, 1)
             uu = np.clip(q[..., 0] / prof(vv) / 2 + .5, 0, 1)
-            X, Y, Z = f(uu, vv, 0.014)
+            X, Y, Z = f(uu, vv, 0.016)
             V = np.stack([X, Y, Z], -1)
             m, nn = V.shape[:2]
             i = (np.arange(m - 1)[:, None] * nn + np.arange(nn - 1)[None]).ravel()
             T = np.stack([np.repeat(np.linspace(0, 1, m)[:, None], nn, 1), np.repeat(np.linspace(-1, 1, nn)[None] * w, m, 0), np.zeros((m, nn))], -1)
             b.append(Mesh(V.reshape(-1, 3), np.concatenate([np.stack([i, i + nn, i + nn + 1], 1), np.stack([i, i + nn + 1, i + 1], 1)]), T.reshape(-1, 3), crease=-1))
-        band([(0, top - 0.46), (0, top - 0.8), (0, top - H + 0.02)], 0.028)
+        band([(0, top - 0.46), (0, top - 0.8), (0, top - H + 0.02)], 0.036)
         band([(-0.17, top - 0.05), (-0.10, top - 0.26), (0, top - 0.46)], 0.026)
         band([(0.17, top - 0.05), (0.10, top - 0.26), (0, top - 0.46)], 0.026)
         S.add(W(add(b)), 'cloth', '#b08c42' if k != 3 else '#a07c34', '#6e5426', (0, 200, 0, 0), shine=0.4, ink=0.8)
@@ -227,7 +235,7 @@ def vestments(S, R):
         q = np.linspace(0, 6.2832, 17)[:-1]
         X, Y, Z = f(A(.5), A(.46 / H), 0.024)
         S.add(W(add([plate(np.stack([np.cos(q) * .058, np.sin(q) * .058], 1), 0.006, 0.002).scale(1, 1, -1), plate([(-.010, -.045), (.010, -.045), (.010, -.010), (.045, -.010), (.045, .010), (.010, .010), (.010, .045), (-.010, .045), (-.010, .010), (-.045, .010), (-.045, -.010), (-.010, -.010)], 0.004).scale(1, 1, -1).move(0, 0, 0.004)]).move(float(X), float(Y), float(Z) + 0.004)), 'cloth', '#c09a4a', '#6e5426', (0, 240, 0, 0), shine=0.4)
-        yo += [tube([(z - 0.36, top - 0.075, 0.115), (z - 0.18, top - 0.005, 0.14), (z, top + 0.022, 0.15), (z + 0.18, top - 0.005, 0.14), (z + 0.36, top - 0.075, 0.115)], [0.016, 0.022, 0.025, 0.022, 0.016], 9, smooth=4), tube([(z, 2.30, 0.10), (z, 2.22, 0.15), (z, top + 0.02, 0.15)], 0.012, 7, smooth=3), lathe([(0.013, 0), (0.012, 0.06), (0.018, 0.07)], 8).rot('x', 90).move(z, 2.31, 0.08)]
+        yo += [tube([(z - 0.40, top - 0.215, 0.045), (z - 0.20, top - 0.105, 0.040), (z, top + 0.035, 0.045), (z + 0.20, top - 0.105, 0.040), (z + 0.40, top - 0.215, 0.045)], [0.016, 0.022, 0.025, 0.022, 0.016], 9, smooth=4), tube([(z, 2.30, 0.10), (z, 2.22, 0.15), (z, top + 0.02, 0.15)], 0.012, 7, smooth=3), lathe([(0.013, 0), (0.012, 0.06), (0.018, 0.07)], 8).rot('x', 90).move(z, 2.31, 0.08)]
     pr.wood(S, W(add(yo)), pr.PALE, 0.4, 2)
 
 
@@ -330,15 +338,16 @@ def waxtable(S, R):
     pr.wood(S, add(P), pr.PALE, 0.4, 2)
     C, K = [], []
     for j, x in enumerate((RX - 0.52, RX - 0.36, RX - 0.20)):
-        for z in np.arange(3.33, 4.16, 0.062):
+        for z in np.arange(3.33, 4.16, 0.090):
             if R.random() < 0.14:
                 continue
-            r, L = 0.0085 + 0.004 * (j % 2) + 0.001 * R.random(), 0.25 + 0.04 * R.random() + 0.05 * (j == 1)
+            r, L = 0.0125 + 0.004 * (j % 2) + 0.001 * R.random(), 0.25 + 0.04 * R.random() + 0.05 * (j == 1)
             for s in (-1, 1):
                 e = (x + s * (0.012 + r), 2.02, z + 0.004 * R.normal())
                 C.append(lathe([(0.0001, -L - .010), (r * 1.1, -L), (r, -L * .5), (r * .7, -0.05), (r * .25, -0.035)], 9).move(*e))
                 K.append(tube([(x, 2.047, z), (e[0], 2.02, z), (e[0], 1.97, z)], 0.0016, 4))
-    S.add(add(C), 'food', '#c4b690', '#a08e64', (0.05, 0.8), shine=0.4, ink=0.8)
+    S.add(add(C), 'food', '#ece2c0', '#c4b48a', (0.05, 0.8), shine=0.4, ink=0.5)
+    S.lamp((1.15, 1.75, 2.75), '#ffcf98', 0.42, 0.05, 4, 0.8)      # what the taper table's own lights throw up at them
     S.add(add(K), 'straw', '#a89c78', ink=0.3)
     # laid out: a dozen finished, a skein of wick, a knife, beeswax cakes
     S.add(add([lathe([(0.012, 0), (0.0115, 0.24), (0.004, 0.265)], 9).rot('z', 90).rot('y', 90 + R.normal() * 5).move(1.32 + 0.027 * k, h + 0.012 + 0.021 * (k % 4 == 3), 3.52) for k in range(8)]), 'food', '#c4b690', '#a08e64', (0.05, 0.8), shine=0.4)

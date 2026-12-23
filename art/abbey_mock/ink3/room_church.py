@@ -29,10 +29,10 @@ def face_place(z=RZ):
 def build():
     S = Scene(dict(cx=-0.05, cz=2.5, HZ=600, E=1.65, FL=780, th=0.045 * np.sin(0.6)), 1111)
     R = rng(3)
-    S.vig, S.expo = 0.72, 1.0
+    S.vig, S.expo = 0.80, 1.22
     S.focus = (0.0, -0.02)
-    S.amb = (0.020, 0.024, 0.040)
-    S.stains = [(0, 0, 9, 1.2, 0.18, '#1e1a16'), (-5.6, 0, 6, 2.0, 0.5, '#22221c'), (5.6, 0, 6.5, 2.0, 0.5, '#22221c'), (0, 12.5, 14, 2.5, 0.3, '#1c1814'), (-5.6, 3.3, 5.3, 1.6, 0.35, '#26241e'), (5.6, 3.2, 8.8, 1.4, 0.35, '#26241e'), (-5.6, 3.2, 8.8, 1.4, 0.35, '#26241e')]
+    S.amb = (0.009, 0.012, 0.024)
+    S.stains = [(0, 0, 9, 1.2, 0.18, '#1e1a16'), (-5.6, 0, 6, 2.0, 0.5, '#22221c'), (5.6, 0, 6.5, 2.0, 0.5, '#22221c'), (0, 12.5, 14, 2.5, 0.3, '#1c1814'), (-5.6, 3.3, 5.3, 1.6, 0.35, '#26241e'), (5.6, 3.2, 8.8, 1.4, 0.35, '#26241e'), (-5.6, 3.2, 8.8, 1.4, 0.35, '#26241e'), (-3.75, 0.7, 3.1, 1.15, 0.5, '#2a3022'), (3.75, 0.6, 3.1, 1.05, 0.5, '#2a3022'), (-3.9, 3.0, 3.2, 0.8, 0.35, '#2e3226'), (3.6, 2.6, 3.1, 0.7, 0.35, '#2e3226'), (3.75, 0.5, 6.7, 1.0, 0.45, '#262a20'), (-3.75, 0.5, 6.7, 1.0, 0.45, '#262a20')]
     opens = {}
     holes = []
     for row, y in ((LOWER, 0.0), (UPPER, GY)):
@@ -77,11 +77,14 @@ def build():
     corona(S, (0, 6.85, 9.7), 1.25)
     hangings(S, R)
     # ---- light: the corona, the candles, what comes through the doors, the moon through coloured glass
-    S.lamp((0, 6.4, 9.7), '#ffbe78', 2.0, 0.7, 8, 0.11)
-    S.lamp((0, 3.4, 1.0), '#8ea0c8', 0.34, 0.6, 5)
-    S.lamp((0.2, 2.6, 10.6), '#ffc894', 0.50, 0.5, 5, 0.16)
-    S.moon((-0.70, -0.62, -0.06), k=4.2, ang=0.02, n=8, haze=0.016, box=(-RX, RX, RZ), tint=RX)
-    S.figure(os.path.join(base.HERE, '../../../assets/art/rigs_li/ky_abbot_room/full.webp'), (-0.55, 0, RZ - 1.05), light=(0.62, 0.62, 0.72))
+    S.lamp((0, 6.4, 9.7), '#ffbe78', 1.75, 0.7, 8, 0.17)
+    S.lamp((0, 3.4, 1.0), '#8ea0c8', 0.10, 0.6, 4)
+    S.lamp((-1.15, 0.55, RZ - 1.75), '#ffc080', 0.80, 0.05, 5, 0.55)        # the lights the Abbot has set down beside him
+    # the great window: its colours on the stone about it
+    for x, y, c, k in ((-0.9, 8.4, '#4a70ff', 0.42), (0.9, 8.4, '#ff5a48', 0.34), (0, 10.8, '#5a80ff', 0.55)):
+        S.lamp((x, y, RZ - 0.55), c, k, 0.4, 4, 0.30)
+    S.moon((-0.70, -0.62, -0.06), k=8.5, ang=0.016, n=8, haze=0.0045, box=(-RX, RX, RZ), tint=RX)
+    S.figure(os.path.join(base.HERE, '../../../assets/art/rigs_li/ky_abbot_room/full.webp'), (-0.55, 0, RZ - 1.05), light=(1.22, 1.04, 0.88))
     keeper_shadow(S, (-0.62, 0, RZ - 1.05), 1.1, 0.24)
     return S
 
@@ -213,8 +216,11 @@ def piers(S, R):
         for s in (-1, 1):
             x = s * 3.75
             D, y, k = [], 0.62, 0
+            top = 5.62
             while y < 7.2:
                 h = 0.40 + 0.14 * R.random()
+                if y < top and y + h > top - 0.2:
+                    h = top - y
                 n = 96
                 a = np.linspace(0, 2 * np.pi, n + 1)
                 sh = np.maximum(0.40 / np.maximum(np.abs(np.cos((a + np.pi / 8) % (np.pi / 4) - np.pi / 8)), .5) * 0.93, 0)
@@ -236,6 +242,10 @@ def piers(S, R):
             m = lathe([(0.80, 0.0), (0.80, 0.34), (0.775, 0.375), (0.66, 0.40), (0.4, 0.405)], 8, crease=0.9).rot('y', 22.5)
             roughen(m, 0.004, 5, 3)
             S.add(m.move(x, 0, z), 'stone', '#9a907c', '#80766a', (0.3, 0.4, 0.4))
+    for s in (-1, 1):
+        capital(S, R, s * 3.75, 3.55)
+        capital(S, R, s * 3.75, 7.05)
+        votives(S, R, s)
     # what people have left on them: an iron bracket with a candle, a nailed prayer, a child's shoe on a string
     for s in (-1, 1):
         x, z = s * 3.75 - s * 0.36, 7.05 - 0.34
@@ -243,6 +253,97 @@ def piers(S, R):
         pr.candle(S, x - s * 0.16, 1.99, z - 0.2, 0.16, 0.014, seed=5 + s, k=0.32)
     pr.iron(S, tube([(-3.42, 1.60, 6.68), (-3.40, 1.60, 6.62)], 0.005, 5), 0.2)
     S.add(thick(grid(lambda u, v: (-3.52 + u * 0.17 + 0.0, 1.38 + v * 0.23, 6.655 - u * -0.02 - 0.03 * (1 - v) ** 3), 6, 6, T=lambda u, v: ((u - .5) * .17, (v - .5) * .23, 0 * u)), 0.001), 'paper', '#b0a27c', '#7a1e18', (0.016, 0.07, 0.10, 0))
+
+
+def capital(S, R, x, z):
+    """two rows of stiff leaves turning over under a deep abacus, a small head looking out between them on each side"""
+    S.add(lathe([(0.50, 5.58), (0.545, 5.60), (0.55, 5.64), (0.50, 5.67), (0.505, 5.80), (0.56, 5.98), (0.66, 6.12), (0.76, 6.17)], 48, cap=False).move(x, 0, z), 'stone', '#b0a690', '#948a78', (0, 0.3, 0.2))
+    F = []
+    for row, (n, y0, L, w, o) in enumerate(((14, 5.68, 0.30, 0.095, 0), (14, 5.74, 0.42, 0.105, 0.5))):
+        for k in range(n):
+            an = (k + o) / n * 2 * np.pi
+            P = smooth_path([(0.505, y0, 0), (0.525 + 0.03 * row, y0 + L * .45, 0), (0.62 + 0.07 * row, y0 + L * .86, 0), (0.705 + 0.07 * row, y0 + L * 0.98, 0), (0.735 + 0.06 * row, y0 + L * .82, 0)], 5)
+            m = sweep(P, [(-1, 0.0), (-.5, .013), (0, .026), (.5, .013), (1, 0), (0, -.016)], np.stack([np.interp(np.linspace(0, 1, len(P)), [0, .45, .8, 1], [.35, .8, 1, .35]) * w, np.ones(len(P))], 1), up=(1, 0.2, 0))
+            F.append(m.rot('y', -np.degrees(an)))
+    S.add(add(F).move(x, 0, z), 'stone', '#b8ae98', '#948a76', (0, 0.3, 0.5), ink=0.9)
+    ab = lathe([(0.70, 6.15), (0.80, 6.18), (0.83, 6.23), (0.80, 6.28), (0.86, 6.33), (0.86, 6.46), (0.5, 6.47)], 8, crease=0.9).rot('y', 22.5)
+    S.add(roughen(ab, 0.005, 5, 3).move(x, 0, z), 'stone', '#a89e8a', '#8c8272', (0.3, 0.4, 0.3))
+    g = lambda p: smin(smin(s_ell(p, (0, 0, 0), (0.075, 0.100, 0.080)), s_ell(p, (0, -0.075, 0.02), (0.048, 0.046, 0.050)), 0.03), s_cap(p, (0, 0.012, 0.075), (0, -0.022, 0.098), 0.013, 0.018), 0.012)
+    def face(p):
+        d = g(p)
+        for e in (-1, 1):
+            d = smax(d, -s_ell(p, (e * 0.030, 0.018, 0.088), (0.019, 0.011, 0.018)), 0.008)
+        return smax(d, -s_box(p, (0, -0.062, 0.078), (0.022, 0.003, 0.02)), 0.004)
+    h = sdf(face, (-0.12, -0.16, -0.12), (0.12, 0.14, 0.14), 0.0105)
+    S.add(h.rot('y', 180).move(x, 6.03, z - 0.72), 'stone', '#b8ae98', '#948a76', (0, 0.3, 0.3))
+
+
+def votives(S, R, s):
+    """the near pier, where everybody going down stops: lights in years of their own wax on the plinth, prayers nailed one over
+    another, tin hearts, a crutch left behind, ribbon; damp climbing from the floor"""
+    x0, z0 = s * 3.75, 3.55
+    rr = rng(31 + s)
+    # the plinth's top step, toward us: candles crowding, their wax run together and over the edge
+    fx = lambda a, r: (x0 + np.sin(a) * r, z0 - np.cos(a) * r)
+    W, n = [], 0
+    for k in range(15):
+        a = -s * 0.15 + (k / 14 - .5) * 2.3 + rr.normal() * 0.05
+        r = 0.725 + 0.035 * rr.random()
+        px, pz = fx(a, r * 0.985)
+        h = 0.05 + 0.20 * rr.random() ** 1.5
+        lit = rr.random() < 0.62
+        pr.candle(S, px, 0.395, pz, h, 0.013 + 0.010 * rr.random(), lit=lit, seed=300 + k + 40 * s, wax=('#cfc09a', '#d8ccaa', '#a8482e')[int(rr.random() * 2.35)])
+        W.append(lathe([(0.0001, 0.018), (0.030, 0.015), (0.050, 0.004), (0.058, -0.004)], 14, wear=0.012, seed=k, cap=False).move(px, 0.395, pz))
+        if rr.random() < 0.75:      # a run over the edge and down
+            ex, ez = fx(a, 0.795)
+            l = 0.05 + 0.24 * rr.random()
+            W.append(tube([(px, 0.402, pz), (ex, 0.385, ez), (*(lambda q: (q[0], 0.355, q[1]))(fx(a, 0.812)),), (*(lambda q: (q[0], 0.36 - l, q[1]))(fx(a, 0.808)),)], [0.014, 0.015, 0.010, 0.013], 8, smooth=4))
+    S.add(add(W), 'food', '#c0b28c', '#98885f', (0.05, 0.6), shine=0.4, ink=0.6)
+    lx, lz = fx(-s * 0.15, 0.95)
+    S.lamp((lx, 0.72, lz), '#ffb264', 0.95, 0.10, 5, 0.75)
+    S.glows.append(((lx, 0.60, lz + 0.15), 0.55, '#ffae5c', 0.06))
+    # prayers: paper and parchment, pinned to the wood of a board hung on the shafts
+    bx, bz = fx(-s * 0.28, 0.545)
+    t = -s * 0.28
+    ux, n_ = (np.cos(t), 0, np.sin(t)), (np.sin(t), 0, -np.cos(t))
+    B = lambda m: m.place((bx, 1.62, bz), ux, (0, 1, 0), n_)
+    pr.wood(S, B(add([box(-0.29 + k * 0.145 + .002, -0.29 + (k + 1) * 0.145 - .002, -0.36, 0.40, -0.02, 0.004, 0.005, (2, 8, 1), 0.004, k + 7 * s + 20, long='y') for k in range(4)])), pr.OAK, 0.4)
+    pr.iron(S, B(add([tube([(-0.22, 0.38, 0), (0, 0.55, -0.02), (0.22, 0.38, 0)], 0.006, 6)])), 0.2)
+    nails = []
+    for k in range(9):
+        w, h = 0.09 + 0.07 * rr.random(), 0.11 + 0.08 * rr.random()
+        px, py = -0.18 + 0.18 * (k % 3) + 0.03 * rr.normal(), 0.24 - 0.23 * (k // 3) + 0.03 * rr.normal()
+        cu = 0.02 + 0.03 * rr.random()
+        m = grid(lambda u, v: ((u - .5) * w, -v * h, 0.006 + 0.003 * k * 0.6 + cu * v ** 2.5 + 0.004 * np.sin(u * 5 + k)), 7, 8, T=lambda u, v: ((u - .5) * w, (.5 - v) * h, 0 * u))
+        S.add(B(thick(m.rot('z', rr.normal() * 7).move(px, py + h * .5, 0), 0.001)), 'paper', ('#b8aa84', '#a89a74', '#c4b896')[k % 3], ('#7a1e18', '#234a70')[k % 2], (0.0165, w * 0.38, h * 0.40, 1 if k % 4 == 1 else 0), shine=0.05)
+        nails.append(ball(0.006, n=7).move(px, py + h * .5 - 0.008, 0.014 + 0.002 * k))
+    # tin hearts and a hand, a ribbon
+    he = A([(0, -.045), (.030, -.012), (.040, .012), (.030, .032), (.012, .032), (0, .018), (-.012, .032), (-.030, .032), (-.040, .012), (-.030, -.012)])
+    T = [plate(he * (0.8 + .4 * rr.random()), 0.004, 0.0015).rot('z', rr.normal() * 14).move(px, py, 0.030) for px, py in ((-0.25, -0.22), (0.02, -0.33), (0.25, 0.05), (0.21, -0.27))]
+    S.add(B(add(T)), 'brass', '#a4a8b0', '#5c5a58', (0.1,), shine=1.0, gloss=16)
+    pr.iron(S, B(add(nails)), 0.3, ink=0.6)
+    for q in (-1, 1):
+        S.add(B(thick(grid(lambda u, v, q=q: (0.26 + 0.016 * (u - .5) + q * 0.016 * v + 0.006 * np.sin(v * 9), 0.36 - v * (0.30 + 0.05 * q), 0.014 + 0.008 * np.sin(v * 8 + q)), 3, 14), 0.001)), 'cloth', '#7a2620', None, (0, 260, 0, 0), ink=0.6)
+    if s > 0:       # a crutch somebody did not need going back
+        a, b = fx(-0.95, 0.93), fx(-0.80, 0.56)
+        a, b = A((a[0], 0.0, a[1])), A((b[0], 1.34, b[1]))
+        d = (b - a) / np.linalg.norm(b - a)
+        k = np.cross(d, (0, 0, 1.0)); k /= np.linalg.norm(k)
+        pr.wood(S, add([tube([a, a + d * 0.7, b], [0.014, 0.016, 0.015], 8), tube([b - k * 0.11, b + d * 0.012, b + k * 0.11], [0.017, 0.022, 0.017], 8, smooth=4)]), pr.PALE, 0.3, 2)
+        S.add(tube([b - k * 0.09, b + d * 0.014, b + k * 0.09], 0.028, 10, smooth=4), 'cloth', '#6a5c44', None, (0, 150, 0.1, 0.3))
+    else:           # flowers in a jug, going over
+        jx, jz = fx(0.72, 0.98)
+        pr.jar(S, jx, 0, jz, 'jug', 0.085, 0.20, '#7a5636', '#523620', 7, glaze='#3a4630', ry=40)
+        st, fl = [], []
+        for k in range(9):
+            a, q = rr.random() * 6.28, 0.05 + 0.10 * rr.random()
+            e = A((jx + np.cos(a) * q, 0.36 + 0.12 * rr.random(), jz + np.sin(a) * q))
+            st.append(tube([(jx, 0.18, jz), (jx + np.cos(a) * q * .4, 0.29, jz + np.sin(a) * q * .4), e], 0.0035, 5, smooth=3))
+            for j in range(6):
+                f = j * 1.047 + k
+                fl.append(ball(0.017, 0.007, 0.011, 7).move(0.014, 0, 0).rot('y', np.degrees(f)).move(*e))
+        S.add(add(st), 'straw', '#4c5a30', '#38441f', ink=0.5)
+        S.add(add(fl), 'food', '#b8a8b8', '#7a5468', (0.3, 0.2), ink=0.6)
 
 
 def roof(S, R):
@@ -405,6 +506,7 @@ def door(S, R, w, x, y, o):
     # the opening itself: seen from the nave, the world beyond (cut out of the picture afterwards)
     c = o.mean(0)
     S.add(P(plate(c + (o - c) * 1.12, 0.01).move(0, 0, -0.62)), 'plain', '#000000', tag='opens_' + w, ink=0, shadow=False)
+    S.sprites.append(passage(w, x, y))
     # reveal: the jambs' inner faces in the world's stone
     ring = np.concatenate([o[1:], o[:1]])
     rv = grid(lambda u, v: (np.interp(u * (len(ring) - 1), np.arange(len(ring)), ring[:, 0]), np.interp(u * (len(ring) - 1), np.arange(len(ring)), ring[:, 1]), 0.0 - v * 0.58), (len(ring) - 1) * 4 + 1, 5, crease=0.6)
@@ -466,8 +568,29 @@ def door(S, R, w, x, y, o):
     S.add(P(em.move(sx, sy + 0.008, 0.070)), 'brass' if gold else 'plain', '#b8923e' if gold else mixc(GLOW[w], 0.55), '#5e4422', (0.0,), shine=0.7, tag=tg, ink=0.8)
     grown(S, R, r, w, x, y, o, P, tg, t, top, up)
     # the world's light on our stones and floor
-    S.lamp((x, y + H_ * 0.55, RZ - 0.42), GLOW[w], 0.42 if not up else 0.26, 0.16, 3, 0.9, gi=not up)
-    S.glows.append(((x, y + H_ * 0.45, RZ - 0.3), 0.85, GLOW[w], 0.10))
+    S.lamp((x + 0.10, y + 1.15, RZ + 0.50), GLOW[w], 2.6 if not up else 1.7, 0.10, 4, 0.55, gi=not up)
+    S.lamp((x, y + 0.5, RZ - 0.30), GLOW[w], 0.11, 0.10, 2, 1.6, gi=False)
+
+
+def passage(w, x, y):
+    """what shows in the opening where no living view is laid behind it: the way in, its floor lit from the far end"""
+    def f(S, out):
+        ids = {t: i for i, t in enumerate(S.tags)}
+        m = S.g['tag'] == ids['opens_' + w]
+        ys, xs = np.nonzero(m)
+        if not len(ys):
+            return
+        a, b, c, d = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+        u, v = np.meshgrid((np.arange(c, d) - c) / (d - c), (np.arange(a, b) - a) / (b - a))
+        # the far end small and bright, the walls and floor of the passage taking its light less and less
+        du, dv = (u - 0.52) / 0.5, (v - 0.60) / 0.5
+        e = np.maximum(np.abs(du) / 0.55, np.abs(dv))
+        q = 0.055 * np.exp(-3.2 * np.clip(e - 0.22, 0, 2)) + 0.05 * np.clip(1 - np.hypot(du * 1.4, dv) * 2.6, 0, 1)
+        q *= np.where(v > 0.60 + 0.30 * np.abs(du), 1.5, 1.0)
+        n = 1 + 0.20 * noise(np.stack([u * 9, v * 22, 0 * u + x], -1), 5)
+        o = out[a:b, c:d]
+        o[:] = np.where(m[a:b, c:d, None], (np.array(col(GLOW[w])) * (q * n)[..., None]).astype(np.float32), o)
+    return f
 
 
 def mixc(c, k):
@@ -675,7 +798,7 @@ def sealed_door(S, R, o):
     S.add(P(k), 'stone', '#787c88', '#565a66', (0.2, 0.4, 0))
     S.lamp((0, 0.35, RZ - 0.35), '#a8d4ff', 0.55, 0.12, 4, 0.7)
     S.lamp((0, 2.2, RZ - 0.45), '#a8d4ff', 0.28, 0.12, 3, 0.7)
-    S.glows.append(((0, 1.3, RZ - 0.3), 1.9, '#7ab0e8', 0.12))
+    S.glows.append(((0, 1.35, RZ - 0.3), 0.8, '#7ab0e8', 0.06))
 
 
 def crypt(S, R):
@@ -805,7 +928,7 @@ def candles(S, R):
             pr.candle(S, q[0], y, q[1], 0.07 + 0.13 * rr.random(), 0.012, lit=k != 3, seed=k + 9 * s + 20)
         pr.iron(S, add(I), 0.18)
         S.lamp((x, 1.32, z), '#ffb468', 1.15, 0.16, 5, 0.32)
-        S.glows.append(((x, 1.2, z), 0.9, '#ffae5c', 0.12))
+        S.glows.append(((x, 1.2, z), 0.6, '#ffae5c', 0.08))
     # one or two on the flags between the doors below, in their own wax
     rr = rng(17)
     for x in (-4.86, -3.71, -2.53, 1.42, 2.53, 3.71, 4.84):
@@ -834,7 +957,7 @@ def corona(S, c, r):
     I.append(ball(0.06, 0.075, 0.06, 12).move(x, y + 1.72, z))
     I.append(chain((x, y + 1.78, z), (x, 14.5, z), 0.12, 0.013))
     pr.iron(S, add(I), 0.12, ('#54545c', '#5a3c2a'), 0.3, ink=0.8)
-    S.glows.append(((x, y + 0.3, z), 2.6, '#ffb060', 0.13))
+    S.glows.append(((x, y + 0.3, z), 1.9, '#ffb060', 0.045))
 
 
 def hangings(S, R):
@@ -886,6 +1009,34 @@ def hangings(S, R):
         S.add(tube([(x - w / 2, y1 + .04, RZ - .15), (x, y1 + .42, RZ - .06), (x + w / 2, y1 + .04, RZ - .15)], 0.010, 5), 'straw', '#8a7a52')
 
 
+def seen(d):
+    """the church as the game shows it: each world's living view laid behind its opening, by the numbers in room.json"""
+    from PIL import Image
+    import bake as BK
+    J = json.load(open(os.path.join(d, 'room.json')))
+    W = json.load(open(os.path.join(BK.ROOT, 'data/worlds.json')))
+    im = Image.open(os.path.join(d, 'room.webp')).convert('RGBA')
+    k = J['pic_scale']
+    bg = Image.new('RGBA', im.size, (8, 6, 5, 255))
+    for t, q in J['spots'].items():
+        if 'open' not in q:
+            continue
+        ox, oy, w, h = q['open']
+        w_ = W.get(t[5:]) or W.get('worlds', {}).get(t[5:])
+        for r in w_['rooms']:
+            f = os.path.join(BK.ROOT, 'assets/art/hub/vistas', r + '.webp')
+            if os.path.exists(f):
+                v = Image.open(f).convert('RGBA')
+                z = h * k * 1.04 / v.height
+                v = v.resize((int(v.width * z), int(v.height * z)))
+                a = (v.width - w * k) // 2
+                bg.paste(v.crop((a, 0, a + w * k, h * k)), (int((ox + OX) * k), int((oy + OY) * k)))
+                break
+    bg.alpha_composite(im)
+    bg.convert('RGB').save(os.path.join(BK.CACHE, 'church_seen.png'))
+    bg.convert('RGB').resize((1920, 1200), Image.LANCZOS).save(os.path.join(BK.CACHE, 'church_seen.jpg'), quality=92)
+
+
 def bake(S, im, d):
     """the game's files: the picture with the doorways cut clear, and each door's and the crypt's shape"""
     from PIL import Image, ImageFilter, ImageDraw
@@ -897,7 +1048,10 @@ def bake(S, im, d):
     if 'abbot' in getattr(S, 'figs', {}):
         pass
     soft = np.asarray(Image.fromarray((op * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.5 * sc)), np.float32) / 255
-    Image.fromarray(np.dstack([np.asarray(im), ((1 - soft) * 255).astype(np.uint8)]), 'RGBA').save(os.path.join(d, 'room.webp'), quality=93, method=6)
+    # the jambs' shade lies a little way in over the living view, so it stands behind the wall and not on it
+    dist = cv2.distanceTransform((op * 255).astype(np.uint8), cv2.DIST_L2, 5) / sc
+    soft = soft * (1 - 0.62 * np.exp(-dist / 5.5))
+    Image.fromarray(np.dstack([np.asarray(im), ((1 - soft) * 255).astype(np.uint8)]), 'RGBA').save(os.path.join(d, 'room.webp'), quality=93, method=5, exact=True)
     story = json.load(open(os.path.join(BK.ROOT, 'data/story.json')))['order']
     lo = lambda m: np.asarray(Image.fromarray((m * 255).astype(np.uint8)).resize((SW, SH), Image.BILINEAR), np.float32) / 255 > 0.5
     spots = {}
@@ -928,7 +1082,7 @@ def bake(S, im, d):
             oy, ox = np.nonzero(opl & (m > 0))
             spots[t]['open'] = [float(ox.min() - OX - 1), float(oy.min() - OY - 1), int(ox.max() - ox.min() + 3), int(oy.max() - oy.min() + 3)]
     json.dump({'room': 'church', 'still': 'room.webp', 'size': [SW, SH], 'pic_scale': int(sc), 'spots': spots}, open(os.path.join(d, 'room.json'), 'w'), indent=1)
-    im.resize((1920, 1200), Image.LANCZOS).save(os.path.join(BK.CACHE, 'church_seen.jpg'), quality=92)
+    seen(d)
     print('baked church', im.size, len(spots), 'spots')
 
 

@@ -301,7 +301,7 @@ def board(S, R):
 def guests(S):
     for v, x, z, fl in ((1, TX0 - 0.62, 4.3, False), (0, TX1 + 0.62, 4.6, True), (2, TX0 - 0.62, 2.9, False), (3, TX1 + 0.62, 2.85, True)):
         l = 0.62 if z > 4 else 0.50
-        for f, b, k in (('00_legs.png', -0.03, 0.55), ('01_body.png', 0.06, 1.0)):
+        for f, b, k in (('00_legs.png', -0.03, 0.55), ('01_body.png', 0.34, 1.0)):
             if os.path.exists(TRAV + str(v) + '/' + f):
                 S.figure(TRAV + str(v) + '/' + f, (x, 0, z), flip=fl, light=(l * k * 1.06, l * k * 0.92, l * k * 0.80), bias=b)
         keeper_shadow(S, (x, 0, z), 1.28 if v != 3 else 0.95, 0.21)

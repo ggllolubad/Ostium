@@ -12,13 +12,36 @@ STONES = {'rubble': (('#6e6456', '#565452'), '#51493c'), 'ashlar': (('#958c78', 
 FRAME = {'back': lambda RX, RZ: ((-RX, 0, RZ), (1, 0, 0), (0, 0, -1), 2 * RX), 'left': lambda RX, RZ: ((-RX, 0, Z0), (0, 0, 1), (1, 0, 0), RZ - Z0), 'right': lambda RX, RZ: ((RX, 0, Z0), (0, 0, 1), (-1, 0, 0), RZ - Z0)}
 
 
-def wall(S, side, RX, RZ, H, kind='rubble', seed=1, holes=(), c=None, bed=None, tool=0.5, y0=0.0, tag='', skip=None, **k):
-    """holes: outlines in the wall's own x (left and right walls: metres from the camera's end, so z - Z0), y"""
+def wall(S, side, RX, RZ, H, kind='rubble', seed=1, holes=(), c=None, bed=None, tool=0.5, y0=0.0, tag='', skip=None, vary=(), **k):
+    """vary: ((share, c1, c2), ...) some stones, and some whole courses, from another bed.   holes: outlines in the wall's own x (left and right walls: metres from the camera's end, so z - Z0), y"""
     o, ux, n, L = FRAME[side](RX, RZ)
     a, b = STONES[kind]
     a = c or a
     st, bd = shell.masonry(L, H - y0, kind, seed, holes=[A(h) - (0, y0) for h in holes], skip=(lambda x, y: skip(x, y + y0)) if skip else None, **k)
     o = (o[0], y0, o[2])
+    if vary:
+        r_ = np.random.default_rng(seed + 5)
+        pa = np.unique(st.P)
+        yc = {p: st.V[st.F[st.P == p]].mean((0, 1))[1] for p in pa}
+        crs = {}
+        pick = np.zeros(int(pa.max()) + 1, int)
+        for p in pa:
+            c_ = int(yc[p] / 0.33)
+            if c_ not in crs:
+                crs[c_] = r_.random()
+            u = r_.random() * 0.72 + crs[c_] * 0.28 if crs[c_] > 0.16 else crs[c_] * 0.9 * (r_.random() < 0.8) + 0.9 * (r_.random() < 0.2)
+            for i, (q, _, _) in enumerate(vary):
+                if u < q:
+                    pick[p] = i + 1
+                    break
+                u -= q
+        for i, (_, c1, c2) in enumerate(vary):
+            k_ = pick[st.P] == i + 1
+            if k_.any():
+                m = Mesh(st.V.copy(), st.F[k_], st.T.copy(), st.P[k_], crease=st.crease)
+                S.add(shell.on(m, o, ux, (0, 1, 0), n), 'stone', c1, c2, (tool, 0.5, 0.8), tag=tag)
+        k_ = pick[st.P] == 0
+        st.F, st.P = st.F[k_], st.P[k_]
     S.add(shell.on(st, o, ux, (0, 1, 0), n), 'stone', a[0], a[1], (tool, 0.5, 0.8), tag=tag)
     S.add(shell.on(bd, o, ux, (0, 1, 0), n), 'mortar', bed or b, tag=tag, ink=0.6)
 
@@ -144,7 +167,9 @@ def rag(S, side, RX, RZ, p, w, h, c, seed=1):
 def keeper_shadow(S, p, h=1.72, w=0.24, off=(0, 0, 0)):
     """the keeper is drawn live by the game: here only their shadow stands in the room"""
     x, y, z = A(p, float) + off
-    m = add([lathe([(w * 1.1, 0.02), (w * 1.15, 0.3), (w * 0.95, h * 0.55), (w * 1.05, h * 0.76), (w * 0.5, h * 0.83), (0.001, h * 0.86)], 16).scale(1, 1, 0.72), ball(0.1, 0.13, 0.11, 12).move(0, h - 0.12, 0)])
+    # two feet, and the gown clear of the floor above them: light gets in under the hem, so the shadow is soft and has no black heart
+    m = add([ball(0.055, 0.045, 0.12, 10).move(q * w * 0.42, 0.045, -0.03) for q in (-1, 1)] + [tube([(q * w * 0.40, 0.06, 0.02), (q * w * 0.36, 0.42, 0.0)], 0.045, 8) for q in (-1, 1)] +
+            [lathe([(0.001, 0.36), (w * 0.62, 0.36), (w * 0.78, h * 0.42), (w * 0.72, h * 0.55), (w * 0.92, h * 0.76), (w * 0.45, h * 0.83), (0.001, h * 0.86)], 16).scale(1, 1, 0.66), ball(0.1, 0.13, 0.11, 12).move(0, h - 0.12, 0)])
     S.add(m.move(x, y, z), 'plain', see=False)
 
 
@@ -158,7 +183,7 @@ def look(mod, args):
     f, sc = args[0], float(args[1]) if len(args) > 1 else 0.5
     win = tuple(float(v) for v in args[2:6]) if len(args) > 5 else None
     S = mod.build()
-    im = S.shot(sc, win, spp=0.45 if sc < 0.8 else 0.8)
+    im = S.shot(sc, win, spp=float(os.environ.get('INK3_SPP', 0.45 if sc < 0.8 else 0.8)))
     im = Image.fromarray((im * 255 + .5).astype(np.uint8))
     k = getattr(mod, 'KEEPER', None)
     if k:
