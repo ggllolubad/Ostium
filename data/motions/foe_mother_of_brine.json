@@ -79,5 +79,80 @@
   "Cradle Song": "lullaby",
   "Eat Her Own": "embrace",
   "Bear a Daughter": "lullaby"
- }
+ },
+ "hex": {
+  "dur": 0.8,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "pel": [
+     -2,
+     2
+    ],
+    "off": [
+     0.0,
+     -4
+    ],
+    "sq": 1.01,
+    "g": {
+     "oreach": 33.0,
+     "reach": 5.5
+    },
+    "b": {
+     "torso": -5,
+     "head": -8
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "snap",
+    "pel": [
+     6,
+     4
+    ],
+    "off": [
+     0.0,
+     -2
+    ],
+    "lean": 0.0,
+    "g": {
+     "oreach": 44.0,
+     "reach": 7.7
+    },
+    "b": {
+     "torso": 4,
+     "head": -2
+    }
+   },
+   {
+    "t": 0.78,
+    "e": "out",
+    "pel": [
+     4,
+     3
+    ],
+    "off": [
+     0.0,
+     0
+    ],
+    "g": {
+     "oreach": 38.5,
+     "reach": 5.5
+    },
+    "b": {
+     "torso": 2
+    }
+   }
+  ],
+  "impact": 0.55,
+  "release": 0.55,
+  "plant": true,
+  "still": 0.85,
+  "fx": "hex"
+ },
+ "kneels": true,
+ "floor_free": [
+  "shawl"
+ ]
 }

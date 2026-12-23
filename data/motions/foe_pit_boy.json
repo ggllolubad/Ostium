@@ -1,0 +1,12 @@
+{
+ "base": "foe_grip_load",
+ "grips": [
+  {
+   "prop": "sack",
+   "side": "f"
+  }
+ ],
+ "dyn": {
+  "sack": {"g": 0.0, "z": 0.9, "max": 1.0, "i": 0.0, "f": 4.0}
+ }
+}

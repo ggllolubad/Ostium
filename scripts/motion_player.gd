@@ -69,6 +69,8 @@ func setup(set_name: String, f: float, seed_phase := 0.0, rig: BoneRig = null) -
 				if set_d.get("floor", []).has(b):
 					continue
 				# a jaw is not laid on the floor like a pole: lifted off it, it went up through the snout (2026-12-23: a dying eel-kin)
+				if set_d.get("floor_free", []).has(b):   # things a set leaves alone at the floor (a shawl's end in the water)
+					continue
 				if String(b) == "jaw" or String(b) == "cope":   # nor is a cope: it flew out like a plank (the Abbess of Salt)
 					continue
 				_long_props[b] = _far_point(rig, String(b))   # may rest on the floor as drawn: it may not go further
@@ -267,6 +269,12 @@ func _resolve_aims(rig: BoneRig) -> void:
 						bd = d
 						best = String(b)
 			var tip: Vector2 = _business_end(rig, best) if best != "" and bd > 16.0 else _far_point(rig, H)
+			# a set can say which end works when the art misleads ("tips": {"tongs": "wire"} a bone's far end, or a point)
+			var said: Variant = set_d.get("tips", {}).get(best, null)
+			if said is Array:
+				tip = Vector2(said[0], said[1])
+			elif said is String and B.has(said):
+				tip = _far_point(rig, String(said))
 			var from: Vector2 = piv.call(best) if best != "" and bd > 16.0 else piv.call(H)
 			if tip.distance_to(from) > 4.0:
 				list.append([H, rad_to_deg((tip - from).angle())])
@@ -668,9 +676,11 @@ func apply(rig: BoneRig, delta: float) -> void:
 		pose.lean = 0.0
 		pose.sq = 0.0
 		pose.b.erase("pelvis")
+	if pose.pel.y > 0.0 and set_d.get("kneels", false):
+		pose.pel.y = 0.0   # a knee is on the floor already
 	if pose.pel != Vector2.ZERO:
-		if pose.pel.y > 0.0 and act.is_empty() and _robed(rig):
-			pose.pel.y *= 0.4   # nor do the knees fold out through the cloth at every blow taken
+		if pose.pel.y > 0.0 and _robed(rig):
+			pose.pel.y *= 0.4   # nor do the knees fold out through the cloth, or the hem sink through the floor in a fall
 		sh["pelvis"] = sh.get("pelvis", Vector2.ZERO) + pose.pel
 	rig.shifts = sh
 	rig.offset = rig.base_offset + pose.off * rig.ds
@@ -693,6 +703,7 @@ func apply(rig: BoneRig, delta: float) -> void:
 	_hold_grips(rig)
 	_limit_elbows(rig)
 	_dynamics(rig, delta)
+	_tether(rig)
 	_floor(rig)
 	if set_d.get("floor_props", false):
 		_floor_props(rig)
@@ -730,6 +741,23 @@ func _floor(rig: BoneRig) -> void:
 			var parent: Variant = B[b].parent
 			var pb: Transform2D = root * (rig.bone_xform(String(parent), {}) if parent != null else Transform2D.IDENTITY)
 			rig.shifts[b] = rig.shifts.get(b, Vector2.ZERO) + pb.basis_xform_inv(Vector2(0.0, -excess))
+
+## A chain or a trace made fast at both ends: the set's "tether" ({"chain": {"to": "tub", "end": [x, y]}}, the end as drawn,
+## rig px) turns the bone so that its drawn end stays at that point of the other bone. Its length cannot change: draw it a
+## little long, with the far end behind what it is made fast to (2026-12-23: the Tub Hurrier's chain hung in the air).
+func _tether(rig: BoneRig) -> void:
+	var T: Dictionary = set_d.get("tether", {})
+	var B: Dictionary = rig.bones()
+	for b in T:
+		if not (B.has(b) and B.has(T[b].to)):
+			continue
+		var e := Vector2(T[b].end[0], T[b].end[1])
+		var piv := Vector2(B[b].pivot[0], B[b].pivot[1])
+		var par: Variant = B[b].parent
+		var inv: Transform2D = (rig.bone_xform(String(par), {}) if par != null else Transform2D.IDENTITY).affine_inverse()
+		var want: Vector2 = inv * (rig.bone_xform(String(T[b].to), {}) * e)
+		var sh: Vector2 = rig.shifts.get(b, Vector2.ZERO)
+		rig.angles[b] = rad_to_deg((e - piv).angle_to(want - piv - sh))
 
 ## Hanging and heavy things keep their own angle when what carries them turns: an hourglass on its chain, a sleeve,
 ## a door-sized shield. The set's "level" map gives how much of the carrier's turn each one cancels (1 = all); a
@@ -886,6 +914,8 @@ func _floor_props(rig: BoneRig) -> void:
 		if b == "head":
 			rest_low = maxf(rest_low, float(_prop_rest_low.get("jaw", -INF)))
 		var lim: float = max(ground_y, rig.offset.y + (rest_low + FLOOR_SLACK) * rig.ds)
+		if dyn.has(b):
+			lim = maxf(lim, ground_y + FLOOR_SLACK * rig.ds)   # a stone on its rope comes to rest a little nearer us before it is swung aside
 		var low := _low_with_jaw(rig, b)
 		if low <= lim + 0.5:
 			# the floor lets go of it gently, and only as far as it stays above the floor: easing it all the way back
@@ -901,23 +931,49 @@ func _floor_props(rig: BoneRig) -> void:
 			_prop_fix[b] = eased
 			continue
 		var piv: Vector2 = rig._root() * rig.bone_xform(b, {}) * Vector2(B[b].pivot[0], B[b].pivot[1])
-		if piv.y >= lim - 2.0:
-			continue
+		if piv.y >= lim - 14.0 * rig.ds:
+			# the hand itself is down at the floor: what it holds is laid flat beside it; an arm is left as it fell
+			if piv.y >= lim - 2.0 and _matches(String(b), ["hand", "arm", "torso", "head", "neck", "jaw"]):
+				continue
+			lim = maxf(lim, piv.y + 14.0 * rig.ds)
 		var a0: float = float(rig.angles.get(b, 0.0))
 		if not set_d.get("floor_rotate", true):
 			continue
+		# which way: the side it is already turned to (a pole or a stone on its rope swung to and fro between the two
+		# sides and sank, 2026-12-23), else the side that lifts it; the nearest turn that clears the floor, not only a
+		# far one: a halberd held at its middle was let go because its head came down as its butt came up
+		var was: float = float(_prop_fix.get(b, 0.0))
 		rig.angles[b] = a0 + 4.0
 		var up := _low_with_jaw(rig, b)
 		rig.angles[b] = a0 - 4.0
 		var dn := _low_with_jaw(rig, b)
-		var dir := 1.0 if up < dn else -1.0
+		var first := signf(was) if absf(was) > 4.0 else (1.0 if up < dn else -1.0)
+		var dir := first
 		var lo_t := 0.0
-		var hi_t := 120.0
-		rig.angles[b] = a0 + dir * hi_t
-		if _low_with_jaw(rig, b) > lim:
-			rig.angles[b] = a0
-			continue
-		for it in 9:
+		var hi_t := -1.0
+		var best := low
+		var best_t := 0.0
+		for d in [first, -first]:
+			for k in range(1, 23):
+				if hi_t >= 0.0 and 6.0 * k >= hi_t:
+					break
+				rig.angles[b] = a0 + d * 6.0 * k
+				var at := _low_with_jaw(rig, b)
+				if at < best - 0.5:
+					best = at
+					best_t = d * 6.0 * k
+				if at <= lim:
+					hi_t = 6.0 * k
+					lo_t = hi_t - 6.0
+					dir = d
+					break
+			if hi_t >= 0.0 and absf(was) > 4.0:
+				break
+		if hi_t < 0.0:   # nothing clears it: as near as it comes
+			dir = signf(best_t) if best_t != 0.0 else first
+			hi_t = absf(best_t)
+			lo_t = hi_t
+		for it in 6:
 			var mid := (lo_t + hi_t) * 0.5
 			rig.angles[b] = a0 + dir * mid
 			if _low_with_jaw(rig, b) > lim:
@@ -926,14 +982,18 @@ func _floor_props(rig: BoneRig) -> void:
 				hi_t = mid
 		# the turn eases in and out over a few frames rather than flipping the prop in one
 		var fix := dir * hi_t
-		var prev: float = float(_prop_fix.get(b, 0.0))
-		fix = clamp(fix, prev - 6.0, prev + 6.0)
+		fix = clamp(fix, was - 8.0, was + 8.0)
 		_prop_fix[b] = fix
 		rig.angles[b] = a0 + fix
 	# only parts drawn standing on the floor (feet, a beast's legs, a base) lift the figure, and the lift eases in
 	# and out so it never pops; a raised part reaching the floor (a weapon's tip, a falling sailor) lifts nothing
 	var worst := 0.0
-	if String(act.get("name", "")) != "death" and set_d.get("floor_lift", true):
+	if String(act.get("name", "")) == "death" and act.get("clip", {}).get("off_floor", false):
+		# what hovers falls to the floor and no further
+		for b in _prop_rest_low:
+			worst = max(worst, _low_of(rig, b) - rig.base_offset.y - (rig.ground() + 4.0) * rig.ds)
+		_lift = worst
+	elif String(act.get("name", "")) != "death" and set_d.get("floor_lift", true):
 		for b in _prop_rest_low:
 			if rig.ground() - float(_prop_rest_low[b]) > 14.0:
 				continue
@@ -976,7 +1036,54 @@ func _low_of(rig: BoneRig, b: String) -> float:
 	var low := -INF
 	for c in _art_corners(rig, b):
 		low = max(low, (xf * (c as Vector2)).y)
+	if low > rig.offset.y + rig.ground() * rig.ds and _long_props.has(b):
+		# the corners of its box may lie under the floor while the thing itself does not (a crook, a leaning pole):
+		# ask the shape
+		low = -INF
+		for c in _hull(rig, b):
+			low = max(low, (xf * (c as Vector2)).y)
 	return low
+
+## The outermost points of a bone's opaque art in 24 directions (rig px, at rest).
+var _hulls := {}
+func _hull(rig: BoneRig, b: String) -> Array:
+	if _hulls.has(b):
+		return _hulls[b]
+	var far := []
+	var dirs := []
+	for i in 24:
+		dirs.append(Vector2.from_angle(TAU * i / 24.0))
+		far.append(null)
+	for l in rig.rig.layers:
+		var t: Array = rig.layer_tex.get(l.name, []) if String(l.bone) == b else []
+		if t.is_empty() or t[0] == null:
+			continue
+		var img: Image = BoneRig.art_image(t)
+		if img == null:
+			_hulls[b] = _art_corners(rig, b)
+			return _hulls[b]
+		if img.is_compressed():
+			img = img.duplicate()
+			img.decompress()
+		var w := img.get_width()
+		var p0 := Vector2(l.pos[0], l.pos[1])
+		for y in range(0, img.get_height(), 2):
+			var ends := []   # only a row's two ends can be outermost
+			for x in range(0, w, 2):
+				if img.get_pixel(x, y).a > 0.5:
+					ends.append(p0 + Vector2(x, y))
+					break
+			for x in range(w - 1, -1, -2):
+				if img.get_pixel(x, y).a > 0.5:
+					ends.append(p0 + Vector2(x, y))
+					break
+			for q in ends:
+				for i in 24:
+					if far[i] == null or (q as Vector2).dot(dirs[i]) > (far[i] as Vector2).dot(dirs[i]):
+						far[i] = q
+	var out := far.filter(func(q): return q != null)
+	_hulls[b] = out if not out.is_empty() else _art_corners(rig, b)
+	return _hulls[b]
 
 var _lift := 0.0          # how far the floor is holding the whole figure up (eased)
 var _prop_fix := {}       # prop bone -> the turn the floor gave it last frame (so it eases, never flips)

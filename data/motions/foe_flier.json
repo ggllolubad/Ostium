@@ -134,6 +134,7 @@
  },
  "death": {
   "dur": 1.1,
+  "off_floor": true,
   "keys": [
    {
     "t": 0.2,

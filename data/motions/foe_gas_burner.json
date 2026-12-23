@@ -1,4 +1,11 @@
 {
  "base": "foe_grip_polearm_rooted",
- "grips": []
+ "kneels": true,
+ "grips": [
+  {
+   "prop": "pole",
+   "side": "f",
+   "slide": true
+  }
+ ]
 }
