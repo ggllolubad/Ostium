@@ -1448,13 +1448,13 @@ function shatteredGod() {
 }
 module.exports = {
   heroes: [
-    { key: 'shattered_god', name: 'The Shattered God', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: shatteredGod },
-    { key: 'rift_leviathan', name: 'Rift Leviathan', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: riftLeviathan },
-    { key: 'thunder_seraph', name: 'Thunder Seraph', tier: 'elite', w: 1300, h: 1800, flip: true, build: thunderSeraph },
-    { key: 'skywreck_knight', name: 'Skywreck Knight', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: skywreckKnight },
-    { key: 'rift_hound', name: 'Rift Hound', tier: 'large', w: 1080, h: TIERS.large[1], flip: true, build: riftHound },
-    { key: 'storm_shade', name: 'Storm Shade', tier: 'human', w: 700, h: TIERS.human[1], flip: true, build: stormShade },
-    { key: 'choir_of_eyes', name: 'Choir of Eyes', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: choirOfEyes },
-    { key: 'fallen_angel', name: 'Fallen Angel', tier: 'human', w: 820, h: TIERS.human[1], flip: true, build: fallenAngel },
+    { key: 'shattered_god', name: 'The Shattered God', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: require('./shattered_god').build },
+    { key: 'rift_leviathan', name: 'Rift Leviathan', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: require('./rift_leviathan').build },
+    { key: 'thunder_seraph', name: 'Thunder Seraph', tier: 'elite', w: 1300, h: 1800, flip: true, build: require('./thunder_seraph').build },
+    { key: 'skywreck_knight', name: 'Skywreck Knight', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: require('./skywreck_knight').build },
+    { key: 'rift_hound', name: 'Rift Hound', tier: 'large', w: 1080, h: TIERS.large[1], flip: true, build: require('./rift_hound').build },
+    { key: 'storm_shade', name: 'Storm Shade', tier: 'human', w: 700, h: TIERS.human[1], flip: true, build: require('./storm_shade').build },
+    { key: 'choir_of_eyes', name: 'Choir of Eyes', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./choir_of_eyes').build },
+    { key: 'fallen_angel', name: 'Fallen Angel', tier: 'human', w: 820, h: TIERS.human[1], flip: true, build: require('./fallen_angel').build },
   ],
 };
