@@ -102,7 +102,7 @@ def room_title(js):
     w = m.group(1).strip().title().replace("'S", "'s").split(' ')
     return ' '.join(x.lower() if i and x.lower() in ('in', 'the', 'of', 'at', 'on', 'and') else x for i, x in enumerate(w))
 BATTLE = {  # roman -> [(room key, scene js, boss name or None)]; regular rooms first, then boss rooms
-    'I': [('nave','bg_drowned_nave',None),('stair','bg_drowned_stair',None),('ossuary','bg_drowned_ossuary',None),('belfry','bg_drowned_belfry','The Bell Below'),('throne','bg_drowned_throne','The Drowned King'),('brine_grotto','bg_brine_grotto','Mother of Brine')],
+    'I': [('nave','bg_nave',None),('stair','bg_stair',None),('ossuary','bg_ossuary',None),('belfry','bg_belfry','The Bell Below'),('throne','bg_throne','The Drowned King'),('brine_grotto','bg_brine_grotto','Mother of Brine')],
     'II': [('mire_hut','bg_mire_hut',None),('mire_bog','bg_mire_bog',None),('mire_drown','bg_mire_drown',None),('mire_boss','bg_mire_boss','The Mire Mother')],
     'III': [('baths_pool','bg_baths_pool',None),('baths_furnace','bg_baths_furnace',None),('baths_cistern','bg_baths_cistern',None),('baths_boss','bg_baths_boss','The Simmering Matron')],
     'IV': [('pits_shaft','bg_pits_shaft',None),('pits_vent','bg_pits_vent',None),('pits_chapel','bg_pits_chapel',None),('pits_boss','bg_pits_boss','The Burning Lung')],

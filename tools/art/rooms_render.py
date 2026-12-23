@@ -46,11 +46,14 @@ def render(room, js, scale, dry):
     t0 = time.time()
     d = os.path.join(WORK, room)
     os.makedirs(d, exist_ok=True)
-    subprocess.run(["node", js, d], cwd=PARTY, check=True, capture_output=True, text=True)
+    subprocess.run(["node", js, d], cwd=PARTY, check=True, capture_output=True, text=True, env=dict(os.environ, RK3_SCALE=str(scale), RK3_PNG="1"))
     L = ("far", "mid", "fore")
     P = {l: os.path.join(d, f"{room}_{l}") for l in L}
-    subprocess.run(["node", "scenes/render.js"] + [x for l in L for x in (P[l] + ".svg", P[l] + ".png", str(scale))], cwd=PARTY, check=True, capture_output=True, text=True)
-    subprocess.run([sys.executable, "scenes/opaque_far.py", P["far"] + ".svg", P["far"] + ".png"], cwd=PARTY, check=True, capture_output=True)
+    V = [l for l in L if os.path.exists(P[l] + ".svg")]   # rooms built with room_kit3.js come as pictures already
+    if V:
+        subprocess.run(["node", "scenes/render.js"] + [x for l in V for x in (P[l] + ".svg", P[l] + ".png", str(scale))], cwd=PARTY, check=True, capture_output=True, text=True)
+    if "far" in V:
+        subprocess.run([sys.executable, "scenes/opaque_far.py", P["far"] + ".svg", P["far"] + ".png"], cwd=PARTY, check=True, capture_output=True)
     note = []
     for l in L:
         im = Image.open(P[l] + ".png")
@@ -61,7 +64,7 @@ def render(room, js, scale, dry):
             m = sum(ImageStat.Stat(ImageChops.difference(flat(old).resize((1480, 480), Image.BOX), flat(im).resize((1480, 480), Image.BOX))).mean) / 3
             note.append(f"{l} {m:.1f}" + (" LOOK" if m > WARN else ""))
         im.save(dst if not dry else P[l] + ".webp", quality=Q, method=5)
-        os.remove(P[l] + ".png"), os.remove(P[l] + ".svg")
+        [os.remove(P[l] + e) for e in (".png", ".svg") if os.path.exists(P[l] + e)]
     return f"{room}: {', '.join(note)}  {time.time() - t0:.0f}s"
 
 
