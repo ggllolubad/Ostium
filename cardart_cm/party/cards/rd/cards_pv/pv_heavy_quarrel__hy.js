@@ -13,7 +13,7 @@ module.exports = () => {
   const cx = 726, cw = 58, hy0 = P1((cx - m0[0]) / u[0])[1], wB = 18, L = G.BOLT(s).L * 1.16, kB = 0.76;
   // the foe behind the pillar, struck through it
   const F = { spine: [[888, 596], [880, 480], [900, 374], [954, 288], [948, 224]], k: 0.84, face: -1, head: 12, L: [560, 120], lit, col0: '#08090a', seed: 8, eyes: 'wide', glow: 0.14, wind: 0.1, far: { el: [866, 230], wr: [836, 146], hand: 'open', flip: true } }, M = A.cloakAt(C, F), t = A.crossings(M.outline, m0, u)[0], tip = P1(t + 44), en = P1(t + 14);
-  G.armedBehind(C, [966, 306], [1034, 352], [1030, 256], 0.84, -100, { kind: 'axe', rim: '#aab6ba', L: 98, side: 1 }); A.cloak(C, F); G.bite(C, en, u, 1.2, [[2, 96, 4.6], [-9, 40, 3], [11, 58, 3.4]]);
+  G.armedBehind(C, [966, 306], [1050, 352], [1062, 250], 0.84, -80, { kind: 'axe', rim: '#aab6ba', col: '#050506', L: 98, side: -1 }); A.cloak(C, F); G.bite(C, en, u, 1.2, [[2, 96, 4.6], [-9, 40, 3], [11, 58, 3.4]]);
   A.bolt(C, tip, u, L, { w: wB, head: 'heavy', keep: [30, L + 12], vane: '#f0e4c0' });
   // the pillar: drums of stone, round, lit from the left, on a moulded base
   { const id = 'pl' + C.id_(); C.def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${cx - cw}" y1="0" x2="${cx + cw}" y2="0"><stop offset="0" stop-color="#5c6468"/><stop offset="0.22" stop-color="#a6b0b2"/><stop offset="0.55" stop-color="#5e666a"/><stop offset="1" stop-color="#1c2022"/></linearGradient>`);

@@ -57,6 +57,6 @@ module.exports = () => {
     // its shadow on the boots and boards
     C.raw(`<path d="${Dp(hem, false)}" transform="translate(-6,16)" stroke="#000" stroke-width="18" fill="none" opacity="0.28" filter="url(#soft)"/>`); }
   // its arm down from above, the cleaver hanging
-  { const c = { col: '#0c0807', rim: '#d8a868', op: 0.95, drop: 0 }; A.sleeve(C, [1010, -90], [1030, 40], [968, 140], 1.7, Object.assign({ hand: null, lw: 4 }, c)); require('../parts_hx').steelCleaver(C, [958, 158], [-0.42, 0.91], 1, 1.5, {}); A.gripFist(C, [966, 140], [-0.42, 0.91], 1.7, c); }
+  { const c = { col: '#0c0807', rim: '#d8a868', op: 0.95, drop: 0 }; A.sleeve(C, [1010, -90], [1030, 40], [968, 140], 1.7, Object.assign({ hand: null, lw: 4 }, c)); require('../parts_hx').steelCleaver(C, [958, 158], [-0.42, 0.91], -1, 1.5, {}); A.gripFist(C, [966, 140], [-0.42, 0.91], 1.7, c); }
   return C.svg();
 };

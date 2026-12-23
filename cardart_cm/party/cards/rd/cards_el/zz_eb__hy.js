@@ -1,8 +1,11 @@
 'use strict';
-const P = require('../parts_el8'), { hy, smooth, M, E4, E5, E6, V3, PV, CC } = P;
+const P = require('../parts_el8'), { hy, smooth, M, E4, E5, E6, V3, PV, CC, X2 } = P;
 module.exports = (course = 'fire') => { const C = hy.card('el_spark', { land: [560, 300], course }); C.raw('<rect x="-10" y="-10" width="1140" height="640" fill="#2a2018"/>');
-  P.pour8(C, course, [[120, 60], [116, 200], [100, 420]], [[330, 60], [340, 200], [370, 430]], {});
-  P.pour8(C, course, [[500, 150], [600, 130], [660, 220], [670, 360]], [[500, 90], [660, 60], [760, 180], [790, 380]], { k: 0.8 });
-  P.pour8(C, course, [[940, 60], [930, 200], [900, 520]], [[970, 60], [980, 200], [1030, 520]], { k: 0.7 });
+  P.pour8(C, course, [[40, 60], [36, 200], [30, 420]], [[230, 60], [240, 200], [270, 430]], {});
+  P.pour8(C, course, [[330, 150], [430, 130], [490, 220], [500, 360]], [[330, 90], [490, 60], [590, 180], [620, 380]], { k: 0.8 });
+  E5.matter(C, course, 'M700,60h260v150h-260z', [700, 60, 960, 210], {});
+  E6.risen(C, course, [820, 400], 200, 120, {});
+  E4.inkStroke(C, [[330, 470], [450, 500], [600, 540]], 60, course, {});
+  M.hit(C, course, [1040, 300], 60, { dir: [1, 0] }); M.lick(C, course, [1040, 560], 80);
   return C.svg(); };
 module.exports.courses = true;

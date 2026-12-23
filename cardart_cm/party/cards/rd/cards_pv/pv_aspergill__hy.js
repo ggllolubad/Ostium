@@ -1,15 +1,15 @@
 'use strict';
 // Aspergill (pv-b1, 2026-12-22). The processional way to a minster, a cold bright morning. Close at the right he has just swung the great gilt sprinkler over -> one wide sweep of holy water leaves it, arches over the way and comes down across three foes coming at him in line -> where the drops land their black cloth smokes and burns.
 // Anchor: the sweep of water. Layers: sky, minster, way, saints -> foes far to near -> him -> sprinkler, fist -> water, burns.
-const K = require('../r2kit'), PV = require('../parts_pv'), X = require('../parts_x1'), U = require('../parts_du2'), G4 = require('../parts_pv4'), Y = require('../parts_x2'), Z = require('../parts_pv3'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), PV = require('../parts_pv'), X = require('../parts_x1'), U = require('../parts_du2'), G4 = require('../parts_pv4'), Y = require('../parts_x2'), Z = require('../parts_pv3'), V = require('../parts_pv5'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_aspergill', { land: [360, 220] }), G = Z.processionWay(C), lit = '#f4f8f4', L = [600, 60]; for (const [x, z] of [[-4.2, 13], [4.2, 13], [-4.2, 9.4], [4.2, 9.4], [-4.2, 6.6], [4.2, 6.6]]) G.saint(x, z);
+  const C = hy.card('pv_aspergill', { land: [360, 220] }), G = Z.processionWay(C), lit = '#f4f8f4', L = [600, 60]; for (const [x, z] of [[-4.2, 13], [4.2, 13], [-4.2, 9.4], [4.2, 9.4], [-4.95, 6.6], [4.95, 6.6]]) G.saint(x, z);
   const F = { L, lit, glow: 0.12 };
   const A3 = Y.foe(C, [[566, 468], [564, 412], [556, 358], [546, 304], [538, 276]], 0.46, 1, Object.assign({ eyes: 'wide', seed: 4, head: -10, rimW: 3 }, F)); A3.arm([542, 318], [508, 300], [502, 246], 'open', true); A3.sword([566, 320], [604, 356], [622, 392], 68, 70, 6);
   const A2_ = Y.foe(C, [[352, 548], [354, 474], [348, 398], [334, 330], [320, 292]], 0.62, 1, Object.assign({ eyes: 'wide', seed: 6, head: -16, rimW: 3.4 }, F)); A2_.arm([320, 346], [266, 336], [250, 262], 'open', true); A2_.sword([354, 346], [398, 392], [424, 430], 62, 92, 7);
-  const A1 = Y.foe(C, [[70, 700], [76, 596], [90, 488], [110, 386], [128, 334]], 0.88, 1, Object.assign({ eyes: 'slit', seed: 8, head: 14, rimW: 4 }, F)); A1.cleaver([76, 420], [20, 500], [92, 560], 12, 1);
+  const A1 = Y.foe(C, [[70, 700], [76, 596], [90, 488], [110, 386], [128, 334]], 0.88, 1, Object.assign({ eyes: 'slit', seed: 8, head: 14, rimW: 4 }, F)); A1.cleaver([70, 420], [16, 506], [112, 540], -34, -1);
   const s = 1.12, g = [768, 330], a = -148; let b;
-  G4.man(C, { torso: 12, head: 4 }, { at: [966, 566], scale: s, mirror: true, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: g, hand: 'fist', grip: a }, f: { to: [880, 556], hand: 'fist' }, top: H => { H.card(() => { b = Z.sprinkler(C, g, a, 84, 40, { lx: -1 }); }); H.back('n'); H.hand('n'); } }).put();
+  G4.man(C, { torso: 12, head: 4 }, { at: [966, 566], scale: s, mirror: true, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: g, hand: 'fist', grip: a }, f: { to: [764, 478], hand: 'fist', grip: 180 }, mid: H => { H.arm('f'); H.back('f'); H.card(() => { Z.pailAt(C, [764, 542], -90, 36, 54, { lit }); C.raw('<ellipse cx="764" cy="544" rx="29" ry="8" fill="#9cc4d4"/><path d="M740,543q12,-5 26,-4M762,548q12,1 22,-3" stroke="#f4fcff" stroke-width="2.4" fill="none" stroke-linecap="round"/>'); V.bail(C, [764, 542], 36, [764, 482]); }); H.hand('f'); H.arm('n'); }, top: H => { H.card(() => { b = Z.sprinkler(C, g, a, 84, 40, { lx: -1 }); }); H.back('n'); H.hand('n'); } }).put();
   // the water: up off the ball, over, and down on all three
   const face = p => [[A1, 0.88], [A2_, 0.62], [A3, 0.46]].some(([m, k]) => Math.hypot(p[0] - (m.eyesAt[0][0] + m.eyesAt[1][0]) / 2, p[1] - (m.eyesAt[0][1] + m.eyesAt[1][1]) / 2) < 84 * k);
   Z.dropSweep(C, [[b[0] - 26, b[1] - 34], [588, 96], [470, 34], [320, 40], [190, 112], [100, 250], [66, 330]], 36, 150, { n: 80, r0: 14, skip: face });

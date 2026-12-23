@@ -90,7 +90,7 @@
 "fl_firepot": "out/al/fl_firepot.jpg",
 "fl_focus": "out/al/fl_focus.jpg",
 "fl_heal": "out/al/fl_heal.jpg",
-"fl_iron": "out/foe_all/fl_iron.jpg",
+"fl_iron": "out/al/fl_iron.jpg",
 "fl_rage": "out/al/fl_rage.jpg",
 "fl_salts": "out/al/fl_salts.jpg",
 "fl_simple": "out/al/fl_simple.jpg",
@@ -286,7 +286,7 @@
 "du_barbers_trade": "out/du/du_barbers_trade.jpg",
 "du_bleed_the_line": "out/du/du_bleed_the_line.jpg",
 "du_bloodmist": "out/du/du_bloodmist.jpg",
-"du_burnt_bridges": "out/ex/du_burnt_bridges.jpg",
+"du_burnt_bridges": "out/du/du_burnt_bridges.jpg",
 "du_condemned": "out/du/du_condemned.jpg",
 "du_counter_time": "out/du/du_counter_time.jpg",
 "du_deep_cut": "out/foe_all/du_deep_cut.jpg",
@@ -308,8 +308,8 @@
 "du_pronounce_sentence": "out/du/du_pronounce_sentence.jpg",
 "du_ride_the_lightning": "out/du/du_ride_the_lightning.jpg",
 "du_serrated_rhythm": "out/du/du_serrated_rhythm.jpg",
-"du_the_headsmans_round": "out/foe_all/du_the_headsmans_round.jpg",
-"du_the_long_sentence": "out/foe_all/du_the_long_sentence.jpg",
+"du_the_headsmans_round": "out/du/du_the_headsmans_round.jpg",
+"du_the_long_sentence": "out/du/du_the_long_sentence.jpg",
 "du_turn_the_parry": "out/foe_all/du_turn_the_parry.jpg",
 "du_untouchable": "out/du/du_untouchable.jpg",
 "du_weigh_the_wound": "out/du/du_weigh_the_wound.jpg",
@@ -696,5 +696,8 @@
 "du_misericorde": "out/du/du_misericorde.jpg",
 "du_next_in_line": "out/du/du_next_in_line.jpg",
 "du_second_stroke": "out/du/du_second_stroke.jpg",
-"du_square_tip": "out/du/du_square_tip.jpg"
+"du_square_tip": "out/du/du_square_tip.jpg",
+"bw_k_bank_the_cold": "out/bw/bw_k_bank_the_cold.jpg",
+"du_oath_of_the_salle": "out/du/du_oath_of_the_salle.jpg",
+"du_the_bowl_runs_over": "out/du/du_the_bowl_runs_over.jpg"
 }

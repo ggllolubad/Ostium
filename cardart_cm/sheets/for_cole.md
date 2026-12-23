@@ -90,3 +90,4 @@ No question, done in the repairs: or_bird_bone_ward, pv_clean_the_lock, ve_last_
   TRIAL FIRST: old_wounds and blood_offering with the new face, shown to him before the other five. The live seven stay until he has seen the new ones.
 - (21:42) He does not want the hangings back.
 - bw_bleed_for_them: the live card and the repaired drawing show the Bulwark wringing blood from his own fist for an ally. Same limit as the Hexweaver's: NOT shipped. New idea to offer: the blood is from a battle wound a foe gave him (arrow stump in the shoulder), running down his arm into the cup. bw_k_scourge (he scourges himself) is live and stays untouched. Tell Cole with the trial cards.
+- (21:45) bw_bleed_for_them: Cole: "nothing about it insinuates it is self inflicted". Right: no blade, no wound shown, a bloodied fist after a fight. KEEP the picture; the repaired drawing goes through review m45 and ships as normal.

@@ -4,7 +4,7 @@
 // 3D: he faces left, toward the breach; the bow stands before him, its string side away from him. Layers: breach -> pavise -> him -> bow, lever -> fists.
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), U = require('../parts_du2'), G = require('../parts_pv4'), Z = require('../parts_pv3'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_hold_steady', { land: [330, 200] }), floorY = 586; P.inkDefs(C); G.breach(C, { gap: [70, 700], L: [390, 320] }); G.soft(C, 220, floorY + 10, 230, 16, 0.75);
+  const C = hy.card('pv_hold_steady', { land: [330, 200] }), floorY = 586; P.inkDefs(C); G.breach(C, { gap: [70, 930], L: [390, 320] }); G.soft(C, 220, floorY + 10, 230, 16, 0.75);
   // ---- the pavise, back to us
   const pl = 52, pr = 372, ptop = 118, pbot = floorY + 8, Dp = (pp, z = true) => 'M' + pp.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (z ? 'Z' : '');
   P.haft(C, [pl + 120, 260], [pr + 60, floorY + 4], { r: 8, col: '#5a4230' });   // the prop, leaning out behind (our side)
@@ -22,7 +22,7 @@ module.exports = () => {
   // the painted canvas of the face, turned over the edge all round: a band of its ochre and faded red paint, tacked
   C.raw(`<path d="${Dp(outline)}" fill="none" stroke="#b8945c" stroke-width="28"/><path d="${Dp(outline)}" fill="none" stroke="#7a2a1e" stroke-width="28" stroke-dasharray="60 90" opacity="0.8"/><path d="${Dp(outline.map(p => [mid + (p[0] - mid) * 0.9, p[1] + (p[1] < 300 ? 14 : 0)]))}" fill="none" stroke="#2a1a0e" stroke-width="2" opacity="0.7"/>`);
   for (let i = 1; i < outline.length - 1; i++) { const p = outline[i], q = [mid + (p[0] - mid) * 0.95, p[1] + 7]; C.raw(`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="2.6" fill="#7a7a78" stroke="${INK}" stroke-width="0.9"/>`); }
-  C.raw(`<path d="M${pl},${pbot - 60}Q${mid},${pbot - 84} ${pr},${pbot - 56}L${pr},${pbot}L${pl},${pbot}Z" fill="#3a2a1c" opacity="0.75"/>`);
+  C.raw(`<rect x="${pl - 5}" y="${pbot - 150}" width="${pr - pl + 10}" height="154" fill="${G.lg(C, [[0, '#120c08', 0], [1, '#120c08', 0.8]])}"/>`);   // damp and dirt creeping up from the ground
   C.raw('</g>');
   C.raw(`<path d="${Dp(outline)}" fill="none" stroke="${INK}" stroke-width="3.4"/>`);
   // the battens: heavy bars nailed across, bent to follow the concave back (a shallow V into the middle valley)

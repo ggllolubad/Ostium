@@ -1,23 +1,28 @@
 'use strict';
-// Wildfire (EA, 2026-12-22). A reaped hillside in a hard wind. He has let the lit brand fall into the root of a dry hedge -> the course runs down the hedge before the wind, stack by stack and foe by foe -> two stacks and two foes have
-// caught, it is just reaching the third. Layers: hill -> stacks, far to near -> hedge -> running course -> foes, far to near -> him -> brand -> straw.
-const { K, A, PV, M, E, E6, hy, f, smooth, foe7, him7, stubbleHill, dryHedge, brand, strawInWind } = require('../parts_el7'), { haycock } = require('../parts_fix6');
+// Wildfire (EA, 2026-12-22). A reaped hillside in a hard wind. He has let the lit brand fall into the root of a dry hedge -> the course runs along the hedge before the wind, away from us and up the slope, stack by stack and foe by foe:
+// two stacks and two foes have caught, it is just reaching the third. Layers: hill -> stacks, far to near -> hedge -> running course -> foes, far to near -> him -> brand -> straw.
+const { M, E6, hy, V3, foe7, him7, crystals, stubbleHill, dryHedge, brand, strawInWind } = require('../parts_el7'), { haycock } = require('../parts_fix6');
 module.exports = (course = 'fire') => {
-  const C = hy.card('el_chain_of_sigils', { land: [640, 420], course }), cl = M.CC[course][3], c = stubbleHill(C), P = (x, z) => c.P(x, 0, z), hh = z => c.s(z);
-  const st = [[1.75, 7.4, 2.0], [0.55, 5.5, 2.0], [-1.0, 4.4, 1.9]].map(([x, z, h]) => ({ p: P(x, z), h: h * hh(z) }));
+  const C = hy.card('el_chain_of_sigils', { land: [640, 420], course }), cl = M.CC[course][3], c = stubbleHill(C), at = (px, z) => (px - 700) * z / 560, P = (px, z) => c.P(at(px, z), 0, z);
+  const st = [[905, 8.2, 2.1], [668, 6.5, 2.1], [404, 5.1, 2.0]].map(([x, z, h]) => ({ p: P(x, z), h: h * c.s(z) }));
   st.forEach((q, i) => haycock(C, q.p[0], q.p[1], q.h, { seed: 5 + i * 3, lx: 1 }));
-  const L = [[-2.35, 3.5], [-1.2, 3.75], [0, 4.2], [1.3, 4.9], [2.8, 5.9], [4.4, 7.0]].map(([x, z]) => [...P(x, z), 0.75 * hh(z)]); dryHedge(C, L, { seed: 6 });
-  st.slice(1).forEach((q, i) => { const o = [[-0.9, 0], [-0.8, 0.45], [-0.4, 0.85], [0, 1], [0.4, 0.85], [0.8, 0.45], [0.95, 0]].map(([u, v]) => [q.p[0] + u * q.h * 0.62, q.p[1] - v * q.h]); E6.take6(C, course, { outline: o }, { c: [q.p[0] + 6, q.p[1] - q.h * 0.42], r: q.h * 0.3 }, { seed: 3 + i, k: 0.7 }); E6.hit6(C, course, [q.p[0] + 4, q.p[1] - q.h * 0.62], q.h * 0.36, { dir: [1, -0.4], seed: 5 + i * 4 }); });
-  const path = L.slice(0, 5).map(q => [q[0], q[1] - 6]); path[4] = [path[4][0] - 40, path[4][1] + 6];
-  const ft = [[2.3, 5.25], [0.98, 4.2], [-0.42, 3.35]].map(([x, z]) => ({ x, z, p: P(x, z), k: hh(z) * 1.8 / 490 }));
-  M.sweep(C, course, path, { h: 104, w: 44, seed: 6, part: course === 'toxin' ? ft.map(q => [q.p[0], q.p[1], 80 * q.k]) : undefined });
-  const base = { lit: cl, glow: 0.3 }, F3 = foe7(C, c, [ft[0].x, ft[0].z], { ...base, L: [700, 420], bend: [10, 6, 10, 20, 26], face: -1, head: 2, eyes: 'wide', seed: 9, near: { sh: [10, -248], el: [-62, -208], wr: [-80, -300], hand: 'open' }, far: { sh: [40, -248], el: [106, -190], wr: [120, -110], hand: 'fist' } });
-  const F2 = foe7(C, c, [ft[1].x, ft[1].z], { ...base, L: [560, 420], bend: [0, 6, 24, 52, 70], dy: [0, 0, 6, 14, 22], face: -1, head: -10, eyes: 'wide', seed: 7, near: { sh: [56, -232], el: [2, -178], wr: [-52, -236], hand: 'open' } }); F2.axe([82, -236], [150, -260], [176, -344], -66, 96, 60, 1, 60);
-  const F1 = foe7(C, c, [ft[2].x, ft[2].z], { ...base, L: [420, 460], bend: [-16, 4, 30, 62, 80], dy: [0, 0, 8, 20, 28], face: 1, head: 14, eyes: 'wide', seed: 5, far: { sh: [90, -236], el: [150, -178], wr: [206, -226], hand: 'open' }, near: { sh: [44, -236], el: [-26, -196], wr: [-36, -104], hand: 'fist' } });
-  for (const [F, i, o, r, s] of [[F2, 9, 0.86, 44, 6], [F1, 9, -0.8, 60, 4]]) { const h = F.at(i, o); E6.take6(C, course, F, { c: F.at(6, 0), r: r * 0.9 }, { seed: s + 3 }); E6.hit6(C, course, h, r, { dir: [1, -0.3], seed: s, avoid: F.eyesAt.map(e => [...e, 34]) }); E.eyes(C, F, F.k); }
+  const L = [[222, 3.4], [420, 4.3], [640, 5.2], [860, 6.3], [1010, 7.0], [1150, 7.6]].map(([x, z]) => [...P(x, z), 0.8 * c.s(z)]); dryHedge(C, L, { seed: 6 });
+  // the stacks that have caught
+  st.slice(1).forEach((q, i) => { const S = (u, v) => [q.p[0] + u * q.h * 0.62, q.p[1] - v * q.h], o = [[-0.9, 0], [-0.8, 0.45], [-0.4, 0.85], [0, 1], [0.4, 0.85], [0.8, 0.45], [0.95, 0]].map(([u, v]) => S(u, v));
+    if (course === 'frost') return V3.iceShell(C, [[-0.98, 0.98, 0], [-0.93, 0.95, 0.22], [-0.8, 0.86, 0.44], [-0.58, 0.68, 0.64]].map(([a, b, v]) => [S(a, v)[0], S(b, v)[0], S(0, v)[1]]), { seed: 5 + i, cols: 5, crown: 34, op: 0.8 });
+    E6.take6(C, course, { outline: o }, { c: [q.p[0] + 6, q.p[1] - q.h * 0.42], r: q.h * 0.3 }, { seed: 3 + i, k: 0.7 }); E6.hit6(C, course, [q.p[0] + 4, q.p[1] - q.h * 0.6], q.h * 0.36, { dir: [1, -0.4], seed: 5 + i * 4 }); });
+  const ft = [[1010, 6.3], [780, 5.25], [530, 4.15]].map(([x, z]) => ({ z, x: at(x, z), p: P(x, z), k: c.s(z) * 1.8 / 490 }));
+  const path = [...L.slice(0, 4), [L[4][0] - 30, L[4][1]]].map(q => [q[0], q[1] - 5]);
+  if (course === 'frost') crystals(C, path.map((p, i) => [...p, L[i][2] * 1.05])); else M.sweep(C, course, path, { h: 96, w: 40, seed: 6, part: course === 'toxin' ? ft.map(q => [q.p[0], q.p[1], 80 * q.k]) : undefined });
+  const base = { lit: cl, glow: 0.3, face: -1, eyes: 'wide' };
+  // the third sees it coming; the second reels, axe up; the first is thrown over by it
+  const F3 = foe7(C, c, [ft[0].x, ft[0].z], { ...base, L: [860, 420], bend: [0, 4, 10, 20, 26], head: 0, seed: 9, near: { sh: [6, -290], el: [-66, -246], wr: [-84, -328], hand: 'open' }, far: { sh: [44, -286], el: [102, -218], wr: [110, -132], hand: 'open' } });
+  const F2 = foe7(C, c, [ft[1].x, ft[1].z], { ...base, L: [640, 420], bend: [-10, 2, 16, 38, 52], dy: [0, 0, 4, 10, 16], head: -8, seed: 7, far: { sh: [60, -282], el: [128, -222], wr: [150, -140], hand: 'open' } }); F2.axe([12, -282], [-52, -240], [-66, -324], -92, 96, 58, -1, 74);
+  const F1 = foe7(C, c, [ft[2].x, ft[2].z], { ...base, L: [380, 460], bend: [-36, -6, 26, 62, 82], dy: [0, 2, 10, 22, 30], head: -12, seed: 5, near: { sh: [56, -262], el: [-8, -304], wr: [-8, -388], hand: 'open' }, far: { sh: [92, -258], el: [162, -210], wr: [208, -140], hand: 'open' } });
+  for (const [F, i, o, r, s] of [[F2, 12, 0.6, 34, 6], [F1, 12, 0.6, 44, 4]]) { const h = F.at(i, o); E6.take6(C, course, F, { c: F.at(5, 0.1), r: r * 0.9 }, { seed: s + 3 }); E6.hit6(C, course, h, r, { dir: [1, -0.3], seed: s, avoid: F.keep(34) }); F.eyes(); }
   // him, up-wind of it: the arm still out, the hand open, the brand on its way down
-  const m = him7(C, c, [-2.72, 3.3], { torso: 10, head: 4 }, { course, legs: { n: -70, f: 60 }, hipY: 284, lit: { dx: -4, dy: 3 } }, (at, s) => ({ n: { to: [at[0] + 176 * s, at[1] - 196 * s], open: true, spread: 0.5, curl: 0.05, wrist: 16, bend: 1, len: 1.05 }, f: { to: [at[0] - 40 * s, at[1] - 60 * s], grip: 60, bend: 1 } })); m.shadow(m.p[0], m.p[1] + 2, 150); m.draw(); m.eye(); m.veins('n');
-  brand(C, course, [m.wr_n[0] + 34, m.wr_n[1] + 74], 62, 74, { seed: 5 }); strawInWind(C, 26);
+  const m = him7(C, c, [at(118, 3.45), 3.45], { torso: 8, head: 4 }, { course, legs: { n: -70, f: 60 }, hipY: 284 }, (a, s) => ({ n: { to: [a[0] + 156 * s, a[1] - 96 * s], open: true, spread: 0.5, curl: 0.05, wrist: 14, bend: 1, len: 1 }, f: { to: [a[0] + 84 * s, a[1] - 60 * s], grip: 60, bend: 1 } })); m.shadow(m.p[0], m.p[1] + 2, 150); m.draw(); m.eye(); m.veins('n');
+  brand(C, course, [m.wr_n[0] + 50, m.wr_n[1] + 58], 52, 96, { seed: 5 }); strawInWind(C, 26);
   return C.svg();
 };
 module.exports.courses = true;

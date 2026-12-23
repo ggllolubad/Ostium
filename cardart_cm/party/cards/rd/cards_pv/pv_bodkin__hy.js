@@ -4,7 +4,7 @@
 // mail behind: links burst, blood. The needle is the brightest and nearest thing.
 // 3D: we stand a little behind the shield, so we see its back; the shaft goes on out of the far side, to the right.
 // Layers: moonlit nave -> shaft and vanes beyond the shield -> foe, its mail -> shield, arm -> splinters, needle -> links, blood.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), G = require('../parts_pv4'), X1 = require('../parts_x1'), { hy, f, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), G = require('../parts_pv4'), X1 = require('../parts_x1'), V = require('../parts_pv5'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_bodkin', { land: [520, 330] }), r = A.rng11(9), LT = [760, 60], lit = '#cfe0ea';
   A.nave(C, { win: [[470, 150], [930, 170]], moon: [905, 160], seed: 8, L: [820, 200], top: [[-20, 20], [160, 12], [330, 30], [520, 14], [660, 40], [760, 30], [900, 12], [1140, 30]] });
@@ -12,7 +12,7 @@ module.exports = () => {
   A.streak(C, [1190, P1(-680)[1]], P1(-TL - 24), 16, { col: '#dfeaf2', op: 0.6 });
   A.bolt(C, P1(0), u, TL, { w: 25, keep: [-6, TL + 14], vane: ['#efe8d4', '#b8ae96'] });
   const F = { spine: [[276, 940], [272, 740], [268, 570], [272, 440], [294, 346]], k: 1.4, face: 1, head: 8, L: LT, lit, eyes: 'wide', seed: 4, glow: 0.14, folds: 4, shadow: false }, M = A.cloakAt(C, F), e = A.crossings(M.outline, P1(0), u)[0], hit = P1(e + 34);
-  G.armedBehind(C, [204, 446], [120, 372], [136, 226], 1.35, -98, { kind: 'axe', rim: '#a8b8c2', L: 118, side: -1 });
+  A.halo(C, [96, 340], 190, 0.4, '#a8c0d0'); V.armed(C, [204, 446], [96, 384], [104, 236], 1.35, -96, { rim: '#a8b8c2', L: 128, side: 1, haft: 20, back: 52, col: '#060505' }); X1.line(C, [[137, 352], [139, 366], [148, 384], [164, 404]], 4, '#a8b8c2', 0.9);
   A.cloak(C, Object.assign({ pre: F1 => { // the cloak open down the front over a mail shirt
     const at = F1.at, d = K.smooth([at(23, 0.98), at(17, 1.0), at(12, 0.98), at(6, 0.95), at(1, 0.9), at(1, 0.05), at(8, 0.12), at(14, 0.2), at(23, 0.25)], true, 0.7); A.mail(C, d, [226, 410, 420, 640], { r: 12, L: [420, 440], R: 420, base: '#22282e', mid: '#7a868e' }); C.raw(`<path d="${d}" fill="none" stroke="#000" stroke-width="7"/><path d="${d}" fill="none" stroke="${lit}" stroke-width="2.4" opacity="0.6"/>`); } }, F));
   // the arm that holds the shield, its fist on the grip below the hole
