@@ -5,6 +5,7 @@
 // Built facing right, seen a little from behind the near shoulder: near = his right. Layers: far arm and tongs, far leg, trunk, near leg,
 // apron, belt, head, visor, hammer, near arm. Bones as before.
 'use strict';
+const FX = require('./kit_foefix');
 const G = require('./kit_forge2');
 const { E, INK, F2, F3, P, HOT, pal, clip } = G;
 const { add, sub, mul, lerp, rot, mix, lp, ell, frame, Fig, norm } = E;
@@ -29,7 +30,7 @@ function sparkblindSmith() {
   f.bone('tongs'); reins(-1); { const jaw = s => { const l = T([[L0 - 66, s * -3], [L0 - 40, s * 19], [L0 - 10, s * 27], [L0 + 22, s * 23], [L0 + 40, s * 15]]); f.line(l, 17, INK); f.line(l, 12, P.iron.c); f.line(l.slice(2), 12, HOT.deep, { op: 0.75 }); f.line(l.map(q => add(q, [1.6, -2.4])), 2.8, P.iron.h, { op: 0.7 }); }; jaw(1); jaw(-1); }
 
   // ---- far arm: a leather gauntlet to the elbow; the heat of the bar down the front of it
-  H(() => F3.limb2(f, SF, EF, WF, [128, 114, 80, 92, 62], far, ['upperarm_f', 'forearm_f'], { after: ({ pu }) => { G.fern(f, pu(0.2, 10), 1.0, 46, 1.8, { depth: 4 }); } }));
+  H(() => FX.limbR(f, SF, EF, WF, [128, 114, 80, 92, 62], far, ['upperarm_f', 'forearm_f'], { after: ({ pu }) => { G.fern(f, pu(0.2, 10), 1.0, 46, 1.8, { depth: 4 }); } }));
   f.bone('hand_f'); H(() => F2.grip(f, CF, ta, WF, 50, LE(glove, { inkW: 1.8, inkHeavy: 3.4 }), { nails: false, wrist: 24 })); f.bone('tongs'); reins(1); G.rivets(f, T([[L0 - 60, 0]]), 7, P.iron);
   f.bone('forearm_f'); { const t = (a, x) => lp(EF, WF, a, x), q = [t(0.18, 58), t(0.5, 47), t(0.8, 40), t(1.06, 38), t(1.06, -38), t(0.8, -42), t(0.5, -50), t(0.12, -62)], d = f.part(q, LE(glove)); clip(f, d, () => { FL([t(0, -80), t(1.1, -60), t(1.1, -10), t(0.6, -16), t(0, -24)], glove.d, 0.8); FL([t(0, -80), t(1.1, -60), t(1.1, -28), t(0, -46)], glove.dd, 0.55); fold([t(0.3, -40), t(0.44, -4), t(0.62, 22)], 9, glove); fold([t(0.6, -36), t(0.74, 0), t(0.84, 26)], 8, glove); fold([t(0.24, 30), t(0.4, 20), t(0.52, 26)], 7, glove); G.heatOn(f, [t(0.4, 34), t(0.7, 26), t(1.1, 24), t(1.1, 60), t(0.4, 60)], 0.5, [t(0.6, 38), t(0.9, 31), t(1.1, 30), t(1.1, 50), t(0.6, 52)]); }); const l = [t(0.18, 58), t(0.26, 10), t(0.12, -62)]; f.line(l, 15, INK); f.line(l, 10, glove.c); f.line(l.map(z => add(z, [2, -2.4])), 2.4, glove.l); const s = [t(0.88, 40), t(0.93, 2), t(0.88, -42)]; f.line(s, 13, INK); f.line(s, 9, '#2f2119'); f.line(s.map(z => add(z, [0, -2.4])), 1.8, '#8c6a48'); }
 
@@ -100,7 +101,7 @@ function sparkblindSmith() {
     G.blobs(f, F([[l - 60, 20], [l - 66, 62], [l - 30, 96]]).map((q, i) => [q[0], q[1], 9 - i * 1.6, i === 1 ? 0.6 : 0])); }
 
   // ---- near arm: bare, a pillar; every spark that ever missed the bar
-  H(() => F3.limb2(f, SN, EN, WN, [172, 150, 104, 130, 80], skin, ['upperarm_n', 'forearm_n'], { after: ({ pu, pv, h }) => { const a1 = Math.atan2(EN[1] - WN[1], EN[0] - WN[0]), a2 = Math.atan2(SN[1] - EN[1], SN[0] - EN[0]); G.fern(f, pu(0.86, 6), a2 + 0.1, 66, 2, { depth: 5 }); G.fern(f, pv(0.9, 0), a1, 46, 1.8, { depth: 4 }); pits([[pv(0.2, 26), 1.2], [pv(0.34, -14), 1], [pv(0.42, 30), 0.8], [pv(0.5, 4), 1.3], [pv(0.64, 20), 0.9], [pv(0.7, -16), 1.1], [pv(0.3, 8), 0.7], [pu(0.5, 34), 1.1], [pu(0.62, -10), 0.8]], 3.6); FL([pu(0.3, -26), pu(0.4, -8), pu(0.5, -16), pu(0.42, -36)], '#f0cfb4', 0.5); } }));
+  H(() => FX.limbR(f, SN, EN, WN, [172, 150, 104, 130, 80], skin, ['upperarm_n', 'forearm_n'], { root: 3, after: ({ pu, pv, h }) => { const a1 = Math.atan2(EN[1] - WN[1], EN[0] - WN[0]), a2 = Math.atan2(SN[1] - EN[1], SN[0] - EN[0]); G.fern(f, pu(0.86, 6), a2 + 0.1, 66, 2, { depth: 5 }); G.fern(f, pv(0.9, 0), a1, 46, 1.8, { depth: 4 }); pits([[pv(0.2, 26), 1.2], [pv(0.34, -14), 1], [pv(0.42, 30), 0.8], [pv(0.5, 4), 1.3], [pv(0.64, 20), 0.9], [pv(0.7, -16), 1.1], [pv(0.3, 8), 0.7], [pu(0.5, 34), 1.1], [pu(0.62, -10), 0.8]], 3.6); FL([pu(0.3, -26), pu(0.4, -8), pu(0.5, -16), pu(0.42, -36)], '#f0cfb4', 0.5); } }));
   f.bone('forearm_n'); { const t = (a, x) => lp(EN, WN, a, x), q = [t(0.68, 52), t(0.86, 46), t(1.02, 43), t(1.02, -43), t(0.86, -47), t(0.66, -54)], d = f.part(q, LE(glove)); clip(f, d, () => { FL([t(0.6, 60), t(1.1, 60), t(1.1, 14), t(0.6, 18)], glove.d, 0.7); fold([t(0.7, -30), t(0.8, 0), t(0.96, 24)], 7, glove); }); for (const a of [0.76, 0.92]) { const l = [t(a, 50), t(a + 0.03, 0), t(a, -51)]; f.line(l, 12, INK); f.line(l, 8, '#2f2119'); f.line(l.map(z => add(z, [0, -2])), 1.8, '#9a7850'); G.rivets(f, [t(a + 0.03, -8)], 4.4, P.brass); } }
   f.bone('hand_n'); H(() => F2.grip(f, CN, Math.atan2(CN[1] - 1206, CN[0] - 440), WN, 68, F3.flesh(f, skin), { back: true, wrist: 30 }));
   return f;

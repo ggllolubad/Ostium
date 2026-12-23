@@ -6,6 +6,7 @@
 // the far arm. Far leg striding, near leg driving behind with the nailed heel to us. Layers: cape, far arm, far leg, trunk, near leg,
 // kilt, crest, helm, shield, spear, near arm. Bones as before.
 'use strict';
+const FX = require('./kit_foefix');
 const G = require('./kit_forge2');
 const { E, INK, F2, F3, P, HOT, pal, clip } = G;
 const { add, sub, mul, lerp, rot, mix, lp, ell, frame, Fig, norm } = E;
@@ -29,7 +30,7 @@ function talosSentinel() {
   { const c = [[600, 432], [520, 430], [462, 462], [412, 560], [352, 690], [300, 830], [262, 960], [292, 948, 1], [300, 990, 1], [330, 950, 1], [352, 1010, 1], [380, 946, 1], [408, 984, 1], [430, 930, 1], [460, 950, 1], [500, 860], [560, 640]], d = f.part(c, F3.cloth(f, cape, { inkW: 2.6, inkHeavy: 5.2, hatch: false, maxShade: 10 })); clip(f, d, () => { FL([[540, 430], [470, 560], [420, 740], [390, 1020], [540, 1000], [600, 600]], cape.d, 0.85); FL([[590, 450], [510, 620], [470, 800], [440, 1010], [600, 1000]], cape.dd, 0.7); for (const l of [[[500, 446], [420, 620], [330, 940]], [[524, 450], [450, 640], [372, 950]], [[480, 470], [380, 680], [288, 930]]]) fold(l, 11, cape); f.line([[262, 960], [292, 948], [300, 990], [330, 950], [352, 1010], [380, 946], [408, 984], [430, 930]], 4.4, HOT.deep, { op: 0.9, dash: '26 22 12 40' }); }); }
 
   // ---- far arm, behind the shield
-  H(() => F3.limb2(f, SF, EF, WF, [116, 104, 78, 86, 56], sf, ['upperarm_f', 'forearm_f'])); f.bone('forearm_f'); { const l = [lp(EF, WF, 0.12, 44), lp(EF, WF, 0.2, 0), lp(EF, WF, 0.12, -46)]; f.line(l, 15, INK); f.line(l, 10, sf.c); }
+  H(() => FX.limbR(f, SF, EF, WF, [116, 104, 78, 86, 56], sf, ['upperarm_f', 'forearm_f'])); f.bone('forearm_f'); { const l = [lp(EF, WF, 0.12, 44), lp(EF, WF, 0.2, 0), lp(EF, WF, 0.12, -46)]; f.line(l, 15, INK); f.line(l, 10, sf.c); }
 
   // ---- legs: a statue's, jointed at the knee with a ring; greaves clipped on over them
   const foot = (A, c, near) => { const F = q => q.map(([x, y, k]) => [A[0] + x, GY - (near ? 0 : 7) + y, k]), o = F([[-40, -108], [-52, -60], [-62, -24], [-54, -2], [20, -2], [44, -10], [84, -4], [150, -2], [166, -12], [160, -28], [132, -38], [92, -52], [58, -76], [44, -110]]), d = f.part(o, F3.flesh(f, c, { inkW: 2.4, inkHeavy: 5, hatch: false, shade: 0.2, maxShade: 11 }));
@@ -109,13 +110,13 @@ function talosSentinel() {
     B(F([[318, -14, 1], [350, -13], [362, -26], [392, -33], [440, -20], [494, 0, 1], [440, 20], [392, 33], [362, 26], [350, 13], [318, 14, 1]]), { facet: 13, rim: 2.6, after: k => { FL(F([[340, 0], [500, 0], [440, 40], [340, 40]]), k.d, 0.8); } }); f.line(F([[352, 0], [488, 0]]), 3.4, P.bronze.h, { op: 0.8, straight: true }); f.line(F([[402, -30], [446, -17], [490, -1]]), 3, HOT.hot, { op: 0.0 }); B(F([[-414, -11, 1], [-440, -13], [-520, 0, 1], [-440, 13], [-414, 11, 1]]), { rim: 2, facets: 0 }); for (const x of [324, -418]) { f.line(F([[x, -14], [x, 14]]), 10, INK); f.line(F([[x, -13], [x, 13]]), 6, P.bronze.l); } }
 
   // ---- near arm: cast muscle, split at the elbow
-  H(() => F3.limb2(f, SN, EN, WN, [150, 128, 90, 104, 66], st, ['upperarm_n', 'forearm_n']));
+  H(() => FX.limbR(f, SN, EN, WN, [150, 128, 90, 104, 66], st, ['upperarm_n', 'forearm_n']));
   f.bone('upperarm_n'); G.burnTree(f, lp(SN, EN, 0.62, 6), -2.4, 40, 5.4, { depth: 2 }); G.burnTree(f, lp(SN, EN, 0.66, 0), 1.6, 34, 5, { depth: 2 }); verd(lp(SN, EN, 0.3, -34), 54, 7);
-  // the shoulder plate: three lames hung from a boss
-  f.bone('upperarm_n'); { const c = SN, Q = (q, o) => B(q.map(([x, y, k]) => [c[0] + x, c[1] + y, k]), o); Q([[-84, 44, 1], [-80, 80], [-30, 104], [26, 96], [54, 62, 1], [40, 30], [-40, 30]], { facet: 14, after: k => FL([[c[0] - 100, c[1]], [c[0] - 30, c[1] + 30], [c[0] - 30, c[1] + 120], [c[0] - 100, c[1] + 120]], k.d, 0.75) }); Q([[-92, 10, 1], [-90, 52], [-34, 74], [32, 66], [66, 30, 1], [44, 0], [-44, -6]], { facet: 14, after: k => FL([[c[0] - 110, c[1] - 20], [c[0] - 36, c[1]], [c[0] - 34, c[1] + 90], [c[0] - 110, c[1] + 90]], k.d, 0.75) });
+  // the shoulder plate: three lames hung from a boss, buckled to the breastplate: it stays on the body when the arm goes up under it
+  f.bone('torso'); { const c = SN, Q = (q, o) => B(q.map(([x, y, k]) => [c[0] + x, c[1] + y, k]), o); Q([[-84, 44, 1], [-80, 80], [-30, 104], [26, 96], [54, 62, 1], [40, 30], [-40, 30]], { facet: 14, after: k => FL([[c[0] - 100, c[1]], [c[0] - 30, c[1] + 30], [c[0] - 30, c[1] + 120], [c[0] - 100, c[1] + 120]], k.d, 0.75) }); Q([[-92, 10, 1], [-90, 52], [-34, 74], [32, 66], [66, 30, 1], [44, 0], [-44, -6]], { facet: 14, after: k => FL([[c[0] - 110, c[1] - 20], [c[0] - 36, c[1]], [c[0] - 34, c[1] + 90], [c[0] - 110, c[1] + 90]], k.d, 0.75) });
     Q([[-86, 18], [-92, -20], [-66, -58], [-14, -78], [38, -64], [68, -26], [72, 10], [34, 34], [-34, 38]], { after: k => { FL([[-110, -90], [-46, -60], [-44, 0], [-20, 60], [-110, 60]].map(q => add(c, q)), k.d, 0.75); FL([[-6, -64], [32, -52], [56, -20], [30, -14], [0, -34]].map(q => add(c, q)), k.l, 0.6); } }); rv([[-70, 6], [-30, 24], [26, 20], [58, 0], [-58, 62], [28, 56]].map(q => add(c, q)), 3.4); }
   f.bone('forearm_n'); { const X = (x, t) => lp(EN, WN, t, -x * 96); B([X(-0.5, 0.34), X(0, 0.3), X(0.5, 0.36), X(0.42, 0.66), X(0.38, 0.92), X(0, 0.96), X(-0.38, 0.92), X(-0.44, 0.66)], { facet: 14, after: k => { FL([X(-0.7, 0.2), X(-0.1, 0.3), X(-0.08, 1), X(-0.7, 1)], k.l, 0.4); FL([X(0.16, 0.2), X(0.7, 0.3), X(0.7, 1), X(0.14, 1)], k.d, 0.75); for (const t of [0.44, 0.84]) f.line([X(-0.5, t), X(0, t - 0.03), X(0.5, t)], 2.8, k.dd, { op: 0.8 }); } }); rv([X(-0.36, 0.39), X(0.36, 0.4), X(-0.3, 0.88), X(0.3, 0.88)], 2.8); }
-  f.bone('hand_n'); H(() => F2.grip(f, CN, -0.13, WN, 54, F3.flesh(f, st), { back: true, wrist: 24 }));
+  f.bone('hand_n'); H(() => F2.grip(f, CN, -0.13, WN, 64, F3.flesh(f, st), { back: true, wrist: 26 }));
   return f;
 }
 module.exports = { talosSentinel, heroes: [{ key: 'talos_sentinel', name: 'Talos Sentinel', tier: 'elite', w: 1100, h: 1400, flip: true, build: talosSentinel }] };

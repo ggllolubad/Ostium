@@ -5,7 +5,7 @@
 // stride: near leg forward and bent, far leg driven straight behind. Layers: copper rod, far arm, far leg, trunk, near leg, apron,
 // belt, head and mask, hammer, near arm. Bones as before.
 'use strict';
-const G = require('./kit_forge2');
+const G = require('./kit_forge2'), FX = require('./kit_foefix');
 const { E, INK, F2, F3, P, HOT, pal, clip } = G;
 const { add, sub, mul, lerp, rot, mix, lp, ell, frame, Fig, norm } = E;
 const GY = 788;
@@ -54,8 +54,8 @@ function arcSmith() {
   // ---- the head
   f.bone('head');
   const HA = 0.04, HC = [373, 221], hF = frame(HC, HA, 90), hr = { c: '#4a372c', l: '#8a6a50' };
-  { f.part([[322, 290], [328, 262], [340, 238], [374, 246], [378, 270], [380, 294], [350, 302]], F3.flesh(f, skin, { inkW: 1.6, inkHeavy: 2.8, maxShade: 12, hatch: false })); f.stroke([[352, 252], [362, 272], [358, 294]], 3, skin.dd, { op: 0.6 }); G.fern(f, [336, 290], -1.3, 22, 1.6, { depth: 4 });
-    G.shock(f, hF, HA, -4.3, -1.7, 30, 0.42, 30, hr, { lit: true }); F2.head(f, hF, skin, { gaunt: 0.7, old: 0.25, lid: 0.12, eye: '#e9e2cc', pupil: '#20150f', mouth: 'slack', gape: 0.05, browCol: '#3a2a22' });
+  { f.part([[308, 294], [324, 284], [331, 262], [340, 238], [374, 246], [378, 266], [383, 282], [394, 294], [374, 306], [350, 312], [328, 304]], F3.flesh(f, skin, { inkW: 0, inkHeavy: 0, shade: 0.12, maxShade: 6, hatch: false, cast: false })); FL([[340, 240], [354, 246], [350, 272], [342, 300], [318, 296], [328, 280]], skin.d, 0.6); f.stroke([[308, 294], [324, 284], [331, 262], [340, 238]], 4.4, INK); f.stroke([[374, 246], [378, 266], [383, 282], [394, 292]], 3, INK); f.stroke([[350, 250], [359, 274], [358, 302]], 3.4, skin.dd, { op: 0.6 }); f.stroke([[356, 250], [366, 274], [363, 300]], 2.6, skin.l, { op: 0.7 }); f.stroke([[354, 300], [360, 308], [368, 301]], 2.6, skin.dd, { op: 0.6 }); f.stroke([[366, 302], [378, 300], [388, 294]], 2.4, skin.dd, { op: 0.5 }); f.stroke([[322, 296], [338, 302], [352, 304]], 2.4, skin.dd, { op: 0.5 }); G.fern(f, [336, 290], -1.3, 22, 1.6, { depth: 4 });
+    G.shock(f, hF, HA, -4.3, -1.7, 30, 0.42, 30, hr, { lit: true }); F2.head(f, hF, skin, { gaunt: 0.7, old: 0.25, lid: 0.62, eye: '#c9bd9f', pupil: '#20150f', mouth: 'slack', gape: 0.05, browCol: '#3a2a22' });
     // teeth set, stubble, soot in the shape the glass left: a clean band across the eyes
     const cut = hF([[0.06, -0.51], [0.29, -0.43], [0.42, -0.125], [0.525, 0.125], [0.41, 0.3], [0.4, 0.425], [0.2, 0.5], [-0.05, 0.4], [-0.26, 0.33], [-0.4, 0.1]]); clip(f, cut, () => { FL(hF([[-0.3, 0.08], [0.1, 0.06], [0.3, 0.1], [0.56, 0.1], [0.5, 0.6], [-0.3, 0.6]]), '#2a1f20', 0.42); FL(hF([[0.0, -0.5], [0.4, -0.44], [0.44, -0.24], [0.0, -0.24]]), '#2a1f20', 0.36); for (let i = 0; i < 46; i++) { const p = hF([[-0.06 + f.r() * 0.48, 0.26 + f.r() * 0.24]])[0]; f.line([p, add(p, [1.6 + f.r() * 1.6, 2.6])], 1.2, hr.c, { straight: true, op: 0.8 }); } }); G.fern(f, hF([[-0.08, 0.36]])[0], -1.0, 20, 1.6, { depth: 4 }); }
   f.bone('mask');
