@@ -1,0 +1,4 @@
+UnifrakturMaguntia-Book.ttf here is a changed copy of UnifrakturMaguntia, named "Ostium Fraktur" inside, with a k and an x
+that read as k and x (tools/art/ui/blackletter.py); every other letter is the original's.
+Copyright (c) 2010, j. 'mach' wust, with Reserved Font Name UnifrakturMaguntia. Copyright (c) 2009, Peter Wiegel.
+Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org), as is this changed copy.

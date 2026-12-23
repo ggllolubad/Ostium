@@ -22,6 +22,7 @@ static var PAGE_TINT := Color(1, 1, 1)
 static var DISABLED := Color("e2d6bb")
 static var DISABLED_INK := Color("9a8a70")
 const CREAM := Color("f7eedb")
+const VEIL := Color(0.04, 0.026, 0.018, 0.74)   # laid over the game behind a question or a result
 static var dark := false
 static var settings := {}
 
@@ -166,19 +167,10 @@ static func icon_rect(id: String, pos: Vector2, px := 64) -> TextureRect:
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return t
 
-## A 9-slice textured box from assets/art/ui/tex/<name>.png.
-static func tex_box(name: String, margin := 14, pad := Vector2(12, 6)) -> StyleBoxTexture:
-	var sb := StyleBoxTexture.new()
-	sb.texture = load("res://assets/art/ui/tex/%s.png" % name)
-	sb.texture_margin_left = margin
-	sb.texture_margin_right = margin
-	sb.texture_margin_top = margin
-	sb.texture_margin_bottom = margin
-	sb.content_margin_left = pad.x
-	sb.content_margin_right = pad.x
-	sb.content_margin_top = pad.y
-	sb.content_margin_bottom = pad.y
-	return sb
+## The paper a panel, chip or note is on (scripts/ink_box.gd): `name` is btn_parch (a large panel is a torn sheet, a small
+## one a cut slip), btn_parch_hover, _down, _off, slip_sel (picked: ruled in red) or field (a place to write in).
+static func tex_box(name: String, _margin := 14, pad := Vector2(12, 6)) -> StyleBox:
+	return InkBox.make({"btn_parch": "paper", "btn_parch_hover": "slip_hover", "btn_parch_down": "slip_down", "btn_parch_off": "slip_off"}.get(name, name), pad)
 
 ## The red lacquered style for a main action (Descend, Play the Ordo).
 ## (2026-11-28) a slab of sealing wax that warms on hover and cracks when pressed (UiFlair.wax).

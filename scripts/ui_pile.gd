@@ -12,11 +12,12 @@ extends Control
 ## "belt": the company's flasks, squared up like the draw deck, on their own green back with a flask in the ring.
 ## "exhaust": cards out of the fight, charred the way an exhausted card burns when it is played (card_fx.gdshader),
 ##            edges eaten away, lying askew on one another.
-## An empty pile is the inked outline of where its cards would lie.
+## An empty pile is the worn hollow where its cards would lie.
 
 const BACK := preload("res://assets/art/ui/card/pile_back.png")             # the card back, keyhole left out
 const CHARRED := preload("res://assets/art/ui/card/pile_back_charred.png")  # the same, burnt (tools/art/card_fx.py)
 const BELT := preload("res://assets/art/ui/card/pile_back_belt.png")        # the flasks' back: green, a flask in the ring
+const EMPTY := preload("res://assets/art/ui/card/pile_empty.png")
 const BULB_Y := 278.0 / 504.0   # the middle of the flask's bulb, down the belt card
 const W0 := 70.0
 const H0 := 95.0
@@ -72,11 +73,8 @@ func _draw() -> void:
 	var r0 := card_rect()
 	var k := layers(n)
 	if k == 0:
-		# nothing here: the place is marked in ink, dashed, like a space left on the page
-		var col := Color(UiStyle.CREAM.r, UiStyle.CREAM.g, UiStyle.CREAM.b, 0.34)
-		for seg in [[r0.position, Vector2(r0.end.x, r0.position.y)], [Vector2(r0.end.x, r0.position.y), r0.end],
-				[r0.end, Vector2(r0.position.x, r0.end.y)], [Vector2(r0.position.x, r0.end.y), r0.position]]:
-			draw_dashed_line(seg[0], seg[1], col, 1.5, 5.0, true)
+		# nothing here: the hollow its cards have worn, its corners marked with a knife
+		draw_texture_rect(EMPTY, r0, false)
 		return
 	var half := Vector2(W, H) / 2.0
 	var rr := Rect2(-half, Vector2(W, H))

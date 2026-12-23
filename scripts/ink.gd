@@ -9,13 +9,9 @@ extends RefCounted
 ##   tongue(b)   a leather index tongue, for a set of tabs; open() marks the one in use
 ##   choice_row  inline words, the chosen one underlined in red ink: for a set of options or filters
 ## auto(b) dresses a plain themed Button by what it does; UiFlair calls it for every Button added to the tree,
-## so the screens need no change of their own. Art: tools/art/ui_controls.py (assets/art/ui/ink/, drawn at 2x).
+## so the screens need no change of their own. The ribbons: InkFace, tools/art/ui/strips.py; the rest: tools/art/ui_controls.py.
 
 const DIR := "res://assets/art/ui/ink/"
-const RIB := Vector2(200, 54)        # the drawn ribbon, in stage px
-const CAP := 34                      # its ends, which keep their shape
-const FACE_TOP := 7                  # the face runs from here...
-const FACE_BOT := 35                 # ...to here, in the drawn ribbon's stage px
 const INK_C := Color("2b1d12")
 const RED := Color("8a1a14")
 const CREAM := Color("efe0bd")
@@ -81,8 +77,10 @@ static func _ribbon(b: Button, kind: String, col: Color, hov: Color, off: Color)
 	_clear(b)
 	b.set_meta("ink", kind)
 	var e := StyleBoxEmpty.new()
-	e.content_margin_left = 30
-	e.content_margin_right = 30
+	# from the ribbon's end to its words: past the tail, the fold and the mark that shows there
+	var pad := 27.0 * InkBox.strip_scale(kind, b.size.y if b.size.y > 4.0 else 34.0)
+	e.content_margin_left = pad
+	e.content_margin_right = pad
 	e.content_margin_top = 2
 	e.content_margin_bottom = 2
 	for st in ["normal", "hover", "pressed", "disabled", "focus", "hover_pressed"]:
@@ -100,42 +98,7 @@ static func _ribbon(b: Button, kind: String, col: Color, hov: Color, off: Color)
 		b.add_theme_color_override("font_hover_pressed_color", hov)
 		b.add_theme_color_override("font_disabled_color", off)
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	# the ribbon is drawn at twice the stage's size and shown at half, so it stays sharp on large screens
-	var np := NinePatchRect.new()
-	np.set_meta("no_flair", true)
-	np.set_meta("ink_part", true)
-	np.texture = load(DIR + kind + ".png")
-	np.patch_margin_left = CAP * 2
-	np.patch_margin_right = CAP * 2
-	np.patch_margin_top = FACE_TOP * 2           # above the face: fixed
-	np.patch_margin_bottom = (int(RIB.y) - FACE_BOT) * 2   # the ends hanging below it: fixed; the face stretches
-	np.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_STRETCH
-	np.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	np.show_behind_parent = true
-	np.scale = Vector2(0.5, 0.5)
-	b.add_child(np)
-	var state := {"hover": false, "down": false}
-	var sync := func():
-		if not is_instance_valid(b) or not is_instance_valid(np):
-			return
-		# the face of the ribbon is the button's own box, however tall; its turned ends hang just below it
-		# a small button gets a smaller ribbon (its ends and hems scaled down with it), so stacked ones do not overlap
-		var k: float = clampf(b.size.y / 40.0, 0.6, 1.0)
-		var h: float = b.size.y / k + FACE_TOP + (RIB.y - FACE_BOT)
-		np.scale = Vector2(0.5, 0.5) * k
-		np.size = Vector2(max(b.size.x / k, CAP * 2.2), h) * 2.0
-		np.position = Vector2(0, -FACE_TOP * k)
-		var tag := "_off" if b.disabled else ("_down" if state.down else ("_hover" if state.hover else ""))
-		var path: String = DIR + kind + tag + ".png"
-		if np.texture.resource_path != path:
-			np.texture = load(path)
-	b.resized.connect(sync)
-	b.draw.connect(sync)
-	b.mouse_entered.connect(func(): state.hover = true; sync.call())
-	b.mouse_exited.connect(func(): state.hover = false; state.down = false; sync.call())
-	b.button_down.connect(func(): state.down = true; sync.call())
-	b.button_up.connect(func(): state.down = false; sync.call())
-	sync.call()
+	InkFace.dress(b, kind)
 
 # ------------------------------------------------------------------ words in the margin
 ## light: cream words for a dark ground (a room, the fight); otherwise ink on parchment.
@@ -277,7 +240,10 @@ static func entry(b: Button) -> void:
 		var x0: float = 12.0 + (b.get_theme_constant("icon_max_width") + 6.0 if b.icon != null else 0.0)
 		if b.alignment == HORIZONTAL_ALIGNMENT_CENTER:
 			x0 = (b.size.x - w) / 2.0
-		var y: float = min(b.size.y / 2.0, 26.0) + fs * 0.62
+		# under the first line, wherever the button's lines sit
+		var lines := b.text.split("\n").size()
+		var lh: float = f.get_height(fs)
+		var y: float = b.size.y / 2.0 - lines * lh / 2.0 + f.get_ascent(fs) + 3.5
 		for i in 9:
 			var t := i / 8.0
 			stroke.add_point(Vector2(x0 + t * w, y + sin(t * 5.0) * 1.2 - t * 1.4))
@@ -300,33 +266,19 @@ static func entry(b: Button) -> void:
 static func row(b: Button, on: bool) -> void:
 	_clear(b)
 	b.set_meta("ink", "row")
-	var e := StyleBoxEmpty.new()
-	var hv := StyleBoxFlat.new()
-	hv.bg_color = Color(0.55, 0.12, 0.09, 0.07)
-	var sel := StyleBoxFlat.new()
-	sel.bg_color = Color(0.62, 0.36, 0.12, 0.12)
-	for st in ["normal", "disabled", "focus"]:
-		b.add_theme_stylebox_override(st, sel if on and st == "normal" else e)
-	b.add_theme_stylebox_override("hover", sel if on else hv)
-	b.add_theme_stylebox_override("pressed", sel)
-	b.add_theme_stylebox_override("hover_pressed", sel)
+	for st in ["normal", "disabled", "focus", "hover", "pressed", "hover_pressed"]:
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	InkFace.dress(b, "wash_on" if on else "wash")
 	var rule := Line2D.new()
 	rule.set_meta("ink_part", true)
 	rule.width = 1.0
 	rule.default_color = Color(0.55, 0.12, 0.09, 0.35)
 	b.add_child(rule)
-	var bar := Line2D.new()
-	bar.set_meta("ink_part", true)
-	bar.width = 3.0
-	bar.default_color = Color(0.6, 0.1, 0.07, 0.9)
-	bar.visible = on
-	b.add_child(bar)
 	var sync := func():
-		if not is_instance_valid(b):
+		if not is_instance_valid(b) or not is_instance_valid(rule):
 			return
 		rule.points = PackedVector2Array([Vector2(6, b.size.y + 2), Vector2(b.size.x - 6, b.size.y + 2)])
-		bar.points = PackedVector2Array([Vector2(-6, 4), Vector2(-6.5, b.size.y / 2.0), Vector2(-6, b.size.y - 4)])
 	b.resized.connect(sync)
 	sync.call()
 

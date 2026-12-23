@@ -82,6 +82,7 @@ Geo geo(vec2 p) {
 	if (show_orb) {
 		float t = clamp(1.0 - length(p - orb_c) / orb_r, 0.0, 1.0);
 		h = max(h, step(od, 0.0) * (0.6 + sqrt(t) * 1.8));
+		h -= (1.0 - smoothstep(0.1, 0.8, abs(length(p - orb_c) - orb_r * 0.73))) * 0.45 * step(od, 0.0);   // struck round its rim
 	}
 	// wax seal: a wobbly pressed blob with a sunk cross and ring
 	g.seal = 1e3;
@@ -136,6 +137,9 @@ void fragment() {
 	alpha = max(alpha, a_rule);
 	float a_orb = 1.0 - smoothstep(-aa, aa, g.orb);
 	vec3 orb = orb_col.rgb * (0.9 + 0.2 * wob(p * 1.4));
+	float od_ = length(p - orb_c);
+	orb *= 1.0 - 0.34 * (1.0 - smoothstep(0.15, 0.9, abs(od_ - orb_r * 0.73)));          // the struck line, dark with handling
+	orb *= 1.0 - 0.30 * smoothstep(orb_r * 0.55, orb_r, od_) * smoothstep(-0.2, 0.9, dot(normalize(p - orb_c + 0.001), vec2(0.6, 0.8)));
 	col = mix(col, orb, a_orb);
 	col = mix(col, INK, (1.0 - smoothstep(-aa, aa, g.orb_ring)) * a_orb);
 	k_spec = mix(k_spec, 0.7, a_orb);

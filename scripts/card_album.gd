@@ -161,6 +161,8 @@ func _spreads(n: int) -> int:
 	return max(1, int(ceil(n / float(PER_PAGE * 2))))
 
 func _open_section(s: String, sound := true) -> void:
+	if sound:
+		UiFlair.pass_over(self, 0.22)   # the desk and the book lie still; only the leaves, tongues and tokens change
 	sec = s
 	spread = 0
 	if not CardBook.is_calling(sec):
@@ -174,9 +176,6 @@ func _open_section(s: String, sound := true) -> void:
 	_fill(leaf_l, 0)
 	_fill(leaf_r, 1)
 	_curls()
-	for lf in [leaf_l, leaf_r]:
-		lf.modulate.a = 0.0
-		lf.create_tween().tween_property(lf, "modulate:a", 1.0, 0.22)
 
 func _headline() -> void:
 	head_t.text = CardBook.title(sec) if not CardBook.sealed(sec) else "A Calling Not Yet Come"
@@ -700,6 +699,7 @@ func _build_shows() -> void:
 			x += 26
 
 func _refresh() -> void:
+	UiFlair.pass_over(self, 0.22)
 	_build_coins()
 	_build_shows()
 	_headline()

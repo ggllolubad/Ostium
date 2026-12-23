@@ -126,6 +126,11 @@ func _build() -> void:
 	dim.size = size
 	Stage.bleed(dim)
 	add_child(dim)
+	_lay_sheet()
+	UiFlair.appear(self, 0.16)
+
+## The sheet with the page now open; laid again whenever a page or an option is picked.
+func _lay_sheet() -> void:
 	var sheet := Panel.new()
 	_sheet = sheet
 	sheet.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14))
@@ -143,14 +148,14 @@ func _build() -> void:
 		sheet.add_child(fr)
 	var t := UiStyle.label("Settings", 38, UiStyle.font_bl, UiStyle.RED_D)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	t.position = Vector2(0, 22)
+	t.position = Vector2(0, 30)
 	t.size = Vector2(SHEET_W, 50)
 	sheet.add_child(t)
 	# the page slips
 	var tw: float = (ROW_W - 6.0 * (PAGES.size() - 1)) / PAGES.size()
 	for i in PAGES.size():
 		var pg: Array = PAGES[i]
-		var tb := _slip(pg[1], Vector2(COL + i * (tw + 6.0), 84), Vector2(tw, 42), page == pg[0], 19)
+		var tb := _slip(pg[1], Vector2(COL + i * (tw + 6.0), 90), Vector2(tw, 42), page == pg[0], 19)
 		var id: String = pg[0]
 		tb.pressed.connect(func(): SettingsPanel.page = id; _rebuild())
 	var y := 150.0
@@ -352,6 +357,8 @@ func _page_game(y: float) -> float:
 	_switch("Reduced motion", "The screen does not shake, struck figures do not judder and the cards in your hand hold still.",
 		UiStyle.reduced_motion(), y, func(): _put("reduced_motion", not UiStyle.reduced_motion()))
 	y += 52
+	y = _choices("Interface effects", [["full", "Full"], ["subtle", "Subtle"]], String(UiStyle.settings.get("ui_effects", "full")), y, func(v): _put("ui_effects", v),
+		"Full: coins, seals and the like when you buy, sign or take something. Subtle: figures roll and prices redden, nothing else moves.")
 	# every calling and door unlocked (was a button on the church screen; moved here 2026-12-04); not in the browser
 	# demo, which is only the first world, and not from inside a fight: it changes the church and the doors. Hidden
 	# until the seven saints over the church door are touched in their order (Cole, 2026-12-20; abbey_ring.gd), but
@@ -427,34 +434,26 @@ func _input(ev: InputEvent) -> void:
 	SettingsPanel.capturing = false
 	_rebuild()
 
-## Ink on parchment: a thin brown groove, the filled part in the sheet's red, a round red grabber.
+## A groove inked in the sheet, red ink run into it as far as it is set, and a bead of wax to push (tools/art/ui/marks.py).
+static var _knobs := {}
 static func _style_slider(s: HSlider) -> void:
-	var groove := StyleBoxFlat.new()
-	groove.bg_color = Color(UiStyle.BROWN, 0.35)
-	groove.content_margin_top = 3
-	groove.content_margin_bottom = 3
-	groove.set_corner_radius_all(3)
-	var fill := groove.duplicate()
-	fill.bg_color = UiStyle.RED_D
-	var hi := groove.duplicate()
-	hi.bg_color = Color(UiStyle.RED_D).lightened(0.15)
-	s.add_theme_stylebox_override("slider", groove)
-	s.add_theme_stylebox_override("grabber_area", fill)
-	s.add_theme_stylebox_override("grabber_area_highlight", hi)
-	var img := Image.create(18, 18, false, Image.FORMAT_RGBA8)
-	for yy in 18:
-		for xx in 18:
-			var d := Vector2(xx - 8.5, yy - 8.5).length()
-			if d <= 8.0:
-				img.set_pixel(xx, yy, UiStyle.RED_D if d <= 6.5 else UiStyle.INK)
-	var tex := ImageTexture.create_from_image(img)
-	s.add_theme_icon_override("grabber", tex)
-	s.add_theme_icon_override("grabber_highlight", tex)
+	for st in [["slider", "groove"], ["grabber_area", "groove_fill"], ["grabber_area_highlight", "groove_fill"]]:
+		var g := InkBox.strip(st[1])
+		g.content_margin_top = 5
+		g.content_margin_bottom = 5
+		s.add_theme_stylebox_override(st[0], g)
+	for k in [["grabber", "knob"], ["grabber_highlight", "knob_hover"], ["grabber_disabled", "knob"]]:
+		if not _knobs.has(k[1]):   # drawn at five times its size on the stage
+			var tex := ImageTexture.create_from_image((load("res://assets/art/ui/mark/%s.png" % k[1]) as Texture2D).get_image())
+			tex.set_size_override(Vector2i(26, 26))
+			_knobs[k[1]] = tex
+		s.add_theme_icon_override(k[0], _knobs[k[1]])
 
+## Only the words that changed are seen to change (UiFlair.pass_over).
 func _rebuild() -> void:
-	for ch in get_children():
-		ch.queue_free()
-	_build()
+	UiFlair.pass_over(self, 0.2)
+	_sheet.queue_free()
+	_lay_sheet()
 
 func _unhandled_input(ev: InputEvent) -> void:
 	if ev is InputEventKey and ev.pressed and not ev.echo and ev.keycode == KEY_ESCAPE:

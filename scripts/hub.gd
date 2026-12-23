@@ -746,6 +746,8 @@ func _hud() -> void:
 	l.position = Vector2(1516, 24)
 	l.size = Vector2(80, 40)
 	hud.add_child(l)
+	if UiFeel.count(l, "ostia", int(Run.meta.ostia), "%d", 1, 0.45) > 0:
+		UiFeel.earned(dish.get_global_rect(), 0.45)   # brought home from the road
 	dish.tooltip_text = "Ostia: lead badges of the order. The abbey's coin: spent in its rooms, earned by descents."
 	l.tooltip_text = dish.tooltip_text
 	l.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -926,7 +928,7 @@ func note(text: String, hold := 4.0) -> void:
 	box.z_index = 30
 	add_child(box)
 	box.reset_size()
-	box.position = Vector2(800 - box.size.x / 2, 1000 - box.size.y - 40)
+	box.position = Vector2(800 - box.size.x / 2, 1000 - box.size.y - (190 if place == "garth" and panel == null else 40))   # in the yard, over the company's faces
 	var tw := box.create_tween()
 	tw.tween_interval(hold)
 	tw.tween_property(box, "modulate:a", 0.0, 0.8)

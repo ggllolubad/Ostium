@@ -99,6 +99,7 @@ var coop: Coop                     # co-op multiplayer (prototype, 2026-12-02); 
 
 func _ready() -> void:
 	UiFlair.install(get_tree())
+	UiFeel.install(get_tree(), self)
 	Tutor.install(self)
 	_tutor_targets()
 	UiStyle.load_settings()
@@ -333,15 +334,8 @@ func _build_static() -> void:
 	add_child(party_box)
 	# order summary: what the whole Ordo will do (Cole, 2026-11-25)
 	summary_panel = PanelContainer.new()
-	var ssb := UiStyle.box(UiStyle.PARCH_L, UiStyle.INK, 3)
-	ssb.shadow_color = UiStyle.INK
-	ssb.shadow_offset = Vector2(4, 5)
-	ssb.shadow_size = 1
-	ssb.content_margin_left = 10
-	ssb.content_margin_right = 8
-	ssb.content_margin_top = 6
-	ssb.content_margin_bottom = 6
-	summary_panel.add_theme_stylebox_override("panel", ssb)
+	summary_panel.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(26, 22)))
+	summary_panel.z_index = 60
 	summary_panel.position = Vector2(1190, 606)
 	summary_panel.size = Vector2(394, 186)
 	summary_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -374,7 +368,7 @@ func _build_static() -> void:
 	add_child(belt_layer)
 	# the detail of one Ordo slot, shown while it is hovered
 	slot_detail = PanelContainer.new()
-	slot_detail.add_theme_stylebox_override("panel", ssb.duplicate())
+	slot_detail.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(14, 10)))
 	slot_detail.visible = false
 	slot_detail.z_index = 30
 	slot_detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -421,7 +415,8 @@ func _build_static() -> void:
 	near_death = UiFlair.death_vignette(board)
 	# log panel
 	log_panel = PanelContainer.new()
-	log_panel.add_theme_stylebox_override("panel", UiStyle.box(UiStyle.PARCH_L, UiStyle.INK, 3))
+	log_panel.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(26, 22)))
+	log_panel.z_index = 60   # over the chips above the fighters' heads
 	log_panel.position = Vector2(1060, 80)
 	log_panel.size = Vector2(480, 500)
 	log_panel.visible = false
@@ -471,7 +466,6 @@ func _layout_overlay(tl: Panel) -> void:
 		var pn: PanelContainer = pair[0]
 		var sb: StyleBox = pn.get_theme_stylebox("panel")
 		(pair[1] as Control).custom_minimum_size = Vector2(pw, ph) - sb.get_minimum_size()
-		pn.clip_contents = true
 		pn.position = Vector2(float(pair[2]), py)
 		pn.reset_size()
 	for nm in ["normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size"]:
@@ -703,6 +697,15 @@ func continue_run() -> void:
 	run_ui._continue_run()
 
 ## Single rooms and the gauntlet, for development only: release builds never show it.
+## A torn sheet laid on the current overlay, for words that would else be written on the dark.
+func _sheet_at(r: Rect2) -> Panel:
+	var p := Panel.new()
+	p.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch"))
+	p.position = r.position
+	p.size = r.size
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return p
+
 func _show_practice() -> void:
 	if not OS.is_debug_build():
 		return
@@ -712,10 +715,11 @@ func _show_practice() -> void:
 	overlay.size = Vector2(1600, 1000)
 	add_child(overlay)
 	var dim := ColorRect.new()
-	dim.color = UiStyle.DIM
+	dim.color = UiStyle.VEIL
 	dim.size = overlay.size
 	Stage.bleed(dim)
 	overlay.add_child(dim)
+	overlay.add_child(_sheet_at(Rect2(60, 60, 1480, 910)))
 	var t := UiStyle.label("Ostium", 92, UiStyle.font_bl, UiStyle.RED_D)
 	t.position = Vector2(0, 110)
 	t.size = Vector2(1600, 110)
@@ -2659,12 +2663,17 @@ func _hint(t: String, sfx := "card.invalid") -> void:
 	hint_l.text = t
 	if t != "":
 		Sfx.play(sfx)
+		if sfx == "card.invalid":
+			UiFeel.card_denied()
 
 ## The Chronicle (what has happened) opens with the order summary beside it (what this round's Ordo will do and what
 ## the foes still do after it): the summary left the fight screen's corner on 2026-12-11.
 func _toggle_log() -> void:
 	log_panel.visible = not log_panel.visible
 	summary_panel.visible = log_panel.visible
+	if log_panel.visible:
+		UiFlair.appear(log_panel)
+		UiFlair.appear(summary_panel)
 
 ## The Conjunction glossary (playtest 2026-12-01): all fifteen pairs, their names and what they do, open in a fight.
 var glossary: Control = null
@@ -2674,7 +2683,7 @@ func _toggle_glossary() -> void:
 		glossary = null
 		return
 	glossary = PanelContainer.new()
-	glossary.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(22, 16)))
+	glossary.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(34, 26)))
 	glossary.z_index = 60
 	glossary.mouse_filter = Control.MOUSE_FILTER_STOP
 	glossary.gui_input.connect(func(ev): if ev is InputEventMouseButton and ev.pressed: _toggle_glossary())
@@ -2707,6 +2716,7 @@ func _toggle_glossary() -> void:
 		grid.add_child(t)
 	glossary.reset_size()
 	glossary.position = ((Vector2(1600, 1000) - glossary.get_combined_minimum_size()) / 2.0).max(Vector2(8, 8))
+	UiFlair.appear(glossary)
 
 ## The paths glossary (Cole, 2026-12-09): for each calling in the fight, its paths' riders and masteries, shown from
 ## the start, and its six hybrids, each hidden until that deck-into-path pairing has been walked once.
@@ -2717,7 +2727,7 @@ func _toggle_paths() -> void:
 		paths_sheet = null
 		return
 	paths_sheet = PanelContainer.new()
-	paths_sheet.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(22, 16)))
+	paths_sheet.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(34, 26)))
 	paths_sheet.z_index = 60
 	paths_sheet.mouse_filter = Control.MOUSE_FILTER_STOP
 	paths_sheet.gui_input.connect(func(ev): if ev is InputEventMouseButton and ev.pressed: _toggle_paths())
@@ -2760,6 +2770,7 @@ func _toggle_paths() -> void:
 		col.add_child(t)
 	paths_sheet.reset_size()
 	paths_sheet.position = ((Vector2(1600, 1000) - paths_sheet.get_combined_minimum_size()) / 2.0).max(Vector2(8, 8))
+	UiFlair.appear(paths_sheet)
 
 func _input(ev: InputEvent) -> void:
 	if entering_fight and (ev is InputEventKey or ev is InputEventMouseButton):
@@ -3455,10 +3466,12 @@ func _show_result() -> void:
 	overlay.z_index = 40   # above the fight's HP plates
 	add_child(overlay)
 	var dim := ColorRect.new()
-	dim.color = UiStyle.DIM
+	dim.color = UiStyle.VEIL
 	dim.size = overlay.size
 	Stage.bleed(dim)
 	overlay.add_child(dim)
+	overlay.add_child(_sheet_at(Rect2(400, 222, 800, 480)))
+	UiFlair.appear(overlay, 0.3)
 	var win: bool = s.outcome == "victory"
 	Sfx.play("victory" if win else "defeat")
 	var t := UiStyle.label("Victory" if win else "The company is lost", 72, UiStyle.font_bl, UiStyle.RED_D)
@@ -3466,7 +3479,7 @@ func _show_result() -> void:
 	t.size = Vector2(1600, 100)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	overlay.add_child(t)
-	var sub := "in %d rounds" % s.round
+	var sub := "in %d round%s" % [s.round, "" if int(s.round) == 1 else "s"]
 	if win:
 		var lines := []
 		for h in s.heroes:

@@ -1,11 +1,7 @@
 class_name UiUnit
 extends Control
-const BAR_TRACK := preload("res://assets/art/ui/tex/bar_track.png")
-const BAR_RED := preload("res://assets/art/ui/tex/bar_red.png")
-const BAR_GREEN := preload("res://assets/art/ui/tex/bar_green.png")
-const BAR_VIOLET := preload("res://assets/art/ui/tex/bar_violet.png")
-const BAR_BLUE := preload("res://assets/art/ui/tex/bar_blue.png")
-static var TAB_BOX: StyleBoxTexture
+const SHIELD := preload("res://assets/art/ui/mark/shield.png")
+static var TAB_BOX: StyleBox
 var plate: Control
 var plate_top: Control
 var hp_bar: InkBar
@@ -280,7 +276,8 @@ func refresh(u: Dictionary, pred: Dictionary, s: Dictionary) -> void:
 		if st_bar != null:
 			st_bar.set_value(clamp(stress / 100.0, 0.0, 1.0), -1.0, _bars_ready)
 		_bars_ready = true
-	status_r.text = "[center]" + _status_text(u) + "[/center]"
+	_status_parts = _status_text(u)
+	_fit_status()
 	_build_effects(_effect_list(u))
 	if side == "enemy":
 		var it := Combat.intent_of(u)
@@ -294,7 +291,41 @@ func refresh(u: Dictionary, pred: Dictionary, s: Dictionary) -> void:
 		tooltip_text = tip
 	queue_redraw()
 
-func _status_text(u: Dictionary) -> String:
+var _status_parts := []
+static var _tag_re: RegEx = null
+
+## The line under the bar, always inside its plate: on one line where it fits, else Armor on one and the resistances on
+## the next (a foe has no stress strip, so there is room for both), a size smaller where the plate is narrow.
+func _fit_status() -> void:
+	if status_r == null:
+		return
+	if _tag_re == null:
+		_tag_re = RegEx.create_from_string("\\[img=(\\d+)x\\d+\\][^\\[]*\\[/img\\]|\\[[^\\]]*\\]")
+	var w := size.x * 0.78
+	if room > 0.0:
+		w = min(w, room - 48.0)
+	var avail := (w + 36.0 - 16.0) / 0.84
+	var wide := func(t: String, fs: int) -> float:
+		var icons := 0.0
+		for m in _tag_re.search_all(t):
+			icons += float(m.get_string(1)) if m.get_string(1) != "" else 0.0
+		return UiStyle.font_rm.get_string_size(_tag_re.sub(t, "", true), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + icons
+	var lines := [" · ".join(_status_parts)]
+	var fs := 14
+	while fs > 12 and wide.call(lines[0], fs) > avail:
+		fs -= 1
+	if wide.call(lines[0], fs) > avail:
+		lines = _status_parts
+		fs = 14
+		while fs > 10 and lines.any(func(l): return wide.call(l, fs) > avail):
+			fs -= 1
+	status_r.autowrap_mode = TextServer.AUTOWRAP_OFF
+	status_r.add_theme_font_size_override("normal_font_size", fs)
+	status_r.add_theme_constant_override("line_separation", -2 if lines.size() > 1 else 0)
+	(info.get_child(1) as Control).custom_minimum_size.y = 34.0 if side == "hero" or lines.size() < 2 else 25.0
+	status_r.text = "[center]" + "\n".join(lines) + "[/center]"
+
+func _status_text(u: Dictionary) -> Array:
 	## What the unit is, not what is on it: Armor, resistances and weaknesses, the Elementalist's attunement.
 	## Everything that comes and goes (Block, Ward, element stacks, statuses) is an icon above the head.
 	var parts := []
@@ -314,7 +345,7 @@ func _status_text(u: Dictionary) -> String:
 	if u.side == "hero" and u.key in ["elementalist"]:
 		var e: String = Data.ELEMENTS[u.attuned]
 		parts.append("[color=#%s]attuned: %s[/color]" % [Data.ELEMENT_COLOR[e].to_html(false), e])
-	return " · ".join(parts)
+	return parts
 
 ## Active effects as [icon id or "", label, number (-1 for none), tooltip, colour].
 func _effect_list(u: Dictionary) -> Array:
@@ -541,6 +572,7 @@ func set_room(r: float) -> void:
 		name_l.clip_text = true
 		name_l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		name_l.add_theme_font_size_override("font_size", 17 if iw >= 200.0 else 15)
+	_fit_status()
 	info.size = Vector2(iw, info.size.y)
 	var aw: float = info.size.x   # the width it actually took
 	info.position.x = (size.x - aw) / 2.0
@@ -586,14 +618,24 @@ func _draw_plate_top() -> void:
 	if pred_hp >= 0 and pred_hp != hp:
 		txt += "  →  %s" % (str(pred_hp) if pred_hp > 0 else "✝")
 	# the numbers on the bar itself, cream ringed in ink so they read over blood and empty glass alike
-	var tcol := Color("ffb4a0") if (pred_hp >= 0 and pred_hp < hp) or dd else UiStyle.CREAM
-	plate_top.draw_string_outline(f, Vector2(cx - 120, r.position.y + 13), txt, HORIZONTAL_ALIGNMENT_CENTER, 240, 14, 4, UiStyle.INK)
-	plate_top.draw_string(f, Vector2(cx - 120, r.position.y + 13), txt, HORIZONTAL_ALIGNMENT_CENTER, 240, 14, tcol)
+	# centred on the glass's body, clear of its neck (2 bar heights and a bit, shaders/ink_bar)
+	var tcol := Color("ffc6b4") if (pred_hp >= 0 and pred_hp < hp) or dd else Color("fff6e2")
+	var bw := r.size.x - clampf(r.size.y * 2.0, 9.0, 56.0) - r.size.y * 0.3
+	var fs := 16
+	while fs > 12 and f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > r.size.x - 8.0:
+		fs -= 1
+	var tw := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var at := Vector2(maxf(r.position.x + 4.0, r.position.x + (bw - tw) / 2.0), r.position.y + r.size.y / 2.0 + fs * 0.27)
+	plate_top.draw_string_outline(f, at, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color(UiStyle.INK, 0.92))
+	plate_top.draw_string(f, at, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, tcol)
 	if block > 0:
-		var b := Rect2(r.position.x - 30, r.position.y - 6, 26, 26)
-		plate_top.draw_texture_rect(BAR_BLUE, b, false)
-		plate_top.draw_rect(b, UiStyle.INK, false, 2.0)
-		plate_top.draw_string(f, Vector2(b.position.x, b.position.y + 19), str(block), HORIZONTAL_ALIGNMENT_CENTER, 26, 15, UiStyle.INK)
+		# a shield hung over the plate's edge, the Block on it (tools/art/ui/marks.py)
+		var b := Rect2(r.position.x - 37, r.position.y - 13, 36, 40)
+		plate_top.draw_texture_rect(SHIELD, b, false)
+		var bfs := 18 if block < 100 else 14
+		var bat := Vector2(b.position.x, b.position.y + 23)
+		plate_top.draw_string_outline(f, bat, str(block), HORIZONTAL_ALIGNMENT_CENTER, 36, bfs, 5, Color(0.05, 0.07, 0.11, 0.95))
+		plate_top.draw_string(f, bat, str(block), HORIZONTAL_ALIGNMENT_CENTER, 36, bfs, Color("fff6e2"))
 
 func _gui_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and ev.alt_pressed and main.coop_on():

@@ -36,7 +36,7 @@ const SHOP_UI := "res://assets/art/ui/shop/"
 ## plates, Fenn, Wenna, Lucan and the Hosteller with parchment tags on twine, Godric with his chalk slate.
 const STYLE := {"smithy": "plate", "sacristy": "plate", "chapter": "plate", "almonry": "tag", "infirmarium": "tag",
 	"scriptorium": "tag", "guesthouse": "tag", "company": "tag", "cellarium": "slate"}
-const STYLE_MARGIN := {"plate": [22, 22, 14, 14], "tag": [34, 14, 14, 14], "slate": [14, 14, 14, 14]}
+const STYLE_PAD := {"plate": [21.0, 21.0], "tag": [31.0, 9.0], "slate": [10.0, 10.0]}   # from each end to the words, at full scale
 ## The light each object is seen by: [x, y, radius, colour, strength], how much it flickers, and what moves in it.
 const AMB := {
 	"smithy": {"light": [1012, 700, 560, Color(1.0, 0.5, 0.2), 0.3], "flick": 0.3, "embers": [1012, 706]},
@@ -119,16 +119,22 @@ func _ready() -> void:
 	var kp: Dictionary = Abbey.A.keepers.get(shop, {})
 	msg = ("\"%s\"" % Abbey.pick(kp.hello)) if not kp.is_empty() else "Click a hero to take them in or leave them behind. Two to four go through the door."
 	refresh()
+	_built = true
+	UiFeel.shop_shown()
 	_settle_in()
 
 func _gui_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_RIGHT:
 		hub.close_panel()
 
+## Draws the panel's contents again. What did not change stays still; what did passes over (UiFlair.pass_over).
+var _built := false
 func refresh() -> void:
+	if _built:
+		UiFlair.pass_over(self, 0.2)
 	for c in body.get_children():
 		c.queue_free()
-	ostia_l.text = "%d ostia" % int(Run.meta.ostia)
+	UiFeel.count(ostia_l, "ostia", int(Run.meta.ostia), "%d ostia")
 	line_l.text = msg
 	# the footer sits between two iron studs: shrink long lines to fit rather than run over them
 	var fsz := 18
@@ -147,11 +153,13 @@ func act(result: String) -> void:
 	if before >= 0 and before != int(Run.meta.ostia):
 		var spent: bool = int(Run.meta.ostia) < before
 		Sfx.play({"smithy": "forge.upgrade", "infirmarium": "infirmary.treat", "chapter": "recruit"}.get(shop, "shop.buy") if spent else "shop.sell")
-		_coins(before, int(Run.meta.ostia))
+	UiFeel.shop_act(shop, before, Vector2(L.dish[0], L.dish[1]), press_at if press_at != Vector2.ZERO else Vector2(800, 500))
 	ostia_before = -1
 
 func _process(delta: float) -> void:
 	amb_t += delta
+	for w in get_tree().get_nodes_in_group("aching"):
+		(w as CanvasItem).modulate.a = 0.775 + 0.225 * cos(amb_t * TAU / 2.2)
 	if glow:
 		var n := 0.55 * sin(amb_t * 7.3) + 0.3 * sin(amb_t * 13.1 + 1.7) + 0.15 * sin(amb_t * 23.0)
 		glow.modulate.a = glow_a * (1.0 + flick * n)
@@ -240,10 +248,11 @@ func _settle_in() -> void:
 			continue
 		var ci := c as CanvasItem
 		var d := minf(0.012 * i, 0.4)
+		var a0 := ci.modulate.a   # what is meant to be faint (an empty niche's Tooth) stays so
 		ci.modulate.a = 0.0
 		var tw := ci.create_tween()
 		tw.tween_interval(0.16 + d)
-		tw.tween_property(ci, "modulate:a", 1.0, 0.22)
+		tw.tween_property(ci, "modulate:a", a0, 0.22)
 		if c is Control:
 			var cc := c as Control
 			var p := cc.position
@@ -251,48 +260,10 @@ func _settle_in() -> void:
 			tw.parallel().tween_property(cc, "position", p, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		i += 1
 
-## Ostia wafers flying between the dish and what was bought or sold, the count in the dish running to its new sum.
-func _coins(from_v: int, to_v: int) -> void:
-	var dish := Vector2(L.dish[0], L.dish[1])
-	var at := press_at if press_at != Vector2.ZERO else Vector2(800, 500)
-	var paid := to_v < from_v
-	var n := clampi(absi(from_v - to_v) / 8 + 2, 3, 9)
-	for i in n:
-		var w := TextureRect.new()
-		w.texture = load(SHOP_UI + "wafer.png")
-		w.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		w.size = Vector2(30, 30)
-		w.pivot_offset = Vector2(15, 15)
-		w.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var a := (dish if paid else at) - Vector2(15, 15) + Vector2(randf_range(-10, 10), randf_range(-6, 6))
-		var b := (at if paid else dish) - Vector2(15, 15) + Vector2(randf_range(-14, 14), randf_range(-8, 8))
-		w.position = a
-		w.modulate.a = 0.0
-		add_child(w)
-		var mid := (a + b) / 2.0 + Vector2(0, -120 - randf() * 60)
-		var tw := w.create_tween()
-		tw.tween_interval(0.05 * i)
-		tw.tween_property(w, "modulate:a", 1.0, 0.06)
-		tw.parallel().tween_method(func(u: float): w.position = a.lerp(mid, u).lerp(mid.lerp(b, u), u); w.rotation = u * TAU * 1.5, 0.0, 1.0, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		tw.tween_property(w, "modulate:a", 0.0, 0.12)
-		tw.tween_callback(w.queue_free)
-	# the dish counts it over
-	var tw2 := ostia_l.create_tween()
-	tw2.tween_interval(0.25)
-	tw2.tween_method(func(v: float): ostia_l.text = "%d ostia" % int(round(v)), float(from_v), float(to_v), 0.5)
-	ostia_l.pivot_offset = ostia_l.size / 2.0
-	tw2.parallel().tween_property(ostia_l, "scale", Vector2(1.18, 1.18), 0.12)
-	tw2.tween_property(ostia_l, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK)
-	ostia_l.text = "%d ostia" % from_v
-
 # ================================================================== widgets
-static func sbox(name: String, m: int) -> StyleBoxTexture:
-	var s := StyleBoxTexture.new()
-	s.texture = load(UI + name + ".png")
-	for side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
-		s.set_texture_margin(side, m)
-		s.set_content_margin(side, m * 0.6)
-	return s
+## A slip of paper for a note or a word of the keepers'.
+static func sbox(_name: String, m: int) -> StyleBox:
+	return UiStyle.tex_box("btn_parch", m, Vector2(m, m * 0.6))
 
 static func make_button(text: String, pos: Vector2, sz: Vector2, cb: Callable, fs := 18) -> Button:
 	var b := Button.new()
@@ -301,10 +272,13 @@ static func make_button(text: String, pos: Vector2, sz: Vector2, cb: Callable, f
 	b.size = sz
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.add_theme_stylebox_override("normal", sbox("btn", 18))
-	b.add_theme_stylebox_override("hover", sbox("btn_hover", 18))
-	b.add_theme_stylebox_override("pressed", sbox("btn_down", 18))
-	b.add_theme_stylebox_override("disabled", sbox("btn_off", 18))
+	var box := StyleBoxEmpty.new()
+	box.content_margin_left = 8
+	box.content_margin_right = 8
+	for st in ["normal", "hover", "pressed", "disabled"]:
+		b.add_theme_stylebox_override(st, box)
+	b.set_meta("ink", "slip")
+	InkFace.dress(b, "slip")
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	b.add_theme_font_override("font", UiStyle.font_sc)
 	b.add_theme_font_size_override("font_size", fs)
@@ -345,6 +319,7 @@ func _theme(b: Button, price: String, fs: int) -> void:
 	var st: String = STYLE.get(shop, "tag")
 	if b.size.x < 70.0 and b.text.strip_edges() in ["‹", "›", "<", ">"]:
 		# a page-turn on a book is a mark in the margin, not a tag (review: the arrows read as broken tags)
+		Ink._clear(b)
 		for k in ["normal", "hover", "pressed", "disabled", "focus"]:
 			b.add_theme_stylebox_override(k, StyleBoxEmpty.new())
 		b.add_theme_font_override("font", UiStyle.font_sc)
@@ -354,22 +329,18 @@ func _theme(b: Button, price: String, fs: int) -> void:
 		b.add_theme_color_override("font_pressed_color", RUBRIC)
 		b.add_theme_color_override("font_disabled_color", Color(0.55, 0.45, 0.35, 0.5))
 		return
-	var mg: Array = STYLE_MARGIN[st]
 	var right_pad := 0.0
 	if price != "":
 		right_pad = b.size.y * 0.5 + UiStyle.font_sc.get_string_size(price, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 12.0
-	for pair in [["normal", ""], ["hover", "_hover"], ["pressed", "_down"], ["disabled", "_off"]]:
-		var sb := StyleBoxTexture.new()
-		sb.texture = load(SHOP_UI + st + pair[1] + ".png")
-		sb.texture_margin_left = mg[0]
-		sb.texture_margin_right = mg[1]
-		sb.texture_margin_top = mg[2]
-		sb.texture_margin_bottom = mg[3]
-		sb.content_margin_left = (26.0 if st == "tag" else 12.0) if b.size.x > 80 else 4.0
-		sb.content_margin_right = 8.0 + right_pad
-		sb.content_margin_top = 2.0
-		sb.content_margin_bottom = 2.0
-		b.add_theme_stylebox_override(pair[0], sb)
+	Ink._clear(b)   # out of its plain slip, into the keeper's own material
+	b.set_meta("ink", st)
+	InkFace.dress(b, st)
+	var fit := InkBox.strip_scale(st, b.size.y)
+	var sb := StyleBoxEmpty.new()
+	sb.content_margin_left = STYLE_PAD[st][0] * fit if b.size.x > 80 else 4.0
+	sb.content_margin_right = STYLE_PAD[st][1] * fit + right_pad if b.size.x > 80 else 4.0
+	for name in ["normal", "hover", "pressed", "disabled"]:
+		b.add_theme_stylebox_override(name, sb)
 	var col: Color = {"plate": Color("eadfc6"), "tag": INK, "slate": Color("e6e6dc")}[st]
 	var hov: Color = {"plate": Color("ffcf8a"), "tag": RUBRIC, "slate": Color("ffffff")}[st]
 	var off: Color = {"plate": Color("6e685e"), "tag": Color("8a7e6c"), "slate": Color("8a8c86")}[st]
@@ -388,12 +359,12 @@ func _theme(b: Button, price: String, fs: int) -> void:
 		w.texture = load(SHOP_UI + "wafer.png")
 		w.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		w.size = Vector2(d, d)
-		w.position = Vector2(b.size.x - d - 9.0, (b.size.y - d) / 2.0)
+		w.position = Vector2(b.size.x - d - (15.0 if st == "plate" else 9.0) * fit, (b.size.y - d) / 2.0)
 		w.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		if b.disabled:
 			w.modulate = Color(0.6, 0.58, 0.55, 0.7)
 		b.add_child(w)
-		var n := _lbl(price, Vector2(0, 0), Vector2(b.size.x - d - 13.0, b.size.y), fs, UiStyle.font_sc, off if b.disabled else col, HORIZONTAL_ALIGNMENT_RIGHT, b)
+		var n := _lbl(price, Vector2(0, 0), Vector2(w.position.x - 5.0, b.size.y), fs, UiStyle.font_sc, off if b.disabled else col, HORIZONTAL_ALIGNMENT_RIGHT, b)
 		n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		if st != "tag":
 			n.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.55))
@@ -513,7 +484,7 @@ func _portrait(key: String, pos: Vector2, sz: Vector2, framed := true, parent: N
 		parent = mask
 		pos = Vector2.ZERO
 	var t := TextureRect.new()
-	t.texture = Lighting.tex_at(UI + "portraits/%s.png" % key)
+	t.texture = Lighting.tex_at(UI + "portraits/%s.png" % key) if key != "" else null
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	t.position = pos
@@ -570,6 +541,17 @@ func _rich(text: String, pos: Vector2, sz: Vector2, fs := 16, col := INK) -> Ric
 	body.add_child(r)
 	return r
 
+## Soot on the wall behind words that would else lie on lit stones.
+func _soot(r: Rect2, a := 0.72) -> void:
+	var s := TextureRect.new()
+	s.texture = load(SHOP_UI + "light.png")
+	s.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	s.modulate = Color(0.03, 0.02, 0.015, a)
+	s.position = r.position
+	s.size = r.size
+	s.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body.add_child(s)
+
 func _shadow(l: Label) -> void:
 	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	l.add_theme_constant_override("shadow_offset_x", 2)
@@ -579,14 +561,14 @@ func _shadow(l: Label) -> void:
 func _head(text: String, pos: Vector2, w: float, col := RUBRIC, fs := 32) -> Label:
 	return _lbl(text, pos, Vector2(w, fs + 14), fs, _bl(text), col, HORIZONTAL_ALIGNMENT_CENTER)
 
-## The blackletter face, except where its k and x would be misread (k reads as f, x as r: "Boof", "Coder"); those
-## headings are set in the small capitals instead.
-static func _bl(text: String) -> FontFile:
-	return UiStyle.font_sc if (text.contains("k") or text.contains("x")) else UiStyle.font_bl
+## The face of a heading. (Its k and x read as k and x since 2026-12-23, tools/art/ui/blackletter.py; before, titles
+## with those letters stood in small capitals.)
+static func _bl(_text: String) -> FontFile:
+	return UiStyle.font_bl
 
 ## A thin bar as liquid in an engraved channel (InkBar): stress in violet ink, hit points in blood.
 func _bar(pos: Vector2, w: float, frac: float, col: Color, h := 10.0) -> void:
-	body.add_child(InkBar.make("hp" if col.g > col.r else "stress", pos, Vector2(w, h), frac))
+	body.add_child(InkBar.make("hp" if col.g > col.r else "stress", pos, Vector2(w, h), frac, not _built))   # poured in once, when the panel opens
 
 ## A clickable row the size of a line of the book.
 func _row(pos: Vector2, sz: Vector2, cb: Callable, selected := false, tip := "") -> Button:
@@ -597,17 +579,10 @@ func _row(pos: Vector2, sz: Vector2, cb: Callable, selected := false, tip := "")
 	b.focus_mode = Control.FOCUS_NONE
 	b.tooltip_text = tip
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var hv := StyleBoxFlat.new()
-	hv.bg_color = Color(0.54, 0.1, 0.08, 0.08)
-	hv.border_color = Color(0.54, 0.1, 0.08, 0.35)
-	hv.set_border_width_all(1)
-	b.add_theme_stylebox_override("hover", hv)
-	if selected:
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(0.54, 0.1, 0.08, 0.13)
-		sb.border_color = Color(0.54, 0.1, 0.08, 0.7)
-		sb.set_border_width_all(2)
-		b.add_theme_stylebox_override("normal", sb)
+	b.set_meta("ink", "wash")
+	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	InkFace.dress(b, "wash_on" if selected else "wash")
 	b.pressed.connect(cb)
 	body.add_child(b)
 	return b
@@ -780,18 +755,8 @@ func _build_company() -> void:
 				_player_tag(h, Vector2(x - 8, lp[1] + 226))
 		else:
 			# an empty place: the same oval, dark, waiting
-			var m := Panel.new()
-			var sb := StyleBoxFlat.new()
-			sb.bg_color = Color(0.1, 0.07, 0.05, 0.55)
-			sb.border_color = Color("6a5232")
-			sb.set_border_width_all(3)
-			sb.set_corner_radius_all(50)
-			sb.corner_detail = 16
-			m.add_theme_stylebox_override("panel", sb)
-			m.position = Vector2(x, lp[1] + 70)
-			m.size = Vector2(100, 120)
-			m.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			body.add_child(m)
+			var m := _portrait("", Vector2(x, lp[1] + 70), Vector2(100, 120))
+			m.visible = false
 			_lbl("a place\nat the cross", Vector2(x - 10, lp[1] + 104), Vector2(120, 50), 14, UiStyle.font_it, Color("d8c8a0"), HORIZONTAL_ALIGNMENT_CENTER)
 	var dy := 34.0 if _co() != null else 0.0   # co-op: room for the players' names under the heroes
 	if lent:
@@ -846,10 +811,7 @@ func _lent_tag(pos: Vector2) -> void:
 func _lent_page(lp: Array, party: Array, dy: float) -> void:
 	var y0: float = lp[1] + 230 + dy
 	var slip := Panel.new()
-	var sb := StyleBoxTexture.new()
-	sb.texture = load(UI + "tex/btn_parch.png")
-	for side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
-		sb.set_texture_margin(side, 16)
+	var sb := UiStyle.tex_box("btn_parch")
 	slip.add_theme_stylebox_override("panel", sb)
 	slip.set_meta("no_flair", true)
 	slip.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -872,7 +834,7 @@ func _lent_page(lp: Array, party: Array, dy: float) -> void:
 		Vector2(20, 9), Vector2(lp[2] - 20 - 118, 68), 15, UiStyle.font_rm, INK, HORIZONTAL_ALIGNMENT_LEFT, slip)
 	_lbl("Aldric, Prior", Vector2(20, 77), Vector2(240, 20), 14, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_LEFT, slip)
 	var seal := TextureRect.new()
-	seal.texture = load(UI + "seal.png")
+	seal.texture = load(UI + "seal_door.png")
 	seal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	seal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -925,7 +887,6 @@ func _player_tag(h: Dictionary, pos: Vector2) -> void:
 	var b := make_button(co.slot_name(sl), pos, Vector2(116, 34), func(): co.cycle_owner(tag), 17)
 	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_disabled_color"]:
 		b.add_theme_color_override(k, co.slot_ink(sl))
-	b.add_theme_stylebox_override("disabled", sbox("btn", 18))
 	b.disabled = not co.is_host
 	b.tooltip_text = ("Played by %s. Click to give this hero to the next player." if co.is_host else "Played by %s. The host gives out the heroes.") % co.slot_name(sl)
 	body.add_child(b)
@@ -1126,6 +1087,7 @@ func _build_smithy() -> void:
 	var ic := _icon(it.id, Vector2(cx - 62, 530), Vector2(124, 124))
 	ic.pivot_offset = Vector2(62, 62)
 	ic.rotation_degrees = -14.0
+	_soot(Rect2(an[0] - 90, an[1] - 34, an[2] + 180, 190))
 	var nm := _lbl(Abbey.item_name(it), Vector2(an[0] - 40, an[1] + 6), Vector2(an[2] + 80, 44), 30, _bl(Abbey.item_name(it)), Color("f0d8a8"), HORIZONTAL_ALIGNMENT_CENTER)
 	_shadow(nm)
 	var g: Dictionary = Run.C.gear[it.id]
@@ -1171,15 +1133,16 @@ func _build_smithy() -> void:
 
 # ================================================================== Infirmarium: the treatment table
 func _build_infirmarium() -> void:
-	var pa: Array = L.patients
-	_lbl("Patients", Vector2(pa[0], pa[1] - 40), Vector2(pa[2], 44), 32, UiStyle.font_bl, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+	# clear of the shelf over them and of the frame beside them
+	var pa := [L.patients[0] + 8.0, L.patients[1] + 24.0, L.patients[2] - 8.0]
+	_lbl("Patients", Vector2(pa[0], pa[1] - 40), Vector2(pa[2], 40), 28, UiStyle.font_bl, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
 	var list: Array = Run.meta.roster.duplicate()
 	list.sort_custom(func(a, b): return _need(a) > _need(b))
 	var rows := 7
 	var start := clampi(page, 0, max(0, list.size() - 1)) / rows * rows
 	for i in range(start, min(list.size(), start + rows)):
 		var h: Dictionary = list[i]
-		var y: float = pa[1] + (i - start) * 66
+		var y: float = pa[1] + (i - start) * 64
 		var id := int(h.id)
 		_row(Vector2(pa[0] - 6, y - 2), Vector2(pa[2] + 12, 62), func(): _pick_hero(id), id == sel_hero)
 		_portrait(h.key, Vector2(pa[0], y + 2), Vector2(44, 54), false, null, not Abbey.can_descend(h))
@@ -1193,7 +1156,7 @@ func _build_infirmarium() -> void:
 	var hurt := list.filter(func(h): return not h.injuries.is_empty()).size()
 	var shat := list.filter(func(h): return not Abbey.can_descend(h)).size()
 	var strained := list.filter(func(h): return int(h.stress) >= 100).size()
-	var dy: float = pa[1] + min(list.size(), rows) * 66 + 24
+	var dy: float = pa[1] + min(list.size(), rows) * 64 + 24
 	if list.size() < rows:
 		_rich("[i][color=#5a4030]Daybook.[/color]\n%s\n%s\n%s[/i]" % [
 			("%d nursing wounds." % hurt) if hurt > 0 else "No open wounds.",
@@ -1201,8 +1164,8 @@ func _build_infirmarium() -> void:
 			("%d near the edge of their nerve." % strained) if strained > 0 else "Nerves holding, for now."], Vector2(pa[0], dy), Vector2(pa[2], 100), 16, RUBRIC)
 	if list.size() > rows:
 		var cur := start / rows
-		_btn("‹", Vector2(pa[0], pa[1] + rows * 66), Vector2(44, 34), func(): page = max(0, (cur - 1) * rows); refresh(), cur > 0)
-		_btn("›", Vector2(pa[0] + 52, pa[1] + rows * 66), Vector2(44, 34), func(): page = (cur + 1) * rows; refresh(), start + rows < list.size())
+		_btn("‹", Vector2(pa[0], pa[1] + rows * 64), Vector2(44, 34), func(): page = max(0, (cur - 1) * rows); refresh(), cur > 0)
+		_btn("›", Vector2(pa[0] + 52, pa[1] + rows * 64), Vector2(44, 34), func(): page = (cur + 1) * rows; refresh(), start + rows < list.size())
 	# the chart
 	var ch: Array = L.chart
 	var h := Abbey.hero(sel_hero)
@@ -1256,7 +1219,7 @@ func _build_infirmarium() -> void:
 		# look the hero up when clicked, never through the dictionary captured at build time: a save reload between
 		# build and click left the old copy behind, so the ostia went but the stress stayed (playtest 2026-12-01)
 		_btn("%s · %d" % [s.name, int(s.price)], Vector2(sv[0], sy), Vector2(sv[2], 48), func(): act(_infirm(key, Abbey.hero(hid))), ok, s.text, 18)
-		_lbl(s.text, Vector2(sv[0] + 8, sy + 52), Vector2(sv[2] - 16, 40), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+		_lbl(s.text, Vector2(sv[0] + 40, sy + 54), Vector2(sv[2] - 60, 56), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 		sy += 118
 
 ## Wenna marks each injury the patient carries on the Wound Man in her chart (grim/props_ink.js woundMan, drawn into
@@ -1289,9 +1252,7 @@ func _anatomy(h: Dictionary) -> Dictionary:
 					wash.draw_polyline(p, Color(0.78, 0.1, 0.05, 0.55), 5.0, true)
 					wash.draw_polyline(p, Color(HURT_RED, 0.95), 1.6, true))
 		body.add_child(wash)
-		var tw := wash.create_tween().set_loops()
-		tw.tween_property(wash, "modulate:a", 0.55, 1.1).set_trans(Tween.TRANS_SINE)
-		tw.tween_property(wash, "modulate:a", 1.0, 1.1).set_trans(Tween.TRANS_SINE)
+		wash.add_to_group("aching")   # it throbs by the clock (_process), so a redrawn panel does not start it again
 		washes[n] = wash
 	var c := Control.new()                  # the marks in her hand: steady
 	c.size = size
@@ -1344,14 +1305,16 @@ func _anatomy(h: Dictionary) -> Dictionary:
 			c.draw_polyline(ring, red, 1.8, true)
 			var ly := mid.y - 8                                    # the leader to its name, out in the margin, clear of the others
 			for u in used:
-				if absf(ly - u) < 22:
-					ly = u + 22
+				if absf(ly - u) < 34:
+					ly = u + 34
 			used.append(ly)
-			var lx := 706.0
+			# in the paper's own margin, a word to a line, so nothing is written across its edge
+			var lx := 716.0
+			var words: PackedStringArray = String(Run.C.injuries[n].name).split(" ")
 			c.draw_line(Vector2(mid.x - rx, mid.y), Vector2(lx, ly), red, 1.4)
-			var nm: String = Run.C.injuries[n].name
-			var w := UiStyle.font_it.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
-			c.draw_string(UiStyle.font_it, Vector2(lx - 4 - w, ly + 5), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, red))
+			for wi in words.size():
+				var w := UiStyle.font_it.get_string_size(words[wi], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+				c.draw_string(UiStyle.font_it, Vector2(maxf(668.0, lx - 4 - w), ly + 5 + (wi - (words.size() - 1) / 2.0) * 15.0), words[wi], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, red))
 	body.add_child(c)
 	return washes
 
@@ -1528,9 +1491,9 @@ func _build_sacristy() -> void:
 		_shadow(e)
 	# the altar cloth
 	var cl2: Array = L.cloth
-	_lbl("Carried into the next descent: %d of %d" % [Run.meta.carried.size(), Abbey.carry_cap()], Vector2(cl2[0], cl2[1] + 8), Vector2(cl2[2], 26), 19, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+	_lbl("Carried into the next descent: %d of %d" % [Run.meta.carried.size(), Abbey.carry_cap()], Vector2(cl2[0], cl2[1] + 22), Vector2(cl2[2], 26), 19, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
 	var names: Array = Run.meta.carried.map(func(i): return Run.C.relics[i].name)
-	_lbl(", ".join(names) if not names.is_empty() else "Nothing. Click a relic in the case to lay it on the cloth.", Vector2(cl2[0] + 40, cl2[1] + 40), Vector2(cl2[2] - 80, 50), 17, UiStyle.font_it, INK, HORIZONTAL_ALIGNMENT_CENTER)
+	_lbl(", ".join(names) if not names.is_empty() else "Nothing. Click a relic in the case to lay it on the cloth.", Vector2(cl2[0] + 40, cl2[1] + 52), Vector2(cl2[2] - 80, 44), 17, UiStyle.font_it, INK, HORIZONTAL_ALIGNMENT_CENTER)
 
 # ================================================================== Scriptorium: the Codex
 func _build_scriptorium() -> void:
@@ -1986,7 +1949,7 @@ func _build_chapter() -> void:
 		r.disabled = not open
 		if sworn:
 			var mark := TextureRect.new()
-			mark.texture = load(UI + "seal.png")
+			mark.texture = load(UI + "seal_door.png")
 			mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			mark.position = Vector2(rp[0] + 2, y + 2)
 			mark.size = Vector2(28, 28)
