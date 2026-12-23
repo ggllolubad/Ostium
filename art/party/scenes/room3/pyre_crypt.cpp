@@ -84,7 +84,7 @@ static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; float dx, dz
     case FLAME: blackFlame(s, .3f); break;
     case WOODM: woodSurf(s, p.y, p.x + p.z, hex(0x2c2220), hex(0x4e3e38), 0); s.wet = .5f; break;
     case IRON: blackIron(s, .5f); break;
-    case PAGE: { s.al = mix3(hex(0xa89c84), hex(0xd6ccb4), .5f + .6f * fbm(p * 6.f, 3)); v3 q = p - V(.0f, 0, 13.1f); bool bk = q.y > 1.2f && q.x < .1f; float r = bk ? fr(q.z / .034f) : fr((q.z - q.y) / .075f), rn = floorf(bk ? q.z / .034f : (q.z - q.y) / .075f), w = ns(V(q.x * (bk ? 70 : 34), rn * 3.1f, 1)); if (fabsf(r - .5f) < .26f && w > -.15f && s.px < .012f && (bk ? fabsf(fabsf(q.x + .28f) - .12f) < .09f : fabsf(q.x - .42f) < .13f)) s.al = h1((int)rn, 3) < .22f ? hex(0x7c2a1e) : hex(0x3a322c); break; }
+    case PAGE: { s.al = mix3(hex(0xa89c84), hex(0xd6ccb4), .5f + .6f * fbm(p * 6.f, 3)); v3 q = p - V(.0f, 0, 13.1f); bool bk = q.y > 1.2f && q.x < .1f; float H = bk ? .062f : .088f, u = bk ? q.x + 3 : q.x + 5, v = (bk ? q.z : q.y - q.z) + 6; if (s.px < .02f && (bk ? fabsf(fabsf(q.x + .28f) - .12f) < .09f : fabsf(q.x - .42f) < .135f) && script(u, v, H, 6) < .35f * s.px) s.al = h1((int)floorf(v / H), 3) < .22f ? hex(0x7c2a1e) : hex(0x3a322c); break; }
     case CLOTHB: s.al = hex(0x3a2420); break;
     case BOARD: { woodSurf(s, p.x, p.y, hex(0x6a6056), hex(0x958a7c), 0); v3 q = p - V(p.x < 0 ? -2.35f : 2.35f, 1.42f, 0); float r = fr(q.y / .10f), w = ns(V(q.x * 24, floorf(q.y / .10f) * 3, 2)); if (fabsf(r - .5f) < .26f && w > -.1f && fabsf(q.x) < .35f && fabsf(q.y) < .23f) s.al = q.y > .10f ? hex(0x7c2a1e) : hex(0x35302c); break; }
     case VOIDID: voidSurf(s); break;
