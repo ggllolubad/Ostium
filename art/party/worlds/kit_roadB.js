@@ -64,6 +64,12 @@ function comb(f, pts, o = {}) {
     for (const [x, y, R0, sq] of o.holes || []) cells(f, [x, y], R0, k, sq);
   });
 }
+// a NEST that has grown down over something: lobes [[x, y, w, h, a]] from the top one down, each hanging over the next with its shadow on it, torn here and there at the lip
+function nest(f, L, o = {}) {
+  L.slice().reverse().forEach(([x, y, w, h, a], i) => { const j = () => rnd(f, -0.05, 0.05), F = q => frame([x, y], a || 0, 1)(q.map(z => [z[0] * w, z[1] * h, z[2] || 0])), dx = rnd(f, -0.2, 0.2), p = [[-0.3 + j(), -0.5], [0.02, -0.56 + j()], [0.32, -0.49], [0.49 + j(), -0.2], [0.5 + j(), 0.08], [0.41, 0.3 + j()], [0.26 + j(), 0.4], [0.16 + dx * 0.5, 0.52 + j()], [0.08 + dx, 0.64 + rnd(f, 0, 0.16), 1], [-0.02 + dx * 0.5, 0.47], [-0.2 + j(), 0.44 + j()], [-0.31, rnd(f, 0.46, 0.6), 1], [-0.42 + j(), 0.28], [-0.5, 0.02 + j()], [-0.46 + j(), -0.26]], q = F(p);
+    f.flat(q.map(z => add(z, [-w * 0.03, h * 0.09])), '#120e10', { op: 0.6 }); const hs = []; if (f.r() < (o.torn ?? 0.6)) { const s = f.r() < 0.5 ? -1 : 1; hs.push([...F([[s * rnd(f, 0.24, 0.42), rnd(f, 0.1, 0.34)]])[0].slice(0, 2), Math.min(w, h) * rnd(f, 0.13, 0.19), rnd(f, 0.6, 0.85)]); }
+    comb(f, q, { h: (o.h || 11) * rnd(f, 0.8, 1.2), k: o.k || 1, a: (a || 0) + rnd(f, -0.16, 0.16), holes: hs, dark: F([[-0.7, -0.7], [-0.26, -0.7], [-0.16, 0], [-0.24, 0.8], [-0.7, 0.8]]).map(z => z.slice(0, 2)), lit: F([[0.06, -0.44], [0.3, -0.4], [0.36, 0], [0.2, 0.2], [0.1, -0.1]]).map(z => z.slice(0, 2)) }); });
+}
 // a tear in the paper: a ragged edge curling out, rows of cells in the dark behind it, some capped, a grub in one
 function cells(f, c, r, k = 1, sq = 0.8) {
   const q = Array.from({ length: 13 }, (_, i) => { const a = i / 13 * 6.283, w = rnd(f, 0.72, 1.18); return [c[0] + Math.cos(a) * r * w, c[1] + Math.sin(a) * r * sq * w, i % 3 ? 0 : 1]; }); f.flat(q, '#15110f', { stroke: INK, sw: 1.6 * k });
@@ -122,4 +128,4 @@ function onEnd(f, hF, ha, H, scalp, crown, dirs, len, hr, o = {}) {
   // the hairline itself: short stiff locks, each its own way
   scalp.slice(0, -1).forEach((q, i) => { for (let k = 0; k < 5; k++) { const z = lerp(q, scalp[i + 1], (k + f.r() * 0.6) / 5), c = Math.atan2(z[1] + 0.02, z[0] - 0.28) + ha + rnd(f, -0.3, 0.3) + (z[1] < -0.15 ? 0.5 : 0), p = hF([z])[0], l = H * rnd(f, 0.04, 0.09); f.stroke([add(p, rot([-l * 0.7, 0], c)), add(p, rot([l * 0.4, 0], c))], rnd(f, 2, 4), k % 3 ? hr.d : hr.dd, { op: 0.95 }); } });
 }
-module.exports = Object.assign({}, B, { ear, fleece, onEnd, R, VI, fig, strike, burnLine, vein, sting, wasp, comb, cells, stiff, singe, road, dusty, stick, along });
+module.exports = Object.assign({}, B, { nest, ear, fleece, onEnd, R, VI, fig, strike, burnLine, vein, sting, wasp, comb, cells, stiff, singe, road, dusty, stick, along });
