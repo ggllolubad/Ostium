@@ -2367,7 +2367,7 @@ function stilledCollege() {
 
 module.exports = {
   heroes: [
-    { key: 'the_stilled_college', name: 'The Stilled College', tier: 'ruler', w: 1800, h: 1600, flip: true, build: stilledCollege },
+    { key: 'the_stilled_college', name: 'The Stilled College', tier: 'ruler', w: 1800, h: 1600, flip: true, build: require('./stilled_college').heroes[0].build },
     { key: 'the_great_refractor', name: 'The Great Refractor', tier: 'ruler', w: 2200, h: 1600, flip: true, build: require('./great_refractor').heroes[0].build },
     { key: 'ephemeris_clerk', name: 'Ephemeris Clerk', tier: 'human', w: 760, h: T.human[1], flip: true, build: require('./ephemeris_clerk').heroes[0].build },
     { key: 'the_patroness', name: 'The Patroness', tier: 'human', w: 900, h: T.human[1], flip: true, build: require('./patroness').heroes[0].build },

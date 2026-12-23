@@ -70,7 +70,6 @@
      "s8_arm_n": -40,
      "s10_arm_n": -40,
      "s12_arm_n": -40,
-     "s14_arm_n": -40,
      "s16_arm_n": -40,
      "s18_arm_n": -40
     }
@@ -93,7 +92,6 @@
      "s11_arm_n": -40,
      "s12_arm_n": -40,
      "s13_arm_n": -40,
-     "s14_arm_n": -40,
      "s15_arm_n": -40,
      "s16_arm_n": -40,
      "s17_arm_n": -40,
@@ -118,7 +116,6 @@
      "s11_arm_n": -36,
      "s12_arm_n": -36,
      "s13_arm_n": -36,
-     "s14_arm_n": -36,
      "s15_arm_n": -36,
      "s16_arm_n": -36,
      "s17_arm_n": -36,
@@ -198,11 +195,11 @@
      "s11_torso": -6,
      "s12_torso": -6,
      "s13_torso": -6,
-     "s14_torso": -6,
      "s15_torso": -6,
      "s16_torso": -6,
      "s17_torso": -6,
-     "s18_torso": -6
+     "s18_torso": -6,
+     "s14_head": -6
     }
    },
    {
@@ -223,11 +220,11 @@
      "s11_torso": 10,
      "s12_torso": 10,
      "s13_torso": 10,
-     "s14_torso": 10,
      "s15_torso": 10,
      "s16_torso": 10,
      "s17_torso": 10,
-     "s18_torso": 10
+     "s18_torso": 10,
+     "s14_head": 10
     },
     "g": {
      "spread": 12
@@ -255,11 +252,11 @@
      "s11_torso": 4,
      "s12_torso": 4,
      "s13_torso": 4,
-     "s14_torso": 4,
      "s15_torso": 4,
      "s16_torso": 4,
      "s17_torso": 4,
-     "s18_torso": 4
+     "s18_torso": 4,
+     "s14_head": 4
     }
    }
   ],
