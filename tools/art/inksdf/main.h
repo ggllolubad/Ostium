@@ -1,0 +1,1 @@
+int main(int c, char **v) { if (c < 2 || !strcmp(v[1], "list")) { for (auto &p : PICS()) puts(p.name); return 0; } for (auto &p : PICS()) if (!strcmp(p.name, v[1])) { MT.clear(); render(p, atoi(v[3]), atoi(v[5]), v[2], atoi(v[6]), atoi(v[4])); return 0; } fprintf(stderr, "no %s\n", v[1]); return 1; }
