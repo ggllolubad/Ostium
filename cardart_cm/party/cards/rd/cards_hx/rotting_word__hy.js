@@ -10,7 +10,7 @@ module.exports = () => {
   M.arm([916, 372], [872, 462], [832, 424], 'open', true); J.mouldFall(C, M, [926, 384], 66); M.arm([1000, 366], [1060, 420], [1060, 340], 'open');
   const s = 0.94, o = { at: [150, 426], scale: s, hide: ['pin', 'poppet', 'hand_n'] }; let R = U.fit(C, 'hexweaver', { torso: 12, head: -10, skirt: 20 }, o, { n: [270, 340], f: [230, 420] }), m = J.headAt(R, 2, s, false, 70, -4), w = [m[0] - 26, m[1] + 74];
   R = U.fit(C, 'hexweaver', { torso: 12, head: -10, skirt: 20 }, o, { n: w, f: [262, 446], feet: { n: [206, 592], f: [104, 586] } }); H.shade(C, 150, 598, 130); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit });
-  J.palmUp(C, w, -14, 0.4);
+  J.palmUp(C, w, -14, 0.4); J.wristRag2(C, [w[0] - 4, w[1] + 1], -4, 16);
   J.rotBreath(C, [m, [m[0] + 90, m[1] + 4], [480, 300], [630, 300], [770, 306], [884, 344]], 3, 54);
   for (const [x, y, R1, a, k, sd] of [[352, 306, 21, 8, 1, 3], [430, 330, 24, -10, 1, 4], [664, 330, 24, 12, 1, 5], [744, 318, 21, -6, 1, 6], [802, 306, 18, 10, 0.9, 7]]) { H.line(C, [[x + 2, y - R1 * 1.2], [x + 5, y - R1 * 1.2 - 24], [x, y - R1 * 1.2 - 52]], 3.4, '#1c1008'); J.rotApple(C, [x, y], R1, a, { k, seed: sd }); }
   for (const [x, y, z, a] of [[392, 420, 24, 40], [610, 400, 20, -30], [700, 452, 26, 70], [470, 470, 22, 10], [772, 410, 18, 120]]) J.curled(C, [x, y], z, a);

@@ -359,3 +359,6 @@ du_open_guard	head 504,41,560,121 not wholly in the window
 du_the_endless_measure	anatomy: ankle_f turned -70 degrees from rest (allowed -50..50)
 du_hanging_day	tilt 0 outside attack 2..8, clamped
 du_close_the_measure	tilt 0 outside attack 2..8, clamped
+du_weigh_the_wound	tilt 0 outside attack 2..8, clamped
+du_quick_hands	tilt 0 outside attack 2..8, clamped
+du_weigh_the_wound	tilt 0 outside attack 2..8, clamped
