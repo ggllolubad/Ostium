@@ -13,7 +13,7 @@ module.exports = () => {
   const la = Math.hypot(w[0] - e[0], w[1] - e[1]), ua = [(w[0] - e[0]) / la, (w[1] - e[1]) / la], at = (t, q) => [e[0] + ua[0] * la * t - ua[1] * 58 * q, e[1] + ua[1] * la * t + ua[0] * 58 * q], sh = R.J('upperarm_n');
   // his own sleeve, shoulder to elbow and round it on the sill, rolled back over the forearm: the shirt's pale turn first, then the coat's
   const ring = (t0, t1, k, c) => { X.body(C, smooth([[t0, -k * 0.94], [t1 - 0.02, -k * 0.94], [t1 + 0.025, 0], [t1 - 0.02, k * 0.94], [t0, k * 0.94], [t0 + 0.02, 0]].map(v => at(...v)), true, 0.6), { col: c, dark: '#1c1410', lite: '#fff0d0', w: 5, r: 9 }); };
-  ring(0.06, 0.175, 1.07, '#e8dcc0'); D9.coatSleeve(C, [sh[0] + 6, sh[1] + 6], [e[0] - 26, e[1] + 6], at(0.1, 0), { k: 1.5, r: [31, 37, 41], col: '#54463c', cuff: 0, round: true, lit: '#f4f0d4', dx: 4, dy: 4 }); ring(0.03, 0.12, 1.16, '#4a3f38');
+  ring(0.06, 0.175, 1.07, '#e8dcc0'); D9.coatSleeve(C, [sh[0] + 2, sh[1] - 8], [e[0] - 26, e[1] + 6], at(0.1, 0), { k: 1.5, r: [31, 37, 41], col: '#54463c', cuff: 0, round: true, lit: '#f4f0d4', dx: 0, dy: 0 }); ring(0.03, 0.12, 1.16, '#4a3f38');
   const P = q => q.map(z => B.at(...z)); T.drip(C, B.at(0.25, -0.2), 40, 4, 5); T.drip(C, B.at(0.65, 0.7), 32, 4, 9); T.drip(C, B.at(1.25, 0.1), 34, 4, 12);
   T.ringLeech(C, P([[0.23, -0.35], [0.31, -0.3], [0.39, 0.0], [0.46, 0.12], [0.53, 0.0], [0.56, -0.22]]), 21, { seed: 3 });
   T.ringLeech(C, P([[0.65, 0.66], [0.67, 0.34], [0.73, -0.06], [0.76, -0.46], [0.73, -0.82], [0.75, -1.1]]), 20, { seed: 5 });

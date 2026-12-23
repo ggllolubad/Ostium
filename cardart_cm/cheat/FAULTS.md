@@ -120,4 +120,4 @@ No angular letter S (in a painted initial or on a seal): it is the sig rune. No 
 - (2026-12-22) parts_pv.sleeve now lays the foe's hand over the end of a sharply bent forearm: old cards are cured by a new render.
 - an arm redrawn on its own must not bring its own halo: look for a pale ring round the new shoulder.
 - (owner, 2026-12-22 20:49) EVERY card has a real drawn place behind it (room, yard, street, wood, shore: floor or ground, far wall or horizon, its own light), like the new work. A blank backdrop, plain haze or bare rays is a fault on any card, new or old. sheets/blank_bg.txt lists the 110 older cards without one. The place fits what happens, differs from the neighbours, keeps the figures readable; the floor's far edge fades, no hard line.
-- a foe's pale upright cleaver with one hole reads as a phone at card size: show it at an angle with its long bright edge, or another weapon.
+- a foe's pale upright cleaver with one hole reads as a phone at card size: (2026-12-22) steelCleaver in parts_hx.js is now a dark blade with a curved belly, a bright edge and no hole: a new render cures it. At the very end re-render every finished card that uses it.

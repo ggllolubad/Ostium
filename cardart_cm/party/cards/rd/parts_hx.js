@@ -418,15 +418,15 @@ function shoeU(C, c, hw = 50, H = 170, { a = 0, w = 30, rust = 0, nails = [] } =
 function steelCleaver(C, w, u, side = 1, k = 1, { handle = true } = {}) { const nn = [u[1] * side, -u[0] * side], q = (a2, b2) => [w[0] + (u[0] * a2 + nn[0] * b2) * k, w[1] + (u[1] * a2 + nn[1] * b2) * k];
   // a butcher's cleaver: a broad flat blade (spine along -b, edge along +b), a bright bevel down the edge, a hanging hole
   // near the spine's far end, a wooden handle with two rivets behind the fist
-  const blade = [q(4, -9), q(108, -11), q(113, 8), q(116, 44), q(66, 46), q(22, 42), q(8, 18)];
-  const bevel = [q(22, 31), q(66, 35), q(114, 33), q(116, 44), q(66, 46), q(22, 42)];
-  const hole = q(94, 4), hdl = [q(2, -6), q(-50, -5), q(-54, 0), q(-50, 6), q(2, 6)];
+  // (2026-12-22) the pale upright slab with one hole read as a phone at card size: now a dark flat, a sloped nose, a curved belly, a broad bright edge, no hole
+  const blade = [q(4, -9), q(92, -13), q(108, -2), q(115, 16), q(116, 43), q(94, 50), q(66, 52), q(40, 49), q(22, 42), q(8, 18)];
+  const bevel = [q(20, 30), q(42, 36), q(66, 38), q(94, 36), q(115.5, 29), q(116, 43), q(94, 50), q(66, 52), q(40, 49), q(22, 42)];
+  const hdl = [q(2, -6), q(-50, -5), q(-54, 0), q(-50, 6), q(2, 6)];
   lit(C, () => C.raw((handle ? `<path d="${D(hdl, true)}" fill="#5a3a22" stroke="#0a0a0c" stroke-width="2.6" stroke-linejoin="round"/><path d="${D([q(-4, -2), q(-48, -2)])}" stroke="#8a6440" stroke-width="${f(2.4 * k)}"/>` + [-16, -36].map(a2 => `<circle cx="${f(q(a2, 0)[0])}" cy="${f(q(a2, 0)[1])}" r="${f(2.6 * k)}" fill="#c8ccd2" stroke="#0a0a0c" stroke-width="1"/>`).join('') : '')
-    + `<path d="${D(blade, true)}" fill="#aeb4bd" stroke="#0a0a0c" stroke-width="3" stroke-linejoin="round"/>`
-    + `<path d="${D([q(10, -4), q(104, -6), q(108, 12), q(12, 14)], true)}" fill="#cfd4db" opacity="0.8"/>`
-    + `<path d="${D(bevel, true)}" fill="#e8ecf1"/><path d="${D([q(24, 41), q(66, 44), q(114, 42)])}" fill="none" stroke="#ffffff" stroke-width="${f(2.6 * k)}" stroke-linecap="round"/>`
-    + `<path d="${D([q(8, -8), q(106, -10)])}" fill="none" stroke="#5a6068" stroke-width="${f(2.4 * k)}"/>`
-    + `<ellipse cx="${f(hole[0])}" cy="${f(hole[1])}" rx="${f(5.5 * k)}" ry="${f(5.5 * k)}" fill="#0e0c10" stroke="#f4f6f8" stroke-width="1.2" stroke-dasharray="${f(6 * k)} ${f(30 * k)}"/>`));
+    + `<path d="${D(blade, true)}" fill="#5d646d" stroke="#0a0a0c" stroke-width="3" stroke-linejoin="round"/>`
+    + `<path d="${D([q(10, -4), q(90, -8), q(104, 2), q(107, 12), q(12, 14)], true)}" fill="#7d858f" opacity="0.75"/>`
+    + `<path d="${D(bevel, true)}" fill="#e8ecf1"/><path d="${D([q(24, 41.5), q(42, 47.5), q(66, 50), q(92, 48), q(114, 41.5)])}" fill="none" stroke="#ffffff" stroke-width="${f(2.6 * k)}" stroke-linecap="round"/>`
+    + `<path d="${D([q(8, -8), q(91, -12), q(107, -1)])}" fill="none" stroke="#5a6068" stroke-width="${f(2.4 * k)}"/>`));
   if (handle) require('./hy').regrip(C, q(-13, 0), u);
   return { bite: q(116, 44), edge: [q(22, 42), q(116, 44)], q }; }
 

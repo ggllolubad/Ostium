@@ -1,0 +1,12 @@
+# Nine live cards, round 2 (strict reviewer m32, 2026-12-22). WAITING for a free builder. Helpers of the first round: parts_fix6.js. Clean: Ice Over, Muddy Boot, Rime Coat (thin the hem's icicle outlines), Flagellant's Cord (owner's yes)
+bw_keep_the_back_rank | allies about a third larger (they stand almost on his ground line at half his height), or they and the gate farther back with feet higher on the floor
+bw_blood_for_iron | glow behind the whole figure (now a bright line round shoulder, arm and forearm across his chest)
+du_deep_cut | cleaver (phone): shared cure by a new render, else an axe; red on the blade ragged
+du_open_the_vein | cleaver (phone): as above; cut ACROSS the arm, not along it
+du_duellists_eye | the mark on the foe's back (caterpillar, zip, and a glowing red mark = a brand): a plain torn seam or a gap between two plates, soft PALE light on it, no red glow; pommel joined to the grip
+bw_come_and_take_it | foe's reaching arm bent a little and tapering; his mace with the flanged head at usual size; his raised far hand closed
+du_catch_the_rhythm | far arm clear of the cape or with a thin pale edge
+bw_bleed_for_them | blood falls straight from the closed FINGERS, thinning into drops (now a bent ribbon from the wrist: self-harm); his lower fist on his knee with its forearm; bandage stain ragged. (Owner is asked about the idea.)
+bw_grit_your_teeth | the hand turned so its heel meets the forearm, wrist solid, no glow over it
+bw_k_bar_the_door | glow behind the whole figure (jagged white line over shoulder and chest); white scrap on the skirt gone
+bw_aegis_of_the_door | (live) the two companions stand on his ground line at under two thirds of his height: larger, or farther back

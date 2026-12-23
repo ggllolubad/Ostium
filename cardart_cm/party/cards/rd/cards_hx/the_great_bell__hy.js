@@ -1,0 +1,25 @@
+'use strict';
+// The Great Bell (hx-N 2026-12-22). A tidal river at dead low water, first light. A vast bronze bell, green with the sea, lies on its side half sunk in the mud. She stands under its lip, no taller than it, and drives the end of her staff at it with both hands -> the bell sounds: rings shiver out over every pool round it -> on the dyke across the river three foes stop where they are.
+// Anchor: the bell. Layers: sky, dyke -> foes -> river, mud, pools -> bell -> mud at its foot -> staff -> her -> fists -> stroke.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), H = require('../parts_hx3'), H5 = require('../parts_hx5'), J = require('../parts_hx4'), Z = require('../parts_hx6'), N = require('../parts_hx8'), { hy, f, smooth, INK } = K;
+module.exports = () => {
+  const C = hy.card('the_great_bell', { land: [500, 220] }), lit = '#fff0c0'; N.tideRiver(C, { by: 246 });
+  const o = { L: [330, 100], lit, eyes: 'wide', rimW: 3, alw: 2.8, shadow: false }, foe = (x, y, k, seed, head, fn, lean = 0) => fn(Y.foe(C, [[x, y], [x + 1, y - 122 * k], [x - 1 + lean * 0.4, y - 240 * k], [x - 8 + lean, y - 340 * k], [x - 26 + lean, y - 408 * k]], k, -1, { ...o, seed, head }), (a, b) => [x + a * k, y - b * k]);
+  foe(846, 254, 0.31, 4, 6, (M, q) => { J.up(C, M, q(50, 312), q(150, 270), q(150, 410)); M.sword(q(-56, 312), q(-120, 210), q(-170, 150), 150, 60, 6); }, -14);
+  foe(944, 258, 0.33, 7, 12, (M, q) => { J.up(C, M, q(-58, 316), q(-150, 300), q(-96, 420), true); J.up(C, M, q(50, 316), q(120, 330), q(66, 430)); });
+  foe(1042, 254, 0.31, 9, -4, (M, q) => { M.arm(q(-54, 312), q(-110, 220), q(-90, 120), 'open'); M.cleaver(q(50, 312), q(120, 230), q(116, 130), 80, -1, 1.1); }, 12);
+  N.moorStake(C, [1072, 404], 96, 10, 8); N.moorStake(C, [1010, 380], 62, 8, -6);
+  N.mudPool(C, [[330, 452], [470, 440], [520, 470], [440, 492], [320, 486], [268, 470]], [[470, 468, 190]]);
+  Z.shade(C, 780, 530, 420, 40, 0.6);
+  const B = N.bellDown(C, [566, 336], 236, 12, 420, { e: 0.42, inside: P => { const a = P(1, 120, 0.12), b = P(1, 190, 0.68), t = [a[0] + 70, a[1] - 30]; Z.line(C, [t, a, b], 24, INK); Z.line(C, [t, a, b], 17, '#4c5248'); Z.line(C, [[t[0] - 4, t[1] - 3], [a[0] - 5, a[1] - 3], [b[0] - 6, b[1] - 2]], 3.4, '#b8c8a4', 0.6); J.ell(C, b[0], b[1], 36, 33, Z.rg(C, [[0, '#a8b498'], [0.4, '#5c6456'], [1, '#141814']], [b[0] - 12, b[1] - 14, 48]), 1, `stroke="${INK}" stroke-width="6"`); } });
+  N.weed(C, B.P(0.9, 96), B.P(0.9, 132), 60, 5); N.weed(C, B.P(0.15, 60), B.P(0.15, 120), 56, 8);
+  // the mud it has sunk into, wet along the bronze
+  const m = [[470, 532], [512, 514], [560, 508], [630, 512], [710, 500], [800, 506], [900, 494], [990, 498], [1080, 486], [1150, 490]]; C.raw(`<path d="${smooth([[-30, 586], [240, 588], [380, 570], ...m, [1150, 660], [-30, 660]], true, 0.6)}" fill="${Z.lg(C, [[0, '#665b49'], [0.4, '#4c4438'], [1, '#26221c']])}"/>`); Z.line(C, m, 5, '#1c1812', 0.8); Z.line(C, m.map(([x, y]) => [x, y + 6]), 3, '#e8d8a8', 0.6);
+  N.mudPool(C, [[640, 562], [760, 540], [930, 546], [1010, 566], [900, 592], [720, 594]], [[800, 562, 210]]);
+  const g1 = [292, 268], g2 = [394, 243], u = [0.971, -0.238], at = t => [g2[0] + u[0] * t, g2[1] + u[1] * t], s = 0.92, oo = { at: [172, 372], scale: s, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 10, head: -20, skirt: 22 }, oo, { n: g1, f: g2, feet: { n: [84, 534], f: [284, 530] } });
+  Z.shade(C, 92, 556, 80, 10); Z.shade(C, 294, 552, 80, 10); N.her(C, R, s, { dx: -6, dy: 4, rim: lit }, { k: 1.3 });
+  H.thornStaff(C, at(98), at(-330), 12, { bend: 8, lite: '#ffe8b8' }); R.top(['hand_f']); R.top(['upperarm_n', 'forearm_n', 'hand_n']);
+  H5.ding(C, at(100), 64, [110, 290], 8); H.clang(C, at(100), -78, 34, [130, 172, 214], { col: '#fff6d8', w: 7 });
+  for (const [x, y, z] of [[450, 520, 6], [430, 498, 4], [468, 488, 3], [416, 532, 5], [700, 480, 4], [820, 486, 5], [760, 470, 3], [940, 474, 4]]) J.ell(C, x, y, z, z * 1.2, '#3a3226', 1, `stroke="#d8c8a0" stroke-width="1.4"`);
+  return C.svg();
+};
