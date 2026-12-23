@@ -1089,9 +1089,9 @@ function motherOfBrine() {
 
 module.exports = {
   heroes: [
-    { key: 'drowned_king', name: 'The Drowned King', tier: 'ruler', w: 1600, h: 1600, flip: true, build: drownedKing },
-    { key: 'bell_below', name: 'The Bell Below', tier: 'ruler', w: 1600, h: 1600, flip: true, build: bellBelow },
-    { key: 'mother_of_brine', name: 'Mother of Brine', tier: 'ruler', w: 1600, h: 1600, flip: true, build: motherOfBrine },
-    { key: 'grasping_deep', name: 'The Grasping Deep', tier: 'elite', w: 1100, h: 1400, flip: true, build: graspingDeep },
+    { key: 'drowned_king', name: 'The Drowned King', tier: 'ruler', w: 1600, h: 1600, flip: true, build: require('./drowned_king').drownedKing },
+    { key: 'bell_below', name: 'The Bell Below', tier: 'ruler', w: 1600, h: 1600, flip: true, build: require('./bell_below').bellBelow },
+    { key: 'mother_of_brine', name: 'Mother of Brine', tier: 'ruler', w: 1600, h: 1600, flip: true, build: require('./mother_of_brine').motherOfBrine },
+    { key: 'grasping_deep', name: 'The Grasping Deep', tier: 'elite', w: 1100, h: 1400, flip: true, build: require('./kraken_arm').graspingDeep },
   ],
 };
