@@ -1754,7 +1754,7 @@ function burningLung() {
 module.exports = {
   heroes: [
     { key: 'burning_lung', name: 'The Burning Lung', tier: 'ruler', w: 1600, h: 1600, flip: true, build: () => require('./burning_lung').heroes[0].build() },
-    { key: 'miasma_matriarch', name: 'Miasma Matriarch', tier: 'elite', w: 1100, h: 1400, flip: true, build: miasmaMatriarch },
+    { key: 'miasma_matriarch', name: 'Miasma Matriarch', tier: 'elite', w: 1100, h: 1400, flip: true, build: () => require('./miasma_matriarch').heroes[0].build() },
     { key: 'powder_ogre', name: 'Powder Ogre', tier: 'elite', w: 1100, h: 1400, flip: true, build: () => require('./powder_ogre').heroes[0].build() },
     { key: 'gas_lung_miner', name: 'Gas-Lung Miner', tier: 'human', w: 600, h: 820, flip: true, build: () => require('./gas_miner').heroes[0].build() },
     { key: 'brimstone_toad', name: 'Brimstone Toad', tier: 'small', w: 600, h: 820, flip: true, build: () => require('./brimstone_toad').heroes[0].build() },
