@@ -3,15 +3,21 @@ al_fume_hood
 al_hurled_pitch
 al_reagent
 bm_bill_and_hook
+bm_close_up
 bm_drag_under
 bm_haft_block
 bm_hold_the_breach
 bm_hold_the_haft
 bm_overswing
+bm_road_warden
+bm_splintered_hafts
 bw_into_the_breach
 bw_k_bank_the_cold
 bw_rime_coat
+du_bleed_the_line
 du_burnt_bridges
+du_condemned
+du_fall_back_in_guard
 du_final_judgment
 du_oath_of_the_salle
 du_the_bowl_runs_over
@@ -25,4 +31,3 @@ fl_heal
 fl_iron
 fl_rage
 fl_salts
-du_condemned

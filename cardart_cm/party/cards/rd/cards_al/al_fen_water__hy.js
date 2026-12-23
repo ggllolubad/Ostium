@@ -5,10 +5,10 @@
 const K = require('../r2kit'), A = require('../parts_al'), M4 = require('../parts_al4'), A5 = require('../parts_al5'), PV = require('../parts_pv'), E3 = require('../parts_el3'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_fen_water', { land: [360, 280] }), lit = '#e8dc9c', L = [660, 200], r = PV.rng11(4); A3.fenRoad(C);
-  const F = [716, 236], pa = 166, o = { at: [874, 330], scale: 0.94, mirror: true, lit: { dx: -6, dy: 4, rim: lit } }; let S;
-  const R = M4.man(C, { torso: -1, head: 10, thigh_n: -6, thigh_f: 12 }, o, { n: { to: F, hand: 'fist', grip: 166 }, f: { to: [806, 262], hand: 'under', front: true, turn: 0 }, both: C2 => { S = A5.neckSkin(C2, F, pa, 0.8); } }); A2.shadow(C, 880, 590, 130, 13); R.put();
-  A2.shadow(C, 388, 592, 160, 15); const M = E3.stand(C, [384, 594], 0.8, { bend: [-20, 6, 4, 2, 6], dy: [0, 22, 54, 84, 94], face: 1, head: -2, L, lit, eyes: 'wide', seed: 5, glow: 0.4, }), H = (x, y) => M.H(x, y);
-  { const q = ([x, y]) => [384 + x * 0.8, 594 + y * 0.8 + 16]; A5.foeArm(C, M, q([-44, -186]), q([-122, -128]), q([-176, -210]), 0.8, { flip: true }); A5.foeArm(C, M, q([60, -186]), q([146, -124]), q([206, -186]), 0.8, {}); }
+  const F = [662, 66], o = { at: [820, 334], scale: 0.94, mirror: true, lit: { dx: -6, dy: 4, rim: lit } }; let S;
+  const R = M4.man(C, { torso: 5, head: 8, thigh_n: -6, thigh_f: 12 }, o, { f: { to: F, hand: 'fist', grip: 84, front: true }, n: { to: [668, 188], hand: 'under', turn: 2, flipHand: true }, both: C2 => { S = A5.hungSkin(C2, F, 0.94); } }); A2.shadow(C, 826, 590, 130, 13); R.put();
+  A2.shadow(C, 489, 592, 160, 15); const M = E3.stand(C, [485, 594], 0.8, { bend: [-20, 6, 4, 2, 6], dy: [0, 22, 54, 84, 94], face: 1, head: -2, L, lit, eyes: 'wide', seed: 5, glow: 0.4, }), H = (x, y) => M.H(x, y);
+  { const q = ([x, y]) => [485 + x * 0.8, 594 + y * 0.8 + 16]; A5.foeArm(C, M, q([-44, -186]), q([-122, -128]), q([-176, -210]), 0.8, { flip: true }); A5.foeArm(C, M, q([60, -186]), q([146, -124]), q([206, -186]), 0.8, {}); }
   const c = H(-22, -174), WC = { body: '#66763a', low: '#465024', lite: '#ccd494', deep: '#161c0a', r: 5, gloss: 0.42 }, rb = (q, w, sd) => A.ribD(q, w, 40, 0.12, sd), D = A3.drip;
   // the skin of water: a cap on the crown, then streaks, each its own length
   A3.hoodClip(C, M, () => A3.wetMass(C, [rb([H(-80, -110), H(-68, -158), H(-44, -182), H(-10, -172), H(32, -142), H(62, -104)], [10, 20, 25, 24, 18, 6], 7), D(H(-70, -130), 96, 8), D(H(-54, -140), 164, 9), D(H(-36, -140), 62, 6), D(H(-20, -140), 128, 8), D(H(2, -134), 40, 6), D(H(20, -128), 36, 5)], { ...WC, clear: 0.5 }), 0.02);

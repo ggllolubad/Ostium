@@ -6,6 +6,7 @@
 // Billman and Pursuivant (base and paths, worlds/hero_billman.js and hero_pursuivant.js).
 const K = require('../card_kit');
 const E = require('../../engine');
+const JT = require('./parts_joint');
 const FIG = { bulwark: ['dirAC', 'bulwark', 'heroes'], duelist: ['dirAC', 'duelist', 'heroes'], alchemist: ['dirAC2', 'alchemist', 'heroes'], oracle: ['dirAC2', 'oracle', 'heroes'], hexweaver: ['dirAC2', 'hexweaver', 'heroes'], elementalist: ['dirAC', 'elementalist_fire', 'signs'], vessel: ['worlds/hero_vessel', 'vessel', 'heroes'], billman: ['worlds/hero_billman', 'billman', 'heroes'], pursuivant: ['worlds/hero_pursuivant', 'pursuivant', 'heroes'] };
 const ELS = ['fire', 'frost', 'lightning', 'water', 'toxin', 'void'];
 function figOf(name) {
@@ -62,7 +63,7 @@ function shapes(mod, key, list) {
 function rigFig(C, cls, pose, { at = [560, 306], anchor = 'pelvis', scale = 1, rot = 0, hide = [], only, mirror = false, filter } = {}) {
   const [mod, key, list] = figOf(cls);
   pose = rebase(key, mod, list, pose);
-  const h = K.hero(mod, key, pose, list, { hide, only });
+  let h = K.hero(mod, key, pose, list, { hide, only }); if (C.id !== 'x') h = JT.mend(h, key, pose, { hide, only });   // shoulders and elbows joined (parts_joint.js)
   const A = h.joint(anchor);
   C.def(h.defs);
   const t = `translate(${at[0]},${at[1]}) rotate(${rot}) scale(${mirror ? -scale : scale},${scale}) translate(${-A[0]},${-A[1]})`;

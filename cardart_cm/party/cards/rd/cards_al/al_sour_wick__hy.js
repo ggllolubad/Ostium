@@ -14,6 +14,6 @@ module.exports = () => {
   // him, leaning in from the right; the lamp: open and shallow, its wick lying in the spout, his fist through the ring behind it
   const RG = [LC[0] + 1.36 * LR, LC[1] + 0.06 * LR], fist = [RG[0] + LR * 0.3, RG[1] + 2], LAMP = C2 => A5.oilLamp(C2, LC, LR), o = { at: [1042, 700], scale: 1.42, mirror: true, lit: { dx: -8, dy: 4, rim: '#ffd890' } };
   const R = M4.man(C, { torso: 13, head: 2 }, o, { n: { to: fist, grip: -84, held: LAMP, shift: [6, 0] }, f: { to: [LC[0] + 26, LC[1] + 70], hand: 'under', front: true, turn: -6 } }); R.put();
-  PV.halo(C, wk, 90, 0.8, '#d8e860'); PV.blaze(C, [wk[0] - 2, wk[1] + 4], 74, 18, 8, { char: false, seed: 6, lean: -8, cols: ['#5a7a1c', '#b8d040', '#f4f8a0', '#ffffee'] }); PV.steamJet(C, [[wk[0], wk[1] - 60], [wk[0] - 14, 230], [wk[0] + 30, 130], [wk[0] + 6, -10]], 12, 40, { op: 0.42, seed: 7, col: '#5a6438', cool: '#2c3420', hot: '#a8b860' });
+  PV.halo(C, wk, 90, 0.8, '#d8e860'); { const X = (x, y) => [wk[0] + x, wk[1] + y], fl = (k, c) => C.raw(`<path d="${smooth([X(-2, 8), X(-15 * k, -6 * k), X(-17 * k, -24 * k), X(-8 * k, -46 * k), X(-10 * k, -76 * k), X(8 * k, -50 * k), X(17 * k, -26 * k), X(13 * k, -6 * k), X(3, 8)], true, 0.85)}" fill="${c}"/>`); PV.halo(C, X(0, -26), 66, 0.7, '#c8e050'); fl(1.12, '#4a6a16'); fl(0.98, '#9cc034'); fl(0.7, '#eef08c'); fl(0.42, '#fffff0'); } PV.steamJet(C, [[wk[0], wk[1] - 60], [wk[0] - 14, 230], [wk[0] + 30, 130], [wk[0] + 6, -10]], 12, 40, { op: 0.42, seed: 7, col: '#5a6438', cool: '#2c3420', hot: '#a8b860' });
 return C.svg();
 };

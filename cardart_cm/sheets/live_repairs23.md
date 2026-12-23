@@ -14,3 +14,10 @@ du_bowl_passed_round | (round 3) one arm now, but forearm and hand are nearly tw
 bm_the_schiltron | the right-hand billman's front fist solid over the haft (now washed out); front haft's end 20 px clear of the bulwark's back
 du_drag_to_the_block | (cleaver: new render) sword point at the foe's chest height just short of its back, clear of the tent's ridge (move the tent)
 du_the_long_sentence | (foe's hand: new render, then look)
+du_turn_the_parry | (m40) foe's raised arm bent below the chin, forearm tapering, face clear, wrist still on the spike
+du_cupping_glass | (m40) foe about a third smaller; hips, legs and boots under the robe; the table seen below it; a wax taper or burning tow, not a match
+bm_vow_of_the_line | (m40) the far bank a solid ledge under the whole group (two rear foes stand on mist)
+bm_mend_the_haft | (m40) the bill lies plainly on a log with bark, cut ends, shadow; his knees or lower body behind it (now buried to the ribs); awl shorter so it is no pipe; white drops out
+du_wipe_the_blade | (m40) scabbard hangs at his left hip slanting back, or his other hand steadies it (no rag then); the fallen foe a real body: rounded back, weight in the hood, a hand, boots
+bm_over_the_shoulder | (m40) the shaft clear over the bulwark's helm or on top of his NEAR shoulder in front of the neck (now it runs through his head); his glow behind the whole figure
+bm_trip | (m40) hem falls and folds round the thighs, no square cut
