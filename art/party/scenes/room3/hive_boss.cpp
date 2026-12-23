@@ -30,7 +30,7 @@ static float doorF(v3 p) { return archRound(p.x + 6.55f, p.y, 1.02f, 1.75f); }
 static H map(v3 p) { H h = {99, 0};
   if (VIS & 4) { const int M = 2000;   // left, the foot of the tower's other buttress. Overhead at the left, the edge of a tier. Right, a paper stalk with the rod's guy iron in it
     { float d = box(p - V(-3.95f, 1.5f, 3.8f), V(.75f, 2.8f, .55f), .04f); d = fminf(d, box(p - V(-3.95f, .1f, 3.8f), V(.88f, .42f, .68f), .05f)); if (d < .2f) { Block b = ashlar(fabsf(p.x + 3.95f) > .74f ? p.z : p.x, p.y, .38f, .75f, .8f, 3); d -= b.out; } put(h, d * .85f, M + STONE); }
-    { v3 q = p - V(-1.6f, 2.92f, 4.2f); float e = -q.x * .55f + q.z * .8f - .2f + .18f * ns(V(p.x * 1.5f, 1, p.z)) + .10f * ns(V(p.x * 4.4f, 1, 5)); float und = -q.y - .16f; Hx c = cells(p.x, p.z, .21f, 9); float d = fmaxf(fmaxf(und - cellOut(c, .21f, .5f) - .02f, -e), fmaxf(q.y - .35f, fabsf(p.x + 2.f) - 2.35f - .55f * ns(V(p.z * 1.6f + p.y * .8f, 1, 3)) - .22f * ns(V(p.z * 4.5f, p.y * 4.5f, 5)) - .7f * (q.y + .1f)));   /* broken off, not sawn */ put(h, p.z < 5.2f ? d * .7f : 9.f, M + TIER); }
+    { v3 q = p - V(-1.6f, 2.92f, 4.2f); float e = -q.x * .55f + q.z * .8f - .2f - .95f * sat((.30f - q.y) / .46f) * (.65f + .7f * h1((int)floorf((p.x + .3f * p.z) / .105f), 7)) + .07f * ns(V(p.x * 12.f, p.y * 14.f, 6)) + .18f * ns(V(p.x * 1.5f, 1, p.z)) + .10f * ns(V(p.x * 4.4f, 1, 5)); float und = -q.y - .16f; Hx c = cells(p.x, p.z, .21f, 9); float d = fmaxf(fmaxf(und - cellOut(c, .21f, .5f) - .02f, -e), fmaxf(q.y - .35f, fabsf(p.x + 2.f) - 2.35f - .55f * ns(V(p.z * 1.6f + p.y * .8f, 1, 3)) - .30f * ns(V(p.z * 4.5f, p.y * 5.5f, 5)) - .10f * ns(V(p.z * 13.f, p.y * 15.f, 5)) - 2.1f * (q.y + .02f)));   /* broken off, not sawn */ put(h, p.z < 5.2f ? d * .7f : 9.f, M + TIER); }
     { float r = len2(p.x - 3.62f - .06f * sinf(p.y * 1.7f), p.z - 3.7f), a = atan2f(p.x - 3.62f, 3.7f - p.z), R = .24f + .25f * sq(sat(1 - p.y / 1.1f)) + .22f * sq(sat((p.y - 1.9f) / 1.3f)); put(h, (r - R - paper(a * R, p.y, .12f, 5).out) * .75f, M + STALK); put(h, cone(p, V(3.0f, -.1f, 3.5f), V(4.3f, 3.6f, 3.8f), .026f, .026f), M + IRON); }
     if (VIS == 4) return h; }
   if (VIS & 1) { float x = p.x - CX0, z = p.z - CZ0, r = len2(x, z), an = atan2f(x, z), a = WR - r, u = an * WR;
@@ -53,7 +53,7 @@ static H map(v3 p) { H h = {99, 0};
     { int np; float nd = nectarPot(rotZ(p - V(-1.35f, .05f, 9.9f), -.3f), .17f, 3, np); put(h, nd, M + (np ? NECT : HATM)); }
   }
   return h; }
-static float shaftat(v3 p) { return .8f + .35f * ns(V(p.x * .8f, p.y * .8f, p.z * .5f)); }
+static float shaftat(v3 p) { float x = p.x + .46f * p.y, z = p.z - .10f * p.y; return .66f + .50f * ns(V(x * 1.5f, 1, z * 1.5f)) + .25f * ns(V(x * 4.f, 2, z * 4.f)); }      // streaks that run with the beam
 static const Lamp LAMPS[] = {
   {{4.7f, 1.1f, 10.4f}, {.86f, .82f, 1.0f}, 6.0f, 15, 1},                          // the beam, thrown back off her floor
   {{4.4f, 7.6f, 14.6f}, {.74f, .70f, .92f}, 3.2f, 13, 1},                          // and off the galleries it passes

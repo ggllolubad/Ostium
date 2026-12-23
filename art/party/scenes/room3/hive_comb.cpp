@@ -55,7 +55,7 @@ static H map(v3 p) { H h = {99, 0};
     for (int i = 0; i < 6; i++) { v3 c = V(-2.4f + 5.4f * h1(i, 1), .06f, 7.4f + 2.4f * h1(i, 2)); v3 q = rotY(p - c, h1(i, 3) * 6.f); put(h, len(q) > .4f ? len(q) - .25f : (ell(q, V(.095f, .042f, .042f)) + .005f * sinf(q.x * 160)) * .8f, M + LARVA); }
   }
   return h; }
-static float shaftat(v3 p) { return .75f + .4f * ns(V(p.x * .9f, p.y * .9f, p.z * .5f)); }
+static float shaftat(v3 p) { float x = p.x + .40f * p.y / .42f, z = p.z - p.y / .42f; return .70f + .45f * ns(V(x * 1.6f, 1, (p.y - .42f * p.z) * 1.6f)) + 0 * z; }
 static const Lamp LAMPS[] = {
   {{-1.55f, 3.0f, 15.6f}, {.88f, .86f, .98f}, 5.0f, 10, 1},                       // round the breach
   {{.9f, .7f, 9.2f}, {.90f, .84f, .86f}, 3.0f, 9, 1},                             // thrown up off the lit floor onto the tiers
@@ -64,7 +64,11 @@ static const Lamp LAMPS[] = {
 #define NLAMP 5
 static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; float x = p.x - CX0, z = p.z - CZ0, an = atan2f(x, z), u = an * WR; const v3 WM = V(1.05f, .94f, .80f);
   switch (s.id) {
-    case SKY_ID: { v3 d = -s.v; float el = d.y / len2(d.x, d.z), az = d.x / d.z; float n = fbm(V(az * 3.f, el * 8.f, 2), 5); s.al = mix3(hex(0x575268), hex(0xc6c0da), sat(.42f + .95f * n)); for (int i = 0; i < 6; i++) { float cx = -.235f + .034f * i + .016f * h1(i, 1), w = .007f + .008f * h1(i, 2), hh = .13f + .16f * h1(i, 3), t = el / hh; float wd = w * (powf(sat(1.02f - t), .8f) + .5f * expf(-sq((t - .35f) / .10f)) + .3f * expf(-sq((t - .66f) / .06f))); if (fabsf(az - cx) < wd && t < 1) s.al = mix3(hex(0x37323f), hex(0x645e76), h1(i, 7)) * (az < cx ? 1.15f : .9f); } s.sky = 1; break; }
+    case SKY_ID: { v3 d = -s.v; float el = d.y / len2(d.x, d.z), az = d.x / d.z; // the plain outside under the storm: a break of light low down, cloud rolling over it, other spires near and far with their iron
+      float n = fbm(V(az * 6.f + 2 * el, el * 13.f, 2), 5), n2 = fbm(V(az * 6.f + 2 * el + .10f, el * 13.f + .22f, 2), 5), k = el + .05f * n; v3 c = mix3(hex(0xf4ecf0), hex(0x8a80a4), ss(.045f, .125f, k)); c = mix3(c, hex(0x3f3950), ss(.11f, .20f, k)); c = c * (1 + 1.1f * sat((n2 - n) * 2.4f + .1f) - .25f * ss(.10f, .2f, k));
+      static const float S[][5] = {{-.163f, .092f, .0065f, 1, 0}, {-.112f, .105f, .0080f, 1, 1}, {-.060f, .098f, .0075f, 1, 2}, {-.143f, .172f, .0150f, 0, 3}, {-.080f, .142f, .0125f, 0, 4}}; s.ln = 0;
+      for (auto &q : S) { float t = el / q[1], x = az - q[0] - .04f * (el), R = q[2] * (powf(sat(1.02f - t), .75f) + .42f * expf(-sq((t - .38f) / .11f)) + .24f * expf(-sq((t - .68f) / .07f)) + .05f * ns(V(el * 160, q[4], 1))); float ir = fminf(fabsf(x) - .0009f, fmaxf(fabsf(el - q[1] * 1.10f) - .0009f, fabsf(x) - .0050f)); bool iron = t > .97f && t < 1.17f && ir < 0; if (fabsf(x) < R || iron) { float sd = x / fmaxf(R, 1e-4f); v3 dk = q[3] > .5f ? hex(0x6c6484) : hex(0x2e2936), lt = q[3] > .5f ? hex(0x9c92ae) : hex(0x6e6272); c = mix3(dk, lt, ss(.1f, .95f, sd + .25f * ns(V(x * 300, el * 220, 3)))); float rw = fr(el * 95 + .5f * ns(V(az * 200, el * 40, q[4]))); if (q[3] < .5f) { c = c * (.86f + .2f * rw); s.ln = .5f * ss(.14f, .03f, rw); } if (h1((int)floorf(el * 60), (int)q[4], 2) > .72f && len2((sd - .3f) * .8f, fr(el * 60) - .5f) < .24f) c = hex(0x17131b); if (iron) c = hex(0x211d28); } }
+      s.al = c * 1.12f; s.sky = 1; break; }
     case PAPER: paperSurf(s, paper(u, p.y, .30f, 7), u, p.y, .30f); s.al = s.al * WM; break;
     case STALK: { float a = id0 >= 2000 ? atan2f(p.x + 3.55f, 3.7f - p.z) * .42f : p.x * 2; paperSurf(s, paper(a, p.y, .13f, 3), a, p.y, .13f); s.al = s.al * WM; break; }
     case TIER: { if (id0 >= 2000) cellSurf(s, cells(p.x, p.z, .21f, 9), .21f, .5f); else if (id0 >= 1000) { v3 q = p - V(-1.75f, .16f, 8.4f); q = rotZ(rotX(rotY(q, .4f), -.42f), .16f); cellSurf(s, cells(q.x, q.z, .20f, 4), .20f, .6f); } else { int b = 0; float bd = 9; for (int k = 0; k < 3; k++) { bool un; float d = tierD(p, TI[k], k, un); if (fabsf(d) < bd) { bd = fabsf(d); b = k; } } cellSurf(s, cells(p.x - TI[b].x, p.z - TI[b].z, .235f, b), .235f, .45f); } s.al = s.al * WM; burned(s, strike(p.x - KX, p.z - KZ, 2.6f, 4) * (id0 < 1000)); break; }
@@ -73,7 +77,7 @@ static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; float x = p.
     case DARKH: { paperSurf(s, paper(u, p.y, .16f, 9), u, p.y, .16f); s.al = s.al * .55f; break; }
     case FLOORC: { float w = ns(V(p.x * .6f, 1, p.z * .6f)); cellSurf(s, cells(p.x + .10f * w, p.z, .27f, 8), .27f, 1.35f); float tr = trod(p); s.ln *= 1 - tr; float m = fbm(V(p.x * 1.3f, 2, p.z * 2.2f), 4); s.al = mix3(s.al, mix3(hex(0x3a3024), hex(0x7c6a4c), .5f + .8f * m), tr) * WM; if (tr > .8f && ns(V(p.x * .9f, 11, p.z * 1.6f)) > .60f) { s.al = mix3(hex(0x2c3414), hex(0x4a5e22), .5f + .8f * m); s.wet = 1; s.gl = 60; } if (s.wet < .5f) s.wet = .3f; break; }
     case IRON: blackIron(s, .6f); burned(s, .5f * ss(.2f, .6f, ns(p * 3.f))); break;
-    case HOST: { float n = fbm(p * V(3, 6, 3), 3); s.al = mix3(hex(0x7c7460), hex(0xb8ae92), .5f + .6f * n); float g = ss(-.1f, .35f, ns(p * V(2.2f, 1.6f, 2.2f))); s.al = mix3(s.al, hex(0x86a844), .4f * g); s.gv = V(.045f, .10f, .01f) * g; float l = fr(p.y * 12 + 1.2f * ns(p * 3.f)); s.ln = .45f * ss(.12f, .04f, fminf(l, 1 - l)); s.wet = .4f; break; }
+    case HOST: { woundSurf(s, hex(0x7c7460), hex(0xb8ae92)); float g = ss(-.1f, .35f, ns(p * V(2.2f, 1.6f, 2.2f))); s.al = mix3(s.al, hex(0x86a844), .4f * g); s.gv = V(.045f, .10f, .01f) * g; break; }
     case CHIT: chitin(s); break;
     case NECT: s.al = mix3(hex(0x4c7c20), hex(0x9ed44c), .5f + .5f * ns(p * 6.f)); s.gv = V(.06f, .16f, .01f); s.wet = 1; s.gl = 70; break;
     case WOODM: woodSurf(s, p.x, p.y, hex(0x43362a), hex(0x71604c), 0); break;
