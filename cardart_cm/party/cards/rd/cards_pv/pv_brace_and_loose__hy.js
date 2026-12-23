@@ -26,7 +26,7 @@ module.exports = () => {
   for (const [d, dy, k] of [[18, 10, 5], [40, -6, 4], [62, 14, 3.4], [30, 26, 4], [84, 4, 2.8]]) P.bloodDrop(C, [exA[0] + u[0] * d, exA[1] + dy], k);
   // him, the headstone under the fore-end, the bow laid on it
   { const a = R0.J('foot_f'), b = R0.J('foot_n'); for (const q of [a, b]) C.raw(`<ellipse cx="${f(q[0])}" cy="${f(Math.max(a[1], b[1]) + 14)}" rx="50" ry="8" fill="#000" opacity="0.55" filter="url(#soft)"/>`); }
-  void en2; { const top = X0.P(2.62, -13, 6); A.headstone(C, [top[0], 598], 112, 598 - top[1] + 2, { seed: 19, kind: 1, side: 1, col: [118, 110, 94], lit }); } R0.put();
+  void en2; R0.put(); { const top = X0.P(2.62, -13, 6); A.headstone(C, [top[0], 598], 112, 598 - top[1] + 2, { seed: 19, kind: 1, side: 1, col: [118, 110, 94], lit }); } G.bowman(C, base, { ...o, only: 'upper', glow: 0 }, { deg: 9, cant: 40, span: 1.2, gf: 1.95 }).put();
 
   return C.svg();
 };

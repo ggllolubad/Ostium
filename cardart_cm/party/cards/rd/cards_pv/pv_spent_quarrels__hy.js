@@ -1,66 +1,14 @@
 'use strict';
-// Spent Quarrels. Close crop on his hip, no foe. Chain: the Pursuivant (cropped: chest to thighs) draws a bolt from the
-// quiver at his right hip with his near fist -> the quiver holds a motley sheaf of bolts he has gathered back off the
-// floor, heads up: a broad barbed head, a needle bodkin, a plain iron head, a bent shaft, one mended with a thick twine
-// whipping -> the one in his fist comes out re-fletched: one vane of leather, one of grey goose feather, one cut from a
-// scrap of written parchment, its binding new red thread (Shot: every spent bolt comes back).
-// 3D: the quiver hangs at his near hip (the rig's own quiver, measured at figure [262, 455] for its mouth), redrawn here
-// larger over it as a leather case with a stitched seam, a rim of hardened leather at the mouth and a strap to the belt;
-// the bolts lean in it at different angles, heads up. The drawn bolt runs up out of the mouth through his fist.
-// Anchors: the quiver's mouth from the rig point; the near fist solved onto a point a bolt's half-length above the
-// mouth; the drawn bolt on the line from the mouth to the fist, the fist redrawn over its shaft.
-// Layers: figure (bow hidden) -> quiver back rim and inside -> bolts in it -> quiver body (over their lower ends) ->
-// front rim -> the drawn bolt -> the fist over it.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), AL = require('../parts_al'), { hy, f, INK } = K;
+// Spent Quarrels (redrawn 2026-12-22). A trodden lane after a fight, the rain just over. Close on him from chin to thigh, facing right: he has been up and down the lane picking up what he shot -> in his near fist a bunch of quarrels that have done their work, heads up: one blunted on iron, one crusted with blood, one cloven from the tail, one snapped short -> his quiver hangs all but empty at his hip; more of them still stand in the mud behind.
+// 3D: the fist is before his breast, the shafts pass through it, each whole on both sides. Layers: lane, fence -> him -> quiver, one broken shaft in it -> near arm -> quarrels -> fist.
+const K = require('../r2kit'), A = require('../parts_pv'), G = require('../parts_pv4'), V = require('../parts_pv5'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_spent_quarrels', { land: [860, 120] });
-  P.inkDefs(C);
-  // closer: everything built at scale 1.7, then the layer enlarged 1.45 about the quiver's mouth
-  const Z = 1.45, ZT = [500, 420]; C.raw(`<g transform="translate(${f(ZT[0] - 430 * Z)},${f(ZT[1] - 372 * Z)}) scale(${Z})">`);
-  const s = 1.7, mouth = [430, 372], at = [mouth[0] - (262 - 318) * s, mouth[1] - (455 - 486) * s], o = { at, scale: s, hide: ['crossbow', 'upperarm_f', 'forearm_f', 'hand_f'] };   // the far arm is behind his body on the far side
-  const R0 = A.hero(C, {}, o);
-  const pull = [mouth[0] + 96, mouth[1] - 118];   // up and out to his right, the bolt half drawn on a slant
-  const rn = A.reach(C, {}, 'n', pull, o, { ua: [-180, 180, 4], fa: [-150, 20, 4] });
-  const R = A.hero(C, rn.pose, o); R.put();
-  const fist = R.fist('n');
-  // ---- the quiver: a stiff leather case hanging from the belt, its mouth an ellipse (seen a little from above)
-  const qw = 52, qe = 0.34, axis = [-0.12, 1], al = Math.hypot(...axis), ax = [axis[0] / al, axis[1] / al], bot = [mouth[0] + ax[0] * 300, mouth[1] + ax[1] * 300];
-  const ring = (c, w) => Array.from({ length: 32 }, (_, i) => { const t = i / 32 * Math.PI * 2; return [c[0] + Math.cos(t) * w, c[1] + Math.sin(t) * w * qe]; });
-  const Dp = (pp, z = true) => 'M' + pp.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (z ? 'Z' : '');
-  C.raw(`<path d="${Dp(ring(mouth, qw))}" fill="#120a06" stroke="${INK}" stroke-width="3"/>`);
-  // ---- the bolts in it, heads up, each different (back ones first)
-  const bolts = [
-    { dx: -22, ang: -98, L: 230, head: 'broad', w: 12, up: 150, shaft: '#9a7a4e' },
-    { dx: 40, ang: -66, L: 230, head: 'iron', w: 12, up: 130, shaft: '#7a6040', bent: 1 },
-    { dx: -6, ang: -92, L: 230, head: 'silver', w: 10, up: 132, shaft: '#a8824e' },
-    { dx: -50, ang: -114, L: 230, head: 'iron', w: 13, up: 96, shaft: '#8a6a44', twine: 1 },
-  ];
-  for (const b of bolts) { const base = [mouth[0] + b.dx, mouth[1] + 4], r = b.ang * Math.PI / 180, d = [Math.cos(r), Math.sin(r)];
-    let tip = [base[0] + d[0] * b.up, base[1] + d[1] * b.up];
-    if (b.bent) { const mid = [base[0] + d[0] * b.up * 0.5, base[1] + d[1] * b.up * 0.5], r2 = (b.ang + 24) * Math.PI / 180, d2 = [Math.cos(r2), Math.sin(r2)]; tip = [mid[0] + d2[0] * b.up * 0.5, mid[1] + d2[1] * b.up * 0.5];
-      A.bolt(C, mid, d, b.L, { head: 'iron', w: b.w, keep: [b.L * 0.2, b.L * 0.2 + b.up * 0.5], shaft: b.shaft });
-      A.bolt(C, tip, d2, b.L, { head: b.head, w: b.w, keep: [0, b.up * 0.5 + 2], shaft: b.shaft });
-      C.raw(`<circle cx="${f(mid[0])}" cy="${f(mid[1])}" r="5" fill="${b.shaft}" stroke="${INK}" stroke-width="1.6"/>`); }
-    else A.bolt(C, tip, d, b.L, { head: b.head, w: b.w, keep: [0, b.up], shaft: b.shaft });
-    if (b.twine) for (let k = 0; k < 7; k++) { const p = [base[0] + d[0] * (b.up * 0.4 + k * 4), base[1] + d[1] * (b.up * 0.4 + k * 4)]; C.raw(`<path d="M${f(p[0] - 8)},${f(p[1] + 3)}L${f(p[0] + 8)},${f(p[1] - 3)}" stroke="#2e2416" stroke-width="5" stroke-linecap="round"/><path d="M${f(p[0] - 7)},${f(p[1] + 2.4)}L${f(p[0] + 7)},${f(p[1] - 2.8)}" stroke="#cbbd98" stroke-width="3" stroke-linecap="round"/>`); }
-    // mud caked on the lower shaft of the broadhead
-    if (b.head === 'broad') { const p = [base[0] + d[0] * 24, base[1] + d[1] * 24]; C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="9" ry="14" fill="#3a2a1a" stroke="${INK}" stroke-width="1.4"/><ellipse cx="${f(p[0] + 2)}" cy="${f(p[1] - 4)}" rx="3" ry="4" fill="#6a5034"/>`); } }
-  // ---- the quiver's body over their lower ends: a leather tube, shaded round, a stitched seam, wear on its edge
-  AL.tube(C, [mouth, A.lerp2(mouth, bot, 0.5), bot], qw * 2, qw * 1.84, { col: '#5a3a24', dark: '#1e1208', lite: '#a07650', spec: '#d8b08a', lx: 1, w: 3, open: true });
-  { const sm = [mouth[0] + qw * 0.55, mouth[1] + 8], se = [bot[0] + qw * 0.5, bot[1]]; C.raw(`<path d="M${f(sm[0])},${f(sm[1])}L${f(se[0])},${f(se[1])}" stroke="#1a0e06" stroke-width="2.2"/>`);
-    for (let i = 1; i < 22; i++) { const p = A.lerp2(sm, se, i / 22); C.raw(`<path d="M${f(p[0] - 4)},${f(p[1] - 2)}L${f(p[0] + 4)},${f(p[1] + 2)}" stroke="#c8a878" stroke-width="1.4" opacity="0.8"/>`); } }
-  // the mouth's rim: a band of hardened leather, its front half over the bolts, lit along its top
-  { const rr = ring(mouth, qw), front = rr.slice(0, 17); C.raw(`<path d="${Dp(front, false)}" stroke="${INK}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="${Dp(front, false)}" stroke="#6a4a30" stroke-width="10" fill="none" stroke-linecap="round"/><path d="${Dp(front.map(p => [p[0], p[1] - 3]), false)}" stroke="#c8a07a" stroke-width="2" fill="none" opacity="0.8"/>`); }
-  // ---- the drawn bolt: from inside the mouth up through his fist, its head above the fist; re-fletched with three
-  // mismatched vanes just clearing the rim, a new red binding
-  const d0 = [fist[0] - mouth[0] - 6, fist[1] - mouth[1]], dl = Math.hypot(...d0), du = [d0[0] / dl, d0[1] / dl], nn = [-du[1], du[0]];
-  const Lb = 1.9 * 101.28 * s * 0.72, tail = [mouth[0] + 6 + du[0] * 26, mouth[1] + du[1] * 26], tip = [tail[0] + du[0] * Lb, tail[1] + du[1] * Lb];
-  // re-fletched with two mismatched vanes (dark leather and a scrap of written parchment), its binding new red thread
-  A.bolt(C, tip, du, Lb, { head: 'iron', w: 14, halo: 3, vane: ['#5a3a22', '#eadfc0'], shaft: '#b8925c' });
-  { const v = [tail[0] + du[0] * 34 + nn[0] * 14, tail[1] + du[1] * 34 + nn[1] * 14]; for (let i = 0; i < 3; i++) { const q = [v[0] + du[0] * i * 9, v[1] + du[1] * i * 9]; C.raw(`<path d="M${f(q[0])},${f(q[1])}L${f(q[0] + nn[0] * 8 + du[0] * 6)},${f(q[1] + nn[1] * 8 + du[1] * 6)}" stroke="#3a2a1a" stroke-width="1.6"/>`); } }
-  { const p = [tail[0] + du[0] * Lb * 0.42, tail[1] + du[1] * Lb * 0.42]; for (const k of [0, 6, 12]) { const q = [p[0] + du[0] * k, p[1] + du[1] * k]; C.raw(`<path d="M${f(q[0] - nn[0] * 9)},${f(q[1] - nn[1] * 9)}L${f(q[0] + nn[0] * 9)},${f(q[1] + nn[1] * 9)}" stroke="#4a0a06" stroke-width="5.5"/><path d="M${f(q[0] - nn[0] * 8)},${f(q[1] - nn[1] * 8)}L${f(q[0] + nn[0] * 8)},${f(q[1] + nn[1] * 8)}" stroke="#c8301e" stroke-width="3.4"/>`); } }
-  R.over(['hand_n']);
-  C.raw('</g>');
-  A.log('pv_spent_quarrels', `rn ${rn.d.toFixed(1)} fist ${fist.map(Math.round)} head ${R.bbox('head').map(Math.round)}`);
+  const C = hy.card('pv_spent_quarrels', { land: [700, 260] }), s = 2.2, lit = '#ffe0a8'; V.wetLane(C);
+  const g = [664, 318], mouth = [330, 402], bunch = () => { V.spoilt(C, [g[0] - 30, g[1] + 4], -112, 190, 170, 17, 'split', { vane: null, seed: 4 }); V.spoilt(C, [g[0] - 10, g[1]], -97, 118, 176, 17, 'snapped', { vane: 'torn', seed: 6, shaft: '#8a6a44' }); V.spoilt(C, [g[0] + 14, g[1] + 2], -80, 204, 168, 17, 'blunt', { vane: 'one', seed: 8 }); V.spoilt(C, [g[0] + 34, g[1] + 6], -62, 196, 160, 17, 'bloody', { vane: 'torn', seed: 11, shaft: '#94703f' }); };
+  const quiver = () => { const qw = 56, ring = Array.from({ length: 32 }, (_, i) => { const t = i / 32 * Math.PI * 2; return [mouth[0] + Math.cos(t) * qw, mouth[1] + Math.sin(t) * qw * 0.34]; }), bot = [mouth[0] - 34, mouth[1] + 320]; C.raw(`<path d="${G.PLc(ring)}" fill="#120a06" stroke="${INK}" stroke-width="5"/>`); V.spoilt(C, [mouth[0] + 10, mouth[1] + 4], -72, 84, 40, 14, 'snapped', { vane: null, seed: 13, shaft: '#8a6a44' });
+    { const T = (t, o) => { const m = A.lerp2(mouth, bot, t); return [m[0] + o, m[1]]; }, w = qw * 0.93, id = 'qv' + C.id_(); C.def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${mouth[0] - qw}" y1="${mouth[1]}" x2="${mouth[0] + qw}" y2="${mouth[1] + 12}"><stop offset="0" stop-color="#1a0e07"/><stop offset="0.3" stop-color="#4a2e1c"/><stop offset="0.68" stop-color="#94683f"/><stop offset="0.84" stop-color="#6a4628"/><stop offset="1" stop-color="#2a180d"/></linearGradient>`); C.raw(`<path d="${K.smooth([T(0, -qw), T(0.3, -w - 1), T(0.7, -w + 3), T(1, -w), T(1, w), T(0.7, w), T(0.3, w - 2), T(0, qw)], true, 0.3)}" fill="url(#${id})" stroke="${INK}" stroke-width="5"/>`); for (const [t, a, b] of [[0.2, -40, -6], [0.27, -20, 18], [0.36, -44, -14]]) C.raw(`<path d="M${T(t, a).map(f)}Q${T(t + 0.02, (a + b) / 2).map(f)} ${T(t - 0.01, b).map(f)}" stroke="#1a0e07" stroke-width="3" fill="none" opacity="0.7" stroke-linecap="round"/>`); } const fr = ring.slice(0, 17), D = q => G.PLc(q, false); C.raw(`<path d="${D(fr)}" stroke="${INK}" stroke-width="22" fill="none" stroke-linecap="round"/><path d="${D(fr)}" stroke="#6a4a30" stroke-width="14" fill="none" stroke-linecap="round"/><path d="${D(fr.map(p => [p[0], p[1] - 4]))}" stroke="#d8b08a" stroke-width="3" fill="none" opacity="0.8"/>`);
+    for (let i = 1; i < 12; i++) { const p = A.lerp2([mouth[0] + 30, mouth[1] + 30], [bot[0] + 28, bot[1]], i / 12); C.raw(`<path d="M${f(p[0] - 6)},${f(p[1] - 3)}L${f(p[0] + 6)},${f(p[1] + 3)}" stroke="#c8a878" stroke-width="2.4" opacity="0.8"/>`); } };
+  G.man(C, { torso: 2 }, { at: [466, 520], scale: s, ink: 1.2, lit: { dx: -5, dy: 4, rim: lit } }, { n: { to: g, hand: 'fist', grip: -88 }, f: { to: [540, 470], hand: 'none' },
+    mid: H => { H.card(quiver); H.arm('n'); }, top: H => { H.fore('n'); H.back('n'); H.card(bunch); H.hand('n'); } }).put();
   return C.svg();
 };

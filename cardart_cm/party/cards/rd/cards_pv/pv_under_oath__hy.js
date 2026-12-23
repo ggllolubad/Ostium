@@ -15,8 +15,8 @@ module.exports = () => {
   // the light under the hand
   const hc = B(1, 0.12, 0.5); PV.halo(C, hc, 130, 0.9, '#ffd070'); PV.halo(C, hc, 90, 1, '#fffbe0');
   V.oneFire(C, [486, 506], [690, 508], 104, { seed: 8, lean: 0.16 });
-  Z.bareArm(C, [288, 372], [300, 530], [466, 516], 0.74, { rim: '#f8d8a0' }); V.splayHand(C, [484, 518], -1, 1.0, { rim: '#ffd890', sq: 0.62 });
-  PV.steamJet(C, [[430, 470], [410, 400], [440, 320], [420, 230]], 12, 34, { op: 0.75, col: '#8c847c', cool: '#4c4640', hot: '#ffb060', seed: 6, licks: [[0.4, 60, 30]] });
+  V.foeReach(C, [262, 350], [306, 524], [470, 518], 1.0); V.splayHand(C, [484, 518], -1, 1.0, { rim: '#ffd890', sq: 0.62 });
+  PV.steamJet(C, [[560, 424], [520, 374], [494, 306], [474, 206]], 10, 32, { op: 0.8, col: '#8c847c', cool: '#4c4640', hot: '#ffb060', seed: 6, licks: [[0.4, 60, 30]] });
   G.clip(C, 'M-20,447L420,447L420,300L625,330L660,372L700,447H1140V640H-20Z', () => G.man(C, pose, Object.assign({}, o, { only: 'arms', glow: 0 }), arms()).put());
   return C.svg();
 };

@@ -10,3 +10,4 @@
 - rig.js: R.top / R.only / hide with 'head' take 'plait' along; the plait also hangs plumb when the whole figure is turned (rot).
 - Look again at every card that shows her; drink_deep loses the end of the plait. Spite is drawn by hand and keeps the old face.
 - dirAC2.js also feeds the game's rig export: do not re-export assets/art/rigs_li/hexweaver until `plait` has motion. Her three paths still have the old head.
+- The trial cards (blood_offering, old_wounds; helpers in party/cards/rd/parts_hxt.js, already in place) need these files first; blood_offering uses `drained`.

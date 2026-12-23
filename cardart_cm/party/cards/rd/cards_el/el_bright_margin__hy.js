@@ -26,7 +26,7 @@ module.exports = (course = 'fire') => {
   tendril(C, c4[1], [[700, 404], [752, 420], [796, 440], [836, 446], [862, 420], [868, 384]], 4.6, { seed: 7 });
   tendril(C, c4[0], [[832, 540], [866, 510], [890, 462], [868, 420], [898, 376], [880, 336], [896, 316]], 5.4, { seed: 9, leaf: 13, curl: -1 });
   for (const [k, p, R, s] of [[3, [756, 482], 15, 4], [2, [808, 474], 17, 6], [1, [858, 424], 20, 3], [0, [886, 350], 27, 5]]) { if (c4[k] === 'water' || c4[k] === 'toxin') V3.soaked(C, M, c4[k], AF, [p[0], p[1] - 2], R * 1.05, { seed: s }); else { E6.take6(C, c4[k], AF, { c: [p[0], p[1] + R * 0.5], r: R }, { seed: s }); E6.hit6(C, c4[k], p, c4[k] === 'lightning' ? R * 0.62 : R, { dir: [0.4, -1], seed: s, avoid: F.keep(40) }); } }
-  for (const [w, o] of [[6, 0.35], [2.6, 0.95]]) C.raw(`<path d="${smooth([[853, 326], [838, 380], [822, 436], [784, 452], [744, 459]], false)}" stroke="${mix(cl, '#ffffff', 0.3)}" stroke-width="${w}" fill="none" stroke-linecap="round" opacity="${o}"/>`);
+  for (const [w, o] of [[6, 0.35], [2.6, 0.95]]) C.raw(`<path d="${smooth([[858, 326], [844, 380], [829, 440], [788, 455], [746, 461]], false)}" stroke="${mix(cl, '#ffffff', 0.3)}" stroke-width="${w}" fill="none" stroke-linecap="round" opacity="${o}"/>`);
   F.eyes();
   // his finger on the edge of the page
   const H = E4.handPoint(C, wr1, pg, hk, { course }), Sl = E6.sleeve6(C, m.el_n, wr1, pg, 30 * hk, {}); m.top('n', ['sleeve']); Sl.back(); H.draw(); Sl.front(); m.top('n', ['sleeve']);

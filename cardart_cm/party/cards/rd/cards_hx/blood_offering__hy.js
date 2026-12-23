@@ -1,51 +1,33 @@
 'use strict';
-// Blood Offering. Chain: the Hexweaver kneels on the floor before the silver chalice, head bowed -> she has opened her
-// near forearm with her iron pin (it is still in her far fist, its point red, the fist braced on her raised knee) -> she
-// holds the cut arm out straight and down over the cup -> her blood runs down the forearm, over the fist, and falls in
-// one thin stream -> into the chalice, already
-// brimming with what she has given before: the offering (Lose 3 HP; next round, +1 vigour; Exhaust).
-// Anchor: the chalice's traced blood surface (trace/hx__blood_offering.json: bloodE). The chalice stands on the floor (its
-// traced foot on the floor line); her near fist is solved to hang straight over the surface's middle (of the bends that
-// reach it, the straightest arm); the far fist is solved onto her raised knee (the rig's knee
-// joint); the cut runs along
-// the forearm's measured lower edge (X.forearm); the stream falls from the fist's underside to the surface.
-// Layers: floor shadow -> hero -> chalice (in front of her far shin; the near fist is clear above its rim) -> cut, runs -> stream ->
-// ripple and splash on the surface.
-const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_hx'), CK = require('../../card_kit'), { hy, f } = K;
+// Blood Offering (new picture 2026-12-22). A long barrow on a moor just after sunset. She has come from a fight with a foe's arrow broken off short in her shoulder; she kneels and lets that wound pay: the blood runs down her bare arm, over the hand, off her fingers -> into the great silver cup, brim full; what spills over, the roots at its foot take. The arrow's feathered half lies in the grass.
+// She makes no wound and holds no blade. Anchor: fingers and the cup's mouth. Layers: moor, barrow -> her -> her far hand on her knee -> roots, cup -> her bare near arm, stump, blood -> drops.
+const K = require('../r2kit'), U = require('../parts_du2'), H = require('../parts_hx3'), J = require('../parts_hx4'), L6 = require('../parts_hx6'), E6 = require('../parts_el6'), Z = require('../parts_hxt'), Y = require('../parts_x2'), N = require('../parts_hxu'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('blood_offering', { land: [560, 420] }); P.inkDefs(C);
-  const floor = 594, sc = 1.52, o = { at: [370, floor - 115 * sc], scale: sc, rot: 0, hide: ['poppet', 'pin'] };
-  const base = { thigh_n: -6, shin_n: 80, thigh_f: -58, shin_f: 44, torso: 18, head: 2 };
-  // the chalice: on the floor, its blood surface the anchor
-  const id = 'blood_offering', T = X.feats(id), cs = 0.19, Fx = o.at[0] + 200 * sc;
-  const footC = [(T.points.footL[0] + T.points.footR[0]) / 2, (T.points.footL[1] + T.points.footR[1]) / 2];
-  const ch = X.pinPlan(id, footC, [Fx, floor], 0, cs), surf = X.region(ch, 'bloodE'), sc0 = X.centroid(surf);
-  // her near fist straight over the surface; her far fist on the middle of the near upper arm
-  const straight = R => { const s0 = R.J('upperarm_n'), e = R.J('forearm_n'), w = R.J('hand_n'); return Math.abs(Math.atan2(e[1] - s0[1], e[0] - s0[0]) - Math.atan2(w[1] - e[1], w[0] - e[0])); };   // the arm held out straight
-  const near = X.reachPick(base, o, 'n', [sc0[0] + 2, sc0[1] - 50], straight, { tol: 4 });
-  // her far fist braced on her raised knee
-  const knee = X.probe(near.pose, o).J('shin_f');
-  const far = X.reachPick(near.pose, o, 'f', [knee[0] - 2, knee[1] + 8], R => R.J('forearm_f')[0], { tol: 4 }), pose = far.pose;   // the elbow kept back, by her side
-  const R0 = X.probe(pose, o), Fn = X.fist(R0, 'n'), Ff = X.fist(R0, 'f');
-  // the floor: a soft shadow under her knee, foot and the chalice
-  P.ground(C, o.at[0], 160 * sc, floor + 4, 0.5); P.ground(C, Fx, 84, floor + 2, 0.45);
-  X.draw(C, pose, o);
-  ch.put(C);
-  X.draw(C, pose, o, { only: ['hand_f'] });
-  // the cut along the forearm's lower edge, and the blood from it running down to the fist
-  const A = X.forearm(R0, 'n');
-  // (the joint line runs near the limb's lower edge, so the middle of the forearm is taken between its two real edges)
-  const mid = (t, k = 0.5) => X.lerp(A.bot(t, 1), A.top(t, 1), k);
-  X.gash(C, [mid(0.2, 0.5), mid(0.4, 0.46), mid(0.62, 0.48)], 6 * sc);
-  X.bloodRun(C, [mid(0.48, 0.4), mid(0.56, 0.15), A.bot(0.72, 0.95), A.bot(0.92, 0.95)], 7, 5, { bead: false });
-  X.bloodRun(C, [mid(0.3, 0.42), mid(0.33, 0.1), A.bot(0.36, 1.1)], 5, 3.6, { bead: true });
-  // the stream: off the underside of the fist, thinning, into the middle of the surface
-  const s0 = [Fn[0] + 2, Fn[1] + 16 * sc], s1 = [sc0[0] + 3, sc0[1] - 2];
-  X.bloodRun(C, [s0, X.lerp(s0, s1, 0.45), X.lerp(s0, s1, 0.8), s1], 5.5, 2.6, { bead: false });
-  // where it lands: rings in the surface (its own ellipse, drawn small) and a crown of drops
-  const ring = k => surf.map(q => [s1[0] + (q[0] - sc0[0]) * k, s1[1] + (q[1] - sc0[1]) * k]);
-  C.raw(`<path d="${X.D(ring(0.42), true)}" fill="none" stroke="#b8382a" stroke-width="2" opacity="0.7"/><path d="${X.D(ring(0.22), true)}" fill="none" stroke="#e07060" stroke-width="1.6" opacity="0.8"/>`);
-  for (const [dx, dy, r] of [[-14, -10, 2.6], [12, -12, 2.2], [3, -19, 1.7]]) C.raw(`<circle cx="${f(s1[0] + dx)}" cy="${f(s1[1] + dy)}" r="${r}" fill="#7a0e08" stroke="#240302" stroke-width="0.9"/><circle cx="${f(s1[0] + dx - r * 0.3)}" cy="${f(s1[1] + dy - r * 0.3)}" r="${f(r * 0.3)}" fill="#f4d8d0" opacity="0.8"/>`);
-  if (process.env.HXDBG) console.warn('  HY blood_offering: ' + ['near', near.a, near.b, near.d.toFixed(1), 'far', far.a, far.b, far.d.toFixed(1), 'Fn', Fn.map(Math.round), 'Ff', Ff.map(Math.round), 'surf', sc0.map(Math.round), 'knee', knee.map(Math.round)].join(' '));
+  const C = hy.card('blood_offering', { land: [620, 430] }), lit = '#ffd0a0'; Z.barrowDusk(C);
+  const s = 1.36, fl = 574, o = { at: [290, fl - 118 * s], scale: s, hide: ['pin', 'poppet', 'upperarm_n', 'forearm_n', 'hand_n', 'hand_f'] }, pose = { drained: true, torso: 12, head: 6, thigh_n: -6, shin_n: 80, thigh_f: -58, shin_f: 44, skirt: 10 };
+  const R0 = U.fit(C, 'hexweaver', Object.assign({}, pose), o, {}), kn = R0.J('shin_f'), R = U.fit(C, 'hexweaver', Object.assign({}, pose), o, { f: [kn[0] - 30, kn[1] + 6] });
+  U.feetShadow(C, [150, 480], fl + 12, 1.1); J.litClean(C, R, { dx: -6, dy: 4, rim: lit }); L6.clean(C, () => R.top(['forearm_f'])); { const w2 = R.J('hand_f'); J.plain(C, () => E6.hand6(C, w2, 38, 0.44, { sk: J.SK || '#b8967a', light: 0, side: 1, fg: { thumb: { d: -40, b: [20] }, index: { d: -8, b: [26, 24] }, middle: { d: 0, b: [28, 24] }, ring: { d: 8, b: [28, 22] }, little: { d: 18, b: [26, 20] } } }).draw()); J.wristRag2(C, w2, 20, 17); }
+  const sh = R.J('upperarm_n'), el = [sh[0] + 96, sh[1] + 104], wr = [594, 326], arm = Z.bareArm(C, R, s, sh, el, wr, { sleeve: 0.56 });
+  Y.grass(C, [[90, 540, fl + 22, fl + 26, 60, 22]], { lit: '#e0b880', dark: '#14160c', mid: '#5c6038' });
+  const hit = 0.42, cx = 664, W = 98, cup = Z.offerCup(C, [cx, 468], W, 590, { q: hit });
+  Z.trickle(C, [[cx + W * 0.62, 486], [cx + W * 0.7, 506], [cx + W * 0.56, 526], [cx + W * 0.34, 536]], 6, 7, { bead: true });
+  // her arm: bare from the torn sleeve down, the hand hanging from the wrist
+  J.litClean(C, { draw() { arm.put(); } }, { dx: -2, dy: 3, rim: '#d8a880' });
+  let h; J.plain(C, () => { h = E6.hand6(C, wr, 62, 0.56, { sk: J.SK || '#b8967a', light: 0, side: 1, fg: { thumb: { d: -34, b: [22] }, index: { d: -8, b: [12, 12] }, middle: { d: 0, b: [12, 14] }, ring: { d: 7, b: [14, 14] }, little: { d: 15, b: [16, 14] } } }); h.draw(); });
+  // the wound: a foe's arrow, broken off; the blood finds its own ways down
+  const q = arm.at, T = i => h.tips[i], p = q(0.3, -0.12); Z.soaked(C, p, 23, 5); Z.arrowStump(C, p, 158, 72, 1.25);
+  // it keeps to the arm's underside, as water would, but unevenly: it gathers at the elbow and drips there, runs on thin, swells, breaks off for a hand's breadth, starts again
+  Z.trickle(C, [q(0.36, 0.1), q(0.46, 0.36), q(0.6, 0.3), q(0.74, 0.62), q(0.88, 0.72), q(0.99, 0.9)], 7, 3);
+  N.unevenRun(C, [q(0.94, 0.74), q(1.04, 0.86), q(1.14, 0.62), q(1.24, 0.72), q(1.36, 0.92), q(1.44, 0.84)], [[0, 6], [0.2, 9.5], [0.5, 3.4], [0.8, 6.4], [1, 3]], 4);
+  N.unevenRun(C, [q(1.36, 0.3), q(1.45, 0.38), q(1.54, 0.64)], [[0, 2.4], [0.6, 3.6], [1, 2]], 6);
+  N.unevenRun(C, [q(1.52, 0.7), q(1.63, 0.5), q(1.74, 0.82), q(1.88, 0.66), h.P(-6, 22), h.P(16, 20)], [[0, 2.2], [0.3, 7.6], [0.55, 3.6], [0.8, 5.4], [1, 5]], 7);
+  Z.trickle(C, [h.P(6, 22), h.P(24, 16), h.P(46, 4), h.P(84, 2), h.P(112, -6), h.P(142, -8), T(2)], 5.6, 3);
+  Z.trickle(C, [q(0.36, -0.24), q(0.5, -0.12), q(0.6, -0.3), q(0.76, 0.02), q(0.86, 0.34), q(0.94, 0.66)], 4.4, 8); Z.trickle(C, [h.P(30, 14), h.P(54, 28), h.P(92, 22), h.P(120, 20), T(3)], 4.2, 5);
+  { const b = q(1.0, 0.92); Z.trickle(C, [[b[0], b[1] - 3], [b[0] + 1, b[1] + 8], [b[0], b[1] + 19]], 6, 50, { bead: true }); H.bloodDrop(C, [b[0], b[1] + 46], 4); H.bloodDrop(C, [b[0] + 1, b[1] + 82], 3.2); }
+  // off the fingers into the cup
+  const t = T(2), y = cup.hit[1]; H.bloodDrop(C, [t[0] + 1, t[1] + 12], 4.4); H.bloodDrop(C, [t[0], t[1] + 30], 3.4); const t3 = T(3); H.bloodDrop(C, [t3[0], t3[1] + 14], 4.2);
+  for (const [x, y, z] of [[cx + W * 0.36, 556, 3.6], [cx + W * 0.34, 578, 3]]) H.bloodDrop(C, [x, y], z);
+  Z.arrowEnd(C, [930, 566], -9, 132, 1.1);
+  Y.grass(C, [[560, 780, 596, 600, 26, 17], [860, 1000, 584, 588, 22, 16]], { lit: '#e0b880', dark: '#14160c', mid: '#5c6038', seed: 9 }); Z.redGrass(C, cx + W * 0.42, 602, 54); if (process.env.HXDBG) console.warn('HY tips', T(2), T(3), 'hit', cup.hit);
   return C.svg();
 };

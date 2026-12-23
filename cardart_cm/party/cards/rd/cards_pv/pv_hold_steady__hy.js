@@ -2,7 +2,7 @@
 // Hold Steady (redrawn 2026-12-22). A breach battered in a town wall, roofs burning beyond. His pavise stands propped in the gap with its back to us -> in its lee he has set the bow on its nose, his boot in the stirrup, one hand round the top of the stock
 // -> the goat's-foot lever's claws are over the string, his other hand hauls its handle up and in: the string is on its way to the nut.
 // 3D: he faces left, toward the breach; the bow stands before him, its string side away from him. Layers: breach -> pavise -> him -> bow, lever -> fists.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), U = require('../parts_du2'), G = require('../parts_pv4'), Z = require('../parts_pv3'), { hy, f, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), U = require('../parts_du2'), G = require('../parts_pv4'), Z = require('../parts_pv3'), V = require('../parts_pv5'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_hold_steady', { land: [330, 200] }), floorY = 586; P.inkDefs(C); G.breach(C, { gap: [70, 930], L: [390, 320] }); G.soft(C, 220, floorY + 10, 230, 16, 0.75);
   // ---- the pavise, back to us
@@ -34,9 +34,10 @@ module.exports = () => {
     A.fbar(C, pts, 14, { pal: { base: '#4a2e1a', dark: '#1a0e06', lite: '#8a6040', edge: '#b08860' }, t: 4 });
     for (const p of [pts[0], pts[16]]) A.rivet(C, p, 6, '#8a7a5a'); }
   // ---- him, the bow, the lever
-  const s = 0.86, X = G.bow(C, { butt: [604, 268], dir: [-0.02, 1] }, { s: 0.86, cant: 58, draw: 0.5, span: 1.22, stirrup: 1.2 }), t = X.tread(0, 0.6), at = [778, 330], h = [508, 262]; for (const [x, w] of [[t[0] + 14, 92], [856, 84]]) G.soft(C, x, 578, w, 11, 0.7);
-  const F = U.fit(C, 'pursuivant', { torso: 24, head: 12 }, { at, scale: s, rot: 0, mirror: true }, { feet: { f: [t[0] + 30, 552], n: [862, 552] } });
+  const s = 0.86, X = G.bow(C, { butt: [604, 268], dir: [-0.02, 1] }, { s: 0.86, cant: 58, draw: 0.5, span: 1.22, stirrup: 0 }), t = X.tread(0, 0.6), at = [778, 330], h = [508, 262]; for (const [x, w] of [[t[0] + 14, 92], [856, 84]]) G.soft(C, x, 578, w, 11, 0.7);
+  const F = U.fit(C, 'pursuivant', { torso: 24, head: 12 }, { at, scale: s, rot: 0, mirror: true }, { feet: { f: [t[0] + 14, 552], n: [862, 552] } });
+  V.stirrupRing(C, X, 1.5, 'far');
   G.man(C, F.pose, { at, scale: s, mirror: true, lit: { dx: 5, dy: 3, rim: '#ffc890' } }, { n: { to: U.L2(X.P(2.02, 74, 0), h, 0.78), hand: 'fist', grip: -100 }, f: { hand: 'cradle', stock: X.hold(0.35) },
-    mid: H => { H.back('f'); H.card(() => { X.back(); Z.goatsFoot(C, X, h, { s: 0.84, sa: X.sA, pin: 1.62 }); }); H.hand('f'); H.card(X.front); H.arm('n'); }, top: H => { H.fore('n'); H.back('n'); H.hand('n'); } }).put();
+    mid: H => { H.back('f'); H.card(() => { V.stirrupRing(C, X, 1.5, 'far', 1); V.stirrupRing(C, X, 1.5, 'near'); X.back(); Z.goatsFoot(C, X, h, { s: 0.84, sa: X.sA, pin: 1.62 }); }); H.hand('f'); H.card(X.front); H.arm('n'); }, top: H => { H.fore('n'); H.back('n'); H.hand('n'); } }).put();
   return C.svg();
 };

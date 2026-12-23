@@ -432,9 +432,11 @@ function hero(mod, key, pose = {}, list = 'heroes', o = {}) {
   const Dm = require(path.join(PARTY, mod));
   const h = Dm[list].find(q => q.key === key);
   if (!h) throw new Error('no figure ' + key + ' in ' + mod);
-  const f = h.build(), FW = h.w || 600, J = f.joints;
+  const f = pose.drained ? h.build({ drained: true }) : h.build(), FW = h.w || 600, J = f.joints;   // pose { drained: true }: the Hexweaver's second state
   // a pose may carry per-figure corrections, { vary: { <figure key>: { bone: deg } } }, for path variants whose rest arms differ
   if (pose.vary && pose.vary[key]) pose = Object.assign({}, pose, pose.vary[key]);
+  // the Hexweaver's plait hangs plumb whatever her body and head do
+  if (J.plait && pose.plait === undefined) pose = Object.assign({}, pose, { plait: -((pose.pelvis || 0) + (pose.torso || 0) + (pose.head || 0) + (pose.lean || 0)) });
   const chain = b => { const c = []; while (b && J[b]) { c.push(b); b = J[b].parent; } return c.reverse(); };
   let body = '';
   for (const run of f.runs()) {
@@ -454,7 +456,7 @@ function hero(mod, key, pose = {}, list = 'heroes', o = {}) {
     return q;
   };
   const joint = name => at(J[name].parent || name, J[name].pivot);
-  return { f, defs: f.sharedDefs() + f.defs.join('\n'), body: `<g transform="${wrap}">${body}</g>`, at, joint, J, W: FW, H: h.h || 820, flip: !!h.flip };
+  return { f, defs: f.sharedDefs() + f.defs.join('\n'), body: `<g transform="${wrap}">${body}</g>`, at, joint, J, pose, W: FW, H: h.h || 820, flip: !!h.flip };
 }
 // place figure-space content so that figure point `anchor` lands on card point `to`, at scale s (mirror with sx -1)
 function place(body, anchor, to, s, o = {}) {

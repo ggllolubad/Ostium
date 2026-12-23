@@ -3,7 +3,7 @@
 // 3D: the file comes from the left, the hindmost a little nearer and larger. Layers: heath -> him, bow -> foes, weapons -> line, wounds, bolt.
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), Y = require('../parts_x2'), Z = require('../parts_pv3'), G = require('../parts_pv4'), V = require('../parts_pv5'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_line_them_up', { land: [620, 240] }), s = 0.6, lit = '#ffeccc', LT = [560, 40]; Z.openHeath(C); const n0 = C.body.length;
+  const C = hy.card('pv_line_them_up', { land: [620, 240] }), s = 0.6, lit = '#ffeccc', LT = [560, 40]; V.withRaw(C, t => /#2a2422|#e8d8b0/.test(t) && +(/M(-?[\d.]+)/.exec(t) || [0, 0])[1] > 840 ? '' : t, () => Z.openHeath(C)); const n0 = C.body.length;
   const o = { at: [990, 450], scale: s, mirror: true, lit: { dx: 5, dy: 4, rim: lit } }, base = { torso: 3, thigh_f: -63, shin_f: 44, thigh_n: -18, shin_n: 78 }, R0 = G.bowman(C, base, o, { deg: 7, cant: 40, span: 1.2 });
   for (const q of ['foot_f', 'foot_n']) { const a = R0.J(q); C.raw(`<ellipse cx="${f(a[0] - 8)}" cy="${f(a[1] + 14)}" rx="38" ry="6" fill="#000" opacity="0.5" filter="url(#soft)"/>`); }
   R0.put(); const X = R0.X, m0 = X.muzzle, u = X.u, P1 = a => [m0[0] + u[0] * a, m0[1] + u[1] * a];

@@ -227,3 +227,12 @@ party/cards/rd/parts_pv.js (`A`) unless another file is named. The previous long
 - `G.cranequin(C, X, { at, turn, k, arm })`: crank with the FAR hand (turn -40), near hand on the stock's wrist: the gear-box stays in the open. Own hands over a table: second pass with only: 'upper'.
 - His own eyes looking down (windlass_turn, tinder): only: 'arms', from: points below the bottom edge, fore: [1.1 .. 1.3] so the arms are nearly straight, elbows outward.
 - PLACES used in the second dozen: wagonCamp + tailboard (cranequin), breach (hold_steady), coveredBridge (nailing_shot).
+
+## 17. Repairs, 2026-12-22 night: parts_pv5.js (V)
+- People: `V.townsBack` (a citizen close in front of us, from behind, head turned away; wool cap, or coif tied at the nape; pointing hand). NEVER small full-length people with round faces and tube arms. `V.splayHand` (a hand pressed on a table in pain), `V.foeReach` (bare arm to it), `V.foeLeg` (leg and boot of a foe off its feet: a hem alone running to a point = a ghost's tail).
+- A bow lying flat: G.bow({ frame: V.floorFrame(heading, camera angle) }), a soft shadow under stock and each limb. A boot THROUGH the stirrup: stirrup: 0, V.stirrupRing 'far' before the man, 'near' in mid.
+- A foe's hand on his bow: `V.grabLimb`. Axe haft as thick as two fingers: `V.armed`, `V.axe`. Swords: `V.longBlade` (short guard). Blades: the bright edge towards him; look at every one after a flip.
+- The bow resting on a thing (stone, pavise): man().put(), then the stone, then the same bowman again with only: 'upper', glow: 0.
+- `V.spoilt` (a used quarrel: blunt, split, bloody, snapped, rust), `V.run` (thin blood), `V.oneFire`, `V.brokenWard`, `V.fadeEdge` / G.soft for a far edge, `V.withRaw` (change or leave out one stroke of a place without copying it), `V.bail` for Z.pailAt.
+- mix() needs six-digit colours: '#fff' comes out black. body() on small shapes: k 0.3, or it goes black. A nested filter="url(#fig)" on a thing inside his group gives it a second thick outline.
+- PLACES used: innYard (quick_quarrel), gableWindow (steady_hands), camp2 (cranequin), wetLane (spent_quarrels).

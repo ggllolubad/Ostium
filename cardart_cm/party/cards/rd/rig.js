@@ -63,7 +63,10 @@ function shapes(mod, key, list) {
 function rigFig(C, cls, pose, { at = [560, 306], anchor = 'pelvis', scale = 1, rot = 0, hide = [], only, mirror = false, filter } = {}) {
   const [mod, key, list] = figOf(cls);
   pose = rebase(key, mod, list, pose);
-  let h = K.hero(mod, key, pose, list, { hide, only }); if (C.id !== 'x') h = JT.mend(h, key, pose, { hide, only });   // shoulders and elbows joined (parts_joint.js)
+  if (only && only.includes('head') && !only.includes('plait')) only = [...only, 'plait'];   // the Hexweaver's plait goes wherever her head goes
+  if (hide.includes('head') && !hide.includes('plait')) hide = [...hide, 'plait'];
+  if (key === 'hexweaver' && rot && pose.plait === undefined) pose = Object.assign({}, pose, { plait: (mirror ? rot : -rot) - ((pose.pelvis || 0) + (pose.torso || 0) + (pose.head || 0) + (pose.lean || 0)) });   // and hangs plumb when the whole figure is turned
+  let h = K.hero(mod, key, pose, list, { hide, only }); if (C.id !== 'x') h = JT.mend(h, key, h.pose || pose, { hide, only });   // shoulders and elbows joined (parts_joint.js)
   const A = h.joint(anchor);
   C.def(h.defs);
   const t = `translate(${at[0]},${at[1]}) rotate(${rot}) scale(${mirror ? -scale : scale},${scale}) translate(${-A[0]},${-A[1]})`;

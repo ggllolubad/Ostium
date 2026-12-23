@@ -16,7 +16,7 @@ module.exports = (course = 'fire') => {
   const h = F.at(19, 0.75); E6.take6(C, course, F, { c: [h[0] + 10, h[1] + 100], r: 60 }, { seed: 6 });
   const q = (x, y) => [R0[0] + x, R0[1] + y], top = [[74, -34, 56], [104, -40, 50], [44, -14, 56], [84, -14, 60], [20, 8, 46], [62, 10, 54], [106, 2, 46]].map(([x, y, z]) => [...q(x, y), z]);
   P.pour8(C, course, [q(64, -34), q(96, -68), q(160, -64), [h[0] - 44, h[1] - 54], [h[0] + 8, h[1] - 8]], [q(-58, 12), q(20, 33), q(96, 27), q(140, 32), [h[0] - 60, h[1] + 44], [h[0] - 22, h[1] + 96]], { k: 0.8, seed: 6, soft: 0.02 }); P.tops8(C, course, top, { seed: 5 });
-  E6.hit6(C, course, h, 66, { dir: [1, 0.2], seed: 5, avoid: F.eyesAt.map(q => [...q, 44]) });
+  E6.hit6(C, course, h, 66, { dir: [1, 0.2], seed: 5, avoid: F.eyesAt.map(q => [...q, 78]) });
   E.eyes(C, F, F.k);
   return C.svg();
 };

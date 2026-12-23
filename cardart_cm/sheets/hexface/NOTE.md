@@ -22,3 +22,6 @@ CM/party/{dirAC2,body,engine,kit...}.js and party/worlds are symlinks into /home
 - Drawn small in art/cover/paint/kit.js (c_bell, c_foresight, c_hall, c_threshold): check only.
 - assets/art/hexweaver.png and ui/portraits/hexweaver_full.png show an older design (green robe, blindfold), assets/art/rigs/hexweaver is the legacy rig: this head is not in them.
 - Event pictures: two likely ones looked at (hag_kettle, mire_hags_washing), her face is in neither. The rest were not checked.
+
+## State, 2026-12-22 22:15
+A2 (approved by the owner) is installed in the CARD WORKSPACE only: party/dirAC2.js is now a real file here (no longer a link), with party/hexhead.js, cards/card_kit.js, rd/rig.js. The game repository is untouched. For the in-game figure, her three paths, portraits, cover: follow install/INSTALL.md (other chat's work); `plait` needs idle motion before the rig is exported.

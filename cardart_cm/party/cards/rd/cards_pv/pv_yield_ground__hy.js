@@ -15,7 +15,7 @@ module.exports = () => {
   R0.put();
   const Bw = hy.heroProbe(C, 'bulwark', { thigh_f: -30, shin_f: 12, thigh_n: 24, shin_n: 6, torso: 8 }, { at: [664, 386], scale: 0.65 });
   { const a = Bw.J ? 0 : 0; C.raw(`<ellipse cx="674" cy="570" rx="120" ry="13" fill="#10141c" opacity="0.6" filter="url(#soft)"/>`); }
-  Bw.draw();
+  Bw.draw(); C.raw('<path d="M731,345L739,337L744.5,344L743,366L740,391L732,384L734,378L730,370L729,361Z" fill="#222a38"/>');   // the wood shows in the gap between knight and door
   A.snowFall(C, 90, 7);
   return C.svg();
 };
