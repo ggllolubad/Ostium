@@ -10,18 +10,24 @@
   over one commit on the branch `art-hand-over` (this workspace cannot reach GitHub's artifact store, and may not delete branches: about 120 leftover `art-renders/*` branches from the first run
   can be deleted by Cole). `look strips <foe>` and `look rooms <room>` shoot the running game there.
 - **Rooms:** all 70 drawn, smooth edges, seen in real fights. Round 5: 48 pass, 22 below. `grades/round5_rooms.tsv` has the list; the agent `rooms` was on floors and light first.
-- **Foes:** `team/census.py` says which are redrawn. Finished: Drowned, Mire, Baths, Pits, Foundry, Coast, Fleet, Rime, Barrow, Hive, Spire. In work on 2026-12-23 afternoon: Silence, Pyre, Garden, Sky.
+- **Foes:** all 290 have a new drawing (14:00). In work: repairs of the ones below A- and of poses (`motionC`, `foefixD`), then the review's list. Known: mole_catcher needs his own motions.
+- **Church doors:** the 47 views behind them show the new rooms (`python3 art/grim/door_vistas.py --game assets/art/hub/vistas`: run again when rooms change); picking a door restarts nothing.
 - **Events:** all 68 redrawn twice; not graded again since. **Abbey, title, church, charts, album, shrine, cache:** done (B+ to A-).
 - **Characters in the room (Cole, 2026-12-23: "they look literally pasted in"; "many rooms have unique tints and colors that should cast off walls and onto the characters"):** each room measures the light
   that reaches the stage (`room3/stage_light.h`, `tools/art/stage_light.py`); scripts and shaders by the agent `scenelight`. Look for the commit "characters are lit by the room they stand in"; until
   then the patch is in its private copy only.
 
 ## Open, in this order
-1. scenelight: finish, all 70 rooms, ship. 2. Rooms: floors, light, the 22 below the mark. 3. The four worlds in work. 4. Repairs below A-: Fleet, Rime, Barrow, Spire ones in `grades/round4_foes_a.tsv`
-   (frost_selkie, powder_monkey, mead_bearer, galley_cook, deck_hand, sailmaker, ships_surgeon, frozen_whaler, rime_gulls, firstbreaker, jotun_thane, ore_hauler, sleeper_under_the_hold, pit_adder,
-   barrow_mason, the_swollen, rot_witch, college_tortoise) with their poses; hearth_cat. 5. Blind review of everything since round 5, the events included. 6. The church's door views still show the old
-   rooms: `art/grim/door_vistas.py` once the rooms are final. 7. `tools/run_tests.sh` whole, on a clean import; a look at both renderers. 8. Cover, banner and social preview (art/cover; the project doc
-   art-cover-brief.md). 9. Merge only when Cole says so: he waits for all the art and the 4K work to go out together.
+1. `scenelight`: finish, all 70 rooms, ship. 2. `rooms`: the 22 below the mark in round5_rooms.tsv; then the church's door views again. 3. Repairs: `motionC` (early worlds' poses), `foefixD` (Fleet, Rime,
+   Barrow, Spire, hearth_cat). 4. Interface (below): `uiA`, `uiB`, `feel`. 5. `reviewer`, round 6 part 1: events, Hive B, Spire, Barrow B, Silence, Pyre, Garden, Sky; part 2: repaired foes, rooms, interface, light.
+   Then repair what it lists. 6. Cover, banner, social preview (`cover`; project doc art-cover-brief.md, docs/PROMOTION.md). 7. `tools/run_tests.sh` whole, on a clean import; both renderers.
+   8. Merge only when Cole says so: he waits for all the art and the 4K work to go out together. living-ink's tips commit (cecc97f5bb) is already merged into sharp-4k.
+
+## Interface (Cole, 2026-12-23, 12:47 and 13:31)
+"tack on interface work ... I just want to make sure the whole game feels spotless and polished ... interfaces across the entire game and buttons and any UI element", everything about the cards except their art; and
+"a little bit more flair to interactions ... purchasing something ... more feedback and flair, so it feels engaging without being too much". Rules: unchanged things stay still when a screen is drawn again, changed ones
+pass over in 0.15 to 0.3 s (model: `show_hub`, `UiFlair._stood_here`); one short physical gesture an act (scripts/ui_feel.gd). `uiA`: shared textures, buttons, cards, fight HUD, title, settings, shops, album, tips
+(notes/ui_audit.md). `uiB`: the run's screens, vignettes, portraits, loose pictures, the list of unused old art. `feel`: the feedback.
 
 ## Cole, 2026-12-23
 The light on the characters: "so much better, this needs to be done for everything" (fights, crypt, Abbey rooms, yard, any screen with a live figure). Mire Mother without her rope and the Cragsman on his own crag: fine.
