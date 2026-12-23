@@ -36,4 +36,7 @@ floor_free [bones left alone at the floor], kneels (no sinking pelvis), no_lean 
 clip key off_floor (a hovering foe lands when it dies). dyn "plumb" for kettles, "upright"-like springs for flames. A pole that would pierce the floor takes the nearest turn that clears it and keeps to that side.
 ## Cured
 Warden's kelp and Tender's kettle hang; Burner's flame burns upright (own bone); Hurrier's tub stays level and chained; Anchor Brute's chain passes behind his chest; Pit Boy keeps his sack;
-Grasping Deep's cut end; Bellringer's rope; Flier family lands; Abbess, Wire Drawer, Guild Warden sets.
+Dray Horse's forelegs (cut across the bend, a folded limb must be: square to the forearm the hoof fell on both sides and flew off in shards); Bellringer's rope; Flier family lands; Abbess, Wire Drawer, Guild Warden sets.
+## Still left (small)
+Grasping Deep: the arm's cut end shows under the slabs in strike and hit (starting the arm higher tears its base: tried, taken back). Slag Slave: hand chain dips through the floor in heavy, strike, death.
+Powder Ogre: a smaller lump of the far thigh behind the shorts in stride. Anchor Brute: wrist skin behind the fist in heavy. Guild Warden: rod's butt a few px under the floor in death.
