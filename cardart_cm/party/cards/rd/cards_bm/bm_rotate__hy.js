@@ -1,0 +1,11 @@
+'use strict';
+// Rotate (bm-g, 2026-12-22). A yard deep in snow from straight above, low sun, long blue shadows. The Bulwark was in front, two foes on him -> he steps out backwards round one side while the billman steps in round the other; their two lines of footprints curl round each other -> the bill is already out in front and keeps both foes at its length.
+// Anchor: the two figures on one curl of footprints; second: the bill's head at the foes. Light: upper left. Layers: snow -> shadows -> footprints -> foes -> bulwark -> him, bill, fists.
+const K = require('../r2kit'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), B3 = require('../parts_bm3'), B4 = require('../parts_bm4'), PV = require('../parts_pv'), W = require('../parts_bw'), { hy } = K;
+module.exports = () => { const C = hy.card('bm_rotate', { land: [600, 300] }), lit = '#fff4dc', m = [446, 190], q = [322, 450]; B4.snowTop(C, { c: [390, 320] });
+  for (const [c, l, w] of [[m, 330, 84], [q, 300, 88], [[948, 158], 330, 100], [[934, 470], 300, 100]]) B4.castShadow(C, c, 40, l, w); B4.logsUnderSnow(C, [[-30, 560, 190, 640], [-40, 600, 130, 660], [-20, 528, 236, 624]]);
+  B4.tracks(C, [[-30, 470], [60, 330], [120, 190], [230, 96], [360, 110], [440, 170]], 1.12, { seed: 4 }); B4.tracks(C, [[600, 230], [640, 330], [610, 440], [510, 520], [410, 520], [330, 470]], 1.12, { seed: 7 });
+  { const F = B4.topRush(C, [948, 158], 166, 0.86, { seed: 4, lit, bend: -16, l: [[92, -104], [150, -66]], r: [[84, 104], [148, 62]] }), e = F.l; W.sword(C, e, [e[0] - 150, e[1] - 62], { w: 13 }); F.fist(e, 202); F.fist(F.r, 80); }
+  { const F = B4.topRush(C, [934, 470], 188, 0.86, { seed: 9, lit, bend: 18, l: [[90, -108], [140, -72]], r: [[86, 104], [142, 74]] }), e = F.r, g = F.l; W.battleAxe(C, [g[0] + 58, g[1] - 12], [g[0] - 138, g[1] + 32], { sd: -1, W: 60 }); F.fist(g, 168); F.fist(e, 60); }
+  B2.rigged(C, () => B4.topBulwark(C, q, 0.94, -22), { lit, k: 1.16 });
+  const b = BM.bill(C, [262, 262], [838, 322], { side: 1, k: 0.9, hk: 1.4 }); B2.rigged(C, () => B2.topMan(C, m, 1.0, 14, b.haft(0.2), b.haft(0.72)), { lit, k: 1.2 }); b.put(); B2.topFist(C, b.haft(0.2), b.a, 1.2); B2.topFist(C, b.haft(0.72), b.a, 1.2); return C.svg(); };

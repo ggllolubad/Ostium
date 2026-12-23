@@ -1,1 +1,0 @@
-'use strict'; const { hy } = require('../r2kit'); module.exports = () => { const C = hy.card('bm_thrust', { land: [600, 260] }); require('../parts_hx3').farmYard(C, {}); C.raw('<text x="20" y="60" font-size="50" fill="#fff" stroke="#000" stroke-width="2">hx3.farmYard</text>'); return C.svg(); };

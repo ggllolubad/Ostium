@@ -634,3 +634,14 @@ pv_pursuivants_writ arms 0 0 fists n 742,172 f 742,236 head 775,7,904,137 pelvis
 or_borrowed_time head -105,238,458,922 elbow n 345,448 f 353,522
 pv_auto_da_fe arms 3 0 fists n 327,190 f 228,330 head 140,66,276,202 pelvis 172,354
 pv_auto_da_fe arms 3 0 fists n 327,190 f 228,330 head 140,66,276,202 pelvis 172,354
+bm_take_the_front arms 0 0 fists n 318,350 f 336,330 head 257,76,392,214 pelvis 392,366
+bm_take_the_front arms 0 0 fists n 318,350 f 336,330 head 257,76,392,214 pelvis 392,366
+bm_take_the_front arms 0 0 fists n 246,330 f 206,350 head 151,76,286,214 pelvis 286,366
+bm_take_the_front arms 0 0 fists n 246,330 f 206,350 head 151,76,286,214 pelvis 286,366
+bm_take_the_front arms 0 0 fists n 246,330 f 206,350 head 151,76,286,214 pelvis 286,366
+bm_thrust arms 0 0 fists n 520,367 f 666,316 head 437,48,595,206 pelvis 480,380
+bm_feed_the_line arms 0 0 fists n 171,122 f 241,131 head 150,55,223,129 pelvis 160,210
+bm_feed_the_line arms 0 0 fists n 171,122 f 241,131 head 150,55,223,129 pelvis 160,210
+bm_feed_the_line arms 0 0 fists n 171,122 f 241,131 head 150,55,223,129 pelvis 160,210
+bm_feed_the_line arms 0 0 fists n 171,122 f 241,131 head 150,55,223,129 pelvis 160,210
+bm_feed_the_line arms 0 0 fists n 171,122 f 241,131 head 150,55,223,129 pelvis 160,210

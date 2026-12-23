@@ -1,0 +1,10 @@
+'use strict';
+// Second Wind for Two (bm-g, 2026-12-22). A hilltop ring of standing stones at sunrise, the fight just over. He and the Vessel have ended up back to back and let their weight go on each other, shoulder on shoulder, still on their feet -> both get their breath; it smokes in the cold -> what they fought lies well off to the sides, low in the grass, weapons dropped.
+// Anchor: the two backs meeting; second: the two breaths. Light: the sun behind them. Layers: hill, stones -> fallen foes -> vessel -> him, bill -> breath.
+const K = require('../r2kit'), BM = require('../parts_bm'), B4 = require('../parts_bm4'), PV = require('../parts_pv'), W = require('../parts_bw'), V2 = require('../parts_vs2'), { hy } = K;
+module.exports = () => { const C = hy.card('bm_second_wind_for_two', { land: [556, 240] }), lit = '#ffdca4'; B4.stoneHill(C, {}); B4.menhir(C, [96, 512], 190, 356, 5, 0.16, { seed: 5 }); B4.menhir(C, [1048, 516], 170, 236, -9, 0.16, { lx: -1, seed: 10 }); B4.tufts(C, -10, 220, 508, 530, 26, { seed: 3 }); B4.tufts(C, 940, 1130, 512, 534, 26, { seed: 8 });
+  B4.fallenCloak(C, [214, 560], 112, 60, -1, { seed: 4 }); W.sword(C, [60, 578], [220, 600], { w: 12 }); B4.fallenCloak(C, [946, 556], 112, 66, 1, { seed: 6 }); W.battleAxe(C, [930, 596], [1088, 582], { sd: 1, W: 44 });
+  BM.shade(C, 470, 592, 110); BM.shade(C, 660, 598, 130);
+  const v = V2.monk(C, { torso: -9, head: 8 }, { at: [498, 350], scale: 0.84, mirror: true, lit: { dx: -5, rim: lit }, legs: { n: { a: [462, 572] }, f: { a: [408, 576] } } }, { n: { to: [446, 240], open: true, bend: 1, spread: 0.2 }, f: { to: [446, 282], open: true, bend: 1, spread: 0.15, spread: 0.2 } }); v.draw();
+  const b = BM.bill(C, [792, 600], [772, 6], { side: 1, k: 0.88, hk: 1.4 }), P = BM.man(C, { at: [604, 374], scale: 0.88, pose: { torso: -9, head: 10 }, feet: { n: [654, 578], f: [748, 580] }, bill: b, n: 0.52, f: 0.74, lit, dx: 5, noBill: true }); P.putWith(b);
+  B4.tufts(C, 330, 860, 590, 612, 40, { seed: 12 }); B4.breath(C, [v.mouth()[0] - 8, v.mouth()[1]], 186, 176, { seed: 4 }); B4.breath(C, [P.headBox[2] - 10, P.headBox[3] - 26], -6, 150, { seed: 7 }); return C.svg(); };
