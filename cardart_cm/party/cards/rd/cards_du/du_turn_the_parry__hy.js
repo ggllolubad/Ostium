@@ -9,7 +9,7 @@ module.exports = () => {
   const M = Y.foe(C, [[912, 700], [906, 560], [892, 430], [866, 324], [838, 270]], 0.92, -1, { L, lit, eyes: 'wide', seed: 6, head: 6, rimW: 3.8 });
   M.arm([936, 370], [1004, 450], [968, 528], 'fist');
   const S = F7.razorShield(C, [632, 372], 168, 300, 5, { lit: '#ffe8c0' }), b = S.tips[1], sh = [850, 364], el = [764, 292], wr = [570, 178];
-  require('../parts_fix8').noShine(C, () => M.cleaver(sh, el, wr, 214, 1, 1.05)); C.raw('<ellipse cx="611" cy="206" rx="6.5" ry="5" fill="#0c0807"/>');   // no glow: it lay over the wrist
+  require('../parts_fix8').noShine(C, () => M.cleaver(sh, el, wr, 214, 1, 1.05)); C.raw('<ellipse cx="609" cy="203.5" rx="5.6" ry="5" fill="#0c0807"/>');   // no glow: it lay over the wrist
   // where the blade goes in and where its point comes out of the sleeve
   { const t = b.tip, q = [b.base[0] + b.n[0] * 6, b.base[1] + b.n[1] * 6]; F7.pierced(C, el, wr, b, { half: 24 }); void t; void q; }
   return C.svg();

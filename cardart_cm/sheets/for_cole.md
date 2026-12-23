@@ -70,3 +70,4 @@ No question, done in the repairs: or_bird_bone_ward, pv_clean_the_lock, ve_last_
 - el_twin_sigil: water sign three sharp zigzags: round waves
 - al_miasmatic_cloud: MENTION: Miasmatic Cloud, figures gassed in a street
 - al_black_rot: MENTION: Plague Pit, living figures shovelled over in a mass grave
+## ASKED 2026-12-22, about 21:25: her face (A, B, C; my pick A, everywhere: cards, hero and paths, portraits, cover and banner) and four Pursuivant cards (witness_against_it, line_them_up, auto_da_fe, cleansing_flame) as worded above. Wait for his answer. The eleven of 20:58 are still open. Mentioned: bw_bleed_for_them.
