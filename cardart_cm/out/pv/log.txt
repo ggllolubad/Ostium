@@ -1131,3 +1131,5 @@ al_aqua foot_n 73,485
 al_aqua foot_f 308,501
 al_aqua foot_n 73,485
 al_aqua foot_f 308,501
+pv_pursuivants_writ arms 0 0 fists n 742,172 f 742,236 head 775,7,904,137 pelvis 884,282
+pv_pursuivants_writ arms 0 0 fists n 742,172 f 742,236 head 775,7,904,137 pelvis 884,282

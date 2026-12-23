@@ -3,6 +3,7 @@
 // -> the sign stands up off the wax as a thin shield, and there it is again, full size, before the duelist and the oracle, who stand behind it.
 // Anchor: the sign cut in the right leaf. Layers: colonnade -> companions -> their shields -> him -> desk -> tablet -> cut sign -> small shield rising -> stylus -> fist.
 const Z = require('../parts_el21'), { K, PV, M, E4, EL, E6, hy, f } = Z, O = require('../parts_or2'), U = require('../parts_du2');
+const N22 = require('../parts_el22');
 module.exports = (course = 'fire') => {
   const C = hy.card('el_sigils_on_the_skin', { land: [560, 340], course }), cl = M.CC[course][3], c = Z.smoothColumns15(() => Z.meadow21(C, () => E6.stoa(C)));
   const oc = O.orac(C, 'oracle', { torso: 2, head: 4 }, { at: [1062, 322], scale: 0.7, mirror: true }, { n: [1010, 354], f: [1012, 356] }), du = U.fit(C, 'duelist', { torso: 2, head: 4 }, { at: [866, 322], scale: 0.72, mirror: true, hide: ['dagger'] }, { n: [830, 350], f: [844, 336], feet: { n: [838, 520], f: [892, 516] }, aimN: 118 });
@@ -15,7 +16,7 @@ module.exports = (course = 'fire') => {
   { let s = ''; const r = PV.rng11(6); for (let i = 0; i < 7; i++) { let v = 0.1; const u = 0.86 - i * 0.115; while (v < 0.88) { const l = 0.08 + r() * 0.14, e = Math.min(0.92, v + l); s += 'M' + [0, 0.33, 0.66, 1].map(t => T.Q(-1, u + (r() - 0.5) * 0.016, v + (e - v) * t).map(f).join(',')).join('L'); v = e + 0.06; } } C.raw(`<path d="${s}" stroke="#b08a6c" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>`); }
   const st = SG, sg = [T.Q(1, 0.5, 0.5)[0] + 6, T.Q(1, 0.5, 0.5)[1]]; E4.cutGlyph(C, st, 8, course, { k: 0.9 }); M.light(C, course, sg, 130, 0.7);
   // the sign lifting off the wax toward them
-  C.raw(`<path d="M${sg[0] - 40},${sg[1] - 4}L${sg[0] + 46},${sg[1] - 6}L706,424L622,418Z" fill="${cl}" opacity="0.2" filter="url(#soft)"/>`); E6.wardPane(C, course, [662, 372], 124, { sx: 0.86, seed: 14, k: 0.9, sign: 0.46 });
+  C.raw(`<path d="M${sg[0] - 40},${sg[1] - 4}L${sg[0] + 46},${sg[1] - 6}L706,424L622,418Z" fill="${cl}" opacity="0.14" filter="url(#soft)"/>`);
   const S = E6.stylus(C, tip, a, L); m.top('n'); m.veins('n');
   return C.svg();
 };

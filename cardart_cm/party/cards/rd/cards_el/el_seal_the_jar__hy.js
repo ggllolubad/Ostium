@@ -7,7 +7,7 @@ const N22 = require('../parts_el22'); // EN, 23 Dec: the new signs of the course
 module.exports = (course = 'fire') => {
   const C = hy.card('el_seal_the_jar', { land: [640, 400], course }), [c0, c1, c2, cl] = M.CC[course], c = E.chancery(C, {}), r = PV.rng11(7);
   c.box(-0.5, 1.4, 0, 0.82, 2.55, 3.05, '#6e4a2e', { w: 3 }); c.box(-0.56, 1.46, 0.82, 0.9, 2.5, 3.08, '#8a6040', { w: 3 });
-  { const f0 = c.P(-1.46, 1.2, 2.5); for (const x of [-1.74, -1.18]) c.rod([x, 0, 2.5], [x + (x < -1.4 ? 0.1 : -0.1), 1.2, 2.5], 0.07, '#5a5c60'); c.box(-1.78, -1.14, 1.16, 1.22, 2.4, 2.7, '#4a4c50', { w: 3 }); E.waxPan(C, [f0[0], f0[1] - 2], 0.86); }
+  { const f0 = c.P(-1.46, 1.2, 2.5); for (const x of [-1.74, -1.18]) c.rod([x, 0, 2.5], [x + (x < -1.4 ? 0.1 : -0.1), 1.2, 2.5], 0.07, '#5a5c60'); c.box(-1.78, -1.14, 1.16, 1.22, 2.4, 2.7, '#4a4c50', { w: 3 }); N22.fires22(l => [[-0.52, 0.8, 0.9, -98], [-0.1, 1.5, 1.35, -86], [0.34, 1.0, 1.0, -80], [0.62, 0.56, 0.7, -96]].map(([x, k, w, a], i) => ({ b: [f0[0] + x * 58 * 0.86, l[0].b[1] + 4], a, L: 26 * k, w: 15 * w, s: 5, ph: i * 1.7 })), () => E.waxPan(C, [f0[0], f0[1] - 2], 0.86)); }
   E.greatChair(C, [[838, 96], [1080, 130], [1060, 640], [780, 640]]);
   M.light(C, course, [716, 440], 250, 0.7); const F = PV.cloak(C, { spine: [[696, 800], [708, 660], [732, 540], [796, 424], [848, 356]], w: [180, 176, 166, 132, 54], k: 1.12, face: -1, head: -8, L: [560, 330], lit: cl, eyes: 'wide', seed: 6, glow: 0.3, near: { el: [962, 560], wr: [1024, 470], hand: 'open', sh: [884, 446] } });
   const w = [716, 440], a = 216, R = 78, ax = a * Math.PI / 180, u = [Math.cos(ax), Math.sin(ax)], n = [-u[1], u[0]], P = (x, y) => [w[0] + n[0] * x + u[0] * y, w[1] + n[1] * x + u[1] * y];   // x across the wax, y up the seal's shaft

@@ -3,8 +3,9 @@
 // draught -> his back to the wind, he cups one hand to the windward side of it; the other goes on turning the page.
 // Layers: garret, curtain, pages -> him -> table, book -> far hand, leaf -> candle, flame -> near hand.
 const Z = require('../parts_el21'), K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), W = require('../parts_bw'), E5 = require('../parts_el5'), E6 = require('../parts_el6'), X = require('../parts_el14'), { hy, f, smooth } = K;
+const N22 = require('../parts_el22');
 module.exports = (course = 'fire') => {
-  const C = hy.card('el_nervous_hands', { land: [840, 330], course }), cl = M.CC[course][3]; E6.garretNight6(C, { v: [318, 250] }); const p = [838, 372], w = [p[0] + 10, p[1] - 16];
+  const C = hy.card('el_nervous_hands', { land: [840, 330], course }), cl = M.CC[course][3]; N22.swap21(C, v => /url\(#cu|stroke-dasharray="6 4"/.test(v) ? null : v, () => E6.garretNight6(C, { v: [318, 250] })); N22.curtain22(C, [30, 114], [178, 114], [[196, 356], [232, 372], [262, 344], [300, 346], [330, 306], [366, 300], [392, 258], [424, 246], [440, 214]]); const p = [838, 372], w = [p[0] + 10, p[1] - 16];
   M.light(C, course, [p[0] + 60, p[1] - 20], 420, 0.6);
   const hf = [w[0] - 160, w[1] + 76]; const m = M.mage(C, { torso: 20, head: -2 }, { at: [250, 650], scale: 1.5, course }, { f: { to: hf, open: true, spread: 0.35, curl: 0.3, wrist: -58, bend: 1, len: 1.02, hand: 50 }, n: { to: [540, 548], open: true, spread: 0.4, curl: 0.45, wrist: 10, bend: 1, len: 1.12, hand: 44 } }), dr = () => m.draw({ near: false, far: false }); PV.halo(C, [330, 330], 320, 0.4, '#0a0a10');
   W.plankBench(C, 498, 640, { L: [700, 400], lit: '#f0d8b0' }); E4.openBook(C, [580, 580], 3, 178, {});

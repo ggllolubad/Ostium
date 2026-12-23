@@ -16,3 +16,5 @@
 - FULL-SIZE LOOK, World and shared (27): sound. To check at 3x: w_barrow_burial_axe, scratches on the blade (none may be a rune).
 - FULL-SIZE LOOK, Elementalist (64 cards not in a builder's hands, one version each): sound but for: el_glass_halo (pale pink halo lines over the Bulwark's own arms: halo behind the whole figure only).
 - HERO, for Cole: one of the small signs on the Elementalist's hem is a cross in a ring (seen in el_ring_turn, el_strike_the_ring, el_steady_nerves, el_cascade). FAULTS bars that sign on shields. Heroes are not changed here without his word: asked in for_cole.md.
+- blood_debt_token: the row of short shading strokes along the underside of her forearm reads as a row of scars: plain soft shadow instead (self-harm rule).
+- To hand out, m138: 5 pv_watchful, 10 pv_searching_gaze, 16 or_scarlet_line, 17 ve_six_rays, 22 ve_lift (HEAVY), 26 aff_foundry -> VZ. m139: all rows -> AY (a6d...), HEAVY only 24 al_fen_water.
