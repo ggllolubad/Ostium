@@ -50,7 +50,9 @@ static V3 shadeHit(V3 o,V3 d,Hit h,F pxr,F X,F Y,GB*g,F ao,int depth){
     if(!in){F my=expf(-max(0.f,W.y)/.55f)*ss(5,22,h.t)*ss(.42f,.72f,fbm(W.x*.16f+9,W.z*.16f,621,3));c=mix(c,hex(0x46536f),my*.42f);}}
   return c;}
 struct Job{int W,H,x0,x1,y0,y1,S;F fl,hz;};
-static V3 pixDir(const Job&j,F x,F y){F a=x/j.fl;F t=(j.hz-y)/j.fl;return norm(V3(sinf(a),t,cosf(a)));}
+// CAM="x,y,z,heading" (metres, degrees): a flat picture from anywhere in the yard in place of the round one; hz is then the eye's row
+static F CAMA=1e9f;
+static V3 pixDir(const Job&j,F x,F y){if(CAMA<1e8f){F u=(x-j.W*.5f)/j.fl,t=(j.hz-y)/j.fl,s=sinf(CAMA),c=cosf(CAMA);return norm(V3(s+u*c,t,c-u*s));}F a=x/j.fl;F t=(j.hz-y)/j.fl;return norm(V3(sinf(a),t,cosf(a)));}
 static void tile(const Job&j,int tx,int ty,int tw,int th,vector<float>&out,vector<uint8_t>&hs){
   const int S=j.S,M=10;int w=(tw+2*M)*S,h=(th+2*M)*S;vector<GB>g(w*h);vector<V3>c(w*h);F q=j.fl/760.f;F pxr=1/(j.fl*S);
   // openness of each point to the sky and the room round it, one look per finished pixel, smoothed along its own surface

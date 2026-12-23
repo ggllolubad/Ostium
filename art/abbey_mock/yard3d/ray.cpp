@@ -98,7 +98,7 @@ static bool trace(V3 o,V3 d,F tmax,Hit&h,int mode,bool any){V3 iv(1/(fabsf(d.x)<
 #include "materials.h"
 #include "sky.h"
 #include "shade.h"
-int main(int c,char**v){if(c<2){fprintf(stderr,"args\n");return 1;}
+int main(int c,char**v){if(const char*q=getenv("CAM")){F h=0;sscanf(q,"%f,%f,%f,%f",&EYE.x,&EYE.y,&EYE.z,&h);CAMA=h*3.14159265f/180;}if(c<2){fprintf(stderr,"args\n");return 1;}
   FILE*f=fopen(v[1],"rb");if(!f)return 1;int hd[10];size_t rr=fread(hd,4,10,f);int nt=hd[0],np=hd[1],nn=hd[2],nl=hd[3],ns=hd[4],nx=hd[5],nw=hd[6],ng=hd[7];
   vector<F>ps(nt*9),uv(nt*6);vector<int>tp(nt),tn(nt);rr+=fread(ps.data(),36,nt,f);rr+=fread(uv.data(),24,nt,f);rr+=fread(tp.data(),4,nt,f);rr+=fread(tn.data(),4,nt,f);
   P.resize(np);rr+=fread(P.data(),sizeof(Part),np,f);SN.resize(nn);rr+=fread(SN.data(),12,nn,f);L.resize(nl);rr+=fread(L.data(),sizeof(Lamp),nl,f);ST.resize(ns);rr+=fread(ST.data(),sizeof(Stain),ns,f);

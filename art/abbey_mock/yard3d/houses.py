@@ -587,13 +587,13 @@ def well(az, r, yaw=0):
     return b
 def memorial(az, r, yaw=0):
     """the stone of the lost doors: leaning, its cross worn, names cut under it going back beyond reading, a jar of flowers"""
-    S.house = 0; b = Frame(az, r, yaw, 121, 0, .012); q = Sub(b, (0, 0, .12), pitch=5, roll=-2.5); f = [(-.48, 0), (.48, 0), (.46, 1.15), (.34, 1.42), (.12, 1.56), (-.12, 1.56), (-.34, 1.42), (-.46, 1.15)]; pl = Plane(q, (0, 0, -.13), (1, 0, 0), (0, 0, -1)); pid = S.part('STATUE', 3, '#6f7278', seed=9); g = Polygon(f); pl.slab(pid, g, -.26, .0); 
+    S.house = 0; b = Frame(az, r, yaw, 121, 0, .012); q = Sub(b, (0, 0, .12), pitch=5, roll=-2.5); f = [(-.48, 0), (.48, 0), (.46, 1.15), (.34, 1.42), (.12, 1.56), (-.12, 1.56), (-.34, 1.42), (-.46, 1.15)]; pl = Plane(q, (0, 0, -.13), (1, 0, 0), (0, 0, -1)); pid = S.part('STATUE', 3, '#393c3b', seed=9); g = Polygon(f); pl.slab(pid, g, -.26, .0); 
     N = 700; im = Image.new('RGBA', (N, int(N * 1.6)), (0, 0, 0, 0)); 
-    for (x0, x1, y0, y1) in ((-.035, .035, .82, 1.36), (-.18, .18, 1.12, 1.19)): pl.slab(S.part('DARK', 1, '#33353b'), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .0, .003)
+    for (x0, x1, y0, y1) in ((-.035, .035, .82, 1.36), (-.18, .18, 1.12, 1.19)): pl.slab(S.part('DARK', 1, '#1d1f22'), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], .0, .003)
     r_ = rng(3)
     for k in range(7):
         y = .72 - k * .075; x = -.33 + .06 * r_.random()
-        while x < .30: L = .03 + .07 * r_.random(); (pl.slab(S.part('DARK', 0, '#4a4c52'), [(x, y), (x + L, y), (x + L, y + .022), (x, y + .022)], .0, .002) if r_.random() < .85 - k * .06 else None); x += L + .022
+        while x < .30: L = .03 + .07 * r_.random(); (pl.slab(S.part('DARK', 0, '#222427'), [(x, y), (x + L, y), (x + L, y + .022), (x, y + .022)], .0, .002) if r_.random() < .85 - k * .06 else None); x += L + .022
     WARM.append([*map(float, b.W(A(-.2, .35, -.35))), 2.2, .4]); mossclump(b, (-.30, .02, -.12), .16, 3); mossclump(b, (.28, .0, -.10), .14, 4); box(b, None, (-.62, -.05, -.30), (.62, .10, .42), '#84806f', ch=.04, p1=1.2); [candle(b, (x, .10, -.20), hh, .026, .6, 2.6, i) for i, (x, hh) in enumerate(((-.38, .12), (-.27, .06), (.36, .09)))]; pot(b, (.12, .10, -.21), .05, .12, '#6a5a48', 2); [(tube(b, [(.12, .20, -.21), (.12 + .05 * math.cos(a), .36, -.21 + .04 * math.sin(a))], .004, 'BLADE', '#5a6a3c', 1, 4), lathe(b, (.12 + .05 * math.cos(a), .35, -.21 + .04 * math.sin(a)), [(.001, 0), (.020, .012), (.001, .022)], 'FOOD', c, n=7, line=1)) for a, c in ((0, '#c8bfa8'), (1.4, '#8a3a34'), (2.9, '#c8bfa8'), (4.3, '#b8a04c'))]
     [weed(b, (x, 0, z), i + 40, .32) for i, (x, z) in enumerate(((-.62, .1), (.66, .2), (.6, -.25)))]
     return b
