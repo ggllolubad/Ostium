@@ -5,9 +5,4 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-look strips warden bellringer weeping_nun lamprey mother_of_brine siren eelkin bloated hookline
-look strips kraken_arm drowned_king bell_below abbess pearl_diver barnacle_knight anchor_brute crab choirboy
-look strips arc_smith bellows_imp cyclops_smith talos_sentinel anvil_titan slag_slave bronze_automaton spark_swarm salamander
-look strips mould_sitter coke_heaver nail_wife guild_warden automaton_tender hearth_cat wire_drawer dray_horse crucible storm_catcher
-look strips steam_nymph simmering_matron lapdog pump_mule invalid_countess best_families great_copper stilt_hall
-look strips gas_miner powder_ogre burning_lung gas_burner pit_boy gallery_rats tub_hurrier
+figures --px 1.5 barrow_thane
