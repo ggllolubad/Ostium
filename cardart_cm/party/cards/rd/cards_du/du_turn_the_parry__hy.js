@@ -8,9 +8,9 @@ module.exports = () => {
   const R = U.fit(C, 'duelist', { torso: 22, head: 8, cape: -16, sash: 6 }, o, { n: [590, 350], f: [612, 428], feet: { n: [522, 596], f: [132, 590] }, heel: { f: 40 } }); K.lit(C, () => R.draw(), { dx: 6, dy: 4, rim: '#ffe0a8' });
   const M = Y.foe(C, [[912, 700], [906, 560], [892, 430], [866, 324], [838, 270]], 0.92, -1, { L, lit, eyes: 'wide', seed: 6, head: 6, rimW: 3.8 });
   M.arm([936, 370], [1004, 450], [968, 528], 'fist');
-  const S = F7.razorShield(C, [632, 372], 168, 300, 5, { lit: '#ffe8c0' }), b = S.tips[1], sh = [850, 364], el = [764, 292], wr = [570, 178];
-  require('../parts_fix8').noShine(C, () => M.cleaver(sh, el, wr, 214, 1, 1.05)); C.raw('<ellipse cx="609" cy="203.5" rx="5.6" ry="5" fill="#0c0807"/>');   // no glow: it lay over the wrist
+  const S = F7.razorShield(C, [632, 372], 168, 300, 5, { lit: '#ffe8c0' }), b = S.tips[1], sh = [884, 392], el = [752, 372], wr = [570, 178];
+  require('../parts_fix8').noShine(C, () =>  { const { taperArm } = require('../parts_fix8'), HX = require('../parts_hx'), g = 206, u = [Math.cos(g * U.D2), Math.sin(g * U.D2)]; taperArm(C, M, sh, el, wr, [44, 36, 19]); HX.steelCleaver(C, wr, u, 1, 0.97, { handle: false }); M.grip([wr[0] - u[0] * 12.6, wr[1] - u[1] * 12.6], g); });   // no glow: it lay over the wrist
   // where the blade goes in and where its point comes out of the sleeve
-  { const t = b.tip, q = [b.base[0] + b.n[0] * 6, b.base[1] + b.n[1] * 6]; F7.pierced(C, el, wr, b, { half: 24 }); void t; void q; }
+  { const t = b.tip, q = [b.base[0] + b.n[0] * 6, b.base[1] + b.n[1] * 6]; F7.pierced(C, el, wr, b, { half: 20 }); void t; void q; }
   return C.svg();
 };

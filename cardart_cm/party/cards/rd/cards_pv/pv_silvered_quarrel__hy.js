@@ -11,7 +11,7 @@ module.exports = () => {
   A.turf(C, { gy: 494, L: [420, 480], lit: '#a8bcd0', mid: '#2c3a4c', dark: '#0c1018', seed: 9 }); A.crag(C, { x0: 716, top: 452, seed: 7 });
   const F = { spine: [[926, 450], [924, 390], [918, 322], [926, 262], [944, 226]], k: 0.58, face: -1, head: -12, L: [600, 160], lit, eyes: 'wide', seed: 5, glow: 0.24, rimW: 3, near: { el: [984, 316], wr: [1026, 262], hand: 'open', sh: [950, 280] } }, M = A.cloakAt(C, F);
   const hj = G.man(C, base, o, {}).J('head'), T = [906, 318], him = G.bowman(C, base, o, { deg: Math.atan2(T[1] - hj[1] + 10, T[0] - hj[0]) * 180 / Math.PI, cant: 40, span: 1.25 }), m = him.X.muzzle, l = Math.hypot(T[0] - m[0], T[1] - m[1]), u = [(T[0] - m[0]) / l, (T[1] - m[1]) / l], P1 = a => [m[0] + u[0] * a, m[1] + u[1] * a], e = A.crossings(M.outline, m, u)[0];
-  A.halo(C, [926, 300], 320, 0.4, '#a8d0ff'); G.armedBehind(C, [930, 258], [866, 262], [862, 190], 0.58, -112, { kind: 'axe', rim: '#c4d4e4', L: 92, side: -1 }); A.cloak(C, F); A.wardEgg(C, [926, 312], 168, 218, { open: [142, 226], seed: 6 });
+  A.halo(C, [926, 300], 320, 0.4, '#a8d0ff'); G.armedBehind(C, [930, 258], [866, 262], [862, 190], 0.58, -112, { kind: 'axe', rim: '#c4d4e4', L: 92, side: -1 }); A.cloak(C, F); A.wardEgg(C, [926, 312], 168, 218, { open: [142, 250], seed: 6 });
   A.streak(C, P1(20), P1(e - 196), 12, { lines: 4, col: '#e8f4ff', op: 0.9 });
   C.raw('<g filter="url(#fig)">'); A.bolt(C, P1(e - 6), u, 184, { w: 12, head: 'silver', shaft: '#aeb8c2', vane: ['#ffffff', '#c4d4e4'] }); C.raw('</g>');
   A.wardPlates(C, [[742, 246, 34], [716, 318, 24], [764, 384, 30], [690, 380, 16], [700, 208, 18], [776, 176, 24], [660, 268, 13], [736, 432, 15], [640, 350, 10], [806, 224, 15], [800, 420, 12], [668, 170, 10]], { seed: 9 });

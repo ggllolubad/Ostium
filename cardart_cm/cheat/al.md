@@ -126,3 +126,10 @@
 - Grounds given 2026-12-22, do NOT use again: timber yard (fl_iron), inn yard after dark with the pitch kettle on its fire (al_hurled_pitch), dispensary wall of shelves and drawers by lamplight (al_reagent), lane with lit windows and washing at night (fl_fire), vineyard at evening (fl_heal), wet meadow in morning mist (fl_focus).
 - Pitch or slop in flight: `A.flung` with rag true, m 17, len under 60; rag false hangs in long even fingers and reads as a hand. A solid tapering mass = an elephant's trunk.
 - Low fire on the ground: blazeAlong, W about 0.6 of the half width; a row of small separate tongues = teeth. A boil: pale nearly to its edge, red only as a thin ring; red all over = a tomato.
+
+## Second repair batch, 2026-12-22 (parts_al5.js)
+- Grounds given, do NOT use again: vintners' press house by day (al_refill), wash house in the morning (al_clean_linen), hunters' log house in winter (al_hartshorn), masons' drawing house (al_steady_hand), barber-surgeon's shop at dusk (al_leech_jar).
+- `foeArm(C, M, sh, el, wr, k, { hand, flip, a })`: a foe's arm and hand as ONE solid body, one light edge, no round stub. M must be what PV.cloak / E3.stand RETURN (cloakAt's colours are never defined). Far arm: `stand2`, or PV.cloak, foeArm, PV.cloak again. Leave near / far out of the cloak, and never name your own field `far`.
+- Things: vessel (clear glass from a profile, stream inside), wrap + soak + tail (bandage), roll, leech (thin), stag, bob, tankard (sideSign 1 = hanging under the fist), oilLamp, hungSkin (water skin), coolRun (metal that cools to crust), staveTub, win (window in a cam wall).
+- Raised hand: give the high grip to the FAR arm (front: true): its upper arm shows from the collar and does not cross the beard; the near arm takes the low grip. A vessel held at his chest with a stream out of it = crude, and a belly against his beard = eating: hold it clear, before the sky.
+- `lit.dx` negative puts the light rim on the side he faces. PV.coalBed has zigzag cracks: draw lumps. The end of a bandage: square and torn; a point reads as a knife.

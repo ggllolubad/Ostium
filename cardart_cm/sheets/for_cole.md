@@ -71,3 +71,6 @@ No question, done in the repairs: or_bird_bone_ward, pv_clean_the_lock, ve_last_
 - al_miasmatic_cloud: MENTION: Miasmatic Cloud, figures gassed in a street
 - al_black_rot: MENTION: Plague Pit, living figures shovelled over in a mass grave
 ## ASKED 2026-12-22, about 21:25: her face (A, B, C; my pick A, everywhere: cards, hero and paths, portraits, cover and banner) and four Pursuivant cards (witness_against_it, line_them_up, auto_da_fe, cleansing_flame) as worded above. Wait for his answer. The eleven of 20:58 are still open. Mentioned: bw_bleed_for_them.
+
+## 2026-12-22, 21:25: asked of Cole, waiting
+- pv_under_oath (live card, imagery): now the hunter holds a black figure's hand down on a burning book (branding, forced conversion). Offer: nobody holds the foe; it lays its own hand on a sealed writ to swear falsely, the page flares, it snatches the hand back; the hunter stands across the table. The repaired drawing of the old idea is NOT shipped.

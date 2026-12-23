@@ -12,7 +12,7 @@ module.exports = () => {
   Z.clip(C, smooth(el(1), true), () => { N8.silvered(C, () => foe(596, 612, 0.96, -1, (M, q) => { M.arm(q(-50, 312), q(-120, 246), q(-178, 330), 'fist', true); }), { k: 0.5 }); C.raw(`<path d="M${c[0] - 70},${c[1] + 150}L${c[0] - 26},${c[1] + 150}L${c[0] + 84},${c[1] - 150}L${c[0] + 40},${c[1] - 150}Z" fill="#ffffff" opacity="0.13"/>`); });
   N8.starred(C, el(1), hit, 190, { n: 13, seed: 6 });
   // handle, then the ring: canes laid round each other; one has grown across the glass, where the fist lands
-  N.briarOn(C, [[516, 366], [566, 384], [620, 412], [676, 446], [742, 484]], 13, [], { seed: 4, n: 3, leaf: 20 }); N.wrapped(C, [572, 386], [700, 460], 16, 10);
+  N.briarOn(C, [[516, 366], [566, 384], [620, 412], [676, 446], [716, 470]], 13, [], { seed: 4, n: 3, leaf: 20 }); N.wrapped(C, [572, 386], [698, 459], 16, 10);
   const ring = (k0, wv, ph) => Array.from({ length: 41 }, (_, i) => P(52 + i * 9, k0 + wv * Math.sin(i * 0.9 + ph))); N.briarOn(C, ring(1.09, 0.035, 0), 10, [], { seed: 3, n: 9, leaf: 26 }); N.briarOn(C, ring(1.1, 0.04, 2.4), 8, [[0.06, 23], [0.3, 0.01], [0.52, 27], [0.66, 22], [0.84, 26]], { seed: 7, n: 9, leaf: 26 });
   N.briarOn(C, [P(196, 1.1), [366, 226], [396, 268], [404, 326], P(112, 1.1)], 6, [], { seed: 12, n: 3, leaf: 19 });
   R.top(['hand_f']); R.top(['hand_n']);

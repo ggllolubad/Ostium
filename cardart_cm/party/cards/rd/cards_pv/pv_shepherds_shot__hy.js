@@ -14,9 +14,9 @@ module.exports = () => {
   const m = R.X.muzzle, l = Math.hypot(T[0] - m[0], T[1] - m[1]), u = [(T[0] - m[0]) / l, (T[1] - m[1]) / l], P1 = a => [m[0] + u[0] * a, m[1] + u[1] * a], cr = A.crossings(M.outline, m, u), e0 = cr[0], e1 = cr[cr.length - 1];
   C.raw(`<ellipse cx="190" cy="600" rx="110" ry="12" fill="#000" opacity="0.55" filter="url(#soft)"/>`);
   const V = VS.monk(C, { torso: -12, head: 10 }, { at: [190, 380], scale: 0.7, lit: { dx: 5, dy: 3, rim: lit } }, { n: { to: [236, 304], bend: 1, len: 1 }, f: { to: [300, 270], open: true, curl: 0.25, spread: 0.5, bend: 1, len: 1.12, wrist: -42 } }); V.draw();
-  A.arcStreak(C, [P1(8), P1((e0 - 74) / 2), P1(e0 - 74)], 2, 9, { col: '#fff2c8' });
-  C.raw('<g filter="url(#fig)">'); A.bolt(C, P1(e1 + 54), u, e1 - e0 + 54 + 66, { w: 11, head: 'iron', vane: ['#fff0cc', '#d8b888'] }); C.raw('</g>');
+  A.arcStreak(C, [P1(8), P1((e0 - 8) / 2), P1(e0 - 8)], 1.4, 5, { col: '#fff2c8' });
   G.armedBehind(C, [552, 336], [498, 208], [404, 164], 0.86, -168, { rim: '#d0c8a0', side: 1 }); A.cloak(C, F); G.bite(C, P1(e0 + 8), u, 1);
-  { const z = P1(e1 - 8); A.tear(C, z, u, 24, { n: 4, seed: 3, lit: '#d8c890' }); C.raw('<g filter="url(#fig)">'); A.bolt(C, P1(e1 + 54), u, e1 - e0 + 120, { w: 11, head: 'iron', keep: [0, 52] }); C.raw('</g>'); for (const [dx, L2, w] of [[14, 88, 4.6], [3, 32, 3], [25, 54, 3.4]]) A.bleed(C, [z[0] + dx, z[1] + 10], L2, w, dx + 7); for (const [d, dy, k] of [[104, 14, 4.6], [128, 26, 3.8], [146, 18, 3]]) P.bloodDrop(C, [z[0] + u[0] * d, z[1] + u[1] * d + dy], k); }
+  // it has gone nearly through: half its shaft and the head stand out of the breast, wet
+  { const B = G.BOLT(s * 1.7), z = P1(e1 - 3), out = 76; A.tear(C, P1(e1 - 6), u, 22, { n: 4, seed: 3, lit: '#d8c890' }); C.raw('<g filter="url(#fig)">'); A.bolt(C, P1(e1 + out), u, B.L, { w: B.w, head: 'iron', keep: [0, out + 2] }); C.raw('</g>'); C.raw(`<path d="M${P1(e1).map(f)}L${P1(e1 + out * 0.5).map(f)}" stroke="#8a120c" stroke-width="${f(B.w * 0.62)}" stroke-linecap="round" opacity="0.9"/>`); G.bite(C, z, u, 0.72, [[3, 104, 5], [-7, 40, 3.4], [12, 62, 3.6]]); for (const [d, dy, k] of [[34, 22, 3.6], [58, 34, 3], [92, 26, 3.4]]) P.bloodDrop(C, [z[0] + u[0] * d, z[1] + u[1] * d + dy], k); }
   return C.svg();
 };

@@ -1,5 +1,5 @@
 'use strict';
-// Boiling Flood (repair 2026-12-21). The great stair of a stone hall. At its head he has put his boot and both hands to an iron cauldron and
+// Boiling Flood (repair 2026-12-21). The great stair of a stone hall. At its head he leans both hands on an iron cauldron and
 // heaved it over -> the boiling water comes down the steps as one real sheet, white where it breaks at every tread -> it takes the legs from
 // under three foes on the stair: one going over backward, one down on its hands, one sliding away at the foot; steam everywhere.
 // 3D: the stair runs down from the upper right to the lower left, seen from the front and above (its far side is up and to the left, so tread and
@@ -15,9 +15,9 @@ module.exports = () => {
   const N = 6, xs = [800, 672, 536, 392, 238, 74], ys = [420, 458, 498, 540, 584, 630], O = [-70, -104], S = (p, q = 0) => [p[0] + O[0] * (1 - q), p[1] + O[1] * (1 - q)]; C.raw(`<path d="${D([S([1200, 420]), S([800, 420]), ...xs.slice(1).flatMap((x, i) => [S([xs[i], ys[i + 1]]), S([x, ys[i + 1]])]), [-60, 660], [1140, 660]])}" fill="#0a0705" opacity="0.6" filter="url(#soft)"/>`);
   const id = 'st' + C.id_(); C.def(`<linearGradient id="${id}" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#b8966c"/><stop offset="1" stop-color="#5a4836"/></linearGradient><linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a5440"/><stop offset="1" stop-color="#2c221a"/></linearGradient>`);
   const tread = i => { const x = xs[i], y = ys[i], xr = i ? xs[i - 1] : 1240, yb = i < N - 1 ? ys[i + 1] : 700; C.raw(`<path d="${D([[x, y], [xr, y], S([xr, y]), S([x, y])])}" fill="url(#${id})" stroke="${INK}" stroke-width="3.4"/><path d="${D([[x, y], S([x, y]), S([x, yb]), [x, yb]])}" fill="#4a3a2c" stroke="${INK}" stroke-width="3.4"/><path d="${D([[x, y], [1200, y], [1200, yb + 4], [x, yb + 4]])}" fill="url(#${id}r)" stroke="${INK}" stroke-width="3.4"/><path d="M${x},${y + 2}H${xr}" stroke="#ffe8bc" stroke-width="3" opacity="0.5"/>`); for (let j = 0; j < 5; j++) { const q = x + 60 + j * 118 + r() * 40; C.raw(`<path d="M${f(q)},${y + 4}V${yb}" stroke="#120d09" stroke-width="3" opacity="0.6"/>`); } }; for (let i = 0; i < N; i++) tread(i);
-  // him at the head of it, boot on the cauldron's side
-  const cd = [772, 296], o = { at: [912, 232], scale: 0.56, mirror: true, hide: ['flask', 'apron'] }, R = M4.man(C, { torso: 18, head: 0, thigh_f: -72, shin_f: 50, thigh_n: 12, shin_n: 4 }, o, { n: { to: [cd[0] + 78, cd[1] - 52], hand: 'open', turn: -20 }, f: { to: [cd[0] + 30, cd[1] - 84], hand: 'open', front: true, turn: -6 } });
-   const e = R.J('foot_n'); C.raw(`<ellipse cx="${f(e[0] - 10)}" cy="${f(e[1] + 8)}" rx="46" ry="7" fill="#000" opacity="0.6" filter="url(#soft)"/>`); R.put();
+  // him at the head of it, one leg braced behind
+  const cd = [772, 296], o = { at: [912, 232], scale: 0.56, mirror: true, hide: ['flask', 'apron'] }, R = M4.man(C, { torso: 18, head: 0, thigh_f: -12, shin_f: 8, thigh_n: 34, shin_n: 10 }, o, { n: { to: [cd[0] + 78, cd[1] - 52], hand: 'open', turn: -20 }, f: { to: [cd[0] + 30, cd[1] - 84], hand: 'open', front: true, turn: -6 } });
+   for (const [x, y, w] of [[1016, 369, 34], [846, 387, 44]]) C.raw(`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="7" fill="#000" opacity="0.6" filter="url(#soft)"/>`); R.put();
   // the water: ONE sheet poured over the stair's own profile; q 0 at the far side of the flight, 1 at our side
   const prof = q => { const p = []; for (let i = 0; i < N; i++) { const x = xs[i], y = ys[i], xr = i ? xs[i - 1] : 830, yb = i < N - 1 ? ys[i + 1] : 720, l = 8; for (const e of [[xr - 26, y - l + 2], [(x + xr) / 2, y - l - 4], [x + 10, y - l - 2], [x - 14, y + 1], [x - 22, (y + yb) / 2 - 4], [x - 24, yb - 12]]) p.push(S(e, q)); } return p; };
   let fs = 3; const foam = (a, b, R0, k = 1) => A.froth(C, a, b, R0 * 1.7 * k, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) * R0 * 0.14), { seed: fs++ });

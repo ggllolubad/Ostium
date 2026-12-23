@@ -31,3 +31,4 @@ fl_heal
 fl_iron
 fl_rage
 fl_salts
+bm_frost_rimed_edge
