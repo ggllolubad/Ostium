@@ -12,18 +12,13 @@
 // figure is placed so its knee and shin sit on the floor; the cleaver bites a point of the face's own frame.
 // Layers: floor (fades) -> distant foes -> prop stick -> figure (no slung pavise) -> pavise (edge strip, paint, form
 // shading over it, ridge, chips, gouges, mud, iron edging and nails) -> cleaver -> bow and near fist over the rim.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), HX = require('../parts_hx'), { hy, f, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), HX = require('../parts_hx'), G = require('../parts_pv4'), V = require('../parts_pv5'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_pavise', { land: [900, 200] });
   P.inkDefs(C);
-  const tilt = C.tilt || 0, s = 0.98, floorY = 604;
+  const tilt = 0, s = 0.98, floorY = 604;
   const base = { thigh_f: -63, shin_f: 44, thigh_n: -18 - tilt, shin_n: 78, torso: 32, head: -16 };
-  const o0 = { at: [330, 400], scale: s, skip: [A.RUN.pavise, A.RUN.guige] };
-  const P0 = A.hero(C, base, o0), kneeB = Math.max(...P0.pts('shin_n').map(q => q[1]));
-  const o = Object.assign({}, o0, { at: [330, 400 + (floorY - 2 - kneeB)] });
-  const R0 = A.hero(C, base, o), hj = R0.J('head'), cheek = [hj[0] + 14 * s, hj[1] - 20 * s];
-  const Q = A.aim(C, base, o, { butt: cheek, deg: 3, fa: [-160, 40, 6], bend: [-150, 5], wrist: [-150, 150] });
-  const B = Q.B, R = Q.R;
+  const o = { at: [330, floorY - 184 * s], scale: s, lit: { dx: -5, dy: 4, rim: '#ffd8a0' } }, him = G.bowman(C, base, o, { deg: 2, state: 'loaded', cant: 40, span: 1.15, head: 'heavy', vane: '#f2e8c8', gf: 2.75 }), X = him.X, B = { at: (t, y) => X.P(t, -y, 6) };
   A.palisade(C, { seed: 12, top: 232, sky: ['#3a2434', '#d08850'], stake: [104, 80, 62], lit: '#ffd8a0' });
   // the foes the cleaver came from, coming on at the right, further off (darker, smaller)
   { const L = [780, 120], lit = '#ffdca8'; A.cloak(C, { spine: [[1056, 588], [1054, 510], [1048, 430], [1040, 366], [1030, 334]], k: 0.6, face: -1, head: 4, L, lit, eyes: 'slit', seed: 8, glow: 0.24, near: { el: [1012, 450], wr: [980, 482], hand: 'fist' } });
@@ -32,7 +27,7 @@ module.exports = () => {
   // it stands right before him and faces front-right (toward the foes coming on from the right and toward us), so it
   // covers him from his back to his knee; the rim is level, at the height of the stock's underside where the stock
   // crosses its right part (the bow rests there and rises to his cheek)
-  const Wp = 2.4 * 101.28 * s * 0.97, tR = 1.25, xR = B.at(tR, 17)[0] + 26, xL = xR - Wp;   // its right part under the stock, the rest over his body
+  const Wp = 2.4 * 101.28 * s * 0.97, tR = 1.95, xR = B.at(tR, 17)[0] + 26, xL = xR - Wp;   // its right part under the stock, the rest over his body
   const r0 = B.at(tR, 17), ru = [1, 0.035], rimY = x => r0[1] + (x - r0[0]) * ru[1];
   const bulge = 0.16 * Wp;   // how far the ridge stands out (toward the foes and us); shows as a shift to the right
   const dep = xi => bulge * (1 - Math.pow(Math.abs(xi), 1.25));   // the face's depth across it: a ridge at the middle
@@ -47,8 +42,7 @@ module.exports = () => {
   // the prop stick behind it: from under its top down and back to the mud behind (only its lower end shows past the edge)
   P.haft(C, at(0.3, 0.2), [xL - 95, floorY + 2], { r: 8, col: '#5a4230' });
   // the figure behind it
-  const b3 = { s, state: 'loaded', cant: 40, span: 1.2, head: 'heavy', vane: '#f2e8c8' }, X = A.bow3(C, B, b3), fo = { hide: ['crossbow'], skip: o0.skip, bow: 'loosed' };
-  A.figDraw(C, R, Q.pose, fo);
+  him.put();
   // the near edge: the boards' thickness, in shade
   const th = 10, e0 = at(0, 0.03), e1 = at(0, 1);
   C.cel(Dp([e0, [e0[0] - th, e0[1] + 4], [e1[0] - th, e1[1] - 2], e1]), '#3e3024', { w: 3, hatch: 0.25, tone: 0.15 });
@@ -100,9 +94,7 @@ module.exports = () => {
   { const pts = []; for (let i = 0; i <= 14; i++) { const t = i / 14, x = xL - 24 + (Wp + 50) * t; pts.push([x, floorY + 4 - Math.sin(Math.PI * t) * 13 - (i % 3) * 2]); }
     C.cel(Dp([...pts, [xR + 26, 640], [xL - 24, 640]]), '#3e2e20', { w: 2.4, hatch: 0, tone: 0.18 }); C.raw(`<path d="${Dp(pts.slice(2, 13), false)}" stroke="#8a6c4c" stroke-width="2" fill="none" opacity="0.7"/>`); }
   // the cleaver bitten deep into the lit board, its handle standing out toward the foes
-  P.cleaver(C, at(0.72, 0.4), -20, 0.8);
+  P.cleaver(C, at(0.74, 0.58), -24, 0.8);
   // the bow lies on the rim; his fist round the stock over it
-  X.back(); A.figDraw(C, R, Q.pose, Object.assign({ only: ['hand_f'], filter: null }, fo)); X.front(); A.figDraw(C, R, Q.pose, Object.assign({ only: ['hand_n'], filter: null }, fo));
-  A.log('pv_pavise', `d ${Q.d.toFixed(1)} rim ${r0.map(Math.round)} tR ${tR.toFixed(2)} pav ${[xL, xR].map(Math.round)} head ${R.bbox('head').map(Math.round)} kneeB ${Math.round(kneeB)}`);
   return C.svg();
 };

@@ -1,23 +1,13 @@
 'use strict';
-// Witness Against It (repair 2026-12-21). A timber hall by day: the accused stands in the light in the middle of the floor -> three townsfolk, two at
-// the left and one at the right, each apart from the others, have put out an arm and point -> it shrinks from them, bent, both hands up to its hood
-// -> and at the far right, near us, the hunter stands and says nothing, bow nose-down before him.
-// 3D: the accused in the middle, the witnesses round it, the grey one a pace deeper than the brown; the hunter a pace nearer than all of them.
-// Layers: hall -> deeper witness -> accused -> near witnesses -> hunter, bow, fists.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
+// Witness Against It (restaged 2026-12-22, owner's ruling, director's staging). A timber hall by day. We stand among the townsfolk, close behind two of them, a man in a wool cap and a woman in a linen coif -> each has an arm out and points -> between their hands, alone in the light of the middle window, the foe with its axe, found out -> at its side, across the floor, the hunter already has his bow up and on it.
+// 3D: the townsfolk an arm's length from us, cut by the bottom edge, heads turned away; foe and hunter five paces off, on the same floor, of one height. Layers: hall, light -> hunter -> foe, axe -> woman -> man, hands.
+const K = require('../r2kit'), A = require('../parts_pv'), Y = require('../parts_x2'), G = require('../parts_pv4'), V = require('../parts_pv5'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('pv_witness_against_it', { land: [420, 220] }), L = [590, 40], lit = '#ffe8c0';
-  A.hall(C, { L: [420, 220], win: [[250, 40], [560, 40], [870, 40]] });
-  A.halo(C, [590, 470], 330, 0.45, '#ffe8c0'); C.raw('<ellipse cx="590" cy="584" rx="190" ry="26" fill="#ffe8c0" opacity="0.3" filter="url(#soft)"/>');
-  // the accused
-  // the witnesses: townsfolk, in brown, grey-blue and russet, faces lost under their hoods
-  const W = (sp, k, face, col0, sd, arm, ex) => A.cloak(C, Object.assign({ spine: sp, k, face, col0, L, lit, eyes: 'none', seed: sd, glow: 0.4, rimW: 3, nearTop: true, near: Object.assign({ hand: 'point' }, arm) }, ex));
-  W([[320, 552], [320, 480], [324, 404], [330, 338], [340, 304]], 0.6, 1, '#4a4c58', 14, { el: [388, 404], wr: [432, 392], sh: [338, 370] }, { head: 5 });
-  A.cloak(C, { spine: [[590, 594], [596, 510], [602, 432], [592, 368], [566, 338]], k: 0.7, face: -1, head: 14, L, lit, eyes: 'wide', seed: 9, glow: 0.24, near: { el: [540, 446], wr: [512, 366], hand: 'open', sh: [582, 394] }, far: { el: [662, 402], wr: [646, 300], hand: 'open', sh: [610, 386] } });
-  W([[96, 604], [98, 512], [102, 412], [108, 326], [118, 284]], 0.78, 1, '#5a4028', 5, { el: [164, 424], wr: [200, 402], sh: [122, 372] }, { head: 6 });
-  W([[832, 598], [832, 508], [828, 412], [822, 332], [812, 292]], 0.76, -1, '#6a3626', 21, { el: [764, 424], wr: [722, 400], sh: [810, 372], flip: true }, { head: 5 });
-  // him, nearest, still
-  { const s = 0.73, o = { at: [1026, 372], scale: s, rot: 0, free: true, mirror: true, bow: 'loosed', skip: [A.RUN.pavise, A.RUN.guige], hide: ['crossbow'] }, base = { head: 3, thigh_f: 10, shin_f: -4, thigh_n: -8, shin_n: 2 }, R0 = A.hero(C, base, o), c = R0.J('torso'), B = { butt: [c[0] - 26, c[1] - 78], dir: [-0.05, 0.9987] }, b3 = { s: s * 0.94, state: 'empty', cant: 74, span: 1.1, drop: 0 }, X = A.bow3(C, B, b3), op = Object.assign({ bend: [-150, 0] }, o), Qf = A.reach(C, base, 'f', X.P(0.5, 4, 0), op), Qn = A.reach(C, Qf.pose, 'n', X.P(1.25, 4, 0), op), R = A.hero(C, Qn.pose, o), fo = { hide: ['crossbow'], skip: o.skip, bow: 'loosed', filter: null };
-    A.log('pv_witness_against_it', `f ${Qf.d.toFixed(1)} n ${Qn.d.toFixed(1)}`); const q = R0.J('foot_n'); C.raw(`<ellipse cx="1012" cy="${f(q[1] + 12)}" rx="80" ry="9" fill="#000" opacity="0.55" filter="url(#soft)"/>`); R.put(); X.back(); X.front(); A.figDraw(C, R, Qn.pose, Object.assign({ only: ['hand_f', 'hand_n'] }, fo)); }
+  const C = hy.card('pv_witness_against_it', { land: [560, 230] }), lit = '#ffe8c0', fy = 566;
+  A.hall(C, { L: [540, 200], win: [[250, 40], [560, 48], [870, 40]] }); C.raw(`<path d="${G.PLc([[512, 90], [608, 90], [740, 612], [430, 612]])}" fill="#fff0cc" opacity="0.28" filter="url(#soft)"/>`); A.halo(C, [560, 330], 300, 0.6, '#fff0cc'); G.soft(C, 530, fy + 4, 150, 13, 0.6); G.soft(C, 950, fy + 4, 100, 10, 0.55);
+  const s = 0.68; G.bowman(C, { torso: 2, thigh_f: -14, shin_f: 8, thigh_n: 12, shin_n: 4 }, { at: [962, fy - 206], scale: s, mirror: true, lit: { dx: 5, dy: 3, rim: lit } }, { deg: 1, state: 'loaded', cant: 42, span: 1.15 }).put();
+  { const M = Y.foe(C, [[530, fy], [530, 470], [532, 372], [526, 292], [516, 240]], 0.76, -1, { L: [560, 60], lit, eyes: 'wide', seed: 9, glow: 0.18, head: 4, rimW: 3.6, wind: 0.1 }); M.arm([500, 304], [440, 352], [422, 268], 'open'); V.armed(C, [560, 304], [622, 362], [628, 272], 0.76, -88, { rim: lit, L: 96, side: 1, haft: 17, W: 64, back: 60 }); }
+  V.townsBack(C, [976, 486], 1.02, -1, { coat: '#3e4c60', light: '#8a9cb4', cap: 'coif', shawl: '#6e4a3a', skin: '#a88064', el: [838, 534], wr: [762, 470], aim: 212, rim: lit, seed: 60 });
+  V.townsBack(C, [150, 372], 1.22, 1, { coat: '#6a4c30', cap: 'cap', capCol: '#742e24', el: [274, 468], wr: [324, 404], aim: -34, rim: lit, seed: 40 });
   return C.svg();
 };

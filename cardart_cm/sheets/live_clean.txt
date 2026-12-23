@@ -6,3 +6,9 @@ fl_draught
 al_infect_the_wound
 al_chaser
 fl_brinejar
+pv_windlass_turn
+pv_nailing_shot
+pv_point_blank
+pv_quick_quarrel
+pv_tinder
+pv_auto_da_fe

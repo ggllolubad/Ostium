@@ -1,0 +1,31 @@
+'use strict';
+// Hair Trigger (EB, 2026-12-22). A watchmaker's bench by lamplight, close. The tip of one finger has just touched the hair-fine wire of a spring snap -> the coil has let go, the steel arm has flown over (the sweep of its light
+// hangs in the air) -> the phial in its clip bursts on the breast of the foe leaning across the bench, and the course is out. Anchor: finger on the wire; phial on the breast.
+// Layers: shop -> foe -> bench -> base -> him -> wire -> his hand -> arm's sweep -> arm, clip, broken phial -> course.
+const P = require('../parts_el8'), { K, A, PV, M, E, E4, E5, E6, hy, f, smooth, lerp } = P;
+module.exports = (course = 'fire') => {
+  const C = hy.card('el_hair_trigger', { land: [760, 300], course }), cl = M.CC[course][3], w = P.watchShop(C, {}), vd = course === 'void';
+  const o = [566, 432], hair = [408, 368], end = [716, 322], S = P.brassSnap(C, o, { hair, armTo: end });
+  const F = P.foe8(C, null, [], { p: [918, 690], k: 1.2, lit: cl, L: [620, 320], glow: 0.34, shadow: false, rimW: 4, alw: 4, bend: [0, 0, 0, -10, -14], dy: [0, 0, 3, 8, 12], face: -1, head: -12, eyes: 'wide', seed: 6, far: { sh: [60, -246], el: [134, -276], wr: [136, -386], hand: 'open' } });
+  const h = F.at(20.4, 0.7); E6.take6(C, course, F, { c: [h[0] + 30, h[1] + 96], r: 70 }, { seed: 6 });
+  const a = -10, k = 0.66, H0 = E4.handPoint(C, [0, 0], a, k, { course }), wr = [hair[0] - 5 - H0.tip[0], hair[1] + 2 - H0.tip[1]];
+  const m = M.mage(C, { torso: -4, head: 6 }, { at: [14, 640], scale: 1.42, course }, { n: { to: wr, grip: 0, bend: 1, len: 1.0 }, f: { to: [320, 504], grip: 8, bend: 1, len: 1.12 } });
+  m.draw({ near: false, far: false }); w.bench(); S.base(); m.top('f', ['mouth', 'fore', 'sleeve'], true); m.top('f', ['hand']);
+  F.arm([16, -226], [-34, -150], [-92, -128], 'open', true);
+  M.light(C, course, h, 300, 0.7); m.draw({ near: false, far: false }); m.eye();
+  S.hairWire(); PV.halo(C, hair, 44, 0.8, cl);
+  const H = E4.handPoint(C, wr, a, k, { course }), Sl = E6.sleeve6(C, m.el_n, wr, a, 30 * 1.0, {}); Sl.back(); H.draw(); Sl.front(); m.top('n', ['sleeve']); m.only(['head']); m.eye();
+  // the arm's sweep over the top
+  const R = P.len(o, end), arcp = (d0, d1, rr) => Array.from({ length: 13 }, (_, i) => { const t = (d0 + (d1 - d0) * i / 12) * Math.PI / 180; return [o[0] + Math.cos(t) * rr, o[1] + Math.sin(t) * rr]; });
+  for (const [d0, d1, rr, W, op] of [[-150, S.ang - 4, R, 24, 0.35], [-138, S.ang - 3, R + 6, 9, 0.8], [-120, S.ang - 4, R - 22, 6, 0.6], [-100, S.ang - 4, R - 48, 4, 0.5]]) C.raw(`<path d="${A.ribD(arcp(d0, d1, rr), [0.4, W * 0.4, W], 40, 0.12, 3)}" fill="${vd ? '#8a5ad0' : M.CC[course][0]}" opacity="${op}" ${W > 20 ? 'filter="url(#soft)"' : ''}/>`);
+  S.arm();
+  // what is left of the phial: its foot in the clip, its walls broken off, shards going on
+  const t = S.ang * Math.PI / 180, u = [Math.cos(t), Math.sin(t)], n = [-u[1], u[0]], Q = (x, y) => [end[0] + u[0] * x + n[0] * y, end[1] + u[1] * x + n[1] * y];
+  const g = [Q(-26, -14), Q(-30, 0), Q(-26, 14), Q(30, 17), Q(46, 9), Q(40, 2), Q(58, -5), Q(48, -17), Q(24, -17)];
+  M.cast(C, course, Q(10, 0), [h[0] + 10, h[1]], { w: 96, seed: 6 }); C.raw(`<path d="${P.PL(g)}" fill="#d8f0ec" fill-opacity="0.45" stroke="#14201e" stroke-width="3.4" stroke-linejoin="round"/><path d="M${Q(-20, -9).map(f)}L${Q(34, -11).map(f)}" stroke="#ffffff" stroke-width="3.4" opacity="0.9"/>`); S.clip();
+  E6.hit6(C, course, h, 74, { dir: [1, -0.1], seed: 5, avoid: F.eyesAt.map(q => [...q, 60]) });
+  for (const [x, y, s, r] of [[60, -46, 15, 20], [84, 34, 12, 130], [50, 40, 10, 70], [66, -84, 11, 200], [30, -60, 9, 300]]) { const p = Q(x, y), d = r * Math.PI / 180, z = v => [p[0] + (Math.cos(d) * v[0] - Math.sin(d) * v[1]) * s, p[1] + (Math.sin(d) * v[0] + Math.cos(d) * v[1]) * s]; C.raw(`<path d="${P.PL([[-1, -0.5], [0.8, -0.8], [1.2, 0.3], [-0.2, 0.7]].map(z))}" fill="#e4f8f4" fill-opacity="0.8" stroke="#14201e" stroke-width="2.4" stroke-linejoin="round"/>`); }
+  E.eyes(C, F, F.k);
+  return C.svg();
+};
+module.exports.courses = true;

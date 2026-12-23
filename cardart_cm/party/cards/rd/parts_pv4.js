@@ -87,7 +87,7 @@ function man(C, pose, o, arms) {
   const skip = [PV.RUN.pavise, PV.RUN.guige, ...(o.skip || [])];
   R.put = () => {
     const flt = 'pg' + C.id_(), hc = (/<filter id="fig"[\s\S]*?flood-color="(#[0-9a-fA-F]{6})" flood-opacity="([\d.]+)"/.exec(C.svg()) || [0, '#e1e9d7', '0.36']), ik = o.ink ?? 3;
-    C.def(`<filter id="${flt}" x="-150%" y="-150%" width="400%" height="400%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="11" result="hd"/><feGaussianBlur in="hd" stdDeviation="7.7" result="hb"/><feFlood flood-color="${hc[1]}" flood-opacity="${o.glow ?? hc[2]}"/><feComposite in2="hb" operator="in" result="halo"/><feMorphology in="SourceAlpha" operator="dilate" radius="${ik}" result="m0"/><feGaussianBlur in="m0" stdDeviation="1.1" result="m1"/><feComponentTransfer in="m1" result="d"><feFuncA type="linear" slope="3.4" intercept="-1.3"/></feComponentTransfer><feFlood flood-color="#120906"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="halo"/><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`);
+    C.def(`<filter id="${flt}" x="-150%" y="-150%" width="400%" height="400%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="11" result="hd"/><feGaussianBlur in="hd" stdDeviation="7.7" result="hb"/><feFlood flood-color="${hc[1]}" flood-opacity="${o.glow ?? hc[2]}"/><feComposite in2="hb" operator="in" result="halo0"/><feMorphology in="SourceAlpha" operator="dilate" radius="20" result="g1"/><feMorphology in="g1" operator="erode" radius="20" result="g2"/><feGaussianBlur in="g2" stdDeviation="1.6" result="g3"/><feComposite in="halo0" in2="g3" operator="out" result="halo"/><feMorphology in="SourceAlpha" operator="dilate" radius="${ik}" result="m0"/><feGaussianBlur in="m0" stdDeviation="1.1" result="m1"/><feComponentTransfer in="m1" result="d"><feFuncA type="linear" slope="3.4" intercept="-1.3"/></feComponentTransfer><feFlood flood-color="#120906"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="halo"/><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`);
     C.def(h.defs); const f = new E.Fig(base(h.f.o.seed)); f.n = UID; UID += 4000; const T = n => n + h.f.o.seed;
     const chainT = b => { const c = []; while (b && J[b]) { c.unshift(b); b = J[b].parent; } return c.filter(k => pose[k]).map(k => `rotate(${pose[k]} ${J[k].pivot[0]} ${J[k].pivot[1]})`).join(' '); };
     const flush = () => { if (f.out.length) C.raw(`<g filter="url(#wob${h.f.o.seed})">${f.out.join('\n')}</g>`); f.out = []; C.def(f.defs.join('\n')); f.defs = []; };
@@ -96,7 +96,7 @@ function man(C, pose, o, arms) {
     K.lit(C, () => { C.raw(`<g transform="${T1}" filter="url(#${flt})">`); let fd = false, md = false; h.f.runs().forEach((run, i) => { const b = run.bone, side = (/^(upperarm|forearm|hand)_([nf])$/.exec(b) || [])[2];
         if (side === 'f' && !fd) { fd = true; if (arm.f && !arm.f.front) H.arm('f'); } if (i >= 18 && !md) { md = true; mid(H); }
         if (o.only === 'arms' || (o.only === 'upper' && i < 24) || b === 'crossbow' || skip.includes(i) || (side && arm[side])) return; const t = chainT(b); C.raw(t ? `<g transform="${t}">${run.body}</g>` : run.body); });
-      if (arms.top) arms.top(H); flush(); C.raw('</g>'); }, o.lit || {});
+      if (arms.top) arms.top(H); flush(); C.raw('</g>'); }, { solid: 1, ...(o.lit || {}) });
     return R; };
   return R;
 }
