@@ -18,9 +18,11 @@ function greatRefractor() {
   f.joint('pier', [640, 1500]).joint('tube', CR, 'pier').joint('finder', tp(0.6), 'tube').joint('dewcap', tp(0.87), 'tube').joint('counterweight', CR, 'pier').joint('drive', [1050, 1540]).joint('ladder', [210, 1540]).joint('chains', [1010, 96]);
 
   // ================= the lead weight on its shaft, behind everything
+  // the drive's rod first: it goes up behind the weight
+  f.bone('drive'); cyl([1010, 1290], [880, 690], 9, 9, T.iron.map(c => mix(c, '#14161c', 0.35))); for (const u of [0.16, 0.86]) { const p = lerp([1010, 1290], [880, 690], u); cyl(add(p, [3, 14]), add(p, [-3, -14]), 15, 15, T.brass.map(c => mix(c, '#14161c', 0.25))); }
   f.bone('counterweight');
   { cyl(add(CR, mul(WD, 60)), add(CR, mul(WD, 790)), 25, 23, T.iron); const n = [-WD[1], WD[0]]; for (let i = 0; i < 9; i++) { const p = add(CR, mul(WD, 716 + i * 8)); f.line([add(p, mul(n, 23)), add(p, mul(n, -23))], 2.6, INK, { op: 0.7 }); }   // the thread at its end
-    for (const [a, b, r, t] of [[484, 548, 112, T.lead], [548, 612, 118, T.lead], [612, 668, 112, T.lead], [668, 694, 52, T.brass]]) { cyl(add(CR, mul(WD, a)), add(CR, mul(WD, b)), r, r, t, { bulge: 0.1, o: { noise: 0.02 }, after: () => { for (let i = 0; i < 12; i++) { const p = add(add(CR, mul(WD, a + f.r() * (b - a))), mul(n, (f.r() - 0.5) * 2 * r)); f.stroke([p, add(p, [5, 5]), add(p, [12, 6])], 3, i % 2 ? t[4] : t[0], { op: 0.55 }); } } }); }
+    for (const [a, b, r, t] of [[470, 490, 122, T.iron], [490, 650, 100, T.lead], [650, 670, 122, T.iron], [670, 700, 50, T.brass]]) { cyl(add(CR, mul(WD, a)), add(CR, mul(WD, b)), r, r, t, { bulge: 0.1, o: { noise: 0.02 }, after: () => { for (let i = 0; i < 12; i++) { const p = add(add(CR, mul(WD, a + f.r() * (b - a))), mul(n, (f.r() - 0.5) * 2 * r)); f.stroke([p, add(p, [5, 5]), add(p, [12, 6])], 3, i % 2 ? t[4] : t[0], { op: 0.55 }); } } }); }
     const w = add(CR, mul(WD, 576)); f.line([add(w, mul(n, -40)), add(w, mul(n, 34))], 3, T.lead[4], { op: 0.8 }); for (let i = 0; i < 4; i++) { const p = add(w, mul(n, -30 + i * 20)); f.line([add(p, mul(WD, -13)), add(p, mul(WD, 11))], 4, T.lead[4], { op: 0.85 }); }   // the weight, stamped in it
     snow([[930, 846], [980, 836], [1050, 880]], 15); ice([add(add(CR, mul(WD, 640)), mul(n, 108)), add(add(CR, mul(WD, 660)), mul(n, -40)), add(add(CR, mul(WD, 640)), mul(n, -110))], 7, 26, 80); }
 
@@ -110,7 +112,7 @@ function greatRefractor() {
 
   // ================= the clockwork that turned it with the stars, stopped
   f.bone('drive');
-  { cyl([1010, 1290], [880, 690], 9, 9, T.iron); for (const u of [0.3, 0.7]) { const p = lerp([1010, 1290], [880, 690], u); cyl(add(p, [3, 14]), add(p, [-3, -14]), 15, 15, T.brass); }
+  {
     plate([[1190, 1286], [1226, 1266], [1226, 1530], [1190, 1556]], T.oak, { max: 14, grain: [0, 1] }); plate([[900, 1286], [936, 1266], [1226, 1266], [1190, 1286]], T.oak, { max: 8, grain: [1, 0], fill: T.oak[1] }); plate([[900, 1286], [1190, 1286], [1190, 1556], [900, 1556]], T.oak, { max: 20, grain: [0, 1] });
     const gl = Z([[930, 1314], [1160, 1314], [1160, 1512], [930, 1512]]), d = f.part(gl, { fill: '#151d26', shade: 0.2, inkW: 3, inkHeavy: 6, hatch: false, cast: false }); clipDraw(f, d, () => { const gear = (c, r, n, t) => { const o = []; for (let i = 0; i < n * 2; i++) for (const s of [-0.3, 0.3]) o.push([...add(c, rot([i % 2 ? r : r * 0.86, 0], (i + s) * Math.PI / n)), 1]); f.part(o, { fill: t[1], shadow: t[4], light: t[0], shade: 0.4, maxShade: 9, inkW: 2.2, inkHeavy: 4, hatch: false, cast: false }); f.line([...ell(c, r * 0.6, r * 0.6, 0, 16), add(c, [r * 0.6, 0])], 4, t[3]); f.flat(ell(c, r * 0.14, r * 0.14, 0, 8), INK); for (let i = 0; i < 4; i++) f.flat(ell(add(c, rot([r * 0.38, 0], i * 1.57 + 0.4)), r * 0.13, r * 0.13, 0, 8), '#151d26'); }; gear([1000, 1390], 58, 18, T.brass); gear([1086, 1440], 46, 15, T.brass); gear([1112, 1356], 32, 11, T.iron);
       // the governor: two brass balls thrown out and frozen there
