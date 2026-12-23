@@ -1,6 +1,0 @@
-assets/art/rigs_li/beekeeper/04_upperarm_f.webp
-assets/art/rigs_li/beekeeper/04_upperarm_f_s.webp
-assets/art/rigs_li/beekeeper/05_forearm_f.webp
-assets/art/rigs_li/beekeeper/05_forearm_f_s.webp
-assets/art/rigs_li/beekeeper/06_torch.webp
-assets/art/rigs_li/beekeeper/06_torch_s.webp
