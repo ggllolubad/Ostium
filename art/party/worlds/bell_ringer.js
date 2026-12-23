@@ -10,6 +10,7 @@
 const D = require('./kit_drowned2');
 const { K, E, INK, split, side, clip, curve, barrel, band, cel, blush, fold, crease, drop, weep, barnacles, mussel, weed, lock, FLESH, flesh, livid, vein, finger, gripBack, gripOver, wetGround, chain, rope, fray } = D;
 const { add, sub, mul, lerp, rot, mix, ell, frame, norm, lp, Fig } = E;
+const Q2 = require('./kit_foe2');
 
 function bellRinger() {
   const f = new Fig(K.base(122, { light: [0.6, -0.8], shadowTint: '#181a28', mud: '#1b2622', grimeY: 660, wobble: 1.5 }));
@@ -35,8 +36,8 @@ function bellRinger() {
   const hose = (sfx, Kn, A, fill, down) => { const p = chain([Kn, lerp(Kn, A, 0.42), add(A, [0, -2])], [46, 43, 25], { bp: [[0, 0.8, 0.1, 0.3], [1, 0.1, 0.1, 0.25]], bq: [[0, 0.8, 0.16, 0.3], [1, 0.1, 0.12, 0.25]] }); f.bone('shin' + sfx); const d = f.part(p, down ? SK({ fill: mix('#b7b4a4', FLESH.d, sfx === '_f' ? 0.3 : 0.1), maxShade: 8 }) : HS({ fill })); const F = (q, w) => fold(f, q, w, fill);
     clip(f, d, () => { cel(f, [lp(Kn, A, 0, 6), lp(Kn, A, 0.5, 6), lp(Kn, A, 1, 3), lp(Kn, A, 1, 30), lp(Kn, A, 0, 40)], down ? FLESH.d : '#14120d', 0.5, 0.5); if (!down) for (const [t, w] of [[0.5, 5], [0.62, 5], [0.76, 6], [0.86, 6]]) F([lp(Kn, A, t, -16), lp(Kn, A, t + 0.05, 0), lp(Kn, A, t + 0.01, 14)], w); else { vein(f, lp(Kn, A, 0.4, -4), 1.7, 44); livid(f, [lp(Kn, A, 0.7, 12), lp(Kn, A, 0.7, -12), lp(Kn, A, 1, -12), lp(Kn, A, 1, 14)], '#5a4d78', 0.4); } });
     if (down) { const r = f.part([lp(Kn, A, 0.72, 15), lp(Kn, A, 0.7, 0), lp(Kn, A, 0.73, -15), lp(Kn, A, 0.82, -18), lp(Kn, A, 0.92, -16), lp(Kn, A, 0.98, -13), lp(Kn, A, 0.98, 15), lp(Kn, A, 0.88, 19)], HS({ fill })); clip(f, r, () => { for (const t of [0.78, 0.85, 0.92]) F([lp(Kn, A, t, -18), lp(Kn, A, t + 0.03, 0), lp(Kn, A, t - 0.01, 18)], 6); }); } };
-  f.bone('thigh_f'); f.part(chain([HF, KF], [70, 50]), CS({ fill: '#1d1e26' })); hose('_f', KF, AF, '#3f3c32', false); f.bone('foot_f'); shoe(AF, '#3a2f27', false);
-  f.bone('thigh_n'); f.part(chain([HN, KN], [74, 52]), CS({ fill: '#22232b' })); hose('_n', KN, AN, '#4c483c', true); f.bone('foot_n'); shoe(AN, '#46382d', true);
+  hose('_f', KF, AF, '#3f3c32', false); f.bone('foot_f'); shoe(AF, '#3a2f27', false);
+  hose('_n', KN, AN, '#4c483c', true); f.bone('foot_n'); shoe(AN, '#46382d', true);
 
   // ---- the bell arm: up and forward from the far shoulder, past the crown of his head; the sleeve has slid to the elbow
   { const wF = add(WF, [-5, 14]), e = norm(add(norm(sub(EF, SF)), norm(sub(WF, EF)))), sk = chain([lerp(SF, EF, 0.4), EF, wF], [40, 34, 22], { bp: [[1, 0.3, 0.12, 0.2]], bq: [[1, 0.26, 0.3, 0.22]] });
@@ -104,7 +105,10 @@ function bellRinger() {
     f.stroke(hF([[0.165, 0.29], [0.23, 0.236], [0.31, 0.222], [0.385, 0.232]]), 3.6, '#8a8796'); f.stroke(hF([[0.17, 0.37], [0.22, 0.43], [0.29, 0.452], [0.362, 0.434]]), 4, '#8a8796'); f.stroke(hF([[0.23, 0.45], [0.29, 0.468], [0.35, 0.452]]), 1.8, '#dcdcd6', { op: 0.6 }); }
   // a fringe of grey, wet to the skull; behind it, where the ear was, the slot
   for (const [r, w, c] of [[[[-0.3, -0.36], [-0.41, -0.18], [-0.42, 0.04], [-0.35, 0.22]], 10, '#5b5c54'], [[[-0.24, -0.34], [-0.34, -0.16], [-0.36, 0.04], [-0.29, 0.2]], 9, '#707167'], [[[-0.17, -0.3], [-0.26, -0.14], [-0.28, 0.02], [-0.22, 0.16]], 8, '#62635a'], [[[-0.12, -0.24], [-0.19, -0.16], [-0.215, -0.04], [-0.19, 0.07]], 5.5, '#7c7d72']]) lock(f, hF(r), w, c);
-  D.unmade(f, h([-0.14, -0.02]), 5, 13, hA - 0.12);
+  // the ear itself is there, what the void left of it: the rim gone at the top and behind, the lobe hanging, and a slot in the middle
+  { const e = hF([[-0.075, -0.13], [-0.105, -0.2, 1], [-0.135, -0.165], [-0.165, -0.19, 1], [-0.205, -0.12], [-0.222, -0.02], [-0.205, 0.07], [-0.165, 0.12], [-0.14, 0.185], [-0.095, 0.18], [-0.08, 0.11], [-0.062, 0.02]]), de = f.part(e, SK({ fill: '#a8a59b', shade: 0.4, maxShade: 5, inkW: 1.3, inkHeavy: 2.6, cast: true, castOp: 0.4, hatch: false }));
+    clip(f, de, () => { f.stroke(hF([[-0.115, -0.15], [-0.185, -0.1], [-0.198, 0.0], [-0.175, 0.075]]), 3, '#e4e1d0', { op: 0.7 }); f.stroke(hF([[-0.115, -0.115], [-0.165, -0.08], [-0.172, 0.0], [-0.145, 0.075], [-0.115, 0.1]]), 2.6, '#3a3950', { op: 0.75 }); f.stroke(hF([[-0.085, 0.03], [-0.1, 0.09], [-0.09, 0.14]]), 1.8, '#3a3950', { op: 0.6 }); });
+    D.unmade(f, h([-0.122, -0.02]), 2.6, 8, hA - 0.1); }
   for (const [a, l, dx] of [[[-0.36, 0.14], 52, -5], [[-0.3, 0.18], 40, 2], [[-0.42, 0.04], 64, -8]]) { const p = h(a); lock(f, [p, add(p, [dx * 0.6, l * 0.5]), add(p, [dx, l])], 7, '#66675d'); }
   weep(f, [h([0.33, 0.455]), add(h([0.33, 0.455]), [1, 14]), add(h([0.33, 0.455]), [0, 32])], 3, { end: 1 }); drop(f, add(h([0.42, 0.14]), [0, 9]), 0.9);
 
@@ -113,9 +117,14 @@ function bellRinger() {
     const d = f.part(chain([EN, wN], [40, 25], { bp: [[0, 0.35, 0.12, 0.22]], bq: [[0, 0.3, 0.22, 0.22]] }), SK({ maxShade: 7 })); clip(f, d, () => { cel(f, [lp(EN, wN, -0.1, 4), lp(EN, wN, 0.5, 5), lp(EN, wN, 1.1, 3), lp(EN, wN, 1.1, 30), lp(EN, wN, -0.1, 34)], FLESH.d, 0.5, 0.5); vein(f, lp(EN, wN, 0.4, -5), 1.0, 34); for (const t of [0.62, 0.78, 0.92]) { f.stroke(curve([lp(EN, wN, t, -15), lp(EN, wN, t + 0.07, 0), lp(EN, wN, t + 0.03, 14)], 4), 4, RAW, { op: 0.75 }); f.stroke(curve([lp(EN, wN, t + 0.03, -15), lp(EN, wN, t + 0.1, 0)], 4), 1.3, '#e2c0ae', { op: 0.6 }); } });
     const S0 = [[256, 316], [236, 322], [220, 342], [218, 372], [232, 408], [250, 444], [266, 470], [276, 492, 1], [284, 478], [294, 488, 1], [300, 470], [312, 474, 1], [316, 454], [322, 440, 1], [312, 416], [302, 384], [290, 350], [276, 326]];
     split(f, () => { const q = f.part(S0, CS({ maxShade: 11 })); clip(f, q, () => { cel(f, [[210, 340], [236, 356], [250, 400], [280, 470], [270, 500], [210, 430]], '#06070c', 0.6, 0.5); cel(f, [[256, 326], [274, 336], [288, 372], [292, 396], [276, 384], [262, 356]], CL, 0.42, 0); C([[304, 404], [276, 420], [240, 414]], 10); C([[310, 424], [282, 442], [256, 440]], 10); C([[250, 330], [246, 362], [258, 396]], 9, { op: 0.8 }); C([[296, 440], [292, 458], [284, 480]], 8, { open: 1 }); C([[276, 440], [274, 460], [276, 488]], 8, { open: 1 }); }); }, [['upperarm_n', side(EN, mul(e, -1), 26)], ['forearm_n', side(EN, e, 26)]]);
-    f.bone('rope_end'); const rd = -0.5, T = frame(WN, rd, 1), b0 = T([[-20, 2]])[0], t0 = T([[24, 0]])[0];
-    rope(f, [T([[8, 1]])[0], b0, add(b0, [-15, 30]), add(b0, [-19, 66]), add(b0, [-15, 104])], 11); fray(f, add(b0, [-15, 105]), [0.06, 1], 9, 6, 17);   // both ends hang free: run on into the coil at his hip it broke whenever the arm swung rope(f, [T([[-8, 0]])[0], t0, add(t0, [16, 4]), add(t0, [24, 24]), add(t0, [22, 44])], 10); fray(f, add(t0, [22, 45]), [-0.05, 1], 9, 6, 15);
-    f.bone('hand_n'); gripBack(f, T, 23, wN, SK({ inkHeavy: 2.6 })); for (const x of [-0.24, 0.16]) f.flat(T([[23 * x - 4, 2], [23 * x + 2, -2], [23 * x + 5, 3], [23 * x - 1, 6]]), RAW, { op: 0.7 }); drop(f, add(WN, [-6, 34]), 1); }
+    // a fist hanging at the end of the arm, shut on the bell rope: the rope goes in by the little finger and comes out past the
+    // thumb, and both ends fall straight (they hang free of the coil at his hip: a rope between the two broke whenever the arm swung)
+    const hw = [WN[0] - 10, WN[1] - 20], ha = 1.22, hs = 27, FQ = frame(hw, ha, hs), hq = (x, y) => FQ([[x, y]])[0], r0 = hq(1.06, 0.62), r1 = hq(1.02, -0.6);
+    f.bone('rope_end'); rope(f, [hq(1.02, 0), r0, add(r0, [-9, 14]), add(r0, [-12, 60]), add(r0, [-9, 112])], 11); fray(f, add(r0, [-9, 113]), [0.06, 1], 9, 6, 17);
+    rope(f, [hq(1.02, 0), r1, add(r1, [7, 12]), add(r1, [8, 34])], 11); fray(f, add(r1, [8, 35]), [-0.04, 1], 9, 6, 13);
+    f.bone('hand_n'); { const HT = { c: '#b7b4a4', d: '#6b6c80', l: '#e4e1d0', dd: '#33344a' }; Q2.hangFist(f, hw, ha, hs, HT, { nail: '#7c869a' });
+      for (const y of [-0.36, -0.08, 0.2]) f.flat([hq(0.8, y - 0.08), hq(0.92, y - 0.1), hq(0.96, y + 0.06), hq(0.82, y + 0.1)], RAW, { op: 0.62 }); vein(f, hq(0.12, 0.05), ha - 0.1, 18); for (const t of [0.02, 0.2]) f.stroke(curve([hq(t, -0.42), hq(t + 0.14, 0), hq(t + 0.05, 0.4)], 4), 3.6, RAW, { op: 0.6 }); }
+    drop(f, add(r0, [-9, 140]), 1); }
   return f;
 }
 module.exports = { bellRinger, heroes: [{ key: 'drowned_bell_ringer', w: 600, h: 820, flip: true, build: bellRinger }] };

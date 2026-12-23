@@ -13,6 +13,7 @@
 const D = require('./kit_drowned2');
 const { K, E, INK, split, side, clip, curve, barrel, band, cel, blush, fold, crease, drop, weep, barnacles, mussel, weed, lock, FLESH, flesh, livid, vein, finger, bareFoot, wetGround } = D;
 const { add, sub, mul, lerp, rot, mix, ell, frame, norm, lp, Fig } = E;
+const Q2 = require('./kit_foe2');
 
 function weepingNun() {
   const f = new Fig(K.base(126, { light: [0.6, -0.8], shadowTint: '#141826', mud: '#16222a', grimeY: 740, wobble: 1.4 }));
@@ -29,7 +30,7 @@ function weepingNun() {
   f.joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f');
   f.joint('thigh_n', HN, 'pelvis').joint('shin_n', KN, 'thigh_n').joint('foot_n', AN, 'shin_n');
   f.joint('thigh_f', HF, 'pelvis').joint('shin_f', KF, 'thigh_f').joint('foot_f', AF, 'shin_f');
-  f.joint('veil', h([-0.35, -0.3]), 'head').joint('skirt', [266, 456], 'pelvis').joint('rosary', WN, 'hand_n').joint('tears', h([0.2, 0.0]), 'head');
+  f.joint('veil', h([-0.35, -0.3]), 'head').joint('skirt', [266, 456], 'pelvis').joint('rosary', [341, 462], 'hand_n').joint('tears', h([0.2, 0.0]), 'head');
 
   f.bone('root'); wetGround(f, [262, 790], 176, 12, 0.55);
   // ---- her feet, bare, under the hem (she gave her shoes away); the legs above them are only for a skirt that swings
@@ -125,6 +126,7 @@ function weepingNun() {
     clip(f, d, () => { cel(f, [[226, 420], [248, 436], [262, 470], [272, 504], [226, 504]], '#07080f', 0.55, 0.5); cel(f, [[250, 404], [284, 408], [282, 424], [256, 418]], BL, 0.42, 0); B([[246, 408], [262, 442], [274, 494]], 12, { open: 1 }); B([[262, 410], [276, 438], [282, 470]], 9, { open: 1 }); B([[236, 420], [246, 452], [258, 486]], 9, { open: 1 }); });
     const cf = [[283, 405], [292, 406], [296, 424], [294, 448], [289, 474], [283, 501, 1], [275, 495], [279, 468], [283, 444], [285, 424]], dc = f.part(cf, LN({ maxShade: 5, inkHeavy: 2.4 })); clip(f, dc, () => { crease(f, [[292, 432], [287, 436], [284, 434]], 2, 0.6); crease(f, [[291, 460], [284, 462], [280, 459]], 2, 0.6); f.stroke(curve([[272, 482], [280, 486], [290, 480]], 3), 2.6, '#7b5836', { op: 0.6 }); }); f.line(curve([[284, 408], [285, 430], [281, 460], [277, 488]], 4), 0.9, '#5a5648', { op: 0.7, dash: '3 2.6' }); }
 
+  f.bone('torso'); f.part([[296, 300], [306, 322], [300, 352], [276, 372], [246, 380], [232, 356], [244, 326], [270, 306]], HB({ fill: '#171923', shadow: '#080910', light: '#3a4152', cast: false }));
   // ---- the veil: wet black wool over the linen, stuck to the skull and the hollow of the nape, down over the shoulder
   f.bone('veil');
   { const V = [h([0.46, -0.24]), h([0.47, -0.36]), h([0.34, -0.55]), h([0.08, -0.66]), h([-0.22, -0.62]), h([-0.47, -0.42]), h([-0.58, -0.1]), h([-0.5, 0.2]), [276, 304], [252, 316], [228, 338], [211, 372], [204, 414], [205, 446], [198, 478, 1], [212, 471], [224, 478], [237, 490, 1], [242, 470], [252, 452], [260, 462, 1], [263, 434], [270, 404], [282, 372], [296, 350], h([-0.32, 0.4]), h([-0.355, 0.2]), h([-0.31, 0.0]), h([-0.22, -0.24]), h([-0.02, -0.4]), h([0.22, -0.41])];
@@ -140,26 +142,28 @@ function weepingNun() {
     for (const p of [[0.02, -0.41], [-0.27, -0.12]]) { const c = h(p); f.line([add(c, [-3, 3]), add(c, [4, -5])], 1.4, '#a9a690'); f.flat(ell(add(c, [4.6, -5.6]), 2, 2, 0, 8), '#c6bd96', { stroke: INK, sw: 1 }); }   // the pins that hold it
     barnacles(f, [[226, 344, 5.6], [236, 335, 4.8], [218, 356, 5], [229, 352, 4]]); drop(f, [198, 488], 1); drop(f, [237, 500], 1); }
 
-  // ---- the hands: the far one's palm under, the near one laid on it, the far fingers folded back over the knuckles
-  f.bone('hand_f'); { const d = f.part([[322, 444], [340, 436], [356, 434], [362, 444], [358, 458], [346, 466], [328, 464], [320, 456]], SK({ fill: '#9ea3a6', maxShade: 6, inkHeavy: 2.4 })); clip(f, d, () => cel(f, [[318, 454], [342, 456], [364, 450], [360, 474], [318, 474]], FLESH.d, 0.55, 0.5)); }
-  f.bone('hand_n'); { const L = SK({ inkHeavy: 2 });
-    for (const [a, b, c, e, w] of [[[326, 444], [336, 452], [340, 462], [336, 468], 8.4], [[330, 440], [343, 447], [348, 458], [344, 465], 8.8], [[333, 435], [348, 440], [354, 451], [351, 459], 8.6]]) finger(f, [a, b, c, e], w, w * 0.8, L);
-    const d = f.part([[301, 425], [316, 421], [330, 424], [339, 431], [338, 440], [332, 448], [322, 450], [308, 446], [300, 443]], SK({ maxShade: 6, inkHeavy: 2 })); clip(f, d, () => { cel(f, [[300, 440], [320, 442], [332, 446], [330, 456], [300, 452]], FLESH.d, 0.5, 0.4); for (const q of [[332, 430], [331, 437], [326, 443]]) { f.line([[306, 434], lerp([306, 434], q, 0.6), q], 1.1, '#3a3a52', { op: 0.55 }); blush(f, ell(q, 3.2, 2.6, 0, 7), '#f1f3e8', 0.8, 1); } vein(f, [308, 430], 0.1, 20); });
-    finger(f, [[312, 446], [322, 454], [332, 456]], 8.4, 6.6, L, { nail: 1 }); }   // near thumb, tucked under
-  f.bone('hand_f'); { const L = SK({ fill: '#a9aeae', inkHeavy: 2 }); for (const [a, b, c, w] of [[[360, 440], [352, 427], [337, 423], 7.8], [[361, 447], [355, 434], [341, 430], 7.6]]) finger(f, [a, b, c], w, w * 0.82, L, { nail: 1 }); }
+  // ---- the hands, wrung: the far one shut and held low, its knuckles toward us and in the shade; the near one laid over it from
+  // above, four fingers down across it with dark between them, the thumb along the top
+  f.bone('hand_f'); { const HT = { c: '#8f96a6', d: '#565c78', l: '#b9c1cc', dd: '#2c2d44' }; f.part([[338, 440], [356, 440], [360, 454], [350, 464], [336, 458]], SK({ fill: HT.c, maxShade: 5, cast: false, inkHeavy: 2 })); Q2.hangFist(f, [351, 451], 2.72, 23, HT, { flip: true, nail: '#5f6c84' }); }
+  f.bone('hand_n'); { const HT = { c: '#b9bdb8', d: '#6c7086', l: '#e8ebe0', dd: '#33344a' }, L = SK({ inkHeavy: 2 });
+    [[[330, 445], [337, 456], [335, 468], 8.6], [[337, 441], [346, 452], [345, 466], 9], [[342, 435], [354, 446], [354, 460], 9], [[344, 429], [360, 438], [362, 451], 8.4]].forEach(([a, b, c, w]) => { f.line(curve([a, b, c], 4), w + 4, '#10111a', { op: 0.85 }); finger(f, [a, b, c], w, w * 0.8, L, { nail: 1 }); });
+    const bk = [[300, 425], [316, 420], [332, 419], [345, 424], [350, 431], [346, 437], [343, 441], [337, 445], [331, 450], [320, 450], [308, 446], [299, 444]], d = f.part(bk, SK({ fill: HT.c, maxShade: 6, inkHeavy: 2.2 }));
+    clip(f, d, () => { cel(f, [[298, 440], [318, 442], [332, 448], [330, 458], [298, 454]], HT.d, 0.55, 0.4); for (const q of [[331, 446], [338, 441], [344, 435], [346, 428]]) { f.stroke([[304, 434], lerp([304, 434], q, 0.6), q], 1.8, HT.l, { op: 0.5 }); f.flat(ell(q, 2.9, 2.2, 0.6, 8), '#eef0e4', { op: 0.5 }); f.line([add(q, [2, -3]), add(q, [3.4, 0]), add(q, [2, 3])], 1, INK, { op: 0.5 }); } for (const q of [[334, 442], [341, 437], [345, 431]]) f.stroke([lerp([306, 434], q, 0.35), q], 2, HT.d, { op: 0.75 }); vein(f, [308, 429], 0.05, 22); });
+    finger(f, [[314, 424], [330, 414], [346, 415]], 9, 7, L, { nail: 1 });   // the thumb
+    for (const p of [[332, 418], [357, 437]]) { for (const [dx, dy] of [[-8, -5], [-4, -10], [6, -9], [9, -4]]) f.stroke([p, add(p, [dx * 0.6, dy]), add(p, [dx, dy * 0.6])], 1.6, '#cfe4ea', { op: 0.85 }); f.flat(ell(p, 5, 1.8, 0, 9), '#cfe4ea', { op: 0.6 }); } }   // where the tears strike: on the hand, so that they stay with it
 
   // ---- the beads: boxwood gone black, looped over the fingers, a paternoster bead between tens, a plain bronze cross
   f.bone('rosary');
   { const run = (pts, big) => { const c = curve(pts, 14); let last = null; f.line(c, 1.2, '#2a2118'); c.forEach((p, i) => { if (last && E.len(sub(p, last)) < 7.6) return; last = p; const r = big.includes(i) ? 4.4 : 3.1; f.flat(ell(p, r, r, 0, 10), '#4a2f22', { stroke: INK, sw: 1.2 }); f.flat(ell(add(p, [r * 0.28, -r * 0.32]), r * 0.42, r * 0.34, 0, 7), '#b58a68', { op: 0.9 }); }); };
-    run([[330, 462], [322, 490], [320, 520], [327, 548]], [14]); run([[346, 464], [348, 494], [342, 524], [330, 548]], [22]); run([[328, 552], [328, 572]], [0]);
+    run([[335, 466], [324, 490], [320, 520], [327, 548]], [14]); run([[347, 464], [349, 494], [342, 524], [330, 548]], [22]); run([[328, 552], [328, 572]], [0]);
     const x = [328, 578], BR = { fill: '#7a6a42', shadow: '#2a2416', light: '#c9b67e', shade: 0.42, maxShade: 2.4, inkW: 1.2, inkHeavy: 1.9, hatch: false, k: 0.2 };
     f.part([[-3, 0], [3, 0], [3, 11], [12, 11], [12, 17], [3, 17], [3.4, 36], [-3.4, 36], [-3, 17], [-12, 17], [-12, 11], [-3, 11]].map(p => add(x, p)), BR); f.line([[-1, 2], [-1, 34]].map(p => add(x, p)), 1, '#e0d09a', { op: 0.7 }); f.flat([[-8, 12], [-3, 12], [-3, 16], [-9, 16]].map(p => add(x, p)), '#4f7a68', { op: 0.6 }); f.flat([[-3, 26], [2, 25], [2, 33], [-3, 34]].map(p => add(x, p)), '#4f7a68', { op: 0.55 }); }
 
   // ---- the tears: down the cheek and the nose, off the face, plumb on to her hands, never stopping
   f.bone('tears');
-  { const run = (pts, w) => { const c = curve(pts, 7), n = c.length - 1, ws = c.map((_, i) => w * (0.7 + 0.3 * Math.sin(i * 1.1) + 0.25 * Math.sin(i * 0.43))); f.flat(band(c, ws.map(v => v + 2)), '#22323e', { op: 0.75 }); f.flat(band(c, ws), '#8fb6c8', { op: 0.92 }); f.flat(band(c.map(p => add(p, [w * 0.14, 0])), ws.map((v, i) => i % 7 < 5 ? v * 0.36 : 0.2)), '#eef8fa', { op: 0.95 }); return c[n]; };
-    const a = run([h([0.2, 0.02]), h([0.24, 0.12]), h([0.255, 0.26]), h([0.27, 0.4]), h([0.29, 0.5]), add(h([0.29, 0.5]), [0, 30]), add(h([0.29, 0.5]), [0, 60]), [add(h([0.29, 0.5]), [0, 0])[0], 428]], 3.6), b = run([h([0.31, 0.0]), h([0.36, 0.08]), h([0.425, 0.14]), add(h([0.43, 0.15]), [0, 26]), add(h([0.43, 0.15]), [0, 70]), [h([0.43, 0.15])[0], 430]], 3);
-    for (const p of [a, b]) { for (const [dx, dy] of [[-8, -5], [-4, -10], [6, -9], [9, -4]]) f.stroke([p, add(p, [dx * 0.6, dy]), add(p, [dx, dy * 0.6])], 1.6, '#cfe4ea', { op: 0.85 }); f.flat(ell(p, 5, 1.8, 0, 9), '#cfe4ea', { op: 0.6 }); } }
+  { const run = (pts, w) => { const c = curve(pts, 7), n = c.length - 1, ws = c.map((_, i) => Math.min(1, (n - i) / 7 + 0.12) * w * (0.7 + 0.3 * Math.sin(i * 1.1) + 0.25 * Math.sin(i * 0.43))); f.flat(band(c, ws.map(v => v + 2)), '#22323e', { op: 0.75 }); f.flat(band(c, ws), '#8fb6c8', { op: 0.92 }); f.flat(band(c.map(p => add(p, [w * 0.14, 0])), ws.map((v, i) => i % 7 < 5 ? v * 0.36 : 0.2)), '#eef8fa', { op: 0.95 }); return c[n]; };
+    const a = run([h([0.2, 0.02]), h([0.24, 0.12]), h([0.255, 0.26]), h([0.27, 0.4]), h([0.29, 0.5]), add(h([0.29, 0.5]), [0, 30]), [add(h([0.29, 0.5]), [0, 0])[0], 404]], 3.6), b = run([h([0.31, 0.0]), h([0.36, 0.08]), h([0.425, 0.14]), add(h([0.43, 0.15]), [0, 26]), add(h([0.43, 0.15]), [0, 70]), [h([0.43, 0.15])[0], 418]], 3);
+    for (const p of [a, b]) { drop(f, add(p, [0.4, 9]), 1); } }
   return f;
 }
 module.exports = { weepingNun, heroes: [{ key: 'weeping_nun', w: 600, h: 820, flip: true, build: weepingNun }] };

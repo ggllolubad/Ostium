@@ -44,7 +44,7 @@ function motherOfBrine() {
   const hr = pal('#1b231c', { d: '#101612', dd: '#070a09', l: '#4a5c48' }), hr2 = pal('#273024', { d: '#151b15', dd: '#0a0d0a', l: '#5f7050' }), hide = pal('#4a3322', { d: '#261a12', dd: '#110b08', l: '#8c6846' }), iron = { fill: '#5c5f62', shadow: '#24262c', light: '#b6babc', shade: 0.4, hatch: false, cast: false, inkW: 1.8, inkHeavy: 3 }, weed = pal('#2a3320', { d: '#161c12', dd: '#0b0e08', l: '#6f7c48' });
   const vein = '#44508a', livid = '#574a78';
   const HC = [900, 722], hA = 0.17, H = 368, hF = E.frame(HC, hA, H), h1 = q => hF([q])[0];
-  const SN = [578, 1008], EN = [384, 1246], WN = [226, 1168], SF = [1012, 1008], EF = [1240, 1112], WF = [1372, 996];
+  const SN = [578, 1008], EN = [390, 1222], WN = [232, 1134], SF = [1012, 1008], EF = [1240, 1112], WF = [1372, 996];
   f.joint('water', [770, gy]).joint('pelvis', [770, 1500], 'water').joint('torso', [770, 1420], 'pelvis').joint('head', [850, 912], 'torso');
   f.joint('hair_1', h1([-0.38, -0.2]), 'head').joint('hair_2', h1([-0.14, -0.46]), 'head').joint('hair_3', h1([0.16, -0.44]), 'head');
   f.joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n');
@@ -92,20 +92,20 @@ function motherOfBrine() {
   // outline; the skin comes grey through it where it clings; every fold is dragged from the armhole down round the arm toward the
   // elbow, where she has shoved it up out of the way and it has jammed in a wet roll. m: the arm (limb2's points)
   const wetSleeve = (b, m, tE, p, sk, far) => { f.bone(b); const { pu, h } = m, a = h[0], c = h[1], L = norm(f.o.light), n = norm(sub(pu(0.3, 1), pu(0.3, 0))), lit = n[0] * L[0] + n[1] * L[1] > 0 ? 1 : -1;
-    const O = [pu(-0.3, 0), pu(-0.26, a * 0.62), pu(-0.1, a * 1.0), pu(0.06, a * 1.12), pu(0.2, a * 1.06), pu(0.32, c * 0.99), pu(0.44, c * 1.08), pu(tE, c * 1.03)], I = [pu(tE, -c * 1.08), pu(0.44, -c * 1.27), pu(0.32, -c * 1.24), pu(0.18, -a * 1.0), pu(0.04, -a * 1.06), pu(-0.1, -a * 0.98), pu(-0.25, -a * 0.6)];
+    const O = [pu(-0.3, 0), pu(-0.26, a * 0.62), pu(-0.1, a * 0.98), pu(0.06, a * 1.05), pu(0.17, a * 1.0), pu(0.27, c * 0.98), pu(0.33, c * 0.94), pu(0.39, c * 1.03), pu(0.45, c * 0.98), pu(0.51, c * 1.05), pu(tE, c * 1.0)], I = [pu(tE, -c * 1.04), pu(0.5, -c * 1.2), pu(0.45, -c * 1.1), pu(0.38, -c * 1.22), pu(0.3, -c * 1.12), pu(0.18, -a * 0.97), pu(0.04, -a * 1.06), pu(-0.1, -a * 0.98), pu(-0.25, -a * 0.6)];
     const q = [...O, pu(tE + 0.03, c * 0.4), pu(tE + 0.03, -c * 0.5), ...I]; f.part(q, cloth(f, p, { shade: 0, hi: 0, hatch: false, inkW: 0, inkHeavy: 0, texOp: 0.3, castOp: 0.4 }));
     clip(f, q, () => {
       const T = [-0.32, -0.1, 0.08, 0.26, 0.42, 0.56, 0.7], e = T.map((t, k) => pu(t, -lit * (t < 0.2 ? a : c) * [0.1, 0.24, 0.3, 0.12, 0.3, 0.34, 0.2][k])), far1 = T.map(t => pu(t, -lit * a * 1.7));
       plane(f, [...e, ...far1.slice().reverse()], p.d, 0.85); plane(f, [...T.map((t, k) => pu(t, -lit * (t < 0.2 ? a : c) * [0.5, 0.62, 0.66, 0.56, 0.68, 0.7, 0.6][k])), ...far1.slice().reverse()], p.dd, 0.5); hatch(f, e, T.map(t => pu(t, -lit * a * 1.2)), 34, { op: 0.42, w: 2, bow: 4 });
       // skin through wet linen, on what stands out: the cap of the shoulder, the muscle under it
-      plane(f, [pu(-0.12, lit * a * 0.1), pu(-0.08, lit * a * 0.7), pu(0.08, lit * a * 0.86), pu(0.22, lit * a * 0.7), pu(0.27, lit * a * 0.24), pu(0.1, -lit * a * 0.08)], sk.c, 0.5); plane(f, [pu(0.34, lit * c * 0.2), pu(0.37, lit * c * 0.78), pu(0.5, lit * c * 0.84), pu(0.6, lit * c * 0.5), pu(0.5, lit * c * 0.04)], sk.c, 0.5);
+      plane(f, [pu(-0.12, lit * a * 0.1), pu(-0.08, lit * a * 0.7), pu(0.08, lit * a * 0.86), pu(0.22, lit * a * 0.7), pu(0.27, lit * a * 0.24), pu(0.1, -lit * a * 0.08)], sk.c, 0.72); plane(f, [pu(0.34, lit * c * 0.2), pu(0.37, lit * c * 0.78), pu(0.5, lit * c * 0.84), pu(0.6, lit * c * 0.5), pu(0.5, lit * c * 0.04)], sk.c, 0.72);
       plane(f, [pu(-0.08, lit * a * 0.34), pu(-0.05, lit * a * 0.7), pu(0.09, lit * a * 0.78), pu(0.17, lit * a * 0.6), pu(0.06, lit * a * 0.36)], p.l, 0.55); plane(f, [pu(0.37, lit * c * 0.42), pu(0.4, lit * c * 0.76), pu(0.52, lit * c * 0.74), pu(0.55, lit * c * 0.5)], p.l, 0.5);
       // the folds: long, unequal, wound round the arm, crowding at the elbow
-      for (const [x, y, z, w] of [[[-0.16, 0.86], [0.1, 0.36], [0.62, -0.1], 13], [[-0.06, 1.0], [0.24, 0.62], [0.66, 0.24], 11], [[-0.2, 0.3], [0.06, -0.12], [0.56, -0.52], 15], [[0.24, 0.98], [0.42, 0.6], [0.66, 0.5], 9], [[-0.12, -0.3], [0.16, -0.6], [0.52, -0.86], 14], [[0.3, -1.1], [0.44, -0.72], [0.62, -0.62], 11]]) { const g = ([t, k]) => pu(t, lit * k * (t < 0.2 ? a : c)); V.fold(f, [g(x), lerp(lerp(g(x), g(z), 0.33), g(y), 0.7), lerp(lerp(g(x), g(z), 0.68), g(y), 0.45), g(z)], w, p, { grow: 0.3 }); }
+      for (const [x, y, z, w] of [[[-0.16, 0.86], [0.1, 0.36], [0.62, -0.1], 13], [[-0.06, 1.0], [0.24, 0.62], [0.66, 0.24], 11], [[-0.2, 0.3], [0.06, -0.12], [0.56, -0.52], 15], [[0.24, 0.98], [0.42, 0.6], [0.66, 0.5], 9], [[-0.12, -0.3], [0.16, -0.6], [0.52, -0.86], 14], [[0.3, -1.1], [0.44, -0.72], [0.62, -0.62], 11], [[0.36, 1.05], [0.44, 0.44], [0.47, -0.3], 12], [[0.47, 1.05], [0.52, 0.5], [0.53, -0.1], 10], [[0.4, -1.2], [0.47, -0.7], [0.5, -0.2], 12]]) { const g = ([t, k]) => pu(t, lit * k * (t < 0.2 ? a : c)); V.fold(f, [g(x), lerp(lerp(g(x), g(z), 0.33), g(y), 0.7), lerp(lerp(g(x), g(z), 0.68), g(y), 0.45), g(z)], w, p, { grow: 0.3 }); }
       for (const [t, k, l] of [[0.0, 0.82, 0.12], [0.4, 0.7, 0.1], [0.14, 0.7, 0.07]]) f.stroke([pu(t, lit * a * k), pu(t + l / 2, lit * a * (k - 0.03)), pu(t + l, lit * a * (k - 0.1))], 4.4, '#f4f7ee', { op: far ? 0.4 : 0.65 }); });   // wet
     f.line(O, lit > 0 ? 2.6 : 4.6, INK); f.line(I, lit > 0 ? 4.6 : 2.6, INK);
     // the roll: pushed up by hand, so it is thick on one side and thin on the other, and creased along the arm
-    const w = (k, x) => pu(tE + x, k * c), r = [w(1.08, -0.08), w(1.2, -0.01), w(1.12, 0.07), w(0.5, 0.115), w(-0.3, 0.12), w(-1.02, 0.09), w(-1.22, 0.02), w(-1.14, -0.07), w(-0.5, -0.045), w(0.4, -0.05)]; f.part(r, cloth(f, p, { maxShade: 15, inkW: 2, inkHeavy: 4 }));
+    const w = (k, x) => pu(tE + x, k * c), r = [w(1.03, -0.05), w(1.13, 0.0), w(1.06, 0.05), w(0.62, 0.075), w(0.3, 0.11), w(-0.1, 0.1), w(-0.5, 0.125), w(-0.98, 0.085), w(-1.17, 0.015), w(-1.08, -0.045), w(-0.6, -0.02), w(-0.1, -0.04), w(0.4, -0.02)]; f.part(r, cloth(f, p, { maxShade: 15, inkW: 2, inkHeavy: 4 }));
     clip(f, r, () => { for (const [k, d, z] of [[0.86, 0.2, 9], [0.42, -0.24, 11], [0.02, 0.3, 8], [-0.4, -0.2, 11], [-0.82, 0.16, 9]]) V.fold(f, [w(k, -0.09), w(k + d * 0.5, 0.0), w(k + d, 0.12)], z, p); f.stroke([w(1.1, -0.01), w(0.3, 0.035), w(-0.5, 0.03), w(-1.15, 0.0)], 5, p.dd, { op: 0.55 }); plane(f, [w(lit * 0.9, -0.05), w(lit * 0.3, -0.03), w(lit * 0.3, 0.01), w(lit * 0.95, -0.01)], p.l, 0.5); });
     const lo = r.reduce((z, y) => y[1] > z[1] ? y : z); runlet(f, [add(lo, [-4, -4]), add(lo, [-3, 26]), add(lo, [-5, 50])], 4, 0.6); };
   wetSleeve('upperarm_f', armF, 0.56, linF, far, true);
@@ -113,7 +113,7 @@ function motherOfBrine() {
 
   // ================================================================ skirts, spread on the water
   f.bone('pelvis');
-  { const sk = [[560, 1290], [520, 1380], [470, 1470], [420, 1546], [560, 1566], [800, 1572], [1020, 1566], [1150, 1546], [1110, 1460], [1066, 1380], [1022, 1290]];
+  { const sk = [[560, 1290], [520, 1380], [478, 1470], [446, 1536], [560, 1546], [800, 1550], [1020, 1546], [1132, 1536], [1106, 1460], [1066, 1380], [1022, 1290]];
     f.part(sk, cloth(f, wool, { maxShade: 50, texOp: 0.5 })); clip(f, sk, () => { for (const [q, w] of [[[[590, 1300], [560, 1400], [500, 1560]], 26], [[[640, 1310], [616, 1420], [580, 1560]], 26], [[[1000, 1300], [1040, 1420], [1100, 1560]], 24], [[[950, 1310], [980, 1420], [1010, 1560]], 24]]) V.fold(f, q, w, wool, { open: true }); plane(f, [[1010, 1310], [1050, 1390], [1100, 1500], [1060, 1520], [1010, 1420]], wool.l, 0.34); plane(f, [[400, 1490], [700, 1500], [1180, 1486], [1180, 1590], [400, 1590]], '#0a1218', 0.55); }); }
 
   // ================================================================ body: a broad back and a broad lap
@@ -136,7 +136,7 @@ function motherOfBrine() {
     f.stitches([[724, 914], [764, 976], [808, 1042], [846, 1112], [856, 1186]].map(q => add(q, [-9, 3])), '#66624f', 2);
     plane(f, [[600, 1130], [680, 1150], [740, 1190], [700, 1204], [620, 1170]], '#5c6a50', 0.45); }
   // the midwife's band and apron, stained with what aprons are stained with, and the harbour's tide line
-  { const ap = [[610, 1284], [596, 1380], [580, 1470], [570, 1566], [800, 1576], [1010, 1566], [1004, 1470], [988, 1380], [968, 1284], [800, 1300]];
+  { const ap = [[610, 1284], [596, 1380], [580, 1470], [572, 1544], [800, 1550], [1008, 1544], [1004, 1470], [988, 1380], [968, 1284], [800, 1300]];
     f.part(ap, cloth(f, lin, { maxShade: 44, inkW: 2.2, inkHeavy: 4.4 }));
     clip(f, ap, () => { plane(f, [[840, 1300], [950, 1296], [980, 1400], [990, 1500], [900, 1520], [850, 1420]], lin.l, 0.4);
       for (const [q, w] of [[[[650, 1296], [640, 1400], [626, 1560]], 24], [[[716, 1300], [716, 1420], [700, 1570]], 26], [[[800, 1304], [806, 1420], [796, 1570]], 22], [[[886, 1300], [900, 1410], [904, 1570]], 24], [[[944, 1296], [962, 1400], [966, 1560]], 20]]) V.fold(f, q, w, lin, { grow: 0.8, open: true });
@@ -254,14 +254,14 @@ function motherOfBrine() {
     c.FP([[-0.13, -0.05], [-0.17, -0.09], [-0.22, -0.07], [-0.235, 0.0], [-0.215, 0.07], [-0.17, 0.12], [-0.135, 0.1], [-0.13, 0.03]], { fill: sk1.c, shadow: sk1.d, light: sk1.l, shade: 0.4, maxShade: 3, inkW: 1.6, inkHeavy: 2.4 }); c.LN([[-0.15, -0.04], [-0.19, -0.045], [-0.2, 0.02], [-0.17, 0.07]], 1.4, INK, 0.75); }
   // the one who tried to go: her hand is shut over his head (drawn with the near arm), and he has stopped pulling
   f.bone('child_2');
-  { const p = smock('#54534a', '#918e7c'), hr5 = pal('#2f3026', { d: '#191a15', dd: '#0c0d0a', l: '#70745a' }), HCh = [206, 1352];
+  { const p = smock('#54534a', '#918e7c'), hr5 = pal('#2f3026', { d: '#191a15', dd: '#0c0d0a', l: '#70745a' }), HCh = [212, 1408];
     cord([[600, 1462], [500, 1500], [380, 1486], [280, 1504], [214, 1490]], 12);
-    f.part(E.limb([182, 1440], [196, 1392], 36, 34), flesh(f, sk1, { shade: 0.5, maxShade: 14, cast: false }));
-    const b = [[164, 1412], [124, 1430], [102, 1468], [96, 1510], [100, 1546], [258, 1548], [260, 1510], [252, 1464], [232, 1430], [202, 1414], [184, 1426]]; f.part(b, cloth(f, p, { maxShade: 26 })); clip(f, b, () => { plane(f, [[204, 1396], [236, 1416], [246, 1470], [246, 1550], [214, 1540], [204, 1450]], p.l, 0.38); for (const [q, w] of [[[[140, 1400], [126, 1470], [124, 1566]], 13], [[[176, 1400], [172, 1480], [170, 1566]], 13], [[[220, 1408], [224, 1480], [222, 1566]], 11]]) V.fold(f, q, w, p, { open: true }); plane(f, [[70, 1516], [280, 1508], [280, 1590], [70, 1590]], '#0c161c', 0.5); });
+    f.part(E.limb([184, 1482], [200, 1444], 38, 36), flesh(f, sk1, { shade: 0.5, maxShade: 14, cast: false }));
+    const b = [[162, 1456], [122, 1470], [102, 1494], [96, 1520], [100, 1546], [258, 1548], [262, 1520], [254, 1492], [234, 1470], [206, 1458], [186, 1468]]; f.part(b, cloth(f, p, { maxShade: 26 })); clip(f, b, () => { plane(f, [[204, 1396], [236, 1416], [246, 1470], [246, 1550], [214, 1540], [204, 1450]], p.l, 0.38); for (const [q, w] of [[[[140, 1400], [126, 1470], [124, 1566]], 13], [[[176, 1400], [172, 1480], [170, 1566]], 13], [[[220, 1408], [224, 1480], [222, 1566]], 11]]) V.fold(f, q, w, p, { open: true }); plane(f, [[70, 1516], [280, 1508], [280, 1590], [70, 1590]], '#0c161c', 0.5); });
     for (const q of [[[98, 1480], [142, 1504], [204, 1500], [258, 1474]], [[94, 1508], [142, 1530], [206, 1526], [262, 1502]]]) cord(q, 11);
     const c = childHead(f, HCh, 0.12, 106, sk1, hr5), cp = [[0.29, -0.345], [0.27, -0.46], [0.12, -0.585], [-0.12, -0.62], [-0.34, -0.53], [-0.48, -0.32], [-0.5, -0.04], [-0.44, 0.16], [-0.34, 0.24], [-0.25, 0.16], [-0.22, -0.02], [-0.1, -0.12], [-0.04, -0.24], [0.08, -0.31], [0.23, -0.33]]; c.FP(cp, { fill: hr5.c, shadow: hr5.dd, light: hr5.l, shade: 0.4, maxShade: 14, inkW: 2, inkHeavy: 3.6 });
     // one small arm up, holding on to her thumb
-    heavy(f, 1.15, () => { limb2(f, [226, 1456], [306, 1446], [286, 1366], [42, 36, 26, 28, 19], sk1, ['child_2', 'child_2'], {}); hand(f, [286, 1368], -2.1, 50, sk1, { view: 'back', fl: 1, spread: 0.1, curls: [0.4, 0.45, 0.5, 0.55], cdir: -1, thumb: [-0.4, 0.3] }); }); { const g = D.tornTube(f, [200, 1452], [284, 1450], 58, 48, 13, { capA: false }); open(f, g, cloth(f, p, { maxShade: 10, cast: false }), [[g.slice(4, -4), 2.6]]); clip(f, g, () => { V.fold(f, [[224, 1430], [244, 1448], [246, 1474]], 8, p); }); } }
+    heavy(f, 1.15, () => { limb2(f, [226, 1492], [312, 1470], [290, 1376], [42, 36, 26, 28, 19], sk1, ['child_2', 'child_2'], {}); hand(f, [290, 1378], -2.0, 50, sk1, { view: 'back', fl: 1, spread: 0.1, curls: [0.4, 0.45, 0.5, 0.55], cdir: -1, thumb: [-0.4, 0.3] }); }); { const g = D.tornTube(f, [200, 1492], [288, 1478], 56, 47, 13, { capA: false }); open(f, g, cloth(f, p, { maxShade: 10, cast: false }), [[g.slice(4, -4), 2.6]]); clip(f, g, () => { V.fold(f, [[226, 1470], [246, 1486], [248, 1508]], 8, p); }); } }
   // the grown daughter at the far hip, singing already
   f.bone('siren');
   { cord([[960, 1310], [1000, 1360], [1040, 1390], [1090, 1430]], 12);
@@ -274,6 +274,9 @@ function motherOfBrine() {
     for (const [t, l] of [[0.34, 1], [0.4, 1.2], [0.47, 0.9]]) { f.stroke([pv(t, -h[3] * 0.5 * l), pv(t + 0.04, -h[3] * 0.1), pv(t + 0.03, h[3] * 0.36 * l)], 3.4, mix(skin.d, '#7a3a4a', 0.4), { op: 0.8 }); f.stroke([pv(t + 0.014, -h[3] * 0.46 * l), pv(t + 0.054, -h[3] * 0.1), pv(t + 0.044, h[3] * 0.3 * l)], 1.8, skin.l, { op: 0.8 }); } } }));
   f.bone('hand_n'); { let hn; strong(1.25, () => { hn = hand(f, add(WN, [0, -4]), 1.98, 232, skin, { view: 'back', w1: 2.5, fat: 1.16, spread: 0.3, curls: [0.1, 0.05, 0.1, 0.2], cdir: 1, thumb: [-0.85, 0.4], web: '#5f7f8a', webTo: 0.4, nail: 0.07, nailC: '#4a5254', nailBend: 0.2 }); });
     // the skin has parted over the knuckles, and the sea has built there too
+    // the wrist: one skin from the forearm over the bone at the wrist to the back of the hand
+  { const o = KI.spline([[344, 1111], [306, 1106], [264, 1092], [226, 1090], [194, 1101], [168, 1130], [154, 1160]], 6), q = [...o, [182, 1166], [206, 1142], [250, 1134], [336, 1128]]; f.part(q, flesh(f, skin, { shade: 0, hi: 0, inkW: 0, inkHeavy: 0, hatch: false, cast: false, texOp: 0.1 }));
+    clip(f, q, () => { plane(f, [[300, 1106], [230, 1100], [190, 1112], [168, 1140], [180, 1150], [216, 1126], [262, 1120], [300, 1122]], skin.l, 0.4); f.stroke([[236, 1118], [212, 1126], [200, 1146]], 7, skin.d, { op: 0.45 }); f.stroke([[262, 1130], [236, 1130], [222, 1142]], 5, skin.d, { op: 0.35 }); }); f.line(o, 2.4, INK); f.stroke(o, 5, INK); }
     splitSkin(hn.F([[0.2, -0.06], [0.32, -0.03], [0.42, -0.05]]), 11); splitSkin(hn.F([[0.62, 0.05], [0.7, 0.06], [0.76, 0.05]]), 7); crust(hn.F([[0.0, -0.1], [0.1, 0.02], [0.2, 0.13], [0.34, 0.17]]), 12, 6, 15, 26); }
   wetSleeve('upperarm_n', armN, 0.58, lin, skin, false);
   f.bone('upperarm_n'); X.barnacles([[552, 934, 15], [578, 926, 12], [530, 950, 11], [560, 954, 9]]); X.mussel([528, 936], 0.6, 2);
