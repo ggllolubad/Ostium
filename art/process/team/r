@@ -1,0 +1,15 @@
+#!/bin/bash
+# render queue, first come first served.
+#   r --quick <cmd>  a draft under ~25 s (stopped at 60 s): own two places, high priority. Use this for every draft look.
+#   r <cmd>          ordinary job. r --big <cmd>  4K rooms, panoramas: one at a time.
+D=/home/claude/team/slots; N=$(cat $D/n 2>/dev/null || echo 3)
+ag() { echo $1 > /proc/self/autogroup 2>/dev/null; }   # nice only counts inside a session here: this sets the session's own share
+case "$1" in
+--godot) shift; ag -7; exec "$@";;
+--quick) shift; ag 6; while true; do for i in 1 2; do exec 8>$D/q$i; flock -n 8 && { nice -n 9 timeout 60 "$@"; c=$?; [ $c = 124 ] && echo "r --quick: stopped at 60 s, run it as an ordinary job"; exit $c; }; done; sleep 0.4; done;;
+--room) shift; exec 9>$D/room; flock 9; ag -10; exec nice -n -10 "$@";;   # fight rooms with rooms_fast.py, one at a time, about 1 GB
+--event) shift; exec 9>$D/event; flock 9; ag -4; exec nice -n 0 "$@";;   # one event picture at a time
+--big) shift; exec 9>$D/big2; flock 9; ag -2; exec nice -n 1 "$@";;   # one big job at a time, in its own place
+esac
+ag -2; exec 7>$D/turn; flock 7      # the line: whoever holds it waits for the next free slot
+while true; do for i in $(seq 1 $N); do exec 8>$D/t$i; if flock -n 8; then exec 7>&-; nice -n 1 "$@"; exit $?; fi; done; sleep 0.5; done

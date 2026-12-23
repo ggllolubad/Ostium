@@ -1,12 +1,44 @@
-# The art pass: start a new chat here (2026-12-22, evening)
+# The art pass: start a new chat here (2026-12-23, morning)
 
 ## Paste this as the first message
-> Continue the Ostium art pass: redraws and touch-ups to the new standard. Clone ggllolubad/ostium and work on the
-> `sharp-4k` branch (never push to living-ink without asking me). Read art/process/HANDOFF.md, then GRADING.md and
-> ART_METHOD.md in the same folder. The heroes and their paths are done. Do the Abbey next, starting with the shop panels,
-> then its rooms, yard, keepers and title, then the Drowned Kingdom. Show me a before-and-after sheet of each group.
-> Other chats work on the 4K renders and the card art: pull before you push, and check my latest card-art rulings in the
-> project memory first.
+> Continue the Ostium art pass on the `sharp-4k` branch of ggllolubad/ostium (never push to living-ink without asking me). Read
+> art/process/HANDOFF.md, then art/process/team/TEAM.md, GRADING.md and ROOM_METHOD.md. First finish the loose ends in the handoff's list, starting
+> with the GitHub render workflow, then carry on with the remaining worlds. Use up to 10 helpers, all Opus at high effort, with an independent
+> reviewer. Pull before you push: other chats work on the card art.
+
+## Where it stands (2026-12-23, 08:30)
+Cole, on the first new pieces: "redo everything". Every world, room, foe, event and screen is rebuilt; the nine heroes are done and stay as they are.
+In the branch: abbey yard, 9 rooms, 8 panels, keepers, most townsfolk; 39 of 70 fight rooms; 74 of 290 foes (Drowned, crypt, Foundry complete);
+35 of 68 events; the icons, field camp, crypt offer. `NIGHT_LOG_2026-12-23.md` has the detail and Cole's answers.
+
+## Loose ends, in this order
+1. **GitHub renders (Cole said yes, 08:18).** A new workflow file, apart from playtest-build.yml: it must never build, release or push to itch, and must not
+   share that workflow's concurrency group. Start it from a push to sharp-4k that changes a queue file (a manual start only works once the file is on the
+   default branch). One job per piece in a matrix, each uploading its pictures; look at them before they are committed. The repo app may lack the right to push
+   workflow files: if so tell Cole. The queue: team/notes/TO_RENDER.md (partly done: compare with the branch first).
+2. **Stair-stepped ink edges** in the rooms made by tools/art/rooms_fast.py, seen at 1:1. Fix the pen step (supersample or smooth the outline), then render all
+   70 rooms again on GitHub.
+3. **fleet_ice**: a cut step in the ice fountain's trunk, torn lines in the far rigging. Not shipped.
+4. **Church** (every run starts here): the shipped one has striped door openings; the newer one on the wip branch is still under a flat brown haze and its
+   doors are flat grey. Check how the game lays the living views over the openings.
+5. **Title screen**: finished and approved by the director, on the wip branch (hub.gd, abbey_ring.gd, yard_life.gd, abbey_ring.gdshader). Upstream changed the
+   ring script and shader as well: merge by hand. Seen on OpenGL only; look on Vulkan, then ship.
+6. **In-game look** at everything shipped tonight: a fight in each new room, each foe's attack, hit and death (team/pose.py finds torn joints;
+   notes/motion.md has the list so far). The Drowned King's sceptre motion fix is on the wip branch, not looked at.
+7. **Blind review round 4** never finished: yard, panels, rooms after 03:45, events, Foundry cast, later foes.
+8. Map table, stage ground, album desk, shrine, treasure cache: drawn (tools/art/inksdf), not rendered or wired in. Cover, banner and social preview: begun
+   (art/cover/paint/c_the_hand.js; brief in the project doc art-cover-brief.md).
+9. Then the rest: pictures for the drawn rooms, events and foes; redraws for the worlds not begun (Pyre, Silence, Coast, Hive, Mire, Sky, and what
+   is left of Rime, Baths, Pits, Spire, Barrow, Garden).
+
+The branch `art-night-wip` holds everything that was unfinished in the workspace, at its real paths. Take files from it one by one; do not merge it.
+
+## How the team ran
+- 11 helpers drew well; 17 were too many for one machine of 2 cores: finished pictures waited one to two hours, and a few long jobs blocked everyone.
+  With renders on GitHub 8 to 10 is right; without, 5 or 6.
+- `team/` has the working rules (TEAM.md), the render queue (`r`), the safe push (`ship`), the in-game look (`look`), sheets (`ba.py`) and the joint check
+  (`pose.py`). They use fixed paths under /home/claude/team and /home/claude/push: set those up first (ship compares with a `base` commit).
+- One fresh helper per area. Look at finals at 1:1 in three places before shipping: small sheets hid a grid and striped doors.
 
 ## What Cole decided (2026-12-22)
 - Old grades are void. **Characters A-, backgrounds B+**, on GRADING.md. The redraw test decides: "if I drew this again, what
@@ -15,12 +47,12 @@
 - **Order:** heroes and paths; everything in the Abbey and the hub; the Drowned Kingdom; then each world in the order players
   reach it. Later worlds must not look worse, but the first impression comes first.
 - **Content:** avoid only what mirrors American slavery or lynching directly. Harsh labour, chains, gibbets, bodies, cruelty fit.
-  Redraw: Bog Body, Slag Slave (picture; a new name is his to pick: propose some). Leave: Crucible, Gibbeted Wrecker,
+  Redraw: Bog Body (Slag Slave is done: Slag-Raker). Leave: Crucible, Gibbeted Wrecker,
   Bell Below, Shrouds, Ore Hauler, Tub Hurrier, Pit Boy. Told him, no objection yet: dress and pale the Invalid Countess's
   bearers; leave the Mounted Overseer. Renamed: Pyre-Bearer (id still `faggot_bearer`, saves use it).
 - He is fine with several builders at once now (more usage is available), quality unchanged, with an independent reviewer.
 
-## Where it stands
+## Where it stood before the night of 2026-12-22
 - **Heroes: done (Dec 22, night).** All nine and their 27 paths redrawn or touched up. 34 of 36 passed A- in a blind round; the
   Elementalist's Catalyst and Accumulator were fixed after their last B+ and not graded again (`grades/heroes_2026-12-22_redraws.tsv`).
   Shared drawing code: `kit_vessel2.js` (cloth), `kit_robe2.js`, `kit_hex2.js`, `kit_touch2.js` (hands, arms, sleeves, belts, straps).

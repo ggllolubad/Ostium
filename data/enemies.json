@@ -11636,7 +11636,7 @@
 "feet": 0.9657
 },
 "slag_slave": {
-"name": "Slag Slave",
+"name": "Slag-Raker",
 "tier": "foe",
 "hp": 40,
 "armor": 0,
@@ -11710,7 +11710,7 @@
 "phases": [],
 "personality": "steadfast",
 "flags": [],
-"lore": "Chained at the neck to the anvil line. The cage on its head is for its own protection, they say.",
+"lore": "Chained to the anvil line. The cage on its head is for its own protection, they say.",
 "world": "foundry",
 "role": "attacker",
 "art": "res://assets/art/rigs/slag_slave/full.png",

@@ -2410,7 +2410,7 @@
   ]
  },
  "slag_slave": {
-  "name": "Slag Slave",
+  "name": "Slag-Raker",
   "hp": 34,
   "armor": 0,
   "tier": "foe",
@@ -2461,7 +2461,7 @@
     "use": "hammer"
    }
   ],
-  "lore": "Chained at the neck to the anvil line. The cage on its head is for its own protection, they say.",
+  "lore": "Chained to the anvil line. The cage on its head is for its own protection, they say.",
   "world": "foundry",
   "resist": {
    "fire": "resist"

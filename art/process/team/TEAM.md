@@ -1,0 +1,81 @@
+# Ostium art night, 2026-12-22/23: rules for every helper
+Cole is asleep until about 08:00. He wants every asset in the game raised to the newest standard, with many helpers and no drop in quality.
+You own ONE area (in your prompt). Do it completely, then report. Do not wait for anyone, do not ask questions.
+A real decision that is Cole's: write it in /home/claude/team/bank/<your name>.md, take the safest course, carry on.
+
+## Read first (in this order)
+/home/claude/ostium/art/process/HANDOFF.md, GRADING.md, ART_METHOD.md. For figures also HERO_DESIGN_LESSONS.md, and the two model files
+`art/party/worlds/eel_kin.js` (creature) and one redrawn hero that uses `kit_touch2.js` / `kit_robe2.js` / `kit_vessel2.js` (hands, arms, sleeves, cloth).
+
+## What good is
+- Characters A-, backgrounds B+, on GRADING.md, by the redraw test. Below the mark: redraw it. At the mark: make the small changes on its list too.
+- Make it real first (3D: sides, near and far, what is behind what, how it is held, where the weight is), then draw what the camera sees.
+- Look at every render yourself with Read, at full size, then zoomed on hands, faces, joins, edges. Say what is wrong before you fix it. Two to four passes each.
+  Never call something done that you have not looked at after its last render. After 8 attempts bank it and move on.
+- Never: an accidental eye (ring or oval round a dark centre), tubes for limbs, slabs for sleeves, cut-off edges, floating parts, flat single-colour fills,
+  stamped repeats, ruled floor edges, see-through polygons with hard edges, airbrush blobs, cloud noise as a material, bare rectangles.
+- Keep: palette, lore (art/party/bible, data/enemies.json), the ink look (ink outline, cel tones, hatching, grit). Gold is earned. Dark and gritty, never cartoony.
+- Content: avoid only what mirrors American slavery or lynching directly. Other grimness fits. Redrawing for quality needs no permission. A redraw made
+  mainly for an imagery reason, or a new name: do it only if the handoff already rules on it, else bank it.
+- No figure clipped by its canvas. No open mouth with painted backdrop between the jaws. Everything stands on, hangs from or is held by something.
+
+## Cole's ruling, 23:03, after seeing the first new pieces
+"Redo everything": the new work is miles above the current game. So nothing in your area is left at its old level because it once passed: every background, panel,
+screen and object is rebuilt with real geometry, light and ink (art/party/ink3d/, or the room renderer in notes/rooms1.md), and every figure is redrawn in the new
+hand. Keep the idea, layout and identity players know.
+The nine heroes and their paths were just redone and are good (Cole, 23:04): do not touch them (one exception, Cole 23:12: the Accumulator's near sleeve and lower hand, given to foundryA). They are the bar. Cards still belong to another chat.
+
+## Working together (one machine: 2 cores, 8 GB; one work tree /home/claude/ostium)
+- Edit only the files of your area. New drawings go in NEW files. Do not change a shared kit or engine others import: copy the function into your own file, or
+  add a new exported function without touching existing ones, unless your prompt says you own that file.
+- Never run git checkout/reset/stash/clean/pull/commit in /home/claude/ostium: others are editing in it.
+- Every render, Chromium, Godot or heavy Python run goes through the queue: `/home/claude/team/r <cmd>`; 4K room, panorama and anything over 2 GB:
+  `/home/claude/team/r --big <cmd>` (never call r from inside a job that already runs under r). Drafts under ~25 s: `r --quick <cmd>` (own fast lane, stopped at 60 s). Draft small: crop, low scale, one figure. Full-density renders in one batch at the end, not after every change. Draft at scale 1; full density only once the drawing is right. `export NODE_PATH=$(npm root -g)`.
+- The first Godot import runs until about 23:20 on Dec 22; until then keep drawing and do not wait for `look`. Do not run the import by hand. To see it in the game: `/home/claude/team/look <tests/x.gd> <outdir> [args]` (syncs, imports, shoots; it queues).
+  Batch it: once per finished group, not per try.
+- Temporary files: /home/claude/team/tmp/<your name>/. Never leave them in the repo.
+- Publish: `/home/claude/team/ship -m "message" path...` (it commits exactly those paths and pushes to sharp-4k). Ship after each finished piece or pair.
+  Message: what changed, then a blank line and one or more `Patch-Note: <plain line players would understand>` (or `Patch-Note: none`), then a blank line and
+  `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`. Never push to living-ink. If it says STOP (another chat changed the file), merge by hand and note it.
+- Picture before your change: /home/claude/before/art/... (same layout as assets/art).
+- Before-and-after sheet of your group: `/home/claude/team/ba.py fig|pic <out> <title> <item>...` into /home/claude/team/sheets/. Look at it.
+- Do not start other agents.
+- An independent reviewer grades your work blind afterwards; you may be sent its faults.
+
+## Your report (under 200 words)
+Pieces done, each with your honest grade and its weakest point; the sheet path; what is shipped; what is banked; shared-tool lessons worth passing on.
+
+## Faults the blind reviewer keeps finding in tonight's work (01:25): check each piece for these six before you ship
+1. Two hands, or a hand and what it holds, melt into one pale knot: separate them by tone and a dark gap.
+2. Sleeves are stiff shells: let the cloth follow a real arm, folds pulling to elbow and wrist.
+3. A limb changes thickness or material at a joint without joining.
+4. The jaw is one thick black hook of ink: lighter line, a chin with a plane under it.
+5. The same head, eye, bottle or book repeated inside one picture.
+6. New rooms and panels are lit too evenly and look too clean: one light that matters, real dark, dirt and wear; small things in dark corners still readable.
+Anchors for backgrounds from now on: the smithy room and the smithy shop panel (both A-).
+
+## Machine time is now the limit (02:40)
+- Finals first: drafts run at low priority. Fewer, smaller, better-aimed drafts: think the drawing through, then look once.
+- Fight rooms: `python3 tools/art/rooms_fast.py <room>` through `/home/claude/team/r --room` (own lane, one at a time, half the rays, 1 GB). Not rooms_render.py.
+- Do not wait for a final: queue it with its ship command behind it in one background job, and draw the next piece. Never re-render a finished piece for a small change:
+  collect changes, render once.
+- Ship your drawing scripts as soon as a piece passes your eye, even before its 4K pictures exist, and write the piece's key and render command as one line in
+  /home/claude/team/notes/TO_RENDER.md; remove the line when its pictures are shipped. What is left there in the morning is rendered later.
+- Before shipping ANY background, crop the final picture at 1:1 in three places and look: a belfry went out with a square grid printed over its timber, a church with
+  striped door openings. Small sheets hide such faults.
+
+## More repeating faults (blind review, round 3)
+7. One stamp for a whole crowd or growth (faces, skulls, coral, teeth): vary every one, or draw three and turn, crop and age them.
+8. Ruled slant hatching that ignores the surface: strokes follow the form.
+9. Fur or cracks laid on as a pattern: clumps by body part, cracks that start somewhere for a reason.
+10. Clean, bright walls outshine the subject.
+Fight-room anchor from now on: foundry_floor (A-). The keepers' floor shadows are right in idea; only soften hard ones.
+- `look` passes the output folder first. tests/shot.gd wants `<mode> <file>`: for a fight use a small wrapper script under your tmp, or run after the import:
+  `/home/claude/team/r --godot xvfb-run -a -s "-screen 0 1920x1200x24" /home/claude/godot/Godot_v4.3-stable_linux.x86_64 --path /home/claude/play --rendering-driver opengl3 --script res://tests/shot.gd -- combat /home/claude/team/shots/<you>/fight.png`
+- Motion check without Godot: `python3 /home/claude/team/pose.py out.jpg <key> 'bone=deg,...'` shows torn joints in seconds (large angles on shoulders, elbows, hips, knees, neck).
+  Do it for every figure before its final render: two foes passed as still pictures and tore their sleeves in play. `art/party/worlds/kit_foe2.js` has `join()` for wrists, ankles.
+  Cut a bent arm along the elbow's bisector; no shadow or strap painted onto the wrong bone; a hanging chain needs its own bone or must ride on what holds it.
+- Do not make your own copy of `look`, and never hold /home/claude/team/slots/godot for more than one import: two private copies kept everybody out of the game for two hours each.
+  After `look` has imported, extra shots need no lock (use `r --godot xvfb-run ...` as above).
+- 05:00: all waiting `look` calls were restarted with the new script (one import, then shots two at a time); your pictures arrive in the output folder you named, logs in
+  /home/claude/team/shots/relook_*.log. Do not start them again.

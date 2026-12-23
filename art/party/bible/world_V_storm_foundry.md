@@ -90,9 +90,9 @@ A smiths' guild-city that forged bells, armour and automata. The forge fire caug
 
 ### Cast
 
-#### Slag Slave
+#### Slag-Raker (id `slag_slave`; renamed from Slag Slave, Cole 2026-12-23)
 
-- **Lore line:** "Chained at the neck to the anvil line. The cage on its head is for its own protection, they say."
+- **Lore line:** "Chained to the anvil line. The cage on its head is for its own protection, they say."
 - **Was:** a worker chained to the anvil line.
 - **Scale and stance:** Human, 1.0, stooped, chain dragging.
 - **Body and dress:** emaciated, skin crusted with slag droplets, a neck chain trailing; **an iron cage over the head**, riveted shut.

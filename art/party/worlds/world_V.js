@@ -1804,6 +1804,6 @@ module.exports = {
     { key: 'talos_sentinel', name: 'Talos Sentinel', tier: 'elite', w: 1100, h: 1400, flip: true, build: () => require('./talos_sentinel').heroes[0].build() },
     { key: 'bronze_automaton', name: 'Bronze Automaton', tier: 'large', w: 900, h: 1100, flip: true, build: () => require('./bronze_automaton').heroes[0].build() },
     { key: 'arc_smith', name: 'Arc-Smith', tier: 'human', w: 600, h: 820, flip: true, build: () => require('./arc_smith').heroes[0].build() },
-    { key: 'slag_slave', name: 'Slag Slave', tier: 'human', w: 600, h: 820, flip: true, build: () => require('./slag_slave').heroes[0].build() },
+    { key: 'slag_slave', name: 'Slag-Raker', tier: 'human', w: 600, h: 820, flip: true, build: () => require('./slag_slave').heroes[0].build() },
   ],
 };

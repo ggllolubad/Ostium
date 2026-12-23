@@ -136,4 +136,4 @@ function slagSlave() {
   f.bone('hand_n'); F2.grip(f, CN, -1.62, WN, 29, F3.flesh(f, skin), { back: true, wrist: 12 }); 
   return f;
 }
-module.exports = { slagSlave, heroes: [{ key: 'slag_slave', name: 'Slag Slave', tier: 'human', w: 600, h: 820, flip: true, build: slagSlave }] };
+module.exports = { slagSlave, heroes: [{ key: 'slag_slave', name: 'Slag-Raker', tier: 'human', w: 600, h: 820, flip: true, build: slagSlave }] };

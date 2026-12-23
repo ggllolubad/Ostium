@@ -1061,7 +1061,7 @@
 {
 "key": "foundry_f1",
 "name": "The Anvil Line",
-"desc": "Slaves at the hammers, sparks everywhere.",
+"desc": "Slag-Rakers at the hammers, sparks everywhere.",
 "enemies": [
 "slag_slave",
 "spark_swarm",

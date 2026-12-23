@@ -1,0 +1,1 @@
+- yard: town3d.js shared stone, slate and bare timber redrawn and shipped 22:35 (no calls changed). The yard itself moves to its own renderer (art/abbey_mock/yard3d/), so town3d.js is free for the rooms from now on: abbeyrooms may edit it.
