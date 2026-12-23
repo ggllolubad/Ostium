@@ -22,7 +22,7 @@ void build() {
     q.hand[0] = V(.36f, .20f, .22f); q.elb[0] = V(1, .3f, -.7f); q.fing[0] = V(-.1f, -.35f, 1); q.back[0] = V(1, .25f, .1f); q.hs[0] = GRIP;           // the one that does not
     Person P = solve(q); Face F; F.gaunt = 1; F.age = .85f; F.open = 1.0f; F.mouth = .28f; F.brow = -.7f; F.gaze = {-.05f, -.24f}; F.stubble = .8f; F.nose = 1.15f; F.jaw = .8f; F.iris = 0x5c5a40; F.white = 0xc6b89a; F.wide = .95f; F.brows = 0x3a3026;
     head(P, F, skin); hair(P, 5, hr, .13f); beard(P, hr, .045f); bareTrunk(P, skin, -.012f, 0, 1);
-    for (int i : {0, 1}) { bareArm(P, i, skin, -.0105f); hand(P, i, skin, -1, .0014f, 0x5a4a38, i ? 8 : 0).paint; bareFoot(P, i, skin); trouser(P, i, rag2, .010f, .70f); bareLeg(P, i, skin, -.010f); }
+    for (int i : {0, 1}) { bareArm(P, i, skin, -.0105f); hand(P, i, skin, -1, .0014f, 0x5a4a38, i ? 8 : 0).paint; bareFoot(P, i, skin, 1.24f); trouser(P, i, rag2, .010f, .70f); bareLeg(P, i, skin, -.010f); }
     // what is left of a coat, off one shoulder
     { Coat c; c.hem = .20f; c.loose = .012f; c.fold_ = .020f; Obj &o = coat(P, rag, c); auto f = o.f; v3 cs = P.cst; M3 R = P.Rc; o.f = [=](v3 p) { float d = f(p); v3 b = inv(R, p - cs); float cut = b.z > 0 ? .11f - fabsf(b.x + .02f) * (1 - .5f * ss(.05f, -.2f, b.y)) + .02f * ns(p * 14.f) + .01f * ns(p * 40.f) : -.1f; float inn = d + .009f; return fmaxf(fmaxf(d, -inn), fmaxf(cut, b.y - .16f)); }; o.k = .55f; }
     sleeve(P, 0, rag, .014f, .03f, .80f); sleeve(P, 1, rag, .014f, .035f, .56f);
