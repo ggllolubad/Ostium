@@ -82,7 +82,7 @@
 166.8,
 384.0
 ],
-"parent": "mound"
+"parent": "hand"
 },
 "beetle_8": {
 "pivot": [
@@ -110,7 +110,7 @@
 187.2,
 339.6
 ],
-"parent": "mound"
+"parent": "hand"
 },
 "beetle_12": {
 "pivot": [

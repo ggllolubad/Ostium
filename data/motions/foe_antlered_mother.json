@@ -1,5 +1,6 @@
 {
  "base": "foe_beast",
+ "belly": 210,
  "gore": {
   "dur": 1.2,
   "keys": [

@@ -63,7 +63,7 @@ function build() {
   const f = B.fig(9281, { groundY: GY, grimeY: 99999 }), FL = (p, c, op) => f.flat(p, c, { op });
   const sk = pal('#a3a89c', { d: '#636b68', dd: '#31393c', l: '#dadfd2' }), ln = C.linen;
   const BT = [[438, 738], [414, 662], [214, 634], [146, 690], [330, 748], [240, 704], [322, 640], [374, 706], [112, 752], [508, 758], [288, 566], [208, 768]];
-  f.joint('mound', [310, 740]).joint('hand', [318, 690], 'mound'); BT.forEach((p, i) => f.joint('beetle_' + (i + 1), p, 'mound'));
+  f.joint('mound', [310, 740]).joint('hand', [318, 690], 'mound'); BT.forEach((p, i) => f.joint('beetle_' + (i + 1), p, i === 10 || i === 6 ? 'hand' : 'mound'));
 
   // ================= the heap
   f.bone('mound');

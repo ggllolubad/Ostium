@@ -5,11 +5,12 @@ extends RefCounted
 ## A motion set is data/motions/<set>.json: {"idle": clip, "hit": clip, "<action>": clip, ...}. A clip is
 ##   {"dur": seconds, "loop": bool, "impact": 0..1, "release": 0..1, "plant": bool,
 ##    "keys": [{"t": 0..1, "e": ease, "b": {bone: degrees}, "pel": [dx, dy], "off": [dx, dy], "lean": deg, "sq": scale,
-##              "s": {bone: [dx, dy]}}],
+##              "s": {bone: [dx, dy]}, "drop": 0..1}],
 ##    "z": [[t0, t1, {layer: z}]]}
 ## Angles and x offsets are authored facing right (a hero's way) and mirrored for foes. Distances are stored rig px.
 ## Every channel is its own track: a key that leaves a bone out does not key it. One-shot clips start and end at rest
 ## unless they key t 0 or 1 themselves, so an action always blends out of and back into the idle.
+## "drop" lets a beast's body down until its belly lies on the floor (1), its legs folding under it: a death, a crouch.
 ## "pel" moves the pelvis; with "plant" the legs bend (two-bone IK) so the feet stay where they stood.
 ## "impact" is when the blow lands (effects and damage are synced to it), "release" when a thrown thing leaves the hand.
 
@@ -112,6 +113,8 @@ static func _prepare(c: Dictionary) -> Dictionary:
 			_add(tracks, "lean", t, float(k.lean), e)
 		if k.has("sq"):
 			_add(tracks, "sq", t, float(k.sq) - 1.0, e)
+		if k.has("drop"):
+			_add(tracks, "drop", t, float(k.drop), e)
 	for ch in tracks:
 		var tr: Array = tracks[ch]
 		tr.sort_custom(func(a, b): return a[0] < b[0])
@@ -152,7 +155,7 @@ static func curve(e: String, x: float) -> float:
 ## The pose of a clip at a normalized time (0..1).
 static func sample(c: Dictionary, u: float) -> Dictionary:
 	var loop: bool = c.get("loop", false)
-	var res := {"b": {}, "g": {}, "s": {}, "pel": Vector2.ZERO, "off": Vector2.ZERO, "lean": 0.0, "sq": 0.0}
+	var res := {"b": {}, "g": {}, "s": {}, "pel": Vector2.ZERO, "off": Vector2.ZERO, "lean": 0.0, "sq": 0.0, "drop": 0.0}
 	if loop:
 		u = fposmod(u, 1.0)
 	else:
@@ -220,9 +223,10 @@ static func accumulate(acc: Dictionary, p: Dictionary, w: float, f: float) -> vo
 	acc.off += Vector2(p.off.x * f, p.off.y) * w
 	acc.lean += p.lean * w * f
 	acc.sq += p.sq * w
+	acc.drop += p.drop * w
 
 static func empty_pose() -> Dictionary:
-	return {"b": {}, "s": {}, "pel": Vector2.ZERO, "off": Vector2.ZERO, "lean": 0.0, "sq": 0.0}
+	return {"b": {}, "s": {}, "pel": Vector2.ZERO, "off": Vector2.ZERO, "lean": 0.0, "sq": 0.0, "drop": 0.0}
 
 ## Two-bone IK for each leg so a foot stays planted while the pelvis moves (crouch, lunge). `targets` maps a leg's
 ## thigh bone to where its ankle should be (rig space); a leg left out stays on its rest spot. The foot is turned back

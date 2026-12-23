@@ -1,3 +1,63 @@
 {
- "base": "foe_grip_caster_rooted"
+ "base": "foe_grip_caster_rooted",
+ "weapon": "f",
+ "grips": [{"prop": "marotte", "side": "n", "at": [116, 322]}],
+ "floor_free": ["marotte"],
+ "intents": {"The Only Joke": "joke", "The Punchline": "punch", "Slapstick": "strike"},
+ "strike": {"dur": 0.8, "impact": 0.52, "fx": "melee", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.3, "e": "out", "b": {"marotte": -62, "torso": -7, "head": -8}, "s": {"marotte": [8, -22]}},
+  {"t": 0.42, "e": "io", "b": {"marotte": -70, "torso": -9, "head": -9}, "s": {"marotte": [6, -26]}},
+  {"t": 0.51, "e": "lin", "b": {"marotte": 8, "torso": 14, "head": 4}, "s": {"marotte": [62, -26]}},
+  {"t": 0.6, "e": "out", "b": {"marotte": 20, "torso": 15, "head": 5}, "s": {"marotte": [66, -22]}},
+  {"t": 0.8, "e": "io", "b": {"marotte": -6, "torso": 5, "head": 2}, "s": {"marotte": [20, -8]}}
+ ]},
+ "heavy": {"dur": 1, "impact": 0.6, "fx": "melee", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.34, "e": "out", "b": {"marotte": -80, "torso": -10, "head": -10}, "s": {"marotte": [4, -28]}},
+  {"t": 0.48, "e": "io", "b": {"marotte": -88, "torso": -12, "head": -11}, "s": {"marotte": [0, -32]}},
+  {"t": 0.59, "e": "lin", "b": {"marotte": 14, "torso": 20, "head": 4}, "s": {"marotte": [72, -28]}},
+  {"t": 0.7, "e": "out", "b": {"marotte": 26, "torso": 21, "head": 6}, "s": {"marotte": [76, -22]}},
+  {"t": 0.86, "e": "io", "b": {"marotte": -4, "torso": 6, "head": 2}, "s": {"marotte": [22, -8]}}
+ ]},
+ "sweep": {"dur": 1, "impact": 0.42, "fx": "melee", "still": 0.9, "plant": true, "hits": [0.42, 0.72], "keys": [
+  {"t": 0.24, "e": "out", "b": {"marotte": -55, "torso": -7, "head": -6}, "s": {"marotte": [6, -22]}},
+  {"t": 0.41, "e": "lin", "b": {"marotte": 12, "torso": 12, "head": 3}, "s": {"marotte": [58, -24]}},
+  {"t": 0.56, "e": "io", "b": {"marotte": -48, "torso": -2, "head": -4}, "s": {"marotte": [30, -26]}},
+  {"t": 0.71, "e": "lin", "b": {"marotte": 14, "torso": 14, "head": 4}, "s": {"marotte": [64, -24]}}
+ ]},
+ "joke": {"dur": 1.15, "impact": 0.5, "fx": "hex_all", "still": 0.9, "plant": true, "release": 0.5, "keys": [
+  {"t": 0.2, "e": "out", "b": {"marotte": -26, "torso": -4, "head": 6}, "aim": {"o": [30, -20]}, "s": {"marotte": [20, -24]}},
+  {"t": 0.32, "e": "io", "b": {"marotte": -12, "torso": -4, "head": 8}, "aim": {"o": [28, -24]}, "s": {"marotte": [22, -24]}},
+  {"t": 0.44, "e": "io", "b": {"marotte": -28, "torso": -4, "head": 6}, "aim": {"o": [28, -24]}, "s": {"marotte": [22, -24]}},
+  {"t": 0.56, "e": "io", "b": {"marotte": -12, "torso": -4, "head": 8}, "aim": {"o": [28, -24]}, "s": {"marotte": [22, -24]}},
+  {"t": 0.7, "e": "io", "b": {"marotte": -22, "torso": -6, "head": -10}, "aim": {"o": [20, -34]}, "s": {"marotte": [20, -22]}}
+ ]},
+ "punch": {"dur": 1.3, "impact": 0.6, "fx": "hex_all", "still": 0.9, "plant": true, "release": 0.6, "keys": [
+  {"t": 0.34, "e": "io", "b": {"marotte": -8, "torso": 8, "head": 14}, "s": {"marotte": [10, -10]}},
+  {"t": 0.5, "e": "io", "b": {"marotte": -4, "torso": 10, "head": 18}, "s": {"marotte": [12, -10]}},
+  {"t": 0.6, "e": "snap", "b": {"marotte": -52, "torso": -12, "head": -24}, "aim": {"o": [-10, -50]}, "s": {"marotte": [66, -34]}},
+  {"t": 0.7, "e": "io", "b": {"marotte": -42, "torso": -9, "head": -18}, "aim": {"o": [-6, -44]}, "s": {"marotte": [62, -32]}},
+  {"t": 0.8, "e": "io", "b": {"marotte": -52, "torso": -12, "head": -24}, "aim": {"o": [-10, -50]}, "s": {"marotte": [66, -34]}}
+ ]},
+ "guard": {"dur": 0.7, "impact": 0.3, "fx": "ward", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.3, "e": "snap", "b": {"marotte": -24, "torso": 9, "head": 9}, "aim": {"o": [30, -30]}, "s": {"marotte": [52, -14]}},
+  {"t": 0.7, "e": "io", "b": {"marotte": -22, "torso": 8, "head": 8}, "aim": {"o": [30, -30]}, "s": {"marotte": [52, -14]}}
+ ]},
+ "hex": {"dur": 1.15, "impact": 0.5, "fx": "hex", "still": 0.9, "plant": true, "release": 0.5, "keys": [
+  {"t": 0.2, "e": "out", "b": {"marotte": -26, "torso": -4, "head": 6}, "aim": {"o": [30, -20]}, "s": {"marotte": [20, -24]}},
+  {"t": 0.32, "e": "io", "b": {"marotte": -12, "torso": -4, "head": 8}, "aim": {"o": [28, -24]}, "s": {"marotte": [22, -24]}},
+  {"t": 0.44, "e": "io", "b": {"marotte": -28, "torso": -4, "head": 6}, "aim": {"o": [28, -24]}, "s": {"marotte": [22, -24]}},
+  {"t": 0.56, "e": "io", "b": {"marotte": -12, "torso": -4, "head": 8}, "aim": {"o": [28, -24]}, "s": {"marotte": [22, -24]}},
+  {"t": 0.7, "e": "io", "b": {"marotte": -22, "torso": -6, "head": -10}, "aim": {"o": [20, -34]}, "s": {"marotte": [20, -22]}}
+ ]},
+ "rouse": {"dur": 1.15, "impact": 0.5, "fx": "buff", "still": 0.9, "plant": true, "release": 0.5, "keys": [
+  {"t": 0.2, "e": "out", "b": {"marotte": -26, "torso": -4, "head": 6}, "aim": {"o": [30, -20]}, "s": {"marotte": [20, -24]}},
+  {"t": 0.32, "e": "io", "b": {"marotte": -12, "torso": -4, "head": 8}, "aim": {"o": [28, -24]}, "s": {"marotte": [22, -24]}},
+  {"t": 0.44, "e": "io", "b": {"marotte": -28, "torso": -4, "head": 6}, "aim": {"o": [28, -24]}, "s": {"marotte": [22, -24]}},
+  {"t": 0.56, "e": "io", "b": {"marotte": -12, "torso": -4, "head": 8}, "aim": {"o": [28, -24]}, "s": {"marotte": [22, -24]}},
+  {"t": 0.7, "e": "io", "b": {"marotte": -22, "torso": -6, "head": -10}, "aim": {"o": [20, -34]}, "s": {"marotte": [20, -22]}}
+ ]},
+ "protect": {"dur": 0.7, "impact": 0.3, "fx": "ward", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.3, "e": "snap", "b": {"marotte": -24, "torso": 9, "head": 9}, "aim": {"o": [30, -30]}, "s": {"marotte": [52, -14]}},
+  {"t": 0.7, "e": "io", "b": {"marotte": -22, "torso": 8, "head": 8}, "aim": {"o": [30, -30]}, "s": {"marotte": [52, -14]}}
+ ]}
 }

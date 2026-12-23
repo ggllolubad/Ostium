@@ -1,0 +1,56 @@
+{
+ "base": "foe_beast",
+ "dyn": {"lead": "cloth"},
+ "intents": {"Ankle Bite": "strike", "Barking Fit": "hex", "Her Dog": "guard"},
+ "strike": {"dur": 0.7, "impact": 0.5, "fx": "melee", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.34, "e": "out", "off": [-7, 0], "sq": 0.96, "g": {"head": -9, "jaw": 20, "tail": 8}},
+  {"t": 0.5, "e": "snap", "off": [13, 0], "sq": 1.02, "b": {"neck": 14, "head": 8, "jaw": 26}, "g": {"tail": -10}},
+  {"t": 0.6, "e": "snap", "off": [12, 0], "b": {"neck": 15, "head": 9, "jaw": -6}},
+  {"t": 0.7, "e": "io", "off": [8, 0], "b": {"neck": 10, "head": -6, "jaw": -5}},
+  {"t": 0.8, "e": "io", "off": [5, 0], "b": {"neck": 9, "head": 8, "jaw": -5}}
+ ]},
+ "heavy": {"dur": 0.95, "impact": 0.6, "fx": "melee", "still": 0.9, "free": true, "keys": [
+  {"t": 0.38, "e": "out", "off": [-10, 3], "sq": 0.92, "g": {"head": -10, "jaw": 18, "fore": 8, "hind": 10}},
+  {"t": 0.52, "e": "lin", "off": [16, -16], "lean": -3, "sq": 1.03, "g": {"head": -4, "jaw": 34, "fore": 34, "hind": -30}},
+  {"t": 0.6, "e": "lin", "off": [26, 0], "lean": 2, "b": {"neck": 14, "head": 8, "jaw": 30}, "g": {"fore": 12, "hind": -12}},
+  {"t": 0.7, "e": "out", "off": [24, 0], "sq": 0.96, "b": {"neck": 14, "head": 8, "jaw": -6}, "g": {"fore": 0, "hind": 0}}
+ ]},
+ "hex": {"dur": 1.2, "impact": 0.24, "fx": "hex", "still": 0.9, "release": 0.24, "keys": [
+  {"t": 0.16, "e": "out", "off": [-3, 0], "sq": 0.97, "b": {"neck": 5, "head": 5, "jaw": -6}},
+  {"t": 0.24, "e": "snap", "off": [4, -6], "sq": 1.03, "b": {"neck": -9, "head": -9, "jaw": 30}, "g": {"tail": 14}},
+  {"t": 0.4, "e": "out", "off": [-3, 0], "sq": 0.97, "b": {"neck": 5, "head": 5, "jaw": -6}},
+  {"t": 0.48, "e": "snap", "off": [4, -4], "sq": 1.03, "b": {"neck": -9, "head": -9, "jaw": 30}, "g": {"tail": -14}},
+  {"t": 0.64, "e": "out", "off": [-3, 0], "sq": 0.97, "b": {"neck": 5, "head": 5, "jaw": -6}},
+  {"t": 0.72, "e": "snap", "off": [4, -6], "sq": 1.03, "b": {"neck": -9, "head": -9, "jaw": 30}, "g": {"tail": 14}}
+ ]},
+ "guard": {"dur": 0.8, "impact": 0.35, "fx": "ward", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.33, "e": "io", "off": [-6, 0], "sq": 0.95, "b": {"neck": 6, "head": -5, "jaw": 14}, "g": {"tail": -6}},
+  {"t": 0.7, "e": "io", "off": [-5, 0], "sq": 0.96, "b": {"neck": 5, "head": -5, "jaw": 12}}
+ ]},
+ "death": {"dur": 1.4, "hold": true, "still": 1, "free": true, "keys": [
+  {"t": 0.12, "e": "snap", "off": [-6, 0], "g": {"head": -12, "jaw": 20, "tail": 10}},
+  {"t": 0.42, "e": "in", "lean": 5, "sq": 0.93, "b": {"neck": 6, "head": 4, "jaw": 8}, "g": {"fore": 38, "hind": -14}},
+  {"t": 0.66, "e": "in", "lean": 1, "sq": 0.84, "b": {"neck": 2, "head": -3, "jaw": 14}, "g": {"fore": 62, "hind": -46}},
+  {"t": 0.74, "e": "out", "lean": 1, "sq": 0.86, "b": {"neck": 5, "head": -1, "jaw": 10}, "g": {"fore": 60, "hind": -44}},
+  {"t": 1, "e": "in", "lean": 0, "sq": 0.83, "b": {"neck": 26, "head": 12, "jaw": 6, "tail": 28, "ear_n": 16}, "g": {"fore": 64, "hind": -48}}
+ ]},
+ "sweep": {"dur": 0.7, "impact": 0.5, "fx": "melee", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.34, "e": "out", "off": [-7, 0], "sq": 0.96, "g": {"head": -9, "jaw": 20, "tail": 8}},
+  {"t": 0.5, "e": "snap", "off": [13, 0], "sq": 1.02, "b": {"neck": 14, "head": 8, "jaw": 26}, "g": {"tail": -10}},
+  {"t": 0.6, "e": "snap", "off": [12, 0], "b": {"neck": 15, "head": 9, "jaw": -6}},
+  {"t": 0.7, "e": "io", "off": [8, 0], "b": {"neck": 10, "head": -6, "jaw": -5}},
+  {"t": 0.8, "e": "io", "off": [5, 0], "b": {"neck": 9, "head": 8, "jaw": -5}}
+ ]},
+ "rouse": {"dur": 1.2, "impact": 0.24, "fx": "buff", "still": 0.9, "release": 0.24, "keys": [
+  {"t": 0.16, "e": "out", "off": [-3, 0], "sq": 0.97, "b": {"neck": 5, "head": 5, "jaw": -6}},
+  {"t": 0.24, "e": "snap", "off": [4, -6], "sq": 1.03, "b": {"neck": -9, "head": -9, "jaw": 30}, "g": {"tail": 14}},
+  {"t": 0.4, "e": "out", "off": [-3, 0], "sq": 0.97, "b": {"neck": 5, "head": 5, "jaw": -6}},
+  {"t": 0.48, "e": "snap", "off": [4, -4], "sq": 1.03, "b": {"neck": -9, "head": -9, "jaw": 30}, "g": {"tail": -14}},
+  {"t": 0.64, "e": "out", "off": [-3, 0], "sq": 0.97, "b": {"neck": 5, "head": 5, "jaw": -6}},
+  {"t": 0.72, "e": "snap", "off": [4, -6], "sq": 1.03, "b": {"neck": -9, "head": -9, "jaw": 30}, "g": {"tail": 14}}
+ ]},
+ "protect": {"dur": 0.8, "impact": 0.35, "fx": "ward", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.33, "e": "io", "off": [-6, 0], "sq": 0.95, "b": {"neck": 6, "head": -5, "jaw": 14}, "g": {"tail": -6}},
+  {"t": 0.7, "e": "io", "off": [-5, 0], "sq": 0.96, "b": {"neck": 5, "head": -5, "jaw": 12}}
+ ]}
+}

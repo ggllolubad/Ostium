@@ -17,6 +17,10 @@ var z_over := {}         # layer name -> z: a motion's own draw order (a far arm
 var _z_key := ""
 var offset := Vector2.ZERO
 var base_offset := Vector2.ZERO   # shifts the canvas so the ink sits at the view's top-left
+## Layers that hang from above the picture ("to_top" in a motion set: {layer: [y, height]}): that strip of the layer, in rig
+## px, is repeated upward past the top of the screen, so that a chain or a thread never ends in the open air.
+var to_top := {}
+const TOP_REACH := 2600.0
 var lean := 0.0
 var squash := 1.0        # vertical scale about the feet (breathing, landing)
 var ds := 1.0            # display px per stored rig px
@@ -159,6 +163,17 @@ func _under(b: String, list: Array) -> bool:
 		cur = B[cur].parent if B.has(cur) else null
 	return false
 
+func _draw_up(lt: Array, strip: Array) -> void:
+	var d: float = (lt[0] as Texture2D).get_height() / maxf(1.0, (lt[2] as Vector2).y)
+	var y0 := float(strip[0])
+	var h := float(strip[1])
+	var src := Rect2(0.0, (y0 - (lt[1] as Vector2).y) * d, (lt[0] as Texture2D).get_width(), h * d)
+	if strip.size() > 2:   # [y, height, "stretch"]: threads that spread run straight on upward
+		draw_texture_rect_region(lt[0], Rect2((lt[1] as Vector2).x, y0 - TOP_REACH, (lt[2] as Vector2).x, TOP_REACH), src)
+		return
+	for i in ceili(TOP_REACH / h):
+		draw_texture_rect_region(lt[0], Rect2(Vector2((lt[1] as Vector2).x, y0 - h * (i + 1)), Vector2((lt[2] as Vector2).x, h)), src)
+
 ## Re-sorts the layers when a motion asks for its own draw order (and back when it ends).
 func _sort_layers() -> void:
 	var k := str(z_over)
@@ -207,4 +222,6 @@ func _draw() -> void:
 		else:
 			draw_set_transform_matrix(floor_xf)
 		draw_texture_rect(lt[0], Rect2(lt[1], lt[2]), false)
+		if to_top.has(l.name):
+			_draw_up(lt, to_top[l.name])
 	draw_set_transform_matrix(Transform2D.IDENTITY)

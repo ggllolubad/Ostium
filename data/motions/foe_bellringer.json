@@ -1,0 +1,45 @@
+{
+ "base": "foe_grip_caster",
+ "weapon": "f",
+ "tips": {"bell": [45, 60]},
+ "dyn": {"rope_end": "plumb"},
+ "intents": {"Toll": "hex", "Dirge": "rouse", "Bell Strike": "strike"},
+ "hex": {"dur": 1.15, "impact": 0.36, "fx": "hex_all", "still": 0.9, "plant": true, "release": 0.34, "keys": [
+  {"t": 0.18, "e": "out", "b": {"torso": -5, "head": -5}, "aim": {"w": [-55, -88, -72], "o": ["rest", "rest"]}},
+  {"t": 0.32, "e": "io", "b": {"torso": 5, "head": 4}, "aim": {"w": [-28, -42, -14], "o": ["rest", "rest"]}},
+  {"t": 0.46, "e": "io", "b": {"torso": -4, "head": -4}, "aim": {"w": [-52, -84, -66], "o": ["rest", "rest"]}},
+  {"t": 0.6, "e": "io", "b": {"torso": 5, "head": 4}, "aim": {"w": [-28, -42, -14], "o": ["rest", "rest"]}},
+  {"t": 0.76, "e": "io", "b": {"torso": -3, "head": -3}, "aim": {"w": [-50, -78, -56], "o": ["rest", "rest"]}}
+ ]},
+ "rouse": {"dur": 1.1, "impact": 0.4, "fx": "buff", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.2, "e": "io", "b": {"torso": 5, "head": 9}, "aim": {"w": [-36, -62, -30], "o": ["rest", "rest"]}},
+  {"t": 0.42, "e": "out", "pel": [0, -2], "b": {"torso": -8, "head": -14}, "aim": {"w": [-58, -84, -70], "o": ["rest", "rest"]}},
+  {"t": 0.56, "e": "io", "b": {"torso": -7, "head": -12}, "aim": {"w": [-50, -70, -36], "o": ["rest", "rest"]}},
+  {"t": 0.7, "e": "io", "b": {"torso": -8, "head": -13}, "aim": {"w": [-58, -84, -70], "o": ["rest", "rest"]}}
+ ]},
+ "strike": {"dur": 0.7, "impact": 0.48, "fx": "melee", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.32, "e": "out", "pel": [-5, 4], "lean": -2, "b": {"torso": -7, "head": 2}, "aim": {"w": [-70, -118, -120], "o": ["rest", "rest"]}},
+  {"t": 0.48, "e": "lin", "pel": [10, 10], "off": [20, 0], "lean": 4, "b": {"torso": 9, "head": -3}, "aim": {"w": [-8, 4, 24], "o": ["rest", "rest"]}},
+  {"t": 0.72, "e": "out", "pel": [8, 9], "off": [16, 0], "lean": 3, "b": {"torso": 7, "head": -2}, "aim": {"w": [8, 20, 40], "o": ["rest", "rest"]}}
+ ]},
+ "heavy": {"dur": 1, "impact": 0.6, "fx": "melee", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.32, "e": "out", "pel": [-8, 5], "lean": -4, "b": {"torso": -11, "head": 2}, "aim": {"w": [-85, -135, -138], "o": ["rest", "rest"]}},
+  {"t": 0.47, "e": "io", "pel": [-9, 5], "lean": -4, "b": {"torso": -12, "head": 2}, "aim": {"w": [-88, -138, -142], "o": ["rest", "rest"]}},
+  {"t": 0.6, "e": "lin", "pel": [15, 14], "off": [30, 0], "lean": 6, "b": {"torso": 14, "head": -4}, "aim": {"w": [8, 22, 46], "o": ["rest", "rest"]}},
+  {"t": 0.8, "e": "out", "pel": [12, 12], "off": [25, 0], "lean": 4, "b": {"torso": 11, "head": -2}, "aim": {"w": [24, 38, 62], "o": ["rest", "rest"]}}
+ ]},
+ "sweep": {"dur": 1, "impact": 0.6, "fx": "melee", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.4, "e": "out", "pel": [-7, 7], "lean": -4, "b": {"torso": -13}, "aim": {"w": [-50, -110, -125], "o": ["rest", "rest"]}},
+  {"t": 0.48, "e": "io", "pel": [-7, 7], "lean": -4, "b": {"torso": -14}, "aim": {"w": [-52, -113, -128], "o": ["rest", "rest"]}},
+  {"t": 0.6, "e": "lin", "pel": [11, 11], "off": [16, 0], "lean": 5, "b": {"torso": 13, "head": -3}, "aim": {"w": [-18, -6, 8], "o": ["rest", "rest"]}},
+  {"t": 0.8, "e": "out", "pel": [9, 9], "off": [12, 0], "lean": 3, "b": {"torso": 10}, "aim": {"w": [10, 24, 36], "o": ["rest", "rest"]}}
+ ]},
+ "guard": {"dur": 0.7, "impact": 0.3, "fx": "ward", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.3, "e": "io", "pel": [-5, 9], "off": [-10, 0], "lean": -2, "sq": 0.98, "b": {"torso": 7, "head": 8}, "aim": {"w": [-12, -52, -34], "o": ["rest", "rest"]}},
+  {"t": 0.7, "e": "io", "pel": [-4, 8], "off": [-8, 0], "lean": -2, "b": {"torso": 6, "head": 7}, "aim": {"w": [-12, -52, -34], "o": ["rest", "rest"]}}
+ ]},
+ "protect": {"dur": 0.75, "impact": 0.35, "fx": "ward", "still": 0.9, "plant": true, "keys": [
+  {"t": 0.35, "e": "out", "pel": [-4, 5], "off": [-8, 0], "b": {"torso": -4, "head": -5}, "aim": {"w": [-26, -50, -22], "o": ["rest", "rest"]}},
+  {"t": 0.7, "e": "io", "pel": [-3, 4], "off": [-6, 0], "b": {"torso": -3, "head": -4}, "aim": {"w": [-26, -50, -22], "o": ["rest", "rest"]}}
+ ]}
+}

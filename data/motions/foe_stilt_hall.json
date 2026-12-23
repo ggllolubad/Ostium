@@ -1,88 +1,111 @@
 {
  "base": "foe_mass_rooted",
- "stamp": {
-  "dur": 1.0,
-  "keys": [
-   {
-    "t": 0.4,
-    "e": "out",
-    "s": {
-     "pile_5_a": [
-      0,
-      -60
-     ],
-     "pile_6_a": [
-      0,
-      -50
-     ],
-     "pile_1_a": [
-      0,
-      -30
-     ]
-    },
-    "b": {
-     "hall": -1.5
-    }
-   },
-   {
-    "t": 0.56,
-    "e": "snap",
-    "s": {
-     "pile_5_a": [
-      0,
-      4
-     ],
-     "pile_6_a": [
-      0,
-      4
-     ]
-    },
-    "b": {
-     "hall": 2.5
-    },
-    "sq": 0.98
-   },
-   {
-    "t": 0.8,
-    "e": "out",
-    "b": {
-     "hall": 0.8
-    }
-   }
-  ],
-  "impact": 0.56,
-  "still": 0.9,
-  "fx": "melee"
- },
- "shift": {
-  "dur": 1.2,
-  "keys": [
-   {
-    "t": 0.3,
-    "e": "io",
-    "sq": 0.97
-   },
-   {
-    "t": 0.55,
-    "e": "io",
-    "sq": 1.02
-   },
-   {
-    "t": 0.8,
-    "e": "io",
-    "sq": 0.98
-   }
-  ],
-  "impact": 0.4,
-  "still": 0.9,
-  "fx": "ward"
- },
- "intents": {
-  "Stamp the Pile": "stamp",
-  "Wade the Mere": "stamp",
-  "Shift Weight": "shift",
-  "Pulled Inside": "stamp",
-  "The Household Reaches": "stamp"
- },
- "floor_rotate": false
+ "floor_rotate": false,
+ "floor_lift": false,
+ "dyn": {},
+ "intents": {"Stamp the Pile": "stamp", "Wade the Mere": "wade", "Shift Weight": "shift", "Pulled Inside": "reach", "The Household Reaches": "reach", "Open the Doors": "open"},
+ "idle": {"dur": 5, "still": 0.9, "loop": true, "keys": [
+  {"t": 0, "e": "io", "b": {"hall": -0.5, "pile_1_a": 1.5, "pile_1_b": -2.5, "pile_2_a": 0.3, "pile_2_b": -0.4, "pile_3_a": 1.5, "pile_3_b": -2.7, "pile_4_a": 2.1, "pile_4_b": -3.9, "pile_5_a": 3.5, "pile_5_b": -6.1, "pile_6_a": 1.8, "pile_6_b": -3.1, "pile_7_a": 0.6, "pile_7_b": -1.1, "pile_8_a": 2, "pile_8_b": -3.7, "thatch": 0.2, "folk": 0, "ladder": 1}, "s": {"hall": [-3, 0]}},
+  {"t": 0.5, "e": "io", "b": {"hall": 0.6, "pile_1_a": -3.4, "pile_1_b": 5.7, "pile_2_a": -2.7, "pile_2_b": 4.8, "pile_3_a": 1.2, "pile_3_b": -2.2, "pile_4_a": -0.6, "pile_4_b": 1.1, "pile_5_a": -5.4, "pile_5_b": 9.4, "pile_6_a": -4.5, "pile_6_b": 8.1, "pile_7_a": 2.9, "pile_7_b": -5.1, "pile_8_a": 0.3, "pile_8_b": -0.3, "thatch": -0.3, "folk": 1.5, "ladder": -1.5}, "s": {"hall": [4, 3]}}
+ ]},
+ "idle_dd": {"dur": 4, "still": 0.9, "loop": true, "keys": [
+  {"t": 0, "e": "io", "b": {"hall": 2.5, "pile_1_a": -19.5, "pile_1_b": 28.6, "pile_2_a": -18.2, "pile_2_b": 28.5, "pile_3_a": 11, "pile_3_b": -22.8, "pile_4_a": 4.7, "pile_4_b": -11.2, "pile_5_a": -24.8, "pile_5_b": 38.4, "pile_6_a": -22.7, "pile_6_b": 36.7, "pile_7_a": 15.1, "pile_7_b": -30, "pile_8_a": 8.3, "pile_8_b": -17.7, "thatch": -0.8, "ladder": -2}, "s": {"hall": [6, 26]}},
+  {"t": 0.5, "e": "io", "b": {"hall": 3.4, "pile_1_a": -23, "pile_1_b": 33.3, "pile_2_a": -20.5, "pile_2_b": 31.8, "pile_3_a": 11.2, "pile_3_b": -23.9, "pile_4_a": 3.4, "pile_4_b": -9.5, "pile_5_a": -29.3, "pile_5_b": 44.9, "pile_6_a": -25.8, "pile_6_b": 41.5, "pile_7_a": 16.2, "pile_7_b": -32.6, "pile_8_a": 7.9, "pile_8_b": -17.3, "thatch": -1.2, "ladder": -4}, "s": {"hall": [9, 30]}}
+ ]},
+ "stamp": {"dur": 1.05, "impact": 0.54, "fx": "quake", "still": 0.9, "keys": [
+  {"t": 0.34, "e": "out", "b": {"hall": -2, "pile_1_a": -47.1, "pile_1_b": 61.9, "pile_2_a": -2.1, "pile_2_b": 4.6, "pile_3_a": 8.2, "pile_3_b": -14.1, "pile_4_a": 9.6, "pile_4_b": -16.8, "pile_5_a": 13.3, "pile_5_b": -22.8, "pile_6_a": 2.4, "pile_6_b": -3.8, "pile_7_a": 6.1, "pile_7_b": -10.7, "pile_8_a": 9.4, "pile_8_b": -16.8, "thatch": 0.8, "ladder": 5, "lantern": 8}, "s": {"hall": [-10, 4]}},
+  {"t": 0.46, "e": "io", "b": {"hall": -2.4, "pile_1_a": -54.3, "pile_1_b": 62.8, "pile_2_a": -1.8, "pile_2_b": 4.2, "pile_3_a": 9, "pile_3_b": -15.4, "pile_4_a": 10.8, "pile_4_b": -18.8, "pile_5_a": 13.5, "pile_5_b": -22.9, "pile_6_a": 4.3, "pile_6_b": -7.1, "pile_7_a": 6.5, "pile_7_b": -11.2, "pile_8_a": 10.4, "pile_8_b": -18.6, "thatch": 1, "ladder": 3, "lantern": -4}, "s": {"hall": [-12, 4]}},
+  {"t": 0.54, "e": "lin", "b": {"hall": 3, "pile_1_a": -20, "pile_1_b": 17.4, "pile_2_a": -14, "pile_2_b": 23.5, "pile_3_a": 7.9, "pile_3_b": -15.1, "pile_4_a": 0.1, "pile_4_b": -0.8, "pile_5_a": -22.7, "pile_5_b": 37.6, "pile_6_a": -18.9, "pile_6_b": 32.8, "pile_7_a": 13.1, "pile_7_b": -23.8, "pile_8_a": 4.4, "pile_8_b": -8.1, "thatch": -1.6, "ladder": -7, "lantern": -10}, "s": {"hall": [16, 20]}},
+  {"t": 0.63, "e": "out", "b": {"hall": 2, "pile_1_a": -15.3, "pile_1_b": 10.7, "pile_2_a": -8, "pile_2_b": 13.7, "pile_3_a": 3.5, "pile_3_b": -6.5, "pile_4_a": -2.3, "pile_4_b": 4.1, "pile_5_a": -14.9, "pile_5_b": 25.3, "pile_6_a": -12, "pile_6_b": 21.2, "pile_7_a": 7.6, "pile_7_b": -13.6, "pile_8_a": 0.6, "pile_8_b": -0.7, "thatch": 0.8, "ladder": 5, "lantern": 7}, "s": {"hall": [12, 10]}},
+  {"t": 0.8, "e": "io", "b": {"hall": 0.6, "pile_1_a": -5.3, "pile_1_b": 3.5, "pile_2_a": -2.6, "pile_2_b": 4.8, "pile_3_a": 1.4, "pile_3_b": -2.2, "pile_4_a": -0.4, "pile_4_b": 1.2, "pile_5_a": -5.3, "pile_5_b": 9.5, "pile_6_a": -4.3, "pile_6_b": 8.1, "pile_7_a": 3.1, "pile_7_b": -5.1, "pile_8_a": 0.5, "pile_8_b": -0.3, "ladder": -2, "lantern": -3}, "s": {"hall": [5, 3]}}
+ ]},
+ "strike": {"dur": 0.95, "impact": 0.52, "fx": "quake", "still": 0.9, "keys": [
+  {"t": 0.32, "e": "out", "b": {"hall": -2, "pile_1_a": 3.8, "pile_1_b": -5.5, "pile_2_a": -2.1, "pile_2_b": 4.6, "pile_3_a": 8.2, "pile_3_b": -14.1, "pile_4_a": 9.6, "pile_4_b": -16.8, "pile_5_a": -41.7, "pile_5_b": 57.4, "pile_6_a": 2.4, "pile_6_b": -3.8, "pile_7_a": 6.1, "pile_7_b": -10.7, "pile_8_a": 9.4, "pile_8_b": -16.8, "thatch": 0.8, "ladder": 5, "lantern": 8}, "s": {"hall": [-10, 4]}},
+  {"t": 0.44, "e": "io", "b": {"hall": -2.4, "pile_1_a": 5.2, "pile_1_b": -7.8, "pile_2_a": -1.8, "pile_2_b": 4.2, "pile_3_a": 9, "pile_3_b": -15.4, "pile_4_a": 10.8, "pile_4_b": -18.8, "pile_5_a": -47, "pile_5_b": 57.3, "pile_6_a": 4.3, "pile_6_b": -7.1, "pile_7_a": 6.5, "pile_7_b": -11.2, "pile_8_a": 10.4, "pile_8_b": -18.6, "thatch": 1, "ladder": 3, "lantern": -4}, "s": {"hall": [-12, 4]}},
+  {"t": 0.52, "e": "lin", "b": {"hall": 3, "pile_1_a": -16.8, "pile_1_b": 26.6, "pile_2_a": -14, "pile_2_b": 23.5, "pile_3_a": 7.9, "pile_3_b": -15.1, "pile_4_a": 0.1, "pile_4_b": -0.8, "pile_5_a": -25.1, "pile_5_b": 28.2, "pile_6_a": -18.9, "pile_6_b": 32.8, "pile_7_a": 13.1, "pile_7_b": -23.8, "pile_8_a": 4.4, "pile_8_b": -8.1, "thatch": -1.6, "ladder": -7, "lantern": -10}, "s": {"hall": [16, 20]}},
+  {"t": 0.61, "e": "out", "b": {"hall": 2, "pile_1_a": -10.2, "pile_1_b": 16.6, "pile_2_a": -8, "pile_2_b": 13.7, "pile_3_a": 3.5, "pile_3_b": -6.5, "pile_4_a": -2.3, "pile_4_b": 4.1, "pile_5_a": -19, "pile_5_b": 19, "pile_6_a": -12, "pile_6_b": 21.2, "pile_7_a": 7.6, "pile_7_b": -13.6, "pile_8_a": 0.6, "pile_8_b": -0.7, "thatch": 0.8, "ladder": 5, "lantern": 7}, "s": {"hall": [12, 10]}},
+  {"t": 0.78, "e": "io", "b": {"hall": 0.6, "pile_1_a": -3.3, "pile_1_b": 5.8, "pile_2_a": -2.6, "pile_2_b": 4.8, "pile_3_a": 1.4, "pile_3_b": -2.2, "pile_4_a": -0.4, "pile_4_b": 1.2, "pile_5_a": -6.6, "pile_5_b": 6.6, "pile_6_a": -4.3, "pile_6_b": 8.1, "pile_7_a": 3.1, "pile_7_b": -5.1, "pile_8_a": 0.5, "pile_8_b": -0.3, "ladder": -2, "lantern": -3}, "s": {"hall": [5, 3]}}
+ ]},
+ "heavy": {"dur": 1.2, "impact": 0.58, "fx": "quake", "still": 0.9, "keys": [
+  {"t": 0.38, "e": "out", "b": {"hall": -2, "pile_1_a": -64.4, "pile_1_b": 76.5, "pile_2_a": -2.1, "pile_2_b": 4.6, "pile_3_a": 8.2, "pile_3_b": -14.1, "pile_4_a": 9.6, "pile_4_b": -16.8, "pile_5_a": 13.3, "pile_5_b": -22.8, "pile_6_a": 2.4, "pile_6_b": -3.8, "pile_7_a": 6.1, "pile_7_b": -10.7, "pile_8_a": 9.4, "pile_8_b": -16.8, "thatch": 0.8, "ladder": 5, "lantern": 8}, "s": {"hall": [-10, 4]}},
+  {"t": 0.5, "e": "io", "b": {"hall": -2.4, "pile_1_a": -74.6, "pile_1_b": 74.5, "pile_2_a": -1.8, "pile_2_b": 4.2, "pile_3_a": 9, "pile_3_b": -15.4, "pile_4_a": 10.8, "pile_4_b": -18.8, "pile_5_a": 13.5, "pile_5_b": -22.9, "pile_6_a": 4.3, "pile_6_b": -7.1, "pile_7_a": 6.5, "pile_7_b": -11.2, "pile_8_a": 10.4, "pile_8_b": -18.6, "thatch": 1, "ladder": 3, "lantern": -4}, "s": {"hall": [-12, 4]}},
+  {"t": 0.58, "e": "lin", "b": {"hall": 3, "pile_1_a": -21.4, "pile_1_b": 12.3, "pile_2_a": -14, "pile_2_b": 23.5, "pile_3_a": 7.9, "pile_3_b": -15.1, "pile_4_a": 0.1, "pile_4_b": -0.8, "pile_5_a": -22.7, "pile_5_b": 37.6, "pile_6_a": -18.9, "pile_6_b": 32.8, "pile_7_a": 13.1, "pile_7_b": -23.8, "pile_8_a": 4.4, "pile_8_b": -8.1, "thatch": -1.6, "ladder": -7, "lantern": -10}, "s": {"hall": [16, 20]}},
+  {"t": 0.67, "e": "out", "b": {"hall": 2, "pile_1_a": -16.1, "pile_1_b": 4.9, "pile_2_a": -8, "pile_2_b": 13.7, "pile_3_a": 3.5, "pile_3_b": -6.5, "pile_4_a": -2.3, "pile_4_b": 4.1, "pile_5_a": -14.9, "pile_5_b": 25.3, "pile_6_a": -12, "pile_6_b": 21.2, "pile_7_a": 7.6, "pile_7_b": -13.6, "pile_8_a": 0.6, "pile_8_b": -0.7, "thatch": 0.8, "ladder": 5, "lantern": 7}, "s": {"hall": [12, 10]}},
+  {"t": 0.84, "e": "io", "b": {"hall": 0.6, "pile_1_a": -6, "pile_1_b": 1.8, "pile_2_a": -2.6, "pile_2_b": 4.8, "pile_3_a": 1.4, "pile_3_b": -2.2, "pile_4_a": -0.4, "pile_4_b": 1.2, "pile_5_a": -5.3, "pile_5_b": 9.5, "pile_6_a": -4.3, "pile_6_b": 8.1, "pile_7_a": 3.1, "pile_7_b": -5.1, "pile_8_a": 0.5, "pile_8_b": -0.3, "ladder": -2, "lantern": -3}, "s": {"hall": [5, 3]}}
+ ]},
+ "wade": {"dur": 1.4, "impact": 0.36, "fx": "quake", "still": 0.9, "hits": [0.36, 0.66], "keys": [
+  {"t": 0.22, "e": "out", "b": {"hall": -1.5, "pile_1_a": 3.5, "pile_1_b": -5.3, "pile_2_a": -0.9, "pile_2_b": 2, "pile_3_a": 23.7, "pile_3_b": -53.6, "pile_4_a": 7, "pile_4_b": -12.3, "pile_5_a": -38.7, "pile_5_b": 46.8, "pile_6_a": 3.1, "pile_6_b": -5.3, "pile_7_a": 3.8, "pile_7_b": -6.8, "pile_8_a": 6.7, "pile_8_b": -12.2}, "s": {"hall": [-8, 2]}},
+  {"t": 0.36, "e": "lin", "b": {"hall": 2, "pile_1_a": -9.9, "pile_1_b": 16.8, "pile_2_a": -7.6, "pile_2_b": 13.7, "pile_3_a": -8, "pile_3_b": 2.9, "pile_4_a": -2, "pile_4_b": 4.3, "pile_5_a": -17.1, "pile_5_b": 11.6, "pile_6_a": -11.5, "pile_6_b": 21.2, "pile_7_a": 8, "pile_7_b": -13.6, "pile_8_a": 0.9, "pile_8_b": -0.7, "ladder": -5}, "s": {"hall": [14, 10]}},
+  {"t": 0.52, "e": "io", "b": {"hall": 0.5, "pile_1_a": -44.2, "pile_1_b": 56.9, "pile_2_a": 2.4, "pile_2_b": 2.1, "pile_3_a": -3.2, "pile_3_b": 0.2, "pile_4_a": 1.6, "pile_4_b": 3.3, "pile_5_a": -5.5, "pile_5_b": -1.7, "pile_6_a": 1, "pile_6_b": 5.2, "pile_7_a": 28.1, "pile_7_b": -56.8, "pile_8_a": 3.1, "pile_8_b": 1.2, "ladder": 4}, "s": {"hall": [24, 2]}},
+  {"t": 0.66, "e": "lin", "b": {"hall": 2.6, "pile_1_a": -16.2, "pile_1_b": 10.4, "pile_2_a": -6.1, "pile_2_b": 15, "pile_3_a": -0.9, "pile_3_b": -6.4, "pile_4_a": -2.9, "pile_4_b": 9.4, "pile_5_a": -22.6, "pile_5_b": 24.3, "pile_6_a": -10.6, "pile_6_b": 23.9, "pile_7_a": -1.3, "pile_7_b": -7.2, "pile_8_a": 1.6, "pile_8_b": 2.1, "ladder": -5}, "s": {"hall": [30, 12]}},
+  {"t": 0.84, "e": "io", "b": {"hall": 0.5, "pile_1_a": -5.1, "pile_1_b": 2.7, "pile_2_a": -0.6, "pile_2_b": 4.4, "pile_3_a": 0.2, "pile_3_b": -2.6, "pile_4_a": 1.3, "pile_4_b": 0.9, "pile_5_a": -5.9, "pile_5_b": 6, "pile_6_a": -2.2, "pile_6_b": 7.5, "pile_7_a": 0.7, "pile_7_b": -4.3, "pile_8_a": 2.6, "pile_8_b": -1.1}, "s": {"hall": [14, 3]}}
+ ]},
+ "reach": {"dur": 1.1, "impact": 0.5, "fx": "melee", "still": 0.9, "keys": [
+  {"t": 0.3, "e": "out", "b": {"hall": -2, "pile_1_a": 5.1, "pile_1_b": -8.9, "pile_2_a": -1, "pile_2_b": 1.4, "pile_3_a": 6.1, "pile_3_b": -11.5, "pile_4_a": 7.9, "pile_4_b": -15, "pile_5_a": 12.7, "pile_5_b": -22.9, "pile_6_a": 5.7, "pile_6_b": -10.9, "pile_7_a": 3.4, "pile_7_b": -7, "pile_8_a": 7.4, "pile_8_b": -14.5, "folk": 5}, "s": {"hall": [-14, 2], "folk": [-14, 4]}},
+  {"t": 0.5, "e": "snap", "b": {"hall": 5, "pile_1_a": -21.1, "pile_1_b": 35.4, "pile_2_a": -15.4, "pile_2_b": 28, "pile_3_a": 8.2, "pile_3_b": -13.8, "pile_4_a": -6.2, "pile_4_b": 12.5, "pile_5_a": -29, "pile_5_b": 50.4, "pile_6_a": -21.8, "pile_6_b": 40.7, "pile_7_a": 16.2, "pile_7_b": -26.8, "pile_8_a": 2.1, "pile_8_b": -1.5, "folk": -5, "ladder": -6, "lantern": -9}, "s": {"hall": [34, 26], "folk": [66, -8]}},
+  {"t": 0.62, "e": "io", "b": {"hall": 5, "pile_1_a": -21.4, "pile_1_b": 36, "pile_2_a": -15.9, "pile_2_b": 28.8, "pile_3_a": 8.8, "pile_3_b": -14.9, "pile_4_a": -5, "pile_4_b": 10.4, "pile_5_a": -29.3, "pile_5_b": 50.9, "pile_6_a": -22.2, "pile_6_b": 41.5, "pile_7_a": 16.7, "pile_7_b": -27.8, "pile_8_a": 3, "pile_8_b": -3.1, "folk": 3, "ladder": 4, "lantern": 6}, "s": {"hall": [34, 27], "folk": [70, 4]}},
+  {"t": 0.8, "e": "out", "b": {"hall": -1, "pile_1_a": 0.7, "pile_1_b": -2.2, "pile_2_a": -2.8, "pile_2_b": 3.7, "pile_3_a": 4.4, "pile_3_b": -9.1, "pile_4_a": 5, "pile_4_b": -10.3, "pile_5_a": 4.5, "pile_5_b": -9.1, "pile_6_a": -0.8, "pile_6_b": 0, "pile_7_a": 3.1, "pile_7_b": -7.1, "pile_8_a": 4.9, "pile_8_b": -10.4, "folk": 6, "ladder": 3, "lantern": 4}, "s": {"hall": [-10, 3], "folk": [10, 2]}}
+ ]},
+ "open": {"dur": 1.1, "impact": 0.5, "fx": "buff", "still": 0.9, "keys": [
+  {"t": 0.34, "e": "io", "b": {"hall": 1.5, "pile_1_a": -9.3, "pile_1_b": 14.9, "pile_2_a": -8.1, "pile_2_b": 13.6, "pile_3_a": 4.5, "pile_3_b": -8.7, "pile_4_a": 0.1, "pile_4_b": -0.5, "pile_5_a": -13.2, "pile_5_b": 22.2, "pile_6_a": -11.4, "pile_6_b": 19.9, "pile_7_a": 7.8, "pile_7_b": -14.3, "pile_8_a": 2.4, "pile_8_b": -4.5}, "s": {"hall": [8, 10]}},
+  {"t": 0.5, "e": "out", "b": {"hall": 3, "pile_1_a": -15.9, "pile_1_b": 25.2, "pile_2_a": -13, "pile_2_b": 21.7, "pile_3_a": 6.6, "pile_3_b": -12.8, "pile_4_a": -1.4, "pile_4_b": 1.9, "pile_5_a": -21.9, "pile_5_b": 36.3, "pile_6_a": -17.9, "pile_6_b": 31.1, "pile_7_a": 11.9, "pile_7_b": -21.7, "pile_8_a": 2.9, "pile_8_b": -5.4, "folk": -3, "ladder": -12}, "s": {"hall": [16, 18], "folk": [40, -4]}},
+  {"t": 0.75, "e": "io", "b": {"hall": 2.4, "pile_1_a": -13, "pile_1_b": 20.8, "pile_2_a": -10.7, "pile_2_b": 17.9, "pile_3_a": 5.3, "pile_3_b": -10.2, "pile_4_a": -1.3, "pile_4_b": 2, "pile_5_a": -18.2, "pile_5_b": 30.4, "pile_6_a": -15.1, "pile_6_b": 26.2, "pile_7_a": 9.9, "pile_7_b": -18, "pile_8_a": 2.1, "pile_8_b": -3.9, "folk": 3, "ladder": 9}, "s": {"hall": [13, 14], "folk": [34, 2]}}
+ ]},
+ "shift": {"dur": 1.3, "impact": 0.4, "fx": "ward", "still": 0.9, "keys": [
+  {"t": 0.24, "e": "io", "b": {"hall": -2, "pile_1_a": -0.1, "pile_1_b": -3.8, "pile_2_a": -7.4, "pile_2_b": 8.7, "pile_3_a": 7.2, "pile_3_b": -17.3, "pile_4_a": 8.3, "pile_4_b": -19.6, "pile_5_a": 10.4, "pile_5_b": -22.8, "pile_6_a": -4, "pile_6_b": 2.2, "pile_7_a": 4.9, "pile_7_b": -13.9, "pile_8_a": 7.8, "pile_8_b": -19.4, "ladder": 7, "lantern": 8}, "s": {"hall": [-26, 8]}},
+  {"t": 0.44, "e": "io", "b": {"hall": 1.2, "pile_1_a": -20.8, "pile_1_b": 29.9, "pile_2_a": -21.9, "pile_2_b": 34.1, "pile_3_a": 16, "pile_3_b": -32.5, "pile_4_a": 11.6, "pile_4_b": -24.6, "pile_5_a": -24.5, "pile_5_b": 36.7, "pile_6_a": -25.3, "pile_6_b": 40, "pile_7_a": 18.7, "pile_7_b": -37.7, "pile_8_a": 14.5, "pile_8_b": -30, "thatch": -0.8, "ladder": -5, "lantern": -6}, "s": {"hall": [-4, 34]}},
+  {"t": 0.75, "e": "io", "b": {"hall": 1, "pile_1_a": -18.4, "pile_1_b": 26.9, "pile_2_a": -19.7, "pile_2_b": 31.1, "pile_3_a": 14.9, "pile_3_b": -30, "pile_4_a": 10.9, "pile_4_b": -22.5, "pile_5_a": -21.8, "pile_5_b": 33.3, "pile_6_a": -22.9, "pile_6_b": 36.6, "pile_7_a": 17.5, "pile_7_b": -34.7, "pile_8_a": 13.6, "pile_8_b": -27.6, "thatch": -0.6, "ladder": -3}, "s": {"hall": [-3, 30]}}
+ ]},
+ "hex": {"dur": 1.1, "impact": 0.5, "fx": "hex", "still": 0.9, "release": 0.5, "keys": [
+  {"t": 0.14, "e": "io", "b": {"hall": 1.4, "pile_1_a": -6.5, "pile_1_b": 8, "pile_2_a": -4.6, "pile_2_b": 5.3, "pile_3_a": -2.9, "pile_3_b": 2.6, "pile_4_a": -6.2, "pile_4_b": 8.8, "pile_5_a": -9.9, "pile_5_b": 14.3, "pile_6_a": -7.8, "pile_6_b": 11.1, "pile_7_a": 0, "pile_7_b": -2.7, "pile_8_a": -5.5, "pile_8_b": 7.6, "ladder": -8, "lantern": -14, "dog": -9, "folk": -2}, "s": {"hall": [0, 3]}},
+  {"t": 0.25, "e": "io", "b": {"hall": -1.4, "pile_1_a": 3.1, "pile_1_b": -2.5, "pile_2_a": -0.5, "pile_2_b": 3.7, "pile_3_a": 7.5, "pile_3_b": -11, "pile_4_a": 8.4, "pile_4_b": -12.6, "pile_5_a": 8.1, "pile_5_b": -11.5, "pile_6_a": 2.4, "pile_6_b": -1.6, "pile_7_a": 6.4, "pile_7_b": -9.1, "pile_8_a": 8.6, "pile_8_b": -13.1, "ladder": 8, "lantern": 14, "dog": 9, "folk": 2}, "s": {"hall": [0, 3]}},
+  {"t": 0.36, "e": "io", "b": {"hall": 1.4, "pile_1_a": -6.5, "pile_1_b": 8, "pile_2_a": -4.6, "pile_2_b": 5.3, "pile_3_a": -2.9, "pile_3_b": 2.6, "pile_4_a": -6.2, "pile_4_b": 8.8, "pile_5_a": -9.9, "pile_5_b": 14.3, "pile_6_a": -7.8, "pile_6_b": 11.1, "pile_7_a": 0, "pile_7_b": -2.7, "pile_8_a": -5.5, "pile_8_b": 7.6, "ladder": -8, "lantern": -14, "dog": -9, "folk": -2}, "s": {"hall": [0, 3]}},
+  {"t": 0.47, "e": "io", "b": {"hall": -1.4, "pile_1_a": 3.1, "pile_1_b": -2.5, "pile_2_a": -0.5, "pile_2_b": 3.7, "pile_3_a": 7.5, "pile_3_b": -11, "pile_4_a": 8.4, "pile_4_b": -12.6, "pile_5_a": 8.1, "pile_5_b": -11.5, "pile_6_a": 2.4, "pile_6_b": -1.6, "pile_7_a": 6.4, "pile_7_b": -9.1, "pile_8_a": 8.6, "pile_8_b": -13.1, "ladder": 8, "lantern": 14, "dog": 9, "folk": 2}, "s": {"hall": [0, 3]}},
+  {"t": 0.58, "e": "io", "b": {"hall": 1.4, "pile_1_a": -6.5, "pile_1_b": 8, "pile_2_a": -4.6, "pile_2_b": 5.3, "pile_3_a": -2.9, "pile_3_b": 2.6, "pile_4_a": -6.2, "pile_4_b": 8.8, "pile_5_a": -9.9, "pile_5_b": 14.3, "pile_6_a": -7.8, "pile_6_b": 11.1, "pile_7_a": 0, "pile_7_b": -2.7, "pile_8_a": -5.5, "pile_8_b": 7.6, "ladder": -8, "lantern": -14, "dog": -9, "folk": -2}, "s": {"hall": [0, 3]}},
+  {"t": 0.69, "e": "io", "b": {"hall": -1.4, "pile_1_a": 3.1, "pile_1_b": -2.5, "pile_2_a": -0.5, "pile_2_b": 3.7, "pile_3_a": 7.5, "pile_3_b": -11, "pile_4_a": 8.4, "pile_4_b": -12.6, "pile_5_a": 8.1, "pile_5_b": -11.5, "pile_6_a": 2.4, "pile_6_b": -1.6, "pile_7_a": 6.4, "pile_7_b": -9.1, "pile_8_a": 8.6, "pile_8_b": -13.1, "ladder": 8, "lantern": 14, "dog": 9, "folk": 2}, "s": {"hall": [0, 3]}}
+ ]},
+ "hit": {"dur": 0.42, "still": 0.9, "keys": [
+  {"t": 0.16, "e": "snap", "b": {"hall": -2.2, "pile_1_a": 6.1, "pile_1_b": -9.5, "pile_2_a": -0.4, "pile_2_b": 1.4, "pile_3_a": 7.1, "pile_3_b": -12.4, "pile_4_a": 9.1, "pile_4_b": -16.2, "pile_5_a": 13.3, "pile_5_b": -22.9, "pile_6_a": 7.5, "pile_6_b": -12.9, "pile_7_a": 4.3, "pile_7_b": -7.7, "pile_8_a": 8.6, "pile_8_b": -15.6, "thatch": 1.4, "ladder": 7}, "s": {"hall": [-12, 2]}},
+  {"t": 0.5, "e": "out", "b": {"hall": -0.6, "pile_1_a": 1.8, "pile_1_b": -3, "pile_2_a": 0.2, "pile_2_b": -0.5, "pile_3_a": 1.7, "pile_3_b": -3.2, "pile_4_a": 2.5, "pile_4_b": -4.6, "pile_5_a": 4.3, "pile_5_b": -7.6, "pile_6_a": 2.1, "pile_6_b": -3.9, "pile_7_a": 0.6, "pile_7_b": -1.2, "pile_8_a": 2.3, "pile_8_b": -4.3, "thatch": -0.4, "ladder": -3}, "s": {"hall": [-4, 0]}}
+ ]},
+ "hit_heavy": {"dur": 0.8, "still": 0.9, "keys": [
+  {"t": 0.13, "e": "snap", "b": {"hall": -4, "pile_1_a": 10.6, "pile_1_b": -17.9, "pile_2_a": -3, "pile_2_b": 5.1, "pile_3_a": 11.6, "pile_3_b": -21.4, "pile_4_a": 14.6, "pile_4_b": -27.3, "pile_5_a": 12.9, "pile_5_b": -23, "pile_6_a": 7.5, "pile_6_b": -14.3, "pile_7_a": 7.4, "pile_7_b": -14.6, "pile_8_a": 13.5, "pile_8_b": -26.2, "thatch": 2.4, "ladder": 12, "folk": 6}, "s": {"hall": [-26, 6]}},
+  {"t": 0.42, "e": "io", "b": {"hall": 2, "pile_1_a": -13.5, "pile_1_b": 20.8, "pile_2_a": -12.2, "pile_2_b": 19.8, "pile_3_a": 7.1, "pile_3_b": -14.2, "pile_4_a": 1.5, "pile_4_b": -4, "pile_5_a": -18.2, "pile_5_b": 29.4, "pile_6_a": -16.2, "pile_6_b": 27.1, "pile_7_a": 10.9, "pile_7_b": -20.8, "pile_8_a": 4.6, "pile_8_b": -9.3, "thatch": -1.4, "ladder": -7}, "s": {"hall": [8, 16]}},
+  {"t": 0.72, "e": "out", "b": {"hall": 0.5, "pile_1_a": -4.5, "pile_1_b": 7, "pile_2_a": -4.5, "pile_2_b": 7.5, "pile_3_a": 3.1, "pile_3_b": -5.9, "pile_4_a": 1.1, "pile_4_b": -2.3, "pile_5_a": -6.3, "pile_5_b": 10.5, "pile_6_a": -6.2, "pile_6_b": 10.6, "pile_7_a": 4.6, "pile_7_b": -8.6, "pile_8_a": 2.1, "pile_8_b": -4.1}, "s": {"hall": [2, 5]}}
+ ]},
+ "step": {"dur": 0.6, "still": 0.9, "keys": [
+  {"t": 0.3, "e": "out", "b": {"hall": -1, "pile_1_a": 5.2, "pile_1_b": -6.8, "pile_2_a": 3.6, "pile_2_b": -4.4, "pile_3_a": 17.6, "pile_3_b": -30.1, "pile_4_a": 3.8, "pile_4_b": -5.1, "pile_5_a": -12.1, "pile_5_b": 22, "pile_6_a": 9.2, "pile_6_b": -14.3, "pile_7_a": 0, "pile_7_b": 1.9, "pile_8_a": 3.4, "pile_8_b": -4.4}, "s": {"hall": [0, -2]}},
+  {"t": 0.6, "e": "io", "b": {"hall": 1, "pile_1_a": -18, "pile_1_b": 27.2, "pile_2_a": -4.8, "pile_2_b": 6.4, "pile_3_a": -0.1, "pile_3_b": -1.8, "pile_4_a": -2.7, "pile_4_b": 3.1, "pile_5_a": -8.5, "pile_5_b": 12.6, "pile_6_a": -7.3, "pile_6_b": 11, "pile_7_a": 17.2, "pile_7_b": -33.2, "pile_8_a": -1.8, "pile_8_b": 1.4}, "s": {"hall": [0, 4]}}
+ ]},
+ "death": {"dur": 2, "hold": true, "still": 1, "hide": [[0.44, 1, ["22_lantern"]]], "keys": [
+  {"t": 0.1, "e": "snap", "b": {"hall": -3, "pile_1_a": 7.7, "pile_1_b": -11.4, "pile_2_a": -1.2, "pile_2_b": 3.8, "pile_3_a": 10.3, "pile_3_b": -17.2, "pile_4_a": 12.6, "pile_4_b": -21.7, "pile_5_a": 13.8, "pile_5_b": -22.9, "pile_6_a": 8.7, "pile_6_b": -14.3, "pile_7_a": 7.2, "pile_7_b": -12.1, "pile_8_a": 12.1, "pile_8_b": -21.2, "thatch": 1.5, "ladder": 8}, "s": {"hall": [-14, 4]}},
+  {"t": 0.24, "e": "io", "b": {"hall": 5, "pile_1_a": -28.1, "pile_1_b": 39.2, "pile_2_a": -23.7, "pile_2_b": 35, "pile_3_a": 9.6, "pile_3_b": -23.1, "pile_4_a": -1.3, "pile_4_b": -2.9, "pile_5_a": -36.1, "pile_5_b": 53.5, "pile_6_a": -30.3, "pile_6_b": 47.2, "pile_7_a": 16.2, "pile_7_b": -34.4, "pile_8_a": 4.7, "pile_8_b": -13.4, "thatch": -1.5, "ladder": -6}, "s": {"hall": [12, 34]}},
+  {"t": 0.42, "e": "in", "b": {"hall": 14, "pile_1_a": -64.7, "pile_1_b": 84, "pile_2_a": -47.6, "pile_2_b": 70.2, "pile_3_a": 20.2, "pile_3_b": -46.1, "pile_4_a": -2.4, "pile_4_b": -5, "pile_5_a": -84.1, "pile_5_b": 109.5, "pile_6_a": -59, "pile_6_b": 91.6, "pile_7_a": 33.2, "pile_7_b": -66.4, "pile_8_a": 11.6, "pile_8_b": -28.3, "thatch": -3, "ladder": 10, "folk": -3, "lantern": -10}, "s": {"hall": [44, 96]}},
+  {"t": 0.5, "e": "io", "b": {"hall": 12.5, "pile_1_a": -59.9, "pile_1_b": 80.2, "pile_2_a": -45.2, "pile_2_b": 68.2, "pile_3_a": 21.5, "pile_3_b": -46.7, "pile_4_a": 1.9, "pile_4_b": -10.9, "pile_5_a": -76.5, "pile_5_b": 103.9, "pile_6_a": -55.6, "pile_6_b": 88.1, "pile_7_a": 33.5, "pile_7_b": -65.4, "pile_8_a": 14.1, "pile_8_b": -31.1, "thatch": 1, "ladder": 8, "folk": 0, "lantern": 5}, "s": {"hall": [42, 92]}},
+  {"t": 0.78, "e": "in", "b": {"hall": 8, "pile_1_a": -118.6, "pile_1_b": 135.5, "pile_2_a": -63.2, "pile_2_b": 123.4, "pile_3_a": 81.6, "pile_3_b": -112.8, "pile_4_a": 67.9, "pile_4_b": -93.9, "pile_5_a": -124, "pile_5_b": 148.4, "pile_6_a": -66.2, "pile_6_b": 138.3, "pile_7_a": 102.4, "pile_7_b": -128.8, "pile_8_a": 83, "pile_8_b": -109.5, "thatch": 3.4, "ladder": 26, "folk": 4}, "s": {"hall": [58, 236]}},
+  {"t": 0.86, "e": "out", "b": {"hall": 7.4, "pile_1_a": -97.7, "pile_1_b": 127.8, "pile_2_a": -60.7, "pile_2_b": 119.7, "pile_3_a": 78.9, "pile_3_b": -110, "pile_4_a": 66.2, "pile_4_b": -91.8, "pile_5_a": -130.1, "pile_5_b": 147, "pile_6_a": -64.5, "pile_6_b": 134.3, "pile_7_a": 97.4, "pile_7_b": -125.4, "pile_8_a": 80.3, "pile_8_b": -106.9, "thatch": 2.4, "ladder": 29, "folk": 3}, "s": {"hall": [58, 226]}},
+  {"t": 1, "e": "io", "b": {"hall": 7.8, "pile_1_a": -111.9, "pile_1_b": 133.4, "pile_2_a": -62.6, "pile_2_b": 122.6, "pile_3_a": 81.2, "pile_3_b": -112.3, "pile_4_a": 67.8, "pile_4_b": -93.7, "pile_5_a": -126, "pile_5_b": 148, "pile_6_a": -65.8, "pile_6_b": 137.5, "pile_7_a": 101.5, "pile_7_b": -128.1, "pile_8_a": 82.7, "pile_8_b": -109.1, "thatch": 3.2, "ladder": 30, "folk": 4}, "s": {"hall": [58, 234]}}
+ ]},
+ "sweep": {"dur": 1.4, "impact": 0.36, "fx": "quake", "still": 0.9, "hits": [0.36, 0.66], "keys": [
+  {"t": 0.22, "e": "out", "b": {"hall": -1.5, "pile_1_a": 3.5, "pile_1_b": -5.3, "pile_2_a": -0.9, "pile_2_b": 2, "pile_3_a": 23.7, "pile_3_b": -53.6, "pile_4_a": 7, "pile_4_b": -12.3, "pile_5_a": -38.7, "pile_5_b": 46.8, "pile_6_a": 3.1, "pile_6_b": -5.3, "pile_7_a": 3.8, "pile_7_b": -6.8, "pile_8_a": 6.7, "pile_8_b": -12.2}, "s": {"hall": [-8, 2]}},
+  {"t": 0.36, "e": "lin", "b": {"hall": 2, "pile_1_a": -9.9, "pile_1_b": 16.8, "pile_2_a": -7.6, "pile_2_b": 13.7, "pile_3_a": -8, "pile_3_b": 2.9, "pile_4_a": -2, "pile_4_b": 4.3, "pile_5_a": -17.1, "pile_5_b": 11.6, "pile_6_a": -11.5, "pile_6_b": 21.2, "pile_7_a": 8, "pile_7_b": -13.6, "pile_8_a": 0.9, "pile_8_b": -0.7, "ladder": -5}, "s": {"hall": [14, 10]}},
+  {"t": 0.52, "e": "io", "b": {"hall": 0.5, "pile_1_a": -44.2, "pile_1_b": 56.9, "pile_2_a": 2.4, "pile_2_b": 2.1, "pile_3_a": -3.2, "pile_3_b": 0.2, "pile_4_a": 1.6, "pile_4_b": 3.3, "pile_5_a": -5.5, "pile_5_b": -1.7, "pile_6_a": 1, "pile_6_b": 5.2, "pile_7_a": 28.1, "pile_7_b": -56.8, "pile_8_a": 3.1, "pile_8_b": 1.2, "ladder": 4}, "s": {"hall": [24, 2]}},
+  {"t": 0.66, "e": "lin", "b": {"hall": 2.6, "pile_1_a": -16.2, "pile_1_b": 10.4, "pile_2_a": -6.1, "pile_2_b": 15, "pile_3_a": -0.9, "pile_3_b": -6.4, "pile_4_a": -2.9, "pile_4_b": 9.4, "pile_5_a": -22.6, "pile_5_b": 24.3, "pile_6_a": -10.6, "pile_6_b": 23.9, "pile_7_a": -1.3, "pile_7_b": -7.2, "pile_8_a": 1.6, "pile_8_b": 2.1, "ladder": -5}, "s": {"hall": [30, 12]}},
+  {"t": 0.84, "e": "io", "b": {"hall": 0.5, "pile_1_a": -5.1, "pile_1_b": 2.7, "pile_2_a": -0.6, "pile_2_b": 4.4, "pile_3_a": 0.2, "pile_3_b": -2.6, "pile_4_a": 1.3, "pile_4_b": 0.9, "pile_5_a": -5.9, "pile_5_b": 6, "pile_6_a": -2.2, "pile_6_b": 7.5, "pile_7_a": 0.7, "pile_7_b": -4.3, "pile_8_a": 2.6, "pile_8_b": -1.1}, "s": {"hall": [14, 3]}}
+ ]},
+ "guard": {"dur": 1, "impact": 0.4, "fx": "ward", "still": 0.9, "keys": [
+  {"t": 0.24, "e": "io", "b": {"hall": -2, "pile_1_a": -0.1, "pile_1_b": -3.8, "pile_2_a": -7.4, "pile_2_b": 8.7, "pile_3_a": 7.2, "pile_3_b": -17.3, "pile_4_a": 8.3, "pile_4_b": -19.6, "pile_5_a": 10.4, "pile_5_b": -22.8, "pile_6_a": -4, "pile_6_b": 2.2, "pile_7_a": 4.9, "pile_7_b": -13.9, "pile_8_a": 7.8, "pile_8_b": -19.4, "ladder": 7, "lantern": 8}, "s": {"hall": [-26, 8]}},
+  {"t": 0.44, "e": "io", "b": {"hall": 1.2, "pile_1_a": -20.8, "pile_1_b": 29.9, "pile_2_a": -21.9, "pile_2_b": 34.1, "pile_3_a": 16, "pile_3_b": -32.5, "pile_4_a": 11.6, "pile_4_b": -24.6, "pile_5_a": -24.5, "pile_5_b": 36.7, "pile_6_a": -25.3, "pile_6_b": 40, "pile_7_a": 18.7, "pile_7_b": -37.7, "pile_8_a": 14.5, "pile_8_b": -30, "thatch": -0.8, "ladder": -5, "lantern": -6}, "s": {"hall": [-4, 34]}},
+  {"t": 0.75, "e": "io", "b": {"hall": 1, "pile_1_a": -18.4, "pile_1_b": 26.9, "pile_2_a": -19.7, "pile_2_b": 31.1, "pile_3_a": 14.9, "pile_3_b": -30, "pile_4_a": 10.9, "pile_4_b": -22.5, "pile_5_a": -21.8, "pile_5_b": 33.3, "pile_6_a": -22.9, "pile_6_b": 36.6, "pile_7_a": 17.5, "pile_7_b": -34.7, "pile_8_a": 13.6, "pile_8_b": -27.6, "thatch": -0.6, "ladder": -3}, "s": {"hall": [-3, 30]}}
+ ]},
+ "protect": {"dur": 1, "impact": 0.4, "fx": "ward", "still": 0.9, "keys": [
+  {"t": 0.24, "e": "io", "b": {"hall": -2, "pile_1_a": -0.1, "pile_1_b": -3.8, "pile_2_a": -7.4, "pile_2_b": 8.7, "pile_3_a": 7.2, "pile_3_b": -17.3, "pile_4_a": 8.3, "pile_4_b": -19.6, "pile_5_a": 10.4, "pile_5_b": -22.8, "pile_6_a": -4, "pile_6_b": 2.2, "pile_7_a": 4.9, "pile_7_b": -13.9, "pile_8_a": 7.8, "pile_8_b": -19.4, "ladder": 7, "lantern": 8}, "s": {"hall": [-26, 8]}},
+  {"t": 0.44, "e": "io", "b": {"hall": 1.2, "pile_1_a": -20.8, "pile_1_b": 29.9, "pile_2_a": -21.9, "pile_2_b": 34.1, "pile_3_a": 16, "pile_3_b": -32.5, "pile_4_a": 11.6, "pile_4_b": -24.6, "pile_5_a": -24.5, "pile_5_b": 36.7, "pile_6_a": -25.3, "pile_6_b": 40, "pile_7_a": 18.7, "pile_7_b": -37.7, "pile_8_a": 14.5, "pile_8_b": -30, "thatch": -0.8, "ladder": -5, "lantern": -6}, "s": {"hall": [-4, 34]}},
+  {"t": 0.75, "e": "io", "b": {"hall": 1, "pile_1_a": -18.4, "pile_1_b": 26.9, "pile_2_a": -19.7, "pile_2_b": 31.1, "pile_3_a": 14.9, "pile_3_b": -30, "pile_4_a": 10.9, "pile_4_b": -22.5, "pile_5_a": -21.8, "pile_5_b": 33.3, "pile_6_a": -22.9, "pile_6_b": 36.6, "pile_7_a": 17.5, "pile_7_b": -34.7, "pile_8_a": 13.6, "pile_8_b": -27.6, "thatch": -0.6, "ladder": -3}, "s": {"hall": [-3, 30]}}
+ ]},
+ "rouse": {"dur": 1.1, "impact": 0.5, "fx": "buff", "still": 0.9, "keys": [
+  {"t": 0.34, "e": "io", "b": {"hall": 1.5, "pile_1_a": -9.3, "pile_1_b": 14.9, "pile_2_a": -8.1, "pile_2_b": 13.6, "pile_3_a": 4.5, "pile_3_b": -8.7, "pile_4_a": 0.1, "pile_4_b": -0.5, "pile_5_a": -13.2, "pile_5_b": 22.2, "pile_6_a": -11.4, "pile_6_b": 19.9, "pile_7_a": 7.8, "pile_7_b": -14.3, "pile_8_a": 2.4, "pile_8_b": -4.5}, "s": {"hall": [8, 10]}},
+  {"t": 0.5, "e": "out", "b": {"hall": 3, "pile_1_a": -15.9, "pile_1_b": 25.2, "pile_2_a": -13, "pile_2_b": 21.7, "pile_3_a": 6.6, "pile_3_b": -12.8, "pile_4_a": -1.4, "pile_4_b": 1.9, "pile_5_a": -21.9, "pile_5_b": 36.3, "pile_6_a": -17.9, "pile_6_b": 31.1, "pile_7_a": 11.9, "pile_7_b": -21.7, "pile_8_a": 2.9, "pile_8_b": -5.4, "folk": -3, "ladder": -12}, "s": {"hall": [16, 18], "folk": [40, -4]}},
+  {"t": 0.75, "e": "io", "b": {"hall": 2.4, "pile_1_a": -13, "pile_1_b": 20.8, "pile_2_a": -10.7, "pile_2_b": 17.9, "pile_3_a": 5.3, "pile_3_b": -10.2, "pile_4_a": -1.3, "pile_4_b": 2, "pile_5_a": -18.2, "pile_5_b": 30.4, "pile_6_a": -15.1, "pile_6_b": 26.2, "pile_7_a": 9.9, "pile_7_b": -18, "pile_8_a": 2.1, "pile_8_b": -3.9, "folk": 3, "ladder": 9}, "s": {"hall": [13, 14], "folk": [34, 2]}}
+ ]}
 }

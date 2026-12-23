@@ -1,172 +1,105 @@
 {
  "base": "foe_mass_rooted",
- "idle": {
-  "dur": 4.0,
-  "keys": [
-   {
-    "t": 0.0,
-    "e": "io",
-    "b": {
-     "hull_aft": -1.5,
-     "hull_fore": 1.5
-    }
-   },
-   {
-    "t": 0.5,
-    "e": "io",
-    "b": {
-     "hull_aft": 1.5,
-     "hull_fore": -1.5
-    }
-   }
-  ],
-  "loop": true
- },
- "broadside": {
-  "dur": 1.3,
-  "keys": [
-   {
-    "t": 0.3,
-    "e": "snap",
-    "s": {
-     "gun_1": [
-      -50,
-      0
-     ]
-    },
-    "b": {
-     "hull_aft": 5,
-     "hull_fore": 5
-    },
-    "sq": 0.98
-   },
-   {
-    "t": 0.38,
-    "e": "out",
-    "s": {
-     "gun_1": [
-      0,
-      0
-     ],
-     "gun_2": [
-      -50,
-      0
-     ]
-    },
-    "b": {
-     "hull_aft": 6,
-     "hull_fore": 6
-    }
-   },
-   {
-    "t": 0.46,
-    "e": "snap",
-    "s": {
-     "gun_2": [
-      0,
-      0
-     ],
-     "gun_3": [
-      -50,
-      0
-     ]
-    },
-    "b": {
-     "hull_aft": 8,
-     "hull_fore": 8
-    },
-    "sq": 0.98
-   },
-   {
-    "t": 0.54,
-    "e": "out",
-    "s": {
-     "gun_3": [
-      0,
-      0
-     ],
-     "gun_4": [
-      -50,
-      0
-     ]
-    },
-    "b": {
-     "hull_aft": 8,
-     "hull_fore": 8
-    }
-   },
-   {
-    "t": 0.72,
-    "e": "out",
-    "s": {
-     "gun_4": [
-      0,
-      0
-     ]
-    },
-    "b": {
-     "hull_aft": -3,
-     "hull_fore": -3
-    }
-   },
-   {
-    "t": 0.9,
-    "e": "io",
-    "b": {
-     "hull_aft": 1,
-     "hull_fore": 1
-    }
-   }
-  ],
-  "impact": 0.46,
-  "still": 0.9,
-  "fx": "quake",
-  "hits": [
-   0.3,
-   0.46,
-   0.54
-  ]
- },
- "drag": {
-  "dur": 1.1,
-  "keys": [
-   {
-    "t": 0.4,
-    "e": "out",
-    "b": {
-     "sailor_1_arm": 40,
-     "sailor_3_arm": 40
-    }
-   },
-   {
-    "t": 0.58,
-    "e": "snap",
-    "b": {
-     "sailor_1_arm": -50,
-     "sailor_3_arm": -50,
-     "hull_aft": 2,
-     "hull_fore": 2
-    }
-   },
-   {
-    "t": 0.8,
-    "e": "out",
-    "b": {
-     "sailor_1_arm": -30,
-     "sailor_3_arm": -30
-    }
-   }
-  ],
-  "impact": 0.58,
-  "still": 0.9,
-  "fx": "melee"
- },
- "intents": {
-  "Broadside": "broadside",
-  "Drag Aboard": "drag",
-  "Aboard at Last": "drag",
-  "The Cracked Bell": "drag",
-  "Surf Over the Rail": "broadside",
-  "Crew to the Rail": "drag"
- }
+ "idle": {"dur": 4, "loop": true, "keys": [
+  {"t": 0, "e": "io", "b": {"hull_aft": -1.5, "hull_fore": 1.5}},
+  {"t": 0.5, "e": "io", "b": {"hull_aft": 1.5, "hull_fore": -1.5}}
+ ]},
+ "broadside": {"dur": 1.3, "impact": 0.46, "still": 0.9, "fx": "quake", "hits": [0.3, 0.46, 0.54], "plant": false, "keys": [
+  {"t": 0.3, "e": "snap", "s": {"gun_1": [-50, 0]}, "b": {"hull_aft": 5, "hull_fore": 5}, "sq": 0.98},
+  {"t": 0.38, "e": "out", "s": {"gun_1": [0, 0], "gun_2": [-50, 0]}, "b": {"hull_aft": 6, "hull_fore": 6}},
+  {"t": 0.46, "e": "snap", "s": {"gun_2": [0, 0], "gun_3": [-50, 0]}, "b": {"hull_aft": 8, "hull_fore": 8}, "sq": 0.98},
+  {"t": 0.54, "e": "out", "s": {"gun_3": [0, 0], "gun_4": [-50, 0]}, "b": {"hull_aft": 8, "hull_fore": 8}},
+  {"t": 0.72, "e": "out", "s": {"gun_4": [0, 0]}, "b": {"hull_aft": -3, "hull_fore": -3}},
+  {"t": 0.9, "e": "io", "b": {"hull_aft": 1, "hull_fore": 1}}
+ ]},
+ "drag": {"dur": 1.25, "impact": 0.44, "fx": "melee", "still": 0.9, "keys": [
+  {"t": 0.26, "e": "out", "b": {"hull_aft": -1, "hull_fore": -1, "sailor_1_arm": 34, "sailor_3_arm": 30, "sailor_2_arm": -12}},
+  {"t": 0.44, "e": "snap", "b": {"hull_aft": 1.5, "hull_fore": 2, "sailor_1_arm": -46, "sailor_3_arm": -44, "sailor_2_arm": 10, "sailor_1": -5, "sailor_3": -7}, "s": {"sailor_3": [16, 0], "sailor_1": [12, 0]}},
+  {"t": 0.54, "e": "io", "b": {"hull_aft": 1.5, "hull_fore": 2, "sailor_1_arm": -42, "sailor_3_arm": -38, "sailor_1": -5, "sailor_3": -7}, "s": {"sailor_3": [16, 0], "sailor_1": [12, 0]}},
+  {"t": 0.76, "e": "io", "b": {"hull_aft": -1.5, "hull_fore": -1.5, "sailor_1_arm": 14, "sailor_3_arm": 18, "sailor_1": 5, "sailor_3": 6}, "s": {"sailor_3": [-10, 0], "sailor_1": [-8, 0]}}
+ ]},
+ "intents": {"Broadside": "broadside", "Drag Aboard": "drag", "Aboard at Last": "heavy", "The Cracked Bell": "bell", "Surf Over the Rail": "surf", "Crew to the Rail": "crew"},
+ "still_base": true,
+ "floor_rotate": false,
+ "sweep": {"dur": 1.3, "impact": 0.46, "still": 0.9, "fx": "quake", "hits": [0.3, 0.46, 0.54], "plant": false, "keys": [
+  {"t": 0.3, "e": "snap", "s": {"gun_1": [-50, 0]}, "b": {"hull_aft": 5, "hull_fore": 5}, "sq": 0.98},
+  {"t": 0.38, "e": "out", "s": {"gun_1": [0, 0], "gun_2": [-50, 0]}, "b": {"hull_aft": 6, "hull_fore": 6}},
+  {"t": 0.46, "e": "snap", "s": {"gun_2": [0, 0], "gun_3": [-50, 0]}, "b": {"hull_aft": 8, "hull_fore": 8}, "sq": 0.98},
+  {"t": 0.54, "e": "out", "s": {"gun_3": [0, 0], "gun_4": [-50, 0]}, "b": {"hull_aft": 8, "hull_fore": 8}},
+  {"t": 0.72, "e": "out", "s": {"gun_4": [0, 0]}, "b": {"hull_aft": -3, "hull_fore": -3}},
+  {"t": 0.9, "e": "io", "b": {"hull_aft": 1, "hull_fore": 1}}
+ ]},
+ "strike": {"dur": 1.15, "impact": 0.54, "fx": "melee", "still": 0.9, "keys": [
+  {"t": 0.32, "e": "out", "b": {"hull_aft": -1, "hull_fore": -2, "sail": 3, "anchor": 34, "boat": 8, "bell": 8}},
+  {"t": 0.42, "e": "io", "b": {"hull_aft": -1, "hull_fore": -2, "sail": 2, "anchor": 37, "boat": 5, "bell": -4}},
+  {"t": 0.54, "e": "lin", "b": {"hull_aft": 1.5, "hull_fore": 3.5, "sail": -4, "anchor": -62, "boat": -10, "bell": -12}},
+  {"t": 0.64, "e": "out", "b": {"hull_aft": 1, "hull_fore": 3, "sail": -2, "anchor": -70, "boat": -6, "bell": 8}},
+  {"t": 0.84, "e": "io", "b": {"hull_aft": 0, "hull_fore": -0.5, "sail": 1, "anchor": 16, "boat": 5, "bell": -4}}
+ ]},
+ "heavy": {"dur": 1.35, "impact": 0.54, "fx": "melee", "still": 0.9, "keys": [
+  {"t": 0.32, "e": "out", "b": {"hull_aft": -1, "hull_fore": -2, "sail": 3, "anchor": 34, "boat": 8, "bell": 8}},
+  {"t": 0.42, "e": "io", "b": {"hull_aft": -1, "hull_fore": -2, "sail": 2, "anchor": 37, "boat": 5, "bell": -4}},
+  {"t": 0.54, "e": "lin", "b": {"hull_aft": 1.5, "hull_fore": 3.5, "sail": -4, "anchor": -62, "boat": -10, "bell": -12}},
+  {"t": 0.64, "e": "out", "b": {"hull_aft": 1, "hull_fore": 3, "sail": -2, "anchor": -70, "boat": -6, "bell": 8}},
+  {"t": 0.84, "e": "io", "b": {"hull_aft": 0, "hull_fore": -0.5, "sail": 1, "anchor": 16, "boat": 5, "bell": -4}}
+ ]},
+ "surf": {"dur": 1.4, "impact": 0.56, "fx": "quake", "still": 0.9, "keys": [
+  {"t": 0.34, "e": "io", "b": {"hull_aft": -3, "hull_fore": -6, "sail": -4, "anchor": -9, "boat": -7, "bell": 14}, "s": {"hull_fore": [0, -26], "hull_aft": [0, 6]}},
+  {"t": 0.44, "e": "io", "b": {"hull_aft": -3.4, "hull_fore": -6.6, "sail": -3, "anchor": -6, "boat": -5, "bell": 10}, "s": {"hull_fore": [0, -30], "hull_aft": [0, 7]}},
+  {"t": 0.56, "e": "lin", "b": {"hull_aft": 4, "hull_fore": 8, "sail": 5, "anchor": 16, "boat": 11, "bell": -22}, "s": {"hull_fore": [8, 22], "hull_aft": [4, 2], "sea": [0, -8]}},
+  {"t": 0.7, "e": "out", "b": {"hull_aft": 2, "hull_fore": 3, "sail": -3, "anchor": -9, "boat": -6, "bell": 14}, "s": {"hull_fore": [4, 4], "sea": [0, 0]}},
+  {"t": 0.86, "e": "io", "b": {"hull_aft": -1, "hull_fore": -1.5, "sail": 1, "anchor": 5, "bell": -6}}
+ ]},
+ "bell": {"dur": 1.4, "impact": 0.36, "fx": "hex_all", "still": 0.9, "release": 0.31, "keys": [
+  {"t": 0.2, "e": "io", "b": {"hull_aft": -1, "hull_fore": -1.2, "bell": -38, "anchor": -3}},
+  {"t": 0.31, "e": "io", "b": {"hull_aft": 1, "hull_fore": 1.2, "bell": 34.58, "anchor": 3}},
+  {"t": 0.42, "e": "io", "b": {"hull_aft": -1, "hull_fore": -1.2, "bell": -31.16, "anchor": -3}},
+  {"t": 0.53, "e": "io", "b": {"hull_aft": 1, "hull_fore": 1.2, "bell": 27.74, "anchor": 3}},
+  {"t": 0.64, "e": "io", "b": {"hull_aft": -1, "hull_fore": -1.2, "bell": -24.32, "anchor": -3}},
+  {"t": 0.75, "e": "io", "b": {"hull_aft": 1, "hull_fore": 1.2, "bell": 20.9, "anchor": 3}},
+  {"t": 0.86, "e": "io", "b": {"hull_aft": -1, "hull_fore": -1.2, "bell": -17.48, "anchor": -3}}
+ ]},
+ "hex": {"dur": 1.4, "impact": 0.36, "fx": "hex", "still": 0.9, "release": 0.31, "keys": [
+  {"t": 0.2, "e": "io", "b": {"hull_aft": -1, "hull_fore": -1.2, "bell": -38, "anchor": -3}},
+  {"t": 0.31, "e": "io", "b": {"hull_aft": 1, "hull_fore": 1.2, "bell": 34.58, "anchor": 3}},
+  {"t": 0.42, "e": "io", "b": {"hull_aft": -1, "hull_fore": -1.2, "bell": -31.16, "anchor": -3}},
+  {"t": 0.53, "e": "io", "b": {"hull_aft": 1, "hull_fore": 1.2, "bell": 27.74, "anchor": 3}},
+  {"t": 0.64, "e": "io", "b": {"hull_aft": -1, "hull_fore": -1.2, "bell": -24.32, "anchor": -3}},
+  {"t": 0.75, "e": "io", "b": {"hull_aft": 1, "hull_fore": 1.2, "bell": 20.9, "anchor": 3}},
+  {"t": 0.86, "e": "io", "b": {"hull_aft": -1, "hull_fore": -1.2, "bell": -17.48, "anchor": -3}}
+ ]},
+ "crew": {"dur": 1.2, "impact": 0.5, "fx": "buff", "still": 0.9, "keys": [
+  {"t": 0.3, "e": "io", "b": {"hull_aft": 0, "hull_fore": 0, "sailor_1_arm": 12, "sailor_2_arm": 6, "sailor_3_arm": 12}, "s": {"sailor_1": [0, 12], "sailor_2": [0, 10], "sailor_3": [0, 12]}},
+  {"t": 0.5, "e": "out", "b": {"hull_aft": 0, "hull_fore": 0, "sailor_1_arm": -24, "sailor_2_arm": -10, "sailor_3_arm": -28}, "s": {"sailor_1": [0, -10], "sailor_2": [0, -12], "sailor_3": [0, -10]}},
+  {"t": 0.74, "e": "io", "b": {"hull_aft": 0, "hull_fore": 0, "sailor_1_arm": -16, "sailor_2_arm": -6, "sailor_3_arm": -20}, "s": {"sailor_1": [0, -8], "sailor_2": [0, -10], "sailor_3": [0, -8]}}
+ ]},
+ "rouse": {"dur": 1.2, "impact": 0.5, "fx": "buff", "still": 0.9, "keys": [
+  {"t": 0.3, "e": "io", "b": {"hull_aft": 0, "hull_fore": 0, "sailor_1_arm": 12, "sailor_2_arm": 6, "sailor_3_arm": 12}, "s": {"sailor_1": [0, 12], "sailor_2": [0, 10], "sailor_3": [0, 12]}},
+  {"t": 0.5, "e": "out", "b": {"hull_aft": 0, "hull_fore": 0, "sailor_1_arm": -24, "sailor_2_arm": -10, "sailor_3_arm": -28}, "s": {"sailor_1": [0, -10], "sailor_2": [0, -12], "sailor_3": [0, -10]}},
+  {"t": 0.74, "e": "io", "b": {"hull_aft": 0, "hull_fore": 0, "sailor_1_arm": -16, "sailor_2_arm": -6, "sailor_3_arm": -20}, "s": {"sailor_1": [0, -8], "sailor_2": [0, -10], "sailor_3": [0, -8]}}
+ ]},
+ "guard": {"dur": 0.9, "impact": 0.35, "fx": "ward", "still": 0.9, "keys": [
+  {"t": 0.35, "e": "io", "b": {"hull_aft": 2, "hull_fore": -2, "sail": -3, "boat": 6, "anchor": 6}, "s": {"sailor_1": [0, 16], "sailor_2": [0, 14], "sailor_3": [0, 16]}},
+  {"t": 0.7, "e": "io", "b": {"hull_aft": 2, "hull_fore": -2, "sail": -2, "boat": -3, "anchor": -3}, "s": {"sailor_1": [0, 14], "sailor_2": [0, 12], "sailor_3": [0, 14]}}
+ ]},
+ "hit": {"dur": 0.45, "still": 0.9, "keys": [
+  {"t": 0.16, "e": "snap", "b": {"hull_aft": -1.6, "hull_fore": -2.4, "sail": 3, "anchor": 9, "boat": 6, "bell": 12}},
+  {"t": 0.5, "e": "out", "b": {"hull_aft": 0.5, "hull_fore": 0.8, "sail": -1, "anchor": -5, "boat": -3, "bell": -8}}
+ ]},
+ "hit_heavy": {"dur": 0.9, "still": 0.9, "keys": [
+  {"t": 0.12, "e": "snap", "b": {"hull_aft": -3, "hull_fore": -4.5, "sail": 6, "anchor": 18, "boat": 12, "bell": 24, "sailor_1": 4, "sailor_3": 5}},
+  {"t": 0.4, "e": "io", "b": {"hull_aft": 1.6, "hull_fore": 2.2, "sail": -3, "anchor": -12, "boat": -7, "bell": -16}},
+  {"t": 0.7, "e": "io", "b": {"hull_aft": -0.6, "hull_fore": -0.8, "sail": 1, "anchor": 6, "boat": 3, "bell": 8}}
+ ]},
+ "death": {"dur": 2.2, "hold": true, "still": 1, "hide": [[0.5, 1, ["23_lantern"]]], "keys": [
+  {"t": 0.1, "e": "snap", "b": {"hull_aft": -2, "hull_fore": -3, "anchor": 12, "bell": 22, "boat": 9}},
+  {"t": 0.3, "e": "io", "b": {"hull_aft": 4, "hull_fore": -4, "sail": 5, "anchor": -14, "bell": -26, "boat": -8, "sailor_2": 6}, "s": {"hull_aft": [-6, 14], "hull_fore": [6, 18]}},
+  {"t": 0.6, "e": "in", "b": {"hull_aft": 6, "hull_fore": -5, "sail": 16, "anchor": 8, "bell": 16, "boat": 12, "sailor_1": 14, "sailor_2": 18, "sailor_3": -10, "sailor_1_arm": 20, "sailor_3_arm": 24, "gun_3": 14, "gun_2": 10}, "s": {"hull_aft": [-10, 44], "hull_fore": [8, 46], "sail": [0, 30], "boat": [0, 60], "sea": [0, -6]}},
+  {"t": 0.7, "e": "out", "b": {"hull_aft": 5, "hull_fore": -4, "sail": 22, "anchor": 4, "bell": -10, "boat": 20, "sailor_1": 20, "sailor_2": 26, "sailor_3": -14, "sailor_1_arm": 30, "sailor_3_arm": 36, "gun_3": 18, "gun_2": 14}, "s": {"hull_aft": [-10, 40], "hull_fore": [8, 42], "sail": [0, 56], "boat": [0, 110], "sea": [0, 0]}},
+  {"t": 1, "e": "io", "b": {"hull_aft": 6, "hull_fore": -5, "sail": 24, "anchor": 6, "bell": 8, "boat": 22, "sailor_1": 24, "sailor_2": 32, "sailor_3": -18, "sailor_1_arm": 36, "sailor_3_arm": 44, "gun_3": 20, "gun_2": 16}, "s": {"hull_aft": [-10, 50], "hull_fore": [8, 52], "sail": [0, 64], "boat": [0, 124]}}
+ ]},
+ "protect": {"dur": 0.9, "impact": 0.35, "fx": "ward", "still": 0.9, "keys": [
+  {"t": 0.35, "e": "io", "b": {"hull_aft": 2, "hull_fore": -2, "sail": -3, "boat": 6, "anchor": 6}, "s": {"sailor_1": [0, 16], "sailor_2": [0, 14], "sailor_3": [0, 16]}},
+  {"t": 0.7, "e": "io", "b": {"hull_aft": 2, "hull_fore": -2, "sail": -2, "boat": -3, "anchor": -3}, "s": {"sailor_1": [0, 14], "sailor_2": [0, 12], "sailor_3": [0, 14]}}
+ ]}
 }

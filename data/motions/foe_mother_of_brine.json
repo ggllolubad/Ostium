@@ -1,158 +1,40 @@
 {
  "base": "foe_humanoid_rooted",
- "embrace": {
-  "dur": 1.1,
-  "keys": [
-   {
-    "t": 0.4,
-    "e": "out",
-    "b": {
-     "upperarm_n": 31.3,
-     "forearm_n": -17.6,
-     "upperarm_f": -74.1,
-     "forearm_f": 35.4,
-     "head": -6
-    }
-   },
-   {
-    "t": 0.6,
-    "e": "snap",
-    "b": {
-     "upperarm_n": -98.7,
-     "forearm_n": -47.6,
-     "upperarm_f": 0.9,
-     "forearm_f": 100.4,
-     "head": 6
-    }
-   },
-   {
-    "t": 0.8,
-    "e": "out",
-    "b": {
-     "upperarm_n": -88.7,
-     "forearm_n": -47.6,
-     "upperarm_f": 10.9,
-     "forearm_f": 100.4
-    }
-   }
-  ],
-  "impact": 0.6,
-  "still": 0.9,
-  "fx": "melee"
- },
- "lullaby": {
-  "dur": 1.2,
-  "keys": [
-   {
-    "t": 0.3,
-    "e": "io",
-    "b": {
-     "torso": 6,
-     "head": 10
-    }
-   },
-   {
-    "t": 0.55,
-    "e": "io",
-    "b": {
-     "torso": -4,
-     "head": -4
-    }
-   },
-   {
-    "t": 0.8,
-    "e": "io",
-    "b": {
-     "torso": 6,
-     "head": 10
-    }
-   }
-  ],
-  "impact": 0.5,
-  "still": 0.8,
-  "fx": "hex_all"
- },
- "intents": {
-  "Embrace": "embrace",
-  "Devour the Weak": "embrace",
-  "Lullaby": "lullaby",
-  "Cradle Song": "lullaby",
-  "Eat Her Own": "embrace",
-  "Bear a Daughter": "lullaby"
- },
- "hex": {
-  "dur": 0.8,
-  "keys": [
-   {
-    "t": 0.4,
-    "e": "out",
-    "pel": [
-     -2,
-     2
-    ],
-    "off": [
-     0.0,
-     -4
-    ],
-    "sq": 1.01,
-    "g": {
-     "oreach": 33.0,
-     "reach": 5.5
-    },
-    "b": {
-     "torso": -5,
-     "head": -8
-    }
-   },
-   {
-    "t": 0.55,
-    "e": "snap",
-    "pel": [
-     6,
-     4
-    ],
-    "off": [
-     0.0,
-     -2
-    ],
-    "lean": 0.0,
-    "g": {
-     "oreach": 44.0,
-     "reach": 7.7
-    },
-    "b": {
-     "torso": 4,
-     "head": -2
-    }
-   },
-   {
-    "t": 0.78,
-    "e": "out",
-    "pel": [
-     4,
-     3
-    ],
-    "off": [
-     0.0,
-     0
-    ],
-    "g": {
-     "oreach": 38.5,
-     "reach": 5.5
-    },
-    "b": {
-     "torso": 2
-    }
-   }
-  ],
-  "impact": 0.55,
-  "release": 0.55,
-  "plant": true,
-  "still": 0.85,
-  "fx": "hex"
- },
+ "embrace": {"dur": 1.15, "impact": 0.58, "fx": "melee", "still": 0.9, "keys": [
+  {"t": 0.38, "e": "out", "b": {"upperarm_f": -26.5, "forearm_f": 9.8, "upperarm_n": 14.7, "forearm_n": -23.8, "torso": -4, "head": -6}},
+  {"t": 0.5, "e": "io", "b": {"upperarm_f": -29.5, "forearm_f": 7.8, "upperarm_n": 17.7, "forearm_n": -29.8, "torso": -5, "head": -6}},
+  {"t": 0.58, "e": "snap", "b": {"upperarm_f": -5.5, "forearm_f": 39.8, "upperarm_n": -32.3, "forearm_n": -133.8, "torso": 9, "head": 5}},
+  {"t": 0.78, "e": "out", "b": {"upperarm_f": 3.5, "forearm_f": 39.8, "upperarm_n": -35.3, "forearm_n": -141.8, "torso": 8, "head": 6}}
+ ]},
+ "lullaby": {"dur": 1.2, "impact": 0.5, "still": 0.8, "fx": "hex_all", "keys": [
+  {"t": 0.3, "e": "io", "b": {"torso": 6, "head": 10}},
+  {"t": 0.55, "e": "io", "b": {"torso": -4, "head": -4}},
+  {"t": 0.8, "e": "io", "b": {"torso": 6, "head": 10}}
+ ]},
+ "intents": {"Embrace": "embrace", "Devour the Weak": "embrace", "Lullaby": "lullaby", "Cradle Song": "lullaby", "Eat Her Own": "embrace", "Bear a Daughter": "lullaby"},
+ "hex": {"dur": 0.8, "impact": 0.55, "release": 0.55, "plant": true, "still": 0.85, "fx": "hex", "keys": [
+  {"t": 0.4, "e": "out", "pel": [-2, 2], "off": [0, -4], "sq": 1.01, "g": {"oreach": 33, "reach": 5.5}, "b": {"torso": -5, "head": -8}},
+  {"t": 0.55, "e": "snap", "pel": [6, 4], "off": [0, -2], "lean": 0, "g": {"oreach": 44, "reach": 7.7}, "b": {"torso": 4, "head": -2}},
+  {"t": 0.78, "e": "out", "pel": [4, 3], "off": [0, 0], "g": {"oreach": 38.5, "reach": 5.5}, "b": {"torso": 2}}
+ ]},
  "kneels": true,
- "floor_free": [
-  "shawl"
- ]
+ "floor_free": ["shawl"],
+ "heavy": {"dur": 1.15, "impact": 0.58, "fx": "melee", "still": 0.9, "keys": [
+  {"t": 0.38, "e": "out", "b": {"upperarm_f": -26.5, "forearm_f": 9.8, "upperarm_n": 14.7, "forearm_n": -23.8, "torso": -4, "head": -6}},
+  {"t": 0.5, "e": "io", "b": {"upperarm_f": -29.5, "forearm_f": 7.8, "upperarm_n": 17.7, "forearm_n": -29.8, "torso": -5, "head": -6}},
+  {"t": 0.58, "e": "snap", "b": {"upperarm_f": -5.5, "forearm_f": 39.8, "upperarm_n": -32.3, "forearm_n": -133.8, "torso": 9, "head": 5}},
+  {"t": 0.78, "e": "out", "b": {"upperarm_f": 3.5, "forearm_f": 39.8, "upperarm_n": -35.3, "forearm_n": -141.8, "torso": 8, "head": 6}}
+ ]},
+ "sweep": {"dur": 1.05, "impact": 0.56, "fx": "melee", "still": 0.9, "keys": [
+  {"t": 0.36, "e": "out", "b": {"upperarm_f": -26.5, "forearm_f": 9.8, "upperarm_n": 14.7, "forearm_n": -23.8, "torso": -4, "head": -6}},
+  {"t": 0.48, "e": "io", "b": {"upperarm_f": -29.5, "forearm_f": 7.8, "upperarm_n": 17.7, "forearm_n": -29.8, "torso": -5, "head": -6}},
+  {"t": 0.56, "e": "snap", "b": {"upperarm_f": -5.5, "forearm_f": 39.8, "upperarm_n": -32.3, "forearm_n": -133.8, "torso": 9, "head": 5}},
+  {"t": 0.76, "e": "out", "b": {"upperarm_f": 3.5, "forearm_f": 39.8, "upperarm_n": -35.3, "forearm_n": -141.8, "torso": 8, "head": 6}}
+ ]},
+ "strike": {"dur": 0.9, "impact": 0.52, "fx": "melee", "still": 0.9, "keys": [
+  {"t": 0.32, "e": "out", "b": {"upperarm_f": -26.5, "forearm_f": 9.8, "upperarm_n": 14.7, "forearm_n": -23.8, "torso": -4, "head": -6}},
+  {"t": 0.44, "e": "io", "b": {"upperarm_f": -29.5, "forearm_f": 7.8, "upperarm_n": 17.7, "forearm_n": -29.8, "torso": -5, "head": -6}},
+  {"t": 0.52, "e": "snap", "b": {"upperarm_f": -5.5, "forearm_f": 39.8, "upperarm_n": -32.3, "forearm_n": -133.8, "torso": 9, "head": 5}},
+  {"t": 0.72, "e": "out", "b": {"upperarm_f": 3.5, "forearm_f": 39.8, "upperarm_n": -35.3, "forearm_n": -141.8, "torso": 8, "head": 6}}
+ ]}
 }

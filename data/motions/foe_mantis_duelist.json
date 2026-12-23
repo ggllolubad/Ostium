@@ -1,0 +1,78 @@
+{
+ "base": "foe_beast",
+ "floor_free": ["tibia_n", "tibia_f", "abdomen", "wings"],
+ "floor_lift": false,
+ "intents": {"Double Scythe": "double", "Lunge": "heavy", "Paralysing Strike": "strike", "Praying Stance": "guard"},
+ "double": {"dur": 1.05, "impact": 0.36, "fx": "melee", "still": 0.9, "hits": [0.36, 0.61], "keys": [
+  {"t": 0.24, "e": "out", "b": {"prothorax": -9, "head": 5, "abdomen": -3, "wings": -3, "coxa_n": 34.1, "femur_n": -46.8, "tibia_n": 38.7, "coxa_f": 7.4, "femur_f": -26.2, "tibia_f": 29.8}},
+  {"t": 0.35, "e": "lin", "b": {"prothorax": 13, "head": -9, "abdomen": 3, "wings": 3, "coxa_n": -57.9, "femur_n": 121.2, "tibia_n": -123.3, "coxa_f": 10.4, "femur_f": -73.2, "tibia_f": 59.8}},
+  {"t": 0.45, "e": "out", "b": {"prothorax": 10, "head": -7, "abdomen": 2, "wings": 2, "coxa_n": -44.9, "femur_n": 79.2, "tibia_n": -1.3, "coxa_f": 13.4, "femur_f": -73.2, "tibia_f": 59.8}},
+  {"t": 0.6, "e": "lin", "b": {"prothorax": 15, "head": -10, "abdomen": 3, "wings": 3, "coxa_n": -11.9, "femur_n": 1.2, "tibia_n": 10.7, "coxa_f": -61.6, "femur_f": 94.8, "tibia_f": -102.2}},
+  {"t": 0.72, "e": "out", "b": {"prothorax": 12, "head": -8, "abdomen": 2, "wings": 2, "coxa_n": -11.9, "femur_n": 0.2, "tibia_n": 8.7, "coxa_f": -48.6, "femur_f": 52.8, "tibia_f": 19.8}},
+  {"t": 0.86, "e": "io", "b": {"prothorax": 3, "head": -2, "abdomen": 0, "wings": 0, "coxa_n": -2.9, "femur_n": 0.2, "tibia_n": 8.7, "coxa_f": -4.6, "femur_f": -26.2, "tibia_f": 29.8}}
+ ]},
+ "sweep": {"dur": 1.05, "impact": 0.36, "fx": "melee", "still": 0.9, "hits": [0.36, 0.61], "keys": [
+  {"t": 0.24, "e": "out", "b": {"prothorax": -9.9, "head": 5, "abdomen": -3, "wings": -3, "coxa_n": 35, "femur_n": -46.8, "tibia_n": 38.7, "coxa_f": 8.3, "femur_f": -26.2, "tibia_f": 29.8}},
+  {"t": 0.35, "e": "lin", "b": {"prothorax": 14.3, "head": -9, "abdomen": 3, "wings": 3, "coxa_n": -59.2, "femur_n": 121.2, "tibia_n": -123.3, "coxa_f": 9.1, "femur_f": -73.2, "tibia_f": 59.8}},
+  {"t": 0.45, "e": "out", "b": {"prothorax": 11, "head": -7, "abdomen": 2, "wings": 2, "coxa_n": -45.9, "femur_n": 79.2, "tibia_n": -1.3, "coxa_f": 12.4, "femur_f": -73.2, "tibia_f": 59.8}},
+  {"t": 0.6, "e": "lin", "b": {"prothorax": 16.5, "head": -10, "abdomen": 3, "wings": 3, "coxa_n": -13.4, "femur_n": 1.2, "tibia_n": 10.7, "coxa_f": -63.1, "femur_f": 94.8, "tibia_f": -102.2}},
+  {"t": 0.72, "e": "out", "b": {"prothorax": 13.2, "head": -8, "abdomen": 2, "wings": 2, "coxa_n": -13.1, "femur_n": 0.2, "tibia_n": 8.7, "coxa_f": -49.8, "femur_f": 52.8, "tibia_f": 19.8}},
+  {"t": 0.86, "e": "io", "b": {"prothorax": 3, "head": -2, "abdomen": 0, "wings": 0, "coxa_n": -2.9, "femur_n": 0.2, "tibia_n": 8.7, "coxa_f": -4.6, "femur_f": -26.2, "tibia_f": 29.8}}
+ ]},
+ "strike": {"dur": 0.8, "impact": 0.5, "fx": "melee", "still": 0.9, "keys": [
+  {"t": 0.3, "e": "out", "b": {"prothorax": -10, "head": 6, "abdomen": -4, "wings": -4, "coxa_n": 35.1, "femur_n": -46.8, "tibia_n": 38.7, "coxa_f": 33.4, "femur_f": -73.2, "tibia_f": 59.8}},
+  {"t": 0.4, "e": "io", "b": {"prothorax": -11, "head": 6, "abdomen": -4, "wings": -4, "coxa_n": 36.1, "femur_n": -46.8, "tibia_n": 38.7, "coxa_f": 34.4, "femur_f": -73.2, "tibia_f": 59.8}},
+  {"t": 0.49, "e": "lin", "b": {"prothorax": 14, "head": -10, "abdomen": 3, "wings": 3, "coxa_n": -58.9, "femur_n": 121.2, "tibia_n": -123.3, "coxa_f": -44.6, "femur_f": 82.8, "tibia_f": -98.2}},
+  {"t": 0.6, "e": "out", "b": {"prothorax": 16, "head": -12, "abdomen": 3, "wings": 3, "coxa_n": -50.9, "femur_n": 79.2, "tibia_n": -1.3, "coxa_f": -38.6, "femur_f": 46.8, "tibia_f": 14.8}},
+  {"t": 0.78, "e": "io", "b": {"prothorax": 12, "head": 4, "abdomen": 2, "wings": 2, "coxa_n": -46.9, "femur_n": 79.2, "tibia_n": -1.3, "coxa_f": -32.6, "femur_f": 40.8, "tibia_f": 21.8}}
+ ]},
+ "heavy": {"dur": 1, "impact": 0.6, "fx": "melee", "still": 0.9, "keys": [
+  {"t": 0.32, "e": "out", "off": [-16, 6], "sq": 0.95, "b": {"prothorax": -12, "head": 7, "abdomen": -6, "wings": -6, "coxa_n": 37.1, "femur_n": -46.8, "tibia_n": 38.7, "coxa_f": 35.4, "femur_f": -73.2, "tibia_f": 59.8}},
+  {"t": 0.46, "e": "io", "off": [-18, 7], "sq": 0.94, "b": {"prothorax": -13, "head": 7, "abdomen": -6, "wings": -6, "coxa_n": 38.1, "femur_n": -46.8, "tibia_n": 38.7, "coxa_f": 36.4, "femur_f": -73.2, "tibia_f": 59.8}},
+  {"t": 0.55, "e": "lin", "off": [26, -26], "sq": 1.02, "b": {"prothorax": 8, "head": -4, "abdomen": 4, "wings": 4, "coxa_n": 17.1, "femur_n": -46.8, "tibia_n": 38.7, "coxa_f": 15.4, "femur_f": -73.2, "tibia_f": 59.8}},
+  {"t": 0.6, "e": "lin", "off": [46, -6], "b": {"prothorax": 18, "head": -12, "abdomen": 6, "wings": 6, "coxa_n": -62.9, "femur_n": 121.2, "tibia_n": -123.3, "coxa_f": -56.6, "femur_f": 92.8, "tibia_f": -102.2}},
+  {"t": 0.68, "e": "out", "off": [48, 0], "sq": 0.97, "b": {"prothorax": 18, "head": -12, "abdomen": 5, "wings": 5, "coxa_n": -52.9, "femur_n": 79.2, "tibia_n": -1.3, "coxa_f": -44.6, "femur_f": 52.8, "tibia_f": 12.8}},
+  {"t": 0.82, "e": "out", "off": [34, 0], "b": {"prothorax": 10, "head": -6, "abdomen": 2, "wings": 2, "coxa_n": -9.9, "femur_n": 0.2, "tibia_n": 8.7, "coxa_f": -11.6, "femur_f": -26.2, "tibia_f": 29.8}}
+ ]},
+ "guard": {"dur": 1, "impact": 0.42, "fx": "ward", "still": 0.9, "keys": [
+  {"t": 0.2, "e": "out", "b": {"prothorax": -7, "head": -4, "abdomen": -3, "wings": -3, "coxa_n": -11.9, "femur_n": 13.2, "tibia_n": -123.3, "coxa_f": -13.6, "femur_f": -13.2, "tibia_f": -102.2}},
+  {"t": 0.42, "e": "io", "b": {"prothorax": 4, "head": 10, "abdomen": 0, "wings": 0, "coxa_n": 5.1, "femur_n": 3.2, "tibia_n": 10.7, "coxa_f": 3.4, "femur_f": -23.2, "tibia_f": 31.8}},
+  {"t": 0.62, "e": "io", "b": {"prothorax": 16, "head": 16, "abdomen": 4, "wings": 4, "coxa_n": -0.9, "femur_n": 9.2, "tibia_n": 2.7, "coxa_f": -4.6, "femur_f": -17.2, "tibia_f": 27.8}},
+  {"t": 0.8, "e": "io", "b": {"prothorax": 12, "head": 12, "abdomen": 3, "wings": 3, "coxa_n": 1.1, "femur_n": 7.2, "tibia_n": 4.7, "coxa_f": -2.6, "femur_f": -19.2, "tibia_f": 29.8}}
+ ]},
+ "hex": {"dur": 1, "impact": 0.5, "fx": "hex", "still": 0.9, "release": 0.5, "keys": [
+  {"t": 0.34, "e": "out", "b": {"prothorax": -8, "head": -6, "abdomen": -3, "wings": -3, "coxa_n": -6.9, "femur_n": 1.2, "tibia_n": -95.3, "coxa_f": -6.6, "femur_f": -25.2, "tibia_f": -72.2}},
+  {"t": 0.5, "e": "snap", "b": {"prothorax": 5, "head": 6, "abdomen": 2, "wings": 2, "coxa_n": -35.9, "femur_n": 61.2, "tibia_n": -59.3, "coxa_f": -35.6, "femur_f": 34.8, "tibia_f": -36.2}},
+  {"t": 0.64, "e": "io", "b": {"prothorax": -2, "head": -3, "abdomen": 0, "wings": 0, "coxa_n": -20.9, "femur_n": 35.2, "tibia_n": -71.3, "coxa_f": -20.6, "femur_f": 8.8, "tibia_f": -48.2}},
+  {"t": 0.78, "e": "io", "b": {"prothorax": 4, "head": 4, "abdomen": 0, "wings": 0, "coxa_n": -32.9, "femur_n": 55.2, "tibia_n": -59.3, "coxa_f": -32.6, "femur_f": 28.8, "tibia_f": -36.2}}
+ ]},
+ "hit": {"dur": 0.42, "still": 0.7, "keys": [
+  {"t": 0.14, "e": "snap", "off": [-12, 0], "b": {"prothorax": -9, "head": -8, "abdomen": -3, "wings": -3, "coxa_n": 12.1, "femur_n": 1.2, "tibia_n": 10.7, "coxa_f": 10.4, "femur_f": -25.2, "tibia_f": 31.8}},
+  {"t": 0.45, "e": "out", "off": [-5, 0], "b": {"prothorax": -3, "head": -3, "abdomen": -1, "wings": -1, "coxa_n": 3.1, "femur_n": 0.2, "tibia_n": 8.7, "coxa_f": 1.4, "femur_f": -26.2, "tibia_f": 29.8}}
+ ]},
+ "hit_heavy": {"dur": 0.75, "still": 0.9, "keys": [
+  {"t": 0.1, "e": "snap", "off": [-22, 0], "sq": 0.97, "b": {"prothorax": -15, "head": -12, "abdomen": -6, "wings": -6, "coxa_n": 6.1, "femur_n": -18.8, "tibia_n": 18.7, "coxa_f": 8.4, "femur_f": -45.2, "tibia_f": 39.8}},
+  {"t": 0.45, "e": "io", "off": [-15, 0], "b": {"prothorax": 8, "head": 10, "abdomen": 2, "wings": 2, "coxa_n": -7.9, "femur_n": 0.2, "tibia_n": 8.7, "coxa_f": -9.6, "femur_f": -26.2, "tibia_f": 29.8}},
+  {"t": 0.72, "e": "out", "off": [-5, 0], "b": {"prothorax": 2, "head": 2, "abdomen": 0, "wings": 0, "coxa_n": -1.9, "femur_n": 0.2, "tibia_n": 8.7, "coxa_f": -3.6, "femur_f": -26.2, "tibia_f": 29.8}}
+ ]},
+ "belly": 178,
+ "death": {"dur": 1.5, "hold": true, "still": 1, "keys": [
+  {"t": 0.14, "e": "snap", "off": [-8, 0], "b": {"prothorax": -12, "head": -14, "abdomen": -4, "wings": -4, "coxa_n": -16.9, "femur_n": 11.2, "tibia_n": -21.3, "coxa_f": -14.6, "femur_f": -15.2, "tibia_f": -0.2}},
+  {"t": 0.42, "e": "io", "drop": 0.45, "b": {"prothorax": 14, "head": 12, "abdomen": 16, "wings": 16, "coxa_n": -10.9, "femur_n": 29.2, "tibia_n": 18.7, "coxa_f": -14.6, "femur_f": 2.8, "tibia_f": 43.8}},
+  {"t": 0.74, "e": "in", "drop": 1, "b": {"prothorax": 58, "head": 16, "abdomen": 38, "wings": 38, "coxa_n": -46.9, "femur_n": 89.2, "tibia_n": -19.3, "coxa_f": -50.6, "femur_f": 60.8, "tibia_f": 7.8}},
+  {"t": 0.86, "e": "out", "drop": 0.97, "b": {"prothorax": 66, "head": 14, "abdomen": 40, "wings": 40, "coxa_n": -50.9, "femur_n": 81.2, "tibia_n": -1.3, "coxa_f": -54.6, "femur_f": 52.8, "tibia_f": 25.8}},
+  {"t": 1, "e": "io", "drop": 1, "b": {"prothorax": 70, "head": 20, "abdomen": 41, "wings": 41, "coxa_n": -58.9, "femur_n": 79.2, "tibia_n": 10.7, "coxa_f": -62.6, "femur_f": 50.8, "tibia_f": 37.8}}
+ ]},
+ "protect": {"dur": 1, "impact": 0.42, "fx": "ward", "still": 0.9, "keys": [
+  {"t": 0.2, "e": "out", "b": {"prothorax": -7, "head": -4, "abdomen": -3, "wings": -3, "coxa_n": -11.9, "femur_n": 13.2, "tibia_n": -123.3, "coxa_f": -13.6, "femur_f": -13.2, "tibia_f": -102.2}},
+  {"t": 0.42, "e": "io", "b": {"prothorax": 4, "head": 10, "abdomen": 0, "wings": 0, "coxa_n": 5.1, "femur_n": 3.2, "tibia_n": 10.7, "coxa_f": 3.4, "femur_f": -23.2, "tibia_f": 31.8}},
+  {"t": 0.62, "e": "io", "b": {"prothorax": 16, "head": 16, "abdomen": 4, "wings": 4, "coxa_n": -0.9, "femur_n": 9.2, "tibia_n": 2.7, "coxa_f": -4.6, "femur_f": -17.2, "tibia_f": 27.8}},
+  {"t": 0.8, "e": "io", "b": {"prothorax": 12, "head": 12, "abdomen": 3, "wings": 3, "coxa_n": 1.1, "femur_n": 7.2, "tibia_n": 4.7, "coxa_f": -2.6, "femur_f": -19.2, "tibia_f": 29.8}}
+ ]},
+ "rouse": {"dur": 1, "impact": 0.5, "fx": "buff", "still": 0.9, "release": 0.5, "keys": [
+  {"t": 0.34, "e": "out", "b": {"prothorax": -8, "head": -6, "abdomen": -3, "wings": -3, "coxa_n": -6.9, "femur_n": 1.2, "tibia_n": -95.3, "coxa_f": -6.6, "femur_f": -25.2, "tibia_f": -72.2}},
+  {"t": 0.5, "e": "snap", "b": {"prothorax": 5, "head": 6, "abdomen": 2, "wings": 2, "coxa_n": -35.9, "femur_n": 61.2, "tibia_n": -59.3, "coxa_f": -35.6, "femur_f": 34.8, "tibia_f": -36.2}},
+  {"t": 0.64, "e": "io", "b": {"prothorax": -2, "head": -3, "abdomen": 0, "wings": 0, "coxa_n": -20.9, "femur_n": 35.2, "tibia_n": -71.3, "coxa_f": -20.6, "femur_f": 8.8, "tibia_f": -48.2}},
+  {"t": 0.78, "e": "io", "b": {"prothorax": 4, "head": 4, "abdomen": 0, "wings": 0, "coxa_n": -32.9, "femur_n": 55.2, "tibia_n": -59.3, "coxa_f": -32.6, "femur_f": 28.8, "tibia_f": -36.2}}
+ ]}
+}

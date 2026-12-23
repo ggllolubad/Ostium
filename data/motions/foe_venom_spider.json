@@ -1,0 +1,76 @@
+{
+ "base": "foe_beast",
+ "floor_rotate": false,
+ "floor_lift": false,
+ "to_top": {"08_thread": [2, 60], "01_web": [2, 3, "stretch"]},
+ "intents": {"Drop and Bite": "heavy", "Web the Rear": "hex", "Paralysing Bite": "strike"},
+ "idle": {"dur": 3.4, "still": 0.9, "loop": true, "keys": [
+  {"t": 0, "e": "io", "b": {"thread": -0.7, "body": -2, "leg_n1": 2, "leg_f2": -3, "leg_n3": 3, "web": 0.4}, "s": {"thread": [0, -4]}},
+  {"t": 0.5, "e": "io", "b": {"thread": 0.7, "body": 2, "leg_n1": -3, "leg_f2": 3, "leg_n3": -3, "web": -0.4}, "s": {"thread": [0, 5]}}
+ ]},
+ "strike": {"dur": 0.85, "impact": 0.5, "fx": "melee", "still": 0.9, "free": true, "keys": [
+  {"t": 0.26, "e": "out", "b": {"chelicera_n": -40, "chelicera_f": -36, "palp_n": -10, "palp_f": 10, "leg_n1": -14, "leg_f1": -14, "leg_n2": -10, "leg_f2": -10, "body": -8, "thread": 2}, "s": {"thread": [-6, -22]}},
+  {"t": 0.38, "e": "io", "b": {"chelicera_n": -46, "chelicera_f": -41.4, "palp_n": -12, "palp_f": 12, "leg_n1": -16, "leg_f1": -16, "leg_n2": -12, "leg_f2": -12, "body": -9, "thread": 2}, "s": {"thread": [-6, -24]}},
+  {"t": 0.5, "e": "lin", "b": {"chelicera_n": -8, "chelicera_f": -7.2, "palp_n": 8, "palp_f": -8, "leg_n1": 16, "leg_f1": 14, "leg_n2": 12, "leg_f2": 12, "leg_n3": -10, "leg_f3": -8, "body": -26, "abdomen": -14, "thread": -5}, "s": {"thread": [40, 46]}},
+  {"t": 0.62, "e": "out", "b": {"chelicera_n": 12, "chelicera_f": 10.8, "palp_n": 4, "palp_f": -4, "leg_n1": 22, "leg_f1": 20, "leg_n2": 16, "leg_f2": 14, "leg_n3": -12, "leg_f3": -10, "body": -26, "abdomen": -14, "thread": -5}, "s": {"thread": [40, 50]}},
+  {"t": 0.8, "e": "io", "b": {"chelicera_n": 0, "chelicera_f": 0, "palp_n": 0, "palp_f": 0, "body": -6, "abdomen": -4, "thread": 3}, "s": {"thread": [4, 20]}}
+ ]},
+ "heavy": {"dur": 1.1, "impact": 0.54, "fx": "melee", "still": 0.9, "free": true, "keys": [
+  {"t": 0.3, "e": "out", "b": {"chelicera_n": -48, "chelicera_f": -43.2, "palp_n": -10, "palp_f": 10, "leg_n1": -14, "leg_f1": -14, "leg_n2": -10, "leg_f2": -10, "body": -8, "thread": 2}, "s": {"thread": [-6, -22]}},
+  {"t": 0.42, "e": "io", "b": {"chelicera_n": -55.2, "chelicera_f": -49.68, "palp_n": -12, "palp_f": 12, "leg_n1": -16, "leg_f1": -16, "leg_n2": -12, "leg_f2": -12, "body": -9, "thread": 2}, "s": {"thread": [-6, -24]}},
+  {"t": 0.54, "e": "lin", "b": {"chelicera_n": -8, "chelicera_f": -7.2, "palp_n": 8, "palp_f": -8, "leg_n1": 16, "leg_f1": 14, "leg_n2": 12, "leg_f2": 12, "leg_n3": -10, "leg_f3": -8, "body": -26, "abdomen": -14, "thread": -5}, "s": {"thread": [64, 64]}},
+  {"t": 0.66, "e": "out", "b": {"chelicera_n": 12, "chelicera_f": 10.8, "palp_n": 4, "palp_f": -4, "leg_n1": 22, "leg_f1": 20, "leg_n2": 16, "leg_f2": 14, "leg_n3": -12, "leg_f3": -10, "body": -26, "abdomen": -14, "thread": -5}, "s": {"thread": [64, 68]}},
+  {"t": 0.84, "e": "io", "b": {"chelicera_n": 0, "chelicera_f": 0, "palp_n": 0, "palp_f": 0, "body": -6, "abdomen": -4, "thread": 3}, "s": {"thread": [4, 20]}}
+ ]},
+ "hex": {"dur": 1.1, "impact": 0.52, "fx": "hex", "still": 0.9, "free": true, "release": 0.52, "keys": [
+  {"t": 0.3, "e": "io", "b": {"body": 10, "abdomen": 8, "leg_n4": -10, "leg_f4": -14, "web": 1.5}, "s": {"thread": [0, -10]}},
+  {"t": 0.42, "e": "io", "b": {"body": -8, "abdomen": -6, "leg_n4": 12, "leg_f4": 4, "web": -1.5}, "s": {"thread": [0, -6]}},
+  {"t": 0.52, "e": "snap", "b": {"body": -24, "abdomen": -20, "leg_n1": -26, "leg_f1": -22, "leg_n2": -14, "leg_n4": -6, "leg_f4": -12, "chelicera_n": -20, "chelicera_f": -18, "palp_n": 0, "palp_f": 0, "web": 2, "thread": -3}, "s": {"thread": [14, 14]}},
+  {"t": 0.76, "e": "io", "b": {"body": -14, "abdomen": -10, "leg_n1": -12, "leg_f1": -10, "web": -1}, "s": {"thread": [8, 8]}}
+ ]},
+ "guard": {"dur": 0.8, "impact": 0.35, "fx": "ward", "still": 0.9, "free": true, "keys": [
+  {"t": 0.33, "e": "snap", "b": {"leg_n1": 26, "leg_f1": 30, "leg_n2": 20, "leg_f2": 24, "leg_n3": -22, "leg_f3": -26, "chelicera_n": 8, "chelicera_f": 7.2, "palp_n": 0, "palp_f": 0}, "s": {"thread": [0, -46]}},
+  {"t": 0.7, "e": "io", "b": {"leg_n1": 24, "leg_f1": 28, "leg_n2": 18, "leg_f2": 22, "leg_n3": -20, "leg_f3": -24, "chelicera_n": 6, "chelicera_f": 5.4, "palp_n": 0, "palp_f": 0}, "s": {"thread": [0, -42]}}
+ ]},
+ "rouse": {"dur": 1, "impact": 0.45, "fx": "buff", "still": 0.9, "free": true, "keys": [
+  {"t": 0.14, "e": "io", "b": {"leg_n1": 7, "leg_f1": -9, "leg_n3": -6, "chelicera_n": 2, "chelicera_f": 1.8, "palp_n": 8, "palp_f": -8}, "s": {"thread": [0, 6]}},
+  {"t": 0.24, "e": "io", "b": {"leg_n1": -9, "leg_f1": 7, "leg_n3": 6, "chelicera_n": -20, "chelicera_f": -18, "palp_n": -8, "palp_f": 8}, "s": {"thread": [0, -6]}},
+  {"t": 0.34, "e": "io", "b": {"leg_n1": 7, "leg_f1": -9, "leg_n3": -6, "chelicera_n": 2, "chelicera_f": 1.8, "palp_n": 8, "palp_f": -8}, "s": {"thread": [0, 6]}},
+  {"t": 0.44, "e": "io", "b": {"leg_n1": -9, "leg_f1": 7, "leg_n3": 6, "chelicera_n": -20, "chelicera_f": -18, "palp_n": -8, "palp_f": 8}, "s": {"thread": [0, -6]}},
+  {"t": 0.54, "e": "io", "b": {"leg_n1": 7, "leg_f1": -9, "leg_n3": -6, "chelicera_n": 2, "chelicera_f": 1.8, "palp_n": 8, "palp_f": -8}, "s": {"thread": [0, 6]}},
+  {"t": 0.64, "e": "io", "b": {"leg_n1": -9, "leg_f1": 7, "leg_n3": 6, "chelicera_n": -20, "chelicera_f": -18, "palp_n": -8, "palp_f": 8}, "s": {"thread": [0, -6]}},
+  {"t": 0.74, "e": "io", "b": {"leg_n1": 7, "leg_f1": -9, "leg_n3": -6, "chelicera_n": 2, "chelicera_f": 1.8, "palp_n": 8, "palp_f": -8}, "s": {"thread": [0, 6]}}
+ ]},
+ "hit": {"dur": 0.42, "still": 0.9, "free": true, "keys": [
+  {"t": 0.15, "e": "snap", "b": {"thread": 5, "body": 10, "leg_n1": 10, "leg_f1": 12, "chelicera_n": 10, "chelicera_f": 9, "palp_n": 0, "palp_f": 0}},
+  {"t": 0.5, "e": "out", "b": {"thread": 1.5, "body": 3}}
+ ]},
+ "hit_heavy": {"dur": 0.9, "still": 0.9, "free": true, "keys": [
+  {"t": 0.12, "e": "snap", "b": {"thread": 10, "body": 18, "leg_n1": 20, "leg_f1": 22, "leg_n2": 12, "leg_n3": -14, "chelicera_n": 14, "chelicera_f": 12.6, "palp_n": 0, "palp_f": 0}},
+  {"t": 0.4, "e": "io", "b": {"thread": -5, "body": -8}},
+  {"t": 0.7, "e": "io", "b": {"thread": 2, "body": 3}}
+ ]},
+ "step": {"dur": 0.6, "still": 0.9, "free": true, "keys": [
+  {"t": 0.35, "e": "io", "b": {"leg_n1": 6, "leg_f1": -6}, "s": {"thread": [0, -14]}},
+  {"t": 0.7, "e": "io", "s": {"thread": [0, 4]}}
+ ]},
+ "death": {"dur": 1.7, "hold": true, "still": 1, "free": true, "keys": [
+  {"t": 0.1, "e": "snap", "b": {"thread": 3, "body": 12, "chelicera_n": 12, "chelicera_f": 10.8, "palp_n": 0, "palp_f": 0, "leg_n1": 14, "leg_f1": 14}},
+  {"t": 0.16, "e": "io", "b": {"body": 6, "leg_n1": 0}},
+  {"t": 0.4, "e": "in", "b": {"thread": 0, "abdomen": -84, "body": -6, "leg_n1": 48.5, "leg_f1": 66.1, "leg_n2": 55.5, "leg_f2": 58.6, "leg_n3": -173.9, "leg_f3": 156.1, "leg_n4": 57.8, "leg_f4": 61.1, "chelicera_n": -16, "chelicera_f": -14.4, "palp_n": 0, "palp_f": 0}, "s": {"abdomen": [-104, 456]}},
+  {"t": 0.47, "e": "out", "b": {"abdomen": -80, "body": -3, "leg_n1": 27.5, "leg_f1": 59.1, "leg_n2": 30.5, "leg_f2": 51.6, "leg_n3": 179.1, "leg_f3": 149.1, "leg_n4": 50.8, "leg_f4": 54.1, "chelicera_n": -6, "chelicera_f": -5.4, "palp_n": 0, "palp_f": 0}, "s": {"abdomen": [-104, 446]}},
+  {"t": 0.54, "e": "io", "b": {"abdomen": -85, "body": -4, "leg_n1": 37.5, "leg_f1": 65.1, "leg_n2": 40.5, "leg_f2": 57.6, "leg_n3": -174.9, "leg_f3": 155.1, "leg_n4": 56.8, "leg_f4": 60.1, "chelicera_n": -10, "chelicera_f": -9, "palp_n": 0, "palp_f": 0}, "s": {"abdomen": [-104, 456]}},
+  {"t": 1, "e": "io", "b": {"abdomen": -86, "body": -4, "leg_n1": 2.5, "leg_f1": 48.1, "leg_n2": -38.5, "leg_f2": -7.4, "leg_n3": -131.9, "leg_f3": -165.9, "leg_n4": 45.8, "leg_f4": 57.1, "chelicera_n": 20, "chelicera_f": 18, "palp_n": 20, "palp_f": -20}, "s": {"abdomen": [-104, 456]}}
+ ]},
+ "sweep": {"dur": 1.1, "impact": 0.54, "fx": "melee", "still": 0.9, "free": true, "keys": [
+  {"t": 0.3, "e": "out", "b": {"chelicera_n": -48, "chelicera_f": -43.2, "palp_n": -10, "palp_f": 10, "leg_n1": -14, "leg_f1": -14, "leg_n2": -10, "leg_f2": -10, "body": -8, "thread": 2}, "s": {"thread": [-6, -22]}},
+  {"t": 0.42, "e": "io", "b": {"chelicera_n": -55.2, "chelicera_f": -49.68, "palp_n": -12, "palp_f": 12, "leg_n1": -16, "leg_f1": -16, "leg_n2": -12, "leg_f2": -12, "body": -9, "thread": 2}, "s": {"thread": [-6, -24]}},
+  {"t": 0.54, "e": "lin", "b": {"chelicera_n": -8, "chelicera_f": -7.2, "palp_n": 8, "palp_f": -8, "leg_n1": 16, "leg_f1": 14, "leg_n2": 12, "leg_f2": 12, "leg_n3": -10, "leg_f3": -8, "body": -26, "abdomen": -14, "thread": -5}, "s": {"thread": [64, 64]}},
+  {"t": 0.66, "e": "out", "b": {"chelicera_n": 12, "chelicera_f": 10.8, "palp_n": 4, "palp_f": -4, "leg_n1": 22, "leg_f1": 20, "leg_n2": 16, "leg_f2": 14, "leg_n3": -12, "leg_f3": -10, "body": -26, "abdomen": -14, "thread": -5}, "s": {"thread": [64, 68]}},
+  {"t": 0.84, "e": "io", "b": {"chelicera_n": 0, "chelicera_f": 0, "palp_n": 0, "palp_f": 0, "body": -6, "abdomen": -4, "thread": 3}, "s": {"thread": [4, 20]}}
+ ]},
+ "protect": {"dur": 0.8, "impact": 0.35, "fx": "ward", "still": 0.9, "free": true, "keys": [
+  {"t": 0.33, "e": "snap", "b": {"leg_n1": 26, "leg_f1": 30, "leg_n2": 20, "leg_f2": 24, "leg_n3": -22, "leg_f3": -26, "chelicera_n": 8, "chelicera_f": 7.2, "palp_n": 0, "palp_f": 0}, "s": {"thread": [0, -46]}},
+  {"t": 0.7, "e": "io", "b": {"leg_n1": 24, "leg_f1": 28, "leg_n2": 18, "leg_f2": 22, "leg_n3": -20, "leg_f3": -24, "chelicera_n": 6, "chelicera_f": 5.4, "palp_n": 0, "palp_f": 0}, "s": {"thread": [0, -42]}}
+ ]}
+}

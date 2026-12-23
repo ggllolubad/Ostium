@@ -83,6 +83,7 @@ func setup(set_name: String, f: float, seed_phase := 0.0, rig: BoneRig = null) -
 			for b in _long_props.keys():
 				if not _prop_rest_low.has(b):
 					_long_props.erase(b)
+		rig.to_top = set_d.get("to_top", {})
 		for b in set_d.get("floor", []):
 			var lo := -INF
 			for c in _art_corners(rig, String(b)):
@@ -215,6 +216,35 @@ func _resolve_groups(rig: BoneRig) -> void:
 	groups["wing"] = wing
 	groups["tail"] = tail
 	groups["legs"] = legs
+	# a beast's forelegs and hind legs swung from the shoulder and the hip (positive: the paw goes forward), and its tail
+	# let fall behind it (1: from however it is carried to lying back and a little down)
+	var fore := []
+	var hind := []
+	var fall := []
+	for b in B:
+		var nm := String(b)
+		if nm.begins_with("leg_f") and not nm.begins_with("leg_f_") and (nm.begins_with("leg_fn") or nm.begins_with("leg_ff")) and _depth(B, nm, ["leg"]) == 0:
+			fore.append([nm, -1.0])
+		elif (nm.begins_with("leg_hn") or nm.begins_with("leg_hf")) and _depth(B, nm, ["leg"]) == 0:
+			hind.append([nm, -1.0])
+		if nm.begins_with("tail"):
+			var own := (_far_point(rig, nm) if not kids.has(nm) else Vector2(B[kids[nm][0]].pivot[0], B[kids[nm][0]].pivot[1])) - Vector2(B[nm].pivot[0], B[nm].pivot[1])
+			if own.length() < 1.0:
+				continue
+			var a := rad_to_deg(own.angle())
+			if _depth(B, nm, ["tail"]) == 0:
+				# as far down as the floor lets it once the body is down
+				var root := Vector2(B[nm].pivot[0], B[nm].pivot[1])
+				var room := rig.ground() - root.y - _belly_gap(rig)
+				var dip := clampf(rad_to_deg(asin(clampf(room / maxf(1.0, _far_of(rig, nm).distance_to(root)), -0.2, 1.0))), -10.0, 30.0)
+				fall.append([nm, wrapf((180.0 - dip if facing > 0.0 else dip) - a, -180.0, 180.0) * facing])
+				groups["_tail_a"] = a
+			else:
+				fall.append([nm, (0.6 if absf(float((fall[0] as Array)[1])) > 45.0 else 0.0) * wrapf(float(groups.get("_tail_a", a)) - a, -180.0, 180.0) * facing])
+	groups.erase("_tail_a")
+	groups["fore"] = fore
+	groups["hind"] = hind
+	groups["tail_fall"] = fall
 	# every bone not otherwise driven keeps a little life of its own
 	var amp: float = float(set_d.get("sway", 0.0))
 	if amp > 0.0:
@@ -711,6 +741,10 @@ func apply(rig: BoneRig, delta: float) -> void:
 		if pose.pel.y > 0.0 and _robed(rig):
 			pose.pel.y *= 0.4   # nor do the knees fold out through the cloth, or the hem sink through the floor in a fall
 		sh["pelvis"] = sh.get("pelvis", Vector2.ZERO) + pose.pel
+	if pose.drop > 0.0:
+		var top := _drop_root(rig)
+		if top != "":
+			sh[top] = sh.get(top, Vector2.ZERO) + Vector2(0.0, _belly * pose.drop)
 	rig.shifts = sh
 	rig.offset = rig.base_offset + pose.off * rig.ds
 	rig.lean = pose.lean
@@ -726,13 +760,17 @@ func apply(rig: BoneRig, delta: float) -> void:
 	if plant and not free:
 		# no catch-up step while a blow lands and is held; the feet settle in the recovery
 		var mid_action: bool = not act.is_empty() and float(act.t) / float(act.clip.dur) < 0.85 and not act.clip.get("steps", false)
-		Motion.plant_feet(rig, legs, _step_feet(rig, pose, delta, mid_action), _shin_ends)
+		var up: Array = act.clip.get("lift", []) if not act.is_empty() else []   # legs a clip moves itself while the rest stand ("lift": ["leg_fn_1"])
+		Motion.plant_feet(rig, legs if up.is_empty() else legs.filter(func(l): return not up.has(l[0])), _step_feet(rig, pose, delta, mid_action), _shin_ends)
 	else:
 		feet = {}
+	if pose.drop > 0.0:
+		_splay_legs(rig)
 	_plant_staffs(rig)
 	_hold_grips(rig)
 	_limit_elbows(rig)
 	_dynamics(rig, delta)
+	_drag(rig)
 	_tether(rig)
 	_floor(rig)
 	if set_d.get("floor_props", false):
@@ -818,6 +856,108 @@ func _tether(rig: BoneRig) -> void:
 		var want: Vector2 = inv * (rig.bone_xform(String(T[b].to), {}) * e)
 		var sh: Vector2 = rig.shifts.get(b, Vector2.ZERO)
 		rig.angles[b] = rad_to_deg((e - piv).angle_to(want - piv - sh))
+
+## A beast going down ("drop" in a key, 0 to 1): the bone its legs hang from sinks until the lowest of the body lies on the
+## floor. Legs of two bones and a foot fold because their paws are planted; a leg drawn in one piece (a spider's) turns out
+## about its root so that its tip stays on the floor.
+var _belly := 0.0
+var _drop_top := "?"
+var _one_leg := {}   # one-piece leg -> its tip as drawn (rig px)
+func _drop_root(rig: BoneRig) -> String:
+	if _drop_top != "?":
+		return _drop_top
+	_drop_top = ""
+	var B: Dictionary = rig.bones()
+	var chained := {}
+	for l in legs:
+		chained[l[0]] = true
+	for b in B:
+		if not String(b).begins_with("leg") and not String(b).begins_with("thigh") or B[b].parent == null or String(B[b].parent).begins_with("leg"):
+			continue
+		var cur := String(B[b].parent)
+		while B[cur].parent != null and _matches(String(B[cur].parent), TRUNK):
+			cur = String(B[cur].parent)
+		_drop_top = cur
+		if not chained.has(b):
+			_one_leg[b] = _far_point(rig, String(b))
+	_belly = _belly_gap(rig)
+	return _drop_top
+
+## How far a beast's trunk hangs above the floor as drawn (rig px), or what its set says ("belly").
+const TRUNK := ["spine", "body", "barrel", "pelvis", "torso", "shell", "haunch", "chest", "withers", "hips", "thorax"]
+func _belly_gap(rig: BoneRig) -> float:
+	if set_d.has("belly"):
+		return float(set_d.belly)
+	var low := -INF
+	var spined := false   # a skirt or a saddle cloth on the hips is not the belly
+	for b in rig.bones():
+		spined = spined or String(b).begins_with("spine")
+	for b in rig.bones():
+		if _matches(String(b), ["spine"] if spined else TRUNK):
+			for c in _art_corners(rig, String(b)):
+				low = maxf(low, (c as Vector2).y)
+	return clampf(rig.ground() - 6.0 - low, 0.0, 400.0) if low > -INF else 0.0
+
+func _splay_legs(rig: BoneRig) -> void:
+	var B: Dictionary = rig.bones()
+	for b in _one_leg:
+		var tip: Vector2 = _one_leg[b]
+		var piv := Vector2(B[b].pivot[0], B[b].pivot[1])
+		var par := rig.bone_xform(String(B[b].parent), {})
+		var at: Vector2 = par * (piv + (rig.shifts.get(b, Vector2.ZERO) as Vector2))
+		var v := tip - piv
+		var own := deg_to_rad(float(rig.angles.get(b, 0.0)))
+		var now := v.rotated(own + par.get_rotation())
+		if at.y + now.y <= tip.y + 2.0:
+			continue
+		var y: float = clampf(tip.y - at.y, -v.length(), v.length())
+		var want := Vector2(signf(v.x if v.x != 0.0 else 1.0) * sqrt(maxf(0.0, v.length_squared() - y * y)), y)
+		rig.angles[b] = rad_to_deg(own + now.angle_to(want))
+
+## A dead weight hauled along the floor at the end of a haft or a rope ("hauls": {"hook": "corpse"}): the load stays down on the
+## floor where it was drawn, whatever the arm does, and the haft reaches from the fist to it, the fist turning with it. When
+## the hand goes higher than the haft is long the load's near end comes up and its far end still trails.
+func _drag(rig: BoneRig) -> void:
+	var D: Dictionary = set_d.get("hauls", {})
+	var B: Dictionary = rig.bones()
+	for h in D:
+		var ld := String(D[h])
+		if not (B.has(h) and B.has(ld)):
+			continue
+		var hp := Vector2(B[h].pivot[0], B[h].pivot[1])
+		var lp := Vector2(B[ld].pivot[0], B[ld].pivot[1])
+		var root := rig._root()
+		var hand: Vector2 = root * (rig.bone_xform(h, {}) * hp)
+		var len := hp.distance_to(lp) * rig.ds
+		var down: float = rig.base_offset.y + lp.y * rig.ds - hand.y
+		var lifted := maxf(0.0, down * -1.0 - len) if down < 0.0 else maxf(0.0, down - len)
+		down = clampf(down, -len, len)
+		var want := Vector2(signf(lp.x - hp.x) * sqrt(maxf(0.0, len * len - down * down)), down)
+		var turn := (lp - hp).angle_to(want)
+		var fist := String(B[h].parent)
+		var up: Variant = B[fist].parent
+		var carried := deg_to_rad(rig.lean) + (rig.world_angle(String(up)) if up != null else 0.0)
+		rig.angles[fist] = rad_to_deg(wrapf(turn - carried, -PI, PI))
+		rig.angles[h] = 0.0
+		var far := _far_of(rig, ld)
+		var tilt := asin(clampf(lifted / maxf(1.0, far.distance_to(lp) * rig.ds), 0.0, 1.0)) * signf(far.x - lp.x)
+		rig.angles[ld] = rad_to_deg(wrapf(tilt - turn, -PI, PI))
+
+## The far end of a bone's art and of everything it carries (rig px, at rest).
+func _far_of(rig: BoneRig, b: String) -> Vector2:
+	var B: Dictionary = rig.bones()
+	var piv := Vector2(B[b].pivot[0], B[b].pivot[1])
+	var best := piv
+	for k in B:
+		var cur: Variant = k
+		while cur != null and cur != b:
+			cur = B[cur].parent
+		if cur == null:
+			continue
+		for c in _art_corners(rig, String(k)):
+			if (c as Vector2).distance_to(piv) > best.distance_to(piv):
+				best = c
+	return best
 
 ## Hanging and heavy things keep their own angle when what carries them turns: an hourglass on its chain, a sleeve,
 ## a door-sized shield. The set's "level" map gives how much of the carrier's turn each one cancels (1 = all); a
@@ -1456,6 +1596,11 @@ func _step_feet(rig: BoneRig, pose: Dictionary, delta: float, hold_steps: bool) 
 		if not (B.has(leg[0]) and B.has(leg[2])):
 			continue
 		var a0 := Vector2(B[leg[2]].pivot[0], B[leg[2]].pivot[1])
+		# a foot that stood on something the clip takes away comes down to what is under it ("foot_to": {"thigh_n": [0, 14]})
+		if not act.is_empty() and act.clip.has("foot_to") and act.clip.foot_to.has(leg[0]):
+			var u: float = float(act.t) / float(act.clip.dur)
+			var d := Vector2(act.clip.foot_to[leg[0]][0] * facing, act.clip.foot_to[leg[0]][1])
+			a0 += d * smoothstep(0.02, 0.2, minf(u, 1.0 - u) if not act.clip.get("hold", false) else u)
 		var want: Vector2 = a0 + pose.off
 		if not feet.has(leg[0]) or pose.off.y < -6.0:
 			feet[leg[0]] = {"anchor": want, "step": {}}
@@ -1523,7 +1668,7 @@ func _resolve_grips(rig: BoneRig) -> void:
 	if set_d.has("grips"):
 		for g in set_d.grips:
 			if B.has(g.prop) and B.has("hand_" + String(g.side)):
-				var hp: Array = B["hand_" + String(g.side)].pivot
+				var hp: Array = g.get("at", B["hand_" + String(g.side)].pivot)   # "at": where on the prop the hand takes hold (rig px, as drawn)
 				grips.append({"prop": g.prop, "side": g.side, "local": Vector2(hp[0], hp[1]), "slide": g.get("slide", false)})
 		return
 	for side in ["n", "f"]:
