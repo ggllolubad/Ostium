@@ -38,8 +38,13 @@ async function main() {
   const wrap = b => `<g transform="translate(${pad[0]},${pad[1]})">${flipG(b)}</g>`;
   const svgOf = b => `<svg xmlns="http://www.w3.org/2000/svg" width="${PW}" height="${PH}"><defs>${defs}</defs>${wrap(b)}</svg>`;
   await page.setViewportSize({ width: PW, height: PH });
+  const nameOf = z => `${String(z).padStart(2, '0')}_${runs[z].bone}`;
+  const fast = !process.env.RIG_SLOW && await require('./layers_fast').shoot(page, { defs, items: runs.map((r, z) => ({ name: nameOf(z), body: wrap(r.body) })), PW, PH, ss: SS, dir })
+    .then(() => true, e => { console.error('one page per layer: ' + String(e).split('\n')[0]); return false; });
+  await page.setViewportSize({ width: PW, height: PH });
   for (let z = 0; z < runs.length; z++) {
-    const name = `${String(z).padStart(2, '0')}_${runs[z].bone}`;
+    const name = nameOf(z);
+    if (fast) { layers.push({ name, bone: runs[z].bone, z }); continue; }
     await show(page, svgOf(runs[z].body), path.resolve(dir, '_layer.svg'));
     await page.screenshot({ path: `${dir}/${name}.png`, omitBackground: true, clip: { x: 0, y: 0, width: PW, height: PH } });
     layers.push({ name, bone: runs[z].bone, z });

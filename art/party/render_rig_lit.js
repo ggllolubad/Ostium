@@ -52,8 +52,12 @@ async function main() {
     page = await browser.newPage({ deviceScaleFactor: SS }); page.setDefaultTimeout(0);   // the largest layers take minutes
     await page.setViewportSize({ width: PW, height: PH });
     const runs = f.runs();
-    for (let z = 0; z < runs.length; z++) {
-      const name = `${String(z).padStart(2, '0')}_${runs[z].bone}`;
+    const nameOf = z => `${String(z).padStart(2, '0')}_${runs[z].bone}`;
+    const fast = !process.env.RIG_SLOW && await require('./layers_fast').shoot(page, { defs, items: runs.map((r, z) => ({ name: nameOf(z), body: wrap(r.body) })), PW, PH, ss: SS, dir })
+      .then(() => true, e => { console.error('one page per layer: ' + String(e).split('\n')[0]); return false; });
+    if (!fast) await page.setViewportSize({ width: PW, height: PH });
+    for (let z = 0; !fast && z < runs.length; z++) {
+      const name = nameOf(z);
       await show(page, svgOf(runs[z].body), path.resolve(dir, '_layer.svg'));
       await page.screenshot({ path: `${dir}/${name}.png`, omitBackground: true, clip: { x: 0, y: 0, width: PW, height: PH } });
     }
