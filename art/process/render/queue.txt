@@ -5,4 +5,4 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd stagelight-4 python3 tools/art/stage_light.py --all
+event bog_offering
