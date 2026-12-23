@@ -11,15 +11,7 @@ const { V, SK, man, skull, foot, fist, hand, K, KI, E, INK, pal, clip, plane, ha
 const { add, sub, mul, lerp, rot, mix, lp, ell, norm, Fig } = E;
 
 // the skin of a hand, come off whole and hung up by its wrist. W: the middle of the cuff, L: its length, s: +1 puts the thumb on the right
-function glove(f, W, L, sk, s) {
-  const F = q => q.map(z => { const r = add(W, [z[0] * L * s, z[1] * L]); return z[2] ? [...r, 1] : r; }), p = pal(mix(sk.c, sk.l, 0.3), { d: sk.d, dd: sk.dd, l: '#fff2e4' }), lk = (o = {}) => flesh(f, p, Object.assign({ inkW: 1.5, inkHeavy: 2.8, castOp: 0.5, hatch: false, maxShade: L * 0.05, shade: 0.35, texOp: 0.1 }, o));
-  const fg = [[-0.17, 0.98, -0.05], [-0.06, 1.08, 0.02], [0.06, 1.02, 0.05], [0.16, 0.86, 0.09]];
-  { const q = F([[0.16, 0.26], [0.27, 0.38], [0.31, 0.52], [0.28, 0.66], [0.22, 0.69], [0.2, 0.56], [0.15, 0.46]]); f.part(q, lk()); f.stroke(F([[0.24, 0.4], [0.27, 0.52], [0.25, 0.62]]), L * 0.02, p.dd, { op: 0.5 }); f.flat(F(ell([0.255, 0.65], 0.026, 0.034, 0.2, 8)), '#b98d86', { stroke: INK, sw: 0.9 }); }
-  fg.forEach(([x, l, dx], i) => { const w = 0.052, k = (i % 2 ? 1 : -1) * 0.018, q = F([[x - w, 0.5], [x - w * 1.1 + dx * 0.3, 0.64], [x - w * 0.7 + dx * 0.6 + k, 0.78], [x - w * 1.0 + dx, l - 0.05], [x + dx, l + 0.015], [x + w * 0.95 + dx, l - 0.06], [x + w * 0.65 + dx * 0.6 + k, 0.79], [x + w * 1.1 + dx * 0.3, 0.65], [x + w, 0.5]]); f.part(q, lk()); clip(f, q, () => { f.stroke(F([[x - w * 0.2, 0.54], [x + dx * 0.5 + k, 0.76], [x + dx, l - 0.02]]), L * 0.022, p.d, { op: 0.7 }); f.stroke(F([[x + w * 0.4, 0.54], [x + w * 0.35 + dx * 0.5 + k, 0.76], [x + w * 0.4 + dx, l - 0.05]]), L * 0.016, '#fff6ea', { op: 0.8 }); for (const y of [0.7, 0.72]) f.line(F([[x - w + dx * 0.4, y], [x + dx * 0.5, y + 0.012], [x + w + dx * 0.4, y]]), 1.1, INK, { op: 0.55 }); }); f.flat(F(ell([x + dx - 0.006, l - 0.035], 0.027, 0.036, dx, 8)), '#b98d86', { stroke: INK, sw: 0.9 }); });
-  const pm = F([[-0.13, -0.03], [-0.17, 0.12], [-0.15, 0.24], [-0.22, 0.4], [-0.225, 0.54], [-0.16, 0.575], [-0.11, 0.555], [-0.06, 0.59], [0.0, 0.565], [0.06, 0.585], [0.12, 0.555], [0.2, 0.55], [0.21, 0.42], [0.17, 0.26], [0.16, 0.12], [0.12, -0.03]]); f.part(pm, lk({ inkW: 0, inkHeavy: 0 })); f.line(pm.slice(0, 5), 2.4, INK); f.line(pm.slice(11), 1.9, INK);
-  clip(f, pm, () => { for (const [a, b, c, w] of [[[-0.08, 0.0], [-0.1, 0.24], [-0.16, 0.54], 0.03], [[0.0, 0.02], [-0.02, 0.26], [-0.05, 0.56], 0.034], [[0.07, 0.0], [0.05, 0.24], [0.09, 0.54], 0.03]]) { f.stroke(F([a, b, c]), L * w, p.d, { op: 0.65 }); f.stroke(F([a, b, c].map(z => [z[0] + 0.03, z[1]])), L * w * 0.7, '#fff6ea', { op: 0.75 }); } plane(f, F([[-0.2, -0.05], [0.2, -0.05], [0.18, 0.08], [0.04, 0.12], [-0.08, 0.07], [-0.2, 0.12]]), '#b05c50', 0.55); });
-}
-
+const MB = require('./kit_motionB');
 function strigilMaster() {
   const f = new Fig(K.foeBase(322, { groundY: 1370, grimeY: 1290, shadowTint: '#3a2030', mud: '#2a221e', inkW: 2, inkHeavy: 4.4 }));
   const GY = 1370, sk = pal('#d0a598', { d: '#8f5a64', dd: '#4c2834', l: '#f7e0d0' }), far = pal('#a98077', { d: '#6d4752', dd: '#3a212e', l: '#d1ada0' }), raw = pal('#b34b3e', { d: '#6c2229', dd: '#380f19', l: '#ec9478' }), rawF = pal('#8f3a33', { d: '#561c25', dd: '#2d0c16', l: '#c4705c' });
@@ -34,7 +26,7 @@ function strigilMaster() {
   // ================================================================ far arm, bearing down; its glove; its hand
   limb2(f, SF, EF, WF, [146, 128, 94, 102, 78], far, ['upperarm_f', 'forearm_f'], { after: ({ pu, pv, h }) => { crease(f, [pv(0.4, h[3]), pv(0.5, 0), pv(0.44, -h[3])], 7, far, 1, 1.6); } }); band('forearm_f', EF, WF, 0.76, 42, pal('#4a3022', { l: '#8a6244' }), far);
   f.bone('hand_f'); hand(f, add(WF, [2, 2]), 0.5, 206, rawF, { view: 'back', fl: 1, fat: 1.36, spread: 0.2, curls: [0.16, 0.2, 0.24, 0.3], cdir: 1, thumb: [-0.7, 0.34], nailC: '#6c2229', w1: 2 }); for (const [a, b] of [[[30, 6], [66, 34]], [[44, -10], [90, 14]], [[24, 24], [54, 58]]]) { const p = add(WF, a), e = add(WF, b); f.stroke([p, lerp(p, e, 0.5), e], 5, '#f0a488', { op: 0.55 }); }
-  f.bone('glove_f'); glove(f, add(WF, [-14, 8]), 214, pal('#c9a79a', { d: '#87606a', dd: '#4a2c3a', l: '#eed8ca' }), 1);
+  f.bone('glove_f'); MB.emptySkin(f, add(WF, [-12, 10]), 188, pal('#c9a79a', { d: '#87606a', dd: '#4a2c3a', l: '#eed8ca' }), 1);
 
   // ================================================================ legs, on clogs
   const leg = (z, A0, Kn, An, p, ws, broken) => { f.bone('foot_' + z); const s = 2.02, st = clog(f, [An[0], An[1]], s, GY, {}); foot(f, An, s * 0.98, p, GY - 18.5 * s); if (!broken) st(); else { const X = (a, b) => [An[0] + a * s, GY - b * s]; f.part(tube([X(20, 15), X(24, 26), X(34, 27)], [29, 27, 14]), leather(f, HIDE, { inkW: 1.7, inkHeavy: 3, cast: false })); f.part(tube([X(38, 39), X(46, 35), X(56, 25), X(60, 20)], [20, 20, 18, 9]), leather(f, HIDE, { inkW: 1.7, inkHeavy: 3, cast: false })); }
@@ -97,7 +89,7 @@ function strigilMaster() {
     f.part(tube([[798, 548], [806, 520], [822, 480]], [22, 25, 25]), leather(f, HIDE, { inkW: 1.8, inkHeavy: 3.4 })); for (let i = 0; i < 4; i++) f.stroke([[792 + i * 7, 536 - i * 16], [806 + i * 7, 534 - i * 16], [816 + i * 7, 526 - i * 16]], 3.4, HIDE.dd, { op: 0.8 });
     // what it took off: curls of skin along the lip
     for (const [t, l, k] of [[0.56, 34, 1], [0.68, 46, -1], [0.8, 30, 1], [0.92, 38, 1]]) { const i = Math.floor(n * t), c = Q[i]; const q = tube([add(c, [-3, -4]), add(c, [k * 5, l * 0.36]), add(c, [-k * 4, l * 0.7]), add(c, [-k * 15, l * 0.8]), add(c, [-k * 14, l * 0.52])], [13, 13, 11, 9, 5]); f.part(q, flesh(f, sk, { fill: sk.l, inkW: 1.4, inkHeavy: 2.4, hatch: false, maxShade: 4, castOp: 0.5 })); f.stroke([add(c, [1, 2]), add(c, [k * 7, l * 0.36]), add(c, [-k * 1, l * 0.66])], 2.4, '#c0786a', { op: 0.75 }); } const d = Q[Math.floor(n * 0.74)]; f.stroke([add(d, [2, 8]), add(d, [3, 34]), add(d, [1, 56])], 5, '#a58438', { op: 0.7 }); }
-  f.bone('glove_n'); glove(f, add(WN, [-2, 14]), 206, sk, -1);
+  f.bone('glove_n'); MB.emptySkin(f, add(WN, [0, 14]), 178, sk, -1);
   f.bone('hand_n'); fist(f, [838, 440], Math.atan2(-64, 20), add(WN, [0, 0]), 108, raw, { view: 'back', r: 14, fat: 1.2, thumbSide: 1, ww: 0.4 });
   { const c = (x, y) => add([822, 456], [x, y]); for (const [a, b] of [[[-10, 14], [18, -8]], [[-16, -6], [10, -28]]]) f.stroke([c(...a), lerp(c(...a), c(...b), 0.5), c(...b)], 6, '#f8b498', { op: 0.5 }); }
   return f;

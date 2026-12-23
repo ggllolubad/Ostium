@@ -13,7 +13,7 @@ function scaldedAttendant() {
   const f = new Fig(K.foeBase(303, { shadowTint: '#3a2030', mud: '#2a221e', grimeY: 760 }));
   const GY = 790, sk = SK.pale(), far = SK.far(), lin = LINEN, linF = pal('#8f877c', { d: '#57504e', dd: '#312c30', l: '#b8b0a2' }), HR = pal('#3d2f28', { d: '#231a18', dd: '#120c0c', l: '#7a6252' });
   const H = 96, HC = [386, 284], hA = 0.3, hf = E.frame(HC, hA, H), h1 = q => hf([q])[0], N = [344, 334], B = q => q.map(z => [z[0] + 0.13 * (480 - z[1]), z[1], z[2]]);   // B: the bow, leaning the trunk over the hips
-  const SN = [308, 358], EN = [306, 472], WN = [402, 470], SF = [362, 370], EF = [390, 458], WF = [456, 452], HN = [258, 514], KN = [270, 644], AN = [240, 750], HF = [288, 512], KF = [316, 642], AF = [296, 752];
+  const SN = [308, 358], EN = [306, 472], WN = [402, 470], SF = [362, 370], EF = [390, 458], WF = [482, 470], HN = [258, 514], KN = [270, 644], AN = [240, 750], HF = [288, 512], KF = [316, 642], AF = [296, 752];
   f.joint('pelvis', [266, 500]).joint('torso', [269, 480], 'pelvis').joint('head', N, 'torso').joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n').joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f').joint('thigh_n', HN, 'pelvis').joint('shin_n', KN, 'thigh_n').joint('foot_n', AN, 'shin_n').joint('thigh_f', HF, 'pelvis').joint('shin_f', KF, 'thigh_f').joint('foot_f', AF, 'shin_f').joint('towel', [440, 462], 'hand_n').joint('towel_end', [424, 474], 'towel').joint('skirt', [268, 482], 'pelvis');
   f.bone('root'); f.flat(ell([290, 789], 128, 10, 0, 20), '#2b2a2e', { op: 0.42 });
 
@@ -77,6 +77,8 @@ function scaldedAttendant() {
       f.line([[396, 573], [420, 577], [448, 574]], 2.2, '#4e6474'); f.line([[396, 593], [420, 597], [448, 594]], 2.2, '#4e6474'); for (let i = 0; i < 5; i++) { const x = 401 + i * 9.4; f.line([[x, 590], [x + 2.4, 582], [x + 6.4, 581], [x + 6.8, 586], [x + 4.4, 587]], 1.5, '#4e6474'); } D.stain(f, [[404, 506], [420, 496], [432, 512], [426, 530], [430, 548], [412, 556], [400, 538]], '#a8574e', 0.42); });
     for (const x of [406, 422, 438]) runlet(f, [[x, 612], [x, 624], [x + 1, 632]], 1.8, 0.7); }
   f.bone('hand_n'); trayHand(f, WN, -0.02, 66, sk);
+  // wrist, heel of the hand and root of the thumb in one: no line crosses from one into the next
+  { const q = [[382, 459], [398, 460], [410, 456], [424, 452], [432, 456], [430, 466], [436, 474], [428, 484], [410, 483], [396, 481], [382, 480]]; f.part(q, flesh(f, sk, { inkW: 0, inkHeavy: 0, cast: false, hatch: false, shade: 0.3, maxShade: 5 })); f.line(q.slice(0, 4), 1.7, INK); f.line(q.slice(7), 2.4, INK); f.stroke([[392, 474], [410, 474], [426, 470]], 3.4, sk.d, { op: 0.5 }); f.stroke([[400, 464], [416, 461], [428, 458]], 3, sk.l, { op: 0.7 }); f.line([[398, 465], [401, 471], [399, 477]], 1.1, sk.dd, { op: 0.6 }); }
   f.bone('torso'); steam(f, [296, 350], 170, 46, 0.6, -10);
   return f;
 }

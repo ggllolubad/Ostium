@@ -46,7 +46,7 @@ function lanternGnats() {
   for (let i = 0; i < 34; i++) { const p = [404 + (f.r() + f.r() - 1) * 84, GY - 6 + rnd(f, -5, 6)]; FL(ell(p, rnd(f, 2, 4.6), rnd(f, 1.3, 2.4), rnd(f, -0.6, 0.6), 7), i % 3 ? '#2a2519' : '#6d6f40', 0.95); if (i % 3 === 0) f.line([p, add(p, [rnd(f, -5, 5), -4])], 0.9, '#a9a486', { op: 0.8 }); }
 
   // =========== the far half of the ball: small, dark, seen against the light behind the lamp
-  f.bone('swarm'); W3.glow(f, LC, 150, 142, AM.c, 0.4); W3.glow(f, LC, 84, 88, AM.l, 0.45);
+  f.bone('lantern'); W3.glow(f, LC, 150, 142, AM.c, 0.4); W3.glow(f, LC, 84, 88, AM.l, 0.45); f.bone('swarm');
   for (let i = 0; i < 330; i++) { const p = ball(44, 158, 0.8), l = near(p); gnat(p, rnd(f, 4.4, 8), rnd(f, -0.7, 0.7), f.r() < 0.6 ? 1 : -1, { far: f.r() < 0.6, lit: l * 0.8 }); }
   for (let i = 0; i < 28; i++) { const p = ball(80, 150, 1); gnat(p, rnd(f, 10, 13), rnd(f, -0.6, 0.6), f.r() < 0.5 ? 1 : -1, { far: true, lit: near(p) * 0.6 }); }
   const trail = (u0, u1, n, s0, s1, far) => { for (let i = 0; i < n; i++) { const u = u0 + (u1 - u0) * Math.pow(f.r(), 0.85), p = path.on(u, (f.r() + f.r() - 1) * 1.25); gnat(p, rnd(f, s0, s1), rnd(f, -0.8, 0.8), f.r() < 0.5 ? 1 : -1, { far, lit: near(p) * 0.6 }); } };

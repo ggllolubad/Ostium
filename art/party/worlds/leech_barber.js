@@ -45,7 +45,7 @@ function leechBarber() {
   const roll = (R, w0, w1, c) => { const C = W3.rib([R.on(-0.0, 0), R.on(0.2, 0)], [w0, w1], 5); form(f, C.band(0, 1, 1, -1, 6), B.CL(f, c, { inkHeavy: 3.6 }), () => { for (const u of [0.3, 0.66]) { f.line([C.on(u, 1.1), C.on(u + 0.1, 0), C.on(u, -1.1)], 2, c.dd); f.line([C.on(u + 0.13, 1.1), C.on(u + 0.23, 0), C.on(u + 0.13, -1.1)], 1.6, c.l, { op: 0.6 }); } FL(C.band(0, 1, C.at(0.5).n[1] < 0 ? -0.2 : 0.2, C.at(0.5).n[1] < 0 ? -1.3 : 1.3), c.dd, 0.4); }); };
   { const R = forearm('f', SF, EF, WF, [21, 22, 15, 12], skF, hndF, [[0.1, 44, 15, -5], [0.24, 58, 16, 4], [0.36, 40, 14, -3], [0.47, 66, 17, 3], [0.59, 46, 15, 6], [0.7, 56, 15, -2], [0.81, 34, 13, 3]]);
     f.bone('hand_f'); const d = norm(sub(WF, EF)); W3.fadeIn(f, add(WF, mul(d, -3)), add(WF, mul(d, 11)), () => F3.hand(f, WF, -0.34, 74, hndF, { view: 'palm', sq: 0.8, spread: 0.13, curls: [0.14, 0.2, 0.28, 0.4], cdir: -1, thumb: [-0.95, 0.3] }));
-    F3.sleeve(f, SF, EF, lerp(EF, WF, 0.14), [66, 62, 56, 54, 54], tunF, ['upperarm_f', 'forearm_f'], { full: 0.5 }); f.bone('forearm_f'); roll(R, 28, 27, tunF); }
+    require('./kit_motionB').clothArm(f, SF, EF, lerp(EF, WF, 0.3), [66, 58, 52, 46, 40], tunF, ['upperarm_f', 'forearm_f'], { near: false, slack: 0.3, cuff: 0.36 }); }
   leg('n', HN, KN, AN, true);
 
   // =========== the tunic's skirt, then the jerkin: old hide, buckled at the back, soft over a soft body
@@ -102,7 +102,7 @@ function leechBarber() {
   // =========== the near arm
   { const R = forearm('n', SN, EN, WN, [25, 27, 18.5, 14.5], sk, hnd, [[0.12, 52, 18, -6], [0.21, 74, 19, 3], [0.3, 48, 16, -4], [0.385, 82, 20, 5], [0.475, 56, 17, -3], [0.56, 70, 19, 4], [0.65, 42, 16, -2], [0.735, 62, 17, 5], [0.82, 40, 14, 2], [0.35, 34, 14, -8, 0.2], [0.6, 36, 14, 8, 0.1]]);
     f.bone('hand_n'); const d = norm(sub(WN, EN)); W3.fadeIn(f, add(WN, mul(d, -3)), add(WN, mul(d, 12)), () => F3.hand(f, WN, -0.16, 82, hnd, { view: 'palm', sq: 0.82, spread: 0.13, curls: [0.1, 0.16, 0.26, 0.4], cdir: -1, thumb: [-0.9, 0.35], fat: 1.05 }));
-    F3.sleeve(f, SN, EN, lerp(EN, WN, 0.12), [76, 74, 66, 64, 62], tun, ['upperarm_n', 'forearm_n'], { full: 0.75, after: ({ pu }) => { fo(f, [pu(0.05, 20), pu(0.3, 6), pu(0.52, -14)], 9, tun); fo(f, [pu(0.1, -26), pu(0.34, -8), pu(0.62, 4)], 8, tun); FL([pu(0.6, 40), pu(0.7, 10), pu(0.86, -4), pu(1.1, 40)], tun.dd, 0.3); } }); f.bone('upperarm_n'); B.patch(f, lp(SN, EN, 0.62, -2), 0.85, 12, 14, M.wool); f.bone('forearm_n'); roll(R, 34, 33, tun); }
+    require('./kit_motionB').clothArm(f, SN, EN, lerp(EN, WN, 0.26), [76, 66, 60, 54, 46], tun, ['upperarm_n', 'forearm_n'], { slack: 0.35, cuff: 0.36 }); f.bone('upperarm_n'); B.patch(f, lp(SN, EN, 0.62, -2), 0.85, 12, 14, M.wool); }
   return W3.tidy(f);
 }
 module.exports = { build: leechBarber, heroes: [{ key: 'leech_barber', name: 'Leech-Barber', tier: 'human', w: 600, h: 820, flip: true, build: leechBarber }] };

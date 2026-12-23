@@ -25,7 +25,7 @@ function stiltFowler() {
   // =========== a leg and its stilt
   const leg = (s, H, K, A, G1, near) => {
     const p = near ? sk : skF, ok = near ? M.oak : pal('#29231f', { d: '#181513', dd: '#0c0b0b', l: '#4a4037' });
-    f.bone('shin_' + s);
+    f.bone('foot_' + s);   // the stilt stands with the foot on its rest, not with the shin: it stays upright when the knee bends
     // the pole: a stripped alder trunk, black with water, from the outside of the knee down; knots, checks, an iron-shod foot
     const top = lerp(K, A, 0.12), T = W3.rib([add(top, [near ? -8 : -10, 0]), lerp(add(top, [-8, 0]), G1, 0.3), lerp(top, G1, 0.72), G1], [10, 12, 11, 8.4], 9), b = T.band(0, 1, 1, -1, 34); { const q = b.map(z => [...z]); q[0][2] = 1; q[34][2] = 1; q[35][2] = 1; q[69][2] = 1;
       form(f, q, { fill: ok.c, shadow: ok.d, light: ok.l, shade: 0.34, maxShade: 6, inkW: 1.9, inkHeavy: 3.8, hatch: false }, () => { FL(T.band(0, 1, 0.1, 1.2), ok.dd, 0.55); for (let i = 0; i < 70; i++) { const u = f.r(), v = rnd(f, -0.9, 0.9), l = rnd(f, 0.02, 0.07); f.stroke([T.on(u, v), T.on(u + l / 2, v + rnd(f, -0.14, 0.14)), T.on(u + l, v)], 2, i % 3 ? ok.dd : ok.l, { op: i % 3 ? 0.8 : 0.6 }); } f.stroke(T.edge(0.45, 0.62, -0.5, 6), 3, '#a7a088', { op: 0.5 }); f.stroke(T.edge(0.7, 0.86, -0.5, 6), 2.6, '#a7a088', { op: 0.45 });

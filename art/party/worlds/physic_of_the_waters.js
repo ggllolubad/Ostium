@@ -18,8 +18,7 @@ function physicOfTheWaters() {
   f.joint('pelvis', [314, 486]).joint('torso', [320, 458], 'pelvis').joint('head', [324, 284], 'torso').joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n').joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f').joint('thigh_n', HN, 'pelvis').joint('shin_n', KN, 'thigh_n').joint('foot_n', AN, 'shin_n').joint('thigh_f', HF, 'pelvis').joint('shin_f', KF, 'thigh_f').joint('foot_f', AF, 'shin_f').joint('flask', NK, 'hand_f').joint('gown', [290, 306], 'torso').joint('skirt', [318, 460], 'pelvis').joint('kit', [342, 482], 'pelvis');
   f.bone('root'); f.flat(ell([310, 789], 140, 10, 0, 20), '#2b2a2e', { op: 0.42 });
 
-  // ================================================================ the hand behind his back, the gown's far front
-  f.bone('forearm_n'); f.part(tube([EN, lerp(EN, WN, 0.5), WN], [40, 34, 24]), cloth(f, gnF, { maxShade: 9 })); f.bone('hand_n'); hand(f, WN, 0.5, 46, far, { view: 'palm', fl: -1, spread: 0.06, curls: [0.3, 0.36, 0.4, 0.46], cdir: 1 });
+  // ================================================================ the gown's far front
   f.bone('gown');
   { const q = [[344, 300], [388, 330], [410, 400], [414, 480], [410, 580], [416, 660], ...torn(f, [[416, 690], [390, 702], [360, 696]], 9, [0, 1], { step: 15 }), [350, 560], [340, 420]]; f.part(q, cloth(f, gnF, { maxShade: 12 })); clip(f, q, () => { for (const [a, w] of [[[[398, 420], [394, 540], [402, 700]], 12], [[[378, 440], [372, 560], [376, 700]], 11]]) V.fold(f, a, w, gnF, { open: true }); }); D.furBand(f, [[392, 336], [408, 400], [411, 480], [408, 580], [412, 694]], 17, fur); }
   // legs: wet hose, gone at one knee
@@ -84,6 +83,8 @@ function physicOfTheWaters() {
     f.line([...G], 2.6, INK); f.line([[487, 82], [500, 85], [514, 82]], 4.4, INK); f.line([[487, 82], [500, 85], [514, 82]], 1.8, '#e6f2ee'); f.stroke([[525, 162], [533, 180], [530, 200]], 4.6, '#ffffff', { op: 0.95 }); f.stroke([[468, 190], [470, 204], [480, 216]], 2.4, '#eaf6f2', { op: 0.6 }); f.line([[507, 90], [507.4, 128]], 2, '#ffffff', { op: 0.85 }); D.vap(f, [[490, 90], [476, 50], [480, 20], [506, 8], [524, 30], [526, 60], [510, 90]], { op: 0.8, k: 0.2 }); }
   f.bone('hand_f'); fist(f, NK, Math.PI / 2, WF, 37, far, { view: 'tips', part: 'over', r: 7, thumbSide: -1, fat: 1.08 });
 
+  // ================================================================ near hand, resting on the gorget-basket at his belt, scrubbed raw; its forearm inside the wide sleeve
+  f.bone('forearm_n'); f.part(tube([EN, lerp(EN, WN, 0.5), WN], [40, 34, 24]), cloth(f, gnF, { maxShade: 9 })); f.bone('hand_n'); hand(f, add(WN, [-10, -8]), 0.42, 66, sk, { view: 'back', fl: 1, spread: 0.1, curls: [0.42, 0.46, 0.5, 0.56], cdir: 1, thumb: [-0.5, 0.35], fat: 1.12, thumbUnder: true });
   // ================================================================ near sleeve: wide, bell-mouthed, the arm in it going back
   f.bone('upperarm_n');
   { const q = [[310, 304], [286, 304], [262, 320], [244, 352], [226, 386], [208, 420], [206, 444], [218, 464], [238, 474], [262, 468], [278, 446], [290, 410], [304, 376], [316, 340]]; f.part(q, cloth(f, gn, { maxShade: 18, inkW: 1.8, inkHeavy: 3.6, castOp: 0.65 })); clip(f, q, () => { plane(f, [[290, 312], [308, 322], [300, 360], [282, 400], [270, 396], [280, 350]], gn.l, 0.45); for (const [a, w] of [[[[286, 318], [262, 370], [240, 420]], 10], [[[300, 340], [276, 396], [252, 440]], 10], [[[222, 402], [240, 420], [268, 428]], 9], [[[212, 430], [232, 444], [262, 446]], 9], [[[250, 350], [236, 384], [222, 424]], 8]]) V.fold(f, a, w, gn); }); D.furBand(f, [[204, 444], [214, 462], [236, 474], [260, 470], [278, 448]], 17, fur, { fall: [-0.1, 1] }); }
