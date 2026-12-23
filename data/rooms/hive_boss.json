@@ -19,7 +19,9 @@
    814,
    1480
   ],
-  "note": "right 45% kept for the ruler"
+  "note": "right 45% kept for the ruler",
+  "x_from": 814,
+  "x_to": 1480
  },
  "world_dir": "X"
 }

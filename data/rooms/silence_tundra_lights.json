@@ -2,16 +2,16 @@
  "room": "silence_tundra",
  "lights": [
   {
-   "u": 0.8689,
-   "v": 0.3479,
-   "kind": "sky",
+   "u": 0.4922,
+   "v": 0.5092,
+   "kind": "flame",
    "col": [
-    0.984,
-    0.987,
-    1.0
+    1.0,
+    0.83,
+    0.662
    ],
-   "I": 0.6,
-   "range": 1100.0
+   "I": 0.745,
+   "range": 193.2
   }
  ],
  "made_by": "tools/art/room_lights.py"

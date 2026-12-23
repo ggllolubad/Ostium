@@ -14,5 +14,9 @@
   "human_px": 190,
   "figure_scale": 0.2971
  },
- "world_dir": "XIV"
+ "world_dir": "XIV",
+ "boss_stage": {
+  "x_from": 814,
+  "x_to": 1480
+ }
 }
