@@ -196,7 +196,7 @@ def main():
             if SG and grp < 2: c = fx.streaks(c, np.where(g[..., 4] > 0, g[..., 0], 99), SG, px, py, S)
             if grp == 0:
                 v = 1 - L["vig"] * (np.abs(Xu / 1480 - .5) * 2) ** 2.6; c = c * v[..., None]; qa, qb, qk = L["quiet"]; c = c * (1 - qk * ss(qa - 30, qa + 30, Yu) * ss(qb + 60, qb, Yu))[..., None]
-            if grp == 2: c = c * L['forek']
+            if grp == 2: c = c * np.where(g[..., 18:19] > .004, .96, L['forek'])   # the near frame is dimmed, but not a flame or a lit pane in it
             m = np.mean(c, -1, keepdims=True); c = np.clip(m + (c - m) * L["sat"], 0, 1)
             sy, sx = slice(ty - y0, ty2 - y0), slice(tx - x0, tx2 - x0); img[ty:ty2, tx:tx2, :3] = (c[sy, sx][..., ::-1] * 255 + .5).astype(np.uint8)
             if grp:
