@@ -1,0 +1,20 @@
+piece	grade	form	material	construction	detail	character	finish	cap	fault_to_fix_first
+abbey/yard	A-	+1	+1	+1	+2	+2	+1		Forge's shadow in the smithy is a hard black wedge that reads as a hole (x 7090, y 1910 of the whole strip); slanted ruled lines over sky and gables next
+panels/smithy	A-	+1	+1	0	+2	+1	+1		ANCHOR, came back at its mark. Hide at the left is a flat brown sheet
+panels/almonry	B+	0	+1	0	+1	+1	0		Small wares at the right edge are still too small to name
+panels/cellarium	B+	+1	+1	0	+1	+1	0		Three cloth backs in the third bay hang as flat rectangles; no light in the picture
+panels/chapter_house	B+	+1	+1	+1	+1	+1	0		Charter is flat and bright from edge to edge: one raised fold, darker top
+panels/guesthouse	B+	+1	+1	0	+1	+1	0		Scratches on the desk at the right are loose black dashes
+panels/infirmarium	B+	+1	+1	0	+2	+1	0		Skeleton is a clean, stiff diagram: ink of one hand, a slip, a note beside it
+panels/sacristy	B+	0	+1	0	+1	+1	0		Cushions vary now but none is pressed in: dent four, leave one box empty
+panels/scriptorium	B+	+1	+1	0	+1	+1	0		Pens and shells in the lower right corner are lost in the dark
+folk/beggar	A-	0	0	0	+1	+1	0		Near shin is straight as a post
+folk/crone	A-	0	0	0	+1	+1	0		Hands on the stick are one lump
+folk/digger	B+	0	0	0	+1	+1	0		REDRAWN, much better. Near sleeve is a square box on the shoulder and the upper arm is not found in it
+folk/kneeler	A-	0	0	0	+1	+1	0		Skirt shows no knee pressing forward
+folk/novice	A-	0	0	0	+1	+1	0		Two fists are one drawing mirrored
+folk/pilgrim	A-	0	0	0	+1	+1	0		Weight on both legs alike
+folk/porter	A-	+1	0	0	+1	+1	0		Hand on the sack is hidden by the cap
+folk/sweeper	A-	0	0	0	+1	0	0		Broom crosses his own feet: move it a step ahead
+folk/wounded	A-	0	0	0	+1	+1	0		REDRAWN, much better. Hands on the belly tangle
+folk/hosteller (room)	A-	0	0	0	+1	+1	0		Thumb of the hand on the box is a loose wedge

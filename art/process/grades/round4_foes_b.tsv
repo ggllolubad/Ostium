@@ -1,0 +1,59 @@
+figure	grade	form	material	construction	detail	character	finish	cap	grade_once_fault_is_fixed	redraw_list	fault_to_fix_first	wrong_in_game_poses
+drowned_bosun	B	+1	+1	0	+2	+2	0	B reads as an eye	A-	cheek, whistle	White highlight on the cheek is a round disc and is his eye at play size: break it up and dim it	guard, heavy, rouse, strike: whistle chain stays in the air, joined to nothing
+kettle_crab	B	+1	+1	+1	+1	+1	+1	B reads as an eye	A-	hole in the shell	Steaming hole at the top left with a white ball and a red lid is a big cartoon eye at play size: crack it open wide, no ball	strike, sweep: near claw sinks a little
+strigil_master	B	+1	+1	0	+2	+2	0	B reads as four hands	A-	skin gloves	Peeled skins are full, stiff hands beside the red ones: make them flat, shrunken, empty	skins stand upright; heavy, strike, sweep: the empty far hand lands the blow and the blade trails behind
+votive_pilgrim	B	0	+1	-1	+2	+2	0		B+	near hand, foot	Near hand holds nothing: crutch passes behind it and the offerings' knot floats beside the thumb; the swollen foot is as long as her thigh	heavy, sweep: swollen knee tears open; crutch turns upside down with the offerings through her chest
+boiled_brute	B+	+1	+1	-1	+2	+2	+1		A-	both hands	Near fingers lie fanned on the column, none goes round it; far hand has a cut cuff of skin at the wrist	
+fen_lurker	B+	+1	+1	-1	+2	+2	+1		A-	mouth	Open air shows between the teeth: put a dark far cheek behind them	every open jaw shows the room through it; heavy, strike, sweep: tail tip tears off and dips under the floor
+frog_catcher	B+	0	+1	-1	+2	+2	0		A-	near arm, throat	Near forearm is a stub that starts in the middle of a folded sleeve: one arm, shoulder to fist	heavy, strike, sweep: far wrist breaks square, stub in the air
+hypocaust_stoker	B+	0	+1	0	+2	+2	0		A-	thigh and hip	Hip and thigh are one smooth barrel: find the knee, the buttock, the fold between	hit_heavy: rake hangs through the floor; guard, hex, sweep: its end and the far fist sink
+lamp_room_girl	B+	0	+1	0	+2	+2	0		A-	sleeves	UNCHANGED: sleeves are straight folded boards across the chest	
+leech_barber	B+	0	+1	0	+2	+2	0		A-	sleeves, apron	Both sleeves are slabs ending in ribbed boxes	hex, protect, rouse: hanging leeches stand out sideways
+owner	B+	+1	+1	0	+2	+2	0		A-	face	Upside-down face is dark and hidden by chains: light it from the lantern, clear the chains off it	death: belly drops out of the hole and shows its flat cut top; guard, death: lantern sinks
+physic_of_the_waters	B+	+1	+1	-1	+2	+2	+1		A-	near hand	Near sleeve ends in fur with no hand: he looks one-handed. Show the fingers (the rig has them)	hex, protect, rouse, heavy, strike, sweep: flask is upside down, liquid stays up, steam comes out below; death: he tips like a plank
+scalded_attendant	B+	0	+1	0	+1	+2	0		A-	near hand, far hand	Near hand is in three pieces at the wrist, and it hides the far hand	hanging towel swings stiff with the hand, level in rouse; towels stay glued on when tipped
+wrecker	B+	+1	+1	-1	+1	+2	+1		A-	club arm	Club arm grows out of the back of his neck, bare, with no shoulder or sleeve	heavy, strike, sweep: lantern goes through the floor
+bath_leech	A-	+1	+1	+1	+1	+1	+1		A-	head	Hard black line cuts the head from the neck	
+bath_mistress	A-	+1	+1	+1	+1	+2	+1		A-	skirt	Skirt is a cone with no knee	far hand lets the ladle go in most poses; boiling water never spills
+bog_body	A-	+1	+1	+1	+1	+2	+1		A-	near armpit	Near arm comes from under the shawl with no shoulder to read	strike, sweep: black open socket where the near upper arm meets the body
+bog_troll	A-	+1	+1	+1	+2	+2	+1		A-	bare hip	Smooth bald patch on hip and shoulder beside dense moss	death: both fists sink through the floor; protect: far arm sticks out behind like a pole
+brimstone_toad	A-	+1	+1	+1	+2	+1	+1		A-	front wrist	Front wrist is a ball set on the toes	strike, sweep: hind knee goes through the floor
+canary_priest	A-	+1	+1	+1	+2	+2	+1		A-	near sleeve	Near sleeve hangs flat, no elbow	heavy, sweep, hex: cage swings level and stiff; heavy: waist seam opens at the back
+cauldron_bearer	A-	+1	+1	+1	+2	+2	+1		A-	head	Head hangs on the chest with no neck	cauldrons tilt with the yoke instead of hanging; death: near hand is off the yoke
+coven_mother	A-	+1	+1	+1	+2	+2	+1		A-	robe	Robe is a straight bell with no knee under it	heavy, strike: knotted cord stands out level instead of hanging
+eel_catcher	A-	+1	+1	+1	+2	+1	+1		A-	near hand	Near hand is as big as the face	far hand never holds the fork in any pose: one-handed thrusts with an empty fist
+fen_hag	A-	+1	+1	+1	+1	+2	+1		A-	dark hand	Far hand turns from grey skin to brown at the wrist: let mud run down it	heavy, strike, sweep, rouse: near hand turns square to the arm and a stub of wrist stands up in the air
+fuse_imp	A-	+1	+1	+1	+1	+2	+1		A-	flame	Flame is flat cut leaves	heavy, sweep: torch goes far under the floor
+gallery_rats	A-	+1	+1	+1	+2	+2	+1		A-	glow	MENDED. One glowing honeycomb on every rat	hex, rouse, heavy, death: upper rats float above the tin
+harpy_matron	A-	+1	+1	+1	+2	+2	+1		A-	spray	Spray is one spike repeated round the rock	death, heavy, strike: rock and sea tilt with her
+hypocaust_roaches	A-	+1	+1	+1	+1	+2	+1		A-	roaches	One roach stamped over the pile	death: heap drops below the floor line
+lantern_cow	A-	+1	+1	+1	+2	+2	+1		A-	hair	White hairs are a scratched net over the neck	death, heavy, strike, sweep: nose folds under the chest and the halter rope flies out level
+lantern_gnats	A-	+1	+1	+1	+1	+2	+1		A-	gnats	One gnat, one angle, many sizes: turn a third of them	heavy, strike, sweep, hit_heavy: lantern swings away and its glow stays behind as a disc in the air
+leech_swarm	A-	+1	+1	+1	+2	+1	+1		A-	leeches, jar	Every leech has the same stripes; dull two or three	guard, protect: jar slides off the heap and its neck comes away
+lighthouse_keeper	A-	+1	+1	+1	+2	+2	+1		A-	coat	Coat below the belt is a flat bell	strike, heavy: pole runs through his body
+lustral_priest	A-	+1	+1	+1	+2	+2	+1		A-	far arm	Far arm starts behind the ribs with no shoulder	protect: sprinkler hangs down and its steam falls
+miasma_matriarch	A-	+1	+1	+1	+2	+2	+1		A-	lips	Red rays round a black hole: near to an eye	
+midden_sow	A-	+1	+1	+1	+2	+2	+1		A-	legs	Legs are faceted posts: one knee, one hock	
+mire_mother	A-	+2	+1	+1	+2	+2	+1		A-	hair	Hair is equal strands like string	hit_heavy: gap opens under the jaw behind the chin
+mire_toad	A-	+1	+1	+1	+1	+1	+1		A-	throat sac	Throat sac is clean green glass: skin, veins, dirt	strike, sweep: hind leg swings back and ends in a cut log with no foot
+mounted_overseer	A-	+1	+1	+1	+2	+2	+1		A-	stirrup	Stirrup lies flat in front of the boot: put the foot through it	heavy: whip loops through the floor
+old_heron	A-	+1	+1	+1	+2	+2	+1		A-	neck	Three hard arcs cross the neck where its pieces meet	death: wing drops and an empty grey gap shows through the body
+pit_crawler	A-	+1	+1	+1	+1	+1	+1		A-	back	Rear half is a row of equal cans	death, strike, sweep: rear legs sink
+powder_mill	A-	+1	+1	+1	+2	+2	+1		A-	hindquarters	Horse's rump and the mill stone are one brown	
+rock_octopus	A-	+1	+1	+1	+2	+1	+1		A-	mantle	Mantle is a smooth balloon: sag, folds	
+shrine_bearer	A-	+1	+1	+1	+2	+2	+1		A-	bearer	He is the darkest thing in it: candle light on head and shoulder	heavy: staff sinks
+sin_eater	A-	+1	+1	+1	+2	+2	+1		A-	belly	Belly is an egg stuck on the front: let the shirt strain round it	guard: loaf goes behind the head and the near arm ends in a sleeve stump; death: cape lifts as a loose slab
+stilt_fowler	A-	+1	+1	+1	+2	+2	+1		A-	birds, shoulder	Birds and strap are a tangle behind the shoulder	guard, heavy, hex, protect, strike, sweep: pole turns upside down, he strikes with the butt and the net flaps at his head; stilts leave the floor
+storm_harpy	A-	+1	+1	+1	+1	+2	+1		A-	eye	Round yellow eye with a dot: half-lid it	near wing hides the face in most poses
+thunder_whale	A-	+2	+1	+1	+2	+2	+1		A-	eye	White eye is lost in the scratches	
+tide_crab	A-	+1	+1	+1	+2	+2	+1		A-	eyes	Eyes are glossy black beads	
+timberman	A-	+1	+1	+1	+2	+1	+1		A-	near hand	Fingers lie on the prop, thumb does not close	every pose but rest and death: near hand lets go and the prop floats on the shoulder
+tithe_reeve	A-	+1	+1	+1	+2	+2	+1		A-	near sleeve	Near sleeve is a bag	strike, sweep: eels stand upright on the pole; far wrist breaks square
+turf_wife	A-	+1	+1	+1	+2	+2	+1		A-	near sleeve	Near sleeve is flat: one fold round the elbow	death: head strap tears off the frame and the near hand lets the staff go; heavy, sweep: staff sinks
+weighman	A-	+1	+1	+1	+2	+2	+1		A-	far hand	Far hand is a pale stub under the book	protect: pan of ore hangs UPWARD; rouse: sideways
+anchor:vessel	A-	0	0	0	0	0	0		A-		same grade as before	
+anchor:bulwark__last_bastion	A-	0	0	0	0	0	0		A-		same grade as before	
+anchor:hexweaver__mirrorhex	B+	0	0	0	0	0	0		A-		far arm has no shoulder behind the face (the one B+ allowed)	
+check:wire_drawer	A-	0	0	0	0	0	0		A-		same grade as before	
+check:ice_edge_orca	A-	0	0	0	0	0	0		A-		same grade as before	
+check:tub_hurrier	A-	0	0	0	0	0	0		A-		same grade as before	
