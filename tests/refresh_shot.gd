@@ -61,6 +61,12 @@ func _initialize() -> void:
 	await go.call("strike_tab", func(): ui._pick_removal(50, ui.show_map), func(): ui._pick_removal(50, ui.show_map, 1))
 	Run.r.outcome = "victory"
 	await go.call("threshold", func(): ui.show_threshold(), func(): ui.thr_shape = "purge"; ui.show_threshold())
+	Run.r.outcome = ""
+	Run.r.supplies.tools = 2
+	n.type = "hidden"
+	await go.call("cache_pry", func(): n.erase("cache_spoils"); ui.show_cache(n), func(): ui._cache_pry_cb.call())
+	var fresh: Array = Data.CARDS.keys().filter(func(k): return String(Data.CARDS[k].get("rarity", "")) == "R" and not String(k).ends_with("+")).slice(0, 5)
+	await go.call("unlock_next", func(): ui.show_unlocks(fresh, {}, 0), func(): ui.show_unlocks(fresh, {}, 1, true))
 	SaveIO.remove(Run.meta_path())
 	print("PASS refresh")
 	quit()
@@ -83,7 +89,7 @@ func _watch(name: String, act: Callable) -> void:
 	for k in 16:
 		await process_frame
 		fr.append((await _grab()).get_data())
-		if k == 5:
+		if k == 5 or (name == "cache_pry" and k == 15):
 			(await _grab(true)).save_jpg("%s/%s_mid.jpg" % [out, name], 0.9)
 	await _wait(1.0)
 	var z := await _grab()

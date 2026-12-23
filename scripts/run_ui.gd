@@ -3292,10 +3292,19 @@ func _magnify(cv: UiCard) -> void:
 		screen.add_child(m)
 		_no_mouse(m)
 		_no_mouse.call_deferred(m)   # the card builds its parts when it enters the tree
+		m.modulate.a = 0.0   # it comes up from the small card's side, quickly, and does not pop
+		var side := 10.0 if x > r.position.x else -10.0
+		m.position.x -= side
+		var tw := m.create_tween().set_parallel()
+		tw.tween_property(m, "modulate:a", 1.0, 0.11)
+		tw.tween_property(m, "position:x", m.position.x + side, 0.15).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		big[0] = m)
 	cv.mouse_exited.connect(func():
 		if big[0] != null and is_instance_valid(big[0]):
-			big[0].queue_free()
+			var gone: UiCard = big[0]
+			var tw := gone.create_tween()
+			tw.tween_property(gone, "modulate:a", 0.0, 0.08)
+			tw.tween_callback(gone.queue_free)
 		big[0] = null)
 	cv.tree_exiting.connect(func():
 		if big[0] != null and is_instance_valid(big[0]):
@@ -3359,6 +3368,8 @@ func _upgrade_preview(pv: Control, pv_l: Label, cid: String) -> void:
 	cv.position = Vector2((250 - UiCard.W * 1.25) / 2.0, 52)
 	cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pv.add_child(cv)
+	cv.modulate.a = 0.0
+	cv.create_tween().tween_property(cv, "modulate:a", 1.0, 0.12)
 	var diff := _upgrade_diff(cid)
 	if diff != "":
 		var dl := _lbl(diff, Vector2(0, 52 + UiCard.H * 1.25 + 6), Vector2(250, 60), 15, UiStyle.font_it, UiStyle.RED_D, pv)
