@@ -4,6 +4,7 @@
 // drags on the ground behind. Built facing right.
 'use strict';
 const { K, E, INK, T2, split, side, rnd, clipDraw, soft, rib, head, tidy, toadstool, rope, drip } = require('./kit_foe3');
+const GB = require('./kit_gardenB');
 const D = require('./kit_flesh3');
 const { garden } = require('./kit_garden3');
 const { add, sub, mul, lerp, rot, mix, ell, frame, Fig } = E;
@@ -39,7 +40,7 @@ function theGardener() {
     f.part(hp, { fill: '#7a5a3c', shadow: '#2c1f15', light: '#b8936a', shade: 0.42, inkW: 2.2, inkHeavy: 4.4 }); clipDraw(f, hp, () => { for (let i = 0; i < 30; i++) { const u = f.r(), v = rnd(f, -0.8, 0.8); f.stroke([hd.on(u, v), hd.on(u + 0.06, v + 0.1), hd.on(u + 0.12, v)], 2, i % 3 ? '#2c1f15' : '#d3b084', { op: 0.6 }); } }); f.line([hd.on(0.94, 1.1), hd.on(0.95, 0), hd.on(0.94, -1.1)], 8, INK); f.line([hd.on(0.94, 1.1), hd.on(0.95, 0), hd.on(0.94, -1.1)], 5, '#8d8a86');
     const b = F([[-20, -17], [14, -24], [60, -26], [150, -24], [250, -16], [330, -4], [366, 6, 1], [320, 10], [200, 12], [60, 12], [20, 16], [-16, 17]]); f.part(b, { fill: '#7b7f8a', shadow: '#2d303b', light: '#d6dae1', shade: 0.4, maxShade: 16, inkW: 2.4, inkHeavy: 5 }); clipDraw(f, b, () => { f.stroke(F([[24, 4], [180, 3], [350, 7]]), 9, '#e6e9ee', { op: 0.75 }); f.line(F([[20, -3], [180, -4], [340, 2]]), 2.4, '#2d303b', { op: 0.75 }); for (let i = 0; i < 9; i++) f.flat(F([[70 + i * 30, 13, 1], [76 + i * 30, 5], [82 + i * 30, 13, 1]]), '#2d303b', { op: i % 3 ? 0 : 0.9 }); for (let i = 0; i < 46; i++) { const p = F([[rnd(f, 0, 330), rnd(f, -24, 12)]])[0]; f.flat(ell(p, rnd(f, 2, 7), rnd(f, 1.6, 4), a, 7), ['#7a4a30', '#5d3626', '#4d5a34'][i % 3], { op: 0.7 }); } f.stroke(F([[200, 6], [260, 8], [330, 8]]), 7, '#4a2028', { op: 0.55 }); }); };
   blade('shear_b', [676, 482], 0.42, true);
-  f.bone('hand_f'); D.fist(f, lerp([676, 482], PV, 0.24), Math.atan2(PV[1] - 482, PV[0] - 676), WF, 62, skinF, { view: 'back', r: 13, thumbSide: 1, ww: 0.44, nailC: '#4a3f4e' });
+  f.bone('hand_f'); GB.grip(f, lerp([676, 482], PV, 0.24), Math.atan2(PV[1] - 482, PV[0] - 676), WF, 66, Object.assign({ warm: '#7a5a68' }, skinF), { ts: 1 });
 
   G.leg('n', [436, 824], [434, 1100], [412, 1290], [58, 52, 38, 38, 29], trou, { patch: D.pal('#6d6250', { l: '#a89a7c' }) }); G.boot('n', [412, 1262], bt, { k: 1.36 });
   // =========== shirt, braces, and the long stoop of the back
@@ -71,9 +72,9 @@ function theGardener() {
   // =========== the near blade and the near arm over all of it
   blade('shear_a', [604, 760], -0.44, false);
   f.bone('shear_a'); { f.part(ell(PV, 17, 16, 0, 14), { fill: '#8f7a44', shadow: '#40331a', light: '#d8c27e', shade: 0.42, inkW: 2.2, inkHeavy: 4, hatch: false }); f.line([add(PV, [-8, -5]), add(PV, [8, 6])], 4, '#40331a'); }
-  D.sleeve(f, SN, EN, lerp(EN, WN, 0.42), [96, 92, 84, 82, 76], sh, ['upperarm_n', 'forearm_n'], { full: 1 });
+  GB.elbowSleeve(f, SN, EN, lerp(EN, WN, 0.52), [48, 44, 40, 41, 38], sh, ['upperarm_n', 'forearm_n'], { look: { tex: 'weave1401' } });
   f.bone('forearm_n'); { const R = rib([lerp(EN, WN, 0.3), lerp(EN, WN, 0.66), WN], [28, 25, 19], 7), p = R.band(0, 1, 1, -1); f.part(p, D.flesh(f, skin, { inkW: 2.4, inkHeavy: 4.8, maxShade: 12 })); clipDraw(f, p, () => { D.plane(f, R.band(0, 1, 0.3, 1.2, 6), skin.dd, 0.38); for (const v of [-0.4, 0.1]) f.stroke([R.on(0.3, v), R.on(0.7, v * 0.8), R.on(1, v * 0.5)], 3.6, skin.dd, { op: 0.5 }); }); const c = R.band(0, 0.26, 1.42, -1.42, 5); f.part(c, CO(sh, { maxShade: 10, inkW: 2, inkHeavy: 4.2 })); T2.fold(f, [R.on(0.04, 1.2), R.on(0.16, 0), R.on(0.06, -1.2)], 8, sh.c); }
-  f.bone('hand_n'); D.fist(f, lerp([604, 760], PV, 0.24), Math.atan2(PV[1] - 760, PV[0] - 604), WN, 70, skin, { view: 'back', r: 14, thumbSide: -1, ww: 0.44, nailC: '#4a3f4e' });
+  f.bone('hand_n'); GB.grip(f, lerp([604, 760], PV, 0.24), Math.atan2(PV[1] - 760, PV[0] - 604), WN, 74, Object.assign({ warm: '#8f6a78' }, skin), { ts: -1 });
   return tidy(f);
 }
 module.exports = { build: theGardener, heroes: [{ key: 'the_gardener', name: 'The Gardener', tier: 'elite', w: W, h: H, flip: true, build: theGardener }] };

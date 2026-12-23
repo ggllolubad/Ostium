@@ -4,6 +4,7 @@
 // taken in her collar and is bearing. Wide on her feet in clogs, leaning against the ladder. Built facing right.
 'use strict';
 const { K, E, INK, T2, split, side, rnd, clipDraw, soft, rib, head, tidy, strand, beam, rope, toadstool, vapour } = require('./kit_foe3');
+const GB = require('./kit_gardenB');
 const D = require('./kit_flesh3');
 const { add, sub, mul, lerp, rot, mix, ell, frame, Fig } = E;
 const W = 900, H = 900, GY = 870;
@@ -82,9 +83,11 @@ function orchardPicker() {
   { const st = D.pal('#6a4c36', { d: '#3c2a22', dd: '#1b1315', l: '#a67f5c' }); for (const v of [[[430, 366], [446, 440], [446, 520], [440, 592]], [[430, 366], [474, 440], [530, 520], [570, 592]]]) { f.stroke(v.map(p => add(p, [-3, 7])), 15, '#120d10', { op: 0.45 }); const R = rib(v, [8, 8, 7.4, 7], 8), p = R.band(0, 1, 1, -1); f.part(p, D.leather(f, st, { inkW: 1.8, inkHeavy: 3.4, maxShade: 4 })); f.line(R.edge(0.02, 0.98, 0.6), 1.4, '#b9946a', { dash: '5 4', op: 0.8 }); f.part(ell(v[3], 7, 6.4, 0, 10), { fill: '#8d8a86', shadow: '#33323a', light: '#d5d3cc', shade: 0.4, inkW: 1.6, inkHeavy: 2.6, cast: false, hatch: false }); } }
 
   // =========== the near arm round it: heavy sleeve, forearm bare, the hand on the rim
-  D.sleeve(f, SN, EN, lerp(EN, WN, 0.34), [78, 74, 64, 56, 50], smock, ['upperarm_n', 'forearm_n'], { full: 0.6 });
+  GB.elbowSleeve(f, SN, EN, lerp(EN, WN, 0.46), [40, 37, 32, 30, 28], smock, ['upperarm_n', 'forearm_n']);
   f.bone('forearm_n'); { const R = rib([lerp(EN, WN, 0.28), lerp(EN, WN, 0.6), WN], [25, 22, 16], 6), p = R.band(0, 1, 1, -1); f.part(p, D.flesh(f, skin, { inkW: 2, inkHeavy: 4, maxShade: 12 })); clipDraw(f, p, () => { D.plane(f, R.band(0, 1, 0.3, 1.2, 6), skin.dd, 0.4); for (const v of [-0.4, 0.1]) f.stroke([R.on(0.2, v), R.on(0.6, v * 0.8), R.on(1, v * 0.6)], 3.2, skin.dd, { op: 0.55 }); for (const u of [0.5, 0.62]) f.stroke([R.on(u, -0.6), R.on(u + 0.04, 0), R.on(u + 0.02, 0.4)], 2.4, '#8f3f38', { op: 0.7 }); }); const c = R.band(0.0, 0.22, 1.3, -1.3, 4); f.part(c, CO(D.pal('#7d6a52', { d: '#4a3d35', dd: '#231c1c', l: '#b9a27c' }), { maxShade: 6 })); }
-  f.bone('hand_n'); D.hand(f, WN, 0.12, 76, skin, { view: 'back', spread: 0.1, curls: [0.4, 0.46, 0.5, 0.56], cdir: 1, thumb: [-0.7, 0.3], fat: 1.2, nailC: '#4a3438' });
+  f.bone('hand_n'); { // the hand lies over the rim of the basket: heel on the cane, fingers down its outside, each its own; a dark gap between it and the fruit
+    const F = frame([474, 574], 0.42, 1), sk = Object.assign({ warm: '#a0584e' }, skin); f.flat(F([[-12, -26], [40, -34], [92, -20], [96, 30], [70, 62], [20, 40], [-10, 24]]), '#120c0e', { op: 0.6 });
+    GB.digits(f, F, [[-20, -15], [10, -21], [36, -21], [54, -13], [56, 6], [44, 20], [18, 22], [-14, 17], [-22, 6]], [[[-22, -15], [10, -22], [36, -22], [48, -17]], [[-18, 17], [18, 23], [36, 22]]], [{ p: [[8, -12], [30, -31], [52, -34], [68, -26]], w: [9, 8, 7, 5], j: [0.55], nail: -1 }, { p: [[46, -13], [68, -8], [80, 10], [80, 28]], w: [8, 7.4, 6.6, 4.8], j: [0.36, 0.66], nail: 1 }, { p: [[48, -3], [66, 6], [74, 24], [70, 42]], w: [8.2, 7.6, 6.8, 4.8], j: [0.36, 0.66], nail: 1 }, { p: [[42, 8], [56, 20], [60, 36], [54, 52]], w: [7.8, 7.2, 6.4, 4.6], j: [0.36, 0.66], nail: 1 }, { p: [[30, 15], [40, 28], [42, 42], [35, 54]], w: [6.8, 6.2, 5.4, 4], j: [0.36, 0.66], nail: 1 }], sk, { sw: 1.5, inPalm: Fq => { f.flat(Fq([[-24, 4], [20, 8], [50, 4], [50, 30], [-24, 30]]), sk.d, { op: 0.7 }); f.flat(Fq([[-10, -16], [34, -17], [48, -8], [30, -3], [-4, -4]]), sk.l, { op: 0.5 }); for (const [x, y] of [[44, -11], [46, -1], [40, 9]]) { f.flat(ell(Fq([[x, y]])[0], 5.4, 4.4, 0.4, 8), sk.warm, { op: 0.4 }); f.stroke(Fq([[x - 28, y * 0.5], [x - 14, y * 0.8 - 2], [x - 5, y - 2]]), 2, sk.dd, { op: 0.45 }); } } }); }
   f.bone('upperarm_n'); f.part([[346, 440], [376, 436], [380, 470], [350, 474]], CO(D.pal('#76705f', { l: '#b0a88e' }), { cast: false, maxShade: 4 })); f.line([[349, 443], [373, 440], [377, 467], [353, 470], [349, 443]], 1.8, '#c9bb9c', { dash: '4 3' });
   // one that fell, and what comes off it
   f.bone('root'); apple([610, 858], 15, 1, 0.5); vapour(f, [[596, 850], [590, 812], [602, 780], [620, 768], [632, 800], [624, 848]], { op: 0.4, k: 0.35, col: '#d8cf9c' });

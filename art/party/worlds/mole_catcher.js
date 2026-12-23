@@ -3,6 +3,7 @@
 // tail in the band; the day's string hangs down his back, and none of it is keeping still. Built facing right.
 'use strict';
 const { K, E, INK, T2, split, side, rnd, clipDraw, soft, rib, head, tidy, toadstool, rope } = require('./kit_foe3');
+const GB = require('./kit_gardenB');
 const D = require('./kit_flesh3');
 const { garden } = require('./kit_garden3');
 const { add, sub, mul, lerp, rot, mix, ell, frame, Fig } = E;
@@ -40,7 +41,7 @@ function moleCatcher() {
   // =========== the far arm: shirt sleeve rolled, the hand high on the haft
   D.sleeve(f, SF, EF, lerp(EF, WF, 0.24), [54, 52, 46, 42, 40], shF, ['upperarm_f', 'forearm_f'], { full: 0.6 });
   f.bone('forearm_f'); { const R = rib([lerp(EF, WF, 0.16), lerp(EF, WF, 0.55), WF], [19, 17, 12], 6), p = R.band(0, 1, 1, -1); f.part(p, D.flesh(f, skinF, { inkW: 1.8, inkHeavy: 3.4, maxShade: 8 })); f.stroke([R.on(0.3, -0.1), R.on(0.7, 0), R.on(1, 0)], 2.4, skinF.dd, { op: 0.55 }); const c = R.band(0, 0.2, 1.3, -1.3, 4); f.part(c, CO(shF, { maxShade: 5 })); }
-  f.bone('hand_f'); D.fist(f, hu(372), Math.PI / 2 + 0.07, WF, 44, skinF, { view: 'back', r: 9.6, thumbSide: -1, ww: 0.44, nailC: '#4a3438' });
+  f.bone('hand_f'); GB.grip(f, hu(372), Math.PI / 2 + 0.07, WF, 46, Object.assign({ warm: '#8a5250' }, skinF), { ts: -1 });
 
   // =========== his trunk, bent over the knee: shirt, moleskin waistcoat, the skirts of it behind
   f.bone('torso');
@@ -71,9 +72,9 @@ function moleCatcher() {
     const t = F([[-0.86, -0.9]])[0]; for (const [a, l] of [[2.7, 34], [3.1, 40], [3.5, 30]]) { f.stroke([t, add(t, rot([l * 0.5, 3], a)), add(t, rot([l, 0], a + 0.3))], 6, INK); f.stroke([t, add(t, rot([l * 0.5, 3], a)), add(t, rot([l, 0], a + 0.3))], 3.4, '#6d666f'); } toadstool(f, F([[0.5, -0.94]])[0], 0.5, 0.34, '#9186a6', { stem: 26 }); }
 
   // =========== the near arm: sleeve rolled over the elbow, forearm bare, the hand shut on the haft
-  D.sleeve(f, SN, EN, lerp(EN, WN, 0.26), [66, 64, 56, 50, 48], sh, ['upperarm_n', 'forearm_n'], { full: 0.7 });
+  GB.elbowSleeve(f, SN, EN, lerp(EN, WN, 0.42), [34, 31, 27, 26, 25], sh, ['upperarm_n', 'forearm_n']);
   f.bone('forearm_n'); { const R = rib([lerp(EN, WN, 0.18), lerp(EN, WN, 0.56), WN], [23, 20, 14], 6), p = R.band(0, 1, 1, -1); f.part(p, D.flesh(f, skin, { inkW: 1.9, inkHeavy: 3.8, maxShade: 10 })); clipDraw(f, p, () => { D.plane(f, R.band(0, 1, 0.3, 1.2, 6), skin.dd, 0.38); for (const v of [-0.4, 0.05]) f.stroke([R.on(0.24, v), R.on(0.66, v * 0.8), R.on(1, v * 0.5)], 2.8, skin.dd, { op: 0.55 }); for (let i = 0; i < 4; i++) f.stroke([R.on(0.4 + i * 0.1, -0.7), R.on(0.44 + i * 0.1, -0.2)], 2, '#8f3f38', { op: 0.65 }); }); const c = R.band(0, 0.2, 1.36, -1.36, 4); f.part(c, CO(sh, { maxShade: 6 })); T2.fold(f, [R.on(0.03, 1.2), R.on(0.12, 0), R.on(0.04, -1.2)], 6, sh.c); }
-  f.bone('hand_n'); D.fist(f, hu(502), Math.PI / 2 + 0.07, WN, 50, skin, { view: 'back', r: 10, thumbSide: -1, ww: 0.44, nailC: '#4a3438' });
+  f.bone('hand_n'); GB.grip(f, hu(502), Math.PI / 2 + 0.07, WN, 52, Object.assign({ warm: '#a0605a' }, skin), { ts: -1 });
   return tidy(f);
 }
 module.exports = { build: moleCatcher, heroes: [{ key: 'mole_catcher', name: 'Mole Catcher', tier: 'human', w: W, h: H, flip: true, build: moleCatcher }] };

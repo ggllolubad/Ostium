@@ -4,6 +4,7 @@
 // The weight is on the front foot, the back one kicked up; skirt, plaits and ribbons are still behind her. Built facing right.
 'use strict';
 const { K, E, INK, T2, split, side, rnd, clipDraw, soft, rib, head, tidy, toadstool } = require('./kit_foe3');
+const GB = require('./kit_gardenB');
 const D = require('./kit_flesh3');
 const { add, sub, mul, lerp, rot, mix, ell, frame, Fig } = E;
 const W = 600, H = 820, GY = 790;
@@ -14,7 +15,7 @@ function flowerStrewer() {
   const PET = ['#a8707c', '#8f7f9c', '#b9a878', '#a08f88', '#7d5562'], DRY = '#6b5a3c';
   const P = [292, 596], T = [292, 580], N = [310, 470], SN = [280, 498], EN = [334, 540], WN = [398, 500], SF = [326, 494], EF = [352, 552], WF = [400, 566];
   f.joint('pelvis', P).joint('torso', T, 'pelvis').joint('head', N, 'torso').joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n').joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f');
-  f.joint('thigh_n', [300, 604], 'pelvis').joint('shin_n', [336, 684], 'thigh_n').joint('foot_n', [324, 760], 'shin_n').joint('thigh_f', [282, 600], 'pelvis').joint('shin_f', [262, 690], 'thigh_f').joint('foot_f', [196, 706], 'shin_f').joint('basket', WF, 'hand_f').joint('skirt', [292, 578], 'pelvis').joint('hair', [300, 412], 'head').joint('ribbon', [288, 404], 'head').joint('petals', WN, 'hand_n');
+  f.joint('thigh_n', [300, 604], 'pelvis').joint('shin_n', [336, 684], 'thigh_n').joint('foot_n', [324, 760], 'shin_n').joint('thigh_f', [282, 600], 'pelvis').joint('shin_f', [240, 678], 'thigh_f').joint('foot_f', [146, 650], 'shin_f').joint('basket', WF, 'hand_f').joint('skirt', [292, 578], 'pelvis').joint('hair', [300, 412], 'head').joint('ribbon', [288, 404], 'head').joint('petals', WN, 'hand_n');
   const CO = (p, o = {}) => D.cloth(f, p, Object.assign({ inkW: 1.6, inkHeavy: 3.2, tex: 'weave1426', texOp: 0.35, maxShade: 10 }, o));
   const petal = (c, a, s, i, o = {}) => { const q = frame(c, a, s), col = PET[i % 5]; f.part(q([[-9, 0.6], [-3, -4.2], [5, -4.4], [10, -0.6, 1], [6, 1.6], [8, 3.4, 1], [-2, 3.2]]), { fill: col, shadow: mix(col, '#231a28', 0.6), light: mix(col, '#fff2e2', 0.5), shade: 0.4, inkW: 1.1, inkHeavy: 1.8, cast: false, hatch: false }); f.line(q([[-7, 0], [1, 0.6], [7, 0]]), 0.9, mix(col, '#231a28', 0.7), { op: 0.8 }); if (o.curl) f.flat(q([[3, -4.6], [9, 0, 1], [4, 0]]), mix(col, '#fff2e2', 0.35), { stroke: INK, sw: 0.8 }); };
   // a dead rose: a fist of curled petals on a stub
@@ -33,8 +34,8 @@ function flowerStrewer() {
 
   // =========== the back leg, kicked up behind; the sole of the slipper shows
   const legP = (s, A, B, C, wA, P) => { const R = rib([A, lerp(A, B, 0.5), B, lerp(B, C, 0.45), C], wA, 6), uk = R.near(B), q = R.at(uk), p = R.band(0, 1, 1, -1, 22); split(f, () => { f.part(p, CO(P, { maxShade: 7, tex: 'weave1426', texOp: 0.5 })); clipDraw(f, p, () => { D.plane(f, R.band(0, 1, 0.3, 1.2, 12), P.dd, 0.4); for (const [u, w] of [[uk - 0.03, 6], [uk + 0.05, 6], [0.84, 5], [0.92, 5]]) T2.fold(f, [R.on(u, 1), R.on(u + 0.02, 0), R.on(u - 0.01, -1)], w, P.c); f.stroke([R.on(uk + 0.12, -0.5), R.on(uk + 0.28, -0.56)], 3, P.l, { op: 0.6 }); }); }, [['thigh_' + s, side(q.p, mul(q.d, -1), q.w * 0.95)], ['shin_' + s, side(q.p, q.d, q.w * 0.95)]]); return R; };
-  legP('f', [278, 606], [262, 690], [200, 706], [17, 16, 13, 12, 8], D.pal('#5d545a', { d: '#3a323c', dd: '#1d1823', l: '#948890' }));
-  f.bone('foot_f'); { const q = frame([200, 706], 2.86, 1), s = q([[-6, -9], [6, -10], [12, 4], [14, 26], [16, 40], [8, 48], [-2, 44], [-6, 26], [-10, 6]]); f.part(s, D.leather(f, shoe, { inkW: 1.6, inkHeavy: 3, maxShade: 6 })); f.stroke(q([[9, 6], [11, 26], [11, 42]]), 3.2, '#8f7a68', { op: 0.8 }); f.line(q([[-8, 2], [2, 6], [12, 0]]), 3, '#8a5a66'); f.line(q([[-8, -6], [2, -2], [9, -8]]), 3, '#8a5a66'); f.stroke(q([[-8, -4], [-18, -2], [-26, 6]]), 2.6, '#8a5a66'); }
+  legP('f', [278, 606], [240, 678], [148, 650], [18, 17, 14, 14, 8.6], D.pal('#5d545a', { d: '#3a323c', dd: '#1d1823', l: '#948890' }));
+  f.bone('foot_f'); { const q = v => frame([146, 649], 3.3, 1.02)(v.map(z => [z[0], -z[1], z[2] || 0])), s = q([[-6, -9], [6, -10], [12, 4], [14, 26], [16, 40], [8, 48], [-2, 44], [-6, 26], [-10, 6]]); f.part(s, D.leather(f, shoe, { inkW: 1.6, inkHeavy: 3, maxShade: 6 })); f.stroke(q([[9, 6], [11, 26], [11, 42]]), 3.2, '#8f7a68', { op: 0.8 }); f.line(q([[-8, 2], [2, 6], [12, 0]]), 3, '#8a5a66'); f.line(q([[-8, -6], [2, -2], [9, -8]]), 3, '#8a5a66'); f.stroke(q([[-8, -4], [-18, -2], [-26, 6]]), 2.6, '#8a5a66'); }
 
   // =========== the far arm, down to the basket: sleeve, forearm, the hand shut on the handle
   D.limb2(f, SF, EF, WF, [15, 14, 11, 10, 7], skinF, ['upperarm_f', 'forearm_f']);

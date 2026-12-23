@@ -3,6 +3,7 @@
 // fills it has pushed the straw apart and drips. The far hand holds up a smoking torch of rag and rosin. Built facing right.
 'use strict';
 const { K, E, INK, T2, split, side, rnd, clipDraw, soft, rib, tidy, glow, vapour, toadstool, rope } = require('./kit_foe3');
+const GB = require('./kit_gardenB');
 const D = require('./kit_flesh3');
 const { garden } = require('./kit_garden3');
 const { add, sub, mul, lerp, rot, mix, ell, frame, Fig } = E;
@@ -10,7 +11,7 @@ const W = 640, H = 820, GY = 790;
 
 function beekeeper() {
   const f = new Fig(K.foeBase(1430, { groundY: GY, grimeY: null, shadowTint: '#241f28' })), G = garden(f, { seed: 1430, GY }), { CO, LE } = G;
-  const lin = D.pal('#9a907c', { d: '#5f585a', dd: '#302b35', l: '#d8cfb6' }), linF = D.pal('#776f64', { d: '#4a4549', dd: '#25222b', l: '#aaa18e' }), gl = D.pal('#6a4d36', { d: '#3e2c25', dd: '#1c1416', l: '#a8815a' }), glF = D.pal('#523c2c', { d: '#31241f', dd: '#161012', l: '#866647' }), trou = D.pal('#4a4039', { d: '#2b2627', dd: '#131115', l: '#85786a' }), trouF = D.pal('#373030', { d: '#211e21', dd: '#0f0e12', l: '#665c55' }), bt = D.pal('#41332a', { d: '#271f1e', dd: '#110e11', l: '#80695a' });
+  const lin = D.pal('#9a907c', { d: '#5f585a', dd: '#302b35', l: '#d8cfb6' }), linF = D.pal('#776f64', { d: '#4a4549', dd: '#25222b', l: '#aaa18e' }), gl = D.pal('#5b342b', { d: '#351f1f', dd: '#170d11', l: '#a26a52' }), glF = D.pal('#4a2c26', { d: '#2c1a1b', dd: '#140c10', l: '#855848' }), trou = D.pal('#4a4039', { d: '#2b2627', dd: '#131115', l: '#85786a' }), trouF = D.pal('#373030', { d: '#211e21', dd: '#0f0e12', l: '#665c55' }), bt = D.pal('#41332a', { d: '#271f1e', dd: '#110e11', l: '#80695a' });
   const STR = ['#5a4726', '#9a8148', '#c2aa68', '#e6d596'];
   const P = [286, 498], T = [288, 474], N = [312, 326], SN = [262, 356], EN = [262, 474], WN = [372, 560], SF = [348, 350], EF = [424, 402], WF = [470, 324];
   f.joint('pelvis', P).joint('torso', T, 'pelvis').joint('head', N, 'torso').joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n').joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f');
@@ -62,9 +63,9 @@ function beekeeper() {
     straw(q([[-50, 46]])[0], 2.4, 6, 24, 0.6); straw(q([[58, 58]])[0], 0.8, 6, 22, 0.6); straw(q([[2, -78]])[0], -1.4, 7, 22, 0.6); toadstool(f, q([[-20, -70]])[0], -0.7, 0.42, '#b5848c', { stem: 28 }); toadstool(f, q([[-30, -58]])[0], -1.1, 0.3, '#b9ae74', { stem: 26 }); }
 
   // =========== the near arm: linen to the elbow, one long gauntlet, bent round the skep with the hand under the rim
-  D.sleeve(f, SN, EN, lerp(EN, WN, 0.3), [66, 66, 60, 54, 50], lin, ['upperarm_n', 'forearm_n'], { full: 0.7 });
+  GB.elbowSleeve(f, SN, EN, lerp(EN, WN, 0.3), [33, 31, 29, 30, 27], lin, ['upperarm_n', 'forearm_n']);
   f.bone('forearm_n'); { const R = rib([lerp(EN, WN, 0.06), lerp(EN, WN, 0.5), WN], [32, 25, 17], 7), p = R.band(0, 1, 1, -1, 12); f.part(p, LE(gl, { maxShade: 14, inkHeavy: 4.4 })); clipDraw(f, p, () => { D.plane(f, R.band(0, 1, 0.25, 1.2, 8), gl.dd, 0.4); f.stroke(R.edge(0.1, 0.9, -0.5, 8), 5, gl.l, { op: 0.5 }); for (const u of [0.4, 0.54, 0.7, 0.86]) T2.fold(f, [R.on(u, -1), R.on(u + 0.05, 0), R.on(u + 0.01, 1)], 8, gl.c); }); const a = [R.on(0, 1.06), R.on(-0.02, 0.4), R.on(0, -0.4), R.on(0, -1.06)]; f.line(a, 9, INK); f.line(a, 5.6, gl.l); f.line([R.on(0.1, 0.94), R.on(0.11, 0), R.on(0.1, -0.94)], 1.6, '#d3b98c', { dash: '5 4' }); }
-  f.bone('hand_n'); D.hand(f, WN, 0.34, 74, gl, { view: 'back', spread: 0.12, curls: [0.24, 0.26, 0.3, 0.36], cdir: -1, thumb: [-0.9, 0.2], fat: 1.3, nailC: '#4a3426' });
+  f.bone('hand_n'); f.flat(frame(WN, 0.34, 1)([[-16, -20], [30, -29], [64, -24], [70, -8], [30, 0], [-10, 0]]), '#150c0e', { op: 0.65 }); D.hand(f, WN, 0.34, 74, gl, { view: 'back', spread: 0.12, curls: [0.24, 0.26, 0.3, 0.36], cdir: -1, thumb: [-0.9, 0.2], fat: 1.3, nailC: '#4a3426' });
   { const p = add(WN, [40, 20]); f.stroke([p, add(p, [2, 16]), add(p, [0, 30])], 4.4, '#c2923c', { op: 0.9 }); }
   return tidy(f);
 }

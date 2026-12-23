@@ -4,6 +4,7 @@
 // the other gathers the skirt. The hem and the wing edges have been eaten. Built facing right.
 'use strict';
 const { K, E, INK, T2, split, side, rnd, clipDraw, soft, rib, head, tidy, lens, wildEye, vapour, rope } = require('./kit_foe3');
+const GB = require('./kit_gardenB');
 const D = require('./kit_flesh3');
 const { add, sub, mul, lerp, rot, mix, ell, frame, Fig } = E;
 const W = 900, H = 820, GY = 790;
@@ -92,7 +93,9 @@ function mothWitch() {
   // =========== the near arm: a bell sleeve off the shoulder, elbow in to the side, the palm up and out
   D.limb2(f, SN, EN, WN, [27, 25, 20, 18, 13], skin, ['upperarm_n', 'forearm_n']);
   { const U = [[392, 306], [404, 290], [424, 292], [434, 312], [428, 350], [424, 384], [428, 410], [420, 440, 1], [404, 430], [394, 452, 1], [380, 434], [364, 446, 1], [366, 412], [378, 362]]; f.bone('upperarm_n'); f.part(U, CO(gown, { maxShade: 14, inkHeavy: 4.2 })); clipDraw(f, U, () => { D.plane(f, [[356, 460], [372, 380], [392, 300], [404, 300], [396, 380], [388, 460]], gown.dd, 0.5); for (const [v, w] of [[[[410, 300], [400, 370], [384, 440]], 9], [[[422, 304], [414, 370], [408, 436]], 8]]) T2.fold(f, v, w, gown.c); for (let i = 0; i < 16; i++) { const p = [rnd(f, 366, 424), rnd(f, 410, 446)]; f.stroke([p, add(p, [0, -9])], 2.4, i % 2 ? '#292530' : '#6d6070', { op: 0.55 }); } }); }
-  f.bone('hand_n'); D.hand(f, WN, -1.16, 82, skin, { view: 'palm', spread: 0.2, curls: [0.08, 0.04, 0.08, 0.16], cdir: -1, thumb: [-0.8, 0.1], nailC: '#4a4058' });
+  f.bone('hand_n'); { // the palm turned out: one hand, clear of the ruff behind it by its own shadow; the thumb lies forward, away from her
+    const F = frame([474, 342], -1.12, 1.04), sk = Object.assign({ warm: '#8f7088' }, skin); f.flat(F([[-12, -24], [36, -34], [96, -40], [104, 10], [70, 46], [20, 40], [-10, 20]]).map(p => add(p, [-3, 5])), '#15101c', { op: 0.55 });
+    GB.digits(f, F, [[-10, -11], [10, -18], [32, -20], [43, -14], [46, -2], [44, 10], [36, 17], [14, 16], [-10, 11]], [[[-10, -11], [10, -19], [32, -21], [40, -18]], [[-10, 11], [0, 14]], [[26, 18], [36, 18]]], [{ p: [[4, 8], [22, 28], [38, 38], [52, 40]], w: [9, 7.4, 5.8, 3.8], j: [0.55] }, { p: [[34, -14], [54, -25], [68, -31], [80, -33]], w: [5.6, 5.2, 4.6, 3.2] }, { p: [[40, -7], [66, -12], [82, -14], [96, -13]], w: [6, 5.6, 4.9, 3.4] }, { p: [[42, 3], [68, 4], [86, 6], [98, 10]], w: [6.1, 5.7, 5, 3.4] }, { p: [[40, 12], [62, 18], [76, 23], [87, 29]], w: [5.9, 5.4, 4.8, 3.2] }], sk, { sw: 1.4, inPalm: Fq => { f.flat(Fq([[-12, -14], [40, -22], [44, -10], [10, -6], [-12, -2]]), sk.d, { op: 0.65 }); f.flat(Fq([[2, 14], [10, -2], [26, 2], [28, 14], [14, 18]]), sk.l, { op: 0.55 }); }, creases: [[[36, 12], [22, 2], [6, 4]], [[40, -4], [28, -8], [14, -8]], [[34, -16], [30, -2], [36, 10]]] }); }
   { const p = add(WN, [18, -40]); vapour(f, [add(p, [-20, 10]), add(p, [0, -30]), add(p, [50, -60]), add(p, [110, -50]), add(p, [130, -10]), add(p, [70, 10])], { op: 0.55, k: 0.4, col: '#b9aed0' }); for (let i = 0; i < 40; i++) { const t = f.r(), z = add(p, [10 + t * 150, -20 - Math.sin(t * 3) * 30 + rnd(f, -26, 26) * (0.4 + t)]); f.flat(ell(z, rnd(f, 0.9, 2.4), rnd(f, 0.9, 2), 0, 6), i % 3 ? '#c4bccc' : '#dccb94', { op: 0.85 }); } }
   return tidy(f);
 }
