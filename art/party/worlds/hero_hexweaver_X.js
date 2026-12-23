@@ -45,7 +45,7 @@ function concept(c, seed) {
   const PB = c === 'cutwife' || c === 'bride', DS = c === 'sexton' || c === 'keener', MH = c === 'pedlar' || c === 'shardcoat' || c === 'pilgrim' || c === 'thief' || c === 'buckler' || c === 'panels';
   const CW = c === 'cutwife', BR = c === 'bride', SX = c === 'sexton', KE = c === 'keener', PD = c === 'pedlar', SC = c === 'shardcoat', PG = c === 'pilgrim', TF = c === 'thief', BK = c === 'buckler', PN = c === 'panels';
   const H = 94;
-  const rag = '#2a3226', ragL = '#3c4636', ragM = '#33302a', bone = '#cbbf9f', skin = '#c4a88a', skinS = '#6e5048', hair = '#2c2622', wax = '#2a2622';
+  const rag = '#2a3226', ragL = '#3c4636', ragM = '#33302a', bone = '#cbbf9f', skin = '#c4a88a', skinS = '#6e5048', hair = '#3a2a1e', wax = '#2a2622';
   const SKN = (o = {}) => Object.assign({ fill: skin, shadow: skinS, tex: T('mottle'), texOp: 0.45 }, o);
   const RG = (fill, o = {}) => Object.assign({ fill, tex: T('weave'), texOp: 0.5, shadow: '#10140e' }, o);
   const HC = [370, 350], hA = DS ? 0.62 : 0.55;
@@ -516,16 +516,7 @@ function concept(c, seed) {
     f.part(cl, { fill: cc, shadow: '#3a3226', maxShade: 6, inkW: 1.4, cast: false });
     X.clipDraw(f, X.P0(cl), () => { if (BK) for (const [a, b2] of [[[309, 380], [304, 410]], [[320, 389], [318, 416]], [[333, 397], [334, 420]], [[347, 400], [349, 422]]]) { f.line([a, b2], 3, '#3e3426', { op: 0.3 }); f.line([a, b2], 1.2, '#3e3426', { dash: '3 2' }); } else for (const x of [306, 313, 320, 328, 336, 344, 352, 360]) f.stroke([[x, 392 + (x - 300) * 0.2], [x - 1, 408], [x - 3, 418]], 2, '#4a4232', { op: 0.8 }); });
     f.line(cl.slice(1, 8).map(q => add(q, [0.5, 1.6])), 2, '#e0d6bc', { op: 0.8 }); f.bone('head'); }
-  const hf = B.head(f, HC, H, hA, {
-    skin, jaw: 0.96, chin: 0.04, nose: 1.24, hook: 0.9, mouth: 'smirk', squint: 0.6, browDown: 0.07, age: true, gaunt: true, glint: true, iris: '#3a4a2a',
-    hairCol: hair, noEar: true,
-    hair: BK ? [[-0.36, 0.26], [-0.47, 0.04], [-0.47, -0.26], [-0.32, -0.48], [-0.04, -0.56], [0.16, -0.48], [0.22, -0.38], [0.06, -0.4], [-0.08, -0.36], [-0.2, -0.24], [-0.28, -0.04], [-0.3, 0.22]] : [[-0.52, 0.42], [-0.62, 0.06], [-0.54, -0.28], [-0.32, -0.5], [-0.04, -0.58], [0.2, -0.5], [0.34, -0.36], [0.24, -0.3], [0.2, -0.2], [0.08, -0.3], [-0.04, -0.22], [-0.16, -0.32], [-0.24, -0.08], [-0.3, 0.2], [-0.38, 0.5]],
-    hairLines: BK ? [[[0.18, -0.44], [-0.14, -0.52], [-0.44, -0.46]], [[0.1, -0.38], [-0.2, -0.44], [-0.46, -0.42]], [[-0.3, 0.2], [-0.42, -0.06], [-0.48, -0.36]], [[-0.22, 0.12], [-0.36, -0.1], [-0.44, -0.36]], [[-0.1, -0.22], [-0.32, -0.32], [-0.46, -0.4]]] : [[[-0.46, -0.1], [-0.3, -0.34], [-0.06, -0.46]], [[-0.52, 0.2], [-0.44, -0.02], [-0.3, -0.22]], [[-0.4, 0.4], [-0.34, 0.1]]],
-  });
-  f.flat(hf([[0.2, 0.265], [0.33, 0.215], [0.34, 0.25], [0.24, 0.29]]), '#2a0e0a');
-  f.flat(hf([[0.25, 0.257], [0.27, 0.25], [0.275, 0.27], [0.255, 0.275]]), '#d8ccb0'); f.flat(hf([[0.3, 0.236], [0.32, 0.228], [0.325, 0.248], [0.305, 0.255]]), '#c8bc98');
-  f.line(hf([[0.33, 0.2], [0.36, 0.17]]), 1.1, INK, { op: 0.7 });
-  f.flat(hf(ell([0.25, 0.08], 0.02, 0.02, 0, 6)), '#4a3020');
+  const hf = require('./hex_head').drawHead(f, E, 'A', { HC, H, hA, neckOn: false, hair: BK ? 'up' : 'none' });
   if (HOOD) {
     // a ragged rag hood, slumped forward at the peak; mirror shards stitched on, catching a dim cold light
     const hood = [[0.5, -0.28, 1], [0.5, -0.46], [0.3, -0.66], [-0.06, -0.78], [-0.46, -0.68], [-0.74, -0.32], [-0.84, 0.16], [-0.76, 0.56], [-0.66, 0.84, 1], [-0.6, 0.62], [-0.5, 0.86, 1], [-0.44, 0.6], [-0.34, 0.74, 1], [-0.3, 0.44], [-0.26, 0.1], [-0.26, -0.24], [-0.1, -0.44], [0.16, -0.5], [0.34, -0.4]];
@@ -644,7 +635,7 @@ function concept(c, seed) {
       f.line([add(lerp(b0, t, 0.2), mul(n, 2)), add(lerp(b0, t, 0.8), mul(n, 1.5))], 1, GLL, { op: 0.6 }); }
     const pinAgain = () => { if (SC) return; const pa2 = -2.75 + hA * 0.3, d2 = [Math.cos(pa2), Math.sin(pa2)], q0 = add(kn, mul(d2, 10)), q1 = add(kn, mul(d2, 38)); f.part(limb(q0, q1, 3.2, 2, { steps: 4, capK: 1 }), { fill: '#8e969a', inkW: 1.1, cast: false, maxShade: 10 }); f.line([add(q0, [0, -1.2]), add(q1, [0, -1.2])], 1.1, '#eef4f6', { op: 0.9 }); };
     if (SC) f.part(ell(kn, 22, 18, hA - 0.6, 14), { fill: '#2a2620', tex: T('weave'), texOp: 0.5, shade: 0.45, inkW: 1.4 });
-    else { const Fk = frame(kn, hA - 0.5, 1); f.part(Fk([[-28, 8], [-24, -6], [-16, -14], [-6, -12], [0, -20], [12, -18], [22, -10], [28, 2], [20, 10], [24, 16], [8, 18], [-6, 14], [-18, 18]]), { fill: '#1e1914', maxShade: 6, inkW: 1.5 }); for (const q of [[[-24, 4], [-12, -8], [6, -14], [20, -6]], [[-20, 12], [-2, 6], [18, 10]], [[-14, -10], [2, -4], [14, 6]]]) f.line(Fk(q), 1.2, '#4a3e30', { op: 0.8 }); f.part(Fk([[-26, 0], [-12, -7], [6, -8], [24, -2], [23, 5], [6, -1], [-12, 0], [-25, 7]]), { fill: '#4a3e2e', maxShade: 3, inkW: 1.1, cast: false }); f.line(Fk([[-24, 2], [-10, -4], [8, -5], [22, 0]]), 1, '#7a6a52', { op: 0.7 }); f.part(Fk([[18, 2], [24, 4], [28, 14], [24, 26], [21, 30, 1], [20, 22], [21, 12], [16, 6]]), { fill: '#4a3e2e', maxShade: 3, inkW: 1, cast: false }); } // the hair wound into a knot, a narrow strip of dark cloth bound round it, its end hanging
+    else { const Fk = frame(kn, hA - 0.5, 1); f.part(Fk([[-28, 8], [-24, -6], [-16, -14], [-6, -12], [0, -20], [12, -18], [22, -10], [28, 2], [20, 10], [24, 16], [8, 18], [-6, 14], [-18, 18]]), { fill: '#402c1e', maxShade: 6, inkW: 1.5 }); for (const q of [[[-24, 4], [-12, -8], [6, -14], [20, -6]], [[-20, 12], [-2, 6], [18, 10]], [[-14, -10], [2, -4], [14, 6]]]) f.line(Fk(q), 1.2, '#4a3e30', { op: 0.8 }); f.part(Fk([[-26, 0], [-12, -7], [6, -8], [24, -2], [23, 5], [6, -1], [-12, 0], [-25, 7]]), { fill: '#4a3e2e', maxShade: 3, inkW: 1.1, cast: false }); f.line(Fk([[-24, 2], [-10, -4], [8, -5], [22, 0]]), 1, '#7a6a52', { op: 0.7 }); f.part(Fk([[18, 2], [24, 4], [28, 14], [24, 26], [21, 30, 1], [20, 22], [21, 12], [16, 6]]), { fill: '#4a3e2e', maxShade: 3, inkW: 1, cast: false }); } // the hair wound into a knot, a narrow strip of dark cloth bound round it, its end hanging
     if (!BK) for (let i = 0; i < 3; i++) f.line([add(kn, rot([-18, -8 + i * 8], hA - 0.6)), add(kn, rot([18, -4 + i * 8], hA - 0.6))], 1.2, '#0c0a08', { op: 0.7 });
     if (BK) { for (const [a2, b3] of [[[-0.36, 0.2], [-0.44, 0.42]], [[-0.3, 0.26], [-0.32, 0.46]], [[-0.4, 0.1], [-0.52, 0.3]]]) f.stroke(hf([a2, lerp(a2, b3, 0.5).map((v, i) => v + (i ? 0 : -0.03)), b3]), 1.2, hair); } // taut strands dragged up into the knot; loose hairs at the nape
     pinAgain();

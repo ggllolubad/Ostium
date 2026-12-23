@@ -373,8 +373,6 @@ function hexweaver() {
 
   // ---- matted hair falling down the back (behind everything)
   const hF = frame(HC, hA, H), hG = frame(HC, 0.2, H); // hG: the hanging hair keeps falling straight down when the head bows
-  f.bone('head');
-  f.part(hG([[-0.2, -0.5], [-0.56, -0.36], [-0.74, 0.0], [-0.8, 0.5], [-0.9, 0.9], [-0.7, 1.0], [-0.66, 0.74], [-0.52, 0.96], [-0.4, 0.7], [-0.3, 0.3]]), { fill: hair, tex: 'hatch53', texOp: 0.35 });
   // ---- far arm raised high in front, the iron pin pinched and pointed down at the poppet
   X.drawArm(f, FA, ['upperarm_f', 'forearm_f'], SKN({ fill: mix(skin, '#6a5a4e', 0.16) }));
   f.bone('forearm_f');
@@ -430,28 +428,9 @@ function hexweaver() {
   f.part([[328, 548], [356, 546], [358, 580], [330, 582]], { fill: '#3a2a1c', tex: 'mottle53', k: 0.6 }); f.flat(ell([344, 582], 9, 3, 0, 8), '#2a1a10', { op: 0.6 });
   f.line([[316, 546], [318, 562]], 1.2, '#2b2119');
   G.badge(f, [318, 562], 9, '#74777b', 0);
-  // ---- head: thrust forward and bowed over the poppet; matted hair, bone pin, crooked grin
+  // ---- head: thrust forward and bowed over the poppet; her hair drawn back into a plait that hangs plumb (bone 'plait')
   f.bone('head');
-  X.neck(f, SKN());
-  const hf = B.head(f, HC, H, hA, {
-    skin, jaw: 0.96, chin: 0.04, nose: 1.24, hook: 0.9, mouth: 'smirk', squint: 0.6, browDown: 0.07, age: true, gaunt: true, glint: true, iris: '#3a4a2a',
-    hairCol: hair, noEar: true,
-    hair: [[-0.52, 0.42], [-0.62, 0.06], [-0.54, -0.28], [-0.32, -0.5], [-0.04, -0.58], [0.2, -0.5], [0.34, -0.36], [0.24, -0.3], [0.2, -0.2], [0.08, -0.3], [-0.04, -0.22], [-0.16, -0.32], [-0.24, -0.08], [-0.3, 0.2], [-0.38, 0.5]],
-    hairLines: [[[-0.46, -0.1], [-0.3, -0.34], [-0.06, -0.46]], [[-0.52, 0.2], [-0.44, -0.02], [-0.3, -0.22]], [[-0.4, 0.4], [-0.34, 0.1]]],
-  });
-  // crooked grin: one corner hitched up, a gap where a tooth should be
-  f.flat(hf([[0.2, 0.265], [0.33, 0.215], [0.34, 0.25], [0.24, 0.29]]), '#2a0e0a');
-  f.flat(hf([[0.25, 0.257], [0.27, 0.25], [0.275, 0.27], [0.255, 0.275]]), '#d8ccb0'); f.flat(hf([[0.3, 0.236], [0.32, 0.228], [0.325, 0.248], [0.305, 0.255]]), '#c8bc98');
-  f.line(hf([[0.33, 0.2], [0.36, 0.17]]), 1.1, INK, { op: 0.7 });
-  f.flat(hf(ell([0.25, 0.08], 0.02, 0.02, 0, 6)), '#4a3020'); // wart
-  // loose locks hanging over the brow and down past the jaw
-  { const lk = (pts, w) => { const q = pts.map(v => hf([v])[0]), P = [], Q = []; q.forEach((p, i) => { const d = E.norm(sub(q[Math.min(q.length - 1, i + 1)], q[Math.max(0, i - 1)])), n = [-d[1], d[0]], h = w * (1 - i / (q.length - 1)) ** 0.8 * (i ? 1 : 0.7) / 2; P.push(add(p, mul(n, h))); Q.push(add(p, mul(n, -h))); });
-      f.part([...P, ...Q.reverse()], { fill: hair, inkW: 0.8, inkHeavy: 1.2, cast: false, hatch: false }); f.line(q.slice(0, -1).map(v => add(v, [-0.8, -0.6])), 0.9, '#6a5c50', { op: 0.7 }); };
-    // locks that have worked loose: swept off the brow, hooked behind the cheek, straggling down the nape
-    lk([[0.02, -0.4], [0.14, -0.31], [0.24, -0.22], [0.25, -0.13]], 6); lk([[-0.14, -0.34], [-0.13, -0.16], [-0.19, 0.0], [-0.17, 0.14], [-0.08, 0.22]], 6.5); lk([[-0.24, -0.2], [-0.27, 0.04], [-0.35, 0.22], [-0.33, 0.4], [-0.42, 0.52]], 9); lk([[-0.38, -0.1], [-0.42, 0.14], [-0.52, 0.3], [-0.5, 0.46], [-0.6, 0.6]], 10); }
-  f.part(hf([[-0.3, -0.3], [0.1, -0.7], [0.13, -0.66], [-0.27, -0.26]]), { fill: bone, inkW: 1 }); // bone pin through the knot
-  f.part(hf(ell([0.12, -0.7], 0.035, 0.035, 0, 8)), { fill: bone, inkW: 1 });
-  f.part(hf([[-0.5, -0.14], [-0.6, -0.1], [-0.72, 0.18], [-0.64, 0.22], [-0.58, 0.02], [-0.48, -0.04]]), { fill: rubric, inkW: 1.1, cast: false }); // rubric rag tied in the hair
+  const hf = require('./worlds/hex_head').drawHead(f, E, 'A', { HC, H, hA, rubric, late: true });
   // ---- near arm across the body, the poppet held out in the fist
   X.drawArm(f, NA, ['upperarm_n', 'forearm_n'], SKN(), 'u');
   f.bone('upperarm_n');
@@ -482,6 +461,7 @@ function hexweaver() {
     f.line([add(fl, [0, -15]), add(fl, [3, -24]), add(fl, [-1, -32])], 1, '#2a2622', { op: 0.5 }); // greasy smoke
   }
   for (let i = 0; i < 5; i++) f.flat([add(sc, [-30 + i * 12, 10]), add(sc, [-26 + i * 12, 10]), add(sc, [-27 + i * 12, 22 + (i % 2) * 12]), add(sc, [-29 + i * 12, 22 + (i % 2) * 12])], '#2e2a26'); // wax runs
+  hf.plait();   // over the shawl, behind the forearm
   X.drawArm(f, NA, ['upperarm_n', 'forearm_n'], SKN(), 'f');
   f.bone('forearm_n');
   for (const t of [0.4, 0.5, 0.6]) X.cordRound(f, NA.fo, t, 0.05);

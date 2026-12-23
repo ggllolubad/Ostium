@@ -262,7 +262,8 @@
   "still": 0.6
  },
  "dyn": {
-  "skirt": "skirt"
+  "skirt": "skirt",
+  "plait": "hang"
  },
  "idle": {
   "dur": 2.2,

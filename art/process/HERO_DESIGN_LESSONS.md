@@ -132,3 +132,5 @@ These cost the most rounds. Check for them before sending a look to review.
   `swell: true`). Straight edges meeting in a sharp V is the fault reviewers name first.
 - **A bare chest is turned with the body:** breast, arch of the ribs, hollow belly, each a plane with an edge, the far side in shade.
 - **An open coat has two fronts.** Draw the far one too: it covers the root of the far arm.
+- **Check the card-art chat's rulings before a hero is redrawn** (project memory `areas/card-art.md`, branch `cardart-workspace`): a new face or
+  mark chosen for the cards holds for the hero, the paths and the portraits too. Large hooked noses with a leer are out: they read as a caricature.

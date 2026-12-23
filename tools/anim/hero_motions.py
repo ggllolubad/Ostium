@@ -628,7 +628,7 @@ def elementalist():
 # The poppet stays where she holds it at rest so the pin lands in its chest.
 def hexweaver():
     d = common(0.7, death_arms={"upperarm_n": 20, "forearm_n": 20, "upperarm_f": 40, "forearm_f": 50})
-    d["dyn"] = {"skirt": "skirt"}
+    d["dyn"] = {"skirt": "skirt", "plait": "hang"}
     # the pin arm in screen directions (the redrawn arm of 2026-12-22 rises from its own shoulder beside the neck): wound
     # up over the crown, then driven down so the pin lands in the poppet's chest
     W = lambda up, fore, pin=40: arm("hexweaver", "f", up, fore, "pin", pin)
