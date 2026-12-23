@@ -5,6 +5,22 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 1.5 wheel_of_thrones
-figures --px 1.5 fourfold_beast
-figures --px 1.5 weigher_of_souls
+room coast_boss
+room brine_grotto
+room silence_boss
+room silence_rift
+room rime_boss
+room sky_boss
+room mire_boss
+room hive_road
+room silence_tundra
+room silence_camp
+room pyre_stake
+room baths_cistern
+room stair
+room rime_hall
+room spire_stair
+room spire_boss
+room mire_bog
+room coast_cove
+room sky_gate
