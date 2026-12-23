@@ -28,7 +28,7 @@ function whiteBear() {
     for (let i = 0; i < 6; i++) { const p = F([[-0.5 + f.r() * 1.3, 0.05 + f.r() * 0.25]])[0]; Q.floe(f, p, 9 + f.r() * 8, 9, { sw: 1.6, needles: false }); } return I; };
   // ---- a leg. r: radii at root, above the joint, joint, mid shank, wrist or heel
   const leg = (k, r, t, o = {}) => { const [A, B, C] = L[k], u = norm(sub(B, A)), v = norm(sub(C, B)), m = norm(add(u, v)), M = [cap([A, lerp(A, B, 0.5), B], [r[0], r[1], r[2]], 1), cap([B, lerp(B, C, 0.4), C], [r[2] * 0.98, r[3], r[4]], 1), ...(o.f || [])], dr = () => { const I = solid(f, M, t, Object.assign({}, ST, { soft: 46, th: TH, open: o.open, step: 6 })); fur(f, I, t, p => norm([u[0] * 0.3 - 0.12, 1]), { g: 21, len: 52, w: 14, edge: 26, quiet: 0.66, free: o.free, th: TH }); return I; };
-    const cuts = [[`leg_${k}_1`, half(B, mul(m, -1), r[2] * 0.6)], [`leg_${k}_2`, [half(B, m, r[2] * 0.6), half(C, mul(v, -1), 40)]], [`leg_${k}_3`, half(C, v, 40)]]; return share(f, o.fade ? () => Q.fade(f, o.fade[0], o.fade[1], dr) : dr, cuts); };
+    const cuts = [[`leg_${k}_1`, Q.side(B, mul(m, -1), r[2] * 1.05)], [`leg_${k}_2`, [Q.side(B, m, r[2] * 1.05), half(C, mul(v, -1), 40)]], [`leg_${k}_3`, half(C, v, 40)]]; return share(f, o.fade ? () => Q.fade(f, o.fade[0], o.fade[1], dr) : dr, cuts); };
   const tags = (list, t, tn) => list.forEach(([x, y, l, w]) => tag(f, x, y, l, w, t, { t: tn ?? 2 }));
 
   // far legs

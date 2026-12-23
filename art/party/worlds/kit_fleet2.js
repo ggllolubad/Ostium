@@ -100,7 +100,7 @@ function lead(f, x0, x1, y, h, o = {}) { const n = 26, w = x1 - x0, m = (x0 + x1
 // the outline a set of masses would have, without drawing it: to lay things under a form before it is drawn
 const outlineOf = (M, o = {}) => { const H = surface(M, o.soft ?? 14), wi = (o.within || []).map(w => typeof w === 'function' ? w : reg(w)); return contour((x, y) => wi.reduce((h, w) => Math.min(h, w(x, y)), H(x, y)), reach(M), o.step || 6)[0]; };
 // give one drawing to bones: cuts [[bone, region or list of regions]..]; joint(at, dir): the half plane on dir's side, lapping by r
-const share = split, half = (P, d, r = 10) => side(add(P, mul(norm(d), -Math.min(6, r * 0.4))), d, r);
+const share = split, half = (P, d, r = 10) => side(add(P, mul(norm(d), -Math.min(18, r * 0.4))), d, r);
 // a form that grows out of another with no edge: nothing at a, whole at b
 function fade(f, a, b, draw) { const i0 = f.out.length, v = draw(), g = f.out.splice(i0).join('\n'), id = f.id('fd'); f.defs.push(`<linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="${id}" maskUnits="userSpaceOnUse" x="-500" y="-500" width="4000" height="4000"><rect x="-500" y="-500" width="4000" height="4000" fill="url(#${id}g)"/></mask>`); f.raw(`<g mask="url(#${id})">${g}</g>`); return v; }
 
@@ -155,7 +155,7 @@ function limb(f, J, r, tones, bones, o = {}) {
   const M = [cap([A, a(0.45, o.sw?.[0] || 0), B], [r[0], r[1], r[2]], 1), cap([B, b(0.36, o.sw?.[1] || 0), C], [r[2] * 0.98, r[3], r[4]], 1)];
   if (o.cloth) { const w = r[2] * 0.2 * o.cloth, L = f.L, bent = Math.min(1, Math.abs(Math.acos(Math.max(-1, Math.min(1, u[0] * v[0] + u[1] * v[1])))) / 1.2); M.push(...folds([[[add(B, mul(add(mul(u, -1), v), r[2] * 0.62)), a(0.86, 0.2), a(0.74, -0.62)], w * 1.2, 0.9 * (0.5 + bent)], [[add(B, mul(add(mul(u, -1), v), r[2] * 0.6)), b(0.12, 0.1), b(0.2, -0.7)], w * 1.2, 0.9 * (0.5 + bent)], [[a(0.9, 0.8), a(0.66, 0.35), a(0.46, -0.5)], w, 0.8], [[b(0.14, 0.8), b(0.36, 0.3), b(0.55, -0.55)], w, 0.8], [[a(0.14, -0.8), a(0.34, -0.1), a(0.56, 0.5)], w, 0.7], [[b(0.62, 0.75), b(0.76, 0), b(0.82, -0.8)], w * 0.8, 0.7]], L)); }
   if (o.f) M.push(...o.f({ a, b, u, v }));
-  const m = norm(add(u, v)), lap = Math.max(o.lap || 0, r[2] * 0.96), cutA = half(B, mul(m, -1), lap), cutB = half(B, m, lap); let I; share(f, () => { I = solid(f, M, tones, Object.assign({ open: p => E.len(sub(p, A)) < r[0] * (o.root ?? 0.75), soft: r[2] * 0.5 }, o)); }, [[bones[0], cutA], [bones[1], cutB]]);
+  const m = norm(add(u, v)), lap = Math.max(o.lap || 0, r[2] * 1.08), cutA = side(B, mul(m, -1), lap), cutB = side(B, m, lap); let I; share(f, () => { I = solid(f, M, tones, Object.assign({ open: p => E.len(sub(p, A)) < r[0] * (o.root ?? 0.75), soft: r[2] * 0.5 }, o)); }, [[bones[0], cutA], [bones[1], cutB]]);
   return { a, b, u, v, I };
 }
 // a cuff or roll of cloth round a limb at P, across it (dir d), half width r, height h
