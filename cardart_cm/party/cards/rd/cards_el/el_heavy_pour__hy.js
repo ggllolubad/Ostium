@@ -4,7 +4,7 @@
 const P = require('../parts_el8'), { K, A, PV, M, E, E4, E5, E6, hy, f, smooth, lerp } = P;
 module.exports = (course = 'fire') => {
   const C = hy.card('el_heavy_pour', { land: [614, 330], course }), cl = M.CC[course][3], R = P.minsterRoof(C, { walk: 268 }), { walk, gap, mid } = R;
-  R.pool(course); R.gables(); R.parapet(); R.spout(446, -1, 0.92); R.spout(790, 1, 0.92);
+  R.pool(course); R.gables(); R.parapet(); R.spout(232, -1, 0.95); R.spout(940, 1, 0.95);
   const p = [440, walk - 6], k = 0.4, m = P.him8(C, null, [], { torso: -14, head: 8 }, { p, k, course, hipY: 276, dx: 6, legs: { n: -34, f: 236, fy: 62 } }, (at, s) => ({ n: { to: [at[0] - 176 * s, at[1] - 130 * s], open: true, spread: 0.5, bend: 1 }, f: { to: [at[0] + 168 * s, at[1] - 246 * s], open: true, spread: 0.5, bend: 1, len: 1.05 } }));
   const g = [mid + 8, 550], top = 356;
   P.pour8(C, course, [[gap[0] + 8, walk + 2], [gap[0] - 8, walk + 60], [gap[0] - 26, 440], [gap[0] - 46, 556]], [[gap[1] - 8, walk + 2], [gap[1] + 12, walk + 60], [gap[1] + 32, 440], [gap[1] + 54, 560]], { k: 1, seed: 6, tear: 0.6, soft: 0.02 });

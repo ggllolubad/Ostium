@@ -4,7 +4,7 @@
 // bolt is through its breast at a yard's range, its cloak still flying behind it across the moon.
 // 3D: the parapet runs behind them; the foe is in the air, its shadow on the flags under it; him at the left, bow nose-up.
 // Layers: sky, moon, roofs -> parapet, floor -> foe (far arm, body, cleaver arm) -> bolt -> him, bow3, fists.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), HX = require('../parts_hx'), G = require('../parts_pv4'), V = require('../parts_pv5'), { hy, f, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), HX = require('../parts_hx'), G = require('../parts_pv4'), V = require('../parts_pv5'), Q6 = require('../parts_pv6'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_snap_shot', { land: [780, 230] }), s = 0.86, base = { torso: -10, head: -8, thigh_f: -30, shin_f: 14, thigh_n: 18, shin_n: 22 }, o = { at: [262, 366], scale: s, lit: { dx: -5, dy: 4, rim: '#f0e2b8' } };
   const mo = [838, 176];
@@ -20,7 +20,7 @@ module.exports = () => {
   V.foeLeg(C, [960, 420], [1010, 474], [1066, 498], 98, 0.8, { rim: '#f0e2b8' }); V.foeLeg(C, [920, 440], [950, 508], [996, 548], 92, 0.84, { rim: '#f0e2b8' }); A.cloak(C, F); const M = A.cloakAt(C, F), t = A.crossings(M.outline, m0, u)[0], en = P1(t + 26), L = 176;
   { const el = [966, 236], wr = [1006, 154], ux = [-0.55, -0.835]; const c = { col: '#0a0807', rim: '#f0e2b8', op: 0.85, drop: 0 }; A.sleeve(C, [856, 222], el, wr, 0.8, { ...c, hand: null }); HX.steelCleaver(C, [wr[0] - 2, wr[1] - 8], ux, 1, 0.9, {}); A.gripFist(C, [wr[0] + 4, wr[1] + 2], ux, 0.8, c); }
   A.streak(C, P1(4), P1(t - 40), 20, { lines: 4 });
-  G.bite(C, P1(t + 14), u, 0.95, [[2, 60, 4], [-8, 28, 2.8]]); A.bolt(C, P1(t + 26 + 66), u, L, { w: 14, keep: [65, L + 9], vane: '#f0e4c0' });
+  Q6.stuck(C, P1(t + 50), u, { L, out: 124, w: 14, k: 1, runs: [[2, 60, 4], [9, 28, 2.8]] });
   void en; R0.put();
   return C.svg();
 };

@@ -1,20 +1,25 @@
 'use strict';
-// Cleansing Flame (pv-b1, 2026-12-22). A vestry at night. A great church candle burns in a brass dish on the table. The Hexweaver holds her own wrist out over it -> the flame licks round it and the black hex-mark on her skin blisters and lifts off in burning flakes -> the Pursuivant steadies the dish by its ring and watches it go.
-// Nobody holds her. Anchor: the flame at the wrist. Layers: vestry -> him, her -> table -> dish, candle -> her arm, mark, flakes -> his fist on the ring.
-const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), { hy, f, smooth, INK } = K;
+// Cleansing Flame (pv-b1; new picture HX2, 2026-12-22). A vestry at night. A great church candle burns in a brass dish on the table. The Hexweaver has come in hurt from the fight, her sleeve torn open and bloody; she lays her arm on the table beside the candle -> the flame leans to her and draws the curse out through that wound in black strands and dry flakes, which burn up in it -> the Pursuivant steadies the dish by its ring and watches it go.
+// Nobody holds her; the fire never touches her. Anchor: the flame. Layers: vestry -> him, her -> table -> dish, candle -> her arm, hand -> wound -> strands -> his fist on the ring.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), H = require('../parts_hx3'), J = require('../parts_hx4'), E6 = require('../parts_el6'), HT = require('../parts_hxt'), Z = require('../parts_pv3'), N = require('../parts_hxu'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('pv_cleansing_flame', { land: [560, 300] }), lit = '#ffd08a'; Z.vestry(C); PV.halo(C, [545, 380], 420, 0.8, '#ffb858');
-  const R = Z.him(C, { torso: 14, head: 12 }, { at: [884, 548], scale: 1.06, mirror: true }, { n: [728, 528], f: [812, 440] }, { lit, dx: -5 }); R.put();
-  const hw = { at: [300, 474], scale: 1.24, hide: ['pin', 'poppet'] }, H = U.fit(C, 'hexweaver', { torso: 2, head: 8 }, hw, { n: [540, 338], f: [392, 440] }); K.lit(C, () => H.draw(), { dx: 5, dy: 4, rim: lit });
+  const C = hy.card('pv_cleansing_flame', { land: [560, 330] }), lit = '#ffd08a', sk = J.SK || '#b8967a'; Z.vestry(C); PV.halo(C, [590, 380], 420, 0.8, '#ffb858');
+  const R = Z.him(C, { torso: 14, head: 12 }, { at: [906, 548], scale: 1.06, mirror: true }, { n: [752, 528], f: [834, 440] }, { lit, dx: -5 }); R.put();
+  const s = 1.36, hw = { at: [250, 506], scale: s, hide: ['pin', 'poppet', 'upperarm_n', 'forearm_n', 'hand_n', 'upperarm_f', 'forearm_f', 'hand_f'] }, G = U.fit(C, 'hexweaver', { torso: 4, head: 10 }, hw, {}); J.litClean(C, G, { dx: 5, dy: 4, rim: lit });
   X.tableTop(C, 500, 660);
-  const cd = Z.dishCandle(C, [560, 542], 108, 64, { glow: 130 });
-  // the flame, tall behind her wrist, then her arm over it, then the licks that come up round the front
-  PV.flames(C, [{ b: [548, 420], a: -92, L: 178, w: 46, s: 8, ph: 1 }, { b: [566, 422], a: -84, L: 140, w: 34, s: 8, ph: 3 }, { b: [534, 420], a: -99, L: 120, w: 30, s: 6, ph: 5 }], { glow: 0.3 });
-  K.lit(C, () => H.top(['forearm_n', 'hand_n']), { dx: 5, dy: 4, rim: lit });
-  Z.hexBurn(C, [512, 338], [410, 336], 17, { seed: 5, rise: 190, drift: -26 });
-  PV.flames(C, [{ b: [552, 424], a: -94, L: 104, w: 34, s: 5, ph: 2 }, { b: [530, 384], a: -100, L: 62, w: 17, s: 4, ph: 4 }, { b: [572, 390], a: -80, L: 70, w: 18, s: 4, ph: 1 }], { glow: 0 });
+  Z.dishCandle(C, [590, 542], 108, 64, { glow: 130 });
+  // her arm laid along the table, well clear of the candle
+  const sh = G.J('upperarm_n'), el = [sh[0] + 50, sh[1] + 150], wr = [el[0] + 96, 526], arm = HT.bareArm(C, G, s, sh, el, wr, { sleeve: 0.66, seed: 7 }), q = arm.at;
+  C.raw(`<ellipse cx="${wr[0]}" cy="546" rx="120" ry="9" fill="#000" opacity="0.6" filter="url(#soft)"/>`);
+  J.litClean(C, { draw() { arm.put(); N.shawlCap(C, sh, el, s, { cap: 0 }); } }, { dx: 4, dy: 3, rim: lit });
+  J.plain(C, () => E6.hand6(C, wr, 10, 0.52, { sk, light: 0, side: 1, fg: { thumb: { d: -26, b: [16] }, index: { d: -4, b: [8, 10] }, middle: { d: 1, b: [8, 10] }, ring: { d: 6, b: [6, 10] }, little: { d: 13, b: [4, 8] } } }).draw()); J.wristRag2(C, wr, 16, 17);
+  const w0 = q(0.36, 0.05); HT.soaked(C, w0, 28, 5); N.ragWound(C, w0, 74, 27, 13, 6);
+  N.unevenRun(C, [q(0.48, 0.2), q(0.62, 0.42), q(0.76, 0.3), q(0.9, 0.66)], [[0, 6], [0.4, 4], [0.8, 7], [1, 3]], 3);
+  // the flame leans to it
+  PV.flames(C, [{ b: [578, 420], a: -100, L: 176, w: 46, s: 8, ph: 1 }, { b: [596, 422], a: -90, L: 140, w: 34, s: 8, ph: 3 }, { b: [564, 420], a: -112, L: 116, w: 30, s: 6, ph: 5 }], { glow: 0.3 });
+  N.drawnOut(C, [w0[0] + 4, w0[1]], [566, 344], [[w0[0] + 74, w0[1] + 18], [w0[0] + 160, w0[1] - 4], [510, 336]], { n: 7, sa: 20, w: 8, flakes: 20 });
+  PV.flames(C, [{ b: [582, 424], a: -98, L: 104, w: 34, s: 5, ph: 2 }, { b: [556, 372], a: -120, L: 58, w: 17, s: 4, ph: 4 }], { glow: 0 });
   // his forearm lies over the table's edge
-  { const id = 'tc' + C.id_(); C.def(`<clipPath id="${id}"><rect x="600" y="498" width="400" height="130"/></clipPath>`); C.raw(`<g clip-path="url(#${id})">`); R.over(['forearm_n', 'hand_n']); C.raw('</g>'); }
-  PV.log('cf', JSON.stringify(cd) + ' ' + ['upperarm_n', 'forearm_n', 'hand_n'].map(b => H.J(b).map(Math.round)));
+  { const id = 'tc' + C.id_(); C.def(`<clipPath id="${id}"><rect x="620" y="498" width="400" height="130"/></clipPath>`); C.raw(`<g clip-path="url(#${id})">`); R.over(['forearm_n', 'hand_n']); C.raw('</g>'); }
   return C.svg();
 };

@@ -12,7 +12,7 @@ module.exports = () => {
   C.raw(`<path d="${smooth([[-0.3, -0.94], [0.0, -1.03], [0.42, -0.99], [0.68, -0.8], [0.5, -0.72], [0.34, -0.8], [0.12, -0.82], [-0.12, -0.83]].map(p => Q(...p)), true, 0.9)}" fill="#a01c12" stroke="#2c0403" stroke-width="3.5"/>`); C.raw(`<path d="${smooth([[-0.1, -0.93], [0.2, -0.95], [0.5, -0.85]].map(p => Q(...p)), false)}" stroke="#ff9a80" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.8"/>`);
   for (const [z, w, k] of [[[[0.26, -0.86], [0.3, -0.6], [0.26, -0.34], [0.32, 0.0]], 9, 1], [[[-0.02, -0.9], [-0.2, -0.56], [-0.28, -0.1], [-0.24, 0.3]], 7, 2], [[[0.6, -0.78], [0.96, -0.5], [1.4, -0.3], [1.52, 0.1], [1.5, 0.5], [1.52, 0.72]], 7, 3], [[[0.46, -0.8], [0.6, -0.5]], 6, 4]]) H.bloodRun(C, z.map(p => Q(...p)), w, k);
   J.plain(C, () => E6.hand6(C, fw, -12, 0.62, { sk, light: 0, side: -1, fg: { thumb: { d: -40, b: [-18], w: 32 }, index: { d: -2, b: [14, 18] }, middle: { d: 8, b: [14, 18] }, ring: { d: 17, b: [12, 18] }, little: { d: 26, b: [12, 16] } } }).draw());
-  J.litClean(C, { draw() { arm.put(); } }, { dx: 3, dy: 3, rim: lit });
+  J.litClean(C, { draw() { arm.put(); N.shawlCap(C, sh, el, s, { cap: 0 }); } }, { dx: 3, dy: 3, rim: lit });
   N.armMend(C, q, { col: '#b09e8c' });
   let h; J.plain(C, () => { h = E6.hand6(C, wr, 2, 0.6, { sk, light: 0, side: 1, fg: { thumb: { d: -28, b: [20] }, index: { d: 0, b: [22, 24] }, middle: { d: 8, b: [24, 26] }, ring: { d: 16, b: [26, 26] }, little: { d: 26, b: [26, 24] } } }); h.draw(); });
   const w0 = q(0.32, 0.0); Z.soaked(C, w0, 36, 7); N.ragWound(C, w0, 28, 34, 16, 11);

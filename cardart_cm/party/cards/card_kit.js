@@ -439,7 +439,9 @@ function hero(mod, key, pose = {}, list = 'heroes', o = {}) {
   if (J.plait && pose.plait === undefined) pose = Object.assign({}, pose, { plait: -((pose.pelvis || 0) + (pose.torso || 0) + (pose.head || 0) + (pose.lean || 0)) });
   const chain = b => { const c = []; while (b && J[b]) { c.push(b); b = J[b].parent; } return c.reverse(); };
   let body = '';
-  for (const run of f.runs()) {
+  const RS = f.runs(), farCap = key === 'duelist' && Math.abs(pose.upperarm_f || 0) > 22 ? RS.findIndex((r, i) => r.bone === 'torso' && i && RS[i - 1].bone === 'forearm_f') : -1;   // the Duelist's far shoulder is a piece of the doublet drawn over the root of his RAISED arm: with the arm anywhere else it stands up as a stub
+  for (const run of RS) {
+    if (run === RS[farCap]) continue;
     if ((o.hide || []).includes(run.bone)) continue;
     if (o.only && !o.only.includes(run.bone)) continue;
     const ops = run.bone === 'root' || !J[run.bone] ? [] : chain(run.bone).filter(b => pose[b]).map(b => `rotate(${pose[b]} ${J[b].pivot[0]} ${J[b].pivot[1]})`);

@@ -12,10 +12,11 @@ module.exports = () => {
   G.armedBehind(C, [986, 330], [1052, 262], [1016, 158], 0.72, -138, { rim: '#b8c6d8', side: 1 }); A.cloak(C, { spine: [[1004, 576], [1000, 500], [990, 410], [974, 336], [950, 288]], k: 0.72, face: -1, head: 8, L: [760, 120], lit: '#cfdcec', eyes: 'slit', seed: 6, glow: 0.3, wind: 0.35, near: { el: [940, 440], wr: [896, 404], hand: 'open' } });
   const R0 = G.bowman(C, base, o, { deg: 12, hold: [160, 300], over: false, gf: 2.2, state: 'loaded', cant: 42, span: 1.15, vane: '#f0e4c0' });
   { const a = R0.J('foot_f'), b = R0.J('foot_n'); for (const q of [a, b]) C.raw(`<ellipse cx="${f(q[0] + 8)}" cy="${f(Math.max(a[1], b[1]) + 12)}" rx="46" ry="8" fill="#10141c" opacity="0.6" filter="url(#soft)"/>`); }
+  C.raw('<path d="M300,330L384,352L318,412L306,400Z" fill="#20252b"/>');   // one dark pine behind the bow's lower half, no scraps of sky in it
   R0.put();
-  const Bw = hy.heroProbe(C, 'bulwark', { thigh_f: -30, shin_f: 12, thigh_n: 24, shin_n: 6, torso: 8 }, { at: [664, 386], scale: 0.65 });
+  const Bw = hy.heroProbe(C, 'bulwark', { thigh_f: -30, shin_f: 12, thigh_n: 24, shin_n: 6, torso: 8, upperarm_n: -22, forearm_n: 6 }, { at: [664, 386], scale: 0.65, hide: ['mace'] });
   { const a = Bw.J ? 0 : 0; C.raw(`<ellipse cx="674" cy="570" rx="120" ry="13" fill="#10141c" opacity="0.6" filter="url(#soft)"/>`); }
-  Bw.draw(); C.raw('<path d="M731,345L739,337L744.5,344L743,366L740,391L732,384L734,378L730,370L729,361Z" fill="#222a38"/>');   // the wood shows in the gap between knight and door
+  Bw.draw(); C.raw('<path d="M728,360L741.5,356L741,374L738.5,394L729,384L731,377Z" fill="#20252b"/>');
   A.snowFall(C, 90, 7);
   return C.svg();
 };

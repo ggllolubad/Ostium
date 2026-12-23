@@ -5,7 +5,7 @@ const K = require('../r2kit'), F8 = require('../parts_fix8'), F5 = require('../p
 module.exports = () => {
   const C = hy.card('du_deep_cut', { land: [740, 300] }), L = [560, 90], lit = '#ffdca0'; F6.hayStubble(C);
   const c0 = [366, 196], g = [446, 226], a = -27, l = 392, tip = [g[0] + Math.cos(a * U.D2) * l, g[1] + Math.sin(a * U.D2) * l], rr = Math.hypot(tip[0] - c0[0], tip[1] - c0[1]); F6.swing(C, c0, rr, 44, U.ang(c0, tip), 17);
-  const M = Y.foe(C, [[838, 584], [844, 476], [860, 376], [884, 288], [902, 236]], 0.92, -1, { L, lit, eyes: 'wide', seed: 5, head: -14, rimW: 4, glow: 0.12, wind: 0.2 });
+  const M = Y.foe(C, [[826, 670], [836, 516], [858, 376], [884, 270], [900, 212]], 0.84, -1, { L, lit, eyes: 'wide', seed: 5, head: -14, rimW: 4, glow: 0.12, wind: 0.2 });
   F6.noGlow(C, () => M.cleaver([908, 330], [982, 372], [1026, 306], -62, 1, 1.05)); M.arm([864, 334], [782, 372], [736, 306], 'open', true);
   F6.veinCut(C, [892, 346], [792, 502], 11, { runs: [[0.24, 74, 5.6], [0.46, 104, 6.6], [0.74, 48, 4.4]], seed: 4 });
   const R = U.fit(C, 'duelist', { torso: 10, head: -4, cape: 40, sash: 26 }, { at: [330, 344], scale: 1.0, hide: ['rapier'] }, { n: g, f: [190, 290], feet: { n: [410, 568], f: [236, 572] }, aimF: 140 }); U.feetShadow(C, [420, 246], 596);

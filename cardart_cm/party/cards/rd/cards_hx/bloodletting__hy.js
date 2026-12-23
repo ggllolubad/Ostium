@@ -13,8 +13,8 @@ module.exports = () => {
   N.eyesBelow(C, [cx - 6, cy + 24], 1);
   { const id = 'ps' + C.id_(); C.def(`<clipPath id="${id}"><path d="M0,0H1120V${cy - 4}H0Z ${N.S(b.arc(0.8, 0, 350, 3), 1)}"/></clipPath>`); C.raw(`<g clip-path="url(#${id})">`); N.pactSheet(C, [[cx + 46, cy - 190], [cx + 160, cy - 176], [cx + 126, cy + 8], [cx + 28, cy - 2]]); C.raw('</g>'); }
   J.plain(C, () => E6.hand6(C, fw, 28, 0.5, { sk, light: 0, side: 1, fg: { thumb: { d: -30, b: [20] }, index: { d: 0, b: [30, 24] }, middle: { d: 6, b: [30, 24] }, ring: { d: 12, b: [30, 22] }, little: { d: 20, b: [26, 20] } } }).draw());
-  J.litClean(C, { draw() { arm.put(); } }, { dx: -2, dy: 3, rim: lit });
-  N.armMend(C, q, { col: '#b89c80' });
+  J.litClean(C, { draw() { arm.put(); N.shawlCap(C, sh, el, s, { cap: 0 }); } }, { dx: -2, dy: 3, rim: lit });
+  N.armMend(C, q, { col: '#b89c80', o: -0.9, R: 14 });
   let h; J.plain(C, () => { h = E6.hand6(C, wr, 14, 0.62, { sk, light: 0, side: 1, fg: { thumb: { d: -26, b: [14] }, index: { d: -2, b: [26, 26] }, middle: { d: 6, b: [28, 28] }, ring: { d: 14, b: [30, 28] }, little: { d: 24, b: [28, 26] } } }); h.draw(); });
   // the wound: ragged, torn at the shoulder, the claw that made it broken off in it; its blood finds its own way down over the back of the hand and in
   const w0 = q(0.34, -0.02); Z.soaked(C, w0, 34, 5); N.ragWound(C, w0, 64, 32, 15, 6); N.talon(C, [w0[0] - 3, w0[1] + 2], 188, 56);
@@ -25,5 +25,5 @@ module.exports = () => {
   N.unevenRun(C, [h.P(30, 14), h.P(62, 24), h.P(96, 20), h.P(124, 26), h.P(142, 42), h.tips[3]], [[0, 3], [0.5, 5], [1, 4]], 9);
   { const b1 = q(1.0, 0.94); Z.trickle(C, [[b1[0], b1[1] - 3], [b1[0] + 1, b1[1] + 9], [b1[0] - 1, b1[1] + 22]], 6, 50, { bead: true }); H.bloodDrop(C, [b1[0], b1[1] + 52], 4); }
   for (const i of [2, 3]) { const t = h.tips[i]; Z.trickle(C, [[t[0], t[1] - 4], [t[0] + 1, t[1] + 8], [t[0], t[1] + 17]], 5.4, 20 + i, { bead: true }); }
-  return C.svg();
+  PV.flipCard(C); return C.svg();
 };
