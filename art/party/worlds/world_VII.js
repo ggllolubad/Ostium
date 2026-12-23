@@ -1617,13 +1617,13 @@ sailor([770, 1260], 0.4, 1.25, 0.6, 0); sailor([950, 1200], -0.8, 1.1, 0.55, 1);
 
 module.exports = {
   heroes: [
-    { key: 'leviathan_in_the_ice', name: 'The Leviathan in the Ice', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: leviathan },
-    { key: 'frost_selkie', name: 'Frost Selkie', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: frostSelkie },
-    { key: 'ice_wed_captain', name: 'The Ice-Wed Captain', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: iceWedCaptain },
+    { key: 'leviathan_in_the_ice', name: 'The Leviathan in the Ice', tier: 'ruler', w: 1800, h: TIERS.ruler[1], flip: true, build: require('./leviathan_ice').leviathan },
+    { key: 'frost_selkie', name: 'Frost Selkie', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: require('./frost_selkie').selkie },
+    { key: 'ice_wed_captain', name: 'The Ice-Wed Captain', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: require('./icewed_captain').captain },
     { key: 'rime_gulls', name: 'Rime Gulls', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: require('./rime_gulls').rimeGulls },
-    { key: 'ice_eel', name: 'Ice Eel', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: iceEel },
+    { key: 'ice_eel', name: 'Ice Eel', tier: 'large', w: 1000, h: TIERS.large[1], flip: true, build: require('./ice_eel').iceEel },
     { key: 'walrus_brute', name: 'Walrus Brute', tier: 'large', w: 1200, h: TIERS.large[1], flip: true, build: require('./walrus_brute').walrus },
-    { key: 'frozen_whaler', name: 'Frozen Whaler', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: frozenWhaler },
-    { key: 'drowned_deckhand', name: 'Drowned Deckhand', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: drownedDeckhand },
+    { key: 'frozen_whaler', name: 'Frozen Whaler', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./frozen_whaler').whaler },
+    { key: 'drowned_deckhand', name: 'Drowned Deckhand', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./deck_hand').deckHand },
   ],
 };
