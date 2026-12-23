@@ -1,0 +1,48 @@
+figure	world	tier	form	material	construction	detail	character	finish	cap	grade	fault
+siren	drowned	foe	0	0	0	+1	+1	0		A-	Near shoulder is a pale ball set on the trunk; carry the neck muscle over it and shade its underside
+lamprey	drowned	foe	0	+1	0	+1	+1	0		A-	The torn leg takes a moment to read: knee, breeches and drawers are bands of one width; swell the thigh and calf
+mother_of_brine	drowned	boss	-1	0	0	+2	+1	0		B+	Both sleeves are scallop shells clapped on the shoulders, and the near forearm comes out of one with no upper arm; hang wet cloth from a real arm. Hair locks are one curl repeated
+pearl_diver	drowned	elite	+1	0	0	+1	+1	0		A-	Pearls on back and shoulder are all one round size like rivets; set them in torn skin, some half sunk
+crab	drowned	foe	0	+1	0	+2	+2	0		A-	Lower shell runs under the hull as one flat red belt; break it behind the legs. Far claw is a plain wedge
+ossuary_grub	crypt	foe	+1	+1	0	+1	+1	0		A-	Seven skulls are three-quarter copies of one; break two and turn one face down
+undercroft_bats	crypt	foe	+1	0	0	+1	+1	0		A-	Small bat at the top left shows one wing only and reads as torn; show the far wing's edge
+old_sexton	crypt	foe	0	0	0	+2	+1	0		A-	Lantern stands on the rat's head and covers its ear; lift the arm or move the rat back a hand's width
+votive_lamp	crypt	foe	0	0	0	+2	+1	0		A-	Lower jaw hangs clear of the skull with only a peg; let wax strings hold it
+mead_bearer	rime	foe	0	0	-1	+1	+1	0		B+	Three pale hands' worth of fingers lie along the horn: near fist shuts in front of the tip and holds nothing, far fingers come up from below. One hand under the bell, one round the tip, a dark gap between
+rime_thrall	rime	foe	0	+1	0	+2	+1	0		A-	Head is so black that face and hood edge merge at fight size; warm the cheek from the crack beside it
+magma_hound	rime	foe	+1	-1	0	+1	+1	0		B+	Orange star pattern along the belly and knees reads as dry leaves stuck on; make it cracks that follow ribs and joints
+salamander	foundry	foe	0	+1	0	+1	+1	0		A-	It carries its own stone slab, which stands on top of the room's floor in a fight; thin it to a scorched plate or let it go
+spark_swarm	foundry	foe	0	+1	0	+1	+1	0		A-	One iron ball, not a swarm; let more pieces break off the open side so the swarm is seen leaving it
+shock_eel	coast	foe	+1	+1	0	+1	+1	0		A-	Yellow lamps down the flank are one even comb; swell some, put some out
+storm_petrels	coast	foe	0	0	0	+1	0	0		B+	The flock's wings cross into one black hedge, and no bird can be followed from wing to wing; pull two birds clear and put a light edge between those that overlap
+stilt_hall	mire	boss	0	0	0	+2	+2	0	B repeat	B	Every villager is one red-haired shouting profile, five times, two of them side by side at the door; give an old woman, a bald man, a face from the front, a closed mouth
+recording_angel	sky	elite	0	0	0	+2	+2	0		A-	Writing hand, quill foot and a drawn eye meet in one spot; move the eye and darken the page behind the fingers
+thunder_whale	coast	boss	+1	0	0	+2	+1	0		A-	Near water is a raised lip with an edge that stops at the right; let the last wave run out into streaks
+green_lion	garden	boss	0	+2	0	+2	+1	0		B+	Head reads as a bear: long round muzzle, black button nose, mane as separate tufts behind the ears. Shorten the muzzle, split the nose, bring the mane round the jaw
+cold_star	silence	boss	0	0	0	+1	+2	0		B+	The two hooded people look like open mouths: a black hole ringed with white spikes. Show a chin or a cheek in the hood and make the fur soft and uneven
+best_families	baths	boss	0	0	-1	+2	+2	0		B+	A brown arm with a grey stump for a sleeve sticks out of the heap at the right and belongs to nobody (and should not be the one dark arm that serves them): give it a body in the same skin or take it out. Hands at the foot pile into one pink row
+root_horror	garden	foe	0	+1	0	+1	+1	0		A-	Mouth is an even wheel of one tooth; vary length, break some, let the lip fold over at one side
+blight_snails	garden	foe	0	0	0	+2	+1	0		A-	Eye stalks end in round knobs like pins; taper them. Two shells still carry the same spiral
+fungal_husk	garden	foe	0	0	0	+2	+1	0		B+	Round black hole with a pale rim in the apron stares like an eye below the trowel; make it a long rent with threads. Near glove and trowel handle merge
+ky_fenn	abbey	keeper	0	0	0	+2	+1	0		A-	Thumb, fur cuff and page edge still run together under the ledger
+ky_fenn_counter	abbey	keeper	0	0	0	+1	+1	0		A-	Near forearm lies straight and flat out of the cuff; bend the wrist
+ky_hild	abbey	keeper	+1	0	0	+2	+2	0		A-	Far elbow is hidden by the apron edge, so the tongs arm looks short; show its point
+ky_hild_room	abbey	keeper	+1	0	0	+2	+2	0		A-	Far elbow is hidden by the apron edge, so the tongs arm looks short; show its point
+ky_godric	abbey	keeper	0	+1	0	+2	+2	0		A-	Knitted shawl crosses into a grey X with the sleeve; darken the sleeve under it
+ky_godric_room	abbey	keeper	0	+1	0	+2	+2	0		A-	Knitted shawl crosses into a grey X with the sleeve; darken the sleeve under it
+ky_ide	abbey	keeper	0	0	0	+2	+2	0		A-	Veil is still a straight plank down her back; let it catch on the elbow
+ky_ide_room	abbey	keeper	0	0	0	+2	+2	0		A-	Veil is still a straight plank down her back; let it catch on the elbow
+ky_wenna	abbey	keeper	+1	0	0	+2	+1	0		A-	Both arms are one drawing set side by side; turn the far hand to its work
+ky_wenna_room	abbey	keeper	+1	0	0	+2	+1	0		A-	Both arms are one drawing set side by side; turn the far hand to its work
+ky_hosteller	abbey	keeper	0	0	-1	+1	0	0		B+	UNCHANGED SINCE ROUND TWO. No ring between fist and lantern, and the other hand is a tangle over the splint
+ky_hosteller_room	abbey	keeper	0	0	-1	+1	0	0		B+	UNCHANGED SINCE ROUND TWO. No ring between fist and lantern, and the other hand is a tangle over the splint
+folk_beggar	abbey	folk	0	0	0	+1	+1	0		A-	Near leg is bare and straight as a post; give the knee and calf
+folk_crone	abbey	folk	0	0	0	+1	+1	0		A-	Hands on the stick are one pale lump; separate the fingers of the upper one
+folk_kneeler	abbey	folk	0	0	0	+1	+1	0		A-	Skirt shows no knee pressing forward; one fold pulled tight from the hip would do it
+folk_novice	abbey	folk	0	0	0	+1	+1	0		A-	Both fists are one drawing mirrored on the yoke, and the shins are straight pegs
+folk_pilgrim	abbey	folk	0	0	0	+1	0	0		A-	Legs are two equal wrapped posts side by side; put weight on one
+folk_porter	abbey	folk	+1	0	0	+1	+1	0		A-	Hand on the sack is cut off by the cap; show its fingers gripping the cloth
+folk_sweeper	abbey	folk	0	0	0	+1	0	0		A-	Upper arm and robe are one tone, so the sweep of the arm is lost
+folk_digger	abbey	folk	-1	-1	-1	0	0	-1		B-	UNCHANGED SINCE ROUND TWO, the old drawing: spade hangs above the ground, legs two pipes
+folk_wounded	abbey	folk	-1	-1	0	0	+1	-1		B-	UNCHANGED SINCE ROUND TWO, the old drawing: blanket a loaf with no knees or feet
+elementalist__accumulator	hero	hero	0	+1	0	+2	+1	0		A-	Lower hand comes from behind the gold bands with no forearm seen; show a wrist's length of it

@@ -1,5 +1,5 @@
 room	form	material	construction	detail	character	finish	cap	grade	fault
-abbey/smithy	+1	+1	0	+2	+1	+1		A-	ANCHOR: yes, for rooms. Black oval on the floor right of the anvil has nothing above it and reads as a hole; two blades behind the mail stand read as its legs
+abbey/smithy	+1	+1	0	+2	+1	+1		A-	ANCHOR: yes, for rooms. (Corrected in round three: the black oval on the floor is Hild's own shadow, she is drawn over the room live. Not a fault, leave it.) Two blades behind the mail stand read as its legs
 abbey/almonry	+1	0	0	+2	+1	0		B+	Everything is new and evenly lit: hams are smooth gourds, bottles shine alike, plaster is clean. Dirty the wall behind the shelves, cut one ham, let the far corners go dark
 abbey/church	0	+1	0	+1	+1	0		B+	The crypt arch is filled by a brown shape that reads as a boulder, so the way down is not seen; show steps going into the dark. The chandelier's ring cuts the glass saints off at the head
 panels/smithy	+1	+1	0	+2	+1	+1		A-	ANCHOR: yes, for panels. The hide at the left is a flat brown sheet; let its edge curl and catch the fire

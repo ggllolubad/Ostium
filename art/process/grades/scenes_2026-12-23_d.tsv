@@ -1,0 +1,15 @@
+room	form	material	construction	detail	character	finish	cap	grade	fault
+fight/belfry	+1	+1	0	+2	+2	-2	D broken picture	D	RENDER FAULT, not the drawing (which is A-): a net of thin black squares lies over beams, bell, wheel, ropes and window panes. It is the rooms_fast.py fault rooms1 fixed at 03:05, and this picture is from before that: render it again
+fight/throne	+1	+1	0	+1	+1	0		B+	One antler of coral is stamped seven times; the right edge of the apse is a hard white upright line; barrel in the middle of the steps is the brightest-shaped thing and says nothing
+fight/foundry_floor	+1	+1	0	+2	+2	+1		A-	ANCHOR for fight rooms: yes. Real depth, one hot light against one cold, rain where the roof is gone, fighters stand clear in play. Flames are cut-out tongues with no glow on the bricks behind; far hammers are plain pale blocks
+abbey/church	0	+1	0	+1	+1	0		B+	UNCHANGED SINCE ROUND TWO (same file). Crypt arch is still filled by a brown boulder shape; show steps down into the dark
+abbey/infirmarium	+1	0	0	+2	+1	0		B+	Whole room is one warm brown at one brightness and the plaster is clean; let the brazier and lamp own the middle and the beds at the ends go dark
+abbey/scriptorium	+1	0	0	+2	+1	0		B+	Clean gold wall blocks are the brightest and largest thing and beat the books; darken and soot them above head height
+abbey/cellarium	+1	0	0	+1	+1	0		B+	Cat on the right barrel is made of wood grain; the passage at the back is closed by a smooth lit dome. Give the cat fur and the passage a floor going away
+abbey/sacristy	+1	0	0	+2	+1	0		B+	Vestments hang as stiff padded boards with one ribbed weave, and Christ on the cross is a jointed doll; brick blocks are huge and clean
+screens/field_camp	+1	0	0	+2	+1	0		B+	Sleeper at the left cannot be read (red lumps, then two boots); ground is one dimple pattern; ruled slant lines cover sky and moon
+screens/crypt_offer	+1	0	0	+1	+1	0		A-	Ruled slant shading lies over the dark stones all at one angle and ignores their faces; the near right wall is blotched yellow
+icons/gear_flasks_runes	+1	+1	0	+2	+1	0		A-	Iron and thorn runes are one sign told apart by colour only; the gear no longer repeats. Six long weapons all lie on the same slant
+icons/status_and_stops	+1	+1	0	+1	+1	0		A-	Armor and vulnerable fill the same shield-like outline at 24 px; dodge is a cloak nobody wears and needs a second look
+icons/supplies_injuries_trinkets	+1	+1	0	+1	+1	0		A-	Thrift, salt pouch and the unknown relic are three brown sacks; change one outline. Tough is a tied heart that reads as meat
+map/marks	+1	0	0	+1	+1	0		A-	Stain is a soft purple airbrush blot beside clean ink; draw its edge with the pen. Unknown cloud is still bare
