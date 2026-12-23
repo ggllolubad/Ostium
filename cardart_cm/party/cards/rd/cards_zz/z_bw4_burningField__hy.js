@@ -1,0 +1,1 @@
+'use strict'; const { hy } = require('../r2kit'); module.exports = () => { const C = hy.card('bm_thrust', { land: [600, 260] }); require('../parts_bw4').burningField(C, {}); C.raw('<text x="20" y="60" font-size="50" fill="#fff" stroke="#000" stroke-width="2">bw4.burningField</text>'); return C.svg(); };

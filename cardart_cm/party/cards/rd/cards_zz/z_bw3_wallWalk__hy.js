@@ -1,0 +1,1 @@
+'use strict'; const { hy } = require('../r2kit'); module.exports = () => { const C = hy.card('bm_thrust', { land: [600, 260] }); require('../parts_bw3').wallWalk(C, {}); C.raw('<text x="20" y="60" font-size="50" fill="#fff" stroke="#000" stroke-width="2">bw3.wallWalk</text>'); return C.svg(); };
