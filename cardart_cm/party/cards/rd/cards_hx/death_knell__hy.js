@@ -6,7 +6,7 @@ module.exports = () => {
   const C = hy.card('death_knell', { land: [560, 300] }), lit = '#fff4d8'; const G = N.gatehouse(C);
   Z.clip(C, G.way(22), () => Y.beam(C, [250, 66], [880, 66], 44, { pal: { base: '#54402e', dark: '#140c07', lite: '#8c6c4c', edge: '#ffe8bc' }, seed: 5 }));
   const h = [566, 70], a = 30; H.bellWheel(C, h, 92, a);
-  const B = X.greatBell(C, h, 236, 128, a, { e: 0.3, col: '#8c6c38', lite: '#ffe8a8' }), cl = B.Q(-84, 246); B.clap(cl, 25, 0.1); if (B.rim) B.rim(); Z7.headstock(C, h, a, 62);
+  const B0 = Z7.swungBell(C, h, 236, 128, a, -1, { e: 0.36, col: '#8c6c38', seed: 3 }), B = { Q: () => B0.c }; Z7.headstock(C, h, a, 62);
   const wound = (p, k, seed) => U.rent(C, [[p[0] - 34 * k, p[1] - 10 * k], [p[0], p[1]], [p[0] + 32 * k, p[1] + 14 * k]], 13 * k, [[0.3, 60 * k, 4.4 * k], [0.55, 96 * k, 5.2 * k], [0.8, 44 * k, 3.6 * k]], { seed, lit: '#f0c8a0' });
   const foe = (x, y, k, face, seed, head, lean, fn) => { const s = -face, q = (u, v) => [x + u * k * s, y - v * k], M = Y.foe(C, [[x, y], [x + 1, y - 122 * k], [x - (lean * 0.4) * s, y - 240 * k], [x - (8 + lean) * s, y - 340 * k], [x - (28 + lean) * s, y - 408 * k]], k, face, { L: [566, 330], lit, eyes: 'wide', rimW: 3.6, alw: 3.3, seed, head }); fn(M, q); };
   foe(752, 456, 0.5, -1, 7, 4, 4, (M, q) => { M.arm(q(52, 316), q(118, 232), q(120, 130), 'open'); wound(q(-2, 262), 0.5, 4); M.sword(q(-50, 316), q(-124, 230), q(-196, 190), 166, 84, 7); });

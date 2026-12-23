@@ -1,42 +1,9 @@
 'use strict';
-// Nailing Shot. Floor-level camera. Chain: the Pursuivant far off at the left, small, just loosed -> his bolt -> has
-// nailed the foe's foot to the floorboards in mid-step: big in the right foreground, the robe's hem and a worn boot, its
-// heel lifted for the next step, the bolt driven down through the instep into the plank, splinters thrown up, blood
-// welling at the hole (Anchored).
-// 3D: the camera is low, near the boards; the planks run away from us to a vanishing point on the horizon behind him.
-// The bolt's visible line runs from his muzzle to the hit on the instep (its head is in the plank under the sole).
-// Boot: a riding boot in profile facing left (toward him), sole, heel block, the upper with creases, a strap and buckle,
-// lit along its top; the toe flat on the boards, the heel lifted.
-// Layers: floor (planks, grain, nails, far edge fading) -> him (small) -> far boot (planted, darker) -> hem shadow ->
-// near boot -> splinters -> bolt -> blood -> hem over the boots' tops.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), X = require('../parts_ex'), S = require('../surf'), { hy, f, INK } = K;
+// Nailing Shot (redrawn 2026-12-22). Inside a roofed timber bridge, the camera on its boards. He stands in the bright far end and has just loosed -> the quarrel has gone down through the foe's boot in mid-step -> out under the lifted sole and into the plank: splinters, blood, the foot nailed fast. Its cleaver hangs useless above.
+// 3D: the boards run away to the far end; the boot in the right foreground, toe down, heel up; the shaft is one straight line from his bow. Layers: bridge -> him -> far boot -> bolt under the sole -> near boot -> bolt above it, blood -> hem, arm, cleaver.
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), G = require('../parts_pv4'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_nailing_shot', { land: [560, 220] });
-  P.inkDefs(C);
-  const VP = [430, 300], yH = 318;
-  // ---- floorboards: dark oak planks converging on VP, fading out toward the horizon
-  const mk = S.fadeMask(C, yH, 110);
-  C.raw(`<g mask="url(#${mk})">`);
-  C.raw(`<rect x="0" y="${yH}" width="1120" height="${612 - yH}" fill="#4e3a28"/>`);
-  const fl = 'fl' + C.id_(); C.def(`<linearGradient id="${fl}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1e14" stop-opacity="0.7"/><stop offset="0.5" stop-color="#6a5038" stop-opacity="0.3"/><stop offset="1" stop-color="#1a120c" stop-opacity="0.5"/></linearGradient>`);
-  C.raw(`<rect x="0" y="${yH}" width="1120" height="${612 - yH}" fill="url(#${fl})"/>`);
-  const xb = []; for (let i = -14; i <= 14; i++) xb.push(VP[0] + i * 120);
-  const at = (x0, t) => [VP[0] + (x0 - VP[0]) * t, VP[1] + (612 + 40 - VP[1]) * t];   // t 0 at VP .. 1 at the card's foot
-  xb.forEach((x0, i) => { const a = at(x0, 0.1), b = at(x0, 1.1);
-    C.raw(`<path d="M${f(a[0])},${f(a[1])}L${f(b[0])},${f(b[1])}" stroke="#140c06" stroke-width="3.2"/><path d="M${f(a[0] + 3)},${f(a[1])}L${f(b[0] + 4)},${f(b[1])}" stroke="#9a7a58" stroke-width="1.4" opacity="0.6"/>`);
-    // grain inside the plank and two nail heads where it crosses a joist
-    for (let g = 0; g < 3; g++) { const xg = x0 + 30 + g * 28, p0 = at(xg, 0.25 + g * 0.1), p1 = at(xg + 6, 1.0); C.raw(`<path d="M${f(p0[0])},${f(p0[1])}Q${f((p0[0] + p1[0]) / 2 + 6)},${f((p0[1] + p1[1]) / 2)} ${f(p1[0])},${f(p1[1])}" stroke="#2e2014" stroke-width="1.1" fill="none" opacity="0.5"/>`); }
-    for (const t of [0.55, 0.85]) { const n = at(x0 + 18, t); C.raw(`<ellipse cx="${f(n[0])}" cy="${f(n[1])}" rx="${f(3.4 * t)}" ry="${f(2 * t)}" fill="#2a2420" stroke="#8a8680" stroke-width="0.8"/>`); }
-    // a butt joint across the plank now and then
-    if (i % 3 === 0) { const t = 0.4 + (i % 5) * 0.08, a2 = at(x0, t), b2 = at(x0 + 120, t); C.raw(`<path d="M${f(a2[0])},${f(a2[1])}L${f(b2[0])},${f(b2[1])}" stroke="#140c06" stroke-width="2"/>`); } });
-  C.raw('</g>');
-  // ---- him, far off at the left on the boards
-  const s = 0.36, o = { at: [210, 312 - 0 * s], scale: s, bow: 'loosed' };
-  const R0 = A.hero(C, {}, o), hj = R0.J('head');
-  const hit = [700, 470];
-  const Q = A.aim(C, {}, o, { butt: [hj[0] + 22 * s, hj[1] - 40 * s], deg: Math.round(Math.atan2(hit[1] - (hj[1] - 40 * s), hit[0] - hj[0]) * 180 / Math.PI), fa: [-160, 40, 6], bend: [-150, 5], wrist: [-150, 150] });
-  Q.R.put();
-  const B = Q.B, u0 = [hit[0] - B.boltTip[0], hit[1] - B.boltTip[1]], ul = Math.hypot(u0[0], u0[1]), u = [u0[0] / ul, u0[1] / ul];
+  const C = hy.card('pv_nailing_shot', { land: [470, 220] }); P.inkDefs(C); G.coveredBridge(C);
   // ---- a boot in its own frame (x toward the toe = left on the card, y down), 1 unit = 1 px at k = 1
   const boot = (c, ang, k, { dark = 0, lift = true } = {}) => { const T = (x, y) => { const r = ang * Math.PI / 180, X2 = -x * k, Y2 = y * k; return [c[0] + X2 * Math.cos(r) - Y2 * Math.sin(r), c[1] + X2 * Math.sin(r) + Y2 * Math.cos(r)]; };
     const Dp = pp => 'M' + pp.map(p => f(p[0]) + ',' + f(p[1])).join('L') + 'Z';
@@ -59,21 +26,16 @@ module.exports = () => {
     const heel = [T(-62, 14), T(-10, 14), T(-12, 46), T(-60, 46)];
     C.raw(`<path d="${Dp(heel)}" fill="${shade('#24180e')}" stroke="${INK}" stroke-width="2.6"/>`);
     return { T }; };
-  // the far boot, planted, behind and darker; the near boot pinned, heel lifted 18 deg (toe on the boards)
   boot([1050, 566], 0, 1.05, { dark: 1 });
-  const k = 1.5, toe = [540, 574], bang = -16;   // the toe's point on the boards; the boot turned up about it
-  const b = boot([toe[0] + 166 * k * Math.cos(bang * Math.PI / 180), toe[1] - 166 * k * Math.sin(-bang * Math.PI / 180) + 10], bang, k);
-  // the hit: on the instep's top, in the boot's own frame
-  const hp = b.T(38, -62), v0 = [hp[0] - B.boltTip[0], hp[1] - B.boltTip[1]], vl = Math.hypot(v0[0], v0[1]), uv = [v0[0] / vl, v0[1] / vl];
-  // splinters thrown up from the plank round the boot's sole under the hit, and a chip or two in the air
-  
-  for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + (i - 2.5) * 0.35, L = 22 + (i % 3) * 10, sb = b.T(30 - (i - 2.5) * 9, 16), base = [sb[0], sb[1] + 2];   // along the sole's foot under the instep, where the head went into the board
-    C.raw(`<path d="M${f(base[0] - 4)},${f(base[1])}L${f(base[0] + Math.cos(a) * L)},${f(base[1] + Math.sin(a) * L)}L${f(base[0] + 4)},${f(base[1])}Z" fill="#d6b88c" stroke="#140a06" stroke-width="1.8"/>`); }
-  // the bolt standing out of the instep (its front sunk through the foot into the board)
-  const L = 190, sink = 36;
-  A.bolt(C, [hp[0] + uv[0] * sink, hp[1] + uv[1] * sink], uv, L, { w: 12, keep: [sink + 2, L + 6], halo: 3, vane: '#e2d4ae' });
-  A.trailBack(C, [hp[0] - uv[0] * (L - sink + 20), hp[1] - uv[1] * (L - sink + 20)], uv, 150, { n: 4, spread: 9, op: 0.45 });
-  P.blood(C, [hp[0] + 6, hp[1] + 4], 15, { runs: 3, run: 52, fleck: 3 });
+  const k = 1.5, toe = [556, 566], bang = -17, b0 = [toe[0] + 166 * k * Math.cos(bang * Math.PI / 180), toe[1] - 166 * k * Math.sin(-bang * Math.PI / 180) + 10], fy = 588, s = 0.44, o = { at: [388, 246], scale: s, lit: { dx: 3, dy: 3, rim: '#fff0c8' } };
+  // where the shaft goes in: the instep; from there the line back to his bow
+  const T0 = (x, y) => { const r = bang * Math.PI / 180, X2 = -x * k, Y2 = y * k; return [b0[0] + X2 * Math.cos(r) - Y2 * Math.sin(r), b0[1] + X2 * Math.sin(r) + Y2 * Math.cos(r)]; }, hp = T0(52, -52), sh = G.man(C, {}, o, {}).J('upperarm_n'), him = G.bowman(C, { torso: 6, head: 8 }, o, { deg: Math.atan2(hp[1] - sh[1], hp[0] - sh[0]) * 180 / Math.PI, span: 1.25 }), m = him.X.muzzle, l = Math.hypot(hp[0] - m[0], hp[1] - m[1]), u = [(hp[0] - m[0]) / l, (hp[1] - m[1]) / l], below = (fy - hp[1]) / u[1], tip = [hp[0] + u[0] * (below + 34), hp[1] + u[1] * (below + 34)], L = below + 146, w = 17, v = ['#f4e8c4', '#cbb282'];
+  G.soft(C, 388, 382, 60, 7, 0.55); him.put(); A.arcStreak(C, [[m[0] + u[0] * 10, m[1] + u[1] * 10], [m[0] + u[0] * (l - 130) / 2, m[1] + u[1] * (l - 130) / 2], [hp[0] - u[0] * 124, hp[1] - u[1] * 124]], 1.2, 7, { col: '#fff4d0', op: 0.8 });
+  // under the sole: the shaft, the torn board it stands in, splinters
+  G.soft(C, 760, fy + 12, 230, 20, 0.8); A.bolt(C, tip, u, L, { w, keep: [32, below + 44] }); { const q = [tip[0] - u[0] * 34, fy]; C.raw(`<ellipse cx="${f(q[0])}" cy="${fy}" rx="30" ry="7" fill="#0c0604"/>`); for (const [dx, a, n, z] of [[-26, -158, 34, 5], [-15, -128, 26, 5], [14, -52, 40, 6], [24, -24, 30, 5], [30, -10, 46, 4], [-30, -172, 48, 4]]) { const r = a * Math.PI / 180; C.raw(`<path d="M${f(q[0] + dx - z)},${fy + 3}L${f(q[0] + dx + Math.cos(r) * n)},${f(fy + Math.sin(r) * n)}L${f(q[0] + dx + z)},${fy + 4}Z" fill="#e0c090" stroke="#140a06" stroke-width="2.4" stroke-linejoin="round"/>`); } }
+  for (const [dx, L2, w2] of [[-8, 50, 5], [6, 30, 4]]) { const e = T0(52, 14), t = (e[1] - hp[1]) / u[1], q = [hp[0] + u[0] * t, e[1] + 6]; A.bleed(C, [q[0] + dx, q[1]], L2, w2, dx + 9); }
+  boot(b0, bang, k);
+  A.bolt(C, tip, u, L, { w, keep: [below + 32, L + 20], vane: v, halo: 2 }); G.bite(C, hp, u, 1, [[4, 66, 6], [-8, 40, 4.4], [14, 34, 3.6]]);
   // ---- the robe's hem over the boots' tops: the foe's own dark cloth (rim of the card's light), folds, a ragged edge
   { // the hem: the foe's own dark silhouette cloth (as hy.foe draws foes), swinging forward with the step: its front edge
     // slants down-left, its lower edge ragged and irregular (torn, uneven lengths), a few broad soft folds shaded into
@@ -94,6 +56,7 @@ module.exports = () => {
     C.raw(`<path d="${K.smooth([...front, ...hem], false, 0.25)}" stroke="${C.pal[3]}" stroke-width="4" fill="none" opacity="0.6" stroke-linejoin="round"/>`);
     // its shadow on the boots and boards
     C.raw(`<path d="${Dp(hem, false)}" transform="translate(-6,16)" stroke="#000" stroke-width="18" fill="none" opacity="0.28" filter="url(#soft)"/>`); }
-  A.log('pv_nailing_shot', `d ${Q.d.toFixed(1)} tip ${B.boltTip.map(Math.round)} hp ${hp.map(Math.round)} head ${Q.R.bbox('head').map(Math.round)}`);
+  // its arm down from above, the cleaver hanging
+  { const c = { col: '#0c0807', rim: '#d8a868', op: 0.95, drop: 0 }; A.sleeve(C, [1010, -90], [1030, 40], [968, 140], 1.7, Object.assign({ hand: null, lw: 4 }, c)); require('../parts_hx').steelCleaver(C, [958, 158], [-0.42, 0.91], 1, 1.5, {}); A.gripFist(C, [966, 140], [-0.42, 0.91], 1.7, c); }
   return C.svg();
 };

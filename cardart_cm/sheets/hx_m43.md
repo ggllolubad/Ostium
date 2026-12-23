@@ -1,0 +1,5 @@
+# m43 faults (1120 x 612), for the builder who puts in her new face
+SHARED axe: in hall_of_mirrors and knell_glass the bright edge faces the foe's own hood: turn the head so the edge leads; grep the other cards that use it.
+hall_of_mirrors (axe above; the left reflection has two fists but no axe) | charnel_house (skulls pair into round-eared mouse heads: fewer, larger, facing front, each its own two sockets, nose, teeth; lone boot at (567, 522): bring the leg from under the hem or remove; right foe's raised wrist, left foe's cleaver: render again)
+briar_mirror (blood on the fist reads as a little red figure: open cuts on knuckles, thin uneven runs along the arm; her far forearm (651, 374) needs a full outline against the bricks) | hags_bargain (grey thing at (920, 563): whole and nameable or out; white bars across her fingers: thin rings or nothing; palm lines go UNDER the three shadows)
+knell_glass (axe) | signed_in_blood (scroll roller's end: round spiral, not a lozenge) | finish: mourning_pin cuff filling as spilt wax or sawdust; witchs_glass rougher net

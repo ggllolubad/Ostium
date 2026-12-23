@@ -5,10 +5,11 @@ const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../part
 module.exports = () => {
   const C = hy.card('hags_bargain', { land: [720, 440] }), lit = '#ffc080', T = N.peatHut(C, { door: [14, 214, 96, 410], fire: [1010, 392] }); T.out(); T.after();
   C.raw(`<path d="M20,130L208,120L960,330L960,560L20,410Z" fill="${Z.lg(C, [[0, '#ffc070', 0.5], [1, '#ffc070', 0.1]], [0, 0, 1, 0])}" filter="url(#soft)"/>`);
-  Z.shade(C, 560, 612, 260, 20, 0.7); Y.hagStone(C, [548, 566], 196, 58, 0, { hx: 0.1, hy: 0.18, R: 0.34, seed: 5 });
-  N.bogHand(C, [884, 548], -122, 2.2, [1080, 720], () => { for (const [x, y, h, w, s] of [[716, 520, 172, 25, -1], [790, 536, 186, 27, 1], [866, 520, 176, 25, 1]]) N.shadeFoe(C, [x, y], [x + 8, y - h], w, s, 0.85); }, { side: 1 });
-  const s = 1.24, g = { at: [388, 470], scale: s, hide: ['pin', 'poppet', 'hand_n', 'upperarm_f', 'forearm_f', 'hand_f'] }, w = [634, 432], LT = { dx: 6, dy: 4, rim: lit }, R = U.fit(C, 'hexweaver', { torso: 14, head: -12 }, g, { n: w });
-  N8.her(C, R, s, LT, { k: 1.14, far: false }); const sh = R.J('upperarm_f'); N8.farHand(C, [sh[0] - 6, sh[1] + 6], [592, 392], [566, 496], 62, s * 0.92, 0.44); Z.overArm(C, R, LT, true); Z.clean(C, () => N8.brightened(C, 1.14, () => R.top(['head']))); R.top(['upperarm_n', 'forearm_n']);
+  Z.shade(C, 742, 614, 320, 20, 0.7); Y.hagStone(C, [742, 570], 300, 62, 0, { hx: 0.5, hy: -0.1, R: 0.17, seed: 5 });
+  N.bogHand(C, [736, 570], -80, 2.2, [720, 810], P => { void P; for (const [x, y, h, w, s] of [[706, 536, 178, 25, -1], [776, 528, 200, 28, -1], [846, 516, 182, 25, 1]]) N.shadeFoe(C, [x, y], [x + 6, y - h], w, s, 0.88); }, { side: -1 });
+  Z.shade(C, 590, 536, 70, 13, 0.55);
+  const s = 1.24, g = { at: [396, 474], scale: s, hide: ['pin', 'poppet', 'hand_n', 'upperarm_f', 'forearm_f', 'hand_f'] }, w = [640, 440], LT = { dx: 6, dy: 4, rim: lit }, R = U.fit(C, 'hexweaver', { torso: 14, head: -12 }, g, { n: w });
+  N8.her(C, R, s, LT, { k: 1.14, far: false }); const sh = R.J('upperarm_f'); N8.farHand(C, [sh[0] - 6, sh[1] + 6], [612, 398], [574, 496], 50, s * 0.92, 0.44); Z.overArm(C, R, LT, true); Z.clean(C, () => N8.brightened(C, 1.14, () => R.top(['head']))); R.top(['upperarm_n', 'forearm_n']);
   const e = R.J('forearm_n'), a = Math.atan2(w[1] - e[1], w[0] - e[0]) * 180 / Math.PI; J.openHand(C, R, w, 0.5, { turn: 12 - a }); J.wristRag2(C, [w[0] - 5, w[1] - 1], a, 22); { const Q = Z.frame(w, 12, 0.5 / 0.54); for (const x of [34, 50]) { Z.line(C, [Q(x, -25), Q(x + 5, 0), Q(x, 26)], 12, INK); Z.line(C, [Q(x, -25), Q(x + 5, 0), Q(x, 26)], 8.6, '#d8ccac'); } }
   return C.svg();
 };

@@ -16,7 +16,7 @@ module.exports = () => {
   for (const x of [764, 904, 1044]) for (const d of [-17, 17]) A.fbar(C, [[x + d, 406], [x + d, 438]], 9, { pal: wood, t: 4, grain: 1, seed: x + d });
   const o = { at: [610, 382], scale: s, mirror: true, lit: { dx: 5, dy: 3, rim: lit } }, him = G.bowman(C, { torso: 2, head: 4, thigh_f: -18, shin_f: 10, thigh_n: 14, shin_n: 4 }, o, { deg: 9, cant: 42, span: 1.2 }), X = him.X, m0 = X.muzzle, u = X.u, P1 = d => [m0[0] + u[0] * d, m0[1] + u[1] * d], BB = G.BOLT(s);
   // two he has shot already, thrown down behind him
-  for (const [b, d] of [[[1010, 566], [-1, -0.1]], [[842, 540], [-0.98, 0.12]]]) { const Z = G.bow(C, { butt: b, dir: d }, { s: 0.52, cant: 74, span: 1 }); G.soft(C, b[0] - 90, b[1] + 8, 110, 12, 0.5); Z.back(); Z.front(); }
+  for (const [b, d] of [[[1090, 580], [-1, -0.08]], [[1036, 520], [-0.98, 0.1]]]) { const Z = G.bow(C, { butt: b, dir: d }, { s: 0.52, cant: 74, span: 1 }); G.soft(C, b[0] - 90, b[1] + 8, 110, 12, 0.5); Z.back(); Z.front(); }
   const F = { spine: [[150, 592], [144, 510], [134, 430], [118, 356], [98, 312]], k: 0.68, face: 1, head: -4, L: [480, 100], lit, eyes: 'wide', glow: 0.24, seed: 9, far: { el: [196, 330], wr: [220, 262], hand: 'open' } }, X1 = A.crossings(A.cloakAt(C, F).outline, m0, u)[0];
   A.cloak(C, F); G.bite(C, P1(X1 + 24), u, 0.8); A.bolt(C, P1(X1 + 24 + BB.L * 0.42), u, BB.L, { w: BB.w, head: 'iron', keep: [BB.L * 0.42, BB.L * 1.1], vane: ['#f4ead0', '#c8b48c'] });
   for (const d of [X1 - 62, X1 - 62 - BB.L - 34]) if (d > BB.L + 8) { A.streak(C, P1(d - BB.L - 40), P1(d - BB.L), 8, { lines: 2, op: 0.55, col: '#dfe8f4' }); A.bolt(C, P1(d), u, BB.L, { w: BB.w, head: 'iron', halo: 2, vane: ['#f4ead0', '#c8b48c'] }); }

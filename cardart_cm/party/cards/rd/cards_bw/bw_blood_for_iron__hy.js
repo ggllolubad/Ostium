@@ -2,7 +2,7 @@
 // Tempering (repair 2026-12-22). A smithy, the forge burning under its brick hood: he lowers a cherry-red breastplate on long tongs into a
 // stone trough of dark blood -> half in, the metal goes black from the line up -> steam bursts off the surface. Anchor: the trough's surface.
 // Layers: wall, forge, anvil -> trough's back rim and blood -> him, far rein -> breastplate (clipped at the line) -> line, froth, steam -> trough front -> fists.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), { hy, f, smooth, INK } = K, D = W.D, mix = W.mix;
+const K = require('../r2kit'), F8 = require('../parts_fix8'), F5 = require('../parts_fix5'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), { hy, f, smooth, INK } = K, D = W.D, mix = W.mix;
 module.exports = () => {
   const C = hy.card('bw_blood_for_iron', { land: [900, 300] }), r = PV.rng11(9);
   PV.stoneRoom(C, { floorY: 474, L: [900, 300], R: 640, warm: '#8a5638', cold: '#17110f', floorWarm: '#74482c' });
@@ -21,8 +21,8 @@ module.exports = () => {
   const gb = 'gb' + C.id_(); C.def(`<radialGradient id="${gb}" gradientUnits="userSpaceOnUse" cx="720" cy="448" r="190" gradientTransform="translate(0,336) scale(1,0.25)"><stop offset="0" stop-color="#f0602e"/><stop offset="0.35" stop-color="#b42a20"/><stop offset="1" stop-color="#6e1216"/></radialGradient>`); C.raw(`<path d="${D(bl)}" fill="url(#${gb})"/>`);
   // him
   const c0 = [728, 366], jaw = [712, 234], pv0 = [584, 224], gN = [392, 280], gF = [482, 252];
-  const R = W.him(C, { torso: 20, head: 6 }, { at: [232, 334], scale: 0.94, feet: { n: [110, 556], f: [322, 556] } }, { n: { to: gN, grip: -16, len: 1.35, bend: 1 }, f: { to: gF, grip: -16, bend: 1, len: 1.5 } });
-  R.shadow(602); R.draw();
+  const R = W.him(C, { torso: 20, head: 6 }, { at: [232, 334], scale: 0.94, feet: { n: [110, 556], f: [322, 556] }, lit: { dx: -2.4, dy: 2.4, rim: '#e8dcc0' } }, { n: { to: gN, grip: -16, len: 1.35, bend: 1 }, f: { to: gF, grip: -16, bend: 1, len: 1.5 } });
+  R.shadow(602); R.draw(); F5.noGlow(C, () => R.draw());
   PV.steamJet(C, [[760, 440], [790, 300], [770, 160], [810, -10]], 120, 170, { seed: 6, op: 0.42, col: '#f0d8c4', cool: '#a08078', hot: '#ffc090' });
   C.raw(`<path d="${D(bl)}" fill="url(#${gb})"/><path d="M600,486q60,-6 120,0M790,478q50,-5 96,0M560,468q30,-4 52,0" stroke="#ffb090" stroke-width="3" fill="none" opacity="0.6" stroke-linecap="round"/>`);
   // the breastplate hangs from the jaws; what is under the blood is not seen
@@ -42,7 +42,7 @@ module.exports = () => {
   PV.steamJet(C, [[872, 440], [916, 384], [914, 300], [890, 190], [926, 50]], 22, 96, { seed: 8, op: 0.5, col: '#f4e2d4', cool: '#a08880', hot: '#ffd8b8' });
   for (const [q, w0, w1, sd] of [[[[856, 440], [910, 420], [960, 420], [1030, 370]], 16, 60, 9]]) PV.steamJet(C, q, w0, w1, { seed: sd, op: 0.34, col: '#f8e8dc', cool: '#a88e84', hot: '#ffe0c4' });
   // the tongs and both fists over all of it, clear and inked: the lower arm of the tongs, his far hand, his near hand
-  R.top('f', ['fore']); for (const q of TG) A.tube(C, q[0], q[1], q[2], IR); C.raw(`<circle cx="${pv0[0]}" cy="${pv0[1] + 2}" r="10" fill="#6a625a" stroke="${INK}" stroke-width="3"/><circle cx="${pv0[0] - 3}" cy="${pv0[1] - 1}" r="3" fill="#ffe0b0"/>`); R.top('f', ['hand']); R.top('n', null);
+  F5.inked(C, () => R.top('f', ['fore'])); for (const q of TG) A.tube(C, q[0], q[1], q[2], IR); C.raw(`<circle cx="${pv0[0]}" cy="${pv0[1] + 2}" r="10" fill="#6a625a" stroke="${INK}" stroke-width="3"/><circle cx="${pv0[0] - 3}" cy="${pv0[1] - 1}" r="3" fill="#ffe0b0"/>`); F5.inked(C, () => R.top('f', ['hand'])); F5.inked(C, () => R.top('n', null)); F5.inked(C, () => R.only(['head']));
   // the trough's front, thick stone, blood slopped over the lip
   const F = [[484, 506], [976, 506], [956, 606], [504, 606]], fg = 'fg' + C.id_(); C.def(`<linearGradient id="${fg}" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#4e443c"/><stop offset="0.5" stop-color="#7a6452"/><stop offset="1" stop-color="#8e6a4a"/></linearGradient><clipPath id="${fg}c"><path d="${D(F)}"/></clipPath>`);
   C.raw(`<path d="${D([[484, 506], [512, 498], [950, 498], [976, 506]])}" fill="#c09a74"/><path d="${D(F)}" fill="url(#${fg})" stroke="${INK}" stroke-width="5"/><path d="M486,508H974" stroke="#ffd0a0" stroke-width="4" opacity="0.75"/><g clip-path="url(#${fg}c)">`);

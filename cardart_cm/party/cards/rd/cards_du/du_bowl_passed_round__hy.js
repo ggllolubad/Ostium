@@ -1,7 +1,7 @@
 'use strict';
 // Leechcraft (batch du-b1, 2026-12-22). A sick-room, the day in its window. He sits at the sill and has laid his own bared forearm along it, sleeve rolled -> three fat ringed leeches lie on the skin, each its own way, heads pressed flat, thin tails trailing -> a fourth hangs half over the rim of the bowl beside his hand.
 // Anchor: the arm and its leeches. Layers: room, window -> him -> sill -> bowl -> arm, hand -> leeches.
-const K = require('../r2kit'), F7 = require('../parts_fix7'), D9 = require('../parts_du9'), PV = require('../parts_pv'), U = require('../parts_du2'), A2 = require('../parts_al2'), E6 = require('../parts_el6'), X = require('../parts_x1'), T = require('../parts_du3'), { hy, smooth } = K;
+const K = require('../r2kit'), F8 = require('../parts_fix8'), F5 = require('../parts_fix5'), F7 = require('../parts_fix7'), D9 = require('../parts_du9'), PV = require('../parts_pv'), U = require('../parts_du2'), A2 = require('../parts_al2'), E6 = require('../parts_el6'), X = require('../parts_x1'), T = require('../parts_du3'), { hy, smooth } = K;
 module.exports = () => {
   const C = hy.card('du_bowl_passed_round', { land: [560, 440] }); T.sickRoom(C);
   const o = { at: [186, 560], scale: 1.5, hide: ['rapier', 'dagger', 'upperarm_n', 'forearm_n', 'hand_n'] }, R = U.fit(C, 'duelist', { torso: 8, head: 10, cape: 4 }, o, { n: [430, 440], f: [60, 560], feet: { n: [240, 960], f: [120, 960] } }); K.lit(C, () => R.draw(), { dx: 8, dy: 4, rim: '#f4f0d4' });

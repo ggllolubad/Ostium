@@ -11,8 +11,8 @@ module.exports = () => {
   A.doorLit(C, { x0: 852, x1: 1030, y0: 96, y1: 176, fy: 506, spill: 120, lean: -150 });
   const pv = o.at, him = G.bowman(C, base, o, { deg: -3, hold: [pv[0] - 2, pv[1] - 82], over: false, cant: 42, span: 1.25 }), m0 = him.X.muzzle, u = him.X.u;
   const F = { spine: [[902, 588], [884, 470], [904, 350], [956, 262], [944, 200]], k: 0.76, face: -1, head: 20, L: [1010, 330], lit: '#ffc070', seed: 6, eyes: 'wide', glow: 0.24, wind: 0.12, near: { el: [1010, 352], wr: [1060, 268], hand: 'open', flip: true } };
-  const M = A.cloakAt(C, F), t = A.crossings(M.outline, m0, u)[0], P1 = a => [m0[0] + u[0] * a, m0[1] + u[1] * a], en = P1(t + 20), L = 170, tip = P1(t + 20 + 62);
-  A.streak(C, P1(0), P1(t + 20 - 90), 26, { lines: 7, op: 0.9 });
+  const M = A.cloakAt(C, F), t = A.crossings(M.outline, m0, u)[0], P1 = a => [m0[0] + u[0] * a, m0[1] + u[1] * a], en = P1(t + 20), L = G.BOLT(s).L * 1.05, tip = P1(t + 20 + 62);
+  A.streak(C, P1(0), P1(t + 20 - 60), 16, { lines: 5, op: 0.85 });
   A.cloak(C, F); G.bite(C, en, u, 0.95, [[1, 66, 4.4], [-8, 30, 3]]);
   A.sleeve(C, [910, 300], [846, 356], [800, 420], F.k, { col: '#0d0a09', rim: '#d8985a', op: 0.9, drop: 0, hand: null }); require('../parts_hx').steelCleaver(C, [796, 428], [-0.5, 0.87], 1, 0.74, {}); A.gripFist(C, [802, 418], [-0.5, 0.87], F.k, { col: '#0d0a09', rim: '#d8985a', op: 0.9 });
   A.bolt(C, tip, u, L, { w: 11, keep: [61, L + 9], vane: '#f0e4c0' });

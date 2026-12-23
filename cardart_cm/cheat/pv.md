@@ -216,9 +216,14 @@ party/cards/rd/parts_pv.js (`A`) unless another file is named. The previous long
 - Shutters and grilles: never three dark uprights crossed by level bars (Iron Guard): five or more narrow gaps, one diagonal brace, latch at the side.
 
 ## 16. His arms and bow at the source, 2026-12-22: parts_pv4.js (G). Use these instead of figDraw + bow3 + single fists
-- `G.bowman(C, pose, { at, scale, mirror, rot, lit }, { deg (0 level, + down, mirrored too), hold: 'cheek' | 'hip' | [x, y] butt, state, cant, span, gn, gf }).put()`: figure, both arms, bow, one glow behind all of it. R.X = the bow (muzzle, u, P). About 1 s, no solver cache.
+- `G.bowman(C, pose, { at, scale, mirror, rot, lit }, { deg (0 level, + down, mirrored too), hold: 'shoulder' (default, THE shooting pose: butt in the shoulder under arm and cape, trigger elbow out below it) | 'hip' | [x, y] butt | 'cheek' (old), state, cant, span, gn, gf }).put()`: figure, both arms, bow, one glow behind all of it. R.X = the bow (muzzle, u, P). About 1 s, no solver cache.
 - `G.man(C, pose, o, { n, f, mid(H), top(H) })`: his arms on anything (card points: to, hand, grip, turn, elbow: -1, front; or stock: X.hold(a) with hand 'trigger' | 'cradle'). mid/top set the layers. o.only 'arms' + from: = two arms in from the frame. Feet: pose from U.fit. Deep crouch: skip [1] (the rigid back skirt stands like a pedestal).
 - Over a table: man().put() behind it, then table and things, then the same arms again with only: 'arms', glow: 0 inside a clip.
 - `G.bow` (draw 0..1, stout by itself below scale 0.55, `frame: G.lean(slope, turn, face)` for a bow sloping to the ground), `G.windlass(C, X, { turn, k, arm, grip })` -> far(), cords(), body(), near(), gN, gF, dN, dF.
 - Near crank handle at mouth height = he plays a pipe. A yard from above with level even courses = a wall (rows must grow toward us). `G.bite` for an entry wound (pierce = a spider on a black back). `G.fire` = one blaze, joined.
 - PLACES used: belfry (windlass), yardDown + lanternDown (windlass_turn), burntHouse (cranked_tight). The Vessel's whole arms: parts_vs2 monk.
+- ONE bolt length: `G.BOLT(s)` = { L: 140 s, w: 13.5 s } for a bow at scale s (times the depth difference if it is nearer to us). Through a body only head and half the shaft show, or it stands between pillar and foe; never longer.
+- `G.armedBehind(C, sh, el, wr, k, deg, { kind: 'cleaver' | 'axe' | 'sword', side, L, rim })` before the foe's cloak: a raised weapon coming up from behind the hood. Keep the blade clear of hood and frame.
+- `G.cranequin(C, X, { at, turn, k, arm })`: crank with the FAR hand (turn -40), near hand on the stock's wrist: the gear-box stays in the open. Own hands over a table: second pass with only: 'upper'.
+- His own eyes looking down (windlass_turn, tinder): only: 'arms', from: points below the bottom edge, fore: [1.1 .. 1.3] so the arms are nearly straight, elbows outward.
+- PLACES used in the second dozen: wagonCamp + tailboard (cranequin), breach (hold_steady), coveredBridge (nailing_shot).

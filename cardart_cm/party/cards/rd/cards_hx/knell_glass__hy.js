@@ -13,7 +13,7 @@ module.exports = () => {
   pair(752, 588, 0.76, -1);
   const s = 0.98, o = { at: [186, 388], scale: s, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 4, head: -6, skirt: 20 }, o, { n: [330, 366], f: [360, 206], feet: { n: [132, 562], f: [252, 560] } }); Z.shade(C, 142, 582, 80, 11); Z.shade(C, 264, 580, 80, 11); N8.her(C, R, s, { dx: -6, dy: 4, rim: lit }, { k: 1.15 });
   const q = [[362, 176], [428, 128], [520, 118], [574, 160], [592, 270], [574, 384], [520, 446], [430, 462], [352, 424], [336, 300]];
-  N.obsidian(C, q, () => N8.silvered(C, () => pair(484, 436, 0.55, 1, { shadow: false, dx: 218 }), { k: 0.42, tone: [0.27, 0.24, 0.34], blur: 0.5 }));
+  N.obsidian(C, q, () => N8.silvered(C, () => pair(484, 436, 0.55, 1, { shadow: false, dx: 218 }), { k: 0.42, tone: [0.17, 0.15, 0.23], blur: 0.5 }));
   Z.overTop(C, [352, 226], 14, 0.62, 1); Z.overTop(C, [342, 360], 0, 0.62, 1);
   return C.svg();
 };

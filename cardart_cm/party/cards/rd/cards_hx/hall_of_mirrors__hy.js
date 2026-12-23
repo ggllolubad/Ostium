@@ -6,7 +6,7 @@ module.exports = () => {
   const C = hy.card('hall_of_mirrors', { land: [560, 280] }), lit = '#ffe0a0'; N.glassHall(C);
   // a foe standing at (x, y), k, face; s mirrors its limbs
   const foe = (x, y, k, face, fn, o = {}) => { const s = -face, q = (u, v) => [x + u * k * s, y - v * k], l = o.lean || 0, M = Y.foe(C, [[x, y], [x + s, y - 122 * k], [x - l * 0.4 * k * s, y - 240 * k], [x - (8 + l) * k * s, y - 340 * k], [x - (28 + l * 1.3) * k * s, y - 408 * k]], k, face, { L: [560, 80], lit, eyes: 'wide', rimW: 3.6, alw: 3.3, shadow: false, ...o }); fn(M, q); return M; };
-  const A = (x, y, k, face, o) => foe(x, y, k, face, (M, q) => { M.axe(q(-52, 316), q(-120, 262), q(-150, 352), face < 0 ? 214 : -34, 92 * k / 0.74, 60 * k / 0.74, 1, 110 * k); const e = q(-88, 311); M.arm(q(50, 310), q(-10, 214), e, null); M.grip(e, face < 0 ? 214 : -34); }, { seed: 5, head: 4, lean: 14, ...o });
+  const A = (x, y, k, face, o) => foe(x, y, k, face, (M, q) => { M.axe(q(-52, 316), q(-120, 262), q(-150, 352), face < 0 ? 214 : -34, 92 * k / 0.74, 60 * k / 0.74, 1, 110 * k); const e = q(-60, 292); M.arm(q(50, 310), q(-10, 214), e, null); M.grip(e, face < 0 ? 214 : -34); }, { seed: 5, head: 4, lean: 14, ...o });
   const B = (x, y, k, face, o) => foe(x, y, k, face, (M, q) => { M.arm(q(50, 314), q(118, 220), q(104, 112), 'open', face < 0); M.sword(q(-50, 312), q(-116, 226), q(-180, 262), face < 0 ? 172 : 8, 84 * k / 0.74, 9 * k / 0.74); }, { seed: 8, head: 2, lean: 8, ...o });
   // the far wall
   N.looking(C, [[258, 118], [350, 126], [346, 424], [254, 416]], () => N.silvered(C, () => { A(306, 440, 0.5, -1, { lean: 4 }); }), { bright: 0.55 });

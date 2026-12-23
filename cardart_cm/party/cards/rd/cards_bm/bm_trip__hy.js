@@ -9,4 +9,6 @@ module.exports = () => { const C = hy.card('bm_trip', { land: [610, 270] }), lit
   // one boot kicked up free, the other on the beak: the beak goes behind the ankle and its point comes out above
   BM.foeLeg(C, M0, [528, 398], [632, 342], [684, 250], -14, 0.8); BM.foeLeg(C, M0, [536, 424], [an[0] - 128, an[1] + 34], an, 76, 0.8);
   const M = Y.foe(C, [[572, 416], [510, 408], [444, 410], [368, 426], [308, 446]], 1.16, -1, { ...F, eyes: 'wide', seed: 5, head: -78, w: [54, 62, 74, 84, 46], hem: true, far: { el: [250, 520], wr: [128, 540], hand: 'open' } });
+  // the robe rucked up over the thighs as it falls: it slides back in loose folds and hangs to the setts
+  require('../parts_fix8').hemFall(C, M, [[508, 344], [556, 346], [598, 356], [630, 372]], [[640, 392], [622, 404], [628, 428], [604, 436], [612, 466], [586, 470], [588, 498], [560, 494], [546, 512], [522, 496], [500, 478]], [[[540, 356], [576, 392], [584, 440]], [[566, 356], [604, 384], [612, 410]], [[520, 380], [546, 430], [556, 474]], [[500, 410], [516, 450], [524, 482]]]);
   M.arm([400, 466], [346, 566], [240, 590], 'open'); BM.splash(C, [196, 588], 80, 44, { seed: 5, n: 14, skip: M.eyesAt, col: '#8c9cac', dark: '#2c2c30' }); W.sword(C, [150, 330], [40, 268], { w: 12 }); return C.svg(); };

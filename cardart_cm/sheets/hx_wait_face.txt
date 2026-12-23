@@ -6,3 +6,5 @@ mirrored_curse
 black_crape
 graveyard_dirt
 take_the_curse_in
+the_open_door
+signed_in_blood

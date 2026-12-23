@@ -11,16 +11,17 @@ module.exports = () => {
   // him, behind the bench, bent over his work
   const cup = [716, 318], tp = [812, 372], o = { at: [992, 446], scale: 1.22, mirror: true, hide: ['rapier', 'dagger'] };
   const R = U.fit(C, 'duelist', { torso: 20, head: 12, cape: -8 }, o, { n: [cup[0] + 1, cup[1] - 108], f: [tp[0], tp[1] + 6], feet: {} }); K.lit(C, () => R.draw(), { dx: 7, dy: 3, rim: '#ffd9a0' });
-  W.plankBench(C, 470, 548, { L: [400, 440], lit: '#f0dcae', seed: 5, th: 46 });
-  const F = { spine: [[1240, 500], [1000, 470], [800, 462], [500, 462], [334, 480]], k: 1, face: -1, head: -30, L: [430, 60], lit, eyes: 'wide', seed: 6, glow: 0.35, hem: false, shadow: false }, M = PV.cloakAt(C, F);
-  C.raw('<ellipse cx="640" cy="545" rx="560" ry="22" fill="#000" opacity="0.6" filter="url(#soft)"/>'); PV.cloak(C, F);
-  // the cups: set on the back's own edge, square to it
-  const back = x => { let b = null; for (const p of M.outline) if (p[1] < 460 && (!b || Math.abs(p[0] - x) < Math.abs(b[0] - x))) b = p; return b; };
-  F8.bareBack(C, Array.from({ length: 12 }, (_, i) => back(334 + i * 32)), 22, 22, { seed: 4 });   // the cloak cut open along the back and turned down
-  for (const [x, R0, dr, lv, s] of [[398, 46, 0.4, 0.62, 3], [510, 48, 0.44, 0.27, 5], [622, 46, 0.38, 0.13, 8]]) { const p = [x, back(x)[1] + 5]; F8.redCup(C, p, -90 + (x - 660) * 0.03, R0, { h: dr, lv, seed: s }); U.runs(C, [[x - R0 * 0.5, p[1] + 10, 38 + s * 5, 4.6], [x + R0 * 0.55, p[1] + 10, 26 + s * 3, 3.6]]); }
-  { const m = { rim: '#c8b890' }; require('../parts_fix3').clothArm(C, m, [388, 494], [324, 556], [236, 551], [33, 29, 15], { lw: 3, cap: false }); F8.openPaw(C, [240, 551], [-0.998, -0.06], 0.98, '#c8b890'); }
+  W.plankBench(C, 452, 538, { L: [400, 440], lit: '#f0dcae', seed: 5, th: 34 });
+  // the foe, face down along the bench: head to the left, robe to the thigh, legs and boots to the right
+  C.raw('<ellipse cx="620" cy="530" rx="430" ry="16" fill="#000" opacity="0.7" filter="url(#soft)"/>');
+  const FL = { L: [430, 60], lit, glow: 0.35, rimW: 3.2 }, M = F8.lyingFoe(C, { ...FL, back: [[806, 484], [700, 474], [590, 468], [480, 472], [404, 488]], k: 0.72, w: [66, 78, 84, 80, 42], head: -34, eyes: 'wide', seed: 6, hem: true, ground: 40, legs: [[[790, 470], [884, 480], [972, 484], 74], [[792, 498], [890, 506], [990, 506], 66]] });
+  F8.hemFall(C, M, [[752, 414], [786, 422], [814, 436]], [[830, 452], [816, 466], [828, 486], [810, 498], [820, 516], [800, 529], [764, 530]], [[[764, 426], [790, 440], [806, 458]], [[754, 462], [784, 474], [804, 490]]]);
+  const back = x => { let b = null; for (const q of M.outline) if (q[1] < 470 && (!b || Math.abs(q[0] - x) < Math.abs(b[0] - x))) b = q; return b; };
+  F8.bareBack(C, Array.from({ length: 11 }, (_, i) => back(436 + i * 25)), 17, 17, { seed: 4 });   // the cloak cut open along the back and turned down
+  for (const [x, R0, dr, lv, s] of [[474, 36, 0.4, 0.62, 3], [560, 38, 0.44, 0.27, 5], [646, 36, 0.38, 0.13, 8]]) { const p = [x, back(x)[1] + 4]; F8.redCup(C, p, -90 + (x - 600) * 0.03, R0, { h: dr, lv, seed: s }); U.runs(C, [[x - R0 * 0.5, p[1] + 8, 28 + s * 4, 4], [x + R0 * 0.55, p[1] + 8, 18 + s * 3, 3.2]]); }
+  { const m = { rim: '#c8b890' }; F8.taperArm(C, m, [470, 500], [394, 546], [318, 540], [27, 24, 14], { lw: 2.8 }); F8.openPaw(C, [318, 540], [-0.998, -0.06], 0.72, '#c8b890'); }
   // the taper in his far hand, its flame in the mouth of the fourth cup
-  const fl = [cup[0] - 2, cup[1] + 46], hf = R.bbox('hand_f'), te = [(hf[0] + hf[2]) / 2 - 12, (hf[1] + hf[3]) / 2 - 8]; PV.halo(C, fl, 150, 0.7, '#ffb050'); for (const [w, c] of [[16, INK], [10, '#e8dcb4']]) C.raw(`<path d="M${te[0] + 26},${te[1] + 10}L${fl[0] + 8},${fl[1] + 4}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`); PV.flames(C, [{ b: [fl[0] + 4, fl[1] + 4], a: -94, L: 66, w: 24, s: 4, ph: 1 }], { glow: 0.6 });
+  const fl = [cup[0] - 2, cup[1] + 46], hf = R.bbox('hand_f'), te = [(hf[0] + hf[2]) / 2, (hf[1] + hf[3]) / 2 - 6]; F8.waxTaper(C, [te[0] + 22, te[1] + 12], [fl[0] + 12, fl[1] + 20], 15, { flame: 52 });
   U.cupGlass(C, [cup[0], cup[1] - 14], -88, 44, { draw: 0, lv: 0, glow: '#ffb050' }); R.top(['hand_f']); R.top(['forearm_n', 'hand_n']);
   return C.svg();
 };

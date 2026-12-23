@@ -14,7 +14,7 @@ module.exports = () => { let back, el; const C = hy.card('bm_the_schiltron', { l
     const man = (x, y, s, m, bt, tip, sd, tor, n, f) => { const b = BM.bill(C, bt, tip, { side: sd, k: s + 0.04, hk: 1.3 }), P = BM.man(C, { at: [x, y], scale: s, mirror: m, pose: { torso: tor, head: -2 }, feet: { n: [x + (m ? 46 : -46) * s * 1.5, y + 236 * s], f: [x + (m ? -52 : 52) * s * 1.6, y + 240 * s] }, bill: b, n, f, lit, dx: 4, noBill: true, el: { n: m ? -1 : 1 } }); BM.shade(C, x, y + 252 * s, 90); P.putWith(b); };
     man(312, 362, 0.66, true, [470, 288], [122, 282], -1, 4, [352, 286], [252, 284]); man(822, 360, 0.66, false, [656, 270], [1000, 264], 1, 4, [812, 268], [880, 266]);
     BM.shade(C, 460, 596, 150); BM.shade(C, 690, 598, 150);
-    man(492, 398, 0.8, true, [650, 352], [240, 346], -1, 8, [556, 351], [418, 349]);
+    man(492, 398, 0.8, true, [622, 352], [222, 346], -1, 8, [552, 351], [418, 349]);
     C.raw('<g transform="translate(-24,0)">'); const B = W.him(C, { torso: 6, head: 0 }, { at: [694, 404], scale: 0.84, feet: { n: [648, 582], f: [758, 584] } }, { n: { to: [824, 440], len: 1.45, bend: 1, grip: -80 }, f: { to: [826, 372], grip: -80, len: 1.5, bend: 1 } });
     K.lit(C, () => B.draw(), { dx: 4, dy: 3, rim: lit }); W.doorAt(C, [868, 446], 3, 0.62); GR.overEdge(C, [826, 438], 0, 0.86); GR.overEdge(C, [826, 372], 0, 0.82); C.raw('</g>'); }); C.raw('</g>');
   Y.grass(C, [[-20, 1140, 560, 610, 90, 24]], { lit: '#d8b878', dark: '#1c140c', mid: '#6c5630', seed: 9 });

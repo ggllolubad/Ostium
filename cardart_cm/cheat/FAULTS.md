@@ -125,3 +125,4 @@ No angular letter S (in a painted initial or on a seal): it is the sig rune. No 
 - the foe's raised hand (parts_fix3.handUp): the cuff's lip is faint now, so the wrist comes OUT of the sleeve: a new render cures old cards.
 - WARNING for every helper: CM/party and parts of CM/party/cards are SYMLINKS into /home/claude/ostium (the game). Writing through one changes the game. Check with ls -l; copy with cp -L.
 - tallies: a flat bar through two or more strokes can read as HH: four plain strokes, one steep slash. Never a comb of thick black notches.
+- (m42) A foe hit by something may have open raised hands (Cole: the 'defenceless victim' reading is far-fetched); a weapon is optional. Foes at the hero's depth are his height (head no bigger than his), full length or cut by the frame, never ending at a hem on the open floor. A thing held at mouth height reads as a pipe or horn.
