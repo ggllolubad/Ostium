@@ -10,9 +10,9 @@ before it is, and what the floor about the feet is like. Here that is put throug
 coat takes exactly the value a grey wall would have in the same place. scripts/room_light.gd reads the file; shaders/rig_lit, unit_lit, stage_floor.
 
 In the file (`tex`: a little picture, base64 PNG, 16 bit, value = max * (v / 65535) ^ 2, signed tiles about .5): tiles of 48 x 16, one under the other
-  0 sides   light from right + left + above + below     1 across  right - left     2 down  below - above     3 front  light on what faces us
-  4 behind  light from behind the figure (its rim)      5 lean    where that light leans to: r right-left, g below-above; b sun on the plane
-  6 air     the lit air before the figure (premultiplied colour), a how thick it is
+  0 right  1 left  2 above  3 below  4 front   how much of its own colour a surface shows that faces that way (the pen's K)
+  5 behind  the same for what faces away from us: the rim     6 lean  where that light leans to: r right-left, g below-above; b sun on the plane
+  7 air     the lit air before the figure (premultiplied colour), a how thick it is
 `floor` 74 x 10 tiles over y 385..480 of the painting: 0, 1, 2 what the floor keeps when the first, second, third light is taken away (0..1), wetness in the first's a; 3 its colour
 `front`  the ground that stands before the shoes (8 bit alpha, from 8 units above the feet line to 4 below)
 """
@@ -23,6 +23,7 @@ R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..
 sys.argv, _a = [sys.argv[0], "x", "x", "1", "0", "/dev/null"], sys.argv
 # how deep shoes stand in the ground, units of the painting (1.6 of them are 1.5 cm there): snow, mud, shingle, else flags and boards
 SINK = [(r"rime_(?!hall)|silence_(?!shrine)|barrow_mound|fleet_ice", 3.2), (r"mire_|brine_|garden_(walk|grove)", 2.4), (r"coast_(cove|cliffs)|hive_road|pyre_stake", 1.6)]
+TINT = .8   # how much of the walls' strength of colour their light carries (1: as painted; light that went from wall to wall twice carries more)
 LOOK = {}
 _src = open(SC + "room3/ink.py").read(); exec(re.search(r"^LOOK = dict\(.*?^\s+glow=.*?\)\s*(#[^\n]*)?$", _src, re.S | re.M)[0], LOOK); LOOK = LOOK["LOOK"]
 sys.argv = _a
@@ -66,27 +67,37 @@ def bake(room, d):
     if not outdoor: see = np.where(((hit == 2) & toward)[..., None], base * .8, see)
     # through a hole in a wall the sky is as bright as it is painted; its light is counted at its worth
     see = np.minimum(see, 1.6); gm = see.mean(-1, keepdims=True); see = np.clip(gm + (see - gm) * L["sat"], 0, None)   # the picture's own strength of colour
+    # what glows by itself (cells of poison, fungus, molten iron; not ice, which only passes the day on) and has no lamp of its own beside it: the picture clips such a thing at its paint,
+    # its light is worth more. Counted apart, and on top of what the pen gives a wall
+    Zp = hf[0]; gy_, gx_ = G.shape[:2]; px = ((np.arange(gx_) + .5) * 1480 / gx_ - 740) * Zp / 652; py = np.maximum(1.2 - (hf[1] + (np.arange(gy_) + .5) * (hf[2] - hf[1]) / gy_ - 300) * Zp / 652, .1)
+    at = np.stack([px[None, :, None] + D[None, None, :, 0] * t, py[:, None, None] + D[None, None, :, 1] * t, Zp + D[None, None, :, 2] * t], -1); lone = np.ones(t.shape, bool)
+    for lm in d["lamps"]: lone &= np.linalg.norm(at - lm[:3], axis=-1) > 1.6
+    burn = (em > .02) & lone & (hit == 1); glow = np.where(burn[..., None], np.minimum(see * 3., 2.4), 0); see = np.where(burn[..., None], see * .3, see)
     Wt = np.clip(D @ FACES.T, 0, None); Wt = Wt / Wt.sum(0); E = np.einsum("yxdc,df->yxfc", see, Wt)     # gy gx 6 3: what each side of the cube sees
     up_ = lambda A: cv2.resize(A.reshape(A.shape[0], A.shape[1], -1).astype(np.float32), (nx, ny), interpolation=cv2.INTER_CUBIC).reshape(ny, nx, *A.shape[2:]).astype(float)
-    E = np.clip(up_(E), .002, None); mean = E[:, :, [0, 1, 2, 3, 4]].mean((0, 1, 2))
-    # what the room itself sends back (Cole, 2026-12-23: the rooms' tints cast off their walls onto the figures): every side of the figure is lit by
-    # what stands on that side, in its colour. Light that has gone from wall to wall more than once is stronger in the walls' colour than one look
-    # at them. The pen's even `amb` keeps a small share; the whole stays about as bright as the pen makes the room's dark
-    tint = E / np.maximum(E.max(-1, keepdims=True), 1e-3); E2 = E * tint ** .35; E2 *= (lum(E) / np.maximum(lum(E2), 1e-4))[..., None]
-    gain = np.clip(1.55 * lum(amb) / lum(mean), .75, 1.7); A = .22 * .86 * amb + np.minimum(gain * E2, 1.1)
-    Kf = np.zeros((ny, nx, 6, 3)); P[..., :20] = np.stack([cv2.GaussianBlur(P[..., i].astype(np.float32), (0, 0), .6) for i in range(20)], -1); lamp = P[..., 1:19].reshape(ny, nx, 6, 3) * L["lampk"]; sv = P[..., 0]
+    Eg = np.clip(up_(np.einsum("yxdc,df->yxfc", glow, Wt)), 0, None); E = np.clip(up_(E), .002, None); mean = E[:, :, [0, 1, 2, 3, 4]].mean((0, 1, 2))
+    # What the room sends back (Cole, 2026-12-23: the rooms' tints cast off their walls onto the figures): every side of the figure is lit by what stands
+    # on that side, in its colour. How bright that is on the whole is the painter's to say: a white card stood on the stage inside the room's own scene
+    # and drawn with its own pen (tests: card.py) is the measure, so the sum is brought to the pen's `amb`; from which side and in what colour is measured
+    hue = lambda C, k: (lambda h: h / lum(h)[..., None])(np.maximum(C / np.maximum(lum(C), 1e-4)[..., None], .05) ** k)
+    tint = hue(E, TINT); al_ = .86 * lum(amb); A = al_ * (np.clip(lum(E) / lum(mean), .2, 4) ** .75)[..., None] * tint
+    P[..., :20] = np.stack([cv2.GaussianBlur(P[..., i].astype(np.float32), (0, 0), .6) for i in range(20)], -1); lamp = P[..., 1:19].reshape(ny, nx, 6, 3) * L["lampk"]; sv = P[..., 0]; Kf = np.zeros((ny, nx, 6, 3))
+    # the pen's grey `fill` and the painters' lamps without shadows on our side of the stage stand for that same light: they keep their strength and take its colour
     for f in range(6):
         a = L["sunk"] * sv * max(0., FACES[f] @ S); lc = lamp[:, :, f]; b = lc.max(-1); c = L["fillk"] * max(0, FACES[f] @ FILL) * (1 if f == 4 else .6); w = a + b + c + 1e-6
-        col = (a[..., None] * sun + lc + c * fill) / w[..., None]; Kf[:, :, f] = lit_to_k(L, w, col, A[:, :, f])
-    # laid out so that front + sides are summed before the pen's gamma: e = (K / 1.55) ^ (1 / gamma), hue kept
-    def enc(K): m = np.maximum(K.max(-1, keepdims=True), 1e-4); return K / m * (m / 1.55) ** (1 / g)
+        fc = lum(fill) * tint[:, :, f]; lt = (.5 * lc + .5 * lum(lc)[..., None] * tint[:, :, f]) if f == 4 else lc
+        col = (a[..., None] * sun + lt + c * fc) / w[..., None]; Kf[:, :, f] = lit_to_k(L, w, col, A[:, :, f]) + 1.5 * Eg[:, :, f]
+    Kf[:, :, 5] += np.maximum(E[:, :, 5] * hue(E[:, :, 5], .3) * lum(E[:, :, 5])[..., None] / np.maximum(lum(E[:, :, 5] * hue(E[:, :, 5], .3)), 1e-4)[..., None] - A[:, :, 5], 0)   # from behind: all that stands there, sky and all, at its worth
     # the eye is set by the bright opening behind them: whoever stands before it goes dark by some of the difference, as in a photograph
     glare = np.clip(lum(Kf[:, :, 5]) / np.maximum(lum(Kf[:, :, 4]), 1e-3), 1, 4) ** -.42; Kf[:, :, 4] *= glare[..., None]
     # and by the whole picture: figures of a middling coat (.38) should not stand out of a dusk as if a lamp were held to them. What is seen round
     # the stage, as far as it is not sky, sets the measure; a dark room keeps some of the difference, so that they are still read at a glance
     around = float(np.mean(np.sort(lum(np.clip(see[hit == 1], 0, 1)).ravel())[: int((hit == 1).sum() * .97)])); cx = slice(int(nx * .16), int(nx * .84)); mine = float(lum(Kf[ny // 3:, cx, 4]).mean()) * .38
-    expo = float(np.clip((1.25 * around / mine) ** .7, .66, .86)); Kf[:, :, :5] *= expo
-    e = enc(Kf); r, l, u, dn, fr, bk = [e[:, :, f] for f in range(6)]; back = Kf[:, :, 5]
+    expo = float(np.clip((1.25 * around / mine) ** .7, .85, 1)); Kf[:, :, :5] *= expo
+    # read at a glance: a figure in the dark is held up a little and one in full day held down, all its sides alike, so that lit and shaded keep their difference
+    F = cv2.GaussianBlur(np.maximum(lum(Kf[:, :, 4]), .05).astype(np.float32), (0, 0), 2.).astype(float); Kf[:, :, :5] *= (.82 * F ** -.32)[..., None, None]
+    # the brightest side ends where the pen's own paint ends (the white card: about 1.1), however strong the lamp
+    m = np.maximum(Kf[:, :, :5].max(-1, keepdims=True), 1e-4); Kf[:, :, :5] *= np.where(m > .7, .7 + .55 * (1 - np.exp(-(m - .7) / .55)), m) / m; r, l, u, dn, fr, back = [Kf[:, :, f] for f in range(6)]
     # what lies straight behind the figure at each place: its glare wraps round the edge
     lean = np.stack([lum(Kf[:, :, 0] - Kf[:, :, 1]), lum(Kf[:, :, 3] - Kf[:, :, 2])], -1); cone = np.clip((D[:, 2] - .3), 0, None) * 1.0
     dirx = np.einsum("yxdc,d->yxc", see, cone * D[:, 0]); diry = np.einsum("yxdc,d->yxc", see, cone * -D[:, 1]); tot = np.einsum("yxdc,d->yxc", see, cone); q = up_(np.stack([lum(dirx) / np.maximum(lum(tot), 1e-3), lum(diry) / np.maximum(lum(tot), 1e-3)], -1))
@@ -99,6 +110,7 @@ def bake(room, d):
     kk = P[..., 23]; vol = np.where(kk[..., None] > 1e-4, P[..., 20:23] / np.maximum(kk, 1e-4)[..., None], 0); va = np.clip(1 - np.exp(-kk * 1.6), 0, .45)
     low = np.clip((Y_ + .1) / 1.9, 0, 1); haze = .04 * L["airk"] / .5 * np.clip(14 / L["airz"][0], .3, 1) * (1.25 - .75 * low); airc = .5 * rgb(L["air"]) + .5 * np.clip(E[:, :, 5] * .8 + E[:, :, 4] * .2, 0, 1); ba = beam
     aa = 1 - (1 - haze) * (1 - va) * (1 - ba); air = airc * haze[..., None] + vol * va[..., None] + sh * ba[..., None]
+    cap = np.minimum(1, .26 / np.maximum(aa, 1e-3)); aa = aa * cap; air = air * cap[..., None]   # however thick the smoke, whom you fight is seen
     # floor
     Fd = d["floor"]; fal, wet, fs, fao, ffil, fz, fem = Fd[..., :3], Fd[..., 3], Fd[..., 4], Fd[..., 5], Fd[..., 6], Fd[..., 7], Fd[..., 8]; FL_ = Fd[..., 10:]
     lc = d["lamps"][:, 3:6]
@@ -136,9 +148,9 @@ def bake(room, d):
     # `fall`: snow or rain that comes down over the whole stage, near the eye too (a narrow box is only a drip in a corner)
     out = dict(room=room, made_by="tools/art/stage_light.py", z=round(float(zf), 3), y=[float(hf[1]), float(hf[2])], fy=[float(hf[3]), float(hf[4])], ry=[-8., round(fh / rs - 8, 3)], grid=[nx, ny], fgrid=[fx_, fr_], fall=[{k: v for k, v in q.items() if k in ("n", "fall", "col", "a", "w", "up")} for q in L.get("streaks") or [] if "box" in q and q["box"][4] <= 6.5 and q["box"][1] - q["box"][0] > 10], gamma=g, expo=round(expo, 3), ink=[round(float(v), 4) for v in black], paint_ink=[round(float(v), 4) for v in rgb(L["ink"])], sink=sink, sat=round(sat, 3), outdoor=outdoor, casters=casters, wet=round(float(wet[mid][:, stage].mean()), 3), water=round(float(Fd[..., 9][mid][:, stage].mean()), 3))
     sg = lambda t2: (t2, True); A4 = lambda c, al_=None: np.concatenate([c, np.ones(c.shape[:2] + (1,)) if al_ is None else al_[..., None]], -1)
-    tiles = [A4(r + l + u + dn), A4(r - l), A4(dn - u), A4(fr), A4(back), A4(np.stack([q[..., 0], q[..., 1], sv], -1)), A4(air, aa)]
+    tiles = [A4(r), A4(l), A4(u), A4(dn), A4(fr), A4(back), A4(np.stack([q[..., 0], q[..., 1], sv], -1)), A4(air, aa)]
     out["tex"] = pack(np.concatenate(tiles, 0)); out["floor"] = pack(floor); out["front"] = base64.b64encode(cv2.imencode(".png", (a * 255 + .5).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 9])[1]).decode()
-    return out, dict(around=around, K=Kf, air=air, aa=aa, back=back, lean=q, front=a, floor=floor, A=A, sv=sv)
+    return out, dict(Eg=Eg, around=around, K=Kf, air=air, aa=aa, back=back, lean=q, front=a, floor=floor, A=A, sv=sv)
 
 
 def pack(a):
@@ -166,7 +178,7 @@ def main():
         try:
             with tempfile.TemporaryDirectory() as T: o, x = bake(room, measure(room, T))
         except Exception as e: bad.append(room); print(room, "FAILED", repr(e)[:300]); continue
-        json.dump(o, open(f"{dst}{room}_stage.json", "w")); rows.append((room, x)); print(room, os.path.getsize(f"{dst}{room}_stage.json") // 1024, "KB expo", o["expo"], "around %.3f" % x["around"], [c["w"] for c in o["casters"]], "wet", o["wet"], "water", o["water"], "sat", o["sat"], "ink", o["ink"], "outdoor", o["outdoor"])
+        json.dump(o, open(f"{dst}{room}_stage.json", "w")); rows.append((room, x)); print(room, os.path.getsize(f"{dst}{room}_stage.json") // 1024, "KB glow", np.round(x["Eg"].mean((0, 1)).max(-1), 2).tolist(), "expo", o["expo"], "around %.3f" % x["around"], [c["w"] for c in o["casters"]], "wet", o["wet"], "water", o["water"], "sat", o["sat"], "ink", o["ink"], "outdoor", o["outdoor"])
     if sh: sheet(rows, sh)
     if bad: sys.exit("failed: " + " ".join(bad))
 
