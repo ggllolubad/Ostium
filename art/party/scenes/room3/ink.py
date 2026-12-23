@@ -228,6 +228,7 @@ def main():
                 crest = noise(w.shape, px, py / 1.0, 6 * S, 51)
                 c = np.where(w[..., None], wc, c); d = near(w) if False else None
                 e = np.zeros(w.shape, bool); e |= (sh(g[..., 4], 0, 1) != g[..., 4]) & w; dl = near(e); c = np.where((w & (dl < .9 * S))[..., None], c * .4 + rgb("#7f979a") * .28 * ss(-.4, .5, crest)[..., None], c)
+            c_void = c
             if Vl is not None:   # steam and smoke, cut into a few tones
                 mx, my = np.meshgrid((np.arange(x0, x1, dtype=np.float32) + .5) / S * VQ - .5, (np.arange(y0, y1, dtype=np.float32) + .5) / S * VQ - .5); vv = cv2.remap(Vl, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
                 a = np.clip(vv[..., 3], 1e-4, 1); vc = np.clip(vv[..., :3], 0, 4) / a[..., None]; q = a * 7 + noise(a.shape, px, py, 5 * S, 42) * .22; a2 = (np.floor(q) + ss(.32, .68, q - np.floor(q))) / 7; a = np.clip((L["volcel"] * a2 + (1 - L["volcel"]) * a) * L["volk"], 0, 1); c = c * (1 - a[..., None]) + vc * a[..., None]
@@ -236,6 +237,7 @@ def main():
                 a = np.clip(a * L["shaftk"], 0, 1); q = a * 6 + noise(a.shape, px, py, 5 * S, 41) * .25; a2 = (np.floor(q) + ss(.3, .7, q - np.floor(q))) / 6; a = .55 * a2 + .45 * a
                 c = c + (rgb(L["shaft"]) - c * .4) * a[..., None]
             if BL is not None: c = fx.add_bloom(c, BL, x0, y0, S)
+            if (vd := g[..., 17] < -.4).any(): c = np.where(vd[..., None], c * .10 + c_void * .9, c)   # no light falls across the void
             if SG and grp < 2: c = fx.streaks(c, np.where(g[..., 4] > 0, g[..., 0], 99), SG, px, py, S)
             if grp == 0:
                 v = 1 - L["vig"] * (np.abs(Xu / 1480 - .5) * 2) ** 2.6; c = c * v[..., None]; qa, qb, qk = L["quiet"]; c = c * (1 - qk * ss(qa - 30, qa + 30, Yu) * ss(qb + 60, qb, Yu))[..., None]
