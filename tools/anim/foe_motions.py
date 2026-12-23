@@ -398,3 +398,5 @@ def write_sets():
 if __name__ == "__main__":
     write_sets()
     figure_files()
+    import late   # single figures corrected by hand win over the sets written here
+    late.run()

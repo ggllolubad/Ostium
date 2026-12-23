@@ -55,3 +55,5 @@ if __name__ == "__main__":
     for k, d in {"thunder_seraph": seraph, "shattered_god": god, "rift_leviathan": leviathan}.items():
         json.dump(d, open(os.path.join(OUT, f"foe_{k}.json"), "w"), indent=1)
         print("wrote", k)
+    import late   # single figures corrected by hand win over the sets written here
+    late.run()

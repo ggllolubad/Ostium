@@ -1846,3 +1846,5 @@ if __name__ == "__main__":
         with open(os.path.join(OUT, f"foe_{key}.json"), "w") as f:
             json.dump(d, f, indent=1)
     print("wrote", len(R), "ruler sets")
+    import late   # single figures corrected by hand win over the sets written here
+    late.run()

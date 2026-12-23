@@ -135,10 +135,10 @@
 },
 "shear_b": {
 "pivot": [
-235.2,
-312.0
+180.0,
+380.4
 ],
-"parent": "hand_f"
+"parent": "shear_a"
 },
 "cloak": {
 "pivot": [
