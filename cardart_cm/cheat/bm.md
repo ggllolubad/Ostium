@@ -62,3 +62,15 @@
 - Places used: chapelPorch, torchDark, bareMoor + moorCart, stormHill, rainBreach, appleOrchard, quarryFloor, cobblesTop, stoa, mudDitch, underCart, sunField, fellRidge, bridgeAway, stable, shingleBeach + pebbles, quay, winterFord, barn + barnFloor, brickCellar.
 - Stances used: shoulder charge, bill over the back; lashed bill, lunge; wide swing, bareheaded; back view, bill level; broken overswing; braced under a bent haft; from above; reach and lean back; hands apart over a log; bill on shoulder, walking; butt planted, from behind; standing on a hull, bill down.
 - Fire at the feet and trailing skirts, half of what you think, hoods far apart; candle smoke = one soft curl, never a zigzag.
+
+## Lessons from batches E and F (2026-12-22). B3 = parts_bm3.js
+- Reads that failed: a loose rag on the hook = severed hand; hose on a line = hanging legs; blood in one mass = an arm; an even winding = a ladder or barbed wire; a hood from above = an onion; a net fixed to nothing; a straight arm with a fist = a punch; a pole from fist to belly. About 1500: no bunting, stripes, T-shirts, bulbs.
+- Blood: ripped(C, pts, w, runs, rim) = tear from the cloth's edge inward; goreArc(C, pts wound -> hook, spread). Drops: litDrops(C, [[x, y, size]]) small, blue-white. wrung(C, fist, fist, w) = twisted cloth, returns its lowest point.
+- Shafts: farShaft(C, near, far, w0, w1) then b.head(); bentShaft(C, pts, w) with bowBill(...).b.head(); wingSpear(C, butt, point, w, k), hook at its wings; flail(C, a, b, chain pts, R).
+- Winding: V = briarVine(C, pts, w0, w1, { leaves }); V.all(0.1), the thing, then V.part(t0, t1) for the turns in front. Fists last.
+- Figures: ironRuler(C, J, k) back(), front(), bill, pauldron() over its blade; topStand(C, p, facing, k, { l, r, spin }) = foe standing, from above; rearHorse(C, croup, k); mass(C, shapes, o) = many shapes, one outline.
+- castNet(C, four corners, pulls, { n, m, sag }) + B2.lash at beam and posts. burden(C, pts, w) = dark smoke. edgeGlow(C, b). armedShade(C, foot, k, { face, clip }). throneSteps returns { arm }.
+- Open palm: parts_or2 palm(C, wrist, deg, 1.4, { skin: '#6a4a30', curl: 0.02 }) over his fist; man's own open hand looks closed. Oracle upright: torso -8, head -6.
+- The spike over a pulled foe: P.put() + b.put() in a clip on his side, never putWith.
+- Places used: forgeYard (flipped), dawnRiver, stoneRoom + roughDoor, granary + flourFloor(C, null), floodTrench, fairGround, wheatEdge, washAlley, quayTop, hall + feastTable, judgementHall + throneSteps, netLoft, drawbridge, turretStair, woods + hedge (twice), fogField, nave, wellHouse, crossroads, boardsTop.
+- Stances used: bill flung up-right, close; wringing at chin height; own eyes; high butt, lean back; steep down from a bank; haft over the shoulder, walking off; one knee, level pull; ram along the shoulder; back view through a mesh; haft as a roof; one hand back, bill upright; hand on a shoulder.
