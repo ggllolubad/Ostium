@@ -1,6 +1,6 @@
 """The README banner and the repository's social preview, cut from the abbey yard's panorama (Cole, 2026-12-05: an
-updated view of the abbey). The yard is baked as one 360-degree strip (art/abbey_mock/pano.py ->
-assets/art/hub/ring/yard.png), so a long stretch of it is already a wide view of the abbey round its yard, the church
+updated view of the abbey). The yard is baked as one 360-degree strip (art/abbey_mock/yard3d/bake.py ->
+assets/art/hub/ring/yard_0/1.webp), so a long stretch of it is already a wide view of the abbey round its yard, the church
 in it; the title is set over the night sky beside the church.
     python3 tools/banner.py            # writes docs/media/banner.jpg (1920x600) and docs/media/social_preview.jpg (1280x640)
 """
@@ -16,12 +16,12 @@ CREAM, GOLD = (243, 230, 200), (226, 196, 120)
 
 def strip(church_at, cols, rows):
     """`cols` panorama columns (wrapping round) with the church's column at the fraction `church_at` across, rows 0..rows (of
-    the 1x strip: the 2x one is halved)."""
+    the strip at 760 px a radian)."""
     meta = json.load(open(PANO + ".json"))
     pad = meta.get("split", {}).get("pad", 0)
     im = np.concatenate([np.asarray(Image.open(PANO + "_%d.webp" % i).convert("RGB"))[:, pad:-pad or None] for i in (0, 1)], 1)
-    if meta["fl"] > 1000:   # baked at 2x: back to the 1x scale this cut is sized in
-        im = np.asarray(Image.fromarray(im).resize((im.shape[1] // 2, im.shape[0] // 2), Image.LANCZOS))
+    if meta["fl"] > 1000:   # baked denser: back to the 1x scale this cut is sized in
+        im = np.asarray(Image.fromarray(im).resize((round(im.shape[1] * 760 / meta["fl"]), round(im.shape[0] * 760 / meta["fl"])), Image.LANCZOS))
     W = im.shape[1]
     c0 = int(round(meta["buildings"]["church"]["az"] / (2 * np.pi) * W))
     idx = (np.arange(cols) + c0 - int(church_at * cols)) % W

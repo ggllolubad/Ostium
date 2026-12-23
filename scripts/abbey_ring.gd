@@ -1,7 +1,7 @@
 class_name AbbeyRing
 extends Control
 ## The abbey yard as one round town (Cole, 2026-12-05: the abbey rebuild). Prototype: the baked 360-degree panorama of
-## the yard (art/abbey_mock/pano.py -> assets/art/hub/ring/yard.png) shown through shaders/abbey_ring.gdshader, which
+## the yard (art/abbey_mock/yard3d/bake.py -> assets/art/hub/ring/yard_0/1.webp) shown through shaders/abbey_ring.gdshader, which
 ## turns it into a true perspective view at the current heading. The player turns by dragging, or with the arrow keys
 ## or A and D (the same on Windows and macOS); a turn coasts to a stop.
 ## Hovering a building lifts it, rings it in gold and shows its plaque (the hover mask, yard_mask.png, says which
@@ -11,16 +11,16 @@ extends Control
 signal building_pressed(key: String)
 signal saints_answered   ## the seven saints' heads touched in their order (the secret that shows the playtest switch)
 
-## The seven saints in the gallery over the church door, left to right: each head as [azimuth, panorama row], measured
-## at heading 0 from the yard view (Cole, 2026-12-20: a secret, "click all the heads of the statues on the front of the
-## church in some order", the upper ones only). Touching them in SAINT_ORDER shows the playtest switch in Settings.
-const SAINTS := [[-0.14503, 1031.1], [-0.08532, 1028.3], [-0.02499, 1026.9], [0.03420, 1027.0], [0.09445, 1028.6],
-	[0.15403, 1031.7], [0.21253, 1036.1]]
+## The seven saints in the gallery over the church door, left to right: each head as [azimuth, panorama row], written
+## with the picture into yard.json by art/abbey_mock/yard3d/bake.py (Cole, 2026-12-20: a secret, "click all the heads of
+## the statues on the front of the church in some order", the upper ones only). Touching them in SAINT_ORDER shows the
+## playtest switch in Settings.
+var saints: Array = []
 const SAINT_R := 12.0                  # a head's reach, in stage px at the middle of the view
 const SAINT_ORDER := [3, 0, 6, 1, 5, 2, 4]   # the middle saint, then the outer pair, then inward (left before right)
 var _saint_step := 0
 
-const PANO := "res://assets/art/hub/ring/yard_0.webp"   # and yard_1.webp: the 2x strip in two halves (pano.py --split)
+const PANO := "res://assets/art/hub/ring/yard_0.webp"   # and yard_1.webp: the strip in two halves (art/abbey_mock/yard3d/bake.py)
 const PANO1 := "res://assets/art/hub/ring/yard_1.webp"
 const META := "res://assets/art/hub/ring/yard.json"
 const MASK := "res://assets/art/hub/ring/yard_mask.png"
@@ -71,6 +71,7 @@ func _ready() -> void:
 	_mat.set_shader_parameter("pano1", load(PANO1))
 	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(META))
 	_meta = meta
+	saints = meta.get("saints", [])
 	var mtex: Texture2D = load(MASK)
 	_mask = mtex.get_image()
 	if _mask.is_compressed():
@@ -127,9 +128,9 @@ func _pano_at(p: Vector2) -> Vector2:
 func saint_at(p: Vector2) -> int:
 	var q := _pano_at(p)
 	var vk: float = FL / float(_meta.get("fl", FL))   # panorama rows to stage px
-	for i in SAINTS.size():
-		var da: float = absf(wrapf(q.x - float(SAINTS[i][0]), -PI, PI)) * FL
-		var dv: float = absf(q.y - float(SAINTS[i][1])) * vk
+	for i in saints.size():
+		var da: float = absf(wrapf(q.x - float(saints[i][0]), -PI, PI)) * FL
+		var dv: float = absf(q.y - float(saints[i][1])) * vk
 		if da * da + dv * dv <= SAINT_R * SAINT_R:
 			return i
 	return -1

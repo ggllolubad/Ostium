@@ -18,6 +18,10 @@ func _initialize() -> void:
 	Run.meta_load()
 	_seed_state()
 	var main := Control.new()
+	var stub := GDScript.new()   # hub.gd asks main for its co-op
+	stub.source_code = "extends Control\nvar coop = null\n"
+	stub.reload()
+	main.set_script(stub)
 	main.theme = UiStyle.make_theme()
 	main.size = Vector2(1600, 1000)
 	root.add_child(main)
