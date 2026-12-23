@@ -66,6 +66,7 @@ def layer_box(key, j, bone):
             continue
         a = np.array(Image.open(os.path.join(ROOT, "assets/art/rigs_li", key, l["name"] + ".webp")).convert("RGBA"))[:, :, 3]
         ys, xs = np.nonzero(a > 128)
+        ys, xs = ys / j.get("px", 1.0), xs / j.get("px", 1.0)   # pictures may be denser than the rig's grid (tools/art/figures_dense.py)
         if len(xs):
             lo = [min(lo[0], xs.min() + l["pos"][0]), min(lo[1], ys.min() + l["pos"][1])]
             hi = [max(hi[0], xs.max() + l["pos"][0]), max(hi[1], ys.max() + l["pos"][1])]
@@ -80,6 +81,7 @@ def far_tip(key, j, bone):
             continue
         a = np.array(Image.open(os.path.join(ROOT, "assets/art/rigs_li", key, l["name"] + ".webp")).convert("RGBA"))[:, :, 3]
         ys, xs = np.nonzero(a > 128)
+        ys, xs = ys / j.get("px", 1.0), xs / j.get("px", 1.0)   # pictures may be denser than the rig's grid (tools/art/figures_dense.py)
         if not len(xs):
             continue
         X, Y = xs + l["pos"][0], ys + l["pos"][1]

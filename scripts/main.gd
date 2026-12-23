@@ -3321,7 +3321,7 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 			Sfx.play("projectile", {"pos": from})
 			match fx:
 				"flask", "flask_high", "flask_ally":
-					await Vfx.thrown(fx_layer, from, to, v.held_texture("flask"), 0.42 if fx == "flask" else 0.55, 90.0 if fx == "flask" else 190.0)
+					await Vfx.thrown(fx_layer, from, to, v.held_texture("flask"), 0.42 if fx == "flask" else 0.55, 90.0 if fx == "flask" else 190.0, v.held_density("flask"))
 				"bolt", "bolt_big":
 					if elem == "lightning":
 						Vfx.bolt(fx_layer, from, to, col)

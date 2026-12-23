@@ -15,6 +15,7 @@
 // greens (P.rot*) and loam browns (P.loam*), so the world stays inside its palette.
 'use strict';
 const K = require('../kit');
+const { unmade } = require('./unmade');
 const { E, B, INK } = K;
 const { add, sub, mul, lerp, rot, mix, limb, ell, lp, frame } = E;
 const { split, side } = require('../dirAC');
@@ -370,15 +371,12 @@ function cutHoles(f, holes, draw, o = {}) {
   f.defs.push(`<clipPath id="${id}"><path clip-rule="evenodd" d="M-4000,-4000H8000V8000H-4000Z ${holes.map(circ).join(' ')}"/></clipPath>`);
   f.raw(`<g clip-path="url(#${id})">${body}</g>`);
   if (o.rims === false) return res;
-  const rims = () => { for (const [c, r] of holes) { const e = ell(c, r + 0.4, r + 0.4, 0, 32), e2 = ell(c, r + 2.6, r + 2.6, 0, 32); f.line(e2.concat([e2[0]]), 1.6, INK, { op: 0.7 }); f.line(e.concat([e[0]]), o.rimW ?? 1.6, o.rim || P.rim, { op: 0.95 }); f.line(ell(c, r + 1.2, r + 1.2, 0, 32).slice(17, 30), 1, P.rimD, { op: 0.6 }); } };
+  const rims = () => { for (const [c, r] of holes) unmade(f, c, r); };   // worlds/unmade.js
   if (o.shape) clipDraw(f, typeof o.shape === 'string' ? o.shape : E.smooth(o.shape), rims); else rims();
   return res;
 }
 // a void spot on a surface that is not cut through: a clean pale rim, a flat black core
-function voidDisk(f, c, rx, ry = rx, a = 0) {
-  f.part(ell(c, rx + 2.2, ry + 2.2, a, 28), { fill: P.rim, shade: 0.12, inkW: 1.1, inkHeavy: 1.1, cast: false, hatch: false, gritOp: 0.15 });
-  f.flat(ell(c, rx, ry, a, 28), P.void);
-}
+function voidDisk(f, c, rx, ry = rx, a = 0) { unmade(f, c, rx, ry, a); }   // worlds/unmade.js
 // A real eye opened in growth, hide or bark, set INTO the flesh: a wet socket shadow round it, a soft swollen lid with no
 // sticker outline, the fold above and the pouch below, an almond opening, the upper lid covering the top of the iris,
 // a wet lower rim. Never a round staring disc. s: width of the opening; a: its tilt; o.open 0 (shut) .. 1;

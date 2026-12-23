@@ -1193,7 +1193,8 @@ func _ruler_thumb(key: String, pos: Vector2, sz: Vector2) -> void:
 	var cw := float(j.canvas[0]) if j.has("canvas") else float(tex.get_width())
 	var ch := float(j.canvas[1]) if j.has("canvas") else float(tex.get_height())
 	var fb: Array = j.get("full_box", [0, 0, 0, 0])
-	at.region = Rect2(cw * 0.12 - float(fb[0]), ch * 0.08 - float(fb[1]), cw * 0.76, ch * 0.62)
+	var px: float = tex.get_width() / float(fb[2]) if float(fb[2]) > 0.0 else 1.0   # picture px per px of the rig's grid
+	at.region = Rect2((cw * 0.12 - float(fb[0])) * px, (ch * 0.08 - float(fb[1])) * px, cw * 0.76 * px, ch * 0.62 * px)
 	var tr := TextureRect.new()
 	tr.texture = at
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

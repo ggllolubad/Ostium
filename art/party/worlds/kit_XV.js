@@ -16,6 +16,7 @@
 // (the bible: "Gold leaf is allowed here, cracked over black"). Red only for blood, doom and rubric.
 'use strict';
 const K = require('../kit');
+const { unmade } = require('./unmade');
 const { E, B, INK } = K;
 const { add, sub, mul, lerp, rot, mix, limb, lp, ell, frame } = E;
 const { split, side } = require('../dirAC');
@@ -493,11 +494,7 @@ function burnHole(f, c, r, a = 0) {
 }
 // ---------------------------------------------------------------- void: clean round holes
 // a void spot on a surface that is not cut through: a clean pale rim, a black core, a faint violet heart
-function voidDisk(f, c, rx, ry = rx, a = 0, o = {}) {
-  f.part(ell(c, rx + 2, ry + 2, a, 26), { fill: o.rim || P.ashW, shade: 0.12, inkW: 1.1, inkHeavy: 1.1, cast: false, hatch: false, gritOp: 0.15 });
-  f.flat(ell(c, rx, ry, a, 26), '#040306');
-  f.flat(ell(add(c, [rx * 0.12, ry * 0.12]), rx * 0.42, ry * 0.36, a, 14), P.vioS, { op: 0.9 });
-}
+function voidDisk(f, c, rx, ry = rx, a = 0) { unmade(f, c, rx, ry, a); }   // worlds/unmade.js
 // draw() with clean round holes cut right through it (see-through), then clean rims. holes: [[centre, r], ...].
 // o.shape: clip the rims to this outline (pts or d) so a bite on an edge only rims the cloth that is left.
 function cutHoles(f, holes, draw, o = {}) {
@@ -507,7 +504,7 @@ function cutHoles(f, holes, draw, o = {}) {
   f.defs.push(`<clipPath id="${id}"><path clip-rule="evenodd" d="M-4000,-4000H8000V8000H-4000Z ${holes.map(circ).join(' ')}"/></clipPath>`);
   f.raw(`<g clip-path="url(#${id})">${body}</g>`);
   if (o.rims === false) return res;
-  const rims = () => { for (const [c, r] of holes) { const e = ell(c, r + 0.4, r + 0.4, 0, 32), e2 = ell(c, r + 2.4, r + 2.4, 0, 32); f.line(e2.concat([e2[0]]), 1.2, P.vio, { op: 0.55 }); f.line(e.concat([e[0]]), o.rimW ?? 1.5, o.rim || P.ashW, { op: 0.9 }); } };
+  const rims = () => { for (const [c, r] of holes) unmade(f, c, r); };   // worlds/unmade.js
   if (o.shape) clipDraw(f, typeof o.shape === 'string' ? o.shape : E.smooth(o.shape), rims); else rims();
   return res;
 }

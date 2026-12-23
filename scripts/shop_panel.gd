@@ -61,9 +61,9 @@ func _ready() -> void:
 	var art := "guesthouse" if shop == "company" else shop
 	L = all.get(art, {})
 	var bg := TextureRect.new()
-	bg.texture = load(UI + "panels/%s.png" % art)
+	bg.texture = load(UI + "panels/%s.webp" % art)
 	bg.size = size
-	Stage.centre(bg)   # painted past the stage: its veil reaches the window's edges
+	Stage.centre(bg, Vector2(2400, 1250))   # painted past the stage: its veil reaches the window's edges
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	_ambience(art)

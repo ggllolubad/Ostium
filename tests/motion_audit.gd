@@ -208,11 +208,11 @@ func _lowest(r: BoneRig) -> Dictionary:
 		var xf: Transform2D = root * r.bone_xform(String(l.bone), cache)
 		# the opaque part of the layer, not its transparent margin
 		if not _used.has(t[0]):
-			var img: Image = t[0].get_image()
+			var img: Image = BoneRig.art_image(t)
 			if img != null and img.is_compressed():
 				img = img.duplicate()
 				img.decompress()
-			_used[t[0]] = img.get_used_rect() if img != null else Rect2i(Vector2i.ZERO, Vector2i(t[0].get_size()))
+			_used[t[0]] = img.get_used_rect() if img != null else Rect2i(Vector2i.ZERO, Vector2i(t[2]))
 		var ur: Rect2i = _used[t[0]]
 		var p0 := Vector2(l.pos[0], l.pos[1]) + Vector2(ur.position)
 		var sz := Vector2(ur.size)
@@ -243,7 +243,7 @@ func _head_box(r: BoneRig) -> Dictionary:
 				continue
 			var p0 := Vector2(l.pos[0], l.pos[1])
 			lo = Vector2(min(lo.x, p0.x), min(lo.y, p0.y))
-			var p1: Vector2 = p0 + t[0].get_size()
+			var p1: Vector2 = p0 + t[2]
 			hi = Vector2(max(hi.x, p1.x), max(hi.y, p1.y))
 	if lo == Vector2.INF:
 		return {}
@@ -268,7 +268,7 @@ func _tip_of(mp: MotionPlayer, r: BoneRig, b: String, kids: Dictionary) -> Vecto
 			if t.is_empty() or t[0] == null:
 				continue
 			var p0 := Vector2(l.pos[0], l.pos[1])
-			var sz: Vector2 = t[0].get_size()
+			var sz: Vector2 = t[2]
 			for c in [p0, p0 + Vector2(sz.x, 0), p0 + Vector2(0, sz.y), p0 + sz]:
 				if c.distance_to(piv) > best.distance_to(piv):
 					best = c

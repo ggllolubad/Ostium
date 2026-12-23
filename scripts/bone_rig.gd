@@ -8,7 +8,7 @@ extends Control
 var rig: Dictionary = {}
 var key := ""
 var tex := {}            # layer name -> Texture2D
-var layer_tex := {}      # layer name -> [texture, pos] after variant swaps
+var layer_tex := {}      # layer name -> [texture, corner, size] after variant swaps (_entry)
 var order: Array = []    # layers sorted by z
 var angles := {}
 var shifts := {}         # bone -> Vector2: a bone moved in its parent's space (the pelvis dropping into a crouch)
@@ -39,7 +39,7 @@ func setup(k: String, display_size: Vector2) -> void:
 	order = rig.layers.duplicate()
 	order.sort_custom(func(a, b): return a.z < b.z)
 	for l in rig.layers:
-		layer_tex[l.name] = [_layer_texture(String(l.name)), Vector2(l.pos[0], l.pos[1])]
+		layer_tex[l.name] = _entry(String(l.name), l)
 	if relit():
 		material = RoomLight.material(RIG_LIT)   # lit by the scene's lights (shaders/rig_lit.gdshader)
 
@@ -48,6 +48,35 @@ const RIG_LIT := preload("res://shaders/rig_lit.gdshader")
 ## Relit rigs (Cole, 2026-12-07) store flat colour layers with a shading map beside each (tools/art/import_living_ink.py).
 func relit() -> bool:
 	return bool(rig.get("relit", false))
+
+## The layer pictures may be denser than the rig's own grid (since 2026-12-22, for 4K screens; tools/art/figures_dense.py),
+## or thinner (the browser demo). Every number in a rig's data and in the motions is on the grid, so a picture is always
+## drawn and measured at the size the data gives it, never at its own pixel size. An entry of layer_tex is
+## [texture, corner, size], corner and size on the grid.
+func _entry(file: String, d: Dictionary) -> Array:
+	var t := _layer_texture(file)
+	var sz := Vector2(d.size[0], d.size[1]) if d.has("size") else (t.get_size() if t != null else Vector2.ZERO)
+	return [t, Vector2(d.pos[0], d.pos[1]), sz]
+
+## Picture px per grid px of a layer entry.
+static func density(e: Array) -> float:
+	return (e[0] as Texture2D).get_width() / maxf(1.0, (e[2] as Vector2).x)
+
+## A layer entry's pixels at one per grid px, for code that reads its shape (Motion's tips, masses, corners).
+static func art_image(e: Array) -> Image:
+	var img: Image = (e[0] as Texture2D).get_image()
+	if img == null:
+		return null
+	if img.is_compressed():
+		img = img.duplicate()
+		img.decompress()
+	var w := maxi(1, roundi(e[2].x))
+	var h := maxi(1, roundi(e[2].y))
+	if absi(img.get_width() - w) > 1 or absi(img.get_height() - h) > 1:
+		img = img.duplicate()
+		img.clear_mipmaps()
+		img.resize(w, h, Image.INTERPOLATE_BILINEAR)
+	return img
 
 ## A layer's texture: for a relit rig its flat colour carrying its shading map as the normal texture, which
 ## shaders/rig_lit.gdshader reads to light it from each of the scene's lights.
@@ -77,11 +106,11 @@ func set_variant(v: String) -> void:
 		return
 	variant = v
 	for l in rig.layers:
-		layer_tex[l.name] = [_layer_texture(String(l.name)), Vector2(l.pos[0], l.pos[1])]
+		layer_tex[l.name] = _entry(String(l.name), l)
 	var vs: Dictionary = rig.variants.get(v, {})
 	for ln in vs:
 		var x: Dictionary = vs[ln]
-		layer_tex[ln] = [_layer_texture(String(x.file)), Vector2(x.pos[0], x.pos[1])]
+		layer_tex[ln] = _entry(String(x.file), x)
 	queue_redraw()
 
 func bones() -> Dictionary:
@@ -177,5 +206,5 @@ func _draw() -> void:
 			draw_set_transform_matrix(root * bone_xform(String(l.bone), cache))
 		else:
 			draw_set_transform_matrix(floor_xf)
-		draw_texture(lt[0], lt[1])
+		draw_texture_rect(lt[0], Rect2(lt[1], lt[2]), false)
 	draw_set_transform_matrix(Transform2D.IDENTITY)

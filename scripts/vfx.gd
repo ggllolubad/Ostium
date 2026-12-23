@@ -204,10 +204,11 @@ static func shake(node: Control, strength := 6.0, dur := 0.25) -> void:
 
 # ------------------------------------------------------------------ for the keyframed motions (2026-12-04)
 ## A held thing thrown in an arc, turning as it flies (the Alchemist's flask); awaitable. Falls back to a dot.
-static func thrown(layer: Node, from: Vector2, to: Vector2, tex: Texture2D, dur := 0.45, height := 110.0) -> void:
+static func thrown(layer: Node, from: Vector2, to: Vector2, tex: Texture2D, dur := 0.45, height := 110.0, px := 1.0) -> void:
+	# px: the picture's density over its rig's own grid (BoneRig.density)
 	var n := Sprite2D.new()
 	n.texture = tex if tex != null else DOT
-	n.scale = Vector2(0.55, 0.55) if tex != null else Vector2(0.8, 0.8)
+	n.scale = Vector2(0.55, 0.55) / px if tex != null else Vector2(0.8, 0.8)
 	n.position = from
 	layer.add_child(n)
 	var spin := 4.0 * signf(to.x - from.x + 0.01)

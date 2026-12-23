@@ -802,6 +802,15 @@ func held_texture(bone_name: String) -> Texture2D:
 			return bone.layer_tex.get(l.name, [null])[0]
 	return null
 
+## How dense that picture is over the rig's own grid, so the thrown copy keeps its size.
+func held_density(bone_name: String) -> float:
+	if bone != null:
+		for l in bone.rig.get("layers", []):
+			var e: Array = bone.layer_tex.get(l.name, [])
+			if String(l.bone) == bone_name and not e.is_empty() and e[0] != null:
+				return BoneRig.density(e)
+	return 1.0
+
 ## Hand point in this view's local coordinates (projectile origin).
 func hand_point() -> Vector2:
 	# a clip can throw from another hand than its set's (the Pursuivant flings from his free hand)

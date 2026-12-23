@@ -127,6 +127,48 @@ def _floor(im, y):
     return im
 
 
+# Bases that used to run out of the picture (2026-12-22). A ruler's water, snow, pit or tub was drawn past the canvas for
+# the edge to crop; since rigs keep what lies past it, the unfinished ends showed as flat slabs with a cut-off corner.
+# Here each listed layer thins away before its ends, and at its front edge, the way a card's floor fades into its
+# backdrop (ART_METHOD section 4). layer name after its number: (left, right, bottom) in canvas px; the fade is that wide
+# and finishes at the canvas's edge, or at the layer's own foot. 0 leaves a side alone.
+DISSOLVE = {
+    "simmering_matron": {"pool": (150, 150, 0)}, "best_families": {"heap": (90, 60, 0)}, "firstbreaker": {"shaft": (70, 70, 0)},
+    "cold_star": {"root": (260, 260, 90)}, "shock_eel": {"water": (130, 130, 60)}, "storm_petrels": {"water": (120, 120, 60)},
+    "thunder_whale": {"water": (200, 200, 90), "body": (0, 120, 0)}, "last_prize": {"sea": (170, 170, 80)}, "stilt_hall": {"water": (230, 230, 90)},
+    "fen_lurker": {"water": (120, 120, 40)}, "court_fool": {"steps": (70, 70, 0)}, "barrow_king": {"throne": (60, 60, 0)},
+    "antlion": {"crater": (60, 60, 0)}, "hive_queen": {"spire": (70, 70, 0)},
+}
+
+
+def dissolve(im, name, spec, pl, pt, W, foot, seed):
+    """`im` (a layer in the padded space) with its listed sides thinned away: a soft ramp whose edge wanders, broken up
+    finely so it reads as spray, snow or dust and not as a gradient."""
+    from scipy import ndimage
+    side = next((v for k, v in spec.items() if name.split("_", 1)[-1] == k), None)
+    if side is None:
+        return im
+    a = np.asarray(im, np.float32).copy()
+    h, w = a.shape[:2]
+    ys = np.nonzero(a[..., 3].max(1) > 8)[0]
+    if not len(ys):
+        return im
+    foot = min(foot, ys[-1])
+    r = np.random.default_rng(seed)
+    n = lambda s: (lambda q: q / (np.abs(q).max() + 1e-6))(ndimage.gaussian_filter(r.standard_normal((h, w)).astype(np.float32), s))
+    wander, fine = n(26) * 0.35 + n(9) * 0.2, n(1.6) * 0.22
+    x, y = np.arange(w)[None, :] - pl, np.arange(h)[:, None]
+    m = np.ones((h, w), np.float32)
+    ramp = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
+    L_, R_, B_ = side
+    for on, t in ((L_, (x - 4) / max(L_, 1)), (R_, (W - 4 - x) / max(R_, 1)), (B_, (foot - y) / max(B_, 1))):
+        if on:
+            t = np.broadcast_to(t, (h, w)).astype(np.float32)
+            m *= ramp(t + (wander + fine) * np.clip(1.2 - t, 0, 1) * np.clip(t * 6, 0, 1))
+    a[..., 3] *= m
+    return Image.fromarray(a.round().astype(np.uint8), "RGBA")
+
+
 def import_rig(key, src):
     rig = json.load(open(os.path.join(src, "rig.json")))
     # relight passes (art/party/render_rig_lit.js): the layers are stored in flat colour with a shading map beside each
@@ -146,17 +188,19 @@ def import_rig(key, src):
     # rim) is meant to stay hidden, as the canvas edge hid it before; a figure standing below its canvas keeps down to its feet
     floor_y = pt + max(H, rig["ground"])
     floor = lambda im: _floor(im, floor_y)
+    spec = DISSOLVE.get(key)
+    thin = lambda im, name: dissolve(im, name, spec, pl, pt, W, floor_y, sum(map(ord, name))) if spec else im
     full = Image.new("RGBA", (round((W + pl + pr) * RS), round((H + pt + pb) * RS)))
     layers = []
     for L in rig["layers"]:
-        im = floor(Image.open(os.path.join(src, L["name"] + ".png")).convert("RGBA"))
+        im = thin(floor(Image.open(os.path.join(src, L["name"] + ".png")).convert("RGBA")), L["name"])
         shaded, spos = crop_scale(im)
         if shaded is None:
             continue
         full.alpha_composite(shaded, (round(spos[0]), round(spos[1])))   # the rest pose keeps the painted light
         part, pos, sm = shaded, spos, None
         if relit:
-            flat = floor(Image.open(os.path.join(lit, "flat", L["name"] + ".png")).convert("RGBA"))
+            flat = thin(floor(Image.open(os.path.join(lit, "flat", L["name"] + ".png")).convert("RGBA")), L["name"])
             bb = flat.getchannel("A").getbbox()
             if bb:
                 box = (max(0, bb[0] - 2), max(0, bb[1] - 2), min(flat.width, bb[2] + 2), min(flat.height, bb[3] + 2))

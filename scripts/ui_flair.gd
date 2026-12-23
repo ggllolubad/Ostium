@@ -64,7 +64,8 @@ static func hero_face(h: Dictionary) -> Texture2D:
 			# full.webp can reach past the canvas (data/rigs_li full_box): the head's pivot is on the canvas's grid
 			var fb: Array = j.get("full_box", [0, 0, 0, 0])
 			at.atlas = tex
-			at.region = Rect2(hp[0] - fb[0] - r * 0.9, hp[1] - fb[1] - r * 1.25, r * 1.8, r * 2.0)
+			var px: float = tex.get_width() / float(fb[2]) if float(fb[2]) > 0.0 else 1.0   # picture px per px of the rig's grid
+			at.region = Rect2((hp[0] - fb[0] - r * 0.9) * px, (hp[1] - fb[1] - r * 1.25) * px, r * 1.8 * px, r * 2.0 * px)
 			return at
 	var old: Texture2D = load(h.get("art", Data.HEROES[h.key].art))
 	at.atlas = old

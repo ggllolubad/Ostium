@@ -25,7 +25,9 @@ import sys
 KEEP_WORLDS = {"drowned", "crypt"}
 KEEP_RULER = "drowned_king"      # scripts/demo.gd RULER: the demo's one Hunt
 KEEP_BUILDING = "church"         # scripts/demo.gd BUILDING: the only building of the abbey the demo opens
-BASE = "tests/*, tools/*, balance/*, art/*, docs/*, build/*"
+# the last two in every build: the old painted rooms and the old cut-out figures, all replaced by the Living Ink art
+# (2026-12-22: 296 MB nothing could show any more; the files stay in the repository)
+BASE = "tests/*, tools/*, balance/*, art/*, docs/*, build/*, assets/art/rooms/*.png, assets/art/rigs/*"
 
 
 def size_of(path):
@@ -103,7 +105,10 @@ def main():
 
 # throwaway checkouts only (see the docstring): the paintings and sound effects packed smaller for the browser
 WEB_TEXTURES = {"assets/art/cards": 0.8, "assets/art/hub": 0.85, "assets/art/rooms": 0.85}
-# no size limit: the church still and the yard panorama are placed by their pixel sizes (door shadows, the view)
+# no size limit on the abbey: the church still and the yard panorama are placed by their pixel sizes (door shadows, the
+# view). The combat rooms are stored for 4K (tools/art/rooms_render.py): the browser gets them at the size it had before,
+# and the figures, drawn at the size their data gives, may shrink the same way.
+WEB_LIMIT = {"assets/art/rooms": 2960}
 
 
 def web_assets():
@@ -121,6 +126,9 @@ def web_assets():
                     continue
                 t = re.sub(r"compress/mode=[01]\b", "compress/mode=1", t)
                 t = re.sub(r"compress/lossy_quality=[0-9.]+", f"compress/lossy_quality={WEB_TEXTURES[top]}", t)
+                lim = next((v for d, v in WEB_LIMIT.items() if root == d or root.startswith(d + "/")), 0)
+                if lim:
+                    t = re.sub(r"process/size_limit=\d+", f"process/size_limit={lim}", t)
                 n_tex += t != old
             elif 'importer="wav"' in t:
                 t = re.sub(r"compress/mode=\d", "compress/mode=2", t)   # QOA: about a fifth of the size

@@ -8,7 +8,8 @@ import os
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-OUT = os.path.join(ROOT, "assets", "art", "map")
+OUT = os.environ.get("MAP_OUT", os.path.join(ROOT, "assets", "art", "map"))
+SCALE = 2.5     # the sheet fills 1508 x 940 of the stage: 2.5 keeps it sharp on a 3840 x 2160 screen (2026-12-22)
 INK, WASH, RUB, PAPER = "#2b1d12", "#6f5036", "#9c3d2b", "#efe3c6"
 
 DEFS = f"""
@@ -294,7 +295,7 @@ def main():
     jobs.append(("cartouche.png", cartouche()))
     with sync_playwright() as p:
         b = p.chromium.launch()
-        pg = b.new_page()
+        pg = b.new_page(device_scale_factor=SCALE)
         for name, s in jobs:
             pg.set_content(f'<html><body style="margin:0;background:transparent">{s}</body></html>')
             pg.locator("svg").screenshot(path=os.path.join(OUT, name), omit_background=True)

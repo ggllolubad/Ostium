@@ -189,8 +189,10 @@ module.exports = (S, BK, cfg = {}) => {
     for (let i = 0; i <= 10; i++) { const t = i / 10, ww = w * 0.75 * Math.pow(Math.sin(Math.PI * (0.18 + t * 0.82)), 0.7) * Math.pow(1 - t, 0.35) * (1 + 0.18 * Math.sin(t * 9 + ph)), off = lean[0] * t * t + Math.sin(t * 3.2 + ph) * (w * 0.22 + h * 0.07) * t + curl * w * 0.4 * Math.pow(t, 3);
       const cx = b[0] + up[0] * h * t + off, cy = b[1] + up[1] * h * t; L.push([cx - sx * ww, cy - sy * ww]); Rt.push([cx + sx * ww, cy + sy * ww]); }
     return smooth([...L, ...Rt.reverse().slice(1)], true, 0.85); };
+  // the card art's fire tones (its rd/elem.js), kept here so the rooms draw without the card workspace
+  const FIRE = { ink: '#2a0e04', outer: '#b8401a', mid: '#e07a26', core: '#ffd98a', hot: '#fff6dc', smoke: '#2c2420' };
   function inkFire(X, Y, Z, w, h, o = {}) {
-    const E = require('../cards/rd/elem'), [x, y] = P(X, Y, Z), k = K(Z), Rr = Math.max(4, k * h * 0.62), c = o.col || E.col('fire');
+    const [x, y] = P(X, Y, Z), k = K(Z), Rr = Math.max(4, k * h * 0.62), c = o.col || FIRE;
     if (!S.DEFS.some(d => d.includes('id="rough"'))) S.DEFS.push(`<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>`);
     const up = [o.lean || 0, -1], n = o.licks2 || Math.max(7, Math.round(w / h * 14)), wide = Math.max(0.5, w / h);
     let out = '';

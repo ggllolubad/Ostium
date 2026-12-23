@@ -113,11 +113,12 @@ static func bleed(c: Control, edges := ALL) -> Control:
 
 ## Sets a TextureRect to its texture's own size, centred on the stage: for art painted wider and taller than the
 ## stage (the church, the abbey's scenes), whose middle 1600x1000 is the stage and whose margins fill the window.
-static func centre(t: TextureRect) -> TextureRect:
+## `drawn`: the size in stage px the art was drawn for, when its picture is stored denser than that (4K).
+static func centre(t: TextureRect, drawn := Vector2.ZERO) -> TextureRect:
 	if t.texture != null:
 		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		t.stretch_mode = TextureRect.STRETCH_SCALE
-		t.size = t.texture.get_size()
+		t.size = drawn if drawn != Vector2.ZERO else t.texture.get_size()
 		t.position = ((SIZE - t.size) * 0.5).round()
 	return t
 

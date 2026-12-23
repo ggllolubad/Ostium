@@ -350,7 +350,7 @@ func _clear_head(rig: BoneRig, c: Dictionary, keys: Array, parts: Dictionary) ->
 				continue
 			var p0 := Vector2(l.pos[0], l.pos[1])
 			lo = Vector2(min(lo.x, p0.x), min(lo.y, p0.y))
-			var p1: Vector2 = p0 + t[0].get_size()
+			var p1: Vector2 = p0 + t[2]
 			hi = Vector2(max(hi.x, p1.x), max(hi.y, p1.y))
 	if lo == Vector2.INF:
 		return
@@ -375,7 +375,7 @@ func _clear_head(rig: BoneRig, c: Dictionary, keys: Array, parts: Dictionary) ->
 						if t.is_empty() or t[0] == null:
 							continue
 						var p0 := Vector2(l.pos[0], l.pos[1])
-						var sz: Vector2 = t[0].get_size()
+						var sz: Vector2 = t[2]
 						for cnr in [p0, p0 + Vector2(sz.x, 0), p0 + Vector2(0, sz.y), p0 + sz]:
 							if cnr.distance_to(piv) > best:
 								best = cnr.distance_to(piv)
@@ -520,7 +520,7 @@ func _sign(rig: BoneRig, b: String, kids: Dictionary) -> float:
 			if String(l.bone) == b:
 				var t: Array = rig.layer_tex.get(l.name, [])
 				if not t.is_empty() and t[0] != null:
-					tip = Vector2(l.pos[0], l.pos[1]) + t[0].get_size() * 0.5
+					tip = Vector2(l.pos[0], l.pos[1]) + t[2] * 0.5
 				break
 	var d := (tip - p)
 	d.x *= facing   # foes are drawn mirrored
@@ -1029,7 +1029,7 @@ func _mass(rig: BoneRig, b: String, kids: Dictionary) -> Array:
 			var t: Array = rig.layer_tex.get(l.name, [])
 			if t.is_empty() or t[0] == null:
 				continue
-			var img: Image = t[0].get_image()
+			var img: Image = BoneRig.art_image(t)
 			if img == null:
 				continue
 			if img.is_compressed():
@@ -1066,7 +1066,7 @@ func _tip(rig: BoneRig, b: String, kids: Dictionary) -> Vector2:
 				continue
 			var p0 := Vector2(l.pos[0], l.pos[1])
 			lo = Vector2(min(lo.x, p0.x), min(lo.y, p0.y))
-			var p1: Vector2 = p0 + t[0].get_size()
+			var p1: Vector2 = p0 + t[2]
 			hi = Vector2(max(hi.x, p1.x), max(hi.y, p1.y))
 	if lo == Vector2.INF:
 		return Vector2(B[b].pivot[0], B[b].pivot[1]) + Vector2(0, 20)
@@ -1087,8 +1087,8 @@ func _art_corners(rig: BoneRig, b: String) -> Array:
 		if t.is_empty() or t[0] == null:
 			continue
 		var p0 := Vector2(l.pos[0], l.pos[1])
-		var img: Image = t[0].get_image()
-		var r := Rect2(Vector2.ZERO, t[0].get_size())
+		var img: Image = BoneRig.art_image(t)
+		var r := Rect2(Vector2.ZERO, t[2])
 		if img != null:
 			if img.is_compressed():
 				img = img.duplicate()
@@ -1113,9 +1113,9 @@ func _far_point(rig: BoneRig, b: String) -> Vector2:
 		var t: Array = rig.layer_tex.get(l.name, [])
 		if t.is_empty() or t[0] == null:
 			continue
-		var img: Image = t[0].get_image()
+		var img: Image = BoneRig.art_image(t)
 		var p0 := Vector2(l.pos[0], l.pos[1])
-		var sz: Vector2 = t[0].get_size()
+		var sz: Vector2 = t[2]
 		if img == null:
 			for c in [p0, p0 + Vector2(sz.x, 0), p0 + Vector2(0, sz.y), p0 + sz]:
 				if c.distance_to(piv) > best.distance_to(piv):
@@ -1143,7 +1143,7 @@ func _business_end(rig: BoneRig, b: String) -> Vector2:
 		var t: Array = rig.layer_tex.get(l.name, [])
 		if t.is_empty() or t[0] == null:
 			continue
-		var img: Image = t[0].get_image()
+		var img: Image = BoneRig.art_image(t)
 		if img == null:
 			continue
 		if img.is_compressed():
@@ -1306,7 +1306,7 @@ func _covers(rig: BoneRig, b: String, pt: Vector2) -> bool:
 		var t: Array = rig.layer_tex.get(l.name, [])
 		if t.is_empty() or t[0] == null:
 			continue
-		var img: Image = t[0].get_image()
+		var img: Image = BoneRig.art_image(t)
 		if img == null:
 			continue
 		var q := pt - Vector2(l.pos[0], l.pos[1])
