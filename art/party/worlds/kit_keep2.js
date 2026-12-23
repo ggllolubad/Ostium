@@ -61,7 +61,8 @@ function face(f, HC, H, hA, L) {
   });
   // ---- eye: a socket under the brow, a ball set back in it, a lid with weight
   const lid = L.lid ?? 0.02, [gx, gy] = L.look || [0, 0], bag = L.bags ?? 0.5, ey = L.eyeY || 0;
-  const Y = p => p.map(q => q.length > 2 ? [q[0], q[1] + ey, 1] : [q[0], q[1] + ey]);
+  const tl = L.tilt || 0, yy = q => q[1] + ey + (q[0] < 0.24 ? tl * (0.13 - q[0]) : 0);   // tilt: the lid's outer corner hangs (sorrow, worry)
+  const Y = p => p.map(q => q.length > 2 ? [q[0], yy(q), 1] : [q[0], yy(q)]);
   FL(Y([[0.015, -0.062], [0.055, -0.112], [0.14, -0.13], [0.23, -0.112], [0.245, -0.045], [0.2, 0.004], [0.11, 0.014], [0.04, -0.012]]), mix(sh, L.cool, 0.2), (L.sock ?? 0.35) + 0.12);
   FL(Y([[0.245, -0.1], [0.285, -0.12], [0.312, -0.1], [0.306, -0.05], [0.272, -0.02], [0.25, -0.04]]), mix(sh, L.cool, 0.25), (L.sock ?? 0.35) + 0.2);
   if (!L.blind) {
@@ -201,7 +202,7 @@ function rope(f, pts, w, col = '#8a7a56') {
 // front) with the dark of the turn just inside them
 function belt(f, pts, w, x0, x1, col) {
   const a = pts[0], b = pts[1], y = pts[pts.length - 1], z = pts[pts.length - 2], P = [add(a, mul(norm(sub(a, b)), 16)), ...pts, add(y, mul(norm(sub(y, z)), 16))];
-  clipTo(f, [[x0, a[1] - 60, 1], [x1, y[1] - 60, 1], [x1, y[1] + 60, 1], [x0, a[1] + 60, 1]], () => { rope(f, P, w, col); f.flat([[x0 - 2, a[1] - 14, 1], [x0 + 5, a[1] - 14, 1], [x0 + 8, a[1] + 14, 1], [x0 - 2, a[1] + 14, 1]], '#120c08', { op: 0.42 }); f.flat([[x1 + 2, y[1] - 14, 1], [x1 - 7, y[1] - 14, 1], [x1 - 10, y[1] + 14, 1], [x1 + 2, y[1] + 14, 1]], '#120c08', { op: 0.42 }); });
+  clipTo(f, [[x0, a[1] - 60, 1], [x1, y[1] - 60, 1], [x1, y[1] + 60, 1], [x0, a[1] + 60, 1]], () => { rope(f, P, w, col); const e = (p, q, k) => [p, add(p, mul(norm(sub(q, p)), k))]; f.line(e([x0, lerp(a, b, (x0 - a[0]) / (b[0] - a[0]))[1]], b, 6), w + 2, '#120c08', { op: 0.45, straight: true }); f.line(e([x1, lerp(y, z, (x1 - y[0]) / (z[0] - y[0]))[1]], z, 8), w + 2, '#120c08', { op: 0.45, straight: true }); });
 }
 function ropeEnd(f, p, sw, L, w, col) { rope(f, [p, add(p, [sw * 0.6, L * 0.33]), add(p, [sw * 1.1, L * 0.7]), add(p, [sw, L])], w, col); const t = add(p, [sw, L]); f.part([[-w * 0.75, -4], [w * 0.75, -4], [w * 0.8, 4], [-w * 0.8, 4]].map(q => add(t, q)), { fill: mix(col || '#8a7a56', '#5a3a20', 0.4), shade: 0.4, inkW: 1.1, inkHeavy: 1.5, cast: false, hatch: false }); for (let j = -2; j <= 2; j++) f.line([add(t, [j * w * 0.3, 4]), add(t, [j * w * 0.5, 11 + (j % 2) * 2])], 1.2, mix(col || '#8a7a56', '#2a1c10', 0.35)); }
 function ropeKnot(f, k, w, col = '#8a7a56') { const c = V2.dye(col); f.part([[-1.3, -0.5], [-0.3, -1.15], [1.0, -0.75], [1.4, 0.3], [0.5, 1.1], [-0.9, 0.95]].map(q => add(k, mul(q, w))), { fill: col, shadow: c.dd, light: c.l, shade: 0.4, inkW: 1.3, inkHeavy: 2.2, hatch: false }); f.stroke([[-1.1, 0.3], [0, -0.4], [1.2, -0.1]].map(q => add(k, mul(q, w))), 1.8, INK, { op: 0.8 }); f.stroke([[-0.4, 0.9], [0.25, 0.1], [0.4, -0.9]].map(q => add(k, mul(q, w))), 1.5, INK, { op: 0.8 }); }
