@@ -14,6 +14,13 @@ def build(src):
 def soften(i):
     """one ray a pixel leaves steps on the lines: a breath of blur, half a pixel wide"""
     import numpy as np,cv2;a=np.asarray(i).astype(np.float32)/255;q=a.copy();q[...,:3]*=a[...,3:];q=cv2.GaussianBlur(q,(0,0),.62);q[...,:3]/=np.maximum(q[...,3:],1e-4);return Image.fromarray((np.clip(q,0,1)*255+.5).astype(np.uint8),'RGBA')
+def worn(i,at=(.36,.42),r=.62,dark=.42,sat=.80,dirt=.30,seed=3,gain=1.0):
+    """the last hand over a still picture: the light stays round `at` (parts of the frame) and lets the rest go into the dark, colours lose their shop freshness, dirt lies in clouds and specks"""
+    import numpy as np,cv2;a=np.asarray(i.convert('RGBA')).astype(np.float32)/255;H_,W=a.shape[:2];g=np.random.default_rng(seed);n=np.zeros((H_,W),np.float32)
+    for k,w in((6,.34),(16,.28),(44,.22),(130,.16)): n+=w*cv2.resize(g.random((int(k*H_/W)+3,k+3),dtype=np.float32),(W,H_),interpolation=cv2.INTER_CUBIC)
+    Y,X=np.mgrid[0:H_,0:W].astype(np.float32);d=np.hypot((X/W-at[0]),(Y/H_-at[1])*H_/W)/r;c=a[...,:3];l=c@np.float32([.3,.55,.15])
+    c=l[...,None]+(c-l[...,None])*sat;c=c*(1-dirt*np.clip((n-.40)*3.2,0,1))[...,None];c=c*(gain*(1-(1-dark)*np.clip(d,0,1.25)**1.6*.8))[...,None];l=c@np.float32([.3,.55,.15]);t=np.clip(1-l/.30,0,1)[...,None]
+    c=c*(1-.22*t)+l[...,None]*t*np.float32([.80,.95,1.30])*.16;return Image.fromarray((np.clip(np.dstack([c,a[...,3:]]),0,1)*255+.5).astype(np.uint8),'RGBA')
 def load(p):
     d=open(p,'rb').read();w,h=struct.unpack('ii',d[:8]);return Image.frombytes('RGBA',(w,h),d[8:])
 if __name__=='__main__':

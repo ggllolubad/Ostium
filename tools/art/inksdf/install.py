@@ -5,6 +5,7 @@ from PIL import Image
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import run
 A=os.path.join(run.H,'..','..','..','assets','art');T=os.environ.get('INKSDF_OUT','/tmp/inksdf/fin');what=sys.argv[1];names=sys.argv[2:]
 SC={'field_camp':('camp','1500x750','ui/vignettes/field_camp.png'),'crypt_offer':('crypt','1280x800','ui/vignettes/crypt_offer.png'),'ground':('ground','2880x1800','stage/ground.webp'),'table':('table','4320x2232','map/table.webp'),'desk':('table','4320x2700','ui/album/desk.webp'),'closed':('book','340x424','ui/album/closed.png')}
+GRADE={'table':dict(at=(.24,.40),r=.80,dark=.42,sat=.66,dirt=.34,gain=.82),'desk':dict(at=(.24,.30),r=.85,dark=.42,sat=.66,dirt=.34,gain=.86),'ground':dict(at=(.40,.80),r=1.1,dark=.6,sat=.9,dirt=.30)}   # the last hand: run.worn
 def r(*a): subprocess.check_call([sys.executable,os.path.join(run.H,'run.py'),*a])
 if what in('icons','marks'):
     m=what=='marks'
@@ -20,5 +21,6 @@ else:
         c,sz,o=SC[n];big=o.endswith('webp');w,h=map(int,sz.split('x'))   # the wide ones: one ray a pixel, softened
         r(c+'.cpp',n,'--size',sz,'--ss','1' if big else '3' if n=='closed' else '2','--out',T);i=Image.open(os.path.join(T,n+'.png'))
         if big: i=run.soften(i)
+        if n in GRADE: i=run.worn(i,**GRADE[n])
         if n not in('closed',): i=i.convert('RGB')
         i.save(os.path.join(A,o),**(dict(quality=90,method=5) if o.endswith('webp') else dict(optimize=True)))
