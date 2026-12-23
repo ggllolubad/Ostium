@@ -80,6 +80,19 @@ The machine is shared: a draft at 0.5 takes about 30 s of work (minutes of waiti
 slot: `r bash -c "draft.py a ...; draft.py b ..."`, and write the next thing while you wait.
 Example rooms: `brine_grotto.cpp` (natural rock and water), `throne.cpp` and `belfry.cpp` (built stone, timber, hangings).
 
+## Seas, storms and ships (room3/coast.h, room3/fleet.h, 2026-12-23)
+`stormSky(r, lx, ly, wx, wy, bright, dark, mid, pale)` a cloud bank lit from one place, for `SKY_ID`. `sea(x, z, amp, dir, crest)` a steep sea, `foamNet` white water, `seaSurf` its colour.
+`slateOut` + `slateSurf` a slate cliff with its tide marks. `ship(p, Ship{half length, half beam, depth}, hole, part)` a planked hull, whole or with its ribs bare where `hole(x, v) > 0`; `shipSurf`.
+`rigging`, `sail`, `blackShip`, `rigSurf` (fleet.h) masts, yards, shrouds and dead sails under rime. Examples: `coast_cliffs`, `coast_cove`, `coast_boss`, `fleet_*`.
+
+## What the first ten rooms taught
+- The near frame must stay outside x 250..1240 below y 230, or it stands on the fighters: a rock 1 m wide at Z 3.7 is 180 units across.
+- Light through an opening needs three things: the wall behind it ends (`fmaxf(d, -(a + .8f))`), nothing solid stands outside, and SUN_SOFT 60 or more. Ask with a ray from the floor toward
+  SUN_DIR which thing blocks it.
+- One opening with its boards or glass gone gives one strong beam, and that beam makes the room. Even light from every window makes none.
+- Barnacles, moss and frost in patches (`patchy`) with bare stone between; spread evenly they read as noise.
+- A radius worked out from height (`r - k * (y - y0)`) goes negative far away and leaves crumbs in the air: clamp it.
+
 ## Traps
 - A jump in distance (an `if` that answers 0.5 on one side and 3 on the other) is safe only if both are too small, never too big.
 - Shadow patches that look like noise or tree rings: relief not taken at `onto(...)`, or a shape whose distance is too big (thin, bent or stretched things: multiply by 0.5..0.8). Look with `--facts`.

@@ -5,7 +5,7 @@
 // Under the window hangs the cloth of estate, seven lengths of blue velvet gone to rags; his carpet still runs down the steps.
 #include "stone.h"
 #include "things.h"
-enum { WALL = 1, WATER, PIER, FLOOR, STEP_, CLOTH, CARPET, GLASS, LEAD, GOLD, WOODM, IRON, CORAL, KELP, VOIDID, SILT, ROOF, SKY };
+enum { WALL = 1, WATER, PIER, FLOOR, STEP_, CLOTH, CARPET, GLASS, LEAD, GOLD, WOODM, IRON, CORAL, KELP, VOIDID, SILT, ROOF, SKY, DARKD };
 #define WATER_ID 2
 #define SKY_ID 18
 #define NEARZ 2.4f
@@ -51,7 +51,7 @@ static H map(v3 p) { H h = {99, 0};
       out += .10f * ss(.75f, .70f, p.y) + .05f * expf(-sq((p.y - .78f) / .05f)) + .09f * expf(-sq((p.y - 4.15f) / .07f));            // plinth, its roll, the string course
       float d = a - out; if (w.k == 0) { float o = lancet(p); d = smax(d, -o, .05f); float fz = fmodf(p.z - 5.3f + 34, 3.4f) - 1.7f; (void)fz; float fr2 = fmaxf(fabsf(o - .09f) - .08f, fabsf(p.x - LX) - .07f); put(h, fr2, PIER); }
       if (w.k == 2) { float o = len2(p.x - WX, p.y - WY) - WR - .16f - .5f * fmaxf(0, AZ + AR - .1f - p.z); if (p.z > AZ + 3) d = smax(d, -(o) * .8f, .05f); }
-      if (w.k == 1) { float o = doorR(p); d = smax(d, -o, .04f); put(h, fmaxf(fabsf(o - .13f) - .12f, fabsf(p.x - RX) - .10f), PIER); }
+      if (w.k == 1) { put(h, RX + .72f - p.x, DARKD); float o = doorR(p); d = smax(d, -o, .04f); put(h, fmaxf(fabsf(o - .13f) - .12f, fabsf(p.x - RX) - .10f), PIER); }
       put(h, fmaxf(d, -(a + .8f)) * .9f, WALL); }
     if (p.z > AZ + 3) { put(h, wheel(p, false) * .9f, PIER); if (p.z > AZ + AR - .1f) { put(h, wheel(p, true), LEAD); } v3 q = p - V(WX, WY, AZ + AR + .14f); put(h, fmaxf(len(V(q.x, q.y, q.z * 2.2f)) - .40f, -q.z - .2f) * .5f, GOLD); put(h, fminf(box(q + V(0, 0, .17f), V(.055f, .30f, .035f), .01f), box(q + V(0, -.08f, .17f), V(.21f, .055f, .035f), .01f)), LEAD); }
     for (float z : PZ) { float r = len2(p.x - PX0, p.z - z); if (r > 1.9f) { put(h, r - 1.35f, PIER); continue; } float an = atan2f(p.x - PX0, z - p.z), base = r - pierR(p.y); if (base > .3f) { put(h, base - .12f, PIER); continue; } Block b = ashlar(an * .74f, p.y, .72f, 1.2f, .6f, (int)(z * 3)); float shell, o = b.out + crust(V(an * .74f, p.y, z), .75f * ss(2.4f, .8f, p.y) * patchy(p), shell); float d = base - o;
@@ -105,6 +105,7 @@ static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; float n1 = n
   else if (s.id == CORAL) { s.al = mix3(hex(0x8f8578), hex(0xb9ab96), .5f + .5f * ns(p * 12)); s.wet = .4f; }
   else if (s.id == KELP) { s.al = mix3(hex(0x2a3b26), hex(0x46552e), .5f + .5f * ns(V(p.x * 22, p.y * 3, p.z * 22))); s.wet = .7f; s.gl = 14; }
   else if (s.id == VOIDID) { s.al = V(.006f, .006f, .010f); s.wet = 0; }
+  else if (s.id == DARKD) { float b = fr(p.z / .16f); s.al = hex(0x2c2c2a) * (1 + .3f * n2); s.ln = .8f * ss(.06f, .02f, fminf(b, 1 - b)); }
   else if (s.id == ROOF) { float c = fr(p.z * .9f), r = fr(p.x * .7f + .5f * floorf(p.z * .9f)); s.al = hex(0x4a5554) * (1 + .2f * n2); s.ln = .6f * ss(.03f, .01f, fminf(fminf(c, 1 - c), fminf(r, 1 - r))); }
   s.id = id0; }
 #include "main.h"

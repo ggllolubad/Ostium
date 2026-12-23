@@ -1,0 +1,72 @@
+// World VI, the Stormwrack Coast: THE WHALE'S ROADS (boss room, the Thunder Whale). Rebuilt in real space, 2026-12-23.
+// The wreckers' whaling slip at the foot of the point. The company stands on a shelf of slate; a timber slipway runs from it down into the
+// surf. Left, under the cliff: the try-works, two iron pots in their brick furnace, cold, and the harpoon rack, half empty: the rest
+// are in the whale. The flensing gantry leans out over the slip with its chain, and a lesser whale's jaw stands beside it as an arch.
+// Out on the right two stacks of slate make a gate to the open sea, and between them the storm breaks white. He comes in there.
+#include "coast.h"
+enum { ROCK = 1, WATER, SEA_, SHELF, TIMB, IRON, BONE, BRICK, ROPE_, SKY, KELP, WOODM, POT, LAMPG, HOOP };
+#define WATER_ID 2
+#define SKY_ID 10
+#define NEARZ 2.4f
+#define STEP .85f
+#define FARZ 120.f
+#define GBOX -11.f, 14.f, -1.2f, 10.f, 2.6f, 27.f
+#define GCELL .09f
+#define SUN_DIR V(.24f, .42f, 1.f)
+#define SUN_TOP 14.f
+#define SUN_SOFT 6.f
+static float shelfX(float z) { return 1.35f - .10f * (z - 6) + .38f * sinf(z * 1.15f + 1.2f) + .15f * sinf(z * 3.3f) - 1.2f * ss(10.2f, 13.f, z); }
+static float shelfD(v3 p) { return smax((p.x - shelfX(p.z)) * .85f, p.z - 13.6f + .5f * ns(V(p.x * .5f, 1, 0)), .8f); }
+static float cliff(v3 p) { float x0 = -5.1f - .7f * ss(6.5f, 9.5f, p.z) + 1.1f * ss(11.5f, 15.f, p.z) - .16f * p.y + .5f * ns(V(2, p.y * .3f, p.z * .3f)); return fmaxf((p.x - x0) * .88f, (p.z - 17.5f - .3f * p.y) * .8f); }
+struct St { v3 c; float r, h; }; static const St STK[] = {{{-.35f, -1, 21.5f}, 2.25f, 7.4f}, {{12.9f, -1, 19.5f}, 4.1f, 10.8f}, {{9.4f, -1, 36.f}, 1.7f, 2.9f}};
+static float stackD(v3 p, const St &s) { v3 q = p - s.c; float t = sat(q.y / s.h), r = s.r * (1.10f - .42f * t - .22f * ss(.55f, .75f, t) * ss(1.f, .8f, t) + .18f * ss(.12f, 0, t)); float ang = atan2f(q.z, q.x); return smax((len2(q.x, q.z * .9f) - r * (1 + .10f * sinf(ang * 3 + s.c.x) + .06f * sinf(ang * 5))) * .85f, q.y - s.h + .10f * s.r * sinf(q.x * 1.1f + 1), .5f); }
+static float slip(v3 p, int &k) { k = 0; v3 A = V(-.75f, .10f, 8.6f), B = V(4.4f, -1.15f, 13.8f); v3 d = nrm(B - A), sd = nrm(cross(V(0, 1, 0), d)), up = cross(d, sd), q = p - A; float x = dot(q, d), z = dot(q, sd), y = dot(q, up), L = len(B - A); float pl = fr(x / .27f), id = floorf(x / .27f); float e = fmaxf(-x, x - L), board = box(V((pl - .5f) * .27f, y - .045f - .010f * h1((int)id, 2), z - .06f * (h1((int)id, 3) - .5f)), V(.122f, .032f, .92f - .10f * h1((int)id, 4)), .006f); if (h1((int)id, 7) < .10f) board = 9; float bm = 9; for (float zz : {-.72f, 0.f, .72f}) bm = fminf(bm, fmaxf(fabsf(z - zz) - .085f, fabsf(y + .09f) - .10f)); float dd = fmaxf(fminf(board, bm), e); for (float zz : {-.40f, .40f}) dd = fminf(dd, fmaxf(len2(z - zz, y - .10f) - .035f, e)); return dd; }
+static void setup() {}
+static float wall(float x, float z, float &w) { float c = 8.9f + .32f * sinf(x * .55f) + .22f * ns(V(x * .5f, 3, 0)), t = (z - c); w = ss(1.6f, 3.4f, x) * (.85f + .25f * ns(V(x * .6f, 8, 0))); return w * 1.15f * expf(-sq(t / (t < 0 ? .42f : 1.5f))); }     // the breaker coming in: steep toward us, long behind
+static float seaY(float x, float z, float &b, float &w) { float k = ss(9.5f, 17, z); return -.42f + sea(x, z, .10f + .55f * k, {-.10f, -.995f}, b) + wall(x, z, w); }
+static H map(v3 p) { H h = {99, 0};
+  if (VIS & 4) { const int M = 2000; auto f = [](v3 p) { return fminf(len(V((p.x + 3.55f) * .9f, (p.y - .05f) * .75f, p.z - 3.7f)) - .84f, len(V((p.x + 3.85f), (p.y - 2.1f) * .55f, p.z - 4.0f)) - .78f); }; float a = f(p); if (a > .8f) put(h, a - .55f, M + ROCK); else { v3 q = onto(f, p, a); float e; put(h, (a - slateOut(q * 1.7f, .35f, e) * .46f - slateShells(q, .8f)) * .36f, M + ROCK); }
+    { v3 q = p - V(-2.98f, .76f, 3.40f); float r = len2(q.x, q.z), d = 9; for (int i = 0; i < 4; i++) d = fminf(d, len2(r - .17f - .017f * i, q.y - .036f * i) - .021f); put(h, d, M + ROPE_); }
+    put(h, weed(p, V(-2.78f, .55f, 3.2f), .5f, .036f, 3), M + KELP);
+    { v3 a2 = V(-2.62f, .30f, 3.0f), b2 = V(-1.55f, 1.62f, 3.9f); (void)a2; (void)b2; } return h; }
+  if (VIS & 1) {
+    float a = cliff(p); if (a > 1.6f) put(h, a - 1.1f, ROCK); else { v3 q = onto(cliff, p, a); float e; put(h, (a - slateOut(q, ss(1.4f, .5f, p.y), e) - slateShells(q, .7f)) * .36f, ROCK); }
+    for (auto &s : STK) { if (len2(p.x - s.c.x, p.z - s.c.z) > s.r * 1.4f + 2.f) { put(h, len2(p.x - s.c.x, p.z - s.c.z) - s.r * 1.35f - .8f, ROCK); continue; } float d = stackD(p, s); if (d > 1.3f) { put(h, d - .8f, ROCK); continue; } auto f = [&](v3 q) { return stackD(q, s); }; v3 q = onto(f, p, d); float e; put(h, (d - slateOut(q + s.c, .15f, e) * 1.1f) * .34f, ROCK); }
+    // the shelf: slate flags laid by the sea, its edge broken down into the water
+    { float s = shelfD(p); if (p.y > .9f) put(h, p.y - .5f, SHELF); else if (s > 1.2f) put(h, s - .8f, SHELF); else { Vo c = voro(V(p.x * .72f + .12f * ns(p * .9f), 0, p.z * 1.05f)); float jt = c.b - c.a, top = .010f + .030f * (c.r - .5f) + .024f * ns(V(p.x * .7f, 1, p.z * .7f)) - .035f * ss(.055f, .012f, jt) + .005f * ns(V(p.x * 7, 2, p.z * 7)) + .5f * ss(-4.0f, -5.4f, p.x); float e, D = s < .6f ? slateOut(V(p.x - s, p.y, p.z), .5f, e) * .6f : 0; put(h, smax(s - D, p.y - top, .05f) * .5f, SHELF); put(h, fmaxf(p.y + .018f - (PX < .05f ? .0016f * ns(V(p.x * 4, 0, p.z * 8)) : 0), s + .35f), WATER); } }
+    { float b, w; if (p.y < 2.4f) put(h, (p.y - seaY(p.x, p.z, b, w)) * (p.z < 11 && p.x > 1 ? .42f : .6f), SEA_); else put(h, p.y - 1.9f, SEA_); }
+    if (p.y < 1.f && p.x > -2.2f && p.x < 6 && p.z < 15) { int k; put(h, slip(p, k), TIMB); }
+    // the gantry: two raked legs, a boom, its stay, the chain and hook
+    if (p.x > -3.2f && p.x < 3.2f && p.z > 7.6f && p.z < 11.8f) { float al, d = timber(p, V(-1.55f, -.1f, 10.9f), V(-.75f, 4.75f, 9.75f), .24f, .26f, 0, 0, 1, al); d = fminf(d, timber(p, V(-1.75f, -.1f, 8.7f), V(-.80f, 4.72f, 9.55f), .24f, .26f, 0, 0, 2, al)); d = fminf(d, timber(p, V(-1.35f, 4.72f, 9.62f), V(2.15f, 4.50f, 9.9f), .24f, .28f, 0, .5f, 3, al)); d = fminf(d, timber(p, V(-1.18f, 2.7f, 9.35f), V(.35f, 4.52f, 9.75f), .15f, .17f, 0, 0, 4, al)); put(h, d * .9f, TIMB); put(h, chain(p, V(1.85f, 4.42f, 9.88f), V(1.88f, 1.75f, 9.9f), .085f, .017f, .0f), IRON); v3 q = p - V(1.88f, 1.58f, 9.9f); float r = len2(q.x, q.y + .06f); put(h, fmaxf(len2(r - .10f, q.z) - .022f, -(q.y + .02f) * 0 + (q.x < 0 && q.y > -.04f ? .05f : -1.f)), IRON); put(h, len2(len2(q.x, q.y - .10f) - .04f, q.z) - .014f, IRON); for (v3 c : {V(-.80f, 4.62f, 9.62f)}) put(h, box(p - c, V(.17f, .20f, .20f), .02f), IRON); int kk; v3 l = p - V(-1.22f, 4.52f, 9.60f); put(h, lantern(l * .7f, kk) / .7f * .9f, kk ? LAMPG : IRON); }
+    // the jaw of a lesser whale, sunk in the rock
+    if (p.x < -1.6f && p.x > -4.6f && p.z > 9.f && p.z < 13.f) { float d = 9; for (float s : {-1.f, 1.f}) { v3 pr = V(-3.05f + s * .98f, -.3f, 11.0f); for (int i = 1; i <= 7; i++) { float t = i / 7.f; v3 c = V(-3.05f + s * (.98f + .16f * sinf(t * 3.1416f)) * sqrtf(fmaxf(0.f, 1 - powf(t, 2.6f))) + s * .05f, -.3f + 3.85f * t, 11.0f + .25f * t); d = smin(d, cone(p, pr, c, .185f - .10f * (t - .14f), .185f - .10f * t), .03f); pr = c; } } put(h, d - .012f * ns(p * 5) - .004f * ns(p * 19), BONE); put(h, rope(p, V(-3.22f, 3.42f, 11.2f), V(-2.88f, 3.42f, 11.2f), .03f, .02f), ROPE_); }
+    // the try-works against the cliff: a brick furnace, two iron pots set in it, a short flue
+    { v3 q = rotY(p - V(-4.45f, 0, 9.1f), .42f); float B = box(q - V(0, .9f, 0), V(1.3f, 1.3f, .9f)); if (B > .35f) put(h, B - .05f, BRICK); else { float b = box(q - V(0, .42f, 0), V(1.12f, .46f, .55f), .02f); b = fminf(b, box(q - V(-1.02f, 1.0f, .22f), V(.24f, .85f, .26f), .02f)); for (float x : {-.42f, .52f}) { b = fmaxf(b, -fmaxf(archRound(q.x - x, q.y - .02f, .17f, .20f), q.z + .20f)); b = fmaxf(b, .36f - len(V(q.x - x, (q.y - .92f) * .8f, q.z))); } bool fz = fabsf(q.z) > .5f; Rel r = brick(fz ? q.x : q.z + 7, q.y, .8f, 3); put(h, (b - r.out) * .85f, BRICK); for (float x : {-.42f, .52f}) { v3 w = q - V(x, .98f, 0); float o = ell(w, V(.375f, .36f, .375f)), pt = fmaxf(fabsf(o + .012f) - .012f, w.y - .05f); pt = fminf(pt, len2(len2(w.x, w.z) - .375f, w.y - .05f) - .026f); put(h, pt * .8f, POT); } } }
+    // the rack: two posts, two rails, three irons left in it, ropes of the ones that are gone
+    { v3 q = rotY(p - V(-3.72f, 0, 7.5f), .30f); float B = box(q - V(0, 1.1f, 0), V(.95f, 1.6f, .4f)); if (B > .3f) put(h, B - .05f, WOODM); else { float d = 9; for (float x : {-.78f, .78f}) d = fminf(d, box(q - V(x, .72f, 0), V(.055f, .78f, .055f), .01f)); for (float y : {.42f, 1.22f}) d = fminf(d, box(q - V(0, y, 0), V(.86f, .045f, .05f), .008f)); put(h, d, WOODM); static const float X[] = {-.55f, -.12f, .50f}; for (float x : X) { float ln = .10f + .1f * x; put(h, cone(q, V(x, .02f, -.14f - ln * .3f), V(x + .04f, 1.75f, .10f), .020f, .017f), WOODM); put(h, cone(q, V(x + .04f, 1.75f, .10f), V(x + .055f, 2.32f, .18f), .012f, .010f), IRON); v3 w = rotZ(q - V(x + .056f, 2.36f, .185f), 0); put(h, fmaxf(fabsf(w.z) - .010f, fmaxf(fabsf(w.x) * 1.5f + w.y - .10f, -w.y - .06f + fabsf(w.x) * .9f)) * .7f, IRON); } put(h, rope(q, V(.12f, 1.22f, -.08f), V(.36f, 1.22f, -.08f), .014f, .38f), ROPE_); } } }
+  if (VIS & 2) { const int M = 1000; int k;
+    { v3 q = p - V(-.62f, .0f, 7.6f); float r = len2(q.x, q.z), a2 = atan2f(q.z, q.x); float d = fmaxf(r - .27f - .02f * ns(V(a2, q.y * 2, 1)), fabsf(q.y - .22f) - .24f); put(h, d, M + WOODM); put(h, cone(q, V(.05f, .47f, 0), V(-.62f, .82f, .1f), .020f, .017f), M + WOODM); v3 w = rotZ(q - V(.10f, .46f, 0), .48f); put(h, fmaxf(fabsf(w.z) - .016f + .1f * fmaxf(0, -w.y), fmaxf(fabsf(w.x) - .06f + .25f * w.y, fabsf(w.y + .02f) - .12f)) * .8f, M + IRON); }
+    { v3 q = p - V(.48f, .30f, 7.95f); if (len(q) > .9f) put(h, len(q) - .7f, M + WOODM); else { v3 w = rotY(q, .7f); float d = cask(w, .24f, .29f, .38f, k); put(h, d * .8f, M + (k == 1 ? HOOP : WOODM)); } } }
+  return h; }
+static const Lamp LAMPS[] = {
+  {{5.0f, 4.5f, 24.f}, {.80f, .88f, .92f}, 4.2f, 30, 1},        // the white break between the stacks
+  {{3.6f, 1.6f, 10.6f}, {.66f, .76f, .80f}, .9f, 9, 0},         // thrown up by the surf
+  {{-1.2f, 4.25f, 9.3f}, {1, .80f, .44f}, .9f, 5, 0},
+  {{-1.2f, 4.4f, 3.0f}, {.58f, .66f, .72f}, .80f, 17, 0},
+};
+#define NLAMP 4
+static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; float n2 = fbm(p * 4.f, 3);
+  if (s.id == SKY) { s.al = stormSky(-s.v, .27f, .12f, .19f, .30f, 1.25f, hex(0x1e242b), hex(0x3d4852), hex(0x8995a0)); s.sky = 1; return; }
+  if (s.id == ROCK) { if (id0 >= 2000) { auto f = [](v3 p) { return fminf(len(V((p.x + 3.55f) * .9f, (p.y - .05f) * .75f, p.z - 3.7f)) - .84f, len(V((p.x + 3.85f), (p.y - 2.1f) * .55f, p.z - 4.0f)) - .78f); }; v3 q = onto(f, p, f(p)); slateSurf(s, q * 1.7f, .35f, 0, .8f); float sh = 0, y = q.y + .12f * ns(q * 1.1f); if (y < .8f) crust(q, .8f * ss(.28f, .48f, y) * ss(.8f, .64f, y) * patchy(q), sh); if (sh > 0) s.al = mix3(hex(0x757b76), hex(0xa9aaa0), sh); }
+    else { v3 q = p; float w = .2f; bool st = false; for (auto &k : STK) if (len2(p.x - k.c.x, p.z - k.c.z) < k.r * 1.4f + 1.5f && cliff(p) > .8f) { auto f = [&](v3 q) { return stackD(q, k); }; q = onto(f, p, f(p)) + k.c; w = .15f; st = true; } if (!st) { q = onto(cliff, p, cliff(p)); w = ss(1.4f, .5f, p.y); } slateSurf(s, q, w, st ? -9.f : .7f, 1); if (st) { s.al = mix3(s.al, hex(0x1f2a28), .7f * ss(1.4f, .2f, p.y)); float g = ss(.3f, .7f, ns(V(p.x * 1.6f, p.y * .35f, p.z * 1.6f)) + .5f * ss(3.f, 7.f, p.y)); s.al = mix3(s.al, hex(0x9aa09c), .4f * g);
+        float an = atan2f(p.z - 21.5f, p.x + .35f), sc = 9; for (int i = 0; i < 4; i++) sc = fminf(sc, fabsf((p.x + .35f) - (-.5f + .35f * i) * (6.6f - p.y) * .30f - .14f * sinf(p.y * 4.1f + i * 2)) + .02f); if (p.x < 4 && p.y < 6.7f && p.y > 1.5f + .6f * (float)0) s.al = mix3(s.al, hex(0x0f0f10), .8f * ss(.13f, .03f, sc) * ss(1.2f, 3.f, p.y)); (void)an; } } }
+  else if (s.id == SHELF) { Vo c = voro(V(p.x * .72f + .12f * ns(p * .9f), 0, p.z * 1.05f)); s.al = mix3(hex(0x474f54), hex(0x6c6f6c), c.r) * (1 + .2f * n2); if (s.n.y > .7f) s.ln = .7f * ss(.040f, .010f, c.b - c.a); else { v3 q = p; q.y += .9f; Sf t = s; t.p = q; slateSurf(t, V(p.x - shelfD(p), p.y, p.z), .5f, 1.1f, .6f); s.al = t.al; s.ln = t.ln; } s.wet = .85f; s.gl = 28; }
+  else if (s.id == SEA_) { float b, w; seaY(p.x, p.z, b, w); float c = 8.9f + .32f * sinf(p.x * .55f) + .22f * ns(V(p.x * .5f, 3, 0)), t = p.z - c; float crest = w * ss(-.55f, -.10f, t) * ss(1.1f, .1f, t); float base = 0; for (auto &k : STK) base = fmaxf(base, ss(k.r * 2.0f, k.r * 1.15f, len2(p.x - k.c.x, p.z - k.c.z))); float sh = p.z < 13.6f ? ss(1.3f, .2f, shelfD(p) + .35f * ns(V(p.x * 1.2f, 1, p.z * 1.2f))) : 0; float run = ss(8.9f, 5.f, p.z) * ss(.8f, 2.f, p.x) * (.30f + .25f * ns(V(p.x * .7f, 5, p.z * 1.1f)));
+      seaSurf(s, hex(0x1a262c), hex(0x4c6c70), hex(0x84939b), sat(b * .7f + crest), foamNet(p.x, p.z, sat(fmaxf(.55f * b, fmaxf(1.15f * crest, fmaxf(.95f * base, fmaxf(.95f * sh, run))))))); }
+  else if (s.id == TIMB) { bool sl = p.y < .6f && p.x > -1.6f && !(p.x < -1.1f && p.z > 8.4f); v3 A = V(-.75f, .10f, 8.6f), B = V(4.4f, -1.15f, 13.8f), d = nrm(B - A), sd = nrm(cross(V(0, 1, 0), d)); if (sl) woodSurf(s, dot(p - A, sd), dot(p - A, d), hex(0x4a4034), hex(0x7a6a55), .27f); else woodSurf(s, p.y + p.x, p.z + p.x * .2f, hex(0x43372c), hex(0x6a5644), 0); s.wet = .7f; s.al = mix3(s.al, hex(0x2c3a2f), .45f * ss(.2f, -.6f, p.y)); }
+  else if (s.id == BONE) { s.al = mix3(hex(0x9b937e), hex(0xc4bca4), .5f + .5f * n2); float g = fr((p.x * 5 + p.y * 2.2f) + 2 * ns(p * 1.5f)); s.ln = .3f * ss(.07f, .02f, fminf(g, 1 - g)); s.al = mix3(s.al, hex(0x4f5a48), .6f * ss(1.2f, .0f, p.y)); s.wet = .4f; }
+  else if (s.id == BRICK) { v3 q = rotY(p - V(-4.45f, 0, 9.1f), .42f); Rel r = brick(fabsf(q.z) > .5f ? q.x : q.z + 7, q.y, .8f, 3); brickSurf(s, r, hex(0x5a4238), hex(0x82604e), .5f * ss(.7f, .2f, q.y)); s.wet = .6f; }
+  else if (s.id == IRON || s.id == HOOP || s.id == POT) { ironSurf(s); } else if (s.id == ROPE_) ropeSurf(s); else if (s.id == KELP) weedSurf(s); else if (s.id == WOODM) woodSurf(s, p.y, p.x + p.z, hex(0x4c3f32), hex(0x75614b), 0); else if (s.id == LAMPG) { s.al = V(1, .84f, .46f); s.em = V(.35f, .35f, .35f); }
+  else if (s.id == WATER) { s.al = hex(0x0b1115); s.wet = 1; s.gl = 160; }
+  s.id = id0; }
+#include "main.h"

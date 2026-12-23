@@ -5,7 +5,7 @@
 // absence the Bell came out of. Its toll has pressed rings into the silt where it stands.
 #include "surf.h"
 #include "things.h"
-enum { WALL = 1, WATER, TIMBER, FLOOR, SILT, ROPE, SALLY, IRON, BRONZE, KELP, VOIDID, LOUV, PIER, SKY };
+enum { WALL = 1, WATER, TIMBER, FLOOR, SILT, ROPE, SALLY, IRON, BRONZE, KELP, VOIDID, LOUV, PIER, SKY, BOARD };
 #define WATER_ID 2
 #define SKY_ID 14
 #define NEARZ 2.4f
@@ -46,7 +46,10 @@ static H map(v3 p) { H h = {99, 0};
     float a = tower(p); if (a < -1.6f) put(h, -a - 1.2f, WALL); else if (a > .5f) put(h, a - .32f, WALL); else { float an = atan2f(p.x - CXX, p.z - CZ), u = an * TR; Block b = ashlar(u, p.y, .56f, .95f, .85f, 21); v3 q = V(u, p.y, 1); float out = stoneOut(b, q, p.y, 2.0f, .55f) + .11f * ss(.66f, .60f, p.y) + .08f * expf(-sq((p.y - 3.72f) / .07f)); float d = fmaxf(a - out, -(a + 1.0f));
       for (auto &o : OPS) if (fabsf(an - o.a) < .16f && p.y > o.y - .4f) { const int oi = (int)(&o - OPS); float x = (an - o.a) * TR, f = archPointed(x, p.y - o.y, o.hw, o.h, 1.1f); if (p.y < o.y) f = fmaxf(f, o.y - p.y); d = smax(d, -f, .04f); put(h, fmaxf(fabsf(f - .13f) - .12f, fabsf(a) - .07f) * .95f, PIER);
           if (a < .05f && a > -.9f) { float su = (p.y + a * .85f) / .46f, sl = fr(su) - .5f; if (h1((int)floorf(su), oi, 7) < (oi == 1 ? .62f : oi > 3 ? .7f : .15f)) sl = .5f; float bd = fmaxf(fmaxf(fabsf(sl) * .46f * .76f - .020f, fabsf(a + .42f) - .22f), f - .02f); put(h, bd * .9f, LOUV); } }
-      for (int i = 1; i < 8; i++) { v3 c = BEAMS[i].a; (void)c; }
+      // the pockets where the ringing floor's joists went in, a rotten stub left in one or two; on the right the ringers' board and a saint's niche
+      if (an > -.45f && p.y < 3.4f && p.y > 2.5f) { float c = an * TR / 1.45f, sx = (fr(c) - .5f) * 1.45f, hh = h1((int)floorf(c), 77); float so = fmaxf(fabsf(sx) - .17f, fabsf(p.y - 2.98f) - .19f); if (hh > .12f) d = smax(d, -fmaxf(so, -a - .42f), .02f); if (hh > .72f) put(h, fmaxf(fmaxf(fabsf(sx) - .14f, fabsf(p.y - 2.98f) - .15f), a - .10f - .22f * fr(p.y * 9 + sx * 7)) * .7f, TIMBER); }
+      if (an > .62f && an < .92f && p.y > 1.2f && p.y < 2.7f) { float x = (an - .77f) * TR, y = p.y - 1.98f; float bd = fr(x / .24f), b = fmaxf(fmaxf(fabsf(x) - .92f, fabsf(y) - .50f), fabsf(a - .06f) - .025f + .006f * ss(.06f, .02f, fminf(bd, 1 - bd))); put(h, b * .9f, BOARD); float fr2 = fmaxf(fmaxf(fabsf(fmaxf(fabsf(x) - .92f, fabsf(y) - .50f) + .02f) - .045f, fabsf(a - .08f) - .05f), -9); put(h, fr2 * .9f, TIMBER); }
+      if (an > 1.0f && an < 1.32f && p.y > .9f) { float x = (an - 1.16f) * TR, o = archPointed(x, p.y - 1.5f, .38f, .85f, 1.f); if (p.y < 1.5f) o = 1.5f - p.y; d = smax(d, -fmaxf(o, -a - .45f), .03f); put(h, fmaxf(fabsf(o - .09f) - .08f, fabsf(a) - .08f) * .9f, PIER); float ca = cosf(1.16f), sa = sinf(1.16f); v3 c = V(CXX + sa * (TR + .16f), 1.5f, CZ + ca * (TR + .16f)), w = p - c; v3 q = V(w.x * ca - w.z * sa, w.y, w.x * sa + w.z * ca) * (1 / .62f); if (len(q - V(0, .9f, 0)) < 1.6f) put(h, saint(q, 5) * .62f, PIER); }
       // the absence: torn through the wall behind the great beam
       if (p.z > 14) { float t = tear((an - .30f) * TR, p.y - 5.0f, 2.0f, 1.05f, 6); if (t < .6f) { d = fmaxf(d, -t); put(h, fmaxf(t - .25f, a + .55f), VOIDID); } }
       put(h, d * .9f, WALL); }
@@ -76,6 +79,7 @@ static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; const v3 c0 
   else if (s.id == SKY) { s.al = mix3(hex(0xa9c9cc), hex(0xdff0ee), sat(-s.v.y * 2)); }
   else if (s.id == PIER) { if (id0 >= 2000) { float ar = archRound(p.x - .55f, p.y, 3.45f, 1.55f); stoneSurf(s, nearStone(p, ar), p, c0, c1, cw, 1.4f, .7f, -9); } else { Block b = {0, 9, .8f, .3f, 0, 0}; stoneSurf(s, b, p, c0, c1, cw, 0, 0, -9); float j = fr(p.y * 2.2f); s.ln = .6f * ss(.02f, .008f, fminf(j, 1 - j)); } }
   else if (s.id == TIMBER) { float al = 0, d = 9; v3 q = p; float ac = p.y; for (auto &t : BEAMS) { float a, k = timber(p, t.a, t.b, t.w, t.h, t.sa, t.sb, 0, a); if (k < d) { d = k; al = a; v3 dir = nrm(t.b - t.a), sd = nrm(cross(V(0, 1, 0), dir)); ac = dot(p - t.a, sd) + dot(p - t.a, cross(dir, sd)); } } (void)q; if (d > .1f) { al = p.x + p.z; ac = len2(p.x - 1.55f, p.y - 3.52f); } woodSurf(s, al, ac, hex(0x4a3b2e), hex(0x6b5743), 0); s.al = mix3(s.al, hex(0x3b4a40), .45f * ss(.1f, .8f, s.n.y) * ss(-.3f, .3f, ns(p * 2))); }
+  else if (s.id == BOARD) { float x = (atan2f(p.x - CXX, p.z - CZ) - .77f) * TR, y = p.y - 1.98f; woodSurf(s, y, x, hex(0x4b4a40), hex(0x6c6856), .24f); float ln = fr((y + .5f) / .105f), row = floorf((y + .5f) / .105f), w = ns(V(x * 16, row * 3.1f, 2)), e = .80f - .35f * h1((int)row, 4); if (y > .34f) { if (fabsf(x) < .46f && fabsf(y - .41f) < .035f && ns(V(x * 26, 1, 7)) > -.15f) s.al = hex(0x9a8c5c); } else if (y > -.44f && x > -.80f && x < e * 1.0f && fabsf(ln - .5f) < .20f && w > -.12f) s.al = mix3(s.al, hex(0xa39a78), .75f); }     // peals rung, and by whom
   else if (s.id == LOUV) { woodSurf(s, p.x + p.z, p.y, hex(0x3e4644), hex(0x586058), 0); }
   else if (s.id == FLOOR) { Block f = paving(p.x, p.z, .9f, 1.2f, .8f, 9); stoneSurf(s, f, p, hex(0x4c5a5a), hex(0x6a716a), hex(0x6a604e), -9, 0, -9); s.wet = .7f; s.gl = 26; }
   else if (s.id == SILT) { siltSurf(s); float rr = len2(p.x - 2.15f, p.z - 6.3f), q = fr(rr * 5.2f / 6.28318f - .25f); s.ln = fmaxf(s.ln * .5f, .5f * ss(.05f, .015f, fminf(q, 1 - q)) * ss(1.2f, 2.f, rr) * ss(6.f, 3.4f, rr) * patchy(p)); }
