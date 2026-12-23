@@ -7,7 +7,7 @@ module.exports = (course = 'fire') => {
   const C = hy.card('el_split_nib', { land: [600, 520], course }), cl = M.CC[course][3], o2 = M.NEXT[course], c = X.scribeHall(C), z = 2.3, zf = 2.85, xf = 1.45;
   X.feet(C, c, -0.66, z); const n0 = c.P(0.02, 0, z), ta = [n0[0] - 12, n0[1] + 18], tb = [n0[0] + 46, n0[1] - 2];
   const fa = [(ta[0] - c.v[0]) / c.s(1.98), 1.98], fb = [(tb[0] - c.v[0]) / c.s(2.2), 2.24];
-  const La = X.brush17(C, c, o2, [[fb[0], 2.26], [0.46, 2.52], [0.72, 2.6], [1.04, 3.02], [1.5, 3.22], [1.86, 3.0]], 0.25, { seed: 6 });
+  const La = X.brush17(C, c, o2, [[fb[0], 2.26], [0.46, 2.52], [0.72, 2.6], [1.04, 3.02], [1.5, 3.22], [1.86, 3.0]], 0.25, { seed: course === 'fire' ? 9 : 6 });
   X.feet(C, c, xf, zf);
   const F = foe10(C, c, [xf, zf], { L: [560, 480], lit: cl, glow: 0.4, bend: [0, 4, 14, 26, 32], dy: [0, 0, 3, 8, 12], face: -1, head: -8, eyes: 'wide', seed: 5, back: { arm: [[74, -234], [146, -262], [160, -352]], axe: [-70, 92, 64, -1, 60] } });
   F.solid(() => { X.climb17(C, course, F, -52, 116, { seed: 6 }); X.climb17(C, o2, F, 50, 100, { seed: 7 }); });

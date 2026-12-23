@@ -1132,3 +1132,12 @@ al:al_brine_splash
 ve:ve_lift
 pv:pv_searching_gaze
 hx:bear_the_burden
+el:el_wet_the_nib@water
+el:el_double_flick@void
+el:el_gall_ink
+el:el_paper_spill@frost
+el:el_cold_for_the_void
+el:el_sigil_flick@lightning
+el:el_frost_the_swing
+el:el_crib_notes@fire
+el:el_every_colour@water

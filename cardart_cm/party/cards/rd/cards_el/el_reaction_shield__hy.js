@@ -15,7 +15,7 @@ module.exports = (course = 'fire') => {
   GD.panels(0, 0, 0.2); GD.panels(1, 1, 0.34); m.top('f', ['hand']); m.top('n', ['hand']);
   const h = GD.at(1, 0.44, 0.7), w = { water: 44, toxin: 44, void: 48 }[course], a = [mo[0] + 4, mo[1]];
   M.light(C, course, h, 230, 0.6); if (w) E9.flux(C, course, [a, [430, 318], [500, 336], [h[0] - 6, h[1]]], w, { seed: 6, w0: 0.4, end: 0.9, drops: 20 }); else if (course === 'frost') X.iceRush(C, a, [h[0] - 14, h[1]], 20, 48, 46, { z: 1.2, seed: 6 }); else M.cast(C, course, a, [h[0] - 6, h[1]], { w: 92, sag: -14, seed: 6 });
-  if (course === 'void') N25.burst25(C, h, 74, { seed: 6, sq: 0.92 }); else E6.hit6(C, course, [h[0], h[1]], 62, { dir: [1, 0], seed: 5 }); SV.front(); GD.panels(2, 2, 0.12);
+  if (course === 'void') N25.burst25(C, h, 70, { seed: 6, sq: 0.9 }); else E6.hit6(C, course, [h[0], h[1]], 62, { dir: [1, 0], seed: 5 }); SV.front(); GD.panels(2, 2, 0.12);
   F.eyes();
   return C.svg();
 };
