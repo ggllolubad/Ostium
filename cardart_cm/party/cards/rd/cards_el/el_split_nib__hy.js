@@ -20,7 +20,7 @@ module.exports = (course = 'fire') => {
   line(C, c, course, [[fa[0], 1.98], [0.3, 1.86], [0.62, 2.06], [0.9, 2.1], [1.14, 2.36], [1.26, 2.76]], 0.24, { seed: 4, k: 1.05 });
   const nr = [n0[0] - 4, n0[1] - 92], Q = X.quill12(C, nr, [nr[0] + 4, nr[1] - 356], 12, [ta, tb], { vane: 54 }), g = Q.Q(0.3), g2 = Q.Q(0.5), dg = Math.atan2(Q.u[1], Q.u[0]) / X.D2;
   const m = him7(C, c, [-0.66, z], { torso: 8, head: 8 }, { course, legs: { n: -90, f: 84 }, hipY: 284, lit: { rim: cl } }, { n: { to: Q.Q(0.33), grip: dg, bend: 1, len: 1.05 }, f: { to: Q.Q(0.5), grip: dg, bend: 1, len: 1.1 } });
-  m.draw({ near: false }); Q.draw(); X.nib17(C, [nr[0], nr[1] - 2], [ta, tb], 29); m.top('f', ['hand']); m.top('n'); m.eye(); m.veins('n');
+  Q.draw(); X.nib17(C, [nr[0], nr[1] - 2], [ta, tb], 29); m.draw({ near: false }); m.top('n');   /* WB, 23 Dec: the quill stands behind both arms: the far forearm is seen from its sleeve to the upper fist (the fist hung alone on the feather) */ m.eye(); m.veins('n');
   for (const [k, t, zz] of [[course, ta, 26], [o2, tb, 22]]) if (k === 'fire') V.flames26(C, [[t[0] - 12, t[1] + 2], [t[0], t[1] + 4], [t[0] + 12, t[1] + 1]], [[0.1, 12, -100, 5, 0.2], [0.45, zz * 1.1, -92, 7, 0.14], [0.85, 15, -76, 5, 0]], { seed: 3, band: 4, warp: 9, light: 0.3, sparks: 3 }); else if (k === 'frost') V.crust26(C, [[t[0] - 14, t[1] + 2], [t[0], t[1] + 4], [t[0] + 14, t[1] + 1]], [1, 4, 1], [[0.2, -116, 12, 5], [0.46, -84, zz, 8], [0.8, -62, 14, 6]], { seed: 3 }); else PV.halo(C, t, 26, 0.7, M.CC[k][3]);
   PV.flipCard(C); return C.svg();
 };

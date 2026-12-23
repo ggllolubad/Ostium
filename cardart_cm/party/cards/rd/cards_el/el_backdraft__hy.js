@@ -15,8 +15,8 @@ module.exports = (course = 'fire') => N30.frost30(() => {
   const O2 = [[2.5, 3.7], { ...base, bend: [-10, 2, 16, 30, 36], dy: [0, 2, 6, 10, 14], head: -4, seed: 8, near: { sh: [16, -284], el: [-58, -250], wr: [-74, -334], hand: 'open' }, far: { sh: [62, -280], el: [124, -222], wr: [140, -140], hand: 'open' } }];
   const O3 = [[2.5, 2.52], { ...base, bend: [-24, -4, 14, 34, 46], dy: [0, 0, 4, 10, 14], head: -4, seed: 11, far: { sh: [58, -284], el: [106, -206], wr: [104, -122], hand: 'open' } }];
   const p2 = c.P(2.5, 1.05, 3.7), p3 = c.P(2.28, 0.98, 2.52);
-  root(() => { throwIt([m0[0] - 200, m0[1] - 60], [p2[0] - 20, p2[1]], { w: 72, sag: -22, seed: 5 }); });
-  root(() => course === 'frost' ? N30.throw30(C, [[m0[0] + 10, m0[1] + 40], [700, 316], [880, 312], [p3[0] - 16, p3[1] - 2]], 20, 34, { seed: 4, z: 36 }) : throwIt([m0[0] + 20, m0[1] + 70], [p3[0] - 34, p3[1]], { w: 66, sag: 8, seed: 3 }));   // WB, 23 Dec: ice to the third foe comes straight out of the mouth behind the first two, as in the other courses (an arc seemed to start at the first one's hand)
+  root(() => { if (course === 'frost') N32.fan32(C, [[m0[0] - 40, m0[1] - 6], [m0[0] + 80, m0[1] - 52], [p2[0] - 100, p2[1] - 34], [p2[0] - 12, p2[1] - 2]], 17, 60, { seed: 5, n: 84, z: 42 }); else throwIt([m0[0] - 200, m0[1] - 60], [p2[0] - 20, p2[1]], { w: 72, sag: -22, seed: 5 }); });
+  root(() => course === 'frost' ? N32.fan32(C, [[m0[0] - 20, m0[1] + 34], [m0[0] + 130, m0[1] + 74], [p3[0] - 150, p3[1] + 44], [p3[0] - 10, p3[1] + 4]], 17, 64, { seed: 9, n: 96, z: 46 }) : throwIt([m0[0] + 20, m0[1] + 70], [p3[0] - 34, p3[1]], { w: 66, sag: 8, seed: 3 }));   // WB, 23 Dec: ice to the third foe comes straight out of the mouth behind the first two, as in the other courses (an arc seemed to start at the first one's hand)
   const F2 = foe7(C, c, ...O2), h2 = F2.at(18, 0.75);
   const F3 = foe7(C, c, ...O3), h3 = F3.at(16, 0.8);
   F3.axe([10, -284], [-44, -246], [-50, -330], -84, 92, 56, -1, 76);
