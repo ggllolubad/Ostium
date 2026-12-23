@@ -1,83 +1,42 @@
 'use strict';
-// Calcination (redo). Chain (wide): the alchemist, full figure at left, thrusts a white-hot fireclay crucible on long
-// iron tongs held couched at his hip -> it swings up past the foe's chest, the air round it shaking -> every course on
-// the foe boils off at once: stains of fire, toxin and water lift off its cloak as coloured fumes -> each fume pales to
-// grey as it rises and comes down as a fall of pale ash (Remove every course; deal damage per stack).
-// (The Transmuter's own chained crucible was tried: its chain is too short to reach a foe from any free stance; the
-// note does not name the path, so the base alchemist.)
-// Stance: COUCH (2nd and last; Lance the Boil couches a pole): near fist at the hip on the tongs' handles, far fist
-// forward at the hip on the shafts, the tongs running forward and a little up to the crucible.
-// 3D: he faces right, near (left) side toward us; the tongs run across the front of his body at hip height to the
-// crucible, just in front of the foe's chest (nearer to us than the foe's front edge). The foe faces left.
-// Anchors: one floor line; the near fist solved to the hip; the crucible's centre on the foe's measured front edge at
-// chest height (a little in front of it); the tongs run from the near fist to the crucible; the far fist solved onto
-// that line; each stain sits on the foe's outline (onFoe); each fume rises from its stain; the ash falls from the
-// fumes' pale tops.
-// Layers: backdrop -> floor (faded) -> the foe -> stains (clipped) -> fumes and ash -> the foe's eyes -> the heat glow
-// -> the alchemist -> the tongs, the crucible, the near jaw over it -> his fists again.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, poly, smooth, INK } = K;
-const KK = require('../../card_kit');
-const g = v => (+v).toFixed(2);
+// Calcination (AA, 2026-12-23). A field of potters' kilns at evening. He lowers the long tongs, their jaws still white -> the foe he has fired stands calcined: ash crust from its hood to its hem, cracked through, plates of it dropping, the hood's peak
+// already fallen in -> and the five colours it carried leave it as five separate wisps on the wind. (Grey, broken and with no point to the hood: a whole white pointed hood is a hard no.) Layers: sky, kilns, pots -> wisps behind -> foe -> crust -> wisps -> him, tongs.
+const K = require('../r2kit'), A = require('../parts_al'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), A5 = require('../parts_al5'), PV = require('../parts_pv'), Z = require('../parts_al6'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_calcination', { land: [640, 300] });
-  P.inkDefs(C);
-  const FL = 566, dbg = process.env.AL_DBG || '/dev/null';
-  S.floorFade(C, FL - 20, { col: '#3a2a1e', op: 0.75, band: 100 });
-  const o = { at: [240, 384], scale: 0.8, hide: ['flask'] }, base = { newRest: true, torso: 4, head: -4 };
-  const R00 = A.hero(C, base, o), sole = Math.max(R00.bbox('shin_n')[3], R00.bbox('shin_f')[3]); o.at = [240, 384 + FL - sole];
-  const R0 = A.hero(C, base, o), pel = R0.J('pelvis');
-  const bn = A.reach(C, base, 'n', [pel[0] + 10, pel[1] - 36], o, { ua: [-180, 180, 6], fa: [-150, 150, 6] });
-  const nf0 = A.hero(C, bn.pose, o).fist('n');
-  P.ground(C, 810, 190, FL + 20, 0.55);
-  C.raw(`<ellipse cx="800" cy="320" rx="230" ry="260" fill="${C.rad('rgba(255,200,130,0.24)', 'rgba(0,0,0,0)', 0.5, 0.5, 0.5)}"/>`);
-  const F = hy.foe(C, 'recoil', { at: [820, FL + 20], h: 440 });
-  const fr = A.frontAt(F, nf0[1] - 80), cc = [fr.p[0] - 54, fr.p[1]];
-  // the stains of its courses on the cloak: ragged, each its own shape, curling up off the cloth at the top
-  const stains = [['#e07a1e', '#ffd27a', A.frontAt(F, F.head[1] + 120).p, 34, 26], ['#7a9a2a', '#d8ec70', A.frontAt(F, F.head[1] + 240, true).p, -46, 24], ['#3a7ab0', '#a8d8f0', A.frontAt(F, F.head[1] + 330).p, 58, 28]];
-  A.onFoe(C, F, () => { for (const [c0, c1, p, dx, rr] of stains) { const q = [p[0] + dx, p[1]], bl = KK.blob(C.r, q, rr, 12, 0.5, 0.9), d = smooth(bl, true, 0.6);
-    C.raw(`<path d="${d}" fill="${C.rad(c1, c0, 0.45, 0.4, 0.7)}" opacity="0.75"/>`);
-    C.raw(`<path d="${smooth(bl.filter(z => z[1] < q[1] - 4), false, 0.6)}" stroke="#fffaf0" stroke-width="3" fill="none" opacity="0.55" stroke-linecap="round"/>`); } });
-  // fumes: each course boils up in its own colour and pales to grey as it rises; ash comes down from the grey
-  const ash = [];
-  for (const [c0, c1, p, dx] of stains) { const q = [p[0] + dx, p[1]], up = [[q[0], q[1] - 8], [q[0] + 8, q[1] - 60], [q[0] - 4, q[1] - 110]];
-    S.smoke(C, up, 28, { col: c0, shade: '#2a1a10', op: 0.65, lit: c1 });
-    S.smoke(C, [up[2], [q[0] + 12, q[1] - 160], [q[0] - 2, q[1] - 200]], 30, { col: '#9a9a9a', shade: '#5a5a5c', op: 0.5 });
-    ash.push([q[0], q[1] - 190]); }
-  // the ash: pale grey flakes of many sizes drifting down from the fumes' tops, thinning as they fall
-  for (const a of ash) for (let i = 0; i < 12; i++) { const t = i / 11, x = a[0] + (C.r() - 0.5) * 80 * (0.4 + t), y = a[1] + 20 + t * 260 + C.r() * 20, r = 1.4 + C.r() * 2.4 * (1 - t * 0.5);
-    C.raw(`<path d="M${g(x - r)},${g(y)}L${g(x - r * 0.1)},${g(y - r * 0.7)}L${g(x + r)},${g(y + r * 0.1)}L${g(x + r * 0.1)},${g(y + r * 0.7)}Z" fill="#b4b6ba" stroke="#5c5f64" stroke-width="0.8" opacity="${g(0.85 - t * 0.4)}"/>`); }
-  A.foeEyes(C, F);
-  // heat round the crucible
-  C.raw(`<circle cx="${g(cc[0])}" cy="${g(cc[1])}" r="190" fill="${C.rad('rgba(255,225,160,0.85)', 'rgba(0,0,0,0)', 0.5, 0.5, 0.5)}"/>`);
-  // the alchemist; the far fist solved onto the line from the near fist to the crucible
-  const u = [cc[0] - nf0[0], cc[1] - nf0[1]], ul = Math.hypot(u[0], u[1]), un = [u[0] / ul, u[1] / ul], nn = [-un[1], un[0]];
-  const bf = A.reach(C, bn.pose, 'f', [nf0[0] + un[0] * 118, nf0[1] + un[1] * 118], o, { ua: [-180, 180, 6], fa: [-150, 150, 6] });
-  const R = A.hero(C, bf.pose, o); R.put();
-  const nf = R.fist('n');
-  // the tongs: two iron arms from the handles past his fists to a rivet, then the jaws bowed round the crucible
-  const piv = [cc[0] - un[0] * 100, cc[1] - un[1] * 100];
-  const arm = sd => [[nf[0] - un[0] * 30 + nn[0] * sd * 5, nf[1] - un[1] * 30 + nn[1] * sd * 5], [piv[0] + nn[0] * sd * 3, piv[1] + nn[1] * sd * 3], [cc[0] - un[0] * 40 - nn[0] * sd * 26, cc[1] - un[1] * 40 - nn[1] * sd * 26]];
-  const IRON = { col: '#4a4a4e', dark: '#141416', lite: '#a8a8b0', spec: '#e8e8f0' };
-  A.tube(C, arm(-1), 7, 6, IRON);
-  // the crucible: thick fireclay, tapering to a narrow foot, a pouring lip, the wall's thickness at the rim, white-hot
-  const k = 1.1, base0 = [cc[0], cc[1] + 56 * k];
-  const L = A.lathe(C, base0, [[0, 12 * k], [8 * k, 18 * k], [44 * k, 30 * k], [80 * k, 40 * k], [88 * k, 42 * k]], { col: '#ffd070', dark: '#d85a10', lite: '#ffffff', spec: '#ffffff', e: 0.32, top: 'open', inside: '#fff8d8', w: 3.4, lx: -1, rimLit: '#fffbe8' });
-  const tr = L.top;
-  // the rim's thickness: a pale band round the mouth, the melt a little below it, white at the heart
-  C.raw(`<ellipse cx="${g(tr.c[0])}" cy="${g(tr.c[1])}" rx="${g(tr.rx)}" ry="${g(tr.ry)}" fill="#ffe2a0" stroke="${INK}" stroke-width="3"/>`);
-  C.raw(`<ellipse cx="${g(tr.c[0])}" cy="${g(tr.c[1] + 2)}" rx="${g(tr.rx * 0.74)}" ry="${g(tr.ry * 0.66)}" fill="${C.rad('#ffffff', '#ff9a30', 0.45, 0.45, 0.6)}" stroke="#7a2a06" stroke-width="2"/>`);
-  // the pouring lip: a short beak in the rim on the side toward the foe
-  const lp = [tr.c[0] + tr.rx, tr.c[1]];
-  C.raw(`<path d="M${g(lp[0] - 10)},${g(lp[1] - 6)}L${g(lp[0] + 14)},${g(lp[1] - 4)}L${g(lp[0] - 4)},${g(lp[1] + 8)}Z" fill="#ffd27a" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>`);
-  C.raw(`<path d="${L.d}" fill="none" stroke="#ffb050" stroke-width="14" opacity="0.35" filter="url(#soft)"/>`);
-  // heat shimmer: specks of white boiling off the melt
-  for (const [dx, dy, r] of [[-12, -18, 2.4], [6, -28, 2], [18, -14, 1.8], [-4, -40, 1.6]]) C.raw(`<circle cx="${g(tr.c[0] + dx)}" cy="${g(tr.c[1] + dy)}" r="${r}" fill="#fff4c0"/>`);
-  // the near jaw: its tip bowed in against the crucible's near wall, below the rim (the far jaw holds the far wall)
-  const wallY = tr.c[1] + 40 * k, wallX = cc[0] - L.rAt(56 * k) + 2;
-  A.tube(C, [...arm(1).slice(0, 2), [wallX - 40, wallY + 6], [wallX + 6, wallY]], 8, 7, { col: '#6a5a50', dark: '#1a1210', lite: '#ffb070', spec: '#fff0d0' });
-  C.raw(`<ellipse cx="${g(wallX + 6)}" cy="${g(wallY)}" rx="9" ry="12" fill="#3a2a22" stroke="${INK}" stroke-width="2"/>`);
-  C.raw(`<circle cx="${g(piv[0])}" cy="${g(piv[1])}" r="6" fill="#6a6a70" stroke="${INK}" stroke-width="2"/>`);
-  R.over(['hand_n', 'hand_f']);
-  require('fs').appendFileSync(dbg, `calc bn ${bn.d.toFixed(1)} bf ${bf.d.toFixed(1)} nf ${nf.map(Math.round)} cc ${cc.map(Math.round)}\n`);
-  return C.svg();
-};
+  const C = hy.card('al_calcination', { land: [700, 300] }), lit = '#ffd8a0', r = Z.rng(5);
+  Z.sky(C, 380, ['#4c5a64', '#a08478', '#f0b47c'], { cl: '#e8c0a0', op: 0.4, seed: 5 }); PV.halo(C, [470, 330], 380, 0.6, '#ffd090');
+  C.raw(`<path d="M-10,392V356Q160,336 330,350T700,340T1130,352V392Z" fill="#7a6458"/>`);
+  C.raw(`<rect x="-10" y="380" width="1140" height="260" fill="${Z.lin(C, [0, 380], [0, 612], [[0, '#a8866a'], [0.3, '#7e624c'], [1, '#33261c']])}"/>`); for (let i = 0; i < 130; i++) { const t = r(), y = 392 + 220 * t, x = r() * 1120, z = 2 + 9 * t * r(); C.raw(`<path d="M${f(x - z)},${f(y)}l${f(z * 0.7)},${f(-z * 0.6)}l${f(z)},${f(z * 0.2)}l${f(-z * 0.4)},${f(z * 0.7)}Z" fill="${['#b06a44', '#2a1c14', '#c8a88c', '#8a5236'][Math.floor(r() * 4)]}" opacity="0.7"/>`); }
+  Z.bottleKiln(C, [452, 398], 62, 190, { k: 0.5, seed: 3, smoke: 170 }); Z.bottleKiln(C, [560, 402], 54, 160, { k: 0.45, seed: 9, smoke: 150, fire: false }); Z.bottleKiln(C, [70, 420], 104, 330, { k: 0.72, seed: 5, smoke: 90 }); Z.bottleKiln(C, [1010, 424], 118, 350, { k: 0.75, seed: 7, smoke: 80 });
+  Z.pots(C, [[330, 420, 17, 34, 'jar'], [362, 424, 15, 40, 'jug'], [392, 420, 19, 18, 'bowl'], [500, 424, 16, 38, 'jug'], [640, 428, 20, 36, 'jar'], [858, 446, 24, 52, 'jug'], [900, 452, 26, 28, 'bowl'], [900, 426, 22, 26, 'bowl'], [196, 440, 26, 50, 'jar'], [1092, 470, 30, 60, 'jar']], { k: 0.85 });
+  // the foe: frozen as it stood, one arm before its hood, the other hanging with its axe
+  const foot = [716, 606], FO = { k: 0.8, face: -1, bend: [8, 6, 2, -4, -12], head: 18, L: [480, 200], lit: '#e8d8b8', glow: 0.2, eyes: 'none', seed: 7 }, H = 540, M0 = PV.cloakAt(C, { spine: [[0, 0], [0, -1]] }); void M0;
+  // five wisps: each roots in its own crack and blows away to the right, clear of the next
+  const W = [['#e8772a', '#7a2408', '#ffd890', [[744, 120], [800, 84], [880, 92], [960, 50], [1050, 46]], 20], ['#7a4cb4', '#2a1448', '#d8b4ff', [[772, 214], [836, 180], [910, 190], [990, 150], [1090, 150]], 20], ['#e4c42c', '#7a5a08', '#fff6b0', [[784, 312], [846, 286], [920, 300], [1000, 262], [1096, 262]], 19], ['#6fae36', '#28481a', '#dcf59a', [[790, 414], [850, 392], [924, 404], [1000, 372], [1096, 372]], 20], ['#4a96c8', '#123a5a', '#d4f2ff', [[800, 520], [862, 498], [930, 510], [1004, 480], [1096, 484]], 20]];
+  const wisp = ([b, s, l, q, w], i) => { PV.halo(C, q[2], 88, 0.35, b); A3.gasMass(C, [A.ribD(q, [w * 0.35, w * 0.9, w * 1.15, w * 0.8, w * 0.2], 40, 0.25, i + 3), A.ribD([q[1], [q[1][0] + 40, q[1][1] - 26], [q[2][0] + 10, q[2][1] - 34]], [w * 0.2, w * 0.4, 1], 30, 0.2, i + 8)], { body: b, shade: s, lite: l, seed: i * 5 + 3, tear: 20, thin: 0.36, deep: 9, fx: 0.014, fy: 0.024, op: 1, blur: 1.1 }); };
+  // the foe in ash: the cloak in grey, the peak of its hood broken away along a ragged line, then the crust's cracks over it
+  const AC = { k: 0.8, face: -1, bend: [8, 6, 2, -4, -12], head: 18, L: [480, 200], lit: '#fff0d0', glow: 0.5, eyes: 'none', seed: 7, col0: '#8d877c', rimW: 4 }, X = new (require('../kit').Card)('x', { back: false }); X.pal = C.pal; const M = A5.foeTall(X, foot, H, AC), h = (x, y) => M.H(x, y), GR = { col: '#9a9488', rim: '#fff0d4' };
+  W.slice(3).forEach((w, i) => wisp(w, i + 3)); Z.shade(C, foot[0], foot[1], 170, 14, 0.6);
+  { const { battleAxe } = require('../parts_bw'); battleAxe(C, [812, 358], [882, 566], { sd: 1, W: 58 }); }
+  const aF = [M.at(25, -0.6), [806, 330], [838, 432], 0.8, { hand: null, op: 1, fade: 1 }], aN = [M.at(24.6, 0.05), [628, 402], [600, 296], 0.8, { hand: 'open', flip: true, op: 1 }], pd = a => A.handPaths(C, Q => A5.foeArm(Q, { col: '#000', rim: '#000' }, ...a));
+  A5.foeArm(C, GR, ...aF); PV.gripFist(C, [838, 436], [0.32, 0.95], 0.8, { col: '#8d877c', rim: '#fff0d4', op: 1 }); Z.ashCracks(C, pd(aF), [760, 250, 880, 480], { g: 24, seed: 9, gone: 0.05 });
+  const brk = [[-120, -60], [-84, -92], [-58, -104], [-40, -126], [-22, -118], [-8, -138], [12, -126], [28, -142], [44, -128], [64, -102], [120, -84]].map(p => h(...p)), id = 'cb' + C.id_(), low = [h(120, 200), [760, 700], [500, 700], [400, 300]]; C.def(`<clipPath id="${id}"><path d="M${brk.map(p => p.map(f).join(',')).join('L')}L1120,120V700H300V120Z"/></clipPath>`); void low;
+  C.raw(`<g fill="none" stroke="${INK}" stroke-width="11" stroke-linejoin="round" clip-path="url(#${id})"><path d="${smooth(M.outline, true, 0.7)}"/></g>`); for (const q of [[[63, -96], [69, -54], [60, -8], [38, 26]], [[-72, -98], [-74, -66], [-66, -18], [-46, 28]]]) Z.line(C, q.map(p => h(...p)), 12, INK); C.raw(`<g clip-path="url(#${id})">`); A5.foeTall(C, foot, H, AC); C.raw('</g>');
+  const outline = smooth(M.outline, true, 0.7), hood = [[-46, 28], [-66, -18], [-74, -66], [-72, -96], [-58, -104], [-40, -126], [-22, -118], [-8, -138], [12, -126], [28, -142], [44, -128], [62, -98], [69, -54], [60, -8], [38, 26], [0, 38]].map(p => h(...p)), hol = smooth([[22, -112], [48, -104], [62, -70], [58, -24], [38, 0], [12, -6], [0, -40], [2, -84]].map(p => h(...p)), true, 0.85);
+  Z.ashCracks(C, [outline], [600, 150, 830, 620], { g: 40, seed: 4, holes: [[768, 306, 24], [776, 516, 25], [676, 474, 20], [716, 560, 17]], main: [[[[742, 210], [726, 280], [744, 350], [722, 430], [738, 520], [724, 610]], 9], [[[738, 352], [776, 392], [788, 450]], 6], [[[724, 432], [688, 470], [672, 540]], 6]], hot: [[[[727, 284], [743, 348], [724, 424]], 3]] });
+  Z.ashCracks(C, [smooth(hood, true, 0.4)], [610, 40, 800, 220], { g: 30, seed: 6, gone: 0.05, main: [[[h(-10, -136), h(-24, -96), h(-14, -50), h(-26, 10)], 7]] });
+  // the broken lip of the hood, hollow behind it, the peak in pieces over it
+  Z.line(C, [...brk.slice(2, 9), h(60, -100)], 8, INK); Z.line(C, [...brk.slice(2, 9), h(60, -100)].map(p => [p[0] + 1, p[1] + 3]), 3.4, '#fff4dc'); for (const [x, y, z, a] of [[-34, -158, 17, 0.4], [-2, -166, 10, 1.4], [-78, -148, 12, 2.2], [-54, -186, 9, 0.8], [-120, -160, 7, 2.8], [-104, -190, 6, 1]]) { const c = h(x, y); Z.poly(C, [0, 1.6, 2.7, 4.4].map((t, i) => [c[0] + Math.cos(a + t) * z * [1.4, 0.8, 1.2, 0.9][i], c[1] + Math.sin(a + t) * z * [0.7, 1, 0.8, 0.9][i]]), '#a29c90', 3.4); Z.line(C, [0, 1.3].map(t => [c[0] + Math.cos(a + t) * z * 0.8, c[1] + Math.sin(a + t) * z * 0.6]), 2, '#fff4dc', 0.8); }
+  C.raw(`<path d="${hol}" fill="#060302" stroke="${INK}" stroke-width="6"/>`); for (const p of [[19, -62], [46, -62]]) { const e = h(...p); PV.halo(C, e, 20, 0.5, '#ff7a30'); C.raw(`<circle cx="${f(e[0])}" cy="${f(e[1])}" r="4.4" fill="#e8622a"/>`); }
+  C.raw(`<g fill="none" stroke="${INK}" stroke-width="11" stroke-linejoin="round">${pd(aN).map(d => `<path d="${d}"/>`).join('')}</g>`); A5.foeArm(C, GR, ...aN); Z.ashCracks(C, pd(aN), [560, 200, 740, 440], { g: 26, seed: 12, gone: 0.05, main: [[[[640, 330], [660, 360], [652, 400]], 5]] });
+  W.slice(0, 3).forEach(wisp);
+  void hy; void A2;
+  // what falls off it
+  for (let i = 0; i < 26; i++) { const x = 620 + r() * 250, y = 90 + r() * 500, z = 3 + r() * 9, a = r() * 6; if (x > 640 && x < 790 && y > 140) continue; const q = [0, 1.7, 3.1, 4.6].map(t => [x + Math.cos(a + t) * z * (0.7 + r() * 0.6), y + Math.sin(a + t) * z * (0.7 + r() * 0.5)]); Z.poly(C, q, ['#a8a298', '#8e8880', '#c8c2b6'][i % 3], 2.6); }
+  C.raw(`<path d="${smooth([[600, 612], [640, 598], [690, 604], [740, 594], [800, 602], [850, 612], [840, 626], [610, 626]], true, 0.7)}" fill="#8a847a" stroke="${INK}" stroke-width="4"/>`); for (let i = 0; i < 40; i++) C.raw(`<circle cx="${f(610 + r() * 240)}" cy="${f(604 + r() * 14)}" r="${f(1 + r() * 3.4)}" fill="${r() < 0.5 ? '#d8d2c4' : '#4a443c'}"/>`);
+  // him: the tongs coming down
+  const g1 = [352, 352], g2 = [274, 306], u = [g1[0] - g2[0], g1[1] - g2[1]], l = Math.hypot(...u), at = d => [g1[0] + u[0] / l * d, g1[1] + u[1] / l * d], e = at(212);
+  const R = Z.al(C, { torso: 12, head: 2, thigh_f: -22, shin_f: 14, thigh_n: 16, shin_n: 8 }, { foot: [206, 606], scale: 0.9, lit: { dx: -6, dy: 4, rim: lit } }, { n: { to: g2, grip: 210 }, f: { to: g1, grip: 210, front: true }, both: Q => A3.bigTongs(Q, at(-120), e, { w: 13, open: 17, coal: false }) });
+  R.put(); PV.halo(C, e, 74, 0.8, '#ffb050'); for (const s of [-1, 1]) { const n = [-u[1] / l, u[0] / l], P = (d, o) => [e[0] + u[0] / l * d + n[0] * o * s, e[1] + u[1] / l * d + n[1] * o * s]; Z.line(C, [P(-40, 17), P(-16, 15), P(4, 8)], 11, '#ff8a2c', 0.9); Z.line(C, [P(-26, 17), P(-12, 14), P(4, 8)], 6, '#fff2c0'); }
+  PV.steamJet(C, [e, [e[0] + 6, e[1] - 40], [e[0] - 8, e[1] - 80], [e[0] + 10, e[1] - 120]], 8, 26, { op: 0.4, seed: 5 });
+  return C.svg(); };

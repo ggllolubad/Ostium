@@ -5,7 +5,7 @@ const K = require('../r2kit'), PV = require('../parts_pv'), A = require('../part
 module.exports = () => { const C = hy.card('ve_bite', { land: [640, 320] }); V.smithyIn(C, {}); const lit = '#ffb468';
   W.anvil(C, [560, 556], 0.86, 1, { lit: '#ffb868' });
   const F = V.foe(C, [914, 590], 520, -1, { bend: [18, 6, -14, -26, -34], L: [620, 320], lit, eyes: 'wide', seed: 4, head: 4, far: null });
-  F.axe(F.sh(-1), [1042, 262], [1052, 164], -98, 84, 56, -1, 84);
+  V.axe(C, F, F.sh(-1), [1042, 262], [1048, 172], -98, 90, 58, -1, 92, 17);
   const cp = [896, 334], at = V.cuirass(C, cp, 0.94, -4, -1, { heat: [-40, -6] }), hot = at(-40, -6);
   F.arm(F.at(25.5, -0.42), [1006, 372], [1022, 470], 'open');
   const j = [664, 318], e = [314, 345], R = 34;
@@ -15,7 +15,7 @@ module.exports = () => { const C = hy.card('ve_bite', { land: [640, 320] }); V.s
   const fire = ['#c8481a', '#ff9a38', '#fff0b0'], bolt = ['#3c2c8c', '#8c78f0', '#f0ecff'];
   cord([[hot[0] + 4, hot[1] + 16], [810, 356], [768, 322], [724, 300], [682, 312]], 13, bolt, 4); cord([[hot[0], hot[1] - 16], [806, 296], [764, 316], [724, 338], [682, 326]], 13, fire, 9);
   // where they are torn from: the steel runs, white in the middle
-  { const r = PV.rng11(8), bl = z => smooth(Array.from({ length: 13 }, (_, i) => { const a = i / 13 * 6.283, l = z * (0.86 + 0.16 * Math.sin(i * 2.3) + r() * 0.12); return [hot[0] + 6 + Math.cos(a) * l * 0.62, hot[1] + Math.sin(a) * l]; }), true, 0.7); for (const [x, y0, l] of [[-6, 30, 34], [12, 34, 52], [22, 20, 22]]) C.raw(`<path d="M${f(hot[0] + x - 5)},${f(hot[1] + y0)}q2,${l * 0.5} 1,${l}q4,8 8,0q0,${-l * 0.5} 2,${-l}Z" fill="#ff8a30" stroke="#4a1408" stroke-width="2.4"/>`); C.raw(`<path d="${bl(46)}" fill="#b8401c" stroke="#3a1008" stroke-width="3"/><path d="${bl(36)}" fill="#ff9a3a"/><path d="${bl(24)}" fill="#fff0b8"/>`); PV.halo(C, hot, 90, 0.7, '#ffb050'); }
+  { const r = PV.rng11(8), bl = z => smooth(Array.from({ length: 13 }, (_, i) => { const a = i / 13 * 6.283, l = z * (0.86 + 0.16 * Math.sin(i * 2.3) + r() * 0.12); return [hot[0] + 6 + Math.cos(a) * l * 0.62, hot[1] + Math.sin(a) * l]; }), true, 0.7); for (const [x, l, w] of [[-8, 46, 7], [10, 78, 9], [24, 30, 5]]) { const q = V.runD(hot[0] + x, hot[1] + 24, l, w, r); C.raw(`<path d="${q.d}" fill="#f07a24" stroke="#4a1408" stroke-width="3"/><ellipse cx="${f(q.e[0] - q.b * 0.2)}" cy="${f(q.e[1])}" rx="${f(q.b * 0.4)}" ry="${f(q.b * 0.5)}" fill="#ffe08a"/>`); } C.raw(`<path d="${bl(46)}" fill="#b8401c" stroke="#3a1008" stroke-width="3"/><path d="${bl(36)}" fill="#ff9a3a"/><path d="${bl(24)}" fill="#fff0b8"/>`); PV.halo(C, hot, 90, 0.7, '#ffb050'); }
   V.smithTongs(C, e, j, R, 'far');
   // the knot: two ropes of light tied into a lump, white at the heart
   { const P = (x, y) => [j[0] + x * R, j[1] + y * R], rp = (q, cols) => { const d = smooth(q.map(p => P(...p)), false); C.raw(`<path d="${d}" stroke="${INK}" stroke-width="24" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${cols[0]}" stroke-width="18" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${cols[1]}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${cols[2]}" stroke-width="5" fill="none" stroke-linecap="round"/>`); };

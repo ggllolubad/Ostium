@@ -9,3 +9,15 @@ w_drowned_bells_silent	anatomy: ankle_f turned 57 degrees from rest (allowed -50
 w_mire_poisoned_shallows	n falls 13 px short
 w_mire_poisoned_shallows	n falls 14 px short
 w_mire_poisoned_shallows	n falls 14 px short
+w_mire_into_the_pool	tilt 0 outside attack 2..8, clamped
+w_mire_into_the_pool	tilt 0 outside attack 2..8, clamped
+w_mire_into_the_pool	tilt 0 outside attack 2..8, clamped
+w_mire_into_the_pool	tilt 0 outside attack 2..8, clamped
+w_mire_into_the_pool	anatomy: shoulder_n at -78 degrees (allowed -75..190)
+w_foundry_out_of_the_splash	anatomy: ankle_n turned -96 degrees from rest (allowed -50..50)
+w_foundry_out_of_the_splash	anatomy: ankle_n turned -96 degrees from rest (allowed -50..50)
+w_coast_lash_it_down	n grip 16 deg off what the wrist can turn
+w_coast_lash_it_down	n grip 16 deg off what the wrist can turn
+w_mire_poisoned_shallows	n falls 14 px short
+w_mire_into_the_pool	tilt 0 outside attack 2..8, clamped
+w_mire_into_the_pool	anatomy: shoulder_n at -78 degrees (allowed -75..190)

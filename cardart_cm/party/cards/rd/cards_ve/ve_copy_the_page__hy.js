@@ -3,7 +3,7 @@
 // Anchor: the hinge between breast and sheet; the stain lies as far left of it as its copy lies right. Layers: lamp room -> foe, stain -> sheet, copy -> him, fists on the sheet's edge.
 const K = require('../r2kit'), PV = require('../parts_pv'), A = require('../parts_al'), W = require('../parts_bw'), M = require('../parts_ve4'), V = require('../parts_ve4a'), B = require('../parts_ve5'), { hy, f, smooth, INK } = K, { lerp } = M;
 module.exports = () => { const C = hy.card('ve_copy_the_page', { land: [470, 340] }); B.lampRoom(C, {}); const lit = '#ffd890', hx = 392;
-  const F = V.foe(C, [262, 800], 700, 1, { bend: [-10, 0, 6, 2, -6], head: -8, L: [560, 90], lit, eyes: 'wide', seed: 4, far: null, w: [120, 112, 104, 98, 44] });
+  const F = B.foe(C, [262, 800], 700, 1, { bend: [-10, 0, 6, 2, -6], head: -8, L: [560, 90], lit, eyes: 'wide', seed: 4, far: null, w: [120, 112, 104, 98, 44] });
   F.sword(F.sh(-1), [96, 410], [70, 296], -96, 190, 12); F.arm(F.sh(1), [366, 516], [268, 520], 'fist');
   const by = 366; B.burn(C, (x, y) => [298 + x * 0.86, by + y * 0.92], 'cloth', 4);
   // the sheet: hinged on the breast at hx, swung open toward him

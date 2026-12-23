@@ -3,8 +3,8 @@
 // Anchor: the breath. Layers: pond, mill, sun -> foe -> him -> breath (goes INTO the hood).
 const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../parts_bw'), E3 = require('../parts_el3'), M = require('../parts_ve4'), V = require('../parts_ve4a'), { hy, f, INK } = K;
 module.exports = () => { const C = hy.card('ve_breathe_out', { land: [560, 300] }); V.millPond(C, { sun: [548, 352], mx: 560, wh: -1 }); const lit = '#ffb468';
-  const F = V.foe(C, [930, 1660], 1590, -1, { k: 2.3, bend: [20, 14, 4, -6, -16], L: [560, 300], lit, eyes: 'wide', seed: 5, head: 0, far: null, rimW: 5 });
-  F.sword(F.sh(-1), [1200, 640], [1086, 474], -90, 400, 17);
+  const F = V.foe(C, [884, 1660], 1590, -1, { k: 2.3, bend: [20, 14, 4, -6, -16], L: [560, 300], lit, eyes: 'wide', seed: 5, head: 0, far: null, rimW: 5 });
+  { const w = [1060, 500]; F.arm(F.sh(-1), [1190, 660], w, null); C.g(`translate(${w[0]},${w[1]}) rotate(-90)`, C2 => C2.raw(`<path d="M-70,-9H86V9H-70Z" fill="#5a3e28" stroke="${INK}" stroke-width="6"/><path d="M100,-17H420L452,0L420,17H100Z" fill="#8e979e" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M100,-14H418L446,0H100Z" fill="#eef3f6"/><path d="M106,0H360" stroke="#4a5258" stroke-width="5"/><path d="M86,-46Q80,0 86,46H102Q108,0 102,-46Z" fill="#a89878" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M90,-40Q86,0 90,38" stroke="#fff0cc" stroke-width="3" fill="none"/>`)); F.grip(w, -90, 1.08); }
   const R = M.monk(C, { torso: 4, head: -2 }, { at: [170, 1000], scale: 2.62, lit: { dx: -6, rim: '#ffa850' }, legs: null }, { n: { to: [120, 1160], grip: 0, bend: 1 }, f: { to: [470, 1150], grip: 0, bend: 1 } });
   V.bright(C, 1.12, () => R.draw(), [1.06, 1, 0.92]);
   // his lips, rounded and parted round the breath

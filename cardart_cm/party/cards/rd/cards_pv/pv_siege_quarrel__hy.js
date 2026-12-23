@@ -1,7 +1,7 @@
 'use strict';
 // Siege Quarrel (redrawn 2026-12-22, new place). A stone quarry at the end of the day. At the left he has just let go a bolt as thick as his wrist -> it has split the foe's tall plank shield from top to foot, the halves still swinging apart, iron band sprung, slivers in the air -> and has gone on through the gap into the breast behind it; the foe is thrown back, one hand still on the edge of its half.
 // 3D: he stands eight paces off on the quarry floor, the foe a little nearer us. Layers: quarry -> him -> flight -> foe, far half -> bolt, wound -> near half, hand -> slivers.
-const K = require('../r2kit'), A = require('../parts_pv'), G = require('../parts_pv4'), V = require('../parts_pv5'), X1 = require('../parts_x1'), Y = require('../parts_x2'), Q6 = require('../parts_pv6'), PR = require('../parts_pvr'), { hy, f, INK } = K;
+const K = require('../r2kit'), A = require('../parts_pv'), S = require('../parts_pvs'), G = S.G, V = require('../parts_pv5'), X1 = require('../parts_x1'), Y = require('../parts_x2'), Q6 = require('../parts_pv6'), PR = require('../parts_pvr'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_siege_quarrel', { land: [760, 330] }), lit = '#ffd8a0', L = [560, 180], r = A.rng11(9), s = 0.76; PR.stoneQuarry().quarry(C);
   const o = { at: [192, 380], scale: s, lit: { dx: -5, dy: 4, rim: lit } }, R = G.bowman(C, { torso: -6, head: 2, thigh_f: -16, shin_f: 6, thigh_n: 14, shin_n: 6 }, o, { deg: 9, cant: 42, span: 1.32 }), m0 = R.X.muzzle, u = R.X.u, P1 = a => [m0[0] + u[0] * a, m0[1] + u[1] * a];
@@ -18,10 +18,10 @@ module.exports = () => {
     PR.ironStrip(C, [Q(-20, H + 24), Q(2, H + 11), Q(W * 0.6, H + 8), Q(W - 7, H - 10), Q(W - 7, 4)], 13, { seed }); for (const y of [H * 0.2, H * 0.84]) PR.ironStrip(C, [Q(6, y - 1), Q(W * 0.5, y + 1), Q(W - 14, y)], 14, { seed: seed + y, nails: 28, skip: 12 }); return Q; };
   C.raw('<g transform="translate(-52,-8)">');
   // the far half, thrown outward to the left; then the foe, its blow stopped in mid-air
-  V.armed(C, [938, 344], [1052, 356], [1092, 262], 0.9, -84, { rim: '#e0b888', L: 100, side: 1, back: 44 });
+  V.armed(C, [938, 344], [1064, 356], [1112, 262], 0.9, -84, { rim: '#e0b888', L: 100, side: -1, back: 44 });
   A.cloak(C, F);
   C.raw('<ellipse cx="690" cy="612" rx="84" ry="9" fill="#000" opacity="0.7" filter="url(#soft)"/>'); half([664, 606], -33, -1, 5);
-  Q6.stuck(C, en, u, { L: 330, out: 226, w: 27, k: 1.5, runs: [[4, 120, 5.4], [-10, 64, 4]], vane: ['#fff0cc', '#d8b888'], seed: 4 });
+  S.shot(C, en, u, { L: 330, out: 226, w: 27, k: 1.5, runs: [[3, 92, 2.8]], vane: ['#fff0cc', '#d8b888'], seed: 4 });
   A.sleeve(C, [962, 392], [1060, 470], [1068, 440], 0.94, { col: '#080605', rim: lit, op: 0.9, drop: 0, lw: 3.2, hand: null });
   const Qn = half([1024, 612], 13, 1, 8);
   // its other hand, one solid fist shut round the outer edge of the near half

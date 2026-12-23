@@ -9,3 +9,4 @@
 - X.reach / X.reachPick = thousands of rig drawings (looks endless): use U.fit.
 - Her halo hides an arm laid behind her: draw her, then the arm, then her again inside parts_hx7.noHalo.
 - PV.halo drawn after a hand turns it glassy: halo first.
+- Second half (m57 to m61): lyingMan (a man on his back, one knee up, arm along the hip; rig head only over it), fenHag (toad face deep in a hood, moss hair: the only hag now), stoneHearth (HEARTH patches peatHut), deepSteps (a plinth top deep enough for feet), softStrand (drawn-out strength), run (one thin run of blood). Hand mirrors: handle length 60, the fist's middle on the handle's own line (crossed_glass). Rope on a thing: three turns, a hitch, a short tail; a loose end behind the rear fist.

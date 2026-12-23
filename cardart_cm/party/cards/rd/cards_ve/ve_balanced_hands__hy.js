@@ -10,7 +10,8 @@ module.exports = () => { const C = hy.card('ve_balanced_hands', { land: [270, 19
   F.sword(F.sh(-1), [76, 268], [52, 184], -78, 150, 11); F.arm(F.sh(1), [262, 318], [178, 372], 'open');
   // post, on its cross foot
   V.shade(C, 510, 586, 150, 14); PV.fbar(C, [[390, 580], [510, 572], [634, 580]], 26, { pal: { base: '#5e4430', dark: '#190f09', lite: '#96704c', edge: '#ffd8a4' }, t: 8, grain: 6 }); PV.fbar(C, [[510, 578], [510, 400], [510, 214]], 40, { pal: { base: '#6a4c34', dark: '#190f09', lite: '#a07c54', edge: '#ffd8a4' }, t: 10, grain: 9 }); for (const s of [-1, 1]) PV.fbar(C, [[510 + s * 96, 574], [510 + s * 52, 524], [510 + s * 14, 470]], 20, { pal: { base: '#5e4430', dark: '#190f09', lite: '#96704c', edge: '#ffd8a4' }, t: 7, grain: 5 });
-  // brass quadrant and tongue over the pivot
+  // the post's head carries on up behind the pivot; the brass quadrant is let into it and stayed on both sides
+  PV.fbar(C, [[510, 240], [510, 190], [510, 146]], 34, { pal: { base: '#6a4c34', dark: '#190f09', lite: '#a07c54', edge: '#ffd8a4' }, t: 9, grain: 4 }); for (const s of [-1, 1]) { const d = `M${510 + s * 14},214Q${510 + s * 50},206 ${510 + s * 64},176`; C.raw(`<path d="${d}" stroke="${INK}" stroke-width="15" fill="none"/><path d="${d}" stroke="#7a7e84" stroke-width="7" fill="none"/>`); }
   C.raw(`<path d="M${pv[0] - 74},${pv[1] - 66}A98,98 0 0 1 ${pv[0] + 74},${pv[1] - 66}L${pv[0] + 60},${pv[1] - 53}A80,80 0 0 0 ${pv[0] - 60},${pv[1] - 53}Z" fill="#d8a448" stroke="${INK}" stroke-width="5"/>`); for (let i = -4; i < 5; i++) { const a = (-90 + i * 11) * D2; C.raw(`<path d="M${f(pv[0] + Math.cos(a) * 84)},${f(pv[1] + Math.sin(a) * 84)}L${f(pv[0] + Math.cos(a) * 95)},${f(pv[1] + Math.sin(a) * 95)}" stroke="#3a2208" stroke-width="3"/>`); }
   C.raw(`<path d="${V.pl([B(-9, 0), B(-3, -92), B(3, -92), B(9, 0)])}" fill="#e8e0c8" stroke="${INK}" stroke-width="4"/>`);
   // pans: the right one down on the boards under the sack, the left one swinging in
@@ -27,6 +28,6 @@ module.exports = () => { const C = hy.card('ve_balanced_hands', { land: [270, 19
   // the blow
   PV.halo(C, B(Lx, -14), 60, 0.7, '#fff0c8'); { const p = B(Lx + 2, -22); C.raw([[-128, 34], [-100, 46], [-74, 40], [-48, 26]].map(([a, l]) => { const q = [Math.cos(a * D2), Math.sin(a * D2)]; return `<path d="M${f(p[0] + q[0] * 16)},${f(p[1] + q[1] * 16)}l${f(q[0] * l)},${f(q[1] * l)}" stroke="#ffeccc" stroke-width="5" stroke-linecap="round" opacity="0.95"/>`; }).join('')); }
   PV.halo(C, [1010, 300], 260, 0.4, '#ffe0b0');
-  const R = M.monk(C, { torso: 16, head: 4 }, { at: [1022, 326], scale: 0.84, mirror: true, lit: { dx: 7, rim: '#ffe0ac' }, legs: { n: { a: [1078, 552] }, f: { a: [974, 552] } } }, { n: { to: [908, 382], flat: true, flip: true, point: 176, cup: 0.15 }, f: { to: [880, 338], flat: true, flip: true, point: 180, cup: 0.15 } });
+  const R = M.monk(C, { torso: 16, head: 4 }, { at: [1022, 326], scale: 0.84, mirror: true, lit: { dx: 7, rim: '#ffe0ac' }, legs: { n: { a: [1078, 552] }, f: { a: [974, 552] } } }, { n: { to: [904, 388], open: true, view: 'palm', point: -168, bend: 1, spread: 0.24, flip: false }, f: { to: [878, 306], open: true, view: 'palm', point: -142, bend: 1, spread: 0.24 } });
   R.shadow(1010, 578, 120); V.bright(C, 1.2, () => R.draw());
   return C.svg(); };

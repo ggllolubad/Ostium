@@ -13,7 +13,7 @@ module.exports = (course = 'fire') => {
   m.draw({ near: false }); m.eye();
   // the desk of the gallery's front, the book on it
   C.raw(`<path d="M-10,452L1130,452V640H-10Z" fill="${`#5c4230`}" stroke="#0c0705" stroke-width="5"/>`); for (const y of [486, 534, 590]) C.raw(`<path d="M-10,${y}Q560,${y + 5} 1130,${y - 2}" stroke="#2a1a10" stroke-width="2.4" fill="none" opacity="0.7"/>`); C.raw(`<path d="M-10,456H1130" stroke="#c89a68" stroke-width="3" opacity="0.6"/>`);
-  shadow(C, 566, 596, 330, 22, 0.7); const T = E6.grimoire(C, [566, 412], [566, 590], 268), lf = choirMargin(C, T, -1, { seed: 5 }), rt = choirMargin(C, T, 1, { seed: 9 });
+  shadow(C, 566, 596, 330, 22, 0.7); const T = E6.grimoire(C, [566, 412], [566, 590], 268), lf = choirMargin(C, T, -1, { seed: 5, turned: true }), rt = choirMargin(C, T, 1, { seed: 9, turned: true });
   M.light(C, course, [700, 470], 200, 0.6);
   // the four sides of the foe's page: right side = the version's course, then foot, top, gutter
   const S = rt.sides, own = [[1, 1], [3, 2], [0, 3], [2, 0]]; for (const [s, k] of own.filter(v => v[0] !== 2)) if (s && s !== 2 && (CS[k] === 'toxin' || CS[k] === 'water')) E4.living(C, S[s], 11, CS[k], { seed: 4 + s, k: 0.8 }); else E5.flow(C, CS[k], [{ q: S[s].filter((_, i) => i % 4 === 0), W: s === 0 ? [3, 5, 5, 3] : [5, 7, 7, 5] }], { up: -80, k: 0.55, lively: 0.9, seed: 4 + s });

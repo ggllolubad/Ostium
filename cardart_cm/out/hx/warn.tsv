@@ -353,3 +353,28 @@ the_witchs_glass	head -9,-137,32,-92 not wholly in the window
 the_witchs_glass	head -2,-150,22,-108 not wholly in the window
 the_witchs_glass	head -4,-141,46,-70 not wholly in the window
 the_witchs_glass	head -7,-134,43,-64 not wholly in the window
+lych_gate	tilt 0 outside attack 2..8, clamped
+spill_the_rot	tilt 0 outside attack 2..8, clamped
+hedge_charm	anatomy: ankle_f turned -74 degrees from rest (allowed -50..50)
+sin_eater	anatomy: elbow_f at -167 degrees (allowed -160..81)
+borrowed_strength	anatomy: elbow_n at 114 degrees (allowed -160..12)
+borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50)
+borrowed_strength	anatomy: elbow_n at 114 degrees (allowed -160..12)
+borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50)
+dirge	tilt 0 outside attack 2..8, clamped
+sin_eater	anatomy: elbow_f at -167 degrees (allowed -160..81)
+borrowed_strength	anatomy: elbow_n at 88 degrees (allowed -160..12)
+borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50)
+borrowed_strength	anatomy: elbow_n at 88 degrees (allowed -160..12)
+borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50)
+borrowed_strength	anatomy: elbow_n at 106 degrees (allowed -160..12)
+borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50)
+borrowed_strength	anatomy: elbow_n at 106 degrees (allowed -160..12)
+borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50)
+borrowed_strength	anatomy: elbow_n at 106 degrees (allowed -160..12)
+borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50)
+borrowed_strength	anatomy: elbow_n at 106 degrees (allowed -160..12)
+borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50)
+backed_with_silver	anatomy: ankle_n turned -92 degrees from rest (allowed -50..50)
+backed_with_silver	anatomy: ankle_n turned -92 degrees from rest (allowed -50..50)
+spill_the_rot	tilt 0 outside attack 2..8, clamped

@@ -22,17 +22,19 @@ module.exports = () => {
   const fx = 300, fy = 516; C.raw(`<ellipse cx="${fx + 6}" cy="${fy + 4}" rx="150" ry="13" fill="#0c0406" opacity="0.7" ${SOFT}/>`);
   const Lm = { rim: '#ffb478' }; B.foeLeg(C, Lm, [fx - 34, 410], [fx - 42, 450], [fx - 46, fy - 26], 2, 0.8); B.foeLeg(C, Lm, [fx + 40, 410], [fx + 58, 446], [fx + 66, fy - 22], 2, 0.86);
   const M = Y.foe(C, [[fx + 4, 470], [fx - 2, 392], [fx - 2, 304], [fx + 14, 214], [fx + 34, 168]], 0.98, 1, { L: [612, 366], lit, eyes: 'open', seed: 7, head: 26, rimW: 4, glow: 0.34, shadow: false, near: { sh: [fx + 60, 246], el: [fx + 118, 322], wr: [fx + 184, 264], hand: 'open', drop: 0 } });
-  M.axe([fx - 52, 236], [fx - 146, 222], [fx - 138, 146], -112, 78, 62, 1, 74);
+  Q.foeAxe(C, M, [fx - 52, 236], [fx - 146, 222], [fx - 138, 142], 0.98, -112, 84, { W: 66, sd: 1, back: 78 });
   // the bones, bouncing: each with the knock of dust where it last struck and the path it took
   const dust = (x, y, k) => { C.raw(`<ellipse cx="${x}" cy="${y}" rx="${70 * k}" ry="${10 * k}" fill="#0c0406" opacity="0.6" ${SOFT}/>`); for (const [a, b, z] of [[-52, -6, 18], [-34, -14, 15], [48, -7, 19], [30, -14, 13], [66, -3, 12]]) C.raw(`<ellipse cx="${x + a * k}" cy="${y + b * k}" rx="${z * k}" ry="${z * 0.6 * k}" fill="#f0c8a0" opacity="0.6" ${SOFT}/>`); for (const [a, l] of [[-155, 40], [-128, 30], [-52, 32], [-24, 42]]) { const t = a * U.D2; line(C, [[x + Math.cos(t) * 46 * k, y + Math.sin(t) * 22 * k], [x + Math.cos(t) * (46 + l) * k, y + Math.sin(t) * (22 + l) * k]], 3 * k, '#ffe0b0', 0.75); } };
   const arc = (q, w) => C.raw(`<path d="${A.ribD(q, [0.5, w * 0.4, w * 0.75, w], 30, 0, 3)}" fill="#fff0cc" opacity="0.42"/>`);
-  C.raw(`<ellipse cx="636" cy="500" rx="74" ry="9" fill="#0c0406" opacity="0.6" ${SOFT}/>`); dust(474, 526, 0.7); dust(660, 598, 1.0); dust(880, 594, 1.35);
-  arc([[930, 312], [830, 286], [720, 326], [630, 420]], 9); arc([[932, 312], [912, 350], [896, 400], [884, 480]], 12); arc([[916, 300], [780, 250], [640, 300], [540, 400], [488, 486]], 6);
-  Q.talus(C, [476, 490], -24, 0.86, { v: 'side', d: [5, 9], seed: 4 });
-  Q.talus(C, [622, 424], 40, 1.16, { v: 'back', d: [9, 10], seed: 6 });
-  Q.talus(C, [664, 548], -10, 1.3, { v: 'side', d: [4, 13], seed: 8 });
-  Q.talus(C, [872, 508], 22, 1.72, { v: 'broad', d: [5, 12], seed: 3 });
-  // her arm, in from the right, the hand just opened
-  const R = Q.seer(C, { at: [1190, 330], scale: 1.9, mirror: true, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: [952, 262], hand: 'open', a: 10, dir: [0, 1] } }); R.wrap(() => R.arm('n'));
+  // four real knucklebones, each no longer than her palm is wide: two still in the air, two just bounced
+  const sh = (x, y, a, b) => C.raw(`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#0c0406" opacity="0.6" ${SOFT}/>`); sh(712, 560, 44, 7); sh(560, 522, 26, 5); dust(462, 526, 0.36); dust(622, 588, 0.68);
+  arc([[790, 372], [730, 380], [676, 440], [636, 530]], 10); arc([[800, 356], [690, 330], [600, 380], [562, 446]], 7); arc([[790, 340], [660, 290], [530, 370], [470, 494]], 5);
+  const LT = [-0.6, -0.7, 0.3], tones = ['#1c140e', '#54452f', '#8f7f60', '#c2b490', '#efe6cc'];
+  Q.bone3(C, [464, 510], 48, [22, -8, -24], { seed: 4, light: LT, ink: 3, tones });
+  Q.bone3(C, [556, 458], 66, [42, -26, 38], { seed: 6, light: LT, ink: 3.2, tones });
+  Q.bone3(C, [626, 556], 92, [26, 6, -10], { seed: 8, light: LT, ink: 4, tones });
+  Q.bone3(C, [722, 470], 102, [16, -14, 28], { seed: 3, light: LT, ink: 4, tones });
+  // her hand, close to us, just opened
+  const R = Q.seer(C, { at: [1330, 560], scale: 3.7, mirror: true, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: [884, 300], hand: 'open', a: -6, e: [1300, 330], dir: [0, 1] } }); R.wrap(() => R.arm('n'));
   return C.svg();
 };

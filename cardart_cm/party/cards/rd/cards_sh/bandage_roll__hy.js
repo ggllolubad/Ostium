@@ -6,17 +6,17 @@ module.exports = () => { const C = hy.card('bandage_roll', { land: [520, 330] })
   const z = 2.75, gy = c.P(0, 0, z)[1], s = 0.785, P = (x, zz) => c.P(x, 0, zz);
   c.box(-0.66, 0.0, 0, 0.27, 2.5, 3.1, '#a49a88', { w: 4 }); c.box(-0.44, 0.0, 0.27, 0.54, 2.58, 3.1, '#b0a692', { w: 4 }); for (const [a, b] of [[[-0.6, 0.2], [-0.4, 0.14]], [[-0.3, 0.45], [-0.12, 0.4]]]) G.line(C, [c.P(a[0], a[1], 2.5), c.P(b[0], b[1], 2.5)], 2.4, '#4c463c', 0.7);
   const top = c.P(-0.22, 0.54, z), hip = [350, gy - 314 * s];
-  const d = U.fit(C, 'duelist', { torso: 8, head: 18, cape: -4, sash: 0 }, { at: hip, scale: s, hide: ['rapier', 'dagger'] }, { n: [hip[0] + 112, hip[1] - 22], f: [hip[0] + 40, hip[1] - 150], feet: { n: [top[0], top[1] - 47 * s], f: [hip[0] - 24, gy - 47 * s] } });
+  const d = U.fit(C, 'duelist', { torso: 8, head: 18, cape: -4, sash: 0 }, { at: hip, scale: s, hide: ['rapier', 'dagger'] }, { n: [hip[0] + 26, hip[1] - 70], f: [hip[0] + 40, hip[1] - 150], flip: '', feet: { n: [top[0], top[1] - 47 * s], f: [hip[0] - 24, gy - 47 * s] } });
   G.shade(C, hip[0] - 12, gy, 70, 10, 0.7); K.lit(C, () => d.draw(), lit); const kn = d.J('shin_n'), th = d.J('thigh_n'), an = d.J('foot_n');
   // the linen on his knee
-  const m = (a, b, t) => G.lerp(a, b, t), L = G.limbOf([m(th, kn, 0.42), m(th, kn, 0.72), [kn[0] - 6, kn[1] - 2], [kn[0] + 4, kn[1] + 8], m(kn, an, 0.26), m(kn, an, 0.56)], [36, 35, 36, 35, 30, 27]);
-  G.linenTurns(C, L, 0.9, 0.12, 8, { grow: 1.04, slant: 0.05, bow: 0.012, seed: 6, col: '#e0d4b8' });
+  const m = (a, b, t) => G.lerp(a, b, t), L = G.limbOf([m(th, kn, 0.46), m(th, kn, 0.78), [kn[0] + 2, kn[1] - 1], [kn[0] + 10, kn[1] + 14], m(kn, an, 0.3), m(kn, an, 0.6)], [33, 31, 29, 28, 26, 23]);
+  G.jointWrap(C, L, 0.08, 0.92, 8, { seed: 6 });
   // the roll and its long tail over the stones
   const nh = [kn[0] + 104, kn[1] + 44], land = P(0.1, 2.52), roll = P(1.6, 2.6), R = 27;
   G.linenStrip(C, [land, P(0.36, 2.46), P(0.7, 2.6), P(1.05, 2.48), P(1.36, 2.6), [roll[0] - 6, roll[1] - 2]], [8, 9, 8, 9, 8, 8], { ground: true, dir: [0.35, 1] }); G.runRoll(C, [roll[0], roll[1] - R], R, [20, -7]);
   const k = s * 1.04, hx = kn[0] + 262; G.shade(C, hx + 20, gy + 2, 110, 12, 0.65);
   const h = U.fit(C, 'hexweaver', { torso: 22, head: 8 }, { at: [hx, gy - 206 * k], scale: k, mirror: true, hide: ['pin', 'poppet'] }, { n: nh, f: [kn[0] + 46, kn[1] + 4], feet: { n: [hx + 72, gy - 24], f: [hx - 28, gy - 22] } }), draw = () => K.lit(C, () => h.draw(), { ...lit, dx: 5 }); draw();
-  G.linenStrip(C, [L.P(0.72, -0.96), [kn[0] + 62, kn[1] + 26], [nh[0] - 4, nh[1]]], [12, 11, 8], { turn: 0 });
+  G.linenStrip(C, [L.P(0.66, -0.9), [kn[0] + 62, kn[1] + 26], [nh[0] - 4, nh[1]]], [12, 11, 8], { turn: 0 });
   G.linenStrip(C, [[nh[0] - 2, nh[1] + 4], [nh[0] - 4, nh[1] + 60], [nh[0] + 14, nh[1] + 130], [land[0] + 4, land[1] - 40], land], [7, 10, 11, 10, 9], { turn: 1.6 });
   K.lit(C, () => h.top(['hand_n']), { ...lit, dx: 5 });
   for (const [x, zz] of [[1.5, 2.7]]) { const p = P(x, zz); for (const q of [26, 44]) C.raw(`<ellipse cx="${p[0]}" cy="${p[1]}" rx="${q}" ry="${q * 0.2}" fill="none" stroke="#fff4dc" stroke-width="2" opacity="0.5"/>`); }

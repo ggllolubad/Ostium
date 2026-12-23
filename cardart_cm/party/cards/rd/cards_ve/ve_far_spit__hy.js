@@ -3,7 +3,7 @@
 // Anchor: the spoon's bowl at the hood. Layers: parlour -> foe -> table, candles, food -> spoon, fire -> him, fists.
 const K = require('../r2kit'), PV = require('../parts_pv'), A = require('../parts_al'), W = require('../parts_bw'), M = require('../parts_ve4'), V = require('../parts_ve4a'), E3 = require('../parts_el3'), A3 = require('../parts_al3'), B = require('../parts_ve5'), { hy, f, INK } = K, { lerp } = M;
 module.exports = () => { const C = hy.card('ve_far_spit', { land: [900, 200] }), c = B.paintedParlour(C, {}), lit = '#ffc070', z = 2.12, fy = c.P(0, 0, z)[1], H = c.s(z) * 1.84;
-  const F = V.foe(C, [980, fy], H, -1, { bend: [6, 10, 22, 26, 22], head: -16, L: [760, 200], lit, eyes: 'none', seed: 6, far: null });
+  const F = B.foe(C, [980, fy], H, -1, { bend: [6, 10, 22, 26, 22], head: -16, L: [760, 200], lit, eyes: 'none', seed: 6, far: null });
   F.sword(F.sh(-1), [1088, 360], [1084, 272], -78, 124, 9);
   const [ty] = B.longTable(C, c, -1.72, 1.38, 1.92, 2.72, {});
   B.candle(C, [404, ty - 32], 0.95); B.candle(C, [678, ty - 32], 0.95);

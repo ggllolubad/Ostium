@@ -43,7 +43,8 @@ module.exports = () => {
   C.raw(`<ellipse cx="920" cy="572" rx="120" ry="9" fill="#0c0810" opacity="0.6" ${SOFT}/>`); boot([1000, 574], 0, 0.8, -1); boot([838, 552], -84, 0.8, 1);
   // the glass, and the grain
   C.raw(`<ellipse cx="360" cy="566" rx="190" ry="14" fill="#0c0810" opacity="0.7" ${SOFT}/>`);
-  const G = Q.nightGlass(C, [mn[0], 566], 524, 168, { lo: 0.52 }), gr = [G.neck[0], G.neck[1] + 14];
-  PV.halo(C, gr, 74, 1, '#fff4c8'); C.raw(`<circle cx="${f(gr[0])}" cy="${f(gr[1])}" r="20" fill="#ffffff" opacity="0.85" ${SOFT}/>`); body(C, S([[gr[0], gr[1] - 12], [gr[0] + 8, gr[1] - 1], [gr[0] + 6, gr[1] + 10], [gr[0] - 5, gr[1] + 11], [gr[0] - 9, gr[1]]], 0.5), { col: '#ffd878', dark: '#8a5414', lite: '#ffffff', w: 2.6, r: 2 });
+  const ny = 566 - 262, gr = [mn[0], ny + 1];
+  const G = Q.nightGlass(C, [mn[0], 566], 524, 168, { lo: 0.52, neck: 0.075, moon: () => { PV.halo(C, gr, 62, 1, '#fff4c8'); C.raw(`<circle cx="${gr[0]}" cy="${gr[1]}" r="15" fill="#ffffff" opacity="0.9" ${SOFT}/>`); } }); void G;
+  C.raw(`<path d="${S([[gr[0] - 3.6, gr[1] - 1], [gr[0] - 1, gr[1] - 4], [gr[0] + 3, gr[1] - 3], [gr[0] + 4, gr[1] + 1.5], [gr[0] + 0.6, gr[1] + 4], [gr[0] - 3, gr[1] + 3]])}" fill="#f0a830" stroke="#4a2408" stroke-width="1.6"/><circle cx="${gr[0] - 0.8}" cy="${gr[1] - 1.2}" r="1.2" fill="#ffffff"/>`);
   return C.svg();
 };

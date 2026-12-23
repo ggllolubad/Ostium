@@ -34,11 +34,11 @@ module.exports = () => {
   path(C, 'M480,420L300,640H920L676,420Z', lg(C, [[0, '#a894ff', 0.34], [1, '#a894ff', 0.05]], 0, 420, 0, 640), SOFT);
   // the foe, leaning in
   const M = Y.foe(C, [[884, 604], [886, 496], [868, 402], [824, 316], [776, 266]], 1.0, -1, { L: [560, 262], lit: cold, eyes: 'wide', seed: 5, head: -14, rimW: 4.4, glow: 0.42, near: { sh: [784, 334], el: [764, 436], wr: [692, 424], hand: 'open', drop: 0 } });
-  Q.T.backAxe(C, M, [876, 330], [986, 398], [1006, 486], 1.0, 82, 66, 58, -1, 92, '#d8a468');
+  Q.foeAxe(C, M, [876, 330], [1004, 392], [1050, 466], 1.0, 82, 76, { W: 62, sd: 1, back: 70, rim: '#d8a468' });
   // her
   const o = { at: [164, 328], scale: 0.93, torso: 5, head: 3, lit: { dx: -6, dy: 4, rim: cold } }, R = Q.seer(C, o, { n: { to: [348, 250], hand: 'hook', a: 6 }, f: { to: [304, 322], hand: 'fist', a: 30, dir: [0.3, 1] } });
   // far fist: the larder's key on its ring
-  R.draw({ back: () => { const g = [304, 322]; for (const [w, c] of [[8, INK], [4, '#c0a060']]) C.raw(`<circle cx="${g[0] + 4}" cy="${g[1] + 26}" r="22" fill="none" stroke="${c}" stroke-width="${w}"/>`); for (const [a, l] of [[78, 50], [108, 44]]) { const t = a * Math.PI / 180, b = [g[0] + 4 + Math.cos(t) * 22, g[1] + 26 + Math.sin(t) * 22], e = [b[0] + Math.cos(t) * l, b[1] + Math.sin(t) * l], n = [-Math.sin(t), Math.cos(t)]; for (const [w, c] of [[10, INK], [5, '#a8acb0']]) { line(C, [b, e], w, c); line(C, [e, [e[0] - n[0] * 12, e[1] - n[1] * 12]], w, c); line(C, [U.L2(b, e, 0.78), [U.L2(b, e, 0.78)[0] - n[0] * 10, U.L2(b, e, 0.78)[1] - n[1] * 10]], w, c); } } } });
+  const keys = () => { const g = [312, 306]; for (const [w, c] of [[8, INK], [4, '#c0a060']]) C.raw(`<circle cx="${g[0] + 4}" cy="${g[1] + 26}" r="22" fill="none" stroke="${c}" stroke-width="${w}"/>`); for (const [a, l] of [[78, 50], [108, 44]]) { const t = a * Math.PI / 180, b = [g[0] + 4 + Math.cos(t) * 22, g[1] + 26 + Math.sin(t) * 22], e = [b[0] + Math.cos(t) * l, b[1] + Math.sin(t) * l], n = [-Math.sin(t), Math.cos(t)]; for (const [w, c] of [[10, INK], [5, '#a8acb0']]) { line(C, [b, e], w, c); line(C, [e, [e[0] - n[0] * 12, e[1] - n[1] * 12]], w, c); line(C, [U.L2(b, e, 0.78), [U.L2(b, e, 0.78)[0] - n[0] * 10, U.L2(b, e, 0.78)[1] - n[1] * 10]], w, c); } } }; R.draw(); keys(); K.lit(C, () => R.over('f', ['index']), { dx: 1, dy: 1, rim: '#8a7c70' });
   // the door leaf, swung out on its hinges toward her
   const q = [[352, 100], [470, 126], [470, 408], [352, 446]], P = (u, v) => U.L2(U.L2(q[0], q[1], u), U.L2(q[3], q[2], u), v);
   path(C, PL([[352, 446], [470, 408], [474, 430], [360, 480]]), '#000', `opacity="0.4" ${SOFT}`);

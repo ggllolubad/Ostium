@@ -4,7 +4,7 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), A = require('../parts_al'), W = require('../parts_bw'), EL = require('../parts_el2'), M = require('../parts_ve4'), V = require('../parts_ve4a'), B5 = require('../parts_bw5'), X2 = require('../parts_x2'), B = require('../parts_ve5'), { hy, f, INK } = K, { lerp } = M, D2 = Math.PI / 180;
 module.exports = () => { const C = hy.card('ve_flood_the_line', { land: [640, 260] }), c = B.fallStreet(C, {}), lit = '#ffe4b8';
   // the foes, taken off their feet; each inside its own turned frame
-  const foe = (x, y, a, H, face, seed, arms) => { const id = C.id_(); void id; C.g(`translate(${x},${y}) rotate(${a})`, C2 => { C2.pal = C.pal; const F = V.foe(C2, [0, 0], H, face, { bend: [face * -20, face * -8, 4, 0, face * -4], L: [0, -300], lit, eyes: 'wide', seed, far: null, shadow: false }); arms(F); }); };
+  const foe = (x, y, a, H, face, seed, arms) => { const id = C.id_(); void id; C.g(`translate(${x},${y}) rotate(${a})`, C2 => { C2.pal = C.pal; const F = B.foe(C2, [0, 0], H, face, { bend: [face * -20, face * -8, 4, 0, face * -4], L: [0, -300], lit, eyes: 'wide', seed, far: null, shadow: false }); arms(F); }); };
   foe(800, 470, 24, 330, -1, 4, F => { F.arm(F.sh(-1), [66, -262], [96, -330], 'open'); F.axe(F.sh(1), [-80, -190], [-98, -262], -96, 74, 46, -1, 44); });
   foe(330, 470, -34, 320, 1, 5, F => { F.arm(F.sh(-1), [-76, -250], [-92, -320], 'open'); F.sword(F.sh(1), [80, -200], [112, -262], -58, 104, 7); });
   foe(586, 410, 12, 300, -1, 7, F => { F.arm(F.sh(-1), [72, -190], [104, -244], 'open'); F.sword(F.sh(1), [-64, -196], [-100, -246], -128, 96, 7); });

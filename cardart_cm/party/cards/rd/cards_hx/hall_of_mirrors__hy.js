@@ -17,7 +17,8 @@ module.exports = () => {
   N.chandelier(C, [560, 52], 132, 7);
   // the two that are struck
   const g1 = [[42, 76], [206, 118], [206, 530], [42, 596]], g2 = [[914, 118], [1078, 76], [1078, 596], [914, 530]], p1 = [126, 328], p2 = [962, 404];
-  N.looking(C, g1, () => N.silvered(C, () => A(-40, 596, 0.74, 1)), { side: 14, bright: 0.8 }); N.looking(C, g2, () => N.silvered(C, () => B(1120, 596, 0.74, -1)), { side: -14, bright: 0.8 });
+  N.looking(C, g1, () => N.silvered(C, () => foe(-26, 596, 0.74, 1, () => {}, { seed: 5, head: 4, lean: 14 })), { side: 14, bright: 0.8 });   // its hood only: a second axe behind the real one read as a broken blade
+  N.looking(C, g2, () => N.silvered(C, () => B(1120, 596, 0.74, -1)), { side: -14, bright: 0.8 });
   N.starred(C, g1, p1, 150, { seed: 4 }); N.starred(C, g2, p2, 150, { seed: 7 });
   Z.shade(C, 352, 594, 110, 13); A(352, 590, 0.74, -1); Z.shade(C, 736, 596, 110, 13); B(738, 592, 0.74, 1);
   N.bits(C, [[232, 372, 13, 40], [214, 430, 9, -20], [250, 470, 11, 100], [232, 566, 14, 10], [900, 470, 12, -40], [884, 520, 9, 60], [902, 580, 14, 170], [878, 446, 7, 20]]);

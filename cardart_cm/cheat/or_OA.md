@@ -11,10 +11,13 @@
 10. Speed: each seer costs about 6 s to render; a pale halo of one figure lies over its neighbour, so draw the nearer figure last and keep 40 px between.
 ## Group A (2026-12-23): places, things, lessons
 11. Places, once each: farm passage with larder (void_glimpse), clock face + street seen in true perspective, V(x, h, z) in metres (hold_the_hour), strolling stage with half curtain, hay meadow half summer half winter, window seat over a harbour, bridge over fog, drawbridge at plank height, vineyard terraces by night, palace gallery, tiltyard.
-12. Things in parts_or4: starDark, nightGlass (sand glass, clear neck), palmUp (open palm, foreshortened, something lying in it), goldDust, talus (big knucklebone: broad | back | side), vines, dryWall, comet, yarn, woolHeap; T.backArm / backAxe = a foe's arm away from the light with its own rim.
+12. Things in parts_or4: starDark, nightGlass (sand glass, clear neck), palmUp (open palm, foreshortened, something lying in it), goldDust, bone3 (a real knucklebone in the round: ray-cast solid, any turn; `talus` is the flat one that read as a dog biscuit: do not use), vines, dryWall, comet, yarn, woolHeap; T.backArm / backAxe = a foe's arm away from the light with its own rim.
 13. Foe's front arm: give it to Y.foe as `near: { sh, el, wr, hand, drop: 0 }`, not M.arm afterwards: the mantle and hood then lie over its root (M.arm leaves a rimless ball on the hood).
 14. steelCleaver brings a pale halo that greys an arm: cleaver first, then the arm (backArm), then PV.gripFist.
 15. seer lit: dx negative = light from the right, dy negative = light from below. A rod alongside her forearm: turn the fist with a: -50 to -60 and hang the elbow, or it only lies against it.
 16. A rod into a hole: clip it to (all left of the hole's middle) + the hole itself, then draw the far lip again.
 17. Wrong reads caught: torn cloth flaps round a cut = teeth or pebbles; pale creases round a knife point = insect legs; four equal lobes = a star, not a knucklebone; a foe far below at house height = a doll.
 18. Stances used: door edge + key ring; hauling a clock hand, leaning back; hauling a curtain edge; arm swung out low, other thrown back; palm blown; hand alone from the frame's edge; pointing down from a wall; hand over hand; couched shaft.
+19. Foe's axe: `Q.foeAxe(C, M, sh, el, wr, k, angle, l, { W, sd, back, rim })`: thick haft, sd = side of the edge: toward the enemy, blade clear of its own robe. M.axe / backAxe have a wand for a haft. Hanging cleaver: grip 38 px up from the blade so neck and collar show.
+20. A ring of keys: ring over the fist, then R.over('f', ['index']) through it. A small thing thrown at us: hand and thing close to the lens together, the thing no longer than the palm is wide.
+21. The pale film round a steelCleaver is its prop filter: draw it with the <g filter> stripped from C.raw (see or_void_lance).

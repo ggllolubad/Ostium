@@ -6,7 +6,7 @@ module.exports = () => { const C = hy.card('ve_chew', { land: [560, 330] }), fl 
   require('../parts_ve4a').sackPile(C, [[1030, 500, 150, 84, 2], [1090, 432, 130, 74, -3]], '#a88c60');
   const DQ = [[672, 454], [730, 412], [778, 332], [820, 232], [858, 166], [898, 134]]; V.hotDust(C, DQ, 13, 52, { part: 'body' });
   const F = V.foe(C, [900, 596], 520, -1, { bend: [20, 14, 0, -8, 6], L: [640, 360], lit, eyes: 'wide', seed: 6, head: -16, far: null });
-  F.cleaver(F.sh(-1), [1016, 300], [1030, 206], -58, -1, 1.05);
+  V.cleaver(C, F, F.sh(-1), [1040, 306], [1056, 214], -80, 1, 0.78);
   const c = [530, 402], R0 = 158;
   PV.halo(C, [330, 260], 280, 0.4, '#ffd09a');
   const q0 = { pa: 196, fy: 596 }, a = 196 * Math.PI / 180, peg = [c[0] + Math.cos(a) * R0 * 0.76, c[1] + Math.sin(a) * R0 * 0.3 * 0.76 - 52];

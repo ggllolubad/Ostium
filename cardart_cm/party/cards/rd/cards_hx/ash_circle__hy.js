@@ -3,7 +3,7 @@
 // the foe inside has just looked down and seen it, and draws its hem back from the edge. Anchor: the ring. Layers: barn -> ring's far half -> foe -> ring's near half -> falling ash -> her.
 const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), HR = require('../parts_hxr'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('ash_circle', { land: [560, 420] }), L = [330, 170], lit = '#ffd09a', c = [450, 508], rx = 306, ry = 76, P = (a, k = 1) => [c[0] + Math.cos(a * U.D2) * rx * k, c[1] + Math.sin(a * U.D2) * ry * k], arc = (a, b, n = 16) => Array.from({ length: n + 1 }, (_, i) => P(a + (b - a) * i / n)); X.threshBarn(C);
+  const C = hy.card('ash_circle', { land: [560, 420] }), L = [330, 170], lit = '#ffd09a', c = [450, 508], rx = 306, ry = 76, P = (a, k = 1) => [c[0] + Math.cos(a * U.D2) * rx * k, c[1] + Math.sin(a * U.D2) * ry * k], arc = (a, b, n = 16) => Array.from({ length: n + 1 }, (_, i) => P(a + (b - a) * i / n)); require('../parts_pvr').patched('./parts_x1', [['[70, 560, 1.25], [168, 548, 1.05]', '[56, 566, 1.2], [104, 500, 0.86]']]).threshBarn(C);
   // the field past the door: a few real sheaves of different size instead of the little cones
   { C.raw(`<path d="M506,356Q610,334 712,362V436H506Z" fill="#5c7080"/>`); for (const [x, y, k] of [[640, 404, 0.2], [690, 410, 0.24], [660, 424, 0.36]]) X.sheaf(C, [x, y], k, x); }
   PV.halo(C, [450, 440], 340, 0.35, '#ffd8a8'); HR.ashRidge(C, arc(168, 376, 26), 13, { seed: 4, n: 110, ends: false });

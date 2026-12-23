@@ -15,6 +15,8 @@ module.exports = () => { const C = hy.card('w_pits_gas_pocket', { land: [650, 26
   // the bolt: a rag bound behind its head, burning back along the shaft
   const u = [0.998, 0.06];
   G.flash(C, [P[0] + 46, P[1] + 2], [[790, 104], [728, 150], [690, 220], [684, 280], [664, 350], [640, 430]], { way: 4 });
-  G.line3(C, [[P[0] - 290, P[1] - 18], [P[0] - 150, P[1] - 9]], '#ffd890'); PV.bolt(C, [P[0] + 22, P[1] + 1], u, 190, { w: 13, head: 'heavy' });
-  G.fireRag(C, [P[0] - 62, P[1] - 4], 3.4, 38, { len: 124 });
+  const Bt = d => [P[0] + 22 - u[0] * d, P[1] + 1 - u[1] * d]; PV.bolt(C, Bt(0), u, 226, { w: 12, head: 'heavy', vane: '#e8dcb8' });
+  { const q = Bt(66); A2.tornFire(C, [A2.tongue([q[0] + 6, q[1] - 6], 204, 104, 17, 18, 3), A2.tongue([q[0] - 6, q[1] - 8], 222, 88, 16, 20, 4), A2.tongue([q[0] + 12, q[1] - 8], 242, 62, 13, 16, 5), A2.tongue([q[0] - 8, q[1] + 5], 184, 50, 7, 10, 6)], [], { seed: 5, warp: 12, r: [3, 6, 11], eat: 0, glow: 0.7 }); }
+  // the rag: three turns bound tight behind the head, one loose end
+  { const w = (d, h) => { const q = Bt(d); return [q[0] - u[1] * h, q[1] + u[0] * h]; }; C.raw(`<path d="${smooth([w(82, 6), w(98, 16), w(106, 26), w(94, 24), w(84, 14)], true, 0.5)}" fill="#6a3c1c" stroke="#120906" stroke-width="3.6"/>`); for (const d of [86, 74, 62, 51]) C.raw(`<path d="${smooth([w(d + 8, -11), w(d - 4, -13), w(d - 7, 0), w(d - 4, 13), w(d + 8, 11), w(d + 5, 0)], true, 0.7)}" fill="${d % 4 ? '#8a5228' : '#74431f'}" stroke="#120906" stroke-width="3.6"/>`); for (const d of [84, 72, 60]) G.line(C, [w(d, -9), w(d - 4, 0), w(d - 2, 8)], 2, '#ffce80', 0.8); }
   return C.svg(); };

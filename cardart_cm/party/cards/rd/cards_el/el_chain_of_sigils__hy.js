@@ -1,5 +1,5 @@
 'use strict';
-// Wildfire (EA, 2026-12-22). A reaped hillside in a hard wind. He has let the lit brand fall into the root of a dry hedge -> the course runs along the hedge before the wind, away from us and up the slope, stack by stack and foe by foe:
+// Wildfire (EA, 2026-12-22). A reaped hillside in a hard wind. He has put the lit brand to the root of a dry hedge -> the course runs along the hedge before the wind, away from us and up the slope, stack by stack and foe by foe:
 // two stacks and two foes have caught, it is just reaching the third. Layers: hill -> stacks, far to near -> hedge -> running course -> foes, far to near -> him -> brand -> straw.
 const E9 = require('../parts_el9'), { M, E6, V3, hy, foe7, him7, crystals, rift, catchOn, strawStack, fadeIn, rimeStraw, solid, stubbleHill, dryHedge, brand } = require('../parts_el7');
 module.exports = (course = 'fire') => {
@@ -20,9 +20,9 @@ module.exports = (course = 'fire') => {
   const F2 = foe7(C, c, [ft[1].x, ft[1].z], { ...base, L: [640, 420], bend: [-10, 2, 16, 38, 52], dy: [0, 0, 4, 10, 16], head: -8, seed: 7, far: { sh: [60, -282], el: [128, -222], wr: [150, -140], hand: 'open' } }); F2.axe([12, -282], [-52, -240], [-66, -324], -92, 96, 58, -1, 74);
   const F1 = foe7(C, c, [ft[2].x, ft[2].z], { ...base, L: [380, 460], bend: [-36, -6, 26, 62, 82], dy: [0, 2, 10, 22, 30], head: -12, seed: 5, near: { sh: [56, -262], el: [-8, -304], wr: [-8, -388], hand: 'open' }, far: { sh: [92, -258], el: [162, -210], wr: [208, -140], hand: 'open' } });
   for (const [F, i, o, r, s] of [[F2, 12, 0.6, 34, 6], [F1, 12, 0.6, 44, 4]]) { const h = F.at(i, o); solid(C, F, () => { E6.take6(C, course, F, { c: F.at(5, 0.1), r: r * 0.9 }, { seed: s + 3 }); E6.hit6(C, course, h, r, { dir: [1, -0.3], seed: s, avoid: F.keep(34) }); }); F.eyes(); }
-  // him, up-wind of it: the arm still out, the hand open, the brand on its way down
-  const m = him7(C, c, [at(112, 3.3), 3.3], { torso: 8, head: 4 }, { course, legs: { n: -70, f: 60 }, hipY: 284, tall: 2.16 }, (a, s) => ({ n: { to: [a[0] + 156 * s, a[1] - 96 * s], open: true, spread: 0.5, curl: 0.05, wrist: 14, bend: 1, len: 1 }, f: { to: [a[0] + 84 * s, a[1] - 60 * s], grip: 60, bend: 1 } })); m.shadow(m.p[0], m.p[1] + 2, 150); m.draw(); m.eye(); m.veins('n');
-  E9.torch9(C, course, [m.wr_n[0] + 46, m.wr_n[1] + 58], 58, 96, { seed: 5, wind: -62, z: 1.25 }); E9.straws9(C, 15, { avoid: [[40, 220, 250, 590], [460, 290, 670, 550], [710, 290, 870, 490], [970, 290, 1060, 460]] });
+  // him, up-wind of it: the brand in his fist, its burning end down in the hedge's root
+  const m = him7(C, c, [at(112, 3.3), 3.3], { torso: 8, head: 4 }, { course, legs: { n: -70, f: 60 }, hipY: 284, tall: 2.16 }, (a, s) => ({ n: { to: [a[0] + 150 * s, a[1] - 92 * s], grip: 58, bend: 1, len: 1 }, f: { to: [a[0] + 84 * s, a[1] - 60 * s], grip: 60, bend: 1 } })); m.shadow(m.p[0], m.p[1] + 2, 150); m.draw(); m.eye(); m.veins('n');
+  const tu = [Math.cos(58 * Math.PI / 180), Math.sin(58 * Math.PI / 180)]; E9.torch9(C, course, [m.wr_n[0] + tu[0] * 34, m.wr_n[1] + tu[1] * 34], 58, 122, { seed: 5, wind: -62, z: 1.0 }); m.top('n', ['hand']); E9.straws9(C, 15, { avoid: [[40, 220, 250, 590], [460, 290, 670, 550], [710, 290, 870, 490], [970, 290, 1060, 460]] });
   return C.svg();
 };
 module.exports.courses = true;

@@ -5,7 +5,7 @@ const K = require('../r2kit'), PV = require('../parts_pv'), A = require('../part
 module.exports = () => { const C = hy.card('ve_draw_it_out', { land: [720, 200] }); B.canalLock(C, {}); const lit = '#fff0cc';
   const h0 = [842, 486], h1 = [712, 92], H = t => lerp(h0, h1, t), aH = W.ang(h0, h1);
   { const q = [[850, 596], [930, 590]]; for (const [x, y] of q) V.shade(C, x, y, 60, 7, 0.5); }
-  const F = V.foe(C, [978, 588], 500, -1, { bend: [56, 26, -24, -70, -92], dy: [0, 0, 6, 20, 30], head: 8, L: [600, 60], lit, eyes: 'wide', seed: 4, far: null });
+  const F = B.foe(C, [978, 588], 500, -1, { bend: [56, 26, -24, -70, -92], dy: [0, 0, 6, 20, 30], head: 8, L: [600, 60], lit, eyes: 'wide', seed: 4, far: null });
   BM.foeLeg(C, F, [944, 452], [896, 506], [882, 566], 178, 0.92);
   const g1 = H(0.52), g2 = H(0.2); F.arm(F.sh(-1), [884, 338], g1, null);
   const bt = [100, 316], sk = [664, 236]; const cr = B.crosier(C, bt, sk, 54, { part: 'back' });

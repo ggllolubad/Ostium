@@ -1,0 +1,13 @@
+# Alchemist, builder AA: parts_al6.js (2026-12-23, night), section A
+1. Figure: `Z.al(C, pose, { foot: [x, y], scale, mirror, lit }, { n, f, both, chest, last })` = M4.man with the long forearm, his lower sole on `foot`, contact shadow. Five stances looked at at 2x: no joint of the new figure needed a cure. `lit.dx` positive on a mirrored man = light on the side he faces.
+2. Foe: `Z.foe(C, foot, H, { k, face, bend, head, back: { sh, el, wr, a, kind, L, side }, front, armN, armF })` = A5.foeTall + V5.armed. Axe or cleaver with the edge to the LEFT: `side: -1` when it points up. `Z.fistOver` = fist over an edge (pail, rim).
+3. Low eye for full figures: E3.cam H about 1.1, v.y about 236; then a 560 px figure and the floor share one scale (foot y 604 to 612).
+4. Places given, do NOT use again: night sea with galley, soap boiler's yard, canal bridge in fog, inside a coach, dyer's yard, orchard wall, siege lines at dusk, potters' kiln field, town gate from inside with bell, coal drift.
+5. Place parts: sky, waves (night sea with lights lying on it), brickRange + kettle, canalHouse, hungCloth, dyeVat, dryWall, appleTree, grass, towerHalf ('low' | 'top'), gabion, bottleKiln, pots, archWall (through: what is seen in the gate), coalDrift, coach.
+6. Things: lionSide, breastplate6, suds (soap froth), flaskBurst, hornDropper, spoon, sugar, pail, bigBottle, spinMarks, beakMask (in man()'s `last`), boxLantern, canaryCage.
+7. Effects: ashCracks (over a grey PV.cloak, col0 '#8d877c': plates of one tone each read as stained glass), blackDeath (tide with a green edge + veins), rag (torn edge filter).
+8. Wrong reads caught: lye in four runs under a sloping pour = a horse (one see-through sheet instead); torn drip ends = hooves; sores as rings = eyes, as blobs with fine lines = beetles (veins only); solid tar stream = log with a claw (string of clots); tornFire's own glow is orange: glow 0 for any other colour and lay your own.
+9. A foe turned pale must NOT keep its pointed hood (hard line): Calcination is grey, cracked, its peak broken off and in pieces.
+10. Fire along a roof plus a column under it: start the run at the column's top and send it ONE way only (never a level bar across an upright).
+11. A mist halo or glow must be laid BEFORE the foes, or they go grey. A weapon low in mist is lost: raise it.
+12. Stances used: bearing down on a pump bar; long ladle level; right through an underarm-high throw (twice: quay, wall); seated close, dropper high and spoon low; arms lifted clear, looking down; running with linstock; tongs coming down; standing still, fist on hip, lantern; leaning back, hand up.

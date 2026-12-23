@@ -2,7 +2,7 @@
 // Contagion (urgent batch 2026-12-22). The day-room of an almshouse, grey light. She has only just let go of the first foe's wrist -> dark crusts run up its arm, over its breast and out along
 // the arm it has laid on its neighbour -> they are on the second, and through its hand they are starting on the third, which is prising that hand off.
 // Anchor: the line of arms. Layers: room -> third, second, first foe -> their arms over each other -> sores -> her -> her open hand.
-const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), O = require('../parts_or2'), X = require('../parts_x1'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), O = require('../parts_or2'), X = require('../parts_x1'), HS = require('../parts_hxs'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('contagion', { land: [560, 330] }), L = [780, 150], lit = '#e4ecc8', G = '#9ad040'; X.almshouse(C); { const w = q => ({ pal: { base: '#5c4630', dark: '#1a120b', lite: '#8c7454', edge: '#f0ecc8' }, t: 8, grain: 9, seed: q }); PV.fbar(C, [[1006, 92], [1006, 356]], 22, w(4)); PV.fbar(C, [[460, 92], [460, 356]], 22, w(5)); PV.fbar(C, [[1090, 46], [1090, 520]], 30, w(6)); PV.fbar(C, [[324, 46], [324, 520]], 30, w(7)); }
   const S = (M, sh, el, wr, k, ex) => PV.sleeve(C, sh, el, wr, k, Object.assign({ col: M.col, rim: M.rim, op: 0.9, lw: 3 }, ex)), base = { L, lit, glow: 0.14 };
@@ -14,7 +14,7 @@ module.exports = () => {
   C.raw('<ellipse cx="430" cy="428" rx="22" ry="9" fill="#17120f"/>');
   // where they touch
   for (const [p, r] of [[[320, 440], 90], [[628, 420], 130], [[908, 440], 110]]) PV.halo(C, p, r, 0.26, G);
-  X.soreTrail(C, [[336, 456], [330, 512], [384, 550]], 9, 9, 13, 30, 3); X.soreTrail(C, [[400, 420], [420, 520], [380, 590]], 8, 14, 10, 74, 5); X.soreTrail(C, [[470, 410], [534, 486], [604, 448]], 8, 12, 9, 26, 7); X.soreTrail(C, [[646, 414], [686, 450], [660, 550]], 9, 11, 7, 80, 9); X.soreTrail(C, [[736, 384], [786, 452], [870, 440]], 7, 8, 6, 24, 11); X.soreTrail(C, [[926, 446], [948, 480], [936, 520]], 5, 8, 4, 40, 13);
+  HS.sorePath(C, [[336, 456], [330, 512], [384, 550]], 9, 9, 13, 30, 3); HS.sorePath(C, [[400, 420], [420, 520], [380, 590]], 8, 14, 10, 74, 5); HS.sorePath(C, [[470, 410], [534, 486], [604, 448]], 8, 12, 9, 26, 7); HS.sorePath(C, [[646, 414], [672, 452], [674, 500], [656, 556]], 9, 11, 7, 80, 9); HS.sorePath(C, [[736, 384], [786, 452], [870, 440]], 7, 8, 6, 24, 11); HS.sorePath(C, [[926, 446], [948, 480], [936, 520]], 5, 8, 4, 40, 13);
   const o = { at: [40, 544], scale: 1.46, hide: ['pin', 'poppet', 'hand_n'] }, R = U.fit(C, 'hexweaver', { torso: 4, head: 8 }, o, { n: [206, 430], f: [110, 560] }); K.lit(C, () => R.draw(), { dx: 6, dy: 3, rim: '#e4ecc8', solid: 1 }); R.top(['forearm_n']); { const h = R.J('hand_n'), a = U.ang(R.J('forearm_n'), h); require('../parts_hxu').palm6(C, h, a * 0.5 + 4, 1.46); require('../parts_hxr').wraps(C, h, a, 24); }
   return C.svg();
 };

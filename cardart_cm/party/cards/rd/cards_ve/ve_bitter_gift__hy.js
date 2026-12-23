@@ -13,14 +13,13 @@ module.exports = () => { const C = hy.card('ve_bitter_gift', { land: [430, 260] 
   // far arm of the foe: hand at its throat; near arm: the cup in its fist, tipping
   const face = F.at ? null : null; void face;
   
-  { const c = [500, 322], a = 58; F.arm(F.sh(1), [404, 266], V.wrapWrist(c, a, 34, 1.05), null);
+  { const c = [500, 322], a = 58; const ww = V.wrapWrist(c, a, 34, 1.05), el = [398, 268]; F.arm(F.sh(1), el, M.lerp(ww, el, 0.36), null); C.raw(`<path d="M${M.lerp(ww, el, 0.5).map(f)}L${ww.map(f)}" stroke="${F.rim}" stroke-width="35"/><path d="M${M.lerp(ww, el, 0.6).map(f)}L${M.lerp(ww, c, 0.3).map(f)}" stroke="${F.col}" stroke-width="30"/>`);
     const u = [Math.sin(a * Math.PI / 180), -Math.cos(a * Math.PI / 180)], lip = [c[0] + u[0] * 58 + 26, c[1] + u[1] * 58 + 26];
-    // what it did not get down spills from the low lip
-    C.raw(`<path d="${A.ribD([[lip[0] - 8, lip[1] - 6], [lip[0] + 10, lip[1] + 16], [lip[0] + 14, lip[1] + 70], [lip[0] + 10, lip[1] + 130], [lip[0] + 12, lip[1] + 208]], [9, 8, 5.4, 6.4, 4], 40, 0.18, 4)}" fill="#33561c" stroke="#0c1608" stroke-width="4.4"/><path d="${A.ribD([[lip[0] - 6, lip[1] - 2], [lip[0] + 8, lip[1] + 20], [lip[0] + 11, lip[1] + 70], [lip[0] + 7, lip[1] + 130]], [2.4, 2.4, 1.6, 1], 30, 0.2, 5)}" fill="#c8f070"/>`);
-    const s = [lip[0] + 12, 516]; V.P(C, smooth([[s[0] - 62, s[1] + 2], [s[0] - 30, s[1] - 9], [s[0] + 18, s[1] - 10], [s[0] + 70, s[1] - 2], [s[0] + 44, s[1] + 9], [s[0] - 20, s[1] + 11]], true, 0.8), '#2c4a18', 'stroke="#0c1608" stroke-width="4"'); C.raw(`<path d="M${s[0] - 34},${s[1] - 2}q30,-6 66,-1" stroke="#c8f070" stroke-width="3" fill="none" stroke-linecap="round"/>`); for (const [x, y, z] of [[-26, -26, 5], [30, -32, 6], [44, -14, 4], [-44, -12, 3.6]]) C.raw(`<circle cx="${s[0] + x}" cy="${s[1] + y}" r="${z}" fill="#33561c" stroke="#0c1608" stroke-width="2.6"/>`);
-    V.beaker(C, c, a, 1.12, { left: '#3c6420' }); V.wrapHand(C, F, c, a, 34, 1.05); }
+    const Qc = (x, y) => { const t = a * Math.PI / 180; return [c[0] + (x * Math.cos(t) - y * Math.sin(t)) * 1.12, c[1] + (x * Math.sin(t) + y * Math.cos(t)) * 1.12]; };
+    void lip; const lo = Qc(35, -50), s = [lo[0] + 10, 516]; V.P(C, smooth([[s[0] - 62, s[1] + 2], [s[0] - 30, s[1] - 9], [s[0] + 18, s[1] - 10], [s[0] + 70, s[1] - 2], [s[0] + 44, s[1] + 9], [s[0] - 20, s[1] + 11]], true, 0.8), '#2c4a18', 'stroke="#0c1608" stroke-width="4"'); C.raw(`<path d="M${s[0] - 34},${s[1] - 2}q30,-6 66,-1" stroke="#c8f070" stroke-width="3" fill="none" stroke-linecap="round"/>`); for (const [x, y, z] of [[-26, -26, 5], [30, -32, 6], [44, -14, 4], [-44, -12, 3.6]]) C.raw(`<circle cx="${s[0] + x}" cy="${s[1] + y}" r="${z}" fill="#33561c" stroke="#0c1608" stroke-width="2.6"/>`);
+    V.beaker(C, c, a, 1.12, { left: '#3c6420' }); V.spillFrom(C, Qc(4, -47), lo, 510); V.wrapHand(C, F, c, a, 34, 1.05); }
   // out of the hood
-  V.foulRuns(C, [[290, 186], [318, 190], [344, 182], [346, 204], [330, 222], [306, 226], [288, 214]], [[296, 214, 104, 9], [314, 218, 196, 11], [332, 206, 66, 8]]);
+  V.oozing(C, [[288, 186], [318, 190], [346, 182], [349, 204], [336, 218], [318, 216], [304, 224], [288, 212]], [[298, 210, 74, 8], [318, 206, 168, 10], [338, 204, 42, 7]], { seed: 6 });
   F.arm(F.sh(-1), [160, 412], [234, 300], 'open');
   V.flagon(C, [872, 510], 1.0, -1); V.bright(C, 1.1, () => R.top('n', ['hand']));
   return C.svg(); };

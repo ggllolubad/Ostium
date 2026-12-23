@@ -13,3 +13,6 @@
 - Leaf-shaped locks round a face = a sunflower: comb a lion's mane down (`lion`). Curled locks for the masks.
 - BM.man over somebody's head: over(['arm_f', 'fist_f', 'arm_n', 'fist_n']) or the far fist floats.
 - Stances used: BM ladle slung, both arms over a head; BW leaning on the door, door as a ram, hands on a tub's rim; PV hauling a lever, shot from afar; AL crouched, hands to his ears, shoved backward; EL flapping a cloak, rod levelled; VE both arms to a shoulder; DU low thrust mirrored, two-fisted shove.
+- CLOTH: `drape(C, (u, v) => [x, y, z], { nu, nv, cols, L, wet, weave, lines })` = a real sheet, lit by its own slope, any fold or wave; `fanFolds(p, x, y, ...)` = folds out of a fist or a pressing palm; `clothRoll` = an edge gathered through two fists. Use it for every cloak, towel, sack, blanket.
+- WATER: `dipper` (deep ladle, side on), `slungSheet` (thrown water: sheet, strands, drops), `dripRun` (tapered run, no bead), `icePlates` (thick broken plates on water), `frostClimb` (hoar up a robe). hotCrown is now thick uneven tongues with gobs.
+- Him leaning on both hands: R.draw(), then R.top('f', ['upper', 'fore', 'hand']) and the helm again inside a clip, so the far shoulder is seen. Open palms for the Duelist: hide hand_n / hand_f, M4.gloveOut from forearm to palm.
