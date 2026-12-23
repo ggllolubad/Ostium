@@ -1700,3 +1700,5 @@ bm:bm_swap_and_pull 585485c6bbc128538c6e6b11e8c81f37
 wo:w_rime_the_glacier_splits ac8edae92a07c6ae9d5bf36e34da58b6
 ve:ve_exhale 426f732db8537acbb2d45cb9247299f0
 al:fl_salts e92a853102bf9db7c68c4f5fd4cf2bf2
+el:el_bright_margin@fire e8171a2daee479cc5402112dfc68e854
+el:el_bright_margin@void 98bab090fa30ef013baf980c9d2ba165

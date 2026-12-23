@@ -16,3 +16,6 @@ Look at every changed version at 1120 px and at 560 px, crop the changed place a
 - Slime never ends in parallel fingers, never makes a lip shape; water never falls in even stripes: thin at the lip, twisting, ropes of unlike width with gaps.
 - Lightning needs a bright narrow core that thins to nothing; never a pale band, never square-cut stubs, never crossing a face.
 - Writing and faces stay clear of crystals and bolts.
+**Added after the third look:**
+- The old frost stamp (blunt four-sided blocks with dark outline on a curly crust) is not used anywhere any more: pointed shard cluster of unequal lengths growing out of one crust.
+- Two parts of one effect (stroke and splash, step and stream) are one body: no outline or seam between them. Bolts taper at both ends and start inside their source. No upturned bow with points (a grin), no wings, no caps, no table with legs. Nothing drawn over a rim that should lie inside it.

@@ -129,3 +129,4 @@ No question, done in the repairs: or_bird_bone_ward, pv_clean_the_lock, ve_last_
 - QUESTIONS 1 and 2 (hem sign, Vessel's skin) are NOT answered by this; ask again.
 - ANSWER (Cole, 23 Dec, 12:11) to QUESTIONS 1 and 2: yes and yes. The ringed cross on the Elementalist's hem becomes a plain ring with a dot; the Vessel's skin gets slightly warmer. On the hero himself, the cards follow.
 - DONE (23 Dec, afternoon): both hero changes are on all cards. For the 4K chat: cardart_cm/sheets/hero_patch on the branch cardart-workspace.
+- QUESTION 3 (23 Dec, afternoon): Bright Margin (Elementalist, all six versions): a glowing leafy vine grows out of the page's border and winds round the foe's arm, which lies on the book. A reviewer reads it as binding him. It is a plant that attacks, no rope or chain, so I left it. Offer: the vine shoots up and stabs at him from one side, no turns round the arm.
