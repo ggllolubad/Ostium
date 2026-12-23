@@ -47,7 +47,7 @@ def build():
         pr.stool(S, p[0] + s * 0.02, 0, z, 0.17, 0.45, 7 + v)
         for f, b, l in (('00_legs.png', -0.02, 0.5), ('01_body.png', 0.50, 0.75)):
             if os.path.exists(TRAV + str(v) + '/' + f):
-                S.figure(TRAV + str(v) + '/' + f, p, flip=d, light=(l, l * 0.92, l * 0.84), bias=b)
+                S.figure(TRAV + str(v) + '/' + f, p, flip=d, light=(l * 1.12, l * 0.92, l * 0.72), bias=b)
         keeper_shadow(S, p, 1.25, 0.22)
     drying(S, R)
     pr.ring_of_lights(S, CORONA, 0.56, RH - 0.25, 8, 3, 2.4)
@@ -347,7 +347,7 @@ def clutter(S, R):
         a, q = k * 2.4, 0.045 * np.sqrt(k)
         b = A((2.30 + np.cos(a) * q, 0.05, 7.98 + np.sin(a) * q))
         pr.scroll(S, b, b + A((np.cos(a) * 0.10, 0.42 + 0.14 * R.random(), np.sin(a) * 0.08)), 0.022 + 0.01 * R.random(), k, seal=k % 3 == 0)
-    pr.cat(S, 1.35, 0, 5.35, 160, 1.0, ('#3a332e', '#1c1816'))
+    pr.cat(S, 1.35, 0, 5.35, -10, 1.0, ('#3a332e', '#1c1816'))
     rr = rng(5)
     for k in range(9):
         x, z = -1.6 + rr.random() * 3.0, 3.4 + rr.random() * 3.6

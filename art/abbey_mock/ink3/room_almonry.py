@@ -251,7 +251,7 @@ def floorstuff(S, R):
     pr.barrel(S, 2.44, 0, 2.62, 0.34, 0.86, 1)
     pr.barrel(S, 2.55, 0, 3.42, 0.33, 0.84, 2, c=pr.PALE)
     pr.barrel(S, 1.92, 0, 3.10, 0.24, 0.56, 3)
-    pr.cat(S, 2.42, 0.835, 2.62, 200, 1.05, ('#6a5238', '#3e2e20'), tag='cat')
+    pr.cat(S, 2.42, 0.835, 2.62, -20, 1.05, ('#6a5238', '#3e2e20'), tag='cat')
     pr.jar(S, 1.86, 0.535, 3.05, 'jug', 0.085, 0.21, '#6a5236', '#4a3826', 8, glaze='#3a4630')
     pr.jar(S, 2.03, 0.535, 3.15, 'bowl', 0.07, 0.055, '#6e5236', '#4a3624', 9)
     # ---- behind on the floor: the broth cauldron on its trivet with bowls stacked by it

@@ -435,7 +435,7 @@ def small(S, R):
         a, l = rr.random() * 3.14, 0.06 + 0.13 * rr.random()
         st.append(tube([(x, 0.013, z), (x + np.cos(a) * l, 0.017, z + np.sin(a) * l)], 0.0021, 4))
     S.add(add(st), 'straw', '#8a7a4a', '#645632', ink=0.4)
-    pr.cat(S, -0.98, 0, 2.60, 190, 1.0, ('#3a332e', '#1c1816'))
+    pr.cat(S, -0.98, 0, 2.60, 15, 1.0, ('#3a332e', '#1c1816'))
     S.flames.append(air.smoke((-1.9, 0.6, 5.0), 0.5, 3.6, '#a8a49a', 0.05, 7, 0.2))
 
 
