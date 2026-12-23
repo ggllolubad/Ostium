@@ -2082,16 +2082,16 @@ function firstbreaker() {
 
 module.exports = {
   heroes: [
-    { key: 'sleeper_under_the_hold', name: 'The Sleeper Under the Hold', tier: 'ruler', w: 2400, h: 1600, flip: true, build: sleeper },
-    { key: 'firstbreaker', name: 'The Firstbreaker', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: firstbreaker },
+    { key: 'sleeper_under_the_hold', name: 'The Sleeper Under the Hold', tier: 'ruler', w: 2400, h: 1600, flip: true, build: require('./sleeper_under_the_hold').heroes[0].build },
+    { key: 'firstbreaker', name: 'The Firstbreaker', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: require('./firstbreaker').build },
     { key: 'berserker', name: 'Berserker', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: berserker },
-    { key: 'musk_ox', name: 'Musk Ox', tier: 'elite', w: 1700, h: 1400, flip: true, build: muskOx },
+    { key: 'musk_ox', name: 'Musk Ox', tier: 'elite', w: 1700, h: 1400, flip: true, build: require('./musk_ox').heroes[0].build },
     { key: 'fire_setter', name: 'Fire-Setter', tier: 'human', w: 700, h: 900, flip: true, build: fireSetter },
     { key: 'skald', name: 'The Skald', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: skald },
-    { key: 'mead_bearer', name: 'Mead-Bearer', tier: 'human', w: 680, h: TIERS.human[1], flip: true, build: meadBearer },
-    { key: 'ore_hauler', name: 'Ore-Hauler', tier: 'large', w: 1300, h: 1100, flip: true, build: oreHauler },
-    { key: 'snow_hare', name: 'Snow Hare', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: snowHare },
-    { key: 'pit_adder', name: 'Pit Adder', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: pitAdder },
-    { key: 'glacier_wolverine', name: 'Glacier Wolverine', tier: 'small', w: 820, h: 820, flip: true, build: glacierWolverine },
+    { key: 'mead_bearer', name: 'Mead-Bearer', tier: 'human', w: 680, h: TIERS.human[1], flip: true, build: require('./mead_bearer').heroes[0].build },
+    { key: 'ore_hauler', name: 'Ore-Hauler', tier: 'large', w: 1300, h: 1100, flip: true, build: require('./ore_hauler').heroes[0].build },
+    { key: 'snow_hare', name: 'Snow Hare', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: require('./snow_hare').heroes[0].build },
+    { key: 'pit_adder', name: 'Pit Adder', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: require('./pit_adder').heroes[0].build },
+    { key: 'glacier_wolverine', name: 'Glacier Wolverine', tier: 'small', w: 820, h: 820, flip: true, build: require('./glacier_wolverine').heroes[0].build },
   ],
 };

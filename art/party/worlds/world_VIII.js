@@ -1681,13 +1681,13 @@ function rivenJarl() {
 
 module.exports = {
   heroes: [
-    { key: 'riven_jarl', name: 'The Riven Jarl', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: rivenJarl },
-    { key: 'jotun_thane', name: 'Jotun Thane', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: jotunThane },
+    { key: 'riven_jarl', name: 'The Riven Jarl', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: require('./riven_jarl').heroes[0].build },
+    { key: 'jotun_thane', name: 'Jotun Thane', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: require('./jotun_thane').heroes[0].build },
     { key: 'twinflame_seeress', name: 'Twinflame Seeress', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: seeress },
-    { key: 'fissure_worm', name: 'Fissure Worm', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: fissureWorm },
-    { key: 'magma_hound', name: 'Magma Hound', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: magmaHound },
+    { key: 'fissure_worm', name: 'Fissure Worm', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: require('./fissure_worm').heroes[0].build },
+    { key: 'magma_hound', name: 'Magma Hound', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: require('./magma_hound').heroes[0].build },
     { key: 'obsidian_shieldmaiden', name: 'Obsidian Shieldmaiden', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: shieldmaiden },
-    { key: 'steam_wraith', name: 'Steam Wraith', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: steamWraith },
-    { key: 'rimeburnt_thrall', name: 'Rimeburnt Thrall', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: thrall },
+    { key: 'steam_wraith', name: 'Steam Wraith', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./steam_wraith').heroes[0].build },
+    { key: 'rimeburnt_thrall', name: 'Rimeburnt Thrall', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./rime_thrall').heroes[0].build },
   ],
 };
