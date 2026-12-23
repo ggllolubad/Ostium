@@ -245,7 +245,7 @@ var _sides := {"w": "n", "o": "f"}
 func _resolve_aims(rig: BoneRig) -> void:
 	var names := []
 	for k in set_d:
-		if set_d[k] is Dictionary and set_d[k].has("keys"):
+		if set_d[k] is Dictionary and set_d[k].get("keys") is Array:
 			for key in set_d[k].keys:
 				if key is Dictionary and key.has("aim"):
 					names.append(k)

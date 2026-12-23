@@ -32,7 +32,7 @@ static func load_set(name: String) -> Dictionary:
 			merged[k] = d[k]
 		d = merged
 	for k in d:
-		if d[k] is Dictionary and d[k].has("keys"):
+		if d[k] is Dictionary and d[k].get("keys") is Array:   # an Array: a bone may be called "keys" too (dyn)
 			d[k] = _prepare(d[k])
 	_cache[name] = d
 	return d
