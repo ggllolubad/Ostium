@@ -1,0 +1,11 @@
+# Hexweaver, helper HR (2026-12-23, night repairs): parts_hxr.js
+- Places: glassHouse (blight_bloom, once), quarryWall (dressed courses, replaces quarryFloor5), yewYard2 (a real dividing trunk), armourYard2 (no rack behind the foe), slippedGlass (gilt glass, crape half off it: any covered mirror; flare 0 when its foot shows).
+- Hands: wraps (cord turns like the rig's; use instead of J.wristRag2), gripBack + the thing + fingersOver (k under 0.6) or Z6.overTop (k over 0.6) = a grip round an edge; HU.farFist with hand_f hidden for any rod, cord or knife (the rig's far hand is an open ring).
+- Foe weapons: cleaverArm (glow stays behind the arm), darkSteel (over glass, stone, a shield), thickAxe (thumb-thick haft), swordFit (crossguard, pommel; after the fist).
+- Blood: wetWound (soaked round-edged splash, tapering runs, drops). Plain ovals = cherries, corners = paper.
+- Fire out of a body: burnHole (flames cut off along the hole's ragged lip). A dark lip painted over the robe = a bowl or basket.
+- Things: dollBent (straw doll with bent limbs, pose in its own units), crookFinger, tallyBark (V notches in the bark; the planed one with lines = a ruler, the toothed one = a saw), laidRope (real lay, frays), kidGlove (mourning glove; a pair lying crossed reads at once), rimSpike, ashRidge + ashSift, strawBurst, scarecrow2, lyingLegs, witheredArm.
+- A foe that strikes from the right: hood upright at x 1010 to 1040, fist at 870 to 930 before it, forearm upright between: the blade never crosses its face.
+- X.reach / X.reachPick = thousands of rig drawings (looks endless): use U.fit.
+- Her halo hides an arm laid behind her: draw her, then the arm, then her again inside parts_hx7.noHalo.
+- PV.halo drawn after a hand turns it glassy: halo first.

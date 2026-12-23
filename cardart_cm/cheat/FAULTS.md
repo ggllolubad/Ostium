@@ -135,3 +135,4 @@ No angular letter S (in a painted initial or on a seal): it is the sig rune. No 
 - BLOOD: round-edged, a wet source, one or two thin runs, drops; never polygons, starfish, ribbons or two legs on a disc.
 - BACKGROUND: whatever stands there can be named and stands on something: beams end in walls or on posts, no half hidden coloured scraps behind the action, nothing directly behind a head.
 - A hand of your own beside a rig hand: same outline weight, same wraps.
+- (23 Dec) shared axe (parts_bw battleAxe): haft twice as thick now: a new render cures old cards. Its bright edge: argument sd (1 or -1) decides the side; it must lead towards the enemy.
