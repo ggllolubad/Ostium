@@ -1691,14 +1691,24 @@ put(k, "stand", clip(1.1, [
 ], impact=0.45, still=1.0, fx="ward", plant=True))
 
 k = "lady_of_the_bower"   # her lower body is the rose bed she lies in: the bed (her root) never moves
+# drawn again 2026-12-23: at rest the far palm is already before her lips (upper arm 35 down, forearm 73 up), the near forearm lies along the cushion
 R[k]["still_base"] = True
+put(k, "blow", clip(1.1, [
+    K(0.4, "io", b=A(k, ("f", 42, -92), head=5, torso=-3)),
+    K(0.58, "snap", b=A(k, ("f", 16, -44), head=9, torso=4)),
+    K(0.82, "io", b=A(k, ("f", 20, -50), head=4)),
+], impact=0.58, still=0.9, fx="hex_all"))
 put(k, "canes", clip(0.95, [
-    K(0.4, "out", b=A(k, ("f", -40, -75), torso=-8)),
-    K(0.55, "snap", off=[16, 0], b=A(k, ("f", 30, 35), torso=10)),
+    K(0.4, "out", b=A(k, ("f", -12, -96), torso=-6)),
+    K(0.55, "snap", b=A(k, ("f", 18, 6), torso=6)),
 ], impact=0.55, still=0.9, fx="melee", plant=True))
+put(k, "mirror", clip(1.0, [
+    K(0.4, "io", b=A(k, ("n", 44, -30, "mirror", 90), head=-5)),
+    K(0.8, "io", b=A(k, ("n", 42, -33, "mirror", 90), head=-5)),
+], impact=0.45, still=0.9, fx="hex"))
 put(k, "spring", clip(1.2, [
-    K(0.45, "io", b=A(k, ("n", -20, -45), ("f", -30, -55), head=-12)),
-    K(0.8, "io", b=A(k, ("n", -22, -47), ("f", -32, -57), head=-12)),
+    K(0.45, "io", b=A(k, ("n", 48, -18, "mirror", 90), ("f", -8, -78), head=-10)),
+    K(0.8, "io", b=A(k, ("n", 46, -20, "mirror", 90), ("f", -10, -80), head=-10)),
 ], impact=0.5, still=0.9, fx="buff"))
 
 
