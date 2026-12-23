@@ -205,13 +205,13 @@ A wreckers' coast that lived by luring ships onto the rocks. The storm never end
 
 - **Lore line:** "He went over the cliff on a rope for the harpies' eggs. Neither he nor the rope came back up."
 - **Was:** a cragsman who climbed down the sea cliffs on a rope to rob seabird nests for eggs and feathers.
-- **Scale and stance:** Human, 1.0, hanging from a rope that comes down from out of frame, feet braced against the air as if against a cliff, body angled out; one hand on the rope, the other reaching out with a fowling pole.
+- **Scale and stance:** Human, 1.0, leaning out on his rope from a finger of the cliff that came down with him, the rope tied to a stake driven in its top (Cole, 2026-12-23: the game cannot show a rope from out of frame), feet braced on the rock; one hand on the rope, the other reaching out with a fowling pole.
 - **Body:** wiry and long-armed. Lightning dominates: the wet rope brought a strike down into him, so **the rope is fused into his hand and burned into his waist** where it is tied, with Lichtenberg trees branching from the waist across the belly and legs, and his hair standing in a soaked crest. Water has soaked him pale and wrinkled and swollen the fingers.
 - **Dress and gear:** a hemp rope tied round the waist in a bowline over a padded sling; a fowling pole with a horsehair noose at the tip; an egg basket at the hip, the eggs cracked; a sack of feathers; a ripped wool jumper; a knife; bare, calloused feet; a harpy's grey feather in his cap.
 - **Head:** a narrow face, teeth bared, a knitted cap with the feather.
-- **Signature shape:** the figure hanging on a rope from above with the long pole out.
+- **Signature shape:** the figure leaning off its own crag on a taut rope with the long pole out.
 - **Colour:** slate grey, white surf, lamp yellow scorch.
-- **Motion:** idle is a slow swing on the rope, kicking off from nothing. Attack is a swing across the ranks on the rope, the pole lashing.
+- **Motion:** idle is a slow sway on the rope, feet shifting on the rock. Attack is a swing across the ranks on the rope, the pole lashing.
 
 #### Drowned Merchant
 

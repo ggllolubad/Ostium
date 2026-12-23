@@ -9,7 +9,7 @@ Fen villages on stilts where the water turned to poison and nothing in it rots. 
 - **Lore line:** "The fen's oldest drowned head, swollen to the size of a house. The hags call her Mother."
 - **Was:** a woman drowned in the fen as an offering, centuries before the Breaking.
 - **Scale and stance:** Ruler, 4, a head only, sunk to the chin in black water, filling the frame.
-- **Body:** a colossal head of bog-tanned skin, brown and leathery, the features flattened by peat pressure. A braided rope noose still around the neck. Reeds, moss and toadstools grow from the scalp; fen lanterns hang from the reeds where the hags tied them. **The Tooth** is lodged in her lower jaw as one of her teeth.
+- **Body:** a colossal head of bog-tanned skin, brown and leathery, the features flattened by peat pressure. No rope (Cole, 2026-12-23). A raft of tallow lights floats by her chin. Reeds, moss and toadstools grow from the scalp; fen lanterns hang from the reeds where the hags tied them. **The Tooth** is lodged in her lower jaw as one of her teeth.
 - **Head:** heavy lids half open on bile-green eyes, a mouth that opens to show a wet cave with the hags' offerings inside.
 - **Signature shape:** the huge head rising from water, crowned with reeds.
 - **Colour:** tanned brown skin, bile green eyes, amber lantern light.
@@ -94,8 +94,8 @@ Fen villages on stilts where the water turned to poison and nothing in it rots. 
 - **Lore line:** "Tanned by the bog. Leather now, and hungry."
 - **Was:** an offering or a murder victim sunk in the peat.
 - **Scale and stance:** Human, 0.95, stiff-jointed, walking as if the limbs are too dry to bend.
-- **Body:** skin tanned dark brown and shrunk tight on the bones, flattened in places by peat pressure; red hair dyed by the bog; a rope still around the neck; fingernails long.
-- **Signature shape:** the twisted, flattened body and the noose end.
+- **Body:** skin tanned dark brown and shrunk tight on the bones, flattened in places by peat pressure; red hair dyed by the bog, in one long plait; a wool cap and a plaited belt; the hazel stake that pinned him still through the side; fingernails long. No rope (Cole, 2026-12-23).
+- **Signature shape:** the twisted, flattened body, the long red plait and the stake.
 - **Colour:** leather brown, rust-red hair.
 - **Motion:** idle is a creaking twitch. Attack is a lunge with clawing hands.
 

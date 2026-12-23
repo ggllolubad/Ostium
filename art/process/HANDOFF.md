@@ -23,8 +23,8 @@
    rooms: `art/grim/door_vistas.py` once the rooms are final. 7. `tools/run_tests.sh` whole, on a clean import; a look at both renderers. 8. Cover, banner and social preview (art/cover; the project doc
    art-cover-brief.md). 9. Merge only when Cole says so: he waits for all the art and the 4K work to go out together.
 
-## Asked of Cole, not answered (`team/bank/`)
-Mire Mother without her rope (by the Bog Body ruling); the Cragsman on his own crag instead of a rope out of the picture.
+## Cole, 2026-12-23
+The light on the characters: "so much better, this needs to be done for everything" (fights, crypt, Abbey rooms, yard, any screen with a live figure). Mire Mother without her rope and the Cragsman on his own crag: fine.
 
 ## What Cole decided (2026-12-22)
 - Old grades are void. **Characters A-, backgrounds B+**, on GRADING.md. The redraw test decides: "if I drew this again, what

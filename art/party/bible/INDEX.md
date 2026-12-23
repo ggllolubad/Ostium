@@ -156,7 +156,7 @@ Exported from the Claude Doc "Ostium: Bestiary and Character Design Bible".
 - **Storm Petrels** (Cast). Scale and stance: Small, a flock about 0.6 across, low over the water, their feet pattering on the surf as if walking on it.
 - **Rock Octopus** (Cast). Scale and stance: Small, 0.5, risen up off a wet rock on the curled tips of its arms, the swollen mantle held high, two front arms lifted and stiff, reaching toward the company. Weight spread through the curled arm tips.
 - **Drowned Drummer** (Cast). Scale and stance: Human, 1.0, marching in place, a big rope-tensioned drum slung at his left hip, both sticks raised. Weight on one leg, mid-step.
-- **Cragsman** (Cast). Scale and stance: Human, 1.0, hanging from a rope that comes down from out of frame, feet braced against the air as if against a cliff, body angled out; one hand on the rope, the other reaching out with a fowling pole.
+- **Cragsman** (Cast). Scale and stance: Human, 1.0, leaning out on his rope from a finger of cliff that came down with him, feet braced on the rock; one hand on the rope, the other reaching out with a fowling pole.
 - **Drowned Merchant** (Cast). Scale and stance: Human, 1.0, round and stooped, both arms wrapped round an iron-bound strongbox hugged to his belly, shuffling in small steps and leaning back against its weight.
 
 ### Act III: The Long Cold
