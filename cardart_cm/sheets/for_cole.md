@@ -120,7 +120,7 @@ No question, done in the repairs: or_bird_bone_ward, pv_clean_the_lock, ve_last_
 - DECIDED: Break the Circle is restaged (a kneeling foe at a cropped man's belt: FAULTS 11). Purge stays as it is: he is sick, as the card asks.
 - NOT DONE: the reviewer twice asked for bare iron on the hoops of Ironbound. It is the picture he named as the standard, so only its two foes were mended.
 - DECIDED (self-harm rule): Barbed Haft: no blood from the Bulwark's own hand any more, red only on the outer barbs. Blood Debt: the picture he approved stays, but the tally stick is now plainly a hazel stick (it looked like a saw on her arm), and the blood is on the bandage.
-- DECIDED: a foe's raised axe or cleaver points its edge at the one he attacks: 32 cards had it the wrong way round.
+- DECIDED: a foe's raised axe or cleaver points its edge at the one he attacks: 35 cards had it the wrong way round.
 - DECIDED: Crib Notes: a coil of rope beside a hooded foe looked like a noose: now a bunch of herbs. Flint (Shadow): the smoke looked like a chain between foes: now one ragged cloud.
 - DECIDED: Gatebreaker: the crowned foe wore the Bulwark's helm: now a visored one.
 - NOT A FAULT: cards of his attuned element show that element, also where the name says fire (Chimney Fire at Poison shows slime).
