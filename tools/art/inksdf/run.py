@@ -11,6 +11,9 @@ def build(src):
     if not os.path.exists(e) or os.path.getmtime(e)<max(map(os.path.getmtime,deps)):
         subprocess.check_call(['g++','-O3','-march=native','-ffast-math','-std=c++17','-o',e,s])
     return e
+def soften(i):
+    """one ray a pixel leaves steps on the lines: a breath of blur, half a pixel wide"""
+    import numpy as np,cv2;a=np.asarray(i).astype(np.float32)/255;q=a.copy();q[...,:3]*=a[...,3:];q=cv2.GaussianBlur(q,(0,0),.62);q[...,:3]/=np.maximum(q[...,3:],1e-4);return Image.fromarray((np.clip(q,0,1)*255+.5).astype(np.uint8),'RGBA')
 def load(p):
     d=open(p,'rb').read();w,h=struct.unpack('ii',d[:8]);return Image.frombytes('RGBA',(w,h),d[8:])
 if __name__=='__main__':

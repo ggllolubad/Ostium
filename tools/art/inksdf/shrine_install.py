@@ -5,13 +5,13 @@ layers the screen fades in from what changed, and writes them with anchors.json 
 import os,sys,json,subprocess,numpy as np,cv2
 from PIL import Image
 sys.path.insert(0,os.path.dirname(__file__));import run
-D='--draft' in sys.argv;W,H=(1200,900) if D else (3600,2700);ss='1'   # one ray at 1.5 times the size, then down
+D='--draft' in sys.argv;W,H=(1200,900) if D else (2400,1800);ss='1'   # one ray a pixel, softened
 R=os.path.join(run.H,'..','..','..');OUT=os.environ.get('SHRINE_OUT') or os.path.join(R,'assets/art/shrine');T=os.environ.get('INKSDF_BIN','/tmp/inksdf');os.makedirs(OUT,exist_ok=True)
 e=run.build('shrine.cpp');im={}
 for k in ('base','blood','eyes'):
     r=os.path.join(T,'shrine_%s.raw'%k);env=dict(os.environ,SHRINE=k);
     if k=='base': env['ANCHORS']=os.path.join(T,'a.json')
-    subprocess.check_call([e,'shrine',r,str(W),str(H),ss,'0'],env=env);im[k]=np.asarray(run.load(r).resize((2400,1800),Image.LANCZOS)).astype(np.float32)/255;os.remove(r)
+    subprocess.check_call([e,'shrine',r,str(W),str(H),ss,'0'],env=env);im[k]=np.asarray(run.soften(run.load(r)).resize((2400,1800),Image.LANCZOS)).astype(np.float32)/255;os.remove(r)
 A=json.load(open(os.path.join(T,'a.json')));b=im['base']
 A['frame']=[2400,1800];wx,wy=A['water'];rx=abs(A.pop('water_e')[0]-wx)*1.06;A['water_r']=[rx,rx*.42];ys,xs=np.where(b[...,3]>.6);A['bbox']=[int(xs.min()),int(ys.min()),int(xs.max()),int(ys.max())]
 old=json.load(open(os.path.join(R,'assets/art/shrine/anchors.json')));A['sprites']=old['sprites']
