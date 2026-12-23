@@ -496,6 +496,28 @@ func repose(pos: Vector2, rot: float, sc: float, lift: Vector2) -> void:
 	if not _hover and not _dealing:
 		_go(pos, rot, sc)
 
+## How far this card is darkened as one that cannot be played, 0..1.
+func dimmed() -> float:
+	return float(fx_mat.get_shader_parameter("dim")) if fx_mat != null and fx_mat.get_shader_parameter("dim") != null else 0.0
+
+## A hand drawn again in place: the card lies where its old self lay ([position, rotation, scale, how dim]) and glides to
+## its new place; one that was not there (taken back from the Ordo) comes up into it.
+func come_from(old: Array) -> void:
+	var dim := dimmed()
+	if old.is_empty():
+		var a := modulate.a
+		modulate.a = 0.0
+		position = rest_pos + Vector2(0, 46)
+		create_tween().tween_property(self, "modulate:a", a, 0.16)
+	else:
+		position = old[0]
+		rotation = old[1]
+		scale = old[2]
+		if absf(float(old[3]) - dim) > 0.01:
+			fx_mat.set_shader_parameter("dim", old[3])
+			create_tween().tween_method(func(v: float): fx_mat.set_shader_parameter("dim", v), float(old[3]), dim, 0.18)
+	_go(rest_pos, rest_rot, rest_scale)
+
 ## Spring-eased moves: the lift overshoots a touch and settles, the drop back is quick and soft.
 func _go(pos: Vector2, rot: float, sc: float, up := false) -> void:
 	if _tw != null and _tw.is_valid():

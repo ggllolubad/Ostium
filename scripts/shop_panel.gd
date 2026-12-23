@@ -153,7 +153,8 @@ func act(result: String) -> void:
 	if before >= 0 and before != int(Run.meta.ostia):
 		var spent: bool = int(Run.meta.ostia) < before
 		Sfx.play({"smithy": "forge.upgrade", "infirmarium": "infirmary.treat", "chapter": "recruit"}.get(shop, "shop.buy") if spent else "shop.sell")
-	UiFeel.shop_act(shop, before, Vector2(L.dish[0], L.dish[1]), press_at if press_at != Vector2.ZERO else Vector2(800, 500))
+	UiFeel.shop_act(shop, before, Vector2(L.dish[0], L.dish[1]), press_at if press_at != Vector2.ZERO else Vector2(800, 500),
+		Vector2(L.anvil[0] + L.anvil[2] / 2.0, 636) if shop == "smithy" else Vector2(-1, -1))
 	ostia_before = -1
 
 func _process(delta: float) -> void:
@@ -381,7 +382,6 @@ func _theme(b: Button, price: String, fs: int) -> void:
 func _seal(c: Vector2, inner: String, cb: Callable, enabled := true, tip := "", d := 64.0) -> TextureButton:
 	var b := TextureButton.new()
 	b.texture_normal = load(UI + "seal.png")
-	b.texture_hover = load(UI + "seal_hover.png")
 	b.texture_disabled = load(UI + "seal_off.png")
 	b.ignore_texture_size = true
 	b.stretch_mode = TextureButton.STRETCH_SCALE
@@ -393,9 +393,24 @@ func _seal(c: Vector2, inner: String, cb: Callable, enabled := true, tip := "", 
 	b.button_down.connect(func(): _pressed_at(b))
 	b.pressed.connect(cb)
 	body.add_child(b)
+	_warm(b, UI + "seal_hover.png")
 	var l := _lbl(inner, Vector2(0, 0), Vector2(d, d - 6), maxi(16, int(d * 0.34)) if inner.length() <= 3 else maxi(13, int(d * 0.22)), UiStyle.font_sc, Color("f6e6c8") if enabled else Color("a09888"), HORIZONTAL_ALIGNMENT_CENTER, b)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	return b
+
+## A picture button's look under the pointer, laid over it and faded in and out.
+func _warm(b: TextureButton, tex: String) -> void:
+	var w := TextureRect.new()
+	w.texture = load(tex)
+	w.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	w.set_anchors_preset(Control.PRESET_FULL_RECT)
+	w.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	w.modulate.a = 0.0
+	b.add_child(w)
+	b.mouse_entered.connect(func():
+		if not b.disabled:
+			w.create_tween().tween_property(w, "modulate:a", 1.0, 0.11))
+	b.mouse_exited.connect(func(): w.create_tween().tween_property(w, "modulate:a", 0.0, 0.14))
 
 ## An item slot: dark recess, iron corners, the icon inside.
 func _slot(pos: Vector2, d: float, icon: String, cb: Callable, state := "", tip := "", dim := false, bare := false) -> TextureButton:
@@ -424,7 +439,8 @@ func _slot(pos: Vector2, d: float, icon: String, cb: Callable, state := "", tip 
 			body.add_child(gl)
 	else:
 		b.texture_normal = load(UI + ("slot_sel" if state == "sel" else "slot") + ".png")
-		b.texture_hover = load(UI + ("slot_sel" if state == "sel" else "slot_hover") + ".png")
+		if state != "sel":
+			_warm(b, UI + "slot_hover.png")
 	b.ignore_texture_size = true
 	b.stretch_mode = TextureButton.STRETCH_SCALE
 	b.position = pos

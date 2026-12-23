@@ -1404,6 +1404,8 @@ func _rebuild_timeline() -> void:
 		timeline_plan.add_child(slot)
 		if i == plan.size() - 1 and plan.size() > _last_np and not resolving:
 			UiFlair.ribbon(slot, Color(h.get("color", "9c3d2b")).darkened(0.15))
+			slot.modulate.a = 0.0
+			slot.create_tween().tween_property(slot, "modulate:a", 1.0, 0.16)
 	_last_np = plan.size()
 	if plan.is_empty():
 		var e := UiStyle.label("click a card, then its target, to begin the Ordo", 15, UiStyle.font_it, UiStyle.BROWN)
@@ -1490,6 +1492,12 @@ func prime_next() -> int:
 	return int(preview.get("prime_next", 0))
 
 func _rebuild_hand() -> void:
+	# where every card lay, so the hand drawn again glides from there instead of jumping (a card laid in the Ordo or
+	# taken back, vigour spent)
+	var lay := {}
+	for c in hand_layer.get_children():
+		if c is UiCard and c.hand_index >= 0 and not c.is_queued_for_deletion():
+			lay["%d:%d:%s" % [c.hero_id, c.hand_index, c.card_id]] = [c.position, c.rotation, c.scale, c.dimmed()]
 	_clear(kit_box)
 	_clear(hand_layer)
 	hovered_card = null
@@ -1613,6 +1621,8 @@ func _rebuild_hand() -> void:
 			elif h.id != hand_open:
 				cv.mouse_filter = Control.MOUSE_FILTER_IGNORE   # a resting hand opens first; then its cards answer
 			hand_layer.add_child(cv)
+			if not fresh_idx.has(i) and not lay.is_empty():
+				cv.come_from(lay.get("%d:%d:%s" % [h.id, i, h.hand[i]], []))
 			if fresh_idx.has(i):
 				cv.deal_in(0.05 + dealt * 0.07 + hi * 0.04)
 				dealt += 1
