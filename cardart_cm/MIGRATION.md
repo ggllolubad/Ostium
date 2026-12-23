@@ -20,7 +20,7 @@
   faults to all three at once (4 minutes), then a last look. Each builder gets its own parts file and renders only its own ids (sheets/brief_bm.md, point 3). Four builders should also fit (2 CPU cores were idle most of the time).
 - **NEXT: the Bulwark's 51 never-redrawn cards: every picture is decided in sheets/bw_pictures.md** (5 groups; split it 8 cards a builder). Copy sheets/brief_bm.md to brief_bw.md and change the cheat sheet, passed cards and folder
   (cards_bw, out/bw). Then Duelist 54, Hexweaver 51, Vessel 87, Elementalist 40, Oracle 30, Alchemist 20, Shared 40, World 67: write one picture table a calling first, the same way (sheets/interim_t1.json has the ids).
-- First-pass rate: C and D 8 of 19, E and F about 10 of 20, G and H 11 of 19, I and J 14 of 24. The faults that cost most: the hero behind a lower, bent figure (FAULTS 11); a strap or loose scrap on the hook; the break not shown at the
+- Roughly half of the first drafts passed; nearly all the rest passed after one or two rounds of named faults. The faults that cost most: the hero behind a lower, bent figure (FAULTS 11); a strap or loose scrap on the hook; the break not shown at the
   blade; things of the wrong century (light bulbs, T-shirts, wine bottles, round green helmets, ball pins); repairs that make a new fault beside the old one.
 - OPEN QUESTION for Cole: bm_guard_stance (batch B, live) shows the Oracle kneeling, blindfolded, under his levelled bill: the reviewer reads a beheading. Not restaged without asking. Same for al_triage (below).
 - Not done: the blind comparison of the Billman's cards with the rest (the reviewer had one to three shipped cards of other callings mixed into most sets: they graded the same, A- to A).
