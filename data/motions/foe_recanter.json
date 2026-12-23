@@ -1,0 +1,12 @@
+{
+ "base": "foe_grip_load",
+ "grips": [
+  {
+   "prop": "candle",
+   "side": "f"
+  }
+ ],
+ "dyn": {
+  "rosary": "plumb"
+ }
+}

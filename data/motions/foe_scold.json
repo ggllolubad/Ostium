@@ -1,0 +1,17 @@
+{
+ "base": "foe_grip_load",
+ "grips": [
+  {
+   "prop": "fiddle",
+   "side": "n"
+  },
+  {
+   "prop": "fiddle",
+   "side": "f"
+  }
+ ],
+ "dyn": {
+  "bell": "plumb",
+  "chain": "plumb"
+ }
+}
