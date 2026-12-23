@@ -23,8 +23,8 @@ module.exports = () => {
   // the horses
   for (const [x, y] of [[620, 566], [700, 560], [900, 556]]) puff(x, y, 0.6, 0.6); C.raw(`<ellipse cx="830" cy="582" rx="230" ry="12" fill="#2c1c10" opacity="0.5" ${SOFT}/>`);
   const gn = [500, 318], gf = [536, 284], bend = (a, b, s) => [a, L2(a, b, 0.5).map((v, i) => i ? v + s : v), b], rein = (a, b, s) => { const q = bend(a, b, s); line(C, q, 7, INK); line(C, q, 3.8, '#8c3a24'); line(C, q.map(p => [p[0], p[1] - 1]), 1.2, '#ffc890', 0.8); };
-  const H2 = Q.gallop(C, [886, 550], 0.96, { col: '#b0a498', mane: '#4c4440', dark: '#241c1c', lite: '#fff4dc', gait: 1, seed: 7, blaze: false }); rein(gf, H2.bit, 18);
-  const H1 = Q.gallop(C, [796, 582], 1.02, { col: '#8a4e2c', lite: '#ffdca0', seed: 4 }); rein([gn[0] - 8, gn[1] - 3], H1.bit, 26);
+  const H2 = O5.galloper(C, [886, 550], 0.96, { col: '#b0a498', mane: '#4c4440', dark: '#241c1c', lite: '#fff4dc', gait: 1, seed: 7, blaze: false }); rein(gf, H2.bit, 18);
+  const H1 = O5.galloper(C, [796, 582], 1.02, { col: '#8a4e2c', lite: '#ffdca0', seed: 4 }); rein([gn[0] - 8, gn[1] - 3], H1.bit, 26);
   // the cart: floor, front board, she behind its side, reins through both fists
   const fl = 500, x0 = 236, x1 = 474;
   C.raw(`<ellipse cx="360" cy="592" rx="170" ry="11" fill="#2c1c10" opacity="0.55" ${SOFT}/>`);

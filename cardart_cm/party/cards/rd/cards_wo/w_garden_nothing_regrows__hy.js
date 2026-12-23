@@ -3,7 +3,7 @@
 // Anchor: the line where the hedge turns from green to brown. Layers: ground, grey ring -> hedges far to near -> him in the walk between.
 const K = require('../r2kit'), PV = require('../parts_pv'), P4 = require('../parts_pv4'), U = require('../parts_du2'), G = require('../parts_wo1'), J = require('../parts_wo5'), { hy } = K;
 module.exports = () => { const C = hy.card('w_garden_nothing_regrows', { land: [560, 330], course: 'toxin' }), lit = '#e8eca8';
-  const c = J.mazeDown(C, { eyes: [[-3.4, 0.7, 6.7, 0.17, 0.6], [3.5, 0.75, 6.7, 0.17, -0.6], [-1.6, 0.72, 6.7, 0.15, 0], [1.7, 0.7, 6.7, 0.15, 0], [-3.9, 0.7, 8.3, 0.17, 0.5], [3.6, 0.7, 8.3, 0.17, -0.5], [-2.1, 0.75, 4.1, 0.15, 0.6], [2.95, 0.8, 4.1, 0.15, -0.5]] });
+  const c = J.mazeDown(C, { eyes: [[-2.95, 0.72, 6.7, 0.17, 0.6], [3.5, 0.75, 6.7, 0.17, -0.6], [-1.6, 0.72, 6.7, 0.15, 0], [1.7, 0.7, 6.7, 0.15, 0], [-3.9, 0.7, 8.3, 0.17, 0.5], [3.6, 0.7, 8.3, 0.17, -0.5], [-2.1, 0.75, 4.1, 0.15, 0.6], [2.95, 0.8, 4.1, 0.15, -0.5]] });
   // the line of salt: all the way round but for the last piece ahead of him
   const at = deg => { const t = deg * G.D2; return c.P(c.cx + Math.cos(t) * c.R, 0, c.cz + Math.sin(t) * c.R); }, q = []; for (let a = -52; a <= 272; a += 6) q.push(at(a)); J.saltRing(C, q.slice(0, 19), [15, 9], { seed: 3 }); J.saltRing(C, q.slice(18, 36), [9, 10], { seed: 5 }); J.saltRing(C, q.slice(35), [10, 15], { seed: 7 });
   c.back();

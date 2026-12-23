@@ -10,8 +10,8 @@ module.exports = () => { const C = hy.card('ve_six_seals', { land: [420, 260] })
   const b = BM.bill(C, [1084, 520], [1068, 24], { side: -1, k: 0.68, hk: 1.3 }), Pm = BM.man(C, { at: [1020, 308], scale: 0.72, mirror: true, pose: { torso: 2, head: 0 }, feet: { n: [1042, 494], f: [994, 490] }, bill: b, n: 0.5, f: 0.64, lit, dx: 5, noBill: true }); V.shade(C, 1022, 516, 100, 9, 0.55); C6.inked(C, () => { Pm.put(); b.put(); Pm.over(['fist_f', 'fist_n']); }, { k: 1.1 });
   const q = [[372, 104], [594, 80], [600, 420], [374, 394]], G = F9.charter(C, q, { foot: 584 });
   ['fire', 'water', 'frost', 'lightning', 'toxin', 'void'].forEach((c, i) => { const p = G.at(0.07 + i * 0.172, 0.95), l = 38 + (i % 2) * 50; F9.ribbonSeal(C, p, [p[0], p[1] + l], 22, c, { seed: i + 3 }); });
-  const hd = G.at(1, 0.42), lt = { dx: 4, rim: '#f4e0b4' }, R = M.monk(C, { torso: 4, head: 2 }, { at: [716, 340], scale: 0.78, mirror: true, lit: lt }, { n: { to: [hd[0] + 1, hd[1]], grip: -90, view: 'palm', bend: 1, drop: 40 }, f: { to: [662, 408], open: true, view: 'back', point: 150, bend: 1, drop: 34 } });
-  V.shade(C, 722, 588, 110, 11, 0.6); C6.inked(C, () => R.draw(), { k: 1.14 }); C6.inked(C, () => R.top('n', ['hand']), { k: 1.14 });
+  const hd = G.at(1, 0.42), lt = { dx: 4, rim: '#f4e0b4' }, R = M.monk(C, { torso: 4, head: 2 }, { at: [716, 340], scale: 0.78, mirror: true, lit: lt }, { n: { to: [hd[0] + 1, hd[1]], grip: -90, view: 'palm', bend: 1, drop: 40 }, f: { to: [G.at(1, 0.74)[0] + 1, G.at(1, 0.74)[1]], grip: -90, view: 'palm', bend: 1, drop: 30 } });
+  V.shade(C, 722, 588, 110, 11, 0.6); C6.inked(C, () => R.draw(), { k: 1.14 }); C6.inked(C, () => { R.top('f', ['hand']); R.top('n', ['hand']); }, { k: 1.14 });
   // the spears, stopped a hand's breadth short
-  [[338, 132, 9, 196], [324, 196, 3, 190], [340, 262, -4, 180], [326, 330, -12, 176]].forEach(([x, y, a, l], i) => { F9.stoppedSpear(C, [x, y], a, l, i + 3); });
+  [[338, 126, 9, 196], [326, 184, 3, 190], [342, 240, -3, 166], [326, 330, -12, 176]].forEach(([x, y, a, l], i) => { F9.stoppedSpear(C, [x, y], a, l, i + 3); });
   return C.svg(); };

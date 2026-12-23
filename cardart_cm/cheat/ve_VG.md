@@ -1,0 +1,11 @@
+# The Vessel, builder VG (parts_ve10.js = G, group G, 2026-12-23)
+- Places, used once each: larder (win = window), judgementHall (dome), soldiersBath, fairGround + pavilion, limeKiln (m = arch), duskField, coveredStair (on(i, u) = a point on tread i; run / rise / RT / posts for the camera), inglenook (front() = lintel, last), cathedralPorch, marketAbove ('back' | 'roof').
+- Things: ham, sausages, crock, cheese, pie, chopBlock, saltBox, saltFan, crystal, crust (salt crystals of a course), greatBalance (part 'back' | 'panL' | 'frontL' | 'frontR'; pans on rigid yokes, never chains), feather, slam ('cracks' | 'dust'), bathTub, boiler, sponge (soak), charTorch,
+  fireLick (fire drawn to a mouth), limeHeap, standard, raven (perched | fly 0..1), strand (one course drawn out along a path, in its own matter), cope ('lining' | 'left' | 'right' | 'morse'), stormWall (secs of courses round a ring, 'far' | 'near'), roofTile, chamberstick. CX = six courses' colours.
+- Seated monk: legs { n: { a }, f: { a } } with hips about 160 * scale over the soles, both ankles 60 to 110 px in front: the gown folds over a real lap. The Duelist seated: clip his sash ends at the seat.
+- Kneeling at a fallen foe's head: both legs k. C6.laid dir -1, eyes at middle + (196, -38) for k 0.92.
+- Taking dirt off armour: onFig film with a mask cut along the path, then the figure again at bright 1.9 inside the same path.
+- Crossed forearms: far fist up on his own side, near fist out in front; grip = square to each forearm or the wrists break. The blade goes over both, last.
+- Pushing a log: far arm bend -1 over the top, near hand on its butt; him without near arm, log, then hands.
+- Wrong reads caught: courses in an S-curve between two figures = snakes (one arc, or loose drops); drops touching in a row = caterpillar; charred wood with a square grid = a microphone; even smoke lines = the steam sign; a whole white window behind thrown salt hides it; a floor whose courses do not shrink = a wall; down on a feather = whiskers.
+- Stances: fling + palm under; look up, two palms; both hands on a sponge; edges of a cope held out; seated, palm to a fire; candle on a palm; lunge on a log; drinking fire, hand up; kneeling, two fingers + palm down; crossed fists.

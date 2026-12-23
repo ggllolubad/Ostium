@@ -1,7 +1,7 @@
 'use strict';
 // Siphon (EA, 2026-12-22). A camp surgeon's tent at dusk. The bulwark sits on a chest, a dark sickness in his shoulder plate. The elementalist holds a bent glass siphon in both fists, its short leg in the plate -> the sickness goes up through
 // the glass and over the bend -> and runs out of the long leg on to the foe that is leaping at them. Layers: tent -> door, chest -> foe -> bulwark -> him -> siphon -> fists -> what runs out -> hit.
-const { K, A, PV, M, W, E5, E6, V3, hy, f, smooth, G, foe7, him7, iceRush, gush, solid, shadow, surgeonTent, darkVein, mix } = require('../parts_el7');
+const E9 = require('../parts_el9'), { K, A, PV, M, W, E5, E6, V3, hy, f, smooth, G, foe7, him7, iceRush, gush, solid, shadow, surgeonTent, darkVein, mix } = require('../parts_el7');
 module.exports = (course = 'fire') => {
   const C = hy.card('el_draw_the_ink_out', { land: [700, 340], course }), cl = M.CC[course][3], c = surgeonTent(C), gy = 640;
   W.doorAt(C, [78, 470], -8, 0.62);
@@ -23,7 +23,7 @@ module.exports = (course = 'fire') => {
   const w = 11.5, q = [sp, [sp[0] - 26, sp[1] - 44], [sp[0] - 34, sp[1] - 110], [sp[0] - 6, sp[1] - 164], [sp[0] + 66, sp[1] - 176], [424, 232], [540, 271], [640, 296], [694, 318], [716, 352]]; E6.glassPipe(C, q, w, course, { seed: 5 });
   // what comes out of the long leg: on to the foe's front
   const e = [717, 356], h = F.at(16, 0.78); M.light(C, course, e, 60, 0.7);
-  if (course === 'toxin') V3.slimeFlow(C, M, [[e[0], e[1] - 6], [752, 380], [800, 384], [h[0] + 6, h[1]]], 26, { seed: 5, w0: 0.42, hang: [[0.3, 40, 8], [0.5, 70, 11], [0.76, 44, 9]] }); else { if (course === 'void') gush(C, course, [e[0], e[1] - 4], 40, 11, [h[0], h[1]], { w: 58, back: 26, seed: 7 }); else if (course === 'frost') iceRush(C, [e[0] - 2, e[1] - 6], h, 7, 34, 44); else M.cast(C, course, [e[0] - 8, e[1] - 18], [h[0] + 4, h[1]], { w: { fire: 66, water: 50, lightning: 80 }[course], sag: 14, seed: course === 'fire' ? 9 : 5 }); }
+  if (course === 'toxin') V3.slimeFlow(C, M, [[e[0], e[1] - 6], [752, 380], [800, 384], [h[0] + 6, h[1]]], 26, { seed: 5, w0: 0.42, hang: [[0.3, 40, 8], [0.5, 70, 11], [0.76, 44, 9]] }); else { if (course === 'void') E9.night9(C, [[e[0] - 4, e[1] - 8], [752, 392], [800, 412], [h[0] + 6, h[1] + 4]], 22, { seed: 4, w0: 0.5, licks: 4 }); else if (course === 'frost') iceRush(C, [e[0] - 2, e[1] - 6], h, 7, 34, 44); else M.cast(C, course, [e[0] - 8, e[1] - 18], [h[0] + 4, h[1]], { w: { fire: 66, water: 50, lightning: 80 }[course], sag: 14, seed: course === 'fire' ? 9 : 5 }); }
   solid(C, F, () => { if (course === 'water' || course === 'toxin') V3.soaked(C, M, course, F, [h[0] + 22, h[1] + 34], 50, { seed: 5 }); else { E6.take6(C, course, F, { c: [h[0] + 20, h[1] + 74], r: 50 }, { seed: 5 }); E6.hit6(C, course, h, 52, { dir: [1, 0], seed: 4, avoid: F.keep(40) }); } });
   F.eyes(); m.top('f', ['hand']);
   // his rear forearm, bare from the sleeve's mouth to the fist, lighter than the robe behind it

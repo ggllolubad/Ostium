@@ -58,7 +58,7 @@ module.exports = () => {
   for (let i = 1; i < 5; i++) A.phial(C, [holeX(i) + 6, holeY - 96 * 0.92 + 14], 0, 0.92, { liq: liqs[i - 1], level: holeY - 46 + i * 3 });
   C.raw(`<path d="${poly(rFr)}" fill="#6e4628" stroke="${INK}" stroke-width="3"/><path d="M${f(rk.x0 + 4)},${f(rk.top + 24)}L${f(rk.x1 - 4)},${f(rk.top + 24)}" stroke="#d09a64" stroke-width="2"/>`);
   for (let i = 0; i < 5; i++) C.raw(`<path d="M${f(holeX(i) + 6 - 17)},${f(holeY)}A17,5.5 0 0 0 ${f(holeX(i) + 6 + 17)},${f(holeY)}" stroke="#c89060" stroke-width="2" fill="none"/>`);
-  { const c = [pm[0], pm[1] + 66]; PV.halo(C, c, 86, 0.85, '#fff0b0'); PV.halo(C, c, 34, 0.9, '#ffffff'); for (let i = 0; i < 12; i++) { const a = i * 0.5236 + 0.2, l = i % 3 === 0 ? 92 : i % 3 === 1 ? 62 : 74, u = [Math.cos(a), Math.sin(a)]; Z.poly(C, [[c[0] + u[0] * 44 - u[1] * 2.4, c[1] + u[1] * 50 + u[0] * 2.4], [c[0] + u[0] * l, c[1] + u[1] * l], [c[0] + u[0] * 44 + u[1] * 2.4, c[1] + u[1] * 50 - u[0] * 2.4]], '#fff4c8', 0.01, 'opacity="0.75"'); } }
+  { const c = [pm[0], pm[1] + 66]; PV.halo(C, c, 86, 0.85, '#fff0b0'); PV.halo(C, c, 34, 0.9, '#ffffff'); }
   // a few motes of light rising in it
   for (let k = 0; k < 4; k++) C.raw(`<circle cx="${f(pm[0] - 10 + r() * 20)}" cy="${f(pm[1] + (52 + r() * 40) * pk)}" r="${f(1.4 + r() * 1.6)}" fill="#ffffff"/>`);
 

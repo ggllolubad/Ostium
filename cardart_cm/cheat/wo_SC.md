@@ -10,3 +10,10 @@
 - Half of him in another state (rime): draw him again inside a clip through W.whiten; let the clip follow a seam of the armour (the gorget), never a straight line.
 - A crack: long and short steps mixed, twelve points; even steps = lightning or a sig.
 - Stances: BW leaning on a slab, water to the waist; BM seated, boot at arm's length; EL slumped, arms hanging; AL bent, hand on a post; DU elbows out, hands on ears; PV stride with a hand out; VE hand before his eyes; BW arm back, looking down at his breast.
+## Section D
+- Places, once each: passageGrave, spirePlain with a spire at the frame, greatStair (side on, going down; returns top(i), sx(i)), white tundra at dusk (whiteSky with dark cols), choir aisle = pyreNave with xw 2, roseWalk seen from its right hedge, causeway (from above) + roundLight + skyEye, vestryMorning.
+- "From above": keep the unpitched cam, eye about 3 m, v.y at -96: round lies as a 2:3 ellipse and a rig figure still agrees with it. H 4.6 makes the round a circle and the man a paper doll.
+- Bare arm for the Oracle: Z.bareArm (parts_hxt) with a hexweaver rig as R, E6.hand6 at the wrist, a blurred skin patch over the seam, `bunched` for the sleeve pushed up.
+- Things: mould, swollenFinger, ghosts (any fn shaken: pale after-images), frozenLamp, hushed (a shout that breaks), ashHand, eyeFlower + rooted, inkSeal + lightRun + lightDrop. D.sting with its knot = a microphone: knot false.
+- Wrong reads caught: thick short pieces of a shout = teeth or popcorn (thin arcs); forked crack of three rays on a dark body = a stave rune; three-stroke waves as small signs = sigs; a cope on a peg = a tent.
+- Stances: OR arm out, looking at it; DU arm out, fingers open; BM mid-stride, lantern out; EL chin up, bawling; VE head bowed, hand held away; HX over her shoulder; PV looking up, hand raised; VE forearm upright over a basin.

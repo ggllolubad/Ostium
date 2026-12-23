@@ -14,12 +14,14 @@ module.exports = (course = 'fire') => {
   m.shadow(m.p[0], m.p[1] + 2, 170); m.draw(); m.eye();
   const Ln = X.glassLance(C, b, tip, 25, { g: [0.19, 0.37], cols: CS.map(k => k === 'void' ? '#4a2090' : M.CC[k][0]) }); m.top('f', ['hand']); m.top('n', ['hand']); m.top('n', ['fore', 'sleeve']); m.veins('n');
   // the fork: his course straight on and heavy; each other one leaves at its own slant; the three for the far foe go over the near one's head
-  const mid = (a, e, ux, dy) => [a[0] + (e[0] - a[0]) * ux, a[1] + (e[1] - a[1]) * ux + dy], go = (F, L) => { for (const [i, e, w, z] of L) { const k = CS[i]; solid(C, F, () => E9.strand9(C, k, [tip, ...w.map(([t, d]) => mid(tip, e, t, d)), e], k === 'lightning' ? z * 0.95 : z, { seed: 5 + i, w0: 0.3, drops: 8, end: k === "fire" ? 0.8 : k === "toxin" ? 1 : 0.92 })); }
-    for (const [i, e, , , R] of L) solid(C, F, () => { if (i === 0) E6.take6(C, CS[0], F, { c: [e[0] + 16, e[1] + 70], r: 46 }, { seed: 5 }); E6.hit6(C, CS[i], e, R, { dir: [1, 0.2], seed: 4 + i, avoid: F.keep(40) }); }); F.eyes(); };
+  const mid = (a, e, ux, dy) => [a[0] + (e[0] - a[0]) * ux, a[1] + (e[1] - a[1]) * ux + dy], go = (F, L) => { for (const [i, e, w, z] of L) { const k = CS[i]; solid(C, F, () => strand(C, k, [tip, ...w.map(([t, d]) => mid(tip, e, t, d)), e], k === 'lightning' ? z * 0.95 : z, { seed: 5 + i, w0: 0.3, drops: 8, end: k === "fire" ? 0.8 : k === "toxin" ? 1 : 0.92 })); }
+    for (const [i, e, , , R] of L) solid(C, F, () => { if (i === 0) X.take11(C, CS[0], F, { c: [e[0] + 16, e[1] + 70], r: 46 }, { seed: 5 }, e, 46); X.hit11(C, CS[i], e, R, { dir: [1, 0.2], seed: 4 + i, avoid: F.keep(40) }); }); F.eyes(); };
   go(FB, [[5, [hB[0] - 6, hB[1] - 34], [[0.26, -196], [0.66, -232]], 15, 26], [1, hB, [[0.26, -132], [0.66, -178]], 15, 26], [3, hB2, [[0.28, -92], [0.62, -152]], 13, 24]]);
   const FA = foe7(C, c, [0.98, zA], { ...base, bend: [-6, 4, 20, 44, 58], dy: [0, 2, 6, 14, 20], head: -14, seed: 5, near: { sh: [20, -272], el: [-40, -204], wr: [-96, -250], hand: 'open' } }); FA.sword([70, -268], [130, -208], [134, -122], 68, 150, 10);
   const hA = FA.at(17, 0.62), hA2 = FA.at(9, 0.35);
   go(FA, [[2, hA2, [[0.32, 56], [0.7, 50]], 14, 28], [4, [hA[0] - 8, hA[1] - 58], [[0.4, -46]], 13, 24], [0, hA, [[0.5, -8]], 25, 50]]); Ln.guard();
   return C.svg();
 };
+// each course a torn thing of its own, never an even rope: shadow with stars, loose shards, slime in gobs
+const strand = (C, k, q, w, o) => k === 'void' ? E9.night9(C, q, w * 1.15, { seed: o.seed, licks: 6, w0: 0.25, end: 0.6 }) : k === 'frost' ? E9.shards9(C, q, w * 1.1, { seed: o.seed, n: w > 20 ? 26 : 22 }) : k === 'toxin' ? X.gobs11(C, q, w * 0.72, { seed: o.seed }) : E9.strand9(C, k, q, w, o);
 module.exports.courses = true;

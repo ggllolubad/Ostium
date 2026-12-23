@@ -6,8 +6,8 @@ module.exports = () => {
   const C = hy.card('al_rat_swarm', { land: [640, 360] }), r = Z.rng(9), lit = '#ffdca0'; require('../parts_el4').wetStreet(C, { v: [600, 226], seed: 8 }); PV.halo(C, [640, 330], 360, 0.35, '#c8d890');
   const FO = { L: [420, 150], lit, glow: 0.3, eyes: 'wide' }, foe = (p, H, face, o) => A5.foeTall(C, p, H, { ...FO, k: H / 720, face, ...o }), rat = (x, y, a, k, pose, o = {}) => { if (o.sh !== false) C.raw(`<ellipse cx="${f(x - 6 * k)}" cy="${f(y + 25 * k)}" rx="${f(66 * k)}" ry="${f(9 * k)}" fill="#000" opacity="0.6" filter="url(#soft)"/>`); A3.ratRun(C, [x, y], a, k, { pose, tone: o.tone ?? Math.floor(r() * 4), seed: o.seed ?? Math.floor(r() * 90), lit, flip: !!o.flip }); };
   // the foes: the farthest turning to run, the middle one beating at its breast, the near one thrown back with its arms up
-  foe([1040, 520], 430, 1, { bend: [-14, -6, 4, 18, 28], head: 10, seed: 4, armF: [[1096, 300], [1104, 216], { hand: 'open' }], armN: [[992, 334], [968, 258], { hand: 'open', flip: true }] });
-  rat(1050, 250, -58, 0.42, 'climb', { sh: false, tone: 0 });
+  foe([1024, 520], 430, 1, { bend: [-14, -6, 4, 18, 28], head: 10, seed: 4, armF: [[1096, 300], [1104, 216], { hand: 'open' }], armN: [[992, 334], [968, 258], { hand: 'open', flip: true }] });
+  rat(1034, 250, -58, 0.42, 'climb', { sh: false, tone: 0 });
   const M2 = foe([886, 556], 470, -1, { bend: [0, 0, 6, 8, 6], head: 8, seed: 7 }); rat(878, 336, -76, 0.52, 'climb', { sh: false, tone: 2 }); A5.foeArm(C, M2, M2.at(24.6, 0.1), [958, 356], [908, 392], 470 / 720, { hand: 'open', flip: true });
   rat(906, 452, -64, 0.52, 'climb', { sh: false, tone: 1 });
   const M1 = foe([664, 594], 530, -1, { bend: [0, 4, 16, 36, 52], head: 22, seed: 11, armF: [[584, 262], [556, 160], { hand: 'open' }], armN: [[778, 338], [788, 246], { hand: 'open' }] }); void M1;

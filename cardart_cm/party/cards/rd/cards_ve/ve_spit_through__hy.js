@@ -4,7 +4,7 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), E6 = require('../parts_el6'), M = require('../parts_ve4'), V = require('../parts_ve4a'), B = require('../parts_ve5'), C6 = require('../parts_ve6'), F9 = require('../parts_ve9'), { hy } = K;
 module.exports = () => { const C = hy.card('ve_spit_through', { land: [440, 270] }), lit = '#ffc080'; F9.clayTown(C, {});
   const wc = [250, 372], rx = 222, ry = 270, hit = [452, 268], Rh = 90; F9.glassWard(C, wc, rx, ry, hit, Rh, 'back');
-  const F = B.foe(C, [232, 604], 432, 1, { bend: [8, 6, -2, -18, -34], head: -12, L: [620, 220], lit, eyes: 'wide', seed: 5, far: null }); F.sword(F.sh(-1), [112, 370], [98, 296], -104, 128, 9); V.foeArm(C, F, F.sh(1), [330, 402], [356, 326], { open: true }, 0.86);
+  const F = B.foe(C, [232, 604], 432, 1, { bend: [8, 6, -2, -18, -34], head: -12, L: [620, 220], lit, eyes: 'wide', seed: 5, far: null }); F.sword(F.sh(-1), [112, 370], [98, 296], -104, 128, 9); V.foeArm(C, F, F.sh(1), [312, 416], [352, 478], { open: true }, 0.86);
   const lt = { dx: 5, rim: '#ffd8a0' }, sc = 0.86, at = [792, 604 - 316 * sc - 4], fa = [614, 214], ga = 162, R = M.monk(C, { torso: 14, head: 4 }, { at, scale: sc, mirror: true, lit: lt, legs: { n: { a: [868, 580] }, f: { a: [722, 580] } } }, { f: { to: fa, grip: ga, bend: 1, drop: 42, len: 1.08 }, n: { to: [842, 394], open: true, view: 'back', point: 60, bend: -1, drop: 34 } });
   V.shade(C, 792, 604, 140, 12, 0.6); F9.glassWard(C, wc, rx, ry, hit, Rh, 'front', { u: [-1, 0.25], n: 34, seed: 6 });
   C6.inked(C, () => R.draw(), { k: 1.14, tint: [1.05, 1, 0.92] }); const e = F9.hyssop(C, fa, ga, 196, { seed: 5 }); C6.inked(C, () => R.top('f', ['hand']), { k: 1.14, tint: [1.05, 1, 0.92] });

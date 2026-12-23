@@ -12,6 +12,6 @@ module.exports = () => { const C = hy.card('ve_six_rays', { land: [560, 90] }), 
   const hits = FO.map(({ F, H, s, p }) => { const q = F.at(17, 0.3); return [q[0], q[1]]; });
   FO.forEach(({ F, c, H }, i) => { const h = hits[i], u = [h[0] - D[0], h[1] - D[1]], l = Math.hypot(...u), from = [D[0] + u[0] / l * (R0 + 34), D[1] + u[1] / l * (R0 + 34)]; E6.take6(C, c, F, { c: [h[0], h[1] + 60 * H / 300], r: 44 * H / 300 }, { k: 0.8, seed: i + 3 }); B.noWash(C, () => E6.hit6(C, c, h, 46 * H / 300, { dir: u.map(v => v / l), avoid: F.eyesAt, seed: i + 9 })); });
   F9.crag(C, [[404, 640], [424, 596], [456, 570], [474, 546], [520, 536], [610, 539], [650, 548], [664, 578], [700, 600], [716, 640]], { seed: 6, col: '#7a6864', cuts: 12 });
-  const sc = 0.565, at = [552, 540 - 316 * sc + 6], lt = { dx: 4, rim: '#ffe4a4' }, R = M.monk(C, { torso: -2, head: -10 }, { at, scale: sc, lit: lt }, { n: { to: [D[0] - 34, D[1] + 52], open: true, view: 'back', point: -92, bend: -1, drop: 30 }, f: { to: [D[0] + 40, D[1] + 50], open: true, view: 'palm', point: -104, bend: 1, drop: 36 } });
-  R.shadow(552, 542, 120); C6.inked(C, () => R.draw(), { k: 1.16 }); F9.sunDisc(C, D, R0, {}); C6.inked(C, () => R.top('n', ['hand']), { k: 1.16 });
+  const sc = 0.565, at = [552, 540 - 316 * sc + 6], lt = { dx: 4, rim: '#ffe4a4' }, R = M.monk(C, { torso: -2, head: -10 }, { at, scale: sc, lit: lt }, { n: { to: [D[0] - 33, D[1] + 40], grip: 40, view: 'palm', bend: -1, drop: 30 }, f: { to: [D[0] + 35, D[1] + 38], grip: -42, view: 'palm', bend: 1, drop: 36 } });
+  R.shadow(552, 542, 120); C6.inked(C, () => R.draw(), { k: 1.16 }); F9.sunDisc(C, D, R0, {}); C6.inked(C, () => { R.top('f', ['hand']); R.top('n', ['hand']); }, { k: 1.16 });
   return C.svg(); };

@@ -1,8 +1,8 @@
 'use strict';
 // Mantle. In a burning farmyard he has thrown his great dark mantle wide and holds it up like a wall before the Duelist and the Alchemist; the rain of burning arrows flies into it and goes out in its cloth.
 // Anchor: the mantle. Layers: yard on fire -> arrows -> mantle (their points come through, smoking) -> him from behind, both fists on its edge -> the two sheltered, on our side.
-const K = require('../r2kit'), PV = require('../parts_pv'), BM = require('../parts_bm'), U = require('../parts_du2'), A = require('../parts_al'), M = require('../parts_ve4'), V = require('../parts_ve4a'), D = require('../parts_ve7'), { hy } = K;
-module.exports = () => { const C = hy.card('ve_mantle', { land: [560, 220] }), lit = '#ffb870'; D.burningYard(C, {});
+const K = require('../r2kit'), PV = require('../parts_pv'), BM = require('../parts_bm'), U = require('../parts_du2'), A = require('../parts_al'), M = require('../parts_ve4'), V = require('../parts_ve4a'), D = require('../parts_ve7'), C6 = require('../parts_ve6'), { hy } = K;
+module.exports = () => { const C = hy.card('ve_mantle', { land: [560, 220] }), lit = '#ffb870'; C6.burningYard6(C, {});
   [[330, 96, 116], [424, 118, 108], [496, 96, 104], [584, 62, 98], [652, 96, 96], [840, 118, 72], [250, 62, 118], [900, 76, 70], [700, 16, 92], [410, 20, 110], [760, 20, 82]].forEach(([x, y, a], i) => D.fireArrow(C, [x, y + 30], a, 140, 1.12, i + 3));
   const a = [378, 178], b = [722, 116];
   D.greatMantle(C, [[132, 306], [206, 226], [296, 194], [342, 182], [a[0], a[1] - 17], [414, 190], [500, 214], [590, 196], [686, 138], [b[0], b[1] - 17], [760, 118], [860, 150], [946, 200], [1010, 282]], [[84, 544], [210, 566], [330, 546], [450, 562], [560, 550], [680, 562], [800, 546], [920, 566], [1056, 540]], { folds: [[0.06, 0.03, 26], [0.15, 0.1, 30], [0.23, 0.19, 34], [0.3, 0.29, 26], [0.36, 0.38, 24], [0.5, 0.5, 30], [0.6, 0.6, 26], [0.655, 0.7, 26], [0.69, 0.8, 30], [0.82, 0.88, 30], [0.93, 0.97, 26]], pokes: [[424, 372, 1, 1], [672, 330, -1, 1], [716, 440, 1, 0.9], [396, 486, 1, 0.85]] });

@@ -3,12 +3,12 @@
 // Anchor: the band on the forearm. Layers: walk -> foe, its arm, axe -> him -> band behind, arm, band, ink over the blade.
 const K = require('../r2kit'), PV = require('../parts_pv'), M = require('../parts_ve4'), V = require('../parts_ve4a'), C6 = require('../parts_ve6'), { hy, f, INK } = K;
 module.exports = () => { const C = hy.card('ve_ink_band', { land: [600, 300] }); C6.greyWalk(C, {}); const lit = '#eef2f0';
-  const R = M.monk(C, { torso: 2, head: 4 }, { at: [984, 770], scale: 2.1, mirror: true, lit: { dx: 3, rim: '#c8ccc4' } }, { n: { to: [676, 134], len: 1.16, grip: -18, bend: 1, roll: 0.02, drop: 0 }, f: { to: [820, 700], grip: -60, bend: 1 } });
-  const w = R.wr_n, m = R.me_n, P1 = t => M.lerp(m, w, t), a0 = P1(0.3), b0 = P1(0.92), h = 47;
+  const R = M.monk(C, { torso: 2, head: 4 }, { at: [984, 770], scale: 2.1, mirror: true, lit: { dx: 3, rim: '#c8ccc4' } }, { n: { to: [676, 134], len: 1.16, grip: -18, bend: 1, roll: 0.24, drop: 24 }, f: { to: [820, 700], grip: -60, bend: 1 } });
+  const w = R.wr_n, m = R.me_n, P1 = t => M.lerp(m, w, t), a0 = P1(0.32), b0 = P1(0.96), h = 47;
   const mid = M.lerp(a0, b0, 0.5), hd = [mid[0] - 212, mid[1] + 20], bt = [hd[0] - 62, hd[1] + 330], gr = M.lerp(bt, hd, 0.24);
   // his near arm goes on before mantle and hood: they lie over its root, the hood's opening stays whole
   const F = V.foe(C, [150, 960], 870, 1, { bend: [0, 0, 0, 10, 24], L: [640, 60], lit, eyes: 'wide', seed: 5, head: 8, far: null, near: { sh: [196, 372], el: [292, 640], wr: M.lerp(gr, [292, 640], 0.3), hand: 'fist', drop: 0 } });
-  C6.inked(C, () => V.clipIn(C, 'M-20,-20H1140V660H752V478L712,424L690,400L640,400V660H-20Z', () => R.draw()), { k: 1.06, w: 4 });
+  C6.inked(C, () => V.clipIn(C, 'M-20,-20H1140V660H752V484L725,484L689,390L660,388V660H-20Z', () => R.draw()), { k: 1.06, w: 4 });
   // the axe: it has struck the band edge on and stands in it
   const X = C6.bigAxe(C, bt, hd, 164, 1, 26);
   F.grip(gr, C6.dg(bt, hd), 1.1);

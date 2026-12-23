@@ -14,8 +14,8 @@ module.exports = () => {
   const jp = [692, 412], jk = 0.8;
   // the Duelist: drunk, straight again, his fist shut; the emptied cup in his other hand
   const halo = PV.halo; halo(C, [96, 230], 210, 0.5, '#ffd070');
-  const D = U.fit(C, 'duelist', { torso: -6, head: -8 }, { at: [74, 470], scale: 0.94, rot: 2, hide: ['rapier', 'dagger'] }, { n: [150, 236], f: [192, 366], feet: { n: [70, 700], f: [110, 700] } }); D.draw(); const hb = D.bbox('hand_f'), hc = [(hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2];
-  V5.goblet(C, [hc[0] + 6, hc[1] - 17], 10, 0.78, 'silver', { sh: false }); D.top(['hand_f']);
+  const D = U.fit(C, 'duelist', { torso: -6, head: -8 }, { at: [74, 470], scale: 0.94, rot: 2, hide: ['rapier', 'dagger'] }, { n: [134, 358], f: [196, 286], feet: { n: [70, 700], f: [110, 700] } }); D.draw(); const hb = D.bbox('hand_f'), hc = [(hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2];
+  V5.goblet(C, [hc[0] - 6, hc[1] - 17], -24, 0.78, 'silver', { sh: false }); D.top(['hand_f']);
   // the Oracle, cup held ready
   const O = Q.seer(C, { at: [256, 520], scale: 0.94, torso: 4, head: 2, cls: 'oracle' }, { n: { to: [352, 392], hand: 'fist', a: 34 }, f: { to: [290, 560], hand: 'fist' } }); O.draw({ mid: () => V5.goblet(C, [353, 372], 0, 0.8, 'silver', { sh: false, inside: '#2a1a10' }) });
   // the Vessel, cup under the tap

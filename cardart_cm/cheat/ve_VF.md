@@ -1,0 +1,14 @@
+# Vessel group F (parts_ve9.js = F9, builder VF, 2026-12-23)
+- Places, once each: shingleBeach (+ groyne, pebbles), gorgeSpate (+ crag, firD), reliquaryRoom (+ shrine: house, phial, dome), sunSpur, townSteps (+ gableHouse), willowFord (+ willow), pulpitChurch (cam: { v, H }; + pew, pulpit 'back' | 'front'), lychPath, clayTown (+ palmTree), upperRoom (+ windTable, driven, clayCup).
+- Water: `band(C, y, { amp, wl, dep })` = one wave front with torn caps and lace: rows far to near, the last ones AFTER a wader; surge (white water against a thing); underWater (feet gone under, broken collar); ringsAt; pebbles under clear water at half opacity.
+- Things: boatUp ('in' hull and inside, then people, then 'rim'; gun(u), at(u, v)), hailStone, hailBreak, armlet ('back', arm, 'front'; at(u, v)), gem (lit stone; bare = its motif alone), sunDisc, courseBeam (shaft of a course's light with its matter riding in it: use it before the foes), charter + ribbonSeal + textLine, stoppedSpear,
+  scallopDish (side view, hollow up), boilMark (hunter's mark half washed out), steamUp, wetRuns, gout (slime in flight: breaks and beads; the kit's cast reads as a thorn branch), sprinkler, situla, flungDrop, standFlame (a landed drop that burns), hyssop, glassWard ('back', foe, 'front': hole, cracks, pieces), tongueDown.
+- Stances: both fists up under a rim; from behind, a body across the shoulders, one fist on a staff, one over the legs; forearm up, elbow low, very close; both hands overhead; fist round a hanging sheet's edge; palm under a shell + blessing; leaning on a rim, both fists; pail and flick; overhand strike, near arm back; head back, one palm up, one out.
+- A man carried across the shoulders: monkBack, then W.him with { mirror, rot: -86 }, feet stretched away; his arm redrawn over the legs through a clip that starts UNDER the carried belly, else the sleeve floats. Riding on the shoulders hides his face and reads crude: do not.
+- monkBack: top() needs its list of parts; draw({ arms: 'front' }).
+- Coloured halos over bronze or gold cancel to wall grey and the thing looks see-through: radius under 2 R, opacity under 0.4.
+- Something held in both hands above his head: bottom edge 20 px over the crown, or it becomes his head. Near hand bend -1 keeps the face free.
+- Several streams from one mouth: send them out level at different heights, then down in front of each foe; straight fans cross the nearer hoods.
+- cam(): everything as tall as the eye's height lies on the horizon: raise H over the benches' height to see foes behind them.
+- Flames on a line = fairy lights, bunting; fire hooked down from a stream = claws. A clean separate flame over each hood. A flame on an oval foot = a candle on a saucer.
+- Outdoor steps in even risers behind the action = a bar chart. Fine black letter from thick strokes = bricks (textLine: strokes 0.2 of the height).

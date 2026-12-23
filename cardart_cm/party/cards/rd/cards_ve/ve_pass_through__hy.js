@@ -5,7 +5,7 @@ const K = require('../r2kit'), PV = require('../parts_pv'), E2 = require('../par
 module.exports = () => { const C = hy.card('ve_pass_through', { land: [860, 270] }), G = H.snowBridge(C, {}), lit = '#e8f4ff', y = 540;
   const h = [330, 356], pf = [676, 246], hit = [898, 292];
   // the Elementalist, bent and hugging herself, one hand given to him
-  V.shade(C, 178, y + 4, 110, 12, 0.4); const g = E2.mage(C, { torso: 12, head: 14 }, { at: [172, y - 296 * 0.8], scale: 0.8, course: 'frost', lit: { rim: lit, solid: 1 } }, { f: { to: h, grip: 60, bend: 1, len: 1.1 }, n: { to: [246, 262], bend: 1, grip: -40 } });
+  V.shade(C, 178, y + 4, 110, 12, 0.4); const g = E2.mage(C, { torso: 12, head: 14 }, { at: [172, y - 296 * 0.8], scale: 0.8, course: 'frost', lit: { rim: lit, solid: 1 } }, { f: { to: [h[0] + 22, h[1] + 14], open: true, spread: 0.4, curl: 0.35, bend: 1, len: 1.15 }, n: { to: [246, 262], bend: 1, grip: -40 } });
   C6.inked(C, () => g.draw(), { k: 1.05 }); E4.onFig(C, () => g.draw(), () => { D.frostPlates(C, [[150, 112, 26], [122, 150, 26], [192, 108, 18], [104, 196, 20], [280, 92, 16], [250, 100, 12], [84, 342, 24], [116, 338, 18], [120, 500, 22], [160, 512, 20], [204, 506, 22], [250, 512, 20], [280, 500, 16], [214, 244, 13], [300, 326, 12]]); }, { op: 0.9, blend: 'normal' });
   E4.onFig(C, () => g.draw(), () => C.raw('<rect x="0" y="0" width="420" height="600" fill="#f2fbff"/>'), { op: 1, blend: 'normal', edge: [6, 14] });
   const F = B.foe(C, [962, y + 14], 452, -1, { bend: [-6, 0, 6, 20, 34], head: -12, L: [640, 240], lit, eyes: 'wide', seed: 5, far: null }); V.axe(C, F, F.sh(-1), [1052, 270], [1066, 176], -70, 74, 72, -1, 58, 14); V.foeArm(C, F, F.sh(1), [900, 214], [850, 146], { open: true }, 0.7);
@@ -16,6 +16,6 @@ module.exports = () => { const C = hy.card('ve_pass_through', { land: [860, 270]
   E4.onFig(C, () => R.draw(), () => { D.frostPlates(C, [...nr(5, 15, 17, 34), ...nr(16, 19, 10, 40), ...nr(28, 39, 13, 24)], { seed: 6 }); }, { op: 0.95, blend: 'normal' });
   H.frostRun(C, way.filter((_, i) => i >= 3 && i <= 41), 3, { side: 20, glow: 0.9 });
   R.veins('n', 'frost', 1); R.veins('f', 'frost', 1); lt.dx = 2; lt.dy = 2; V.bright(C, 1.12, () => R.top('n', ['hand']));
-  B.noWash(C, () => { H.iceSpear(C, [pf[0] + 16, pf[1]], [hit[0] + 26, hit[1] + 5], 25, {}); }); H.iceBreak(C, [hit[0] - 2, hit[1]], 62, 180, { n: 9 });
+  B.noWash(C, () => { H.iceSpear(C, [pf[0] + 26, pf[1] + 2], [hit[0] + 26, hit[1] + 5], 25, {}); }); H.iceBreak(C, [hit[0] - 2, hit[1]], 62, 180, { n: 9 });
   E4.onFig(C, () => { V.P(C, K.smooth(F.outline, true, 0.7), '#fff'); }, () => D.frostPlates(C, [[912, 292, 34], [924, 336, 22], [920, 250, 22]], { seed: 7 }), { op: 0.95, blend: 'normal' });
   D.flakes(C, 60, 5, 0.8); return C.svg(); };

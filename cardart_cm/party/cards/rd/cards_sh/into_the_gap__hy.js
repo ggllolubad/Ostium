@@ -3,7 +3,7 @@
 // Wide, whole figures. Anchor: the opening between the shields. Layers: field, the row -> second foe -> first foe -> its shield -> Bulwark, mace on it, chips -> Duelist -> blade in the breast.
 const K = require('../r2kit'), U = require('../parts_du2'), W = require('../parts_bw'), Z = require('../parts_bw7'), E8 = require('../parts_el8'), PV = require('../parts_pv'), G = require('../parts_sh1'), GR = require('../parts_grip'), { hy } = K;
 module.exports = () => { const C = hy.card('into_the_gap', { land: [760, 280] }), c = G.openField(C), lit = '#ffe8b0', L = [100, 120];
-  for (const [z, x, sd] of [[11, 2.6, 1], [9, 2.5, 2], [7.4, 2.45, 3], [6.1, 2.4, 4], [5.1, 2.4, 5]]) { const p = c.P(x, 0, z), k = c.s(z); E8.foe8(C, c, [x + 0.25, z], { face: -1, lit, seed: sd, L, shadow: true }); G.dimmed(C, 0.42, () => G.heater(C, [p[0] - 0.12 * k, p[1] - 0.82 * k], 0.62 * k, 0.98 * k, 0, { sq: 0.72, seed: sd, c0: '#5a3a28', c1: '#6a5038', boss: false, lit: '#8a7858' })); }
+  for (const [z, x, sd] of [[8.6, 7.15, 2], [6.3, 5.1, 4]]) { const p = c.P(x, 0, z), k = c.s(z); E8.foe8(C, c, [x + 0.25, z], { face: -1, lit, seed: sd, L, shadow: true }); G.dimmed(C, 0.42, () => G.heater(C, [p[0] - 0.12 * k, p[1] - 0.82 * k], 0.62 * k, 0.98 * k, 0, { sq: 0.72, seed: sd, c0: '#5a3a28', c1: '#6a5038', boss: false, lit: '#8a7858' })); }
   // the next in the line: its shield beaten down and aside
   { const q = E8.foe8(C, c, [2.12, 4.3], { face: -1, bend: [0, 4, 12, 24, 34], head: 10, lit, eyes: 'wide', seed: 8, L }); q.arm([-20, -240], [-62, -172], [-104, -128], 'open'); }
   // the far foe, open, its shield flung up and back

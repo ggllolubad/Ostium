@@ -13,7 +13,7 @@ module.exports = (course = 'fire') => {
   X.contact(C, mid, 0.62);
   const F = foe7(C, c, [0, c.zc], { L: [640, 200], lit: '#fff0d8', glow: 0.3, bend: [0, 4, 10, 20, 24], dy: [0, 0, 2, 6, 8], face: -1, head: -4, eyes: 'wide', seed: 5, near: { sh: [6, -286], el: [-72, -250], wr: [-90, -334], hand: 'open' } }); F.axe([44, -282], [112, -262], [136, -344], -78, 92, 60, -1, 64);
   // lit from six sides: each course catches where its own flame can see him
-  const spots = [[15, 0.6, 24], [21, 0.8, 17], [22, -0.25, 15], [15.5, -0.76, 18], [7.5, -0.6, 21], [5, 0.45, 22]]; spots.forEach(([a, b, r], i) => { const h = F.at(a, b); solid(C, F, () => E6.hit6(C, CS[i], h, r * (i ? 1 : 1.35), { dir: [b > 0 ? 1 : -1, 0.1], seed: 3 + i, avoid: F.keep(26) })); }); F.eyes();
+  const spots = [[15, 0.6, 24], [21, 0.8, 17], [22, -0.25, 15], [15.5, -0.76, 18], [7.5, -0.6, 21], [5, 0.45, 22]]; spots.forEach(([a, b, r], i) => { const h = F.at(a, b); solid(C, F, () => X.hit11(C, CS[i], h, r * (i ? 1 : 1.35), { dir: [b > 0 ? 1 : -1, 0.1], seed: 3 + i, avoid: F.keep(26) })); }); F.eyes();
   for (const q of T.filter(q => q.z <= c.zc && q.i).sort((a, b) => b.z - a.z)) flame(q, stand(q));
   const S0 = stand(T[0]), z = 6.0, k = c.s(z) * 1.8 / 606, pm = c.P(-2.12, 0, z), a = -2, kh = 0.25, H0 = E4.handPoint(C, [0, 0], a, kh, { course }), wr = [S0.wick[0] - 5 - H0.tip[0], S0.wick[1] + 1 - H0.tip[1]];
   X.contact(C, pm, 0.72); const m = him7(C, c, [-2.12, z], { torso: 8, head: -2 }, { course, legs: { n: -56, f: 62 }, hipY: 290, lit: { dx: -6, dy: 3, rim: M.CC[course][3] } }, (o, s) => ({ n: { to: wr, open: true, bend: 1, len: 1.15 }, f: { to: [o[0] + 66 * s, o[1] - 40 * s], grip: 40, bend: 1 } }));

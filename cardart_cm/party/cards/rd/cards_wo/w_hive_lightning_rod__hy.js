@@ -20,6 +20,6 @@ module.exports = () => { const C = hy.card('w_hive_lightning_rod', { land: [560,
   // the light: on him, off the blade, to the rod, down into the foe
   const Z = (q, w, o) => H.zig(C, q, w, { cols: vio, ...o });
   Z([[150, 452], [190, 396], [160, 330], [196, 270], [g[0] - 6, g[1] + 6]], 5, { seed: 3, br: 7, len: 40, amp: 0.14 }); Z([[258, 556], [236, 500], [250, 440]], 3.4, { seed: 9, br: 3, len: 30, amp: 0.14 }); Z([[112, 540], [128, 480], [120, 430]], 3, { seed: 11, br: 3, len: 30, amp: 0.14 }); Z([g, tip], 5, { seed: 6, br: 3, len: 34, amp: 0.05 });
-  PV.halo(C, top, 100, 0.8, '#b888ff'); Z([tip, [424, 66], [488, 88], [top[0], top[1] + 4]], 10, { seed: 21, br: 4, len: 46 }); Z([top, [640, 92], [700, 160], [776, 200], hit], 15, { seed: 12, br: 6, len: 74 });
+  PV.halo(C, top, 100, 0.8, '#b888ff'); D.bolt(C, [tip, [424, 60], [488, 84], [top[0], top[1] + 4]], 7, 12, { seed: 21, br: 5, len: 46, cols: vio }); D.bolt(C, [[top[0], top[1] + 4], [628, 84], [704, 158], [772, 196], hit], 17, 6, { seed: 12, br: 8, len: 78, cols: vio });
   bar.head(); PV.halo(C, hit, 46, 0.9, '#e0c8ff'); C.raw(`<circle cx="${top[0]}" cy="${top[1]}" r="11" fill="#ffffff" ${G.blur(C, 4)}/><circle cx="${hit[0]}" cy="${hit[1]}" r="15" fill="#ffffff" ${G.blur(C, 5)}/>`);
   return C.svg(); };

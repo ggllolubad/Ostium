@@ -3,7 +3,7 @@
 // Object, close, from above. Anchor: the first seam. Layers: altar front -> step, water -> glove -> stitches -> scissors.
 const K = require('../r2kit'), X = require('../parts_sh4'), { hy } = K;
 module.exports = () => { const C = hy.card('t_drowned_sewn_shut', { land: [640, 330] }); X.vestryStep(C);
-  const g = X.sewnGlove(C, [340, 372], -4, 1.12), t = g.at(330, -66);
-  X.path(C, X.S([[t[0] + 10, t[1] - 4], [t[0] + 160, t[1] - 60], [1010, 190], [1060, 260], [920, 320], [t[0] + 140, t[1] + 10]], true, 0.8), '#000', `opacity="0.4" transform="translate(-4,20)" ${X.lb(C, 10)}`);
-  X.snips(C, [t[0] + 156, t[1] - 58], 160, 8, 168);
+  const g = X.sewnGlove(C, [336, 362], -3, 1.12), t = g.at(330, -66);
+  const V = [t[0] + 196, t[1] - 22], a = 178, q = (x, y) => [V[0] + x, V[1] + y]; C.raw(`<g opacity="0.55" transform="translate(-6,17)" ${X.lb(C, 6)}>`); X.line(C, [q(-120, 4), q(0, 0), q(110, 0)], 16, '#000'); for (const y of [-34, 30]) X.el(C, q(150, y)[0], q(150, y)[1], 42, 28, 'none', 1, X.sk('#000', 15)); C.raw('</g>');
+  X.snips(C, V, a, 8, 138, { k: 0.92 });
   return C.svg(); };

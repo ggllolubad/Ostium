@@ -3,10 +3,10 @@
 // Anchor: the ball in the shield. Layers: nave -> black fire -> foe, sword up -> shield halves -> ash -> Bulwark -> flail -> his fist.
 const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../parts_bw'), A5 = require('../parts_al5'), H = require('../parts_wo2'), B3 = require('../parts_bm3'), G = require('../parts_wo1'), J = require('../parts_wo5'), { hy } = K;
 module.exports = () => { const C = hy.card('w_pyre_penitent_lash', { land: [450, 270], course: 'void' }), lit = '#d8bcff', hit = [452, 268];
-  const c = J.pyreNave(C, { v: [556, 236], H: 1.35, F: 640, L: [-0.6, 2, 4.2], saints: [[-1, 6.4], [1, 6.4], [-1, 8.8], [1, 8.8], [-1, 4.2], [1, 4.2]] });
+  const c = J.pyreNave(C, { v: [556, 236], H: 1.35, F: 640, L: [-0.6, 2, 4.2], saints: [[1, 6.4], [-1, 8.8], [1, 8.8], [-1, 4.2], [1, 4.2]] });
   J.sootUp(C, [[70, 470, 330, 60], [1060, 470, 330, 60]]); for (const [a, b, h, s] of [[-20, 190, 190, 3], [960, 1140, 210, 6]]) J.blackFire(C, [[a, 486], [(a + b) / 2, 492], [b, 480]], h, { seed: s });
   PV.halo(C, hit, 260, 0.5, '#b890ff');
-  H.armed(C, { rim: lit }, [250, 240], [160, 214], [128, 128], 0.8, -66, { kind: 'sword', L: 168 });
+  H.armed(C, { rim: lit }, [250, 240], [156, 226], [122, 144], 0.8, -70, { kind: 'sword', L: 116 });
   const M = A5.foeTall(C, [280, 602], 486, { k: 0.8, face: 1, bend: [16, 8, -6, -20, -28], head: -10, L: hit, lit, glow: 0.2, eyes: 'wide', seed: 5, armN: [[322, 344], [388, 334], { hand: 'fist' }] });
   // the shield, struck: two halves driven apart round the ball
   const brk = [[0.08, -0.49], [0.02, -0.38], [0.08, -0.28], [-0.04, -0.14], [0.05, 0], [-0.05, 0.12], [0.03, 0.26], [-0.04, 0.38], [0.0, 0.5]], sh = { sq: 0.7, c0: '#6c2a3c', c1: '#a8936c', boss: false, seed: 6 };

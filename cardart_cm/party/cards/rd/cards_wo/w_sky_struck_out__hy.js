@@ -12,7 +12,7 @@ module.exports = () => { const C = hy.card('w_sky_struck_out', { land: [320, 330
   G.clip(C, G.PL([...cut.map(p => [p[0] - 16, p[1] - 20]), [1200, -80], [-80, -80]]), () => { C.raw('<g transform="translate(-16,-14)">'); foe(); C.raw('</g>'); });
   J.goldStroke(C, [0, 0.17, 0.34, 0.5, 0.67, 0.84, 1].map(at), 21, { prof: [0.12, 0.5, 1, 0.8, 0.95, 0.6, 0.2], drips: [[0.28, 34, 5], [0.56, 24, 4], [0.7, 44, 5]] });
   // the quill and the hand that pulls it
-  const end = [1108, 204], q = t => G.lerp(nib, end, t), g1 = q(0.33), g2 = q(0.47), a = Math.atan2(end[1] - nib[1], end[0] - nib[0]) / G.D2;
-  const R = U.fit(C, 'duelist', { torso: 0, head: 2, cape: 14, sash: 16 }, { at: [882, 366], scale: 0.9, mirror: true, rot: 2, hide: ['rapier', 'dagger'] }, { n: [g2[0], g2[1] + 2], f: [g1[0], g1[1] + 2], feet: { n: [790, 580], f: [990, 584] } });
+  const end = [1108, 204], ln = Math.hypot(end[0] - nib[0], end[1] - nib[1]), q = t => { const p = G.lerp(nib, end, t), b = -ln * 0.035 * Math.sin(Math.PI * t); return [p[0] - (end[1] - nib[1]) / ln * b, p[1] + (end[0] - nib[0]) / ln * b]; }, g1 = q(0.33), g2 = q(0.47), a = Math.atan2(end[1] - nib[1], end[0] - nib[0]) / G.D2;
+  const R = U.fit(C, 'duelist', { torso: 0, head: 2, cape: 14, sash: 16 }, { at: [882, 366], scale: 0.9, mirror: true, rot: 2, hide: ['rapier', 'dagger'] }, { n: [g2[0], g2[1] + 1], f: [g1[0], g1[1] + 1], feet: { n: [790, 580], f: [990, 584] } });
   U.feetShadow(C, [790, 990], 606); K.lit(C, () => R.draw(), { dx: -6, dy: 4, rim: lit, solid: 1 }); J.quill5(C, nib, end, 74, { part: 'vane', t0: 0.56 }); J.quill5(C, nib, end, 74, { part: 'shaft', t0: 0.42 }); R.top(['hand_f']); R.top(['hand_n']);
   return C.svg(); void PV; void U; void A5; void G; void H; void a; };

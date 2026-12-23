@@ -12,3 +12,4 @@
 - HX with a hand over her mouth: hide hand_n, A3.gloveHand k 0.33 at 212 deg, S1.shutEye(C, eye, 21, 8, { dir: -1 }).
 - S1.bawl on the new Billman: skin '#90705a', shade2 '#745644', k 1.5 at scale 1.7, n = head joint + (186, -88).
 - Stances: BW both hands on a handle; HX far arm stab; DU blade up, leaning back; BM low, both fists on an upright; EL far arm out, high; OR palm under a watch, hands parting high; AL both fists on wings; DU crouched on a beam; VE from behind, palms up; PV glass at the eye; BM hand on a shoulder.
+- After m84: `bolt` (one tapering stroke, thin branches: use it for thick lightning, H.zig over w 10 = torn paper); a pavise or door in steam: steam BEFORE the shield; pv4 figures on snow: o.glow: 0 or the arm gaps go pale; hands of a dial that stand off it: slide their plane (z * tan of its turn) so the boss covers the centre; an ally's hand on a shoulder: gloveHand + own cuff, his glow clipped off the other man.

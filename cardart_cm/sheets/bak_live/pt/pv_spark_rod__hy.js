@@ -1,0 +1,18 @@
+'use strict';
+// Spark Rod (redrawn 2026-12-23). A moor road in heavy rain, a sheet of water lying across it. From the right a bolt with a copper head has gone into the breast of the first foe, soaked through -> the lightning has come down the rod into it, runs down the wet folds of its cloak, off the hem, across the puddle -> and up the front of the second foe, standing in the same water further off.
+// 3D: foe one near, right of the middle; foe two at the left, a few paces beyond. Layers: moor, rain -> puddle -> foe two -> foe one -> bolt -> arcs -> near rain.
+const K = require('../r2kit'), A = require('../parts_pv'), X1 = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), S = require('../parts_pvs'), G = S.G, V = require('../parts_pv5'), Q6 = require('../parts_pv6'), PR = require('../parts_pvr'), U = require('../parts_du2'), { hy, f, smooth, INK } = K;
+module.exports = () => {
+  const C = hy.card('pv_spark_rod', { land: [720, 260], course: 'lightning' }), lit = '#c8dcf0', L = [760, 300], T = require('../parts_tu'), r = A.rng11(6); Z.rainCross(C); C.raw('<rect x="-10" y="-10" width="1140" height="640" fill="#0a1020" opacity="0.52"/>'); Z.rainOver(C, { n: 130, seed: 4, op: 0.4 });
+  // the water on the road, holding the light
+  C.raw(`<path d="${smooth([[120, 540], [230, 512], [430, 520], [640, 508], [880, 524], [1010, 556], [940, 594], [700, 606], [420, 600], [210, 584]], true, 0.9)}" fill="#1c3044" stroke="#6c8ca4" stroke-width="2.4" opacity="0.95"/>`); A.halo(C, [540, 556], 260, 0.4, '#8cc0ff'); for (let i = 0; i < 24; i++) { const x = 190 + r() * 760, y = 526 + r() * 64, w = 14 + r() * 40; X1.line(C, [[x - w, y], [x, y + 2], [x + w, y]], 1.8, '#a8cce4', 0.5); }
+  const N = Y.foe(C, [[300, 548], [298, 458], [292, 372], [276, 304], [264, 270]], 0.7, 1, { L, lit, eyes: 'wide', seed: 8, head: -16, rimW: 3.4, alw: 3.4, glow: 0.12 }); N.arm([272, 320], [204, 316], [174, 232], 'open', true); N.arm([302, 324], [372, 350], [408, 288], 'open');
+  const M = Y.foe(C, [[716, 584], [712, 470], [700, 356], [660, 262], [630, 212]], 0.98, 1, { L: [900, 200], lit, eyes: 'wide', seed: 5, head: -20, rimW: 4.4, alw: 4.2, glow: 0.12 }); M.arm([650, 280], [548, 306], [500, 404], 'open', true); M.arm([712, 292], [796, 384], [888, 372], 'open');
+  // the bolt from the right: copper head and rod, copper wire wound down the shaft
+  const h = [716, 318], u = [-0.966, 0.259]; S.shot(C, h, u, { L: 330, out: 262, w: 17, k: 1, runs: [[-2, 60, 3]], vane: ['#fff0cc', '#d8b888'], seed: 7 }); { const P = (a, o) => [h[0] - u[0] * a - u[1] * o, h[1] - u[1] * a + u[0] * o]; X1.body(C, G.PLc([P(8, -11), P(62, -12), P(62, 12), P(8, 11)]), { col: '#c8743c', dark: '#5a2410', lite: '#ffd0a0', w: 4, r: 6 }); for (let i = 0; i < 9; i++) { const a = 72 + i * 11; X1.line(C, [P(a - 3, -10), P(a + 3, 10)], 5.4, '#2a1008'); X1.line(C, [P(a - 3, -9), P(a + 3, 9)], 3, '#e08a4c'); } }
+  A.halo(C, h, 120, 0.9, '#bcd8ff'); const e1 = [700, 574], e2 = [320, 546];
+  T.arcs(C, [[[h[0] - 4, h[1] + 8], [690, 440]], [[690, 440], e1], [[694, 420], [760, 548]], [[h[0] - 10, h[1]], [636, 420]], [[636, 420], [664, 560]]], { seed: 12, w: 5 });
+  T.arcs(C, [[e1, [560, 580]], [[560, 580], [430, 560]], [[430, 560], e2], [[600, 578], [640, 596]], [[480, 566], [440, 588]]], { seed: 5, w: 5.4 }); T.arcs(C, [[e2, [300, 440]], [[300, 440], [286, 344]], [[304, 460], [346, 400]], [[296, 420], [262, 372]]], { seed: 9, w: 4.4 }); for (const p of [e1, e2, [286, 344]]) A.halo(C, p, 60, 0.7, '#bcd8ff');
+  T.arcs(C, [[[h[0] + 60, h[1] - 16], [h[0] + 150, h[1] - 44]], [[h[0] + 150, h[1] - 44], [h[0] + 226, h[1] - 58]]], { seed: 3, w: 3.4 }); Z.rainOver(C, { n: 60, seed: 11, op: 0.42 });
+  return C.svg();
+};

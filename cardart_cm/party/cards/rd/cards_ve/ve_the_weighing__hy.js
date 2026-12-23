@@ -9,6 +9,6 @@ module.exports = () => { const C = hy.card('ve_the_weighing', { land: [300, 480]
   V.dagger(C, F, F.sh(-1), [l[0] - 92, l[1] - 164], [l[0] - 98, l[1] - 246], -66, 150, 0.74); V.foeArm(C, F, F.sh(1), [l[0] + 74, l[1] - 160], [l[0] + 96, l[1] - 206], { open: -56, curl: 0.2 }, 0.52);
   part('frontL'); G.slam(C, [l[0], 570], 140, { part: 'dust' });
   G.feather(C, [r[0] + 2, r[1] - 22], 184, -8); part('frontR');
-  const R = M.monk(C, { torso: -4, head: -16 }, { at: [1016, 402], scale: 0.62, mirror: true, lit: { dx: 5, rim: lit } }, { n: { to: [922, 306], open: true, view: 'back', point: 214, bend: 1, drop: 40, len: 1.1, curls: [0.05, 0.1, 0.2, 0.3] }, f: { to: [930, 408], flat: true, point: 176, cup: 0.4, bend: 1, drop: 26 } });
+  const R = M.monk(C, { torso: -4, head: -16 }, { at: [1016, 402], scale: 0.62, mirror: true, lit: { dx: 5, rim: lit } }, { n: { to: [922, 306], open: true, view: 'back', point: 214, bend: 1, drop: 40, len: 1.1, curls: [0.05, 0.1, 0.2, 0.3] }, f: { to: [914, 424], flat: true, point: 178, cup: 0.4, bend: 1, drop: 44, len: 1.15, roll: 0.62 } });
   R.shadow(1004, 598, 130); C6.inked(C, () => { R.draw(); }, { k: 1.14 });
   return C.svg(); };

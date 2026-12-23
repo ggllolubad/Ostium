@@ -4,9 +4,9 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), M = require('../parts_ve4'), V = require('../parts_ve4a'), B = require('../parts_ve5'), C6 = require('../parts_ve6'), H = require('../parts_ve8'), { hy } = K, { lerp } = M;
 module.exports = () => { const C = hy.card('ve_retch', { land: [540, 330] }), G = H.burialMound(C, {}), lit = '#e8f4ff', TX = ['#2c5a0c', '#78c028', '#e0ff8c'];
   const st = [566, 332]; H.tableStone(C, st, 82);
-  H.courseStream(C, [[520, 352], [470, 392], [400, 430], [330, 470], [268, 526], [206, 566]], [6, 10, 14, 13, 18, 26], 'toxin', { seed: 4, sq: 0.6 });
-  H.courseStream(C, [[576, 356], [592, 388], [588, 424], [616, 460], [640, 500], [650, 560]], [7, 12, 12, 17, 26, 40], 'toxin', { seed: 7, sq: 0.6 });
-  H.courseStream(C, [G.at(622, 0.06), G.at(690, 0.06), G.at(750, 0.12), G.at(822, 0.14), G.at(880, 0.3), G.at(906, 0.5)], [6, 10, 12, 13, 18, 26], 'toxin', { seed: 10, sq: 0.6 });
+  H.courseStream(C, [[546, 331], [522, 352], [470, 392], [400, 430], [330, 470], [268, 526], [206, 566]], [5, 6, 10, 14, 13, 18, 26], 'toxin', { seed: 4, sq: 0.6 });
+  H.courseStream(C, [[572, 332], [577, 356], [592, 388], [588, 424], [616, 460], [640, 500], [650, 560]], [5, 7, 12, 12, 17, 26, 40], 'toxin', { seed: 7, sq: 0.6 });
+  H.courseStream(C, [[598, 330], [622, 352], G.at(690, 0.06), G.at(750, 0.12), G.at(822, 0.14), G.at(880, 0.3), G.at(906, 0.5)], [5, 6, 10, 12, 13, 18, 26], 'toxin', { seed: 10, sq: 0.6 });
   const foe = (x, y, h, face, seed, o) => { V.shade(C, x, y + 2, 90, 11, 0.6); C.raw(`<ellipse cx="${x}" cy="${y}" rx="96" ry="15" fill="#78c028" opacity="0.8" filter="url(#soft)"/>`); const F = B.foe(C, [x, y], h, face, Object.assign({ L: [560, 300], lit: '#c8e88c', eyes: 'wide', seed, far: null }, o)); return F; };
   const F1 = foe(166, 592, 316, 1, 5, { bend: [-6, -2, -2, -10, -22], head: -10 }); C6.foeSword(C, F1, F1.sh(-1), [74, 430], [50, 352], -98, 118, 9); V.foeArm(C, F1, F1.sh(1), [226, 426], [262, 366], { open: true }, 0.52);
   const F3 = foe(944, 588, 330, -1, 8, { bend: [2, 0, 4, 18, 36], head: -16 }); V.axe(C, F3, F3.sh(-1), [1044, 452], [1078, 384], -60, 58, 52, -1, 42, 11); V.foeArm(C, F3, F3.sh(1), [894, 372], [874, 300], { open: true }, 0.52);

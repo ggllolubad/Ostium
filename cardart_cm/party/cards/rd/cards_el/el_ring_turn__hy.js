@@ -9,7 +9,7 @@ module.exports = (course = 'fire') => {
   const pf = c.P(1.72, 0, z); X.contact(C, pf, 0.8);
   const F = foe7(C, c, [1.72, z], { L: sun, lit: cl, glow: 0.4, bend: [-8, 4, 20, 44, 58], dy: [0, 0, 4, 12, 18], face: -1, head: -8, eyes: 'open', seed: 5 }); F.sword([72, -270], [130, -206], [138, -120], 66, 150, 10);
   const h = F.at(16, 0.5); const a = [sun[0] + Math.cos(0.12) * R * 0.98, sun[1] + Math.sin(0.12) * R], q = [a, [690, 150], [800, 232], [h[0] - 4, h[1]]];
-  solid(C, F, () => { E9.strand9(C, course, q, { fire: 24, water: 26, frost: 26, lightning: 24, toxin: 26, void: 34 }[course], { seed: 7, w0: 0.8, end: 0.9, drops: 14 }); E6.take6(C, course, F, { c: [h[0] + 14, h[1] + 96], r: 54 }, { seed: 5 }); E6.hit6(C, course, h, 54, { dir: [0.7, 0.7], seed: 5, avoid: F.keep(46) }); });
+  solid(C, F, () => { if (course === 'frost') { E9.shards9(C, q, 27, { seed: 7, n: 34 }); } else E9.strand9(C, course, q, { fire: 24, water: 26, frost: 26, lightning: 24, toxin: 26, void: 34 }[course], { seed: 7, w0: 0.8, end: 0.9, drops: 14 }); X.take11(C, course, F, { c: [h[0] + 14, h[1] + 96], r: 54 }, { seed: 5 }, h, 54); X.hit11(C, course, h, 54, { dir: [0.7, 0.7], seed: 5, avoid: F.keep(46) }); });
   F.arm([34, -274], [-44, -330], [18, -404], 'open'); F.eyes();
   const p = c.P(0, py, z), m = him7(C, c, [], { torso: 2, head: 2 }, { course, p, k, hipY: 296, lit: { rim: cl } }, (o, s) => ({ n: { to: [o[0] + 156 * s, o[1] - 286 * s], open: true, spread: 0.75, curl: 0.2, wrist: -4, bend: 1, len: 1 }, f: { to: [o[0] + 104 * s, o[1] - 70 * s], open: true, spread: 0.4, curl: 0.3, bend: 1 } })); m.shadow(p[0], p[1] + 2, 120); m.draw(); m.eye(); m.veins('n');
   return C.svg();

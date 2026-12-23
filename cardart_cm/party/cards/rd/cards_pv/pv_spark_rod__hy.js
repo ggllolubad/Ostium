@@ -1,7 +1,7 @@
 'use strict';
 // Spark Rod (redrawn 2026-12-23). A moor road in heavy rain, a sheet of water lying across it. From the right a bolt with a copper head has gone into the breast of the first foe, soaked through -> the lightning has come down the rod into it, runs down the wet folds of its cloak, off the hem, across the puddle -> and up the front of the second foe, standing in the same water further off.
 // 3D: foe one near, right of the middle; foe two at the left, a few paces beyond. Layers: moor, rain -> puddle -> foe two -> foe one -> bolt -> arcs -> near rain.
-const K = require('../r2kit'), A = require('../parts_pv'), X1 = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), S = require('../parts_pvs'), G = S.G, V = require('../parts_pv5'), Q6 = require('../parts_pv6'), PR = require('../parts_pvr'), U = require('../parts_du2'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), T9 = require('../parts_pvt'), A = require('../parts_pv'), X1 = require('../parts_x1'), Y = require('../parts_x2'), Z = T9.rain(), S = require('../parts_pvs'), G = S.G, V = require('../parts_pv5'), Q6 = require('../parts_pv6'), PR = require('../parts_pvr'), U = require('../parts_du2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_spark_rod', { land: [720, 260], course: 'lightning' }), lit = '#c8dcf0', L = [760, 300], T = require('../parts_tu'), r = A.rng11(6); Z.rainCross(C); C.raw('<rect x="-10" y="-10" width="1140" height="640" fill="#0a1020" opacity="0.52"/>'); Z.rainOver(C, { n: 130, seed: 4, op: 0.4 });
   // the water on the road, holding the light
@@ -13,6 +13,7 @@ module.exports = () => {
   A.halo(C, h, 120, 0.9, '#bcd8ff'); const e1 = [700, 574], e2 = [320, 546];
   T.arcs(C, [[[h[0] - 4, h[1] + 8], [690, 440]], [[690, 440], e1], [[694, 420], [760, 548]], [[h[0] - 10, h[1]], [636, 420]], [[636, 420], [664, 560]]], { seed: 12, w: 5 });
   T.arcs(C, [[e1, [560, 580]], [[560, 580], [430, 560]], [[430, 560], e2], [[600, 578], [640, 596]], [[480, 566], [440, 588]]], { seed: 5, w: 5.4 }); T.arcs(C, [[e2, [300, 440]], [[300, 440], [286, 344]], [[304, 460], [346, 400]], [[296, 420], [262, 372]]], { seed: 9, w: 4.4 }); for (const p of [e1, e2, [286, 344]]) A.halo(C, p, 60, 0.7, '#bcd8ff');
-  T.arcs(C, [[[h[0] + 60, h[1] - 16], [h[0] + 150, h[1] - 44]], [[h[0] + 150, h[1] - 44], [h[0] + 226, h[1] - 58]]], { seed: 3, w: 3.4 }); Z.rainOver(C, { n: 60, seed: 11, op: 0.42 });
+  T.arcs(C, [[[h[0] + 60, h[1] - 16], [h[0] + 150, h[1] - 44]], [[h[0] + 150, h[1] - 44], [h[0] + 226, h[1] - 58]]], { seed: 3, w: 3.4 }); { const skip = (x, y) => (x > 215 && x < 385 && y < 556) || (x > 600 && x < 830 && y < 592); T9.splash(C, 26, [150, 980, 526, 592], { seed: 4, skip }); T9.splash(C, 26, [20, 1100, 440, 516], { seed: 9, skip: (x, y) => skip(x, y) || (x > 430 && x < 540 && y < 500), op: 0.55 }); }
+  Z.rainOver(C, { n: 60, seed: 11, op: 0.42 });
   return C.svg();
 };

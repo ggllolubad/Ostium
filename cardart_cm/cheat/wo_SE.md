@@ -1,0 +1,13 @@
+# Shared cards, builder SE (2026-12-23): parts_sh4.js (X; brings K PV A E3 G1 W2 I G H). Section E, foes' tokens, 9 cards
+- Places, once each: churchPorch (rain, arch on a churchyard), vestryStep (altar cloth, awash, from above), hagFloor (boards with green light in the gaps, from above), iceGalley, lampGallery (burn() = the light, after the figure), lampRoom (racks of lamps), burialLane (mounds with grave mouths), toadLawn (.front(skip)), gableLoft (beam(op), motes(n)).
+- Light that burns a thing out to its outline: `burnt(C, p, R, fn, { tab, hold })` draws fn again with all tones white and the ink kept; for a hand give tab with later whites, or its lines go. A big white area: take the house stain down in the card's own svg string (see t_coast_glare), or it looks like a clouded moon.
+- Hands and cloth: sewnGlove (+ fing: a finger with a round tip; limbOf ends square), waxCord, snips (scissors: ring and blade cross at the pivot), cowlUp (wool collar dragged up into a fist), ragSleeve + H.warmHand in grey-green = a hag's hand, catching cloth = burnHole + softTop (sparks off a face).
+- Food and matter: brothBowl (inside(fn), front()), iceBlock (irregular faces: an even octagon = a nut), eyeball, boneP, slush (one body from the lip, lumps in it: a jagged one = a chain), stoup, column, stainOn, flicked (few unlike drops, one great bead), woodCup, offering, holedStone (round with a round hole = a washer or eye), crowFeather, beakSkull.
+- Fauna: flea (side view, readable from 26 px), fleaDust ({ clear }), ratPole (rats by the tail; none in front of his head), puffBurst (earthstar flaps; a round body with a torn neck = a pot), sporeCloud, grin + madEye (Billman).
+- Light things: lampA (ring over or under a fist: lamp, then R.top hand), fateCard (line pictures), palmWarm, sweep (track of a blade; on the FAR side of an ally who ducks).
+- toadstool's a is a direction: -90 = upright. PV.flipCard last to turn a card.
+- An object lying on a step stays under the line where the riser begins: scissors over the altar front floated.
+- Lamps held: big halos BEFORE the figure, only small ones with each lamp, or he goes grey.
+- Vessel's idle far hand: laid on a rim near him (forearm rising from below) reads; across his belly it loses its forearm; `len` under 1 only shortens the forearm.
+- Alchemist ducking: torso 54, head -30, thigh_n -18, shin_n 78, thigh_f -92, shin_f 84, far arm { front, top, elbow: 1 } over his cap.
+- Stances: VE flick, elbow up (flipped); VE palm just off a back; DU at ease, eyes shut; BM ducking, one arm over the helm, fist at the collar; OR fan of cards against the light; BW bowl held out; BM level swing from the ribs; AL duck; HX feet only; EL two fists of lamps; small foe holding up a lamp.

@@ -8,9 +8,8 @@ module.exports = () => {
   // the besieged town on its hill, far off
   C.raw(`<path d="M-10,392V330L40,326V286H52V276H64V286H76V324L150,318V262H160V250H172V262H184V250H196V262H206V314L300,322V292H310V282H322V292H334V282H346V326L430,344L520,362L640,372V392Z" fill="#3a2c2c" stroke="#1c1414" stroke-width="3"/>`); for (const [x, y] of [[60, 304], [178, 284], [328, 306]]) C.raw(`<rect x="${x}" y="${y}" width="6" height="11" fill="#ffc060"/>`);
   C.raw(`<rect x="-10" y="384" width="1140" height="256" fill="${Z.lin(C, [0, 384], [0, 612], [[0, '#7a5a40'], [0.3, '#5a422e'], [1, '#231810']])}"/>`); C.raw(`<ellipse cx="${P[0]}" cy="492" rx="460" ry="92" fill="${Z.rad(C, [P[0], 492], 460, [[0, '#ffb050', 0.85], [0.5, '#e07a2c', 0.35], [1, '#e07a2c', 0]])}"/>`);
-  // trenches: two dark cuts running across, their thrown-up lips
-  const cut = (y, h, x0, x1, sd) => { const rr = Z.rng(sd), a = Array.from({ length: 14 }, (_, i) => [x0 + (x1 - x0) * i / 13, y + (rr() - 0.5) * 7 + 5 * Math.sin(i)]), b = a.map(([x, q]) => [x, q + h + (rr() - 0.5) * 6]); C.raw(`<path d="${smooth(a.map(([x, q]) => [x, q - h * 0.5]), false)}L${b[13].map(f)}${smooth(b.slice().reverse(), false).replace(/^M/, 'L')}Z" fill="#8a6848" stroke="#1c120a" stroke-width="3"/><path d="${smooth(a, false)}L${b[13].map(f)}${smooth(b.slice().reverse(), false).replace(/^M/, 'L')}Z" fill="#140c08"/>`); Z.line(C, b, 4, '#c08858', 0.7); };
-  cut(412, 15, -20, 520, 4); cut(446, 22, -20, 430, 7); for (let i = 0; i < 11; i++) { const x = 20 + i * 36 + r() * 14; Z.poly(C, [[x, 410], [x + 26, 378 - r() * 10], [x + 31, 384 - r() * 6], [x + 9, 414]], '#6a4c30', 2.6); }
+  // the besiegers' wattle fence across the field, and a burnt gap in it
+  AR.wattle(C, -20, 214, 424, 62, { seed: 5 }); AR.wattle(C, 300, 500, 418, 54, { seed: 9 });
   for (let i = 0; i < 90; i++) { const t = r(), y = 480 + 130 * t, x = r() * 1120, z = 3 + 9 * t * r(); C.raw(`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(z * 1.7)}" ry="${f(z * 0.7)}" fill="${r() < 0.5 ? '#1c120a' : '#9a7048'}" opacity="0.6"/>`); }
   // smoke behind it all, then the upper half going over
   A3.gasMass(C, [smooth([[560, 330], [540, 200], [600, 90], [700, 20], [860, -30], [1010, 20], [1100, 130], [1090, 290], [1000, 400], [800, 420]], true, 0.9)], { body: '#5a4438', shade: '#1a1210', lite: '#ffab5c', seed: 9, tear: 70, thin: 0.36, op: 0.95, ly: 1, lx: 0 });
@@ -27,9 +26,9 @@ module.exports = () => {
   // the kegs: four, in every stage of going off
   A2.tornFire(C, [A.ribD([[560, 516], [640, 512], [760, 516], [880, 512], [960, 518]], [4, 12, 16, 12, 4], 40, 0.3, 6), T(610, 490, -140, 110, 20, 22, 3), T(660, 480, -116, 90, 20, 22, 4), T(900, 484, -46, 110, 20, 22, 5), T(930, 494, -22, 90, 16, -22, 6), T(580, 500, -166, 80, 14, 20, 7)], [], { seed: 8, warp: 44, r: [6, 14, 26], cols: ['#c04c12', '#f09028', '#ffd060', '#fffbe4'], eat: 0.4, glow: 0.8 });
   G1.kegBurst(C, [596, 530], 0.72); G1.kegBurst(C, [752, 548], 0.82); G1.kegBurst(C, [902, 540], 0.76); G1.kegBurst(C, [676, 566], 0.86);
-  G1.staves(C, [770, 420], [[-160, 210, 20, 60], [-150, 336, 70, 52]], [], 13);
-  // splintered beams from the break
-  for (const [x, y, a, l] of [[620, 70, 70, 64], [950, 26, 24, 60]]) { const u = [Math.cos(a * Z.D2), Math.sin(a * Z.D2)], n = [-u[1], u[0]], q = (d, o) => [x + u[0] * d + n[0] * o, y + u[1] * d + n[1] * o]; Z.poly(C, [q(0, -7), q(l, -7), q(l + 16, -3), q(l + 4, 1), q(l + 20, 6), q(l, 7), q(0, 7), q(-14, 3), q(-4, 0), q(-18, -5)], '#8a6438', 3.6); Z.line(C, [q(2, -4), q(l - 4, -4)], 2.4, '#ffdc98', 0.8); }
+  // splinters out of the break, each its own length and shape
+  for (const [x, y, a, l, w, s] of [[486, 236, 66, 74, 13, 3], [566, 352, 24, 92, 15, 5], [596, 246, -34, 46, 8, 7], [530, 306, 100, 34, 7, 9], [452, 318, -12, 28, 6, 12], [908, 64, 38, 40, 8, 15]]) AR.splinter(C, [x, y], a, l, w, { seed: s });
+  for (const [x, y, a, l, w, s] of [[630, 86, 72, 96, 17, 21], [978, 38, 26, 104, 18, 23]]) AR.splinter(C, [x, y], a, l, w, { seed: s });
   // near ground: gabions at the right, the burnt train running back to him
   Z.gabion(C, [1066, 606], 74, 128, { k: 0.7, lx: -1, seed: 5 }); Z.gabion(C, [966, 640], 70, 96, { k: 0.6, lx: -1, seed: 8 });
   const tr = [[650, 572], [572, 566], [500, 574], [430, 572], [380, 590], [330, 604]]; Z.line(C, tr, 15, '#120a06', 0.8, Z.blur(C, 3)); Z.line(C, tr, 6, '#0a0604', 0.95); for (let i = 0; i < 26; i++) { const q = PV.curve(tr, 26)[i]; C.raw(`<circle cx="${f(q[0] + (r() - 0.5) * 10)}" cy="${f(q[1] + (r() - 0.5) * 6)}" r="${f(1.4 + r() * 2.2)}" fill="${i < 12 ? '#ff9a3c' : '#7a6a5c'}"/>`); }

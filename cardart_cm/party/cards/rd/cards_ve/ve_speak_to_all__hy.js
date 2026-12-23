@@ -8,7 +8,7 @@ module.exports = () => { const C = hy.card('ve_speak_to_all', { land: [560, 200]
   F9.pew(C, c, -3.3, 2.9, 5.7); foe(2, 212, 4.4, 1, { arm: 'up' }); foe(4, 484, 4.5, 1, { arm: 'sword' });
   foe(3, 342, 3.6, 1, { arm: 'sword' }); 
   F9.pulpit(C, pc, R0, ph, 'back', { foot: 690 });
-  const lt = { dx: 4, rim: '#f8e4b8' }, R = M.monk(C, { torso: 30, head: 0 }, { at: [866, 268], scale: sc, mirror: true, lit: lt, legs: null }, { n: { to: [768, 246], grip: 10, bend: 1, drop: 30 }, f: { to: [738, 224], grip: 10, bend: 1, drop: 26 } });
+  const lt = { dx: 4, rim: '#f8e4b8' }, R = M.monk(C, { torso: 30, head: 0 }, { at: [866, 268], scale: sc, mirror: true, lit: lt, legs: null }, { n: { to: [768, 246], grip: 10, bend: 1, drop: 30 }, f: { to: [744, 233], grip: 10, bend: 1, drop: 26 } });
   C6.inked(C, () => R.draw(), { k: 1.14 }); F9.pulpit(C, pc, R0, ph, 'front'); C6.inked(C, () => R.top('n', ['hand']), { k: 1.14 });
   foe(1, 68, 3.2, 1, { arm: 'up' }); foe(5, 624, 3.5, 1, {});
   // one breath, then five ways

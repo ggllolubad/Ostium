@@ -3,3 +3,7 @@
 - The rig's hand_f is an OPEN RING with a dark hole: hide it always. Rod, neck, handle, cord coming across: HR.fingersOver at the thing's upper edge, pointing across it (deg = the thing's direction + 90), the forearm vanishing behind it. Thing in line with the arm or cloth: HU.farFist over it. Free hand: HU.palm6.
 - parts_hx6.overTop is pale now (it was a brown mitten).
 - strand (drawn-out strength: long smooth curves, all bowed the same way; bowed apart they close into a ring), cupSpilt (fallen cup, pool, curds), palmCut + bloodDrops + palmPool, lyingHead (calm rounded profile with a pale rim: use instead of parts_hxs.lyingHead).
+- fit (parts_hxv): U.fit for her with the far hand SHUT; use it instead of U.fit on every new card. Last argument { back: 22..32 } when a rod, rope or post runs through the far fist (then R.top(['hand_f']) after the rod), { hid: true } when the far arm lies behind her.
+- Open hand on a bare forearm: parts_el6.hand6 with { fade: true } (HU.palm6 has it on): the wrist end melts into the arm, no seam. Give the hand the arm's own tone (on bareArm '#b89c80') and bareArm end: 8 to 9.5, so that the arm is no wider than the hand.
+- Blood runs DOWN an arm: wound highest, elbow lower, wrist lower still, before any run is drawn. Thin and uneven; a drop only where one falls.
+- foeSleeve (parts_hxv): a foe's raised arm as one tapering cloth shape. A3.gloveHand = the Duelist's own open hand (gloveOpen is a foe's hand).

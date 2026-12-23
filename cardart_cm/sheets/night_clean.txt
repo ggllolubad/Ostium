@@ -243,3 +243,15 @@ al:al_hippocras
 al:al_alembic
 el:el_conflux@water
 al:al_draw_the_venom
+el:el_second_spark@frost
+el:el_second_spark@void
+el:el_ring_turn@toxin
+el:el_quickened_hand@void
+el:el_quickened_hand@frost
+hx:return_to_sender
+hx:twofold_curse
+hx:take_their_wounds
+hx:sour_milk
+hx:tithe_of_blood
+hx:borrowed_strength
+hx:mirror_skin

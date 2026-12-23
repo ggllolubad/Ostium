@@ -247,3 +247,10 @@ party/cards/rd/parts_pv.js (`A`) unless another file is named. The previous long
 - A book: Z.book3 turned to him on a palm (hand 'under'), quill in 'pinch', the feather's top below his chin.
 - Bow drawn far past the nut (deep_draw): G.bow { nutAt: 1.62, draw: 1.36 } and your own nut and rack in front. A lashed red pad = a roast: green.
 - PLACES used: jettyDown (deep_draw), tiltyard (cranequin_drill), oakHide (patient_hunter), quarry (siege_quarrel), joinerShop (steady_the_stock).
+
+## 19. Repairs after m87, 2026-12-23: parts_pvt.js (T9)
+- FIRE: `T9.fire(C, edge, H, { n, seed, lean, prof, w, char, ember, loose, clip })`: grows out of a line (hem, roof, log, straw) given left to right; its foot IS the line, nothing hangs under it. On a steep page edge: clip: false, drawn BEFORE the page so that its roots are hidden. Tall fires: w about H / 4, or it stands in spikes; loose: 0 for tall ones (big licks read as drops). S.onFire has the hanging fringe: use this instead.
+- `T9.stack` (burning pyre of crossed logs), `wetHem`, `flake` (burnt paper), `ashSheet` / `ashPile` (ash on the wind; the sheet over a foe at op 0.4, bodyOp 0.12, or he turns see-through), `runs` (water starting as a hair), `burst` (water out of a blow; clusters, never evenly round: a flower), `brim` (water in a tipped pail's mouth: pail, brim, throw, then the fist),
+  `splash` (rain on the ground), `cord` (a cord that crosses itself, uncut), `neckHand` (hand round a glass neck, wrist first), `pointHand` (G.man has no 'point': hand 'none', then this in `after`), `ring` (chalk), `mane`.
+- Requiring parts_pvt cures PV.bolt's loose white line beside a broad head (parts_pv.js: light at -hw * 0.82, outside the blade).
+- Patched places without background scraps: rain() (moor road), gate() (bridgehead), heath(), hedged() (riverFord), ruin() (burntHouse), openWater() (marsh). PLACE used: postRoad (called_shot).

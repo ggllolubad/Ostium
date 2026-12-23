@@ -1,0 +1,8 @@
+# Alchemist, builder AR: parts_alr.js (2026-12-23, night), repairs of al_repairs4 and m78 / m88
+1. `chamber(C, {...})`: a plain room by options (wall stone | brick | plaster | planks, floor, beams, wins: square | lancet | round, `view` paints what is seen in them); returns the cam. `jars` = A.shelf at a depth. Window glass under 1 m wide reads best.
+2. Rooms given, do NOT use again: manor kitchen with hearth (tasting_spoon), still-house cellar (alembic), plank store (restock), stone hall in snow (round_of_tonic), shut-up plague room (beak_mask), tower room with stars (quintessence), brick laboratory with moon (great_work), stoke-hole (feed_the_furnace). Borrowed: wineCellar (hippocras), underCart (second_dose), caskCellar (herb_bag), wetStreet (rat_swarm).
+3. Things: cauldron + brewTop (one surface with rings), flaskL (long neck for a fist), bezoarCage, cord, barkTube (plates round a limb), standSack, limpSack + limeFall, matchPole, ragTorch, bookAway (book seen from outside), bandOn, pressCloth, splinter, wattle, towerBroken, thinFall (water / burning oil), voidHole, tongFlask (one jaw behind the neck, one before), grimace.
+4. PV.cloak's `outline` is a list of points, not a path: PL() it before using it in a clipPath, or the clip is empty and nothing shows.
+5. R.put({ arms }) has no glow: draw the man first, then what he touches, then his arms: no pale fog over the thing.
+6. A raw colour in a rig that reads wrong (Bulwark's navy strap '#0c0a10'): replace it in C.raw for the card.
+7. Lime, powder: the broad fall goes BEHIND the foe, only its last stretch in front; else he turns to glass.

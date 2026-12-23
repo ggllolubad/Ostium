@@ -6,8 +6,8 @@ module.exports = () => { const C = hy.card('ve_rule_line', { land: [560, 350] })
   H.fireLine(C, a, b, 40, 'line');
   const foe = (x, h, face, seed, o) => { V.shade(C, x, 354, 80, 10, 0.6); return B.foe(C, [x, 352], h, face, Object.assign({ L: [560, 420], lit, eyes: 'wide', seed, far: null, glow: 0.4 }, o)); };
   const F1 = foe(566, 330, -1, 5, { bend: [-6, 0, 12, 22, 28], head: -6 }); C6.foeSword(C, F1, F1.sh(-1), [660, 196], [676, 118], -84, 108, 9); V.foeArm(C, F1, F1.sh(1), [508, 200], [452, 168], { open: true }, 0.54);
-  const F2 = foe(790, 322, -1, 8, { bend: [-6, 0, 14, 26, 36], head: -8 }); V.axe(C, F2, F2.sh(-1), [888, 206], [906, 128], -64, 60, 56, -1, 44, 11); V.foeArm(C, F2, F2.sh(1), [728, 214], [694, 276], { open: true }, 0.54);
-  const F3 = foe(1012, 334, -1, 11, { bend: [-6, 0, 12, 20, 24], head: 6 }); C6.foeSword(C, F3, F3.sh(-1), [1090, 214], [1084, 132], -98, 118, 9); V.foeArm(C, F3, F3.sh(1), [956, 216], [928, 284], { open: true }, 0.54);
+  const F2 = foe(770, 322, -1, 8, { bend: [-6, 0, 14, 26, 36], head: -8 }); V.axe(C, F2, F2.sh(-1), [880, 214], [896, 142], -68, 60, 52, -1, 44, 11); V.foeArm(C, F2, F2.sh(1), [708, 214], [674, 276], { open: true }, 0.54);
+  const F3 = foe(984, 334, -1, 11, { bend: [-6, 0, 6, 8, 4], head: 6 }); C6.foeSword(C, F3, F3.sh(-1), [1068, 218], [1086, 136], -84, 116, 9); V.foeArm(C, F3, F3.sh(1), [926, 214], [896, 280], { open: true }, 0.54);
   B.noWash(C, () => H.fireLine(C, a, b, 62, 'flames'), 60, 0.4);
   H.straightEdge(C, [60, 394], [1010, 394], 32);
   const lt = { dx: 5, rim: '#ffcf90' }, gp = [398, 322], R = M.monk(C, { torso: 24, head: 6 }, { at: [214, 462], scale: 0.86, lit: lt, legs: { n: { a: [84, 604], k: [214, 596] }, f: { a: [346, 602] } } }, { f: { to: [470, 402], flat: true, flip: true, point: 6, cup: 0.1, bend: 1, drop: 30, len: 1.16 }, n: { to: gp, grip: 236, bend: 1, drop: 34 } });

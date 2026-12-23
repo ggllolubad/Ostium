@@ -13,6 +13,7 @@ module.exports = (course = 'fire') => {
   const a = T.lip(T.th), b = T.lip(T.d - T.th), fl = { water: 46, toxin: 50, void: 50 }[course];
   solid(C, F, () => { if (fl) { const o = [T.Q(0.62, T.h, 0.34), T.Q(0.2, T.h + 0.08, 0.32), [(a[0] + b[0]) / 2 + 22, (a[1] + b[1]) / 2 - 6], [h[0] - 14, h[1] - 84], [h[0] - 12, h[1] + 30]]; E9.flux(C, course, o, fl, { seed: 6, w0: 0.45, end: 0.86, drops: 26, down: 0.5 }); }
     else if (course === 'frost') { P7f(C, [a[0] + 14, (a[1] + b[1]) / 2], [h[0] + 2, h[1] - 84], h); }
+    else if (course === 'fire') for (const [dx, w, sd, e] of [[-34, 26, 9, 44], [-8, 34, 6, 20]]) E9.flame9(C, [T.Q(0.5, T.h, 0.34), T.Q(0.14, T.h + 0.08, 0.32), [(a[0] + b[0]) / 2 + 26 + dx * 0.4, (a[1] + b[1]) / 2 - 4], [h[0] - 14 + dx, h[1] - 86], [h[0] - 12 + dx, h[1] + e]], w, { seed: sd, w0: 0.5, end: 0.7, licks: 13 });
     else X.pour8(C, course, [b, [b[0] + 44, b[1] + 4], [h[0] + 36, h[1] - 50], [h[0] + 50, h[1] + 6]], [a, [a[0] + 10, a[1] + 30], [h[0] - 60, h[1] + 4], [h[0] - 48, h[1] + 66]], { k: 0.62, seed: 6, soft: 0.02 }); });
   if (course !== 'void' && course !== 'toxin') X.tops8(C, course, [[T.Q(0.5, T.h, 0.34), 40], [T.Q(0.3, T.h, 0.4), 46], [T.Q(0.08, T.h, 0.36), 44], [T.Q(0.36, T.h, 0.16), 34], [T.Q(0.12, T.h, 0.12), 40]].map(([p, z]) => [...p, z]), { seed: 5 }); T.front();
   if (course === 'lightning') for (const [i, w] of [[0, 17], [1, 11]]) E9.bolt9(C, [T.Q(0.5 - i * 0.2, T.h, 0.3), T.Q(0.05, T.h + 0.06, 0.3), [h[0] + 14 - i * 40, h[1] - 90], [h[0] - i * 16, h[1]]], w, { seed: 5 + i, n: 3 });

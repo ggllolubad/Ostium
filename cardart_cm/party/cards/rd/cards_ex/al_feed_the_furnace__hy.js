@@ -44,7 +44,7 @@ module.exports = () => {
   // ---- the leaf of recipes, placed from the door: its far end well into the opening at the height of the coals
   const far = [dl + Fu.hw * 0.7, sy - 34], Lf0 = 108, ang = 6 * Math.PI / 180, u = [Math.cos(ang), Math.sin(ang)], nn = [-u[1], u[0]], near = [far[0] - u[0] * Lf0, far[1] - u[1] * Lf0], grip = [near[0] + u[0] * 12, near[1] + u[1] * 12];
   // ---- him: bent to the door, knees bent, the near fist solved onto the leaf's near end; far arm out of sight
-  const pose = { torso: 46, head: -26, thigh_n: -44, shin_n: 58, thigh_f: 6, shin_f: 30 }, fn = [grip[0], grip[1]], o = { at: [0, 0], scale: 0.96, hide: ['flask', 'apron'], fore: [1, 1.3], lit: { dx: 7, dy: 4, rim: '#ffb868' } }, R0 = M4.man(C, pose, o, {}), sh0 = [R0.P('torso', R0.h.J.upperarm_n.pivot)[0], 0]; o.at = [fn[0] - 172 - sh0[0], yF - 20 - Math.max(R0.J('foot_n')[1], R0.J('foot_f')[1])];
+  const pose = { torso: 46, head: -26, thigh_n: -50, shin_n: 60, thigh_f: 26, shin_f: 22 }, fn = [grip[0], grip[1]], o = { at: [0, 0], scale: 0.96, hide: ['flask', 'apron'], fore: [1, 1.3], lit: { dx: 7, dy: 4, rim: '#ffb868' } }, R0 = M4.man(C, pose, o, {}), sh0 = [R0.P('torso', R0.h.J.upperarm_n.pivot)[0], 0]; o.at = [fn[0] - 172 - sh0[0], yF - 20 - Math.max(R0.J('foot_n')[1], R0.J('foot_f')[1])];
   // the leaf runs from its far end in the door to the fist that actually holds it (the solved fist, a few px past it)
   { const v = X.norm([far[0] - fn[0], far[1] - fn[1]]); u[0] = v[0]; u[1] = v[1]; nn[0] = -v[1]; nn[1] = v[0]; near[0] = fn[0] - v[0] * 14; near[1] = fn[1] - v[1] * 14; }
   const Lf2 = Math.hypot(far[0] - near[0], far[1] - near[1]);

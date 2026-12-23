@@ -22,6 +22,6 @@ module.exports = () => { const C = hy.card('ve_whole_conjunction', { land: [700,
   H.orrery(C, s, balls, ring, fy, 'front');
   const up = [254, 262], h = [130, 268]; H.crank(C, [272, 424], up, h);
   const R = M.monk(C, { torso: 12, head: 0 }, { at: [96, 356], scale: 0.78, lit: { dx: -4, rim: '#e0b878' }, legs: { n: { a: [36, 566] }, f: { a: [166, 566] } } }, { n: { to: [160, 266], grip: 180, bend: 1, drop: 34 }, f: { to: [222, 263], grip: 180, bend: 1, drop: 34 } });
-  V.shade(C, 100, 588, 120, 12, 0.6); C6.inked(C, () => R.draw(), { k: 1.14 });
-  H.crank(C, [272, 424], up, h); C6.inked(C, () => { R.top('f', ['hand']); R.top('n', ['hand']); }, { k: 1.14 });
+  V.shade(C, 100, 588, 120, 12, 0.6); H.crisp(C, () => R.draw(), { k: 1.14 });
+  H.crank(C, [272, 424], up, h); H.crisp(C, () => { R.top('f', ['hand']); R.top('n', ['hand']); }, { k: 1.14 });
   return C.svg(); };

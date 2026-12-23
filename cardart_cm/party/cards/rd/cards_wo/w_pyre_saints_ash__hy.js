@@ -8,7 +8,7 @@ module.exports = () => { const C = hy.card('w_pyre_saints_ash', { land: [560, 33
   const fist = [688, 240], o = { at: [824, 352], scale: 0.9, mirror: true, rot: 2, hide: ['rapier', 'dagger', 'cape'] }, R = U.fit(C, 'duelist', { torso: -6, head: 2, sash: 10 }, o, { n: fist, f: [946, 318], feet: { n: [744, 580], f: [920, 584] } });
   U.feetShadow(C, [744, 920], 604); J.blackFire(C, [[610, 520], [720, 556], [850, 536]], 230, { seed: 5, glow: 0.7, n: 16, fat: 0.8 });
   K.lit(C, () => R.draw(), { dx: -6, dy: 4, rim: lit, solid: 1 });
-  const sh = R.J('upperarm_n'), top = PV.curve([[656, 244], [676, 228], [724, 214], [776, sh[1] - 8], [812, sh[1] - 18], [836, sh[1] + 2]], 60), hem = PV.curve([[596, 512], [636, 542], [698, 552], [760, 542], [812, 550], [842, 528]], 60), at = (q, u) => { const x = u * 60, i = Math.min(59, Math.floor(x)); return G.lerp(q[i], q[i + 1], x - i); }, r = PV.rng11(5), nz = Array.from({ length: 40 }, () => r());
+  const sh = R.J('upperarm_n'), top = PV.curve([[684, 240], [700, 224], [730, 212], [776, sh[1] - 8], [812, sh[1] - 18], [836, sh[1] + 2]], 60), hem = PV.curve([[596, 512], [636, 542], [698, 552], [760, 542], [812, 550], [842, 528]], 60), at = (q, u) => { const x = u * 60, i = Math.min(59, Math.floor(x)); return G.lerp(q[i], q[i + 1], x - i); }, r = PV.rng11(5), nz = Array.from({ length: 40 }, () => r());
   const edge = u => { const x = u * 16, i = Math.floor(x), e = x - i, h = e * e * (3 - 2 * e); return 0.5 + 0.1 * ((nz[i] + (nz[i + 1] - nz[i]) * h) - 0.5) * 2 + 0.05 * Math.sin(u * 7); }, ASH = ['#2c2a30', '#54525c', '#7a7882', '#9c9aa4', '#bebcc6'], CL = ['#0c0708', '#2a1618', '#4c2826', '#74403a', '#a46a5c'];
   const Q = (u, v) => { const t = at(top, u), h = at(hem, u), g = Math.pow(v, 0.94); return [t[0] + (h[0] - t[0]) * g, t[1] + (h[1] - t[1]) * g + 7 * v * Math.sin(u * 23)]; };
   const char = ['#040304', '#0a080a', '#141014', '#221a22', '#382c38'];
@@ -16,7 +16,8 @@ module.exports = () => { const C = hy.card('w_pyre_saints_ash', { land: [560, 33
   // the ash lies on it in grains, thick at the top, a few still sliding down over the burnt cloth; under it the flame
   { let s1 = '', s2 = ''; for (let i = 0; i < 2600; i++) { const u = r(), v = r() * (edge(u) + 0.12 * r()), p = Q(u, v), z = 0.5 + r() * r() * 1.7, d = `M${K.f(p[0] - z)},${K.f(p[1])}l${K.f(z)},${K.f(-z)}l${K.f(z)},${K.f(z * 0.7)}l${K.f(-z)},${K.f(z)}Z`; if (r() < 0.55) s1 += d; else s2 += d; } C.raw(`<path d="${s1}" fill="#dcd8e4" opacity="0.75"/><path d="${s2}" fill="#46444e" opacity="0.8"/>`); }
   J.blackFire(C, [Q(0, 0.92), Q(0.25, 0.95), Q(0.5, 0.93), Q(0.75, 0.95), Q(1, 0.93)], 176, { seed: 21, glow: 0.35, n: 22, fat: 0.62, env: t => 0.75 + 0.35 * Math.sin(t * 9) });
-  R.top(['hand_n']);
+  C.raw(`<path d="M${fist[0] + 26},${fist[1] + 14}Q${fist[0] + 80},${fist[1] + 22} ${sh[0] - 26},${sh[1] + 40}" stroke="#1c1a22" stroke-width="13" fill="none" opacity="0.5" ${G.blur(C, 5)}/><path d="M${fist[0] + 22},${fist[1] + 12}Q${fist[0] + 70},${fist[1] + 22} ${sh[0] - 50},${sh[1] + 42}" stroke="#16141a" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>`);
+  G.tuft(C, [fist[0] - 14, fist[1] + 4], 172, 0.9, { col: '#8c8a94', dark: '#2c2a30', lite: '#dcdae4' }); R.top(['hand_n']);
   // the Vessel and the vial
   const w = [612, 112], va = 40, v = VE.monk(C, { torso: 7, head: 12 }, { at: [438, 332], scale: 0.87, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: [548, 326], bend: 1, open: true, view: 'back', point: -20 }, f: { to: w, bend: 1, grip: va, view: 'palm' } });
   G.shade(C, 438, 604, 130, 12, 0.6); const m = [w[0] + Math.cos(va * G.D2) * 54, w[1] + Math.sin(va * G.D2) * 54]; v.draw({ near: false });
