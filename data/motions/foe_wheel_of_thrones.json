@@ -176,5 +176,70 @@
   "The Hub Eye Opens": "eye",
   "The Eyes Roll Past": "eye"
  },
- "sway": 0.0
+ "sway": 0.0,
+ "death": {
+  "dur": 2.0,
+  "keys": [
+   {
+    "t": 0,
+    "e": "lin"
+   },
+   {
+    "t": 0.2,
+    "e": "io",
+    "b": {
+     "wheel": 2.5,
+     "inner": -4
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "io",
+    "b": {
+     "wheel": -4,
+     "inner": 6,
+     "traces": 4
+    },
+    "s": {
+     "wheel": [
+      10,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "in",
+    "b": {
+     "wheel": -9,
+     "inner": 13,
+     "traces": 9
+    },
+    "s": {
+     "wheel": [
+      26,
+      2
+     ]
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "out",
+    "b": {
+     "wheel": -8,
+     "inner": 12,
+     "traces": 8
+    },
+    "s": {
+     "wheel": [
+      24,
+      2
+     ]
+    }
+   }
+  ],
+  "hold": true,
+  "still": 1.0
+ },
+ "floor_props": false
 }

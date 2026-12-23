@@ -107,7 +107,7 @@ function weigher() {
     gild(bw, [{ c: [P0[0], y - 20], rx: rx * 1.08, ry: 112, h: 78 }, ...Array.from({ length: 26 }, (_, i) => ({ c: [P0[0] - 132 + (i % 9) * 33 + (i > 8 ? 14 : 0), y + 34 + Math.floor(i / 9) * 17], rx: 15, ry: 9, h: 5, add: true, k: -1 }))], ash ? GOLD : dk(GOLD, 0.08), { ih: 5, wear: 6, fine: 8, wk: 1.7, o: { step: 3, hatch: 11 }, strike: [[[P0[0] + (ash ? -70 : 60), y + 28], 1.3, 70, 18, 2]] });
     const rim = bo.map(p => p.slice(0, 2)); f.line(rim, 13, INK); f.line(rim, 8, GOLD[1]); f.line(rim.map(p => add(p, [0, -2.4])), 2.6, GOLD[0]); 
     for (const m of [-1, 1]) K.ring([P0[0] + m * (rx - 8), y - 1], [9, 10], 6, T.iron, { a0: 1.57, wear: 0, fine: 0 });
-    if (ash) for (const [x, h] of [[-118, 150], [104, 90]]) { const p = [P0[0] + x, y + 20]; f.line([p, add(p, [3, h * 0.5]), add(p, [0, h])], 2.4, '#a39ea3', { op: 0.55, dash: '7 9' }); for (let i = 0; i < 7; i++) f.flat(ell(add(p, [K.R(-5, 5), K.R(10, h)]), 2, 2.6, 0, 5), '#b9b4b8', { op: 0.7 }); } };
+    if (ash) for (const [x, h] of [[-118, 46], [104, 30]]) { const p = [P0[0] + x, y + 20]; f.line([p, add(p, [3, h * 0.5]), add(p, [0, h])], 2.4, '#a39ea3', { op: 0.55, dash: '7 9' }); for (let i = 0; i < 7; i++) f.flat(ell(add(p, [K.R(-5, 5), K.R(10, h)]), 2, 2.6, 0, 5), '#b9b4b8', { op: 0.7 }); } };
   pan('_f', RF_, PF, false); pan('_n', RN, [PN[0], PN[1] + 0], true);
 
   f.bone('root'); f.flat([[620, 1872], [780, 1858], [1040, 1858], [1210, 1872], [1040, 1888], [780, 1888]], '#0f0c18', { op: 0.42 });

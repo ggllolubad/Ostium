@@ -1,5 +1,5 @@
 {
- "base": "foe_beast",
+ "base": "foe_beast_rooted",
  "roar": {
   "dur": 1.1,
   "keys": [
@@ -163,5 +163,73 @@
   "Where the Eagle Was": "lunge",
   "Wings Full of Eyes": "wings",
   "Three Voids": "voids"
+ },
+ "floor_props": false,
+ "death": {
+  "dur": 1.8,
+  "keys": [
+   {
+    "t": 0,
+    "e": "lin"
+   },
+   {
+    "t": 0.2,
+    "e": "snap",
+    "b": {
+     "neck": -12,
+     "head": -8,
+     "jaw": 26,
+     "halo": -14,
+     "wing_n_1": -8,
+     "wing_n_2": -4,
+     "wing_f_1": -6.4,
+     "wing_f_2": -3.2
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "io",
+    "b": {
+     "neck": 10,
+     "head": 10,
+     "jaw": 12,
+     "beak": -16,
+     "halo": 10,
+     "wing_n_1": 8,
+     "wing_n_2": 8,
+     "wing_f_1": 6.4,
+     "wing_f_2": 6.4
+    },
+    "s": {
+     "halo": [
+      0,
+      30
+     ]
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "in",
+    "b": {
+     "neck": 20,
+     "head": 17,
+     "jaw": 6,
+     "beak": -30,
+     "halo": 24,
+     "wing_n_1": 20,
+     "wing_n_2": 16,
+     "wing_f_1": 18,
+     "wing_f_2": 16
+    },
+    "s": {
+     "halo": [
+      -10,
+      80
+     ]
+    }
+   }
+  ],
+  "hold": true,
+  "still": 1.0
  }
 }

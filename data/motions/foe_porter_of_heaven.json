@@ -1,0 +1,64 @@
+{
+ "base": "foe_grip_shield",
+ "death": {
+  "dur": 1.4,
+  "keys": [
+   {
+    "t": 0,
+    "e": "lin"
+   },
+   {
+    "t": 0.2,
+    "e": "snap",
+    "lean": -4,
+    "off": [
+     -10,
+     0
+    ],
+    "pel": [
+     -4,
+     4
+    ],
+    "b": {
+     "torso": -8,
+     "head": -8
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "io",
+    "lean": 1,
+    "pel": [
+     4,
+     12
+    ],
+    "b": {
+     "torso": 18,
+     "head": 14,
+     "forearm_f": 8,
+     "upperarm_n": -6
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "in",
+    "lean": 2,
+    "pel": [
+     7,
+     18
+    ],
+    "sq": 0.95,
+    "b": {
+     "torso": 31,
+     "head": 22,
+     "forearm_f": 14,
+     "upperarm_n": -10,
+     "wing_f_1": -14
+    }
+   }
+  ],
+  "plant": true,
+  "hold": true,
+  "still": 1.0
+ }
+}

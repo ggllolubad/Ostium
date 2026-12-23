@@ -1,4 +1,13 @@
 {
- "base": "foe_grip_polearm",
- "grips": []
+ "base": "foe_grip_twohand",
+ "grips": [
+  {
+   "prop": "pole",
+   "side": "f",
+   "slide": true
+  }
+ ],
+ "dyn": {
+  "cage": "plumb"
+ }
 }
