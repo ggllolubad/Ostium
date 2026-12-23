@@ -28,6 +28,13 @@
 ],
 "parent": "hand_n"
 },
+"call_chain": {
+"pivot": [
+142.8,
+183.6
+],
+"parent": "whistle"
+},
 "axe": {
 "pivot": [
 138.0,
@@ -453,12 +460,12 @@
 "bone": "torso",
 "z": 23,
 "pos": [
-145.8,
+172.2,
 156.0
 ],
 "size": [
-118.0,
-66.67
+92.0,
+105.33
 ]
 },
 {
@@ -527,9 +534,22 @@
 ]
 },
 {
-"name": "29_hand_n",
-"bone": "hand_n",
+"name": "29_call_chain",
+"bone": "call_chain",
 "z": 29,
+"pos": [
+135.0,
+181.2
+],
+"size": [
+10.67,
+40.0
+]
+},
+{
+"name": "30_hand_n",
+"bone": "hand_n",
+"z": 30,
 "pos": [
 145.2,
 145.8
@@ -540,9 +560,9 @@
 ]
 },
 {
-"name": "30_whistle",
+"name": "31_whistle",
 "bone": "whistle",
-"z": 30,
+"z": 31,
 "pos": [
 132.6,
 165.6
@@ -553,9 +573,9 @@
 ]
 },
 {
-"name": "31_forearm_n",
+"name": "32_forearm_n",
 "bone": "forearm_n",
-"z": 31,
+"z": 32,
 "pos": [
 170.4,
 199.2
@@ -566,9 +586,9 @@
 ]
 },
 {
-"name": "32_forearm_f",
+"name": "33_forearm_f",
 "bone": "forearm_f",
-"z": 32,
+"z": 33,
 "pos": [
 116.4,
 283.8
@@ -579,9 +599,9 @@
 ]
 },
 {
-"name": "33_upperarm_n",
+"name": "34_upperarm_n",
 "bone": "upperarm_n",
-"z": 33,
+"z": 34,
 "pos": [
 259.8,
 164.4
@@ -592,9 +612,9 @@
 ]
 },
 {
-"name": "34_foot_n",
+"name": "35_foot_n",
 "bone": "foot_n",
-"z": 34,
+"z": 35,
 "pos": [
 276.6,
 455.4
@@ -605,9 +625,9 @@
 ]
 },
 {
-"name": "35_shin_n",
+"name": "36_shin_n",
 "bone": "shin_n",
-"z": 35,
+"z": 36,
 "pos": [
 252.0,
 411.6
