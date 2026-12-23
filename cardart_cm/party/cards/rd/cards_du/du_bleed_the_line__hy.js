@@ -25,7 +25,7 @@ module.exports = () => {
   const g0 = [752, y(752) - 2], a = 180 - 12.2, o = { at: [894, 392], scale: 0.86, mirror: true, hide: ['rapier', 'dagger'] };
   U.feetShadow(C, [790, 1010], 590); const R = U.fit(C, 'duelist', { torso: 16, head: -8, cape: -34, sash: -10 }, o, { n: g0, f: [992, 318], feet: { n: [812, 556], f: [1008, 560] }, aimN: a });
   K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: '#ffd8a0' });
-  const B = U.rapier(C, g0, a, 262, { k: 1, wet: [0.12, 0.98], lit: '#ffe8c0' }); R.top(['hand_n']);
+  { const h = R.bbox('hand_n'), g1 = [(h[0] + h[2]) / 2, (h[1] + h[3]) / 2 - 1], t = [g0[0] + Math.cos(a * U.D2) * 262, g0[1] + Math.sin(a * U.D2) * 262]; U.rapier(C, g1, U.ang(g1, t), Math.hypot(t[0] - g1[0], t[1] - g1[1]), { k: 1, wet: [0.12, 0.98], lit: '#ffe8c0' }); } R.top(['hand_n']);
   U.rent(C, [[588, y(588) + 7], [636, y(636) + 9], [690, y(690) + 6]], 5, [], { seed: 4, lit, flap: 0 });
   U.runs(C, [[612, y(612) + 12, 26, 3.4], [650, y(650) + 13, 44, 4]]);
   U.drops(C, [560, y(560) + 6], [470, y(470) + 60], 8, { r0: 5, seed: 5 });

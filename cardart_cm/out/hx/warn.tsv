@@ -118,3 +118,12 @@ graveyard_dirt	anatomy: ankle_f turned -56 degrees from rest (allowed -50..50)
 blood_for_blood	tilt 0 outside attack 2..8, clamped
 blood_for_blood	anatomy: ankle_n turned 59 degrees from rest (allowed -50..50)
 rotting_word	tilt 0 outside attack 2..8, clamped
+silver_tongue	head 153,26,308,156 not wholly in the window
+hasten_the_end	tilt 0 outside attack 2..8, clamped
+spill_the_rot	tilt 0 outside attack 2..8, clamped
+glass_splinters	tilt 0 outside attack 2..8, clamped
+drink_deep	tilt 0 outside attack 2..8, clamped
+bear_the_burden	head 401,33,459,107 not wholly in the window
+bear_the_burden	anatomy: ankle_n turned -66 degrees from rest (allowed -50..50)
+bear_the_burden	head 401,33,459,107 not wholly in the window
+bear_the_burden	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)

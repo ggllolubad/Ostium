@@ -11,7 +11,7 @@ module.exports = () => {
   const gas = { body: '#86c028', shade: '#28440a', lite: '#ecffa0', glow: 0.5, seed: 5, tear: 32, thin: 0.42 }; PV.halo(C, [872, 500], 90, 0.5, '#a4e040');
   // the vapour: out of its breast, up behind the glass, over the upper edge of its mouth and down into it
   A3.gasMass(C, [A.ribD([[884, 540], [838, 506], [780, 440], [720, 350], [640, 280], [540, 236], [440, 190], [370, 130]], [4, 24, 32, 28, 34, 28, 26, 24], 70, 0.3, 4), A.ribD([[886, 500], [830, 440], [760, 360], [690, 290], [600, 236], [500, 180]], [2, 14, 18, 20, 18, 16], 60, 0.3, 6), A.ribD([[742, 420], [690, 420], [650, 396], [622, 404]], [10, 13, 8, 2], 30, 0.3, 8)], gas);
-  const R = U.fit(C, 'hexweaver', { torso: -8, head: -46 }, o, { f: gn, n: [392, 510] }); K.lit(C, () => R.draw(), { dx: 7, dy: 3, rim: lit });
+  const R = U.fit(C, 'hexweaver', { torso: -8, head: -46 }, o, { f: gn, n: [392, 510] }); K.lit(C, () => { R.draw(); Z.farSleeve(C, R, 1.9); }, { dx: 7, dy: 3, rim: lit });
   const y0 = low[1] - 40; Z.goblet5(C, rimc, a, k, 'back', { y0 }); Z.goblet5(C, rimc, a, k, 'front');
   A3.gasMass(C, [A.ribD([[430, 150], [372, 112], [316, 126], [282, 168], [296, 214], [330, 236]], [14, 24, 25, 22, 18, 6], 50, 0.3, 9)], gas);
   R.top(['hand_f']);

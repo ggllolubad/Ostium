@@ -48,3 +48,10 @@ al_hurled_pitch	n grip 27 deg off what the wrist can turn
 fl_salts	f falls 33 px short
 fl_draught	n falls 14 px short
 fl_fire	foe height 1000 outside 330..560
+fl_iron	f falls 36 px short
+fl_iron	foe height 690 outside 330..560
+fl_iron	foe height 844 outside 330..560
+fl_iron	foe height 844 outside 330..560
+fl_iron	foe head at 925,51 outside the window
+al_hurled_pitch	f grip 18 deg off what the wrist can turn
+al_hurled_pitch	n grip 27 deg off what the wrist can turn

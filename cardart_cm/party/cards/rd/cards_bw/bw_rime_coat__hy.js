@@ -2,7 +2,7 @@
 // Rime Coat (repair 2026-12-22). A frozen river bank: he stands braced, surcoat and mail frozen into a thick shell of rime hung with icicles -> a foe has struck his
 // flank -> the frost is climbing the blade to its hand and up its sleeve; it cannot let go. Anchor: the shell at his flank, where the blade stops.
 // Layers: river, willows -> him -> whitened -> shell plates, crusts, icicles -> foe -> blade -> frost on it -> foe's arm whitening.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), { hy, f, smooth, INK } = K, { mix, D } = W;
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), F6 = require('../parts_fix6'), { hy, f, smooth, INK } = K, { mix, D } = W;
 module.exports = () => {
   const C = hy.card('bw_rime_coat', { land: [560, 300] }), r = PV.rng11(7), L = [820, 170], lit = '#dcecf4';
   W.willowBank(C);
@@ -20,10 +20,11 @@ module.exports = () => {
   W.crust(C, [HD(-24, -318), HD(10, -334), HD(56, -336), HD(108, -326)], 12, { seed: 2 }); const s = R.sh_n; W.crust(C, [[s[0] - 44, s[1] + 0], [s[0] - 16, s[1] - 30], [s[0] + 22, s[1] - 28], [s[0] + 44, s[1] + 2]], 12, { seed: 4 }); W.crust(C, [[R.el_f[0] - 6, R.el_f[1] - 20], [(R.el_f[0] + R.wr_f[0]) / 2 - 14, (R.el_f[1] + R.wr_f[1]) / 2 - 14], [R.wr_f[0] - 22, R.wr_f[1] - 8]], 7, { seed: 6 });
   for (const [x, y, l, w] of [[s[0] - 30, s[1] + 50, 34, 6], [s[0] - 8, s[1] + 58, 48, 7], [s[0] + 16, s[1] + 56, 28, 5], [R.el_n[0] - 8, R.el_n[1] + 18, 58, 8], [R.el_n[0] + 10, R.el_n[1] + 16, 34, 6], [R.el_f[0], R.el_f[1] + 20, 44, 6]]) W.icicle(C, [x, y], l, w, { seed: x });
   // the foe and its blade
-  const hit = T(104, -40), hand = [738, 392], F = { spine: [[964, 640], [960, 540], [938, 450], [902, 380], [884, 342]], k: 1.06, face: -1, head: 10, L, lit, eyes: 'wide', seed: 5, glow: 0.24, far: { el: [846, 494], wr: [774, 428], hand: 'fist', sh: [886, 430] } }; const M = PV.cloak(C, F);
-  const B = W.sword(C, hand, hit, { w: 11 }), arm = X => PV.sleeve(X, [920, 432], [846, 446], [hand[0] + 24, hand[1] + 4], 1.06, { col: M.col, rim: M.rim, op: 0.85, hand: 'fist', drop: 28, lw: 3.4 });
-  W.ferns(C, [B.P(B.l - 4, 0), B.P(B.l * 0.6, 0), B.P(B.l * 0.3, 0), B.P(36, 0)], 17, { seed: 4, n: 5 }); W.crust(C, [B.P(B.l * 0.96, -11), B.P(B.l * 0.7, -12), B.P(B.l * 0.4, -11), B.P(60, -10)], 7, { seed: 9 }); for (const [x, l] of [[0.86, 34], [0.74, 22], [0.6, 40], [0.46, 20], [0.32, 28]]) W.icicle(C, B.P(B.l * x, 8), l, 5, { seed: x * 90 });
-  arm(C); const ps = A.handPaths(C, arm), id = 'ar' + C.id_(); C.def(`<clipPath id="${id}">${ps.map(d => `<path d="${d}"/>`).join('')}</clipPath>`); C.raw(`<g clip-path="url(#${id})">`); W.ferns(C, [[hand[0] - 24, hand[1] - 2], [hand[0] + 30, hand[1] + 6], [836, 434], [890, 440]], 44, { seed: 6 }); C.raw('</g>');
+  const hit = T(104, -40), hand = [744, 396], M = Y.foe(C, [[964, 640], [960, 540], [938, 450], [902, 380], [884, 342]], 1.06, -1, { head: 10, L, lit, eyes: 'wide', seed: 5, glow: 0.18, rimW: 4 });
+  // the frost has run back along the steel from where it struck: the blade keeps its dark edge and grey core, rime lies on its upper side only, and on the back of the sleeve; the fists on the grip are black
+  const a = Math.atan2(hit[1] - hand[1], hit[0] - hand[0]) * 180 / Math.PI, len = Math.hypot(hit[0] - hand[0], hit[1] - hand[1]), B = F6.FR(hand, a); M.arm([886, 424], [840, 486], B(-46, 0), null); F6.foeSword(C, M, null, null, hand, a, len, 15, { s: 1.0, arm: false }); M.grip(B(-46, 0), a, 0.96);
+  W.crust(C, [B(len * 0.97, 9), B(len * 0.7, 13), B(len * 0.4, 14), B(40, 14)], 7, { seed: 9 }); for (const [x, l] of [[0.86, 34], [0.72, 20], [0.58, 42], [0.42, 22], [0.28, 30]]) W.icicle(C, B(len * x, -12), l, 5.4, { seed: Math.round(x * 90) });
+  M.arm([926, 432], [860, 492], hand, null); M.grip(hand, a, 1.0); W.crust(C, [[772, 398], [800, 414], [832, 434], [858, 448]], 7, { seed: 5 }); W.crust(C, [[728, 382], [742, 372], [758, 378]], 5, { seed: 8 });
   // where the edge stopped: chips of rime, no blood
   for (let i = 0; i < 12; i++) { const a = -0.9 + r() * 1.8, k = 16 + r() * 60, x = hit[0] + Math.cos(a) * k, y = hit[1] + Math.sin(a) * k - 6, z = 3 + r() * 6; C.raw(`<path d="${D([0, 1, 2, 3].map(j => { const b = j * 1.57 + r(); return [x + Math.cos(b) * z, y + Math.sin(b) * z]; }))}" fill="#eefaff" stroke="#24506e" stroke-width="1.8"/>`); }
   return C.svg();
