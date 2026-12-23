@@ -1,8 +1,28 @@
-## 00000. STATE AT 08:00, 23 DEC (read this first)
-- Usage limit stopped every helper at about 05:55; nothing ran until 08:00. Builders cut off in mid-work: lv-bw (m118, m119), lv-bm (m120, m121), lv-du (m122, m123), el-sw (lightning sweep over all el cards), el-za and el-zb (m115, m127), el-zc (m128, then m116), or-z (m125 + or_the_bone_pouch, or_read_the_bones, al_calx, ve_speak_to_all), pv-z (m117), hx-z (m126), ve-z and al-z (m124). Their sources may be half changed: render each card, look, compare with its row. Old sources: sheets/bak_live/<LB LM LD EJ EK EL EM OZ PZ HZ VZ AZ>.
-- Counts (sheets/audit/state.py and the last round of each card): 824 of 1,057 clean in their last round, 800 of them looked at by the director in the present render; 158 with a repair list; 75 not in a round (older finished Alchemist, flask, Pursuivant and a few more: they are rendered with the new heroes in out/, set them as m129 and m130).
-- Next free round number: m129. Bulwark, Billman and Duelist clean cards were looked at 780 px wide (four.py), all others at 1120.
-- Nothing pushed to living-ink.
+## 00000. START HERE (23 Dec, 08:20). This replaces the first message and the NIGHT QUEUE further down.
+Cole moves to a new chat. Rulings, THE BAR and the limits below still hold: nothing to living-ink or main; heroes unchanged; self-harm rule; his yes for imagery changes.
+
+**State:** 1,057 cards. 824 clean in their last blind round, 800 of these looked at by the director in the present render. 158 have a repair list. 75 older finished cards had no round. Lists: `python3 sheets/audit/state.py` (states), `sheets/night_clean.txt`, `sheets/seen.txt` (what the director looked at, by md5), `python3 sheets/final.py` (clean cards still to look at). Renders do not travel with the branch: everything in out/ must be rendered again in a new container.
+
+**Queue**
+1. **Repairs cut off by the usage limit at 05:55.** The sources may be HALF CHANGED: render each card, look, compare with its row, then go on from there or start again from the old source in sheets/bak_live/<folder>. Parts file and folder of each builder:
+   - Bulwark, m118 + m119 (25), also bw_break_the_ice, bw_bleed_for_them: parts_lvb.js, LB. Common cause: his halo lies over his own arms and props.
+   - Billman, m120 + m121 (23), also bm_over_the_shoulder: parts_lvm.js, LM. Front hand lost under the shoulder plate, halo haze.
+   - Duelist, m122 + m123 (18), then a search of ALL sources for parts of the old female Duelist (eyes on his sleeve): parts_lvd.js, LD.
+   - Elementalist, m115 (19) + m127 (3): parts_el19.js, EK (chimney_fire to chain_of_ink); parts_el20.js, EL (the rest).
+   - Elementalist, m128 (6), then m116 (12): parts_el21.js, EM.
+   - Elementalist, sweep over all cards for lightning like a stick man, loose frost, sharp signs: parts_el18.js, EJ. It was putting back eight cards that belonged to EK and EL.
+   - Oracle, m125 (8), or_the_bone_pouch, or_read_the_bones; al_calx (wound to the upper arm, self-harm rule); ve_speak_to_all (lightning): parts_orz.js, OZ.
+   - Pursuivant and others, m117 (15): parts_pvz.js, PZ. Hexweaver and World, m126 (13): parts_hxz.js, HZ.
+   - Vessel and afflictions, m124 (ve, aff): parts_vez.js, VZ. Alchemist, m124 (al): parts_alz.js, AZ. aff_baths stays as it is.
+   A folder or parts file that does not exist means that builder had not begun.
+2. **The 75 cards without a round** (state.py names them): render with the new heroes, blind rounds m129 and m130.
+3. **New belt slip of the Elementalist** (dirAC.js line 471): render ALL his cards again, all versions. Review saw only two of the six element versions of most cards: look at the other four.
+4. Blind round for every heavy repair, my full-size look for the rest, `final.py` empty.
+5. Bulwark, Billman and Duelist clean cards were looked at 780 px wide only (four.py): look at 1120.
+6. Before the merge: take over newer figures from sharp-4k, render everything again, last blind look over all 1,057; ship once, on Cole's word.
+
+**How it runs:** next free round m129; `blind.py` (skips pictures that have no render: check its count), reviewer orders `review_night.md`, `file_round.py mNN`, builder brief `brief_night_fix.md`. Two CPU cores: about eight builders is the most that helps. Usage: the night's 12 builders and 4 reviewers at high effort used up the weekly limit; ask Cole how much to spend.
+**Told to Cole on 23 Dec:** Mend the Seals, Tithe of Blood, Calx (self-harm rule), Keelhaul.
 
 # Card-art redraw: start a new chat here (updated 2026-12-22, 23:10)
 
