@@ -1,0 +1,4 @@
+assets/art/rigs_li/talos_sentinel/25_upperarm_n.webp
+assets/art/rigs_li/talos_sentinel/25_upperarm_n.webp.import
+assets/art/rigs_li/talos_sentinel/25_upperarm_n_s.webp
+assets/art/rigs_li/talos_sentinel/25_upperarm_n_s.webp.import
