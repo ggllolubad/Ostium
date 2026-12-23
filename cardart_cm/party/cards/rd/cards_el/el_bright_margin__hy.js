@@ -31,7 +31,7 @@ module.exports = (course = 'fire') => {
   for (const [t, z] of [[o0 + T0 * 0.5, 22], [o0 + T0 * 2.5, 25], [o0 + T0 * 4.45, 28]]) { const p = hx(t); if (course === 'lightning') M.arc(C, [p[0] - z, p[1] + z * 0.3], [p[0] + z, p[1] - z * 0.7], { w: 4, w1: 1.4, s: 0.2, seed: Math.round(t * 90), br: 3, deep: 0, depth: 4 }); else if (course === 'water' || course === 'toxin') V3.drip(C, [p, [p[0] - 1, p[1] + z * 0.7], [p[0] - 2, p[1] + z * 1.5]], 6, rng(Math.round(t * 99)), { col: M.CC[course][0], dp: '#0c2436', lt: '#f4ffff', lw: 2 }); else M.lick(C, course, p, z, { seed: Math.round(t * 50) + 3 }); }
   F.eyes();
   // his finger on the edge of the page
-  const H = E4.handPoint(C, wr1, pg, hk, { course }), Sl = E6.sleeve6(C, m.el_n, wr1, pg, 30 * hk, {}); m.top('n', ['sleeve']); Sl.back(); H.draw(); Sl.front(); m.top('n', ['sleeve']);
+  const H = E4.handPoint(C, wr1, pg, hk, { course }), Sl = E6.sleeve6(C, m.el_n, wr1, pg, 30 * hk, { col: '#6c6455', lite: '#b8ac94' }); m.top('n', ['sleeve']); Sl.back(); H.draw(); Sl.front(); m.top('n', ['sleeve']);
   return C.svg();
 };
 module.exports.courses = true;

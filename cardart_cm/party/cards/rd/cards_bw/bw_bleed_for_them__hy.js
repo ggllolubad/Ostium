@@ -7,12 +7,12 @@ module.exports = () => {
   const C = hy.card('bw_bleed_for_them', { land: [330, 170] }), L = [330, 160];
   W.chapel(C, { L, door: [600, 762, 96], fy: 600 }); PV.halo(C, [330, 150], 300, 0.8, '#ffb860'); W.taper(C, [330, 213], 58, 12);
   const fist = [504, 214], cup = [476, 412];
-  const R = W.him(C, { torso: 20, head: 6 }, { at: [930, 604], scale: 1.52, mirror: true, feet: { f: [1010, 930] }, lit: { dx: -1.6, dy: 1.6, rim: '#8e8672' } }, { n: { to: fist, len: 1.45, bend: 1, grip: -80 }, f: { to: [716, 540], len: 1.5, bend: -1 } });
+  const R = W.him(C, { torso: 20, head: 6 }, { at: [930, 604], scale: 1.52, mirror: true, feet: { f: [1010, 930] }, lit: { dx: -1.6, dy: 1.6, rim: '#8e8672' } }, { n: { to: fist, len: 1.45, bend: 1, grip: -80 }, f: { to: [772, 588], len: 1.35, bend: 1 } });
   const o = { cls: 'duelist', at: [232, 604], scale: 1.42, hide: ['rapier', 'dagger', 'upperarm_f', 'forearm_f', 'hand_f'] }, S = A.fig(C, { torso: -2, head: -26, thigh_n: -84, shin_n: 40, thigh_f: -96, shin_f: 60 }, o, { n: [cup[0] + 2, cup[1] + 78] });
   C.raw(`<ellipse cx="120" cy="420" rx="120" ry="230" fill="#000" opacity="0.4" filter="url(#soft)"/>`);
   K.lit(C, () => S.draw()); R.draw();
   // the low dark between the two of them: no lit wall in the small gaps of arms, thigh and cup
-  C.raw('<ellipse cx="640" cy="540" rx="230" ry="104" fill="#1c130b" opacity="0.96" filter="url(#soft)"/><ellipse cx="372" cy="490" rx="112" ry="62" fill="#1c130b" opacity="0.97" filter="url(#soft)"/>');
+  C.raw('<ellipse cx="650" cy="590" rx="200" ry="74" fill="#1c130b" opacity="0.72" filter="url(#soft)"/><ellipse cx="372" cy="490" rx="112" ry="62" fill="#1c130b" opacity="0.97" filter="url(#soft)"/>');
   F5.noGlow(C, () => { R.draw(); K.lit(C, () => S.draw()); F9.clipX(C, 476, 1200, () => K.lit(C, () => S.draw(), { dx: 0, dy: 0 })); });   // both glows lie behind both men
   // his wound: a linen binding round the ribs, soaked through
   const tp = S.pts('torso'), tid = 'tw' + C.id_(), mid = [tp.reduce((a, q) => a + q[0], 0) / tp.length, tp.reduce((a, q) => a + q[1], 0) / tp.length]; C.def(`<clipPath id="${tid}"><path d="${W.D(A.hull(tp))}"/></clipPath>`);
@@ -24,6 +24,8 @@ module.exports = () => {
   C.raw(`<ellipse cx="${cup[0]}" cy="${cup[1] - 46}" rx="53" ry="11" fill="#7a1216" stroke="#24060a" stroke-width="2"/><path d="M${cup[0] - 30},${cup[1] - 44}q30,9 62,-1" stroke="#ff8a78" stroke-width="2.4" fill="none" opacity="0.8"/><ellipse cx="${cup[0] + 2}" cy="${cup[1] - 46}" rx="15" ry="4" fill="none" stroke="#ffb0a0" stroke-width="2"/>`);
   F6.bowlFingers(C, [cup[0] + 62, cup[1] - 8], 1.42);
   F6.over(C, S, ['upperarm_n', 'forearm_n', 'hand_n']);
-  F8.bloodThread(C, [fist[0] - 27, fist[1] + 26], cup[1] - 50, 15, { seed: 4 }); for (const [x, y, l] of [[-42, 12, 15], [-34, 20, 12], [-17, 26, 14]]) require('../parts_x1').line(C, [[fist[0] + x, fist[1] + y - 8], [fist[0] + x + 1, fist[1] + y + l * 0.5]], 5, '#a81c14');
+  // a blade has split the plate on the back of his gauntlet: the blood wells there, runs round under the fist and falls
+  F9.gauntletGash(C, [fist[0] + 10, fist[1] - 14], -28, 1.05); require('../parts_al').runTo(C, [[fist[0] + 2, fist[1] - 8], [fist[0] - 10, fist[1] + 8], [fist[0] - 24, fist[1] + 26]], 4, 5.5, { col: '#a01a16', rim: '#2a0404', lite: '#f08070', lw: 1.8 });
+  F8.bloodThread(C, [fist[0] - 27, fist[1] + 26], cup[1] - 50, 15, { seed: 4 });
   return C.svg();
 };

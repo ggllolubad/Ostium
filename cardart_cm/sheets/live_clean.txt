@@ -27,3 +27,10 @@ pv_bodkin
 pv_hold_steady
 pv_aspergill
 pv_snap_shot
+bm_the_schiltron
+al_sour_wick
+al_flash_pan
+du_deep_cut
+du_catch_the_rhythm
+du_open_the_vein
+bm_mend_the_haft

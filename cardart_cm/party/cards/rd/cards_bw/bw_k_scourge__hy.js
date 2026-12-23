@@ -1,16 +1,14 @@
 'use strict';
-// Scourge (batch bw-b2, 2026-12-22; restaged 2026-12-22 under the owner's rule that a hero never harms himself). A small bare chapel by day. A foe has come up behind him and swung a five-tailed scourge across his plated back and shoulder ->
-// the iron knots have bitten: blood runs from the joints of the plate -> but the tails are caught on the thorns that stand on his armour, pulled tight as bowstrings, and the foe's arm is stopped short. He stands and takes it, head up, mace low.
-// Anchor: the taut tails between the foe's fist and the thorns. Layers: chapel -> foe -> him -> thorns -> tails, knots, blood -> handle, foe's fist.
-const K = require('../r2kit'), F9 = require('../parts_fix9'), F5 = require('../parts_fix5'), A = require('../parts_al'), A5 = require('../parts_al5'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), P2 = require('../r2parts'), B4 = require('../parts_bw4'), { hy, f, smooth, INK } = K;
+// Scourge (third staging, 2026-12-22, sheets/bw_scourge.md). A guard yard. The foe has swung a five-tailed scourge at him from in front -> he has met it with his raised forearm: the thongs are caught fast on the iron thorns of his forearm and shoulder plate -> he wrenches the arm back,
+// the thongs go taut and the handle flies out of the foe's open hand. The thorns are the subject; one drop where a knot got through. Mace low in the other hand.
+// Anchor: his thorned forearm. Layers: yard -> foe -> him -> forearm, thorns -> thongs, handle -> foe's hand.
+const K = require('../r2kit'), F9 = require('../parts_fix9'), W = require('../parts_bw'), Y = require('../parts_x2'), D8 = require('../parts_du8'), A = require('../parts_al'), { hy, f } = K;
 module.exports = () => {
-  const C = hy.card('bw_k_scourge', { land: [500, 220] }), lit = '#fff0c8', L = [700, 160]; B4.penitentChapel(C, { win: [482, 34] });
-  const g = [318, 150], M = Y.foe(C, [[150, 690], [154, 540], [160, 390], [170, 268], [180, 212]], 0.84, 1, { L, lit, eyes: 'wide', seed: 6, head: 2, rimW: 4, glow: 0.12 });
-  A5.foeArm(C, M, [172, 300], [268, 300], [g[0], g[1] + 4], 0.9, { hand: null, r: [38, 31, 19] });
-  const R = W.him(C, { torso: 4, head: 4 }, { at: [640, 352], scale: 0.93, feet: { n: [588, 560], f: [706, 556] }, lit: { dx: -6, dy: 5, rim: lit } }, { n: { to: [610, 402], len: 1.35, bend: -1, mace: true, grip: 126, maxBend: 100 }, f: { to: [770, 408], len: 1.35, bend: 1, grip: -60 } }); R.shadow(606); R.draw();
-  const bk = (x, y) => R.P('torso', [R.h.J.pelvis.pivot[0] + x, R.h.J.pelvis.pivot[1] + y]);
-  // the other thorns of his plate, free
-  for (const [x, y, d, l] of [[-8, -238, -84, 54], [14, -214, -52, 46], [-64, -58, 170, 46], [-22, -178, 200, 40]]) W.ironSpike(C, bk(x, y), d, l, 9, { lx: -1, lit });
-  F9.caughtScourge(C, M, g, 24, [bk(-40, -226), bk(-78, -190), bk(-92, -140), bk(-92, -88)], { lit });
+  const C = hy.card('bw_k_scourge', { land: [560, 230] }), lit = '#ffe6b8', L = [520, 90]; D8.guardYard(C);
+  const M = Y.foe(C, [[120, 690], [134, 540], [154, 390], [186, 272], [212, 216]], 0.84, 1, { L, lit, eyes: 'wide', seed: 6, head: 6, rimW: 4, glow: 0.12 });
+  F9.shoulderArm(C, M, [196, 306], [292, 330], [338, 226], 0.88, { a: 24 });
+  const R = W.him(C, { torso: -4, head: -2 }, { at: [832, 356], scale: 0.93, mirror: true, feet: { n: [910, 558], f: [742, 560] }, lit: { dx: 5, dy: 5, rim: lit } }, { n: { to: [598, 206], len: 1.6, bend: 1, grip: -110, maxBend: 100 }, f: { to: [790, 440], len: 1.4, bend: -1, mace: true, grip: 118, maxBend: 100 } }); R.shadow(606); R.draw(); R.top('n');
+  const e = R.el_n, w = R.wr_n, at = (t, o) => { const l = Math.hypot(w[0] - e[0], w[1] - e[1]), u = [(w[0] - e[0]) / l, (w[1] - e[1]) / l]; return [e[0] + (w[0] - e[0]) * t + u[1] * o, e[1] + (w[1] - e[1]) * t - u[0] * o]; }, out = Math.atan2(at(0.5, 1)[1] - at(0.5, 0)[1], at(0.5, 1)[0] - at(0.5, 0)[0]) * 57.3;
+  F9.tornScourge(C, [414, 116], 20, [[at(0.86, -14), -114], [at(0.6, -16), -104], [at(0.34, -18), -94], [at(0.06, -18), -82]], [[R.P('torso', [R.h.J.pelvis.pivot[0] - 4, R.h.J.pelvis.pivot[1] - 236]), -100], [R.P('torso', [R.h.J.pelvis.pivot[0] - 34, R.h.J.pelvis.pivot[1] - 222]), -72]], { lit });
   return C.svg();
 };

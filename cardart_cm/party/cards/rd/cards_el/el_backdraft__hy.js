@@ -6,7 +6,7 @@ module.exports = (course = 'fire') => {
   const C = hy.card('el_backdraft', { land: [640, 320], course }), cl = M.CC[course][3], c = furnaceHall(C, { v: [470, 236], F: 535 }), mb = c.mbox, m0 = [(mb[0] + mb[2]) / 2, (mb[1] + mb[3]) / 2 + 14];
   E5.matter(C, course, A_(c.mouth), mb, { seed: 5 }); M.light(C, course, m0, 330, 0.8);
   const L = [560, 320], base = { lit: cl, L, glow: 0.3, face: -1, eyes: 'wide' };
-  const throwIt = (a, b, o) => course === 'void' ? torrent(C, course, [a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + (o.sag || 0)], b], o.w * 0.72, { seed: o.seed, n: o.w > 100 ? 8 : 5, drops: 12 }) : M.cast(C, course, a, b, o);
+  const throwIt = (a, b, o) => course === 'void' ? torrent(C, course, [a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + (o.sag || 0)], [b[0] + (o.w > 100 ? 150 : 40), b[1] + (o.w > 100 ? 10 : 0)]], o.w * (o.w > 100 ? 0.62 : 0.42), { seed: o.seed, n: o.w > 100 ? 5 : 3, fat: o.w > 100 ? 1.75 : 1.3, drops: 9, w0: 0.6, fray: 0.4 }) : M.cast(C, course, a, b, o);
   const mx = c.mouth[0][0], root = fn => fadeIn(C, [mx + 4, 0], [mx + 92, 0], fn);
   // the blast goes in behind each foe's front edge, so all three stay whole; foe 1 nearest, 2 far, 3 at the right with its axe still in its fist
   const O2 = [[2.5, 3.7], { ...base, bend: [-10, 2, 16, 30, 36], dy: [0, 2, 6, 10, 14], head: -4, seed: 8, near: { sh: [16, -284], el: [-58, -250], wr: [-74, -334], hand: 'open' }, far: { sh: [62, -280], el: [124, -222], wr: [140, -140], hand: 'open' } }];

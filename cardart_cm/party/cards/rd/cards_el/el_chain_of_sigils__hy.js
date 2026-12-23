@@ -1,11 +1,11 @@
 'use strict';
 // Wildfire (EA, 2026-12-22). A reaped hillside in a hard wind. He has let the lit brand fall into the root of a dry hedge -> the course runs along the hedge before the wind, away from us and up the slope, stack by stack and foe by foe:
 // two stacks and two foes have caught, it is just reaching the third. Layers: hill -> stacks, far to near -> hedge -> running course -> foes, far to near -> him -> brand -> straw.
-const { M, E6, V3, hy, foe7, him7, crystals, rift, catchOn, strawStack, rimeStraw, solid, stubbleHill, dryHedge, brand, strawInWind } = require('../parts_el7');
+const { M, E6, V3, hy, foe7, him7, crystals, rift, catchOn, strawStack, fadeIn, rimeStraw, solid, stubbleHill, dryHedge, brand, strawInWind } = require('../parts_el7');
 module.exports = (course = 'fire') => {
   const C = hy.card('el_chain_of_sigils', { land: [640, 420], course }), cl = M.CC[course][3], c = stubbleHill(C), at = (px, z) => (px - 700) * z / 560, P = (px, z) => c.P(at(px, z), 0, z);
   const st = [[905, 8.2, 2.1], [668, 6.5, 2.1], [404, 5.1, 2.0]].map(([x, z, h]) => ({ p: P(x, z), h: h * c.s(z) }));
-  const SK = st.map((q, i) => strawStack(C, q.p[0], q.p[1], q.h, { seed: 5 + i * 3, lx: 1, lean: [0.03, -0.05, 0.07][i], wide: [0.68, 0.6, 0.7][i], burnt: i === 2 && course === 'fire' ? 0.55 : 0 }));
+  const SK = st.map((q, i) => strawStack(C, q.p[0], q.p[1], q.h, { seed: 5 + i * 3, lx: 1, lean: [0.03, -0.05, 0.07][i], wide: [0.68, 0.6, 0.7][i], form: [2, 1, 0][i], burnt: i === 2 && course === 'fire' ? 0.55 : 0 }));
   const L = [[222, 3.4], [420, 4.3], [640, 5.2], [860, 6.3], [1010, 7.0], [1150, 7.6]].map(([x, z]) => [...P(x, z), 0.8 * c.s(z)]); dryHedge(C, L, { seed: 6 });
   // the stacks that have caught
   st.slice(1).forEach((q, i) => { const S = SK[i + 1]; if (course === 'frost') return rimeStraw(C, S, q.h, { seed: 5 + i });
@@ -13,7 +13,7 @@ module.exports = (course = 'fire') => {
     catchOn(C, course, S.o, [q.p[0] + 5, q.p[1] - q.h * 0.46], q.h * 0.36, { seed: 3 + i }); });
   const ft = [[1010, 6.3], [780, 5.25], [530, 4.15]].map(([x, z]) => ({ z, x: at(x, z), p: P(x, z), k: c.s(z) * 1.8 / 490 }));
   const path = [...L.slice(0, 4), [L[4][0] - 30, L[4][1]]].map(q => [q[0], q[1] - 5]);
-  if (course === 'frost') crystals(C, path.map((p, i) => [...p, L[i][2] * 1.05])); else if (course === 'void') rift(C, path.map((p, i) => [...p, L[i][2]])); else M.sweep(C, course, path, { h: 96, w: 40, seed: 6, part: course === 'toxin' ? ft.map(q => [q.p[0], q.p[1], 80 * q.k]) : undefined });
+  if (course === 'frost') crystals(C, path.map((p, i) => [...p, L[i][2] * 1.05])); else if (course === 'void') rift(C, path.map((p, i) => [...p, L[i][2]])); else fadeIn(C, [path[0][0] - 6, 0], [path[0][0] + (course === 'water' ? 90 : 1), 0], () => M.sweep(C, course, path, { h: 96, w: 40, seed: 6, part: course === 'toxin' ? ft.map(q => [q.p[0], q.p[1], 80 * q.k]) : undefined }));
   const base = { lit: cl, glow: 0.3, face: -1, eyes: 'wide' };
   // the third sees it coming; the second reels, axe up; the first is thrown over by it
   const F3 = foe7(C, c, [ft[0].x, ft[0].z], { ...base, L: [860, 420], bend: [0, 4, 10, 20, 26], head: 0, seed: 9, near: { sh: [6, -290], el: [-66, -246], wr: [-84, -328], hand: 'open' }, far: { sh: [44, -286], el: [102, -218], wr: [110, -132], hand: 'open' } });

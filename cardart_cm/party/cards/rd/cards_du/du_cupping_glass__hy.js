@@ -9,7 +9,7 @@ module.exports = () => {
   const wd = { pal: { base: '#4a3828', dark: '#130c08', lite: '#7a6044', edge: '#e0d0a0' }, t: 8, grain: 8 }; PV.fbar(C, [[-20, 8], [1140, 4]], 30, Object.assign({ seed: 4 }, wd)); PV.fbar(C, [[316, -10], [318, 460]], 34, Object.assign({ seed: 9 }, wd));
   A.shelf(C, 900, 1130, 150, { seed: 6, k: 0.95 }); A.shelf(C, 910, 1130, 292, { seed: 11, k: 0.9 }); for (const [x, y, R] of [[412, 96, 44], [512, 82, 34]]) U.basin(C, [x, y], R, 0);
   // him, behind the bench, bent over his work
-  const cup = [716, 318], tp = [812, 372], o = { at: [992, 446], scale: 1.22, mirror: true, hide: ['rapier', 'dagger'] };
+  const cup = [716, 318], tp = [796, 376], o = { at: [992, 446], scale: 1.22, mirror: true, hide: ['rapier', 'dagger'] };
   const R = U.fit(C, 'duelist', { torso: 20, head: 12, cape: -8 }, o, { n: [cup[0] + 1, cup[1] - 108], f: [tp[0], tp[1] + 6], feet: {} }); K.lit(C, () => R.draw(), { dx: 7, dy: 3, rim: '#ffd9a0' });
   W.plankBench(C, 452, 538, { L: [400, 440], lit: '#f0dcae', seed: 5, th: 34 });
   // the foe, face down along the bench: head to the left, robe to the thigh, legs and boots to the right
@@ -22,6 +22,6 @@ module.exports = () => {
   { const m = { rim: '#c8b890' }; F8.taperArm(C, m, [470, 500], [394, 546], [318, 540], [27, 24, 14], { lw: 2.8 }); F8.openPaw(C, [318, 540], [-0.998, -0.06], 0.72, '#c8b890'); }
   // the taper in his far hand, its flame in the mouth of the fourth cup
   const fl = [cup[0] - 2, cup[1] + 46], hf = R.bbox('hand_f'), te = [(hf[0] + hf[2]) / 2, (hf[1] + hf[3]) / 2 - 6]; F9.seatedTaper(C, [te[0] + 22, te[1] + 12], [fl[0] + 12, fl[1] + 20], 15, { flame: 52 });
-  U.cupGlass(C, [cup[0], cup[1] - 14], -88, 44, { draw: 0, lv: 0, glow: '#ffb050' }); R.top(['hand_f']); R.top(['forearm_n', 'hand_n']);
+  U.cupGlass(C, [cup[0], cup[1] - 14], -88, 44, { draw: 0, lv: 0, glow: '#ffb050' }); R.top(['forearm_f', 'hand_f']); R.top(['forearm_n', 'hand_n']);
   return C.svg();
 };

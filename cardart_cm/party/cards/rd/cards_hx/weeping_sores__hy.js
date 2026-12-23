@@ -3,7 +3,7 @@
 // Anchor: the flank. Layers: gate -> foe -> bared flesh, sores -> cloth edge -> its arms -> her -> bandage -> fists.
 const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), HX = require('../parts_hx'), X = require('../parts_x1'), Y = require('../parts_x2'), H = require('../parts_hx3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('weeping_sores', { land: [740, 400] }), L = [420, 60], lit = '#e4ecc0'; H.leperGate(C);
+  const C = hy.card('weeping_sores', { land: [740, 400] }), L = [420, 60], lit = '#e4ecc0'; H.leperGate(C); { const X1 = X; X1.block(C, 30, 296, 132, 338, { col: '#7c7f66', dark: '#1c1c14', lite: '#d8dcb0' }); }
   const M = Y.foe(C, [[866, 800], [872, 640], [876, 480], [872, 330], [846, 236]], 1.36, -1, { L, lit, eyes: 'wide', seed: 5, head: -10, rimW: 4.6, alw: 4, near: { sh: [916, 330], el: [1052, 270], wr: [984, 132], hand: 'open', flip: true }, far: { sh: [800, 330], el: [690, 356], wr: [664, 258], hand: 'open', flip: true } });
   H.tornRobe(C, [[934, 336], [876, 362], [830, 408], [790, 460], [764, 528], [752, 616]], [[934, 336], [952, 398], [934, 462], [904, 516], [870, 566], [828, 640], [756, 616]], d => {
     C.raw(`<path d="${d}" fill="${H.lg(C, [[0, '#4c4848'], [0.3, '#b4aca0'], [0.55, '#a49c94'], [1, '#2c282c']], [0, 0, 1, 0.35])}"/>`);

@@ -12,8 +12,8 @@ module.exports = () => {
   { const M = Y.foe(C, [[688, 426], [690, 370], [684, 318], [668, 270], [654, 244]], 0.45, -1, { L: [560, 160], lit: '#f0f6ff', seed: 4, rimW: 4, alw: 3.4, shadow: false, head: 2 }); M.arm([650, 286], [614, 322], [596, 288], 'open', true); M.cleaver([706, 288], [744, 326], [764, 290], -58, 1, 1.2); }
   Y.lychGate(C, [650, 430], 320, 300, 190, { part: 'front', lit });
   // the leaf, swung in toward us on the left post, and her behind it, drawing it back
-  const n = [340, 350], fr = [372, 338], o = { at: [186, 420], scale: 1.12, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 8, head: 0 }, o, { n, f: fr }); K.lit(C, () => R.draw(), { dx: 8, dy: 2, rim: lit });
-  Y.wicket(C, [470, 292, 424], [326, 352, 588], { n: 4 }); R.top(['hand_n']); R.top(['hand_f']);
+  const n = [340, 350], fr = [398, 330], o = { at: [174, 430], scale: 1.12, hide: ['pin', 'poppet', 'hand_f'] }, R = U.fit(C, 'hexweaver', { torso: 8, head: 0 }, o, { n, f: fr }); K.lit(C, () => R.draw(), { dx: 8, dy: 2, rim: lit, solid: 1 });
+  Y.wicket(C, [470, 292, 424], [326, 352, 588], { n: 4 }); R.top(['hand_n']); require('../parts_hxu').farFist(C, R, 1.12, { turn: 34 });
   Y.grass(C, [[-10, 420, 616, 612, 90, 34], [860, 1130, 612, 604, 70, 38]], { lit: '#b8c8d8', dark: '#070a0e', mid: '#2c3a44' });
   return C.svg();
 };

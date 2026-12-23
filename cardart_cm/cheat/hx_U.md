@@ -5,3 +5,7 @@
 - Stances: leaning over a basin, both hands over the pool; wounded arm up over a big skull, far hand under it; reaching into a briar; upper arm level, forearm on a counter; arm on a table beside a candle.
 - Wrong reads caught: grooves crossing a round floor = a sun cross (leave them out); a kerb of single stones = tombstones; bandage turns at the bend of the elbow fan apart (keep t below 0.75).
 - NEW RIG (22:30): Z.bareArm still brings the OLD chequered shawl fold: call N.shawlCap(C, sh, el, s, { cap }) right after arm.put(), before any wound. The rig's own far hand is an open C grip: for a closed fist hide hand_f and draw parts_el3.handFist.
+## Second run, 2026-12-22 (hx_A2, hx_m43, hx_m48)
+- Restaged: borrowed_strength (drawnStrength: red light in soft strands, one hand on the thin arm, one on the swollen; W.him arm `thick` 1.95). Silver Tongue has a real tongue (silverTongue: points [x, y, near], true taper), her own mouth = ownMouth, headUV = any point of the new face.
+- Things: skullWall / frontSkull (all facing out: turned ones pair into mouse heads), rollEnd, sawdust, scoreRow (steep fifth stroke), pointHand, palm6 (use it where parts_or2.palm comes out pink inside K.lit), farFist, bookFlat (turned to her), plainTable, longFinger, lamePlates (flat; rounded = grapes), loafCloth.
+- blight_bloom does not finish rendering with the new kit (endless loop).

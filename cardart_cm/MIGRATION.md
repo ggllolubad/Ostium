@@ -5,7 +5,7 @@
 > I have plenty of usage: run four builders at once and independent reviewers, all kept warm with SendMessage; look at every card full size before it counts as finished. Push nothing to living-ink: finished cards go on the clean lists, sources and tools go to `cardart-workspace` after every round. Decide yourself; write questions for me into sheets/for_cole.md. Report at 8:00, or earlier only if everything is finished or blocked.
 
 ## NIGHT QUEUE (in this order; four builders, so four lines run side by side)
-1. **Line A, Elementalist:** `m50_repairs.md` (group B, shared cures A to D first), then groups C and D of `el_pictures.md` (20 cards), then `el_repairs.md` (61). Seven versions a card.
+1. **Line A, Elementalist:** first the causes, once each, before any single card: the halo drawn inside the figure (m50 A), the black clot under his nose facing right (m53 A), poison as a smooth tube (m53 B), water and shadow as cloth (m53 C), white hole in splashes (m50 D). Then `m53_repairs.md` + `el_A_look2.md` (group A; first the chain-like vine of Bright Margin void and the masts of Clouded Eye), `m50_repairs.md` (group B), then groups C and D of `el_pictures.md` (20 cards), then `el_repairs.md` (61). Seven versions a card.
 2. **Line B, Vessel:** his arms, girdle, thumb and sleeve stub at the source first, then `ve_pictures.md` groups A to H (85), `ve_repairs.md` (18). Brief: `brief_ve.md`.
 3. **Line C, Oracle, then Alchemist:** her arms at the source first (`or_repairs.md` says how), then `or_pictures.md` A to C (30), `or_repairs.md` (72), `al_pictures.md` (20), `al_repairs4.md` (45).
 4. **Line D, World and Shared:** `wo_pictures.md` (60, a world at a time), `sh_pictures.md` (49).
@@ -56,7 +56,7 @@ A builder takes 8 to 10 cards a round and its own parts file; retire it near 600
 **State of the last helpers of the old chat:** see the end of sheets/for_cole.md.
 **The new Duelist is a bearded man** (pony tail, red sash). Old hand-drawn close-ups show a woman: mend them.
 **At the end:** renders again for the shared cleaver and hand; last look over all 1,057.
-**How a round goes:** builder reports -> I look at every card full size (`sheets/two.py`) -> `sheets/audit/blind.py mNN B:id ...` (next free: m53) -> strict reviewer who saw no source -> faults to the builder -> clean ids to live_clean -> ship about 40 to 60 at once (steps: README, `ship.py`, `mkimport.py`, `artcheck.py`, Patch-Note trailer, push to living-ink, both builds must pass).
+**How a round goes:** builder reports -> I look at every card full size (`sheets/two.py`) -> `sheets/audit/blind.py mNN B:id ...` (next free: m54) -> strict reviewer who saw no source -> faults to the builder -> clean ids to live_clean -> ship about 40 to 60 at once (steps: README, `ship.py`, `mkimport.py`, `artcheck.py`, Patch-Note trailer, push to living-ink, both builds must pass).
 **Do not:** let helpers write through symlinks into the game repo; edit party/dirAC2.js as if it were the game's (here it is a real file with the new head).
 
 ### Before that

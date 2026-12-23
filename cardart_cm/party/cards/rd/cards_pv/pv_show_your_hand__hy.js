@@ -10,7 +10,7 @@ module.exports = () => {
   C.raw('<ellipse cx="226" cy="604" rx="90" ry="11" fill="#000" opacity="0.6" filter="url(#soft)"/>');
   { const s = 0.86, o = { at: [250, 340], scale: s, lit: { dx: 5, dy: 4, rim: lit } }, F = U.fit(C, 'pursuivant', { torso: -12, head: 8 }, { at: o.at, scale: s, rot: 0 }, { feet: { n: [214, 586], f: [476, 420] } }); G.bowman(C, F.pose, o, { deg: -6, state: 'loaded', cant: 48, span: 1.2, head: 'heavy', vane: '#f0e4c0' }).put(); }
   // what was on the altar
-  for (const [x, y, a] of [[596, 270, 58], [768, 330, 84]]) C.g(`translate(${x},${y}) rotate(${a})`, C2 => Z.taperLit(C2, [0, 0], 74, 24, { glow: 120, op: 0.7, pan: false }));
+  for (const [x, y, a, gl] of [[596, 270, 58, 110], [768, 330, 84, 26]]) C.g(`translate(${x},${y}) rotate(${a})`, C2 => Z.taperLit(C2, [0, 0], 74, 24, { glow: gl, op: 0.7, pan: false }));
   // the poppet, out of the sleeve
   PV.arcStreak(C, [[790, 232], [772, 196], [752, 160]], 4, 26, { col: '#ffe8c0', op: 0.35 }); PV.halo(C, [716, 130], 130, 0.6, '#ffe0a8'); { const D = S2.strawDoll(C, [660, 62], -128, 158, { seed: 4 }); for (const [x, y, a] of [[-0.05, 0.4, 200], [0.06, 0.46, -20], [0.02, 0.3, -60]]) { const q = D.Q(x, y), t = a / 57.3, e = [q[0] + Math.cos(t) * 40, q[1] + Math.sin(t) * 40]; X.line(C, [q, e], 6, INK); X.line(C, [q, e], 2.8, '#e8ecf0'); C.raw(`<circle cx="${f(e[0])}" cy="${f(e[1])}" r="6" fill="#a8201c" stroke="${INK}" stroke-width="2.6"/>`); } }
   PV.flipCard(C); return C.svg();

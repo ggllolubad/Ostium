@@ -3,7 +3,7 @@
 // ground -> the reagent stands in the glass, one heavy drop hangs from the tip, one has let go -> the little bottle waits under it in his other hand, open: the dose, counted out drop by drop.
 // Anchors: everything hangs on one plumb line, x = X0: the pinch (asked of the arm), bulb, tube, drops, the bottle's mouth.
 // Layers: him, with both arms (parts_al4) -> dropper between forefinger and thumb -> bottle -> the hand round it -> drops.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), M = require('../parts_al4'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), F9 = require('../parts_fix9'), P = require('../r2parts'), A = require('../parts_al'), M = require('../parts_al4'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_reagent', { land: [660, 260] }); P.inkDefs(C);
   M.lay(C, () => { { const raw = C.raw; C.raw = function (q) { return /M150,-10V92|M118,112L128/.test(String(q)) ? undefined : raw.call(C, q); }; M.dispensary(C); C.raw = raw; }   // without its lantern (it read as a ghost)
@@ -11,7 +11,7 @@ module.exports = () => {
 
   const RE = { body: '#d8662a', core: '#ffe2c0', shade: '#6a2408' }, o = { at: [336, 742], scale: 1.6, lit: { dx: -2, dy: 3 } }, pose = { torso: 3, head: 10 };
   const S0 = M.man(C, pose, o, { f: { to: [600, 200] } }).f.S, fA = { to: [S0[0] + 197, S0[1] - 228], hand: 'pinch', front: true, turn: 72, w: 0.94, held: C2 => dropper(C2) }, pp = M.man(C, pose, o, { f: fA }).pinch('f'), X0 = pp[0], yb = pp[1] + 14, tip = [X0, yb + 176], my = tip[1] + 62;
-  const R = M.man(C, pose, o, { n: { to: [X0 - 64, my + 92], hand: 'clasp', span: 2.3, shift: [9, 0], held: C2 => bottle(C2) }, f: fA });
+  const R = M.man(C, pose, o, { n: { to: [X0 - 66, my + 112], hand: 'wrap', span: 2.56, shift: [9, 0], held: C2 => bottle(C2) }, f: fA });
   // the dropper: an oxblood rubber bulb, a brass collar, a clear glass tube drawn out to a fine tip, the reagent standing in its lower half
   const dropper = C2 => { const g = 'dg' + C.id_(), tube = smooth([[X0 - 13, yb + 30], [X0 - 13.5, yb + 96], [X0 - 12, yb + 128], [X0 - 5, yb + 150], [X0 - 4, tip[1]], [X0 + 4, tip[1]], [X0 + 5, yb + 150], [X0 + 12, yb + 128], [X0 + 13.5, yb + 96], [X0 + 13, yb + 30]], true, 0.5), bulb = smooth([[X0 - 13, yb + 24], [X0 - 21, yb + 2], [X0 - 22, yb - 26], [X0 - 13, yb - 48], [X0, yb - 54], [X0 + 13, yb - 48], [X0 + 22, yb - 26], [X0 + 21, yb + 2], [X0 + 13, yb + 24]], true, 0.8);
     C.def(`<linearGradient id="${g}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8523c"/><stop offset="0.4" stop-color="#8a2f24"/><stop offset="1" stop-color="#36100c"/></linearGradient><clipPath id="${g}c"><path d="${tube}"/></clipPath>`);
