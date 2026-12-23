@@ -9,8 +9,8 @@ module.exports = () => {
   const back = (sp, k, face, o) => { const F = Object.assign({ spine: sp, k, face, L, lit, eyes: 'wide', glow: 0.26, shadow: false }, o); PV.cloak(C, F); W.frostOn(C, PV.cloakAt(C, F), { amt: 0.8, seed: o.seed }); };
   back([[34, 640], [40, 540], [48, 440], [62, 370], [76, 334]], 0.74, 1, { seed: 9, head: 10 });
   // the foe: one arm still raised with its blade, the other caught: black from hand to shoulder
-  const sh = [882, 452], el = [752, 462], w = [560, 330], k = 1.36, M = Y.foe(C, [[930, 700], [936, 600], [924, 490], [892, 400], [874, 352]], k, -1, { head: -12, L, lit, eyes: 'wide', seed: 6, glow: 0.2, shadow: false, rimW: 4 });
-  M.cleaver([984, 448], [1064, 372], [1046, 226], -96, -1, 1);
+  const sh = [882, 452], el = [766, 446], w = [618, 268], k = 1.36, M = Y.foe(C, [[930, 700], [936, 600], [924, 490], [892, 400], [874, 352]], k, -1, { head: -12, L, lit, eyes: 'wide', seed: 6, glow: 0.2, shadow: false, rimW: 4 });
+  M.sword([984, 448], [1064, 372], [1040, 236], -104, 190, 12);
   const g = X => PV.sleeve(X, sh, el, w, k, { col: '#090605', rim: M.rim, op: 1, hand: 'open', drop: 12, lw: 4 }); g(C); const ps = A.handPaths(C, g);
   const l0 = Math.hypot(w[0] - el[0], w[1] - el[1]), u = [(w[0] - el[0]) / l0, (w[1] - el[1]) / l0], dn = [u[1], -u[0]], at = (t, o) => [el[0] + (w[0] - el[0]) * t + dn[0] * o, el[1] + (w[1] - el[1]) * t + dn[1] * o], up = Math.atan2(-dn[1], -dn[0]) / V.D2;
   // the cold goes out from both grips, along the sleeve and into the fingers
@@ -20,8 +20,8 @@ module.exports = () => {
   V.whole(C, {}, () => F2.noFists(C, R, () => R.draw()));
   g(C); C.raw(`<g clip-path="url(#${id})">`); W.frostCreep(C, at(0.92, 0), u, 150, 60, { seed: 3 }); W.frostCreep(C, at(0.2, 0), [-u[0], -u[1]], 120, 58, { seed: 8 }); W.frostCreep(C, at(0.3, 0), u, 96, 54, { seed: 5 }); W.frostCreep(C, at(0.75, 0), [-u[0], -u[1]], 70, 52, { seed: 12 }); C.raw('</g>');
   // his forearms rimed towards the hands; the plated fingers up over the front of the sleeve
-  for (const [s, p, kk] of [['f', gf, 1.62], ['n', gn, 1.76]]) { const e = R['el_' + s], q = R['wr_' + s]; W.whiten(C, () => F2.noFists(C, R, () => R.top(s, ['fore', 'hand'])), { k: 0.75, grad: [e, q] }); W.whiten(C, () => G2.overEdge(C, p, up, kk), { k: 0.5 }); }
+  for (const [s, p, kk] of [['f', gf, 1.62], ['n', gn, 1.76]]) { const e = R['el_' + s], q = R['wr_' + s]; W.whiten(C, () => F2.noFists(C, R, () => R.top(s, ['fore', 'hand'])), { k: 0.75, grad: [e, q] }); W.whiten(C, () => G2.overEdge(C, p, up, kk), { k: 0.8 }); }
   W.crust(C, [at(0.98, -26), at(0.8, -28), at(0.55, -29), at(0.3, -29), at(0.1, -30)], 9, { seed: 4 });
-  for (const [t, l] of [[0.42, 40], [0.5, 62], [0.58, 34], [1.02, 30], [1.1, 46]]) W.icicle(C, at(t, 24), l, 6, { seed: t * 50 });
-  return C.svg();
+  for (const [t, l] of [[0.42, 40], [0.5, 62], [0.58, 34], [1.16, 30], [1.24, 44]]) W.icicle(C, at(t, 24), l, 6, { seed: t * 50 });
+  PV.flipCard(C); return C.svg();
 };

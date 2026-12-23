@@ -17,7 +17,9 @@ module.exports = () => {
   const r = C.r;
   require('../parts_ors').towerWindow(C);
   // ---- the stone it lies on: the window's own deep sill
-  S.slab(C, -40, 1160, 300, 470, { col: '#6e685e', inset: 90, bottom: 660 });
+  S.slab(C, -40, 1160, 300, 552, { col: '#6e685e', inset: 90, bottom: 660 });
+  // the bookrest the book leans on: board behind it, a lip under it, two feet on the stone
+  const OZ = require('../parts_orz'), BR = OZ.bookrest(C, [76, 904], 138, 484); BR.board(); C.raw('<g transform="translate(-40,0)">');
   // ---- the book: page corners (outer top, gutter top, gutter bottom, outer bottom)
   const GT = [535, 140], GB = [540, 428], L = { ot: [190, 168], ob: [168, 452] }, Rp = { ot: [866, 170], ob: [890, 454] };
   const bil = (a, b, c, d, u, v) => { const top = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u], bot = [d[0] + (c[0] - d[0]) * u, d[1] + (c[1] - d[1]) * u]; return [top[0] + (bot[0] - top[0]) * v, top[1] + (bot[1] - top[1]) * v]; };
@@ -27,7 +29,6 @@ module.exports = () => {
   const PL = pg('L'), PR = pg('R');
   const outline = Pf => { const pts = []; for (let i = 0; i <= 20; i++) pts.push(Pf(i / 20, 0)); for (let i = 0; i <= 10; i++) pts.push(Pf(1, i / 10)); for (let i = 20; i >= 0; i--) pts.push(Pf(i / 20, 1)); for (let i = 10; i >= 0; i--) pts.push(Pf(0, i / 10)); return pts; };
   // the shadow on the stone, the cover boards (dark red leather) a little larger than the pages, the page stacks
-  C.raw(`<ellipse cx="540" cy="${f(GB[1] + 34)}" rx="440" ry="34" fill="#0c0806" opacity="0.5"/>`);
   const board = [[L.ot[0] - 14, L.ot[1] + 6], [GT[0], GT[1] + 14], [Rp.ot[0] + 14, Rp.ot[1] + 6], [Rp.ob[0] + 18, Rp.ob[1] + 26], [GB[0], GB[1] + 34], [L.ob[0] - 18, L.ob[1] + 24]];
   C.raw(`<path d="${O.D(board, true)}" fill="#4a1614" stroke="#120604" stroke-width="3.5" stroke-linejoin="round"/><path d="${O.D([board[5], board[4], board[3]])}" fill="none" stroke="#8a3a2e" stroke-width="2" opacity="0.6"/>`);
   for (const side of ['L', 'R']) { const Pf = pg(side), st = []; for (let i = 0; i <= 20; i++) st.push(Pf(i / 20, 1)); const o2 = side === 'L' ? [L.ob, L.ot] : [Rp.ob, Rp.ot];
@@ -76,19 +77,12 @@ module.exports = () => {
   for (let i = 3; i < 24; i += 4) { const a = M(vine[i]), b = M(vine[i + 1]), u = O.norm([b[0] - a[0], b[1] - a[1]]), sd = (i / 4) % 2 ? 1 : -1, n = [-u[1] * sd, u[0] * sd], tip = [a[0] + n[0] * 16 + u[0] * 6, a[1] + n[1] * 16 + u[1] * 6];
     C.raw(`<path d="M${f(a[0])},${f(a[1])}Q${f(a[0] + n[0] * 9 - u[0] * 6)},${f(a[1] + n[1] * 9 - u[1] * 6)} ${f(tip[0])},${f(tip[1])}Q${f(a[0] + n[0] * 5 + u[0] * 10)},${f(a[1] + n[1] * 5 + u[1] * 10)} ${f(a[0])},${f(a[1])}Z" fill="#4a7a3a" stroke="#14240c" stroke-width="1.3"/>`); }
   { const e = M(vine[24]); C.raw(`<circle cx="${f(e[0])}" cy="${f(e[1])}" r="5" fill="#b4201a" stroke="#3a0604" stroke-width="1.5"/>`); }
+  C.raw('</g>'); BR.lip();
   // ---- the reed pen laid down on the sill behind the horn, its split nib still wet red
-  { const a = [1056, 330], b = [918, 356], u = O.norm([b[0] - a[0], b[1] - a[1]]); C.raw(`<path d="M${a[0]},${a[1] + 7}L${b[0]},${b[1] + 7}" stroke="#000" stroke-width="9" opacity="0.4" filter="url(#soft)"/>`);
+  { const a = [1046, 352], b = [922, 384], u = O.norm([b[0] - a[0], b[1] - a[1]]); C.raw(`<path d="M${a[0]},${a[1] + 7}L${b[0]},${b[1] + 7}" stroke="#000" stroke-width="9" opacity="0.4" filter="url(#soft)"/>`);
     O.stylus(C, b, [-u[0], -u[1]], Math.hypot(b[0] - a[0], b[1] - a[1]), { w: 5, col: '#c8a868', dark: '#6a5428', lite: '#f4e4b4' });
     C.raw(`<path d="M${f(b[0])},${f(b[1])}l${f(-u[0] * 22 - u[1] * 3)},${f(-u[1] * 22 + u[0] * 3)}l${f(u[1] * 6)},${f(-u[0] * 6)}z" fill="#b4201a" stroke="#3a0604" stroke-width="1.2"/><ellipse cx="${b[0] - 3}" cy="${b[1] + 5}" rx="8" ry="3" fill="#9a1a14" stroke="#3a0604" stroke-width="1"/>`); }
-  // ---- the ink horn: a cow's horn cup lying on its side on the stone to the right, mouth toward us, empty, one drip
-  { const m = [972, 418], k = 1;
-    O.litG(C, () => { C.raw(`<path d="M${m[0] - 30},${m[1] - 22} C${m[0] + 10},${m[1] - 40} ${m[0] + 70},${m[1] - 36} ${m[0] + 112},${m[1] - 60} C${m[0] + 96},${m[1] - 30} ${m[0] + 60},${m[1] + 6} ${m[0] - 24},${m[1] + 22} Z" fill="#c8b08a" stroke="#1a1006" stroke-width="3" stroke-linejoin="round"/>`
-      + `<path d="M${m[0] - 20},${m[1] - 26} C${m[0] + 20},${m[1] - 38} ${m[0] + 70},${m[1] - 34} ${m[0] + 106},${m[1] - 56}" fill="none" stroke="#f4e8cc" stroke-width="2.4" opacity="0.8"/>`
-      + `<path d="M${m[0] - 10},${m[1] + 14} C${m[0] + 40},${m[1] + 2} ${m[0] + 80},${m[1] - 18} ${m[0] + 100},${m[1] - 40}" fill="none" stroke="#6a5030" stroke-width="3" opacity="0.6"/>`
-      + [0.3, 0.55].map(t => `<path d="M${f(m[0] + t * 110)},${f(m[1] - 28 - t * 20)} l${f(-6 + 10 * t)},${f(40 - 30 * t)}" stroke="#5a3e1c" stroke-width="3" opacity="0.7"/>`).join('')
-      + `<ellipse cx="${m[0] - 27}" cy="${m[1]}" rx="12" ry="22" fill="#2a0806" stroke="#1a1006" stroke-width="3"/><ellipse cx="${m[0] - 25}" cy="${m[1] + 2}" rx="7" ry="15" fill="#140404"/>`); });
-    // the last of the red: a thin run from the lip and a small pool on the stone
-    C.raw(`<path d="M${m[0] - 34},${m[1] + 16} q-4,10 -2,18" fill="none" stroke="#9a1a14" stroke-width="3.5" stroke-linecap="round"/>`);
-    O.pool(C, [m[0] - 40, m[1] + 38], 22, 6); }
+  // ---- the ink horn: a dark cow's horn on its side, brass-bound mouth to us; the last of the red has run from its lip into a pool
+  OZ.inkHorn(C, [[976, 470], [1016, 472], [1056, 456], [1084, 426], [1090, 392]], 50, 9);
   return C.svg();
 };

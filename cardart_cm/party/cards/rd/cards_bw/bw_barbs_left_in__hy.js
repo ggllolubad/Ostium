@@ -7,7 +7,7 @@ module.exports = () => {
   const M = Y.foe(C, [[262, 700], [262, 590], [268, 480], [256, 384], [238, 338]], 1.14, 1, { L, lit, eyes: 'wide', seed: 6, head: -14, rimW: 4.4 });
   M.cleaver([206, 446], [106, 520], [62, 430], -128, -1, 0.9);
   const R = W.him(C, { torso: -6, head: 8 }, { at: [812, 370], scale: 1.0, mirror: true, feet: { n: [956, 584], f: [716, 590] }, lit: { rim: '#ffecb0' } }, { n: { to: [560, 142], len: 1.75, thick: 1.2, bend: 1, grip: 0 }, f: { to: [1002, 316], len: 1.5, bend: -1, mace: true, grip: 78, maxBend: 100 } });
-  R.shadow(608); V.calm(C, () => R.farArm()); Z.ironHead(C, R, 'f', 100); V.calm(C, () => R.draw({ far: false }));
+  R.shadow(608); V.calm(C, () => R.draw()); V.still(C, () => R.farArm()); Z.ironHead(C, R, 'f', 100); V.still(C, () => R.draw({ far: false }));
   const e = R.el_n, w = R.wr_n, La = Math.hypot(w[0] - e[0], w[1] - e[1]), v = [(w[0] - e[0]) / La, (w[1] - e[1]) / La], n = v[0] < 0 ? [v[1], -v[0]] : [-v[1], v[0]], Q = (t, y) => [e[0] + v[0] * La * t + n[0] * y, e[1] + v[1] * La * t + n[1] * y], an = Math.atan2(n[1], n[0]) / Z.D2 + 14, tip = (t, l) => { const q = Q(t, 24), u = Z.dir(an); return [q[0] + u[0] * l, q[1] + u[1] * l]; };
   Z.body(C, Z.PL([Q(0.12, -4), Q(0.92, -4), Q(0.92, 26), Q(0.12, 26)]), { col: '#6c7076', dark: '#17181c', lite: lit, w: 5, r: 7 }); for (const t of [0.18, 0.36, 0.68, 0.88]) PV.rivet(C, Q(t, 3), 4, '#b8b4a8');
   for (const [t, l] of [[0.86, 116], [0.5, 120]]) W.ironSpike(C, Q(t, 22), an, l, 13, { lx: -1, lit: '#fff4d0' });

@@ -2,18 +2,18 @@
 // Catherine Wheel (repair 2026-12-22). Execution hill at dawn: he has the great spiked breaking wheel on his back and wades among the foes, turning so that
 // their blows fall on it -> one axe is lodged in the rim, a club bursts to splinters on a spoke. Anchor: the wheel. Layers: sky, hill -> far foe
 // (club) -> him -> wheel over his back -> fists on it -> axe in the rim -> near foe hauling on it -> splinters.
-const K = require('../r2kit'), V = require('../parts_lvb'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), LV = require('../parts_lvb'), OE = require('../parts_grip'), F2 = require('../parts_fix2'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('bw_martyrdom', { land: [560, 260] }), L = [250, 330], lit = '#ffc890', H = W.execHill(C, { sun: [214, 356] });
   H.ground();
   const wc = [606, 256], o = { at: [452, 372], scale: 0.9, mirror: true, feet: { n: [548, 562], f: [352, 560] } };
   // the club man, beyond the wheel
   const hit = [690, 208], F2 = { spine: [[866, 560], [872, 480], [866, 396], [842, 330], [824, 296]], k: 0.9, face: -1, head: 14, L, lit, eyes: 'wide', seed: 6, glow: 0.2, far: { el: [930, 420], wr: [960, 500], hand: 'open', sh: [880, 370] }, near: { el: [866, 250], wr: [806, 164], hand: 'fist', sh: [846, 350] } };
-  const R = W.him(C, { torso: 26, head: 2 }, o, { n: { to: [566, 128], len: 1.4, bend: -1, grip: 20 }, f: { to: [322, 380], len: 1.35, bend: 1 } });
+  const R = W.him(C, { torso: 26, head: 2 }, o, { n: { to: [566, 128], len: 1.4, bend: -1, grip: 20 }, f: { to: [276, 296], len: 1.45, bend: 1, grip: 100 } });
   R.shadow(606); PV.cloak(C, F2);
-  C.raw('<g filter="url(#fig)">'); const V = W.breakingWheel(C, wc, 186, { sq: 0.62, a: 14, lx: -1, lit, depth: [20, -4], tooth: 0.3 }); C.raw('</g>'); V.calm(C, () => R.draw());
+  C.raw('<g filter="url(#fig)">'); const V = W.breakingWheel(C, wc, 186, { sq: 0.62, a: 14, lx: -1, lit, depth: [20, -4], tooth: 0.3 }); C.raw('</g>'); LV.calm(C, () => R.draw());
   // he is under it: its near rim passes over his back again
-  R.top('n', ['fore', 'hand']);
+  console.error(JSON.stringify([200,210,220,230,240,250,260].map(t => V.rim(t, 1).map(Math.round))), R.sh_f, R.el_f);
   W.club(C, [806, 164], [716, 196], { W: 21, split: 74, seed: 5 }); PV.cloak && 0; W.chips(C, hit, -60, 17, { spread: 200, R: 120, seed: 8 });
   hy.regrip(C, [806, 164], [-0.94, 0.33]);
   // the axe, sunk in the rim, its owner hauling

@@ -10,12 +10,11 @@ module.exports = () => {
   const g = at(0.62, 27), kk = 1.95, s = 0.4 * kk, R = W.him(C, { torso: 10, head: 2 }, { at: [262, 664], scale: 1.46 }, { n: { to: [g[0] + dn[0] * 26 - 4, g[1] + dn[1] * 26], len: 1.45, bend: 1 }, f: { to: [540, 574], len: 1.4, bend: 1, grip: 60, maxBend: 90 } });
   V.whole(C, {}, () => F2.noFists(C, R, () => R.draw(), ['n']));
   PV.sleeve(C, [880, 440], a0, a1, k, { col: '#090605', rim: M.rim, op: 1, drop: 10, hand: 'open', lw: 4 });
-  // his forearm comes up under it; the plated fingers close up over its front, a thorn from each fingertip and from two knuckles gone into the arm
+  // the fingers' own frame: x along the arm, y the way they point. A thorn from each fingertip and one from each side of the hand have gone into the arm; the blood runs down the sleeve behind the fingers and drops off below
+  const F = (x, y) => [g[0] - u[0] * x * s - dn[0] * y * s, g[1] - u[1] * x * s - dn[1] * y * s], T = [[-54, 60, 10, 0, 3], [-18, 72, 3, 0, 5], [18, 68, -5, 0, 8], [54, 54, -12, 0, 11], [-84, 12, 34, 74, 14], [88, 6, -38, 96, 17]].map(([x, y, da, run, sd]) => { const b = F(x, y), a = up + da, L = 23; return { b, a, L, tip: [b[0] + Math.cos(a * V.D2) * L, b[1] + Math.sin(a * V.D2) * L], run, sd }; });
+  for (const t of T) { C.raw(`<ellipse cx="${t.tip[0].toFixed(1)}" cy="${t.tip[1].toFixed(1)}" rx="6.4" ry="4.4" transform="rotate(${t.a.toFixed(1)} ${t.tip[0].toFixed(1)} ${t.tip[1].toFixed(1)})" fill="#7a100c"/>`); F2.drip(C, [t.tip[0], t.tip[1] + 1], t.run || 40, 5.4, t.sd, { fall: t.run ? 14 : 0 }); }
+  // his forearm comes up under it; the plated fingers close up over its front
   V.still(C, () => F2.noFists(C, R, () => R.top('n', ['fore', 'hand'], true), ['n']));
-  // the fingers' own frame: x along the arm, y the way they point
-  const F = (x, y) => [g[0] - u[0] * x * s - dn[0] * y * s, g[1] - u[1] * x * s - dn[1] * y * s];
-  G2.overEdge(C, g, up, kk);
-  for (const [x, y, da, run, sd] of [[-54, 58, 14, 60, 3], [-18, 70, 4, 104, 5], [18, 66, -6, 76, 8], [54, 52, -16, 48, 11]]) Q4.thornIn(C, F(x, y), up + da, 24, 6.6, run, { seed: sd });
-  for (const [x, y, da, run, sd] of [[-86, 6, 40, 84, 14], [88, 4, -42, 72, 17]]) Q4.thornIn(C, F(x, y), up + da, 30, 7.4, run, { seed: sd });
+  G2.overEdge(C, g, up, kk); for (const t of T) W.ironSpike(C, t.b, t.a, t.L, 5.6, { lx: -1, lit: '#fff0cc', col: '#7a7e84' });
   return C.svg();
 };

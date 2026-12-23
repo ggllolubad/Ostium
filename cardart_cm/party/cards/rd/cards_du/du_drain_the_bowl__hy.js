@@ -9,7 +9,7 @@ module.exports = () => {
   const o = { at: [378, 356], scale: 0.96, hide: ['rapier', 'dagger'] }, bc = [606, 318], bf = [506, 340], bk = [238, 246];
   F6.foeSword(C, M, [896, 340], [766, 252], [640, 166], -138, 232, 13);
   U.feetShadow(C, [252, 500], 602); const R = U.fit(C, 'duelist', { torso: 8, head: 4, cape: 36, sash: 24 }, o, { n: bf, f: bk, aimF: -64, feet: { n: [504, 572], f: [250, 572] } }); F6.him(C, R, { dx: 5, dy: 5, rim: '#ffd8a0' });
-  LV.held(C, R, 'f', -64, 224, { w: 7.6, k: 1.02, wet: [0.4, 0.9] });
+  LV.held(C, R, 'f', -64, 224, { w: 7.6, k: 1.02, wet: [0.56, 0.98] });
   // the bowl stands in his near hand: fingers under it, behind the white side; thumb hooked over the rim
   T.bowl(C, bc, 104, 74, -6, { part: 'back' });
   T.redPool(C, [606, 320], 74, { crown: 1.5, e: 0.22, n: 11, big: 0.62, seed: 6 }); F6.veinCut(C, [752, 246], [654, 180], 8, { seed: 5, peak: 0.42, lit: '#ffb890', free: true, runs: [[0.5, 100, 7.5], [0.66, 112, 4.6], [0.84, 124, 5.4]] });

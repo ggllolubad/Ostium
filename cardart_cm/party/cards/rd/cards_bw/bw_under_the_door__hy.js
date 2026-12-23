@@ -16,7 +16,7 @@ module.exports = () => {
   // the companion on one knee, head bowed in the light
   const e = A.fig(C, { torso: 20, head: 16, thigh_n: -70, shin_n: 74, thigh_f: -6, shin_f: 84 }, { cls: 'duelist', at: [850, 486], scale: 0.74, mirror: true, hide: ['rapier', 'dagger'] }, { n: [778, 486], f: [786, 470] }); C.raw(`<ellipse cx="850" cy="604" rx="130" ry="12" fill="#000" opacity="0.45" filter="url(#soft)"/>`); K.lit(C, () => e.draw());
   const R = W.him(C, { torso: 22, head: -20 }, o, { n: { to: g2, grip: -89, len: 1.55, bend: 1 }, f: { to: g1, grip: -89, len: 1.45, bend: 1 } });
-  R.shadow(606); V.calm(C, () => R.draw()); A.tube(C, [[px - 10, 480], [px - 7, 380], [px - 5, 322]], 10, 9.4, { col: '#8a6238', dark: '#28180c', lite: '#f0cc90', lx: 1, w: 3.6 }); R.top('f', ['hand']); R.top('n', ['hand']);
+  R.shadow(606); V.calm(C, () => R.draw()); A.tube(C, [[px - 10, 480], [px - 7, 380], [px - 5, 322]], 10, 9.4, { col: '#8a6238', dark: '#28180c', lite: '#f0cc90', lx: 1, w: 3.6 }); V.top(C, R, 'f', ['hand']); V.top(C, R, 'n', ['hand']);
   for (let i = 0; i < 26; i++) { const r = PV.rng11(i + 3), x = 560 + r() * 360, y = 330 + r() * 250; C.raw(`<circle cx="${f(x)}" cy="${f(y)}" r="${f(1 + r() * 2)}" fill="#fff8dc" opacity="${f(0.4 + r() * 0.5)}"/>`); }
   return C.svg();
 };

@@ -1,17 +1,17 @@
 'use strict';
 // Guiding Word (OR, 2026-12-23). A cloister walk early in the day. The Oracle stands at the elementalist's shoulder, one hand on his back, a speaking horn in the other from her lips to his ear -> she says the word -> the small flame he shelters in his cupped hands leaps up tall.
 // Anchor: the horn. Layers: walk -> flame -> him, his hands -> her far arm on his back -> her -> horn -> her fist round it.
-const OF = require('../parts_orf'), D3 = require('../parts_du3'), { K, PV, N, Q, hy, clip, line, INK } = require('../parts_orr'), M = require('../parts_el2');
+const OZ = require('../parts_orz'), D3 = require('../parts_du3'), { K, PV, N, Q, hy, clip, line, INK } = require('../parts_orr'), M = require('../parts_el2');
 const HL = require('../parts_sh1').halo;
 module.exports = () => {
-  const C = hy.card('or_guiding_word', { land: [300, 330] }); const c = N.cloisterWalk(C);
+  const C = hy.card('or_guiding_word', { land: [300, 330] }); const c = OZ.cloisterWalk2(C);
   // where the ribs come down on the right-hand wall: a half column, its base and capital, under every springing
   for (const z of [7.7, 6.0, 4.3, 2.6]) { c.box(2.1, 2.3, 0, 0.18, z - 0.15, z + 0.15, '#b0a88c', { w: 2.4 }); c.rod([2.21, 0.18, z], [2.21, 1.96, z], 0.17, '#c0b494', { w: 3 }); c.box(2.08, 2.3, 1.94, 2.02, z - 0.13, z + 0.13, '#c8bc9c', { w: 2.4 }); c.box(2.0, 2.3, 2.02, 2.22, z - 0.18, z + 0.18, '#c8bc9c', { w: 3 }); }
-  const fl = [292, 428], E6 = require('../parts_el6'), m = M.mage(C, { torso: 0, head: 2 }, { at: [500, 606], scale: 1.3, mirror: true, course: 'fire', bag: false, lit: { dx: 5, dy: 5, rim: '#ffd8a0', solid: 1 } }, { n: { to: [392, 462], open: true }, f: { to: [366, 436], open: true } });
+  const fl = [292, 428]; PV.halo(C, [fl[0], fl[1] - 60], 280, 0.6, '#ffb050'); const E6 = require('../parts_el6'), m = M.mage(C, { torso: 0, head: 2 }, { at: [500, 606], scale: 1.3, mirror: true, course: 'fire', bag: false, lit: { dx: 5, dy: 5, rim: '#ffd8a0', solid: 1 } }, { n: { to: [392, 462], open: true }, f: { to: [366, 436], open: true } });
   const fg = { thumb: { d: -30, b: [16, 10] }, index: { d: -2, b: [20, 18] }, middle: { d: 3, b: [22, 20] }, ring: { d: 8, b: [24, 22] }, little: { d: 15, b: [24, 22] } };
   E6.hand6(C, [m.wr_f[0] + 4, m.wr_f[1]], 184, 0.5, { course: 'fire', side: 1, light: 0, fg }).draw(); m.top('f', ['mouth', 'fore', 'sleeve']); m.draw({ far: false, near: false });
   D3.brazier(C, [fl[0], fl[1] + 30], 58, 48, 720);
-  PV.halo(C, [fl[0], fl[1] - 60], 280, 0.6, '#ffb050'); PV.flames(C, [[0, 236, 60, 16, 0], [-22, 150, 42, -14, 1.5], [24, 168, 44, 18, 3], [-38, 92, 30, -10, 2], [40, 96, 28, 10, 4]].map(([x, L, w, s, ph]) => ({ b: [fl[0] + x, fl[1] + 18], a: -90 + x * 0.12, L, w, s, ph })), { glow: 0.7 });
+  PV.flames(C, [[0, 236, 60, 16, 0], [-22, 150, 42, -14, 1.5], [24, 168, 44, 18, 3], [-38, 92, 30, -10, 2], [40, 96, 28, 10, 4]].map(([x, L, w, s, ph]) => ({ b: [fl[0] + x, fl[1] + 18], a: -90 + x * 0.12, L, w, s, ph })), { glow: 0 });
   E6.hand6(C, [m.wr_n[0] + 4, m.wr_n[1]], 176, 0.56, { course: 'fire', side: -1, light: 0, fg }).draw(); m.top('n', ['mouth', 'fore', 'sleeve']);
   const a = [752, 334], b = [500, 282], g = [668, 304], R = Q.seer(C, { at: [862, 604], scale: 1.42, mirror: true, torso: 6, head: 2, lit: { dx: 5, dy: 5, rim: '#fff0c8' } }, { n: { to: g, hand: 'fist', abs: -80 }, f: { to: [574, 338], hand: 'cup', abs: 200, dir: [0, 1] } });
   // his far hand carries the bell from below, thumb up over it; the near fist closes round the tube: fingers over the front, their ends gone over its top edge
