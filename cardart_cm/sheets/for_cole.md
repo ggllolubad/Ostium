@@ -62,3 +62,11 @@ No question, done in the repairs: or_bird_bone_ward, pv_clean_the_lock, ve_last_
 - pv_auto_da_fe: rainbow pyre on a card named for burning heretics. Proposal: plain orange fire, the course colours only on the foes.
 - pv_cleansing_flame: the Hexweaver holds her fist in the flame. Proposal: her arm beside the candle, black flakes drawn into it.
 - bw_bleed_for_them: he bleeds his fist into the duelist's cup; the card's own idea; mention only.
+## AUDIT q12 to q14, imagery (small cures in the repairs, two to mention)
+- el_scatter_ink: double S in the flying letters (sig-rune risk): every S round or out
+- el_conjoin: red eight-spoked wheels with a cross in a ring in the mosaic (sun wheel): plain interlace
+- al_ripen: pole at waist height into a belly-like swelling, thick yellow (crude): boil on the shoulder, blade above it
+- al_draw_the_venom: hairy ball on a chain beside a dark figure reads as a severed head: a plain stone
+- el_twin_sigil: water sign three sharp zigzags: round waves
+- al_miasmatic_cloud: MENTION: Miasmatic Cloud, figures gassed in a street
+- al_black_rot: MENTION: Plague Pit, living figures shovelled over in a mass grave

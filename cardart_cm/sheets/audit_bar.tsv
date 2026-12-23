@@ -596,3 +596,63 @@ pv_spark_rod	FIX	FIX - no place - The small foe's lower hand and arm are outline
 pv_reliquary_bolt	FIX	FIX - no place (nothing else wrong)
 pv_dipped_quarrel	FIX	FIX - no place [elbow] - The Alchemist's fist lies over the flask's neck, the shaft running through it. Fingers round the outside of the neck, shaft inside the glass.
 pv_fouled_bolt	FIX	FIX - no place - Lashing and tangle are straight bars with closed round ends. One cord, curved round, over and under, ends frayed.
+al_elixir_of_life	CLEAN	CLEAN [elbow]
+al_ironbark_rub	FIX	FIX [far sleeve] - The big sleeve lies over his chin and beard. Bring it out below the face, from the shoulder. - The bark on the arm reads as a wooden crate with zigzag bars. Rough bark plates that curve round the forearm, salve shining between them.
+al_buboes_burst	CLEAN	CLEAN [elbow, round stub]
+al_stink_pot	FIX	FIX [round stub] - The foe's raised forearm fades out in the gas and wall shows through. Fill solid, gas in front.
+al_tasting_spoon	FIX	FIX - no place [far fist, elbow]
+al_draw_the_venom	FIX	FIX (heavy) [far fist] - The hairy ball in its claw reads as a severed head with shut eyes, hung on a chain. A smooth, layered brown stone the size of an egg or a fist, in a small gold cage, on a cord held short.
+al_restock	FIX	FIX - no place [elbow] - The fist sits on top of the flask. Fingers round the neck.
+al_black_rot	CLEAN	CLEAN [far fist] (see imagery)
+al_alembic	FIX	FIX - no place
+al_hippocras	FIX	FIX - no place [far fist] - The stand's front leg runs over his apron, then behind his glove. One order: stand in front of him, or beside him. - The upper fist lies on the cloth's side and does nothing. On the ring, or wringing the cloth.
+al_magnum_opus	CLEAN	CLEAN [elbow]
+al_catalytic_still	FIX	FIX [far fist] - The spout ends beside the flask's neck, not in its mouth. Put its tip into the opening. - The fist lies over the neck, the lip standing loose above it. Fingers round the outside.
+al_panacea	CLEAN	CLEAN [elbow] (finish: the candle flames have hard brown outlines)
+al_prima_materia	FIX	FIX [far fist] - The slime leaves from behind the ladle as an even tube while the bowl stays full. Pour it over the lip, thin, then spreading. - The brew's surface is slabs: reads as leaves or cucumber. One liquid surface with rings and bubbles.
+al_miasmatic_cloud	CLEAN	CLEAN (see imagery)
+al_superheat	FIX	FIX [elbow] - The campfire's flames are three separate shards. Joined tongues rising from the coals. - Burns on the sleeve are loose wavy rings. Charred holes with a glowing edge. - Bubbles stand in a string like a necklace. Rise from the bottom, crowding at the top.
+al_athanor	FIX	FIX [far fist, round stub] - The poker starts under the fist, not in it. Through the fingers, butt behind. - The foe is see-through and half its body lost in the dark. Fill solid, warm rim.
+al_round_of_tonic	FIX	FIX - no place - Both fists stand in front of the handles, the left handle mostly wiped out by the glow. Draw both handles whole, fingers through them.
+al_liquid_courage	CLEAN	CLEAN [elbow]
+al_wormwood	CLEAN	CLEAN [elbow] (finish: the drips end in arrow points)
+al_marsh_lights	CLEAN	CLEAN [round stub]
+al_solve_et_coagula	FIX	FIX - The cracked arm is see-through, the window shows in it. Solid dark clay, glowing cracks on top. - The melting hand and drips are outlines only, drawn over the bowl's face. Black drops falling INTO the bowl, behind its rim.
+al_red_work	CLEAN	CLEAN [elbow]
+al_snatch_from_the_door	FIX	FIX [far fist] - The arm that holds the wounded head fades out behind it, no hand. Show forearm and hand under the neck.
+al_beak_mask	FIX	FIX - no place - The fist lies on the beak and does nothing. Hand at the strap or under the beak, fingers round it.
+al_war_tonics	FIX	FIX [elbow] - The Duelist's fists cover the cup's near handle and its side, thumbs unseen. One hand through the handle, one under the bowl. - The road is a flat pale wedge: reads as a board or a sail. Ruts, edges, a bend.
+al_triage	FIX	FIX [far sleeve] - The Bulwark's rag is a paper bag with a zigzag hem, his fist in front of it. Soft folded cloth pressed to the wound by the open hand.
+al_second_dose	FIX	FIX - no place [elbow] - The ladle's handle starts in front of the fist. Through the fingers, butt showing.
+al_potash	FIX	FIX - The foe's raised hand is see-through finger lines in the ash. Fill solid, ash in front and behind. - Its near arm is an open outline. Close it.
+al_quintessence	SERIOUS	SERIOUS - no place - The arm that holds the phial fades out at the elbow, and a dark scrap of a hand hangs on the glass by itself. Solid forearm and hand, fingers round the phial.
+al_white_work	FIX	FIX - Middle foe's hand lies over the left foe's face, and the right foe's axe over its own hood. Space them. - Drips are straight bars with ball ends. Thin runs along the folds.
+al_black_work	FIX	FIX [elbow] - The fist only touches the back of the skull. Hand under the jaw or spread over the crown. - The hole in the foe is loose black bars and diamonds. One ragged hole, the purple pouring into it.
+al_spagyric_rain	FIX	FIX - The Alchemist's body stops at the parapet with no depth: chest, belt and arm in one heap. Lean him over the rail, both forearms clear. - Water and fire fall as rods with ball ends. Thin streams breaking into drops and sparks.
+al_diagnosis	FIX	FIX [far sleeve] - Foe's bared forearm is a straight board, narrower than the sleeve and cut square at the hand. One tapering arm, wrist into hand. - The holding fist lies on the hand's back. Fingers round the wrist.
+al_kindle_the_rot	FIX	FIX [elbow, far fist] - The flame is hard flat zigzags, blue above and orange below with no reason. Soft low blue flames of burning sulphur, all blue.
+al_ripen	FIX	FIX [far fist] (see imagery) - A grey sleeve piece hangs in the air below the hands (same loose part as far sleeve). Remove. - The swollen thing in front of the foe cannot be named: belly, boil or fruit. Make it plainly a boil on the shoulder or back, with the robe torn round it.
+al_measured_dose	CLEAN	CLEAN [elbow]
+al_the_great_work	FIX	FIX - no place - He leans like a plank from the ankles, arms folded away behind him. Bend at the hip, hands on the knees or the vessel's rim. - The rings of colour read as plates. One continuous spiral of liquid.
+al_herb_bag	FIX	FIX - no place [elbow] - The brew is flat patches of cream and brown. One surface, rings where the pouch sinks.
+al_rat_swarm	FIX	FIX - no place [cup sleeve, round stub] - The rats lie on nothing, all one shape. Ground under them, three or four poses.
+el_ward_sigil	FIX	FIX [plank] - A second, empty hand outline stands behind the foe's axe fist, and its arm is see-through. One solid arm, one fist. - The foe's hem hangs above the floor. Bring it down, with a shadow.
+al_feed_the_furnace	FIX	FIX - no place [elbow] - He leans like a plank from the ankles (as Philosopher's Egg). Bend at hip and knee.
+el_turn_the_ring	FIX	FIX [plank] - The ring lies loose between two huge hands with no band: reads as a coin or button. Put it on a finger, band showing, seal face up.
+el_conjoin	FIX	FIX [plank] (see imagery) - His other fist pokes out at the bottom edge with no arm. Show it or hide it.
+el_scatter_ink	FIX	FIX (see imagery) - The steps beside the plinth are slanted slats that lead nowhere, and the middle foe hovers over them. Plain steps in perspective, or none; foe on the floor.
+el_twin_sigil	FIX	FIX [plank] - The far hand hangs beyond the near one with no arm of its own: reads as two hands on one wrist. Separate the arms.
+el_sixth_ink	CLEAN	CLEAN
+el_spark	FIX	FIX [plank] - The big hand is cut square at the wrist, twice as wide as the forearm it sits on. Taper it into the wrist. - Foe's hand behind the flame is loose outline. Fill solid.
+al_slow_match	FIX	FIX [round stub] - The near fist hangs idle before the apron; the far one holds only the pole's end. Both on the pole. - The terrace ends in a hard ruled line (FAULTS 8). Fade it. - The match is wound in straight bars with round ends. Curve the turns round the pole.
+al_pour_it_out	FIX	FIX [elbow] - The fist shows inside the bottle (shared fault). Fingers round the outside. - Brickwork shows through the holes in hood and robe. Dark, raw edges and black inside.
+el_stopper_the_jar	FIX	FIX (heavy) [plank] - The jar is a flat leaning pane: reads as a window or a mirror. Round jar, round mouth and foot. - Nothing holds it: one hand lies across its front. One hand under it, or stand it on the floor.
+el_flung_ink	FIX	FIX [plank] - The hand under the brush is a faint pale trace. Draw it solid, fingers round the handle. - The left foe is cut by the edge. Move it wholly in.
+el_hold_the_breath	FIX	FIX (heavy: the named thing fails) [plank] - It is a glass flask with a cork. A dried gourd: two swellings, tan skin, a bent stem or stopper, fire glowing through cut slits. - The fingers under it are tusk-shaped, no nails or joints. Draw them as on the other cards.
+el_second_ink	FIX	FIX - The blue ink stands on the second horn as a hard dome: reads as ice cream. Liquid level with the rim, a drop running over. - The foe's near arm is lost in the fire. Draw it solid in front.
+al_untested_dose	FIX	FIX [elbow] - The book is open to us, not to the Alchemist who reads it. Turn it to him. - The Duelist's legs cross into a knot. One bent, one braced, a gap between.
+el_wet_the_nib	FIX	FIX (heavy: the name is not shown) [plank] - Nothing inks: a burning sword before a giant open hand. A brush or two inked fingers drawing a mark along the blade. - The hand does not touch the blade and is as large as his head. True size, on the steel. - The orange coat ends in a square cut. Let it run out along the edge.
+al_calx	FIX	FIX [far fist] - The fist lies over the bowl's side and rim. Hand under the bowl, thumb on the rim. - The Duelist's glove is grey and see-through. Fill solid.
+al_rough_cut	FIX	FIX [elbow] - The foe is outline only behind the flames, sill and rain showing through. Fill solid. - The torch is a smooth wooden cup on a stick: reads as a spoon. Bound rag, charred.
+el_turn_the_page	FIX	FIX [plank] - The book is open to us while he stands at its side. Turn it to him, or place him behind it, facing us. - His near hand is a knot of dark fingers. Draw it flat on the page's edge.
+el_seal_the_jar	CLEAN	CLEAN [plank, round stub]

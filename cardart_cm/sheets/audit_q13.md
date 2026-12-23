@@ -1,4 +1,4 @@
-# Audit q13 (20 live cards)
+# Audit q13 (20 live cards): CLEAN 3, FIX 16, SERIOUS 1, RESTAGE 0
 Judged as if the shared arm parts were already cured: they stand in [brackets] and do not set the class. Left/right = as seen on the card.
 Names as in audit_q12.md; "cup sleeve" = sleeve piece shaped like a cup or pocket with a fist on its rim and no forearm (as Hurled Pitch, q10-17).
 

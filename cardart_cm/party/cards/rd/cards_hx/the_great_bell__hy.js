@@ -5,7 +5,7 @@ const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../part
 module.exports = () => {
   const C = hy.card('the_great_bell', { land: [500, 220] }), lit = '#fff0c0'; N.tideRiver(C, { by: 246 });
   const o = { L: [330, 100], lit, eyes: 'wide', rimW: 3, alw: 2.8, shadow: false }, foe = (x, y, k, seed, head, fn, lean = 0) => fn(Y.foe(C, [[x, y], [x + 1, y - 122 * k], [x - 1 + lean * 0.4, y - 240 * k], [x - 8 + lean, y - 340 * k], [x - 26 + lean, y - 408 * k]], k, -1, { ...o, seed, head }), (a, b) => [x + a * k, y - b * k]);
-  { const x = 58, y = 256, k = 0.31, q = (a, b) => [x + a * k, y - b * k], M = Y.foe(C, [[x, y], [x, y - 122 * k], [x, y - 240 * k], [x + 6, y - 340 * k], [x + 22, y - 408 * k]], k, 1, { ...o, seed: 4, head: 4 }); M.sword(q(-50, 312), q(-116, 220), q(-110, 120), 112, 62, 6.4); M.arm(q(50, 312), q(112, 214), q(96, 110), 'open'); }
+  { const x = 88, y = 256, k = 0.31, q = (a, b) => [x + a * k, y - b * k], M = Y.foe(C, [[x, y], [x, y - 122 * k], [x, y - 240 * k], [x + 6, y - 340 * k], [x + 22, y - 408 * k]], k, 1, { ...o, seed: 4, head: 4 }); M.sword(q(-50, 312), q(-116, 220), q(-110, 120), 104, 58, 6.4); M.arm(q(50, 312), q(112, 214), q(96, 110), 'open'); }
   foe(886, 258, 0.33, 7, 12, (M, q) => { J.up(C, M, q(-58, 316), q(-150, 300), q(-96, 420), true); J.up(C, M, q(50, 316), q(120, 330), q(66, 430)); });
   foe(1006, 254, 0.31, 9, -4, (M, q) => { M.arm(q(-54, 312), q(-126, 240), q(-150, 140), 'open'); M.sword(q(50, 312), q(120, 230), q(150, 170), 20, 56, 6); }, 12);
   N.moorStake(C, [1072, 404], 96, 10, 8); N.moorStake(C, [1010, 380], 62, 8, -6);

@@ -1,4 +1,4 @@
-# Audit q12 (20 live cards)
+# Audit q12 (20 live cards): CLEAN 8, FIX 12, SERIOUS 0, RESTAGE 0
 Judged as if the shared arm parts were already cured: they stand in [brackets] and do not set the class. Left/right = as seen on the card.
 Alchemist names as before: "far sleeve", "elbow" (audit_q10.md); "far fist" = his far fist on a prop or at the belt with no arm; "round stub" (audit_q15.md). "no place" = only haze or rays behind it (FIX for that alone).
 
