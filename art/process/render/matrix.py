@@ -9,9 +9,9 @@ for l in open(H + '/queue.txt'):
     elif k == 'room': name, c = f'room {w[1]}', f'python3 tools/art/rooms_fast.py {w[1]} 3.5'
     elif k == 'figures': o = [x for x in w[1:] if x.startswith('--')]; name, c = 'figures ' + ' '.join(x for x in w[1:] if not x.startswith('-'))[:60], f'python3 tools/art/figures_dense.py --jobs 3 --redrawn {" ".join(w[1:])}'
     elif k == 'keepers': name, c = 'keepers ' + ' '.join(w[1:])[:60], f'python3 tools/art/keepers_dense.py {" ".join(w[1:])}'
-    elif k == 'event': name, c = f'event {w[1]}', f'tools/art/events/kit2/final {" ".join(w[1:])}'
+    elif k == 'event': name, c = 'event ' + ' '.join(w[1:])[:60], f'tools/art/events/kit2/final {" ".join(w[1:])}'
     else: raise SystemExit('queue.txt: no such kind: ' + l)
     name = re.sub(r'[^A-Za-z0-9_. -]', '-', name).strip(); assert name not in seen, 'twice: ' + name; seen.add(name)
-    J.append(dict(name=name, kind=k, cmd=c))
+    J.append(dict(name=name, slug=re.sub(r'[^A-Za-z0-9_-]+', '-', name)[:80], kind=k, cmd=c))
 assert len(J) <= 256, 'GitHub takes 256 jobs a run'
 print('jobs=' + json.dumps(J)); print('any=' + ('yes' if J else 'no'))

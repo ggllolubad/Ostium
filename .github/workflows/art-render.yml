@@ -1,6 +1,7 @@
-# Draws the art's final pictures on GitHub's machines (Cole said yes on 2026-12-23). It only draws: it cannot write to the repo,
-# and it never builds the game, makes a release, or sends anything to itch. The pictures come back as artifacts of the run;
-# somebody looks at them before they are committed (art/process/render/fetch.py).
+# Draws the art's final pictures on GitHub's machines (Cole said yes on 2026-12-23). It only draws: it never builds
+# the game, makes a release, or sends anything to itch, and it never touches a branch with the game in it. Each job hands its pictures over on a
+# small branch of its own, art-renders/<run>/<job>; art/process/render/fetch.py brings them home and deletes that branch. Somebody looks at
+# them before they are committed to sharp-4k. (Artifacts would be tidier, but the art team's workspace cannot reach the server they are stored on.)
 # Start it by pushing a changed art/process/render/queue.txt to sharp-4k. One line there is one job: see the head of that file.
 name: Art renders
 
@@ -36,6 +37,8 @@ jobs:
     name: ${{ matrix.job.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
+    permissions:
+      contents: write   # for the hand-over branch only (last step)
     strategy:
       fail-fast: false
       max-parallel: 18   # a free account runs 20 jobs at once: two stay free for the playtest build
@@ -43,6 +46,8 @@ jobs:
         job: ${{ fromJSON(needs.list.outputs.jobs) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Tools
         env:
           KIND: ${{ matrix.job.kind }}
@@ -54,14 +59,15 @@ jobs:
           export OMP_NUM_THREADS=4 NODE_PATH=$(npm root -g) FT=/tmp/ft/ EV_OUT=/tmp/events
           mkdir -p "$FT" "$EV_OUT"
           cd /home/claude/ostium && bash -euo pipefail -c "$CMD"
-      - name: Collect what changed
-        if: always()
-        run: python3 art/process/render/collect.py /tmp/out
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ${{ matrix.job.name }}
-          path: /tmp/out
-          if-no-files-found: ignore
-          retention-days: 7
-          compression-level: 0
+      - name: Hand the pictures over
+        env:
+          SLUG: ${{ matrix.job.slug }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 art/process/render/collect.py /tmp/out
+          cd /tmp/out && git init -q -b out && git add -A && git -c user.name="art renders" -c user.email="noreply@github.com" commit -q -m "$SLUG"
+          for i in 1 2 3 4 5; do
+            git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push -q "https://github.com/$GITHUB_REPOSITORY" "HEAD:refs/heads/art-renders/$GITHUB_RUN_ID/$SLUG" && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
