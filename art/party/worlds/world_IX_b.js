@@ -1902,7 +1902,7 @@ module.exports = {
     { key: 'court_fool', name: 'Court Fool', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: courtFool },
     { key: 'kings_hawk', name: "The King's Hawk", tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: kingsHawk },
     { key: 'sexton_beetles', name: 'Sexton Beetles', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: sextonBeetles },
-    { key: 'barrow_mason', name: 'Barrow Mason', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: barrowMason },
+    { key: 'barrow_mason', name: 'Barrow Mason', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: require('./barrow_mason').mason },
     { key: 'rat_catcher', name: 'Rat-Catcher', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: ratCatcher },
   ],
 };
