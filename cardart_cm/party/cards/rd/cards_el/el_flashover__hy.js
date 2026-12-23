@@ -1,15 +1,19 @@
 'use strict';
 // Flashover (redraw 2026-12-22). A rich room hung with tapestries, its air thick with the haze he has let into it. From behind the door's jamb he puts one arm round and shoves a lit torch in, his fist hard round its shaft -> the haze takes and the whole room goes at once, along the ceiling, down the hangings, over the floor -> the three foes in it are caught where they stood.
 // Anchor: the torch's head. Layers: room -> what goes behind them -> foes -> on them, before them -> jamb -> him -> torch, fist -> its own flame.
-const K = require('../r2kit'), PV = require('../parts_pv'), M = require('../parts_el2'), E4 = require('../parts_el4'), E6 = require('../parts_el6'), Y = require('../parts_x2'), V = require('../parts_ve3'), { hy, f } = K;
+const P = require('../parts_el10'), K = require('../r2kit'), PV = require('../parts_pv'), M = require('../parts_el2'), E4 = require('../parts_el4'), E6 = require('../parts_el6'), Y = require('../parts_x2'), V = require('../parts_ve3'), { hy, f } = K;
 module.exports = (course = 'fire') => {
   const C = hy.card('el_flashover', { land: [420, 300], course }), [c0, c1, c2, cl] = M.CC[course], hd = [704, 284]; const c = V.tapestryRoom(C, {});
   V.roomGoes(C, M, E4, E6, course, 'back', hd);
-  const L = hd, o = s => ({ L, lit: cl, eyes: 'wide', seed: s, rimW: 4, glow: 0.24 }); let n = 0; const T = { push: ([F, p, R]) => { n++; if (course !== 'frost') return V.takeV(C, M, E6, course, F, { c: p, r: R }, { seed: n + 3 }); const [x, y] = p, y1 = [478, 566, 640][n - 1], w = R * 1.75; V.iceShell(C, [[x - w * 1.16, x + w * 1.16, y1], [x - w, x + w * 0.98, y1 - (y1 - y) * 0.6], [x - w * 0.9, x + w * 0.86, y + 6], [x - w * 0.8, x + w * 0.72, y - R * 0.7]], { seed: n * 3 + 2, cols: 4, crown: R * 0.5, cracks: 3, op: 0.8 }); } };
-  { const F = Y.foe(C, [[548, 478], [550, 408], [546, 344], [534, 292], [524, 260]], 0.66, 1, Object.assign(o(8), { head: -8 })); F.arm([518, 298], [470, 264], [446, 202], 'open'); F.arm([556, 302], [606, 304], [630, 246], 'open'); T.push([F, [540, 372], 44]); }
-  { const F = Y.foe(C, [[132, 560], [136, 460], [128, 376], [112, 308], [104, 262]], 0.9, 1, Object.assign(o(5), { head: -10 })); F.arm([148, 322], [218, 336], [254, 262], 'open'); T.push([F, [130, 420], 60]); }
-  { const F = Y.foe(C, [[366, 644], [370, 546], [362, 458], [344, 386], [334, 338]], 0.98, 1, Object.assign(o(3), { head: -12 })); F.arm([384, 402], [452, 444], [506, 392], 'open'); T.push([F, [362, 510], 66]); }
-  V.roomGoes(C, M, E4, E6, course, 'front', hd); c.wallR(); c.front();
+  const o = s => ({ L: hd, lit: cl, eyes: 'wide', seed: s, rimW: 4, glow: 0.24, face: 1 }), n = { v: 0 }, on = (F, u, y, r) => { const p = F.at(u, y); n.v++; F.solid(() => P.take10(C, course, F, p, r, { seed: n.v + 3 })); return F; };
+  // three foes, clear of one another: the far one with both arms up, the left one armed, the near one with its hand before it
+  const F1 = P.foe10(C, null, [], { ...o(8), p: [560, 486], k: 0.66, head: -8, bend: [0, 3, -4, -18, -30], near: { sh: [16, -236], el: [100, -254], wr: [128, -344], hand: 'open' }, far: { sh: [-50, -236], el: [-124, -262], wr: [-140, -352], hand: 'open' } }); on(F1, 13, 0.1, 40);
+  const F2 = P.foe10(C, null, [], { ...o(5), p: [166, 572], k: 0.9, head: -10, bend: [0, 4, -4, -20, -28], back: { arm: [[-60, -232], [-110, -262], [-112, -356]], axe: [-100, 84, 62, 1, 56] } }); F2.front([10, -232], [80, -190], [66, -286], 'open', true); on(F2, 14, 0, 52);
+  const F3 = P.foe10(C, null, [], { ...o(3), p: [358, 650], k: 0.94, head: -12, bend: [0, 4, -4, -22, -32], far: { sh: [-52, -232], el: [-92, -176], wr: [-84, -92], hand: 'open' } }); F3.front([10, -232], [82, -186], [130, -246], 'open', true); on(F3, 14, 0, 58);
+  for (const F of [F1, F2, F3]) F.eyes();
+  if (course === 'fire') { P.fire10(C, [[-20, 566], [150, 588], [330, 578], [500, 560], [610, 556], [700, 560]], [[-20, 660], [150, 660], [330, 660], [500, 640], [620, 590], [700, 562]], { seed: 8, lick: 74, n: 17, from: 0.0, to: 0.96, soft: 0.001, k: 1.3 }); }
+  else if (course === 'void') { for (const [x, y, w] of [[60, 600, 90], [250, 612, 110], [480, 604, 100]]) P.strike10(C, 'void', [x, y], w, { seed: Math.round(x / 9) }); }
+  else V.roomGoes(C, M, E4, E6, course, 'front', hd); c.wallR(); c.front();
   const sc = 1.24, R = M.mage(C, { torso: 12, head: 0 }, { at: [1000, 486], scale: sc, mirror: true, course }, { n: { to: [838, 336], grip: 201, bend: 1, len: 1.3 }, f: { to: [930, 560], bend: 1, len: 1 } }); R.draw({ near: false }); R.eye();
   V.torchStaff(C, [882, 353], hd); R.top('n'); R.veins('n'); if (course !== 'water' && course !== 'lightning') M.lick(C, course, [hd[0] - 4, hd[1] + (course === 'fire' ? 4 : -8)], course === 'fire' ? 84 : 56, { seed: 4 });
   return C.svg();

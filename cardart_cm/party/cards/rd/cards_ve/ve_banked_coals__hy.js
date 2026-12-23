@@ -8,9 +8,11 @@ module.exports = () => { const C = hy.card('ve_banked_coals', { land: [560, 360]
   PV.steamCloud(C, [[566, 110], [584, 60], [560, 16], [592, -40]], 18, 52, { op: 0.5, seed: 3, col: '#c8b8b8', shade: '#6a5a6a' });
   const F = V.foe(C, [1000, 592], 508, -1, { bend: [22, 14, 2, -14, -22], L: [560, 380], lit, eyes: 'wide', seed: 4, head: 8, far: null });
   const mo = V.charStack(C, [566, 552], 262, 452);
-  // its sword, thrust in at chest height; the other arm up against the heat
-  { const w = [882, 292], g = [w[0] - 18, w[1] - 3], tip = [736, 250]; V.softSword(C, [g, [826, 286], [792, 280], [762, 268], tip], 26); { const q = [[-20, 4], [-12, -12], [4, -15], [17, -6], [19, 8], [4, 15], [-12, 14]].map(([x, y]) => [tip[0] + x - 3, tip[1] + y]); V.P(C, smooth(q, true, 0.6), '#6a4a2c', `stroke="${INK}" stroke-width="3.6"`); C.raw(`<path d="M${tip[0] - 14},${tip[1] - 8}l-6,-12M${tip[0] - 4},${tip[1] - 12}l-1,-13M${tip[0] + 6},${tip[1] - 11}l5,-11" stroke="#8a8a4c" stroke-width="3" stroke-linecap="round"/><path d="M${tip[0] + 2},${tip[1] + 13}q10,-2 15,-9" stroke="#ffb050" stroke-width="3.4" fill="none" stroke-linecap="round"/>`); } F.arm(F.sh(1), [954, 322], w, null); const h = V.hilt(C, g, 188, 1.1); F.grip([h[0] + 2, h[1]], 188); }
-  require('../parts_fix3').handUp(C, F, F.sh(-1), [934, 252], [872, 186]);
+  // its sword, straight, driven into the turf at chest height: only the steel right at the turf glows; the other hand up against the heat
+  { const g = [896, 262], a = 189, l = 174, t = a * Math.PI / 180, tip = [g[0] + Math.cos(t) * l, g[1] + Math.sin(t) * l]; PV.halo(C, tip, 74, 0.9, '#ff8a30'); V.thrustSword(C, g, a, l, 19);
+    V.foeArm(C, F, F.sh(1), [1000, 312], [928, 272], null, 0.74); const h = V.hilt(C, g, a, 1.05); F.grip([h[0] + 2, h[1]], a);
+    for (const [x, y, z, c] of [[2, -14, 14, '#55502c'], [-7, 2, 15, '#5c4228'], [3, 15, 14, '#4c4a28']]) { V.P(C, smooth([[-1, 0.2], [-0.7, -0.7], [0.1, -0.9], [0.8, -0.5], [0.9, 0.4], [0.1, 0.9], [-0.7, 0.8]].map(([u, v]) => [tip[0] - 5 + x + u * z, tip[1] + y + v * z * 0.66]), true, 0.6), c, 'stroke="#1a120a" stroke-width="2.6"'); } for (let i = 0; i < 9; i++) C.raw(`<path d="M${f(tip[0] - 14 + i * 3.4)},${f(tip[1] - 16 + (i * 7) % 12)}q-1,-8 ${-6 + (i * 5) % 11},${-13 - (i * 3) % 7}" stroke="${i % 2 ? '#8a8a4c' : '#565c2c'}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`); }
+  V.foeArm(C, F, F.sh(-1), [936, 226], [874, 172], { open: -122, flip: true }, 0.74);
   V.rake(C, [752, 588], [846, 398]);
   const h1 = mo.at(-0.4, 0.74), h2 = mo.at(-0.86, 0.3); PV.halo(C, [150, 300], 240, 0.4, '#ffb080');
   for (const h of [h1, h2]) V.shade(C, h[0] + 6, h[1] + 10, 40, 22, 0.75);

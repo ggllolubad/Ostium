@@ -16,9 +16,11 @@ module.exports = () => {
   pole(3.3, 2.32, [-2.7, 3.1]); cl(3.3, 2.32, -2.55, -1.15, 1.66, '#35587e', { seed: 12, sway: 8 }); cl(3.3, 2.32, 1.42, 2.85, 1.72, '#d0a040', { seed: 14, sway: 6 });
   PV.halo(C, [560, 260], 330, 0.35, '#fff2d0');
   // the foe, pail in both hands, thrown out to its full reach
-  const m = [730, 256], pa = 186;
-  const M = Z.foe(C, [906, 610], 560, { k: 0.8, face: -1, bend: [18, 12, 0, -14, -26], head: 8, L: [500, 120], lit, glow: 0.26, eyes: 'open', seed: 5, armF: [[812, 196], [752, 178], { hand: 'claw', a: 40, flip: true }] });
-  const PP = Z.pail(C, m, pa, 62, 104); void PP; A5.foeArm(C, M, M.at(24.4, 0.1), [884, 372], [824, 322], 0.8, { hand: null }); Z.fistOver(C, [806, 306], 206, 0.8, M);
+  const m = [724, 262], pa = 188;
+  // its far arm goes over the pail: the hand hooks round the rim's far edge; the near one bears the pail's foot from below
+  const M = Z.foe(C, [906, 610], 560, { k: 0.8, face: -1, bend: [18, 12, 0, -14, -26], head: 8, L: [500, 120], lit, glow: 0.26, eyes: 'open', seed: 5, armF: [[838, 168], [768, 180], { hand: null }] });
+  Z.pail(C, m, pa, 62, 108); Z.fistOver(C, [762, 192], 128, 0.8, M);
+  const nearArm = () => { A5.foeArm(C, M, M.at(24.4, 0.1), [914, 396], [848, 344], 0.8, { hand: null }); Z.fistOver(C, [834, 322], 236, 0.8, M, { flip: true }); }; nearArm();
   // tar: the last of it out of the pail, the body of it over the gap, breaking up
   const TAR = { body: '#1d1613', low: '#0c0908', lite: '#ffdca8', deep: '#000000' };
   const chest = X => {
@@ -33,14 +35,14 @@ module.exports = () => {
     const bead = (x, y, z, t = 0) => { if (t) Z.line(X, [[x + 1, y - t], [x, y]], z * 0.34, '#3a2208', 0.55, Z.blur(C, 1)); X.raw(`<path d="${smooth([[x - z * 0.4, y - z * 1.15], [x + z * 0.4, y - z * 1.15], [x + z * 0.96, y - z * 0.1], [x + z * 0.7, y + z * 0.85], [x, y + z * 1.08], [x - z * 0.7, y + z * 0.85], [x - z * 0.96, y - z * 0.1]], true, 0.95)}" fill="#15100e" stroke="#000" stroke-width="2.4"/><ellipse cx="${x - z * 0.34}" cy="${y - z * 0.3}" rx="${z * 0.2}" ry="${z * 0.36}" fill="#ffe8c0" opacity="0.95"/><path d="M${x + z * 0.1},${y + z * 0.8}Q${x + z * 0.68},${y + z * 0.6} ${x + z * 0.7},${y}" stroke="#c89048" stroke-width="2" fill="none" opacity="0.8"/><path d="M${x - z * 0.7},${y + z * 1.3}Q${x},${y + z * 1.6} ${x + z * 0.8},${y + z * 1.2}" stroke="#5a3a10" stroke-width="${z * 0.3}" fill="none" opacity="0.35"/>`); };
     for (const [x, y, z, t] of [[306, 392, 12, 70], [350, 470, 16, 40], [322, 522, 11, 90], [306, 470, 7, 40], [378, 420, 8, 50], [430, 462, 15, 70], [384, 520, 17, 60], [444, 530, 10, 60], [414, 512, 6, 0], [352, 528, 6, 0], [290, 520, 8, 60], [452, 430, 6, 0], [340, 430, 5, 0]]) bead(x, y, z, t);
     X.raw('</g>'); };
-  const R = Z.al(C, { torso: -6, head: 40, thigh_f: -18, shin_f: 12, thigh_n: 10, shin_n: 6 }, { foot: [336, 606], scale: 0.92, lit: { dx: -5, dy: 4, rim: lit } }, { chest, f: { to: [500, 118], hand: 'open', front: true, turn: -18 }, n: { to: [172, 250], hand: 'open', turn: 10 } });
+  const R = Z.al(C, { torso: -6, head: 40, thigh_f: -18, shin_f: 12, thigh_n: 10, shin_n: 6 }, { foot: [336, 606], scale: 0.92, lit: { dx: -5, dy: 4, rim: lit } }, { chest, f: { to: [500, 118], hand: 'open', front: true, turn: -18 }, n: { to: [262, 402], hand: 'fist', grip: -80 } });
   R.put();
   // tar over the gap: thick, black, torn into ropes and gobs, its front breaking on the wax
-  const rp = (q, w, sd) => A.ribD(q, w, 40, 0.22, sd);
-  A3.wetMass(C, [rp([[712, 226], [700, 262], [690, 298], [684, 330], [688, 372]], [10, 20, 13, 7, 9], 3), rp([[704, 276], [672, 274], [642, 266], [606, 266]], [16, 13, 8, 3], 5), rp([[584, 268], [560, 262], [536, 268], [506, 272]], [4, 13, 10, 3], 6), rp([[486, 276], [462, 272], [436, 284]], [3, 11, 20], 7), rp([[640, 238], [610, 226], [584, 230]], [3, 9, 2], 8), rp([[548, 228], [518, 224], [494, 236]], [2, 9, 3], 9), rp([[616, 298], [588, 302], [566, 310]], [3, 9, 3], 2)], { ...TAR, tear: 3, seed: 5 });
-  const gb = [[676, 222, 9, 0.2], [656, 306, 8, 0.4], [628, 330, 6, 0.6], [574, 336, 7, 0.4], [534, 312, 9, 0.2], [506, 302, 6, 0.1], [474, 246, 7, -0.2], [566, 200, 7, 0.1], [522, 190, 5, -0.2], [690, 392, 7, 1.5], [688, 420, 5, 1.5]];
-  // what flies off where it strikes: thrown back and out, not on his face
-  for (const [an, d, z] of [[-70, 66, 6], [-52, 84, 8], [-34, 62, 6], [-20, 96, 7], [16, 60, 7], [34, 86, 9], [52, 58, 6], [64, 96, 7], [82, 74, 5], [-88, 48, 5], [44, 120, 5], [-44, 116, 5], [8, 88, 5]]) gb.push([430 + Math.cos(an * Z.D2) * d * 0.8, 284 + Math.sin(an * Z.D2) * d, z, an * Z.D2]);
-  A.gobs(C, gb.map(q => [...q, 1.4]), { body: '#1d1613', lite: '#ffdca8', deep: '#000' });
+  // one thrown sheet: as wide as the pail where it leaves it, thinning, holes opening in it, drawn out into strings, the strings into drops
+  const N = q => smooth(q, true, 0.7), sheet = N([[732, 206], [690, 190], [640, 184], [590, 190], [540, 206], [494, 226], [456, 238], [432, 226], [408, 206], [402, 232], [372, 222], [380, 248], [340, 250], [364, 272], [328, 296], [368, 298], [372, 330], [396, 306], [416, 336], [424, 302], [446, 288], [474, 268], [514, 252], [552, 246], [590, 250], [560, 268], [536, 290], [516, 316], [544, 302], [580, 282], [616, 276], [632, 290], [628, 330], [634, 352], [642, 326], [652, 300], [668, 312], [664, 372], [670, 416], [680, 370], [688, 326], [714, 324]]), slit = q => ' ' + N(q.slice().reverse());
+  A3.wetMass(C, [sheet + slit([[566, 222], [604, 210], [654, 212], [676, 220], [640, 226], [600, 226]])], { ...TAR, tear: 3, seed: 5 });
+  const gb = [[671, 436, 7, 1.5, 1.3], [673, 462, 5, 1.5, 1.2], [635, 372, 6, 1.5, 1.3], [506, 332, 7, 2.3, 1.7], [492, 350, 5, 2.3, 1.5], [600, 172, 6, 3, 1.6], [546, 186, 5, 2.8, 1.6], [500, 206, 6, 2.7, 1.7], [476, 210, 4, 2.7, 1.5], [590, 304, 5, 2.5, 1.5]];
+  for (const [an, d, z] of [[-70, 60, 4], [-50, 76, 6], [-34, 58, 4], [48, 74, 6], [62, 92, 5], [78, 66, 4], [36, 100, 4]]) gb.push([428 + Math.cos(an * Z.D2) * d * 0.8, 284 + Math.sin(an * Z.D2) * d, z, an * Z.D2, 1.6]);
+  A.gobs(C, gb, { body: '#1d1613', lite: '#ffdca8', deep: '#000' });
   for (const [q, w0, w1, o, sd] of [[[[560, 200], [574, 150], [548, 104], [570, 50]], 14, 40, 0.3, 4], [[[660, 190], [676, 140], [654, 90], [670, 40]], 14, 36, 0.26, 8], [[[420, 220], [440, 170], [424, 120]], 10, 26, 0.22, 6]]) PV.steamJet(C, q, w0, w1, { op: o, seed: sd });
   return C.svg(); };

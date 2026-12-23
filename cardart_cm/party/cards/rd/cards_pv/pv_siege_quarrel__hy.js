@@ -3,7 +3,7 @@
 // 3D: he stands eight paces off on the quarry floor, the foe a little nearer us. Layers: quarry -> him -> flight -> foe, far half -> bolt, wound -> near half, hand -> slivers.
 const K = require('../r2kit'), A = require('../parts_pv'), S = require('../parts_pvs'), G = S.G, V = require('../parts_pv5'), X1 = require('../parts_x1'), Y = require('../parts_x2'), Q6 = require('../parts_pv6'), PR = require('../parts_pvr'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_siege_quarrel', { land: [760, 330] }), lit = '#ffd8a0', L = [560, 180], r = A.rng11(9), s = 0.76; PR.stoneQuarry().quarry(C);
+  const C = hy.card('pv_siege_quarrel', { land: [760, 330] }), lit = '#ffd8a0', L = [560, 180], r = A.rng11(9), s = 0.76; S.quarry().quarry(C);
   const o = { at: [192, 380], scale: s, lit: { dx: -5, dy: 4, rim: lit } }, R = G.bowman(C, { torso: -6, head: 2, thigh_f: -16, shin_f: 6, thigh_n: 14, shin_n: 6 }, o, { deg: 9, cant: 42, span: 1.32 }), m0 = R.X.muzzle, u = R.X.u, P1 = a => [m0[0] + u[0] * a, m0[1] + u[1] * a];
   for (const q of ['foot_f', 'foot_n']) { const a = R.J(q); G.soft(C, a[0] + 8, a[1] + 16, 46, 7, 0.65); }
   const F = { spine: [[950, 700], [936, 580], [908, 470], [900, 356], [932, 284]], k: 0.98, face: -1, head: 14, L, lit, eyes: 'wide', seed: 6, glow: 0.14, col0: '#080605', wind: 0.12 }, M0 = A.cloakAt(C, F), t = A.crossings(M0.outline, m0, u)[0], en = P1(t + 34);

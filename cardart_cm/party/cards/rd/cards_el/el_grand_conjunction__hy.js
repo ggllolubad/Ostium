@@ -15,9 +15,9 @@ module.exports = (course = 'fire') => {
   F1.solid(() => {
     // both courses leave the white seam between the two worlds and fall side by side, each its own body
     const fall = (co, dx, w, sd, x1) => { const q = [[t[0] + dx * 0.3, t[1] - 14], [t[0] + dx * 0.6 + 4, 210], [t[0] + dx + 24, 330], [g[0] + x1 - 26, 450], [g[0] + x1, g[1] + 2]]; if (co === 'fire') P.fire10(C, q.map((v, i) => [v[0] - w * [0.16, 0.42, 0.62, 0.85, 1][i], v[1]]), q.map((v, i) => [v[0] + w * [0.16, 0.42, 0.62, 0.85, 1][i], v[1]]), { seed: sd, lick: 26, n: 10, from: 0.3, soft: 0.14, both: true, k: 0.9 }); else P.stream10(C, co, q, w * (co === 'frost' ? 0.8 : 1), { seed: sd, w0: 0.2, end: 0.9, down: 0.5, n: 3 }); };
-    fall(next, 22, 27, 7, 48); fall(course, -14, 42, 4, -26);
+    const one = () => fall(next, 24, 27, 7, 52), two = () => fall(course, -14, 42, 4, -26); if (course === 'lightning') { two(); one(); } else { one(); two(); }
     { const q = [-0.3, -0.1, 0.1, 0.3, 0.5].map(d => [A0[0] + Math.cos(u + d) * RA, A0[1] + Math.sin(u + d) * RA]); C.raw(`<path d="${A.ribD(q, [0.4, 9, 13, 16, 3], 40, 0.2, 3)}" fill="#fffbf0" filter="url(#soft)"/><path d="${A.ribD(q, [0.4, 5, 7, 9, 1], 40, 0.2, 3)}" fill="#ffffff"/>`); PV.halo(C, [t[0] + 2, t[1] + 10], 60, 1, '#ffffff'); PV.halo(C, [t[0] + 4, t[1] + 22], 40, 1, '#ffffff'); }
-    P.strike10(C, next, [g[0] + 56, g[1] - 2], 48, { seed: 8 }); P.strike10(C, course, [g[0] - 28, g[1] + 8], 74, { seed: 5 });
+    P.strike10(C, next, [g[0] + 56, g[1] - 2], 48, { seed: 8 }); P.strike10(C, course, [g[0] - 28, g[1] + 8], 74, { seed: 5 }); tuft({ p: [g[0] - 28, g[1] + 20], k: 0.66 }); tuft({ p: [g[0] + 62, g[1] + 8], k: 0.36 });
   });
   const F2 = mk(620, 22, { bend: [0, -6, -20, -44, -58], dy: [0, 2, 8, 18, 28], face: 1, head: -18, eyes: 'wide', seed: 6, near: { sh: [-22, -232], el: [44, -262], wr: [88, -330], hand: 'open' }, back: { arm: [[-88, -222], [-164, -236], [-206, -320]], axe: [-112, 88, 74, 1, 50] } }); tuft(F2);
   const F3 = mk(1022, 22, { bend: [0, 8, 22, 46, 58], dy: [0, 2, 8, 18, 26], face: -1, head: -18, eyes: 'wide', seed: 9, near: { sh: [24, -232], el: [-40, -262], wr: [-86, -330], hand: 'open' }, far: { sh: [74, -236], el: [136, -186], wr: [180, -112], hand: 'open' } }); tuft(F3);

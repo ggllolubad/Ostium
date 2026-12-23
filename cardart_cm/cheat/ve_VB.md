@@ -14,3 +14,5 @@
 - Wrong reads caught: stain with a leaf's veins = maple leaf; coals of one size = honeycomb; dark rings round eyes = goggles; drops with dark rings = bubbles; two arms on one side of a mast yard = crosses (furl the sails).
 - Stances: leaning back, hauling; long pole held up from under the arm; from behind, palms out; palms to both sides, elbows low; blessing over a bowl; both fists on a sheet's edge; far arm high, tipping; cup at the lips; cup at arm's length, hand on breast; singing, hands lifted; bent forward, breathing out.
 - `B.noWash(C, () => EL.hit(...))` keeps a black foe black under a kit hit (its wide light greys him).
+- After m66: `soak` (a course lying in cloth, no outline; stainRun read as a cable), `breathCone` + a bright plume drawn after him, `burn` is now a round-edged hole (runners made it a man, a lizard; spots = eyes; angular = a bolt), `thumbOn` (he holds a sheet: him first, the sheet over his fingers, then the thumb), cruet: tilt 50, fist through the loop (`handle`), view 'palm', bend -1.
+- A jet's end just under a hood = the foe vomits: end it 50 px lower, on the breast. W.ang gives radians.

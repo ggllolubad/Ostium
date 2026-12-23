@@ -10,7 +10,7 @@ module.exports = () => {
     else if (w === 'axe') { M.arm(P(-58, 296), P(-120, 210), P(-86, 150), 'fist'); M.axe(P(60, 296), P(134, 216), P(150, 318), -78, 126 * k, 70 * k, 1, 60 * k); }
     else { M.arm(P(60, 296), P(128, 196), P(172, 236), null); const a = -50 / 57.3, g = P(172, 236), e = (d) => [g[0] + Math.cos(a) * d * k, g[1] + Math.sin(a) * d * k]; V.longBlade(C, e(-34), e(270), 6.5); M.grip(g, -50); } }
   C.raw('<rect x="-10" y="470" width="470" height="70" fill="#5c7884" opacity="0.2" filter="url(#soft2)"/>'); FL.grass(); PR.rootFlare(C, 1066, 548, 96); W.front();
-  PR.stump(C, [800, 402], 74, 150);
+  PR.stump(C, [800, 402], 74, 138); S.rootsOut(C, 802, 540, 84, { roots: false }); for (let i = 0; i < 17; i++) { const x = 664 + i * 17; Q6.tuft(C, [x + (i * 7 % 5) * 2, 560 + (i * 5 % 4) * 4], 1 + (i * 3 % 4) * 0.12, { n: 6, dark: '#080d0e', lit: '#6c8484', seed: i + 40 }); }
   const o = { at: [796, 372], scale: s, mirror: true, skip: [1], lit: { dx: 5, dy: 4, rim: lit } }, F = U.fit(C, 'pursuivant', { torso: -2, head: -4 }, { at: o.at, scale: s, rot: 0, mirror: true }, { feet: { n: [668, 520], f: [628, 512] } });
   for (const [x, y] of [[660, 536], [620, 526]]) G.soft(C, x, y, 40, 6, 0.8);
   G.bowman(C, F.pose, o, { deg: 2, hold: [806, 330], over: false, state: 'loaded', cant: 40, span: 1.12, head: 'heavy', vane: '#f0e4c0', gn: 1.0, gf: 2.2 }).put();

@@ -6,7 +6,7 @@ module.exports = () => { const C = hy.card('swap', { land: [560, 240] }), c = G.
   const top = G.plankOver(C, c, -3.4, 3.4, 0.32, 2.8, 3.3, { mid: 0.05 }), s = 0.68, dx = 668, bx = 500;
   G.wetPrints(C, top, [[-2.1, 0.66], [-1.62, 0.84], [-1.12, 0.66], [-0.64, 0.84]], 1); G.wetPrints(C, top, [[2.26, 0.2], [1.8, 0.4], [1.34, 0.2]], -1, 1.25);
   const yF = top(0.4, 0.86)[1] + 3, yN = top(-0.2, 0.22)[1] + 3, ank = 47 * s, g = [dx - 90, yF - 442 * s - 52];
-  const d = U.fit(C, 'duelist', { torso: 9, head: -6, cape: 16, sash: 14 }, { at: [dx, yF - 316 * s], scale: s, hide: ['rapier', 'dagger'] }, { n: g, f: [dx + 92, yF - 452 * s], feet: { n: [dx - 104, yF - ank], f: [dx + 92, yF - ank] }, heel: { n: 14 } });
+  const d = U.fit(C, 'duelist', { torso: 9, head: -6, cape: 16, sash: 14 }, { at: [dx, yF - 316 * s], scale: s, hide: ['rapier', 'dagger'] }, { n: g, f: [dx + 2, yF - 372 * s], feet: { n: [dx - 104, yF - ank], f: [dx + 92, yF - ank] }, heel: { n: 14 } });
   U.feetShadow(C, [dx - 96, dx + 100], yF, 0.7);
   U.rapier(C, g, 187, 262, { part: 'blade', k: 0.95 }); K.lit(C, () => d.draw(), { ...lit, solid: 1 }); U.rapier(C, g, 187, 262, { part: 'hilt', k: 0.84 }); d.top(['hand_n']);
   const E = [bx - 158, yN - 400 * s], E2 = [bx - 150, yN - 236 * s];

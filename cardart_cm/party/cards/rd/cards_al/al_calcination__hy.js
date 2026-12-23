@@ -17,7 +17,7 @@ module.exports = () => {
   // the foe in ash: the cloak in grey, the peak of its hood broken away along a ragged line, then the crust's cracks over it
   const AC = { k: 0.8, face: -1, bend: [8, 6, 2, -4, -12], head: 18, L: [480, 200], lit: '#fff0d0', glow: 0.5, eyes: 'none', seed: 7, col0: '#8d877c', rimW: 4 }, X = new (require('../kit').Card)('x', { back: false }); X.pal = C.pal; const M = A5.foeTall(X, foot, H, AC), h = (x, y) => M.H(x, y), GR = { col: '#9a9488', rim: '#fff0d4' };
   W.slice(3).forEach((w, i) => wisp(w, i + 3)); Z.shade(C, foot[0], foot[1], 170, 14, 0.6);
-  { const { battleAxe } = require('../parts_bw'); battleAxe(C, [812, 358], [882, 566], { sd: 1, W: 58 }); }
+  { const { battleAxe } = require('../parts_bw'); battleAxe(C, [818, 372], [888, 524], { sd: -1, W: 54 }); }
   const aF = [M.at(25, -0.6), [806, 330], [838, 432], 0.8, { hand: null, op: 1, fade: 1 }], aN = [M.at(24.6, 0.05), [628, 402], [600, 296], 0.8, { hand: 'open', flip: true, op: 1 }], pd = a => A.handPaths(C, Q => A5.foeArm(Q, { col: '#000', rim: '#000' }, ...a));
   A5.foeArm(C, GR, ...aF); PV.gripFist(C, [838, 436], [0.32, 0.95], 0.8, { col: '#8d877c', rim: '#fff0d4', op: 1 }); Z.ashCracks(C, pd(aF), [760, 250, 880, 480], { g: 24, seed: 9, gone: 0.05 });
   const brk = [[-120, -60], [-84, -92], [-58, -104], [-40, -126], [-22, -118], [-8, -138], [12, -126], [28, -142], [44, -128], [64, -102], [120, -84]].map(p => h(...p)), id = 'cb' + C.id_(), low = [h(120, 200), [760, 700], [500, 700], [400, 300]]; C.def(`<clipPath id="${id}"><path d="M${brk.map(p => p.map(f).join(',')).join('L')}L1120,120V700H300V120Z"/></clipPath>`); void low;
@@ -35,8 +35,8 @@ module.exports = () => {
   for (let i = 0; i < 26; i++) { const x = 620 + r() * 250, y = 90 + r() * 500, z = 3 + r() * 9, a = r() * 6; if (x > 640 && x < 790 && y > 140) continue; const q = [0, 1.7, 3.1, 4.6].map(t => [x + Math.cos(a + t) * z * (0.7 + r() * 0.6), y + Math.sin(a + t) * z * (0.7 + r() * 0.5)]); Z.poly(C, q, ['#a8a298', '#8e8880', '#c8c2b6'][i % 3], 2.6); }
   C.raw(`<path d="${smooth([[600, 612], [640, 598], [690, 604], [740, 594], [800, 602], [850, 612], [840, 626], [610, 626]], true, 0.7)}" fill="#8a847a" stroke="${INK}" stroke-width="4"/>`); for (let i = 0; i < 40; i++) C.raw(`<circle cx="${f(610 + r() * 240)}" cy="${f(604 + r() * 14)}" r="${f(1 + r() * 3.4)}" fill="${r() < 0.5 ? '#d8d2c4' : '#4a443c'}"/>`);
   // him: the tongs coming down
-  const g1 = [352, 352], g2 = [274, 306], u = [g1[0] - g2[0], g1[1] - g2[1]], l = Math.hypot(...u), at = d => [g1[0] + u[0] / l * d, g1[1] + u[1] / l * d], e = at(212);
-  const R = Z.al(C, { torso: 12, head: 2, thigh_f: -22, shin_f: 14, thigh_n: 16, shin_n: 8 }, { foot: [206, 606], scale: 0.9, lit: { dx: -6, dy: 4, rim: lit } }, { n: { to: g2, grip: 210 }, f: { to: g1, grip: 210, front: true }, both: Q => A3.bigTongs(Q, at(-120), e, { w: 13, open: 17, coal: false }) });
-  R.put(); PV.halo(C, e, 74, 0.8, '#ffb050'); for (const s of [-1, 1]) { const n = [-u[1] / l, u[0] / l], P = (d, o) => [e[0] + u[0] / l * d + n[0] * o * s, e[1] + u[1] / l * d + n[1] * o * s]; Z.line(C, [P(-40, 17), P(-16, 15), P(4, 8)], 11, '#ff8a2c', 0.9); Z.line(C, [P(-26, 17), P(-12, 14), P(4, 8)], 6, '#fff2c0'); }
-  PV.steamJet(C, [e, [e[0] + 6, e[1] - 40], [e[0] - 8, e[1] - 80], [e[0] + 10, e[1] - 120]], 8, 26, { op: 0.4, seed: 5 });
+  // two thin reins, one in each hand, crossing at the rivet; the short curved jaws beyond it still white
+  const TG = Z.tongs2(C, [430, 312], 14, { hands: [168, 190], spread: [-17, 26], jaw: 128, w: 11 }), g1 = TG.h[0], g2 = TG.h[1], e = TG.tip;
+  const R = Z.al(C, { torso: 10, head: 4, thigh_f: -22, shin_f: 14, thigh_n: 16, shin_n: 8 }, { foot: [176, 606], scale: 0.9, lit: { dx: -6, dy: 4, rim: lit } }, { n: { to: g2, grip: TG.a[1] + 180 }, f: { to: g1, grip: TG.a[0] + 180, front: true }, both: Q => TG.draw(Q) });
+  R.put(); TG.hot(C); PV.steamJet(C, [e, [e[0] + 6, e[1] - 40], [e[0] - 8, e[1] - 80], [e[0] + 10, e[1] - 120]], 8, 24, { op: 0.35, seed: 5 });
   return C.svg(); };

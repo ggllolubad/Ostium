@@ -34,8 +34,8 @@ module.exports = () => {
   boot([138, 510], [184, 540], [194, 576], 0, 0.7); const N1 = Y.foe(C, [[70, 600], [58, 518], [70, 440], [106, 366], [138, 330]], 0.7, 1, { ...st2, seed: 5, head: 10, rimW: 3.8, near: { sh: [102, 382], el: [148, 452], wr: [208, 440], hand: 'open', drop: 0 } }); N1.cleaver([80, 378], [30, 318], [62, 240], -60, -1, 1.15); faces.push([148, 290, 60]);
   boot([984, 510], [938, 540], [926, 576], 180, 0.7); const N2 = Y.foe(C, [[1052, 600], [1064, 518], [1052, 440], [1016, 366], [984, 330]], 0.7, -1, { ...st2, seed: 8, head: 10, rimW: 3.8, near: { sh: [1020, 382], el: [974, 454], wr: [914, 444], hand: 'open', drop: 0 } }); N2.axe([1042, 378], [1092, 322], [1066, 246], -114, 74, 66, -1, 76); faces.push([974, 290, 60]);
   // her, walking through
-  V.under(C, 532, 600, 112, 10); const o = { at: [526, 374], scale: 0.75, torso: 4, head: -4, lit: { dx: -5, dy: 3, rim: lit } }, R0 = Q.seer(C, o, { n: { to: [702, 262], hand: 'open', a: -10 }, f: { to: [654, 372], hand: 'open', a: 6, dir: [0, 1] } });
-  faces.push([544, 195, 60, 70], [530, 380, 74, 220], [614, 300, 90, 40], [702, 262, 40]); R0.draw();
+  V.under(C, 532, 600, 112, 10); const o = { at: [526, 374], scale: 0.75, torso: 4, head: -4, lit: { dx: -5, dy: 3, rim: lit } }, R0 = Q.seer(C, o, { n: { to: [686, 340], hand: 'open', a: -34, dir: [-0.4, 1] }, f: { to: [624, 408], hand: 'open', a: 20, dir: [0, 1] } });
+  faces.push([544, 195, 60, 70], [530, 380, 74, 220], [614, 300, 90, 40], [686, 340, 40]); R0.draw();
   for (const [k, w, a, b] of [[-0.62, 5, 6, 38], [0, 8, 3, 40], [0.6, 5, 9, 39]]) { const q = []; for (let i = a; i <= b; i++) { const p = path0[i], z = path0[Math.max(0, i - 1)], l = Math.hypot(p[0] - z[0], p[1] - z[1]) || 1; q.push([p[0] - (p[1] - z[1]) / l * wS(i) * k, p[1] + (p[0] - z[0]) / l * wS(i) * k]); } C.raw(`<path d="${A.ribD(q, [0.3, w * 0.5, w, 0.6], 40, 0, 3)}" fill="#e8f6ff" opacity="0.4"/>`); }
   rim(5, 9, 6); field(70, 8, 11.5, 8, 1.8, 0, 596);
   return C.svg();

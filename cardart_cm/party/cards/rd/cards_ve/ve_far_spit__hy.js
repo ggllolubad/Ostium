@@ -16,10 +16,10 @@ module.exports = () => { const C = hy.card('ve_far_spit', { land: [900, 200] }),
   const o = { k: 1, tip: 26, roll: 0.62 }, s = B.bigSpoon(C, bt, sk, 112, o), q = (u, v) => s.at(u, v);
   { const e = Array.from({ length: 18 }, (_, i) => { const t = i / 18 * 6.283; return q(0.1 + Math.cos(t) * 0.76, 0.12 + Math.sin(t) * 0.74); }); PV.halo(C, q(0.1, 0), 90, 0.7, '#ff8a30'); C.raw(`<path d="${B.S(e)}" fill="#ffa030" stroke="#7a2c0c" stroke-width="3"/>`); }
   B.coals(C, [[-0.56, 0.06, 13], [-0.34, -0.36, 14], [-0.3, 0.42, 14], [-0.06, 0.0, 17], [-0.02, -0.5, 13], [0.02, 0.56, 14], [0.26, -0.3, 16], [0.3, 0.3, 16], [0.56, -0.1, 14], [0.62, 0.4, 13]].map(([u, v, z2]) => [...q(u, v), z2]));
+  B.bigSpoon(C, bt, sk, 112, { ...o, part: 'lip' });
   const mth = F.H(42, -18);
-  E3.faceClip(C, F, () => B.fireRun(C, [q(0.1, 0), q(0.7, 0.05), q(1.05, 0.2), [lerp(q(1.05, 0.2), mth, 0.62)[0] + 8, lerp(q(1.05, 0.2), mth, 0.62)[1] - 4], mth, [mth[0] + 8, mth[1] + 26]], [12, 19, 18, 17, 18, 10], { up: 58, n: 14, drops: 0 }));
+  E3.faceClip(C, F, () => B.fireRun(C, [q(-0.12, -0.05), q(0.6, 0.05), q(1.05, 0.2), [lerp(q(1.05, 0.2), mth, 0.62)[0] + 8, lerp(q(1.05, 0.2), mth, 0.62)[1] - 4], mth, [mth[0] + 8, mth[1] + 26]], [1, 15, 19, 17, 18, 10], { up: 58, n: 14, drops: 0 }));
   E3.faceClip(C, F, () => { const m = lerp(F.eyesAt[0], F.eyesAt[1], 0.5); C.raw(`<ellipse cx="${f(m[0])}" cy="${f(m[1] - 9)}" rx="30" ry="15" fill="#0a0504" filter="url(#soft)"/><ellipse cx="${f(m[0])}" cy="${f(m[1] - 9)}" rx="26" ry="12" fill="#0a0504" filter="url(#soft)"/>`); });
   E3.eyes(C, { eyesAt: F.eyesAt.map(p => [p[0], p[1] - 8]) }, F.k * 1.1);
-  B.bigSpoon(C, bt, sk, 112, { ...o, part: 'lip' });
   V.bright(C, 1.2, () => { R.top('f', ['hand']); R.top('n'); });
   return C.svg(); };

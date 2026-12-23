@@ -4,14 +4,15 @@
 // stand in the ground -> the next has set one foot over the chalk, and the bolt is in it; he does not watch, he is already reaching the lever down to the string for the one after.
 // 3D: seen from a little above. Everything on the ground is laid out in ground coordinates (gx across, gz away) and projected.
 // Layers: dusk, moor -> lime -> far stakes -> fallen foe, spent bolts -> foe, bolt -> near stakes -> him, bow3 nose-down, lever.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), G = require('../parts_pv4'), Z3 = require('../parts_pv3'), U = require('../parts_du2'), V = require('../parts_pv5'), Q6 = require('../parts_pv6'), { hy, f, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../parts_pvs'), PR = require('../parts_pvr'), G = S.G, Z3 = require('../parts_pv3'), U = require('../parts_du2'), V = require('../parts_pv5'), Q6 = require('../parts_pv6'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_kill_zone', { land: [800, 330] }), r = A.rng11(17), D = (q, z = true) => 'M' + q.map(p => p.map(f).join(',')).join('L') + (z ? 'Z' : '');
   const fy = 262, vy = 60, VX = 560, GP = (gx, gz) => { const k = 1 / (1 + gz), y = vy + (640 - vy) * k; return [VX + gx * k, y]; };   // gz 0 = the frame's foot, 1.87 = the wall
   // an open moor at dusk, the last light low at the left
   A.nightSky(C, { moon: null, hor: fy + 10, top: '#23262e', low: '#a8835c', stars: 10, clouds: 12, seed: 44, roofs: [[[-10, fy + 10], [-10, 226], [120, 206], [300, 232], [470, 214], [640, 236], [820, 198], [980, 222], [1130, 204], [1130, fy + 10]]], tone: ['#33302e'] }); A.halo(C, [250, 250], 460, 0.55, '#f0b070');
-  for (const [x, h] of [[700, 58], [716, 50], [1010, 74]]) C.raw(`<path d="M${x},${fy}q-4,${-h * 0.5} 2,${-h}M${x},${fy - h * 0.55}l${h * 0.3},${-h * 0.3}M${x},${fy - h * 0.4}l${-h * 0.26},${-h * 0.32}M${x + 1},${fy - h * 0.8}l${h * 0.16},${-h * 0.16}" stroke="#1c1a1a" stroke-width="4" fill="none" stroke-linecap="round"/>`);
-  A.turf(C, { gy: fy, L: [420, 300], lit: '#d0b078', mid: '#5c5240', dark: '#1a1712', tufts: 150, seed: 8 });
+  S.tree(C, [716, fy + 4], 76, { seed: 6, w: 4.4, lean: 0.1, col: '#1c1917', bark: false, depth: 2 }); S.tree(C, [1034, fy + 5], 92, { seed: 11, w: 5.4, lean: -0.12, col: '#1c1917', bark: false, depth: 2 });
+  for (const [x, h] of []) C.raw(`<path d="M${x},${fy}q-4,${-h * 0.5} 2,${-h}M${x},${fy - h * 0.55}l${h * 0.3},${-h * 0.3}M${x},${fy - h * 0.4}l${-h * 0.26},${-h * 0.32}M${x + 1},${fy - h * 0.8}l${h * 0.16},${-h * 0.16}" stroke="#1c1a1a" stroke-width="4" fill="none" stroke-linecap="round"/>`);
+  A.turf(C, { gy: fy, L: [420, 300], lit: '#d0b078', mid: '#5c5240', dark: '#1a1712', tufts: 150, seed: 8 }); V.fadeEdge(C, fy + 2, '#4a4032', 46, 0.95);
   // ---- the chalk: a border ruled twice over by hand, range lines, tallies
   const X0 = -120, X1 = 440, Z0 = 0.11, Z1 = 1.42, chalk = (a, b, w, op = 0.9, seed = 1) => { const q = A.rng11(seed), n = 36, U = [], V = []; for (let i = 0; i <= n; i++) { const t = i / n, p0 = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], along = Math.abs(b[1] - a[1]) > 0.2, h = w * (0.8 + q() * 0.5), e = (q() - 0.5) * 3; U.push(along ? GP(p0[0] - h + e, p0[1]) : GP(p0[0], p0[1] + h * 0.0024)); V.unshift(along ? GP(p0[0] + h + e, p0[1]) : GP(p0[0], p0[1] - h * 0.0024)); } C.raw(`<path d="${D([...U, ...V])}" fill="#f2ead6" opacity="${op}"/>`); for (let i = 0; i < 60; i++) { const t = q(), k = i % 2 ? U : V, p = k[Math.floor(t * n)]; C.raw(`<circle cx="${f(p[0] + (q() - 0.5) * 9)}" cy="${f(p[1] + (q() - 0.5) * 4)}" r="${f(0.7 + q() * 1.6)}" fill="#f2ead6" opacity="0.6"/>`); } };
   { const q = [GP(X0, Z0), GP(X1, Z0), GP(X1, Z1), GP(X0, Z1)]; C.raw(`<path d="${D(q)}" fill="#f0d8a8" opacity="0.10"/>`); let h = ''; for (let i = 1; i < 16; i++) { const t = i / 16, a = GP(X0 + (X1 - X0) * t, Z0), b = GP(X0 + (X1 - X0) * Math.max(0, t - 0.34), Z1 * Math.min(1, t / 0.34)); h += `M${a.map(f)}L${b.map(f)}`; } }
@@ -30,15 +31,15 @@ module.exports = () => {
     for (const z of [[[58, -40], [6, -28], [-62, -20], [-108, -6]], [[66, -22], [10, -10], [-50, -2], [-90, 10]], [[60, -4], [22, 6], [-10, 12]]]) line(z, 6, 0.45);
     // the hood, on its side, its opening turned down into the ground; the near arm folded under
     C.raw(`<path d="${K.smooth(Z([[70, -34], [90, -46], [120, -44], [146, -28], [142, -10], [122, 4], [94, 8], [72, -4]]), true, 0.85)}" fill="#0d0908" stroke="${rim}" stroke-width="3" stroke-opacity="0.8"/>`); line([[82, -36], [100, -22], [104, 2]], 5, 0.4); line([[104, -40], [120, -24], [120, 0]], 5, 0.35);
-    Q6.stuck(C, Z([[2, -22]])[0], [0.42, 0.907], { L: 106, out: 82, w: 9, k: 0.6, runs: [[2, 26, 3], [-9, 16, 2.4]], vane: '#efe2bd', head: 'iron' });
+    S.shot(C, Z([[2, -22]])[0], [0.42, 0.907], { L: 106, out: 82, w: 9, k: 0.7, runs: [[2, 26, 3]], vane: '#efe2bd', head: 'iron', seed: 8 });
     // grass standing in front of it all along
     G.soft(C, p[0] + 6, p[1] + 20, 128, 9, 0.8, '#0c0a07'); for (let i = 0; i < 30; i++) { const x = p[0] - 150 + r2() * 310, y = p[1] + 12 + r2() * r2() * 54, k = 0.7 + r2() * 0.7; let d = ''; for (let q = -2; q <= 2; q++) d += `M${f(x + q * 2)},${f(y)}q${f(q * 1.6)},-7 ${f(q * 3 + (r2() - 0.5) * 5)},${f((-9 - r2() * 11) * k)}`; C.raw(`<path d="${d}" stroke="${r2() < 0.62 ? '#17130d' : '#7c6a44'}" stroke-width="1.7" fill="none" stroke-linecap="round" opacity="0.75"/>`); } }
   spent(GP(-60, 1.2), 78, 1.05, 7); spent(GP(150, 0.5), 108, 1.2, 9);
   // ---- the foe: over the line with one foot, thrown up by the bolt
-  const m0 = [410, 246], tg0 = [890, 300], ul = Math.hypot(tg0[0] - m0[0], tg0[1] - m0[1]), u = [(tg0[0] - m0[0]) / ul, (tg0[1] - m0[1]) / ul], P1 = a => [m0[0] + u[0] * a, m0[1] + u[1] * a];
-  const F = { spine: [[868, 566], [850, 462], [868, 348], [918, 262], [908, 200]], k: 0.84, face: -1, head: 14, L: [640, 280], lit: '#ffc080', seed: 15, eyes: 'wide', glow: 0.15, col0: '#080605', wind: 0.14, far: { el: [812, 224], wr: [764, 150], hand: 'open', flip: true }, near: { el: [962, 410], wr: [894, 340], hand: 'fist' } }, M = A.cloakAt(C, F), t = A.crossings(M.outline, m0, u)[0], en = P1(t + 24), L = 168;
+  const m0 = [410, 246], tg0 = [890, 336], ul = Math.hypot(tg0[0] - m0[0], tg0[1] - m0[1]), u = [(tg0[0] - m0[0]) / ul, (tg0[1] - m0[1]) / ul], P1 = a => [m0[0] + u[0] * a, m0[1] + u[1] * a];
+  const F = { spine: [[868, 570], [850, 462], [868, 348], [918, 262], [908, 200]].map(q => [868 + (q[0] - 868) * 0.84, 568 + (q[1] - 568) * 0.84]), k: 0.71, face: -1, head: 14, L: [640, 280], lit: '#ffc080', seed: 15, eyes: 'wide', glow: 0.15, col0: '#080605', wind: 0.14, far: { el: [821, 279], wr: [781, 217], hand: 'open', flip: true }, near: { el: [947, 435], wr: [890, 380], hand: 'fist' } }, M = A.cloakAt(C, F), t = A.crossings(M.outline, m0, u)[0], en = P1(t + 24), L = 168;
   A.streak(C, P1(150), P1(t - 80), 15, { lines: 4 }); A.cloak(C, F);
-  Q6.stuck(C, P1(t + 24), u, { L, out: 104, w: 14, k: 1, runs: [[2, 74, 4.2], [-9, 32, 3]] });
+  S.shot(C, P1(t + 24), u, { L, out: 104, w: 13, runs: [[2, 74, 3.4]], seed: 5 });
   stake(GP(X1, Z0 + 0.02), 1.15, 6); stake(GP(X0, Z0 + 0.02), 1.15, 8);
   // ---- him, outside the lane: the bow stood nose-down before him in the far fist, the lever coming down to the string
   { const s2 = 0.78, at = [158, 366], X = G.bow(C, { butt: [292, 312], dir: [0.03, 1] }, { s: 0.78, cant: 56, draw: 0.35, span: 1.18, stirrup: 0 }), t2 = X.tread(0, 0.6), h = [372, 272]; for (const [x, w] of [[t2[0], 80], [92, 60]]) G.soft(C, x, 584, w, 9, 0.7);

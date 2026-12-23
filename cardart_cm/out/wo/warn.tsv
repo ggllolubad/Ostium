@@ -23,3 +23,22 @@ w_mire_into_the_pool	tilt 0 outside attack 2..8, clamped
 w_mire_into_the_pool	anatomy: shoulder_n at -78 degrees (allowed -75..190)
 w_mire_into_the_pool	tilt 0 outside attack 2..8, clamped
 w_mire_into_the_pool	anatomy: shoulder_n at -78 degrees (allowed -75..190)
+w_barrow_vinegar_rag	tilt 2 outside skill -5..0, clamped
+w_barrow_vinegar_rag	head 628,255,880,610 not wholly in the window
+w_barrow_vinegar_rag	[[628.3631583742323,254.8132543207957,879.5352209700599,609.9437799794938],{"S":[310.31768573265884,391.13637727231605],"E":[467.58170214425127,417.749891547856],"W":[560,279.99999999999994]},{"S":[446.8676663308356,396.7312663259932],"E":[617.6247803983185,407.5579923013091],"W":[560,240]}]
+w_barrow_vinegar_rag	head 636,235,939,663 not wholly in the window
+w_barrow_vinegar_rag	head 636,235,939,663 not wholly in the window
+w_barrow_vinegar_rag	n grip 17 deg off what the wrist can turn
+w_barrow_vinegar_rag	head 636,235,939,663 not wholly in the window
+w_barrow_vinegar_rag	n grip 19 deg off what the wrist can turn
+w_mire_poisoned_shallows	n falls 14 px short
+w_foundry_out_of_the_splash	anatomy: ankle_n turned -96 degrees from rest (allowed -50..50)
+w_mire_into_the_pool	tilt 0 outside attack 2..8, clamped
+w_mire_into_the_pool	anatomy: shoulder_n at -78 degrees (allowed -75..190)
+w_foundry_out_of_the_splash	anatomy: ankle_n turned -96 degrees from rest (allowed -50..50)
+w_mire_poisoned_shallows	n falls 14 px short
+w_foundry_out_of_the_splash	anatomy: ankle_n turned -96 degrees from rest (allowed -50..50)
+w_barrow_vinegar_rag	head 636,235,939,663 not wholly in the window
+w_barrow_vinegar_rag	n grip 19 deg off what the wrist can turn
+w_barrow_vinegar_rag	head 636,235,939,663 not wholly in the window
+w_barrow_vinegar_rag	n grip 19 deg off what the wrist can turn

@@ -16,7 +16,7 @@ module.exports = () => {
   // the light under the hand
   const hc = B(1, 0.12, 0.5); PV.halo(C, hc, 130, 0.9, '#ffd070'); PV.halo(C, hc, 90, 1, '#fffbe0');
   S.blaze(C, [498, 500], [712, 502], 112, { n: 4, seed: 8, lean: 0.14 });
-  V.foeReach(C, [262, 350], [306, 524], [470, 518], 1.0); C.raw('<path d="M281,287Q302,304 304,336L306,362L250,372L240,330Z" fill="#0b0908"/><path d="M279,286Q300,300 304,330L309,366" fill="none" stroke="#f8d8a0" stroke-width="3.8" stroke-linecap="round"/><path d="M118,320L152,320L150,350L134,364L120,352Z" fill="#0b0908"/><path d="M153,316Q132,324 130,342Q127,362 101,385" fill="none" stroke="#7c6448" stroke-width="3.8" stroke-linecap="round"/>');   // the two shoulders, over the loose ends of the mantle
+  V.foeReach(C, [262, 350], [306, 524], [470, 518], 1.0); C.raw('<path d="M281,287Q308,306 315,340L314,372L250,372L240,330Z" fill="#0b0908"/><path d="M279,286Q307,304 315,338Q317,352 313,368" fill="none" stroke="#f8d8a0" stroke-width="3.8" stroke-linecap="round"/><path d="M153,316Q132,324 130,342Q128,362 104,384L160,384Z" fill="#0b0908"/><path d="M153,316Q132,324 130,342Q127,362 101,385" fill="none" stroke="#7c6448" stroke-width="3.8" stroke-linecap="round"/>');   // the two shoulders, over the loose ends of the mantle
   S.flatHand(C, [488, 517], -1, 1.0, { rim: '#ffd890', sq: 0.66, spread: 0.6 });
   // the page chars along the fire's foot; the fire stands up behind the whole hand, all four fingers flat on the page before it
   Q6.char(C, [668, 506], [722, 506], 9, 4);

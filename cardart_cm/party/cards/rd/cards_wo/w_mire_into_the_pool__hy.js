@@ -11,7 +11,7 @@ module.exports = () => { const C = hy.card('w_mire_into_the_pool', { land: [700,
   H.C0 = 0; const foeL = '#e8d890';
   H.eelSpear(C, [640, 40], [796, 88], 11, 0.86);
   A5.foeArm(C, { col: '#0c0a07', rim: foeL }, [862, 316], [930, 250], [968, 170], 0.94, { hand: 'open' });
-  BM.foeLeg(C, { rim: foeL }, [736, 474], [660, 482], [642, 546], 196, 0.94, {}); BM.foeLeg(C, { rim: foeL }, [742, 460], [660, 408], [598, 442], 116, 0.94, {});
+  BM.foeLeg(C, { rim: foeL }, [736, 474], [660, 482], [642, 546], 196, 0.94, {}); BM.foeLeg(C, { rim: foeL }, [742, 460], [660, 408], [598, 442], 250, 0.94, {});
   const M = H.foe(C, [716, 500], 400, { k: 0.94, face: -1, spine: [[714, 500], [738, 440], [778, 378], [826, 322], [858, 290]], w: [92, 94, 90, 84, 42], head: -14, L: [500, 120], lit: foeL, eyes: 'wide', shadow: false, mark: 'moss', sd: -1, low: false, shoulder: false });
   A5.foeArm(C, M, M.at(24.4, 0.1), [912, 372], [972, 420], 0.94, { hand: 'open' });
   const hitP = [M.at(20, 0.86)[0], M.at(20, 0.86)[1]];

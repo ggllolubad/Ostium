@@ -8,3 +8,5 @@
 - `inkpot9`, `torch9` (any course on a stick), `straws9`, `fist9` (a foe's fist, foe7's F.grip), `graded` (a big hand in the figure's light).
 - Wrong reads caught: white bands crossing in water = lightning or torn paper; slime with a hole near its front = an eye; star-shaped slime = octopus; a level row of drips = teeth; W.icicle under 40 px = bunting; icicles need a crust over their square tops; masts in fog = gallows; blunt arc starts (give w small at the root).
 - `wet`'s edge is blur + threshold: feMorphology makes round drops square.
+- After m64: `jar9` (a clay jar bursting: half standing, lip, handle and banded pieces flying; plain sherds alone cannot be named), `shards9` (loose ice for a curved way; ice9's even row = a silver chain), choirMargin `turned: true` (page read from behind the desk).
+- Seated bulwark: never R.only(['head']) after R.draw (it takes the collar over the pauldron: head off the body); lit dx -3 keeps his black outline; mail drawn over the thigh.

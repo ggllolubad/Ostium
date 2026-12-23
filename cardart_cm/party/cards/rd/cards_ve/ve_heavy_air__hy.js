@@ -16,6 +16,6 @@ module.exports = () => { const C = hy.card('ve_heavy_air', { land: [420, 330] })
   C6.smokeMass(C, LA([[640, 604], [540, 606], [440, 610], [330, 612], [220, 614]], [40, 32, 28, 22, 12], 22, { seed: 12, j: 0.4 }), { box: [200, 560, 700, 640], seed: 12 });
   // ropes: the censer's to the vault, his from it
   const g = C6.greatCenser(C, cen, 74, a), top = [640, -70]; S.rope(C, [g.ring, M.lerp(g.ring, top, 0.5), top], 13);
-  const x = 946, R = M.monk(C, { torso: -2, head: -2 }, { at: [930, 312], scale: 0.8, mirror: true, rot: 6, lit: { dx: 7, rim: lit }, legs: { n: { a: [972, 496] }, f: { a: [936, 512] } } }, { n: { to: [870, 224], grip: -88, bend: 1, drop: 40 }, f: { to: [866, 116], grip: -88, bend: 1, drop: 40 } });
+  const x = 946, R = M.monk(C, { torso: -2, head: -2 }, { at: [930, 312], scale: 0.8, mirror: true, rot: 6, lit: { dx: 7, rim: '#c4a478' }, legs: { n: { a: [972, 496] }, f: { a: [936, 512] } } }, { n: { to: [870, 224], grip: -88, bend: 1, drop: 40 }, f: { to: [866, 116], grip: -88, bend: 1, drop: 40 } });
   V.shade(C, 940, 602, 110, 12, 0.6); V.bright(C, 1.12, () => R.draw()); S.rope(C, [[866, -20], [870, 140], [872, 300], [862, 430], [878, 560], [850, 606]], 13); V.bright(C, 1.12, () => { R.top('f', ['hand']); R.top('n', ['hand']); }); void x;
   return C.svg(); };

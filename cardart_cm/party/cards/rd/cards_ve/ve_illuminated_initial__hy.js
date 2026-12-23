@@ -13,9 +13,9 @@ module.exports = () => { const C = hy.card('ve_illuminated_initial', { land: [82
   // where the claws have gone into the cloak
   for (const [x, y, t] of [[824, 288, 24], [836, 380, 14]]) for (const k of [-9, 1, 11]) C6.L(C, [[x + 6, y + k], [x + 26, y + k + 3 + t * 0.2], [x + 44, y + k + t * 0.5]], 3.4, '#c84a30', 0.9);
   for (const [x, k, c, b] of [[34, 1.1, '#c8402c', 1], [612, 1, '#d8a030', 0], [664, 0.86, '#4a8c5c', 0]]) C6.paintPot(C, [x, 562], k, c, b);
-  const tip = [276, 262], fi = [204, 314], g = C6.dg(fi, tip), R = M.monk(C, { torso: 4, head: 6 }, { at: [122, 310], scale: 0.79, lit: { dx: -7, rim: lit } }, { n: { to: fi, grip: g, bend: 1, drop: 40 }, f: { to: [226, 392], flat: true, cup: 0.2, point: 6, bend: 1, drop: 40 } });
-  V.shade(C, 128, 556, 110, 10, 0.6); V.bright(C, 1.1, () => R.draw());
-  C6.paintPot(C, [232, 384], 0.86, '#2c5a9c'); V.bright(C, 1.1, () => R.top('f', ['front']));
+  const tip = [276, 236], fi = [208, 280], g = C6.dg(fi, tip), R = M.monk(C, { torso: 4, head: 6 }, { at: [122, 310], scale: 0.79, lit: { dx: -7, rim: lit } }, { n: { to: fi, grip: g, bend: 1, drop: 40 }, f: { to: [190, 384], flat: true, cup: 0.2, point: 2, len: 1.1, bend: 1, drop: 40 } });
+  V.shade(C, 128, 556, 110, 10, 0.6); V.bright(C, 1.26, () => R.draw());
+  C6.paintPot(C, [200, 377], 0.84, '#2c5a9c');
   { const Z = C6.FR(fi, g), l = M.len(fi, tip); A.tube(C, [Z(-54, 0), Z(0, 0), Z(l - 34, 0)], 8, 9, { col: '#a8783c', dark: '#2a180a', lite: '#ffe0a8', w: 4 }); V.P(C, V.pl([Z(l - 38, -7), Z(l - 22, -8), Z(l - 22, 8), Z(l - 38, 7)]), '#c8ccd0', C6.ST(3)); V.P(C, C6.S([Z(l - 22, -8), Z(l - 8, -9), Z(l + 6, 0), Z(l - 8, 9), Z(l - 22, 8)]), '#2c5a9c', C6.ST(3.6)); C6.L(C, [Z(l - 18, -3), Z(l - 6, -2)], 3, '#a8d0f4'); }
-  V.bright(C, 1.1, () => R.top('n', ['hand']));
+  V.bright(C, 1.26, () => R.top('n', ['hand']));
   return C.svg(); };

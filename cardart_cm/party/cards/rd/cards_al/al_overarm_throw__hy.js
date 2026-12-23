@@ -20,7 +20,7 @@ module.exports = () => {
   // the shield on its arm, the hook over the rim, the haft drawn in
   const b = B6.billAt(C, [1040, 352], [494, 392], { side: -1, k: 0.74, hk: 1.4 }), h = b.heel; require('../parts_al5').foeArm(C, M, [244, 396], [330, 486], [430, 498], 0.8, { hand: null, r: [38, 33, 26] }); b.put();
   BM.roundShield(C, [h[0] - 26, h[1] + 88], 98, { sq: 0.84, a: 80, col: '#6a4a2a', lite: '#ffe0a8', seed: 5 }); b.over([[100, 30], [118, 12], [205, 12], [210, 95], [100, 95]]);
-  const P = BM.man(C, { at: [826, 432], scale: 0.64, mirror: true, pose: { torso: -20, head: 10 }, feet: { n: [914, 582], f: [730, 590] }, bill: b, n: 0.26, f: 0.74, noBill: true, lit, dx: -4, el: { n: 1 } }); Z.shade(C, 824, 600, 150, 12, 0.6); P.putWith(b);
+  const P = BM.man(C, { at: [826, 432], scale: 0.64, mirror: true, pose: { torso: -20, head: 10 }, feet: { n: [914, 582], f: [730, 590] }, bill: b, n: 0.26, f: 0.79, noBill: true, lit, dx: -4, el: { n: 1 } }); Z.shade(C, 824, 600, 150, 12, 0.6); P.putWith(b);
   // the bottle: over everything, close to us, and the air it comes through
   const B = [540, 156]; for (const [q, w, o] of [[[[hand[0] - 16, hand[1] - 8], [700, 118], [620, 112], [560, 128]], [1, 6, 15, 26], 0.34], [[[hand[0] - 20, hand[1] + 6], [700, 160], [640, 170], [590, 176]], [1, 4, 9, 14], 0.3]]) C.raw(`<path d="${require('../parts_al').ribD(q, w, 40, 0.1, 3)}" fill="#fff4cc" opacity="${o}" ${Z.blur(C, 3)}/>`);
   PV.halo(C, B, 210, 0.5, '#ffc860'); Z.spinMarks(C, B, 132, { seed: 5 }); Z.bigBottle(C, B, -146, 0.88);

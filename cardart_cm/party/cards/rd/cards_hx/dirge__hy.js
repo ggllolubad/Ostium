@@ -11,7 +11,7 @@ module.exports = () => {
   // the organ hangs before her on a strap over her shoulder: near hand on the keys; the far arm goes round behind the pipes to the bellows and pumps it by its handle
   const ok = 0.72, oa = -3, t0 = oa * U.D2, OQ = (x, y) => [oc[0] + (x * Math.cos(t0) - y * Math.sin(t0)) * ok, oc[1] + (x * Math.sin(t0) + y * Math.cos(t0)) * ok], hd = OQ(128, -44);
   HR.deepSteps(C, 588, 152, 500, 46, 40); C.raw('<g transform="translate(0,-34)">');
-  const o = { at: [576, 338], scale: 0.86, hide: ['pin', 'poppet', 'hand_f', 'hand_n'] }, bw = OQ(112, -34), be = OQ(140, -28), kn = OQ(-54, 14), R = U.fit(C, 'hexweaver', { torso: 13, head: -8 }, o, { n: kn, f: bw, feet: { n: [548, 480], f: [634, 478] } }); K.lit(C, () => R.draw(), { dx: -5, dy: 4, rim: '#ffd8c0', solid: 1 }); const sh = R.J('upperarm_n'), fs = R.J('upperarm_f');
+  const o = { at: [576, 338], scale: 0.86, hide: ['pin', 'poppet', 'hand_f', 'hand_n'] }, bw = OQ(112, -34), be = OQ(140, -28), kn = OQ(-94, -22), R = U.fit(C, 'hexweaver', { torso: 13, head: -8 }, o, { n: kn, f: bw, feet: { n: [548, 480], f: [634, 478] } }); K.lit(C, () => R.draw(), { dx: -5, dy: 4, rim: '#ffd8c0', solid: 1 }); const sh = R.J('upperarm_n'), fs = R.J('upperarm_f');
   U.LOG('sh ' + sh.map(Math.round) + ' far ' + fs.map(Math.round) + ' el ' + R.J('forearm_f').map(Math.round) + ' h ' + R.J('hand_f').map(Math.round) + ' hd ' + hd.map(Math.round));
   PR.strapOver(C, [OQ(-82, 8), [sh[0] + 34, sh[1] + 70], [sh[0] + 14, sh[1] - 2], [sh[0] - 14, sh[1] - 30]], 9);
   const P = X.portative(C, oc, ok, { a: oa }); PV.fbar(C, [OQ(104, -26), OQ(152, -50)], 11, { pal: { base: '#6a4228', dark: '#1a0d07', lite: '#a87850', edge: '#ffdcb0' }, t: 5, grain: 3 }); void P;

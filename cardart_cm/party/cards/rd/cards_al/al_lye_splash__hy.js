@@ -1,6 +1,6 @@
 'use strict';
-// Lye (AA, 2026-12-23). The yard of a soap boiler in the morning: kettles in a brick range, soap standing in its frames. From the right he tips a long ladle of grey lye over a foe's rusted breastplate -> where it runs the rust goes and the
-// straps with it: the plate has let go of one shoulder and slides down in froth, its shoulder piece and a lame already lie in the suds. Layers: yard -> axe arm, foe -> plate -> lye, froth -> his arms and ladle over the gap -> him.
+// Lye (AA, 2026-12-23, repaired). The yard of a soap boiler in the morning: kettles in a brick range, soap in its frames. From the right he tips a deep copper ladle of grey lye over the breastplate on a foe's chest -> where it runs the rust is scoured off and
+// the iron with it: ragged holes with fizz on their edges, a rusty puddle under it. Layers: yard -> axe arm, foe -> straps, plate -> lye, fizz -> him, ladle.
 const K = require('../r2kit'), A = require('../parts_al'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), PV = require('../parts_pv'), E3 = require('../parts_el3'), B5 = require('../parts_bm5'), G1 = require('../parts_wo1'), Z = require('../parts_al6'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_lye_splash', { land: [410, 260] }), lit = '#ffe8bc', c = E3.cam(C, { v: [620, 236], H: 1.12, F: 520, L: [1.2, 2.6, 1.4], R: 9, warm: '#ffe6b4', cold: '#141210', amb: 0.42 }), r = Z.rng(5);
@@ -18,27 +18,18 @@ module.exports = () => {
   PV.halo(C, [560, 300], 380, 0.4, '#ffeec8');
   // the foe
   const foot = [330, 612], M = Z.foe(C, foot, 566, { k: 0.82, face: 1, bend: [16, 6, -6, -12, 2], head: 20, L: [700, 120], lit, glow: 0.3, eyes: 'wide', seed: 6, back: { sh: [286, 236], el: [196, 250], wr: [168, 150], a: -98, kind: 'axe', L: 108, side: -1 }, armF: [[474, 366], [548, 330], { hand: 'open', a: -14 }] });
-  const pp = [326, 266], ang = 19, q0 = (x, y, k = 0.98) => { const t = ang * Z.D2; return [pp[0] + (x * Math.cos(t) - y * Math.sin(t)) * k, pp[1] + (x * Math.sin(t) + y * Math.cos(t)) * k]; };
-  // the strap on the far side still holds, pulled tight over the shoulder; the near one has parted and hangs from the plate's corner
-  A5s(C, [M.at(28.6, -0.62), M.at(26.6, -0.72), q0(-66, 14)], 18);
-  Z.breastplate6(C, pp, ang, 0.98, { dir: 1, seed: 7, lames: 1 });
-  A5s(C, [q0(64, 16), q0(86, 14), q0(100, 36), q0(98, 70)], 16, true); { const b = q0(82, 14); C.raw(`<rect x="${f(b[0] - 9)}" y="${f(b[1] - 13)}" width="18" height="26" rx="3" fill="none" stroke="${INK}" stroke-width="9" transform="rotate(20 ${f(b[0])} ${f(b[1])})"/><rect x="${f(b[0] - 9)}" y="${f(b[1] - 13)}" width="18" height="26" rx="3" fill="none" stroke="#e0b868" stroke-width="4.4" transform="rotate(20 ${f(b[0])} ${f(b[1])})"/>`); }
-  // ladle: long, his two fists, its bowl tipped over the plate
-  const g1 = [748, 276], g2 = [842, 300], u = [(g2[0] - g1[0]), (g2[1] - g1[1])], ul = Math.hypot(...u), at = d => [g1[0] + u[0] / ul * d, g1[1] + u[1] / ul * d], bowl = at(-262), lad = G1.ladle(C, at(210), bowl, 60, 205, { w: 19 });
-  // its lower lame has let go and falls
-  C.raw(`<path d="${smooth([[196, 472], [236, 462], [300, 488], [362, 530], [370, 556], [340, 560], [270, 530], [206, 508]], true, 0.6)}" fill="${Z.lin(C, [196, 480], [370, 550], [[0, '#3a261c'], [0.5, '#a08672'], [0.7, '#d0c4b4'], [1, '#6a4634']])}" stroke="${INK}" stroke-width="5"/>`); Z.line(C, [[214, 480], [290, 502], [352, 542]], 2.6, '#f0dcc0', 0.5);
-  // the lye: out of the bowl, down on the plate's top, over it in one uneven sheet
-  const lip = [lad.m[0] - 30, lad.m[1] + 44], LY = { body: '#b2b3a4', low: '#8f8c78', lite: '#ffffff', deep: '#2c2a20', seed: 5 }, rb = A.ribD, dr = A3.drip;
-  const rr = A2.roundRun; void dr;
-  void rr; const sheet = smooth([lip, [lip[0] - 24, lip[1] + 2], [lip[0] - 50, lip[1] + 24], q0(30, 6), q0(-6, 22), q0(-34, 30), q0(-52, 46), q0(-50, 74), q0(-40, 92), q0(-34, 122), q0(-24, 150), q0(-14, 172), q0(10, 180), q0(40, 178), q0(66, 168), q0(80, 140), q0(88, 104), q0(84, 66), q0(80, 34), [lip[0] - 22, lip[1] + 46], [lip[0] - 2, lip[1] + 16]], true, 0.75);
-  A3.wetMass(C, [sheet], { ...LY, tear: 9, clear: 0.7, edge: 2 });
-  for (const [q, w, c, o] of [[[q0(48, 44), q0(56, 90), q0(48, 130), q0(52, 170)], 9, '#ffffff', 0.55], [[q0(10, 44), q0(2, 84), q0(8, 126), q0(4, 168)], 6, '#ffffff', 0.4], [[q0(-30, 50), q0(-32, 84), q0(-20, 130), q0(-12, 164)], 5, '#b4581c', 0.6], [[q0(28, 50), q0(26, 100), q0(32, 168)], 6, '#a04c16', 0.5], [[q0(72, 60), q0(76, 110), q0(68, 150)], 5, '#a04c16', 0.5], [[q0(-10, 60), q0(-14, 110), q0(-4, 160)], 4, '#c87430', 0.5]]) Z.line(C, q, w, c, o, Z.blur(C, 1.6));
-  Z.suds(C, [[q0(22, 12), q0(50, 2), q0(78, 14), q0(82, 40), q0(58, 54), q0(30, 48), q0(6, 40), q0(4, 22)], [q0(26, 158), q0(58, 150), q0(88, 158), q0(84, 190), q0(66, 216), q0(44, 200), q0(20, 186)], [q0(-18, 176), q0(8, 172), q0(14, 192), q0(-6, 204), q0(-24, 194)], [[286, 490], [318, 486], [350, 512], [344, 540], [312, 530], [284, 510]]], { seed: 6, z: [1.6, 6.4], rust: 0.9, dens: 2.4 });
-  // on the flags: a heap of suds with the shoulder piece and a lame that came off first
-  Z.shade(C, 470, 606, 150, 14, 0.6); B5.capPauldron(C, [548, 566], 24, 0.62); C.raw(`<path d="${smooth([[410, 588], [452, 552], [502, 556], [520, 582], [506, 594], [464, 580], [428, 600]], true, 0.6)}" fill="${Z.lin(C, [410, 0], [520, 0], [[0, '#4a3226'], [0.5, '#b0a294'], [1, '#6a4634']])}" stroke="${INK}" stroke-width="5"/>`);
-  Z.suds(C, [[[356, 602], [392, 584], [436, 590], [476, 576], [512, 588], [556, 580], [604, 594], [622, 612], [560, 626], [440, 628], [360, 622]]], { seed: 9, z: [2, 8], rust: 0.8, dens: 1.9 }); Z.suds(C, [[[384, 520], [398, 516], [402, 532], [390, 538]], [[404, 556], [414, 552], [418, 566], [406, 568]]], { seed: 3, z: [1.6, 5], rust: 0.8 });
-  for (const [x, y, z] of [[396, 480, 6], [388, 498, 4], [470, 250, 4], [452, 266, 5], [436, 288, 4], [462, 300, 3], [428, 226, 4]]) A.gobs(C, [[x, y, z, 1.3, 1.3]], { body: '#b2b3a4', lite: '#fff', deep: '#2c2a20' });
-  const R = Z.al(C, { torso: 4, head: 2, thigh_f: -24, shin_f: 14, thigh_n: 16, shin_n: 8 }, { foot: [900, 612], scale: 0.9, mirror: true, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: g2, grip: 15 }, f: { to: g1, grip: 15, front: true }, both: () => lad.put() });
-  R.put(); lad.bowl('#b8b9aa');
+  // the breastplate: whole, on its chest, both straps over the shoulders
+  const pp = [326, 252], ang = 5, tq = ang * Z.D2, q0 = (x, y) => [pp[0] + x * Math.cos(tq) - y * Math.sin(tq), pp[1] + x * Math.sin(tq) + y * Math.cos(tq)];
+  require('../parts_bm').onRobe(C, M, () => { for (const q of [[q0(-64, 18), q0(-60, -24), q0(-72, -70)], [q0(54, 18), q0(48, -24), q0(56, -70)]]) A5s(C, q, 20); }); Z.lyePlate(C, pp, ang, 1);
+  // the ladle: tipped, the lye over its lower lip, down on the plate
+  const lad = Z.ladleSide(C, [470, 166], 56, 200, [930, 330], { w: 18 }), g1 = lad.at(276), g2 = lad.at(374), LY = { body: '#b2b3a4', low: '#8f8c78', lite: '#ffffff', deep: '#2c2a20', seed: 5 }, l = lad.lip;
+  const pour = smooth([[l[0] - 6, l[1] - 12], [l[0] - 20, l[1] + 2], [l[0] - 38, l[1] + 32], q0(72, 24), q0(48, 24), q0(30, 32), q0(18, 48), q0(21, 82), q0(27, 112), q0(31, 84), q0(31, 50), q0(46, 36), q0(66, 32), q0(82, 40), q0(94, 44), [l[0] - 24, l[1] + 48], [l[0] - 8, l[1] + 18], [l[0] + 4, l[1] - 4]], true, 0.75);
+  A3.wetMass(C, [pour, A2.roundRun([q0(62, 156), q0(64, 186), q0(60, 236)], 8, 5, 7), A2.roundRun([q0(27, 188), q0(28, 214), q0(25, 262)], 8, 4, 6)], { ...LY, tear: 5, clear: 0.62, edge: 2 });
+  Z.fizz(C, [q0(26, 30), q0(56, 18), q0(84, 28), q0(94, 56)], { n: 54, w: 10, z: 12, seed: 12, burst: 0 });
+  for (const [x, y, z] of [[l[0] + 8, l[1] + 32, 5], [l[0] - 2, l[1] + 60, 4], [l[0] + 22, l[1] + 62, 4], [396, 500, 5], [362, 536, 4]]) A.gobs(C, [[x, y, z, 1.4, 1.4]], { body: '#b2b3a4', lite: '#fff', deep: '#2c2a20' });
+  // what has run off it: a rusty puddle on the flags, still working
+  C.raw(`<path d="${smooth([[330, 604], [372, 592], [430, 594], [486, 588], [548, 596], [588, 606], [560, 622], [440, 626], [350, 620]], true, 0.9)}" fill="#a8906c" stroke="#3a2a1c" stroke-width="3.4" opacity="0.95"/><path d="${smooth([[370, 604], [430, 600], [500, 598], [556, 606], [500, 614], [410, 614]], true, 0.9)}" fill="#c0683022"/>`); Z.fizz(C, [[352, 604], [410, 598], [470, 602], [530, 598], [572, 606]], { n: 110, w: 12, z: 11, seed: 21 });
+  const R = Z.al(C, { torso: 4, head: 2, thigh_f: -24, shin_f: 14, thigh_n: 16, shin_n: 8 }, { foot: [900, 612], scale: 0.9, mirror: true, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: g2, grip: lad.a }, f: { to: g1, grip: lad.a, front: true }, both: X => lad.haft(X) });
+  R.put(); lad.bowl();
   return C.svg(); };
 function A5s(C, q, w, torn) { Z.line(C, q, w + 7, INK); Z.line(C, q, w, '#5a3a22'); Z.line(C, q.map(p => [p[0], p[1] - w * 0.24]), 2.4, '#c89a68', 0.7); void torn; }

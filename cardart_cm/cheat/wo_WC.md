@@ -1,0 +1,14 @@
+# World cards VII, VIII, IX (builder WC, 2026-12-23): parts_wo3.js (I)
+- Places (once each): gunDeck, quarterdeck (rail() after what stands behind it), seaLane, underSea + hullBelow (split view); iceWall + fireHole + snowFloor, iceQuarry, iceBridge, glacier + rift + crag; barrowDoor, graveNiche, moundField, moundHall + longBoard.
+- Ice: `cased(C, fn, r, box, { over, avoid })` = whatever fn draws in a crust of crystal faces, box = its bounds (always give it: the filters run only there); avoid = circles kept bare (eyes, axe head). `burst` = the same in pieces. `iceMass(C, outline, { g, ic })` = a growth of ice with icicles. `facets` = the faces alone. A plain white rim round a black foe = a paper cut-out or a sticker; the faces cure it.
+- `shard` / `plates` = flying plates (glass: true = obsidian). `hoarOn` = rime on an upper edge. `floe`, `frostFront` (sea freezing: feathers with side needles = fir twigs, use its net of joints).
+- Fire in ice: `fireCrack` (branch 0 to 3; over a robe lip: null). Glowing plates over a whole foe (`crackedIce`) make it a mosaic, no longer black: not used.
+- Barrow: turf, graveSky, graveLamp (green), graveRime (crust on a blade; needles on both sides = a bottle brush), deadKing, beardedAxe, cup, dish, rag, GR = grey-green ice colours (pass as cols).
+- Ships: shipFar (any distance), gun, harpoon (stuck: only the barbs show; an even brown shaft without them = a paintbrush), bubbles.
+- Blues must be strong (#1e5078, #5c9ccc) or the grade turns them grey-brown.
+- Snow caps as single ragged triangles on peaks = upward arrows: `glacier` uses one snow line over the whole ridge.
+- A knot drawn as a disc with crossed creases = a button or a ringed cross: two overlapping lobes.
+- A foe behind a rail or table: foeTall, then PV.sleeve (hand: null) + thing + PV.gripFist; foeArm hand 'none' still draws an open hand.
+- Pavise: PV.paviseFace(C, x, w, () => top, foot) paints soil under itself: clip it at the foot.
+- seer's arm over a rail: R.draw(), rail, R.wrap(() => R.arm('n')).
+- Stances: BM pick stroke down-left; BM low thrust with a faggot; BM two-fisted chop out in front; BW behind a rail; BW maul at arm's length; BW + PV shoulder to shoulder; OR bent over a rail; OR palm on a table; EL crouched, hand down; VE staff planted; DU level blade mirrored; AL tying at a nape.

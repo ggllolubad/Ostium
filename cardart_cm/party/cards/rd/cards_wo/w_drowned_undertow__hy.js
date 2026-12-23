@@ -8,8 +8,8 @@ module.exports = () => { const C = hy.card('w_drowned_undertow', { land: [740, 4
   flo(52, 1.75, 46, 12, 8);
   { const o = [cx - 0.42, -0.5, cz + 0.5], q = H.frame3([-1.5, 1.02, 0.75]); w.cut(() => H.pew(C, (a, b, d) => c.P(...q(o, a * 0.98, b * 0.92, -d * 0.92)), { col: '#8a5c38' })); }
   const f0 = c.P(cx, 0, cz), foot = [f0[0] - 8, f0[1] + 262], lit = '#b8f4d4';
-  w.cut(() => { H.armed(C, { rim: lit }, [f0[0] + 40, f0[1] + 6], [f0[0] + 116, f0[1] - 6], [f0[0] + 136, f0[1] - 74], 0.56, -60, { kind: 'axe', L: 92, side: 1 });
-    H.foe(C, foot, 392, { k: 0.56, face: -1, bend: [60, 46, 20, 0, -8], head: -20, L: [440, 160], lit, eyes: 'wide', shadow: false, sd: 1, low: false, armN: [[f0[0] - 96, f0[1] - 22], [f0[0] - 100, f0[1] - 104], { hand: 'open', flip: true }] }); });
+  w.cut(() => { H.armed(C, { rim: lit }, [f0[0] + 40, f0[1] + 6], [f0[0] + 116, f0[1] - 6], [f0[0] + 136, f0[1] - 74], 0.56, -60, { kind: 'axe', L: 92, side: -1 });
+    H.foe(C, foot, 392, { k: 0.56, face: -1, bend: [60, 46, 20, 0, -8], head: -20, L: [440, 160], lit, eyes: 'wide', shadow: false, mark: 'weed', sd: 1, low: false, armN: [[f0[0] - 96, f0[1] - 22], [f0[0] - 100, f0[1] - 104], { hand: 'open', flip: true }] }); });
   w.near(); flo(-150, 1.5, 54, 15, -18); flo(-38, 1.5, 56, 15, 16);
   // the choir step she stands on
   c.tiled([-3.6, 0, 3.55], [2.25, 0, 0], [0, 0.16, 0], 5, 1, '#8ca894', { brick: false, w: 2.6 }); c.tiled([-3.6, 0.16, 3.55], [2.25, 0, 0], [0, 0, 1.75], 5, 4, '#9cb8a0', { brick: false, w: 2, vary: 0.12 }); c.face([[-1.35, 0, 3.55], [-1.35, 0, 5.3], [-1.35, 0.16, 5.3], [-1.35, 0.16, 3.55]], '#4c6458');

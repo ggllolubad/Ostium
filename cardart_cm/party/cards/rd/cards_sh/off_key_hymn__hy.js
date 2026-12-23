@@ -8,8 +8,8 @@ module.exports = () => { const C = hy.card('off_key_hymn', { land: [500, 260] })
   m.draw(); m.top('n'); G.laughFace(C, [785, 285], [780, 320], 1);
   const P = BM.man(C, { at: [262, 566], scale: 1.12, noBill: true, pose: { torso: -4, head: -16 }, n: [414, 428], f: [476, 408], lit, dx: -5 }); P.put();
   G.bawl(C, [313, 269], 1, -16);
-  const q = [[414, 246], [512, 266], [502, 438], [400, 428]]; G.hymnSheet(C, q); G.thumbOver(C, [412, 436], [440, 398], 17);
-  G.clip(C, G.PL([[300, 200], [512, 200], [506, 470], [300, 470]]), () => G.clampHand(C, [507, 372], 182, 0.62, { col: '#4a3424', lite: '#c89c6c' }));
+  const q = [[424, 262], [500, 240], [494, 444], [416, 416]]; G.hymnSheet(C, q); G.thumbOver(C, [418, 430], [446, 392], 17);
+  G.clampHand(C, [498, 366], 182, 0.62, { col: '#4a3424', lite: '#c89c6c' });
   const y = c.rail(); G.clampHand(C, [752, y + 3], 92, 0.74, { col: '#8a6c58', dark: '#2c1a12', lite: '#d8b898', bare: true });
   G.tallow(C, [576, y + 6], 30, 26); G.tallow(C, [628, y + 6], 22, 22);
   for (const [x, yy, a, l] of [[560, 300, 30, 26], [604, 356, -50, 22], [520, 190, 70, 20], [676, 330, 10, 18]]) G.feather(C, [x, yy], a, l);

@@ -11,3 +11,6 @@
 10. Fire along a roof plus a column under it: start the run at the column's top and send it ONE way only (never a level bar across an upright).
 11. A mist halo or glow must be laid BEFORE the foes, or they go grey. A weapon low in mist is lost: raise it.
 12. Stances used: bearing down on a pump bar; long ladle level; right through an underarm-high throw (twice: quay, wall); seated close, dropper high and spoon low; arms lifted clear, looking down; running with linstock; tongs coming down; standing still, fist on hip, lantern; leaning back, hand up.
+13. After review m65: tongs held along one line = a double-barrelled gun: `Z.tongs2` (one rein in each hand, crossing at a rivet). A ladle seen into its mouth = plunger: `Z.ladleSide`. A horn dropper = carrot: `Z.vial`. Even beads = caviar: `Z.fizz` (very unlike sizes, on edges only). One worn plate `Z.lyePlate`; two or three holes near each other = a skull: one big ragged hole.
+14. F9.softly takes [y gone, y full] of the page, not a point: gas laid with it wrongly is half see-through and turns robes to glass.
+15. Tar in flight: one sheet as closed outline with a long slit, drips hanging, its end torn over the splash (wetMass); five strings from one body = a hand. Broken bits in the air = `Z.clod` (three faces), never bare outlines. Busy machine: own render copy with a 300 s screenshot timeout.

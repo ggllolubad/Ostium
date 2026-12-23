@@ -4,7 +4,7 @@
 const K = require('../r2kit'), BM = require('../parts_bm'), E8 = require('../parts_el8'), D5 = require('../parts_du5'), G = require('../parts_sh1'), { hy } = K;
 module.exports = () => { const C = hy.card('shoulder_aside', { land: [560, 250] }), c = G.basketLane(C), lit = '#ffe8b8';
   const at = [738, 420], pose = { torso: 31, head: -22 }, feet = { n: [956, 556], f: [628, 562] };
-  const b = BM.bill(C, [650, 470], [944, 66], { side: -1, k: 0.8, hk: 1.45 }), P = BM.man(C, { at, scale: 0.9, mirror: true, pose, feet, bill: b, n: 0.56, f: 0.2, lit, dx: 5, noBill: true, el: { n: -1, f: 1 } }), hit = [P.S.f[0] - 30, P.S.f[1] + 6];
+  const b = BM.bill(C, [694, 409], [944, 66], { side: -1, k: 0.8, hk: 1.45 }), P = BM.man(C, { at, scale: 0.9, mirror: true, pose, feet, bill: b, n: 0.485, f: 0.1, lit, dx: 5, noBill: true, el: { n: -1, f: 1 } }), hit = [P.S.f[0] - 30, P.S.f[1] + 6];
   const M2 = E8.foe8(C, null, [], { p: [168, 564], k: 0.92,  face: 1, bend: [40, 34, 12, -28, -50], dy: [0, 0, 0, 4, 8], head: 2, lit, eyes: 'wide', seed: 7, L: [700, 60] });
   M2.arm([-6, -246], [50, -178], [96, -214], 'open');
   require('../parts_bw').battleAxe(C, [34, 126], [128, 84], { sd: -1, W: 50 });   // knocked out of its hand

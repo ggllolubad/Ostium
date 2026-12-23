@@ -15,14 +15,14 @@ module.exports = () => { const C = hy.card('ve_common_table', { land: [820, 400]
   V.bright(C, 1.12, () => R.draw({ near: false }));
   B.clothTable(C, 50, 1070, y0, y1, 34, 150);
   const bw = [836, 402], ST = [['#7a3010', '#2c0e04', '#ffa040'], ['#2c5020', '#0c1a08', '#b4ec58'], ['#1c4470', '#081828', '#b8ecff']], W0 = [9, 14, 9, 7, 8, 6, 7, 7];
-  // the great bowl: the three runs climb its wall and go down in it
-  PV.halo(C, bw, 150, 0.5, '#ffe0a0'); B.bigBowl(C, bw, 80, 62, { fill: ([x, y], a, b) => C.raw(`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#201612"/><path d="M${x + a * 0.2},${y + b * 0.62}q${a * 0.3},-1 ${a * 0.5},-${b * 0.4}" stroke="#ffe8b8" stroke-width="2.6" fill="none" opacity="0.7" stroke-linecap="round"/>`) });
-  const W1 = [9, 14, 10, 8, 9, 7, 8, 7, 7, 6, 6, 5, 0.6];
-  B.stainRun(C, [[640, 414], [690, 416], [736, 424], [762, 420], [768, 406], [776, 396], [812, 392], [856, 394]], W1, ST[2], 7);
-  B.stainRun(C, [[420, 422], [510, 436], [620, 432], [710, 444], [764, 446], [786, 438], [786, 420], [794, 406], [828, 402], [866, 404]], W1, ST[1], 5);
-  B.stainRun(C, [[196, 436], [290, 456], [420, 452], [560, 468], [690, 464], [780, 468], [812, 456], [812, 434], [816, 416], [846, 412], [874, 413]], W1, ST[0], 3);
+  // what ailed them, lying in the cloth: shallow washes from each one's place toward the bowl
+  { const SK = [['#a8481c', '#f08a34', '#fff0c0'], ['#4c7c24', '#a8d850', '#f4ffc8'], ['#2c6c9c', '#7cc8f0', '#f0fcff']];
+  B.soak(C, [[640, 410], [672, 412], [706, 410]], [13, 9, 5, 2], SK[2], 7); B.soak(C, [[414, 422], [500, 430], [600, 428], [660, 436], [704, 430]], [21, 17, 11, 12, 8, 6, 2], SK[1], 5); B.soak(C, [[190, 442], [290, 456], [420, 452], [560, 464], [660, 462], [706, 452]], [24, 19, 13, 16, 11, 12, 8, 6, 2], SK[0], 3); }
   V.flagon(C, [100, 432], 0.72, 1); { A3.loaf(C, [326, 424], 40); }
   B.dish(C, [196, 428], 46, { fill: ([x, y]) => { for (const [dx, dy] of [[-16, -6], [14, -6], [0, -18]]) B.fruit(C, [x + dx, y + dy], 12, dx ? '#b8442c' : '#c88a34'); } }); B.dish(C, [420, 414], 44, { fill: ([x, y]) => { B.hunk(C, [x - 8, y - 6], 22, 10); } });
   B.bigBowl(C, [628, 398], 34, 24, { fill: ([x, y], a, b) => C.raw(`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#a8702c"/><path d="M${x - 14},${y - 1}h12M${x + 4},${y + 2}h12" stroke="#f0d090" stroke-width="3"/>`), col: '#8a6440', dark: '#2c1a0c', lite: '#e0b080' });
+  // the great bowl; out of the cloth the three rise in one soft bundle, bend over its lip and go down in it
+  PV.halo(C, bw, 150, 0.5, '#ffe0a0'); B.bigBowl(C, bw, 80, 62, { fill: ([x, y], a, b) => C.raw(`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#201612"/><path d="M${x + a * 0.2},${y + b * 0.62}q${a * 0.3},-1 ${a * 0.5},-${b * 0.4}" stroke="#ffe8b8" stroke-width="2.6" fill="none" opacity="0.7" stroke-linecap="round"/>`) });
+  { const g = c0 => V.grad(C, [[0, c0], [0.35, c0], [0.75, '#ffe08a'], [1, '#fff4cc']], { x1: 690, x2: 830, y2: 0 }); [[[690, 412], [722, 402], [752, 384], [786, 382], [826, 400]], [[686, 432], [724, 416], [753, 388], [788, 384], [828, 401]], [[688, 458], [730, 434], [755, 393], [790, 386], [830, 402]]].forEach((q, i) => { const c0 = ['#6cbcec', '#98cc48', '#f08a34'][i], G0 = g(c0); C.raw(`<path d="${A.ribD(q, [2, 7, 9, 10, 3], 40, 0.2, i + 3)}" fill="${G0}" opacity="0.4" filter="url(#soft)"/><path d="${A.ribD(q, [0.5, 3.4, 4.2, 4.4, 1], 40, 0.4, i + 5)}" fill="${G0}"/><path d="${A.ribD(q.map(p => [p[0], p[1] - 1]), [0.2, 0.9, 1.6, 1.8, 0.4], 40, 0.5, i + 9)}" fill="#fffbe4"/>`); }); PV.halo(C, [826, 402], 60, 0.8, '#ffe08a'); }
   V.bright(C, 1.12, () => R.top('n'));
   return C.svg(); };

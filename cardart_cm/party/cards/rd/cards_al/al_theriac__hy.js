@@ -14,18 +14,18 @@ module.exports = () => {
   const jp = [692, 412], jk = 0.8;
   // the Duelist: drunk, straight again, his fist shut; the emptied cup in his other hand
   const halo = PV.halo; halo(C, [96, 230], 210, 0.5, '#ffd070');
-  const D = U.fit(C, 'duelist', { torso: -6, head: -8 }, { at: [88, 470], scale: 0.94, rot: 2, hide: ['rapier', 'dagger'] }, { n: [164, 236], f: [186, 366], feet: { n: [70, 700], f: [110, 700] } }); D.draw();
-  V5.goblet(C, [190, 348], 10, 0.78, 'silver', { sh: false }); D.top(['hand_f']);
+  const D = U.fit(C, 'duelist', { torso: -6, head: -8 }, { at: [74, 470], scale: 0.94, rot: 2, hide: ['rapier', 'dagger'] }, { n: [150, 236], f: [192, 366], feet: { n: [70, 700], f: [110, 700] } }); D.draw(); const hb = D.bbox('hand_f'), hc = [(hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2];
+  V5.goblet(C, [hc[0] + 6, hc[1] - 17], 10, 0.78, 'silver', { sh: false }); D.top(['hand_f']);
   // the Oracle, cup held ready
-  const O = Q.seer(C, { at: [264, 520], scale: 0.94, torso: 4, head: 4, cls: 'oracle' }, { n: { to: [270, 560], hand: 'fist' }, f: { to: [352, 250], hand: 'fist', front: 1, e: [362, 352] } }); O.draw(); V5.goblet(C, [353, 230], 4, 0.8, 'silver', { sh: false, inside: '#2a1a10' }); O.over('f', ['index', 'middle', 'ring', 'little']);
+  const O = Q.seer(C, { at: [268, 520], scale: 0.94, torso: 4, head: 4, cls: 'oracle' }, { n: { to: [270, 560], hand: 'fist' }, f: { to: [372, 246], hand: 'fist', front: 1, e: [380, 350], a: -6 } }); O.draw(); V5.goblet(C, [373, 226], 4, 0.8, 'silver', { sh: false, inside: '#2a1a10' }); O.over('f', ['index', 'middle', 'ring', 'little']);
   // the Vessel, cup under the tap
   const cup = [506, 0], X0 = new (require('../kit').Card)('x', { back: false }), T = W.drugJar(X0, jp, jk); cup[1] = T.tap[1] + 62; cup[0] = T.tap[0];
-  const mo = { at: [456, 474], scale: 0.92, legs: null }, R = M.monk(C, { torso: 5, head: 8 }, mo, { n: { to: [cup[0] - 2, cup[1] + 16], grip: -90, bend: 1 }, f: { to: [T.key[0] - 4, T.key[1] + 2], grip: 0, bend: 1 } });
-  A.lathe(C, [jp[0], 512], [[0, 94], [12, 98], [22, 80], [56, 62], [84, 82], [100, 84]], { col: '#8a5a34', dark: '#22120a', lite: '#f0b878', e: 0.16, w: 5 }); W.drugJar(C, jp, jk);
+  const mo = { at: [466, 474], scale: 0.92, legs: null }, R = M.monk(C, { torso: 5, head: 8 }, mo, { n: { to: [cup[0] - 2, cup[1] + 16], grip: -90, bend: 1 }, f: { to: [490, 470], grip: -90, bend: 1 } });
+  A.lathe(C, [jp[0], 512], [[0, 90], [10, 92], [18, 80], [50, 76], [84, 80], [92, 90], [100, 90]], { col: '#8a5a34', dark: '#22120a', lite: '#f0b878', e: 0.16, w: 5 }); W.drugJar(C, jp, jk);
   VA.bright(C, 1.14, () => R.draw(), [1.02, 1, 0.94]);
   // what runs from the tap
   Z.line(C, [[T.tap[0], T.tap[1] - 4], [T.tap[0] + 1, T.tap[1] + 14], [T.tap[0], cup[1] - 34]], 11, '#1c0c04'); Z.line(C, [[T.tap[0], T.tap[1] - 4], [T.tap[0] + 1, T.tap[1] + 14], [T.tap[0], cup[1] - 34]], 6.4, '#a8581c'); Z.line(C, [[T.tap[0] - 1, T.tap[1]], [T.tap[0] - 1, cup[1] - 38]], 2, '#ffd890');
-  V5.goblet(C, cup, 0, 0.84, 'silver', { sh: false, inside: '#8a4216' }); R.top('n', ['hand']); R.top('f', ['hand']);
+  V5.goblet(C, cup, 0, 0.84, 'silver', { sh: false, inside: '#8a4216' }); R.top('n', ['hand']);
   // him: near hand laid on the jar's shoulder
   const H = Z.al(C, { torso: 6, head: 8 }, { at: [926, 466], scale: 0.94, mirror: true, ground: false, lit: { dx: 6, dy: 4, rim: lit } }, { f: { to: [784, 314], hand: 'open', front: true, turn: 0 }, n: { hand: 'fist' } }); H.put();
   W.counter(C, 506, 536, { L: [260, 460] });

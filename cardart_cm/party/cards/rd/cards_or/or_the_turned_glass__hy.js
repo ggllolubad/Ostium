@@ -1,61 +1,29 @@
 'use strict';
-// Turned Glass (or_the_turned_glass, Chronomancer). Chain: once, at the door, the Chronomancer turned a great hourglass
-// and stood it in the doorway -> its sand stopped mid-fall and has never run on -> the foe at the threshold is held in the
-// same instant, its cleaver raised for the blow, beside the glass (Delay the front foe) -> she walks away from it, hands behind her back.
-// Anchor: the doorway (its opening measured as the arch's own outline): the hourglass stands on the threshold at the
-// opening's middle, as tall as the opening allows (its top cap just under the arch's crown); the foe stands on the same
-// threshold beside it (right), its hood and eyes clear of the glass and its cleaver inside the opening. Sand grains hang
-// in the air in an arc behind the cleaver, on its swing round the shoulder (frozen with it).
-// Layers: wall -> the night outside the doorway -> the foe on the threshold (and its hanging grains) -> the arch's stones
-// -> floor -> the hourglass (far cap and far post, glass over the foe, sand, near posts, top cap) -> its shadow on the
-// floor -> the Chronomancer at the right, her near arm drawn first and then her body over it (the arm behind her back).
-const K = require('../r2kit'), P = require('../r2parts'), O = require('../parts_or'), { hy, f } = K;
+// Turned Glass (OA, 2026-12-23). The passage of a gatehouse at night. The Chronomancer has just turned the great sand glass on its stone and still has both hands on its frame -> all the sand is above, its first thread falling -> and on the threshold the foe stands stock still in mid-blow, the grains hanging round it in the air.
+// Anchor: the glass. Layers: road and moon -> foe in the arch -> wall with the arch, floor -> hanging grains -> her far arm -> glass -> her near arm.
+const K = require('../r2kit'), PV = require('../parts_pv'), A2 = require('../parts_al2'), U = require('../parts_du2'), Y = require('../parts_x2'), HX = require('../parts_hx'), N = require('../parts_or3'), Q = require('../parts_or4'), { hy, f } = K, { body, line, rng, PL, S, SOFT, clip, lg, rg, path, INK, mix, L2 } = Q.T;
 module.exports = () => {
-  const id = 'or_the_turned_glass', C = hy.card(id, { land: [600, 170] }); P.inkDefs(C);
-  const g = O.g, D = O.D, r = C.r, yb = 470;
-  O.wall(C, yb, [600, 170], { lf: [600, 300], col: '#6a6258', lr: 800, warm: 0.2 });
-  // ---- the doorway: a round-headed opening, x 210..650, crown at y 58
-  const dx0 = 210, dx1 = 650, dc = (dx0 + dx1) / 2, dr = (dx1 - dx0) / 2, ySpr = 58 + dr, arch = [];
-  for (let i = 0; i <= 24; i++) { const a = Math.PI + i / 24 * Math.PI; arch.push([dc + Math.cos(a) * dr, ySpr + Math.sin(a) * dr]); }
-  const open = [[dx0, yb]].concat(arch).concat([[dx1, yb]]), oid = 'dopen' + C.id_();
-  C.def(`<clipPath id="${oid}"><path d="${D(open, true)}"/></clipPath><linearGradient id="${oid}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2840"/><stop offset="0.55" stop-color="#5a5a74"/><stop offset="0.85" stop-color="#8a8698"/><stop offset="1" stop-color="#9a94a0"/></linearGradient>`);
-  { let s = `<g clip-path="url(#${oid})"><rect x="${dx0}" y="40" width="${dx1 - dx0}" height="${yb - 40}" fill="url(#${oid}g)"/>`;
-    for (let i = 0; i < 14; i++) s += `<circle cx="${g(dx0 + r() * (dx1 - dx0))}" cy="${g(70 + r() * 200)}" r="${g(0.8 + r() * 1.2)}" fill="#e8e4f4" opacity="${g(0.4 + r() * 0.5)}"/>`;
-    s += `<circle cx="${dc - 120}" cy="150" r="70" fill="#e8e6f0" opacity="0.18" filter="url(#soft)"/><path d="M${dx0},${yb - 50} Q${dc - 60},${yb - 70} ${dc + 30},${yb - 56} T${dx1},${yb - 62} L${dx1},${yb} L${dx0},${yb} Z" fill="#3a3640"/><path d="M${dx0},${yb - 50} Q${dc - 60},${yb - 70} ${dc + 30},${yb - 56} T${dx1},${yb - 62}" stroke="#b8b4c4" stroke-width="1.5" fill="none" opacity="0.5"/></g>`; C.raw(s); }
-  // ---- the hourglass's place: on the threshold, left of the opening's middle, its top cap just under the crown
-  const base = [dc - 98, yb + 14], HG = yb + 14 - 74, WG = 214;
-  // ---- the foe on the threshold behind it, frozen with its cleaver up; its hood in the upper bulb's glass
-  const fh = 330, fat = [dc + 64, yb - 2], FA = [[-88, -400], [-108, -505]];
-  const Fm = hy.foe(C, 'raise', { at: fat, h: fh, flip: true, measure: true, F: FA });
-  C.raw(`<g clip-path="url(#${oid})">`); const F = hy.foe(C, 'raise', { at: fat, h: fh, flip: true, F: FA }); C.raw('</g>');
-  // grains hanging in the air behind the cleaver, stopped with it: a loose arc of sand on the blade's way up (round the
-  // elbow, on the side away from the hood); none over the foe itself (its eyes stay clear)
-  { const hd = F.hand, el = F.elbow, pg = F.outline || [], ins = (p) => { let c = false; for (let i = 0, j = pg.length - 1; i < pg.length; j = i++) { const [xi, yi] = pg[i], [xj, yj] = pg[j]; if ((yi > p[1]) !== (yj > p[1]) && p[0] < (xj - xi) * (p[1] - yi) / (yj - yi) + xi) c = !c; } return c; };
-    let s = ''; if (hd && el) { const R2 = Math.hypot(hd[0] - el[0], hd[1] - el[1]) + 52, a1 = Math.atan2(hd[1] - el[1], hd[0] - el[0]);
-      for (let i = 0; i < 46; i++) { const t = r(), a = a1 + 0.2 + t * 1.2, rr = R2 + (r() - 0.5) * 26 * (1 + t), p = [el[0] + Math.cos(a) * rr, el[1] + Math.sin(a) * rr], z = 2.3 - t * 1.2;
-        if (ins(p) || p[0] > dx1 - 8) continue;
-        s += `<circle cx="${g(p[0])}" cy="${g(p[1])}" r="${g(z + 0.9)}" fill="#3a2410" opacity="${g(0.7 - t * 0.4)}"/><circle cx="${g(p[0])}" cy="${g(p[1])}" r="${g(z)}" fill="#f0cc84" opacity="${g(0.95 - t * 0.5)}"/>`; } }
-    C.raw(s); }
-  // ---- the arch's stones (voussoirs) and the jambs, over the opening's edge
-  { let s = ''; const n = 13;
-    for (let i = 0; i < n; i++) { const a0 = Math.PI + i / n * Math.PI + 0.015, a1 = Math.PI + (i + 1) / n * Math.PI - 0.015, q = [[dc + Math.cos(a0) * (dr - 4), ySpr + Math.sin(a0) * (dr - 4)], [dc + Math.cos(a0) * (dr + 44), ySpr + Math.sin(a0) * (dr + 44)], [dc + Math.cos(a1) * (dr + 44), ySpr + Math.sin(a1) * (dr + 44)], [dc + Math.cos(a1) * (dr - 4), ySpr + Math.sin(a1) * (dr - 4)]];
-      s += `<path d="${D(q, true)}" fill="#7a7266" stroke="#120c08" stroke-width="3" stroke-linejoin="round"/><path d="${D(q, true)}" fill="${r() < 0.5 ? '#fff4e0' : '#140c08'}" opacity="${g(0.08 + r() * 0.12)}"/><path d="${D([q[0], q[3]])}" stroke="#e8d6b4" stroke-width="2" opacity="0.5"/>`; }
-    for (const [xa, xb] of [[dx0 - 44, dx0 + 4], [dx1 - 4, dx1 + 44]]) for (let y = ySpr; y < yb - 4; y += 70) { const y2 = Math.min(yb - 2, y + 66), q = [[xa, y], [xb, y], [xb, y2], [xa, y2]];
-      s += `<path d="${D(q, true)}" fill="#746c60" stroke="#120c08" stroke-width="3"/><path d="${D(q, true)}" fill="${r() < 0.5 ? '#fff4e0' : '#140c08'}" opacity="${g(0.06 + r() * 0.12)}"/>`; }
-    C.raw(s); }
-  // ---- the floor, the threshold slab across the opening's foot
-  O.flags(C, yb, { vp: [560, -300], lp: [560, 560], lr: 520, col: '#5c564e', lop: 0.42 });
-  C.cel(D([[dx0 - 50, yb - 2], [dx1 + 50, yb - 2], [dx1 + 62, yb + 22], [dx0 - 62, yb + 22]], true), '#7a7266', { w: 4, shadow: D([[dx0 - 62, yb + 12], [dx1 + 62, yb + 12], [dx1 + 62, yb + 22], [dx0 - 62, yb + 22]], true), hatch: 0.2, tone: 0.15 });
-  C.raw(`<path d="M${dx0 - 48},${yb} L${dx1 + 48},${yb}" stroke="#d8c8a8" stroke-width="2" opacity="0.5"/>`);
-  // ---- the hourglass, turned: most of the sand still in the upper bulb, the stream stopped half way down
-  P.ground(C, base[0], WG * 0.7, base[1] + 4, 0.55);
-  const HGd = O.hourglass(C, base, HG, WG, { sand: { up: 0.62, low: 0.16, fall: 0.55 } });
-  // ---- the Chronomancer at the right, her back to the door, hands clasped behind her, head up
-  const sc0 = 0.8, o = { cls: 'oracle_chronomancer', at: [870, 572 - 301 * sc0], scale: sc0, hide: ['hourglass', 'robe_front', 'staff', 'upperarm_f', 'forearm_f', 'hand_f'] };
-  const pose = { torso: -3, head: -10, upperarm_n: 50, forearm_n: 70 };
-  P.ground(C, 870, 190, 576, 0.5);
-  const R = O.hero(C, pose, o); R.over(['upperarm_n', 'forearm_n', 'hand_n'], true);
-  O.hero(C, pose, Object.assign({}, o, { hide: [...o.hide, 'upperarm_n', 'forearm_n', 'hand_n'] })).put();
-  if (process.env.OR_DBG) console.error(JSON.stringify({ hand: F.hand, head: F.head, keys: Object.keys(F), yT: HGd.yT, neck: HGd.neck }));
+  const C = hy.card('or_the_turned_glass', { land: [470, 300] }), r = rng(5), lit = '#ffcf90', cold = '#c8d8ff', ax = 858, sp = 250, hw = 168, fy = 520;
+  // outside: a moonlit road between hedges
+  A2.sky(C, 420, '#101a34', '#6478a4'); PV.halo(C, [968, 130], 260, 0.9, '#c8d8ff'); C.raw('<circle cx="968" cy="130" r="34" fill="#f4f0dc"/>'); let st = ''; for (let i = 0; i < 40; i++) st += `<circle cx="${f(660 + r() * 400)}" cy="${f(60 + r() * 240)}" r="${f(0.8 + r() * 1.4)}" fill="#fff" opacity="${f(0.5 + r() * 0.5)}"/>`; C.raw(st);
+  path(C, S([[640, 380], [720, 344], [840, 366], [960, 330], [1080, 356], [1080, 560], [640, 560]], 0.7), '#33405e', 'stroke="#141c30" stroke-width="3"'); path(C, 'M640,418H1080V560H640Z', lg(C, [[0, '#4c5c78'], [1, '#2c3648']], 0, 418, 0, 540)); path(C, PL([[846, 418], [882, 418], [1010, 540], [700, 540]]), '#7c84a0', 'opacity="0.8"');
+  for (let i = 0; i < 15; i++) { const x = 670 + i * 27, s = Math.abs(x - 862) / 180; if (s < 0.16) continue; body(C, S(Array.from({ length: 9 }, (_, k) => { const t = k / 9 * 6.28, q = (14 + s * 20) * (0.8 + r() * 0.4); return [x + Math.cos(t) * q, 412 - s * 6 + Math.sin(t) * q * 0.8]; })), { col: '#2c3c44', dark: '#0c1420', lite: '#a8bcdc', w: 2.6, r: 6, sh: [-4, 5] }); }
+  // the foe on the threshold, cleaver up, stopped
+  const M = Y.foe(C, [[852, 548], [856, 440], [846, 346], [836, 262], [820, 218]], 0.84, -1, { L: [500, 330], lit, eyes: 'wide', seed: 5, head: 8, rimW: 4, glow: 0.36, near: { sh: [806, 270], el: [742, 324], wr: [716, 262], hand: 'open', drop: 0 } });
+  { const g = [950, 214], v = [Math.cos(-104 * U.D2), Math.sin(-104 * U.D2)], w0 = [g[0] + v[0] * 14, g[1] + v[1] * 14]; Q.T.noHalo(C, () => HX.steelCleaver(C, w0, v, 1, 0.94, {})); Q.T.backArm(C, M, [886, 284], [962, 298], g, 0.84, null, '#a8bcec'); PV.gripFist(C, g, v, 0.84, { col: M.col, rim: '#c8d4f4', op: 0.9 }); }
+  // the wall round the arch, the floor
+  const arch = `M${ax - hw},${fy + 4}V${sp}A${hw},${hw} 0 0 1 ${ax + hw},${sp}V${fy + 4}Z`, id = 'tg' + C.id_(); C.def(`<clipPath id="${id}"><path clip-rule="evenodd" d="M-20,-20H1140V${fy + 2}H-20Z${arch}"/></clipPath>`); C.raw(`<g clip-path="url(#${id})">`); PV.stoneRoom(C, { floorY: null, L: [330, 220], R: 760, warm: '#a87848', cold: '#241c1e', seed: 6 }); C.raw(`<path d="${arch}" fill="none" stroke="#0c0808" stroke-width="40" opacity="0.5" ${SOFT}/></g>`);
+  PV.flagFloor(C, { floorY: fy, L: [360, 560], R: 640, floorWarm: '#94683c', floorCold: '#1c1614', vx: 560 }); path(C, PL([[ax - hw, fy], [ax + hw, fy], [ax + hw - 90, 640], [ax - hw - 170, 640]]), '#b8c8f0', `opacity="0.24" ${SOFT}`);
+  { const n = 13, P = (t, k) => [ax - Math.cos(t) * k, sp - Math.sin(t) * k]; for (let i = 0; i < n; i++) { const a = Math.PI * i / n, b = Math.PI * (i + 1) / n; body(C, PL([P(a, hw - 2), P(a, hw + 46), P((a + b) / 2, hw + 49), P(b, hw + 46), P(b, hw - 2)]), { col: ['#8c6c50', '#7c5e48', '#94765a'][i % 3], dark: '#1c1210', lite: lit, w: 4, r: 6, sh: [-3, 4] }); } for (const s of [-1, 1]) for (let j = 0; j < 5; j++) { const y0 = sp + j * 54, w = j % 2 ? 54 : 38, x = ax + s * (hw - 2); body(C, PL([[x, y0], [x + s * w, y0], [x + s * w, y0 + 54], [x, y0 + 54]]), { col: ['#94765a', '#7c5e48', '#8c6c50'][(j + (s > 0 ? 1 : 0)) % 3], dark: '#1c1210', lite: lit, w: 4, r: 6, sh: [-3, 4] }); } path(C, `M${ax - hw - 60},${fy - 6}H${ax + hw + 60}V${fy + 16}H${ax - hw - 60}Z`, '#0c0808', `opacity="0.55" ${SOFT}`); }
+  // a torch in its ring lights her side
+  PV.torch ? PV.torch(C, [92, 236], 1) : 0;
+  // the grains that have stopped, a slack ribbon of them from the glass round the foe
+  Q.goldDust(C, [[610, 250], [690, 196], [780, 170], [880, 176], [960, 220], [1000, 290]], [6, 16, 26, 28, 20, 8], 380, { seed: 4, size: 1.2 }); Q.goldDust(C, [[620, 400], [700, 420], [800, 390], [900, 400], [990, 360]], [4, 12, 16, 14, 5], 200, { seed: 6, size: 1.1 });
+  // the stone it stands on, the glass, she
+  const gx = 478, gb = 548, H = 430, W1 = 112; C.raw(`<ellipse cx="${gx + 10}" cy="596" rx="200" ry="14" fill="#0c0806" opacity="0.7" ${SOFT}/>`); body(C, PL([[gx - 150, 556], [gx + 150, 556], [gx + 158, 598], [gx - 158, 598]]), { col: '#7c6450', dark: '#1c1210', lite: lit, w: 5, r: 8, inside: () => { for (const x of [-60, 66]) line(C, [[gx + x, 556], [gx + x - 2, 598]], 3, '#2c1e18', 0.7); } }); body(C, PL([[gx - 150, 556], [gx - 128, 536], [gx + 132, 536], [gx + 150, 556]]), { col: '#a08468', dark: '#3a2a20', lite: '#fff0c8', w: 4, r: 4 });
+  C.raw(`<ellipse cx="190" cy="602" rx="140" ry="11" fill="#0c0806" opacity="0.7" ${SOFT}/>`);
+  const o = { cls: 'oracle_chronomancer', at: [196, 344], scale: 0.93, torso: 8, head: 2, lit: { dx: -4, dy: 5, rim: lit } }; let G; const post = [gx - W1 * 0.86, 372], top = [gx - 30, gb - H - 4];
+  const R = Q.seer(C, o, { n: { to: post, hand: 'fist', abs: -6, dir: [0, 1] }, f: { to: top, hand: 'flat', abs: 16, dir: [0, 1] } });
+  R.draw({ mid: () => { G = N.sandGlass(C, [gx, gb], H, W1, { up: 0.82, lo: 0.1, wood: { col: '#7c4a28', dark: '#1e0e06', lite: '#ffd8a0' }, seed: 4 }); R.over('f', ['index', 'middle', 'ring', 'little']); } }); void G;
   return C.svg();
 };

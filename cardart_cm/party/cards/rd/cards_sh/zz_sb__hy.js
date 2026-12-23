@@ -1,0 +1,10 @@
+'use strict';
+const K = require('../r2kit'), H = require('../parts_sh2'), { hy } = K;
+module.exports = () => { const C = hy.card('the_vigil', { land: [560, 420] }); H.rect(C, 0, 0, 1120, 612, '#5c5048');
+  H.warmHand(C, [120, 150], 0, 1, { kind: 'plate', col: '#8a8e92', dark: '#16181c', cuff: { w: 104 }, sleeve: { from: [-60, 160], w0: 110, w1: 90, col: '#7c8084', kind: 'plate' } });
+  H.warmHand(C, [480, 150], 0, 1, { kind: 'glove', col: '#4a3226', dark: '#140a06', lite: '#e8b070', cuff: { w: 92 }, sleeve: { from: [300, 160], w0: 90, w1: 80, col: '#3c3430' } });
+  H.warmHand(C, [860, 150], 0, 1, { kind: 'wrap', col: '#a8785a', sleeve: { from: [680, 160], w0: 100, w1: 80, col: '#3c4a38' } });
+  H.warmHand(C, [120, 420], 0, 1, { kind: 'ink', col: '#7c5a44', dark: '#2a160e', sleeve: { from: [-60, 430], w0: 120, w1: 110, col: '#c8bca0' } });
+  H.warmHand(C, [480, 420], 0, 1, { kind: 'vein', col: '#c4a184', cols: ['#e8772a', '#8a5cc4', '#e4c42c', '#6fae36', '#4a96c8'], sleeve: { from: [300, 430], w0: 110, w1: 100, col: '#6c6455' } });
+  H.warmHand(C, [860, 420], 0, 1, { kind: 'bare', col: '#d8c0b0', flip: -1, sleeve: { from: [680, 430], w0: 120, w1: 110, col: '#3a3048' } });
+  return C.svg(); };

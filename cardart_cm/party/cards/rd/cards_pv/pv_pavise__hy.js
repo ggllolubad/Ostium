@@ -12,13 +12,13 @@
 // figure is placed so its knee and shin sit on the floor; the cleaver bites a point of the face's own frame.
 // Layers: floor (fades) -> distant foes -> prop stick -> figure (no slung pavise) -> pavise (edge strip, paint, form
 // shading over it, ridge, chips, gouges, mud, iron edging and nails) -> cleaver -> bow and near fist over the rim.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), HX = require('../parts_hx'), G = require('../parts_pv4'), V = require('../parts_pv5'), Q6 = require('../parts_pv6'), { hy, f, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), HX = require('../parts_hx'), SS = require('../parts_pvs'), G = SS.G, V = require('../parts_pv5'), Q6 = require('../parts_pv6'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_pavise', { land: [900, 200] });
   P.inkDefs(C);
   const tilt = 0, s = 0.98, floorY = 604;
   const base = { thigh_f: -63, shin_f: 44, thigh_n: -18 - tilt, shin_n: 78, torso: 32, head: -16 };
-  const o = { at: [330, floorY - 184 * s], scale: s, lit: { dx: -5, dy: 4, rim: '#ffd8a0' } }, him = G.bowman(C, base, o, { deg: 2, state: 'loaded', cant: 40, span: 1.15, head: 'heavy', vane: '#f2e8c8', gf: 2.75 }), X = him.X, B = { at: (t, y) => X.P(t, -y, 6) };
+  const o = { at: [330, floorY - 184 * s], scale: s, glow: 0.2, lit: { dx: -5, dy: 4, rim: '#ffd8a0' } }, him = G.bowman(C, base, o, { deg: 2, state: 'loaded', cant: 40, span: 1.15, head: 'heavy', vane: '#f2e8c8', gf: 2.75 }), X = him.X, B = { at: (t, y) => X.P(t, -y, 6) };
   A.palisade(C, { seed: 12, top: 232, sky: ['#3a2434', '#d08850'], stake: [104, 80, 62], lit: '#ffd8a0' });
   // the foes the cleaver came from, coming on at the right, further off (darker, smaller)
   { const L = [780, 120], lit = '#ffdca8'; C.raw('<path d="M812,352L850,352L850,404L822,404Z" fill="#33251c"/>'); A.cloak(C, { spine: [[1056, 588], [1054, 510], [1048, 430], [1040, 366], [1030, 334]], k: 0.6, face: -1, head: 4, L, lit, eyes: 'slit', seed: 8, glow: 0.24, near: { el: [1012, 450], wr: [980, 482], hand: 'fist' } });
@@ -95,7 +95,7 @@ module.exports = () => {
   // it stands on the planks: its shadow at its foot
   G.soft(C, xL + Wp * 0.5, floorY + 6, Wp * 0.8, 7, 0.75);
   // the cleaver bitten deep into the lit board, its handle standing out toward the foes
-  P.cleaver(C, at(0.66, 0.62), -20, 0.68);
+  { const b = at(0.47, 0.6), k = 0.86, g = [b[0] + 33 * k, b[1] + 26]; G.soft(C, b[0] + 6, b[1] + 6, 16, 62, 0.55); HX.steelCleaver(C, g, [0.1, -0.995], 1, k); void P; SS.biteIn(C, [b[0] + 1, b[1] - 88 * k], [b[0] - 7, b[1] - 4], 5); }
   // the bow lies on the rim: bow and hands once more over it
   G.clip(C, `M${f(xL - 30)},100H900V470H${f(xL - 30)}Z`, () => G.bowman(C, base, { ...o, only: 'upper', glow: 0, lit: { dx: -5, dy: 4, rim: '#6a5a44' } }, { deg: 2, state: 'loaded', cant: 40, span: 1.15, head: 'heavy', vane: '#f2e8c8', gf: 2.75 }).put());
   return C.svg();

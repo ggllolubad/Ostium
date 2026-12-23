@@ -384,3 +384,19 @@ borrowed_strength	anatomy: elbow_n at 106 degrees (allowed -160..12)
 borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50)
 borrowed_strength	anatomy: elbow_n at 106 degrees (allowed -160..12)
 borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50)
+dirge	tilt 0 outside attack 2..8, clamped
+dirge	tilt 0 outside attack 2..8, clamped
+borrowed_strength	anatomy: elbow_n at 106 degrees (allowed -160..12)
+borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50)
+borrowed_strength	anatomy: elbow_n at 106 degrees (allowed -160..12)
+borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50)
+borrowed_strength	anatomy: elbow_n at 106 degrees (allowed -160..12)
+borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50)
+borrowed_strength	anatomy: elbow_n at 106 degrees (allowed -160..12)
+borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50)
+doubled_image	forearm_n crosses the face
+doubled_image	anatomy: ankle_f turned -51 degrees from rest (allowed -50..50)
+glass_splinters	tilt 0 outside attack 2..8, clamped
+bear_the_burden	head 398,33,486,225 not wholly in the window
+bear_the_burden	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)
+doubled_image	forearm_n crosses the face
