@@ -1,0 +1,8 @@
+bw_fur_mantle
+bw_the_scourged_hand
+bw_hot_rivet
+bw_flagellants_cord
+du_haul_forward
+du_parry
+du_staunch
+du_no_quarter

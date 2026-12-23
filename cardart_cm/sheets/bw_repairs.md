@@ -82,3 +82,11 @@ bw_still_standing | the glove on the tree: size and line weight of his other han
 bw_shield_rim | the foe's struck arm is half again too long from elbow to wrist: raise the elbow about 120 px or lower the hand
 bw_the_door_swings | each glove turned so its cuff faces its own forearm; old cuffs gone; the dark remnant above the upper glove gone
 bw_penitents_blow | touch: the string of beads hangs loose at one side with an open end (a small iron cross or tassel), so it is plainly a prayer string in his hands and not a binding round them
+### 6 (after m11), the last. Clean: Windward Shield, Lash Scars, Counterweight, Fur Mantle, Scourged Hand, Hot Rivet, Flagellant's Cord
+# A FOE NEVER WEARS A GREAT HELM (flat top, cross-shaped face): that is the Bulwark's own head; at hand size it reads as one Bulwark striking another. parts_fix1.js has a sallet with bevor, a visored bascinet, a mail neck.
+bw_answer_the_blow | struck foe: a visored bascinet (snouted, pointed), dented where the flange lands, no larger than the other foes' hoods, black hood and sleeves plain under it; sparks at the jaw where the flange lands
+bw_the_door_swings | the kneeling foe's split great helm: a kettle hat over its black hood, split by the door's end; not larger than a hood
+bw_ring_the_helm | the foe's helmet a big round sallet or barrel-less bascinet with bell-like ribs that rings like the bells: no flat top, no cross, no double slit; mace flange, sound lines and hands as they are
+bw_aegis_of_the_door | the ring stands at the hinge edge: put it at the door's FREE edge (left) out of his hand, and let him push the door with a flat open hand where he stands, or fingers truly through the ring; the companion's big blade solid to its tip, or left out
+bw_deep_winter | the two nearer foes' sword fists out BESIDE the hood with a clear pale edge (now blades grow from their heads like horns); the front foe's raised leg: robe covers it, or a real knee, shin and boot; icicles hang from the blade's edge, not in the air
+bw_deathless | the lid is too small for the coffin: same length as the coffin, leaned behind it, its top cut by the frame if need be

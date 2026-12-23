@@ -7,6 +7,7 @@ bw_break_the_ice
 bw_brittle
 bw_close_ranks
 bw_come_and_finish_it
+bw_counterweight
 bw_crown_of_iron_thorns
 bw_dig_in
 bw_frostbite_bash
@@ -25,9 +26,9 @@ bw_penitents_blow
 bw_punishing_wall
 bw_rake_of_thorns
 bw_rime_briar
-bw_ring_the_helm
 bw_sanctuary
 bw_scar_tissue
+bw_scourged_back
 bw_shatter_the_line
 bw_shatterguard
 bw_spiked_boss
@@ -40,4 +41,5 @@ bw_unbroken
 bw_vanguard
 bw_vengeance
 bw_weight_of_the_door
+bw_windward_shield
 bw_winter_without_end

@@ -7,7 +7,7 @@ module.exports = () => {
   H.shade(C, 930, 600, 150); const M = Y.foe(C, [[886, 640], [890, 540], [902, 430], [918, 328], [934, 280]], 1.1, -1, { L: [560, 60], lit, eyes: 'wide', seed: 5, rimW: 4, head: -12 }); M.arm([966, 378], [1036, 440], [1046, 352], 'open'); M.arm([868, 392], [792, 470], [750, 420], 'open', true);
   const s = 1.24, o = { at: [180, 474], scale: s, hide: ['pin', 'poppet', 'hand_n'] }, w = [470, 304], R = U.fit(C, 'hexweaver', { torso: 18, head: -20, skirt: 24 }, o, { n: w, f: [44, 330], feet: { n: [330, 660], f: [60, 660] } }); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit });
   const b = [858, 276]; J.dirtBurst(C, [w[0] + 74, w[1] - 14], b, 118, { seed: 12 }); M.eyesAt.forEach(() => 0);
-  { const a = J.openHand(C, R, w, 0.52); J.wristRag2(C, w, a, 21); }
+  { const a = J.openHand(C, R, w, 0.52); J.wristRag2(C, w, a, 19.5); }
   J.fingerBone(C, [690, 216], 62, -24); J.graveBeetle(C, [752, 340], 46, 20); J.graveBeetle(C, [622, 244], 38, -40); J.graveBeetle(C, [916, 400], 44, 100); J.fingerBone(C, [822, 412], 42, 60);
   J.newHeap(C, 330, 760, 520); J.graveSpade(C, [560, 540], [604, 372]); J.clod(C, [540, 548], 17, 4); J.clod(C, [584, 552], 20, 9);
   return C.svg();
