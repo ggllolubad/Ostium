@@ -1,16 +1,15 @@
 'use strict';
-// Red Hand (martyrs_pin; hx-b1 2026-12-22). Close, against a limewashed wall marked with older prints. Her own hand, soaked red to the wrist, comes away from the foe's hood -> it has left its whole print there, wet and running ->
-// the foe holds quite still, its eyes turned up toward it. Anchor: the print. Layers: wall, old prints -> foe, print -> her -> her red hand -> blood over the wrist, runs.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), O = require('../parts_or2'), X = require('../parts_x1'), { hy, f, smooth, INK } = K;
+// Red Hand (martyrs_pin; new picture 2026-12-22). A dyer's yard, forenoon: a great vat of madder red, wet cloths on the line, a wall printed with red hands for years. She has had her hand in the vat, it is red to the wrist, and has laid it on the foe's hood -> it leaves its print there. Dye, no blood: nothing runs.
+// Anchor: the print and the hand coming off it. Layers: wall, prints, cloths -> foe, print -> her -> vat -> her far hand on its rim -> red hand.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), Y = require('../parts_x2'), H = require('../parts_hx3'), J = require('../parts_hx4'), Z = require('../parts_hxl'), { hy } = K;
+const O = require('../parts_or2');
 module.exports = () => {
-  const C = hy.card('martyrs_pin', { land: [560, 280] }), L = [640, 160], lit = '#fff0d8'; X.limeWall(C); for (const [x, y, a, k, fl, c, op] of [[70, 130, -96, 0.9, 0, '#7a3a28', 0.75], [180, 60, -78, 0.8, 1, '#8a4430', 0.6], [560, 90, -100, 0.86, 1, '#7a3a28', 0.7], [664, 190, -84, 0.8, 0, '#6a3424', 0.55], [1040, 90, -92, 0.95, 0, '#8a4430', 0.7], [70, 330, -88, 0.8, 1, '#6a3424', 0.5], [610, 330, -94, 0.78, 0, '#8a4430', 0.5]]) X.handPrint(C, [x, y], a, k, { col: c, op, flip: !!fl, seed: Math.round(x) });
-  const M = PV.cloak(C, { spine: [[300, 900], [300, 760], [304, 620], [310, 500], [318, 420]], k: 1.66, face: 1, head: 4, L, lit, eyes: 'wide', seed: 5, glow: 0.12, rimW: 4 }); PV.sleeve(C, [330, 560], [430, 690], [470, 560], 1.4, { col: M.col, rim: M.rim, op: 0.9, hand: 'open', drop: 0, lw: 4 });
-  X.handPrint(C, M.H(-37, -90), -44, 0.94, { col: '#b81c12', op: 1, seed: 7, wet: true });
-  const w = [650, 268], o = { at: [1010, 700], scale: 1.72, mirror: true, hide: ['pin', 'poppet', 'hand_n'] }, R = U.fit(C, 'hexweaver', { torso: 6, head: 4 }, o, { n: w, f: [900, 640] }); K.lit(C, () => R.draw(), { dx: -7, dy: 3, rim: '#fff0d8' });
-  const el = R.J('forearm_n'), an = U.ang(el, w), HD = () => O.palm(C, [w[0] + 30 * Math.cos((an + 180) * U.D2), w[1] + 30 * Math.sin((an + 180) * U.D2)], an, 2.5, { skin: '#a81e16', spread: 0.7, curl: 0.1, flip: true }); R.top(['forearm_n']); 
-  HD();
-  // red over the wrist and down the wrappings, uneven
-  { const P = (t, q) => { const p = U.L2(w, el, t), l = Math.hypot(el[0] - w[0], el[1] - w[1]); return [p[0] - (el[1] - w[1]) / l * q, p[1] + (el[0] - w[0]) / l * q]; }; const id = 'wb' + C.id_(); C.def(`<clipPath id="${id}"><path d="${U.D([P(-0.2, -31), P(0.95, -38), P(0.95, 38), P(-0.2, 31)])}"/></clipPath>`); C.raw(`<g clip-path="url(#${id})">`); X.line(C, [P(0.14, 0), P(0.27, 0)], 42, '#a01810', 0.7, 'filter="url(#soft)"'); for (const [y, l, z, q] of [[-27, 0.62, 10, 3], [-15, 0.4, 9, 5], [-4, 0.78, 10, 7], [7, 0.36, 9, 9], [16, 0.58, 9, 11], [27, 0.86, 11, 13]]) C.raw(`<path d="${A.ribD([P(0.02, y * 0.86), P(l * 0.35, y + 2), P(l * 0.7, y - 2), P(l, y + 3)], [z * 1.25, z, z * 0.55, z * 0.35, 1.5], 24, 0.3, q)}" fill="#a01810"/>`); C.raw('</g>'); for (const [t, l, z] of [[0.02, 90, 7], [0.13, 150, 8], [0.25, 64, 6]]) { const p = P(t, -30); const q = P(t, 32), b = q[1] > p[1] ? q : p; A.runTo(C, [[b[0], b[1] - 4], [b[0] + 2, b[1] + l * 0.5], [b[0], b[1] + l]], z, z * 0.6, { col: '#a01c12', rim: '#3a0605', lite: '#ff9a80', bead: 1.6, lw: 2.4 }); } }
-   for (const [x, y, z] of [[566, 330, 6], [540, 380, 4.4], [596, 402, 5], [560, 452, 3.6]]) C.raw(`<ellipse cx="${x}" cy="${y}" rx="${z * 0.8}" ry="${z * 1.3}" fill="#a01c12" stroke="#3a0605" stroke-width="2"/>`);
+  const C = hy.card('martyrs_pin', { land: [470, 260] }), L = [640, 120], lit = '#fff0d8'; Z.dyeYard(C);
+  for (const [x, y, a, k, fl, c, op] of [[64, 300, -96, 0.9, 0, '#b03a24', 0.8], [148, 392, -78, 0.8, 1, '#a04430', 0.6], [560, 320, -100, 0.8, 1, '#a83c28', 0.75], [660, 384, -84, 0.74, 0, '#a04430', 0.6], [1070, 330, -92, 0.95, 0, '#b03a24', 0.75], [60, 480, -88, 0.8, 1, '#a04430', 0.55]]) X.handPrint(C, [x, y], a, k, { col: c, op, flip: !!fl, seed: Math.round(x) });
+  const M = Y.foe(C, [[300, 900], [300, 760], [304, 640], [310, 530], [318, 456]], 1.5, 1, { head: 4, L, lit, eyes: 'wide', seed: 5, rimW: 4 }); J.up(C, M, [216, 590], [120, 640], [104, 520], true);
+  X.handPrint(C, M.H(-37, -90), -44, 0.86, { col: '#c8301c', op: 1, seed: 7 });
+  const s = 1.6, w = [640, 268], fr = [764, 470], o = { at: [1000, 690], scale: s, mirror: true, hide: ['pin', 'poppet', 'hand_n'] }, R = U.fit(C, 'hexweaver', { torso: 8, head: 4 }, o, { n: w, f: fr }); J.litClean(C, R, { dx: -7, dy: 3, rim: lit });
+  Z.dyeVat(C, [650, 500], 176, 200, { lit }); R.top(['hand_f']);
+  const e = R.J('forearm_n'), a = U.ang(e, w), u = [Math.cos(a * U.D2), Math.sin(a * U.D2)]; R.top(['forearm_n']); O.palm(C, [w[0] - u[0] * 28, w[1] - u[1] * 28], a, 2.2, { skin: '#b42c1c', spread: 0.6, curl: 0.12, flip: true }); J.wristRag2(C, [w[0] - u[0] * 34, w[1] - u[1] * 34], a, 26);
   return C.svg();
 };
