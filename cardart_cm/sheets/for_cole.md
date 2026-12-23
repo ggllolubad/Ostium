@@ -55,3 +55,10 @@ Self-harm: blood_offering (she pours a bowl of blood on an old barrow stone, roo
 Torture: el_clean_copy (the press prints a clean sheet, the old blots fly off it as sparks at an armed foe who stands)
 Leash: ve_censer (strikes down on the shoulder, chains free) | borrowed_strength (a strand of light from the foe's chest, no cord) | or_stolen_hour (short broken chain on the watch, nothing on the foe)
 No question, done in the repairs: or_bird_bone_ward, pv_clean_the_lock, ve_last_log, ve_give_back, blotted_page, pass_it_on (drawing); or_clock_face, or_the_turned_glass (chest dial with twelve marks, his ruling). To mention: bonfire, burnt_offering, pv_name_the_witch.
+## TO ASK WITH THE HEXWEAVER'S FACE PROPOSAL (not asked yet, 2026-12-22 21:20)
+- HER FACE, rig, portrait and every card: large drooping hooked nose, one-toothed leer, black hair, curses = close to an antisemitic caricature; reads as a heavy man at card size. Mock-up: sheets/hexweaver_face_proposal.png.
+- pv_witness_against_it: three pointed hoods with empty faces round one dark figure = Klan court. Proposal: townsfolk with caps and bare faces point at an armed foe.
+- pv_line_them_up: pale line neck to neck, red at each collar = tied by the neck. Proposal: bolt through the chests, no line between them. (pv_scald_the_line: same streak at neck height, mild.)
+- pv_auto_da_fe: rainbow pyre on a card named for burning heretics. Proposal: plain orange fire, the course colours only on the foes.
+- pv_cleansing_flame: the Hexweaver holds her fist in the flame. Proposal: her arm beside the candle, black flakes drawn into it.
+- bw_bleed_for_them: he bleeds his fist into the duelist's cup; the card's own idea; mention only.

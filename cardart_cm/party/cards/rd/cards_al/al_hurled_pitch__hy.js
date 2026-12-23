@@ -17,8 +17,11 @@ module.exports = () => {
   const C = hy.card('al_hurled_pitch', { land: [830, 300] });
   C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   P.inkDefs(C);
-  // the caulkers' quay by night, a hull on the hard, their pitch kettle on its fire beside him: that is where the ladleful came from
-  M.lay(C, () => require('../parts_bm5').tarQuay(C, { kx: 520 }), { flip: false, wash: ['#0a1020', 0.6], pool: [560, 440, 330, '#ff9a48', 0.34], dim: 0.55 });
+  // a cobbled inn yard after dark, windows lit behind, the kettle he ladled it from smoking over its fire between them
+  M.lay(C, () => require('../parts_bm').innYard(C, { seed: 8, gy: 392, p: [640, 556, 250, 22] }), { flip: true, wash: ['#0c1020', 0.5], pool: [560, 450, 330, '#ff9a48', 0.36], dim: 0.55 });
+  { const A2 = require('../parts_al2'), c = [560, 520], IR = { col: '#3a3634', dark: '#0c0a09', lite: '#a07a5c', w: 4, lx: 1, bounce: '#ff8a30', kb: 0.7 }; A2.shadow(C, c[0], c[1] + 12, 120, 13, 0.7); for (const x of [-40, 40]) require('../parts_pv').fbar(C, [[c[0] - x - 26, c[1] + 8], [c[0] + x + 20, c[1] - 2]], 15, { pal: { base: '#4a3422', dark: '#120b06', lite: '#8a6038', edge: '#ffc070' }, t: 5, grain: 4, seed: 40 + x });
+    const HT = ['#963c10', '#dc7420', '#f8b450', '#fff0c0']; A.blazeAlong(C, [[c[0] - 44, c[1] + 2], [c[0], c[1] - 4], [c[0] + 44, c[1] + 2]], 52, 26, { n: 14, seed: 5, lean: 2, spread: 14, stops: [[0, ...HT], [1, ...HT]] });
+    for (const x of [-62, 62]) A.tube(C, [[c[0] + x * 0.9, c[1] - 74], [c[0] + x * 1.1, c[1] + 8]], 9, 8, IR); const v = A.lathe(C, [c[0], c[1] - 40], [[0, 34], [10, 54], [34, 68], [58, 64], [70, 60], [78, 66]], Object.assign({ e: 0.25, top: 'open', inside: '#0a0706' }, IR)), t = v.top.c; C.raw(`<ellipse cx="${f(t[0])}" cy="${f(t[1] + 5)}" rx="56" ry="11" fill="#120b07"/><path d="M${f(t[0] - 40)},${f(t[1] + 3)}q36,-9 74,1" stroke="#e09a50" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>`); A.softGas(C, [[t[0], t[1] - 6], [t[0] + 14, t[1] - 60], [t[0] - 8, t[1] - 120]], 18, 40, { seed: 6, n: 9, body: '#5a4a40', shade: '#2a2220', lite: '#b08a68', op: 0.42, curls: 2 }); }
   const floorY = 598, _ = 0;
   const F = hy.foe(C, 'recoil', { at: [900, 612], h: 462, nearHand: 'fist', far: [[122, -320], [96, -226]] });
   const fr = F.outline.slice(0, 5).slice().sort((p, q) => p[1] - q[1]), frontAt = y => { for (let i = 0; i < fr.length - 1; i++) if (y >= fr[i][1] && y <= fr[i + 1][1]) return fr[i][0] + (fr[i + 1][0] - fr[i][0]) * (y - fr[i][1]) / (fr[i + 1][1] - fr[i][1]); return y < fr[0][1] ? fr[0][0] : fr[fr.length - 1][0]; };

@@ -117,3 +117,12 @@
 ## Urgent batch 2, 2026-12-22 (white_work): parts_x2.js
 - narrowStreet, flungSheet (one wide clear sheet BEHIND the foes), petal. Water on the foes = thin runs with a drop at the end; torn tongues over shoulders = rags or icicles, `drip`s = icing. Keep petals and drops 38 px off every eye.
 - Fix round 2: thrown water = ONE falling arc that ends on the first figure, then short low pieces and drops; anything arching over all of them = a dome. A bounce drawn as one long arc across a hood = a tentacle.
+
+## Arms and grounds, 2026-12-22 (parts_al4.js)
+- ARMS: `M4.man(C, pose, { at, scale, rot, mirror, hide, lit }, { n, f, both })` then `.put()`: the whole man from the rig's own layers with two new arms in the rig's own hand. Header above man() lists every option. Do both arms (`n: {}` = his fist on his hip), or the rig's bare forearm stands beside a sleeved one.
+- Something between his body and his hands (a foe, a pot, a lance): `put()`, draw it, then `put({ arms: true | 'n' | 'f' })`. A far arm behind a prop: `hand: 'none'`, aimed behind it. Rod or handle: draw it in `held`, so that its butt lies over the gauntlet and under the fingers.
+- Two-pass props (dropper): build man once for `.pinch('f')` or `.f.S`, place the prop from it, build again.
+- Also: ironbark (bark arm), piece / gloveOut (a boot, a loose hand, fingers over an edge with HF + finger), horn4, lay (any place, flipped, washed, with a pool of light), dispensary.
+- Grounds given 2026-12-22, do NOT use again: timber yard (fl_iron), inn yard after dark with the pitch kettle on its fire (al_hurled_pitch), dispensary wall of shelves and drawers by lamplight (al_reagent), lane with lit windows and washing at night (fl_fire), vineyard at evening (fl_heal), wet meadow in morning mist (fl_focus).
+- Pitch or slop in flight: `A.flung` with rag true, m 17, len under 60; rag false hangs in long even fingers and reads as a hand. A solid tapering mass = an elephant's trunk.
+- Low fire on the ground: blazeAlong, W about 0.6 of the half width; a row of small separate tongues = teeth. A boil: pale nearly to its edge, red only as a thin ring; red all over = a tomato.
