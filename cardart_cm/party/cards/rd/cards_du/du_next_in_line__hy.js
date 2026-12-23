@@ -1,0 +1,13 @@
+'use strict';
+// Notch (batch du-H, 2026-12-22). The step of a guard-house at nightfall. The edge of the great sword lies right across the picture, near: a row of notches filed in it, no two alike -> his file is in the newest, bright dust falling -> beyond the blade, out of focus, three armed foes stand and wait.
+// Anchor: the file in the notch. Layers: yard and foes (one blur) -> step -> file's far end -> blade -> file's near end, fist -> dust.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), X = require('../parts_x1'), BM = require('../parts_bm'), H = require('../parts_du8'), { hy } = K;
+module.exports = () => { const C = hy.card('du_next_in_line', { land: [600, 330] }), L = [200, 260], lit = '#ffc27c';
+  H.blurred(C, 2.6, () => { H.guardYard(C); const F = (x, y, k, o, w) => { const q = (a, b) => [x + a * k, y - b * k], M = Y.foe(C, [q(8, 0), q(6, 110), q(2, 220), q(-6, 320), q(-10, 372)], k, -1, Object.assign({ L, lit, eyes: 'wide', glow: 0.34, rimW: 6, alw: 5 }, o)); w(M, q); };
+    F(870, 500, 0.7, { seed: 9, head: 2 }, (M, q) => { M.arm(q(-44, 300), q(-98, 220), q(-62, 150), 'fist'); M.sword(q(44, 306), q(116, 268), q(118, 366), -84, 120, 12); });
+    F(650, 484, 0.62, { seed: 5, head: -4 }, (M, q) => { M.arm(q(-44, 300), q(-96, 226), q(-66, 150), 'fist'); M.cleaver(q(44, 306), q(130, 272), q(140, 366), -82, 1, 1.1); });
+    F(452, 474, 0.56, { seed: 3, head: 4 }, (M, q) => { M.arm(q(-44, 300), q(-96, 226), q(-70, 150), 'fist'); M.axe(q(44, 306), q(124, 276), q(140, 366), -84, 62, 46, 1, 66); }); });
+  H.sillStone(C, 512); const a = [-60, 442], b = [1000, 404], N = [[0.13, 34, 46], [0.225, 26, 34], [0.345, 42, 58], [0.41, 24, 30], [0.545, 44, 52, true]];
+  const p = H.sillStone.at ? 0 : 0; void p; const ang0 = U.ang(a, b), L0 = Math.hypot(b[0] - a[0], b[1] - a[1]), Q = (x, y) => [a[0] + x * Math.cos(ang0 * U.D2) - y * Math.sin(ang0 * U.D2), a[1] + x * Math.sin(ang0 * U.D2) + y * Math.cos(ang0 * U.D2)], n = Q(0.545 * L0, -72 + 26), g = [n[0] + 206, n[1] + 176], d = [(n[0] - g[0]), (n[1] - g[1])], l = Math.hypot(...d), e = [n[0] + d[0] / l * 104, n[1] + d[1] / l * 104];
+  H.handFile(C, g, e, 19, { part: 'blade' }); H.notchBlade(C, a, b, 72, N); H.clipBelow(C, n, () => H.handFile(C, g, e, 19, { part: 'blade' })); H.brightDust(C, [n[0] - 6, n[1] + 12], 560);
+  H.handFile(C, g, e, 19, { part: 'handle' }); const o = { at: [1190, 1290], scale: 3.5, mirror: true, hide: ['rapier', 'dagger', 'cape'] }, R = U.fit(C, 'duelist', { torso: 0 }, o, { n: g }); BM.litUp(C, () => R.draw(), { dx: 4, dy: 10, rim: '#ffd09c', k: 1.5 }); return C.svg(); };

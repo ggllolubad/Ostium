@@ -24,7 +24,7 @@
 
 ## THE PLAN (agreed with Cole, 2026-12-22, 19:51: "I trust your judgment in how to progress with finishing and assessing all of the cards")
 1. Bulwark refresh: all 53 graded again at THE BAR by a fresh reviewer; repair, push together. If more than about half need real repairs, tell Cole that number before going on.
-2. Draw the 389 never-redrawn (Duelist 54, Hexweaver 51, Vessel 85+, World 60+, Elementalist 40, Oracle 30, shared and the rest) at THE BAR; the reviewer works through the 668 redone cards alongside -> sheets/audit_bar.tsv (id, class, faults).
+2. (Confirmed by Cole at 20:00 after the Bulwark check: 38 of 53 below THE BAR.) Draw the 389 never-redrawn (Duelist 54, Hexweaver 51, Vessel 85+, World 60+, Elementalist 40, Oracle 30, shared and the rest) at THE BAR; the reviewer works through the 668 redone cards alongside -> sheets/audit_bar.tsv (id, class, faults).
 3. Serious faults (missing limb, broken neck) are fixed as they turn up and ship with the next group; imagery concerns go to Cole first.
 4. Repair the rest from the list; last look across all 1,057.
 

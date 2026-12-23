@@ -158,3 +158,8 @@ du_sweep	anatomy: ankle_f turned -65 degrees from rest (allowed -50..50)
 du_bled_pale	tilt 0 outside attack 2..8, clamped
 du_bled_pale	tilt 0 outside attack 2..8, clamped
 du_blood_for_blood	anatomy: shoulder_f at -147 degrees (allowed -118..190)
+du_red_hands	tilt 0 outside attack 2..8, clamped
+du_red_hands	tilt 0 outside attack 2..8, clamped
+du_measure_the_neck	tilt 0 outside attack 2..8, clamped
+du_measure_the_neck	head -13,305,276,712 not wholly in the window
+du_red_hands	tilt 0 outside attack 2..8, clamped

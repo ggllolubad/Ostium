@@ -5,7 +5,7 @@ const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../part
 module.exports = () => {
   const C = hy.card('bw_bound_with_rope', { land: [600, 410] }), lit = '#e8f0f0'; B.cartShed(C);
   const q = [[330, 304], [236, 546], [1068, 566], [986, 316]]; C.raw('<path d="M230,560L1080,590L1100,620L240,610Z" fill="#000" opacity="0.55" filter="url(#soft)"/>');
-  const R = W.him(C, { torso: 42, head: -14 }, { at: [226, 366], scale: 1.13, feet: { n: [214, 522], f: [84, 548] }, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: [452, 446], len: 1.4, bend: 1, grip: 172 }, f: { to: [664, 402], len: 1.5, bend: -1, grip: -8 } });
+  const R = W.him(C, { torso: 42, head: -14 }, { at: [226, 366], scale: 1.13, feet: { n: [318, 520], f: [70, 540] }, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: [452, 446], len: 1.4, bend: 1, grip: 172 }, f: { to: [664, 402], len: 1.5, bend: -1, grip: -8 } });
   R.shadow(620); R.farArm();
   const P = Z.door(C, q, [0, 28], { L: [0, -1], col: '#8a6240', bands: [0.07, 0.93], bw: 0.03 });
   B.splitAlong(C, [P(0.5, 0.2), P(0.54, 0.4), P(0.5, 0.62), P(0.55, 0.8), P(0.53, 0.905)], t => t < 0.42 ? 2.2 : 2.2 + 13 * Math.min(1, (t - 0.42) * 2.6), { seed: 6 });
@@ -15,6 +15,6 @@ module.exports = () => {
   const L2 = lash(0.36, 5, 4), nf = R.wr_n, ff = R.wr_f;
   R.draw({ far: false, near: false }); R.top('f', ['upper', 'fore'], true); R.only(['torso', 'head'], true);
   B.ropeRun(C, [L2.L, B.L2(L2.L, nf, 0.5), nf, [nf[0] - 30, nf[1] + 22], [nf[0] - 44, nf[1] + 56]], 12.5); B.ropeRun(C, [L2.R, B.L2(L2.R, ff, 0.5), ff, [ff[0] + 30, ff[1] + 8], [ff[0] + 56, ff[1] + 40]], 12.5);
-  R.top('f', ['hand'], true); R.top('n', null, true);
+  R.top('f', ['hand'], true); R.only(['thigh_n', 'shin_n', 'foot_n'], true); R.top('n', null, true);
   return C.svg();
 };

@@ -20,3 +20,5 @@ Settled: harsher cards stay; the foes may be hurt. The witch-trial theme, cut ar
 - bm_hewing_stroke (Hewing Stroke), LIVE: B+: dagger hand on top of the Billman's fist; cut not on the blade's path; flat-topped trees on golden grass read as savanna. Ask.
 - **Cole, 2026-12-22, 19:50: yes to bm_hewing_stroke: oaks and a church tower instead of the flat-topped trees.**
 - bw_scourged_back (Lash Scars), LIVE since 13efd2eb: the second reviewer: a bare scarred back turned to us recalls the photograph of a whipped enslaved man. IMAGERY: asked Cole 2026-12-22 evening.
+- du_bled_pale (Pallor), not live: grey hood; director: keep the hood and robe BLACK, only face and hands wax-pale, so no pale hood at all.
+- **Cole, 2026-12-22, 20:00: YES to a new Lash Scars picture (his empty back plate on its stand, old lash marks scored across the steel). YES to the order: never-redrawn cards first, a small team repairs redone cards alongside.**
