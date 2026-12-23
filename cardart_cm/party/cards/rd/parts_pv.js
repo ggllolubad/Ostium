@@ -954,7 +954,7 @@ function sleeve(C, sh, el, wr, k = 1, { col, dk = 0.42, rim = '#c8965a', op = 0.
     // (2026-12-22) the hand lies OVER the forearm's end, not under it: drawn under, the round end covered the palm and the fingers
     // stuck out from behind a stump. The palm runs into the sleeve, one cuff line across the wrist
     if (hand) { const w = P1(wr, u2, 12), q = (a, b) => P1(P1(w, u2, a), n2, b); foeHand(C, w, u2, k, { type: hand, col, rim, op, flip, lw: lw * 0.75 });
-      C.raw(`<path d="M${q(-30, -21).map(g)}L${q(0, -20).map(g)}L${q(0, 19).map(g)}L${q(-30, 21).map(g)}Z" fill="${col}"/><path d="M${q(-13, -25).map(g)}Q${q(-5, 0).map(g)} ${q(-13, 25).map(g)}" fill="none" stroke="${rim}" stroke-width="${g(lw * 0.9)}" stroke-opacity="${op}" stroke-linecap="round"/>`); }
+      C.raw(`<path d="M${q(-30, -21).map(g)}L${q(0, -20).map(g)}L${q(0, 19).map(g)}L${q(-30, 21).map(g)}Z" fill="${col}"/><path d="M${q(-13, -25).map(g)}Q${q(-5, 0).map(g)} ${q(-13, 25).map(g)}" fill="none" stroke="${rim}" stroke-width="${g(lw * 0.8)}" stroke-opacity="${op * 0.45}" stroke-linecap="round"/>`); }   // the cuff line is fainter than the arm's rim, or the hand looks cut off
     return; }
   const low = outer[4][1] > inner[3][1] ? outer : inner, dp = drop * Math.max(0, Math.abs(u2[0]) - 0.35) * 1.5 * k, e = low.length - 1; low[e] = [low[e][0], low[e][1] + dp]; if (low === outer) low[e - 1] = [low[e - 1][0], low[e - 1][1] + dp * 0.5];
   if (hand) foeHand(C, P1(wr, u2, 4), u2, k, { type: hand, col, rim, op, flip, lw: lw * 0.75 });

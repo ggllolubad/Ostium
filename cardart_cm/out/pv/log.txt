@@ -681,3 +681,6 @@ al_quicklime dn 0 df 2.2576647971773696 head 556,81,633,184
 al_fen_water df 0 head 785,16,866,147
 pv_cranequin rn 5.6 rf 1.9 G 493,290 Hc 483,399 butt 448,286 head 298,-118,523,106
 pv_silvered_quarrel d 0.4 df 0.2 deg 8 m 471,238 e 403 feet 79,570
+pv_hold_steady rf 4.7 rn 3.0 nf 721,330 ff 623,302 head 579,5,740,182
+pv_nailing_shot d 2.0 tip 342,276 hp 699,442 head 196,172,263,239
+al_flash dn 0 df 0 head 176,25,254,158 foot 164.18459941279494,542.3296110187479 335.11384246439854,527.7835694881584

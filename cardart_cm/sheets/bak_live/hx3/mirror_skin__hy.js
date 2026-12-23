@@ -1,0 +1,25 @@
+'use strict';
+// Mirrored Cowl (mirror_skin; hx-M 2026-12-22). The tiled court of an old bath house, sun from the left. Bulwark and duelist stand back to back, each under a cowl of small mirrors laid like roof tiles -> the foe's axe comes down on the bulwark's shoulder and skids off in sparks, and in the plates where it struck the foe meets its own eyes -> at the right she sets the last plate on the duelist's shoulder.
+// Anchor: the two mirrored cowls. Layers: court -> duelist, his cowl -> bulwark, his cowl -> foe, axe -> her, the last plate.
+const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../parts_bw'), U = require('../parts_du2'), Y = require('../parts_x2'), O = require('../parts_or2'), J = require('../parts_hx4'), Z = require('../parts_hx7'), { hy, f, smooth, INK } = K;
+module.exports = () => {
+  const C = hy.card('mirror_skin', { land: [360, 250] }), lit = '#f4fff0'; Z.bathCourt(C);
+  const R = U.fit(C, 'hexweaver', { torso: 8, head: 0, skirt: 22 }, { at: [962, 444], scale: 1.06, mirror: true, hide: ['pin', 'poppet'] }, { n: [792, 308], f: [772, 252] }); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit });
+  const hl = [756, 392];
+  const D = U.fit(C, 'duelist', { torso: 2, head: 2, cape: 0 }, { at: [646, 440], scale: 1.0, hide: ['rapier', 'dagger'] }, { n: hl, f: [hl[0] + 6, hl[1] - 26] }); K.lit(C, () => D.draw(), { dx: -5, dy: 4, rim: lit });
+  U.rapier(C, hl, 86, 300, { k: 1.25 }); D.top(['hand_f']); D.top(['hand_n']);
+  Z.mirrorCape(C, [[712, 226], [672, 238], [634, 226], [606, 196]], [[744, 300], [704, 340], [640, 352], [584, 330], [556, 284]], 4, 6, { seed: 4, gap: '1,-1' });
+  Z.mirrorCape(C, [[700, 116], [672, 136], [654, 168], [656, 204], [690, 232]], [[668, 100], [622, 112], [592, 150], [588, 200], [612, 246]], 3, 5, { seed: 9 });
+  const g1 = [352, 408], g2 = [320, 438];
+  const B = W.him(C, { torso: 0, head: 2 }, { at: [452, 440], scale: 0.96, mirror: true, hide: ['bedroll'], lit: { dx: -6, dy: 5, rim: lit } }, { n: { to: g1, len: 1.3, bend: -1, grip: 142, mace: true }, f: { to: g2, len: 1.35, bend: -1, grip: 142 } }); B.draw();
+  const hit = [340, 296], see = {}; for (const k of ['0,0', '1,-1', '1,0', '2,0', '1,1', '2,1', '0,1']) see[k] = (c, w) => Z.smallFoe(C, [c[0], c[1] - w * 0.1], w * 0.5, 1);
+  Z.mirrorCape(C, [[350, 232], [396, 252], [450, 244], [506, 204]], [[316, 312], [362, 364], [440, 378], [512, 358], [552, 302]], 3, 5, { seed: 6, see });
+  const M = Y.foe(C, [[78, 660], [82, 540], [90, 430], [104, 340], [122, 292]], 0.98, 1, { L: [380, -100], lit, eyes: 'wide', seed: 5, head: 2, rimW: 4, alw: 3.4 });
+M.axe([164, 372], [214, 462], [222, 384], -52, 146, 62, 1, 132); M.arm([80, 384], [112, 500], [178, 436], null); M.grip([184, 430], -52);
+  PV.halo(C, hit, 40, 0.8, '#ffffff'); Z.sparks(C, hit, [-10, 110], 12, 84);
+  R.top(['forearm_f']); R.top(['upperarm_n', 'forearm_n']);
+  { const c = [754, 296], q = [[-32, -38], [30, -40], [33, 10], [22, 34], [2, 46], [-20, 36], [-32, 12]].map(([x, y]) => [c[0] + x, c[1] + y]); Z.plate(C, q, { seed: 14, lw: 5 }); } R.top(['hand_n']); R.top(['hand_f']);
+  Z.glint(C, [492, 262], 48); Z.glint(C, [622, 130], 40, 20); Z.glint(C, [740, 284], 36, 8);
+  PV.flipCard(C);
+  return C.svg();
+};

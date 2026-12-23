@@ -1,0 +1,12 @@
+'use strict';
+// parts_fix8: live repairs 22 (2026-12-22), eight cards of the Billman, five of the Duelist. bailLantern: a lantern whose bail is one loop hung over a bar, half behind it, half in front.
+const K = require('./r2kit'), PV = require('./parts_pv'), X = require('./parts_x1'), F5 = require('./parts_fix5'), { f, smooth, INK } = K, D2 = Math.PI / 180, { body, line } = X, SOFT = 'filter="url(#soft)"';
+const PL = (p, z = true) => 'M' + p.map(q => q.map(f).join(',')).join('L') + (z ? 'Z' : ''), FR = (p, a, m = 1) => { const c = Math.cos(a * D2), s = Math.sin(a * D2); return (x, y) => [p[0] + c * x - s * y * m, p[1] + s * x + c * y * m]; };
+// bailLantern(C, p, k, part): p = the top of what it hangs on (the wire's crown), hanging plumb. 'back' before the bar: the whole loop. 'front' after it: the right half of the loop from the crown down, and the lantern
+function bailLantern(C, p, k, part, { h = 44, w = 21, deg = 0 } = {}) { const Q0 = FR(p, deg), Q = (x, y) => Q0(x * k, y * k), S = (q, t = 0.5) => smooth(q.map(e => Q(...e)), true, t), I = { col: '#4a4e54', dark: '#0e0f12', lite: '#ffd890', w: 4, r: 5 * k }, H = h;
+  const wire = q => { for (const [z, c] of [[9.5, INK], [5, '#8a9098']]) C.raw(`<path d="${smooth(q.map(e => Q(...e)), false, 0.9)}" fill="none" stroke="${c}" stroke-width="${f(z * k)}" stroke-linecap="round"/>`); };
+  if (part === 'back') return wire([[-w, H + 4], [-w * 1.02, H * 0.55], [-w * 0.72, H * 0.14], [0, -4], [w * 0.72, H * 0.14], [w * 1.02, H * 0.55], [w, H + 4]]);
+  wire([[0, -4], [w * 0.72, H * 0.14], [w * 1.02, H * 0.55], [w, H + 4]]); const y = v => v + H - 40;
+  body(C, S([[-23, y(58)], [23, y(58)], [26, y(112)], [-26, y(112)]], 0.2), { col: '#ffc860', dark: '#c86a1c', lite: '#fffbe0', w: 4, r: 7 * k }); PV.halo(C, Q(0, y(84)), 50 * k, 0.95, '#fff4c0'); C.raw(`<path d="${S([[0, y(66)], [8, y(84)], [6, y(98)], [0, y(103)], [-6, y(98)], [-8, y(84)]], 0.9)}" fill="#fffbe4"/>`); for (const x of [-25, -8, 9, 25]) line(C, [Q(x * 0.92, y(57)), Q(x, y(113))], 5.4 * k, '#15161a'); body(C, S([[-30, y(58)], [-16, y(42)], [0, y(35)], [16, y(42)], [30, y(58)], [0, y(63)]], 0.4), I); body(C, S([[-31, y(111)], [31, y(111)], [28, y(124)], [-28, y(124)]], 0.3), I);
+  for (const s of [-1, 1]) C.raw(`<circle cx="${f(Q(s * w, H + 3)[0])}" cy="${f(Q(s * w, H + 3)[1])}" r="${f(4.4 * k)}" fill="#8a9098" stroke="${INK}" stroke-width="${f(2.4 * k)}"/>`); }
+module.exports = { bailLantern, body, line, PL, FR, D2, SOFT };

@@ -36,3 +36,16 @@ prophet_of_doom | a clear battlement with a tower and roofs beyond; her feet ON 
 knock_at_the_door | the foe's two bent legs in clear boots; stray white strokes gone
 death_watch | candles on the rack behind her shoulder, no flames on her hair; the beetle on its own beam end in the near foreground, she smaller and farther back
 harbinger | lightning well clear of her head; the pale paired zigzags on the roofs (sig-rune risk) out: plain curling smoke
+## K2 (after m31). Clean but for her face and arm: Canker, Unburden, Blood Moon, Coffin Nail
+drink_deep | the liquid flows over the rim's lower lip into her mouth (now a square-ended tube through the glass, down her chin)
+glass_splinters | her far wrist comes round the frame's edge, fingers over the front
+handbell | the handle in full colour and outline, no glow over it; the middle reflection two eyes only
+take_their_wounds | far elbow clear of the straw man's cuff; her far hand open on his sleeve or gripping the cloth
+## M (after m33). Clean but for her face and arm: Reflection
+# Foe's open hand: the cuff line is fainter in the shared sleeve now: render again.
+doubled_image | foe's cleaver dark steel (the shared one is new: render), struck at CHEST height; her far hand open, flat on the frame's edge, clear of her face; the doubles step clearly over the frame's lower edge
+return_to_sender | in the mirror a plain spearhead, point toward us (now a tiny arm); one short trail from the mirror to the spear's butt, no high arc
+mirror_skin | the axe haft runs through BOTH fists; the blow throws small glass chips, no yellow sticks; the bulwark's mace lower or turned so its head shows
+thiefs_glass | the knife in her HAND, just leaving the cut string (never at her neck or in her teeth), the mirror in the other; she stands BESIDE the foe, not behind it; the fat leather purse solid, a few coins falling into her palm? no: string cut, purse dropping at the FRONT of its belt at waist height; belt ends at the robe's edge
+toll_of_bells | no beam on posts over hooded figures (gallows): the bells hang in the round openings of a stone bell tower or arch; clappers start inside the dark mouth, ball on the inner edge; hands at the SIDES of the hoods, over the ears; the foes larger, armed ones have dropped their weapons on the grass
+crossed_glass | blood thin uneven runs from a narrow cut; pale path or sky behind her, or a stronger light edge

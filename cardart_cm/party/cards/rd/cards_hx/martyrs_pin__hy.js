@@ -10,6 +10,6 @@ module.exports = () => {
   X.handPrint(C, M.H(-37, -90), -44, 0.86, { col: '#c8301c', op: 1, seed: 7 });
   const s = 1.6, w = [604, 424], fr = [780, 522], o = { at: [968, 622], scale: s, mirror: true, hide: ['pin', 'poppet', 'hand_n'] }, R = U.fit(C, 'hexweaver', { torso: 8, head: 0 }, o, { n: w, f: fr }); J.litClean(C, R, { dx: -7, dy: 3, rim: lit });
   Z.dyeVat(C, [644, 540], 166, 200, { lit }); R.top(['hand_f']);
-  const e = R.J('forearm_n'), a = U.ang(e, w), u = [Math.cos(a * U.D2), Math.sin(a * U.D2)]; require('../parts_fix7').clip(C, 'M0,0H780V612H0Z', () => R.top(['forearm_n'])); O.palm(C, [w[0] - u[0] * 28, w[1] - u[1] * 28], a, 2.2, { skin: '#cc3420', spread: 0.6, curl: 0.12, flip: true }); J.wristRag2(C, [w[0] - u[0] * 34, w[1] - u[1] * 34], a, 26);
+  const e = R.J('forearm_n'), a = U.ang(e, w), u = [Math.cos(a * U.D2), Math.sin(a * U.D2)]; require('../parts_fix7').clip(C, 'M0,0H780V612H0Z', () => R.top(['forearm_n'])); O.palm(C, [w[0] - u[0] * 28, w[1] - u[1] * 28], a, 2.2, { skin: '#cc3420', spread: 0.6, curl: 0.12, flip: true }); J.wristRag2(C, [w[0] - u[0] * 58, w[1] - u[1] * 58], a, 26);
   return C.svg();
 };
