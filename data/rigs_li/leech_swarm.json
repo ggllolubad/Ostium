@@ -1,0 +1,222 @@
+{
+"key": "leech_swarm",
+"source": "worlds/world_II_leech_swarm",
+"scale": 0.6,
+"canvas": [
+360,
+492
+],
+"ground": 474.0,
+"flip": true,
+"ink": [
+1.0,
+255.5,
+346.5,
+488.0
+],
+"full_box": [
+0.0,
+0.0,
+360.0,
+492.0
+],
+"bones": {
+"ground": {
+"pivot": [
+168.0,
+474.0
+],
+"parent": null
+},
+"jar": {
+"pivot": [
+281.1,
+475.26
+],
+"parent": "ground"
+},
+"heap": {
+"pivot": [
+102.0,
+468.0
+],
+"parent": "ground"
+},
+"spill": {
+"pivot": [
+152.1,
+392.76
+],
+"parent": "jar"
+},
+"crawler": {
+"pivot": [
+270.0,
+468.0
+],
+"parent": "ground"
+},
+"leech_1": {
+"pivot": [
+121.2,
+384.0
+],
+"parent": "heap"
+},
+"leech_2": {
+"pivot": [
+85.2,
+379.2
+],
+"parent": "heap"
+},
+"leech_3": {
+"pivot": [
+52.8,
+398.4
+],
+"parent": "heap"
+},
+"leech_4": {
+"pivot": [
+157.2,
+408.0
+],
+"parent": "heap"
+}
+},
+"layers": [
+{
+"name": "00_ground",
+"bone": "ground",
+"z": 0,
+"pos": [
+1.2,
+452.4
+],
+"size": [
+345.5,
+29.0
+]
+},
+{
+"name": "01_jar",
+"bone": "jar",
+"z": 1,
+"pos": [
+133.2,
+348.6
+],
+"size": [
+212.5,
+134.0
+]
+},
+{
+"name": "02_spill",
+"bone": "spill",
+"z": 2,
+"pos": [
+91.2,
+337.8
+],
+"size": [
+246.0,
+113.0
+]
+},
+{
+"name": "03_heap",
+"bone": "heap",
+"z": 3,
+"pos": [
+8.4,
+355.8
+],
+"size": [
+205.0,
+132.0
+]
+},
+{
+"name": "04_leech_1",
+"bone": "leech_1",
+"z": 4,
+"pos": [
+66.0,
+283.2
+],
+"size": [
+79.0,
+108.5
+]
+},
+{
+"name": "05_leech_2",
+"bone": "leech_2",
+"z": 5,
+"pos": [
+41.4,
+255.6
+],
+"size": [
+59.0,
+132.5
+]
+},
+{
+"name": "06_leech_3",
+"bone": "leech_3",
+"z": 6,
+"pos": [
+10.2,
+303.0
+],
+"size": [
+51.0,
+103.0
+]
+},
+{
+"name": "07_leech_4",
+"bone": "leech_4",
+"z": 7,
+"pos": [
+126.6,
+322.2
+],
+"size": [
+58.0,
+93.5
+]
+},
+{
+"name": "08_heap",
+"bone": "heap",
+"z": 8,
+"pos": [
+25.8,
+370.2
+],
+"size": [
+160.0,
+65.0
+]
+},
+{
+"name": "09_crawler",
+"bone": "crawler",
+"z": 9,
+"pos": [
+199.8,
+450.6
+],
+"size": [
+102.5,
+29.0
+]
+}
+],
+"relit": true,
+"px": 2.0
+}
