@@ -6,7 +6,7 @@ module.exports = () => {
   const C = hy.card('du_all_in', { land: [700, 330] }), L = [420, 80], lit = '#ffe2b0'; PV.hall(C, { win: [[250, 48], [560, 48], [870, 48]], L: [420, 160] });
   const g = [668, 340], a = -7, u = [Math.cos(a * U.D2), Math.sin(a * U.D2)], P = d => [g[0] + u[0] * d, g[1] + u[1] * d];
   const M = Y.foe(C, [[884, 600], [856, 500], [822, 400], [786, 306], [756, 236]], 0.98, -1, { L, lit, eyes: 'wide', seed: 5, head: 4, rimW: 4, glow: 0.2, wind: 0.2 });
-  const w = [946, 160]; M.sword([836, 320], [930, 262], w, -122, 236, 12);
+  const w = [964, 198]; M.sword([836, 330], [938, 296], w, -116, 184, 12);
   T.through(C, P(206), a, 158); T.pinch(C, P(44), a, 74); 
   M.arm([806, 372], [884, 470], [974, 446], 'open');
   const o = { at: [372, 392], scale: 0.98, rot: 2, hide: ['rapier', 'dagger'] }; U.feetShadow(C, [78, 560], 600);

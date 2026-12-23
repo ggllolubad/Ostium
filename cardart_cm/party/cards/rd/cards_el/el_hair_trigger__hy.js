@@ -1,14 +1,14 @@
 'use strict';
-// Hair Trigger (EB, repaired by ED 2026-12-23). A watchmaker's bench by lamplight, close. The tip of one finger has just touched the hair-fine wire of a spring snap -> the coil has let go, the steel arm has flown over (the sweep of its light
+// Hair Trigger (EB, repaired by ED 2026-12-23; EK, 23 Dec: what lands lies on the robe, fire from many heights, slime with a round edge). A watchmaker's bench by lamplight, close. The tip of one finger has just touched the hair-fine wire of a spring snap -> the coil has let go, the steel arm has flown over (the sweep of its light
 // hangs in the air) -> the phial in its clip bursts on the breast of the foe leaning across the bench, and the course is out. Anchor: finger on the wire; phial on the breast.
 // Layers: shop -> foe -> bench -> base -> him -> wire -> his hand -> arm's sweep -> arm, clip, broken phial -> course.
-const P = require('../parts_el16'), { K, A, PV, M, E, E4, E5, E6, hy, f, smooth, lerp } = P;
+const P = require('../parts_el16'), X19 = require('../parts_el19'), { K, A, PV, M, E, E4, E5, E6, hy, f, smooth, lerp } = P;
 module.exports = (course = 'fire') => {
   const C = hy.card('el_hair_trigger', { land: [760, 300], course }), cl = M.CC[course][3], w = P.watchShop(C, {}), vd = course === 'void';
   C.raw('<rect x="106" y="66" width="32" height="31" fill="#1c2838"/><circle cx="121.5" cy="81.5" r="11.5" fill="#e8e4cc"/>');   // the moon whole in one pane
   const o = [566, 432], hair = [408, 368], end = [716, 322], S = P.brassSnap(C, o, { hair, armTo: end });
   const F = P.foe10(C, null, [], { p: [904, 690], k: 1.2, lit: cl, L: [620, 320], glow: 0.34, shadow: false, rimW: 4, alw: 4, bend: [0, 0, 0, -10, -14], dy: [0, 0, 3, 8, 12], face: -1, head: -12, eyes: 'wide', seed: 6, far: { sh: [54, -236], el: [118, -262], wr: [124, -356], hand: 'open' } });
-  const h = F.at(20.4, 0.7); if (course !== 'frost' && course !== 'fire' && course !== 'lightning') F.solid(() => P.take16(C, course, F, [h[0] + 74, h[1] + 14], 30, { seed: 6 }), { cut: 430 });
+  const h = F.at(19.6, 0.24); if (course === 'water' || course === 'void') F.solid(() => P.take16(C, course, F, [h[0] + 74, h[1] + 14], 30, { seed: 6 }), { cut: 430 });
   const a = -10, k = 0.66, H0 = E4.handPoint(C, [0, 0], a, k, { course }), wr = [hair[0] - 5 - H0.tip[0], hair[1] + 2 - H0.tip[1]];
   const m = M.mage(C, { torso: -4, head: 6 }, { at: [14, 640], scale: 1.42, course }, { n: { to: wr, grip: 0, bend: 1, len: 1.0, roll: 0.6 }, f: { to: [296, 566], grip: -14, bend: 1, len: 1.12 } });
   m.draw({ near: false, far: false }); w.bench(); S.base(); m.top('f', ['mouth', 'fore', 'sleeve'], true); m.top('f', ['hand']);
@@ -24,7 +24,9 @@ module.exports = (course = 'fire') => {
   const t = S.ang * Math.PI / 180, u = [Math.cos(t), Math.sin(t)], n = [-u[1], u[0]], Q = (x, y) => [end[0] + u[0] * x + n[0] * y, end[1] + u[1] * x + n[1] * y];
   const am = P.ampoule16(C, Q, vd ? '#2a1246' : M.CC[course][0]);
   F.solid(() => { const a = Q(4, 0), q = [a, [P.lerp(a, h, 0.45)[0], P.lerp(a, h, 0.45)[1] - 14], h]; if (course === 'fire') P.fire10(C, [[a[0], a[1] - 9], [q[1][0] + 6, q[1][1] - 30], [h[0] + 14, h[1] - 34]], [[a[0], a[1] + 9], [q[1][0] - 10, q[1][1] + 26], [h[0] - 18, h[1] + 24]], { seed: 6, lick: 34, n: 6, soft: 0.02 }); else if (course === 'frost') P.shards16(C, q, 21, { seed: 6, n: 9 }); else P.stream10(C, course, q, course === 'lightning' ? 24 : 32, { seed: 6, w0: 0.35, end: 0.9, down: 0.7, n: 2 }); }, { cut: 430 }); am.body(); S.clip();
-  F.solid(() => P.hit16(C, course, h, 66, { dir: [1, -0.1], seed: 5, avoid: F.keep(70) }), { cut: 430 });
+  if (course === 'fire') F.solid(() => { M.light(C, 'fire', h, 120, 0.7); M.bed(C, [h[0] - 4, h[1] + 16], 44, 15, 5); for (const [a, b, z, w, sd, ln] of [[21.2, -0.24, 62, 15, 4, 0.1], [20.6, 0.66, 74, 17, 9, -0.08], [18.4, 0.2, 108, 25, 6, 0.04], [16.2, 0.72, 62, 15, 13, -0.06], [15.4, -0.12, 70, 17, 17, 0.08]]) X19.flameUp(C, F.at(a, b), z, w, { seed: sd, lean: ln, warp: 0.8 }); const r = PV.rng11(8); for (let i = 0; i < 12; i++) PV.fleck(C, [h[0] - 60 + r() * 110, h[1] - 90 + r() * 90], 1.4 + r() * 2, [r() - 0.5, -1]); }, { cut: 430 });
+  else if (course === 'toxin') F.solid(() => X19.slimeOn19(C, F, h, 58), { cut: 430 });
+  else F.solid(() => P.hit16(C, course, h, 66, { dir: [1, -0.1], seed: 5, avoid: F.keep(70) }), { cut: 430 });
   am.neck([776, 266], -28, 1.15); for (const [x, y, s, r, kd] of [[66, 40, 12, 130, 1], [40, 48, 9, 70, 2], [28, -62, 11, 300, 1]]) am.shard(Q(x, y), s, r, kd);
   F.eyes();
   return C.svg();

@@ -8,10 +8,10 @@ module.exports = () => {
   K.lit(C, () => D.draw(), { dx: 6, dy: 4, rim: lit, solid: 1 });
   const el = [760, 384], wr = [640, 408], P = (t, o = 0) => { const l = Math.hypot(wr[0] - el[0], wr[1] - el[1]), u = [(wr[0] - el[0]) / l, (wr[1] - el[1]) / l]; return [el[0] + u[0] * l * t - u[1] * o, el[1] + u[1] * l * t + u[0] * o]; };
   PV.log('al_field', `el ${el.map(Math.round)} wr ${wr.map(Math.round)} head ${D.bbox('head').map(Math.round)} sh ${D.J('upperarm_n').map(Math.round)}`);
-  const rl = [634, 214], cl = P(1.02, -46), ra = -24, rd = [Math.cos(ra * Z.D2), Math.sin(ra * Z.D2)], RR = 25, e0 = P(0.62, 30), S0 = [rl[0] + 4, rl[1] + 18];
+  const rl = [590, 200], cl = P(1.02, -46), ra = -24, rd = [Math.cos(ra * Z.D2), Math.sin(ra * Z.D2)], RR = 25, e0 = P(0.66, -22), S0 = [rl[0] + 4, rl[1] + 18];
   // his hurt arm: down from the shoulder, elbow by his ribs, the sleeve cut away at it; the forearm bare, the open hand lying in the alchemist's palm
   const SK = { col: '#c09472', dark: '#4a2818', lite: '#ffe6c4' }, arm = X => { G.limbSkin(X, Y.limb2([P(-0.12), P(0.4), P(0.8), P(1.02)], [36, 33, 26, 22]), { ...SK, hair: 0 }); G.slackHand(X, P(1.0), 171, 0.56, { ...SK, flip: -1, curl: 0.45, w0: 40, shadow: true }); };
-  const R = Z.al(C, { torso: 14, head: 6 }, { at: [334, 634], scale: 1.3, ground: false, lit: { dx: 6, dy: 4, rim: lit } }, { n: { to: cl, hand: 'under', held: X => arm(X) }, f: { to: rl, hand: 'fist', grip: ra + 180, front: true, held: X => { A5.tail(X, [e0, [e0[0] - 2, e0[1] - 50], [S0[0] + 16, S0[1] + 56], S0], 34, { seed: 5, fray: false }); A5.roll(X, [rl[0] - rd[0] * RR * 1.1, rl[1] - rd[1] * RR * 1.1], RR, 1, { a: ra, L: 2.2 }); } } });
+  const R = Z.al(C, { torso: 14, head: 6 }, { at: [334, 634], scale: 1.3, ground: false, lit: { dx: 6, dy: 4, rim: lit } }, { n: { to: cl, hand: 'under', held: X => arm(X) }, f: { to: rl, hand: 'fist', grip: ra + 180, front: true, fore: [0.66, 1.12], held: X => { A5.tail(X, [[e0[0] + 3, e0[1] + 8], [e0[0] + (S0[0] - e0[0]) * 0.34 + 3, e0[1] + (S0[1] - e0[1]) * 0.34], [e0[0] + (S0[0] - e0[0]) * 0.68 + 3, e0[1] + (S0[1] - e0[1]) * 0.68], S0], 34, { seed: 5, fray: false }); A5.roll(X, [rl[0] - rd[0] * RR * 1.1, rl[1] - rd[1] * RR * 1.1], RR, 1, { a: ra, L: 2.2 }); } } });
   R.put();
   R.put({ arms: 'f' });
   AR.bandOn(C, P(0.0), P(0.76), 35, 5, { seed: 5 });

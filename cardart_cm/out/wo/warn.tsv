@@ -129,3 +129,7 @@ w_barrow_vinegar_rag	head 636,235,939,663 not wholly in the window
 w_barrow_vinegar_rag	n grip 19 deg off what the wrist can turn
 w_spire_second_hand	anatomy: ankle_n turned -78 degrees from rest (allowed -50..50)
 w_pyre_black_wax	tilt 0 outside attack 2..8, clamped
+w_sky_gold_leaf	n grip 24 deg off what the wrist can turn
+w_sky_something_leans_closer	anatomy: ankle_n turned -53 degrees from rest (allowed -50..50)
+w_garden_deadhead	tilt 0 outside attack 2..8, clamped
+w_garden_deadhead	anatomy: elbow_f at -164 degrees (allowed -160..81)

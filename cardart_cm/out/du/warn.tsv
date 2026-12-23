@@ -640,3 +640,9 @@ du_untouchable	anatomy: ankle_n turned -61 degrees from rest (allowed -50..50)
 du_sighting_cut	head 194,85,569,738 not wholly in the window
 du_sighting_cut	forearm_n crosses the face
 du_untouchable	anatomy: ankle_n turned -61 degrees from rest (allowed -50..50)
+du_sweep	anatomy: ankle_f turned -62 degrees from rest (allowed -50..50)
+du_open_guard	head 504,41,633,214 not wholly in the window
+du_sweep	anatomy: ankle_f turned -62 degrees from rest (allowed -50..50)
+du_open_guard	head 458,41,587,214 not wholly in the window
+du_open_guard	head 458,41,587,214 not wholly in the window
+du_full_letting	anatomy: ankle_f turned -55 degrees from rest (allowed -50..50)

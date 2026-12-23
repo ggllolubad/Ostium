@@ -1,8 +1,8 @@
 'use strict';
-// Dividers (EG, 2026-12-23). The chart house. He leans over the foe and drives a pair of iron dividers as long as a man's leg down over its hood, a fist closed round the top of each leg, a point into each shoulder -> the course runs down one leg, the next
+// Dividers (EG, 2026-12-23; EK, 23 Dec: both steel points seen going in, the foe's arms solid). The chart house. He leans over the foe and drives a pair of iron dividers as long as a man's leg down over its hood, a fist closed round the top of each leg, a point into each shoulder -> the course runs down one leg, the next
 // course down the other -> on its breast they meet. The foe goes down under it, one hand clutching the near leg of the dividers, its axe slack in the other.
 // Anchor: the two points in the shoulders, the hinge over the hood. Layers: wall, maps, table, globe -> foe -> what meets on its breast -> dividers -> what runs down them -> him behind, fists over the legs.
-const X = require('../parts_el13'), { K, A, PV, M, E4, E9, hy, f, foe10, him7, lerp } = X;
+const X = require('../parts_el19'), { K, A, PV, M, E4, E9, hy, f, foe10, him7, lerp } = X;
 const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 module.exports = (course = 'fire') => {
   const C = hy.card('el_cross_stroke', { land: [400, 380], course }), nx = M.NEXT[course], cl = M.CC[course][3], c = E4.mapRoom(C, {});
@@ -17,8 +17,10 @@ module.exports = (course = 'fire') => {
   const R = him7(C, null, [], { torso: 22, head: 6 }, { p: sp, k, mirror: true, course, hipY: 284, dx: 6, legs: { n: 96, f: -84, fy: 4 }, lit: { rim: cl } }, { n: { to: [gN[0] + 5, gN[1] - 2], grip: dg(h, b), bend: 1, len: 1.14 }, f: { to: [gF[0] + 6, gF[1] - 4], grip: dg(h, a), bend: 1, len: 1.4 } }); R.shadow(sp[0], sp[1], 170); R.farArm(); R.draw({ far: false, near: false });
   const D = E4.dividers(C, h, a, b, { w: 30 });
   for (const [L, cs, n] of [[D.la, course, 1], [D.lb, nx, 2]]) { const q = Array.from({ length: 9 }, (_, i) => { const p = L((n === 2 ? 0.4 : 0.3) + i / 8 * (n === 2 ? 0.5 : 0.6)); return [p[0] + Math.sin(i * 1.3 + n) * 3.4, p[1]]; }); if (cs === 'fire') { E9.flame9(C, q, 13, { seed: 3 + n, licks: 8 }); M.lick(C, cs, L(0.6), 46, { seed: n + 4 }); } else if (cs === 'frost') { E4.inkStroke(C, X.PV.curve(q, 30), 10, cs, { seed: 3 + n }); for (const [t, g, l] of [[0.38, -40, 24], [0.52, -140, 30], [0.68, -34, 26], [0.82, -146, 22]]) M.chunk(C, L(t), g, l, l * 0.42, { seed: l }); } else X.band13(C, cs, q, 8, { seed: 3 + n }); }
-  for (const [p, cs, sd] of [[a, course, 4], [b, nx, 7]]) F.solid(() => X.hit10(C, cs, p, 34, { dir: [0, 1], avoid: F.keep(40), seed: sd }));
-  { const g = D.la(0.74), s = F.q(-58, -148), e = [g[0] - 82, g[1] + 88]; PV.sleeve(C, s, e, [g[0] - 6, g[1] + 8], 0.74, { col: F.col, rim: F.rim, op: 0.9, hand: null, drop: 8 }); E9.fist9(C, g, dg(h, a), 17, F.rim, { side: 1 }); }
+  for (const [p, cs, sd] of [[a, course, 4], [b, nx, 7]]) F.solid(() => X.hit10(C, cs, [p[0], p[1] + 16], 29, { dir: [0, 1], avoid: F.keep(40), seed: sd }));
+  F.front([66, -104], [140, -62], [166, -4], 'open', true);
+  { const g = D.la(0.74), s = F.q(-58, -148), e = [g[0] - 104, g[1] + 82]; PV.sleeve(C, s, e, [g[0] - 6, g[1] + 8], 0.74, { col: F.col, rim: F.rim, op: 0.9, hand: null, drop: 8 }); E9.fist9(C, g, dg(h, a), 17, F.rim, { side: 1 }); }
+  for (const L of [D.la, D.lb]) X.tipOf19(C, L, 0.8, 0.965, () => E4.dividers(C, h, a, b, { w: 30 }));
   R.top('f', ['hand']); R.top('n'); R.eye(); R.veins('n'); R.veins('f');
   return C.svg();
 };

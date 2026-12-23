@@ -8,9 +8,9 @@ module.exports = () => {
   M.axe([776, 266], [872, 268], [886, 176], -108, 96, 78, -1, 96);
   pool.clip(() => T.redWater(C, [700, 556], 190, 46, [[706, 512, 18], [752, 520, 14], [668, 538, 16]]));
   M.arm([670, 240], [596, 244], [546, 176], 'open', true);
-  for (const [q, w, k] of [[[[700, 284], [704, 330], [698, 372], [706, 430]], 4.6, 1], [[[728, 300], [731, 350], [726, 410], [732, 482]], 6, 2], [[[752, 312], [756, 336], [754, 364]], 3.6, 3], [[[776, 318], [780, 372], [775, 420], [781, 456]], 4.4, 5]]) T.thinRun(C, q, w, k);
-  T.slit(C, [[684, 270], [718, 294], [760, 314], [802, 322]], 7);
-  for (const [x, y, r] of [[707, 456, 5], [706, 494, 4], [752, 502, 4.4], [668, 520, 3.6]]) C.raw(`<path d="M${x},${y - r * 2.4}Q${x + r * 1.5},${y} ${x},${y + r}Q${x - r * 1.5},${y} ${x},${y - r * 2.4}Z" fill="#b02014" stroke="#2c0403" stroke-width="2.4"/>`);
+  // a wet ragged gash with two uneven runs, round at their ends: what falls from the hem goes into the water
+  { const BM = require('../parts_bm'); BM.onRobe(C, M, () => BM.cut(C, [[682, 272], [716, 298], [756, 312], [800, 318]], 19, [[-20, 128, 8], [24, 58, 5.6]], { seed: 6, at: 0.42 })); }
+  for (const [x, y, r] of [[722, 474, 4.6], [706, 498, 4], [752, 502, 4.4], [668, 520, 3.6]]) C.raw(`<path d="M${x},${y - r * 2.4}Q${x + r * 1.5},${y} ${x},${y + r}Q${x - r * 1.5},${y} ${x},${y - r * 2.4}Z" fill="#b02014" stroke="#2c0403" stroke-width="2.4"/>`);
   const o = { at: [272, 424], scale: 0.86, hide: ['rapier', 'dagger'] }, g = [230, 345]; U.feetShadow(C, [84, 396], 600, 0.8);
   const R = U.fit(C, 'duelist', { torso: 46, head: -26, cape: 40, sash: 30 }, o, { n: [420, 372], f: g, aimF: -160, feet: { n: [372, 568], f: [90, 572] }, heel: { f: 14 } });
   K.lit(C, () => R.draw(), { dx: 5, dy: 5, rim: '#e8f0ec', solid: 1 }); LV.held(C, R, 'f', -160, 226, { w: 7.4, k: 1.05, wet: [0.45, 0.98] });
