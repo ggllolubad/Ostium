@@ -1,0 +1,7 @@
+{
+ "base": "foe_grip_polearm",
+ "dyn": {
+  "lantern": "hang"
+ },
+ "grips": []
+}

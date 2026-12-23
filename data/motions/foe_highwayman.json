@@ -31,5 +31,11 @@
   "dodge": [
    "guard"
   ]
- }
+ },
+ "grips": [
+  {
+   "prop": "crossbow",
+   "side": "f"
+  }
+ ]
 }
