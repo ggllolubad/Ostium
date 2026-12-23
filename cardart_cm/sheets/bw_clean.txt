@@ -1,3 +1,4 @@
+bw_answer_the_blow
 bw_barbed_haft
 bw_barbed_shove
 bw_barbs_left_in
@@ -11,6 +12,7 @@ bw_come_and_finish_it
 bw_counterweight
 bw_crown_of_iron_thorns
 bw_dig_in
+bw_draw_their_eyes
 bw_frostbite_bash
 bw_hedge_of_spikes
 bw_hoarfrost_barbs
@@ -27,6 +29,7 @@ bw_penitents_blow
 bw_punishing_wall
 bw_rake_of_thorns
 bw_rime_briar
+bw_ring_the_helm
 bw_sanctuary
 bw_scar_tissue
 bw_scourged_back
@@ -39,6 +42,7 @@ bw_stand_fast
 bw_still_here
 bw_still_standing
 bw_the_anvil
+bw_the_door_swings
 bw_the_ledger_of_wounds
 bw_toll_of_the_tower
 bw_unbroken

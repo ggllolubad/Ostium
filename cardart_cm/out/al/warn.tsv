@@ -20,3 +20,13 @@ fl_blast	anatomy: ankle_n turned -90 degrees from rest (allowed -50..50)
 fl_iron	foe height 720 outside 330..560
 fl_iron	foe height 753 outside 330..560
 fl_iron	foe height 753 outside 330..560
+al_hurled_pitch	f grip 18 deg off what the wrist can turn
+al_hurled_pitch	n grip 27 deg off what the wrist can turn
+fl_draught	anatomy: ankle_n turned -94 degrees from rest (allowed -50..50)
+fl_fire	foe height 1000 outside 330..560
+al_powder_pot	tilt 0 outside attack 2..8, clamped
+al_powder_pot	forearm_n crosses the face
+al_powder_pot	anatomy: elbow_n at 50 degrees (allowed -160..12)
+al_powder_pot	anatomy: ankle_n turned -94 degrees from rest (allowed -50..50)
+al_lance_the_boil	tilt 0 outside attack 2..8, clamped
+al_lance_the_boil	head 249,13,342,147 not wholly in the window

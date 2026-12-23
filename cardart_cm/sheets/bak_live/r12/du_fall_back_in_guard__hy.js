@@ -1,0 +1,15 @@
+'use strict';
+// Buckler (batch du-b1, 2026-12-22). A harbour stair by a grey morning. The foe on the upper step has cut down at him with a full long blade -> it skids off the face of his buckler in a scrape of sparks -> he gives ground, a step lower towards the water, rapier kept back.
+// Anchor: blade on buckler. Layers: sea, boat, wall, steps -> foe -> him -> foe's blade -> buckler's scrape.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), B = require('../parts_bw3'), T = require('../parts_du3'), { hy } = K;
+module.exports = () => {
+  const C = hy.card('du_fall_back_in_guard', { land: [600, 220] }), L = [420, 160], lit = '#f4f0d4'; T.waterStairs(C);
+  const M = Y.foe(C, [[858, 420], [836, 350], [812, 282], [780, 214], [748, 170]], 0.76, -1, { L, lit, eyes: 'wide', seed: 4, head: 2, rimW: 4, glow: 0.12, wind: 0.2 });
+  M.arm([824, 236], [900, 288], [952, 246], 'open', true);
+  const o = { at: [386, 316], scale: 0.84, hide: ['rapier', 'dagger'] }, fb = [292, 250]; U.rapier(C, fb, -118, 214, { k: 1 }); 
+  const g = [512, 212], R = U.fit(C, 'duelist', { torso: -6, head: 6, cape: 20, sash: 10 }, o, { n: g, f: fb, feet: { n: [476, 474], f: [262, 538] } }); K.lit(C, () => R.draw(), { dx: 5, dy: 4, rim: '#f4f0d4' }); R.top(['hand_f']);
+  B.buckler(C, [534, 208], 74, 0, { sq: 0.5, spike: 0, lit: '#ffffff', lx: 1 });
+  M.sword([764, 236], [776, 140], [736, 62], 134, 292, 13);
+  PV.sparks(C, [586, 216], [-0.2, 1], 120, { n: 18, sp: 90, seed: 3 }); PV.sparks(C, [586, 216], [0.6, 0.8], 90, { n: 10, sp: 80, seed: 6 });
+  return C.svg();
+};

@@ -9,8 +9,8 @@ module.exports = () => { const C = hy.card('bm_sundering_blow', { land: [420, 33
   C.raw(`<path d="M424,262L470,300L330,560L262,580L340,420Z" fill="#0a0606"/>`); BM.cut(C, [[404, 318], [366, 400], [318, 476]], 40, [[-10, 60, 10], [14, 90, 12]], { seed: 4 });
   B4.halves(C, pl, cr, [20, 14, 9, [330, 560]], [-12, 4, -7, [280, 560]], { th: 15, kind: 'iron', seed: 5 });
   X1.bascinet(C, [312, 172], 1.0, -6, 1, { lit });
-  const b = BM.bill(C, [1080, 140], [318, 352], { side: -1, k: 0.98, hk: 1.55 }), P = BM.man(C, { at: [842, 394], scale: 0.96, mirror: true, pose: { torso: 12, head: 0 }, feet: { n: [950, 584], f: [724, 588] }, bill: b, n: 0.2, f: 0.5, lit, dx: -5, noBill: true, el: { n: -1, f: 1 } }); b.put(); 
+  const b = BM.bill(C, [1080, 140], [318, 352], { side: -1, k: 0.98, hk: 1.55 }), P = BM.man(C, { at: [842, 394], scale: 0.96, mirror: true, pose: { torso: 12, head: 0 }, feet: { n: [950, 584], f: [724, 588] }, bill: b, n: 0.2, f: 0.76, lit, dx: -5, noBill: true, el: { n: -1, f: 1 } }); b.put(); 
   C.def('<clipPath id="sb"><path d="M200,330L420,250L480,330L440,640H150Z"/></clipPath>'); const ed = [[20, 32], [46, 46], [62, 51], [80, 52], [98, 48], [110, 58], [130, 68], [152, 66], [174, 46]].map(e => b.at(...e)); B4.inside(C, `M${ed.map(p => p.join(',')).join('L')}L120,640L560,640Z`, () => { B4.halves(C, pl, cr, [20, 14, 9, [330, 560]], [-12, 4, -7, [280, 560]], { th: 15, kind: 'iron', seed: 5 }); });
   P.put(); C.def('<clipPath id="sb2"><path d="M560,-20H1140V640H560Z"/></clipPath>'); C.raw('<g clip-path="url(#sb2)">'); b.put(); C.raw('</g>'); P.over(['fist_f', 'arm_n', 'spaulder', 'fist_n']);
-  for (const [x, y, R, a] of [[492, 226, 9, 40], [548, 282, 5.5, -70], [236, 306, 7, -40], [596, 206, 6.5, 110], [532, 412, 7.5, 160]]) F5.rivet5(C, x, y, R, a);
+  for (const [x, y, R, a] of [[492, 226, 9, 40], [566, 262, 5.5, -70], [236, 306, 7, -40], [596, 206, 6.5, 110], [532, 412, 7.5, 160]]) F5.rivet5(C, x, y, R, a);
   F5.leatherStrap(C, [[448, 268], [462, 214], [506, 178], [556, 164], [588, 120]], 24, { tw: 0.52 }); return C.svg(); };

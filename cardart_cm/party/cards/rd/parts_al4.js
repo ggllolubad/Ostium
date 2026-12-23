@@ -93,7 +93,7 @@ function folds(f, g, r) {
 }
 
 // man(C, pose, o, { n, f, chest, last }): the whole man, posed (pose: every bone but the arms), at o.at, o.scale, o.rot (0), o.mirror, o.hide.
-// n, f: each arm, or null = the rig's own arm by pose. { to: [x, y] the fist's centre on the CARD, hand: 'fist' | 'open' | 'under' | 'pinch' | 'clasp' (+ span) | 'none', grip: angle on the card (degrees) of the
+// n, f: each arm, or null = the rig's own arm by pose. { to: [x, y] the fist's centre on the CARD (left out: where the rig's own pose has it, the near one on his hip), hand: 'fist' | 'open' | 'under' | 'pinch' | 'clasp' (+ span) | 'none', grip: angle on the card (degrees) of the
 //   held thing's end on the thumb side (fist), inline: true = the thing runs on along the forearm, turn: degrees added to the hand, elbow: -1 bends it the other way, shift: [x, y] pushes the shoulder forward (10 at most), front: true (f only) = the
 //   far arm lies over his chest, not behind it, top: true = over his head too, held(C, { fist, dir }) draws what he holds, in card points, between palm and fingers, w: thickness, s: hand unit, roll: where the sleeve ends on the forearm }
 // both(C): a thing held in BOTH hands: drawn over both sleeves, then both hands close on it (needs f.front). chest(C): drawn on his chest, under both arms (front) ; last(C): over everything, still under his one glow.
@@ -103,7 +103,7 @@ function man(C, pose, o, arms) {
   const map = p => { const x = (p[0] - A0[0]) * sx, y = (p[1] - A0[1]) * sc; return [o.at[0] + x * Math.cos(r) - y * Math.sin(r), o.at[1] + x * Math.sin(r) + y * Math.cos(r)]; };
   const inv = p => { const q = rot(sub(p, o.at), -r); return [q[0] / sx + A0[0], q[1] / sc + A0[1]]; }, T1 = `translate(${o.at[0]},${o.at[1]}) rotate(${o.rot || 0}) scale(${sx},${sc}) translate(${-A0[0]},${-A0[1]})`, T0 = `translate(${A0[0]},${A0[1]}) scale(${1 / sx},${1 / sc}) rotate(${-(o.rot || 0)}) translate(${-o.at[0]},${-o.at[1]})`;
   const R = { J: n => map(h.joint(n)), P: (b, p) => map(h.at(b, p)), map, inv, scale: sc, h };
-  const solve = (side, a) => { if (!a) return null; a = Object.assign({ side }, a); const [L1, L2, sg] = side === 'n' ? [110, 88, 1] : [118, 94, 1], t = inv(a.to), s0 = h.at('torso', J['upperarm_' + side].pivot); let S = s0, El, dn = 0;
+  const solve = (side, a) => { if (!a) return null; a = Object.assign({ side }, a); if (!a.to) a.to = map(h.at('hand_' + side, side === 'n' ? J.hand_n.pivot : J.flask.pivot)); const [L1, L2, sg] = side === 'n' ? [110, 88, 1] : [118, 94, 1], t = inv(a.to), s0 = h.at('torso', J['upperarm_' + side].pivot); let S = s0, El, dn = 0;
     for (let i = 0; i < 3; i++) { const d0 = len(sub(t, S)), D0 = L1 + L2, st = Math.max(1, Math.min(a.stretch ?? 1.1, d0 / (D0 - 1))), l1 = L1 * st * (a.fore?.[0] ?? 1), l2 = L2 * st * (a.fore?.[1] ?? 1), d = Math.max(Math.abs(l1 - l2) + 2, Math.min(l1 + l2 - 0.5, d0)), th = Math.atan2(t[1] - S[1], t[0] - S[0]), al = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)))); El = add(S, mul([Math.cos(th + al * sg * (a.elbow || 1)), Math.sin(th + al * sg * (a.elbow || 1))], l1)); dn = Math.max(0, d0 - l1 - l2);
       const u = norm(sub(El, S)); if (i < 2) S = add(s0, [u[0] * 5 + (a.shift?.[0] || 0), Math.min(0, u[1]) * 9 + (a.shift?.[1] || 0)]); }
     a.S = S; a.El = El; a.W = dn > 1 ? add(S, mul(norm(sub(t, S)), len(sub(t, S)) - dn)) : t; if (dn * sc > 4) console.warn(`  HY arm: ${side} falls ${Math.round(dn * sc)} px short`);
@@ -113,16 +113,19 @@ function man(C, pose, o, arms) {
   for (const s of ['n', 'f']) if (arm[s]) { const a = arm[s]; R[s] = { S: map(a.S), E: map(a.El), W: map(a.W) }; }
   // where thumb and forefinger meet, for a pinch hand
   R.pinch = s => { const a = arm[s], ha = Math.atan2(a.W[1] - a.El[1], a.W[0] - a.El[0]) + (a.turn || 0) / D, u = a.s ?? (s === "f" ? 27 : 28); return map(HF(a.W, ha, u, !!a.flipHand)([PINCH])[0]); };
-  R.put = () => { C.def(h.defs); const f = new E.Fig(base(h.f.o.seed)); f.n = UID; UID += 4000; const T = n => n + h.f.o.seed;
+  // put(): all of him. put({ arms: true }): only his arms, what they hold, and his collar and head over their roots, inked but without a glow: for when something stands between his body and his hands
+  R.put = (po = {}) => { if (po.arms) for (const s of ['n', 'f']) if (arm[s]) arm[s].done = 0;
+    let flt = 'fig'; if (po.arms) { flt = 'fi' + C.id_(); C.def(`<filter id="${flt}" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.8" result="d"/><feFlood flood-color="#120906"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`); }
+    C.def(h.defs); const f = new E.Fig(base(h.f.o.seed)); f.n = UID; UID += 4000; const T = n => n + h.f.o.seed;
     const chainT = b => { const c = []; while (b && J[b]) { c.unshift(b); b = J[b].parent; } return c.filter(k => pose[k]).map(k => `rotate(${pose[k]} ${J[k].pivot[0]} ${J[k].pivot[1]})`).join(' '); };
     const flush = () => { if (f.out.length) C.raw(`<g filter="url(#wob${h.f.o.seed})">${f.out.join('\n')}</g>`); f.out = []; C.def(f.defs.join('\n')); f.defs = []; };
     const inCard = (fn, x) => { flush(); C.raw(`<g transform="${T0}">`); fn(C, x && Object.assign({}, x, { fist: map(x.fist), dir: Math.atan2(Math.sin(x.ang + r), (o.mirror ? -1 : 1) * Math.cos(x.ang + r)) * D })); C.raw('</g>'); };
     const later = [], pair = !!arms.both, draw = s => { const a = arm[s]; if (!a || a.done) return; a.done = 1; const z = drawArm(f, T, a, a.S, a.El, a.W, inCard, pair); if (pair) later.push(z); flush(); if (pair && later.length === (arm.n ? 1 : 0) + (arm.f ? 1 : 0)) { inCard(arms.both); for (const h2 of later) h2(); flush(); } };
-    K.lit(C, () => { C.raw(`<g transform="${T1}" filter="url(#fig)">`);
-      for (const run of h.f.runs()) { const b = run.bone, side = (/^(upperarm|forearm|hand)_([nf])$/.exec(b) || [])[2] || (b === 'flask' ? 'f' : null);
+    K.lit(C, () => { C.raw(`<g transform="${T1}" filter="url(#${flt})">`);
+      let past = false; for (const run of h.f.runs()) { const b = run.bone, side = (/^(upperarm|forearm|hand)_([nf])$/.exec(b) || [])[2] || (b === 'flask' ? 'f' : null);
         if (side === 'n') { if (arm.f && arm.f.front && !arm.f.top) { if (arms.chest) inCard(arms.chest); draw('f'); } if (arm.n && !arm.n.top) draw('n'); }
         if (side === 'f' && arm.f && !arm.f.front && !arm.f.top) draw('f');
-        if (side && (arm[side] || (o.hide || []).includes(b))) continue; if ((o.hide || []).includes(b)) continue;
+        if (b === 'hand_n') past = true; if (side && (arm[side] || (o.hide || []).includes(b))) continue; if ((o.hide || []).includes(b)) continue; if (po.arms && (!past || po.head === false)) continue;
         const t = chainT(b); C.raw(t ? `<g transform="${t}">${run.body}</g>` : run.body); }
       if (arm.f && arm.f.top) draw('f'); if (arm.n && arm.n.top) draw('n');
       if (arms.last) inCard(arms.last); C.raw('</g>'); }, o.lit || {});

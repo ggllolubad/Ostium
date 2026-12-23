@@ -5,9 +5,9 @@ const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../part
 module.exports = () => {
   const C = hy.card('silver_tongue', { land: [560, 260] }), lit = '#ffd8a4', o = { L: [500, 60], lit, eyes: 'wide', rimW: 3.8, alw: 3.4 }; Z.guildSteps(C);
   const foe = (x, y, k, seed, head, fn) => { Z.shade(C, x, y + 2, 130 * k, 12); fn(Y.foe(C, [[x + 6, y], [x + 4, y - 122 * k], [x, y - 240 * k], [x - 12, y - 340 * k], [x - 40, y - 408 * k]], k, -1, { ...o, seed, head })); };
-  foe(806, 536, 0.55, 9, -24, M => { M.arm([786, 362], [726, 366], [690, 290], 'open', true); M.arm([828, 362], [874, 418], [886, 474], 'open'); });
-  foe(578, 580, 0.59, 5, -20, M => { M.arm([558, 392], [494, 398], [454, 312], 'open', true); M.arm([600, 392], [652, 446], [668, 504], 'open'); });
-  foe(1036, 586, 0.61, 7, -26, M => { M.arm([1014, 390], [950, 398], [908, 308], 'open', true); M.arm([1058, 390], [1098, 440], [1064, 484], 'open'); });
+  foe(812, 536, 0.55, 9, 2, M => { M.arm([834, 364], [874, 424], [878, 478], 'open'); M.arm([786, 364], [728, 372], [694, 296], 'open', true); });
+  foe(578, 580, 0.59, 5, -20, M => { M.arm([604, 392], [652, 446], [664, 504], 'open'); M.arm([556, 392], [500, 436], [440, 392], 'open', true); });
+  foe(1036, 586, 0.61, 7, -26, M => { M.arm([1014, 390], [950, 398], [912, 306], 'open', true); M.arm([1058, 390], [1096, 396], [1088, 318], 'open'); });
   const g = { at: [164, 292], scale: 1.0, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 4, head: 0 }, g, { n: [214, 268], f: [330, 236], feet: { n: [104, 466], f: [226, 470] } }); Z.shade(C, 110, 482, 70, 9); Z.shade(C, 232, 486, 70, 9);
   K.lit(C, () => R.draw(), { dx: -7, dy: 4, rim: lit });
   const mo = [262, 121], A = Z.windLegs([434, 172], 80, 76, 74, 2.5, 0.24, 180), B = Z.windLegs([660, 116], 34, 16, 116, 2.5, 0.5, 180), D = Z.windLegs([880, 166], 76, 80, 70, 2.5, 0.24, 180), F = l => l[0].p[0], E = l => l[l.length - 1].p.slice(-1)[0];

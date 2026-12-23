@@ -5,7 +5,7 @@ const K = require('../r2kit'), A = require('../parts_al'), PV = require('../part
 module.exports = () => {
   const C = hy.card('du_condemned', { land: [600, 420] }); Y.hedgeBank(C); const G = { lit: '#f4e0b0', dark: '#0c1410', mid: '#4a6044' };
   Y.grass(C, [[-10, 560, 420, 432, 120, 34], [760, 1130, 416, 420, 110, 34], [-10, 430, 480, 500, 90, 46], [720, 1130, 470, 480, 100, 46]], G);
-  PV.halo(C, [610, 440], 170, 0.4, '#fff0c8');
+  PV.halo(C, [650, 440], 260, 0.4, '#fff4d4');
   for (const [x, y, a, k] of [[566, 588, -84, 1.0], [592, 508, -82, 0.6]]) Y.hopTrack(C, [x, y], a, k); Y.hopTrack(C, [636, 420], -76, 0.36);
   // the snare: thin twisted wire in a slack oval, a running knot at its top, its tail pegged down on the right; his hand has just drawn the loop to size: finger and thumb still hold the wire at its left
   const S = F6.wireLoop(C, [604, 440], 66, 80, [742, 536], 104); Y.grass(C, [[700, 800, 546, 546, 22, 34], [522, 566, 536, 534, 9, 46], [612, 650, 532, 536, 8, 40]], G);

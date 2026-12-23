@@ -1,0 +1,19 @@
+# Hexweaver, round 1 (strict reviewer m16 and m19, 2026-12-22). Clean: Pin the Poppet, Evil Eye.
+# SHARED: her near upper arm is cured in the rig (parts_joint.js when it is there): render again. Her far arm: sleeved upper arm, bend, forearm, a hand that does something. Chin and jaw clear of soot, so she is not a bearded man at card size. Rounded forearm ends never on top of a sleeve.
+## J
+spite | kicking leg: shin and ankle between knee and foot; the foe's boots come out under the hem, ankle and toe (now stones); milk a smooth thin sheet with drops, no folds
+graveyard_dirt | her throwing hand half its size; far arm
+rotting_word | rot = holes with ragged edges, mould round the rim, cloth falling away (now camouflage); her open hand smaller; far arm
+drain | the stream starts at the foe's CHEST or face (now belly: crude), a thin red breath that narrows into the bowl, no hair strands; her far hand under the pipe's bowl
+salt_the_threshold | raised hands of the middle and right foe clear against the sky
+black_crape | far arm; contact shadow under the foe; the crape softer, its pale edge darker (reads as wire near the foe)
+evil_eye | touch: the fine crack lines on brow and cheek out (could read as cuts)
+## K
+spill_the_rot | NEW PICTURE (a black figure bent to the ground under a strapped load = forced labour). Level ground, quarry floor: she flings both open hands wide and stands straight; black slime and boils leave her fingertips, thin out, fly across and break out over a foe who stands upright and armed, taken aback. No sack, no straps, no wall above it
+handbell | the foes on the bell are REFLECTIONS: tinted with the bell's gold, soft edges, bent along the curve, simple bodies, no black cut-outs (racist antiques); wooden handle on both sides of her fist; gravestones blank
+take_their_wounds | her far forearm leads to the hand on the straw man; bandage = wound strips, overlapping, a loose end; the archer's string hand on string and arrow
+hasten_the_end | her far sleeve runs into the elbow; the dust at the coffin's right end out
+rot_from_within | rot soft, wet, sunken, rounded, dark ooze (now coal chips); the foe's wound the same open rot, no tube; background = dead trunks with bark and broken boughs (now high-rises); no three-stroke zigzags in the split
+drink_deep | rummer at 45 degrees, longer stem, bowl, stem and foot apart (now a fish); liquid pours into her mouth; the vapour comes in over the rim
+glass_splinters | ONE big framed mirror held by its frame, struck by the hammer in her other hand; far upper arm down at the shoulder; no shard near her fist
+blood_moon | front shin longer; near hand a clear fist or open hand; moonlight on her face, hair, candles and hem so she is known at once (now an ape shape); the ribs on the horizon out

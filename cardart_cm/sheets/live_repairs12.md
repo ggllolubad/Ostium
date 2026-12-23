@@ -1,5 +1,4 @@
 # Live cards, FIX from the audit (brief_fix.md has the rules; grep parts_fix1-5.js for helpers already made)
-bw_winter_without_end | two separate legs, thigh knee shin boot, no knee in the crotch, no empty snow outline; snow on top surfaces only; icicles from an edge (pauldron, belt, elbow)
 du_cupping_glass | FIX - Raised glass is not held: fist and forearm lie over its side. Close the fingers on the knob. - The foe's hand on the bench is much narrower than the square-ended sleeve stump behind it. Taper to a wrist.
 du_burnt_bridges | FIX - Foe's near arm is a sausage with a rounded free end and no upper arm. Draw shoulder, elbow, forearm, hand. - Sword is a black line with no hilt. Give it steel and a guard. - Bridge is low in the corner with smoke but no flame, so the name does not read. Enlarge the broken span; add fire and charred ends.
 du_the_long_sentence | FIX - Fist hovers over the hourglass. Open the hand and set it on the cap. - Bulbs almost invisible, sand only at the bottom: reads as a lantern or cage. Bright glass outline, clear waist, falling sand, both heaps. - Foe is see-through. Fill solid.

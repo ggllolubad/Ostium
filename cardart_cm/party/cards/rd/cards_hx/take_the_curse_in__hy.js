@@ -8,7 +8,7 @@ module.exports = () => {
   const o = { at: [118, 652], scale: 1.5, hide: ['door', 'mace'] }, R = U.fit(C, 'bulwark', { torso: 6, head: 24 }, o, {}); K.lit(C, () => R.draw(), { dx: -6, dy: -4, rim: lit });
   Z.fleece(C, [[-30, 420], [-20, 330], [40, 300], [96, 330], [150, 430], [230, 482], [330, 470], [372, 520], [370, 640], [-30, 640]], { z: 12, seed: 6 });
   Z.sleepingEwe(C, [452, 600], 0.88);
-  const g = [652, 436], a = -104, T0 = [296, 252], T1 = [800, 242]; Z.sheepShears(C, g, a, 0.84, 104, 'far'); Z.curseThread(C, T0, T1); Z.ell(C, 806, 240, 24, 19, '#2e1b13', 1, 'filter="url(#soft)"'); Z.ell(C, 806, 240, 18, 14, '#2e1b13'); Z.sheepShears(C, g, a, 0.84, 104, 'near');
+  const g = [652, 436], a = -104, T0 = [288, 249], T1 = [800, 242]; Z.sheepShears(C, g, a, 0.84, 104, 'far'); Z.ell(C, 301, 257, 6, 5, '#060506'); Z.curseThread(C, T0, T1); Z.ell(C, 286, 248, 6, 7, '#060506'); Z.ell(C, 806, 240, 24, 19, '#2e1b13', 1, 'filter="url(#soft)"'); Z.ell(C, 806, 240, 18, 14, '#2e1b13'); Z.sheepShears(C, g, a, 0.84, 104, 'near');
   const wr = [748, 456], F = E3.handFist(C, wr, 184, 0.98, { sk: J.SK, light: 0, side: -1, thumb: 'over' }); J.wrapArm(C, [1180, 536], [wr[0] + 18, wr[1] + 2], 64, 40); J.plain(C, () => F.draw()); J.wristRag(C, [wr[0] + 10, wr[1]], 186, 41);
   return C.svg();
 };
