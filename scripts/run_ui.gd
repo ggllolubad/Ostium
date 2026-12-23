@@ -763,6 +763,7 @@ func _breathe(rim: Control) -> void:
 
 func _pick_door(wk: String) -> void:
 	if not Run.door_open(wk):
+		UiFeel.holds()
 		_toast(Demo.LOCKED_NOTE if not Demo.world_in_demo(wk) else "Sealed. Clear %s to open it." % Data.WORLDS[Run.prev_on_road(wk)].name)
 		return
 	hub_world = wk
@@ -836,9 +837,9 @@ func show_prepare() -> void:
 		Ink.row(sb, on)   # a line of the Prior's list, not a plate (review 2026-12-17)
 		_lbl(sh.name, Vector2(124, sy + 5), Vector2(260, 26), 19, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var sg := _suggested("shape:" + k)
-		_lbl(sg if sg != "" else (("%s · %s" % [sh.short, sh.focus]) if String(sh.short).to_lower().contains("layers") else "%s · %d layers · %s" % [sh.short, int(sh.layers), sh.focus]), Vector2(124, sy + 30), Vector2(420, 22), 14, UiStyle.font_sc if sg != "" else UiStyle.font_it, UiStyle.RED_D if sg != "" else UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_lbl(sg if sg != "" else (("%s · %s" % [sh.short, sh.focus]) if String(sh.short).to_lower().contains("layers") else "%s · %d layers · %s" % [sh.short, int(sh.layers), sh.focus]), Vector2(124, sy + 30), Vector2(420, 22), 16, UiStyle.font_sc if sg != "" else UiStyle.font_it, UiStyle.RED_D if sg != "" else UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		if board.has(k):
-			var post := _lbl("Posted: " + String(Data.SHAPES.board.bonuses[board[k]].text), Vector2(330, sy + 6), Vector2(212, 22), 14, UiStyle.font_sc, UiStyle.RED_D)
+			var post := _lbl("Posted: " + String(Data.SHAPES.board.bonuses[board[k]].text), Vector2(330, sy + 6), Vector2(212, 22), 15, UiStyle.font_sc, UiStyle.RED_D)
 			post.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			post.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		sy += 62
@@ -868,12 +869,12 @@ func show_prepare() -> void:
 			_ruler_thumb(c.ruler, Vector2(116, y + 4), Vector2(50, 44))
 			_lbl(c.name, Vector2(176, y + 4), Vector2(300, 26), 18, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
 			var rsg := _suggested("ruler:" + String(c.ruler))
-			_lbl(rsg if rsg != "" else "Rank %s of the world's rulers" % ROMAN[ci], Vector2(176, y + 27), Vector2(320, 22), 14, UiStyle.font_sc if rsg != "" else UiStyle.font_it, UiStyle.RED_D if rsg != "" else UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_lbl(rsg if rsg != "" else "Rank %s of the world's rulers" % ROMAN[ci], Vector2(176, y + 27), Vector2(320, 22), 16, UiStyle.font_sc if rsg != "" else UiStyle.font_it, UiStyle.RED_D if rsg != "" else UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
 			if on:
 				_tex("res://assets/art/ui/seal_door.png", Vector2(500, y + 8), Vector2(38, 38))
 		var wy := qy + coms.size() * 58 + 6
 		if Demo.active():
-			_lbl(Demo.RULER_NOTE, Vector2(110, wy), Vector2(440, 44), 14, UiStyle.font_it, UiStyle.BROWN)
+			_lbl(Demo.RULER_NOTE, Vector2(110, wy), Vector2(440, 44), 15, UiStyle.font_it, UiStyle.BROWN)
 			wy += 50
 		_panel(Vector2(110, wy), Vector2(440, 836 - wy))
 		_lbl("The writ", Vector2(126, wy + 11), Vector2(400, 22), 15, UiStyle.font_sc, UiStyle.BROWN)
@@ -960,8 +961,8 @@ func show_prepare() -> void:
 				note = "%s (+%d)" % [it[2], bo]
 			nl.tooltip_text = "%d issued by the order%s." % [b, ("" if bo == 0 else ", %d bought in the Cellarium" % bo)]
 			nl.mouse_filter = Control.MOUSE_FILTER_PASS
-		_lbl(note, Vector2(ix + 54, iy + 26), Vector2(80, 22), 14, UiStyle.font_it, UiStyle.BROWN)
-	_lbl("Totals for the descent: the order's issue plus what you bought.", Vector2(1094, py + 182), Vector2(400, 22), 13, UiStyle.font_it, UiStyle.BROWN)
+		_lbl(note, Vector2(ix + 54, iy + 26), Vector2(80, 22), 15, UiStyle.font_it, UiStyle.BROWN)
+	_lbl("Totals for the descent: the order's issue plus what you bought.", Vector2(1094, py + 182), Vector2(400, 22), 15, UiStyle.font_it, UiStyle.BROWN)
 	sugg_key = "go"
 	sugg_label = "setting out now"
 	var go := _btn("Descend", Vector2(1094, 700), Vector2(400, 74), _begin_run)
@@ -1033,7 +1034,9 @@ func _writ(title: String, sub: String, world := "", ink := "") -> void:
 ## A counter with its icon, for gold, food and the like: icon then value, in small caps.
 func _counter(icon_id: String, text: String, pos: Vector2, fs := 22) -> void:
 	screen.add_child(UiStyle.icon_rect(icon_id, pos, fs + 18))
-	_lbl(text, pos + Vector2(fs + 24, 4), Vector2(220, fs + 12), fs, UiStyle.font_sc, UiStyle.INK)
+	var l := _lbl(text, pos + Vector2(fs + 24, 4), Vector2(220, fs + 12), fs, UiStyle.font_sc, UiStyle.INK)
+	if text.is_valid_int():
+		UiFeel.count(l, icon_id, int(text))
 
 ## What the company carries that this stop trades in, in one line at the sheet's top right, level with the title.
 ## what: [[icon id, count], ...]
@@ -1046,6 +1049,7 @@ func _purse(what: Array) -> void:
 		x -= w
 		var l := _lbl(t, Vector2(x, 90), Vector2(w + 6, 34), 22, UiStyle.font_sc, UiStyle.INK)
 		l.autowrap_mode = TextServer.AUTOWRAP_OFF
+		UiFeel.count(l, String(what[k][0]), int(what[k][1]))
 		x -= 46.0
 		var ic := UiStyle.icon_rect(String(what[k][0]), Vector2(x, 86), 40)
 		screen.add_child(ic)
@@ -1260,19 +1264,22 @@ func _deck_chooser() -> void:
 		var id: String = ids[i]
 		var nm := StarterDecks.name_of(id) + ("  (bringing)" if id == now else "")
 		var db := Button.new()
-		db.text = nm
+		db.text = "   " + nm
 		db.position = Vector2(206, 206 + i * 54)
 		db.size = Vector2(250, 44)
 		db.focus_mode = Control.FOCUS_NONE
 		db.add_theme_font_override("font", UiStyle.font_sc)
 		db.add_theme_font_size_override("font_size", 17)
-		if id == sel:
-			UiStyle.red_button(db)
+		db.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		Ink.row(db, id == sel)
+		for k in ["font_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+			db.add_theme_color_override(k, UiStyle.RED_D if id == sel else UiStyle.INK)
+		db.add_theme_color_override("font_hover_color", UiStyle.RED_D)
 		var did := id
 		db.pressed.connect(func(): deck_view.sel = did; Sfx.play("ui.press"); show_prepare())
 		screen.add_child(db)
 	# the deck on show: its theme, what it means for the hero's path, its cards
-	var theme := String(StarterDecks.deck(sel).get("theme", "")) if sel != "" else "The calling's own starter: a little of each path."
+	var theme := String(StarterDecks.deck(sel).get("theme", "")) if sel != "" else "The calling's own starter: a little of each path"
 	_lbl(StarterDecks.name_of(sel), Vector2(490, 200), Vector2(900, 40), 28, UiStyle.font_sc, UiStyle.RED_D)
 	var info := "[i]%s.[/i]" % theme
 	var walk := String(h.get("subclass", ""))
@@ -1298,15 +1305,15 @@ func _deck_chooser() -> void:
 	for j in order.size():
 		var cx := 500.0 + (j % 5) * 178.0
 		var cy := 330.0 + int(j / 5) * 262.0
-		_card(order[j], Vector2(cx, cy), 0.92)
+		var cv := _card(order[j], Vector2(cx, cy), 0.92)
 		if count[order[j]] > 1:
-			_lbl("\u00d7%d" % count[order[j]], Vector2(cx + 120, cy - 22), Vector2(60, 22), 18, UiStyle.font_sc, UiStyle.RED_D)
+			_copies(cv, int(count[order[j]]))
 	# bring it, or leave
 	if may:
 		var bring := Button.new()
 		bring.text = "Bring this deck" if sel != now else "Bringing this deck"
 		bring.disabled = sel == now
-		bring.position = Vector2(206, 840)
+		bring.position = Vector2(206, 820)
 		bring.size = Vector2(250, 56)
 		bring.focus_mode = Control.FOCUS_NONE
 		bring.add_theme_font_size_override("font_size", 20)
@@ -1318,7 +1325,7 @@ func _deck_chooser() -> void:
 		_lbl("%s chooses for this hero." % co.slot_name(co.owner_of_hero(h)), Vector2(206, 850), Vector2(250, 40), 16, UiStyle.font_it, UiStyle.BROWN)
 	var close := Button.new()
 	close.text = "Close"
-	close.position = Vector2(1250, 840)
+	close.position = Vector2(1250, 824)
 	close.size = Vector2(150, 56)
 	close.focus_mode = Control.FOCUS_NONE
 	close.pressed.connect(func(): deck_view = {}; Sfx.play("ui.press"); show_prepare())
@@ -1373,6 +1380,7 @@ func _asc_toggle(mid: String, on: bool) -> void:
 
 func _toggle_hero(key: String) -> void:
 	if not Run.class_unlocked(key):
+		UiFeel.holds()
 		var t := Run.calling_task(key)
 		if String(t.get("kind", "")) == "secret" or t.is_empty():
 			_toast("This calling has not come to the abbey yet.")
@@ -1407,6 +1415,8 @@ func _begin_run() -> void:
 	if hub_obj == "hunt" and not Data.COMMISSIONS.get(hub_world, []).is_empty():
 		Run.r.commission = hub_commission   # only a Hunt is sent after a ruler
 		Run.save()
+	UiFeel.forget()
+	UiFeel.seal(104.0)
 	Sfx.play("door.open")
 	if co.session():
 		co.set_out(false)   # every player goes down together; the map is drawn on each machine alike
@@ -1495,9 +1505,11 @@ func _header(parent: Control, at := Vector2(60, 20)) -> void:
 	if Run.pressed_on():
 		extra += " · [color=#9c3d2b]second descent[/color]"
 	var I := func(k: String) -> String: return UiStyle.icon_tag(k, 26)
-	_rich("[b]%s[/b] · %s%s\n%s gold [b]%d[/b]   %s food [b]%d[/b]   %s light [b]%d[/b]   %s medicine [b]%d[/b]   %s tools [b]%d[/b]   ·   doom [b]%d[/b] (level %d)%s" %
+	var line := _rich("[b]%s[/b] · %s%s\n%s gold [b]%d[/b]   %s food [b]%d[/b]   %s light [b]%d[/b]   %s medicine [b]%d[/b]   %s tools [b]%d[/b]   ·   doom [b]%d[/b] (level %d)%s" %
 		[(obj.name + ": " + Data.ENEMIES[r.commission].name) if Run.shape_id() == "hunt" and String(r.get("commission", "")) != "" and Data.ENEMIES.has(r.commission) else obj.name, Run.world_name(), extra, I.call("gold"), r.gold, I.call("food"), sup.food, I.call("light"), sup.light, I.call("medicine"), sup.medicine, I.call("tools"), sup.tools, r.doom, Run.doom_level(), "   ·   [color=#9c3d2b]darkness: foes +1 Might[/color]" if sup.light <= 0 else ""],
 		at, Vector2(1100, 60), 17, parent)
+	UiFeel.count_in(line, {"gold": ["gold [b]%d[/b]", r.gold], "food": ["food [b]%d[/b]", sup.food], "light": ["light [b]%d[/b]", sup.light],
+		"medicine": ["medicine [b]%d[/b]", sup.medicine], "tools": ["tools [b]%d[/b]", sup.tools]}, 0.35)
 	var rl := []
 	for id in r.relics:
 		rl.append(UiStyle.icon_tag(id, 24) + " " + Run.C.relics[id].name)
@@ -1976,7 +1988,7 @@ func show_event(n: Dictionary) -> void:
 		var label := String(o.label)
 		if Run.option_relic_lost(o):
 			label += ": the company can carry no more relics"
-		_slip(label, Vector2(STORY_X, y), STORY_W, func(): _resolve_option(n, o), ok)
+		_slip(label, Vector2(STORY_X, y), STORY_W, func(): UiFeel.blot(); _resolve_option(n, o), ok)
 		y += 96.0
 
 func _resolve_option(n: Dictionary, o: Dictionary) -> void:
@@ -2276,6 +2288,7 @@ func _price_tag(price: int, pos: Vector2) -> void:
 	var l := UiStyle.label(str(price), 20, UiStyle.font_sc, UiStyle.INK if Run.r.gold >= price else UiStyle.RED_D)
 	row.add_child(l)
 	screen.add_child(p)
+	UiFeel.price(p)
 
 ## One line of a ledger: the thing's icon large, its name, a line on what it is, and its price at the right.
 ## The whole line is the button; the tooltip says what it does.
@@ -2287,24 +2300,26 @@ func _ware(icon_id: String, name: String, line: String, price: int, pos: Vector2
 		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		screen.add_child(ic)
 	_lbl(name, pos + Vector2(52, 1), Vector2(w - 52 - 96, 24), 18, UiStyle.font_sc, UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var sub := _lbl(line, pos + Vector2(52, 23), Vector2(w - 52 - 96, 22), 14, UiStyle.font_it, UiStyle.BROWN)
+	var sub := _lbl(line, pos + Vector2(52, 23), Vector2(w - 52 - 96, 22), 16, UiStyle.font_it, UiStyle.BROWN)
 	sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sub.clip_text = true
 	sub.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var ic2 := UiStyle.icon_rect("gold", pos + Vector2(w - 92, 10), 26)
 	ic2.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	screen.add_child(ic2)
-	_lbl(str(price), pos + Vector2(w - 62, 9), Vector2(60, 28), 20, UiStyle.font_sc, UiStyle.INK if Run.r.gold >= price else UiStyle.RED_D).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiFeel.price(_lbl(str(price), pos + Vector2(w - 62, 9), Vector2(60, 28), 20, UiStyle.font_sc, UiStyle.INK if Run.r.gold >= price else UiStyle.RED_D))   # (labels here never take the mouse)
 
 func _no_gold() -> void:
 	_toast("Not enough gold.")
 	Sfx.play("shop.cant_afford")
+	UiFeel.refused()
 
 func _buy_rune(rn: Dictionary) -> void:
 	if Run.spend(rn.price):
 		Run.r.runes.append(rn.id)
 		rn.sold = true
 		Sfx.play("shop.buy")
+		UiFeel.paid({"icon": rn.id})
 	else:
 		_no_gold()
 	show_merchant()
@@ -2313,6 +2328,7 @@ func _buy_supply(k: String, cost: int) -> void:
 	if Run.spend(cost):
 		Run.r.supplies[k] += 1
 		Sfx.play("shop.buy")
+		UiFeel.paid({"icon": k})
 	else:
 		_no_gold()
 	show_merchant()
@@ -2325,6 +2341,7 @@ func _buy_card(c: Dictionary) -> void:
 	Telemetry.bought(Run.r.heroes[c.hero], c.card)
 	c.sold = true
 	Sfx.play("shop.buy")
+	UiFeel.paid({"card": c.card})
 	show_merchant()
 
 func _buy_gear(g: Dictionary) -> void:
@@ -2336,12 +2353,14 @@ func _buy_gear(g: Dictionary) -> void:
 	Run.r.stash.append(it)
 	g.sold = true
 	Sfx.play("shop.buy")
+	UiFeel.paid({"icon": it.id})
 	msg = "Bought. Equip it from the company screen."
 	show_merchant()
 
 func _buy_relic(rl: Dictionary) -> void:
 	if Run.r.relics.size() >= Run.relic_cap():
 		_toast("You can carry no more relics.")
+		UiFeel.holds()
 		return
 	if not Run.spend(rl.price):
 		_no_gold()
@@ -2349,11 +2368,13 @@ func _buy_relic(rl: Dictionary) -> void:
 	Run.r.relics.append(rl.id)
 	rl.sold = true
 	Sfx.play("shop.buy")
+	UiFeel.paid({"icon": rl.id})
 	show_merchant()
 
 func _buy_flask(f: Dictionary) -> void:
 	if Run.r.belt.size() >= Run.belt_max():
 		_toast("The belt is full.")
+		UiFeel.holds()
 		return
 	if not Run.spend(f.price):
 		_no_gold()
@@ -2361,6 +2382,7 @@ func _buy_flask(f: Dictionary) -> void:
 	Run.r.belt.append(f.card)
 	f.sold = true
 	Sfx.play("shop.buy")
+	UiFeel.paid({"icon": f.card})
 	show_merchant()
 
 ## Strike a Card, one hero at a time (2026-12-04: every hero's deck in rows at once shrank to a third of full size and
@@ -2406,7 +2428,7 @@ func _pick_removal(cost: int, back: Callable, sel := -1) -> void:
 	for i in names.size():
 		var cc: String = names[i]
 		var hh: Dictionary = h
-		var cv := _card(cc, pts[i], sc, func(): _toast(Run.remove_card(hh, cc, cost)); back.call())
+		var cv := _card(cc, pts[i], sc, func(): (UiFeel.burn(cc) if Run.r.gold >= cost else UiFeel.refused()); _toast(Run.remove_card(hh, cc, cost)); back.call())
 		_magnify(cv)
 		if int(count[cc]) > 1:   # copies: one card shown, a wax-red "x3" on its top corner (part of the card, so it rides on top)
 			_copies(cv, int(count[cc]))
@@ -2631,6 +2653,7 @@ func _shrine_act(k: String, c: Dictionary) -> void:
 				tw.tween_callback(func(): _shrine_coin(Vector2(1362, 58), dish))
 				tw.tween_interval(0.12)
 			tw.tween_method(func(v: float): c.gold_l.text = "%d gold" % int(round(v)), float(gold0), float(Run.r.gold), 0.6)
+			UiFeel.seen("gold", int(Run.r.gold))   # counted over here: the map does not roll it again
 			for fl in c.dark:
 				tw.tween_callback(func():
 					fl.visible = true
@@ -3150,7 +3173,7 @@ func show_field_camp() -> void:
 	var y := 370.0
 	for o in [["Rest: heal 30% of max HP and shed 10 stress", "rest"], ["Talk through the night: shed 25 stress", "talk"]]:
 		var k: String = o[1]
-		_slip(String(o[0]), Vector2(STORY_X, y), STORY_W, func(): _done_node(Run.field_camp(k)), can)
+		_slip(String(o[0]), Vector2(STORY_X, y), STORY_W, func(): UiFeel.hush(); Sfx.play("camp.rest"); _done_node(Run.field_camp(k)), can)
 		y += 96.0
 	# Rules v2, rule 19: the company may instead hone its cards, one upgrade per hero
 	_slip("Hone: each hero upgrades one card", Vector2(STORY_X, y), STORY_W, func():
@@ -3384,6 +3407,7 @@ func _confirm_upgrade(h: Dictionary, idx: int, after: Callable, cost: int, back 
 		if idx < h.deck.size() and String(h.deck[idx]) == cid:
 			h.deck[idx] = cid + "+"
 			Telemetry.upgrade(h, cid)
+			UiFeel.honed(cid + "+", Rect2(Vector2(890, 230), Vector2(UiCard.W, UiCard.H) * sc))
 		Run.save()
 		after.call())
 	_btn("Back", Vector2(800 + 180 - 96, FOOT_Y), Vector2(200, 52), func(): _pick_upgrade(h, after, cost, back))
@@ -3419,16 +3443,16 @@ func show_waypoint() -> void:
 		var bx := SHEET_R - 16 - 2 * 320 - 12
 		who = _owner(h)
 		var dread: int = Run.dread_count(h.deck)
-		var heal := _btn("Infirmary: full heal \u00b7 %d gold" % Run.price(20), Vector2(bx, y + 14), Vector2(320, 42), func(): _toast(Run.infirmary_heal(hh)); show_waypoint())
+		var heal := _btn("Infirmary: full heal \u00b7 %d gold" % Run.price(20), Vector2(bx, y + 14), Vector2(320, 42), func(): _tended(Run.r.gold, Run.infirmary_heal(hh)))
 		heal.disabled = int(h.hp) >= mhp or Run.r.gold < Run.price(20)
 		_preview_on(heal, hp_l, "%d \u2192 %d" % [int(h.hp), mhp], "%d / %d" % [int(h.hp), mhp])
-		var rest := _btn("Respite: -40 stress%s \u00b7 %d gold" % [", lift Dread" if dread > 0 else "", Run.price(15)], Vector2(bx + 332, y + 14), Vector2(320, 42), func(): _toast(Run.respite(hh)); show_waypoint())
+		var rest := _btn("Respite: -40 stress%s \u00b7 %d gold" % [", lift Dread" if dread > 0 else "", Run.price(15)], Vector2(bx + 332, y + 14), Vector2(320, 42), func(): _tended(Run.r.gold, Run.respite(hh)))
 		rest.disabled = (int(h.stress) <= 0 and dread == 0) or Run.r.gold < Run.price(15)
 		_preview_on(rest, st_l, "Stress %d \u2192 %d" % [int(h.stress), max(0, int(h.stress) - 40)], "Stress %d" % int(h.stress))
 		if h.injuries.size() > 0:
-			var tg := _btn("Treat injury \u00b7 %d gold" % Run.price(35), Vector2(bx, y + 62), Vector2(320, 42), func(): _toast(Run.treat_injury(hh, false)); show_waypoint())
+			var tg := _btn("Treat injury \u00b7 %d gold" % Run.price(35), Vector2(bx, y + 62), Vector2(320, 42), func(): _tended(Run.r.gold, Run.treat_injury(hh, false)))
 			tg.disabled = Run.r.gold < Run.price(35)
-			var tm := _btn("Treat injury \u00b7 1 medicine", Vector2(bx + 332, y + 62), Vector2(320, 42), func(): _toast(Run.treat_injury(hh, true)); show_waypoint())
+			var tm := _btn("Treat injury \u00b7 1 medicine", Vector2(bx + 332, y + 62), Vector2(320, 42), func(): _tended(Run.r.gold, Run.treat_injury(hh, true)))
 			tm.disabled = int(Run.r.supplies.medicine) <= 0
 		y += 130
 	who = 1
@@ -3444,6 +3468,14 @@ func show_waypoint() -> void:
 		var t: Array = tiles[i]
 		_tile(String(t[0]), String(t[1]), String(t[2]), Vector2(L + i * (tw + 16.0), ty + 44), Vector2(tw, 110), t[3])
 	_go("Leave the Camp", Vector2(SHEET_R - 300, FOOT_Y - 2), Vector2(300, 58), func(): _done_node(""))
+
+## A treatment at the camp's infirmary, done: coins if it was paid in gold, the linen heard, the page drawn again.
+func _tended(gold0: int, said: String) -> void:
+	Sfx.play("infirmary.treat")
+	if Run.r.gold < gold0:
+		UiFeel.paid()
+	_toast(said)
+	show_waypoint()
 
 ## While `b` is hovered, the bar label `l` shows `ahead` (the treatment's result); back to `now` after.
 func _preview_on(b: Button, l: Label, ahead: String, now: String) -> void:
@@ -3512,7 +3544,7 @@ func show_forge() -> void:
 				var hh: Dictionary = h
 				var sl: String = slot
 				var rr: String = rn
-				_btn("+ " + Run.C.runes[rn].name, Vector2(x, y + 70), Vector2(250, 38), func(): _toast(Run.socket_rune(hh, sl, rr)); show_forge())
+				_btn("+ " + Run.C.runes[rn].name, Vector2(x, y + 70), Vector2(250, 38), func(): UiFeel.struck(rr); _toast(Run.socket_rune(hh, sl, rr)); show_forge())
 				break
 			x += 262
 		y += 132
@@ -3546,7 +3578,7 @@ func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, 
 		var rar := String(c.get("rarity", "C"))
 		var tag := _lbl({"C": "common", "U": "uncommon", "R": "rare", "L": "legendary", "X": "path card", "N": "neutral", "W": "of this world"}.get(rar, ""), Vector2(x, 196), Vector2(cw, 26), 19, UiStyle.font_sc, UiStyle.RED_D if rar in ["R", "L"] else UiStyle.BROWN)
 		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_card(cid, Vector2(x, 228), sc, func(): take.call(cid))
+		_card(cid, Vector2(x, 228), sc, func(): UiFeel.taken({"card": cid}, Vector2(240, 420)); take.call(cid))
 		if swap.is_valid() and not bs.is_empty():
 			# Basic cards (Cole, 2026-12-16): the new card can take a Basic card's place, so the deck does not grow
 			var sw := _btn(swap_label, Vector2(x + 12, 688), Vector2(cw - 24, 50), func(): swap.call(cid), null,
@@ -3632,7 +3664,7 @@ func _basic_pick(h: Dictionary, incoming: String, picked: Callable, back: Callab
 	for i in bs.size():
 		var old_cid: String = bs[i]
 		var x := x0 + i * (bw + gap)
-		_card(old_cid, Vector2(x, top), bsc, func(): picked.call(old_cid))
+		_card(old_cid, Vector2(x, top), bsc, func(): UiFeel.burn(old_cid); picked.call(old_cid))
 		var n: int = h.deck.count(old_cid)
 		var cl := _lbl("%d in the deck" % n if n > 1 else "the only copy", Vector2(x, top + UiCard.H * bsc + 16), Vector2(bw, 24), 18, UiStyle.font_it, UiStyle.BROWN)
 		cl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -3653,7 +3685,7 @@ func _strike_pick(h: Dictionary, title: String, sub: String, picked: Callable, p
 	var pts: Array = _grid(ids.size(), Rect2(SHEET_L + 270.0, 190.0, SHEET_R - SHEET_L - 270.0, FOOT_Y - 210.0))
 	for i in ids.size():
 		var cc: String = ids[i]
-		_card(cc, pts[i], pts[-1].x, func(): h.deck.erase(cc); Run.save(); picked.call(cc))
+		_card(cc, pts[i], pts[-1].x, func(): UiFeel.burn(cc); h.deck.erase(cc); Run.save(); picked.call(cc))
 	_btn(pass_label, FOOT_R + Vector2(-60, 0) if pass_label.length() > 14 else FOOT_R, Vector2(280 if pass_label.length() > 14 else 220, 52), pass_cb)
 
 ## Each hero in turn strikes one card (or passes), then `done`. Heroes at the smallest deck are passed over.
@@ -3730,7 +3762,7 @@ func show_reward() -> void:
 				return
 			_writ("A Relic", "Found among the dead.")
 			_reward_icon(rl, Run.C.relics[rl].name, Run.C.relics[rl].text)
-			_go("Take it", Vector2(560, 700), Vector2(230, 62), func(): Run.r.relics.append(rl); next.call())
+			_go("Take it", Vector2(560, 700), Vector2(230, 62), func(): UiFeel.taken({"icon": rl, "at": Vector2(800, 340), "px": 190.0}); Run.r.relics.append(rl); next.call())
 			_btn("Leave it", Vector2(810, 704), Vector2(230, 56), next)
 		"upgrade":
 			# the Purge's hone after an elite: each hero upgrades one copy, or passes
@@ -3751,9 +3783,9 @@ func show_reward() -> void:
 			for h in who:
 				var hh: Dictionary = h
 				_oval(h, Vector2(x + 95, 652), 90, false)
-				_btn("Give to " + h.name.split(" ")[0], Vector2(x + 10, 766), Vector2(260, 50), func(): Run.r.stash.append(it); _toast(Run.equip(hh, it)); next.call())
+				_btn("Give to " + h.name.split(" ")[0], Vector2(x + 10, 766), Vector2(260, 50), func(): UiFeel.taken({"icon": it.id, "at": Vector2(800, 340), "px": 190.0}, UiFeel.pressed_top(60.0)); Run.r.stash.append(it); _toast(Run.equip(hh, it)); next.call())
 				x += 280
-			_btn("Into the pack", FOOT_R, Vector2(220, 52), func(): Run.r.stash.append(it); next.call())
+			_btn("Into the pack", FOOT_R, Vector2(220, 52), func(): UiFeel.taken({"icon": it.id, "at": Vector2(800, 340), "px": 190.0}); Run.r.stash.append(it); next.call())
 		"rune":
 			var rn: String = Run.pick(Run.C.runes.keys())
 			Run.r.runes.append(rn)
@@ -3790,7 +3822,7 @@ func show_reward() -> void:
 				for j in min(3, cards.size()):
 					_magnify(_card(cards[j], Vector2(x + 220 - 1.5 * UiCard.W * 0.62 - 12 + j * (UiCard.W * 0.62 + 12), 550), 0.62))
 				var key: String = sk
-				_go("Become " + subs[sk], Vector2(x + 60, 736), Vector2(320, 56), func(): h.subclass = key; Run.path_taken(h); next.call())
+				_go("Become " + subs[sk], Vector2(x + 60, 736), Vector2(320, 56), func(): UiFeel.seal(); Sfx.play("levelup"); h.subclass = key; Run.path_taken(h); next.call())
 				i += 1
 		"talent":
 			var h: Dictionary = Run.r.heroes[p.hero]
@@ -3809,6 +3841,8 @@ func show_reward() -> void:
 				var k: String = picks[i]
 				var t: Dictionary = Run.C.talents[k]
 				_talent(k, t, Vector2(800 - 630 + i * 430, 500), Vector2(400, 250), func():
+					UiFeel.seal(74.0)
+					Sfx.play("levelup")
 					h.talents.append(k)
 					if t.has("remove"):
 						Run.r.pending.insert(1, {"kind": "remove", "hero": p.hero})
@@ -3904,7 +3938,7 @@ func show_roster() -> void:
 		_lbl("%s \u00b7 level %d \u00b7 xp %d%s \u00b7 grit %d" % [Data.HEROES[h.key].subclasses[h.subclass] if h.subclass != "" else Data.HEROES[h.key].name, h.level, h.xp, (" / %d" % need) if need > 0 else "", Run.grit(h)], Vector2(252, y + 38), Vector2(420, 24), 16, UiStyle.font_it, UiStyle.BROWN)
 		_tbar(Vector2(252, y + 68), 200, float(h.hp) / Run.max_hp(h), "bar_red", "%d / %d" % [int(h.hp), Run.max_hp(h)])
 		_tbar(Vector2(462, y + 68), 160, float(h.stress) / 200.0, "bar_violet", "Stress %d" % int(h.stress))
-		_rich(("[i]" + ", ".join(stl) + "[/i]\n" if stl.size() > 0 else "") + (("[color=#9c3d2b]Injured: " + ", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name)) + "[/color]") if h.injuries.size() > 0 else ""), Vector2(252, y + 100), Vector2(420, 50), 14)
+		_rich(("[i]" + ", ".join(stl) + "[/i]\n" if stl.size() > 0 else "") + (("[color=#9c3d2b]Injured: " + ", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name)) + "[/color]") if h.injuries.size() > 0 else ""), Vector2(252, y + 100), Vector2(420, 50), 15)
 		var gx := 690
 		for slot in Run.SLOTS:
 			var it: Dictionary = h.gear[slot]
@@ -3940,7 +3974,7 @@ func show_roster() -> void:
 				pm.add_item("Equip on " + h.name)
 				opts.append(h)
 		var itt: Dictionary = it
-		pm.id_pressed.connect(_act1(func(idx): _toast(Run.equip(opts[idx], itt)); show_roster(), "equip"))
+		pm.id_pressed.connect(_act1(func(idx): UiFeel.set_down(); _toast(Run.equip(opts[idx], itt)); show_roster(), "equip"))
 		mb.disabled = not _may(who)
 		screen.add_child(mb)
 		sx += 210
@@ -3985,9 +4019,9 @@ func show_threshold() -> void:
 	if gift != "":
 		var rd: Dictionary = Run.C.relics[gift]
 		screen.add_child(UiStyle.icon_rect(gift, Vector2(cx, gy), 56))
-		_lbl("Waiting at the threshold", Vector2(cx + 68, gy - 2), Vector2(300, 22), 14, UiStyle.font_it, UiStyle.BROWN)
+		_lbl("Waiting at the threshold", Vector2(cx + 68, gy - 2), Vector2(300, 22), 16, UiStyle.font_it, UiStyle.BROWN)
 		_lbl(String(rd.name), Vector2(cx + 68, gy + 18), Vector2(300, 26), 19, UiStyle.font_sc, Color("7d5a12"))
-		var gt := _lbl(String(rd.text), Vector2(cx + 68, gy + 44), Vector2(300, 40), 14, UiStyle.font_it, UiStyle.INK)
+		var gt := _lbl(String(rd.text), Vector2(cx + 68, gy + 44), Vector2(300, 40), 15, UiStyle.font_it, UiStyle.INK)
 		gt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		gy += 96
 	var stakes := "[b]Press on[/b] and the company takes up this relic and carries everything down: decks, gear, gold, wounds and stress, with some fresh supplies. The foes stand a step fiercer.\n[b]Win[/b] and both descents come home, the second paying [b]half again[/b] the Ostia and a quarter more experience.\n[color=#9c3d2b][b]Fall or turn back[/b] and the first descent's Ostia are halved and nothing found below comes home, this relic included.[/color]\nThe first descent's Tooth and doors are kept whatever happens."
@@ -4018,7 +4052,7 @@ func show_threshold() -> void:
 			tag += " · here"
 		elif Run.meta.get("cleared", []).has(w):
 			tag += " · cleared"
-		_lbl(tag, Vector2(bx + 18, by + 30), Vector2(bw - 30, 20), 14, UiStyle.font_it, UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_lbl(tag, Vector2(bx + 18, by + 30), Vector2(bw - 30, 20), 16, UiStyle.font_it, UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
 	# the chosen world, under the doors: its courses and what is known of it
 	var rows := int(ceil(float(worlds.size()) / cols))
 	var qy := 242.0 + rows * (bh + 6.0) + 14.0
@@ -4046,7 +4080,7 @@ func show_threshold() -> void:
 		var sb := _btn("", Vector2(sx, sy), Vector2(sw, 52), func(): thr_shape = kk; show_threshold(), null, "%s\n%s\nBest for: %s." % [sh.name, sh.text, sh.focus])
 		Ink.row(sb, on)
 		_lbl(String(sh.name), Vector2(sx + 18, sy + 5), Vector2(sw - 30, 24), 18, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_lbl("%d layers · %s" % [int(sh.layers), sh.focus], Vector2(sx + 18, sy + 28), Vector2(sw - 30, 20), 14, UiStyle.font_it, UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_lbl("%d layers · %s" % [int(sh.layers), sh.focus], Vector2(sx + 18, sy + 28), Vector2(sw - 30, 20), 16, UiStyle.font_it, UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		sy += 58
 	var coms: Array = Data.COMMISSIONS.get(thr_world, [])
 	if thr_shape == "hunt" and not coms.is_empty():
@@ -4075,7 +4109,7 @@ func show_threshold() -> void:
 			return
 		Sfx.play("door.open")
 		show_map())
-	var dl := _lbl(dest, Vector2(SHEET_R - 440, FOOT_Y - 36), Vector2(440, 24), 16, UiStyle.font_it, UiStyle.BROWN)
+	var dl := _lbl(dest, Vector2(SHEET_R - 440, FOOT_Y - 44), Vector2(440, 24), 16, UiStyle.font_it, UiStyle.BROWN)
 	dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
 func show_end() -> void:
@@ -4172,6 +4206,8 @@ func show_unlocks(cards: Array, why: Dictionary, i: int, calm := false, back := 
 	# the card itself, full size, on the left of the sheet
 	var cv := _card(cid, Vector2(250, 210), 2.35)
 	cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if back < 0:   # it lay under the order's seal
+		UiFeel.unseal(Vector2(250, 210) + Vector2(UiCard.W, UiCard.H * 1.16) * 2.35 / 2.0, 170.0, calm)
 	# what it is, and what was done to earn it: on a leaf of their own, so a following card can bring them in together
 	var leaf := Control.new()
 	leaf.size = size

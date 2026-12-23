@@ -540,7 +540,7 @@ def make_curl():
         c.move_to(a, h); c.curve_to(a + 2 * S, h - 30 * S, tip[0] + 4 * S, tip[1] + 24 * S, *tip)
         c.curve_to(tip[0] + 24 * S, tip[1] + 4 * S, w - 30 * S, a + 2 * S, w, a); c.close_path()
     flap = mask_from(lambda c: (flap_path(c), c.fill()), w, h)
-    over(img, col("0a0503"), blur(np.roll(np.roll(flap, 6 * S, 0), 6 * S, 1), 5 * S) * 0.6 * (1 - flap))
+    over(img, col("0a0503"), blur(cv2.warpAffine(flap, np.float32([[1, 0, 6 * S], [0, 1, 6 * S]]), (w, h)), 5 * S) * 0.6 * (1 - flap))
     # the back of the leaf: lit where it rises from the fold, darker as it curls over toward the tip
     t = np.clip(-dfold / 40.0, 0, 1)
     back = vrgb * (1.06 - 0.42 * t[..., None] ** 0.8)

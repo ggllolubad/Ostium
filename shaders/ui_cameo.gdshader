@@ -53,49 +53,49 @@ void fragment() {
 		// the wear lies on the glass, inside the frame's opening
 		vec2 q0 = (p - box * 0.5) / (box * vec2(0.4125, 0.427));
 		float in_glass = (frame || !oval) ? smoothstep(frame_w - aa, frame_w + aa, d) : 1.0 - smoothstep(-aa, aa, (length(q0) - 1.0) * min(box.x, box.y) * 0.41);
-		// blood soaking up from the bottom edge, darker where it dried at its rim
-		float n = texture(noise, p / max(box.x, box.y) * 0.42 + seed + vec2(0.2)).g;
-		float lv = UV.y + (n - 0.5) * 0.5 - (1.06 - wound * 0.34);
-		float f = max(aa / box.y, 0.004);
+		// blood soaking up from the bottom edge in slow tongues, darker where it dried at its rim
+		float ux = p.x / box.x * 6.28318 + seed.x * 40.0;
+		float n = 0.5 * sin(ux * 1.3) + 0.3 * sin(ux * 2.9 + 1.7) + 0.2 * sin(ux * 6.1 + seed.y * 30.0);
+		float lv = UV.y + n * 0.055 * (0.5 + wound) - (1.04 - wound * 0.30);
+		float f = max(1.2 * aa / box.y, 0.003);
 		float stain = smoothstep(-f, f, lv);
-		float dried = stain * (1.0 - smoothstep(0.0, 0.03, lv));
+		float dried = stain * (1.0 - smoothstep(0.0, 0.022, lv));
 		vec4 bl = vec4(mix(vec3(0.40, 0.035, 0.025), vec3(0.23, 0.015, 0.012), dried), stain * (0.5 + 0.25 * dried));
 		col.rgb = mix(col.rgb, bl.rgb, bl.a * in_glass);
 		col.a = max(col.a, bl.a * in_glass);
 		// the glass over the face, struck at the lower right: a few long cracks run from the blow, fork, and reach
 		// further the deeper the wound; each has its dark line and the light caught on its lip
 		float R = max(box.x, box.y);
-		vec2 hit = box * (vec2(0.76, 0.70) + (fract(seed * 7.31) - 0.5) * 0.16);
+		vec2 hit = box * (vec2(0.77, 0.69) + (fract(seed * 7.31) - 0.5) * 0.14);
 		vec2 v = p - hit;
-		float rr = length(v);
 		float line = 0.0;
 		float lip = 0.0;
-		for (int k = 0; k < 8; k++) {
+		for (int k = 0; k < 7; k++) {
 			float fk = float(k);
 			float h1 = fract(sin(fk * 12.989 + seed.x * 50.0) * 43758.545);
 			float h2 = fract(sin(fk * 78.233 + seed.y * 50.0) * 24634.634);
-			float a = 6.28318 * (fk + 0.7 * h1) / 8.0;
-			float len = R * (0.12 + 0.62 * h2) * wound * smoothstep(fk * 0.07, fk * 0.07 + 0.3, wound + 0.15);
+			float a = 6.28318 * (fk + 0.75 * h1) / 7.0;
+			float len = R * (0.10 + 0.66 * h2 * h2 + 0.12 * h1) * (0.25 + 0.9 * wound) * smoothstep(fk * 0.09, fk * 0.09 + 0.25, wound + 0.2);
 			for (int b = 0; b < 2; b++) {
-				float s0 = b == 0 ? 0.0 : len * (0.35 + 0.25 * h1);        // the fork leaves part way along
-				float ang = a + (b == 0 ? 0.0 : (h2 > 0.5 ? 0.55 : -0.55));
-				vec2 o = b == 0 ? vec2(0.0) : vec2(cos(a), sin(a)) * s0;
-				float L = b == 0 ? len : len * 0.42;
+				float s0 = b == 0 ? 0.0 : len * (0.38 + 0.25 * h1);        // the fork leaves part way along
+				float ang = a + (b == 0 ? 0.0 : (h2 > 0.5 ? 0.6 : -0.6));
+				float bow0 = R * 0.016 * (sin(s0 / R * 11.0 + h1 * 6.0) - sin(h1 * 6.0)) + R * 0.006 * (sin(s0 / R * 31.0 + h2 * 9.0) - sin(h2 * 9.0));
+				vec2 o = b == 0 ? vec2(0.0) : vec2(cos(a), sin(a)) * s0 + vec2(-sin(a), cos(a)) * bow0;
+				float L = b == 0 ? len : len * 0.4;
 				vec2 dir = vec2(cos(ang), sin(ang));
 				float s = dot(v - o, dir);
-				float bend = (texture(noise, vec2(s / R * 0.55 + fk * 0.113, fk * 0.271 + float(b) * 0.4)).g - 0.5) * R * 0.16 * smoothstep(0.0, R * 0.12, s)
-					+ (abs(fract(s / R * 9.0 + h1) - 0.5) - 0.25) * R * 0.012;
+				float g1 = h1 * 6.0 + float(b);
+				float g2 = h2 * 9.0 + float(b);
+				float bend = R * 0.016 * (sin(s / R * 11.0 + g1) - sin(g1)) + R * 0.006 * (sin(s / R * 31.0 + g2) - sin(g2));
 				float off = dot(v - o, vec2(-dir.y, dir.x)) - bend;
 				float u = clamp(s / max(L, 1.0), 0.0, 1.0);
-				float w = max(R * 0.0042 * (1.0 - u), 0.22 * aa);
-				float on = step(0.0, s) * (1.0 - smoothstep(L - aa, L + aa, s)) * step(1.0, L);
-				line = max(line, (1.0 - smoothstep(w, w + aa, abs(off))) * on * (1.0 - 0.45 * u));
-				lip = max(lip, (1.0 - smoothstep(0.0, aa, abs(off + w + 0.8 * aa))) * on * (1.0 - u));
+				float w = R * 0.0036 * (1.0 - u * 0.9);
+				float on = smoothstep(-aa, aa, s - (b == 0 ? R * 0.006 : 0.0)) * (1.0 - smoothstep(L - aa, L + aa, s)) * step(1.0, L);
+				float ink = clamp((w + 0.5 * aa - abs(off)) / aa, 0.0, 1.0) * on * (1.0 - 0.35 * u);
+				line = max(line, ink);
+				lip = max(lip, clamp((0.5 * aa + 0.3 * w - abs(off + w + 0.9 * aa)) / aa, 0.0, 1.0) * on * (1.0 - u));
 			}
 		}
-		// the ring the blow left round itself, broken
-		float ring = abs(rr - R * 0.075 * (0.6 + wound) - (texture(noise, vec2(atan(v.y, v.x) * 0.16, 0.3)).g - 0.5) * R * 0.05);
-		line = max(line, (1.0 - smoothstep(R * 0.002, R * 0.002 + aa, ring)) * step(0.42, texture(noise, vec2(atan(v.y, v.x) * 0.3, 0.7) + seed).g) * smoothstep(0.35, 0.6, wound) * 0.8);
 		line *= in_glass;
 		lip *= in_glass * (1.0 - line);
 		col.rgb = mix(col.rgb, vec3(0.98, 0.95, 0.86), lip * 0.6);
