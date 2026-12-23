@@ -120,7 +120,7 @@
   "drum_seer": "foe_grip_caster",
   "horologist": "foe_grip_caster",
   "patroness": "foe_grip_caster",
-  "recording_angel": "foe_grip_caster",
+  "recording_angel": "foe_grip_load",
   "silent_singers": "foe_grip_caster",
   "skald": "foe_grip_caster",
   "unburnt_inquisitor": "foe_grip_caster",

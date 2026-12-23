@@ -26,24 +26,29 @@ function thunderWhale() {
   f.bone('water'); water(f, { x0: 0, x1: 1560, y: 1424, d: 230, foam: 0.5, rag: 220, col: '#25323c', deep: '#101820', sky: '#617683' });
   for (const [x, y, h2, le] of [[20, 1370, 120, -70], [60, 1360, 170, -60], [860, 1340, 130, 40], [900, 1350, 90, 60], [940, 1360, 140, 80]]) for (let i = 0; i < 4; i++) jet(f, [x + rnd(f, -20, 20), y], h2 * rnd(f, 0.4, 1), le * rnd(f, 0.6, 1.3), rnd(f, 5, 10), { col: '#7d97a2', lit: '#c5d6da' });
 
-  // =========== the jaw, and the inside of the mouth: it goes with the jaw's root, so it is drawn behind both
-  f.bone('body');
+  // =========== the inside of the mouth. The far jaw, the tongue and the cheek stretched between the jaws all belong to the
+  // jaw: the cheek goes up a long way behind the skull, so however far the jaw drops there is flesh behind it, never the room
   const jU = [[800, 1096], [900, 1128], [1030, 1140], [1160, 1122], [1290, 1078], [1400, 1022], [1456, 1000]], jL = [[1490, 1006], [1496, 1034], [1440, 1080], [1320, 1146], [1180, 1206], [1040, 1236], [920, 1240], [826, 1214]];
-  const mouth = [[770, 1080], ...lipU.slice().reverse(), [1440, 786], [1424, 852], [1396, 912], [1392, 968], [1420, 1026], ...jU.slice(0, 6).reverse(), [780, 1130]];
-  f.part(mouth, { fill: '#5a3a40', shadow: '#1d0e14', light: '#80565a', shade: 0.24, maxShade: 60, inkW: 2.4, inkHeavy: 4.4, cast: false });
-  clipDraw(f, mouth, () => {
-    // the throat, back in the corner; the far cheek stretched in folds between the jaws
-    f.flat([[740, 1100], [860, 960], [960, 936], [1030, 990], [1040, 1070], [960, 1140], [780, 1160]], '#1d0e14', { op: 0.9 }); f.flat([[740, 1100], [850, 1000], [930, 990], [960, 1050], [900, 1130], [760, 1150]], '#080406');
-    for (let i = 0; i < 9; i++) { const t = i / 8, a = [1040 + t * 350, 930 - t * 130], b = [1010 + t * 390, 1130 - t * 110], m = add(lerp(a, b, 0.5), [-44 + t * 24, 0]); f.stroke([a, m, b], 10, '#1d0e14', { op: 0.75 }); f.stroke([add(a, [14, 0]), add(m, [13, 0]), add(b, [14, 0])], 7, '#9a6a6a', { op: 0.5 }); }
+  const HJ = [806, 1120], po = (r, a) => add(HJ, [Math.cos(a) * r, Math.sin(a) * r]);
+  f.bone('jaw');
+  const cheek = [[760, 1100], [800, 960], po(330, -1.16), po(470, -1.12), po(560, -1.0), po(600, -0.84), po(604, -0.68), po(592, -0.52), po(584, -0.38), po(596, -0.24), [1420, 1026], ...jU.slice(0, 6).reverse(), [780, 1130]];
+  f.part(cheek, { fill: '#5a3a40', shadow: '#1d0e14', light: '#80565a', shade: 0.2, maxShade: 50, inkW: 2.4, inkHeavy: 4.4, cast: false });
+  clipDraw(f, cheek, () => {
+    f.flat([[720, 1120], po(230, -1.3), po(300, -1.0), po(270, -0.6), po(250, -0.2), [980, 1150], [780, 1170]], '#1d0e14', { op: 0.9 }); f.flat([[720, 1110], po(150, -1.3), po(200, -0.8), po(170, -0.3), [900, 1130], [760, 1150]], '#080406');
+    // folds of the cheek, each following the arc the jaw swings on
+    for (let i = 0; i < 9; i++) { const r = 268 + i * 38, g = [0.1, -0.16, -0.36, -0.56, -0.78, -1.0, -1.2].map((t, j) => po(r + 9 * Math.sin(j * 1.7 + i * 2.1), t)), w = i % 3 === 0 ? 11 : 8; f.stroke(g, w, '#1d0e14', { op: 0.75 }); f.stroke(g.map(p => add(p, [12, 3])), 6, '#9a6a6a', { op: 0.5 }); }
+    for (let i = 0; i < 40; i++) { const p = po(rnd(f, 300, 590), rnd(f, -1.0, -0.1)); f.stroke([p, add(p, [rnd(f, -3, 3), rnd(f, 12, 30)])], 2.6, i % 2 ? '#1d0e14' : '#a87a78', { op: 0.4 }); }
     // the far rim of the jaw, its teeth
     const fj = [[930, 1090], [1050, 1088], [1180, 1066], [1300, 1024], [1404, 974], [1440, 966], [1440, 1010], [1310, 1080], [1170, 1130], [1000, 1140]]; f.part(fj, { fill: '#6b4a4e', shadow: '#2c171c', light: '#96706f', shade: 0.35, inkW: 2, inkHeavy: 3.6, cast: false });
     for (let i = 0; i < 9; i++) { const t = (i + 0.4) / 9, p = lerp(lerp([960, 1092], [1200, 1062], Math.min(1, t * 1.9)), [1410, 972], Math.max(0, t * 1.9 - 1) / 0.9), h = 30 + (i * 13) % 17; f.flat([[p[0] - 9, p[1] + 6], [p[0] - 5, p[1] - h * 0.6], [p[0] - 1, p[1] - h, 1], [p[0] + 8, p[1] - h * 0.5], [p[0] + 10, p[1] + 4]], '#a59b80', { stroke: INK, sw: 2 }); }
-    // the palate: pale, ribbed, the sockets where the lower teeth have worn into it
-    const pal = [[806, 1064], [890, 992], [1000, 928], [1120, 876], [1250, 836], [1370, 806], [1450, 780], [1430, 850], [1330, 884], [1210, 916], [1100, 956], [1000, 1010], [900, 1080]]; f.part(pal, { fill: '#a88c8a', shadow: '#523a42', light: '#d5bfb8', shade: 0.3, maxShade: 26, inkW: 2, inkHeavy: 3.4, cast: false }); for (let i = 0; i < 26; i++) { const t = i / 25, a = lerp([850, 1040], [1430, 790], t), b = add(a, [26, 74 - 14 * t]); f.stroke([add(a, [0, -14 + 26 * t * (1 - t)]), lerp(a, b, 0.5), b], 5, '#523a42', { op: 0.55 }); f.stroke([add(a, [8, -10]), add(lerp(a, b, 0.5), [7, 0])], 4, '#e6d5cd', { op: 0.5 }); } for (let i = 0; i < 10; i++) { const p = lerp([930, 994], [1400, 826], i / 9); f.flat([[p[0] - 15, p[1] + 12, 1], [p[0] - 4, p[1] + 2], [p[0] + 13, p[1] + 3], [p[0] + 17, p[1] + 13, 1], [p[0] + 4, p[1] + 20]], '#3a242b', { op: 0.95 }); }
     // the tongue, short and thick, lying back
     const tg = [[860, 1130], [900, 1072], [990, 1046], [1090, 1054], [1170, 1080], [1190, 1106], [1130, 1130], [1010, 1150]]; f.part(tg, { fill: '#9c6a68', shadow: '#4a2a30', light: '#cda09a', shade: 0.4, maxShade: 26, inkW: 2.2, inkHeavy: 4, cast: false }); f.stroke([[900, 1104], [1010, 1076], [1140, 1096]], 9, '#4a2a30', { op: 0.6 }); f.stroke([[930, 1080], [1010, 1060], [1090, 1066]], 8, '#e3bfb8', { op: 0.6 });
     f.flat([[740, 1160], [900, 1146], [1100, 1150], [1300, 1090], [1420, 1030], [1420, 1080], [900, 1200]], '#1d0e14', { op: 0.5 });
   });
+  // the palate goes with the skull
+  f.bone('body');
+    // the palate: pale, ribbed, the sockets where the lower teeth have worn into it
+    const pal = [[806, 1064], [890, 992], [1000, 928], [1120, 876], [1250, 836], [1370, 806], [1450, 780], [1430, 850], [1330, 884], [1210, 916], [1100, 956], [1000, 1010], [900, 1080]]; f.part(pal, { fill: '#a88c8a', shadow: '#523a42', light: '#d5bfb8', shade: 0.3, maxShade: 26, inkW: 2, inkHeavy: 3.4, cast: false }); for (let i = 0; i < 26; i++) { const t = i / 25, a = lerp([850, 1040], [1430, 790], t), b = add(a, [26, 74 - 14 * t]); f.stroke([add(a, [0, -14 + 26 * t * (1 - t)]), lerp(a, b, 0.5), b], 5, '#523a42', { op: 0.55 }); f.stroke([add(a, [8, -10]), add(lerp(a, b, 0.5), [7, 0])], 4, '#e6d5cd', { op: 0.5 }); } for (let i = 0; i < 10; i++) { const p = lerp([930, 994], [1400, 826], i / 9); f.flat([[p[0] - 15, p[1] + 12, 1], [p[0] - 4, p[1] + 2], [p[0] + 13, p[1] + 3], [p[0] + 17, p[1] + 13, 1], [p[0] + 4, p[1] + 20]], '#3a242b', { op: 0.95 }); }
   for (const [x, y, h2] of [[1080, 902, 120], [1196, 866, 90], [1290, 836, 150], [900, 1000, 70]]) { f.stroke([[x, y], [x + 4, y + h2 * 0.5], [x + 1, y + h2]], 5, '#a8c4d0', { op: 0.6 }); drip(f, [x + 1, y + h2 - 4], 2.2); } // strings of water across the gape
 
   f.bone('jaw');
