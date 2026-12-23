@@ -1894,7 +1894,7 @@ function deadCartBody() {
 module.exports = {
   heroes: [
     { key: 'rat_king', name: 'The Rat King', tier: 'ruler', w: 2200, h: 2000, flip: true, build: require('./rat_king').build },
-    { key: 'dead_cart', name: 'The Dead-Cart', tier: 'ruler', w: 2400, h: 1800, flip: true, build: deadCart },
+    { key: 'dead_cart', name: 'The Dead-Cart', tier: 'ruler', w: 2400, h: 1800, flip: true, build: require('./dead_cart').build },
     { key: 'barrow_chaplain', name: 'Barrow Chaplain', tier: 'elite', w: 1100, h: 1600, flip: true, build: require('./barrow_chaplain').build },
     { key: 'pest_house_watchman', name: 'Pest-House Watchman', tier: 'elite', w: 1100, h: 1600, flip: true, build: require('./pest_house_watchman').build },
     { key: 'gravedigger', name: 'Gravedigger', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./gravedigger').build },
