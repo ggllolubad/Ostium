@@ -16,8 +16,8 @@ const [W, H_] = K.TIERS.human;
 function lantern(f, p) {
   const [x, y] = p, ir = '#3a383a', irL = '#8c8880', irD = '#161416', X = (u, v) => [x + u, y + v];
   KK.glow(f, X(0, 78), 104, 100, '#ffb060', 0.42);
-  // the ring in his fist, the swivel
-  f.line([X(-7, 2), X(-9, 12), X(-4, 20), X(4, 20), X(9, 12), X(7, 2)], 5, INK); f.line([X(-7, 2), X(-9, 12), X(-4, 20), X(4, 20), X(9, 12), X(7, 2)], 2.6, '#6a6664');
+  // a wide forged ring, worn bright where it hangs, standing in the swivel
+  { const o = ell(X(0, 11), 11.5, 15, 0, 22), c = [...o, o[0]]; f.line(c, 6.4, INK); f.line(c, 3.8, '#6a6664'); f.line(o.slice(9, 16), 1.6, irL, { op: 0.9 }); f.line(o.slice(20).concat(o.slice(0, 4)), 1.2, '#2a2628', { op: 0.8 }); }
   f.part([X(-4, 19), X(4, 19), X(5, 29), X(-5, 29)], { fill: ir, shade: 0.4, inkW: 1.2, cast: false });
   // the cone, pierced so the light stands in it
   const c = f.part([X(-6, 27), X(6, 27), X(12, 36), X(22, 48), X(23, 53, 1), X(0, 57), X(-23, 53, 1), X(-22, 48), X(-12, 36)], { fill: ir, light: irL, shade: 0.42, maxShade: 9, inkW: 1.5, inkHeavy: 3 });
@@ -35,7 +35,7 @@ function lantern(f, p) {
 // the book, older than anything here: bare oak boards, the leather long gone but for a rag at the spine, leaves of every age
 function book(f) {
   const A = [238, 338], Bq = [382, 326], C = [388, 410], D = [244, 426], dv = [-7, -19], U = (u, v) => lerp(lerp(A, Bq, u), lerp(D, C, u), v), wd = '#5f4a31', wdD = '#33241a', wdL = '#a3845a', r = f.r;
-  f.flat([[262, 430], [300, 424], [350, 420], [366, 424], [362, 436], [300, 440], [262, 440]], '#0e0a0a', { op: 0.42 });
+  f.flat([[262, 430], [300, 424], [340, 420], [354, 424], [350, 435], [300, 440], [262, 440]], '#0e0a0a', { op: 0.42 });
   // far board, then the block of leaves seen along the top: gatherings cut at different times, some proud, some short
   f.part([add(A, dv), add(Bq, dv), add(Bq, mul(dv, 0.8)), add(A, mul(dv, 0.8))].map(q => [...q, 1]), { fill: wdD, shade: 0.3, inkW: 1.5, inkHeavy: 2.4, hatch: false });
   const top = []; for (let i = 0; i <= 22; i++) top.push(add(lerp(A, Bq, 0.01 + i / 22 * 0.97), add(mul(dv, 0.84), [0, (i % 2 ? -1 : 1) * r() * 2]))); const pb = f.part([...top, add(Bq, [-2, 1]), add(A, [2, 1])].map(q => [...q.slice(0, 2), 1]), { fill: '#c4b084', shadow: '#7e6a44', shade: 0.24, inkW: 1.3, inkHeavy: 1.8, cast: false, hatch: false });
@@ -60,7 +60,7 @@ const HAIR = '#66513a';
 function build(kind = 'yard') {
   const room = kind === 'room', f = new Fig(K.base(room ? 1615 : 1614, Object.assign({ grimeY: null }, Q.LIGHT[kind], room ? { rim: '#ff9a50', rimDir: [-1, -0.3] } : {})));
   const H = 98, hA = 0.0, HC = [334, 204], N = [314, 262];
-  const SN = [270, 296], EN = [250, 398], WN = [336, 408], SF = [360, 288], EF = [414, 366], WF = [456, 326], LH = [468, 318];
+  const SN = [270, 296], EN = [250, 398], WN = [330, 391], SF = [360, 288], EF = [414, 366], WF = [452, 323], LH = [480, 330];
   const WB = [302, 432], AF = [370, 750], AN = [258, 758], KF = [352, 600], KN = [268, 606];
   const tu = V2.dye('#7b786f'), tuD = V2.dye('#65625a'), ap = V2.dye('#bdb397', { d: '#7e735c', l: '#e6ddc6', dd: '#4e4436' }), hose = '#5a5044';
   const s = { tone: 'ruddy', lid: 0.55, gaunt: 0, age: 0.5, jowl: 0.45, jaw: 0.018, chin: -0.004, nose: { l: -0.014, b: 0.02, d: 0.004 }, mouth: 'smile', browCol: '#5a4632', browW: 0.9, iris: '#5e5a48', look: [0.3, 0] };
@@ -119,20 +119,30 @@ function build(kind = 'yard') {
   // ================= the lantern, and the fist round its ring
   f.bone('lantern'); lantern(f, LH);
   f.bone('hand_f');
-  { const g = B.grip(f, LH, EF, -Math.PI / 2, 25, mix(skin, '#6a463c', 0.08), { shadow: sk.shade, tex: T(f, 'mottle'), texOp: 0.4, maxBend: 40 });
-    for (const y of [-0.45, -0.15, 0.15, 0.42]) { const q = g.F([[0.34, y]])[0]; f.flat(ell(q, 3.4, 2.6, 0, 8), sk.light, { op: 0.55 }); f.line(ell(q, 3.8, 3, 0, 8).slice(3, 7), 0.9, sk.shade, { op: 0.8 }); } f.stroke(g.F([[-0.5, -0.3], [-0.1, -0.16], [0.2, 0.04]]), 2, '#efd8c0', { op: 0.7 }); }   // knotted knuckles, an old split healed white
+  // seen from the thumb's side: the hand over the ring, the four fingers hooked through it one behind another, the thumb shut on them
+  { const c = mix(skin, '#6a463c', 0.08), cd = mix(skin, '#4a2e28', 0.34);
+    for (const [dx, dy, q] of [[7, 5, 1], [3.5, 2.5, 0.6]]) digit(f, [[483 + dx, 309 + dy], [493 + dx, 319 + dy], [490 + dx, 331 + dy], [479 + dx, 335 + dy]], 12, 10, mix(c, cd, q), {});
+    plate(f, [[444, 318], [454, 308], [468, 301], [482, 300], [491, 306], [492, 315], [484, 321], [474, 326], [464, 334], [454, 336], [446, 330]], c, 0, 7, { shadow: sk.shade, w0: 2, w1: 3, inside: () => { V2.plane(f, [[454, 311], [470, 304], [484, 304], [486, 310], [470, 312], [458, 318]], V2.dye(c), 0.42); f.flat([[446, 330], [458, 326], [472, 320], [486, 318], [474, 330], [456, 340]], sk.shade, { op: 0.5 }); f.stroke([[456, 314], [468, 308], [480, 307]], 1.8, sk.shade, { op: 0.7 }); f.stroke([[472, 303], [477, 308], [479, 314]], 2, '#efd8c0', { op: 0.75 }); } });
+    digit(f, [[483, 309], [494, 317], [491, 329], [478, 333]], 13.4, 10.6, c, {});
+    f.flat(ell([492, 313], 3.8, 3, 0.7, 9), sk.light, { op: 0.6 }); f.line(ell([492, 313], 4.4, 3.6, 0.7, 10).slice(4, 9), 1, sk.shade, { op: 0.8 });
+    digit(f, [[456, 325], [468, 325], [477, 323], [486, 324]], 13, 9.4, c, { nail: true }); }
 
   // ================= the book under the near arm; that arm: rolled sleeve, forearm across the board, hand under its foot
   f.bone('book'); book(f);
   T2.bareArm(f, SN, EN, WN, [56, 54, 42, 46, 28], skin, ['upperarm_n', 'forearm_n'], split, side, { swell: true });
   f.bone('upperarm_n'); T2.rolledSleeve(f, SN, EN, 58, 60, 0.74, tu.c, {});
   f.bone('hand_n');
-  // four fingers hooked under the foot of the book; the first, broken once, will not bend with them
-  f.flat([[346, 412], [386, 404], [388, 424], [352, 434]], '#120c0a', { op: 0.35 });
-  for (const [J, w] of [[[[352, 420], [356, 430], [353, 438]], 10.5], [[[361, 419], [366, 429], [363, 438]], 11], [[[369, 415], [375, 424], [373, 433]], 11]]) digit(f, J, w, w * 0.86, skin, {});
-  digit(f, [[371, 408], [380, 418], [386, 429], [390, 441]], 11.4, 8.4, skin, { nail: true });
-  plate(f, [[330, 396], [340, 393], [354, 393], [368, 396], [378, 404], [378, 414], [370, 422], [356, 426], [342, 424], [330, 420]], skin, 0, 9, { shadow: sk.shade, inside: () => { V2.plane(f, [[336, 398], [354, 396], [370, 402], [360, 410], [340, 410]], V2.dye(skin), 0.36); for (const l of [[[338, 404], [354, 402], [370, 402]], [[338, 409], [354, 410], [372, 410]], [[338, 414], [352, 418], [364, 418]]]) f.stroke(l, 1.9, sk.shade, { op: 0.75 }); for (const q of [[371, 403], [373, 411], [365, 418]]) { f.flat(ell(q, 4, 3.2, 0.4, 8), sk.light, { op: 0.6 }); f.line(ell(q, 4.4, 3.6, 0.4, 8).slice(0, 4), 1, mix(sk.shade, INK, 0.3), { op: 0.8 }); } f.stroke([[344, 398], [352, 406], [357, 415]], 2.2, '#f0dcc6', { op: 0.75 }); f.stroke([[345, 397], [353, 405], [358, 414]], 0.9, sk.shade, { op: 0.8 }); } });
-  digit(f, [[338, 398], [350, 391], [361, 390], [371, 393]], 12.6, 9.4, skin, { nail: true });   // the thumb, flat on the oak
+  // the hand laid flat on the oak, its fingers closed over the fore-edge; the first, broken once, will not bend with them.
+  // The board is dark round it, so the skin stands clear of the wood
+  f.flat([[322, 376], [340, 364], [372, 358], [386, 354], [386, 400], [368, 404], [340, 412], [322, 408]], '#120c0a', { op: 0.5 });
+  for (const [J, w] of [[[[352, 399], [366, 403], [378, 403], [384, 397]], 10.6], [[[355, 391], [371, 394], [383, 394], [389, 387]], 11.6], [[[356, 382], [373, 383], [384, 382], [390, 375]], 12]]) digit(f, J, w, w * 0.84, skin, {});
+  digit(f, [[355, 374], [370, 371], [383, 366], [395, 361]], 12, 9, skin, { nail: true });
+  plate(f, [[320, 378], [332, 374], [346, 368], [358, 369], [364, 376], [365, 386], [363, 396], [356, 404], [344, 406], [332, 404], [320, 402]], skin, 0, 9, { shadow: sk.shade, inside: () => {
+    V2.plane(f, [[326, 380], [344, 372], [358, 374], [356, 384], [334, 388]], V2.dye(skin), 0.36); f.flat([[318, 396], [340, 398], [358, 396], [366, 388], [366, 408], [318, 408]], sk.shade, { op: 0.42 });
+    for (const l of [[[330, 384], [344, 378], [357, 375]], [[330, 388], [346, 385], [359, 383]], [[331, 393], [346, 392], [358, 392]]]) f.stroke(l, 1.8, sk.shade, { op: 0.7 });
+    for (const q of [[359, 375], [361, 383], [359, 392]]) { f.flat(ell(q, 4, 3.4, 0.2, 8), sk.light, { op: 0.65 }); f.line(ell(q, 4.5, 3.9, 0.2, 10).slice(0, 4), 1, mix(sk.shade, INK, 0.3), { op: 0.8 }); }
+    f.stroke([[338, 376], [345, 384], [349, 394]], 2.2, '#f0dcc6', { op: 0.75 }); f.stroke([[339, 375], [346, 383], [350, 393]], 0.9, sk.shade, { op: 0.8 }); } });
+  digit(f, [[330, 379], [342, 369], [353, 361], [364, 356]], 13, 9.6, skin, { nail: true });   // the thumb, flat on the oak
 
   // ================= neck, head: nothing you would remember
   f.bone('head');
