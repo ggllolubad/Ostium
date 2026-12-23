@@ -14,7 +14,7 @@ module.exports = () => {
   PV.wardPlates(C, [[gap[0] + 74, gap[1] - 70, 14], [gap[0] + 48, gap[1] - 132, 12], [gap[0] + 84, gap[1] - 176, 10], [gap[0] + 40, gap[1] - 40, 9], [gap[0] + 22, gap[1] - 96, 8], [gap[0] + 60, gap[1] - 212, 8]], { seed: 4 });
   // him: weight on the front boot, back leg long behind
   const s = 0.73, at = [360, 311], T = U.fit(C, 'pursuivant', { torso: 20, head: 0 }, { at, scale: s }, { feet: { f: [gap[0] - 6, gap[1] - 3], n: [228, 507] } });
-  const bh = [206, 354], a = 128 * Math.PI / 180, dir = [Math.cos(a), Math.sin(a)], X = G.bow(C, { butt: [bh[0] - dir[0] * 58, bh[1] - dir[1] * 58], dir }, { s: 0.66, cant: 40, state: 'loosed', span: 1.05 });
+  const bh = [243, 274], a = 124 * Math.PI / 180, dir = [Math.cos(a), Math.sin(a)], X = G.bow(C, { butt: [bh[0] - dir[0] * 58, bh[1] - dir[1] * 58], dir }, { s: 0.66, cant: 40, state: 'loosed', span: 1.05 });
   for (const [x, y, w] of [[gap[0] - 14, gap[1] + 8, 70], [238, 526, 66]]) C.raw(`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${w}" ry="9" fill="#000" opacity="0.65" filter="url(#soft)"/>`);
   const H = X.hold(1.2); G.man(C, T.pose, { at, scale: s, lit: { dx: -5, dy: 4, rim: lit } }, { f: { to: [506, 206], hand: 'open', grip: -80 }, n: { stock: H, hand: 'cradle' }, mid: h => { h.back('f'); h.arm('f'); h.hand('f'); h.back('n'); h.card(() => X.back()); h.arm('n'); h.card(() => X.front()); h.hand('n'); } }).put();
   // chalk dust round the boot

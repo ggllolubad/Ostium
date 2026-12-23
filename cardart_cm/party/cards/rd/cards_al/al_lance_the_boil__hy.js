@@ -8,11 +8,11 @@ module.exports = () => {
   const M = A5.foeTall(C, [644, 604], 562, { k: 0.79, bend: [0, 2, 6, 14, 14], face: -1, head: 8, L, lit, eyes: 'wide', seed: 5, glow: 0.3, armF: [[746, 292], [768, 396], {}], armN: [[572, 286], [534, 386], { flip: true }] });
   const S = M.at(18.6, -0.1), XC = 384, shaft = C2 => A.tube(C2, [P(-46), P(l * 0.5), P(l - 104)], 17, 14, { col: '#7a5836', dark: '#1e1208', lite: '#e8cc98', w: 3.8, lx: -1 }), o = { at: [196, 326], scale: 0.94, fore: [1, 1.3], hide: ['apron'], lit: { dx: 6, dy: 4, rim: lit } }, bt = [40, 156], TP = [S[0] + 6, S[1] - 4], u = A3.lerp(bt, TP, 1).map((v, i) => v - bt[i]), l = Math.hypot(...u), P = t => [bt[0] + u[0] * t / l, bt[1] + u[1] * t / l], la = Math.atan2(u[1], u[0]) * 57.296, R = M4.man(C, { torso: 16, head: 0, thigh_n: 6, shin_n: 2, thigh_f: -16, shin_f: 6 }, o, { n: { to: P(222), grip: la, maxBend: 75 }, f: { to: P(330), grip: la, front: true, maxBend: 75, held: C2 => F9.clipX(C2, -60, XC, shaft) } }); A2.shadow(C, 206, 588, 190, 14); R.put();
   const YG = { body: '#9aa83a', lite: '#f2f8b0', deep: '#2e3610' };
-  const T0 = Y.swell(C, [S[0] + 14, S[1] + 12], 40, { open: 1, seed: 5, L: -150, skin: ['#f4dcb0', '#d4806a', '#96342c', '#3c1210'], fade: '#8a2c24' });
+  const T0 = Y.swell(C, [S[0] + 14, S[1] + 12], 40, { open: 1, seed: 5, L: -150, skin: ['#f4dcb0', '#d4806a', '#96342c', '#3c1210'], fade: '#641e18' });
   const spr = () => { A2.spray(C, [T0[0] + 4, T0[1] - 4], -40, 250, { seed: 5, n: 110, spread: 46 }); A2.spray(C, [T0[0] + 2, T0[1]], -66, 110, { seed: 8, n: 40, spread: 60 }); };
-  { for (const [i, o, z] of [[20.6, 0.62, 8], [18.8, -0.3, 11], [14.6, 0.36, 7]]) Y.swell(C, M2.at(i, o), z * 1.45, { seed: 3 + z, L: -150, skin: ['#f0d4a8', '#c87a64', '#8a3029', '#3c1210'], fade: '#7a2820' });
+  { for (const [i, o, z] of [[20.6, 0.62, 8], [18.8, -0.3, 11], [14.6, 0.36, 7]]) Y.swell(C, M2.at(i, o), z * 1.45, { seed: 3 + z, L: -150, skin: ['#f0d4a8', '#c87a64', '#8a3029', '#3c1210'], fade: '#581c16' });
     A.gobs(C, [[M2.H(-6, -158), 5], [M2.H(34, -138), 7], [M2.at(24, 0.75), 6], [M2.at(20, 0.2), 7], [M2.at(17, 0.6), 5]].map(([p, z]) => [p[0], p[1], z, 1.57, 1.9]), YG); }
-  F9.clipX(C, XC, 1200, shaft); A.tube(C, [P(l - 132), P(l - 96)], 21, 17, { col: '#6a6c6a', dark: '#16181a', lite: '#f0f4f0', w: 3.6, lx: -1 }); PV.broadBlade(C, P(l - 100), P(l + 8), 17, { sw: 15, blood: 0 });
+  F9.clipX(C, XC, 1200, shaft); Y.leafHead(C, P(l - 124), P(l + 8), 38);
   spr();
   return C.svg();
 };

@@ -621,3 +621,27 @@ bind_the_fear	anatomy: hip_f at 152 degrees (allowed -65..140)
 blood_offering	anatomy: ankle_n turned -74 degrees from rest (allowed -50..50)
 blood_offering	anatomy: ankle_n turned -74 degrees from rest (allowed -50..50)
 blood_offering	HY tips
+blood_offering	anatomy: ankle_n turned -74 degrees from rest (allowed -50..50)
+blood_offering	anatomy: ankle_n turned -74 degrees from rest (allowed -50..50)
+the_witchs_glass	head -9,-137,32,-92 not wholly in the window
+the_witchs_glass	head -2,-150,22,-108 not wholly in the window
+the_witchs_glass	head -4,-141,46,-70 not wholly in the window
+the_witchs_glass	head -7,-134,43,-64 not wholly in the window
+the_witchs_glass	head -9,-137,32,-92 not wholly in the window
+the_witchs_glass	head -2,-150,22,-108 not wholly in the window
+the_witchs_glass	head -4,-141,46,-70 not wholly in the window
+the_witchs_glass	head -7,-134,43,-64 not wholly in the window
+rotting_word	tilt 0 outside attack 2..8, clamped
+death_watch	hand_n crosses the face
+bear_the_burden	head 398,33,486,225 not wholly in the window
+bear_the_burden	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)
+blood_debt_token	head 105,123,598,621 not wholly in the window
+blood_debt_token	head 105,123,598,621 not wholly in the window
+bind_the_fear	anatomy: ankle_n turned -88 degrees from rest (allowed -50..50)
+bind_the_fear	anatomy: hip_f at 152 degrees (allowed -65..140)
+blood_offering	anatomy: ankle_n turned -74 degrees from rest (allowed -50..50)
+blood_offering	anatomy: ankle_n turned -74 degrees from rest (allowed -50..50)
+the_witchs_glass	head -9,-137,32,-92 not wholly in the window
+the_witchs_glass	head -2,-150,22,-108 not wholly in the window
+the_witchs_glass	head -4,-141,46,-70 not wholly in the window
+the_witchs_glass	head -7,-134,43,-64 not wholly in the window

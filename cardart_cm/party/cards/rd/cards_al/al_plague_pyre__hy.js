@@ -22,10 +22,7 @@ module.exports = () => {
   const fire = (sh, o = {}) => A2.tornFire(C, sh, o.hot || [], { warp: 24, r: [5, 12, 22], eat: 0.5, glow: 0.5, ...o }), up = (list, o) => fire(list.map(([x, y, l, w, a, b], i) => t([x, y], a, l, w, b, i + 3)), o);
   // where the first one's fume touches the flames it burns, up to its hood ...
   PV.halo(C, [610, 140], 170, 0.6, '#ff9a3c'); for (const [list, sd] of [[[[508, 206, 78, 17, -104, 18], [534, 172, 96, 19, -98, -16]], 6], [[[566, 150, 112, 21, -94, 18], [598, 136, 82, 17, -84, -20]], 7], [[[630, 132, 104, 19, -86, 16]], 8], [[[486, 246, 50, 13, -100, -14]], 10]]) fire(list.map(([x, y, l, w, a, b], i) => t([x, y], a, l, w, b, i + sd)), { seed: sd, r: [4, 10, 18], eat: 0.2, warp: 16 });
-  // ... the second one's is just taking ...
-  PV.halo(C, [786, 88], 100, 0.5, '#ff9a3c'); const lick = L => L.forEach(([x, y, l, w, a, b], i) => { for (const [k, c, o] of [[1.12, '#8a3410', 0.8], [1, '#d8641c', 1], [0.7, '#f6a236', 1], [0.42, '#fff0b0', 1]]) C.raw(`<path d="${t([x, y - (1 - k) * 4], a, l * k, w * (k > 0.9 ? k : k * 0.9), b, i + 3)}" fill="${c}" opacity="${o}" ${k > 1 ? Z.blur(C, 2) : ''}/>`); }); lick([[746, 108, 60, 12, -102, 16], [776, 98, 78, 15, -90, -18], [806, 104, 46, 11, -78, 14]]);
-  // ... and a spark has reached the third's
-  lick([[892, 84, 44, 10, -94, 14]]);
+  // the other two only smoke yet: no flame stands on smoke that has nothing to do with the fire
   for (let i = 0; i < 40; i++) { const x = 400 + r() * 480, y = 20 + r() * 330; if (x > 610 && y > 170) continue; C.raw(`<circle cx="${f(x)}" cy="${f(y)}" r="${f(1 + r() * 2.2)}" fill="${i % 3 ? '#ffb040' : '#fff0b0'}" opacity="0.95"/>`); }
   // the heap: straw pallet, folded sheets, a bolster, rags
   const px = 452, py = 588; Z.shade(C, px, py + 4, 230, 20, 0.75); PV.halo(C, [px, 440], 280, 0.7, '#ff9434');

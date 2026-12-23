@@ -7,7 +7,7 @@ module.exports = () => {
   F7.burntBridge(C, { yf: 452, yn: 516, end: 640, gap: [126, 296] });
   // the foe on the bank, an axe in one hand, the other hand thrown up
   C.raw('<ellipse cx="960" cy="500" rx="120" ry="13" fill="#000" opacity="0.6" filter="url(#soft)"/>');
-  const M = Y.foe(C, [[966, 500], [964, 424], [956, 344], [938, 276], [922, 238]], 0.76, -1, { L, lit, eyes: 'wide', seed: 6, head: -4, rimW: 3.8 }); M.axe([984, 290], [1042, 334], [1046, 262], -96, 88, 58, 1, 84);
+  const M = Y.foe(C, [[966, 500], [964, 424], [956, 344], [938, 276], [922, 238]], 0.76, -1, { L, lit, eyes: 'wide', seed: 6, head: -4, rimW: 3.8 }); M.axe([984, 290], [1056, 330], [1072, 258], -84, 88, 58, -1, 84);
   M.arm([922, 290], [846, 258], [820, 168], 'open');
   const o = { at: [532, 312], scale: 0.86, rot: 12, hide: ['rapier', 'dagger'] }, g = [738, 264], tip = [906, 322], a = U.ang(g, tip);
   const R = U.fit(C, 'duelist', { torso: 20, head: -12, cape: 44, sash: 36 }, o, { n: g, f: [402, 250], feet: { n: [662, 466], f: [388, 446] }, heel: { n: 6, f: 48 }, aimN: a }), hb = R.bbox('hand_n'), p = [(hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2], a2 = U.ang(p, tip), u = [Math.cos(a2 * U.D2), Math.sin(a2 * U.D2)];

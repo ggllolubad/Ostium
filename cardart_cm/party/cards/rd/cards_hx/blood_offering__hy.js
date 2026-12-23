@@ -14,17 +14,16 @@ module.exports = () => {
   // her arm: bare from the torn sleeve down, the hand hanging from the wrist
   K.lit(C, () => arm.put(), { dx: -2, dy: 3, rim: '#d8a880' });
   HZ.underShawl(C, R, [[50, -22], [58, 6], [46, 36], [20, 60], [-12, 74]].map(p => [sh[0] + p[0], sh[1] + p[1]]), arm, s, { dx: -6, dy: 4, rim: lit }, { into: [-0.8, -0.6], deep: 62, ext: 6, w: 7, top: [0.3, 1.0], both: 1.1 });
-  let h; J.plain(C, () => { h = E6.hand6(C, wr, 50, 0.54, { fade: true, sk: '#b09a82', light: 0, side: 1, fg: { thumb: { d: -34, b: [22] }, index: { d: -8, b: [12, 12] }, middle: { d: 0, b: [12, 14] }, ring: { d: 7, b: [14, 14] }, little: { d: 15, b: [16, 14] } } }); h.draw(); });
+  let h; J.plain(C, () => { h = E6.hand6(C, wr, 50, 0.54, { fade: true, sk: '#b09a82', light: 0, side: 1, fg: { thumb: { d: -34, b: [22] }, index: { d: -8, b: [12, 12] }, middle: { d: 0, b: [12, 14] }, ring: { d: 7, b: [14, 14] }, little: { d: 15, b: [16, 14] } } }); h.draw(); }); require('../parts_hxr').wraps(C, [wr[0] + 1, wr[1] + 1], 28, 14.5, { n: 3 });
   // the wound: a foe's arrow, broken off; the blood finds its own ways down
   const q = arm.at, T = i => h.tips[i], p = q(0.64, -0.05); HZ.gash(C, p, 21, 12, 40, [], { seed: 6, drops: 0 }); Z.arrowStump(C, p, 150, 66, 1.2);
   // it keeps to the arm's underside, as water would, but unevenly: it gathers at the elbow and drips there, runs on thin, swells, breaks off for a hand's breadth, starts again
   Z.trickle(C, [q(0.68, 0.2), q(0.76, 0.5), q(0.84, 0.5), q(0.92, 0.74), q(0.99, 0.9)], 5.4, 3);
-  N.unevenRun(C, [q(0.94, 0.74), q(1.04, 0.86), q(1.14, 0.62), q(1.24, 0.72), q(1.36, 0.92), q(1.44, 0.84)], [[0, 4], [0.2, 6.4], [0.5, 2.4], [0.8, 4.4], [1, 1.6]], 4);
-  N.unevenRun(C, [q(1.36, 0.3), q(1.45, 0.38), q(1.54, 0.64)], [[0, 2.4], [0.6, 3.6], [1, 2]], 6);
+  N.unevenRun(C, [q(0.94, 0.74), q(1.04, 0.86), q(1.14, 0.62), q(1.26, 0.72), q(1.4, 0.9), q(1.54, 0.74)], [[0, 4], [0.2, 6.4], [0.5, 2.4], [0.8, 4.4], [1, 1.6]], 4);
   N.unevenRun(C, [q(1.52, 0.7), q(1.63, 0.5), q(1.74, 0.82), q(1.88, 0.66), h.P(-6, 22), h.P(16, 20)], [[0, 1.4], [0.3, 5], [0.55, 2.2], [0.8, 3.8], [1, 3.4]], 7);
   Z.trickle(C, [h.P(6, 22), h.P(24, 16), h.P(46, 4), h.P(84, 2), h.P(112, -6), h.P(142, -8), T(2)], 4, 3);
    Z.trickle(C, [h.P(30, 14), h.P(54, 28), h.P(92, 22), h.P(120, 20), T(3)], 3.2, 5);
-  { const b = q(1.0, 0.92); Z.trickle(C, [[b[0], b[1] - 3], [b[0] + 1, b[1] + 8], [b[0], b[1] + 19]], 6, 50, { bead: true }); H.bloodDrop(C, [b[0], b[1] + 46], 4); H.bloodDrop(C, [b[0] + 1, b[1] + 82], 3.2); }
+  { const b = q(1.0, 0.92); Z.trickle(C, [[b[0], b[1] - 3], [b[0] + 1, b[1] + 8], [b[0], b[1] + 19]], 6, 50, { bead: true }); }
   // off the fingers into the cup
   const t = T(2), y = cup.hit[1]; H.bloodDrop(C, [t[0] + 1, t[1] + 12], 4.4); H.bloodDrop(C, [t[0], t[1] + 30], 3.4); const t3 = T(3); H.bloodDrop(C, [t3[0], t3[1] + 14], 4.2);
   for (const [x, y, z] of [[cx + W * 0.36, 556, 3.6], [cx + W * 0.34, 578, 3]]) H.bloodDrop(C, [x, y], z);

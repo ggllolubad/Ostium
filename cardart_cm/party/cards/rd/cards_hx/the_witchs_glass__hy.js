@@ -4,8 +4,8 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), H = require('../parts_hx3'), J = require('../parts_hx4'), Z = require('../parts_hx6'), N = require('../parts_hx8'), HR = require('../parts_hxr'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('the_witchs_glass', { land: [404, 300] }), lit = '#fff4c8', L = N.cottageLight(C), c = [398, 300], R = 186;
-  L.out(() => { const k = 1.26, M = Y.foe(C, [[934, 850], [930, 700], [920, 540], [902, 412], [866, 312]], k, -1, { L: [1000, 0], lit, eyes: 'wide', rimW: 5, alw: 4.6, seed: 5, head: 2, shadow: false });
-    HR.thickAxe(C, M, [970, 440], [1040, 504], [996, 400], -108, 112, 70, 1, 96, 15); J.up(C, M, [856, 448], [790, 540], [738, 408], true); });
+  L.out(() => { const k = 1.26, M = Y.foe(C, [[908, 850], [904, 700], [894, 540], [876, 412], [840, 312]], k, -1, { L: [1000, 0], lit, eyes: 'wide', rimW: 5, alw: 4.6, seed: 5, head: 2, shadow: false });
+    HR.thickAxe(C, M, [930, 440], [1020, 516], [1000, 412], -84, 116, 58, -1, 96, 15); J.up(C, M, [830, 460], [770, 566], [716, 436], true); });
   L.frame();
   C.raw(`<ellipse cx="430" cy="548" rx="250" ry="24" fill="#58c070" opacity="0.55" filter="url(#soft)"/><ellipse cx="450" cy="546" rx="120" ry="10" fill="#e0ffb0" opacity="0.8" filter="url(#soft)"/>`);
   const rw = C.raw; C.raw = t => /#8c7048/.test(t) ? undefined : rw.call(C, t);   // no loose cord ends down the glass
