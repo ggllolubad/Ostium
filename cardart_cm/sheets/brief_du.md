@@ -15,3 +15,17 @@ CM = /home/claude/cardart_cm. In every shell first: `export NODE_PATH=$(npm root
 7. Ideas: CM/sheets/ideas_du_<your letter>.json ({id: one plain sentence}). Places, stances and lessons: CM/cheat/du_<your letter>.md, under 25 lines, in the style of cheat/du.md.
 8. Report once, at the end, under 250 words: per card its weakest point; what the table got wrong. Keep usage low: crops where a crop answers it; no narration between steps. You stay warm: the next message brings named faults or new cards.
 - Scratch files: all helpers share one scratchpad folder. Use your own subfolder there (its name = your letter), never a script lying loose in it.
+## From the blind reviews of the Duelist (2026-12-22): holds for every card
+- **Sword grip (fixed in the shared code):** `U.rapier` now draws a wrapped grip from guard to pommel through the fist. Re-render every card you have already drawn. A dagger, great sword or blade you draw yourself must also have a grip running through the fist:
+  never a cross-guard, a gap and a fist.
+- Fists and pommels at chest height or above; nothing starts at the lap or belt. Nobody behind a bent figure, whatever the gap between them.
+- Blood on steel is a smooth smear, never a zigzag edge. Blood in the air is a fine curved spray, not separate fat drops. Cuts sit where the blade really passed.
+- Holes and slits must not read as buttons; the cape must have folds and a hem (not a tyre); foes from above show hood tops, not faces. No torch-lit crowd or raised fists round a dead foe; no flat-topped savanna trees.
+
+## THE BAR (Cole, 2026-12-22, 19:47). Replaces every softer reading of "A-"
+> "I want little to no comment of criticism on any of the art in the game." A- means the only remarks left are matters of taste or finish: a hue that might differ, how one part of a garment looks, an item that may not suit this character best.
+> It does NOT allow missing limbs, "or even smaller issues than that".
+- So these are all BELOW A-, however good the rest is: a limb, joint, neck, grip or strap that does not work; a hand not really holding; a contact point hidden or unclear; a foe or prop that reads as something else, or only on close study;
+  something floating, clipped by the frame or merged; a wrong scale or depth; an effect without its cause; a name that needs its text to be understood.
+- "A- (just)" does not exist. If the weakest point is one of those, the card goes back.
+- **Permission:** graphical and quality faults may be redrawn on ANY card, live or not, without asking. Only redraws for IMAGERY concerns (how a picture might be taken) need his yes.

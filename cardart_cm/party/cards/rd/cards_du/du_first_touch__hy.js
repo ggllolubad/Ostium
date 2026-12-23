@@ -10,6 +10,6 @@ module.exports = () => {
   const o = { at: [236, 632], scale: 1.42, hide: ['rapier', 'dagger'] };
   const R = U.fit(C, 'duelist', { torso: 4, head: 0, cape: 8, sash: 4 }, o, { n: g, f: [70, 600] }); K.lit(C, () => R.draw(), { dx: 6, dy: 6, rim: '#f6f2dc' });
   const B = U.rapier(C, g, a, len + 12, { k: 1.7 }); R.top(['hand_n']);
-  T.beadBack(C, B.at, 0.93, 0.5, 6, 12); T.poke(C, p, a, 1.2, { run: 30 });
+  T.beadBack(C, B.at, 0.93, 0.52, 6, 8.5); T.poke(C, p, a, 1.2, { run: 30 });
   return C.svg();
 };

@@ -11,7 +11,8 @@ module.exports = () => {
   const M = Y.foe(C, [[752, 384], [750, 230], [742, 60], [730, -110], [724, -200]], 1.42, -1, { L, lit, eyes: 'none', seed: 5, rimW: 5, glow: 0.2, folds: 6, shadow: false });
   T.slashOn(C, [624, 300], [742, 236], 9, [[0.3, 34, 5], [0.62, 22, 4]]); T.slashOn(C, [660, 366], [812, 284], 11, [[0.22, 26, 5], [0.5, 44, 6], [0.76, 24, 4]]);
   const o = { at: [318, 26], scale: 1.55, hide: ['rapier', 'dagger', 'cape'] }; C.raw('<ellipse cx="300" cy="534" rx="90" ry="13" fill="#0a0402" opacity="0.6" filter="url(#soft)"/><ellipse cx="450" cy="508" rx="80" ry="12" fill="#0a0402" opacity="0.6" filter="url(#soft)"/>');
-  const R = U.fit(C, 'duelist', { torso: 0, sash: 26 }, o, { feet: { n: [256, 458], f: [414, 428] }, heel: { f: 14 } }); K.lit(C, () => R.draw(), { dx: 8, dy: 6, rim: '#ffd79a' });
-  U.rapier(C, [500, -140], 56, 494, { k: 2.2, part: 'blade', wet: [0.7, 1] });
+  const RG = [566, 44], RA = 50;
+  const R = U.fit(C, 'duelist', { torso: 34, sash: 26 }, o, { n: RG, feet: { n: [256, 458], f: [414, 428] }, heel: { f: 14 } }); K.lit(C, () => R.draw(), { dx: 8, dy: 6, rim: '#ffd79a' });
+  U.rapier(C, RG, RA, 316, { k: 2 }); T.smear(C, RG, RA, 316, 2, 0.55); R.top(['hand_n']);
   return C.svg();
 };

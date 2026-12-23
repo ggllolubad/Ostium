@@ -10,6 +10,6 @@ module.exports = () => {
   const g = [534, 266], o = { at: [186, 846], scale: 2.5, hide: ['rapier', 'dagger'] };
   const R = U.fit(C, 'duelist', { torso: 4, head: 4, cape: 8 }, o, { n: g, f: [40, 760] }); K.lit(C, () => R.draw(), { dx: 8, dy: 5, rim: '#ffe8b4' });
   T.wink(C, R);
-  U.rapier(C, g, Math.atan2(cut[1] - g[1], cut[0] - g[0]) / U.D2, 312, { k: 2.4, wet: [0.72, 1] }); R.top(['hand_n']);
+  U.rapier(C, g, Math.atan2(cut[1] - g[1], cut[0] - g[0]) / U.D2, 312, { k: 2.4 }); T.smear(C, g, Math.atan2(cut[1] - g[1], cut[0] - g[0]) / U.D2, 312, 2.4, 0.62); R.top(['hand_n']);
   return C.svg();
 };

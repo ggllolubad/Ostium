@@ -1,17 +1,16 @@
 'use strict';
-// Bout (batch du-F, 2026-12-22). The end wall of a tilt-yard at noon, fresh limewash. A foe has its back to it -> the rapier has gone in all round it, touch after touch, so close that the holes draw its outline on the wall; others went through its cloak and the white shows in them -> he has the blade drawn back behind his shoulder for one more, and it knows.
+// Bout (batch du-F, 2026-12-22). The end wall of a tilt-yard at noon, fresh limewash. A foe has its back to it -> the rapier has gone in all round it, touch after touch, so close that the slits stand where its outline stood; others went through its cloak and the white shows in them -> it is sagging, a hand on the one that told, and his point is just coming out of the last slit, a hand from its shoulder.
 // Anchor: the outline of holes. Layers: wall -> foe's shadow -> holes -> foe, light holes -> him -> blade.
-const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), T = require('../parts_du6'), W = require('../parts_bw'), { hy, f } = K;
-module.exports = () => { const C = hy.card('du_hundred_touches', { land: [330, 300] }), L = [700, 40], lit = '#fff0c8', r = PV.rng11(8); T.tiltWall(C);
-  const sp = [[330, 592], [330, 500], [330, 406], [326, 320], [324, 264]], k = 0.9, o0 = { L, lit, eyes: 'wide', seed: 5, head: -4, rimW: 4, glow: 0.12, shadow: false };
-  const M = Y.foe(hy.card('du_hundred_touches', {}), sp, k, 1, o0);
-  // its outline, arms left out: offset outward and pricked at uneven steps
-  const hood = [[-46, 28], [-66, -18], [-74, -66], [-74, -112], [-66, -152], [-46, -178], [-22, -170], [10, -152], [42, -130], [62, -98], [69, -54], [60, -8], [38, 26]].map(e => M.H(...e)), b = []; for (let i = 2; i <= 24; i++) b.push(M.at(i, 1.1)); const h2 = []; for (let i = 24; i >= 2; i--) h2.push(M.at(i, -1.1));
-  const path = [...b, ...hood.slice().reverse(), ...h2], cx = 328, q = []; let d = 0, last = null, next = 0; for (const p of path) { const m = p[1] < 280 ? [cx, 190] : [cx, p[1]], l = Math.hypot(p[0] - m[0], p[1] - m[1]) || 1, e = [p[0] + (p[0] - m[0]) / l * 30, p[1] + (p[1] - m[1]) / l * 30]; if (last) { const s = Math.hypot(e[0] - last[0], e[1] - last[1]), n = Math.ceil(s / 4); for (let i = 1; i <= n; i++) { d += s / n; if (d > next) { q.push([last[0] + (e[0] - last[0]) * i / n + (r() - 0.5) * 9, last[1] + (e[1] - last[1]) * i / n + (r() - 0.5) * 9]); next = d + 24 + r() * 13; } } } last = e; }
-  C.raw(`<path d="M250,${560}L262,300L250,120L340,76L420,200L440,330L450,560Z" fill="#5c4420" opacity="0.45" transform="translate(-34,26)" filter="url(#soft)"/>`);
-  q.forEach((p, i) => { if (p[1] < 560) T.prick(C, p, 5.4 + r() * 2, i); });
-  const M1 = Y.foe(C, sp, k, 1, o0); M1.arm([372, 340], [430, 420], [402, 490], 'open'); M1.arm([284, 340], [218, 410], [226, 486], null); W.sword(C, [226, 486], [150, 584], { w: 10 }); M1.grip([226, 486], 126);
-  for (const [x, y, R, a, bl] of [[296, 392, 7.5, 12, 0], [350, 374, 8.5, 14, 0], [322, 440, 8, 6, 64], [368, 452, 7, 8, 0], [284, 486, 7, 20, 0], [330, 520, 8.5, 10, 0], [292, 556, 7, 8, 0], [366, 560, 7.5, 16, 0], [312, 346, 6.5, 0, 40]]) T.lightHole(C, [x, y], R, a, x, bl);
-  const o = { at: [836, 350], scale: 0.94, mirror: true, hide: ['rapier', 'dagger'] }, g = [926, 222], a = 173; U.feetShadow(C, [740, 922], 600, 1);
-  const R = U.fit(C, 'duelist', { torso: -10, head: 6, cape: 26, sash: 18 }, o, { n: g, f: [716, 190], feet: { n: [742, 572], f: [928, 574] } });
-  K.lit(C, () => R.draw(), { dx: -5, dy: 5, rim: lit }); T.steel(C, g, a, 400, { w: 10, k: 1.3 }); R.top(['hand_n']); return C.svg(); };
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), T = require('../parts_du6'), W = require('../parts_bw'), T3 = require('../parts_du3'), { hy, f } = K;
+module.exports = () => { const C = hy.card('du_hundred_touches', { land: [330, 300] }), L = [700, 40], lit = '#fff0c8'; T.tiltWall(C);
+  C.raw(`<path d="M230,${570}L236,330L236,180L320,120L420,230L450,390L470,570Z" fill="#5c4420" opacity="0.45" transform="translate(-34,26)" filter="url(#soft)"/>`);
+  // where it stood: the touches that went by it, one above another, all round head and shoulders
+  const last = [474, 298]; for (const [x, y, l, a, s] of [[180, 462, 28, 80, 1], [198, 352, 34, 98, 2], [178, 276, 26, 70, 3], [216, 184, 32, 106, 4], [286, 104, 35, 18, 6], [386, 122, 28, 156, 7], [452, 190, 34, 100, 8], [500, 404, 32, 82, 11], [560, 170, 27, 60, 5]]) T.thrustSlit(C, [x, y], l, a, s); T.thrustSlit(C, last, 30, 90, 10);
+  const M1 = Y.foe(C, [[336, 594], [352, 520], [350, 430], [328, 348], [308, 296]], 0.9, 1, { L, lit, eyes: 'wide', seed: 5, head: 20, rimW: 4, glow: 0.12, shadow: true }); M1.arm([286, 366], [226, 440], [240, 524], null); W.sword(C, [240, 524], [166, 596], { w: 10 }); M1.grip([240, 524], 136);
+  for (const [x, y, l, a, bl] of [[318, 392, 30, 70, 0], [306, 474, 32, 104, 54], [352, 532, 30, 78, 0], [404, 510, 28, 100, 0], [384, 384, 28, 84, 0]]) T.clothSlit(C, [x, y], l, a, bl, x); 
+  T3.thinRun(C, [[366, 462], [370, 510], [366, 566]], 8, 5); T3.thinRun(C, [[380, 462], [386, 492], [384, 520]], 5, 9); M1.arm([376, 372], [446, 432], [388, 452], 'open', true);
+  const o = { at: [812, 350], scale: 0.94, mirror: true, hide: ['rapier', 'dagger'] }, g = [846, 246], e = [last[0] + 16, last[1]], a = U.ang(g, e), Lb = Math.hypot(e[0] - g[0], e[1] - g[1]); U.feetShadow(C, [700, 904], 600, 1);
+  const R = U.fit(C, 'duelist', { torso: 0, head: 2, cape: 40, sash: 26 }, o, { n: g, f: [690, 184], feet: { n: [694, 572], f: [904, 574] } });
+  K.lit(C, () => R.draw(), { dx: -5, dy: 5, rim: lit }); T.steel(C, g, a, Lb, { w: 10, k: 1.3 }); R.top(['hand_n']);
+  // lime and crumbs drawn out after the point
+  C.raw('<path d="M478,292Q496,280 512,290T548,284Q540,302 516,304T478,306Z" fill="#fff8e4" opacity="0.75" filter="url(#soft)"/>'); for (const [x, y, z] of [[492, 316, 4], [508, 330, 3], [486, 338, 5], [522, 312, 2.6]]) C.raw(`<path d="M${x - z},${y}L${x},${y - z}L${x + z},${y}L${x},${y + z * 0.8}Z" fill="#f4e8c8" stroke="#6c5430" stroke-width="1.8"/>`); return C.svg(); };

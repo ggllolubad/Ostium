@@ -25,3 +25,11 @@ CM = /home/claude/cardart_cm. In every shell first: `export NODE_PATH=$(npm root
 - Sparks: a third of what you think; they must never cover the contact. Wood breaks in splinters, not fire.
 - Foes' fists close OVER the shaft. No foe that does nothing. Every spike seen from one viewpoint.
 - Scratch files: all helpers share one scratchpad folder. Use your own subfolder there (its name = your letter), never a script lying loose in it.
+
+## THE BAR (Cole, 2026-12-22, 19:47). Replaces every softer reading of "A-"
+> "I want little to no comment of criticism on any of the art in the game." A- means the only remarks left are matters of taste or finish: a hue that might differ, how one part of a garment looks, an item that may not suit this character best.
+> It does NOT allow missing limbs, "or even smaller issues than that".
+- So these are all BELOW A-, however good the rest is: a limb, joint, neck, grip or strap that does not work; a hand not really holding; a contact point hidden or unclear; a foe or prop that reads as something else, or only on close study;
+  something floating, clipped by the frame or merged; a wrong scale or depth; an effect without its cause; a name that needs its text to be understood.
+- "A- (just)" does not exist. If the weakest point is one of those, the card goes back.
+- **Permission:** graphical and quality faults may be redrawn on ANY card, live or not, without asking. Only redraws for IMAGERY concerns (how a picture might be taken) need his yes.

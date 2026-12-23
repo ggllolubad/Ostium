@@ -17,3 +17,5 @@ Settled: harsher cards stay; the foes may be hurt. The witch-trial theme, cut ar
 - **Cole, 2026-12-22, 19:29: "Redo all suggested" = Sidestep (du_untouchable), Stand Fast (bw_stand_fast), Midwinter (bw_winter_without_end), as offered above.** The other live cards listed here (du_no_quarter, du_parry, bm_chop, bm_beak_spike, bw_cinder_wall) were not in that question.
 - bm_long_reach (Long Reach), LIVE: B+: the left crouching foe's face is level with the standing foe's hips (crude at hand size); the Billman's left arm is missing. Ask.
 - bm_guard_stance (Guard Stance), LIVE: B+: the oracle's raised arm starts in the air. bw_shed_the_rime (Icicle Fringe), LIVE: B+: the right foe stands close behind a bent foe; icicles thin. Ask.
+- bm_hewing_stroke (Hewing Stroke), LIVE: B+: dagger hand on top of the Billman's fist; cut not on the blade's path; flat-topped trees on golden grass read as savanna. Ask.
+- **Cole, 2026-12-22, 19:50: yes to bm_hewing_stroke: oaks and a church tower instead of the flat-topped trees.**

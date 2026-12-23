@@ -1,0 +1,10 @@
+'use strict';
+// Reprise (batch du-F, 2026-12-22). A long armoury gallery hung with round shields polished like mirrors. He thrusts once, high into the foe's shoulder -> every shield down the wall gives the same thrust back, foe and all, each smaller than the last.
+// Anchor: the biggest shield and the real thrust, the same picture twice. The mirrors draw the very same figures, small. Layers: wall, shields, reflections -> foe -> him, blade.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), T = require('../parts_du6'), T3 = require('../parts_du3'), { hy } = K;
+module.exports = () => { const C = hy.card('du_echo_of_steel', { land: [640, 330] }), L = [420, 40], lit = '#f4ecd8', sh = [[132, 232, 142], [392, 240, 108], [566, 245, 78], [752, 249, 54], [866, 250, 40], [950, 251, 30]], G = T.shieldGallery(C, sh);
+  const e = [712, 334], g = [850, 278], a = U.ang(g, e), Lb = Math.hypot(e[0] - g[0], e[1] - g[1]) + 6;
+  const scene = i => { const M = Y.foe(C, [[634, 596], [632, 512], [640, 420], [658, 326], [668, 270]], 0.9, 1, { L, lit, eyes: 'wide', seed: 5, head: -12, rimW: i === undefined ? 4 : 6, glow: 0.16, shadow: i === undefined }); M.axe([632, 352], [566, 430], [508, 500], 168, 96, 58, -1, 80);
+    const o = { at: [988, 372], scale: 0.9, mirror: true, hide: ['rapier', 'dagger'] }; if (i === undefined) U.feetShadow(C, [880, 1078], 596, 1); const R = U.fit(C, 'duelist', { torso: 26, head: -6, cape: 56, sash: 44 }, o, { n: g, f: [1098, 340], feet: { n: [872, 566], f: [1086, 570] }, heel: { f: 24 } });
+    K.lit(C, () => R.draw(), { dx: -5, dy: 5, rim: lit }); T.steel(C, g, a, Lb, { w: i === undefined ? 10 : 15, k: 1.25, wet: i === undefined ? [0.8, 1] : null }); R.top(['hand_n']); if (i === undefined) { T3.thinRun(C, [[e[0] - 2, e[1] + 4], [e[0] - 6, e[1] + 60], [e[0] - 3, e[1] + 110]], 6, 4); T3.thinRun(C, [[e[0] - 12, e[1] + 6], [e[0] - 18, e[1] + 36], [e[0] - 16, e[1] + 62]], 4.5, 7); } };
+  sh.forEach((_, i) => { if (i < 5) G.mirror(i, scene, [790, 330], 0.0029); }); scene(); return C.svg(); };

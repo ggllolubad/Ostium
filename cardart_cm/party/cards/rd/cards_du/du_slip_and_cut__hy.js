@@ -10,10 +10,10 @@ module.exports = () => {
   T.spearTip(C, S(-260), tip, 17, { L: 104, sh: 8 }); M.grip(S(-118), a0);
   M.arm([940, 252], [812, 268], S(0), null); M.grip(S(0), a0); T.clods(C, [609, 580], 0.9);
   U.feetShadow(C, [430, 552], 590, 0.9);
-  const g = [614, 296], w = [745, 211], a = Math.atan2(w[1] - g[1], w[0] - g[0]) / U.D2, q = d => [w[0] + Math.cos(a * U.D2) * d, w[1] + Math.sin(a * U.D2) * d], o = { at: [524, 346], scale: 0.84, hide: ['rapier', 'dagger'] };
+  const g = [620, 264], w = [745, 211], a = Math.atan2(w[1] - g[1], w[0] - g[0]) / U.D2, q = d => [w[0] + Math.cos(a * U.D2) * d, w[1] + Math.sin(a * U.D2) * d], o = { at: [524, 346], scale: 0.84, hide: ['rapier', 'dagger'] };
   T.slashOn(C, q(-26), q(26), 11, [], { bow: 0 });
   const R = U.fit(C, 'duelist', { torso: -13, head: -8, cape: 40, sash: 34 }, o, { n: g, f: [390, 296], feet: { n: [548, 566], f: [414, 562] } }); K.lit(C, () => R.draw(), { dx: 5, dy: 6, rim: '#ffeab4' }); T.dag(C, [394, 284], 122, 0.95, { L: 170, q: 40 }); R.top(['hand_f']);
-  U.rapier(C, g, a, 214, { k: 1.45, wet: [0.62, 1] }); R.top(['hand_n']);
+  U.rapier(C, g, a, 184, { k: 1.45 }); T.smear(C, g, a, 184, 1.45, 0.5); R.top(['hand_n']);
   T3.thinRun(C, [[736, 228], [738, 250], [734, 272], [737, 296]], 7); T3.thinRun(C, [[752, 222], [755, 240], [753, 254]], 5); C.raw('<path d="M738,312q6,9 0,16q-6,-7 0,-16Z" fill="#b81812" stroke="#2a0202" stroke-width="2"/>');
   return C.svg();
 };

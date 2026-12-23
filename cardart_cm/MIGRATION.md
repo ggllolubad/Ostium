@@ -14,6 +14,20 @@
 > - Anything else that seems doubtful (gas, executions, witch-hunt themes): draw it as the card asks and mention it to him. Never restage a passed card without asking.
 > - Not affected: crude shapes, real hate symbols, and all drawing-quality faults.
 
+## THE BAR (Cole, 2026-12-22, 19:47). Replaces every softer reading of "A-"
+> "I want little to no comment of criticism on any of the art in the game." A- means the only remarks left are matters of taste or finish: a hue that might differ, how one part of a garment looks, an item that may not suit this character best.
+> It does NOT allow missing limbs, "or even smaller issues than that".
+- So these are all BELOW A-, however good the rest is: a limb, joint, neck, grip or strap that does not work; a hand not really holding; a contact point hidden or unclear; a foe or prop that reads as something else, or only on close study;
+  something floating, clipped by the frame or merged; a wrong scale or depth; an effect without its cause; a name that needs its text to be understood.
+- "A- (just)" does not exist. If the weakest point is one of those, the card goes back.
+- **Permission:** graphical and quality faults may be redrawn on ANY card, live or not, without asking. Only redraws for IMAGERY concerns (how a picture might be taken) need his yes.
+
+## THE PLAN (agreed with Cole, 2026-12-22, 19:51: "I trust your judgment in how to progress with finishing and assessing all of the cards")
+1. Bulwark refresh: all 53 graded again at THE BAR by a fresh reviewer; repair, push together. If more than about half need real repairs, tell Cole that number before going on.
+2. Draw the 389 never-redrawn (Duelist 54, Hexweaver 51, Vessel 85+, World 60+, Elementalist 40, Oracle 30, shared and the rest) at THE BAR; the reviewer works through the 668 redone cards alongside -> sheets/audit_bar.tsv (id, class, faults).
+3. Serious faults (missing limb, broken neck) are fixed as they turn up and ship with the next group; imagery concerns go to Cole first.
+4. Repair the rest from the list; last look across all 1,057.
+
 ## 0000. Where it stands
 - **2026-12-22, 19:45: THE BULWARK IS FINISHED.** All 51 live (13efd2eb), every one A- or better from the blind reviewer, with Stand Fast and Midwinter repainted on Cole's yes ("Redo all suggested").
 - **NOW: the Duelist's 54.** Pictures decided in sheets/du_pictures.md, brief in sheets/brief_du.md. Four builders, 8 cards each, each with its own parts file (parts_du5 to parts_du8). du_untouchable (Sidestep) is redone in the same batch (Cole's yes).

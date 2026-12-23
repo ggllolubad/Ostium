@@ -9,7 +9,7 @@ module.exports = () => {
   const R = U.fit(C, 'duelist', { torso: -4, head: 2, cape: 16, sash: 10 }, o, { n: gn, f: gf, feet: { n: [640, 562], f: [894, 562] } });
   T.dag(C, [711, 225], 203, 1.05, { L: 206, q: 48 }); K.lit(C, () => R.draw(), { dx: 5, dy: 7, rim: '#fff0cc' });
   U.rapier(C, [668, 295], 186, 330, { k: 1.5, up: 1 }); R.top(['hand_n']);
-  T.spearTip(C, [-60, 84], [214, 146], 17); W.sword(C, [-120, 352], [214, 330], { w: 12 }); W.battleAxe(C, [-90, 560], [128, 474], { sd: 1, W: 76 });
+  T.spearTip(C, [-60, 84], [214, 146], 17); W.sword(C, [-120, 352], [214, 330], { w: 12 }); PV.sleeve(C, [-90, 640], [-30, 588], [58, 540], 1.05, { col: '#0f0a09', rim: '#e0b890', op: 0.9, hand: null }); W.battleAxe(C, [30, 574], [128, 456], { sd: 1, W: 74 }); PV.gripFist(C, [62, 536], [0.64, -0.77], 1.05, { col: '#0f0a09', rim: '#e0b890', op: 0.9 });
   F.shaft(0.22);
   return C.svg();
 };

@@ -1,0 +1,10 @@
+du_close_the_measure
+du_killing_thrust
+du_sweep
+du_two_step
+du_first_touch
+du_sighting_cut
+du_en_garde
+du_slip_and_cut
+du_lunge
+du_second_blade
