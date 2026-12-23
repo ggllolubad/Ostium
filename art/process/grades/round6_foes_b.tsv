@@ -1,0 +1,114 @@
+figure	world	grade	form	material	construction	detail	character	finish	cap	grade_once_faults_are_fixed	redraw_list	faults_and_cure(thousandths_of_the_figure)	wrong_in_game_poses	earlier_grade
+the_swollen	barrow	B+	0	+1	-1	+2	+2	0		A-	near sleeve, near wrist	1 Near forearm stops at a ragged edge below the cuff and the hand starts beside it (900,500 of 1000): one wrist that turns, joined to the hand. 2 Sleeve is a pale sack from neck to elbow (760,280): show where the shoulder ends and let the cloth hang from it	guard, protect: the paddle stands behind the head with no hand on it	B+
+simmering_matron	baths	B+	0	+1	0	+2	+2	0		A-	head and neck, arms, breast in the steam	1 Side-view head is stuck on a front-view chest and is a fifth too large, its left edge is a loose thin line of veil (440,260 of 1000): turn the shoulders with it, give the veil a fold and thickness. 2 Upper arms are sausages with rings, no elbow (170,560; 860,560). 3 Breast is white plates with hard edges, not steam (480,520)		A-
+ship_breaker	coast	B+	+1	+1	-1	+2	+2	0		A-	near sleeve, hand on the rib	1 Near sleeve is an upright egg with a high light on top, no shoulder or elbow in it (600,320 of 1000): slope it to the elbow, folds at the inner bend. 2 Near hand lies open in front of the ship's rib with all fingers up and holds nothing (430,410): fingers over the timber, thumb under it		B+
+galley_cook	fleet	B+	0	+1	0	+2	+2	0		A-	shoulders, sunk head	1 Both shoulders are boulders higher than his mouth, the head is sunk between them with no neck (640,260 of 1000): lower them by a head's half, slope them to the neck. 2 Near sleeve is one egg from shoulder to elbow and the forearm a peg in its side (780,400): bend and folds	heavy, strike, sweep: icicles under the kettle go through the floor	B
+powder_monkey	fleet	B+	0	+1	0	+1	+2	0		A-	near sleeve, face, hands	1 Near sleeve is a round-topped bag that drops straight from the neck (460,370 of 1000): shoulder under it, elbow behind, folds between. 2 Face is a clean mask with one huge round eye and no bone in the cheek (130,150): sink the eye under a brow, dirt and powder on the skin. 3 Two hands on the keg are one pale and one dark lump touching: dark gap	strike, heavy, sweep: only leans, the keg never leaves the chest	B
+rime_gulls	fleet	B+	0	0	0	+2	+1	+1		A-	wing feathers, wing joint, four alike	1 Wing feathers are round-ended bars laid side by side like fingers (all wings): narrow overlapping flight feathers, tips worn and bent, coverts as soft clumps. 2 Wings have no bent wrist and join the back as a stuck-on fan (180,330). 3 Bodies are one smooth drawing four times: ruffle, scar, ice on one breast	death: heap ends above the floor line, wings still spread	B+
+ships_surgeon	fleet	B+	0	+1	0	+2	+2	0		A-	near shoulder, neck, open hand	1 Near shoulder and upper arm are one swollen dark balloon as big as his chest (700,330 of 1000): cut it by a third, set the shoulder at the collar, folds running from armpit to elbow. 2 Head sits on a thin collar in front of that ball with no neck muscle behind it	icicles turn with the arm and blade and point sideways or up	B+
+struck_shepherd	hive	B+	+1	+1	-1	+2	+2	0		A-	both hands on the crook	1 Fingers of both hands hang straight down in front of the shaft like rakes, they do not close and no thumb shows (300,430; 200,400 of 1000): fingers bend back under the wood, thumb over the top. Better than before (the far hand now has a job), same fault	poses not judged (still in repair)	B+
+tithe_reeve	mire	B+	0	+1	0	+2	+2	0		A-	near sleeve, goitre	1 Near sleeve is a plain brown shell from shoulder to belt with three star creases and no elbow (650,430 of 1000): bend it at the elbow, pull folds to the inner bend, wear at the elbow. 2 The green swelling is a smooth ball under the chin: skin should stretch from the jaw into it	heavy, strike: eels and pole end leave the picture, fine; the eels keep their row like a comb	A-
+jotun_thane	rime	B+	+1	+1	-1	+2	+2	+1		A-	near forearm and fist, near elbow	1 Near forearm is a brown boulder and the fist on the club melts into it, both one dark (560,590 of 1000): a wrist, a lighter edge round the fist, four clear fingers over the haft. 2 Upper arm goes into the back with no edge: draw the elbow	strike, sweep, heavy: arm is a stump half as long as the far one	B+
+mead_bearer	rime	B+	0	+1	-1	+2	+2	0		A-	both hands on the horn	1 Near fist hangs in front of the horn and does not hold it (580,540 of 1000): palm under the horn, fingers coming up over it. 2 Far hand is four loose finger ends under the horn and a thumb without a palm (240,480): show the back of the hand joining them	attacks: only leans, the mead is never thrown	B
+riven_jarl	rime	B+	+1	+1	-1	+2	+2	+1		A-	near arm, near thigh	1 Near forearm grows out of a bare round ball that hangs free of the fur cloak (870,440 of 1000): show the upper arm coming out from under the fur, a bent elbow, the ball gone. 2 Near fist only lies on the chair arm as a pale lump (690,560): fingers closed round its end. 3 Near thigh is lost under the mail hem: show the knee pushing the mail forward	heavy, strike, sweep: axe head stays up behind the grip, the butt end goes to the party	A-
+barrow_mason	barrow	A-	+1	+1	+1	+2	+2	0		A-	snow on the hod	Snow line left of the top slab runs out into the air (300,60 of 1000)		B+
+barrow_thane	barrow	A-	+1	+1	+1	+2	+2	+1		A-	hand on the belt	Hand on the belt is a flat glove		B+
+dead_cart	barrow	A-	+1	+1	+1	+2	+2	+1		A-	bundles	Bundles in the middle lie too level		A-
+gravedigger	barrow	A-	+1	+1	+1	+2	+2	0		A-	fingers	Fingers are eight equal bars	heavy, strike, sweep: near hand opens flat on the shovel; front foot stands in the air above its heap	A-
+pest_house_watchman	barrow	A-	+1	+1	+1	+2	+2	+1		A-	hands	Hands are a third too large		A-
+rat_king	barrow	A-	+1	+1	+1	+2	+2	+1		A-	rats at the back	Rats at the back are three drawings	death: a flat black half-disc stands up behind the heap	A-
+rot_witch	barrow	A-	+1	+1	+1	+2	+2	+1		A-	bowl hand	Lower hand is a green claw beside the bowl	death: stands	B+
+boiled_brute	baths	A-	+1	+1	+1	+2	+2	0		A-	far hand	Far hand lies on the belly like a glove	strike, sweep: arm covers the face	A-
+great_copper	baths	A-	+1	+1	+1	+2	+2	+1		A-	stokers' heads, shadow	Three stokers share one bald head; a grey shadow strip hangs below the brick foot (560,985 of 1000)	only stretches: no steam or lid in the blow	A-
+hypocaust_stoker	baths	A-	+1	+1	+1	+2	+2	0		A-	peeled back	Peeled back looks tiled	death: stays crouched	A-
+invalid_countess	baths	A-	+1	+1	+1	+2	+2	0		A-	bearers	Bearers are half her size		A-
+kettle_crab	baths	A-	+1	+1	+1	+2	+1	+1		A-	legs	Back legs are one segment repeated	death: legs go flat but the shell stays up on them	A-
+lapdog	baths	A-	+1	+1	+1	+2	+2	0		A-	eye	Eye still stares from a white ring		A-
+physic_of_the_waters	baths	A-	+1	+1	0	+2	+2	0		A-	raised forearm	Raised forearm is a straight pipe		A-
+pump_mule	baths	A-	+1	+1	+1	+2	+2	0		A-	bare belly	Shaved belly is a clean pink plate with a hard edge	guard, death: broken pole stands up in the air behind; it should drag	A-
+scalded_attendant	baths	A-	+1	+1	+1	+1	+2	0		A-	near leg	Shins are plain		A-
+steam_nymph	baths	A-	+1	+1	0	+2	+2	0		A-	waist	Steam skirt starts from the cloth in even strips	protect: arm crosses the face	A-
+strigil_master	baths	A-	+1	+1	+1	+2	+2	+1		A-	grip	Two hands' peeled skin tangles under the grip		A-
+votive_pilgrim	baths	A-	+1	+1	+1	+2	+2	0		A-	swollen leg	Swollen leg leaves the skirt without a knee		B+
+cragsman	coast	A-	+1	+1	0	+2	+2	0		A-	hand on the rope	Hand and rope touch at one point only	death: the rope ends in the air behind him, joined to neither belt nor hand; death, heavy: the hand closes on nothing beside it	A-
+drowned_bosun	coast	A-	+1	+1	+1	+2	+2	+1		A-	near sleeve	Shoulder of the near sleeve is still high		A-
+gibbeted_wrecker	coast	A-	+1	+1	+1	+2	+2	+1		A-	sign	Letters on the sign are nonsense strokes		A-
+lantern_cow	coast	A-	+1	+1	+1	+2	+2	+1		A-	bell	Bell sits against the leg	death: stands, does not fall	A-
+last_prize	coast	A-	+1	+1	+1	+2	+2	+1		A-	crew	Crew is as dark as the deck		A-
+strand_wife	coast	A-	+1	+1	+1	+2	+2	+1		A-	near sleeve	Sleeve is lost in the coat		B+
+wind_seller	coast	A-	+1	+1	+1	+2	+2	+1		A-	hands	Lower hand and rope melt into one grey		B+
+wrecker	coast	A-	+1	+1	+1	+2	+2	+1		A-	far arm	Far fist starts behind the head without an arm		A-
+anchor_brute	drowned	A-	+1	+1	+1	+2	+2	0		A-	near arm	Arm is long and smooth	death: anchor goes through the floor; heavy: knuckles go through it too	new
+capstan_gang	fleet	A-	+1	+1	+1	+2	+2	+1		A-	backs	Three backs share one fold pattern	attacks: nobody lets go or strikes	A-
+deck_hand	fleet	A-	+1	+1	+1	+2	+2	0		A-	open mouth	Open mouth is still very dark	icicles on blade and sleeve turn with the arm and stand up	B+
+fleet_marine	fleet	A-	+1	+1	+1	+2	+2	+1		A-	near shoulder	Near shoulder is still a round pad		A-
+frost_selkie	fleet	A-	+1	+1	+1	+2	+2	+1		A-	fist at the collar	Fist at the collar is a pale mitten		B
+frozen_whaler	fleet	A-	+1	+1	+1	+2	+2	0		A-	beard	Beard is a striped tube	icicles turn with the sleeve; line's end goes through the floor in strike, heavy	B+
+ice_edge_orca	fleet	A-	+1	+1	+1	+2	+2	+1		A-	teeth	Teeth are one peg in a row		A-
+ice_eel	fleet	A-	+1	+1	+1	+2	+2	+1		A-	white shine	Shine is four plain white dashes	heavy, death: jaw opens past a right angle	A-
+icewed_captain	fleet	A-	+1	+1	+1	+2	+2	+1		A-	veil	Ice veil is one stripe pattern	heavy, strike: far hand leaves the wheel, sword fist sits on it	D
+leviathan_ice	fleet	A-	+1	+1	+1	+2	+2	+1		A-	ice blocks	Ice blocks along the foot are one drawing	death: hardly sinks	A-
+sailmaker	fleet	A-	+1	+1	+1	+2	+2	0		A-	weight	Body in the sack lies level like a log	icicles turn with the load	B+
+sea_lice	fleet	A-	+1	+1	+1	+2	+2	+1		A-	lice	Large lice are two drawings		A-
+the_broadside	fleet	A-	+1	+1	+1	+2	+2	+1		A-	dark right half	Middle and right gun ports sink into one black	death: ship does not sink or list	A-
+the_shrouds	fleet	A-	+1	+1	+1	+2	+2	+1		A-	ice blocks	Ice blocks at the foot are one stone repeated		A-
+walrus_brute	fleet	A-	+1	+1	+1	+2	+2	+1		A-	far flipper	Far flipper is flat	death: the neck tears open behind the head, a notch of backdrop shows; attacks hardly move	A-
+white_bear	fleet	A-	+1	+1	+1	+2	+2	+1		A-	near hind leg	Hind leg is a column without a hock	death: stands, does not fall	A-
+anvil_titan	foundry	A-	+1	+1	+1	+2	+2	+1		A-	visor	Fingers on the anvil are one block	strike, heavy, sweep: hammer goes back and down behind him and never comes forward; death: does not fall, hammer still held high	A-
+arc_smith	foundry	A-	+1	+1	+1	+2	+2	0		A-	neck	Neck is a flat fan of lines	heavy: hammer head points back at himself	A-
+automaton_tender	foundry	A-	+1	+1	+1	+2	+2	+1		A-	skirt	Skirt is clean	strike, sweep: rammer head goes through the kettle	A-
+bellows_imp	foundry	A-	+1	+1	+1	+2	+2	+1		A-	wing joints	Ball joints on the wing bones	death: stays in the air	A-
+bronze_automaton	foundry	A-	+1	+1	+1	+2	+2	+1		A-	head	Raised arm hides the mouth		A-
+coke_heaver	foundry	A-	+1	+1	+1	+2	+2	+1		A-	basket	Basket weave is one row repeated	strike, heavy: near hand lets go of the shovel	A-
+crucible	foundry	A-	+1	+1	+1	+2	+2	+1		A-	hanging men	Men on the bar hang alike		A-
+cyclops_smith	foundry	A-	+1	+1	+1	+2	+2	0		A-	back	Back is one large plain plane		A-
+dray_horse	foundry	A-	+1	+1	+1	+2	+2	+1		A-	forelegs	Forelegs share one bend		A-
+guild_warden	foundry	A-	+1	+1	+1	+2	+2	+1		A-	tights	Legs are thin and plain	death, guard: the staff's foot goes through the floor; heavy: staff lies across the face	A-
+hearth_cat	foundry	A-	+1	+1	+1	+2	+2	+1		A-	fur	Fur on the legs stands like the fur on the back		A-
+mould_sitter	foundry	A-	+1	+1	+1	+2	+2	+1		A-	clay plates	Clay plates are one size		A-
+nail_wife	foundry	A-	+1	+1	+1	+2	+2	0		A-	neck	Neck is a post		A-
+slag_slave	foundry	A-	+1	+1	+1	+2	+2	0		A-	cage	Face is hard to find behind the bars	strike, heavy, sweep, death: end of the wrist chain goes through the floor	A-
+storm_catcher	foundry	A-	+1	+1	+1	+2	+2	+1		A-	feet	Shoes hide in the plate's edge		A-
+talos_sentinel	foundry	A-	+1	+1	+1	+2	+2	+1		A-	spear hand	Spear passes in front of the fingers' tips	guard, strike: the glowing hole jumps from arm to ribs	A-
+wire_drawer	foundry	A-	+1	+1	+1	+2	+2	0		A-	far arm	Gauntlet near the chest hides the far arm		A-
+antlered_mother	garden	A-	+1	+1	+1	+2	+2	+1		A-	branches	Branches in front and behind have one thickness		A-
+beekeeper	garden	A-	+1	+1	+1	+2	+2	+1		A-	veil	Veil reads as a fencing mask at first. Shoulder, far elbow, skep and smoke are cured		A-
+hive_queen	hive	A-	+1	+1	+1	+2	+2	+1		A-	head	Upside-down head is hard to find at play size	poses not judged (still in repair)	A-
+fen_lurker	mire	A-	+1	+1	+1	+2	+2	+1		A-	foot	Foot sits beside the body, not under it	death: only opens the mouth	A-
+frog_catcher	mire	A-	+1	+1	+1	+2	+2	0		A-	eye	Eye is a white bead		A-
+lantern_gnats	mire	A-	+1	+1	+1	+2	+2	+1		A-	gnats	Small gnats are one drawing		A-
+leech_barber	mire	A-	+1	+1	+1	+2	+2	0		A-	leeches	Leeches hang like a row of cartridges		A-
+stilt_fowler	mire	A-	+1	+1	+1	+2	+2	+1		A-	net	Net is lost against the hair		A-
+stilt_hall	mire	A-	+1	+1	+1	+2	+2	+1		A-	legs	Legs are one post with fungi		A-
+burning_lung	pits	A-	+1	+1	+1	+2	+2	+1		A-	throat	Shine on the throat is a plain white stripe		A-
+fuse_imp	pits	A-	+1	+1	+1	+2	+2	+1		A-	flame	Flame has a hard cut foot		A-
+gas_burner	pits	A-	+1	+1	+1	+2	+2	0		A-	knee pad	Knee pad is a plain disc		A-
+gas_miner	pits	A-	+1	+1	+1	+2	+2	0		A-	hand on the lung	Fingers on the lung are five bars		A-
+lamp_room_girl	pits	A-	+1	+1	+1	+2	+2	0		A-	sleeves	Near upper sleeve is a plain tube	heavy, sweep: lamps on the back end swing out like a stiff comb	A-
+owner	pits	A-	+1	+1	+1	+2	+2	+1		A-	far arm	Too many cracks of one size	sweep: lantern hand is laid on his own belly, no blow	A-
+pit_boy	pits	A-	+1	+1	+1	+2	+2	0		A-	sack	Lumps in the sack are ovals	strike, heavy: only leans	A-
+powder_ogre	pits	A-	+1	+1	+1	+2	+2	0		A-	navel fist	Fist under the keg is lost against the belly	strike, heavy, sweep: only leans	A-
+tub_hurrier	pits	A-	+1	+1	+1	+2	+2	0		A-	arms	Both arms cross in one skin tone		A-
+censer_deacon	pyre	A-	+1	+1	0	+2	+2	+1		A-	bowl hand	Forearm now leaves its sleeve. Bowl hand is still thin and dark	strike, heavy, sweep: feet vanish and the hem hangs clear of the floor	B+
+cinder_hound	pyre	A-	+1	+1	+1	+2	+2	0		A-	legs	Legs smooth under a shaggy back; the loose chip at the hock is cured		A-
+faggot_bearer	pyre	A-	+1	+1	0	+2	+2	+1		A-	knee hole	Load now hangs on straps and both hands pull. The hole in the legging reads as an eye		B+
+firstbreaker	rime	A-	+1	+1	+1	+2	+2	+1		A-	near sleeve	Near sleeve is flat grey planes		B+
+fissure_worm	rime	A-	+1	+1	+1	+2	+2	+1		A-	white line in the mouth	One ruled white line crosses the whole mouth: a scratch, not spit: bend it, break it, thicken the drop		A-
+glacier_wolverine	rime	A-	+1	+1	+1	+2	+2	+1		A-	white half	White back is one stroke all over	death: stands, does not fall	A-
+musk_ox	rime	A-	+1	+1	+1	+2	+2	+1		A-	locks	Locks hang like planks along the belly	death: does not fall	A-
+ore_hauler	rime	A-	+1	+1	+1	+2	+2	+1		A-	far fist	Far fist shows under the chest and belongs to nobody at first look	attacks hardly move	B+
+pit_adder	rime	A-	+1	+1	+1	+2	+2	0		A-	coil	Pale coil in the middle ends without going under the next	attacks: head moves a hand's breadth, no lunge	B+
+skald	rime	A-	+1	+1	+1	+2	+2	0		A-	hand on the lyre	Far fingers lie on the strings like four bars	strike, heavy: open arm only, no blow or sound to see	B+
+sleeper_under_the_hold	rime	A-	+1	+1	+1	+2	+2	+1		A-	far leg	Near shin runs straight into the ice		B+
+cold_star	silence	A-	+1	+1	0	+2	+2	+1		A-	pupil	Lids, lashes and broken rim are cured. Pupil is still a square black box: round its corners into the lid	poses not judged (still in repair)	B
+frozen_saint	silence	A-	+1	+1	+1	+2	+2	+1		A-	wrist	Two hands read in the ice. Wrist meets the block a little abruptly	poses not judged (still in repair)	B+
+lemming_drift	silence	A-	+1	+1	+1	+2	+2	0		A-	holes	Animals and cut bodies read now. Round hole is drawn with a compass	poses not judged (still in repair)	B+
+silent_singers	silence	A-	+1	+1	0	+2	+2	0		A-	breath	Mouths and hands read now. Black breath is a blot between them	poses not judged (still in repair)	B+
+snow_house_builder	silence	A-	+1	+1	+1	+1	+2	0		A-	hole in the sleeve	Shoulder, mitts and mouth are cured. Round holes in block and sleeve read as shots	poses not judged (still in repair)	B+
+porter_of_heaven	sky	A-	+1	+1	0	+2	+2	+1		A-	key rings	Near arm now joins. The two key rings still hide the gate hand		B+
+putto	sky	A-	+1	+1	0	+2	+2	0		A-	chest	Chest breaks into too many small gold chips to read		A-
+skywreck_knight	sky	A-	+1	+1	0	+2	+2	0		A-	helmet, far hand	Hand on the grip now reads. Helmet still a little large; far hand hangs with nothing to do		B+
+aurora_moth	spire	A-	+1	+1	+1	+1	+2	+1		A-	far wing	Lower far wing is a plain paddle	poses not judged (still in repair)	A-
+college_tortoise	spire	A-	+1	+1	+1	+2	+2	+1		A-	leg scales	Leg scales are one size	poses not judged (still in repair)	B+
+frozen_halberdier	spire	A-	+1	+1	+1	+2	+2	0		A-	far fist	Sleeve bends now. Far fist is a plain knot	poses not judged (still in repair)	B+
+great_refractor	spire	A-	+1	+1	+1	+2	+2	+1		A-	observer	Observer is thin beside the tube	poses not judged (still in repair)	A-
