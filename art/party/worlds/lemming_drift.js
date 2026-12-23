@@ -13,7 +13,7 @@ const GY = 786;
 function lemmingDrift() {
   const f = new Fig(Q.base(1241, 820, { inkW: 1.6, inkHeavy: 3.4, wobble: 1.2 })), R = rng(77);   // R: where and how they run; f.r: how they are drawn
   const H = [[[596, 646], 43], [[398, 506], 52]];
-  f.joint('heap', [370, 730]); f.floorY = GY - 1;
+  f.joint('heap', [370, 784]); f.floorY = GY - 1;
   const TOP = [[60, 772], [112, 722], [176, 676], [246, 628], [318, 574], [386, 522], [452, 484], [520, 470], [590, 482], [648, 522], [690, 590], [716, 672], [730, 744], [728, 782]], UN = [...TOP, [560, 786], [380, 786], [200, 786], [80, 785]];
   const DUSK = ['#eceae6', '#bdbbb9', '#8b8c92', '#5a5d69', '#31343f'], RIME = ['#ffffff', '#e2e9ee', '#b3bfc9', '#78869a', '#3d485b'];
   const deep = (t, k) => t.map(c => mix(c, '#171b25', k));

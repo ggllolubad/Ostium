@@ -1,0 +1,34 @@
+{
+ "base": "foe_mass_rooted",
+ "death": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.2,
+    "e": "snap",
+    "off": [
+     0,
+     -6
+    ],
+    "sq": 1.05,
+    "g": {
+     "spread": 6
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "in",
+    "off": [
+     0,
+     0
+    ],
+    "sq": 0.7,
+    "g": {
+     "spread": 14
+    }
+   }
+  ],
+  "hold": true,
+  "still": 1.0
+ }
+}

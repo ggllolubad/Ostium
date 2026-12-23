@@ -31,6 +31,8 @@ function starlessEye() {
   strap([[296, 456], [262, 462], [224, 472], [190, 486]], 20, NV, { h: 1 });
   const m1 = strap([[352, 410], [304, 420], [258, 434], [222, 446]], 21, MU), m2 = strap([[350, 502], [306, 500], [262, 498], [218, 514]], 25, MU); ices(f, [[236, 540], [300, 546]], 4, 14, 46, 8);
 
+  // ---- the socket's lining, torn out with it: dark and wet behind the globe, so that when the lids fly open there is flesh behind them, not the room
+  { const o = [[290, 372], [306, 334], [352, 304], [412, 296], [464, 308], [506, 338], [530, 376], [526, 400], [500, 420], [500, 480], [526, 500], [512, 540], [478, 572], [430, 592], [374, 594], [326, 580], [298, 552], [290, 510], [296, 440]], L = solid(f, [egg([390, 446], 158, 172, 0, 60), ...Q.folds([[[[290, 330], [390, 300], [490, 330]], 5, 1], [[[300, 566], [390, 592], [490, 556]], 5, 1]], f.L)], MU.map(c => mix(c, '#14161d', 0.42)), { step: 2.6, pen: 1, soft: 10, hatch: 7, within: [o], th: [0.95, 0.8, 0.5, 0.18] }); clipDraw(f, L.d, () => { for (let i = 0; i < 60; i++) { const a = i / 60 * 6.283, d = [Math.cos(a), Math.sin(a)]; f.stroke([add([390, 446], mul(d, 122)), add([390, 446], mul(d, 142)), add([390, 446], mul(d, 164))], rnd(f, 1.6, 3.4), i % 3 ? MU[4] : MU[1], { op: 0.6 }); } }); }
   // ---- the globe
   const M = [egg(C, R, R * 0.985, 0, R * 0.96), egg([470, 446], 54, 72, 0.02, 90)];
   const I = solid(f, M, WH, { step: 2.6, pen: 1.15, soft: 16, hatch: 0, noise: 0.03, th: [0.82, 0.52, 0.22, 0.0], cast: true, grit: 0.1 });
