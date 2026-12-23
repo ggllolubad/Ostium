@@ -3,10 +3,11 @@
 // from it across the gallery to the second, and from that to a third far down the rails. The first bends back with its hands up, the second has a pick, the third runs.
 // Anchor: the stroke. Layers, far to near: gallery -> third foe -> leap -> second foe -> leap -> first foe -> leap -> him, flints, fists.
 const X = require('../parts_el13'), { K, A, PV, M, E, E9, hy, foe10 } = X;
+const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 module.exports = (course = 'fire') => {
   const C = hy.card('el_chain_of_ink', { land: [430, 300], course }), [c0, c1, c2, cl] = M.CC[course], c = E.mineGallery(C, {}), S = [556, 262], at = (x, z) => ({ p: c.P(x, 0, z), k: c.s(z) * 1.8 / 490 });
   const o = { L: S, lit: cl, eyes: 'wide', glow: 0.34 }, leap = (q, w, sd) => { if (course === 'fire') { const n = q.length, d = q.map((p, i) => { const a = q[Math.max(0, i - 1)], b = q[Math.min(n - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; }), k = i => w * (0.4 + 0.75 * Math.sin(Math.PI * (0.12 + 0.8 * i / (n - 1)))); X.dimmed(0.6, () => X.fire10(C, q.map((p, i) => [p[0] - d[i][0] * k(i), p[1] - d[i][1] * k(i)]), q.map((p, i) => [p[0] + d[i][0] * k(i), p[1] + d[i][1] * k(i)]), { seed: sd, lick: 50, n: 4 })); } else if (course === 'frost') X.iceRush(C, q[0], q[q.length - 1], w * 0.5, w * 0.9, 30, { z: 1.0, seed: sd, haze: 0.5 }); else X.stream10(C, course, q, w * (course === 'void' ? 1.2 : 1), { seed: sd, w0: 0.6, end: 0.9, drops: 12 }); };
-  const on = (F, h, r, sd) => { F.solid(() => X.take10(C, course, F, [h[0], h[1] + 92 * F.k], 54 * F.k + 6, { seed: sd })); };
+  const on = (F, h, r, sd) => { F.solid(() => T18(C, course, F, h, 64 * F.k + 6, () => X.take10(C, course, F, [h[0], h[1] + 92 * F.k], 54 * F.k + 6, { seed: sd }), { bolt: sd === 5, drift: 0.22, seed: sd, burn: sd === 5 ? 2 : 1 })); };
   const hit = (F, h, sd, dir) => { F.solid(() => X.hit10(C, course, h, 64 * F.k + 6, { dir, seed: sd, avoid: F.keep(46 * F.k) })); F.eyes(); };
   // third, far down the rails, running
   const F3 = foe10(C, null, [], { ...o, ...at(-1.4, 5.2), face: -1, head: 10, seed: 3, bend: [16, 6, -4, -14, -20], near: { sh: [-36, -232], el: [-96, -262], wr: [-100, -346], hand: 'open' }, far: { sh: [30, -232], el: [92, -262], wr: [96, -346], hand: 'open' } }), h3 = F3.at(12.5, 0.2); on(F3, h3, 0, 3);

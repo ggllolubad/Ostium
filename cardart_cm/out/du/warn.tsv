@@ -510,3 +510,8 @@ du_full_letting	anatomy: ankle_f turned -55 degrees from rest (allowed -50..50)
 du_duellists_eye	head 137,25,852,1209 not wholly in the window
 du_measure_the_neck	head 103,127,470,674 not wholly in the window
 du_measure_the_neck	forearm_n crosses the face
+du_sighting_cut	head 194,85,569,738 not wholly in the window
+du_sighting_cut	forearm_n crosses the face
+du_duellists_eye	head 137,25,852,1209 not wholly in the window
+du_sighting_cut	head 194,85,569,738 not wholly in the window
+du_sighting_cut	forearm_n crosses the face

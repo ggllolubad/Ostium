@@ -1,3 +1,27 @@
+# Review m127
+- 1: el:el_painted_sky@water
+- 2: el:el_hair_trigger@fire
+- 3: el:el_prism_lance@lightning
+- 4: el:el_flashover@lightning
+- 5: el:el_lay_the_ground@fire
+- 6: el:el_heavy_pour@void
+- 7: el:el_prism_lance@water
+- 8: el:el_hair_trigger@toxin
+- 9: el:el_flashover@fire
+- 10: el:el_sixfold_ring@void
+- 11: el:el_full_ring@water
+- 12: el:el_painted_sky@void
+- 13: el:el_grand_conjunction@void
+- 14: el:el_heavy_pour@fire
+- 15: el:el_lay_the_ground@lightning
+- 16: el:el_full_ring@lightning
+- 17: el:el_ink_dart@fire
+- 18: el:el_ink_dart@void
+- 19: el:el_spill_the_well@frost
+- 20: el:el_sixfold_ring@lightning
+- 21: el:el_grand_conjunction@water
+- 22: el:el_spill_the_well@toxin
+
 CLEAN: 1, 3, 4, 5, 6, 7, 9, 10, 11, 12, 15, 16, 17, 18, 19, 20, 22
 FIX: 2, 8, 13, 14, 21
 RESTAGE: none

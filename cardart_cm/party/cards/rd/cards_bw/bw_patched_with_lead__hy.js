@@ -2,7 +2,7 @@
 // Lead Patch (repair 2026-12-22). A roof-plumber's shop: his own dented breastplate lies propped on the bench with a gash across it; a sheet of dull lead is laid
 // over the gash and dressed down with a wooden mallet, its edges folded to the steel, nails half in; the ladle of molten lead steams beside it.
 // Anchor: the breastplate. Layers: shop -> bench -> sandbag -> breastplate, gash, lead, nails -> ladle, nails, snips -> his arms: far hand pressing the sheet, near one with the mallet.
-const K = require('../r2kit'), V = require('../parts_lvb'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), { hy, f, smooth, INK } = K, { mix, D } = W;
+const K = require('../r2kit'), V = require('../parts_lvb'), F2 = require('../parts_fix2'), F7 = require('../parts_fix7'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), { hy, f, smooth, INK } = K, { mix, D } = W;
 module.exports = () => {
   const C = hy.card('bw_patched_with_lead', { land: [540, 330] }), r = PV.rng11(5), L = [250, 140];
   W.plumberShop(C); W.leadRoll(C, [846, 322], 44, [110, -10]); W.leadRoll(C, [930, 330], 38, [100, -10]); W.leadRoll(C, [886, 262], 38, [100, -10]);
@@ -28,10 +28,10 @@ module.exports = () => {
   for (const [x, y, t] of [[250, 524, 12], [286, 512, -24], [222, 506, 40], [800, 540, 8], [842, 536, -30]]) C.raw(`<g transform="translate(${x},${y}) rotate(${t})"><path d="M0,0H30L40,1.5L30,3H0Z" fill="#8a9094" stroke="${INK}" stroke-width="3"/><path d="M-3,-6V9" stroke="${INK}" stroke-width="8"/><path d="M-3,-5V8" stroke="#a8aeb2" stroke-width="4"/></g>`);
   // his arms, from the upper left and right over the bench
   const hs = T(-64, 30), SC = 1.7, from = (sh, arm) => W.him(C, {}, { at: [sh[0] + 13 * SC, sh[1] + 211 * SC], scale: SC }, { n: arm }), R1 = from([-70, 300], { to: [hs[0] - 40, hs[1] + 4], open: true, curl: 0.35, spread: 0.3, len: 1.5, bend: 1 }), R2 = from([20, 96], { to: [440, 256], len: 1.6, bend: -1, grip: 14 });
-  R1.top('n', ['upper', 'fore', 'hand'], true);
+  V.whole(C, {}, () => F2.noFists(C, R1, () => R1.top('n', ['upper', 'fore', 'hand']), ['n'])); F7.palmOn(C, [R1.wr_n[0] - 6, R1.wr_n[1]], 4, 1.55, { flip: false });
   // mallet: a beech head, coming down on the last nail's edge of the sheet
-  const hd = [668, 318], u = [Math.cos(14 * Math.PI / 180), Math.sin(14 * Math.PI / 180)], n = [-u[1], u[0]], P = (x, y) => [hd[0] + u[0] * x + n[0] * y, hd[1] + u[1] * x + n[1] * y], mg = 'ml' + C.id_(); A.tube(C, [P(-226, 0), P(-110, 0), P(30, 0)], 11, 11, { col: '#8a6440', dark: '#2a1a0e', lite: '#ecc890', lx: -1, w: 3.6 });
+  const hd = [668, 318], u = [Math.cos(14 * Math.PI / 180), Math.sin(14 * Math.PI / 180)], n = [-u[1], u[0]], P = (x, y) => [hd[0] + u[0] * x + n[0] * y, hd[1] + u[1] * x + n[1] * y], mg = 'ml' + C.id_(); A.tube(C, [P(-292, 0), P(-110, 0), P(30, 0)], 11, 11, { col: '#8a6440', dark: '#2a1a0e', lite: '#ecc890', lx: -1, w: 3.6 });
   C.def(`<linearGradient id="${mg}" gradientUnits="userSpaceOnUse" x1="${P(-36, 0).map(f)[0]}" y1="${P(-36, 0).map(f)[1]}" x2="${P(36, 0).map(f)[0]}" y2="${P(36, 0).map(f)[1]}"><stop offset="0" stop-color="#c89a64"/><stop offset="0.4" stop-color="#9a7044"/><stop offset="1" stop-color="#4a3018"/></linearGradient>`); C.raw(`<path d="${D([P(-32, -58), P(32, -58), P(37, -51), P(39, 52), P(32, 60), P(-32, 60), P(-39, 52), P(-37, -51)])}" fill="url(#${mg})" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`); for (let i = 0; i < 12; i++) { const x = -30 + r() * 60; C.raw(`<path d="M${P(x, -50 + r() * 24).map(f)}L${P(x + 2, 12 + r() * 36).map(f)}" stroke="#2a1a0c" stroke-width="2" opacity="0.5"/>`); } C.raw(`<path d="M${P(-32, 50).map(f)}L${P(32, 50).map(f)}" stroke="#e8d0a0" stroke-width="5" opacity="0.6"/><path d="M${P(-10, -60).map(f)}L${P(10, -60).map(f)}" stroke="${INK}" stroke-width="5"/>`);
-  R2.top('n', ['upper', 'fore', 'hand'], true);
+  V.whole(C, {}, () => R2.top('n', ['upper', 'fore'])); V.top(C, R2, 'n', ['hand']);
   return C.svg();
 };

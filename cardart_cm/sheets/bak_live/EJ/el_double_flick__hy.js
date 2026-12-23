@@ -1,0 +1,27 @@
+'use strict';
+// Firesteel (repair 2026-12-21; foe, sparks and loft redrawn by EG 2026-12-23). A hayloft at dusk: the foe has come up the ladder and stands waist-deep in the hatch, both fists on the ladder -> from the hay above it he rakes a great curled firesteel down a flint ->
+// two streams of sparks fly off the stroke, one of his course, one of the next -> each comes down on a shoulder of its own and takes there; it cannot let go.
+// Anchor: the stroke; the two shoulders. Layers: loft, hay -> foe in the hatch -> ladder, fists -> hits -> hay, him -> flint, steel, fists -> sparks.
+const X = require('../parts_el13'), { K, A, PV, M, E3, E4, E9, hy, f, foe10, lerp } = X;
+module.exports = (course = 'fire') => {
+  const C = hy.card('el_double_flick', { land: [620, 300], course }), nx = M.NEXT[course], cl = M.CC[course][3], c = X.loft13(C, {}), S = [512, 258];
+  E3.hay(C, [[-30, 470], [-20, 330], [60, 270], [180, 256], [300, 300], [380, 380], [440, 470], [440, 480], [-30, 480]], { seed: 3, bright: 0.7 }); E3.hay(C, [[960, 420], [990, 340], [1060, 290], [1140, 280], [1140, 440], [960, 440]], { seed: 6, bright: 0.65, n: 260 });
+  // the foe, waist-deep in the hatch: cut by the near edge of the opening
+  const z = 2.95, hp = c.P(1.07, -0.62, z), k = c.s(z) * 2.0 / 490, near = c.P(0, 0, c.hatch[2])[1], id = 'ht' + C.id_(), cut = fn => { C.raw(`<g clip-path="url(#${id})">`); fn(); C.raw('</g>'); }; C.def(`<clipPath id="${id}"><path d="M-10,-10H1130V${near}H-10Z"/></clipPath>`);
+  const lx = [hp[0] - 96, hp[0] + 96], ly = hp[1] - 300 * k; let F; PV.halo(C, [hp[0], hp[1] - 330 * k], 280, 0.45, '#c89a68');
+  cut(() => { F = foe10(C, null, [], { p: hp, k, hd: 0.66, L: [hp[0] - 160, 200], lit: '#ffc890', glow: 0.34, face: -1, head: 8, seed: 5, bend: [0, 0, 2, 8, 12], eyes: 'wide', hem: false, shadow: false}); });
+  const o1 = F.at(21, 0.95), o2 = F.at(21, -0.95), L1 = o1[0] < o2[0] ? o1 : o2, L2 = o1[0] < o2[0] ? o2 : o1, a = [L1[0] + 6, L1[1] + 12], b = [L2[0] - 8, L2[1] + 16];
+  cut(() => F.solid(() => { X.take10(C, course, F, [a[0] + 16, a[1] + 84], 34, { seed: 5 }); X.take10(C, nx, F, [b[0] - 14, b[1] + 84], 34, { seed: 9 }); }));
+  // the ladder's head and the fist on its near rail
+  { const W = { col: '#9a7044', dark: '#2a170a', lite: '#e8bc80', w: 3.4 }; for (const x of lx) A.tube(C, [[x, ly + 8], [x, near + 6]], 21, 23, W); A.tube(C, [[lx[0] - 12, near - 34], [lx[1] + 12, near - 34]], 15, 15, { ...W, w: 3 }); for (const s of [0, 1]) { const g = [lx[s], ly + 92], d = s ? 1 : -1; cut(() => PV.sleeve(C, F.q(8 + d * 50, -278), F.q(8 + d * 142, -214), [g[0], g[1] - 2], 0.68, { col: F.col, rim: F.rim, op: 0.9, hand: null, drop: 0 })); E9.fist9(C, g, -90, 16, '#e0a868', { side: d < 0 ? 1 : -1 }); } }
+  c.face([[c.hatch[0] - 0.1, 0.02, c.hatch[2]], [c.hatch[1] + 0.1, 0.02, c.hatch[2]], [c.hatch[1] + 0.1, -0.12, c.hatch[2]], [c.hatch[0] - 0.1, -0.12, c.hatch[2]]], '#8a6440');
+  // him on the hay
+  const R = M.mage(C, { torso: 14, head: -8 }, { at: [150, 590], scale: 1.36, course, legs: null, bag: false, lit: { solid: 1, rim: cl } }, { n: { to: [S[0] - 62, S[1] - 42], grip: -56, bend: 1, len: 1.2 }, f: { to: [S[0] - 30, S[1] + 96], grip: 10, bend: 1, len: 1.2 } }); R.farArm(); R.draw({ far: false, near: false }); E3.hay(C, [[-30, 640], [-30, 500], [40, 470], [140, 486], [260, 470], [360, 512], [430, 560], [470, 640]], { seed: 9 });
+  E3.flint(C, [S[0] - 4, S[1] + 62], -70, 48, { seed: 4 }); R.top('f', ['hand']); E4.steelC(C, [S[0] - 62, S[1] - 42], [S[0] - 12, S[1] - 9], 42); R.top('n'); R.eye(); R.veins('n'); R.veins('f', nx, 0.9, 0.5);
+  // the two streams off the stroke: his own low and straight, the other high over the hood
+  const P0 = [S[0] + 8, S[1] + 6], ways = [[course, a, [[P0[0] + 60, P0[1] - 16], [(P0[0] + a[0]) / 2 + 20, P0[1] - 4], [a[0] - 24, a[1] - 26]], 5], [nx, b, [[P0[0] + 70, P0[1] - 92], [(P0[0] + b[0]) / 2, 132], [b[0] - 16, 190], [b[0] + 4, b[1] - 50]], 9]];
+  for (const [cs, q, mid, sd] of ways) { const pts = [P0, ...mid, q]; F.solid(() => { if (cs === 'fire') E9.flame9(C, pts, 13, { seed: sd, w0: 0.2, licks: 12 }); else if (cs === 'water') E9.stream9(C, pts, 11, { seed: sd }); else if (cs === 'frost') { E9.shards9(C, pts, 17, { seed: sd, n: 34 }); E9.shards9(C, pts, 9, { seed: sd + 4, n: 30 }); } else if (cs === 'toxin') X.stream10(C, cs, pts, 13, { seed: sd, w0: 0.4, end: 0.95, down: 0.5, drops: 10 }); else if (cs === 'void') E9.night9(C, pts, 13, { seed: sd, w0: 0.2 }); else E9.bolt9(C, pts, 11, { seed: sd, n: 4 }); X.hit10(C, cs, q, 42, { dir: [0.4, 1], seed: sd, avoid: F.keep(34) }); }); } F.eyes();
+  PV.halo(C, P0, 50, 1, '#ffffff'); for (let i = 0; i < 8; i++) { const t = (-80 + i * 24) * Math.PI / 180, l = 26 + (i % 3) * 14; C.raw(`<path d="${M.taper([[P0[0] + Math.cos(t) * 8, P0[1] + Math.sin(t) * 8], [P0[0] + Math.cos(t) * l, P0[1] + Math.sin(t) * l]], 5, 0.6)}" fill="#fffbe8"/>`); }
+  return C.svg();
+};
+module.exports.courses = true;

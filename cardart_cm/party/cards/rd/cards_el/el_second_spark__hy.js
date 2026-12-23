@@ -2,6 +2,7 @@
 // Lantern (EE, 2026-12-23). Inside a covered bridge by night. The oracle holds her lantern up on its bent pole, its front pane let down; he puts one burning finger to the candle's wick -> it takes the course -> what leaps out through
 // the panes bites the foe that stood in the dark end of the bridge. Layers: bridge -> oracle, pole -> lantern -> the leap -> foe -> hits -> him, his finger at the wick.
 const X = require('../parts_el11'), { E9, K, A, PV, M, E4, E5, E6, V3, hy, G, P, foe7, him7, solid, PL, SOFT } = X, Or = require('../parts_or4');
+const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 module.exports = (course = 'fire') => {
   const C = hy.card('el_second_spark', { land: [640, 240], course }), cl = M.CC[course][3], c = X.coveredBridge(C, { warm: X.mix(cl, '#ffc890', 0.5) }), z = 2.5, zo = 2.8, so = c.s(zo) * 1.8 / 600, k = c.s(z) * 1.8 / 606;
   const po = c.P(-1.78, 0, zo), pm = c.P(-0.78, 0, z), pf = c.P(1.52, 0, z), top = [578, 96];
@@ -14,7 +15,7 @@ module.exports = (course = 'fire') => {
   if (w) E9.flux(C, course, q, w, { seed: 6, w0: 0.42, end: 0.92, drops: 20 }); else if (course === 'frost') { X.iceRush(C, from, [744, 240], 22, 46, 40, { z: 1.2, seed: 6 }); X.iceRush(C, [728, 232], h0, 44, 50, 36, { z: 1.3, seed: 3 }); } else if (course === 'fire') E9.flame9(C, q, 48, { seed: 7, w0: 0.45, end: 0.75, licks: 10 }); else { M.cast(C, course, from, h0, { w: 120, sag: -20, seed: 6 }); E9.bolt9(C, q, 20, { seed: 4, n: 4 }); }
   L.front(); L.flap(); X.contact(C, pf, 0.82);
   const F = foe7(C, c, [1.52, z], { ...base, bend: [-4, 6, 22, 46, 60], dy: [0, 0, 4, 12, 18], head: -14, seed: 5 }); F.axe([66, -272], [146, -260], [176, -344], -78, 96, 60, -1, 66);
-  const h = F.at(16, 0.68); solid(C, F, () => { X.take11(C, course, F, { c: [h[0] + 22, h[1] + 96], r: 60 }, { seed: 5 }, h, 60); }); F.arm([26, -268], [-52, -290], [-66, -376], 'open'); solid(C, F, () => X.hit11(C, course, h, 60, { dir: [1, 0.3], seed: 5, avoid: F.keep(46) })); F.eyes();
+  const h = F.at(16, 0.68); solid(C, F, () => { T18(C, course, F, h, 60, () => X.take11(C, course, F, { c: [h[0] + 22, h[1] + 96], r: 60 }, { seed: 5 }, h, 60), { drift: 0.26, seed: 5 }); }); F.arm([26, -268], [-52, -290], [-66, -376], 'open'); solid(C, F, () => X.hit11(C, course, h, 60, { dir: [1, 0.3], seed: 5, avoid: F.keep(46) })); F.eyes();
   const a = -4, kh = 0.29, H0 = E4.handPoint(C, [0, 0], a, kh, { course }), wr = [L.wick[0] - 7 - H0.tip[0], L.wick[1] - H0.tip[1]];
   X.contact(C, pm, 0.8); const m = him7(C, c, [-0.78, z], { torso: 6, head: -4 }, { course, legs: { n: -66, f: 70 }, hipY: 288, lit: { dx: -6, dy: 3, rim: cl } }, (o, s) => ({ n: { to: wr, open: true, bend: 1, len: 1.12 }, f: { to: [o[0] + 74 * s, o[1] - 34 * s], grip: 40, bend: 1 } }));
   m.draw({ near: false }); m.eye(); m.top('n', ['mouth', 'fore']); E9.graded(C, () => E4.handPoint(C, wr, a, kh, { course }).draw()); m.top('n', ['sleeve']); m.veins('n'); PV.halo(C, L.wick, 26, 0.9, X.mix(cl, '#ffffff', 0.5)); if (course !== 'water' && course !== 'toxin') M.lick(C, course, [L.wick[0] + 1, L.wick[1] + 3], 34, { seed: 9 });

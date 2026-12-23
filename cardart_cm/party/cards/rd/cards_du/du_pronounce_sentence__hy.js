@@ -8,6 +8,6 @@ module.exports = () => {
   M.arm([916, 370], [990, 400], [1040, 340], 'open'); M.sword([866, 362], [786, 372], [742, 302], -132, 150, 10);
   const o = { at: [170, 430], scale: 1.05, hide: ['rapier', 'dagger'] }, g = [336, 206], R = U.fit(C, 'duelist', { torso: 14, head: 6, cape: 10, sash: 6 }, o, { n: g, f: [262, 384], feet: { n: [230, 760], f: [130, 760] } }); K.lit(C, () => R.draw(), { dx: 6, dy: 5, rim: '#fff0c4' });
   T.judgeBench(C, 420, 418);
-  PV.writ(C, g, 190, 270, { lean: -5, at: 0.12, seal: true, rows: 8 }); R.top(['hand_n']);
+  PV.writ(C, g, 190, 270, { lean: -5, at: 0.12, seal: true, rows: 8 }); C.raw('<path d="M352,300Q372,276 372,214L390,214Q392,290 366,322Z" fill="#3a240c" opacity="0.4" filter="url(#soft)"/>'); K.lit(C, () => require('../parts_du8').foreLight(C, R, 'n', ['upperarm_n', 'forearm_n', 'hand_n']), { dx: 0, dy: 0 });
   return C.svg();
 };

@@ -9,7 +9,7 @@ module.exports = () => {
   // the calm behind him: still air, a little warmer
   PV.halo(C, [300, 440], 250, 0.35, '#ffe0b0');
   const e = U.fit(C, 'hexweaver', { torso: 18, head: 12 }, { at: [372, 528], scale: 0.86, mirror: true, hide: ['pin', 'thigh_n', 'shin_n', 'foot_n', 'thigh_f', 'shin_f', 'foot_f'] }, { n: [264, 510], f: [250, 478] }); C.raw(`<ellipse cx="360" cy="586" rx="150" ry="14" fill="#1c3450" opacity="0.6" filter="url(#soft)"/>`); K.lit(C, () => e.draw());
-  const o = { at: [566, 352], scale: 0.95, feet: { n: [438, 560], f: [628, 562] } }, R = W.him(C, { torso: 20, head: 0 }, o, { n: { to: [744, 404], len: 1.4, bend: 1 }, f: { to: [738, 286], len: 1.4, bend: 1 } });
+  const o = { at: [566, 352], scale: 0.95, feet: { n: [438, 560], f: [628, 562] } }, R = W.him(C, { torso: 20, head: 0 }, o, { n: { to: [752, 404], len: 1.62, bend: 1 }, f: { to: [738, 286], len: 1.4, bend: 1 } });
   R.shadow(604); V.whole(C, {}, () => F2.noFists(C, R, () => R.draw()));
   // the door, edge on to us and turned a little: its planted foot, its strapped face to the wind
   const q = [[748, 76], [806, 92], [842, 604], [780, 612]]; W.battleDoor(C, [q[0], q[1], q[2], q[3]], { seed: 4, planks: 3, th: 16 }); OE.overEdge(C, [760, 286], 4, 0.98); OE.overEdge(C, [768, 404], 4, 1.08);

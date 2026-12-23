@@ -1,0 +1,26 @@
+'use strict';
+// Deluge (EB, repaired by ED 2026-12-23). A minster's front under a black evening sky, seen from the square. The valley between its two lead roofs is full of the course; standing on the parapet he has kicked the last board of the dam out of its grooves ->
+// all of it goes over the lip in one solid sheet -> it comes down on the foe in the square. Anchor: the gap. Layers: front -> pool -> parapet, beasts -> him, board -> sheet behind the foe -> foe -> what breaks over it.
+const P = require('../parts_el16'), { K, A, PV, M, E, E4, E5, E6, hy, f, smooth, lerp } = P;
+module.exports = (course = 'fire') => {
+  const C = hy.card('el_heavy_pour', { land: [614, 330], course }), cl = M.CC[course][3], R = P.minsterRoof(C, { walk: 268 }), { walk, gap, mid } = R;
+  R.pool(course); R.gables(); R.parapet(); R.spout(232, -1, 0.95); R.spout(940, 1, 0.95);
+  const p = [463, walk - 6], k = 0.32, m = P.him8(C, null, [], { torso: -14, head: 8 }, { p, k, course, hipY: 276, dx: 6, legs: { n: -34, f: 236, fy: 62 } }, (at, s) => ({ n: { to: [at[0] - 176 * s, at[1] - 130 * s], open: true, spread: 0.5, bend: 1 }, f: { to: [at[0] + 168 * s, at[1] - 246 * s], open: true, spread: 0.5, bend: 1, len: 1.05 } }));
+  const g = [mid + 8, 550], top = 356;
+  // it leaves the whole width of the gap, strikes his hood, parts there and comes down over both his shoulders
+  const La = [[gap[0] + 5, walk - 6], [gap[0] + 4, walk + 34], [gap[0] + 8, 372], [gap[0] - 2, 470], [gap[0] - 18, 560]], Lb = [[gap[1] - 5, walk - 6], [gap[1] - 3, walk + 34], [gap[1] - 6, 372], [gap[1] + 6, 470], [gap[1] + 24, 562]];
+  if (course !== 'lightning' && course !== 'fire' && course !== 'void') P.tops8(C, course, [[-84, 34], [-52, 44], [-18, 50], [26, 44], [58, 48], [90, 34]].map(([x, z]) => [mid + x, walk - 50 + (z % 5), z]), { seed: course === 'frost' ? 4 : 7 });
+  P.strike10(C, course, [g[0], g[1] + (course === 'fire' ? 2 : 10)], 104, { seed: 5 });
+  P.fall16(C, course, La, Lb, { seed: 6, z: 30, tongues: 10, k: 1.1 }); P.lip16(C, course, [gap[0] + 4, walk - 8], [gap[1] - 4, walk - 8]);
+  if (course === 'void') P.back16(C, { k: 0.56, q: (x, y) => [g[0] + 6 + x * 0.56, g[1] + 18 + y * 0.56] });
+  const F = P.foe10(C, null, [], { p: [g[0] + 6, g[1] + 18], k: 0.56, lit: cl, L: [mid, 200], glow: 0.4, bend: [0, -2, 0, 8, 14], dy: [0, 4, 10, 20, 26], face: -1, head: -4, eyes: 'wide', seed: 6, rimW: 3.4, near: { sh: [46, -236], el: [138, -250], wr: [160, -344], hand: 'open' }, far: { sh: [-30, -232], el: [-112, -258], wr: [-124, -350], hand: 'open' } });
+  P.hands16(F);
+  // it breaks over hood and shoulders and runs down in front
+  F.solid(() => { P.front16(C, course, F, { top: walk + 40, w: 40, s: 40, seed: 6 }); }); F.eyes();
+  for (const sd of [-1, 1]) P.run16(C, course, [g[0] + sd * 66, g[1] + 16], [g[0] + sd * 190, g[1] + 26], 42, { seed: 8 + sd });
+  // him, over the edge of the sheet; the board he has kicked out
+  m.shadow(p[0], p[1], 90); m.draw(); m.eye();
+  P.plank(C, [gap[1] - 12, walk - 92], [gap[1] + 100, walk - 38], 26, { seed: 4 });
+  return C.svg();
+};
+module.exports.courses = true;

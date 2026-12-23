@@ -1,7 +1,7 @@
 'use strict';
 // All or Nothing (bm-c, 2026-12-22). A bare hilltop, a storm coming with the light under it. He has let everything go into one swing, the whole of him turning with it -> hat, purse and flask have flown off him the other way -> the blade has gone through two foes and thrown both.
 // Anchor: the long bill at the end of its arc. Light: under the storm, left. Layers: hill -> sweep -> foes -> him bare headed, bill -> hat, purse, flask -> grass.
-const K = require('../r2kit'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), PV = require('../parts_pv'), X = require('../parts_x1'), Y = require('../parts_x2'), W = require('../parts_bw'), { hy } = K;
+const K = require('../r2kit'), LV = require('../parts_lvm'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), PV = require('../parts_pv'), X = require('../parts_x1'), Y = require('../parts_x2'), W = require('../parts_bw'), { hy } = K;
 module.exports = () => { const C = hy.card('bm_all_or_nothing', { land: [420, 240] }), lit = '#ffe8b0', L = [380, 300]; B2.stormHill(C, {});
   const F = { L, lit, glow: 0.12, rimW: 4, shadow: false }, M0 = B2.F0(C, F); BM.shade(C, 850, 588, 190); BM.shade(C, 360, 598, 230, 0.6);
   B2.trail(C, [[1080, 250], [1010, 150], [820, 92], [600, 118], [430, 210], [370, 330], [420, 410]], 92, { op: 0.7, side: 1 });
@@ -9,5 +9,5 @@ module.exports = () => { const C = hy.card('bm_all_or_nothing', { land: [420, 24
   { BM.foeLeg(C, M0, [420, 520], [492, 486], [552, 540], 50, 0.86); BM.foeLeg(C, M0, [416, 540], [494, 536], [572, 568], 10, 0.86); const M = Y.foe(C, [[462, 566], [402, 534], [334, 510], [276, 500], [236, 494]], 0.84, 1, { ...F, eyes: 'wide', seed: 8, head: -62, w: [40, 78, 86, 80, 42] }); B2.tails(C, M, [414, 584], [448, 516], 12, 110, { n: 4, seed: 9, bend: 0.25 }); BM.onRobe(C, M, () => BM.cut(C, [[318, 590], [352, 548], [364, 510], [344, 440]], 22, [], { seed: 7 })); M.arm([284, 548], [204, 590], [130, 580], 'fist'); }
   W.sword(C, [46, 500], [118, 412], { w: 12 }); BM.hilt(C, [46, 500], -51, 0.75); BM.flecks(C, [330, 330], 200, 260, 18, { spread: 90 });
   const b = BM.bill(C, [1022, 262], [338, 366], { side: -1, k: 1.0, hk: 1.5 });
-  const P = B2.bareHead(() => BM.man(C, { at: [842, 398], scale: 0.88, mirror: true, pose: { torso: -26, head: 14 }, feet: { n: [962, 572], f: [688, 560] }, bill: b, n: 0.14, f: 0.6, lit, dx: -5, noBill: true, el: { n: 1 } })); P.putWith(b);
-  B2.flyHat(C, [1026, 92], 38, 1.25, { lit, mir: -1 }); return C.svg(); };
+  const P = LV.bareHead(() => BM.man(C, { at: [842, 398], scale: 0.88, mirror: true, pose: { torso: -26, head: 14 }, feet: { n: [962, 572], f: [688, 560] }, bill: b, n: 0.14, f: 0.66, lit, dx: -5, noBill: true, el: { n: -1 } })); LV.putWith(C, P, b);
+  LV.flyHat(C, [1026, 92], 38, 1.1, { lit, mir: -1 }); return C.svg(); };

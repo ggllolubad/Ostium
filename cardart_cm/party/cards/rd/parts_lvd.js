@@ -10,6 +10,8 @@ const headK = R => { const a = headP(R, 0, 0), b = headP(R, 1, 0); return Math.h
 function wink(C, R, { skin = '#96705a' } = {}) { const k = headK(R), Q = (x, y) => headP(R, x, y), P = q => q.map(e => Q(...e));
   K.lit(C, () => { C.raw(`<path d="${smooth(P([[0.035, -0.05], [0.07, -0.098], [0.12, -0.108], [0.175, -0.09], [0.198, -0.055], [0.15, -0.02], [0.09, -0.014]]), true, 0.8)}" fill="${skin}"/>`);
     line(C, P([[0.05, -0.066], [0.085, -0.047], [0.125, -0.041], [0.182, -0.056]]), 3 * k, '#120a07'); line(C, P([[0.06, -0.086], [0.11, -0.096], [0.17, -0.082]]), 1.2 * k, '#3a2418', 0.7); line(C, P([[0.075, -0.018], [0.12, -0.012], [0.165, -0.024]]), 1.2 * k, '#3a2418', 0.7);
+    // the far eye stays open past the bridge of his nose
+    C.raw(`<path d="${smooth(P([[0.248, -0.06], [0.272, -0.084], [0.305, -0.084], [0.326, -0.064], [0.3, -0.046], [0.268, -0.046]]), true, 0.8)}" fill="#e4d8bc" stroke="#120a07" stroke-width="${f(1.1 * k)}"/>`); { const e = Q(0.299, -0.065); C.raw(`<circle cx="${f(e[0])}" cy="${f(e[1])}" r="${f(1.7 * k)}" fill="#160e0a"/>`); } line(C, P([[0.24, -0.064], [0.272, -0.09], [0.308, -0.09], [0.332, -0.066]]), 1.8 * k, '#120a07');
     for (const [y, l] of [[-0.086, 0.055], [-0.062, 0.07], [-0.036, 0.055]]) line(C, P([[0.04, y * 0.9 - 0.006], [0.04 - l, y * 1.5 + 0.034]]), 1.3 * k, '#2a1810', 0.75); }, { dx: 0, dy: 0 }); }
 // noRing: runs fn (R.draw() ...) with the rig's faint earring left out ; ring: a small solid iron ring through his ear lobe (gold is for holy things only)
 function noRing(C, fn) { const raw = C.raw; C.raw = q => raw.call(C, q.replace(/<(path|polyline|polygon)\b[^>]*#8a8680[^>]*\/>/g, '')); try { fn(); } finally { C.raw = raw; } }

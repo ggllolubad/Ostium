@@ -6,7 +6,7 @@ module.exports = () => { const C = hy.card('bm_trip', { land: [610, 270] }), lit
   C.raw('<g transform="translate(-46,0)">');   // he stands whole in the frame, both fists on the haft
   BM.shade(C, 960, 598, 170); BM.shade(C, 500, 556, 270);
   // both stand on the same setts at one depth: his hat and its hood are of a size
-  const b = BM.bill(C, [1112, 112], [706, 560], { side: -1, k: 1.0, hk: 1.5, beak: 3 }), an = b.at(73, -29), P = BM.man(C, { at: [968, 346], scale: 0.98, mirror: true, pose: { torso: -8, head: 14 }, feet: { n: [1072, 570], f: [858, 572] }, bill: b, n: 0.1, f: 0.82, lit, dx: -5, noBill: true, el: { n: -1 } }); LV.putWith(C, P, b);
+  const b = BM.bill(C, [1112, 112], [706, 560], { side: -1, k: 1.0, hk: 1.5, beak: 3 }), an = b.at(73, -29), P = BM.man(C, { at: [968, 346], scale: 0.98, mirror: true, pose: { torso: -8, head: 14 }, feet: { n: [1072, 570], f: [858, 572] }, bill: b, n: 0.1, f: 0.82, lit, dx: -5, noBill: true, el: { n: -1, f: -1 } }); LV.putWith(C, P, b);
   const F = { L, lit, glow: 0.14, rimW: 4, shadow: false }, kf = 0.76, M0 = PV.cloak(C, { spine: [[-300, 0], [-300, 10], [-300, 20], [-300, 30], [-300, 40]], k: 0.1, ...F }), Z = q => q.map(([x, y]) => [552 + (x - 572) * 0.78, 424 + (y - 416) * 0.78]);
   // one boot kicked up free, the other on the beak: the beak goes behind the ankle and its point comes out above
   BM.foeLeg(C, M0, [528, 414], [616, 376], [664, 296], -14, 0.66); BM.foeLeg(C, M0, [530, 430], [an[0] - 104, an[1] - 8], an, 70, 0.66);

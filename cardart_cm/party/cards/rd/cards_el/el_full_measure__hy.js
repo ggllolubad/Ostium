@@ -3,6 +3,7 @@
 // behind the board the course lies level, before it the heap is pushed over the edge -> it goes full on the breast of the foe before the bench. Anchor: the board on the rims, both its ends in sight.
 // Layers: house -> foe -> bench -> measure -> level matter -> him -> board -> hands -> heap -> fall -> hits.
 const P = require('../parts_el10'), { K, A, PV, M, E, E4, E5, E6, hy, f, smooth, lerp, clip } = P;
+const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 module.exports = (course = 'fire') => {
   const C = hy.card('el_full_measure', { land: [650, 330], course }), cl = M.CC[course][3], c = P.weighHouse(C, { v: [560, 158], H: 1.85 }), run = course !== 'frost' && course !== 'fire';
   P.bench8(C, c, { x0: -0.42, x1: 0.6, z0: 1.72, z1: 2.5 });
@@ -13,7 +14,7 @@ module.exports = (course = 'fire') => {
   const m = P.him8(C, c, [-0.94, 2.1], { torso: 12, head: 4 }, { course, hipY: 290, dx: 0 }, { n: { to: at(0.11), grip: 167, bend: 1, len: 1.05 }, f: { to: at(0.31), grip: 167, bend: 1, len: 1.2 } });
   m.draw({ near: false }); P.plank(C, a, e, 25, { seed: 5, col: '#b48a58' });
   m.top('f', ['hand']); m.top('n'); m.eye(); m.veins('n', course, 0.7);
-  const h = F.at(18.4, 0.72); F.solid(() => P.take10(C, course, F, [h[0] + 10, h[1] + 100], 56, { seed: 6 }));
+  const h = F.at(18.4, 0.72); F.solid(() => T18(C, course, F, h, 58, () => P.take10(C, course, F, [h[0] + 10, h[1] + 100], 56, { seed: 6 }), { bolt: false }));
   if (run) F.solid(() => P.stream10(C, course, [q(-44, 24), q(30, 6), q(98, -6), q(150, 10), [h[0] - 40, h[1] - 6], h], 40, { seed: 6, w0: 0.45, end: 0.75, down: 0.8 }));
   else if (course === 'fire') F.solid(() => P.fire10(C, [q(-46, 6), q(20, -14), q(84, -26), q(142, -24), [h[0] - 40, h[1] - 34], [h[0] + 6, h[1] - 8]], [q(-58, 26), q(20, 36), q(92, 28), q(132, 36), [h[0] - 48, h[1] + 24], [h[0] - 4, h[1] + 24]], { seed: 6, lick: 32, n: 9, to: 0.8 }));
   else F.solid(() => { P.pour8(C, course, [q(30, -10), q(80, -34), q(140, -36), [h[0] - 40, h[1] - 34], [h[0] + 10, h[1] - 6]], [q(-58, 20), q(20, 37), q(92, 28), q(136, 38), [h[0] - 50, h[1] + 22], [h[0] - 2, h[1] + 26]], { k: 0.8, seed: 6, soft: 0.02, tear: 0.2 }); P.tops8(C, course, [[64, 4, 40], [92, -10, 42], [24, 14, 36], [104, 8, 40]].map(([x, y, z]) => [...q(x, y), z]), { seed: 5 }); });

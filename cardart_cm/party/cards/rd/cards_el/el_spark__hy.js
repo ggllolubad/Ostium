@@ -3,12 +3,13 @@
 // come down on the shoulder of the foe in the vault and gone off there, small and fierce; the foe rears from it, sword hanging in the far fist.
 // Anchor: the fingernail and the foe's shoulder. Layers: cellar -> foe -> hit -> arc and grain -> him -> his flicking hand, cuff, sleeve.
 const Z = require('../parts_el15'), { E9, PV, M, E, E6, hy, G, smooth, foe7, solid, SOFT } = Z;
+const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 module.exports = (course = 'fire') => {
   const C = hy.card('el_spark', { land: [760, 250], course }), cl = M.CC[course][3], c = E.wineCellar(C, {});
   const pf = c.P(0.66, 0, 2.2); PV.halo(C, [pf[0], pf[1] - 260], 300, 0.5, '#8a6a48'); Z.contact(C, pf, 0.9);
   const F = foe7(C, c, [0.66, 2.2], { bend: [-4, 0, 14, 34, 46], dy: [0, 0, 4, 10, 14], face: -1, head: -12, L: [pf[0] - 120, pf[1] - 260], lit: cl, eyes: 'wide', seed: 4, glow: 0.3 }), k = F.k;
   F.sword([58, -262], [112, -190], [118, -112], 58, 140, 10); F.arm([-14, -266], [-84, -190], [-136, -206], 'open');
-  const q = F.at(23.4, 0.86); solid(C, F, () => { Z.take11(C, course, F, { c: [q[0] + 20, q[1] + 78], r: 44 }, { seed: 4 }, q, 44); Z.hit11(C, course, q, 52, { dir: [0.6, 0.6], avoid: F.keep(34), seed: 5 }); }); F.eyes();
+  const q = F.at(23.4, 0.86); solid(C, F, () => { T18(C, course, F, q, 50, () => Z.take11(C, course, F, { c: [q[0] + 20, q[1] + 78], r: 44 }, { seed: 4 }, q, 44), { bolt: false }); Z.hit11(C, course, q, 52, { dir: [0.6, 0.6], avoid: F.keep(34), seed: 5 }); }); F.eyes();
   const at = [104, 720], wr = [368, 486], hk = 0.74, ha = 8, R = M.mage(C, { torso: 8, head: -6 }, { at, scale: 1.75, course, legs: null, bag: false }, { n: { to: wr, open: true, bend: 1, len: 1.1 } }), H = require('../parts_el17').flick17(C, wr, hk, course, { a: -ha });
   R.draw({ near: false }); R.eye();
   // the grain's way: up off the nail and down on the shoulder

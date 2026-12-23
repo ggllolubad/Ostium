@@ -2,10 +2,11 @@
 // Assay (EF, 2026-12-23). An assay office. On a fine balance the foe's own course lies heaped in the right pan and drags it down past every weight in the other; he bends to the pointer and reads it -> beyond the glass screen the foe goes down by as much, the same course heavy on its breast.
 // Anchor: the low pan with its heap. Layers: office, street -> foe -> glass -> desk -> balance's back -> heap -> balance -> him.
 const X = require('../parts_el12'), { E9, K, A, PV, M, E5, hy, G, lerp, foe10, him7 } = X;
+const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 module.exports = (course = 'fire') => {
   const C = hy.card('el_weight_and_measure', { land: [780, 400], course }), cl = M.CC[course][3]; X.assayOffice(C, 'back');
   const F = foe10(C, null, [], { p: [976, 634], k: 0.98, L: [780, 400], lit: cl, glow: 0.4, bend: [10, -8, 8, -10, -36], dy: [0, 10, 24, 44, 56], face: -1, head: 16, eyes: 'wide', seed: 5, back: { arm: [[46, -206], [92, -240], [84, -324]], axe: [-82, 78, 56, -1, 50] }, far: { sh: [-22, -190], el: [-104, -132], wr: [-116, -50], hand: 'open' } });
-  const h = F.at(17, 0.5); F.solid(() => { X.take10(C, course, F, [h[0] + 8, h[1] + 60], 60, { seed: 6 }); X.hit10(C, course, course === 'water' ? [h[0] + 22, h[1] + 46] : h, course === 'water' ? 44 : 60, { dir: [0, 1], seed: 5, avoid: F.keep(50) }); }); F.eyes();
+  const h = F.at(17, 0.5); F.solid(() => { T18(C, course, F, h, 60, () => X.take10(C, course, F, [h[0] + 8, h[1] + 60], 60, { seed: 6 }), { bolt: false, burn: 0 }); X.hit10(C, course, course === 'water' ? [h[0] + 22, h[1] + 46] : h, course === 'water' ? 44 : 60, { dir: [0, 1], seed: 5, avoid: F.keep(50) }); }); F.eyes();
   X.assayOffice(C, 'glass'); X.assayOffice(C, 'desk');
   const S = X.assayScale(C, [560, 520], 372, 206, 15, { l: 150, R: 76 }), q = S.R, a = S.L; S.back();
   // the heap: one lump of the course, taller than the pan is deep

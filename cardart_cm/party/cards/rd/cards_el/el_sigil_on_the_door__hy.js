@@ -3,6 +3,7 @@
 // flung off the step and is still in the air, on its back, both legs kicked up. In the lit window beside the door the bulwark waits with his mace; facing him, he who set the sign, his eye alight.
 // Anchor: the sign on the door's leaf. Layers: house -> room behind the window (bulwark, him) -> window bars -> sign -> foe -> burst out of the sign -> hit.
 const Z = require('../parts_el15'), { E9, PV, M, W, E, E4, E6, EL, hy, f, G, solid } = Z;
+const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 module.exports = (course = 'fire') => {
   const C = hy.card('el_sigil_on_the_door', { land: [560, 330], course }), cl = M.CC[course][3], c = E6.farmNight(C, { warm: cl }), l = c.leaf, o = [(l[0][0] + l[1][0]) / 2, (l[0][1] + l[2][1]) / 2 - 8];
   c.room(() => { const w = c.win, y = w[0][1], x0 = w[0][0], x1 = w[1][0]; const m = M.mage(C, { torso: 0, head: 0 }, { at: [x0 + 22, y + 52], scale: 0.62, course }, { n: { to: [x0 + 62, y + 24], open: true, bend: 1, len: 1 }, f: { to: [x0 + 60, y + 26], open: true, bend: 1 } }); m.draw(); m.eye(); const b = W.him(C, { torso: 0, head: 2 }, { at: [x1 - 48, y + 70], scale: 0.62, mirror: true }, { n: { to: [x1 - 98, y - 8], mace: true, grip: -92, bend: 1, len: 1.3 } }); b.draw(); });
@@ -15,7 +16,7 @@ module.exports = (course = 'fire') => {
   // the foe, off its feet, thrown out over the yard: back down, arms still reaching for the door, both boots in the air
   C.raw('<ellipse cx="262" cy="586" rx="210" ry="14" fill="#000" opacity="0.6" filter="url(#soft)"/>');
   const k = 0.86, F = Z.flung15(C, { hip: [312, 452], neck: [206, 316], k, legs: [[[414, 408], [470, 474], -20], [[404, 470], [446, 540], -30]], face: 1, head: -20, L: o, lit: cl, eyes: 'wide', seed: 6, glow: 0.3, hem: 88, far: { sh: [240, 330], el: [312, 268], wr: [374, 210], hand: 'open' }, near: { sh: [214, 356], el: [150, 412], wr: [84, 398], hand: 'open' } });
-  const h = [286, 372]; solid(C, Object.assign(F, { limbs: [], kl: 1 }), () => { Z.take11(C, course, F, { c: [h[0] - 6, h[1] + 34], r: 56 }, { seed: 5, k: 0.7 }, h, 50); });
+  const h = [286, 372]; solid(C, Object.assign(F, { limbs: [], kl: 1 }), () => { T18(C, course, F, h, 50, () => Z.take11(C, course, F, { c: [h[0] - 6, h[1] + 34], r: 56 }, { seed: 5, k: 0.7 }, h, 50), { bolt: false, burn: 1 }); });
   const a = [o[0] - 84, o[1] + 6]; Z.str15(C, course, [a, [(a[0] + h[0]) / 2, (a[1] + h[1]) / 2 - 20], [h[0] + 8, h[1] - 2]], 40, { seed: 7, w0: 0.7, end: 0.7 });
   solid(C, F, () => Z.hit11(C, course, h, 56, { dir: [-1, 0.1], avoid: F.eyesAt.map(e => [...e, 40]), seed: 6 })); E.eyes(C, F, k * 0.64);
   return C.svg();
