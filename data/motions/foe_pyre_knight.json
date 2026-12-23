@@ -1,0 +1,13 @@
+{
+ "base": "foe_grip_shield",
+ "planted": {
+  "shield": [
+   126,
+   642
+  ]
+ },
+ "lift_in": [
+  "protect",
+  "rouse"
+ ]
+}
