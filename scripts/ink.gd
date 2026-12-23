@@ -162,24 +162,43 @@ static func link(b: Button, hand := false, light := false, right := false) -> vo
 		if hand_r != null:
 			hand_r.position = Vector2(x0 - 38, b.size.y / 2.0 - 9) if not right else Vector2(x0 + w + 4, b.size.y / 2.0 - 9)
 			hand_r.modulate.a = 0.45 if b.disabled else 1.0
-		stroke.clear_points()
-		var y: float = b.size.y / 2.0 + f.get_height(b.get_theme_font_size("font_size")) * 0.42
-		for i in 9:
-			var t := i / 8.0
-			stroke.add_point(Vector2(x0 + t * w, y + sin(t * 5.0) * 1.2 - t * 1.4))
+		_pen_line(stroke, x0, w, b.size.y / 2.0 + f.get_height(b.get_theme_font_size("font_size")) * 0.42)
 	b.resized.connect(sync)
 	b.draw.connect(sync)
 	b.mouse_entered.connect(func():
 		if b.disabled:
 			return
-		stroke.visible = true
+		_pen(stroke, true)
 		if hand_r != null:
 			var tw := hand_r.create_tween()
 			tw.tween_property(hand_r, "position:x", hand_r.position.x + (-4.0 if not right else 4.0), 0.12))
 	b.mouse_exited.connect(func():
-		stroke.visible = false
+		_pen(stroke, false)
 		sync.call())
 	sync.call()
+
+## A pen stroke w long from (x, y), a little uneven; and the pen drawing it, or it drying away.
+static func _pen_line(l: Line2D, x: float, w: float, y: float) -> void:
+	l.clear_points()
+	l.position = Vector2(x, y)
+	for i in 9:
+		var t := i / 8.0
+		l.add_point(Vector2(t * w, sin(t * 5.0) * 1.2 - t * 1.4))
+
+static func _pen(l: Line2D, on: bool) -> void:
+	if not is_instance_valid(l) or not l.is_inside_tree():
+		return
+	if l.has_meta("tw") and (l.get_meta("tw") as Tween).is_valid():
+		(l.get_meta("tw") as Tween).kill()
+	var tw := l.create_tween()
+	l.set_meta("tw", tw)
+	if on:
+		l.visible = true
+		l.modulate.a = 1.0
+		tw.tween_property(l, "scale:x", 1.0, 0.13).from(0.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	else:
+		tw.tween_property(l, "modulate:a", 0.0, 0.12)
+		tw.tween_callback(func(): l.visible = false)
 
 # ------------------------------------------------------------------ an entry on the page
 ## A tall choice (an event's option with its cost written under it, a camp's service with its picture): no box at
@@ -232,7 +251,6 @@ static func entry(b: Button) -> void:
 		rule.clear_points()
 		rule.add_point(Vector2(8, b.size.y - 1))
 		rule.add_point(Vector2(b.size.x - 8, b.size.y - 1))
-		stroke.clear_points()
 		var f: Font = b.get_theme_font("font")
 		var fs := b.get_theme_font_size("font_size")
 		var first := b.text.split("\n")[0]
@@ -244,19 +262,17 @@ static func entry(b: Button) -> void:
 		var lines := b.text.split("\n").size()
 		var lh: float = f.get_height(fs)
 		var y: float = b.size.y / 2.0 - lines * lh / 2.0 + f.get_ascent(fs) + 3.5
-		for i in 9:
-			var t := i / 8.0
-			stroke.add_point(Vector2(x0 + t * w, y + sin(t * 5.0) * 1.2 - t * 1.4))
+		_pen_line(stroke, x0, w, y)
 	b.resized.connect(sync)
 	b.mouse_entered.connect(func():
 		if b.disabled:
 			return
-		stroke.visible = true
+		_pen(stroke, true)
 		var tw := hand.create_tween().set_parallel()
 		tw.tween_property(hand, "modulate:a", 1.0, 0.12)
 		tw.tween_property(hand, "position:x", -38.0, 0.14).from(-48.0))
 	b.mouse_exited.connect(func():
-		stroke.visible = false
+		_pen(stroke, false)
 		hand.create_tween().tween_property(hand, "modulate:a", 0.0, 0.12))
 	sync.call()
 
@@ -284,14 +300,9 @@ static func row(b: Button, on: bool) -> void:
 
 # ------------------------------------------------------------------ index tongues
 static func tongue(b: BaseButton, on: bool) -> void:
-	if b is TextureButton:
-		var t := b as TextureButton
-		t.texture_normal = load(DIR + ("tongue_on.png" if on else "tongue.png"))
-		t.texture_hover = load(DIR + ("tongue_on.png" if on else "tongue_hover.png"))
-		t.texture_pressed = load(DIR + "tongue_on.png")
-		t.ignore_texture_size = true
-		t.stretch_mode = TextureButton.STRETCH_SCALE
-		t.set_meta("ink", "tongue")
+	_clear(b)
+	b.set_meta("ink", "tongue")
+	InkFace.dress(b, "tongue_on" if on else "tongue")
 
 # ------------------------------------------------------------------ a set of words to choose from
 ## Lays out options as words on one line, the chosen one in red ink with a pen stroke under it, the rest in ink;

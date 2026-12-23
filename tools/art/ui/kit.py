@@ -147,6 +147,13 @@ def cloth(h, w, seed, base="8d1a14"):
     rgb = col(base)[None, None] * (1 + v)[..., None]
     return rgb + rub[..., None] * np.array([0.10, 0.05, 0.035], np.float32)
 
+def leather(h, w, seed, base="4a2a1a"):
+    peb = grain(h, w, 0.42 * D, 0.42 * D, seed + 3); gy, gx = np.gradient(peb); v = np.clip(-(gx + gy) * 0.5, -0.5, 0.6)
+    cr = grain(h, w, 0.7 * D, 5 * D, seed + 4); cr = np.clip(-cr - 1.5, 0, 1)      # creases
+    rub = np.clip(fbm(h, w, 12 * D, 4, seed + 8) - 0.25, 0, 1)
+    rgb = col(base)[None, None] * (1 + 0.20 * v + 0.16 * fbm(h, w, 26 * D, 4, seed + 5) - 0.35 * cr)[..., None]
+    return rgb + rub[..., None] * np.array([0.10, 0.062, 0.036], np.float32)
+
 def iron(h, w, seed, base="4b4f5a", rust=0.5):
     v = 0.10 * fbm(h, w, 9 * D, 4, seed) + 0.03 * grain(h, w, 0.7, 6, seed + 3) + 0.03 * grain(h, w, 0.8, 0.8, seed + 4)
     dent = fbm(h, w, 6 * D, 2, seed + 11); gy, gx = np.gradient(blur(dent, 1.5 * D)); v += np.clip(-(gx + gy) * 6, -0.1, 0.12)

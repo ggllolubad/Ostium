@@ -631,13 +631,13 @@ func _draw_plate() -> void:
 	if TAB_BOX == null:
 		TAB_BOX = UiStyle.tex_box("btn_parch")
 	plate.draw_style_box(TAB_BOX, tab)
-	var r := Rect2(cx - w / 2, fy + 23, w, 16)
+	var r := Rect2(cx - w / 2, fy + 22, w, 18)
 	_hp_rect = r
 	if hp_bar != null:
 		hp_bar.position = r.position
 		hp_bar.size = r.size
 	if side == "hero":
-		_st_rect = Rect2(cx - w / 2, r.end.y + 3, w, 5)
+		_st_rect = Rect2(cx - w / 2, r.end.y + 2, w, 5)
 		if st_bar != null:
 			st_bar.position = _st_rect.position
 			st_bar.size = _st_rect.size
@@ -659,7 +659,7 @@ func _draw_plate_top() -> void:
 	# centred on the glass's body, clear of its neck (2 bar heights and a bit, shaders/ink_bar)
 	var tcol := Color("ffc6b4") if (pred_hp >= 0 and pred_hp < hp) or dd else Color("fff6e2")
 	var bw := r.size.x - clampf(r.size.y * 2.0, 9.0, 56.0) - r.size.y * 0.3
-	var fs := 16
+	var fs := 17
 	while fs > 12 and f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > r.size.x - 8.0:
 		fs -= 1
 	var tw := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x

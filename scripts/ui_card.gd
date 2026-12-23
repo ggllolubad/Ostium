@@ -226,7 +226,8 @@ func setup(m: Node, hid: int, idx: int, cid: String) -> void:
 		line = c.sub.capitalize().replace("_", " ") + " · " + line
 	if c.has("use"):
 		line += "  ·  " + UiStyle._r(c.use) + (" ▸ " + UiStyle._r(c.hit) if c.has("hit") else "")
-	var tl := UiStyle.label(line, 12, UiStyle.font_it, UiStyle.BROWN)
+	# a long line (a path, a course and its kind, ranks) steps down a size rather than losing both its ends
+	var tl := UiStyle.label(line, _fit_size(UiStyle.font_it, line, W - 20, 12, 9), UiStyle.font_it, UiStyle.BROWN)
 	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tl.clip_text = true
 	v.add_child(tl)
@@ -558,12 +559,31 @@ func _process(_dt: float) -> void:
 	rotation = rest_rot + sin(t * 0.85 + _sway_phase) * 0.011
 	position = rest_pos + Vector2(0, sin(t * 0.65 + _sway_phase * 1.3) * 1.6)
 
+var _fx := 0.0
+var _line := 0.0
+var _fx_tw: Tween
+func _fx_put(v: float, line: float) -> void:
+	_fx = v
+	_line = line
+	frame_mat.set_shader_parameter("sheen", v)
+	halo_mat.set_shader_parameter("lift", v)
+	halo_mat.set_shader_parameter("outline", line)
+
 func _set_hover_fx(on: bool) -> void:
 	if frame_mat == null:
 		return
-	frame_mat.set_shader_parameter("sheen", 1.0 if on else 0.0)
-	halo_mat.set_shader_parameter("lift", 1.0 if on else 0.0)
-	halo_mat.set_shader_parameter("outline", (1.0 if on else 0.55) if _outline > 0.0 else 0.0)
+	# the light comes over the card and its shadow falls away in a tenth of a second, not in one frame
+	var to := 1.0 if on else 0.0
+	var line := (1.0 if on else 0.55) if _outline > 0.0 else 0.0
+	if _fx_tw != null and _fx_tw.is_valid():
+		_fx_tw.kill()
+	if is_inside_tree() and not is_equal_approx(_fx, to):
+		var from := _fx
+		var line0: float = _line
+		_fx_tw = create_tween()
+		_fx_tw.tween_method(func(k: float): _fx_put(lerpf(from, to, k), lerpf(line0, line, k)), 0.0, 1.0, 0.12)
+	else:
+		_fx_put(to, line)
 	if embers != null:
 		embers.emitting = on and queued_at < 0 and playable
 

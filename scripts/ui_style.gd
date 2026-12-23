@@ -115,6 +115,22 @@ static func make_theme() -> Theme:
 	t.set_color("font_color", "TooltipLabel", INK)
 	t.set_font("font", "TooltipLabel", font_rm)
 	t.set_font_size("font_size", "TooltipLabel", 16)
+	# scroll bars: a ruled line down the margin and a leather tab on it
+	for sb in ["VScrollBar", "HScrollBar"]:
+		var ln := StyleBoxLine.new()
+		ln.color = Color(BROWN, 0.45)
+		ln.thickness = 1
+		ln.vertical = sb == "VScrollBar"
+		ln.content_margin_left = 6
+		ln.content_margin_right = 6
+		ln.content_margin_top = 6
+		ln.content_margin_bottom = 6
+		for st in ["scroll", "scroll_focus"]:
+			t.set_stylebox(st, sb, ln)
+		for st in [["grabber", Color(0.52, 0.34, 0.22)], ["grabber_highlight", Color(0.68, 0.40, 0.24)], ["grabber_pressed", Color(0.60, 0.22, 0.15)]]:
+			var gb := InkBox.make("slip", Vector2(6, 10))
+			gb.tint = st[1]
+			t.set_stylebox(st[0], sb, gb)
 	return t
 
 static func box(bg: Color, border: Color, w: int, shadow := false) -> StyleBoxFlat:

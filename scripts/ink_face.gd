@@ -3,7 +3,7 @@ extends Control
 ## What a Button wears (2026-12-23): its drawn face, behind its words. The states lie one over another and fade, so a
 ## button warms, sinks and greys in a tenth of a second instead of changing in one frame.
 
-var btn: Button
+var btn: BaseButton
 var kind := ""
 var boxes := {}           # "" / _hover / _down / _off -> InkBox
 var mix := {"_hover": 0.0, "_down": 0.0, "_off": 0.0}
@@ -13,7 +13,7 @@ var down := false
 var focus := false
 const SPEED := {"_hover": 9.0, "_down": 22.0, "_off": 6.0}
 
-static func dress(b: Button, k: String) -> InkFace:
+static func dress(b: BaseButton, k: String) -> InkFace:
 	var f := InkFace.new()
 	f.btn = b
 	f.kind = k
@@ -21,7 +21,7 @@ static func dress(b: Button, k: String) -> InkFace:
 	f.set_meta("ink_part", true)
 	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	f.show_behind_parent = true
-	var piece := float(hash(b.text + str(roundi(b.position.x)) + str(roundi(b.position.y))) % 97) / 97.0
+	var piece := float(posmod(hash((b as Button).text if b is Button else "") + hash(str(roundi(b.position.x)) + str(roundi(b.position.y))), 97)) / 97.0
 	for st in ["", "_hover", "_down", "_off"]:
 		var x: InkBox = InkBox.strip(k, st) if InkBox.STRIPS.has(k) else InkBox.make(k + st)
 		x.piece = piece
@@ -95,6 +95,8 @@ func _draw() -> void:
 		if mix[s] >= 0.999:
 			top = s
 			break
+	while top != "" and (boxes[top] as InkBox).tex == null:   # a state this thing has no picture for
+		top = "_hover" if top == "_down" else ""
 	(boxes[top] as InkBox).paint(ci, r, Color.WHITE)
 	if top == "_off":
 		return

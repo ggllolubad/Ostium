@@ -4,6 +4,7 @@ body is a piece of its middle as long as the button needs, another piece for eac
 (they fade out over F stage px), so nothing is stretched. In the ink hand of the shop panels, at 4K density. Run: python3 tools/art/ui/strips.py [kind ...]
   ink/scroll_s*.png  vellum ribbon, its tails tucked level: the everyday action
   ink/banner*.png    the same ribbon dyed crimson, gilt rules, tails hanging: what moves the game on
+  ink/tongue*.png    a leather index tongue, tongue_on for the open one
   ink/wash*.png      thin red ink over a line of a list, wash_on for the one picked
   shop/plate*.png    riveted iron (smithy, sacristy, chapter house)    shop/tag*.png   paper tag on twine (books, infirmary)
   shop/slate*.png    framed slate (cellar)      mark/groove.png, groove_fill.png   a slider's channel
@@ -16,7 +17,7 @@ from kit import *
 F = 14
 GEO = {   # A left end, M body, B right end, H height, T top of the face, FH height of the face
     "scroll_s": (34, 330, 34, 54, 8, 30), "banner": (34, 330, 34, 60, 8, 33),
-    "plate": (22, 330, 22, 58, 5, 46), "tag": (40, 320, 16, 54, 6, 40), "slate": (16, 300, 16, 58, 5, 46), "wash": (30, 330, 30, 44, 4, 36), "groove": (9, 330, 9, 16, 3, 10), "groove_fill": (9, 330, 9, 16, 3, 10)}
+    "plate": (22, 330, 22, 58, 5, 46), "tag": (40, 320, 16, 54, 6, 40), "slate": (16, 300, 16, 58, 5, 46), "tongue": (30, 190, 40, 68, 4, 56), "wash": (30, 330, 30, 44, 4, 36), "groove": (9, 330, 9, 16, 3, 10), "groove_fill": (9, 330, 9, 16, 3, 10)}
 RUB = (0.60, 0.115, 0.075)
 
 def cut(p, kind, name):
@@ -216,6 +217,25 @@ def slate_(state):
     for i in range(6): a = 24 + i * 52 + r.uniform(-6, 6); hatch(hp, a, y1 - 0.8, a + r.uniform(8, 18), y1 - 0.8, 6, 1.4, -3.4, seed + i, 0.55)
     p.ink(hp.get() * m, 0.5); finish(p, st); cut(p, "slate", "shop/slate%s.png" % state)
 
+def tongue(name, st, on):
+    """a leather index tongue: glued under the page at its left, sewn round, thumbed at its end"""
+    A, M, B, H, T, FH = GEO["tongue"]; W = A + M + B; p = Pic(W, H); h, w = px(H), px(W); seed = 81 if on else 83; dy = st.get("dy", 0) * 0.6; y0, y1 = T + dy, T + FH + dy; r = FH * 0.42; xe = W - 4.0
+    ar = lambda k: [(xe - r + np.sin(a) * (r - k), (y0 + r) - np.cos(a) * (r - k)) for a in np.linspace(0, np.pi / 2, 12)] + [(xe - r + np.cos(a) * (r - k), (y1 - r) + np.sin(a) * (r - k)) for a in np.linspace(0, np.pi / 2, 12)]
+    out = [(0, y0 + 1)] + ar(0) + [(0, y1 - 1)]; m = p.pen().poly(out).get(); drop(p, m, st, 0.65)
+    mat = leather(h, w, seed, "5e1d14" if on else "4c2c1c"); yy, x = np.mgrid[0:h, 0:w].astype(np.float32) / D; t = np.clip((yy - y0) / (y1 - y0), 0, 1)
+    glue = np.clip((21 - x) / 1.5, 0, 1); thumb = np.exp(-((x - xe + 16) / 17) ** 2 - ((yy - (y0 + y1) / 2) / 15) ** 2)
+    p.over(np.clip((mat + thumb[..., None] * np.array([0.10, 0.06, 0.035])) * (1.20 - 0.34 * t - 0.42 * glue)[..., None] * st["k"], 0, 1), m); d, fc = rim(m); bevel(p, m * (x > 3), d, fc, 0.55, 0.5, 1.5, 3.0)
+    inn = [(24, y0 + 5.6)] + [(a, b) for a, b in ar(5.6)] + [(24, y1 - 5.6)]
+    gv = p.pen().line(inn, 1.6, seed, 0.1, 0.3).get(); p.ink(gv, 0.42)                                  # the furrow the stitches lie in
+    P = np.array(inn); s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))]); q = p.pen(); L = s[-1]; k = 0
+    while k + 5 < L:
+        a = [np.interp(k + z, s, P[:, i]) for z in (0.6, 4.4) for i in (0, 1)]; q.line([(a[0], a[1]), (a[2], a[3])], 1.35, int(k), 0.1, 0.2); k += 6.6
+    sw = q.get(); p.ink(shift(sw, 0.4 * D, 0.7 * D), 0.6); p.over((col("d8ab58") if on else col("a98d62")) * (1.12 if st.get("warm") else 1.0), sw)
+    if on:
+        g = p.pen().line([(27, y0 + 10), (xe - r * 0.8, y0 + 10)], 0.9, 5, 0.12, 0.4).line([(27, y1 - 10), (xe - r * 0.8, y1 - 10)], 0.9, 6, 0.12, 0.4).get(); p.over(col("cf9f4c"), g * np.clip(0.65 + 0.5 * fbm(h, w, 7 * D, 3, 9), 0.1, 1))
+    p.ink(p.pen().line(out, 1.7, seed + 3, 0.0, 0.4).get(), 0.95); hp = p.pen(); hatch(hp, xe - 5, y1 - 13, xe - 26, y1 - 3, 9, -3.6, -4.8, seed, 0.6); hatch(hp, 60, y1 - 1.5, 84, y1 - 1.5, 8, 1.5, -5, seed + 1, 0.55); p.ink(hp.get() * m, 0.5)
+    p.ink(p.pen().line([(21.5, y0 + 1), (21.2, y1 - 1)], 0.9, 4, 0.2, 0.4).get() * m, 0.6); cut(p, "tongue", "ink/%s.png" % name)
+
 def wash(name, tint, a, bar):
     """thin red ink brushed over a line of a list: heavier where the brush was set down, dry where it was lifted"""
     A, M, B, H, T, FH = GEO["wash"]; W = A + M + B; p = Pic(W, H); h, w = px(H), px(W); y, x = np.mgrid[0:h, 0:w].astype(np.float32) / D
@@ -260,8 +280,11 @@ def wafer():
 
 if __name__ == "__main__":
     F_ = {"scroll_s": lambda s: ribbon("scroll_s", s), "banner": lambda s: ribbon("banner", s), "plate": plate, "tag": tag, "slate": slate_}
-    for w in sys.argv[1:] or list(F_) + ["wafer", "groove", "groove_fill", "wash"]:
+    for w in sys.argv[1:] or list(F_) + ["wafer", "groove", "groove_fill", "wash", "tongue"]:
         if w == "wafer": wafer(); continue
+        if w == "tongue":
+            for s in ("", "_hover", "_down"): tongue("tongue" + s, STATES[s], False)
+            tongue("tongue_on", STATES[""], True); tongue("tongue_on_hover", dict(k=1.06, warm=1), True); continue
         if w == "wash":
             for n, t, a, b in (("wash_hover", "8a1f14", 0.13, 0), ("wash_down", "8a1f14", 0.22, 0), ("wash_on", "9a4a16", 0.20, 1), ("wash_on_hover", "9a4216", 0.27, 1), ("wash_on_down", "8a3414", 0.34, 1)): wash(n, t, a, b)
             continue

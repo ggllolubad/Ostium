@@ -440,6 +440,7 @@ func _dialogs() -> void:
 	Tutor.quiet = false
 	Run.meta.tutor_off = false
 	Tutor.replay("church")
+	Tutor.offer("church")
 	await _shot("tip", 2.0)
 	Tutor.quiet = true
 	Tutor.shelve()

@@ -309,7 +309,7 @@ func _page_display(y: float) -> float:
 # ------------------------------------------------------------------ Sound
 func _page_sound(y: float) -> float:
 	# one slider per kind, applied as it moves, saved when let go
-	y = _head("Sound", y)
+	y += 6
 	for row in VOLUMES:
 		var vl := UiStyle.label(row[0], 20, UiStyle.font_sc, UiStyle.INK)
 		vl.position = Vector2(COL, y)

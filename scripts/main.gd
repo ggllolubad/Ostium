@@ -2164,7 +2164,12 @@ func _show_ordo_full(animate := true) -> void:
 			tag.position.y -= 19
 		var tl := UiStyle.label("%s · %s" % [_roman(i + 1), who], 14, UiStyle.font_sc, UiStyle.RED_D if why != "" else UiStyle.INK)
 		tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		tl.clip_text = true
+		# a long pair of names steps down in size to fit its tag, then ends in an ellipsis
+		var tfs := 14
+		for ln in tl.text.split("\n"):
+			tfs = mini(tfs, UiSlot._fit(ln, UiStyle.font_sc, 14, 11, cw - 10.0))
+		tl.add_theme_font_size_override("font_size", tfs)
+		tl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		tag.add_child(tl)
 		slot.add_child(tag)
 		if why != "":

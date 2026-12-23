@@ -582,7 +582,12 @@ func _row(pos: Vector2, sz: Vector2, cb: Callable, selected := false, tip := "")
 	b.set_meta("ink", "wash")
 	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
 		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
-	InkFace.dress(b, "wash_on" if selected else "wash")
+	if selected and sz.y > 90.0:   # round a portrait: the wash alone, without the bar of a line in a list
+		var soft := InkBox.strip("wash", "_down")
+		soft.tint = Color(1, 1, 1, 0.55)
+		InkFace.dress(b, "wash").boxes[""] = soft
+	else:
+		InkFace.dress(b, "wash_on" if selected else "wash")
 	b.pressed.connect(cb)
 	body.add_child(b)
 	return b
