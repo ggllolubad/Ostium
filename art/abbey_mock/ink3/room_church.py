@@ -568,7 +568,7 @@ def door(S, R, w, x, y, o):
     S.add(P(em.move(sx, sy + 0.008, 0.070)), 'brass' if gold else 'plain', '#b8923e' if gold else mixc(GLOW[w], 0.55), '#5e4422', (0.0,), shine=0.7, tag=tg, ink=0.8)
     grown(S, R, r, w, x, y, o, P, tg, t, top, up)
     # the world's light on our stones and floor
-    S.lamp((x + 0.10, y + 1.15, RZ + 0.50), GLOW[w], 2.6 if not up else 1.7, 0.10, 4, 0.55, gi=not up)
+    S.lamp((x + 0.10, y + 1.15, RZ + 0.50), GLOW[w], 2.8 if not up else 1.9, 0.10, 4, 0.85, gi=not up)
     S.lamp((x, y + 0.5, RZ - 0.30), GLOW[w], 0.11, 0.10, 2, 1.6, gi=False)
 
 

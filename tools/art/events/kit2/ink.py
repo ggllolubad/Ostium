@@ -139,7 +139,7 @@ def main():
                 sp = g[..., 14] * g[..., 17]; c = c + (ss(.12, .3, sp) * .5 * L["sheen"])[..., None] * k
             Yu = (np.arange(y0, y1, dtype=np.float32)[:, None] + oy) / S; Xu = (np.arange(x0, x1, dtype=np.float32)[None] + ox) / S
             if A is not None:
-                mx, my = np.meshgrid((np.arange(x0, x1, dtype=np.float32) + .5) / S * .5 - .5, (np.arange(y0, y1, dtype=np.float32) + .5) / S * .5 - .5); a = cv2.remap(A, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+                aq = A.shape[1] * S / G.shape[1]; mx, my = np.meshgrid((np.arange(x0, x1, dtype=np.float32) + .5) / S * aq - .5, (np.arange(y0, y1, dtype=np.float32) + .5) / S * aq - .5); a = cv2.remap(A, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
                 al = np.clip(a[..., 3], 0, 1); ga = cv2.GaussianBlur(np.hypot(cv2.Sobel(al, cv2.CV_32F, 1, 0, scale=.125), cv2.Sobel(al, cv2.CV_32F, 0, 1, scale=.125)), (0, 0), 2 * S); q = al * 6 + (noise(al.shape, px, py, 6 * S, 41) * .35 + noise(al.shape, px, py, 2.2 * S, 42) * .15) * np.clip(4 * S * 6 * ga / .35, 0, 1); st = (np.floor(q) + ss(.25, .75, q - np.floor(q))) / 6; k = np.where(al > .004, ((1 - L["airq"]) * al + L["airq"] * np.clip(st, 0, 1)) / np.maximum(al, .004), 0)[..., None]
                 c = c * (1 - np.clip(al[..., None] * k, 0, 1)) + np.clip(a[..., :3], 0, 1.5) * k
             rr = np.hypot(Xu / 300 - 1, Yu / 270 - 1); c = c * L["expose"] * (1 - L["vig"] * ss(.55, 1.45, rr))[..., None]

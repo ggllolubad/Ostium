@@ -2112,15 +2112,15 @@ function bestFamilies() {
 module.exports = {
   heroes: [
     { key: 'best_families', name: 'The Best Families', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: require('./best_families').build },
-    { key: 'great_copper', name: 'The Great Copper', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: greatCopper },
+    { key: 'great_copper', name: 'The Great Copper', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: require('./great_copper').greatCopper },
     { key: 'strigil_master', name: 'The Strigil-Master', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: strigilMaster },
-    { key: 'invalid_countess', name: 'The Invalid Countess', tier: 'elite', w: 1700, h: TIERS.elite[1], flip: true, build: invalidCountess }, // widened at the elite scale (guide 2): the bible's 2.5 length
+    { key: 'invalid_countess', name: 'The Invalid Countess', tier: 'elite', w: 1700, h: TIERS.elite[1], flip: true, build: require('./invalid_countess').invalidCountess }, // widened at the elite scale (guide 2): the bible's 2.5 length
     { key: 'hypocaust_stoker', name: 'Hypocaust Stoker', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: hypocaustStoker },
     { key: 'votive_pilgrim', name: 'Votive Pilgrim', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: votivePilgrim },
     { key: 'physic_of_the_waters', name: 'Physic of the Waters', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: physicOfTheWaters },
     { key: 'lustral_priest', name: 'Lustral Priest', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: lustralPriest },
-    { key: 'lapdog', name: 'Lapdog', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: lapdog },
+    { key: 'lapdog', name: 'Lapdog', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: require('./lapdog').lapdog },
     { key: 'hypocaust_roaches', name: 'Hypocaust Roaches', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: hypocaustRoaches },
-    { key: 'pump_mule', name: 'Pump Mule', tier: 'large', w: 2000, h: 1100, flip: true, build: pumpMule }, // widened at the large tier's scale (guide 2): the beam's splintered end shows
+    { key: 'pump_mule', name: 'Pump Mule', tier: 'large', w: 2000, h: 1100, flip: true, build: require('./pump_mule').pumpMule }, // widened at the large tier's scale (guide 2): the beam's splintered end shows
   ],
 };

@@ -50,7 +50,7 @@ static H map(v3 p) { H h = {99, 0}; if (p.z > ZW + 1.2f) return {fmaxf(.3f, p.z 
     // the far wall, with the round of the dial cut through it in dressed stone; the side walls
     { float w = ZW - p.z, r = len2(p.x - DX, p.y - DY); if (w < .6f) { Block b = ashlar(p.x, p.y, .42f, 1.05f, .6f, 3); float a = atan2f(p.x - DX, p.y - DY); Block v = voussoir(a * (DR + .4f), r - DR - .05f, .85f, 1.05f, .5f, 4); float ring = r < DR + .93f ? 1 : 0; float o = ring > 0 ? v.out + .13f : b.out * 1.1f; float d = fmaxf(w - o, fmaxf(DR + .05f - r, w - .5f > 9 ? 9 : -9.f)); d = fmaxf(d, -w - 1.1f); put(h, d * .85f, ring > 0 ? RING : WALL); } else put(h, w - .4f, WALL); }
     { float w = p.x + 9.0f; if (w < .5f) { Block b = ashlar(p.z, p.y, .42f, 1.05f, .6f, 7); put(h, (w - b.out * 1.1f) * .85f, WALL); } else put(h, w - .35f, WALL); put(h, 16.8f - p.x, WALL); }
-    put(h, dialIron(p, pt), pt ? VOIDN : GLAZE);
+    { float di = dialIron(p, pt); put(h, di, pt ? VOIDN : GLAZE); }
     { float bd = fr(p.x / .44f), i = floorf(p.x / .44f), z0 = p.z + 7 * h1((int)i, 3), e = fminf(bd, 1 - bd) * .44f, je = fabsf(fr(z0 / 4.2f) - .5f) * 4.2f; je = 2.1f - je; float f = p.y - .012f * h1((int)i, 5) * 2 + .018f * ss(.018f, 0, fminf(e, je)) + .010f * sq((bd - .5f) * 2) - .006f * ns(V(p.x * 9, 0, p.z * .8f)); put(h, f, FLOOR); }
     put(h, frameD(p, al, sd) * .9f, FRAME); put(h, bellBig(p) * .9f, BELL);
     // the hammer, drawn back from the bell's lip and frozen there

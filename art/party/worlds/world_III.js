@@ -1545,7 +1545,7 @@ module.exports = {
     { key: 'scalded_attendant', name: 'Scalded Attendant', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: scaldedAttendant },
     { key: 'kettle_crab', name: 'Kettle Crab', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: kettleCrab },
     { key: 'bath_leech', name: 'Bath Leech', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: bathLeech },
-    { key: 'steam_nymph', name: 'Steam Nymph', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: steamNymph },
+    { key: 'steam_nymph', name: 'Steam Nymph', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./steam_nymph').steamNymph },
     { key: 'boiled_brute', name: 'Boiled Brute', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: boiledBrute },
   ],
 };

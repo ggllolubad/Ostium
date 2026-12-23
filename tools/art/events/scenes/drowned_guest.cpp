@@ -5,7 +5,7 @@
 #include "baths.h"
 static const float WY = .46f;
 void build() {
-  camera({-.28f, 1.26f, -.62f}, {.24f, .84f, .80f}, 48); lamp({-1.05f, 1.35f, .45f}, 0xffb468, 3.0f, 3.6f, 1, 6); lamp({.9f, 2.0f, 2.2f}, 0xffc88a, 1.1f, 4.0f, 0); lamp({-.4f, 1.9f, -1.8f}, 0x9cc4bc, 1.0f, 5, 1, 8); look("\"near\":1.75,\"amb\":\"#3a3c38\",\"ambk\":0.65,\"air\":\"#6e6450\",\"airz\":[2.4,6.5],\"airk\":0.7,\"fill\":\"#8aa89c\",\"fillk\":0.22,\"bg\":\"#5c5444\",\"sheen\":0.9");
+  camera({-.20f, 1.08f, -.36f}, {.30f, .52f, .92f}, 50); lamp({-1.05f, 1.35f, .45f}, 0xffb468, 3.0f, 3.6f, 1, 6); lamp({.9f, 2.0f, 2.2f}, 0xffc88a, 1.1f, 4.0f, 0); lamp({-.4f, 1.9f, -1.8f}, 0x9cc4bc, 1.0f, 5, 1, 8); look("\"near\":1.75,\"amb\":\"#3a3c38\",\"ambk\":0.65,\"air\":\"#6e6450\",\"airz\":[2.4,6.5],\"airk\":0.7,\"fill\":\"#8aa89c\",\"fillk\":0.22,\"bg\":\"#5c5444\",\"sheen\":0.9");
   air(.9f, 5.0f, [](v3 p) { float in = ss(-1.0f, -.85f, p.x) * ss(-.62f, -.45f, p.z); return .42f * in * steam(p, WY, .95f) + .02f; }, 0);
   Mat mb = MARBLE();
   // ---- the pool: a sunk bath with a rounded lip, its corner toward the right, a step inside

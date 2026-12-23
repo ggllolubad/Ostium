@@ -159,8 +159,7 @@ function weepingNun() {
   f.bone('tears');
   { const run = (pts, w) => { const c = curve(pts, 7), n = c.length - 1, ws = c.map((_, i) => w * (0.7 + 0.3 * Math.sin(i * 1.1) + 0.25 * Math.sin(i * 0.43))); f.flat(band(c, ws.map(v => v + 2)), '#22323e', { op: 0.75 }); f.flat(band(c, ws), '#8fb6c8', { op: 0.92 }); f.flat(band(c.map(p => add(p, [w * 0.14, 0])), ws.map((v, i) => i % 7 < 5 ? v * 0.36 : 0.2)), '#eef8fa', { op: 0.95 }); return c[n]; };
     const a = run([h([0.2, 0.02]), h([0.24, 0.12]), h([0.255, 0.26]), h([0.27, 0.4]), h([0.29, 0.5]), add(h([0.29, 0.5]), [0, 30]), add(h([0.29, 0.5]), [0, 60]), [add(h([0.29, 0.5]), [0, 0])[0], 428]], 3.6), b = run([h([0.31, 0.0]), h([0.36, 0.08]), h([0.425, 0.14]), add(h([0.43, 0.15]), [0, 26]), add(h([0.43, 0.15]), [0, 70]), [h([0.43, 0.15])[0], 430]], 3);
-    for (const p of [a, b]) { for (const [dx, dy] of [[-8, -5], [-4, -10], [6, -9], [9, -4]]) f.stroke([p, add(p, [dx * 0.6, dy]), add(p, [dx, dy * 0.6])], 1.6, '#cfe4ea', { op: 0.85 }); f.flat(ell(p, 5, 1.8, 0, 9), '#cfe4ea', { op: 0.6 }); }
-    for (const [x, y, l] of [[336, 470, 34], [350, 462, 48], [343, 470, 20]]) { weep(f, [[x, y], [x + 0.6, y + l * 0.5], [x, y + l]], 2.2, { end: 0.9 }); } }
+    for (const p of [a, b]) { for (const [dx, dy] of [[-8, -5], [-4, -10], [6, -9], [9, -4]]) f.stroke([p, add(p, [dx * 0.6, dy]), add(p, [dx, dy * 0.6])], 1.6, '#cfe4ea', { op: 0.85 }); f.flat(ell(p, 5, 1.8, 0, 9), '#cfe4ea', { op: 0.6 }); } }
   return f;
 }
 module.exports = { weepingNun, heroes: [{ key: 'weeping_nun', w: 600, h: 820, flip: true, build: weepingNun }] };

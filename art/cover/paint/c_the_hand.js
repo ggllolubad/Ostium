@@ -64,7 +64,7 @@ const layer = (label, body, extra = '') => (process.env.ONLY && !process.env.ONL
 // ---------------------------------------------------------------- the scene (drawn in 1260 x 1000 cover space)
 // palette (brief): ground #05070C..#0E1622; the King a low cold blue-grey, skin a dead grey-green; the one loud
 // colour the cards' fire (#FF8C28 core, #FFC46A highlights); the title bone, blood red and black
-const C = { g0: '#05070c', g1: '#0e1622', skin: '#46524f', skinD: '#232b2b', skinL: '#6f8296', rim: '#a9c2d6', fire: '#ff8c28', fireL: '#ffc46a', wood: '#4f4a40', woodL: '#8d9294', weed: '#24382c', steel: '#4a4f58', steelD: '#1c1f25' };
+const C = { g0: '#05070c', g1: '#0e1622', skin: '#46524f', skinD: '#232b2b', skinL: '#6f8296', rim: '#a9c2d6', fire: '#ff8c28', fireL: '#ffc46a', wood: '#67583a', woodL: '#a3946c', weed: '#24382c', steel: '#4a4f58', steelD: '#1c1f25' };
 const K0 = [640, 432], KS = 1.1;   // KS: the face's size (ink weights stay as they are)   // the King's face: origin between the eyes
 const G = [630, 880];    // the fan's pivot, in the fist
 
@@ -175,6 +175,21 @@ function king() {
   for (let k = 0; k < 60; k++) { const x0 = -200 + k * 7 + (R() - 0.5) * 6, y0 = 200 + Math.abs(x0) * 0.1, wv = (R() - 0.5) * 40; s += ink(smooth(T([[x0, y0], [x0 + wv * 0.5, y0 + 150 + R() * 60], [x0 * 0.8 + wv, y0 + 300 + R() * 120]]), false), 2 + R() * 3, 0.5, R() < 0.5 ? '#8d9894' : '#121718'); }
   s += fill(beard, lin(0, oy + 220, 0, oy + 640, [[0, '#000', 0], [1, '#04060a', 0.9]])) + '</g>';
   inkS += ink(beard, LW, 0.8);
+  // as he is drawn now (rigs_li/drowned_king, 2026-12-22): the wet hair hanging from under the crown past his ears, a moustache drooping
+  // either side of the mouth, and the hole rotted through one cheek with the teeth showing
+  for (const sx of [1, -1]) {
+    const lock = smooth(M([[168, -196], [236, -176], [272, -60], [286, 80], [292, 240], [262, 400], [232, 330], [226, 180], [216, 60], [204, -60], [182, -140]], sx));
+    s += fill(lock, '#3c4643') + `<g clip-path="${clip(lock)}">`;
+    for (let k = 0; k < 15; k++) { const x0 = 172 + k * 7, w = (R() - 0.5) * 16; s += ink(smooth(M([[x0 - 6, -200], [x0 + 20 + w, -40], [x0 + 26 - w, 130], [x0 + 18 + w, 400]], sx), false), 2 + R() * 3.4, 0.6, k % 3 ? '#141a1b' : '#8d9a96'); }
+    s += '</g>'; inkS += ink(lock, LW + 0.6) + ink(smooth(M([[214, -170], [244, -30], [250, 150], [240, 320]], sx), false), LW * 0.8, 0.7);
+    const mo = smooth(M([[2, 134], [40, 130], [84, 142], [116, 176], [128, 230], [124, 286], [106, 236], [84, 190], [46, 162], [4, 158]], sx));
+    s += fill(mo, '#66716c') + `<g clip-path="${clip(mo)}">`;
+    for (let k = 0; k < 7; k++) s += ink(smooth(M([[4, 136 + k * 4], [54, 138 + k * 5], [96 - k * 2, 170 + k * 5], [120 - k * 3, 280]], sx), false), 2.4, 0.65, k % 2 ? '#1a2021' : '#a9b5af');
+    s += '</g>'; inkS += ink(mo, LW + 0.4);
+  }
+  { const hole = smooth(T([[128, 118], [160, 120], [186, 146], [190, 172], [166, 178], [138, 156]]));
+    s += fill(hole, '#090b0c') + `<g clip-path="${clip(hole)}">`; for (let k = 0; k < 4; k++) s += `<path d="${smooth(T([[132 + k * 14, 126 + k * 9], [145 + k * 14, 128 + k * 10], [143 + k * 14, 150 + k * 9], [131 + k * 14, 146 + k * 9]]), true, 0.7)}" fill="#b9b294" stroke="${INK}" stroke-width="2"/>`;
+    s += '</g>'; inkS += ink(hole, LW + 0.6) + ink(smooth(T([[190, 172], [204, 188], [200, 206]]), false), LW * 0.8) + ink(smooth(T([[128, 118], [116, 104]]), false), LW * 0.8); }
   // wet: a cold sheen on the brow and cheekbones, water running down from under the crown
   let wet = '';
   for (const [x, y, l] of [[-150, -110, 40], [130, -96, 50], [-60, -140, 26]]) wet += ink(P(T([[x, y], [x + l, y - l * 0.18]])), 3, 0.55, '#c8dce8');
@@ -224,7 +239,11 @@ function crown() {
   // the band: twisted wood round the brow, bowed up at the front (seen from below)
   const top = T([[-252, -170], [-140, -198], [0, -210], [140, -198], [252, -170]]), bot = T([[250, -122], [140, -146], [0, -156], [-140, -146], [-250, -122]]);
   const band = smooth(top.concat(bot), true, 0.8);
-  s += fill(band, '#4a4438') + hatch(band, band, { op: 0.55, pat: 'hD', cross: true, op2: 0.3 });
+  s += fill(band, '#7b6a40') + hatch(band, band, { op: 0.5, pat: 'hD', cross: true, op2: 0.25 });
+  // the gilt circlet: gone green in its seams, dark sea-stones set along it, ermine showing under its lower edge
+  for (let k = 0; k < 9; k++) { const t = (k + 0.5) / 9; s += `<ellipse cx="${f1(lerp(top[0], top[4], t)[0])}" cy="${f1(oy - 160 * KS - Math.sin(t * Math.PI) * 34)}" rx="${f1(14 + R() * 14)}" ry="6" fill="#3f6a5c" opacity="0.6"/>`; }
+  for (const t of [0.14, 0.32, 0.5, 0.68, 0.86]) { const x = lerp(top[0], top[4], t)[0], y = oy - 146 * KS - Math.sin(t * Math.PI) * 38, r = t === 0.5 ? 17 : 12; s += `<rect x="${f1(x - r)}" y="${f1(y - r * 0.8)}" width="${f1(r * 2)}" height="${f1(r * 1.6)}" rx="4" fill="#1f474c" stroke="${INK}" stroke-width="4"/><path d="M${f1(x - r * 0.6)} ${f1(y - r * 0.35)} h${f1(r * 0.8)}" stroke="#a9d8dc" stroke-width="3" opacity="0.8"/>`; }
+  { let e = []; for (let k = 0; k <= 26; k++) { const t = k / 26, x = lerp(bot[4], bot[0], t)[0], y = oy - 122 * KS - Math.sin(t * Math.PI) * 37; e.push([x, y + (k % 2 ? 22 : 9) + R() * 5]); } const er = P(bot.slice().reverse().concat(e.reverse())) + ' Z'; s += fill(er, '#8f968f') + hatch(er, er, { op: 0.4, pat: 'hC' }); inkS += ink(er, LW); }
   for (let k = 0; k < 9; k++) { const a = lerp(top[0], top[4], k / 9), t = k / 8; inkS += ink(smooth([[a[0] + 10, top[0][1] - 26 + Math.sin(t * Math.PI) * -40], [a[0] + 34, oy - 180 - Math.sin(t * Math.PI) * 18], [a[0] + 46, oy - 136 - Math.sin(t * Math.PI) * 16]], false), LW * 0.8, 0.8); }
   s += ink(smooth(top, false), 2.6, 0.9, C.woodL);
   inkS += ink(band, HW);
@@ -301,8 +320,8 @@ function plate(d, o = {}) {
 const band = (y0, y1, x0 = -400, x1 = 400) => `M${x0} ${y0} L${x1} ${y0} L${x1} ${y1} L${x0} ${y1} Z`;
 
 // ---- a gauntlet holding cards: the Bulwark's (rigs_li/bulwark: grey riveted plate, brown leather, mail at the
-// wrist). Seen from the palm's side, as a player holds his own hand of cards: the fingers are behind the cards and do
-// not show; the thumb lies on the cards' faces; below the cards' foot the leather palm's heel, the mail at the wrist
+// wrist). Seen from the palm's side, as a player holds his own hand of cards: the fingers go up behind the cards
+// (handFore, handCurl: what shows of them); the thumb lies on the cards' faces; below the cards' foot the leather palm's heel, the mail at the wrist
 // and the flared cuff, the forearm coming toward us out of the frame. Drawn for a right hand at the origin (the grip:
 // where the cards' feet sit in the crook of the thumb), cards above. Palm toward us, the thumb is on the hand's own side:
 // drawn as a LEFT hand (thumb at our left); the right hand is the same drawn mirrored.
@@ -327,10 +346,36 @@ function handBack() {
   s += plate(palm, { col: '#5a3e2c', topF: band(-400, 24), topCol: '#b07a46', spec: smooth([[-110, 22], [-20, 18], [70, 16]], false), rim: smooth([[-124, 30], [-96, 96], [-40, 120]], false), under: smooth([[-140, 70], [120, 60], [120, 140], [-140, 140]]), underCol: '#1e140e' });
   for (let k = 0; k < 9; k++) s += `<path d="M${f1(-100 + k * 22)} ${f1(46 + Math.sin(k) * 4)} l6 0" stroke="#c8a070" stroke-width="2" opacity="0.6"/>`;   // stitching
   inkS += ink(palm, HW) + ink(smooth([[-112, 30], [-60, 60], [-20, 112]], false), LW * 0.8, 0.8);   // the crease of the thumb's ball
-  const heel = smooth([[-10, 60], [74, 52], [88, 94], [52, 118], [-6, 110]], true, 0.8);
-  s += plate(heel, { topF: band(-400, 70), under: band(96, 400), spec: smooth([[0, 62], [70, 56]], false) }) + rivet(14, 84, 5.5) + rivet(66, 78, 5.5);
-  inkS += ink(heel, LW + 0.6);
   return { s, inkS };
+}
+// one gauntleted finger along a bent centre line, root to tip: overlapping plates on a leather glove, blunt at the end, the upper
+// edge struck by the cards' light and the lower in hatched shadow
+function finger(pts, w0, w1, seams) {
+  let s = '', inkS = '';
+  const N = 14, cl = [], at = t => { const q = t * (pts.length - 1), k = Math.min(pts.length - 2, Math.floor(q)), u = q - k, p = i => pts[Math.max(0, Math.min(pts.length - 1, i))];
+    return [0, 1].map(c => 0.5 * (2 * p(k)[c] + (p(k + 1)[c] - p(k - 1)[c]) * u + (2 * p(k - 1)[c] - 5 * p(k)[c] + 4 * p(k + 1)[c] - p(k + 2)[c]) * u * u + (3 * p(k)[c] - p(k - 1)[c] - 3 * p(k + 1)[c] + p(k + 2)[c]) * u * u * u)); };
+  for (let i = 0; i <= N; i++) cl.push(at(i / N));
+  const dir = i => { const a = cl[Math.max(0, i - 1)], b = cl[Math.min(N, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
+  const wid = i => w0 + (w1 - w0) * i / N + 2.2 * Math.sin(i * 1.4), off = (i, k) => { const d = dir(i), n = [-d[1], d[0]], up = n[1] < 0 ? 1 : -1, w = wid(i) * k * up; return [cl[i][0] + n[0] * w, cl[i][1] + n[1] * w]; };   // k = 1: the upper edge
+  const d1 = dir(N), tip = [0.82, 0.4, -0.05, -0.5, -0.86].map(k => { const o = off(N, k), e = Math.sqrt(1 - k * k) * w1 * 0.92; return [o[0] + d1[0] * e, o[1] + d1[1] * e]; });
+  const top = cl.map((_, i) => off(i, 1)), bot = cl.map((_, i) => off(i, -1)), d0 = dir(0), root = [-0.7, 0, 0.7].map(k => { const o = off(0, k), e = Math.sqrt(1 - k * k) * w0 * 0.62; return [o[0] - d0[0] * e, o[1] - d0[1] * e]; }), d = smooth(top.concat(tip, bot.slice().reverse(), root), true, 0.8);   // the knuckle rounds back out of sight
+  s += `<path d="${d}" transform="translate(5 13)" fill="#000" opacity="0.5" filter="${blurF(6)}"/>`;
+  s += fill(d, ST.front) + `<g clip-path="${clip(d)}">` + fill(smooth([root[2]].concat(top, tip.slice(0, 2), cl.map((_, i) => off(i, 0.30)).reverse()), true, 0.5), ST.top);
+  const dk = smooth(bot.concat(tip.slice(3).reverse(), cl.map((_, i) => off(i, -0.36)).reverse()), true, 0.5);
+  s += fill(dk, ST.under, 0.9) + hatch(dk, null, { op: 0.6, cross: true, op2: 0.35 }) + `<path d="${d}" fill="url(#mottle)" opacity="0.75"/><path d="${d}" fill="url(#grit)" opacity="0.65"/>` + ink(smooth(cl.map((_, i) => off(i, 0.72)), false), 3, 0.85, ST.spec);
+  for (const i of seams) {   // each plate rides over the next: a bowed edge, a sliver of shade under it, a rivet
+    const e = k => { const q = off(i, k); return [q[0] + d1[0] * 7 * (1 - k * k), q[1] + d1[1] * 7 * (1 - k * k)]; }, f = [1.1, 0.5, 0, -0.5, -1.1].map(e);
+    s += fill(smooth(f.concat(f.map(q => [q[0] + dir(i)[0] * 9, q[1] + dir(i)[1] * 9]).reverse()), true, 0.3), '#000', 0.4) + ink(smooth(f.map(q => [q[0] - dir(i)[0] * 4, q[1] - dir(i)[1] * 4]).slice(0, 3), false), 2.4, 0.7, ST.spec); inkS += ink(smooth(f, false), LW + 0.4);
+  }
+  s += '</g>'; for (const i of seams) { const q = off(Math.max(0, i - 2), 0.05); s += rivet(q[0], q[1], 4.2); }
+  return { s, inkS: inkS + ink(d, HW) };
+}
+// the fingers that show: the forefinger's end comes round the edge of the cards from behind (under them), and the last two are curled
+// round the cards' foot into the palm (over them), so the hand is seen to hold what it holds (2026-12-23)
+const handFore = () => finger([[-20, -50], [-84, -112], [-146, -150]], 30, 23, [5, 10]);
+function handCurl() {
+  const a = finger([[94, 80], [34, 70], [-34, 82]], 25, 21, [4, 9]), b = finger([[102, 28], [40, 8], [-40, 22]], 29, 24, [4, 9]);
+  return { s: a.s + `<g filter="url(#wob)">${a.inkS}</g>` + b.s + `<g filter="url(#wob)">${b.inkS}</g>` };
 }
 function handThumb() {
   let s = '', inkS = '';
@@ -392,12 +437,12 @@ const K = king(), CR = crown();
 const fan = FAN.map(([cid, a]) => card(cid, [GR[0] + rotv([0, -REACH], a)[0], GR[1] + rotv([0, -REACH], a)[1]], a));
 const play = card(PLAY[0], PLAY[1], PLAY[2], { hot: true });
 const GL = [PLAY[1][0] + rotv([0, CH / 2 + 8], PLAY[2])[0], PLAY[1][1] + rotv([0, CH / 2 + 8], PLAY[2])[1]];
-const HB = handBack(), HT = handThumb();
-const handB = (g, a, left) => place(g, a, left, HB.s + `<g filter="url(#wob)">${HB.inkS}</g>`);
-const handT = (g, a, left) => place(g, a, left, HT.s + `<g filter="url(#wob)">${HT.inkS}</g>`);
+const HB = handBack(), HF = handFore(), HC = handCurl(), HT = handThumb();
+const handB = (g, a, left) => place(g, a, left, HB.s + `<g filter="url(#wob)">${HB.inkS}</g>` + HF.s + `<g filter="url(#wob)">${HF.inkS}</g>`);
+const handT = (g, a, left) => place(g, a, left, HC.s + HT.s + `<g filter="url(#wob)">${HT.inkS}</g>`);
 const eyeY = K0[1] + 6 * KS;
 // the dark laid over him: he is only a presence behind the cards, his eyes catching their light
-const dark = `<rect x="-400" y="-200" width="2060" height="1400" fill="${rad(640, eyeY + 30, 560, [[0, '#04060a', 0.55], [0.35, '#04060a', 0.72], [0.75, '#04060a', 0.9], [1, '#04060a', 0.97]], 0.6)}"/>`;
+const dark = `<rect x="-400" y="-200" width="2060" height="1400" fill="${rad(640, eyeY + 30, 560, [[0, '#04060a', 0.38], [0.35, '#04060a', 0.56], [0.75, '#04060a', 0.84], [1, '#04060a', 0.95]], 0.6)}"/>`;
 const bloom = (c, r, op) => `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${r}" ry="${f1(r * 0.75)}" fill="${rad(c[0], c[1], r, [[0, C.fire, op], [0.5, '#c0501c', op * 0.4], [1, '#c0501c', 0]], 0.75)}" style="mix-blend-mode:screen"/>`;
 const scene = layer('background', background()) +
   layer('king', CR.back + `<g filter="url(#wob)">${CR.backInk}</g>` + K.head + `<g filter="url(#wob)">${K.ink1}</g>` + K.wet + K.s + `<g filter="url(#wob)">${K.inkS}</g>` + CR.s + `<g filter="url(#wob)">${CR.inkS}</g>` + bubbles() +
@@ -414,7 +459,7 @@ if (FRAME === 'social') {
   body = `<g transform="translate(520 -10) scale(0.66)">${scene}</g>` + `<rect width="${W}" height="${H}" fill="${lin(0, 0, W, 0, [[0, C.g0, 1], [0.38, C.g0, 0.9], [0.55, C.g0, 0]])}"/>` +
     (TITLE ? layer('title', title({ x: 330, y: 330, size: 210, sub: 'A Dark Fantasy Roguelike Deckbuilder', subY: 392, subSize: 23 })) : '');
 } else {
-  body = scene + (TITLE ? layer('title', title({ x: 630, y: 262, size: 372, sub: 'A Dark Fantasy Roguelike Deckbuilder', subY: 308, subSize: 30 })) : '');
+  body = scene + (TITLE ? layer('title', title({ x: 630, y: 277, size: 347, sub: 'A Dark Fantasy Roguelike Deckbuilder', subY: 323, subSize: 30 })) : '');
 }
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${DEFS.join('\n')}</defs>${process.env.ONLY ? '' : `<rect width="${W}" height="${H}" fill="${C.g0}"/>`}${body}</svg>`;
 fs.mkdirSync(path.dirname(path.resolve(OUT)), { recursive: true });
