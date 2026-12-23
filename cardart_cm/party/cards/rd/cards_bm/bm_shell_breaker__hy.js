@@ -1,0 +1,11 @@
+'use strict';
+// Shell Breaker (bm-h, 2026-12-22). From behind the foe's own shield. It is dark in here, its arm is through the straps, it thinks it is safe -> the beak of the bill comes through the boards from the other side, straight at us: planks torn open round it and bent inward, the light of the fire outside in every joint.
+// Anchor: the beak and the torn boards. Light: behind the shield. Layers: light -> planks -> blade seen through the hole -> flaps -> beak -> arm, straps -> chips.
+const K = require('../r2kit'), BM = require('../parts_bm'), B4 = require('../parts_bm4'), PV = require('../parts_pv'), X = require('../parts_x1'), { hy } = K;
+module.exports = () => { const C = hy.card('bm_shell_breaker', { land: [600, 240] }), p = [610, 236]; B4.shieldInside(C, p, { R: 150, a: -7 });
+  for (const [a, b, t, w, sd] of [[[476, 150], [486, 252], [270, 128], 20, 4], [[744, 92], [778, 204], [960, 40], 22, 5], [[782, 262], [764, 326], [872, 346], 13, 9], [[478, 300], [520, 372], [408, 418], 14, 6], [[560, 100], [690, 90], [600, 6], 18, 7]]) B4.tornFlap(C, a, b, t, { seed: sd, w });
+  B4.beakSpike(C, [650, 180], 84, [566, 476]);
+  for (const [x0, y0, x1, y1] of [[250, 400, 262, 640], [900, 372, 916, 640]]) { X.line(C, [[x0 - 4, y0], [(x0 + x1) / 2 - 24, (y0 + y1) / 2], [x1, y1]], 60, '#0a0504'); X.line(C, [[x0 - 4, y0], [(x0 + x1) / 2 - 24, (y0 + y1) / 2], [x1, y1]], 48, '#5a3620'); }
+  PV.sleeve(C, [-80, 640], [240, 560], [872, 520], 2.5, { col: '#0a0707', rim: '#e8a860', op: 0.9, hand: null, drop: 0, lw: 5 }); PV.gripFist(C, [896, 520], [0.16, 1], 2.5, { col: '#0c0908', rim: '#e8a860', op: 0.9 });
+  for (const [x, y, h] of [[258, 494, 138]]) { const q = K.smooth([[x - 36, y - h * 0.62], [x + 34, y - h * 0.66], [x + 46, y], [x + 40, y + h], [x - 34, y + h], [x - 40, y]], true, 0.6); X.body(C, q, { col: '#7a4a2a', dark: '#1c0e06', lite: '#ffc880', w: 6, r: 14 }); for (const o of [-24, 24]) for (let i = 0; i < 9; i++) X.line(C, [[x + o, y - h * 0.5 + i * 22], [x + o + 1, y - h * 0.5 + i * 22 + 11]], 3, '#e8c088', 0.8); }
+  BM.shards(C, [[410, 300, 30, 20], [820, 40, 28, 60], [430, 40, 24, 130], [960, 210, 26, 90], [700, 420, 24, 40], [300, 90, 22, 200], [480, 470, 20, 100], [1030, 60, 18, 10]], 'wood'); return C.svg(); };

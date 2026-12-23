@@ -1,0 +1,11 @@
+'use strict';
+// Batter (bm-h, 2026-12-22). A sheep pen buried in snow, night. The foe has its sword up, blade and forearm crusted with ice -> he has the haft level in both fists, a fist at each side, and rams it out from the chest like a bar -> it meets the sword between his fists: the frozen blade snaps off short and goes spinning over the foe's head, ice bursts from the forearm.
+// Anchor: the haft through the broken sword. Light: moon, upper right. Layers: snow, hurdle, sheep -> foe, arm, stub -> him, haft -> flying blade, ice.
+const K = require('../r2kit'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), B4 = require('../parts_bm4'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), { hy } = K;
+module.exports = () => { const C = hy.card('bm_batter', { land: [600, 270] }), lit = '#d4e6f8', L = [700, 90]; PV.snowfield(C, { moon: [716, 84], gy: 430 }); BM.hurdle(C, [-20, 520], [470, 506], 132, { seed: 3, n: 9 }); BM.sheep(C, [980, 500], 0.86, -1, 4); BM.sheep(C, [30, 480], 0.72, -1, 7);
+  const M = Y.foe(C, [[262, 980], [262, 800], [266, 630], [276, 470], [298, 350]], 1.4, 1, { L, lit, glow: 0.14, rimW: 5, eyes: 'wide', seed: 5, head: -10, shadow: false }), g = [560, 480], tp = [664, 90]; M.arm([330, 480], [424, 600], g, null);
+  const sw = () => { W.sword(C, g, tp, { w: 22 }); BM.iceRake(C, [[584, 390], [620, 254], [652, 134]], 12, { seed: 5, spikes: 6 }); };
+  B4.halves(C, sw, [[592, 306], [610, 298], [630, 304]], [-136, -72, -58, [632, 210]], [0, 0, 0], { th: 5, kind: 'iron', seed: 3 }); M.grip(g, -76);
+  B4.icePlate(C, [[440, 566], [480, 524], [514, 530], [524, 560], [476, 612], [438, 606]], [10, -12], { op: 0.5, seed: 4, cracks: 2 });
+  const b = BM.bill(C, [424, 328], [1100, 404], { side: -1, k: 1.12, hk: 1.32 }), P = BM.man(C, { at: [866, 588], scale: 1.28, mirror: true, pose: { torso: 16, head: 0 }, bill: b, n: 0.9, f: 0.13, lit, dx: -5, noBill: true, el: { n: 1, f: 1 } }); P.put(); b.put(); P.over(['fist_f', 'arm_n', 'spaulder', 'fist_n']);
+  B4.iceBits(C, [[540, 214, 26, 20], [506, 330, 22, 80], [588, 196, 17, 140], [470, 200, 18, 40], [546, 356, 15, 10], [660, 226, 14, 60], [420, 300, 14, 100], [612, 470, 16, 30]]); PV.snowFall(C, 60, 5); return C.svg(); };

@@ -74,3 +74,15 @@
 - The spike over a pulled foe: P.put() + b.put() in a clip on his side, never putWith.
 - Places used: forgeYard (flipped), dawnRiver, stoneRoom + roughDoor, granary + flourFloor(C, null), floodTrench, fairGround, wheatEdge, washAlley, quayTop, hall + feastTable, judgementHall + throneSteps, netLoft, drawbridge, turretStair, woods + hedge (twice), fogField, nave, wellHouse, crossroads, boardsTop.
 - Stances used: bill flung up-right, close; wringing at chin height; own eyes; high butt, lean back; steep down from a bank; haft over the shoulder, walking off; one knee, level pull; ram along the shoulder; back view through a mesh; haft as a roof; one hand back, bill upright; hand on a shoulder.
+
+## Lessons from batches G and H (2026-12-22). B4 = parts_bm4.js
+- Two allies: both UPRIGHT, 200 px between their hips, side by side (he further back and higher), back to back, or face to face (hold_them_up). Never a lower or bent ally in front of him, no foe right behind either of them.
+- Breaking: B4.halves(C, fn, crack, a, b, { th, kind: 'wood' | 'iron' | 'ice' }): fn draws the whole thing, crack = points from rim to rim no wider than the thing, a / b = [dx, dy, turn, pivot] of the left / right piece. Pieces must stay off hoods and faces.
+- Ice: B4.icePlate(C, face, [dx, dy], { op }) op 0.2 to 0.4 on a body (robe shows), 0.9 for a loose slab; B4.iceBreak(C, fn, [[polygon, dx, dy, turn]..]) = a frozen figure in blocks; iceBits = lumps. Uneven slabs, no 2 x 2 grid.
+- Bolts: B4.stuckBolt(C, p, deg, L, { w, wood: null for plate }): head buried. crackAt: narrow gape, blood from two places only, or it reads as a mouth. PV.xbow cant 0.26 = bow lying flat. beakSpike, tornFlap (few, uneven: an even ring is a flower), shieldInside.
+- From above: snowTop, tracks, castShadow, topBulwark, topRush(C, p, a, k, { l, r, tail: 0.42 }) returns fists l, r and fist(): long tails = a man lying down. From behind, near: backBulwark, backDuelist.
+- Close: brimFace(C, { mirror: R => .. }) + mirrorFoe, greenLamp, linenShoulder. Object: castBadge (solid metal; an oval with a dark field = a mirror), oldBlood, tabardChair, sideTable, skiff, wetNet (net over objects, never over people).
+- Things: menhir (slanted flat tops), fallenCloak, breath (short puffs), tufts, treadleStone, sparkFan, vat. frontMan is toy-like: do not use; hatMan for a company seen from the front.
+- Places used: stoneHill, drain, rampart, caskCellar, snowTop, siegeTrench, moorAbove, burningFarm; iceCave, dyerYard, frozenSquare, snowfield + hurdle, armouryBench, frozenSea + serac, castleKitchen, grindShed, stormGable, netLoft.
+- Stances used: planted bill, leaning back; from behind two allies; hand on an ally's shoulder (twice); from above; face only; hug and haul; both arms overhead, beak down; level swing; haft rammed out level; rising cut; blade on a wheel; straight down at us.
+- A haft from over the head must pass above his brim: lower him or raise the butt until it does.

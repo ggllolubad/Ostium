@@ -4,7 +4,7 @@ CM = /home/claude/cardart_cm. In every shell first: `export NODE_PATH=$(npm root
    (rig, bill, helpers, the reviewer's lessons from batches A and B), CM/sheets/bm_pictures.md (header and your batch only). Skim CM/cheat/API_shared.md. No other reading of whole files: grep a
    function, read its lines.
 2. Look at passed cards: CM/out/bm/_full/bm_bill_and_hook.png, bm_haft_block.png, bm_long_reach.png, bm_chop.png; bm_hold_the_rank.png, bm_take_the_front.png, bm_two_as_one.png; read the sources of two (party/cards/rd/cards_bm/bm_take_the_front__hy.js, bm_hold_the_rank__hy.js).
-3. Draw. Card files: party/cards/rd/cards_bm/<id>__hy.js. New helpers go in a NEW parts file, party/cards/rd/parts_bm4.js (parts_bm.js, parts_bm2.js, parts_bm3.js and all shared files are read-only for you; use their helpers first). Render: `CM/rb.sh bm <id>`.
+3. Draw. Card files: party/cards/rd/cards_bm/<id>__hy.js. New helpers go in YOUR OWN new parts file (its name is in your task; parts_bm.js, parts_bm2.js, parts_bm3.js, parts_bm4.js and all shared files are read-only; use their helpers first). Other helpers draw at the same time: render only your own ids, with `RD_HAND_DIR=cards_bm RD_OUT=/home/claude/cardart_cm/out/bm node render_all.js <ids>` from CM/party/cards/rd (NOT rb.sh: it clears shared files), then delete out/bm/_full/<your ids>.svg. 
    Card text and name: /home/claude/ostium/data/cards.json (a dict by id). The picture shows the name first, the effect second.
 4. Each card: draw, render, LOOK at CM/out/bm/_full/<id>.png at full size, name its three worst faults, fix them, look again; at least two looks. Then shrink it to 117 px wide and say in one second what it shows.
    Check each time: both fists closed on one unbroken haft in front of the chest, at the ribs or above; the whole bill readable; the hook really in what it pulls; foes with weapon, arms and a clear shape,
@@ -21,3 +21,6 @@ Keep usage low: crops instead of full views where a crop answers it; no narratio
    never sags. No foe or ally directly behind a bent or kneeling figure, no open hand at another's hip or groin. Two wounds are never level and mirrored on a breast. Blood in thin ropes and drops, never spiky crowns or chunks.
    Fists never over his chin or mouth. Hands that hold each other: one closed fist round a wrist or forearm, both arms drawn sharp. Allies in poses that make sense for a wounded, armed fighter.
    Rigs have no front view: "front" in the table = the nearest side or three-quarter staging, or a hand-built back view (B2.manBack).
+10. From G and H: ally cards default to both UPRIGHT, side by side or facing, hips far apart; nobody behind a lower, bent or kneeling ally; no kneeling ally with a blade above. Blood on badges, glass or metal is splashed and broken, never a
+   fill level. Weapons never cross a foe's own face. Reflected or small things keep their real detail. Foes from above are foreshortened (B4.topRush, B3.topStand). No racks of bottles. No foe behind a net, bars or mesh. Breaks: B4.halves, icePlate, iceBreak, iceBits.
+   After every repair look at the whole card again: repairs often fix the named fault and make a new one beside it.

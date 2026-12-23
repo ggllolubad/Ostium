@@ -1,0 +1,12 @@
+'use strict';
+// Rime Splitter (bm-h, 2026-12-22). The edge of a glacier. The foe has frozen solid where it stood -> one stroke through its middle -> it bursts like a jar: hood with its eyes, shoulder and axe arm, breast, skirts, each a thick block of ice with its own part of it still inside, driven apart by the blade.
+// Anchor: the hood in its block; second: the blade in the middle of the burst. Light: pale sun, left. Layers: ice sea, seracs -> stump -> pieces -> blade -> him -> small ice.
+const K = require('../r2kit'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), B4 = require('../parts_bm4'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), { hy } = K;
+module.exports = () => { const C = hy.card('bm_rime_splitter', { land: [420, 300] }), lit = '#eaf6ff', L = [330, 150]; W.frozenSea(C, { hor: 330 }); B4.serac(C, 640, 1160, 210, 420, { seed: 4 }); BM.shade(C, 890, 594, 180); BM.shade(C, 360, 600, 190);
+  const foe = () => { const h = B2.backArm(C, [440, 300], [540, 250], [526, 142], 1.02, '#b8d4e4', -92); W.battleAxe(C, [528, 210], [518, 20], { sd: 1, W: 66 }); h.fist(); Y.foe(C, [[380, 640], [380, 530], [376, 420], [368, 320], [354, 252]], 1.08, 1, { L, lit, glow: 0.1, rimW: 5, eyes: 'wide', seed: 5, head: -4, shadow: false }); };
+  const P0 = [404, 350]; B4.iceBreak(C, foe, [
+    [[[268, 452], [330, 430], [392, 446], [400, 520], [384, 606], [262, 612], [248, 520]], -34, 6, -5], [[[400, 440], [468, 420], [506, 500], [500, 610], [396, 606]], 26, 10, 7],
+    [[[262, 330], [330, 316], [372, 350], [364, 420], [290, 436], [250, 400]], -92, 26, -24], [[[384, 336], [452, 330], [486, 396], [440, 428], [382, 422]], 66, 6, 18],
+    [[[444, 264], [512, 226], [566, 230], [572, 116], [620, 60], [606, 0], [500, -6], [474, 120], [462, 200]], 54, 6, 22], [[[262, 214], [292, 120], [352, 74], [410, 110], [440, 190], [430, 262], [380, 300], [310, 304]], -42, -36, -13]], { op: 0.26 });
+  const b = BM.bill(C, [1066, 216], [286, 372], { side: -1, k: 0.96, hk: 1.6 }), P = BM.man(C, { at: [884, 384], scale: 0.92, mirror: true, pose: { torso: 22, head: -6 }, feet: { n: [1006, 574], f: [764, 582] }, bill: b, n: 0.1, f: 0.52, lit, dx: -5, noBill: true, el: { n: -1 } }); P.putWith(b); void P0;
+  B4.iceBits(C, [[236, 330, 24, 20], [180, 236, 30, 70], [470, 316, 20, 40], [120, 340, 22, 110], [226, 130, 18, 10], [146, 470, 26, 50], [560, 330, 16, 80], [440, 70, 20, 30], [96, 200, 16, 0], [90, 580, 28, 20], [560, 590, 24, 60], [206, 590, 18, 90]]); return C.svg(); };
