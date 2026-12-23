@@ -22,7 +22,7 @@ module.exports = (course = 'fire') => {
   for (const [F, i, o, r, s] of [[F2, 12, 0.6, 34, 6], [F1, 12, 0.6, 44, 4]]) { const h = F.at(i, o); solid(C, F, () => { E6.take6(C, course, F, { c: F.at(5, 0.1), r: r * 0.9 }, { seed: s + 3 }); E6.hit6(C, course, h, r, { dir: [1, -0.3], seed: s, avoid: F.keep(34) }); }); F.eyes(); }
   // him, up-wind of it: the brand in his fist, its burning end down in the hedge's root
   const m = him7(C, c, [at(112, 3.3), 3.3], { torso: 8, head: 4 }, { course, legs: { n: -70, f: 60 }, hipY: 284, tall: 2.16 }, (a, s) => ({ n: { to: [a[0] + 150 * s, a[1] - 92 * s], grip: 58, bend: 1, len: 1 }, f: { to: [a[0] + 84 * s, a[1] - 60 * s], grip: 60, bend: 1 } })); m.shadow(m.p[0], m.p[1] + 2, 150); m.draw(); m.eye(); m.veins('n');
-  const tu = [Math.cos(58 * Math.PI / 180), Math.sin(58 * Math.PI / 180)]; E9.torch9(C, course, [m.wr_n[0] + tu[0] * 34, m.wr_n[1] + tu[1] * 34], 58, 122, { seed: 5, wind: -62, z: 1.0 }); m.top('n', ['hand']); E9.straws9(C, 15, { avoid: [[40, 220, 250, 590], [460, 290, 670, 550], [710, 290, 870, 490], [970, 290, 1060, 460]] });
+  const tu = [Math.cos(58 * Math.PI / 180), Math.sin(58 * Math.PI / 180)]; E9.torch9(C, course, [m.wr_n[0] + tu[0] * 34, m.wr_n[1] + tu[1] * 34], 58, 122, { seed: 5, wind: course === 'toxin' ? 82 : -62, z: course === 'toxin' ? 1.25 : 1 }); m.top('n', ['hand']); E9.straws9(C, 15, { avoid: [[40, 220, 250, 590], [460, 290, 670, 550], [710, 290, 870, 490], [970, 290, 1060, 460]] });
   return C.svg();
 };
 module.exports.courses = true;

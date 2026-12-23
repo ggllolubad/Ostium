@@ -6,11 +6,11 @@ module.exports = () => {
   const C = hy.card('crossed_glass', { land: [560, 400] }), lit = '#fff4c0';
   Z.yewMaze(C, { hz: 222, walls: [[-520, -420, 30, 1500], [420, 520, 60, 1500], [-420, -200, 560, 650], [200, 420, 440, 530], [-1000, -520, 330, 420], [-1000, -520, 800, 890], [520, 1000, 210, 300], [520, 1000, 680, 770]] });
   const s = 0.52, o = { at: [566, 212], scale: s, mirror: true, hide: ['pin', 'poppet', 'hand_f'] }, gf = [474, 178], gn = [660, 184], R = U.fit(C, 'hexweaver', { torso: 2, head: 6, skirt: 14 }, o, { n: gn, f: gf, feet: { n: [596, 308], f: [536, 304] } }); Z6.shade(C, 566, 318, 74, 9, 0.75); J.litClean(C, R, { dx: 5, dy: 3, rim: lit, solid: 1 });
-  const fistAt = (b, e) => { const h = R.J(b), a = U.ang(R.J(e), h) * U.D2; return [h[0] + Math.cos(a) * 13, h[1] + Math.sin(a) * 13]; }, ff = fistAt('hand_f', 'forearm_f'), fn = fistAt('hand_n', 'forearm_n'), HL = 60, ma = [ff[0] - 50, ff[1] + 32], mb = [fn[0] + 50, fn[1] + 32];   // each glass hangs out from a fist, its handle right through it
+  const fistAt = (b, e) => { const h = R.J(b), a = U.ang(R.J(e), h) * U.D2; return [h[0] + Math.cos(a) * 13, h[1] + Math.sin(a) * 13]; }, ff = fistAt('hand_f', 'forearm_f'), fn = fistAt('hand_n', 'forearm_n'), HL = 60, ma = [ff[0] - 50, ff[1] + 32], mb = [fn[0] + 58, fn[1] + 6];   // each glass hangs out from a fist, its handle right through it
   const o1 = { L: [560, -100], lit, eyes: 'wide', rimW: 3.6, alw: 3.2 };
   Z.lightBeam(C, ma, [340, 372], 16, 66, { op: 0.75 }); Z.lightBeam(C, mb, [778, 368], 16, 66, { op: 0.75 });   // behind the hoods: a hood must never turn pale
   Z6.shade(C, 316, 576, 110, 13, 0.7); const A = Y.foe(C, [[310, 576], [312, 512], [316, 446], [328, 390], [346, 360]], 0.6, 1, { ...o1, seed: 5, head: 4 });
-  J.up(C, A, [292, 410], [222, 438], [250, 366], true); A.sword([350, 412], [414, 468], [480, 446], 7, 300, 9.5);
+  A.arm([292, 410], [222, 438], [246, 356], 'open', true); A.sword([350, 412], [414, 468], [480, 446], 7, 300, 9.5);
   Z6.shade(C, 806, 572, 110, 13, 0.7); const B = Y.foe(C, [[812, 572], [810, 508], [804, 442], [790, 386], [772, 354]], 0.6, -1, { ...o1, seed: 8, head: 4 });
   
   Z.handGlass(C, ma, 25, 31, U.ang(ma, ff), HL, () => Z.smallFoe(C, [ma[0], ma[1]], 21, -1), { tilt: 20 }); Z.handGlass(C, mb, 25, 31, U.ang(mb, fn), HL, () => Z.smallFoe(C, [mb[0], mb[1]], 21, 1), { tilt: -20 }); { const h = R.J('hand_f'), a = U.ang(R.J('forearm_f'), h); require('../parts_hxu').farFist(C, R, s * 1.12, { m: -1 }); require('../parts_hxr').wraps(C, h, a, 7, { n: 3 }); } R.top(['hand_n']);

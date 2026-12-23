@@ -1,0 +1,32 @@
+'use strict';
+// Abyss (OB, 2026-12-23). A threshing barn seen from above the floor. She presses her open hand down on the air -> the floor has opened under the threshers' feet in a round black gulf full of stars -> boards, a flail, grain and three foes go over its rim.
+// Anchor: the gulf. Layers: back wall, doors, mows -> floor -> gulf -> foe already falling -> foe on the far rim, tipping boards -> foe at the left -> flail, grain -> her.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A2 = require('../parts_al2'), Y = require('../parts_x2'), B = require('../parts_bm'), U = require('../parts_du2'), Q = require('../parts_or4'), V = require('../parts_or5'), { hy, f } = K, { body, line, rng, PL, S, SOFT, clip, lg, rg, path, INK, mix, L2 } = Q.T;
+module.exports = () => {
+  const C = hy.card('or_event_horizon', { land: [540, 420] }), r = rng(4), lit = '#ffe0a0', cold = '#cfc0ff', fy = 196, wd = { base: '#6c4c30', dark: '#1c1009', lite: '#a8804c', edge: '#ffe8b8' };
+  // back wall: boards, the great doors open on a yard in the sun
+  path(C, `M-10,-10H1130V${fy + 4}H-10Z`, '#4c3826'); for (let i = 0; i < 34; i++) { const x = -10 + i * 34; path(C, `M${x},-10h34V${fy}h-34Z`, ['#5c4430', '#4c3826', '#6a5038'][Math.floor(r() * 3)]); line(C, [[x, -10], [x, fy]], 3.4, '#1c1009'); if (r() < 0.4) line(C, [[x + 1, -10], [x + 1, fy]], 1.6, '#ffe0a0', 0.8); }
+  path(C, `M330,-10H650V${fy}H330Z`, lg(C, [[0, '#f4ecc8'], [0.6, '#f8e4a4'], [1, '#e0c47c']], 0, 0, 0, fy), `stroke="${INK}" stroke-width="5"`); clip(C, `M330,-10H650V${fy}H330Z`, () => { path(C, S([[320, 92], [400, 74], [500, 84], [600, 66], [660, 78], [660, 140], [320, 140]]), '#b8bc7c', 'stroke="#6c7440" stroke-width="2.4"'); path(C, PL([[320, 132], [660, 128], [660, 200], [320, 200]]), '#dcc070'); for (const x of [380, 430, 586]) body(C, S([[x - 16, 150], [x - 9, 118], [x - 14, 104], [x, 110], [x + 14, 104], [x + 9, 118], [x + 16, 150]], 0.6), { col: '#d8a848', dark: '#6c4818', lite: '#fff4c0', w: 3, r: 4 }); });
+  for (const [a, b] of [[[318, -10], [318, fy + 6]], [[662, -10], [662, fy + 6]], [[60, -10], [60, fy + 4]], [[1056, -10], [1056, fy + 4]], [[190, -10], [190, fy + 4]], [[840, -10], [840, fy + 4]]]) PV.fbar(C, [a, L2(a, b, 0.5), b], [13, 13, 14], { pal: wd, t: 5, grain: 6, seed: a[0] });
+  V.hayHeap(C, [[-40, 226], [-40, 60], [20, 24], [110, 20], [190, 60], [236, 130], [262, 214], [120, 232]], { seed: 6, n: 240, ends: 60 }); V.hayHeap(C, [[760, 214], [790, 120], [850, 60], [960, 30], [1070, 40], [1160, 80], [1160, 236], [930, 228]], { seed: 9, n: 260, ends: 60 });
+  // the floor: broad boards running toward us
+  path(C, `M-10,${fy}H1130V640H-10Z`, '#8c6c48'); for (let i = -3; i < 34; i++) { const x = -160 + i * 38 + 160, k = 0.0; path(C, `M${x},${fy}h38V640h-38Z`, ['#a07c50', '#8c6a44', '#b08a5a', '#967248'][Math.floor(r() * 4)]); line(C, [[x, fy], [x, 640]], 3.4, '#2c1a0c'); line(C, [[x + 2.4, fy], [x + 2.4, 640]], 1.6, '#ffe8b8', 0.45); for (let j = 0; j < 6; j++) { const X = x + 7 + r() * 24, y = fy + r() * 420; line(C, [[X, y], [X + 1.5, y + 14], [X, y + 30]], 1.7, '#4c3018', 0.7); } const yy = fy + 30 + r() * 400; line(C, [[x, yy], [x + 38, yy]], 3, '#2c1a0c'); for (const s of [-6, 6]) for (const u of [9, 29]) C.raw(`<circle cx="${x + u}" cy="${f(yy + s)}" r="1.9" fill="#1c1009"/>`); }
+  path(C, `M-10,${fy - 6}H1130V${fy + 22}H-10Z`, '#140c06', `opacity="0.55" ${SOFT}`); path(C, 'M330,200H650L760,640H190Z', '#fff0b8', `opacity="0.26" ${SOFT}`); path(C, 'M-10,560H1130V640H-10Z', '#140c06', `opacity="0.3" ${SOFT}`);
+  for (let i = 0; i < 240; i++) { const x = r() * 1120, y = fy + 14 + r() * 400, a = r() * 3.14, l = 8 + r() * 16; line(C, [[x, y], [x + Math.cos(a) * l, y + Math.sin(a) * l * 0.5]], 2.4, i % 3 ? '#f0cc70' : '#6c4818', 0.8); }
+  // the gulf
+  const c = [520, 424], G = V.abyss(C, c, 392, 142, { seed: 6 });
+  // boards tipped in, others already adrift
+  V.boardIn(C, [668, 262], [700, 372], 36, { seed: 4 }); V.boardIn(C, [330, 276], [306, 368], 36, { seed: 7 }); V.boardIn(C, [610, 468], [672, 440], 20, { seed: 5, th: 4 }); V.boardIn(C, [300, 494], [356, 516], 16, { seed: 8, th: 4 });
+  // a foe already gone in, turning over
+  const st = { L: [520, 100], lit: cold, rimW: 3, glow: 0.42, shadow: false }; { B.foeLeg(C, { rim: cold }, [560, 452], [596, 436], [626, 456], -20, 0.36); B.foeLeg(C, { rim: cold }, [552, 470], [584, 484], [600, 512], 40, 0.36); const M3 = Y.foe(C, [[568, 462], [534, 462], [502, 470], [474, 484], [458, 494]], 0.36, -1, { ...st, eyes: 'wide', seed: 4, head: -10, near: { sh: [482, 470], el: [468, 430], wr: [436, 412], hand: 'open', drop: 0 }, far: { sh: [486, 490], el: [492, 528], wr: [462, 540], hand: 'open', drop: 0 } }); }
+  // a foe on the far rim, the board gone from under its boots
+  { B.foeLeg(C, { rim: cold }, [496, 330], [476, 362], [486, 394], -14, 0.44); B.foeLeg(C, { rim: cold }, [530, 334], [544, 372], [530, 402], 16, 0.44); const M2 = Y.foe(C, [[514, 356], [508, 298], [508, 244], [520, 194], [530, 168]], 0.46, 1, { ...st, eyes: 'wide', seed: 7, head: -14, near: { sh: [528, 208], el: [576, 232], wr: [616, 194], hand: 'open', drop: 0 } }); M2.sword([500, 206], [454, 226], [432, 180], -108, 92, 6); }
+  // a foe at the near left, its boots sliding over
+  { B.foeLeg(C, { rim: lit }, [196, 420], [234, 444], [262, 476], 24, 0.56); B.foeLeg(C, { rim: lit }, [166, 430], [184, 464], [206, 498], 20, 0.58); const M1 = Y.foe(C, [[162, 470], [150, 404], [138, 340], [128, 284], [124, 254]], 0.57, 1, { ...st, lit, eyes: 'wide', seed: 5, head: -14, near: { sh: [142, 300], el: [196, 322], wr: [238, 270], hand: 'open', drop: 0 } }); M1.cleaver([112, 300], [58, 318], [44, 254], -104, -1, 1.1); }
+  // the flail going over the near rim, grain running after it
+  V.flail(C, [438, 606], [404, 520], [452, 470], 1.1);
+  { const r2 = rng(8); for (let i = 0; i < 230; i++) { const t = Math.pow(r2(), 1.4), x = 720 - t * 70 + (r2() - 0.5) * (60 - t * 20), y = 574 - t * 90 + (r2() - 0.5) * 22, a = r2() * 3; C.raw(`<ellipse cx="${f(x)}" cy="${f(y)}" rx="4.4" ry="2.4" transform="rotate(${f(a * 57)} ${f(x)} ${f(y)})" fill="${['#f4c850', '#ffe08c', '#c88c28'][i % 3]}" stroke="#4c2c08" stroke-width="1"/>`); } }
+  // her
+  V.under(C, 1010, 500, 92, 9, 0.55); const o = { at: [1006, 330], scale: 0.58, mirror: true, torso: 14, head: 10, lit: { dx: 4, dy: 3, rim: lit } }, R0 = Q.seer(C, o, { n: { to: [868, 312], hand: 'flat', a: 14 }, f: { to: [884, 250], hand: 'flat', a: 14, dir: [0, 1] } }); R0.draw();
+  return C.svg();
+};

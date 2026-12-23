@@ -18,16 +18,16 @@ module.exports = () => {
   PV.halo(C, [600, 330], 400, 0.4, '#d89060');
   // the foes: last (clean), middle (half), first (all of it)
   const FO = { L: [430, 330], lit, glow: 0.24, shadow: true, rimW: 3.6 };
-  const M3 = Z.foe(C, [986, 598], 452, { ...FO, k: 0.66, face: -1, bend: [26, 18, 8, 6, 8], head: -8, eyes: 'wide', seed: 9, back: { sh: [1016, 262], el: [1058, 286], wr: [1066, 204], a: -84, kind: 'cleaver', side: -1 }, armN: [[886, 322], [894, 238], { hand: 'open', flip: true }] }); void M3;
+  const M3 = Z.foe(C, [986, 598], 452, { ...FO, k: 0.66, face: -1, bend: [26, 18, 8, 6, 8], head: -8, eyes: 'wide', seed: 9, armF: [[1062, 296], [1078, 214], { hand: 'open' }], front: { el: [890, 330], wr: [904, 236], a: -87, kind: 'axe', L: 92, side: -1, haft: 14 } }); void M3;
   const M2 = Z.foe(C, [774, 602], 462, { ...FO, k: 0.68, face: 1, bend: [-10, -6, 0, 10, 22], head: 10, eyes: 'wide', seed: 6, armF: [[704, 292], [688, 214], { hand: 'open', flip: true }] });
   const rb = M => smooth(M.outline, true, 0.7), arm = (el, wr, sh, o) => [sh, el, wr, 0.68, o], paths = a => A.handPaths(C, Q => A5.foeArm(Q, { col: '#000', rim: '#000' }, ...a));
   Z.blackDeath(C, [rb(M2)], [[[660, 640], [660, 250], [742, 236], [764, 290], [752, 350], [784, 400], [770, 470], [800, 530], [786, 640]]], [[756, 330, 8, -0.5], [782, 420, 9, -0.7], [778, 500, 8, -0.4], [796, 570, 6, -1.1], [764, 280, 5, -0.7]], { seed: 6 });
   const a2 = arm([846, 372], [886, 330], M2.at(24.4, 0.1), { hand: 'open', a: 26 }); A5.foeArm(C, M2, ...a2); Z.blackDeath(C, paths(a2), [[[760, 230], [800, 260], [836, 330], [868, 350], [862, 400], [800, 390], [740, 300]]], [[858, 366, 7, -0.8], [866, 350, 5, -0.5]], { seed: 8 });
-  const M1 = Z.foe(C, [540, 606], 470, { ...FO, k: 0.7, face: 1, bend: [-6, -6, -2, 12, 30], head: 24, eyes: 'slit', seed: 5, armF: [[486, 330], [470, 432], { hand: 'open', col: '#0a1206', rim: '#a8c84c' }] });
+  const M1 = Z.foe(C, [540, 606], 470, { ...FO, k: 0.7, face: 1, bend: [-6, -6, -2, 12, 30], head: 24, eyes: 'slit', seed: 5 });
   Z.blackDeath(C, [rb(M1)], [[[440, 640], [450, 240], [520, 200], [600, 220], [640, 300], [640, 640]]], [], { seed: 3 }); const hp = [[-46, 28], [-66, -18], [-74, -66], [-74, -112], [-66, -152], [-46, -178], [-22, -170], [10, -152], [16, -120], [0, -88], [-2, -40], [14, 2], [0, 38]].map(p => M1.H(...p)); Z.blackDeath(C, [smooth(hp, true, 0.7)], [hp.map(p => [p[0] - 6, p[1]])], [], { seed: 7 });
   const a1 = arm([606, 380], [676, 346], M1.at(24.4, 0.1), { hand: 'open', a: 6 }); A5.foeArm(C, M1, ...a1); Z.blackDeath(C, paths(a1), [[[520, 220], [560, 260], [620, 330], [690, 320], [740, 330], [740, 380], [600, 420], [520, 340]]], [], { seed: 11 });
   // sores that catch the light on the first one
   Z.blackDeath(C, [rb(M1)], [], [[500, 616, 15, -1.4], [590, 612, 13, -1.8], [548, 612, 11, -1.5], [470, 470, 11, -0.6], [604, 440, 11, -2.5], [500, 330, 10, -0.7], [530, 380, 10, 1.2]], { seed: 13 });
   // him
-  let R; const g = [398, 340]; R = Z.al(C, { torso: 0, head: 4, thigh_f: -8, shin_f: 6, thigh_n: 6, shin_n: 2 }, { foot: [252, 600], scale: 0.86, lit: { dx: -6, dy: 4, rim: lit } }, { f: { to: g, hand: 'fist', grip: -90, front: true, held: X => Z.boxLantern(X, [g[0], g[1] - 8], 0.92, { glow: 0 }) }, n: {}, last: X => Z.beakMask(X, R) });
-  PV.halo(C, [g[0], g[1] + 62], 250, 0.7, '#ffc460'); R.put(); PV.halo(C, [g[0], g[1] + 64], 60, 0.6, '#ffe0a0'); return C.svg(); };
+  let R; const g = [394, 318]; R = Z.al(C, { torso: 0, head: 4, thigh_f: -8, shin_f: 6, thigh_n: 6, shin_n: 2 }, { foot: [252, 600], scale: 0.86, lit: { dx: -6, dy: 4, rim: lit } }, { f: { to: g, hand: 'fist', grip: 180, front: true, held: X => Z.boxLantern(X, [g[0], g[1] - 4], 0.92, { glow: 0 }) }, n: {}, last: X => Z.beakMask(X, R) });
+  PV.halo(C, [g[0], g[1] + 92], 250, 0.7, '#ffc460'); R.put(); PV.halo(C, [g[0], g[1] + 94], 60, 0.6, '#ffe0a0'); return C.svg(); };

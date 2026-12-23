@@ -12,11 +12,12 @@ module.exports = () => { const C = hy.card('w_rime_the_glacier_splits', { land: 
   // far one, left of the crack, thrown back
   V.armed(C, [640, 222], [612, 212], [600, 180], 0.28, -104, { kind: 'axe', L: 32, side: 1, rim: lk }); foe([662, 312], 142, 0.27, { face: 1, bend: [10, 4, -4, -10, -16], head: -14, seed: 7, armN: [[694, 242], [706, 212], { hand: 'open' }] });
   // the one that goes in: cut by the near lip
-  G.clip(C, G.PL([[300, -10], [300, S[1]], ...rf.V.slice(2, 50), [1130, 200], [1130, -10]]), () => { V.armed(C, [552, 330], [606, 326], [632, 268], 0.5, -66, { kind: 'cleaver', side: -1, rim: lk }); foe([536, 590], 330, 0.5, { face: 1, bend: [0, 0, -4, 0, 8], head: -22, seed: 4, armN: [[500, 392], [456, 336], { hand: 'open', flip: true }] }); });
+  G.clip(C, G.PL([[300, -10], [300, S[1]], ...rf.V.slice(2, 50), [1130, 200], [1130, -10]]), () => { foe([536, 590], 330, 0.5, { face: 1, bend: [0, 0, -4, 0, 8], head: -22, seed: 4, armN: [[500, 392], [456, 336], { hand: 'open', flip: true }] }); });
+  PV.sleeve(C, [560, 352], [610, 372], [654, 398], 0.5, { col: '#0a0908', rim: lk, op: 0.9, drop: 0, lw: 3, hand: 'open' });
   // the near one, on the right-hand side
   V.armed(C, [826, 380], [880, 360], [902, 288], 0.54, -72, { kind: 'axe', L: 66, side: -1, rim: lk }); foe([808, 580], 292, 0.52, { face: -1, bend: [-26, -14, 0, 14, 28], head: -16, seed: 9, armN: [[744, 436], [716, 372], { hand: 'open' }] });
   // fire and steam standing up out of it
-  A2.tornFire(C, [A2.tongue([474, 500], -88, 90, 14, 14, 2), A2.tongue([520, 470], -82, 120, 18, -14, 3), A2.tongue([640, 384], -86, 120, 17, 14, 4), A2.tongue([690, 350], -92, 100, 14, -16, 5), A2.tongue([736, 302], -84, 76, 10, 14, 6), A2.tongue([790, 256], -90, 56, 7, 12, 7)], [], { seed: 8, warp: 20, r: [4, 9, 15], eat: 0.2, glow: 0.7 });
+  A2.tornFire(C, [A2.tongue([474, 500], -88, 90, 14, 14, 2), A2.tongue([640, 384], -86, 120, 17, 14, 4), A2.tongue([690, 350], -92, 100, 14, -16, 5), A2.tongue([736, 302], -84, 76, 10, 14, 6), A2.tongue([790, 256], -90, 56, 7, 12, 7)], [], { seed: 8, warp: 20, r: [4, 9, 15], eat: 0.2, glow: 0.45 });
   I.crag(C, [[-20, 566], [60, 556], [150, 572], [250, 566], [330, 578], [382, 572], [410, 600], [420, 640]]);
   const T = t => [356 + 34 * t, 96 + 470 * t], n = T(0.52), ff = T(0.31), an = -94;
   const R = M.monk(C, { torso: 4, head: 6 }, { at: [262, 312], scale: sc, lit: { dx: 6, dy: 4, rim: lit } }, { n: { to: n, grip: an, bend: 1 }, f: { to: ff, grip: an, bend: 1 } });

@@ -16,9 +16,12 @@ module.exports = () => { const C = hy.card('festering', { land: [690, 350] }), r
   // the arming sleeve shoved up over the elbow
   { const q = [P(0.0, -1.3), P(0.12, -1.2), P(0.155, -0.7), P(0.165, 0), P(0.15, 0.7), P(0.11, 1.22), P(0, 1.35), [1190, 420], [1190, 120]]; G.body(C, smooth(q, true, 0.5), { col: '#5c4c3c', dark: '#120c08', lite: '#e8d0a0', w: 5, r: 22, sh: [6, 16], inside: () => { for (let i = 0; i < 4; i++) G.line(C, [-1.2, -0.5, 0.2, 0.9, 1.3].map(o => P(0.02 + i * 0.035 + 0.01 * Math.sin(o * 4), o)), 5, '#1c130c', 0.7); for (let i = 0; i < 3; i++) G.line(C, [-1.1, -0.4, 0.3].map(o => P(0.036 + i * 0.035 + 0.01 * Math.sin(o * 4), o)), 2.6, '#dcc090', 0.45); } }); }
   const B = G.linenTurns(C, L, 0.88, 0.45, 6, { seed: 5 });
-  G.pusStain(C, B.d, P(0.6, -0.08), 142, { a: 170, sq: 0.68, seed: 6 }); G.pusStain(C, B.d, P(0.485, 0.2), 62, { a: 170, sq: 1.1, seed: 3 });
+  G.pusStain(C, B.d, P(0.6, -0.02), 150, { a: 170, sq: 0.72, seed: 6 }); G.pusStain(C, B.d, P(0.485, 0.2), 62, { a: 170, sq: 1.1, seed: 3 });
+  // the turns have parted over it: a ragged opening, frayed all round, the sore lying open under it
+  G.openWrap(C, L, 0.6, -0.08, 0.085, 0.5, { seed: 5 });
   // it runs off the underside and drips
   G.wetSpot(C, P(0.6, 1)[0] + 2, P(0.6, 1)[1] + 98, 54, { seed: 2 });
-  for (const [t, l, w, d] of [[0.6, 52, 7, 26], [0.548, 26, 5, 0], [0.655, 18, 4.4, 0]]) G.ooze(C, P(t, 0.97), l, w, { drop: d });
-  G.fly(C, P(0.68, -0.5), 24, 1.5); G.fly(C, P(0.51, -0.3), 150, 1.35); G.fly(C, [452, 306], -30, 1.3, 1);
+  for (const [t, o, l, w, dx, sd] of [[0.605, 0.5, 118, 8, 3, 2], [0.545, 0.62, 66, 5.4, -3, 5], [0.665, 0.66, 60, 4.4, 2, 8], [0.63, 0.74, 40, 3.4, -1, 9]]) G.seep(C, P(t, o), l, w, { dx, seed: sd });
+  G.clearDrop(C, [P(0.6, 1)[0] + 4, P(0.6, 1)[1] + 74], 6, { col: '#b0ae4c', rim: '#4a4a18' });
+  G.fly(C, P(0.715, -0.45), 24, 1.5); G.fly(C, P(0.5, -0.45), 150, 1.35); G.fly(C, [452, 306], -30, 1.3, 1);
   return C.svg(); };

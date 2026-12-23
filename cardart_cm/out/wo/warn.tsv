@@ -21,3 +21,5 @@ w_coast_lash_it_down	n grip 16 deg off what the wrist can turn
 w_mire_poisoned_shallows	n falls 14 px short
 w_mire_into_the_pool	tilt 0 outside attack 2..8, clamped
 w_mire_into_the_pool	anatomy: shoulder_n at -78 degrees (allowed -75..190)
+w_mire_into_the_pool	tilt 0 outside attack 2..8, clamped
+w_mire_into_the_pool	anatomy: shoulder_n at -78 degrees (allowed -75..190)

@@ -378,3 +378,9 @@ borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50
 backed_with_silver	anatomy: ankle_n turned -92 degrees from rest (allowed -50..50)
 backed_with_silver	anatomy: ankle_n turned -92 degrees from rest (allowed -50..50)
 spill_the_rot	tilt 0 outside attack 2..8, clamped
+dirge	tilt 0 outside attack 2..8, clamped
+sin_eater	anatomy: elbow_f at -167 degrees (allowed -160..81)
+borrowed_strength	anatomy: elbow_n at 106 degrees (allowed -160..12)
+borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50)
+borrowed_strength	anatomy: elbow_n at 106 degrees (allowed -160..12)
+borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50)

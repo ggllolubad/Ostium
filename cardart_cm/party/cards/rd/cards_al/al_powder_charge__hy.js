@@ -37,4 +37,6 @@ module.exports = () => {
   // him, running at us and past
   const R = Z.al(C, { torso: 20, head: -8, thigh_f: -44, shin_f: 30, thigh_n: 40, shin_n: 30, foot_n: 24 }, { at: [250, 398], scale: 0.94, mirror: true, lit: { dx: 7, dy: 3, rim: lit } }, { f: { to: [70, 344], grip: -106, held: X => A3.linstock(X, [94, 432], [36, 228], { w: 15, tail: 40 }) }, n: { to: [356, 398], hand: 'fist', turn: 10 } });
   R.put();
+  // the match on the linstock flares, torn back by his run
+  { const t = [24, 172]; PV.halo(C, t, 84, 0.7, '#ffb040'); A2.tornFire(C, [A2.tongue([t[0] - 2, t[1] + 14], -78, 92, 15, 24, 3), A2.tongue([t[0] + 8, t[1] + 12], -48, 70, 11, -24, 5), A2.tongue([t[0] - 8, t[1] + 8], -112, 46, 9, 20, 7), A2.tongue([t[0] + 10, t[1] + 14], -20, 44, 8, 18, 2)], [], { seed: 5, warp: 18, r: [3, 7, 12], cols: ['#c04c12', '#f09028', '#ffd060', '#fffbe4'], eat: 0.2, glow: 0.5 }); }
   return C.svg(); };

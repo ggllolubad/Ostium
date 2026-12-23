@@ -64,3 +64,14 @@ hx:witching_hour
 hx:ring_the_bell
 al:al_greek_fire
 hx:hall_of_mirrors
+ve:ve_draw_it_out
+or:or_void_lance
+wo:w_baths_fresh_towel
+wo:w_foundry_quench
+wo:w_baths_ladle
+wo:w_pits_gas_pocket
+ve:ve_even_breath
+ve:ve_conduit
+ve:ve_drink_the_dregs
+ve:ve_drink_the_spill
+wo:w_baths_cold_plunge

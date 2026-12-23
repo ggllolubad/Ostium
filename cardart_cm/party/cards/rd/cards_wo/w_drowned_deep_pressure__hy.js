@@ -1,5 +1,5 @@
 'use strict';
-// Deep Pressure (WB, 2026-12-22). The canons' choir in the crypt under the sunken cathedral. The Vessel presses his palm down in the air -> the vault breaks and black water comes through it in one column on the foe -> it goes down on its knee, its plates dent in under the weight.
+// Deep Pressure (WB, 2026-12-22). The canons' choir in the crypt under the sunken cathedral. The Vessel presses both palms down in the air -> the vault breaks and black water comes through it in one column on the foe -> it goes down on its knee, its plates dent in under the weight.
 // Layers: crypt -> hole -> column behind -> foe, plates -> column in front of its back, crown -> him. Anchor: the column on the dented plates.
 const K = require('../r2kit'), PV = require('../parts_pv'), BM = require('../parts_bm'), M4 = require('../parts_ve4'), A5 = require('../parts_al5'), W5 = require('../parts_bw5'), H = require('../parts_wo2'), G = require('../parts_wo1'), { hy } = K;
 module.exports = () => { const C = hy.card('w_drowned_deep_pressure', { land: [420, 360] }), rim = '#b8f0d4';

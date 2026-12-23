@@ -8,9 +8,13 @@ change_of_watch	n falls 43 px short
 swap	anatomy: shoulder_n at -97 degrees (allowed -75..190)
 change_of_watch	n falls 43 px short
 change_of_watch	n falls 43 px short
+change_of_watch	n falls 51 px short
+change_of_watch	n falls 51 px short
+the_vigil	n grip 17 deg off what the wrist can turn
+the_vigil	n grip 17 deg off what the wrist can turn
 step_through	anatomy: ankle_n turned -63 degrees from rest (allowed -50..50)
 step_through	anatomy: ankle_f turned 54 degrees from rest (allowed -50..50)
 step_through	anatomy: ankle_n turned -63 degrees from rest (allowed -50..50)
 step_through	anatomy: ankle_f turned 54 degrees from rest (allowed -50..50)
-change_of_watch	n falls 51 px short
-change_of_watch	n falls 51 px short
+the_vigil	forearm_n crosses the face
+the_vigil	forearm_n crosses the face

@@ -174,3 +174,7 @@ al_calcination	n grip 9 deg off what the wrist can turn
 al_calcination	f grip 24 deg off what the wrist can turn
 al_calcination	n grip 9 deg off what the wrist can turn
 al_the_physick_garden	n grip 30 deg off what the wrist can turn
+al_powder_charge	n falls 7 px short
+al_black_death	f grip 23 deg off what the wrist can turn
+al_black_death	f grip 23 deg off what the wrist can turn
+al_theriac	anatomy: ankle_n turned -57 degrees from rest (allowed -50..50)

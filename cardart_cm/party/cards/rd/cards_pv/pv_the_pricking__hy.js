@@ -9,7 +9,7 @@ module.exports = () => {
   X.tableTop(C, 448, 660, { seed: 8 });
   Z.taperLit(C, [196, 486], 70, 26, { glow: 90, op: 0.6 });
   // its own arm, all one black limb, elbow on the table, sleeve pushed back in folds
-  const el = [908, 494], wr = [648, 512]; G.soft(C, 740, 540, 190, 12, 0.55); G.soft(C, 590, 532, 70, 10, 0.5); require('../parts_hxu').poolOn(C, [758, 541], 60, 11, 6); V.foeReach(C, [872, 350], el, wr, 1.06, { rim: '#f4cc94' }); V.splayHand(C, [642, 513], 176.5, 0.92, { rim: '#f4cc94', sq: 0.62, flip: -1 });
+  const el = [908, 494], wr = [648, 512]; G.soft(C, 740, 540, 190, 12, 0.55); G.soft(C, 590, 532, 70, 10, 0.5); require('../parts_hxu').poolOn(C, [758, 541], 60, 11, 6); V.foeReach(C, [872, 350], el, wr, 1.06, { rim: '#f4cc94' }); S.flatHand(C, [642, 513], 176.5, 0.92, { rim: '#f4cc94', sq: 0.62, flip: -1, spread: 0.95 });
   C.raw('<ellipse cx="582" cy="486" rx="15" ry="4.5" transform="rotate(14 582 486)" fill="#0b0908"/>'); const mk = [742, 499];
   C.raw(`<ellipse cx="${f(mk[0])}" cy="${f(mk[1])}" rx="34" ry="17" fill="none" stroke="#b088c8" stroke-width="5" opacity="0.75" filter="url(#soft)"/><ellipse cx="${f(mk[0])}" cy="${f(mk[1])}" rx="24" ry="11" fill="#6a4484" opacity="0.7" filter="url(#soft)"/>`); PV.halo(C, mk, 50, 0.4, '#ff7a5a');
   // one thin run, down round the arm; under the arm it has made a small pool that touches it

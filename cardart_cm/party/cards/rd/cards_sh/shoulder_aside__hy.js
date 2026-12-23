@@ -4,7 +4,7 @@
 const K = require('../r2kit'), BM = require('../parts_bm'), E8 = require('../parts_el8'), D5 = require('../parts_du5'), G = require('../parts_sh1'), { hy } = K;
 module.exports = () => { const C = hy.card('shoulder_aside', { land: [560, 250] }), c = G.basketLane(C), lit = '#ffe8b8';
   const at = [738, 420], pose = { torso: 31, head: -22 }, feet = { n: [956, 556], f: [628, 562] };
-  const b = BM.bill(C, [650, 470], [944, 66], { side: -1, k: 0.8, hk: 1.45 }), P = BM.man(C, { at, scale: 0.9, mirror: true, pose, feet, bill: b, n: 0.56, f: [628, 356], lit, dx: 5, noBill: true, el: { n: -1, f: 1 } }), hit = [P.S.f[0] - 30, P.S.f[1] + 6];
+  const b = BM.bill(C, [650, 470], [944, 66], { side: -1, k: 0.8, hk: 1.45 }), P = BM.man(C, { at, scale: 0.9, mirror: true, pose, feet, bill: b, n: 0.56, f: 0.2, lit, dx: 5, noBill: true, el: { n: -1, f: 1 } }), hit = [P.S.f[0] - 30, P.S.f[1] + 6];
   const M2 = E8.foe8(C, null, [], { p: [168, 564], k: 0.92,  face: 1, bend: [40, 34, 12, -28, -50], dy: [0, 0, 0, 4, 8], head: 2, lit, eyes: 'wide', seed: 7, L: [700, 60] });
   M2.arm([-6, -246], [50, -178], [96, -214], 'open');
   require('../parts_bw').battleAxe(C, [34, 126], [128, 84], { sd: -1, W: 50 });   // knocked out of its hand
@@ -15,6 +15,6 @@ module.exports = () => { const C = hy.card('shoulder_aside', { land: [560, 250] 
   G.withies(C, [[250, 330, 40, 90, 8], [400, 176, -60, 100, 10], [180, 210, 10, 80, -8], [350, 470, 70, 84, 9], [470, 40, 20, 90, 8], [270, 40, -30, 70, 6], [336, 590, 4, 110, 5], [520, 596, -6, 90, 4]]);
   M.arm([-20, -246], [-92, -204], [-150, -136], 'open');
   { const h = [P.S.f[0] - 40, P.S.f[1] + 10]; for (const [x, y, e] of [[-96, -34, -10], [-116, 4, -4], [-104, 44, 8], [-76, 78, 12]]) { G.line(C, [[h[0] - 8, h[1] + y * 0.1], [h[0] + x * 0.5, h[1] + y * 0.5 + e], [h[0] + x, h[1] + y]], 5, '#000', 0.7); G.line(C, [[h[0] - 8, h[1] + y * 0.1 - 4], [h[0] + x * 0.5, h[1] + y * 0.5 + e - 4], [h[0] + x * 0.9, h[1] + y * 0.9 - 4]], 2, '#c8a878', 0.6); } }
-  b.put(); P.put();
+  b.put(); P.putWith(b);
   { const n = P.S.n, q = P.S.f; G.group(C, `transform="translate(${q[0] - 22},${q[1] + 12}) rotate(-38) scale(1.08) translate(${-n[0]},${-n[1]})"`, () => P.over(['spaulder'])); }
   return C.svg(); };

@@ -6,8 +6,8 @@ module.exports = () => { const C = hy.card('dread', { land: [780, 220] }), c = G
   const z = 2.35, s = c.s(z) * 1.8 / 600, foot = c.P(1.8, 0, z), at = [foot[0] + 34, foot[1] - 282 * s], far = c.P(c.xw + 0.04, 1.36, c.z1), near = c.P(c.xw + 0.02, 1.2, c.z0);
   const man = () => BM.man(C, { at, scale: s, mirror: true, noBill: true, pose: { torso: -12, head: 4 }, feet: { n: [foot[0] + 82, foot[1] - 27 * s], f: [foot[0] - 2, foot[1] - 27 * s] }, n: [near[0] + 4, near[1]], f: [far[0] + 6, far[1]], lit: { dx: 5, dy: 4, rim: '#fff6dc' } });
   const P = man(); G.clip(C, c.patch, () => G.castOn(C, [foot[0] - 30, foot[1]], [-1.3, 0.02], [0.3, -0.2], () => P.put(), { op: 0.62 }));
-  G.shade(C, foot[0] + 34, foot[1] + 2, 110, 12, 0.7); G.dimmed(C, 0.66, () => P.put());
-  G.clampHand(C, [far[0] - 2, far[1]], 184, 0.62, { col: '#3e2a1c', lite: '#c09868' }); G.clampHand(C, [near[0] + 1, near[1]], 4, 0.8, { col: '#3a281c', lite: '#a88458' });
+  for (const x of [84, 0]) { G.shade(C, foot[0] + x - 6, foot[1] + 6, 50, 8, 0.95); } G.shade(C, foot[0] + 36, foot[1] + 5, 104, 14, 0.7); G.dimmed(C, 0.66, () => P.put());
+  G.clampHand(C, [far[0] - 2, far[1]], 184, 0.62, { col: '#3e2a1c', lite: '#c09868', thumb: 1 }); G.clampHand(C, [near[0] + 1, near[1]], 4, 0.8, { col: '#3a281c', lite: '#a88458', thumb: -1 });
   G.wideEye(C, [811, 137.5], 0.9, -1); G.openMouth(C, [799, 158.5], 11, 9, -1, { lip: '#5a382a' }); for (const [x, y] of [[821, 146], [826, 157], [806, 172]]) G.path(C, `M${x},${y - 5}q3,5 0,6.4q-3,-1.4 0,-6.4`, '#e8f0ea', 'opacity="0.85"');
   // the dark comes for him
   C.raw(`<rect x="-10" y="-10" width="420" height="640" fill="${G.lin(C, [60, 0], [400, 0], [[0, '#020203', 0.9], [1, '#020203', 0]])}"/>`);
