@@ -1419,9 +1419,9 @@ module.exports = {
   heroes: [
     { key: 'hollow_tidewarden', name: 'Hollow Tidewarden', tier: 'elite', w: K.TIERS.elite[0], h: K.TIERS.elite[1], flip: true, build: require('./tidewarden').tidewarden },
     { key: 'abbess_of_salt', name: 'Abbess of Salt', tier: 'elite', w: K.TIERS.elite[0], h: K.TIERS.elite[1], flip: true, build: require('./abbess').abbess },
-    { key: 'pearl_diver', name: 'Pearl Diver', tier: 'elite', w: K.TIERS.elite[0], h: K.TIERS.elite[1], flip: true, build: pearlDiver },
+    { key: 'pearl_diver', name: 'Pearl Diver', tier: 'elite', w: K.TIERS.elite[0], h: K.TIERS.elite[1], flip: true, build: require('./pearl_diver').pearlDiver },
     { key: 'barnacle_knight', name: 'Barnacle Knight', tier: 'large', w: K.TIERS.large[0], h: K.TIERS.large[1], flip: true, build: require('./barnacle_knight').barnacleKnight },
     { key: 'anchor_brute', name: 'Anchor Brute', tier: 'large', w: K.TIERS.large[0], h: K.TIERS.large[1], flip: true, build: require('./anchor_brute').anchorBrute },
-    { key: 'wreck_crab', name: 'Wreck Crab', tier: 'large', w: K.TIERS.large[0], h: K.TIERS.large[1], flip: true, build: wreckCrab },
+    { key: 'wreck_crab', name: 'Wreck Crab', tier: 'large', w: K.TIERS.large[0], h: K.TIERS.large[1], flip: true, build: require('./wreck_crab').wreckCrab },
   ],
 };

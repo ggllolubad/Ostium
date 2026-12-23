@@ -246,4 +246,16 @@ function skull(f, at, a, s, o = {}) {
   }
   if (o.crack) f.line(F([[0.02, -0.48], [0.08, -0.36], [0.02, -0.28], [0.09, -0.16]]), 2, INK, { op: 0.85 });
 }
-module.exports = { BONE, longBone, skull, openHand, rope, edge, head, chain, hangFist, clip, tube, shadeForm, tone, barn, reef, scatter, scab, worm, musselClump, weed, stain, grip, fold: V2.fold, crease: V2.crease, dye: V2.dye, unmade, split, side, spline, BARN };
+// one skin over a joint: laid across a wrist or an ankle after both sides are drawn. bk, fr: the two outlines from limb to hand,
+// point for point; the patch is shaded in the limb's own bands, fades out at both ends, and the edge is inked straight through.
+// o.lit 1: fr side lit, -1: bk side; o.bump: [x, y, r] a bone under the skin
+function join(f, bk, fr, c, lk, o = {}) {
+  const n = bk.length - 1, m = (k, j) => lerp(bk[j], fr[j], k), q = (k, j) => m((o.lit ?? 1) > 0 ? k : 1 - k, j), run = k => bk.map((_, j) => q(k, j)), i0 = f.out.length;
+  const d = f.part([...bk, ...fr.slice().reverse()], Object.assign({}, lk, { inkW: 0, inkHeavy: 0, cast: false, shade: 0, maxShade: 0.1 }));
+  clip(f, d, () => { f.flat([...run(-0.2), ...run(0.38).reverse()], c.d, { op: 0.72 }); f.flat([...run(-0.2), ...run(0.16).reverse()], c.dd, { op: 0.45 }); f.flat([...run(0.62), ...run(0.86).reverse()], c.l, { op: o.lOp ?? 0.4 }); if (o.tint) f.flat([...run(-0.2), ...run(1.2).reverse()], o.tint, { op: 0.28 });
+    for (const k of o.cords || [0.3, 0.52]) { f.stroke(run(k), 4.4, c.d, { op: 0.6 }); f.stroke(run(k + 0.05), 2.4, c.l, { op: 0.45 }); }
+    if (o.bump) { const [x, y, r] = o.bump; f.flat(ell([x, y], r, r * 0.86, 0.2, 9), c.l, { op: 0.4 }); f.stroke([[x - r * 1.2, y + r * 0.5], [x - r * 0.3, y + r * 1.3], [x + r * 0.7, y + r * 1.2], [x + r * 1.4, y + r * 0.2]], 4.2, c.dd, { op: 0.65 }); } });
+  const g = f.out.splice(i0).join('\n'), id = f.id('jn'), a = m(0.5, 0), b = m(0.5, n), al = [...bk, ...fr], X = al.map(p => p[0]), Y = al.map(p => p[1]), bb = `x="${Math.min(...X) - 30}" y="${Math.min(...Y) - 30}" width="${Math.max(...X) - Math.min(...X) + 60}" height="${Math.max(...Y) - Math.min(...Y) + 60}"`; f.defs.push(`<linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"><stop offset="0.04" stop-color="#000"/><stop offset="${o.in ?? 0.32}" stop-color="#fff"/><stop offset="${o.out ?? 0.72}" stop-color="#fff"/><stop offset="0.97" stop-color="#000"/></linearGradient><mask id="${id}" maskUnits="userSpaceOnUse" ${bb}><rect ${bb} fill="url(#${id}g)"/></mask>`);
+  f.raw(`<g mask="url(#${id})">${g}</g>`); for (const l of [bk, fr]) { f.line(l, 1.8, INK); f.stroke(l, o.ink ?? 4.4, INK); }
+}
+module.exports = { join, BONE, longBone, skull, openHand, rope, edge, head, chain, hangFist, clip, tube, shadeForm, tone, barn, reef, scatter, scab, worm, musselClump, weed, stain, grip, fold: V2.fold, crease: V2.crease, dye: V2.dye, unmade, split, side, spline, BARN };
