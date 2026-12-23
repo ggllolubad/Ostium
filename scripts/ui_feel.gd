@@ -28,7 +28,7 @@ static var _layer: CanvasLayer
 static var _stage: Node2D
 static var _press := {}            # the last press: rect, at, t, ctrl, cid
 static var _seen := {}             # figure key -> the last value shown
-static var _roll := {}             # figure key -> {from, to, t0, dur}: a roll under way, taken up again by a redrawn screen
+static var _roll := {}             # figure key -> {to, now, until}: a roll under way, taken up again by a redrawn screen
 static var _where := {}            # figure key -> weakref of the label that shows it
 static var _last_ms := -100000
 static var _streak := 0
@@ -140,22 +140,24 @@ static func count(l: Control, key: String, value: int, text: Variant = "%d", goo
 	var old := int(_seen.get(key, value))
 	_seen[key] = value
 	var from := old
-	if _roll.has(key) and int(_roll[key].to) == value:
-		var r: Dictionary = _roll[key]        # the screen was drawn again in the middle of a roll: go on from there
-		var u: float = (Time.get_ticks_msec() - int(r.t0)) / 1000.0 / float(r.dur)
-		if u < 1.0:
-			from = roundi(lerpf(float(r.from), float(value), _ease(maxf(u, 0.0))))
+	if _roll.has(key) and int(_roll[key].to) == value and Time.get_ticks_msec() < int(_roll[key].until):
+		from = int(_roll[key].now)            # the screen was drawn again in the middle of a roll: go on from there
 	if from == value or not l.is_inside_tree():
 		return value - old
 	var dur := clampf(0.22 + absi(value - from) / 160.0, 0.22, 0.6) if full() else 0.2
-	_roll[key] = {"from": from, "to": value, "t0": Time.get_ticks_msec() + int(delay * 1000.0), "dur": dur}
+	var roll := {"to": value, "now": from, "until": Time.get_ticks_msec() + int((delay + dur) * 1000.0)}
+	_roll[key] = roll
 	put.call(from)
 	var start := from
 	var tw := l.create_tween()
 	if delay > 0.0:
 		tw.tween_interval(delay)
-	tw.tween_method(func(u: float): put.call(roundi(lerpf(float(start), float(value), _ease(u)))), 0.0, 1.0, dur)
-	tw.tween_callback(func(): put.call(value))
+	tw.tween_method(func(u: float):
+		roll.now = roundi(lerpf(float(start), float(value), _ease(u)))
+		put.call(roll.now), 0.0, 1.0, dur)
+	tw.tween_callback(func():
+		roll.now = value
+		put.call(value))
 	if l is Label and good != 0:
 		var col := l.get_theme_color("font_color")
 		var pair: Array = GOOD if (value > from) == (good > 0) else BAD
@@ -250,7 +252,7 @@ static func refused() -> void:
 	var c := _price_near(r)
 	if c != null:
 		_flush(c)
-		_shake(c, 4.0)
+		_shake(c, 5.0)
 
 ## A thing that is locked, or cannot be paid for, was pressed: it holds. One low knock, a 3 px shake, its price in red.
 static func denied(c: Control) -> void:
@@ -483,18 +485,16 @@ static func _into_pack(what: Dictionary, r: Rect2) -> void:
 	var up := _pack_up()
 	var bag: Node2D = _pack.get_node("In")
 	var h := _ghost(bag, what, Rect2(r.position - _pack.position, r.size))
-	h.top_level = true             # it keeps its own way while the satchel rises under it
-	h.position = r.get_center()
-	var a := h.position
+	var a := r.get_center()        # it keeps its own way while the satchel rises under it: placed against the satchel each frame
 	var b := up + Vector2(randf_range(-22, 22), -14)
 	var mid := Vector2(lerpf(a.x, b.x, 0.55), minf(a.y, b.y - 150.0) - 24.0)
 	var small := 0.3 if what.has("card") else 36.0 / float(what.get("px", 52.0))
 	var tw := h.create_tween()
 	tw.tween_method(func(u: float):
-		h.position = a.lerp(mid, u).lerp(mid.lerp(b, u), u)
+		h.position = a.lerp(mid, u).lerp(mid.lerp(b, u), u) - bag.global_position
 		h.rotation = 0.35 * u * signf(a.x - b.x) * -1.0
 		h.scale = Vector2.ONE * lerpf(1.0, small, minf(u * 1.35, 1.0)), 0.0, 1.0, 0.42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tw.tween_property(h, "position", b + Vector2(0, 62), 0.09).set_ease(Tween.EASE_IN)
+	tw.tween_property(h, "position", Vector2(b.x - up.x, 70.0), 0.09).set_ease(Tween.EASE_IN)
 	tw.tween_callback(h.queue_free)
 
 # ================================================================== the acts
@@ -543,6 +543,7 @@ static func _slide(h: Node2D, to: Vector2, dur: float, delay := 0.0) -> void:
 		h.modulate.a = clampf((1.0 - u) / 0.22, 0.0, 1.0), 0.0, 1.0, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 
 ## The order's seal pressed on what was just signed, sworn or chosen: it comes down, dust jumps, it sinks into the page.
+## `hold`: how long it stays; short when the page it was pressed on is about to go.
 static func seal(d := 0.0, at := Vector2(-1, -1), hold := 0.34) -> void:
 	var k := _begin()
 	if k <= 0.0 or (at.x < 0.0 and not _fresh()):
@@ -553,7 +554,31 @@ static func seal(d := 0.0, at := Vector2(-1, -1), hold := 0.34) -> void:
 		var m: float = minf(_press.rect.size.x, _press.rect.size.y)
 		d = clampf(m * 1.12, 46.0, 96.0)
 	var g := _group(0.95)
+	if hold <= 0.1:
+		_kept_slip(g, _press.rect if _fresh() else Rect2())
+		hold = 0.16
 	_press_seal(g, at, d, hold * k, k == 1.0)
+
+## The words just sealed, kept on show while their page goes: a cutting of the screen as it last stood.
+static func _kept_slip(g: Node2D, r: Rect2) -> void:
+	if DisplayServer.get_name() == "headless" or r.size.x < 20.0:
+		return
+	var im := _tree.root.get_texture().get_image()
+	if im == null or im.is_empty():
+		return
+	var vis := _tree.root.get_visible_rect().size
+	var k := Vector2(im.get_size()) / vis
+	var px := Rect2i(Rect2((_tree.root.canvas_transform * r.position) * k, r.size * k)).intersection(Rect2i(Vector2i.ZERO, im.get_size()))
+	if px.size.x < 8 or px.size.y < 8:
+		return
+	var s := Sprite2D.new()
+	s.texture = ImageTexture.create_from_image(im.get_region(px))
+	s.scale = Vector2.ONE / k
+	s.position = r.get_center()
+	g.add_child(s)
+	var tw := s.create_tween()
+	tw.tween_interval(0.3)
+	tw.tween_property(s, "modulate:a", 0.0, 0.2)
 
 static func _press_seal(g: Node2D, at: Vector2, d: float, hold: float, dusty := true) -> Sprite2D:
 	var s := Sprite2D.new()
@@ -572,7 +597,7 @@ static func _press_seal(g: Node2D, at: Vector2, d: float, hold: float, dusty := 
 			_dust(g, at + Vector2(0, d * 0.12), d * 1.15))
 	tw.tween_property(s, "scale", Vector2.ONE * k, 0.09)
 	tw.tween_interval(hold)
-	tw.tween_property(s, "modulate:a", 0.0, 0.26)
+	tw.tween_property(s, "modulate:a", 0.0, 0.26 if hold > 0.1 else 0.18)
 	return s
 
 ## A drop of ink where a choice was marked; it soaks in.
@@ -588,9 +613,9 @@ static func blot() -> void:
 	s.modulate = Color(UiStyle.INK, 0.85)
 	g.add_child(s)
 	var tw := s.create_tween()
-	tw.tween_property(s, "scale", Vector2.ONE * 0.2, 0.09).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	tw.tween_property(s, "scale", Vector2.ONE * 0.25, 0.38)
-	tw.parallel().tween_property(s, "modulate:a", 0.0, 0.38)
+	tw.tween_property(s, "scale", Vector2.ONE * 0.36, 0.1).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.tween_property(s, "scale", Vector2.ONE * 0.42, 0.42)
+	tw.parallel().tween_property(s, "modulate:a", 0.0, 0.42)
 
 ## Something set down in its place: a breath of dust, nothing more.
 static func set_down(sound := "hub.hero.select") -> void:
@@ -636,7 +661,7 @@ static func honed(cid: String, r: Rect2, to := Vector2(-1, -1)) -> void:
 		return
 	var g := _group(0.95)
 	var h := _ghost(g, {"card": cid}, r)
-	_press_seal(h, Vector2(0, r.size.y * 0.36), 74.0, 0.7)
+	_press_seal(h, Vector2(r.size.x * 0.39, -r.size.y * 0.406), r.size.x * 0.2, 0.7)   # where the card wears it
 	_slide(h, to if to.x >= 0.0 else Vector2(196, Stage.SIZE.y + 60.0), 0.4, 0.36)
 
 ## The seal over something newly opened cracks across and falls away. `soon`: one of several, half as long.
@@ -687,8 +712,8 @@ static func _shop_state() -> int:
 static func shop_shown() -> void:
 	_shop_was = _shop_state()
 
-## After a shop's act and its redraw. `before`: the purse as the control was pressed; `dish`: where the wafers lie.
-static func shop_act(shop: String, before: int, dish: Vector2, at: Vector2) -> void:
+## After a shop's act and its redraw. `before`: the purse as the control was pressed; `dish`: where the wafers lie; `work`: where the smith's hammer falls.
+static func shop_act(shop: String, before: int, dish: Vector2, at: Vector2, work := Vector2(-1, -1)) -> void:
 	var now := int(Run.meta.ostia)
 	var changed := _shop_state() != _shop_was
 	shop_shown()
@@ -720,11 +745,11 @@ static func shop_act(shop: String, before: int, dish: Vector2, at: Vector2) -> v
 	after.tween_interval(0.34)
 	match shop:
 		"smithy":
-			after.tween_callback(func(): _sparks(g, Vector2(1012, 636), 7 if k == 1.0 else 3))
+			after.tween_callback(func(): _sparks(g, work if work.x >= 0.0 else at, 8 if k == 1.0 else 4))
 		"cellarium":
 			after.tween_callback(func(): _dust(g, at + Vector2(0, -10), 70.0, 4, Color(0.95, 0.95, 0.9), 0.5))
-		"infirmarium":
-			pass                  # the figures and the bar say it
+		"infirmarium", "almonry", "sacristy":
+			pass                  # the figures and the bar say it; a shelf closes up behind what was sold, so nothing is pressed there
 		_:
 			var d := clampf(minf(_press.rect.size.x, _press.rect.size.y) * 1.12, 46.0, 84.0) if _fresh() else 60.0
 			after.tween_callback(func(): _press_seal(g, at, d, 0.2))

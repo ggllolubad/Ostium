@@ -541,6 +541,7 @@ func run_click(serial: int, idx: int, args: Array) -> void:
 		main.run_ui.not_yours(idx)
 		return
 	clicks_sent += 1
+	UiFeel.sent(serial, idx)
 	if is_host:
 		_host_click(1, serial, idx, args)
 	else:
@@ -571,6 +572,7 @@ func _s_press(serial: int, idx: int, args: Array) -> void:
 		if not is_host:
 			_c_lost_step.rpc_id(1)   # out of step: rejoin at the next crossroads
 		return
+	UiFeel.heard(serial, idx)
 	(ui.acts[idx] as Callable).callv(args)
 	_report_run.call_deferred()
 

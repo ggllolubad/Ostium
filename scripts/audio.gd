@@ -499,6 +499,6 @@ func _btn_hover(b: BaseButton) -> void:
 	play(String(b.get_meta("sfx_hover")))
 
 func _btn_press(b: BaseButton) -> void:
-	if b.has_meta("sfx_off"):
+	if b.has_meta("sfx_off") or UiFeel.hushed():   # the act it did has a sound of its own
 		return
 	play(String(b.get_meta("sfx_press", "ui.press")))
