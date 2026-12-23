@@ -1,4 +1,4 @@
-"""Bakes the ring yard into one 360-degree cylindrical panorama for the game (Cole, 2026-12-05: pre-rendered ink; the game
+"""SUPERSEDED 2026-12-22 by yard3d/bake.py (do not run: it would put the old picture back). Bakes the ring yard into one 360-degree cylindrical panorama for the game (Cole, 2026-12-05: pre-rendered ink; the game
 reprojects it to a true perspective view at any heading, scripts/abbey_ring.gd). 16 narrow ink renders round the middle
 of the yard (ring.js shot 'pano'), each resampled from its flat picture plane onto the cylinder and laid side by side.
     python3 art/abbey_mock/pano.py <work dir> <out.png> [scale] [--mask]

@@ -1,3 +1,4 @@
+// (2026-12-22: the game's yard is now yard3d/; this file still holds the plan it is built from)
 // Abbey mock-up D, the ring (Cole, 2026-12-05): the abbey as one round town inside a round curtain wall, every house
 // facing the yard at its middle. The camera comes down out of the sky onto the church door, pulls back to the middle of
 // the yard, then turns all the way round: Knowledge beside the church, Recover to the right, the gate behind, Gear up to
@@ -363,4 +364,4 @@ if (require.main === module) {
     fs.writeFileSync(n + '.json', JSON.stringify(LAYOUT));
   }
 }
-module.exports = { frame, camera };
+module.exports = { frame, camera, LY, RING, DOOR_U, GREEN, POND, MAIN, LOOP, SPURS, LANES, WAYS, WR, WT, WH, GATE, GATE_W, wallR };
