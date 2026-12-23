@@ -2334,15 +2334,15 @@ function lastPrize() {
 module.exports = {
   heroes: [
     { key: 'last_prize', name: 'The Last Prize', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: lastPrize },
-    { key: 'wind_seller', name: 'The Wind-Seller', tier: 'ruler', w: 1700, h: 1900, flip: true, build: windSeller },
-    { key: 'gibbeted_wrecker', name: 'The Gibbeted Wrecker', tier: 'elite', w: TIERS.elite[0], h: 1560, flip: true, build: gibbetedWrecker },
-    { key: 'strand_wife', name: 'The Strand-Wife', tier: 'elite', w: 1600, h: TIERS.elite[1], flip: true, build: strandWife },
-    { key: 'lantern_cow', name: 'Lantern Cow', tier: 'large', w: 1600, h: TIERS.large[1], flip: true, build: lanternCow },
+    { key: 'wind_seller', name: 'The Wind-Seller', tier: 'ruler', w: 1700, h: 1900, flip: true, build: require('./wind_seller').seller },
+    { key: 'gibbeted_wrecker', name: 'The Gibbeted Wrecker', tier: 'elite', w: TIERS.elite[0], h: 1560, flip: true, build: require('./gibbeted_wrecker').wrecker },
+    { key: 'strand_wife', name: 'The Strand-Wife', tier: 'elite', w: 1600, h: TIERS.elite[1], flip: true, build: require('./strand_wife').wife },
+    { key: 'lantern_cow', name: 'Lantern Cow', tier: 'large', w: 1600, h: TIERS.large[1], flip: true, build: require('./lantern_cow').build },
     { key: 'ship_breaker', name: 'Ship-Breaker', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: require('./ship_breaker').breaker },
     { key: 'storm_petrels', name: 'Storm Petrels', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: require('./storm_petrels').build },
-    { key: 'rock_octopus', name: 'Rock Octopus', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: rockOctopus },
+    { key: 'rock_octopus', name: 'Rock Octopus', tier: 'small', w: 660, h: TIERS.small[1], flip: true, build: require('./rock_octopus').build },
     { key: 'drowned_drummer', name: 'Drowned Drummer', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./drowned_drummer').drummer },
-    { key: 'cragsman', name: 'Cragsman', tier: 'human', w: 900, h: TIERS.human[1], flip: true, build: cragsman },
+    { key: 'cragsman', name: 'Cragsman', tier: 'human', w: 900, h: TIERS.human[1], flip: true, build: require('./cragsman').cragsman },
     { key: 'drowned_merchant', name: 'Drowned Merchant', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./drowned_merchant').merchant },
   ],
 };
