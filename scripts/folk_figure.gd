@@ -11,11 +11,11 @@ const PX_PER_M := 393.0       # rig canvas px per metre (times the rig's storage
 const ANIM := {"sweeper": "sweep", "novice": "walk", "pilgrim": "walk", "porter": "walk", "crone": "cough",
 	"beggar": "beg", "digger": "dig", "kneeler": "pray", "wounded": "breathe"}
 const BASE := {   # each one's bearing, in bone degrees (negative bows a left-facing figure forward)
-	"crone": {"torso": -10.0, "head": 6.0},
-	"beggar": {"torso": -8.0, "head": 4.0, "upperarm_n": 6.0},
+	"crone": {"torso": -1.0},   # drawn bent since 2026-12-23
+	"beggar": {"torso": -5.0, "head": 3.0, "upperarm_n": 4.0},
 	"digger": {"torso": -4.0},
-	"sweeper": {"torso": -3.0, "head": -4.0},
-	"porter": {"torso": -5.0},
+	"sweeper": {"torso": -2.0, "head": -2.0},
+	"porter": {"torso": -3.0},
 }
 
 var spec := {}         # its entry in folk.json: name, X, Z, flip, walk, speed, still
