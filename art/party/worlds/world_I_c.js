@@ -1032,13 +1032,13 @@ function drownedChoirboy() {
 
 module.exports = {
   heroes: [
-    { key: 'brine_siren', name: 'Brine Siren', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: brineSiren },
+    { key: 'brine_siren', name: 'Brine Siren', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./siren').brineSiren },
     { key: 'eel_kin_biter', name: 'Eel-kin Biter', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: require('./eel_kin').eelKin },
-    { key: 'drowned_bell_ringer', name: 'Drowned Bell-Ringer', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: drownedBellRinger },
-    { key: 'lamprey_swarm', name: 'Lamprey Swarm', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: lampreySwarm },
-    { key: 'bloated_corpse', name: 'Bloated Corpse', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: bloatedCorpse },
-    { key: 'hookline_fisher', name: 'Hookline Fisher', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: hooklineFisher },
-    { key: 'weeping_nun', name: 'Weeping Nun', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: weepingNun },
-    { key: 'drowned_choirboy', name: 'Drowned Choirboy', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: drownedChoirboy },
+    { key: 'drowned_bell_ringer', name: 'Drowned Bell-Ringer', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./bell_ringer').bellRinger },
+    { key: 'lamprey_swarm', name: 'Lamprey Swarm', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: require('./lamprey').lampreySwarm },
+    { key: 'bloated_corpse', name: 'Bloated Corpse', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./bloated').bloatedCorpse },
+    { key: 'hookline_fisher', name: 'Hookline Fisher', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./hookline').hooklineFisher },
+    { key: 'weeping_nun', name: 'Weeping Nun', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./weeping_nun').weepingNun },
+    { key: 'drowned_choirboy', name: 'Drowned Choirboy', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: require('./choirboy').drownedChoirboy },
   ],
 };
