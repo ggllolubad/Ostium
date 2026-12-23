@@ -436,7 +436,22 @@ func _dialogs() -> void:
 	var g := CoopGate.open(m)
 	await _shot("coop", 1.0)
 	g.queue_free()
-	# a tooltip, as the engine shows it (the same panel and label types)
+	var w := Welcome.open(m, func(): pass)
+	await _shot("welcome", 1.0)
+	w.queue_free()
+	var pn := PatchNotes.open_update(m, [{"built": "2026-12-23T12:00:00Z", "groups": [{"name": "Gameplay and interface", "items": ["Every panel, button, ribbon, tag, iron plate and slate has been redrawn, sharp up to 4K, and buttons now warm, sink and grey smoothly.", "New card backs, a shield for Block, clearer health numbers."]}, {"name": "Art", "items": ["Twenty fight rooms rebuilt."]}]}], "2026-12-10T12:00:00Z", func(): pass)
+	await _shot("notes", 1.0)
+	pn.queue_free()
+	if _wants("dialogs", "tooltip"):   # a tooltip as the engine shows it: the pointer is laid on a switch and left there
+		SettingsPanel.page = "game"
+		var sp := SettingsPanel.open(m)
+		await create_timer(0.6).timeout
+		var mv := InputEventMouseMotion.new()
+		mv.position = Vector2(root.size) * Vector2(0.5, 0.52)
+		root.push_input(mv)
+		root.warp_mouse(mv.position)
+		await _shot("tooltip", 2.5)
+		sp.queue_free()
 	Tutor.quiet = false
 	Run.meta.tutor_off = false
 	Tutor.replay("church")

@@ -253,9 +253,17 @@ func _choices(label: String, opts: Array, now, y: float, pick: Callable, tip := 
 		ob.pressed.connect(func(): pick.call(val))
 	return y + 50.0
 
-## A full-width switch: its text ends in on or off.
+## A switch, set out like the rows of choices: its name at the left, On and Off at the right, the one that holds in red.
+## The whole row is one button; a click anywhere on it flips it.
 func _switch(text: String, tip: String, on: bool, y: float, flip: Callable) -> Button:
-	var b := _slip("%s  ·  %s" % [text, "on" if on else "off"], Vector2(COL, y), Vector2(ROW_W, 44), on, 18)
+	var b := _slip(text, Vector2(COL, y), Vector2(ROW_W, 42), false, 18)
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.add_theme_font_override("font", UiStyle.font_sc)
+	var bw := (ROW_W - 200.0 - 6.0) / 2.0
+	for i in 2:
+		var word := _slip(["On", "Off"][i], Vector2(COL + 200.0 + i * (bw + 6.0), y), Vector2(bw, 42), on == (i == 0))
+		word.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.draw.connect(func(): word.modulate.a = 0.4 if b.disabled else 1.0)
 	b.tooltip_text = tip
 	b.pressed.connect(func(): flip.call())
 	return b

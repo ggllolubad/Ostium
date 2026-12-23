@@ -93,7 +93,7 @@ func _build(title: String, sub: String, builds: Array, empty_text: String, histo
 	# the notes: a scrolling column of builds, each a dated heading, its sections in red small caps, then the lines
 	var scroll := ScrollContainer.new()
 	scroll.position = Vector2(90, 196)
-	scroll.size = Vector2(SHEET.x - 170, 440)
+	scroll.size = Vector2(SHEET.x - 170, 430)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sheet.add_child(scroll)
 	var r := RichTextLabel.new()
@@ -110,14 +110,14 @@ func _build(title: String, sub: String, builds: Array, empty_text: String, histo
 		_write_build(r, builds[i], i == 0 and history)
 	# buttons, centred under the notes
 	if on_download.is_valid():
-		var dl := ShopPanel.make_button(download_label, Vector2(SHEET.x / 2 - 300, 666), Vector2(280, 58), _download, 24)
+		var dl := ShopPanel.make_button(download_label, Vector2(SHEET.x / 2 - 300, 652), Vector2(280, 58), _download, 24)
 		UiStyle.red_button(dl)
 		sheet.add_child(dl)
-		var nn := ShopPanel.make_button("Not now", Vector2(SHEET.x / 2 + 20, 666), Vector2(280, 58), _close, 24)
+		var nn := ShopPanel.make_button("Not now", Vector2(SHEET.x / 2 + 20, 652), Vector2(280, 58), _close, 24)
 		Ink.link(nn, true)
 		sheet.add_child(nn)
 	else:
-		var ok := ShopPanel.make_button("Got it" if not history else "Close", Vector2(SHEET.x / 2 - 140, 666), Vector2(280, 58), _close, 24)
+		var ok := ShopPanel.make_button("Got it" if not history else "Close", Vector2(SHEET.x / 2 - 140, 652), Vector2(280, 58), _close, 24)
 		if history:
 			Ink.link(ok, true)
 		else:
