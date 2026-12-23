@@ -12,7 +12,7 @@ module.exports = () => { const C = hy.card('du_sweep', { land: [700, 460] }), L 
   BM.foeLeg(C, F0, [790, 400], [778, 462], [816, 530], 146, 0.92); BM.foeLeg(C, F0, [742, 396], [682, 440], [706, 528], 158, 0.92);
   const A1 = Y.foe(C, [[768, 440], [772, 380], [770, 318], [756, 236], [740, 184]], 0.86, -1, { L, lit, eyes: 'wide', seed: 5, head: 12, rimW: 4, glow: 0.16, shadow: false }); A1.arm([752, 256], [676, 236], [628, 168], 'open'); A1.sword([786, 262], [850, 214], [846, 132], -78, 150, 10);
   const arc = Array.from({ length: 17 }, (_, i) => { const t = (196 - i * 12.6) * U.D2; return [470 + Math.cos(t) * 440, 500 + Math.sin(t) * 62]; }); B2.trail(C, arc, 34, { op: 0.7, side: -1, pw: 0.8 });
-  const o = { at: [226, 420], scale: 0.96, hide: ['rapier', 'dagger'] }, g = [400, 482], a = 1; U.feetShadow(C, [80, 340], 600, 1);
+  const o = { at: [226, 420], scale: 0.96, rot: 2, hide: ['rapier', 'dagger'] }, g = [400, 482], a = 1; U.feetShadow(C, [80, 340], 600, 1);
   const R = U.fit(C, 'duelist', { torso: 52, head: -30, cape: 40, sash: 40 }, o, { n: g, f: [130, 260], feet: { n: [336, 566], f: [60, 572] }, heel: { f: 30 } });
   T.steel(C, g, a, 372, { w: 10, part: 'blade', wet: [0.74, 0.98] }); K.lit(C, () => R.draw(), { dx: 5, dy: 4, rim: lit }); T.steel(C, g, a, 100, { k: 1.3, part: 'hilt' }); R.top(['hand_n']); T.rimArm(C, R, ['forearm_f', 'hand_f'], { col: '#ffc878' });
   BM.cut(C, [[674, 474], [694, 480], [716, 474]], 15, [[8, 34, 6]], { seed: 4 });

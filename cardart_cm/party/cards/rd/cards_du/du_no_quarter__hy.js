@@ -11,7 +11,7 @@ module.exports = () => {
   W.sword(C, [930, 566], [1052, 584], { w: 10 }); BM.shade(C, 800, 600, 110);
   const g = [446, 222], a = -13.5, len = 268, Q = [Math.cos(a * U.D2), Math.sin(a * U.D2)], foot = [722, 604], top = [706, 40], tip = [g[0] + Q[0] * len, g[1] + Q[1] * len], fl = { y0: 62, y1: 268, w: 178, fall: [-46, -16, -15] };
   X1.cutFlag(C, foot, top, g, tip, { ...fl, part: 'low' }); const bearer = () => F([[812, 602], [814, 536], [814, 462], [810, 392], [804, 336]], 0.76, { seed: 5, head: -6 }); let M = bearer(); M.arm([788, 410], [752, 492], [719, 456], null); M = bearer(); M.grip([719, 456], -91.6); M.arm([782, 398], [764, 440], [715, 372], null); M.grip([715, 372], -91.6);
-  const o = { at: [236, 356], scale: 0.94, hide: ['rapier', 'dagger'] }; U.feetShadow(C, [120, 352], 600); D6.steel(C, g, a, len, { w: 10, part: 'blade' }); X1.cutFlag(C, foot, top, g, tip, { ...fl, part: 'top' });
+  const o = { at: [236, 356], scale: 0.94, rot: 2, hide: ['rapier', 'dagger'] }; U.feetShadow(C, [120, 352], 600); D6.steel(C, g, a, len, { w: 10, part: 'blade' }); X1.cutFlag(C, foot, top, g, tip, { ...fl, part: 'top' });
   const R = U.fit(C, 'duelist', { torso: 22, head: -8, cape: 40, sash: 26 }, o, { n: g, f: [104, 262], feet: { n: [352, 566], f: [104, 568] } }); K.lit(C, () => R.draw(), { dx: 6, dy: 4, rim: '#ffe8c0' }); D6.steel(C, g, a, len, { w: 10, part: 'hilt' }); R.top(['hand_n']);
   return C.svg();
 };

@@ -10,7 +10,7 @@ module.exports = () => {
   { const M = Y.foe(C, [[604, 588], [604, 530], [604, 462], [600, 404], [594, 360]], 0.7, 1, { ...F, eyes: 'wide', seed: 7, head: -10 }); M.sword([636, 412], [676, 468], [682, 410], -78, 84, 10); }
   { const M = Y.foe(C, [[838, 592], [842, 532], [848, 464], [858, 406], [870, 364]], 0.74, -1, { ...F, eyes: 'shut', seed: 9, head: 14 }); F3.handUp(C, M, [826, 422], [774, 476], [764, 424]); }
   { const M = Y.foe(C, [[1038, 590], [1042, 528], [1044, 458], [1042, 398], [1036, 354]], 0.7, -1, { ...F, eyes: 'wide', seed: 4, head: -12 }); M.cleaver([1010, 420], [968, 488], [952, 436], -108, -1, 0.95); }
-  const post = () => D9.splitPost(C, [434, 576], [466, 300], [440, 96], 23); post(); require('../parts_bw7').bend(C, () => E.eave(), (x, y) => { const d = (x - 440) / 130; return [x, y + 22 * Math.exp(-d * d)]; });
+  const post = () => { D9.splitPost(C, [434, 576], [466, 300], [440, 96], 23); V.rawBreak(C, [470, 302], 23, 13); }; post(); require('../parts_bw7').bend(C, () => E.eave(), (x, y) => { const d = (x - 440) / 130; return [x, y + 22 * Math.exp(-d * d)]; });
   for (const [x, l, w] of [[504, 78, 17], [548, 104, 22], [598, 70, 17], [640, 92, 20]]) X1.bigIcicle(C, [x, 138], l, w, { seed: x });
   for (const [x, w] of [[694, 18], [762, 20], [826, 16], [872, 22], [942, 20], [1008, 17], [1082, 21]]) X1.iceStub(C, [x, 138], w, x);
   for (const [x, y, l, w, a] of [[738, 196, 150, 22, 6], [956, 178, 172, 24, -4]]) X1.bigIcicle(C, [x, y], l, w, { seed: x, a, brk: true });
@@ -21,7 +21,7 @@ module.exports = () => {
   R.shadow(604); F2.noFists(C, R, () => V.calm(C, () => R.draw()));
   // the post again over his glow, cut away where he stands before it; then each forearm's plate run on into its gauntlet
   const he = ['n', 'f', 0].map(q => () => F2.noFists(C, R, () => q ? R.top(q) : R.only(Object.keys(R.h.J).filter(b => !/^(upperarm|forearm|hand)_|^mace$|^door$/.test(b)), false)));
-  D9.under(C, null, he, () => B4.inside(C, 'M380,150H620V600H380Z', post), { grow: 3.2 }); D9.under(C, null, [he[0]], () => D9.vambrace(C, [380, 350], [424, 357], 15, 19, { dim: 0.35 })); D9.vambrace(C, [366, 356], [410, 430], 19, 19);
+  D9.under(C, null, he, () => B4.inside(C, 'M380,150H620V600H380Z', post), { grow: 3.2 }); V.still(C, () => F2.noFists(C, R, () => R.top('n', ['fore', 'hand'], true)));
   GR.overEdge(C, [429, 434], -6, 1.0); GR.overEdge(C, [437, 356], -6, 0.96);
   PV.snowFall(C, 50, 5);
   return C.svg();

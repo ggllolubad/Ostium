@@ -7,7 +7,7 @@ module.exports = () => {
   const M = Y.foe(C, [[980, 1080], [974, 860], [960, 640], [930, 430], [896, 270]], 1.72, -1, { L, lit, eyes: 'wide', seed: 5, head: 10, rimW: 5.5, glow: 0.16 });
   const B = T.breastplate7(C, M);
   const tip = [628, 372], g = [352, 520], a = U.ang(g, tip), len = Math.hypot(tip[0] - g[0], tip[1] - g[1]);
-  const o = { at: [150, 772], scale: 1.9, hide: ['rapier', 'dagger'] }, R = U.fit(C, 'duelist', { torso: 8, head: 6, cape: 6, sash: 0 }, o, { n: g, f: [-60, 760] }); K.lit(C, () => R.draw(), { dx: 8, dy: 4, rim: '#c4d4ff' }); T.nearRim(C, R);
+  const o = { at: [150, 772], scale: 1.9, rot: 2, hide: ['rapier', 'dagger'] }, R = U.fit(C, 'duelist', { torso: 8, head: 6, cape: 6, sash: 0 }, o, { n: g, f: [-60, 760] }); K.lit(C, () => R.draw(), { dx: 8, dy: 4, rim: '#c4d4ff' }); T.nearRim(C, R);
   U.rapier(C, g, a, len, { k: 2.3 }); R.top(['hand_n']);
   // the charge: fine threads from the point to each rivet, each its own way; the bead over them
   PV.halo(C, tip, 190, 0.85, '#7c90ff'); B.rivets.forEach((p, i) => { const m = [(tip[0] + p[0]) / 2, (tip[1] + p[1]) / 2 + [-24, -12, 6, 14, 22][i]]; H.strike(C, [tip, m, p], [5, 7, 6, 5, 4.5][i], { seed: 3 + i * 5, amp: 0.2, end: 0.4, seg: 15, side: i % 2 ? [[0.5, i < 2 ? -40 : 60, 30]] : [] }); PV.halo(C, p, 34, 0.8, '#dce4ff'); C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="6" fill="#fff"/>`); });

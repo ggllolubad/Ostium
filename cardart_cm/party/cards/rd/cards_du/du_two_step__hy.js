@@ -4,7 +4,7 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), BM = require('../parts_bm'), T3 = require('../parts_du3'), T = require('../parts_du5'), { hy, f } = K;
 module.exports = () => {
   const C = hy.card('du_two_step', { land: [600, 380] }), L = [960, 160], lit = '#ffd79a'; const c = T.danceFloor(C);
-  const RG = [566, 44], RA = 50, o = { at: [318, 26], scale: 1.55, hide: ['rapier', 'dagger', 'cape'] }, R = U.fit(C, 'duelist', { torso: 34, sash: 26 }, o, { n: RG, feet: { n: [256, 458], f: [414, 424] } });
+  const RG = [566, 44], RA = 50, o = { at: [318, 26], scale: 1.55, rot: 2, hide: ['rapier', 'dagger', 'cape'] }, R = U.fit(C, 'duelist', { torso: 34, sash: 26 }, o, { n: RG, feet: { n: [256, 458], f: [414, 424] } });
   // his soles on the boards, from the ankles (sole 78 under the joint, 145 long): a print lies under each
   const sole = s => { const b = R.J('foot_' + s), x = b[0] + 24, y = b[1] + 78, z = 0.95 * 620 / (y + 2 - 70); return { x, y, w: 145, X: (x + 6 - 600) * z / 620, z }; }, sn = sole('n'), sf = sole('f');
   // the ring of steps: round the front of the foe's boots and away behind

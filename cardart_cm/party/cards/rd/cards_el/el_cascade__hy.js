@@ -17,10 +17,10 @@ module.exports = (course = 'fire') => {
   bed(2, nx, 376, 812, 12); drop(course, 1, [[322, 382, 1], [416, 540, 1], [578, 610, 0.62], [630, 666, 1]], by(2, 0.46), 11);
   drop(nx, 2, [[366, 440, 1], [478, 516, 0.7], [548, 664, 1], [704, 740, 0.8]], 590, 14);
   // the foe at the foot; what is left leaps off the end of the stair on to it
-  const F = foe10(C, null, [], { p: [914, 758], k: 1.1, hd: 0.6, face: -1, head: 14, L: [700, 430], lit: M.CC[nx][3], glow: 0.36, bend: [-10, -4, 14, 40, 56], dy: [0, 0, 4, 12, 18], eyes: 'wide', seed: 6, back: { arm: [[72, -232], [140, -258], [146, -350]], axe: [-104, 86, 62, -1, 58] } }), h = F.at(18, 0.35);
+  const F = foe10(C, null, [], { p: [914, 758], k: 1.1, hd: 0.6, face: -1, head: 14, L: [700, 430], lit: M.CC[nx][3], glow: 0.36, bend: [-10, -4, 14, 40, 56], dy: [0, 0, 4, 12, 18], eyes: 'wide', seed: 6, back: { arm: [[72, -232], [140, -258], [146, -350]], axe: [-104, 86, 62, -1, 58] } }), h = F.at(16.8, 0.3);
   F.solid(() => T18(C, nx, F, h, 60, () => X.take10(C, nx, F, [h[0] + 4, h[1] + 86], 70, { seed: 5 }), { drift: -0.2 }));
   F.solid(() => { const q = [[742, 474], [800, 470], [850, 484], [h[0] - 12, h[1] - 16], [h[0] + 6, h[1] + 14]]; if (nx === 'fire') X.fire10(C, q.map(([x, y], i) => [x, y - [10, 20, 24, 22, 12][i]]), q.map(([x, y], i) => [x - [0, 0, 6, 16, 16][i], y + [10, 18, 22, 20, 14][i]]), { seed: 5, lick: 0 }); else X.stream10(C, nx, q, 30, { seed: 6, w0: 0.8, end: 0.9, drops: 14 }); });
-  F.solid(() => X.hit10(C, nx, h, 60, { dir: [0.6, 0.7], seed: 5, avoid: F.keep(46) })); F.front([44, -240], [-58, -204], [-98, -286], 'open'); F.eyes();
+  F.solid(() => X.hit10(C, nx, h, 60, { dir: [0.6, 0.7], seed: 5, avoid: F.keep(46) })); F.front([44, -246], [-52, -248], [-76, -336], 'open'); F.eyes();
   ew(); m.top('f', ['hand']); m.eye(); m.top('n'); m.veins('n');
   PV.flipCard(C); return C.svg();
 };

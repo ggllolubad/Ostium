@@ -116,3 +116,5 @@
 - Figures side by side: his glow first (P.put()), then the others, then `LV.calm(C, () => LV.again(C, () => P.put()), 0.4)`: nobody's halo eats a boot or a hem.
 - Files of men: `LV.rank` (bill upright before him, both arms seen) for the rear; leader = `LV.elbows(() => B7.lineMan(...))` with reach 456, hk 1.2, f 0.93.
 - Duelist's far hand: low behind him (hips + [110, -45]); folded up at the shoulder its elbow plate reads as a second fist.
+- `LV.wound` = BM.wound with a round hole and one wet lower lip (an even red ring reads as a rubber ring): keep it 15 px inside the robe's edge, or the blood runs over the background. `LV.inWater(C, y, fn)` = a wader ends at the water line. `LV.mantle` = cloak over an arm: folds hang DOWN from it (lengthwise = a sleeve).
+- Door seen from the front or edge: parts_grip overEdge, never his plain fist. Both arms overhead: far fist at f 0.46, clear of the hat, or it has no arm.

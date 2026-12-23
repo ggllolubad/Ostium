@@ -2,7 +2,7 @@
 // The Billmen's Way (bm-j, 2026-12-22). A water meadow at sunrise, mist lying in it. A company of billmen comes through in step -> he is at its head, nearest and largest, bill level -> behind him the ranks still carry theirs upright; kettle hats, a mail hood, a quilted cap, every man his own beard, coat and height -> nothing in front of them but mist.
 // Anchor: his level bill in the clear right. Light: low sun, right. Layers: meadow -> far file -> mist -> near file -> mist -> him.
 const K = require('../r2kit'), LV = require('../parts_lvm'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), B3 = require('../parts_bm3'), B4 = require('../parts_bm4'), B7 = require('../parts_bm7'), PV = require('../parts_pv'), X = require('../parts_x1'), Y = require('../parts_x2'), W = require('../parts_bw'), U = require('../parts_du2'), { hy } = K;
-module.exports = () => { const C = hy.card('bm_the_billmens_way', { land: [900, 240] }); B7.waterMeadow(C);
+module.exports = () => { const C = hy.card('bm_the_billmens_way', { land: [900, 240] }); LV.dryMeadow(C);
   // his glow lies behind the whole file; the file itself has ink and no glow, so nobody's halo eats the man beside him
   const man = (tag, x, y, s, key, o) => B7.own(C, () => LV.calm(C, () => LV.again(C, () => LV.rank(C, x, y, s, key, o)), 0.15), tag), hat = fn => P => fn((p, q) => { const h = P.headBox; return [h[0] + (h[2] - h[0]) * p, h[1] + (h[3] - h[1]) * q]; });
   // every front hand reaches a full forearm beyond the breast, so its arm is seen: the leader stands further left with a smaller bill head, the ranks behind carry theirs upright before them

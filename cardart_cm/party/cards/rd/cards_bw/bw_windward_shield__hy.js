@@ -16,7 +16,7 @@ module.exports = () => {
   R.shadow(600); V.still(C, () => V.calm(C, () => R.farArm())); V.calm(C, () => R.draw({ far: false, near: false })); V.still(C, () => { R.top('f', ['hand']); R.top('n'); });
   // the duelist, back to his back, in the lee
   Z.mir(C, 494, () => { const d = BM.duel(C, { torso: 0, head: 8, cape: 0 }, { at: [560, 356], scale: 0.8, hide: ['rapier', 'dagger', 'cape', 'torso', 'pelvis', 'upperarm_n', 'forearm_n', 'upperarm_f', 'forearm_f', 'hand_f', 'thigh_n', 'thigh_f'] }, { n: [600, 286], f: [606, 272], feet: { n: [532, 566], f: [592, 563] } }, { lit: '#ffe8c8', dx: -5 }); B.clip(C, 'M440,60H720V300H440Z', () => d.put()); Q4.sideBoot(C, [570, 575], 1, 0.86, { h: 70, col: '#483222' }); Q4.sideBoot(C, [528, 582], 1, 0.92, { h: 74 });
-    Q4.stillCloak(C, [566, 200], 334, 62, [604, 282]); d.top(['hand_n']); d.top(['head']); });
+    Q4.stillCloak(C, [566, 200], 334, 62, [604, 282]); V.clutch(C, [604, 284], 0.8, -1); d.top(['head']); });
   // the wind: full on the packed side, up over the door's top and away; low along the ground past them
   W.flatSnow(C, [[[[1190, 210], [1120, 206], [1050, 180], [985, 110], [900, 52]], 60, 110, 0.95], [[[1190, 350], [1110, 350], [1030, 334]], 80, 90, 0.95], [[[1190, 480], [1120, 484], [1060, 476]], 60, 70, 0.95], [[[985, 96], [900, 44], [760, 24], [560, 26], [300, 50], [-60, 120]], 22, 210, 0.95], [[[930, 66], [800, 40], [600, 50], [360, 90], [-60, 200]], 18, 60, 0.7], [[[1190, 588], [1080, 604], [860, 612], [600, 613], [300, 610], [-60, 600]], 10, 110, 0.8]], { seed: 9 });
   return C.svg();

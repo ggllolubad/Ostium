@@ -8,10 +8,11 @@ module.exports = () => {
   C.g('scale(1.9)', C2 => W.battleAxe(C2, [340, 56], [262, 22], { sd: -1, W: 40 }));
   // its axe arm: shoulder, elbow, and a forearm that has folded over the rim where there is no joint
   F.arm([896, 404], [874, 296], [800, 206], 'open'); F.arm([1050, 448], [922, 452], [886, 344], null); C.raw(`<path d="M868,316L908,318L914,376L872,378Z" fill="${F.col}"/><path d="M906,322L926,350L952,328L996,420L960,436L926,420L912,376Z" fill="${F.col}"/>`); X.line(C, [[908, 312], [911, 346], [922, 380], [946, 398], [976, 402]], 3.4, rim, 0.8);
+  C.raw(`<path d="M904,286L934,316L962,346L946,366L912,352Z" fill="${F.col}"/>`);
   // the door, level, head first; its inner side to us
   const q = [[832, 462], [820, 284], [250, 326], [250, 520]], P = Z.hisDoor(C, q, { edge: 'r', th: [-10, -30], back: true, lx: 1, sk: 1.2, tally: false });
   X.body(C, F2.PL([[800, 252], [842, 248], [858, 464], [818, 470]]), { col: '#a4acb2', dark: '#22262b', lite: '#fff4dc', w: 7, r: 9, sh: [-6, 4], kl: 0.9 }); X.line(C, [[840, 252], [855, 462]], 5, '#ffffff', 0.9); for (const t of [0.12, 0.5, 0.88]) PV.rivet(C, F2.L2([818, 254], [836, 464], t), 6.4, '#d0d4d6');
-  const gn = [424, 456], gf = [588, 336]; const straps = () => { for (const g of [gf, gn]) OE.strapGrip(C, [g[0] + 16, g[1] - 2], 94, 1.25); }; straps();
+  const gn = [424, 456], gf = [588, 336]; const straps = () => { for (const g of [gf, gn]) OE.strapGrip(C, [g[0] + 1, g[1] - 2], 94, 1.25); };
   const R = W.him(C, { torso: 20, head: -10 }, { at: [176, 560], scale: 1.16, feet: { n: [40, 860], f: [280, 860] }, lit: { rim: '#ffd0a0' } }, { n: { to: gn, len: 1.45, bend: 1, grip: 94 }, f: { to: gf, len: 1.75, bend: -1, grip: 94 } });
   V.calm(C, () => R.draw()); straps(); V.top(C, R, 'f', ['hand']); V.top(C, R, 'n', ['hand']);
   // the rim has gone into the sleeve: cloth stands up round it in hard folds and laps over the steel; the blood starts there

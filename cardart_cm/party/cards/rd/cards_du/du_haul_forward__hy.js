@@ -13,7 +13,7 @@ module.exports = () => {
   M.sword([704, 322], [780, 312], [786, 226], -112, 170, 11);
   const h = [196, 312], g = [476, 320], sc = [556, 374]; 
   
-  const o = { at: [376, 402], scale: 0.9, rot: -8, hide: ['rapier', 'dagger'] }, R = U.fit(C, 'duelist', { torso: -16, head: 12, cape: -16, sash: -14 }, o, { n: g, f: h, feet: { n: [464, 594], f: [206, 600] }, heel: { f: 8 } }); U.feetShadow(C, [464, 212], 608, 0.9); D6.steel(C, h, -142, 236, { w: 9, part: 'blade' }); K.lit(C, () => R.draw(), { dx: 5, dy: 5, rim: lit }); D6.steel(C, h, -142, 236, { w: 9, part: 'hilt' });
+  const o = { at: [376, 402], scale: 0.9, rot: 2, hide: ['rapier', 'dagger'] }, R = U.fit(C, 'duelist', { torso: -16, head: 12, cape: -16, sash: -14 }, o, { n: g, f: h, feet: { n: [464, 594], f: [206, 600] }, heel: { f: 8 } }); U.feetShadow(C, [464, 212], 608, 0.9); D6.steel(C, h, -142, 236, { w: 9, part: 'blade' }); K.lit(C, () => R.draw(), { dx: 5, dy: 5, rim: lit }); D6.steel(C, h, -142, 236, { w: 9, part: 'hilt' });
   R.top(['hand_f']); PV.roundShield(C, sc, 96, 122, -22, { lit, seed: 3, side: 1 }); C.raw('<ellipse cx="482" cy="336" rx="24" ry="20" fill="#000" opacity="0.5" filter="url(#soft)"/>'); R.top(['hand_n']);
   return C.svg();
 };

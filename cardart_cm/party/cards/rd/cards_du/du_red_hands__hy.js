@@ -14,12 +14,12 @@ module.exports = () => {
   // two hands over the water: the far one a wet fist, the near one hanging open, the fingers spread, all of it running off the tips
   const red = '#a3221a', under = ['torso', 'head', 'upperarm_n', 'forearm_n'];
   D9.under(C, R, under, () => { K.lit(C, () => R.top(['upperarm_f', 'forearm_f', 'hand_f']), { dx: 3, dy: 3, rim }); LV.bloodied(C, R, 'f', { t0: 0.4, seed: 9 }); });
-  const w = R.J('hand_n'), e = R.J('forearm_n'), an = Math.atan2(w[1] - e[1], w[0] - e[0]) / U.D2 + 36, u = [Math.cos(an * U.D2), Math.sin(an * U.D2)]; LV.openGlove(C, [w[0] - u[0] * 10, w[1] - u[1] * 10], an, 1.9, { skin: red, spread: 0.55, curl: 0.2, rim, dx: 3, dy: 3 });
-  R.tipsLD = [[88, 40], [100, 12], [66, 46]].map(([x, y]) => [w[0] + u[0] * x - u[1] * y, w[1] + u[1] * x + u[0] * y]);
+  const w = R.J('hand_n'), e = R.J('forearm_n'), an = Math.atan2(w[1] - e[1], w[0] - e[0]) / U.D2 + 36, u = [Math.cos(an * U.D2), Math.sin(an * U.D2)]; LV.openGlove(C, [w[0] + u[0] * 6, w[1] + u[1] * 6], an, 2.1, { skin: red, spread: 0.55, curl: 0.2, rim, dx: 3, dy: 3 });
+  R.tipsLD = [[803, 393], [790, 416], [772, 432]];
   K.lit(C, () => R.top(['upperarm_n', 'forearm_n']), { dx: 0, dy: 0 }); LV.bloodied(C, R, 'n', { t0: 0.45, seed: 4, bones: ['forearm_n'] }); U.LOG('red w ' + w.map(Math.round) + ' e ' + e.map(Math.round) + ' an ' + Math.round(an) + ' f ' + R.J('hand_f').map(Math.round));
   // the blade laid down along the near rim, flat, its hilt seen as flat as the stone it lies on
   C.raw('<path d="M690,536L1010,538" stroke="#140406" stroke-width="12" opacity="0.55" filter="url(#soft)"/><g transform="translate(0,526) scale(1,0.62) translate(0,-526)">'); { const B = U.rapier(C, [946, 526], 180.5, 262, { k: 1.7 }); T.smear(C, B.at, 0.2, 1, 1.7); } C.raw('</g>');
   // what runs off the fingertips, and off the fist beside them
-  { const tips = R.tipsLD; for (const [i, l] of [[0, 30], [1, 52], [2, 22]]) { const q = tips[i]; LV.trickle(C, [q, [q[0] + 1, q[1] + l * 0.4], [q[0] - 0.5, q[1] + l * 0.7], [q[0], q[1] + l]], 3.4, { col: '#a01c12', lite: '#ff9a80' }); } const h = R.bbox('hand_f'); LV.trickle(C, [[h[0] + 30, h[3] - 8], [h[0] + 31, h[3] + 6], [h[0] + 30, h[3] + 20]], 3.2, { col: '#a01c12', lite: '#ff9a80' }); T.bead(C, [tips[1][0], tips[1][1] + 72], 4.4, { long: 1.5 }); T.bead(C, [tips[0][0], tips[0][1] + 48], 3.8, { long: 1.5 }); }
+  { const tips = R.tipsLD; for (const [i, l] of [[0, 30], [1, 52], [2, 22]]) { const q = tips[i]; LV.trickle(C, [q, [q[0] + 1, q[1] + l * 0.4], [q[0] - 0.5, q[1] + l * 0.7], [q[0], q[1] + l]], 3.4, { col: '#a01c12', lite: '#ff9a80' }); } const h = R.bbox('hand_f'); LV.trickle(C, [[h[0] + 34, h[3] - 1], [h[0] + 35, h[3] + 12], [h[0] + 34, h[3] + 24]], 3.2, { col: '#a01c12', lite: '#ff9a80' }); T.bead(C, [tips[1][0], tips[1][1] + 72], 4.4, { long: 1.5 }); T.bead(C, [tips[0][0], tips[0][1] + 48], 3.8, { long: 1.5 }); }
   return C.svg();
 };

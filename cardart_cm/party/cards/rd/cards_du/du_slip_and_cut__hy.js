@@ -11,7 +11,7 @@ module.exports = () => {
   T.spearTip(C, S(-260), tip, 17, { L: 104, sh: 8 }); M.grip(S(-118), a0);
   T.limb5(C, M, [952, 270], [824, 286], S(0), 0.82); M.grip(S(0), a0); T.clods(C, [609, 580], 0.9);
   U.feetShadow(C, [430, 552], 590, 0.9);
-  const g = [620, 264], w = [752, 218], a = Math.atan2(w[1] - g[1], w[0] - g[0]) / U.D2, q = d => [w[0] + Math.cos(a * U.D2) * d, w[1] + Math.sin(a * U.D2) * d], o = { at: [524, 346], scale: 0.84, hide: ['rapier', 'dagger'] };
+  const g = [620, 264], w = [752, 218], a = Math.atan2(w[1] - g[1], w[0] - g[0]) / U.D2, q = d => [w[0] + Math.cos(a * U.D2) * d, w[1] + Math.sin(a * U.D2) * d], o = { at: [524, 346], scale: 0.84, rot: 2, hide: ['rapier', 'dagger'] };
   T.slashOn(C, q(-24), q(26), 10, [], { bow: 0 });
   const R = T.fig5(C, { torso: -13, head: -8, cape: 40, sash: 34 }, o, { n: g, f: [390, 296], feet: { n: [548, 566], f: [414, 562] } }, { dx: 5, dy: 6, rim: '#ffeab4' }, { far: false });
   // the cape laid again over the glow that his far arm throws on it, then the arm, so that no light lies on either

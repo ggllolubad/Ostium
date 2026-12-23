@@ -9,8 +9,8 @@ module.exports = () => {
     o = O2.orac(C, 'oracle', { torso: -6, head: -4 }, { at: [446, 326], scale: 0.6, hide: [] }, { n: [518, 178], f: [478, 262] }); K.lit(C, () => o.draw(), { dx: 4, dy: 3, rim: lit });
     d = BM.duel(C, { torso: -2, head: -4 }, { at: [680, 336], scale: 0.6 }, { n: [724, 250], f: [708, 300], feet: { n: [664, 496], f: [704, 496] } }, { lit, dx: 4, dy: 3 }); d.put(); const g = d.fist('n'); U.rapier(C, g, -98, 150, { k: 0.8 }); d.top(['hand_n']);
   });
-  const R = W.him(C, { torso: 7, head: -9 }, { at: [552, 304], scale: 0.75, feet: { n: [508, 500], f: [618, 501] }, lit: { dx: 5, dy: 3, rim: lit } }, { n: { to: [392, 272], open: true, len: 1.12, bend: -1 }, f: { to: [746, 238], open: true, len: 1.12, bend: 1 } });
-  R.shadow(540); V.still(C, () => R.top('f', ['upper', 'fore'], true)); V.calm(C, () => R.draw({ far: false, near: false })); V.still(C, () => R.top('n', ['upper', 'fore'], true)); hold(() => o.hand('n'));
+  const R = W.him(C, { torso: 7, head: -9 }, { at: [552, 304], scale: 0.75, feet: { n: [508, 500], f: [618, 501] }, lit: { dx: 5, dy: 3, rim: lit } }, { n: { to: [384, 274], open: true, len: 1.42, bend: -1 }, f: { to: [746, 238], open: true, len: 1.12, bend: 1 } });
+  R.shadow(540); V.still(C, () => R.top('f', ['upper', 'fore'], true)); V.calm(C, () => R.draw({ far: false, near: false })); V.still(C, () => R.top('n', ['upper', 'fore'], true));
   G2.overEdge(C, [G.x0 + 1, 272], 180, 1.02); G2.overEdge(C, [G.x1 - 1, 238], 0, 1.02);
   C.raw('<path d="M500,536L632,536L720,640L420,640Z" fill="#1c1420" opacity="0.6" filter="url(#soft)"/>');
   const P = X.frontDoor(C, [[826, 250], [914, 260], [938, 556], [842, 564]], { th: 14, seed: 6, col: '#6c4c36' }); G.snowLine([[816, 252], [864, 252], [917, 258]], 13);

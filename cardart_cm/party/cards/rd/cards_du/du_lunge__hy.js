@@ -11,7 +11,7 @@ module.exports = () => {
   // the point beyond the arm, then the arm, then the near steel up to where it goes in
   const B = U.rapier(C, g, a, 296, { k: 1.8, part: 'blade' }); T.smear(C, g, a, 296, 1.8, 0.66);
   M.axe([974, 336], [904, 290], [896, 134], -50, 122, 76, 1, 44);
-  const o = { at: [574, 446], scale: 0.8, hide: ['rapier', 'dagger'] };
+  const o = { at: [574, 446], scale: 0.8, rot: 2, hide: ['rapier', 'dagger'] };
   const R = U.fit(C, 'duelist', { torso: 33, head: -24, cape: 58, sash: 48 }, o, { n: g, f: [510, 356], feet: { n: [730, 562], f: [326, 558] }, heel: { f: 26 } }); K.lit(C, () => R.draw(), { dx: 4, dy: 7, rim: '#fff4d4' });
   const e = P(-19); T.cutBlade(C, g, a, Math.hypot(e[0] - g[0], e[1] - g[1]) + 13, 1.8); U.rapier(C, g, a, 60, { k: 1.25, part: 'hilt' }); R.top(['hand_n']);
   C.raw(`<path d="M${P(-24).map(f)}l6,-9l14,4l2,11l-12,8Z" fill="#4a0806" stroke="#120202" stroke-width="2.4" stroke-linejoin="round"/>`); T3.thinRun(C, [P(-13), [892, 246], [896, 274]], 6); T3.thinRun(C, [P(22), [917, 208], [916, 234]], 5);

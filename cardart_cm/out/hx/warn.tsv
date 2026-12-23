@@ -549,3 +549,37 @@ buried_bottle	head 215,-539,402,-260 not wholly in the window
 buried_bottle	head 449,-555,622,-369 not wholly in the window
 blood_debt_token	head 105,123,598,621 not wholly in the window
 burn_the_poppet	tilt 0 outside attack 2..8, clamped
+turn_the_glass	anatomy: shoulder_n at -75 degrees (allowed -75..190)
+lych_gate	tilt 0 outside attack 2..8, clamped
+drink_deep	tilt 0 outside attack 2..8, clamped
+drink_deep	head 123,136,511,571 not wholly in the window
+glint	head 216,47,369,233 not wholly in the window
+toll_the_hour	tilt 0 outside attack 2..8, clamped
+burnt_offering	tilt 0 outside attack 2..8, clamped
+burnt_offering	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)
+the_witchs_glass	head -9,-137,32,-92 not wholly in the window
+the_witchs_glass	head -2,-150,22,-108 not wholly in the window
+the_witchs_glass	head -4,-141,46,-70 not wholly in the window
+the_witchs_glass	head -7,-134,43,-64 not wholly in the window
+hedge_charm	anatomy: ankle_f turned -74 degrees from rest (allowed -50..50)
+backed_with_silver	anatomy: ankle_n turned -92 degrees from rest (allowed -50..50)
+doubled_image	forearm_n crosses the face
+dirge	tilt 0 outside attack 2..8, clamped
+spill_the_rot	tilt 0 outside attack 2..8, clamped
+glass_splinters	tilt 0 outside attack 2..8, clamped
+borrowed_strength	anatomy: elbow_n at 122 degrees (allowed -160..12)
+borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50)
+borrowed_strength	anatomy: elbow_n at 122 degrees (allowed -160..12)
+borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50)
+sin_eater	anatomy: elbow_f at -167 degrees (allowed -160..81)
+cracked_glass	tilt 0 outside attack 2..8, clamped
+hasten_the_end	tilt 0 outside attack 2..8, clamped
+twist_the_pin	tilt 0 outside attack 2..8, clamped
+blood_for_blood	tilt 0 outside attack 2..8, clamped
+blood_for_blood	anatomy: ankle_n turned 59 degrees from rest (allowed -50..50)
+blood_for_blood	tilt 0 outside attack 2..8, clamped
+blood_for_blood	anatomy: ankle_n turned 59 degrees from rest (allowed -50..50)
+graveyard_dirt	tilt 0 outside attack 2..8, clamped
+graveyard_dirt	anatomy: ankle_n turned 62 degrees from rest (allowed -50..50)
+graveyard_dirt	anatomy: ankle_f turned -56 degrees from rest (allowed -50..50)
+take_the_rot	upperarm_n crosses the face
