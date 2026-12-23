@@ -17,11 +17,12 @@
   that reaches the stage (`room3/stage_light.h`, `tools/art/stage_light.py`); scripts and shaders by the agent `scenelight`. Look for the commit "characters are lit by the room they stand in"; until
   then the patch is in its private copy only.
 
-## Open, in this order
-1. `scenelight`: finish, all 70 rooms, ship. 2. `rooms`: the 22 below the mark in round5_rooms.tsv; then the church's door views again. 3. Repairs: `motionC` (early worlds' poses), `foefixD` (Fleet, Rime,
-   Barrow, Spire, hearth_cat). 4. Interface (below): `uiA`, `uiB`, `feel`. 5. `reviewer`, round 6 part 1: events, Hive B, Spire, Barrow B, Silence, Pyre, Garden, Sky; part 2: repaired foes, rooms, interface, light.
-   Then repair what it lists. 6. Cover, banner, social preview (`cover`; project doc art-cover-brief.md, docs/PROMOTION.md). 7. `tools/run_tests.sh` whole, on a clean import; both renderers.
-   8. Merge only when Cole says so: he waits for all the art and the 4K work to go out together. living-ink's tips commit (cecc97f5bb) is already merged into sharp-4k.
+## Open, in this order (15:20)
+1. `scenelight`: the fights are live (43146c609b); now Abbey rooms, yard, other screens with live figures. 2. `motionC`: poses of Silence, Spire, Hive and small leftovers. 3. `eventfix`: the events below B+.
+   4. `uiA`, `uiB`, `feel` (below). 5. Reviewer, round 6 part 2: rooms, repaired foes, light; then part 3: the repaired events, the interface, Silence/Spire/Hive poses. Then repair what it lists
+   (known: sky_boss's light column plain white, hive_brood dim, mire_drown very dark, sky_ruins cloud a lump). 6. `tools/run_tests.sh` whole on a clean import; both renderers.
+   7. Asked of Cole on 2026-12-23, 14:30, waiting for his answer: when the new cover, GIF, banner and social preview go up (/art/cover/hand2, nothing uploaded); whether the Vessel may stand on the banner;
+   whether the about 2,000 unused picture files may be deleted (art/process/team/notes/unused_art.md). 8. Merge only when Cole says so. The church's door views follow the rooms: rerun door_vistas.py after room changes.
 
 ## Interface (Cole, 2026-12-23, 12:47 and 13:31)
 "tack on interface work ... I just want to make sure the whole game feels spotless and polished ... interfaces across the entire game and buttons and any UI element", everything about the cards except their art; and
