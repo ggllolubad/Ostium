@@ -5,5 +5,20 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 1.5 dowser struck_shepherd highwayman
-figures --px 1.5 tinker road_warden
+event rift_edge rime_meltwater_font ships_galley silence_warm_place
+event corpse_cart garden_sleeper hive_stung_man lantern_keeper
+event plague_doctor singing_well spire_astronomers_supper spire_late_arrival
+event stopped_clock unburnt_relic hive_queens_portion abandoned_anvil
+event abbess_ghost barrow_paid_mourner barrow_quicklime_pit baths_anointing_room
+event baths_scalding_font bog_offering bone_scribe canary_cage
+event coast_false_light coast_wreckers_table cocooned_knight collapsed_stair
+event confession_fire drowned_chapel drowned_guest eel_nest
+event fairy_ring fallen_feather figurehead fleet_loaded_gun
+event fleet_paymaster flooded_armory foundry_cooling_rack foundry_shift_bell
+event frozen_campfire frozen_scout garden_grafting_bench gardeners_journal
+event grave_goods hag_kettle honey_cell lightning_rod
+event listening_stone mire_hags_washing mire_punt pilgrim_corpse
+event pits_lamp_room pits_yellow_seam powder_cache pyre_ash_reader
+event pyre_unfinished_saint rime_hanging_climber silence_tongueless_bell sky_scales
+event sky_unfinished_chord star_chart starving_survivor steam_vent
+event storm_capacitor tide_shrine towel_cupboard wreck_hold
