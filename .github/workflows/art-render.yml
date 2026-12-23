@@ -70,7 +70,7 @@ jobs:
           U="https://github.com/$GITHUB_REPOSITORY"; H="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           for i in $(seq 1 30); do   # others hand over at the same moment: take the newest tip and try again
             P=""; if git -c http.extraheader="$H" fetch -q --depth 1 "$U" "$B" 2>/dev/null; then P="-p $(git rev-parse FETCH_HEAD)"; fi
-            C=$(git commit-tree "$T" $P -m "$SLUG")
+            C=$(git commit-tree "$T" $P -m "$SLUG @$GITHUB_RUN_NUMBER")
             git -c http.extraheader="$H" push -q "$U" "$C:refs/heads/$B" 2>/dev/null && { echo "handed over $C"; exit 0; }
             sleep $((RANDOM % 8 + 2))
           done
