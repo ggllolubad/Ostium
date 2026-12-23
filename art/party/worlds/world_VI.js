@@ -1267,13 +1267,13 @@ function thunderWhale() {
 
 module.exports = {
   heroes: [
-    { key: 'thunder_whale', name: 'The Thunder Whale', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: require("./thunder_whale").build },
-    { key: 'lighthouse_keeper', name: 'The Lighthouse Keeper', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: lighthouseKeeper },
-    { key: 'wrecker', name: 'Wrecker', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: wrecker },
-    { key: 'harpy_matron', name: 'Harpy Matron', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: harpyMatron },
+    { key: 'thunder_whale', name: 'The Thunder Whale', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: require('./thunder_whale').build },
+    { key: 'lighthouse_keeper', name: 'The Lighthouse Keeper', tier: 'elite', w: 1200, h: TIERS.elite[1], flip: true, build: require('./lighthouse_keeper').build },
+    { key: 'wrecker', name: 'Wrecker', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./wrecker').build },
+    { key: 'harpy_matron', name: 'Harpy Matron', tier: 'elite', w: 1260, h: TIERS.elite[1], flip: true, build: require('./harpy_matron').build },
     { key: 'shock_eel', name: 'Shock Eel', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: require('./shock_eel').build },
-    { key: 'storm_harpy', name: 'Storm Harpy', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: stormHarpy },
-    { key: 'tide_crab', name: 'Tide Crab', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: tideCrab },
-    { key: 'drowned_bosun', name: 'Drowned Bosun', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: drownedBosun },
+    { key: 'storm_harpy', name: 'Storm Harpy', tier: 'human', w: 640, h: TIERS.human[1], flip: true, build: require('./storm_harpy').build },
+    { key: 'tide_crab', name: 'Tide Crab', tier: 'small', w: 740, h: TIERS.small[1], flip: true, build: require('./tide_crab').build },
+    { key: 'drowned_bosun', name: 'Drowned Bosun', tier: 'human', w: 700, h: TIERS.human[1], flip: true, build: require('./drowned_bosun').build },
   ],
 };
