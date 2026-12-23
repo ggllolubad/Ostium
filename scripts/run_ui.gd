@@ -4244,7 +4244,7 @@ func show_end() -> void:
 	var hs: Array = Run.r.heroes
 	var x := 800 - hs.size() * 110
 	if not Run.r.get("opened", []).filter(func(w): return Demo.world_in_demo(w)).is_empty():
-		get_tree().create_timer(0.55).timeout.connect(UiFeel.unseal.bind(Vector2(548, 424), 96.0, false, "door.unlock"))   # a door's seal gives
+		get_tree().create_timer(0.55).timeout.connect(UiFeel.unseal.bind(Vector2(1136, 118), 92.0, false, "door.unlock"))   # a door's seal gives
 	for h in hs:
 		_oval(h, Vector2(x + 40, 190), 140)
 		x += 220
