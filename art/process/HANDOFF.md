@@ -3,9 +3,10 @@
 ## Paste this as the first message
 > Continue the Ostium art pass: redraws and touch-ups to the new standard. Clone ggllolubad/ostium and work on the
 > `sharp-4k` branch (never push to living-ink without asking me). Read art/process/HANDOFF.md, then GRADING.md and
-> ART_METHOD.md in the same folder. Start with the heroes and their paths, then the Abbey, then the Drowned Kingdom.
-> Show me a before-and-after sheet of each group. Another chat is finishing the 4K figure renders on the same branch:
-> pull before you push.
+> ART_METHOD.md in the same folder. The heroes and their paths are done. Do the Abbey next, starting with the shop panels,
+> then its rooms, yard, keepers and title, then the Drowned Kingdom. Show me a before-and-after sheet of each group.
+> Other chats work on the 4K renders and the card art: pull before you push, and check my latest card-art rulings in the
+> project memory first.
 
 ## What Cole decided (2026-12-22)
 - Old grades are void. **Characters A-, backgrounds B+**, on GRADING.md. The redraw test decides: "if I drew this again, what
@@ -20,11 +21,21 @@
 - He is fine with several builders at once now (more usage is available), quality unchanged, with an independent reviewer.
 
 ## Where it stands
+- **Heroes: done (Dec 22, night).** All nine and their 27 paths redrawn or touched up. 34 of 36 passed A- in a blind round; the
+  Elementalist's Catalyst and Accumulator were fixed after their last B+ and not graded again (`grades/heroes_2026-12-22_redraws.tsv`).
+  Shared drawing code: `kit_vessel2.js` (cloth), `kit_robe2.js`, `kit_hex2.js`, `kit_touch2.js` (hands, arms, sleeves, belts, straps).
+  After any hero redraw: figures_dense --redrawn, hub_poses, hero_motions, lint, `portraits_from_rig.py --cast`.
+  **Her face:** the Hexweaver and her paths wear face A, Cole's pick from the card-art chat (`party/worlds/hex_head.js`, called by
+  dirAC2.js and hero_hexweaver_X.js; the cards read the same dirAC2.js). Her plait is a bone, `plait`, that hangs plumb in fights.
+  A card that draws named bones over other things must name `plait` too. Not done yet: the cover and banner (art/cover).
+  **Left over from the heroes:** grade the Hexweaver's four looks (new face), the Catalyst and the Accumulator blind; check
+  one fight on the Vulkan renderer; the Doomsayer's cloak tail dips up to about 9 px further into the floor when she is hit.
+  **Next: the Abbey** (shop panels first, the weakest), then the Drowned Kingdom.
 - **Grades** (blind, independent): `grades/characters_2026-12-22.tsv`, `grades/rooms_2026-12-22.tsv`, one fault each. They were
   given on the first draft of the standard, before the redraw test: use them for order and faults, and write the redraw
   list yourself. A D marked CONTENT is void under the ruling above: grade the drawing. Not graded yet: Pyre, Garden and Sky,
   the 14 figures in import_living_ink.DISSOLVE, the abbey (yard, rooms, keepers, shop panels, title), events.
-- Heroes below A- already: vessel, vessel__whole, vessel__mouth, hexweaver (and pactbound, doomsayer, mirrorhex), oracle, alchemist,
+- (Before the redraws) heroes below A-: vessel, vessel__whole, vessel__mouth, hexweaver (and pactbound, doomsayer, mirrorhex), oracle, alchemist,
   duelist__executioner. Common faults: a raised arm that grows out from behind the head with no shoulder; cap sleeves and
   hanging sleeves as flat slabs that no arm fills; robes with no body under them.
 - **Done:** Eel-kin Biter (`party/worlds/eel_kin.js`), the first redraw and the model to follow.

@@ -1,0 +1,105 @@
+room	form	material	construction	detail	character	finish	cap	grade	fault
+events/abandoned_anvil	0	0	0	0	0	0		B	The best light of the set, but the coal box at front left is a cut-out, the hammer lies on the air against the block, and nobody has been here: no print, glove or cooling mark
+events/abbess_ghost	-1	0	0	-1	0	0		B-	Confessional is a front view with five spikes glued on top; the ghost behind the grille is a white bell with a grey dot and scares nobody; draw her face at the grille
+events/barrow_paid_mourner	-1	-1	-1	-1	0	0		B-	She is a skirt and a ball for a head with two mittens on the door; no back, shoulders or weight pressed on it; the seal in the door is the same wavy line eight times
+events/barrow_quicklime_pit	-1	-1	-1	-1	0	0	B hard floor edge	B-	Pit is a tray of beige cloud noise with a ruled rim; ladder lies on top of the lime instead of going down in; nothing is in the pit to fear
+events/baths_anointing_room	0	0	0	0	0	-1	B repeat	B	Same bottle stamped twenty-seven times in rows; the light shaft is one hard-edged band; no hand, spill or customer
+events/baths_scalding_font	0	0	-1	0	0	-1		B-	Towel rail stands on two sticks that touch no floor; the ring on the floor is a loose curved line; steam is smudge
+events/bog_offering	-1	-1	-1	0	+1	0		B-	The bog man is two loaves of bread and a bag for legs, and the head has only an ear; the gold torc floats on top of the neck
+events/bone_scribe	-1	-1	-1	0	+1	0		B-	Skeleton has no pelvis, no legs and one arm; ribs are a comb; desk and chair are plain brown blocks
+events/canary_cage	0	0	0	0	+1	-1		B-	The bird is two yellow balls and the gas is a yellow blur with a hard rim; draw a real dead or gasping bird on the cage floor
+events/coast_false_light	-1	-1	0	-1	0	-1		B-	Headland is a brown blob of noise with an orange outline; the beam is a flat see-through wedge that starts below the lamp; the ship it kills cannot be found
+events/coast_wreckers_table	-1	0	-1	+1	+1	0		B	Hoods are empty and hands are mittens on pipe arms; the die is half as big as a head; the middle man has no neck
+events/cocooned_knight	-1	0	-1	0	+1	0		B-	Cocoon is a flat carrot with ruled lines; the knight inside is a grey shield shape; its sword hangs beside it on nothing
+events/collapsed_stair	0	0	0	0	0	0		B-	Rubble is eleven clean boxes laid out in rows on a mound; steps run dead straight and unbroken under it; no dust, blood or body
+events/confession_fire	-1	-1	0	0	0	-1		B-	Purple flame is a flat paper shape and the notice is rows of dashes; brazier legs do not meet the floor
+events/corpse_cart	-1	0	-1	0	+1	0		C	The cart is a crate with one wheel standing on top of it and the shafts are nailed to its side; the dead are wrapped sweets with a doll's arm raised
+events/drowned_chapel	0	0	0	0	0	0		B-	Reliquary is chained by an X that touches nothing; candles burn under water with bubbles beside them and no hint why; altar is one bare block
+events/drowned_guest	-1	-1	-1	0	+1	0		B-	Guest is a potato torso with two pipe arms cut at the shoulder and a zipper mouth; bath edge and floor disagree in perspective
+events/eel_nest	0	0	0	0	+1	0		B	Eels are one green tube copied in a dozen bends; the raised one has a red box for a mouth; the ring ripples are stamped
+events/fairy_ring	-1	-1	0	-1	0	-1	B repeat, hard floor edge	C	Thirty of the same toadstool set round an ellipse on a ruled ground line; nothing has happened here
+events/fallen_feather	-1	-1	0	-1	+1	0		B-	Feather has no barbs, down or split and reads as a leaf or a canoe; the weigher behind it is a faint outline
+events/figurehead	-2	-1	-1	0	0	0	D reads as something else	D	Her body tapers to a rounded curved end with a ring on it and reads as a phallus; head is a wooden egg with one white bar for tears; redraw as a carved woman from the hips up on a real stem post
+events/fleet_loaded_gun	0	0	-1	+1	+1	0		B	Gunner is a coat with no head under the hat; gun has no wheels touching the deck and points at the wall beside the port
+events/fleet_paymaster	-1	0	-1	+1	+1	0		B-	Frozen man has no face at all and a comb for frost on his sleeve; his seat is missing, so he hovers at the table; bent legs do not reach the hip
+events/flooded_armory	0	0	0	+1	0	0		B	Blades are the same three shapes in a row, axe heads are balloons, and the water is a ruled straight line across the picture
+events/foundry_cooling_rack	0	0	0	0	+1	0		B	Seven of the same blade in a row; tongs lie through the barrel's rim; the hot one lights nothing near it
+events/foundry_shift_bell	-1	0	-1	+1	+1	0		B-	Two workers are the same cut-out side by side, none has a face or a grip on the hammer; the bell's clapper hangs below it in the air
+events/frozen_campfire	-1	-1	0	0	+1	-1		C	Ice is a flat see-through crown with a ruled zigzag top, and the flame is a red paper flower inside; ruled ground line behind it
+events/frozen_scout	-1	-1	-1	-1	0	0		B-	Coat with an empty hood and a sausage pack; he stands on a flat blue oval; icicles are small white triangles pinned to the cloth
+events/garden_grafting_bench	0	0	0	+1	+2	0		B	A finger and an ear on the stems is a fine idea drawn as toys: finger is a peg, ear a pretzel; give them skin, nail and blood
+events/garden_sleeper	-1	0	-1	0	+1	0		B-	Sleeper is planks: legs, apron and coat do not join at the hip, face is a mask in a yellow bag; roots cross over and grip nothing
+events/gardeners_journal	0	0	0	0	+1	0		B-	Writing is a machine-made zigzag line and the gutter is two grey bars; the root that writes should be the star and is a thin thread
+events/grave_goods	0	-1	-1	0	0	0		B-	Seal is a hexagon with a window sign on a string; the broken corner shows a goblet and a stick standing on nothing
+events/hag_kettle	-1	0	0	0	0	0		B-	Hut is a flat front, the kettle hangs from nothing above a fire on a plank deck, and the hag is missing from her own event
+events/hive_queens_portion	-1	-1	0	-1	0	0	B repeat	C	A crown sign on a tile over wallpaper of the same hexagon; royal jelly is two orange pegs; bees are stamped dashes
+events/hive_stung_man	-1	0	0	0	+1	0		B-	Same empty hood and pipe arm as the other events; no sting, swelling or face, so the man is not seen to be stung
+events/honey_cell	0	0	0	-1	0	0	B repeat	B-	One hexagon stamped across the whole picture with ruled lines; cracks lie on top like twigs and break nothing
+events/lantern_keeper	-1	0	0	0	+1	0		B	Keeper is a sack with a hood and no legs; his pole passes in front of the lamp and does not touch it; causeway and lamps are good
+events/lightning_rod	0	-1	0	0	0	0		B-	Burn marks are the same black twig round the foot; rock is a smooth loaf of noise
+events/listening_stone	-1	0	0	0	+1	-1	B hard floor edge	B-	Ear is a flat grey sticker with a white line in it; snow at the foot is a lens with a ruled base; ruled horizon
+events/mire_hags_washing	-1	0	0	+1	+2	0		B	The skin on the line still has round calves, a chest grid and full hands; it must hang empty and flat, with holes where the eyes were
+events/mire_punt	-1	0	0	0	+1	-1		B	Punt is a flat board with no sides or water line, and the faces under the water are blurred ovals of one face
+events/pilgrim_corpse	-1	0	0	+1	0	0		B-	Body is a flat coat with a pack on it; no head can be made out between cloak and pack; boots are not on legs
+events/pits_lamp_room	0	0	-1	0	0	0	B repeat	B-	Four lamps hang from nothing: their rings are below the pegs; same lamp four times; the ladder leads into a grey smudge
+events/pits_yellow_seam	-1	-1	-1	0	0	0		C	Seam is a flat yellow ribbon with loose diamonds beside it; the pick leans on the air; wall is a net of ruled polygons
+events/plague_doctor	-1	0	0	+1	+1	0		B	Beak and hat are stiff boards on a ball; sleeve ends in the bag with no hand; the patient's bed cannot be read in the dark
+events/powder_cache	0	0	0	0	0	0	B repeat	B-	Nine of the same barrel end, half light half dark, and the coil of rope stands on top like a spring
+events/pyre_ash_reader	-1	-1	-1	0	+1	0		B-	Reader is two brown loaves with a black hole for a face; both arms leave the head, not a shoulder; the ruled light and dark halves cut everything in two
+events/pyre_unfinished_saint	-1	-1	-1	0	+1	0		C	Head is a blank with an ear, arms are planks bent over it, and the woodpile is a heap of rings that read as eyes; half burnt should look burnt
+events/rift_edge	-1	0	0	0	+1	-1	C cartoon eye	C	A round cartoon eye in a flat black leaf with little shine lines round it; let the eye fill the dark behind the tear, seen in part and wet
+events/rime_hanging_climber	-1	0	0	+1	+1	0		B-	Coat is an empty board and the legs are sausages; rope goes into the top of the coat and not to a harness; pick marks are tally combs stuck on the edge
+events/rime_meltwater_font	0	0	0	0	+1	-1		B-	Split between hot and frozen half is a ruled white line; icicles hang below the rim into the ground; steam is balls of blur
+events/ships_galley	0	0	0	+1	+1	-1		B	Ice over the stores is a see-through shape with a white zigzag drawn round it; barrels inside hang at three heights on nothing
+events/silence_tongueless_bell	0	0	0	0	+1	0		B-	Rib arch and black sun are strong; ground and sky are the same cloud noise with a ruled line between, and the bell hangs from a loop that rests on the ribs' tips only
+events/silence_warm_place	-1	-1	0	-1	0	-1		C	A brown hole in grey noise with balls of steam; nothing says why it is warm; add the thing that lay there
+events/singing_well	0	0	0	0	0	-1		C	Song is a wire cage of ruled ovals and lines standing over the well; draw what sings, or water that shakes
+events/sky_scales	0	0	-1	+1	+1	0		B	Beam hangs from a peg that is held by nothing; stone blocks float about as plain boxes; feather has no weight in the pan
+events/sky_unfinished_chord	0	0	0	0	+1	0	B repeat	B-	One stone angel stamped eight times; the broken one has a line drawn down it, not a crack
+events/spire_astronomers_supper	0	0	-1	+1	+1	0		B-	Table tips like a slide so the bowls would run off; steam is white worms; chairs stand at three angles to the floor
+events/spire_late_arrival	-1	0	-1	0	+1	0		C	Stair is a fan of flat paper blades stuck to a pipe, with no thickness and no way down; footprints are grey beans in the air
+events/star_chart	0	0	0	0	0	0		B-	Chart on an easel seen square on: dots, two circles and dashes; empty room round it; a hand, a burnt hole or a wrong star would make it an event
+events/starving_survivor	-1	0	-1	0	0	0		B-	Reaching arm is two planks with a nail at the elbow, longer than he is tall; the hood is empty where hunger should show
+events/steam_vent	-1	-1	0	-2	0	-1	C reads as an eye	C	Brown ellipse with a dark slit in it and lines running out reads as a great eye; ground is a ruled disc of noise
+events/stopped_clock	0	-1	-1	-1	0	-1		C	Clock face seen square on with a hard dark rectangle laid over its right side as shade; a glass strip floats over the hands
+events/storm_capacitor	-1	-1	0	0	0	-1		C	Jar is a flat rectangle of see-through ovals between two orange bars; no glass, no charge, no danger
+events/tide_shrine	0	0	0	0	0	0		B-	Saint is a pawn with a ring; the black bowl is a flat ellipse; the darker rectangle low on the right is a stray shadow
+events/towel_cupboard	0	0	0	0	0	-1		B-	A cupboard square on, towels in even stacks, a stray dark rectangle on the left door, and the thing inside is a black oval
+events/unburnt_relic	-1	0	-1	0	+1	0		B-	Hand is a mitten on a peg stuck in half an egg of ash with one ruled light and dark split; it should be the finest hand in the game
+events/wreck_hold	0	0	-1	0	0	-1		B-	Crates and barrels stand upright on the water's surface; ladder ends in the air; bright hatch is a plain pale square
+abbey/yard	0	-1	0	+2	+1	-1	B hard shadow edge	B	Buildings are A-; the grass in front is see-through dark polygons with ruled edges, the pools have pointed corners, and the clouds carry bare sausage strokes
+abbey/title_sky	0	0	0	0	+1	0		B	Two black wedges come in at the foot of both sides and read as nothing; far clouds are stamped in rows; the bright centre is a plain blur
+abbey/church	0	0	0	+1	0	0	B repeat	B	One door shape stamped fifteen times on a flat wall; glass saints are the same doll; roof lamp is cut by the top edge
+abbey/chapter_house	0	0	-1	+1	+1	0		B	Ceiling is a flat lid with white ribs like tent poles and gold balls that touch nothing; the seats round the wall are flat dark arches
+abbey/smithy	0	+1	-1	+2	+1	0		B+	Swords at the right stand on their points on bare floor against nothing; put them in a rack
+abbey/scriptorium	0	0	0	+2	+1	-1		B+	Light beam is one flat blue band with a ruled edge across the books; front desks are black boxes
+abbey/infirmarium	0	0	0	+2	+1	0		B+	The sick are small pink balls on pillows with no body under the blankets; same bed eight times
+abbey/sacristy	-1	0	-1	+1	+1	0		B	Vestments hang as stiff surfboards with no shoulders or folds, and the biggest is nearest; crucifix is two sticks
+abbey/guesthouse	0	0	0	+2	+1	0		B+	Four guests sit like boards with hands flat on the table; the near left one has no lap or seat under him
+abbey/almonry	0	0	0	+1	0	0		B	Counter is a black box over the middle third with nothing on its front; walls carry pale upright smears; red onions hang as cut wedges
+abbey/cellarium	+1	0	0	+2	+1	0		A-	Barrels all carry the same end and hoop; break one, let one leak
+panels/almonry	-1	-1	0	0	0	-1		B-	Older smooth style: soft gradient page with ring marks from the blur, clean machine lines; candle, quill and scales are stickers on the frame
+panels/cellarium	0	-1	0	0	0	-1		B-	Four empty cupboards of the same smooth planks with one small item each; no wear, dust or shadow of what stood there
+panels/chapter_house	-1	-1	0	-1	0	-1		C	Two thirds is an empty sheet of beige gradient with visible rings; seals hang from it in an even row
+panels/guesthouse	-1	-1	0	-1	0	-1		C	Same book as almonry and scriptorium, blank, smooth, with gradient rings on the pages
+panels/infirmarium	0	-1	0	+1	+1	-1		B-	Bottles and saw are clean clip art; sheet is a grey gradient with four blurred folds
+panels/sacristy	-1	-1	0	0	0	-1	B repeat	B-	Eighteen of the same cushion, and each reads as a red mouth or eye in its box
+panels/scriptorium	-1	-1	0	-1	0	-1		C	Same blank book again; gradient rings on both pages, corners are plain gold diamonds
+panels/smithy	0	-1	0	+1	+1	-1		B-	Leather is one orange tube gradient, iron plate has six plain rings; anvil is smooth plastic with no hammer marks
+screens/crypt_offer	0	0	-1	0	+1	0		B	The hand is a bun with lines for fingers and the candle stands on a tray it does not hold; wall stones stretch like rubber
+screens/field_camp	0	0	0	+1	+1	0		B	Every item lies apart in a row like a list; bedrolls are flat; the tower is a cut-out; used whenever the company camps, so it deserves the best drawing
+screens/shrine_vignette	0	0	0	0	+1	0		B	Statue's face is a blank striped oval and the praying hands are one wedge
+screens/shrine	0	0	0	0	0	0		B	Kiosk is a clean new box with a toy roof; saint has a black hole for a face; needs moss, chipped corners, wax run down the wall
+screens/cache	0	+1	0	+1	+1	0		B+	Gold is a flat heap of dots with a straight front edge; treasure should sink into the box
+screens/map_sheet	0	0	0	-1	-1	0		B-	A blank tan sheet with a border and three faint rings; no sea, hills, notes, wear or fold lines behind the route
+screens/map_marks	0	0	0	+1	+1	0		B+	One firm hand and clear at small size; the event eye and the stain are the weak ones (stain is a grey pebble)
+screens/stage_ground	-1	-1	0	-1	0	-1		C	Out-of-focus brown smear with four pebbles; the horizon band is blur
+screens/album	0	0	0	0	+1	0		B	Pages are clean and the desk under it is a dark blur of planks with nothing on it; closed book's leather is a bump filter
+screens/card_back	0	-1	0	0	+1	0		B	Thin even computer lines on a woven tile; ink the door and wheel by hand with worn gilt
+portraits/ovals	0	0	0	+1	+2	0		A-	Plain cream ground behind every head; a touch of tone behind the shoulder would seat them. Hexweaver's crop cuts the doll and raised arm
+icons/relics	0	+1	0	+1	+1	0		A-	About 105 pieces of one hand; mourning veil, knotted cord, kraken beak and the placeholder bag still have the older hard shadow
+icons/gear_flasks_runes	-1	-1	0	0	-1	0	B repeat	B-	One tunic recoloured for brigandine, hauberk, oilskin, padded jack and thorned mail; staffs, hammers and rods are the same black stick; a generation behind the relics
+icons/status_and_nodes	-1	0	0	0	0	0		B-	Flat signs with one hatch slab each; crossed swords are used for four different things; blood drops and freeze pane are bare shapes
+cover/the_hand	0	0	0	+1	+2	0		B+	Fists are wrapped tubes with a thumb laid on top; no fingers are seen to hold the cards; the title's top is cut by the frame
+cover/banner	0	0	-1	+2	+1	-1		B	Eleven figures of one size in a brown swirl, heroes drawn before the redraws; the eye finds only the title; needs the new heroes and one clear leader
+cover/social_preview	0	0	0	+1	+1	0		B+	Clean, but it is the yard with a title on it: its grass and hard shadows are the weak third, and no hero is in it

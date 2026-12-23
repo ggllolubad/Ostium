@@ -58,7 +58,7 @@
      "head": 4,
      "upperarm_f": 168.2,
      "forearm_f": -81.9,
-     "hand_f": 88.9,
+     "hand_f": 88.3,
      "upperarm_n": 4,
      "hand_n": -15
     }
@@ -80,7 +80,7 @@
      "head": 3,
      "upperarm_f": 178.2,
      "forearm_f": -76.9,
-     "hand_f": 88.9,
+     "hand_f": 88.3,
      "hand_n": -12
     }
    },
@@ -104,9 +104,7 @@
     0.78,
     {
      "00_upperarm_f": 19.5,
-     "01_forearm_f": 19.6,
-     "02_dagger": 19.7,
-     "03_hand_f": 19.8
+     "01_forearm_f": 19.6
     }
    ]
   ]

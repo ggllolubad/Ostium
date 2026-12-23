@@ -13,7 +13,7 @@ is replaced and the date changes; older grades are then void again.
 
 | Kind | Anchors |
 |---|---|
-| Characters | the Billman, the Pursuivant (Inquisitor), the Bulwark (Ironwarden): `assets/art/rigs_li/<key>/full.webp` |
+| Characters | **changed 2026-12-22, night:** the Vessel (base), the Bulwark (Last Bastion), the Hexweaver (Mirrorhex): `assets/art/rigs_li/<key>/full.webp`. The first anchors (Billman, Inquisitor, Ironwarden as they were) were beaten by their own redrawn versions: independent graders put them between B and A- beside the new set |
 | Cards | Ironbound; the Billman's Long Reach, Hauled to Judgement, Overswing, Hook the Knee |
 | Backgrounds | **none yet.** No fight room was drawn at the newest standard. Until Cole passes a pilot room, rooms are held against the settings in those four Billman cards, for place, light and finish |
 

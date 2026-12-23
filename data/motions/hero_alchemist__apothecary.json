@@ -14,7 +14,7 @@
     "b": {
      "upperarm_f": -152.2,
      "forearm_f": 74.2,
-     "hand_f": 100.7,
+     "hand_f": 94.1,
      "torso": -4,
      "head": -2
     }
@@ -32,7 +32,7 @@
      "head": -4,
      "upperarm_f": -174.2,
      "forearm_f": 36.2,
-     "hand_f": 130.7
+     "hand_f": 124.1
     }
    },
    {
@@ -52,7 +52,7 @@
      "head": 4,
      "upperarm_f": -33.7,
      "forearm_f": 5.6,
-     "hand_f": 139.1
+     "hand_f": 132.5
     }
    },
    {
@@ -72,7 +72,7 @@
      "head": 4,
      "upperarm_f": 6.3,
      "forearm_f": 13.6,
-     "hand_f": 144.1
+     "hand_f": 137.5
     }
    }
   ],
@@ -86,12 +86,12 @@
     0.12,
     0.44,
     {
-     "14_upperarm_f": 36.1,
-     "15_upperarm_f": 36.23,
-     "16_forearm_f": 36.37,
-     "17_forearm_f": 36.5,
-     "18_flask": 36.63,
-     "19_hand_f": 36.77
+     "18_upperarm_f": 34.1,
+     "20_forearm_f": 34.23,
+     "19_upperarm_f": 34.37,
+     "21_forearm_f": 34.5,
+     "22_flask": 34.63,
+     "23_hand_f": 34.77
     }
    ]
   ],
@@ -134,7 +134,7 @@
     "b": {
      "upperarm_f": -152.2,
      "forearm_f": 74.2,
-     "hand_f": 100.7,
+     "hand_f": 94.1,
      "torso": -8,
      "head": -3
     }
@@ -157,7 +157,7 @@
      "head": -6,
      "upperarm_f": -174.2,
      "forearm_f": 36.2,
-     "hand_f": 130.7
+     "hand_f": 124.1
     }
    },
    {
@@ -177,7 +177,7 @@
      "head": -6,
      "upperarm_f": -176.2,
      "forearm_f": 36.2,
-     "hand_f": 132.7
+     "hand_f": 126.1
     }
    },
    {
@@ -198,7 +198,7 @@
      "head": 6,
      "upperarm_f": -13.7,
      "forearm_f": 11.6,
-     "hand_f": 139.1
+     "hand_f": 132.5
     }
    },
    {
@@ -218,7 +218,7 @@
      "head": 4,
      "upperarm_f": 11.3,
      "forearm_f": 13.6,
-     "hand_f": 144.1
+     "hand_f": 137.5
     }
    },
    {
@@ -252,12 +252,12 @@
     0.12,
     0.56,
     {
-     "14_upperarm_f": 36.1,
-     "15_upperarm_f": 36.23,
-     "16_forearm_f": 36.37,
-     "17_forearm_f": 36.5,
-     "18_flask": 36.63,
-     "19_hand_f": 36.77
+     "18_upperarm_f": 34.1,
+     "20_forearm_f": 34.23,
+     "19_upperarm_f": 34.37,
+     "21_forearm_f": 34.5,
+     "22_flask": 34.63,
+     "23_hand_f": 34.77
     }
    ]
   ],
@@ -348,7 +348,7 @@
     "b": {
      "upperarm_f": -128.7,
      "forearm_f": -61.4,
-     "hand_f": 74.1,
+     "hand_f": 67.5,
      "head": -18,
      "torso": -4
     }
@@ -363,7 +363,7 @@
     "b": {
      "upperarm_f": -128.7,
      "forearm_f": -64.4,
-     "hand_f": 54.1,
+     "hand_f": 47.5,
      "head": -26,
      "torso": -6
     }
@@ -378,7 +378,7 @@
     "b": {
      "upperarm_f": -128.7,
      "forearm_f": -64.4,
-     "hand_f": 52.1,
+     "hand_f": 45.5,
      "head": -22,
      "torso": -5
     }
@@ -393,7 +393,7 @@
     "b": {
      "upperarm_f": -128.7,
      "forearm_f": -64.4,
-     "hand_f": 50.1,
+     "hand_f": 43.5,
      "head": -27,
      "torso": -6
     }
@@ -409,7 +409,7 @@
     "b": {
      "upperarm_f": -103.7,
      "forearm_f": -26.4,
-     "hand_f": 114.1,
+     "hand_f": 107.5,
      "head": 6,
      "torso": -8
     }
@@ -432,12 +432,12 @@
     0.15,
     0.75,
     {
-     "14_upperarm_f": 36.1,
-     "15_upperarm_f": 36.23,
-     "16_forearm_f": 36.37,
-     "17_forearm_f": 36.5,
-     "18_flask": 36.63,
-     "19_hand_f": 36.77
+     "18_upperarm_f": 34.1,
+     "20_forearm_f": 34.23,
+     "19_upperarm_f": 34.37,
+     "21_forearm_f": 34.5,
+     "22_flask": 34.63,
+     "23_hand_f": 34.77
     }
    ]
   ]
@@ -458,7 +458,7 @@
      "head": 2,
      "upperarm_f": -53.7,
      "forearm_f": 3.6,
-     "hand_f": 134.1
+     "hand_f": 127.5
     }
    },
    {
@@ -478,7 +478,7 @@
      "head": -8,
      "upperarm_f": -234.2,
      "forearm_f": 81.2,
-     "hand_f": 165.7
+     "hand_f": 159.1
     }
    },
    {
@@ -498,7 +498,7 @@
      "head": -8,
      "upperarm_f": -236.2,
      "forearm_f": 78.2,
-     "hand_f": 170.7
+     "hand_f": 164.1
     }
    }
   ],
@@ -512,12 +512,12 @@
     0.3,
     1.0,
     {
-     "14_upperarm_f": 36.1,
-     "15_upperarm_f": 36.23,
-     "16_forearm_f": 36.37,
-     "17_forearm_f": 36.5,
-     "18_flask": 36.63,
-     "19_hand_f": 36.77
+     "18_upperarm_f": 34.1,
+     "20_forearm_f": 34.23,
+     "19_upperarm_f": 34.37,
+     "21_forearm_f": 34.5,
+     "22_flask": 34.63,
+     "23_hand_f": 34.77
     }
    ]
   ],
@@ -542,7 +542,7 @@
     "b": {
      "upperarm_f": -53.7,
      "forearm_f": 13.6,
-     "hand_f": 104.1,
+     "hand_f": 97.5,
      "head": 4,
      "torso": 4
     }
@@ -557,7 +557,7 @@
     "b": {
      "upperarm_f": -57.7,
      "forearm_f": 9.6,
-     "hand_f": 144.1,
+     "hand_f": 137.5,
      "head": 2,
      "torso": 5
     }
@@ -568,7 +568,7 @@
     "b": {
      "upperarm_f": -53.7,
      "forearm_f": 13.6,
-     "hand_f": 104.1
+     "hand_f": 97.5
     }
    },
    {
@@ -585,7 +585,7 @@
     "b": {
      "upperarm_f": -59.7,
      "forearm_f": 7.6,
-     "hand_f": 154.1,
+     "hand_f": 147.5,
      "torso": 6
     }
    }
@@ -600,12 +600,12 @@
     0.1,
     0.9,
     {
-     "14_upperarm_f": 36.1,
-     "15_upperarm_f": 36.23,
-     "16_forearm_f": 36.37,
-     "17_forearm_f": 36.5,
-     "18_flask": 36.63,
-     "19_hand_f": 36.77
+     "18_upperarm_f": 34.1,
+     "20_forearm_f": 34.23,
+     "19_upperarm_f": 34.37,
+     "21_forearm_f": 34.5,
+     "22_flask": 34.63,
+     "23_hand_f": 34.77
     }
    ]
   ]
@@ -623,7 +623,7 @@
     "b": {
      "upperarm_f": 15.8,
      "forearm_f": -23.8,
-     "hand_f": 20.7,
+     "hand_f": 14.1,
      "head": 6
     }
    },
@@ -637,7 +637,7 @@
     "b": {
      "upperarm_f": 15.8,
      "forearm_f": -23.8,
-     "hand_f": 45.7,
+     "hand_f": 39.1,
      "head": 6
     }
    },
@@ -651,7 +651,7 @@
     "b": {
      "upperarm_f": 15.8,
      "forearm_f": -23.8,
-     "hand_f": -4.300000000000001,
+     "hand_f": -10.9,
      "head": 6
     }
    },
@@ -665,7 +665,7 @@
     "b": {
      "upperarm_f": 15.8,
      "forearm_f": -23.8,
-     "hand_f": 45.7,
+     "hand_f": 39.1,
      "head": 6
     }
    },
@@ -679,7 +679,7 @@
     "b": {
      "upperarm_f": 15.8,
      "forearm_f": -23.8,
-     "hand_f": -4.300000000000001,
+     "hand_f": -10.9,
      "head": 6
     }
    },
@@ -694,7 +694,7 @@
     "b": {
      "upperarm_f": -144.2,
      "forearm_f": 66.2,
-     "hand_f": 90.7,
+     "hand_f": 84.1,
      "head": -10,
      "torso": -4
     }
@@ -710,7 +710,7 @@
     "b": {
      "upperarm_f": -144.2,
      "forearm_f": 66.2,
-     "hand_f": 90.7,
+     "hand_f": 84.1,
      "head": -10,
      "torso": -4
     }
@@ -725,12 +725,12 @@
     0.05,
     1.0,
     {
-     "14_upperarm_f": 36.1,
-     "15_upperarm_f": 36.23,
-     "16_forearm_f": 36.37,
-     "17_forearm_f": 36.5,
-     "18_flask": 36.63,
-     "19_hand_f": 36.77
+     "18_upperarm_f": 34.1,
+     "20_forearm_f": 34.23,
+     "19_upperarm_f": 34.37,
+     "21_forearm_f": 34.5,
+     "22_flask": 34.63,
+     "23_hand_f": 34.77
     }
    ]
   ]
@@ -754,7 +754,7 @@
      "forearm_n": -40,
      "upperarm_f": 45.8,
      "forearm_f": -83.8,
-     "hand_f": 50.7
+     "hand_f": 44.1
     }
    },
    {
@@ -773,7 +773,7 @@
      "forearm_n": -36,
      "upperarm_f": 43.8,
      "forearm_f": -79.8,
-     "hand_f": 48.7
+     "hand_f": 42.1
     }
    }
   ],
@@ -786,12 +786,12 @@
     0.05,
     1.0,
     {
-     "14_upperarm_f": 36.1,
-     "15_upperarm_f": 36.23,
-     "16_forearm_f": 36.37,
-     "17_forearm_f": 36.5,
-     "18_flask": 36.63,
-     "19_hand_f": 36.77
+     "18_upperarm_f": 34.1,
+     "20_forearm_f": 34.23,
+     "19_upperarm_f": 34.37,
+     "21_forearm_f": 34.5,
+     "22_flask": 34.63,
+     "23_hand_f": 34.77
     }
    ]
   ]
@@ -810,7 +810,7 @@
     "b": {
      "upperarm_f": -152.2,
      "forearm_f": 74.2,
-     "hand_f": 100.7,
+     "hand_f": 94.1,
      "torso": -4,
      "head": -2
     }
@@ -831,7 +831,7 @@
     "b": {
      "upperarm_f": -204.2,
      "forearm_f": 61.2,
-     "hand_f": -94.3,
+     "hand_f": -100.9,
      "torso": -12,
      "head": -4
     }
@@ -851,7 +851,7 @@
     "b": {
      "upperarm_f": -206.2,
      "forearm_f": 61.2,
-     "hand_f": -94.3,
+     "hand_f": -100.9,
      "torso": -13,
      "head": -4
     }
@@ -872,7 +872,7 @@
     "b": {
      "upperarm_f": -74.2,
      "forearm_f": 66.2,
-     "hand_f": -79.3,
+     "hand_f": -85.9,
      "torso": 8,
      "head": 2
     }
@@ -892,7 +892,7 @@
     "b": {
      "upperarm_f": -4.2,
      "forearm_f": 66.2,
-     "hand_f": -49.3,
+     "hand_f": -55.9,
      "torso": 14,
      "head": 4
     }
@@ -912,7 +912,7 @@
     "b": {
      "upperarm_f": -14.2,
      "forearm_f": 68.2,
-     "hand_f": -51.3,
+     "hand_f": -57.9,
      "torso": 8,
      "head": 2
     }
@@ -927,12 +927,12 @@
     0.1,
     0.46,
     {
-     "14_upperarm_f": 36.1,
-     "15_upperarm_f": 36.23,
-     "16_forearm_f": 36.37,
-     "17_forearm_f": 36.5,
-     "18_flask": 36.63,
-     "19_hand_f": 36.77
+     "18_upperarm_f": 34.1,
+     "20_forearm_f": 34.23,
+     "19_upperarm_f": 34.37,
+     "21_forearm_f": 34.5,
+     "22_flask": 34.63,
+     "23_hand_f": 34.77
     }
    ]
   ]

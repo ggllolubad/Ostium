@@ -19,6 +19,7 @@
 // on the breast), vessel_portrait (600 x 600, head in the upper half framed by the nimbus, one inked palm raised to us).
 'use strict';
 const V = require('./kit_vessel');
+const V2 = require('./kit_vessel2');   // the garments, redrawn 2026-12-22
 const { K, E, B, G, INK, rubric, KK, SKIN, GAP, GOLD, GOLDD, INK6, bandCol, clipDraw, bandedLimb, hand6, STACK } = V;
 const { TIERS } = K;
 const { add, sub, mul, lerp, rot, mix, limb, lp, ell, frame, Fig, norm } = E;
@@ -82,7 +83,7 @@ function vesselHead(f, HC, H, hA, o = {}) {
   const eyeW = '#d6cfc0', jaw = 0.94, chin = 0.0;
   const hf = B.head(f, HC, H, hA, {
     skin, jaw, chin, nose: 1.06, hook: 0.16, mouth: 'set', squint: o.closed ? 0 : 0.36, browDown: -0.04, faceShade: o.faceShade ?? 0.72, faceHatch: false,
-    blind: !!o.closed, iris: eyeW, eyeWhite: eyeW, hairCol: P.hair, browCol: '#8a8276', browW: 0.034, jawShade: 0.3, lips: true,
+    blind: !!o.closed, iris: eyeW, eyeWhite: eyeW, hairCol: P.hair, browCol: '#8a8276', browW: 0.034, jawShade: 0.3, lips: false,
   });
   const P1 = q => hf([q])[0], face = [[-0.30, -0.40], [-0.08, -0.52], [0.18, -0.47], [0.31, -0.31], [0.355, -0.13], [0.315, -0.05], [0.33, 0.08], [0.33, 0.21], [0.305, 0.29], [0.32, 0.37], [0.29, 0.47], [0.13, 0.535], [-0.055, 0.468], [-0.2, 0.27], [-0.30, 0.08], [-0.37, -0.13]];
   // planes modelled with soft transitions, held inside the face: brow ridge, eye socket, cheekbone, the turn from cheek to
@@ -94,17 +95,11 @@ function vesselHead(f, HC, H, hA, o = {}) {
     glow(f, P1([0.12, 0.03]), H * 0.12, H * 0.06, lt, 0.4); // cheekbone
     glow(f, P1([0.08, 0.22]), H * 0.13, H * 0.1, dk, 0.22); // the cheek turning under the bone
     glow(f, P1([-0.08, 0.32]), H * 0.13, H * 0.12, dk, 0.22); // the jaw's side plane
-    glow(f, P1([0.25, 0.25]), H * 0.06, H * 0.03, dk, 0.32); // the upper lip in shadow under the nose
     glow(f, P1([0.26, 0.42]), H * 0.07, H * 0.05, lt, 0.45); // the chin's lit pad
     glow(f, P1([0.24, 0.5]), H * 0.36, H * 0.26, '#f2a45a', 0.24); // up-light from the inks: warm from below
     glow(f, P1([0.36, 0.12]), H * 0.22, H * 0.36, '#9cc0dc', 0.18); // and cool from in front
-    f.line(hf([[0.27, 0.14], [0.245, 0.2], [0.23, 0.255]]), 1.6, dk, { op: 0.16 }); f.line(hf([[0.268, 0.14], [0.243, 0.2], [0.228, 0.255]]), 0.8, dk, { op: 0.35 }); // the nasolabial fold, soft
-    f.line(hf([[0.255, 0.14], [0.232, 0.2], [0.218, 0.25]]), 1.2, lt, { op: 0.25 });
   });
-  // the mouth: a calm, closed, defined line; the lower lip catching the light; the soft crease under it
-  f.line(hf([[0.18, 0.281], [0.24, 0.277], [0.3, 0.279]]), Math.max(1.1, H * 0.011), INK, { op: 0.8 });
-  f.line(hf([[0.2, 0.302], [0.25, 0.305], [0.29, 0.3]]), Math.max(1.2, H * 0.014), lt, { op: 0.5 });
-  f.line(hf([[0.22, 0.345], [0.26, 0.338], [0.29, 0.344]]), 0.8, INK, { op: 0.28 });
+  V2.calmMouth(f, hf, skin);
   if (o.closed) {
     f.line(hf([[0.055, -0.052], [0.11, -0.04], [0.17, -0.05]]), 1.6, INK);
     f.line(hf([[0.07, -0.07], [0.12, -0.075], [0.165, -0.068]]), 0.8, mix(skin, '#000', 0.4), { op: 0.5 });
@@ -116,6 +111,7 @@ function vesselHead(f, HC, H, hA, o = {}) {
   }
   // the crop, close as a tonsure: the scalp reads through a light film and fine stubble
   f.part(hf([[-0.4, 0.1], [-0.45, -0.16], [-0.36, -0.42], [-0.1, -0.56], [0.16, -0.53], [0.3, -0.41], [0.26, -0.37], [0.14, -0.44], [-0.02, -0.43], [-0.15, -0.38], [-0.22, -0.2], [-0.25, 0.0], [-0.32, 0.12]]), { fill: '#9a9386', tex: T(f, 'mottle'), texOp: 0.4, inkW: 0, cast: false, shade: 0.4, hatch: false, opacity: 0.45 });
+  V2.skullBack(f, hf, SKL(f, { fill: crop }));
   const n = Math.round(90 * (H / 96) ** 1.2), ds = 0.006 * Math.min(1, 96 / H) ** 0.5;
   for (let i = 0; i < n; i++) { const u = -0.43 + f.r() * 0.7, v = -0.55 + f.r() * 0.6; if ((v > -0.38 && u > 0.06) || (v > -0.2 && u > -0.21) || u * u / 0.2 + (v + 0.1) ** 2 / 0.22 > 1) continue; f.flat(hf(ell([u, v], ds, ds, 0, 5)), i % 3 ? '#b8b2a6' : '#5e5a54', { op: 0.5 }); }
   for (let i = 0; i < 12; i++) { const t = i / 11, q = [0.28 - t * 0.5, -0.4 + Math.sin(t * Math.PI) * -0.04 + t * 0.03]; f.line(hf([q, [q[0] - 0.01, q[1] + 0.022]]), 0.7, '#b8b2a6', { op: 0.5 }); }
@@ -127,7 +123,7 @@ function vesselHead(f, HC, H, hA, o = {}) {
 // Nb: centre of the neck's base; k: scale (1 at 96 px heads). Returns where the void seal sits, on the side of the neck.
 function vesselNeck(f, Nb, HC, H, hA, o = {}) {
   const k = H / 96, wd = o.wide ?? 1.15, R = (u, v) => add(HC, rot([u * H, v * H], hA)), N = (x, y) => add(Nb, [x * k * wd, y * k]);
-  const neck = [N(-20, 10), N(-21, 2), N(-19, -10), R(-0.2, 0.18), R(-0.26, 0.06), R(-0.1, 0.0), R(0.08, 0.3), R(0.14, 0.47), N(19, -16), N(17, -8), N(14, 1), N(15, 10)];
+  const neck = [N(-20, 10), N(-22, 2), N(-21, -10), R(-0.3, 0.22), R(-0.3, 0.06), R(-0.1, 0.0), R(0.08, 0.3), R(0.14, 0.47), N(19, -16), N(17, -8), N(14, 1), N(15, 10)];
   const d0 = f.part(neck, SKL(f, { k: 0.9 }));
   const lt = mix(SKIN, '#fff3d8', 0.45), dk = mix(SKIN, '#3a1e16', 0.55), scm = [R(-0.13, 0.3), lerp(R(-0.13, 0.3), N(11, -2), 0.5), N(11, -2)];
   const rule = [R(-0.27, 0.34), R(-0.12, 0.45), R(0.02, 0.53), R(0.16, 0.585)];
@@ -180,13 +176,13 @@ function vessel(pose = 'battle', seed = 7000) {
   const N = [298, 284], C = [298, 380], P0 = [298, 474], S = B.spine(N, C, P0, H);
   const SN = [238, 302], SF = [358, 300];
   const HC = rest ? [306, 220] : [304, 216], hA = rest ? 0.12 : garth ? -0.08 : -0.05;
-  const HN = [282, 480], HF = [314, 478], KN = [282, 624], KF = [316, 622], AN = [280, 762], AF = [318, 760];
+  const HN = [282, 480], HF = [314, 478], KN = [284, 622], KF = [322, 622], AN = [262, 762], AF = [330, 760];
   let EN, WN, EF, WF, aN, aF;
-  if (battle) { EN = [226, 438]; WN = [172, 406]; EF = [370, 436]; WF = [426, 402]; aN = -1.95; aF = -1.2; }
+  if (battle) { EN = [226, 440]; WN = [148, 384]; EF = [370, 438]; WF = [450, 380]; aN = -1.95; aF = -1.2; }
   if (rest) { EN = [230, 442]; WN = [214, 520]; EF = [366, 440]; WF = [382, 518]; aN = 1.85; aF = 1.3; }
   if (garth) { EN = [234, 432]; WN = [272, 368]; EF = [370, 436]; WF = [426, 402]; aN = -0.85; aF = -1.2; }
   const WB = [298, 454], Nb = [298, 280], NIM = add(HC, rot([-6, -4], hA));
-  const stacks = {}, sAng = {};
+  const stacks = {}, sAng = {}, wl = V2.dye(P.wool), wlD = V2.dye(mix(P.wool, P.woolD, 0.55)), sc = V2.dye('#7b6d57'), lining = V2.dye('#8b8069'), cd = V2.dye('#a3936f');
   const faN = Math.atan2(WN[1] - EN[1], WN[0] - EN[0]), faF = Math.atan2(WF[1] - EF[1], WF[0] - EF[0]);
   const elbN = elb(SN, EN, WN), elbF = elb(SF, EF, WF);
 
@@ -207,94 +203,42 @@ function vessel(pose = 'battle', seed = 7000) {
     f.bone('thigh' + sfx); f.part(limb(Hp, Kn, 46, 34, { steps: 8, q: [[0.3, 0.12, 0.2]] }), SKL(f));
     f.bone('shin' + sfx); f.part(limb(Kn, lerp(Kn, A, 0.8), 32, 24, { steps: 8, p: [[0.25, 0.15, 0.2]] }), SKL(f));
   }
-  const ankleCut = A => side(A, [0.45, 0.89], 16), shinCut = A => side(A, [-0.45, -0.89], 16);
-  const legLook = (o = {}) => SKL(f, Object.assign({ shadow: '#7a5a4c' }, o));
-  split(f, () => K.bareLeg(f, lerp(KF, AF, 0.72), AF, 1, 44, 24, legLook({ fill: mix(SKIN, '#7a6a60', 0.1) })), [['shin_f', shinCut(AF)], ['foot_f', ankleCut(AF)]]);
-  split(f, () => K.bareLeg(f, lerp(KN, AN, 0.72), AN, 1, 45, 25, legLook()), [['shin_n', shinCut(AN)], ['foot_n', ankleCut(AN)]]);
+  V2.feet(f, KN, AN, KF, AF);
 
-  // ================= THE HOOD lying back behind the neck, and the far arm's upper sleeve (behind the body)
-  f.bone('hood');
-  f.part([[264, 266], [246, 260], [230, 274], [224, 300], [236, 318], [258, 306], [276, 288]], WL(f, { fill: P.woolD }));
-  valley(f, [[244, 268], [236, 288], [240, 308]], 8, { op: 0.4 });
-  f.bone('upperarm_f');
-  bandedLimb(f, [add(SF, [0, -6]), EF], [36, 30], 5, [[E.len(sub(EF, SF)) - 40, 4]], SKL(f), { script: false });
-  f.part(K.chain([add(SF, [-6, -10]), lerp(SF, EF, 0.5), EF], [46, 58, 64]), WL(f, { fill: P.woolD }));
+  // ================= THE HOOD's bag behind the near shoulder, and the far upper arm (behind the body)
+  V2.hoodBag(f, wlD);
+  if (battle) V2.upperSleeve(f, '_f', wlD);
 
-  // ================= THE VESTMENT: one full-length shape, cut at the cord; heavy, carved, vertical folds
-  const robe = [[262, 286], [240, 296], [226, 318], [222, 360], [228, 410], [236, 452], [230, 500], [222, 600], [214, 700], [206, 786, 1],
-    [226, 790], [248, 786], [268, 788], [286, 772], [300, 762], [318, 765], [336, 757], [354, 761], [372, 772], [392, 788, 1],
-    [388, 700], [382, 600], [374, 500], [362, 452], [368, 410], [376, 360], [374, 318], [360, 296], [336, 286]];
-  split(f, () => f.part(robe, WL(f, { maxShade: 28 })), [['skirt', side([298, 420], [0, 1])], ['torso', side(WB, [0, -1])]]);
-  f.bone('skirt');
-  pool(f, [262, 600], 30, 150, '#fff4dc', 0.22); pool(f, [372, 620], 22, 150, '#120c10', 0.25);
-  for (const [x0, x1, w, op] of [[240, 228, 13, 0.44], [262, 256, 11, 0.36], [352, 360, 13, 0.46], [372, 382, 10, 0.4]]) valley(f, [[x0, 464], [x0 + (x1 - x0) * 0.4, 580], [x0 + (x1 - x0) * 0.75, 680], [x1, 780]], w, { op, taper: 'down' });
-  valley(f, [[280, 470], [278, 600], [276, 700], [280, 770]], 9, { op: 0.34, taper: 'down' });
-  valley(f, [[248, 520], [242, 640], [236, 760]], 8, { op: 0.3, ridge: 1.4 });
-  pool(f, [300, 560], 16, 160, '#fff4dc', 0.12);
-  // the hem: lying in soft breaks over the feet, a faint translucency where it is worn thin
-  for (const [a, b, c] of [[[214, 776], [228, 770], [242, 778]], [[250, 778], [262, 770], [272, 780]], [[358, 760], [370, 766], [380, 780]]]) f.stroke([a, b, c], 1.3);
-  thinEdge(f, [[210, 784], [248, 782], [286, 768], [318, 761], [354, 758], [388, 784]], 5);
-  clipDraw(f, 'M206,764 L392,764 L392,792 L206,792 Z', () => { // the feet faintly through the thin hem
-    for (const [A, K0] of [[AN, KN], [AF, KF]]) K.bareLeg(f, lerp(K0, A, 0.72), A, 1, A === AN ? 45 : 44, 24, legLook({ opacity: 0.22, cast: false }));
-  });
-  f.bone('torso');
-  pool(f, [252, 350], 26, 60, '#fff4dc', 0.25);
-  valley(f, [[232, 330], [238, 390], [240, 446]], 9, { op: 0.38 });
-  valley(f, [[364, 326], [358, 390], [356, 446]], 10, { op: 0.42 });
-  for (const x of [256, 270]) valley(f, [[x, 410], [x - 1, 432], [x, 450]], 6, { op: 0.32, ridge: 1.2 }); // the cloth gathered into the cord
+  // ================= THE GOWN, the girdle, and the scapular hanging over both
+  V2.gown(f, wl);
+  V2.girdle(f, cd, { tails: true });
+  V2.scapular(f, sc);
+  if (battle) V2.upperSleeve(f, '_n', wl);
 
-  // ================= THE CORD: plain, knotted once, two long even tails
-  f.bone('torso');
-  { const a = [234, 452], b = [362, 452], m = [298, 456];
-    f.part([[a[0], a[1] - 3.5, 1], [m[0], m[1] - 3.5], [b[0], b[1] - 3.5, 1], [b[0], b[1] + 3.5, 1], [m[0], m[1] + 3.5], [a[0], a[1] + 3.5, 1]], { fill: P.cord, shade: 0.4, inkW: 1.1, inkHeavy: 1.6, cast: true, tex: T(f, 'hatch'), texOp: 0.35 });
-    f.line([[a[0], a[1] - 1.5], m.map((v, i) => v - (i ? 1.5 : 0)), [b[0], b[1] - 1.5]], 0.8, mix(P.cord, '#fff', 0.35), { op: 0.6 });
-    f.part(ell([262, 457], 6, 5, 0.3, 10), { fill: P.cord, shade: 0.45, inkW: 1.1, inkHeavy: 1.5, cast: false }); }
-  f.bone('cord_tails');
-  for (const [dx, sw] of [[-2, -3], [4, 2]]) { const k0 = [262 + dx, 462], pts = [k0, add(k0, [sw * 0.4, 60]), add(k0, [sw, 130]), add(k0, [sw * 1.1, 176])]; f.stroke(pts, 6, mix(P.cord, '#000', dx < 0 ? 0.12 : 0.2)); f.line(pts.slice(0, 3).map(q => add(q, [-1.2, 0])), 0.8, mix(P.cord, '#fff', 0.3), { op: 0.5 }); const t = pts[3]; f.part(ell(add(t, [0, -2]), 3.6, 4.4, 0, 8), { fill: P.cord, shade: 0.4, inkW: 1, cast: false }); for (let j = -1; j <= 1; j++) f.line([add(t, [0, 2]), add(t, [j * 2, 9])], 0.8, mix(P.cord, '#000', 0.25), { op: 0.8 }); }
-
-  // ================= THE SCAPULAR down the front, over the cord, cut at the waist with the robe
-  split(f, () => f.part([[288, 296], [336, 296], [339, 420], [342, 600], [346, 752], [316, 758], [290, 754], [288, 600], [286, 420]], WL(f, { fill: P.scap, texOp: 0.45 })), [['skirt', side([298, 420], [0, 1])], ['torso', side(WB, [0, -1])]]);
-  f.bone('skirt');
-  valley(f, [[306, 470], [306, 620], [306, 760]], 7, { op: 0.32, ridge: 1.3 }); valley(f, [[326, 480], [328, 620], [330, 756]], 6, { op: 0.28, ridge: 1.2 });
-  f.stitches([[291, 470], [290, 750]], mix(P.scap, '#fff', 0.35), 0.8); f.stitches([[341, 470], [344, 748]], mix(P.scap, '#fff', 0.35), 0.8);
-  thinEdge(f, [[290, 756], [316, 760], [345, 754]], 3);
-  f.bone('torso');
-  valley(f, [[312, 330], [313, 390], [313, 444]], 6, { op: 0.28, ridge: 1.2 });
-  f.stitches([[290, 330], [288, 446]], mix(P.scap, '#fff', 0.35), 0.8); f.stitches([[336, 330], [339, 446]], mix(P.scap, '#fff', 0.35), 0.8);
-
-  // ================= THE COWL lying back over the shoulders, a U of drapery on the breast
-  f.bone('torso');
-  f.part([[218, 334], [222, 304], [246, 286], [268, 276], [298, 274], [330, 276], [358, 288], [378, 308], [380, 334], [362, 340], [342, 330], [320, 342], [300, 348], [278, 342], [256, 334], [236, 344]], WL(f, { fill: mix(P.wool, P.woolL, 0.25) }));
-  valley(f, [[246, 300], [262, 320], [280, 334]], 8, { op: 0.4 }); valley(f, [[352, 300], [340, 320], [324, 334]], 8, { op: 0.42 });
-  valley(f, [[230, 312], [232, 330]], 6, { op: 0.35, ridge: 1.2 }); valley(f, [[370, 312], [368, 330]], 6, { op: 0.35, ridge: 1.2 });
-  thinEdge(f, [[236, 344], [256, 334], [278, 342], [300, 348], [320, 342], [342, 330], [362, 340]], 3);
-  // the linen undertunic at the throat
-  f.part([[270, 282], [286, 274], [312, 274], [328, 282], [318, 290], [298, 286], [280, 290]], { fill: P.linen, shadow: P.linenD, tex: T(f, 'weave'), texOp: 0.35, inkW: 1.1, grime: false });
+  // ================= THE COWL lying back over the shoulders, over the arms where they leave the body
+  V2.cowl(f, wl);
 
   // ================= HEAD AND THROAT
   f.bone('head');
   const nk = vesselNeck(f, Nb, HC, H, hA, {});
   stacks.void = nk.void; sAng.void = -0.3;
   vesselHead(f, HC, H, hA, { closed: rest });
+  V2.neckRoll(f, wl);
   // the badge on its cord at the throat, over the cowl
   f.bone('torso');
-  { const bt = [312, 332], cn = [282, 284], cf = [322, 282], kn = lerp(cn, bt, 0.5);
+  { const bt = [308, 336], cn = [280, 296], cf = [322, 294], kn = lerp(cn, bt, 0.5);
     f.line([cn, kn, add(bt, [-3, -1])], 1.3, '#2b2119'); f.line([cf, add(cf, [-2, 20]), add(bt, [2, -2])], 1.2, '#2b2119', { op: 0.9 });
     f.part(ell(kn, 2.6, 2.1, 0.5, 8), { fill: '#3a2c20', inkW: 0.9, inkHeavy: 0, cast: false, hatch: false });
     f.bone('badge'); G.badge(f, bt, 10, P.lead, 0.0); }
 
   // ================= ARMS. Far (screen right): forearm out, sleeve bell hanging, palm out
   const armSide = (sfx, S0, E0, W0, a0, flip, hand) => {
-    f.bone('upperarm' + sfx);
-    if (sfx === '_n') { bandedLimb(f, [add(S0, [0, -6]), E0], [36, 30], 5, [[E.len(sub(E0, S0)) - 40, 4]], SKL(f), { script: false }); f.part(K.chain([add(S0, [6, -10]), lerp(S0, E0, 0.5), E0], [46, 58, 64]), WL(f)); valley(f, [lp(S0, E0, 0.25, 6), lp(S0, E0, 0.6, 4), lp(S0, E0, 0.92, 10)], 8, { op: 0.36, ridge: 1.3 }); }
-    f.bone('forearm' + sfx);
-    const L = E.len(sub(W0, E0));
-    bandedLimb(f, [lerp(E0, W0, -0.1), W0], [30, 23], 4, [[14, 2], [30, 3]], SKL(f), { scriptK: 0.8 });
-    const tM = rest ? 0.55 : 0.3; f.joint('sleeve' + sfx, lerp(E0, W0, tM), 'forearm' + sfx); f.bone('sleeve' + sfx);
-    const M = sleeveBell(f, E0, W0, tM, rest ? 80 : garth && sfx === '_n' ? 110 : 150, { hw: 32, lean: sfx === '_n' ? 4 : -4, inward: sfx === '_n' ? 1 : -1, width: 38, fill: sfx === '_n' ? P.wool : mix(P.wool, P.woolD, 0.3) });
+    const L = E.len(sub(W0, E0)), tM = 0.36;
+    f.joint('sleeve' + sfx, lerp(E0, W0, tM), 'forearm' + sfx);
+    V2.wideSleeve(f, sfx, sfx === '_n' ? wl : V2.dye(mix(P.wool, P.woolD, 0.3)), lining, { arm: () => {
+      bandedLimb(f, [lerp(E0, W0, -0.1), W0], [34, 22], 5, [[15, 2], [37, 3], [63, 4]], SKL(f, { maxShade: 9 }), { scriptK: 0.8, chain: { bp: [[0, 0.35, 0.12, 0.2]], bq: [[0, 0.3, 0.16, 0.2]] } }); } });
     f.bone('forearm' + sfx);
     if (sfx === '_n') { // the linen undertunic's inner cuff at this wrist only, and the rubric strip
-      f.part(K.chain([lerp(E0, W0, tM - 0.04), lerp(E0, W0, tM + 0.08)], [44, 38]), { fill: P.linen, shadow: P.linenD, tex: T(f, 'weave'), texOp: 0.35, inkW: 1.1, grime: false });
       f.bone('rubric');
       const rc = mix(rubric, '#9a8a78', 0.2), r0 = lerp(E0, W0, 0.82), fa = Math.atan2(W0[1] - E0[1], W0[0] - E0[0]), nn = rot([0, 1], fa);
       f.part([add(r0, mul(nn, -12.5)), add(add(r0, mul(nn, -12)), rot([7, 0], fa)), add(add(r0, mul(nn, 12)), rot([7, 0], fa)), add(r0, mul(nn, 12.5))], { fill: rc, shade: 0.4, inkW: 1.1, inkHeavy: 1.5, cast: false, tex: T(f, 'weave'), texOp: 0.4 });
@@ -303,8 +247,8 @@ function vessel(pose = 'battle', seed = 7000) {
       f.part([add(kk, [-2, 2]), add(kk, [-4, 18]), add(kk, [-2, 26]), add(kk, [1, 23]), add(kk, [1, 4])], { fill: rc, shade: 0.4, inkW: 1, inkHeavy: 1.2, cast: false });
       f.part([add(kk, [1, 2]), add(kk, [4, 14]), add(kk, [7, 18]), add(kk, [5, 3])], { fill: mix(rc, '#000', 0.12), shade: 0.4, inkW: 1, inkHeavy: 1.2, cast: false });
     }
-    if (sfx === '_f' && !rest) { stacks.water = lp(E0, W0, 1 - 22 / L, 0); stacks.toxin = lp(E0, W0, 1 - 38 / L, 1); sAng.toxin = Math.atan2(W0[1] - E0[1], W0[0] - E0[0]); }
-    if (sfx === '_f' && rest) { stacks.water = lp(E0, W0, 1 - 22 / L, 0); }
+    if (sfx === '_f' && !rest) { stacks.water = lp(E0, W0, 1 - 26 / L, 0); stacks.toxin = lp(E0, W0, 1 - 50 / L, 1); sAng.toxin = Math.atan2(W0[1] - E0[1], W0[0] - E0[0]); }
+    if (sfx === '_f' && rest) { stacks.water = lp(E0, W0, 1 - 26 / L, 0); }
     f.bone('hand' + sfx);
     return hand();
   };
@@ -408,8 +352,7 @@ module.exports = {
   P, WL, SKL, valley, thinEdge, nimbus, vesselHead, vesselNeck, sleeveBell, pool,
   heroes: [
     { key: 'vessel', name: 'The Vessel', tier: 'human', w: W, h: H_, flip: false, build: () => vessel('battle', 7000) },
-    { key: 'vessel_rest', name: 'The Vessel (Guesthouse rest)', tier: 'human', w: W, h: H_, flip: false, build: () => vessel('rest', 7001) },
-    { key: 'vessel_garth', name: 'The Vessel (garth)', tier: 'human', w: W, h: H_, flip: false, build: () => vessel('garth', 7002) },
+    // the rest and garth figures were never used by the game and are not drawn any more (the abbey poses the rig itself)
     { key: 'vessel_portrait', name: 'The Vessel (portrait)', tier: 'portrait', w: 600, h: 600, flip: false, build: () => portrait(7003) },
   ],
 };
