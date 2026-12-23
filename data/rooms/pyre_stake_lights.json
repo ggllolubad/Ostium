@@ -2,16 +2,16 @@
  "room": "pyre_stake",
  "lights": [
   {
-   "u": 0.3642,
-   "v": 0.4271,
-   "kind": "sky",
+   "u": 0.2,
+   "v": 0.6229,
+   "kind": "fire",
    "col": [
     1.0,
-    0.968,
-    0.898
+    0.803,
+    0.595
    ],
-   "I": 0.6,
-   "range": 1100.0
+   "I": 1.146,
+   "range": 439.5
   }
  ],
  "made_by": "tools/art/room_lights.py"
