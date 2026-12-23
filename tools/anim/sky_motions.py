@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Motion sets of the Torn Sky's redrawn foes that hold to something the archetypes do not know about (2026-12-23).
-Run it after foe_motions.py and ruler_motions.py: it rewrites data/motions/foe_thunder_seraph.json and foe_shattered_god.json.
+Run it after foe_motions.py and ruler_motions.py: it writes data/motions/foe_thunder_seraph.json, foe_shattered_god.json and foe_rift_leviathan.json.
   Thunder Seraph: its spear props the tear in the sky, so it never leaves it while the seraph lives. It strikes by letting the sky come down
                   the shaft: it heaves, the wings beat, the arms give and take up again. Only dying does it let go.
-  Shattered God:  her lap stands on the floor and stays there; the pieces above it move. Dying, they come down into the lap and lie."""
+  Shattered God:  her lap stands on the floor and stays there; the pieces above it move. Dying, they come down into the lap and lie.
+  Rift Leviathan: dying, its neck gives and the head hangs, jaw loose."""
 import json, os
 from hero_motions import K, clip
 import ruler_motions
@@ -45,7 +46,12 @@ god["death"] = clip(2.4, [
     K(1.0, "in", s={"head": [48, 300], "nimbus": [0, 10], "chest": [4, 98], "tooth": [0, 36], "hand_f": [14, 288], "chips": [0, 106], "arm_n": [4, 8], "mantle": [7, 0]}, b={"head": 63, "nimbus": -27, "chest": 7, "hand_f": 5, "mantle": -3}),
 ], hold=True, still=1.0)
 
+N = lambda k, h=0, j=0: {"seg_4": 5 * k, "seg_5": 18 * k, "seg_6": 24 * k, "seg_7": 24 * k, "seg_8": 20 * k, "head": h, "jaw": j, "coil_1": -4 * k, "coil_2": -21 * k}
+leviathan = {"base": "foe_coil", "death": clip(2.0, [
+    K(0.14, "snap", b=N(-0.25, -14, 16)), K(0.3, "io", b=N(-0.1, 6, 22)), K(0.62, "in", b=N(1.0, -34, 14)), K(0.7, "out", b=N(0.95, -30, 20)), K(1.0, "in", b=N(1.0, -36, 14)),
+], hold=True, still=1.0)}
+
 if __name__ == "__main__":
-    for k, d in {"thunder_seraph": seraph, "shattered_god": god}.items():
+    for k, d in {"thunder_seraph": seraph, "shattered_god": god, "rift_leviathan": leviathan}.items():
         json.dump(d, open(os.path.join(OUT, f"foe_{k}.json"), "w"), indent=1)
         print("wrote", k)
