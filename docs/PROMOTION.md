@@ -100,17 +100,19 @@ The page opens with the pitch, then the demo line, then the rating ask, before a
 - The cover is "The Hand" (`art/cover/paint`, brief in the project doc `art-cover-brief.md`), 630 x 500.
 - **It is an animated GIF, at most 3 MB** (itch's limit). itch shows it still in lists and plays it on hover, so the **first frame must equal the still cover** and **motion must start within the first two frames**, so a quick hover reads as animation.
 - Current animation (3.4 s loop, 15 fps): the left hand lifts its card at once and the card burns away the way the game burns a played card, with sparks; a new card is drawn up into the hand; the King's eyes rise to the viewer, glow pale blue-white, drift in a small circle, his brow knots and his lids narrow a little, then he looks back down at the cards; the right hand breathes (2.5 px, 0.7°); embers drift on a seamless loop. The fan glow is held still: a moving or flickering glow repaints half the frame and breaks the 3 MB limit.
-- Build it with `art/cover/anim` (cards from `tests/card_shots.gd` at scale 1.32, the same four as the cover):
+- **Redrawn 2026-12-23, not on itch until Cole says so:** the King from the front as he is in the game now, the Bulwark's gauntlets, new cards ("Hauled to Judgement" is the card being played: a king pulled off his throne). Finished files: `art/cover/hand2/final`. The one before it is still in `art/cover/the_hand` (scripts `art/cover/paint/c_the_hand.js`, `art/cover/anim`).
+- Build it with `art/cover/hand2` (which card is where: `layout.json`). Run all of it again when the card frame, the card pictures or the figures change:
   ```
-  python3 art/cover/anim/layers.py  <work> <cards>
-  python3 art/cover/anim/eyes.py    <work> <cards>
-  python3 art/cover/anim/compose.py <work>
-  ffmpeg -framerate 15 -i <work>/frames/%03d.png -vf "scale=630:500:flags=lanczos,split[x][y];[x]palettegen=max_colors=200:stats_mode=diff[p];[y][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" -loop 0 cover.gif
+  python3 art/cover/hand2/cards.py  <cards> [--game <imported project>] [--ws <checkout of cardart-workspace, until its pictures are in the game>]
+  python3 art/cover/hand2/cover.py  <work> <cards> <out>      # still, without the title, social preview (add --redraw after changing king_front.js or gauntlets.js)
+  python3 art/cover/hand2/anim.py   <work> <cards> <out>      # the GIF, from the same scene: its first frame is the still
+  python3 art/cover/hand2/banner.py <cards> <out>
+  python3 art/cover/hand2/check.py  <sheet.jpg> <new 630x500> <old 630x500>
   ```
-  To get under 3 MB, in this order: fewer colours (down to 192), fewer embers, a shorter idle tail, then a lower frame rate. Change the cover itself in `c_the_hand.js` first, then carry the change into `c_the_hand_anim.js`.
+  `anim.py` takes as many colours as fit under 3 MB. If that is not enough: fewer embers, a shorter idle tail, then a lower frame rate.
 
 ### Banner
-The card vortex around the abbey door (`tools/banner.py`, 1280 wide for the page's column).
+The card vortex around the abbey door, 1280 wide for the page's column: `art/cover/hand2/banner.py` (2026-12-23: over the game's own yard and church, all nine callings, four rulers behind the roofs; waiting for Cole). The one before it: `art/cover/vortex_banner`. `tools/banner.py` makes the README's banner from the yard.
 
 ### Tags and discovery
 - Most visits come from itch's own tag pages (Newest and New & Popular), not outside sites.

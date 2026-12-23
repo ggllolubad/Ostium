@@ -1,6 +1,8 @@
 extends SceneTree
 ## Renders real cards, exactly as the game draws them, to transparent PNGs (for store art: art/cover/paint).
 ## Usage: godot --path . --script res://tests/card_shots.gd -- <out dir> <scale> <card id> [<card id> ...]
+## ART_DIR=<folder> takes each card's picture from there (<art id>.jpg or .png) instead of the imported one, so a card can be shot with a
+## picture that is not in the game yet (the itch cover, art/cover/hand2/cards.py, 2026-12-23).
 ## RIDER=<path> draws each card as a hero walking that path holds it, with the path's rider (2026-12-09).
 func _initialize() -> void:
 	SaveIO.dir = "user://test_saves"
@@ -14,6 +16,17 @@ func _initialize() -> void:
 	for k in 10:
 		await process_frame
 	m.visible = false
+	var art_dir := OS.get_environment("ART_DIR")
+	if art_dir != "":
+		for cid in ids:
+			var key := String(Data.CARDS[cid].art)
+			for ext in ["jpg", "png"]:
+				var p: String = art_dir.path_join(key + "." + ext)
+				if FileAccess.file_exists(p):
+					var im := Image.load_from_file(p)
+					im.generate_mipmaps()
+					UiCard._art_cache[key] = ImageTexture.create_from_image(im)
+					print("art ", key)
 	var rider := OS.get_environment("RIDER")
 	if rider != "":
 		var cls := String(Paths.path(rider).get("cls", ""))

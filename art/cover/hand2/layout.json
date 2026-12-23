@@ -1,0 +1,4 @@
+{ "play": { "card": "bm_hauled_to_judgement", "c": [360, 626], "a": -6 },
+  "fan": { "g": [888, 862], "reach": 174, "cards": [["bw_stand_fast", -38], ["du_arc_cut", -12], ["bw_hunker", 14]] },
+  "left": { "p": [378, 796], "a": 4, "k": 1.04 }, "right": { "p": [884, 850], "a": -4, "k": 1.04 },
+  "banner_cards": ["bw_cold_iron", "bw_vengeance", "bw_cinder_wall", "bw_the_door_does_not_fall", "du_the_endless_measure", "du_shatter_point", "bm_crack_the_shell", "bm_their_fight_is_mine", "bm_shell_breaker"] }
