@@ -1895,14 +1895,14 @@ module.exports = {
   heroes: [
     { key: 'rat_king', name: 'The Rat King', tier: 'ruler', w: 2200, h: 2000, flip: true, build: ratKing },
     { key: 'dead_cart', name: 'The Dead-Cart', tier: 'ruler', w: 2400, h: 1800, flip: true, build: deadCart },
-    { key: 'barrow_chaplain', name: 'Barrow Chaplain', tier: 'elite', w: 1100, h: 1600, flip: true, build: barrowChaplain },
-    { key: 'pest_house_watchman', name: 'Pest-House Watchman', tier: 'elite', w: 1100, h: 1600, flip: true, build: pestWatchman },
+    { key: 'barrow_chaplain', name: 'Barrow Chaplain', tier: 'elite', w: 1100, h: 1600, flip: true, build: require('./barrow_chaplain').build },
+    { key: 'pest_house_watchman', name: 'Pest-House Watchman', tier: 'elite', w: 1100, h: 1600, flip: true, build: require('./pest_house_watchman').build },
     { key: 'gravedigger', name: 'Gravedigger', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./gravedigger').build },
     { key: 'the_swollen', name: 'The Swollen', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./the_swollen').swollen },
     { key: 'court_fool', name: 'Court Fool', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./court_fool').build },
     { key: 'kings_hawk', name: "The King's Hawk", tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: require('./kings_hawk').build },
     { key: 'sexton_beetles', name: 'Sexton Beetles', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: require('./sexton_beetles').build },
     { key: 'barrow_mason', name: 'Barrow Mason', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: require('./barrow_mason').mason },
-    { key: 'rat_catcher', name: 'Rat-Catcher', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: ratCatcher },
+    { key: 'rat_catcher', name: 'Rat-Catcher', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./rat_catcher').build },
   ],
 };
