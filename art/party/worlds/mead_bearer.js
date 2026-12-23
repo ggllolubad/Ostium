@@ -28,8 +28,12 @@ function meadBearer() {
   { const o = [[334, 312], [354, 298], [376, 310], [398, 338], [420, 366], [442, 382], [470, 392], [498, 404], [510, 418], [502, 442], [476, 442], [444, 436], [412, 426], [390, 402], [354, 366]], u = norm(sub(SF, EF)), v = norm(sub(WF, EF)), T = LIN.map(c => mix(c, '#2c3947', 0.28));
     split(f, () => cloth(o, [{ p: [SF, EF], r: [26, 22], h: 1 }, { p: [EF, WF], r: [23, 17], h: 1 }, ...[[[406, 388], [420, 394], [436, 388]], [[402, 404], [420, 406], [442, 397]], [[384, 374], [400, 368], [412, 356]], [[452, 430], [462, 414], [466, 400]], [[480, 436], [488, 420], [492, 406]]].map((p, i) => ({ p, r: [4, 5, 4], h: 0.8, add: true, k: i % 2 ? -1 : 1 }))], T, p => p[0] < 352 || p[0] > 498), [['upperarm_f', side(EF, u, 22)], ['forearm_f', side(EF, v, 22)]]);
     f.bone('forearm_f'); Q.icicles(f, [[402, 420], [424, 432], [466, 440]], 5, 9, 24); }
-  f.bone('hand_f'); hand(f, [500, 424], 0.86, 56, SKN, { relief: {}, palm: true, sq: 0.8, curls: [0.9, 0.9, 0.9, 0.9], cdir: -1, spread: 0.04, thumb: [-0.1, 0.1] });
+  const ST5 = [SKN.h, SKN.l, SKN.b, SKN.s, SKN.d], FK = require('./kit_fleet2');
+  // the wrist out of the sleeve's mouth and the heel of the hand going down behind the horn: one form
+  f.bone('hand_f'); FK.solid(f, [FK.cap([[490, 422], [508, 444], [516, 474]], [15, 16, 22], 1), FK.ridge([[500, 414], [518, 440], [532, 462]], [4, 5, 5], 0.8)], ST5.map(c => mix(c, '#2c3947', 0.14)), { step: 2, pen: 1.1, soft: 6, hatch: 7, open: p => p[0] < 494 }); f.bone('forearm_f'); f.flat([[497, 402], [512, 416], [505, 443], [496, 442], [502, 420]], '#141b25', { op: 0.55 });
 
+  // the thighs, burnt like the shins, in under the skirt from hip to knee: they show when she strides
+  for (const [H, K, A, s, dk] of [[HF_, KF, AF, 'f', 0.45], [HN, KN, AN, 'n', 0.25]]) FK.limb(f, [H, K, lerp(K, A, 0.2)], [40, 34, 25, 24, 23], HOT.map(c => mix(c, '#0c0807', dk)), ['thigh_' + s, 'shin_' + s], { step: 2.6, pen: 1.1, hatch: 8, lap: 20, open: p => E.len(sub(p, H)) < 44 || E.len(sub(p, lerp(K, A, 0.2))) < 22 });
   // ---- legs from the knee down: char. The far one flat and loaded, the near one pushing off its toes
   const seams = (at, ft, j) => { split2(f, [at(0.02, j * 0.1), at(0.24, 0.14), at(0.44, -0.12), at(0.7, 0.06), at(0.94, -0.04), ft(0.36, 0.2)], 4.4, { glowOp: 0.35 }); split2(f, [at(0.24, 0.14), at(0.34, 0.36)], 2.6, { glow: false }); split2(f, [at(0.44, -0.12), at(0.54, -0.36)], 2.6, { glow: false }); split2(f, [ft(0.3, 0.12), ft(0.5, 0.1), ft(0.68, 0.06)], 2.8, { glow: false }); };
   bareShin(f, KF, AF, [366, 789], [444, 789], [474, 788], 46, HOT.map(c => mix(c, '#0c0807', 0.25)), ['shin_f', 'foot_f'], { after: (a, b) => seams(a, b, 1) });
@@ -97,7 +101,7 @@ function meadBearer() {
   let HQ;
   // ---- the horn: an ox's, long as her arm, iron at the lip and the tip; the mead boiling in it has frozen over the edge
   f.bone('horn');
-  { const c = [[352, 500], [392, 512], [440, 510], [492, 490], [540, 450], [574, 398]], wd = [5, 14, 25, 37, 48, 58], C = Q.spline(c, 4), S = Q.arcLen(C), L = S[S.length - 1], W = t => { const a = Math.min(4, Math.floor(t * 5)), u = t * 5 - a; return wd[a] + (wd[a + 1] - wd[a]) * u; }, q = (t, v) => { const a = Q.at(C, S, L * t); return add(a.p, mul(a.n, v * W(t) / 2)); }, o = []; for (let i = 0; i <= 14; i++) o.push(q(i / 14, 1)); for (let i = 14; i >= 0; i--) o.push(q(i / 14, -1));
+  { const c = [[352, 500], [392, 512], [440, 510], [492, 490], [540, 450], [574, 398]], wd = [9, 24, 35, 43, 50, 58], C = Q.spline(c, 4), S = Q.arcLen(C), L = S[S.length - 1], W = t => { const a = Math.min(4, Math.floor(t * 5)), u = t * 5 - a; return wd[a] + (wd[a + 1] - wd[a]) * u; }, q = (t, v) => { const a = Q.at(C, S, L * t); return add(a.p, mul(a.n, v * W(t) / 2)); }, o = []; for (let i = 0; i <= 14; i++) o.push(q(i / 14, 1)); for (let i = 14; i >= 0; i--) o.push(q(i / 14, -1));
     HQ = q; const d = f.part(o, { fill: '#8f7a56', shade: 0.1, inkW: 1.8, inkHeavy: 4, hatch: false, cast: false }), lm = relief(f, d, E.bbox(o), [{ p: [0, 0.2, 0.4, 0.6, 0.8, 1].map(t => q(t, 0)), r: [0, 0.2, 0.4, 0.6, 0.8, 1].map(t => W(t) / 2 + 1), h: 1 }], ['#efe3c2', '#c4ab7c', '#8f7a56', '#55452f', '#2a2118'], RO({ hatch: 6, hl: 12 }));
     clipDraw(f, d, () => { for (let i = 0; i < 26; i++) { const t = 0.1 + i * 0.034; f.line([q(t, 1), q(t + 0.012, 0), q(t, -1)], 1.1, i % 3 ? '#4a3a26' : '#efe3c2', { op: 0.45 }); } for (let i = 0; i < 9; i++) { const v = -0.8 + i * 0.2; f.stroke([q(0.05 + f.r() * 0.2, v), q(0.5, v), q(0.7 + f.r() * 0.25, v)], 1.5, i % 2 ? '#3a2d1d' : '#e8d9b2', { op: 0.5 }); }
       f.flat([q(-0.02, 1.2), q(0.3, 1.2), q(0.24, 0), q(0.3, -1.2), q(-0.02, -1.2)], '#332a20', { op: 0.55 });
@@ -121,8 +125,8 @@ function meadBearer() {
     f.bone('forearm_n'); Q.icicles(f, [[274, 446], [300, 460], [338, 468], [368, 470]], 6, 12, 32); hoar([[318, 398], [344, 420], [386, 432]], 8); const cf = [[380, 428], [396, 430], [400, 446], [396, 462], [380, 464], [384, 446]]; cloth(cf, [{ p: [[388, 430], [390, 462]], r: [10, 10], h: 1 }], LIN);
     f.bone('upperarm_n'); hoar([[250, 328], [264, 304], [290, 300]], 11, [0.2, 1]); }
   f.bone('hand_n');
-  { const w = [398, 448], c = [424, 508], wr = [[390, 436], [408, 436], [422, 466], [402, 474]], d = f.part(wr, { fill: SKN.b, shadow: SKN.s, light: SKN.l, shade: 0.4, inkW: 1.4, inkHeavy: 2.6, hatch: false, cast: false }); f.flat([[393, 446], [406, 443], [410, 450], [396, 454]], '#8f5f58', { op: 0.75 }); f.line([[394, 446], [406, 443]], 1, '#e4c4ba', { op: 0.8 });   // the old burn at the wrist
-    fist(f, w, c, -0.1, 45, SKN, { over: (dd, G) => { for (const u of [-0.3, 0.0, 0.28]) f.line(G([[u, -0.5], [u + 0.08, -0.3]]), 1.2, '#6d2a24', { op: 0.6 }); } }); }
+  { const w = [398, 448], c = [420, 492], wr = [[390, 436], [408, 436], [422, 466], [402, 474]], d = f.part(wr, { fill: SKN.b, shadow: SKN.s, light: SKN.l, shade: 0.4, inkW: 1.4, inkHeavy: 2.6, hatch: false, cast: false }); f.flat([[393, 446], [406, 443], [410, 450], [396, 454]], '#8f5f58', { op: 0.75 }); f.line([[394, 446], [406, 443]], 1, '#e4c4ba', { op: 0.8 });   // the old burn at the wrist
+    f.flat([[392, 494], [452, 486], [454, 520], [440, 526], [396, 524]], '#0f0a07', { op: 0.6 }); fist(f, w, c, -0.06, 46, SKN, { over: (dd, G) => { for (const u of [-0.3, 0.0, 0.28]) f.line(G([[u, -0.5], [u + 0.08, -0.3]]), 1.2, '#6d2a24', { op: 0.6 }); } }); }
   f.bone('root'); f.flat([[130, 790], [220, 785], [360, 784], [490, 789], [420, 796], [260, 798]], '#141a26', { op: 0.4 });
   return f;
 }

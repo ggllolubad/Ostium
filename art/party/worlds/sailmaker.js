@@ -11,7 +11,7 @@ const { add, sub, mul, lerp, rot, mix, ell, norm, frame, Fig } = E;
 function sailmaker() {
   const f = new Fig(M.base(5107, 820, { inkW: 1.8, inkHeavy: 4.2 }));
   const J = { P: [484, 484], TT: [496, 450], N: [578, 352], SN: [532, 356], SF: [604, 388], EN: [482, 462], WN: [582, 446], EF: [634, 494], WF: [728, 462], HN: [462, 480], KN: [504, 618], AN: [410, 744], HF: [510, 486], KF: [620, 594], AF: [594, 744] };
-  f.joint('bundle', [470, 318], 'torso').joint('needle', J.WF, 'hand_f').joint('apron', [512, 470], 'pelvis'); f.bone('root'); M.footing(f, [500, 788], 230, { ry: 9, chips: 14, cs: 6 });
+  f.joint('bundle', [470, 318], 'torso').joint('needle', J.WF, 'hand_f').joint('twine', [760, 443], 'hand_f').joint('apron', [512, 470], 'pelvis'); f.bone('root'); M.footing(f, [500, 788], 230, { ry: 9, chips: 14, cs: 6 });
   // ---- the dead man in his hammock. L: x along him from the heels to the crown, y down
   f.bone('bundle'); const A = -0.17, L = frame([430, 288], A, 1), CV = T.canvas.map(c => mix(c, '#8b97a2', 0.12)), Lp = p => L([p])[0];
   const Bm = [cap(L([[300, -8], [262, -6]]), [46, 50], 1), cap(L([[230, 4], [150, 4], [60, 6]]), [48, 70, 72], 1), egg(Lp([70, 0]), 110, 74, A, 72), cap(L([[20, 6], [-80, -4], [-160, 2], [-250, 8]]), [70, 58, 46, 40], 1), egg(Lp([-292, -4]), 26, 46, A, 32), egg(Lp([-268, 40]), 27, 27, 0, 27), egg(Lp([-306, 44]), 26, 26, 0, 26),
@@ -40,7 +40,7 @@ function sailmaker() {
       // the palm: a strap of rawhide round the hand behind the knuckles, its iron seat worn bright at the root of the thumb
       const P2 = frame(H([[0.24, -0.03]])[0], a - 1.45, 1); f.part(P2([[-21, -8], [-4, -10], [15, -10], [22, -3], [17, 8], [-4, 9], [-20, 7]]), { fill: T.leather[2], shadow: T.leather[4], light: T.leather[0], shade: 0.35, maxShade: 5, inkW: 1.8, inkHeavy: 3.6, hatch: false }); f.part(P2([[0, -6], [11, -7], [15, -1], [11, 5], [1, 5]]), { fill: T.steel[1], shadow: T.steel[3], light: '#fff', shade: 0.35, maxShade: 3, inkW: 1.7, inkHeavy: 2.8, hatch: false, cast: false }); f.stroke(P2([[2, -3], [8, -3], [12, -1]]), 2, '#fff', { op: 0.9 });
       // twine from the eye to his mouth
-      const mo = add([622, 326], rot([0.41 * 116, 0.27 * 116], 0.12)); f.bone('needle'); const tw = [N([[-26, 0]])[0], add(g, [-52, 4]), [690, 414], add(mo, [16, 14]), mo]; f.line(M.spline(tw, 5), 4.4, INK); f.line(M.spline(tw, 5), 2.2, '#d9cba2'); },
+      const mo = add([622, 326], rot([0.41 * 116, 0.27 * 116], 0.12)); f.bone('twine'); const tw = [N([[-26, 0]])[0], add(g, [-52, 4]), [690, 414], add(mo, [16, 14]), mo]; f.line(M.spline(tw, 5), 4.4, INK); f.line(M.spline(tw, 5), 2.2, '#d9cba2'); },
     hand_n: (f_, W, t) => { // the strop over his shoulder
       f.bone('torso'); const l = [[520, 268], [560, 300], [590, 360], [600, 420], [596, 462]]; rope(f, l, 13, '#8d846c', {}); f.bone('hand_n'); M.fist(f, W, [604, 430], 1.5, 54, sk5(t), { lk: 1.2, flip: false, thumb: true }); f.bone('torso'); rope(f, [[602, 460], [608, 490], [600, 516]], 11, '#8d846c', { cast: false, fray: true }); } });
   f.bone('upperarm_n'); rind(f, [[500, 372], [528, 340], [560, 330]], 11); f.bone('forearm_n'); icicles(f, [[466, 488], [510, 494]], 3, 14, 44, 8); f.bone('forearm_f'); icicles(f, [[640, 520], [690, 500]], 3, 12, 40, 7);
