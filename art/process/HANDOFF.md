@@ -34,7 +34,7 @@
 - **Grades** (blind, independent): `grades/characters_2026-12-22.tsv`, `grades/rooms_2026-12-22.tsv`, one fault each. They were
   given on the first draft of the standard, before the redraw test: use them for order and faults, and write the redraw
   list yourself. A D marked CONTENT is void under the ruling above: grade the drawing. Not graded yet: Pyre, Garden and Sky,
-  the 14 figures in import_living_ink.DISSOLVE, the abbey (yard, rooms, keepers, shop panels, title), events.
+  the figures that sit on their own ground (cold_star, stilt_hall, simmering_matron, best_families, antlion, court_fool, hive_queen), the abbey (yard, rooms, keepers, shop panels, title), events.
 - (Before the redraws) heroes below A-: vessel, vessel__whole, vessel__mouth, hexweaver (and pactbound, doomsayer, mirrorhex), oracle, alchemist,
   duelist__executioner. Common faults: a raised arm that grows out from behind the head with no shoulder; cap sleeves and
   hanging sleeves as flat slabs that no arm fills; robes with no body under them.
@@ -63,7 +63,8 @@
   the run, then take it out again. A full import takes over an hour in a new container: start it first, in the background.
 - `tools/art/rooms_render.py [room]`: a room from its script into the game at 3.5x. One at a time.
 - `party/worlds/unmade.js`: the holes the void leaves. Never draw a pale ring round a dark hole: it reads as an eye.
-- `tools/art/import_living_ink.py` DISSOLVE: water, snow and pits that must thin away instead of ending in a slab.
+- `tools/art/import_living_ink.py` DISSOLVE: water and pits that must thin away instead of ending in a slab. Never a solid thing: the
+  fights' ink outline turns the fade into a ragged upright cut. Look at such a figure in a fight, not on its own.
 - `tests/art_density.gd`: lists every picture that is too coarse for a 4K screen, screen by screen.
 - Figures: layers are drawn at the size the rig data gives, so a picture may be any density (`px` in data/rigs_li).
 - Shared faults the reviewer found, worth fixing once in shared code: grey cloud noise standing in for fur, cloth and skin
@@ -81,3 +82,10 @@ The keepers in their rooms are shown larger than a fight's figures, so they are 
 `python3 tools/art/figures_dense.py --px 2 --ss 2 [--redrawn] ky_hild_room` (all eight `ky_*_room`, and `ky_fenn_counter`).
 The townsfolk: `--px 1.5 folk_novice`. The yard's keepers (`ky_hild` and so on) are small on screen and stay as they are.
 tools/art/import_keepers.py stores them at the old, coarser size: do not use it on these any more.
+
+## Bosses on a slab (seen in their rooms 2026-12-23, for the redraw)
+- **Cold Star:** the snow under it is a plain pale block floating on the room's ice. **Stilt Hall:** its water is a black block; the
+  room has water of its own. **Simmering Matron, Best Families, Antlion:** the tub, couch and crater end square on the floor.
+- **Steam and other see-through layers** (Simmering Matron, Steam Nymph) get hard grey patches from the ink outline in fights.
+- `SHOTS=<folder>` with tests/art_density.gd also saves a picture of every screen it opens; `SHOT_SIZE=3840x2160` sets the window (give
+  xvfb-run a screen that large: `-s "-screen 0 3840x2160x24"`).

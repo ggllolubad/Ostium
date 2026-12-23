@@ -12,6 +12,9 @@ func _initialize() -> void:
 	var out: String = args[0] if args.size() > 0 else "user://art_density.tsv"
 	var need := float(args[1]) if args.size() > 1 else 2.16
 	root.size = Vector2i(1600, 1000)
+	if OS.get_environment("SHOT_SIZE") != "":
+		var wh := OS.get_environment("SHOT_SIZE").split("x")
+		root.size = Vector2i(int(wh[0]), int(wh[1]))
 	SaveIO.remove(Run.meta_path())
 	Run.meta_load()
 	Run.meta.tutor_off = true
@@ -111,6 +114,10 @@ func _look(name: String, frames := 10) -> void:
 	at = name
 	for k in frames:
 		await process_frame
+	if OS.get_environment("SHOTS") != "":   # a folder: each screen is also saved there as it looks
+		await create_timer(1.0).timeout
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png(OS.get_environment("SHOTS").path_join(name + ".png"))
 	_walk(root)
 
 func _note(t: Texture2D, src: Vector2, drawn: Vector2) -> void:

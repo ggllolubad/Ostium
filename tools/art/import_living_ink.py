@@ -136,12 +136,11 @@ def _floor(im, y):
 # Here each listed layer thins away before its ends, and at its front edge, the way a card's floor fades into its
 # backdrop (ART_METHOD section 4). layer name after its number: (left, right, bottom) in canvas px; the fade is that wide
 # and finishes at the canvas's edge, or at the layer's own foot. 0 leaves a side alone.
-DISSOLVE = {
-    "simmering_matron": {"pool": (150, 150, 0)}, "best_families": {"heap": (90, 60, 0)}, "firstbreaker": {"shaft": (70, 70, 0)},
-    "cold_star": {"root": (260, 260, 90)}, "shock_eel": {"water": (130, 130, 60)}, "storm_petrels": {"water": (120, 120, 60)},
-    "thunder_whale": {"water": (200, 200, 90), "body": (0, 120, 0)}, "last_prize": {"sea": (170, 170, 80)}, "stilt_hall": {"water": (230, 230, 90)},
-    "fen_lurker": {"water": (120, 120, 40)}, "court_fool": {"steps": (70, 70, 0)}, "barrow_king": {"throne": (60, 60, 0)},
-    "antlion": {"crater": (60, 60, 0)}, "hive_queen": {"spire": (70, 70, 0)},
+DISSOLVE = {   # water and pits only. A solid thing (a tub, a couch, a trunk, a throne, a mound, a body) keeps its own drawn
+    # ends: the fights' ink outline hardens a fade, and theirs came out as ragged upright cuts (seen in the game, 2026-12-23)
+    "firstbreaker": {"shaft": (70, 70, 0)}, "shock_eel": {"water": (130, 130, 60)}, "storm_petrels": {"water": (120, 120, 60)},
+    "thunder_whale": {"water": (200, 200, 90)}, "last_prize": {"sea": (170, 170, 80)}, "stilt_hall": {"water": (230, 230, 90)},
+    "fen_lurker": {"water": (120, 120, 40)},
 }
 
 
