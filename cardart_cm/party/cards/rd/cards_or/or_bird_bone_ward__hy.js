@@ -1,37 +1,42 @@
 'use strict';
-// Bird-Bone Ward (seen close, at her belt). Chain: the Oracle ties a wren's skull on a red thread to her rope belt,
-// both fists at the knot -> the skull hangs from it, the thread wound round the skull over its middle -> it does not
-// hang plumb: it swings out toward where the blow will come from, beak first, as if it heard it (Ward for every hero;
-// Omen if a foe means to attack).
-// Anchor: the knot on her belt (the belt's front, measured off the rig's pelvis joint; the belt crosses 38 px above it
-// at this scale, checked on a probe render). The frame is cut at the neck: a deliberate close crop on the hands.
-// Her fists are solved to either side of it; the thread runs from the knot to the skull's traced tie point
-// (trace/or__or_bird_bone_ward.json: over its centre of mass), at the swing angle; the skull is turned with the thread.
-// Layers: the Oracle -> thread turns on the belt -> hanging thread -> skull -> thread round the skull -> both fists.
-const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), O = require('../parts_or'), { hy, f } = K;
+// Bird-Bone Ward (OA, 2026-12-23). A hill barn by night, seen from within; the door stands open on the dark. She hangs a wren's skull and wing bones on red thread from the lintel -> they swing, the beak turned out -> a pale gleam runs from jamb to jamb behind them, and what has come up the hill with its axes stops short of it.
+// Anchor: the skull in the doorway. Layers: night, foes -> gleam -> jambs, lintel, wall, floor -> threads, bones, skull -> her, knot in her fingers.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A2 = require('../parts_al2'), U = require('../parts_du2'), Y = require('../parts_x2'), Q = require('../parts_or4'), { hy, f } = K, { body, line, rng, PL, S, SOFT, clip, lg, rg, path, INK, mix, L2 } = Q.T;
+// birdSkull(C, p, k, m): a small bird's skull from the side, beak to the right (m -1: left): round brain case, great eye socket, long fine beak; hung by its crown at p
+function birdSkull(C, p, k, m = 1) { const q = (x, y) => [p[0] + x * k * m, p[1] + y * k], O = { col: '#e4d8b8', dark: '#5c4a30', lite: '#fffbe8', w: Math.max(3, 3.4 * k), r: 6 * k };
+  body(C, S([q(16, 40), q(50, 43), q(92, 52), q(124, 60), q(92, 60), q(50, 57), q(14, 56)], 0.6), Object.assign({}, O, { col: '#c8b890' }));   // lower half of the beak
+  body(C, S([q(-6, 2), q(-34, 6), q(-54, 24), q(-54, 46), q(-36, 58), q(-10, 60), q(10, 52), q(34, 44), q(80, 45), q(128, 54), q(84, 34), q(42, 26), q(26, 12), q(10, 3)], 0.75), O);
+  body(C, S([q(10, 14), q(26, 24), q(26, 40), q(10, 46), q(-6, 40), q(-8, 24)]), { col: '#2c1c14', dark: '#0c0604', lite: '#6c5438', w: O.w * 0.8, r: 3 * k }); C.raw(`<ellipse cx="${f(q(9, 31)[0])}" cy="${f(q(9, 31)[1])}" rx="${f(9 * k)}" ry="${f(9.6 * k)}" fill="none" stroke="#b8a47c" stroke-width="${f(2.6 * k)}"/>`);
+  line(C, [q(44, 37), q(54, 38), q(64, 40)], 4 * k, '#3c2818'); line(C, [q(-40, 20), q(-24, 14), q(-12, 18)], 1.8 * k, '#8c7850', 0.7); line(C, [q(-30, 52), q(-26, 40), q(-34, 30)], 1.6 * k, '#8c7850', 0.6); }
+// wingBone(C, a, b, w): a long fine bone with a knob at each end
+const wingBone = (C, a, b, w) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], n = [-u[1], u[0]], z = (t, o) => [a[0] + u[0] * l * t + n[0] * o * w, a[1] + u[1] * l * t + n[1] * o * w]; body(C, S([z(-0.02, -0.9), z(0.05, -1.15), z(0.12, -0.55), z(0.5, -0.42), z(0.88, -0.55), z(0.95, -1.1), z(1.02, -0.7), z(1, 0), z(1.02, 0.7), z(0.95, 1.1), z(0.88, 0.55), z(0.5, 0.42), z(0.12, 0.55), z(0.05, 1.15), z(-0.02, 0.9), z(0, 0)], 0.7), { col: '#e4d8b8', dark: '#5c4a30', lite: '#fffbe8', w: 3, r: w * 0.4 }); };
 module.exports = () => {
-  const C = hy.card('or_bird_bone_ward', { land: [860, 250] }); P.inkDefs(C);
-  const id = 'or_bird_bone_ward', F = O.feats(id), RED = { col: '#a3221c', dark: '#4e0a0a', lite: '#ea8a78' };
-  const sc = 2.2, o = { at: [470, 300], scale: sc, hide: ['hourglass', 'robe_front'], hand: 'hand_n' }, base = { torso: 4, head: 0, hand_n: 10, hand_f: 0 };
-  // the belt's front: on the line from the torso joint toward the pelvis, 40 px above the pelvis at this scale
-  const R0 = O.hero(C, base, o), pv = R0.J('pelvis'), kn = [pv[0] + 134, pv[1] - 38];   // right of the front: as far across as her near fist reaches at belt height
-  const bn = O.reach(C, base, 'n', [kn[0] - 46, kn[1] - 6], o, { ua: [-150, 90], fa: [-60, 140] }), bf = O.reach(C, bn.pose, 'f', [kn[0] + 52, kn[1] + 2], o, { ua: [-150, 90], fa: [-140, 60] }), R = O.hero(C, bf.pose, o), nf = R.fist('n'), ff = R.fist('f');
-  R.put();
-  // the thread's turns round the belt (the belt rope is about 20 px through here), and its two ends to the fists
-  for (const dx of [-6, 4]) O.thread(C, [[kn[0] + dx - 4, kn[1] - 14], [kn[0] + dx + 2, kn[1]], [kn[0] + dx + 5, kn[1] + 13]], 4, RED);
-  O.thread(C, [[kn[0] - 4, kn[1] - 6], O.lerp(kn, nf, 0.5), nf], 3.4, RED);
-  O.thread(C, [[kn[0] + 6, kn[1] + 4], O.lerp(kn, ff, 0.5), ff], 3.4, RED);
-  S.knot(C, [kn[0] + 2, kn[1] + 6], 6, 20, RED);
-  // the hanging thread: from the knot, swung out 16 degrees toward the right, to the skull's tie
-  const sw = 16 * Math.PI / 180, Lt = 118, tie = [kn[0] + 2 + Math.sin(sw) * Lt, kn[1] + 10 + Math.cos(sw) * Lt];
-  O.thread(C, [[kn[0] + 2, kn[1] + 10], tie], 4.4, RED);
-  const H = O.place(id, F.points.tie, tie, -sw * 180 / Math.PI, 0.15);
-  O.drawPin(C, H, { lit: false });
-  // the thread round the skull over its middle: a turn crossing the cranium edge to edge
-  const a = H.at([F.points.tie[0] - 44, F.points.tie[1] + 14]), b = H.at([F.points.tie[0] + 40, F.points.tie[1] + 14]), m = H.at([F.points.tie[0], F.points.tie[1] + 6]);
-  O.thread(C, [[tie[0] - 2, tie[1]], a], 3.4, RED); O.thread(C, [[tie[0] + 2, tie[1]], b], 3.4, RED);
-  // the swing: two faint dry strokes along the arc the skull has come up, on its trailing side
-  for (const [rr, op] of [[Lt + 66, 0.45], [Lt + 86, 0.3]]) { const arc = []; for (let t = sw - 0.42; t <= sw - 0.1; t += 0.06) arc.push([kn[0] + 2 + Math.sin(t) * rr, kn[1] + 10 + Math.cos(t) * rr]); P.dry(C, arc, 2.6, '#e8dcc8', { dry: 1, body: false, op, bristles: 3 }); }
-  R.over(['hand_n', 'hand_f']);
-  C._R = R; return C.svg();
+  const C = hy.card('or_bird_bone_ward', { land: [640, 250] }), r = rng(4), lit = '#ffc888', cold = '#a8b8e8', D = [452, 1010, 92, 540];
+  // the night outside: a bare hill, a thorn hedge, stars
+  A2.sky(C, 430, '#0c1226', '#34406c'); let st = ''; for (let i = 0; i < 80; i++) st += `<circle cx="${f(450 + r() * 560)}" cy="${f(90 + r() * 230)}" r="${f(0.7 + r() * r() * 2)}" fill="#fff" opacity="${f(0.4 + r() * 0.6)}"/>`; C.raw(st); PV.halo(C, [860, 380], 300, 0.6, '#8094d0');
+  path(C, S([[440, 400], [560, 372], [700, 384], [860, 350], [1020, 370], [1020, 560], [440, 560]], 0.7), '#1c2440', 'stroke="#0a0e1c" stroke-width="3"'); path(C, S([[440, 460], [640, 440], [840, 452], [1020, 436], [1020, 560], [440, 560]], 0.7), lg(C, [[0, '#3c4868'], [1, '#1c2438']], 0, 440, 0, 550)); for (let i = 0; i < 80; i++) { const x = 450 + r() * 560, y = 462 + r() * 76, h = 8 + r() * 14; line(C, [[x, y], [x + 1, y - h * 0.6], [x - 4 + r() * 9, y - h]], 2, i % 2 ? '#141c30' : '#6c7ca8', 0.7); }
+  // the two that have come up to the door and stand
+  for (const [x, y, k, m, h] of [[900, 528, 0.56, -1, 8], [744, 500, 0.44, -1, 2]]) { const z = (a, b) => [x + a * k, y + b * k], M = Y.foe(C, [z(0, 0), z(4, -110), z(0, -210), z(-6, -300), z(-2, -344)], k, m, { L: [640, 260], lit: '#d4dcff', eyes: 'open', seed: x, head: h, rimW: 3.6, glow: 0.36, near: { sh: z(-38, -290), el: z(-104, -230), wr: z(-96, -310), hand: 'open', drop: 0 } }); Q.foeAxe(C, M, z(66, -296), z(120, -210), z(132, -120), k, 84, 84 * k, { W: 60 * k, sd: 1, back: 76 * k, rim: '#b8c4f0' }); }
+  // the gleam across the doorway
+  for (const [y, a, w, o] of [[190, 20, 20, 0.45], [262, -16, 13, 0.32]]) C.raw(`<path d="${A.ribD([[452, y], [580, y + a], [740, y - a * 0.6], [890, y + a * 0.7], [1010, y - 4]], [w * 0.4, w, w * 0.7, w, w * 0.4], 40, 0.1, 4)}" fill="#e4d8ff" opacity="${o}" ${SOFT}/>`);
+  { let g = ''; for (let i = 0; i < 160; i++) { const x = 456 + r() * 550, y = 130 + r() * 380; g += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(0.7 + r() * 1.7)}" fill="${i % 3 ? '#f0e8ff' : '#c0a8ff'}" opacity="${f(0.4 + r() * 0.6)}"/>`; } C.raw(g); }
+  // the barn's inside: wall of upright boards round the door, floor with straw
+  const id = 'bw' + C.id_(); C.def(`<clipPath id="${id}"><path clip-rule="evenodd" d="M-20,-20H1140V${D[3]}H-20ZM${D[0]},${D[2]}H${D[1]}V${D[3] + 2}H${D[0]}Z"/></clipPath>`); C.raw(`<g clip-path="url(#${id})">`); path(C, 'M-20,-20H1140V640H-20Z', rg(C, [[0, '#a87444'], [0.5, '#6c4629'], [1, '#26170f']], [150, 210], 900)); for (let i = 0; i < 24; i++) { const x = -20 + i * 50; C.raw(`<rect x="${x}" y="-20" width="50" height="600" fill="${r() < 0.5 ? '#ffd8a0' : '#0c0604'}" opacity="${f(0.03 + r() * 0.1)}"/>`); line(C, [[x, -20], [x + 1, 580]], 4, '#1c0e08', 0.9); line(C, [[x + 4, -20], [x + 5, 580]], 1.6, '#f0b878', 0.4); for (let j = 0; j < 3; j++) { const y = r() * 520; line(C, [[x + 12 + r() * 26, y], [x + 14 + r() * 26, y + 46]], 1.7, '#2c180c', 0.6); } } C.raw('</g>');
+  const wd = { pal: { base: '#7c5230', dark: '#1e1008', lite: '#b8864e', edge: '#ffd898' }, t: 10, grain: 12 }; for (const x of [D[0] - 14, D[1] + 14]) PV.fbar(C, [[x, 70], [x + 2, 300], [x, D[3] + 8]], [23, 24, 25], { ...wd, seed: x }); PV.fbar(C, [[D[0] - 74, 66], [730, 62], [D[1] + 74, 66]], [28, 29, 28], { ...wd, seed: 5 });
+  path(C, `M-10,${D[3]}H1130V640H-10Z`, lg(C, [[0, '#4c3220'], [0.4, '#8c623a'], [1, '#6c4828']], 0, D[3], 0, 612)); path(C, PL([[D[0] + 10, D[3]], [D[1] - 10, D[3]], [D[1] - 60, 640], [D[0] - 90, 640]]), '#a8b0e8', `opacity="0.28" ${SOFT}`); path(C, `M-10,${D[3] - 8}H${D[0]}V${D[3] + 10}H-10Z`, '#0c0604', `opacity="0.6" ${SOFT}`); body(C, PL([[D[0] - 20, D[3] - 4], [D[1] + 20, D[3] - 4], [D[1] + 26, D[3] + 14], [D[0] - 26, D[3] + 14]]), { col: '#8c6238', dark: '#22120a', lite: '#ffd898', w: 4, r: 4 });
+  for (let i = 0; i < 90; i++) { const x = r() * 1130, y = 562 + r() * 50, a = (r() - 0.5) * 1.2, l = 16 + r() * 26; line(C, [[x, y], [x + Math.cos(a) * l, y + Math.sin(a) * l * 0.4]], 2.2, i % 2 ? '#d8b058' : '#6c4820', 0.75); }
+  // hay heaped at the right, a lantern on its peg behind her
+  require('../parts_bw6').hornLantern(C, [70, 128], 1.15);
+  // threads from their nails: wing bones each side, the skull in the middle, all swung a little outward
+  const nail = (x, y) => { line(C, [[x, y - 9], [x, y + 3]], 7, INK); C.raw(`<ellipse cx="${x}" cy="${y - 9}" rx="7" ry="4" fill="#a8a8b0" stroke="${INK}" stroke-width="2.6"/>`); };
+  const hung = (x, y, l, dx, bl, a) => { nail(x, 78); const e = [x + dx, 82 + l]; Q.yarn(C, [[x, 82], L2([x, 82], e, 0.5), e], 4.4, { seed: x, hair: 0 }); const t = a * U.D2, h = [Math.cos(t) * bl / 2, Math.sin(t) * bl / 2]; wingBone(C, [e[0] - h[0], e[1] - h[1]], [e[0] + h[0], e[1] + h[1]], 9); for (const o of [-5, 1]) line(C, [[e[0] + o - 2, e[1] - 9], [e[0] + o + 2, e[1] + 9]], 4.4, '#8c1812'); return e; };
+  hung(772, 0, 84, 8, 118, 16); hung(858, 0, 126, 12, 100, -14); hung(938, 0, 74, 9, 116, 8);
+  // the skull on its thread, the knot still in her fingers
+  const kn = [560, 98], hp = [598, 214]; nail(kn[0], 80); PV.halo(C, [640, 246], 180, 0.8, '#e8dcff');
+  C.raw(`<ellipse cx="346" cy="604" rx="130" ry="10" fill="#0c0604" opacity="0.65" ${SOFT}/>`);
+  const o = { at: [352, 334], scale: 0.92, torso: 2, head: -8, lit: { dx: 5, dy: 4, rim: lit } }, R = Q.seer(C, o, { n: { to: [552, 112], hand: 'pinch', dir: [0.4, 1] }, f: { to: [574, 134], hand: 'pinch', dir: [0.3, 1] } });
+  const th = () => { Q.yarn(C, [[560, 78], [561, 96], [566, 112], [574, 134], [586, 172], hp], 5, { seed: 3, hair: 0 }); };
+  th(); birdSkull(C, hp, 1.02); C.raw(`<circle cx="${hp[0]}" cy="${hp[1] + 3}" r="6" fill="#b8281e" stroke="${INK}" stroke-width="3"/>`);
+  R.draw({ mid: () => { R.over('f', ['index', 'thumb']); Q.yarn(C, [[566, 116], [552, 112], [536, 134], [530, 164]], 3.6, { seed: 6, hair: 0 }); } });
+  return C.svg();
 };

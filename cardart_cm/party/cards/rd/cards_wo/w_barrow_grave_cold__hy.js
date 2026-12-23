@@ -4,7 +4,7 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), A = require('../parts_al'), A3 = require('../parts_al3'), A5 = require('../parts_al5'), BM = require('../parts_bm'), V = require('../parts_pv5'), U = require('../parts_du2'), T = require('../parts_du6'), G = require('../parts_wo1'), I = require('../parts_wo3'), { hy } = K;
 module.exports = () => { const C = hy.card('w_barrow_grave_cold', { land: [440, 330], course: 'toxin' }), lit = '#b8f0c4', L = [620, 440];
   I.barrowDoor(C, {});
-  V.armed(C, [240, 380], [120, 400], [76, 262], 1.1, -100, { kind: 'axe', L: 134, side: 1, rim: lit });
+  V.armed(C, [240, 380], [128, 420], [104, 292], 1.1, -128, { kind: 'axe', L: 128, side: 1, rim: lit });
   const M = A5.foeTall(C, [290, 960], 860, { k: 1.1, face: 1, bend: [0, 0, 6, 0, -26], head: -12, L, lit, glow: 0.2, eyes: 'wide', seed: 5, shadow: false, armN: [[330, 560], [410, 480], { hand: 'open' }] });
   const g = [776, 352], a = 179.2, tip = [g[0] + Math.cos(a / 57.2958) * 420, g[1] + Math.sin(a / 57.2958) * 420];
   const R = U.fit(C, 'duelist', { torso: 6, head: 2, cape: 16, sash: 14 }, { at: [1004, 604], scale: 1.36, mirror: true, rot: 2, hide: ['rapier', 'dagger'] }, { n: g, f: [1090, 440], feet: { n: [900, 990], f: [1080, 990] } });

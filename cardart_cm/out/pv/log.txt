@@ -788,3 +788,7 @@ pv_prickers_needle rf 22.9 rn 45.2 nf 506,234 wound 431,320
 pv_sprinkle_the_line arms 0 0 fists n 264,368 f 397,269 head 211,51,381,228 pelvis 196,420
 stl [489.6117500633652,237.66265730267344]
 pv_wet_the_kindling arms 0 0 fists n 846,262 f 782,186 head 751,27,904,185 pelvis 922,356
+pv_pyre_watch n 7.3 557,554 f 13.8 688,427 head 450,382 {"torso":20,"head":-17,"upperarm_n":-40,"forearm_n":-10,"upperarm_f":-20,"forearm_f":-70}
+pv_torch_the_rafters f 10.6 n 11.2
+fl [819.6404057131977,224.70235969701463]
+pv_cleansing_rain [[300,230],["knee","dn","sh_n","el_n","wr_n","me_n","df","sh_f","el_f","wr_f","me_f","map","inv","h","sc","mir","H","B","draw","farArm","top","only","mouth","brow","throat","breast","veins","heart","shadow"]]

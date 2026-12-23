@@ -11,3 +11,4 @@
 10. Crown splashes with points = grass or teeth: ripple rings, a thin neck, one bead.
 11. Pale fill over a foe (motion track, light veil) makes it see-through: only thin bright lines may cross it.
 12. Stances used: both palms after a released weight; palm on a wheel's rim; bones in the palm, head bowed; palm raised, arm out; far hand thrown up; arm sweeping low; from behind, hands low and open; urn at the hip, foot and ear; two fists down a snath; two palms pressing down.
+13. m71: a board floor needs a vanishing point (F(s, y) in or_event_horizon), or it reads as a wall. Lots with ticks and a red end = thermometers. A snath whose end reaches her chin = a pipe: stop it at the breast. A scythe's blade stands 70 to 90 degrees to the snath.

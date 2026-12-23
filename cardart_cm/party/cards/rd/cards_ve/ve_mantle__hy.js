@@ -1,0 +1,15 @@
+'use strict';
+// Mantle. In a burning farmyard he has thrown his great dark mantle wide and holds it up like a wall before the Duelist and the Alchemist; the rain of burning arrows flies into it and goes out in its cloth.
+// Anchor: the mantle. Layers: yard on fire -> arrows -> mantle (their points come through, smoking) -> him from behind, both fists on its edge -> the two sheltered, on our side.
+const K = require('../r2kit'), PV = require('../parts_pv'), BM = require('../parts_bm'), U = require('../parts_du2'), A = require('../parts_al'), M = require('../parts_ve4'), V = require('../parts_ve4a'), D = require('../parts_ve7'), { hy } = K;
+module.exports = () => { const C = hy.card('ve_mantle', { land: [560, 220] }), lit = '#ffb870'; D.burningYard(C, {});
+  [[330, 96, 116], [424, 118, 108], [496, 96, 104], [584, 62, 98], [652, 96, 96], [840, 118, 72], [250, 62, 118], [900, 76, 70], [700, 16, 92], [410, 20, 110], [760, 20, 82]].forEach(([x, y, a], i) => D.fireArrow(C, [x, y + 30], a, 140, 1.12, i + 3));
+  const a = [378, 178], b = [722, 116];
+  D.greatMantle(C, [[132, 306], [206, 226], [296, 194], [342, 182], [a[0], a[1] - 17], [414, 190], [500, 214], [590, 196], [686, 138], [b[0], b[1] - 17], [760, 118], [860, 150], [946, 200], [1010, 282]], [[84, 544], [210, 566], [330, 546], [450, 562], [560, 550], [680, 562], [800, 546], [920, 566], [1056, 540]], { folds: [[0.06, 0.03, 26], [0.15, 0.1, 30], [0.23, 0.19, 34], [0.3, 0.29, 26], [0.36, 0.38, 24], [0.5, 0.5, 30], [0.6, 0.6, 26], [0.655, 0.7, 26], [0.69, 0.8, 30], [0.82, 0.88, 30], [0.93, 0.97, 26]], pokes: [[424, 372, 1, 1], [446, 246, -1, 0.7], [672, 330, -1, 1], [652, 214, 1, 0.75], [716, 440, 1, 0.9], [396, 486, 1, 0.85]] });
+  // creases drawn up into his two fists
+  for (const [p, l] of [[a, [[-46, 84], [-20, 104], [14, 110], [44, 88]]], [b, [[-48, 92], [-16, 110], [18, 112], [50, 84]]]]) for (const [dx, dy] of l) { D.L(C, [[p[0] + dx * 0.12, p[1] - 4], [p[0] + dx * 0.4, p[1] + dy * 0.45], [p[0] + dx, p[1] + dy]], 9, '#07050b', 0.55, 'filter="url(#soft)"'); D.L(C, [[p[0] + dx * 0.12, p[1] - 4], [p[0] + dx * 0.4, p[1] + dy * 0.45], [p[0] + dx, p[1] + dy]], 3.4, '#07050b', 0.9); D.L(C, [[p[0] + dx * 0.12 + 5, p[1]], [p[0] + dx * 0.4 + 6, p[1] + dy * 0.45], [p[0] + dx + 7, p[1] + dy * 0.9]], 3, '#8a7898', 0.7); }
+  const R = M.monkBack(C, { at: [560, 372], scale: 0.74, turn: 0.4, lit: { rim: lit } }, { n: { to: a, grip: -28, bend: -1, len: 1.2, drop: 36 }, f: { to: b, grip: 212, bend: 1, len: 1.2, drop: 36 } });
+  V.shade(C, 560, 604, 120, 10, 0.6); V.bright(C, 1.14, () => R.draw(), [1.04, 1, 0.94]);
+  const Du = BM.duel(C, { torso: 12, head: 2, cape: 4 }, { at: [240, 420], scale: 0.74 }, { n: [306, 322], f: [322, 268], feet: { n: [186, 566], f: [304, 566] } }, { lit, dx: -5 }); BM.shade(C, 240, 588, 110); Du.put();
+  const al = U.fit(C, 'alchemist', { torso: 12, head: 6 }, { at: [880, 416], scale: 0.74, mirror: true }, { n: [822, 366], f: [812, 318], feet: { n: [936, 566], f: [822, 566] } }); BM.shade(C, 880, 588, 110); BM.litUp(C, () => al.draw(), { rim: lit });
+  return C.svg(); };

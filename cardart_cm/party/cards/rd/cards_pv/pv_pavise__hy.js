@@ -95,7 +95,7 @@ module.exports = () => {
   // it stands on the planks: its shadow at its foot
   G.soft(C, xL + Wp * 0.5, floorY + 6, Wp * 0.8, 7, 0.75);
   // the cleaver bitten deep into the lit board, its handle standing out toward the foes
-  { const b = at(0.47, 0.6), k = 0.86, g = [b[0] + 33 * k, b[1] + 26]; G.soft(C, b[0] + 6, b[1] + 6, 16, 62, 0.55); HX.steelCleaver(C, g, [0.1, -0.995], 1, k); void P; SS.biteIn(C, [b[0] + 1, b[1] - 88 * k], [b[0] - 7, b[1] - 4], 5); }
+  { const b = at(0.55, 0.52); SS.cleaverIn(C, b, 160, 0.92, 1); void HX; void P; }
   // the bow lies on the rim: bow and hands once more over it
   G.clip(C, `M${f(xL - 30)},100H900V470H${f(xL - 30)}Z`, () => G.bowman(C, base, { ...o, only: 'upper', glow: 0, lit: { dx: -5, dy: 4, rim: '#6a5a44' } }, { deg: 2, state: 'loaded', cant: 40, span: 1.15, head: 'heavy', vane: '#f2e8c8', gf: 2.75 }).put());
   return C.svg();

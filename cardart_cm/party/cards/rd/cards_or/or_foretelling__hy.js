@@ -1,38 +1,35 @@
 'use strict';
-// Foretelling. Chain: the palmist's wooden hand stands for a hero's own -> the Oracle steadies it by its stand with her
-// far fist and, with the bronze stylus in her near fist, cuts its life line longer: on from the end of the line the
-// carver gave it (the traced pale arc on the thumb's mound), over the wrist and down the neck of the stand -> the fresh
-// cut shows pale in the dark wood and the shavings curl off the point -> that hero will outlive the blow that was
-// coming (Ward), and what they do next is already written (Prime).
-// Anchor: the stylus point. The stylus lies in her fist along the rig's own grip; the wooden hand is placed FROM the
-// point: the end of the lengthened line (trace/or__or_foretelling.json: 'more') sits under it. The stone is placed
-// from the stand's traced foot; her far fist is solved onto the stand's flank.
-// Layers: stone -> wooden hand -> stylus -> the Oracle (near fist over the stylus, far fist on the stand) -> the fresh
-// cut and the stylus's point over it -> shavings.
-const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), O = require('../parts_or'), { hy, f } = K;
+// Foretelling (OA, 2026-12-23). Inside her painted travelling wagon by night, a lamp over the table. The Duelist has pulled off his glove and laid his hand on the cloth, palm up -> she runs one finger along it -> and the line under her finger burns gold and goes on, out past the wrist.
+// Anchor: the open palm. Layers: wagon wall, window, shelf, curtain -> both figures -> table and cloth -> his forearm, palm, glowing line -> her near arm, finger -> cards, glove.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), U = require('../parts_du2'), F5 = require('../parts_fix5'), Q = require('../parts_or4'), { hy, f } = K, { body, line, rng, PL, S, SOFT, clip, lg, rg, path, INK, mix, L2 } = Q.T;
 module.exports = () => {
-  const C = hy.card('or_foretelling', { land: [420, 280] }); P.inkDefs(C);
-  const id = 'or_foretelling', F = O.feats(id), sc = 0.64, more = F.lines.more, endI = more[more.length - 1];
-  const o = { at: [846, 520], scale: 1.5, mirror: true, hide: ['hourglass', 'robe_front'], hand: 'hand_n' }, base = { torso: 1, head: -12, hand_n: 0, hand_f: 0 };
-  const off = (R, s, want) => Math.abs(((R.fa(s) - want + 540) % 360) - 180);
-  const bn = O.reach(C, base, 'n', [606, 300], o, { score: R => off(R, 'n', 180) * 2 });
-  const R0 = O.hero(C, bn.pose, o), ax0 = R0.gripAxis('n'), tip = [R0.fist('n')[0] - ax0[0] * 148, R0.fist('n')[1] - ax0[1] * 148];
-  const H = O.place(id, endI, tip, -5, sc);
-  const bf = O.reach(C, bn.pose, 'f', H.at([272, 570]), o), R = O.hero(C, bf.pose, o); if (bf.d > 10) console.warn('  HY or_foretelling: far fist ' + Math.round(bf.d) + ' px short of the stand');
-  const foot = O.tracedAt(id, 'foot', H), fx = foot.map(q => q[0]), fy = Math.max(...foot.map(q => q[1]));
-  S.slab(C, Math.min(...fx) - 230, Math.max(...fx) + 150, fy - 34, fy + 20, { inset: 50 });
-  P.ground(C, (Math.min(...fx) + Math.max(...fx)) / 2, 150, fy - 6, 0.5);
-  O.drawPin(C, H);
-  O.stylus(C, tip, ax0, 206, { w: 8 });
-  R.put();
-  // the fresh cut: pale new wood in a groove, its upper wall in shadow, a bright lower lip; widest where the point is
-  const oldL = O.tracedAt(id, 'life', H), dOld = O.D(oldL);
-  C.raw(`<path d="${dOld}" fill="none" stroke="#1e1008" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="${dOld}" fill="none" stroke="#a08a68" stroke-width="1.1" transform="translate(1.6,1.2)" opacity="0.8"/>`);
-  const cut = more.map(q => H.at(q)), d = O.D(cut);
-  C.raw(`<path d="${d}" fill="none" stroke="#1e1008" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#f2dfb2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`);
-  O.stylus(C, tip, ax0, 206, { w: 8, point: 44 });   // the point again, over the cut it is making (the shank above it stays under her fist)
-  O.shaving(C, [tip[0] - 3, tip[1] - 1], 196, 1.5, 1.1);
-  // and one that has dropped onto the stone
-  const fl = H.at([96, 672]); O.shaving(C, [fl[0], fl[1]], -4, 1.2, 0.7);
-  C._R = R; return C.svg();
+  const C = hy.card('or_foretelling', { land: [570, 440] }), r = rng(3), lit = '#ffd490', lamp = [640, 96];
+  // the end wall: painted boards, blue-green with gold lines, under a barrel roof
+  path(C, 'M-10,-10H1130V640H-10Z', rg(C, [[0, '#5c8c80'], [0.5, '#2c5450'], [1, '#101e22']], [lamp[0], 190], 640)); for (let i = 0; i < 17; i++) { const x = -10 + i * 70; line(C, [[x, 60], [x + 1, 640]], 3.4, '#0c1a1c', 0.8); line(C, [[x + 4, 60], [x + 5, 640]], 1.6, '#9cd0bc', 0.3); }
+  const rib = k => `M-20,${150 * k - 30}Q560,${-110 * k - 10} 1140,${150 * k - 30}`; C.raw(`<path d="M-20,-20H1140V132Q560,-104 -20,132Z" fill="#6c2c28" stroke="${INK}" stroke-width="6"/>`); clip(C, 'M-20,-20H1140V132Q560,-104 -20,132Z', () => { for (let i = 0; i < 13; i++) { const x = 20 + i * 90; line(C, [[x, 150], [x + (x - 560) * -0.02, -20]], 3, '#2c0e0e', 0.6); } }); C.raw(`<path d="M-20,140Q560,-96 1140,140" fill="none" stroke="${INK}" stroke-width="26"/><path d="M-20,140Q560,-96 1140,140" fill="none" stroke="#b8883c" stroke-width="16"/><path d="M-20,136Q560,-100 1140,136" fill="none" stroke="#ffe8a8" stroke-width="3" opacity="0.8"/>`); void rib;
+  // a small round-topped window with the night in it, a curtain drawn to each side
+  { const x = 640, w = 92, y0 = 186, y1 = 330, d = `M${x - w},${y1}V${y0 + 40}Q${x},${y0 - 50} ${x + w},${y0 + 40}V${y1}Z`; path(C, d, lg(C, [[0, '#0c1430'], [1, '#34487c']], 0, y0, 0, y1), `stroke="${INK}" stroke-width="20"`); C.raw(`<path d="${d}" fill="none" stroke="#c09040" stroke-width="11"/>`); clip(C, d, () => { for (let i = 0; i < 34; i++) C.raw(`<circle cx="${f(x - w + r() * w * 2)}" cy="${f(y0 + r() * 110)}" r="${f(0.8 + r() * 1.8)}" fill="#fff" opacity="${f(0.5 + r() * 0.5)}"/>`); path(C, S([[x - 100, 318], [x - 50, 296], [x, 310], [x + 60, 290], [x + 110, 312], [x + 110, 340], [x - 100, 340]]), '#101a34'); C.raw(`<path d="M${x + 38},${y0 + 22}a17,17 0 1 0 10,30a20,20 0 0 1 -10,-30Z" fill="#f4ecc8"/>`); }); line(C, [[x, y0], [x, y1]], 5, '#7c5820'); body(C, PL([[x - w - 16, y1], [x + w + 16, y1], [x + w + 12, y1 + 14], [x - w - 12, y1 + 14]]), { col: '#b8883c', dark: '#3a240c', lite: '#ffe8a8', w: 4, r: 3 });
+    for (const s of [-1, 1]) body(C, S([[x + s * 40, 166], [x + s * 116, 170], [x + s * 124, 250], [x + s * 118, 338], [x + s * 92, 342], [x + s * 90, 280], [x + s * 76, 226]], 0.7), { col: '#8c2c34', dark: '#2a080c', lite: '#ffb888', w: 4, r: 7, inside: () => { for (const o of [60, 80, 100]) line(C, [[x + s * o, 168], [x + s * (o + 14), 250], [x + s * (o + 6), 336]], 4, '#2a080c', 0.5); } }); line(C, [[x - 136, 166], [x + 136, 166]], 8, INK); line(C, [[x - 136, 166], [x + 136, 166]], 4, '#d8a848'); }
+  // lamp on its hook
+  PV.halo(C, [lamp[0], lamp[1] + 20], 420, 0.7, '#ffb860'); require('../parts_bw6').hornLantern(C, [lamp[0], 34], 1.0);
+  // herbs, cups on hooks at the sides
+  for (const [x, k] of [[56, 1], [1064, 1.1]]) { line(C, [[x, 120], [x, 178]], 4, '#c0a068'); for (let i = 0; i < 13; i++) { const a = (62 + i * 4.6) * U.D2; line(C, [[x, 176], [x + Math.cos(a) * 44 * k, 176 + Math.sin(a) * 60 * k], [x + Math.cos(a) * 66 * k, 176 + Math.sin(a) * (96 + 16 * (i % 3)) * k]], 5, i % 2 ? '#4c5c34' : '#6c7c44'); } for (let i = 0; i < 16; i++) { const a = (60 + r() * 60) * U.D2, d = (70 + r() * 44) * k; C.raw(`<ellipse cx="${f(x + Math.cos(a) * d * 0.75)}" cy="${f(176 + Math.sin(a) * d)}" rx="6" ry="4" fill="${i % 3 ? '#a890b8' : '#d0c0d8'}" stroke="#2c2434" stroke-width="1.6"/>`); } }
+  // the Duelist at the right, the Oracle at the left: both sitting up to the table
+  const w0 = [724, 462], D = U.fit(C, 'duelist', { torso: 8, head: 8 }, { at: [886, 524], scale: 1.12, mirror: true, hide: ['rapier', 'dagger', 'hand_n'] }, { n: w0, f: [800, 520] }); K.lit(C, () => D.draw(), { dx: 5, dy: 5, rim: lit, solid: 1 });
+  const tip = [664, 464], o = { at: [372, 520], scale: 1.16, torso: 14, head: 8, lit: { dx: -5, dy: 5, rim: lit } }, R = Q.seer(C, o, { n: { to: tip, hand: 'point', k: 0.44, abs: 36, e: [474, 414] }, f: { to: [500, 520], hand: 'flat', dir: [0, 1] } });
+  // the table: round, a fringed cloth over it
+  const cy = 520; body(C, S([[70, cy + 20], [150, cy - 30], [340, cy - 62], [566, cy - 72], [800, cy - 62], [990, cy - 30], [1068, cy + 20], [1090, 660], [50, 660]], 0.7), { col: '#6a2430', dark: '#1e060c', lite: '#ffb080', w: 6, r: 16, sh: [0, 10], inside: () => { C.raw(`<ellipse cx="566" cy="${cy + 20}" rx="478" ry="84" fill="#8c3440"/><ellipse cx="566" cy="${cy + 20}" rx="440" ry="74" fill="none" stroke="#e0b050" stroke-width="5"/><ellipse cx="566" cy="${cy + 20}" rx="420" ry="69" fill="none" stroke="#e0b050" stroke-width="2"/>`); for (let i = 0; i < 26; i++) { const t = i / 26 * 6.2832, x = 566 + Math.cos(t) * 460, y = cy + 20 + Math.sin(t) * 79; C.raw(`<circle cx="${f(x)}" cy="${f(y)}" r="4" fill="#e8c070"/>`); } C.raw(`<ellipse cx="566" cy="${cy}" rx="300" ry="44" fill="#ffc878" opacity="0.45" ${SOFT}/>`); } });
+  // his forearm and hand on the cloth: the hand comes out of the cuff
+  C.raw(`<ellipse cx="640" cy="500" rx="130" ry="13" fill="#1e060c" opacity="0.65" ${SOFT}/>`); const kh = 0.7, sq = 0.78, ah = 178, wx = w0[0] + 16, wy = w0[1] + 4, P = (x, y) => { const t = ah * U.D2, X = x * kh, Y = y * kh * sq; return [wx + Math.cos(t) * X - Math.sin(t) * Y, wy + Math.sin(t) * X + Math.cos(t) * Y]; };
+  C.g(`translate(${wx},${wy}) rotate(${ah}) scale(1,${sq})`, C2 => A3.gloveHand(C2, [0, 0], 0, kh, { sk: '#d8a880', side: 1, fg: Q.HANDS.open, palm: true }).draw());
+  // the life line: round the ball of the thumb, bright where her finger has been, and running on over his wrist
+  { const L1 = [P(132, 22), P(108, 2), P(76, -4), P(44, 6), P(14, 10)], d = S(L1, 0.8, false); for (const [w, c2, o2] of [[34, '#ff9820', 0.6], [15, '#ffb838', 0.85]]) C.raw(`<path d="${d}" fill="none" stroke="${c2}" stroke-width="${w}" stroke-linecap="round" opacity="${o2}" ${SOFT}/>`); C.raw(`<path d="${d}" fill="none" stroke="#a84c08" stroke-width="9.5" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff4b8" stroke-width="6" stroke-linecap="round"/>`); PV.halo(C, L1[2], 120, 0.7, '#ffc860'); }
+  K.lit(C, () => D.top(['forearm_n']), { dx: 5, dy: 5, rim: lit });
+  Q.goldDust(C, [P(100, -4), [650, 420], [668, 380], [650, 340]], [6, 14, 18, 8], 70, { seed: 5 });
+  // his glove, thrown down; three knucklebones and a spent candle on her side
+  C.raw(`<ellipse cx="872" cy="566" rx="84" ry="9" fill="#1e060c" opacity="0.6" ${SOFT}/>`); C.g('translate(944,552) rotate(172) scale(1,0.62)', C2 => A3.gloveHand(C2, [0, 0], 0, 0.6, { sk: '#5c3a28', side: -1, fg: Q.HANDS.flat }).draw()); body(C, S([[936, 530], [990, 524], [1002, 548], [994, 574], [938, 570]], 0.5), { col: '#6c4630', dark: '#1c0e08', lite: lit, w: 4, r: 6 });
+  for (const [x, y, L, a] of [[330, 566, 34, [20, 10, 30]], [382, 580, 36, [-30, 20, -20]], [356, 548, 30, [50, 0, 60]]]) { C.raw(`<ellipse cx="${x + 3}" cy="${y + 11}" rx="${L * 0.6}" ry="5" fill="#1e060c" opacity="0.6" ${SOFT}/>`); Q.bone3(C, [x, y], L, a, { seed: x, light: [0.4, -0.8, 0.4], ink: 2.6, tones: ['#2c1c10', '#6c5838', '#a89468', '#d8c8a0', '#fff4d8'] }); }
+  // her, down to the table's edge, her near arm out over it, one finger on the line
+  C.def('<clipPath id="ftl"><path d="M0,0H780V476L640,476L560,474Q500,476 462,462L400,461Q240,476 150,494L60,540H0Z"/></clipPath>'); C.raw(`<ellipse cx="520" cy="478" rx="120" ry="10" fill="#1e060c" opacity="0.5" ${SOFT}/>`); C.raw('<g clip-path="url(#ftl)">'); R.draw({ mid: () => path(C, 'M440,430H505V480H440Z', '#1c151e') }); C.raw('</g>');
+  return C.svg();
 };

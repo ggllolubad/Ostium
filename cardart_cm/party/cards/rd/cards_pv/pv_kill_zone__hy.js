@@ -24,22 +24,20 @@ module.exports = () => {
   // ---- the one already down, face to the flags, a bolt standing out of it; bolts that missed
   const spent = (p, L, a, w) => Q6.planted(C, p, a, { L, w, k: w / 8, lit: '#b89c64' });
   { const p = GP(36, 0.86), rim = '#d89a5c', r2 = A.rng11(4), Z = z => z.map(v => [p[0] + v[0], p[1] + v[1]]), line = (z, w, o) => { const e = K.smooth(Z(z), false); C.raw(`<path d="${e}" stroke="#000" stroke-width="${w}" fill="none" opacity="0.8"/><path d="${e}" stroke="${rim}" stroke-width="1.8" fill="none" opacity="${o}" transform="translate(-1,-4)"/>`); };
-    // face down in the grass, seen from a little above: its cloak spread and sunk in the middle, nothing straight under it
-    C.raw(`<ellipse cx="${f(p[0] + 14)}" cy="${f(p[1] - 2)}" rx="168" ry="40" fill="#0c0a07" opacity="0.85" filter="url(#soft)"/><path d="${K.smooth(Z([[-22, 18], [10, 30], [56, 28], [74, 18], [40, 10], [-10, 10]]), true, 0.8)}" fill="#4e0d09" opacity="0.92"/><path d="M${f(p[0] + 4)},${f(p[1] + 25)}q24,5 44,-1" stroke="#c0503c" stroke-width="2" fill="none" opacity="0.6"/>`);
-    A.sleeve(C, Z([[64, -36]])[0], Z([[112, -50]])[0], Z([[150, -30]])[0], 0.42, { col: '#0d0908', rim, op: 0.7, hand: 'open', drop: 0 });
-    C.raw(`<path d="${K.smooth(Z([[-122, 6], [-108, -20], [-66, -34], [-30, -46], [8, -50], [46, -48], [76, -36], [84, -14], [74, 6], [40, 14], [20, 22], [-18, 15], [-44, 23], [-78, 13], [-100, 18]]), true, 0.8)}" fill="#0d0908" stroke="${rim}" stroke-width="3" stroke-opacity="0.8"/>`);
-    for (const z of [[[58, -40], [6, -28], [-62, -20], [-108, -6]], [[66, -22], [10, -10], [-50, -2], [-90, 10]], [[60, -4], [22, 6], [-10, 12]]]) line(z, 6, 0.45);
-    // the hood, on its side, its opening turned down into the ground; the near arm folded under
-    C.raw(`<path d="${K.smooth(Z([[70, -34], [90, -46], [120, -44], [146, -28], [142, -10], [122, 4], [94, 8], [72, -4]]), true, 0.85)}" fill="#0d0908" stroke="${rim}" stroke-width="3" stroke-opacity="0.8"/>`); line([[82, -36], [100, -22], [104, 2]], 5, 0.4); line([[104, -40], [120, -24], [120, 0]], 5, 0.35);
-    S.shot(C, Z([[2, -22]])[0], [0.42, 0.907], { L: 106, out: 82, w: 9, k: 0.7, runs: [[2, 26, 3]], vane: '#efe2bd', head: 'iron', seed: 8 });
+    // it lies on its side, face to us: boots, hem, shoulders, one arm thrown out along the ground, the hood fallen sideways with the dead eyes in it
+    C.raw(`<ellipse cx="${f(p[0] - 6)}" cy="${f(p[1] + 14)}" rx="178" ry="26" fill="#0c0a07" opacity="0.85" filter="url(#soft)"/><path d="${K.smooth(Z([[-30, 22], [10, 34], [60, 32], [78, 22], [40, 14], [-10, 14]]), true, 0.8)}" fill="#4e0d09" opacity="0.92"/>`); void line;
+    const q0 = Z([[-104, -14], [-150, -4], [-172, 4]]), q1 = Z([[-100, 4], [-138, 12], [-166, 18]]); V.foeLeg(C, ...q0, -70, 0.5, { rim }); V.foeLeg(C, ...q1, -40, 0.5, { rim });
+    const DF = { spine: Z([[-122, -2], [-60, -8], [4, -12], [54, -12], [78, -8]]), k: 0.5, face: 1, head: 20, L: [p[0] - 60, p[1] - 300], lit: rim, col0: '#0d0908', eyes: 'shut', w: [70, 88, 92, 82, 44], seed: 11, glow: 0.14, rimW: 2.6, shadow: false }; A.sleeve(C, Z([[58, -20]])[0], Z([[112, -46]])[0], Z([[156, -34]])[0], 0.5, { col: '#0d0908', rim, op: 0.8, hand: 'open', drop: 0 }); A.cloak(C, DF); C.raw('<path d="M666,391q5,4 10,0M685,396q5,4 9,-1" stroke="#b8a878" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.8"/>');
+    
+    S.shot(C, Z([[2, -22]])[0], [0.3, 0.954], { L: 106, out: 78, w: 9, k: 0.7, runs: [[2, 26, 3]], vane: '#efe2bd', head: 'iron', seed: 8 });
     // grass standing in front of it all along
     G.soft(C, p[0] + 6, p[1] + 20, 128, 9, 0.8, '#0c0a07'); for (let i = 0; i < 30; i++) { const x = p[0] - 150 + r2() * 310, y = p[1] + 12 + r2() * r2() * 54, k = 0.7 + r2() * 0.7; let d = ''; for (let q = -2; q <= 2; q++) d += `M${f(x + q * 2)},${f(y)}q${f(q * 1.6)},-7 ${f(q * 3 + (r2() - 0.5) * 5)},${f((-9 - r2() * 11) * k)}`; C.raw(`<path d="${d}" stroke="${r2() < 0.62 ? '#17130d' : '#7c6a44'}" stroke-width="1.7" fill="none" stroke-linecap="round" opacity="0.75"/>`); } }
-  spent(GP(-60, 1.2), 78, 1.05, 7); spent(GP(150, 0.5), 108, 1.2, 9);
+  spent(GP(-84, 0.6), 84, 1.05, 7.6); spent(GP(130, 0.33), 104, 1.2, 9);
   // ---- the foe: over the line with one foot, thrown up by the bolt
   const m0 = [410, 246], tg0 = [890, 336], ul = Math.hypot(tg0[0] - m0[0], tg0[1] - m0[1]), u = [(tg0[0] - m0[0]) / ul, (tg0[1] - m0[1]) / ul], P1 = a => [m0[0] + u[0] * a, m0[1] + u[1] * a];
-  const F = { spine: [[868, 570], [850, 462], [868, 348], [918, 262], [908, 200]].map(q => [868 + (q[0] - 868) * 0.84, 568 + (q[1] - 568) * 0.84]), k: 0.71, face: -1, head: 14, L: [640, 280], lit: '#ffc080', seed: 15, eyes: 'wide', glow: 0.15, col0: '#080605', wind: 0.14, far: { el: [821, 279], wr: [781, 217], hand: 'open', flip: true }, near: { el: [947, 435], wr: [890, 380], hand: 'fist' } }, M = A.cloakAt(C, F), t = A.crossings(M.outline, m0, u)[0], en = P1(t + 24), L = 168;
+  const F = { spine: [[868, 570], [850, 462], [868, 348], [918, 262], [908, 200]].map(q => [868 + (q[0] - 868) * 0.84, 568 + (q[1] - 568) * 0.84]), k: 0.71, face: -1, head: 14, L: [640, 280], lit: '#ffc080', seed: 15, eyes: 'wide', glow: 0.15, col0: '#080605', wind: 0.14, far: { el: [821, 279], wr: [781, 217], hand: 'open', flip: true } }, M = A.cloakAt(C, F), t = A.crossings(M.outline, m0, u)[0], en = P1(t + 24), L = 168;
   A.streak(C, P1(150), P1(t - 80), 15, { lines: 4 }); A.cloak(C, F);
-  S.shot(C, P1(t + 24), u, { L, out: 104, w: 13, runs: [[2, 74, 3.4]], seed: 5 });
+  S.shot(C, P1(t + 24), u, { L, out: 104, w: 13, runs: [[2, 40, 3.4]], seed: 5 }); { const w = P1(t + 24), c = { col: '#080605', rim: '#ffc080', op: 0.9, drop: 0, hand: 'open' }; A.sleeve(C, [918, 356], [962, 440], [w[0] + 40, w[1] + 46], 0.72, c); S.trickle(C, [w[0] + 8, w[1] + 22], 54, 2.6, 4); S.trickle(C, [w[0] + 22, w[1] + 34], 66, 2.4, 9); }
   stake(GP(X1, Z0 + 0.02), 1.15, 6); stake(GP(X0, Z0 + 0.02), 1.15, 8);
   // ---- him, outside the lane: the bow stood nose-down before him in the far fist, the lever coming down to the string
   { const s2 = 0.78, at = [158, 366], X = G.bow(C, { butt: [292, 312], dir: [0.03, 1] }, { s: 0.78, cant: 56, draw: 0.35, span: 1.18, stirrup: 0 }), t2 = X.tread(0, 0.6), h = [372, 272]; for (const [x, w] of [[t2[0], 80], [92, 60]]) G.soft(C, x, 584, w, 9, 0.7);

@@ -19,13 +19,14 @@ module.exports = () => {
   for (const [x, y, n, s] of [[560, 552, 60, 2], [500, 570, 40, 5]]) { const r2 = rng(s + 7); for (let i = 0; i < n; i++) { const a = -Math.PI * (0.12 + 0.76 * r2()), l = 14 + r2() * r2() * 90; C.raw(`<circle cx="${f(x + Math.cos(a) * l)}" cy="${f(y + Math.sin(a) * l * 0.7)}" r="${f(1.2 + r2() * 2.2)}" fill="${i % 3 ? '#ffe8b8' : '#8c6838'}"/>`); } }
   // the foe: struck in the breast, off its feet
   V.under(C, 330, 566, 150, 12, 0.5); const Lm = { rim: '#d8b478' }; B.foeLeg(C, Lm, [410, 470], [470, 506], [520, 540], -34, 0.84); B.foeLeg(C, Lm, [360, 490], [410, 530], [448, 566], -30, 0.88);
-  const M = Y.foe(C, [[398, 532], [354, 462], [312, 384], [262, 306], [214, 262]], 0.94, 1, { pre: m => V.dent(C, c, R, m, [160, 250], 4), L: [470, 200], lit, eyes: 'wide', seed: 6, head: -6, rimW: 4.2, glow: 0.4, shadow: false });
+  const M = Y.foe(C, [[398, 532], [354, 462], [312, 384], [262, 306], [214, 262]], 0.94, 1, { pre: m => V.dent(C, c, R, m, [160, 250], 0), L: [470, 200], lit, eyes: 'wide', seed: 6, head: -6, rimW: 4.2, glow: 0.4, shadow: false });
   M.sword([222, 338], [152, 408], [92, 416], 104, 158, 9);
   // rod and ball, and the way it came
   { const q = []; for (let i = 0; i <= 12; i++) q.push(sw(0.42 - 0.42 * i / 12)); for (const [o, w, op] of [[0, 78, 0.34], [-52, 15, 0.6], [-12, 9, 0.5], [40, 13, 0.6]]) C.raw(`<path d="${A.ribD(q.map(p => [p[0] + up[0] * o, p[1] + up[1] * o]), [0.5, w * 0.35, w * 0.8, w], 40, 0, 3)}" fill="#fff0c0" opacity="${op}" ${o ? '' : SOFT}/>`); }
   const rod = [c[0] + up[0] * R * 1.3, c[1] + up[1] * R * 1.3]; PV.fbar(C, [rod, L2(rod, piv, 0.3), L2(rod, piv, 0.6)], [8, 8, 8], { pal: { base: '#8c7448', dark: '#2c1c0c', lite: '#e8cc8c', edge: '#fff4d0' }, t: 3 });
   M.arm([266, 326], [318, 236], [384, 176], 'open');
   // torn cloth dragged in round the blow, then the ball
+  path(C, PL([[312, 296], [326, 272], [352, 243], [396, 265], [410, 300], [372, 350], [330, 330]]), M.col); line(C, [[352, 243], [372, 256], [395, 264]], 3.4, '#d8b478', 0.8);
   V.brassBob(C, c, R, up, { lit: '#fff2c4', point: false });
   // her
   V.under(C, 960, 604, 130, 11); const R0 = Q.seer(C, { at: [956, 338], scale: 0.88, mirror: true, torso: 6, head: 4, lit: { dx: 5, dy: 3, rim: lit } }, { n: { to: [770, 326], hand: 'open', a: -8 }, f: { to: [806, 246], hand: 'open', a: -6, dir: [0.4, 1] } }); R0.draw();

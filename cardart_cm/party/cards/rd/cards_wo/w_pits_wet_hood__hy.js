@@ -19,5 +19,5 @@ module.exports = () => { const C = hy.card('w_pits_wet_hood', { land: [430, 220]
   for (const [u, l, w] of [[0.6, 66, 4.6], [0.7, 30, 3.6], [0.82, 40, 4]]) G.dripRun(C, at(hem, u), l, w);
   // the hem between his fists is rolled over his fingers; past each fist a corner hangs loose
   G.clothRoll(C, [[428, 304], [450, 312], [474, 322], [498, 336], [520, 346]], [6, 10, 11, 10, 6], null, { col: '#7a6a52', dark: '#1c150d', lite: '#c0b090' });
-  G.looseCorner(C, [436, 284], 0.86); P.over(['fist_f', 'arm_n']); G.looseCorner(C, [522, 322], 0.92); P.over(['fist_n']);
+  P.over(['fist_f', 'arm_n']); P.over(['fist_n']);
   return C.svg(); };

@@ -29,5 +29,5 @@ module.exports = () => {
   // sores that catch the light on the first one
   Z.blackDeath(C, [rb(M1)], [], [[500, 616, 15, -1.4], [590, 612, 13, -1.8], [548, 612, 11, -1.5], [470, 470, 11, -0.6], [604, 440, 11, -2.5], [500, 330, 10, -0.7], [530, 380, 10, 1.2]], { seed: 13 });
   // him
-  let R; const g = [394, 318]; R = Z.al(C, { torso: 0, head: 4, thigh_f: -8, shin_f: 6, thigh_n: 6, shin_n: 2 }, { foot: [252, 600], scale: 0.86, lit: { dx: -6, dy: 4, rim: lit } }, { f: { to: g, hand: 'fist', grip: 180, front: true, held: X => Z.boxLantern(X, [g[0], g[1] - 4], 0.92, { glow: 0 }) }, n: {}, last: X => Z.beakMask(X, R) });
-  PV.halo(C, [g[0], g[1] + 92], 250, 0.7, '#ffc460'); R.put(); PV.halo(C, [g[0], g[1] + 94], 60, 0.6, '#ffe0a0'); return C.svg(); };
+  let R; const g = [394, 318]; R = Z.al(C, { torso: 0, head: 4, thigh_f: -8, shin_f: 6, thigh_n: 6, shin_n: 2 }, { foot: [252, 600], scale: 0.86, lit: { dx: -6, dy: 4, rim: lit } }, { f: { to: g, hand: 'fist', grip: 180, front: true, held: X => Z.boxLantern(X, [g[0], g[1] - 4], 0.92, { glow: 0, part: 'handle' }) }, n: {}, last: X => Z.beakMask(X, R) });
+  PV.halo(C, [g[0], g[1] + 92], 250, 0.7, '#ffc460'); R.put(); Z.boxLantern(C, [g[0], g[1] - 4], 0.92, { glow: 0, part: 'body' }); PV.halo(C, [g[0], g[1] + 94], 60, 0.6, '#ffe0a0'); return C.svg(); };

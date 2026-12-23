@@ -1,33 +1,17 @@
 'use strict';
-// Cleansing Rain (repair 2026-12-21). Night, a street of dark houses. The Vessel is alight, bent over, both hands up before him, fire
-// down his back -> from behind he upends his holy-water flask over him, arm at full stretch -> the water comes down in one broad sheet
-// and breaks over head and shoulders -> and where it has run the fire is out, going up in steam; only the hem still burns.
-// 3D: he stands a step behind the Vessel, at the right, facing left; the flask is straight above the Vessel's shoulders.
-// Layers: street -> steam behind -> fire at the back -> Vessel -> fire at the hem -> him -> water -> splash, steam -> flask, near fist.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
+// Cleansing Rain (redrawn 2026-12-23: the Vessel whole, both his arms, robe and feet). Night, a street of dark houses. The Vessel's robe has caught fire; he is bent over it, hands up before him -> from behind the hunter upends his holy-water flask over him at arm's length -> the water comes down on head and shoulders and runs down his back, and where it has run the fire is out and going up in steam; only the hem still burns.
+// 3D: the hunter stands a step behind the Vessel, at the right, facing left. Layers: street -> steam -> fire behind -> Vessel -> fire at the hem -> him -> flask, water -> fist.
+const K = require('../r2kit'), A = require('../parts_pv'), X1 = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), S = require('../parts_pvs'), G = S.G, V = require('../parts_pv5'), Q6 = require('../parts_pv6'), PR = require('../parts_pvr'), U = require('../parts_du2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_cleansing_rain', { land: [470, 260] }), s = 0.86, r = A.rng11(7), o = { at: [724, 392], scale: s, rot: 0, free: true, mirror: true, bow: 'loosed', skip: [A.RUN.pavise, A.RUN.guige], hide: ['crossbow'] }, base = { torso: 10, head: 8, thigh_f: -20, shin_f: 10, thigh_n: 14 };
-  A.village(C, { seed: 5, gap: [380, 610] });
-  const V = hy.heroProbe(C, 'vessel', A.vesselPose(28, 18), { at: [378, 484], scale: 0.74, hide: ['sleeve_n', 'sleeve_f'], mirror: true }), vh = V.J('head'), vt = V.J('torso'), vb = V.bbox('skirt'), sh = [vh[0] + 58, vh[1] + 10];
-  A.halo(C, [470, 480], 330, 0.8, '#ff9038'); C.raw(`<ellipse cx="450" cy="600" rx="170" ry="16" fill="#ff9a48" opacity="0.3" filter="url(#soft)"/>`);
-  // steam only where the water has reached the flames: soft, behind him, off the fire at his back
-  A.steamJet(C, [[540, 500], [556, 430], [534, 350], [560, 262], [540, 170]], 26, 54, { seed: 5, op: 0.36 });
-  const fl = (l, sd) => A.flames(C, l.map((q, i) => ({ b: [q[0], q[1]], a: -90 + (q[4] || 0) + (r() - 0.5) * 14, L: q[2], w: q[3], s: 6 + r() * 6, ph: sd + i })), { glow: 0.7 });
-  A.blaze(C, [436, 600], 236, 170, 13, { seed: 8, lean: 10 });
-  V.draw();
-  fl([[368, 606, 74, 40, -12], [388, 612, 112, 50, -4], [470, 612, 84, 40, 6], [496, 606, 140, 54, 10], [512, 602, 84, 34, 18]], 11);
-  // what the fire has done where it is out: scorch on the back
-  for (const [x, y, a, b] of [[sh[0] + 26, sh[1] + 86, 22, 40], [sh[0] - 14, sh[1] + 130, 16, 26]]) C.raw(`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${a}" ry="${b}" fill="#140b06" opacity="0.55" filter="url(#soft)"/>`);
-  const g = [sh[0] + 74, sh[1] - 204], Qn = A.reach(C, base, 'f', g, Object.assign({ bend: [-150, 0] }, o)), R = A.hero(C, Qn.pose, o), hn = R.fist('f'); A.log('pv_cleansing_rain', `f ${Qn.d.toFixed(1)} hf ${hn.map(Math.round)} vh ${vh.map(Math.round)}`);
-  R.put();
-  const m = A.waterFlask(C, hn, [-0.42, 0.91], 0.98);
-  // down his back: a few thin runs
-  A.wetRuns(C, [sh[0], sh[1] + 2], [[-34, 100, 3], [-14, 180, 4], [8, 140, 3.2], [26, 200, 3.6]], 6);
-  const ld = [sh[0] - 14, sh[1] - 2]; A.pourSheet(C, m, ld, 108, { seed: 9, ropes: 8, tear: 0.6, sag: -16, op: 1.2 });
-  // where it breaks: a low ragged crown of drops off his shoulder and the back of his head, a wet light along them
-  C.raw(`<path d="M${f(ld[0] - 46)},${f(ld[1] + 4)}Q${f(ld[0] - 8)},${f(ld[1] - 14)} ${f(ld[0] + 40)},${f(ld[1] + 14)}" stroke="#dff2ff" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.5" filter="url(#soft)"/>`);
-  for (let i = 0; i < 22; i++) { const a = -Math.PI * (0.04 + 0.92 * r()), d = 34 + r() * 74, p = [ld[0] + Math.cos(a) * d * 1.05, ld[1] + Math.sin(a) * d * 0.55 + d * 0.1]; if (p[0] < vh[0] + 26) continue; A.bead(C, p, 2.2 + r() * 4, [Math.cos(a), Math.sin(a)], { long: 1.5 }); }
-  A.steamJet(C, [[sh[0] + 70, 566], [sh[0] + 92, 500], [sh[0] + 74, 420], [sh[0] + 100, 340]], 20, 40, { seed: 9, op: 0.3 }); A.steamJet(C, [[sh[0] - 86, 580], [sh[0] - 112, 520], [sh[0] - 104, 450], [sh[0] - 140, 380]], 18, 34, { seed: 12, op: 0.26 });
-  A.figDraw(C, R, Qn.pose, { hide: ['crossbow'], skip: o.skip, bow: 'loosed', only: ['hand_f'], filter: null });
+  const C = hy.card('pv_cleansing_rain', { land: [470, 260] }), s = 0.86, r = A.rng11(7), VS = require('../parts_vs2'), lit = '#ffc890'; A.village(C, { seed: 5, gap: [380, 610] });
+  A.halo(C, [430, 500], 330, 0.8, '#ff9038'); C.raw('<ellipse cx="400" cy="600" rx="170" ry="14" fill="#000" opacity="0.6" filter="url(#soft)"/>');
+  A.steamJet(C, [[500, 500], [520, 430], [500, 350], [530, 262], [508, 170]], 24, 50, { seed: 5, op: 0.34 });
+  S.blaze(C, [290, 604], [520, 604], 196, { n: 5, seed: 8, lean: 0.1, glow: 0.4 });
+  const o = { at: [392, 398], scale: 0.74, mirror: true, lit: { dx: 5, dy: 4, rim: lit } }, W = VS.monk(C, { torso: 26, head: 14 }, o, { f: { to: [262, 268], open: true, curl: 0.3, spread: 0.5, bend: -1, wrist: 30 }, n: { to: [286, 326], open: true, curl: 0.3, spread: 0.4, bend: -1, wrist: 20 } }); W.draw(); const hd = W.J ? W.J('head') : [300, 230]; A.log('pv_cleansing_rain', JSON.stringify([hd, Object.keys(W)]));
+  for (const [x, W2, H, sd] of [[352, 70, 92, 3], [430, 84, 118, 6], [476, 50, 70, 9]]) S.onFire(C, [x, 590], W2, H, { n: 2, seed: sd, char: false });
+  const g = [560, 96], m0 = [538, 150], him = x => G.man(C, { torso: 8, head: 8, thigh_f: -20, shin_f: 10, thigh_n: 14 }, { at: [764, 392], scale: s, mirror: true, lit: { dx: 5, dy: 4, rim: '#c8d8e8' }, ...x }, { f: { to: g, hand: 'fist', grip: 118 }, n: { to: [724, 372], hand: 'fist', grip: 170 } }).put(); G.soft(C, 760, 600, 150, 12, 0.7); him({});
+  const u = [-0.42, 0.91], m = A.waterFlask(C, g, u, 0.98); PR.gloveFist(C, g, 115 + 180, 1.16, { fa: 30 }); void m0;
+  const ld = [430, 296]; A.wetRuns(C, [ld[0] + 10, ld[1] + 4], [[-34, 110, 3.4], [-14, 180, 4.4], [8, 150, 3.6], [26, 210, 4]], 6); A.pourSheet(C, m, ld, 120, { seed: 9, ropes: 9, tear: 0.6, sag: -14, op: 1.2 });
+  for (let i = 0; i < 26; i++) { const a = -Math.PI * (0.04 + 0.92 * r()), d = 34 + r() * 74; A.bead(C, [ld[0] + Math.cos(a) * d * 1.05, ld[1] + Math.sin(a) * d * 0.5 + d * 0.1], 2.2 + r() * 4, [Math.cos(a), Math.sin(a)], { long: 1.5 }); }
   return C.svg();
 };

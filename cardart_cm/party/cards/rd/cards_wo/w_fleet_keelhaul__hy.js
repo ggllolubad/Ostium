@@ -4,9 +4,10 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), Q = require('../parts_or4'), A5 = require('../parts_al5'), V = require('../parts_pv5'), H = require('../parts_wo2'), A = require('../parts_al'), G = require('../parts_wo1'), I = require('../parts_wo3'), { hy } = K;
 module.exports = () => { const C = hy.card('w_fleet_keelhaul', { land: [560, 470], course: 'water' }), y = 252, lit = '#a8e4fa';
   I.underSea(C, y, { ice: [[1016, 1160, 46]], ship: false });
-  const R = Q.seer(C, { at: [600, 226], scale: 0.62, torso: 30, head: 4, lit: { dx: 5, dy: 4, rim: '#e8faff' } }, { n: { to: [752, 214], hand: 'flat', a: 24 }, f: { to: [690, 200], hand: 'fist', a: 0 } }); R.draw();
-  I.hullBelow(C, { y, yr: 152, yk: 396 });
-  R.wrap(() => { R.arm('n'); });
+  const R = Q.seer(C, { at: [556, 196], scale: 0.8, torso: 48, head: -4, lit: { dx: 5, dy: 4, rim: '#e8faff' } }, { n: { to: [758, 214], hand: 'flat', a: 18 }, f: { to: [812, 202], hand: 'flat', a: 14, front: 1 } }); R.draw();
+  I.hullBelow(C, { y, yr: 152, yk: 396, noPort: [640, 846] });
+  // over the rail: only what hangs outside it, both her arms, the body above it stays as drawn
+  { C.def('<filter id="wck" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="m"/><feFlood flood-color="#0c0709"/><feComposite in2="m" operator="in" result="k"/><feMerge><feMergeNode in="k"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'); const raw = C.raw, buf = []; C.raw = t => { buf.push(t); return C; }; R.wrap(() => { R.arm('f'); R.hand('f'); R.arm('n'); R.hand('n'); }); C.raw = raw; G.clip(C, 'M560,126H900V300H560Z', () => C.raw(buf.join('').replace(/url\(#fig[^)]*\)/g, 'url(#wck)'))); }
   // the water she has set moving: down the ship's side and back under the keel
   const run = (q, w, op, sd) => { C.raw(I.P0(A.ribD(q, [0.5, w, w * 0.7, w, 0.4], 50, 0.35, sd), '#b4e8fc', `stroke="#1c6484" stroke-width="1.6" opacity="${op}"`)); };
   run([[764, 252], [838, 300], [852, 372], [800, 436], [690, 452]], 30, 0.3, 3);

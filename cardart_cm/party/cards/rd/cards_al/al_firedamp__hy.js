@@ -5,7 +5,8 @@ const K = require('../r2kit'), A = require('../parts_al'), A2 = require('../part
 module.exports = () => {
   const B = [560, 300], C = hy.card('al_firedamp', { land: B }), lit = '#c8f488', r = Z.rng(5), GF = { cols: ['#1c5a18', '#49a82c', '#b2ee5c', '#fbffdc'] }, T = (x, y, a, l, w, b, s) => A2.tongue([x, y], a, l, w, b, s);
   const D = Z.coalDrift(C, { L: [B[0] - 40, 190], col: '#a4dc58', R: 760 }), roof = D.roof;
-  G1.pitSet(C, 60, 500, 476, 92, 26, { L: [520, 160], k: 0.8, seed: 4 });
+  // one whole pit prop, clear of everybody: foot on the floor, its head out of the frame
+  { const WD = { col: '#6e5436', dark: '#1a120a', lite: '#cfe08c', w: 4, lx: -1 }; Z.shade(C, 1086, 494, 40, 8, 0.7); A.tube(C, [[1086, 492], [1085, 290], [1082, -14]], 30, 27, WD); for (const y of [170, 300, 410]) Z.line(C, [[1078, y], [1080, y + 34], [1077, y + 60]], 2, '#1a120a', 0.6); }
   PV.halo(C, [B[0] - 60, 150], 420, 0.55, '#8ad040');
   const FO = { L: [B[0], 170], lit, glow: 0.3, eyes: 'wide', rimW: 3.6 };
   Z.foe(C, [90, 566], 366, { ...FO, k: 0.55, face: 1, bend: [-20, -14, -6, -4, -6], head: -6, seed: 9, back: { sh: [64, 292], el: [30, 322], wr: [26, 392], a: 84, kind: 'cleaver', side: 1 }, armN: [[144, 330], [162, 264], { hand: 'open' }] });

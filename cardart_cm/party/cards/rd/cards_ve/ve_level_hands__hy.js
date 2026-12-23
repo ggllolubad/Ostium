@@ -6,7 +6,7 @@ module.exports = () => { const C = hy.card('ve_level_hands', { land: [560, 200] 
   const p = [508, 112], yb = 496, w = 158, L1 = t => [p[0] - w * t, p[1] + (yb - p[1]) * t];
   const R = M.monk(C, { torso: 8, head: 10 }, { at: [246, 486], scale: 1.08, lit: { dx: 7, rim: lit } }, { f: { to: L1(0.13), grip: 112, bend: 1, drop: 36, len: 1.1 }, n: { to: L1(0.66), grip: 112, bend: 1, drop: 34 } });
   V.bright(C, 1.12, () => R.draw()); D.rawWall(C, 452, 528);
-  D.masonLevel(C, p, yb, w, {}); D.masonLevel(C, p, yb, w, { part: 'line' });
-  V.bright(C, 1.12, () => { R.top('f', ['hand']); R.top('n'); });
+  D.masonLevel(C, p, yb, w, {}); D.masonLevel(C, p, yb, w, { part: 'line', k: 1.25 });
+  V.bright(C, 1.12, () => { R.top('f', ['hand']); R.top('n', ['hand']); });
   ['fire', 'water', 'frost', 'lightning', 'toxin'].forEach((c, i) => D.courseDrop(C, [738 + i * 82, 494], 31, c, { seed: i + 3 }));
   return C.svg(); };

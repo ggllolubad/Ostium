@@ -21,3 +21,8 @@
 19. Foe's axe: `Q.foeAxe(C, M, sh, el, wr, k, angle, l, { W, sd, back, rim })`: thick haft, sd = side of the edge: toward the enemy, blade clear of its own robe. M.axe / backAxe have a wand for a haft. Hanging cleaver: grip 38 px up from the blade so neck and collar show.
 20. A ring of keys: ring over the fist, then R.over('f', ['index']) through it. A small thing thrown at us: hand and thing close to the lens together, the thing no longer than the palm is wide.
 21. The pale film round a steelCleaver is its prop filter: draw it with the <g filter> stripped from C.raw (see or_void_lance).
+## Repairs, first ten (2026-12-23)
+22. Places, once each: mountain pass + shrine (bind), painted wagon (foretelling), dyke road + mills (accelerate), gatehouse passage (turned_glass), ship on a beach (painted_eye), `Q.lane(C, { hz, vx, hw, rows, mist, litW })` = a street in true perspective, V(x, h, z) in metres, change light and rows (stutter), hill barn door (bird_bone_ward).
+23. Things: `Q.gallop(C, p, k, { col, mane, gait: 0 | 1 })` = harnessed horse at full stretch, facing right, returns bit / trace / pad; T.noHalo(C, fn) = a steelCleaver without its pale film; in the cards: birdSkull, wingBone (bird_bone_ward), painted eye and hull (painted_eye).
+24. `abs` in an arm = the hand's own direction on the card (deg); a rod in the fist runs square to it. A thing in front of which she stands: draw it in `back`, not `mid`. An arm drawn alone with R.wrap gets a pale seam at the shoulder: draw the whole of her again inside a clip instead (foretelling).
+25. Figures on one level road have their heads on the eye line: feet at hz + 1.6 x (height in px) / 1.75, whatever their size, or far foes turn into dwarfs. Fingers under a band: hand first, band over it.

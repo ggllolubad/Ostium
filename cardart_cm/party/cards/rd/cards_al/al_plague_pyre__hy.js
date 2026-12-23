@@ -11,10 +11,10 @@ module.exports = () => {
   Z.dryWall(C, -20, 1140, x => 356 + 5 * Math.sin(x / 90), () => 430, { seed: 8, k: 0.8, hz: '#1c2638', cols: ['#6c7484', '#5a6272', '#7c8494', '#4e5666', '#666a78'], course: 22 }); C.raw(`<rect x="-10" y="418" width="1140" height="26" fill="#0a0e0c" opacity="0.6" ${Z.blur(C, 7)}/>`);
   PV.halo(C, [470, 420], 420, 0.55, '#4a78e8'); PV.halo(C, [800, 330], 330, 0.4, '#7ca070');
   // the fumes: off each hood and shoulder, up and over toward the fire
-  const G = { body: '#7f9a34', shade: '#34460f', lite: '#dcec88', tear: 34, thin: 0.44, deep: 16, fx: 0.012, fy: 0.02 }, F = [[682, 550, 376], [846, 542, 368], [1000, 534, 360]], gas = (q, w, sd, o = {}) => A3.gasMass(C, [A.ribD(q, w, 40, 0.3, sd)], { ...G, seed: sd, ...o });
+  const G = { body: '#7f9a34', shade: '#34460f', lite: '#dcec88', tear: 34, thin: 0.44, deep: 16, fx: 0.012, fy: 0.02 }, F = [[682, 550, 376], [846, 542, 368], [994, 534, 360]], gas = (q, w, sd, o = {}) => A3.gasMass(C, [A.ribD(q, w, 40, 0.3, sd)], { ...G, seed: sd, ...o });
   gas([[1000, 270], [1010, 190], [980, 110], [930, 74], [850, 84], [790, 70]], [24, 44, 44, 34, 24, 6], 5); gas([[848, 280], [856, 200], [826, 130], [770, 96], [700, 112]], [24, 44, 42, 36, 14], 9); gas([[682, 290], [688, 210], [656, 146], [590, 130], [520, 170], [480, 250]], [24, 42, 42, 36, 26, 12], 14);
   const FO = { L: [470, 380], lit, glow: 0.26 };
-  Z.foe(C, F[2].slice(0, 2), F[2][2], { ...FO, k: 0.54, face: -1, bend: [0, 6, 14, 26, 34], head: -14, eyes: 'wide', seed: 5, back: { s: -0.7, el: [1078, 394], wr: [1074, 322], a: -80, kind: 'sword', L: 118 }, armN: [[976, 398], [944, 352], { hand: 'open', a: -20 }] });
+  Z.foe(C, F[2].slice(0, 2), F[2][2], { ...FO, k: 0.54, face: -1, bend: [0, 6, 14, 26, 34], head: -14, eyes: 'wide', seed: 5, back: { s: -0.7, el: [1074, 398], wr: [1082, 330], a: -76, kind: 'sword', L: 118 }, armN: [[980, 402], [964, 338], { hand: 'open', a: -14 }] });
   Z.foe(C, F[1].slice(0, 2), F[1][2], { ...FO, k: 0.54, face: -1, bend: [0, 0, -2, -4, -4], head: 2, eyes: 'wide', seed: 8, armF: [[790, 364], [768, 428], { hand: 'open', a: -14 }], back: { s: -0.7, el: [900, 392], wr: [906, 318], a: -84, kind: 'axe', L: 84, side: -1, W: 44 } });
   Z.foe(C, F[0].slice(0, 2), F[0][2], { ...FO, k: 0.54, face: -1, bend: [6, 4, 0, -4, -2], head: -12, eyes: 'wide', seed: 11, armF: [[622, 340], [600, 278], { hand: 'open', a: 0 }], armN: [[738, 352], [744, 272], { hand: 'open', a: -10, flip: true }] });
   // caught: the first all alight, the second along its edge, the third by a spark

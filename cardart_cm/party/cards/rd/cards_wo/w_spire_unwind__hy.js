@@ -16,5 +16,4 @@ module.exports = () => { const C = hy.card('w_spire_unwind', { land: [560, 240],
   const gU = key.g(1), gL = key.g(-1), up = gU[1] < gL[1] ? gU : gL, lo = gU[1] < gL[1] ? gL : gU;
   G.shade(C, 424, 596, 150, 13, 0.7, '#04050a');
   M4.man(C, { torso: 12, head: 2, thigh_f: -18, shin_f: 8, thigh_n: 16, shin_n: 6 }, { at: [442, 352], scale: s, fore: [1, 1.3], hide: ['flask'], lit: { dx: -5, dy: 4, rim: '#ffe0b0' } }, { n: { to: up, hand: 'fist', grip: -96 }, f: { to: lo, hand: 'fist', grip: -84, front: true }, both: () => key.put() }).put();
-  for (const [q, w] of [[[[604, 124], [650, 128], [668, 164]], 4], [[[622, 112], [676, 120], [694, 166]], 3], [[[566, 338], [530, 332], [518, 304]], 4]]) C.raw(D.P0(require('../parts_al').ribD(q, [0.5, w * 0.6, w, 0.6], 24, 0, 3), '#fff0c4', 'opacity="0.8"'));
   return C.svg(); };

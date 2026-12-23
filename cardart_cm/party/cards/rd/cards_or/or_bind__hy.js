@@ -1,31 +1,38 @@
 'use strict';
-// Bind (seen close). Chain: the Oracle holds her scroll in her far fist -> with her near fist she hauls the red thread
-// tight: it runs taut from the middle binding's knot (the traced band's lower end, under the roll) down to her
-// hand -> the other bindings already lie knotted round the roll (every Prime spent is another turn) ->
-// the wax seal on the thread's end swings with the pull.
-// Anchor: her far fist (rig, solved with the forearm upright so the roll lies square to it in the grip). The scroll is
-// placed FROM that fist; the thread starts on the traced lower end of the middle binding and ends inside her near fist.
-// Layers: scroll -> the Oracle (far fist over the roll) -> thread (in front of her far sleeve) and its loose end -> her
-// near fist again, over the thread it grips.
-const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), O = require('../parts_or'), { hy, f } = K;
+// Bind (OA, 2026-12-23). A mountain pass before sunrise, a candle in a wayside shrine. Her staff has cracked through -> she holds it by the lower half and winds red thread round and round the break -> she draws the last turn tight, and the split closes under it.
+// Anchor: the bound break. Layers: peaks, pass, shrine -> her far arm -> her -> staff, turns, thread -> near fist's fingers -> ball of thread.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A2 = require('../parts_al2'), U = require('../parts_du2'), Q = require('../parts_or4'), { hy, f } = K, { body, line, rng, PL, S, SOFT, clip, lg, rg, path, INK, mix, L2 } = Q.T;
 module.exports = () => {
-  const C = hy.card('or_bind', { land: [700, 300] }); P.inkDefs(C);
-  const id = 'or_bind', F = O.feats(id);
-  const o = { cls: 'oracle_fatebinder', at: [262, 560], scale: 1.72, hide: ['hourglass', 'quill', 'robe_front'] }, base = { torso: 3, head: 12, hand_f: 0, hand_n: 0 };
-  const off = (R, s, want) => Math.abs(((R.fa(s) - want + 540) % 360) - 180);   // how far a forearm is from the angle wanted
-  const bf = O.reach(C, base, 'f', [478, 296], o, { score: R => off(R, 'f', -74) * 1.5 });
-  const bn = O.reach(C, bf.pose, 'n', [372, 470], o);
-  const R = O.hero(C, bn.pose, o), ff = R.fist('f'), fn = R.fist('n'), ax = R.gripAxis('f'), dir = ax[0] > 0 ? ax : [-ax[0], -ax[1]];   // the roll's line: along the grip, square to the forearm, running away from her
-  const H = O.along(id, [96, 92], [930, 324], ff, Math.atan2(dir[1], dir[0]) * 180 / Math.PI, 480);
-  O.drawPin(C, H);
-  R.put();
-  // the thread: out of the middle binding's knot under the roll, taut down to her near fist, in front of her far sleeve
-  const bd = F.lines.band1.filter(q => q[1] < 306), t0 = H.at(bd[bd.length - 1]), hb = R.bbox('hand_n'), end = [fn[0] + 4, fn[1] - 2];
-  O.thread(C, [t0, end], 5.5);
-  S.knot(C, [t0[0] - 2, t0[1] - 2], 8, O.ang(t0, end), { col: '#a3221c', dark: '#4e0a0a' });
-  // the loose end past her fist, hanging by its own weight
-  const e = [hb[0] + 8, hb[3] - 8];
-  O.thread(C, [e, [e[0] - 6, e[1] + 22], [e[0] - 2, e[1] + 60], [e[0] - 10, e[1] + 110]], 5.5);
-  R.over(['hand_n']);
-  C._R = R; return C.svg();
+  const C = hy.card('or_bind', { land: [580, 290] }), r = rng(9), lit = '#ffd8a8';
+  A2.sky(C, 400, '#2c3c60', '#e8a890'); let st = ''; for (let i = 0; i < 40; i++) st += `<circle cx="${f(r() * 1120)}" cy="${f(r() * 150)}" r="${f(0.7 + r() * 1.3)}" fill="#fff" opacity="${f(0.3 + r() * 0.5)}"/>`; C.raw(st); PV.halo(C, [640, 340], 330, 0.8, '#ffc8a0');
+  const peak = (pts, c, sn, o) => { path(C, `${PL(pts).replace(/Z$/, '')}L1140,520L-20,520Z`, c, `stroke="${o}" stroke-width="3" stroke-linejoin="round"`); for (const [i, w] of sn) { const p = pts[i], a = L2(p, pts[i - 1], w), b = L2(p, pts[i + 1], w); path(C, PL([p, b, L2(b, [p[0], b[1]], 0.35), [p[0] + 10, (p[1] + b[1]) / 2 + 12], [p[0] - 6, b[1] - 4], L2(a, [p[0], a[1]], 0.4), a]), '#f0dce0', `stroke="${o}" stroke-width="2" stroke-linejoin="round"`); path(C, PL([p, b, L2(b, [p[0], b[1]], 0.35), [p[0] + 10, (p[1] + b[1]) / 2 + 12]]), '#b0a4c0', 'opacity="0.8"'); } };
+  peak([[-20, 250], [80, 170], [190, 260], [330, 120], [460, 262], [560, 220], [680, 300], [800, 190], [900, 90], [1030, 240], [1140, 180]], '#6c7090', [[1, 0.5], [3, 0.42], [7, 0.4], [8, 0.42]], '#3c4060');
+  peak([[-20, 360], [120, 300], [260, 380], [420, 330], [560, 400], [700, 380], [840, 330], [980, 390], [1140, 310]], '#4c5470', [], '#262c44');
+  // the pass: stony ground, a path running over it, boulders
+  path(C, S([[-20, 430], [260, 416], [540, 424], [820, 412], [1140, 430], [1140, 660], [-20, 660]], 0.7), lg(C, [[0, '#6c6878'], [0.4, '#565464'], [1, '#2c2c3a']], 0, 416, 0, 612), 'stroke="#1c1c2c" stroke-width="3"'); path(C, S([[556, 424], [612, 422], [650, 470], [640, 540], [760, 660], [440, 660], [520, 540], [580, 474]], 0.8), '#a89890', 'opacity="0.6"'); for (let i = 0; i < 130; i++) { const y = 432 + Math.pow(r(), 0.8) * 180, k = (y - 420) / 190, x = r() * 1130; C.raw(`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(3 + k * 13)}" ry="${f(1.6 + k * 6)}" fill="${['#8c8894', '#4c4a5a', '#a49ca4', '#3c3c4c'][i % 4]}" stroke="#1c1c2c" stroke-width="${f(0.8 + k * 1.2)}" opacity="0.8"/>`); }
+  // the shrine: a stone post with a gabled niche, a candle in it, snow on its cap
+  { const x = 950, y = 600; C.raw(`<ellipse cx="${x}" cy="${y}" rx="120" ry="12" fill="#0c0c18" opacity="0.6" ${SOFT}/>`); const B = (q, c) => body(C, PL(q), { col: c, dark: '#1c1a24', lite: '#dcd0dc', w: 5, r: 9, sh: [-5, 5], inside: () => { for (let i = 0; i < 9; i++) { const a = x - 90 + r() * 180, b = 270 + r() * 320; line(C, [[a, b], [a + 14, b + 3], [a + 22, b + 1]], 2, '#2c2a38', 0.5); } } }); B([[x - 76, y - 40], [x + 76, y - 40], [x + 84, y], [x - 84, y]], '#6c6874'); B([[x - 46, 436], [x + 46, 436], [x + 50, y - 40], [x - 50, y - 40]], '#7c7682'); B([[x - 72, 300], [x + 72, 300], [x + 72, 436], [x - 72, 436]], '#847c88');
+    const nd = `M${x - 42},424V346A42,40 0 0 1 ${x + 42},346V424Z`; path(C, nd, '#1c1018', `stroke="${INK}" stroke-width="5"`); clip(C, nd, () => { PV.halo(C, [x, 372], 90, 1, '#ffb050'); }); C.raw(`<rect x="${x - 8}" y="386" width="16" height="36" fill="#f0e0b8" stroke="${INK}" stroke-width="3.4"/>`); PV.flames(C, [{ b: [x, 388], a: -92, L: 34, w: 14, s: 2, ph: 1 }], { glow: 0.3 }); PV.halo(C, [x, 372], 210, 0.55, '#ffb050');
+    B([[x - 96, 304], [x, 224], [x + 96, 304], [x + 84, 316], [x - 84, 316]], '#6c6474'); body(C, S([[x - 98, 300], [x - 50, 256], [x, 214], [x + 50, 254], [x + 98, 300], [x + 80, 304], [x + 40, 274], [x, 242], [x - 40, 276], [x - 82, 304]], 0.5), { col: '#f0ecf4', dark: '#8c8cac', lite: '#fff', w: 4, r: 5 }); }
+  // the staff: s along it from its foot, o across
+  const a0 = [150, 588], b0 = [806, 121], l = Math.hypot(b0[0] - a0[0], b0[1] - a0[1]), u = [(b0[0] - a0[0]) / l, (b0[1] - a0[1]) / l], n = [-u[1], u[0]], P = (s, o) => [a0[0] + u[0] * s + n[0] * o, a0[1] + u[1] * s + n[1] * o], hw = 17, bk = 470;
+  const near = P(292, 0), pull = [742, 420], turnS = [bk - 74, bk - 58, bk - 42, bk + 30, bk + 46, bk + 62], out = P(bk + 62, hw);
+  const o = { at: [250, 552], scale: 1.68, torso: 8, head: 6, lit: { dx: -6, dy: 5, rim: lit } }, R = Q.seer(C, o, { n: { to: near, hand: 'fist', abs: Math.atan2(u[1], u[0]) / U.D2 + 90 > 40 ? Math.atan2(u[1], u[0]) / U.D2 + 62 : 0, dir: [0, 1] }, f: { to: pull, hand: 'fist', a: 0, dir: [0, 1] } });
+  const thread = q => Q.yarn(C, q, 7, { seed: 5, hair: 0 });
+  R.draw({ back: () => { thread([pull, [748, 480], [738, 530], [752, 566]]); thread([out, L2(out, pull, 0.5), pull]); }, mid: () => {
+    C.raw(`<path d="${PL([P(0, -hw), P(l, -hw), P(l, hw), P(0, hw)])}" fill="#0c0810" opacity="0.5" transform="translate(-6,16)" ${SOFT}/>`);
+    const wood = (s0, s1, e0, e1) => { const q = []; for (let i = 0; i <= 14; i++) { const s = s0 + (s1 - s0) * i / 14; q.push(P(s, -hw - 1.6 * Math.sin(s / 37))); } const w = e1.map(([ds, k]) => P(s1 + ds, hw * k)); for (const v of w) q.push(v); for (let i = 14; i >= 0; i--) { const s = s0 + (s1 - s0) * i / 14; q.push(P(s, hw + 1.6 * Math.sin(s / 29))); } for (const [ds, k] of e0) q.push(P(s0 + ds, hw * k)); body(C, PL(q), { col: '#b08a5c', dark: '#33200f', lite: '#fff0cc', w: 6, r: 10, sh: [n[0] * -5, n[1] * -5], inside: () => { for (let i = 0; i < 26; i++) { const s = s0 + r() * (s1 - s0), v = (r() - 0.5) * hw * 1.7, z = 30 + r() * 60; line(C, [P(s, v), P(s + z / 2, v + 2), P(s + z, v)], 1.8, '#5c3c20', 0.55); } } }); };
+    // two halves, their long torn ends laid back into each other, the crack still open between them
+    wood(bk, l, [[-6, 0.9], [22, 0.5], [-26, 0.2], [14, -0.1], [-34, -0.5], [6, -0.9]], []); wood(0, bk - 8, [], [[8, -0.9], [-32, -0.5], [16, -0.1], [-24, 0.2], [24, 0.5], [-4, 0.9]]);
+    for (const [s, v, d, z] of [[bk - 18, -1, -150, 34], [bk + 16, -1, -40, 28], [bk + 2, 1, 120, 30], [bk - 26, 1, 150, 24]]) { const p = P(s, hw * v), t = d * U.D2 + Math.atan2(u[1], u[0]), e = [p[0] + Math.cos(t) * z, p[1] + Math.sin(t) * z], m = [-(e[1] - p[1]) / z * 5, (e[0] - p[0]) / z * 5]; body(C, PL([[p[0] - m[0], p[1] - m[1]], e, [p[0] + m[0], p[1] + m[1]]]), { col: '#d8b888', dark: '#4c3018', lite: '#fff4d8', w: 3.4, r: 2 }); }
+    // iron foot, carved head with a small bell on it
+    body(C, PL([P(-26, -8), P(-20, -hw), P(38, -hw - 3), P(38, hw + 3), P(-20, hw), P(-26, 8)]), { col: '#5c606c', dark: '#14161c', lite: '#f0e0d8', w: 5, r: 7 }); { const c = [[l - 30, 0], [l + 10, 2], [l + 48, -4], [l + 78, -28], [l + 82, -62], [l + 60, -86], [l + 30, -84], [l + 18, -62], [l + 34, -48]].map(v => P(...v)); body(C, A.ribD(c, [hw, hw, hw, 15, 13, 11, 9, 7, 5], 80, 0, 3), { col: '#b08a5c', dark: '#33200f', lite: '#fff0cc', w: 6, r: 8, sh: [-4, 5] }); } for (const s of [l - 26, l - 44]) line(C, [P(s, -hw - 1), P(s + 4, 0), P(s, hw + 1)], 5, '#33200f');
+    // the turns: each lies over the staff, round it, close to the next
+    for (const s of turnS) { const q = [P(s - 5, -hw - 5), P(s + 5, -hw * 0.4), P(s + 7, hw * 0.4), P(s, hw + 5)]; line(C, q.map(p => [p[0] + 2, p[1] + 5]), 15, '#1c0a08', 0.5); Q.yarn(C, q, 11, { seed: s | 0, hair: 0 }); }
+    // one turn slantwise across the break, joining the two sets
+    Q.yarn(C, [P(bk - 40, hw + 5), P(bk - 16, hw * 0.3), P(bk + 8, -hw * 0.4), P(bk + 26, -hw - 5)], 11, { seed: 4, hair: 0 });
+  } });
+  // the ball it comes off
+  { const c = [764, 582]; C.raw(`<ellipse cx="${c[0] + 4}" cy="${c[1] + 26}" rx="52" ry="8" fill="#0c0810" opacity="0.6" ${SOFT}/>`); C.raw(`<circle cx="${c[0]}" cy="${c[1]}" r="31" fill="#8c1812" stroke="${INK}" stroke-width="5"/>`); clip(C, `M${c[0] - 30},${c[1]}a30,30 0 1 0 60,0a30,30 0 1 0 -60,0Z`, () => { for (let i = 0; i < 15; i++) { const t = (i * 47) * U.D2, d = (i % 5 - 2) * 11, v = [Math.cos(t), Math.sin(t)], m = [-v[1], v[0]]; Q.yarn(C, [-1, -0.3, 0.3, 1].map((z, j) => [c[0] + v[0] * 33 * z + m[0] * (d + (j % 3 ? 7 : 0)), c[1] + v[1] * 33 * z + m[1] * (d + (j % 3 ? 7 : 0))]), 5.4, { seed: i + 2, hair: 0, col: i % 3 ? '#b8281e' : '#cc3c2c' }); } }); }
+  return C.svg();
 };

@@ -10,3 +10,4 @@
 - `wet`'s edge is blur + threshold: feMorphology makes round drops square.
 - After m64: `jar9` (a clay jar bursting: half standing, lip, handle and banded pieces flying; plain sherds alone cannot be named), `shards9` (loose ice for a curved way; ice9's even row = a silver chain), choirMargin `turned: true` (page read from behind the desk).
 - Seated bulwark: never R.only(['head']) after R.draw (it takes the collar over the pauldron: head off the body); lit dx -3 keeps his black outline; mail drawn over the thigh.
+- After m71: `tornBand` (shadow as a broken band with stars; an even smoke strand = a boa or cord), `surge9` (water running over open ground; M.sweep's water shows a stock rim and loose beads), bolt9 ends in a hair. A long pipe in two fists: near fist at the rear, far fist in front, so both forearms show.

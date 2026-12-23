@@ -22,8 +22,7 @@ module.exports = () => {
   const M1 = Y.foe(C, [[722, 592], [732, 508], [714, 430], [664, 372], [622, 356]], 0.76, -1, { L: [700, 120], lit, eyes: 'wide', seed: 5, head: 2, rimW: 4, glow: 0.42, far: { sh: [700, 392], el: [772, 408], wr: [780, 340], hand: 'open', drop: 0 }, near: { sh: [668, 402], el: [616, 474], wr: [548, 456], hand: 'open', drop: 0 } });
   V.slash(C, [672, 494], [796, 454], 7, [[0.22, 26, 5], [0.5, 46, 5.4], [0.78, 60, 4.6]]);
   // the blade and the way it has come
-  { const q = [[380, 596], [500, 612], [640, 590], [770, 540], [850, 470]]; for (const [o, w, op] of [[10, 34, 0.16], [4, 16, 0.2]]) C.raw(`<path d="${A.ribD(q.map(p => [p[0], p[1] + o]), [0.5, w * 0.4, w * 0.8, w, w * 0.7], 40, 0, 3)}" fill="#ffd8bc" opacity="${op}" ${SOFT}/>`); }
-  const V2 = V.scythe(C, { a: [268, 206], b: [478, 556], tip: [858, 424], lit: '#ffd8c0', t1: 0.3, t2: 0.53 });
+  const V2 = V.scythe(C, { a: [250, 262], b: [478, 556], tip: [862, 428], lit: '#ffd8c0', t1: 0.2, t2: 0.52 });
   // her
   V.under(C, 206, 606, 130, 11); const o = { at: [196, 346], scale: 0.86, torso: 16, head: 2, lit: { dx: 5, dy: 3, rim: lit } }, R0 = Q.seer(C, o, { n: { to: V2.g1, hand: 'fist', a: -40 }, f: { to: V2.g2, hand: 'fist', a: -30, dir: [0, 1] } }); R0.draw({ mid: () => { V2.shaft(); R0.over('f', ['index', 'middle', 'ring', 'little']); } });
   // cut poppies in the air, petals
