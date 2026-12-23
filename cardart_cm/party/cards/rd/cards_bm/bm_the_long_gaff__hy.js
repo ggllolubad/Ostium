@@ -1,0 +1,12 @@
+'use strict';
+// The Long Gaff (bm-e, 2026-12-22). A great hall, the long table laid. A foe thought itself safe at the far wall -> from the other end he has put out a gaff as long as the hall itself, sagging over the whole length of the table under its own weight -> its hook has the top rim of the foe's shield; he leans right back and heaves.
+// Anchor: the shaft across the whole picture. Light: windows and candles. Layers: hall -> table -> foe -> shaft, head -> shield, horn -> him.
+const K = require('../r2kit'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), B3 = require('../parts_bm3'), PV = require('../parts_pv'), Y = require('../parts_x2'), W = require('../parts_bw'), { hy } = K;
+module.exports = () => { const C = hy.card('bm_the_long_gaff', { land: [900, 260] }), lit = '#ffe4b0', L = [560, 200]; PV.hall(C, { fy: 468, L: [560, 200] }); B3.wallCloth(C, [405, 72], 70, 140, '#6c2824', '#c8a050'); B3.wallCloth(C, [715, 72], 70, 126, '#2c4a5c', '#d8d0b8');
+  B3.feastTable(C, 432, 540, {}); BM.shade(C, 160, 586, 170); BM.shade(C, 1010, 580, 110); const F = { L, lit, glow: 0.12, rimW: 4, shadow: false }, M0 = B2.F0(C, F);
+  { const h = B2.backArm(C, [1048, 326], [1092, 262], [1066, 178], 0.7, '#c8a878', -100); W.battleAxe(C, [1072, 220], [1054, 84], { sd: -1, W: 40 }); h.fist(); }
+  BM.foeLeg(C, M0, [1010, 470], [972, 520], [942, 568], 170, 0.7); BM.foeLeg(C, M0, [1044, 474], [1058, 524], [1072, 574], 130, 0.7);
+  const M = Y.foe(C, [[1052, 516], [1050, 446], [1036, 384], [1010, 330], [990, 302]], 0.7, -1, { ...F, eyes: 'wide', seed: 5, head: 0, w: [84, 88, 88, 82, 42] });
+  const o = { side: 1, k: 0.76, hk: 1.5, a: -9, clean: true }, q = [[22, 190], [120, 270], [300, 372], [500, 402], [676, 352]], b = B2.bowBill(C, q, o), h = b.b.heel, all = () => { B3.bentShaft(C, q, 21); b.b.head(); };
+  M.arm([1008, 356], [950, 424], [h[0] + 52, h[1] + 82], 'fist'); all(); BM.roundShield(C, [h[0] + 22, h[1] + 78], 84, { sq: 0.82, a: 100, col: '#7a3424', lite: '#ffe4b0', seed: 5 }); b.b.over(BM.HORN);
+  const P = BM.man(C, { at: [112, 404], scale: 0.78, pose: { torso: -26, head: 18 }, feet: { n: [36, 572], f: [262, 578] }, bill: b.b, n: b.haft(0.1), f: b.haft(0.27), gripA: { n: b.aAt(0.1), f: b.aAt(0.27) }, lit, dx: 5, noBill: true, el: { n: -1 } }); P.put(); C.def('<clipPath id="lg"><path d="M-20,-20H300V640H-20Z"/></clipPath>'); C.raw('<g clip-path="url(#lg)">'); B3.bentShaft(C, q, 21); C.raw('</g>'); P.over(['fist_f', 'arm_n', 'spaulder', 'fist_n']); return C.svg(); };
