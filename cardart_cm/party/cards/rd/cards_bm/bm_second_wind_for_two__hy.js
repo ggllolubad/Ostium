@@ -7,4 +7,4 @@ module.exports = () => { const C = hy.card('bm_second_wind_for_two', { land: [55
   BM.shade(C, 470, 592, 110); BM.shade(C, 660, 598, 130);
   const v = V2.monk(C, { torso: -9, head: 8 }, { at: [498, 350], scale: 0.84, mirror: true, lit: { dx: -5, rim: lit }, legs: { n: { a: [462, 572] }, f: { a: [408, 576] } } }, { n: { to: [446, 240], open: true, bend: 1, spread: 0.2 }, f: { to: [446, 282], open: true, bend: 1, spread: 0.15, spread: 0.2 } }); v.draw();
   const b = BM.bill(C, [792, 600], [772, 6], { side: 1, k: 0.88, hk: 1.4 }), P = BM.man(C, { at: [604, 374], scale: 0.88, pose: { torso: -9, head: 10 }, feet: { n: [552, 584], f: [708, 582] }, bill: b, n: 0.52, f: 0.74, lit, dx: 5, noBill: true }); P.putWith(b);
-  B4.tufts(C, 330, 860, 590, 612, 40, { seed: 12 }); B4.breath(C, [v.mouth()[0] - 8, v.mouth()[1]], 182, 128, { seed: 4 }); B4.breath(C, [P.headBox[2] - 10, P.headBox[3] - 26], -2, 118, { seed: 7 }); return C.svg(); };
+  B4.tufts(C, 330, 860, 590, 612, 40, { seed: 12 }); B4.breath(C, [v.mouth()[0] - 10, v.mouth()[1] + 2], 184, 88, { op: 1 }); B4.breath(C, [P.headBox[2] - 14, P.headBox[3] - 24], 0, 76, { op: 1 }); return C.svg(); };

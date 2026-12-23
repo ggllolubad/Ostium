@@ -1,0 +1,15 @@
+'use strict';
+// Bill to the Ground (bm-j, 2026-12-22). A cobbled street climbing a hill. The hook took the foe by the cloak and put it down -> it lies on its back down the slope, head toward us -> he stands at its side and has driven spike and horn into the cobbles on both sides of a fold of its cloak at the shoulder: pinned -> its shield has got away and bowls off down the street on its rim.
+// Anchor: the bill's fork in the cloak and the stones. Light: the top of the street. Layers: street -> legs, foe -> him -> bill, cloth -> shield, chips.
+const K = require('../r2kit'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), B3 = require('../parts_bm3'), B4 = require('../parts_bm4'), B6 = require('../parts_bm6'), PV = require('../parts_pv'), X = require('../parts_x1'), Y = require('../parts_x2'), W = require('../parts_bw'), U = require('../parts_du2'), { hy } = K;
+module.exports = () => { const C = hy.card('bm_bill_to_the_ground', { land: [540, 480] }), lit = '#ffecc0', L = [640, 110]; B6.hillStreet(C, { v: [700, 96] });
+  const F = { L, lit, glow: 0.12, rimW: 4.6, shadow: false }, M0 = B2.F0(C, F); BM.shade(C, 230, 562, 150); BM.shade(C, 740, 500, 220, 0.7);
+  BM.foeLeg(C, M0, [812, 404], [866, 320], [920, 360], 14, 0.76); BM.foeLeg(C, M0, [830, 426], [908, 370], [964, 410], 20, 0.8);
+  { const h = B2.backArm(C, [728, 420], [716, 324], [644, 308], 0.92, '#d8b480', -160); h.fist(); }
+  const b = BM.bill(C, [318, -110], [500, 476], { side: -1, k: 0.98, hk: 1.4 }), h = b.at(190, 14);
+  const M = Y.foe(C, [[872, 424], [812, 434], [744, 446], [678, 460], [624, 478]], 1.0, 1, { ...F, eyes: 'wide', seed: 8, head: -58, w: [54, 70, 86, 84, 42] }); B2.tails(C, M, [850, 466], [856, 384], -6, 60, { n: 4, seed: 4, bend: 0.2 });
+  B6.pinnedCloth(C, M, [676, 396], [600, 462], [[610, 396], [540, 424], [462, 446], [440, 478], [488, 504], [540, 488]], h); b.upTo(190); X.line(C, [b.at(188, -12), b.at(194, 2), b.at(180, 34)], 8, '#050303');
+  for (const [x, y, s, t] of [[420, 470, 15, 20], [436, 516, 11, 60], [500, 524, 12, 10], [402, 500, 10, 40]]) B6.stoneAt(C, [x, y], s * 1.6, s, t, { seed: s, col: '#c8a888', ink: 3 });
+  const P = BM.man(C, { at: [196, 356], scale: 0.92, pose: { torso: 12, head: 14 }, feet: { n: [100, 566], f: [306, 560] }, bill: b, n: 0.78, f: 0.52, lit, dx: 5, noBill: true, el: { n: 1 } }); P.put(); { const id = 'bg' + C.id_(); C.def(`<clipPath id="${id}"><path d="M-20,-80H470V290H-20Z"/></clipPath>`); C.raw(`<g clip-path="url(#${id})">`); b.put(); C.raw('</g>'); } P.over(['fist_f', 'arm_n', 'spaulder', 'fist_n']);
+  M.arm([704, 496], [770, 566], [846, 536], 'fist'); W.sword(C, [740, 590], [890, 600], { w: 12 });
+  for (const [x0, y0, x1, y1, w] of [[1030, 330, 1052, 404, 8], [1062, 322, 1084, 390, 5]]) X.line(C, [[x0, y0], [(x0 + x1) / 2 + 6, (y0 + y1) / 2 - 6], [x1, y1]], w, '#fff0c8', 0.5); BM.shade(C, 1044, 606, 70, 0.7); C.raw('<g transform="rotate(14 1046 508)">'); BM.roundShield(C, [1046, 508], 92, { sq: 0.52, col: '#7a3428', seed: 6 }); C.raw('</g>'); return C.svg(); };

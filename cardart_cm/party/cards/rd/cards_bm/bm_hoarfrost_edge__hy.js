@@ -1,0 +1,11 @@
+'use strict';
+// Hoarfrost Edge (bm-i, 2026-12-22). A fish market in the rain's last drops. The foe came at him soaked -> the cold blade comes down across its shoulder and breast -> from the cut the wet cloth goes white and stiff, a hand wide and then thinning into the black; its skirts, caught in mid-swing, stand out behind it as hard as a board.
+// Anchor: the white round the blade. Light: the sky, middle. Layers: market -> frozen skirt -> foe -> frost -> bill -> him.
+const K = require('../r2kit'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), B4 = require('../parts_bm4'), B5 = require('../parts_bm5'), X = require('../parts_x1'), Y = require('../parts_x2'), W = require('../parts_bw'), { hy } = K;
+const clip = (C, d, fn) => B4.inside(C, d, fn);
+module.exports = () => { const C = hy.card('bm_hoarfrost_edge', { land: [420, 330] }), lit = '#e8f2f4', L = [560, 120]; B5.fishMarket(C, {}); BM.shade(C, 330, 604, 170); BM.shade(C, 860, 596, 180); const F = { L, lit, glow: 0.14, rimW: 4.8, shadow: false };
+  { const h = B2.backArm(C, [312, 330], [196, 316], [140, 214], 1.1, '#a8c0c8', -110); W.battleAxe(C, [162, 274], [94, 86], { sd: -1, W: 68 }); h.fist(); }
+  const M = Y.foe(C, [[330, 650], [334, 550], [338, 440], [346, 340], [372, 272]], 1.14, 1, { ...F, eyes: 'wide', seed: 5, head: 4 });
+  const b = BM.bill(C, [1080, 176], [300, 436], { side: -1, k: 0.96, hk: 1.55, clean: true, deco: BM.rimed }), cp = [[462, 340], [400, 368], [330, 404], [240, 428]];
+  BM.onRobe(C, M, () => B5.frostCut(C, cp, 84, { seed: 5, side: [1.1, 0.75] })); b.put(); BM.onRobe(C, M, () => X.line(C, [[40, 54], [62, 60], [80, 61], [98, 58], [112, 68], [132, 77], [154, 74], [178, 52]].map(q => b.at(...q)), 5, '#ffffff', 0.9)); for (const [x, y, l, w] of [[288, 470, 58, 9], [322, 486, 34, 7], [352, 478, 82, 11], [262, 456, 30, 7]]) W.icicle(C, [x, y], l, w, { seed: x });
+  const P = BM.man(C, { at: [836, 396], scale: 0.94, mirror: true, pose: { torso: -8, head: 12 }, feet: { n: [962, 576], f: [712, 584] }, bill: b, n: 0.16, f: 0.56, lit, dx: 5, noBill: true, el: { n: -1, f: 1 } }); P.put(); clip(C, 'M590,-20H1240V640H590Z', () => b.put()); P.over(['fist_f', 'arm_n', 'spaulder', 'fist_n']); B4.iceBits(C, [[470, 352, 9, 20], [500, 420, 7, 10]]); return C.svg(); };

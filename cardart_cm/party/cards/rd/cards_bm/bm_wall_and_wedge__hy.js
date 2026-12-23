@@ -1,0 +1,15 @@
+'use strict';
+// Wall and Wedge (bm-i, 2026-12-22). A town street stopped with a tipped cart, casks and two pavises. The Bulwark holds his door in the gap between the pavises -> beside him, over the nearer pavise, the bill sweeps out through the wall -> it goes across the breasts of the two foes in front and both are flung back.
+// Anchor: the blade across two breasts. Light: the end of the street. Layers: street -> cart, far pavise -> bulwark, door -> foes -> bill, him -> near pavise, casks.
+const K = require('../r2kit'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), B3 = require('../parts_bm3'), B4 = require('../parts_bm4'), B6 = require('../parts_bm6'), PV = require('../parts_pv'), X = require('../parts_x1'), Y = require('../parts_x2'), W = require('../parts_bw'), U = require('../parts_du2'), { hy } = K;
+module.exports = () => { const C = hy.card('bm_wall_and_wedge', { land: [930, 330] }), lit = '#fff0cc', L = [640, 150]; B6.townBarricade(C, {}); const Z = require('../parts_pv3'); PV.halo(C, [650, 190], 420, 0.95, '#ffe0a8'); PV.halo(C, [860, 420], 380, 0.5, '#ffd8a0');
+  Y.tippedCart(C, [430, 462], 0.86, 1); Z.paviseBack(C, [612, 704, 220, 490], { lit, seed: 3, lean: -8 });
+  BM.shade(C, 440, 560, 130); BM.shade(C, 210, 596, 150); BM.shade(C, 800, 598, 120); BM.shade(C, 1010, 600, 120);
+  const Bk = W.him(C, { torso: 10, head: -2 }, { at: [436, 352], scale: 0.84, feet: { n: [360, 536], f: [506, 540] } }, { n: { to: [556, 392], grip: -90, len: 1.3, bend: 1 }, f: { to: [564, 330], grip: -90, len: 1.4 } }); K.lit(C, () => Bk.draw(), { dx: 5, dy: 4, rim: lit }); X.frontDoor(C, [[570, 158], [664, 134], [672, 516], [570, 504]], { th: 24, seed: 4, hits: [] }); Bk.top('n', ['hand']);
+  const F = { L, lit, glow: 0.1, rimW: 4.6, shadow: false }; B2.backArm(C, [1040, 310], [1106, 262], [1094, 176], 0.86, '#d8c49c', -100).fist(); W.battleAxe(C, [1010, 150], [1076, 44], { sd: 1, W: 46 });
+  const M2 = Y.foe(C, [[950, 660], [960, 550], [976, 450], [996, 352], [1012, 292]], 0.8, -1, { ...F, eyes: 'wide', seed: 9, head: -24, wind: -0.3 });
+  { const h = B2.backArm(C, [812, 310], [868, 240], [850, 150], 0.9, '#d8c49c', -104); W.sword(C, [850, 150], [816, 8], { w: 13 }); h.fist(); }
+  const M1 = Y.foe(C, [[744, 660], [752, 560], [766, 460], [788, 362], [802, 296]], 0.82, -1, { ...F, eyes: 'wide', seed: 5, head: -24, wind: -0.3 }); 
+  BM.cut(C, [[728, 366], [776, 376], [828, 360]], 17, [[-24, 92, 11], [14, 120, 13], [40, 60, 8]], { seed: 4 });
+  const b = BM.bill(C, [10, 262], [1070, 420], { side: 1, k: 0.9, hk: 1.62 }), P = BM.man(C, { at: [206, 386], scale: 0.9, pose: { torso: 14, head: -4 }, feet: { n: [100, 574], f: [336, 582] }, bill: b, n: 0.14, f: 0.42, lit, dx: 5, noBill: true, el: { n: -1 } }); P.putWith(b); M1.arm([730, 384], [690, 470], [752, 436], 'fist'); BM.flecks(C, b.at(140, 70), 60, 120, 9, { spread: 60 }); 
+  Z.paviseBack(C, [440, 580, 400, 650], { lit, seed: 6, lean: 10 }); Y.cask(C, [376, 566], 44, 40, 90); void M2; return C.svg(); };
