@@ -244,3 +244,25 @@ hedge_charm	anatomy: ankle_f turned -74 degrees from rest (allowed -50..50)
 backed_with_silver	anatomy: ankle_n turned -92 degrees from rest (allowed -50..50)
 burn_the_poppet	tilt 0 outside attack 2..8, clamped
 spill_the_rot	tilt 0 outside attack 2..8, clamped
+spill_the_rot	tilt 0 outside attack 2..8, clamped
+burn_the_poppet	tilt 0 outside attack 2..8, clamped
+backed_with_silver	anatomy: ankle_n turned -92 degrees from rest (allowed -50..50)
+hedge_charm	upperarm_n crosses the face
+hedge_charm	anatomy: ankle_f turned -74 degrees from rest (allowed -50..50)
+borrowed_strength	anatomy: elbow_n at 94 degrees (allowed -160..12)
+borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50)
+sin_eater	anatomy: elbow_f at -167 degrees (allowed -160..81)
+lych_gate	tilt 0 outside attack 2..8, clamped
+glint	head 216,47,369,233 not wholly in the window
+turn_the_glass	anatomy: shoulder_n at -75 degrees (allowed -75..190)
+the_witchs_glass	head -10,-150,35,-101 not wholly in the window
+the_witchs_glass	head -2,-164,24,-118 not wholly in the window
+the_witchs_glass	head -5,-154,50,-77 not wholly in the window
+the_witchs_glass	head -7,-146,47,-70 not wholly in the window
+drink_deep	tilt 0 outside attack 2..8, clamped
+drink_deep	head 123,136,511,571 not wholly in the window
+dirge	tilt 0 outside attack 2..8, clamped
+toll_the_hour	tilt 0 outside attack 2..8, clamped
+burnt_offering	tilt 0 outside attack 2..8, clamped
+burnt_offering	upperarm_n crosses the face
+burnt_offering	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)

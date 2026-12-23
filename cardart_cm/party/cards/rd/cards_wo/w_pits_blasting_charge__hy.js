@@ -1,0 +1,18 @@
+'use strict';
+// Blasting Charge (WA, 2026-12-23). A loading place of the pits. A powder keg, wedged between the rock and a foe swollen with gas, goes off -> white fire, staves and hoops fly, the swollen one is lifted off its feet and its gas bursts out of it green -> the two beside it are thrown -> behind a loaded ore cart the Alchemist crouches with his hands clapped to his ears.
+// Anchor: the bursting keg. Layers: rock -> flash -> far foe -> swollen foe -> staves -> near foe -> cart, rails -> him.
+const K = require('../r2kit'), PV = require('../parts_pv'), BM = require('../parts_bm'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), A5 = require('../parts_al5'), M4 = require('../parts_al4'), G = require('../parts_wo1'), { hy, smooth } = K;
+module.exports = () => { const C = hy.card('w_pits_blasting_charge', { land: [890, 430] }), P = [900, 452], L = P, lit = '#ffd890', S = q => smooth(q, true, 0.9);
+  G.pits(C, { L: P, far: null, gy: 446, seed: 8, yel: 0.24, R: 820, sets: [[446, 760, 470, 150, 20, 0.7]] });
+  G.rock(C, [[1010, 640], [984, 520], [1012, 420], [986, 330], [1030, 240], [1010, 130], [1060, -10], [1140, -10], [1140, 640]], { L: P, R: 520, g: 66, seed: 11, yel: 0.2, amb: 0.2 });
+  A3.flashBurst(C, P, 400, { seed: 7, n: 34, a0: -200, a1: 14 });
+  const F = { L, lit, glow: 0.2, shadow: false, eyes: 'wide' };
+  const thrown = (D, k, sd) => { const q = (x, y) => [D[0] + x * k, D[1] + y * k], M0 = { col: '#0d0a08', rim: lit, k: k * 1.05 }; BM.foeLeg(C, M0, q(20, 150), q(96, 196), q(170, 160), 30, k); BM.foeLeg(C, M0, q(10, 130), q(110, 110), q(168, 44), -20, k); const M = PV.cloak(C, { spine: [q(76, 140), q(4, 116), q(-74, 76), q(-138, 20), q(-166, -22)], k, face: -1, head: -20, seed: sd, ...F }); A5.foeArm(C, M, M.at(24, 0.5), q(-226, 80), q(-300, 130), k, { hand: 'open' }); A5.foeArm(C, M, M.at(24, -0.4), q(-104, -100), q(-150, -170), k, { hand: 'open' }); G.sign(C, M, 'brim', { sd: 1, hem: false }); };
+  thrown([1010, 122], 0.52, 9); PV.flipCard; thrown([462, 84], 0.36, 4);
+  { const M0 = { col: '#0d0a08', rim: lit, k: 0.86 }; BM.foeLeg(C, M0, [742, 470], [800, 500], [812, 560], 40, 0.84); BM.foeLeg(C, M0, [716, 480], [740, 540], [716, 594], 60, 0.84);
+    const M = PV.cloak(C, { spine: [[760, 520], [730, 452], [690, 384], [642, 310], [618, 272]], w: [96, 138, 146, 92, 42], k: 0.84, face: -1, head: -14, seed: 5, ...F }); A5.foeArm(C, M, M.at(24, 0.5), [566, 356], [520, 296], 0.84, { hand: 'open', flip: true }); A5.foeArm(C, M, M.at(24.4, -0.5), [712, 244], [734, 168], 0.84, { hand: 'open' }); G.sign(C, M, 'brim', { sd: 1, hem: false });
+    const b = M.at(11, -0.62); A3.gasMass(C, [S([[b[0] - 26, b[1] + 6], [b[0] - 6, b[1] - 24], [b[0] + 40, b[1] - 70], [b[0] + 110, b[1] - 120], [b[0] + 130, b[1] - 60], [b[0] + 90, b[1] - 10], [b[0] + 110, b[1] + 40], [b[0] + 50, b[1] + 34], [b[0] + 6, b[1] + 26]])], { body: '#a8b82c', shade: '#4a5a10', lite: '#f4ff9c', seed: 5, tear: 46, thin: 0.42, deep: 14 }); }
+  G.kegBurst(C, [P[0] + 8, P[1] + 66], 1.1); G.staves(C, P, [[-108, 214, 40, 84], [-74, 176, -60, 80], [-46, 226, 40, 84], [-14, 176, 80, 84], [-140, 150, 20, 60]], [[-92, 262, 24], [-22, 118, -50]]);
+  G.oreCart(C, 226, 470, 356, 560, { L: P }); 
+  G.shade(C, 120, 584, 130, 14); const lt = { dx: -6, dy: 4, rim: '#ffd890' }, ear = [214, 196], R = M4.man(C, { torso: 26, head: 16, thigh_n: -6, shin_n: 84, thigh_f: -84, shin_f: 80 }, { at: [104, 424], scale: 0.84, fore: [1, 1.25], lit: lt }, { n: { to: ear, hand: 'open', elbow: 1 }, f: { to: [262, 182], hand: 'open', elbow: 1 } }); R.put(); M4.gloveOut(C, R.n.E, ear, { hand: 'open', k: 0.86, s: 27, cut: 0.3, lit: lt });
+  return C.svg(); };

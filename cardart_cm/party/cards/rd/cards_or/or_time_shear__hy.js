@@ -1,0 +1,44 @@
+'use strict';
+// Time Shear (OA, 2026-12-22). A hay meadow. She has swung her arm -> a crescent of night has come off her fingers and gone through meadow, tree and foe -> on her side it is summer, on the far side bare winter; the foe stands on the line with the starry cut across its breast.
+// Anchor: the crescent. Layers: summer, winter (one scene drawn twice, parted along the crescent) -> tree -> foe -> crescent -> hood, axe -> her.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A2 = require('../parts_al2'), Y = require('../parts_x2'), U = require('../parts_du2'), Q = require('../parts_or4'), { hy, f } = K, { body, line, rng, PL, S, SOFT, clip, lg, rg, path, INK, mix, L2 } = Q.T;
+module.exports = () => {
+  const C = hy.card('or_time_shear', { land: [748, 330] });
+  const arc = [[506, 376], [558, 432], [630, 466], [698, 446], [736, 384], [742, 300], [722, 204], [676, 104], [610, 16], [540, -50]], W = [0.6, 6, 15, 24, 34, 38, 34, 26, 16, 6];
+  const edge = [[540, -50], [610, 16], [676, 104], [722, 204], [742, 300], [736, 384], [716, 440], [724, 500], [752, 556], [776, 640]];
+  const scene = w => { const r = rng(7), L = w ? '#e8f2ff' : '#fff0b0', cc = (a, b) => w ? b : a;
+    A2.sky(C, 330, cc('#3c84b4', '#5c6880'), cc('#f4e8b8', '#c4ccd8')); if (!w) { PV.halo(C, [150, 60], 300, 0.8, '#fff4c0'); }
+    for (const [x, y, k] of [[380, 70, 1], [220, 132, 0.7], [930, 80, 1.3], [1060, 150, 1], [800, 60, 1]]) for (const [dx, dy, z] of [[-50, 8, 26], [-16, -6, 36], [26, 0, 32], [62, 10, 22]]) C.raw(`<ellipse cx="${x + dx * k}" cy="${y + dy * k}" rx="${z * 1.5 * k}" ry="${z * 0.6 * k}" fill="${cc('#fffaf0', '#8c96a8')}" opacity="${cc(0.75, 0.6)}" ${SOFT}/>`);
+    path(C, S([[-20, 300], [160, 244], [340, 276], [560, 226], [760, 270], [940, 232], [1150, 280], [1150, 400], [-20, 400]]), cc('#7c9c6c', '#b4bccc'), `stroke="${INK}" stroke-width="3"`);
+    path(C, S([[-20, 330], [200, 300], [460, 326], [700, 296], [900, 324], [1150, 300], [1150, 420], [-20, 420]]), cc('#6c8c44', '#d4dce8'), `stroke="${INK}" stroke-width="3"`);
+    // a hedge with trees along the meadow's far side
+    for (let i = 0; i < 26; i++) { const x = -10 + i * 45 + r() * 14, h = 22 + r() * 26; if (w) { for (let j = 0; j < 4; j++) line(C, [[x + j * 7, 344], [x + j * 8 - 6 + r() * 10, 344 - h * (0.6 + r() * 0.5)]], 2.2, '#3c3438', 0.9); } else body(C, S(Array.from({ length: 9 }, (_, k) => { const t = k / 9 * 6.28; return [x + Math.cos(t) * 28 * (0.8 + r() * 0.4), 332 - h * 0.3 + Math.sin(t) * h * 0.7]; })), { col: '#4c6c34', dark: '#182810', lite: '#c8d880', w: 2.6, r: 5 }); }
+    path(C, 'M-10,340H1130V640H-10Z', lg(C, cc([[0, '#a8a850'], [0.4, '#c4b04c'], [1, '#7c7a2c']], [[0, '#c8d2e0'], [0.4, '#eef2f8'], [1, '#a4b0c8']]), 0, 340, 0, 640));
+    // mown swathes
+    for (let i = 0; i < 8; i++) { const y = 360 + i * i * 4.6; line(C, [[-10, y + 8], [400, y], [800, y + 3], [1130, y + 10]], 5 + i * 1.6, cc('#7c7c30', '#9cacc4'), 0.5); line(C, [[-10, y + 2], [400, y - 6], [800, y - 3], [1130, y + 4]], 2 + i * 0.6, cc('#f0e08c', '#ffffff'), 0.6); }
+    // haycocks: domes of combed hay on a pole
+    const cock = (x, y, k) => { C.raw(`<ellipse cx="${x + 12 * k}" cy="${y}" rx="${74 * k}" ry="${11 * k}" fill="${cc('#3c3c10', '#5c6c8c')}" opacity="0.6" ${SOFT}/>`); line(C, [[x, y - 118 * k], [x + 2, y - 90 * k]], 6 * k, INK); body(C, S([[x - 62 * k, y], [x - 60 * k, y - 40 * k], [x - 40 * k, y - 80 * k], [x - 12 * k, y - 104 * k], [x + 12 * k, y - 104 * k], [x + 42 * k, y - 78 * k], [x + 60 * k, y - 38 * k], [x + 62 * k, y], [x + 20 * k, y + 5 * k], [x - 24 * k, y + 5 * k]], 0.7), { col: cc('#d0a848', '#8c7c64'), dark: cc('#4c3410', '#2c2830'), lite: L, w: 4, r: 14 * k, sh: [cc(-9, -7), 6], inside: () => { for (let i = 0; i < 44; i++) { const u = r() * 2 - 1, v = r(), x0 = x + u * 54 * k * (0.25 + v * 0.8), y0 = y - 100 * k * (1 - v); line(C, [[x0, y0], [x0 + u * 9 * k, y0 + 22 * k]], 2, i % 2 ? cc('#7c5818', '#54483c') : cc('#ffe890', '#c0b09c'), 0.7); } } }); if (w) body(C, S([[x - 56 * k, y - 48 * k], [x - 40 * k, y - 84 * k], [x - 12 * k, y - 112 * k], [x + 12 * k, y - 112 * k], [x + 42 * k, y - 84 * k], [x + 58 * k, y - 44 * k], [x + 34 * k, y - 58 * k], [x + 14 * k, y - 50 * k], [x - 12 * k, y - 62 * k], [x - 34 * k, y - 52 * k]], 0.8), { col: '#f4f8ff', dark: '#8c9cc0', lite: '#ffffff', w: 3.6, r: 7 }); };
+    cock(420, 392, 0.55); cock(70, 398, 0.6); cock(880, 388, 0.55); cock(1010, 402, 0.66); cock(560, 380, 0.42); cock(1060, 510, 1.15); cock(90, 520, 1.2);
+    // the tree on the line
+    const tk = cc('#5c4028', '#3c3030'); for (const [q, a] of [[[[650, 372], [646, 310], [652, 240]], 17], [[[650, 290], [612, 244], [596, 190]], 9], [[[650, 270], [694, 226], [716, 170]], 9], [[[652, 246], [642, 190], [660, 130]], 8], [[[612, 244], [580, 226], [566, 196]], 5], [[[694, 226], [736, 214], [752, 182]], 5], [[[706, 196], [700, 158], [712, 128]], 4], [[[646, 200], [624, 164], [628, 136]], 4], [[[656, 170], [682, 146], [686, 112]], 4]]) { line(C, q, a + 4, INK); line(C, q, a, tk); if (w) line(C, q.map(p => [p[0] - 2, p[1] - a * 0.4]), a * 0.35, '#ffffff', 0.9); }
+    if (w) for (const [q, a] of [[[[1092, 372], [1088, 300], [1096, 222]], 15], [[[1089, 300], [1056, 262], [1046, 206]], 7], [[[1092, 262], [1130, 230], [1142, 180]], 7], [[[1096, 224], [1086, 172], [1098, 130]], 6], [[[1056, 262], [1028, 252], [1014, 226]], 4], [[[1130, 230], [1158, 226], [1172, 200]], 4], [[[1092, 196], [1116, 168], [1118, 142]], 4], [[[1049, 226], [1062, 192], [1058, 168]], 3.4]]) { line(C, q, a + 4, INK); line(C, q, a, tk); line(C, q.map(p => [p[0] - 2, p[1] - a * 0.4]), a * 0.35, '#ffffff', 0.9); }
+    if (!w) for (const [x, y, z] of [[566, 190, 34], [600, 150, 42], [640, 116, 46], [690, 110, 42], [724, 150, 40], [748, 190, 32], [660, 176, 44], [612, 206, 30], [702, 200, 32]]) body(C, S(Array.from({ length: 10 }, (_, k) => { const t = k / 10 * 6.28, q = z * (0.85 + r() * 0.3); return [x + Math.cos(t) * q, y + Math.sin(t) * q * 0.86]; })), { col: '#5c8038', dark: '#1c3010', lite: '#e8f090', w: 3, r: 10, sh: [7, 8] });
+    // foreground: tall grass and flowers, or stalks out of the snow
+    for (let i = 0; i < 130; i++) { const x = r() * 1130, y = 480 + Math.pow(r(), 0.7) * 140, h = 12 + (y - 470) * 0.22 * (0.6 + r()); if (w && i % 3) continue; line(C, [[x, y], [x + 2, y - h * 0.6], [x + 6 - r() * 12, y - h]], w ? 2.4 : 3, w ? '#6c6058' : i % 2 ? '#5c7828' : '#a8b048', 0.9); if (!w && i % 4 === 0) { const c2 = ['#e8543c', '#fff8e8', '#5c84d8', '#ffd848'][i % 16 / 4 | 0]; C.raw(`<circle cx="${f(x + 2)}" cy="${f(y - h)}" r="${f(3 + (y - 470) * 0.022)}" fill="${c2}" stroke="${INK}" stroke-width="1.4"/>`); } }
+    if (w) for (let i = 0; i < 150; i++) C.raw(`<circle cx="${f(600 + r() * 530)}" cy="${f(r() * 600)}" r="${f(1 + r() * r() * 3.6)}" fill="#ffffff" opacity="${f(0.5 + r() * 0.5)}"/>`); else for (const [x, y, z] of [[250, 70, 1], [300, 98, 0.7], [205, 108, 0.6]]) C.raw(`<path d="M${x - 22 * z},${y - 6 * z}Q${x - 8 * z},${y - 10 * z} ${x},${y}Q${x + 10 * z},${y - 12 * z} ${x + 24 * z},${y - 5 * z}Q${x + 10 * z},${y - 5 * z} ${x},${y + 6 * z}Q${x - 8 * z},${y - 4 * z} ${x - 22 * z},${y - 6 * z}Z" fill="#1c2430"/>`); };
+  scene(0); const wd = S(edge, 0.8, false) + 'L1140,640L1140,-50Z'; clip(C, wd, () => scene(1));
+  // the seam in the ground between the two
+  { const g = edge.slice(6); line(C, g, 12, '#ffffff', 0.6, SOFT); line(C, g, 5, '#0a0618'); line(C, g.map(p => [p[0] + 4, p[1]]), 2.4, '#f4f8ff', 0.95); }
+  // the foe
+  const sp = [[782, 594], [778, 484], [780, 388], [806, 302], [836, 256]], Fo = { L: [420, 160], lit: '#fff0c0', eyes: 'wide', seed: 5, head: 18, rimW: 4, glow: 0.3 }, M = Y.foe(C, sp, 1.02, -1, Fo);
+  M.arm([752, 336], [668, 356], [628, 268], 'open'); M.axe([866, 326], [966, 344], [1002, 262], -72, 104, 64, -1, 60);
+  // the crescent of night
+  const d = A.ribD(arc, W, 80, 0.02, 4); C.raw(`<path d="${d}" fill="none" stroke="#8c78ff" stroke-width="26" opacity="0.4" ${SOFT}/>`);
+  Q.starDark(C, d, [500, -50, 790, 500], { seed: 9, n: 330, edge: 3, drift: 1.4 });
+  // her: the swing just finished, the far arm thrown back for balance
+  C.raw(`<ellipse cx="290" cy="604" rx="150" ry="11" fill="#2c2c0c" opacity="0.6" ${SOFT}/>`);
+  const o = { at: [312, 344], scale: 0.9, torso: 17, head: -6, lit: { dx: 5, dy: 5, rim: '#fff0b0' } }, R = Q.seer(C, o, { n: { to: [506, 372], hand: 'flat', a: 4 }, f: { to: [180, 170], hand: 'open', dir: [-0.4, 1] } }); R.draw();
+  // it comes off her fingertips: loose sparks of it
+  { const r = rng(3); for (let i = 0; i < 16; i++) { const t = r(), p = L2([506, 372], [610, 440], t); C.raw(`<circle cx="${f(p[0] + (r() - 0.5) * 34)}" cy="${f(p[1] + (r() - 0.5) * 34)}" r="${f(0.9 + r() * 1.7)}" fill="#f0eaff" stroke="#3a2a7c" stroke-width="0.8"/>`); } }
+  return C.svg();
+};

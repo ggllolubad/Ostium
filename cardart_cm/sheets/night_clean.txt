@@ -1,0 +1,14 @@
+hx:rot_from_within
+hx:settle_up
+hx:weeping_sores
+hx:burn_the_poppet
+hx:witchs_ladder
+pv:pv_siege_engine
+pv:pv_the_arbalest
+pv:pv_accusing_shot
+hx:charnel_house
+hx:signed_in_blood
+pv:pv_ordeal_by_water
+pv:pv_double_charge
+hx:turn_the_glass
+hx:silver_tongue

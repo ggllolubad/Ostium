@@ -1,6 +1,6 @@
 'use strict';
 // Helpers for the Elementalist batch EB (2026-12-22): places in metres (parts_el3 cam), foes and him placed by floor point, and the things of its ten cards.
-const K = require('./r2kit'), A = require('./parts_al'), PV = require('./parts_pv'), A2 = require('./parts_al2'), W = require('./parts_bw'), M = require('./parts_el2'), E = require('./parts_el3'), E4 = require('./parts_el4'), E5 = require('./parts_el5'), E6 = require('./parts_el6'), V3 = require('./parts_ve3'), X2 = require('./parts_x2'), { hy, f, smooth, INK } = K;
+const K = require('./r2kit'), A = require('./parts_al'), PV = require('./parts_pv'), A2 = require('./parts_al2'), W = require('./parts_bw'), M = require('./parts_el2'), E = require('./parts_el3'), E4 = require('./parts_el4'), E5 = require('./parts_el5'), E6 = require('./parts_el6'), V3 = Object.assign({}, require('./parts_ve3'), require('./parts_el9').as3), X2 = require('./parts_x2'), { hy, f, smooth, INK } = K;
 const { mix } = require('../dyn_kit'), G = v => (Math.round(v * 100) / 100).toString(), SOFT = 'filter="url(#soft)"', D2 = Math.PI / 180, rng = PV.rng11, CC = M.CC, warp = M.warp, SKIN = '#c4a184';
 const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), PL = A2.PL, len = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]), ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]), shadow = A2.shadow, BG = A2.BG;
 const clip = (C, d, fn, rule = '') => { const id = 'c8' + C.id_(); C.def(`<clipPath id="${id}"><path d="${d}" ${rule}/></clipPath>`); C.raw(`<g clip-path="url(#${id})">`); fn(); C.raw('</g>'); };
