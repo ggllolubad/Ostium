@@ -27,13 +27,13 @@ void build() {
     chain(hang_({-1.5f, 3.42f, -.02f}, {stemX(2.2f) + .1f, 2.45f, -.3f}, .12f), .016f);
     icicles({.9f, 2.86f, -.1f}, {-2.2f, 3.66f, -.1f}, 16, .42f, .020f, 4); icicles({.0f, 2.98f, -.32f}, {1.9f, 3.0f, -1.12f}, 15, .34f, .018f, 7);
     // ---- her. She faces along the ship's way (-X): bigger than life
-    const float S = 1.42f; at({-.36f, .40f, 0}, facing(V(-1, 0, 0)), [&] { Pose q = stand(); q.s = S; q.pel = V(0, 1.10f, .02f); q.lean = 15; q.bend = -10; q.nod = 20; q.turnH = 14; q.tilt = -4; Person P0 = solve(q); q.hand[0] = P0.cst + mul(P0.Rc, V(-.022f, .030f, .218f)) * S; q.hand[1] = P0.cst + mul(P0.Rc, V(.030f, .085f, .198f)) * S; q.fing[0] = V(-.66f, .80f, .0f); q.fing[1] = V(.66f, .78f, .0f); q.back[0] = V(.1f, .35f, 1); q.back[1] = V(-.1f, .35f, 1); q.hs[0] = q.hs[1] = OPEN; q.elb[0] = V(1, -1.0f, .05f); q.elb[1] = V(-1, -1.0f, .05f); for (int i : {0, 1}) q.foot[i] = V(i ? -.06f : .06f, .52f, -.95f), q.kne[i] = V(0, .1f, 1); Person P = solve(q);
-      Face F; F.age = .22f; F.open = .16f; F.brow = -.8f; F.gaunt = .15f; F.stubble = 0; F.nose = .8f; F.jaw = .8f; F.wide = .97f; F.brows = 0x4a3420; F.smile = -.25f; Mat sk = oak; sk.k = WOOD;
+    const float S = 1.42f; at({-.36f, .40f, 0}, facing(V(-1, 0, 0)), [&] { Pose q = stand(); q.s = S; q.pel = V(0, 1.10f, .02f); q.lean = 15; q.bend = -10; q.nod = 20; q.turnH = 14; q.tilt = -4; Person P0 = solve(q); q.hand[0] = P0.cst + mul(P0.Rc, V(-.030f, .020f, .190f)) * S; q.hand[1] = P0.cst + mul(P0.Rc, V(.030f, .055f, .205f)) * S; q.fing[0] = mul(P0.Rc, V(-.86f, .50f, -.22f)); q.fing[1] = mul(P0.Rc, V(.86f, .50f, -.25f)); q.back[0] = mul(P0.Rc, V(-.15f, .25f, 1)); q.back[1] = mul(P0.Rc, V(.15f, .25f, 1)); q.hs[0] = q.hs[1] = RELAX; q.elb[0] = V(1, -1.0f, .05f); q.elb[1] = V(-1, -1.0f, .05f); for (int i : {0, 1}) q.foot[i] = V(i ? -.06f : .06f, .52f, -.95f), q.kne[i] = V(0, .1f, 1); Person P = solve(q);
+      Face F; F.age = .22f; F.open = .16f; F.brow = -.8f; F.gaunt = .15f; F.stubble = 0; F.nose = .8f; F.jaw = .8f; F.fem = 1; F.wide = .97f; F.brows = 0x4a3420; F.smile = -.25f; Mat sk = oak; sk.k = WOOD;
       auto old = [](Sf &s) { frostOn(s, .15f); };
       { Obj &h = head(P, F, sk); auto pf = h.paint; h.paint = [=](Sf &s) { pf(s); s.al = s.al * .97f; frostOn(s, .06f); }; }
       { Obj &n = neck(P, sk); n.tex = [](v3 p) { return V(p.y, p.x, p.z); }; }
-      Coat c; c.hem = .86f; c.bust = 1.0f; c.belt = 1; c.fold_ = .020f; c.loose = .012f; c.rag = false; c.n = 10; c.flare = .02f; Obj &g = coat(P, oak, c); g.paint = old; g.tex = [](v3 p) { return V(p.y, p.x, p.z * .6f); };
-      for (int i : {0, 1}) { sleeve(P, i, oak, .010f, .05f, .88f).paint = old; Obj &hd = hand(P, i, sk, OPEN, .0004f, 0x7a5c3a); hd.id += 0; }
+      Coat c; c.hem = .86f; c.bust = .85f; c.belt = 1; c.fold_ = .020f; c.loose = .012f; c.rag = false; c.n = 10; c.flare = .02f; Obj &g = coat(P, oak, c); g.paint = old; g.tex = [](v3 p) { return V(p.y, p.x, p.z * .6f); };
+      for (int i : {0, 1}) { sleeve(P, i, oak, .010f, .05f, .88f).paint = old; Obj &hd = hand(P, i, sk, RELAX, .0004f, 0x7a5c3a, 14); hd.id += 0; }
       hair(P, 2, mat(HAIR, 0x54391f, 0x7d5c36, .3f, 22), .30f);
       // tears: from each lid down the cheek, off the chin and jaw, and off her hands
       Mat ice = mat(PLAIN, 0xbcd6e0, 0xecf4f4, 1, 60); auto fp = [&](float x, float y, float z) { return P.hd + mul(P.Rh, V(x, y, z)) * S; };

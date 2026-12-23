@@ -2,6 +2,12 @@
 #pragma once
 #include "kit.h"
 // a pen line where v crosses a whole number; w: width in metres of v's own scale; only drawn when the camera is near enough
+// ---- how cloth lies. fold: ridges with sharp valleys
+IN float fold(float v) { return fabsf(sinf(v * PI)) - .64f; }
+// cloth: each fold leans over the next, steep on one side and flat on the other, no two of one size. v counts them; n: how many go round before the first comes again
+IN float crease(float v, float sd = 0, int n = 997) { float f = floorf(v), t = v - f; int i = ((int)f % n + n) % n, S = (int)(sd * 13); float a = .16f + .30f * h1(i, S), A = .25f + .75f * h1(i, S, 1), y = t < a ? t / a : (1 - t) / (1 - a); return A * y * (1.5f - .5f * y) - .38f; }
+// crests that run together and part again, sharp on top: cloth dragged across what is under it. q: about one crest to a unit
+static float drag_(v3 q) { return (1 - fminf(1, fabsf(ns(q)) * 2.5f)) - .35f; }
 IN float penline(float v, float w) { float f = fabsf(v - roundf(v)); return ss(w, w * .35f, f); }
 static void stuff(Sf &s, const Mat &m) { v3 q = s.q * m.sc; float S = s.seed * 3.1f; v3 o = V(S, S * .7f, -S); float n1 = ns(q * 3.f + o), n2 = fbm(q * 11.f + o, 3), n3 = ns(q * 60.f + o); v3 nl = inv(s.o->T.R, s.n);
   switch (m.k) {

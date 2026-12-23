@@ -82,7 +82,8 @@ def tone(G, L, S, x0, y0, mirror=False):
     out = out + (rgb(L["shadow"]) * .30) * (1 - np.clip(t2, 0, 1))[..., None] ** 2 * (al.mean(-1, keepdims=True) > .02)
     sp = G[..., 14] * G[..., 17]; sp = ss(.10, .22, sp + wob * .05) * .55 + ss(.35, .5, sp + wob * .06) * .6
     out = out + sp[..., None] * L["sheen"] * col
-    out = np.where(G[..., 18:19] > 0, al * (1 + G[..., 18:19]), out)
+    # own light: a little of it only lifts the shading, a lot of it stands for it; the least trace (under .01) marks a sky, which is not lit at all
+    em = G[..., 18:19]; k = np.where((em > 0) & (em < .0105), 1, ss(.25, .55, em)); out = np.where(em > 0, (out + al * em * 1.4) * (1 - k) + al * (1 + em) * k, out)
     return out, t2
 
 
@@ -145,7 +146,7 @@ def lines(G, L, S, x0, y0, SS=1):
 
 
 def draw(G, L, S, x0, y0, SS=1):
-    G = np.asarray(G, np.float32); col, t = tone(G, L, S, x0, y0); H = hatch(G, t, L, S, x0, y0) * (G[..., 18] <= 0); ink, pale = lines(G, L, S, x0, y0, SS); I = rgb(L["ink"])
+    G = np.asarray(G, np.float32); col, t = tone(G, L, S, x0, y0); H = hatch(G, t, L, S, x0, y0) * np.where((G[..., 18] > 0) & (G[..., 18] < .0105), 0, ss(.4, .1, G[..., 18])); ink, pale = lines(G, L, S, x0, y0, SS); I = rgb(L["ink"])
     grit = noise(t.shape, x0, y0, max(SS, .34 * S), 31) * .5 + noise(t.shape, x0, y0, max(SS, .9 * S), 32) * .5
     col = col * (1 + .10 * grit[..., None])
     col = col + pale[..., None] * L["edge"] * (.05 + col * .9) * (.35 + t[..., None])
