@@ -4,7 +4,7 @@
 import os,subprocess,sys,glob
 from PIL import Image,ImageChops,ImageStat
 CM='/home/claude/cardart_cm/';fs=sys.argv[1:]
-ALL='al bm bw du el hx or pv sh ve wo'.split();fs=ALL if fs==['all'] else fs
+ALL='al bm bw du el hx or pv sh ve wo ex cu ey'.split();fs=ALL if fs==['all'] else fs
 sys.path.insert(0,CM+'sheets/audit');import state
 for b in fs:
     ks=[]
