@@ -22,5 +22,5 @@ module.exports = (course = 'fire') => N30.frost30(() => {
   { const wr = m.wr_n, ha = -14, hk = 0.4, H = E6.hand6(C, wr, ha, hk, { course, side: 1, spread: 1.25 }), S = E6.sleeve6(C, m.el_n, wr, ha, 34 * hk, {}); { const w2 = m.wr_f, a2 = -4, k2 = 0.36, H2 = E6.hand6(C, w2, a2, k2, { course, side: 1, spread: 1.25 }), S2 = E6.sleeve6(C, m.el_f, w2, a2, 34 * k2, {}); m.top('f', ['mouth', 'fore', 'sleeve'], true); E9.graded(C, () => { S2.back(); H2.draw(); S2.front(); }); m.top('f', ['sleeve']); } m.top('n', ['mouth', 'fore', 'sleeve'], true); E9.graded(C, () => { S.back(); H.draw(); S.front(); }); m.top('n', ['sleeve']); }
   // the sword, turned aside at the shell's edge; sparks where it struck
   F.sword([-28, -270], [-92, -252], [-112, -336], Math.atan2(hit[1] - (fp[1] - 336 * k), hit[0] - (fp[0] - 112 * k)) * 57.3, 150, 11); { const h = [hit[0] + 8, hit[1] + 2]; PV.halo(C, h, 60, 0.9, '#ffffff'); for (let i = 0; i < 9; i++) { const t = (-170 + i * 27) / 57.3, l0 = 26, l1 = 40 + (i * 37 % 40); C.raw(`<path d="${M.taper([[h[0] + Math.cos(t) * l0, h[1] + Math.sin(t) * l0], [h[0] + Math.cos(t) * l1, h[1] + Math.sin(t) * l1]], 5, 0.6)}" fill="#fff8e4"/>`); } } F.eyes(); PV.flipCard(C); return C.svg();
-});
+}, { out: [566, 322] });
 module.exports.courses = true;
