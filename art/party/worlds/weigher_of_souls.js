@@ -34,7 +34,7 @@ function weigher() {
 
   // ================= feet, side by side, long; the near one short of a toe
   for (const [s, x, t] of [['_f', 972, dk(SK0, 0.32)], ['_n', 842, SK0]]) { f.bone('shin' + s); Q.bareShin(f, [x + 4, 1560], [x, 1786], [x - 52, GY - 3], [x + 82, GY], [x + 146, GY], 108, t, ['shin' + s, 'foot' + s], { nail: dk(t, 0.15)[1] }); }
-  f.bone('foot_n'); { const p = [964, GY - 22]; f.flat([[p[0] - 12, p[1] - 9], [p[0] + 9, p[1] - 11], [p[0] + 34, p[1] - 4], [p[0] + 36, p[1] + 9], [p[0] + 6, p[1] + 9], [p[0] - 10, p[1] + 6]].map(q => [...q, 1]), '#0b070f', { stroke: VIO.d, sw: 2 }); }
+  f.bone('foot_n'); { const p = [964, GY - 22]; f.flat([[p[0] - 12, p[1] - 9], [p[0] + 9, p[1] - 11], [p[0] + 14, p[1] - 4], [p[0] + 13, p[1] + 9], [p[0] + 4, p[1] + 9], [p[0] - 8, p[1] + 6]].map(q => [...q, 1]), '#0b070f', { stroke: VIO.d, sw: 2 }); }
   K.burn([858, 1640], 1.6, 170, 7, { in: [[790, 1500], [910, 1500], [900, 1800], [800, 1800]], dep: 3 });
 
   // ================= the robe: black, dead straight, breaking just clear of the feet
@@ -64,7 +64,7 @@ function weigher() {
 
   // ================= neck and head
   f.bone('head');
-  K.neck([[826, 716], [848, 654], [860, 520], [952, 546], [972, 620], [986, 700], [940, 726], [880, 730]], [908, 690], [908, 540], 58, 52, SK0, { jaw: 0.5, after: () => { K.burn([870, 716], -1.2, 130, 7, { in: null, dep: 3 }); } });
+  K.neck([[778, 706], [812, 668], [848, 634], [860, 520], [952, 546], [966, 616], [1004, 656], [1046, 690], [1010, 728], [906, 740], [800, 730]], [908, 690], [908, 540], 58, 52, SK0, { jaw: 0.5, after: () => { K.burn([870, 716], -1.2, 130, 7, { in: null, dep: 3 }); } });
   head(f, HF, SKIN, { relief: { step: 2.8, noise: 0.03 }, eye: 'shut', gaunt: 0.9, wide: -0.5, brow: 0.7, browCol: '#3a3244', age: 0.35, nose: [0.004, 0.02], lk: 2.1, over: () => { K.crack(h1([0.0, -0.5]), 1.35, 120, 12, { in: null, t: SK0, dep: 2 }); K.crack(h1([0.1, 0.12]), 1.2, 90, 8, { in: null, t: SK0, dep: 1 }); K.burn(h1([-0.02, -0.48]), 1.5, 180, 7, { in: null, dep: 3 }); K.burn(h1([-0.12, 0.3]), -0.3, 90, 6, { in: null, dep: 2 }); } });
   // hair parted from the needle and hanging plumb: one curtain behind the ear, one before it
   const hank = (a, b, w) => K.rib([h1(a), h1([(a[0] + b[0]) / 2 - 0.03, a[1] * 0.4 + b[1] * 0.6 - 0.1]), h1(b)], [w * 0.8, w, w * 0.9, w * 0.5], HR, { ih: 3.4, iw: 1.3, o: { step: 2.8, hatch: 0, soft: 5 }, after: q => { for (const v of [-0.6, -0.2, 0.2, 0.55]) f.line([q(0, v), q(0.3, v * 0.9), q(0.65, v), q(0.95, v * 0.7)], 2, v === -0.2 || v === 0.55 ? HR[0] : HR[4], { op: 0.7 }); } });

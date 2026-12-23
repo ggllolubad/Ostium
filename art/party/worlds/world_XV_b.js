@@ -1838,7 +1838,7 @@ module.exports = {
     { key: 'rift_crawler', name: 'Rift Crawler', tier: 'large', w: 1250, h: TIERS.large[1], flip: true, build: require('./rift_crawler').build },
     { key: 'recording_angel', name: 'The Recording Angel', tier: 'elite', w: 1200, h: 1500, flip: true, build: require('./recording_angel').build },
     { key: 'weigher_of_souls', name: 'The Weigher of Souls', tier: 'elite', w: 1800, h: 1900, flip: true, build: require('./weigher_of_souls').build },
-    { key: 'wheel_of_thrones', name: 'The Wheel of Thrones', tier: 'ruler', w: 2000, h: 2400, flip: true, build: wheelOfThrones },
-    { key: 'fourfold_beast', name: 'The Fourfold Beast', tier: 'ruler', w: 2000, h: 1800, flip: true, build: fourfoldBeast },
+    { key: 'wheel_of_thrones', name: 'The Wheel of Thrones', tier: 'ruler', w: 2000, h: 2400, flip: true, build: require('./wheel_of_thrones').build },
+    { key: 'fourfold_beast', name: 'The Fourfold Beast', tier: 'ruler', w: 2000, h: 1800, flip: true, build: require('./fourfold_beast').build },
   ],
 };
