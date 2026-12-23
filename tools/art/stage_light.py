@@ -95,7 +95,7 @@ def bake(room, d):
     around = float(np.mean(np.sort(lum(np.clip(see[hit == 1], 0, 1)).ravel())[: int((hit == 1).sum() * .97)])); cx = slice(int(nx * .16), int(nx * .84)); mine = float(lum(Kf[ny // 3:, cx, 4]).mean()) * .38
     expo = float(np.clip((1.25 * around / mine) ** .7, .85, 1)); Kf[:, :, :5] *= expo
     # read at a glance: a figure in the dark is held up a little and one in full day held down, all its sides alike, so that lit and shaded keep their difference
-    F = cv2.GaussianBlur(np.maximum(lum(Kf[:, :, 4]), .05).astype(np.float32), (0, 0), 2.).astype(float); Kf[:, :, :5] *= (.82 * F ** -.32)[..., None, None]
+    F = cv2.GaussianBlur(np.maximum(lum(Kf[:, :, 4]), .05).astype(np.float32), (0, 0), 2.).astype(float); Kf[:, :, :5] *= (.84 * F ** -.40)[..., None, None]
     # the brightest side ends where the pen's own paint ends (the white card: about 1.1), however strong the lamp
     m = np.maximum(Kf[:, :, :5].max(-1, keepdims=True), 1e-4); Kf[:, :, :5] *= np.where(m > .7, .7 + .55 * (1 - np.exp(-(m - .7) / .55)), m) / m; r, l, u, dn, fr, back = [Kf[:, :, f] for f in range(6)]
     # what lies straight behind the figure at each place: its glare wraps round the edge
