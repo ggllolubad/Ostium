@@ -642,6 +642,7 @@ func open_church() -> void:
 		run_ui.follow_church()
 		return
 	run_ui.show_hub()
+	Tutor.event("place:church")
 	if not run_ui.crypt_offer_open:   # the crypt's offer comes first; the doors lesson after it
 		Tutor.offer("church")
 
@@ -932,16 +933,14 @@ func _crypt_next() -> void:
 	crypt_pos += 1
 	_start_crypt_fight()
 
-## The crypt is done: the Abbot's thanks the first time, every lesson it teaches marked learnt, back up to the church.
+## The crypt is done: the Abbot's thanks the first time, back up to the church. A tip whose moment never came waits for
+## the first real fight.
 func _crypt_finish() -> void:
 	Run.meta_load()
 	if not bool(Run.meta.get("crypt_done", false)):
 		Run.meta.ostia = int(Run.meta.get("ostia", 0)) + int(Data.CRYPT.get("gift", 30))
 		Run.meta.crypt_done = true
 	Run.meta.crypt_offered = true
-	for id in Data.CRYPT.get("basics", []):
-		if not Tutor.is_done(id):
-			Tutor.done_list().append(id)
 	Run.meta_save()
 
 func _crypt_leave() -> void:
@@ -2555,7 +2554,12 @@ func _queue(a: Dictionary) -> void:
 	plan.append(a)
 	Sfx.play("card.queue")
 	refresh_all()
+	if String(a.get("source", "")) == "kit":
+		Tutor.event("kit:" + String(a.card))
 	Tutor.event("queued")
+	if _order_tip:
+		_order_tip = false
+		Tutor.offer.call_deferred("combat_order")   # after this frame, when the slot is on the board to be pointed at
 
 func remove_slot(i: int) -> void:
 	if resolving or i < 0 or i >= plan.size():
@@ -3672,6 +3676,12 @@ func _tutor_targets() -> void:
 			if c is Button and c.has_meta("kit"):
 				r = c.get_global_rect() if r.size == Vector2.ZERO else r.merge(c.get_global_rect())
 		return r)
+	Tutor.provide("swap", func(_x: String) -> Rect2:   # the rearmost hero's Swap (the hands are built from rank I back)
+		var r := Rect2()
+		for c in hand_layer.get_children():
+			if c is Button and String(c.get_meta("kit", "")) == "swap":
+				r = c.get_global_rect()
+		return r)
 	Tutor.provide("belt", func(_x) -> Rect2: return pile_belt.get_global_rect())   # the belt's pile
 	Tutor.provide("kitof", func(kid: String) -> Rect2:   # one calling's kit button
 		for c in hand_layer.get_children():
@@ -3689,61 +3699,80 @@ func _units_rect(units: Array) -> Rect2:
 
 ## Offers the combat lessons whose moment has come: the first fight, the first course on a foe, a Conjunction ready in
 ## hand, guarded foes, a fraying or dying hero, the first elite and ruler.
+var _order_tip := false
 func _tutor_combat() -> void:
 	if s.is_empty() or s.outcome != "" or resolving or not Tutor.enabled() or coop_on():   # lessons are off in co-op
 		return
-	if not Tutor.is_done("combat_basics"):
-		var pick := ""
-		for h in s.heroes:
-			for c in h.hand:
-				if pick == "" and Data.CARDS[c].target == "enemy" and Combat.cost_of(s, h, c) <= energy_left():
-					pick = c
-		if pick == "":
-			for h in s.heroes:
-				if pick == "" and not h.hand.is_empty():
-					pick = h.hand[0]
-		if pick != "":
-			Tutor.offer("combat_basics", {"card": Data.CARDS[pick].name, "card_id": pick})
-	# one teaching lesson a round once the basics are done (2026-12-03): reading a foe, then from the second round the
-	# callings' primers, then the belt; the moment lessons below (courses, defences, stress...) still come when they happen
-	if Tutor.is_done("combat_basics") and not Tutor.busy():
-		var offered := false
-		if not Tutor.is_done("combat_foes"):
-			for e in s.enemies:
-				if not e.dead and (not e.get("resist", {}).is_empty() or not Data.ENEMIES.get(String(e.key), {}).get("traits", []).is_empty()):
-					Tutor.offer("combat_foes", {"foe": e.name, "foe_id": e.id})
-					offered = true
-					break
-		if not offered and int(s.round) >= 2:
-			for h in s.heroes:
-				var lid: String = "calling_" + String(h.key)
-				if not Tutor.is_done(lid) and not Tutor.lesson_of(lid).is_empty() and int(h.hp) > 0:
-					Tutor.offer(lid, {"hero": h.name, "hero_id": h.id})
-					offered = true
-					break
-		if not offered and not s.get("belt", []).is_empty():
-			Tutor.offer("combat_flask")
-	var tier: String = Data.ENCOUNTERS[encounter_idx].tier if encounter_idx >= 0 and encounter_idx < Data.ENCOUNTERS.size() else "foe"
-	if tier == "elite":
-		Tutor.offer("combat_elite")
-	elif tier == "boss":
-		Tutor.offer("combat_ruler")
-	for e in s.enemies:
-		for el in Data.ELEMENTS:
-			if e.elements[el] > 0:
-				Tutor.offer("combat_courses", {"foe": e.name, "foe_id": e.id, "elem": el.capitalize()})
-				var conj := _conj_card(e, el)
-				if not conj.is_empty():
-					Tutor.offer("combat_conj", {"foe": e.name, "foe_id": e.id, "elem": el.capitalize(), "elem2": conj[1].capitalize(),
-						"card": Data.CARDS[conj[0]].name, "card_id": conj[0]})
-				break
-		if e.block > 0 or e.ward > 0 or int(e.get("plate", 0)) > 0:
-			Tutor.offer("combat_defences", {"foe": e.name, "foe_id": e.id})
+	_order_tip = false
+	if Tutor.busy():
+		return
+	# one tip a round (2026-12-23), whichever matters most now; the rest keep until a later round. Each is [id, context]
+	var due := []
 	for h in s.heroes:
 		if h.get("deaths_door", false):
-			Tutor.offer("combat_dd", {"hero": h.name, "hero_id": h.id})
-		elif int(h.stress) >= 50:
-			Tutor.offer("combat_stress", {"hero": h.name, "hero_id": h.id})
+			due.append(["combat_dd", {"hero": h.name, "hero_id": h.id}])
+	var pick := ""
+	for h in s.heroes:
+		for c in h.hand:
+			if pick == "" and Data.CARDS[c].target == "enemy" and Combat.cost_of(s, h, c) <= energy_left():
+				pick = c
+	if pick == "":
+		for h in s.heroes:
+			if pick == "" and not h.hand.is_empty():
+				pick = h.hand[0]
+	if pick != "" and not Tutor.is_done("combat_basics"):
+		due.append(["combat_basics", {"card": Data.CARDS[pick].name, "card_id": pick}])
+	var tier: String = Data.ENCOUNTERS[encounter_idx].tier if encounter_idx >= 0 and encounter_idx < Data.ENCOUNTERS.size() else "foe"
+	if tier == "elite":
+		due.append(["combat_elite", {}])
+	elif tier == "boss":
+		due.append(["combat_ruler", {}])
+	for e in s.enemies:
+		for el in Data.ELEMENTS:
+			if not e.dead and e.elements[el] > 0:
+				var conj := _conj_card(e, el)
+				if not conj.is_empty():
+					due.append(["combat_conj", {"foe": e.name, "foe_id": e.id, "elem": el.capitalize(), "elem2": conj[1].capitalize(),
+						"card": Data.CARDS[conj[0]].name, "card_id": conj[0]}])
+				due.append(["combat_courses", {"foe": e.name, "foe_id": e.id, "elem": el.capitalize()}])
+				break
+		if not e.dead and (e.block > 0 or e.ward > 0 or int(e.get("plate", 0)) > 0):
+			due.append(["combat_defences", {"foe": e.name, "foe_id": e.id}])
+	for h in s.heroes:
+		if int(h.stress) >= 50 and not h.get("deaths_door", false):
+			due.append(["combat_stress", {"hero": h.name, "hero_id": h.id}])
+	for e in s.enemies:
+		if not e.dead and (not e.get("resist", {}).is_empty() or not Data.ENEMIES.get(String(e.key), {}).get("traits", []).is_empty()):
+			due.append(["combat_foes", {"foe": e.name, "foe_id": e.id}])
+			break
+	due.append(["combat_order", {}])
+	if pick != "":
+		due.append(["combat_ranks", {"card_id": pick}])
+	due.append(["combat_swap", {}])
+	for h in s.heroes:
+		if int(h.hp) > 0:
+			due.append(["calling_" + String(h.key), {"hero": h.name, "hero_id": h.id}])
+	if not s.get("belt", []).is_empty():
+		due.append(["combat_flask", {}])
+	if crypt:   # each fight of the crypt has its own few tips, in its own order (data/crypt.json); an earlier fight's come first
+		var plan_of := []
+		for i in crypt_pos + 1:
+			plan_of.append_array(Data.CRYPT.fights[i].get("teach", []))
+		var by_id := {}
+		for d in due:
+			if not by_id.has(d[0]):
+				by_id[d[0]] = d
+		due = []
+		for id in plan_of:
+			if by_id.has(id):
+				due.append(by_id[id])
+	for d in due:
+		if not Tutor.is_done(d[0]) and not Tutor.lesson_of(d[0]).is_empty():
+			if d[0] == "combat_order" and plan.is_empty():
+				_order_tip = true   # it is about a card in the Ordo: this round's tip waits for one (_queue)
+			else:
+				Tutor.offer(d[0], d[1])
+			return
 
 ## A card in hand that would lay a different, Volatile course on this foe: [card id, its course], or [].
 func _conj_card(e: Dictionary, held: String) -> Array:

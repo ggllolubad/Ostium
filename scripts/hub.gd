@@ -127,10 +127,6 @@ func show_garth() -> void:
 			note(Demo.ABBEY_NOTE)
 	elif title_ui == null and input_on:   # not behind the title screen: the lesson waits for the player to arrive
 		Tutor.offer("abbey_garth")
-		if Tutor.is_done("room_guesthouse"):
-			# back in the yard after the Guesthouse, before the first descent: every door, one line each; each keeper
-			# still explains their room in full the first time it is entered (Cole, 2026-12-02)
-			Tutor.offer("abbey_tour")
 
 func _ring_pressed(key: String) -> void:
 	if not input_on or panel != null:
@@ -1428,12 +1424,19 @@ func _play() -> void:
 		# the company board, now: the garth's HUD was built before the gate opened or the host's abbey arrived, so the
 		# board only appeared after a building was entered and left (Cole, 2026-12-08)
 		_presence()
-		input_on = true
-		if Demo.active():
-			demo_noted = true
-			note(Demo.ABBEY_NOTE)
+		if Welcome.due():   # a new save: what this is, and whether to have tips (Cole, 2026-12-23)
+			Welcome.open(self, _arrived)
 		else:
-			Tutor.offer("abbey_garth"))
+			_arrived())
+
+## The yard is the player's: the first tip, or the demo's word about the other buildings.
+func _arrived() -> void:
+	input_on = true
+	if Demo.active():
+		demo_noted = true
+		if not Tutor.enabled() or Tutor.is_done("abbey_garth"):   # the demo's first tip says the same
+			note(Demo.ABBEY_NOTE)
+	Tutor.offer("abbey_garth")
 
 func _continue() -> void:
 	if title_ui:

@@ -556,6 +556,9 @@ func show_hub() -> void:
 		row.append(["Abandon the descent", _abandon_ask, "Turn back for good. The company comes home more stressed, the descent pays only half its Ostia, and all but one of its finds are left behind. From a fight it is a rout, and costs more."])
 	else:
 		_go("Prepare the expedition", Vector2(1010, 736), Vector2(480, 76), show_prepare)
+		var sc := screen
+		Tutor.provide("prepare", func(_x: String) -> Rect2:   # the church's tip points at it
+			return Rect2(screen.get_global_transform() * Vector2(1010, 736), Vector2(480, 76)) if is_instance_valid(sc) and sc == screen else Rect2())
 	if road_open and not underway:
 		row.append(["Cast lots", _cast_lots, "Choose a random door."])
 	if OS.is_debug_build():
@@ -596,7 +599,7 @@ func _crypt_offer() -> void:
 	_lbl("The crypt beneath the church", Vector2(820, 262), Vector2(500, 44), 30, UiStyle.font_bl, UiStyle.RED_D)
 	_lbl("\u201cBefore you open a door, come down to the crypt with me. Rats and worse live under these flags, nothing the order cannot handle. Four short fights, and you will know the Ordo before it matters.\u201d The Abbot", Vector2(820, 316), Vector2(500, 120), 18, UiStyle.font_it, UiStyle.INK)
 	_btn("Go down to the crypt (combat tutorial)", Vector2(820, 446), Vector2(500, 60), _go_crypt, null, "A fixed company of Bulwark, Duelist and Elementalist. Full health between fights. The order pays %d Ostia the first time." % int(Data.CRYPT.get("gift", 30)))
-	_btn("I know the Ordo; skip it", Vector2(820, 520), Vector2(500, 60), _skip_crypt, null, "The combat basics are marked learnt. The crypt stays open: its side door is at the right end of the church.")
+	_btn("Skip it", Vector2(820, 520), Vector2(500, 60), _skip_crypt, null, "Tips will come in your first real fight instead. The crypt stays open: its side door is at the right end of the church.")
 
 func _go_crypt() -> void:
 	Run.meta.crypt_offered = true
@@ -606,9 +609,6 @@ func _go_crypt() -> void:
 
 func _skip_crypt() -> void:
 	Run.meta.crypt_offered = true
-	for id in Data.CRYPT.get("basics", []):
-		if not Tutor.is_done(id):
-			Tutor.done_list().append(id)
 	Run.meta_save()
 	show_hub()
 	Tutor.offer("church")
@@ -653,6 +653,7 @@ func _cast_lots() -> void:
 
 func show_prepare() -> void:
 	Telemetry.where("church: prepare")
+	Tutor.event("place:prepare")
 	Run.meta_load()
 	var w: Dictionary = Data.WORLDS[hub_world]
 	var room: String = w.rooms[1]
