@@ -1,3 +1,345 @@
 {
- "base": "foe_grip_onehand_rooted"
+ "base": "foe_grip_onehand_rooted",
+ "trample": {
+  "dur": 1.05,
+  "impact": 0.58,
+  "still": 0.9,
+  "fx": "melee",
+  "plant": false,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "off": [
+     -16,
+     0
+    ],
+    "b": {
+     "neck": -11,
+     "head": -9,
+     "leg_fn_1": -20,
+     "leg_fn_2": 16,
+     "torso": -7,
+     "head_r": -4,
+     "cloak": 8,
+     "tail": 6
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "snap",
+    "off": [
+     62,
+     0
+    ],
+    "b": {
+     "neck": 13,
+     "head": 9,
+     "leg_fn_1": 44,
+     "leg_fn_2": -58,
+     "leg_fn_3": -66,
+     "torso": 10,
+     "head_r": 8,
+     "cloak": -14,
+     "tail": -10
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "off": [
+     44,
+     0
+    ],
+    "b": {
+     "neck": 8,
+     "head": 5,
+     "leg_fn_1": 28,
+     "leg_fn_2": -34,
+     "leg_fn_3": -36,
+     "torso": 6,
+     "head_r": 5
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   }
+  ]
+ },
+ "spasm": {
+  "dur": 1.0,
+  "impact": 0.5,
+  "release": 0.5,
+  "still": 0.9,
+  "fx": "hex_all",
+  "plant": false,
+  "keys": [
+   {
+    "t": 0.12,
+    "e": "lin",
+    "b": {
+     "neck": -4,
+     "head": 6,
+     "leg_fn_1": 9,
+     "leg_fn_2": -12,
+     "torso": -5,
+     "head_r": 9,
+     "forearm_n": -6,
+     "tail": -5
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.205,
+    "e": "lin",
+    "b": {
+     "neck": 4,
+     "head": -6,
+     "leg_fn_1": -9,
+     "leg_fn_2": 12,
+     "torso": 5,
+     "head_r": -9,
+     "forearm_n": 6,
+     "tail": 5
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.29,
+    "e": "lin",
+    "b": {
+     "neck": -4,
+     "head": 6,
+     "leg_fn_1": 9,
+     "leg_fn_2": -12,
+     "torso": -5,
+     "head_r": 9,
+     "forearm_n": -6,
+     "tail": -5
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.375,
+    "e": "lin",
+    "b": {
+     "neck": 4,
+     "head": -6,
+     "leg_fn_1": -9,
+     "leg_fn_2": 12,
+     "torso": 5,
+     "head_r": -9,
+     "forearm_n": 6,
+     "tail": 5
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.46,
+    "e": "lin",
+    "b": {
+     "neck": -4,
+     "head": 6,
+     "leg_fn_1": 9,
+     "leg_fn_2": -12,
+     "torso": -5,
+     "head_r": 9,
+     "forearm_n": -6,
+     "tail": -5
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.545,
+    "e": "lin",
+    "b": {
+     "neck": 4,
+     "head": -6,
+     "leg_fn_1": -9,
+     "leg_fn_2": 12,
+     "torso": 5,
+     "head_r": -9,
+     "forearm_n": 6,
+     "tail": 5
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.63,
+    "e": "lin",
+    "b": {
+     "neck": -4,
+     "head": 6,
+     "leg_fn_1": 9,
+     "leg_fn_2": -12,
+     "torso": -5,
+     "head_r": 9,
+     "forearm_n": -6,
+     "tail": -5
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.715,
+    "e": "lin",
+    "b": {
+     "neck": 4,
+     "head": -6,
+     "leg_fn_1": -9,
+     "leg_fn_2": 12,
+     "torso": 5,
+     "head_r": -9,
+     "forearm_n": 6,
+     "tail": 5
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "lin",
+    "b": {
+     "neck": -4,
+     "head": 6,
+     "leg_fn_1": 9,
+     "leg_fn_2": -12,
+     "torso": -5,
+     "head_r": 9,
+     "forearm_n": -6,
+     "tail": -5
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   }
+  ]
+ },
+ "death": {
+  "dur": 1.4,
+  "hold": true,
+  "still": 1.0,
+  "plant": true,
+  "keys": [
+   {
+    "t": 0.16,
+    "e": "snap",
+    "b": {
+     "neck": -12,
+     "head": -10,
+     "torso": -10,
+     "head_r": -12,
+     "leg_fn_1": -14
+    },
+    "s": {
+     "body": [
+      -6,
+      4
+     ]
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "io",
+    "b": {
+     "neck": 14,
+     "head": 14,
+     "torso": 18,
+     "head_r": 20,
+     "leg_fn_1": 26,
+     "leg_fn_2": -10,
+     "upperarm_n": 26,
+     "cloak": -10
+    },
+    "s": {
+     "body": [
+      3,
+      16
+     ]
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "in",
+    "b": {
+     "neck": 30,
+     "head": 30,
+     "torso": 38,
+     "head_r": 32,
+     "leg_fn_1": 46,
+     "leg_fn_2": -14,
+     "upperarm_n": 52,
+     "forearm_n": 14,
+     "cloak": -30,
+     "tail": -46
+    },
+    "s": {
+     "body": [
+      6,
+      32
+     ]
+    }
+   }
+  ]
+ },
+ "intents": {
+  "Trampling Lunge": "trample",
+  "Spasm": "spasm"
+ }
 }

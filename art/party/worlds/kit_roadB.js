@@ -31,7 +31,8 @@ function burnLine(f, l, w, o = {}) { if (o.cloth) { f.stroke(l, w * 2.6, '#17110
 function vein(f, l, w = 2.4, br = 22, o = {}) {
   const P = B.walk(F2.spline(l, 5), o.st || 9).map((p, i, A) => i && i < A.length - 1 ? add(p, [rnd(f, -2.2, 2.2), rnd(f, -2.2, 2.2)]) : p), n = P.length - 1;
   for (let i = 1; i < n; i++) { const t = i / n, d = norm(sub(P[Math.min(n, i + 1)], P[i - 1])), a = Math.atan2(d[1], d[0]), s = i % 2 ? 1 : -1; if (f.r() < (o.dense ?? 0.8)) strike(f, P[i], a + s * rnd(f, 0.55, 1.05), br * (1 - t * 0.55) * rnd(f, 0.55, 1.1), w * 0.55 * (1 - t * 0.4), Object.assign({}, o, { depth: 2 })); }
-  for (let i = 0; i < n; i++) burnLine(f, [P[i], P[i + 1]], w * (1 - i / n * 0.6), o);
+  // the trunk is one line, so no beads show where its pieces meet; it thins in three steps
+  const cut = [0, Math.round(n * 0.4), Math.round(n * 0.72), n]; if (o.cloth) { f.stroke(P, w * 2.4, '#17110f', { op: 0.6, taper: 'end' }); for (let k = 0; k < 3; k++) f.line(P.slice(cut[k], cut[k + 1] + 1), w * (0.6 - k * 0.12), VI.mid, { op: 0.7 }); } else { f.stroke(P, w * 2.4, '#5b2f3c', { op: 0.4, taper: 'end' }); for (let k = 0; k < 3; k++) f.line(P.slice(cut[k], cut[k + 1] + 1), w * (1.15 - k * 0.22), VI.deep, { op: 0.75 }); for (let k = 0; k < 3; k++) f.line(P.slice(cut[k], cut[k + 1] + 1), w * (0.46 - k * 0.1), VI.core, { op: 0.8 }); }
 }
 // ---- a sting: a hard shiny welt, green under the skin, its puncture off centre (a slit, not a ring)
 function sting(f, c, r, p = R.skin, o = {}) {
@@ -74,10 +75,10 @@ function cells(f, c, r, k = 1, sq = 0.8) {
 // in the head's own frame), len: how far at each. One mass with uneven points, broken by dark partings
 function stiff(f, hF, ha, H, root, dirs, len, hr, o = {}) {
   const n = root.length - 1, at = (A, t) => { const u = Math.min(n - 1e-4, t * n), i = Math.floor(u); return Array.isArray(A[0]) ? lerp(A[i], A[i + 1], u - i) : A[i] + (A[i + 1] - A[i]) * (u - i); }, m = o.n || 15, out = [], tips = [];
-  for (let i = 0; i < m; i++) { const t = (i + 0.5) / m, a = at(dirs, t) + rnd(f, -0.16, 0.16) + ha, L = at(len, t) * H * rnd(f, 0.62, 1.15), p = hF([at(root, t)])[0], q = add(p, rot([L, rnd(f, -5, 5)], a)); if (i) { const pa = hF([at(root, i / m)])[0]; out.push([...add(pa, rot([L * rnd(f, 0.12, 0.36), 0], a)), 0]); } else out.push([...hF([root[0]])[0], 1]); out.push([...q, 1]); tips.push([p, q, a, L]); }
-  out.push([...hF([root[n]])[0], 1]); const inn = Array.from({ length: 7 }, (_, i) => add(hF([at(root, 1 - i / 6)])[0], rot([-H * 0.09, 0], at(dirs, 1 - i / 6) + ha)));
-  form(f, [...out, ...inn], { fill: hr.c, shadow: hr.d, light: hr.l, shade: 0.2, maxShade: 6, inkW: 0, inkHeavy: 0, hatch: false, k: 0.6, cast: false }, () => { for (const [p, q] of tips) for (let j = 0; j < 4; j++) { const b = add(p, [rnd(f, -6, 6), rnd(f, -6, 6)]); f.stroke([b, lerp(b, q, 0.5), lerp(b, q, rnd(f, 0.8, 1))], rnd(f, 1.2, 2.6), j % 2 ? hr.dd : hr.l, { op: 0.65, taper: 'end' }); } });
-  for (let i = 1; i < out.length - 1; i++) f.line([out[i - 1].slice(0, 2), out[i].slice(0, 2)], i % 2 ? 2.2 : 1.6, INK, { straight: true });
+  for (let i = 0; i < m; i++) { const t = (i + 0.5) / m, a = at(dirs, t) + rnd(f, -0.16, 0.16) + ha, L = at(len, t) * H * rnd(f, 0.62, 1.15), p = hF([at(root, t)])[0], q = add(p, rot([L, rnd(f, -5, 5) * (o.k || 1)], a)); if (i) { const pa = hF([at(root, i / m)])[0]; out.push([...add(pa, rot([L * rnd(f, 0.12, 0.36), 0], a)), 0]); } else out.push([...hF([root[0]])[0], 1]); out.push([...q, 1]); tips.push([p, q, a, L]); }
+  out.push([...hF([root[n]])[0], 1]); const inn = Array.from({ length: 7 }, (_, i) => add(hF([at(root, 1 - i / 6)])[0], rot([-(o.base ?? H * 0.09), 0], at(dirs, 1 - i / 6) + ha)));
+  form(f, [...out, ...inn], { fill: hr.c, shadow: hr.d, light: hr.l, shade: 0.2, maxShade: 6, inkW: 0, inkHeavy: 0, hatch: false, k: 0.6, cast: false }, () => { for (const [p, q] of tips) for (let j = 0; j < 4; j++) { const b = add(p, [rnd(f, -6, 6), rnd(f, -6, 6)]); f.stroke([b, lerp(b, q, 0.5), lerp(b, q, rnd(f, 0.8, 1))], rnd(f, 1.2, 2.6) * (o.k || 1), j % 2 ? hr.dd : hr.l, { op: 0.65, taper: 'end' }); } });
+  for (let i = 1; i < out.length - 1; i++) f.line([out[i - 1].slice(0, 2), out[i].slice(0, 2)], (i % 2 ? 2.2 : 1.6) * (o.k || 1), INK, { straight: true });
   for (const [p, q, a, L] of tips) if (f.r() < 0.6) f.line([lerp(p, q, 0.6), add(q, rot([L * rnd(f, 0.05, 0.3), rnd(f, -3, 3)], a))], 1.1, hr.d);
 }
 // the near ear, drawn again over hair that was laid across it
