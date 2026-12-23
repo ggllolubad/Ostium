@@ -45,6 +45,7 @@ class Mesh:
         """a slow wander of the whole thing in all three directions: nothing is ruled"""
         d = np.stack([fbm(s.V,1/size,1/size,1/size,2,seed+k*7) for k in range(3)],1); s.V = (s.V+d*amp).astype(f32); return s
     def setup(s, mat, obj=None, seed=None, **args):
+        if mat == 'rope' and args.get('lay',5) < 3.3: args.setdefault('edge', .5)      # thread and cord: a full pen line would swallow them
         s.mat = mat; _oid[0] += 1; s.obj = obj if obj is not None else _oid[0]; s.seed = seed if seed is not None else (s.obj*7919)%997; s.args = args; return s
 
 @nb.njit(cache=True)
@@ -140,7 +141,7 @@ def prism(poly, depth, bevel=2.5, steps=3, back=False, L=None):
     o = Mesh(np.concatenate(V), np.concatenate(F)); return o.refine(L) if L else o
 def lathe(prof, seg=48, cap=True, squash=1.0):
     """turned things. prof = [(radius, height)...] from the top down; the axis is y (down). Rest = the solid itself."""
-    p = np.asarray(prof, np.float64); k = len(p); a = np.arange(seg)*2*np.pi/seg
+    p = np.array(prof, np.float64); p[[0,-1],0] = np.where(p[[0,-1],0]<1, .01, p[[0,-1],0]); k = len(p); a = np.arange(seg)*2*np.pi/seg
     V = np.stack([(p[:,0,None]*np.cos(a)).ravel(), np.repeat(p[:,1],seg), (p[:,0,None]*np.sin(a)*squash).ravel()],1)
     i = np.arange(k-1).repeat(seg)*seg; j = np.tile(np.arange(seg),k-1); jn = (j+1)%seg
     F = np.concatenate([np.stack([i+j,i+seg+jn,i+seg+j],1), np.stack([i+j,i+jn,i+seg+jn],1)])

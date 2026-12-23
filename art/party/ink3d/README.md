@@ -41,6 +41,7 @@ Grow it in `S.R` (rest coordinates: stay with the thing when it is bent or moved
 - Nothing straight: every solid gets `refine` then `dent` (1-1.5 units on timber, 2-3 on stone) and outlines go through `rough_poly`.
 - Tones are steps (`T`), not gradients (`cont` .22 is the little that is left). Flat faces want relief of their own: `dent`, `h` in the material.
 - One colour per thing, varied by `seed` or `tones=(...)`. Two or three hues in a wall. Keep tones dark; light does the rest.
+- `lamp=.3` in setup() lets a thing near a fire or candle take less of its colour, so it does not burn out.
 - Pen weight comes from what meets what: thing against thing thick, a fold thinner, a corner thinnest and broken. `edge=.5` in setup() thins a thing's line, `hatch=0` stops strokes.
 - Things that touch or go through each other are fine: the line falls where they meet. Many small parts beat one clever one (a tub = 15 staves).
 

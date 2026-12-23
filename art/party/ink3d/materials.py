@@ -54,7 +54,7 @@ def stone(S, tone='#6d6353', vary=.5, soot=0.0, warm='#7a5f42', cool='#5b5f64', 
 def _stone(S,p,sd,tone,vary,soot,warm,cool,crack,moss,sz):
     n=len(p); a=np.modf(np.abs(np.sin(sd*12.9898)*43758.5))[0]; b=np.modf(np.abs(np.sin(sd*78.233)*24634.6))[0]; c=flat(tone,n)*(1+(a-.5)*.55*vary)[:,None]; c=mix(c,hexc(warm),np.clip(b*2-1,0,1)*vary*.8); c=mix(c,hexc(cool),np.clip(1-b*2,0,1)*vary*.8)
     big=fbm(p,1/(34*sz),1/(22*sz),1/(34*sz),4,3); fine=fbm(p,1/(4.2*sz),1/(4.2*sz),1/(4.2*sz),3,5); c*=(1+big*.17+fine*.07)[:,None]; h=big*1.1*sz+fine*.38*sz; bed=fbm(p,1/(80*sz),1/(5*sz),1/(60*sz),2,7); h+=bed*.35*sz; c*=(1+bed*.06)[:,None]
-    pit=ss(.60,.72,fbm(p,1/(3.4*sz),1/(3.4*sz),1/(3.4*sz),2,9))*ss(-.2,.5,fbm(p,1/(40*sz),1/(40*sz),1/(40*sz),2,10)); h-=pit*.6*sz; cr=ss(.95,.985,ridge(p,1/(75*sz),1/(75*sz),1/(75*sz),3,11))*ss(.15,.5,fbm(p,1/(90*sz),1/(90*sz),1/(90*sz),1,13))*crack; h-=cr*.9*sz; ink=np.maximum(cr*.8,pit*.42)
+    pit=ss(.60,.72,fbm(p,1/(3.4*sz),1/(3.4*sz),1/(3.4*sz),2,9))*ss(-.2,.5,fbm(p,1/(40*sz),1/(40*sz),1/(40*sz),2,10)); h-=pit*.6*sz; an=np.modf(np.abs(np.sin(sd*3.17)*999))[0]*np.pi; e=np.stack([(p[:,0]*np.cos(an)+p[:,1]*np.sin(an)),(p[:,1]*np.cos(an)-p[:,0]*np.sin(an)),p[:,2]],1).astype(f32); cr=ss(.945,.985,ridge(e,1/(260*sz),1/(52*sz),1/(75*sz),3,11))*ss(.1,.45,fbm(p,1/(70*sz),1/(70*sz),1/(90*sz),1,13))*crack; h-=cr*.9*sz; ink=np.maximum(cr*.8,pit*.42)
     tick=ss(.90,.97,ridge(p,1/(26*sz),1/(10*sz),1/20,1,15))*ss(.25,.6,fbm(p,1/(30*sz),1/(30*sz),1/30,2,17)); ink=np.maximum(ink,tick*.42)
     if moss: m=ss(.1,.6,fbm(p,1/30,1/30,1/30,4,19)+S.cav*.7)*moss; c=mix(c,hexc('#4a5230'),m*.75); h+=m*fine*.6
     if soot: c=mix(c,hexc('#15110f'),np.clip(soot,0,1)*np.clip(.75+big*.6,0,1) if np.isscalar(soot) else soot)
@@ -73,11 +73,12 @@ def rope(S, tone='#9a8258', lay=5.0, r=4.0):
 def cloth(S, tone='#8d7f66', weave=2.4, thread=.5, stain=.4, pale='#c9bda0', dirt='#3a2e22'):
     p=shift(S); n=len(p); x=p[:,0]/weave; y=p[:,1]/weave; o=(np.floor(x)+np.floor(y))%2; fx=np.abs(x-np.floor(x)-.5)*2; fy=np.abs(y-np.floor(y)-.5)*2; k=np.where(o>0,1-fx**2*.8,1-fy**2*.8); sl=fbm(p,1/60,1/2.4,1,2,3)+fbm(p,1/2.4,1/60,1,2,5); c=flat(tone,n)*(1+(k-.7)*.16*thread+sl*.05)[:,None]
     st=ss(.2,.8,fbm(p,1/70,1/70,1/70,4,7))*stain; c=mix(c,hexc(dirt),st*.4); return dict(col=wearing(S,c,None,None,pale,edge=.5,grime=.8),h=k*.22*thread+sl*.12,ink=np.zeros(n,f32))
-def vellum(S, tone='#cdb98c', age=.5, pores=.6, stain=.4, edge_px=26, W=600, H=600, side=0, rule=None, art=None):
+def vellum(S, tone='#cdb98c', age=.5, pores=.6, stain=.4, edge_px=26, W=600, H=600, gutter=0.0, art=None):
     """skin, limed and scraped. UV 0..1 over the leaf (W x H units) browns it toward its edges. art: RGBA picture laid on by UV"""
     p=shift(S); n=len(p); big=fbm(p,1/150,1/150,1/150,4,3); f=fbm(p,1/9,1/9,1/9,3,5); c=flat(tone,n)*(1+big*.055+f*.018)[:,None]; u,v=S.UV[:,0],S.UV[:,1]; d=np.minimum(np.minimum(u,1-u)*W,np.minimum(v,1-v)*H)+f*7+big*9
-    c=mix(c,hexc('#8f6d3e'),(ss(edge_px*2.6,0,d)*.42+ss(edge_px*.7,0,d)*.4)*age); st=ss(.42,.6,fbm(p,1/120,1/120,1/120,4,17)); rim=st*(1-st)*4; c=mix(c,hexc('#9c7a48'),(st*.22+rim*.25)*stain)
-    po=ss(.60,.78,fbm(p,1/2.3,1/2.3,1/2.3,1,7))*ss(.05,.6,fbm(p,1/80,1/80,1/80,3,9)); c=mix(c,hexc('#8a6a42'),po*.45*pores); ve=ss(.95,.99,ridge(p,1/170,1/170,1/170,2,11))*.22; c=mix(c,hexc('#a58a5e'),ve)
+    c=mix(c,hexc('#8f6d3e'),(ss(edge_px*2.6,0,d)*.42+ss(edge_px*.7,0,d)*.4)*age); st=ss(.46,.74,fbm(p,1/170,1/170,1/170,4,17)); rim=np.exp(-((st-.12)/.09)**2)*(st>.005); c=mix(c,hexc('#9c7a48'),(st*.26+rim*.16)*stain)
+    po=ss(.60,.78,fbm(p,1/2.3,1/2.3,1/2.3,1,7))*ss(.05,.6,fbm(p,1/80,1/80,1/80,3,9)); c=mix(c,hexc('#8a6a42'),po*.45*pores)
+    if gutter: x=np.abs(S.R[:,0]); c=mix(c,hexc('#3a2616'),gutter*(np.exp(-(x/15)**1.3)*.75+np.exp(-(x/52)**1.6)*.34)); c=mix(c,hexc('#efe0ba'),gutter*np.exp(-((x-96)/34)**2)*.10)
     ink=np.zeros(n,f32); o=dict(h=f*.10+big*.8-po*.12,ink=ink,gloss=np.full(n,.04,f32))
     if art is not None: a=sample(art,u,v); c=c+(a[:,:3]-c)*(a[:,3:]*(1-np.clip(f*.25+.05,0,.5))[:,None])
     o['col']=wearing(S,c,None,None,'#e8dcbc',edge=.45,grime=.7,dirt='#3b2a18'); return o
@@ -92,7 +93,7 @@ def pot(S, tone='#6c5136', glaze='#4b5a3a', drip=.5, H=80, gloss=.6):
 def glass(S, tone='#3d5a45', fill=None, level=.5, H=80):
     p=shift(S); n=len(p); c=flat(tone,n); b=fbm(p,1/18,1/26,1/18,2,3); c*=(1+b*.18)[:,None]; rim=1-np.abs(S.N[:,2]); c=mix(c,hexc('#101410'),ss(.35,.95,rim)*.55)
     if fill: k=ss(1.2,-1.2,H*(1-level)-S.R[:,1]); c=c+(hexc(fill)-c)*(k*.72)[:,None]
-    bu=ss(.72,.84,fbm(p,1/2.6,1/3.4,1/2.6,1,5)); c=mix(c,hexc('#a9b8a4'),bu*.28); return dict(col=c,h=b*.6,ink=bu*.0,gloss=np.full(n,1.0,f32))
+    bu=ss(.84,.93,fbm(p,1/1.7,1/2.4,1/1.7,1,5))*ss(-.1,.6,fbm(p,1/24,1/24,1/24,2,6)); c=mix(c,hexc('#a9b8a4'),bu*.22); sm=ss(.1,.8,fbm(p,1/34,1/20,1/34,3,8)); c=mix(c,hexc('#8f8f7c'),sm*.16); return dict(col=c,h=b*.6,ink=bu*.0,gloss=np.full(n,1.0,f32))
 def slate(S, tone='#2d3135', chalk=.3, art=None):
     p=shift(S); n=len(p); b=fbm(p,1/160,1/40,1/60,4,3); f=fbm(p,1/5,1/3,1/5,3,5); c=flat(tone,n)*(1+b*.13+f*.05)[:,None]; sm=ss(.05,.8,fbm(p,1/110,1/46,1/80,3,7))*chalk; c=mix(c,hexc('#8b9092'),sm*.28); s=ss(.95,.985,ridge(p,1/90,1/14,1/40,1,9))*ss(.1,.5,fbm(p,1/60,1/60,1/60,2,11)); c=mix(c,hexc('#59616a'),s*.5)
     if art is not None: a=sample(art,S.UV[:,0],S.UV[:,1]); c=c+(a[:,:3]-c)*(a[:,3:]*np.clip(.75+f*.8,0,1)[:,None])
@@ -107,7 +108,8 @@ def fur(S, tone='#5a4a3a', long=14): p=shift(S); f=fbm(p,1/long,1/1.6,1/1.6,2,3)
 def paint(S, tone='#6d2a20', under='oak', chip=.5, **k):
     """old paint over timber, flaked where it is rubbed"""
     import materials as M; o=getattr(M,under)(S,**k); p=shift(S); f=fbm(p,1/26,1/9,1/9,4,71); m=ss(-.25-.4*(1-chip),-.12-.4*(1-chip),f-S.curv*1.2*chip); c=flat(tone,len(p))*(1+fbm(p,1/30,1/30,1/30,3,73)*.13)[:,None]; c=wearing(S,c,None,None,'#a8886a',edge=.25); o['col']=o['col']+(c-o['col'])*m[:,None]; o['h']=o['h']*(1-.6*m)+m*.5; o['ink']=np.maximum(o['ink']*(1-m*.8),m*(1-m)*4*.55); return o
-def velvet(S, tone='#4a1420', pale='#8a3a44'): p=shift(S); n=len(p); b=fbm(p,1/26,1/26,1/26,4,3); f=fbm(p,1/3,1/3,1/3,2,5); r=1-np.abs(S.N[:,2]); c=flat(tone,n)*(1+b*.22+f*.05)[:,None]; c=mix(c,hexc(pale),ss(.25,.9,r)*.4); wr=ss(.35,.8,b)*.3; c=mix(c,hexc('#5d3a34'),wr*.5); return dict(col=wearing(S,c,None,None,pale,edge=.35,grime=.8),h=b*.8+f*.12,ink=np.zeros(n,f32))
+def velvet(S, tone='#4a1420', pale=None): p=shift(S); n=len(p); b=fbm(p,1/26,1/26,1/26,4,3); f=fbm(p,1/3,1/3,1/3,2,5); r=1-np.abs(S.N[:,2]); c=flat(tone,n)*(1+b*.22+f*.05)[:,None]; pale=hexc(tone)*1.7+.05 if pale is None else hexc(pale); c=mix(c,pale,ss(.45,.95,r)*.30); wr=ss(.35,.8,b)*.3; c=mix(c,hexc('#5d3a34'),wr*.4); return dict(col=wearing(S,c,None,None,pale,edge=.25,grime=.8),h=b*.8+f*.12,ink=np.zeros(n,f32))
 def sample(img, u, v):
     h,w=img.shape[:2]; x=np.clip(u*w-.5,0,w-1.001); y=np.clip(v*h-.5,0,h-1.001); i=x.astype(np.int32); j=y.astype(np.int32); a=(x-i)[:,None].astype(f32); b=(y-j)[:,None].astype(f32); i1=np.minimum(i+1,w-1); j1=np.minimum(j+1,h-1)
     return (img[j,i]*(1-a)+img[j,i1]*a)*(1-b)+(img[j1,i]*(1-a)+img[j1,i1]*a)*b
+def feather(S, tone='#b9ae98'): x=S.R[:,0]; y=S.R[:,1]; q=(x-np.abs(y)*1.2)/2.0; f=np.abs(q-np.floor(q)-.5)*2; b=fbm(S.R,1/20,1/8,1,2,3); c=flat(tone,len(x))*(1+b*.18)[:,None]; return dict(col=mix(c,hexc('#5a4c3c'),ss(.75,1,f)*.45),h=f*.3,ink=ss(.88,1,f)*.35)

@@ -1,6 +1,6 @@
 """Mother Hild's smithy, seen from where you stand at her anvil. Her hide apron-cloth on the left (the company's gear is written on it), the
 rune slate on its brackets above, the anvil on its elm stump with the fire pan beside it, the quench tub, and the arms rack on the right.
-Left to find: burn holes in the hide on the side toward the fire, a patch cut from another beast; six rune beds each cut by a different
+Left to find: burn holes in the hide on the side toward the fire, a rip at its foot laced shut; six rune beds each cut by a different
 hand; the stump's old band and the newer one; a child's horseshoe over the slate; the hammer whose haft she has bound with cord."""
 from panels.frame import *
 OB=.40
@@ -12,7 +12,7 @@ def ob(*ms):
     return ms
 FL=852
 def build():
-    s=C.Scene(); g=rnd(5); frame(s,seed=3,tone='#553a27',rust=.55,fix='clamp')
+    s=C.Scene(); g=rnd(5); frame(s,dish='iron',seed=3,tone='#553a27',rust=.55,fix='clamp')
     # ---- wall and floor
     s.put(wall(30,80,1570,900,z=-74,course=(44,74),stone=(58,150),joint=7,depth=32,seed=12,tones=('#4a443b','#534a3c','#43413e','#554939','#3e3c3b'),vary=.6,crack=.6,soot=.28,irregular=.8))
     fl=wall(60,-60,1540,230,z=-22,course=(62,92),stone=(90,210),joint=6,depth=24,seed=44,tones=('#4f4a45','#57504a','#46444a'),irregular=.35,bevel=5)
@@ -29,9 +29,9 @@ def build():
     hd=sheet(hide,110,190,3.2); hd.dent(1.0,60,3); 
     s.put(hd.setup('leather',tone='#4b301e',crease=.8,worn=.6,gloss=.12,pale='#8c643c',stain=.7))
     for i,x in enumerate(np.linspace(150,476,9)): x+=g.uniform(-7,7); s.put(tube(curve([(x-3,158,8),(x-2,148,22),(x+1,132,20),(x+3,130,4)],14),3.0,7).setup('rope',tone='#7c6540',lay=4))
-    s.put(prism(rough_poly([(432,836),(486,842),(484,902),(446,908),(428,880)],3,8,3,20),3,1.2,2,L=9).move(0,0,3).setup('leather',tone='#67462a',crease=.5))
-    for i in range(15):                                            # the patch's stitches
-        a=i/15*2*np.pi; x,y=458+31*np.cos(a)*(1+.1*np.cos(4*a)),872+34*np.sin(a); s.put(tube(np.array([(x-4*np.cos(a),y-4*np.sin(a),5.5),(x,y,8.5),(x+5*np.cos(a),y+5*np.sin(a),5)]),1.5,6).setup('rope',tone='#a8905e',lay=3))
+    # a rip from the foot upward, drawn together with a thong
+    s.put(tube(curve([(436,918,4),(431,900,5),(434,884,5),(428,862,4)],16),np.linspace(2.6,.5,16),6,flat=.4).setup('coal',edge=.4))
+    for i in range(5): y=868+i*10; x=430+i*1.3; s.put(tube(curve([(x-9,y+3,2),(x-3,y+1,8),(x+4,y-2,8),(x+10,y-4,2)],10),1.7,6).setup('leather',tone='#8a6840',edge=.8))
     # ---- the rune slate on two brackets
     sl=prism(rough_poly([(548,148),(560,139),(900,137),(1046,141),(1052,158),(1050,268),(1036,284),(760,282),(600,285),(552,276)],2.4,9,7,30),26,4,3,L=12); beds=[]
     for i in range(6):

@@ -12,7 +12,7 @@ def rail(x0,y0,x1,y1,seed,inner,d=46,**k):
     w,h=x1-x0,y1-y0; lng=max(w,h); sh=min(w,h); m=box(lng,sh,d,4,L=None); ch=box(lng-190,16,60,1).rot('x',45 if inner<0 else -45).move(0,inner*sh/2,d-3); m=cut(m,ch,L=17).dent(1.3,42,seed,2,(.3,1,1)); m.crease=30
     if h>w: m.rot('z',90)
     return m.move((x0+x1)/2,(y0+y1)/2,0).setup('oak',seed=seed*3.7%900,**k)
-def frame(S_, seed=1, tone='#5b3e29', iron='#3a3a41', rust=.45, title='#33241a', fix=None, dish='pewter', edge=None):
+def frame(S_, seed=1, tone='#5b3e29', iron='#3a3a41', rust=.45, title='#33241a', fix=None, dish='pewter', corner='spear', cramp='iron'):
     s=C.Scene(); g=rnd(seed); k=dict(tone=tone,worn=1.1,saw=.35)
     s.put(rail(X0,Y0,I[0],Y1,seed*11+1,-1,**k), rail(I[2],Y0,X1,Y1,seed*11+2,1,**k), rail(I[0]-1,Y0+2,I[2]+1,I[1],seed*11+3,1,d=43,**k), rail(I[0]-1,I[3],I[2]+1,Y1-1,seed*11+4,-1,d=43,**k))
     for cx,cy in ((67,77),(1533,960),(67,960)):                    # draw-bored pegs, each cut off by eye
@@ -21,6 +21,8 @@ def frame(S_, seed=1, tone='#5b3e29', iron='#3a3a41', rust=.45, title='#33241a',
     def ell_(cx,cy,sx,sy,a,b,w,seed,nails,t=5,tone=iron,rust=rust,cutoff=False):
         h=w/2; P=[(-h,-h),(a-w*.2,-h*.9),(a,-h*1.15),(a+w*.55,0),(a,h*1.15),(a-w*.2,h*.9),(h*1.5,h),(h,h*1.5),(h*.9,b-w*.2),(h*1.15,b),(0,b+w*.55),(-h*1.15,b),(-h*.9,b-w*.2)]
         if cutoff: P=[(-h,-h),(a*.55,-h),(a*.55-6,-h*.2),(a*.55+3,h*.3),(a*.55-4,h),(h*1.4,h),(h,h*1.5),(h*.9,b-w*.2),(h*1.15,b),(0,b+w*.55),(-h*1.15,b),(-h*.9,b-w*.2)]
+        if corner=='square': P=[(-h,-h),(a,-h),(a,h),(h*1.3,h),(h,h*1.3),(h,b),(-h,b)]
+        if corner=='leaf': P=[(-h,-h),(a*.55,-h*.8),(a*.72,-h*1.3),(a+w*.3,-h*.7),(a+w*.7,0),(a+w*.3,h*.7),(a*.72,h*1.3),(a*.55,h*.8),(h*1.5,h),(h,h*1.5),(h*.8,b*.55),(h*1.3,b*.72),(h*.7,b+w*.3),(0,b+w*.7),(-h*.7,b+w*.3),(-h*1.3,b*.72),(-h*.8,b*.55)]
         s.put(prism(rough_poly(np.array(P)*[sx,sy],1.2,9,seed,18),t,1.8,2,L=9).dent(.8,12,seed).move(cx,cy,44).setup('iron',tone=tone,rust=rust))
         for i,(u,v) in enumerate(nails): s.put(nail(cx+u*sx,cy+v*sy,48.5,5.5,seed*7+i))
     ell_(64,75,1,1,100,92,34,seed*5+1,[(0,0),(48,0),(94,1),(1,52),(0,88)]); ell_(64,969,1,-1,78,110,33,seed*5+2,[(0,0),(72,0),(0,48),(0,104)]+([(40,1)] if g.random()<.5 else []),rust=min(.9,rust+.2))
@@ -32,8 +34,17 @@ def frame(S_, seed=1, tone='#5b3e29', iron='#3a3a41', rust=.45, title='#33241a',
     # -- the alms dish on its bracket, and the tally board under it where the sum is written
     s.put(tube(curve([(1404,112,44),(1404,104,58),(1404,92,72),(1404,80,80)],16),[7]*10+[6]*6,9).setup('iron',tone=iron,rust=rust))
     s.put(box(178,31,9,3,L=12).dent(1.0,28,seed*5+8,2,(.4,1,1)).move(1404,109,62).setup('oak',tone=title,dark='#120c08',pale='#7a5a3c',line=.35,knots=0,hatch=.35,saw=.1)); s.put(nail(1324,109,70,3.6,seed+31),nail(1484,110,70,3.6,seed+32))
-    pr=[(68,-3),(71,0),(69,3),(58,5),(50,11),(40,15),(20,16.5),(.5,17)]; pr+= [(.5,20),(30,20),(46,18),(58,10),(70,6),(73,1),(70,-4)]
-    d=lathe(pr,56,cap=False).dent(1.1,22,seed*5+9).rot('x',-52).move(1404,64,92); s.put(d.setup(dish,**({'tone':'#6d6f6e'} if dish=='pewter' else {})))
+    # rolled lip, broad rim, a step down into the well; knocked out of true, and marked by its kind
+    pr=[(.5,17.5),(30,16.6),(44,14.6),(50.5,10),(53,3.2),(55.5,1.4),(66,-1.4),(70,-4.2),(73.5,-3.6),(74,-.6),(71,1.6),(62,4),(56,13),(46,20),(.5,22)]
+    d=lathe(pr,72,cap=False).refine(7).dent(1.5,24,seed*5+9); an=np.arctan2(d.V[:,2],d.V[:,0]); rr=np.hypot(d.V[:,0],d.V[:,2]); a1,a2=g.uniform(-2.6,-.4),g.uniform(.3,2.6)
+    for q,k,w in ((a1,6.5,.20),(a2,-3.5,.32)): e=np.exp(-((np.angle(np.exp(1j*(an-q))))/w)**2)*np.clip((rr-50)/20,0,1); d.V[:,1]+=k*e; d.V[:,[0,2]]*=(1-.035*abs(k)/6*e)[:,None]
+    d.crease=24; put=lambda m:m.rot('x',-52).move(1404,64,92); s.put(put(d).setup(*DISH[dish][:1],**DISH[dish][1]))
+    n=dict(pewter=30,brass=22,wood=0,clay=0,iron=7)[dish]
+    for i in range(n):                                            # punched beads (some flattened), or the rivets of a mended one
+        if n>8 and g.random()<.12: continue
+        q=i*2*np.pi/n+g.normal(0,.02); q_=(63 if n>8 else 60)+g.normal(0,.5); y=-.9 if n>8 else .4; m=hull([(np.cos(q)*q_+u,y+v,np.sin(q)*q_+w,.8) for u in (-1.3,1.3) for w in (-1.3,1.3) for v in (0,-1.4)],5) if n>8 else hull([(np.cos(q)*q_+u,y+v,np.sin(q)*q_+w,1) for u in (-2.2,2) for w in (-2,2.2) for v in (0,-1.6)],5); s.put(put(m).setup(DISH[dish][0],edge=.45,**DISH[dish][1]))
+    if dish in('wood','clay'):                                    # nicks cut round the rim
+        for i in range(24): q=i*2*np.pi/24+g.normal(0,.03); s.put(put(tube(np.array([(np.cos(q)*57.5,.6,np.sin(q)*57.5),(np.cos(q+.09)*66,-1.9,np.sin(q+.09)*66)]),.9,5)).setup('coal',edge=.25))
     # -- the pull ring, hanging from a staple in the corner plate
     a=np.arange(40)*2*np.pi/40; rr=5.4*(1+.10*np.sin(a*3+seed)); s.put(tube(np.stack([1532+26*np.sin(a),62-27*np.cos(a),60+7*np.cos(a)],1),rr,11,closed=True).setup('iron',tone='#4a4b52',rust=.2,bright=.9,size=9)); s.put(tube(curve([(1524,34,46),(1524,33,62),(1532,31,70),(1540,33,62),(1540,34,46)],20),4.2,9).setup('iron',tone=iron,rust=rust)); s.put(prism(rough_poly([(1512,22),(1552,22),(1556,50),(1532,58),(1508,50)],1,8,seed,14),6,2,2,L=8).dent(.7,10,seed).move(0,0,42).setup('iron',tone=iron,rust=rust))
     # -- the two studs the keeper's line is written between
@@ -47,6 +58,7 @@ def frame(S_, seed=1, tone='#5b3e29', iron='#3a3a41', rust=.45, title='#33241a',
     for m in s: m.layer=1
     S_.extend(s)
 CLIP=(66,76,1534,966)
+DISH=dict(pewter=('pewter',dict(tone='#56575a',rust=.12)),wood=('oak',dict(tone='#6d4c30',knots=0,ring=5,worn=1.2)),brass=('brass',dict(tone='#7a6231')),clay=('pot',dict(tone='#7a5238',glaze='#5d6a44',H=0)),iron=('iron',dict(tone='#4a4b50',rust=.4)))
 CAM=lambda y=300,D=2600: C.Flat((800,y),D)
 def calm(*rects, soft=14):
     """a mask of the places the game writes on: [x,y,w,h] or (x,y,w,h,strength)"""

@@ -258,7 +258,8 @@ def render(scene, cam, W, H, px=1.0, lights=(KEY,), mats=None, amb=0.42, up=(0,-
         dir: d (toward the light), i, soft, [col]       pt: p, r (reach), i, soft, [col]
       a light with `col` paints its colour on what it reaches (fire, window, candle), in its own steps of tone; without, it is the key.
     T: tone steps (deep | shade | base | lit | bright). calm: H x W (0..1 at 1 unit per pixel, any size) where the game writes: no hatching, grit or wobble of tone there."""
-    import materials as M_
+    import materials as M_, os
+    if os.environ.get('INK3D_DRAFT'): ao_n,ao_res,sh_res=12,600,1100      # quick looks
     t0=time.time(); say=lambda *a: verbose and print(f'  {time.time()-t0:6.1f}s',*a,flush=True)
     V=[];F=[];R=[];UV=[];CN=[];fo=[];fg=[];fs=[];fl=[];n=0; groups=[]; gk={}
     for m in scene:
@@ -266,6 +267,8 @@ def render(scene, cam, W, H, px=1.0, lights=(KEY,), mats=None, amb=0.42, up=(0,-
         if k not in gk: gk[k]=len(groups); groups.append((m.mat,m.args))
         V.append(m.V);R.append(m.R);UV.append(m.UV);F.append(m.F+n);n+=len(m.V);CN.append(corner_normals(m)); q=len(m.F); fo.append(np.full(q,m.obj,np.int32));fg.append(np.full(q,gk[k],np.int16));fs.append(np.full(q,m.seed,f32)); fl.append(np.full(q,getattr(m,'layer',0),np.int8))
     V,R,UV,CN,fs=[np.concatenate(a).astype(f32) for a in (V,R,UV,CN,fs)]; F=np.concatenate(F).astype(np.int32); fo=np.concatenate(fo); fg=np.concatenate(fg); fl=np.concatenate(fl)
+    for mat,args in groups:                          # try every material on eight points first: a wrong argument should fail now, not in two minutes
+        S=Surf(); r=np.random.default_rng(1).random((8,3)).astype(f32); S.P=r*90;S.R=r*60;S.N=r;S.UV=r[:,:2].copy();S.seed=S.ao=S.cav=S.curv=S.fp=S.x=S.y=np.ones(8,f32);S.obj=np.ones(8,np.int32);S.px=px;S.args=args; ar={k:v for k,v in args.items() if k not in('edge','hatch','lamp')}; ((mats or {}).get(mat) or getattr(M_,mat))(S,**ar)
     say(f'{len(scene)} meshes, {len(F)} triangles'); h,w=int(round(H*px)),int(round(W*px)); eye=cam.eyepos(); Vr,Fr,CNr,Rr,UVr,fsrc=V,F,CN,R,UV,None
     if isinstance(cam,Persp):                    # cut away what is behind the lens
         q=(V-cam.eye)@cam.M.T; bad=(q[F,2]<4).any(1)
@@ -280,7 +283,7 @@ def render(scene, cam, W, H, px=1.0, lights=(KEY,), mats=None, amb=0.42, up=(0,-
     if len(groups)==0: raise SystemExit('empty scene')
     cav=np.zeros((h,w),f32); _cavity(P,N,tid,9.0,fp,f32(px),cav); curv=np.zeros((h,w),f32); _curv(N,obj,max(1,int(round(1.3*px))),curv)
     # -- open sky above each point, from many sides (small maps, half size)
-    hs=max(1,int(px*0.8+0.5)); tl=tid[::hs,::hs]; tl0=np.where(top[::hs,::hs]==0,tl,-1).astype(np.int32); tl1=np.where(top[::hs,::hs]>0,tl,-1).astype(np.int32); Pl=np.ascontiguousarray(P[::hs,::hs]); Nl=np.ascontiguousarray(N[::hs,::hs]); ao=np.zeros(tl.shape,f32); wt=np.zeros(tl.shape,f32); one=np.zeros(tl.shape,f32); upv=unit(up)
+    hs=max(1,int(px*1.6+0.5)); tl=tid[::hs,::hs]; tl0=np.where(top[::hs,::hs]==0,tl,-1).astype(np.int32); tl1=np.where(top[::hs,::hs]>0,tl,-1).astype(np.int32); Pl=np.ascontiguousarray(P[::hs,::hs]); Nl=np.ascontiguousarray(N[::hs,::hs]); ao=np.zeros(tl.shape,f32); wt=np.zeros(tl.shape,f32); one=np.zeros(tl.shape,f32); upv=unit(up)
     for k in range(ao_n):
         z=(k+0.5)/ao_n; a=k*2.39996
         if isinstance(cam,Persp): z=2*z-1
@@ -289,14 +292,14 @@ def render(scene, cam, W, H, px=1.0, lights=(KEY,), mats=None, amb=0.42, up=(0,-
         c=np.maximum(Nl@d,0)*(0.55+0.45*max(0,float(d@upv))); ao+=one*c; wt+=c
     ao=cv2.resize(cv2.GaussianBlur(ao/np.maximum(wt,1e-6),(0,0),1.0),(w,h),interpolation=cv2.INTER_LINEAR); say('open sky'); del Pl,Nl,one,wt
     # -- what each thing is made of
-    alb=np.zeros((h,w,3),f32); Hh=np.zeros((h,w),f32); mark=np.zeros((h,w),f32); gloss=np.zeros((h,w),f32); glow=np.zeros((h,w,3),f32); sub=np.zeros((h,w),np.int32); ew=np.ones((h,w),f32); ha=np.ones((h,w),f32)
+    alb=np.zeros((h,w,3),f32); Hh=np.zeros((h,w),f32); mark=np.zeros((h,w),f32); gloss=np.zeros((h,w),f32); glow=np.zeros((h,w,3),f32); sub=np.zeros((h,w),np.int32); ew=np.ones((h,w),f32); ha=np.ones((h,w),f32); lmp=np.ones((h,w),f32)
     order=np.argsort(grp.ravel(),kind='stable'); gs=grp.ravel()[order]; yx=None
     for g,(mat,args) in enumerate(groups):
         a,b=np.searchsorted(gs,[g,g+1]); 
         if a==b: continue
         ix=np.sort(order[a:b]); S=Surf(); S.P=P.reshape(-1,3)[ix]; S.N=N.reshape(-1,3)[ix]; S.R=Q.reshape(-1,3)[ix]; S.UV=U.reshape(-1,2)[ix]; S.seed=sd.ravel()[ix]; S.ao=ao.ravel()[ix]; S.cav=cav.ravel()[ix]; S.curv=curv.ravel()[ix]; S.obj=obj.ravel()[ix]; S.fp=fp.ravel()[ix]; S.px=px
-        S.x=(ix%w)/px+cam.x0; S.y=(ix//w)/px+cam.y0; ar=dict(args); e_=ar.pop('edge',1.0); hh_=ar.pop('hatch',1.0); fn=(mats or {}).get(mat) or getattr(M_,mat); o=fn(S,**ar)
-        alb.reshape(-1,3)[ix]=o['col']; ew.ravel()[ix]=e_; ha.ravel()[ix]=hh_*o.get('hatch',1.0)
+        S.x=(ix%w)/px+cam.x0; S.y=(ix//w)/px+cam.y0; ar=dict(args); e_=ar.pop('edge',1.0); hh_=ar.pop('hatch',1.0); lm_=ar.pop('lamp',1.0); fn=(mats or {}).get(mat) or getattr(M_,mat); o=fn(S,**ar)
+        alb.reshape(-1,3)[ix]=o['col']; ew.ravel()[ix]=e_; lmp.ravel()[ix]=lm_; ha.ravel()[ix]=hh_*o.get('hatch',1.0)
         for k,A in (('h',Hh),('ink',mark),('gloss',gloss),('sub',sub)):
             if k in o: A.ravel()[ix]=o[k]
         if 'glow' in o: glow.reshape(-1,3)[ix]=o['glow']
@@ -317,25 +320,30 @@ def render(scene, cam, W, H, px=1.0, lights=(KEY,), mats=None, amb=0.42, up=(0,-
             nd=np.einsum('ijk,ijk->ij',N2,d); wr=L.get('wrap',0.15); k=np.clip((nd+wr)/(1+wr),0,1)*vis*np.clip(1-(dl/L['r'])**2,0,1)**2/(1+(dl/(L['r']*0.35))**2)*1.6; hv=vdir+d
         hv/=np.maximum(np.linalg.norm(hv,axis=2,keepdims=True),1e-6); sp=np.maximum(np.einsum('ijk,ijk->ij',N2,hv),0)**38*vis*gloss*(nd>0)
         if L.get('col') is None: t+=(k+sp*1.3)*L['i']
-        else: cl.append((k*L['i']+sp*L['i']*1.0,hexc(L['col'])))
+        else: cl.append(((k*L['i']+sp*L['i']*1.0)*lmp,hexc(L['col'])))
         del vis,hv,sp
-    t*=exposure; say('light')
+    t*=exposure; say('light'); del vdir,N2,gloss,cav,curv,ao
     jit=fbm(P.reshape(-1,3),1/26,1/26,1/26,3,seed).reshape(h,w)*0.035; cm=np.zeros((h,w),f32)
     if calm is not None: cm=cv2.resize(calm.astype(f32),(w,h),interpolation=cv2.INTER_LINEAR)
     t2=t+jit*(1-cm); rgb=np.zeros((h,w,3),f32); _tone(alb,t2,f32(T),f32(soft),f32(cont),hexc(shadowTint),hexc(keyTint),f32(deep),tid,rgb); tl=t2.copy()
     for k,c in cl:
-        k=k+jit*np.minimum(1,k*8); lv=0.34*ss(0.07-soft,0.07+soft,k)+0.33*ss(0.25-soft,0.25+soft,k)+0.33*ss(0.55-soft,0.55+soft,k); lv=(lv*(1-cont)+cont*np.clip(k,0,1))[...,None]; rgb=rgb*(1+lv*(c*1.45-0.25))+lv*c*(0.03+0.12*alb); tl=np.maximum(tl,k*0.9)
+        k=k+jit*np.minimum(1,k*8); lv=0.34*ss(0.07-soft,0.07+soft,k)+0.33*ss(0.25-soft,0.25+soft,k)+0.33*ss(0.55-soft,0.55+soft,k); lv=(lv*(1-cont)+cont*np.clip(k,0,1)); lv=(lv*(1-cm)+cm*0.42*(1-np.exp(-1.5*np.maximum(k-jit*np.minimum(1,k*8),0))))[...,None]; rgb=rgb*(1+lv*(c*1.45-0.25))+lv*c*(0.03+0.12*alb); tl=np.maximum(tl,k*0.9)
+        del k,lv
+    cl=bool(cl); del alb,jit
+    if cl: rgb=np.where(rgb>0.74,0.74+0.26*np.tanh((rgb-0.74)/0.26*0.75),rgb).astype(f32)      # pale things near a flame keep their drawing
     # -- pen
-    hm=np.zeros((h,w),f32); _hatch(P,N2 if False else N,np.maximum(t2,tl*0.8),fp,tid,f32(hatch[0]),f32(hatch[1]),f32(hatch[2]),f32(hatch[3]),ha,cm,seed,hm); inkc=hexc(ink)
-    rgb+=(inkc-rgb)*(hm*hatchInk)[...,None]; rgb+=(inkc-rgb)*np.clip(mark,0,1)[...,None]; say('hatching')
-    E=np.zeros((3,h,w),np.uint8); _edges(P,N,obj,sub,tid,fp,f32(crease),E); la=np.zeros((h,w),f32); mod=1+0.42*img_noise(h,w,46,seed+1,2,px)+0.18*img_noise(h,w,9,seed+2,2,px); sha=np.clip(1.25-tl*0.75,0.55,1.3)
+    hm=np.zeros((h,w),f32); _hatch(P,N,np.maximum(t2,tl*0.8),fp,tid,f32(hatch[0]),f32(hatch[1]),f32(hatch[2]),f32(hatch[3]),ha,cm,seed,hm); inkc=hexc(ink)
+    rgb+=(inkc-rgb)*(hm*hatchInk)[...,None]; rgb+=(inkc-rgb)*np.clip(mark,0,1)[...,None]; say('hatching'); del hm,mark,t2,t,ha,lmp
+    E=np.zeros((3,h,w),np.uint8); _edges(P,N,obj,sub,tid,fp,f32(crease),E); del sub,fp,tid
+    if not keep and post is None: del P,N
+    la=np.zeros((h,w),f32); mod=1+0.42*img_noise(h,w,46,seed+1,2,px)+0.18*img_noise(h,w,9,seed+2,2,px); sha=np.clip(1.25-tl*0.75,0.55,1.3)
+    for k in (1,2): n=cv2.blur((E[k]>0).astype(np.uint8)*49,(7,7)); E[k][n<5]=0        # lone specks are noise, not drawing
     for k in range(3):
         if not E[k].any(): continue
         d,lab=cv2.distanceTransformWithLabels((E[k]==0).astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL); vv=np.zeros(lab.max()+1,f32); m=E[k]>0; vv[lab[m]]=E[k][m]/255*(np.minimum(ew[m],1.6)); r=line[k]*px*vv[lab]*mod*sha
         if k==2: r=np.where(img_noise(h,w,30,seed+9,2,px)>0.62,0,r)
         la=np.maximum(la,np.clip(r-d+0.75,0,1)*(1,0.95,0.8)[k]*(vv[lab]>0)); del d,lab
-    rgb+=(inkc-rgb)*la[...,None]; rgb+=glow; say('outlines')
-    if bg is not None and not hit.all(): pass
+    rgb+=(inkc-rgb)*la[...,None]; rgb+=glow; del la,glow,mod,sha,E,ew; say('outlines')
     out={'hit':hit,'obj':obj,'t':tl,'P':P,'N':N} if keep else {'hit':hit}
     if post is not None: rgb=post(rgb,dict(hit=hit,obj=obj,P=P,N=N,t=tl,px=px,cam=cam))
     # -- the hand: everything trembles a little, and the paper has a tooth
@@ -344,9 +352,9 @@ def render(scene, cam, W, H, px=1.0, lights=(KEY,), mats=None, amb=0.42, up=(0,-
         gx+=(img_noise(h,w,38,seed+21,2,px)*0.75+img_noise(h,w,6.5,seed+23,2,px)*0.42)*a*k; gy+=(img_noise(h,w,38,seed+22,2,px)*0.75+img_noise(h,w,6.5,seed+24,2,px)*0.42)*a*k
         rgb=cv2.remap(rgb,gx,gy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); out['hit']=cv2.remap(hit.astype(f32),gx,gy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
     if grit:
-        r=np.random.default_rng(seed); g=r.standard_normal((h,w)).astype(f32); g2=cv2.resize(r.standard_normal((int(h/px/1.6)+1,int(w/px/1.6)+1)).astype(f32),(w,h),interpolation=cv2.INTER_LINEAR); g=(g*0.45+g2*0.9)*(1-0.55*cm)
+        r=np.random.default_rng(seed); g=r.standard_normal((h,w),dtype=f32); g2=cv2.resize(r.standard_normal((int(h/px/1.6)+1,int(w/px/1.6)+1)).astype(f32),(w,h),interpolation=cv2.INTER_LINEAR); g=(g*0.45+g2*0.9)*(1-0.55*cm)
         rgb=rgb*(1+g[...,None]*grit)+g[...,None]*grit*0.10
-    out['rgb']=np.clip(rgb,0,1); say('done',w,h); return out
+    out['rgb']=np.clip(rgb,0,1); import resource; say('done',w,h,'peak %.1f GB'%(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1e6)); return out
 def save(path, rgb, a=None, q=90):
     from PIL import Image
     i=(np.clip(rgb,0,1)*255+0.5).astype(np.uint8)
