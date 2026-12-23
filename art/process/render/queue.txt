@@ -5,4 +5,12 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 2 gallery_rats
+look strips plague_wolf the_swollen barrow_mason steam_nymph lapdog pump_mule invalid_countess simmering_matron best_families great_copper shock_eel storm_petrels thunder_whale warden abbess kraken_arm pearl_diver thrall siren eelkin bellringer barnacle_knight lamprey bloated hookline weeping_nun anchor_brute crab
+look strips choirboy drowned_king bell_below mother_of_brine frozen_whaler rime_gulls ice_eel deck_hand walrus_brute powder_monkey sea_lice capstan_gang sailmaker fleet_marine galley_cook ice_edge_orca icewed_captain frost_selkie white_bear ships_surgeon leviathan_ice the_broadside the_shrouds slag_slave bronze_automaton arc_smith bellows_imp spark_swarm
+look strips salamander mould_sitter coke_heaver nail_wife guild_warden automaton_tender hearth_cat cyclops_smith talos_sentinel wire_drawer dray_horse anvil_titan crucible storm_catcher root_horror flower_strewer green_lion fungal_husk the_gardener ladys_fool thorn_knight moth_witch scarecrow blight_snails mole_catcher pond_swan orchard_picker beekeeper
+look strips stilt_hall gas_miner gas_burner pit_boy lamp_room_girl tub_hurrier powder_ogre burning_lung rime_thrall magma_hound steam_wraith fissure_worm ore_hauler snow_hare pit_adder glacier_wolverine musk_ox riven_jarl sleeper_under_the_hold firstbreaker cold_star recording_angel aurora_moth college_tortoise great_refractor crypt_rats ossuary_grub undercroft_bats
+look strips votive_lamp old_sexton
+look rooms barrow_boss barrow_hall barrow_mound barrow_tomb baths_boss baths_cistern baths_furnace baths_pool belfry brine_grotto coast_boss coast_cliffs coast_cove coast_light crypt_stair crypt_vault fleet_boss fleet_deck
+look rooms fleet_hold fleet_ice foundry_boss foundry_floor foundry_mould foundry_roof garden_boss garden_grove garden_heart garden_hedge garden_walk hive_boss hive_brood hive_comb hive_road hive_spires mire_bog mire_boss
+look rooms mire_drown mire_hut nave ossuary pits_boss pits_chapel pits_shaft pits_vent pyre_boss pyre_crypt pyre_nave pyre_stake rime_boss rime_breach rime_crevasse rime_glacier rime_hall silence_boss
+look rooms silence_camp silence_rift silence_shrine silence_tundra sky_boss sky_choir sky_gate sky_ruins sky_throne spire_boss spire_dome spire_orrery spire_stair spire_top stair throne
