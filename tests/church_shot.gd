@@ -22,6 +22,7 @@ func _initialize() -> void:
 		if all:
 			Run.meta.doors = Data.STORY.order.duplicate()
 			Run.meta.cleared = Data.STORY.order.slice(0, 8)
+		Run.meta_save()   # show_hub reads it again
 		m.run_ui.hub_world = "mire" if all else "drowned"
 		m.run_ui.show_hub()
 		await create_timer(1.5).timeout

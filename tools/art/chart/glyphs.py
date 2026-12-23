@@ -73,13 +73,38 @@ def steeple(P, x, y, s, k):
     for i in range(5): P.line([R(w * (.15 + .1 * i), -h * (.5 + .08 * i)), R(w * (1.0 - .16 * i), -h * (.47 + .09 * i))], .55, k * .75, .03, .9)
     for i in range(3): a = .32 * s * (1 - .1 * i); yy = y + .03 * s + i * .07 * s; P.line(P.curve([(x - a, yy), (x - a * .5, yy - .035 * s), (x, yy + .01 * s), (x + a * .5, yy - .03 * s), (x + a, yy)], 6), .75, k * .85, .08, .9)
 def serpent(P, x, y, s, k):
-    for i in range(3):
-        a = x + i * .42 * s; w = .19 * s * (1 - .15 * i); h = .34 * s * (1 - .2 * i); o = arc(a, y, w, h, 180, 360, 14); q = arc(a, y, w * .5, h * .55, 360, 180, 12); P.wipe(np.vstack([o, q])); P.line(o, 1.1, k, .1); P.line(q, .8, k, .1)
-        for j in range(6): t = np.radians(205 + j * 26); P.line([(a + np.cos(t) * w, y + np.sin(t) * h), (a + np.cos(t) * w * .68, y + np.sin(t) * h * .72)], .55, k * .8, .03, .9)
-        for j in range(4): t = np.radians(215 + j * 36); b = A(a + np.cos(t) * w, y + np.sin(t) * h); P.line([b, b + A(np.cos(t + .5), np.sin(t + .5)) * .07 * s], .8, k, .02, .9)
-        P.line([(a - w * 1.4, y + .02 * s), (a + w * 1.4, y + .015 * s)], .7, k * .8, .15)
-    n = P.curve([(x - .42 * s, y), (x - .5 * s, y - .28 * s), (x - .36 * s, y - .52 * s), (x - .5 * s, y - .64 * s), (x - .74 * s, y - .56 * s), (x - .78 * s, y - .50 * s), (x - .56 * s, y - .50 * s), (x - .52 * s, y - .44 * s), (x - .64 * s, y - .28 * s), (x - .58 * s, y)], 7); P.wipe(n); P.line(n, 1.1, k, .08); P.line([(x - .55 * s, y - .575 * s), (x - .52 * s, y - .57 * s)], 1.6, k, 0)
-    for i in range(5): P.line([(x - .44 * s - .02 * s * i, y - (.06 + .09 * i) * s), (x - .52 * s, y - (.05 + .085 * i) * s)], .55, k * .8, .03, .9)
+    """a sea serpent in the old chart-makers' way: one thick body that comes up out of the water in three rings and a tail, a
+    finned back, a scaled flank with its shade under, a long wolfish head that looks back along its course"""
+    r = P.r; water = lambda a, w: [P.line([(a - w, y + d), (a - w * .4, y + d - .8), (a, y + d + .5), (a + w * .5, y + d - .6), (a + w, y + d)], .7, k * .8, .12, .9, step=3) for d in (0, 2.6)]
+    def body(c, w0, w1, fin=True, lo=.0, hi=1.):
+        """the tube along the centre line c, w0 to w1 half thick: outline, belly line, scales, fin"""
+        c = P.curve(c, 9); t = np.gradient(c, axis=0); t /= np.maximum(np.hypot(*t.T), 1e-6)[:, None]; n = np.c_[t[:, 1], -t[:, 0]]; w = np.linspace(w0, w1, len(c))[:, None]; o, i = c + n * w, c - n * w
+        P.wipe(np.vstack([o, i[::-1]])); P.line(o, 1.25, k, .08, .4, step=3); P.line(i, 1.0, k, .08, .4, step=3); P.line(c - n * w * .45, .55, k * .75, .1, .9, step=3)
+        L = np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))]
+        for q in np.arange(1.5, L[-1] - 1, 2.5):          # belly plates, then a row of scales on the flank
+            j = int(np.searchsorted(L, q)); P.line([c[j] - n[j] * w[j] * .45, c[j] - n[j] * w[j] * .98 + t[j] * .6], .5, k * .8, .02, .9, step=2)
+        for q in np.arange(2.5, L[-1] - 2, 3.4):
+            j = int(np.searchsorted(L, q)); m = c[j] + n[j] * w[j] * .25; P.line([m - t[j] * 1.3 + n[j] * .9, m + t[j] * .5, m - t[j] * 1.1 - n[j] * .9], .5, k * .7, .02, .9, step=2)
+        if fin:                                             # a torn sail along the back, on spines
+            js = [int(np.searchsorted(L, L[-1] * u)) for u in np.linspace(.16, .84, max(4, int(L[-1] / 7)))]; tip = [o[j] + n[j] * w[j] * r.uniform(.65, 1.0) + t[j] * w[j] * .45 for j in js]
+            for j, e in zip(js, tip): P.line([o[j], e], .8, k, .03, .8, step=2)
+            for (j, e), (j2, e2) in zip(zip(js, tip), zip(js[1:], tip[1:])): P.line([e, (e + e2) / 2 * .62 + o[(j + j2) // 2] * .38, e2], .6, k * .85, .04, .7, step=2)
+        return c
+    h = lambda a, hw, hh, w0, w1: body([(a - hw, y + 2), (a - hw * .86, y - hh * .55), (a, y - hh), (a + hw * .86, y - hh * .55), (a + hw, y + 2)], w0, w1)
+    tl = body([(x + 1.34 * s, y + 2), (x + 1.37 * s, y - .16 * s), (x + 1.47 * s, y - .30 * s)], .042 * s, .012 * s, False)[-1]
+    f = P.curve([tl, tl + (.02 * s, -.12 * s), tl + (.13 * s, -.19 * s), tl + (.10 * s, -.08 * s), tl + (.20 * s, -.04 * s), tl + (.09 * s, .02 * s), tl], 5); P.wipe(f); P.line(f, .9, k, .05, .4, step=2)      # a forked tail
+    h(x + 1.05 * s, .15 * s, .24 * s, .056 * s, .046 * s); h(x + .62 * s, .19 * s, .36 * s, .078 * s, .066 * s); h(x + .12 * s, .22 * s, .48 * s, .100 * s, .088 * s)
+    # neck and head
+    body([(x - .42 * s, y + 2), (x - .40 * s, y - .26 * s), (x - .50 * s, y - .48 * s), (x - .60 * s, y - .60 * s)], .100 * s, .062 * s)
+    H = lambda a, b: (x - .62 * s + a * s, y - .62 * s + b * s)
+    top = P.curve([H(.08, -.02), H(.03, -.10), H(-.06, -.115), H(-.15, -.075), H(-.27, -.055), H(-.335, -.075), H(-.36, -.045), H(-.33, -.012), H(-.22, .002), H(-.10, .02)], 5); jaw = P.curve([H(-.10, .02), H(-.20, .055), H(-.29, .065), H(-.30, .088), H(-.19, .105), H(-.07, .10), H(.02, .085)], 5)
+    P.wipe(np.vstack([top, jaw])); P.line(top, 1.25, k, .05, .2, step=2); P.line(jaw, 1.05, k, .05, .3, step=2)
+    for a in (-.30, -.26, -.22, -.18, -.14): P.line([H(a, -.006), H(a - .006, .026)], .7, k, 0, .9)      # teeth
+    P.line([H(-.13, .035), H(-.24, .045), H(-.36, .03), H(-.41, .06)], .7, k, .05, .8, step=2); P.line([H(-.36, .03), H(-.42, .015)], .6, k, .02, .9)      # tongue
+    P.line([H(-.115, -.074), H(-.075, -.062), H(-.045, -.070)], 1.5, k, .02, .6, step=2); P.line([H(-.13, -.090), H(-.07, -.092), H(-.03, -.080)], .7, k, .02, .8, step=2)       # a slit under a heavy brow
+    for a, b in ((.10, -.17), (.15, -.10), (.16, -.02)): P.line([H(.02, -.06 + b * .3), H(a, b)], .9, k, .05, .9, step=2)      # a ragged frill
+    P.line([H(-.04, -.112), H(.02, -.20), H(.09, -.235)], 1.1, k, .04, .9, step=2)                                      # one horn
+    for a, w in ((x - .42 * s, .19), (x - .10 * s, .15), (x + .34 * s, .15), (x + .43 * s, .10), (x + .81 * s, .10), (x + .90 * s, .08), (x + 1.20 * s, .08), (x + 1.34 * s, .09)): water(a, w * s)
 def ship(P, x, y, s, k, wreck=False):
     r = P.r; tl = r.uniform(-.1, .1) if not wreck else -.42; c, sn = np.cos(tl), np.sin(tl); R = lambda a, b: (x + (a * c - b * sn) * s, y + (a * sn + b * c) * s); h = P.curve([R(-.42, -.24), R(-.34, -.06), R(-.2, .02), R(.2, .02), R(.36, -.08), R(.46, -.28)], 5); o = np.vstack([h, [R(.3, -.18), R(-.24, -.14)]]); P.wipe(o); P.line(h, 1.2, k, .1); P.line([R(-.42, -.24), R(-.24, -.14), R(.3, -.18), R(.46, -.28)], .9, k, .1)
     for i in range(3): P.line([R(-.32 + .03 * i, -.10 + .035 * i), R(.36 - .05 * i, -.12 + .04 * i)], .5, k * .75, .06)

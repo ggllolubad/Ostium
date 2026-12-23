@@ -272,8 +272,8 @@ def shade(oid, pid, Z, N, T, WP, vis, gi, ok, oc1, oc2, op, osh, soot, stn, LA, 
                         t = (MO[6] - WP[y, x, 0]) / MO[0]
                         gu, gv = WP[y, x, 2] + MO[2] * t, WP[y, x, 1] + MO[1] * t
                         a = vn(gu * 5.5, gv * 4.5, 2.0) * 0.6 + vn(gu * 13, gv * 11, 6.0) * 0.4
-                        k = ss(0.05, 0.22, a)
-                        q = ss(-0.10, -0.28, a)
+                        k = ss(-0.12, 0.42, a)      # far from its glass the colour has run together: no hard edge anywhere
+                        q = ss(-0.02, -0.46, a)
                         cr *= 0.40 + 1.5 * k + 0.5 * q
                         cg *= 0.55 - 0.25 * k + 0.35 * q
                         cb *= 1.25 - 0.95 * k - 0.6 * q

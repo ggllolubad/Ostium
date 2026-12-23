@@ -19,7 +19,133 @@ SHAPE = dict(drowned='round', rime='pointed', foundry='rect', baths='round', pit
 GLOW = dict(drowned='#7ab8c0', rime='#9ac8f0', foundry='#ff8a3a', baths='#f0d8b0', pits='#e8c040', pyre='#a070ff', spire='#f0e0a0', fleet='#c8e0f0', barrow='#a8b890', silence='#f0f4ff', coast='#a8b8c8', hive='#e8c050', sky='#b8a0ff', mire='#9ad050', garden='#d0a0d8')
 STONE = dict(drowned=('#5e7670', '#3e5450'), rime=('#9aaab8', '#7488a0'), foundry=('#4e4844', '#5e3626'), baths=('#c6bcaa', '#a89c8a'), pits=('#8a7636', '#5e4e26'), pyre=('#2e282e', '#1c181e'), spire=('#cabc96', '#a8946a'), fleet=('#6a5238', '#4e4030'),
              barrow=('#6a5e4a', '#4c4a3a'), silence=('#d2d4da', '#b4b8c4'), coast=('#6e7a84', '#505a64'), hive=('#b08a34', '#7a5a20'), sky=('#c2bccc', '#948ca6'), mire=('#4e5a3c', '#3a4430'), garden=('#66705a', '#4c563e'))
+ASH = (('#76767a', '#62646c'), '#3c3b42')      # our ashlar by night: the lights give it its colour, not the stone
+BEDS = ((0.22, '#6a6260', '#58524f'), (0.16, '#80807e', '#6a6a6c'), (0.12, '#50545c', '#44464e'))
 CZ, CHW, CAH = 11.45, 0.68, 2.55      # the crypt's arch
+
+
+def laid(S, st, bd, f, sd):
+    """the stones of a wall put up in beds of several quarries, the odd one in its own; pen lines light, so the wall is a wall and not a net"""
+    r = rng(sd + 40)
+    pa = np.unique(st.P)
+    pick = np.zeros(int(pa.max()) + 1, int)
+    u = r.random(len(pa))
+    for i, (q, _, _) in enumerate(BEDS):
+        pick[pa[(u >= 0) & (u < q)]] = i + 1
+        u = np.where((u >= 0) & (u < q), -1, u - q)
+    for i, (c1, c2) in enumerate([ASH[0]] + [b[1:] for b in BEDS]):
+        k = pick[st.P] == i
+        if k.any():
+            S.add(shell.on(Mesh(st.V.copy(), st.F[k], st.T.copy(), st.P[k], crease=st.crease), *f), 'stone', c1, c2, (0.3, 0.5, 0.9), ink=0.62)
+    S.add(shell.on(bd, *f), 'mortar', ASH[1], ink=0.4)
+
+
+def limewash(S, W, box_, seed, keep, holes=(), sc=1.0, c=('#8c8474', '#5e564c')):
+    """what is left of the wall's plaster: sheets with torn edges over the stones, their red masonry lines rubbed; keep(x, y) > 0 where it holds"""
+    import shapely.geometry as sg, shapely.ops as so
+    x0, y0, x1, y1 = box_
+    k = 0.03
+    gx, gy = np.meshgrid(np.arange(x0 - .2, x1 + .2, k), np.arange(y0 - .2, y1 + .2, k))
+    q = np.stack([gx * sc, gy * sc, 0 * gx + seed], -1)
+    f = keep(gx, gy) + 0.62 * geo.fbm(q * 1.1, seed, 3) + 0.30 * geo.fbm(q * 4.3, seed + 1, 3) + 0.08 * geo.fbm(q * 15, seed + 2, 2)
+    e = np.minimum(np.minimum(gx - x0, x1 - gx), np.minimum(gy - y0, y1 - gy))
+    f = np.where(e < 0, -1, f)
+    cs, hi = cv2.findContours((cv2.resize(f.astype(np.float32), None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC) > 0).astype(np.uint8), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
+    P = []
+    for i, c_ in enumerate(cs):
+        if hi[0][i][3] < 0 and len(c_) > 40:
+            r = lambda c_: c_[::3, 0] * (k / 2) + (x0 - .2, y0 - .2)
+            g = sg.Polygon(r(c_)).buffer(0)
+            j = hi[0][i][2]
+            while j >= 0:
+                if len(cs[j]) > 24:
+                    g = g.difference(sg.Polygon(r(cs[j])).buffer(0))
+                j = hi[0][j][0]
+            P.append(g)
+    g = so.unary_union(P)
+    for h in holes:
+        g = g.difference(sg.Polygon(h).buffer(0.0))
+    # a few lines ruled on it in red ochre long ago, as if it were finer stone, gone in patches
+    out = []
+    for p in getattr(g, 'geoms', [g]):
+        for x in np.arange(x0, x1, 1.3):          # in strips, so a wide sheet with many holes is cut cleanly
+            z = p.intersection(sg.box(x, y0, x + 1.3, y1))
+            for t in getattr(z, 'geoms', [z]):
+                if t.geom_type == 'Polygon' and t.area > 0.004:
+                    m = plate(A(t.exterior.coords)[:-1], 0.016, 0.0, [A(i_.coords)[:-1] for i_ in t.interiors])
+                    m.P[:] = 900000 + seed
+                    out.append(m)
+    S.add(W(add(out).scale(1, 1, -1).move(0, 0, 0.019)), 'plaster', c[0], c[1], (0.12, 0), ink=0.75)
+    return g
+
+
+def paint(S, W, g, polys, c, seed, z=0.025):
+    """colour laid on the plaster g: shapes, worn through where the wall sweats"""
+    import shapely.geometry as sg, shapely.ops as so
+    r = rng(seed)
+    q = so.unary_union([p if hasattr(p, 'area') else sg.Polygon(p).buffer(0) for p in polys]).intersection(g.buffer(-0.02))
+    b = q.bounds
+    if not b:
+        return
+    n = int((b[2] - b[0]) * (b[3] - b[1]) * 26)
+    X = np.stack([b[0] + r.random(n) * (b[2] - b[0]), b[1] + r.random(n) * (b[3] - b[1])], 1)
+    w = geo.fbm(np.c_[X * 1.6, 0 * X[:, 0] + seed], seed, 3)
+    q = q.difference(so.unary_union([sg.Point(x).buffer(0.02 + 0.13 * max(0, a_ + .25) * r.random(), 3) for x, a_ in zip(X, w)]))
+    ms = [plate(A(t.exterior.coords)[:-1], 0.001, 0, [A(i_.coords)[:-1] for i_ in t.interiors]) for t in getattr(q, 'geoms', [q]) if t.geom_type == 'Polygon' and t.area > 0.0006]
+    if ms:
+        S.add(W(add(ms).scale(1, 1, -1).move(0, 0, z)), 'plaster', c, None, (-1, 0), ink=0.0, shadow=False)
+
+
+def words(t, h, x, y, w=None):
+    """a line of writing as shapes, h high, centred on x, spread to w"""
+    import shapely.geometry as sg, shapely.affinity as af
+    from PIL import Image, ImageDraw, ImageFont
+    f = ImageFont.truetype(os.path.join(base.HERE, '../../../assets/fonts/IMFeENsc28P.ttf'), 200)
+    L = int(f.getlength(t)) + 40
+    im = Image.new('L', (L, 320), 0)
+    ImageDraw.Draw(im).text((20, 40), t, font=f, fill=255)
+    a = np.asarray(im)
+    ys = np.nonzero(a.max(1) > 128)[0]
+    k = h / (ys.max() - ys.min())
+    cs, hi = cv2.findContours((a > 128).astype(np.uint8), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
+    out = []
+    kx = w / L if w else k
+    q = lambda c: np.stack([(c[::2, 0, 0] - L / 2) * kx + x, (ys.max() - c[::2, 0, 1]) * k + y], 1)
+    for i, c in enumerate(cs):
+        if hi[0][i][3] < 0 and len(c) > 12:
+            g, j = sg.Polygon(q(c)).buffer(0), hi[0][i][2]
+            while j >= 0:
+                if len(cs[j]) > 8:
+                    g = g.difference(sg.Polygon(q(cs[j])).buffer(0))
+                j = hi[0][j][0]
+            out.append(g)
+    return out
+
+
+def old_paint(S, eastw, holes):
+    """the painted walls, most of it fallen: between the gallery doors and the great window, and along the side walls"""
+    W = onwall('back', RX, RZ)
+    big = lambda o, d: (o - o.mean(0)) * (1 + d) + o.mean(0)
+    ho = [big(h, 0.10) for h in holes] + [big(eastw, 0.10)]
+    g = limewash(S, W, (-RX, GY + .5, RX, 11.0), 3, lambda x, y: 0.16 - 0.42 * np.exp(-((np.abs(x) - 1.9) / 1.2) ** 2) - 0.30 * np.exp(-((y - 4.4) / 0.9) ** 2) + 0.18 * (np.abs(x) > 4.2), ho)
+    a = np.linspace(0, 6.2832, 49)[:-1]
+    red, och = '#74352a', '#8a6a34'
+    for s in (-1, 1):       # consecration crosses in their rings
+        cx, cy = s * 4.95, 7.25
+        ring = lambda r0, r1: [np.concatenate([np.stack([cx + np.cos(a[i:i + 13]) * r1, cy + np.sin(a[i:i + 13]) * r1], 1), np.stack([cx + np.cos(a[i:i + 13][::-1]) * r0, cy + np.sin(a[i:i + 13][::-1]) * r0], 1)]) for i in range(0, 48, 12)]
+        paint(S, W, g, ring(0.40, 0.45), red, 5 + s)
+        arm = [(0.03, 0.03), (0.13, 0.34), (-0.13, 0.34), (-0.03, 0.03)]
+        paint(S, W, g, [[(cx + x * np.cos(t) - y * np.sin(t), cy + x * np.sin(t) + y * np.cos(t)) for x, y in arm] for t in np.arange(4) * np.pi / 2], red, 8 + s)
+    # a band of words nobody can read now, over the doors
+    paint(S, W, g, [[(-RX, y), (RX, y), (RX, y + .035), (-RX, y + .035)] for y in (6.20, 6.50)], red, 12)
+    paint(S, W, g, words('VIGILATE  QVIA  NESCITIS  DIEM  NEQVE  HORAM', 0.215, 0, 6.285, 10.6), '#4e2620', 14)
+    for side, sd in (('left', 21), ('right', 22)):
+        Ws = onwall(side, RX, RZ)
+        hs = [big(shell.arch(1.15, 5.2, 'pointed', 18, z, 3.4), 0.10) for z in (5.3, 8.8, 12.25)]
+        if side == 'right':
+            hs.append(big(shell.arch(2 * CHW, CAH, 'round', 14, CZ, 0), 0.4))
+        gs = limewash(S, Ws, (3.0, 1.7, RZ, 9.6), sd, lambda x, y: 0.02 - 0.35 * np.exp(-((y - 1.9) / 0.9) ** 2) + 0.15 * (y > 5), hs)
+        paint(S, Ws, gs, [[(2, y), (RZ, y), (RZ, y + .05), (2, y + .05)] for y in (3.05, 6.9)], red, sd)
 
 
 def face_place(z=RZ):
@@ -29,9 +155,9 @@ def face_place(z=RZ):
 def build():
     S = Scene(dict(cx=-0.05, cz=2.5, HZ=600, E=1.65, FL=780, th=0.045 * np.sin(0.6)), 1111)
     R = rng(3)
-    S.vig, S.expo = 0.80, 1.22
+    S.vig, S.expo = 0.72, 1.25
     S.focus = (0.0, -0.02)
-    S.amb = (0.009, 0.012, 0.024)
+    S.amb = (0.0045, 0.006, 0.013)
     S.stains = [(0, 0, 9, 1.2, 0.18, '#1e1a16'), (-5.6, 0, 6, 2.0, 0.5, '#22221c'), (5.6, 0, 6.5, 2.0, 0.5, '#22221c'), (0, 12.5, 14, 2.5, 0.3, '#1c1814'), (-5.6, 3.3, 5.3, 1.6, 0.35, '#26241e'), (5.6, 3.2, 8.8, 1.4, 0.35, '#26241e'), (-5.6, 3.2, 8.8, 1.4, 0.35, '#26241e'), (-3.75, 0.7, 3.1, 1.15, 0.5, '#2a3022'), (3.75, 0.6, 3.1, 1.05, 0.5, '#2a3022'), (-3.9, 3.0, 3.2, 0.8, 0.35, '#2e3226'), (3.6, 2.6, 3.1, 0.7, 0.35, '#2e3226'), (3.75, 0.5, 6.7, 1.0, 0.45, '#262a20'), (-3.75, 0.5, 6.7, 1.0, 0.45, '#262a20')]
     opens = {}
     holes = []
@@ -46,21 +172,22 @@ def build():
     gable = [(0, RH), (2 * RX, RH), (RX, RR)]
     P = lambda h: [A(q) + (RX, 0) for q in h]
     st, bd = shell.masonry(2 * RX, 13.6, 'ashlar', 803, holes=P(holes + [sealed - (0, 0.05) * (sealed[:, 1:] < .01), eastw]))
-    (a, b), c = STONES['ashlar']
-    S.add(shell.on(st, *f0), 'stone', a, b, (0.35, 0.35, 0.65))
-    S.add(shell.on(bd, *f0), 'mortar', c, ink=0.5)
+    laid(S, st, bd, f0, 5)
     LW, RW = (5.3, 8.8, 12.25), (5.3, 8.8, 12.25)
     for side, zs, sd in (('left', LW, 801), ('right', RW, 802)):
         hs = [shell.arch(1.15, 5.2, 'pointed', 18, z - Z0, 3.4) for z in zs]
         if side == 'right':
             hs.append(shell.arch(2 * CHW, CAH, 'round', 14, CZ - Z0, -0.05))
-        wall(S, side, RX, RZ, RH, 'ashlar', sd, holes=hs, tool=0.35)
+        o_, ux_, n_, L_ = FRAME[side](RX, RZ)
+        st, bd = shell.masonry(L_, RH, 'ashlar', sd, holes=hs)
+        laid(S, st, bd, (o_, ux_, (0, 1, 0), n_), sd)
         W = onwall(side, RX, RZ)
         for k, z in enumerate(zs):
-            window(S, W, z, 3.4, 1.15, 5.2, k, 1.0 if side == 'right' else 0.42)
+            window(S, W, z, 3.4, 1.15, 5.2, k, 0.62 if side == 'right' else 0.26)
     S.add(box(-RX - 1, RX + 1, -0.3, 19, -1.4, -0.6), 'plain', '#2a2622')
     S.add(box(-RX - 1, RX + 1, 13.6, 19, RZ, RZ + 0.6), 'plain', '#3a362e')
     S.add(box(-RX - 1.2, RX + 3.6, -0.3, 19, RZ + 0.60, RZ + 0.8), 'plain', '#141210', see=False)
+    old_paint(S, eastw, holes[6:])
     floor_(S, R)
     piers(S, R)
     roof(S, R)
@@ -77,20 +204,34 @@ def build():
     corona(S, (0, 6.85, 9.7), 1.25)
     hangings(S, R)
     # ---- light: the corona, the candles, what comes through the doors, the moon through coloured glass
-    S.lamp((0, 6.4, 9.7), '#ffbe78', 1.75, 0.7, 8, 0.17)
-    S.lamp((0, 3.4, 1.0), '#8ea0c8', 0.10, 0.6, 4)
-    S.lamp((-1.15, 0.55, RZ - 1.75), '#ffc080', 0.80, 0.05, 5, 0.55)        # the lights the Abbot has set down beside him
-    # the great window: its colours on the stone about it
-    for x, y, c, k in ((-0.9, 8.4, '#4a70ff', 0.42), (0.9, 8.4, '#ff5a48', 0.34), (0, 10.8, '#5a80ff', 0.55)):
+    # one light matters: the candles kept burning before the sealed door. The gallery throws its shadow up the wall; over it each
+    # door has only its own world to light it. The corona is burnt down to a few ends; the nave behind us is dark.
+    for x in (-1.10, 1.02):
+        S.lamp((x, 1.45, RZ - 1.72), '#ffb060', 3.1, 0.13, 8, 0.36)
+    S.lamp((-1.15, 0.55, RZ - 1.75), '#ffb060', 0.8, 0.05, 5, 0.75)        # the lights the Abbot has set down beside him
+    S.lamp((0, 6.6, 9.7), '#ffb060', 0.62, 0.7, 6, 0.16)
+    S.lamp((0, 3.4, 1.0), '#7f94c8', 0.022, 0.6, 4)
+    for x, y, c, k in ((-0.9, 8.4, '#4a70ff', 0.42), (0.9, 8.4, '#ff5a48', 0.26), (0, 10.8, '#5a80ff', 0.55)):
         S.lamp((x, y, RZ - 0.55), c, k, 0.4, 4, 0.30)
-    S.moon((-0.70, -0.62, -0.06), k=8.5, ang=0.016, n=8, haze=0.0045, box=(-RX, RX, RZ), tint=RX)
-    S.figure(os.path.join(base.HERE, '../../../assets/art/rigs_li/ky_abbot_room/full.webp'), (-0.55, 0, RZ - 1.05), light=(1.22, 1.04, 0.88))
+    S.moon((-0.80, -0.45, -0.05), k=6.0, ang=0.014, n=8, haze=0.007, box=(-RX, RX, RZ), tint=RX)
+    S.figure(os.path.join(base.HERE, '../../../assets/art/rigs_li/ky_abbot_room/full.webp'), (-0.55, 0, RZ - 1.05), light=(1.2, 0.95, 0.72))
     keeper_shadow(S, (-0.62, 0, RZ - 1.05), 1.1, 0.24)
+    S.finish = lambda c: deepen(Scene.finish(S, c))
     return S
 
 
-def slab_floor():
-    pass
+def deepen(c):
+    """the print: what the candles hardly reach sinks into real dark instead of standing in a brown half-light"""
+    for a in range(0, len(c), 300):
+        q = c[a:a + 300]
+        l = q @ np.float32([0.35, 0.5, 0.15])
+        t = np.clip((l - 0.05) / 0.36, 0, 1)
+        q *= (0.40 + 0.66 * t * t * (3 - 2 * t))[..., None]
+        g = q @ np.float32([0.35, 0.5, 0.15])
+        k = (0.35 * (1 - t))[..., None]       # and what is left of it there is cold
+        q += (g[..., None] * np.float32([0.84, 0.98, 1.36]) - q) * k
+        np.clip(q, 0, 1, out=q)
+    return c
 
 
 def floor_(S, R):
@@ -100,13 +241,13 @@ def floor_(S, R):
     f = lambda m: m.place((-RX, 0, 0.2), (1, 0, 0), (0, 0, 1), (0, 1, 0))
     dish = lambda x, y: -0.022 * np.exp(-((x - RX) / 0.75) ** 2)
     st, bd = shell.masonry(2 * RX, RZ - 0.2, 'flags', 71, holes=hol, dish=dish)
-    S.add(f(st), 'stone', '#6a665c', '#54545a', (0, 0.4, 0.75))
+    S.add(f(st), 'stone', '#5c5c60', '#484a52', (0, 0.4, 0.75))
     S.add(box(-RX - 1, RX + 1, -0.3, -0.03, -1.4, RZ), 'mortar', '#262320', ink=0.4)
     for k, (x, z, w, l) in enumerate(slabs):
         m = box(x - w / 2 + 0.012, x + w / 2 - 0.012, -0.12, -0.006, z + 0.012, z + l - 0.012, 0.010, (8, 1, 14), 0.003, k + 4)
         S.add(m, 'stone', ('#5c5e62', '#6a6050', '#55585a')[k], '#4a4a4c', (0, 0.3, 0.2))
         G = []
-        t = lambda P: tube([(x + a, -0.0055, z + b) for a, b in P], 0.0055, 4)
+        t = lambda P: tube([(x + a, -0.0035, z + b) for a, b in P], 0.0055, 5)
         G.append(t([(-w * .42, 0.07), (w * .42, 0.07), (w * .42, l - 0.07), (-w * .42, l - 0.07), (-w * .42, 0.07)]))
         G.append(t([(-w * .37, 0.12), (w * .37, 0.12), (w * .37, l - 0.12), (-w * .37, l - 0.12), (-w * .37, 0.12)]))
         if k != 1:
@@ -122,7 +263,7 @@ def floor_(S, R):
 def window(S, W, z, y, w, h, k, br):
     """a side window: two lights and a roundel in its head, cut stone, leaded glass with a saint standing in each light"""
     o = shell.arch(w, h, 'pointed', 18, z, y)
-    S.add(W(shell.dressing(o, 0.17, 7 + k, 0.03, 0.12, 0.42)), 'stone', '#a29884', '#8c8272', (0.35, 0.3, 0.4))
+    S.add(W(shell.dressing(o, 0.17, 7 + k, 0.03, 0.12, 0.42)), 'stone', '#827e7a', '#6e6b69', (0.35, 0.3, 0.4))
     d = -0.30
     T = []
     # mullion, the two heads, the roundel
@@ -131,7 +272,7 @@ def window(S, W, z, y, w, h, k, br):
     for c in (z - w / 4, z + w / 4):
         T.append(tube(np.c_[hd(c), np.full(len(hd(c)), d)], 0.042, 7))
     T.append(tube([(z + np.cos(a) * 0.20, y + h * 0.86 + np.sin(a) * 0.20, d) for a in np.linspace(0, 6.2832, 25)[:-1]], 0.036, 7, closed=True))
-    S.add(W(add(T)), 'stone', '#a89e8a', '#8c8272', (0, 0.3, 0.2))
+    S.add(W(add(T)), 'stone', '#868280', '#6e6b69', (0, 0.3, 0.2))
     S.add(W(plate(shell.arch(w + 0.06, h + 0.04, 'pointed', 18, z, y), 0.01).move(0, 0, d - 0.03)), 'stained', '#ffffff', p=(0.95 * br, 11.0, 0.22), shadow=False, ink=0.55)
     for c, rb, sd in ((z - w / 4, k, 1), (z + w / 4, k + 2, 2)):
         saint(S, W, c, y + h * 0.24, 0.40, 1.9, d - 0.02, rb, br)
@@ -139,7 +280,7 @@ def window(S, W, z, y, w, h, k, br):
     pr.iron(S, W(add(B)), 0.1, ink=0.5)
 
 
-ROBES = [('#1f7a3e', '#d8b050'), ('#b8221a', '#e8e0c8'), ('#d89a24', '#7a1a1a'), ('#5a2a7a', '#d8b050'), ('#e0d8c4', '#1e5a8a')]
+ROBES = [('#1d5a36', '#a8823a'), ('#8a1c18', '#a89e88'), ('#a87a24', '#5e1616'), ('#48246a', '#a8823a'), ('#a49c88', '#1c4a72')]
 
 
 def saint(S, W, x, y, w, h, z, k, br, ground=True):
@@ -149,23 +290,46 @@ def saint(S, W, x, y, w, h, z, k, br, ground=True):
     c8 = lambda cx, cy, r, n=14, ry=None: np.stack([cx + np.cos(np.arange(n) / n * 6.2832) * r, cy + np.sin(np.arange(n) / n * 6.2832) * (ry or r)], 1)
     if ground:
         G([(-0.17, -0.1), (0.17, -0.1), (0.17, 1.72), (0.09, 1.86), (0, 1.92), (-0.09, 1.86), (-0.17, 1.72)], ('#7a1a16', '#1c4a86')[k % 2], 0.0, 0.8)
-        G([(-0.17, -0.1), (0.17, -0.1), (0.17, 0.0), (-0.17, 0.0)], '#d8a838', 0.004)
+        G([(-0.17, -0.1), (0.17, -0.1), (0.17, 0.0), (-0.17, 0.0)], '#b08a34', 0.004)
     G([(-0.125, 0.02), (-0.04, 0.0), (0.05, 0.0), (0.13, 0.03), (0.115, 0.6), (0.10, 1.10), (0.06, 1.27), (-0.06, 1.27), (-0.10, 1.10), (-0.12, 0.6)], rb, 0.006)
-    G([(-0.03, 0.02), (0.05, 0.02), (0.045, 0.7), (0.02, 1.12), (-0.02, 1.12), (-0.035, 0.7)], '#e6dcc0', 0.010, 0.8)
+    G([(-0.03, 0.02), (0.05, 0.02), (0.045, 0.7), (0.02, 1.12), (-0.02, 1.12), (-0.035, 0.7)], '#a89c80', 0.010, 0.8)
     G([(-0.13, 0.25), (-0.06, 0.12), (-0.035, 0.7), (-0.03, 1.24), (-0.075, 1.25), (-0.125, 1.05)], mn, 0.012)
-    G(c8(0, 1.42, 0.115), '#e0b040', 0.008)
-    G(c8(0, 1.40, 0.055, 12, 0.075), '#e8cca4', 0.014, 0.85)
+    G(c8(0, 1.42, 0.115), '#b88e34', 0.008)
+    G(c8(0, 1.40, 0.055, 12, 0.075), '#c49a72', 0.014, 0.85)
     if k % 2:
-        G([(0.04, 0.80), (0.135, 1.05), (0.12, 1.12), (0.02, 0.90)], '#e8cca4', 0.016, 0.8)
-        G([(0.118, 0.35), (0.140, 0.35), (0.140, 1.52), (0.118, 1.52)], '#e0b040', 0.018)
+        G([(0.04, 0.80), (0.135, 1.05), (0.12, 1.12), (0.02, 0.90)], '#c8a880', 0.016, 0.8)
+        G([(0.118, 0.35), (0.140, 0.35), (0.140, 1.52), (0.118, 1.52)], '#b88e34', 0.018)
     else:
         G([(-0.05, 0.78), (0.05, 0.78), (0.055, 0.98), (-0.055, 0.98)], '#a02018', 0.018)
-        G([(-0.07, 0.76), (-0.03, 0.74), (-0.02, 0.84), (-0.06, 0.88)], '#e8cca4', 0.020, 0.8)
+        G([(-0.07, 0.76), (-0.03, 0.74), (-0.02, 0.84), (-0.06, 0.88)], '#c8a880', 0.020, 0.8)
+    linework(S, W, x, y, w, h, z + 0.026, k)
+
+
+def linework(S, W, x, y, w, h, z, k):
+    """the glass painter's brush over a saint: brow, eyes, nose, mouth, beard or veil; the folds of the gown; the hands"""
+    f = lambda P: [(x + a * w / 0.4, y + b * h / 1.9, z) for a, b in P]
+    L = lambda P, r=0.0040: tube(f(P), r * w / 0.4, 4, smooth=3)
+    q, d = [], (0.006, -0.004, 0.003)[k % 3]
+    for s in (-1, 1):
+        q += [L([(s * 0.012 + d, 1.424), (s * 0.026 + d, 1.430), (s * 0.042 + d, 1.420)], 0.0036), L([(s * 0.014 + d, 1.406), (s * 0.026 + d, 1.411), (s * 0.038 + d, 1.404)], 0.0042)]
+        q.append(L([(s * 0.050, 1.45), (s * 0.058, 1.40), (s * (0.052 if k % 2 else 0.066), 1.31), (s * 0.050, 1.27)], 0.0085 if k % 2 else 0.006))   # hair, or the edge of a hood
+    q += [L([(d + 0.003, 1.420), (d + 0.008, 1.385), (d - 0.003, 1.380)], 0.0034), L([(d - 0.013, 1.355), (d, 1.360), (d + 0.013, 1.355)], 0.0036), L([(-0.045, 1.452), (0, 1.474), (0.045, 1.452)], 0.008)]
+    if k % 2:                       # a beard
+        q += [L([(d + a, 1.352), (d + a * 0.7, 1.325), (d + a * 0.3, 1.302)], 0.0042) for a in (-0.026, -0.014, 0, 0.014, 0.026)]
+    r = rng(k * 7 + int(x * 10) + 50)
+    for a in (-0.098, -0.072, 0.062, 0.078, 0.098):      # folds falling from the shoulder, breaking at the foot
+        b = a + 0.012 * r.normal()
+        q.append(L([(a * 0.62, 1.20 - 0.1 * r.random()), (a * 0.85, 0.85), (b, 0.45), (b * 1.12 + 0.008, 0.06)], 0.0048))
+        q.append(L([(b, 0.30 + 0.2 * r.random()), (b + 0.016, 0.14), (b + 0.026, 0.05)], 0.0034))
+    q += [L([(-0.022, 1.06 - 0.21 * j), (0.0, 1.03 - 0.21 * j), (0.024, 1.06 - 0.21 * j)], 0.0036) for j in range(5)]
+    q += [L([(-0.052, 0.84 + 0.03 * j), (-0.030, 0.845 + 0.03 * j), (-0.018, 0.835 + 0.03 * j)], 0.0026) for j in range(2)]
+    q.append(L([(np.cos(a) * 0.098, 1.42 + np.sin(a) * 0.098) for a in np.linspace(-0.6, 3.74, 15)], 0.0034))
+    S.add(W(add(q)), 'plain', '#0c0807', ink=0, shadow=False)
 
 
 def east_window(S, o):
     W = onwall('back', RX, RZ)
-    S.add(W(shell.dressing(o, 0.24, 17, 0.05, 0.16, 0.5)), 'stone', '#aca28c', '#948a78', (0.35, 0.3, 0.4))
+    S.add(W(shell.dressing(o, 0.24, 17, 0.05, 0.16, 0.5)), 'stone', '#88847f', '#74716f', (0.35, 0.3, 0.4))
     d = -0.34
     w, y0, VS = 3.5, 6.6, 10.3
     lw = w / 5
@@ -184,30 +348,40 @@ def east_window(S, o):
     for k in range(6):
         a = k / 6 * 6.2832 + np.pi / 2
         T.append(tube([(np.cos(a + t) * 0.0 + np.cos(a) * 0.40 + np.cos(a + t) * 0.21, 11.62 + np.sin(a) * 0.40 + np.sin(a + t) * 0.21, d) for t in np.linspace(-1.75, 1.75, 11)], 0.030, 6))
-    S.add(W(add(T)), 'stone', '#b0a690', '#948a78', (0, 0.3, 0.2))
+    S.add(W(add(T)), 'stone', '#8b8884', '#74716f', (0, 0.3, 0.2))
     g = shell.arch(w + 0.06, 6.24, 'pointed', 26, 0, y0)
-    S.add(W(plate(g, 0.01).move(0, 0, d - 0.04)), 'stained', '#ffffff', p=(0.85, 9.0, 0.20), shadow=False, ink=0.55)
+    S.add(W(plate(g, 0.01).move(0, 0, d - 0.04)), 'stained', '#ffffff', p=(0.36, 9.0, 0.16), shadow=False, ink=0.55)
     for k in range(5):
         x = -w / 2 + lw * (k + .5)
-        saint(S, W, x, y0 + 0.62, 0.50, 2.35, d - 0.03, (1, 0, 2, 0, 1)[k] if k != 2 else 4, 0.85)
+        saint(S, W, x, y0 + 0.62, 0.50, 2.35, d - 0.03, (1, 0, 2, 0, 1)[k] if k != 2 else 4, 0.50)
         # over each a canopy of gold glass, below each a donor's shield
-        G = lambda pts, c, dz=0.0: S.add(W(plate(A(pts, float) + (x, 0), 0.004).move(0, 0, d - 0.03 + dz)), 'glass', c, p=(1.3,), shadow=False, ink=0.75, shine=0.1)
-        G([(-0.24, y0 + 2.92), (0.24, y0 + 2.92), (0.24, y0 + 3.08), (0.12, y0 + 3.14), (0, y0 + 3.46), (-0.12, y0 + 3.14), (-0.24, y0 + 3.08)], '#d8a838')
-        G([(-0.17, y0 + 0.14), (0.17, y0 + 0.14), (0.17, y0 + 0.40), (-0.17, y0 + 0.40)], '#d8a838')
+        G = lambda pts, c, dz=0.0: S.add(W(plate(A(pts, float) + (x, 0), 0.004).move(0, 0, d - 0.03 + dz)), 'glass', c, p=(0.75,), shadow=False, ink=0.75, shine=0.1)
+        G([(-0.24, y0 + 2.92), (0.24, y0 + 2.92), (0.24, y0 + 3.08), (0.12, y0 + 3.14), (0, y0 + 3.46), (-0.12, y0 + 3.14), (-0.24, y0 + 3.08)], '#b08a34')
+        G(np.concatenate([shell.arch(0.15, 0.30, 'pointed', 10, q_, y0 + 2.80) for q_ in (0.13,)]), '#1c2a5a', 0.006)
+        G(shell.arch(0.15, 0.30, 'pointed', 10, -0.13, y0 + 2.80), '#1c2a5a', 0.006)
+        S.add(W(add([tube([(x + a_, y0 + 3.15, d - 0.012), (x + a_ * .35, y0 + 3.30, d - 0.012), (x, y0 + 3.44, d - 0.012)], 0.0055, 4) for a_ in (-0.09, 0.09)] + [tube([(x - 0.23, y0 + b_, d - 0.012), (x + 0.23, y0 + b_, d - 0.012)], 0.004, 4) for b_ in (2.95, 3.07)] + [ball(0.018, n=7).move(x + a_, y0 + b_, d - 0.012) for a_, b_ in ((-0.075, 3.23), (0.075, 3.23), (-0.04, 3.34), (0.04, 3.34), (0, 3.17))])), 'plain', '#0c0807', ink=0, shadow=False)
+        G([(-0.17, y0 + 0.14), (0.17, y0 + 0.14), (0.17, y0 + 0.40), (-0.17, y0 + 0.40)], '#b08a34')
         G([(-0.09, y0 + 0.37), (0.09, y0 + 0.37), (0.09, y0 + 0.26), (0, y0 + 0.16), (-0.09, y0 + 0.26)], ('#b8221a', '#1c4a86')[k % 2], 0.006)
+    # stones have come through it since: quarries gone, the night in the holes, a bent lead or two
+    rr = rng(61)
+    H = []
+    for x, y, r in ((-1.52, 7.55, .13), (-1.40, 7.30, .09), (1.38, 9.35, .15), (1.52, 9.12, .08), (0.36, 9.95, .10), (-0.62, 10.55, .11), (1.30, 7.02, .10), (-1.22, 9.92, .07)):
+        a = np.sort(rr.random(8)) * 6.2832
+        H.append(plate(np.stack([x + np.cos(a) * r * (0.6 + .6 * rr.random(8)), y + np.sin(a) * r * 1.2 * (0.6 + .6 * rr.random(8))], 1), 0.003))
+    S.add(W(add(H).move(0, 0, d - 0.012)), 'plain', '#04050a', ink=0.8, shadow=False)
     # the great roundel: a hand coming down out of cloud over a door
-    G = lambda pts, c, dz=0.0, s=1.3: S.add(W(plate(A(pts, float), 0.004).move(0, 0, d - 0.03 + dz)), 'glass', c, p=(s,), shadow=False, ink=0.75, shine=0.1)
+    G = lambda pts, c, dz=0.0, s=0.75: S.add(W(plate(A(pts, float), 0.004).move(0, 0, d - 0.03 + dz)), 'glass', c, p=(s,), shadow=False, ink=0.75, shine=0.1)
     c8 = lambda x, y, r, n=22: np.stack([x + np.cos(np.arange(n) / n * 6.2832) * r, y + np.sin(np.arange(n) / n * 6.2832) * r], 1)
-    G(c8(0, 11.62, 0.36), '#e0b040')
+    G(c8(0, 11.62, 0.36), '#b88e34')
     G(c8(0, 11.62, 0.31), '#8a1a16', 0.005)
     G(shell.arch(0.26, 0.38, 'round', 10, 0, 11.36), '#e8e0c8', 0.010)
     G(shell.arch(0.17, 0.30, 'round', 10, 0, 11.36), '#16203c', 0.014)
     for s in (-1, 1):
-        G(c8(s * 1.02, 11.02, 0.17, 16), '#e0b040')
+        G(c8(s * 1.02, 11.02, 0.17, 16), '#b88e34')
         G(c8(s * 1.02, 11.02, 0.12, 16), '#1c4a86', 0.005)
     B = [tube([(-w / 2, y, d + 0.02), (w / 2, y, d + 0.02)], 0.011, 5) for y in np.arange(y0 + 0.5, VS, 0.62)]
     pr.iron(S, W(add(B)), 0.1, ink=0.5)
-    S.glows.append(((0, 9.4, RZ - 0.6), 3.4, '#6a86d0', 0.10))
+    S.glows.append(((0, 9.4, RZ - 0.6), 2.6, '#6a86d0', 0.03))
 
 
 def piers(S, R):
@@ -234,14 +408,14 @@ def piers(S, R):
                 g.T = g.V + R.random(3) * 20
                 D.append(g)
                 y += h
-            S.add(add(D), 'stone', '#aaa08a', '#94897a', (0.3, 0.3, 0.45))
+            S.add(add(D), 'stone', '#84817e', '#73706f', (0.3, 0.3, 0.45))
             # ring at a man's reach twice over, base mouldings, plinth
             B = [lathe([(0.50, 3.72), (0.565, 3.76), (0.575, 3.80), (0.565, 3.84), (0.50, 3.88)], 40, cap=False), lathe([(0.66, 0.40), (0.675, 0.43), (0.66, 0.47), (0.60, 0.485), (0.565, 0.51), (0.575, 0.54), (0.595, 0.565), (0.57, 0.60), (0.50, 0.63)], 40, cap=False)]
-            S.add(add(B).move(x, 0, z), 'stone', '#b0a690', '#948a78', (0, 0.3, 0.3))
+            S.add(add(B).move(x, 0, z), 'stone', '#8b8884', '#74716f', (0, 0.3, 0.3))
             Pl = [shell.on(shell._dress(np.array([(np.cos(a_) * 0.80, np.sin(a_) * 0.80) for a_ in np.radians(np.arange(8) * 45 + 22.5)]), 0.36, 0.03, 5, 0.004), (x, 0.04, z), (1, 0, 0), (0, 0, 1), (0, 1, 0))]
             m = lathe([(0.80, 0.0), (0.80, 0.34), (0.775, 0.375), (0.66, 0.40), (0.4, 0.405)], 8, crease=0.9).rot('y', 22.5)
             roughen(m, 0.004, 5, 3)
-            S.add(m.move(x, 0, z), 'stone', '#9a907c', '#80766a', (0.3, 0.4, 0.4))
+            S.add(m.move(x, 0, z), 'stone', '#7c7976', '#666362', (0.3, 0.4, 0.4))
     for s in (-1, 1):
         capital(S, R, s * 3.75, 3.55)
         capital(S, R, s * 3.75, 7.05)
@@ -257,7 +431,7 @@ def piers(S, R):
 
 def capital(S, R, x, z):
     """two rows of stiff leaves turning over under a deep abacus, a small head looking out between them on each side"""
-    S.add(lathe([(0.50, 5.58), (0.545, 5.60), (0.55, 5.64), (0.50, 5.67), (0.505, 5.80), (0.56, 5.98), (0.66, 6.12), (0.76, 6.17)], 48, cap=False).move(x, 0, z), 'stone', '#b0a690', '#948a78', (0, 0.3, 0.2))
+    S.add(lathe([(0.50, 5.58), (0.545, 5.60), (0.55, 5.64), (0.50, 5.67), (0.505, 5.80), (0.56, 5.98), (0.66, 6.12), (0.76, 6.17)], 48, cap=False).move(x, 0, z), 'stone', '#8b8884', '#74716f', (0, 0.3, 0.2))
     F = []
     for row, (n, y0, L, w, o) in enumerate(((14, 5.68, 0.30, 0.095, 0), (14, 5.74, 0.42, 0.105, 0.5))):
         for k in range(n):
@@ -265,9 +439,9 @@ def capital(S, R, x, z):
             P = smooth_path([(0.505, y0, 0), (0.525 + 0.03 * row, y0 + L * .45, 0), (0.62 + 0.07 * row, y0 + L * .86, 0), (0.705 + 0.07 * row, y0 + L * 0.98, 0), (0.735 + 0.06 * row, y0 + L * .82, 0)], 5)
             m = sweep(P, [(-1, 0.0), (-.5, .013), (0, .026), (.5, .013), (1, 0), (0, -.016)], np.stack([np.interp(np.linspace(0, 1, len(P)), [0, .45, .8, 1], [.35, .8, 1, .35]) * w, np.ones(len(P))], 1), up=(1, 0.2, 0))
             F.append(m.rot('y', -np.degrees(an)))
-    S.add(add(F).move(x, 0, z), 'stone', '#b8ae98', '#948a76', (0, 0.3, 0.5), ink=0.9)
+    S.add(add(F).move(x, 0, z), 'stone', '#928e88', '#74706c', (0, 0.3, 0.5), ink=0.9)
     ab = lathe([(0.70, 6.15), (0.80, 6.18), (0.83, 6.23), (0.80, 6.28), (0.86, 6.33), (0.86, 6.46), (0.5, 6.47)], 8, crease=0.9).rot('y', 22.5)
-    S.add(roughen(ab, 0.005, 5, 3).move(x, 0, z), 'stone', '#a89e8a', '#8c8272', (0.3, 0.4, 0.3))
+    S.add(roughen(ab, 0.005, 5, 3).move(x, 0, z), 'stone', '#868280', '#6e6b69', (0.3, 0.4, 0.3))
     g = lambda p: smin(smin(s_ell(p, (0, 0, 0), (0.075, 0.100, 0.080)), s_ell(p, (0, -0.075, 0.02), (0.048, 0.046, 0.050)), 0.03), s_cap(p, (0, 0.012, 0.075), (0, -0.022, 0.098), 0.013, 0.018), 0.012)
     def face(p):
         d = g(p)
@@ -275,7 +449,7 @@ def capital(S, R, x, z):
             d = smax(d, -s_ell(p, (e * 0.030, 0.018, 0.088), (0.019, 0.011, 0.018)), 0.008)
         return smax(d, -s_box(p, (0, -0.062, 0.078), (0.022, 0.003, 0.02)), 0.004)
     h = sdf(face, (-0.12, -0.16, -0.12), (0.12, 0.14, 0.14), 0.0105)
-    S.add(h.rot('y', 180).move(x, 6.03, z - 0.72), 'stone', '#b8ae98', '#948a76', (0, 0.3, 0.3))
+    S.add(h.rot('y', 180).move(x, 6.03, z - 0.72), 'stone', '#928e88', '#74706c', (0, 0.3, 0.3))
 
 
 def votives(S, R, s):
@@ -359,7 +533,7 @@ def roof(S, R):
             P.append(beam((s * 4.05, RH, z), (s * 4.05, 13.6, z), 0.20, 0.20, 0.02, 0.01, 4, up=(0, 0, 1)))
             P.append(beam((s * RX, RH + 0.1, z), (0, RR, z), 0.24, 0.28, 0.02, 0.01, 5))
             k = plate([(0, 0), (0.34, 0), (0.33, -0.06), (0.22, -0.16), (0.14, -0.32), (0, -0.40)], 0.30, 0.015)
-            S.add(k.place((s * RX, 8.62, z - s * 0.15), (-s, 0, 0), (0, 1, 0), (0, 0, s)), 'stone', '#aca28c', '#948a78', (0.3, 0.3, 0.3))
+            S.add(k.place((s * RX, 8.62, z - s * 0.15), (-s, 0, 0), (0, 1, 0), (0, 0, s)), 'stone', '#88847f', '#74716f', (0.3, 0.3, 0.3))
     for t in (0.0, 0.33, 0.66):
         for s in (-1, 1):
             P.append(beam((s * RX * (1 - t), RH + (RR - RH) * t - 0.05, 0), (s * RX * (1 - t), RH + (RR - RH) * t - 0.05, RZ), 0.2, 0.2, 0.02, 0.01, 6, seg=20))
@@ -398,7 +572,7 @@ def angel(S, p, s):
 
 
 def gallery(S, R):
-    pal = ('#aea48e', '#948a78')
+    pal = ('#8a8682', '#74716f')
     # the slab: moulded nosing in blocks, a shadowed hollow under it, held on carved corbels
     B, C = [], []
     x = -RX
@@ -431,11 +605,11 @@ def gallery(S, R):
         roughen(m, 0.003, 7, k)
         S.add(m.move(0, 0, GZ - 0.01), 'stone', *pal, (0.2, 0.3, 0.6))
         c = box(x + 0.003, x + w - 0.003, y1, y1 + 0.12, GZ - 0.06, GZ + 0.17, 0.028, (8, 2, 2), 0.004, k + 60)
-        S.add(c, 'stone', '#b4aa94', '#968c7a', (0.2, 0.3, 0.5))
+        S.add(c, 'stone', '#918d88', '#787472', (0.2, 0.3, 0.5))
         x += w
         k += 1
     n = add([box(-PE - 0.09, -PE + 0.09, y0 - 0.2, y1 + 0.26, GZ - 0.07, GZ + 0.13, 0.016, (2, 6, 2), 0.004, 5, long='y'), box(-PE - 0.12, -PE + 0.12, y1 + 0.26, y1 + 0.31, GZ - 0.10, GZ + 0.16, 0.014), ball(0.095, n=18, wear=0.004).move(-PE, y1 + 0.41, GZ + 0.03)])
-    S.add(n, 'stone', '#b4aa94', '#968c7a', (0.2, 0.3, 0.3))
+    S.add(n, 'stone', '#918d88', '#787472', (0.2, 0.3, 0.3))
     # the stair up the left wall: treads hollowed in the middle, an iron rail polished by the climb
     st, z0 = 12, GZ - 3.0
     rise, run = GY / st, 3.0 / st
@@ -445,7 +619,7 @@ def gallery(S, R):
         m.V[:, 1] -= 0.018 * np.exp(-((m.V[:, 0] + RX - 0.36) / 0.17) ** 2) * (m.V[:, 1] > rise * (k + 1) - 0.03)
         T.append(m)
         Q.append(box(-RX, -RX + 0.62, 0, rise * (k + 1) - 0.07, z0 + run * k, z0 + run * (k + 1), 0.006))
-    S.add(add(T), 'stone', '#b0a690', '#948a78', (0, 0.3, 0.4))
+    S.add(add(T), 'stone', '#8b8884', '#74716f', (0, 0.3, 0.4))
     pf = [(z0, 0)] + [p for k in range(st) for p in ((z0 + run * k, rise * (k + 1) - 0.075), (z0 + run * (k + 1), rise * (k + 1) - 0.075))] + [(GZ, 0)]
     import shapely.geometry as sg
     pg = sg.Polygon(pf).buffer(0)
@@ -457,8 +631,8 @@ def gallery(S, R):
         for u in getattr(q, 'geoms', [q]):
             if u.area > 0.004:
                 ms.append(shell._dress(shell._outline(u, 0.08, 0.002, rr), 0.008, 0.008, int(rr.integers(1e7)), 0.003))
-    S.add(add(ms).place((-RX + 0.62, 0, 0), (0, 0, 1), (0, 1, 0), (1, 0, 0)), 'stone', *STONES['ashlar'][0], (0.3, 0.3, 0.6))
-    S.add(add(Q), 'mortar', STONES['ashlar'][1], ink=0.4)
+    S.add(add(ms).place((-RX + 0.62, 0, 0), (0, 0, 1), (0, 1, 0), (1, 0, 0)), 'stone', *ASH[0], (0.3, 0.3, 0.8), ink=0.8)
+    S.add(add(Q), 'mortar', ASH[1], ink=0.4)
     Rl = [tube([(-RX + 0.60, 0.92, z0 + 0.05), (-RX + 0.60, GY + 0.80, GZ - 0.12)], 0.017, 8)]
     for k in range(0, st, 2):
         z = z0 + run * (k + .5)
@@ -509,7 +683,15 @@ def door(S, R, w, x, y, o):
     S.sprites.append(passage(w, x, y))
     # reveal: the jambs' inner faces in the world's stone
     ring = np.concatenate([o[1:], o[:1]])
+    ring = c + (ring - c) * (0.972, 0.990)       # clear of the wall's own cut edge, or the two show through each other
     rv = grid(lambda u, v: (np.interp(u * (len(ring) - 1), np.arange(len(ring)), ring[:, 0]), np.interp(u * (len(ring) - 1), np.arange(len(ring)), ring[:, 1]), 0.0 - v * 0.58), (len(ring) - 1) * 4 + 1, 5, crease=0.6)
+    # its stones, course by course: whole squares of the net go to one stone, so the joints run straight
+    q = np.linspace(0, len(ring) - 1, (len(ring) - 1) * 4 + 1)
+    ar = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(ring, axis=0).T))])
+    uu = np.argmin(np.abs(rv.V[:, None, 0] - np.interp(q, np.arange(len(ring)), ring[:, 0])[None]) + np.abs(rv.V[:, None, 1] - np.interp(q, np.arange(len(ring)), ring[:, 1])[None]), 1)
+    k0 = uu[rv.F].min(1)
+    al_ = np.interp(q[k0] + 0.125, np.arange(len(ring)), ar)
+    rv.P = 700000 + sd * 100 + np.floor(al_ / 0.33 + 0.35).astype(rv.P.dtype) * 2 + (rv.V[rv.F][:, :, 2].max(1) < -0.28)
     kind, pr_ = 'stone', (0.3, 0.4, 0.6)
     if w in ('foundry',):
         kind, pr_ = 'iron', (0.12, 14, 0.2)
@@ -568,8 +750,8 @@ def door(S, R, w, x, y, o):
     S.add(P(em.move(sx, sy + 0.008, 0.070)), 'brass' if gold else 'plain', '#b8923e' if gold else mixc(GLOW[w], 0.55), '#5e4422', (0.0,), shine=0.7, tag=tg, ink=0.8)
     grown(S, R, r, w, x, y, o, P, tg, t, top, up)
     # the world's light on our stones and floor
-    S.lamp((x + 0.10, y + 1.15, RZ + 0.50), GLOW[w], 2.8 if not up else 1.9, 0.10, 4, 0.85, gi=not up)
-    S.lamp((x, y + 0.5, RZ - 0.30), GLOW[w], 0.11, 0.10, 2, 1.6, gi=False)
+    S.lamp((x + 0.10, y + 1.15, RZ + 0.50), GLOW[w], (4.6 if not up else 4.2) * min(1, 0.36 / (np.array(col(GLOW[w])) @ [.35, .5, .15])) ** .8, 0.10, 4, 0.85, gi=not up)
+    S.lamp((x, y + 0.5, RZ - 0.30), GLOW[w], 0.16 if not up else 0.30, 0.10, 2, 1.6, gi=False)
 
 
 def passage(w, x, y):
@@ -770,12 +952,12 @@ def sealed_door(S, R, o):
     fr, ic = [], []
     for k in range(150):
         an = rr.random() * np.pi
-        d = 0.80 + abs(rr.normal()) * 0.28
+        d = 0.80 + abs(rr.normal()) * 0.13
         q = A((-np.cos(an) * d, max(0.03, np.sin(an) * 2.9 * (0.62 + 0.4 * d))))
         if rr.random() < 0.42:
             q = A(((rr.random() - .5) * 2.1, 0.02 + abs(rr.normal()) * 0.16))
         g = 0.105 if abs(q[0]) > 0.80 or q[1] > 2.7 else -0.205
-        l = 0.05 + 0.10 * rr.random()
+        l = 0.04 + 0.075 * rr.random()
         a0 = rr.random() * 6.28
         for j in range(3 + int(rr.integers(3))):      # a feather of ice: blades fanned from one root
             a = a0 + (j - 2) * 0.38
@@ -785,14 +967,14 @@ def sealed_door(S, R, o):
             fr.append(Mesh([(*q, g), (*(m + nx), g + 0.012), (*e, g + 0.003), (*(m - nx), g + 0.012)], [[0, 1, 2], [0, 2, 3]], crease=-1))
     fm = add(fr)
     fm.one()
-    S.add(P(fm), 'sheet', '#c8d8e8', '#8aa8c8', (0, 0, 0, 0.7), shine=0.6, ink=0.45)
+    S.add(P(fm), 'sheet', '#7e98b4', '#5f7c9e', (0, 0, 0, 0.7), shine=0.6, ink=0.45)
     for k in range(15):
         x = (k / 14 - .5) * 1.5
         yt = 2.95 - (abs(x) / 0.8) ** 1.7 * 1.12
         l = 0.08 + 0.26 * rr.random() ** 2
         ic.append(lathe([(0.0001, -l), (0.007, -l * .6), (0.018, 0), (0.0001, 0.01)], 7).move(x, yt - 0.0, -0.05 + 0.05 * rr.random()))
     S.add(P(add(ic)), 'glass', '#b0cce4', p=(0.14,), shine=0.9, ink=0.7)
-    S.add(grid(lambda u, v: ((u - .5) * 2.7, 0.006 + 0.022 * np.sin(np.pi * u) * np.sin(np.pi * v) * (1 + 0.7 * noise(np.stack([u * 14, v * 9, 0 * u], -1), 2)) - 0.012 * ((2 * u - 1) ** 2 + (2 * v - 1) ** 2 > 0.72 + 0.3 * noise(np.stack([u * 6, v * 5, 0 * u + 3], -1), 5)) * 2, RZ - 0.95 + v * 1.0), 44, 26), 'sheet', '#aec2d6', '#7c98b8', (0, 0, 0, 0.7), shine=0.5, ink=0.35)
+    S.add(grid(lambda u, v: ((u - .5) * 2.7, 0.006 + 0.022 * np.sin(np.pi * u) * np.sin(np.pi * v) * (1 + 0.7 * noise(np.stack([u * 14, v * 9, 0 * u], -1), 2)) - 0.012 * ((2 * u - 1) ** 2 + (2 * v - 1) ** 2 > 0.72 + 0.3 * noise(np.stack([u * 6, v * 5, 0 * u + 3], -1), 5)) * 2, RZ - 0.95 + v * 1.0), 44, 26), 'sheet', '#74889e', '#566f8c', (0, 0, 0, 0.7), shine=0.5, ink=0.35)
     # the old eye in the keystone, cut long ago and rubbed nearly out
     k = add([plate([(-0.15, 0), (-0.07, 0.055), (0, 0.07), (0.07, 0.055), (0.15, 0), (0.07, -0.055), (0, -0.07), (-0.07, -0.055)], 0.02, 0.006).scale(1, 1, -1).move(0, 3.13, 0.118), ball(0.032, 0.032, 0.02, 12).move(0, 3.13, 0.118)])
     S.add(P(k), 'stone', '#787c88', '#565a66', (0.2, 0.4, 0))
@@ -847,10 +1029,10 @@ def crypt(S, R):
         for e, q in ((a, 1), (b, -1)):
             bn += [ball(0.021, n=9).move(e[0] - q * .006, e[1] + d, e[2]) for d in (-.014, .014)]
     ks = box(CZ - 0.19, CZ + 0.19, CAH - 0.02, CAH + 0.42, -0.1, 0.12, 0.025, (4, 4, 2), 0.006, 6)
-    S.add(W(ks), 'stone', '#968c7a', '#746c60', (0.4, 0.4, 0), tag=tg)
-    S.add(W(add([sk, add(bn)]).move(CZ, CAH + 0.215, 0.10)), 'stone', '#b8ae98', '#8e8472', (0, 0.4, 0), tag=tg)
+    S.add(W(ks), 'stone', '#787472', '#746c60', (0.4, 0.4, 0), tag=tg)
+    S.add(W(add([sk, add(bn)]).move(CZ, CAH + 0.215, 0.10)), 'stone', '#928e88', '#8e8472', (0, 0.4, 0), tag=tg)
     # the name, cut and gilt in a lintel stone
-    S.add(W(box(CZ - 0.98, CZ + 0.62, CAH + 0.50, CAH + 0.94, -0.05, 0.075, 0.02, (12, 3, 1), 0.005, 8)), 'stone', '#a29884', '#867c6c', (0.4, 0.3, 0), tag=tg)
+    S.add(W(box(CZ - 0.98, CZ + 0.62, CAH + 0.50, CAH + 0.94, -0.05, 0.075, 0.02, (12, 3, 1), 0.005, 8)), 'stone', '#827e7a', '#867c6c', (0.4, 0.3, 0), tag=tg)
     t = letters('CRYPTA', 0.24, 0.014, bevel=0.003)
     t.V[:, 0] *= -1       # on this wall x runs away from us: turned so it reads from the nave
     t.V[:, 2] *= -1
@@ -873,9 +1055,9 @@ def tomb(S, R):
     """a knight on his chest, the arcade round it with a mourner in each arch, a hound at his feet; a dry rose left on him"""
     x0, x1, z0, z1, h = -5.25, -4.30, 7.95, 9.85, 0.82
     xc = (x0 + x1) / 2
-    pal = ('#a29884', '#847a6c')
+    pal = ('#827e7a', '#847a6c')
     S.add(box(x0 - 0.10, x1 + 0.10, 0, 0.12, z0 - 0.10, z1 + 0.10, 0.02, (4, 1, 8), 0.005, 3), 'stone', *pal, (0.3, 0.4, 0.4))
-    S.add(box(x0 - 0.07, x1 + 0.07, h - 0.07, h + 0.03, z0 - 0.07, z1 + 0.07, 0.028, (5, 2, 10), 0.004, 4), 'stone', '#aca28c', '#8a8070', (0, 0.4, 0.4))
+    S.add(box(x0 - 0.07, x1 + 0.07, h - 0.07, h + 0.03, z0 - 0.07, z1 + 0.07, 0.028, (5, 2, 10), 0.004, 4), 'stone', '#88847f', '#8a8070', (0, 0.4, 0.4))
     S.add(box(x0 + 0.10, x1 - 0.09, 0.1, h - 0.05, z0 + 0.09, z1 - 0.10), 'stone', '#6a6254', '#544e44', (0, 0.4, 0.4))
     for side in (0, 1):
         L = z1 - z0 if side == 0 else x1 - x0
@@ -887,7 +1069,7 @@ def tomb(S, R):
         for k in range(n):         # a hooded mourner, hands in sleeves
             g = lambda p: smin(smin(s_cap(p, (0, 0.05, 0), (0, 0.27, 0), 0.062, 0.042), s_ell(p, (0, 0.355, 0.004), (0.036, 0.045, 0.036)), 0.02), s_cap(p, (-0.035, 0.24, -0.02), (0.03, 0.215, -0.045), 0.02, 0.018), 0.015)
             q = sdf(g, (-0.1, 0, -0.09), (0.1, 0.42, 0.08), 0.014)
-            S.add(q.move(L * (k + .5) / n + 0.006 * (k % 3 - 1), 0.17, 0.075).place(*f), 'stone', '#a89e8a', '#847a6c', (0, 0.4, 0.4))
+            S.add(q.move(L * (k + .5) / n + 0.006 * (k % 3 - 1), 0.17, 0.075).place(*f), 'stone', '#868280', '#847a6c', (0, 0.4, 0.4))
     y = h + 0.03
     def eff(p):
         z = p[..., 2]
@@ -906,13 +1088,14 @@ def tomb(S, R):
         d = smin(d, s_ell(p, (0.13, 0.11, 1.755), (0.052, 0.045, 0.05)), 0.02)
         return d
     m = sdf(eff, (-0.32, 0, 0.12), (0.32, 0.45, 1.9), 0.018)
-    S.add(m.move(xc, y, z0), 'stone', '#b4aa96', '#8c8272', (0, 0.4, 0))
+    S.add(m.move(xc, y, z0), 'stone', '#b4aa96', '#6e6b69', (0, 0.4, 0))
     S.add(add([tube([(xc + 0.05, y + 0.31, z0 + 0.95), (xc + 0.07, y + 0.30, z0 + 1.08), (xc + 0.05, y + 0.27, z0 + 1.22)], 0.005, 5), ball(0.022, 0.018, 0.022, 8, 0.004).move(xc + 0.05, y + 0.315, z0 + 0.93)]), 'food', '#5e2a26', '#3e3420', (0.3, 0.2))
 
 
 def candles(S, R):
     # the stands before the piers
-    for s, x, z in ((-1, -2.62, 7.0), (1, 2.38, 7.2)):
+    for s, x, z in ((-1, -2.62, 7.0), (1, 2.38, 7.2), (-1, -1.10, RZ - 1.62), (1, 1.02, RZ - 1.62)):
+        far = z > 10
         I = [tube([(x, 0.10, z), (x, 1.02, z)], 0.017, 8), lathe([(0.02, 0.46), (0.034, 0.49), (0.034, 0.51), (0.02, 0.54)], 14).move(x, 0, z)]
         for a in np.radians((100, 220, 340)):
             I.append(tube([(x, 0.30, z), (x + np.cos(a) * 0.10, 0.16, z + np.sin(a) * 0.10), (x + np.cos(a) * 0.24, 0.02, z + np.sin(a) * 0.24), (x + np.cos(a) * 0.29, 0.015, z + np.sin(a) * 0.29)], [0.013, 0.012, 0.011, 0.014], 7, smooth=4))
@@ -925,10 +1108,11 @@ def candles(S, R):
             q = (x, z) if k == 6 else (x + np.cos(a) * 0.24, z + np.sin(a) * 0.24)
             y = 1.03 if k == 6 else 1.01
             I.append(lathe([(0.0001, 0), (0.026, 0.002), (0.030, 0.012), (0.0001, 0.008)], 12).move(q[0], y - 0.006, q[1]))
-            pr.candle(S, q[0], y, q[1], 0.07 + 0.13 * rr.random(), 0.012, lit=k != 3, seed=k + 9 * s + 20)
+            pr.candle(S, q[0], y, q[1], 0.07 + 0.13 * rr.random(), 0.012, lit=k != 3 if far else k == 5, seed=k + 9 * s + 20 + far * 50)
         pr.iron(S, add(I), 0.18)
-        S.lamp((x, 1.32, z), '#ffb468', 1.15, 0.16, 5, 0.32)
-        S.glows.append(((x, 1.2, z), 0.6, '#ffae5c', 0.08))
+        if not far:
+            S.lamp((x, 1.32, z), '#ffb060', 0.22, 0.10, 4, 0.5)
+        S.glows.append(((x, 1.2, z), 0.6, '#ffae5c', 0.05 if far else 0.02))
     # one or two on the flags between the doors below, in their own wax
     rr = rng(17)
     for x in (-4.86, -3.71, -2.53, 1.42, 2.53, 3.71, 4.84):
@@ -950,14 +1134,14 @@ def corona(S, c, r):
         px, pz = x + np.cos(a) * (r + .01), z + np.sin(a) * (r + .01)
         I.append(lathe([(0.034, -0.05), (0.052, -0.03), (0.050, 0.17), (0.062, 0.18), (0.062, 0.205), (0.02, 0.205)], 12).move(px, y, pz))
         I.append(ball(0.022, n=9).move(px, y - 0.07, pz))
-        pr.candle(S, px, y + 0.20, pz, 0.15 + 0.07 * (k * 7 % 5) / 5, 0.020, seed=k + 200, lit=k not in (4, 9))
+        pr.candle(S, px, y + 0.20, pz, 0.15 + 0.07 * (k * 7 % 5) / 5, 0.020, seed=k + 200, lit=k in (1, 3, 6, 8, 11))
     for k in range(4):
         a = k * np.pi / 2 + 0.55
         I.append(tube([(x + np.cos(a) * r, y + 0.14, z + np.sin(a) * r), (x, y + 1.7, z)], 0.008, 5))
     I.append(ball(0.06, 0.075, 0.06, 12).move(x, y + 1.72, z))
     I.append(chain((x, y + 1.78, z), (x, 14.5, z), 0.12, 0.013))
     pr.iron(S, add(I), 0.12, ('#54545c', '#5a3c2a'), 0.3, ink=0.8)
-    S.glows.append(((x, y + 0.3, z), 1.9, '#ffb060', 0.045))
+    S.glows.append(((x, y + 0.3, z), 1.2, '#ffb060', 0.02))
 
 
 def hangings(S, R):
@@ -1061,25 +1245,37 @@ def bake(S, im, d):
         if t != 'crypt':
             m = m | (tg == ids['opens_' + t[5:]])
         m = lo(m)
+        up_ = t[5:] in dict(UPPER)
+        see = m & opl if t != 'crypt' else m & False
+        if up_:         # what shows of a gallery door through the parapet's arches is not part of its shape
+            yb = int(S.stage((0, GY + 0.62, GZ))[1]) + OY
+            m[yb:] = False
         ys, xs = np.nonzero(m)
         if len(xs) < 50:
             print('  no', t)
             continue
-        hl = BK.hull(np.stack([xs, ys], 1))
-        if t != 'crypt':
-            h = Image.new('L', (SW, SH), 0)
-            ImageDraw.Draw(h).polygon([tuple(p) for p in hl], fill=255)
-            m = np.asarray(h) > 0
+        if t != 'crypt':        # the door's own shape, its gaps closed: not a hull, which cut across the wall and the parapet
+            k_ = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))
+            q = cv2.morphologyEx(np.pad(m.astype(np.uint8), 20), cv2.MORPH_CLOSE, k_)
+            cs, _ = cv2.findContours(q, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+            q[:] = 0
+            cv2.drawContours(q, [max(cs, key=cv2.contourArea)], -1, 1, -1)
+            q = cv2.morphologyEx(q, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+            m = q[20:-20, 20:-20] > 0
             ys, xs = np.nonzero(m)
+        hl = BK.hull(np.stack([xs, ys], 1))
+        ys, xs = np.nonzero(m | see)
         a0, b0, a1, b1 = max(0, xs.min() - 14), max(0, ys.min() - 14), min(SW, xs.max() + 15), min(SH, ys.max() + 15)
         m = m.astype(np.float32)
         BK.outline(m).crop((a0, b0, a1, b1)).save(os.path.join(d, 'hover', t + '.png'), optimize=True)
         fl = np.zeros(m.shape + (4,), np.uint8)
-        fl[..., 3] = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)))
+        # the shadow on a door not open yet: its frame dimmed, the way through it black (run_ui.gd lays it on)
+        sh = np.maximum(m * 0.60, see * 1.0) if t != 'crypt' else m
+        fl[..., 3] = np.asarray(Image.fromarray((sh * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(1.6)))
         Image.fromarray(fl).crop((a0, b0, a1, b1)).save(os.path.join(d, 'fill', t + '.png'), optimize=True)
         spots[t] = {'poly': [[round(x - OX, 1), round(y - OY, 1)] for x, y in hl], 'at': [float(a0 - OX), float(b0 - OY)], 'size': [int(a1 - a0), int(b1 - b0)]}
         if t != 'crypt':
-            oy, ox = np.nonzero(opl & (m > 0))
+            oy, ox = np.nonzero(see)
             spots[t]['open'] = [float(ox.min() - OX - 1), float(oy.min() - OY - 1), int(ox.max() - ox.min() + 3), int(oy.max() - oy.min() + 3)]
     json.dump({'room': 'church', 'still': 'room.webp', 'size': [SW, SH], 'pic_scale': int(sc), 'spots': spots}, open(os.path.join(d, 'room.json'), 'w'), indent=1)
     seen(d)

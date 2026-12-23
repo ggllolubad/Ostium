@@ -10,7 +10,7 @@ OUT = os.path.join(os.path.dirname(__file__), '..', '..', '..', 'assets', 'art',
 ROSE = (99, 671)   # the compass the game lays on: its rhumb lines run from here
 # land: blobs (x, y, r, +/-) that raise or drown the ground; items: (glyph, how many families, members, size, on land?)
 W = {
- 'drowned': dict(seed=3, bias=-.16, blobs=[(0, 420, 260, .9), (1560, 380, 210, .7), (700, 60, 130, .3), (820, 700, 120, .3)], items=[('steeple', 9, 2, 44, 0), ('waves', 22, 2, 34, 0), ('serpent', 2, 1, 62, 0), ('boil', 2, 1, 80, 0), ('ship:1', 2, 1, 46, 0), ('hill', 7, 4, 32, 1), ('ruin', 4, 2, 32, 1), ('scrub', 8, 2, 26, 1)]),
+ 'drowned': dict(seed=3, bias=-.16, blobs=[(0, 420, 260, .9), (1560, 380, 210, .7), (700, 60, 130, .3), (820, 700, 120, .3)], items=[('steeple', 9, 2, 44, 0), ('waves', 22, 2, 34, 0), ('serpent', 1, 1, 74, 0), ('boil', 2, 1, 80, 0), ('ship:1', 2, 1, 46, 0), ('hill', 7, 4, 32, 1), ('ruin', 4, 2, 32, 1), ('scrub', 8, 2, 26, 1)]),
  'mire': dict(seed=5, bias=.30, blobs=[(520, 420, 170, -.62), (1120, 560, 190, -.6), (900, 120, 120, -.4)], items=[('reeds', 26, 4, 30, 1), ('pool', 15, 2, 46, 1), ('dead', 12, 3, 38, 1), ('hut', 5, 2, 38, 1), ('waves', 8, 1, 30, 0), ('gibbet', 2, 1, 40, 1), ('hill', 3, 3, 28, 1)]),
  'baths': dict(seed=9, bias=.34, blobs=[(330, 620, 150, -.6), (1230, 170, 170, -.6), (780, 420, 90, -.5)], items=[('spring', 14, 2, 40, 1), ('arches', 4, 1, 56, 1), ('chimney', 7, 2, 40, 1), ('hill', 8, 4, 32, 1), ('mountain', 2, 5, 44, 1), ('tree', 8, 4, 28, 1), ('waves', 5, 1, 30, 0)]),
  'pits': dict(seed=12, bias=.6, blobs=[], items=[('headframe', 9, 1, 48, 1), ('crater', 9, 2, 50, 1), ('vent', 10, 2, 42, 1), ('spoil', 9, 3, 34, 1), ('mountain', 4, 6, 44, 1), ('stump', 8, 4, 26, 1), ('crosses', 3, 1, 32, 1)]),
@@ -82,6 +82,7 @@ def land(world, S):
             for t in range(80):
                 x, y = P.r.uniform(60, SW - 60), P.r.uniform(70, SH - 80)
                 if clear(x, y, sz) or lnd[int(y / q), int(x / q)] != on: continue
+                if name in ('serpent', 'boil', 'ship:1') and lnd[int(max(0, y - sz * .6) / q):int((y + sz * .35) / q), int((x - sz * (1.05 if name == 'serpent' else .7)) / q):int((x + sz * (1.7 if name == 'serpent' else .7)) / q)].any(): continue   # room in the open sea
                 if any(np.hypot(x - a, (y - b) * 1.3) < (sz + c) * .85 for a, b, c in taken): continue
                 break
             else: continue
