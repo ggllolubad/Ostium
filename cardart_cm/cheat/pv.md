@@ -260,3 +260,11 @@ party/cards/rd/parts_pv.js (`A`) unless another file is named. The previous long
 - `S.shot`: L - out must be longer than the head's socket (about 66 to 92 px), or a grey end shows at the wound. `N.exitWound` = where a bolt comes out. `N.strike` = flint on steel. `N.bootSide` = a foe's boot close up. `N.bedroll`, `N.pine`, `N.mistTree`.
 - Patched places: `ruinA` (cranked_tight), `softYard`, `camp`, `townBreach`, `gateRoom2`, `mistMarsh`.
 - His near forearm lying level on a board reads as a kneeling leg: stand him higher, so that the arm comes down straight to the stock.
+
+## 21. Repairs after m99, 2026-12-23: parts_fxe.js (E)
+- FIRE ON OPEN GROUND: `E.groundFire(C, edge, H, { n, depth, k })` (light on the grass, burnt patch, sticks, fire in islands at unlike depth: no line). `E.mass(C, [{ p, w, h, l, s, ph }])` = one joined fire of any height; s 0.8 to 1 for tall ones (under 0.5 they stand like spikes). T9.fire's straight foot is only for a hem, roof, log or straw.
+- `E.stickTorch(C, foot, head, w, { fire, dark, sconce })`: a pale stick with a sawn end; dark: 0.85 puts a dark patch behind it; sconce: plate and ring on a wall.
+- `E.ashHeap` (grains, crumbling crest, no ridge), `E.farBank(C, y)` (reeds, mud, broken reflection where a river meets trees), `E.lane` (staggered cobbles), `E.nut` (a crossbow's lock from his own eyes), `E.gash` (rounded wound), `E.strawRoll`, `E.brand` (burnt stick).
+- Patched: `horse()` (straps cut by the head's outline, so they go round), `postRoad()` ({ v } clear of the figures, no ruts), `courtSteps(x, y)` (torch place), `steep()` (steepLane + ownBow), `dryPyre()`.
+- A foe's mantle tip with a gap under it reads as a nose or beak: start the near arm at the shoulder's front corner (x - 52 k, not x - 12 k).
+- The Hexweaver's far hand: a second U.fit of the same rig, moved so that its NEAR arm lies where the far one should be, only forearm_n + hand_n drawn (bear_the_burden).

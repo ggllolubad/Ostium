@@ -1,0 +1,12 @@
+# Elementalist, builder EH (2026-12-23): parts_el14.js (hands on everything of parts_el12): repairs of 20 older cards
+- `hold14(C, wrist, k, { a, m, thumb: 'up' | 'along', curl, sk, glove, nails, light })` = the back of a whole hand laid round a big thing (k 1 = 290 px; m -1 when it points left). `tips14` = only the finger ends of the far hand coming round from behind, with rounded roots. Together = a thing really held in two hands (gourd, bowls). Wrap both in X.graded; cuff = E6.sleeve6 `front()` under X.fadeIn, or its square end shows.
+- `kit14` = handKit with mirror (m), squash (sy) and any skin: the Oracle's hand flat on a desk is hold14 with sy 0.62.
+- `pipe14(C, pts, w, course, { dim, raw })` = a glass tube drawn as a stroke: keeps its breadth in the tightest turn, lengths join with no seam (raw: true with a finely sampled helix). E6.glassPipe folds into a pointed tip there.
+- `gourd14`, `stool14`, `sword14` (all its parts to be seen; edge = the leading side), `brim14` (horn or cup full to the rim, a run and a drop; water, toxin), `jets14` (E6.seamJets with its own list).
+- `letter14`, `writing14`, `scroll14`: letters without s, t, v, script in joined-up hand. E3.letter draws a hard SS: never use it.
+- `within(C, path, fn, blur)` = soft-edged mask: lightMail only on shoulders and chest.
+- Foes in old cards: E.stand(C, foot, k, o) -> X.foe10(C, c, [x, z], o) with the same arm points; from a card point: X.foe10(C, null, [], { p, k, ... }). Drop E.eyes for F.eyes().
+- X.solid round take, cast and hit keeps foes black in water, frost, toxin, void; NOT for fire (embers turn to beads, the glow is lost).
+- An arm in front of a lit body: its shoulder is a dark disc. Fade in the upper arm (X.fadeIn) or draw it before the hit.
+- Lightning inside a tube: M.arc from point to point; a polyline = rickrack. V3.strikes in frost lays a pane of ice before the body: iceRush in three legs + take + hit.
+- Filter C.body right after a place's function to leave out one of its things (moored boats behind a head). observatory takes `scope`.

@@ -14,7 +14,7 @@ module.exports = () => {
   // the sheet again, thin, across the near ones; then the heap it is torn from, burnt beams half sunk in it
   T9.ashSheet(C, SH.map(p => [p[0], p[1] + 40]), 24, 74, { seed: 9, op: 0.42, n: 11, bodyOp: 0.12 });
   { G.soft(C, 190, 606, 290, 22, 0.7); const pl = (a, b, w, sd) => A.fbar(C, [a, A.lerp2(a, b, 0.5), b], w, { pal: { base: '#2a1c14', dark: '#080504', lite: '#6a4a34', edge: '#e08a40' }, t: 6, grain: 6, seed: sd }); pl([66, 560], [22, 372], 24, 4); pl([250, 580], [352, 486], 19, 7);
-    T9.ashPile(C, [[-30, 600], [20, 500], [90, 440], [160, 424], [220, 446], [290, 500], [360, 556], [450, 600]], 640, { seed: 6 }); pl([112, 606], [214, 560], 17, 9); C.raw('<path d="M84,640Q92,600 124,592Q150,590 168,606Q190,622 204,640Z" fill="#5e5a55" filter="url(#soft2)"/>'); }
+    require('../parts_fxe').ashHeap(C, [[-40, 520], [30, 462], [90, 436], [150, 428], [214, 452], [262, 498], [330, 530], [392, 574], [452, 588], [520, 616]], 612, { seed: 6 }); pl([112, 606], [214, 560], 17, 9); }
   T9.ashSheet(C, [[150, 452], [230, 418], [330, 402], [440, 396]], 18, 40, { seed: 12, op: 0.8, n: 14, flakes: 40 });
   for (let i = 0; i < 80; i++) { const t = r(), x = 170 + t * 930; A.fleck(C, [x, 420 - t * 80 + (r() - 0.5) * (60 + 200 * t)], 1.4 + r() * 2.6, [1, -0.16], 5 + r() * 5); }
   return C.svg();

@@ -6,7 +6,7 @@ module.exports = () => {
   const C = hy.card('blood_debt', { land: [420, 320] }), lit = '#ffd49a'; Z.aleWall(C, { L: [640, 110] });
   Z.chalked(C, () => { N.scoreRow(C, [62, 124], 9, { seed: 3, k: 1.06 }); N.scoreRow(C, [58, 230], 4, { seed: 7, k: 1.06 }); N.scoreRow(C, [62, 340], 5, { seed: 16, k: 1.06 }); });
   Z.thumbSmudge(C, [394, 126], -76, 18, { seed: 4, drag: 24 }); Z.thumbSmudge(C, [290, 218], -104, 18, { seed: 8, drag: -12 });
-  Z.hornLamp(C, [738, 62], 1, 0.86);
+  PV.fbar(C, [[725, 36], [725, 88]], 24, { pal: { base: '#4c5058', dark: '#101216', lite: '#b8bcc4', edge: '#ffd890' }, t: 4, grain: 3 }); Z.hornLamp(C, [728, 62], 1, 0.86); for (const y of [46, 80]) PV.rivet(C, [724, y], 4, '#a8acb4');
   const M = Y.foe(C, [[990, 640], [990, 526], [986, 420], [974, 330], [946, 274]], 0.88, -1, { L: [790, 130], lit, eyes: 'wide', head: 14, seed: 5, rimW: 3.8, alw: 3.4 });
   M.arm([946, 352], [890, 462], [858, 366], 'open', true); C.raw(`<path d="M906,436L996,430L996,500L912,500Z" fill="${M.col || '#0c0807'}"/>`); M.arm([1016, 342], [1084, 462], [1006, 484], 'open', true); C.raw(`<path d="${smooth([[976, 366], [1012, 392], [1044, 442], [1030, 456], [992, 466], [962, 456], [956, 400]], true, 0.5)}" fill="${M.col || '#0c0807'}"/>`); C.raw(`<path d="M954,396L970,414L940,462L918,456Z" fill="${M.col || '#0c0807'}"/>`); Z.thumbSmudge(C, [968, 392], -88, 27, { live: 1.15, seed: 6, drag: 200 });
   // her far arm hangs away from the other: down behind her breast, bent low, the hand flat on the door

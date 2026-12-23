@@ -7,12 +7,12 @@ module.exports = () => {
   const s = 1.62, o = { at: [226, 500], scale: s, hide: ['pin', 'poppet', 'upperarm_n', 'forearm_n', 'hand_n', 'upperarm_f', 'forearm_f', 'hand_f'] }, R = U.fit(C, 'hexweaver', { torso: 22, head: 6 }, o, {});
   const cx = 676, cy = 446, W = 176, sh = R.J('upperarm_n'), el = [sh[0] + 66, sh[1] + 112], wr = [cx - 158, cy - 40], arm = Z.bareArm(C, R, s, sh, el, wr, { sleeve: 0.44, seed: 9, end: 9.5 }), q = arm.at;
   // far arm behind her: to the far side of the rim
-  const fw = [cx - 78, cy - 62]; L6.farArm(C, [sh[0] + 104, sh[1] + 10], [sh[0] + 158, sh[1] + 104], fw, 1.4, { over: 0.24 });
+  const fw = [cx - 44, cy - 172]; L6.farArm(C, [sh[0] + 104, sh[1] + 10], [sh[0] + 196, sh[1] + 88], fw, 1.4, { over: 0.24 });
   J.litClean(C, R, { dx: -6, dy: 4, rim: lit });
   const b = N.stoneBasin(C, [cx, cy], W, 594);
   N.eyesBelow(C, [cx - 6, cy + 24], 1);
-  { const id = 'ps' + C.id_(); C.def(`<clipPath id="${id}"><path d="M0,0H1120V${cy - 4}H0Z ${N.S(b.arc(0.8, 0, 350, 3), 1)}"/></clipPath>`); C.raw(`<g clip-path="url(#${id})">`); N.pactSheet(C, [[cx + 46, cy - 190], [cx + 160, cy - 176], [cx + 126, cy + 8], [cx + 28, cy - 2]]); C.raw('</g>'); }
-  J.plain(C, () => E6.hand6(C, fw, 28, 0.5, { fade: true, sk, light: 0, side: 1, fg: { thumb: { d: -30, b: [20] }, index: { d: 0, b: [30, 24] }, middle: { d: 6, b: [30, 24] }, ring: { d: 12, b: [30, 22] }, little: { d: 20, b: [26, 20] } } }).draw());
+  { const id = 'ps' + C.id_(); C.def(`<clipPath id="${id}"><path d="M0,0H1120V${cy - 14}Q${cx + 40},${cy + 4} 0,${cy - 14}Z"/></clipPath>`); C.raw(`<g clip-path="url(#${id})">`); N.pactSheet(C, [[cx - 26, cy - 162], [cx + 90, cy - 168], [cx + 98, cy + 8], [cx - 16, cy + 2]]); C.raw('</g>'); C.raw(`<path d="M${cx - 30},${cy - 3}Q${cx + 40},${cy + 6} ${cx + 108},${cy - 4}" stroke="#3c0503" stroke-width="7" fill="none" opacity="0.55" filter="url(#soft1)"/><path d="M${cx - 40},${cy + 1}Q${cx - 6},${cy + 7} ${cx + 22},${cy + 8}M${cx + 60},${cy + 8}Q${cx + 96},${cy + 5} ${cx + 118},${cy}" stroke="#e8685a" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.7"/>`); }
+  J.plain(C, () => E6.hand6(C, fw, 4, 0.5, { fade: true, sk, light: 0, side: 1, fg: { thumb: { d: -24, b: [16] }, index: { d: 10, b: [34, 30] }, middle: { d: 16, b: [36, 30] }, ring: { d: 24, b: [36, 28] }, little: { d: 34, b: [32, 26] } } }).draw());
   J.litClean(C, { draw() { arm.put(); N.shawlCap(C, sh, el, s, { cap: 0 }); } }, { dx: -2, dy: 3, rim: lit });
   N.armMend(C, q, { col: '#b89c80', o: -0.9, R: 14 });
   let h; J.plain(C, () => { h = E6.hand6(C, wr, 17, 0.62, { fade: true, sk: '#b89c80', light: 0, side: 1, fg: { thumb: { d: -26, b: [14] }, index: { d: -2, b: [26, 26] }, middle: { d: 6, b: [28, 28] }, ring: { d: 14, b: [30, 28] }, little: { d: 24, b: [28, 26] } } }); h.draw(); });

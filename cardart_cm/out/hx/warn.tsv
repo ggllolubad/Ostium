@@ -523,3 +523,5 @@ death_watch	hand_n crosses the face
 death_watch	anatomy: shoulder_f at -172 degrees (allowed -75..190)
 rotting_word	tilt 0 outside attack 2..8, clamped
 rotting_word	tilt 0 outside attack 2..8, clamped
+bear_the_burden	head 398,33,486,225 not wholly in the window
+bear_the_burden	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)

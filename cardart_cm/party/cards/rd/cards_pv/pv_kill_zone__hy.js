@@ -27,7 +27,7 @@ module.exports = () => {
     // it lies on its side, face to us: boots, hem, shoulders, one arm thrown out along the ground, the hood fallen sideways with the dead eyes in it
     C.raw(`<ellipse cx="${f(p[0] - 6)}" cy="${f(p[1] + 14)}" rx="178" ry="26" fill="#0c0a07" opacity="0.85" filter="url(#soft)"/><path d="${K.smooth(Z([[-30, 22], [10, 34], [60, 32], [78, 22], [40, 14], [-10, 14]]), true, 0.8)}" fill="#4e0d09" opacity="0.92"/>`); void line;
     const q0 = Z([[-104, -14], [-150, -4], [-172, 4]]), q1 = Z([[-100, 4], [-138, 12], [-166, 18]]); V.foeLeg(C, ...q0, -70, 0.5, { rim }); V.foeLeg(C, ...q1, -40, 0.5, { rim });
-    const DF = { spine: Z([[-122, -2], [-60, -8], [4, -12], [54, -12], [78, -8]]), k: 0.5, face: 1, head: 20, L: [p[0] - 60, p[1] - 300], lit: rim, col0: '#0d0908', eyes: 'shut', w: [70, 88, 92, 82, 44], seed: 11, glow: 0.14, rimW: 2.6, shadow: false }; A.sleeve(C, Z([[58, -20]])[0], Z([[112, -46]])[0], Z([[156, -34]])[0], 0.5, { col: '#0d0908', rim, op: 0.8, hand: 'open', drop: 0 }); A.cloak(C, DF); C.raw('<path d="M666,391q5,4 10,0M685,396q5,4 9,-1" stroke="#b8a878" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.8"/>');
+    const DF = { spine: Z([[-122, -2], [-60, -8], [4, -12], [54, -12], [78, -8]]), k: 0.5, face: 1, head: 20, L: [p[0] - 60, p[1] - 300], lit: rim, col0: '#0d0908', eyes: 'shut', w: [70, 88, 92, 82, 44], seed: 11, glow: 0.14, rimW: 2.6, shadow: false }; A.sleeve(C, Z([[58, -20]])[0], Z([[112, -46]])[0], Z([[156, -34]])[0], 0.5, { col: '#0d0908', rim, op: 0.8, hand: 'open', drop: 0 }); A.cloak(C, DF);
     
     S.shot(C, Z([[2, -22]])[0], [0.3, 0.954], { L: 106, out: 78, w: 9, k: 0.7, runs: [[2, 26, 3]], vane: '#efe2bd', head: 'iron', seed: 8 });
     // grass standing in front of it all along
@@ -37,7 +37,7 @@ module.exports = () => {
   const m0 = [410, 246], tg0 = [890, 336], ul = Math.hypot(tg0[0] - m0[0], tg0[1] - m0[1]), u = [(tg0[0] - m0[0]) / ul, (tg0[1] - m0[1]) / ul], P1 = a => [m0[0] + u[0] * a, m0[1] + u[1] * a];
   const F = { spine: [[868, 570], [850, 462], [868, 348], [918, 262], [908, 200]].map(q => [868 + (q[0] - 868) * 0.84, 568 + (q[1] - 568) * 0.84]), k: 0.71, face: -1, head: 14, L: [640, 280], lit: '#ffc080', seed: 15, eyes: 'wide', glow: 0.15, col0: '#080605', wind: 0.14, far: { el: [821, 279], wr: [781, 217], hand: 'open', flip: true } }, M = A.cloakAt(C, F), t = A.crossings(M.outline, m0, u)[0], en = P1(t + 24), L = 168;
   A.streak(C, P1(150), P1(t - 80), 15, { lines: 4 }); A.cloak(C, F);
-  S.shot(C, P1(t + 24), u, { L, out: 104, w: 13, runs: [[2, 40, 3.4]], seed: 5 }); { const w = P1(t + 24), c = { col: '#080605', rim: '#ffc080', op: 0.9, drop: 0, hand: 'open' }; A.sleeve(C, [918, 322], [968, 402], [w[0] + 54, w[1] + 40], 0.72, c); S.trickle(C, [w[0] + 8, w[1] + 22], 54, 2.6, 4); S.trickle(C, [w[0] + 22, w[1] + 34], 66, 2.4, 9); }
+  S.shot(C, P1(t + 24), u, { L, out: 104, w: 13, runs: [[2, 74, 3.4], [9, 46, 2.6]], seed: 5 }); { const w = P1(t + 24), c = { col: '#080605', rim: '#ffc080', op: 0.9, drop: 0, hand: 'open' }; A.sleeve(C, [926, 318], [982, 382], [1040, 338], 0.62, { ...c, flip: true }); }
   stake(GP(X0, 0.1), 1.15, 8);
   // ---- him, outside the lane: the bow stood nose-down before him in the far fist, the lever coming down to the string
   { const s2 = 0.78, at = [158, 366], X = G.bow(C, { butt: [292, 312], dir: [0.03, 1] }, { s: 0.78, cant: 56, draw: 0.35, span: 1.18, stirrup: 0 }), t2 = X.tread(0, 0.6), h = [372, 272]; for (const [x, w] of [[t2[0], 80], [92, 60]]) G.soft(C, x, 584, w, 9, 0.7);

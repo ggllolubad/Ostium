@@ -43,18 +43,18 @@ module.exports = () => {
     C.raw(`<path d="${Dp(ed, false)}" stroke="#4a2008" stroke-width="54" fill="none" opacity="0.55" filter="url(#soft)"/><path d="${Dp(ed, false)}" stroke="#0c0503" stroke-width="${bite ? 15 : 8}" fill="none" stroke-linejoin="round"/></g>`); C.raw(`<path d="${K.smooth(ed, false, 0.5)}" stroke="#ff7a20" stroke-width="3.8" fill="none" opacity="0.95" stroke-linecap="round"/><path d="${K.smooth(ed, false, 0.5)}" stroke="#ffe29a" stroke-width="1.8" fill="none" stroke-linecap="round"/>`); C.raw(`<path d="${Dp(nr, false)}" stroke="#fff4d0" stroke-width="1.6" fill="none" opacity="0.55" transform="translate(0,-1)"/>`);
     if (0) { const n = Math.round(15 * fire) + 3, big = 0.6 + 0.6 * fire; burn(Array.from({ length: n }, () => { const j = r() * 11.99, k0 = Math.floor(j), p = A.lerp2(ed[k0], ed[k0 + 1], j - k0); return { b: [p[0], p[1] + 5], a: -90 + (r() - 0.5) * 40 + (p[0] - 560) * 0.03, L: (24 + r() * r() * 120) * big, w: (15 + r() * 22) * big, s: 12, ph: r() * 6 }; }), { core: 0.85, glow: 0.35 }); } };
   // uneven: a crowd leaning left, one standing, a gap, two on the right, one far over; some rolled right back on themselves
-  leaf([[-8, 26], [-80, 176], [-196, 236], [-300, 206], [-322, 150]], { fire: 0.7 });
+  leaf([[-8, 26], [-84, 156], [-196, 212], [-316, 214]], { bite: 0.12, fire: 0.8 });
   leaf([[8, 26], [104, 150], [214, 214], [312, 236]], { bite: 0.34, dk: 1, fire: 1.05, skew: 20 });
   leaf([[-6, 30], [-66, 176], [-150, 268], [-206, 262]], { bite: 0.3, dk: 1, fire: 1.1, skew: -14 });
-  leaf([[6, 30], [60, 184], [150, 282], [232, 278], [246, 214], [204, 196]], { fire: 0.55, wr: false, dk: 1 });
-  leaf([[-4, 32], [-34, 190], [-86, 316], [-140, 340], [-176, 296], [-150, 262]], { dk: 1, fire: 0.6, wr: false });
+  leaf([[6, 30], [44, 176], [118, 282], [214, 332], [300, 336]], { bite: 0.2, fire: 0.95, skew: 6 });
+  leaf([[-4, 32], [-26, 190], [-76, 310], [-150, 372], [-226, 384]], { bite: 0.2, fire: 1, skew: -8 });
   T9.fire(C, [[498, 446], [528, 470], [556, 484], [584, 462], [612, 430]], 330, { n: 3, seed: 12, lean: 0.03, char: 9, ember: true, loose: 2, w: 54, glow: 0.5 });
   leaf([[-2, 32], [4, 186], [-14, 300]], { bite: 0.44, fire: 1.25, skew: 26 });
   leaf([[3, 32], [36, 150], [60, 268], [96, 356]], { bite: 0.2, fire: 0.9, skew: 10 });
   // ---- the ward ink: single pen-strokes and broken bits of letters lifting off the two open pages like ash, low over the
   // paper, each above the bare patch it left; black, and only the highest few burning away at one edge, green and gold
   // flakes of burnt paper carried up off the burning edges, smaller the higher they are
-  for (const [x, y, z, an, hot] of [[250, 262, 15, -20, 1], [196, 200, 11, 30, 1], [308, 128, 12, 14, 1], [236, 116, 8, -40, 0], [392, 66, 10, 24, 1], [472, 40, 7, -12, 0], [704, 60, 11, -28, 1], [806, 112, 13, 18, 1], [872, 184, 15, -14, 1], [902, 88, 8, 40, 0], [838, 40, 7, -30, 1], [946, 226, 9, 22, 0]]) { A.halo(C, [x, y], z * 2.4, 0.3, '#ffb060'); T9.flake(C, [x, y], z * 1.3, an, { seed: Math.round(x), hot }); }
+  for (const [x, y, z, an, hot] of [[250, 262, 15, -20, 1], [196, 200, 11, 30, 1], [308, 128, 12, 14, 1], [236, 116, 8, -40, 0], [472, 40, 7, -12, 0], [806, 112, 13, 18, 1], [872, 184, 15, -14, 1], [902, 88, 8, 40, 0], [838, 40, 7, -30, 1], [946, 226, 9, 22, 0]]) { A.halo(C, [x, y], z * 2.4, 0.3, '#ffb060'); T9.flake(C, [x, y], z * 1.3, an, { seed: Math.round(x), hot }); }
   for (let i = 0; i < 26; i++) A.fleck(C, [260 + r() * 620, 30 + r() * 330], 1.1 + r() * r() * 2.8, [(r() - 0.5) * 0.7, -1], 3);
   return C.svg();
 };

@@ -3,7 +3,7 @@
 // 3D: he at the left, the foe a few paces before him at the right, the same height, nearer to us. Layers: road, poplars -> foe, ring -> him, bow, pointing hand.
 const K = require('../r2kit'), T9 = require('../parts_pvt'), A = require('../parts_pv'), X1 = require('../parts_x1'), Y = require('../parts_x2'), S = require('../parts_pvs'), G = S.G, U = require('../parts_du2'), { hy, f, smooth } = K;
 module.exports = () => {
-  const C = hy.card('pv_called_shot', { land: [800, 380] }), lit = '#ffd8a8', L = [470, 300]; Y.postRoad(C); require('../parts_pv5').fadeEdge(C, 356, '#8c6a5a', 30, 0.75); A.halo(C, [620, 340], 360, 0.35, '#ffd8a0');
+  const C = hy.card('pv_called_shot', { land: [800, 380] }), lit = '#ffd8a8', L = [470, 300]; require('../parts_fxe').postRoad().postRoad(C, { v: [636, 352] }); require('../parts_pv5').fadeEdge(C, 356, '#8c6a5a', 30, 0.75); A.halo(C, [620, 340], 360, 0.35, '#ffd8a0');
   // the foe
   G.soft(C, 868, 602, 150, 13, 0.75); const M = Y.foe(C, [[884, 606], [878, 492], [866, 384], [842, 296], [826, 250]], 0.96, -1, { L, lit, eyes: 'open', seed: 5, head: 20, rimW: 4.4, alw: 4.2, glow: 0.12 });
   M.axe([898, 330], [1000, 330], [1010, 226], -82, 116, 84, -1, 96); M.arm([838, 326], [762, 424], [800, 508], 'open', true);
