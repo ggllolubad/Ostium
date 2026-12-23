@@ -16,7 +16,8 @@
  },
  "boss_stage": {
   "x_from": 814,
-  "note": "right 45% kept for the ruler; the sea stacks frame it"
+  "note": "right 45% kept for the ruler; the sea stacks frame it",
+  "x_to": 1480
  },
  "world_dir": "VI"
 }

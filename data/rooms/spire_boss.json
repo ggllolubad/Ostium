@@ -23,7 +23,9 @@
    1160.5,
    137
   ],
-  "note": "the outer dial is centred on the Last Hour placed at 2x x 2330"
+  "note": "the outer dial is centred on the Last Hour placed at 2x x 2330",
+  "x_from": 814,
+  "x_to": 1480
  },
  "world_dir": "XI"
 }
