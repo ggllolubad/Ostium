@@ -197,6 +197,19 @@
 ]
 },
 {
+"name": "02_wheel_rim",
+"bone": "wheel_rim",
+"z": 2,
+"pos": [
+36.6,
+187.8
+],
+"size": [
+189.33,
+369.33
+]
+},
+{
 "name": "03_veil",
 "bone": "veil",
 "z": 3,
