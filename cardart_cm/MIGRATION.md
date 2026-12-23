@@ -37,6 +37,8 @@
 4. Repair the rest from the list; last look across all 1,057.
 
 ## 0000. Where it stands (22:20)
+**PRE-RELEASE (Cole, 22:33): push nothing to living-ink.** Cards and the art team's branch `sharp-4k` are finished separately and merged together, on his word. Finished cards go on the clean lists; their sources live on this branch.
+**NEW HEROES (Cole, 22:22):** every card shows the nine redrawn heroes of `sharp-4k`. They are installed here (party/*.js, party/worlds/*.js are real files; our few changes are listed in sheets/for_cole.md, 22:22). Before the merge: fetch sharp-4k again, take over newer figures, render EVERY card anew (the live ones too), look at each. First full render: out/n4/<hero> (script in this section's spirit: render_all.js per cards_<hero> folder), check not begun at 22:35.
 **Live:** Bulwark, Billman, Duelist complete; 45 more repaired older cards (group 3, build 51259903870 passed). 1,057 cards, 0 faults in artcheck.
 **Clean, not shipped:** `sheets/live_clean.txt` (older cards), `sheets/hx_clean.txt` (hers without a face), `sheets/hx_wait_face.txt` (hers, now rendered with A2 in out/hxA2; look, then ship).
 **Being drawn when this was written** (a new chat has none of these helpers; whatever is in the files is what counts):
