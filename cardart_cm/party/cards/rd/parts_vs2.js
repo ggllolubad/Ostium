@@ -7,7 +7,7 @@
 //   arms.n / arms.f: { to: [x, y] middle of the fist | palm, grip: deg of what it holds | open: true (+ spread, curl, flip, wrist), bend: 1 | -1, len (1), roll: where the sleeve ends 0..1 }
 // Draw: R.draw() ; props ; R.top('n', ['hand']) ... ; R.veins('n', 'fire') = the light of a held course under the skin ; R.heart(course).
 const K = require('./r2kit'), PV = require('./parts_pv'), A = require('./parts_al'), W = require('./parts_bw'), CK = require('../card_kit'), { hy, f, smooth, INK } = K, { mix, ang, D } = W;
-const V = require('../../worlds/kit_vessel'), B = require('../../body'), KV = V.K, D2 = Math.PI / 180, MOD = 'worlds/hero_vessel', KEY = 'vessel', SKIN = '#c4a184';
+const V = require('../../worlds/kit_vessel'), B = require('../../body'), KV = V.K, D2 = Math.PI / 180, MOD = 'worlds/hero_vessel', KEY = 'vessel', SKIN = '#ce9870';
 const WOOL = { wool: '#aaa087', woolD: '#8c826c', cord: '#8e8062', linen: '#d4cbb2' }, LOG = m => require('fs').appendFileSync('/tmp/bw.log', m + '\n');
 const add = (a, b) => [a[0] + b[0], a[1] + b[1]], lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 const COURSE = { fire: ['#ff8a2a', '#fff0b0'], water: ['#3a9ae0', '#d8f4ff'], frost: ['#8fd0f0', '#ffffff'], lightning: ['#8a7aff', '#f4f0ff'], toxin: ['#6ab020', '#e8ff9a'], void: ['#6a30a8', '#e0b8ff'], gold: ['#ffb83a', '#fff6d0'] };

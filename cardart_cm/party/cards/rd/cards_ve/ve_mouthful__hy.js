@@ -13,7 +13,7 @@ module.exports = () => { const C = hy.card('ve_mouthful', { land: [640, 260] }),
   for (let i = 0; i < 70; i++) { const t = r() * 6.283, k = Math.sqrt(r()) * 0.84, y = Math.sin(t) * k; H.wafer(C, [c[0] + Math.cos(t) * k * rx, c[1] + 6 + y * ry * 0.8 - (1 - k) * 26], 11 + r() * 6, r() * 60 - 30, 0.42, r() < 0.6 ? CO[Math.floor(r() * 6)] : null, { seed: i + 40, glow: 0.4 }); }
   H.winnowBasket(C, c, rx, ry, 48, 'front');
   Object.assign(lt, { dx: 1.6, dy: 1.6, rim: '#d8b488' }); V.bright(C, 1.1, () => { R.top('n', ['hand']); });
-  H.hooked(C, [c[0] + 26, c[1] - ry + 1], 3, 0.93, { col: '#b69378' });
+  H.hooked(C, [c[0] + 26, c[1] - ry + 1], 3, 0.93, { col: '#bf8b66' });
   // the white fall over everything; over the foe it thickens
   for (let i = 0; i < 46; i++) { const x = r() * 1120, y = r() * 520; if (Math.hypot(x - 800, y - 150) < 150 || Math.hypot(x - 780, y - 330) < 90) continue; H.wafer(C, [x, y], 7 + r() * 7, r() * 180, 0.3 + r() * 0.5, null, { seed: i + 200 }); }
   for (let i = 0; i < 16; i++) H.wafer(C, [90 + r() * 260, 20 + r() * 110], 9 + r() * 6, r() * 180, 0.4 + r() * 0.4, null, { seed: i + 300 });

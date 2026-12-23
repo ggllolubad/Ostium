@@ -4,7 +4,7 @@
 //   shoulder under the cowl's cape, one sleeve outline over a real elbow, lining seen in its mouth, forearm and hand as one piece of skin.
 const K = require('./r2kit'), PV = require('./parts_pv'), W = require('./parts_bw'), CK = require('../card_kit'), JT = require('./parts_joint'), { hy, f, smooth, INK } = K, { mix, ang } = W;
 const V = require('../../worlds/kit_vessel'), V2 = require('../../worlds/kit_vessel2'), E = require('../../engine'), B = require('../../body'), KV = V.K, { limb, ell, rot, norm } = E, { clipDraw } = V, { glow } = V.KK, D2 = Math.PI / 180;
-const MOD = 'worlds/hero_vessel', KEY = 'vessel', SKIN = '#c4a184', LOG = m => require('fs').appendFileSync('/tmp/ve.log', m + '\n');
+const MOD = 'worlds/hero_vessel', KEY = 'vessel', SKIN = '#ce9870', LOG = m => require('fs').appendFileSync('/tmp/ve.log', m + '\n');
 const add = (a, b) => [a[0] + b[0], a[1] + b[1]], sub = (a, b) => [a[0] - b[0], a[1] - b[1]], mul = (a, k) => [a[0] * k, a[1] * k], lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], len = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]), dot = (a, b) => a[0] * b[0] + a[1] * b[1], pol = (a, r) => [Math.cos(a) * r, Math.sin(a) * r], cl = (v, a, b) => Math.max(a, Math.min(b, v));
 const COURSE = require('./parts_vs2').COURSE, SD = { n: 8801 };
 const WOOLC = V2.dye('#aaa087'), WOOLF = V2.dye(mix('#aaa087', '#8c826c', 0.6)), LIN = V2.dye('#8b8069'), SCAP = V2.dye('#7b6d57'), CORD = V2.dye('#a3936f');

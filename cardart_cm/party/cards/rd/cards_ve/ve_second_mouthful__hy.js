@@ -6,10 +6,10 @@ module.exports = () => { const C = hy.card('ve_second_mouthful', { land: [740, 3
   const ck = [634, 181], lt = { dx: 5, rim: lit }, R = M.monk(C, { torso: 14, head: 10 }, { at: [352, 356], scale: 0.94, lit: lt }, { n: { to: [594, 231], flat: true, flip: false, point: 18, cup: 0.3, bend: 1, drop: 40, len: 1.06, hand: 88 }, f: { to: [577, 116], grip: 22, bend: 1, drop: 20, len: 1.06, hand: 84, roll: 0.2 } });
   // the far hand: forearm, then its back rising behind the crock; its fingers come over the shoulder (hooked)
   R.parts.f.all = R.parts.f.mouth + R.parts.f.fore + R.parts.f.sleeve;
-  FX1.crisp(C, () => { R.farArm(); K.lit(C, () => V.P(C, V.pl([[562, 146], [563, 124], [573, 111], [588, 107], [604, 111], [619, 121], [624, 136], [604, 152], [588, 152]]), '#b69378', C6.ST(3)), lt); R.draw({ far: false }); });
+  FX1.crisp(C, () => { R.farArm(); K.lit(C, () => V.P(C, V.pl([[562, 146], [563, 124], [573, 111], [588, 107], [604, 111], [619, 121], [624, 136], [604, 152], [588, 152]]), '#bf8b66', C6.ST(3)), lt); R.draw({ far: false }); });
   // the crock, mouth down to the right: his far hand over its shoulder from behind, his near palm under its belly
   C.g(`translate(${ck[0]},${ck[1]}) rotate(112)`, C2 => { const L0 = A.lathe(C2, [0, 62], [[0, 34], [10, 42], [50, 52], [84, 46], [102, 34], [110, 33], [118, 38], [126, 38]], { e: 0.2, col: '#a8663c', dark: '#3a1c0e', lite: '#f4c08c', w: 5, lx: -1, top: 'open', inside: '#c8841c' }); A.seam(C2, L0, 70, { nr: 0 }); });
-  H.hooked(C, [599, 128], 22, 0.96, { col: '#b69378' });
+  H.hooked(C, [599, 128], 22, 0.96, { col: '#bf8b66' });
   lt.dx = 2; lt.dy = 2; lt.rim = '#d8b480'; FX1.crisp(C, () => R.top('n', ['front']), { k: 1.12, glow: 0 });
   H.beeGarden(C, 'wall');
   H.beeGarden(C, 'front');

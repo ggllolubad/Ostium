@@ -18,6 +18,6 @@ module.exports = () => { const C = hy.card('round_the_brazier', { land: [560, 40
   // ours, from below
   H.warmHand(C, [336, 598], -43, 0.92, { kind: 'glove', col: '#6e5434', dark: '#1c1008', lite: '#ffd090', flip: 1, cuff: { w: 104 }, sleeve: S([150, 770], 104, 86, '#8c8064') });
   H.warmHand(C, [788, 598], 223, 0.92, { kind: 'glove', col: '#473428', dark: '#120a06', lite: '#e8a868', flip: -1, cuff: { w: 84, col: '#6a4a30' }, sleeve: S([980, 770], 96, 80, '#4c4038') });
-  H.warmHand(C, [562, 640], -90, 0.94, { kind: 'vein', col: '#c4a184', flip: 1, cols: ['#e8772a', '#8a5cc4', '#e4c42c', '#6fae36', '#4a96c8'], sleeve: S([566, 760], 110, 96, '#6c6455') });
+  H.warmHand(C, [562, 640], -90, 0.94, { kind: 'vein', col: '#ce9870', flip: 1, cols: ['#e8772a', '#8a5cc4', '#e4c42c', '#6fae36', '#4a96c8'], sleeve: S([566, 760], 110, 96, '#6c6455') });
   c.flakes(80);
   return C.svg(); };

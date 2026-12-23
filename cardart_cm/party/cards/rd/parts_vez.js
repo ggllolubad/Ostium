@@ -6,7 +6,7 @@ const P = (C, d, fill, x = '') => C.raw(`<path d="${d}" fill="${fill}" ${x}/>`),
 const FR = (p, a, k = 1) => { const c = Math.cos(a * D2), s = Math.sin(a * D2); return (x, y) => [p[0] + (x * c - y * s) * k, p[1] + (x * s + y * c) * k]; };
 X.FR = FR; X.S = S; X.L = L; X.P = P; X.ST = ST;
 // digit: one finger along q (3 or 4 points, root to tip), w0, w1 half widths; skin with a nail, or steel: overlapping lames with a rivet each on leather
-X.digit = (C, q, w0, w1, { col = '#c4a184', steel = false, nail = true, dk = mix(col, INK, 0.66), lt = mix(col, '#fff3d8', 0.5), ink = 3 } = {}) => { const n = q.length - 1, w = i => w0 + (w1 - w0) * i / n, d = q.slice(1).map((p, i) => capsule(q[i], p, w(i), w(i + 1)));
+X.digit = (C, q, w0, w1, { col = '#ce9870', steel = false, nail = true, dk = mix(col, INK, 0.66), lt = mix(col, '#fff3d8', 0.5), ink = 3 } = {}) => { const n = q.length - 1, w = i => w0 + (w1 - w0) * i / n, d = q.slice(1).map((p, i) => capsule(q[i], p, w(i), w(i + 1)));
   for (const e of d) P(C, e, col, ST(ink * 2, INK)); for (const e of d) P(C, e, col);
   for (let i = 0; i < n; i++) { const a = q[i], b = q[i + 1], l = len(a, b) || 1, u = mul(sub(b, a), 1 / l), v = [-u[1], u[0]], s = v[1] > 0 ? -1 : 1, W = w(i + 0.5); L(C, [add(a, mul(v, s * W * 0.42)), add(b, mul(v, s * W * 0.42))], W * 0.42, lt, 0.7); L(C, [add(a, mul(v, -s * W * 0.68)), add(b, mul(v, -s * W * 0.68))], W * 0.4, dk, 0.45);
     if (i) { if (steel) { L(C, [add(a, mul(v, W * 0.98)), add(add(a, mul(u, W * 0.35)), [0, 0]), add(a, mul(v, -W * 0.98))], ink * 0.8, INK, 0.95); C.raw(`<circle cx="${f(a[0] + u[0] * W * 0.95)}" cy="${f(a[1] + u[1] * W * 0.95)}" r="${f(W * 0.2)}" fill="#e0dccc" stroke="${INK}" stroke-width="1"/>`); } else { L(C, [add(a, mul(v, W * 0.6)), add(a, mul(u, 1.2)), add(a, mul(v, -W * 0.6))], ink * 0.42, dk, 0.8); } } }
@@ -23,7 +23,7 @@ X.armGrip = (C, w, ga, m, fa, h, k, part, { col = '#6a655e', plate = '#8f8f90', 
 
 // clasp: two men hold each other by the wrist, forearm to forearm. w = the mailed man's wrist, ga = the way his forearm runs to the hand (deg); v = the bare man's wrist, fa = the way HIS forearm runs back to his elbow (deg); k size.
 // part 'back' (steel palm behind the bare wrist) | 'hand' (the bare hand over the steel wrist: back of the hand, fingers round its near side and under) | 'front' (steel fingers from below over the bare wrist, thumb over the top)
-X.clasp = (C, w, ga, v, fa, k, part, { col = '#c4a184', plate = '#8f8f90', lit = '#efe6d0', h = 11 } = {}) => { const W = FR(w, ga, k), A = FR(v, fa, k), sdk = mix('#6a655e', INK, 0.6);
+X.clasp = (C, w, ga, v, fa, k, part, { col = '#ce9870', plate = '#8f8f90', lit = '#efe6d0', h = 11 } = {}) => { const W = FR(w, ga, k), A = FR(v, fa, k), sdk = mix('#6a655e', INK, 0.6);
   if (part === 'back') { P(C, S([W(-6, -13), W(6, -15), A(14, -h - 10), A(40, -h - 7), A(48, -h), A(48, h + 6), A(36, h + 12), A(10, h + 13), W(4, 14), W(-6, 13)], true, 0.6), mix(plate, INK, 0.3), ST(5)); L(C, [W(2, -11), A(16, -h - 6), A(38, -h - 4)], 3 * k, lit, 0.5); return; }
   if (part === 'hand') { const H0 = FR(v, ga + 180, k), H = (x, y) => H0(x, -y), hd = mix(col, INK, 0.62), hl = mix(col, '#fff3d8', 0.5), o = { col, dk: hd, lt: hl, nail: false, ink: 2.6 };
     P(C, S([A(8, -h * 0.9), H(-2, -11), H(14, -17), H(30, -19), H(42, -15), H(45, -4), H(40, 9), H(32, 18), H(14, 15), H(-2, 11), A(8, h * 0.9)], true, 0.7), col, ST(5));
@@ -36,7 +36,7 @@ X.clasp = (C, w, ga, v, fa, k, part, { col = '#c4a184', plate = '#8f8f90', lit =
   X.digit(C, [A(2, -h - 9), A(15, -h - 5), A(29, -h + 2), A(37, -h + 8)], 7.6 * k, 6 * k, { col: plate, steel: true, dk: sdk, lt: lit, ink: 2.6 }); };
 
 // cupFingers: four fingers of a hand that holds a cup from below, laid over its front. c = the cup's middle, a = its tilt (deg, 0 = upright), h = half its width, k size (1 = finger 13 px thick); at = where along the cup the hand's middle lies (px, + towards the mouth); o: digit colours
-X.cupFingers = (C, c, a, h, k, at = 0, o = {}) => { const A = FR(c, a), H = h, col = o.col || '#c4a184', dk = o.dk || mix(col, INK, 0.62), y0 = i => -(at + i * 11.6 * k);
+X.cupFingers = (C, c, a, h, k, at = 0, o = {}) => { const A = FR(c, a), H = h, col = o.col || '#ce9870', dk = o.dk || mix(col, INK, 0.62), y0 = i => -(at + i * 11.6 * k);
   // the palm under the cup, going down into the wrist
   P(C, S([A(H * 0.62, y0(2.1)), A(H * 0.62, y0(-2.1)), A(H + 12 * k, y0(-2.1)), A(H + 24 * k, y0(-1)), A(H + 24 * k, y0(1)), A(H + 12 * k, y0(2.1))], true, 0.5), col, ST(3.4));
   for (const [i, l] of [[1.5, 0.78], [0.5, 0.95], [-0.5, 1], [-1.5, 0.86]]) { const y = y0(i), r = l * H * 1.25; X.digit(C, [A(H + 4 * k, y + k), A(H * 0.52, y), A(H - r * 0.74, y - k), A(H - r, y - 1.4 * k)], 6.2 * k, 5 * k, Object.assign({ nail: false, ink: 1.8 }, o)); }

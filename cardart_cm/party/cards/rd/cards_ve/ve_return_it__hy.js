@@ -5,7 +5,7 @@ const FX1 = require('../parts_fxa'), K = require('../r2kit'), PV = require('../p
 module.exports = () => { const C = hy.card('ve_return_it', { land: [780, 280] }), lit = '#ffe8b8'; H.courtHall(C, {}); C.raw('<rect x="-10" y="-10" width="1140" height="640" fill="#1c3450" opacity="0.42"/>'); PV.halo(C, [560, 330], 420, 0.35, '#ffd890');
   const lt = { dx: 7, rim: '#ffe0a0' }, R = M.monk(C, { torso: 7, head: 4 }, { at: [196, 372], scale: 0.84, lit: lt, legs: { n: { a: [120, 574] }, f: { a: [270, 566] } } }, { n: { to: [350, 356], open: true, view: 'back', point: -4, thumb: [-0.9, 0.5], curls: [0.4, 0.44, 0.5, 0.56], bend: 1, drop: 40, len: 1.05 }, f: { to: [352, 214], grip: -80, bend: 1, drop: 34, len: 1.06 } });
   V.shade(C, 200, 594, 170, 13, 0.5); FX1.crisp(C, () => R.farArm(), { k: 1.08, w: 4 });
-  const MR = H.bronzeMirror(C, 366, 92, 566, 566, 116, 520); H.hooked(C, [356, 208], -86, 0.9, { col: '#b69378' });
+  const MR = H.bronzeMirror(C, 366, 92, 566, 566, 116, 520); H.hooked(C, [356, 208], -86, 0.9, { col: '#bf8b66' });
   // the image: one figure; what is still in the plate lies under it, dim, what is out of it stands free
   const img = () => { const I = B.foe(C, [560, 596], 486, 1, { bend: [-34, -26, -4, 14, 26], head: 4, L: [760, 240], lit: '#ffe8a8', eyes: 'wide', seed: 5, far: null, shadow: false }); return I; };
   V.clipIn(C, MR.face, () => H.asBronze(C, () => { const I = img(); V.foeArm(C, I, I.sh(-1), [470, 372], [452, 440], { open: 96, curl: 0.15 }, 0.74); }, { op: 0.62, lift: 0.7 }));

@@ -16,7 +16,7 @@ module.exports = () => { const C = hy.card('ve_retch', { land: [540, 330] }), G 
   const sc = 0.5, dc = [520, 168], lt = { dx: 5, rim: lit }, R = M.monk(C, { torso: 9, head: 14 }, { at: [416, G.y(416) - 316 * sc + 6], scale: sc, lit: lt }, { n: { to: [492, 186], flat: true, point: 8, cup: 0.2, bend: 1, drop: 40, len: 1.1 }, f: { to: [532, 168], grip: 26, bend: 1, drop: 12, len: 1.1 } });
   PV.halo(C, [440, 170], 190, 0.35, '#cfe0f4'); R.shadow(416, G.y(416) + 4, 120); FX1.crisp(C, () => R.draw(), { k: 1.22, w: 3 });
   const D = FX1.dish(C, dc, 62, 24);
-  H.hooked(C, D.Q(8, -17), 24, 0.52, { col: '#b69378' });
+  H.hooked(C, D.Q(8, -17), 24, 0.52, { col: '#bf8b66' });
   // the fall: a sheet at the lip, drawn together, torn before it lands
   const l = D.lip; H.courseStream(C, [[l[0] - 8, l[1] - 5], [l[0] + 5, l[1] + 10], [l[0] + 8, l[1] + 44], [l[0] + 3, l[1] + 84], [l[0] + 7, st[1] - 22], [l[0] + 4, st[1] - 4]], [14, 9, 5.6, 4.4, 4, 7], 'toxin', { seed: 13, beads: 7, tear: 5 });
   H.torn(C, () => C.raw(`<ellipse cx="${st[0] + 8}" cy="${st[1] - 1}" rx="62" ry="8" fill="#8cd434"/><ellipse cx="${st[0] + 6}" cy="${st[1] - 2}" rx="38" ry="5" fill="#f0ffb8"/>`), { k: 14, blur: 0.8 });
