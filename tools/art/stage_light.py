@@ -111,7 +111,7 @@ def bake(room, d):
     low = np.clip((Y_ + .1) / 1.9, 0, 1); haze = .04 * L["airk"] / .5 * np.clip(14 / L["airz"][0], .3, 1) * (1.25 - .75 * low); airc = .5 * rgb(L["air"]) + .5 * np.clip(E[:, :, 5] * .8 + E[:, :, 4] * .2, 0, 1); ba = beam
     aa = 1 - (1 - haze) * (1 - va) * (1 - ba); air = airc * haze[..., None] + vol * va[..., None] + sh * ba[..., None]
     aa, air = [cv2.GaussianBlur(v.astype(np.float32), (0, 0), 1.6).astype(float) for v in (aa, air)]   # nothing before a figure has an edge
-    cap = np.minimum(1, .17 / np.maximum(aa, 1e-3)); aa = aa * cap; air = air * cap[..., None]   # however thick the smoke, whom you fight is seen
+    cap = np.minimum(1, .10 / np.maximum(aa, 1e-3)); aa = aa * cap; air = air * cap[..., None]   # however thick the smoke, whom you fight is seen
     # floor
     Fd = d["floor"]; fal, wet, fs, fao, ffil, fz, fem = Fd[..., :3], Fd[..., 3], Fd[..., 4], Fd[..., 5], Fd[..., 6], Fd[..., 7], Fd[..., 8]; FL_ = Fd[..., 10:]
     lc = d["lamps"][:, 3:6]
