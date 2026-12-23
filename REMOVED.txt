@@ -1,0 +1,4 @@
+assets/art/rigs_li/hush_child/07_board.webp
+assets/art/rigs_li/hush_child/07_board.webp.import
+assets/art/rigs_li/hush_child/07_board_s.webp
+assets/art/rigs_li/hush_child/07_board_s.webp.import
