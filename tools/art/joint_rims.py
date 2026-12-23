@@ -7,7 +7,7 @@ cut edge, only where the other one's paint covers it at rest. The still figure i
 
 Usage: python3 tools/art/joint_rims.py key ...      (the pictures in the game; figures_dense.py --redrawn also runs it on every new one)
 """
-import json, os, sys
+import json, os, re, sys
 import numpy as np
 from PIL import Image
 import scipy.ndimage as ndi
@@ -15,12 +15,17 @@ import scipy.ndimage as ndi
 INK = (20, 15, 12)
 
 
+def is_rim(name):
+    """one of this tool's own layers (<bone>_rim, <bone>_rim2), not a drawn one that happens to be called so (02_wheel_rim: the Ice-Wed Captain lost his wheel, 2026-12-23)"""
+    return bool(re.search(r"_rim\d*(\.webp)?$", name)) and not name[:2].isdigit()
+
+
 def rims(root, key, pairs, px=None, width=2.3):
     """Works on root/data/rigs_li/<key>.json and its pictures. px: picture pixels per unit of the numbers in the json (None: the
     json's own "px", its numbers being on the rig's grid; 1 when they are already in picture pixels, as in figures_dense)."""
     jp = os.path.join(root, "data", "rigs_li", key + ".json")
     rig = json.load(open(jp))
-    rig["layers"] = [l for l in rig["layers"] if "_rim" not in l["name"]]
+    rig["layers"] = [l for l in rig["layers"] if not is_rim(l["name"])]
     k = float(rig.get("px", 1)) if px is None else 1.0
     dens = k if px is None else px
     d = os.path.join(root, "assets", "art", "rigs_li", key)
@@ -36,7 +41,7 @@ def rims(root, key, pairs, px=None, width=2.3):
     st = np.hypot(*np.mgrid[-q:q + 1, -q:q + 1]) <= r + 0.2
     done = 0
     for f_ in os.listdir(d):
-        if "_rim" in f_ and f_.endswith(".webp"):
+        if f_.endswith(".webp") and is_rim(f_):
             os.remove(os.path.join(d, f_))
 
     def full(n):

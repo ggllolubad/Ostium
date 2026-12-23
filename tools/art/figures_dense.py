@@ -86,8 +86,8 @@ def one(job):
             old = new
         else:
             why = []
-            had_rims = any("_rim" in l["name"] for l in old["layers"])   # laid under the joints afterwards (joint_rims.py)
-            old["layers"] = [l for l in old["layers"] if "_rim" not in l["name"]]
+            had_rims = any(joint_rims.is_rim(l["name"]) for l in old["layers"])   # laid under the joints afterwards (joint_rims.py)
+            old["layers"] = [l for l in old["layers"] if not joint_rims.is_rim(l["name"])]
             A_, B_ = {l["name"] for l in old["layers"]}, {l["name"] for l in new["layers"]}
             if A_ != B_:
                 why.append(f"layers {sorted(A_ ^ B_)[:6]}")
