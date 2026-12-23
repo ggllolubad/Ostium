@@ -1,46 +1,50 @@
-# The 35 Elementalist repairs (director's pictures, 2026-12-22). {C} = the course shown in this version of the card.
-Versions: a card with cat "attuned" in data/cards.json is shown in the hero's attuned course: files <art>.jpg (plain: draw it as fire) and <art>_<course>.jpg for
-fire water frost lightning toxin void. The card file exports a function of `course` and `module.exports.courses = true`; render with rb.sh el '<id>@<course>'.
-Where the card is about {C}, the thrown matter, what it does to the foe and the light change with it. Where it is about ALL colours or a fixed course, only the course
-in his hands, eyes and the near light changes. Six different materials, never one shape recoloured.
-
-## Batch el-1
-1. el_open_palm Handprint: close: his bare open hand slapped flat on the big foe's breast; round it a hand-shaped print bites in and {C} spreads from the print. Fault: a work glove and a splat. PLACE: chained library.
-2. el_spark Spark: he flicks one bright grain of {C} off his thumbnail, hand large in the foreground; it lands on the foe's shoulder and goes off, small and fierce. Fault: meat pan, wire. PLACE: wine cellar.
-3. el_spark_shower Coal Pan: a long-handled brass bed-warming pan swung two-handed, lid flying open; coals alight with {C} spray over the foe. Fault: sausages in a frying pan. PLACE: bedchamber with a curtained bed.
-4. el_soot Soot: he blows a palmful of black soot into the foe's face; {C} kindles inside the cloud. Fault: faint brown strip. PLACE: great cold fireplace.
-5. el_scatter_ink Scroll (every foe): he whips a long scroll open like a banner across the card; its letters tear loose and strike three foes as {C}. Fault: ruled wavy lines, spikes. PLACE: library stair.
-6. el_wash_of_colour Wash Bowl (every foe): he heaves a wide copper bowl; {C} sweeps the tiles as a low wave and takes three foes at the shins. Fault: flat wave with popcorn. PLACE: bathhouse.
-7. el_chain_of_ink Flint (every foe): he strikes two big flints together at arm's length; {C} leaps from the stroke through three foes, one to the next. Fault: wires with patches. PLACE: mine gallery.
-8. el_double_flick Firesteel: a big curled firesteel in one fist raked down a flint: two sparks fly, one {C}, one of the next course; each takes a different shoulder of the foe. Fault: steel lost at the belt. PLACE: hayloft.
-9. el_second_ink Inkhorn: he slings the ink of a great ox-horn at the foe as {C}; his other hand already dips the second horn at his belt, of the next course. Fault: paint bars. PLACE: river landing with boats.
-10. el_clean_copy Clean Copy: the foe lies caught in a wooden printing press; he hauls the bar round and {C} squeezes out under the platen; a clean printed sheet hangs beside. Fault: signboard page, tube of ink. PLACE: print shop.
-11. el_burn_the_notes Burn the Notes (every foe): he holds up a sheaf of burning notes and lets go; single pages alight with {C} settle on three foes. Fault: rainbow smear. PLACE: tower top, night wind.
-12. el_seal_the_jar Sealing Wax: he drives a big brass hand-seal into a thick pool of red wax on the foe's breast; {C} glows and strains, trapped under the wax. Fault: club and button. PLACE: chancery with a wax pan.
-
-## Batch el-2
-13. el_stopper_the_jar Covered Jar: {C} rages in a tall glass jar under his arm; he slams the lid on and one jet escapes from under it at the foe. Fault: faceted water arm, jar far from hand. PLACE: cooperage.
-14. el_weigh_the_stacks Plumb: a great lead plumb-bob comes straight down its line off a scaffold on to the foe, whose back is heaped with {C}; he has just let go the line. Fault: sideways bob, stock burst. PLACE: building site, scaffold.
-15. el_twin_sigil Twin Glyphs: two leaves of a stone door, a deep-cut glyph on each, one lit {C}, one the next course; he pushes them shut on the foe between. Fault: stone discs. PLACE: the stone door itself.
-16. el_conjoin Reed Pen: with a reed pen as long as his forearm he draws one stroke across the foe's breast from a patch of {C} to a patch of the next course; where they meet they break out. Fault: snapped pen, paint bars. PLACE: mosaic hall.
-17. el_cross_stroke Dividers: big hinged iron dividers, both points driven into the foe; {C} runs down one leg, the next course down the other, and they meet between. Fault: two loose sticks. PLACE: map room.
-18. el_tip_the_vessel Sluice: he hauls round the wheel of a sluice gate; {C} and foaming water burst out together on the foe below. Fault: jagged lump. PLACE: mill race.
-19. el_every_colour Polychrome (every foe): he throws back the shutter of a rose window; six coloured beams fall on three foes and each beam does what its course does where it lands. Fault: rainbow smear, paint blots. PLACE: transept with the rose window.
-20. el_prism_ward Prism Ward (a hero): he holds up a heavy cut-glass prism; one white beam goes in, six thin coloured panes come out and stand as a curved shield before the duelist. Fault: paper fan. PLACE: observatory.
-21. el_blot_spread Blot Spread: the middle foe, soaked in {C}, falls against its two neighbours and grabs them; the course runs over along its arms. Fault: hung board. PLACE: wet street with a gutter.
-22. el_glass_halo Hand Mirror (whole company): a large ornate hand mirror close to us, three foes and their colours seen in it; coloured light thrown back from it lies like mail on him and the bulwark. Fault: tiny icons. PLACE: dressing chamber.
-23. el_read_the_colours Reading Desk: he crouches behind a massive oak reading desk, arrows stuck in its front, reading; the open book lights his face in six colours. Fault: twig arms, desk on a post. PLACE: reading room.
-24. el_fill_the_gaps Infill: the foe stands leaded like a stained-glass window, five panes of its body lit; he presses in the last piece. Fault: funnel and wires. PLACE: glazier's shop.
-
-## Batch el-3
-25. el_six_inks Stained Fingers: close: his hand, each finger stained with another course, dragged down the foe's breast, leaving five smoking claw lines, each biting in its own way. Fault: tiny fingers, rag. PLACE: dark doorway.
-26. el_sixth_ink Sixth Ink: five courses already work on the kneeling foe; with one lit fingertip he sets the sixth on its brow. Fault: clock face of dabs. PLACE: town square with a frozen fountain.
-27. el_ward_sigil Ward Sigil (a hero): he draws a man-high glyph of {C} in the air with a sweep of the arm before the hexweaver; a foe's axe stops dead on it. Fault: faceted jet. PLACE: barricaded corridor.
-28. el_chimney_fire Chimney Fire (every foe): he kicks the damper open; the fire of a huge chimney comes roaring down and out over three foes in the room. Fault: a chimney with no room. PLACE: castle kitchen.
-29. el_tinderbox Tinderbox (himself): under a rock in a storm he shelters a new-born {C} in an open tinderbox with cupped hands, his face lit from below. Fault: splayed hands. PLACE: rock overhang, rain. (pv_tinder is a chest and two arms: keep far from it.)
-30. el_cold_for_the_void Ice Phial: a phial smashed on a foe eaten full of black holes: ice shoots out of every hole. Fault: flowers. PLACE: ice cave.
-31. el_draw_the_tide Riptide: a night undertow has the foe by the legs and drags it off the beach toward him; he hauls the water in like a net. Fault: rope and pulley. PLACE: surf at night.
-32. el_gall_ink Gall Ink: he upends a stone bottle of black-green ink over the foe's iron breastplate (worn by it); it bites through the plate and runs. Fault: cut-out breastplate. PLACE: tannery.
-33. el_rime_and_brine Rime and Brine: the drenched foe tries to rise out of a salt pan and the brine freezes on it in mid-drip as his breath goes over it. Fault: foe in mid-air. PLACE: salt pans at dawn.
-34. el_strip_the_plate Strip the Plate: he lays a frosted hand on the foe's red-hot breastplate and it bursts off in big curved pieces. Fault: flat cut-out over the face. PLACE: foundry yard in snow.
-35. el_sulphur_match Sulphur Match: he strikes a long sulphur match on the foe's own hood; the green rot-gas round it catches. Fault: tangle of cord. PLACE: back stairs at night.
+# The Elementalist's 40 never-redrawn cards (director, 2026-12-22). One table, decided before any drawing: card (name shown) | picture | PLACE | shot | side he is on
+# Shots: W wide, M mid (knees up), C close, B from behind him, T from above, H hands/detail only, O object alone, F the foe's side. Side: L, R, - (not in frame or centre).
+# Every picture holds the COURSE as its living matter and must work as fire, water, frost, lightning, toxin and void (id@course); a card whose text names one course has that one only. THE BAR decides. Show the NAME first, the effect second.
+# No place from cheat/el2.md or another card again; no idea from sheets/ideas_el.json. A real drawn place behind every card.
+# HARD LINES: no foe tied, led, chained, hung, branded, or held helpless; foes keep their weapons; no foe in a great helm; no spoked wheel or cross inside a ring, no three-stroke zigzags, no S pairs, only the signs in parts_el RUNES; no jet from hip or lap height;
+# nobody stands behind a bent figure; no six stripes side by side as a rainbow (courses stand apart, each doing its own thing); no hero hurts himself.
+## A. (10)
+el_backdraft (Backdraft) | he swings an iron furnace door open on its hinge, standing behind it as behind a shield; the pent course bursts out past its edge and throws three foes back | glassworks furnace hall | W | L
+el_blotting_sand (Blotting Sand) | he flings a scoop of pale sand from a tub: it hangs before him as a curtain, and the course thrown at him by a foe's fire-pot sinks into it and goes dead grey | records hall, tubs of sand along the wall | M | R
+el_bottomless_inkwell (Bottomless Inkwell) | a brass inkwell no bigger than a fist has tipped over on a school desk and the course pours from it without end: over the desk, down two steps, round three foes' hems | village schoolroom, night | O W | -
+el_brass_reservoir (The Brass Reservoir) | a brass tank as big as a cottage stands on timber legs; small on its ladder he throws the valve, and the course falls as a column on the foe beneath | hilltop, sunrise | W low | R
+el_bright_margin (Bright Margin) | a foe has laid its hand on a great open choir book; the gilded border of the page has come alive in four courses, one on each side, and climbs its sleeve; he, finger on the page's edge, looks up | choir gallery, tall candles | C | L
+el_chain_of_sigils (Wildfire) | the course runs through a dry hedge line of three stacks and three foes like a grass fire before wind, he behind it with the lit brand just let fall | reaped hillside, wind | W | L
+el_clouded_eye_saw (Clouded Eye) | he stands on a mill roof in fog, one eye white as milk, and in the fog four foes show only as four courses glowing where they stand | mill roof, sea fog, dawn | M B | -
+el_conflux (Conflux) | four streams of four courses are torn out of a foe's breast into his raised palm, meet in one white knot there, and the knot throws the foe back | confluence of two rivers, stone point | W | R
+el_draw_the_ink_out (Siphon) | with a bent glass siphon as long as an arm he draws dark sickness out of the seated bulwark's shoulder plate through the glass; it drips from the far end on to the foe that leaps at them | camp surgeon's tent, dusk | M | -
+el_feedback (Backlash) | a foe has hurled a pot of the course; it struck his warded palm and comes back twice as big, over the foe's own upflung arm | walled orchard path, noon | M | L
+## B. (10)
+el_full_measure (Full Measure) | he levels a brimming corn bushel of the course with a straight stick; the heap struck off slides over the edge on to the foe before the bench | market weigh-house | M | L
+el_full_ring (Every Colour) | he claps a tambour hoop of six coloured panes over the air before a foe: each pane throws its own course on a different part of it | dye merchant's yard, cloths on poles | M | R
+el_grand_conjunction (Grand Conjunction) | on an open hill two great planets, one of each of two courses, touch in the night sky; where they touch a pillar comes down among three foes; he, very small, arms out | open down, night, huge sky | W | L
+el_ground_the_arc (Grounding) | lightning crawls over a foe; he throws a pail of water across it, and the whole charge runs down the water into an iron stake at its feet | flooded brick kiln yard, storm. WATER ONLY | M | R
+el_hair_trigger (Hair Trigger) | a huge set mousetrap-like brass snap holds a phial of the course; his one finger has just brushed the hair of a spring; the foe's boot stands before it | watchmaker's bench seen close, foe beyond the lens | C | L
+el_heavy_pour (Deluge) | from the gutter of a great roof the course comes down as one solid sheet over the foe, he above it kicks the last board of the dam out | cathedral roof valley, gargoyles | W | above
+el_ink_bolt (Ink Bolt) | he snaps his whole arm straight from the shoulder and a black ink bolt, its head already turned to the course, stands in the foe's breast; drops hang along its flight | cloister walk, arches in row | M | L
+el_ink_dart (Ink Dart) | three brass-nibbed pens thrown like darts: two stand in the foe's sleeve and shoulder, each nib bleeding the course; the third leaves his fingers | inn, dartboard and beam | M | R
+el_lay_the_ground (Ground Coat) | with a wide plasterer's brush he has just swept a foe from shoulder to hem: a broad wet band of the course lies on it like first paint, dripping | half-painted chapel wall, pots, trestle | M | L
+el_painted_sky (Painted Sky) | on his back on a high scaffold he paints a vaulted ceiling with a storm of the course, and it has begun to fall out of the painting on foes on the floor far below | vaulted hall, seen from beside him, down | W | R
+## C. (10)
+el_pour_out (Pour Out) | a stone trough on a wall's edge: he puts his shoulder to it, it tips, and the course goes over the edge on a foe climbing up | stable yard wall, evening | M | R
+el_prism_lance (Prism Lance) | he levels a lance of clear cut glass, three-cornered, both fists on it; daylight goes in at the butt and six different courses fork off its point into two foes | tilt yard, morning | W | L
+el_quickened_hand (Quickening) | his hand alone, very close, writing so fast that it stands in the air four times over, each pen stroke still wet with the course; pages fly | writing slope, one candle | H | -
+el_reaction_shield (Fireguard) | the wrought-iron fireguard of a great hearth stands before him and the duelist: the course beats against its mesh and breaks there, a foe behind the blaze | inn kitchen hearth | M | R
+el_ring_turn (Corona) | an eclipse: the black disc of the sun stands exactly behind his head and raised hand, its ragged corona made of the course; the foe shades its eyes | standing stones, noon gone dark | W low | -
+el_second_spark (Lantern) | he touches his burning finger to the wick in the lantern the oracle holds up; the light that leaps out through its panes bites a foe that had been standing in the dark | covered bridge, night | M | L
+el_sigil_flick (Sigil Flick) | off his forefinger's nail a small burning sign flies spinning like a coin and has bitten into the foe's cheek of its hood | toll gate, morning mist | C | L
+el_sixfold_ring (The Sixfold Ring) | six candle stands in a ring, each burning with another course, and the foe in the middle lit from six sides; he touches the sixth wick | round baptistery, dark | T | L
+el_spectrum_bolt (Refraction) | the bolt he threw goes into a hanging icicle or glass drop as one course and comes out bent as another, down on the foe that thought itself round the corner | arcade corner, chandelier drops | W | L
+el_spend_the_breath (Vent) | bent forward, fists on his knees, he breathes out everything: his whole stored course leaves his mouth and the vents of his coat's shoulders as one long plume over the foe | iron footbridge over a mill race, winter | M | R
+## D. (10)
+el_spill_the_well (Spill the Well) | he has kicked the kerb of an old well: it leans, stones fall, and the course stands out of the shaft and goes over the foe | dry hill village square | W | L
+el_split_nib (Split Nib) | a goose quill as tall as a man, close: its nib is split and each half writes a line of a different course, the two lines run round a foe's feet from both sides | huge sheet on a floor, low camera | O | R
+el_steady_nerves (Steady Nerves) | he builds a tower of glass cups, each with a drop of the course, on a table that shakes under the foes' blows on the door; his hand is quite still; the billman beside him breathes out | barricaded inn room | M | L
+el_steep (Dye Vat) | he pushes a foe's long sleeve and arm down into a steaming dye vat with a pole's fork; it has come up to the shoulder soaked in the course; the foe's axe still in its other hand | dyer's river shed | M | L
+el_strike_across (Strike Across) | he drags a long match-like rod straight across the foe's breast, right to left, and the course stands up along the whole stroke | smugglers' cellar, barrels | C | R
+el_strike_the_ring (Chime) | with a small hammer he strikes a row of hanging metal tubes; each rings with another course, and the rings of sound go through the foe one after another | instrument maker's loft | M | R
+el_under_the_weight (Ballast) | knees bent, he stands in a boat's waist with two great stone jars of the course in his arms as the foe's axe glances off them; the boat does not even rock | river barge, reeds | M | L
+el_weight_and_measure (Assay) | on an assayer's fine scale the foe's course lies in one pan as a heaped nugget and drags it down; he reads the pointer; behind the glass the foe buckles by as much | assay office, small weights | C | L
+el_weight_of_the_vessel (Heft) | he swings a full amphora by both handles from below straight into the foe's chest; it cracks and the course jumps from every crack | pottery yard, stacked jars | M | L
+el_wet_the_line (Kettle) | a copper kettle the size of a pony on its hook over the hearth; he tips it by the spout chain and scalding water goes across the floor over three foes' feet | alms kitchen. WATER ONLY | W | R

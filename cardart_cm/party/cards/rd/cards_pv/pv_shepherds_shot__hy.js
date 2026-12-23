@@ -16,7 +16,7 @@ module.exports = () => {
   const V = VS.monk(C, { torso: -12, head: 10 }, { at: [190, 380], scale: 0.7, lit: { dx: 5, dy: 3, rim: lit } }, { n: { to: [236, 304], bend: 1, len: 1 }, f: { to: [300, 270], open: true, curl: 0.25, spread: 0.5, bend: 1, len: 1.12, wrist: -42 } }); V.draw();
   A.arcStreak(C, [P1(8), P1((e0 - 74) / 2), P1(e0 - 74)], 2, 9, { col: '#fff2c8' });
   C.raw('<g filter="url(#fig)">'); A.bolt(C, P1(e1 + 54), u, e1 - e0 + 54 + 66, { w: 11, head: 'iron', vane: ['#fff0cc', '#d8b888'] }); C.raw('</g>');
-  G.armedBehind(C, [552, 336], [498, 208], [404, 164], 0.86, -168, { rim: '#d0c8a0', side: -1 }); A.cloak(C, F); G.bite(C, P1(e0 + 8), u, 1);
+  G.armedBehind(C, [552, 336], [498, 208], [404, 164], 0.86, -168, { rim: '#d0c8a0', side: 1 }); A.cloak(C, F); G.bite(C, P1(e0 + 8), u, 1);
   { const z = P1(e1 - 8); A.tear(C, z, u, 24, { n: 4, seed: 3, lit: '#d8c890' }); C.raw('<g filter="url(#fig)">'); A.bolt(C, P1(e1 + 54), u, e1 - e0 + 120, { w: 11, head: 'iron', keep: [0, 52] }); C.raw('</g>'); for (const [dx, L2, w] of [[14, 88, 4.6], [3, 32, 3], [25, 54, 3.4]]) A.bleed(C, [z[0] + dx, z[1] + 10], L2, w, dx + 7); for (const [d, dy, k] of [[104, 14, 4.6], [128, 26, 3.8], [146, 18, 3]]) P.bloodDrop(C, [z[0] + u[0] * d, z[1] + u[1] * d + dy], k); }
   return C.svg();
 };

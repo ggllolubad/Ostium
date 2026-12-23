@@ -11,7 +11,8 @@ module.exports = () => {
   const R = M4.man(C, pose, o, { n: { to: cN, grip: -74, held: C2 => 0 }, f: { to: cF, grip: -106, front: true, elbow: -1 }, both: C2 => A.sackDown(C2, cN, cF, 146, { lean: -0.0 }) }); for (const j of ['foot_n', 'foot_f']) { const e = R.J(j); C.raw(`<ellipse cx="${f(e[0] - 8)}" cy="${f(e[1] + 12)}" rx="46" ry="7" fill="#000" opacity="0.5" filter="url(#soft)"/>`); } R.put();
   const F = { spine: [[360, 740], [364, 640], [356, 540], [336, 462], [320, 424]], k: 1.16, face: -1, head: 16, L, lit, eyes: 'wide', seed: 6, glow: 0.24 }, M = PV.cloakAt(C, F); PV.halo(C, [340, 420], 300, 0.4, '#fff4dc');
   for (const [x, y, h, s] of [[330, 270, 200, 3], [470, 460, 300, 7], [240, 470, 330, 11]]) PV.steamJet(C, [[x, y], [x - 24, y - h * 0.3], [x + 16, y - h * 0.65], [x - 14, y - h]], 18, 50, { op: 0.26, seed: s });
-  const MM = PV.cloak(C, F); A5.foeArm(C, MM, [318, 512], [204, 510], [178, 402], 1.16, { flip: true }); A5.foeArm(C, MM, [392, 500], [482, 482], [500, 376], 1.16, { fade: 0.9 });
+  const MM = PV.cloak(C, F); A5.foeArm(C, MM, [312, 488], [204, 496], [178, 396], 1.16, { flip: true }); A5.foeArm(C, MM, [392, 500], [482, 482], [500, 376], 1.16, { fade: 0.9 });
+  C.raw(`<path d="M196,430L262,440L280,486L206,490Z" fill="${MM.col}"/>`);
   // wet: runs down the robe, drops off the hem and sleeves
   PV.wetRuns(C, [352, 560], [[-46, 90, 8], [-14, 120, 9], [24, 100, 8], [52, 80, 7]], 5); for (const [x, y, z] of [[214, 556, 5], [206, 590, 4], [490, 530, 5], [500, 566, 4]]) PV.bead(C, [x, y], z, [0, 1]); C.raw('<ellipse cx="360" cy="616" rx="140" ry="9" fill="#8ab0bc" opacity="0.5"/><path d="M290,614q50,-6 110,0" stroke="#f4fbfd" stroke-width="3" fill="none" opacity="0.7"/>');
   // the lime where it has settled: on crown, shoulders, sleeves, down the folds; orange working through under it

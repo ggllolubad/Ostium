@@ -6,7 +6,7 @@ const K = require('../r2kit'), A = require('../parts_al'), M4 = require('../part
 module.exports = () => {
   const C = hy.card('al_fen_water', { land: [360, 280] }), lit = '#e8dc9c', L = [660, 200], r = PV.rng11(4); A3.fenRoad(C);
   const F = [662, 66], o = { at: [820, 334], scale: 0.94, mirror: true, lit: { dx: -6, dy: 4, rim: lit } }; let S;
-  const R = M4.man(C, { torso: 5, head: 8, thigh_n: -6, thigh_f: 12 }, o, { f: { to: F, hand: 'fist', grip: 84, front: true }, n: { to: [668, 188], hand: 'under', turn: 2, flipHand: true }, both: C2 => { S = A5.hungSkin(C2, F, 0.94); } }); A2.shadow(C, 826, 590, 130, 13); R.put();
+  const R = M4.man(C, { torso: 5, head: 8, thigh_n: -6, thigh_f: 12 }, o, { f: { to: F, hand: 'fist', grip: 84, front: true }, n: { to: [668, 188], hand: 'under', turn: 4 }, both: C2 => { S = A5.hungSkin(C2, F, 0.94); } }); A2.shadow(C, 826, 590, 130, 13); R.put();
   A2.shadow(C, 489, 592, 160, 15); const M = E3.stand(C, [485, 594], 0.8, { bend: [-20, 6, 4, 2, 6], dy: [0, 22, 54, 84, 94], face: 1, head: -2, L, lit, eyes: 'wide', seed: 5, glow: 0.4, }), H = (x, y) => M.H(x, y);
   { const q = ([x, y]) => [485 + x * 0.8, 594 + y * 0.8 + 16]; A5.foeArm(C, M, q([-44, -186]), q([-122, -128]), q([-176, -210]), 0.8, { flip: true }); A5.foeArm(C, M, q([60, -186]), q([146, -124]), q([206, -186]), 0.8, {}); }
   const c = H(-22, -174), WC = { body: '#66763a', low: '#465024', lite: '#ccd494', deep: '#161c0a', r: 5, gloss: 0.42 }, rb = (q, w, sd) => A.ribD(q, w, 40, 0.12, sd), D = A3.drip;
