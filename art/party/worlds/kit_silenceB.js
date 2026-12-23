@@ -43,7 +43,7 @@ function hide(f, G, o, m, tn, x = {}) {
   const tt = dk(tn, x.dark), flow = x.flow || (() => [-0.12, 1]), S = x.tuft ? Q.shag(f, o, flow, { len: x.tuft, gap: x.tuftGap || 13 }) : o, d = f.part(S, { fill: tt[2], light: tt[2], shade: 0.1, inkW: 0, hatch: false, cast: x.cast ?? false, gritOp: x.grit ?? 0.14, k: x.k ?? 1 }), b = E.bbox(o), D = dense(o, 5);
   const lam = relief(f, d, b, m, tt, G.RO(Object.assign({ hatch: x.smooth ? 9 : 14, hop: x.smooth ? 0.45 : 0.3, th: TH, noise: 0.05 }, x.o)));
   clipDraw(f, d, () => { if (!x.smooth) nap(f, D, lam, tt, flow, { l: x.hair || 11, w: x.hw, gap: x.gap, fill: x.fill, skip: x.skip }); if (x.after) x.after(b, lam); });
-  edges(f, x.tuft ? S : dense(o, 5, x.k ?? 1), x.open || (() => false), x.iw || 1.5, x.ih || 3.3); return { d, lam, D };
+  edges(f, x.tuft ? S : dense(o, 5, x.k ?? 1), x.open || (() => false), (x.iw || 1.5) * (f.inkK || 1), (x.ih || 3.3) * (f.inkK || 1)); return { d, lam, D };
 }
 // a limb of heavy hide: A shoulder (hip), B elbow (knee), C where it ends. w: half widths [root, above the joint, below it, end]
 // o: bones [upper, lower], tn, out, dark, folds (extra masses, given a), after(a, b), capR: round over the shoulder, open(p, a), flow
