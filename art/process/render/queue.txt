@@ -5,23 +5,5 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-room sky_throne
-room silence_shrine
-room rime_breach
-room rime_boss
-room rime_glacier
-room rime_crevasse
-room rime_hall
-room pyre_boss
-room coast_cove
-room mire_bog
-room mire_hut
-room pits_vent
-room spire_top
-room spire_dome
-room spire_boss
-room fleet_hold
-room fleet_boss
-room fleet_ice
-room brine_grotto
-room ossuary
+figures --px 1.5 last_prize
+figures --px 1.5 wind_seller
