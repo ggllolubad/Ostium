@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""render '<queue line>' ['<queue line>' ...]: draws final pictures on GitHub (about 3 to 6 minutes from push to picture, dozens at once). Lines: see art/process/render/queue.txt, e.g.
+     render 'figures --px 1.5 bog_troll fen_hag' 'room mire_bog' 'event mire_punt'
+   Ship your scripts FIRST: GitHub draws what is on the branch. Then:  python3 art/process/render/fetch.py --wait bog_troll   and look at the pictures at 1:1."""
+import subprocess as s, sys, fcntl
+R = '/home/claude/ostium/'; q = R + 'art/process/render/queue.txt'
+with open('/home/claude/team/slots/render', 'w') as L:
+    fcntl.flock(L, fcntl.LOCK_EX)
+    head = [l for l in open(q) if l.startswith('#')]; open(q, 'w').write(''.join(head) + '\n'.join(sys.argv[1:]) + '\n')
+    r = s.run([sys.executable, R + 'art/process/render/matrix.py'], capture_output=True, text=True)
+    if r.returncode: sys.exit(r.stderr[-300:])
+    m = 'Art renders: ' + ', '.join(sys.argv[1:])[:150] + '\n\nPatch-Note: none\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>'
+    r = s.run(['/home/claude/team/ship', '-m', m, 'art/process/render/queue.txt'], capture_output=True, text=True); print(r.stdout, r.stderr)
+    if 'nothing changed' in r.stdout: print('the same queue as last time: change the order of the keys to draw it again')

@@ -1,3 +1,20 @@
+# Day shift, 2026-12-23: what is different from the night (read this first; it wins over anything below)
+- **Finals are drawn on GitHub, not here.** Draft small on this machine (2 cores shared by ten: `r --quick`). When a figure passes your eye and `pose.py`:
+  1. ship its scripts: `/home/claude/team/ship -m "..." art/party/worlds/<new>.js art/party/worlds/world_X.js ...`
+  2. `/home/claude/team/render 'figures --px 1.5 bog_troll fen_hag'` (up to 3 keys a line, several lines at once; px 1.5 for man-size and up, 2 for small, 2.5 for tiny ones; never below what
+     `px` in data/rigs_li/<key>.json says now). About 5 minutes. Batch 3 or more figures in one call.
+  3. `python3 art/process/render/fetch.py --wait bog_troll fen_hag` (parts of names) puts the pictures and rig data in the work tree. Draw the next piece meanwhile.
+  4. Look at `assets/art/rigs_li/<key>/full.webp` at 1:1, run `pose.py` on the final, then ship `assets/art/rigs_li/<key> data/rigs_li/<key>.json`.
+  Rooms: `render 'room mire_bog'`. Events: `render 'event mire_punt'`. Never `rooms_fast.py` or `figures_dense.py` at full size here.
+- Fight rooms' stepped edges are cured in the pen (room3/up.c). `draft.py` still draws them stepped: ignore it in drafts.
+- `r --godot`, `look`: the import of the test copy may still be running in your first hour. The director does the in-game pass; use `look` only when you must see it move.
+- `census.py` lists which foes are redrawn, waiting or old. A key counts as redrawn when its entry in world_*.js `require`s its own new file.
+- Some half-drawn files from the night have no entry pointing at them (clock_jack, ephemeris_clerk, gate_mastiff, gin_ox, lamp_room_girl, patroness_monkey, plague_wolf, rat_king, rodwarden,
+  speculum_breaker/bearer, stopped_pilgrim, cinder_hound, thunder_whale): finish them if they are in your area, wire them in, do not start over unless they are poor.
+- "The card chat" works in the same branch on card art and reads hero drawings: never touch heroes, `dirAC*.js`, cards, or shared kits.
+- The bar is Cole's: A- means only touch-up remarks may be left. He would rather wait than see a B. But do not polish past it either: two to four passes.
+- Independent reviewer: agent `reviewer`. The director sends it your shipped work; its faults come back to you once. Fix what it names, nothing else.
+
 # Ostium art night, 2026-12-22/23: rules for every helper
 Cole is asleep until about 08:00. He wants every asset in the game raised to the newest standard, with many helpers and no drop in quality.
 You own ONE area (in your prompt). Do it completely, then report. Do not wait for anyone, do not ask questions.

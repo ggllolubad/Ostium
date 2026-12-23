@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """fetch.py [--wait] [--into <repo root>] [name part ...]: brings the finished pictures of the "Art renders" runs into the work tree and deletes their hand-over branches.
    Look at them at 1:1, then ship them. It can be called again and again while a run goes on.   fetch.py --list: what the newest run has done, is drawing, or failed."""
-import json, os, subprocess as s, sys, time, fcntl
+import json, os, re, subprocess as s, sys, time, fcntl
 A = sys.argv[1:]; R = os.path.abspath(os.path.dirname(os.path.abspath(__file__)) + '/../../..') + '/'; REPO = 'repos/ggllolubad/ostium/actions/'
 into = A.pop(A.index('--into') + 1) if '--into' in A else R; wait, lst = '--wait' in A, '--list' in A; A = [a for a in A if not a.startswith('--')]
 def api(p):
@@ -12,7 +12,7 @@ def api(p):
     sys.exit(r.stderr.decode()[-400:])
 def git(*c, ok=False, **k):
     r = s.run(['git', '-C', R, *c], capture_output=True, **k)
-    if r.returncode and not ok: sys.exit(r.stderr.decode()[-600:])
+    if r.returncode and not ok: sys.exit(r.stderr.decode()[-600:])   # noqa
     return r.stdout
 def jobs():
     runs = [x for x in api('runs?branch=sharp-4k&per_page=40')['workflow_runs'] if x['name'] == 'Art renders']; J = []
@@ -37,9 +37,9 @@ def bring():
                 os.makedirs(os.path.dirname(os.path.join(into, x)), exist_ok=True); open(os.path.join(into, x), 'wb').write(b)
             git('push', '-q', 'origin', f':{ref}'); print('fetched', name, len(files), 'files', flush=True)
 while True:
-    J = jobs(); left = [j['name'] for j in J if j['status'] != 'completed']; bad = [f"{j['name']} ({j['html_url']})" for j in J if j['conclusion'] not in (None, 'success')]
+    J = jobs(); [j.update(name=re.sub(r'[^A-Za-z0-9_-]+', '-', j['name'])[:80]) for j in J]; J = [j for j in J if not A or any(x in j['name'] for x in A)]; left = [j['name'] for j in J if j['status'] != 'completed']; bad = [f"{j['name']} ({j['html_url']})" for j in J if j['conclusion'] not in (None, 'success')]
     if not lst: bring()
     if not wait or not left: break
-    time.sleep(60)
+    time.sleep(45)
 print(f'{len(J)} jobs, {len(J) - len(left)} finished, {len(left)} to go', '| FAILED: ' + ', '.join(bad) if bad else '')
 if lst: print('drawing:', ', '.join(j['name'] for j in J if j['status'] == 'in_progress'), '\nwaiting:', ', '.join(j['name'] for j in J if j['status'] not in ('in_progress', 'completed')))
