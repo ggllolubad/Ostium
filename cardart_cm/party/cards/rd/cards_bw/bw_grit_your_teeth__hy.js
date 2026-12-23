@@ -7,7 +7,7 @@ module.exports = () => {
   const F = Y.foe(C, [[930, 800], [960, 660], [1010, 510], [1040, 400], [1046, 330]], 1.28, -1, { L, lit, eyes: 'wide', seed: 6, head: -10, rimW: 4.6 });
   const g = [866, 330], a = 187, t = a * Math.PI / 180, u = [Math.cos(t), Math.sin(t)], at = d => [g[0] + u[0] * d, g[1] + u[1] * d], h1 = at(-34), h2 = at(26);
   F.arm([1016, 450], [960, 520], h2, null);
-  const R = W.him(C, { torso: -4, head: -4 }, { at: [214, 742], scale: 1.62, lit: { dx: -2.4, dy: 2.4, rim: '#e8dcc0' }, hide: ['thigh_n', 'shin_n', 'foot_n', 'thigh_f', 'shin_f', 'foot_f'] }, { n: { to: [at(330)[0] - 22, at(330)[1] + 40], len: 1.7, bend: 1, grip: a }, f: { to: [230, 760], len: 1.3, bend: 1 } });
+  const R = W.him(C, { torso: -4, head: -4 }, { at: [176, 742], scale: 1.62, lit: { dx: -1.6, dy: 1.6, rim: '#8e8672' }, hide: ['thigh_n', 'shin_n', 'foot_n', 'thigh_f', 'shin_f', 'foot_f'] }, { n: { to: [at(330)[0] - 22, at(330)[1] + 40], len: 1.7, bend: 1, grip: a }, f: { to: [230, 760], len: 1.3, bend: 1 } });
   R.draw(); C.raw('<g filter="url(#fig)">'); B.longSword(C, g, a, 462, { w: 20 }); C.raw('</g>'); F.grip(h2, a, 1.05);
   F.arm([1060, 470], [1010, 590], h1, null); F.grip(h1, a, 1.05); F5.inked(C, () => R.top('n', ['upper', 'fore']));
   const p = at(330), nn = [-u[1], u[0]], q = (x, y) => [p[0] + u[0] * x, p[1] + u[1] * x + Math.abs(nn[1]) * y];

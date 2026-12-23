@@ -20,6 +20,7 @@ module.exports = () => {
   const F = { spine: [[150, 592], [144, 510], [134, 430], [118, 356], [98, 312]], k: 0.68, face: 1, head: -4, L: [480, 100], lit, eyes: 'wide', glow: 0.24, seed: 9, far: { el: [196, 330], wr: [220, 262], hand: 'open' } }, X1 = A.crossings(A.cloakAt(C, F).outline, m0, u)[0];
   A.cloak(C, F); G.bite(C, P1(X1 + 24), u, 0.8); A.bolt(C, P1(X1 + 24 + BB.L * 0.42), u, BB.L, { w: BB.w, head: 'iron', keep: [BB.L * 0.42, BB.L * 1.1], vane: ['#f4ead0', '#c8b48c'] });
   for (const d of [X1 - 62, X1 - 62 - BB.L - 34]) if (d > BB.L + 8) { A.streak(C, P1(d - BB.L - 40), P1(d - BB.L), 8, { lines: 2, op: 0.55, col: '#dfe8f4' }); A.bolt(C, P1(d), u, BB.L, { w: BB.w, head: 'iron', halo: 2, vane: ['#f4ead0', '#c8b48c'] }); }
+  { const c = { col: '#0c0a0b', rim: '#a4b0c2', op: 0.9, drop: 0 }; A.sleeve(C, [96, 372], [150, 440], [206, 474], 0.68, Object.assign({ hand: null }, c)); require('../parts_hx').steelCleaver(C, [214, 480], [0.42, 0.91], -1, 0.72, {}); A.gripFist(C, [208, 470], [0.42, 0.91], 0.68, c); }
   for (const q of ['foot_f', 'foot_n']) { const e = him.J(q); G.soft(C, e[0] - 8, e[1] + 16, 44, 7, 0.55); } him.put();
   return C.svg();
 };

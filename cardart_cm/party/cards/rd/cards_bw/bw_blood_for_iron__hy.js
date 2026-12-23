@@ -21,7 +21,7 @@ module.exports = () => {
   const gb = 'gb' + C.id_(); C.def(`<radialGradient id="${gb}" gradientUnits="userSpaceOnUse" cx="720" cy="448" r="190" gradientTransform="translate(0,336) scale(1,0.25)"><stop offset="0" stop-color="#f0602e"/><stop offset="0.35" stop-color="#b42a20"/><stop offset="1" stop-color="#6e1216"/></radialGradient>`); C.raw(`<path d="${D(bl)}" fill="url(#${gb})"/>`);
   // him
   const c0 = [728, 366], jaw = [712, 234], pv0 = [584, 224], gN = [392, 280], gF = [482, 252];
-  const R = W.him(C, { torso: 20, head: 6 }, { at: [232, 334], scale: 0.94, feet: { n: [110, 556], f: [322, 556] }, lit: { dx: -2.4, dy: 2.4, rim: '#e8dcc0' } }, { n: { to: gN, grip: -16, len: 1.35, bend: 1 }, f: { to: gF, grip: -16, bend: 1, len: 1.5 } });
+  const R = W.him(C, { torso: 20, head: 6 }, { at: [232, 334], scale: 0.94, feet: { n: [110, 556], f: [322, 556] }, lit: { dx: -1.6, dy: 1.6, rim: '#8e8672' } }, { n: { to: gN, grip: -16, len: 1.35, bend: 1 }, f: { to: gF, grip: -16, bend: 1, len: 1.5 } });
   R.shadow(602); R.draw(); F5.noGlow(C, () => R.draw());
   PV.steamJet(C, [[760, 440], [790, 300], [770, 160], [810, -10]], 120, 170, { seed: 6, op: 0.42, col: '#f0d8c4', cool: '#a08078', hot: '#ffc090' });
   C.raw(`<path d="${D(bl)}" fill="url(#${gb})"/><path d="M600,486q60,-6 120,0M790,478q50,-5 96,0M560,468q30,-4 52,0" stroke="#ffb090" stroke-width="3" fill="none" opacity="0.6" stroke-linecap="round"/>`);

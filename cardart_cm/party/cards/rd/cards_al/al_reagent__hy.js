@@ -3,12 +3,12 @@
 // ground -> the reagent stands in the glass, one heavy drop hangs from the tip, one has let go -> the little bottle waits under it in his other hand, open: the dose, counted out drop by drop.
 // Anchors: everything hangs on one plumb line, x = X0: the pinch (asked of the arm), bulb, tube, drops, the bottle's mouth.
 // Layers: him, with both arms (parts_al4) -> dropper between forefinger and thumb -> bottle -> the hand round it -> drops.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), M = require('../parts_al4'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), M = require('../parts_al4'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_reagent', { land: [660, 260] }); P.inkDefs(C);
-  M.lay(C, () => M.dispensary(C), { wash: ['#0c0e0a', 0.3], pool: [660, 300, 300, '#f0c080', 0.3], dim: 0.6, soften: 1.4 });
+  M.lay(C, () => { M.dispensary(C); PV.fbar(C, [[-30, 6], [1150, 6]], 44, { pal: { base: '#5a4028', dark: '#160c06', lite: '#94704a', edge: '#ffd8a0' }, t: 12, grain: 10, seed: 6 }); C.raw(`<path d="M150,14v12a9,9 0 1 0 9,9" stroke="${INK}" stroke-width="9" fill="none"/><path d="M150,14v12a9,9 0 1 0 9,9" stroke="#8a867c" stroke-width="4.6" fill="none"/>`); }, { wash: ['#0c0e0a', 0.3], pool: [660, 300, 300, '#f0c080', 0.3], dim: 0.6, soften: 1.4 });
 
-  const RE = { body: '#d8662a', core: '#ffe2c0', shade: '#6a2408' }, o = { at: [336, 742], scale: 1.6 }, pose = { torso: 3, head: 10 };
+  const RE = { body: '#d8662a', core: '#ffe2c0', shade: '#6a2408' }, o = { at: [336, 742], scale: 1.6, lit: { dx: -2, dy: 3 } }, pose = { torso: 3, head: 10 };
   const S0 = M.man(C, pose, o, { f: { to: [600, 200] } }).f.S, fA = { to: [S0[0] + 197, S0[1] - 228], hand: 'pinch', front: true, turn: 72, w: 0.94, held: C2 => dropper(C2) }, pp = M.man(C, pose, o, { f: fA }).pinch('f'), X0 = pp[0], yb = pp[1] + 14, tip = [X0, yb + 176], my = tip[1] + 62;
   const R = M.man(C, pose, o, { n: { to: [X0 - 64, my + 92], hand: 'clasp', span: 2.3, shift: [9, 0], held: C2 => bottle(C2) }, f: fA });
   // the dropper: an oxblood rubber bulb, a brass collar, a clear glass tube drawn out to a fine tip, the reagent standing in its lower half
