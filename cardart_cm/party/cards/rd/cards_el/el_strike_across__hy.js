@@ -5,7 +5,7 @@ const X = require('../parts_el17'), { E9, K, A, PV, M, hy, G, lerp, foe10, him7 
 module.exports = (course = 'fire') => {
   const C = hy.card('el_strike_across', { land: [720, 330], course }), cl = M.CC[course][3]; X.seaCellar(C, { gate: [560, 150], Ld: [150, 96] });
   PV.halo(C, [860, 330], 420, 0.5, '#b89a7c'); PV.halo(C, [850, 300], 300, 0.3, '#d8bc98');   // the wall behind it is lit, so that its arm and robe stand clear
-  const F = foe10(C, null, [], { p: [806, 776], k: 1.38, hd: 0.6, L: [560, 300], lit: cl, glow: 0.45, bend: [0, 4, 10, 24, 34], dy: [0, 0, 2, 8, 12], face: -1, head: -10, eyes: 'wide', seed: 5, back: [{ arm: [[-20, -232], [-84, -262], [-86, -350]], hand: 'open' }, { arm: [[88, -236], [170, -272], [182, -366]], axe: [-74, 92, 64, -1, 60] }] });
+  const F = foe10(C, null, [], { p: [806, 776], k: 1.38, hd: 0.6, L: [560, 300], lit: cl, glow: 0.45, bend: [0, 4, 10, 24, 34], dy: [0, 0, 2, 8, 12], face: -1, head: -10, eyes: 'wide', seed: 5, back: [{ arm: [[-20, -232], [-84, -262], [-86, -350]], hand: 'open' }, { arm: [[88, -236], [168, -266], [176, -352]], axe: [-78, 90, 64, -1, 60] }] });
   const b = [712, 446], a = [916, 372], w0 = [504, 340], at = t => lerp(b, a, t), q = [a, [at(0.66)[0], at(0.66)[1] + 7], [at(0.33)[0], at(0.33)[1] + 7], b], up = (t, l) => [at(t)[0] - l * 0.12, at(t)[1] + 6 - l];
   F.solid(() => { X.take17(C, course, F, [806, 424], 66, { seed: 6, c: [812, 520], r: 62, drift: 0.05, twigs: [[0.2, 1, 0.3]] }); X.score17(C, course, q, course === 'void' ? 9 : 6.5, { seed: 5 }); });
   if (course === 'fire') for (const [t, l] of [[0.95, 34], [0.8, 52], [0.66, 44], [0.52, 66], [0.38, 54], [0.24, 74], [0.1, 60]]) M.lick(C, course, up(t, 0), l, { seed: Math.round(t * 40) });

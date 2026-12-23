@@ -598,3 +598,7 @@ the_witchs_glass	head -9,-137,32,-92 not wholly in the window
 the_witchs_glass	head -2,-150,22,-108 not wholly in the window
 the_witchs_glass	head -4,-141,46,-70 not wholly in the window
 the_witchs_glass	head -7,-134,43,-64 not wholly in the window
+rotting_word	tilt 0 outside attack 2..8, clamped
+rotting_word	tilt 0 outside attack 2..8, clamped
+death_watch	hand_n crosses the face
+death_watch	hand_n crosses the face

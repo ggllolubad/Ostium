@@ -4,7 +4,7 @@
 const K = require('../r2kit'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), B4 = require('../parts_bm4'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), W = require('../parts_bw'), { hy } = K;
 module.exports = () => { const C = hy.card('bm_lean_in', { land: [880, 260] }), lit = '#ffd8a0', L = [560, 170]; B4.caskCellar(C, {}); BM.shade(C, 360, 570, 150); BM.shade(C, 640, 596, 210); BM.shade(C, 1010, 600, 130);
   const g0 = [812, 262], a = 9, b = BM.bill(C, [196, 566], [226, 6], { side: 1, k: 0.86, hk: 1.45 }), P = BM.man(C, { at: [376, 344], scale: 0.88, pose: { torso: 14, head: -4 }, feet: { n: [272, 546], f: [478, 552] }, bill: b, n: 0.62, f: [576, 236], open: { f: 14 }, lit, dx: 5, noBill: true, el: { n: 1, f: 1 }, len: { f: 0.86 } }); P.put(); b.put(); P.over(['fist_n']);
-  { const h = B2.backArm(C, [1046, 254], [1100, 180], [1056, 96], 0.98, '#d8a468', -128); W.sword(C, [1056, 96], [958, -14], { w: 13 }); h.fist(); }
+  { const h = B2.backArm(C, [1046, 254], [1098, 232], [1068, 158], 0.98, '#d8a468', -86); W.sword(C, [1068, 158], [1078, 26], { w: 13 }); h.fist(); }
   Y.foe(C, [[1022, 610], [1020, 500], [1012, 386], [994, 284], [968, 214]], 1.0, -1, { L, lit, glow: 0.12, rimW: 4.8, eyes: 'wide', seed: 5, head: -10, shadow: false });
   const D = BM.duel(C, { torso: 12, head: -6, cape: 6 }, { at: [604, 386], scale: 0.88 }, { n: g0, f: [560, 320], feet: { n: [494, 578], f: [786, 584] } }, { dx: 5, lit }); D.put();
   U.rapier(C, g0, a, 152, { k: 1.05 }); BM.wound(C, [g0[0] + 152, g0[1] + 24], [1, 0.09], 1.2, { runs: [[-4, 88, 10], [10, 54, 8]] }); D.top(['hand_n']); P.over(['arm_f', 'fist_f']); return C.svg(); };

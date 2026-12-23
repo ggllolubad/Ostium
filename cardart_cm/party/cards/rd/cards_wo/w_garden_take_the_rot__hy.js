@@ -19,7 +19,7 @@ module.exports = () => { const C = hy.card('w_garden_take_the_rot', { land: [800
   span([346, 312], gn, 4, 10, 30, 10, 11, 101);
   });
   const R = Z.al(C, { torso: 10, head: 0, thigh_n: 24, shin_n: 10, thigh_f: -26, shin_f: 16 }, { foot: [470, 598], scale: 0.86, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: gn, hand: 'fist', grip: 200, held: () => { span(gn, mid, 5, 18, 34, 11, 11, 61); } }, f: { to: gf, hand: 'fist', grip: -10, front: true, fore: [1.12, 1.42], held: () => { span(mid, gf, 5, 14, 34, 11, 11, 71); /* the arm lies before the roots, whole from the shoulder into the cuff */ require('../parts_hxz').linenSleeve(C, R.f.S, R.f.E, R.f.W, 0.86, { to: 0.62 }); } } });
-  FX.alGlow(C, 0.16, () => R.put()); G.clip(C, 'M-10,-10H389L384,322H430V420H-10Z', net);
+  FX.alGlow(C, 0.16, () => R.put()); require('../parts_hxz').linenSleeve(C, [468, 230], [370, 220], [402, 306], 0.86, { to: 0.4, cap: true }); G.clip(C, 'M-10,-10H389L384,322H430V420H-10Z', net);
   // earth still in it, and leaves coming all along
   { const A7 = require('../parts_al7'); for (const [x, y, z, sd] of [[318, 330, 13, 1], [340, 262, 10, 2], [470, 322, 12, 3], [574, 292, 11, 4], [738, 262, 12, 5]]) J.clod5(C, [x, y], z, { seed: sd }); for (const [x, y, a, l] of [[352, 246, -70, 22], [448, 300, -110, 20], [500, 336, 70, 22], [596, 268, -120, 22]]) for (const d of [-26, 26]) A7.leaf(C, [x, y], a + d, l, l * 0.3, { col: '#6c9434', lite: '#d0ec70', ink: 2.2 }); for (const [x, y, z] of [[330, 420, 6], [356, 470, 4], [500, 420, 5], [712, 372, 7], [690, 430, 4], [748, 400, 4]]) J.clod5(C, [x, y], z, { seed: x }); }
   // both gloves shut on the bundle

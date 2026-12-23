@@ -2,7 +2,7 @@
 // Abacus (el-p1, 2026-12-22; foe redrawn by EG 2026-12-23; EK, 23 Dec: near arm whole from under the collar, the frost a spray). A customs hall. A counting frame as high as a man, a rod of beads for each course. With the flat of his hand he slams a whole row across
 // -> every bead that cracks against the end post sends its course on into the foe standing beyond it, which throws its hands up.
 // Layers: hall -> foe, what has hit it -> rods -> beads -> frame -> leaps from the post -> him -> near hand.
-const X = require('../parts_el19'), { K, A, PV, M, E4, E5, hy, f, foe10, him7 } = X;
+const X = require('../parts_el22'), { K, A, PV, M, E4, E5, hy, f, foe10, him7 } = X;
 const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 module.exports = (course = 'fire') => {
   const C = hy.card('el_count_the_colours', { land: [900, 330], course }), cl = M.CC[course][3], c = E5.customsHouse(C), r = PV.rng11(6), x0 = 384, x1 = 742, B = E5.abacus(C, x0, x1, 62, 560), CO = M.COURSES.filter(x => x !== course); CO.splice(3, 0, course); const me = 3;
@@ -16,7 +16,6 @@ module.exports = (course = 'fire') => {
   B.front(); for (const [i, q] of HT) { const cs = CO[i], a = [x1 + 18, y(i)], e = i === me ? [q[0] - 6, q[1]] : [q[0] - 14, q[1]], w = i === me ? 26 : 11; M.light(C, cs, a, i === me ? 80 : 40, 0.8); const md = [[a[0] - 6, a[1]], [a[0] + (e[0] - a[0]) * 0.4, a[1] + (e[1] - a[1]) * 0.24 - 6], [a[0] + (e[0] - a[0]) * 0.75, a[1] + (e[1] - a[1]) * 0.66 - 4], e];
     F.solid(() => { if (cs === 'fire') X.dimmed(0.6, () => X.taper19(C, 'fire', md, i === me ? 27 : 17, { seed: 7, k1: 0.34, licks: i === me ? 8 : 9 })); else if (cs === 'frost') X.iceRush(C, a, e, i === me ? w * 0.7 : 8, i === me ? w : 30, i === me ? 30 : 30, { z: i === me ? 1 : 0.8, seed: 7, haze: 0.4 }); else X.stream10(C, cs, md, w * (cs === 'void' ? 1.2 : 1), { seed: 7 + i, w0: 0.6, end: 0.86, drops: 8 }); }); }
   F.front([26, -240], [-74, -206], [-112, -124], 'open'); F.eyes();
-  for (const [a, l] of [[-60, 34], [-24, 26], [40, 30], [74, 24]]) { const t = a / 57.3, q = [x1 + 24 + Math.cos(t) * 20, y(me) + Math.sin(t) * 34]; C.raw(`<path d="M${q.map(f)}l${f(Math.cos(t) * l)},${f(Math.sin(t) * l)}" stroke="#fff6e0" stroke-width="5" stroke-linecap="round" opacity="0.8"/>`); }
   const h = [x1 - 300, y(me) + 4], m = him7(C, null, [], { torso: 22, head: 0 }, { p: [204, 768], k: 1.1, course, hipY: 296, lit: { rim: cl } }, { n: { to: h, open: true, spread: 0.5, curl: 0.1, wrist: -62, bend: 1, len: 1.24, hand: 34 }, f: { to: [x0 + 6, 470], grip: 80, bend: 1, len: 1.2 } });
   const dr = () => m.draw({ near: false }); dr(); X.glowOn(C, dr, [560, y(me)], 480, cl, [-18, -4], 0.85); m.top('f', ['hand']); m.eye(); m.top('n'); m.veins('n');
   return C.svg();

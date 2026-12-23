@@ -7,7 +7,6 @@ module.exports = () => { const C = hy.card('bm_ease_their_burden', { land: [500,
   const b = BM.bill(C, [846, 900], [840, 20], { side: 1, k: 1.22, hk: 1.3, clean: true });
   const P = BM.man(C, { at: [668, 636], scale: 1.24, mirror: true, pose: { torso: 0, head: 12 }, bill: b, n: b.haft(0.5), f: h, open: { f: 150 }, lit, dx: 5, noBill: true, el: { n: 1, f: 1 } }); orac(); P.put(); LV.calm(C, () => LV.again(C, orac), 0.4); LV.calm(C, () => LV.again(C, () => P.put()), 0.5); b.put(); LV.top(C, P, ['arm_n', 'spaulder', 'fist_n']);
   const c = P.S.f; LV.sharedCloak(C, h, c, { lit }); 
-  // his arm comes out from under the cloak's edge at his own shoulder (two red plates side by side read as a bust) and lies over it along her shoulders
-  C.def('<clipPath id="etb"><path d="M200,280H523V387L537,390Q533,400 536,412T514,500H200Z"/></clipPath>'); C.raw('<g clip-path="url(#etb)">'); LV.calm(C, () => LV.solid(C, () => P.over(['arm_f'])), 0.35); X.line(C, [[531, 398], [529, 412], [527, 436], [521, 454]], 11, '#000', 0.35); C.raw('</g>');
-  { const e = [[539, 392], [535, 410], [533, 438], [526, 460]]; X.line(C, e, 5.5, '#09070c'); X.line(C, e.map(p => [p[0] + 4, p[1]]), 2.4, '#b8a08c', 0.7); }
+  // his arm lies over the cloak along her shoulders; the front of the cloak falls from HIS shoulder over the root of that arm, so it comes out from under the cloth
+  C.def('<clipPath id="etb"><path d="M200,280H519V500H200Z"/></clipPath>'); C.raw('<g clip-path="url(#etb)">'); LV.calm(C, () => LV.solid(C, () => P.over(['arm_f'])), 0.35); C.raw('</g>'); LV.cloakFront(C, c, { lit });
   LV.calm(C, () => LV.solid(C, () => require('../parts_or2').palm(C, [h[0] + 12, h[1] + 2], 158, 1.3, { skin: '#6a4a30', spread: 0.34, curl: 0.02, flip: true })), 0.1); return C.svg(); };

@@ -5,7 +5,7 @@ const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../part
 module.exports = () => { const C = hy.card('ve_last_log', { land: [780, 240] }), lit = '#ffb868', r = PV.rng11(7); X.before(C, 'cx="236" cy="576"', () => X.hearthWall(C, -12, 236, 34, 156, 316, 520, {}), () => Z.snowHutAt(C, 606, { L: [740, 210] }));
   V.shade(C, 900, 604, 150, 13, 0.6);
   const F = B.foe(C, [912, 740], 556, -1, { bend: [-22, -10, 14, 24, 16], head: 6, L: [640, 200], lit, eyes: 'wide', seed: 6, far: null });
-  V.foeArm(C, F, F.sh(-1), [1044, 424], [1084, 326], { open: -70 }, 0.84);
+  V.foeArm(C, F, F.sh(-1), [1032, 430], [1056, 346], { open: -80 }, 0.84);
   V.axe(C, Z.armed(C, F, 0.84), F.sh(1), [812, 480], [748, 548], 160, 84, 72, 1, 70, 15);
   const a = [476, 46], b = [826, 306], P = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], ga = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI, T = { k: 1.12, tint: [1.06, 1, 0.91], w: 3.4 };
   const R = M.monk(C, { torso: 16, head: 4 }, { at: [392, 372], scale: 0.94, lit: { dx: 5, rim: '#ffc890' }, legs: { n: { a: [286, 566] }, f: { a: [496, 566] } } }, { n: { to: P(0.2), grip: ga, bend: 1, len: 1.05, drop: 44 }, f: { to: P(0.41), grip: ga, view: 'palm', bend: 1, len: 1.1, drop: 34 } });
