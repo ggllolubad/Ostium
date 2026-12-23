@@ -59,3 +59,9 @@ scar_tally | thin pale knife cuts in groups of four with a slash, uneven (now pi
 drink_deep | foe solid black before a lighter wall, green only at sleeve and hood; the pour a thin tongue over the lip into the mouth; the still's pipe joined with a collar
 silver_tongue | a real tongue: one soft centre groove, wide at the mouth, true taper, wet silver light (now a bandage or hose); coils pass BEHIND the blade; no pink oval under the mouth; no haze discs; keep it off the foes
 crossed_glass | the hedge's flat top under her feet; her far arm sleeve, shoulder to elbow; the sword 20 px into the cloak, blood from round the point
+## N (after m39). Clean once her face is in: Hall of Mirrors (a little of the axe handle between the fists)
+signed_in_blood | ONE straight quill between thumb and fingers, not gripped like a dagger; its nib ON the end of the last stroke of the signature; on the foe no underline (it makes a grid with the drips)
+the_great_bell | the clapper's shank straight from the ball back into the dark toward the crown; sound arcs start at the rim; the far foe's hands at the sides of its hood
+death_knell | the clapper hangs from inside the crown, ball against the inner rim, nothing through the metal
+the_open_door | reads as an outhouse: make it the doorway of a house long FALLEN: a taller frame of old stone with a broken stump of wall on each side running down to the heather, no box, no roof; through it, impossibly, the lit room and fire; she on the sill, hand on the latch
+the_witchs_glass | the foe's cleaver at a slant, edge toward the glass, or an axe instead (phone); the ball's cord over a nail in the beam; the ball clear of the sill

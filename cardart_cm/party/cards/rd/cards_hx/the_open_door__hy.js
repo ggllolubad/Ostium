@@ -7,8 +7,8 @@ module.exports = () => {
   PV.halo(C, [540, 330], 430, 0.55, '#ffb860'); N.lightOnGround(C, [O[0], O[1], 540], [170, 120], 640, [[[600, 540], [640, 545], [700, 640], [590, 640]]]);
   N.warmRoom(C, O, {}); N.doorFrame(C, O, 34, 'back'); N.doorFrame(C, O, 34, 'sill');
   Z.shade(C, 730, 545, 100, 12, 0.6); Y.plankLeaf(C, [648, 96, 508], [800, 46, 556], { n: 5, lit: '#ffe4a8' });
-  N.pull(C, [780, 306], 1);
-  const s = 0.76, o = { at: [588, 364], scale: s, hide: ['pin', 'poppet', 'hand_n'] }, w = [464, 304], R = U.fit(C, 'hexweaver', { torso: 4, head: -4 }, o, { n: w, f: [764, 306], feet: { n: [560, 502], f: [620, 502] } });
-  Z.shade(C, 592, 520, 80, 8); N.her(C, R, s, { dx: -6, dy: 2, rim: lit }); J.openHand(C, R, w, 0.3); J.wristRag2(C, [w[0] + 7, w[1] - 4], 150, 12); R.top(['hand_f']);
+  N.pull(C, [774, 306], 1);
+  const s = 0.76, o = { at: [574, 364], scale: s, hide: ['pin', 'poppet', 'hand_n'] }, w = [464, 346], R = U.fit(C, 'hexweaver', { torso: 4, head: -4 }, o, { n: w, f: [758, 306], feet: { n: [548, 502], f: [608, 502] } });
+  Z.shade(C, 592, 520, 80, 8); N.her(C, R, s, { dx: -6, dy: 2, rim: lit }); J.openHand(C, R, w, 0.3); J.wristRag2(C, [w[0] + 4, w[1] - 7], 122, 12); R.top(['hand_f']);
   return C.svg();
 };

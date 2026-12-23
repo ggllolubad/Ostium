@@ -3,12 +3,12 @@
 // Anchor: the ball. Layers: garden -> foe, its breath on the pane -> lead, frame, wall, sill -> hook, ball (room, heroes, caught foe) -> green light on the sill.
 const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), H = require('../parts_hx3'), J = require('../parts_hx4'), Z = require('../parts_hx6'), N = require('../parts_hx8'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('the_witchs_glass', { land: [404, 300] }), lit = '#fff4c8', L = N.cottageLight(C), c = [398, 304], R = 216;
+  const C = hy.card('the_witchs_glass', { land: [404, 300] }), lit = '#fff4c8', L = N.cottageLight(C), c = [398, 326], R = 206;
   L.out(() => { const k = 1.26, M = Y.foe(C, [[934, 850], [930, 700], [920, 540], [902, 412], [866, 312]], k, -1, { L: [1000, 0], lit, eyes: 'wide', rimW: 5, alw: 4.6, seed: 5, head: 2, shadow: false });
     M.cleaver([970, 440], [1024, 500], [990, 392], -84, -1, 0.9); J.up(C, M, [856, 448], [790, 540], [738, 408], true); });
   L.frame();
   C.raw(`<ellipse cx="430" cy="548" rx="250" ry="24" fill="#58c070" opacity="0.55" filter="url(#soft)"/><ellipse cx="450" cy="546" rx="120" ry="10" fill="#e0ffb0" opacity="0.8" filter="url(#soft)"/>`);
-  N.witchBall(C, c, R, [c[0], 40], P => { N.roundRoom(C, P);
+  N.witchBall(C, c, R, [c[0], 44], P => { N.roundRoom(C, P);
     const fig = (cls, x, y, s, a, pose, o, arms) => C.g(`translate(${P(x, y).map(f).join(',')}) rotate(${a}) scale(${f(1 - Math.abs(x) * 0.12)},1)`, C2 => { const q = Object.assign({ at: [0, -180 * s], scale: s }, o), R1 = U.fit(C2, cls, pose, q, arms); Z.shade(C2, 0, 4, 60 * s / 0.4, 5); N.inGreen(C2, () => R1.draw(), 0.5); });
     N.caughtFoe(C, P);
     fig('bulwark', -0.63, 0.44, 0.33, -14, { torso: 2 }, {}, {});

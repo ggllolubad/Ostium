@@ -10,7 +10,7 @@ module.exports = () => {
   M.arm([256, 250], [334, 322], [276, 372], 'open', true);
   const q = [[716, 570], [262, 474], [352, 270], [790, 366]]; N.slopeDesk(C, q); const P = N.longWrit(C, q, { end: 0.43, rows: 8 }); N.bloodName(C, (u, v) => P(0.05 + u * 0.86, 0.6 + v * 0.105), 8.4, {});
   const s = 1.42, g = [606, 254], o = { at: [936, 446], scale: s, mirror: true, hide: ['pin', 'poppet', 'hand_n'] }, w = [786, 468], R = U.fit(C, 'hexweaver', { torso: 10, head: 4 }, o, { n: w, f: g }); N.her(C, R, s, { dx: 6, dy: 3, rim: lit }, { k: 1.15 });
-  const nib = [574, 330]; N.quillPen(C, nib, [g[0] - 2, g[1] + 2], [634, 50], 26); R.top(['hand_f']); Z.ell(C, nib[0] - 3, nib[1] + 15, 3.6, 5, '#b81c12', 1, 'stroke="#3c0604" stroke-width="1.6"'); J.openHand(C, R, w, 0.62, { side: -1 }); J.wristRag2(C, [w[0] + 8, w[1] - 12], 115, 25);
+  const nib = [574, 330]; N.quillPen(C, nib, [g[0] - 2, g[1] + 2], [634, 50], 26); R.top(['hand_f']); Z.ell(C, nib[0] - 3, nib[1] + 15, 3.6, 5, '#b81c12', 1, 'stroke="#3c0604" stroke-width="1.6"'); J.openHand(C, R, w, 0.47, { side: -1 }); J.wristRag2(C, [w[0] + 6, w[1] - 9], 115, 21);
   N.tallow(C, [54, 584], 78); N.inkGlass(C, [150, 596], 0.86);
   return C.svg();
 };
