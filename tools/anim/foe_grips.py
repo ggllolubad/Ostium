@@ -41,7 +41,7 @@ BY_NAME = {
     "onehand": "Anchor Brute, Arc-Smith, Ash Penitent, Automaton Tender, Barrow Draugr, Barrow Mason, Barrow Thane, "
                "Beekeeper, Berserker, Boiled Brute, Clock Jack, Coke-Heaver, Drowned Bosun, Drowned Deckhand, Fallen Angel, "
                "Fungal Husk, Gas-Lung Miner, Guild Warden, Hookline Fisher, Ice-Fisher, Jötun Thane, Nail-Wife, Pearl Diver, "
-               "Pest-House Watchman, Rimeburnt Thrall, Scalded Attendant, Ship-Breaker, Slag Slave, The Courier, "
+               "Pest-House Watchman, Rimeburnt Thrall, Scalded Attendant, Ship-Breaker, Slag-Raker, The Courier, "
                "The Galley Cook, The Ice-Wed Captain, The Lady's Fool, The Mounted Overseer, The Questioner, The Sailmaker, "
                "The Ship's Surgeon, The Sparkblind Smith, The Strand-Wife, The Strigil-Master, The Swollen, The Tinker, "
                "The Wire-Drawer, Thorn Knight, Timberman, Wrecker",

@@ -69,3 +69,15 @@ What is held lies in the hand's layer order: a beetle on the wrist must be a chi
 ## Still left (small)
 Dead Cart: the reaching hands are tiny. Truffle Boar and Antlered Mother: head or hind legs a little low in death. Void Mammoth hardly sinks. Salamander's tail stays curled. Dray Horse's shaft rears with him.
 Crucible: pourers' feet touch the floor line in death. Stilt Hall: the ladder grazes the floor for a few frames as it falls. Strand-Wife: strands kink at the old cut. Owner hardly dies: his body only sways.
+
+# Evening, 2026-12-23 (motionC): White Silence, Spire, Plague Road, heavy deaths
+## Where a set comes from now
+`tools/anim/hand/*.py` are the sources of the sets corrected by hand (foefixD's are fleet_rime.py); hand/dsl.py explains the language. `tools/anim/by_hand.txt` names every set the generators must leave alone:
+before it, one run of ruler_motions.py or foe_motions.py undid 53 sets. Mended a set by hand? Add its name there.
+## Lessons
+A rig of several figures (crew): the player adds a clip's shifts `s` once for the whole and once for each figure, so write them n+1 times smaller (`crewed()` in heavy_deaths.py).
+`belly` must be measured where the hair ends, not the body (Void Mammoth). `floor_props` lifts a trunk or a head like a held pole: name such bones in floor_free.
+An open mouth in profile is a black slug: `kit_motionC.lips()` gives it lips, teeth, tongue. `kit_motionC.still(f, G)` does for kit_silenceB / kit_spireB objects what steady() does for a kit: check a new figure under all lights with rng.js.
+## Still left (small)
+Void Mammoth sinks to his knees, not onto his belly (hair would go through the floor). Cold Star's death is only a squash. Salamander sinks little: he lies already. Walrus: a small notch at the nape when the head is down.
+Figures drawn on kit_silenceB, kit_silenceA and kit_spireB but not wrapped (Drum-Seer, Voiceless Chief, Ice-Fisher, Patroness and others) may differ between light passes: not checked.

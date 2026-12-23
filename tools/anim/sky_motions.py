@@ -52,8 +52,10 @@ leviathan = {"base": "foe_coil", "death": clip(2.0, [
 ], hold=True, still=1.0)}
 
 if __name__ == "__main__":
+    import late
     for k, d in {"thunder_seraph": seraph, "shattered_god": god, "rift_leviathan": leviathan}.items():
+        if k in late.by_hand():   # corrected by hand since: by_hand.txt
+            continue
         json.dump(d, open(os.path.join(OUT, f"foe_{k}.json"), "w"), indent=1)
         print("wrote", k)
-    import late   # single figures corrected by hand win over the sets written here
     late.run()

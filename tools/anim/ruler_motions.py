@@ -1841,10 +1841,13 @@ for _k, _m in MORE.items():
 
 
 if __name__ == "__main__":
+    import late
     os.makedirs(OUT, exist_ok=True)
+    mended = late.by_hand()
     for key, d in R.items():
+        if key in mended:   # corrected by hand since: by_hand.txt
+            continue
         with open(os.path.join(OUT, f"foe_{key}.json"), "w") as f:
             json.dump(d, f, indent=1)
-    print("wrote", len(R), "ruler sets")
-    import late   # single figures corrected by hand win over the sets written here
+    print("wrote", len(set(R) - mended), "ruler sets, left", len(set(R) & mended), "that were corrected by hand")
     late.run()

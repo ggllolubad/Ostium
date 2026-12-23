@@ -1,0 +1,27 @@
+# Motion sets (data/motions/foe_<name>.json) corrected by hand since a generator first wrote them. foe_motions.py, ruler_motions.py and
+# sky_motions.py leave them alone (late.by_hand). Mended another one by hand? Add its name here, or the next run of a generator undoes it.
+# To have a generator write a set again, take its name out. Most have their source in hand/: change a number there and run that script.
+
+# a generator would write these
+barrow_king  beast  cicada_under_the_road  confessor  courier  court_fool
+crucible  dead_cart  eel_catcher  firstbreaker  fleet_marine  flier
+fourfold_beast  frozen_saint  frozen_whaler  gas_burner  gravedigger  great_refractor
+guild_warden  hearth_grandmother  highwayman  hive_queen  hypocaust_stoker  ice_fisher
+iron_bull  last_prize  leviathan_ice  lighthouse_keeper  mire_mother  mother_of_brine
+mounted_overseer  old_heron  ore_hauler  owner  pale_hunter  pest_house_watchman
+powder_mill  rat_king  riven_jarl  saint_unending  shattered_god  simmering_matron
+sleeper_under_the_hold  star_lighter  stilled_college  stilt_fowler  stilt_hall  the_broadside
+the_shrouds  twin_seeress  unspoken_bear  weeping_nun  wind_seller
+
+# no generator writes these today; made in hand/
+aurora_moth  barrow_mason  barrow_thane  bellringer  brood_mother  capstan_gang
+college_tortoise  deck_hand  dowser  dray_horse  drowned_drummer  drowned_merchant
+ephemeris_clerk  fire_setter  fissure_worm  frost_selkie  frostbit_leper  frozen_halberdier
+galley_cook  gear_spider  gibbeted_wrecker  glacier_wolverine  hearth_cat  horologist
+hush_child  ice_edge_orca  ice_eel  icewed_captain  jotun_thane  kettle_crab
+lapdog  leech_barber  lemming_drift  mantis_duelist  mead_bearer  musk_ox
+pit_adder  plague_wolf  puppet_host  rime_gulls  rodwarden  rot_witch
+sailmaker  salamander  sea_lice  sexton_beetles  ship_breaker  ships_surgeon
+silent_singers  skald  sledge_hauler  snow_house_builder  spire_wasps  stopped_pilgrim
+strand_wife  strigil_master  struck_shepherd  the_swollen  venom_spider  voiceless_chief
+void_mammoth  walrus_brute  white_bear

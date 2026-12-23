@@ -11,6 +11,7 @@ Every set keeps "sway": each unkeyed bone drifts a little on its own phase, as b
 A foe with a set of its own (data/motions/foe_<key>.json, "base": "foe_<plan>") overrides any of these clips;
 rulers get their signature moves that way.
 """
+import late   # single figures corrected by hand win over the sets written here
 import json, os, copy
 from hero_motions import K, clip
 import foe_grips
@@ -358,6 +359,8 @@ def figure_files():
             d["dual"] = True
         if "slots" in x:
             d["slots"] = dict(SLOTS, **x["slots"])
+        if key in late.by_hand():
+            continue
         with open(os.path.join(OUT, f"foe_{key}.json"), "w") as f:
             json.dump(d, f, indent=1)
     print("figures with a set of their own on top of their grip:", len(extra))
@@ -375,7 +378,10 @@ def write_sets():
     shared = base()
     shared["idle_dd"] = sets["humanoid"]["idle_dd"]
     sets.update(foe_grips.sets(shared, scaled))
+    mended = late.by_hand()
     for name, d in sets.items():
+        if name in mended:   # corrected by hand since: by_hand.txt
+            continue
         d = copy.deepcopy(d)
         d["auto_dyn"] = True   # capes, hair, rags, skirts and hanging props found by name swing under gravity
         d["floor_props"] = True   # a staff or pole swung into the floor comes to rest on it
@@ -390,6 +396,7 @@ def write_sets():
     E = json.load(open(os.path.join(OUT, "..", "enemies.json")))
     rig_plan = lambda k: plan_of(json.load(open(os.path.join(OUT, "..", "rigs_li", k + ".json")))["bones"])
     assign["rigs"].update(foe_grips.assign(E, rig_plan))
+    assign["rigs"].update({"icewed_captain": "foe_grip_onehand", "recording_angel": "foe_grip_load"})   # chosen by hand
     with open(os.path.join(OUT, "foes.json"), "w") as fh:
         json.dump(assign, fh, indent=1)
     print("wrote foes.json")
@@ -398,5 +405,4 @@ def write_sets():
 if __name__ == "__main__":
     write_sets()
     figure_files()
-    import late   # single figures corrected by hand win over the sets written here
     late.run()
