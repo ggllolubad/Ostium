@@ -27,7 +27,7 @@ static float crater(v3 p, float &an) { float x = p.x - CX0, z = p.z - CZ0, r = l
 static float notch(v3 p, float &al) { float dx = p.x - CX0, dz = p.z - CZ0; al = dx * sinf(NA) + dz * cosf(NA); float pc = dx * cosf(NA) - dz * sinf(NA); return fmaxf(fabsf(pc) - 1.62f - .16f * p.y, 6.f - al); }
 static float wallTop(float an) { return 2.35f + .75f * ns(V(an * 2.7f, 3, 1)) + .55f * ns(V(an * 8.f, 3, 2)) + 1.1f * expf(-sq((an - .98f) / .16f)); }     // how high the chamber's own drystone still stands
 static Block dry(float u, float y, int sd) { Block b = ashlar(u, y, .185f, .46f, .95f, sd); return b; }
-static Tree RT; static const float CHX = .3f + 11.0f * .8305f, CHZ = 8.f + 11.0f * .5570f;                        // the side chamber's door, at angle .98
+static Tree RT; static const float CHX = .3f + 10.62f * .8305f, CHZ = 8.f + 10.62f * .5570f;                        // the side chamber's door, at angle .98
 static v3 toC(v3 p) { return rotY(p - V(CHX, 0, CHZ), -.80f); }
 static void setup() { RT = tree(V(6.9f, 5.0f, 17.9f), 3.2f, .20f, -.34f, 41); }
 static const float SB[][8] = {   // the ring of slabs: x, z, half width, half height, half depth, turn, lean, seed
