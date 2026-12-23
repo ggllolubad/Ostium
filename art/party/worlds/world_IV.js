@@ -1759,7 +1759,7 @@ module.exports = {
     { key: 'gas_lung_miner', name: 'Gas-Lung Miner', tier: 'human', w: 600, h: 820, flip: true, build: () => require('./gas_miner').heroes[0].build() },
     { key: 'brimstone_toad', name: 'Brimstone Toad', tier: 'small', w: 600, h: 820, flip: true, build: () => require('./brimstone_toad').heroes[0].build() },
     { key: 'fuse_imp', name: 'Fuse Imp', tier: 'small', w: 600, h: 820, flip: true, build: () => require('./fuse_imp').heroes[0].build() },
-    { key: 'pit_crawler', name: 'Pit Crawler', tier: 'large', w: 900, h: 1100, flip: true, build: pitCrawler },
+    { key: 'pit_crawler', name: 'Pit Crawler', tier: 'large', w: 900, h: 1100, flip: true, build: () => require('./pit_crawler').heroes[0].build() },
     { key: 'canary_priest', name: 'Canary Priest', tier: 'human', w: 600, h: 820, flip: true, build: () => require('./canary_priest').heroes[0].build() },
   ],
 };
