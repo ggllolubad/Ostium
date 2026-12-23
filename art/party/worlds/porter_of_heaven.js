@@ -23,10 +23,13 @@ function porter() {
 
   // ================= legs: gilt, thick, planted; sandals scorched to the foot
   const legg = (h, k, a, w, t, sfx, dirB) => { K.tube([h, k, lerp(k, a, 0.3)], [w * 0.62, w * 0.58, w * 0.42, w * 0.42, w * 0.4], t, ['thigh' + sfx, 'shin' + sfx], { folds: 0, weave: 0 });
-    const he = [a[0] - 24, GY - 1], b = [a[0] + 44, GY + 1], tt = [a[0] + 78, GY]; f.bone('shin' + sfx); Q.bareShin(f, k, a, he, b, tt, w * 0.82, t, ['shin' + sfx, 'foot' + sfx], { nail: t[1], after: at => { K.crack(at(0.2, 0.1), 1.5, 90, 5, { in: null, t, dep: 2 }); K.flake(at(0.5, -0.2), 11, 1.4, { in: null, t }); K.flake(at(0.74, 0.1), 7, 1.2, { in: null, t }); } });
+    const he = [a[0] - 24, GY - 1], b = [a[0] + 44, GY + 1], tt = [a[0] + 78, GY]; f.bone('shin' + sfx); Q.bareShin(f, k, a, he, b, tt, w * 0.82, t, ['shin' + sfx, 'foot' + sfx], { nail: t[1], after: (at, ft) => { K.crack(at(0.2, 0.1), 1.5, 90, 5, { in: null, t, dep: 2 }); K.flake(at(0.5, -0.2), 11, 1.4, { in: null, t }); 
+      // the straps lie on the skin and go round it: cut off at the leg's own edge
+      const L2 = t === GOLD ? LEA : dk(LEA, 0.3), st = (P, w2) => { f.line(P.map(p => add(p, [1, 3])), w2 + 3, INK, { op: 0.7 }); f.line(P, w2 + 2.6, INK); f.line(P, w2, L2[2]); f.line(P.map(p => add(p, [0.4, -w2 * 0.28])), w2 * 0.26, L2[0], { op: 0.8 }); f.line(P.map(p => add(p, [0, w2 * 0.3])), w2 * 0.24, L2[3]); };
+      st([at(0.6, -0.8), at(0.7, -0.1), at(0.63, 0.7)], 8); st([at(0.8, -0.7), at(0.89, 0), at(0.82, 0.7)], 8); st([at(0.63, 0.7), at(0.76, 0.02), at(0.8, -0.7)], 6);
+      st([ft(-0.06, 0.3), ft(0.16, 0.22), ft(0.36, 0.2), ft(0.5, 0.36)], 8); st([ft(0.52, -0.08), ft(0.58, 0.08), ft(0.7, 0.3)], 10); } });
     // the sandal: a thick sole, a strap over the toes, one round the heel, two crossed up the ankle
-    f.bone('foot' + sfx); plate([[he[0] - 5, GY - 5], [b[0], GY - 3], [tt[0] + 5, GY - 4], [tt[0] + 6, GY + 6], [he[0] - 6, GY + 6]], LEA, { max: 4, soft: false }); const st = (P, w2) => { K.f.line(P, w2 + 2.8, INK); f.line(P, w2, t === GOLD ? LEA[2] : LEA[3]); f.line(P.map(p => add(p, [0.6, -w2 * 0.26])), w2 * 0.24, LEA[0], { op: 0.8 }); };
-    st([[b[0] - 6, GY - 1], [b[0] + 2, GY - 21], [b[0] + 18, GY - 16], [b[0] + 24, GY - 1]], 9); st([[he[0] - 2, GY - 12], [a[0] - 6, a[1] + 18], [a[0] + 30, GY - 24], [b[0] - 12, GY - 3]], 8); f.bone('shin' + sfx); st([[a[0] - w * 0.27, a[1] - 14], [a[0], a[1] - 6], [a[0] + w * 0.24, a[1] - 16]], 8); st([[a[0] - w * 0.29, a[1] - 36], [a[0], a[1] - 27], [a[0] + w * 0.27, a[1] - 38]], 7.6); };
+    f.bone('foot' + sfx); plate([[he[0] - 5, GY - 5], [b[0], GY - 3], [tt[0] + 5, GY - 4], [tt[0] + 6, GY + 6], [he[0] - 6, GY + 6]], LEA, { max: 4, soft: false }); };
   legg(HF_, KF, AF, 74, GOLDF, '_f'); legg(HN, KN, AN, 80, GOLD, '_n');
 
   // ================= the warden's tabard under the mail: black, split at the side, the key worked on its front
