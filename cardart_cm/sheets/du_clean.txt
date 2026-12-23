@@ -16,6 +16,7 @@ du_blade_wheel
 du_closing_whirl
 du_sweep
 du_close_the_measure
+du_hundred_touches
 du_killing_thrust
 du_encore
 du_the_crowd_watches
@@ -45,6 +46,10 @@ du_carry_out_the_sentence
 du_found_wanting
 du_heavy_sentence
 du_make_an_example
+du_measure_the_neck
+du_mercy_stroke
 du_misericorde
+du_next_in_line
 du_second_stroke
-du_sidestep
+du_square_tip
+du_untouchable

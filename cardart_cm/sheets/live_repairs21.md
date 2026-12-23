@@ -1,0 +1,3 @@
+# Live cards, SERIOUS and RESTAGE from the audit. Rules as live_repairs.md.
+pv_cranked_tight | (Cranked Tight) RESTAGE - no place - A riveted drum with a crank on a line: reads as a fishing reel; no bow, no hands. Would work: him braced against a wall, bow upright, both hands on the crank, string at the last notch. Restage with Windlass and Windlass Turn, each different.
+pv_under_oath | (Under Oath) SERIOUS (see imagery) - The arm that presses the foe's hand is broken: the sleeve fades out over the book, and a scrap of glove and cuff lies on the foe's hand, turned another way. One arm, shoulder to fist. - Foe's hand is twice the size of its other one, fingers like bars. Same hand as elsewhere. - Flames are separate spikes. Join them at the page.

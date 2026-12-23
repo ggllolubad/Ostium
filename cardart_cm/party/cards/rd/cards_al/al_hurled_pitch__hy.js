@@ -17,6 +17,8 @@ module.exports = () => {
   const C = hy.card('al_hurled_pitch', { land: [830, 300] });
   C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   P.inkDefs(C);
+  // the caulkers' quay by night, a hull on the hard, their pitch kettle on its fire beside him: that is where the ladleful came from
+  M.lay(C, () => require('../parts_bm5').tarQuay(C, { kx: 520 }), { flip: false, wash: ['#0a1020', 0.6], pool: [560, 440, 330, '#ff9a48', 0.34], dim: 0.55 });
   const floorY = 598, _ = 0;
   const F = hy.foe(C, 'recoil', { at: [900, 612], h: 462, nearHand: 'fist', far: [[122, -320], [96, -226]] });
   const fr = F.outline.slice(0, 5).slice().sort((p, q) => p[1] - q[1]), frontAt = y => { for (let i = 0; i < fr.length - 1; i++) if (y >= fr[i][1] && y <= fr[i + 1][1]) return fr[i][0] + (fr[i + 1][0] - fr[i][0]) * (y - fr[i][1]) / (fr[i + 1][1] - fr[i][1]); return y < fr[0][1] ? fr[0][0] : fr[fr.length - 1][0]; };
@@ -55,10 +57,9 @@ module.exports = () => {
   const PIT = Object.assign({}, A.TAR, { core: '#f6d8a8', foam: '#5a3a22' });
   // 2026-12-22: ropes and drops: one heavy rope from the lip into the splat, thick and thin along its way, a second that parts from it and lags above, two short ones torn off below, and drops between
   const T = require('../parts_tu'), along = (t0, t1, off, n = 8) => Array.from({ length: n + 1 }, (_, i) => { const t = t0 + (t1 - t0) * i / n, q = arcP(t), e = i / n; return [q[0] + Math.sin(i * 1.7 + off) * 3, q[1] + off * Math.sin(Math.PI * Math.min(1, e * 0.9)) + Math.sin(i * 2.1 + off) * 3]; }), main = along(0, 1, 0, 12); main[12] = [strike[0] + SR * 0.1, strike[1] + 4];
-  // one heavy throw of it: narrow over the lip, swelling to an uneven slab, then torn: lumps of unlike size going on ahead of it, the last already on the foe
-  A3.wetMass(C, [A.ribD(along(0, 0.68, 0, 10), [7, 13, 21, 32, 29, 36, 27, 15, 4], 60, 0.05, 3), A.ribD(along(0.2, 0.56, -20, 8), [6, 15, 19, 12, 4], 40, 0.05, 7), A.ribD(along(0.3, 0.52, 26, 6), [5, 16, 13, 4], 40, 0.05, 5), A.ribD(along(0.74, 0.85, -6, 5), [6, 19, 21, 13, 5], 40, 0.05, 9), A.ribD(along(0.6, 0.69, 50, 4), [4, 12, 10, 4], 30, 0.05, 4), A.ribD(along(0.91, 1, 2, 4), [9, 19, 26, 30], 30, 0.05, 6)], { body: '#20150e', low: '#0d0806', lite: '#e09a50', deep: '#040201', tear: 2, r: 9, gloss: 1.1, seed: 6 });
-  // the fire's light along its wet back, broken where it folds
-  { const e = (t0, t1, k, w0, c, op) => C.raw(`<path d="${smooth(along(t0, t1, 0, 6).map(q => [q[0] + 3, q[1] - k]), false)}" stroke="${c}" stroke-width="${w0}" fill="none" stroke-linecap="round" opacity="${op}"/>`); e(0.1, 0.27, 9, 6, '#e08a3c', 0.6); e(0.33, 0.5, 19, 8, '#e08a3c', 0.55); e(0.12, 0.24, 11, 2.4, '#fff0cc', 0.9); e(0.36, 0.45, 22, 2.8, '#fff0cc', 0.9); e(0.5, 0.53, 18, 2.4, '#fff0cc', 0.8); e(0.77, 0.81, 10, 2.4, '#fff0cc', 0.85); }
+  // one ragged sheet of it off the lip, widening, its lower edge hanging in unlike rags; it tears, and gobs go on ahead to the foe
+  { const PT = { body: '#1d130c', lite: '#c88844', deep: '#040201' }, h = head; A.flung(C, [[lip[0] - 4, lip[1] - 9], [lip[0] + 70, lip[1] - 58], [lip[0] + 160, lip[1] - 44], [lip[0] + 224, lip[1] + 40]], [[lip[0] - 2, lip[1] + 8], [lip[0] + 62, lip[1] + 10], [lip[0] + 118, lip[1] + 46], [lip[0] + 150, lip[1] + 122]], Object.assign({ seed: 8, rag: true, m: 17, tear: 13, len: 58, drops: 40, dmax: 8, streaks: 4, slits: 3, op: 1, ew: 3.4 }, PT));
+    A3.wetMass(C, [A.ribD([[h[0] - 78, h[1] - 88], [h[0] - 52, h[1] - 62], [h[0] - 34, h[1] - 34]], [8, 21, 9], 30, 0.08, 4), A.ribD([[h[0] - 112, h[1] - 38], [h[0] - 92, h[1] - 18], [h[0] - 80, h[1] + 2]], [4, 13, 5], 30, 0.08, 6), A.ribD([[h[0] - 22, h[1] - 84], [h[0] - 6, h[1] - 58]], [7, 12], 30, 0.08, 8), A.ribD([[h[0] - 30, h[1] - 14], [h[0], h[1]], [h[0] + 26, h[1] + 8]], [10, 22, 28], 30, 0.06, 9)], { body: PT.body, low: '#0c0705', lite: '#e09a50', deep: PT.deep, tear: 3, r: 7, gloss: 1.1, seed: 5 }); }
   T.pitchDrops(C, [[0.36, -66, 6], [0.5, -84, 8], [0.62, -70, 5], [0.7, -50, 9], [0.8, -40, 6], [0.46, 86, 7], [0.58, 112, 9], [0.7, 96, 6], [0.78, 60, 10], [0.86, 84, 7], [0.94, 50, 6], [0.92, -34, 5]].map(([t, dy, rr]) => { const q = arcP(t), q2 = arcP(t + 0.03); return [q[0], q[1] + dy, rr, Math.atan2(q2[1] - q[1] + 6, q2[0] - q[0])]; }));
   // it burns as it flies: an orange glow along its upper edge (it is alight), one flame streaming back off its crown
   const Pp = CK.catmull(main, 6), NN = CK.normals(Pp), ii = Math.round(Pp.length * 0.55), q0 = Pp[ii], up = NN[ii][1] < 0 ? NN[ii] : [-NN[ii][0], -NN[ii][1]];

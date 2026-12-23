@@ -13,7 +13,7 @@ module.exports = () => {
   F(1046, 560, 0.8, -1, { seed: 15 }, (M, q) => { M.sword(q(-14, -262), q(-68, -216), q(-62, -308), -88, 134, 10); M.arm(q(34, -256), q(74, -186), q(8, -202), 'fist'); });
   const R = W.him(C, { torso: 3, head: 4 }, { at: [398, 730], scale: 1.66 }, { n: { to: [692, 214], len: 1.5, bend: 1 }, f: { to: [742, 520], len: 1.5, bend: 1, grip: 60, maxBend: 90 } });
   Q4.unlit(() => R.farArm()); R.draw({ far: false, near: false }); Q4.unlit(() => R.top('n', ['upper', 'fore', 'hand']));
-  const a = R.el_n, b = R.wr_n, T = Q4.cordWind(C, a, b, 45, 5, { w: 14, t0: 0.24, t1: 0.84 });
+  const a = R.el_n, b = R.wr_n, T = Q4.cordWind(C, a, b, 40, 5, { w: 14, t0: 0.24, t1: 0.84 });
   // the tail: off the lowest turn, taut to the other fist, its end hanging out below
   const e = T[0].q[4], g = R.wr_f; U.ropeLine(C, [e, [(e[0] + g[0]) / 2, (e[1] + g[1]) / 2 + 5], g], 13); U.ropeLine(C, [g, [g[0] + 10, g[1] + 34], [g[0] + 4, g[1] + 84]], 13); Q4.unlit(() => R.top('f', ['hand']));
   for (const t of [0.36, 0.7]) { const p = [e[0] + (g[0] - e[0]) * t, e[1] + (g[1] - e[1]) * t + 4]; W.ironSpike(C, p, -50, 24, 5.4); W.ironSpike(C, p, 130, 24, 5.4); X.line(C, [[p[0] - 8, p[1] - 6], [p[0] + 8, p[1] + 6]], 19, '#22170c'); X.line(C, [[p[0] - 7, p[1] - 6], [p[0] + 7, p[1] + 5]], 13, '#a8895c'); }

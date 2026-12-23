@@ -669,3 +669,4 @@ bm_feed_the_line arms 0 0 fists n 171,122 f 241,131 head 150,55,223,129 pelvis 1
 fl_salts B head 296,88,450,256
 fl_salts B head 296,88,450,256
 fl_salts B head 296,88,450,256
+fl_salts B head 296,88,450,256

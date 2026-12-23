@@ -6,6 +6,8 @@
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), M = require('../parts_al4'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_reagent', { land: [660, 260] }); P.inkDefs(C);
+  M.lay(C, () => M.dispensary(C), { wash: ['#0c0e0a', 0.3], pool: [660, 300, 300, '#f0c080', 0.3], dim: 0.6, soften: 1.4 });
+
   const RE = { body: '#d8662a', core: '#ffe2c0', shade: '#6a2408' }, o = { at: [336, 742], scale: 1.6 }, pose = { torso: 3, head: 10 };
   const S0 = M.man(C, pose, o, { f: { to: [600, 200] } }).f.S, fA = { to: [S0[0] + 197, S0[1] - 228], hand: 'pinch', front: true, turn: 72, w: 0.94, held: C2 => dropper(C2) }, pp = M.man(C, pose, o, { f: fA }).pinch('f'), X0 = pp[0], yb = pp[1] + 14, tip = [X0, yb + 176], my = tip[1] + 62;
   const R = M.man(C, pose, o, { n: { to: [X0 - 64, my + 92], hand: 'clasp', span: 2.3, shift: [9, 0], held: C2 => bottle(C2) }, f: fA });

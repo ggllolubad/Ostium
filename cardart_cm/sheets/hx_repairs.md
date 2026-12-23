@@ -26,3 +26,13 @@ blood_debt | far elbow clear of the pointing hand, or the far hand leaning on th
 bear_the_burden | the steps drawn through to her soles, no glow over their edges; far elbow and upper arm
 scar_tally | far upper arm; the grey pointed board behind the foe's hand plainly the gate's next picket, or gone
 let_it_run | lancet one unbroken handle through the fist; the raised hand open, palm down over her eyes, or on the bough (no fist at the brow); gall cracked bark in the tree's own colour, dark legs = sunken veins; the sap one uneven rope breaking into drops
+## J2 (after m27). Clean: Evil Eye, Salted Threshold, Pin the Poppet, Snuff Out; Black Crape and Graveyard Dirt clean but for her face (rig)
+spite | kicking calf bare and of normal width (now a brown tube); milk a low thin splash out of the pail's lip
+drain | the stream starts at the CHEST, thin uneven wisps with gaps (now a red rope or leash from neck to hands); the column behind the pipe moved aside
+rotting_word | breath a sickly yellow-green that widens from her mouth, clear of the living leaves; left branch shorter, off her brow
+blood_for_blood | far arm back for balance or both hands on the knife; the knife a point and a cutting edge
+nine_tailors | third foe's cleaver reads as a phone: turn it, show the edge, or another weapon; the hole in the glass filled with sand to the broken edge
+prophet_of_doom | a clear battlement with a tower and roofs beyond; her feet ON the block
+knock_at_the_door | the foe's two bent legs in clear boots; stray white strokes gone
+death_watch | candles on the rack behind her shoulder, no flames on her hair; the beetle on its own beam end in the near foreground, she smaller and farther back
+harbinger | lightning well clear of her head; the pale paired zigzags on the roofs (sig-rune risk) out: plain curling smoke

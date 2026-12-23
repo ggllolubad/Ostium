@@ -1,1 +1,0 @@
-du_bowl_passed_round | (director) the leeched forearm lies on the table like a cut-off arm: its open black sleeve end faces us and joins nothing. Run his own upper arm down from the shoulder into the rolled sleeve and on into this forearm: one arm, elbow on the table

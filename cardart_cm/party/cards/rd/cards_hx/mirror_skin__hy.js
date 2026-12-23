@@ -20,5 +20,6 @@ M.axe([164, 372], [214, 462], [222, 384], -52, 146, 62, 1, 132); M.arm([80, 384]
   R.top(['forearm_f']); R.top(['upperarm_n', 'forearm_n']);
   { const c = [754, 296], q = [[-32, -38], [30, -40], [33, 10], [22, 34], [2, 46], [-20, 36], [-32, 12]].map(([x, y]) => [c[0] + x, c[1] + y]); Z.plate(C, q, { seed: 14, lw: 5 }); } R.top(['hand_n']); R.top(['hand_f']);
   Z.glint(C, [492, 262], 48); Z.glint(C, [622, 130], 40, 20); Z.glint(C, [740, 284], 36, 8);
+  PV.flipCard(C);
   return C.svg();
 };

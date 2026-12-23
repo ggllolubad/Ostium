@@ -127,3 +127,10 @@ bear_the_burden	head 401,33,459,107 not wholly in the window
 bear_the_burden	anatomy: ankle_n turned -66 degrees from rest (allowed -50..50)
 bear_the_burden	head 401,33,459,107 not wholly in the window
 bear_the_burden	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)
+bear_the_burden	head 401,33,459,107 not wholly in the window
+bear_the_burden	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)
+doubled_image	anatomy: shoulder_f at -161 degrees (allowed -118..190)
+the_open_door	anatomy: shoulder_n at -88 degrees (allowed -75..190)
+burn_the_poppet	tilt 0 outside attack 2..8, clamped
+the_open_door	anatomy: shoulder_n at -75 degrees (allowed -75..190)
+burn_the_poppet	tilt 0 outside attack 2..8, clamped

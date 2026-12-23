@@ -11,12 +11,16 @@ const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_
 module.exports = () => {
   const C = hy.card('fl_focus', { land: [560, 220] });
   P.inkDefs(C);
+  // the wet meadow where it grows, early, before the mist is off it; more of the little white flowers in the grass by him
+  M4.lay(C, () => { require('../parts_bm7').waterMeadow(C, { seed: 9, sun: [860, 120] }); }, { wash: ['#20301c', 0.24], pool: [760, 190, 460, '#f8f0c0', 0.34], dim: 0.55 });
+  { const r2 = require('../parts_pv').rng11(7); for (let i = 0; i < 34; i++) { const x = 470 + r2() * 640, y = 430 + r2() * 176, k = 0.5 + (y - 430) / 176 * 0.9; C.raw(`<path d="M${f(x)},${f(y)}q${f(2 * k)},${f(-12 * k)} ${f(-1 * k)},${f(-24 * k)}" stroke="#3e5a26" stroke-width="${f(2.6 * k)}" fill="none"/>`); for (const [dx, dy] of [[0, -26], [-7, -20], [7, -19]]) C.raw(`<ellipse cx="${f(x + dx * k)}" cy="${f(y + dy * k)}" rx="${f(5.4 * k)}" ry="${f(4.4 * k)}" fill="#f0ece2" stroke="#2a3018" stroke-width="1.6"/><circle cx="${f(x + dx * k)}" cy="${f(y + dy * k + 1)}" r="${f(1.5 * k)}" fill="#e0b428"/>`); } }
+
   const at = [430, 836], scale = 1.86, base = { head: -34, torso: -8 }, o = { at, scale, hide: ['flask'], hand: 'hand_f' };
   const R0 = A.hero(C, base, o), eye = R0.eye();
   // the vial tipped mouth down over the eye, its lip a thumb's length above it; the fist round its body
-  const va = -152, vk = 1.3, lip = [eye[0] + 12, eye[1] - 50], vr = va * Math.PI / 180, V = q => [lip[0] + (q[0] * Math.cos(vr) - q[1] * Math.sin(vr)) * vk, lip[1] + (q[0] * Math.sin(vr) + q[1] * Math.cos(vr)) * vk];
+  const va = -152, vk = 1.65, lip = [eye[0] + 12, eye[1] - 50], vr = va * Math.PI / 180, V = q => [lip[0] + (q[0] * Math.cos(vr) - q[1] * Math.sin(vr)) * vk, lip[1] + (q[0] * Math.sin(vr) + q[1] * Math.cos(vr)) * vk];
   const ff = [at[0] + 196, at[1] - 292], tl = va - 90;
-  const R = M4.man(C, base, { at, scale, rot: 2 }, { f: { to: V([0, 66]), grip: tl, maxBend: 70, front: true, top: true, held: C2 => vial(C2) }, n: { to: ff, grip: -70, maxBend: 70, held: C2 => sprig(C2) } });
+  const R = M4.man(C, base, { at, scale, rot: 2 }, { f: { to: V([0, 84]), grip: tl, maxBend: 70, front: true, top: true, held: C2 => vial(C2) }, n: { to: ff, grip: -70, maxBend: 70, held: C2 => sprig(C2) } });
   // the sprig of eyebright in the near fist, low: thin stems, small toothed leaves, white flowers veined purple, yellow throats
   const sprig = C => A.inImg(C, [0, 0], ff, -70, 1.15, C2 => {
     C2.raw(`<path d="M-34,-5L4,-3M-30,4L4,2M-36,0L4,0" stroke="#2c4418" stroke-width="3.4" fill="none" stroke-linecap="round"/>`);   // the cut ends below the fist
@@ -35,7 +39,7 @@ module.exports = () => {
   const vial = C => A.phial(C, lip, va, vk, { liq: '#a9cbbf', level: lip[1] - 30, fn: C2 => C2.raw(`<circle cx="${fl0[0]}" cy="${fl0[1]}" r="6" fill="#f4f0ea" stroke="#5a6a52" stroke-width="1.2"/><circle cx="${fl0[0]}" cy="${fl0[1]}" r="2" fill="#e8c030"/>`) });
   R.put();
   // the thread of wash from the lip into the eye, and where it spills from the eye's corner down his temple
-  const e = R.eye();
+  const e = R.P('head', [324, 218]);
   A.stream(C, [[lip[0] - 2, lip[1] + 1], [lip[0] - 5, lip[1] + 16], [e[0] + 2, e[1] - 12], [e[0], e[1] - 1]], 6.5, 4, { twists: 2, lw: 1.6 });
   A.run(C, [e[0] - 9, e[1] + 6], 54, 3.2, A.WATER);
   A.bead(C, [e[0] + 16, e[1] - 4], 2.4, [1, -0.5]); A.bead(C, [e[0] - 20, e[1] - 8], 1.9, [-1, -0.6]);

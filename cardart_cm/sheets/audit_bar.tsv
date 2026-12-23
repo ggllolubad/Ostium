@@ -532,3 +532,67 @@ or_painted_eye	SERIOUS	SERIOUS [old foe] - Her near arm is a loose capsule on he
 or_eclipse	FIX	FIX [pad, round stub] - Her far hand is in scraps, its thumb loose in the air. Draw one whole hand. - Left foe's cleaver touches its hood. Move it out.
 or_run_back_the_sand	FIX	FIX [pad, wrist stub] - The fist is beside the funnel. Hand round the cone. - The sand is beads (as Make Up the Hours). Fine dusty stream.
 or_rewind	FIX	FIX [pad, wrist stub] - The fist stands in the ring and touches nothing. Fingers closed round the ring. - White tufts on helmet and shoulder read as hair or grass. Frost as a thin lit crust, or remove. - Blood is a loose red bar. A thin run from the joint.
+pv_the_arbalest	FIX	FIX - The bow's lower limb is cut by the bottom edge, on the card that shows the bow itself. Raise or reduce it.
+pv_show_your_hand	FIX	FIX [trigger fist] (see imagery) - The kicking thigh is a square-ended slab in front of the coat, a bright gap between it and the hip. Join it under the coat.
+pv_searching_gaze	CLEAN	CLEAN
+pv_line_them_up	FIX	FIX [trigger fist] (see imagery) - The front foe's hand lies on the bow's lower limb, which vanishes behind it: seems to hold the bow. Clear gap between foe and bow. - The blood hangs from each collar like a red tie. Wounds lower on the chest, uneven runs.
+pv_steady_the_stock	FIX	FIX - no place - His body behind the arms is see-through scraps, and the head is out of frame. Draw him solid, face over the work. - Lacing on the red pad is four loose bars. One cord, over and under, its end in his fist.
+pv_through_and_through	CLEAN	CLEAN [trigger fist] (finish: let both eyes of the second foe show)
+pv_kill_shot	CLEAN	CLEAN
+pv_the_pricking	FIX	FIX (see imagery) - The foe's pushed-up sleeve is a row of loose angled plates at the elbow. Soft folds round the arm. - The right side of its hood and body is see-through. Fill solid. - His other fist lies on the table with no arm. Show the forearm.
+pv_accusing_shot	FIX	FIX [trigger fist] - The quarrel stops at the paper's edge, the hole lies beside it. Shaft through the hole. - Foe's near hand under the writ is a faint loose outline. Draw it or hide it.
+pv_ordeal_by_fire	FIX	FIX (see imagery) - The book floats above his hands. One palm under the spine. - Flames on hand and arm are separate spikes. Join them at the base.
+pv_cranked_tight	RESTAGE	RESTAGE - no place - A riveted drum with a crank on a line: reads as a fishing reel; no bow, no hands. Would work: him braced against a wall, bow upright, both hands on the crank, string at the last notch. Restage with Windlass and Windlass Turn, each different.
+pv_deep_draw	FIX	FIX - no place - The fist lies over string and stock and pulls nothing. Fingers hooked round the string, seen on both sides.
+pv_recant	FIX	FIX - Nobody holds the Bulwark's door: both fists are at his belt, the mace head stands up behind it alone. One arm behind the door, the mace in his other hand.
+pv_siege_quarrel	FIX	FIX (heavy) - no place - His bow is a scribble of glowing lines. Draw a whole crossbow. - A white double arc lies over his face. Remove. - Foe's hands on the shield are loose finger outlines, two sets tangled. One solid hand on the edge. - He stands in the air. Ground under him.
+pv_bolt_after_bolt	CLEAN	CLEAN [trigger fist]
+pv_cranequin_drill	FIX	FIX - no place - The crank has no handle and the fist closes beside its end. Wooden grip through the fist. - The front fist lies on the string. Under the stock, behind the string.
+pv_siege_engine	FIX	FIX (see imagery) - The foes are armless columns. Arms and weapons. - The hand on the cord is a yellow blur. Draw the glove round the cord.
+pv_patient_hunter	FIX	FIX - no place - Both hands are dark ovals on the stock with no forearms. Draw them. - A loose coat flap hangs over the crate, joined to nothing. Join it to the coat.
+pv_ordeal_by_water	FIX	FIX - The quill stands above the fist, not in it. Between finger and thumb, point on the page. - The foe's axe is cut by the left edge. Move it in.
+pv_writ_of_accusation	CLEAN	CLEAN
+pv_under_oath	SERIOUS	SERIOUS (see imagery) - The arm that presses the foe's hand is broken: the sleeve fades out over the book, and a scrap of glove and cuff lies on the foe's hand, turned another way. One arm, shoulder to fist. - Foe's hand is twice the size of its other one, fingers like bars. Same hand as elsewhere. - Flames are separate spikes. Join them at the page.
+pv_incendiary_quarrel	FIX	FIX [trigger fist] - The hole in the near foe is loose zigzag scraps of line. One ragged hole, glowing edge, closed all round. - The rear foe's robe is see-through brown. Fill solid.
+pv_cleansing_rain	FIX	FIX - The Vessel's hand on the chest has no arm, and the lower body is an armless column. Draw the forearm; robe with folds and feet. - The fire is flat orange pieces with hard corners. Real tongues. - The Pursuivant's fist shows inside the bottle's neck (shared fault). Fingers round the outside.
+pv_kindling_line	FIX	FIX (heavy) - no place - The Pursuivant is a tiny blurred scrap with a yellow slab beside him, no bow to be seen. Larger, with a clear crossbow. - The fire reads as a strip of torn paper. Flame tongues rising from a line of straw. - Foes fade out below the waist; the second has no eyes behind its arm. Solid to the fire, one eye clear.
+pv_witness_against_it	CLEAN	CLEAN [trigger fist] (see imagery)
+pv_brand	CLEAN	CLEAN (finish: the outlined drop of fire on the rod's end looks like a match; let the iron's head show)
+pv_burning_quarrel	FIX	FIX - no place - The near foe's hood is a helmet with a hooked tip and one eye. The stock hood in three-quarter view. - Both foes are see-through orange on the fire's side. Fill solid, warm rim.
+pv_prickers_needle	FIX	FIX (heavy) - no place (see imagery) - The foe's raised arm covers its face and hood: one eye on a lump. Arm to the side. - Its other forearm ends in a square cut with the hand stuck on behind. Taper to a wrist. - The holding fist lies on the arm. Fingers round it.
+pv_sprinkle_the_line	FIX	FIX [round stub] - Small orange zigzags on the foes' shoulders cannot be explained. Wisps of steam where drops land, or nothing.
+pv_pursuivants_writ	CLEAN	CLEAN
+pv_heretics_stake	CLEAN	CLEAN (finish: the small flames on the logs stand apart like candle flames; join them)
+pv_auto_da_fe	FIX	FIX [round stub] (see imagery) - The right foe is cut by the edge, sword and fist half gone. Move it wholly in.
+pv_book_of_names	CLEAN	CLEAN
+pv_no_sanctuary	CLEAN	CLEAN
+pv_silence_the_caster	CLEAN	CLEAN [round stub] (see imagery)
+pv_wet_the_kindling	FIX	FIX - The water is a smooth sheet with a hem: reads as cloth or a jellyfish. Torn edge, foam, holes, broken drops.
+pv_stripped_bare	CLEAN	CLEAN
+pv_pitch_soaked_bolt	FIX	FIX - no place - Foe's fist stands beside the shield's rim, and it has one arm. Arm through the strap behind the shield, the other hand shown. - Nothing says pitch: a dark shaft with bubbles. Thick black strings hanging from shaft and shield, burning.
+pv_scald_the_line	FIX	FIX (see imagery) - The robes' whole hems show on top of the water: they hover. End them at the waterline. - The second foe's hand lies on the third's hood. Space them.
+pv_iron_collar	CLEAN	CLEAN [loose hand]
+pv_execution_bolt	FIX	FIX [trigger fist] - The white X hangs half off the body, over the gap under the arm. Put it on the middle of the chest, on the robe.
+pv_standing_accusation	CLEAN	CLEAN
+pv_ash_on_the_wind	FIX	FIX - no place - The second foe's arm hides an eye; the third and fourth foes' hoods touch. Arm to the side, a gap between them.
+pv_pyre_watch	FIX	FIX - no place - His chest is see-through on the fire's side. Fill solid, warm light on top. - The foes are pairs of eyes in dark ovals. Hoods with a rim, solid.
+pv_cleansing_flame	FIX	FIX [board] (see imagery) - The robes on the rail have no sleeves or hangers: read as surfboards. Vestments with sleeves, hung on pegs. - His fist lies on the dish's ring. Finger through it.
+pv_torch_the_rafters	FIX	FIX - The torch hangs in the air over his shoulder and the hand that threw it is a fist. Open hand, torch turning on a clear path to the roof. - The burning lines on the beams read as orange worms. Cracks along the grain.
+pv_silvered_bodkin	CLEAN	CLEAN
+pv_ashfall	FIX	FIX (see imagery) - The foes are armless columns with bald round heads. Stock foes, hoods and arms, beating at embers. - The hole in the roof reads as a grill. Charred edge, broken rafters, sky or room dark behind.
+pv_fire_lance_bolt	FIX	FIX - Flames on the house and by the rear foe's hood are rows of separate drops in the air. Join them, seated on roof and cloth. - The rear foe is cut by the left edge. Move it in.
+pv_the_long_hunt	FIX	FIX - The dead foe reads as a caterpillar or a dog: three lumps, two pale scraps for hands. Stock lying foe with hood, arm and hem, larger.
+pv_called_shot	FIX	FIX (heavy) - no place - He stands half in the glass: legs and quiver stick out through its wall. Wholly behind it, or wholly inside. - The bow's front falls apart into scraps at the sand. Draw it whole.
+pv_smoke_the_witch	FIX	FIX - no place (see imagery) - Foe's robe and arm are see-through red-brown. Fill solid. - The cords on the green wood are stiff bars with round ends, and the bundle hovers over the coals. Curve them round, set the wood in the fire.
+pv_lined_up	FIX	FIX - The hand lies beside the stock, touching nothing. Round the stock, a finger on the lever. - The rear foe's crossbow and the next foe's hood make one tangle. Space them.
+pv_hissing_quarrel	FIX	FIX - no place - The rear foe is outline only. Fill solid.
+pv_pyre_of_the_damned	FIX	FIX (heavy) - no place [round stub] (see imagery) - His bow is a yellow scrap, he himself small. Larger, with a whole crossbow. - The second foe's forearm is a loose boot shape on its chest. Seat it at the shoulder.
+pv_trial_by_water	FIX	FIX - no place beyond the bank: rays where the far shore should be (see imagery)
+pv_hunters_patience	FIX	FIX [helmet hood] - The right side of the foe's robe is see-through orange. Fill solid, warm rim.
+pv_blessed_font	FIX	FIX - no place - Its foot ends in a ragged line in the air. Stand it on a floor.
+pv_witchs_bridle	FIX	FIX - The foes' weapon arms are see-through behind the wards, blades sticking out over the hoods. Solid arms, weapons clear. - Flames on the robes are separate drops. Join them.
+pv_burn_the_book	FIX	FIX - no place - The book hangs in the air. Lay it on a stone or a hearth. - Green tips on the flames look like a colour fault. Orange throughout, or clearly green fire.
+pv_spark_rod	FIX	FIX - no place - The small foe's lower hand and arm are outline only. Fill solid.
+pv_reliquary_bolt	FIX	FIX - no place (nothing else wrong)
+pv_dipped_quarrel	FIX	FIX - no place [elbow] - The Alchemist's fist lies over the flask's neck, the shaft running through it. Fingers round the outside of the neck, shaft inside the glass.
+pv_fouled_bolt	FIX	FIX - no place - Lashing and tangle are straight bars with closed round ends. One cord, curved round, over and under, ends frayed.

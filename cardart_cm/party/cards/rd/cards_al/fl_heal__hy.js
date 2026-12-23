@@ -10,6 +10,9 @@ const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_
 module.exports = () => {
   const C = hy.card('fl_heal', { land: [560, 220] });
   P.inkDefs(C);
+  // at the head of a vineyard toward evening, the grapes it came from down both sides
+  M4.lay(C, () => require('../parts_bm6').vineyard(C, { seed: 8 }), { flip: true, wash: ['#3a1c14', 0.3], pool: [560, 200, 420, '#ffd890', 0.3], dim: 0.55 });
+
   const at = [330, 640], scale = 1.16, base = { head: -26, torso: -4 }, o = { at, scale, hide: ['flask'], hand: 'hand_f' };
   const R0 = A.hero(C, base, o), mouth = R0.mouth();
   const fist = [mouth[0] + 176, mouth[1] - 104], R = M4.man(C, base, { at, scale, rot: 2 }, { f: { to: fist, grip: 165, front: true, maxBend: 70, held: C2 => skin(C2) }, n: {} });

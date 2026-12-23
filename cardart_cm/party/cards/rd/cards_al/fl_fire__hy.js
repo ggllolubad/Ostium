@@ -13,13 +13,16 @@
 // Layers: backdrop -> a warm glow behind -> the foe -> the oil on the hood (clipped) -> the flames on the spill -> the
 // hood's dark again under the flames' roots -> the runs -> the foe's eyes -> shards behind -> the broken flask -> the
 // oil still pouring out of its break -> shards in front -> falling burning drops.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), PVs = require('../parts_pv'), { hy, poly, smooth, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), PVs = require('../parts_pv'), M4 = require('../parts_al4'), { hy, poly, smooth, INK } = K;
 const OIL = { body: '#e0781c', core: '#fff0b0', shade: '#7a2a06', foam: '#ffd27a' };
 const g = v => (+v).toFixed(2);
 module.exports = () => {
   const C = hy.card('fl_fire', { land: [600, 210] });
   C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   P.inkDefs(C);
+  // a lane of lit windows by night, far behind it
+  M4.lay(C, () => require('../parts_bm3').washAlley(C, { seed: 8 }), { flip: true, wash: ['#0c0e1a', 0.5], pool: [610, 200, 380, '#ff9a48', 0.42], dim: 0.55, soften: 1.6 });
+
   C.raw(`<circle cx="620" cy="230" r="300" fill="${C.rad('rgba(255,150,60,0.3)', 'rgba(0,0,0,0)', 0.5, 0.5, 0.5)}"/>`);
   // its arm first, so that the hood and shoulder stand before it: a whole raised hand, warding
   PVs.sleeve(C, [600, 640], [452, 640], [392, 486], 1.6, { col: '#110c0a', rim: '#d8b480', op: 0.9, hand: 'open', lw: 3 });
@@ -43,7 +46,7 @@ module.exports = () => {
   else A.onFoe(C, F, () => C.raw(`<path d="${smooth([...lo.map(q => [q[0], q[1] + 2]), [lo[lo.length - 1][0] - 80, lo[lo.length - 1][1] + 400], [lo[0][0] + 120, lo[0][1] + 400]], true, 0.5)}" fill="${Dc}"/>`));
   C.raw(`<path d="${smooth(lo, false, 0.5)}" fill="none" stroke="#2a0a02" stroke-width="3" opacity="0.9"/><path d="${smooth(lo.map(q => [q[0], q[1] - 6]), false, 0.5)}" fill="none" stroke="#ffd890" stroke-width="2.4" opacity="0.6"/>`);
   // the hood stands before the shoulder: its opening closed at the bottom, a fold of cloth under it
-  { const q = [[549, 440], [556, 474], [574, 500], [602, 512], [632, 504], [654, 478], [663, 446]], d = smooth(q, false, 0.8); C.raw(`<path d="${d}L663,430L549,430Z" fill="#080504"/><path d="${smooth([[549, 440], [553, 480], [570, 514], [602, 530], [640, 520], [668, 488], [672, 446], [663, 446], [654, 478], [632, 504], [602, 512], [574, 500], [556, 474]], true, 0.6)}" fill="#17110e"/><path d="${d}" fill="none" stroke="#d8b480" stroke-width="3" opacity="0.85"/><path d="${smooth([[551, 470], [568, 514], [602, 531], [642, 521], [674, 486]], false, 0.8)}" fill="none" stroke="#d8b480" stroke-width="2.6" opacity="0.6"/>`); }
+  { const q = [[548, 426], [556, 474], [574, 500], [602, 512], [632, 504], [655, 478], [664, 426]], d = smooth(q, false, 0.8); C.raw(`<path d="${d}L664,426L548,426Z" fill="#080504"/><path d="${smooth([[549, 446], [553, 480], [570, 514], [602, 530], [640, 520], [668, 488], [672, 446], [663, 446], [654, 478], [632, 504], [602, 512], [574, 500], [556, 474]], true, 0.6)}" fill="#17110e"/><path d="${d}" fill="none" stroke="#d8b480" stroke-width="3" opacity="0.85"/><path d="${smooth([[551, 470], [568, 514], [602, 531], [642, 521], [674, 486]], false, 0.8)}" fill="none" stroke="#d8b480" stroke-width="2.6" opacity="0.6"/>`); }
   // runs of the oil down the front of the hood from the spill's lower edge, each ending in a bead
   for (const [i, len, w] of [[lo.length - 2, 58, 6.5], [lo.length - 5, 70, 5.5], [Math.floor(lo.length / 2) - 1, 46, 5]]) if (lo[i]) A.run(C, [lo[i][0], lo[i][1] - 2], len, w, OIL);
   A.foeEyes(C, F);
