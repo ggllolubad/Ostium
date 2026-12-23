@@ -1,0 +1,13 @@
+'use strict';
+// Headsman's Block (2026-12-22, second staging). A scaffold over the roofs at first light. Near us, big, the block with the axe in it -> beyond it the duelist walks forward behind a level sword -> the foe gives way before the point, step by step,
+// arms out for balance, and has just looked round over its shoulder and seen what it is backing into. Nobody touches anybody. Anchor: the block. Layers: town, rail, boards -> him, sword -> foe -> axe, block.
+const K = require('../r2kit'), F8 = require('../parts_fix8'), F5 = require('../parts_fix5'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), U = require('../parts_du2'), X = require('../parts_x1'), F6 = require('../parts_fix6'), D9 = require('../parts_du9'), B4 = require('../parts_bm4'), { hy } = K;
+module.exports = () => {
+  const C = hy.card('du_drag_to_the_block', { land: [560, 300] }), L = [620, 200], lit = '#ffdcb4', g = [836, 296]; { const n = C.body.length; D9.scaffoldClear(C); const at = q => C.body.findIndex((t, i) => i >= n && t.includes(q)), a = at('M560,500'), b = at('M130,500'), c = at('M700,500'), d = at('M1000,500'); C.body.splice(c, d - c); C.body.splice(a, b - a); }   // the two tents behind the sword are gone
+  const o = { at: [964, 336], scale: 0.94, mirror: true, hide: ['rapier', 'dagger'] }; U.feetShadow(C, [868, 1050], 594); const R = U.fit(C, 'duelist', { torso: 10, head: 2, cape: 16, sash: 8 }, o, { n: g, f: [1010, 330], feet: { n: [872, 566], f: [1050, 558] } }); F6.him(C, R, { dx: 6, dy: 3, rim: '#ffdcb4' }); F6.rapierIn(C, R, g, 175, 232, { k: 1.1, kh: 0.98 });
+  const M = Y.foe(C, [[560, 572], [552, 470], [534, 368], [504, 276], [474, 222]], 0.84, -1, { head: 12, L, lit, eyes: 'wide', seed: 5, glow: 0.14, rimW: 4 });
+  F6.noGlow(C, () => M.cleaver([466, 312], [392, 356], [346, 292], -104, -1, 1.0)); M.arm([544, 326], [606, 432], [672, 412], 'open', true);
+  // the block, near us, with the axe standing in it
+  F6.oakBlock(C, [226, 462], 176, 170, { e: 0.25 }); { const ax = W.battleAxe(C, [124, 196], [246, 396], { sd: 1, W: 78, lit: '#fff4e4' }); B4.inside(C, 'M58,462A168,38 0 1 0 394,462A168,38 0 1 0 58,462Z', () => F6.edgeIn(C, ax.P(0.62, 0.98), ax.P(-0.52, 0.96), ax.P(0.05, 1.08), 16, 22)); }
+  return C.svg();
+};

@@ -3,7 +3,7 @@
 // slings the lot -> a broad sheet of brine with a torn edge slaps the big foe full in the breast and breaks to spray that wets the two beside it.
 // Salt crusted white on the bucket's staves. (Water to the target and its neighbours.)
 // Drawn left to right; he is near us at the right, facing left. Layers: sea, sand -> the two neighbours -> big foe -> sheet -> him, bucket, fists.
-const K = require('../r2kit'), A = require('../parts_al'), M4 = require('../parts_al4'), A5 = require('../parts_al5'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), A = require('../parts_al'), M4 = require('../parts_al4'), A5 = require('../parts_al5'), PV = require('../parts_pv'), A3 = require('../parts_al3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_brine_splash', { land: [420, 240] }), L = [560, 60], lit = '#dceae4', r = PV.rng11(6);
   PV.shore(C, { seed: 14, sky: ['#33464e', '#a8bcb8'], sea: ['#4e7c84', '#1e3a40'] });
@@ -13,7 +13,7 @@ module.exports = () => {
   const hit = [330, 372];
   const bucketMouth = () => { const a = -98 / 57.2958; return (u, v) => { const x = 62 * u, y = -56 - 21 * v; return [bk[0] + x * Math.cos(a) - y * Math.sin(a), bk[1] + x * Math.sin(a) + y * Math.cos(a)]; }; };   // u along the mouth (-1 its lower lip), v toward its far side
   // him: feet planted wide, hips round, both arms flung after the bucket
-  const o = { at: [838, 404], scale: 0.98, fore: [1, 1.3], mirror: true, hide: ['apron'] }, bk = [640, 282], R = M4.man(C, { torso: 22, head: -4, thigh_f: -44, shin_f: 26, thigh_n: 26, shin_n: 14 }, o, { n: { to: [bk[0] + 48, bk[1] + 30], hand: 'clasp', span: 1.5, turn: 0 }, f: { to: [bk[0] + 18, bk[1] - 50], hand: 'clasp', span: 1.3, front: true, turn: 20 }, both: C2 => bucket(C2) });
+  const o = { at: [838, 404], scale: 0.98, fore: [1, 1.3], mirror: true, hide: ['apron'] }, bk = [640, 282], R = M4.man(C, { torso: 22, head: -4, thigh_f: -44, shin_f: 26, thigh_n: 26, shin_n: 14 }, o, { n: { to: [bk[0] + 48, bk[1] + 30], hand: 'clasp', span: 1.5, turn: 0 }, f: { to: [bk[0] + 26, bk[1] - 46], hand: 'clasp', span: 1.3, front: true }, chest: C2 => { if (!bk.done) bucket(C2); bk.done = 1; } });
   for (const q of ['foot_n', 'foot_f']) { const e = R.J(q); C.raw(`<ellipse cx="${f(e[0] - 10)}" cy="${f(Math.min(604, e[1] + 14))}" rx="58" ry="9" fill="#000" opacity="0.5" filter="url(#soft)"/>`); }
   const bucket = C => {
   C.g(`translate(${bk[0]},${bk[1]}) rotate(-98)`, C2 => { const v = A.lathe(C2, [0, 66], [[0, 42], [60, 52], [122, 62]], { e: 0.34, col: '#7a6448', dark: '#1e150c', lite: '#dcc8a0', lx: 1, top: 'open', inside: '#16262a', w: 4 }), rr = PV.rng11(3); for (const u of [-0.78, -0.5, -0.18, 0.16, 0.48, 0.78]) C2.raw(`<path d="M${v.at(2, u).map(f)}L${v.at(118, u).map(f)}" stroke="#1a0f06" stroke-width="2.6" opacity="0.7"/>`); for (const h of [20, 90]) C2.raw(`<path d="M${v.ring(h).map(p => p.map(f).join(',')).join('L')}" stroke="#14120f" stroke-width="15" fill="none"/><path d="M${v.ring(h).map(p => p.map(f).join(',')).join('L')}" stroke="#7a5c44" stroke-width="10" fill="none"/>`);
@@ -24,10 +24,11 @@ module.exports = () => {
   const WC = { body: '#7fb0bc', lite: '#f2fdfd', deep: '#204a58' }, fl = (a, b, sd, len = 40, ex = {}) => A.flung(C, a, b, Object.assign({ seed: sd, len, drops: 60, op: 0.9, streaks: 7, slits: 0, ew: 2.6 }, WC, ex));
   // it stands in the dark mouth, comes up over the lower lip and leaves from there
   const MO = bucketMouth(), mid = MO(0, 0.1), lowL = MO(-0.98, 0.1), up = MO(0.42, 0.35);
+  // the runs off the cloth: rooted under the sheet, each a thin crooked wet trail of its own length, a drop hanging off some
+  { const run = (x, y, l, w, d, sd) => A.ribD([[x, y], [x + d * 0.3, y + l * 0.3], [x - d * 0.2, y + l * 0.55], [x + d, y + l]], [w * 1.8, w, w * 0.55, w * 1.1, 0.8], 34, 0.22, sd); A3.wetMass(C, [run(262, 330, 66, 3.6, -5, 3), run(300, 330, 118, 4.4, 6, 5), run(322, 400, 78, 4, -6, 7), run(346, 420, 112, 5, 7, 9), run(368, 420, 62, 3.6, 4, 2)], { body: '#5c8a96', low: '#4a7884', lite: '#e8f8fa', deep: '#12282e', r: 3, gloss: 0.7, clear: 0.85 }); A.gobs(C, [[306, 466, 4, 1.57, 1.5], [355, 552, 4.6, 1.57, 1.5], [258, 412, 3.4, 1.57, 1.5], [373, 498, 3.4, 1.57, 1.4]], WC); }
   // it breaks on the breast: a torn fan back over the shoulder, a short one down, the rest running off the robe, which stays whole and dark behind it
   fl([[hit[0] + 70, hit[1] - 122], [340, 288], [284, 282], [220, 300]], [[hit[0] + 66, hit[1] - 40], [330, 356], [280, 336], [226, 344]], 12, 44); fl([[hit[0] + 40, hit[1] - 60], [346, 392], [316, 424]], [[hit[0] + 74, hit[1] - 34], [380, 414], [350, 462]], 15, 34);
   A.foamEdge(C, [[hit[0] + 62, hit[1] - 128], [hit[0] + 34, hit[1] - 90], [hit[0] + 28, hit[1] - 48], [hit[0] + 50, hit[1] - 14]], [3, 12, 15, 4], { seed: 6, n: 110, spread: 30 });
-  for (const [x, y, L2, w0] of [[300, 440, 110, 3.4], [326, 462, 76, 2.8], [264, 360, 96, 3], [350, 470, 90, 3.2], [286, 380, 60, 2.4]]) A.runTo(C, [[x, y], [x + 3, y + L2 * 0.5], [x + 1, y + L2]], 2.4, w0, { col: '#6e9ca6', rim: '#16333c', lite: '#e8f8fa', lw: 1.4, seed: x });
   A.gobs(C, [[190, 300, 9, 3.3, 1.5], [146, 330, 6, 3, 1.5], [230, 262, 6, 3.6, 1.4], [120, 396, 8, 2.6, 1.4], [450, 420, 7, 0.7, 1.4], [480, 460, 8, 0.8, 1.4], [520, 178, 5, -2.4, 1.4], [560, 176, 4, -2.0, 1.4], [420, 470, 5, 1.1, 1.4]], WC);
   R.put();
   // spray to either side, on to the neighbours

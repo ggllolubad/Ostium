@@ -7,7 +7,7 @@ module.exports = (course = 'fire') => {
   const C = hy.card('el_bright_margin', { land: [700, 440], course }), cl = M.CC[course][3], i0 = M.COURSES.indexOf(course), CS = [0, 1, 3, 4].map(k => M.COURSES[(i0 + k) % 6]);
   choirGallery(C);
   const base = { lit: cl, L: [640, 460], glow: 0.36, eyes: 'wide' }, FP = [944, 712], fk = 1.36, U = p => [(p[0] - FP[0]) / fk, (p[1] - FP[1]) / fk];
-  const F = foe7(C, null, [], { ...base, p: FP, k: fk, hd: 0.64, bend: [0, 0, 0, 8, 12], face: -1, head: 14, seed: 5, far: { sh: [56, -290], el: [112, -206], wr: [96, -120], hand: 'fist' } });
+  const F = foe7(C, null, [], { ...base, p: FP, k: fk, hd: 0.57, bend: [0, 0, 0, 8, 12], face: -1, head: 14, seed: 5, far: { sh: [56, -290], el: [112, -206], wr: [96, -120], hand: 'fist' } });
   const pg = 16, hk = 0.5, H0 = E4.handPoint(C, [0, 0], pg, hk, { course }), tip = [290, 486], wr1 = [tip[0] - H0.tip[0], tip[1] - H0.tip[1]];
   const m = him7(C, null, [], { torso: 10, head: -12 }, { p: [176, 780], k: 1.14, course, bag: false }, () => ({ n: { to: [wr1[0], wr1[1]], open: true, bend: 1, len: 1.05 }, f: { to: [372, 436], grip: 20, bend: 1, len: 1.2 } }));
   m.draw({ near: false }); m.eye();

@@ -1,46 +1,28 @@
 'use strict';
-// Blood Pact. Chain: the Hexweaver holds her bare forearm out over the bleeding bowl -> with her other fist she has
-// driven the iron pin up into the soft underside of that arm and drawn it along -> the cut lies open along the arm's
-// under edge and her blood runs down the pin, over the knuckles that hold it, and falls -> into the old dark blood in
-// the bowl, whose bandage lies unwound across the rim: the pact is paid in her own blood (Lose 1 HP; Hex; stress shed).
-// Anchor: her near forearm (measured from the rig: X.forearm). The pin's point is put ON the forearm's real under edge
-// (the far fist is solved to a pin's length below it and turned so the pin runs to that point); the cut and the runs
-// follow that edge and the pin; the bowl is placed FROM the drip point under the far fist: the middle of its traced
-// pool (trace/hx__bloodletting.json) lies straight below it.
-// Layers: ground shadow -> hero (far fist and pin behind the near arm) -> bowl -> cut -> runs -> falling drops.
-const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_hx'), { hy, f } = K;
+// Blood Pact (bloodletting; new picture HX2, 2026-12-22). The hollow under an old tree, the moon in the mist outside. A beast's black claw has broken off in her shoulder in the fight; she leans on the rim of her scrying basin -> the blood runs from that wound down her arm, over the hand that grips the stone, into the bowl -> it climbs the parchment that stands half in it -> two pale eyes look up out of the blood: the other side has come to sign.
+// She makes no wound and holds no blade. Anchor: her near hand on the rim. Layers: den -> her far arm, her -> basin -> eyes, contract -> bare arm, wound, blood.
+const K = require('../r2kit'), U = require('../parts_du2'), H = require('../parts_hx3'), J = require('../parts_hx4'), L6 = require('../parts_hx6'), E6 = require('../parts_el6'), Z = require('../parts_hxt'), PV = require('../parts_pv'), N = require('../parts_hxu'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('bloodletting', { land: [690, 330] }); P.inkDefs(C);
-  const sc = 1.45, o = { at: [352, 428], scale: sc, rot: 0, hide: ['poppet'] };
-  const base = { torso: 20, head: -8 };
-  const near = X.reach(base, o, 'n', [690, 246], { sh: [-120, 20], el: [-40, 80] });
-  const A = X.forearm(X.probe(near.pose, o), 'n'), tw = 0.5, W = A.bot(tw, 1);   // W: where the pin's point stands in the arm
-  // the far fist: a pin's length below W (the rig's pin runs 74 units from the fist to its point), then turned onto it
-  const pd = X.norm([0.16, -1]), Lp = 74 * sc - 30, far = X.reach(near.pose, o, 'f', [W[0] - pd[0] * Lp, W[1] - pd[1] * Lp], { sh: [110, 200], el: [-260, -150] });
-  const Rp = X.probe(far.pose, o), t0 = Rp.tip('pin'), h0 = X.fist(Rp, 'f');
-  const pose = Object.assign({}, far.pose, { hand_f: X.deg([W[0] - h0[0], W[1] - h0[1]]) - X.deg([t0[0] - h0[0], t0[1] - h0[1]]) });
-  const R0 = X.probe(pose, o), tip = R0.tip('pin'), hf = X.fist(R0, 'f'), dn = X.norm([hf[0] - tip[0], hf[1] - tip[1]]);
-  // the bowl, from the drip point: the underside of the far fist
-  const drip = [hf[0] + 2, hf[1] + 21 * sc];
-  const id = 'bloodletting', T = X.feats(id), pc0 = X.centroid(T.regions.pool), Pc = [drip[0] + 2, 514];
-  const bw = X.pinPlan(id, pc0, Pc, 0, 0.232);
-  P.ground(C, bw.pl.at[0], 190, bw.pl.at[1] + bw.pl.h * 0.42, 0.5);
-  X.draw(C, pose, o);
-  bw.put(C);
-  // the cut: along the arm's under edge, from where the pin went in to where it now stands
-  X.gash(C, [A.bot(tw - 0.3, 0.86), A.bot(tw - 0.14, 0.94), A.bot(tw + 0.02, 0.9)], 6.5 * sc);
-  // blood: down the pin from the wound, over the fist, off its underside; a second run straight off the arm
-  X.bloodRun(C, [[W[0], W[1] - 1], [W[0] + dn[0] * 16, W[1] + dn[1] * 16], [W[0] + dn[0] * 34, W[1] + dn[1] * 34]], 6.4, 4, { bead: true });
-  X.bloodRun(C, [[hf[0] + 6, hf[1] - 15 * sc], [hf[0] + 9, hf[1] - 2], [hf[0] + 4, hf[1] + 13 * sc], [drip[0], drip[1] + 4]], 6.5, 5.5);
-  const q0 = A.bot(tw - 0.24, 0.9); X.bloodRun(C, [q0, [q0[0] + 1, q0[1] + 12], [q0[0], q0[1] + 22]], 5, 3.6);
-  const pool = X.region(bw, 'poolE'), land = [drip[0], Pc[1] - 2], n = 2;
-  for (let k = 0; k < n; k++) P.bloodDrop(C, [drip[0] + (k % 2 ? 1.5 : -1.5), drip[1] + 34 + k * (land[1] - 22 - drip[1] - 34) / Math.max(1, n - 1)], 6.6 - k * 0.9);
-  P.bloodDrop(C, [q0[0], q0[1] + 78], 4.2);
-  // where the drops land in the pool: rings on the pool's own outline, fresh red in the old dark blood
-  const pe = X.centroid(pool), ring = k => pool.map(q => [land[0] + (q[0] - pe[0]) * k, land[1] + (q[1] - pe[1]) * k]);
-  C.raw(`<path d="${X.D(ring(0.26), true)}" fill="none" stroke="#a03428" stroke-width="2" opacity="0.7"/><path d="${X.D(ring(0.14), true)}" fill="none" stroke="#c8584a" stroke-width="1.6" opacity="0.8"/>`);
-  C.g(`translate(${f(land[0])},${f(land[1])}) scale(1,0.5)`, C2 => P.blood(C2, [0, 0], 12, { runs: 0, fleck: 0 }));
-  for (const [dx, dy, r] of [[-25, -14, 3], [23, -10, 2.2], [8, -22, 1.7]]) C.raw(`<circle cx="${f(land[0] + dx)}" cy="${f(land[1] + dy)}" r="${r}" fill="#7a0e08" stroke="#240302" stroke-width="0.9"/><circle cx="${f(land[0] + dx - r * 0.3)}" cy="${f(land[1] + dy - r * 0.3)}" r="${f(r * 0.3)}" fill="#f4d8d0" opacity="0.8"/>`);
-  if (process.env.HXDBG) console.warn('  HY bloodletting: ' + ['near', near.a, near.b, near.d.toFixed(1), 'far', far.a, far.b, far.d.toFixed(1), 'W', W.map(Math.round), 'tip', tip.map(Math.round), 'fist', hf.map(Math.round)].join(' '));
+  const C = hy.card('bloodletting', { land: [660, 420] }), lit = '#b8d0e0', sk = J.SK || '#b8967a'; N.rootDen(C);
+  const s = 1.62, o = { at: [226, 566], scale: s, hide: ['pin', 'poppet', 'upperarm_n', 'forearm_n', 'hand_n', 'upperarm_f', 'forearm_f', 'hand_f'] }, R = U.fit(C, 'hexweaver', { torso: 22, head: 6 }, o, {});
+  const cx = 676, cy = 446, W = 176, sh = R.J('upperarm_n'), el = [sh[0] + 62, sh[1] + 128], wr = [cx - 184, cy - 22], arm = Z.bareArm(C, R, s, sh, el, wr, { sleeve: 0.5 }), q = arm.at;
+  // far arm behind her: to the far side of the rim
+  const fw = [cx - 78, cy - 62]; L6.farArm(C, [sh[0] + 104, sh[1] + 10], [sh[0] + 158, sh[1] + 104], fw, 1.4, { over: 0.24 });
+  J.litClean(C, R, { dx: -6, dy: 4, rim: lit });
+  const b = N.stoneBasin(C, [cx, cy], W, 594);
+  N.eyesBelow(C, [cx - 24, cy + 18], 1.05);
+  { const id = 'ps' + C.id_(); C.def(`<clipPath id="${id}"><path d="M0,0H1120V${cy - 4}H0Z ${N.S(b.arc(0.8, 0, 350, 3), 1)}"/></clipPath>`); C.raw(`<g clip-path="url(#${id})">`); N.pactSheet(C, [[cx + 34, cy - 190], [cx + 150, cy - 176], [cx + 112, cy + 14], [cx + 12, cy + 4]]); C.raw('</g>'); }
+  J.plain(C, () => E6.hand6(C, fw, 28, 0.5, { sk, light: 0, side: 1, fg: { thumb: { d: -30, b: [20] }, index: { d: 0, b: [30, 24] }, middle: { d: 6, b: [30, 24] }, ring: { d: 12, b: [30, 22] }, little: { d: 20, b: [26, 20] } } }).draw());
+  J.litClean(C, { draw() { arm.put(); } }, { dx: -2, dy: 3, rim: lit });
+  let h; J.plain(C, () => { h = E6.hand6(C, wr, 14, 0.62, { sk, light: 0, side: 1, fg: { thumb: { d: -26, b: [14] }, index: { d: -2, b: [26, 26] }, middle: { d: 6, b: [28, 28] }, ring: { d: 14, b: [30, 28] }, little: { d: 24, b: [28, 26] } } }); h.draw(); });
+  // the wound: ragged, torn at the shoulder, the claw that made it broken off in it; its blood finds its own way down over the back of the hand and in
+  const w0 = q(0.34, -0.02); Z.soaked(C, w0, 34, 5); N.ragWound(C, w0, 64, 32, 15, 6); N.talon(C, [w0[0] - 2, w0[1] + 2], 196, 62);
+  N.unevenRun(C, [q(0.44, 0.24), q(0.58, 0.44), q(0.7, 0.3), q(0.84, 0.66), q(0.97, 0.84), q(1.08, 0.72)], [[0, 7], [0.3, 5], [0.7, 8.6], [1, 4]], 3);
+  N.unevenRun(C, [q(0.46, -0.3), q(0.6, -0.12), q(0.72, -0.34), q(0.88, -0.2), q(0.97, 0.12)], [[0, 5], [0.5, 3.4], [0.8, 5.4], [1, 2.4]], 5);
+  N.unevenRun(C, [q(1.05, 0.5), q(1.2, 0.36), q(1.4, 0.62), q(1.62, 0.3), q(1.84, 0.42), h.P(-4, 6), h.P(26, 14)], [[0, 3], [0.2, 7.4], [0.45, 3.4], [0.7, 6.4], [1, 5]], 7);
+  N.unevenRun(C, [h.P(18, 12), h.P(50, 2), h.P(84, 0), h.P(112, -8), h.P(140, -2), h.P(160, 12), h.tips[2]], [[0, 5], [0.4, 6.6], [1, 5]], 8);
+  N.unevenRun(C, [h.P(30, 14), h.P(62, 24), h.P(96, 20), h.P(124, 26), h.P(142, 42), h.tips[3]], [[0, 3], [0.5, 5], [1, 4]], 9);
+  { const b1 = q(1.0, 0.94); Z.trickle(C, [[b1[0], b1[1] - 3], [b1[0] + 1, b1[1] + 9], [b1[0] - 1, b1[1] + 22]], 6, 50, { bead: true }); H.bloodDrop(C, [b1[0], b1[1] + 52], 4); }
+  for (const i of [2, 3]) { const t = h.tips[i]; Z.trickle(C, [[t[0], t[1] - 4], [t[0] + 1, t[1] + 8], [t[0], t[1] + 17]], 5.4, 20 + i, { bead: true }); }
   return C.svg();
 };

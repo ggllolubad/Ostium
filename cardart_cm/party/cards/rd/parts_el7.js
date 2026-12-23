@@ -9,12 +9,12 @@ const fadeIn = (C, a, b, fn) => { const id = 'f7' + C.id_(); C.def(`<linearGradi
 const grad = (C, stops, x = 'x1="0" y1="0" x2="0" y2="1"') => { const id = 'g7' + C.id_(); C.def(`<linearGradient id="${id}" ${x}>${stops.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`); return `url(#${id})`; };
 // foe7: a foe 1.8 m tall standing at floor point (x, z) of a cam (or at card point p, k = height / 490), built to HIS proportions: hood no bigger than his head (HD), longer body. Poses in own units (490 tall, foot 0,0, up is negative):
 // spine rests at y 0, -110, -212, -300, -343 (hem, knee, hip, breast, neck); shoulder about (15, -290), arm 85 + 85. Returns X2.foe's api + p, k, q(x, y) and axe / sword / cleaver / arm in own units. axe sd: 1 | -1 = which side its edge is on
-const HD = 0.72;
-function foe7(C, c, [x, z] = [], { bend = [0, 0, 0, 0, 0], dy = [0, 0, 0, 0, 0], near, far, tall = 1.8, y = 0, k, p, before, hd = HD, w = [116, 107, 100, 90, 46], ...o } = {}) {
+const HD = 0.64;
+function foe7(C, c, [x, z] = [], { bend = [0, 0, 0, 0, 0], dy = [0, 0, 0, 0, 0], near, far, tall = 1.8, y = 0, k, p, before, hd = HD, w = [116, 107, 100, 90, 46].map(v => v * 0.72 / hd), ak = 1.1, ...o } = {}) {
   p = p || c.P(x, y, z); k = k || c.s(z) * tall / 490;
   const q = (a, b) => [p[0] + a * k, p[1] + b * k], sp = [0, -110, -212, -300, -343].map((v, i) => q(bend[i], v + dy[i])), am = a => a && Object.assign({}, a, { el: q(...a.el), wr: q(...a.wr) }, a.sh ? { sh: q(...a.sh) } : {});
   if (before) before(q, k);
-  const F = X2.foe(C, sp, k * hd, o.face || -1, Object.assign({ w }, o, { near: am(near), far: am(far) })), Q = v => q(v[0], v[1]), F2 = Object.assign({}, F, { p, k, ks: k * hd, q });
+  const F = X2.foe(C, sp, k * hd, o.face || -1, Object.assign({ w, ak }, o, { near: am(near && { k: ak, ...near }), far: am(far && { k: ak, ...far }) })), Q = v => q(v[0], v[1]), F2 = Object.assign({}, F, { p, k, ks: k * hd, q });
   F2.axe = (sh, el, wr, a, l, wd = 60, sd = 1, back = 60) => F.axe(Q(sh), Q(el), Q(wr), a, l * k, wd * k, sd, back * k);
   F2.sword = (sh, el, wr, a, l, w = 9) => F.sword(Q(sh), Q(el), Q(wr), a, l * k, w * k);
   F2.cleaver = (sh, el, wr, a, s = 1, wk = 1) => F.cleaver(Q(sh), Q(el), Q(wr), a, s, wk);
