@@ -124,3 +124,4 @@ No angular letter S (in a painted initial or on a seal): it is the sig rune. No 
 - bare trees with straight PAIRED raised branches = life rune (barred): crooked, uneven, alternate branches.
 - the foe's raised hand (parts_fix3.handUp): the cuff's lip is faint now, so the wrist comes OUT of the sleeve: a new render cures old cards.
 - WARNING for every helper: CM/party and parts of CM/party/cards are SYMLINKS into /home/claude/ostium (the game). Writing through one changes the game. Check with ls -l; copy with cp -L.
+- tallies: a flat bar through two or more strokes can read as HH: four plain strokes, one steep slash. Never a comb of thick black notches.

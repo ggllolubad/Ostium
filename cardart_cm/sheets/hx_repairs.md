@@ -49,3 +49,13 @@ mirror_skin | the axe haft runs through BOTH fists; the blow throws small glass 
 thiefs_glass | the knife in her HAND, just leaving the cut string (never at her neck or in her teeth), the mirror in the other; she stands BESIDE the foe, not behind it; the fat leather purse solid, a few coins falling into her palm? no: string cut, purse dropping at the FRONT of its belt at waist height; belt ends at the robe's edge
 toll_of_bells | no beam on posts over hooded figures (gallows): the bells hang in the round openings of a stone bell tower or arch; clappers start inside the dark mouth, ball on the inner edge; hands at the SIDES of the hoods, over the ears; the foes larger, armed ones have dropped their weapons on the grass
 crossed_glass | blood thin uneven runs from a narrow cut; pale path or sky behind her, or a stronger light edge
+## ALL (after m38). WAITING for her new face: do these in the same pass as the new head and arm.
+# Clean once face and arm are in: blood_debt (slimmer jointed thumb; the slash across the top tally steep over four plain strokes: now it reads as HH), burn_the_poppet, let_it_run (gall more bark, less smooth), handbell (fit now, no face), glass_splinters, take_their_wounds (finger ACROSS the lips, not at the nostril; hair above a narrow brow bandage, no hanging tail), bear_the_burden
+# Clean after a new render (cleaver, wrists): malediction (no haze round the cleaver fist; her fist 28 px down the branch), toll_of_bells (palms over the ears), thiefs_glass (HOLD until the new face: a hook-nosed figure with a purse)
+doubled_image | clip both doubles to the glass so the foe strikes a REFLECTION and the panel shatters; her hands one size, both gripping the frame
+return_to_sender | mirror turned so its handle crosses the palm, ball below the fist (now stuck to her forearm)
+mirror_skin | the bulwark's mirror mantle curves over the shoulder and closes at the collar (now a loose plate with a sharp corner)
+scar_tally | thin pale knife cuts in groups of four with a slash, uneven (now piano keys); haze over the foe's sleeve gone
+drink_deep | foe solid black before a lighter wall, green only at sleeve and hood; the pour a thin tongue over the lip into the mouth; the still's pipe joined with a collar
+silver_tongue | a real tongue: one soft centre groove, wide at the mouth, true taper, wet silver light (now a bandage or hose); coils pass BEHIND the blade; no pink oval under the mouth; no haze discs; keep it off the foes
+crossed_glass | the hedge's flat top under her feet; her far arm sleeve, shoulder to elbow; the sword 20 px into the cloak, blood from round the point
