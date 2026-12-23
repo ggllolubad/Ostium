@@ -53,6 +53,8 @@ var _press_at := Vector2.ZERO
 var _mouse_seen := false   # the pointer has moved over the view (so hover follows it as the view coasts)
 ## Whether the player may turn and click (the hub holds it off under the title, a panel or a transition)
 var can_input: Callable = func(): return true
+## Stage rects the plaque must not lie over (hub.gd: what its own signs and counters cover)
+var keep_out: Callable = func(): return []
 ## Set before the ring enters the tree: the view stays turned to this building and only it can be entered (the browser
 ## demo, scripts/demo.gd). The others still name themselves on hover.
 var lock := ""
@@ -197,7 +199,13 @@ func _place_plaque() -> void:
 	var x := 800.0 + FL * t
 	var y := 600.0 + lift + (float(b.v) - float(_meta.hz)) * FL / float(_meta.fl) * sqrt(1.0 + t * t)
 	_plaque.reset_size()
-	_plaque.position = Vector2(x - _plaque.size.x * 0.5, max(8.0 - Stage.off.y, y - _plaque.size.y - 10.0)).round()
+	var r := Rect2(Vector2(x - _plaque.size.x * 0.5, maxf(8.0 - Stage.off.y, y - _plaque.size.y - 10.0)), _plaque.size)
+	r.position.x = clampf(r.position.x, 12.0 - Stage.off.x, 1588.0 + Stage.off.x - r.size.x)   # whole, also where its house is half out of the view
+	# a tall house's plaque stands at the top of the view: under whatever the hub keeps there (the Ostia, the company), never over it
+	for k: Rect2 in keep_out.call():
+		if r.grow(12.0).intersects(k):
+			r.position.y = k.end.y + 14.0
+	_plaque.position = r.position.round()
 	_plaque.modulate.a = _hover_amt
 
 func set_heading(h: float) -> void:

@@ -114,6 +114,7 @@ func show_garth() -> void:
 	ring.can_input = func(): return visible and input_on and panel == null and title_ui == null
 	if Demo.active():
 		ring.lock = Demo.BUILDING   # the demo: the yard stays turned to the church
+	ring.keep_out = _hud_rects
 	world.add_child(ring)
 	ring.set_heading(yard_heading)
 	ring.building_pressed.connect(_ring_pressed)
@@ -726,13 +727,23 @@ func _poly(pts: Array) -> PackedVector2Array:
 		o.append(Vector2(p[0], p[1]))
 	return o
 
+const OSTIA_AT := Rect2(1460, 16, 136, 54)   # the dish and its count
+
+## What the yard's own HUD covers, in stage px: a building's plaque keeps clear of it (abbey_ring.gd)
+func _hud_rects() -> Array:
+	var out := [OSTIA_AT]
+	if presence != null and is_instance_valid(presence):
+		var board: Control = presence.get_meta("board")
+		out.append(Rect2(0, 0, board.position.x + board.size.x, board.position.y + board.size.y + 70.0))   # with the tag that hangs under it
+	return out
+
 ## The only HUD: the ostia dish, top right, and in a room a quiet reminder that the door leads back out.
 func _hud() -> void:
 	var dish := TextureRect.new()
 	dish.texture = load("res://assets/art/icons/ostia.png")
 	dish.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	dish.size = Vector2(54, 54)
-	dish.position = Vector2(1460, 16)
+	dish.position = OSTIA_AT.position
 	dish.mouse_filter = Control.MOUSE_FILTER_PASS   # so its tooltip shows (it ignored the mouse, and the count had no name, 2026-12-10)
 	hud.add_child(dish)
 	var l := _shadow_label("%d" % int(Run.meta.ostia), 26)
@@ -792,6 +803,7 @@ func _presence() -> void:
 	board.custom_minimum_size = Vector2(BW, 0)
 	board.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	swing.add_child(board)
+	presence.set_meta("board", board)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 0)
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE

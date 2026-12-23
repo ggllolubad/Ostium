@@ -155,9 +155,10 @@ vec3 high_sky(vec3 d, float up, vec3 base, vec2 sp) {
 	}
 	return c;
 }
-bool hovered(vec2 sp) {
-	vec3 m = texture(mask, pano_uv(sp)).rgb;
-	return distance(m, hover_col) < 0.08;
+// 2: the hovered building; 1: something that stands before it (its colour less FRONT, yard3d/bake.py), which is neither lit nor ringed; 0: elsewhere
+int hovered(vec2 sp) {
+	float e = distance(textureLod(mask, pano_uv(sp), 0.0).rgb, hover_col);
+	return e < 0.018 ? 2 : (e < 0.08 ? 1 : 0);
 }
 
 void fragment() {
@@ -188,15 +189,18 @@ void fragment() {
 		c = mix(c, sky, smoothstep(0.0, 0.16, rise) * skyness);
 	}
 	if (hover_amt > 0.0) {
-		if (hovered(sp)) {
-			c = mix(c, c * 1.22 + vec3(0.05, 0.035, 0.0), hover_amt);
+		int here = hovered(sp);
+		// how much of the ground about this point is the building: soft, so the rim has no steps on a sharp screen
+		float near = here > 0 ? 1.0 : 0.0;
+		for (int k = 0; k < 20; k++) {
+			float an = float(k) * (k < 8 ? PI / 4.0 : PI / 6.0), r = k < 8 ? 1.5 : 3.0;
+			near += hovered(sp + vec2(cos(an), sin(an)) * r) > 0 ? 1.0 : 0.0;
+		}
+		near /= 21.0;
+		if (here != 1) {
+			c = mix(c, c * 1.22 + vec3(0.05, 0.035, 0.0), smoothstep(0.4, 0.6, near) * hover_amt);
 			// a gold rim where the building meets what is not it
-			float edge = 0.0;
-			for (int k = 0; k < 8; k++) {
-				float an = float(k) * PI / 4.0;
-				if (!hovered(sp + vec2(cos(an), sin(an)) * 3.0)) edge = 1.0;
-			}
-			c = mix(c, vec3(1.0, 0.82, 0.45), edge * 0.85 * hover_amt);
+			c = mix(c, vec3(1.0, 0.82, 0.45), smoothstep(0.30, 0.48, near) * (1.0 - smoothstep(0.78, 0.97, near)) * 0.9 * hover_amt);
 		}
 	}
 	// the frame's edges falling into the dark, on the stage (the panorama itself has none)
