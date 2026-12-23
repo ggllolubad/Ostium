@@ -15,7 +15,7 @@ def run(*c, **k):
 t = time.time(); env = dict(os.environ, OMP_NUM_THREADS='1')
 js = f"const m=require('module'),o=m._load;m._load=function(r,...a){{return r.includes('room_kit3')?{{room:q=>console.log(JSON.stringify(q.look||{{}})),P:()=>[0,0],K:()=>1}}:o.call(this,r,...a)}};require({json.dumps(R + 'bg_' + room + '.js')})"
 open(b + '.look.json', 'w').write(s.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1])
-bn = T + room + cell + '.bin'; src = R + 'room3/' + room + '.cpp'; deps = [src] + [R + 'room3/' + f for f in ('main.h', 'march.h', 'cold.h', 'stone.h', 'surf.h', 'things.h', 'brine_things.h')]
+bn = T + room + cell + '.bin'; src = R + 'room3/' + room + '.cpp'; deps = [src] + __import__('glob').glob(R + 'room3/*.h')
 if not relook and (not os.path.exists(bn) or os.path.getmtime(bn) < max(map(os.path.getmtime, deps))): run('g++', '-O2', '-march=native', '-ffast-math', '-fopenmp', '-w', f'-DGCELL={cell}f', '-o', bn, src)
 env['RK3_GRID'] = bn[:-4] + '.grid'
 if not relook:
