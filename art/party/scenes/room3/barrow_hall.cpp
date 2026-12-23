@@ -22,6 +22,7 @@ enum { PLANK = 1, LOG, EARTH, FLOOR, TABLE, LINEN, CLOTHC, SKINM, HAIR, WAX, ICE
 #define GBOX -10.6f, 10.6f, -.3f, 7.2f, 2.8f, 14.6f
 #define GCELL .07f
 static const float ZB = 13.7f, DZ = 10.4f, DY = 1.10f, XW = 10.f, TZ = 11.35f, TY = DY + .80f, WPL = 3.75f, SL = .50f;    // back wall; the dais' front and height; side walls; table; wall plate; how fast the roof climbs toward us
+static const float TURN = 1;                                                            // they have all turned toward the seat nobody sits in
 static void setup() {}
 static float roofA(v3 p) { float y = WPL + (ZB - p.z) * SL + .10f * sinf(p.x * .7f) - .16f * expf(-sq((p.x - 2.2f) / 1.6f)); return (y - p.y) * .894f; }          // > 0 below the logs; it sags where the barrow leans on it
 // where the barrow broke in: the hole through the roof, > 0 outside it, ragged log by log
@@ -53,7 +54,7 @@ static H map(v3 p) { H h = {99, 0};
       // candles that froze as they burned
       for (float x : CD) { v3 r = q - V(x, .055f, .05f); if (len(r) > .75f) { put(h, len(r) - .6f, WAX); continue; } float hh = .20f + .12f * h1((int)(x * 9), 2); int p2; float d = candle(r, hh, .030f, x, p2); if (p2 == 0) put(h, d, WAX); float f = tongue(r - V(0, hh, 0), .24f, .038f, x * 3); v3 k = r - V(0, hh + .09f, 0); f = fminf(f, box(rotY(rotZ(k, .3f), x), V(.020f, .085f, .020f), .0f)); put(h, f, ICEF); } }
     // the household; the thane's empty high seat between them
-    if (p.z > 11.2f && p.y > DY - .1f && p.y < 3.4f) for (auto &g : G_) { v3 q = p - V(g.x, DY + .52f, 12.20f); if (fabsf(q.x) > 1.1f) continue; if (len(q - V(0, .3f, 0)) > 1.1f) { put(h, len(q - V(0, .3f, 0)) - .95f, CLOTHC); continue; } int p2; float d = sitter(rotY(q, .5f * (h1(g.s, 8) - .5f)) * .95f, g.s, p2) * 1.05f; put(h, d, p2 == 0 ? CLOTHC : p2 == 1 ? SKINM : HAIR); if (g.s == 4) { v3 c = q - V(.62f, .62f, -.32f); float rr = len2(c.x, c.z); put(h, fmaxf(fabsf(rr - .045f) - .006f, fabsf(c.y) - .06f), PEWT); } }
+    if (p.z > 11.2f && p.y > DY - .1f && p.y < 3.7f) for (auto &g : G_) { v3 q = p - V(g.x, DY + .76f, 12.03f); if (fabsf(q.x) > 1.1f) continue; if (len(q - V(0, .3f, 0)) > 1.1f) { put(h, len(q - V(0, .3f, 0)) - .95f, CLOTHC); continue; } int p2; float d = sitter(rotY(q, TURN * .27f * tanhf((g.x - .05f) * .7f) + .22f * (h1(g.s, 8) - .5f)) * .90f, g.s, p2) * 1.11f; put(h, d, p2 == 0 ? CLOTHC : p2 == 1 ? SKINM : HAIR); if (g.s == 4) { v3 c = q - V(.62f, .62f, -.32f); float rr = len2(c.x, c.z); put(h, fmaxf(fabsf(rr - .045f) - .006f, fabsf(c.y) - .06f), PEWT); } }
     { v3 q = p - V(.05f, DY, 12.45f); float bd = box(q - V(0, 1.1f, 0), V(.7f, 1.3f, .5f)); if (bd > .3f) put(h, bd, WOODM); else { float d = box(q - V(0, 1.02f, .22f), V(.50f, 1.02f, .05f), .01f); d = fminf(d, fmaxf(fabsf(q.x) * .8f + (q.y - 2.04f) * .75f - .40f, fmaxf(fabsf(q.z - .22f) - .05f, 2.0f - q.y))); d = fminf(d, box(q - V(0, .48f, 0), V(.48f, .06f, .30f), .01f)); for (float s : {-1.f, 1.f}) { d = fminf(d, box(q - V(s * .48f, .75f, -.02f), V(.05f, .36f, .28f), .01f)); d = fminf(d, box(q - V(s * .52f, 1.12f, .22f), V(.06f, 1.12f, .07f), .015f)); d = fminf(d, len(q - V(s * .52f, 2.29f, .22f)) - .085f); } put(h, d * .9f, WOODM); } }
     // caps on the wall and the dais
     { static const float C[][4] = {{-8.6f, 1.9f, 13.5f, .34f}, {7.9f, 2.6f, 13.5f, .42f}, {6.3f, DY, 10.7f, .24f}, {-6.4f, DY, 10.75f, .20f}, {8.7f, .0f, 12.2f, .4f}}; for (auto &c : C) { v3 q = p - V(c[0], c[1], c[2]); if (c[1] > 1.5f) q = rotX(q, .9f); float d = caps(q, c[3], (int)(c[0] * 3), pt); put(h, d, pt ? CAPT : CAPM); } } (void)al;
@@ -66,10 +67,11 @@ static H map(v3 p) { H h = {99, 0};
   }
   return h; }
 static const Lamp LAMPS[] = {
-  {{-4.1f, TY + .52f, 11.2f}, {.78f, .92f, .94f}, 4.2f, 8.5f, 1}, {{-1.3f, TY + .52f, 11.15f}, {.78f, .92f, .94f}, 4.2f, 9.f, 1}, {{1.35f, TY + .52f, 11.15f}, {.78f, .92f, .94f}, 4.2f, 9.f, 1}, {{4.4f, TY + .52f, 11.2f}, {.78f, .92f, .94f}, 4.2f, 8.5f, 1},
+  {{-4.1f, TY + .52f, 11.2f}, {.62f, .88f, .96f}, 6.2f, 8.5f, 1}, {{-1.3f, TY + .52f, 11.15f}, {.62f, .88f, .96f}, 6.2f, 9.f, 1}, {{1.35f, TY + .52f, 11.15f}, {.62f, .88f, .96f}, 6.2f, 9.f, 1}, {{4.4f, TY + .52f, 11.2f}, {.62f, .88f, .96f}, 6.2f, 8.5f, 1},
   {{.4f, 2.0f, 3.2f}, {.62f, .68f, .62f}, 1.0f, 13, 0},
+  {{1.8f, 1.5f, 8.0f}, {.74f, .86f, .96f}, 2.4f, 8.5f, 0},       // the day that fell through the roof, thrown back off the frost: it reaches both sides
 };
-#define NLAMP 5
+#define NLAMP 6
 static const v3 WD = {0, .3f, -.3f};
 static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p;
   switch (s.id) {
@@ -81,11 +83,11 @@ static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p;
     case FLOOR: { float n = fbm(p * 2.f, 4); s.al = mix3(hex(0x35312a), hex(0x5c5546), .5f + .7f * n); float a = fr(p.x * 3.3f + 2.f * ns(V(p.x * .8f, 1, p.z * .8f)) + p.z * 2.1f); s.ln = .4f * ss(.05f, .015f, fminf(a, 1 - a)) * ss(-.05f, .3f, ns(V(p.x * 1.4f, 5, p.z * 1.4f))) * (s.px < .02f); mould(s, .5f); s.wet = fmaxf(s.wet, .3f); break; }
     case TABLE: oldWood(s, p.x, p.y + p.z, floorf(p.y / .275f), hex(0x342d24), hex(0x6a5d49)); mould(s, .45f); rimed(s, .3f, WD); break;
     case LINEN: s.al = mix3(hex(0x8c9284), hex(0xc6cabb), .5f + .6f * fbm(p * 3.f, 3)); mould(s, .7f); rimed(s, .35f, WD); break;
-    case CLOTHC: { int g = 0; for (int i = 1; i < 10; i++) if (fabsf(p.x - G_[i].x) < fabsf(p.x - G_[g].x)) g = i; static const uint32_t C[] = {0x5e7076, 0x74705a, 0x66605a, 0x5c6a58, 0x7a6e60, 0x58666e, 0x6e6452, 0x606e62, 0x766a5c, 0x566470}; s.al = hex(C[g]) * (.85f + .4f * fbm(p * 5.f, 3)); float y = p.y - DY - .52f; if (y > .36f && y < .40f) s.al = s.al * 1.4f; mould(s, .85f); rimed(s, .35f, WD); break; }
+    case CLOTHC: { int g = 0; for (int i = 1; i < 10; i++) if (fabsf(p.x - G_[i].x) < fabsf(p.x - G_[g].x)) g = i; static const uint32_t C[] = {0x5e7076, 0x74705a, 0x66605a, 0x5c6a58, 0x7a6e60, 0x58666e, 0x6e6452, 0x606e62, 0x766a5c, 0x566470}; s.al = hex(C[g]) * (.85f + .4f * fbm(p * 5.f, 3)); float y = p.y - DY - .76f; (void)y; mould(s, .85f); rimed(s, .35f, WD); break; }
     case SKINM: s.al = mix3(hex(0x7f8878), hex(0xb0b5a0), .5f + .5f * ns(p * 9.f)); { v3 q = p; float e = ns(q * 24.f); if (e > .45f) s.al = s.al * .6f; } mould(s, .5f); rimed(s, .3f, WD); break;
     case HAIR: { s.al = mix3(hex(0x3c3a34), hex(0x8c8a7c), h1((int)floorf(p.x * 1.2f), 5)); float f = fr((p.x + p.y * .3f) * 60); s.ln = .4f * ss(.2f, .08f, fminf(f, 1 - f)) * (s.px < .01f); rimed(s, .45f, WD); break; }
     case WAX: s.al = mix3(hex(0xb0b6aa), hex(0xdde2d6), .5f + .5f * ns(p * 24.f)); s.gv = V(.16f, .22f, .22f); break;
-    case ICEF: { float k = sat(dot(s.n, s.v)); s.al = mix3(hex(0x9fd0d8), hex(0xf2fffd), ss(.15f, .75f, k)); s.em = V(.06f, .06f, .06f); break; }
+    case ICEF: { float k = sat(dot(s.n, s.v)); float up = sat((p.y - TY - .24f) / .30f); s.al = mix3(hex(0x5fb4cc), hex(0xe8fffb), ss(.25f, .85f, k - .35f * up)); s.em = V(.16f, .16f, .16f); break; }
     case STONE: { stoneSurf(s, ashlar(p.x + 7.3f + .05f * sinf(p.y * 3), p.y, .24f, .46f, 1.f, 7), p, hex(0x4e524c), hex(0x7e8278), hex(0x6a6250), .4f, 0, -9); v3 q = p - V(-7.3f, 1.45f, 0); float c = fminf(fmaxf(fabsf(q.x + .02f * sinf(q.y * 7)) - .055f, fabsf(q.y) - .62f), fmaxf(fabsf(q.y - .16f + .03f * q.x) - .055f, fabsf(q.x) - .40f)); s.al = mix3(s.al, hex(0xd2d6ca), .85f * ss(.012f, -.01f, c + .02f * ns(p * 14.f)) * ss(-.5f, -.1f, ns(p * 8.f))); mould(s, .5f); break; }
     case ROOTM: s.al = mix3(hex(0x5e523e), hex(0x988a6c), .5f + .5f * ns(p * V(20, 4, 20))); rimed(s, .3f, WD); break;
     case WOODM: oldWood(s, p.z < 9.9f ? p.x : p.y, p.z < 9.9f ? p.y + p.z : p.x + p.z, 9, hex(0x352d23), hex(0x6e604a)); mould(s, .4f); rimed(s, .35f, WD); break;
