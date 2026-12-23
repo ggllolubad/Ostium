@@ -81,6 +81,7 @@ function meadBearer() {
   // ---- neck and head
   f.bone('head');
   { const n = HF([[-0.24, 0.26], [-0.28, 0.5], [-0.42, 0.74], [-0.2, 0.92], [0.12, 0.88], [0.14, 0.66], [0.1, 0.5], [0.16, 0.4]]), d = f.part(n, { fill: SKN.b, shade: 0.1, inkW: 0, hatch: false, cast: false }); relief(f, d, E.bbox(n), [{ p: HF([[-0.08, 0.3], [-0.08, 0.6], [-0.12, 0.9]]), r: [18, 18, 28], h: 1 }, { p: HF([[-0.12, 0.34], [0.0, 0.6], [0.06, 0.86]]), r: [4, 5, 4], h: 1, add: true }], [SKN.h, SKN.l, SKN.b, SKN.s, SKN.d], RO({ step: 1.8, hatch: 5.5, hl: 12 })); edges(f, dense(n, 5), p => p[1] > 296 || p[1] < 262, 1.5, 3); }
+  f.stroke([[300, 303], [322, 311], [344, 303]], 3, INK, { op: 0.85 }); f.stroke([[300, 306], [322, 314], [344, 306]], 2, LIN[0]);
   head(f, HF, SKN, { relief: { step: 1.6 }, eye: 'narrow', white: '#d4d6cc', iris: '#5d7078', gaunt: 0.55, brow: 0.55, browCol: '#7d7a70', age: 0.8, nose: [-0.03, 0.0], wide: -0.6, ear: false, open: 0 });
   for (const [a, b] of [[[0.33, 0.24], [0.34, 0.265]], [[0.36, 0.3], [0.365, 0.325]]]) f.line(HF([a, b]), 1.6, '#5e1a16');   // lips split by the cold
   for (let i = 0; i < 5; i++) f.line(HF([[0.18 + i * 0.03, -0.1 - Math.sin(i * 0.8) * 0.012], [0.2 + i * 0.034, -0.13 - Math.sin(i * 0.8) * 0.012]]), 1.1, '#ffffff'); f.stroke(HF([[0.2, -0.03], [0.21, 0.06], [0.2, 0.13]]), 2.2, '#f4fbfb'); hoar(HF([[0.3, -0.36], [0.345, -0.24]]), 5); hoar(HF([[0.05, 0.05], [0.2, 0.07]]), 5);
