@@ -42,7 +42,7 @@ def vista(room, cx, zoom):
 
 
 def game_vistas(out):
-    """The living views (scripts/door_vista.gd): every room of every world, far + mid flattened, at 360 px high."""
+    """The living views (scripts/door_vista.gd): every room of every world, far + mid flattened, at 400 px high."""
     import json
     os.makedirs(out, exist_ok=True)
     worlds = json.load(open(os.path.join(ROOT, "data", "worlds.json")))
@@ -57,8 +57,8 @@ def game_vistas(out):
                     base = im if base is None else Image.alpha_composite(base, im)
             if base is None:
                 continue
-            s = 360 / base.height
-            im = ImageEnhance.Contrast(base.resize((int(base.width * s), 360), Image.LANCZOS)).enhance(1.06).convert("RGB")
+            s = 400 / base.height
+            im = ImageEnhance.Contrast(base.resize((int(base.width * s), 400), Image.LANCZOS)).enhance(1.06).convert("RGB")
             im.save(os.path.join(out, f"{room}.webp"), quality=88)
         if wk in VIEW:
             g = vista(*VIEW[wk]).convert("RGB").resize((24, 40), Image.BILINEAR)

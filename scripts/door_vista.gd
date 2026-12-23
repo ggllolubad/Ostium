@@ -5,11 +5,13 @@ extends Control
 ## (art/grim/hub.js, LIVE). Each visit starts on a random room of the door's world; the view drifts slowly across the
 ## room's painting, now and then cross-fades to another of its rooms, and carries the world's own weather (embers,
 ## snow, bubbles, rain, spores), a slow moving haze in the world's light and, in the storm worlds, lightning.
-## Rooms are flattened far + mid paintings at 360 px high (assets/art/hub/vistas, art/grim/door_vistas.py).
+## Rooms are flattened far + mid paintings at 400 px high (assets/art/hub/vistas, art/grim/door_vistas.py).
+## The view outlives a redraw of the church: picking a door hands every view on to the new screen as it stands
+## (run_ui.gd show_hub), so nothing behind the doors jumps, and `glow` eases a door's brightness.
 
 const HOLD_MIN := 9.0     # seconds a room is held before the next, at random within these
 const HOLD_MAX := 15.0
-const FADE := 1.6
+const FADE := 2.4
 const ZOOM := 1.04        # the painting a little larger than the doorway, so it can drift
 const FOG := preload("res://shaders/door_fog.gdshader")
 static var _noise: NoiseTexture2D
@@ -39,7 +41,7 @@ var world := ""
 var rooms: Array = []
 var at := 0
 var cur: TextureRect
-var pan_tw: Tween
+var glow_tw: Tween
 
 func setup(wk: String, sz: Vector2) -> void:
 	world = wk
@@ -64,11 +66,21 @@ func setup(wk: String, sz: Vector2) -> void:
 		_lightning()
 	_next_later()
 
+## The door's brightness (brighter when chosen), eased from what it is now; at once with `now`.
+func glow(to: Color, now := false) -> void:
+	if glow_tw != null and glow_tw.is_valid():
+		glow_tw.kill()
+	if now:
+		modulate = to
+		return
+	glow_tw = create_tween()
+	glow_tw.tween_property(self, "modulate", to, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
 func _room(r: String, alpha: float) -> TextureRect:
 	var t := TextureRect.new()
 	t.texture = load("res://assets/art/hub/vistas/%s.webp" % r)
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	var s := size.y * ZOOM / 360.0
+	var s := size.y * ZOOM / float(t.texture.get_height())
 	t.size = Vector2(t.texture.get_width() * s, size.y * ZOOM)
 	t.position.y = -size.y * (ZOOM - 1.0) * 0.6
 	t.modulate = Color(1.1, 1.06, 1.0, alpha)
@@ -103,8 +115,9 @@ func _next_later() -> void:
 		var old := cur
 		cur = _room(rooms[at], 0.0)
 		move_child(cur, get_children().find(old) + 1)
-		cur.create_tween().tween_property(cur, "modulate:a", 1.0, FADE)
-		old.create_tween().tween_property(old, "modulate:a", 0.0, FADE).finished.connect(old.queue_free)
+		# the new room comes up over the old one, which stays whole beneath it: fading both let the dark through halfway
+		cur.create_tween().tween_property(cur, "modulate:a", 1.0, FADE).set_trans(Tween.TRANS_SINE) \
+			.set_ease(Tween.EASE_IN_OUT).finished.connect(old.queue_free)
 		_next_later())
 
 ## A haze in the world's own light, drifting slowly across the doorway.

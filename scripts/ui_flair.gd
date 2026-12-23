@@ -128,7 +128,30 @@ static func _maybe_reveal(l: Label) -> void:
 	var f := l.get_theme_font("font")
 	if fs < 26 and f != UiStyle.font_bl:
 		return
+	if _stood_here(l, fs):
+		return   # the screen was only drawn again: a heading that stood here already stays, it is not written twice
 	write_in(l)
+
+## Headings on show, by what they say and where: [instance id, when it left (ticks, -1 while it stands)].
+static var _headings := {}
+
+## True when the same words stood in the same place on the screen this one replaces.
+static func _stood_here(l: Label, fs: int) -> bool:
+	var key := "%s|%d|%s" % [l.text, fs, Vector2i(l.global_position)]
+	var was: Array = _headings.get(key, [])
+	var id := l.get_instance_id()
+	var stood: bool = not was.is_empty() and int(was[0]) != id and (int(was[1]) < 0 or Time.get_ticks_msec() - int(was[1]) < 150)
+	_headings[key] = [id, -1]
+	l.tree_exiting.connect(func():
+		var now: Array = _headings.get(key, [])
+		if now.is_empty() or int(now[0]) != id:
+			return
+		now[1] = Time.get_ticks_msec()
+		if _headings.size() > 60:   # forget the ones long gone
+			for k in _headings.keys():
+				if int(_headings[k][1]) >= 0 and Time.get_ticks_msec() - int(_headings[k][1]) > 150:
+					_headings.erase(k), CONNECT_ONE_SHOT)
+	return stood
 
 ## Writes a label in behind a ragged ink front.
 static func write_in(l: CanvasItem, dur := 0.6, delay := 0.06) -> void:

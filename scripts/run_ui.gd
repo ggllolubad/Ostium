@@ -434,7 +434,22 @@ func show_hub() -> void:
 	var sub := "The chamber of doors. The road runs through them in order; each world points to the next." if not road_open else "The road is walked. Every door stands open; cast lots or choose."
 	if Demo.active():
 		sub = "Demo: only the first door opens here. The other fourteen worlds are in the full game, a free download on itch.io."
+	# a redraw of the church already on show (a door picked, a suggestion come in) keeps what lives on it: the views
+	# behind the doors go on where they are, and the ring and the words pass over instead of cutting
+	var kept := {}
+	var old_words: Control = null
+	var was := ""
+	if screen != null and is_instance_valid(screen) and screen.has_meta("church_doors"):
+		was = String(screen.get_meta("church_doors"))
+		for v in screen.get_children():
+			if v is DoorVista:
+				screen.remove_child(v)
+				kept[v.world] = v
+		old_words = screen.get_node_or_null("DoorWords")
+		if old_words != null:
+			screen.remove_child(old_words)
 	_screen("Ostium", sub, CHURCH + "room.webp")
+	screen.set_meta("church_doors", hub_world)
 	var C: Dictionary = Data._load_json(CHURCH + "room.json")
 	var spots: Dictionary = C.get("spots", {})
 	var order: Array = Data.STORY.order
@@ -459,20 +474,35 @@ func show_hub() -> void:
 			sh.modulate = Color(0.02, 0.018, 0.035, 0.94)
 		if sp.has("open"):
 			# the world beyond, alive behind the doorway the picture leaves open (scripts/door_vista.gd)
-			var vista := DoorVista.new()
+			var going: bool = kept.has(wk)
+			var vista: DoorVista = kept[wk] if going else DoorVista.new()
+			kept.erase(wk)
 			vista.position = Vector2(sp.open[0], sp.open[1])
 			screen.add_child(vista)
 			screen.move_child(vista, 0)   # behind the church
-			vista.setup(wk, Vector2(sp.open[2], sp.open[3]))
-			vista.modulate = Color(1.1, 1.08, 1.04) if chosen else Color(0.82, 0.8, 0.78)
+			if not going:
+				vista.setup(wk, Vector2(sp.open[2], sp.open[3]))
+			vista.glow(Color(1.1, 1.08, 1.04) if chosen else Color(0.82, 0.8, 0.78), not going)
 		var rim := _church_img(CHURCH + "hover/door_%s.png" % wk, at, sz)
 		rim.visible = chosen
 		if chosen:
 			# the chosen door ringed in candlelight, breathing
 			rim.modulate = Color(1.0, 0.78, 0.4)
-			var tw := rim.create_tween().set_loops()
-			tw.tween_property(rim, "modulate:a", 0.55, 1.3).set_trans(Tween.TRANS_SINE)
-			tw.tween_property(rim, "modulate:a", 1.0, 1.3).set_trans(Tween.TRANS_SINE)
+			if was != "" and was != wk:   # just picked: the pale ring of the hover warms to candlelight
+				rim.modulate = Color.WHITE
+				rim.create_tween().tween_property(rim, "modulate", Color(1.0, 0.78, 0.4), 0.45).set_trans(Tween.TRANS_SINE) \
+					.finished.connect(_breathe.bind(rim))
+			else:
+				_breathe(rim)
+		elif wk == was:   # let go: its ring dies down
+			rim.visible = true
+			rim.modulate = Color(1.0, 0.78, 0.4)
+			var out := rim.create_tween()
+			out.tween_property(rim, "modulate:a", 0.0, 0.45).set_trans(Tween.TRANS_SINE)
+			out.tween_callback(func():
+				rim.visible = false
+				rim.modulate = Color.WHITE)
+			rim.set_meta("out", out)
 		var prev := Run.prev_on_road(wk)
 		var tip := "%s\nAct %s · %s\n%s + %s · %s" % [w.name, ROMAN[int(w.act) - 1], w.act_name, w.pair[0].capitalize(), w.pair[1].capitalize(), w.conjunction]
 		if not open:
@@ -484,6 +514,9 @@ func show_hub() -> void:
 		hit.flat = true
 		var nm := "%s · %s" % [ROMAN[i], String(w.name).replace("The ", "")]
 		hit.mouse_entered.connect(func():
+			if rim.has_meta("out") and (rim.get_meta("out") as Tween).is_valid():
+				(rim.get_meta("out") as Tween).kill()
+				rim.modulate = Color.WHITE
 			rim.visible = true
 			hover_name.text = nm
 			hover_name.add_theme_color_override("font_color", UiStyle.GOLD if Run.meta.cleared.has(wk) else UiStyle.CREAM)
@@ -525,26 +558,42 @@ func show_hub() -> void:
 		chit.mouse_exited.connect(func():
 			crim.visible = false
 			hover_name.visible = false)
+	for v in kept.values():
+		v.queue_free()
 	hover_name.move_to_front()
 	# the chosen door
 	var w: Dictionary = Data.WORLDS[hub_world]
-	var info := _panel(Vector2(112, 736), Vector2(860, 250))
-	_lbl(w.name, Vector2(136, 742), Vector2(800, 40), 30, UiStyle.font_bl, UiStyle.RED_D)
-	_lbl("Door %s · Act %s, %s · %s + %s · %s%s" % [ROMAN[int(w.story)], ROMAN[int(w.act) - 1], w.act_name, w.pair[0].capitalize(), w.pair[1].capitalize(), w.conjunction, "  ·  cleared" if Run.meta.cleared.has(hub_world) else ""], Vector2(136, 780), Vector2(812, 24), 15, UiStyle.font_sc, UiStyle.BROWN)
-	_lbl(w.blurb, Vector2(136, 804), Vector2(812, 44), 16, UiStyle.font_it)
-	_rich("[color=#7a2a1a]The road: [/color][i]%s[/i]" % w.lead, Vector2(136, 846), Vector2(812, 44), 14)
+	_panel(Vector2(112, 736), Vector2(860, 250))
+	var words := Control.new()
+	words.name = "DoorWords"
+	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(words)
+	if old_words != null and was != hub_world:   # another door: its words come up as the last ones go
+		screen.add_child(old_words)
+		old_words.name = "DoorWordsGone"
+		old_words.create_tween().tween_property(old_words, "modulate:a", 0.0, 0.16).finished.connect(old_words.queue_free)
+		words.modulate.a = 0.0
+		var up := words.create_tween()
+		up.tween_interval(0.08)
+		up.tween_property(words, "modulate:a", 1.0, 0.28).set_trans(Tween.TRANS_SINE)
+	elif old_words != null:
+		old_words.free()
+	_lbl(w.name, Vector2(136, 742), Vector2(800, 40), 30, UiStyle.font_bl, UiStyle.RED_D, words)
+	_lbl("Door %s · Act %s, %s · %s + %s · %s%s" % [ROMAN[int(w.story)], ROMAN[int(w.act) - 1], w.act_name, w.pair[0].capitalize(), w.pair[1].capitalize(), w.conjunction, "  ·  cleared" if Run.meta.cleared.has(hub_world) else ""], Vector2(136, 780), Vector2(812, 24), 15, UiStyle.font_sc, UiStyle.BROWN, words)
+	_lbl(w.blurb, Vector2(136, 804), Vector2(812, 44), 16, UiStyle.font_it, UiStyle.INK, words)
+	_rich("[color=#7a2a1a]The road: [/color][i]%s[/i]" % w.lead, Vector2(136, 846), Vector2(812, 44), 14, words)
 	var names := []
 	for k in w.foes + w.elites:
 		names.append(Data.ENEMIES[k].name)
 	var bosses := []
 	for k in w.bosses:
 		bosses.append(Data.ENEMIES[k].name)
-	_rich("[i]Within: " + ", ".join(names) + ".[/i]", Vector2(136, 890), Vector2(812, 40), 13)
+	_rich("[i]Within: " + ", ".join(names) + ".[/i]", Vector2(136, 890), Vector2(812, 40), 13, words)
 	var rl := ("Rulers: " if bosses.size() > 1 else "Ruler: ") + ", ".join(bosses) + "."
 	if Demo.active() and hub_world == Demo.WORLD:
 		rl = "Ruler in the demo: %s. The other %d are in the full game." % [Data.ENEMIES[Demo.RULER].name, bosses.size() - 1]
-	_lbl(rl, Vector2(136, 928), Vector2(812, 26), 15, UiStyle.font_sc, UiStyle.RED_D)
-	_lbl("Ostia %d  ·  doors open %d of 15  ·  worlds cleared %d" % [Run.meta.ostia, 15 if road_open else Run.meta.doors.size(), Run.meta.cleared.size()], Vector2(136, 954), Vector2(812, 24), 15, UiStyle.font_sc, UiStyle.GOLD_D)
+	_lbl(rl, Vector2(136, 928), Vector2(812, 26), 15, UiStyle.font_sc, UiStyle.RED_D, words)
+	_lbl("Ostia %d  ·  doors open %d of 15  ·  worlds cleared %d" % [Run.meta.ostia, 15 if road_open else Run.meta.doors.size(), Run.meta.cleared.size()], Vector2(136, 954), Vector2(812, 24), 15, UiStyle.font_sc, UiStyle.GOLD_D, words)
 	# one large action, the rest beneath it only when they apply, then the way out set quietly at the foot
 	# (2026-12-04: seven equal buttons crowded this corner; "unlock all" moved to Settings as a playtest option)
 	# a descent saved and left is still going (Cole, 2026-12-08): it is continued or given up from here, and no new one
@@ -635,6 +684,12 @@ func _door_box(poly: Array) -> Rect2:
 	for p in poly:
 		r = r.expand(Vector2(p[0], p[1]))
 	return r.grow(-2.0)
+
+## The chosen door's ring, breathing like a candle.
+func _breathe(rim: Control) -> void:
+	var tw := rim.create_tween().set_loops()
+	tw.tween_property(rim, "modulate:a", 0.55, 1.3).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(rim, "modulate:a", 1.0, 1.3).set_trans(Tween.TRANS_SINE)
 
 func _pick_door(wk: String) -> void:
 	if not Run.door_open(wk):
