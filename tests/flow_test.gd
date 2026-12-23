@@ -31,6 +31,10 @@ func _initialize() -> void:
 	while not hub.input_on and Time.get_ticks_msec() - t0 < 8000:
 		await process_frame
 	Engine.time_scale = 1.0
+	for c in hub.get_children():
+		if c is Welcome:   # a new save is asked about tips first (2026-12-23)
+			c._choose(false)
+			await create_timer(0.6).timeout
 	ok(hub.input_on, "pan ends in the garth with input on")
 	ok(hub.hud.visible, "ostia dish shown")
 	Run.meta.ostia = 900

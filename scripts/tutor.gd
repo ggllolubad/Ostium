@@ -1,14 +1,19 @@
 class_name Tutor
 extends CanvasLayer
-## Guided lessons (playtest 2026-11-30; text in data/tutorial.json). A lesson plays once, the first time the game
-## offers it (Tutor.offer): the screen dims around the thing a step names, only that thing can be clicked, and a step
-## with a wait holds until the game reports that event (Tutor.event). Steps without a wait have Next. Any lesson can be
-## skipped, all lessons can be turned off, and the Codex's Lessons tab lists them to read or play again.
+## Tips (playtest 2026-11-30; cut down 2026-12-23; text in data/tutorial.json). A tip plays once, the first time the
+## game offers it (Tutor.offer). Two kinds of step: one to do (it has a wait: the screen dims round the thing named, an
+## inked hand points at it, and it holds until the game reports the event, Tutor.event) and one to read (a click
+## anywhere moves on). Tips are turned on or off on the welcome sheet (scripts/welcome.gd), in Settings and in the
+## Codex, whose Tips tab lists them, at more length, to read or play again.
 ## Targets are resolved each frame by providers the screens register (Tutor.provide), so a light follows what it marks.
 
 static var inst: Tutor = null
 static var _data: Dictionary = {}
 static var providers: Dictionary = {}   # prefix -> Callable(rest: String) -> Rect2 (empty Rect2 when not found)
+
+const WIDTH := 400.0
+const HAND_L := preload("res://assets/art/ui/ink/hand_l.png")
+const HAND_R := preload("res://assets/art/ui/ink/hand_r.png")
 
 var lesson_id := ""
 var lesson: Dictionary = {}
@@ -24,14 +29,16 @@ var who: Label
 var body: RichTextLabel
 var next_btn: Button
 var skip_btn: Button
-var step_btn: Button
-var off_btn: Button
+var count: Label
+var hand: TextureRect   # the inked hand that points at what a step asks for
+var shown_ms := 0       # when the step came up: a click meant for the step before does not dismiss it
 
 class _Shade extends Control:
 	var hole := Rect2()
-	var soft := false   # a free step: the whole screen stays playable, so the dark only hints
+	var deep := 0.62   # how dark: a step to do is darkest, one to read lighter, a free one only hints
+	var beat := 0.0    # 0..1, the ring's slow swell
 	func _draw() -> void:
-		var dark := Color(0.03, 0.02, 0.01, 0.22 if soft else 0.62)
+		var dark := Color(0.03, 0.02, 0.01, deep)
 		var sz := size
 		if hole.size == Vector2.ZERO:
 			draw_rect(Rect2(Vector2.ZERO, sz), dark)
@@ -42,9 +49,16 @@ class _Shade extends Control:
 		draw_rect(Rect2(0, h.end.y, sz.x, sz.y - h.end.y), dark)
 		draw_rect(Rect2(0, h.position.y, h.position.x, h.size.y), dark)
 		draw_rect(Rect2(h.end.x, h.position.y, sz.x - h.end.x, h.size.y), dark)
-		# an inked frame round what is being shown, doubled so it reads on light and dark ground
-		draw_rect(h, Color(0.95, 0.88, 0.7, 0.95), false, 3.0)
-		draw_rect(h.grow(3), Color(0.15, 0.07, 0.04, 0.9), false, 2.0)
+		# a gilt rule between two of ink, ruled by hand (the corners cross), with a glow that swells and fades
+		for k in 4:
+			draw_rect(h.grow(4.0 + k * 3.0), Color(0.96, 0.78, 0.38, (0.30 - k * 0.07) * beat), false, 3.0)
+		_ruled(h.grow(3), Color(0.13, 0.07, 0.04, 0.95), 5.0, 9.0)
+		_ruled(h.grow(3), Color(0.89, 0.71, 0.37).lerp(Color(1.0, 0.92, 0.70), beat), 2.4, 7.0)
+	func _ruled(q: Rect2, c: Color, w: float, over: float) -> void:
+		draw_line(q.position - Vector2(over, 0), Vector2(q.end.x + over * 0.6, q.position.y), c, w, true)
+		draw_line(Vector2(q.position.x - over * 0.5, q.end.y), q.end + Vector2(over, 0), c, w, true)
+		draw_line(q.position - Vector2(0, over * 0.7), Vector2(q.position.x, q.end.y + over), c, w, true)
+		draw_line(Vector2(q.end.x, q.position.y - over), q.end + Vector2(0, over * 0.6), c, w, true)
 
 # ------------------------------------------------------------------ data and state
 static func data() -> Dictionary:
@@ -63,6 +77,11 @@ static func done_list() -> Array:
 		return []
 	if not Run.meta.has("tutor_done"):
 		Run.meta.tutor_done = []
+	if int(Run.meta.get("tutor_v", 1)) < 2:
+		# the first fight's one long lesson became four short tips (2026-12-23): a save that has heard it knows them all
+		Run.meta.tutor_v = 2
+		if Run.meta.tutor_done.has("combat_basics"):
+			Run.meta.tutor_done.append_array(["combat_order", "combat_ranks", "combat_swap"])
 	return Run.meta.tutor_done
 
 static func is_done(id: String) -> bool:
@@ -109,6 +128,12 @@ static func offer(id: String, c: Dictionary = {}) -> void:
 		return
 	inst._start(id, c)
 
+## Every tip plays again, from the first.
+static func replay_all() -> void:
+	done_list().clear()
+	Run.meta.tutor_off = false
+	Run.meta_save()
+
 ## Puts the current lesson away without marking it done (the player left for the title); it is offered again later.
 static func shelve() -> void:
 	if inst == null or not is_instance_valid(inst) or inst.lesson_id == "":
@@ -131,6 +156,8 @@ static func event(name: String) -> void:
 	w = inst._fill(w)
 	if name == w or (w.ends_with("*") and name.begins_with(w.trim_suffix("*"))):
 		inst._advance.call_deferred()
+	elif bool(inst._cur().get("free", false)) and (name == "ordo_played" or name.begins_with("room:") or name.begins_with("place:")):
+		inst._finish(true)   # the player went on without it: the tip does not follow them
 
 # ------------------------------------------------------------------ the overlay
 func _ready() -> void:
@@ -152,38 +179,47 @@ func _ready() -> void:
 	for i in 4:   # four blockers frame the hole: clicks land only on what the step shows
 		var b := Control.new()
 		b.mouse_filter = Control.MOUSE_FILTER_STOP
+		b.gui_input.connect(_on_click)
 		root_c.add_child(b)
 		blockers.append(b)
+	hand = TextureRect.new()
+	hand.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hand.size = Vector2(128, 68)
+	root_c.add_child(hand)
 	box = PanelContainer.new()
 	box.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(18, 14)))
 	box.mouse_filter = Control.MOUSE_FILTER_STOP
 	box.set_meta("no_flair", true)
+	box.gui_input.connect(_on_click)
 	root_c.add_child(box)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8)
 	box.add_child(col)
-	who = UiStyle.label("", 17, UiStyle.font_sc, UiStyle.RED_D)
-	col.add_child(who)
-	body = UiStyle.rich(18)
+	var top := HBoxContainer.new()
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(top)
+	who = UiStyle.label("", 16, UiStyle.font_sc, UiStyle.BROWN)
+	who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(who)
+	count = UiStyle.label("", 16, UiStyle.font_it, UiStyle.BROWN)
+	top.add_child(count)
+	body = UiStyle.rich(22)
 	body.add_theme_font_override("normal_font", UiStyle.font_rm)
 	body.add_theme_font_override("italics_font", UiStyle.font_it)
 	body.add_theme_color_override("default_color", UiStyle.INK)
-	body.custom_minimum_size = Vector2(430, 0)
+	body.custom_minimum_size = Vector2(WIDTH, 0)
 	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(body)
 	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 10)
 	col.add_child(row)
-	off_btn = _small("Turn lessons off", func(): set_enabled(false); pending.clear(); _finish(true))
-	row.add_child(off_btn)
 	var gap := Control.new()
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(gap)
-	step_btn = _small("Skip this step", _advance)
-	step_btn.tooltip_text = "Move on without doing it. The rest of the lesson carries on."
-	row.add_child(step_btn)
-	skip_btn = _small("End lesson", func(): _finish(true))
-	skip_btn.tooltip_text = "Close this lesson only. Others still play when their moment comes; replay it from the Codex."
+	skip_btn = _small("Skip", func(): _finish(true))
+	skip_btn.tooltip_text = "Close this tip. To turn every tip off: Settings, Game."
 	row.add_child(skip_btn)
 	next_btn = _small("Next", _advance)
 	row.add_child(next_btn)
@@ -196,9 +232,25 @@ func _small(t: String, cb: Callable) -> Button:
 	b.add_theme_font_size_override("font_size", 15)
 	if t == "Next":
 		UiStyle.red_button(b)
+	else:
+		Ink.link(b)
 	b.custom_minimum_size = Vector2(0, 34)
 	b.pressed.connect(cb)
 	return b
+
+## A click anywhere moves a step on that only asks to be read.
+func _on_click(ev: InputEvent) -> void:
+	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and next_btn.visible \
+			and Time.get_ticks_msec() - shown_ms > 350:
+		_advance()
+
+## *Stars* mark the words to pick out.
+static func rubric(t: String) -> String:
+	var parts := t.split("*")
+	var out := ""
+	for i in parts.size():
+		out += parts[i] if i % 2 == 0 else "[color=#%s]%s[/color]" % [UiStyle.RED_D.to_html(false), parts[i]]
+	return out
 
 func _cur() -> Dictionary:
 	var st: Array = lesson.get("steps", [])
@@ -207,7 +259,11 @@ func _cur() -> Dictionary:
 func _fill(t: String) -> String:
 	for k in ctx:
 		t = t.replace("{%s}" % k, str(ctx[k]))
-	if t.contains("{key_"):   # a lesson names a shortcut by its id, so it follows a key the player changed
+	return keys_in(t)
+
+## A tip names a shortcut by its id, so it follows a key the player changed.
+static func keys_in(t: String) -> String:
+	if t.contains("{key_"):
 		for a in Keys.ACTIONS:
 			t = t.replace("{key_%s}" % a[0], Keys.name_of(a[0]))
 	return t
@@ -222,11 +278,14 @@ func _start(id: String, c: Dictionary) -> void:
 
 func _show() -> void:
 	var st := _cur()
-	who.text = "%s · %s" % [speaker(String(lesson.get("speaker", ""))), String(lesson.get("title", ""))]
-	body.text = _fill(String(st.get("text", "")))
+	shown_ms = Time.get_ticks_msec()
+	var n: int = lesson.get("steps", []).size()
+	who.text = String(lesson.get("title", ""))
+	count.text = "%d of %d" % [step + 1, n] if n > 1 else ""
+	body.text = rubric(_fill(String(st.get("demo", st.get("text", "")) if Demo.active() else st.get("text", ""))))
 	next_btn.visible = String(st.get("wait", "")) == ""
-	step_btn.visible = not next_btn.visible
-	next_btn.text = "Done" if step == lesson.get("steps", []).size() - 1 else "Next"
+	skip_btn.visible = not next_btn.visible
+	next_btn.text = "Got it" if step == n - 1 else "Next"
 	box.modulate.a = 0.0
 	box.create_tween().tween_property(box, "modulate:a", 1.0, 0.18)
 	_place()
@@ -276,7 +335,10 @@ func _place() -> void:
 	var vs := Vector2(1600, 1000)   # the stage (scripts/stage.gd), not the window
 	var waiting := String(_cur().get("wait", "")) != ""
 	var free := waiting and bool(_cur().get("free", false))
-	shade.soft = free
+	shade.deep = 0.18 if free else (0.62 if waiting else 0.42)
+	var still := UiStyle.reduced_motion()
+	var clock := Time.get_ticks_msec() / 1000.0
+	shade.beat = 0.6 if still else 0.5 + 0.5 * sin(clock * 3.4)
 	# without a hole (or while only reading) the whole screen is held; a waiting step frees just the hole;
 	# a free step (play more cards, then the Ordo) leaves the whole screen playable and only marks its target
 	var h := hole.grow(8) if (waiting and hole.size != Vector2.ZERO) else Rect2(vs / 2.0, Vector2.ZERO)
@@ -301,6 +363,18 @@ func _place() -> void:
 			y = clamp(hole.get_center().y - box.size.y / 2.0, 12.0, vs.y - box.size.y - 12.0)
 			x = hole.end.x + 22.0 if hole.end.x + 22.0 + box.size.x < vs.x else hole.position.x - box.size.x - 22.0
 		box.position = Vector2(x, y)
+	_point(hole, waiting and bool(_cur().get("hand", true)), 0.0 if still else 6.0 + 6.0 * sin(clock * 5.0))
+
+## The hand stands outside the ring and nudges toward it, on whichever side the tip has left clear.
+func _point(hole: Rect2, on: bool, nudge: float) -> void:
+	hand.visible = on and hole.size != Vector2.ZERO
+	if not hand.visible:
+		return
+	var y := clampf(hole.get_center().y - 34.0, 8.0, 924.0)
+	var left := Rect2(hole.position.x - 154.0, y, 128, 68)
+	var from_left := left.position.x > 8.0 and not left.intersects(Rect2(box.position, box.size))
+	hand.texture = HAND_R if from_left else HAND_L
+	hand.position = Vector2(left.position.x + nudge if from_left else minf(hole.end.x + 26.0, 1464.0) - nudge, y)
 
 func _process(_dt: float) -> void:
 	if visible and lesson_id != "":

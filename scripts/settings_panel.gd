@@ -346,6 +346,9 @@ func _page_game(y: float) -> float:
 	y = _head("Comfort", y + 10)
 	y = _choices("Reading size", [["normal", "Normal"], ["large", "Large"]], String(UiStyle.settings.get("read_size", "normal")), y, func(v): _put("read_size", v),
 		"Large: the card under the pointer and every tooltip are a quarter bigger.")
+	_switch("Tips", "Short tips play the first time you meet something new. The Codex in the Scriptorium keeps them all to read again.",
+		Tutor.enabled(), y, func(): Tutor.set_enabled(not Tutor.enabled()); _rebuild()).disabled = Tutor.quiet or Run.guest
+	y += 52
 	_switch("Reduced motion", "The screen does not shake, struck figures do not judder and the cards in your hand hold still.",
 		UiStyle.reduced_motion(), y, func(): _put("reduced_motion", not UiStyle.reduced_motion()))
 	y += 52

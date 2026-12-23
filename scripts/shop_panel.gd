@@ -1534,7 +1534,7 @@ func _build_sacristy() -> void:
 
 # ================================================================== Scriptorium: the Codex
 func _build_scriptorium() -> void:
-	var tabs := [["bestiary", "Bestiary"], ["ledger", "Ledger"], ["worlds", "The Worlds"], ["truth", "The Truth"], ["chronicle", "Chronicle"], ["lessons", "Lessons"]]
+	var tabs := [["bestiary", "Bestiary"], ["ledger", "Ledger"], ["worlds", "The Worlds"], ["truth", "The Truth"], ["chronicle", "Chronicle"], ["lessons", "Tips"]]
 	var tb: Array = L.tabs
 	_tongues(tabs, tab, func(k): tab = k; page = 0; sel = {}; refresh())
 	_album_book(Vector2(tb[0] + 70, tb[1] + tabs.size() * 70 + 8))
@@ -1791,23 +1791,23 @@ var ledger_cls := ""
 func _codex_lessons() -> void:
 	var lp: Array = L.left
 	var rp: Array = L.right
-	_head("Lessons", Vector2(lp[0], lp[1] - 6), lp[2], RUBRIC, 30)
+	_head("Tips", Vector2(lp[0], lp[1] - 6), lp[2], RUBRIC, 30)
 	var ids: Array = Tutor.data().get("order", [])
 	var heard := ids.filter(func(id): return Tutor.is_done(id)).size()
-	_lbl("%d of %d heard" % [heard, ids.size()], Vector2(lp[0], lp[1] + 26), Vector2(lp[2], 22), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	_lbl("%d of %d seen" % [heard, ids.size()], Vector2(lp[0], lp[1] + 26), Vector2(lp[2], 22), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 	var on := Tutor.enabled()
-	var lw: float = UiStyle.font_sc.get_string_size("Lessons:", HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
+	var lw: float = UiStyle.font_sc.get_string_size("Tips:", HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
 	var ow: float = UiStyle.font_it.get_string_size("on  ·  off", HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x + 30.0
 	var lx: float = lp[0] + (lp[2] - lw - 12.0 - ow) / 2.0
-	_lbl("Lessons:", Vector2(lx, lp[1] + 50), Vector2(lw + 4, 30), 20, UiStyle.font_sc, BROWN)
-	Ink.choice_row(body, Vector2(lx + lw + 12.0, lp[1] + 46), [[true, "on", "Lessons play by themselves when their moment comes."], [false, "off", "When off, no lesson plays by itself."]], on, func(v): Tutor.set_enabled(v); refresh(), 20, false, "·")
+	_lbl("Tips:", Vector2(lx, lp[1] + 50), Vector2(lw + 4, 30), 20, UiStyle.font_sc, BROWN)
+	Ink.choice_row(body, Vector2(lx + lw + 12.0, lp[1] + 46), [[true, "on", "Each tip plays once, when its moment comes."], [false, "off", "When off, no tip plays."]], on, func(v): Tutor.set_enabled(v); refresh(), 20, false, "·")
 	var lp2: Array = [lp[0], lp[1] + 38, lp[2], lp[3]]
 	_list_page(lp2, ids, func(id):
 		var l := Tutor.lesson_of(id)
 		return [l.get("title", id), INK if Tutor.is_done(id) else BROWN, l.get("group", "")],
 		func(id): sel = {"kind": "lesson", "id": id}; refresh(), func(id): return sel.get("id", "") == id, 13)
 	if sel.get("kind", "") != "lesson":
-		_lbl("Every lesson the keepers have given, written out. Choose one.", Vector2(rp[0] + 20, rp[1] + 200), Vector2(rp[2] - 40, 80), 19, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+		_lbl("Every tip, at more length. Choose one.", Vector2(rp[0] + 20, rp[1] + 200), Vector2(rp[2] - 40, 80), 19, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 		return
 	var id: String = sel.id
 	var l := Tutor.lesson_of(id)
@@ -1815,8 +1815,8 @@ func _codex_lessons() -> void:
 	_lbl("%s · %s" % [Tutor.speaker(String(l.get("speaker", ""))), l.get("group", "")], Vector2(rp[0], rp[1] + 44), Vector2(rp[2], 24), 16, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 	var parts := []
 	var generic := {"{card}": "a card", "{card_id}": "", "{foe}": "The foe", "{foe_id}": "", "{elem}": "a course", "{elem2}": "another course", "{hero}": "A hero", "{hero_id}": ""}
-	for st in l.get("steps", []):
-		var t: String = st.get("text", "")
+	for m in l.get("more", []):   # the long form: the tip on screen says less
+		var t := Tutor.keys_in(String(m))
 		for k in generic:
 			t = t.replace(k, generic[k])
 		parts.append(t)
