@@ -12,7 +12,7 @@ func _initialize() -> void:
 	var a := OS.get_cmdline_user_args()
 	logf = FileAccess.open(a[0], FileAccess.WRITE)
 	var what: Array = Array(a.slice(1))
-	SaveIO.dir = "user://test_saves_feel_film"
+	SaveIO.dir = "user://test_saves_feel_" + a[0].get_file().get_basename()   # two films may run at once
 	SaveIO.remove(Run.meta_path())
 	SaveIO.remove(Run.run_path())
 	root.size = Vector2i(1600, 1000)

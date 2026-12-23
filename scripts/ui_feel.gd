@@ -74,16 +74,16 @@ class _Watch extends Node:
 		process_mode = Node.PROCESS_MODE_ALWAYS
 	func _input(ev: InputEvent) -> void:
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
-			UiFeel._pressed(get_viewport())
+			UiFeel._pressed(get_viewport(), (ev as InputEventMouseButton).position)
 		elif ev is InputEventKey and ev.pressed:
 			UiFeel._end_large()
 
-static func _pressed(vp: Viewport) -> void:
+static func _pressed(vp: Viewport, where: Vector2) -> void:
 	_end_large()
 	var c: Node = vp.gui_get_hovered_control()
 	while c != null and not (c is BaseButton or c is UiCard):   # a keyword on a card, a label in a button
 		c = c.get_parent() if c.get_parent() is Control or c.get_parent() is CanvasGroup else null
-	var at: Vector2 = vp.get_canvas_transform().affine_inverse() * vp.get_mouse_position()
+	var at: Vector2 = vp.get_canvas_transform().affine_inverse() * where
 	if c == null:
 		_press = {"rect": Rect2(at, Vector2.ZERO), "at": at, "t": Time.get_ticks_msec(), "ctrl": null, "cid": ""}
 		return
@@ -403,16 +403,16 @@ static func _dust(g: Node2D, at: Vector2, w: float, n := 5, tint := Color(1, 1, 
 static func _sparks(g: Node2D, at: Vector2, n := 6) -> void:
 	for i in n:
 		var l := Line2D.new()
-		l.width = 2.2
-		l.points = PackedVector2Array([Vector2(-7, 0), Vector2(3, 0)])
+		l.width = 3.0
+		l.points = PackedVector2Array([Vector2(-15, 0), Vector2(4, 0)])
 		var gr := Gradient.new()
 		gr.set_color(0, Color(0.7, 0.18, 0.04, 0.0))
-		gr.set_color(1, Color(1.0, 0.8, 0.42))
+		gr.set_color(1, Color(1.0, 0.93, 0.68))
 		l.gradient = gr
 		l.position = at
 		g.add_child(l)
-		var v := Vector2.from_angle(randf_range(-2.75, -0.4)) * randf_range(120.0, 240.0)
-		var dur := randf_range(0.26, 0.4)
+		var v := Vector2.from_angle(randf_range(-2.75, -0.4)) * randf_range(190.0, 380.0)
+		var dur := randf_range(0.3, 0.46)
 		var tw := l.create_tween()
 		tw.tween_method(func(u: float):
 			var t := u * dur
@@ -557,6 +557,10 @@ static func seal(d := 0.0, at := Vector2(-1, -1), hold := 0.34) -> void:
 	if hold <= 0.1:
 		_kept_slip(g, _press.rect if _fresh() else Rect2())
 		hold = 0.16
+		if _fresh() and _press.rect.size.x > d * 1.8:   # at the end of the words, not over them
+			at.x = _press.rect.end.x - d * 0.42
+			if _press.rect.size.y > d * 1.6:
+				at.y = _press.rect.end.y - d * 0.5
 	_press_seal(g, at, d, hold * k, k == 1.0)
 
 ## The words just sealed, kept on show while their page goes: a cutting of the screen as it last stood.
@@ -566,6 +570,7 @@ static func _kept_slip(g: Node2D, r: Rect2) -> void:
 	var im := _tree.root.get_texture().get_image()
 	if im == null or im.is_empty():
 		return
+	r = r.grow(10.0)               # with the paper round them, torn off
 	var vis := _tree.root.get_visible_rect().size
 	var k := Vector2(im.get_size()) / vis
 	var px := Rect2i(Rect2((_tree.root.canvas_transform * r.position) * k, r.size * k)).intersection(Rect2i(Vector2i.ZERO, im.get_size()))
@@ -575,6 +580,11 @@ static func _kept_slip(g: Node2D, r: Rect2) -> void:
 	s.texture = ImageTexture.create_from_image(im.get_region(px))
 	s.scale = Vector2.ONE / k
 	s.position = r.get_center()
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/torn_slip.gdshader")
+	m.set_shader_parameter("noise", UiCard.NOISE)
+	m.set_shader_parameter("box", r.size)
+	s.material = m
 	g.add_child(s)
 	var tw := s.create_tween()
 	tw.tween_interval(0.3)

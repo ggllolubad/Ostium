@@ -154,7 +154,7 @@ func act(result: String) -> void:
 		var spent: bool = int(Run.meta.ostia) < before
 		Sfx.play({"smithy": "forge.upgrade", "infirmarium": "infirmary.treat", "chapter": "recruit"}.get(shop, "shop.buy") if spent else "shop.sell")
 	UiFeel.shop_act(shop, before, Vector2(L.dish[0], L.dish[1]), press_at if press_at != Vector2.ZERO else Vector2(800, 500),
-		Vector2(L.anvil[0] + L.anvil[2] / 2.0, 636) if shop == "smithy" else Vector2(-1, -1))
+		Vector2(L.anvil[0] + L.anvil[2] / 2.0 + 20.0, 640) if shop == "smithy" else Vector2(-1, -1))
 	ostia_before = -1
 
 func _process(delta: float) -> void:
