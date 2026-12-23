@@ -12,6 +12,9 @@ uniform int light_count = 0;
 uniform float depth_k = 1.0;   // the far layer takes a little less of an effect's light than the midground
 uniform float fx_gain = 0.7;
 uniform float fire_flicker = 0.06;
+uniform vec2 fade = vec2(0.0);   // from clear to full over these rows of the layer's own px (0, 0: no fade): where one layer runs into the next
+
+varying float row;
 
 varying vec2 world;
 varying vec4 vcol;
@@ -19,6 +22,7 @@ varying vec4 vcol;
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 	vcol = COLOR;
+	row = VERTEX.y;
 }
 
 vec3 to_lin(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), c)); }
@@ -49,5 +53,9 @@ void fragment() {
 	add *= depth_k * fx_gain;
 	// lit like the painted surface would be: the effect's colour times the paint, plus a little of it in the air
 	vec3 o = lin * (1.0 + fire_flicker * fl) + lin * add * 2.2 + add * 0.035;
+	if (fade.x != fade.y) {
+		float f = clamp((row - fade.x) / (fade.y - fade.x), 0.0, 1.0);
+		a.a *= f * f * (3.0 - 2.0 * f);
+	}
 	COLOR = vec4(to_srgb(o), a.a);
 }

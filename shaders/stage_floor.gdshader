@@ -1,0 +1,121 @@
+// The floor about the fighters' feet (2026-12-23): what their bodies keep from it and what it gives back of them. One strip under the figures.
+//   contact    the floor close to whatever touches it sees less of the room: tight under the sole, wider and paler round the body
+//   shadows    from this point of the floor a line to the lamp (or the sun) crosses the plane the figures stand on: if a figure is there, that
+//              light is missing here, and only that light (floor_tex: what the floor keeps without it, in the room's own colours). The farther the
+//              crossing, the softer the edge.
+//   reflection where the floor is wet, the figure upside down from its soles
+// `figures` is a small picture of the figures alone as they stand now (scripts/stage_light.gd make_view).
+shader_type canvas_item;
+render_mode unshaded, blend_premul_alpha;
+
+uniform sampler2D figures : filter_linear, repeat_disable;
+uniform vec4 view_rect = vec4(0.0, 96.0, 1600.0, 568.0);
+uniform bool stage_on = false;
+uniform sampler2D stage_tex : filter_linear, repeat_disable;
+uniform sampler2D floor_tex : filter_linear, repeat_disable;
+uniform sampler2D front_tex : filter_linear, repeat_disable;
+uniform vec4 stage_xf = vec4(0.0, 0.0, 1.0, 1.0);
+uniform vec2 floor_y = vec2(385.0, 480.0);
+uniform float feet_room_y = 424.2;
+uniform float plane_z = 6.3;
+uniform vec4 caster0 = vec4(0.0);
+uniform vec4 caster1 = vec4(0.0);
+uniform float soft0 = 0.1;
+uniform float soft1 = 0.1;
+uniform vec4 caster2 = vec4(0.0);
+uniform float soft2 = 0.1;
+uniform vec3 room_ink = vec3(0.04, 0.035, 0.04);
+uniform float contact_k = 0.85;
+uniform float cast_k = 2.2;      // a shadow is painted a little deeper than it is
+uniform float mirror_k = 0.55;
+
+varying vec2 world;
+
+void vertex() {
+	world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+}
+
+// the figures' picture at a place on their plane: painting units
+vec4 fig(vec2 rp) {
+	vec2 w = (rp - stage_xf.xy) / stage_xf.zw;
+	vec2 uv = (w - view_rect.xy) / view_rect.zw;
+	if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+		return vec4(0.0);
+	}
+	return textureLod(figures, uv, 0.0);
+}
+
+vec2 on_plane(float x, float y) {   // metres on the figures' plane -> painting units
+	return vec2(740.0 + x * 652.0 / plane_z, 300.0 - (y - 1.2) * 652.0 / plane_z);
+}
+
+float shadow(vec3 p, vec4 c, float sf, vec3 keep) {
+	if (c.w < 0.5 || min(keep.r, min(keep.g, keep.b)) > 0.985) {   // no such light, or it does not reach this floor
+		return 0.0;
+	}
+	vec3 d = c.w > 1.5 ? c.xyz : c.xyz - p;
+	if (abs(d.z) < 0.02) {
+		return 0.0;
+	}
+	float t = (plane_z - p.z) / d.z, far = length(d) * t;
+	if (far < -0.4 || (c.w < 1.5 && t > 1.0) || p.y + d.y * t > 4.0) {
+		return 0.0;
+	}
+	float r = 0.012 + clamp(far * sf, 0.0, 0.5);   // the shadow's edge, metres
+	float ry = r + min(0.03 * abs(d.y / d.z), 0.3);   // a low sun races up the body from one row of the picture to the next
+	float s = 0.0;
+	for (int i = 0; i < 9; i++) {   // the figures are drawn flat, but a body is a foot deep: three slices of it throw the shadow
+		float a = float(i) * 2.399963, k = sqrt((float(i) + 0.5) / 9.0) * r, tt = (plane_z + 0.04 * (float(i * 4 % 9) - 4.0) - p.z) / d.z;
+		vec3 q = p + d * max(tt, 0.0);
+		s += tt < 0.0 ? 0.0 : fig(on_plane(q.x + cos(a) * k, max(q.y + sin(a) * k / r * ry, 0.012))).a;
+	}
+	return smoothstep(0.02, 0.8, s / 9.0) * (1.0 - smoothstep(2.0, 4.0, far) * 0.6);
+}
+
+void fragment() {
+	vec2 rp = stage_xf.xy + world * stage_xf.zw;
+	if (rp.y < 372.0) {
+		discard;
+	}
+	float z = 1.2 * 652.0 / (rp.y - 300.0);
+	vec3 p = vec3((rp.x - 740.0) * z / 652.0, 0.0, z);
+	float v = clamp((rp.y - floor_y.x) / (floor_y.y - floor_y.x), 0.05, 0.95), u = rp.x / 1480.0;
+	vec4 f0 = textureLod(floor_tex, vec2(u, v / 4.0), 0.0);
+	vec3 f1 = textureLod(floor_tex, vec2(u, (1.0 + v) / 4.0), 0.0).rgb;
+	vec3 f2 = textureLod(floor_tex, vec2(u, (2.0 + v) / 4.0), 0.0).rgb;
+	vec3 fc = textureLod(floor_tex, vec2(u, (3.0 + v) / 4.0), 0.0).rgb;
+	// contact
+	float dz = z - plane_z;
+	float tight = 0.0, wide = 0.0;
+	if (abs(dz) < 1.4) {
+		for (int i = 0; i < 5; i++) {
+			float k = float(i) - 2.0;
+			tight += fig(on_plane(p.x + k * 0.035, 0.045)).a;
+			wide += fig(on_plane(p.x + k * 0.15, 0.10 + 0.14 * abs(k) + 0.25)).a;
+		}
+		tight *= 0.2 * exp(-dz * dz * (dz > 0.0 ? 40.0 : 60.0));
+		wide *= 0.2 * exp(-dz * dz * 4.5);
+	}
+	float con = 1.0 - (1.0 - 0.8 * tight) * (1.0 - 0.5 * wide);
+	vec3 keep = vec3(1.0) - contact_k * con * (1.0 - room_ink);
+	float s0 = shadow(p, caster0, soft0, f0.rgb), s1 = shadow(p, caster1, soft1, f1), s2 = shadow(p, caster2, soft2, f2);
+	keep *= mix(vec3(1.0), pow(max(f0.rgb, vec3(0.02)), vec3(cast_k)), s0);
+	keep *= mix(vec3(1.0), pow(max(f1, vec3(0.02)), vec3(cast_k)), s1);
+	keep *= mix(vec3(1.0), pow(max(f2, vec3(0.02)), vec3(cast_k)), s2);
+	// a colour kept unevenly (blue where the warm lamp is gone) is laid on as the floor's own colour in that light
+	float k = min(keep.r, min(keep.g, keep.b));
+	vec3 add = fc * (keep - k);
+	float a = 1.0 - k;
+	// wet floor
+	if (f0.a > 0.05 && rp.y > feet_room_y - 1.0) {
+		float dy = rp.y - feet_room_y;
+		float wob = sin(rp.y * 2.1 + rp.x * 0.05) * 0.5 + sin(rp.y * 0.9) * 0.5;
+		vec4 m = fig(vec2(rp.x + wob * dy * 0.05, feet_room_y - dy - 1.2));
+		float w = smoothstep(0.1, 0.8, f0.a) * mirror_k * exp(-dy * 0.03);
+		vec3 mc = clamp((m.rgb - 0.03 * m.a) * 1.15, 0.0, 1.0);
+		add = add * (1.0 - w * m.a * 0.6) + mc * w;
+		a = 1.0 - (1.0 - a) * (1.0 - w * m.a * 0.6);
+	}
+	float side = smoothstep(0.0, 60.0, rp.x) * smoothstep(1480.0, 1420.0, rp.x) * smoothstep(372.0, 384.0, rp.y) * (1.0 - smoothstep(480.0, 520.0, rp.y));
+	COLOR = vec4(add * side, a * side);
+}

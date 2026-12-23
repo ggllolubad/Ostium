@@ -7,6 +7,7 @@ extends RefCounted
 ## shadow on the far side) and each figure's cast shadows (shaders/unit_shadow).
 
 const MAX := 24
+const ROOM_FX := preload("res://shaders/room_fx.gdshader")
 const ROOM_SIZE := Vector2(1480, 470)
 static var lights: Array = []     # {pos: Vector2 (canvas px), range: float (canvas px), col: Color, I: float, kind: String}
 static var mats: Array = []       # weakrefs
@@ -39,6 +40,7 @@ static func load_room(room: String, layer: Control) -> void:
 			var c: Array = l.col
 			lights.append({"pos": p, "range": float(l.range) * k, "col": Color(c[0], c[1], c[2]), "I": float(l.I), "kind": String(l.kind),
 				"fill": bool(l.get("fill", false))})
+	StageLight.load_room(room, layer)
 	version += 1
 	refresh()
 
@@ -46,6 +48,7 @@ static func load_room(room: String, layer: Control) -> void:
 static func clear() -> void:
 	lights = []
 	fx.clear()
+	StageLight.clear()
 	active = false
 	version += 1
 	refresh()
@@ -82,7 +85,10 @@ static func _push(m: ShaderMaterial) -> void:
 		var I: float = e.I * _fx_fade(e, now)
 		pos.append(Vector4(e.pos.x, e.pos.y, e.range, e.kind))
 		col.append(Vector4(e.col.r, e.col.g, e.col.b, I))
-	for l in lights.slice(0, MAX - pos.size()):
+	# in a room whose light was measured (StageLight) the figures and their edges take that; only the effects' lights are laid on top. The
+	# painted room itself (shaders/room_fx) still flickers by the fires found in it
+	var room_lights: Array = [] if StageLight.on and m.shader != ROOM_FX else lights
+	for l in room_lights.slice(0, MAX - pos.size()):
 		var kind_id: float = {"flame": 0.0, "fire": 1.0, "window": 2.0, "moon": 3.0, "sky": 4.0}.get(l.kind, 0.0)
 		pos.append(Vector4(l.pos.x, l.pos.y, l.range, kind_id))
 		col.append(Vector4(l.col.r, l.col.g, l.col.b, l.I))
@@ -96,6 +102,7 @@ static func _push(m: ShaderMaterial) -> void:
 	m.set_shader_parameter("use_scene", active)
 	for k in look:
 		m.set_shader_parameter(k, look[k])
+	StageLight.push(m)
 
 # ------------------------------------------------------------------ effects' lights (Cole, 2026-12-07)
 ## Light thrown by what happens in the fight: the Elementalist's attuned course in the hand, a bolt or a flask in flight,

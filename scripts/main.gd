@@ -8,7 +8,9 @@ const FEET_Y := 466.0
 const BOARD_SCALE := 1.2
 ## Full-screen world (Cole, 2026-11-25): the room fills the screen and every panel is layered over it. The room is
 ## scaled so its floor line (the camera's feet line, 430 of 480) sits at FLOOR_Y; units stand on that line.
-const FLOOR_Y := 641.0
+## Since 2026-12-23 they stand a hand's breadth farther in (StageLight.FEET_ROOM_Y, 424 of 480), and their plates hang a little lower
+## (UiUnit.PLATE_DROP), so that the floor, with their shadows on it, is seen before their shoes.
+const FLOOR_Y := 632.0
 const ROOM_SCALE := 1.617
 const ROOM_POS := Vector2(800.0 - 800.0 * ROOM_SCALE, -40.0 - 96.0 * ROOM_SCALE)
 const BOARD_POS := Vector2(800.0 - 800.0 * BOARD_SCALE, FLOOR_Y - FEET_Y * BOARD_SCALE)
@@ -42,6 +44,9 @@ var ceil_ext: TextureRect   # the room's top edge carried up to a tall window's 
 var room_far: TextureRect
 var room_mid: TextureRect
 var room_fore: TextureRect
+var figure_view: SubViewport
+var stage_floor: ColorRect
+var flair_motes: CPUParticles2D
 var gauntlet_pos := 0
 var crypt := false   # the crypt beneath the church (data/crypt.json): the guided first descent
 var crypt_pos := 0
@@ -134,8 +139,8 @@ func _build_static() -> void:
 	add_child(room_root)
 	# below the painted room: its floor carried on to the screen's foot, darkening, under the hand
 	floor_ext = TextureRect.new()
-	floor_ext.position = Vector2(0, 700)
-	floor_ext.size = Vector2(1600, 300)
+	floor_ext.position = Vector2(0, 676)   # it comes up through the painting's last rows (which end at 720): no seam
+	floor_ext.size = Vector2(1600, 324)
 	floor_ext.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	floor_ext.stretch_mode = TextureRect.STRETCH_SCALE
 	floor_ext.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -190,6 +195,14 @@ func _build_static() -> void:
 	room_far = _room_layer()
 	room_mid = _room_layer()
 	board.add_child(field)
+	# the figures' shadows and reflections on the painted floor (scripts/stage_light.gd)
+	figure_view = StageLight.make_view(self)
+	stage_floor = StageLight.make_floor(figure_view)
+	add_child(stage_floor)
+	move_child(stage_floor, board.get_index())
+	board.visibility_changed.connect(func(): StageLight.wake(stage_floor, figure_view, board.visible))
+	for n in [self, board, field]:
+		StageLight.mark(n)
 	motes = CPUParticles2D.new()
 	motes.position = Vector2(800, 560)
 	motes.amount = 70
@@ -206,7 +219,7 @@ func _build_static() -> void:
 	motes.scale_amount_max = 3.0
 	motes.color = Color(0.85, 0.92, 0.88, 0.35)
 	board.add_child(motes)
-	UiFlair.motes(board, Rect2(80, 120, 1440, 420), 28)   # warm dust hanging in the room's light
+	flair_motes = UiFlair.motes(board, Rect2(80, 120, 1440, 420), 28)   # warm dust hanging in the room's light
 	room_fore = _room_layer()
 	var room_front := Control.new()   # the foreground layer draws in front of the units
 	room_front.scale = room_root.scale
@@ -247,23 +260,19 @@ func _build_static() -> void:
 	# the fight's own words, written along its top over a band of shadow so they read on any ground; laid out right
 	# to left from the margin, their keys in the tooltips (2026-12-17: were boxed buttons with "(P)" in them)
 	var wash := TextureRect.new()
-	var wgt := GradientTexture2D.new()
-	wgt.fill_from = Vector2(0, 0)
-	wgt.fill_to = Vector2(0, 1)
-	var wgg := Gradient.new()
-	wgg.set_color(0, Color(0.03, 0.02, 0.01, 0.78))
-	wgg.set_color(1, Color(0.03, 0.02, 0.01, 0.0))
-	wgt.gradient = wgg
-	wgt.width = 8
-	wgt.height = 64
-	wash.texture = wgt
-	wash.position = Vector2(900, 0)
-	wash.size = Vector2(700, 58)
+	var wim := Image.create(64, 32, false, Image.FORMAT_RGBA8)   # darkest at the top right, gone below and toward the title
+	for wy in 32:
+		for wx in 64:
+			wim.set_pixel(wx, wy, Color(0.03, 0.02, 0.01, 0.78 * (1.0 - (wy + 0.5) / 32.0) * smoothstep(0.0, 0.55, (wx + 0.5) / 64.0)))
+	wash.texture = ImageTexture.create_from_image(wim)
+	wash.position = Vector2(700, 0)
+	wash.size = Vector2(900, 58)
 	wash.stretch_mode = TextureRect.STRETCH_SCALE
 	wash.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	wash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	wash.set_meta("no_flair", true)
 	add_child(wash)
+	Stage.bleed(wash, Stage.RIGHT | Stage.TOP)
 	var bar := [
 		["Leave", "", "Return to the abbey. On a descent the fight is kept exactly as it stands: continue it from the church.", _leave],
 		["Chronicle", "log", "What has happened in this fight and, beside it, the order summary: what your Ordo will do this round and what the foes still do after it.", _toggle_log],
@@ -517,6 +526,10 @@ func _light_rooms() -> void:
 			continue
 		var m := RoomLight.material(sh)
 		m.set_shader_parameter("depth_k", pair[1])
+		if pair[0] == floor_ext:
+			m.set_shader_parameter("fade", Vector2(0.0, 42.0))
+		elif pair[0] == room_mid or pair[0] == room_fore:   # what stands near the eye runs down into the dark of the floor, never to a cut edge
+			m.set_shader_parameter("fade", Vector2(pair[0].size.y - 1.0, pair[0].size.y - 30.0))
 		(pair[0] as CanvasItem).material = m
 	if room_glow != null:
 		room_glow.visible = relit
@@ -560,6 +573,9 @@ func _set_room(room: String) -> void:
 	room_mid.texture = load("res://assets/art/rooms/%s_mid.%s" % [room, ext])
 	room_fore.texture = load("res://assets/art/rooms/%s_fore.%s" % [room, ext])
 	RoomLight.load_room(room, room_far)
+	StageLight.set_floor(stage_floor, figure_view)
+	StageLight.set_motes(motes)
+	flair_motes.modulate = StageLight.dust_colour()
 	_light_rooms()
 	# slow ambient sway: midground and foreground drift at different rates for depth
 	for pair in [[room_mid, 3.0, 7.0], [room_fore, 6.0, 5.0]]:

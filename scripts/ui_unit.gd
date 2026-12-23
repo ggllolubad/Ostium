@@ -36,6 +36,7 @@ var li_anim := {}           # the rig's motion hints: hand bone, strike / raise 
 var sunk: TextureRect       # a creature's second pose while it holds Block (rigs_li/<key>/full_sunk.webp)
 var body: CanvasGroup        # the rig drawn as one picture, lit by the fight's lights (shaders/unit_lit)
 var body_mat: ShaderMaterial
+var ring: Control            # the ring at the feet
 var shadow: ColorRect        # its shadows on the floor (shaders/unit_shadow)
 var shadow_mat: ShaderMaterial
 const UNIT_SH := preload("res://shaders/unit_lit.gdshader")
@@ -43,6 +44,8 @@ const SHADOW_SH := preload("res://shaders/unit_shadow.gdshader")
 const SHADOW_BOX := Vector2(1200, 520)   # long low-light shadows must fade out inside it, never end on a straight edge
 ## Display px per stored Living Ink rig px: the rooms' camera draws figures at 0.2971 of rig px, stored at 0.6.
 const LI_DISPLAY := 0.2971 / 0.6 * 1.18
+## The plate hangs this far below the feet (board px): the floor with the figure's shadow and contact shows between (2026-12-23).
+const PLATE_DROP := 13.0
 const MAX_RISE := 400.0   # display px a figure may stand above its feet
 var info: VBoxContainer
 var name_l: Label
@@ -80,7 +83,7 @@ func setup(m: Node, u: Dictionary, sz: Vector2, feet := 0.966) -> void:
 		tex = load(u.art)
 	var aspect := float(tex.get_width()) / tex.get_height()
 	sprite_size = Vector2(sz.y * aspect, sz.y)
-	size = Vector2(max(sprite_size.x, 220), sprite_size.y + 110)
+	size = Vector2(max(sprite_size.x, 220), sprite_size.y + 110 + PLATE_DROP)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	sprite = Control.new()
 	sprite.size = sprite_size
@@ -96,6 +99,7 @@ func setup(m: Node, u: Dictionary, sz: Vector2, feet := 0.966) -> void:
 		tr.size = sprite_size
 		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		body.add_child(tr)
+		StageLight.mark(tr)
 	else:
 		rig_scale = sprite_size.y / float(rig.h)
 		for l in rig.layers:
@@ -115,6 +119,7 @@ func setup(m: Node, u: Dictionary, sz: Vector2, feet := 0.966) -> void:
 				parts[g] = []
 			parts[g].append(tr)
 			body.add_child(tr)
+			StageLight.mark(tr)
 	_setup_info(u)
 
 ## Which Living Ink rig draws this unit: a hero on a path uses that path's rig when one exists.
@@ -147,7 +152,7 @@ func _setup_bone(u: Dictionary, key: String) -> void:
 		k = MAX_RISE / (gy - y0)
 	sprite_size = Vector2(x1 - x0, y1 - y0) * k
 	FEET = (gy - y0) / (y1 - y0)
-	size = Vector2(max(sprite_size.x, 220), sprite_size.y + 110)
+	size = Vector2(max(sprite_size.x, 220), sprite_size.y + 110 + PLATE_DROP)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	sprite = Control.new()
 	sprite.size = sprite_size
@@ -166,6 +171,7 @@ func _setup_bone(u: Dictionary, key: String) -> void:
 	bone.size = Vector2(x1 - x0, y1 - y0) * k
 	_make_body()
 	body.add_child(bone)
+	StageLight.mark(bone)
 	li_anim = j.get("anim", {}) if j.get("anim") is Dictionary else {}
 	var sp := "res://assets/art/rigs_li/%s/full_sunk.webp" % key
 	if ResourceLoader.exists(sp):
@@ -177,6 +183,7 @@ func _setup_bone(u: Dictionary, key: String) -> void:
 		sunk.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		sunk.visible = false
 		body.add_child(sunk)
+		StageLight.mark(sunk)
 	if j.has("variants"):
 		bone.set_variant(Data.ELEMENTS[int(u.get("attuned", 0))])
 	var m := MotionPlayer.new()
@@ -212,7 +219,7 @@ func _setup_info(u: Dictionary) -> void:
 	plate_top.draw.connect(_draw_plate_top)
 	plate.add_child(plate_top)
 	info = VBoxContainer.new()
-	info.position = Vector2(0, sprite_size.y * FEET + 8)
+	info.position = Vector2(0, sprite_size.y * FEET + 6 + PLATE_DROP)
 	info.size = Vector2(size.x, 100)
 	info.add_theme_constant_override("separation", 1)
 	info.scale = Vector2(0.84, 0.84)   # the board is drawn at 1.2: keep the plates compact over the floor
@@ -493,17 +500,26 @@ func _place_effects() -> void:
 			c.size = Vector2(w, rh)
 			x += w + gap
 
-func _draw() -> void:
+## The ring at the feet (selected, hovered, a target): a node of its own, so that the figures' own view (StageLight) does not see it.
+func _draw_ring() -> void:
 	var fy := feet_y()
 	var cx := size.x / 2
 	# feet ring: selection / targeting
 	if target_mode == 1 or selected or hovered:
 		var col := UiStyle.RED if target_mode == 1 else (UiStyle.GOLD_D if selected else UiStyle.BROWN)
-		var pts := PackedVector2Array()
-		for i in 49:
-			var a := TAU * i / 48.0
-			pts.append(Vector2(cx + cos(a) * sprite_size.x * 0.38, fy + sin(a) * 12))
-		draw_polyline(pts, col, 3.0 if target_mode == 1 else 2.5)
+		# as if painted on the floor round the feet: thin and faint where it runs behind them, full in front
+		var w0 := 3.0 if target_mode == 1 else 2.4
+		var rx := sprite_size.x * 0.38
+		for i in 48:
+			var a0 := TAU * i / 48.0
+			var a1 := TAU * (i + 1) / 48.0
+			var f: float = smoothstep(-0.35, 0.7, sin((a0 + a1) * 0.5))
+			ring.draw_line(Vector2(cx + cos(a0) * rx, fy + sin(a0) * 12.0), Vector2(cx + cos(a1) * rx, fy + sin(a1) * 12.0),
+				Color(col, lerpf(0.3 if target_mode != 1 else 0.5, 0.95, f)), lerpf(1.0, w0, f), true)
+
+func _draw() -> void:
+	if ring != null:
+		ring.queue_redraw()
 	# the plate (HP, block, stress) draws on its own child above the room's foreground layer
 	if plate != null:
 		plate.queue_redraw()
@@ -540,11 +556,12 @@ func _draw_plate() -> void:
 		w = min(w, room - 48.0)
 	# compact (Cole, 2026-12-06: the plates ran over the tops of the hands and hid the belt): name, the bar with its
 	# numbers on it, the stress strip, then what the unit is, in 80 px
-	var tab := Rect2(cx - w / 2 - 18, fy + 2, w + 36, 80)
+	fy += PLATE_DROP
+	var tab := Rect2(cx - w / 2 - 18, fy, w + 36, 80)
 	if TAB_BOX == null:
 		TAB_BOX = UiStyle.tex_box("btn_parch")
 	plate.draw_style_box(TAB_BOX, tab)
-	var r := Rect2(cx - w / 2, fy + 25, w, 16)
+	var r := Rect2(cx - w / 2, fy + 23, w, 16)
 	_hp_rect = r
 	if hp_bar != null:
 		hp_bar.position = r.position
@@ -946,6 +963,13 @@ func _make_body() -> void:
 		body_mat.set_shader_parameter("relit", bone != null and bone.relit())
 		body.material = body_mat
 	sprite.add_child(body)
+	for n in [self, sprite, body]:
+		StageLight.mark(n)
+	ring = Control.new()
+	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ring.draw.connect(_draw_ring)
+	add_child(ring)
+	move_child(ring, 0)
 	shadow = ColorRect.new()
 	shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shadow.show_behind_parent = true
@@ -962,7 +986,7 @@ func _make_body() -> void:
 func _light_tick() -> void:
 	if shadow == null or not is_inside_tree():
 		return
-	shadow.visible = RoomLight.active
+	shadow.visible = RoomLight.active and not StageLight.on   # a measured room has its shadows on the floor itself (stage_floor)
 	# the figure's views are made before the fight's room (and its lights) is set: take up the lit material when the
 	# room's lights arrive, drop it when they go
 	if RoomLight.active and body_mat == null and body != null:
@@ -972,7 +996,7 @@ func _light_tick() -> void:
 	elif not RoomLight.active and body_mat != null:
 		body.material = null
 		body_mat = null
-	if not RoomLight.active:
+	if not RoomLight.active or StageLight.on:
 		return
 	var feet_l := sprite.position + Vector2(sprite_size.x * 0.5, sprite_size.y * FEET - 6.0)
 	shadow.position = feet_l - SHADOW_BOX / 2.0
