@@ -116,3 +116,12 @@
 - Liquid: `spray21` (torn strands, water | toxin, for a throw or a fall), `inkFall21` (a pour). `letters21` = whole letters that grow. Warp over 10 on them = lightning.
 - `swap21` drops or changes strings of a shared place; `sail21`, `snow21` (tree feet), `tree21`, `noKneeShade21` (kneeling robe without the square of shade), `edgeFire21`, `yard21`, `meadow21`.
 - M.take toxin under a hit = maple leaf: leave it out on small foes. The stoa, tannery, salt pans (windmill behind his head) had stray things: look behind every head.
+
+## parts_el22.js (builder EN, 2026-12-23): fourth repairs, thirty-four cards
+- THE SIGNS: loading parts_el22 replaces frost, lightning, water, toxin, void in parts_el RUNES by the round ones of el_crib_notes (no rune look). Any card that shows a sign: `require('../parts_el22')`. Not with `softWater15` on a tall narrow face (zigzag).
+- Liquid: `spill22` (wells out of a crack or over a shoulder, one outline, uneven runs), `drenched22` (foe under a fall), `rope22` (twisting strands: only big, small it is a vine), `fling22` (water or slime in the air, separate clots), `pour22` (ink), `wetRuns22`, `pageBlot22`. Long runs with a round end = sausage: several short ones, never one or two long.
+- Lightning: `overFoe22`, `fallBolts22`, `groundBolts22`, `runBolt22` start as a hair (the kit's start blunt). Void in flight: `voidTrail22`. Light: `shaft22` (soft beam).
+- Cracks: several from the rim inward; from one middle point = stick man. `slag22`, `heap22`.
+- Things: `reed22`, `horn22`, `phial22` (clear), `iceBed22`, `inkJar22`, `plate22` + `eaten22`, `curtain22`, `gourd22`, `spout22` (gargoyle on its buttress), `kneelRobe22` (one knee; R.draw({ robe: false }) first, then hands on top).
+- Hands: `bentArm22` (round elbow), `notes22` (words along the arm), `knuckles22` (takes the seam off hand6), `foreArm22` (foe's forearm with wrist and cuff).
+- him leaning back: `rot` 11 with a small torso angle, else the skirt's corner stands out. Three triangles in a gourd's neck = a face; strands rising out of a page = tentacles.

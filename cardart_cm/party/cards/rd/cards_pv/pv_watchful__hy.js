@@ -1,9 +1,9 @@
 'use strict';
 // Watchful (pv-b2, 2026-12-22). A guest-house room in the dead of night, the shutters barred. He has not gone to bed: he sits on its edge at the right, bow spanned and loaded across his knees, by the light of one steady candle -> he is looking at the window -> in the cracks between the boards there are eyes, pair over pair.
 // Anchor: the candle between him and the eyes. Layers: room, shutters, eyes, bed -> him -> bow -> fists -> table, candle.
-const K = require('../r2kit'), P9 = require('../parts_pvz'), PV = require('../parts_pv'), X = require('../parts_x1'), Z = require('../parts_pv3'), E = require('../parts_fxe'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), P9 = require('../parts_pvz'), VZ = require('../parts_vez'), PV = require('../parts_pv'), X = require('../parts_x1'), Z = require('../parts_pv3'), E = require('../parts_fxe'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_watchful', { land: [330, 330] }), lit = '#ffd090', { G } = P9.guestRoom3().guestRoom(C, { w: [386, 652, 56, 322], gw: 9, n: 3, bright: 0.5, eyes: [[0, 128, 1], [1, 188, 1.05], [2, 110, 1], [3, 238, 1.1], [4, 176, 0.95], [2, 282, 1.05]] });
+  const C = hy.card('pv_watchful', { land: [330, 330] }), lit = '#ffd090', { G } = VZ.guestRoom(C, { w: [386, 652, 56, 322], gw: 17, n: 2, bright: 0.5, eyes: [[0, 140, 0.4, 1], [1, 262, 0.44, -1], [2, 176, 0.38, -1]] });
   const s = 0.98, bt = [936, 372], bw = PV.bow3(C, { butt: bt, dir: [-1, 0.02] }, { s: 0.98, cant: 56, state: 'loaded', span: 1.1, head: 'heavy' }), P = bw.P;
   const R = Z.him(C, { torso: 4, head: 4 }, { at: [850, 424], scale: s, mirror: true }, { n: P(1.05, -12, 6), f: P(2.45, -14, 0), feet: { n: [724, 572], f: [690, 566] } }, { lit, dx: -5, skip: [1] }); C.raw('<ellipse cx="720" cy="596" rx="110" ry="12" fill="#000" opacity="0.6" filter="url(#soft)"/>');
   // what he sits on: a heavy stool, its lit edge plain under his thighs

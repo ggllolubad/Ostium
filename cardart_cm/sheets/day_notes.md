@@ -19,3 +19,4 @@
 - blood_debt_token: the row of short shading strokes along the underside of her forearm reads as a row of scars: plain soft shadow instead (self-harm rule).
 - To hand out, m138: 5 pv_watchful, 10 pv_searching_gaze, 16 or_scarlet_line, 17 ve_six_rays, 22 ve_lift (HEAVY), 26 aff_foundry -> VZ. m139: all rows -> AY (a6d...), HEAVY only 24 al_fen_water.
 - bw_brittle: top of the foe's hood cut by the frame: lower him 15 px.
+- al_brine_splash: the water at the bucket's mouth still reads as striped cloth: fewer even bands, glassy, breaking edge.
