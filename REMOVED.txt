@@ -1,6 +1,6 @@
-assets/art/rigs_li/white_bear/39_jaw.webp
-assets/art/rigs_li/white_bear/39_jaw_s.webp
-assets/art/rigs_li/white_bear/40_sleeve.webp
-assets/art/rigs_li/white_bear/40_sleeve_s.webp
-assets/art/rigs_li/white_bear/41_head.webp
-assets/art/rigs_li/white_bear/41_head_s.webp
+assets/art/rigs_li/barrow_mason/25_hand_n.webp
+assets/art/rigs_li/barrow_mason/25_hand_n_s.webp
+assets/art/rigs_li/the_swollen/22_upperarm_n.webp
+assets/art/rigs_li/the_swollen/22_upperarm_n_s.webp
+assets/art/rigs_li/the_swollen/23_hand_n.webp
+assets/art/rigs_li/the_swollen/23_hand_n_s.webp
