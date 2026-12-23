@@ -1,7 +1,7 @@
 # Draws the art's final pictures on GitHub's machines (Cole said yes on 2026-12-23). It only draws: it never builds
-# the game, makes a release, or sends anything to itch, and it never touches a branch with the game in it. Each job hands its pictures over on a
-# small branch of its own, art-renders/<run>/<job>; art/process/render/fetch.py brings them home and deletes that branch. Somebody looks at
-# them before they are committed to sharp-4k. (Artifacts would be tidier, but the art team's workspace cannot reach the server they are stored on.)
+# the game, makes a release, or sends anything to itch, and it never touches a branch with the game in it. Each job hands its pictures over as
+# one commit on the branch art-hand-over (only its own files in it); art/process/render/fetch.py brings them home. Somebody looks at them before
+# they are committed to sharp-4k. That branch is never merged and may be deleted when the art pass is over. (Artifacts would be tidier, but the art team's workspace cannot reach the server they are stored on.)
 # Start it by pushing a changed art/process/render/queue.txt to sharp-4k. One line there is one job: see the head of that file.
 name: Art renders
 
@@ -38,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 340
     permissions:
-      contents: write   # for the hand-over branch only (last step)
+      contents: write   # for the branch art-hand-over only (last step)
     strategy:
       fail-fast: false
       max-parallel: 18   # a free account runs 20 jobs at once: two stay free for the playtest build
@@ -65,9 +65,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 art/process/render/collect.py /tmp/out
-          cd /tmp/out && git init -q -b out && git add -A && git -c user.name="art renders" -c user.email="noreply@github.com" commit -q -m "$SLUG"
-          for i in 1 2 3 4 5; do
-            git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push -q "https://github.com/$GITHUB_REPOSITORY" "HEAD:refs/heads/art-renders/$GITHUB_RUN_ID/$SLUG" && exit 0
-            sleep $((i * 10))
+          cd /tmp/out && git init -q && git add -A && T=$(git write-tree) && B=art-hand-over
+          export GIT_AUTHOR_NAME="art renders" GIT_AUTHOR_EMAIL=noreply@github.com GIT_COMMITTER_NAME="art renders" GIT_COMMITTER_EMAIL=noreply@github.com
+          U="https://github.com/$GITHUB_REPOSITORY"; H="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          for i in $(seq 1 30); do   # others hand over at the same moment: take the newest tip and try again
+            P=""; if git -c http.extraheader="$H" fetch -q --depth 1 "$U" "$B" 2>/dev/null; then P="-p $(git rev-parse FETCH_HEAD)"; fi
+            C=$(git commit-tree "$T" $P -m "$SLUG")
+            git -c http.extraheader="$H" push -q "$U" "$C:refs/heads/$B" 2>/dev/null && { echo "handed over $C"; exit 0; }
+            sleep $((RANDOM % 8 + 2))
           done
           exit 1

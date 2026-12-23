@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""fetch.py [--wait] [--into <repo root>] [name part ...]: brings the finished pictures of the "Art renders" runs into the work tree and deletes their hand-over branches.
+"""fetch.py [--wait] [--into <repo root>] [name part ...]: brings the finished pictures of the "Art renders" runs into the work tree (from the branch art-hand-over: one commit a job, its tree holds only that job's files).
    Look at them at 1:1, then ship them. It can be called again and again while a run goes on.   fetch.py --list: what the newest run has done, is drawing, or failed."""
 import json, os, re, subprocess as s, sys, time, fcntl
 A = sys.argv[1:]; R = os.path.abspath(os.path.dirname(os.path.abspath(__file__)) + '/../../..') + '/'; REPO = 'repos/ggllolubad/ostium/actions/'
@@ -22,20 +22,28 @@ def jobs():
             d = api(f'runs/{x["id"]}/jobs?per_page=100&page={n}')['jobs']; J += d; n += 1
             if len(d) < 100: break
     return [j for j in J if j['name'] != 'list']
+MEM = '/home/claude/team/fetched.txt'; BR = 'art-hand-over'
+def take(c, name):
+    """one job's commit: its tree holds that job's files and nothing else"""
+    files = [x for x in git('ls-tree', '-r', '-z', '--name-only', c).decode().split('\0') if x]
+    for x in files:
+        assert '..' not in x.split('/') and x.split('/')[0] in ('assets', 'data', 'art', 'REMOVED.txt'), x
+        b = git('cat-file', 'blob', f'{c}:{x}')
+        if x == 'REMOVED.txt': [os.remove(os.path.join(into, g)) for g in b.decode().split('\n') if g.startswith(('assets/', 'data/')) and '..' not in g and os.path.exists(os.path.join(into, g))]; continue
+        os.makedirs(os.path.dirname(os.path.join(into, x)), exist_ok=True); open(os.path.join(into, x), 'wb').write(b)
+    open(MEM, 'a').write(c + '\n'); print('fetched', name, len(files), 'files', flush=True)
 def bring():
     with open('/tmp/art_fetch.lock', 'w') as L:
-        fcntl.flock(L, fcntl.LOCK_EX)
-        for l in git('ls-remote', '--heads', 'origin', 'art-renders/*').decode().splitlines():
-            ref = l.split('\t')[1]; name = ref.split('/')[-1]
-            if A and not any(x in name for x in A): continue
-            git('fetch', '-q', '--depth', '1', 'origin', f'+{ref}:refs/art-fetch/x')
-            files = [x for x in git('ls-tree', '-r', '-z', '--name-only', 'refs/art-fetch/x').decode().split('\0') if x]
-            for x in files:
-                assert '..' not in x.split('/') and x.split('/')[0] in ('assets', 'data', 'art', 'REMOVED.txt'), x
-                b = git('cat-file', 'blob', f'refs/art-fetch/x:{x}')
-                if x == 'REMOVED.txt': [os.remove(os.path.join(into, g)) for g in b.decode().split('\n') if g.startswith(('assets/', 'data/')) and '..' not in g and os.path.exists(os.path.join(into, g))]; continue
-                os.makedirs(os.path.dirname(os.path.join(into, x)), exist_ok=True); open(os.path.join(into, x), 'wb').write(b)
-            git('push', '-q', 'origin', f':{ref}'); print('fetched', name, len(files), 'files', flush=True)
+        fcntl.flock(L, fcntl.LOCK_EX); mem = set(open(MEM).read().split()) if os.path.exists(MEM) else set()
+        for l in git('ls-remote', '--heads', 'origin', 'art-renders/*').decode().splitlines():   # the first big run handed over on a branch per job
+            c, ref = l.split('\t'); name = ref.split('/')[-1]
+            if c in mem or (A and not any(x in name for x in A)): continue
+            git('fetch', '-q', '--depth', '1', 'origin', f'+{ref}:refs/art-fetch/x'); take(c, name)
+        if not git('ls-remote', '--heads', 'origin', BR).strip(): return
+        git('fetch', '-q', 'origin', f'+refs/heads/{BR}:refs/art-fetch/hand')
+        for l in git('log', '--reverse', '--format=%H %s', 'refs/art-fetch/hand').decode().splitlines():
+            c, name = l.split(' ', 1)
+            if c not in mem and (not A or any(x in name for x in A)): take(c, name)
 while True:
     J = jobs(); [j.update(name=re.sub(r'[^A-Za-z0-9_-]+', '-', j['name'])[:80]) for j in J]; J = [j for j in J if not A or any(x in j['name'] for x in A)]; left = [j['name'] for j in J if j['status'] != 'completed']; bad = [f"{j['name']} ({j['html_url']})" for j in J if j['conclusion'] not in (None, 'success')]
     if not lst: bring()
