@@ -15,6 +15,9 @@ function hushChild() {
   f.joint('board', [298, 784], null).joint('head', one([2, -28]), 'board').joint('fist', one([66, 0]), 'board').joint('hoop', one([0, -96]), 'board').joint('charms', one([14, -196]), 'hoop').joint('strap', one([66, 24]), 'board');
   f.bone('root'); scuff(f, [300, GY], 104, { n: 13, ry: 8 });
 
+  // drift against the foot of the board: it stays where it is when the board jumps
+  snowOn(f, G, [[214, 791], [240, 789], [268, 788], [300, 791]], 16, { cast: false }); snowOn(f, G, [[318, 792], [346, 789], [366, 789], [398, 792]], 10, { cast: false });
+
   // ---- the carrying strap, still in the bow it had over somebody's forehead, its end frozen down
   f.bone('strap'); { const q = [one([60, 20]), [392, 676], [412, 716], [408, 752], [426, 776], [462, 783], [492, 779]]; f.stroke(q.slice(3).map(p => add(p, [0, 6])), 12, '#1a2130', { op: 0.4 }); G.strap(q, 12, P5.SMOKE, { st: '#d9ceb2' }); band(f, G, [[398, 684], [411, 712], [410, 740]], 9, [P5.SEAL, P5.HIDE], 0, 'bar'); cordTo(f, [[492, 779], [506, 774], [518, 783]], 2.6); cordTo(f, [[492, 780], [504, 784], [512, 788]], 2.4); G.hoar([[404, 700], [418, 734], [414, 760]], 6, [0.2, 1], 0.7); }
 
@@ -27,7 +30,7 @@ function hushChild() {
 
   // ---- the lining, and the bag it is laced into
   f.bone('board'); ruff(f, b([-44, -40], [-52, -78], [-38, -112], [2, -126], [42, -110], [56, -76], [48, -38]), 22, p => norm(sub(p, one([3, -62]))), { k: 9, rows: [[1, 2, 1], [0.8, 1, 1]] });
-  f.flat(b([-44, -30], [-48, -74], [-34, -104], [4, -116], [40, -102], [50, -72], [48, -30]), '#171a22');
+  hide(f, G, b([-46, -20], [-50, -74], [-36, -106], [4, -118], [42, -104], [52, -72], [50, -20]), [cap(b([-40, -90], [-44, -24]), 13), cap(b([44, -90], [44, -24]), 13), cap(b([-40, -40], [2, -30], [44, -40]), 20, 0.9), cap(b([-40, -58], [2, -46], [44, -58]), 14, 0.8)], P5.FUR, { dark: 0.42, hair: 12, flow: () => [0.05, 1] });   // the lining all the way down: what shows when the head moves
   { const o = [[-46, -36], [-24, -26], [2, -20], [30, -24], [54, -36], [60, -4], [58, 40], [48, 80], [28, 108], [2, 116], [-26, 110], [-48, 82], [-58, 40], [-56, -4]], T = [[-52, 0], [56, 0], [-52, 30], [55, 30], [-48, 60], [48, 60], [-38, 88], [38, 88]];
     const lace = [[[-52, 0], [0, 17], [55, 30]], [[56, 0], [4, 17], [-52, 30]], [[-52, 30], [0, 46], [48, 60]], [[55, 30], [2, 46], [-48, 60]], [[-48, 60], [0, 75], [38, 88]], [[48, 60], [2, 75], [-38, 88]]];
     hide(f, G, B(o), [cap(b([2, -14], [1, 40], [1, 84]), [60, 58, 42], 0.95), ...lace.map(q => fo(B(q), [7, 9, 7], -0.75)), ...[[-26, 14], [28, 14], [0, 31], [-28, 45], [28, 45], [0, 60], [-24, 76], [24, 74], [0, 92], [0, 2]].map(p => el(one(p), 24, 17, 8, { add: true }))], P5.HIDE, { flow: p => norm([(p[0] - 300) * 0.004, 1]), hair: 8, gap: 5.2, hw: 1.4, cast: true, tuft: 1.6, after: () => { seam(f, b([2, -20], [3, 40], [1, 114])); } });
@@ -71,8 +74,6 @@ function hushChild() {
     { const c = add(hang(-10, 11), [0, 9]); G.form([add(c, [-3, -10]), add(c, [4, -9]), add(c, [7, -2]), add(c, [6, 8]), add(c, [9, 17]), add(c, [2, 14]), add(c, [-5, 19]), add(c, [-4, 9]), add(c, [-7, 0])], [cap([add(c, [0, -6]), add(c, [0, 10])], [7, 4])], P5.BONE, { cast: true, o: { step: 1.2, hatch: 0 }, iw: 1.3, ih: 2.3 }); f.flat(ell(add(c, [2, -5]), 1.1, 1.1, 0, 6), INK); f.line([add(c, [-6, 3]), add(c, [-10, 8])], 2, P5.BONE[2]); f.line([add(c, [6, 3]), add(c, [9, 7])], 2, P5.BONE[2]); }
     { const e = hang(22, 6); hide(f, G, [add(e, [-5, 0]), add(e, [5, 0]), add(e, [7, 16]), add(e, [6, 30]), add(e, [0, 35]), add(e, [-6, 30]), add(e, [-7, 14])], [cap([add(e, [0, 2]), add(e, [0, 28])], [6, 7])], P5.GREY, { hair: 7, gap: 4, hw: 1.3, tuft: 3, tuftGap: 6 }); G.strap([add(e, [-6, 3]), add(e, [6, 3])], 4, P5.SMOKE); for (const x of [-3, 0, 3]) f.stroke([add(e, [x, 29]), add(e, [x, 33]), add(e, [x + 0.5, 37])], 1.6, INK, { op: 0.8 }); }
     { const c = add(hang(50, 12), [0, 9]); G.form([add(c, [-4, -10]), add(c, [4, -10]), add(c, [6, 0]), add(c, [4, 10]), add(c, [-4, 10]), add(c, [-6, 0])], [cap([add(c, [0, -9]), add(c, [0, 9])], 6)], P5.WOOD, { cast: true, o: { hatch: 0, step: 1.2 }, iw: 1.3, ih: 2.3 }); for (const x of [-3.4, 3.4]) f.stroke([add(c, [x, -9]), add(c, [x * 1.5, 0]), add(c, [x, 9])], 2, P5.BONE[1]); cordTo(f, [add(c, [0, 10]), add(c, [3, 18]), add(c, [1, 25])], 1.4, '#d5cfc0'); f.flat(ell(add(c, [1, 26]), 2.4, 2.4, 0, 7), P5.BONE[1], { stroke: INK, sw: 1.1 }); } }
-  // drift against the foot of the board
-  f.bone('board'); snowOn(f, G, [[214, 791], [240, 789], [268, 788], [300, 791]], 16, { cast: false }); snowOn(f, G, [[318, 792], [346, 789], [366, 789], [398, 792]], 10, { cast: false });
   return f;
 }
 module.exports = { build: hushChild, heroes: [{ key: 'hush_child', name: 'Hush-Child', tier: 'small', w: 600, h: 820, flip: true, build: hushChild }] };

@@ -82,10 +82,10 @@ function drumSeer() {
     const bd = h([0.37, -0.27], [0.18, -0.28], [-0.06, -0.21], [-0.3, -0.05], [-0.48, 0.04]); fringe(bd.slice(0, 3), 13, [0.1, 1], 13, 1.4, P5.SMOKE); band(f, G, bd, 12, [P5.SEAL, P5.HIDE], 0, 'tooth'); beads(f, bd.map(p => add(p, [0, 8])), 1.9, { pat: [1, 1, 0] }); for (const p of [h([-0.5, 0.05])[0]]) { strip(p, norm([-0.35, 1]), 58, 3, P5.SMOKE); strip(add(p, [4, 0]), norm([-0.12, 1]), 48, 3, P5.SMOKE); } G.hoar(h([0.1, -0.6], [-0.2, -0.62], [-0.44, -0.42]), 7, [-0.2, -1], 0.8); ici(f, [add(h([-0.14, -0.56])[0], [30, -50]), add(h([-0.14, -0.56])[0], [46, -54])], 2, 10, 24, { w: 4 }); }
 
   // ================= the drum. Seen through its hole: the bar behind the skin, and his fingers round it
-  f.bone('hand_n'); { const HO = [0.05, 0.1], hr = [0.3, 0.27], hole = Array.from({ length: 15 }, (_, i) => { const a = i / 15 * 6.283, r = rnd(f, 0.95, 1.06); return D([HO[0] + Math.cos(a) * hr[0] * r, HO[1] + Math.sin(a) * hr[1] * r])[0]; });
+  f.bone('drum'); { const HO = [0.05, 0.1], hr = [0.3, 0.27], hole = Array.from({ length: 15 }, (_, i) => { const a = i / 15 * 6.283, r = rnd(f, 0.95, 1.06); return D([HO[0] + Math.cos(a) * hr[0] * r, HO[1] + Math.sin(a) * hr[1] * r])[0]; });
     f.bone('drum'); // the inside of the hoop, far wall
     const bar0 = D([-0.98, 0.34])[0], bar1 = D([0.98, -0.12])[0]; horn(f, G, [bar0, lerp(bar0, bar1, 0.5), bar1], [6, 6.4, 6], P5.WOOD, {});
-    f.bone('hand_n'); { const c = lerp(bar0, bar1, 0.53), a = Math.atan2(bar1[1] - bar0[1], bar1[0] - bar0[0]); fist(f, add(c, [6, 42]), c, a, 40, sk5(S.dk(SK, 0.12)), { lk: 0.8, thumb: false }); }
+    f.bone('drum'); { const c = lerp(bar0, bar1, 0.53), a = Math.atan2(bar1[1] - bar0[1], bar1[0] - bar0[0]); fist(f, add(c, [6, 42]), c, a, 40, sk5(S.dk(SK, 0.12)), { lk: 0.8, thumb: false }); }
     f.bone('drum'); const rim = ell([0, 0], 1.06, 1.05, 0, 30).map(p => D(p)[0]), skin = ell([0, 0], 0.97, 0.965, 0, 30).map(p => D(p)[0]), back = rim.map(p => add(p, [-17, 4])), id = f.id('dr'), T_ = ['#f4efe2', '#e0d8c6', '#bdb4a3', '#827b73', '#46434a'];
     // the depth of the hoop on its left side; open in the middle so that the hole stays a hole
     f.defs.push(`<clipPath id="${id}"><path clip-rule="evenodd" d="${E.smooth(back)}${E.smooth(hole)}"/></clipPath><clipPath id="${id}b"><path clip-rule="evenodd" d="${E.smooth(rim)}${E.smooth(hole)}"/></clipPath>`);
