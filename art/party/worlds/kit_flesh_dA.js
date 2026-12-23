@@ -108,7 +108,9 @@ function limb2(f, S, J, W, ws, p, bones, o = {}) {
   const L = norm(f.o.light), au = (nu[0] * L[0] + nu[1] * L[1]) * su > 0 ? -1 : 1, av = (nv[0] * L[0] + nv[1] * L[1]) * sv > 0 ? -1 : 1;   // the side of each half that turns from the light
   const hd = E.len(sub(J, S)), cz = -h[0] * 0.8 / hd;   // the round head of the limb, so it can turn at its root
   const O = [pu(cz, 0), pu(cz * 0.82, h[0] * 0.56), pu(cz * 0.3, h[0] * 0.94), pu(0.06, h[0] * 1.03), pu(0.2, h[0] * 0.97), pu(0.36, h[1] * 0.88), pu(0.54, h[1] * 0.98), pu(0.72, h[1] * 0.84), pu(0.88, h[2] * 0.94), bl(u, 1.05), bl(v, 1.02), pv(0.15, h[3] * 0.96), pv(0.3, h[3] * 1.04), pv(0.52, h[3] * 0.88), pv(0.78, h[4] * 1.14), pv(1.02, h[4])];
-  const I = [pv(1.02, -h[4]), pv(0.8, -h[4] * 1.1), pv(0.58, -h[3] * 0.88), pv(0.36, -h[3] * 1.14), pv(0.18, -h[3] * 1.02), [...add(J, mul(bi, h[2] * 0.98)), 1], pu(0.74, -h[1] * 0.86), pu(0.52, -h[1] * 1.12), pu(0.34, -h[1] * 1.1), pu(0.18, -h[0] * 0.9), pu(0.04, -h[0] * 0.98), pu(cz * 0.36, -h[0] * 0.92), pu(cz * 0.84, -h[0] * 0.54)];
+  let I = [pv(1.02, -h[4]), pv(0.8, -h[4] * 1.1), pv(0.58, -h[3] * 0.88), pv(0.36, -h[3] * 1.14), pv(0.18, -h[3] * 1.02), [...add(J, mul(bi, h[2] * 0.98)), 1], pu(0.74, -h[1] * 0.86), pu(0.52, -h[1] * 1.12), pu(0.34, -h[1] * 1.1), pu(0.18, -h[0] * 0.9), pu(0.04, -h[0] * 0.98), pu(cz * 0.36, -h[0] * 0.92), pu(cz * 0.84, -h[0] * 0.54)];
+  // a limb folded hard on itself: its two inner edges would cross before the joint, so they stop where they meet
+  { let done = false; for (let i = 0; i < 5 && !done; i++) for (let j = I.length - 2; j > 5 && !done; j--) { const A = I[i], B = I[i + 1], C = I[j], Dd = I[j + 1], r1 = sub(B, A), r2 = sub(Dd, C), q = r1[0] * r2[1] - r1[1] * r2[0], e = sub(C, A), t = (e[0] * r2[1] - e[1] * r2[0]) / q, z = (e[0] * r1[1] - e[1] * r1[0]) / q; if (t > 0 && t < 1 && z > 0 && z < 1) { I = [...I.slice(0, i + 1), [...lerp(A, B, t), 1], ...I.slice(j + 1)]; done = true; } } }
   const poly = [...O, ...I], r = h[2] * 1.5, dd = p.dd;
   split(f, () => {
     f.part(poly, flesh(f, p, { shade: 0, inkW: 0, inkHeavy: 0, hatch: false, hi: 0, texOp: o.texOp ?? 0.14, castOp: 0.3 }));
