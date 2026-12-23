@@ -46,7 +46,7 @@ static H map(v3 p) { H h = {99, 0};
     { float b = fmaxf(HZF - .8f - p.z, p.y - HTOP - .8f); if (b > .5f) put(h, b, YEW); else { put(h, hedge(p) * .68f, YEW); float v = voids(p); if (v < .3f && p.z > HZF - .4f) put(h, fmaxf(HZF + .7f - p.z, v - .1f), VOIDM); } }
     for (auto &e : EY) { v3 q = p - e.c; if (len(q) > e.r * 3) { put(h, len(q) - e.r * 2, EYEL); continue; } put(h, eyeball(q, e.r, e.o, pt), pt ? EYEB : EYEL); }
     // trees in flower beyond
-    { const Tree *T[] = {&T0, &T1, &T2, &T3}; for (auto t : T) { float d = treeD(p, *t); put(h, d, TREEM); if (d < .8f && d > .02f && p.y > 4.6f) { Vo v = voro(p * 2.2f); float b = (v.a - .10f - .22f * v.r) / 2.2f; if (v.r > .38f) put(h, fmaxf(b + .03f * ns(p * 9.f), d - .42f) * .7f, BLOOM); } } }
+    { const Tree *T[] = {&T0, &T1, &T2, &T3}; for (auto t : T) { float d = treeD(p, *t); put(h, d, TREEM); if (d >= .8f) put(h, d - .3f, BLOOM); else if (p.y > 4.6f) { float m = ss(-.20f, .35f, ns(p * 1.25f)), b = d - .13f * m + .015f; if (b < .3f) b -= .20f * m * sat(.62f - voro(p * 5.f).a); /* blossom sits on the boughs in crusts, thick here and gone there: nothing of it may hang in the air */ put(h, b * .6f, BLOOM); } } }
     // the hoops, bound willow, leaves and roses over them
     for (int i = 0; i < 4; i++) { const float *k = HP[i]; v3 q = p - V(k[0], 0, k[1]); if (fabsf(q.x) > k[2] + 1.f || fabsf(q.z) > 1.f || q.y > k[3] + 1.f) { put(h, fmaxf(fmaxf(fabsf(q.x) - k[2] - .7f, fabsf(q.z) - .7f), q.y - k[3] - .7f), WILL); continue; } float sp = k[3] - k[2], x = q.y < sp ? fabsf(q.x) - k[2] : len2(q.x, q.y - sp) - k[2], al = q.y < sp ? q.y * (q.x > 0 ? 1 : -1) : 9 + atan2f(q.y - sp, q.x) * k[2]; float d = 9; for (int s = 0; s < 3; s++) { float g = al * 5.f + s * 2.094f; d = fminf(d, len2(x - .055f * cosf(g), q.z - .055f * sinf(g)) - .030f); } put(h, d * .75f, WILL); float m = len2(x - .03f, q.z + .02f) - .13f - .17f * ns(V(al * 1.2f, i * 3, 1)) - .14f * ss(sp * .5f, k[3], q.y) ; if (m < .3f) { m -= leaves(p, .16f).out; } put(h, m * .6f, LEAF); }
     for (auto &r : RO) { v3 q = p - r.c; float d = len(q) - r.R * 1.5f; put(h, d > .2f ? d : rose(q, r.R, r.s), ROSE); }
@@ -70,7 +70,7 @@ static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; static const
     case SKY_ID: paleSky(s, SK, 3); break;
     case GRAV: { Vo v = voro(V(p.x * 15, 1, p.z * 15)); s.al = mix3(hex(0x6e6660), hex(0xb4aaa0), .3f + .5f * v.r + .3f * fbm(p * 1.1f, 4)); s.al = mix3(s.al, hex(0x2c2422), .7f * ss(-.05f, .4f, ns(V(p.x * .7f, 5, p.z * .5f)) + .2f * ns(p * 3.f))); s.ln = .3f * ss(.10f, .03f, v.b - v.a) * (s.px < .016f); float e, t = petals(p.x, p.z, .22f, e); if (t > 0) { s.al = mix3(HUE[(int)(t * 13) & 3], hex(0x6a4a3c), .45f * t); s.ln = .7f * ss(.05f, .01f, e) * (s.px < .02f); } s.wet = .15f; break; }
     case LAWN: { float n = fbm(p * 1.2f, 4); s.al = mix3(hex(0x1c1a18), hex(0x3e4630), .4f + .7f * n); s.al = mix3(s.al, hex(0x6a5c48), .4f * ss(.1f, .5f, ns(V(p.x * 2, 1, p.z * 2)))); float f = fr(p.x * 16 + 1.8f * ns(p * 4.f)); s.ln = .35f * ss(.15f, .05f, fminf(f, 1 - f)) * (s.px < .02f) * ss(-.1f, .3f, ns(p * 1.7f)); float e, t = petals(p.x, p.z, -.02f, e); if (t > 0) { s.al = mix3(HUE[(int)(t * 13) & 3], hex(0x6a4a3c), .5f * t); s.ln = .6f * ss(.05f, .01f, e) * (s.px < .02f); } break; }
-    case YEW: { yewSurf(s, .02f); fur(s, .62f * ss(.34f, .60f, ns(p * .75f + V(1, 4, 6)) + .30f * ns(p * 3.f) + .16f * ns(p * 9.f)) * (s.n.z < -.2f)); float v = voids(p); s.al = mix3(s.al, s.al * .2f, ss(.22f, .02f, v)); break; }
+    case YEW: { yewSurf(s, .02f); fur(s, .26f * ss(.34f, .60f, ns(p * .75f + V(1, 4, 6)) + .30f * ns(p * 3.f) + .16f * ns(p * 9.f)) * (s.n.z < -.2f)); float v = voids(p); s.al = mix3(s.al, s.al * .2f, ss(.22f, .02f, v)); break; }
     case VOIDM: voidSurf(s); break;
     case WILL: { float f = fr((p.x + p.y * 1.4f) * 16); s.al = mix3(hex(0x3c302a), hex(0x80685a), .5f + .5f * ns(p * 9.f)); s.ln = .3f * ss(.16f, .05f, fminf(f, 1 - f)) * (s.px < .012f); fur(s, .8f * ss(.2f, .5f, ns(p * 2.f))); break; }
     case LEAF: { float L = id0 >= 2000 ? .13f : .16f; leafSurf(s, leaves(p, L), hex(0x1e2c1e), hex(0x6c7c4c), L, .10f); break; }
@@ -85,7 +85,7 @@ static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; static const
     case EYEB: { if (id0 >= 2000) { eyeSurf(s, (p - V(-3.72f, 1.90f, 3.38f)) * (1 / .062f), .15f, -.05f, V(.50f, .36f, .62f)); break; } const Ey *b = &EY[0]; float bd = 9; for (auto &e : EY) { float d = len(p - e.c); if (d < bd) { bd = d; b = &e; } } eyeSurf(s, (p - b->c) * (1 / b->r), b->gx, b->gy, V(.52f, .40f, .64f)); break; }
     case EYEL: s.al = mix3(hex(0x3c2c36), hex(0x7a5c68), .5f + .5f * ns(p * 14.f)); s.wet = .6f; break;
     case TREEM: barkSurf(s, atan2f(s.n.x, s.n.z), .2f, hex(0x5c5260), hex(0x948896)); break;
-    case BLOOM: s.al = mix3(hex(0xa8808e), hex(0xe4c0c6), .5f + .5f * ns(p * 5.f)); { Vo v = voro(p * 9.f); s.ln = .3f * ss(.10f, .03f, v.b - v.a); } s.gv = V(.05f, .035f, .04f); break;
+    case BLOOM: { Vo v = voro(p * 5.f); s.al = mix3(hex(0x7c5a66), hex(0xdcb6be), .15f + .75f * v.r + .25f * s.n.y) * mixf(1.f, .5f, ss(.30f, .60f, v.a)); s.ln = .35f * ss(.12f, .03f, v.b - v.a); } s.gv = V(.05f, .035f, .04f); break;
     case IRON: blackIron(s, .8f); s.al = s.al * 1.3f; break;
   }
   s.id = id0; }
