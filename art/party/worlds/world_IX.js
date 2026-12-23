@@ -1802,13 +1802,13 @@ function barrowKing() {
 
 module.exports = {
   heroes: [
-    { key: 'barrow_king', name: 'The Barrow King', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: barrowKing },
-    { key: 'barrow_thane', name: 'Barrow Thane', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: barrowThane },
+    { key: 'barrow_king', name: 'The Barrow King', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: require('./barrow_king').heroes[0].build },
+    { key: 'barrow_thane', name: 'Barrow Thane', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: require('./barrow_thane').heroes[0].build },
     { key: 'rot_witch', name: 'Rot Witch', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: require('./rot_witch').rotWitch },
     { key: 'barrow_draugr', name: 'Barrow Draugr', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./barrow_draugr').heroes[0].build },
-    { key: 'frostbitten_leper', name: 'Frostbitten Leper', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: leper },
-    { key: 'mould_wight', name: 'Mould Wight', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: mouldWight },
-    { key: 'plague_wolf', name: 'Plague Wolf', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: plagueWolf },
-    { key: 'grave_worm', name: 'Grave Worm', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: graveWorm },
+    { key: 'frostbitten_leper', name: 'Frostbitten Leper', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./frostbitten_leper').heroes[0].build },
+    { key: 'mould_wight', name: 'Mould Wight', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./mould_wight').heroes[0].build },
+    { key: 'plague_wolf', name: 'Plague Wolf', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: require('./plague_wolf').heroes[0].build },
+    { key: 'grave_worm', name: 'Grave Worm', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: require('./grave_worm').heroes[0].build },
   ],
 };
