@@ -1683,7 +1683,7 @@ module.exports = {
   heroes: [
     { key: 'riven_jarl', name: 'The Riven Jarl', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: require('./riven_jarl').heroes[0].build },
     { key: 'jotun_thane', name: 'Jotun Thane', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: require('./jotun_thane').heroes[0].build },
-    { key: 'twinflame_seeress', name: 'Twinflame Seeress', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: seeress },
+    { key: 'twinflame_seeress', name: 'Twinflame Seeress', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: require('./twinflame_seeress').heroes[0].build },
     { key: 'fissure_worm', name: 'Fissure Worm', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: require('./fissure_worm').heroes[0].build },
     { key: 'magma_hound', name: 'Magma Hound', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: require('./magma_hound').heroes[0].build },
     { key: 'obsidian_shieldmaiden', name: 'Obsidian Shieldmaiden', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./obsidian_shieldmaiden').heroes[0].build },

@@ -2084,10 +2084,10 @@ module.exports = {
   heroes: [
     { key: 'sleeper_under_the_hold', name: 'The Sleeper Under the Hold', tier: 'ruler', w: 2400, h: 1600, flip: true, build: require('./sleeper_under_the_hold').heroes[0].build },
     { key: 'firstbreaker', name: 'The Firstbreaker', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: require('./firstbreaker').build },
-    { key: 'berserker', name: 'Berserker', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: berserker },
+    { key: 'berserker', name: 'Berserker', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: require('./the_berserker').heroes[0].build },
     { key: 'musk_ox', name: 'Musk Ox', tier: 'elite', w: 1700, h: 1400, flip: true, build: require('./musk_ox').heroes[0].build },
-    { key: 'fire_setter', name: 'Fire-Setter', tier: 'human', w: 700, h: 900, flip: true, build: fireSetter },
-    { key: 'skald', name: 'The Skald', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: skald },
+    { key: 'fire_setter', name: 'Fire-Setter', tier: 'human', w: 700, h: 900, flip: true, build: require('./the_fire_setter').heroes[0].build },
+    { key: 'skald', name: 'The Skald', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./the_skald').heroes[0].build },
     { key: 'mead_bearer', name: 'Mead-Bearer', tier: 'human', w: 680, h: TIERS.human[1], flip: true, build: require('./mead_bearer').heroes[0].build },
     { key: 'ore_hauler', name: 'Ore-Hauler', tier: 'large', w: 1300, h: 1100, flip: true, build: require('./ore_hauler').heroes[0].build },
     { key: 'snow_hare', name: 'Snow Hare', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: require('./snow_hare').heroes[0].build },
