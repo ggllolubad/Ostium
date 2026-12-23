@@ -5,9 +5,9 @@
 // Layers: ward -> two foes -> great foe -> sores -> spatter -> him -> cloak -> fist.
 const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), E3 = require('../parts_el3'), A2 = require('../parts_al2'), Y = require('../parts_aly'), M4 = require('../parts_al4'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_buboes_burst', { land: [640, 260] }), c = A2.pestWard(C), L = [900, 120], lit = '#e8e8a0', S = (x, z, o) => { const p = c.P(x, 0, z), k = c.s(z) * 1.8 / 490; A2.shadow(C, p[0], p[1], 110 * k, 14 * k); return E3.stand(C, p, k, Object.assign({ L, lit, glow: 0.3 }, o)); };
-  S(0.98, 2.75, { bend: [10, 12, 26, 56, 80], face: -1, head: 26, eyes: 'wide', seed: 4, near: { el: [-30, -180], wr: [40, -130], hand: 'open', sh: [34, -254] }, far: { el: [140, -200], wr: [176, -120], hand: 'open', sh: [82, -250] } });
-  S(1.42, 2.05, { bend: [-10, -10, -6, 10, 24], face: -1, head: 8, eyes: 'wide', seed: 9, nearTop: true, near: { el: [-86, -170], wr: [-14, -224], hand: 'open', sh: [-16, -248] }, far: { el: [90, -180], wr: [110, -96], hand: 'open', sh: [40, -250] } });
+  const C = hy.card('al_buboes_burst', { land: [640, 260] }), cam0 = E3.cam, c = (() => { E3.cam = (...a) => { const q = cam0(...a), b = q.box; q.box = (x0, x1, y0, y1, ...z) => b(x0, x1, y0, y1 === 0.95 ? 0.62 : y1, ...z); return q; }; try { return A2.pestWard(C); } finally { E3.cam = cam0; } })(), L = [900, 120], lit = '#e8e8a0', S = (x, z, o) => { const p = c.P(x, 0, z), k = c.s(z) * 1.8 / 490; A2.shadow(C, p[0], p[1], 110 * k, 14 * k); return E3.stand(C, p, k, Object.assign({ L, lit, glow: 0.3 }, o)); };
+  S(0.62, 2.8, { bend: [10, 12, 26, 56, 80], face: -1, head: 26, eyes: 'wide', seed: 4, near: { el: [-30, -180], wr: [40, -130], hand: 'open', sh: [34, -254] }, far: { el: [122, -170], wr: [128, -80], hand: 'open', sh: [82, -250] } });
+  S(1.4, 2.08, { bend: [-10, -10, -6, 10, 24], face: -1, head: 8, eyes: 'wide', seed: 9, nearTop: true, near: { el: [-86, -170], wr: [-14, -224], hand: 'open', sh: [-16, -248] }, far: { el: [90, -180], wr: [110, -96], hand: 'open', sh: [40, -250] } });
   // the great one, facing left, thrown back
   const F = { spine: [[500, 700], [510, 580], [532, 460], [534, 350], [492, 286]], k: 1.32, face: -1, head: -8, L, lit, eyes: 'wide', seed: 6, glow: 0.32, nearTop: true, near: { el: [398, 474], wr: [458, 402], hand: 'open', sh: [520, 392] }, far: { el: [420, 440], wr: [350, 520], hand: 'open', sh: [470, 380] } }, M = PV.cloakAt(C, F);
   PV.halo(C, [580, 330], 320, 0.4, '#d8dc98');

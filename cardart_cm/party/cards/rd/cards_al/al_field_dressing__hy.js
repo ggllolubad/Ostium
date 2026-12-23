@@ -3,7 +3,7 @@
 // -> and with the other draws the roll of linen up off the last turn, taut; the blood has come through. Layers: down -> duelist -> alchemist -> the arm again -> linen -> strip, roll -> his far hand.
 const K = require('../r2kit'), A = require('../parts_al'), A5 = require('../parts_al5'), AR = require('../parts_alr'), PV = require('../parts_pv'), U = require('../parts_du2'), Z = require('../parts_al6'), B = require('../parts_alb'), G = require('../parts_sh1'), Y = require('../parts_fxf'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_field_dressing', { land: [620, 330] }), lit = '#ffe0a8'; B.downs(C, { mill: [758, 0.78], xs: [30, 168, 540, 690, 1086] });
+  const C = hy.card('al_field_dressing', { land: [620, 330] }), lit = '#ffe0a8'; B.downs(C, { mill: [758, 0.78], xs: [30, 168, 700, 1086] });
   const hd = [600, 412], D = U.fit(C, 'duelist', { torso: -4, head: 8, cape: 4 }, { at: [884, 604], scale: 1.44, mirror: true, hide: ['rapier', 'dagger', 'upperarm_n', 'forearm_n', 'hand_n'] }, { n: hd, f: [958, 566], feet: { n: [856, 1004], f: [924, 1004] } });
   K.lit(C, () => D.draw(), { dx: 6, dy: 4, rim: lit, solid: 1 });
   const el = [760, 384], wr = [640, 408], P = (t, o = 0) => { const l = Math.hypot(wr[0] - el[0], wr[1] - el[1]), u = [(wr[0] - el[0]) / l, (wr[1] - el[1]) / l]; return [el[0] + u[0] * l * t - u[1] * o, el[1] + u[1] * l * t + u[0] * o]; };

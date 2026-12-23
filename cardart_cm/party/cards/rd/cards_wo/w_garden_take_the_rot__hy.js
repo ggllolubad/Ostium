@@ -3,7 +3,7 @@
 // Anchor: the roots round arm and axe. Layers: yard -> Billman -> roots from his back -> foe, axe -> Alchemist -> roots from his fists to the arm -> fists.
 const K = require('../r2kit'), PV = require('../parts_pv'), BM = require('../parts_bm'), Z = require('../parts_al6'), A5 = require('../parts_al5'), S1 = require('../parts_sh1'), G = require('../parts_wo1'), H = require('../parts_wo2'), J = require('../parts_wo5'), FX = require('../parts_fxd'), { hy } = K;
 module.exports = () => { const C = hy.card('w_garden_take_the_rot', { land: [800, 230], course: 'toxin' }), lit = '#e8eca8';
-  const c = J.cellarYard(C, { v: [560, 236], door: null, clear: [[230, 780]], st: [1.5, 4.5], eyes: [[-3.4, 2.5, 5.4, 0.16, 0.4], [0.7, 2.55, 5.4, 0.16, 0.2]] });
+  const c = J.cellarYard(C, { v: [560, 236], door: null, clear: [[230, 780]], st: [1.5, 4.5], eyes: [] });
   // the Billman, upright on his bill, his back to us and to the pull
   const b = BM.bill(C, [118, 602], [132, 66], { side: -1, k: 0.86, hk: 1.3 }), P = BM.man(C, { at: [214, 366], scale: 0.86, mirror: true, pose: { torso: 0, head: -4 }, feet: { n: [262, 568], f: [150, 568] }, bill: b, n: 0.82, f: 0.97, lit, dx: 5 }); G.shade(C, 210, 596, 150, 12, 0.6); P.putWith(b);
   // the foe: axe arm flung back with its axe, free hand thrown out below

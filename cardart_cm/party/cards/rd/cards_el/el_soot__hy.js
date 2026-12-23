@@ -12,7 +12,7 @@ module.exports = (course = 'fire') => {
   const way = [pm, [pm[0] + 54, pm[1] - 40], [ctr[0] - 60, ctr[1] + 34], ctr, [ctr[0] + 74, ctr[1] - 40]]; PV.halo(C, ctr, 300, 0.5, '#c8b898'); const g = [ctr[0] + 4, ctr[1] + 4];
   // the big cloud: no pale line round it, its edge breaks up into dust
   N22.swap21(C, v => v.includes('<g fill="#5e5248">') ? v.replace('fill="#5e5248"', 'fill="#16110e" opacity="0.5" filter="url(#soft)"').replace('<g fill="#0d0a09">', '<g fill="#0d0a09" opacity="0.8" filter="url(#soft)">') : v, () => E.sootCloud(C, way, 16, 150, { seed: 7, g, glow: cl })); { let d = ''; for (let i = 0; i < 520; i++) { const t = r() * 6.2832, l = 104 + (r() + r()) * 52, z = 0.8 + r() * r() * 4.6; d += `M${f(ctr[0] + Math.cos(t) * l - z)},${f(ctr[1] - 6 + Math.sin(t) * l * 0.86)}a${f(z)},${f(z * 0.8)} 0 1 0 ${f(2 * z)},0a${f(z)},${f(z * 0.8)} 0 1 0 ${f(-2 * z)},0Z`; } C.raw(`<path d="${d}" fill="#0d0a09" opacity="0.8"/>`); }
-  if (course !== 'frost') M.hit(C, course, [ctr[0] - 4, ctr[1] + 6], 96, { dir: [1, -0.4], avoid: F0.eyesAt.map(e => [...e, 60]) }); E.sootCloud(C, way, 16, 150, { seed: 7, g, glow: cl, part: 'front' });
+  if (course !== 'frost') (course === 'toxin' ? E6.hit6 : M.hit)(C, course, [ctr[0] - 4, ctr[1] + 6], course === 'toxin' ? 70 : 96, { dir: [1, -0.4], avoid: F0.eyesAt.map(e => [...e, 60]) }); E.sootCloud(C, way, 16, 150, { seed: 7, g, glow: cl, part: 'front' });
   if (course === 'frost') rimed(C, ctr, pm);
   const F = foe7(C, null, [], o);
   if (course === 'frost') settles(C, F); F.arm([-26, -262], [-54, -170], [-84, -246], 'open');

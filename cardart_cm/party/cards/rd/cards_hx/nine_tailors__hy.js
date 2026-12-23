@@ -12,7 +12,7 @@ module.exports = () => {
   require('../parts_hxw').softSand(C, [[700, 560], [636, 544], [560, 530], [500, 512], [440, 506], [404, 518], [368, 534], [310, 544], [262, 556], [206, 568], [158, 580], [140, 594], [176, 606], [300, 612], [450, 610], [640, 614], [716, 606]], {});
   const s = 1.06, oo = { at: [986, 376], scale: s, mirror: true, hide: ['pin', 'poppet'] };
   const R = require('../parts_hxv').fit(C, 'hexweaver', { torso: 6, head: -6, skirt: 22 }, oo, { n: [790, 268], f: [792, 392], feet: { n: [944, 566], f: [1040, 562] } }, { back: 32 }); H.shade(C, 926, 592, 70, 9, 0.8); H.shade(C, 1022, 588, 70, 9, 0.8); J.litClean(C, R, { dx: 7, dy: 4, rim: lit }); Z.firmFeet(C, R);
-  H.shade(C, g.p[0], g.p[1], 150, 14); const G = require('../parts_pvr').patched('./parts_or3', [
+  H.shade(C, g.p[0], g.p[1], 150, 14); const G = require('../parts_pvr').patched('./parts_or3', [ ['if (top) A.tube(C, [Q(0, cap), Q(0, H - cap)]', 'if (0) A.tube(C, [Q(0, cap), Q(0, H - cap)]'], // no rear post: it stood behind the glass like a rod through it
     // the hole is full of the sand it lets out: darker, sliding to the break, only the broken rim pale; the falling thread ends on the heap in a small dimple
     ['fill="#1c0e06" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>', 'fill="${lg(C, [[0, "#6c451a"], [0.5, "#a87830"], [1, "#e0b45c"]], hole[0], hole[1] - R * 0.4, hole[0], hole[1] + R * 0.4)}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>'],
     ['e = [n[0], Q(0, Y(-0.9))[1]]', 'e = [n[0], Q(0, Y(-1 + 0.98 * lo))[1] - 13]'], ["n, L2(n, e, 0.5), e], 3.4, sand[0]); });", "n, L2(n, e, 0.5), e], 3.4, sand[0]); line(C, [[e[0] - 13, e[1] + 1], [e[0], e[1] + 6], [e[0] + 13, e[1] + 1]], 3, sand[2]); });"]]).sandGlass(C, g.p, g.H, g.W, up);

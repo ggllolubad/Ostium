@@ -4,7 +4,7 @@
 const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), H = require('../parts_hx3'), J = require('../parts_hx4'), Z = require('../parts_hxz'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('drain', { land: [560, 300] }), lit = '#ffe4ac'; require('../parts_pvr').patched('./parts_hx4', [["B5.roundPillar(C, 648, 25, 372, 430, { lx: 1, n: 2, seed: 9, cap: false, haze: 0.2 });", ''], [', [648, 372, 25]]) body', ']) body']]).ruinedBath(C);
-  const M = Y.foe(C, [[208, 592], [212, 500], [204, 408], [214, 324], [240, 276]], 1, 1, { L: [660, 120], lit, eyes: 'slit', seed: 5, rimW: 4, head: 16 }); J.hollow(C, M); M.arm([246, 362], [304, 414], [306, 470], 'open', true); M.arm([164, 362], [112, 420], [106, 478], 'open', true);
+  const M = Y.foe(C, [[208, 592], [212, 500], [204, 408], [214, 324], [240, 276]], 1, 1, { L: [660, 120], lit, eyes: 'slit', seed: 5, rimW: 4, head: 16 }); J.hollow(C, M); M.arm([246, 352], [292, 388], [298, 424], 'open', true); M.arm([164, 352], [122, 392], [116, 430], 'open', true);
   // she holds a wide bowl out before her breast in both hands: one under it, one round its side; the blood falls into it
   const HW = require('../parts_hxw'), HR = require('../parts_hxr'), HV = require('../parts_hxv'), s = 1.08, bc = [672, 300], bW = 62, bh = 56, e = [bc[0] + bW - 10, bc[1] + 29], o = { at: [890, 376], scale: s, mirror: true, hide: ['pin', 'poppet', 'hand_n', 'hand_f'] };
   const R = HV.fit(C, 'hexweaver', { torso: 4, head: 8, skirt: 22 }, o, { n: [774, 324], f: [738, 382], feet: { n: [846, 562], f: [950, 556] } }, {}), wn = R.J('hand_n'), wf = R.J('hand_f'), bt = [bc[0] + 4, bc[1] + bh + 1];

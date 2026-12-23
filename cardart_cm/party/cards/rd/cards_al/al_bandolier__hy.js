@@ -4,7 +4,7 @@
 // Layers: armoury -> lantern -> him -> band -> flasks -> loops -> buckle, tail -> fists.
 const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A2 = require('../parts_al2'), Y = require('../parts_aly'), M4 = require('../parts_al4'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_bandolier', { land: [560, 400] }), c = A2.armouryBench(C); PV.cageLantern(C, [900, 40], 1.25, 0); PV.halo(C, [900, 150], 300, 0.4, '#ffc070');
+  const C = hy.card('al_bandolier', { land: [560, 400] }), c = A2.armouryBench(C); for (const [x, k] of [[0.95, 1], [2.15, 0.95], [2.7, 1.05]]) Y.kettleHat(C, c.P(x, 1.805, 2.8), 0.17 * c.s(2.8) * k); PV.cageLantern(C, [900, 40], 1.25, 0); PV.halo(C, [900, 150], 300, 0.4, '#ffc070');
   // the band comes over his far shoulder: its upper end turns away there, under beard and scarf
   const BP = [[606, 236], [634, 300], [622, 362], [566, 436], [478, 492], [418, 508], [392, 510]], gN = [322, 516], gF = [664, 392], R = M4.man(C, { torso: 4, head: 8 }, { at: [490, 662], scale: 1.62, hide: ['flask'], fore: [1, 1.2], lit: { dx: 6, dy: 3, rim: '#ffd090' } }, { n: { to: gN, grip: 176 }, f: { to: gF, hand: 'clasp', span: 1.1, front: true, elbow: -1 } }); R.put();
   const over = [[540, 262], [600, 268], [642, 280], [672, 302], [690, 330]], cid = 'bn' + C.id_(); C.def(`<clipPath id="${cid}"><path d="${smooth(over, false)}L1130,330V700H-10V262Z"/></clipPath>`); C.raw(`<g clip-path="url(#${cid})">`);

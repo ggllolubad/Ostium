@@ -661,3 +661,11 @@ bear_the_burden	head 398,33,486,225 not wholly in the window
 bear_the_burden	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)
 bear_the_burden	head 398,33,486,225 not wholly in the window
 bear_the_burden	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)
+bear_the_burden	head 398,33,486,225 not wholly in the window
+bear_the_burden	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)
+pass_it_on	anatomy: shoulder_n at -86 degrees (allowed -75..190)
+pass_it_on	anatomy: shoulder_n at -86 degrees (allowed -75..190)
+rotting_word	tilt 0 outside attack 2..8, clamped
+pass_it_on	anatomy: shoulder_n at -86 degrees (allowed -75..190)
+rotting_word	tilt 0 outside attack 2..8, clamped
+pass_it_on	anatomy: shoulder_n at -86 degrees (allowed -75..190)
