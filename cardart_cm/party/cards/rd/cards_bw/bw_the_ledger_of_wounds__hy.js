@@ -1,7 +1,7 @@
 'use strict';
 // Reckoning (helper C, 2026-12-22). A black field in rain. His door stands planted behind him, crowded with every scar it ever took -> each one has opened on red light -> with that light at his back he brings the mace down, onto a foe's hood; its sword is still in its hand.
 // Anchor: the mace head in the hood, [262, 200]. Layers: rain field -> door, scars, their light -> foe -> him, mace -> rain.
-const K = require('../r2kit'), W = require('../parts_bw'), Y = require('../parts_x2'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), B3 = require('../parts_bw3'), PV = require('../parts_pv'), Z = require('../parts_bw7'), { hy } = K;
+const K = require('../r2kit'), W = require('../parts_bw'), Y = require('../parts_x2'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), B3 = require('../parts_bw3'), PV = require('../parts_pv'), Z = require('../parts_bw7'), F2 = require('../parts_fix2'), { hy } = K;
 module.exports = () => {
   const C = hy.card('bw_the_ledger_of_wounds', { land: [262, 200] }), L = [860, 300], lit = '#ff8a6a', r = Z.rng(11); { const raw = C.raw; C.raw = function (t) { if (!/M109\d,45/.test(t)) return raw.call(C, t); }; Z.blackRain(C, { glow: [860, 520] }); C.raw = raw; }
   const P = Z.door(C, [[756, 96], [954, 114], [948, 588], [752, 606]], [-24, 3], { L: [500, 100], seed: 14, planks: 5, bands: [0.1, 0.52, 0.93], rivets: 4, bw: 0.03, col: '#4a3122', lite: '#d8a080' });
@@ -13,12 +13,12 @@ module.exports = () => {
     const M = Y.foe(C, [[240, 540], [206, 470], [172, 404], [160, 340], [170, 314]], k, 1, { L: [280, 190], lit: '#ffc0a0', col0: '#030202', glow: 0.05, rimW: 4.2, seed: 8, head: -30, eyes: 'wide', shadow: false }); M.arm([196, 382], [276, 396], [338, 360], 'open'); M.sword([132, 384], [78, 446], [48, 420], 262, 150, 10); }
   C.raw(`<ellipse cx="236" cy="604" rx="110" ry="9" fill="#000" opacity="0.6" ${Z.SOFT}/>`);
   const pose = { torso: 14, head: -4 }, o = { at: [600, 384], scale: 0.9, mirror: true, feet: { n: [712, 560], f: [484, 572] }, lit: { dx: -7, dy: 2, rim: '#ff4a2c' } }, G = 172, hn = [420, 92], hf = [346, 102];
-  const R = W.him(C, pose, o, { f: { to: hf, len: 1.6, bend: 1, grip: G, maxBend: 104 } }), N = W.him(C, pose, Object.assign({}, o, { at: [622, 408], lit: { dx: 2, dy: 4, rim: '#a89484' } }), { n: { to: hn, len: 1.95, bend: -1, mace: true, grip: G, maxBend: 120 } });
-  R.shadow(606); R.draw(); N.top('n', ['mace']); R.top('f', ['hand']); N.top('n', ['upper', 'fore', 'hand']);
+  const R = W.him(C, pose, o, { f: { to: hf, len: 1.6, bend: 1, grip: G, maxBend: 104 } }), N = W.him(C, pose, Object.assign({}, o, { at: [622, 408], lit: { dx: 0, dy: 0 } }), { n: { to: hn, len: 1.95, bend: -1, mace: true, grip: G, maxBend: 120 } });
+  R.shadow(606); R.draw(); { const m = N.maceHead_n, u = Z.L2(hn, m, -0.09); F2.darkHaft(C, u, m, 11); } W.him(C, pose, Object.assign({}, o, { lit: { dx: 0, dy: 0 } }), { f: { to: hf, len: 1.6, bend: 1, grip: G, maxBend: 104 } }).top('f', ['hand']); N.top('n', ['upper', 'fore', 'hand']);
   // the lower flange stands in the hood: the cloth is driven in under it and creased all round
   const hit = [221, 212]; C.raw('<path d="M188,184L206,186L223,212L216,224L196,208Z" fill="#050303"/>'); for (const [q, w] of [[[[190, 188], [206, 198], [216, 216]], 3.6], [[[226, 216], [231, 228], [233, 246]], 3.6], [[[217, 218], [210, 230], [211, 242]], 2.4], [[[211, 210], [196, 216], [186, 228]], 2.4]]) Z.line(C, q, w, '#e89878', 0.85); Z.spit(C, hit, -30, 60, { col: '#ffb890', n: 7 });
-  // the red of the scars has gathered in the mace, and dies away down the haft before his fists
-  const m = N.maceHead_n, wf = R.wr_f; Z.line(C, [m, Z.L2(m, wf, 0.8)], 11, '#ff3418', 0.6, Z.BLUR(5)); PV.halo(C, m, 150, 0.85, '#ff3418'); Z.maceOn(C, N, 1.36, { lit: '#fff0d0' }); PV.halo(C, m, 58, 0.7, '#ff5a30'); PV.halo(C, m, 26, 0.8, '#ffe0a8');
+  // the red of the scars has gathered in the mace
+  const m = N.maceHead_n; PV.halo(C, m, 104, 0.7, '#ff3418'); Z.maceOn(C, N, 1.36, { lit: '#fff0d0' }); PV.halo(C, m, 58, 0.7, '#ff5a30'); PV.halo(C, m, 26, 0.8, '#ffe0a8');
   { const e = Z.rng(9); for (let i = 0; i < 22; i++) { const x = 590 + e() * 170 - (i % 4) * 30, y = 70 + e() * 420; PV.fleck(C, [x, y], 1.6 + e() * 2.4, [-0.8, -0.5], 5, 0.85); } }
   B3.rain(C, 120, -16);
   return C.svg();

@@ -232,3 +232,63 @@ bm_bill_overhead	FIX	FIX - Far hand is only a cuff behind the haft, no fingers. 
 bm_wall_and_wedge	FIX	FIX (+ wrist) - Haft passes in FRONT of the Bulwark's hips and his door, so the wall protects nothing. Run it over the door's top or past its edge. - Near foe's hand on its belly is faint outline only. Fill black, clear fingers.
 bm_tarred_edge	FIX	FIX - Tar and fire hide the blade: reads as a torch or a burning ham. Keep blade, hook and beak outlined in steel, tar only along the edge. - Flames are separate drops standing on the haft. Join them at the base, rising from the tar.
 bm_hook_the_shield	CLEAN	CLEAN
+fl_salts	FIX	FIX - The Alchemist's fingertips end at the flask's edge: nothing holds it. Close the hand round the neck, or cup it beneath.
+bm_wait_for_it	FIX	FIX - Hourglass hangs in the air before the tower. Stand it plainly on the parapet, with a contact shadow, and make it larger. - Foe's cleaver is cut by the top edge. Lower it.
+bm_hags_reach	FIX	FIX - Billman's far fist is not on the haft (shared fault, as Soak and Hold). Put it on the haft before the chest. - A loose dark strip floats beside the Hexweaver's skirt. Remove or join it.
+bm_beside_the_wall	CLEAN	CLEAN (finish: the dark foes' bodies end in ruled square edges)
+bm_cracked_haft	CLEAN	CLEAN
+bm_the_billmens_way	FIX	FIX - Rear man at the left has an upper arm like a board with both ends free, no forearm, and fades into haze. Draw his arm whole, fists on the bill. - The middle man's spike ends on the next man's elbow, as if stabbing him. Shift one of them.
+fl_firepot	FIX	FIX - The small fires on the ground and on the hand have beaks and wings: they read as burning birds. Use plain low flame tongues. - Foe's lower arm and hand are see-through. Fill solid.
+fl_draught	FIX	FIX - Bulwark's fist sits on top of the mug's handle. Put the handle through the fingers. - The campfire burns on his own shin. Move it clear, between or behind the two.
+fl_fire	FIX	FIX - Foe's forearm has a round closed end with the fingers behind it (shared fault, as Cover). Taper to a wrist, whole hand in front. - Its shoulder is drawn over the bottom of its face. Hood in front.
+fl_heal	FIX	FIX - Only a dark thumb-end shows behind the skin's neck, so it seems to hang from nothing. Fingers closed over the front of the neck.
+bm_bill_to_the_ground	FIX	FIX - The pinned cloth is a smooth rounded limb: reads as a third arm with no hand. Make it a flat torn cloak corner with a ragged hem.
+fl_blast	FIX	FIX - A barrel hoop lies across the right foe's wrist like a cuff. Move it clear. - The staves are short brown curls and do not read as a barrel. One larger piece, staves still in a hoop.
+bm_wet_iron	FIX	FIX - Steam shows through the foe's shoulder and right side. Fill solid. - Its axe is cut by the top edge. Lower it.
+fl_haste	CLEAN	CLEAN
+fl_brinejar	FIX	FIX - The far fist sits on the jar's left side with no arm; the near arm stops at a bare elbow with no upper arm to the shoulder. Show both arms. - Left foe's raised hand is broken up by the water, with a hole in it. Draw it whole in front.
+bm_pin_for_the_blade	CLEAN	CLEAN
+fl_iron	SERIOUS	SERIOUS - The bark arm is not joined to him: it starts at a straight cut under the beard, with no shoulder. Grow the bark out of the sleeve, over the shoulder. - Upper arm reads as a log raft, ending in a round stub with a tiny forearm and fist standing on it. True arm shape and size, bent at a real elbow, bark following it.
+bm_set_them_in_a_row	CLEAN	CLEAN
+bm_swap_and_pull	FIX	FIX - The robed hero stands with knees bent as if on a chair (shared fault, as Road Warden). Straighten the legs.
+fl_rage	FIX	FIX - Horn is bent at a corner in two pieces with a flat white rim: reads as a trumpet or bone. One smooth curve, open mouth, mead spilling. - The fist is under it, not round it. Close the fingers.
+al_powder_pot	FIX	FIX - far sleeve (plain here, beside the cart). - The arm over his head ends in a dark knob on the helmet: reads as a bundle or hair. Show the hand with fingers spread. - Right foe's arm is see-through. Fill solid.
+al_black_bile	FIX	FIX - Bile falls as an even black rod. Let it thin, twist and break. - On the foe it is a domed cap with a ring on top and ball-ended drips: reads as a jellyfish or iced cake. Follow the chest and shoulder, running down the folds.
+fl_focus	FIX	FIX - The fist shows inside the bottle. Fingers round the outside, over the glass. - Flower heads hang clear of their stems. Join each to a stem.
+al_fume_hood	FIX	FIX - A second small fist pokes out under the hem with no arm. Remove it. - His legs are see-through and the boot is a square block. Draw them solid. - Only a slice of the face shows at the window's edge. Bring the face to the middle of the glass.
+al_lance_the_boil	FIX	FIX - far sleeve. - The boil reads as a torn brown sack or flower. A swollen pale dome with a red rim, bursting at the point.
+al_salt_spray	FIX	FIX (see imagery) - The front hand is a small knob on top of the barrel with no arm. Show the forearm coming under, fingers round the brass. - Foe's right side is missing where the jet lands: sea and quay show. Close the body behind the water. - far sleeve.
+fl_simple	CLEAN	CLEAN
+al_miasma_jar	FIX	FIX - Near foe's raised hand is three loose fingertips on the smoke. Bring the whole hand out, or bury it. - far sleeve.
+al_brine_splash	FIX	FIX - Water is a clear sheet with straight fold lines: reads as plastic. Use the torn, foaming water of Brine Jar. - It cuts the foe in two. Close the body behind it. - elbow; the far sleeve is a grey hump on the bucket.
+al_brew	FIX	FIX - Ladle handle starts in front of the fist. Run it through, a short end showing behind.
+al_refill	FIX	FIX - Nothing holds the big bottle: it hangs in the air. Other hand under or round it, or a table. - The bottle has no neck or mouth; the funnel goes through its closed top. Draw the neck.
+al_decant	CLEAN	CLEAN (finish: the lower fist would sit better as an open palm)
+al_base_to_gold	FIX	FIX - Molten metal runs down as tubes with ball ends. Thin, forked runs that cool to dark crust. - elbow (on the apron).
+al_quicklime	FIX	FIX - Far forearm fades out before it reaches the sack. Draw it through to the shoulder.
+al_reagent	FIX	FIX (heavy: the named thing cannot be seen) - Only a thin rod and two drops show, against his own forearm. Large glass dropper with bulb, pinched between finger and thumb, against the clear background. - Forearm and cuff stand side by side as two dark blocks. One forearm in line. - The other fist shows inside the bottle (as Eyebright). Fingers round the outside.
+al_sour_wick	FIX	FIX - Lamp reads as a teapot. Open shallow oil lamp, the wick lying in the spout. - Fist is in front of the ring handle, not through it. Finger through the ring. - Foe's near arm is see-through below. Fill solid.
+al_hurled_pitch	SERIOUS	SERIOUS - Neither arm has a forearm: tiny fists sit on the rims of two big cup-shaped sleeves. Draw sleeve to elbow, then forearm and glove at full size. - The pitch ends in a hard spike in the foe: reads as a root or tentacle. Let it splash and cling.
+al_fen_water	FIX	FIX - Same cup sleeve: tiny fist on its rim, and it only touches the skin's side. Full forearm, hand round the neck. - Water is a thick even tube. Thin at the spout, then ropes and drops. - The strap's end reads as an electric plug. Plain knot or buckle.
+al_transmute	CLEAN	CLEAN
+al_clean_linen	FIX	FIX - Bandage is a flat sheet standing off the arm at its open end. Wrap it tight, every turn curved and hidden behind. - Bucket hangs in empty air. Put it on a bench or floor. - The stain has a pale hole: reads as a button. Plain soaked stain.
+al_hartshorn	FIX	FIX - far sleeve (stands up square beside his chest). - The fist on the antler has no forearm. Show it running back behind the knife hand.
+al_flash_pan	FIX	FIX (heavy) - The near foe's arm covers its whole face: a big black shape with no eyes reads as nothing. Lower the arm so one eye and the hood's opening show. - round stub on both foes; the second foe is only faint outlines. Fill and rim it. - A dark lump floats beside his chest on the wall. Remove.
+al_boiling_flood	FIX	FIX - Middle foe's lower arm is see-through in the steam. Fill solid. - Its raised hand and arm lie over the next foe's face, so the two read as one. Space them.
+al_infect_the_wound	FIX	FIX - The lower fist sits on the outside of the basin with no arm. Fingers over the rim from behind, or a forearm coming under. - Blood is straight red bars. Soft runs from the wound.
+al_steady_hand	FIX	FIX (heavy: the named thing cannot be seen) - The hand is a tiny dark lump, and the string hangs from its tip. Crop close: a large hand, string pinched between finger and thumb. - The bob reads as a spinning top. Plain brass plumb bob, smaller, hanging dead still over the bottle's mouth.
+al_leech_jar	FIX	FIX - The fist shows inside the jar. Fingers round the outside. - The falling leech lies in front of the glass wall, not out of the mouth. Bring it over the lip. - Leeches are thick, with cut ends: read as sausages. Thin, tapering both ways, sucker flat on the robe. - Sleeve is a square-cut piece laid over the shoulder. Seat it under the mantle.
+al_chaser	FIX	FIX - The mug's handle is a loose bent pipe, open at both ends, and the fist is beside it. Join it to the mug, fingers through it. - Foe's arm is see-through, with round stub. Fill solid.
+al_cauterize	FIX	FIX - Iron starts in front of the fist. Let the butt show behind. - The iron rests on the glove's cuff while the burn is lower down. Lay it on the burn. - The far fist fades out in the smoke. Keep it solid.
+al_alkahest	FIX	FIX - The hole in the shield is a tangle of loose lines: cannot be read. One ragged hole with a glowing, dripping edge, the foe's robe seen through it. - The pour is a flat even ribbon. Thin at the lip, then twisting.
+al_field_dressing	FIX	FIX - The Duelist's fist sits on the Alchemist's own elbow, so it reads as the Alchemist's hand. Move the arms apart: wounded fist clear, helper's hand above. - A pale loose hoop lies at the bandage's open end. Remove, close the last turn.
+al_quench	FIX	FIX (heavy) - The hand does not touch the tongs: the handles float beside and below it. Both handles in the fist. - A plate-like ring sits between the handles, unexplained. Remove or make it a small slide ring on both. - Bucket hangs in empty air. Give it a floor. - Nothing hot is seen, so only steam tells the story. Show the glowing metal half under water.
+al_foul_bellows	FIX	FIX - Bellows reads as a lute: round belly, sound hole, a row of studs like strings. Two flat pear boards with pleated leather between, no hole on the face. - far sleeve. - round stub on the front foe.
+al_putrefaction	FIX	FIX - The foe's back is see-through between the stalks: forest shows. Fill solid. - The dish floats above the fist. Set it on an open palm. - A second glove sticks out at his waist with no arm. Join it or hide it.
+al_bandolier	FIX	FIX - The right arm grows out from behind the strap with no shoulder. Draw the shoulder above the strap. - Its fist only touches a flask. Let it draw the flask from its loop, or grip the strap.
+al_aqua_fortis	FIX	FIX - far sleeve (square top beside the big flask). - The second flask is upside down, its neck lost behind the fist, and distracts. Remove it.
+al_fulminating_gold	FIX	FIX - The throwing hand is a closed fist. Open it, fingers spread. - The dish of gold is above the other fist, not on it. Flat palm under it. - round stub on both the foe's arms.
+al_fester	FIX	FIX (heavy) - The lower fist is stuck on the jar's face with no arm; both sleeves are square-cut pieces laid over him. Draw shoulder, elbow, forearm, hand, the lower one coming under the jar. - Foe's hand at its chest is tangled outlines. Draw it solid. - The wound reads as a torn sack. Dark open sore with maggots, flies on its edge.
+al_poultice	FIX	FIX - Nothing says poultice: a stitched pot being stirred. Show the green paste spread on cloth and laid on a wound. - Near fist is in front of the pot's handle, not on it. Fingers through it. - The pot's stitches make it leather. Plain earthenware or stone.
+al_rectify	FIX	FIX - Foe is see-through and cut by the right edge. Fill solid, move wholly in. - Bellows as in Foul Bellows, and only one handle is held. Both hands on it. - round stub; far sleeve.
+al_rat_bag	FIX	FIX - Left fist holds the sack's corner with no arm. Show the far forearm behind the sack. - round stub on both foes, forearms see-through. Fill solid.

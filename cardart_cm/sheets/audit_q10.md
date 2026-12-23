@@ -1,4 +1,4 @@
-# Audit q10 (20 live cards)
+# Audit q10 (20 live cards): CLEAN 3, FIX 16, SERIOUS 1, RESTAGE 0
 Left/right = as seen on the card. Two shared Alchemist faults are named in short:
 "far sleeve" = his far upper arm is a pale strip with a square-cut top, standing off the chest and joined to no shoulder. Tuck its top under the mantle.
 "elbow" = the bare near elbow is a loose pink wedge with no upper arm above it. Draw the sleeve from shoulder to elbow over it.

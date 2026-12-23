@@ -85,3 +85,9 @@ du_quick_hands | lower glove's cuff centred on the forearm, same angle
 du_foul_blood | the wound = an open slit in torn cloth, not an oval with a highlight; both ropes thin out, twist and break into the drops, no blunt jagged ends
 du_opened_seam | stuffing = soft uneven lumps of wool bulging from the slit, inner shading, a few loose threads, no fans; the cleaver wrist solid black between fist and cuff
 du_telltale | (arm done) blood on the axe: a thin smear along the edge, one or two short runs (now a tongue); boot prints greyer
+### AFTER m10 (same finisher). Clean: Behead, Forfeit, Forked Blade, Hew, Two-Hander. Helper for the great sword's grip: twoHand in parts_du8.js.
+# DOUBLE CUFF: a big foreground fist brings its own cuff and the forearm ends in a second one at another angle: ONE cuff, facing the forearm, sleeve straight into it. Look at every Duelist card with a big fist.
+du_next_in_line | left fist: one cuff toward its forearm; the loose ends of the grip's wrapping tidied
+du_square_tip | the door's black centre line and plank lines end at the arch's inner edge (now they overshoot and make a stray cross)
+du_mercy_stroke | the foe's boots come out of the robe's end, toes up (now two stumps behind it); the hood solid up to his knee, his glow stops at its edge; the great sword's own guard, grip and pommel as on the other cards
+du_measure_the_neck | NEW PICTURE (big callipers round a black figure's head recall skull-measuring; the card is not live, so no question to the owner). Same colonnade, same figures. He stands large at the left, one eye shut, and sights along his great sword held out LEVEL, the edge toward the foe down the hall: the far end of the blade lies, in our view, just below the foe's hood, taking the line of the cut; both fists on the grip near his cheek. The foe solid to the hem with a contact shadow, axe raised, its open hand thrown up. No callipers, scale, tape or cord

@@ -13,6 +13,8 @@ module.exports = () => {
   const R = W.him(C, pose, o, { n: { to: [at(0.73)[0], at(0.73)[1] + 2], len: 1.3, bend: 1, grip: g }, f: { to: [at(0.85)[0], at(0.85)[1] + 2], len: 1.35, bend: 1, grip: g } });
   sh0(614, 60, 532); sh0(816, 60, 490);
   C.raw('<g filter="url(#fig)">'); const q0 = at(0.05), q1 = at(0.95); F5.tiedSack(C, q0, 84, 146, 148, 5, { seed: 4 }); F5.tiedSack(C, q1, 84, 146, 148, -5, { seed: 9, patch: 0 }); F5.carryPole(C, n, e, 21); F5.lash(C, q0, 21); F5.lash(C, q1, 21); C.raw('</g>');
-  R.draw(); R.top('f', ['hand']); R.top('n', ['fore', 'hand']);
+  R.draw(); C.def('<clipPath id="yk"><path d="M822,0H1120V300H822ZM400,0H675V300H400Z"/></clipPath>'); C.raw('<g clip-path="url(#yk)">'); F5.carryPole(C, n, e, 21); F5.lash(C, q0, 21); F5.lash(C, q1, 21); C.raw('</g>');   // clear of his glow, solid between the fists
+  R.top('f', ['hand']); R.top('n', ['fore', 'hand']);
+  C.def('<clipPath id="yk2"><path d="M854,60H877V140H854ZM914,60H1120V300H914Z"/></clipPath>'); C.raw('<g clip-path="url(#yk2)">'); F5.carryPole(C, n, e, 21); F5.lash(C, q1, 21); C.raw('</g>');
   return C.svg();
 };

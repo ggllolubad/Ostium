@@ -13,7 +13,7 @@ module.exports = () => {
   Z.soft(C, 250, 598, 170, 8, 0.8); Z.soft(C, 382, 598, 54, 9, 0.8); Z.maceStaff(C, [92, 590], [430, 572], { w: 13, L: 88, k: 0.6 });
   const o = { at: [770, 352], scale: 0.86, mirror: true, feet: { n: [846, 556], f: [702, 560] } }, grab = [505, 214], R = W.him(C, { torso: 26, head: 6 }, o, { n: { to: [716, 280], open: true, spread: 0.15, curl: 0.1, len: 1.25, bend: 1 }, f: { to: [540, 240], len: 1.3, bend: 1 } });
   const pv = R.h.J.pelvis.pivot, T = (x, y) => R.P('torso', [pv[0] + x, pv[1] + y]);
-  R.shadow(604); F2.noFists(C, R, () => R.draw({ near: false }), ['f']); Z.spreadHand(C, [530, 236], 206, 1.06, { sd: -1 });
+  R.shadow(604); F2.noFists(C, R, () => R.draw({ near: false }), ['f']); F2.farGlove(C, [530, 232], 208, 0.86, { sd: -1 });
   // two broad straps from the door: one over the near shoulder, down across his breast to the buckle and round under the far arm; one round his waist
   Z.broadStrap(C, [P(0.3, 0.13), T(-58, -240), T(-30, -240), T(18, -196), T(62, -140), T(84, -92)], 13, { t: 0.66, col: '#a8703e' }); { const e = P(0.3, 0.13); for (const [x, y] of [[-2, -5], [-2, 6]]) PV.rivet(C, [e[0] - 8 + x, e[1] + y], 4.4, '#c8c4b8'); }
   R.top('n', null, true);

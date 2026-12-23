@@ -1,4 +1,4 @@
-# Audit q9 (20 live cards)
+# Audit q9 (20 live cards): CLEAN 5, FIX 14, SERIOUS 1, RESTAGE 0
 "wrist" and "grip" as in audit_q6.md. Left/right = as seen on the card.
 
 1. **Smelling Salts** - FIX

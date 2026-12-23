@@ -11,8 +11,8 @@ module.exports = () => {
   const F = { spine: [[398, 578], [402, 500], [410, 430], [414, 366], [408, 326]], k: 0.82, face: 1, head: 6, L, lit, eyes: 'wide', seed: 6, glow: 0.2, hem: true, shadow: false }, T = PV.cloak(C, F);
   M.left();
   const eR = M.edgeR(0.5), eL = M.PJ([-150, -10, 0]);
-  const o = { at: [946, 372], scale: 0.98, mirror: true, feet: { n: [1062, 560], f: [872, 564] } }, R = W.him(C, { torso: 27, head: -10 }, o, { n: { to: [eR[0] + 36, eR[1] + 32], len: 1.5, bend: 1 }, f: { to: [eR[0] + 18, eR[1] - 122], len: 1.5, bend: 1 } });
-  R.shadow(604); R.draw(); M.right(); PG.overEdge(C, [eR[0] + 12, eR[1] + 32], 180, 0.98);
+  const o = { at: [946, 364], scale: 0.98, mirror: true, feet: { n: [1062, 550], f: [872, 553] } }, R = W.him(C, { torso: 27, head: -10 }, o, { n: { to: [eR[0] + 36, eR[1] + 32], len: 1.5, bend: 1 }, f: { to: [eR[0] + 18, eR[1] - 122], len: 1.5, bend: 1 } });
+  R.shadow(598); R.draw(); M.right(); PG.overEdge(C, [eR[0] + 12, eR[1] + 32], 180, 0.98);
   const arm = (sh, el, wr, fl) => PV.sleeve(C, sh, el, wr, 0.82, { col: T.col, rim: T.rim, op: 0.9, hand: 'open', drop: 24, lw: 3.2, flip: fl });
   arm([452, 384], [540, 420], [M.edgeR(0.36)[0] - 22, M.edgeR(0.36)[1]], false); arm([370, 390], [300, 440], [eL[0] - 8, eL[1] - 30], true);
   return C.svg();

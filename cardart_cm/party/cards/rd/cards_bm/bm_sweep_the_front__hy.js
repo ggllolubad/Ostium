@@ -7,7 +7,7 @@ module.exports = () => { const C = hy.card('bm_sweep_the_front', { land: [620, 2
   const F = { L, lit, glow: 0.12, rimW: 4, shadow: false }, M0 = PV.cloak(C, { spine: [[-300, 0], [-300, 10], [-300, 20], [-300, 30], [-300, 40]], k: 0.1, ...F });
   // the first, down: flat on its back, head to the right, knees up, one arm flung out behind its head
   { D4.dustPuffs(C, [[706, 592, 26], [1070, 590, 30]], 5); BM.foeLeg(C, M0, [772, 562], [716, 500], [690, 570], -174, 0.6); BM.foeLeg(C, M0, [776, 572], [718, 556], [654, 588], -108, 0.6);
-    const M = Y.foe(C, [[766, 566], [818, 560], [868, 560], [910, 562], [938, 564]], 0.6, -1, { ...F, eyes: 'wide', seed: 9, head: 4, w: [74, 84, 86, 80, 42] }); D5.limb5(C, M, [904, 546], [968, 502], [1036, 492], 0.6, { hand: 'open' }); D5.limb5(C, M, [900, 574], [856, 590], [812, 558], 0.6, { hand: 'open' }); }
+    const M = Y.foe(C, [[766, 566], [818, 560], [868, 560], [910, 562], [938, 564]], 0.6, -1, { ...F, eyes: 'wide', seed: 9, head: 4, w: [74, 84, 86, 80, 42] }); D5.limb5(C, M, [904, 546], [968, 502], [1036, 492], 0.6, { hand: 'open' }); D5.limb5(C, M, [916, 574], [850, 586], [888, 548], 0.6, { hand: 'fist', fade: 135 }); }
   const b = BM.bill(C, [-6, 208], [610, 432], { side: -1, k: 0.92, hk: 1.45 }), h = b.heel;
   PV.arcStreak(C, PV.curve([[380, 604], [500, 598], [600, 564], [650, 500], [630, 428]], 40), 2, 16, { col: '#fff0c8', op: 0.4 });
   // the second, going over

@@ -355,3 +355,7 @@ du_weigh_the_wound	tilt 0 outside attack 2..8, clamped
 du_light_feet	head 457,16,514,91 not wholly in the window
 du_light_feet	anatomy: ankle_f turned -62 degrees from rest (allowed -50..50)
 du_drain_the_bowl	tilt 0 outside attack 2..8, clamped
+du_open_guard	head 504,41,560,121 not wholly in the window
+du_the_endless_measure	anatomy: ankle_f turned -70 degrees from rest (allowed -50..50)
+du_hanging_day	tilt 0 outside attack 2..8, clamped
+du_close_the_measure	tilt 0 outside attack 2..8, clamped

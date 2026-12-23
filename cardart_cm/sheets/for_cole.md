@@ -27,3 +27,5 @@ Settled: harsher cards stay; the foes may be hurt. The witch-trial theme, cut ar
 - 2026-12-22, about 20:30, IMAGERY, to ask: Iron Maiden (bw_iron_maiden: chains with iron rings hang beside the black foe, read as shackles: remove the chains), Sweep the Front (bm_sweep_the_front: a foe upright in the air, feet off the floor, head tilted, can read as hanged: tip it over backward).
 - **Cole, 2026-12-22, 20:18: YES to all six imagery changes: Fleam, Hanging Day, Yoke, Thorn Hedge, Iron Maiden, Sweep the Front (sheets/live_repairs4.md).**
 - du_let_the_fever_out (Purge), LIVE: restaged for drawing faults (two figures merge, broken faces); the new staging also removes a face at another figure's waist. Tell Cole.
+- bw_flagellants_cord (live): he winds a barbed cord round his own gauntleted arm and it bleeds. The card is a penance card and the picture was live before; mention it with the Bulwark report.
+- du_measure_the_neck: the callipers round the dark foe's head (skull measuring) replaced by sighting along the blade; not live, so done without asking. Tell him with the Duelist report.

@@ -2,7 +2,7 @@
 # fix_take.py <file no> <count>: next FIX cards of audit_bar.tsv that no repair list has yet -> sheets/live_repairs<no>.md
 import sys,glob,re
 p='/home/claude/cardart_cm/sheets/';used=set()
-for f in glob.glob(p+'live_repairs*.md'): used|=set(re.findall(r'(?m)^([a-z]+_\w+) \|',open(f).read()))
+for f in glob.glob(p+'live_repairs*.md')+[p+'al_repairs.md']: used|=set(re.findall(r'(?m)^([a-z]+_\w+) \|',open(f).read()))
 out=[]
 # the never-redrawn sets have their own repair lists
 for f in glob.glob(p+'*_pictures.md'): used|=set(re.findall(r'(?m)^([a-z]+_\w+) \|',open(f).read()))

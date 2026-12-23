@@ -1,0 +1,3 @@
+# Live cards, SERIOUS and RESTAGE from the audit. Rules as live_repairs.md.
+fl_iron | (Ironbark Tincture) SERIOUS - The bark arm is not joined to him: it starts at a straight cut under the beard, with no shoulder. Grow the bark out of the sleeve, over the shoulder. - Upper arm reads as a log raft, ending in a round stub with a tiny forearm and fist standing on it. True arm shape and size, bent at a real elbow, bark following it.
+al_hurled_pitch | (Hurled Pitch) SERIOUS - Neither arm has a forearm: tiny fists sit on the rims of two big cup-shaped sleeves. Draw sleeve to elbow, then forearm and glove at full size. - The pitch ends in a hard spike in the foe: reads as a root or tentacle. Let it splash and cling.
