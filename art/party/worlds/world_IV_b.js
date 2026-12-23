@@ -2199,8 +2199,8 @@ function powderMill() {
 
 module.exports = {
   heroes: [
-    { key: 'the_owner', name: 'The Owner', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: theOwner },
-    { key: 'powder_mill', name: 'The Powder Mill', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: powderMill },
+    { key: 'the_owner', name: 'The Owner', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: () => require('./the_owner').heroes[0].build() },
+    { key: 'powder_mill', name: 'The Powder Mill', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: () => require('./powder_mill').heroes[0].build() },
     { key: 'mounted_overseer', name: 'The Mounted Overseer', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1] + GROW.mounted_overseer[1], flip: true, build: () => require('./mounted_overseer').heroes[0].build() },
     { key: 'shrine_bearer', name: 'The Shrine-Bearer', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1] + GROW.shrine_bearer[1], flip: true, build: () => require('./shrine_bearer').heroes[0].build() },
     { key: 'gas_burner', name: 'Gas-Burner', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: () => require('./gas_burner').heroes[0].build() },
