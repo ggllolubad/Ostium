@@ -5,8 +5,12 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 2.5 spire_wasps
-figures --px 2 hive_drone
-figures --px 1.5 puppet_host venom_spider galvanic_beetle
-figures --px 1.5 mantis_duelist brood_mother
-figures --px 1.5 hive_queen
+figures --px 1.5 anvil_titan
+figures --px 1.5 storm_catcher
+figures --px 1.5 burning_lung
+figures --px 1.5 great_copper
+figures --px 1.5 automaton_tender arc_smith slag_slave
+figures --px 1.5 bronze_automaton coke_heaver
+figures --px 1.5 powder_ogre wire_drawer
+figures --px 1.5 pump_mule tub_hurrier
+figures --px 1.5 anchor_brute kraken_arm
