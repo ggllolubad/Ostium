@@ -111,3 +111,4 @@ The Alchemist's bare elbow standing upright out of its cuff reads as crude: when
 No sharp three-stroke zigzag in any crack, scratch or highlight (sig rune); no pale pointed hood on a small figure, above all near flames (2026-12-22).
 A book, page or writ faces whoever reads or writes it (Cole, 2026-12-22, on the Confessional), not the viewer, unless it is plainly held up to be seen. Build it on the desk plane first.
 No angular letter S (in a painted initial or on a seal): it is the sig rune. No cord with a loop near a foe (2026-12-22).
+- du log warning 'tilt 0 ... clamped': R.draw() turns 2 degrees, R.top() does not, so fists sit beside grips: set rot: 2

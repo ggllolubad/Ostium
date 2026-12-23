@@ -1,22 +1,17 @@
 'use strict';
-// The Scourged Hand. Chain: a foe reaches in to lay hold of the bulwark -> his scourged hand (door and mace down) has
-// shot out and clamped shut round its forearm -> the iron thorns riveted along his gauntlet's knuckles stand into the
-// arm and it bleeds, the blood running down from his grip (every card played on an attacking foe deals his Thorns).
-// The foe is placed FROM his fist: its forearm passes through the hand that holds it.
-const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), { hy, f } = K, { rigFig } = require('../rig');
+// The Scourged Hand (repair 2026-12-22, redrawn closer). A bare stone passage: a foe has come at him with a cleaver and reached for him -> his gauntlet has come down on its forearm and shut: solid black sleeve, its hand sprawled open beyond the grip
+// -> the iron thorns set on his fingers and knuckles have gone into the arm, one wound at each, the blood running off it. Anchor: the plated fingers over the sleeve. Layers: wall -> foe, cleaver -> him -> his forearm, its cuff -> the foe's arm across it -> fingers, thorns -> blood.
+const K = require('../r2kit'), W = require('../parts_bw'), PV = require('../parts_pv'), Y = require('../parts_x2'), G2 = require('../parts_grip'), Q4 = require('../parts_fix4'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('bw_the_scourged_hand', { land: [600, 240] }); P.inkDefs(C);
-  const pose = { upperarm_n: -84, forearm_n: 70, hand_n: 4, torso: 6, head: 0, thigh_n: -34, shin_n: 36, thigh_f: 26 };
-  const o = { at: [320, 488], scale: 1.12, rot: 0, hide: ['door', 'mace', 'upperarm_f', 'forearm_f', 'hand_f'] };
-  const probe = rigFig(new (require('../kit').Card)('x', { back: false }), 'bulwark', pose, o), hb = probe.bbox('hand_n'), fist = [(hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2];
-  // the foe first, its reaching forearm through the place his fist will close; then him, so the fist is over the arm
-  const F = hy.foeAt(C, 'reach', 'fore', [fist[0] + 4, fist[1] + 2], { h: 500, fit: true, feet: 614 });
-  K.lit(C, () => rigFig(C, 'bulwark', pose, Object.assign({ filter: 'url(#fig)' }, o)));
-  // the thorns: a row of iron spikes riveted along the top of the knuckles, standing up and forward out of the fist
-  const top = probe.pts('hand_n'), bins = {}; for (const q of top) { const k = Math.round(q[0] / 12); if (!bins[k] || q[1] < bins[k][1]) bins[k] = q; }
-  const ridge = Object.values(bins).sort((a, b) => a[0] - b[0]).slice(1, -1);
-  ridge.filter((_, i) => i % 2 === 0).slice(0, 4).forEach((q, i) => { P.spike(C, [q[0], q[1] + 4], -112 + i * 16, 30); C.raw(`<ellipse cx="${f(q[0])}" cy="${f(q[1] + 5)}" rx="6.5" ry="5" fill="#5a5c64" stroke="#140a06" stroke-width="2.2"/><circle cx="${f(q[0] - 1.6)}" cy="${f(q[1] + 3.4)}" r="1.6" fill="#d8dce2"/>`); });
-  // the blood his grip has drawn from the arm: welling at both sides of the fist and running down
-  P.blood(C, [hb[2] + 2, fist[1] + 6], 9, { runs: 2, run: 52, fleck: 2 }); P.blood(C, [fist[0] + 4, hb[3] - 2], 7, { runs: 1, run: 40, fleck: 1 });
+  const C = hy.card('bw_the_scourged_hand', { land: [600, 300] }), L = [600, 120], lit = '#ffd9a0'; PV.stoneRoom(C, { floorY: null, L: [600, 230], R: 700, warm: '#8a6844', cold: '#110d0b', bw: 128, bh: 62, seed: 12 }); PV.halo(C, [600, 260], 330, 0.45, '#ffd08c');
+  const k = 1.3, M = Y.foe(C, [[930, 700], [946, 580], [940, 470], [916, 380], [904, 340]], k, -1, { L, lit, seed: 8, head: 8, eyes: 'wide', shadow: false, rimW: 4 }); M.cleaver([970, 440], [1056, 380], [1040, 236], -96, -1, 0.95);
+  const g = [642, 384], R = W.him(C, { torso: 10, head: 2 }, { at: [262, 664], scale: 1.46 }, { n: { to: [g[0] - 14, g[1] - 34], len: 1.45, bend: 1 }, f: { to: [540, 574], len: 1.4, bend: 1, grip: 60, maxBend: 90 } });
+  Q4.unlit(() => R.farArm()); R.draw({ far: false, near: false }); Q4.unlit(() => R.top('n', ['upper', 'fore']));
+  // the arm he has caught
+  PV.sleeve(C, [880, 440], [790, 422], [566, 362], k, { col: '#090605', rim: M.rim, op: 1, drop: 10, hand: 'open', lw: 4 });
+  // plated fingers over it, thorns in it
+  G2.overEdge(C, [g[0], g[1] - 34], 104, 2.1);
+  const v = [Math.cos(14 * Math.PI / 180), Math.sin(14 * Math.PI / 180)]; for (const [t, y, a, l, run, s] of [[-44, 30, 100, 26, 54, 3], [-14, 40, 104, 28, 92, 5], [16, 42, 96, 26, 66, 8], [46, 38, 108, 24, 40, 11]]) Q4.thornIn(C, [g[0] + v[0] * t - v[1] * (y - 34), g[1] + v[1] * t + v[0] * (y - 34)], a, l, 6.4, run, { seed: s });
+  for (const [x, y, a, l, run, s] of [[g[0] - 62, g[1] - 34, 128, 32, 70, 14], [g[0] + 66, g[1] - 4, 40, 32, 84, 17]]) Q4.thornIn(C, [x, y], a, l, 7.4, run, { seed: s });
   return C.svg();
 };

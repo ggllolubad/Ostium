@@ -4,7 +4,7 @@
 const K = require('../r2kit'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), B4 = require('../parts_bm4'), PV = require('../parts_pv'), X = require('../parts_x1'), W = require('../parts_bw'), Y = require('../parts_x2'), X1 = require('../parts_fix1'), { hy } = K;
 module.exports = () => { const C = hy.card('bm_sundering_blow', { land: [420, 330] }), lit = '#ffdca8', L = [600, 120]; require('../parts_al2').armouryBench(C, {}); PV.halo(C, [600, 200], 380, 0.5, '#ffc878'); BM.shade(C, 330, 604, 170); BM.shade(C, 850, 598, 180);
   { const h = B2.backArm(C, [220, 350], [110, 300], [116, 176], 1.2, '#d8b080', -80); W.sword(C, [116, 176], [142, -20], { w: 15 }); BM.hilt(C, [116, 176], -80, 0.85); h.fist(); }
-  const M = Y.foe(C, [[330, 800], [330, 660], [330, 520], [328, 390], [330, 300]], 1.16, 1, { L, lit, glow: 0.05, rimW: 5, eyes: 'none', seed: 5, head: 0, shadow: false }); M.arm([420, 360], [520, 450], [470, 560], 'fist');
+  const M = require('../parts_du8').headless(C, [[330, 800], [330, 660], [330, 520], [328, 390], [330, 300]], 1.16, 1, { L, lit, glow: 0.05, rimW: 5, eyes: 'none', seed: 5, head: 0, shadow: false }); M.arm([420, 360], [520, 450], [470, 560], 'fist');
   const cp = [334, 416], pl = () => W.breastFront(C, cp, 1.12, { heat: [[0, '#b4bac0'], [0.5, '#838a92'], [1, '#4c5158']], lite: '#fff0d0' }), cr = [[424, 252], [398, 330], [364, 408], [318, 480], [272, 556]];
   C.raw(`<path d="M424,262L470,300L330,560L262,580L340,420Z" fill="#0a0606"/>`); BM.cut(C, [[404, 318], [366, 400], [318, 476]], 40, [[-10, 60, 10], [14, 90, 12]], { seed: 4 });
   B4.halves(C, pl, cr, [20, 14, 9, [330, 560]], [-12, 4, -7, [280, 560]], { th: 15, kind: 'iron', seed: 5 });

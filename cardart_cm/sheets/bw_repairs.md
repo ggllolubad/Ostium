@@ -71,3 +71,14 @@ bw_windward_shield | the ally's boots solid, outlined, contact shadow (now see-t
 bw_scourged_back | the bench: flat top with visible depth, helm's rim ON it, contact shadow; the shelf behind: two uprights, level boards, or gone
 bw_counterweight | one unbroken DARK haft from the rear fist through the front fist to the mace head, forearms clearly below or behind it; no rim along haft or between the hands; the rope a little farther from his neck
 bw_answer_the_blow | pale band across his wrist gone; haft dark as on his other cards; axe foe: second sleeve, both hands clear of its face; the pale zigzag under the axe blade = a dark split along the grain starting at the blade
+### 4 (after m7). Clean: Brittle, Vanguard, Unbroken, Last Stand, Mace Blow, Interpose, Billhook, Brace
+bw_draw_their_eyes | far forearm solid from elbow to cuff, behind the mace shaft, no glow over it (noFists in parts_fix2.js); the three white sound specks off the far foe's black face (they read as extra eyes)
+bw_barbs_left_in | the torn strip reads as a torn-off arm: show the foe's real second arm and hand thrown back beside it; the strip plainly cloth: thinner, fluttering edge, folds, lighter lining; close the glowing gap between his upper arm and elbow plate; metal chips uneven solid slivers, or gone
+bw_unbroken | touch: the two loose grey strokes in the right-hand window out
+bw_vanguard | touch: ripples break the ruled waterline round each leg
+### 5 (after m8). Clean: Portcullis, Great Helm, Midwinter, Spiked Boss, Icebound Retort, Penance, Hunker, Dig In
+bw_the_ledger_of_wounds | a dark haft from the front fist to the mace head and between the two fists (now a blurred red stroke and pale rim); red rim on ONE edge at most
+bw_still_standing | the glove on the tree: size and line weight of his other hand, second cuff gone, forearm runs into the glove
+bw_shield_rim | the foe's struck arm is half again too long from elbow to wrist: raise the elbow about 120 px or lower the hand
+bw_the_door_swings | each glove turned so its cuff faces its own forearm; old cuffs gone; the dark remnant above the upper glove gone
+bw_penitents_blow | touch: the string of beads hangs loose at one side with an open end (a small iron cross or tassel), so it is plainly a prayer string in his hands and not a binding round them

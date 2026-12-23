@@ -4,7 +4,7 @@
 const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), Y = require('../parts_x2'), O = require('../parts_or2'), HX = require('../parts_hx'), Z = require('../parts_hx5'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('spill_the_rot', { land: [780, 380] }), lit = '#fff2cc'; Z.quarryEdge(C, { x1: 430, y0: 384 });
-  Z.shade(C, 240, 386, 130, 9, 0.5); const o = { at: [226, 262], scale: 0.68, hide: ['pin', 'poppet', 'hand_n', 'hand_f'] }, gn = [352, 232], gf = [376, 180], R = U.fit(C, 'hexweaver', { torso: -3, head: -8, skirt: 14 }, o, { n: gn, f: gf, feet: { n: [170, 378], f: [300, 378] } }); K.lit(C, () => { R.draw(); O.palm(C, gf, -28, 0.92, { skin: '#a88464', spread: 0.6, curl: 0.12 }); O.palm(C, gn, 6, 0.98, { skin: '#a88464', spread: 0.6, curl: 0.12, flip: true }); }, { dx: 6, dy: 4, rim: lit });
+  Z.shade(C, 240, 386, 130, 9, 0.5); const o = { at: [226, 262], scale: 0.68, hide: ['pin', 'poppet', 'hand_n', 'hand_f'] }, gn = [352, 232], gf = [376, 180], R = U.fit(C, 'hexweaver', { torso: -3, head: -8, skirt: 14 }, o, { n: gn, f: gf, feet: { n: [170, 378], f: [300, 378] } }); K.lit(C, () => { R.draw(); O.palm(C, gf, -28, 0.78, { skin: '#a88464', spread: 0.6, curl: 0.12 }); O.palm(C, gn, 6, 0.8, { skin: '#a88464', spread: 0.6, curl: 0.12, flip: true }); }, { dx: 6, dy: 4, rim: lit });
   Z.tarDrops(C, [[436, 206], [540, 190], [650, 206], [730, 250]], 15, [5, 17], { seed: 8, sp: 24 });
   Z.shade(C, 560, 572, 64, 8, 0.6); HX.steelCleaver(C, [600, 566], [-0.97, 0.05], 1, 0.7, {});
   C.raw('<g transform="translate(8,-14)">');
@@ -14,6 +14,6 @@ module.exports = () => {
   for (const [x, y, l, w, dx] of [[838, 418, 78, 26, 8], [868, 412, 120, 22, 2], [806, 414, 44, 18, 4]]) A.runTo(C, [[x, y - 16], [x + dx * 0.6, y + l * 0.5], [x + dx, y + l]], w, w * 0.36, { col: '#0e0a0b', rim: '#040203', lite: '#c8b8b4', bead: 1.5, lw: 3, seed: x });
   M.arm([846, 470], [936, 500], [948, 420], 'open', true); M.arm([784, 472], [702, 520], [688, 560], 'open', false);
   C.raw('</g>');
-  for (const [p, q, w] of [[[404, 170], [452, 186], 3], [[388, 226], [430, 250], 3.4]]) { X.line(C, [p, [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2 + 9], q], w, '#0e0a0b'); C.raw(`<circle cx="${q[0]}" cy="${q[1] + 2}" r="5" fill="#0e0a0b"/>`); }
+  for (const q of [[[398, 172], [412, 184], [432, 188]], [[380, 236], [394, 252], [404, 258]]]) C.raw(`<path d="${A.ribD(q, [4.5, 1.6, 3.4], 20, 0.1, 3)}" fill="#0e0a0b"/>`);
   return C.svg();
 };

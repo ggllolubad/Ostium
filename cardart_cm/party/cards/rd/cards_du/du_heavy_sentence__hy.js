@@ -7,6 +7,6 @@ module.exports = () => { const C = hy.card('du_heavy_sentence', { land: [580, 44
   M.cleaver([948, 392], [1052, 400], [1070, 290], -80, 1, 1.1); H.gamingTable(C, 424);
   const P = [494, 520], a = 94, g = [P[0] - Math.cos(a * U.D2) * 224, P[1] - Math.sin(a * U.D2) * 224], k = 1.02; H.deed(C, [690, 482], 1); H.stake(C, P, 0.94, 'back'); H.heading(C, g, a, 232, { k, w: 20, part: 'blade' }); H.stake(C, P, 0.94, 'front');
   M.arm([876, 402], [806, 456], [752, 352], 'open', true); H.patch(C, [[786, 424], [808, 438], [842, 428]], M.col, 11); for (const [x, y, R1, t, s] of [[580, 340, 14, 50, 0.6], [606, 396, 16, -28, 0.7], [548, 384, 12, 80, 0.45], [660, 372, 13, 20, 0.5], [640, 440, 14, -50, 0.4]]) H.coin(C, [x, y], R1, t, s); H.die(C, [744, 562], 24, -16); H.die(C, [802, 548], 23, 14);
-  const o = { at: [286, 450], scale: 1.16, hide: ['rapier', 'dagger'] };
-  const R = U.fit(C, 'duelist', { torso: 22, head: 4, cape: 16 }, o, { n: g, f: [g[0] - Math.cos(a * U.D2) * 44, g[1] - Math.sin(a * U.D2) * 44], feet: { n: [350, 800], f: [150, 800] } });
+  const o = { at: [299, 450], scale: 1.16, rot: 2, hide: ['rapier', 'dagger'] };
+  const R = U.fit(C, 'duelist', { torso: 20, head: 4, cape: 16 }, o, { n: g, f: [g[0] - Math.cos(a * U.D2) * 44, g[1] - Math.sin(a * U.D2) * 44], feet: { n: [350, 800], f: [150, 800] } });
   H.twoHand(C, R, { dx: 7, dy: -2, rim: '#ffdc9c' }, () => H.heading(C, g, a, 232, { k, part: 'hilt' })); H.lampOver(C, [690, 96]); return C.svg(); };

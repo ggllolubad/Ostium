@@ -7,7 +7,7 @@ module.exports = () => { const C = hy.card('du_forked_blade', { land: [700, 300]
   const M3 = F([[1040, 520], [1042, 474], [1042, 424], [1040, 376], [1042, 344]], 0.5, { seed: 8, head: -8 }); M3.axe([1056, 382], [1090, 420], [1084, 466], 88, 42, 40, 1, 52); M3.arm([1026, 386], [1000, 422], [1006, 470], 'fist');
   const M2 = F([[896, 566], [900, 510], [900, 450], [898, 398], [902, 362]], 0.58, { seed: 5, head: -12 }); M2.sword([882, 410], [838, 434], [822, 388], -98, 104, 9); M2.arm([916, 410], [956, 446], [954, 504], 'fist');
   const M1 = F([[668, 624], [676, 556], [680, 480], [682, 410], [694, 364]], 0.72, { seed: 3, head: -16, wind: 0.2 }); M1.arm([712, 426], [750, 474], [756, 540], 'fist'); M1.cleaver([662, 424], [604, 446], [560, 402], -112, -1, 1.05);
-  const o = { at: [196, 366], scale: 0.92, hide: ['rapier', 'dagger'] }, g = [333, 118], a = 15; U.feetShadow(C, [66, 304], 606);
+  const o = { at: [196, 366], scale: 0.92, rot: 2, hide: ['rapier', 'dagger'] }, g = [333, 118], a = 15; U.feetShadow(C, [66, 304], 606);
   const R = U.fit(C, 'duelist', { torso: 2, head: 0, cape: 40, sash: 24 }, o, { n: g, f: [302, 262], feet: { n: [312, 574], f: [66, 576] } });
   const B = H.forkBlade(C, g, a, 292, { k: 1.06, part: 'blade', spread: 116, w: 17, at: 0.44 }); K.lit(C, () => R.draw(), { dx: 6, dy: 3, rim: '#e4e8ff' }); H.forkBlade(C, g, a, 292, { k: 1.06, part: 'hilt' }); R.top(['hand_n']);
   const [t0, t1] = B.tips.map(p => [p[0] - 5, p[1]]);

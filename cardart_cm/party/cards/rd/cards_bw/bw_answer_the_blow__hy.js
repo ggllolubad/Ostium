@@ -14,7 +14,7 @@ module.exports = () => {
   const P = Z.door(C, [[546, 92], [576, 152], [908, 262], [944, 210]], [6, -26], { L, seed: 9, bands: [0.1, 0.5, 0.9], bw: 0.05 });
   // its axe is a hand deep in the edge of the boards
   AX();
-  { Q4.grainRun(C, P(0.24, 0.41), P(0.23, 0.6), 12, { seed: 8 }); Z.clip(C, Z.PL([P(-0.02, 0.555), P(1, 0.555), P(1, 1), P(-0.02, 1)]), () => Q4.grainRun(C, P(0.23, 0.4), P(0.25, 0.84), 15, { seed: 4 })); W.chips(C, [636, 128], -140, 5, { spread: 60, R: 50, seed: 8, big: 0.9 }); }
+  { Z.clip(C, Z.PL([P(-0.02, 0.3), P(1, 0.3), P(1, 0.445), P(-0.02, 0.445)]), () => Q4.grainRun(C, P(0.24, 0.38), P(0.23, 0.7), 13, { seed: 8 })); Z.clip(C, Z.PL([P(-0.02, 0.555), P(1, 0.555), P(1, 1), P(-0.02, 1)]), () => Q4.grainRun(C, P(0.23, 0.4), P(0.25, 0.74), 15, { seed: 4 })); W.chips(C, [636, 128], -140, 5, { spread: 60, R: 50, seed: 8, big: 0.9 }); }
   { const g = [1044, 188]; W.sword(C, g, [924, 208], { w: 11 }); PV.gripFist(C, g, [-0.98, 0.19], 0.62, { col: '#0c0807', rim: lit }); }
   for (const [t, d, n] of [[0.95, -20, 5]]) { const p = P(0, t); W.chips(C, [p[0] + 4, p[1] - 26], d, n, { spread: 60, R: 34, seed: n, big: 0.8 }); }
   { const k = 0.8, M = Y.foe(C, [[322, 640], [334, 520], [334, 410], [322, 330], [316, 298]], k, 1, { L, lit, seed: 8, eyes: 'none', head: 4, shadow: false }); M.sword([278, 348], [186, 340], [132, 266], -106, 170, 9); M.arm([352, 358], [414, 432], [384, 512], 'fist'); Z.spaulder(C, [292, 344], 0.9, 1, -8, { lit }); }

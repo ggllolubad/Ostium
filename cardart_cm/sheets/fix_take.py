@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+# fix_take.py <file no> <count>: next FIX cards of audit_bar.tsv that no repair list has yet -> sheets/live_repairs<no>.md
+import sys,glob,re
+p='/home/claude/cardart_cm/sheets/';used=set()
+for f in glob.glob(p+'live_repairs*.md'): used|=set(re.findall(r'(?m)^([a-z]+_\w+) \|',open(f).read()))
+out=[]
+# the never-redrawn sets have their own repair lists
+for f in glob.glob(p+'*_pictures.md'): used|=set(re.findall(r'(?m)^([a-z]+_\w+) \|',open(f).read()))
+for l in open(p+'audit_bar.tsv'):
+    i,c,t=l.rstrip('\n').split('\t',2)
+    if c=='FIX' and i not in used and i not in [o[0] for o in out]: out.append((i,t))
+print(len(out),'left before this batch');out=out[:int(sys.argv[2])]
+open(p+f'live_repairs{sys.argv[1]}.md','w').write('# Live cards, FIX from the audit (brief_fix.md has the rules; grep parts_fix1-5.js for helpers already made)\n'+''.join(f'{i} | {t}\n' for i,t in out))
