@@ -2563,16 +2563,16 @@ function crucible() {
 
 module.exports = {
   heroes: [
-    { key: 'guild_warden', name: 'Guild Warden', tier: 'human', w: 600, h: 820, flip: true, build: guildWarden },
-    { key: 'automaton_tender', name: 'Automaton Tender', tier: 'human', w: 600, h: 820, flip: true, build: automatonTender },
-    { key: 'nail_wife', name: 'Nail-Wife', tier: 'human', w: 600, h: 820, flip: true, build: nailWife },
-    { key: 'mould_sitter', name: 'Mould-Sitter', tier: 'human', w: 600, h: 820, flip: true, build: mouldSitter },
-    { key: 'coke_heaver', name: 'Coke-Heaver', tier: 'large', w: 900, h: 1100, flip: true, build: cokeHeaver },
-    { key: 'salamander', name: 'Salamander', tier: 'small', w: 600, h: 820, flip: true, build: salamander },
-    { key: 'hearth_cat', name: 'Hearth Cat', tier: 'small', w: 600, h: 820, flip: true, build: hearthCat },
-    { key: 'wire_drawer', name: 'The Wire-Drawer', tier: 'elite', w: 1100, h: 1400, flip: true, build: wireDrawer },
-    { key: 'dray_horse', name: 'The Dray Horse', tier: 'elite', w: 1100, h: 1400, flip: true, build: drayHorse },
-    { key: 'storm_catcher', name: 'The Storm-Catcher', tier: 'ruler', w: 1800, h: 2600, flip: true, build: stormCatcher },
-    { key: 'crucible', name: 'The Crucible', tier: 'ruler', w: 2300, h: 2200, flip: true, build: crucible },
+    { key: 'guild_warden', name: 'Guild Warden', tier: 'human', w: 600, h: 820, flip: true, build: () => require('./guild_warden').heroes[0].build() },
+    { key: 'automaton_tender', name: 'Automaton Tender', tier: 'human', w: 600, h: 820, flip: true, build: () => require('./automaton_tender').heroes[0].build() },
+    { key: 'nail_wife', name: 'Nail-Wife', tier: 'human', w: 600, h: 820, flip: true, build: () => require('./nail_wife').heroes[0].build() },
+    { key: 'mould_sitter', name: 'Mould-Sitter', tier: 'human', w: 600, h: 820, flip: true, build: () => require('./mould_sitter').heroes[0].build() },
+    { key: 'coke_heaver', name: 'Coke-Heaver', tier: 'large', w: 900, h: 1100, flip: true, build: () => require('./coke_heaver').heroes[0].build() },
+    { key: 'salamander', name: 'Salamander', tier: 'small', w: 600, h: 820, flip: true, build: () => require('./salamander').heroes[0].build() },
+    { key: 'hearth_cat', name: 'Hearth Cat', tier: 'small', w: 600, h: 820, flip: true, build: () => require('./hearth_cat').heroes[0].build() },
+    { key: 'wire_drawer', name: 'The Wire-Drawer', tier: 'elite', w: 1100, h: 1400, flip: true, build: () => require('./wire_drawer').heroes[0].build() },
+    { key: 'dray_horse', name: 'The Dray Horse', tier: 'elite', w: 1100, h: 1400, flip: true, build: () => require('./dray_horse').heroes[0].build() },
+    { key: 'storm_catcher', name: 'The Storm-Catcher', tier: 'ruler', w: 1800, h: 2600, flip: true, build: () => require('./storm_catcher').heroes[0].build() },
+    { key: 'crucible', name: 'The Crucible', tier: 'ruler', w: 2300, h: 2200, flip: true, build: () => require('./crucible').heroes[0].build() },
   ],
 };

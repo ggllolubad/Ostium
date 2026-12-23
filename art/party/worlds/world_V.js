@@ -1797,13 +1797,13 @@ function chainBand(pts, w) { return K.chain(pts, pts.map(() => w)); }
 
 module.exports = {
   heroes: [
-    { key: 'anvil_titan', name: 'The Anvil Titan', tier: 'ruler', w: 1600, h: 1600, flip: true, build: anvilTitan },
-    { key: 'spark_swarm', name: 'Spark Swarm', tier: 'small', w: 600, h: 820, flip: true, build: sparkSwarm },
-    { key: 'bellows_imp', name: 'Bellows Imp', tier: 'small', w: 600, h: 820, flip: true, build: bellowsImp },
-    { key: 'sparkblind_smith', name: 'The Sparkblind Smith', tier: 'elite', w: 1100, h: 1400, flip: true, build: sparkblindSmith },
-    { key: 'talos_sentinel', name: 'Talos Sentinel', tier: 'elite', w: 1100, h: 1400, flip: true, build: talosSentinel },
-    { key: 'bronze_automaton', name: 'Bronze Automaton', tier: 'large', w: 900, h: 1100, flip: true, build: bronzeAutomaton },
-    { key: 'arc_smith', name: 'Arc-Smith', tier: 'human', w: 600, h: 820, flip: true, build: arcSmith },
-    { key: 'slag_slave', name: 'Slag Slave', tier: 'human', w: 600, h: 820, flip: true, build: slagSlave },
+    { key: 'anvil_titan', name: 'The Anvil Titan', tier: 'ruler', w: 1600, h: 2090, flip: true, build: () => require('./anvil_titan').heroes[0].build() },
+    { key: 'spark_swarm', name: 'Spark Swarm', tier: 'small', w: 600, h: 820, flip: true, build: () => require('./spark_swarm').heroes[0].build() },
+    { key: 'bellows_imp', name: 'Bellows Imp', tier: 'small', w: 600, h: 820, flip: true, build: () => require('./bellows_imp').heroes[0].build() },
+    { key: 'sparkblind_smith', name: 'The Sparkblind Smith', tier: 'elite', w: 1100, h: 1400, flip: true, build: () => require('./sparkblind_smith').heroes[0].build() },
+    { key: 'talos_sentinel', name: 'Talos Sentinel', tier: 'elite', w: 1100, h: 1400, flip: true, build: () => require('./talos_sentinel').heroes[0].build() },
+    { key: 'bronze_automaton', name: 'Bronze Automaton', tier: 'large', w: 900, h: 1100, flip: true, build: () => require('./bronze_automaton').heroes[0].build() },
+    { key: 'arc_smith', name: 'Arc-Smith', tier: 'human', w: 600, h: 820, flip: true, build: () => require('./arc_smith').heroes[0].build() },
+    { key: 'slag_slave', name: 'Slag Slave', tier: 'human', w: 600, h: 820, flip: true, build: () => require('./slag_slave').heroes[0].build() },
   ],
 };
