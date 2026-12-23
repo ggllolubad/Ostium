@@ -89,3 +89,9 @@ tools/art/import_keepers.py stores them at the old, coarser size: do not use it 
 - **Steam and other see-through layers** (Simmering Matron, Steam Nymph) get hard grey patches from the ink outline in fights.
 - `SHOTS=<folder>` with tests/art_density.gd also saves a picture of every screen it opens; `SHOT_SIZE=3840x2160` sets the window (give
   xvfb-run a screen that large: `-s "-screen 0 3840x2160x24"`).
+
+## The 4K work is finished (2026-12-23)
+- Commit `fa6770ac5` is the last one before the Abbey's rooms and keepers began to change: everything at 4K, the redrawn heroes, the
+  first Drowned Kingdom foes and the smithy panel, tests passed. It is the one to release if the Abbey is not ready.
+- Seen in the game at 95b27de37, to finish before the Abbey is released: Brother Fenn floats above his new counter in the almonry (and
+  his hover ring is still at the old place); Brother Lucan's and Hild's hover rings are still the old figures' outlines.
