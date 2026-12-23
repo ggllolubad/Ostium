@@ -2238,7 +2238,7 @@ function rope0(f, pts, w) { f.line(pts, w + 1, INK, { op: 0.8 }); f.line(pts, w,
 module.exports = {
   heroes: [
     { key: 'stilt_hall', name: 'The Stilt Hall', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: require('./stilt_hall').build },
-    { key: 'old_heron', name: 'The Old Heron', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: oldHeron },
+    { key: 'old_heron', name: 'The Old Heron', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: require('./old_heron').build },
     { key: 'tithe_reeve', name: 'The Tithe Reeve', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: require('./tithe_reeve').build },
     { key: 'midden_sow', name: 'The Midden Sow', tier: 'elite', w: 1700, h: TIERS.elite[1], flip: true, build: require('./midden_sow').build },
     { key: 'eel_catcher', name: 'Eel-Catcher', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./eel_catcher').build },
