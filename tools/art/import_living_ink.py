@@ -136,11 +136,15 @@ def _floor(im, y):
 # Here each listed layer thins away before its ends, and at its front edge, the way a card's floor fades into its
 # backdrop (ART_METHOD section 4). layer name after its number: (left, right, bottom) in canvas px; the fade is that wide
 # and finishes at the canvas's edge, or at the layer's own foot. 0 leaves a side alone.
+#
+# 2026-12-23: this never reached the game for most of them: figures_dense.py leaves a figure alone when its rest pose
+# changed by more than WARN, and thinning a slab away changes it by more than that. And a slab thinned at its ends is
+# still a slab. The ones redrawn since (shock_eel, storm_petrels, firstbreaker, thunder_whale, stilt_hall and others) end by
+# themselves in the drawing (art/party/worlds/kit_foe3.js: water, vapour, a floor that breaks up) and are not listed. Do the
+# same for the rest when they are redrawn; until then run them with --force to get the fade.
 DISSOLVE = {   # water and pits only. A solid thing (a tub, a couch, a trunk, a throne, a mound, a body) keeps its own drawn
     # ends: the fights' ink outline hardens a fade, and theirs came out as ragged upright cuts (seen in the game, 2026-12-23)
-    "firstbreaker": {"shaft": (70, 70, 0)}, "shock_eel": {"water": (130, 130, 60)}, "storm_petrels": {"water": (120, 120, 60)},
-    "thunder_whale": {"water": (200, 200, 90)}, "last_prize": {"sea": (170, 170, 80)}, "stilt_hall": {"water": (230, 230, 90)},
-    "fen_lurker": {"water": (120, 120, 40)},
+    "last_prize": {"sea": (170, 170, 80)}, "fen_lurker": {"water": (120, 120, 40)},
 }
 
 
