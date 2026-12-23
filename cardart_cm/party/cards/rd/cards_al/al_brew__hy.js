@@ -2,10 +2,10 @@
 // Brew (B+ pass 2026-12-22). A kitchen cellar hung with drying herbs. A black cauldron stands on its trivet over a low fire on the bench; behind it
 // he dips the ladle and fills a row of flasks -> the first is filling, two are full, corked and glowing, one waits empty.
 // Layers: cellar -> him -> bench -> fire, trivet, cauldron -> brew -> flasks -> ladle -> pour -> fists.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), BW = require('../parts_bw'), A2 = require('../parts_al2'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), A = require('../parts_al'), M4 = require('../parts_al4'), PV = require('../parts_pv'), BW = require('../parts_bw'), A2 = require('../parts_al2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_brew', { land: [560, 330] }); A2.herbCellar(C); const r = PV.rng11(5), LQ = '#e07a22', c = [470, 512]; PV.halo(C, [c[0], 420], 380, 0.45, '#ff9a40');
-  const o = { at: [250, 520], scale: 1.22, hide: ['flask'] }, gN = [470, 262], gF = [428, 330], R = A.fig(C, { torso: 12, head: 10 }, o, { n: gN, f: gF }); PV.log('al_brew', `dn ${R.dn} df ${R.df} head ${R.bbox('head').map(Math.round)} sh ${R.J('upperarm_n').map(Math.round)} ${R.J('upperarm_f').map(Math.round)}`); K.lit(C, () => R.draw(), { dx: 8, dy: 3, rim: '#ffb870' });
+  const o = { at: [250, 520], scale: 1.22, lit: { dx: 8, dy: 3, rim: '#ffb870' } }, gN = [446, 236], R = M4.man(C, { torso: 12, head: 10 }, o, { n: { to: gN, grip: 18, maxBend: 75 }, f: { to: [420, 372], hand: 'none', front: true } }); R.put();
   BW.plankBench(C, 486, 574, { L: [470, 440], lit: '#ffcf90' });
   // the low fire in its clay tray, the trivet, the pot
   A2.shadow(C, c[0], 540, 190, 18, 0.7); A.lathe(C, [c[0], 548], [[0, 118], [10, 134], [20, 138]], { e: 0.16, col: '#8a5a3c', dark: '#20100a', lite: '#ffb070', top: 'open', inside: '#2a1008', w: 4 }); PV.coalBed(C, [c[0], 530], 236, 26, { seed: 4, size: 15 });
@@ -18,7 +18,7 @@ module.exports = () => {
   const X = [712, 822, 924, 1024], FB = 552; for (const x of X) A2.shadow(C, x + 8, FB + 2, 50, 9, 0.6);
   for (const [i, x] of X.entries()) { if (i === 1 || i === 2) PV.halo(C, [x, FB - 60], 90, 0.45, '#ff9a30'); A2.bigFlask(C, [x, FB], 0, i === 0 ? 1.62 : [0, 1.5, 1.62, 1.46][i], i === 3 ? '#8a9a94' : LQ, { shape: [0, 1, 0, 1][i], level: i === 0 ? 0.62 : i === 3 ? 0 : 1.05, cork: i === 1 || i === 2 ? '#a87a4a' : null }); }
   // the ladle over the first, and the pour
-  const b = [688, 316]; A2.ladle(C, [gN[0] - 40, gN[1] - 8], b, 38, 1.05, LQ); A2.pourRun(C, [b[0] + 27, b[1] + 24], [X[0], FB - 90], 8, { body: LQ, seed: 4, sag: 4, brk: 0.86 });
-  R.top(['hand_n']);
+  const b = [688, 316]; A2.ladle(C, [gN[0] - 62, gN[1] - 20], b, 38, 1.05, LQ); A2.pourRun(C, [b[0] + 27, b[1] + 24], [X[0], FB - 90], 8, { body: LQ, seed: 4, sag: 4, brk: 0.86 });
+  R.put({ arms: 'n' });
   return C.svg();
 };

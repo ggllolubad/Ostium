@@ -6,7 +6,7 @@ module.exports = () => {
   const C = hy.card('du_two_blades_one_heart', { land: [600, 330] }); F7.vigil(C);
   const o = { at: [470, 900], scale: 2.35, hide: ['rapier', 'dagger'] }, n = [758, 540], fr = [352, 548], R = U.fit(C, 'duelist', { torso: 2, head: 0, cape: 6 }, o, { n, f: fr }); K.lit(C, () => R.draw(), { dx: 8, dy: 5, rim: '#ffd8a0' });
   const at = (p, a, d) => [p[0] + Math.cos(a * U.D2) * d, p[1] + Math.sin(a * U.D2) * d];
-  T.widePair(C, at(fr, -29, 44), -29, 460, 17, { run: 0.62, lit: '#d8e4ff' }); F7.hilt(C, fr, -29, { G: 68, P: 44, w: 11, span: 58, lit: '#d8e4ff' }); R.top(['hand_f']);
-  T.widePair(C, at(n, -150, 46), -150, 600, 20, { run: 0.44 }); R.top(['forearm_n']); F7.hilt(C, n, -150, { G: 72, P: 64, w: 12, span: 66 }); R.top(['hand_n']);
+  T.widePair(C, at(fr, -29, 44), -29, 460, 17, { run: 0.62, lit: '#d8e4ff' }); F7.hilt(C, fr, -29, { G: 72, P: 44, w: 11, span: 61, lit: '#d8e4ff' }); R.top(['hand_f']);
+  T.widePair(C, at(n, -150, 46), -150, 600, 20, { run: 0.44 }); R.top(['forearm_n']); F7.hilt(C, n, -150, { G: 74, P: 64, w: 12, span: 72 }); R.top(['hand_n']);
   return C.svg();
 };

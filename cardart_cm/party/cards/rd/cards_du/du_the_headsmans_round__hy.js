@@ -3,7 +3,7 @@
 // Anchor: blade and neck. Layers: sword -> foe below the cut -> the cut -> foe above it, slipped -> him, fist.
 const K = require('../r2kit'), F7 = require('../parts_fix7'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), Y = require('../parts_x2'), F3 = require('../parts_fix3'), { hy, f } = K;
 module.exports = () => {
-  const C = hy.card('du_the_headsmans_round', { land: [760, 330] }), L = [560, 200], lit = '#ffe0a8'; F7.towerLeads(C);
+  const C = hy.card('du_the_headsmans_round', { land: [760, 330] }), L = [560, 200], lit = '#ffe0a8'; F7.towerLeads(C); for (const [x, y, k, t, w] of [[940, 92, 0.95, 8, 0.7], [1040, 150, 0.7, -10, -0.5], [560, 70, 0.7, 190, 0.6]]) require('../parts_bw6').flyRook(C, [x, y], k, t, w);
   const o = { at: [286, 452], scale: 1.08, hide: ['rapier', 'dagger'] };
   const R = U.fit(C, 'duelist', { torso: 10, head: 10, cape: -14, sash: 6 }, o, { n: [520, 324], f: [214, 420], feet: { n: [448, 736], f: [132, 730] } }), hb = R.bbox('hand_n'), g = [(hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2], a = 0.6, Q = F7.turn(g, a, 1);
   C.raw('<ellipse cx="800" cy="606" rx="150" ry="14" fill="#000" opacity="0.5" filter="url(#soft)"/>'); F7.broadBlade(C, Q(54, 0), a, 440, 17, { lit: '#ffffff' });

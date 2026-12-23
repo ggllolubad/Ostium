@@ -8,7 +8,7 @@ module.exports = () => {
   const C = hy.card('al_fume_hood', { land: [300, 240] }), L = [330, 210], r = PV.rng11(4), lit = '#e8d890';
   A.tunnel(C, { L });
   // its props stand on the floor; the far end of the tunnel is thick with it already
-  for (const [x, y0, x1, y1, w] of [[402, 350, 404, 448, 18.6], [257, 350, 253, 462, 18.6], [469, 410, 474, 486, 31], [190, 410, 182, 494, 31]]) { C.raw(`<ellipse cx="${x1}" cy="${y1}" rx="${w * 1.1}" ry="6" fill="#0a0806" opacity="0.7" filter="url(#soft)"/>`); PV.fbar(C, [[x, y0], [x1, y1]], w, { pal: { base: '#5a4630', dark: '#17110b', lite: '#8a6e4a', edge: '#e0c088' }, t: w / 5 + 2, grain: 7, seed: x }); }
+  for (const [x, y0, x1, y1, w] of [[402, 350, 405, 484, 18.6], [257, 350, 252, 486, 18.6], [469, 410, 474, 486, 31], [190, 410, 182, 494, 31]]) { C.raw(`<ellipse cx="${x1}" cy="${y1}" rx="${w * 1.1}" ry="6" fill="#0a0806" opacity="0.7" filter="url(#soft)"/>`); PV.fbar(C, [[x, y0], [x1, y1]], w, { pal: { base: '#5a4630', dark: '#17110b', lite: '#8a6e4a', edge: '#e0c088' }, t: w / 5 + 2, grain: 7, seed: x }); }
   C.raw('<ellipse cx="330" cy="304" rx="104" ry="112" fill="#8e8640" opacity="0.92" filter="url(#soft2)"/>'); A.softGas(C, [[210, 380], [300, 330], [380, 270], [440, 200]], 70, 60, { seed: 11, n: 16, curls: 4, body: '#a49c44', shade: '#6a6428', lite: '#e8e094', op: 0.9 });
   PV.steamJet(C, [[-40, 300], [160, 270], [330, 250], [470, 190], [640, 100], [860, 60]], 120, 80, { op: 0.42, seed: 4, col: '#d8d468', cool: '#8a8a38', hot: '#f8f4a0' });
   // him, hunched low and wholly under it: only his boots come out below the hem, his face behind the glass and one gauntlet through the front, hauling it shut at his breast

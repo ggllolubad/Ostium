@@ -11,4 +11,4 @@ module.exports = () => { const C = hy.card('bm_overswing', { land: [300, 200] })
   const S = B2.splitBill(C, [1050, 196], [742, 340], [690, 380], [262, 560], { side: -1, k: 1.04, hk: 1.5 }, { t0: 0.24 }); S.put();
   const P = BM.man(C, { at: [900, 390], scale: 0.88, mirror: true, pose: { torso: 20, head: -4 }, feet: { n: [1036, 560], f: [770, 568] }, bill: S.b1, n: S.haft(0.12), f: S.haft(0.7), lit, dx: -5, noBill: true, el: { n: 1 } }); P.put(); S.put('butt'); P.over(['fist_f', 'arm_n', 'spaulder', 'fist_n']);
   B2.splinters(C, S.mid, [[-150, 92, 62, 15], [-112, 118, 44, 12], [-78, 84, 54, 14], [120, 74, 50, 13], [70, 96, 38, 11], [172, 60, 36, 10], [-128, 176, 34, 10], [95, 150, 30, 9]]);
-  for (const [x, y, R, a] of [[640, 60, 14, 20], [196, 250, 13, -40], [230, 96, 12, 70], [760, 540, 13, 150], [1076, 110, 14, -20], [470, 96, 11, 10]]) B2.apple(C, [x, y], R, a); return C.svg(); };
+  for (const [x, y, R, a] of [[640, 60, 14, 20], [196, 250, 13, -40], [336, 66, 12, 70], [760, 540, 13, 150], [1076, 110, 14, -20], [470, 96, 11, 10]]) B2.apple(C, [x, y], R, a); return C.svg(); };

@@ -9,7 +9,7 @@ module.exports = () => {
   const o = { at: [378, 356], scale: 0.96, hide: ['rapier', 'dagger'] }, bc = [606, 318], bf = [506, 340], bk = [238, 246];
   F6.foeSword(C, M, [896, 340], [766, 252], [640, 166], -138, 232, 13);
   U.feetShadow(C, [252, 500], 602); const R = U.fit(C, 'duelist', { torso: 8, head: 4, cape: 36, sash: 24 }, o, { n: bf, f: bk, feet: { n: [504, 572], f: [250, 572] } }); F6.him(C, R, { dx: 5, dy: 5, rim: '#ffd8a0' });
-  require('../parts_du5').rimmed(C, () => F6.over(C, R, ['forearm_f']), { from: R.J('forearm_f'), R: 66, r: 1.8 }); F6.rapierIn(C, R, [R.bbox('hand_f')[0] * 0.5 + R.bbox('hand_f')[2] * 0.5, R.bbox('hand_f')[1] * 0.5 + R.bbox('hand_f')[3] * 0.5], -64, 224, { k: 1.05, kh: 0.92, wet: [0.4, 0.9], hand: 'hand_f' });
+  require('../parts_du5').rimmed(C, () => F6.over(C, R, ['forearm_f']), { from: R.J('upperarm_f'), R: 88, r: 1.8 }); F6.rapierIn(C, R, [R.bbox('hand_f')[0] * 0.5 + R.bbox('hand_f')[2] * 0.5, R.bbox('hand_f')[1] * 0.5 + R.bbox('hand_f')[3] * 0.5], -64, 224, { k: 1.05, kh: 0.92, wet: [0.4, 0.9], hand: 'hand_f' });
   require('../parts_du5').rimmed(C, () => F6.over(C, R, ['hand_f']), { from: R.J('forearm_f'), R: 40, r: 1.8 });
   // the bowl stands in his near hand: fingers under it, behind the white side; thumb hooked over the rim
   T.bowl(C, bc, 104, 74, -6, { part: 'back' });

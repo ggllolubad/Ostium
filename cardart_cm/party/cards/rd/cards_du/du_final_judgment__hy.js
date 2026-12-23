@@ -11,7 +11,7 @@ module.exports = () => {
   PV.arcStreak(C, [[150, 190], [250, 130], [360, 104], [450, 120]], 2, 14, { col: '#fff4d4', op: 0.6 });
   const R = U.fit(C, 'duelist', { torso: 18, head: 2, cape: 66, sash: 50 }, o, { n: g, f: [g[0] - u[0] * 44, g[1] - u[1] * 44], feet: { n: [384, 470], f: [196, 420] }, heel: { n: 34, f: 50 } });
   // the point is home: in under the throat, the torn cloth round it, blood down the robe
-  const wy = [790, T2[1] - (T2[0] - 790) * u[1] / u[0]]; F1.stab(C, wy, u, 1.15, { runs: [[-9, 34, 4.6], [3, 82, 6.4], [15, 52, 4.4]], rim: lit });
+  const wy = [790, T2[1] - (T2[0] - 790) * u[1] / u[0]]; F1.stab(C, wy, u, 0.95, { runs: [[-9, 34, 4.6], [3, 82, 6.4], [15, 52, 4.4]], rim: lit });
   K.lit(C, () => R.draw(), { dx: 6, dy: 4, rim: '#ffe0a8' }); const B = [g[0] + u[0] * 54, g[1] + u[1] * 54]; F7.broadBlade(C, B, d, Math.hypot(wy[0] - B[0], wy[1] - B[1]) + 2, 15, { lit: '#ffffff' }); F7.hilt(C, g, d, { G: 50, P: 62, w: 8, span: 50, brass: '#8a8478', lit: '#fff0d0' }); R.top(['hand_f', 'hand_n']);
   return C.svg();
 };

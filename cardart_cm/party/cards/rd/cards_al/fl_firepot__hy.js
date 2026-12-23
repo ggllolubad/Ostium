@@ -19,7 +19,7 @@ module.exports = () => {
   // burning gouts: thrown clear, each with its own tail, and burning where they fall
   for (const [x, y, u, z, l] of [[s[0] + 262, s[1] - 10, [1, 0.1], 7, 44], [s[0] + 128, s[1] - 196, [0.4, -1], 7, 40], [s[0] + 214, s[1] + 132, [0.8, 0.7], 6, 40], [s[0] + 288, s[1] - 120, [1, -0.5], 6, 36]]) A.fireDrop(C, [x, y], z, u, l);
   // oil alight on the ground: low plain fire standing out of a dark wet patch
-  { const HT = ['#963c10', '#dc7420', '#f8b450', '#fff0c0']; for (const [x, y, w, h] of [[664, 584, 74, 58], [800, 570, 36, 34], [452, 600, 40, 34]]) { C.raw(`<ellipse cx="${x}" cy="${y + 6}" rx="${w * 1.3}" ry="${f(w * 0.18)}" fill="#120805" opacity="0.8"/>`); A.blazeAlong(C, [[x - w, y + 4], [x - w * 0.3, y - 2], [x + w * 0.4, y - 1], [x + w, y + 4]], h, 22, { n: Math.round(w / 5), seed: 5 + Math.round(x / 50), lean: 2, spread: 14, stops: [[0, ...HT], [1, ...HT]] }); } }
+  { const HT = ['#963c10', '#dc7420', '#f8b450', '#fff0c0']; for (const [x, y, w, h] of [[660, 584, 46, 74], [790, 570, 24, 44], [452, 602, 30, 44]]) { C.raw(`<ellipse cx="${x}" cy="${y + 6}" rx="${w * 1.3}" ry="${f(w * 0.18)}" fill="#120805" opacity="0.8"/>`); A.blazeAlong(C, [[x - w, y + 4], [x - w * 0.3, y - 2], [x + w * 0.4, y - 1], [x + w, y + 4]], h, w * 0.62, { n: Math.round(w / 3.4), seed: 5 + Math.round(x / 50), lean: 2, spread: 14, stops: [[0, ...HT], [1, ...HT]] }); } }
   for (let i = 0; i < 60; i++) { const a = -2.6 + r() * 3, k = 60 + r() * 260; PV.fleck(C, [s[0] + 20 + Math.cos(a) * k, s[1] + Math.sin(a) * k], 1.6 + r() * 2.8, [Math.cos(a), Math.sin(a)], 3 + r() * 3); }
   return C.svg();
 };

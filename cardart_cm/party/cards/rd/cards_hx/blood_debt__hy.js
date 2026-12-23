@@ -11,7 +11,7 @@ module.exports = () => {
   M.arm([952, 346], [916, 452], [882, 388], 'open', true); Z.thumbSmudge(C, [958, 382], -88, 35, { live: 1.15, seed: 6, drag: 200 }); M.arm([1016, 342], [1088, 452], [1012, 440], 'open', true);
   // her far arm hangs away from the other: down behind her breast, bent low, the hand flat on the door
   const o = { at: [676, 470], scale: 1.62, mirror: true, hide: ['pin', 'poppet', 'upperarm_f', 'forearm_f', 'hand_f'] }, wr = [480, 326], fw = [352, 492], R = U.fit(C, 'hexweaver', { torso: 8, head: 0 }, o, { n: wr }), H = E6.hand6(C, fw, 190, 0.52, { sk: J.SK, light: 0, side: -1, spread: 0.7 });
-  Z.shade(C, 306, 492, 60, 24, 0.5); Z.farArm(C, [604, 300], [486, 440], [fw[0] + 6, fw[1] - 1], 1.5); J.plain(C, () => H.draw()); K.lit(C, () => R.draw(), { dx: -7, dy: 4, rim: lit });
+  J.litClean(C, R, { dx: -7, dy: 4, rim: lit }); Z.shade(C, 306, 492, 60, 24, 0.5); Z.farArm(C, [604, 312], [490, 440], [fw[0] + 6, fw[1] - 1], 1.5); J.plain(C, () => H.draw()); Z.overArm(C, R, { dx: -7, dy: 4, rim: lit });
   Z.thumbSmudge(C, [312, 300], -80, 31, { live: 0.9, seed: 9, drag: 165 }); R.top(['forearm_n']); Z.thumbHand(C, wr, 184, 1.08, -1); J.wristRag(C, [wr[0] + 14, wr[1] - 2], 184, 35);
   return C.svg();
 };
