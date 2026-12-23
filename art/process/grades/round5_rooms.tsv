@@ -1,0 +1,71 @@
+room	grade	form	material	construction	detail	character	finish	cap	grade_once_fault_is_fixed	redraw_list	fault_to_fix_first	as_a_stage	round4_grade
+mire_boss	D	+1	+1	-2	+1	+2	0	D floats	B+	rope end, raft slabs, lamps	Right end of the lantern rope rises and stops in the open sky, tied to nothing (x 800, y 62)	floor and light good	D
+hive_brood	B-	-1	-1	0	0	+1	0		B	wrapped dead, hammock webs, egg pods, light shaft	Wrapped dead are twisted shells or screws, not bodies (x 1050-1200, y 80-155; x 930, y 260; x 875, y 375)	floor good, one lamp and one shaft: good	D
+garden_heart	B-	-1	0	0	+1	+1	-1		B+	eyes, mouth, roots, props, spots of light	Glassy round eyes are stickers on the tree (x 710, 765, 780, y 250-290); mouth is a drawn fan	good	D
+barrow_hall	B	0	0	0	+1	+2	0		B+	diners, tablecloth, cap edge of light	The ten are heads and one shoulder each, stuck to the table like puppets, all looking past each other; candles burn chalk white without light (x 420-1070, y 225-255)	floor good but dark; one shaft misses both sides	C
+fleet_boss	B	+1	0	-1	+1	+1	0		B+	crack to the water, snow, ice planks	Torn beige patch where the crack meets the water still shows (x 968, y 385)	good, cold light from the right	B
+garden_hedge	B	0	0	+1	+1	+1	0		B+	leaves, eyes, arch in the hedge	Hedge leaves are still round flat stones, though veined now (all hedges); eyes are glass balls stuck on (x 930 and 1265, y 335)	good	C
+garden_walk	B	0	-1	-1	+1	+1	0		B+	niche shadow, hedge leaves, shrubs on the hedge, eyes	Hard black plank stands behind the rose-headed statue in the lit niche: a shadow with ruled edges and a torn dotted end (x 757-795, y 255-290)	good	D
+hive_boss	B	+1	0	0	+1	+1	0		B+	light shaft, comb slab end, comb column	Light shaft is blotched like mould (x 770-1100, y 0-330); comb slab still ends in an upright cut (x 696, y 30-105)	good	C
+hive_comb	B	0	-1	0	+1	+1	0		B+	wall shingles, hole, comb edge	Hole in the wall is a flat grey cut-out with nothing behind it (x 660, y 215)	good	C
+hive_road	B	-1	-1	+1	+1	+1	0		B+	shingles, cocoons, ground, comb	Every tower wears one shingle with ruled arcs on it, it shimmers at full size (whole picture)	floor good, light flat and even: no side it comes from	D
+hive_spires	B	0	-1	0	+1	+2	0		B+	shingles, holes, web ends	Same ruled shingle on every tower, holes are black dots (whole picture)	floor good	D
+mire_drown	B	-1	0	+1	+1	+1	0		B+	raft poles, floating weed, trees	Raft poles are fat round cucumbers, all one thickness (whole floor, y 385-480): thinner, crooked, broken ends, bark, lashing	floor good, moon light behind	D
+pits_vent	B	0	+1	+1	+1	+1	0		B+	cone, flame, front of the bank	Sulphur cone is a stack of iced cakes (x 730-820, y 245-355), its flame a flat orange rag	floor good; one yellow over everything	D
+pyre_stake	B	0	0	0	+1	+2	0		B+	church, pinions, far ground	Burnt church is one flat stencil with lilac stickers for windows (x 780-960, y 155-305)	floor good, light flat	D
+rime_boss	B	0	0	0	+1	+2	0		B+	black rock wall, lava runs, ice blocks	Black rock wall is still murk with pale scratches: no planes, no edge light from the fire beside it (x 360-840, y 0-340)	floor is a field of round boulders with fire between them: feet will hang; needs one flat crust to stand on	B
+silence_boss	B	0	-1	0	+1	+2	0		B+	ice rings, floor	Ice rings are ribbons with stepped, ruled-off edges (x 630-1290, y 335-420)	NO FLOOR: heroes stand on black water across x 270-1000; it must read as clear black ice (cracks, frost, bubbles)	D
+silence_rift	B	+1	+1	0	+1	+2	-1		B+	black holes in the sky, tusk elbows	Tears in the sky are flat black clouds with a thin violet line (x 290-530, 660-840, 900-1130, y 15-185)	NO FLOOR ON THE RIGHT: the snow edge runs from x 865, y 350 to x 1130, y 480 (about x 1065 at foot height): the back foes stand over the rift	D
+silence_tundra	B	0	0	+1	+1	+1	0		B+	near reindeer, snow, sky blots	Near reindeer lies like a clay loaf: no hip, no folded legs (x 1090, y 315)	floor good, light even	D
+sky_gate	B	0	0	0	+1	+2	0		B+	angels, steps, sky tear edge	Giant angels are sacks: pot belly, sleeves like curtains, no shoulder or hip (x 350-510 and 1130-1270); steps under the gate are white line noise (x 650-970, y 293-315)	good, bright floor: pale figures will be lost on it	B
+sky_ruins	B	0	-1	0	+1	+2	0		B+	cloud, far church, dots on the floor	Left cloud is still a heap of clay with a ruled foot (x 245-660, y 185-350)	good	B
+sky_throne	B	0	+1	0	0	+1	0		B+	throne, sky eyes, gold blocks	Throne is a small burnt-out sunrise on a bench: nobody could sit on it (x 740, y 225-275)	good	B
+fleet_deck	B	+1	+1	-1	+1	+2	+1		A-	boat tackle, bedding rolls	Boat's tackle breaks into loose steps and squares at both ends (x 383, y 195-255; x 627, y 200-260)	good	D
+barrow_mound	B+	+1	+1	+1	+1	+1	+1		A-	grass, cypress, crows	Grass tufts are bunches of black sticks (all over the snow)	good	D
+barrow_tomb	B+	+1	+1	+1	+1	+1	0		A-	side walls, spotted moss	Side walls shimmer: every course is a deep shelf with black under it (x 250-480 and 950-1200, y 50-230)	good	B+
+baths_boss	B+	+1	+1	+1	+1	+1	0		A-	steam	Steam column is still mottled (x 890-1080, y 60-320)	good	B+
+baths_cistern	B+	+1	+1	+1	+1	+1	0		A-	falling water, barrel, clean ground	Falling water is torn white cloth strips (x 750-800, y 220-330)	good, but light is flat	B
+baths_furnace	B+	+1	+1	0	+1	+1	+1		A-	fire back wall, loose flames	Fire's back wall is still a ringed disc with a dark round hole (x 745, y 280)	good, strong light	B+
+baths_pool	B+	+1	+1	+1	+1	+1	0		A-	fountain, far figures, legs on the wall	Fountain is burnt out white: water a bent white ribbon, lion mask a yellow bun (x 745, y 265-300)	good	B
+brine_grotto	B+	+1	+1	0	+2	+2	0		A-	washing, back wall, shirts	Washing is stiff board shapes; the first cloth is run through by a dripstone (x 370, y 130)	RIGHT SIDE HAS NO FLOOR: foes stand on open water from x 790 on	B
+coast_cliffs	B+	+1	+1	0	+2	+1	0		A-	headland, clouds	Far headland is a flat slab with an upright cut end behind the lamp (x 1090-1270, y 220-310)	good	B+
+coast_cove	B+	+1	+1	0	+1	+2	0		A-	figurehead, crown, floor light	Figurehead is a flat carved board with a toy crown, bleached by the sky (x 765, y 215-310)	floor good but near black; light only behind	B
+crypt_stair	B+	+1	+1	+1	+1	+1	+1		A-	stair, upper steps	Stair in the arch: top steps are flat plain bands, no tread (x 740, y 235-265)	good	B+
+crypt_vault	B+	+1	+1	+1	+1	+1	+1		A-	red mark, crumbs under the crown	Red mark is still a broken ring with a cross: a gun sight (x 740, y 230)	good	B+
+fleet_hold	B+	+1	+1	+1	+1	+1	+1		A-	icicle tops, light shaft	Icicles have wide flat sawn tops like golf tees (y 55, 150, 200)	good	B
+fleet_ice	B+	+1	+1	0	+2	+2	0		A-	right branch, far rigging, far land	Trunk CURED. Right upper branch still has crumbling black and white edges (x 808-845, y 185-240); far rigging is broken into dashes (x 690-700 and 830, y 240-270)	good, bright floor	D
+garden_boss	B+	+1	0	0	+1	+2	+1		A-	leaf garlands, far trunks, eyes	Leaves on the boughs are still round pebbles (x 260-870, y 0-150)	good, strong light behind	D
+garden_grove	B+	+1	+1	0	+1	+1	+1		A-	eyes in the trunk, mushroom caps	Two glass eyes are stuck on the bark like buttons (x 792, y 150; x 730, y 290)	good	B
+mire_bog	B+	+1	+1	0	+1	+2	0		A-	peat banks, lamps, foreground patch	Whole foreground is one dark brown; torn pale scrap on its lower edge (x 660-790, y 476)	floor there but muddy and dark	B
+mire_hut	B+	+1	0	+1	+1	+1	0		A-	thatch, moss colour	Thatch is still rows of clay tiles (left x 190-510, right x 910-1290, y 85-210)	good, light weak and all green	B+
+nave	B+	+1	+1	0	+1	+2	+1		A-	far arcade, tear, seaweed	What shows through the broken wall is a flat grey board with two holes (x 780, y 220-315)	good	B
+ossuary	B+	+1	+1	0	+1	+2	+1		A-	skull rows, sand grain	Skulls are one stamp in level rows (x 350-870, y 225-300)	good	B+
+pits_boss	B+	+1	+1	+1	+1	+2	+1		A-	three hollows, loose flames	Two round hollows above the fire hole make a face with two eyes and a mouth (x 905-1090, y 150-330): close one or break its rim	good, strong light	D
+pyre_boss	B+	+1	+1	+1	+1	+1	0		A-	broken window, stone glare, logs	Broken window shows a flat dark grey sheet, not night or void, with white specks (x 865-935, y 70-275)	good, very strong light from behind	B
+rime_breach	B+	+1	0	+1	+1	+2	+1		A-	lava, ice wall	Lava mound is leopard-spotted: too many fires of one size (x 920-1230, y 40-355)	good, two strong lights	B-
+rime_crevasse	B+	+1	+1	0	+1	+2	+1		A-	vent, ropes	Fire at the back still shows as flat yellow patches with ruled edges (x 722 and 755, y 265-310)	good	B
+silence_camp	B+	+1	+1	+1	+1	+2	0		A-	hills, snow plates, fish	Snow in front is cut plates with black sides, like broken plaster (x 190-900, y 365-480)	good, light grey and even	D
+silence_shrine	B+	+1	0	+1	+1	+2	0		A-	statues, floor camouflage, icicle tops	Statues are hand bells with no face, folds or feet (x 765, y 260; x 870, 965, 1070, y 285)	floor good, lit too low	D
+sky_boss	B+	+1	+1	+1	+1	+2	0		A-	sky eye, light column	Torn sky round the eye is a flat lilac ribbon; light column burns to plain white (x 1000-1220, y 0-290)	floor there, but fallen gold beams lie where all fighters stand	B
+sky_choir	B+	+1	+1	0	+2	+2	0		A-	tear, scorch blots	Tear in the right gallery is one lump of flat lilac plastic (x 1030-1150, y 0-190)	good	A-
+spire_dome	B+	+1	+1	0	+2	+1	+1		A-	clock top, sill fringe	White strips still hang beside the cut top of the clock (x 677 and 805, y 160); ledge crosses the clock	good	B+
+spire_orrery	B+	+1	+1	0	+1	+1	+1		A-	loose stand, planets	Brass stand still ends a hand's breadth under the arm it should carry (x 636, y 165-180): join it or lay it down	good	B+
+spire_stair	B+	+1	+1	0	+2	+2	0		A-	stair ends, blue pane	Stair on the right still ends in a zigzag of flat pale squares (x 700-1220, y 60-345); blank blue pane under it (x 747, y 130)	good, but dark for the foes	B+
+spire_top	B+	+1	+1	0	+1	+2	+1		A-	icicle tops, snow stripes	Icicles at the rail are still square tags pinned to its face (x 700-1250, y 320)	good	B+
+stair	B+	+1	+1	0	+1	+2	0		A-	void tear, statues, sand rings	Void tear on the left statue is still a black paper cut-out laid on top, no depth, one thin pale edge (x 435, y 160-208)	good, light even	B+
+throne	B+	+1	+1	+1	+1	+1	+1		A-	barrel, banners, tear	Clean barrel still stands in front of the altar steps (x 713, y 355); banners hang in an even row	good	B+
+barrow_boss	A-	+1	+1	+1	+2	+2	+1		A-	sky, chest	Sky has smudged spots like mould (x 280-650, y 0-150)	good, low sun from the right	B-
+belfry	A-	+1	+1	+1	+2	+2	+1		A-	broken wheel, black tear	Broken end of the wheel is stepped like stairs (x 820, y 230)	good, the best light of all	A-
+coast_boss	A-	+2	+1	+1	+2	+2	+1		A-	near wave	Near wave is a grey blanket with torn black paper holes (x 870-1290, y 345-420)	NO FLOOR FOR FOES: the rock ends at x 970, everything right of it stands in the sea	A-
+coast_light	A-	+1	+1	+1	+1	+2	+1		A-	lens foot, rail ends	Lens still steps in and out at its right foot (x 765-775, y 175-205)	good	B+
+foundry_boss	A-	+2	+1	+1	+1	+2	+1		A-	flames, tongs	One loose flame tongue in the furnace (x 1105, y 165)	good	A-
+foundry_floor	A-	+1	+1	+1	+2	+2	+1		A-	far hammers, flames	Far hammer blocks are plain boxes (x 590, y 298)	good, the model	A-
+foundry_mould	A-	+1	+1	+1	+2	+1	+1		A-	flame, clay moulds	Flame is a cut paper shape	good	A-
+foundry_roof	A-	+1	+1	+1	+2	+2	+1		A-	blank slate, mirror floor	Blank square slate stands on edge with nothing behind it (x 1055, y 375)	good; roof is so wet it mirrors like a lake	B+
+pits_chapel	A-	+1	+1	+1	+2	+2	+1		A-	saint, notes under lamps	Saint is still a skittle with a ring (x 740, y 245)	good	A-
+pits_shaft	A-	+1	+1	+1	+2	+2	+1		A-	notice, shelf bottles	Notice behind the scales is still rows of bars (x 1060, y 280)	good	B+
+pyre_crypt	A-	+1	+1	0	+1	+2	+1		A-	pier tops, tear, candles	Band of black crumb noise still on top of both near piers (x 515 and 960, y 50)	good	B+
+pyre_nave	A-	+1	+1	+1	+1	+2	+1		A-	windows in the end wall	End windows still have no depth: flat lattice stuck on the wall (x 705-770, y 190-285)	good	B+
+rime_glacier	A-	+1	+1	+1	+2	+2	+1		A-	smoke plume	Smoke is carved like bark or rock (x 740-1290, y 0-240)	good	B+
+rime_hall	A-	+2	+1	+1	+2	+2	+1		A-	right third, last post	Right third still sinks to black (x 900-1250)	good; foes stand in near dark	A-
+spire_boss	A-	+1	+1	+1	+1	+2	+1		A-	frost on the glass	Frost still reads as a map (x 870-1290, y 45-330)	good; heroes stand in deep dark	A-

@@ -1,0 +1,72 @@
+figure	grade	form	material	construction	detail	character	finish	cap	grade_once_fault_is_fixed	redraw_list	fault_to_fix_first	wrong_in_game_poses	round4_grade
+barrow_thane	B+	0	+1	0	+2	+2	0		A-	near arm, head	Near arm is a child's: tiny forearm and limp hand on a giant; head is a pillar as wide as the chest	heavy, hex: a loose scrap hangs in the air by the shoulder; rouse: chains stand out level	new
+ship_breaker	B+	+1	+1	-1	+2	+2	+1		A-	near hand, bent beam	Near hand lies open on its back in front of the beam and grips nothing	strike, heavy, sweep: bent beam folds over his own face; hex: black hole at the near elbow	new
+skald	B+	0	+1	0	+2	+2	0		A-	near shoulder, lyre hand	Near shoulder is a bare smooth egg above the arm rings, not joined to the coat; lyre hand is a row of pebbles	guard, heavy, hex, protect, rouse, strike, sweep: lyre upside down, burnt end up, pegs at the hand	new
+strand_wife	B+	+1	+1	0	+2	+2	0		A-	ringed hand, face	Hand full of rings is a bristling lump, no fingers to see: the whole idea is lost; face reads as a man with a moustache	WORST: the drowned man she drags is swung like a club: level in front of her face in guard and protect, hanging head down over her in rouse, thrown out of the picture in strike and sweep	new
+votive_pilgrim	B+	0	+1	0	+2	+2	0		A-	swollen leg	Swollen leg sticks out behind level with the ground, no thigh leading to it: a loose ham	mended: crutch leads, offerings hang plumb	B
+wind_seller	B+	+1	+1	0	+2	+2	0		A-	hair, hands	Hair stands in one row along a cut line, the skull behind it is bald: reads as a brush glued on	heavy, strike, sweep: rock tilts under her; sweep: the lower hand lets the cord go; knot: near arm is lost in the shawl	new
+barrow_chaplain	A-	+1	+1	+1	+2	+2	+1		A-	hands	Both hands are four equal bars		new
+barrow_draugr	A-	+1	+1	+1	+2	+2	+1		A-	near arm	Near forearm is thin for the arm above it		new
+barrow_king	A-	+1	+1	+1	+2	+2	+1		A-	hand on the blade	Left hand melts into the blade and the knee	axe, death, hex, hit_heavy: sword goes far through the floor; death, heavy: the end of his robe sinks below the floor	new
+bellows_imp	A-	+1	+1	+1	+1	+2	0		A-	wing joints	Wing arms are rods with ball hinges		B+
+bellringer	A-	+1	+1	+1	+2	+2	0		A-	ear	Ear is still a black hole	guard: bell sits upside down behind his head like a hat; heavy, sweep: near arm hides the face	B+
+berserker	A-	+1	+1	+1	+2	+2	+1		A-	jaw	Beard and bear skin are one white		new
+boiled_brute	A-	+1	+1	+1	+2	+2	0		A-	near fist	Fingers round the column are five equal rolls	strike, sweep: his arm hides his face	B+
+brood_mother	A-	+1	+1	+1	+2	+2	+1		A-	brood	Brood is one spider stamped	death: no fall at all; heavy: all feet off the floor	new
+court_fool	A-	+1	+1	+1	+2	+2	+1		A-	hands	Two limp hands cross into one	strike, heavy, sweep: he slaps with an empty hand, the fool's head on its stick never moves	new
+cragsman	A-	+1	+1	+1	+2	+2	+1		A-	near leg	Bent leg pushes off nothing	death: rope hand lets go while the rope stays taut to his belt; rock tilts with him in heavy	new
+crucible	A-	+1	+1	+1	+2	+2	+1		A-	chains	Chains end at the top in the air	chains end in the open air in every pose; death: nothing falls	B+
+dead_cart	A-	+1	+1	+1	+2	+2	+1		A-	carter	Carter is tiny and dark beside the pile	strike, heavy, sweep: the cart only stretches, nobody strikes (hook is right)	new
+drowned_bosun	A-	+1	+1	+1	+2	+2	+1		A-	chest chain	Chain on the chest starts and stops for no reason	mended; guard, protect: axe is hidden behind his chest	B
+drowned_drummer	A-	0	+1	0	+2	+2	+1		A-	near fist	Near fist is white and shut in front of its stick	guard, heavy, hex, rouse: he never hits the drum; near shoulder opens black in heavy and sweep	new
+drowned_merchant	A-	+1	+1	+1	+2	+2	+1		A-	near hand	Near hand lies flat on the belly under the chest, it does not carry it	death, heavy, sweep: back of the coat splits from the skirt at the hip with a hard step	new
+fen_lurker	A-	+1	+1	+1	+2	+1	+1		A-	front leg	Front leg is stuck under the log	jaw mended; hex, protect, rouse: tail tip bends up as a separate piece	B+
+fire_setter	A-	+1	+1	+1	+2	+2	+1		A-	chest	Chest of the coat is a bare smooth breastplate shape	strike, heavy, sweep: burning log stays over his head, only the bucket goes forward; rouse: bucket hangs in front of his face	new
+frog_catcher	A-	+1	+1	+1	+2	+2	+1		A-	near hand	Near hand is laid on the sack's neck, not round it	mended; heavy: far elbow is a hard point; death: collar stands up as a flat board behind the head	B+
+frostbit_leper	A-	+1	+1	+1	+2	+2	+1		A-	elbow	Near sleeve has no elbow in it	hex, protect, rouse: bell stands on its head and the icicles point up; guard: crutch across the face	new
+galvanic_beetle	A-	+1	+1	+1	+1	+1	+1		A-	eye	Eye cannot be found	front feet sink a little in most poses	new
+gas_burner	A-	+1	+1	+1	+2	+2	0		A-	sleeve	Near sleeve still blows up like a bag	mended; the staff ends in the air behind him in heavy	B+
+gas_miner	A-	+1	+1	+1	+2	+2	+1		A-	far arm	Far arm vanishes behind the belly and the hand comes back from nowhere	strike: pick lands above head height	B+
+gibbeted_wrecker	A-	+1	+1	+1	+2	+2	+1		A-	near hand	Near fist holds no bar	heavy, sweep, strike: head swings out through the bars of the cage	new
+grave_worm	A-	+1	+1	+1	+2	+2	+1		A-	mouth	Round toothed mouth with a black middle is near to an eye from afar		new
+gravedigger	A-	+1	+1	+1	+2	+2	+1		A-	hands	Both fists are one drawing	heavy, strike, sweep, rouse: front foot stands on air above the heap when the spade leaves it	new
+hearth_cat	A-	+1	+1	+1	+1	+1	+1		A-	fur	Back fur is still one tuft	death: she stays standing with her tail up; heavy: all feet off the floor	B+
+hive_drone	A-	+1	+1	+1	+1	+2	+1		A-	legs	Legs cross over the ball in a knot		new
+hive_queen	A-	+2	+1	+1	+2	+2	+1		A-	head	Head hangs low and dark, found last	strike, heavy, sweep: the sting stays still, only the head turns (sting is right)	new
+hypocaust_stoker	A-	+1	+1	+1	+2	+2	0		A-	fists	Both fists are one brown with the rake	guard: far fist holds nothing, beside the rake	B+
+invalid_countess	A-	+1	+1	+1	+2	+2	+1		A-	bearers' hands	Bearers' near fists still lie on the pole	heavy, strike, sweep: rear bearer runs into the box and lets the poles go	B+
+kettle_crab	A-	+1	+1	+1	+1	+1	+1		A-	eyes	Eyes are matchsticks	death: still on all legs	B
+kings_hawk	A-	+1	+1	+1	+2	+2	+1		A-	feathers	One feather scale all over the body		new
+lamp_room_girl	A-	+1	+1	+1	+2	+2	0		A-	burnt hand	Burnt hand and lamp behind it run together	heavy, sweep, rouse: lamps are swung out sideways on stiff chains	B+
+lapdog	A-	+1	+1	+1	+1	+2	0		A-	muzzle	Muzzle is two smooth balls	death: he stays on his feet; strike, sweep: front leg tears black at the elbow; bell, tether and steam stay behind stiffly	B+
+last_prize	A-	+1	+1	+1	+2	+2	+1		A-	crew	Too much of one brown: crew sinks into the hull	strike, heavy, hex: ship only stretches (broadside and drag not told apart from rest except one arm)	new
+leech_barber	A-	+1	+1	+1	+2	+2	0		A-	sleeves	Cuffs still end square	leeches hang plumb now; death: a board of coat sticks up behind his back	B+
+mantis_duelist	A-	+1	+1	+1	+1	+2	+1		A-	hind legs	Four thin legs start from one ball	strike, heavy, sweep: the claws never strike, only the head nods down behind them; death: she stays upright, a wing slips off	new
+mold_wight	A-	+1	+1	+1	+2	+2	+1		A-	legs	Legs are plain beside the arms		new
+mother_of_brine	A-	+1	+1	+1	+2	+2	+1		A-	hair	Hair is one curl repeated	embrace, heavy, sweep: the turned near sleeve goes black at the shoulder	B+
+mould_sitter	A-	+1	+1	+1	+2	+2	+1		A-	fists	Fists on the hips are small	heavy, strike, sweep: small black gap at the near shoulder	B+
+nail_wife	A-	0	+1	+1	+2	+2	0		A-	neck	Neck is still a straight post	heavy: hammer lands high, near arm good	B+
+obsidian_maiden	A-	+1	+2	+1	+2	+2	+1		A-	spear hand	Spear hand is small for the arm		new
+owner	A-	+1	+1	+1	+2	+2	0		A-	glow net	Glow is one honeycomb on belly, arms and brow	hands and lantern mended; both_hands: lantern lies half in the floor; protect: hand covers the face	B+
+pest_house_watchman	A-	+1	+1	+1	+2	+2	+1		A-	hands	Two huge hands, one on the other		new
+physic_of_the_waters	A-	+1	+1	+1	+2	+2	+1		A-	near hand	Near hand is mended but only half open, it does nothing	mended: flask hangs upright and full in every pose	B+
+pit_boy	A-	+1	+1	+1	+2	+2	+1		A-	near hand	Fingers at the knee still tangle	heavy: the free hand hangs open, no blow to be seen	B+
+plague_wolf	A-	+1	+1	+1	+2	+1	+1		A-	back mane	Mane is one spike repeated along the back	death: he hardly drops, still on four legs; heavy: all four feet off the floor	new
+puppet_host	A-	+1	+1	+1	+2	+2	+1		A-	far arm	Far arm hangs like a glove, no weight	guard, heavy, hex, protect, rouse, strike, sweep: staff upside down, he pokes with the foot of it	new
+rat_catcher	A-	+1	+1	+1	+2	+2	+1		A-	face	Small round eye		new
+rat_king	A-	+1	+1	+1	+2	+2	+1		A-	eyes	Outer rats have red blobs for eyes, all alike	all attacks look alike: the heap only stretches; no rat leaps, seen as a still	new
+scalded_attendant	A-	0	+1	+1	+1	+2	0		A-	near hand	Fingers of the near hand are one flat paddle	mended, towel hangs; strike, sweep, hit_heavy: towel leans back a little	B+
+sexton_beetles	A-	+1	+1	+1	+2	+1	+1		A-	beetles	One beetle turned about	heavy, strike, sweep: arm lifts out of the heap and shows its cut root; the beetle on it hangs in the air; death: heap sinks	new
+simmering_matron	A-	+1	+1	+1	+2	+2	+1		A-	hands	Near fingers are sausages still	heavy, strike, sweep, wave: near hand covers her own face or breast and never reaches the enemy	B+
+spire_wasps	A-	+1	+1	+1	+1	+1	+1		A-	wasps	Four of six show the same side	death: they do not fall	new
+steam_nymph	A-	+1	+1	+1	+1	+2	0		A-	near arm	Near forearm is cut by a hard line at the wrist	elbow and wrist lines still show when the arms go up (hex, protect, rouse); near arm crosses her face	B
+stilt_hall	A-	+1	+1	+1	+2	+2	+1		A-	arms at the door	Waving arm is as long as a man	strike, heavy: house only stretches; death: it does not come down	B+
+strigil_master	A-	+1	+1	+1	+2	+2	0		A-	near fist	Fist on the scraper is all knuckles, no thumb	heavy, strike, sweep: black gap inside the near elbow, face hidden by the arm; blade now leads	B
+twin_seeress	A-	+1	+1	+1	+2	+2	+1		A-	skirt	Skirt is a straight bell with no knee	guard, heavy, hex, protect, rouse, strike, sweep: fire staff is upside down, she hits with its butt while the lamp glows at her own chest	new
+venom_spider	A-	+1	+1	0	+2	+2	+1		A-	thread	Thread and web are cut level at the top (see poses)	thread and web are cut level in the open air in every pose; death: she still hangs	new
+wrecker	A-	+1	+1	+1	+2	+2	+1		A-	club arm	Club arm is short: elbow lost behind the neck	mended, club leads; heavy: club tip dips a little in the floor; hex: near elbow ends in a dark hole	B+
+anchor:hexweaver__mirrorhex	B+	0	0	0	0	0	0		A-	anchor	anchor: far arm starts behind the face (the one B+ allowed)		B+
+anchor:bulwark__last_bastion	A-	0	0	0	0	0	0		A-	anchor	anchor, came back at its mark		A-
+check:eel_catcher	A-	+1	+1	+1	+2	+1	+1		A-	check	check piece, same grade as before		A-
+check:talos_sentinel	A-	+1	+1	+1	+1	+2	+1		A-	check	check piece, same grade as before		A-
+anchor:vessel	A-	0	0	0	0	0	0		A-	anchor	anchor, came back at its mark		A-
