@@ -129,3 +129,9 @@ No angular letter S (in a painted initial or on a seal): it is the sig rune. No 
 - (m43, m44) A foe's axe or cleaver LEADS with its bright edge: towards the enemy or along the swing, never towards the foe's own hood or robe. Check every armed foe in a card (`side` of steelCleaver, the axe's mirror).
 - (Cole, 21:53) SELF-HARM RULE: keep the card's idea and its blood; the hero never makes the wound. The injury is from the fight, from a foe, a thorn, a beast, or its cause is unclear. Ragged and uneven, never straight cuts, never on the inner forearm or wrist, no blade or pin in the hero's hand near himself.
 - (m47) Hard pale patches in small gaps (between arm and body, hand and thing) read as paper scraps. Cured in parts_pv4, parts_al4 and r2kit `lit(..., { solid: 1 })`: use `solid: 1` with K.lit round any figure you draw.
+## 14. From the blind rounds of 23 Dec (m55 to m58): look for these before you report
+- GRIPS: fingers over the front, thumb behind; never a fist BESIDE the thing, never a hand cut off at a wrist band. Every hand traces back through forearm and sleeve to a shoulder. No far hand without its arm.
+- FOE'S BLADE: bright edge towards the enemy, clear of his own hood and robe; crossguard and pommel on swords; hafts as thick as a thumb; never grey steel over grey (glass, shield, stone): darken the blade, light its edge.
+- BLOOD: round-edged, a wet source, one or two thin runs, drops; never polygons, starfish, ribbons or two legs on a disc.
+- BACKGROUND: whatever stands there can be named and stands on something: beams end in walls or on posts, no half hidden coloured scraps behind the action, nothing directly behind a head.
+- A hand of your own beside a rig hand: same outline weight, same wraps.

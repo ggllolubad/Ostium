@@ -4,16 +4,16 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), J = require('../parts_hx4'), Z6 = require('../parts_hx6'), Z = require('../parts_hx7'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('crossed_glass', { land: [560, 400] }), lit = '#fff4c0';
-  Z.yewMaze(C, { hz: 222, walls: [[-106, 84, 190, 430], [-520, -420, 30, 1500], [420, 520, 60, 1500], [-240, 400, 1300, 1400], [-420, -200, 560, 650], [200, 420, 440, 530], [-1000, -520, 330, 420], [-1000, -520, 800, 890], [520, 1000, 210, 300], [520, 1000, 680, 770], [-300, -210, 1000, 1500], [100, 190, 1000, 1500]] });
-  const s = 0.58, o = { at: [560, 178], scale: s, mirror: true, hide: ['pin', 'poppet'] }, gf = [462, 142], gn = [672, 156], R = U.fit(C, 'hexweaver', { torso: 18, head: -16, skirt: 20 }, o, { n: gn, f: gf, feet: { n: [506, 232], f: [602, 238] } }); Z6.shade(C, 556, 242, 74, 9, 0.7); J.litClean(C, R, { dx: 5, dy: 3, rim: lit }); R.top(['thigh_n', 'shin_n', 'foot_n']);
-  const ma = [430, 166], mb = [708, 182];
+  Z.yewMaze(C, { hz: 222, walls: [[-520, -420, 30, 1500], [420, 520, 60, 1500], [-240, 400, 1300, 1400], [-420, -200, 560, 650], [200, 420, 440, 530], [-1000, -520, 330, 420], [-1000, -520, 800, 890], [520, 1000, 210, 300], [520, 1000, 680, 770], [-300, -210, 1000, 1500], [100, 190, 1000, 1500]] });
+  const s = 0.52, o = { at: [566, 236], scale: s, mirror: true, hide: ['pin', 'poppet', 'hand_f'] }, gf = [478, 196], gn = [654, 200], R = U.fit(C, 'hexweaver', { torso: 2, head: 6, skirt: 14 }, o, { n: gn, f: gf, feet: { n: [596, 332], f: [536, 328] } }); Z6.shade(C, 566, 342, 74, 9, 0.75); J.litClean(C, R, { dx: 5, dy: 3, rim: lit, solid: 1 });
+  const ma = [446, 220], mb = [690, 226];
   const o1 = { L: [560, -100], lit, eyes: 'wide', rimW: 3.6, alw: 3.2 };
   Z.lightBeam(C, ma, [340, 372], 16, 66, { op: 0.75 }); Z.lightBeam(C, mb, [778, 368], 16, 66, { op: 0.75 });   // behind the hoods: a hood must never turn pale
   Z6.shade(C, 316, 576, 110, 13, 0.7); const A = Y.foe(C, [[310, 576], [312, 512], [316, 446], [328, 390], [346, 360]], 0.6, 1, { ...o1, seed: 5, head: 4 });
   J.up(C, A, [292, 410], [222, 438], [250, 366], true); A.sword([350, 412], [414, 468], [480, 446], 7, 300, 9.5);
   Z6.shade(C, 806, 572, 110, 13, 0.7); const B = Y.foe(C, [[812, 572], [810, 508], [804, 442], [790, 386], [772, 354]], 0.6, -1, { ...o1, seed: 8, head: 4 });
   
-  Z.handGlass(C, ma, 25, 31, -38, 26, () => Z.smallFoe(C, [ma[0], ma[1]], 21, -1), { tilt: 20 }); Z.handGlass(C, mb, 25, 31, -146, 26, () => Z.smallFoe(C, [mb[0], mb[1]], 21, 1), { tilt: -20 }); R.top(['hand_f']); R.top(['hand_n']);
+  Z.handGlass(C, ma, 25, 31, -38, 26, () => Z.smallFoe(C, [ma[0], ma[1]], 21, -1), { tilt: 20 }); Z.handGlass(C, mb, 25, 31, -146, 26, () => Z.smallFoe(C, [mb[0], mb[1]], 21, 1), { tilt: -20 }); { const h = R.J('hand_f'), a = U.ang(R.J('forearm_f'), h); require('../parts_hxu').farFist(C, R, s * 1.12, { m: -1 }); require('../parts_hxr').wraps(C, h, a, 7, { n: 3 }); } R.top(['hand_n']);
   B.arm([826, 404], [764, 440], [694, 384], null); B.axe([770, 408], [700, 430], [632, 372], 184, 178, 62, -1, 96); B.grip([692, 377], 184); Z.thinRuns(C, [748, 482], [764, 487], [[0.1, 74, 5], [0.5, 40, 3.6], [0.95, 22, 3]], 4);
   Z.thinRuns(C, [424, 436], [464, 430], [[0.12, 34, 3.4], [0.4, 72, 5], [0.62, 26, 3], [0.9, 48, 4]], 5); Z.sparks(C, [446, 428], [-175, -5], 9, 64, { col: '#d8483c' });
   return C.svg();

@@ -1,88 +1,46 @@
 'use strict';
-// Waxed Apron (redo). Chain (close two-shot): a foe lunges in at right and rakes its claws down at the alchemist -> he
-// turns his shoulder into it, hunched, chin tucked -> the claws land on his long waxed leather apron and skid: three
-// bright scratches down the wax that do not cut it, and the talons glance off its edge in a flick of wax (Gain Block).
-// Stance: GUARD (new): close crop from the cap to the shins, hunched forward into the blow, chin tucked down behind the
-// near shoulder, near arm hanging at his side, far arm hidden behind him.
-// 3D: the alchemist faces right; his near (left) side toward us. The apron is a separate garment over the coat: a bib
-// from the breastbone, hung by a strap over the shoulder and round the neck, tied round the waist (the tie passes round
-// his side), its skirt falling to the shin; seen from the side it is the front of the figure, and it stands a little
-// proud of the coat. The foe stands close at right facing left; its near arm reaches across, elbow down, to the apron.
-// Anchors: the apron's front edge = the rig torso drawing's front edge at each height (measured); its inner edge a set
-// share of the body's depth back from it; the claw tips on the apron's surface just inside its front edge at the thigh;
-// the scratches run up from each tip along the drag; the foe's hand is set so its claws reach the tips, its elbow below
-// the line of the arm (a bend).
-// Layers: backdrop -> the foe -> the alchemist -> the apron over his coat -> its sheen -> the scratches -> the foe's
-// forearm, hand and claws over the apron -> the glance-off flick -> the foe's eyes again.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, poly, smooth, INK } = K;
-const g = v => (+v).toFixed(2);
+// Waxed Apron (AA, 2026-12-23). A dyer's yard, wet cloths hung over their poles. The foe at the right has just thrown a whole pail of boiling tar -> it strikes the broad waxed apron and cannot hold there: it runs off the yellow wax in fat
+// black beads -> he lifts his hands clear of it and looks down at it, dry and unhurt. Layers: yard, cloths -> foe, pail -> him (apron and tar on his chest, under his arms) -> tar in the air.
+const K = require('../r2kit'), A = require('../parts_al'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), A5 = require('../parts_al5'), PV = require('../parts_pv'), E3 = require('../parts_el3'), Z = require('../parts_al6'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_waxed_apron', { land: [620, 330] });
-  P.inkDefs(C);
-  const scale = 1.4, base = { newRest: true, torso: 12, head: 20 }, o = { scale, hide: ['flask', 'upperarm_f', 'forearm_f', 'hand_f'], at: [300, 520] };
-  const R = A.hero(C, base, o);
-  const tp = R.pts('torso'), ush = R.J('upperarm_n');
-  const edgeAt = (y, back = false) => { let best = back ? Infinity : -Infinity; for (const q of tp) if (Math.abs(q[1] - y) < 12) best = back ? Math.min(best, q[0]) : Math.max(best, q[0]); return best; };
-  // ---- the apron's outline: front edge proud of the coat, inner edge 0.5 of the depth back, bib from the breastbone
-  const y0 = ush[1] + 40, raw = [];
-  for (let y = y0; y <= 640; y += 10) { let f = -Infinity; for (const q of tp) if (Math.abs(q[1] - Math.min(y, 600)) < 26) f = Math.max(f, q[0]); if (isFinite(f)) raw.push([f, y]); }
-  // smooth the measured front edge (a running mean) so the bandolier's flasks do not dent it
-  // fit a gentle curve (x = a + b y + c y^2, least squares) through the measured front edge, so the flasks of the
-  // bandolier do not dent it; the apron hangs a little proud of the coat and flares toward the hem
-  const fit = (() => { const n = raw.length; let S = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], V = [0, 0, 0];
-    for (const [x, y] of raw) { const t = (y - y0) / 300, b = [1, t, t * t]; for (let i = 0; i < 3; i++) { V[i] += b[i] * x; for (let j = 0; j < 3; j++) S[i][j] += b[i] * b[j]; } }
-    const det = m => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
-    const D = det(S), co = [0, 1, 2].map(k => det(S.map((row, i) => row.map((v, j) => j === k ? V[i] : v))) / D);
-    return y => { const t = (y - y0) / 300; return co[0] + co[1] * t + co[2] * t * t; }; })();
-  const front = raw.map(q => [fit(q[1]) + 6 + (q[1] - y0) * 0.04, q[1]]);
-  const inner = front.map(q => { const t = (q[1] - y0) / (640 - y0); return [q[0] - (62 + 56 * Math.min(1, t * 1.6)), q[1]]; });
-  // ---- the foe, close at right: its near arm bent, elbow low, hand on the apron
-  const yC = 430, fx = front.reduce((b, q) => Math.abs(q[1] - yC) < Math.abs(b[1] - yC) ? q : b, front[0]);
-  const tips = [0, 1, 2].map(k => [fx[0] - 14 - k * 16, yC + 6 + k * 14]);
-  const fat = [870, 650], h = 580, sF = h / 600, toF = p => [(p[0] - fat[0]) / sF, (p[1] - fat[1]) / sF];
-  const handC = [tips[0][0] + 74, tips[0][1] - 46], elbowC = [handC[0] + 120, handC[1] + 40];
-  const F = hy.foe(C, 'reach', { at: fat, h, F: [toF(elbowC), toF(handC)] });
-  // ---- the alchemist, then the apron over his coat
+  const C = hy.card('al_waxed_apron', { land: [420, 320] }), lit = '#ffeac0', c = E3.cam(C, { v: [560, 236], H: 1.14, F: 520, L: [-0.6, 2.6, 1.6], R: 9, warm: '#fff0c8', cold: '#14120f', amb: 0.45 });
+  Z.sky(C, 250, ['#9aa8a4', '#d0ccb0', '#f4e4bc'], { cl: '#fffaf0', op: 0.4, seed: 5 });
+  c.tiled([-9, 0, 6.4], [18, 0, 0], [0, 1.9, 0], 40, 9, '#94826a', { seed: 5, vary: 0.2 }); c.box(-9, 9, 1.86, 2.0, 6.3, 6.7, '#a89474');
+  Z.poly(C, c.pt([[-9, 0, 0.7], [9, 0, 0.7], [9, 0, 6.4], [-9, 0, 6.4]]), '#3a342a', 1); c.tiled([-6, 0, 0.9], [12, 0, 0], [0, 0, 5.6], 24, 16, '#8c806c', { seed: 11, vary: 0.2, jit: 0.16, hi: 0.3 });
+  for (const [x, y, rx, col] of [[620, 420, 70, '#7a2a24'], [760, 470, 90, '#3a5a7a'], [500, 520, 80, '#7a2a24']]) C.raw(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx * 0.13}" fill="${col}" opacity="0.55" ${Z.blur(C, 3)}/>`);
+  // the poles, far then near, and the cloths over them
+  const pole = (z, y, xs) => { for (const x of xs) c.box(x, x + 0.1, 0, y + 0.1, z, z + 0.1, '#6e5338'); c.rod([-6, y, z - 0.03], [6, y, z - 0.03], 0.07, '#a07c50'); };
+  pole(5.2, 2.75, [-3.4, -0.3, 2.9]); const cl = (z, y, x0, x1, l, col, o) => Z.hungCloth(C, c.P(x0, y + 0.03, z - 0.06), c.P(x1, y + 0.03, z - 0.06), l * c.s(z), col, { k: 0.86, back: 20, ...o });
+  cl(5.2, 2.75, -3.2, -2.1, 1.9, '#c8962c', { seed: 3 }); cl(5.2, 2.75, -1.85, -0.5, 2.1, '#8c2e26', { seed: 5 }); cl(5.2, 2.75, 0.05, 1.2, 1.8, '#d8c8a0', { seed: 7 }); cl(5.2, 2.75, 1.5, 2.7, 2.1, '#3c6088', { seed: 9 });
+  Z.dyeVat(C, c, 0.75, 4.3, 0.55, 0.7, '#3a1420'); Z.dyeVat(C, c, 2.35, 3.7, 0.52, 0.7, '#1c3450');
+  pole(3.3, 2.32, [-2.7, 3.1]); cl(3.3, 2.32, -2.55, -1.15, 1.66, '#35587e', { seed: 12, sway: 8 }); cl(3.3, 2.32, 1.42, 2.85, 1.72, '#d0a040', { seed: 14, sway: 6 });
+  PV.halo(C, [560, 260], 330, 0.35, '#fff2d0');
+  // the foe, pail in both hands, thrown out to its full reach
+  const m = [730, 256], pa = 186;
+  const M = Z.foe(C, [906, 610], 560, { k: 0.8, face: -1, bend: [18, 12, 0, -14, -26], head: 8, L: [500, 120], lit, glow: 0.26, eyes: 'open', seed: 5, armF: [[812, 196], [752, 178], { hand: 'claw', a: 40, flip: true }] });
+  const PP = Z.pail(C, m, pa, 62, 104); void PP; A5.foeArm(C, M, M.at(24.4, 0.1), [884, 372], [824, 322], 0.8, { hand: null }); Z.fistOver(C, [806, 306], 206, 0.8, M);
+  // tar: the last of it out of the pail, the body of it over the gap, breaking up
+  const TAR = { body: '#1d1613', low: '#0c0908', lite: '#ffdca8', deep: '#000000' };
+  const chest = X => {
+    // the apron: broad waxed canvas, bib and skirt in one, a strap round the neck, tape round the waist
+    const ap = [[306, 214], [352, 208], [400, 222], [416, 268], [420, 330], [444, 372], [462, 452], [470, 548], [410, 560], [340, 558], [262, 544], [258, 450], [268, 372], [280, 326], [282, 262]], d = smooth(ap, true, 0.5), id = 'wa' + C.id_(); C.def(`<clipPath id="${id}"><path d="${d}"/></clipPath>`);
+    Z.line(X, [[312, 216], [318, 190], [336, 178]], 15, INK); Z.line(X, [[312, 216], [318, 190], [336, 178]], 9, '#a87c34'); Z.line(X, [[394, 220], [388, 196], [378, 184]], 15, INK); Z.line(X, [[394, 220], [388, 196], [378, 184]], 9, '#c89a48');
+    X.raw(`<path d="${d}" fill="${Z.lin(C, [260, 0], [470, 0], [[0, '#7c5820'], [0.4, '#c8983c'], [0.72, '#ecc870'], [1, '#a47830']])}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><g clip-path="url(#${id})">`);
+    for (const [q, w, col, o] of [[[[300, 350], [290, 440], [296, 560]], 20, '#5a3a10', 0.5], [[[352, 356], [350, 450], [362, 560]], 18, '#5a3a10', 0.45], [[[410, 350], [420, 450], [426, 560]], 16, '#6a4614', 0.45], [[[326, 354], [320, 450], [328, 556]], 9, '#fff0b8', 0.6], [[[384, 354], [388, 450], [396, 556]], 10, '#fff4c8', 0.7], [[[440, 380], [448, 460], [452, 548]], 7, '#fff4c8', 0.6], [[[300, 232], [296, 280], [300, 330]], 8, '#fff0b8', 0.5]]) Z.line(X, q, w, col, o, Z.blur(C, 3));
+    Z.line(X, [[250, 346], [330, 356], [440, 350]], 19, INK); Z.line(X, [[250, 346], [330, 356], [440, 350]], 12, '#8a6428'); Z.line(X, [[250, 343], [330, 353], [440, 347]], 2.6, '#f0d08c', 0.7);
+    // tar on it: one broad splash where it struck, then beads and short fat runs with clean wax all round them
+    A3.wetMass(X, [smooth([[330, 262], [322, 240], [346, 246], [362, 226], [378, 244], [404, 230], [412, 250], [436, 252], [432, 300], [416, 326], [388, 320], [366, 336], [342, 314], [314, 318], [324, 294], [302, 280]], true, 0.9), ...[[334, 296, 124, 10, 12], [366, 306, 82, 10, 13], [398, 296, 170, 11, 13], [420, 292, 98, 8, 11]].map(([x, y, l, w, b]) => A2.roundRun([[x, y], [x + 2, y + l * 0.5], [x - 1, y + l]], w * 1.5, w * 0.5, b))], { ...TAR, tear: 5, seed: 4 });
+    const bead = (x, y, z, t = 0) => { if (t) Z.line(X, [[x + 1, y - t], [x, y]], z * 0.34, '#3a2208', 0.55, Z.blur(C, 1)); X.raw(`<path d="${smooth([[x - z * 0.4, y - z * 1.15], [x + z * 0.4, y - z * 1.15], [x + z * 0.96, y - z * 0.1], [x + z * 0.7, y + z * 0.85], [x, y + z * 1.08], [x - z * 0.7, y + z * 0.85], [x - z * 0.96, y - z * 0.1]], true, 0.95)}" fill="#15100e" stroke="#000" stroke-width="2.4"/><ellipse cx="${x - z * 0.34}" cy="${y - z * 0.3}" rx="${z * 0.2}" ry="${z * 0.36}" fill="#ffe8c0" opacity="0.95"/><path d="M${x + z * 0.1},${y + z * 0.8}Q${x + z * 0.68},${y + z * 0.6} ${x + z * 0.7},${y}" stroke="#c89048" stroke-width="2" fill="none" opacity="0.8"/><path d="M${x - z * 0.7},${y + z * 1.3}Q${x},${y + z * 1.6} ${x + z * 0.8},${y + z * 1.2}" stroke="#5a3a10" stroke-width="${z * 0.3}" fill="none" opacity="0.35"/>`); };
+    for (const [x, y, z, t] of [[306, 392, 12, 70], [350, 470, 16, 40], [322, 522, 11, 90], [306, 470, 7, 40], [378, 420, 8, 50], [430, 462, 15, 70], [384, 520, 17, 60], [444, 530, 10, 60], [414, 512, 6, 0], [352, 528, 6, 0], [290, 520, 8, 60], [452, 430, 6, 0], [340, 430, 5, 0]]) bead(x, y, z, t);
+    X.raw('</g>'); };
+  const R = Z.al(C, { torso: -6, head: 40, thigh_f: -18, shin_f: 12, thigh_n: 10, shin_n: 6 }, { foot: [336, 606], scale: 0.92, lit: { dx: -5, dy: 4, rim: lit } }, { chest, f: { to: [500, 118], hand: 'open', front: true, turn: -18 }, n: { to: [172, 250], hand: 'open', turn: 10 } });
   R.put();
-  const ad = smooth([...front, ...inner.slice().reverse()], true, 0.4), cid = 'ap' + C.id_();
-  C.def(`<clipPath id="${cid}"><path d="${ad}"/></clipPath>`);
-  K.lit(C, () => {
-    C.raw(`<path d="${ad}" fill="${C.lin('#9a5a2a', '#3a1c0c', 0)}"/>`);
-    C.raw(`<g clip-path="url(#${cid})">`);
-    // the leather's folds: soft vertical swells down the skirt, shade between
-    for (const u of [0.3, 0.65]) C.raw(`<path d="${smooth(front.map((q, i) => [q[0] + (inner[i][0] - q[0]) * u, q[1]]), false, 0.5)}" stroke="#2a1206" stroke-width="7" fill="none" opacity="0.35"/>`);
-    // the wax: a long hard highlight down the front, broken; a softer sheen beside it
-    const hl = front.map((q, i) => [q[0] - 10 - 3 * Math.sin(i * 0.6), q[1]]), nH = hl.length;
-    for (const [a0, a1] of [[0.06, 0.3], [0.36, 0.5], [0.58, 0.86]]) C.raw(`<path d="${smooth(hl.slice(Math.floor(nH * a0), Math.floor(nH * a1)), false, 0.5)}" stroke="#fff6e0" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.85"/>`);
-    C.raw(`<path d="${smooth(front.slice(1, -1).map(q => [q[0] - 22, q[1]]), false, 0.5)}" stroke="#f0c890" stroke-width="12" fill="none" opacity="0.25"/>`);
-    C.raw('</g>');
-    C.raw(`<path d="${ad}" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>`);
-    // the bib's top hem and the neck strap over the shoulder; the waist tie round his side
-    const bt = [front[0], inner[0]], neck = R.J('head');
-    C.raw(`<path d="M${g(bt[1][0] + 6)},${g(bt[1][1] + 2)}Q${g(neck[0] + 10)},${g(neck[1] + 70)} ${g(neck[0] - 6)},${g(neck[1] + 34)}" stroke="${INK}" stroke-width="9" fill="none"/><path d="M${g(bt[1][0] + 6)},${g(bt[1][1] + 2)}Q${g(neck[0] + 10)},${g(neck[1] + 70)} ${g(neck[0] - 6)},${g(neck[1] + 34)}" stroke="#7a4220" stroke-width="5" fill="none"/>`);
-    const wy = R.J('pelvis')[1] - 30, wi = inner.reduce((b, q) => Math.abs(q[1] - wy) < Math.abs(b[1] - wy) ? q : b, inner[0]);
-    C.raw(`<path d="M${g(wi[0] + 4)},${g(wi[1])}Q${g(wi[0] - 60)},${g(wi[1] + 8)} ${g(edgeAt(wy, true) + 20)},${g(wi[1] + 2)}" stroke="${INK}" stroke-width="8" fill="none"/><path d="M${g(wi[0] + 4)},${g(wi[1])}Q${g(wi[0] - 60)},${g(wi[1] + 8)} ${g(edgeAt(wy, true) + 20)},${g(wi[1] + 2)}" stroke="#7a4220" stroke-width="4" fill="none"/>`);
-  });
-  // ---- the scratches: bright skid marks up the wax from each tip (the leather is not cut: no dark gash)
-  C.raw(`<g clip-path="url(#${cid})">`);
-  tips.forEach((t, k) => { const a = [t[0] + 16, t[1] - 120 + k * 10], m = [t[0] + 2, (a[1] + t[1]) / 2];
-    const sg = 'sc' + C.id_(); C.def(`<linearGradient id="${sg}" gradientUnits="userSpaceOnUse" x1="0" y1="${g(a[1])}" x2="0" y2="${g(t[1])}"><stop offset="0" stop-color="#fff2d0" stop-opacity="0"/><stop offset="0.5" stop-color="#fff2d0" stop-opacity="0.7"/><stop offset="1" stop-color="#ffffff" stop-opacity="1"/></linearGradient>`);
-    C.raw(`<path d="M${g(a[0])},${g(a[1])}Q${g(m[0])},${g(m[1])} ${g(t[0])},${g(t[1])}" stroke="url(#${sg})" stroke-width="${6 - k}" fill="none" stroke-linecap="round"/>`); });
-  C.raw('</g>');
-  // ---- the claws: three hooked talons from the foe's hand, their points on the apron
-  const hd = F.hand, fu = [hd[0] - F.elbow[0], hd[1] - F.elbow[1]], fl = Math.hypot(fu[0], fu[1]), fn = [fu[0] / fl, fu[1] / fl];
-  const claw = (root, tp2, w) => { const m = [(root[0] + tp2[0]) / 2 - 18, (root[1] + tp2[1]) / 2 - 16], n = [tp2[1] - root[1], root[0] - tp2[0]], l = Math.hypot(n[0], n[1]), u = [n[0] / l * w, n[1] / l * w];
-    const d = `M${g(root[0] + u[0])},${g(root[1] + u[1])}Q${g(m[0] + u[0] * 0.6)},${g(m[1] + u[1] * 0.6)} ${g(tp2[0])},${g(tp2[1])}Q${g(m[0] - u[0] * 0.6)},${g(m[1] - u[1] * 0.6)} ${g(root[0] - u[0])},${g(root[1] - u[1])}Z`;
-    C.raw(`<path d="${d}" fill="${C.lin('#f0e6d0', '#8a7e68', 0)}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>`); };
-  for (let k = 0; k < 3; k++) claw([hd[0] + fn[0] * 8 + (k - 1) * 12, hd[1] + fn[1] * 8 + (k - 1) * 10], tips[k], 11 - k * 1.5);
-  // the glance-off: the lowest talon has slid off the apron's front edge: a flick of wax shavings and a bright spark
-  const t2 = tips[2], fe = front.reduce((b, q) => Math.abs(q[1] - t2[1] - 26) < Math.abs(b[1] - t2[1] - 26) ? q : b, front[0]);
-  const sp = [fe[0] + 8, fe[1] + 4];
-  C.raw(`<circle cx="${g(sp[0])}" cy="${g(sp[1])}" r="22" fill="${C.rad('rgba(255,240,200,0.8)', 'rgba(255,240,200,0)', 0.5, 0.5, 0.5)}"/>`);
-  for (const [an, L] of [[-70, 22], [-25, 30], [15, 24], [55, 18], [100, 14]]) { const a = an * Math.PI / 180; C.raw(`<path d="M${g(sp[0] + Math.cos(a) * 5)},${g(sp[1] + Math.sin(a) * 5)}L${g(sp[0] + Math.cos(a) * L)},${g(sp[1] + Math.sin(a) * L)}" stroke="#fffbe8" stroke-width="2.6" stroke-linecap="round"/>`); }
-  // two curls of wax scraped off and flicked away
-  for (const [dx, dy, a] of [[34, -22, -20], [40, 14, 30]]) C.raw(`<path d="M${g(sp[0] + dx)},${g(sp[1] + dy)}c6,-8 14,-4 10,3c-3,4 -8,2 -6,-2" transform="rotate(${a} ${g(sp[0] + dx)} ${g(sp[1] + dy)})" fill="none" stroke="#f4dca8" stroke-width="3" stroke-linecap="round"/>`);
-  A.foeEyes(C, F);
-  require('fs').appendFileSync(process.env.AL_DBG || '/dev/null', `apron tips ${JSON.stringify(tips.map(t => t.map(Math.round)))} hand ${F.hand.map(Math.round)} elbow ${F.elbow.map(Math.round)} front0 ${front[0].map(Math.round)}\n`);
-  return C.svg();
-};
+  // tar over the gap: thick, black, torn into ropes and gobs, its front breaking on the wax
+  const rp = (q, w, sd) => A.ribD(q, w, 40, 0.22, sd);
+  A3.wetMass(C, [rp([[712, 226], [700, 262], [690, 298], [684, 330], [688, 372]], [10, 20, 13, 7, 9], 3), rp([[704, 276], [672, 274], [642, 266], [606, 266]], [16, 13, 8, 3], 5), rp([[584, 268], [560, 262], [536, 268], [506, 272]], [4, 13, 10, 3], 6), rp([[486, 276], [462, 272], [436, 284]], [3, 11, 20], 7), rp([[640, 238], [610, 226], [584, 230]], [3, 9, 2], 8), rp([[548, 228], [518, 224], [494, 236]], [2, 9, 3], 9), rp([[616, 298], [588, 302], [566, 310]], [3, 9, 3], 2)], { ...TAR, tear: 3, seed: 5 });
+  const gb = [[676, 222, 9, 0.2], [656, 306, 8, 0.4], [628, 330, 6, 0.6], [574, 336, 7, 0.4], [534, 312, 9, 0.2], [506, 302, 6, 0.1], [474, 246, 7, -0.2], [566, 200, 7, 0.1], [522, 190, 5, -0.2], [690, 392, 7, 1.5], [688, 420, 5, 1.5]];
+  // what flies off where it strikes: thrown back and out, not on his face
+  for (const [an, d, z] of [[-70, 66, 6], [-52, 84, 8], [-34, 62, 6], [-20, 96, 7], [16, 60, 7], [34, 86, 9], [52, 58, 6], [64, 96, 7], [82, 74, 5], [-88, 48, 5], [44, 120, 5], [-44, 116, 5], [8, 88, 5]]) gb.push([430 + Math.cos(an * Z.D2) * d * 0.8, 284 + Math.sin(an * Z.D2) * d, z, an * Z.D2]);
+  A.gobs(C, gb.map(q => [...q, 1.4]), { body: '#1d1613', lite: '#ffdca8', deep: '#000' });
+  for (const [q, w0, w1, o, sd] of [[[[560, 200], [574, 150], [548, 104], [570, 50]], 14, 40, 0.3, 4], [[[660, 190], [676, 140], [654, 90], [670, 40]], 14, 36, 0.26, 8], [[[420, 220], [440, 170], [424, 120]], 10, 26, 0.22, 6]]) PV.steamJet(C, q, w0, w1, { op: o, seed: sd });
+  return C.svg(); };

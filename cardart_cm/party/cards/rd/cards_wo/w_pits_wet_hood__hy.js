@@ -1,0 +1,16 @@
+'use strict';
+// Wet Hood (WA, 2026-12-23). By the winding cage of the pits, a water butt under the rock drip. The Oracle's hood has caught fire -> the Billman has pulled a sack out of the butt and claps it down over the burning hood, a corner in each fist -> under the wet sacking the flames are pinched out sideways, white steam bursts from its hem, water runs down.
+// Close. Anchor: the crown of her hood. Layers: rock, cage, butt -> him and his far arm -> her -> fire -> steam behind -> sack -> his far fist, his near arm -> steam in front.
+const K = require('../r2kit'), PV = require('../parts_pv'), A = require('../parts_al'), A2 = require('../parts_al2'), A5 = require('../parts_al5'), BM = require('../parts_bm'), Q = require('../parts_or4'), G = require('../parts_wo1'), { hy } = K;
+module.exports = () => { const C = hy.card('w_pits_wet_hood', { land: [430, 220] }), L = [430, 200];
+  G.pits(C, { L, far: null, gy: 470, seed: 12, yel: 0.2, R: 900 }); G.cage(C, [880, 130, 1066, 500]); G.pitLamp(C, [806, 150], 62, 60);
+  A5.staveTub(C, [122, 596], 104, 214, { fn: (C2, t) => 0 }); C.raw('<ellipse cx="122" cy="390" rx="90" ry="19" fill="#5a98a8" stroke="#0a0605" stroke-width="4"/><ellipse cx="112" cy="386" rx="52" ry="8" fill="none" stroke="#e0f8ff" stroke-width="3" opacity="0.8"/><ellipse cx="124" cy="390" rx="76" ry="14" fill="none" stroke="#c0e8f0" stroke-width="2" opacity="0.6"/>');
+  const dy = -56, q = (x, y) => [x, y + dy], S = Q.seer(C, { at: q(330, 690), scale: 1.44, torso: 4, head: 2 }, { n: { to: q(494, 604), hand: 'open' }, f: { to: q(534, 556), hand: 'open' } });
+  const f1 = q(398, 258), f2 = q(484, 282), b = BM.bill(C, f1, f2, { k: 1.3 });
+  const P = BM.man(C, { at: q(800, 606), scale: 1.34, mirror: true, pose: { torso: 16, head: 10 }, feet: { n: [880, 900], f: [720, 900] }, bill: b, n: f2, f: f1, noBill: true, lit: '#ffe0b0', dx: -5 }); P.put();
+  G.steamCloud(C, [[q(250, 440), q(180, 400), q(150, 300), q(190, 210), q(270, 170), q(330, 220), q(320, 330)], [q(400, 270), q(380, 180), q(430, 120), q(520, 90), q(590, 130), q(560, 200), q(520, 270), q(500, 320)]], { seed: 7, thin: 0.36, op: 0.95 });
+  S.draw();
+  A2.tornFire(C, [A2.tongue(q(262, 480), 190, 124, 34, -50, 2), A2.tongue(q(258, 440), 214, 150, 36, -44, 3), A2.tongue(q(276, 390), 226, 120, 30, -36, 4), A2.tongue(q(306, 326), 238, 84, 22, -24, 7), A2.tongue(q(486, 336), -30, 84, 20, -34, 5), A2.tongue(q(474, 322), -52, 70, 16, -20, 6)], [], { seed: 5, warp: 26, r: [5, 11, 19], eat: 0.3, glow: 0.9 });
+  G.wetSack(C, [q(498, 344), q(500, 308), q(476, 276), q(430, 252), q(376, 250), q(318, 284), q(276, 350), q(248, 420), q(228, 484), q(262, 496), q(300, 470), q(334, 430), q(352, 376), q(386, 330), q(440, 316)], [[[q(398, 262), q(350, 300), q(310, 370), q(288, 450)], 15], [[q(392, 262), q(330, 280), q(284, 360), q(256, 440)], 9], [[q(410, 262), q(384, 296), q(366, 336)], 10], [[q(484, 286), q(456, 290), q(436, 306)], 9], [[q(480, 284), q(440, 262), q(410, 262)], 10], [[q(486, 290), q(490, 310), q(488, 334)], 7]], [q(232, 490), q(262, 494), q(300, 470), q(334, 430), q(352, 376), q(386, 330), q(440, 316), q(494, 342)], { drips: 10, seed: 9 });
+  P.over(['arm_f', 'fist_f', 'arm_n', 'fist_n']);
+  return C.svg(); };

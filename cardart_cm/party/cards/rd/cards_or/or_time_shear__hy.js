@@ -4,8 +4,8 @@
 const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A2 = require('../parts_al2'), Y = require('../parts_x2'), U = require('../parts_du2'), Q = require('../parts_or4'), { hy, f } = K, { body, line, rng, PL, S, SOFT, clip, lg, rg, path, INK, mix, L2 } = Q.T;
 module.exports = () => {
   const C = hy.card('or_time_shear', { land: [748, 330] });
-  const arc = [[506, 376], [558, 432], [630, 466], [698, 446], [736, 384], [742, 300], [722, 204], [676, 104], [610, 16], [540, -50]], W = [0.6, 6, 15, 24, 34, 38, 34, 26, 16, 6];
-  const edge = [[540, -50], [610, 16], [676, 104], [722, 204], [742, 300], [736, 384], [716, 440], [724, 500], [752, 556], [776, 640]];
+  const arc = [[506, 374], [590, 424], [690, 434], [780, 402], [858, 334], [920, 244], [960, 146], [980, 46], [984, -60]], W = [0.6, 10, 25, 39, 40, 32, 24, 15, 6];
+  const edge = [[984, -60], [980, 46], [960, 146], [920, 244], [858, 334], [800, 392], [752, 440], [728, 500], [738, 560], [776, 640]];
   const scene = w => { const r = rng(7), L = w ? '#e8f2ff' : '#fff0b0', cc = (a, b) => w ? b : a;
     A2.sky(C, 330, cc('#3c84b4', '#5c6880'), cc('#f4e8b8', '#c4ccd8')); if (!w) { PV.halo(C, [150, 60], 300, 0.8, '#fff4c0'); }
     for (const [x, y, k] of [[380, 70, 1], [220, 132, 0.7], [930, 80, 1.3], [1060, 150, 1], [800, 60, 1]]) for (const [dx, dy, z] of [[-50, 8, 26], [-16, -6, 36], [26, 0, 32], [62, 10, 22]]) C.raw(`<ellipse cx="${x + dx * k}" cy="${y + dy * k}" rx="${z * 1.5 * k}" ry="${z * 0.6 * k}" fill="${cc('#fffaf0', '#8c96a8')}" opacity="${cc(0.75, 0.6)}" ${SOFT}/>`);
@@ -14,6 +14,7 @@ module.exports = () => {
     // a hedge with trees along the meadow's far side
     for (let i = 0; i < 26; i++) { const x = -10 + i * 45 + r() * 14, h = 22 + r() * 26; if (w) { for (let j = 0; j < 4; j++) line(C, [[x + j * 7, 344], [x + j * 8 - 6 + r() * 10, 344 - h * (0.6 + r() * 0.5)]], 2.2, '#3c3438', 0.9); } else body(C, S(Array.from({ length: 9 }, (_, k) => { const t = k / 9 * 6.28; return [x + Math.cos(t) * 28 * (0.8 + r() * 0.4), 332 - h * 0.3 + Math.sin(t) * h * 0.7]; })), { col: '#4c6c34', dark: '#182810', lite: '#c8d880', w: 2.6, r: 5 }); }
     path(C, 'M-10,340H1130V640H-10Z', lg(C, cc([[0, '#a8a850'], [0.4, '#c4b04c'], [1, '#7c7a2c']], [[0, '#c8d2e0'], [0.4, '#eef2f8'], [1, '#a4b0c8']]), 0, 340, 0, 640));
+    path(C, 'M-10,334H1130V362H-10Z', cc('#2c3c10', '#5c6880'), `opacity="0.5" ${SOFT}`);
     // mown swathes
     for (let i = 0; i < 8; i++) { const y = 360 + i * i * 4.6; line(C, [[-10, y + 8], [400, y], [800, y + 3], [1130, y + 10]], 5 + i * 1.6, cc('#7c7c30', '#9cacc4'), 0.5); line(C, [[-10, y + 2], [400, y - 6], [800, y - 3], [1130, y + 4]], 2 + i * 0.6, cc('#f0e08c', '#ffffff'), 0.6); }
     // haycocks: domes of combed hay on a pole
@@ -24,17 +25,22 @@ module.exports = () => {
     if (w) for (const [q, a] of [[[[1092, 372], [1088, 300], [1096, 222]], 15], [[[1089, 300], [1056, 262], [1046, 206]], 7], [[[1092, 262], [1130, 230], [1142, 180]], 7], [[[1096, 224], [1086, 172], [1098, 130]], 6], [[[1056, 262], [1028, 252], [1014, 226]], 4], [[[1130, 230], [1158, 226], [1172, 200]], 4], [[[1092, 196], [1116, 168], [1118, 142]], 4], [[[1049, 226], [1062, 192], [1058, 168]], 3.4]]) { line(C, q, a + 4, INK); line(C, q, a, tk); line(C, q.map(p => [p[0] - 2, p[1] - a * 0.4]), a * 0.35, '#ffffff', 0.9); }
     if (!w) for (const [x, y, z] of [[566, 190, 34], [600, 150, 42], [640, 116, 46], [690, 110, 42], [724, 150, 40], [748, 190, 32], [660, 176, 44], [612, 206, 30], [702, 200, 32]]) body(C, S(Array.from({ length: 10 }, (_, k) => { const t = k / 10 * 6.28, q = z * (0.85 + r() * 0.3); return [x + Math.cos(t) * q, y + Math.sin(t) * q * 0.86]; })), { col: '#5c8038', dark: '#1c3010', lite: '#e8f090', w: 3, r: 10, sh: [7, 8] });
     // foreground: tall grass and flowers, or stalks out of the snow
-    for (let i = 0; i < 130; i++) { const x = r() * 1130, y = 480 + Math.pow(r(), 0.7) * 140, h = 12 + (y - 470) * 0.22 * (0.6 + r()); if (w && i % 3) continue; line(C, [[x, y], [x + 2, y - h * 0.6], [x + 6 - r() * 12, y - h]], w ? 2.4 : 3, w ? '#6c6058' : i % 2 ? '#5c7828' : '#a8b048', 0.9); if (!w && i % 4 === 0) { const c2 = ['#e8543c', '#fff8e8', '#5c84d8', '#ffd848'][i % 16 / 4 | 0]; C.raw(`<circle cx="${f(x + 2)}" cy="${f(y - h)}" r="${f(3 + (y - 470) * 0.022)}" fill="${c2}" stroke="${INK}" stroke-width="1.4"/>`); } }
+    for (let i = 0; i < 130; i++) { const x = r() * 1130, y = 480 + Math.pow(r(), 0.7) * 140, h = 12 + (y - 470) * 0.22 * (0.6 + r()); if (w && i % 3) continue; line(C, [[x, y], [x + 2, y - h * 0.6], [x + 6 - r() * 12, y - h]], w ? 2.4 : 3, w ? '#6c6058' : i % 2 ? '#5c7828' : '#a8b048', 0.9); if (!w && i % 4 === 0) { const c2 = ['#e8543c', '#fff8e8', '#5c84d8', '#ffd848'][i % 16 / 4 | 0]; const R1 = 2.6 + (y - 470) * 0.018; for (const [w1, c3] of [[1.5, INK], [0, c2]]) for (let k = 0; k < 5; k++) C.raw(`<ellipse cx="${f(x + 2 + Math.cos(k * 1.257) * R1)}" cy="${f(y - h + Math.sin(k * 1.257) * R1 * 0.8)}" rx="${f(R1 * 0.85 + w1)}" ry="${f(R1 * 0.7 + w1)}" fill="${c3}"/>`); C.raw(`<circle cx="${f(x + 2)}" cy="${f(y - h)}" r="${f(R1 * 0.55)}" fill="#5c4418"/>`); } }
     if (w) for (let i = 0; i < 150; i++) C.raw(`<circle cx="${f(600 + r() * 530)}" cy="${f(r() * 600)}" r="${f(1 + r() * r() * 3.6)}" fill="#ffffff" opacity="${f(0.5 + r() * 0.5)}"/>`); else for (const [x, y, z] of [[250, 70, 1], [300, 98, 0.7], [205, 108, 0.6]]) C.raw(`<path d="M${x - 22 * z},${y - 6 * z}Q${x - 8 * z},${y - 10 * z} ${x},${y}Q${x + 10 * z},${y - 12 * z} ${x + 24 * z},${y - 5 * z}Q${x + 10 * z},${y - 5 * z} ${x},${y + 6 * z}Q${x - 8 * z},${y - 4 * z} ${x - 22 * z},${y - 6 * z}Z" fill="#1c2430"/>`); };
   scene(0); const wd = S(edge, 0.8, false) + 'L1140,640L1140,-50Z'; clip(C, wd, () => scene(1));
   // the seam in the ground between the two
-  { const g = edge.slice(6); line(C, g, 12, '#ffffff', 0.6, SOFT); line(C, g, 5, '#0a0618'); line(C, g.map(p => [p[0] + 4, p[1]]), 2.4, '#f4f8ff', 0.95); }
-  // the foe
-  const sp = [[782, 594], [778, 484], [780, 388], [806, 302], [836, 256]], Fo = { L: [420, 160], lit: '#fff0c0', eyes: 'wide', seed: 5, head: 18, rimW: 4, glow: 0.3 }, M = Y.foe(C, sp, 1.02, -1, Fo);
-  M.arm([752, 336], [668, 356], [628, 268], 'open'); M.axe([866, 326], [966, 344], [1002, 262], -72, 104, 64, -1, 60);
-  // the crescent of night
-  const d = A.ribD(arc, W, 80, 0.02, 4); C.raw(`<path d="${d}" fill="none" stroke="#8c78ff" stroke-width="26" opacity="0.4" ${SOFT}/>`);
-  Q.starDark(C, d, [500, -50, 790, 500], { seed: 9, n: 330, edge: 3, drift: 1.4 });
+  { const g = edge.slice(5); line(C, g, 12, '#ffffff', 0.6, SOFT); line(C, g, 5, '#0a0618'); line(C, g.map(p => [p[0] + 4, p[1]]), 2.4, '#f4f8ff', 0.95); }
+  // the foe, right on the line
+  const sp = [[748, 596], [744, 486], [742, 392], [756, 306], [780, 258]], Fo = { L: [420, 160], lit: '#fff0c0', eyes: 'wide', seed: 5, head: 12, rimW: 4, glow: 0.3, near: { sh: [706, 334], el: [634, 356], wr: [596, 264], hand: 'open', drop: 0 } }, M = Y.foe(C, sp, 1.0, -1, Fo);
+  // its winter side: rime on the cloth right of the line
+  clip(C, S(M.outline, 0.7), () => clip(C, wd, () => { path(C, S(M.outline, 0.7), '#b8c8e4', 'opacity="0.2"'); const r = rng(9); for (let i = 0; i < 420; i++) { const t = r(), x = 852 - t * t * 120, y = 400 + Math.pow(r(), 0.7) * 205; C.raw(`<circle cx="${f(x)}" cy="${f(y)}" r="${f(0.7 + r() * 1.7)}" fill="#f0f5ff" opacity="${f(0.35 + 0.5 * (1 - t))}"/>`); } line(C, [[846, 370], [842, 480], [850, 596]], 9, '#eef4ff', 0.5, SOFT); }));
+  // the crescent of night: over the breast it is the cut itself
+  const d = A.ribD(arc, W, 80, 0.02, 4); C.raw(`<path d="${d}" fill="none" stroke="#8c78ff" stroke-width="26" opacity="0.45" ${SOFT}/>`);
+  Q.starDark(C, d, [500, -60, 1000, 480], { seed: 9, n: 420, edge: 3, drift: 1.2 });
+  M.axe([822, 326], [884, 410], [922, 494], 72, 66, 58, -1, 84);
+  line(C, [[806, 356], [838, 402], [866, 446]], 2.8, '#c8b8f0', 0.75);
+  // the mantle's end over the root of that arm: the cut runs in under it and out behind the arm
+  { const q = [[776, 286], [812, 292], [842, 292], [866, 306], [886, 336], [880, 352], [866, 348], [856, 362], [838, 352], [824, 358], [806, 342], [790, 346], [772, 330]]; path(C, S(q, 0.6), M.col); line(C, [[846, 293], [866, 306], [886, 336], [880, 352], [866, 348], [856, 362], [838, 352], [824, 358], [806, 342], [790, 346], [770, 334]], 3.2, '#c8b088', 0.85); for (const [a, b] of [[[826, 300], [836, 350]], [[846, 304], [864, 344]], [[806, 304], [808, 338]]]) line(C, [a, b], 2, '#8c7c60', 0.5); }
   // her: the swing just finished, the far arm thrown back for balance
   C.raw(`<ellipse cx="290" cy="604" rx="150" ry="11" fill="#2c2c0c" opacity="0.6" ${SOFT}/>`);
   const o = { at: [312, 344], scale: 0.9, torso: 17, head: -6, lit: { dx: 5, dy: 5, rim: '#fff0b0' } }, R = Q.seer(C, o, { n: { to: [506, 372], hand: 'flat', a: 4 }, f: { to: [180, 170], hand: 'open', dir: [-0.4, 1] } }); R.draw();

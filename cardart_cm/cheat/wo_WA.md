@@ -1,0 +1,15 @@
+# World cards III, IV, V (builder WA, 2026-12-23): parts_wo1.js (G)
+- Places (cam builders; vary v, win, pil, cols, bolt, L): `baths` (rose '#f09c98', amb 0.3, or the grade turns it brown), `pits` (rock gallery; far = `drift`, sets, rails), `shaft` (ladder shaft), `foundry` (open shed, spires, storm), `furnace` (brick front, mouth, spout, channel).
+- Spent layouts: boiler room, plunge pool with lions, hall of masks, bench close-up; gallery with rails, loading place, ladder shaft, cage and butt; casting floor, furnace mouth, tub row, ladle track.
+- Foe signs: `sign(C, M, 'scale' | 'brim' | 'slag' | ..., { sd, hem, crown })` = kettle scale, brimstone, clinker. On a bent-back or very wide foe leave crown or hem out.
+- Baths things: ladle, cauldron, mask (river god), lion, blast (steam jet), steamCloud, iceSheet + iceUp, bentSheet (thrown water that hides what is behind it; then A.foamEdge, A3.drip runs), spray, towel (hot: border in embers), towelPile, bench.
+- Pits things: oreCart, kegBurst + staves, boom (explosion), flash + fireRag, flapCloak, wetSack, cage, pitLamp, heat ({ cols }: green = gas alight inside).
+- Foundry things: arc (white-gold), moulds, meltDoor, bronzePool, hotStream + hotCrown, greatLadle + track, slackTub (.under(fn) cuts what stands in it at the water), blued (tempered steel tint).
+- Steam: one wide dim body (blur 5, op 0.6) and a smaller bright one; straight-sided shapes read as torn paper. Steam goes BEHIND a black foe, never over it.
+- Halos behind the foe before it is drawn; after it only small ones (R under 50) at the contact.
+- Heat or gas splits in a robe: separate tapered slits, unbranched (branched = lightning, or a stave rune).
+- Gas into a hood: foe, gas, foe again, then a little gas inside E3.faceClip; eyes on top of gas = a yellow animal.
+- Water runs on plate as thin line + bead = pins or worse; single drips = golf tees. Leave them out: wet him with foam and a few flung drops.
+- Leaf-shaped locks round a face = a sunflower: comb a lion's mane down (`lion`). Curled locks for the masks.
+- BM.man over somebody's head: over(['arm_f', 'fist_f', 'arm_n', 'fist_n']) or the far fist floats.
+- Stances used: BM ladle slung, both arms over a head; BW leaning on the door, door as a ram, hands on a tub's rim; PV hauling a lever, shot from afar; AL crouched, hands to his ears, shoved backward; EL flapping a cloak, rod levelled; VE both arms to a shoulder; DU low thrust mirrored, two-fisted shove.

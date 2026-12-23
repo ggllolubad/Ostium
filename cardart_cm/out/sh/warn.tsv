@@ -1,0 +1,7 @@
+zz_sa	head 1043,160,1164,322 not wholly in the window
+zz_sa	anatomy: elbow_f at -174 degrees (allowed -160..81)
+swap	anatomy: shoulder_n at -97 degrees (allowed -75..190)
+step_through	anatomy: ankle_n turned -63 degrees from rest (allowed -50..50)
+step_through	anatomy: ankle_f turned 54 degrees from rest (allowed -50..50)
+step_through	anatomy: ankle_n turned -63 degrees from rest (allowed -50..50)
+step_through	anatomy: ankle_f turned 54 degrees from rest (allowed -50..50)

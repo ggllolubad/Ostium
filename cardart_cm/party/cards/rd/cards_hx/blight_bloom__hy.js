@@ -1,34 +1,22 @@
 'use strict';
-// Blight Bloom. Chain: the Hexweaver lays her knuckles on the foe's chest and snatches the fist back -> where she
-// touched, a black flower bursts open on the foe, its heart glowing toxin-green -> green poison veins run out from it
-// through the foe's body; she leans back from it ("Rot and nothing, together. Nothing grows back.": Toxin, then Void).
-// Anchor: the foe's measured chest (hy.foe chest point, a little toward its front); the flower is centred there, the
-// veins start from it and are clipped to the foe's own outline. Her near fist is solved to a point just short of the
-// flower (drawn back from the touch); a few spores drift between the two.
-// Layers: foe -> veins (clipped to it) -> the flower -> hero (leaning back) -> spores between her fist and the bloom.
-const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_hx'), { hy, f } = K;
+// Blight Bloom (HR 2026-12-22, drawn new). An old glasshouse by moonlight, everything in its pots dead. The Hexweaver has laid her palm on the foe's breast and snatches it back -> where she touched, a black flower as wide as its chest bursts open, its heart glowing sick green ->
+// green veins run out from it through the whole robe; petals and spores drift between palm and bloom ("Rot and nothing, together"). Anchor: the bloom. Layers: glasshouse -> foe, veins -> bloom -> her -> palm -> spores.
+// (The old card never finished: X.reach / reachPick tried some eight thousand poses, each a whole drawing of the rig. U.fit solves the arms at once.)
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_hx'), Y = require('../parts_x2'), J = require('../parts_hx4'), HU = require('../parts_hxu'), HR = require('../parts_hxr'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('blight_bloom', { land: [760, 300] }); P.inkDefs(C);
-  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
-  const F = hy.foe(C, 'recoil', { at: [770, 690], h: 580, near: [[-122, -336], [-66, -282]], far: [[118, -400], [150, -500]], farHand: 'fist' });
-  const c = [F.chest[0] - 6, F.chest[1] + 10];
-  const cl = 'bo' + C.id_(); C.def(`<clipPath id="${cl}"><path d="${K.smooth(F.outline, true, 0.75)}"/></clipPath>`);
-  X.veins(C, c, 150, { n: 8, clip: cl });
-  C.glow(c[0], c[1], 120, '#9a70d0', 0.55);
-  X.bloom(C, c, 78, { n: 7, a0: -100 });
-  // her: close crop, leaning back from it; near arm forward and down, its fist just drawn back from the foe's body;
-  // far arm flung up and back behind her head (she flinches from what she has made)
-  const sc = 1.6, o = { at: [300, 560], scale: sc, rot: 0, hide: ['poppet', 'pin'] };
-  const base = { torso: -10, head: -12, thigh_n: -10, shin_n: 6, thigh_f: 12, shin_f: -2, hand_n: -10, hand_f: 20 };
-  const nt = [c[0] - 190, c[1] + 190], near = X.reach(base, o, 'n', nt, { sh: [-140, 60], el: [-60, 90], step: 3 });
-  const shf = X.probe(near.pose, o).J('upperarm_f');
-  const far = X.reachPick(near.pose, o, 'f', [shf[0] - 70, shf[1] + 150], R2 => R2.J('forearm_f')[0], { sh: [-200, 200], el: [-160, 160], step: 4, tol: 14 }), pose = far.pose;
-  // her throwing hand is open (2026-12-22): the rig's fist is left out, a bare open palm at the same wrist
-  { const o2 = { ...o, hide: [...o.hide, 'hand_n'] }, Q = X.probe(pose, o), e = Q.J('forearm_n'), h = Q.J('hand_n'), a = Math.atan2(h[1] - e[1], h[0] - e[0]) * 180 / Math.PI; X.draw(C, pose, o2); require('../parts_or2').palm(C, [h[0] - Math.cos(a / 57.3) * 14, h[1] - Math.sin(a / 57.3) * 14], a - 8, 1.75, { skin: '#c2a183', spread: 0.6, curl: 0.12 }); }
-  // spores: a few dark-green motes drifting from her knuckles toward the bloom
-  const fn = X.fist(X.probe(pose, o), 'n'), r = C.r;
-  for (let i = 0; i < 9; i++) { const t = 0.15 + 0.75 * i / 8, p = X.lerp([fn[0] + 30, fn[1] - 10], [c[0] - 30, c[1] + 40], t), q = [p[0] + (r() - 0.5) * 30, p[1] + (r() - 0.5) * 26 - 10 * Math.sin(Math.PI * t)];
-    C.raw(`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="${f(2.5 + r() * 2.5)}" fill="#2a3a14" stroke="#b8e878" stroke-width="1.2" opacity="${f(0.55 + 0.4 * t)}"/>`); }
-  if (process.env.HXDBG) console.warn('  HY blight_bloom: ' + ['near', near.d.toFixed(1), 'far', far.d.toFixed(1), 'c', c.map(Math.round), 'fist', fn.map(Math.round)].join(' '));
+  const C = hy.card('blight_bloom', { land: [760, 330] }), lit = '#cce8c0', L = [470, 120], c = [778, 366]; HR.glassHouse(C);
+  PV.halo(C, c, 240, 0.5, '#8cd060'); U.feetShadow(C, [830], 606, 1.8);
+  const M = Y.foe(C, [[846, 604], [838, 500], [842, 404], [866, 318], [902, 256]], 1.06, -1, { L, lit, eyes: 'wide', head: -12, seed: 5, rimW: 3.8, alw: 3.4 }), n0 = C.body.length;
+  J.up(C, M, [908, 350], [1012, 398], [1046, 268], true);
+  // the sickness in the cloth
+  { const r = PV.rng11(9), col = '#6cc040', core = '#d0f49c', go = (p, a, L0, w, d) => { const q = [p]; let b = p, g = a; for (let i = 0; i < 7; i++) { g += (r() - 0.5) * 0.75; b = [b[0] + Math.cos(g) * L0 / 7, b[1] + Math.sin(g) * L0 / 7]; q.push(b); } for (const [k, o, z] of [[4.4, 0.22, col], [1.9, 0.75, col], [0.8, 0.95, core]]) C.raw(`<path d="${smooth(q, false)}" fill="none" stroke="${z}" stroke-width="${f(w * k)}" stroke-linecap="round" opacity="${o}"/>`); if (d < 2) for (let j = 0; j < 2; j++) go(q[2 + Math.floor(r() * 4)], g + (r() - 0.5) * 1.7, L0 * 0.5, w * 0.62, d + 1); };
+    C.def('<clipPath id="bbc"><path d="M762,610L752,520L742,420L766,342L820,318L880,330L936,372L930,470L926,610Z"/></clipPath>'); C.raw('<g clip-path="url(#bbc)">'); for (const [a, l] of [[0.1, 120], [0.75, 150], [1.35, 190], [1.8, 170], [-0.5, 110]]) go([c[0] + 30 * Math.cos(a), c[1] + 30 * Math.sin(a)], a, l, 3, 0); C.raw('</g>'); }
+  M.arm([808, 372], [716, 462], [690, 520], 'open', true);
+  X.bloom(C, c, 104, { n: 8, a0: -100, petal: '#120a18', tip: '#5c3480', rim: '#d4b0ff', col: '#8ce04c' });
+  const o = { at: [318, 440], scale: 1.36, hide: ['pin', 'poppet', 'hand_n'] }, wr = [566, 330], R = U.fit(C, 'hexweaver', { torso: -8, head: 6, skirt: 14 }, o, { n: wr, f: [470, 440], feet: { n: [250, 640], f: [430, 640] } }); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit, solid: 1 });
+  { const e = R.J('forearm_n'), h = R.J('hand_n'), a = U.ang(e, h); HU.palm6(C, h, a - 10, 1.36, { side: 1 }); require('../parts_hxr').wraps(C, h, a, 19); }
+  // torn petals and spores between palm and bloom
+  const r = PV.rng11(12); for (let i = 0; i < 6; i++) { const p = [650 + r() * 60, 268 + i * 34 + r() * 14], a = r() * 360, k = 11 + r() * 9, Q = (x, y) => { const t = a * U.D2; return [p[0] + (x * Math.cos(t) - y * Math.sin(t)) * k, p[1] + (x * Math.sin(t) + y * Math.cos(t)) * k]; }; C.raw(`<path d="${smooth([Q(-1, 0), Q(-0.2, -0.5), Q(1, -0.1), Q(0.1, 0.45)], true, 0.8)}" fill="#3a2050" stroke="#0a050e" stroke-width="2.6"/>`); X.line && 0; C.raw(`<path d="M${Q(-0.7, -0.05).map(f)}L${Q(0.7, -0.1).map(f)}" stroke="#c8a0f0" stroke-width="1.6" opacity="0.8"/>`); }
+  for (let i = 0; i < 22; i++) { const p = [628 + r() * 120, 240 + r() * 230], z = 2 + r() * 3; PV.halo(C, p, z * 4, 0.4, '#a0f060'); C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(z)}" fill="#c8f48c"/>`); }
   return C.svg();
 };

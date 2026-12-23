@@ -22,8 +22,9 @@ module.exports = (course = 'fire') => {
   const door = () => ironDoor(C, c, [-0.46, 3.18], [-1.0, 2.36], [0.42, 1.98], course, { ext: 0.5, by: 1.24 }); const D = door();
   const m = him7(C, c, [-1.5, 2.46], { torso: 4, head: 0 }, { course, legs: { n: -84, f: 62 }, hipY: 276, dx: -20 }, { n: { to: D.bar(0.42), grip: 174, bend: 1, len: 1 }, f: { to: D.bar(0.2), grip: 174, bend: 1, len: 1.15 } });
   m.shadow(m.p[0], m.p[1] + 2, 170); m.draw({ near: false }); D.pull(); m.top('f', ['hand']); m.top('n'); m.eye(); m.veins('n'); door();
-  const F1o = [[0.68, 2.34], { ...base, bend: [40, 6, -2, 32, 52], dy: [0, 2, 6, 14, 20], head: -8, seed: 5, near: { sh: [30, -272], el: [-38, -306], wr: [-34, -392], hand: 'open' }, far: { sh: [52, -266], el: [122, -218], wr: [160, -140], hand: 'open' } }];
+  const F1o = [[0.68, 2.34], { ...base, bend: [40, 6, -2, 32, 52], dy: [0, 2, 6, 14, 20], head: -8, seed: 5, near: { sh: [30, -272], el: [-38, -306], wr: [-34, -392], hand: 'open' }, far: { sh: [34, -284], el: [112, -236], wr: [152, -160], hand: 'open' } }];
   root(() => throwIt([m0[0] - 230, m0[1] + 10], [c.P(0.68, 0, 2.34)[0] + 6, m0[1] + 34], { w: 130, sag: 10, seed: 8 }));
+  if (course === 'void') E9.flux(C, 'void', [[470, 330], [560, 300], [680, 312], [780, 330]], 58, { seed: 9, w0: 0.7, end: 0.8 });
   const F1 = foe7(C, c, ...F1o), h1 = F1.at(17, 0.72); solid(C, F1, () => { E6.take6(C, course, F1, { c: [h1[0] + 20, h1[1] + 96], r: 54 }, { seed: 5 }); E6.hit6(C, course, h1, 56, { dir: [1, -0.1], seed: 4, avoid: F1.keep(40) }); }); F1.eyes();
   return C.svg();
 };

@@ -9,3 +9,10 @@
 8. `M.monkBack(C, { at, scale, turn, legs: null }, { n (screen left), f (screen right) })` = him from behind; bend -1 for n and 1 for f = elbows down and out; draw({ arms: 'front' }) lays the arms over his back.
 9. Never redraw an arm with the 'fig' filter over his body (pale halo): R.top does it without. Light on his other side: lit: { dx: 7, rim }.
 10. Loose hands for close work: `M.hand(F, wrist, rad, L, o)`, `M.fist(F, c, rad, s, o)`, `M.flat(...)` draw in any Fig (`CK.objFig`), also M.sleeve, M.forearm.
+## Group A (parts_ve4a.js = V)
+- Places, used once each: towerShop, riverStore, burnersClearing, rockChapel, smithyIn, yewWayside, millPond, alpinePath, choirStalls, stoneFloor, gateRoad ('back' | 'tower').
+- Things: levelJar, tap, turfMound, meltBlade, turnedBlade + hilt, palmLight, pressArcs, cuirass, smithTongs, beaker, flagon, foulRuns (from under a hood), fireBreath, packBasket + smallCourse (each course as an apple-sized thing), minims (flying black-letter), choirBook, quern, hotLump, hotDust, clarion, awayCart. `V.foe(C, foot, H, face, o)`; `V.wrapHand` = a foe's hand round a cup.
+- `V.bright(C, 1.14, () => R.draw(), [r, g, b])`: do this in every dark room, he is muddy without it; warm tint by firelight or his skin turns grey. A soft PV.halo behind him helps too.
+- R.top('n') whole draws a bright line over his own shoulder: use ['hand'] unless something really lies over the sleeve. Two calls of monk are fine (the first with legs: null, only for B() / mouth()).
+- Stances used: tap + raised palm; both hands just let go; leaning on both palms; both palms up; hauling on tongs; palm offered + fist on a jug; head only; bent under a basket with a staff; book on the hand + blessing; turning a peg + letting fall; both fists on a trumpet.
+- Wrong reads caught: bright half rounds in vents = eyes; a curved blade = a scimitar or a tap (keep fuller, guard and one sharp bend); scale chains over a foe = chained; quern in pale stone on a round plate = a cake; even drops round a palm = a flower; a jagged hot patch = a star badge; glow laid over a foe = see-through (light before it, grains after).

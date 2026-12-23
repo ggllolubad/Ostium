@@ -12,3 +12,9 @@ pv:pv_ordeal_by_water
 pv:pv_double_charge
 hx:turn_the_glass
 hx:silver_tongue
+pv:pv_ordeal_by_fire
+pv:pv_deep_draw
+pv:pv_cranequin_drill
+hx:corpse_candle
+hx:lych_gate
+hx:blight_bloom
