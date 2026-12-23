@@ -1,0 +1,71 @@
+event	grade	form	material	construction	detail	character	finish	cap	grade_once_fault_is_fixed	redraw_list	fault_to_fix_first
+bog_offering	D	-1	0	-1	0	+1	0	D reads as something else	B	legs, head, noise on the bank	Both legs have no feet, taper and end in ringed stumps: they read as phalluses ((995, 420) and (960, 560)); give knees, shins, bound feet
+cocooned_knight	D	-1	-1	-2	+1	+1	0	D part missing	B	right arm, silk, face, near cocoon	Right forearm and hand hang in the air with nothing between them and the shoulder ((370, 445)); then the silk is a snake-scale net
+fallen_feather	D	0	-1	-2	0	+1	0	D broken end	B	quill, clouds, wing tops, dashes in cloud	Quill end of the feather is shredded into loose black bits ((320, 1010)); clouds are smooth boulders with bands of dashes
+gardeners_journal	D	0	0	-2	+1	+1	-1	D broken picture	B+	roots, white shard, drawn circles	Roots over the right page are shredded sticks and black crumbs ((745, 590); under the bench (900, 865)); white blade standing on the book ((850, 420)) says nothing
+sky_scales	D	0	-1	-2	+1	+1	0	D floats	B+	chain joints, clouds, broken arches	Both sets of chains stop short of the beam's rings ((360, 200) and (765, 370)); the text says the pans are level, here one is far lower
+coast_false_light	D	+1	+1	-2	+1	+2	+1	D floats	A-	lantern chain, grass	Gap between the chain and the lantern's ring ((850, 260))
+garden_grafting_bench	D	+1	+1	-2	+2	+2	0	D broken picture	A-	last graft, ear	Graft on the fourth sapling is in shreds and hangs apart from its stem ((920, 260) to (980, 480))
+steam_vent	D	+1	+1	-2	+1	+1	+1	D cut end	A-	tripod, pan, blanket	Right tripod leg is cut off below the lashing, joined to nothing ((520, 230)); the back leg hangs in the air under the pot ((490, 575))
+eel_nest	C	0	+1	0	+1	+1	0	C cartoon eyes	B+	eel heads	Big eel has round yellow goggle eyes on stalks and a puppet's mouth ((625, 655)): eel's small flat eye, thin lips, needle teeth
+sky_unfinished_chord	B-	-1	0	-1	0	+1	0		B	front angel's wrists, gag, wing tops, bare torso	Front angel: both hands sit on bare pipes thinner than the hands, stuck in the sleeve ends ((835, 800) and (1025, 840)); the gag is two loose red plastic lumps under a ball ((925, 600))
+pilgrim_corpse	B-	-1	0	-1	0	+1	+1		B+	body, hair, far hand	Body is a heap of lumps with no back, hip or leg to find ((670, 480)); hair is a sea urchin ((605, 565)); far hand lies apart from any arm ((940, 570))
+pyre_unfinished_saint	B-	-1	0	-1	0	+1	0		B+	hips and thighs, collar, wheat ear, coif	From the waist down she is loose stones on pipes: gaps at hip and knee ((515, 730) and (635, 730), (515, 830)); one charred body with bone showing through is wanted
+barrow_quicklime_pit	B	0	-1	0	+1	+1	0		B+	quicklime, near edge, bubbles in the walls	Quicklime is ruled ripples like corrugated iron (all of the pit floor): lumps, crust, dust, a footprint where the mask lies
+baths_scalding_font	B	0	0	0	+1	+1	0		B+	cloth, drum, child figures, bubbles	Bloodied rag on the rim ((370, 590)) is a ribbed scrap like a hand torn off; drum below is covered in moire lines ((670, 780))
+confession_fire	B	0	0	0	0	+2	0		B+	soles, sin, face shadow, empty ground	Soles of his boots are gingerbread shapes ((120, 995)); the black smear on cheek and chest reads as spilt ink ((450, 360); (470, 490))
+drowned_guest	B	0	+1	0	+1	+1	+1		B+	beckoning hand, face	Beckoning hand is a fist with a stray thumb, back to front ((840, 300)); hair is black scribble on a bald head ((625, 480))
+figurehead	B	0	+1	-1	+1	+2	0		B+	hands, far yards, tears on ice	Hands are spread like a dancer's on thick crossed wrists ((620, 260) and (720, 245)); far yards float beside their masts ((350, 260) and (515, 290))
+fleet_loaded_gun	B	0	+1	0	+1	+2	+1		B+	raised hand, legs, smoke, far ships	Raised hand is flat boards folded at the ear ((860, 335)); frozen smoke is a white worm ((580, 410)); his legs melt into one post ((985, 960))
+frozen_campfire	B	0	-1	-1	+1	+1	0		B+	ice, pot chain, snow	Ice round the fire is a see-through tent of flat panes with hard ruled edges ((590, 720)); pot and chain hang slantwise, not plumb ((670, 205))
+hive_queens_portion	B	0	-1	0	0	+1	0		B+	queen cell, seal, jelly	Queen cell is a peanut of cracked mud ((610, 515)) and its crown seal is a scribble ((620, 725)): press a clear crown into smooth wax
+listening_stone	B	-1	+1	0	0	+2	-1		B+	ear, snow, stone's foot	Ear is bent from jointed pipe with flat facets ((660, 350)): carve it into the stone; outlined white balls for snow ((630, 850))
+mire_hags_washing	B	-1	+1	+1	+1	+2	0		B+	hanging things have no weight, skin	Skin and shirts are flat paper cut-outs ((650, 470)): sag between pegs, folds, limp empty hands, a turned heel
+pits_yellow_seam	B	0	+1	-1	+1	+1	0		B+	pick, yellow drips, crumbs of seam	Pick has no pick head and is stuck in nothing: a wedge along its own handle ((660, 430)); drips are strings of beads
+pyre_ash_reader	B	-1	0	0	+1	+2	0		B+	body, legs, black flames	Robe is a quilted muscle suit ((505, 550); (815, 600)), legs are bare tubes with nipple-like knees ((480, 935); (925, 950))
+rift_edge	B	0	0	0	0	+2	0		B+	tear's edge, lids, black threads	Tear is three flat ribbons with zigzag edges ((275, 395) and (865, 480)): show the sky's thickness curling away; lids are striped like a beetle
+rime_meltwater_font	B	0	+1	-1	+1	+2	0		B+	arm in the ice, carved lips	Arm in the ice is a white pipe with a sawn red end, leaning on the rim ((890, 445)); right lip of the font is a row of knuckles nobody can read
+ships_galley	B	0	0	-1	+1	+1	0		B+	hole in the ice, pick, ice's edge	Hole hacked in the ice is a round glowing ball with crazy paving ((550, 720)); the pick stands upright on its own ((410, 830))
+silence_warm_place	B	0	0	0	+1	+2	0		B+	sleeping shape, blades of grass, snow	Shape in the warm ground is a string of sausages ((410, 600); (180, 710)): earth sinking and swelling as one sleeping body; hand on the right is a cut-off glove
+corpse_cart	B	0	+1	0	+1	+1	+1		A-	near arm, cowl, wall	Living man's near arm is a boneless tube with no elbow or hand to be seen ((415, 830)); his cowl and jaw are one mass ((330, 565))
+garden_sleeper	B	0	0	-1	+2	+2	0		A-	roots at the ear, mouth of the great root	Roots at his ears turn to flat glassy strips, cut off square at one end ((200, 200)) and shredded at the ear ((350, 510); (350, 770)); pink ring above reads as an eye or worse ((395, 95))
+hive_stung_man	B	+1	+1	0	+1	+1	0	B reads as an eye	A-	sting	The sting in his chest is a violet ball with rings: a small eye ((700, 585)); the text wants a sting as long as a hand
+lantern_keeper	B	0	0	0	+1	+2	+1		A-	shawl, apron hem, lantern glass	Shawl is a blown-up balloon that eats her chin ((710, 565) to (910, 670)); black crumbs inside her lantern ((515, 515))
+plague_doctor	B	-1	+1	0	+1	+1	+1		A-	left wrist, face, hat	Left arm is a bare white cylinder set in the sleeve ((370, 500)); beak grows out of the cloak with no mask or head behind ((655, 330))
+singing_well	B	+1	0	+1	+1	+2	+1	B same face repeated	A-	faces, hair, arm	All five singers have one face, lit alike ((275, 565); (500, 455); (725, 505); (530, 685); (900, 655)): age them, one a child, one half gone; arm is a pipe
+spire_astronomers_supper	B	0	0	0	+1	+2	+1		A-	steam	Steam is white banded worms with thick outlines and black crumbs ((690, 790) and at each bowl): clear, still wisps
+spire_late_arrival	B	-1	0	-1	0	+2	0		A-	own arm and fist	The arm in front ((445, 670)): fist is a black lump that does not hold the lantern's ring, sleeve bulge has ringed contour lines ((170, 865))
+stopped_clock	B	0	0	-1	+1	+2	+1		A-	ice on XII, thumb at the hub, loose icicles	Ice over the XII is a pair of frozen trousers with toes ((700, 180)); what grips the hand's tail reads as a cut-off thumb ((710, 535))
+unburnt_relic	B	+1	0	-1	0	+2	0		A-	black flames, rosary shadow, wrist	Black flames hang in the air as loose petals ((275, 600); (1045, 670)): root them in the ash; shadow of the beads breaks into black shreds ((515, 710))
+abandoned_anvil	B+	+1	+1	0	+1	+1	+1		A-	gloves	Pair of gloves on the anvil's horn is one knot of lumps ((470, 480)): two gloves, cuffs, a gap between
+abbess_ghost	B+	+1	+1	0	+1	+2	+1		A-	mask, wood chips	Mask and face behind it run together into one dented head ((515, 445)): dark gap between them, mask smoother than skin
+barrow_paid_mourner	B+	+1	+1	+1	+1	+2	+1		A-	tears, mourner's face	Tears are thick white enamel strips ((805, 580) and (865, 595)): thin wet lines with one glint
+canary_cage	B+	+1	+1	0	+1	+1	+1		A-	cage ring, gas glow	Lower ring of the cage breaks off in three places in front of the bird ((630, 580))
+coast_wreckers_table	B+	+1	+1	0	+1	+2	+1		A-	beard, standing man's feet, lantern	Left man's beard is a solid brown tongue ((245, 590)); the standing man's boots end on the table's far edge ((890, 670))
+collapsed_stair	B+	+1	+1	0	+1	+1	0		A-	carved head, buried arm, marks on treads	Carved head is a face on a flower-shaped biscuit ((775, 640)): make it a broken block; the buried arm's sleeve ends before the rubble covers it ((800, 450))
+fairy_ring	B+	+1	0	0	+1	+1	0		A-	bark, petals, far edge	Petals in the air are black-outlined seeds of one shape ((670, 370); (995, 450)); far edge of the ground is ruled
+fleet_paymaster	B+	+1	+1	0	+1	+2	+1		A-	row of men, quill, beard	The five frozen men are one figure five times ((230, 300) to (910, 300)): change stance, build, height; quill is a clipped oblong ((605, 490))
+flooded_armory	B+	+1	+1	0	+1	+1	+1		A-	sword's hold, helmet's shoulders	Good sword hangs from nothing: no peg or strap under its guard ((670, 170)); its scabbard is tied to the blade ((650, 530))
+foundry_cooling_rack	B+	+1	+1	+1	+1	+2	+1		A-	web, chips	Holes in the cold blade spill off its edge as black crumbs ((335, 200); (305, 455))
+foundry_shift_bell	B+	+1	+1	0	+1	+1	+1		A-	bell letters, wall end, smith's neck	Letters on the bell are stray bars and H shapes ((650, 170)); back wall ends in a clean upright edge ((1135, 670))
+frozen_scout	B+	+1	+1	+1	+1	+1	+1		A-	frost beads, face, melt	Frost on sleeves and hands is strings of beads ((635, 290); (605, 190)); melt water has ruled rings ((605, 955))
+hag_kettle	B+	0	+1	0	+1	+1	+1		A-	coals, loose flames, paper man	Coals are leopard-spotted balls with three candle flames between them ((625, 960)): heap of dark lumps, glow in the gaps
+honey_cell	B+	+1	+1	0	+1	+1	+1		A-	lightning, storm honey	Lightning is flat white twigs that start beside the cell, not in it ((515, 410); (770, 410)); black crumbs in the honey ((670, 410))
+lightning_rod	B+	+1	+1	+1	+1	+1	0		A-	lightning, rain	Lightning is a flat bent white strip that turns sharply above the rod ((550, 25)): tapering, with light on rocks and boots
+mire_punt	B+	+1	+1	+1	+1	+1	0		A-	lights on the water	Lights on the water are flat green discs like saucers ((485, 280); (790, 355); (935, 360)): small flames with a broken reflection
+powder_cache	B+	+1	+1	0	+1	+1	0		A-	fuse, cobbles, hanging beam	Fuse hangs dead straight in front of the kegs from one point ((730, 100) to (590, 695)): let it lie over the hoops; pebbles are flat bubbles
+rime_hanging_climber	B+	+1	+1	0	+1	+2	+1		A-	icicles, white chips	Icicles are pinned to the ice face by round heads ((935, 170); (155, 300)): hang them from the snow lip
+silence_tongueless_bell	B+	+1	+1	0	+1	+1	0		A-	bones round the grave, snow	Bones round the grave read as pulled teeth or tree stumps ((660, 1045); (775, 1020)): make them whale vertebrae with wings and a hollow face
+storm_capacitor	B+	+1	+1	0	+1	+1	+1		A-	burnt hand, lightning	Burnt hand on the ball is a black clod with a white crack on it ((590, 60)): show fingers closed on the copper
+tide_shrine	B+	+1	+1	0	+1	+2	+1		A-	left eye, barnacles, drips	Right-hand eye has a ring round a dot, like a monocle ((580, 100)): blind stone lid; barnacles are flat washers all over
+wreck_hold	B+	+1	0	+1	+2	+2	0		A-	bales, prisoner, water	Bales are cloth but carry big plank grain ((910, 420) and (1045, 575); also (110, 610)): give sacking, stitches, sag
+baths_anointing_room	A-	+1	+1	+1	+1	+1	+1		A-	broken bottles	Broken bottles are brown blocks with a label ((160, 120); (515, 445); (840, 665)): thin glass edges, see-through
+bone_scribe	A-	+1	+1	+1	+1	+2	+1		A-	far sleeve, picture on the page	Collar and far sleeve are brown bubbles ((560, 335) and (830, 470)): torn cloth hanging off the bones
+drowned_chapel	A-	+1	+1	+1	+1	+1	+1		A-	small figures, chain	Little gold figures in the arches are keyholes with a ball ((385, 600); (805, 600))
+grave_goods	A-	+1	+1	+1	+1	+1	+1		A-	carved hands, wood grain in stone	Carved lady's hands are too big and stick out sideways ((560, 320) and (670, 300)); wood-grain lines in the slab's foot ((480, 815))
+pits_lamp_room	A-	+1	+1	+1	+1	+2	+1		A-	stains	Lighter stains under the pegs are one strip repeated in even rows (whole board)
+star_chart	A-	+1	+1	+1	+1	+1	+1		A-	snow on the table, frost stars	Snow on the table is even blotches like a cow's hide ((960, 575) and (110, 960)): drift it to the window side and the cracks
+starving_survivor	A-	+1	+1	+1	+1	+2	+1		A-	hand	Red splinter between his fingers is a ruled red stick ((460, 635))
+towel_cupboard	A-	+1	+1	+1	+1	+1	+1		A-	glove	White glove standing by itself reads as a small ghost ((560, 370)): lay it flat, half folded
+anchor:smithy_panel	A-	0	0	0	0	0	0		A-	far hooks, tray edge	came back at its mark
+anchor:foundry_floor	A-	0	0	0	0	0	0		A-	far hammers	came back at its mark

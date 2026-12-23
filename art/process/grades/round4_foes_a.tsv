@@ -1,0 +1,87 @@
+figure	grade	form	material	construction	detail	character	finish	cap	grade_once_fault_is_fixed	redraw_list	fault_to_fix_first	torn_when_posed
+gallery_rats	D	0	0	-2	0	0	-2	D broken picture	?	render again	BROKEN RENDER: a pink box across the whole picture and all its layers, most of the heap gone. It looks like the browser's "bad SVG" box: find the bad tag in gallery_rats.js, then render again	
+icewed_captain	D	+1	+1	-2	+2	+2	+1	D part missing in the fight	B+	wheel layer, near hand	The ship's wheel (layer 02_wheel_rim) is missing from the rig: full.webp shows it, the fight will show a bare post and his fist on nothing. Then: pale ball between cuff and sabre hand	
+frost_selkie	B	0	+1	-1	+1	+2	0		B+	flayed face, legs, near hand	Flayed face on her back fades to nothing at its right edge; kneeling thigh and front knee are balloons	
+galley_cook	B	-1	0	-1	+2	+2	0		B+	arms, kettle hand	Arms are lumps with no sleeve or shoulder to read; far hand hovers over the kettle's handle, not round it	
+mead_bearer	B	0	+1	-1	+1	+1	0		B+	far wrist, near fist, legs	Far sleeve ends in two thin rods before the fingers begin; near fist closes in front of the horn and holds nothing	raised leg is a glowing tube with a round cut end outside the skirt: it has no thigh
+pond_swan	B	-1	-1	-1	+1	+1	0		B+	wings, body feathers	Wings stand on two round-capped posts planted in the back: draw shoulder, elbow and wrist under feathers; body feathers are roof tiles	
+powder_monkey	B	-1	+1	-1	+1	+1	0		B+	mouth, hands, age	Open mouth is a black slug and reads as a moustache; both hands lie flat on the keg and are cut square at the wrist; he should be a boy	
+steam_nymph	B	-1	0	0	0	+1	0		B+	neck, clouds, hand	Neck is a post with an oval foot standing on the chest; steam is flat overlapping lumps	near elbow opens on a thick black corner
+barrow_mason	B+	+1	+1	0	+1	+1	0		A-	short sleeve, hod	Near short sleeve is a stiff shell, the arm comes out of its middle; hod's pole vanishes behind the pad	
+beekeeper	B+	0	+1	0	+1	+2	0		A-	near sleeve, hand	Near sleeve is an egg; glove and skep are the same brown and melt	
+bellows_imp	B+	+1	+1	+1	+1	+2	0		A-	cheek	Round glowing cheek with cracks reads as a huge second eye at play size: flatten it, glow only at the nozzle	
+bellringer	B+	0	+1	0	+2	+2	0		A-	rope hand, ear	Rope hand points and the rope hangs beside it; ear is a black hole	far thigh is a hatched slab outside the robe
+college_tortoise	B+	+1	0	+1	+1	+1	0		A-	legs, shell discs	Legs are pebble walls: overlapping scales, small to big; pale discs in the shell plates catch the eye more than the head	
+crucible	B+	+1	+1	+1	+2	+2	+1		A-	hanging men	Three hanging men are nearly one drawing: change limbs, one hand slipping	
+deck_hand	B+	+1	+1	-1	+1	+1	0		A-	cutlass hand	Cutlass hand: knuckles on both sides of the guard, thumb and guard one shape	
+firstbreaker	B+	+1	+1	-1	+2	+2	+1		A-	hand on the pick	Hand on the pick is a white rubber glove laid in front of the haft; haft and pick head do not meet behind it	
+flower_strewer	B+	0	+1	0	+1	+2	0		A-	lifted leg, face	Lifted leg cannot be found: a boot sticks out of the hem	
+frozen_whaler	B+	+1	+1	0	+1	+1	+1		A-	coat front	Two bulges of the coat over the belt read as buttocks: straight hang with one fold	
+gas_burner	B+	0	+1	0	+1	+2	0		A-	near sleeve	Near sleeve is a fat roll and the burnt forearm starts at its mouth with no elbow	
+gas_miner	B+	0	0	-1	+1	+1	0		A-	grip, belly edge, leg tubes	Near fist on the pick: the haft starts under the knuckles and a loose stub shows behind; run it through the fist	
+green_lion	B+	0	+2	0	+2	+2	0		A-	head	Head still reads as a bear: split nose, shorter muzzle, mane round the jaw	
+hearth_cat	B+	0	0	0	+1	+1	0		A-	fur	Fur is one tuft stamped all over: clumps by body part, short on face and legs	
+invalid_countess	B+	+1	+1	0	+2	+2	+1		A-	bearers	Two bearers are one drawing twice; their hands lie on the poles and do not close round them	
+jotun_thane	B+	0	+1	-1	+1	+2	+1		A-	near arm	Burnt forearm still starts at the belt at half the thickness of the ice arm (named in round c)	far arm comes away at the elbow and hangs beside the beard
+ladys_fool	B+	+1	+1	-1	+1	+2	+1		A-	raised hand	Raised hand is hidden behind the cap's horn: the bauble grows out of the cap. Move the horn or the hand	
+lamp_room_girl	B+	0	+1	0	+2	+2	0		A-	sleeves	Both sleeves are straight folded boards crossing the chest: bend them round elbows; burnt hand is lost against the lamp	
+lapdog	B+	0	+1	0	+1	+2	0		A-	head	Head reads as a man's or a pig's: dog's muzzle, ears on the skull	
+mother_of_brine	B+	0	+1	0	+2	+2	0		A-	near hand, sleeves	Her near hand covers the third child's face and the two melt; sleeves are still shells	
+mould_sitter	B+	0	+1	+1	+2	+2	0		A-	face, fists	Mouth is a clean black disc; fists are mittens	
+nail_wife	B+	0	+1	0	+2	+2	0		A-	neck, nail arm	Neck is a cut cylinder with a flat oval foot set on the scarf: sink it into the cloth	far thigh shows as a grey slab outside the skirt
+ore_hauler	B+	+1	+1	0	+1	+2	+1		A-	planted hand	Planted hand is half the size of its arm and set on without a wrist	
+pit_adder	B+	+1	0	0	+1	+1	0		A-	coils, loose chips	Pale inner coil meets the dark coil with no turn between: show where the skin burns over; chips hang in the air over the tail	
+pit_boy	B+	0	+1	0	+1	+2	0		A-	hanging hand, face	Near hand at the knee is a knot of fingers; face is a man's, he is seven	patch and stitches smear at the hip
+rime_gulls	B+	+1	+1	0	+1	+1	0		A-	wings	One wing drawing on all four birds, arm bones like pipes	
+rot_witch	B+	0	+1	0	+2	+2	0		A-	near arm	Near upper arm is a flat dark board, its elbow as high as the shoulder	
+sailmaker	B+	+1	0	0	+2	+2	0		A-	needle hand, sleeve	Needle hand: fingers, palm-leather and cuff are one grey lump; sleeve cloth is wrinkled like bare muscle	
+ships_surgeon	B+	+1	+1	-1	+2	+2	+1		A-	raised arm, icicles	Raised arm: upper arm is a level sausage and the forearm stands on it like a post, no elbow; icicles hang in a gap under the far hand	
+simmering_matron	B+	0	+1	0	+1	+2	0		A-	near hand	Near hand: thumb is a square block beside the wrist, fingers are sausages	
+sleeper_under_the_hold	B+	+1	+1	+1	+2	+2	+1		A-	mine mouths	Mine mouths are one drawing four times: one caved in, one dark	
+stilt_hall	B+	+1	+1	0	+2	+2	+1		A-	people at the door	Two red-haired shouting profiles still stand side by side at the door, arms longer than their bodies	
+the_swollen	B+	0	+1	0	+2	+2	0		A-	near sleeve	Near sleeve is a torn shell the arm comes out of; arm held back for no reason	far thigh bulges out behind the skirt as a green slab
+thorn_knight	B+	+1	+1	-1	+1	+1	0		A-	sword hand	Sword hand: fingers fan over the hilt and do not close	
+anvil_titan	A-	+1	+1	+1	+2	+2	+1		A-	legs	Legs are plain beside the rest	
+arc_smith	A-	+1	+1	+1	+1	+2	+1		A-	face	Eye white too round	
+aurora_moth	A-	+1	+1	+1	+1	+1	+1		A-	eye	Eye is a plain black disc	
+automaton_tender	A-	0	+1	+1	+2	+1	0		A-	near sleeve	Near sleeve is a box: let the arm show in it	
+bronze_automaton	A-	+1	+1	+1	+2	+2	+1		A-	upper arm	Gear on the arm hides the elbow's axle	
+burning_lung	A-	+1	+1	+1	+1	+2	+1		A-	eye	Lung is smooth and clean beside the hide: add soot and veins	
+capstan_gang	A-	+1	+1	+1	+2	+2	+1		A-	heads	Rope on the drum ends in noise	
+coke_heaver	A-	+1	+1	+1	+1	+1	+1		A-	coke	Glow is one honeycomb on coke, back and hip: few hot cracks, dead lumps between	
+cyclops_smith	A-	+1	+1	+1	+1	+2	+1		A-	near arm	Near arm's outline is laid on the back like a sticker	near elbow opens with a notch and square corners
+dray_horse	A-	+1	+1	+1	+1	+1	+1		A-	eye, forelock	Eye is a white ring round a dot: half-lid it	far hock and pastern show square cut corners at 20+ degrees
+fissure_worm	A-	+1	+1	+1	+1	+1	+1		A-	mouth	Glow in the throat's middle makes the mouth a pupil from afar: push it down and dim it	
+fleet_marine	A-	+1	+1	+1	+1	+1	+1		A-	knee	Badge on the hat reads as a small red eye	
+glacier_wolverine	A-	0	+1	0	+1	+1	+1		A-	near thigh	Near thigh is still a pale oval laid on the flank (named in round c)	
+great_copper	A-	+1	+1	+1	+2	+2	+1		A-	left stoker	Left stoker stands pasted before the bricks: his hole does not hold him	
+great_refractor	A-	+1	+1	+1	+2	+2	+1		A-	astronomer	Counterweights under the tube are a muddle	
+guild_warden	A-	+1	+1	+1	+2	+1	0		A-	eye, near sleeve	Eye stares white and round; half-lid it	rod does not follow the near hand
+ice_edge_orca	A-	+1	+1	+1	+1	+1	+1		A-	tail	Tail stands up without a back leading to it	
+ice_eel	A-	+1	+1	0	+1	+1	+1		A-	tail	Tail at the right reads as a second animal: a rise of back or broken ice between the two	
+lamprey	A-	0	+1	0	+1	+1	0		A-	torn leg	Thigh, breeches and shin of the leg are bands of one width	
+leviathan_ice	A-	+1	+1	+1	+1	+2	+1		A-	lure, throat	Throat sac is mottled noise: skin folds	
+mole_catcher	A-	0	+1	+1	+2	+2	0		A-	hands	Fingers are four equal bars	
+moth_witch	A-	+1	+1	+1	+1	+2	+1		A-	hands	Two raised hands melt into one	
+musk_ox	A-	+1	+2	+1	+1	+2	+1		A-	yoke	Broken yoke sits on the wool like a box: press it in	
+orchard_picker	A-	+1	+1	+1	+1	+2	+1		A-	near hand	Near hand sinks into the fruit	
+powder_ogre	A-	+1	+1	+1	+2	+2	+1		A-	ankles	Ankle bones are two buttons on the feet	
+pump_mule	A-	+1	+1	+1	+1	+2	+1		A-	rump	Tail root is a square peg	
+riven_jarl	A-	+1	+1	+1	+2	+2	+1		A-	floor	Ice floor ends in a cut edge at the right	
+scarecrow	A-	+1	+1	+1	+2	+1	+1		A-	arms	Both arms are straight stuffed tubes: one sag at an elbow	
+sea_lice	A-	+1	+1	+1	+1	+2	+1		A-	lice	One louse stamped over the pile: turn, break, vary sizes	
+slag_slave	A-	+1	+1	+1	+1	+2	+1		A-	legs	Wrapped shins are equal rings	
+storm_catcher	A-	+1	+1	+1	+2	+2	+1		A-	hair	Hair is one ray repeated	
+talos_sentinel	A-	+1	+1	+1	+1	+1	+1		A-	spear hand	Spear hand is small for the arm	elbow opens into two square corners
+the_broadside	A-	+1	+1	+1	+2	+2	+1		A-	crew	Four of the five gunners have one head: change hats, beards, ages	
+the_gardener	A-	+1	+1	+1	+1	+2	+1		A-	near sleeve	Near sleeve is a long bag; hint the elbow	
+the_shrouds	A-	+1	+1	+1	+2	+2	+1		A-	crew	Knitted caps and shouting mouths repeat: change three	
+tub_hurrier	A-	+1	+1	+1	+1	+2	+1		A-	hands	Hands at the knee tangle with the pad	
+walrus_brute	A-	+1	+1	+1	+1	+1	+1		A-	tusk	Metal ring at the knife-tusk's root reads as a pipe	
+warden	A-	+1	+1	+1	+2	+1	+1		A-	near hand	Near gauntlet floats above the scabbard: rest it on the hilt	
+weeping_nun	A-	0	+1	+1	+1	+2	0		A-	hands	Folded fingers are one pale knot	
+white_bear	A-	+1	+2	+1	+1	+1	+1		A-	near shoulder	Bare grey patch on the near shoulder where the fur stops	
+wire_drawer	A-	+1	+1	+1	+2	+2	+1		A-	near arm	Near elbow under the coil is a square block	
+anchor:hexweaver__mirrorhex	B+	0	0	0	0	0	0		A-	anchor	anchor: far arm starts behind the face with no shoulder (the one B+ allowed)	
+anchor:bulwark__last_bastion	A-	0	0	0	0	0	0		A-	anchor	anchor, came back at its mark	
+anchor:vessel	A-	0	0	0	0	0	0		A-	anchor	anchor, came back at its mark	
