@@ -1,293 +1,217 @@
-// World I, the Hollow Tidewarden: the drawing of world_I_b.js, touched up (2026-12-22, to art/process/GRADING.md). Same man,
-// stance, armour and pivots. Changed: the hole through him is a torn unmade place with the cut plate, mail and flesh seen in
-// its wall and no pale ring round it; the thing that lives there is a sea-slater with plates, legs and feelers; the second
-// round hole in the axe is gone; the plates carry planes of light and a keel instead of one level band; water runs from the
-// sights as water; barnacles, mussels and weed are the kingdom's newer ones (kit_drowned2.js).
+// World I, the Hollow Tidewarden, redrawn in full (2026-12-23, to art/process/GRADING.md).
+// "A temple guard grown into the sea. Something lives in the hole in its chest." He kept the doors of the drowned cathedral
+// and still does: the halberd planted, the other hand down on the sword, weight on the near leg, the far foot set forward.
+//   The harness is a church's, about 1470: fluted like clustered columns, its edges roped, the fans at knee and elbow scallop
+//   shells, latten along the borders, a pointed door cut through the axe. It is one with him now. Iron has rusted at the rivets
+//   and gone green where the wet stands; flesh has swollen out of a split greave and coral out of the shoulder; a plume of
+//   kelp has rooted in the socket on the helm. One tasset hangs by its last strap.
+//   Sides: he faces screen-right, breast turned to us; near = his right. The near leg shows its outside (the shell is there), the far
+//   leg its inside (no shell). The near hand holds the sword's grip from behind; the far fist has the haft, fingers toward us.
+//   The hole goes right through him, the room shows in it: plate, mail and flesh seen cut in its wall, no ring round it. A pale
+//   sea-slater clings in it with its feelers out.
+// Same bones as before (world_I_b.js); pivots kept but for the far knee and both ankles, a little further apart.
 'use strict';
-const K = require('../kit');
-const X0 = require('./kit_I_b');
 const D = require('./kit_drowned2');
-const { E, B, G, INK } = K;
-const { add, sub, mul, lerp, rot, mix, limb, lp, plate, ell, frame, norm, Fig } = E;
-const { PAL } = X0;
-const WORLD = { shadowTint: '#2a2a38', mud: '#1e2a24' };
-// the old names, drawn with the newer growths
-const X = Object.assign({}, X0, {
-  barnacles: (f, c, rx, ry, n, r) => { const l = []; for (let i = 0; i < n + 2; i++) { const a = f.r() * 6.283, q = Math.sqrt(f.r()) * 0.85; l.push([c[0] + Math.cos(a) * rx * q, c[1] + Math.sin(a) * ry * q, r * (0.75 + f.r() * 0.7)]); } D.barnacles(f, l); },
-  mussel: (f, c, a, s) => D.mussel(f, c, a, s * 1.05),
-  kelp: (f, p, l, w, s) => D.weed(f, p, l, w * 1.9, s, { twist: 0.4 + f.r() * 0.25, float: l > 90 ? 1 : 0 }),
-  drip: (f, p, s = 1) => D.drop(f, p, s * 1.1),
-  puddle: (f, c, rx) => D.wetGround(f, c, rx, rx * 0.075, 0.5),
-});
-// planes on a plate shaped round a limb a -> b: the keel down its middle, the lit face on the light's side, the turned face
-// hatched, a bright worn line along the keel and along the top edge
-function keel(f, poly, a, b, w0, w1, t0, t1, col) {
-  const d = norm(sub(b, a)), n = [-d[1], d[0]], g = n[0] * f.L[0] + n[1] * f.L[1] > 0 ? 1 : -1, P = (t, u) => lp(a, b, t, g * u * (w0 + (w1 - w0) * t) / 2), lt = mix(col, '#e6ece6', 0.45);
-  D.clip(f, poly, () => { D.cel(f, [P(t0, -0.1), P((t0 + t1) / 2, -0.16), P(t1, -0.1), P(t1, -1.4), P(t0, -1.4)], '#23282e', 0.42, 0.5); D.cel(f, [P(t0 + 0.03, 0.18), P((t0 + t1) / 2, 0.12), P(t1 - 0.03, 0.2), P(t1 - 0.03, 0.66), P((t0 + t1) / 2, 0.74), P(t0 + 0.03, 0.66)], lt, 0.4, 0); f.stroke([P(t0, 0.02), P((t0 + t1) / 2, -0.03), P(t1, 0.02)], 3, '#1a1e22', { op: 0.6 }); f.stroke([P(t0 + 0.02, 0.12), P((t0 + t1) / 2, 0.06), P(t1 - 0.02, 0.12)], 2.6, '#e2e8e2', { op: 0.55 }); });
-}
+const { K, E, INK, split, side, clip, curve, barrel, band, cel, blush, fold, crease, drop, weep, barnacles, mussel, weed, FLESH, flesh, livid, vein, wetGround, chain, rope } = D;
+const { add, sub, mul, lerp, rot, mix, ell, frame, norm, lp, Fig } = E;
 
 function tidewarden() {
-  const [Wc, Hc] = K.TIERS.elite, GY = Hc - 30;
-  const sp = X.space(2.0, 540, GY), { Z, ZZ, W, k } = sp;
-  const f = new Fig(K.foeBase(110, Object.assign({}, WORLD, { groundY: GY, grimeY: Z([0, 600])[1] })));
-  const steel = '#6c7676', steelD = '#4e5858', steelL = '#8a9494', mail = '#4f5556', tab = PAL.bb, flesh = '#a8a898', fleshS = '#6a667a';
-  const PL = (o = {}) => Object.assign({ fill: steel, tex: 'mottle110', texOp: 0.3, maxShade: 20 }, o);
-  const FL = (o = {}) => Object.assign({ fill: flesh, shadow: fleshS, shade: 0.3, tex: 'mottle110', texOp: 0.3, maxShade: 14 }, o);
-  const S = B.spine(Z([304, 250]), Z([300, 345]), Z([292, 458]), W(100));
-  const P = Z([292, 458]);
-  const SN = S.at(-0.46, 0.13), SF = S.at(0.74, 0.12);
-  const HN = S.at(-0.28, 1.0), HF = S.at(0.3, 0.98);
-  const KN = Z([254, 612]), AN = Z([240, 742]), KF = Z([338, 608]), AF = Z([352, 740]);
-  const EN = Z([214, 404]), WN = Z([268, 470]);
-  const EF = Z([388, 382]);
-  const hx = y => 446 - 6 * (792 - y) / 680; // halberd haft x at a human-space height
-  const hb = Z([hx(792), 792]), ht = Z([hx(150), 150]), hA = Math.atan2(ht[1] - hb[1], ht[0] - hb[0]);
-  const WF = Z([hx(410), 410]);
-  const HC = Z([320, 202]), hAng = 0.1;
-
-  f.joint('pelvis', P).joint('torso', S.at(0, 0.9), 'pelvis').joint('head', S.at(0.2, -0.04), 'torso');
+  const GY = 1370, f = new Fig(K.foeBase(110, { shadowTint: '#1c2430', mud: '#1a2624', grimeY: 1200, groundY: GY, inkW: 2, inkHeavy: 5, wobble: 1.7 }));
+  const S = '#66736f', SL = '#c3d0c8', SD = '#1b2327', LT = '#8d763e', CLK = '#232b3c', CL = '#66748e';
+  const PL = (o = {}) => Object.assign({ fill: S, shadow: '#2a3438', light: '#a9b8b0', shade: 0.2, maxShade: 14, tex: 'mottle110', texOp: 0.22, inkHeavy: 4.6 }, o);
+  const GD = (o = {}) => Object.assign({ fill: LT, shadow: '#2e2410', light: '#d2b972', shade: 0.4, maxShade: 5, inkW: 1.6, inkHeavy: 3, hatch: false }, o);
+  const CP = (o = {}) => Object.assign({ fill: CLK, shadow: '#080b13', light: CL, shade: 0.24, maxShade: 20, tex: 'weave110', texOp: 0.45, inkHeavy: 4.8 }, o);
+  const SK = (o = {}) => flesh(f, Object.assign({ inkW: 1.7, inkHeavy: 3.4 }, o));
+  const C = (p, w, o) => fold(f, p, w, CLK, Object.assign({ l: CL, d: '#080a12', lit: 1.2 }, o));
+  const N = [588, 276], SN = [454, 336], EN = [368, 598], WN = [476, 730], SF = [694, 343], EF = [728, 548], WF = [826, 610];
+  const HN = [468, 702], KN = [446, 1012], AN = [410, 1272], HF = [584, 701], KF = [640, 1000], AF = [654, 1270];
+  const HA = y => 829 - 11 * (1374 - y) / 1284, hb = [HA(1374), 1374], ht = [HA(92), 92], hA = Math.atan2(ht[1] - hb[1], ht[0] - hb[0]);
+  f.joint('pelvis', [524, 706]).joint('torso', [527, 661], 'pelvis').joint('head', N, 'torso');
   f.joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f').joint('halberd', WF, 'hand_f');
-  f.joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n').joint('sword', S.at(-0.5, 0.95), 'pelvis');
-  f.joint('thigh_f', HF, 'pelvis').joint('shin_f', KF, 'thigh_f').joint('foot_f', AF, 'shin_f');
-  f.joint('thigh_n', HN, 'pelvis').joint('shin_n', KN, 'thigh_n').joint('foot_n', AN, 'shin_n');
-  f.joint('tabard', S.at(0.3, 0.92), 'pelvis').joint('skirt_back', S.at(-0.6, 0.92), 'pelvis');
+  f.joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n').joint('sword', [426, 676], 'pelvis');
+  f.joint('thigh_f', HF, 'pelvis').joint('shin_f', KF, 'thigh_f').joint('foot_f', AF, 'shin_f').joint('thigh_n', HN, 'pelvis').joint('shin_n', KN, 'thigh_n').joint('foot_n', AN, 'shin_n');
+  f.joint('tabard', [586, 674], 'pelvis').joint('skirt_back', [407, 662], 'pelvis').joint('feelers', [633, 422], 'torso');
 
-  X.puddle(f, Z([300, 794]), W(150)); // root layer: the ground never moves with the rig
-  f.bone('pelvis');
-  // ---- back flap of the tabard, behind the legs
+  // ---------------------------------------------------------------- iron
+  const dark = (p, op = 0.5) => cel(f, p, SD, op, 0.55), lit = (p, op = 0.4) => cel(f, p, SL, op, 0), spec = (p, w = 4, op = 0.8) => f.stroke(curve(p, 4), w, '#eef5ee', { op });
+  const flute = (p, w = 5, op = 1) => { const c = curve(p, 4); f.stroke(c, w * 1.5, SD, { op: 0.6 * op }); f.stroke(c.map(q => add(q, [w * 0.95, -w * 0.2])), w * 0.9, SL, { op: 0.6 * op }); };
+  const rust = l => { for (const [x, y, h, w] of l) { f.stroke([[x, y], [x + 1.6, y + h * 0.5], [x - 0.6, y + h]], w ?? 6, '#7c4a30', { op: 0.5 }); f.stroke([[x + 1, y], [x + 2, y + h * 0.4], [x + 1, y + h * 0.7]], (w ?? 6) * 0.36, '#a8663e', { op: 0.55 }); } };
+  const green = l => { for (const [x, y, r] of l) { f.flat([[-1, -0.2], [-0.4, -0.7], [0.5, -0.6], [1.1, 0], [0.5, 0.6], [-0.7, 0.5]].map(q => [x + q[0] * r, y + q[1] * r]), '#4f7f6c', { op: 0.5 }); for (const k of [-0.4, 0.3]) f.stroke([[x + k * r, y], [x + k * r + 1, y + r], [x + k * r, y + r * (1.7 + k)]], r * 0.22, '#4f7f6c', { op: 0.5 }); } };
+  const pits = (x0, y0, x1, y1, n) => { for (let i = 0; i < n; i++) { const x = x0 + f.r() * (x1 - x0), y = y0 + f.r() * (y1 - y0), r = 1 + f.r() * 2.6; f.flat([[x - r, y], [x, y - r * 0.8], [x + r, y], [x, y + r * 0.7]], '#141a1d', { op: 0.6 }); f.line([[x - r * 0.4, y + r], [x + r * 0.8, y + r * 0.7]], 0.9, SL, { op: 0.5 }); } };
+  const plate = (p, o, inner) => { const d = f.part(p, PL(o)); clip(f, d, () => { const b = E.bbox(p); if (inner) inner(b); pits(b[0], b[1], b[2], b[3], Math.round((b[2] - b[0]) * (b[3] - b[1]) / 900)); }); return d; };
+  // a rolled edge: turned back over a wire and filed like rope; g: in latten
+  const roll = (p, w = 7, g) => { const c = curve(p, 6); f.line(c, w + 3.8, INK); f.line(c, w, g ? LT : '#84928c'); f.line(c.map(q => add(q, [w * 0.14, -w * 0.22])), w * 0.3, g ? '#e2ca84' : '#dbe6de', { op: 0.75 }); let a = 0; for (let i = 0; i < c.length - 1; i++) { const L = E.len(sub(c[i + 1], c[i])), d = norm(sub(c[i + 1], c[i])), n = [-d[1], d[0]]; let s = a; for (; s < L; s += w * 0.95) { const q = add(c[i], mul(d, s)); f.line([add(add(q, mul(n, -w * 0.45)), mul(d, -w * 0.22)), add(add(q, mul(n, w * 0.45)), mul(d, w * 0.22))], 1.4, '#14191c', { op: 0.75 }); } a = s - L; } };
+  const riv = (p, r = 4.4, g) => { f.flat(ell(add(p, [-1, 1.6]), r * 1.3, r * 1.2, 0, 9), '#0d1113', { op: 0.6 }); f.rivet(p, r, g ? '#a08848' : '#93a099'); };
+  // a scallop shell beaten out of plate: ribs spread from its hinge. a: which way it opens; r: its reach
+  const shell = (c, r, a) => { const n = 7, P = [], q = (t, k) => add(c, rot([Math.cos(t) * r * k, Math.sin(t) * r * k], a)); for (let i = 0; i <= n; i++) { const t = -1.12 + 2.24 * i / n; if (i) P.push(q(t - 1.12 / n, 1.04)); P.push([...q(t, 0.92), 1]); } const pts = [add(c, rot([-r * 0.24, r * 0.2], a)), add(c, rot([-r * 0.24, -r * 0.2], a)), ...P]; const d = f.part(pts, PL({ fill: '#73807b', maxShade: 9, inkHeavy: 4.2, k: 0.8 }));
+    clip(f, d, () => { dark([q(-1.4, 0.2), q(1.4, 0.2), q(1.2, 1.1), q(0.5, 1.1), q(0.2, 0.5)], 0.35); for (let i = 1; i < n; i++) { const t = -1.12 + 2.24 * i / n; flute([q(t, 0.16), q(t, 0.55), q(t, 0.94)], r * 0.07); } for (const k of [0.6, 0.8]) f.line(Array.from({ length: 13 }, (_, i) => q(-1.1 + i * 0.183, k + 0.02 * Math.cos(i * 1.9))), 1.4, SD, { op: 0.5 }); green([[...q(0.6, 0.7), r * 0.13]]); }); riv(add(c, rot([r * 0.02, 0], a)), r * 0.1, 1); };
+  // coral, fused branches with pale tips
+  const coral = (p, a, s, col = '#b7a496') => { const B = [], grow = (q, d, l, w, n) => { const e = add(q, rot([l, 0], d)); B.push([q, add(lerp(q, e, 0.5), rot([0, l * 0.09], d)), e, w]); if (n) { grow(lerp(q, e, 0.6), d - 0.8 - f.r() * 0.3, l * 0.62, w * 0.72, n - 1); grow(e, d + 0.5 * (f.r() - 0.3), l * 0.66, w * 0.76, n - 1); } }; for (const [da, k] of [[0, 1], [0.7, 0.75], [-0.65, 0.7]]) grow(p, a + da, s * k, s * 0.3 * k, 2);
+    for (const [q, m, e, w] of B) f.line([q, m, e], w + 4, INK); for (const [q, m, e, w] of B) f.line([q, m, e], w, mix(col, '#454250', 0.4)); for (const [q, m, e, w] of B) { const k = [w * 0.16, -w * 0.2]; f.line([add(q, k), add(m, k), add(e, k)], w * 0.5, col); f.flat(ell(add(e, k), w * 0.3, w * 0.26, 0, 7), '#ece2d2'); } };
+  const mail = (p, inner) => { const d = f.part(p, { fill: '#59635f', shadow: '#1b2124', light: '#97a59d', shade: 0.24, maxShade: 18, tex: 'mail110', texOp: 0.9, inkHeavy: 4.4, hatch: false }); clip(f, d, () => { if (inner) inner(); }); };
+  const strap = (p, w, k) => { const c = curve(p, 5); f.line(c, w + 3.6, INK); f.line(c, w, '#49382a'); f.line(c.map(q => add(q, [0, -w * 0.26])), w * 0.2, '#97795a', { op: 0.7 }); if (k != null) { const q = c[Math.round(k * (c.length - 1))]; f.part([[-6, -w * 0.8], [6, -w * 0.8], [6, w * 0.8], [-6, w * 0.8]].map(z => add(q, z)), GD({ k: 0.3 })); f.line([add(q, [-4, 0]), add(q, [5, 0])], 2, '#2e2410'); } };
+
+  f.bone('root'); wetGround(f, [540, 1368], 330, 22, 0.52);
+  const i0 = f.out.length;
+
+  // ================================================================ his cloak: what is left of the cathedral's blue, off the near shoulder, down behind
   f.bone('skirt_back');
-  f.part([S.at(-0.85, 0.9), S.at(-0.2, 0.92), Z([262, 640]), [...Z([250, 676]), 1], Z([236, 650]), [...Z([222, 690]), 1], Z([212, 640]), Z([214, 560])], { fill: mix(tab, '#000', 0.2), tex: 'weave110', texOp: 0.5, shadow: '#07090e' });
+  { const T0 = [[392, 600], [470, 620], [560, 640], [560, 820], [548, 960], [530, 1040, 1], [516, 990], [502, 1080, 1], [486, 1010], [462, 1120, 1], [440, 1050], [418, 1170, 1], [394, 1080], [366, 1190, 1], [348, 1070], [326, 1112, 1], [334, 960], [352, 800], [372, 680]], d = f.part(T0, CP()); clip(f, d, () => { cel(f, [[320, 700], [392, 640], [384, 860], [370, 1190], [300, 1190]], '#05070d', 0.55, 0.5); for (const p of [[[404, 640], [384, 860], [352, 1160]], [[436, 640], [424, 880], [404, 1130]], [[474, 650], [470, 880], [454, 1100]], [[512, 650], [514, 880], [500, 1060]], [[546, 660], [548, 860], [534, 1020]]]) C(p, 26, { open: 1 }); f.flat([[300, 1030], [360, 1000], [420, 1040], [480, 990], [560, 1000], [560, 1200], [300, 1200]], '#2e4a40', { op: 0.32 }); }); }
+  f.bone('torso');
+  { const d = f.part([[430, 300], [520, 280], [560, 420], [560, 640], [470, 650], [388, 640], [372, 560], [384, 440]], CP()); clip(f, d, () => { C([[420, 330], [398, 460], [392, 640]], 24, { open: 1 }); C([[456, 330], [440, 480], [440, 640]], 24, { open: 1 }); }); }
 
-  // ---- far arm, behind the torso: rerebrace down to the elbow, forearm out to the haft
+  // ================================================================ far arm, behind the breast
   f.bone('upperarm_f');
-  f.part(limb(SF, EF, W(44), W(38)), FL());
-  f.part(plate(SF, EF, 0.2, 0.92, W(46), W(40), { bow: W(3) }), PL({ fill: steelD }));
+  { mail(chain([[688, 330], EF], [92, 62]));
+    plate([[664, 372], [700, 356], [742, 376], [764, 430], [764, 484], [752, 522], [724, 530], [692, 520], [676, 460]], { fill: '#57635f' }, () => { dark([[660, 370], [694, 372], [700, 450], [716, 530], [660, 530]], 0.5); lit([[728, 384], [752, 424], [754, 490], [738, 512], [736, 440]], 0.42); flute([[712, 372], [728, 440], [724, 524]], 6); spec([[742, 398], [754, 436], [754, 476]], 4); rust([[708, 512, 20]]); }); }
   f.bone('forearm_f');
-  f.part(limb(EF, WF, W(38), W(30)), PL({ fill: steelD }));
-  f.part(plate(EF, WF, 0.1, 0.85, W(40), W(32), { bow: W(2) }), PL());
-  X.verd(f, lerp(EF, WF, 0.5), W(20), W(8), 5);
-  f.part(ell(add(EF, [-W(4), W(6)]), W(17), W(13), 0.4, 14), PL({ fill: steelD, k: 0.8 }));
-  X.coral(f, add(EF, [W(4), W(10)]), 1.9, W(26), W(7));
+  { const p = [[712, 540], [740, 528], [776, 556], [806, 580], [814, 596], [806, 626], [786, 634], [748, 616], [716, 590]]; plate(p, { fill: '#57635f', maxShade: 10 }, () => { dark([[706, 566], [752, 592], [810, 610], [810, 640], [706, 630]], 0.5); lit([[738, 536], [776, 562], [806, 586], [790, 588], [746, 556]], 0.44); flute([[728, 560], [766, 584], [806, 604]], 5); }); roll([[776, 632], [802, 612], [812, 582]], 6);
+    plate([[694, 536], [714, 512], [742, 512], [760, 536], [756, 566], [730, 582], [704, 572]], { maxShade: 9 }, () => { dark([[690, 552], [726, 556], [760, 552], [756, 590], [690, 590]], 0.45); lit([[718, 520], [742, 520], [750, 536], [724, 538]], 0.5); f.stroke([[700, 544], [728, 538], [758, 542]], 4, SD, { op: 0.6 }); }); coral([706, 572], 2.3, 26); }
 
-  // ---- legs: cuisses, articulated knee cops grown over with coral, greaves crusted with barnacles, sabatons
-  const leg = (H0, Kp, A, ang, col, colD, side) => {
-    const th = side > 0 ? 'thigh_f' : 'thigh_n', sh = side > 0 ? 'shin_f' : 'shin_n', ft = side > 0 ? 'foot_f' : 'foot_n';
-    f.bone(th);
-    f.part(limb(H0, Kp, W(70), W(50), side > 0 ? { q: [[0.35, 0.16, 0.2]] } : { p: [[0.4, 0.14, 0.22]] }), { fill: mail, tex: 'mail110', texOp: 0.8 });
-    keel(f, f.part(plate(H0, Kp, 0.32, 0.94, W(62), W(50), { bow: W(4) }), PL({ fill: col })), H0, Kp, W(66), W(54), 0.32, 0.94, col);
-    // swollen flesh pushing out of the gap behind the knee
-    f.part(ell(lp(H0, Kp, 0.95, -side * W(22)), W(16), W(12), 0.3, 12), FL({ cast: false }));
-    X.livid(f, lp(H0, Kp, 0.95, -side * W(22)), W(10), W(8), 3);
+  // ================================================================ legs
+  const leg = (H, Kn, A, sf, near) => {
+    const th = 'thigh' + sf, sh = 'shin' + sf, ft = 'foot' + sf, fill = near ? S : '#56625e', at = (P, Q) => (t, u) => lp(P, Q, t, -u), T = at(H, Kn), G = at(Kn, A);   // u: + toward the front of him
+    f.bone(th); mail(chain([H, lerp(H, Kn, 0.5), Kn], [128, 116, 82]));
+    plate([T(0.3, -46), T(0.46, -52), T(0.64, -48), T(0.8, -40), T(0.93, -36), T(0.97, 0), T(0.93, 40), T(0.8, 47), T(0.62, 57), T(0.44, 61), T(0.3, 56), T(0.27, 6)], { fill }, () => {
+      dark([T(0.2, -70), T(0.24, -20), T(0.5, -22), T(0.75, -16), T(1, -14), T(1, -70)], 0.5); lit([T(0.33, 20), T(0.5, 26), T(0.72, 22), T(0.9, 18), T(0.88, 36), T(0.68, 46), T(0.46, 50), T(0.33, 44)], 0.42);
+      flute([T(0.29, 8), T(0.6, 8), T(0.95, 6)], 7); flute([T(0.36, -14), T(0.6, -12), T(0.92, -10)], 5, 0.8); flute([T(0.36, 32), T(0.6, 32), T(0.9, 24)], 5, 0.8); spec([T(0.4, 47), T(0.56, 48), T(0.72, 42)], 5); rust([[...T(0.42, -34), 60], [...T(0.5, 42), 44, 5], [...T(0.8, 20), 30, 5]]); green([[...T(0.86, -22), 11], [...T(0.4, 6), 9]]); });
+    roll([T(0.315, -48), T(0.275, -10), T(0.275, 24), T(0.315, 57)], 8, near); riv(T(0.36, 47)); riv(T(0.36, -38));
+    // knee: two lames, the cop with its keel, and on the outside the shell
     f.bone(sh);
-    f.part(limb(Kp, A, W(48), W(34), side > 0 ? { p: [[0.3, 0.2, 0.18]] } : { q: [[0.3, 0.22, 0.18]] }), PL({ fill: colD }));
-    keel(f, f.part(plate(Kp, A, 0.06, 0.94, W(50), W(36), { bow: W(3) }), PL({ fill: col })), Kp, A, W(54), W(40), 0.06, 0.94, col);
-    { const st = v => { const q = lp(Kp, A, v, 0); return [add(q, [-W(23), -W(1)]), add(q, [0, W(4)]), add(q, [W(22), -W(1)])]; }; for (const v of [0.22, 0.78]) { f.line(st(v), W(5) + 3, INK); f.line(st(v), W(5), '#4a3a2a'); f.line(st(v).map(p => add(p, [0, -W(1.2)])), W(1), '#8c7250', { op: 0.7 }); } }
-    X.verd(f, lerp(Kp, A, 0.55), W(14), W(30), 7);
-    X.barnacles(f, lerp(Kp, A, 0.72), W(14), W(16), 7, W(5));
-    f.scratches(lerp(Kp, A, 0.35), W(12), 4);
-    G.poleyn(f, Kp, side > 0 ? 0.12 : -0.28, W(31), col, colD);
-    X.coral(f, add(Kp, [W(6), -W(6)]), side > 0 ? -0.5 : -2.4, W(30), W(8));
+    const kF = frame(Kn, Math.atan2(A[1] - Kn[1], A[0] - Kn[0]) - Math.PI / 2, 1);
+    // greave, shut round the leg and shaped to it
+    const gv = [G(0.08, -40), G(0.18, -56), G(0.32, -63), G(0.46, -54), G(0.64, -36), G(0.82, -25), G(0.97, -32), G(1.02, -34), G(1.03, 30), G(0.95, 25), G(0.8, 23), G(0.6, 30), G(0.4, 38), G(0.2, 44), G(0.08, 44)];
+    plate(gv, { fill, maxShade: 11 }, () => { dark([G(0, -80), G(0.02, -14), G(0.3, -20), G(0.6, -12), G(1.05, -10), G(1.05, -80)], 0.5); lit([G(0.12, 14), G(0.4, 16), G(0.7, 12), G(0.96, 12), G(0.94, 22), G(0.6, 27), G(0.3, 34), G(0.12, 34)], 0.42); flute([G(0.1, 6), G(0.5, 6), G(1, 4)], 6); f.stroke([G(0.14, -28), G(0.4, -32), G(0.7, -20), G(0.98, -18)], 3, SD, { op: 0.75 }); spec([G(0.18, 36), G(0.4, 32), G(0.6, 26)], 4.4); rust([[...G(0.3, -24), 46], [...G(0.72, -16), 40, 5], [...G(0.5, 20), 36, 5]]); green([[...G(0.9, 0), 11], [...G(0.62, -26), 9]]); });
+    for (const t of [0.24, 0.62, 0.86]) { const q = G(t, -23); f.part([[-7, -9], [7, -9], [7, 9], [-7, 9]].map(z => add(q, z)), PL({ fill: '#7c8984', inkW: 1.5, inkHeavy: 2.6, maxShade: 3, cast: false, k: 0.4 })); f.line([add(q, [-6, 0]), add(q, [6, 0])], 1.6, SD); }
+    roll([G(1.0, -34), G(1.035, -6), G(1.03, 14), G(1.0, 30)], 7, near);
+    plate(kF([[-40, 26], [0, 42], [44, 30], [47, 58], [22, 78], [-16, 76], [-40, 58]]), { fill: mix(fill, '#000', 0.12), maxShade: 6 }, () => { dark(kF([[-44, 40], [0, 54], [48, 46], [48, 90], [-44, 90]]), 0.4); }); plate(kF([[-38, -58], [2, -74], [46, -60], [47, -30], [0, -22], [-40, -30]]), { fill: mix(fill, '#000', 0.08), maxShade: 6 }, () => dark(kF([[-44, -44], [0, -40], [48, -44], [48, -20], [-44, -20]]), 0.4));
+    plate(kF([[-44, -34], [-10, -48], [30, -48], [54, -26], [62, 2], [52, 32], [22, 52], [-14, 50], [-44, 34], [-50, 0]]), { fill: mix(fill, '#fff', 0.06), maxShade: 10 }, () => { dark(kF([[-56, -40], [-14, -36], [0, 4], [30, 30], [20, 60], [-56, 56]]), 0.42); lit(kF([[6, -40], [32, -38], [50, -16], [52, 6], [26, 0], [4, -8]]), 0.46); flute(kF([[-6, -46], [14, 0], [2, 50]]), 7); f.stroke(kF([[-46, 2], [14, 2], [60, 4]]), 4, SD, { op: 0.55 }); spec(kF([[28, -34], [46, -14], [50, 2]]), 5); rust([[...kF([[-24, 8]])[0], 34]]); }); 
+    if (near) shell(kF([[-26, 0]])[0], 66, Math.PI - 0.12);
+    // sabaton: a pointed shoe of lames that slide over the instep
     f.bone(ft);
-    B.boot(f, A, 1, W(56), mix(col, '#2a3a36', 0.25), { tex: 'mottle110', shaft: 0.2, style: 'sabaton', toe: 1.2 });
-    X.barnacles(f, add(A, [W(14), W(30)]), W(14), W(6), 5, W(4));
-    X.kelp(f, add(A, [-W(10), -W(4)]), W(30), W(5), W(6));
+    { const X = (x, y) => [A[0] + x, A[1] + y], p = [X(-34, -16), X(-4, -24), X(30, -18), X(38, 6), X(54, 28), X(86, 46), X(126, 62), X(166, 76), X(196, 90), X(180, 98), X(60, 98), X(-44, 98), X(-60, 86), X(-62, 64), X(-48, 36), X(-36, 12)].map((q, i) => i === 9 ? [...q, 1] : q);
+      plate(p, { fill, maxShade: 12 }, () => { dark([X(-70, 40), X(-10, 52), X(60, 74), X(130, 88), X(200, 92), X(200, 110), X(-70, 110)], 0.5); lit([X(24, -4), X(46, 18), X(84, 46), X(130, 66), X(120, 72), X(70, 56), X(30, 28)], 0.44);
+        for (const [x0, y0, x1, y1] of [[40, 10, 6, 98], [58, 30, 36, 98], [82, 44, 64, 98], [107, 54, 93, 98], [132, 60, 124, 98]]) { const m = [X(x0, y0), X((x0 + x1) / 2 + 15, (y0 + y1) / 2 - 6), X(x1, y1)]; f.stroke(m, 5, SD, { op: 0.85 }); f.stroke(m.map(q => add(q, [4.4, -0.6])), 3.4, SL, { op: 0.6 }); }
+        for (const y of [2, 22]) { const m = [X(-44 - y * 0.2, y + 2), X(-6, y + 14), X(38 + y * 0.4, y)]; f.stroke(m, 5, SD, { op: 0.85 }); f.stroke(m.map(q => add(q, [0, 4.4])), 3.2, SL, { op: 0.55 }); }
+        spec([X(150, 72), X(172, 81), X(190, 90)], 4); f.line([X(-54, 88), X(60, 89), X(180, 93)], 2.4, '#0d1113', { op: 0.8 }); rust([[...X(-30, 20), 40], [...X(70, 50), 30, 5], [...X(118, 66), 20, 5]]); green([[...X(-34, 60), 12]]); }); for (const [x, y] of [[30, 52], [52, 62], [76, 70], [102, 78]]) riv(X(x, y), 3.6); strap([X(-54, 52), X(-24, 64), X(4, 58)], 10, 0.6); }
   };
-  leg(HF, KF, AF, 0, steelD, mix(steelD, '#000', 0.2), 1);
-  leg(HN, KN, AN, 0, steel, steelD, -1);
+  leg(HF, KF, AF, '_f', false); leg(HN, KN, AN, '_n', true);
+  // the near greave has burst: swollen grey calf in the split, coral rooted there
+  f.bone('shin_n');
+  { const g = (t, u) => lp(KN, AN, t, -u), sp = [g(0.24, 4), g(0.3, 14), g(0.36, 11), g(0.42, 24), g(0.49, 19), g(0.55, 25), g(0.62, 14), g(0.7, 10), g(0.76, 2), g(0.68, -4), g(0.62, -2), g(0.55, -12), g(0.48, -8), g(0.41, -15), g(0.35, -7), g(0.29, -5)];
+    f.flat(sp.map(q => add([q[0], q[1]], [-4, 5])), '#0d1113', { op: 0.6 }); const d = f.part(sp, SK({ fill: '#8d8b88', maxShade: 7, inkHeavy: 4.4 })); clip(f, d, () => { cel(f, [g(0.2, -20), g(0.3, 2), g(0.5, 0), g(0.7, 2), g(0.8, -20)], FLESH.dd, 0.6, 0.5); cel(f, [g(0.34, 6), g(0.44, 16), g(0.56, 14), g(0.62, 8), g(0.5, 6)], '#c9c8bb', 0.45, 0); vein(f, g(0.32, 6), 1.8, 90, undefined, 2.4); livid(f, [g(0.56, 24), g(0.64, 12), g(0.76, 4), g(0.6, -6)], '#5d4a60', 0.32); crease(f, [g(0.4, -12), g(0.43, 4), g(0.41, 20)], 3, 0.5); crease(f, [g(0.56, -10), g(0.59, 4), g(0.56, 20)], 3, 0.5); });
+    for (const k of [[g(0.24, 4), g(0.3, 14), g(0.36, 11), g(0.42, 24), g(0.49, 19), g(0.55, 25)], [g(0.62, 14), g(0.7, 10), g(0.76, 2)]]) f.line(k.map(q => add(q, [3, -1])), 2.6, SL, { straight: true, op: 0.8 }); rust([[...g(0.77, 1), 34, 7], [...g(0.5, -14), 40, 6]]); }
+  barnacles(f, [[...lp(KN, AN, 0.72, 16), 10], [...lp(KN, AN, 0.76, 8), 9], [...lp(KN, AN, 0.8, 16), 9], [...lp(KN, AN, 0.69, 22), 7], [...lp(KN, AN, 0.83, 6), 7]]);
+  f.bone('foot_n'); barnacles(f, [[372, 1328, 11], [388, 1336, 9], [366, 1344, 9], [382, 1350, 8]]); f.bone('foot_f'); weed(f, [630, 1276], 72, 18, 6, { twist: 0.5 }); mussel(f, [706, 1322], 0.5, 1.6); mussel(f, [718, 1332], 0.2, 1.3);
 
-  // ---- torso: drowned flesh and mail under the plate (drawn whole, so the rig never shows a gap), then the plate
-  const iHole = f.out.length;
-  f.bone('torso');
-  f.part(S.shape([[-0.06, 0.36, 0.34], [0.05, 0.94, 0.66], [0.18, 1.06, 0.94], [0.4, 0.94, 0.98], [0.62, 0.74, 0.84], [0.85, 0.66, 0.7], [1.02, 0.72, 0.66], [1.1, 0.6, 0.5]]), FL());
-  f.part(S.shape([[0.05, 0.96, 0.68], [0.18, 1.08, 0.94], [0.4, 0.96, 0.98], [0.62, 0.76, 0.84], [0.8, 0.7, 0.74]]), { fill: mail, tex: 'mail110', texOp: 0.8 });
+  // ================================================================ mail skirt, tabard, faulds, tassets
   f.bone('pelvis');
-  const sk = [S.at(-0.74, 0.8), S.at(0.76, 0.8), add(S.at(0.8, 1.0), [W(8), W(18)]), Z([380, 548]), [...Z([360, 568]), 1], Z([330, 552]), [...Z([300, 574]), 1], Z([270, 554]), [...Z([240, 572]), 1], Z([218, 548]), add(S.at(-0.8, 1.0), [-W(6), W(16)])];
-  f.part(sk, { fill: mail, tex: 'mail110', texOp: 0.85 });
-  X.verd(f, Z([300, 556]), W(60), W(10), 8);
-  // ---- tabard: blue-black, rotted to strips, drowned-gold trim
+  mail([[466, 640], [560, 660], [690, 640], [716, 740], [722, 836], [712, 884], [688, 912, 1], [664, 890], [638, 926, 1], [610, 902], [580, 934, 1], [550, 906], [518, 936, 1], [488, 904], [462, 916, 1], [436, 880], [430, 800], [444, 710]], () => { cel(f, [[420, 700], [490, 720], [480, 840], [500, 940], [420, 940]], '#0e1316', 0.55, 0.5); cel(f, [[430, 760], [560, 790], [720, 760], [720, 800], [560, 830], [430, 800]], '#0e1316', 0.45, 0.4); for (const p of [[[520, 780], [512, 850], [518, 930]], [[612, 780], [608, 850], [612, 900]], [[668, 770], [672, 840], [664, 890]]]) { f.stroke(p, 20, '#0e1316', { op: 0.5 }); f.stroke(p.map(q => add(q, [17, 0])), 13, '#a9b8b0', { op: 0.28 }); } rust([[560, 860, 50, 12], [690, 850, 44, 10], [476, 850, 40, 10]]); });
   f.bone('tabard');
-  const tb = [S.at(0.08, 0.84), S.at(0.56, 0.83), Z([360, 560]), Z([364, 600]), [...Z([358, 652]), 1], Z([348, 626]), [...Z([340, 664]), 1], Z([330, 618]), [...Z([318, 656]), 1], Z([312, 604]), Z([308, 556])];
-  f.part(tb, { fill: tab, tex: 'weave110', texOp: 0.5, shadow: '#07090e' });
-  f.line([S.at(0.12, 0.9), Z([312, 560]), Z([314, 604])], W(2.2), PAL.gold, { op: 0.75 });
-  f.line([S.at(0.52, 0.9), Z([358, 560]), Z([360, 598])], W(2.2), PAL.gold, { op: 0.75 });
-  f.stroke([Z([340, 520]), Z([346, 570]), Z([342, 612])], W(2), '#07090e'); f.stroke([Z([320, 530]), Z([324, 580])], W(1.6), '#07090e');
-  for (const [x, y, l] of [[326, 588, 13], [350, 610, 9]]) { const c = Z([x, y]); f.flat([add(c, [-W(1), -W(l)]), add(c, [W(3), -W(l * 0.3)]), add(c, [W(2), W(l * 0.5)]), add(c, [0, W(l)]), add(c, [-W(2.6), W(l * 0.3)]), add(c, [-W(2), -W(l * 0.4)])], '#05070a', { stroke: '#05070a', sw: 1.6 }); for (let i = 0; i < 4; i++) f.line([add(c, [-W(2.4), W(l * (i / 3 - 0.5))]), add(c, [W(2.2), W(l * (i / 3 - 0.42))])], 1.1, '#5a6a8a', { op: 0.6 }); } // worm-eaten rents, a few threads across them
+  { const T0 = [[548, 690], [600, 700], [648, 690], [656, 780], [664, 880], [668, 980], [662, 1066, 1], [648, 1010], [638, 1088, 1], [624, 1020], [606, 1104, 1], [594, 1030], [578, 1070, 1], [566, 980], [560, 880], [552, 780]], d = f.part(T0, CP({ fill: '#1f2940', light: '#6c80ac' })); clip(f, d, () => { cel(f, [[540, 690], [574, 700], [576, 860], [590, 1100], [540, 1100]], '#05070d', 0.5, 0.5); C([[576, 700], [580, 840], [578, 1040]], 18, { open: 1 }); C([[606, 720], [612, 880], [606, 1080]], 22, { open: 1 }); C([[636, 700], [644, 860], [640, 1060]], 18, { open: 1 }); for (const u of [9, 95]) f.line([[548 + u, 700], [552 + u, 860], [562 + u, 1010]], 4, '#a08848', { dash: '10 3', op: 0.8 });
+      const c = [612, 880], A = k => [[-24, 34], [-24, -8], [-15, -28], [0, -38], [15, -28], [24, -8], [24, 34]].map(q => add(c, mul(q, k))); f.line(A(1), 7, '#0c101a'); f.line(A(1), 3.8, '#b0954f', { dash: '8 2' }); f.line([[612, 850], [612, 912]], 2.2, '#b0954f', { dash: '6 3', op: 0.8 }); f.line([[582, 916], [642, 914]], 3.8, '#b0954f', { dash: '8 2' }); f.flat([[540, 980], [600, 1000], [670, 970], [670, 1110], [540, 1110]], '#2e4a40', { op: 0.4 }); f.flat([[628, 940], [640, 956], [634, 984], [624, 966]], '#05070d', { stroke: '#05070d', sw: 2 }); }); weed(f, [566, 960], 120, 22, -8, { twist: 0.5 }); }
+  f.bone('pelvis');
+  { const L = [[492, 598], [470, 660], [452, 738]], Rr = [[660, 598], [684, 660], [708, 732]], B = barrel(L, Rr, () => 15), us = [-1, -0.72, -0.44, -0.16, 0.12, 0.4, 0.66, 0.86, 1], cu = u => 7 * Math.exp(-(((u - 0.3) / 0.16) ** 2));
+    for (let i = 3; i >= 0; i--) { const v0 = i * 0.24 - 0.02, v1 = v0 + 0.3, p = [...us.map(u => B(u, v0)), ...us.slice().reverse().map(u => add(B(u, v1), [0, cu(u)]))]; plate(p, { fill: i % 2 ? '#5b6763' : S, maxShade: 6 }, () => { dark([B(-1.1, v0), B(-0.5, v0), B(-0.55, v1 + 0.1), B(-1.1, v1 + 0.1)], 0.5); lit([B(0.36, v0 + 0.05), B(0.8, v0 + 0.05), B(0.84, v1), B(0.4, v1 + 0.02)], 0.4); f.stroke(us.map(u => add(B(u, v0 + 0.06), [0, 2])), 9, '#0d1214', { op: 0.55 }); flute([B(0.3, v0), B(0.3, v1 + 0.06)], 6); rust([[...B(-0.3, v0 + 0.12), 20, 6], [...B(0.6, v0 + 0.1), 18, 5]]); }); f.line(us.map(u => add(B(u, v1), [1, cu(u) - 4])), 2, SL, { op: 0.6 }); riv(B(-0.62, v0 + 0.18), 4); riv(B(0.82, v0 + 0.17), 4); }
+    // tassets: the near one sits as it should; the far one has lost a strap and swings
+    strap([[498, 724], [500, 752]], 13, 0.5); strap([[556, 736], [556, 762]], 13, 0.5);
+    plate([[474, 746], [520, 756], [574, 758], [582, 820], [574, 878], [540, 926], [500, 904], [470, 856], [462, 800]], { maxShade: 12 }, () => { dark([[456, 740], [500, 752], [496, 830], [530, 930], [456, 930]], 0.5); lit([[540, 766], [570, 768], [574, 830], [560, 876], [548, 830]], 0.42); flute([[524, 756], [530, 840], [538, 922]], 7); flute([[496, 754], [500, 830], [512, 900]], 5, 0.7); flute([[552, 760], [560, 830], [558, 890]], 5, 0.7); rust([[510, 790, 60], [560, 860, 30, 5]]); green([[486, 850, 11]]); }); roll([[466, 806], [472, 858], [502, 906], [540, 926], [574, 878], [582, 822]], 7, 1); riv([500, 768]); riv([556, 772]);
+    strap([[690, 718], [696, 750]], 13, 0.5); f.line([[640, 726], [642, 744], [638, 756]], 9, INK); f.line([[640, 726], [642, 744], [638, 756]], 5, '#49382a');
+    { const F = frame([696, 756], -0.26, 1); plate(F([[-62, 0], [-20, 2], [14, -4], [22, 50], [14, 98], [-14, 130], [-48, 108], [-66, 60]]), { maxShade: 10 }, () => { dark(F([[-70, 0], [-36, 4], [-34, 60], [-10, 134], [-70, 130]]), 0.5); lit(F([[-10, 4], [12, 2], [16, 50], [6, 94], [-4, 50]]), 0.42); flute(F([[-24, 2], [-20, 64], [-14, 128]]), 6); rust([[...F([[-40, 30]])[0], 44]]); }); roll(F([[-66, 58], [-48, 108], [-14, 130], [14, 98], [22, 50]]), 7, 1); riv(F([[0, 12]])[0]); riv(F([[-50, 12]])[0]); }
+    // sword belt, slung low, going behind him at both sides
+    const bl = curve([[446, 676], [500, 712], [570, 730], [640, 722], [704, 690]], 7); clip(f, [[462, 560], [688, 560], [690, 660], [712, 744], [448, 752], [466, 664]].map(p => [...p, 1]), () => { f.line(bl, 27, INK); f.line(bl, 22, '#4a392a'); f.line(bl.map(p => add(p, [0, -7])), 3, '#9a7b5a', { op: 0.75 }); f.line(bl.map(p => add(p, [0, 7.4])), 5, '#150e09', { op: 0.6 }); for (let i = 3; i < bl.length - 2; i += 4) f.flat(ell(bl[i], 2.6, 2.6, 0, 7), '#120c08'); });
+    f.part([[598, 708], [630, 704], [634, 744], [602, 748]], GD({ k: 0.4, inkHeavy: 3.8 })); f.flat([[606, 716], [624, 714], [627, 736], [609, 738]], '#33271a'); f.line([[600, 728], [630, 724]], 4, '#d2b972'); mussel(f, [566, 744], 0.6, 1.8); mussel(f, [578, 750], 1.2, 1.5); mussel(f, [590, 748], -0.3, 1.3); }
 
-    X.verd(f, Z([334, 600]), W(26), W(30), 6, '#3a5a50');
-  X.kelp(f, Z([352, 560]), W(80), W(6), W(4));
-
+  // ================================================================ breast and back
   f.bone('torso');
-  // backplate edge and the globose breastplate, its lower plackart riveted over it
-  f.part(S.shape([[0.08, 0.9, 0.0], [0.3, 0.98, 0.0], [0.6, 0.78, 0.0], [0.8, 0.7, 0.0]]), PL({ fill: steelD }));
-  const bp = S.shape([[0.1, 0.78, 0.72], [0.3, 0.9, 1.02], [0.5, 0.8, 0.98], [0.7, 0.66, 0.8]]);
-  D.clip(f, f.part(bp, PL({ shade: 0.4, k: 0.75, maxShade: 26 })), () => { // it turns: the far breast lit, the near side falling away, light caught along the medial ridge
-    D.cel(f, [S.at(-0.9, 0.08), S.at(-0.36, 0.12), S.at(-0.44, 0.34), S.at(-0.3, 0.56), S.at(-0.36, 0.74), S.at(-1.0, 0.74)], '#23282e', 0.42, 0.55); D.cel(f, [S.at(0.1, 0.13), S.at(0.6, 0.14), S.at(0.86, 0.26), S.at(0.9, 0.42), S.at(0.7, 0.4), S.at(0.6, 0.2), S.at(0.2, 0.2)], '#dfe6e0', 0.36, 0); D.cel(f, [S.at(-0.34, 0.16), S.at(-0.04, 0.15), S.at(-0.12, 0.28), S.at(-0.34, 0.3)], '#dfe6e0', 0.24, 0);
-    for (const [u, v, l] of [[-0.62, 0.18, 0.2], [0.72, 0.3, 0.14], [-0.5, 0.36, 0.16]]) f.stroke([S.at(u, v), S.at(u + 0.02, v + l * 0.5), S.at(u - 0.01, v + l)], W(3), '#6e4a34', { op: 0.42 }); });
-  f.part(S.shape([[0.52, 0.74, 0.88], [0.62, 0.7, 0.82], [0.74, 0.64, 0.74], [0.8, 0.62, 0.7]]), PL({ fill: mix(steel, steelD, 0.4) }));
-  f.line([S.at(-0.2, 0.6), S.at(0.3, 0.6), S.at(0.8, 0.56)], 1.4, INK, { op: 0.6 });
-  for (const u of [-0.5, 0.0, 0.5]) f.rivet(S.at(u, 0.6), W(2.4));
-  f.line([S.at(0.62, 0.16), S.at(0.7, 0.3)], 1.6, INK, { op: 0.6 }); // medial ridge above the hole
-  f.line([S.at(0.0, 0.16), S.at(-0.4, 0.3)], 2, steelL, { op: 0.6 }); // worn-bright edge
-  f.flat(ell(S.at(-0.3, 0.44), W(14), W(9), -0.4), '#262c2e', { op: 0.5 }); // dent
-  f.scratches(S.at(-0.2, 0.34), W(26), 8);
-  X.pits(f, S.at(0.1, 0.4), W(60), W(50), 40);
-  for (let i = 0; i < 6; i++) f.rivet(S.at(-0.5 + i * 0.22, 0.1 + Math.abs(i - 2.5) * 0.01), W(2.2));
-  X.verd(f, S.at(0.1, 0.3), W(46), W(40), 16);
-  X.barnacles(f, S.at(-0.45, 0.22), W(16), W(14), 6, W(5));
-  // drowned-gold cathedral door emblem, half eaten by the hole
-  const em = S.at(-0.2, 0.5);
-  f.part([[...add(em, [-W(12), W(16)]), 1], add(em, [-W(12), -W(2)]), add(em, [-W(6), -W(11)]), add(em, [0, -W(14)]), add(em, [W(6), -W(11)]), add(em, [W(12), -W(2)]), [...add(em, [W(12), W(16)]), 1]], { fill: PAL.gold, shade: 0.35, inkW: 1.2, cast: false, tex: 'mottle110' });
-  f.flat([[...add(em, [-W(5), W(14)]), 1], add(em, [-W(5), W(1)]), add(em, [0, -W(6)]), add(em, [W(5), W(1)]), [...add(em, [W(5), W(14)]), 1]], '#14100c'); f.line([add(em, [-W(12), W(16)]), add(em, [W(12), W(16)])], W(1.6), PAL.goldL, { op: 0.7 });
-  X.verd(f, em, W(8), W(10), 3);
-  // faulds: three lames
-  for (let i = 0; i < 3; i++) {
-    const v0 = 0.72 + i * 0.07;
-    f.part([S.at(-0.68 - i * 0.04, v0), S.at(0.74 + i * 0.04, v0 - 0.01), S.at(0.77 + i * 0.04, v0 + 0.09), S.at(-0.71 - i * 0.04, v0 + 0.09)], PL({ fill: i % 2 ? steelD : steel, shade: 0.5, inkW: 1.4, sharp: true }));
-    f.rivet(S.at(0.6, v0 + 0.045), W(2.4)); f.rivet(S.at(-0.5, v0 + 0.045), W(2.4));
-    f.line([S.at(-0.6, v0 + 0.01), S.at(0.6, v0 + 0.005)], 1, steelL, { op: 0.45 });
-  }
-  X.verd(f, S.at(0.2, 0.8), W(50), W(10), 8);
-  // sword belt, rotted, a mussel cluster at the buckle, a rusted door key on a ring
-  { const bl = D.curve([S.at(-0.86, 0.91), S.at(-0.5, 0.95), S.at(0, 0.975), S.at(0.45, 0.96), S.at(0.88, 0.9)], 7), rg = [S.at(-0.72, 0.7), S.at(0.76, 0.7), S.at(0.8, 0.9), S.at(0.83, 1.1), S.at(-0.8, 1.1), S.at(-0.75, 0.9)].map(p => [...p, 1]); D.clip(f, rg, () => { f.line(bl, W(12) + 5, INK); f.line(bl, W(12), '#3a3226'); f.line(bl.map(p => add(p, [0, -W(4)])), W(1.6), '#8a7656', { op: 0.7 }); f.line(bl.map(p => add(p, [0, W(3.8)])), W(3), '#14100b', { op: 0.6 }); for (let i = 3; i < bl.length - 2; i += 5) f.line([add(bl[i], [-W(1), -W(5)]), add(bl[i], [W(1.6), W(5)])], 1.4, '#14100b', { op: 0.6 }); }); }
-  f.part([S.at(0.36, 0.92), S.at(0.54, 0.92), S.at(0.54, 1.0), S.at(0.36, 1.0)], { fill: PAL.rust, shade: 0.4, inkW: 1.2, sharp: true });
-  for (const [u, a] of [[0.3, 0.4], [0.6, -0.3], [0.5, 1.2]]) X.mussel(f, S.at(u, 1.0), a, k * 0.9);
-  const kr = S.at(-0.55, 1.02);
-  X.chainLinks(f, [kr, add(kr, [W(2), W(16)])], W(4), '#3e3430');
-  f.part([add(kr, [-W(3), W(18)]), add(kr, [W(3), W(18)]), add(kr, [W(3), W(50)]), add(kr, [W(9), W(50)]), add(kr, [W(9), W(56)]), add(kr, [-W(3), W(56)])], { fill: PAL.rust, inkW: 1.2, cast: false, sharp: true });
-  f.part(ell(add(kr, [0, W(16)]), W(6), W(6), 0, 10), { fill: PAL.rust, inkW: 1.2, cast: false });
-  // the hole: front opening (a clean rim cut through plate, mail and flesh), its inner wall, then see-through
-  const hc = S.at(0.3, 0.42), rx = W(28), ry = W(39), wob = [1, 0.94, 1.05, 0.97, 1.02, 1.06, 0.93, 1.0, 1.05, 0.95, 1.03, 0.96, 1.01, 0.95], mouth = k => wob.map((w, i) => { const a = i / wob.length * 6.2832 - 0.3; return add(hc, rot([Math.cos(a) * rx * w * k, Math.sin(a) * ry * w * k], 0.14)); });
-  // the plate bruised dark round it, and hairline cracks running out into the steel
-  D.blush(f, mouth(1.16), '#0d0812', 0.5, W(5));
-  for (const [a, l] of [[-2.5, 1.5], [-1.1, 1.42], [0.5, 1.36], [1.9, 1.46], [2.9, 1.3]]) { const p = k => add(hc, rot([Math.cos(a + (k - 1) * 0.3) * rx * k, Math.sin(a + (k - 1) * 0.3) * ry * k], 0.14)); f.line([p(1.0), p((1 + l) / 2), p(l)], W(1.7), '#120b16', { op: 0.85, straight: true }); f.line([p(1.0), p((1 + l) / 2)], W(0.8), '#8a5cc0', { op: 0.6, straight: true }); }
-  // the wall of it: plate, then mail, then grey flesh, cut through and seen edge-on, on the side away from the light
-  const mt = f.part(mouth(1), { fill: '#171b27', shadow: '#0a0c14', shade: 0.2, maxShade: 14, inkW: 0, cast: false, hatch: false }), shf = (k, dx, dy) => mouth(k).map(p => add(p, [dx, dy]));
-  D.clip(f, mt, () => { f.flat(mouth(1.1), '#5d6666'); f.flat(shf(1, W(2.6), -W(2.4)), '#2a2f36'); f.flat(shf(0.99, W(4.6), -W(4)), '#7d7c78'); f.flat(shf(0.98, W(4.6), -W(4)), '#5b5668', { op: 0.6 }); f.flat(shf(0.94, W(9), -W(5)), '#0c0d16');
-    for (let i = 0; i < 9; i++) { const q = lerp(mouth(1)[(4 + i) % 14], hc, 0.14); f.line([add(q, [-W(2), W(2)]), add(q, [W(3), -W(1)])], W(1), '#aeb6b4', { op: 0.5 }); } });
-  const holeIn = shf(0.8, W(9.5), -W(1.5));
-  f.line([...mouth(1), mouth(1)[0]], W(1.8), '#120b14'); f.line(mouth(1).slice(3, 8).map(p => add(p, [W(1.4), -W(1.4)])), W(1.1), '#c3cbc6', { op: 0.75 }); f.line(shf(0.95, W(8.4), -W(4.4)).slice(9, 12), W(1.2), '#8a5cc0', { op: 0.7 });
-  X.punch(f, iHole, f.out.length, holeIn);
-  // ---- the thing that lives in the hole: a pale sea-slater, clinging head up to the wall, its feelers out testing the water
+  mail([[500, 320], [600, 300], [690, 330], [712, 420], [700, 560], [660, 624], [494, 624], [462, 500], [470, 380]], () => cel(f, [[660, 320], [720, 340], [720, 620], [670, 620]], '#0e1316', 0.4, 0.4));
+  { plate([[660, 350], [688, 318], [726, 322], [752, 352], [754, 392], [724, 408], [684, 398]], { fill: '#56625e', maxShade: 9 }, () => { dark([[650, 370], [700, 376], [756, 376], [750, 420], [650, 420]], 0.45); lit([[694, 326], [726, 330], [742, 352], [706, 350]], 0.42); }); roll([[684, 398], [722, 410], [754, 392]], 6);   // the far shoulder, past the breast
+    const BP = [[510, 326], [548, 344], [600, 352], [648, 342], [676, 330], [698, 366], [714, 426], [712, 494], [694, 552], [664, 606], [662, 622], [580, 634], [492, 620], [482, 560], [464, 490], [464, 420], [482, 364]];
+    plate(BP, { maxShade: 22, inkHeavy: 5.6, k: 0.9 }, () => { dark([[450, 340], [500, 350], [506, 440], [500, 530], [520, 640], [450, 640]], 0.55); dark([[590, 560], [660, 560], [700, 500], [724, 520], [690, 640], [540, 640], [552, 596]], 0.32); lit([[548, 366], [580, 370], [572, 430], [548, 470], [530, 430]], 0.34); lit([[652, 366], [682, 356], [702, 420], [700, 480], [682, 500], [674, 430]], 0.5); spec([[676, 356], [700, 412], [702, 464]], 7);
+      for (const [a, b, c] of [[[560, 624], [540, 540], [498, 450]], [[576, 626], [562, 530], [528, 400]], [[614, 626], [652, 540], [690, 470]], [[604, 628], [622, 580], [640, 556]], [[632, 620], [674, 560], [704, 510]]]) flute([a, b, c], 7); rust([[520, 372, 70, 8], [690, 380, 56, 7], [500, 520, 60, 8], [640, 580, 40, 7]]); green([[536, 588, 14], [676, 590, 12], [500, 420, 13]]); });
+    // the lower breast riveted over it, its upper edge cut in a church's cusps
+    const PK = [[480, 560], [506, 552], [522, 530], [540, 540], [556, 516], [576, 552], [640, 554], [654, 524], [668, 540], [686, 520], [700, 536], [664, 606], [662, 624], [580, 636], [490, 622]]; plate(PK.map((q, i) => [2, 4, 7, 9].includes(i) ? [...q, 1] : q), { fill: '#71807a', maxShade: 10 }, () => { dark([[474, 540], [516, 552], [520, 640], [474, 640]], 0.5); lit([[650, 540], [690, 532], [666, 600], [640, 600]], 0.42); for (const p of [[[552, 632], [544, 590], [522, 540]], [[574, 634], [568, 590], [556, 526]], [[616, 632], [636, 590], [654, 534]], [[640, 628], [664, 584], [686, 530]]]) flute(p, 6); rust([[534, 562, 40, 6], [600, 570, 44, 6]]); }); for (const p of [[506, 566], [576, 566], [640, 568], [678, 552]]) riv(p, 4.6, 1);
+    roll([[510, 328], [548, 346], [600, 354], [648, 344], [674, 332]], 9, 1); roll([[492, 618], [580, 634], [662, 620]], 8); }
+
+  // ---- the hole
+  const hc = [600, 462], rx = 53, ry = 76, wob = [1, 0.93, 1.06, 0.96, 1.03, 1.08, 0.92, 1.0, 1.06, 0.94, 1.04, 0.95, 1.02, 0.94], mouth = k => wob.map((w, i) => { const a = i / wob.length * 6.2832 - 0.3; return add(hc, rot([Math.cos(a) * rx * w * k, Math.sin(a) * ry * w * k], 0.16)); }), shf = (k, dx, dy) => mouth(k).map(p => add(p, [dx, dy]));
+  blush(f, mouth(1.17), '#0d0812', 0.55, 10);
+  for (const [a, l] of [[-2.5, 1.55], [-1.2, 1.4], [0.35, 1.4], [1.9, 1.4], [2.8, 1.42]]) { const p = k => add(hc, rot([Math.cos(a + (k - 1) * 0.35) * rx * k, Math.sin(a + (k - 1) * 0.35) * ry * k], 0.16)); f.line([p(1), p((1 + l) / 2), p(l)], 3.4, '#120b16', { straight: true, op: 0.9 }); f.line([p(1), p((1 + l) / 2)], 1.5, '#8a5cc0', { straight: true, op: 0.65 }); }
+  { const mt = f.part(mouth(1), { fill: '#171b27', shadow: '#0a0c14', shade: 0.2, inkW: 0, cast: false, hatch: false }); clip(f, mt, () => { f.flat(mouth(1.1), '#75837d'); f.flat(shf(1, 5, -4.6), '#22282c'); f.flat(shf(1, 5, -4.6), 'url(#mail110)', { op: 0.8 }); f.flat(shf(0.99, 10, -8), '#8f8c86'); f.flat(shf(0.97, 14, -9), '#56505c'); f.flat(shf(0.93, 20, -10), '#0c0b13');
+      for (let i = 0; i < 12; i++) { const q = lerp(mouth(1)[(4 + i) % 14], hc, 0.17); f.line([add(q, [-4, 4]), add(q, [6, -2])], 1.8, '#c3bcb0', { op: 0.5 }); } }); }
+  const holeIn = shf(0.79, 20, -3);
+  f.line([...mouth(1), mouth(1)[0]], 3.6, '#120b14'); f.line(mouth(1).slice(3, 8).map(p => add(p, [2.8, -2.8])), 2.2, '#dbe6de', { op: 0.8 }); f.line(shf(0.94, 18, -9).slice(9, 12), 2.4, '#8a5cc0', { op: 0.7 });
+  { // cut through everything behind it, one mask to a bone's run of parts (a mask on every part takes the renderer minutes)
+    const id = f.id('hole'); f.defs.push(`<mask id="${id}" maskUnits="userSpaceOnUse" x="250" y="150" width="620" height="1100"><rect x="250" y="150" width="620" height="1100" fill="#fff"/><path d="${E.smooth(holeIn)}" fill="#000"/></mask>`);
+    f.marks.forEach((m, k) => { if (!['torso', 'skirt_back', 'upperarm_f'].includes(m.bone)) return; const from = Math.max(i0, m.i), to = k + 1 < f.marks.length ? f.marks[k + 1].i : f.out.length; if (to <= from) return; const g = f.out.slice(from, to).join('\n'); for (let i = from; i < to; i++) f.out[i] = ''; f.out[from] = `<g mask="url(#${id})">${g}</g>`; }); }
+  // ---- what lives in it
   f.bone('feelers');
-  f.joint('feelers', add(hc, [rx * 0.55, -ry * 0.5]), 'torso');
-  { const c = [[W(13), -W(24)], [W(16), -W(14)], [W(16), -W(3)], [W(14), W(8)], [W(10), W(18)], [W(4), W(26)]].map(p => add(hc, p)), cv = D.curve(c, 4), n = 9, PLT = (o = {}) => Object.assign({ fill: '#d2c9b6', shadow: '#5c5966', light: '#f6f0e0', shade: 0.4, maxShade: W(2.4), inkW: 1.4, inkHeavy: 2.4, cast: false, hatch: false }, o);
-    const at = t => { const i = Math.min(cv.length - 2, Math.floor(t * (cv.length - 1))), u = t * (cv.length - 1) - i, d = norm(sub(cv[i + 1], cv[i])); return [lerp(cv[i], cv[i + 1], u), d, [-d[1], d[0]]]; };
-    for (let i = 0; i < 7; i++) for (const s of [-1, 1]) { const [p, d, m] = at(0.12 + i * 0.12), q = add(p, mul(m, s * W(7))), k = add(add(q, mul(m, s * W(7))), mul(d, W(i * 0.8 - 3))), e = add(add(k, mul(m, s * W(1.5))), mul(d, W(6))); f.line([q, k, e], W(2) + 1.8, INK); f.line([q, k, e], W(1.5), '#cfc5b0'); }
-    for (let i = n - 1; i >= 0; i--) { const [p, d, m] = at(i / n), w = W(9.4 - Math.abs(i - 3) * 0.75), l = W(7.4), Q = (a, b) => add(add(p, mul(m, a * w)), mul(d, b * l)); f.part([Q(-0.8, -0.5), Q(0, -0.75), Q(0.8, -0.5), Q(1.1, 0.35), Q(0.96, 0.8), Q(0.4, 0.5), Q(0, 0.45), Q(-0.4, 0.5), Q(-0.96, 0.8), Q(-1.1, 0.35)], PLT({ fill: mix('#d8cfbc', '#575468', i * 0.07) })); f.stroke([Q(-0.5, -0.3), Q(0, -0.5), Q(0.5, -0.3)], W(1), '#fbf6e8', { op: 0.6 }); }
-    const [h0, hd0, hm] = at(0), hp = (a, b) => add(add(h0, mul(hm, W(a))), mul(hd0, -W(b))); f.part([hp(-7, -2), hp(-6.4, 4), hp(-3, 8), hp(3, 8), hp(6.4, 4), hp(7, -2), hp(0, -4)], PLT()); for (const s of [-1, 1]) { f.flat([hp(s * 3.4, 5.6), hp(s * 6, 4.4), hp(s * 6.2, 1.6), hp(s * 4.4, 2.4)], '#14121a'); }
-    for (const [s, a1, a2, l] of [[1, -0.7, -1.5, 1.1], [-1, -2.2, -2.8, 1], [1, -0.2, 0.5, 0.62], [-1, -2.7, -3.5, 0.6]]) { const p0 = hp(s * 3, 7), p1 = add(p0, rot([W(24) * l, 0], a1)), p2 = add(p1, rot([W(30) * l, 0], a2)), p3 = add(p2, rot([W(24) * l, 0], a2 + s * 0.5)), q = D.curve([p0, p1, p2, p3], 6); f.stroke(q, W(3) + 1.6, INK, { taper: 'start' }); f.stroke(q, W(1.9), '#e8dfcc', { taper: 'start' }); for (let i = 2; i < q.length - 3; i += 2) f.flat(ell(q[i], W(0.7), W(0.7), 0, 5), '#8d8478'); } }
+  { const cv = curve([[27, -50], [33, -30], [34, -6], [30, 17], [21, 38], [8, 54]].map(p => add(hc, p)), 4), n = 9, W = 2, PLT = (o = {}) => Object.assign({ fill: '#d2c9b6', shadow: '#5c5966', light: '#f6f0e0', shade: 0.4, maxShade: 5, inkW: 1.5, inkHeavy: 2.8, cast: false, hatch: false }, o), at = t => { const i = Math.min(cv.length - 2, Math.floor(t * (cv.length - 1))), u = t * (cv.length - 1) - i, d = norm(sub(cv[i + 1], cv[i])); return [lerp(cv[i], cv[i + 1], u), d, [-d[1], d[0]]]; };
+    for (let i = 0; i < 7; i++) for (const s of [-1, 1]) { const [p, d, m] = at(0.12 + i * 0.12), q = add(p, mul(m, s * 14)), k = add(add(q, mul(m, s * 14)), mul(d, i * 1.6 - 6)), e = add(add(k, mul(m, s * 3)), mul(d, 12)); f.line([q, k, e], 5.6, INK); f.line([q, k, e], 3, '#cfc5b0'); }
+    for (let i = n - 1; i >= 0; i--) { const [p, d, m] = at(i / n), w = 19 - Math.abs(i - 3) * 1.5, l = 15, Q = (a, b) => add(add(p, mul(m, a * w)), mul(d, b * l)); f.part([Q(-0.8, -0.5), Q(0, -0.75), Q(0.8, -0.5), Q(1.1, 0.35), Q(0.96, 0.8), Q(0.4, 0.5), Q(0, 0.45), Q(-0.4, 0.5), Q(-0.96, 0.8), Q(-1.1, 0.35)], PLT({ fill: mix('#dcd3c0', '#575468', i * 0.07) })); f.stroke([Q(-0.5, -0.3), Q(0, -0.5), Q(0.5, -0.3)], 2.2, '#fbf6e8', { op: 0.6 }); }
+    const [h0, hd, hm] = at(0), hp = (a, b) => add(add(h0, mul(hm, a * W)), mul(hd, -b * W)); f.part([hp(-7, -2), hp(-6.4, 4), hp(-3, 8), hp(3, 8), hp(6.4, 4), hp(7, -2), hp(0, -4)], PLT()); for (const s of [-1, 1]) f.flat([hp(s * 3.4, 5.6), hp(s * 6, 4.4), hp(s * 6.2, 1.6), hp(s * 4.4, 2.4)], '#14121a');
+    for (const [s, a1, a2, l] of [[1, -0.7, -1.5, 1.05], [-1, -2.2, -2.8, 1], [1, -0.2, 0.5, 0.62], [-1, -2.7, -3.5, 0.6]]) { const p0 = hp(s * 3, 7), p1 = add(p0, rot([48 * l, 0], a1)), p2 = add(p1, rot([58 * l, 0], a2)), p3 = add(p2, rot([46 * l, 0], a2 + s * 0.5)), q = curve([p0, p1, p2, p3], 6); f.stroke(q, 7.6, INK, { taper: 'start' }); f.stroke(q, 3.8, '#e8dfcc', { taper: 'start' }); for (let i = 2; i < q.length - 3; i += 2) f.flat(ell(q[i], 1.3, 1.3, 0, 5), '#8d8478'); } }
 
-  // ---- head: bevor over the chin, a closed sallet with the visor rusted shut, water running from the sights
+  // ================================================================ the head
   f.bone('head');
-  const hF = frame(HC, hAng, W(114));
-  // swollen grey flesh bulging between the bevor and the breastplate
-  f.part(hF([[-0.42, 0.42], [-0.1, 0.52], [0.3, 0.58], [0.36, 0.72], [-0.1, 0.74], [-0.44, 0.62]]), FL());
-  X.livid(f, hF([[-0.05, 0.62]])[0], W(16), W(5), 4);
-  f.part(hF([[0.48, 0.06], [0.52, 0.3], [0.4, 0.56], [0.08, 0.66], [-0.22, 0.58], [-0.34, 0.32], [-0.12, 0.2], [0.2, 0.12]]), PL({ fill: steelD }));
-  for (let i = 0; i < 2; i++) f.line(hF([[-0.28 + i * 0.04, 0.42 + i * 0.1], [0.42 - i * 0.04, 0.44 + i * 0.1]]), 1.4, INK, { op: 0.55 });
-  f.rivet(hF([[-0.2, 0.36]])[0], W(2.4));
-  const sal = [[0.46, 0.12, 1], [0.52, -0.1], [0.42, -0.36], [0.18, -0.52], [-0.12, -0.55], [-0.38, -0.44], [-0.54, -0.18], [-0.62, 0.06], [-0.82, 0.26], [-0.98, 0.42, 1], [-0.66, 0.4], [-0.4, 0.3], [-0.12, 0.22], [0.2, 0.17]];
-  D.clip(f, f.part(hF(sal), PL({ shade: 0.4, maxShade: 26 })), () => { D.cel(f, hF([[-0.7, 0.0], [-0.44, -0.12], [-0.2, 0.0], [0.06, 0.06], [0.3, 0.04], [0.56, -0.02], [0.56, 0.3], [-1.1, 0.6]]), '#23282e', 0.4, 0.55); D.cel(f, hF([[-0.1, -0.5], [0.16, -0.48], [0.38, -0.3], [0.44, -0.18], [0.3, -0.2], [0.12, -0.34], [-0.12, -0.4]]), '#dfe6e0', 0.42, 0); D.cel(f, hF([[-0.46, -0.3], [-0.24, -0.46], [-0.2, -0.34], [-0.4, -0.12], [-0.52, -0.08]]), '#dfe6e0', 0.2, 0); D.cel(f, hF([[-0.5, 0.14], [-0.7, 0.24], [-0.94, 0.4], [-0.8, 0.28], [-0.62, 0.12]]), '#dfe6e0', 0.35, 0);
-    for (const [x, y, l] of [[-0.3, -0.24, 0.2], [-0.52, 0.0, 0.16], [0.06, -0.3, 0.14]]) f.stroke([...hF([[x, y]]), add(hF([[x, y]])[0], [W(1), W(l * 50)]), add(hF([[x, y]])[0], [0, W(l * 100)])], W(4), '#6e4a34', { op: 0.42 }); });
-  f.line(hF([[-0.1, -0.54], [0.2, -0.46], [0.4, -0.28]]), 2.2, INK, { op: 0.6 }); // comb ridge
-  f.line(hF([[-0.2, -0.5], [0.12, -0.46], [0.32, -0.32]]), 1.6, steelL, { op: 0.6 });
-  // visor: the upper face plate, its pivot rivet, the sight slit rusted half closed
-  f.line(hF([[0.5, -0.26], [0.24, -0.28], [0.02, -0.2], [0.0, 0.0], [0.04, 0.14]]), 1.8, INK, { op: 0.75 }); // visor seam
-  f.line(hF([[0.48, -0.23], [0.24, -0.25], [0.05, -0.18]]), 1.4, steelL, { op: 0.55 });
-  f.rivet(hF([[-0.04, -0.04]])[0], W(3.2), '#8a7a62');
-  f.flat(hF([[0.14, -0.12], [0.43, -0.124], [0.43, -0.092], [0.14, -0.085]]), '#050404'); // sight slit, kept inside the helm's outline
-  f.flat(hF([[0.3, -0.122], [0.36, -0.12], [0.355, -0.085], [0.29, -0.088]]), '#3e2a1e'); // rust bridging the slit shut
-  f.flat(hF([[0.27, -0.08], [0.4, -0.082], [0.37, -0.04], [0.3, -0.05]]), PAL.rust, { op: 0.5 });
-  f.flat(hF(ell([0.3, -0.38], 0.07, 0.04, 0.3, 10)), '#3e4a48', { op: 0.45 }); // dent
-  X.verd(f, hF([[-0.2, -0.2]])[0], W(40), W(26), 14);
-  X.pits(f, hF([[-0.1, -0.2]])[0], W(40), W(26), 24);
-  X.barnacles(f, hF([[-0.5, 0.16]])[0], W(16), W(10), 7, W(5));
-  X.barnacles(f, hF([[0.02, -0.36]])[0], W(10), W(4), 3, W(4));
-  f.scratches(hF([[0.2, -0.3]])[0], W(16), 5);
-  // water running from the sights, down the visor and the bevor, dripping off
-  for (const [x0, pts, wd] of [[0.2, [[0.205, 0.04], [0.21, 0.18], [0.2, 0.34], [0.18, 0.5]], 2.6], [0.42, [[0.43, 0.02], [0.455, 0.16], [0.46, 0.34], [0.44, 0.48]], 3.2]]) { const q = [hF([[x0, -0.09]])[0], ...hF(pts)], e = q[q.length - 1]; D.weep(f, [...q, add(e, [0, W(18)])], W(wd)); D.drop(f, add(e, [0, W(30)]), k * 1.2); D.drop(f, add(e, [W(1), W(52)]), k * 0.9); }
-  X.coral(f, hF([[-0.72, 0.36]])[0], 2.2, W(22), W(6));
+  { const hF = frame([586, 192], 0.05, 218), h = p => hF([p])[0];
+    mail(hF([[-0.4, 0.2], [-0.1, 0.3], [0.3, 0.4], [0.34, 0.66], [0.1, 0.78], [-0.2, 0.76], [-0.5, 0.62], [-0.52, 0.4]]), () => cel(f, hF([[-0.6, 0.3], [0, 0.42], [0.4, 0.5], [0.4, 0.6], [-0.6, 0.6]]), '#0e1316', 0.5, 0.4));
+    // the plume: kelp rooted in the socket at the back of the skull
+    for (const [l, w, s] of [[300, 40, -34], [370, 46, -14], [250, 34, 14]]) weed(f, h([-0.4 + s * 0.002, -0.38]), l, w, s - 10, { float: 1, twist: 0.4 + s * 0.003 });
+    // bevor: chin and throat in one plate, a second lame at the neck, running down to a point on the breast
+    plate(hF([[0.5, 0.06], [0.55, 0.22], [0.5, 0.4], [0.42, 0.52], [0.38, 0.62], [0.26, 0.78], [0.1, 0.72], [-0.1, 0.64], [-0.26, 0.52], [-0.33, 0.34], [-0.28, 0.14], [0, 0.08]]), { fill: '#5d6965', maxShade: 16 }, () => { dark(hF([[-0.4, 0.1], [-0.08, 0.2], [0.02, 0.42], [0.2, 0.56], [0.36, 0.6], [0.26, 0.85], [-0.4, 0.8]]), 0.5); lit(hF([[0.34, 0.2], [0.5, 0.2], [0.48, 0.38], [0.38, 0.48], [0.3, 0.36]]), 0.44); flute(hF([[0.36, 0.14], [0.4, 0.34], [0.3, 0.6], [0.26, 0.76]]), 6); f.stroke(curve(hF([[-0.3, 0.42], [0, 0.56], [0.24, 0.57], [0.46, 0.46]]), 5), 5, '#0d1113', { op: 0.8 }); f.stroke(curve(hF([[-0.29, 0.455], [0, 0.595], [0.24, 0.605], [0.44, 0.5]]), 5), 3.4, SL, { op: 0.6 });
+      for (let i = 0; i < 5; i++) { const x = 0.06 + i * 0.055; f.part(hF([[x, 0.27], [x + 0.012, 0.25], [x + 0.024, 0.27], [x + 0.026, 0.4 - i * 0.004], [x + 0.002, 0.4 - i * 0.004]]), { fill: '#0b0e10', shadow: '#0b0e10', inkW: 1.4, inkHeavy: 1.4, cast: false, hatch: false }); f.line(hF([[x + 0.03, 0.28], [x + 0.031, 0.395]]), 1.6, SL, { op: 0.6 }); } rust([[...h([0.18, 0.42]), 34, 8], [...h([-0.16, 0.36]), 30, 7]]); green([[...h([-0.1, 0.52]), 12]]); }); riv(h([-0.22, 0.3]), 5.4, 1); roll(hF([[0.42, 0.52], [0.37, 0.64], [0.26, 0.78], [0.1, 0.72], [-0.1, 0.64], [-0.24, 0.54]]), 7, 1);
+    // sallet: one bowl from the brow to the long tail, a keel over the top
+    plate(hF([[0.48, 0.08], [0.52, -0.1], [0.46, -0.3], [0.28, -0.48], [0.04, -0.57], [-0.2, -0.53], [-0.4, -0.38], [-0.51, -0.14], [-0.6, 0.08], [-0.78, 0.24], [-1.0, 0.36], [-0.78, 0.37], [-0.5, 0.3], [-0.2, 0.22], [0.14, 0.17]].map((q, i) => i === 10 ? [...q, 1] : q)), { maxShade: 26, inkHeavy: 6 }, () => { dark(hF([[-1.05, 0.4], [-0.7, 0.14], [-0.46, -0.06], [-0.3, -0.06], [-0.06, 0.06], [0.2, 0.08], [0.5, 0.0], [0.5, 0.3], [-1, 0.6]]), 0.5); lit(hF([[-0.06, -0.5], [0.16, -0.48], [0.36, -0.34], [0.44, -0.2], [0.26, -0.28], [0.04, -0.38], [-0.1, -0.4]]), 0.5); lit(hF([[-0.44, -0.24], [-0.3, -0.4], [-0.2, -0.36], [-0.32, -0.18], [-0.46, -0.04]]), 0.24); lit(hF([[-0.6, 0.16], [-0.8, 0.28], [-0.96, 0.355], [-0.76, 0.3], [-0.54, 0.2]]), 0.45);
+      flute(hF([[0.44, -0.3], [0.14, -0.49], [-0.18, -0.46], [-0.42, -0.22], [-0.56, 0.06], [-0.92, 0.34]]), 8); spec(hF([[0.08, -0.52], [0.26, -0.44], [0.4, -0.31]]), 7); rust([[...h([-0.3, -0.2]), 60, 9], [...h([-0.46, 0.02]), 46, 8], [...h([0.06, -0.4]), 40, 8]]); green([[...h([-0.2, 0.08]), 15], [...h([-0.62, 0.22]), 13], [...h([-0.12, -0.32]), 11]]); });
+    // visor, shut for good: a pointed face-plate on its pivot; the sight is the gap under its brow, bridged by rust
+    plate(hF([[0.5, -0.24], [0.56, -0.1], [0.54, 0.06], [0.46, 0.15], [0.28, 0.2], [0.06, 0.2], [-0.05, 0.12], [-0.13, -0.02], [-0.1, -0.13], [0.06, -0.24], [0.3, -0.29]]), { fill: '#74827c', maxShade: 14 }, () => { dark(hF([[-0.2, 0.0], [0.1, 0.04], [0.34, 0.06], [0.6, 0.0], [0.6, 0.3], [-0.2, 0.3]]), 0.46); lit(hF([[0.1, -0.22], [0.3, -0.26], [0.47, -0.21], [0.5, -0.15], [0.3, -0.17], [0.1, -0.15]]), 0.46); f.stroke(curve(hF([[0.06, 0.06], [0.3, 0.09], [0.54, 0.02]]), 4), 5, SD, { op: 0.6 }); f.stroke(curve(hF([[0.06, 0.04], [0.3, 0.068], [0.54, 0.0]]), 4), 3.4, SL, { op: 0.6 });
+      f.flat(hF([[0.1, -0.11], [0.3, -0.138], [0.555, -0.11], [0.555, -0.072], [0.3, -0.098], [0.1, -0.074]]), '#050607'); f.stroke(curve(hF([[0.09, -0.066], [0.3, -0.088], [0.55, -0.062]]), 4), 5, '#dbe6de', { op: 0.7 }); f.flat(hF([[0.27, -0.14], [0.35, -0.142], [0.36, -0.09], [0.33, -0.06], [0.28, -0.09]]), '#6d4028'); f.flat(hF([[0.42, -0.13], [0.45, -0.128], [0.45, -0.08], [0.43, -0.08]]), '#6d4028'); rust([[...h([0.31, -0.09]), 40, 10], [...h([0.12, -0.06]), 34, 6]]); }); riv(h([-0.055, -0.015]), 8, 1); roll(hF([[0.5, -0.24], [0.3, -0.29], [0.06, -0.24], [-0.1, -0.13]]), 6, 1);
+    f.part(hF([[-0.35, -0.44], [-0.44, -0.36], [-0.47, -0.42], [-0.4, -0.52]]), GD({ inkHeavy: 3.6 })); barnacles(f, [[...h([-0.5, 0.12]), 13], [...h([-0.58, 0.17]), 12], [...h([-0.44, 0.17]), 11], [...h([-0.52, 0.22]), 11], [...h([-0.4, 0.09]), 8], [...h([-0.65, 0.24]), 8], [...h([0.16, -0.42]), 9], [...h([0.1, -0.39]), 8], [...h([0.21, -0.38]), 7]]);
+    for (const [x, pts, w] of [[0.2, [[0.205, 0.06], [0.2, 0.2], [0.19, 0.4], [0.18, 0.6]], 5.6], [0.47, [[0.49, 0.06], [0.51, 0.2], [0.49, 0.36], [0.44, 0.5]], 6.6]]) { const q = [h([x, -0.09]), ...hF(pts)], e = q[q.length - 1]; weep(f, [...q, add(e, [0, 24])], w); drop(f, add(e, [0, 46]), 2.2); drop(f, add(e, [2, 84]), 1.7); } }
 
-  // ---- sword sheathed at the near hip, hilt up and forward, his near hand resting on it
+  // ================================================================ sword and near arm
   f.bone('sword');
-  const hd = [Math.cos(-1.22), Math.sin(-1.22)], gd = add(WN, mul(hd, -W(24))), pm = add(WN, mul(hd, W(24))), se = add(gd, mul(hd, -W(286)));
-  f.part(limb(gd, se, W(17), W(13), { steps: 8 }), { fill: '#2a2620', tex: 'mottle110', texOp: 0.6, shadow: '#0e0c0a' });
-  const fr = S.at(-0.6, 0.97), th = lerp(gd, se, 0.06);
-  f.part([add(fr, [-W(5), 0]), add(fr, [W(5), 0]), add(th, [W(6), 0]), add(th, [-W(6), 0])], { fill: '#2e2a22', tex: 'mottle110', inkW: 1.2, cast: false }); // frog strap: belt to scabbard
-  f.rivet(th, W(2.4), '#6a5a42');
-  f.part(limb(lerp(gd, se, 0.86), se, W(19), W(16), { steps: 4 }), PL({ fill: '#5a5a4a', inkW: 1.3 })); // chape
-  for (const t of [0.1, 0.4]) f.line([lp(gd, se, t, -W(10)), lp(gd, se, t + 0.02, W(10))], W(3), '#1a1612', { straight: true });
-  X.barnacles(f, lerp(gd, se, 0.65), W(8), W(20), 6, W(4.5));
-  X.kelp(f, lerp(gd, se, 0.3), W(50), W(4), W(4));
-  X.verd(f, se, W(8), W(10), 4);
-  f.part([add(gd, rot([-W(30), -W(4)], -1.22 + Math.PI / 2)), add(gd, rot([W(30), -W(4)], -1.22 + Math.PI / 2)), add(gd, rot([W(30), W(4)], -1.22 + Math.PI / 2)), add(gd, rot([-W(30), W(4)], -1.22 + Math.PI / 2))].map(q => [...q, 1]), PL({ fill: steelD, inkW: 1.3, cast: false })); // cross
-  f.part(limb(gd, pm, W(11), W(10), { steps: 4 }), { fill: '#2a2018', shade: 0.4, inkW: 1.1, cast: false });
-  f.part(ell(add(pm, mul(hd, W(6))), W(11), W(11), 0, 12), PL({ fill: mix(steel, steelD, 0.3), inkW: 1.2, cast: false })); // wheel pommel
-  f.flat(ell(add(pm, mul(hd, W(6))), W(4), W(4), 0, 8), '#2a2e2e');
-  // ---- near arm: elbow out behind, the gauntlet resting on the sword grip
-  f.bone('upperarm_n');
-  f.part(limb(SN, EN, W(46), W(38), { p: [[0.45, 0.15, 0.2]] }), FL());
-  keel(f, f.part(plate(SN, EN, 0.3, 0.9, W(48), W(40), { bow: W(3) }), PL()), SN, EN, W(52), W(44), 0.3, 0.9, steel);
-  X.verd(f, lerp(SN, EN, 0.6), W(14), W(18), 5);
+  const hd = [Math.cos(-1.22), Math.sin(-1.22)], gd = add(WN, mul(hd, -46)), pm = add(WN, mul(hd, 50)), se = add(gd, mul(hd, -500)), sA = Math.atan2(se[1] - gd[1], se[0] - gd[0]), ST = (t, u) => lp(gd, se, t, u);
+  strap([[438, 690], [446, 760], ST(0.07, 12)], 14, 0.4); strap([[470, 704], [474, 790], ST(0.2, -8)], 12);
+  { const d = f.part([ST(0, 21), ST(0.4, 18), ST(0.8, 15), ST(0.97, 10), ST(1.02, 0), ST(0.97, -10), ST(0.8, -15), ST(0.4, -18), ST(0, -21)], { fill: '#3a2c22', shadow: '#0f0a08', light: '#84684c', shade: 0.4, maxShade: 9, tex: 'mottle110', texOp: 0.45, inkHeavy: 4.8 }); clip(f, d, () => { f.stroke([ST(0.02, -9), ST(0.5, -8), ST(0.95, -5)], 5, '#a08260', { op: 0.5 }); f.line([ST(0.02, 2), ST(0.95, 1)], 1.6, '#120c08', { op: 0.8, dash: '7 5' }); for (const t of [0.34, 0.5, 0.62]) crease(f, [ST(t, 18), ST(t + 0.02, 0), ST(t - 0.01, -18)], 4, 0.6); }); f.part([ST(0.86, 15), ST(0.87, -15), ST(0.97, -11), ST(1.04, 0), ST(0.97, 11)], GD({ inkHeavy: 3.8, maxShade: 6 })); f.part([ST(0, 24), ST(0, -24), ST(0.075, -22), ST(0.09, 0), ST(0.075, 22)], GD({ inkHeavy: 3.8, maxShade: 6 })); barnacles(f, [[...ST(0.7, 4), 11], [...ST(0.73, -6), 9], [...ST(0.67, -7), 9], [...ST(0.755, 5), 8]]); weed(f, ST(0.4, 8), 110, 22, 6, { twist: 0.5 });
+    const G = frame(gd, -1.22, 1); f.part(G([[-7, -62], [4, -66], [10, -54], [7, -10], [9, 10], [12, 52], [6, 66], [-6, 62], [-8, 50], [-6, 0], [-9, -50]]), PL({ inkHeavy: 4, maxShade: 6 })); f.line(G([[4, -52], [3, 0], [6, 50]]), 2.4, SL, { op: 0.7 }); rope(f, [G([[8, 0]])[0], G([[90, 0]])[0]], 17, { col: '#4a3a2b', dk: '#120c08', lt: '#8f7556', lay: 0.5 }); f.part(G([[88, -14], [98, -20], [114, -19], [124, -8], [124, 8], [114, 19], [98, 20], [88, 14]]), PL({ inkHeavy: 4, maxShade: 8 })); f.line(G([[94, -12], [108, 0], [94, 12]]), 3, SD, { op: 0.7 }); }
+  f.bone('upperarm_n'); mail(chain([[462, 350], EN], [108, 74]));
+  plate([[446, 420], [476, 440], [474, 500], [444, 556], [414, 590], [370, 574], [352, 544], [358, 490], [380, 430], [410, 404]], { maxShade: 14 }, () => { dark([[340, 420], [396, 430], [384, 510], [384, 600], [340, 600]], 0.52); lit([[440, 432], [464, 446], [462, 498], [434, 550], [424, 520], [440, 480]], 0.42); flute([[424, 412], [414, 490], [390, 580]], 7); flute([[400, 416], [386, 490], [366, 560]], 5, 0.7); spec([[462, 454], [462, 492], [446, 526]], 5); rust([[402, 460, 60, 8], [446, 500, 30, 6]]); green([[380, 540, 12]]); });
   f.bone('forearm_n');
-  f.part(limb(EN, WN, W(40), W(32)), PL({ fill: steelD }));
-  keel(f, f.part(plate(EN, WN, 0.12, 0.88, W(42), W(34), { bow: W(2) }), PL()), EN, WN, W(45), W(37), 0.12, 0.88, steel);
-  f.part(ell(add(EN, [-W(2), W(4)]), W(18), W(13), 2.2, 14), PL({ fill: steelD, k: 0.8 }));
-  f.line([add(EN, [-W(12), -W(4)]), add(EN, [W(6), W(12)])], 1.3, INK, { op: 0.6 });
-  X.coral(f, add(EN, [-W(10), W(6)]), 2.5, W(26), W(7));
-  X.barnacles(f, lerp(EN, WN, 0.45), W(12), W(14), 5, W(5));
-  f.scratches(lerp(EN, WN, 0.6), W(10), 4);
+  { plate([[338, 612], [372, 590], [402, 604], [436, 646], [460, 690], [452, 720], [424, 736], [392, 716], [356, 672]], { maxShade: 12 }, () => { dark([[330, 620], [368, 640], [410, 700], [440, 740], [330, 740]], 0.5); lit([[388, 602], [418, 632], [452, 686], [436, 690], [400, 640]], 0.45); flute([[360, 608], [396, 660], [436, 720]], 6); spec([[402, 612], [430, 646], [450, 682]], 4.4); rust([[380, 640, 40, 7]]); green([[414, 700, 11]]); }); strap([[352, 664], [386, 652], [412, 630]], 11, 0.3);
+    plate([[336, 580], [352, 556], [388, 554], [408, 578], [404, 612], [372, 630], [342, 618]], { maxShade: 9, fill: '#76847e' }, () => { dark([[330, 594], [370, 600], [410, 596], [404, 640], [330, 640]], 0.45); lit([[360, 562], [388, 562], [398, 580], [368, 582]], 0.5); f.stroke([[338, 588], [370, 580], [406, 584]], 5, SD, { op: 0.6 }); }); shell([360, 594], 56, 2.75); coral([344, 624], 2.5, 26); barnacles(f, [[404, 676, 11], [418, 688, 10], [398, 692, 9], [412, 702, 8], [430, 700, 7]]); }
+  // gauntlets: a flared cuff, one plate over the back of the hand, each finger a run of small scales
+  const finger = (J, w, fill) => { const c = curve(J, 4), n = 4; f.flat(band(c, c.map(() => w)), INK, { stroke: INK, sw: 4 }); for (let i = n - 1; i >= 0; i--) { const a = c[Math.round(i / n * (c.length - 1))], b = c[Math.round((i + 1) / n * (c.length - 1))], d = norm(sub(b, a)), m = [-d[1], d[0]], q = (p, k, e) => add(add(p, mul(m, k * w * 0.52)), mul(d, e)); f.part([q(a, -1, -2), q(a, 1, -2), q(b, 1.02, 0), q(b, 0, w * 0.26), q(b, -1.02, 0)], PL({ fill, inkW: 1.5, inkHeavy: 2.8, maxShade: 4, cast: false })); f.stroke([q(a, 0.3, 2), q(b, 0.3, 0)], w * 0.2, '#e4eee6', { op: 0.6 }); } };
   f.bone('hand_n');
-  B.grip(f, WN, EN, Math.atan2(-hd[1], -hd[0]), W(25), steel, { plate: true, cuff: true, name: 'tidewarden sword hand' });
-  X.verd(f, WN, W(10), W(8), 3);
-  X.drip(f, add(WN, [W(6), W(30)]), k);
+  { const T = frame(WN, -1.22, 1), X = (x, y) => T([[x, y]])[0]; finger([X(20, -18), X(44, -12), X(62, 0), X(68, 14)], 18, S);
+    for (const [x, y] of [[-27, 32], [-9, 40], [10, 42], [28, 36]]) finger([X(x, -2), X(x + 1, y * 0.55), X(x + 1, y), X(x - 1, y + 9)], 18.5, '#6e7c76');
+    const cu = [[414, 690], [444, 664], [466, 684], [472, 702], [456, 728], [434, 738], [418, 722]]; plate(cu, { maxShade: 8 }, () => { dark([[408, 700], [440, 706], [456, 740], [408, 744]], 0.45); lit([[444, 672], [462, 690], [452, 702], [438, 688]], 0.5); });
+    plate([X(-36, -30), X(-38, 0), X(-28, 14), X(-10, 18), X(10, 20), X(28, 16), X(38, 4), X(34, -26), X(14, -44), X(-16, -44)], { maxShade: 9, fill: '#76847e' }, () => { dark([X(-42, -40), X(-20, -30), X(-14, 22), X(-42, 22)], 0.45); lit([X(8, -36), X(30, -24), X(32, 4), X(16, 6)], 0.45); for (const x of [-18, 1, 20]) flute([X(x, -34), X(x, -10), X(x, 16)], 4); }); for (const x of [-27, -9, 10, 28]) riv(X(x, 6), 3.8, 1); roll([[414, 690], [430, 672], [446, 664]], 6, 1); drop(f, add(WN, [30, 58]), 2.2); }
 
-  // ---- near pauldron (torso bone: it stays put when the arm lifts), barnacled, coral in the lames, flesh in the gap
+  // ================================================================ near shoulder: it sits on the body, so it stays when the arm lifts
   f.bone('torso');
-  f.part(ell(add(SN, [W(12), W(24)]), W(20), W(14), 0.6, 12), FL());
-  X.livid(f, add(SN, [W(12), W(24)]), W(12), W(8), 3);
-  G.pauldron(f, add(SN, [W(4), -W(6)]), W(48), -0.22, steel, steelD, 3);
-  X.barnacles(f, add(SN, [-W(4), -W(2)]), W(20), W(8), 9, W(5.5));
-  X.verd(f, add(SN, [W(4), W(6)]), W(30), W(16), 9);
-  X.coral(f, add(SN, [-W(34), W(22)]), 2.5, W(30), W(8));
+  for (const [k, fl] of [[2, '#59655f'], [1, '#63706b'], [0, '#5c6864']]) { const o = [-10 * k, 30 * k]; plate([[376, 372], [420, 398], [478, 408], [532, 394], [534 - k * 6, 424], [500, 446], [440, 446], [392, 426], [368, 400]].map(p => add(p, o)), { fill: fl, maxShade: 7 }, () => { dark([[360, 370], [414, 400], [420, 450], [360, 450]].map(p => add(p, o)), 0.5); lit([[476, 412], [528, 404], [524, 424], [484, 436]].map(p => add(p, o)), 0.42); f.stroke([[380, 388], [440, 418], [530, 404]].map(p => add(p, o)), 9, '#0d1113', { op: 0.5 }); }); f.line(curve([[372, 404], [394, 424], [440, 442], [500, 441], [528, 424]].map(p => add(p, o)), 4), 2.2, SL, { op: 0.55 }); riv(add([396, 412], o), 4); riv(add([510, 424], o), 4); }
+  plate([[372, 366], [370, 318], [392, 270], [434, 240], [486, 236], [530, 262], [552, 312], [546, 366], [520, 398], [470, 410], [414, 402]], { maxShade: 20, inkHeavy: 6 }, () => { dark([[360, 380], [384, 280], [420, 300], [430, 360], [470, 420], [360, 420]], 0.52); lit([[452, 250], [490, 246], [524, 272], [540, 316], [534, 356], [510, 330], [486, 286]], 0.42); for (const p of [[[462, 238], [440, 320], [452, 408]], [[428, 246], [400, 320], [412, 398]], [[496, 240], [490, 320], [494, 404]], [[524, 262], [532, 324], [524, 392]]]) flute(p, 8); spec([[500, 254], [528, 288], [540, 330]], 7); rust([[420, 300, 70, 9], [508, 330, 50, 8], [468, 280, 40, 7]]); green([[404, 350, 15], [500, 380, 12]]); }); roll([[374, 368], [416, 402], [470, 411], [520, 398], [546, 368]], 9, 1);
+  plate([[474, 240], [496, 206], [530, 204], [556, 240], [566, 292], [552, 306], [536, 268], [510, 246]], { fill: '#73807b', maxShade: 9 }, () => { dark([[474, 236], [500, 226], [540, 262], [556, 306], [530, 280]], 0.4); lit([[504, 212], [530, 212], [550, 244], [530, 236]], 0.5); }); roll([[496, 208], [530, 206], [556, 240], [566, 290]], 6, 1);   // a standing flange to turn a blow from the neck
+  coral([384, 300], 3.5, 46); coral([404, 262], 4.1, 34, '#9fb0a0'); barnacles(f, [[430, 330, 16], [450, 322, 14], [414, 344, 14], [440, 348, 14], [462, 340, 12], [426, 360, 11], [402, 330, 11], [454, 362, 10], [472, 326, 9], [416, 316, 9], [444, 308, 9]]); mussel(f, [476, 366], 0.6, 1.9); mussel(f, [488, 376], 0.2, 1.6); weed(f, [396, 392], 150, 26, -10, { float: 1, twist: 0.5 });
 
-  // ---- the halberd, planted: wet ash haft, a langeted socket, axe blade forward, back fluke, top spike
+  // ================================================================ the halberd
   f.bone('halberd');
-  f.part(limb(hb, ht, W(13), W(12), { steps: 10 }), { fill: '#3e3428', tex: 'wood110', shadow: '#1a1612' });
-  f.line([lp(hb, ht, 0.02, -W(3)), lp(hb, ht, 0.98, -W(3))], 1.2, '#8a7a5a', { op: 0.45, straight: true });
-  for (let i = 0; i < 7; i++) f.line([lp(hb, ht, 0.5 + i * 0.016, -W(7)), lp(hb, ht, 0.51 + i * 0.016, W(7))], W(1.6), '#1e1610', { straight: true }); // grip wrap
-  X.barnacles(f, lerp(hb, ht, 0.05), W(8), W(16), 5, W(4));
-  X.verd(f, lerp(hb, ht, 0.2), W(6), W(40), 5, '#3a5a50');
-  const HX = (y, dx) => Z([hx(y) + dx, y]);
-  // langets and socket
-  f.part([HX(330, -5), HX(330, 5), HX(232, 7), HX(232, -7)].map(p => [...p, 1]), PL({ fill: steelD, inkW: 1.4 }));
-  for (const y of [250, 280, 310]) f.rivet(HX(y, 0), W(2.2));
-  // back fluke, hooked down
-  f.part([HX(188, -4), HX(186, -20), HX(190, -34), [...HX(206, -44), 1], HX(200, -30), HX(204, -16), HX(208, -4)], PL({ shade: 0.5 }));
-  // axe blade: concave neck off the socket, two horns, a convex edge with chips bitten out of it, worn bright
-  const blade = [HX(178, 4), HX(170, 22), HX(160, 40), [...HX(146, 56), 1], HX(162, 64), HX(184, 70), [...HX(190, 62), 1], [...HX(196, 70), 1], HX(214, 70), [...HX(222, 64), 1], [...HX(226, 69), 1], HX(240, 64), [...HX(262, 54), 1], HX(246, 38), HX(234, 22), HX(228, 4)];
-  D.clip(f, f.part(blade, PL({ shade: 0.36, k: 0.8, maxShade: 16 })), () => { D.cel(f, [HX(150, 0), HX(176, 22), HX(208, 30), HX(236, 24), HX(262, 0)], '#23282e', 0.42, 0.55); D.cel(f, [HX(146, 56), HX(166, 50), HX(206, 54), HX(240, 48), HX(264, 54), HX(240, 72), HX(190, 74)], '#dfe6e0', 0.3, 0); f.stroke([HX(164, 40), HX(204, 48), HX(246, 42)], W(1.6), '#1a1e22', { op: 0.55 }); for (const [y, x, l] of [[176, 34, 22], [214, 44, 20], [192, 12, 26]]) f.stroke([HX(y, x), HX(y + l / 2, x + 1), HX(y + l, x)], W(5), '#7a4a30', { op: 0.42 }); });
-  f.line([HX(150, 55), HX(166, 63), HX(184, 68)], W(2), '#b8c0c0', { op: 0.7 });
-  f.line([HX(198, 68), HX(214, 68)], W(2), '#b8c0c0', { op: 0.7 }); f.line([HX(228, 67), HX(240, 62), HX(258, 54)], W(2), '#b8c0c0', { op: 0.7 });
-  f.line([HX(176, 8), HX(204, 14), HX(228, 8)], 1.4, INK, { op: 0.5 }); // socket shoulder
-  // pierced quatrefoil: the four lobes now merge into one cut with a rust rim (four separate dots read as a face)
-  for (const [y, dx] of [[203, 28], [208, 32], [213, 28], [208, 24]]) f.flat(ell(HX(y, dx), W(4.6), W(4.6), 0, 10), PAL.rust, { op: 0.8 });
-  for (const [y, dx] of [[203, 28], [208, 32], [213, 28], [208, 24]]) f.flat(ell(HX(y, dx), W(3.4), W(3.4), 0, 10), '#0d0e10');
-  f.flat(ell(HX(208, 28), W(3), W(3), 0, 8), '#0d0e10');
-  f.part([HX(172, -6), [...HX(114, 0), 1], HX(172, 6)], PL({ shade: 0.45 })); // top spike
-  X.verd(f, HX(200, 36), W(28), W(36), 12);
-  X.barnacles(f, HX(232, 24), W(16), W(8), 6, W(4.5));
-  f.scratches(HX(190, 40), W(14), 5);
-  // kelp draped over the lower horn and hanging plumb, dripping
-  const kh = HX(258, 54);
-  f.stroke([add(kh, [-W(10), -W(4)]), kh, add(kh, [W(4), W(6)])], W(8), PAL.kelp);
-  for (const [l, sw] of [[110, 8], [76, -6], [140, 2]]) X.drip(f, add(X.kelp(f, add(kh, [W(sw * 0.3), W(2)]), W(l), W(6), W(sw)), [0, W(7)]), k);
-  X.kelp(f, HX(330, -4), W(60), W(5), -W(6));
-  // ---- far gauntlet on the haft: thumb toward the blade, back of the hand toward the elbow
+  { const X = (y, u) => [HA(y) + u, y], n = 24, a = [], b = []; for (let i = 0; i <= n; i++) { const y = 200 + i / n * 1174; a.push(X(y, 13 + 1.1 * Math.sin(i * 1.7))); b.push(X(y, -13 + 1.1 * Math.sin(i * 2.3))); } const d = f.part([...a, ...b.reverse()], { fill: '#54452f', shadow: '#17110c', light: '#9c865f', shade: 0.42, maxShade: 10, inkHeavy: 4.8 }); clip(f, d, () => { for (let i = 0; i < 44; i++) { const y = 210 + f.r() * 1120, u = (f.r() - 0.5) * 22, l = 40 + f.r() * 90; f.line([X(y, u), X(y + l / 2, u + 1.6), X(y + l, u)], 1.5, i % 3 ? '#211910' : '#b29c74', { op: 0.6 }); } f.stroke([X(210, 6), X(800, 7), X(1340, 6)], 3.6, '#c2ab80', { op: 0.4 }); f.flat([X(1180, -16), X(1200, 16), X(1380, 16), X(1380, -16)], '#2f4a3c', { op: 0.42 }); });
+    for (let i = 0; i < 7; i++) { const y = 690 + i * 9; f.line([X(y, -14), X(y + 5, 14)], 6, INK); f.line([X(y, -13), X(y + 5, 13)], 3.4, '#8f7d56'); } f.part([X(1318, -16), X(1318, 16), X(1348, 14), X(1376, 4), X(1376, -4), X(1348, -14)], PL({ inkHeavy: 4, maxShade: 7 })); barnacles(f, [[...X(1260, -4), 11], [...X(1276, 7), 10], [...X(1284, -8), 9], [...X(1246, 8), 8], [...X(1296, 4), 8]]);
+    plate([X(232, -15), X(232, 15), X(420, 13), X(448, 0), X(420, -13)], { maxShade: 7 }, () => { flute([X(236, 0), X(340, 0), X(436, 0)], 5); rust([[...X(300, -6), 50, 7]]); }); for (const y of [280, 340, 400]) riv(X(y, 0), 4.6);
+    // the fluke behind, the axe before, the spike above, all off one socket
+    plate([X(176, -10), X(172, -36), X(180, -64), X(208, -92), X(206, -64), X(206, -40), X(222, -12)].map((q, i) => i === 3 ? [...q, 1] : q), { maxShade: 8 }, () => { dark([X(196, 0), X(192, -46), X(208, -94), X(230, -50), X(230, 0)], 0.5); spec([X(178, -16), X(176, -38), X(184, -62)], 4); rust([[...X(186, -40), 24, 6]]); });
+    const bl = [X(160, 8), X(152, 40), X(130, 76), X(96, 112), X(126, 134), X(166, 146), X(186, 134), X(196, 147), X(226, 146), X(238, 132), X(250, 142), X(282, 128), X(320, 100), X(284, 74), X(262, 42), X(258, 8)].map((q, i) => [3, 6, 9, 12].includes(i) ? [...q, 1] : q);
+    plate(bl, { maxShade: 14, inkHeavy: 5.6 }, () => { dark([X(150, 0), X(160, 50), X(206, 78), X(256, 56), X(320, 98), X(270, 10)], 0.42); lit([X(96, 112), X(130, 108), X(200, 116), X(280, 108), X(320, 100), X(280, 140), X(200, 150), X(120, 140)], 0.5); f.stroke(curve([X(106, 106), X(160, 110), X(210, 114), X(262, 108), X(306, 98)], 5), 5, SD, { op: 0.6 }); spec([X(116, 128), X(160, 142), X(184, 138)], 4); spec([X(200, 142), X(228, 141)], 4); spec([X(254, 138), X(284, 124), X(308, 106)], 4); rust([[...X(166, 30), 60, 9], [...X(196, 92), 40, 8], [...X(140, 90), 40, 7]]); green([[...X(250, 70), 13], [...X(176, 20), 11]]); });
+    { const c = X(208, 66), A = [[-15, 24], [-15, -6], [-9, -18], [0, -26], [9, -18], [15, -6], [15, 24]].map(q => add(c, q)); f.flat(A.map(q => [...q, 1]), '#0b0d10', { stroke: INK, sw: 3 }); f.line(A.slice(3).map(q => add(q, [3, 0])), 2.4, SL, { op: 0.7 }); f.line([add(c, [-15, 26]), add(c, [17, 26])], 2.6, SL, { op: 0.6 }); }   // a door cut through the blade
+    plate([X(196, -15), X(196, 15), X(150, 14), X(150, -14)], { fill: '#74827c', maxShade: 6 }, () => {}); plate([X(156, -11), X(120, -14), X(60, -8), X(10, 0), X(60, 8), X(120, 14), X(156, 11)].map((q, i) => i === 3 ? [...q, 1] : q), { maxShade: 0.5, inkHeavy: 4.6 }, () => { f.flat([X(156, -14), X(120, -15), X(60, -9), X(10, 0), X(156, 0)], SD, { op: 0.5 }); f.line([X(150, 1), X(16, 0)], 2.6, '#eef5ee', { op: 0.7 }); }); roll([X(196, -15), X(199, 0), X(196, 15)], 6, 1); roll([X(152, -14), X(155, 0), X(152, 14)], 6, 1);
+    for (const [y, u, l, w, s] of [[312, 98, 210, 30, 10], [300, 90, 280, 34, -8], [288, 78, 160, 24, -14]]) { const e = weed(f, X(y, u), l, w, s, { float: 1, twist: 0.42 }); drop(f, add(e, [0, 14]), 1.9); } barnacles(f, [[...X(236, 28), 11], [...X(246, 40), 10], [...X(228, 42), 9], [...X(250, 24), 8], [...X(238, 54), 7]]); }
   f.bone('hand_f');
-  B.grip(f, WF, EF, hA, W(26), steel, { plate: true, cuff: true, name: 'tidewarden halberd' });
-  X.verd(f, WF, W(12), W(10), 3);
-
+  { const T = frame([HA(610), 610], hA, 1), X = (x, y) => T([[x, y]])[0]; plate([X(-34, 16), X(-36, 32), X(-20, 44), X(16, 46), X(36, 34), X(36, 14)], { maxShade: 7 }, () => dark([X(-40, 30), X(40, 34), X(40, 50), X(-40, 50)], 0.4)); finger([X(34, -4), X(36, -18), X(22, -26), X(4, -26)], 17, '#6e7c76');
+    for (const [x, y, k] of [[27, -8, 3], [9, -13, 1], [-10, -12, -1], [-28, -6, -3]]) finger([X(x + k * 1.6, 38), X(x + k, 24), X(x, 6), X(x - k * 0.4, y)], 19, S);
+    plate([[784, 572], [806, 566], [818, 588], [814, 634], [796, 646], [776, 630]], { maxShade: 7 }, () => { dark([[770, 610], [820, 612], [820, 650], [770, 650]], 0.45); lit([[792, 574], [808, 574], [812, 594], [796, 594]], 0.45); }); }
   return f;
 }
-module.exports = { tidewarden, heroes: [{ key: 'hollow_tidewarden', w: K.TIERS.elite[0], h: K.TIERS.elite[1], flip: true, build: tidewarden }] };
+module.exports = { tidewarden, heroes: [{ key: 'hollow_tidewarden', w: 1100, h: 1400, flip: true, build: tidewarden }] };
