@@ -1,0 +1,195 @@
+{
+"key": "starless_eye",
+"source": "worlds/world_XII_starless_eye",
+"scale": 0.6,
+"canvas": [
+360,
+492
+],
+"ground": 474.0,
+"flip": true,
+"ink": [
+13.5,
+174.5,
+351.0,
+397.5
+],
+"full_box": [
+0.0,
+0.0,
+360.0,
+492.0
+],
+"bones": {
+"body": {
+"pivot": [
+124.8,
+271.2
+],
+"parent": null
+},
+"iris": {
+"pivot": [
+85.2,
+268.8
+],
+"parent": "body"
+},
+"lid_u": {
+"pivot": [
+136.8,
+211.2
+],
+"parent": "body"
+},
+"lid_l": {
+"pivot": [
+96.0,
+330.0
+],
+"parent": "body"
+},
+"trail_1": {
+"pivot": [
+202.8,
+279.6
+],
+"parent": "body"
+},
+"trail_2": {
+"pivot": [
+253.2,
+297.6
+],
+"parent": "trail_1"
+},
+"trail_3": {
+"pivot": [
+297.6,
+321.6
+],
+"parent": "trail_2"
+}
+},
+"layers": [
+{
+"name": "00_trail_3",
+"bone": "trail_3",
+"z": 0,
+"pos": [
+277.8,
+295.2
+],
+"size": [
+73.0,
+83.0
+]
+},
+{
+"name": "01_trail_2",
+"bone": "trail_2",
+"z": 1,
+"pos": [
+223.8,
+253.8
+],
+"size": [
+97.0,
+112.0
+]
+},
+{
+"name": "02_trail_1",
+"bone": "trail_1",
+"z": 2,
+"pos": [
+157.8,
+223.8
+],
+"size": [
+126.0,
+133.0
+]
+},
+{
+"name": "03_body",
+"bone": "body",
+"z": 3,
+"pos": [
+42.0,
+193.8
+],
+"size": [
+227.5,
+162.5
+]
+},
+{
+"name": "04_iris",
+"bone": "iris",
+"z": 4,
+"pos": [
+46.8,
+222.0
+],
+"size": [
+58.0,
+89.0
+]
+},
+{
+"name": "05_body",
+"bone": "body",
+"z": 5,
+"pos": [
+41.4,
+229.2
+],
+"size": [
+40.0,
+86.0
+]
+},
+{
+"name": "06_lid_u",
+"bone": "lid_u",
+"z": 6,
+"pos": [
+13.2,
+174.0
+],
+"size": [
+216.0,
+87.0
+]
+},
+{
+"name": "07_lid_l",
+"bone": "lid_l",
+"z": 7,
+"pos": [
+29.4,
+277.2
+],
+"size": [
+156.5,
+121.0
+]
+},
+{
+"name": "08_body",
+"bone": "body",
+"z": 8,
+"pos": [
+180.6,
+222.0
+],
+"size": [
+20.5,
+37.0
+]
+}
+],
+"relit": true,
+"px": 2.0
+}
