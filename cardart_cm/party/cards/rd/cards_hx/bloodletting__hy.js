@@ -1,19 +1,20 @@
 'use strict';
-// Blood Pact (bloodletting; new picture HX2, 2026-12-22). The hollow under an old tree, the moon in the mist outside. A beast's black claw has broken off in her shoulder in the fight; she leans on the rim of her scrying basin -> the blood runs from that wound down her arm, over the hand that grips the stone, into the bowl -> it climbs the parchment that stands half in it -> two pale eyes look up out of the blood: the other side has come to sign.
-// She makes no wound and holds no blade. Anchor: her near hand on the rim. Layers: den -> her far arm, her -> basin -> eyes, contract -> bare arm, wound, blood.
+// Blood Pact (bloodletting; new picture HX2, 2026-12-22). The hollow under an old tree, the moon in the mist outside. A beast's black claw has broken off in her shoulder in the fight; she leans over her scrying basin -> the blood runs from that wound down her arm, over the back of her hand and off the fingers into the bowl -> it climbs the parchment that stands half in it -> two pale eyes look up out of the blood: the other side has come to sign.
+// She makes no wound and holds no blade. Anchor: her near hand over the pool. Layers: den -> her far arm, her -> basin -> eyes, contract -> bare arm, wound, blood.
 const K = require('../r2kit'), U = require('../parts_du2'), H = require('../parts_hx3'), J = require('../parts_hx4'), L6 = require('../parts_hx6'), E6 = require('../parts_el6'), Z = require('../parts_hxt'), PV = require('../parts_pv'), N = require('../parts_hxu'), { hy } = K;
 module.exports = () => {
   const C = hy.card('bloodletting', { land: [660, 420] }), lit = '#b8d0e0', sk = J.SK || '#b8967a'; N.rootDen(C);
   const s = 1.62, o = { at: [226, 566], scale: s, hide: ['pin', 'poppet', 'upperarm_n', 'forearm_n', 'hand_n', 'upperarm_f', 'forearm_f', 'hand_f'] }, R = U.fit(C, 'hexweaver', { torso: 22, head: 6 }, o, {});
-  const cx = 676, cy = 446, W = 176, sh = R.J('upperarm_n'), el = [sh[0] + 62, sh[1] + 128], wr = [cx - 172, cy - 34], arm = Z.bareArm(C, R, s, sh, el, wr, { sleeve: 0.5 }), q = arm.at;
+  const cx = 676, cy = 446, W = 176, sh = R.J('upperarm_n'), el = [sh[0] + 62, sh[1] + 128], wr = [cx - 172, cy - 34], arm = Z.bareArm(C, R, s, sh, el, wr, { sleeve: 0.44, seed: 9 }), q = arm.at;
   // far arm behind her: to the far side of the rim
   const fw = [cx - 78, cy - 62]; L6.farArm(C, [sh[0] + 104, sh[1] + 10], [sh[0] + 158, sh[1] + 104], fw, 1.4, { over: 0.24 });
   J.litClean(C, R, { dx: -6, dy: 4, rim: lit });
   const b = N.stoneBasin(C, [cx, cy], W, 594);
-  N.eyesBelow(C, [cx - 24, cy + 18], 1.05);
-  { const id = 'ps' + C.id_(); C.def(`<clipPath id="${id}"><path d="M0,0H1120V${cy - 4}H0Z ${N.S(b.arc(0.8, 0, 350, 3), 1)}"/></clipPath>`); C.raw(`<g clip-path="url(#${id})">`); N.pactSheet(C, [[cx + 34, cy - 190], [cx + 150, cy - 176], [cx + 112, cy + 14], [cx + 12, cy + 4]]); C.raw('</g>'); }
+  N.eyesBelow(C, [cx - 6, cy + 24], 1);
+  { const id = 'ps' + C.id_(); C.def(`<clipPath id="${id}"><path d="M0,0H1120V${cy - 4}H0Z ${N.S(b.arc(0.8, 0, 350, 3), 1)}"/></clipPath>`); C.raw(`<g clip-path="url(#${id})">`); N.pactSheet(C, [[cx + 46, cy - 190], [cx + 160, cy - 176], [cx + 126, cy + 8], [cx + 28, cy - 2]]); C.raw('</g>'); }
   J.plain(C, () => E6.hand6(C, fw, 28, 0.5, { sk, light: 0, side: 1, fg: { thumb: { d: -30, b: [20] }, index: { d: 0, b: [30, 24] }, middle: { d: 6, b: [30, 24] }, ring: { d: 12, b: [30, 22] }, little: { d: 20, b: [26, 20] } } }).draw());
   J.litClean(C, { draw() { arm.put(); } }, { dx: -2, dy: 3, rim: lit });
+  N.armMend(C, q, { col: '#b89c80' });
   let h; J.plain(C, () => { h = E6.hand6(C, wr, 14, 0.62, { sk, light: 0, side: 1, fg: { thumb: { d: -26, b: [14] }, index: { d: -2, b: [26, 26] }, middle: { d: 6, b: [28, 28] }, ring: { d: 14, b: [30, 28] }, little: { d: 24, b: [28, 26] } } }); h.draw(); });
   // the wound: ragged, torn at the shoulder, the claw that made it broken off in it; its blood finds its own way down over the back of the hand and in
   const w0 = q(0.34, -0.02); Z.soaked(C, w0, 34, 5); N.ragWound(C, w0, 64, 32, 15, 6); N.talon(C, [w0[0] - 3, w0[1] + 2], 188, 56);

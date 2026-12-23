@@ -8,3 +8,7 @@ graveyard_dirt
 take_the_curse_in
 the_open_door
 signed_in_blood
+knell
+whispered_name
+silver_lie
+passing_bell

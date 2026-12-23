@@ -8,8 +8,8 @@ module.exports = (course = 'fire') => {
   // the chest he sits on
   const bs = 0.84, hp = [236, 500]; shadow(C, 214, gy - 8, 130, 16, 0.6); c.box(-1.62, -0.92, 0, 0.42, 2.0, 2.35, '#7a5638'); { const a = c.P(-1.62, 0.42, 2.0), b = c.P(-0.92, 0.42, 2.0), d = c.P(-0.92, 0, 2.0); for (const t of [0.14, 0.86]) C.raw(`<path d="M${G(a[0] + (b[0] - a[0]) * t - 7)},${G(a[1])}h14V${G(d[1])}h-14Z" fill="#5c5854" stroke="#0c0a08" stroke-width="3"/>`); }
   // the foe, leaping in from the flap
-  const F = foe7(C, null, [], { p: [922, 664], k: 1.03, L: [640, 330], lit: cl, glow: 0.36, bend: [44, 38, 20, -14, -38], dy: [0, 0, 4, 10, 14], face: -1, head: 8, eyes: 'slit', seed: 5, near: undefined, far: { sh: [10, -276], el: [82, -240], wr: [124, -168], hand: 'fist' } });
-  F.axe([-20, -276], [-70, -330], [-52, -408], -62, 104, 62, -1, 62);
+  const F = foe7(C, null, [], { p: [922, 664], k: 1.03, L: [640, 330], lit: cl, glow: 0.36, bend: [44, 38, 20, -14, -38], dy: [0, 0, 4, 10, 14], face: -1, head: 8, eyes: 'slit', seed: 5, near: { sh: [-8, -282], el: [-84, -262], wr: [-142, -318], hand: 'open' } });
+  F.axe([30, -286], [88, -334], [66, -414], -84, 104, 62, -1, 66);
   const R = W.him(C, { torso: 4, head: 4 }, { at: hp, scale: bs, feet: { n: [hp[0] + 150, gy - 36], f: [hp[0] + 116, gy - 44] } }, { n: { to: [hp[0] + 104, hp[1] - 24], grip: 20, bend: 1, len: 1.3 }, f: { to: [hp[0] + 132, hp[1] - 34], grip: 20, bend: 1, len: 1.3 } });
   R.draw();
   const sp = [R.sh_n[0] + 4, R.sh_n[1] + 52];
