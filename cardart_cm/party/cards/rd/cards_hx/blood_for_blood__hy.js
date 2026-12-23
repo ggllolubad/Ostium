@@ -6,8 +6,12 @@ module.exports = () => {
   const C = hy.card('blood_for_blood', { land: [640, 340] }), lit = '#ffe0ac'; J.feudLane(C);
   H.shade(C, 752, 594, 130); const M = Y.foe(C, [[770, 592], [764, 498], [752, 402], [736, 318], [722, 274]], 0.86, -1, { L: [548, 120], lit, eyes: 'wide', seed: 5, rimW: 4, head: -12 }); J.up(C, M, [784, 356], [846, 412], [866, 346]);
   M.sword([722, 326], [640, 258], [634, 154], -46, 170, 10);
-  const e = [694, 360], g = [582, 386]; L6.boneKnife(C, g, [e[0] + 14, e[1] - 3], { w: 11, back: 34 }); J.stabGash(C, e, -12);
-  const s = 0.98, o = { at: [370, 420], scale: s, hide: ['pin', 'poppet'] }, R = require('../parts_hxv').fit(C, 'hexweaver', { torso: 22, head: -14, skirt: 22 }, o, { n: g, f: [618, 298], feet: { n: [496, 588], f: [262, 592] } }, { back: 14 }); H.shade(C, 380, 596, 170); J.litClean(C, R, { dx: -7, dy: 4, rim: lit }); J.armSores(C, R, s);
-  L6.boneKnife(C, g, [e[0] + 14, e[1] - 3], { w: 11, back: 34 }); J.stabGash(C, e, -12); R.top(['hand_f']); R.top(['hand_n']);
+  C.raw(`<path d="${smooth([[622, 282], [646, 308], [666, 340], [678, 372], [684, 400], [724, 400], [740, 340], [700, 290]], true, 0.6)}" fill="${M.col}"/><path d="${smooth([[619, 278], [644, 306], [665, 340], [677, 374], [680, 404]], false, 0.8)}" fill="none" stroke="${M.rim}" stroke-width="3.6" stroke-linecap="round"/>`);
+  const e = [694, 360], g = [582, 386], t = [e[0] + 22, e[1] - 5];
+  const s = 0.98, HW = require('../parts_hxw'), hold = [600, 214], mk = h => require('../parts_hxv').fit(C, 'hexweaver', { torso: 22, head: -14, skirt: 22 }, { at: [370, 420], scale: s, hide: ['pin', 'poppet', 'hand_f', ...h] }, { n: g, f: hold, feet: { n: [496, 588], f: [262, 592] } }, { back: 14 }); H.shade(C, 380, 596, 170);
+  const R = HW.herOver(C, mk, { dx: -7, dy: 4, rim: lit }); J.armSores(C, R, s);
+  // her far hand has the foe's sword arm by the wrist
+  const w = R.J('hand_f'); require('../parts_hxs').edgeHold(C, w, [w[0] + 22, w[1] - 5], -8, 0.5, U.ang(R.J('forearm_f'), w), () => {}, { h: 11.5 });
+  HW.dagger(C, g, t, { up: 1 }); J.stabGash(C, e, -12); R.top(['hand_n']);
   return C.svg();
 };

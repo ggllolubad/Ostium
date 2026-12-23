@@ -1,7 +1,7 @@
 'use strict';
 // Hitch (OC, 2026-12-23). Inside a barbican. She has knocked the pawl out of the gate winch -> the portcullis fell one jerk, hung there on a line of small still stars -> and now it comes the rest of the way, on to the shield a foe has thrown up over its head.
 // Anchor: the points in the shield. Layers: gate wall, arch, road in daylight -> foe, shield -> portcullis, its slot -> chain, pulleys -> winch, pawl -> her, mallet.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A2 = require('../parts_al2'), B = require('../parts_bm'), Q = require('../parts_or4'), V = require('../parts_or5'), G = require('../parts_or6'), { hy, f } = K, { body, line, rng, PL, S, SOFT, clip, lg, rg, path, INK, mix, L2 } = Q.T, { dir, add, mul, sub, frame } = G.T6;
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A2 = require('../parts_al2'), B = require('../parts_bm'), Q = require('../parts_or4'), V = require('../parts_or5'), G = require('../parts_or6'), OF = require('../parts_orf'), { hy, f } = K, { body, line, rng, PL, S, SOFT, clip, lg, rg, path, INK, mix, L2 } = Q.T, { dir, add, mul, sub, frame } = G.T6;
 module.exports = () => {
   const C = hy.card('or_broken_pendulum', { land: [320, 290] }), r = rng(5), lit = '#ffe4b0', P = V.cam(520, 330, 1.55, 700), ax = [112, 528], ay = 214, fl = 556;
   // the wall of the gate, dressed stone, lit through the arch
@@ -23,7 +23,7 @@ module.exports = () => {
   require('../parts_bw').battleAxe(C, [62, 562], [168, 566], { sd: 1, W: 36 });
   // the shield, seen from a little below: planks, iron rim, its grips; the points gone through it
   const sc = [kx + 8, 268], sr = [150, 30], sa = 3, el = (k, dy = 0, n = 40) => V.ell([sc[0], sc[1] + dy], sr[0] * k, sr[1] * k, n, 0, 360, sa);
-  M.arm(M.at(24.4, 0.1), [kx - 98, 380], [kx - 74, 304], 'fist');
+  M.arm(M.at(22.8, -0.5), [kx - 92, 372], [kx - 74, 304], 'fist');
   body(C, S(el(1, -12)), { col: '#5c6066', dark: '#1c2026', lite: '#e8eef0', w: 5, r: 5 }); body(C, S(el(1)), { col: '#6c7076', dark: '#1c2026', lite: '#f4f8f8', w: 5, r: 5, sh: [0, -4] });
   body(C, S(el(0.92, 1)), { col: '#8c6238', dark: '#2c180a', lite: '#ffd89c', w: 4, r: 8, inside: () => { for (let i = -4; i <= 4; i++) line(C, [[sc[0] + i * 32 - 6, sc[1] - 34], [sc[0] + i * 32 + 6, sc[1] + 36]], 3, '#2c180a', 0.9); } });
   for (const x of [-80, 100]) body(C, S([[sc[0] + x - 26, sc[1] + 6], [sc[0] + x, sc[1] + 20], [sc[0] + x + 26, sc[1] + 7], [sc[0] + x + 24, sc[1] + 15], [sc[0] + x, sc[1] + 30], [sc[0] + x - 24, sc[1] + 15]]), { col: '#4c3020', dark: '#1c0e08', lite: '#c08c5c', w: 3.4, r: 3 });
@@ -39,7 +39,8 @@ module.exports = () => {
   // where the points went in: split boards, splinters
   for (const x of bars.slice(2, 6)) if (Math.abs(x - sc[0]) < 140) { path(C, PL([[x - 15, 262], [x - 6, 254], [x + 3, 259], [x + 14, 253], [x + 10, 266], [x + 2, 272], [x - 8, 269]]), '#120a06', 'opacity="0.9"'); }
   B.shards(C, [[190, 250, 15, -40], [452, 246, 17, 220], [240, 226, 11, 250], [404, 224, 12, -70], [168, 288, 10, 20], [478, 286, 11, 150], [350, 220, 9, 280]], 'wood', 4);
-  { const y = 118; C.raw(`<path d="M${gx[0] - 20},${y}H${gx[1] + 20}" stroke="#7c60ff" stroke-width="22" opacity="0.6" ${SOFT}/><path d="M${gx[0] - 24},${y}H${gx[1] + 24}" stroke="#e8e0ff" stroke-width="2.6" opacity="0.95"/>`); const r2 = rng(8); for (let i = 0; i < 90; i++) { const z = Math.pow(r2(), 2.4), x = gx[0] - 20 + r2() * (gx[1] - gx[0] + 40), yy = y + (r2() - 0.5) * 34 * (1 - z * 0.6); C.raw(`<circle cx="${f(x)}" cy="${f(yy)}" r="${f(1 + z * 3.4)}" fill="#ffffff" opacity="${f(0.7 + r2() * 0.3)}"/>`); } }
+  // the jolt: dust shaken out of the slots and off the bars, chips off the shield's rim
+  { const r2 = rng(8); for (const [x, y, w, h] of [[gx[0] - 14, 250, 26, 60], [gx[1] + 14, 250, 26, 60], [190, 262, 34, 16], [462, 260, 34, 16]]) for (let i = 0; i < 6; i++) C.raw(`<ellipse cx="${f(x + (r2() - 0.5) * w * 1.6)}" cy="${f(y + (r2() - 0.5) * h * 2)}" rx="${f(w * (0.4 + r2() * 0.5))}" ry="${f(h * (0.2 + r2() * 0.2))}" fill="#e8d4ac" opacity="0.34" ${SOFT}/>`); let g = ''; for (let i = 0; i < 150; i++) { const s2 = i % 2 ? 1 : -1, x = sc[0] + s2 * (60 + r2() * 150), y = 236 + r2() * 120 * r2(); g += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(0.8 + r2() * 1.8)}" fill="${['#f4e4bc', '#c8a878', '#6c5030'][i % 3]}" opacity="0.8"/>`; } C.raw(g); }
   // the winch: two oak cheeks, a drum with the chain on it, a toothed iron wheel with no spokes; the pawl knocked out
   G.chain6(C, [[cx, -14], [cx, 20]], 12); // (over the arch it runs up through the vault)
   C.g('translate(-34,0)', () => {

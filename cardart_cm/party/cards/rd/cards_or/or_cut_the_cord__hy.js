@@ -1,17 +1,22 @@
 'use strict';
-// Cut Short (2026-12-22, restaged). A spinning room, morning. One bright red thread runs from the great wheel's spindle across the room into the foe's breast: its life -> she brings her shears down on it, a fist in each ring;
-// it is half through and fraying -> and already the foe is going to ash from the feet up, a hand at the place where the thread goes in. Anchor: the shears' bite on the thread.
-// Layers: room -> wheel -> foe going to ash -> thread -> her -> shears -> fists -> frayed ends.
-const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), O = require('../parts_or2'), H2 = require('../parts_hx2'), X = require('../parts_x1'), { hy, f, smooth, INK } = K;
+// Cut Short (file id or_cut_the_cord; OS, 2026-12-23). A spinning room, morning. One bright red thread runs from the great wheel's spindle across the room into the foe's breast: its life -> she brings her shears down on it from above, a fist in each ring; the thread lies in the bite between the two edges,
+// half through and fraying -> and already the foe is going to ash from the feet up, a hand at the place where the thread goes in. Anchor: the shears' bite on the thread.
+// Layers: room -> wheel -> foe going to ash -> her -> far half of the shears -> thread -> near half -> fists -> frayed ends.
+const { K, PV, U, X, Y, Q, N, hy, f, INK, rng, line, body, S, clip, PL, armOver, LOG, P2 } = require('../parts_ors'), O = require('../parts_or2'), H2 = require('../parts_hx2');
 module.exports = () => {
-  const C = hy.card('or_cut_the_cord', { land: [760, 300] }), L = [660, 160], lit = '#ffe8c4', r = PV.rng11(6); X.spinRoom(C); H2.spinWheel(C, [560, 418], 124, 582);
-  const e = [930, 372], b = [452, 424], cut = [760, 392]; X.ashHeap(C, [[840, 596], [930, 590], [1010, 594], [1060, 600]], 16, { seed: 3 });
-  X.ashAway(C, () => { const M = PV.cloak(C, { spine: [[946, 604], [950, 520], [952, 436], [944, 360], [920, 306]], k: 0.96, face: -1, head: 16, L, lit, eyes: 'wide', seed: 5, glow: 0.14, shadow: false }); PV.sleeve(C, [980, 372], [1010, 474], [940, 412], 0.92, { col: M.col, rim: M.rim, op: 0.9, hand: 'fist', drop: 6, lw: 3 }); }, 468, 600, [830, 1070], { dir: [1, -0.55] });
-  H2.spindle(C, [404, 414], [500, 432], { cop: 0 }); X.body(C, smooth([[424, 408], [446, 396], [470, 410], [488, 428], [462, 440], [438, 434]], true), { col: '#a8241c', dark: '#3a0806', lite: '#ff9a80', w: 4, r: 6 }); for (let i = 0; i < 5; i++) X.line(C, [[434 + i * 10, 404 + i * 2], [440 + i * 10, 434 + i * 1.6]], 2, '#5a0c08', 0.7);
-  const th = q => O.redThread(C, q, 6.5, { shadow: false }); PV.halo(C, cut, 120, 0.5, '#ff6a50'); th([b, [600, 402], [cut[0] - 5, cut[1]]]); th([[cut[0] + 7, cut[1] + 1], [850, 384], e]); PV.halo(C, e, 60, 0.6, '#ff6a50');
-  const P0 = [614, 258], o = { at: [224, 474], scale: 1.3 }, G = { up: [482, 148], dn: [434, 254] }, R = O.orac(C, 'oracle', { torso: 16, head: 6 }, o, { f: G.up, n: G.dn }); K.lit(C, () => R.draw(), { dx: 6, dy: 3, rim: '#ffe8c4' });
-  const S = X.shears(C, P0, 36, 11, 236, 116, 36, { opH: 20 }); U.LOG('rings ' + S.up.rc.map(Math.round) + ' / ' + S.dn.rc.map(Math.round)); R.topF(); R.topN();
-  // what is left of the thread in the blades' bite: a few fibres still holding, the rest sprung back
-  for (const [x, s] of [[cut[0] - 6, -1], [cut[0] + 8, 1]]) for (let i = 0; i < 6; i++) { const a = (r() - 0.5) * 2.4, l = 14 + r() * 20; X.line(C, [[x, cut[1]], [x + s * l * 0.4, cut[1] + a * 8], [x + s * l * (0.5 + r() * 0.4), cut[1] + a * 20]], 2.2, r() < 0.5 ? '#ff7a60' : '#c8281c'); } X.line(C, [[cut[0] - 8, cut[1] + 1], [cut[0] + 10, cut[1] + 2]], 2.4, '#ff8a70');
+  const C = hy.card('or_cut_the_cord', { land: [760, 300] }), L = [660, 160], lit = '#ffe8c4', r = rng(6); X.spinRoom(C); H2.spinWheel(C, [560, 418], 124, 582);
+  const e = [930, 372], b = [452, 424], P0 = [640, 272], aS = 50, op = 11, at = t => [b[0] + (e[0] - b[0]) * t, b[1] + (e[1] - b[1]) * t]; X.ashHeap(C, [[840, 596], [930, 590], [1010, 594], [1060, 600]], 16, { seed: 3 });
+  // where the thread meets the two inner edges
+  const hit = s => { const t = (aS + s * op) * Math.PI / 180, u = [Math.cos(t), Math.sin(t)], v = [e[0] - b[0], e[1] - b[1]], d = u[0] * v[1] - u[1] * v[0], w = [b[0] - P0[0], b[1] - P0[1]]; const k = (w[0] * v[1] - w[1] * v[0]) / d; return [P0[0] + u[0] * k, P0[1] + u[1] * k]; }, h1 = hit(1), h2 = hit(-1), cut = [(h1[0] + h2[0]) / 2, (h1[1] + h2[1]) / 2];
+  X.ashAway(C, () => { Y.foe(C, [[946, 604], [950, 520], [952, 436], [944, 360], [920, 306]], 0.96, -1, { head: 16, L, lit, eyes: 'wide', seed: 5, glow: 0.14, shadow: false, far: { el: [1030, 470], wr: [1064, 396], hand: 'open' }, near: { sh: [968, 372], el: [1004, 470], wr: [944, 410], hand: 'fist', drop: 0 } }); }, 480, 600, [830, 1070], { dir: [1, -0.55] });
+  H2.spindle(C, [404, 414], [500, 432], { cop: 0 }); body(C, S([[424, 408], [446, 396], [470, 410], [488, 428], [462, 440], [438, 434]]), { col: '#a8241c', dark: '#3a0806', lite: '#ff9a80', w: 4, r: 6 }); for (let i = 0; i < 5; i++) line(C, [[434 + i * 10, 404 + i * 2], [440 + i * 10, 434 + i * 1.6]], 2, '#5a0c08', 0.7);
+  const th = q => O.redThread(C, q, 6.5, { shadow: false }), lt = { dx: 6, dy: 3, rim: lit }, sh = () => X.shears(C, P0, aS, op, 236, 116, 36, { opH: 20 }), n0 = C.body.length, S0 = sh(); C.body.length = n0;
+  const o = { at: [236, 480], scale: 1.3, torso: 14, head: 4, lit: lt }, ring = (rc, a) => [rc[0] - Math.cos(a / 57.3) * 37, rc[1] - Math.sin(a / 57.3) * 37], gU = ring(S0.up.rc, -22), gD = ring(S0.dn.rc, -14), R = Q.seer(C, o, { f: { to: gU, hand: 'fist', abs: -22, dir: [0, 1] }, n: { to: gD, hand: 'fist', abs: -14, dir: [0, 1] } });
+  LOG(`cut hit ${P2(h1)} ${P2(h2)} rings ${P2(S0.up.rc)} ${P2(S0.dn.rc)} nS ${P2(R.n.S)} fS ${P2(R.f.S)} fE ${P2(R.f.E)} nE ${P2(R.n.E)}`); R.draw({ near: false });
+  PV.halo(C, cut, 120, 0.5, '#ff6a50'); PV.halo(C, e, 60, 0.6, '#ff6a50'); th([b, at(0.2), h1]); sh(); th([h2, at(0.8), e]);
+  // the bite: the two lengths meet between the edges, half cut through
+  th([[h1[0] - 2, h1[1]], cut]); th([cut, [h2[0] + 14, h2[1] - 2]]);
+  lt.dx = 2; lt.dy = 2; armOver(C, R, 'f', `M${R.f.W[0] - 40},0H1120V${gD[1] - 30}H${R.f.W[0] - 40}Z`); armOver(C, R, 'n', `M${R.n.S[0] + 24},0H1120V640H${R.n.S[0] + 24}Z`);
+  for (const [x, s] of [[cut[0] - 5, -1], [cut[0] + 5, 1]]) for (let i = 0; i < 6; i++) { const a = (r() - 0.5) * 2.4, l = 14 + r() * 18; line(C, [[x, cut[1]], [x + s * l * 0.4, cut[1] + a * 8], [x + s * l * (0.5 + r() * 0.4), cut[1] + a * 18]], 2.2, r() < 0.5 ? '#ff7a60' : '#c8281c'); }
   return C.svg();
 };

@@ -472,3 +472,20 @@ bear_the_burden	head 398,33,486,225 not wholly in the window
 bear_the_burden	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)
 sin_eater	anatomy: elbow_f at -167 degrees (allowed -160..81)
 turn_the_glass	anatomy: shoulder_n at -75 degrees (allowed -75..190)
+blood_for_blood	tilt 0 outside attack 2..8, clamped
+blood_for_blood	anatomy: ankle_n turned 59 degrees from rest (allowed -50..50)
+hasten_the_end	tilt 0 outside attack 2..8, clamped
+graveyard_dirt	tilt 0 outside attack 2..8, clamped
+graveyard_dirt	anatomy: ankle_n turned 62 degrees from rest (allowed -50..50)
+graveyard_dirt	anatomy: ankle_f turned -56 degrees from rest (allowed -50..50)
+death_watch	hand_n crosses the face
+death_watch	anatomy: shoulder_f at -172 degrees (allowed -75..190)
+rotting_word	tilt 0 outside attack 2..8, clamped
+blood_for_blood	tilt 0 outside attack 2..8, clamped
+blood_for_blood	anatomy: ankle_n turned 59 degrees from rest (allowed -50..50)
+blood_for_blood	tilt 0 outside attack 2..8, clamped
+blood_for_blood	anatomy: ankle_n turned 59 degrees from rest (allowed -50..50)
+blood_for_blood	tilt 0 outside attack 2..8, clamped
+blood_for_blood	anatomy: ankle_n turned 59 degrees from rest (allowed -50..50)
+blood_for_blood	tilt 0 outside attack 2..8, clamped
+blood_for_blood	anatomy: ankle_n turned 59 degrees from rest (allowed -50..50)

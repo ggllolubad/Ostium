@@ -311,3 +311,12 @@ al_ripen	n grip 30 deg off what the wrist can turn
 al_ripen	f grip 27 deg off what the wrist can turn
 al_ripen	n grip 30 deg off what the wrist can turn
 al_beak_mask	head 316,32,696,343 not wholly in the window
+al_hurled_pitch	f grip 18 deg off what the wrist can turn
+al_hurled_pitch	n grip 27 deg off what the wrist can turn
+al_refill	f grip 12 deg off what the wrist can turn
+al_refill	f grip 12 deg off what the wrist can turn
+fl_fire	foe height 1000 outside 330..560
+fl_iron	f falls 36 px short
+fl_iron	foe height 690 outside 330..560
+fl_iron	foe height 724 outside 330..560
+fl_iron	foe height 724 outside 330..560

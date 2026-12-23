@@ -1,3 +1,35 @@
+# Review m92
+- 1: hx:blood_for_blood
+- 2: hx:knell
+- 3: hx:spite
+- 4: hx:drain
+- 5: hx:the_final_hour
+- 6: hx:twist_the_pin
+- 7: hx:deaths_ledger
+- 8: hx:scapegoat
+- 9: hx:take_the_rot
+- 10: hx:pass_it_on
+- 11: hx:take_the_curse_in
+- 12: hx:hasten_the_end
+- 13: hx:cracked_glass
+- 14: hx:graveyard_dirt
+- 15: hx:salt_the_threshold
+- 16: hx:nine_tailors
+- 17: hx:knock_at_the_door
+- 18: hx:black_crape
+- 19: hx:evil_eye
+- 20: hx:mirrored_curse
+- 21: hx:hand_it_back
+- 22: hx:pawned_charm
+- 23: hx:bad_tidings
+- 24: hx:death_watch
+- 25: hx:pin_the_poppet
+- 26: hx:harbinger
+- 27: hx:passing_bell
+- 28: hx:rotting_word
+- 29: hx:prophet_of_doom
+- 30: hx:silver_lie
+
 CLEAN: 2, 8, 15, 19, 20, 25
 FIX: 1, 3, 4, 5, 6, 7, 9, 11, 12, 13, 14, 16, 17, 18, 21, 22, 23, 24, 26, 27, 28, 29, 30
 RESTAGE: 10

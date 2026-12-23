@@ -1,0 +1,18 @@
+'use strict';
+// Numb (redraw 2026-12-22). A winter orchard at sundown. The foe, near and tall at the left, has its long sword half way down on him -> he is under it on one knee, his palm turned up at the arm -> frost has it: arm, fist and blade stand stiff in one crust of ice, icicles hanging, the swing stopped a foot over his head; behind them the next one's axe arm has gone the same way.
+// Anchor: the foe's arm line. Layers: orchard -> far foe, its ice -> foe, arm, sword -> ice on them -> him -> his breath of frost from palm to arm.
+const K = require('../r2kit'), PV = require('../parts_pv'), M = require('../parts_el2'), Y = require('../parts_x2'), V = require('../parts_ve3'), { hy, f } = K;
+module.exports = () => {
+  const C = hy.card('el_frost_the_swing', { land: [560, 160], course: 'frost' }), L = [660, 286], lit = '#ffd8c4', O = V.orchard(C, {});
+  // a band of ice along a limb: pts its line, w half widths
+  const band = (pts, w, o) => { const c = PV.curve(pts, (pts.length - 1) * 4), rows = []; for (let i = 0; i < c.length; i += o.step || 2) { const a = c[Math.max(0, i - 1)], b = c[Math.min(c.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, n = [(b[1] - a[1]) / l, -(b[0] - a[0]) / l], t = i / (c.length - 1), k = w[0] + (w[1] - w[0]) * t; rows.push([[c[i][0] + n[0] * k * 1.1, c[i][1] + n[1] * k * 1.1], [c[i][0] - n[0] * k, c[i][1] - n[1] * k]]); } return V.iceShell(C, rows, Object.assign({ cols: 3, crown: 12, cracks: 2, op: 0.6 }, o)); };
+  { const x = 1072, F = Y.foe(C, [[x, 466], [x - 2, 410], [x, 356], [x + 4, 306], [x + 4, 278]], 0.48, -1, { L, lit, seed: 8, head: 4, rimW: 2.6, glow: 0.2 }); F.axe([x - 10, 306], [x - 54, 276], [x - 62, 210], -108, 60, 38, -1, 28); band([[x - 60, 214], [x - 54, 276], [x - 16, 302]], [12, 16], { seed: 5, cols: 2, crown: 5, cracks: 0, op: 0.7 }); V.hang(C, [[x - 50, 292, 34, 8], [x - 30, 306, 22, 7]]); }
+  const F = Y.foe(C, [[170, 620], [176, 510], [192, 410], [222, 318], [246, 250]], 1.12, 1, { L, lit, eyes: 'open', seed: 5, head: 10, rimW: 4, glow: 0.2 });
+  const sh = [258, 332], el = [420, 286], wr = [446, 124], an = 23, u = [Math.cos(an / 57.3), Math.sin(an / 57.3)], B = (d, y = 0) => [wr[0] + u[0] * d - u[1] * y, wr[1] + u[1] * d + u[0] * y]; F.sword(sh, el, wr, an, 366, 17);
+  V.hang(C, [[322, 352, 46, 13], [358, 346, 92, 19], [390, 338, 54, 14], [420, 326, 74, 17], ...[[64, 34, 11], [104, 70, 16], [142, 40, 11], [186, 84, 16], [226, 36, 10], [268, 50, 11]].map(([d, l, w]) => [...B(d, 14), l, w])]);
+  band([[312, 318], [370, 306], [416, 282], [434, 212], [444, 150]], [34, 27], { seed: 6, crown: 10, op: 0.5 }); band([B(48, -4), B(110, -4), B(170, -4), B(230, -3), B(290, -2)], [17, 10], { seed: 9, crown: 24, cols: 2, cracks: 1, op: 0.7 });
+  M.rime(C, B(60, -16), 34, 12, { seed: 5, fr: 0, a: an }); M.rime(C, [430, 258], 26, 14, { seed: 7, fr: 0, a: -50 });
+  const sc = 1.0, R = M.mage(C, { torso: 14, head: -26 }, { at: [930, 446], scale: sc, mirror: true, course: 'frost', legs: { n: { k: [888, 590], a: [1020, 584] }, f: { a: [806, 578] } } }, { n: { to: [772, 340], open: true, bend: 1, len: 1.3, wrist: -34, spread: 0.7, curl: 0.05 }, f: { to: [840, 480], open: true, bend: 1, len: 1 } });
+  R.shadow(920, 606, 170); R.draw(); R.eye(); R.veins('n'); { const h = R.wr_n, p = [h[0] - 26, h[1] - 26]; M.cast(C, 'frost', p, [500, 214], { w: 50, sag: 34, k: 0.8, seed: 5 }); }
+  return C.svg();
+};

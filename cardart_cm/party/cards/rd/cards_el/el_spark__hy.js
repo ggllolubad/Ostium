@@ -1,19 +1,21 @@
 'use strict';
-// Spark (repair 2026-12-21). A wine cellar, his fist big in the foreground: the thumb has just snapped up -> one bright grain of the course has left the nail in a rising arc -> it has come down on the
-// shoulder of a foe walking off down the vault and gone off, small and fierce; the foe wrenches round under it, clutching the arm.
-// Anchor: the thumbnail and the foe's shoulder. Layers: cellar -> foe -> hit -> arc and grain -> him -> the big fist.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), { hy, f, smooth } = K;
+// Spark (repair 2026-12-21; repaired by EI, 2026-12-23). A wine cellar, his hand near us: the forefinger has just snapped off the thumb -> one live grain of the course has left its nail in a rising arc, its tail behind it -> it has
+// come down on the shoulder of the foe in the vault and gone off there, small and fierce; the foe rears from it, sword hanging in the far fist.
+// Anchor: the fingernail and the foe's shoulder. Layers: cellar -> foe -> hit -> arc and grain -> him -> his flicking hand, cuff, sleeve.
+const Z = require('../parts_el15'), { E9, PV, M, E, E6, hy, G, smooth, foe7, solid, SOFT } = Z;
 module.exports = (course = 'fire') => {
   const C = hy.card('el_spark', { land: [760, 250], course }), cl = M.CC[course][3], c = E.wineCellar(C, {});
-  const p = c.P(0.5, 0, 2.05), k = c.s(2.05) * 1.8 / 490, sh0 = [p[0] - 70 * k, p[1] - 270 * k];
-  PV.halo(C, [p[0], p[1] - 260 * k], 300, 0.5, '#8a6a48');
-  const F = E.stand(C, p, k, { bend: [10, 2, -10, 0, 22], dy: [0, 0, 4, 8, 14], face: 1, head: -4, L: sh0, lit: cl, eyes: 'slit', seed: 4, glow: 0.3, far: { el: [120, -170], wr: [150, -78], hand: 'open', sh: [40, -240] }, near: { el: [64, -156], wr: [-34, -204], hand: 'open', sh: [50, -236] } });
-  const q = F.at(23.6, -0.96); M.take(C, course, F, { c: [q[0] + 34, q[1] + 84], r: 40 }, {}); M.hit(C, course, q, 62, { dir: [0.6, 0.8], avoid: F.eyesAt.map(e => [...e, 30]) });
-  const at = [120, 700], R = M.mage(C, { torso: 8, head: -6 }, { at, scale: 1.75, course, legs: null, bag: false }, { n: { to: [404, 470], open: true, bend: 1, len: 1.1 } }), wr = [404, 470], H = E.handFlick(C, wr, -8, 1.2, { side: 1, course });
+  const pf = c.P(0.66, 0, 2.2); PV.halo(C, [pf[0], pf[1] - 260], 300, 0.5, '#8a6a48'); Z.contact(C, pf, 0.9);
+  const F = foe7(C, c, [0.66, 2.2], { bend: [-4, 0, 14, 34, 46], dy: [0, 0, 4, 10, 14], face: -1, head: -12, L: [pf[0] - 120, pf[1] - 260], lit: cl, eyes: 'wide', seed: 4, glow: 0.3 }), k = F.k;
+  F.sword([58, -262], [112, -190], [118, -112], 58, 140, 10); F.arm([-14, -266], [-84, -190], [-136, -206], 'open');
+  const q = F.at(23.4, 0.86); solid(C, F, () => { Z.take11(C, course, F, { c: [q[0] + 20, q[1] + 78], r: 44 }, { seed: 4 }, q, 44); Z.hit11(C, course, q, 52, { dir: [0.6, 0.6], avoid: F.keep(34), seed: 5 }); }); F.eyes();
+  const at = [104, 720], wr = [368, 486], hk = 0.74, ha = 8, R = M.mage(C, { torso: 8, head: -6 }, { at, scale: 1.75, course, legs: null, bag: false }, { n: { to: wr, open: true, bend: 1, len: 1.1 } }), H = Z.flickHand(C, wr, hk, course, { a: -ha });
   R.draw({ near: false }); R.eye();
   // the grain's way: up off the nail and down on the shoulder
-  const n = H.nail, way = PV.curve([n, [n[0] + 44, n[1] - 84], [(n[0] + q[0]) / 2 + 26, Math.min(n[1], q[1]) - 92], [q[0] - 40, q[1] - 44], q], 60); PV.arcStreak(C, way.slice(3, 53), 1.5, 9, { col: M.CC[course][1], op: 0.75 }); const g = way[17], g1 = way[20]; M.grain(C, course, g, 17, { dir: [g1[0] - g[0], g1[1] - g[1]], tail: 5 }); M.light(C, course, n, 70, 0.8);
-  R.top('n', ['mouth', 'fore', 'sleeve'], true); H.draw(); R.veins('n', course, 1, 0.46, 0.95);
+  const n = H.nail, way = PV.curve([n, [n[0] + 40, n[1] - 74], [(n[0] + q[0]) / 2 - 4, Math.min(n[1], q[1]) - 84], [q[0] - 50, q[1] - 62], q], 60), tr = way.slice(2, 57);
+  C.raw(`<path d="${smooth(tr.filter((_, i) => i % 5 === 0), false)}" stroke="${cl}" stroke-width="18" fill="none" opacity="0.3" ${SOFT}/>`); PV.arcStreak(C, tr, 1.2, 6, { col: course === 'void' ? '#a274e0' : M.CC[course][1], op: 0.55 });
+  Z.grain15(C, course, way, 0.22, 0.6, 14, { seed: 6 });
+  M.light(C, course, n, 60, 0.9); const S = E6.sleeve6(C, R.el_n, wr, -ha, 50 * hk, {}); R.top('n', ['mouth', 'fore', 'sleeve'], true); E9.graded(C, () => { S.back(); H.draw(); S.front(); }); R.top('n', ['sleeve']);
   return C.svg();
 };
 module.exports.courses = true;

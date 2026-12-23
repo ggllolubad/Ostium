@@ -1,7 +1,7 @@
 'use strict';
 // Repetition (OC, 2026-12-23). A temple terrace at sunset. She strikes the first of five bronze gongs -> each answers the one before it, the same note five times -> and each ring of sound throws one more foe over backward.
 // Anchor: the row of gongs. Layers: sky, mountains, mist, pines -> balustrade, terrace -> beam and posts, gongs -> rings -> foes -> her, beater.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A2 = require('../parts_al2'), B = require('../parts_bm'), Q = require('../parts_or4'), V = require('../parts_or5'), G = require('../parts_or6'), { hy, f } = K, { body, line, rng, PL, S, SOFT, clip, lg, rg, path, INK, mix, L2 } = Q.T, { dir, add, mul, sub, frame } = G.T6;
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A2 = require('../parts_al2'), B = require('../parts_bm'), Q = require('../parts_or4'), V = require('../parts_or5'), G = require('../parts_or6'), OF = require('../parts_orf'), { hy, f } = K, { body, line, rng, PL, S, SOFT, clip, lg, rg, path, INK, mix, L2 } = Q.T, { dir, add, mul, sub, frame } = G.T6;
 module.exports = () => {
   const C = hy.card('or_repetition', { land: [620, 250] }), r = rng(5), lit = '#ffe0a0', xs = [196, 384, 572, 760, 948], gy = 214, R = 68, by = 106;
   path(C, 'M-10,-10H1130V500H-10Z', lg(C, [[0, '#3c7c94'], [0.45, '#a8c4a8'], [0.8, '#ffd890'], [1, '#ffb868']], 0, 0, 0, 440)); C.raw(`<circle cx="664" cy="356" r="58" fill="#fff4d0"/>`); PV.halo(C, [664, 356], 380, 0.8, '#ffe0a0');
@@ -21,13 +21,16 @@ module.exports = () => {
   xs.forEach((x, i) => { PV.halo(C, [x, gy], 120, 0.5, '#ffd070'); G.gong(C, [x, gy], R, by + 26, { seed: i + 3 }); });
   // the sound, the same every time
   xs.forEach((x, i) => { G.tolls(C, [x, gy], -30, 120, [[R + 13, 3, 1], [R + 25, 3.6, 1], [R + 39, 4.4, 0.95], [R + 55, 5.4, 0.9]]); });
-  // the foes, each thrown a little less far than the last
-  const FO = [{ x: 386, lean: [-30, -18, 4, 32, 50], dy: [0, 0, 2, 12, 20], hd: -26, a1: [[-6, -178], [-50, -216]], a2: [[96, -138], [110, -84]], w: 'sword' }, { x: 600, lean: [-26, -14, 4, 28, 42], dy: [0, 0, 0, 8, 14], hd: -22, a1: [[-44, -130], [-34, -182]], a2: [[90, -138], [98, -84]], w: 'held' }, { x: 800, lean: [-20, -10, 4, 20, 32], dy: [0, 0, 0, 4, 6], hd: -16, a1: [[-40, -156], [-62, -208]], a2: [[78, -134], [84, -80]], w: 'axe' }, { x: 980, lean: [-12, -8, 2, 12, 20], dy: [0, 0, 0, 2, 4], hd: -12, a1: [[-52, -146], [-54, -204]], a2: [[74, -140], [76, -80]], w: 'sword2' }];
-  FO.forEach((q, i) => { const y = 590, H = 272, k = 0.41, F = { k, lean: q.lean, dy: q.dy }, sp = G.spineOf([q.x, y], H, F), sh = L2(sp[3], sp[4], 0.45), T = p => [q.x + p[0], y + p[1]], rim = '#f0c890'; V.under(C, q.x - 6, y, 66, 7, 0.55);
-    Q.T.backArm(C, { col: '#0c0908' }, add(sh, [14, 4]), T(q.a2[0]), T(q.a2[1]), k, q.w === 'sword2' ? 'fist' : 'open', rim);
-    const M = G.foe(C, [q.x, y], H, -1, { ...F, L: [500, 200], lit, eyes: 'wide', head: q.hd, seed: 4 + i, glow: 0.2, shadow: false, rimW: 2.8, w: [130, 104, 86, 80, 42] }), s1 = M.at(24.4, 0.1), e = T(q.a1[0]), w = T(q.a1[1]);
-    if (q.w === 'held') M.sword(s1, e, w, -84, 80, 5); else M.arm(s1, e, w, 'open');
-    const fl = [[T([-30, -286]), -28], [T([14, -318]), 0], [T([44, -322]), 0]][i]; if (q.w === 'sword') require('../parts_bw').sword(C, fl[0], add(fl[0], [96, -44]), { w: 6 }); if (q.w === 'axe') { const Z = frame(T([10, -288]), 24); require('../parts_bw').battleAxe(C, Z(-46, 0), Z(40, 0), { sd: -1, W: 36 }); } if (q.w === 'cleaver') { const h = T(q.a2[1]), u = dir(70); require('../parts_hx').steelCleaver(C, h, u, 1, 0.5, {}); PV.gripFist(C, sub(h, mul(u, 6)), u, k, { col: M.col, rim, op: 0.9 }); } if (q.w === 'sword2') { const h = T(q.a2[1]), u = dir(76); require('../parts_bw').sword(C, h, add(h, mul(u, 78)), { w: 5 }); PV.gripFist(C, h, u, k, { col: M.col, rim, op: 0.9 }); } });
+  // the foes: hands clapped to their hoods against the noise, blades dropped; the last still has his
+  const FO = [{ x: 396, lean: [-20, -12, 2, 20, 32], dy: [0, 0, 1, 6, 10], hd: -12, near: { el: [-20, -146], wr: [38, -190], a: -66 }, far: { el: [106, -172], wr: [82, -214], a: -140 } }, { x: 604, lean: [-22, -12, 4, 22, 34], dy: [0, 0, 0, 5, 9], hd: -10, near: { el: [-12, -138], wr: [44, -186], a: -78 }, open: [[90, -142], [98, -92]] }, { x: 830, lean: [16, 6, -4, -22, -38], dy: [0, 0, 2, 12, 22], hd: 16, near: { el: [-80, -112], wr: [-48, -176], a: -58 }, far: { el: [40, -138], wr: [-6, -204], a: -152 } }, { x: 1000, lean: [-10, -6, 2, 10, 16], dy: [0, 0, 0, 2, 3], hd: -8, far: { el: [90, -168], wr: [66, -218], a: -136 }, sword: [[-50, -140], [-72, -94]] }];
+  FO.forEach((q, i) => { const y = 592, H = 276, k = 0.42, F = { k, lean: q.lean, dy: q.dy }, sp = G.spineOf([q.x, y], H, F), sh = L2(sp[3], sp[4], 0.45), T = p => [q.x + p[0], y + p[1]], rim = '#f0c890'; V.under(C, q.x - 6, y, 66, 7, 0.55);
+    if (q.open) Q.T.backArm(C, { col: '#0c0908' }, add(sh, [14, 4]), T(q.open[0]), T(q.open[1]), k, 'open', rim);
+    if (q.far) Q.T.backArm(C, { col: '#0c0908' }, add(sh, [14, 6]), T(q.far.el), T(q.far.wr), k, null, rim);
+    const M = G.foe(C, [q.x, y], H, -1, { ...F, L: [500, 200], lit, eyes: 'wide', head: q.hd, seed: 4 + i, glow: 0.2, shadow: false, rimW: 2.8, w: [130, 104, 86, 80, 42] }), s1 = M.at(24.4, 0.1);
+    if (q.far) OF.flatHand(C, M.col, T(q.far.wr), q.far.a, k * 0.98, { rim, m: -1 });
+    if (q.near) OF.clapArm(C, M, s1, T(q.near.el), T(q.near.wr), q.near.a, { k, rim, m: -1 });
+    if (q.sword) { const w = T(q.sword[1]), u = dir(102); Q.T.backArm(C, M, s1, T(q.sword[0]), w, k, null, rim); require('../parts_bw').sword(C, w, add(w, mul(u, 82)), { w: 6 }); PV.gripFist(C, w, u, k * 1.1, { col: M.col, rim, op: 0.95 }); } });
+  { const W = require('../parts_bw'); W.sword(C, [286, 566], [214, 588], { w: 6 }); W.sword(C, [704, 580], [766, 590], { w: 5.4 }); const Z = frame([486, 582], 4); W.battleAxe(C, Z(-46, 0), Z(40, 0), { sd: -1, W: 36 }); }
   // her
   V.under(C, 92, 596, 90, 8, 0.55); const fx = [150, 322], ba = -64, R0 = Q.seer(C, { at: [84, 402], scale: 0.64, torso: -2, head: -8, lit: { dx: -4, dy: 3, rim: lit } }, { n: { to: fx, hand: 'fist', a: -40 }, f: { to: [180, 400], hand: 'open', a: 0, dir: [0, 1] } });
   for (const [a, l] of [[-20, 24], [12, 30], [44, 24], [-54, 22]]) { const u = dir(a), p = add([196, 252], mul(u, 26)); line(C, [p, add(p, mul(u, l))], 3.2, '#fff4c0', 0.95); }
