@@ -1,0 +1,18 @@
+{
+ "room": "mire_drown",
+ "lights": [
+  {
+   "u": 0.4034,
+   "v": 0.7896,
+   "kind": "flame",
+   "col": [
+    1.0,
+    0.845,
+    0.659
+   ],
+   "I": 0.665,
+   "range": 180.4
+  }
+ ],
+ "made_by": "tools/art/room_lights.py"
+}
