@@ -11,7 +11,7 @@ module.exports = () => {
   // the plate goes on over both sleeves: each comes out of its own armhole, no edge across the joint
   const F = Z.frozenPlate(C, [700, 390], { hit, sx: 0.78, hood: () => Y.foe(C, sp, 1.36, -1, O) });
   Z.plateFlake(C, F.h, [hit[0] - 40, 548], 40, { sq: 0.72, k: 0.9 });
-  Q1.roundMace(C, [hit[0] + 37, hit[1] - 60], 30, 70, { haft: 900, w: 30 });   // round flanged head, its lower face just in the hole
+  Q1.roundMace(C, [hit[0] + 40, hit[1] - 66], 30, 78, { haft: 900, w: 30 });   // round flanged head, its lower face just in the hole
   Z.touchBurst(C, hit, 40, 3, 6);
   C.raw('</g>'); PV.snowFall(C, 30, 6);
   return C.svg();
