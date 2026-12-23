@@ -7,7 +7,7 @@ module.exports = () => {
   const C = hy.card('bw_glacier_wall', { land: [560, 260] }), L = [330, 200], r = PV.rng11(6), S = (q, t, o) => W.iceSlab(C, q, t, Object.assign({ L }, o));
   W.frozenSea(C);
   // him, behind the wall: braced, mace up over it
-  const R = W.him(C, { torso: 14, head: 4 }, { at: [930, 372], scale: 0.86, mirror: true, hide: ['thigh_n', 'shin_n', 'foot_n', 'thigh_f', 'shin_f', 'foot_f'], lit: { rim: '#d8ecf4' } }, { n: { to: [1000, 236], mace: true, grip: -100, len: 1.4, bend: -1 }, f: { to: [800, 250], open: true, len: 1.45, bend: 1, spread: 0.4 } }); R.draw();
+  const R = W.him(C, { torso: 14, head: 4 }, { at: [930, 372], scale: 0.86, mirror: true, hide: ['thigh_n', 'shin_n', 'foot_n', 'thigh_f', 'shin_f', 'foot_f'], lit: { rim: '#d8ecf4' } }, { n: { to: [1000, 264], mace: true, grip: -100, len: 1.4, bend: -1 }, f: { to: [800, 250], open: true, len: 1.45, bend: 1, spread: 0.4 } }); R.draw();
   S([[1010, 600], [1000, 430], [1040, 350], [1100, 372], [1150, 330], [1150, 610]], [-26, -14], { seed: 8, snow: [[[1004, 420], [1044, 350], 10], [[1044, 350], [1104, 370], 12]] });
   S([[596, 590], [560, 420], [600, 300], [668, 250], [724, 330], [742, 600]], [24, -12], { seed: 5, snow: [[[602, 296], [670, 248], 12]] });
   // the big slabs

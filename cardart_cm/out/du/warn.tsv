@@ -688,3 +688,13 @@ du_staunch	head 430,28,612,458 not wholly in the window
 du_staunch	anatomy: ankle_f turned -63 degrees from rest (allowed -50..50)
 du_open_guard	head 458,41,587,214 not wholly in the window
 du_let_the_fever_out	anatomy: ankle_n turned -109 degrees from rest (allowed -50..50)
+du_turn_of_the_wrist	tilt 0 outside attack 2..8, clamped
+du_turn_of_the_wrist	head -360,-109,368,920 not wholly in the window
+du_staunch	head 430,28,612,458 not wholly in the window
+du_staunch	anatomy: ankle_f turned -63 degrees from rest (allowed -50..50)
+du_let_the_fever_out	anatomy: ankle_n turned -109 degrees from rest (allowed -50..50)
+du_let_the_fever_out	anatomy: ankle_n turned -109 degrees from rest (allowed -50..50)
+du_staunch	head 430,28,612,458 not wholly in the window
+du_staunch	anatomy: ankle_f turned -63 degrees from rest (allowed -50..50)
+du_let_the_fever_out	anatomy: ankle_n turned -109 degrees from rest (allowed -50..50)
+du_let_the_fever_out	anatomy: ankle_n turned -109 degrees from rest (allowed -50..50)

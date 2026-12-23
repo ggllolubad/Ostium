@@ -12,7 +12,7 @@ module.exports = () => {
   const hit = 0.42, cx = 664, W = 98, cup = Z.offerCup(C, [cx, 468], W, 590, { q: hit });
   Z.trickle(C, [[cx + W * 0.62, 486], [cx + W * 0.7, 506], [cx + W * 0.56, 526], [cx + W * 0.34, 536]], 6, 7, { bead: true });
   // her arm: bare from the torn sleeve down, the hand hanging from the wrist
-  K.lit(C, () => arm.put(), { dx: -2, dy: 3, rim: '#d8a880' });
+  J.litClean(C, { draw: () => arm.put() }, { dx: -2, dy: 3, rim: '#d8a880' });
   HZ.underShawl(C, R, [[50, -22], [58, 6], [46, 36], [20, 60], [-12, 74]].map(p => [sh[0] + p[0], sh[1] + p[1]]), arm, s, { dx: -6, dy: 4, rim: lit }, { into: [-0.8, -0.6], deep: 62, ext: 6, w: 7, top: [0.3, 1.0], both: 1.1 });
   let h; J.plain(C, () => { h = E6.hand6(C, wr, 50, 0.54, { fade: true, sk: '#b09a82', light: 0, side: 1, fg: { thumb: { d: -34, b: [22] }, index: { d: -8, b: [12, 12] }, middle: { d: 0, b: [12, 14] }, ring: { d: 7, b: [14, 14] }, little: { d: 15, b: [16, 14] } } }); h.draw(); }); require('../parts_hxr').wraps(C, [wr[0] + 1, wr[1] + 1], 28, 14.5, { n: 3 });
   // the wound: a foe's arrow, broken off; the blood finds its own ways down

@@ -12,8 +12,8 @@ module.exports = () => {
   hole(e0, 8); const sp = (x0, x1, w) => C.raw(`<path d="M${S.S(x0, -w).map(f)}L${S.S(x1, -w * 0.5).map(f)}L${S.S(x1 + 14, 0).map(f)}L${S.S(x1, w * 0.4).map(f)}L${S.S(x0, w).map(f)}Z" fill="#a01c12" stroke="#3a0605" stroke-width="2.4" stroke-linejoin="round"/><path d="M${S.S(x0 + 4, -w * 0.4).map(f)}L${S.S(x1, -w * 0.2).map(f)}" stroke="#ff9a80" stroke-width="2.4" opacity="0.8"/>`);
   sp(182, 226, 5); PV.bleed(C, [e0[0] - 2, e0[1] + 12], 84, 7, 3); PV.bleed(C, [e0[0] + 14, e0[1] + 8], 52, 5, 8); PV.bleed(C, [e1[0] + 10, e1[1] + 18], 60, 6, 5); U.drops(C, [690, 330], [676, 420], 5, { r0: 5, spread: 16, sag: 8 });
   F.arm([1040, 440], [1000, 540], [880, 520], 'open', true);
-  HX.steelCleaver(C, [588, 118], [Math.cos(-2.5), Math.sin(-2.5)], -1, 1.05, {});
-  const R = W.him(C, { torso: 10, head: -10 }, { at: [220, 664], scale: 1.36, hide: ['thigh_n', 'shin_n', 'foot_n', 'thigh_f', 'shin_f', 'foot_f'] }, { n: { to: [490, 430], len: 1.25, bend: 1, grip: 48 }, f: { to: [92, 330], mace: true, grip: -84, len: 1.5, bend: -1 } });
+  HX.steelCleaver(C, [588, 138], [Math.cos(-2.5), Math.sin(-2.5)], -1, 1.05, {});
+  const R = W.him(C, { torso: 10, head: -10 }, { at: [220, 664], scale: 1.36, hide: ['thigh_n', 'shin_n', 'foot_n', 'thigh_f', 'shin_f', 'foot_f'] }, { n: { to: [490, 430], len: 1.25, bend: 1, grip: 48 }, f: { to: [90, 396], mace: true, grip: -84, len: 1.5, bend: -1 } });
   R.draw(); B.buckler(C, c, 138, a, { part: 'dish' });
   return C.svg();
 };

@@ -9,4 +9,4 @@ module.exports = () => { const C = hy.card('bm_ease_their_burden', { land: [500,
   const c = P.S.f; LV.sharedCloak(C, h, c, { lit }); 
   // his arm lies over the cloak along her shoulders; the front of the cloak falls from HIS shoulder over the root of that arm, so it comes out from under the cloth
   C.def('<clipPath id="etb"><path d="M200,280H519V500H200Z"/></clipPath>'); C.raw('<g clip-path="url(#etb)">'); LV.calm(C, () => LV.solid(C, () => P.over(['arm_f'])), 0.35); C.raw('</g>'); LV.cloakFront(C, c, { lit });
-  LV.calm(C, () => LV.solid(C, () => require('../parts_or2').palm(C, [h[0] + 12, h[1] + 2], 158, 1.3, { skin: '#6a4a30', spread: 0.34, curl: 0.02, flip: true })), 0.1); return C.svg(); };
+  LV.calm(C, () => require('../parts_fix8').layGlove(C, [h[0] + 22, h[1] + 6], 178, 1.12, { lit, flip: true, col: '#6a4a30', fan: 0.7 }), 0.1); return C.svg(); };

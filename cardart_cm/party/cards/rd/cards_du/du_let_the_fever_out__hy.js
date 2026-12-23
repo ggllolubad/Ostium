@@ -15,8 +15,9 @@ module.exports = () => {
   // the cup, the steadying hand
   const fs = H.fist('f'); X1.hornCup(C, [fs[0] + 5, fs[1] + 2], 0.86); H.top(['hand_f']);
   // his arm goes across behind their bowed head; the hand comes down on top of the near shoulder, fingers open over the sleeve
-  D9.under(C, R, ['head', 'upperarm_n', () => B4.inside(C, 'M0,196H1120V700H0ZM0,0H654V196H0Z', () => R.top(['torso']))], () => LV.rough(C, () => D9.coatSleeve(C, [556, 206], [610, 196], [670, 189], { k: 1, r: [23, 22, 17], lit, cuff: 1, dx: 0, dy: 0 })));
-  LV.openGlove(C, [668, 201], 38, 1.12, { spread: 0.42, curl: 0.25, rim: lit, dx: 2, dy: 3 });
+  D9.under(C, R, ['head', 'upperarm_n', () => B4.inside(C, 'M0,196H1120V700H0ZM0,0H654V196H0Z', () => R.top(['torso']))], () => LV.rough(C, () => require('../parts_fxe').foldedArm(C, [524, 214], [596, 192], [670, 190], 0.92, { col: '#5c4e42', dark: '#16100c', lite: '#a8947c', to: 1 })));
+  C.raw('<path d="M640,264Q672,276 708,268" fill="none" stroke="#0c0806" stroke-width="12" opacity="0.4" filter="url(#soft)"/><path d="M642,261Q672,271 708,264" fill="none" stroke="#1a110c" stroke-width="4.4" stroke-linecap="round"/>'); // the shoulder cloth ends in a hem over the sleeve
+  LV.openGlove(C, [664, 194], 40, 1.12, { spread: 0.42, curl: 0.25, rim: lit, dx: 2, dy: 3 });
   C.raw(`<path d="${smooth([[-50, 8], [-28, -4], [-6, -8], [18, -4], [48, 8], [20, 14], [-24, 14]].map(p => [pc[0] + p[0], pc[1] + p[1]]), true, 0.6)}" fill="${body}" stroke="#0c1004" stroke-width="3"/>`); VZ.roundSick(C, [m[0] - 1, m[1] + 1], pc[1] + 2, { seed: 5 }); B.front(); R.top(['hand_f', 'hand_n']); U.LOG('fever3 ' + m.map(Math.round) + ' duel ' + H.bbox('head').map(Math.round) + ' alch ' + R.bbox('head').map(Math.round));
   return C.svg();
 };

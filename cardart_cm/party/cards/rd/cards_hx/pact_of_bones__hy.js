@@ -6,8 +6,7 @@ module.exports = () => {
   const C = hy.card('pact_of_bones', { land: [640, 380] }), lit = '#ffc4b0', sk = J.SK || '#b8967a'; N.rookTree2(C);
   const s = 1.7, o = { at: [190, 540], scale: s, hide: ['pin', 'poppet', 'upperarm_n', 'forearm_n', 'hand_n', 'upperarm_f', 'forearm_f', 'hand_f'] }, R = U.fit(C, 'hexweaver', { drained: true, torso: 4, head: 8 }, o, {});
   const sh = R.J('upperarm_n'), c = [622, 484], Rk = 104, wr = [536, 334], el = [sh[0] + 158, sh[1] + 86], arm = Z.bareArm(C, R, s, sh, el, wr, { sleeve: 0, seed: 7, end: 9 }), q = arm.at; if (process.env.HXDBG) require('fs').appendFileSync('/tmp/du.log', 'HY pact ' + [sh, el, wr].join(' ') + '\n');
-  const fw = [502, 538]; L6.farArm(C, [sh[0] + 112, sh[1] + 40], [sh[0] + 196, sh[1] + 170], fw, 1.5, { over: 0.24 });
-  J.litClean(C, R, { dx: 6, dy: 4, rim: lit });
+  const fw = [502, 538]; require('../parts_hxz').farUnder(C, R, { dx: 6, dy: 4, rim: lit }, () => require('../parts_hxz').bentArm(C, [sh[0] + 112, sh[1] + 40], [sh[0] + 196, sh[1] + 170], fw, 1.5, { cuff: 0.34, cords: true }));
   const Q = H.crowSkull(C, c, Rk, 8);
   C.raw(`<path d="${smooth([[-0.3, -0.94], [0.0, -1.03], [0.42, -0.99], [0.68, -0.8], [0.5, -0.72], [0.34, -0.8], [0.12, -0.82], [-0.12, -0.83]].map(p => Q(...p)), true, 0.9)}" fill="#a01c12" stroke="#2c0403" stroke-width="3.5"/>`); C.raw(`<path d="${smooth([[-0.1, -0.93], [0.2, -0.95], [0.5, -0.85]].map(p => Q(...p)), false)}" stroke="#ff9a80" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.8"/>`);
   for (const [z, w, k] of [[[[0.26, -0.86], [0.3, -0.6], [0.26, -0.34], [0.31, -0.1]], 5.4, 1], [[[-0.02, -0.9], [-0.2, -0.56], [-0.27, -0.16]], 4, 2], [[[0.6, -0.78], [0.96, -0.5], [1.3, -0.34], [1.44, -0.08]], 4.4, 3]]) N.unevenRun(C, z.map(p => Q(...p)), [[0, w * 1.5], [0.25, w * 0.7], [0.6, w * 1.1], [0.85, w * 0.6], [1, w * 1.3]], k); H.bloodDrop(C, Q(0.32, 0.1), 4);

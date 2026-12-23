@@ -10,9 +10,9 @@ module.exports = (course = 'fire') => Z.softWater15(() => {
   const k2 = 2.1, hb = 43, ch = Math.cos(hb / 57.3), sh = Math.sin(hb / 57.3), at2 = (x, y) => [(x * ch + y * sh) * k2, (x * sh - y * ch) * k2], sc = [rp[0] + 4, rp[1] - 12], o2 = at2(140, -52), wf = [sc[0] - o2[0], sc[1] - o2[1]];
   const H2 = E6.hand6(C, wf, hb, k2, { course, side: -1, fg: { thumb: { d: -40, seg: [52, 48], b: [32], w: 30 }, index: { d: 24, seg: [38, 25, 18], b: [-22, -34], w: 26 }, middle: { d: 20, seg: [38, 24, 15], b: [-12, -22] }, ring: { d: 22, seg: [36, 22, 14], b: [-10, -18] }, little: { d: 28, seg: [28, 17, 12], b: [-8, -14] } } });
   PV.halo(C, [300, 420], 420, 0.4, '#0a0808'); M.light(C, course, rp, 420, 0.4);
-  const S1 = E6.sleeve6(C, [-120, 560], wn, ha, 27 * k1, {}), S2 = E6.sleeve6(C, [-140, -70], wf, hb, 27 * k2, { col: '#5e5240', lite: '#a8997a' }); E9.graded(C, () => { S1.back(); H1.draw(); S1.front(); });
+  const S1 = E6.sleeve6(C, [-120, 560], wn, ha, 27 * k1, {}), S2 = E6.sleeve6(C, [-140, -70], wf, hb, 27 * k2, { col: '#5e5240', lite: '#a8997a' }); E9.graded(C, () => { S1.back(); H1.draw(); N22.knuckles22(C, H1, k1, {}); S1.front(); });
   M.light(C, course, rp, 260, 0.8); Z.ring21(C, rp, ha - 3, 37 * k1 * 1.04, course, { z: 1.0 });
-  E9.graded(C, () => { S2.back(); H2.draw(); S2.front(); }); void E4;
+  E9.graded(C, () => { S2.back(); H2.draw(); N22.knuckles22(C, H2, k2, {}); S2.front(); }); void E4;
   return C.svg();
 });
 module.exports.courses = true;

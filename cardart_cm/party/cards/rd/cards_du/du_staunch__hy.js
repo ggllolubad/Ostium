@@ -1,9 +1,9 @@
 'use strict';
 // Staunch (redrawn 2026-12-22, pulled back). By a garden wall at evening, the fight over for him. The Duelist is down on one knee, his forward thigh cut above the knee -> he has bound a linen band round it, stuck a stick through the knot and turns it with both fists -> below the band the blood has stopped short.
 // Anchor: the band and the stick. Layers: wall -> dropped blade -> him -> cut -> band -> stick -> fists.
-const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), D = require('../parts_du'), D3 = require('../parts_du3'), D6 = require('../parts_du6'), Y = require('../parts_x2'), BM = require('../parts_bm'), O2 = require('../parts_or2'), X1 = require('../parts_fix1'), { hy } = K;
+const K = require('../r2kit'), LM = require('../parts_lvm'), PV = require('../parts_pv'), U = require('../parts_du2'), D = require('../parts_du'), D3 = require('../parts_du3'), D6 = require('../parts_du6'), Y = require('../parts_x2'), BM = require('../parts_bm'), O2 = require('../parts_or2'), X1 = require('../parts_fix1'), { hy } = K;
 module.exports = () => { const C = hy.card('du_staunch', { land: [560, 380] }), lit = '#ffdca8'; X1.eveningWall(C);  D6.steel(C, [850, 560], 6, 220, { w: 9 });
   const o = { at: [360, 446], scale: 1.55, hide: ['rapier', 'dagger'] }, g = [490, 384], h = [616, 362], R = U.fit(C, 'duelist', { torso: 24, head: 16, cape: -16, sash: -10 }, o, { n: g, f: h, feet: { n: [636, 664], f: [114, 688] }, heel: { f: 66 } }); K.lit(C, () => R.draw(), { dx: 5, dy: 5, rim: lit });
   const S = D.section(R, 'thigh_n', 'shin_n', 0.5), W2 = D.section(R, 'thigh_n', 'shin_n', 0.8), q = (e, x, t) => [e.c[0] + e.u[0] * x + e.n[0] * (e.lo + (e.hi - e.lo) * t), e.c[1] + e.u[1] * x + e.n[1] * (e.lo + (e.hi - e.lo) * t)];
-  { X1.legGash(C, q(W2, -20, 0.1), q(W2, 18, 0.78), 20, [[0.5, 38, 5.5], [0.8, 20, 4.5]]); X1.linenBand(C, S, 70); }
+  { LM.clothTear(C, q(W2, -21, 0.24), q(W2, 17, 0.62), 10); X1.linenBand(C, S, 70); }
   const k = q(S, 2, -0.02); const ce = b => { const e = R.bbox(b); return [(e[0] + e[2]) / 2, (e[1] + e[3]) / 2]; }; X1.twistStick(C, k, ce('hand_n'), ce('hand_f')); R.top(['hand_f']); R.top(['hand_n']); C.raw('<ellipse cx="629" cy="556" rx="15" ry="24" fill="#46342a" filter="url(#soft)"/>'); return C.svg(); };

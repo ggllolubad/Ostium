@@ -1,10 +1,8 @@
 'use strict';
 // Closing Whirl (batch du-F, 2026-12-22). A beech ride in red leaf, low sun down its length. He comes out of the last turn low on one knee-bent leg, one foot still dragging, shoulders thrown back against the hips, rapier low and dagger high; one band of leaves winds up through both points, the cape stands out behind him -> the turn has caught two: one topples away to the left, one to the right, neither has its feet under it.
 // Anchor: him, low, inside the ring of leaves. Layers: ride -> far half of the spiral -> foes -> swish -> him -> blades -> near half of the spiral.
-const K = require('../r2kit'), W = require('../parts_bw'), X = require('../parts_x1'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), T = require('../parts_du6'), LV = require('../parts_lvd'), { hy } = K;
+const K = require('../r2kit'), W = require('../parts_bw'), X = require('../parts_x1'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), T = require('../parts_du6'), LV = require('../parts_lvd'), VZ = require('../parts_vez'), { hy } = K;
 module.exports = () => { const C = hy.card('du_closing_whirl', { land: [430, 300] }), L = [430, 260], lit = '#ffd890'; T.autumnAvenue(C); const F0 = B2.F0(C, { L, lit, glow: 0.2 });
-  // the whirl: one pale stroke of air from the dagger's point round over his head to the rapier's
-  B2.trail(C, [[912, 116], [830, 70], [716, 44], [590, 46], [468, 84], [378, 154], [318, 250], [292, 350], [296, 440]].reverse(), 62, { col: '#fff4d0', op: 0.9, side: 1, pw: 0.5, fade: true });
   // left: going over backward, opened low across the belly
   BM.foeLeg(C, F0, [250, 470], [292, 536], [350, 582], 4, 0.9);
   const A1 = Y.foe(C, [[312, 508], [276, 462], [226, 398], [180, 320], [156, 264]], 0.86, 1, { L, lit, eyes: 'wide', seed: 5, head: -20, rimW: 4, glow: 0.16, shadow: false }); A1.arm([212, 330], [262, 240], [336, 208], 'open'); A1.arm([176, 344], [96, 380], [44, 330], 'open');
@@ -15,4 +13,6 @@ module.exports = () => { const C = hy.card('du_closing_whirl', { land: [430, 300
   T.leafWind(C, [[930, 178], [880, 146], [770, 120], [620, 118], [470, 158], [392, 226]], { w: 24, n: 40, s: 15, near: [1.05, 0.7], seed: 5, op: 0 });
   BM.cut(C, [[232, 430], [262, 452], [306, 462]], 26, [[8, 52, 7], [36, 30, 5]], { seed: 4 }); BM.cut(C, [[956, 268], [984, 300], [1026, 310]], 24, [[8, 50, 7], [28, 28, 5]], { seed: 6 });
   T.steel(C, g, a, 266, { w: 10, part: 'blade', wet: [0.6, 0.98] }); K.lit(C, () => R.draw(), { dx: -5, dy: 4, rim: lit }); T.steel(C, g, a, 100, { k: 1.3, part: 'hilt' }); LV.armGlow(C, R, 'n', { col: '#ffd890' }); LV.held(C, R, 'f', b, 132, { k: 1.25, dagger: true, over: q => { const u = [Math.cos(b * U.D2), Math.sin(b * U.D2)], P = (x, y) => [q[0] + u[0] * x - u[1] * y, q[1] + u[1] * x + u[0] * y]; require('../parts_du9').edgeSmear(C, [P(70, 6), P(92, 5), P(112, 3), P(126, 0)], 7, 1); } });
+  // the whirl: the air the two blades have dragged round, from the rapier's point low across in front of him and up to the dagger's
+  VZ.airBand(C, [[300, 456], [350, 512], [450, 556], [610, 572], [770, 548], [880, 486], [940, 390], [950, 280], [912, 130]], 62, { op: 0.62 });
   T.leafWind(C, [[370, 520], [450, 556], [620, 566], [780, 540], [868, 500], [914, 440]], { w: 24, n: 88, s: 18, near: [1, 0.8], seed: 8, op: 0.42 }); return C.svg(); };

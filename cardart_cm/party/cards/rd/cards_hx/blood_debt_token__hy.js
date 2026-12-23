@@ -8,7 +8,7 @@ module.exports = () => {
   const sh = R.J('upperarm_n'), el = [sh[0] + 200, sh[1] + 142], wr = [el[0] + 220, el[1] + 66], arm = Z.bareArm(C, R, s, sh, el, wr, { sleeve: 0, w: 1.04, cap: 18, seed: 6 }), q = arm.at;
   J.litClean(C, R, { dx: -6, dy: 4, rim: lit });
   X.tableTop(C, 480, 626, { col: ['#2c1c12', '#7c5838', '#3a2618'] }); C.raw(`<ellipse cx="${wr[0] + 30}" cy="${wr[1] + 34}" rx="150" ry="13" fill="#000" opacity="0.6" filter="url(#soft)"/>`);
-  K.lit(C, () => arm.put(), { dx: -3, dy: 3, rim: lit }); N.armMend(C, q, { col: '#a89880', R: 12 });
+  J.litClean(C, { draw: () => arm.put() }, { dx: -3, dy: 3, rim: lit }); N.armMend(C, q, { col: '#a89880', R: 12 });
   J.plain(C, () => E6.hand6(C, [wr[0] - 2, wr[1]], 10, 0.86, { sk, light: 0, side: 1, fg: { thumb: { d: -26, b: [16] }, index: { d: -6, b: [10, 12] }, middle: { d: 0, b: [10, 12] }, ring: { d: 6, b: [8, 12] }, little: { d: 13, b: [6, 10] } } }).draw());
   J.wristRag2(C, wr, 20, 28);
   // the stick, bound to the upper arm, its notched edge up, its long end standing free past the elbow

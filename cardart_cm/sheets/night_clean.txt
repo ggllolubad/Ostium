@@ -1087,3 +1087,4 @@ or:or_guiding_word
 al:fl_blast
 al:al_alkahest
 al:al_decant
+bm:bm_ease_their_burden
