@@ -65,7 +65,7 @@ function candleWraith() {
     for (const [a, h, w, dl] of [[2.86, 0.3, 0.2, 60], [2.05, 0.46, 0.21, 74], [1.42, 0.26, 0.22, 20], [0.75, 0.52, 0.2, 34], [0.22, 0.24, 0.18, 66]]) { const p = add(rg(a), [0, -0.06]); drip([p[0] + 0.05, p[1] + 0.06], dl, 10); stub(p, h, w); } }
 
   // ---- flame that has found its way through: out of the near socket, along the cheek, behind the teeth
-  f.bone('flame_front'); vfire(f, X([[-0.06, -0.12], [0.06, -0.06]]), 84, { n: 3, w: 10, lean: -26, licks: 1, ash: 0, base: false, s: 1.3 }); vfire(f, X([[0.94, 0.0], [0.9, 0.16]]), 62, { n: 2, w: 9, lean: 14, licks: 1, ash: 0, base: false, s: 1.2 });
+  f.bone('flame_front'); vfire(f, X([[-0.06, -0.12], [0.06, -0.06]]), 84, { n: 3, w: 10, lean: -26, licks: 1, ash: 0, base: false, s: 1.3 }); f.bone('skull'); vfire(f, X([[0.94, 0.0], [0.9, 0.16]]), 62, { n: 2, w: 9, lean: 14, licks: 1, ash: 0, base: false, s: 1.2 });
   flakes(f, [300, 180], 130, 110, 9, 1.2);
 
   // ---- under it: its shadow and the tallow it has dropped

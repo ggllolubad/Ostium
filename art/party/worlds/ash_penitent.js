@@ -7,6 +7,7 @@
 'use strict';
 const A = require('./kit_pyreA');
 const N = require('./kit_pits2');
+const { limbR } = require('./kit_foefix');
 const { Q, G, E, INK, F3, V2, C, pal, clip, split, side, rnd, vfire, flakes, vcrack, vtree, burnt, ashOn, bristle, eaten, singe, flay, bareLeg, voidHole, man, shadow, COLD } = A;
 const { add, sub, mul, lerp, rot, mix, ell, frame, Fig, norm } = E;
 const GY = 790;
@@ -14,7 +15,7 @@ function ashPenitent() {
   const f = new Fig(Q.foe(1301, { groundY: GY })), FL = (p, c, op) => f.flat(p, c, { op });
   const sk = pal('#94867f', { d: '#574b50', dd: '#2a2229', l: '#c9bcb0' }), far = pal('#635a5b', { d: '#3b343a', dd: '#1c181d', l: '#8b807e' }), sack = V2.dye('#6f6654', { d: '#443d36', dd: '#1e1a1a', l: '#a69a80' }), rope = V2.dye('#8a7a5a', { d: '#544835', dd: '#2a231b', l: '#c4b48c' });
   const SN = [346, 336], EN = [282, 236], WN = [352, 168], SF = [366, 402], EF = [424, 478], WF = [440, 566], HN = [276, 510], KN = [346, 618], AN = [330, 742], HF = [240, 504], KF = [232, 630], AF = [172, 740];
-  man(f, { P: [262, 507], T: [267, 466], N: [372, 384], SN, EN, WN, SF, EF, WF, HN, KN, AN, HF, KF, AF }); f.joint('flagellum', WN, 'hand_n').joint('skirt', [266, 470], 'pelvis');
+  man(f, { P: [262, 507], T: [267, 466], N: [372, 384], SN, EN, WN, SF, EF, WF, HN, KN, AN, HF, KF, AF }); f.joint('flagellum', WN, 'hand_n').joint('tails', [286, 108], 'flagellum').joint('skirt', [266, 470], 'pelvis');
   f.bone('root'); shadow(f, [262, GY - 2], 158, 10); for (const [x, w] of [[150, 40], [330, 54], [410, 30]]) ashOn(f, [[x - w, GY - 1], [x, GY - 5], [x + w, GY - 1]], 5, { op: 0.6 });
 
   // ================= far leg, thrust back; far arm, its beads wound round the fist
@@ -77,17 +78,17 @@ function ashPenitent() {
     // tied at the neck with a cord
     { const l = hf([[-0.52, 0.2], [-0.42, 0.34], [-0.28, 0.42], [-0.12, 0.42]]); Q.D2.rope(f, l, 5, { col: rope.c }); const p = l[2]; Q.D2.rope(f, [p, add(p, [-4, 16]), add(p, [-2, 34])], 4, { col: rope.c }); f.part(ell(p, 5.6, 5, 0.3, 8), F3.cloth(f, rope, { inkW: 1.2, inkHeavy: 2, cast: false })); } }
 
+  // the fold behind the armpit, drawn tight by the lifted arm, comes over its root
+  f.bone('torso'); { const p = [[306, 318], [318, 342], [334, 356], [356, 360], [376, 352], [392, 338], [398, 356], [390, 382], [366, 396], [334, 392], [310, 370], [300, 340]]; f.part(p, F3.flesh(f, sk, { shade: 0, hatch: false, inkW: 0, inkHeavy: 0, cast: false, hi: 0 })); clip(f, p, () => { FL([[296, 330], [314, 356], [340, 374], [372, 372], [402, 352], [402, 400], [300, 400]], sk.d, 0.55); FL([[312, 338], [330, 358], [356, 364], [380, 354], [372, 370], [342, 372], [318, 356]], sk.l, 0.5); f.stroke([[304, 344], [322, 374], [352, 388]], 5, sk.dd, { op: 0.6 }); for (let i = 0; i < 9; i++) f.stroke([[316 + i * 8, 370 + Math.sin(i) * 2], [312 + i * 8, 380], [306 + i * 8, 388]], 1.5, INK, { op: 0.4 }); }); f.line([[304, 312], [316, 342], [334, 356], [356, 360], [376, 352], [390, 338]], 2, INK); flay(f, [[340, 356], [346, 372], [348, 392], [342, 416]], 6.4); }
   // ================= the scourge: a turned handle, a ring, three chains with barbs. They have come down over the back and lie on it
   f.bone('flagellum'); { const I = C.iron, a = [376, 190], b = [292, 112], rg = [286, 106];
     const bar = (p, r) => { const o = f.r() * 2; for (let k = 0; k < 3; k++) { const t = o + k * 2.1; f.flat([add(p, rot([0, -2.4], t)), [...add(p, rot([r, 0], t)), 1], add(p, rot([0, 2.4], t))], I.c, { stroke: INK, sw: 1.2 }); f.line([add(p, rot([1, -0.6], t)), add(p, rot([r * 0.8, -0.3], t))], 0.9, I.h, { op: 0.8 }); } f.part(ell(p, 5, 4.6, 0, 9), { fill: I.c, shadow: I.dd, light: I.h, shade: 0.4, inkW: 1.3, inkHeavy: 2, cast: false, hatch: false }); };
     const tails = [[[286, 110], [262, 170], [246, 240], [244, 302], [258, 342], [288, 380], [318, 408]], [[286, 110], [248, 176], [218, 256], [196, 330], [184, 404], [186, 452]], [[286, 110], [274, 180], [268, 250], [276, 300], [306, 340], [330, 368]]];
-    for (const i of [1, 2, 0]) { const l = Q.curve(tails[i], 7); f.line(l.slice(18).map(p => add(p, [-2, 5])), 6, '#140f14', { op: 0.35 }); G.links(f, l, 6.6, I, { rust: 1 }); for (const t of i === 1 ? [0.62, 0.84] : [0.7]) bar(Q.along(l)(t), 11); bar(l[l.length - 1], 13); }
-    const T = G.tube([a, lerp(a, b, 0.5), b], [13, 15, 11]); const d = f.part(T.poly, F3.leather(f, C.oak, { inkW: 1.6, inkHeavy: 2.8 })); clip(f, d, () => { for (let k = 0; k < 9; k++) { const t = 0.1 + k * 0.16; f.line([T.at(t, 1), T.at(t + 0.1, -1)], 2.6, '#7d6a50'); f.line([T.at(t + 0.03, 1), T.at(t + 0.13, -1)], 1, INK); } }); f.line([...ell(rg, 8, 8, 0, 14), [294, 106]], 5.4, INK); f.line([...ell(rg, 8, 8, 0, 14), [294, 106]], 2.8, I.l); }
+    f.bone('tails'); for (const i of [1, 2, 0]) { const l = Q.curve(tails[i], 7); f.line(l.slice(18).map(p => add(p, [-2, 5])), 6, '#140f14', { op: 0.35 }); G.links(f, l, 6.6, I, { rust: 1 }); for (const t of i === 1 ? [0.62, 0.84] : [0.7]) bar(Q.along(l)(t), 11); bar(l[l.length - 1], 13); }
+    f.bone('flagellum'); const T = G.tube([a, lerp(a, b, 0.5), b], [13, 15, 11]); const d = f.part(T.poly, F3.leather(f, C.oak, { inkW: 1.6, inkHeavy: 2.8 })); clip(f, d, () => { for (let k = 0; k < 9; k++) { const t = 0.1 + k * 0.16; f.line([T.at(t, 1), T.at(t + 0.1, -1)], 2.6, '#7d6a50'); f.line([T.at(t + 0.03, 1), T.at(t + 0.13, -1)], 1, INK); } }); f.line([...ell(rg, 8, 8, 0, 14), [294, 106]], 5.4, INK); f.line([...ell(rg, 8, 8, 0, 14), [294, 106]], 2.8, I.l); }
 
   // ================= the near arm, up over the head
-  F3.limb2(f, SN, EN, WN, [70, 56, 36, 41, 23], sk, ['upperarm_n', 'forearm_n'], { after: q => { FL([q.pv(0.5, 40), q.pv(0.6, 6), q.pv(0.54, -6), q.pv(0.66, -40), q.pv(1.2, -40), q.pv(1.2, 40)], '#17131a', 0.4); flay(f, [q.pu(0.4, 24), q.pu(0.52, 6), q.pu(0.6, -14)], 5.4); vtree(f, q.pv(0.12, 4), -0.6, 50, 3.8, 2); vtree(f, q.pu(0.1, 6), -2.2, 40, 3.4, 2); } });
-  // the fold behind the armpit, drawn tight by the lifted arm, comes over its root
-  f.bone('torso'); { const p = [[306, 318], [318, 342], [334, 356], [356, 360], [376, 352], [392, 338], [398, 356], [390, 382], [366, 396], [334, 392], [310, 370], [300, 340]]; f.part(p, F3.flesh(f, sk, { shade: 0, hatch: false, inkW: 0, inkHeavy: 0, cast: false, hi: 0 })); clip(f, p, () => { FL([[296, 330], [314, 356], [340, 374], [372, 372], [402, 352], [402, 400], [300, 400]], sk.d, 0.55); FL([[312, 338], [330, 358], [356, 364], [380, 354], [372, 370], [342, 372], [318, 356]], sk.l, 0.5); f.stroke([[304, 344], [322, 374], [352, 388]], 5, sk.dd, { op: 0.6 }); for (let i = 0; i < 9; i++) f.stroke([[316 + i * 8, 370 + Math.sin(i) * 2], [312 + i * 8, 380], [306 + i * 8, 388]], 1.5, INK, { op: 0.4 }); }); f.line([[304, 312], [316, 342], [334, 356], [356, 360], [376, 352], [390, 338]], 2, INK); flay(f, [[340, 356], [346, 372], [348, 392], [342, 416]], 6.4); }
+  limbR(f, SN, EN, WN, [68, 56, 36, 41, 23], sk, ['upperarm_n', 'forearm_n'], { root: 5, after: q => { FL([q.pv(0.5, 40), q.pv(0.6, 6), q.pv(0.54, -6), q.pv(0.66, -40), q.pv(1.2, -40), q.pv(1.2, 40)], '#17131a', 0.4); flay(f, [q.pu(0.4, 24), q.pu(0.52, 6), q.pu(0.6, -14)], 5.4); vtree(f, q.pv(0.12, 4), -0.6, 50, 3.8, 2); vtree(f, q.pu(0.1, 6), -2.2, 40, 3.4, 2); } });
   f.bone('hand_n'); F3.fist(f, [342, 158], Math.atan2(78, 84), WN, 38, pal('#5b5155', { d: '#363036', dd: '#19151a', l: '#90868a' }), { view: 'tips', r: 7, fat: 1.08 });
   f.bone('torso'); flakes(f, [300, 280], 90, 90, 8, 1);
   return Q.F4.tidy(f);
