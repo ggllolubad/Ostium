@@ -1147,3 +1147,4 @@ el:el_rime_and_brine
 el:el_conjoin@fire
 el:el_nervous_hands@fire
 el:el_seal_the_jar@fire
+el:el_ground_the_arc@fire

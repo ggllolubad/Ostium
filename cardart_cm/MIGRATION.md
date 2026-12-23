@@ -1,9 +1,12 @@
 ## 000000. DAY CHAT, 23 Dec (from 08:20). Newer than 00000 below; read this first.
-- Queue points 1 and 2 of 00000: all interrupted repairs taken up again and nearly all done; the 75 cards without a round had rounds m129 and m130. Rounds so far: m129 to m137; next free: m138.
+- **State:** queue points 1 to 5 of 00000 are done. Rounds m129 to m141 and m144 (blind), m142 and m143 (all six element versions of the Elementalist) are filed and their rows cured. Next free normal round: m145.
+- **Queue point 6, under way:** the newer Elementalist figure of sharp-4k (hero_elementalist_X.js, kit_flesh3.js) is in; no other hero file had changed there by 10:55 (check again before the merge). `sheets/rerender.py <folders>` renders everything again into out2/ and names the cards that really changed; `sheets/cmp2.py` compares again.
+- **The last blind look:** all cards in 30 rounds m201 to m230 (`sheets/last_look.py`, list in last_look.json; orders in `sheets/review_last.md`; Elementalist: one version a card, turning through the six). A round is done when mNNN_repairs.md exists; its FIX rows go to builders, then the director looks at 1120 px.
+- **The merge itself waits for Cole's word.** Nothing goes to living-ink or main before it.
 - Set-up traps of a new container: cut-outs: `ONLY=/tmp/used.txt NOFX=1 node rd/objcut_all.js <part> <parts>` (25 minutes, two processes), objmeta.py, then trace/t_or_fix*.py. Folders /tmp/bl /tmp/pp /tmp/sp must exist. The push needs the repository added to the session (add_repo, push).
-- Tools: `sheets/rend.sh <B> ids` renders; `sheets/rendall.py [folders]` renders every clean card whose picture is missing or older than its source; `sheets/elvers.py` (element versions: unseen / unrendered) with `sheets/rendel.sh`; `sheets/final_full.py` = clean cards not yet looked at at 1120 px (seen_full.txt); `sheets/clean.sh`; `sheets/save.sh "message"`.
-- Builders' brief: sheets/brief_day.md. At most FOUR builders and TWO reviewers at once (Cole, 23 Dec). Open small cures and hand-outs: sheets/day_notes.md.
-- Full-size look done: Bulwark, Billman, Duelist, Vessel, Oracle, Pursuivant, Hexweaver. Left: Elementalist versions, World (14), shared (13), and every card repaired since.
+- Tools: `sheets/rend.sh <B> ids` renders; `sheets/rendall.py [folders]` renders every clean card whose picture is missing or older than its source; `sheets/elvers.py` (element versions: unseen / unrendered) with `sheets/rendel.sh`; `sheets/six_v.py <tag> [skip ids]` = one sheet a card with its six versions, only what changed since the last look; `sheets/two.py` = two pictures at 1120 px; `sheets/final_full.py` = clean cards not yet looked at at 1120 px; `sheets/clean.sh`; `sheets/save.sh "message"`.
+- Builders' brief: sheets/brief_day.md. At most FOUR builders and TWO reviewers at once (Cole, 23 Dec). Open small cures: sheets/day_notes.md.
+- The eight self-damage pictures Cole approved keep their ideas, blood_debt_token included.
 - A pre-push hook in both clones allows only cardart-workspace.
 
 ## 00000. START HERE (23 Dec, 08:20). This replaces the first message and the NIGHT QUEUE further down.
