@@ -63,7 +63,7 @@ def build():
     pr.lantern(S, (0.42, 2.42, 3.62), RH - 0.24, k=1.7, s=0.95, ry=14)
     S.lamp((0.4, 2.0, 0.2), '#a8b4d4', 0.55, 0.35, 5)
     herbs_(S, R)
-    keeper_shadow(S, (-0.75, 0, 3.55), 1.72, 0.25)
+    keeper_shadow(S, (-0.58, 0, 3.50), 1.72, 0.22)
     S.add(box(-0.28, 0.42, 0.83, 0.88, 3.35, 3.72), 'plain', see=False)
     for x, a in ((-RX, 1), (RX, -1)):
         S.add(shell.cobweb((x, RH - 0.3, RZ - 0.02), (a, 0, 0), (0, -1, 0), 0.5, 3), 'plain', '#8a8a88', ink=0, shadow=False)
@@ -72,7 +72,7 @@ def build():
 
 def bedside(S, R):
     # stools and what the sick need at hand
-    for x, z, h, k in ((-1.02, 4.98, .42, 1), (1.12, 5.12, .40, 2), (-1.08, 6.72, .42, 3), (1.05, 8.18, .42, 4), (1.00, 3.55, .44, 5)):
+    for x, z, h, k in ((-1.02, 4.98, .42, 1), (1.12, 5.12, .40, 2), (-1.08, 6.72, .42, 3), (1.05, 8.18, .42, 4), (1.08, 3.10, .44, 5)):
         pr.stool(S, x, 0, z, 0.155, h, k)
         if k == 1:
             pr.jar(S, x - 0.04, h, z, 'jug', 0.055, 0.15, '#6e5a3c', '#4a3a28', 3, glaze='#3a4430')
@@ -85,7 +85,7 @@ def bedside(S, R):
             pr.folded(S, x, h, z, 0.24, 0.2, 2, 6, 12, ('#b0a690', '#a89c84'))
             pr.bandage(S, x - 0.03, h + 0.09, z - 0.05, 0.026, 0.09, 20)
             pr.candle(S, x + 0.115, h, z - 0.02, 0.11, 0.012, seed=8, dish='iron')
-            S.lamp((x + 0.12, h + 0.24, z - 0.04), '#ffbc78', 0.62, 0.02, 4)
+            S.lamp((x + 0.12, h + 0.24, z - 0.04), '#ffbc78', 0.80, 0.02, 4)
     # a pail, a basin on the flags, shoes put off by a bed, a crutch leaning on a footboard, pots under two beds
     pr.bucket(S, 0.78, 0, 5.92, 0.15, 0.27, 5)
     S.add(lathe([(0.0001, 0.0), (0.125, 0.0), (0.155, 0.045), (0.18, 0.085), (0.172, 0.09), (0.14, 0.055), (0.0001, 0.02)], 26, cap=False).move(-1.05, 0, 3.72), 'brass', '#8a6636', '#4e3a26', (0.15,), shine=0.6)
