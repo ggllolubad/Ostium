@@ -78,7 +78,7 @@ function orca() {
   } });
   const cA = [1390, 660], dA = norm([0.9, -0.42]);
   // the back runs on under the head as a round about its joint, so no wedge opens in the nape when he bows
-  const nape = (() => { const m = [dA[1], -dA[0]], at = (u, v) => add(HJ, add(mul(dA, u), mul(m, v))), P = [at(-3000, 3000), at(0, 3000)]; for (let a = 90; a >= 35; a -= 5) { const t = a * Math.PI / 180; P.push(at(Math.cos(t) * 200, Math.sin(t) * 200)); } P.push(at(34, 0), at(34, -3000), at(-3000, -3000)); return 'M' + P.map(p => p.map(v => v.toFixed(1)).join(',')).join('L') + 'Z'; })(); const BI = share(f, draw, [['body', nape], ['head', half(cA, dA, 60)]]);
+  const nape = (() => { const m = [dA[1], -dA[0]], at = (u, v) => add(HJ, add(mul(dA, u), mul(m, v))), P = [at(-3000, 3000), at(0, 3000)]; for (let a = 90; a >= 35; a -= 5) { const t = a * Math.PI / 180; P.push(at(Math.cos(t) * 250, Math.sin(t) * 250)); } P.push(at(34, 0), at(34, -3000), at(-3000, -3000)); return 'M' + P.map(p => p.map(v => v.toFixed(1)).join(',')).join('L') + 'Z'; })(); const BI = share(f, draw, [['body', nape], ['head', half(cA, dA, 60)]]);
 
   // ---- the head's furniture
   f.bone('head');
