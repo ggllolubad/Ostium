@@ -1970,10 +1970,10 @@ function ladyOfTheBower() {
 
 module.exports = {
   heroes: [
-    { key: 'lady_of_the_bower', name: 'The Lady of the Bower', tier: 'ruler', w: 1600, h: 1600, flip: true, build: ladyOfTheBower },
+    { key: 'lady_of_the_bower', name: 'The Lady of the Bower', tier: 'ruler', w: 1600, h: 1600, flip: true, build: require('./lady_of_the_bower').build },
     { key: 'green_lion', name: 'The Green Lion', tier: 'ruler', w: 1600, h: 1600, flip: true, build: require('./green_lion').build },
     { key: 'ladys_fool', name: "The Lady's Fool", tier: 'elite', w: 1100, h: 1400, flip: true, build: require('./ladys_fool').build },
-    { key: 'truffle_boar', name: 'The Truffle Boar', tier: 'elite', w: 2250, h: 1500, flip: true, build: truffleBoar },
+    { key: 'truffle_boar', name: 'The Truffle Boar', tier: 'elite', w: 2250, h: 1500, flip: true, build: require('./truffle_boar').build },
     { key: 'pond_swan', name: 'Pond Swan', tier: 'large', w: 1200, h: 1100, flip: true, build: require('./pond_swan').build },
     { key: 'blight_snails', name: 'Blight Snails', tier: 'small', w: 680, h: 820, flip: true, build: require('./blight_snails').build },
     { key: 'scarecrow', name: 'Scarecrow', tier: 'human', w: 900, h: 900, flip: true, build: require('./scarecrow').build },
