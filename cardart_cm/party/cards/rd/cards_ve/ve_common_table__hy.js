@@ -11,8 +11,11 @@ module.exports = () => { const C = hy.card('ve_common_table', { land: [820, 400]
   V.beaker(C, [298, 278], 10, 0.6, {}); lt(() => D.top(['hand_n']));
   B.hunk(C, [512, 300], 24, -30); P.over(['fist_n']);
   B.tableSpoon(C, [588, 350], [604, 262], 7, '#8a5a30'); lt(() => al.top(['hand_n']));
-  const R = M.monk(C, { torso: 6, head: 12 }, { at: [962, 452], scale: 0.98, mirror: true, legs: null, lit: { dx: 7, rim: '#ffe8b0' } }, { n: { to: [898, 420], open: true, view: 'back', point: 170, bend: 1, drop: 34, len: 1.02, curls: [0.3, 0.35, 0.4, 0.5] }, f: { to: [806, 288], open: true, view: 'palm', point: -112, bend: 1, drop: 30, fold: [2, 3], spread: 0.04 } });
-  V.bright(C, 1.12, () => R.draw({ near: false }));
+  const LT = { dx: 7, rim: '#ffe8b0' };
+  const R = M.monk(C, { torso: 6, head: 12 }, { at: [962, 452], scale: 0.98, mirror: true, legs: null, lit: LT }, { n: { to: [898, 420], open: true, view: 'back', point: 170, bend: 1, drop: 34, len: 1.02, curls: [0.3, 0.35, 0.4, 0.5] }, f: { to: [806, 288], open: true, view: 'palm', point: -112, bend: 1, drop: 22, roll: 0.6, fold: [2, 3], spread: 0.04 } });
+  // his raised arm, inked dark along its light side (it stands before a bright sky): whole behind him, then again where his own glow would wash it out
+  const arm = () => { LT.rim = '#2a1810'; LT.dx = 4; V.bright(C, 0.94, () => R.wrap(R.parts.f.all, false)); LT.rim = '#ffe8b0'; LT.dx = 7; };
+  arm(); V.bright(C, 1.12, () => R.draw({ near: false, far: false })); V.clipIn(C, 'M700,200H846L852,330L882,372V480H700Z', arm);
   B.clothTable(C, 50, 1070, y0, y1, 34, 150);
   const bw = [836, 402], ST = [['#7a3010', '#2c0e04', '#ffa040'], ['#2c5020', '#0c1a08', '#b4ec58'], ['#1c4470', '#081828', '#b8ecff']], W0 = [9, 14, 9, 7, 8, 6, 7, 7];
   // what ailed them, lying in the cloth: shallow washes from each one's place toward the bowl

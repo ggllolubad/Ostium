@@ -6,14 +6,14 @@ module.exports = () => { const C = hy.card('change_of_watch', { land: [560, 240]
   const hx = 556, a = [hx + 2, P(0, 0, 3.3)[1] - 2], b = [hx - 2, 78], sb = s * 1.92 / 660, sp = s * 1.84 / 640;
   // Bulwark, on the third step, his lantern low at his side
   const fy = P(0, -0.51)[1], bx = P(0.81)[0], ln = [bx + 44, fy - 292 * sb], R = W.him(C, { torso: 5, head: 0 }, { at: [bx, fy - 318 * sb], scale: sb, mirror: true, feet: { n: [bx + 46, fy - 50 * sb + 14], f: [bx - 40, fy - 50 * sb] }, lit: { dx: 5, dy: 4, rim: '#ffdca0' } }, { f: { to: [hx + 2, 330], grip: -90, len: 1.12 }, n: { to: ln, grip: 10, bend: -1, len: 1.3 } });
-  c.kerb(() => { require('../parts_pv').halo(C, [ln[0] + 6, ln[1] + 50], 120, 0.85, '#ffc060'); H.halo(C, 0.3, () => R.draw()); H.mute(() => V3.handLantern(C, [ln[0] - 2, ln[1] - 2], 0.62)); H.clip(C, `M600,${ln[1] - 4}H800V612H600Z`, () => R.top('n', ['hand'])); });
+  c.kerb(() => { require('../parts_pv').halo(C, [ln[0] + 6, ln[1] + 50], 120, 0.85, '#ffc060'); H.glow(C, 0.3, () => R.draw()); H.mute(() => V3.handLantern(C, [ln[0] - 2, ln[1] - 2], 0.62)); H.clip(C, `M600,${ln[1] - 4}H800V612H600Z`, () => R.top('n', ['hand'])); });
   // the night's fire, burnt out
   const q = P(-2.05, 0, 3.7), k = 0.62; H.deadBrazier(C, q, k);
   // Pursuivant, both hands still on it
   const px = P(-0.74)[0], gy = P(0)[1]; H.shade(C, px - 4, gy + 2, 84, 11, 0.65);
   const at = [px, gy - 300 * sp], F = U.fit(C, 'pursuivant', { torso: 0, head: 4 }, { at, scale: sp }, { feet: { n: [px - 40, gy - 34 * sp], f: [px + 34, gy - 34 * sp] } });
   const arms = { f: { to: [hx, 276], hand: 'fist', grip: -90 }, n: { to: [hx + 1, 390], hand: 'fist', grip: -90 } };
-  H.halo(C, 0.3, () => P4.man(C, F.pose, { at, scale: sp, lit }, { ...arms, mid: h => { h.arm('f'); h.arm('n'); h.back('f'); h.back('n'); } }).put()); H.halberd(C, a, b, 1, { w: 15 });
+  H.glow(C, 0.3, () => P4.man(C, F.pose, { at, scale: sp, lit }, { ...arms, mid: h => { h.arm('f'); h.arm('n'); h.back('f'); h.back('n'); } }).put()); H.halberd(C, a, b, 1, { w: 15 });
   P4.man(C, F.pose, { at, scale: sp, only: 'arms', glow: 0, lit: { dx: 0, dy: 0, rim: '#ffdca0' } }, { n: arms.n, f: { ...arms.f, front: true }, mid: h => { h.hand('f'); h.hand('n'); } }).put();
   R.top('f', ['hand']);
   return C.svg(); };

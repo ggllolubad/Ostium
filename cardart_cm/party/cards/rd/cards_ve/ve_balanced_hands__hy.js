@@ -24,7 +24,7 @@ module.exports = () => { const C = hy.card('ve_balanced_hands', { land: [270, 19
   // the beam over all
   PV.fbar(C, [B(Lx + 18, 0), B(0, -4), B(Rx - 18, 0)], [24, 36, 24], { pal: { base: '#7a5636', dark: '#1c1009', lite: '#b88a5a', edge: '#ffe0b0' }, t: 9, grain: 12 }); for (const s of [-1, 1]) { const q = [B(s * 286, -16), B(s * 232, -18), B(s * 232, 18), B(s * 286, 16)]; C.raw(`<path d="${V.pl(q)}" fill="#5c6066" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`); C.line(`M${B(s * 280, -11).map(f)}L${B(s * 236, -13).map(f)}`, { w: 3, col: '#d8dee4' }); } for (const x of [-60, 60]) C.raw(`<path d="${V.pl([B(x - 8, -20), B(x + 8, -20), B(x + 8, 20), B(x - 8, 20)])}" fill="#5c6066" stroke="${INK}" stroke-width="4"/>`); C.raw(`<circle cx="${pv[0]}" cy="${pv[1]}" r="17" fill="#d8a448" stroke="${INK}" stroke-width="5"/><circle cx="${pv[0] - 3}" cy="${pv[1] - 4}" r="5" fill="#fff0b8"/>`);
   // the iron poise hanging from the long arm on its ring, swung out by the jerk
-  { const h = B(-150, 20); C.g(`translate(${f(h[0])},${f(h[1])}) rotate(-15)`, C2 => V.ironWeight(C2)); }
+  V.hungWeight(C, B(-150, -1), u, 17);
   // the blow
   PV.halo(C, B(Lx, -14), 60, 0.7, '#fff0c8'); { const p = B(Lx + 2, -22); C.raw([[-128, 34], [-100, 46], [-74, 40], [-48, 26]].map(([a, l]) => { const q = [Math.cos(a * D2), Math.sin(a * D2)]; return `<path d="M${f(p[0] + q[0] * 16)},${f(p[1] + q[1] * 16)}l${f(q[0] * l)},${f(q[1] * l)}" stroke="#ffeccc" stroke-width="5" stroke-linecap="round" opacity="0.95"/>`; }).join('')); }
   PV.halo(C, [1010, 300], 260, 0.4, '#ffe0b0');

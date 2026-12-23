@@ -6,7 +6,12 @@ module.exports = () => { const C = hy.card('ve_double_spit', { land: [760, 260] 
   PV.halo(C, [800, 300], 420, 0.8, '#ff9434');
   const F = B.foe(C, [1040, 960], 850, -1, { bend: [0, 0, 6, 4, 0], head: -10, L: [760, 260], lit, eyes: 'wide', seed: 5, far: null });
   F.arm(F.sh(-1), [1120, 520], [1090, 600], 'fist');
-  F.sword(F.sh(1), [908, 552], [646, 486], 178, 204, 13);
+  // its sword arm, level: folds at the elbow and a cuff; the sword with guard and pommel clear of the fist
+  { const w = [664, 488], q = -160 * Math.PI / 180, u = [Math.cos(q), Math.sin(q)], n = [-u[1], u[0]], Q = (x, y) => [w[0] + u[0] * x + n[0] * y, w[1] + u[1] * x + n[1] * y], T = (a, b, wd, c0) => C.raw(`<path d="M${a.map(f)}L${b.map(f)}" stroke="${INK}" stroke-width="${wd + 8}" stroke-linecap="round"/><path d="M${a.map(f)}L${b.map(f)}" stroke="${c0}" stroke-width="${wd}" stroke-linecap="round"/>`);
+    F.arm(F.sh(1), [908, 552], w, null);
+    for (const [x0, y0, x1, y1, x2, y2] of [[884, 588, 868, 560, 872, 532], [858, 582, 838, 560, 838, 534], [908, 580, 902, 556, 912, 530]]) C.raw(`<path d="M${x0},${y0}Q${x1},${y1} ${x2},${y2}" stroke="#000" stroke-width="8" fill="none" opacity="0.7"/><path d="M${x0},${y0}Q${x1},${y1} ${x2},${y2}" stroke="#c08850" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.85"/>`);
+    C.raw(`<path d="${V.pl([Q(52, 14), Q(216, 12), Q(246, 0), Q(216, -12), Q(52, -14)])}" fill="#8e979e" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="${V.pl([Q(52, 11), Q(216, 9), Q(242, 0), Q(52, 0)])}" fill="#f4f8fa"/><path d="M${Q(56, 0).map(f)}L${Q(190, 0).map(f)}" stroke="#4a5258" stroke-width="3"/>`);
+    T(Q(-52, 0), Q(50, 0), 11, '#6a4a30'); T(Q(54, -44), Q(54, 44), 11, '#b8a070'); C.raw(`<path d="M${Q(57, -42).map(f)}L${Q(57, 42).map(f)}" stroke="#fff0c0" stroke-width="3" stroke-linecap="round"/>`); const o = Q(-60, 0); C.raw(`<circle cx="${f(o[0])}" cy="${f(o[1])}" r="14" fill="#b8a070" stroke="${INK}" stroke-width="5"/><circle cx="${f(o[0] - 4)}" cy="${f(o[1] - 4)}" r="4.6" fill="#fff0c0"/>`); F.grip(w, -160); }
   const sl = 0.17, fy = x => 474 + (x - 730) * sl; B.tallFlame(C, 738, fy(738), 340, 46, 3, { lean: 10, sl, halo: 0 }); B.tallFlame(C, 884, fy(884), 340, 46, 3, { lean: 10, sl, halo: 0 });
   // the cloth's edge again over their roots, glowing where they bite
   { const q = [682, 730, 790, 850, 910, 950].map((x, i) => [x, fy(x) + 11 + (i % 2 ? 2 : -1)]); C.raw(`<path d="${A.ribD(q, [3, 9, 8, 9, 8, 2], 40, 0.3, 4)}" fill="#0c0705"/><path d="${B.S(q.map((p, i) => [p[0], p[1] - 8 + (i % 2) * 2]), false)}" stroke="#ff9a3c" stroke-width="3" fill="none" stroke-dasharray="26 7 12 5" opacity="0.9"/>`); }

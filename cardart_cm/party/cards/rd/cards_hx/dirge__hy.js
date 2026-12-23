@@ -8,6 +8,7 @@ module.exports = () => {
   const S = (M, sh, el, wr, k, ex) => PV.sleeve(C, sh, el, wr, k, Object.assign({ col: M.col, rim: M.rim, op: 0.9, lw: 3 }, ex)), oc = [712, 352], base = { L, lit, glow: 0.14 };
   for (let i = 0; i < 4; i++) { O.ring(C, [oc[0], oc[1] - 60], 190 + i * 50, -14, 40, 1 - i * 0.14); O.ring(C, [oc[0], oc[1] - 60], 210 + i * 50, 142, 194, 1 - i * 0.14); }
   const M3 = PV.cloak(C, { ...base, spine: [[304, 446], [308, 406], [316, 364], [328, 332], [338, 312]], k: 0.4, face: 1, head: 14, eyes: 'open', seed: 8, rimW: 2.4 }); S(M3, [332, 332], [360, 350], [370, 380], 0.42, { hand: 'open', drop: 4, lw: 2.2 });
+  C.raw('<ellipse cx="312" cy="448" rx="62" ry="9" fill="#0c0608" opacity="0.6" filter="url(#soft)"/>'); { const r = PV.rng11(12); for (let i = 0; i < 46; i++) { const x = 250 + r() * 124, h = 8 + r() * 15, y = 452 + r() * 7; X.line(C, [[x, y], [x + 1 + (r() - 0.5) * 4, y - h * 0.6], [x + (r() - 0.5) * 12, y - h]], 1.6 + r() * 1.4, r() < 0.5 ? '#2c1c1a' : '#8c6450', 0.9); } }
   // the organ hangs before her on a strap over her shoulder: near hand on the keys; the far arm goes round behind the pipes to the bellows and pumps it by its handle
   const ok = 0.72, oa = -3, t0 = oa * U.D2, OQ = (x, y) => [oc[0] + (x * Math.cos(t0) - y * Math.sin(t0)) * ok, oc[1] + (x * Math.sin(t0) + y * Math.cos(t0)) * ok], hd = OQ(128, -44);
   HR.deepSteps(C, 588, 152, 500, 46, 40); C.raw('<g transform="translate(0,-34)">');
@@ -18,6 +19,6 @@ module.exports = () => {
 
   HR.gripBack(C, bw, be, 62, 0.46); HR.fingersOver(C, be, 62, 0.46); HR.wraps(C, bw, U.ang(R.J('forearm_f'), R.J('hand_f')), 13, { n: 3 }); R.top(['forearm_n']); { const h = R.J('hand_n'), a = U.ang(R.J('forearm_n'), h); require('../parts_hxu').palm6(C, h, 24, 0.86, { open: 0.5 }); HR.wraps(C, h, a, 13); } C.raw('</g>');
   const M1 = PV.cloak(C, { ...base, spine: [[116, 640], [104, 540], [98, 440], [112, 360], [146, 306]], k: 0.98, face: 1, head: 20, eyes: 'open', seed: 11 }); S(M1, [126, 372], [208, 440], [192, 318], 0.94, { hand: 'open', drop: 0, flip: true });
-  const M2 = PV.cloak(C, { ...base, spine: [[1088, 616], [1092, 566], [1084, 496], [1054, 436], [1012, 394]], k: 0.98, face: -1, head: 10, eyes: 'wide', seed: 5 }); S(M2, [1034, 434], [956, 506], [934, 594], 0.96, { hand: 'open', drop: 0 });
+  const M2 = PV.cloak(C, { ...base, spine: [[1100, 740], [1098, 610], [1086, 500], [1054, 436], [1012, 394]], k: 0.98, face: -1, head: 10, eyes: 'wide', seed: 5 }); S(M2, [1040, 446], [950, 508], [944, 404], 0.94, { hand: 'open', drop: 0 });
   return C.svg();
 };

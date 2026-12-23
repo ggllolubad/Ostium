@@ -8,7 +8,7 @@ module.exports = (course = 'fire') => {
   const F = foe7(C, c, [-0.02, z], { L: [500, 330], lit: cl, glow: 0.36, bend: [0, 4, 10, 14, 18], dy: [0, 0, 0, 0, 0], face: 1, head: 4, eyes: 'open', seed: 5 });
   const mo = [366, 330], pk = 0.6, pot = part => X.firePot(C, mo, 6, pk, part, course), T = pot('back'), hp = T.handle(76), un = p => [(p[0] - F.p[0]) / F.k, (p[1] - F.p[1]) / F.k]; F.arm([26, -286], [92, -222], un(hp), null); F.grip(hp, 6);
   const d = U.fit(C, 'duelist', { torso: -4, head: 4, cape: -4 }, { at: [pd[0], pd[1] - 312 * kd], scale: kd, mirror: true }, { n: [pd[0] - 78, pd[1] - 400 * kd], f: [pd[0] - 58, pd[1] - 372 * kd], feet: { n: [pd[0] + 44, pd[1] - 47 * kd], f: [pd[0] - 52, pd[1] - 47 * kd] }, aimN: -112 }); K.lit(C, () => d.draw(), { dx: 3, dy: 2, rim: X.mix(cl, '#6a5a48', 0.4), solid: 1 });
-  const rail = (u, y = 1.17) => c.P(1.76 + 0.3 * u, y, 3.3 - 1.14 * u), m = him7(C, c, [2.86, z], { torso: 14, head: -2 }, { course, mirror: true, legs: { n: 82, f: -74 }, hipY: 278, lit: { dx: 7, dy: 5 } }, { n: { to: rail(0.76), grip: 190, bend: 1, len: 1.1 }, f: { to: rail(0.46), grip: 190, bend: 1, len: 1.3 } });
+  const rail = (u, y = 1.17) => c.P(1.76 + 0.3 * u, y, 3.3 - 1.14 * u), m = him7(C, c, [2.86, z], { torso: 14, head: -2 }, { course, mirror: true, legs: { n: 82, f: -74 }, hipY: 278, lit: { dx: 7, dy: 5 } }, { n: { to: rail(0.82), grip: 190, bend: 1, len: 1.1 }, f: { to: rail(0.6), grip: 190, bend: 1, len: 1.3 } });
   m.draw(); m.eye(); m.veins('n');
   GD.panels(0, 0, 0.2); GD.panels(1, 1, 0.34); m.top('f', ['hand']); m.top('n', ['hand']);
   const h = GD.at(1, 0.44, 0.7), w = { water: 44, toxin: 44, void: 48 }[course], a = [mo[0] + 4, mo[1]];

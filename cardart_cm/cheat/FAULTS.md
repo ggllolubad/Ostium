@@ -136,3 +136,4 @@ No angular letter S (in a painted initial or on a seal): it is the sig rune. No 
 - BACKGROUND: whatever stands there can be named and stands on something: beams end in walls or on posts, no half hidden coloured scraps behind the action, nothing directly behind a head.
 - A hand of your own beside a rig hand: same outline weight, same wraps.
 - (23 Dec) shared axe (parts_bw battleAxe): haft twice as thick now: a new render cures old cards. Its bright edge: argument sd (1 or -1) decides the side; it must lead towards the enemy.
+- (23 Dec) the shared cleaver (parts_hx steelCleaver) has no halo any more: a new render cures the pale fog round it.

@@ -423,7 +423,8 @@ function steelCleaver(C, w, u, side = 1, k = 1, { handle = true } = {}) { const 
   const bevel = [q(21, 32), q(42, 36), q(66, 38), q(96, 36), q(122, 30), q(121, 42), q(96, 48), q(66, 50), q(38, 48), q(20, 44)];
   const neck = [q(-4, -6), q(17, -7), q(17, 8), q(-4, 7)], fer = [q(13, -9), q(22, -9), q(22, 10), q(13, 10)];   // wood and an iron collar between fist and blade, the heel dropping below them: without it the blade read as a hand mirror
   const hdl = [q(2, -6), q(-50, -5), q(-54, 0), q(-50, 6), q(2, 6)];
-  lit(C, () => C.raw((handle ? `<path d="${D(hdl, true)}" fill="#5a3a22" stroke="#0a0a0c" stroke-width="2.6" stroke-linejoin="round"/><path d="${D([q(-4, -2), q(-48, -2)])}" stroke="#8a6440" stroke-width="${f(2.4 * k)}"/>` + [-16, -36].map(a2 => `<circle cx="${f(q(a2, 0)[0])}" cy="${f(q(a2, 0)[1])}" r="${f(2.6 * k)}" fill="#c8ccd2" stroke="#0a0a0c" stroke-width="1"/>`).join('') : '')
+  // (23 Dec) no halo round it any more: it fogged fists and sleeves
+  (fn => fn())(() => C.raw((handle ? `<path d="${D(hdl, true)}" fill="#5a3a22" stroke="#0a0a0c" stroke-width="2.6" stroke-linejoin="round"/><path d="${D([q(-4, -2), q(-48, -2)])}" stroke="#8a6440" stroke-width="${f(2.4 * k)}"/>` + [-16, -36].map(a2 => `<circle cx="${f(q(a2, 0)[0])}" cy="${f(q(a2, 0)[1])}" r="${f(2.6 * k)}" fill="#c8ccd2" stroke="#0a0a0c" stroke-width="1"/>`).join('') : '')
     + `<path d="${D(neck, true)}" fill="#7a4e2a" stroke="#0a0a0c" stroke-width="2.6"/>` + `<path d="${D(blade, true)}" fill="#5d646d" stroke="#0a0a0c" stroke-width="3" stroke-linejoin="round"/>`
     + `<path d="${D(fer, true)}" fill="#8a7a5c" stroke="#0a0a0c" stroke-width="2"/><path d="${D([q(27, -8), q(100, -10), q(100, 8), q(27, 10)], true)}" fill="#7d858f" opacity="0.75"/>`
     + `<path d="${D(bevel, true)}" fill="#e8ecf1"/><path d="${D([q(23, 42.5), q(42, 46.5), q(66, 48.5), q(94, 46.5), q(119, 41)])}" fill="none" stroke="#ffffff" stroke-width="${f(2.6 * k)}" stroke-linecap="round"/>`

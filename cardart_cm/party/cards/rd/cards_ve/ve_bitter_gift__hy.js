@@ -9,7 +9,7 @@ module.exports = () => { const C = hy.card('ve_bitter_gift', { land: [430, 260] 
   // the table: planks, worn edge, trestle
   { const y0 = 486, y1 = 536; V.shade(C, 540, 560, 560, 24, 0.6); V.P(C, `M40,${y0}H1040L1110,${y1}H-30Z`, V.grad(C, [[0, '#8a6a4a'], [1, '#c09a6c']], { y1: y0, y2: y1 }), `stroke="${INK}" stroke-width="6" stroke-linejoin="round"`); for (const t of [0.33, 0.66]) C.raw(`<path d="M${40 - 70 * t},${y0 + 50 * t}H${1040 + 70 * t}" stroke="#3a2616" stroke-width="3.4"/>`); for (let i = 0; i < 26; i++) C.raw(`<path d="M${20 + (i * 211) % 1010},${y0 + 7 + (i * 17) % 40}q40,-3 ${50 + (i * 13) % 50},1" stroke="${i % 2 ? '#5a3e24' : '#e8c890'}" stroke-width="2" fill="none" opacity="0.6"/>`); V.P(C, `M-30,${y1}H1110V${y1 + 26}H-30Z`, V.grad(C, [[0, '#7a5636'], [1, '#4a3220']], { y1, y2: y1 + 26 }), `stroke="${INK}" stroke-width="6"`); C.raw(`<path d="M-28,${y1 + 3}H1108" stroke="#f4d8a0" stroke-width="3.4" opacity="0.8"/>`); for (const x of [110, 940]) V.P(C, `M${x},${y1 + 26}h44l10,80h-64Z`, '#4a3220', `stroke="${INK}" stroke-width="6"`); }
   // its axe laid down on the table, the flagon he poured from
-  V.shade(C, 230, 522, 190, 10, 0.55); W.battleAxe(C, [70, 512], [352, 506], { sd: 1, W: 58 });
+  V.flatAxe(C, [84, 507], [352, 499], 74, 0.32);
   // far arm of the foe: hand at its throat; near arm: the cup in its fist, tipping
   const face = F.at ? null : null; void face;
   

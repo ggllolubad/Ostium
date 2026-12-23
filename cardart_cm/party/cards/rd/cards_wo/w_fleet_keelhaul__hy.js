@@ -3,7 +3,7 @@
 // Nobody is tied: water alone does it. Anchor: the foe's back against the keel. Layers: sky, sea, hull -> her behind the rail -> keel -> current, bubbles -> foe -> scrapings.
 const K = require('../r2kit'), PV = require('../parts_pv'), Q = require('../parts_or4'), A5 = require('../parts_al5'), V = require('../parts_pv5'), H = require('../parts_wo2'), A = require('../parts_al'), G = require('../parts_wo1'), I = require('../parts_wo3'), { hy } = K;
 module.exports = () => { const C = hy.card('w_fleet_keelhaul', { land: [560, 470], course: 'water' }), y = 252, lit = '#a8e4fa';
-  I.underSea(C, y, { ice: [[1016, 1160, 46]] });
+  I.underSea(C, y, { ice: [[1016, 1160, 46]], ship: false });
   const R = Q.seer(C, { at: [600, 226], scale: 0.62, torso: 30, head: 4, lit: { dx: 5, dy: 4, rim: '#e8faff' } }, { n: { to: [752, 214], hand: 'flat', a: 24 }, f: { to: [690, 200], hand: 'fist', a: 0 } }); R.draw();
   I.hullBelow(C, { y, yr: 152, yk: 396 });
   R.wrap(() => { R.arm('n'); });
@@ -17,7 +17,7 @@ module.exports = () => { const C = hy.card('w_fleet_keelhaul', { land: [560, 470
   // the foe, on its back under the keel, head first
   C.raw('<g transform="rotate(94 560 478)">'); const o = { col: '#0a0908', rim: lit }; void o;
   const F = { k: 0.66, face: 1, bend: [10, -16, -20, -4, 14], head: 14, L: [380, 480], lit, glow: 0.2, eyes: 'wide', shadow: false, seed: 5 };
-  A5.foeTall(C, [560, 688], 384, { ...F, armF: [[500, 380], [486, 296], { hand: 'open' }], armN: [[646, 452], [684, 526], { hand: 'open' }] });
+  A5.foeTall(C, [560, 688], 384, { ...F, armF: [[500, 380], [486, 296], { hand: 'open' }], armN: [[646, 452], [650, 538], { hand: 'open' }] });
   C.raw('</g>');
   I.bubbles(C, [[770, 500], [800, 470], [770, 440], [700, 424]], 22, 40, { seed: 9, z: 11 }); I.bubbles(C, [[560, 440], [470, 430], [380, 436]], 18, 44, { seed: 12, z: 10 });
   V.axe(C, [980, 560], [902, 500], 13, 46, 1); I.bubbles(C, [[912, 480], [920, 430], [908, 380]], 10, 14, { seed: 3, z: 7 });

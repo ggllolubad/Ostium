@@ -112,3 +112,13 @@ ve:ve_exhale
 ve:ve_flood_the_line
 ve:ve_bare_skin
 ve:ve_copy_the_page
+ve:ve_gorge
+ve:ve_gather_the_inks
+ve:ve_hearthstone
+al:al_calcination
+sh:candle_bundle
+al:al_plague_flask
+sh:swap
+al:al_overarm_throw
+sh:weld_burn
+sh:dread
