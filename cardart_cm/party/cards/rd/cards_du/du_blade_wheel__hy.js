@@ -1,0 +1,15 @@
+'use strict';
+// Blade Wheel (batch du-F, 2026-12-22). A sand pit from straight above. He has turned once on his heel with both blades out -> his swung boot has cut one round furrow in the sand about him -> whoever stood at its rim has been opened by it and is thrown outward, each its own way.
+// Anchor: the ring and the long blade that passes over it into a foe. Light: upper left. Layers: sand, ring -> foes, blood -> swish -> blades, him, gloves.
+const K = require('../r2kit'), B2 = require('../parts_bm2'), W = require('../parts_bw'), U = require('../parts_du2'), T = require('../parts_du6'), { hy } = K;
+module.exports = () => { const C = hy.card('du_blade_wheel', { land: [540, 300] }), lit = '#ffe8b8', c = [548, 306], R = 204, P = (a, r) => [c[0] + Math.cos(a * U.D2) * r, c[1] + Math.sin(a * U.D2) * r]; T.sandPit(C, { c: [548, 306] });
+  T.scuffs(C, [[60, 330], [200, 300], [320, 260]], 0.8, 4, 3); T.scuffs(C, [[1010, 300], [900, 280], [800, 250]], 0.8, 4, 6);
+  const an = 22, af = 196; T.ringFurrow(C, c, R, an - 322, an + 27, { w: 12 }); T.scuffs(C, [[500, 180], [610, 200], [640, 290]], 0.8, 3, 9);
+  const arc = (r, a0, a1) => Array.from({ length: 15 }, (_, i) => P(a0 + (a1 - a0) * i / 14, r)); B2.trail(C, arc(372, an - 150, an - 1), 78, { op: 0.8, side: -1, pw: 1 }); B2.trail(C, arc(268, af - 130, af - 2), 50, { op: 0.55, side: -1, pw: 1 });
+  const wp = (a, b, w = 9) => { C.raw(`<path d="M${a}L${b}" stroke="#2a1606" stroke-width="12" opacity="0.5" transform="translate(7,10)" filter="url(#soft)"/>`); W.sword(C, a, b, { w }); }; wp([1040, 330], [1062, 232], 11);
+  { const F = T.topReel(C, [988, 456], 34, 0.84, { seed: 9, lit, skew: 0.3, len: 0.56, turn: 10, l: [[70, -140], [140, -190]], r: [[-10, 150], [-70, 206]], gash: [[-20, -70], [-62, -10], [-84, 70]] }); void F; }
+  { const F = T.topReel(C, [166, 452], 158, 0.82, { seed: 4, lit, skew: -0.3, len: 0.56, turn: -12, l: [[20, -146], [96, -186]], r: [[70, 132], [80, 214], 'fist'], gash: [[-30, -76], [-60, 0], [-50, 72]] }); void F; }
+  { const F = T.topReel(C, [872, 100], -30, 0.78, { seed: 14, lit, skew: 0.35, len: 0.6, turn: 16, l: [[60, -130], [140, -150]], r: [[84, 122], [160, 112], null], gash: [[-16, -76], [-56, 4], [-40, 70]] }), e = F.r; W.battleAxe(C, [e[0] - 34, e[1] - 46], [e[0] + 62, e[1] + 76], { sd: -1, W: 50 }); F.fist(e, 52); }
+  { const L = []; for (const [a0, r0, n] of [[-26, 336, 8], [30, 392, 9], [162, 348, 9]]) for (let i = 0; i < n; i++) { const p = P(a0 + 4 + i * 3.4, r0 + ((i * 37) % 11 - 5) * 5 + i * 2); L.push([...p, 10 - i * 0.8, (a0 + i * 3.4 + 90) * U.D2, 1.7]); } T.gobs(C, L); }
+  const n = P(an, 166), ff = P(af, 164); C.raw(`<path d="M${n}L${P(an, 366)}M${ff}L${P(af, 262)}" stroke="#2a1606" stroke-width="13" opacity="0.5" transform="translate(9,14)" filter="url(#soft)"/>`); U.rapier(C, n, an, 376 - 166, { k: 2.5, part: 'blade', wet: [0.66, 0.97] }); U.rapier(C, n, an, 100, { k: 1.5, part: 'hilt' }); T.dag(C, ff, af, 112, { k: 1.45, wet: [0.5, 0.95] });
+  B2.rigged(C, () => T.topDuelist(C, c, 0.92, 280, n, ff), { lit, k: 1.3, wob: 1.6 }); T.topGlove(C, n, an, 1.1); T.topGlove(C, ff, af, 1.1); return C.svg(); };

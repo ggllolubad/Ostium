@@ -1,10 +1,15 @@
 {
  "bw_break_the_ice": "On a frozen river among birches he drives the rimed edge of his door down into the ice, and the rift it opens tips two armed foes into the black water.",
- "bw_brittle": "His mace has only touched a foe's frozen breastplate and it cracks like a window, a piece of it falling out.",
- "bw_frostbite_bash": "In a hailstorm on a heath, his door held over his head for a roof, he smashes a mace with a head-sized hailstone frozen round it into a foe's hood.",
+ "bw_brittle": "His mace has only touched the middle of a foe's frozen breastplate and it breaks like a window from that point, a piece of it falling out.",
+ "bw_frostbite_bash": "In a hailstorm on a heath he holds his door over his head for a roof while the biggest hailstone of all comes down and crushes a foe's hood sideways.",
  "bw_hoarfrost_blow": "His mace lies across a snow-filled stone trough in a stable yard at dawn, its iron head furred with needles of rime, while a horse looks on.",
- "bw_hoarfrost_barbs": "A tall painted siege shield set with iron barbs grown into spikes of ice has caught a foe's leather glove and kept it; the foe holds up its cut hand.",
- "bw_icebound_retort": "By an ice-hung mill wheel he punches his spiked, frosted buckler through a foe's ice-cased shield, and the ice flies back over its shoulder.",
+ "bw_hoarfrost_barbs": "A tall painted siege shield is set with barbs grown into ice spikes, and two of them hold a foe by the sleeve as it wrenches back, blood on their points.",
+ "bw_icebound_retort": "On a wide frozen lake he drives his iced-over door forward and one of the long ice spikes grown from its face goes clean through a foe's shield.",
  "bw_rime_briar": "White-rimed briars have grown over his helm and shoulder, a robin sits on the highest, and a foe backs off with the stump of the sword that broke in them.",
- "bw_shatterguard": "From a shelf of ice at a glacier's mouth he brings his ice-cased door down edge first on a foe's raised sword, and ice and blade both burst."
+ "bw_shatterguard": "From a shelf of ice at a glacier's mouth he drives his ice-cased door down on a foe's raised sword; the blade snaps and the ice coat bursts out over the foe.",
+ "bw_still_here": "At first light on a battlefield two steel hands have come up out of a heap of broken shields and hold his split, roped door overhead again, and two foes turn back to it.",
+ "bw_barbed_haft": "On a candlelit work table his fist is closed on a mace whose haft is wound with a barbed iron strap; the lowest barbs have cut through his glove and it bleeds.",
+ "bw_barbs_left_in": "On a river path he wrenches his barbed forearm up out of a foe's shoulder, dragging its cloak out in long folds; one barb snaps, two have broken off and stay in.",
+ "bw_crown_of_iron_thorns": "A crown of wound iron rods and welded barbs lies on a folded red cloth on a chapel altar in window light, one barb wet and its blood run down to the stone.",
+ "bw_scar_tissue": "His great helm hangs on a broken post on the castle wall at sunset, dented and welded, with one bright new cut and blood run from under its rim."
 }

@@ -6,3 +6,13 @@
 Settled: harsher cards stay; the foes may be hurt. The witch-trial theme, cut arms on lose-HP cards and real Latin stay.
 ## New, to mention
 - The RELIC Hangman's Knot (rl_hangmans_knot) still has that name and a noose picture (an empty noose is acceptable to him).
+
+## 2026-12-22, night: found by the blind reviewer among LIVE cards (not touched; ask first)
+- du_untouchable (Sidestep): the left foe stands behind the leaning duelist with a level sword at thigh height; the reviewer calls the staging crude at hand size. Offer: raise that blade to a high cut that has just missed.
+- bw_stand_fast: graded B by this session's reviewer (open hands laid over the door's front edge; pale heap reads as a boulder). Offer: the new grip helper (parts_grip.js) and a plainer fire.
+- bw_winter_without_end (Midwinter): graded B, staging called crude at hand size (hands clasped at the lap on a pale shaft slanting down); its frozen pale hoods in a ring round him at night also brush FAULTS 12. Offer: mace head-down on the snow, hands on the pommel at the chest; hoods dark under the snow, eyes dim.
+- bm_chop (Chop): B+ from this session's reviewer (brown on brown, shield against his face). Minor.
+- du_no_quarter (No Quarter): B+: the flag parts above the blade; who surrenders is unclear. Minor.
+- du_parry (B), bm_beak_spike (B+), bw_cinder_wall (B+): graded below A- by this session's reviewer. Drawing quality only (faint foe blade; small beak; no hands seen).
+- **Cole, 2026-12-22, 19:29: "Redo all suggested" = Sidestep (du_untouchable), Stand Fast (bw_stand_fast), Midwinter (bw_winter_without_end), as offered above.** The other live cards listed here (du_no_quarter, du_parry, bm_chop, bm_beak_spike, bw_cinder_wall) were not in that question.
+- bm_long_reach (Long Reach), LIVE: B+: the left crouching foe's face is level with the standing foe's hips (crude at hand size); the Billman's left arm is missing. Ask.

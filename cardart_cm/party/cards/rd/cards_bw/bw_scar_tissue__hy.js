@@ -1,0 +1,10 @@
+'use strict';
+// Great Helm (helper D, 2026-12-22), a still. The evening after a siege: he has hung his helm on the stub of a broken post on the wall walk and gone to sit down. Every dent it ever took is on it, hammered out or welded over, and one cut that is new, bright to the bare steel; blood has run from under the rim and down the post.
+// Anchor: the bright cut. Layers: sky, valley, river, siege camp's smoke -> wall top -> post -> helm -> seams, dents, cut -> blood.
+const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../parts_bw'), Z = require('../parts_bw8'), { hy, f, smooth, INK } = K;
+module.exports = () => {
+  const C = hy.card('bw_scar_tissue', { land: [560, 260] }); Z.wallEvening(C, {});
+  Z.postStub(C, [530, 610], 96, 260);
+  Z.greatHelm3(C, [530, 262], 1.5, {});
+  return C.svg();
+};

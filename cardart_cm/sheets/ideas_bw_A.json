@@ -1,10 +1,15 @@
 {
  "bw_mace_blow": "At the foot of a torch-lit crypt stair he swings his mace over the top edge of his door and stoves in a foe's iron cap, and the foe's sword flies from its hand.",
- "bw_brace": "Ankle-deep in a drowned cellar stair he sets his shoulder behind his door, and two spears glance off it, one skating over the top and one snapping its head.",
+ "bw_brace": "Ankle-deep in a drowned cellar stair he sets his shoulder behind his door, and two spears break on it, their points spinning away.",
  "bw_dig_in": "In a great church three foes shove at his door and he does not give, while its lower edge tears the flagstones up out of the floor.",
  "bw_hunker": "On a harbour slip he crouches square behind his door, boots sunk in the silt, and a wave taller than he is breaks on it and runs past him on both sides.",
  "bw_hold_the_line": "One of the two pillars at a bridge gate has fallen, and he stands on its empty plinth with his door upright, as tall and square as the one still standing, while a crowd with blades waits at the far end.",
- "bw_interpose": "In a library gallery he thrusts his door out past the elementalist, and the thrown spear stands in it with its point through, a hand's breadth from their face.",
- "bw_over_the_rim": "Seen from the ground in front of his door: he rises over its top edge under a storm sky, one gauntlet on the rim, his mace coming down.",
- "bw_shield_rim": "Only hands and iron: he rams the bound edge of his door into a raised axe arm, and the forearm breaks over it as the axe flies off."
+ "bw_interpose": "In a library gallery he steps between a foe and the elementalist: the thrown spear stands in his door with its point through beside his helm, and his other hand keeps them back.",
+ "bw_over_the_rim": "Seen from the ground in front of his door: he rises over its top edge under a storm sky, one gauntlet on the rim, his mace drawn back over his shoulder.",
+ "bw_shield_rim": "Close up, both gauntlets hooked over his door, he swings its bare iron end into a foe's raised axe arm, and the forearm breaks over it as the axe flies off.",
+ "bw_still_standing": "In a burnt orchard full of broken arrows, more of them in the door on his back, he pushes himself up off one knee with both fists on his mace.",
+ "bw_unbroken": "In a roofless hall he stands beside an empty throne split in two, both gauntlets on his door, which has one great fresh crack that stops short of the foot.",
+ "bw_penitents_blow": "Alone in a bare chapel at first light, door and mace set aside, he kneels and strikes a dent in his own breastplate with his closed fist.",
+ "bw_bloodied_oath": "By the altar candles his gauntlet closes on the bare iron edge of his door, and blood runs down the planks past the marks carved in them.",
+ "bw_spiked_boss": "In an inn yard he slams his door forward and the great spike on its iron boss goes through a foe's shield and stops a hand from its breast."
 }

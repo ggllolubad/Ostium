@@ -1,0 +1,20 @@
+'use strict';
+// Reckoning (helper C, 2026-12-22). A black field in rain. His door stands planted behind him, crowded with every scar it ever took -> each one has opened on red light -> with that light at his back he brings the mace down, through a foe's lifted sword and onto its hood.
+// Anchor: the mace head breaking the sword, [262, 200]. Layers: rain field -> door, scars, their light -> foe -> him, mace -> sword pieces, rain.
+const K = require('../r2kit'), W = require('../parts_bw'), Y = require('../parts_x2'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), B3 = require('../parts_bw3'), PV = require('../parts_pv'), Z = require('../parts_bw7'), { hy } = K;
+module.exports = () => {
+  const C = hy.card('bw_the_ledger_of_wounds', { land: [262, 200] }), L = [860, 300], lit = '#ff8a6a', r = Z.rng(11); Z.blackRain(C, { glow: [860, 520] });
+  const P = Z.door(C, [[706, 22], [1052, 52], [1040, 588], [700, 612]], [-34, 4], { L: [500, 100], seed: 14, planks: 5, bands: [0.1, 0.52, 0.93], rivets: 5, bw: 0.03, col: '#4a3122', lite: '#d8a080' });
+  const sc = []; for (const [x, y, a, l, w] of [[0.09, 0.22, 84, 104, 5], [0.24, 0.3, 58, 150, 7], [0.4, 0.17, 100, 60, 4], [0.52, 0.3, 74, 118, 5.5], [0.7, 0.22, 48, 124, 6], [0.9, 0.24, 92, 110, 5], [0.1, 0.42, 62, 74, 4], [0.34, 0.42, 96, 66, 4], [0.68, 0.41, 80, 82, 5], [0.88, 0.44, 66, 60, 4], [0.09, 0.66, 96, 128, 5.5], [0.25, 0.63, 72, 84, 5], [0.42, 0.7, 52, 172, 8], [0.62, 0.61, 86, 74, 4.5], [0.72, 0.76, 64, 138, 6.5], [0.92, 0.68, 88, 132, 5.5], [0.24, 0.83, 80, 72, 4], [0.52, 0.86, 94, 60, 4], [0.8, 0.86, 76, 56, 4]]) { const p = P(x, y), u = [Math.cos(a * Z.D2) * l / 2, Math.sin(a * Z.D2) * l / 2]; sc.push([[p[0] - u[0], p[1] - u[1]], [p[0] + u[0], p[1] + u[1]], w]); }
+  for (const g of [0, 1]) { const p = P(0.5 + g * 0.3, 0.45 + g * 0.13); for (let i = 0; i < 4; i++) sc.push([[p[0] + i * 11, p[1] - 17 + r() * 5], [p[0] + i * 11 - 3, p[1] + 17 + r() * 5], 2.6]); }
+  sc.forEach(([a, b, w], i) => Z.openScar(C, a, b, w, { seed: i + 2 }));
+  { const k = 0.84, M = Y.foe(C, [[180, 592], [178, 500], [182, 416], [204, 346], [218, 322]], k, 1, { L: [270, 170], lit: '#ff7a5a', seed: 8, head: 16, eyes: 'wide' }); M.arm([236, 392], [306, 428], [340, 366], 'fist'); M.arm([164, 384], [96, 388], [66, 316], null); const h = [66, 316]; W.sword(C, h, [40, 196], { w: 11 }); M.grip(h, -102); }
+  const R = W.him(C, { torso: 14, head: -4 }, { at: [600, 384], scale: 0.9, mirror: true, feet: { n: [712, 560], f: [484, 572] }, lit: { dx: -7, dy: 2, rim: '#ff5a3c' } }, { n: { to: [468, 84], len: 1.45, bend: -1, mace: true, grip: 155, maxBend: 104 }, f: { to: [402, 115], len: 1.6, bend: 1, grip: 155, maxBend: 104 } }); R.shadow(606); R.draw();
+  R.only(['head'], true); R.top('f', ['hand']); R.top('n', ['mace', 'hand']); R.top('f', ['hand']);
+  // the light goes out of the scars, over his back, up both arms, along the haft and into the mace
+  const m = R.maceHead_n, sn = R.sh_n, en = R.el_n, wn = R.wr_n, ef = R.el_f, wf = R.wr_f; sc.filter(e => e[2] > 4.6).slice(0, 9).forEach(([a, b], i) => { const p = Z.L2(a, b, 0.5), q = [sn[0] + 30 + (i % 3) * 8, sn[1] + 6 + i * 13]; Z.redRun(C, [p, [Z.L2(p, q, 0.55)[0], Z.L2(p, q, 0.55)[1] - 10 + (i % 4) * 7], q], 1.2, 2, { seed: i + 3, op: 0.55, jit: 0 }); });
+  Z.redRun(C, [[sn[0] + 34, sn[1] + 60], [sn[0] + 8, sn[1] + 6], Z.L2(sn, en, 0.6), en], 3, 4.4, { seed: 5 }); Z.redRun(C, [en, Z.L2(en, wn, 0.5), wn], 4, 5, { seed: 6 }); Z.redRun(C, [[ef[0] + 74, ef[1] - 14], [ef[0] + 34, ef[1] - 4], ef, Z.L2(ef, wf, 0.6), wf], 3, 5, { seed: 7 }); Z.redRun(C, [wn, wf, Z.L2(wf, m, 0.6)], 5.4, 8, { seed: 8 });
+  PV.halo(C, m, 150, 0.8, '#ff3418'); PV.halo(C, m, 70, 0.9, '#ffb070'); Z.maceOn(C, R, 1.3, { lit: '#fff0d0' }); { const u = [Math.cos(155 * Z.D2), Math.sin(155 * Z.D2)], n = [-u[1], u[0]], q = (x, y) => [m[0] + u[0] * x + n[0] * y, m[1] + u[1] * x + n[1] * y]; for (const y of [-34, -14, 14, 34]) Z.redRun(C, [q(-44, y * 0.2), q(2, y), q(46, y * 0.2)], 3, 5, { seed: y + 50, jit: 0 }); }
+  B3.rain(C, 120, -16);
+  return C.svg();
+};
