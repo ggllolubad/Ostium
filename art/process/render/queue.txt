@@ -5,5 +5,29 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 1.5 mire_mother
-figures --px 1.5 coven_mother
+room stair
+room throne
+room mire_drown
+room mire_boss
+room pits_vent
+room pits_boss
+room fleet_deck
+room fleet_ice
+room brine_grotto
+room hive_road
+room hive_spires
+room hive_brood
+room hive_comb
+room hive_boss
+room silence_camp
+room silence_tundra
+room silence_shrine
+room silence_rift
+room silence_boss
+room pyre_stake
+room pyre_boss
+room garden_walk
+room garden_hedge
+room garden_boss
+room garden_heart
+room garden_grove
