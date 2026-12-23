@@ -10,3 +10,6 @@
 - hit11 fire under 36 px = three round beads side by side at R 34 to 36: use 37 or more on robes.
 - Foe raised hand under a stream disappears: put it on the other side, weapon low on the stream's side drawn before the stream. Arms drawn after a hit show a cut shoulder.
 - Stances used: both fists on a lid's bar; brush on a blade, pot in the other hand; leaf carried over by its edge, other palm flat; long match.
+- After m114: `arm15` = big far arm in one piece with its elbow high (a rig far arm doubling back at the wrist reads as a second elbow); `dome15` = ward shell standing on the paving, foot ring before the boots; both hands on it with hand6 AFTER the shell. `stain15` = dying slime or water on a page (risen toxin = a frog, springOver small = a little man). `noCrank15` = grinderYard's crank turned away.
+- take15: frost lays nothing (a second patch = torn paper). Short void streams = flux (night9 there = an eel with eyes). Frost on a blade or a hood's edge = parts_el16 hoar16. Pointing hand = parts_el17 flick17.
+- A standing leaning man behind a desk: never `legs: null` (body ends at the belt); leave legs out, his skirt runs on to the floor.

@@ -11,12 +11,12 @@ module.exports = () => { const C = hy.card('w_pyre_penitent_lash', { land: [450,
   // the shield has been struck in two: one half still on the arm, the other going down; soft ash where the ball went through
   const brk = [[0.08, -0.49], [0.02, -0.38], [0.08, -0.28], [-0.04, -0.14], [0.05, 0], [-0.05, 0.12], [0.03, 0.26], [-0.04, 0.38], [0.0, 0.5]], sh = { sq: 0.7, c0: '#6c2a3c', c1: '#a8936c', boss: false, seed: 6 };
   FX.softDust(C, [476, 280], 190, { to: -74, sp: 44, seed: 6 });
-  J.halfHeater(C, [426, 326], 176, 236, -15, -1, { ...sh, brk }); J.halfHeater(C, [462, 420], 176, 236, 24, 1, { ...sh, brk });
+  J.halfHeater(C, [426, 326], 176, 236, -15, -1, { ...sh, brk }); J.halfHeater(C, [448, 436], 176, 236, 24, 1, { ...sh, brk });
   FX.softDust(C, [470, 300], 70, { to: -80, sp: 90, seed: 9, n: 18, op: 0.32, grains: 60 });
   for (const [x, y, a, l, w] of [[416, 130, -58, 92, 13], [500, 100, -80, 70, 10], [556, 150, -34, 60, 11], [372, 196, -150, 50, 9]]) J.splint(C, [x, y], a, l, w);
   // him: the flail, its blow done, hangs from his fist, a strip of the shield still on its spikes
-  const o = { at: [838, 354], scale: 0.94, mirror: true, feet: { n: [742, 566], f: [950, 566] }, lit: { dx: -6, dy: 4, rim: lit } }, g = [694, 246], ha = 214, u = [Math.cos(ha * G.D2), Math.sin(ha * G.D2)], tip = [g[0] + u[0] * 92, g[1] + u[1] * 92], ball = [tip[0] - 10, tip[1] + 158];
+  const o = { at: [838, 354], scale: 0.94, mirror: true, feet: { n: [742, 566], f: [950, 566] }, lit: { dx: -6, dy: 4, rim: lit } }, g = [684, 330], ha = 236, u = [Math.cos(ha * G.D2), Math.sin(ha * G.D2)], tip = [g[0] + u[0] * 134, g[1] + u[1] * 134], ball = [tip[0] - 8, tip[1] + 152];
   const R = W.him(C, { torso: 9, head: -2 }, o, { n: { to: g, grip: ha, len: 1.35, bend: 1 }, f: { to: [992, 322], grip: 60, len: 1.3, bend: 1 } }); R.shadow(604); R.draw();
   { const s = R.sh_n; FX.plateWound(C, [[s[0] - 22, s[1] + 2], [s[0] - 6, s[1] - 7], [s[0] + 14, s[1] - 6], [s[0] + 32, s[1] + 5]], 6, [[0.34, [[-3, 22], [2, 44], [-2, 66], [1, 88]], 4], [0.66, [[3, 12], [1, 26], [4, 38]], 3]], [[4, 124, 3.4], [-6, 160, 2.8], [18, 72, 2.2]], { seed: 5 }); }
-  B3.flail(C, [g[0] - u[0] * 60, g[1] - u[1] * 60], tip, [[tip[0] - 14, tip[1] + 14], [tip[0] - 13, tip[1] + 70], ball], 34); J.splint(C, [ball[0] - 36, ball[1] + 16], 58, 60, 13, { col: '#7c3044' }); R.top('n', ['hand']);
+  B3.flail(C, [g[0] - u[0] * 48, g[1] - u[1] * 48], tip, [[tip[0] - 14, tip[1] + 14], [tip[0] - 13, tip[1] + 70], ball], 30); J.splint(C, [ball[0] - 32, ball[1] + 16], 58, 60, 13, { col: '#7c3044' }); FX.noRim(C, () => R.top('n', ['hand']));
   return C.svg(); void M; void c; };

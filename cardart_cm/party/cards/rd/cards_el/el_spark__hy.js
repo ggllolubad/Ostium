@@ -9,7 +9,7 @@ module.exports = (course = 'fire') => {
   const F = foe7(C, c, [0.66, 2.2], { bend: [-4, 0, 14, 34, 46], dy: [0, 0, 4, 10, 14], face: -1, head: -12, L: [pf[0] - 120, pf[1] - 260], lit: cl, eyes: 'wide', seed: 4, glow: 0.3 }), k = F.k;
   F.sword([58, -262], [112, -190], [118, -112], 58, 140, 10); F.arm([-14, -266], [-84, -190], [-136, -206], 'open');
   const q = F.at(23.4, 0.86); solid(C, F, () => { Z.take11(C, course, F, { c: [q[0] + 20, q[1] + 78], r: 44 }, { seed: 4 }, q, 44); Z.hit11(C, course, q, 52, { dir: [0.6, 0.6], avoid: F.keep(34), seed: 5 }); }); F.eyes();
-  const at = [104, 720], wr = [368, 486], hk = 0.74, ha = 8, R = M.mage(C, { torso: 8, head: -6 }, { at, scale: 1.75, course, legs: null, bag: false }, { n: { to: wr, open: true, bend: 1, len: 1.1 } }), H = Z.flickHand(C, wr, hk, course, { a: -ha });
+  const at = [104, 720], wr = [368, 486], hk = 0.74, ha = 8, R = M.mage(C, { torso: 8, head: -6 }, { at, scale: 1.75, course, legs: null, bag: false }, { n: { to: wr, open: true, bend: 1, len: 1.1 } }), H = require('../parts_el17').flick17(C, wr, hk, course, { a: -ha });
   R.draw({ near: false }); R.eye();
   // the grain's way: up off the nail and down on the shoulder
   const n = H.nail, way = PV.curve([n, [n[0] + 40, n[1] - 74], [(n[0] + q[0]) / 2 - 4, Math.min(n[1], q[1]) - 84], [q[0] - 50, q[1] - 62], q], 60), tr = way.slice(2, 57);

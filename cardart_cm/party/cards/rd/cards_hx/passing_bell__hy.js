@@ -13,7 +13,7 @@ module.exports = () => {
   const o = { at: [926, 402], scale: 1.12, mirror: true, hide: ['pin', 'poppet'] }, fs = [716, 266], a = 52; H.shade(C, 934, 600, 170);
   const R = U.fit(C, 'hexweaver', { torso: 8, head: 2, skirt: 22 }, o, { n: fs, f: [874, 372], feet: { n: [824, 588], f: [1034, 578] } });
   const dir = [-Math.sin(a * Math.PI / 180), Math.cos(a * Math.PI / 180)], h = [fs[0] + dir[0] * 58, fs[1] + dir[1] * 58], m = [h[0] + dir[0] * 166, h[1] + dir[1] * 166];
-  H.clang(C, m, 186, 44, [120, 172, 226, 282]);
+  
   { const M = Y.foe(C, [[116, 670], [108, 580], [112, 500], [146, 434], [188, 386]], 0.94, 1, { L: [560, 300], lit, eyes: 'wide', seed: 5, head: 16, rimW: 4 }); M.arm([128, 458], [190, 536], [172, 420], 'open', true); }
   K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit });
   const B = X.greatBell(C, h, 166, 94, a, { e: 0.26, lx: -1, col: '#9a7034' }); H.clip(C, smooth(Array.from({ length: 24 }, (_, i) => { const g = i / 24 * 6.2832; return B.Q(Math.cos(g) * 94 * 0.88, 166 + Math.sin(g) * 94 * 0.26 * 0.88); }), true, 1), () => B.clap(B.Q(-26, 160), 18, 0.35)); B.rim();

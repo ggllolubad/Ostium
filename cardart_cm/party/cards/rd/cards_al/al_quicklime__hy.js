@@ -15,11 +15,11 @@ module.exports = () => {
   for (const [x, y, h, s] of [[330, 480, 200, 3], [566, 500, 220, 7], [236, 540, 240, 11]]) PV.steamJet(C, [[x, y], [x - 20, y - h * 0.3], [x + 10, y - h * 0.65], [x - 14, y - h]], 14, 44, { op: 0.26, seed: s });
   // the lime comes down broad and white behind the foe and past it to the ground; the foe stands solid in it
   AR.limeFall(C, [mo.l[0] + 26, mo.l[1] + 2], [mo.r[0] - 26, mo.r[1] + 2], [270, 596], [610, 604], { seed: 5, n: 1500, op: 0.8 });
-  const M0 = PV.cloak(C, F); A5.foeArm(C, M0, [356, 550], [262, 540], [196, 434], 1.1, { flip: true }); const MM = PV.cloak(C, F), nearArm = () => A5.foeArm(C, MM, [444, 560], [530, 490], [410, 398], 1.1, { flip: true, r: [44, 32, 20] });
+  const M0 = PV.cloak(C, F); A5.foeArm(C, M0, [356, 550], [262, 540], [196, 434], 1.1, { flip: true }); const MM = PV.cloak(C, F); C.raw('<path d="M428,440L486,482L470,512L436,520L424,480Z" fill="#0c0907"/>'); const nearArm = () => A5.foeArm(C, MM, [444, 560], [530, 490], [410, 398], 1.1, { flip: true, r: [44, 32, 20] });
   // where it lies on the wet cloth it burns: heaps on the hood, both shoulders, down the folds
   A.limeOn(C, [P1(-46, -160, 34, -34), P1(-14, -146, 30, 24), P1(16, -112, 30, 52), P1(-58, -112, 18, -60), [346, 548, 24, -8], [420, 598, 26, 6]], { seed: 5 }); nearArm(); A.limeOn(C, [[500, 458, 34, 36], [458, 424, 32, 38], [420, 400, 18, 40], [498, 520, 18, -40]], { seed: 9 });
   // the front of the fall: it lands on the arm and the hood's back and bursts there in dust
   AR.limeFall(C, [mo.l[0] + 34, mo.l[1] - 4], [mo.r[0] - 24, mo.r[1] - 2], [404, 388], [528, 462], { seed: 9, n: 520, op: 0.9 }); for (const [x, y, s] of [[420, 392, 3], [470, 430, 8], [520, 466, 12]]) for (let i = 0; i < 16; i++) { const a = -2.9 + r() * 2.6, l = 10 + r() * 34; C.raw(`<circle cx="${f(x + Math.cos(a) * l)}" cy="${f(y + Math.sin(a) * l * 0.8)}" r="${f(1 + r() * 2.6)}" fill="#fff" opacity="${f(0.5 + r() * 0.5)}"/>`); void s; }
-  R.put({ arms: true }); Y.sackMouth(C, mo.l, mo.r, { K: 116, part: 'lime' });
+  R.put({ arms: true }); Y.limeDust(C, [mo.l[0] + 16, mo.l[1]], [mo.r[0] - 16, mo.r[1]], 452, { dx: 14, wide: 96, seed: 7 }); for (const [x, y, w, h] of [[470, 440, 70, 26], [420, 408, 44, 22], [524, 466, 50, 22], [486, 416, 54, 24]]) C.raw(`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="#fbf6e8" opacity="0.34" ${Y.blur(C, 11)}/>`);
   return C.svg();
 };

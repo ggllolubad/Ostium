@@ -12,6 +12,7 @@ module.exports = (course = 'fire') => {
   if (course !== 'lightning' && course !== 'fire' && course !== 'void') P.tops8(C, course, [[-84, 34], [-52, 44], [-18, 50], [26, 44], [58, 48], [90, 34]].map(([x, z]) => [mid + x, walk - 50 + (z % 5), z]), { seed: course === 'frost' ? 4 : 7 });
   P.strike10(C, course, [g[0], g[1] + (course === 'fire' ? 2 : 10)], 104, { seed: 5 });
   P.fall16(C, course, La, Lb, { seed: 6, z: 30, tongues: 10, k: 1.1 }); P.lip16(C, course, [gap[0] + 4, walk - 8], [gap[1] - 4, walk - 8]);
+  if (course === 'void') P.back16(C, { k: 0.56, q: (x, y) => [g[0] + 6 + x * 0.56, g[1] + 18 + y * 0.56] });
   const F = P.foe10(C, null, [], { p: [g[0] + 6, g[1] + 18], k: 0.56, lit: cl, L: [mid, 200], glow: 0.4, bend: [0, -2, 0, 8, 14], dy: [0, 4, 10, 20, 26], face: -1, head: -4, eyes: 'wide', seed: 6, rimW: 3.4, near: { sh: [46, -236], el: [138, -250], wr: [160, -344], hand: 'open' }, far: { sh: [-30, -232], el: [-112, -258], wr: [-124, -350], hand: 'open' } });
   P.hands16(F);
   // it breaks over hood and shoulders and runs down in front

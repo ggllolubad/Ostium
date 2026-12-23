@@ -29,7 +29,7 @@ module.exports = () => {
   // set hard: everything right of a wandering seam
   { const id = 'sg' + C.id_(), seam = [[672, 250], [688, 320], [664, 380], [694, 440], [668, 500], [690, 560], [676, 640]]; C.def(`<clipPath id="${id}"><path d="M${seam.map(p => p.join(',')).join('L')}L980,640L980,60L700,60Z"/></clipPath>`);
     // the set arm: solid grey plates, few wide cracks, the hand turned to stone with it
-    { const W = [858, 222], u = [0.3, -0.954]; PV.foeHand(C, [W[0] + u[0] * 4, W[1] + u[1] * 4], u, 1.06, { type: 'open', col: '#3e3730', rim: '#e8c8a0', op: 1 }); Y.crack(C, [[846, 194], [860, 199], [876, 193]], '#ff9a3a', 0.62);
+    { const W = [858, 222], u = [0.3, -0.954]; PV.foeHand(C, [W[0] + u[0] * 4, W[1] + u[1] * 4], u, 1.06, { type: 'open', col: '#1d1814', rim: '#d8a070', op: 1 }); Y.crack(C, [[842, 200], [856, 192], [868, 197], [882, 190]], '#ff9a3a', 0.72); Y.crack(C, [[866, 196], [868, 182], [874, 170], [875, 156]], '#ff9a3a', 0.55);
       Y.slagLimb(C, [[690, 306], [748, 336], [802, 334], [832, 296], W], [36, 37, 37, 30, 21], [[0.3, 0.05], [0.52, -0.05], [0.72, 0.05], [0.88, -0.03]], { long: [[0.31, 0.1, 0.5, -0.15]] }); }
     C.raw(`<g clip-path="url(#${id})">`); A.clipTo(C, M.outline, () => A.slagOn(C, [650, 260, 800, 620], { seed: 9, s: 44, from: [720, 430] })); C.raw('</g>');
     C.raw(`<path d="M${seam.slice(0, 6).map(p => p.join(',')).join('L')}" stroke="#ff9a3a" stroke-width="5" fill="none" opacity="0.75" filter="url(#soft)"/><path d="M${seam.slice(0, 6).map(p => p.join(',')).join('L')}" stroke="#ffd890" stroke-width="2.4" fill="none"/>`); PV.fleck(C, [820, 180], 4, [0.3, -1]); PV.fleck(C, [780, 236], 3, [0.4, -1]); PV.fleck(C, [866, 330], 3, [0.5, -1]); PV.fleck(C, [846, 430], 3.4, [0.4, -1]); }

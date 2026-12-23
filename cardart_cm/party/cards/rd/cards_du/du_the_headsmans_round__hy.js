@@ -10,6 +10,7 @@ module.exports = () => {
   const foe = () => Y.foe(C, [[806, 640], [812, 510], [808, 404], [792, 314], [774, 272]], 0.86, -1, { L, lit, eyes: 'wide', seed: 9, head: 4, rimW: 3.8, shadow: false }), yc = g[1] + 3, zig = [[600, yc], [1000, yc + 4]];
   let M; F7.clip(C, `M500,${yc}L1100,${yc + 5}V700H500Z`, () => { M = foe(); }); const nk = { x0: 744, x1: 838 }; F7.neckCut(C, M, yc, nk);
   C.raw(`<g transform="rotate(6 ${838} ${yc}) translate(6,2)">`); F7.clip(C, `M500,-60H1100V${yc + 2}L500,${yc - 2}Z`, () => { foe(); }); C.raw('</g>'); F7.neckRuns(C, M, yc, nk); void zig;
-  F3.handUp(C, M, [738, 384], [676, 494], [652, 446]); F3.handUp(C, M, [862, 384], [936, 472], [972, 438], { flip: true }); require('../parts_bw').battleAxe(C, [1060, 470], [968, 556], { W: 58, sd: 1 });
+  F3.handUp(C, M, [738, 384], [676, 494], [652, 446]); F3.handUp(C, M, [862, 384], [936, 472], [972, 438], { flip: true }); // the axe it has dropped, flat on the leads
+  C.raw('<ellipse cx="1026" cy="572" rx="94" ry="13" fill="#000" opacity="0.6" filter="url(#soft)"/><g transform="translate(1026,562) scale(1,0.55)">'); require('../parts_bw').battleAxe(C, [86, -30], [-70, 22], { W: 84, sd: 1 }); C.raw('</g>');
   K.lit(C, () => R.draw(), { dx: 6, dy: 4, rim: '#ffe0a8' }); F7.hilt(C, g, a, { G: 50, P: 44, w: 8, span: 52, brass: '#8a8478', lit: '#fff0d0' }); R.top(['hand_n']); return C.svg();
 };

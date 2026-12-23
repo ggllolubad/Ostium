@@ -7,7 +7,7 @@ module.exports = () => { const C = hy.card('al_triage', { land: [520, 240] }), l
   for (const [x, w] of [[414, 130], [706, 170], [960, 120]]) BM.shade(C, x, 588, w, 0.5);
   // the bulwark waits: a plain bandage round his own upper arm, his other hand pressed on it
   const B = W.him(C, { torso: 0, head: 0 }, { at: [966, 338], scale: 0.82, mirror: true, lit: { dx: 0, dy: 0 } }, { n: { to: [984, 392] }, f: { to: [962, 276], open: true, spread: 0.06, curl: 0.3, len: 1.1, bend: -1, flip: true } }); BM.litUp(C, () => B.draw(), { dx: 5, dy: 4, rim: lit, k: 1.15 });
-  { const a = B.sh_n, b = B.el_n, at = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; AR.bandOn(C, at(0.5), at(0.92), 16.5, 4, { seed: 8, stain: [0.3, 9] }); B.top('f', ['fore', 'hand']); }
+  { const a = B.sh_n, b = B.el_n, at = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; AR.bandOn(C, at(0.5), at(0.92), 16.5, 4, { seed: 8, stain: [0.3, 9] }); B.top('f', ['upper', 'fore', 'hand']); B.only(['head']); }
   B5.oakChest(C, 634, 842, 410, 588);
   const D = U.fit(C, 'duelist', { torso: -4, head: 4 }, { at: [708, 386], scale: 0.86, mirror: true, hide: ['rapier', 'dagger', 'cape', 'upperarm_n', 'forearm_n', 'hand_n'] }, { f: [778, 392], feet: { n: [606, 556], f: [638, 562] } });
   // his hurt arm: down from the shoulder, elbow by his ribs, the bare forearm out level, wrapped, the open hand laid in the Alchemist's palm

@@ -7,3 +7,6 @@
 - `bare16` + mage `roll: 0.6` = bare forearm between his sleeve and E4.handPoint. `palm16` = open hand under a round thing. `ampoule16`, `nib16`, `coat16`, `load16`.
 - `hands16(F)` after foe10: glows no longer wash out open hands.
 - A single column of water onto a hood = a fountain out of a head: do not.
+- Second round: `splash16` (slime landing: wide, flat, two unlike runs; pass F to clip it to the cloth) + `ropes16` (slime in flight that comes apart) instead of splat + even strand (= a green arm with a hand). `hoar16` = brushed frost. `eaten16` = few large burns at the robe's edge, never on shoulders. `hangs16` = drips grown out of a strand.
+- Lightning on a foe: a burst alone, or ONE crooked bolt (front16, el17 bolt17); burst + take10 = a stick man (`take16` avoids it).
+- Icicles and drips from a ceiling: hang them from its EDGE against the wall, one skin with it; inside the flat field they read as stamps.

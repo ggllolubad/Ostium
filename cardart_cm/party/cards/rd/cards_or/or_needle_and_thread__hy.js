@@ -1,5 +1,5 @@
 'use strict';
-// Needlework (or_needle_and_thread; OT, 2026-12-23). An inn's kitchen by firelight. The Duelist sits at the board and lays his sword arm along it, still -> the Fatebinder, across the table, sews a line of red stitches down his torn sleeve -> she draws the needle up between finger and thumb, the thread taut from its eye to the last stitch.
+// Needlework (or_needle_and_thread; OT, 2026-12-23). An inn's kitchen by firelight. The Duelist sits at the board and lays his sword arm along it, still -> the Fatebinder, across the table, sews up the long tear in his sleeve, red thread going to and fro across it -> she draws the needle up between finger and thumb, the thread taut from its eye to the last stitch.
 // Anchor: the last stitch. Layers: kitchen -> her -> him -> table -> his arm on it -> stitches -> her far hand flat on the board -> thread -> needle -> finger and thumb.
 const { K, PV, Q, Q6, U, hy, f, INK, SOFT, PL, line, innKitchen, shade, overArm, box } = require('../parts_ort'), G = require('../parts_or');
 module.exports = () => {
@@ -10,8 +10,11 @@ module.exports = () => {
   G.boardTable(C, 60, 1080, 452, 540, { thick: 34 }); shade(C, 660, 512, 130, 9, 0.5);
   K.lit(C, () => D.top(['forearm_n', 'hand_n']), { dx: -2, dy: 2, rim: lit, solid: 1 });
   // the stitches: down the middle of the forearm from the elbow to the last one near the wrist
-  const E = D.J('forearm_n'), W = D.J('hand_n'), P = t => [W[0] + (E[0] - W[0]) * t, W[1] + (E[1] - W[1]) * t - 6], l = Math.hypot(E[0] - W[0], E[1] - W[1]), u = [(E[0] - W[0]) / l, (E[1] - W[1]) / l], n = [-u[1], u[0]]; let s = ''; for (let i = 0; i < 8; i++) { const p = P(0.16 + i * 0.105), a = [p[0] - n[0] * 9 - 3, p[1] - n[1] * 9], b = [p[0] + n[0] * 9 + 3, p[1] + n[1] * 9]; s += `M${a.map(f)}L${b.map(f)}`; }
-  line(C, [P(0.1), P(0.5), P(0.95)], 4, '#140806', 0.8); C.raw(`<path d="${s}" stroke="#2c0505" stroke-width="8" stroke-linecap="round"/><path d="${s}" stroke="#d03024" stroke-width="4.6" stroke-linecap="round"/>`);
+  const E = D.J('forearm_n'), W = D.J('hand_n'), P = t => [W[0] + (E[0] - W[0]) * t, W[1] + (E[1] - W[1]) * t - 6], l = Math.hypot(E[0] - W[0], E[1] - W[1]), u = [(E[0] - W[0]) / l, (E[1] - W[1]) / l], n = [-u[1], u[0]]; 
+  // the tear in his sleeve: a long open rent with the pale lining in it, both edges lifted and turned back; the thread goes to and fro across it and has drawn its lower half together
+  { const N9 = 9, wd = t => 3 + 15 * Math.pow(Math.max(0, (t - 0.12) / 0.86), 0.8) * (t > 0.86 ? (1 - t) / 0.14 : 1), Z = (t, o) => { const p = P(t); return [p[0] + n[0] * o, p[1] + n[1] * o]; }, ts = Array.from({ length: 12 }, (_, i) => 0.12 + i * 0.86 / 11), A1 = ts.map((t, i) => Z(t, -wd(t) * (0.9 + 0.2 * (i % 2)))), B1 = ts.map((t, i) => Z(t, wd(t) * (0.9 + 0.2 * ((i + 1) % 2)))); C.raw(`<path d="${PL([...A1, ...B1.slice().reverse()])}" fill="#c8b494" stroke="#140806" stroke-width="4" stroke-linejoin="round"/>`); line(C, ts.slice(3, 10).map(t => Z(t, 2)), 3, '#8c7858', 0.8);
+    for (const [q, s] of [[A1, -1], [B1, 1]]) { const o = q.map((p, i) => [p[0] + n[0] * s * (7 + 5 * Math.sin(i * 1.4 + 1)), p[1] + n[1] * s * (7 + 5 * Math.sin(i * 1.4 + 1))]); C.raw(`<path d="${PL([...q, ...o.reverse()])}" fill="#5c4a40" stroke="#140806" stroke-width="3.4" stroke-linejoin="round"/>`); line(C, q.slice(1, 11), 2, '#f0d0a8', 0.75); }
+    const zz = []; for (let i = 0; i < N9; i++) { const t = 0.14 + i * 0.088; zz.push(Z(t, (i % 2 ? 1 : -1) * (wd(t) + 7))); } C.raw(`<path d="${PL(zz).replace(/Z$/, '')}" stroke="#2c0505" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="${PL(zz).replace(/Z$/, '')}" stroke="#e03828" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`); for (const p of zz) C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="2.6" fill="#140806"/>`); }
   void st; const last = P(0.16), eye = [g[0] - 4, g[1] + 6];
   overArm(C, R, 'f', box(200, 450, 640, 580), lt); const z = 1.32;
   // the needle, lying up and away from the thread through her fingertips; the thread runs from its eye straight down to the last stitch

@@ -1,5 +1,5 @@
 'use strict';
-// Augur's Fee (or_trade_on_tomorrow; still life; first drawing 2026-12, place and bones by OT, 2026-12-23). An augur's booth on a market street at dusk, lamps lit in the houses. On its counter a great hourglass: the knucklebones, omens of tomorrow, fill the upper bulb -> they run down through the neck -> each comes out below as a coin, and the coins heap up: today's money. Two last bones lie beside it.
+// Augur's Fee (or_trade_on_tomorrow; still life; first drawing 2026-12, place and bones by OT, 2026-12-23). An augur's booth on a market street at dusk, lamps lit in the houses. On its counter a great hourglass: an augur's bones, omens of tomorrow, fill the upper bulb -> they run down through the neck -> each comes out below as a coin, and the coins heap up: today's money. Two last bones lie beside it.
 // Anchor: the hourglass (centre x X, top disk yT, bottom disk yB, half-width wg(y)). Layers: street, awning, posts -> counter -> bottom disk -> back posts -> glass -> bones -> coins -> glass's front -> front posts -> top disk -> fallen bones.
 const T = require('../parts_ort'), K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), O = require('../parts_or'), CK = require('../../card_kit'), { hy, f, smooth } = K;
 module.exports = () => {
@@ -29,8 +29,8 @@ module.exports = () => {
   // ---- the bones in the upper bulb: a heap whose surface dips to a crater over the neck (they are running out)
   const surf = x => { const d = Math.abs(x - X) / Wm; return gTop + 34 + 84 * Math.exp(-d * d * 6); };
   C.raw(`<g clip-path="url(#${cu})"><path d="${O.D([[X - Wm - 5, yN + 5], ...Array.from({ length: 25 }, (_, k) => { const x = X - Wm + 2 * Wm * k / 24; return [x, surf(x) + 6]; }), [X + Wm + 5, yN + 5]], true)}" fill="#4a3e2c"/>`);
-  { const bones = []; let n = 0; for (let y = yN - 20; y > gTop + 40; y -= 17) for (let x = X - Wm; x <= X + Wm; x += 25) { const q = [x + ((y / 17 | 0) % 2) * 12 + (C.r() - 0.5) * 6, y + (C.r() - 0.5) * 5]; if (inside(q, 12) && q[1] > surf(q[0])) bones.push(q); }
-    bones.sort((a, b) => a[1] - b[1]); for (const q of bones) T.Q.bone3(C, q, 30 + C.r() * 5, [C.r() * 360, C.r() * 360, C.r() * 360], { ink: 3 }); }
+  // few and large: finger bones, teeth, one bird's skull on top, piled every way
+  for (const [x, y, L2, a, t] of [[-72, 92, 50, 52], [72, 94, 50, -50], [-46, 118, 46, 64], [46, 120, 44, -58], [-6, 118, 46, 78], [14, 104, 50, -66], [-26, 92, 56, 40], [34, 84, 58, -34], [0, 84, 54, 8], [-52, 70, 62, 62], [58, 66, 62, -58], [-20, 62, 34, 70, 1], [22, 58, 62, 18], [-78, 46, 62, 24], [80, 44, 62, -22], [-44, 44, 62, -14], [48, 38, 36, 100, 1], [-86, 22, 60, -38], [88, 20, 58, 40]]) (t ? T.tooth : T.fingerBone)(C, [X + x, gTop + y + 24], L2, a); T.crowSkull(C, [X - 14, gTop + 48], 0.78);
   C.raw('</g>');
   // ---- the coins in the lower bulb: a cone heap (its peak under the neck), dark gold body, coins lying on its slopes
   const peak = [X, yN + 92], foot = gBot - 4, cone = x => Math.min(foot, peak[1] + Math.abs(x - X) * 0.62);
@@ -53,6 +53,6 @@ module.exports = () => {
   post(X - Rd * 0.86); post(X + Rd * 0.86);
   disk(yT, 26);
   // ---- two last bones fallen beside it on the stone
-  for (const [x, a, k] of [[300, 30, 1.4], [352, -70, 1.25]]) { P.ground(C, x, 22, yB + 20, 0.45); T.Q.bone3(C, [x, yB + 8], 36 + k * 6, [a, a * 3, 20 + a], { ink: 4 }); }
+  for (const [x, a, k] of [[300, 30, 1.4], [352, -70, 1.25]]) { P.ground(C, x, 22, yB + 20, 0.45); (x < 320 ? T.fingerBone(C, [x - 14, yB + 8], 84, -14) : T.tooth(C, [x + 6, yB + 14], 46, 24)); }
   return C.svg();
 };

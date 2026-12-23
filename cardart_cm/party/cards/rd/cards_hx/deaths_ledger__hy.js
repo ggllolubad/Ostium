@@ -22,8 +22,8 @@ module.exports = () => {
   const sc = 1.25, o = { at: [270, floor - 178], scale: sc, rot: 0, hide: ['pin', 'poppet', 'hand_n'] };
   const base = { thigh_n: -88, shin_n: 70, thigh_f: -30, shin_f: 22, torso: 4, head: 14 };
   // 2026-12-22: the ledger lies on a small table in front of her, open toward HER (its foot at her side, its head away from her), built on the table's plane: the spine runs away from her, the pages open to us and from us
-  const tb = [[362, 352], [644, 346], [696, 474], [332, 482]], B = Z.book3(new (require('../kit').Card)('x', { back: false }), [400, 410], [12, 58], [236, -5], [-3, -24], { bow: 0.9 }), Rp = (u, v) => B(1, u, v), writeP = Rp(0.55, 0.06);
-  const g = [writeP[0] + 20, writeP[1] - 58], hd = [writeP[0] + 38, writeP[1] - 112], tip = writeP, R = require('../parts_hxv').fit(C, 'hexweaver', base, o, { n: [366, 404], f: g }, { back: 8 }), pel = R.J('pelvis');
+  const tb = [[362, 352], [644, 346], [696, 474], [332, 482]], B = Z.book3(new (require('../kit').Card)('x', { back: false }), [400, 410], [12, 58], [236, -5], [-3, -24], { bow: 0.9 }), Rp = (u, v) => B(1, u, v), writeP = Rp(0.55, 0.25);
+  const g = [writeP[0] + 18, writeP[1] - 54], hd = [writeP[0] + 38, writeP[1] - 114], tip = writeP, R = require('../parts_hxv').fit(C, 'hexweaver', base, o, { n: [366, 404], f: g }, { back: 36 }), pel = R.J('pelvis');
   X.stool(C, [pel[0] - 30, pel[1] + 30], 74, { h: floor - pel[1] - 34 });
   J.litClean(C, R, { dx: -7, dy: 4, rim: lit });
   // the table: a thick oak top, an apron, two near legs and one far one
@@ -33,7 +33,7 @@ module.exports = () => {
   Z.script(C, (u, v) => B(-1, 1 - u, v), { rows: 6, seed: 5, u0: 0.12, u1: 0.9, v0: 0.1, v1: 0.92, h: 0.05, step: 0.03, w: 1.6, col: '#2c1a10' });
   // the tally in blood on the page nearer us: strokes across her line of reading, in fives; the newest ends at the pin's tip
   // the count in blood on the page nearer us, written the way she writes: strokes stand up from her line, by fives, one steep slash; the newest ends at the pin
-  for (const [v, n] of [[0.62, 5], [0.38, 5], [0.15, 2]]) W.tallyFive(C, (x, y) => Rp(0.4 + x * 0.54, v + 0.1 - y * 0.2), n, { seed: Math.round(v * 40), w: 2.8, fresh: n < 5 });
+  for (const [v, n] of [[0.6, 5], [0.34, 3]]) W.tallyFive(C, (x, y) => Rp(0.4 + x * 0.54, v + 0.1 - y * 0.2), n, { seed: Math.round(v * 40), w: 2.8, fresh: n < 5 });
   require('../parts_hx7').noHalo(C, () => {
   X.ironPin(C, hd, tip, { w: 7, r: 8, glintR: 0 }); R.top(['forearm_n']); { const w = R.J('hand_n'), a = U.ang(R.J('forearm_n'), w); HU.palm6(C, w, a * 0.5, sc, { side: -1, k: 0.4 }); HR.wraps(C, w, a, 13.5 * sc, { n: 3 }); } R.top(['forearm_f', 'hand_f']); });
   return C.svg();

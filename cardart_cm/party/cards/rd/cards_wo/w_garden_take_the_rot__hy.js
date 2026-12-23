@@ -4,13 +4,13 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), BM = require('../parts_bm'), Z = require('../parts_al6'), A5 = require('../parts_al5'), S1 = require('../parts_sh1'), G = require('../parts_wo1'), H = require('../parts_wo2'), J = require('../parts_wo5'), FX = require('../parts_fxd'), { hy } = K;
 module.exports = () => { const C = hy.card('w_garden_take_the_rot', { land: [800, 230], course: 'toxin' }), lit = '#e8eca8';
   const c = J.cellarYard(C, { v: [560, 236], door: null, clear: [[230, 780]], st: [1.5, 4.5], eyes: [[-3.4, 2.5, 5.4, 0.16, 0.4], [0.7, 2.55, 5.4, 0.16, 0.2]] });
-  J.turnipBasket(C, c.P(-2.6, 0, 4.7), 40); J.turnipBasket(C, c.P(1.0, 0, 4.8), 38, { seed: 7 });
   // the Billman, upright on his bill, his back to us and to the pull
   const b = BM.bill(C, [118, 602], [132, 66], { side: -1, k: 0.86, hk: 1.3 }), P = BM.man(C, { at: [214, 366], scale: 0.86, mirror: true, pose: { torso: 0, head: -4 }, feet: { n: [262, 568], f: [150, 568] }, bill: b, n: 0.82, f: 0.97, lit, dx: 5 }); G.shade(C, 210, 596, 150, 12, 0.6); P.putWith(b);
-  // the foe; its axe arm comes later, over the Alchemist's glow
-  const el = [812, 270], wr = [782, 158]; const M = A5.foeTall(C, [934, 602], 490, { k: 0.8, face: -1, bend: [0, 2, 8, 16, 24], head: 2, L: [640, 240], lit, glow: 0.18, eyes: 'wide', seed: 6, armF: [[1030, 330], [1074, 262], { hand: 'open' }] });
+  // the foe: axe arm flung back with its axe, free hand thrown out below
+  H.armed(C, { rim: lit }, [976, 272], [1048, 268], [1074, 184], 0.84, -80, { kind: 'axe', L: 92, back: 58, W: 72, side: -1 });
+  const M = A5.foeTall(C, [930, 602], 490, { k: 0.8, face: -1, bend: [0, 6, 18, 30, 40], head: 10, L: [640, 240], lit, glow: 0.18, eyes: 'wide', seed: 6, armN: [[850, 226], [812, 154], { hand: 'open', flip: true }] });
   // the root net: from his back to the Alchemist's near fist, over his front, through his far fist, on to the arm
-  const gn = [402, 306], gf = [640, 238], mid = [522, 306], r = PV.rng11(5), D = G.D2;
+  const gn = [402, 306], gf = [668, 264], mid = [530, 312], r = PV.rng11(5), D = G.D2;
   const span = (a, z, n, sag, sp, w0, w1, sd, o = {}) => { for (let i = 0; i < n; i++) { const t = n > 1 ? i / (n - 1) - 0.5 : 0, l = Math.hypot(z[0] - a[0], z[1] - a[1]), nx = -(z[1] - a[1]) / l, ny = (z[0] - a[0]) / l, q = (u, k) => [a[0] + (z[0] - a[0]) * u + nx * (t * sp * k + (r() - 0.5) * sp * 0.5 * k), a[1] + (z[1] - a[1]) * u + ny * (t * sp * k + (r() - 0.5) * sp * 0.5 * k) + sag * 4 * u * (1 - u)]; J.root5(C, [a, q(0.28, 0.9), q(0.55, 1), q(0.8, 0.7), z], w0 * (0.7 + r() * 0.6), w1 * (0.7 + r() * 0.6), { seed: sd + i, n: 5, l: 24, ink: 2.8, col: ['#6c4c30', '#7c5a38', '#5c4228'][i % 3], ...o }); } };
   const bk = [[282, 212], [296, 238], [302, 264], [304, 290], [302, 316], [296, 342], [286, 366]];
   const net = FX.record(C, () => {
@@ -18,14 +18,16 @@ module.exports = () => { const C = hy.card('w_garden_take_the_rot', { land: [800
   J.root5(C, [bk[0], [330, 260], [320, 320], [360, 350], gn], 6, 5, { seed: 51, n: 5, l: 18, ink: 2.4 }); J.root5(C, [bk[6], [330, 330], [350, 280], gn], 6, 5, { seed: 53, n: 5, l: 18, ink: 2.4 });
   span([346, 312], gn, 4, 10, 30, 10, 11, 101);
   });
-  const R = Z.al(C, { torso: 10, head: 0, thigh_n: 24, shin_n: 10, thigh_f: -26, shin_f: 16 }, { foot: [470, 598], scale: 0.86, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: gn, hand: 'fist', grip: 200, held: () => { span(gn, mid, 5, 18, 34, 11, 11, 61); } }, f: { to: gf, hand: 'fist', grip: -10, front: true, held: () => { span(mid, gf, 5, 14, 34, 11, 11, 71); span(gf, [804, 246], 4, 26, 52, 12, 9, 81); span(gf, [796, 214], 2, -26, 30, 11, 8, 91); } } });
+  const R = Z.al(C, { torso: 10, head: 0, thigh_n: 24, shin_n: 10, thigh_f: -26, shin_f: 16 }, { foot: [470, 598], scale: 0.86, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: gn, hand: 'fist', grip: 200, held: () => { span(gn, mid, 5, 18, 34, 11, 11, 61); } }, f: { to: gf, hand: 'fist', grip: -10, front: true, held: () => { span(mid, gf, 5, 14, 34, 11, 11, 71); } } });
   FX.alGlow(C, 0.16, () => R.put()); G.clip(C, 'M-10,-10H389L384,322H430V420H-10Z', net);
   // earth still in it, and leaves coming all along
-  { const A7 = require('../parts_al7'); for (const [x, y, z, sd] of [[318, 330, 13, 1], [340, 262, 10, 2], [470, 322, 12, 3], [574, 292, 11, 4], [700, 262, 14, 5], [742, 214, 10, 6]]) J.clod5(C, [x, y], z, { seed: sd }); for (const [x, y, a, l] of [[352, 246, -70, 22], [448, 300, -110, 20], [500, 336, 70, 22], [592, 262, -120, 22], [690, 190, -80, 24], [720, 286, 80, 24], [664, 282, 110, 20]]) for (const d of [-26, 26]) A7.leaf(C, [x, y], a + d, l, l * 0.3, { col: '#6c9434', lite: '#d0ec70', ink: 2.2 }); for (const [x, y, z] of [[330, 420, 6], [356, 470, 4], [500, 420, 5], [712, 372, 7], [690, 430, 4], [748, 400, 4]]) J.clod5(C, [x, y], z, { seed: x }); }
-  // the axe arm, whole and black, and two roots wound round it: one stops at the elbow, one climbs on past the fist round the haft
-  const wa = G.lerp(wr, el, 0.24), wb = G.lerp(wr, el, 0.86), sh = M.at(24.6, 0.3), le = [wa[0] - 24, wa[1] + 6], r1 = FX.coil(C, wb, wa, 29, 2, { R2: 24, w: 10, phi: Math.PI, dir: -1, lead: [gf, [690, 206], [752, 226]] }), r2 = FX.coil(C, G.lerp(el, sh, 0.12), G.lerp(el, sh, 0.62), 33, 1, { w: 9, phi: 0, dir: 1, lead: [gf, [690, 282], [770, 316]], tail: [[904, 330], [938, 322], [962, 336]] }), r3 = FX.coil(C, [wr[0] - 1, wr[1] - 24], [wr[0] - 5, wr[1] - 72], 11, 1.5, { w: 8, phi: Math.PI, dir: -1, lead: [le, [738, 172], [738, 138]], tail: [[800, 66], [812, 48], [804, 28]] });
-  r1.back(); r2.back(); r3.back();
-  H.armed(C, M, M.at(24.6, 0.3), el, wr, 0.84, -94, { kind: 'axe', L: 100, back: 58, W: 76, side: -1 });
-  r1.front(); r2.front(); r3.front();
-  { const A7 = require('../parts_al7'); for (const [x, y, a, z] of [[962, 336, 20, 0.9], [804, 28, -100, 0.9], [738, 150, 190, 0.8]]) for (const [d, q] of [[-36, 1], [32, 0.85], [0, 1.1]]) A7.leaf(C, [x, y], a + d, 24 * q * z, 7 * q * z, { col: '#6c9434', lite: '#d0ec70', ink: 2.2 }); }
+  { const A7 = require('../parts_al7'); for (const [x, y, z, sd] of [[318, 330, 13, 1], [340, 262, 10, 2], [470, 322, 12, 3], [574, 292, 11, 4], [738, 262, 12, 5]]) J.clod5(C, [x, y], z, { seed: sd }); for (const [x, y, a, l] of [[352, 246, -70, 22], [448, 300, -110, 20], [500, 336, 70, 22], [596, 268, -120, 22]]) for (const d of [-26, 26]) A7.leaf(C, [x, y], a + d, l, l * 0.3, { col: '#6c9434', lite: '#d0ec70', ink: 2.2 }); for (const [x, y, z] of [[330, 420, 6], [356, 470, 4], [500, 420, 5], [712, 372, 7], [690, 430, 4], [748, 400, 4]]) J.clod5(C, [x, y], z, { seed: x }); }
+  // both gloves shut on the bundle
+  const aw = (E, W) => Math.atan2(E[1] - W[1], E[0] - W[0]) / D;
+  // the torn ends fly out of his fist, wide apart, each on its own: they strike into its breast and sprout there
+  const ends = [[[20.4, 0.3], -20], [[17.6, -0.05], -8], [[15, 0.35], 10], [[11.6, 0.05], 28]].map(([m, sg]) => [M.at(...m), sg]);
+  ends.forEach(([p, sg], i) => FX.strike(C, p, [-40, 10, 30, 70][i], 0.82, { seed: 4 + i, n: i % 2 ? 3 : 2 }));
+  ends.forEach(([p, sg], i) => { const m = G.lerp(gf, p, 0.5); J.root5(C, [gf, [G.lerp(gf, p, 0.25)[0], G.lerp(gf, p, 0.25)[1] + sg * 0.9], [m[0], m[1] + sg * 1.1], [G.lerp(gf, p, 0.8)[0], G.lerp(gf, p, 0.8)[1] + sg * 0.4], p], 13, 6, { seed: 81 + i, n: 7, l: 24, ink: 2.8, col: ['#6c4c30', '#7c5a38', '#5c4228', '#74522f'][i] }); });
+  for (const [q, sd] of [[[gf, [712, 316], [744, 352], [778, 362]], 92]]) J.root5(C, q, 11, 2, { seed: sd, n: 6, l: 24, ink: 2.8, tip: true });
+  FX.gloveFist(C, gn, 6, aw(R.n.E, R.n.W), 0.92, { th: 1 }); FX.gloveFist(C, gf, -8, aw(R.f.E, R.f.W), 0.94, { th: 1 });
   return C.svg(); void PV; void c; };

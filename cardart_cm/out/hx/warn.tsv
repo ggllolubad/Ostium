@@ -525,3 +525,16 @@ rotting_word	tilt 0 outside attack 2..8, clamped
 rotting_word	tilt 0 outside attack 2..8, clamped
 bear_the_burden	head 398,33,486,225 not wholly in the window
 bear_the_burden	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)
+death_watch	hand_n crosses the face
+death_watch	hand_n crosses the face
+take_the_rot	upperarm_n crosses the face
+pass_it_on	anatomy: ankle_n turned -57 degrees from rest (allowed -50..50)
+pass_it_on	anatomy: shoulder_n at -79 degrees (allowed -75..190)
+take_the_rot	upperarm_n crosses the face
+pass_it_on	anatomy: shoulder_n at -79 degrees (allowed -75..190)
+rotting_word	tilt 0 outside attack 2..8, clamped
+pass_it_on	anatomy: shoulder_n at -79 degrees (allowed -75..190)
+rotting_word	tilt 0 outside attack 2..8, clamped
+take_the_rot	upperarm_n crosses the face
+pass_it_on	anatomy: shoulder_n at -79 degrees (allowed -75..190)
+rotting_word	tilt 0 outside attack 2..8, clamped

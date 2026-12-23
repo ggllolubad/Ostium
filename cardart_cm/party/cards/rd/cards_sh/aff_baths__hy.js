@@ -1,18 +1,21 @@
 'use strict';
-// Fever (SC, 2026-12-23). The warm room of the Baths, a seat in a tiled niche. The Elementalist has sunk down on it, back and head against the wall, hands lying where they fell -> the heat of the place is inside him now: his cheek and brow burn red, sweat runs down them, steam goes up out of his own hood -> the wet towel laid on his brow has dried stiff and begun to scorch.
-// Close, seated. Anchor: his face. Layers: wall, niche -> seat, jug -> steam behind -> lap -> him -> flush, sweat, shut eye -> towel -> steam before.
-const K = require('../r2kit'), M2 = require('../parts_el2'), PV = require('../parts_pv'), A = require('../parts_al'), X = require('../parts_sh3'), OF = require('../parts_orf'), { H, G, G1 } = X, { hy } = K;
-module.exports = () => { const C = hy.card('aff_baths', { land: [300, 200], course: 'fire' }), z = 1.13;
-  C.raw(`<g transform="translate(${-44 * z},${18 * z}) scale(${z})">`); const c = X.bathNiche(C, { n: [84, 812, 170, -120, 506] });
-  c.seat(); const s = 1.32, at = [336, 474], lit = { dx: -5, dy: 4, rim: '#ffd8b0' };
+// Fever (SC, 2026-12-23). The warm room of the Baths, a seat in a tiled niche. The Elementalist has sunk down on it, head back, hands lying on his thighs where they fell -> the heat of the place is inside him now: his cheek and brow burn red, sweat runs down them, steam goes up out of his own hood -> the wet towel laid on his brow has dried stiff and begun to scorch.
+// Whole figure, seated on a marble block in profile. Anchor: his face. Layers: wall, niche -> seat, jug -> steam behind -> lap -> him -> flush, sweat, shut eye -> towel -> steam before.
+const K = require('../r2kit'), M2 = require('../parts_el2'), PV = require('../parts_pv'), A = require('../parts_al'), X = require('../parts_sh3'), H2 = require('../parts_sh2'), E = require('../parts_fxe'), { H, G, G1 } = X, { hy } = K;
+module.exports = () => { const C = hy.card('aff_baths', { land: [300, 200], course: 'fire' }), z = 0.86;
+  X.bathNiche(C, { n: [150, 906, 196, -70, 640] }); E.bathFloor(C, 536); const s = 1.32, at = [336, 474], lit = { dx: -5, dy: 4, rim: '#ffd8b0' }, T = (x, y) => [136 + x * z, 12 + y * z];
+  { const [x1, yt] = T(446, 518); E.marbleSeat(C, [T(120, 0)[0], x1], yt, 600); }
+  C.raw(`<g transform="translate(136,12) scale(${z})">`);
   // a jug and a bowl of water boiled dry beside him
-  { const J = A.lathe(C, [706, 516], [[0, 26], [14, 40], [48, 46], [84, 34], [106, 20], [128, 19], [142, 26]], { e: 0.2, col: '#b06a34', dark: '#3a180a', lite: '#ffd49a', lx: 1, top: 'open' }); G.line(C, [[730, 388], [764, 402], [766, 444], [748, 470]], 13, '#1c0c06'); G.line(C, [[730, 388], [764, 402], [766, 444], [748, 470]], 7, '#b8743c'); void J; }
-  G.shade(C, 340, 514, 180, 13, 0.6); X.steamUp(C, [[306, 110], [296, 50], [322, 0], [300, -70]], [30, 60, 84, 100], { seed: 5, op: 0.72, thin: 0.42 });
-  const m = M2.mage(C, { torso: -4, head: -8 }, { at, scale: s, rot: -15, legs: null, bag: false, lit }, { n: { to: [474, 502], open: true, curl: 0.55, bend: 1, wrist: 6, flip: true }, f: { to: [602, 472], open: true, curl: 0.5, bend: 1, wrist: 50 } });
-  m.farArm(); // once before the lap: his halo is laid under the first thing drawn of him
-  OF.lapTwo(C, { hip: [232, 456], knee: [566, 468], th: 84 }, { hip: [330, 436], knee: [630, 438], th: 78 }, 524);
-  X.halo(C, 0, () => m.farArm()); X.halo(C, 0.3, () => { X.clip(C, `M-20,-60H${at[0] + 36}V${at[1] - 62}L${at[0] + 14},${at[1] - 50}L${at[0] - 100},${at[1] - 24}L-20,${at[1] - 20}Z`, () => m.draw({ far: false, near: false })); }); m.top('n');
-  { const p = [323, 415]; C.raw(`<ellipse cx="${p[0]}" cy="${p[1]}" rx="12" ry="14" transform="rotate(-15 ${p[0]} ${p[1]})" fill="#d8c8a4" stroke="#120c08" stroke-width="3.4"/><circle cx="${p[0]}" cy="${p[1]}" r="3.4" fill="#3a2a1c"/>`); }
+  { const J = A.lathe(C, [776, 690], [[0, 26], [14, 40], [48, 46], [84, 34], [106, 20], [128, 19], [142, 26]], { e: 0.2, col: '#b06a34', dark: '#3a180a', lite: '#ffd49a', lx: 1, top: 'open' }); G.line(C, [[800, 562], [834, 576], [836, 618], [818, 644]], 13, '#1c0c06'); G.line(C, [[800, 562], [834, 576], [836, 618], [818, 644]], 7, '#b8743c'); void J; }
+  G.shade(C, 776, 688, 80, 12, 0.7); G.shade(C, 330, 520, 120, 10, 0.6); G.shade(C, 540, 688, 110, 12, 0.75); X.steamUp(C, [[306, 110], [296, 50], [322, 0], [300, -70]], [30, 60, 84, 100], { seed: 5, op: 0.72, thin: 0.42 });
+  const m = M2.mage(C, { torso: -4, head: -8 }, { at, scale: s, rot: -15, legs: null, bag: false, lit }, { n: { to: [470, 446], open: true, curl: 0.5, bend: 1, wrist: 10, flip: true }, f: { to: [552, 424], open: true, curl: 0.5, bend: 1, wrist: 40 } });
+  X.halo(C, 0.3, () => X.clip(C, `M-60,-60H1140V${at[1] + 6}H-60Z`, () => m.draw({ far: false, near: false })));
+  G.path(C, X.S([[300, 402], [312, 397], [334, 402], [344, 426], [300, 430]], true, 0.6), '#544c3e'); // the paper slip at his belt is folded away under the coat
+  // the coat's skirt behind him, spread on the seat
+  X.body(C, X.S([[226, 404], [262, 412], [312, 440], [316, 524], [204, 524], [182, 518], [186, 506], [210, 470]], true, 0.5), { col: '#4c4438', dark: '#120d08', lite: '#d8c098', w: 5, r: 14, sh: [6, 6], inside: () => { for (const q of [[[238, 424], [232, 470], [214, 514]], [[256, 432], [254, 476], [244, 520]]]) G.line(C, q, 4, '#120d08', 0.7, 0.5); G.line(C, [[192, 514], [250, 517]], 2, '#d8c098', 0.5, 0.4); } });
+  H2.seatedRobe(C, [at[0] + 2, at[1] + 6], { k: [486, 486], a: [494, 648] }, { k: [520, 474], a: [560, 640] }, s, 1);
+  X.halo(C, 0, () => { m.farArm(); m.top('n'); });
   // the fever: a flush over cheek, nose and brow, sweat, the eye shut
   const fc = X.S([[306, 100], [312, 84], [334, 79], [351, 94], [356, 113], [370, 136], [352, 143], [355, 152], [349, 185], [330, 181], [311, 148]], true, 0.6);
   X.clip(C, fc, () => { C.raw(`<ellipse cx="327" cy="140" rx="17" ry="11" fill="#c83c20" opacity="0.62" ${X.blur(C, 6)}/><ellipse cx="361" cy="133" rx="8" ry="7" fill="#c83c20" opacity="0.6" ${X.blur(C, 4)}/><ellipse cx="338" cy="104" rx="20" ry="6" fill="#c83c20" opacity="0.5" ${X.blur(C, 5)}/>`); });

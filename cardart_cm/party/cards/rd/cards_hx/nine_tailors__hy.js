@@ -5,14 +5,17 @@ const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../part
 module.exports = () => {
   const C = hy.card('nine_tailors', { land: [560, 500] }), lit = '#fff0c4'; J.dialCourt(C); J.sundial4(C, [528, 442], 150);
   const o = { L: [900, 80], lit, eyes: 'wide', rimW: 4, alw: 3.4 };
-  { const M = Y.foe(C, [[404, 494], [398, 438], [392, 384], [382, 336], [370, 310]], 0.5, 1, { ...o, seed: 4, head: 6 }); M.arm([370, 358], [344, 396], [346, 432], 'open', true); M.cleaver([398, 358], [440, 384], [450, 342], -78, 1, 1); }
+  { const M = Y.foe(C, [[404, 494], [398, 438], [392, 384], [382, 336], [370, 310]], 0.5, 1, { ...o, seed: 4, head: 6 }); M.arm([370, 358], [344, 396], [346, 432], 'open', true); M.cleaver([398, 358], [440, 384], [450, 342], -78, -1, 1); }
   { const M = Y.foe(C, [[252, 538], [244, 470], [236, 404], [222, 344], [208, 312]], 0.6, 1, { ...o, seed: 8, head: 10 }); M.arm([210, 374], [178, 424], [182, 468], 'open', true); J.up(C, M, [242, 376], [294, 420], [284, 366]); }
   { const M = Y.foe(C, [[94, 594], [88, 510], [82, 428], [74, 352], [66, 312]], 0.74, 1, { ...o, seed: 6, head: 14 }); M.arm([52, 392], [22, 460], [30, 516], 'open', true); J.up(C, M, [96, 392], [150, 446], [138, 382]); }
   const g = { p: [690, 596], H: 520, W: 112 }, up = { up: 0.3, lo: 0.52, broken: -0.95, thread: true };
   require('../parts_hxw').softSand(C, [[700, 560], [636, 544], [560, 530], [500, 512], [440, 506], [404, 518], [368, 534], [310, 544], [262, 556], [206, 568], [158, 580], [140, 594], [176, 606], [300, 612], [450, 610], [640, 614], [716, 606]], {});
   const s = 1.06, oo = { at: [986, 398], scale: s, mirror: true, hide: ['pin', 'poppet'] };
   const R = require('../parts_hxv').fit(C, 'hexweaver', { torso: 6, head: -6, skirt: 22 }, oo, { n: [790, 268], f: [792, 392], feet: { n: [944, 590], f: [1040, 588] } }, { back: 32 }); H.shade(C, 990, 596, 130); J.litClean(C, R, { dx: 7, dy: 4, rim: lit });
-  H.shade(C, g.p[0], g.p[1], 150, 14); const G = O3.sandGlass(C, g.p, g.H, g.W, up);
+  H.shade(C, g.p[0], g.p[1], 150, 14); const G = require('../parts_pvr').patched('./parts_or3', [
+    // the hole is full of the sand it lets out: darker, sliding to the break, only the broken rim pale; the falling thread ends on the heap in a small dimple
+    ['fill="#1c0e06" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>', 'fill="${lg(C, [[0, "#6c451a"], [0.5, "#a87830"], [1, "#e0b45c"]], hole[0], hole[1] - R * 0.4, hole[0], hole[1] + R * 0.4)}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>'],
+    ['e = [n[0], Q(0, Y(-0.9))[1]]', 'e = [n[0], Q(0, Y(-1 + 0.98 * lo))[1] - 13]'], ["n, L2(n, e, 0.5), e], 3.4, sand[0]); });", "n, L2(n, e, 0.5), e], 3.4, sand[0]); line(C, [[e[0] - 13, e[1] + 1], [e[0], e[1] + 6], [e[0] + 13, e[1] + 1]], 3, sand[2]); });"]]).sandGlass(C, g.p, g.H, g.W, up);
   J.sandPour(C, [G.hole[0] - 6, G.hole[1] + 12], [560, 552], 13); J.sandHeap(C, [554, 594], 84, 58); J.glassBits(C, [[498, 586, 15, 20], [610, 602, 18, 130], [474, 566, 10, 70], [636, 588, 11, -30]]);
   R.top(['hand_f']); R.top(['hand_n']);
   return C.svg();

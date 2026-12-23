@@ -1,15 +1,15 @@
 'use strict';
 // Rubric Capital (place added by OS, 2026-12-23: the deep window of a tower over a river valley at evening). Still life (no figure). Chain: the Oracle's book lies open on the stone -> all her omens have gone
 // into one great red capital at the head of the left page, still wet, ringed in gold leaf, a red vine running from it
-// down the margin -> the red ink horn that held them lies tipped over and empty beside the book, the reed pen laid in
-// the gutter with its nib still red (spend all Omen; Prime for each).
+// down the margin -> the red ink horn that held them lies tipped over and empty beside the book, the reed pen laid down
+// on the sill beside it, its nib still red (spend all Omen; Prime for each).
 // Anchor: the book's two pages, each a curved sheet set by its four corners (gutter top and bottom, outer top and
 // bottom) with a lift that rises from the outer edge toward the gutter and drops into the spine. Everything on a page
 // (the capital, its gold frame, the vine, the script lines) is built in that page's own (u, v) coordinates and mapped
 // through it, so it bends with the paper. The ink horn and the pen are placed from the book's measured corners and
 // gutter. The book sits on the slab's top face (its feet on the face's traced depth), its shadow under it.
 // Layers: sky -> the stone slab -> the book's shadow -> the cover boards -> the page stacks (edges) -> the two pages ->
-// script lines -> the gold frame -> the capital -> the vine -> the reed pen in the gutter -> the ink horn and its drip.
+// script lines -> the gold frame -> the capital -> the vine -> the reed pen on the sill -> the ink horn and its drip.
 const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), O = require('../parts_or'), CK = require('../../card_kit'), { hy, f, smooth } = K;
 module.exports = () => {
   const id = 'or_rubric_capital';
@@ -76,11 +76,10 @@ module.exports = () => {
   for (let i = 3; i < 24; i += 4) { const a = M(vine[i]), b = M(vine[i + 1]), u = O.norm([b[0] - a[0], b[1] - a[1]]), sd = (i / 4) % 2 ? 1 : -1, n = [-u[1] * sd, u[0] * sd], tip = [a[0] + n[0] * 16 + u[0] * 6, a[1] + n[1] * 16 + u[1] * 6];
     C.raw(`<path d="M${f(a[0])},${f(a[1])}Q${f(a[0] + n[0] * 9 - u[0] * 6)},${f(a[1] + n[1] * 9 - u[1] * 6)} ${f(tip[0])},${f(tip[1])}Q${f(a[0] + n[0] * 5 + u[0] * 10)},${f(a[1] + n[1] * 5 + u[1] * 10)} ${f(a[0])},${f(a[1])}Z" fill="#4a7a3a" stroke="#14240c" stroke-width="1.3"/>`); }
   { const e = M(vine[24]); C.raw(`<circle cx="${f(e[0])}" cy="${f(e[1])}" r="5" fill="#b4201a" stroke="#3a0604" stroke-width="1.5"/>`); }
-  // ---- the reed pen laid in the gutter, its split nib still wet red, resting on the right page
-  { const a = PR(0.06, 0.22), b = PR(0.5, 0.86), u = O.norm([b[0] - a[0], b[1] - a[1]]);
-    O.litG(C, () => { O.stylus(C, b, [-u[0], -u[1]], Math.hypot(b[0] - a[0], b[1] - a[1]), { w: 5, col: '#c8a868', dark: '#6a5428', lite: '#f4e4b4' }); });
-    C.raw(`<path d="M${f(b[0])},${f(b[1])}l${f(-u[0] * 22 - u[1] * 3)},${f(-u[1] * 22 + u[0] * 3)}l${f(u[1] * 6)},${f(-u[0] * 6)}z" fill="#b4201a" stroke="#3a0604" stroke-width="1.2"/>`);
-    const dp = [b[0] + 4, b[1] + 8]; C.raw(`<ellipse cx="${f(dp[0])}" cy="${f(dp[1])}" rx="7" ry="3.5" fill="#9a1a14" stroke="#3a0604" stroke-width="1"/><circle cx="${f(dp[0] - 2)}" cy="${f(dp[1] - 1)}" r="1.4" fill="#ffd0c4"/>`); }
+  // ---- the reed pen laid down on the sill behind the horn, its split nib still wet red
+  { const a = [1056, 330], b = [918, 356], u = O.norm([b[0] - a[0], b[1] - a[1]]); C.raw(`<path d="M${a[0]},${a[1] + 7}L${b[0]},${b[1] + 7}" stroke="#000" stroke-width="9" opacity="0.4" filter="url(#soft)"/>`);
+    O.stylus(C, b, [-u[0], -u[1]], Math.hypot(b[0] - a[0], b[1] - a[1]), { w: 5, col: '#c8a868', dark: '#6a5428', lite: '#f4e4b4' });
+    C.raw(`<path d="M${f(b[0])},${f(b[1])}l${f(-u[0] * 22 - u[1] * 3)},${f(-u[1] * 22 + u[0] * 3)}l${f(u[1] * 6)},${f(-u[0] * 6)}z" fill="#b4201a" stroke="#3a0604" stroke-width="1.2"/><ellipse cx="${b[0] - 3}" cy="${b[1] + 5}" rx="8" ry="3" fill="#9a1a14" stroke="#3a0604" stroke-width="1"/>`); }
   // ---- the ink horn: a cow's horn cup lying on its side on the stone to the right, mouth toward us, empty, one drip
   { const m = [972, 418], k = 1;
     O.litG(C, () => { C.raw(`<path d="M${m[0] - 30},${m[1] - 22} C${m[0] + 10},${m[1] - 40} ${m[0] + 70},${m[1] - 36} ${m[0] + 112},${m[1] - 60} C${m[0] + 96},${m[1] - 30} ${m[0] + 60},${m[1] + 6} ${m[0] - 24},${m[1] + 22} Z" fill="#c8b08a" stroke="#1a1006" stroke-width="3" stroke-linejoin="round"/>`

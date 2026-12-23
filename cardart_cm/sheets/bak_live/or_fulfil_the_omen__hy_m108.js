@@ -1,0 +1,20 @@
+'use strict';
+// Shrike (file id or_fulfil_the_omen; OS, 2026-12-23). A lone thorn tree on a heath, small prey already hung on it. The crow-wife's open hand goes out after the bird she has called -> the omen comes as a huge grey shrike, black-masked, wings half folded in the stoop -> its claws dug into the foe's breast, it drives him backward on to the long thorns, which come out through him.
+// Anchor: the foe's breast. Layers: heath, tree, its prey -> foe -> thorn points through him -> crow-wife -> shrike -> claws.
+const { K, PV, U, X, Y, Q, hy, f, line, body, S, INK, LOG, P2 } = require('../parts_ors'), O = require('../parts_or2');
+module.exports = () => {
+  const C = hy.card('or_fulfil_the_omen', { land: [520, 280] }), L = [470, 300], lit = '#e8ccb0'; O.heath(C);
+  const run = (x, y, l, w) => require('../parts_du3').thinRun(C, [[x, y], [x + 3, y + l * 0.5], [x + 1, y + l]], w, Math.round(x) % 9);
+  O.thornLimbs(C, [[[[1090, 640], [1062, 500], [1040, 380], [1066, 240], [1040, 110], [1060, -20]], 48, 20], [[[1050, 400], [960, 300], [860, 236], [760, 214]], 20, 5], [[[1046, 180], [960, 110], [850, 74], [740, 84]], 16, 4], [[[1056, 300], [1110, 220], [1140, 190]], 14, 7], [[[1046, 470], [980, 440], [910, 440]], 15, 6]], { len: 52, seed: 6 });
+  O.prey(C, [1006, 156], 1.15); O.prey(C, [1098, 258], 1, 'mouse'); PV.halo(C, [840, 380], 260, 0.35, '#e8c8a8');
+  const M = Y.foe(C, [[742, 650], [768, 556], [812, 470], [858, 408], [912, 352]], 1.08, -1, { head: -8, L, lit, eyes: 'wide', seed: 6, glow: 0.3, far: { el: [900, 500], wr: [958, 566], hand: 'open' }, near: { sh: [806, 456], el: [706, 540], wr: [622, 500], hand: 'open', drop: 0 } });
+  for (const [x, y, a, l] of [[846, 500, 192, 84], [882, 446, 200, 66], [800, 572, 186, 70]]) { run(x - l * 0.2, y + 4, 62, 5); run(x - l * 0.05, y + 6, 36, 4); O.thorn(C, [x, y], a, l, 9, { wet: 0.8, lit: '#f0d8b8' }); }
+  C.raw('<ellipse cx="190" cy="600" rx="150" ry="14" fill="#000" opacity="0.5" filter="url(#soft)"/>');
+  const R = Q.seer(C, { cls: 'oracle_augur', at: [186, 430], scale: 1.12, torso: 4, head: -8, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: [366, 404], hand: 'open', abs: -8, dir: [0, 1] }, f: { to: [330, 470], hand: 'open', abs: 34, dir: [-0.3, 1] } }); R.draw(); LOG(`shr nS ${P2(R.n.S)} fS ${P2(R.f.S)} fE ${P2(R.f.E)}`);
+  const ft = [784, 440], B = O.bird(C, [656, 346], 18, 246, 'shrike', { up: 1, head: 14, gape: 16, tail: { a: 176, L: 0.58, sp: 22 }, far: { E: [0.26, -0.42], Z: [0.3, -0.72], a0: -78, a1: -158, Lp: 0.52, Ls: 0.48 }, near: { E: [-0.04, -0.42], Z: [-0.12, -0.74], a0: -118, a1: -198, Lp: 0.58, Ls: 0.52 } });
+  // legs and claws: thick scaled shanks out of the belly, three horn claws each sunk in the cloth, the cloth dragged up round them
+  for (const [h, e] of [[B.Q(0.02, 0.2), [ft[0] - 34, ft[1] + 6]], [B.Q(0.14, 0.18), [ft[0] + 22, ft[1] - 8]]]) { const k = [(h[0] + e[0]) / 2 + 10, (h[1] + e[1]) / 2 - 12]; line(C, [h, k, e], 17, INK); line(C, [h, k, e], 10, '#6c6a70'); line(C, [[h[0] - 1, h[1] - 3], [k[0] - 1, k[1] - 3], [e[0] - 1, e[1] - 3]], 3, '#d8d0c8', 0.7);
+    for (const [dx, dy, bx, by] of [[-26, 8, -40, 30], [-4, 16, -10, 42], [20, 10, 24, 36]]) { const t = [e[0] + dx, e[1] + dy], p = [e[0] + bx, e[1] + by]; line(C, [e, [e[0] + dx * 0.6, e[1] + dy * 0.3], t], 14, INK); line(C, [e, [e[0] + dx * 0.6, e[1] + dy * 0.3], t], 8, '#6c6a70'); const n = [-(p[1] - t[1]) * 0.24, (p[0] - t[0]) * 0.24]; body(C, S([[t[0] + n[0], t[1] + n[1]], [t[0] * 0.5 + p[0] * 0.5 + n[0] * 0.6 + (dx > 0 ? 5 : -5), (t[1] + p[1]) / 2], p, [t[0] * 0.5 + p[0] * 0.5 - n[0] * 0.8 + (dx > 0 ? 5 : -5), (t[1] + p[1]) / 2], [t[0] - n[0], t[1] - n[1]]], 0.6), { col: '#d8ccb4', dark: '#4c4238', lite: '#fff', w: 3.4, r: 3 }); C.raw(`<path d="${S([[p[0] - 11, p[1] - 3], [p[0], p[1] - 7], [p[0] + 11, p[1] - 2], [p[0] + 5, p[1] + 5], [p[0] - 5, p[1] + 5]])}" fill="#0c0807"/>`); line(C, [[p[0] - 13, p[1] - 1], [p[0] - 2, p[1] + 5], [p[0] + 12, p[1]]], 2.6, lit, 0.8); } }
+  run(ft[0] - 44, ft[1] + 40, 46, 4); run(ft[0] + 44, ft[1] + 32, 36, 4); void M;
+  return C.svg();
+};

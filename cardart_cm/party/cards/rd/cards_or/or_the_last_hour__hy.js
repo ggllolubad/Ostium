@@ -1,6 +1,6 @@
 'use strict';
-// Last Light (or_the_last_hour; first drawing 2026-12, repaired by OT, 2026-12-23). The Chronomancer closes her fist on the clock at her breast -> the great clock-window of the hall stops: every hand stands on the same hour, a star of cracks in the glass -> behind it the sun stays a sliver on the hills, and the last light of the day lies on the floor and on her, as long as she says.
-// Anchor: the window (centre W, radius RW). Layers: wall -> window (reveal, sky, sun, panes, tracery, hands, cracks) -> floor, pool of light -> beam -> her shadow -> her.
+// Last Light (or_the_last_hour; first drawing 2026-12, repaired by OT, 2026-12-23). The Chronomancer closes her fist on the clock at her breast -> the great clock-window of the hall stops: every hand stands on the same hour -> behind it the sun stays a sliver on the hills, and the last light of the day lies on the floor and on her, as long as she says.
+// Anchor: the window (centre W, radius RW). Layers: wall -> window (reveal, sky, sun, panes, tracery, hands) -> floor, pool of light -> beam -> her shadow -> her.
 const T = require('../parts_ort'), K = require('../r2kit'), P = require('../r2parts'), O = require('../parts_or'), { hy, f } = K;
 module.exports = () => {
   const id = 'or_the_last_hour', W = [790, 214], RW = 176, C = hy.card(id, { land: W }); P.inkDefs(C);
@@ -42,8 +42,6 @@ module.exports = () => {
       let pth = q.concat(spade ? [[tip[0] - u[0] * 30 + nn[0] * 11, tip[1] - u[1] * 30 + nn[1] * 11], tip, [tip[0] - u[0] * 30 - nn[0] * 11, tip[1] - u[1] * 30 - nn[1] * 11]] : [tip]).concat(q.slice().reverse().map(p => { const d = [p[0] - W[0], p[1] - W[1]], al = d[0] * u[0] + d[1] * u[1], pr = [W[0] + u[0] * al, W[1] + u[1] * al]; return [2 * pr[0] - p[0], 2 * pr[1] - p[1]]; }));
       return `<path d="${D(pth, true)}" fill="#1e2430" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/><path d="${D([W, [tip[0] - u[0] * 8, tip[1] - u[1] * 8]])}" stroke="#8a9ab8" stroke-width="1.2" opacity="0.7" transform="translate(${g(-nn[0] * w2 * 0.3)},${g(-nn[1] * w2 * 0.3)})"/>`; };
     C.raw(hand(RW * 0.82, 6, false) + hand(RW * 0.56, 9, true) + hand(RW * 0.9, 2.2, false) + `<circle cx="${g(W[0])}" cy="${g(W[1])}" r="14" fill="#6a5432" stroke="${ink}" stroke-width="3"/><circle cx="${g(W[0] - 3)}" cy="${g(W[1] - 3)}" r="4" fill="#e8cc90"/>`);
-    // the crack: struck low at the right of the hub: a star of fine rays, a few chords between them, clipped to the glass
-    { C.raw(`<g clip-path="url(#${cid})">`); T.starCrack(C, pol(0.5, RW * 0.58), RW * 0.62, { n: 8, seed: 8, dark: '#ffe8c0', lite: '#4a1c10', w: 1.7, chords: 0 }); C.raw('</g>'); }
     // the bloom: the low sun's glow spilling into the hall round the window
     C.raw(`<circle cx="${g(W[0])}" cy="${g(W[1])}" r="${g(RW + 70)}" fill="#ffb060" opacity="0.14" filter="url(#soft)"/>`); }
   // ---- the floor, and the window's light thrown down on it: the circle squashed along the beam, its spokes in shadow

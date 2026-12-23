@@ -12,8 +12,8 @@ module.exports = (course = 'fire') => {
   const cs = R.order, sl = [[16, -232], [78, -168], [150, -150]], T = [[F.q(30, -306), 20], [F.q(112, -205), 22], [F.at(6.0, 0.4), 26], [F.at(1.4, -0.2), 26], [F.at(9.6, -0.42), 26], [F.at(17.4, 0.0), 40]];
   const L = cs.map((co, i) => { const [h, r] = T[i]; return { co, i, h, r }; }).sort((a, b) => (a.co === course) - (b.co === course));
   F.solid(() => { const throwIt = ({ co, i, h }) => { const a = R.pane(i), w = co === course ? 27 : 14, d = P.len(a, h), md = lerp(a, h, 0.5), up = i < 2 ? -26 : 14, pts = [a, [md[0] + 30, md[1] + up * 0.8], [lerp(a, h, 0.8)[0], lerp(a, h, 0.8)[1] + up * 0.5], h];
-      if (co === 'fire') P.flame9(C, pts, w * 0.95, { seed: 4 + i, w0: 0.35, licks: 7 }); else if (co === 'frost') co === course ? P.N9.ice9(C, pts, w * 0.62, { seed: 4 + i }) : P.shards16(C, pts, 14, { seed: 4 + i }); else if (co === 'lightning') P.N9.bolt9(C, pts, w * 0.46, { seed: 21 + i }); else P.flux(C, co, pts, co === 'void' ? w * 1.15 : co === 'toxin' ? w * 1.1 : w, { seed: 5 + i, w0: 0.35, end: 0.72, drops: 12, down: 1 }); };
-    L.slice(0, 5).forEach(throwIt); F.front(...sl, 'open', true); throwIt(L[5]); for (const { co, i, h, r } of L) P.hit16(C, co, h, r, { dir: [-1, 0], seed: 5 + i, avoid: F.keep(48) }); });
+      if (co === 'fire') P.flame9(C, pts, w * 0.95, { seed: 4 + i, w0: 0.35, licks: 7 }); else if (co === 'frost') co === course ? P.N9.ice9(C, pts, w * 0.62, { seed: 4 + i }) : P.shards16(C, pts, 14, { seed: 4 + i }); else if (co === 'lightning') P.N9.bolt9(C, pts, w * 0.46, { seed: 21 + i }); else if (co === 'toxin') P.ropes16(C, pts, w * 0.8, { seed: 5 + i }); else P.flux(C, co, pts, co === 'void' ? w * 1.15 : co === 'toxin' ? w * 1.1 : w, { seed: 5 + i, w0: 0.35, end: 0.72, drops: 12, down: 1 }); };
+    L.slice(0, 5).forEach(throwIt); F.front(...sl, 'open', true); throwIt(L[5]); for (const { co, i, h, r } of L) co === 'toxin' ? P.splash16(C, h, r * 1.05, { seed: 5 + i, v: i % 2 ? 1 : -1, F: i === 1 ? null : F }) : P.hit16(C, co, h, r, { dir: [-1, 0], seed: 5 + i, avoid: F.keep(48) }); });
   F.eyes();
   return C.svg();
 };

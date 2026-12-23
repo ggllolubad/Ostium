@@ -1,14 +1,14 @@
 'use strict';
 // Saint's Ash (WE, 2026-12-23). A side chapel of the burning cathedral, its shrine shut behind an iron door, lead vials on the ledge. The Duelist's cloak is alight with the black flame: he holds it away from him by its two corners -> the Vessel tips a small lead vial over its upper edge -> grey ash runs out and settles on the cloth -> from the top down the flame is out; it still burns along the hem.
 // Anchor: the edge between ash and flame. Layers: chapel -> flame behind the hem -> cloak -> ash on it -> flame before the hem -> Duelist's fists -> Vessel, vial, sift.
-const K = require('../r2kit'), PV = require('../parts_pv'), A = require('../parts_al'), U = require('../parts_du2'), VE = require('../parts_ve4'), W = require('../parts_bw'), G = require('../parts_wo1'), J = require('../parts_wo5'), FX = require('../parts_fxd'), { hy } = K;
+const K = require('../r2kit'), PV = require('../parts_pv'), A = require('../parts_al'), U = require('../parts_du2'), VE = require('../parts_ve4'), W = require('../parts_bw'), G = require('../parts_wo1'), J = require('../parts_wo5'), S1 = require('../parts_sh1'), FX = require('../parts_fxd'), { hy } = K;
 module.exports = () => { const C = hy.card('w_pyre_saints_ash', { land: [560, 330], course: 'void' }), lit = '#e0ccff';
   const c = J.saintChapel(C, { v: [704, 240], zb: 6, xw: 4.1, h: 4.6, L: [0, 2.6, 3.2] }); J.sootUp(C, [[262, 300, 260, 52], [1056, 420, 380, 70]], 0.5); { const p = c.P(3.0, 0, 5.3); J.burntSaint(C, p, 1.02, { g: -1, seed: 8, plinth: 70 }); J.blackFire(C, [[p[0] - 60, p[1] + 8], [p[0], p[1] + 14], [p[0] + 66, p[1] + 6]], 84, { seed: 12 }); }
   // the Duelist, his cloak hung over the arm he holds out
-  const fist = [688, 240], o = { at: [824, 352], scale: 0.9, mirror: true, rot: 2, hide: ['rapier', 'dagger', 'cape'] }, R = U.fit(C, 'duelist', { torso: -6, head: 2, sash: 10 }, o, { n: fist, f: [946, 318], feet: { n: [744, 580], f: [920, 584] } });
+  const fist = [700, 246], o = { at: [824, 352], scale: 0.9, mirror: true, rot: 2, hide: ['rapier', 'dagger', 'cape'] }, R = U.fit(C, 'duelist', { torso: -6, head: 2, sash: 10 }, o, { n: fist, f: [946, 318], feet: { n: [744, 580], f: [920, 584] } });
   U.feetShadow(C, [744, 920], 604); J.blackFire(C, [[610, 520], [720, 556], [850, 536]], 230, { seed: 5, glow: 0.7, n: 16, fat: 0.8 });
   K.lit(C, () => R.draw(), { dx: -6, dy: 4, rim: lit, solid: 1 });
-  const sh = R.J('upperarm_n'), top = PV.curve([[684, 240], [700, 224], [730, 212], [776, sh[1] - 8], [812, sh[1] - 18], [836, sh[1] + 2]], 60), hem = PV.curve([[596, 512], [636, 542], [698, 552], [760, 542], [812, 550], [842, 528]], 60), at = (q, u) => { const x = u * 60, i = Math.min(59, Math.floor(x)); return G.lerp(q[i], q[i + 1], x - i); }, r = PV.rng11(5), nz = Array.from({ length: 40 }, () => r());
+  const sh = R.J('upperarm_n'), top = PV.curve([[696, 246], [714, 238], [742, 228], [780, sh[1] - 2], [812, sh[1] - 14], [836, sh[1] + 2]], 60), hem = PV.curve([[596, 512], [636, 542], [698, 552], [760, 542], [812, 550], [842, 528]], 60), at = (q, u) => { const x = u * 60, i = Math.min(59, Math.floor(x)); return G.lerp(q[i], q[i + 1], x - i); }, r = PV.rng11(5), nz = Array.from({ length: 40 }, () => r());
   const nz1 = (x, o) => { const q = x + o, i = Math.floor(q), e = q - i, h = e * e * (3 - 2 * e), g = j => nz[((j % 40) + 40) % 40] - 0.5; return g(i) + (g(i + 1) - g(i)) * h; }, tri = x => { const e = Math.abs(((x % 1) + 1) % 1 * 2 - 1); return 1 - e; };
   // wool in deep uneven folds: ph = which fold, cr = 1 on its crest, 0 in its valley; the hem burnt into tongues
   const ph = (u, v) => 6.6 * u + 0.5 * nz1(u * 6, 3) + (0.55 * nz1(u * 3, 17) + 0.25 * Math.sin(v * 3 + u * 5)) * v, cr = (u, v) => { const t = tri(ph(u, v)); return t * t * (3 - 2 * t); }, tear = u => { let q = 0.05 * nz1(u * 22, 9); for (const [c, w, d] of [[0.13, 0.05, 0.17], [0.34, 0.035, 0.1], [0.52, 0.06, 0.22], [0.71, 0.04, 0.12], [0.89, 0.05, 0.16]]) q -= d * Math.max(0, 1 - Math.abs(u - c) / w); return 1 + q; };
@@ -20,9 +20,9 @@ module.exports = () => { const C = hy.card('w_pyre_saints_ash', { land: [560, 33
   { let s1 = '', s2 = ''; for (let i = 0; i < 3200; i++) { const u = r(), v = r() * 0.75, p = Q(u, v); if (onAsh(u, v) < -0.05 * r()) continue; const z = 0.5 + r() * r() * 1.7, d = `M${K.f(p[0] - z)},${K.f(p[1])}l${K.f(z)},${K.f(-z)}l${K.f(z)},${K.f(z * 0.7)}l${K.f(-z)},${K.f(z)}Z`; if (r() < 0.55) s1 += d; else s2 += d; } C.raw(`<path d="${s1}" fill="#c4c2ca" opacity="0.6"/><path d="${s2}" fill="#46444e" opacity="0.8"/>`); }
   J.blackFire(C, [0.0, 0.25, 0.5, 0.75, 1].map((u, i) => { const h = at(hem, u); return [h[0], h[1] - [20, 14, 24, 12, 20][i]]; }), 128, { seed: 21, glow: 0.35, n: 24, fat: 0.55, env: t => 0.75 + 0.35 * Math.sin(t * 9) });
   // the corner of the cloak past his fist, the same cloth, the same ash on it
-  FX.hangCorner(C, [fist[0] - 8, fist[1] + 4], 0.92, { seed: 5 }); R.top(['hand_n']);
-  // the Vessel and the vial
-  const w = [612, 112], va = 40, v = VE.monk(C, { torso: 7, head: 12 }, { at: [438, 332], scale: 0.87, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: [548, 326], bend: 1, open: true, view: 'back', point: -20 }, f: { to: w, bend: 1, grip: va, view: 'palm' } });
-  G.shade(C, 438, 604, 130, 12, 0.6); const m = [w[0] + Math.cos(va * G.D2) * 54, w[1] + Math.sin(va * G.D2) * 54]; v.draw({ near: false });
-  J.leadVial(C, m, va, 0.92); v.top('f', ['hand']); v.top('n'); J.ashFall(C, [m[0], m[1]], [[690, 222], [728, 212], [772, 194]], 16);
+  const held = () => { FX.hangCorner(C, [fist[0] - 8, fist[1] + 4], 0.92, { seed: 5, col: '#6e6d74', dark: '#26252b', lite: '#b8b6be', ash: '#85848b' }); R.top(['upperarm_n', 'forearm_n', 'hand_n']); }; held();
+  // the Vessel and the urn: his far fist shut on its neck, the gilt body behind the fist, clear in the dark of the arch, its mouth over the cloak
+  const w = [684, 130], va = 30, v = VE.monk(C, { torso: 8, head: 12 }, { at: [444, 332], scale: 0.87, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: [560, 330], bend: 1, open: true, view: 'back', point: -20 }, f: { to: w, bend: 1, grip: va, view: 'palm', len: 1.03 } });
+  G.shade(C, 444, 604, 130, 12, 0.6); S1.halo(C, 0.16, () => v.draw({ near: false })); const U5 = FX.ashUrn(C, w, va, 0.96); FX.noRim(C, () => v.top('f', ['hand'])); v.top('n'); held(); const m = U5(38, 0);
+  J.ashFall(C, [m[0], m[1] + 2], [[716, 234], [746, 220], [784, 200]], 26);
   return C.svg(); void A; };

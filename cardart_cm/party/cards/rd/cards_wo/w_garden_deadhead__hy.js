@@ -3,7 +3,7 @@
 // Close. Anchor: the closed blades on the stalk. Layers: walk -> foe with its blooms -> stalk -> shears -> her fists -> falling bloom.
 const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), A5 = require('../parts_al5'), N = require('../parts_hxu'), G = require('../parts_wo1'), H = require('../parts_wo2'), J = require('../parts_wo5'), FX = require('../parts_fxd'), Z6 = require('../parts_hx6'), { hy } = K;
 module.exports = () => { const C = hy.card('w_garden_deadhead', { land: [640, 300], course: 'toxin' }), lit = '#e4eca0';
-  J.roseWalk(C, { v: [540, 262], F: 660, eyes: [[-1, 1.75, 2.75, 0.17, 0.7], [-1, 0.85, 2.55, 0.15, 0.7], [1, 1.9, 5.4, 0.2, -0.3], [1, 1.2, 4.7, 0.17, -0.5]] });
+  J.roseWalk(C, { v: [540, 262], F: 660, arches: [11, 8.7, 6.9], eyes: [[-1, 1.75, 2.75, 0.17, 0.7], [-1, 0.85, 2.55, 0.15, 0.7], [1, 1.9, 5.4, 0.2, -0.3], [1, 1.2, 4.7, 0.17, -0.5]] });
   // the foe, in the garden's keeping: blooms on its breast; its far hand flung up, the near one down
   A5.foeArm(C, { col: '#0c0a07', rim: lit }, [950, 330], [1018, 408], [1040, 332], 1.2, { hand: 'open', lw: 4 });
   const M = A5.foeTall(C, [900, 900], 830, { k: 1.26, face: -1, bend: [0, 0, 4, 16, 30], head: 4, L: [600, 260], lit, glow: 0.16, eyes: 'wide', seed: 7, shadow: false, armN: [[846, 520], [792, 606], { hand: 'open', lw: 4 }] });
@@ -15,6 +15,6 @@ module.exports = () => { const C = hy.card('w_garden_deadhead', { land: [640, 30
   K.lit(C, () => R.draw(), { dx: 6, dy: 5, rim: lit, solid: 1 });
   const fs = R.J('upperarm_f'), fw = [g1[0] - 14, g1[1] + 22], fe = [fw[0] - 40, fw[1] + 66]; Z6.farArm(C, [fs[0] - 30, fs[1] + 10], fe, fw, s * 0.74, { over: 0.1 }); Z6.overArm(C, R); sh.handles(); sh.blades(); N.farFist(C, { J: n => n === 'hand_f' ? fw : fe }, s, { turn: -14 }); R.top(['hand_n']);
   // the bloom, dead before it lands: head first, straight down from the cut
-  for (const [x, y, l, w] of [[716, 352, 46, 3], [740, 344, 58, 2.4], [764, 366, 34, 2.4]]) G.line(C, [[x, y], [x - 3, y + l]], w, '#d8d4c4', 0.5);
-  FX.limpBloom(C, [728, 478], 42, 16, { seed: 5, cols: ['#4c342c', '#6a4a40', '#806056', '#947468'] }); J.petal5(C, [676, 520], 15, 130, { col: '#8a5a42', lite: '#d0a484' }); J.petal5(C, [752, 566], 16, 40, { col: '#7c4a36', lite: '#c89878' }); J.petal5(C, [690, 432], 13, 80, { col: '#946048', lite: '#d8ac84' });
+  for (const [x, y, l, w] of [[728, 352, 48, 3], [750, 346, 62, 2.4], [772, 372, 36, 2.4]]) G.line(C, [[x, y], [x - 3, y + l]], w, '#d8d4c4', 0.5);
+  FX.limpBloom(C, [750, 482], 42, 16, { seed: 5, cols: ['#4c342c', '#6a4a40', '#806056', '#947468'] }); J.petal5(C, [692, 530], 15, 130, { col: '#8a5a42', lite: '#d0a484' }); J.petal5(C, [762, 570], 16, 40, { col: '#7c4a36', lite: '#c89878' }); J.petal5(C, [706, 448], 13, 80, { col: '#946048', lite: '#d8ac84' });
   return C.svg(); void PV; };
