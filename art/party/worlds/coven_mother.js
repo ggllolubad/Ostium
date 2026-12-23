@@ -44,7 +44,7 @@ function draw(f) {
 
   // ================= feet: bare, long, black with it
   const FT = pal('#6a5d49', { d: '#40372c', dd: '#1c1814', l: '#9c8c6e' }), FTF = pal('#50463a', { d: '#322b23', dd: '#171310', l: '#776a54' });
-  for (const [s, K, A, P, o] of [['f', KF, AF, FTF, { inner: true }], ['n', KN, AN, FT, {}]]) { f.bone('shin_' + s); const T = F2.tube([lerp(K, A, 0.5), lerp(K, A, 0.85), A], [64, 48, 42], {}); form(f, T.poly, SK(f, P, { cast: false }), () => F2.shadeForm(f, T, T.normal(1)[0] > 0 ? 1 : -1, P, { edge: 0.2, bounce: false })); M.foot(f, 'foot_' + s, A, 42, 172, P, GY - 3, Object.assign({ K, mud: 0.5 }, o)); }
+  for (const [s, HP, K, A, P, o] of [['f', HF_, KF, AF, FTF, { inner: true }], ['n', HN, KN, AN, FT, {}]]) { F3.limb2(f, HP, K, A, [112, 96, 70, 66, 43], P, ['thigh_' + s, 'shin_' + s], { leg: true }); M.foot(f, 'foot_' + s, A, 42, 172, P, GY - 3, Object.assign({ K, mud: 0.5 }, o)); }   // whole legs, though the robe hides them: a stride shows the shin
 
   // ================= the robe: from the nape over the bow of the back to the hem
   const hem = rags(f, [[716, 1290], [640, 1312], [540, 1300], [430, 1316], [322, 1296]], 30, [0.03, 1], 30), g = [[706, 470], [664, 428], [600, 402], [524, 408], [448, 454], [398, 540], [374, 640], [376, 730], [390, 790], [368, 880], [344, 1010], [326, 1150], ...hem.slice().reverse(), [712, 1180], [700, 1060], [684, 940], [664, 860], [660, 800], [676, 730], [704, 660], [728, 590], [730, 520]];
