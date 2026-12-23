@@ -1757,10 +1757,10 @@ module.exports = {
     { key: 'miasma_matriarch', name: 'Miasma Matriarch', tier: 'elite', w: 1100, h: 1400, flip: true, build: miasmaMatriarch },
     { key: 'powder_ogre', name: 'Powder Ogre', tier: 'elite', w: 1100, h: 1400, flip: true, build: () => require('./powder_ogre').heroes[0].build() },
     { key: 'gas_lung_miner', name: 'Gas-Lung Miner', tier: 'human', w: 600, h: 820, flip: true, build: () => require('./gas_miner').heroes[0].build() },
-    { key: 'brimstone_toad', name: 'Brimstone Toad', tier: 'small', w: 600, h: 820, flip: true, build: brimstoneToad },
-    { key: 'fuse_imp', name: 'Fuse Imp', tier: 'small', w: 600, h: 820, flip: true, build: fuseImp },
+    { key: 'brimstone_toad', name: 'Brimstone Toad', tier: 'small', w: 600, h: 820, flip: true, build: () => require('./brimstone_toad').heroes[0].build() },
+    { key: 'fuse_imp', name: 'Fuse Imp', tier: 'small', w: 600, h: 820, flip: true, build: () => require('./fuse_imp').heroes[0].build() },
     { key: 'pit_crawler', name: 'Pit Crawler', tier: 'large', w: 900, h: 1100, flip: true, build: pitCrawler },
-    { key: 'canary_priest', name: 'Canary Priest', tier: 'human', w: 600, h: 820, flip: true, build: canaryPriest },
+    { key: 'canary_priest', name: 'Canary Priest', tier: 'human', w: 600, h: 820, flip: true, build: () => require('./canary_priest').heroes[0].build() },
   ],
 };
 // every figure's ground line is its canvas height minus 30 (the rig export reads groundY from the figure options)

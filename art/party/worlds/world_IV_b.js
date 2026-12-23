@@ -2205,11 +2205,11 @@ module.exports = {
     { key: 'shrine_bearer', name: 'The Shrine-Bearer', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1] + GROW.shrine_bearer[1], flip: true, build: shrineBearer },
     { key: 'gas_burner', name: 'Gas-Burner', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: () => require('./gas_burner').heroes[0].build() },
     { key: 'pit_boy', name: 'Pit Boy', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: () => require('./pit_boy').heroes[0].build() },
-    { key: 'lamp_room_girl', name: 'Lamp-Room Girl', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: lampRoomGirl },
+    { key: 'lamp_room_girl', name: 'Lamp-Room Girl', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: () => require('./lamp_room_girl').heroes[0].build() },
     { key: 'tub_hurrier', name: 'Tub Hurrier', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: () => require('./tub_hurrier').heroes[0].build() },
     { key: 'timberman', name: 'Timberman', tier: 'large', w: TIERS.large[0] + GROW.timberman[0] + 540, h: TIERS.large[1] + GROW.timberman[1], flip: true, build: timberman },
     { key: 'gallery_rats', name: 'Gallery Rats', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: () => require('./gallery_rats').heroes[0].build() },
-    { key: 'weighman', name: 'Weighman', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: weighman },
+    { key: 'weighman', name: 'Weighman', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: () => require('./weighman').heroes[0].build() },
   ],
 };
 for (const e of module.exports.heroes) { const b = e.build; e.build = () => { const f = b(); if (f.o.groundY !== e.h - 30) throw new Error(`${e.key}: groundY ${f.o.groundY}, expected ${e.h - 30}`); return f; }; }
