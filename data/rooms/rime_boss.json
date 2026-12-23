@@ -14,5 +14,9 @@
   "human_px": 190,
   "figure_scale": 0.2971
  },
- "world_dir": "VIII"
+ "world_dir": "VIII",
+ "boss_stage": {
+  "x_from": 814,
+  "x_to": 1480
+ }
 }
