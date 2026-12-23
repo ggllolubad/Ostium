@@ -17,19 +17,29 @@ is replaced and the date changes; older grades are then void again.
 | Cards | Ironbound; the Billman's Long Reach, Hauled to Judgement, Overswing, Hook the Knee |
 | Backgrounds | **none yet.** No fight room was drawn at the newest standard. Until Cole passes a pilot room, rooms are held against the settings in those four Billman cards, for place, light and finish |
 
-## 2. The scale
-| Grade | Beside the anchor |
-|---|---|
-| **A** | Better than the anchor on at least one axis, below it on none. |
-| **A-** | A stranger could not say which was made first. At most one small fault, seen only at full size. |
-| **B+** | The same hand and the same finish. One axis a step behind; nothing wrong at the size it is played. |
-| **B** | Sound, but plainer: a stranger could pick it as the older one. |
-| **B-** | Plainer on two or more axes, or one fault visible at the size it is played. |
-| **C** | Another generation: simple forms, thin detail, or a weak idea. Redraw rather than repair. |
-| **D** | Something is wrong at first glance: it reads as another thing, is broken, or is unfinished. |
+## 2. The redraw test decides the grade (Cole, 2026-12-22)
+Ask: **if I drew this again today from the same description, how would it look different?** Write the list of changes
+first, honestly, as if the drawing did not exist yet: stance, silhouette, anatomy, clothes, gear, idea, finish. Then
+grade by how much of the picture the list would change. The list is also the work order.
 
-## 3. The six axes
-Each is marked **+1** (past the anchor), **0** (level), **-1** (a step behind) or **-2** (another generation).
+| Grade | What a redraw would change |
+|---|---|
+| **A** | One small thing, and the drawing is ahead of the anchors. Rare. |
+| **A-** | One or two small things. Stance, build, clothes and idea would all be kept. |
+| **B+** | One part: an arm, a face, a material. The rest would be kept as it is. |
+| **B** | Several parts, but the same stance and idea. |
+| **B-** | The stance or the build of the body as well: most of it is redrawn over the same idea. |
+| **C** | Nearly everything. Only the description survives. |
+| **D** | It is broken: it reads as another thing, or an unfinished end shows. |
+
+**Nothing is perfect (Cole, 2026-12-22).** Not one character or place in the game is finished beyond improving, the anchors
+included. An empty list is not an answer: every grade names at least one change. The pass mark says how a piece is
+improved, not whether it is:
+- **At or above it:** the small changes on its list are made, and the rest is kept.
+- **Below it:** it is redrawn, or the failing parts are, until it passes.
+
+## 3. The six axes: where to look when writing the list
+They check the redraw test and name the fault; they do not replace it. Each is marked **+1** (past the anchor), **0** (level), **-1** (a step behind) or **-2** (another generation).
 
 | Axis | Characters | Backgrounds |
 |---|---|---|
@@ -40,14 +50,18 @@ Each is marked **+1** (past the anchor), **0** (level), **-1** (a step behind) o
 | **Character** | Silhouette, stance and idea belong to this one creature | This is one particular place with one light and a way for the eye to travel, not a backdrop |
 | **Finish** | Edges, ink weight, value range and lighting match the anchor | The same, and the fighters stand clear of it |
 
-**Reading the marks:** no minus and at least one plus is A. No minus, or one -1 that shows only at full size, is A-. One
--1 is B+. Two -1 is B. Three -1, or one -2, is B-. Anything lower is C.
+If the marks and the redraw test disagree by more than one step, look again: usually the list was not honest.
 
 ## 4. Caps: one of these limits the grade whatever the marks say
 - **D:** reads as something else at the size it is played; an unfinished end or cut-off edge shows; a part floats, clips
-  or is missing; it can be read as a hate symbol, as slavery or a hanging (Cole, 2026-12-22), or as crude.
+  or is missing; it carries a hate symbol; it mirrors **American slavery or lynching directly** (see below).
 - **C:** a flat single-colour shape or bare primitive over about a tenth of the picture; a cartoon face or eye.
 - **B:** the same drawing repeated side by side; a ring or oval that reads as an eye by accident; a hard ruled floor edge.
+
+**What the content cap means (Cole, 2026-12-22).** The world is gritty and savage. Overworked people, chains, whips,
+gibbets, hanging bodies, cruelty and some crudeness fit it and are **not** faults. Avoid only what a modern viewer
+would tie straight to the enslavement or lynching of African Americans: a dark-skinned figure with a rope round the
+neck, collared or caged and called a slave, or carrying a white master.
 
 ## 5. How a grade is given
 1. **Same size, same ground.** Characters on one mid grey at one height, rooms at one width. Look at full size, then at
@@ -56,5 +70,5 @@ Each is marked **+1** (past the anchor), **0** (level), **-1** (a step behind) o
    and is not told which are new.
 3. **The anchors check the grader.** Each anchor must come back A-, A or, once, B+. If one does not, the whole sheet is thrown
    out and graded again.
-4. **Written as marks, not adjectives:** the six marks, any cap, and the one fault to fix first, saying where it is.
+4. **Written down:** the redraw list, the six marks, any cap, and the one fault to fix first, saying where it is.
 5. **A fix is graded again blind.** "I changed the code" is not a grade. Past eight attempts it goes to Cole.

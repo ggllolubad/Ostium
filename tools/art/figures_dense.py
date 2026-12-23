@@ -8,6 +8,7 @@ Python tools; the game draws each layer at the size the data gives, whatever its
     python3 tools/art/figures_dense.py [--px 1.5] [--jobs 2] [--force] [key ...]    (no keys: every fight figure)
 A figure is left alone and listed when its script now gives other layers or bones than the game has, or when the redrawn
 rest pose differs from the one in the game by more than WARN: look at it before forcing it.
+    --redrawn: the figure has a new drawing (new pivots, layers and size): draws it afresh and writes all of its rig data
 Needs node with playwright (NODE_PATH), Pillow, numpy, scipy. Renders are kept in art/party/out and reused.
 """
 import glob, json, os, shutil, subprocess, sys, tempfile, time
@@ -52,12 +53,14 @@ def flat(im):
 
 
 def one(job):
-    key, dirs, mp, px, force = job
+    key, dirs, mp, px, force, redrawn = job
     t0 = time.time()
     try:
         jp = os.path.join(ROOT, "data", "rigs_li", key + ".json")
         old = json.load(open(jp))
         for d in dirs:
+            if redrawn:
+                shutil.rmtree(os.path.join(OUT, "rig_lit", d), ignore_errors=True)
             draw(d, mp)
         base = float(old["scale"])
         tmp = tempfile.mkdtemp(prefix="dense_")
@@ -67,40 +70,52 @@ def one(job):
         D.dedupe(key)
         new = json.load(open(os.path.join(tmp, "data", "rigs_li", key + ".json")))
         td, dst = os.path.join(tmp, "assets", "art", "rigs_li", key), os.path.join(ROOT, "assets", "art", "rigs_li", key)
-        why = []
-        A_, B_ = {l["name"] for l in old["layers"]}, {l["name"] for l in new["layers"]}
-        if A_ != B_:
-            why.append(f"layers {sorted(A_ ^ B_)[:6]}")
-        for b, v in old["bones"].items():
-            w = new["bones"].get(b)
-            if w is None or max(abs(v["pivot"][i] - w["pivot"][i] / px) for i in (0, 1)) > 1.0:
-                why.append("bone " + b)
-        if set(old.get("variants", {})) != set(new.get("variants", {})):
-            why.append("variants")
-        # compared on the rig's canvas: the rest pose can reach past it (full_box; rigs imported before 2026-12-09 had none)
-        C = [round(v) for v in old["canvas"]]
-        def on_canvas(path, box):
-            im = Image.open(path).convert("RGBA").resize((max(1, round(box[2])), max(1, round(box[3]))), Image.BOX)
-            c = Image.new("RGBA", C)
-            c.paste(im, (round(box[0]), round(box[1])))
-            return flat(c)
-        a = on_canvas(os.path.join(dst, "full.webp"), old.get("full_box") or [0, 0] + C)
-        b = on_canvas(os.path.join(td, "full.webp"), [v / px for v in new["full_box"]])
-        m = sum(ImageStat.Stat(ImageChops.difference(a, b)).mean) / 3
-        if m > WARN:
-            why.append(f"looks different {m:.1f}")
-        if why and not force:
-            shutil.rmtree(tmp)
-            return key, "LEFT " + "; ".join(why[:5])
-        grid = lambda q: [round(v / px, 2) for v in q]
-        N = {l["name"]: l for l in new["layers"]}
-        for l in old["layers"]:
-            l["pos"], l["size"] = grid(N[l["name"]]["pos"]), grid(N[l["name"]]["size"])
-        if "full_box" not in old and new["ink"]:
-            old["ink"] = grid(new["ink"])   # art past the canvas used to be cut off: the figure is now as large as it is drawn
-        old["full_box"] = grid(new["full_box"])
-        if "variants" in new:
-            old["variants"] = {el: {n: {"file": x["file"], "pos": grid(x["pos"]), "size": grid(x["size"])} for n, x in vs.items()} for el, vs in new["variants"].items()}
+        grid = lambda q: [round(v / px, 2) for v in q]   # from the dense pictures back to the rig's own grid
+        note = "redrawn"
+        if redrawn:
+            for b in new["bones"].values():
+                b["pivot"] = grid(b["pivot"])
+            for l in new["layers"] + [x for vs in new.get("variants", {}).values() for x in vs.values()]:
+                l["pos"], l["size"] = grid(l["pos"]), grid(l["size"])
+            new.update(scale=base, canvas=[round(v / px) for v in new["canvas"]], ground=round(new["ground"] / px, 2),
+                       full_box=grid(new["full_box"]), ink=grid(new["ink"]))
+            old = new
+        else:
+            why = []
+            A_, B_ = {l["name"] for l in old["layers"]}, {l["name"] for l in new["layers"]}
+            if A_ != B_:
+                why.append(f"layers {sorted(A_ ^ B_)[:6]}")
+            for b, v in old["bones"].items():
+                w = new["bones"].get(b)
+                if w is None or max(abs(v["pivot"][i] - w["pivot"][i] / px) for i in (0, 1)) > 1.0:
+                    why.append("bone " + b)
+            if set(old.get("variants", {})) != set(new.get("variants", {})):
+                why.append("variants")
+            # compared on the rig's canvas: the rest pose can reach past it (full_box; rigs from before 2026-12-09 had none)
+            C = [round(v) for v in old["canvas"]]
+
+            def on_canvas(path, box):
+                im = Image.open(path).convert("RGBA").resize((max(1, round(box[2])), max(1, round(box[3]))), Image.BOX)
+                c = Image.new("RGBA", C)
+                c.paste(im, (round(box[0]), round(box[1])))
+                return flat(c)
+            a = on_canvas(os.path.join(dst, "full.webp"), old.get("full_box") or [0, 0] + C)
+            b = on_canvas(os.path.join(td, "full.webp"), [v / px for v in new["full_box"]])
+            m = sum(ImageStat.Stat(ImageChops.difference(a, b)).mean) / 3
+            if m > WARN:
+                why.append(f"looks different {m:.1f}")
+            if why and not force:
+                shutil.rmtree(tmp)
+                return key, "LEFT " + "; ".join(why[:5])
+            note = f"{m:.1f} off"
+            N = {l["name"]: l for l in new["layers"]}
+            for l in old["layers"]:
+                l["pos"], l["size"] = grid(N[l["name"]]["pos"]), grid(N[l["name"]]["size"])
+            if "full_box" not in old and new["ink"]:
+                old["ink"] = grid(new["ink"])   # art past the canvas used to be cut off: the figure is now as large as it is drawn
+            old["full_box"] = grid(new["full_box"])
+            if "variants" in new:
+                old["variants"] = {el: {n: {"file": x["file"], "pos": grid(x["pos"]), "size": grid(x["size"])} for n, x in vs.items()} for el, vs in new["variants"].items()}
         old["px"] = px
         for f in glob.glob(os.path.join(dst, "*.webp")):
             os.remove(f)
@@ -111,13 +126,13 @@ def one(job):
                 os.remove(f)
         json.dump(old, open(jp, "w"), indent=0)
         shutil.rmtree(tmp)
-        return key, f"done, {m:.1f} off, {time.time() - t0:.0f}s"
+        return key, f"done, {note}, {time.time() - t0:.0f}s"
     except Exception as e:   # noqa: BLE001 - report and go on with the rest
         return key, f"FAILED {e}"
 
 
 def main():
-    px, jobs, force = float(opt("--px", "1.5")), int(opt("--jobs", "2")), "--force" in A
+    px, jobs, force, redrawn = float(opt("--px", "1.5")), int(opt("--jobs", "2")), "--force" in A, "--redrawn" in A
     only = [a for a in A if not a.startswith("--")]
     out = subprocess.run(["node", "map_rigs.js"], cwd=PARTY, check=True, capture_output=True, text=True).stdout
     mp = json.loads(out[out.index("{"):])
@@ -131,7 +146,7 @@ def main():
         if d not in mp:
             print(k, "LEFT no script for", d, flush=True)
             continue
-        todo.append((k, [d] + [x for x in mp if x.startswith(d + "_") and x[len(d) + 1:] in L.ELEMENTS], mp, px, force))
+        todo.append((k, [d] + [x for x in mp if x.startswith(d + "_") and x[len(d) + 1:] in L.ELEMENTS], mp, px, force, redrawn))
     if only:
         todo.sort(key=lambda t: only.index(t[0]))   # in the order asked for
     with ProcessPoolExecutor(jobs) as ex:

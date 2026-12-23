@@ -20,8 +20,9 @@ function unmade(f, c, rx, ry = rx, a = 0) {
   const at = (k, t, dx = 0, dy = 0) => { const x = Math.cos(t) * rx * k + dx, y = Math.sin(t) * ry * k + dy; return [c[0] + x * ca - y * sa, c[1] + x * sa + y * ca]; };
   const mouth = closed(w.map((k, i) => at(k, i / N * 6.2832)));
   const m = Math.min(rx, ry), id = f.id('um');
-  // what lies behind, pushed toward the key light (upper left): the strip left over at the lower right is the thickness
-  const back = closed(w.map((k, i) => at(k * 0.86, i / N * 6.2832, -m * 0.17, -m * 0.17)));
+  // what lies behind, pushed toward the key light (foes are built facing right with the key at the upper right, then
+  // mirrored): the strip left over on the far side is the thickness
+  const back = closed(w.map((k, i) => at(k * 0.86, i / N * 6.2832, m * 0.17, -m * 0.17)));
   f.defs.push(`<clipPath id="${id}"><path d="${mouth}"/></clipPath>`);
   f.defs.push(`<radialGradient id="${id}g" gradientUnits="userSpaceOnUse" cx="${n1(c[0])}" cy="${n1(c[1])}" r="${n1(m * 1.75)}"><stop offset="0.55" stop-color="#0d0812" stop-opacity="0.62"/><stop offset="1" stop-color="#0d0812" stop-opacity="0"/></radialGradient>`);
   let s = `<path d="${closed(w.map((k, i) => at(k * 1.5, i / N * 6.2832)))}" fill="url(#${id}g)"/>`;

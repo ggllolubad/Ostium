@@ -186,147 +186,7 @@ function brineSiren() {
   return f;
 }
 
-// ------------------------------------------------------------------ EEL-KIN BITER (Small 0.6)
-// A harbour urchin gone to eel, crouched like an animal about to spring: rump up, spine bowed with every vertebra
-// showing, thighs folded tight against the ribs with the heels lifted, the bony elbows cocked back and the long webbed
-// fingers dug into the floor. The head is pushed out long and low with the eel jaw hinged open. Slick blue-black skin,
-// a pale belly, the last of his breeches.
-function eelKinBiter() {
-  const f = new Fig(foeBase(121, { shadowTint: '#1c2232', mud: '#1a2420', grimeY: 700 }));
-  const X = fx(f);
-  const skin = '#3a4758', skinL = '#6a7c92', skinS = '#18202e', belly = '#b4b5a6', bellyS = '#5e6070', cloth = '#5e5644', clothD = '#454032', sheen = '#9ab2ca';
-  const SK = (o = {}) => Object.assign({ fill: skin, shadow: skinS, shade: 0.32, tex: 'mottle121', texOp: 0.45, light: mix(skin, '#9ab0c8', 0.35) }, o);
-  const SKN = (o = {}) => SK(Object.assign({ fill: '#4a5a70', light: '#8aa0ba', shade: 0.26 }, o)); // the near limbs, nearer the light
-  const SKF = (o = {}) => SK(Object.assign({ fill: mix(skin, skinS, 0.3) }, o));
-  const BL = (o = {}) => Object.assign({ fill: belly, shadow: bellyS, shade: 0.3, tex: 'mottle121', texOp: 0.4 }, o);
-  // landmarks (build coords, facing right)
-  const P = [200, 644], T = [262, 626], NK = [350, 676];
-  const HC = [406, 712], hA = 0.14, Hh = 58, hF = frame(HC, hA, Hh), hinge = hF([[-0.02, 0.26]])[0];
-  const SN = [334, 676], EN = [302, 722], WN = [362, 768];
-  const SF = [346, 668], EF = [326, 712], WF = [404, 766];
-  const HN = [208, 646], KN = [300, 660], AN = [262, 754];
-  const HF = [222, 638], KF = [320, 652], AF = [284, 750];
-  f.joint('pelvis', P).joint('spine_1', T, 'pelvis').joint('neck', NK, 'spine_1').joint('head', add(NK, [30, 10]), 'neck').joint('jaw', hinge, 'head');
-  f.joint('leg_fn_1', SN, 'spine_1').joint('leg_fn_2', EN, 'leg_fn_1').joint('leg_fn_3', WN, 'leg_fn_2');
-  f.joint('leg_ff_1', SF, 'spine_1').joint('leg_ff_2', EF, 'leg_ff_1').joint('leg_ff_3', WF, 'leg_ff_2');
-  f.joint('leg_hn_1', HN, 'pelvis').joint('leg_hn_2', KN, 'leg_hn_1').joint('leg_hn_3', AN, 'leg_hn_2');
-  f.joint('leg_hf_1', HF, 'pelvis').joint('leg_hf_2', KF, 'leg_hf_1').joint('leg_hf_3', AF, 'leg_hf_2');
-  const nrm = (a, b) => E.norm(sub(b, a));
-  const cut = (J, a, b, r) => [side(J, mul(nrm(a, J), -1), r), side(J, nrm(J, b), r)];
-  // A webbed hand or foot dug into the floor: the heel of the palm (or the raised heel), knuckles arched up like a cat's,
-  // long fingers running forward and hooking down so the claws bite the ground, webbing slung between them.
-  const grip = (W, s, look, o = {}) => {
-    const gy = GY, kn = [W[0] + s * (o.foot ? 0.56 : 0.36), gy - s * 0.3];
-    const heel = o.foot ? [W[0] - s * 0.04, W[1] + (gy - W[1]) * 0.55] : [W[0] + s * 0.02, gy - 3];
-    f.part([[W[0] - s * 0.16, W[1] - 2], [W[0] + s * 0.12, W[1] - 5], [kn[0] + s * 0.08, kn[1] - s * 0.12], [kn[0] + s * 0.12, kn[1] + s * 0.07], [kn[0] - s * 0.04, gy - 2], heel, [W[0] - s * 0.17, (W[1] + heel[1]) / 2]], Object.assign({}, look, { k: 0.7 }));
-    f.line([lerp(W, kn, 0.2), lerp(W, kn, 0.75)], 1, INK, { op: 0.45 }); // tendons of the long instep / back of the hand
-    const tips = [];
-    for (let i = 3; i >= 0; i--) { // far finger first
-      const k0 = add(kn, [-i * s * 0.06, i * s * 0.03]), L = s * (o.foot ? 1.15 : 1.35) * [0.84, 1, 0.94, 0.76][i];
-      const k1 = add(k0, [L * 0.36, -s * 0.2 + i * 1.5]), k2 = add(k1, [L * 0.38, s * 0.3]), tip = [k2[0] + L * 0.2, gy - 2];
-      const col = mix(look.fill, '#000', i * 0.07);
-      f.part(chain([k0, k1, k2, tip], [s * 0.15, s * 0.115, s * 0.095, s * 0.05], { bp: [[1, 0.0, 0.35, 0.08], [2, 0.0, 0.35, 0.08]] }), Object.assign({}, look, { fill: col, inkW: 1, inkHeavy: 1.4, cast: false, shade: 0.4, k: 0.85 }));
-      f.line([add(k1, [-1, -s * 0.07]), add(k1, [1, s * 0.07])], 0.8, INK, { op: 0.5 }); // joint crease
-      f.stroke([add(tip, [-2, -3]), add(tip, [s * 0.1, 0]), add(tip, [s * 0.13, 4])], 3.4, '#2e2c28'); // claw into the floor
-      tips.push([k1, k2]);
-    }
-    for (let i = 0; i < 3; i++) { const a = tips[i], b = tips[i + 1]; f.flat([a[0], lerp(a[0], a[1], 0.85), lerp(b[0], b[1], 0.85), b[0]], '#26323e', { op: 0.6 }); f.line([lerp(a[0], a[1], 0.8), lerp(lerp(a[0], b[0], 0.5), lerp(a[1], b[1], 0.5), 0.6), lerp(b[0], b[1], 0.8)], 0.8, INK, { op: 0.5 }); } // webbing
-    if (!o.foot) f.part(chain([add(W, [s * 0.1, s * 0.12]), add(W, [s * 0.38, s * 0.3]), [W[0] + s * 0.56, gy - 3]], [s * 0.2, s * 0.15, s * 0.1]), Object.assign({}, look, { inkW: 1, inkHeavy: 1.4, cast: false, shade: 0.4 })); // thumb
-    f.line([add(kn, [-s * 0.02, -s * 0.1]), add(kn, [s * 0.04, s * 0.12])], 1, mix(look.fill, '#fff', 0.3), { op: 0.5 }); // knuckle shine
-  };
-  // ---- a limb drawn as one outline across the joint (bony point on the outside of the bend), split for the rig
-  const limb3 = (b1, b2, A, J, Bp, ws, bumps, look, after) => split(f, () => { f.part(chain([A, J, Bp], ws, bumps), look); if (after) after(); }, [[b1, cut(J, A, Bp, ws[1] * 0.55)[0]], [b2, cut(J, A, Bp, ws[1] * 0.55)[1]]]);
-
-  X.puddle([300, 786], 190, 0.35);
-
-  // ---- far legs, behind the body
-  limb3('leg_hf_1', 'leg_hf_2', HF, KF, AF, [36, 20, 14], { bq: [[0, 1, 0.45, 0.07], [1, 0, 0.45, 0.07]], bp: [[0, 0.3, 0.18, 0.18], [1, 0.3, 0.3, 0.16]] }, SKF());
-  f.bone('leg_hf_3'); grip(AF, 40, SKF(), { foot: true });
-  limb3('leg_ff_1', 'leg_ff_2', SF, EF, WF, [26, 16, 12], { bp: [[0, 1, 0.55, 0.06], [1, 0, 0.55, 0.06]], bq: [[1, 0.25, 0.25, 0.14]] }, SKF());
-  f.bone('leg_ff_3'); grip(WF, 34, SKF());
-
-  // ---- body: rump high, spine bowed like a drawn bow, ribs and shoulder blades under slick skin
-  f.bone('pelvis');
-  f.part([[166, 666], [170, 636], [192, 616], [226, 608], [252, 618], [256, 660], [238, 690], [204, 694], [178, 686]], SK());
-  f.bone('spine_1');
-  const back = [[214, 612], [240, 606], [270, 614], [300, 632], [324, 646], [344, 660], [362, 676]];
-  const body = [...back, [368, 704], [350, 718], [322, 722], [290, 710], [262, 694], [240, 690], [218, 680], [208, 652]];
-  f.part(body, SK());
-  f.part([[244, 690], [266, 698], [292, 712], [322, 720], [350, 712], [356, 704], [346, 724], [318, 730], [286, 722], [256, 708]], BL({ inkW: 1.2 })); // pale belly
-  for (let i = 0; i < 6; i++) { const x = 258 + i * 13, y0 = 640 + i * 6; f.line([[x, y0], [x + 7, y0 + 26], [x + 3, y0 + 50 - i * 2]], 1.4, skinS, { op: 0.85 }); f.line([[x + 3, y0 + 2], [x + 9, y0 + 24]], 1, skinL, { op: 0.5 }); } // ribs
-  // vertebrae: a knuckled ridge breaking the line of the back, each with its own highlight
-  const spinePt = t => { const k = Math.min(back.length - 2, Math.floor(t * (back.length - 1))), u = t * (back.length - 1) - k; return lerp(back[k], back[k + 1], u); };
-  f.part([[180, 622], [196, 612], [214, 608]].concat(back.slice(1)).concat(back.slice().reverse().map(q => add(q, [0, 8]))), SK({ inkW: 0, cast: false, fill: mix(skin, skinS, 0.15) }));
-  for (let i = 0; i < 12; i++) { const t = i / 11, q = add(spinePt(t), [0, 1]), r = 5.2 - Math.abs(t - 0.35) * 3; f.part(ell(q, r * 1.1, r * 0.85, 0.4 + t * 0.6, 9), SK({ inkW: 1, inkHeavy: 1.3, cast: false, fill: mix(skin, skinL, 0.3), shade: 0.4 })); f.flat(ell(add(q, [r * 0.3, -r * 0.35]), r * 0.35, r * 0.25, 0, 6), '#c8d8e8', { op: 0.6 }); }
-  f.part([[296, 632], [320, 636], [334, 656], [312, 660], [298, 648]], SK({ inkW: 1.1, cast: false, fill: mix(skin, skinL, 0.2) })); // shoulder blade jutting
-  f.stroke([[220, 616], [262, 614], [300, 632]], 2.4, sheen, { op: 0.5 }); // wet sheen along the back
-  f.stroke([[324, 646], [344, 662], [358, 680]], 2, sheen, { op: 0.45 });
-  X.voidHole([284, 678], 10, 8, 0.2); // void: a clean hole through the flank
-  X.barnacles([[326, 652, 5], [338, 662, 4], [314, 648, 3.5]]);
-  // torn short breeches: the last of the urchin, rope-belted
-  f.bone('pelvis');
-  const br = [[164, 668], [168, 632], [192, 612], [228, 604], [256, 614], [262, 650], [256, 674, 1], [244, 664], [236, 684, 1], [220, 672], [206, 692, 1], [194, 676], [176, 688, 1]];
-  f.part(br, { fill: cloth, tex: 'weave121', texOp: 0.5, shadow: '#2a281e' });
-  f.stroke([[194, 632], [202, 670]], 2); f.stroke([[226, 626], [234, 660]], 1.8);
-  f.part([[176, 644], [194, 642], [196, 660], [178, 662]], { fill: clothD, tex: 'weave121', sharp: true, inkW: 1 }); // patch
-  f.stitches([[176, 644], [194, 642], [196, 660], [178, 662], [176, 644]], '#a89a78', 0.8);
-  f.part([[214, 606], [256, 614], [260, 624], [214, 616]], { fill: '#7a6a4a', tex: 'hatch121', texOp: 0.5, k: 0.6, inkW: 1.1 }); // rope belt
-  f.stroke([[254, 620], [262, 640], [258, 656]], 3, '#6a5a3a');
-  X.mussel([172, 664], 0.6);
-
-  // ---- neck and head: a child's brow and wet eye over the eel jaws
-  f.bone('neck');
-  f.part([[324, 646], [350, 658], [372, 676], [388, 700], [382, 724], [362, 728], [344, 714], [330, 694]], SK());
-  for (let i = 0; i < 3; i++) f.line([[362 + i * 7, 688], [358 + i * 7, 702], [362 + i * 7, 716]], 1.4, INK, { op: 0.75 }); // gill slits
-  f.line([[334, 670], [352, 710], [364, 726]], 1.2, '#3a2a1a'); // a coin on a cord: the last thing he dived for
-  f.part(ell([362, 732], 7, 7, 0, 12), { fill: PAL.verd, inkW: 1, inkHeavy: 1.4, cast: false });
-  ring(f, [362, 732], 4, 4, 0.9, '#2a3a30', { op: 0.8 });
-  f.bone('head');
-  const skull = [[-0.5, -0.06], [-0.44, -0.4], [-0.12, -0.56], [0.24, -0.48], [0.44, -0.3], [0.56, -0.16], [0.92, -0.1], [1.32, -0.04], [1.52, 0.04], [1.5, 0.14], [1.1, 0.16], [0.6, 0.2], [0.2, 0.3], [-0.16, 0.42], [-0.44, 0.26]];
-  f.part(hF(skull), SK({ maxShade: 26 }));
-  f.flat(hF([[0.6, 0.2], [1.1, 0.16], [1.5, 0.14], [1.46, 0.1], [1.0, 0.1], [0.6, 0.14]]), belly, { op: 0.7 }); // pale lip edge
-  f.stroke(hF([[-0.1, -0.5], [0.3, -0.44], [0.9, -0.14], [1.3, -0.06]]), 2.4, '#8ea4bc', { op: 0.5 });
-  f.flat(hF(ell([0.24, -0.17], 0.15, 0.11, 0.1, 12)), '#0a0c12', { op: 0.75 }); // sunken socket
-  f.flat(hF([[0.14, -0.16], [0.24, -0.21], [0.34, -0.17], [0.24, -0.13]]), '#b8bcae'); // milky drowned eye, half-lidded
-  f.flat(hF(ell([0.26, -0.165], 0.03, 0.035, 0, 8)), '#5a6060', { op: 0.8 });
-  f.stroke(hF([[0.06, -0.26], [0.24, -0.29], [0.42, -0.22]]), 4, '#141a24'); // heavy brow
-  f.line(hF([[0.13, -0.17], [0.24, -0.215], [0.35, -0.17]]), 1.6, INK);
-  f.line(hF([[0.12, -0.1], [0.26, -0.08], [0.38, -0.12]]), 1, skinL, { op: 0.6 });
-  f.line(hF([[0.1, -0.06], [0.28, -0.02]]), 1, INK, { op: 0.4 });
-  f.flat(hF([[1.22, -0.06], [1.32, -0.05], [1.3, -0.02], [1.22, -0.03]]), '#06080a'); // nostril slit
-  f.line(hF([[-0.3, -0.1], [-0.24, 0.02], [-0.3, 0.12]]), 1.2, INK, { op: 0.6 }); // ear hole, rimmed
-  f.flat(hF(ell([-0.28, 0.0], 0.03, 0.06, 0, 8)), '#06080a');
-  for (const q of [[-0.3, -0.34], [-0.1, -0.46], [0.1, -0.5]]) f.line(hF([q, [q[0] - 0.06, q[1] + 0.2], [q[0] - 0.1, q[1] + 0.34]]), 1.2, '#46524a', { op: 0.8 }); // last hair plastered flat
-  for (let i = 0; i < 9; i++) { const x = 0.42 + i * 0.12, y = 0.16 - i * 0.004; f.flat(hF([[x, y], [x + 0.07, y - 0.005], [x - 0.04, y + 0.15 + (i % 2) * 0.04]]), '#d8d4c2'); } // upper teeth hooked back
-  // (Cole, 2026-12-09: no backdrop in an open mouth; the room shows between the jaws)
-  f.bone('jaw');
-  const jF = pts => hF(pts).map(q => add(hinge, rot(sub(q, hinge), 0.42)));
-  f.part(jF([[-0.18, 0.22], [0.3, 0.26], [0.9, 0.24], [1.36, 0.22], [1.44, 0.3], [1.36, 0.4], [0.9, 0.46], [0.4, 0.5], [0.0, 0.48], [-0.2, 0.36]]), BL({ fill: mix(belly, skin, 0.35), maxShade: 18 }));
-  f.part(jF([[-0.18, 0.22], [0.3, 0.26], [0.9, 0.24], [1.36, 0.22], [1.4, 0.27], [0.9, 0.31], [0.3, 0.33], [-0.16, 0.3]]), SK({ inkW: 1, cast: false }));
-  for (let i = 0; i < 8; i++) { const x = 0.36 + i * 0.13; f.flat(jF([[x, 0.23], [x + 0.07, 0.225], [x - 0.05, 0.08 - (i % 2) * 0.04]]), '#d8d4c2'); }
-  f.line(jF([[0.2, 0.42], [0.7, 0.44], [1.2, 0.36]]), 1, bellyS, { op: 0.6 });
-  X.drip(jF([[1.3, 0.48]])[0]); X.drip(jF([[0.9, 0.56]])[0], 0.8);
-
-  // ---- near hind leg: the thigh folded tight up against the ribs, a bony knee, the heel lifted to spring
-  limb3('leg_hn_1', 'leg_hn_2', HN, KN, AN, [40, 22, 15], { bq: [[0, 1, 0.5, 0.07], [1, 0, 0.5, 0.07]], bp: [[0, 0.3, 0.2, 0.18], [1, 0.28, 0.34, 0.15]] }, SKN(), () => {
-    f.flat([lp(KN, AN, 0.1, -10), lp(KN, AN, 0.6, -6), lp(KN, AN, 0.9, -5), lp(KN, AN, 0.5, -2)], skinL, { op: 0.35 }); // the shin edge catching light
-    f.part(ell(add(KN, [3, -4]), 9, 7, 0.5, 10), SK({ inkW: 1, cast: false, fill: mix(skin, skinL, 0.25) })); // kneecap
-    f.line([lp(HN, KN, 0.25, 12), lp(HN, KN, 0.6, 14), lp(HN, KN, 0.92, 9)], 1.2, INK, { op: 0.5 }); // hamstring
-    f.stroke([lp(HN, KN, 0.2, -14), lp(HN, KN, 0.6, -13), lp(HN, KN, 0.9, -10)], 2.4, sheen, { op: 0.45 });
-    f.line([lp(KN, AN, 0.7, 6), lp(KN, AN, 0.95, 4)], 1, INK, { op: 0.5 }); // Achilles
-    f.part(ragLimb(f, lerp(HN, KN, -0.05), lerp(HN, KN, 0.26), 46, 42, { depth: 6, teeth: 5 }), { fill: cloth, tex: 'weave121', texOp: 0.5, shadow: '#2a281e' }); // breeches leg, torn
-  });
-  f.bone('leg_hn_3'); grip(AN, 42, SKN(), { foot: true });
-  // ---- near front leg: the elbow cocked back to a bony point, the forearm driving down to the dug-in hand
-  limb3('leg_fn_1', 'leg_fn_2', SN, EN, WN, [28, 17, 12], { bp: [[0, 1, 0.6, 0.06], [1, 0, 0.6, 0.06]], bq: [[0, 0.3, 0.2, 0.15], [1, 0.22, 0.3, 0.14]] }, SKN(), () => {
-    f.flat(ell(add(EN, [-5, 2]), 4, 3, 0.4, 8), skinL, { op: 0.5 }); // the point of the elbow, wet
-    f.line([lp(EN, WN, 0.3, -4), lp(EN, WN, 0.85, -3)], 1, INK, { op: 0.45 }); // tendon down the forearm
-    f.stroke([lp(SN, EN, 0.2, -10), lp(SN, EN, 0.7, -8)], 2, sheen, { op: 0.45 });
-    X.barnacles([[...lp(SN, EN, 0.4, 6), 3.5], [...lp(SN, EN, 0.55, 7), 3]]);
-  });
-  f.bone('leg_fn_3'); grip(WN, 36, SKN());
-  return f;
-}
+// ------------------------------------------------------------------ EEL-KIN BITER: worlds/eel_kin.js (redrawn 2026-12-22)
 
 // ------------------------------------------------------------------ DROWNED BELL-RINGER (Human 1.0)
 // A drowned sexton bent double under a great coil of bell rope worn across his back, knees bent, still hauling the
@@ -1173,7 +1033,7 @@ function drownedChoirboy() {
 module.exports = {
   heroes: [
     { key: 'brine_siren', name: 'Brine Siren', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: brineSiren },
-    { key: 'eel_kin_biter', name: 'Eel-kin Biter', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: eelKinBiter },
+    { key: 'eel_kin_biter', name: 'Eel-kin Biter', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: require('./eel_kin').eelKin },
     { key: 'drowned_bell_ringer', name: 'Drowned Bell-Ringer', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: drownedBellRinger },
     { key: 'lamprey_swarm', name: 'Lamprey Swarm', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: lampreySwarm },
     { key: 'bloated_corpse', name: 'Bloated Corpse', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: bloatedCorpse },
