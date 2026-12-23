@@ -9,6 +9,6 @@ module.exports = () => {
   const a = [778, 346], b = [682, 302], g = [462, 346], q = [688, 306];
   const R = U.fit(C, 'duelist', { torso: 24, head: -14, cape: 34, sash: 22 }, { at: [292, 362], scale: 1.0, hide: ['rapier'] }, { n: g, f: [120, 262], feet: { n: [432, 566], f: [120, 570] }, aimF: 100 }); U.feetShadow(C, [440, 128], 594);
   F6.him(C, R, { dx: 5, dy: 5, rim: lit }); F6.rapierIn(C, R, g, U.ang(g, q), Math.hypot(q[0] - g[0], q[1] - g[1]) + 8, { k: 1.25, kh: 1.05 });
-  F3.bloodPool(C, [740, 576], 0.86); for (const [p, l, w, s] of [[[764, 338], 66, 5, 3], [[742, 330], 236, 7.5, 5], [[720, 320], 112, 5.4, 7], [[702, 311], 44, 4.4, 9]]) F6.fall(C, p, l, w, s); F6.veinCut(C, a, b, 10);
+  F3.bloodPool(C, [740, 576], 0.86); F6.veinCut(C, a, b, 9, { runs: [[0.14, 66, 5], [0.36, 226, 7.4], [0.6, 104, 5.4], [0.82, 42, 4]], free: true, seed: 6, peak: 0.34 });
   return C.svg();
 };

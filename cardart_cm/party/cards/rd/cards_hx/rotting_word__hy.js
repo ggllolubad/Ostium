@@ -7,7 +7,7 @@ module.exports = () => {
   for (const [x, y, a] of [[330, 60, 0], [410, 30, 10], [480, 92, -8], [600, 40, 5], [668, 98, 12], [748, 46, -10], [806, 84, 6], [540, 20, 0]]) B2.apple(C, [x, y], 19, a, { col: '#b83424' });
   J.rotBough(C, [560, 546]);
   H.shade(C, 930, 592, 130); const M = Y.foe(C, [[940, 592], [944, 500], [946, 410], [958, 326], [968, 280]], 0.94, -1, { L: [500, 40], lit, eyes: 'wide', seed: 5, rimW: 4, head: -14 });
-  M.arm([916, 372], [872, 462], [832, 424], 'open', true); J.mouldFall(C, M, [926, 384], 66); M.arm([1000, 366], [1060, 420], [1060, 340], 'open');
+  J.up(C, M, [916, 372], [872, 462], [832, 424], true); J.mouldFall(C, M, [926, 384], 66); J.up(C, M, [1000, 366], [1060, 420], [1060, 340]);
   const s = 0.94, o = { at: [150, 426], scale: s, hide: ['pin', 'poppet', 'hand_n'] }; let R = U.fit(C, 'hexweaver', { torso: 12, head: -10, skirt: 20 }, o, { n: [270, 340], f: [230, 420] }), m = J.headAt(R, 2, s, false, 70, -4), w = [m[0] - 26, m[1] + 74];
   R = U.fit(C, 'hexweaver', { torso: 12, head: -10, skirt: 20 }, o, { n: w, f: [272, 412], feet: { n: [206, 592], f: [104, 586] } }); H.shade(C, 150, 598, 130); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit });
   J.palmUp(C, w, -14, 0.4); J.wristRag2(C, [w[0] - 4, w[1] + 1], -4, 16);

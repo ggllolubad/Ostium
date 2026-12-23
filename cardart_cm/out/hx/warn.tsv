@@ -31,3 +31,8 @@ graveyard_dirt	tilt 0 outside attack 2..8, clamped
 graveyard_dirt	anatomy: ankle_n turned 62 degrees from rest (allowed -50..50)
 graveyard_dirt	anatomy: ankle_f turned -56 degrees from rest (allowed -50..50)
 rotting_word	tilt 0 outside attack 2..8, clamped
+graveyard_dirt	tilt 0 outside attack 2..8, clamped
+graveyard_dirt	anatomy: ankle_n turned 62 degrees from rest (allowed -50..50)
+graveyard_dirt	anatomy: ankle_f turned -56 degrees from rest (allowed -50..50)
+rotting_word	tilt 0 outside attack 2..8, clamped
+silver_tongue	head 160,16,296,160 not wholly in the window

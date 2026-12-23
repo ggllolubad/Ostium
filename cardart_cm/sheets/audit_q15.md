@@ -1,4 +1,4 @@
-# Audit q15 (20 live cards)
+# Audit q15 (20 live cards): CLEAN 0, FIX 20, SERIOUS 0, RESTAGE 0
 Left/right = as seen on the card. Shared faults named in short:
 "plank" = the Elementalist's near upper arm is a flat board with a pointed or square free top laid over the mantle. Tuck its top under the mantle, or round it into a shoulder. "plank only" = clean once that part is cured.
 "round stub" = a foe's forearm closes in a round outlined end with the hand stuck on behind it. "grip" = the known rapier fault.

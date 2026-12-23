@@ -1,7 +1,7 @@
 'use strict';
 // Reprisal (helper C, 2026-12-22). A burial crypt under water to the shin, seen from low down. Down on one knee, he holds his door over himself on his far arm while an axe, a cleaver and a sword come down on it -> he is already rising, and the mace comes up from the water under another foe's chin guard -> the guard is driven up into the helm, its head snaps back.
 // Anchor: the mace head under the chin guard. Layers: crypt, water -> arms from above -> door -> foe -> him, mace -> water.
-const K = require('../r2kit'), W = require('../parts_bw'), Y = require('../parts_x2'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), { strapGrip } = require('../parts_grip'), Q4 = require('../parts_fix4'), PV = require('../parts_pv'), X = require('../parts_x1'), HX = require('../parts_hx'), Z = require('../parts_bw7'), { hy } = K;
+const K = require('../r2kit'), W = require('../parts_bw'), Y = require('../parts_x2'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), { strapGrip } = require('../parts_grip'), Q4 = require('../parts_fix4'), F7 = require('../parts_fix7'), PV = require('../parts_pv'), X = require('../parts_x1'), HX = require('../parts_hx'), Z = require('../parts_bw7'), { hy } = K;
 module.exports = () => {
   const C = hy.card('bw_answer_the_blow', { land: [396, 236] }), L = [372, 90], lit = '#e8ffdc';
   Z.floodCrypt(C, { L });
@@ -17,12 +17,12 @@ module.exports = () => {
   { Z.clip(C, Z.PL([P(-0.02, 0.3), P(1, 0.3), P(1, 0.445), P(-0.02, 0.445)]), () => Q4.grainRun(C, P(0.24, 0.38), P(0.23, 0.7), 13, { seed: 8 })); Z.clip(C, Z.PL([P(-0.02, 0.555), P(1, 0.555), P(1, 1), P(-0.02, 1)]), () => Q4.grainRun(C, P(0.23, 0.4), P(0.25, 0.74), 15, { seed: 4 })); W.chips(C, [636, 128], -140, 5, { spread: 60, R: 50, seed: 8, big: 0.9 }); }
   { const g = [1044, 188]; W.sword(C, g, [924, 208], { w: 11 }); PV.gripFist(C, g, [-0.98, 0.19], 0.62, { col: '#0c0807', rim: lit }); }
   for (const [t, d, n] of [[0.95, -20, 5]]) { const p = P(0, t); W.chips(C, [p[0] + 4, p[1] - 26], d, n, { spread: 60, R: 34, seed: n, big: 0.8 }); }
-  { const k = 0.8, M = Y.foe(C, [[322, 640], [334, 520], [334, 410], [322, 330], [316, 298]], k, 1, { L, lit, seed: 8, eyes: 'none', head: 4, shadow: false }); M.sword([278, 348], [186, 340], [132, 266], -106, 170, 9); M.arm([352, 358], [414, 432], [384, 512], 'fist'); Z.spaulder(C, [292, 344], 0.9, 1, -8, { lit }); }
+  { const k = 0.8, M = Y.foe(C, [[322, 640], [334, 520], [334, 410], [322, 330], [316, 298]], k, 1, { L, lit, seed: 8, eyes: 'none', head: 4, shadow: false }); M.sword([278, 348], [186, 340], [132, 266], -106, 170, 9); M.arm([352, 358], [414, 432], [384, 512], 'fist'); }
   const R = W.him(C, { torso: 16, head: -12 }, { at: [724, 468], scale: 0.88, mirror: true, feet: { n: [602, 570], f: [888, 578] } }, { n: { to: [486, 424], len: 1.45, bend: 1, mace: true, grip: -120, maxBend: 110 }, f: { to: [800, 206], len: 1.4, bend: -1, grip: 20, maxBend: 90 } }); Z.wake(C, [[1040, 536, 60]]);
   R.draw({ near: false }); Q4.unlit(() => R.top('n', ['upper', 'fore'])); Z.wake(C, [[604, 588, 60], [872, 594, 80], [304, 590, 90]], { seed: 7 });
   strapGrip(C, [800, 214], 20, 0.95); Q4.unlit(() => R.top('f', ['hand']));
-  // its helm, its face to us, thrown back; the chin guard under it buckled up off its rivets by the mace
-  { const c = [308, 180]; Z.helm(C, c, 0.62, -22, 1, { lit }); const Q = (x, y) => { const a = -20 * Z.D2; return [340 + x * Math.cos(a) - y * Math.sin(a), 262 + x * Math.sin(a) + y * Math.cos(a)]; }; Z.body(C, K.smooth([[-84, -22], [-40, -4], [10, 0], [46, -16], [58, -34], [64, -4], [44, 30], [6, 44], [-44, 36], [-82, 10]].map(e => Q(...e)), true, 0.6), { col: '#a4aeb4', dark: '#14171a', lite: '#ffffff', w: 6, r: 10, sh: [-3, 8] }); Z.line(C, [Q(-70, 2), Q(-30, 18), Q(8, 20), Q(48, 0)], 3, '#1a1d20', 0.8); for (const [x, y] of [[-66, -8], [48, -14]]) PV.rivet(C, Q(x, y), 6, '#dfe6e8'); }
+  // its snouted bascinet, thrown back, the jaw stove in where the flange lands
+  { const J = [368, 222]; Z.bend(C, () => F7.bascinet(C, [312, 214], 0.72, -24, 1, { lit }), (x, y) => { const d = Math.hypot(x - J[0], y - J[1]), e = Math.exp(-d * d / 700); return [x - 13 * e, y - 11 * e]; }); }
   Z.spit(C, [420, 200], -60, 40); PV.halo(C, [388, 236], 90, 0.5, '#fff0c0'); { const m = R.maceHead_n, w = R.wr_n, l = Math.hypot(m[0] - w[0], m[1] - w[1]), v = [(m[0] - w[0]) / l, (m[1] - w[1]) / l]; Q4.darkHaft(C, [w[0] - v[0] * 32, w[1] - v[1] * 32], [m[0] - v[0] * 50, m[1] - v[1] * 50], 11); } Z.maceOn(C, R, 1.12); Q4.unlit(() => R.top('n', ['hand']));
   return C.svg();
 };

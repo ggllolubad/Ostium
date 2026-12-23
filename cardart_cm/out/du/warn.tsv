@@ -364,3 +364,9 @@ du_quick_hands	tilt 0 outside attack 2..8, clamped
 du_weigh_the_wound	tilt 0 outside attack 2..8, clamped
 du_quick_hands	tilt 0 outside attack 2..8, clamped
 du_hanging_day	tilt 0 outside attack 2..8, clamped
+du_square_tip	anatomy: ankle_f turned -55 degrees from rest (allowed -50..50)
+du_mercy_stroke	anatomy: ankle_n turned -62 degrees from rest (allowed -50..50)
+du_mercy_stroke	anatomy: ankle_f turned -67 degrees from rest (allowed -50..50)
+du_mercy_stroke	anatomy: ankle_n turned -62 degrees from rest (allowed -50..50)
+du_mercy_stroke	anatomy: ankle_f turned -67 degrees from rest (allowed -50..50)
+du_square_tip	anatomy: ankle_f turned -55 degrees from rest (allowed -50..50)

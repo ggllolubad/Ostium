@@ -344,3 +344,6 @@ Object.assign(module.exports, { openHand });
 // wristRag2: wristRag at a figure's own size (h half the wrist, 14 to 24): one band of rag, two turns, over the seam of a drawn hand and the rig's forearm
 function wristRag2(C, c, a, h) { const u = [Math.cos(a * D2), Math.sin(a * D2)], n = [-u[1], u[0]], Q = (x, y) => [c[0] + (u[0] * x + n[0] * y) * h, c[1] + (u[1] * x + n[1] * y) * h]; for (const [x, w, k] of [[-0.55, 0.36, 0.14], [0.02, 0.34, -0.1]]) { body(C, S([Q(x - w - k, -1.06), Q(x - w, 0), Q(x - w + k, 1.06), Q(x + w + k, 1.06), Q(x + w, 0), Q(x + w - k, -1.06)], 0.6), { col: '#a09474', dark: '#2a1d12', lite: '#f0e4c0', w: 3.4, r: h * 0.22, sh: [0, -h * 0.3] }); line(C, [Q(x - k * 0.6, -0.8), Q(x, 0), Q(x + k * 0.6, 0.8)], 1.4, '#4a3c28', 0.5); } }
 Object.assign(module.exports, { wristRag2 });
+// up: parts_fix3.handUp with the wrist drawn back along the forearm, so the whole hand (palm, four fingers, thumb clear of the cuff) ends where M.arm's would have ended. Use for every raised or bent arm with an open hand
+function up(C, M, sh, el, wr, flip = false, back = 24) { const k = M.k || 0.9, l = Math.hypot(wr[0] - el[0], wr[1] - el[1]) || 1, b = Math.min(back * k, l * 0.4); require('./parts_fix3').handUp(C, M, sh, el, [wr[0] - (wr[0] - el[0]) / l * b, wr[1] - (wr[1] - el[1]) / l * b], { k, flip }); }
+Object.assign(module.exports, { up });

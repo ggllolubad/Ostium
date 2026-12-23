@@ -4,12 +4,14 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), H = require('../parts_hx3'), Z = require('../parts_hx6'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('scar_tally', { land: [640, 300] }), lit = '#fff6d4', B = Z.abbeyField(C, { gx: [70, 560] });
-  Z.shade(C, 290, 578, 130, 13); const M = Y.foe(C, [[300, 576], [294, 474], [282, 380], [262, 300], [262, 242]], 0.84, 1, { L: [500, 40], lit, eyes: 'wide', head: -14, seed: 5, rimW: 4, alw: 3.6 });
-  M.cleaver([232, 312], [172, 372], [150, 440], 112, -1, 1.0);
-  U.rent(C, [[238, 372], [276, 352], [330, 336]], 17, [[0.3, 70, 5], [0.55, 104, 6], [0.78, 56, 4.4]], { seed: 5, lit: '#f0c8a0' }); M.arm([302, 312], [382, 340], [404, 266], 'open', true);
-  U.drops(C, [334, 330], [430, 300], 9, { seed: 6, r0: 5.5, spread: 34, sag: 30 });
-  const y = 318, P = Z.notchPost(C, 590, 142, 590, 60, { skip: y }); Z.notch(C, [651, y], 96, 11, { fresh: true, a: -8 });
-  const o = { at: [886, 370], scale: 1.1, mirror: true, hide: ['pin', 'poppet'] }, g = [744, 296], gf = [664, 132], R = U.fit(C, 'hexweaver', { torso: 8, head: 0, skirt: 22 }, o, { n: g, f: gf, feet: { n: [830, 562], f: [960, 568] } }); Z.shade(C, 820, 580, 80, 12); Z.shade(C, 950, 584, 80, 12); K.lit(C, () => R.draw(), { dx: -7, dy: 4, rim: lit });
-  Z.boneKnife(C, g, [630, 320], { up: 1 }); R.top(['hand_n']); R.top(['hand_f']);
+  Y.wicket(C, [492, 268, 566], [398, 316, 452], { n: 4, lit: '#fff0c8' });
+  Z.shade(C, 266, 578, 130, 13); const M = Y.foe(C, [[276, 576], [270, 474], [258, 380], [238, 300], [238, 242]], 0.84, 1, { L: [500, 40], lit, eyes: 'wide', head: -14, seed: 5, rimW: 4, alw: 3.6 });
+  M.cleaver([208, 312], [148, 372], [126, 440], 112, -1, 1.0);
+  U.rent(C, [[204, 362], [250, 346], [298, 338]], 16, [[0.3, 64, 4.4], [0.55, 100, 5.4], [0.78, 50, 3.8]], { seed: 5, lit: '#f0c8a0' }); M.arm([282, 304], [358, 332], [380, 258], 'open', true);
+  U.drops(C, [312, 328], [408, 306], 9, { seed: 6, r0: 5, spread: 34, sag: 30 });
+  const y = 322, o = { at: [874, 366], scale: 1.1, mirror: true, hide: ['pin', 'poppet'] }, g = [724, 266], gf = [606, 168], R = U.fit(C, 'hexweaver', { torso: 8, head: 0, skirt: 29 }, o, { n: g, f: gf, feet: { n: [818, 558], f: [948, 564] } }); Z.shade(C, 808, 576, 80, 12); Z.shade(C, 938, 580, 80, 12); K.lit(C, () => R.draw(), { dx: -7, dy: 4, rim: lit });
+  const P = Z.notchPost(C, 570, 146, 590, 50, { skip: y }); Z.overTop(C, [592, 148], 96, 0.82, -1);
+  Z.notch(C, [621, y], 84, 15, { fresh: true, a: -2, seed: 5 }); Z.boneKnife(C, g, [576, 325], { up: 1 }); C.raw(`<path d="M622,${y + 6}L592,${y + 9}L570,${y + 5}L548,${y + 2}L566,${y + 11}L590,${y + 16}L622,${y + 19}Z" fill="#fff0bc"/><path d="M622,${y + 6}L592,${y + 9}L570,${y + 5}" stroke="${INK}" stroke-width="2.4" fill="none"/>`); R.top(['hand_n']);
+  for (const [a, b, z, t] of [[640, 352, 13, 30], [662, 372, 9, -20], [648, 392, 11, 70], [676, 344, 7, 10]]) { const Q = Z.frame([a, b], t, z); Z.body(C, Z.PL([Q(-1.3, -0.2), Q(0, -0.6), Q(1.4, -0.1), Q(0.5, 0.5), Q(-0.8, 0.4)]), { col: '#f0cc84', dark: '#6a4420', lite: '#fffbe0', w: 3, r: 3 }); }
   return C.svg();
 };

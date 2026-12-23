@@ -1,46 +1,20 @@
 'use strict';
-// Silver Tongue. Chain: the Hexweaver plants her long silver spoon upright like a crozier, its violet glass bowl raised
-// over the foes' line -> what the three foes have (their guard and their strength) comes off them as streams of silver
-// light -> the streams pour into the glass in the bowl, which fills and glows; each foe is left hexed, a cord at its
-// neck ("Everything you have looks better in my glass").
-// Anchor: her measured near fist (X.reach to a point in front of her shoulder). The spoon's handle is laid through that
-// fist (foot on the floor line, leaning a little toward the foes), so the grip is exact. Each stream runs from a foe's
-// measured chest to the measured centre of the spoon's glass.
-// Layers: foes -> their Hex cords -> hero -> spoon (handle, bowl, glass) -> near fist redrawn over the handle -> the three
-// streams (their ends clipped to the glass's rim so they go INTO it) -> the glow in the glass.
-const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_hx'), { hy, f } = K;
+// Silver Tongue (silver_tongue; hx-L 2026-12-22). The wet steps of a guildhall at nightfall. She speaks from the top step, and the words leave her lips as one thin ribbon of quicksilver -> it winds round one foe's shield, the next one's sword and the last one's shield (never round a foe) and draws them out of their hands into the air -> three empty-handed foes snatch after them.
+// Anchor: the ribbon. Layers: hall, steps -> foes -> ribbon's far turns -> shields, sword -> near turns -> her -> beads.
+const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../parts_bw'), U = require('../parts_du2'), Y = require('../parts_x2'), Z = require('../parts_hx6'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('silver_tongue', { land: [640, 200] }); P.inkDefs(C);
-  // the three foes in a row at the right, leaning toward the glass as it draws on them
-  const F1 = hy.foe(C, 'pulled', { at: [690, 612], h: 390 }), F2 = hy.foe(C, 'pulled', { at: [845, 612], h: 430 }), F3 = hy.foe(C, 'recoil', { at: [985, 612], h: 385 });
-  const foes = [F1, F2, F3];
-  for (const F of foes) X.hexCord(C, F, { w: 6 });
-  // her: upright at the left, chin up toward the bowl
-  const sc = 1.12, o = { at: [262, 432], scale: sc, rot: 0, hide: ['poppet', 'pin'] };
-  const base = { torso: -6, head: -10, thigh_n: -6, shin_n: 4, thigh_f: 10, shin_f: -2 };
-  const R0 = X.probe(base, o), shN = R0.J('upperarm_n'), shF = R0.J('upperarm_f');
-  const near = X.reach(base, o, 'n', [shN[0] + 150, shN[1] + 28], { sh: [-120, 60], el: [-90, 90], step: 4 });
-  const far = X.reach(near.pose, o, 'f', [shF[0] + 8, shF[1] + 230], { sh: [-60, 120], el: [-60, 90], step: 4 }), pose = far.pose;
-  const R = X.probe(pose, o), fn = X.fist(R, 'n');
-  X.draw(C, pose, o);
-  // the spoon through the fist: foot on the floor, leaning toward the foes
-  const lean = 7 * Math.PI / 180, foot = [fn[0] - Math.tan(lean) * (598 - fn[1]), 598], L = 560, top = [foot[0] + Math.sin(lean) * L, foot[1] - Math.cos(lean) * L];
-  P.ground(C, foot[0], 60, 600, 0.5);
-  let S; X.lit(C, () => { S = X.spoon(C, foot, top, { w: 20, bw: 0.3, bl: 0.3, sq: 0.8 }); });
-  X.draw(C, pose, o, { only: ['hand_n'] });
-  // the streams: off each foe's chest, rising and arcing into the glass
-  const g = S.gc;
-  const cols = [['#cfd8e8', '#ffffff', '#6a7890'], ['#e0e6f2', '#ffffff', '#7a88a0'], ['#cfd8e8', '#ffffff', '#6a7890']];
-  // they gather into one river a little out from the bowl, which then pours into the glass
-  const meet = [g[0] + 150, g[1] - 6];
-  foes.forEach((F, i) => { const c = [F.chest[0] + F.facing * -28, F.chest[1] + 10], up = [c[0] - 30 + i * 6, c[1] - 70 - i * 10];
-    const mid = [(up[0] + meet[0]) / 2 + 10, Math.min(up[1], meet[1]) - 30 + i * 18];
-    X.motes(C, X.curve([c, up, mid, meet]), 18, 14, { col: cols[i][0], hot: cols[i][1], deep: cols[i][2], n: 90, ops: [0.22, 0.4, 0.7, 0.9] }); });
-  X.motes(C, X.curve([meet, [(meet[0] + g[0]) / 2, meet[1] - 14], g]), 34, 20, { col: '#e4eaf4', hot: '#ffffff', deep: '#8a94a8', n: 80, ops: [0.25, 0.45, 0.75, 0.95] });
-  // the glass fills: a swirl of light inside the bowl
-  if (!C._hxsoft) { C._hxsoft = 1; C.def(`<filter id="hxsoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter>`); }
-  C.raw(`<g clip-path="url(#${S.gid})" style="mix-blend-mode:screen"><circle cx="${f(g[0])}" cy="${f(g[1])}" r="${f(S.BW * 0.7)}" fill="#e8d8ff" opacity="0.55" filter="url(#hxsoft)"/></g>`);
-  X.glint(C, [g[0] - S.BW * 0.35, g[1] - S.BL * 0.2], 34, -30);
-  if (process.env.HXDBG) console.warn('  HY silver_tongue: near ' + near.d.toFixed(1) + ' far ' + far.d.toFixed(1) + ' fist ' + fn.map(Math.round) + ' glass ' + g.map(Math.round));
+  const C = hy.card('silver_tongue', { land: [560, 260] }), lit = '#ffd8a4', o = { L: [500, 60], lit, eyes: 'wide', rimW: 3.8, alw: 3.4 }; Z.guildSteps(C);
+  const foe = (x, y, k, seed, head, fn) => { Z.shade(C, x, y + 2, 130 * k, 12); fn(Y.foe(C, [[x + 6, y], [x + 4, y - 122 * k], [x, y - 240 * k], [x - 12, y - 340 * k], [x - 40, y - 408 * k]], k, -1, { ...o, seed, head })); };
+  foe(806, 520, 0.66, 9, 0, M => { M.arm([786, 306], [742, 338], [742, 270], 'open', true); M.arm([826, 306], [872, 372], [884, 432], 'open'); });
+  foe(604, 568, 0.72, 5, 6, M => { M.arm([578, 336], [532, 378], [500, 330], 'open', true); M.arm([628, 338], [676, 410], [690, 474], 'open'); });
+  foe(1016, 574, 0.74, 7, 4, M => { M.arm([990, 336], [938, 376], [926, 306], 'open', true); M.arm([1042, 336], [1092, 400], [1084, 330], 'open'); });
+  const g = { at: [168, 292], scale: 1.0, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 4, head: -10 }, g, { n: [214, 268], f: [312, 252], feet: { n: [110, 466], f: [226, 470] } }); Z.shade(C, 110, 482, 70, 9); Z.shade(C, 232, 486, 70, 9);
+  const mo = [272, 142], c1 = Z.coil([446, 236], 84, 78, 70, 2, 0.22, { t0: 180 }), c2 = Z.coil([668, 142], 34, 14, 130, 3, 0.4, { t0: 180 }), c3 = Z.coil([872, 214], 78, 80, 70, 2, 0.22, { t0: 180 });
+  const w = 9.5, q = l => Z.quicksilver(C, l, [w * 0.9, w, w, w * 0.9]);
+  for (const c of [c1, c2, c3]) c.back.forEach(q);
+  PV.roundShield(C, [446, 236], 66, 76, -10, { seed: 4 }); PV.roundShield(C, [872, 214], 60, 72, 8, { seed: 9, wood: '#6a3a30' }); W.sword(C, [742, 160], [574, 118], { w: 11 });
+  for (const c of [c1, c2, c3]) c.front.forEach(q);
+  console.log(c1.from, c1.to, c2.from, c2.to, c3.from, c3.to);
+  K.lit(C, () => R.draw(), { dx: -7, dy: 4, rim: lit });
   return C.svg();
 };

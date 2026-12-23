@@ -1,4 +1,4 @@
-# Audit q16 (20 live cards)
+# Audit q16 (20 live cards): CLEAN 0, FIX 19, SERIOUS 1, RESTAGE 0
 "plank", "plank only", "round stub" as in audit_q15.md. Left/right = as seen on the card.
 
 1. **Stored Breath** - FIX (plank)
@@ -53,3 +53,12 @@
 ## Imagery (separate from the class)
 - 3 Polychrome (mild): the round window is a wheel with six panes and star-like arms (FAULTS 12 lists the spoked sun wheel). A window with many small petals, or plain lancets, avoids it.
 - 11 Glass Globe (mild): a crane in the mist at the right has the shape of an empty gallows. Allowed; a mast instead would be cleaner.
+
+## Repeats across q15, q16, q18, curable once in shared parts
+- Elementalist's near upper arm as a plank with a free top: q15-3, 6, 12, 13, 14, 15, 16, 17, 20; q16-1, 2, 5 to 11, 13, 15 to 20.
+- Hexweaver's green upper arm as a board: q18-2 to 6, 8 to 12, 14 to 16, 18, 20; also q16-2.
+- Hexweaver's front thigh as a loose stump: q18-5, 15, 18, 20.
+- Hexweaver's far forearm with a free cut end: q18-4, 12, 20.
+- Foe's round stub: q15-1, 3, 9, 20; q16-3, 6, 9, 13, 15; q18-1, 3, 4, 6, 7, 14, 18, 19.
+- See-through foe or limb: q15-6, 8, 9, 20; q16-10, 12; q18-2, 3, 10, 16.
+- Bird-shaped jet of fire: q15-5 (also q9-7).

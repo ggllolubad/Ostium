@@ -2,7 +2,7 @@
 // Deathless (repair 2026-12-22). A burial vault: they nailed the bulwark into his coffin and stood its lid -> he has burst it off from inside; it leans against the wall at the right, its nails bent, a cross still nailed to it
 // -> he sits up out of the open box, one gauntlet clamped over the near rim, the other on the far one, to haul himself out: he will not stay dead. Anchor: the near gauntlet on the rim.
 // Layers: vault -> lid -> far wall, dark inside -> far arm -> him from the hips up -> near walls, which hide his legs -> near arm over the rim, fingers.
-const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), PV = require('../parts_pv'), W = require('../parts_bw'), G2 = require('../parts_grip'), Q4 = require('../parts_fix4'), { hy, f, poly } = K;
+const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), PV = require('../parts_pv'), W = require('../parts_bw'), G2 = require('../parts_grip'), Q4 = require('../parts_fix4'), F7 = require('../parts_fix7'), { hy, f, poly } = K;
 module.exports = () => {
   const C = hy.card('bw_deathless', { land: [470, 300] }); P.inkDefs(C); PV.stoneRoom(C, { floorY: 452, L: [420, 250], R: 760, warm: '#7c8672', cold: '#0b1010', floorWarm: '#6c7462', floorCold: '#0a0e0e', bw: 112, bh: 54, seed: 9, joint: '#070a09' });
   PV.halo(C, [420, 250], 300, 0.5, '#e8f4d4');
@@ -11,7 +11,7 @@ module.exports = () => {
   const Q = (u, v, d = 0) => [x0 + u * L + v * WW * kx, y0 - v * WW * ky + d];
   const A = Q(0, 0.27), B = Q(0.24, 0), Cn = Q(1, 0.3), Dn = Q(1, 0.7), E = Q(0.24, 1), Fh = Q(0, 0.73), dn = p => [p[0], p[1] + hw];
   const D = S.D, WOOD = '#8f6947', WOOD_D = '#6a4c30';
-  Q4.coffinLid(C, [1000, 482], 420, 172, 5);
+  F7.coffinLid(C, [972, 500], 610, 206, 5);
   C.raw(`<path d="${D([dn(A), dn(B), dn(Cn), [Dn[0] + 50, Dn[1] + hw], [E[0], E[1] + hw]], true)}" fill="#000" opacity="0.75" filter="url(#soft)" transform="translate(8,8)"/>`);
   // the far wall's inner face and the dark inside
   C.cel(D([A, B, Cn, Dn, E, Fh], true), '#22150d', { w: 5, tone: 0, hatch: 0 });

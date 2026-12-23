@@ -4,7 +4,7 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), E6 = require('../parts_el6'), Y = require('../parts_x2'), H = require('../parts_hx3'), J = require('../parts_hx4'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('graveyard_dirt', { land: [800, 250] }), lit = '#f4f8e8'; J.newGrave(C);
-  H.shade(C, 930, 600, 150); const M = Y.foe(C, [[886, 640], [890, 540], [902, 430], [918, 328], [934, 280]], 1.1, -1, { L: [560, 60], lit, eyes: 'wide', seed: 5, rimW: 4, head: -12 }); M.arm([966, 378], [1036, 440], [1046, 352], 'open'); M.arm([868, 392], [792, 470], [750, 420], 'open', true);
+  H.shade(C, 930, 600, 150); const M = Y.foe(C, [[886, 640], [890, 540], [902, 430], [918, 328], [934, 280]], 1.1, -1, { L: [560, 60], lit, eyes: 'wide', seed: 5, rimW: 4, head: -12 }); J.up(C, M, [966, 378], [1036, 440], [1046, 352]); J.up(C, M, [868, 392], [792, 470], [750, 420], true);
   const s = 1.24, o = { at: [180, 474], scale: s, hide: ['pin', 'poppet', 'hand_n'] }, w = [470, 304], R = U.fit(C, 'hexweaver', { torso: 18, head: -20, skirt: 24 }, o, { n: w, f: [44, 330], feet: { n: [330, 660], f: [60, 660] } }); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit });
   const b = [858, 276]; J.dirtBurst(C, [w[0] + 74, w[1] - 14], b, 118, { seed: 12 }); M.eyesAt.forEach(() => 0);
   { const a = J.openHand(C, R, w, 0.52); J.wristRag2(C, w, a, 19.5); }

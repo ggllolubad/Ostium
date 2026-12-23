@@ -10,7 +10,9 @@ module.exports = () => { const C = hy.card('du_hundred_touches', { land: [330, 3
   const M1 = Y.foe(C, [[254, 590], [256, 500], [250, 392], [232, 286], [216, 212]], 0.77, 1, { L, lit, eyes: 'wide', seed: 5, head: 4, rimW: 4, glow: 0.12, shadow: false, w: [118, 98, 90, 82, 42] });
   D9.robeSlit(C, [288, 446], [276, 588], [332, 578], () => BM.foeLeg(C, { ...F0, rim: '#2a2018' }, [280, 420], [306, 506], [312, 568], 4, 0.78));
   M1.arm([212, 290], [142, 296], [104, 210], null); W.sword(C, [104, 210], [58, 62], { w: 10 }); M1.grip([104, 210], -107);
-  T.clothTear(C, [204, 372], 40, 74, 38, 3); T.clothTear(C, [236, 470], 36, 98, 30, 4); T.clothTear(C, [206, 440], 34, 84, 28, 5); T3.thinRun(C, [[270, 392], [274, 424], [271, 462]], 6, 5); T3.thinRun(C, [[257, 392], [260, 418], [258, 441]], 4.4, 9); M1.arm([266, 296], [342, 354], [292, 374], 'open', true);
+  T.clothTear(C, [308, 410], 34, 100, 28, 4); T.clothTear(C, [196, 486], 34, 84, 26, 5); T.clothTear(C, [254, 540], 32, 96, 0, 6);
+  // the one that told: high under the ribs, a hand pressed on it, the blood running down that side
+  T3.thinRun(C, [[212, 334], [208, 372], [211, 408], [206, 446]], 6.4, 5); T3.thinRun(C, [[225, 336], [227, 362], [224, 388]], 4.6, 9); M1.arm([264, 288], [346, 344], [264, 326], 'open', true);
   const o = { at: [812, 350], scale: 0.94, mirror: true, hide: ['rapier', 'dagger'] }, g = [846, 246], e = [last[0] + 16, last[1]], a = U.ang(g, e), Lb = Math.hypot(e[0] - g[0], e[1] - g[1]); U.feetShadow(C, [700, 904], 600, 1);
   const R = U.fit(C, 'duelist', { torso: 0, head: 2, cape: 40, sash: 26 }, o, { n: g, f: [690, 184], feet: { n: [694, 572], f: [904, 574] } });
   K.lit(C, () => R.draw(), { dx: -5, dy: 5, rim: lit }); T.steel(C, g, a, Lb, { w: 10, k: 1.3 }); T.rimArm(C, R, ['upperarm_n', 'forearm_n', 'hand_n'], { col: '#fff0c8' });

@@ -12,7 +12,7 @@ module.exports = () => {
   Z.reek(C, [[500, 110], [446, 140], [440, 180], [462, 220], [456, 256]], 26, 12, { seed: 11, n: 9 }); Z.reek(C, [[330, 80], [292, 130], [300, 200], [326, 260], [300, 350]], 28, 14, { seed: 15, n: 9 }); Z.reek(C, [[170, 104], [132, 160], [150, 226], [160, 290], [130, 380]], 28, 14, { seed: 19, n: 9 });
   Z.limeFoot(C, [[440, 640], [458, 596], [520, 566], [600, 560], [690, 566], [770, 548], [830, 560], [880, 640]]);
   P.front();
-  const o1 = { at: [976, 326], scale: 1.05, mirror: true, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 18, head: 0, skirt: 22 }, o1, { n: [874, 203], f: [724, 278], feet: { n: [910, 510], f: [1036, 504] } });
+  const o1 = { at: [976, 326], scale: 1.05, mirror: true, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 18, head: 0, skirt: 29 }, o1, { n: [874, 203], f: [724, 278], feet: { n: [910, 510], f: [1036, 504] } });
   K.lit(C, () => R.draw(), { dx: -7, dy: 4, rim: lit }); Z.crownBreak(C, a, () => H.thornStaff(C, [a[0] - 4, a[1] + 32], [1030, 124], 11.5, { bend: 4, col: '#7e5a3e' })); R.top(['upperarm_n', 'forearm_n', 'hand_n']); R.top(['hand_f']);
   Z.reek(C, [[a[0] - 32, a[1] + 14], [a[0] - 36, a[1] - 30], [a[0] - 64, a[1] - 90]], 8, 22, { seed: 21, n: 6, amp: 14 });
   return C.svg();

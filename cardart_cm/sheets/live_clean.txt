@@ -6,3 +6,14 @@ du_haul_forward
 du_parry
 du_staunch
 du_no_quarter
+bw_thorn_hedge
+bm_guard_stance
+bm_hewing_stroke
+du_barbers_trade
+du_reckless_lunge
+bw_k_come_on_then
+bm_chop
+bm_beak_spike
+du_the_endless_measure
+bw_cinder_wall
+du_counter_time

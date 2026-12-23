@@ -1,5 +1,6 @@
 bw_barbed_haft
 bw_barbed_shove
+bw_barbs_left_in
 bw_bloodied_oath
 bw_bound_with_rope
 bw_brace
@@ -31,11 +32,14 @@ bw_scar_tissue
 bw_scourged_back
 bw_shatter_the_line
 bw_shatterguard
+bw_shield_rim
 bw_spiked_boss
 bw_spiteful_guard
 bw_stand_fast
 bw_still_here
+bw_still_standing
 bw_the_anvil
+bw_the_ledger_of_wounds
 bw_toll_of_the_tower
 bw_unbroken
 bw_vanguard

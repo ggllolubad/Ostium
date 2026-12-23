@@ -90,3 +90,4 @@ bw_ring_the_helm | the foe's helmet a big round sallet or barrel-less bascinet w
 bw_aegis_of_the_door | the ring stands at the hinge edge: put it at the door's FREE edge (left) out of his hand, and let him push the door with a flat open hand where he stands, or fingers truly through the ring; the companion's big blade solid to its tip, or left out
 bw_deep_winter | the two nearer foes' sword fists out BESIDE the hood with a clear pale edge (now blades grow from their heads like horns); the front foe's raised leg: robe covers it, or a real knee, shin and boot; icicles hang from the blade's edge, not in the air
 bw_deathless | the lid is too small for the coffin: same length as the coffin, leaned behind it, its top cut by the frame if need be
+bw_draw_their_eyes | (after m14, small) soft contact shadow under each of the four foes, the two front hems nearly level; the axe foe's haft solid wood above the fist (now two strips with black between)

@@ -30,3 +30,9 @@ Settled: harsher cards stay; the foes may be hurt. The witch-trial theme, cut ar
 - bw_flagellants_cord (live): he winds a barbed cord round his own gauntleted arm and it bleeds. The card is a penance card and the picture was live before; mention it with the Bulwark report.
 - du_measure_the_neck: the callipers round the dark foe's head (skull measuring) replaced by sighting along the blade; not live, so done without asking. Tell him with the Duelist report.
 - bw_hot_rivet (live, name stays): he hammers a red-hot rivet into a hooded foe. The reviewer asks if it reads as branding: no iron stamp, no bound foe. Ask or mention with the Bulwark report.
+## ASKED 2026-12-22, about 20:55: four live Hexweaver cards (imagery; wait for his yes)
+- twofold_curse (Twofold Curse): two pale dolls with pointed hoods held over a fire. Proposal: one plain sackcloth doll torn into two halves, both twitching, no hoods, no fire.
+- sour_milk (Sour Milk): a thick white stream over the foes' faces, crude at card size. Proposal: the milk has turned green and lumpy in the pail and in three foes' own cups, and they reel from the smell.
+- tithe_of_blood (Cut Palm): she draws a blade through her own palm. Proposal: old Hag's tithe: a blood-filled bowl on a stone, her empty hand turned up beside it, no cut.
+- martyrs_pin (Red Hand): her own hand runs with blood. Proposal: the hand is red with dye from a vat, prints on wall and hood stay.
+Small, done in the repairs without asking: el_sulphur_match (rope behind the foe's neck out), knell (coil of rope out).

@@ -4,7 +4,7 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), E3 = require('../parts_el3'), Y = require('../parts_x2'), B7 = require('../parts_bm7'), H = require('../parts_hx3'), J = require('../parts_hx4'), { hy, f, smooth, INK } = K, { line, body, shade, PL } = H;
 module.exports = () => {
   const C = hy.card('pin_the_poppet', { land: [520, 440] }); J.herbSill(C);
-  { const M = Y.foe(C, [[322, 358], [338, 298], [330, 246], [298, 208], [264, 188]], 0.56, -1, { L: [500, 60], lit: '#fff0c8', eyes: 'wide', seed: 4, rimW: 3.6, alw: 3.4, head: -4 }); M.arm([340, 212], [392, 214], [410, 162], 'open', true); J.stabMark(C, [338, 252]); M.arm([302, 232], [262, 292], [308, 268], 'open'); J.stabBlood(C, [334, 262]); }
+  { const M = Y.foe(C, [[322, 358], [338, 298], [330, 246], [298, 208], [264, 188]], 0.56, -1, { L: [500, 60], lit: '#fff0c8', eyes: 'wide', seed: 4, rimW: 3.6, alw: 3.4, head: -4 }); J.up(C, M, [340, 212], [392, 214], [410, 162], true); J.stabMark(C, [338, 252]); J.up(C, M, [302, 232], [262, 292], [308, 268]); J.stabBlood(C, [334, 262]); }
   J.herbSillFront(C);
   J.pinBoard(C, [[86, 566], [206, 416], [742, 416], [800, 566]], 26);
   C.g(`translate(640,490) matrix(0,-0.62,1,0,0,0)`, C2 => { B7.sewnDoll(C2, [0, 0], -90, 430, { arms: { l: 116, r: 62 }, legs: [100, 80] }); });

@@ -3,3 +3,9 @@ fl_iron	foe height 766 outside 330..560
 fl_iron	foe height 766 outside 330..560
 fl_blast	tilt 0 outside attack 2..8, clamped
 fl_blast	anatomy: ankle_n turned -90 degrees from rest (allowed -50..50)
+fl_iron	foe height 720 outside 330..560
+fl_iron	foe height 764 outside 330..560
+fl_iron	foe height 764 outside 330..560
+fl_iron	foe height 720 outside 330..560
+fl_iron	foe height 753 outside 330..560
+fl_iron	foe height 753 outside 330..560
