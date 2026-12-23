@@ -8,7 +8,7 @@ enum { LOAM = 1, BARK, ROOTM, ROSE, LEAF, BRACK, EYEB, EYEL, SKYM, CAPM, STALK, 
 #define SKY_ID 9
 #define NEARZ 2.6f
 #define MIDRECT 260, 270, 1120, 430
-#define FARZ 110.f
+#define FARZ 187.f
 #define STEP .58f
 #define SUN_DIR V(.40f, .245f, 1)
 #define SUN_TOP 9.f
@@ -58,7 +58,7 @@ static H map(v3 p) { H h = {99, 0}; int pt;
     // shelves up the trunks
     { static const float B[][6] = {{2.7f, 1.2f, 13.62f, .34f, 6, 1}, {3.35f, 4.6f, 13.62f, .28f, 4, 2}, {14.3f, 1.9f, 13.55f, .36f, 6, 3}, {15.0f, .7f, 13.62f, .30f, 3, 4}, {-9.6f, 1.1f, 11.95f, .36f, 5, 5}, {-8.3f, 4.2f, 12.42f, .26f, 4, 6}, {-2.8f, 1.6f, 18.1f, .30f, 5, 7}}; for (auto &b : B) put(h, bracket(p - V(b[0], b[1], b[2]), b[3], (int)b[4], (int)b[5]), BRACK); }
     // the wood beyond, pale trunks in the haze
-    if (p.z > 26.f) { float cl = 5.2f; int i = (int)floorf(p.x / cl), k = (int)floorf((p.z - 26) / 9.f); float d = 9; for (int a = -1; a < 2; a++) { float x = (i + a + .25f + .5f * h1(i + a, k, 3)) * cl, z = 26 + (k + .3f + .4f * h1(i + a, k, 4)) * 9.f; float az = x / z; if (fabsf(az - SAZ) < .07f || h1(i + a, k, 5) < (k == 0 ? .72f : .5f)) continue; float r = .45f + .35f * h1(i + a, k, 6); d = fminf(d, len2(p.x - x - (h1(i + a, k, 7) - .5f) * .16f * p.y, p.z - z) - r - .5f * expf(-p.y * 1.1f)); } put(h, fmaxf(fminf(d * .85f, 2.f), 26.4f - p.z), BARK); } else put(h, 27.2f - p.z, BARK); }
+    if (p.z > 26.f) { float cl = 5.2f; int i = (int)floorf(p.x / cl), k = (int)floorf((p.z - 26) / 9.f); float d = 9; for (int a = -1; a < 2; a++) { float x = (i + a + .25f + .5f * h1(i + a, k, 3)) * cl, z = 26 + (k + .3f + .4f * h1(i + a, k, 4)) * 9.f; float az = x / z; if (z > 102.3f || fabsf(az - SAZ) < .07f || h1(i + a, k, 5) < (k == 0 ? .72f : .5f)) continue; float r = .45f + .35f * h1(i + a, k, 6); d = fminf(d, len2(p.x - x - (h1(i + a, k, 7) - .5f) * .16f * p.y, p.z - z) - r - .5f * expf(-p.y * 1.1f)); } put(h, fmaxf(fminf(d * .85f, 2.f), 26.4f - p.z), BARK); } else put(h, 27.2f - p.z, BARK); }
   if (VIS & 2) { const int M = 1000;   // near us: a stone basin the hinds drank from, sunk and mossed; a shed antler; puffballs
     { v3 q = p - V(-2.1f, 0, 10.2f); if (len(q) > 1.3f) put(h, len(q) - 1.f, M + STONE); else { q = rotZ(q, .12f); float r = len2(q.x, q.z), a = atan2f(q.z, q.x); float d = fmaxf(r - .13f - .10f * expf(-sq((q.y - .05f) / .12f)), q.y - .55f); float b = fmaxf(fmaxf(len(V(r, (q.y - .78f) * 1.5f, 0)) - .52f - .015f * sinf(a * 12), q.y - .76f), -(len(V(r, (q.y - .82f) * 1.7f, 0)) - .44f)); put(h, fminf(d, b) * .8f, M + STONE); put(h, fmaxf(r - .42f, q.y - .66f - .02f * ns(q * 8.f)) + (q.y < .5f ? .2f : 0), M + LOAM); } }
     { v3 q = p - V(1.5f, .10f, 9.0f); if (len(q) > 1.f) put(h, len(q) - .8f, M + STONE); else { q = rotY(q, .5f); static const v3 A[] = {{-.50f, .0f, 0}, {-.18f, .06f, .10f}, {.16f, .08f, .10f}, {.52f, .02f, -.02f}}; float d = root(q, A, 4, .034f, .011f); for (int i = 0; i < 3; i++) d = smin(d, cone(q, A[i] + V(.12f, .02f, .03f), A[i] + V(.22f, .10f + .06f * i, -.16f), .020f, .003f), .012f); put(h, d * .9f, M + STALK); } }
