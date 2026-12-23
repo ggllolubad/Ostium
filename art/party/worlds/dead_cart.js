@@ -41,7 +41,7 @@ function draw(f) {
     if (o.rime) B.rime(f, (z => z[0][0] < z[z.length - 1][0] ? z : z.reverse())(T.edge(o.rime[0], o.rime[1], -dn, 5)), 11); return T; };
   // an arm hanging plumb from under the pile
   const arm = (S, L, P, o = {}) => { const m = o.m || 1, b = o.b ?? 10, e = add(S, [m * b, L * 0.5]), w = add(e, [m * (o.f ?? -6), L * 0.46]), k = L / 230, bo = o.bones || ['heap', 'heap']; if (o.bones && o.bones[0] === o.bones[1]) f.bone(o.bones[0]); F3.limb2(f, S, e, w, [50 * k, 45 * k, 30 * k, 35 * k, 21 * k], P, bo, {}); if (o.sleeve) { const T = W3.rib([add(S, [0, -8]), lerp(S, e, 0.5), lerp(S, e, 0.86)], [31 * k, 29 * k, 29 * k], 6), q = [...T.edge(0, 1, 1, 6), ...B.rags(f, [T.on(1, 1), T.on(1, 0), T.on(1, -1)], 15, [0, 1], 9), ...T.edge(1, 0, -1, 6)]; form(f, q, B.CL(f, o.sleeve, { inkHeavy: 3.6 }), () => { FL(T.band(0, 1.3, -0.1, -1.3), o.sleeve.d, 0.6); fo(f, [T.on(0.1, 0.4), T.on(0.6, 0.1), T.on(1.1, 0.3)], 9, o.sleeve); }); }
-    F3.hand(f, w, Math.atan2(w[1] - e[1], w[0] - e[0]) + (o.wa || 0), 64 * k, P, { curls: o.curls || [0.1, 0.16, 0.24, 0.34], spread: 0.1, cdir: m, fl: m, thumb: [-0.6, 0.3], nailC: '#33352f' }); if (o.sore !== false) { B.blister(f, lp(S, e, 0.7, 6), 5 * k, P); B.blister(f, lp(S, e, 0.78, -5), 3.6 * k, P); } return w; };
+    F3.hand(f, w, Math.atan2(w[1] - e[1], w[0] - e[0]) + (o.wa || 0), 76 * k, P, { curls: o.curls || [0.1, 0.16, 0.24, 0.34], spread: 0.1, cdir: m, fl: m, thumb: [-0.6, 0.3], nailC: '#33352f' }); if (o.sore !== false) { B.blister(f, lp(S, e, 0.7, 6), 5 * k, P); B.blister(f, lp(S, e, 0.78, -5), 3.6 * k, P); } return w; };
   // a head hanging back or lolling: p its middle, a turned, m -1 facing left, H its height
   const head = (p, a, H, P, m = 1, o = {}) => { const F = q => q.map(z => { const r = rot([z[0] * H, z[1] * H], a), v = [p[0] + r[0] * m, p[1] + r[1]]; return z[2] ? [...v, 1] : v; }), h1 = q => F([q])[0], L0 = f.L, li = rot([L0[0] * m, L0[1]], -a); { const nk = [[-0.3, 0.24], [-0.4, 0.6], [-0.3, 0.95], [0.12, 0.95], [0.16, 0.6], [0.2, 0.44]]; form(f, F(nk), B.SK(f, P, { inkHeavy: 3.4 }), () => FL(F([[-0.5, 0.2], [-0.12, 0.3], [-0.16, 1], [-0.5, 1]]), P.d, 0.7)); }
     F2.head(f, F, P, Object.assign({ gaunt: 1, old: 0.6, lid: 1, eye: '#8f978f', mouth: 'slack', gape: 0.14, brow: 'grief', ear: true, browCol: P.dd, lip: '#5c5450' }, o)); FL(F([[0.12, -0.02], [0.28, 0.03], [0.33, 0.0], [0.27, 0.09], [0.14, 0.08]]), P.dd, 0.5);
@@ -131,9 +131,9 @@ function draw(f) {
 
   // ================================================================ what hangs over the side
   const clo = [pal('#6a4b3c', { d: '#3f2d26', dd: '#1d1614', l: '#99745e' }), pal('#4c5a58', { d: '#2e3838', dd: '#161c1d', l: '#7a8b86' }), pal('#6d6a4a', { d: '#41402e', dd: '#1e1e17', l: '#9f9b72' })];
-  arm(A1, 236, SKN[0], { bones: ['arm_1', 'arm_1'], m: 1, b: 12, f: -8, sleeve: clo[0] }); f.bone('arm_1'); B.ice(f, [[214, 1444, 26, 5]]);
-  arm(A3, 226, SKN[1], { bones: ['arm_3', 'arm_3'], m: -1, b: 14, f: -4, curls: [0.5, 0.4, 0.5, 0.6] });
-  arm(A2, 246, SKN[2], { bones: ['arm_2', 'arm_2'], m: 1, b: -6, f: 10, curls: [-0.2, -0.1, 0.0, 0.1], sleeve: clo[1] }); f.bone('arm_2'); B.mould(f, [470, 1290], 11, 14, { k: 1 });
+  arm(A1, 280, SKN[0], { bones: ['arm_1', 'arm_1'], m: 1, b: 12, f: -8, sleeve: clo[0] }); f.bone('arm_1'); B.ice(f, [[212, 1486, 26, 5]]);
+  arm(A3, 268, SKN[1], { bones: ['arm_3', 'arm_3'], m: -1, b: 14, f: -4, curls: [0.5, 0.4, 0.5, 0.6] });
+  arm(A2, 292, SKN[2], { bones: ['arm_2', 'arm_2'], m: 1, b: -6, f: 10, curls: [-0.2, -0.1, 0.0, 0.1], sleeve: clo[1] }); f.bone('arm_2'); B.mould(f, [470, 1312], 13, 16, { k: 1 });
 
   // ================================================================ the heap, from the boards up
   f.bone('heap');

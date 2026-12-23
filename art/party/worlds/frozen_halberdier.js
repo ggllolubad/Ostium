@@ -5,14 +5,14 @@
 // is kicked over it. The halberd lies on the near shoulder, passes outside the hat's brim, and the near hand has its foot at the belly.
 // Bones as before: the man; halberd (hand_n); skirt, lantern, sword (pelvis).
 'use strict';
-const Q = require('./kit_spireB');
+const { steady, clothArm } = require('./kit_motionB'), { still } = require('./kit_motionC'), Q = steady(require('./kit_spireB'));
 const { E, INK, T, SK, Z, make, head, fist, dense, clipDraw, lock, split, side } = Q;
 const { add, sub, mul, lerp, rot, mix, ell, norm, frame } = E;
 
 function frozenHalberdier() {
-  const K = make(1107, 820, [300, 790], 1, 1), { f, solid, cyl, plate, rivets, snow, hoar, ice, burn, tube, boot } = K, GY = 790;
+  const K0 = make(1107, 820, [300, 790], 1, 1), K = still(K0.f, K0), { f, solid, cyl, plate, rivets, snow, hoar, ice, burn, tube, boot } = K, GY = 790;
   const QT = ['#f3f5f1', '#c9cdca', '#979da1', '#646c78', '#3b424e'], HS = ['#a7a6ab', '#6f7079', '#4a4c56', '#2e3039', '#191a20'], LE = ['#a98a68', '#735840', '#4d3a2c', '#30241d', '#18120f'], ST = ['#dfe6ea', '#9aa5ae', '#69747f', '#434c58', '#22272f'], RD = ['#c58f86', '#8a4f49', '#613538', '#3f252b', '#22161a'], dk = (t, k) => t.map(c => mix(c, '#0d1018', k)), FS = [SK.h, SK.l, SK.b, SK.s, SK.d], GV = { h: LE[0], l: LE[1], b: LE[2], s: LE[3], d: LE[4] };
-  const Pv = [300, 468], SN = [266, 312], EN = [246, 428], WN = [330, 426], SF = [354, 310], EF = [412, 396], WF = [470, 452], HN = [284, 474], KN = [408, 552], AN = [394, 678], HF_ = [320, 472], KF = [318, 620], AF = [298, 746], HC = [344, 228], H = 104, HF = frame(HC, 0.05, H);
+  const Pv = [300, 468], SN = [266, 312], EN = [240, 422], WN = [330, 426], SF = [354, 310], EF = [412, 396], WF = [470, 452], HN = [284, 474], KN = [408, 552], AN = [394, 678], HF_ = [320, 472], KF = [318, 620], AF = [298, 746], HC = [344, 228], H = 104, HF = frame(HC, 0.05, H);
   const u = norm([-0.55, -0.835]), HB = [352, 412], bt = add(HB, mul(u, -118)), hd = add(HB, mul(u, 300));
   Q.humanJoints(f, { P: Pv, T: [302, 446], N: [312, 286], SN, EN, WN, SF, EF, WF, HN, KN, AN, HF: HF_, KF, AF });
   f.joint('halberd', WN, 'hand_n').joint('skirt', [300, 440], 'pelvis').joint('lantern', [240, 452], 'pelvis').joint('sword', [316, 448], 'pelvis');
@@ -67,15 +67,17 @@ function frozenHalberdier() {
     solid(br, [{ p: HF([[-0.92, 0.03], [-0.5, -0.2], [0.0, -0.32], [0.5, -0.31], [0.92, -0.12]]), r: [9, 13, 13, 12, 8], h: 1 }], ST, { after: () => f.line(HF([[-0.86, 0.03], [-0.56, -0.1], [-0.16, -0.23], [0.24, -0.27], [0.6, -0.24], [0.88, -0.13]]), 1.4, ST[0], { op: 0.8 }) }); for (const [x, y] of [[-0.6, -0.2], [-0.34, -0.29], [-0.06, -0.335], [0.24, -0.34], [0.52, -0.33], [0.76, -0.24]]) { const p = HF([[x, y]])[0]; rivets(p, p, 1, 2.2, ST); }
     burn(HF([[-0.06, -0.8]])[0], 2.0, 62, 3, 2); snow(HF([[-0.46, -0.6], [-0.26, -0.78], [0.0, -0.875], [0.26, -0.81]]), 10); snow(HF([[-0.92, -0.05], [-0.7, -0.24], [-0.5, -0.34]]), 7); snow(HF([[0.5, -0.4], [0.74, -0.31], [0.92, -0.15]]), 6); ice(HF([[-0.88, 0.05], [-0.56, -0.07]]), 4, 10, 34); ice(HF([[0.6, -0.19], [0.92, -0.1]]), 4, 10, 40); }
 
+  // ================= the near arm, down and in: one sleeve that bends at an elbow, drawn thin over the point of it and crushed in the crook
+  { const qt = [[-0.62, 0.9], [-0.12, 0.8], [0.4, 0.8]]; clothArm(f, SN, EN, [300, 426], [78, 66, 60, 54, 46], { c: QT[1], d: QT[2], dd: QT[3], l: QT[0] }, ['upperarm_n', 'forearm_n'], { root: 0.7, slack: 0.35, after: ({ a, b, h }) => { for (const [v, w] of qt) { f.line(Q.spline([a(-0.3, h[0] * v), a(0.3, h[0] * v), a(0.72, h[2] * v * w)], 5), 1.4, QT[4], { op: 0.6, dash: '5 3' }); f.line(Q.spline([b(0.3, h[3] * v * w), b(0.6, h[3] * v), b(1.0, h[4] * v)], 5), 1.4, QT[4], { op: 0.55, dash: '5 3' }); for (let t = 0.0; t < 0.8; t += 0.1) f.stroke([a(t, h[0] * v), a(t + 0.03, h[0] * v + 8)], 1.3, QT[3], { op: 0.5 }); } } }); }
+  f.bone('upperarm_n'); snow([[238, 296], [262, 280], [288, 282]], 7); hoar([[226, 330], [220, 390], [222, 430]], 9, [0.5, 0.7]); { const w = K.halberd ? [[232, 330], [298, 334], [294, 354], [230, 350]] : 0; f.flat([[231, 334], [262, 340], [300, 336], [299, 350], [262, 354], [230, 348]], RD[2], { op: 0.95 }); f.line([[231, 334], [262, 340], [300, 336]], 1.4, INK, { op: 0.8 }); f.line([[230, 348], [262, 354], [299, 350]], 1.4, INK, { op: 0.8 }); f.line([[233, 338], [262, 344], [298, 340]], 1.2, RD[0], { op: 0.7 }); }   // the corporal's band
+  // the staff lies ON the shoulder: it has pressed a trough in the frozen quilting
+  f.bone('upperarm_n'); { const at = (t, v) => add(add(HB, mul(u, t)), mul([-u[1], u[0]], v)); f.stroke([at(84, -9), at(120, -10), at(158, -8)], 9, QT[4], { op: 0.55 }); f.stroke([at(80, -16), at(118, -19), at(150, -17)], 3, QT[0], { op: 0.4 }); for (const t of [92, 112, 132]) f.stroke([at(t, -10), at(t - 8, -20), at(t - 20, -28)], 3.4, QT[3], { op: 0.6 }); }
   // ================= the halberd at the slope
   f.bone('halberd');
   { cyl(bt, hd, 7.4, 6.6, T.oak, { o: { step: 1.8, hatch: 6, hl: 10 }, after: () => { for (let i = 0; i < 26; i++) { const p = lerp(bt, hd, f.r()); f.stroke([add(p, [(f.r() - 0.5) * 9, 0]), add(add(p, mul(u, 24)), [(f.r() - 0.5) * 9, 0])], 1.1, i % 3 ? T.oak[4] : T.oak[0], { op: 0.7 }); } } }); cyl(bt, add(bt, mul(u, 22)), 9, 8.4, ST); const G = K.halberd(add(hd, mul(u, -20)), Math.atan2(u[1], u[0]), 0.86, 1);
     snow([G([[60, 62]])[0], G([[66, 40]])[0], G([[36, 18]])[0]].sort((a, b) => a[0] - b[0]), 5); hoar([add(HB, mul(u, 60)), add(HB, mul(u, 160)), add(HB, mul(u, 250))], 10, [0.2, 1], { n: 0.7 }); { const p = G([[-66, 76], [-40, 50], [-30, 10]]).sort((a, b) => a[0] - b[0]); ice(p, 6, 16, 72); } ice([G([[-36, -58]])[0], G([[-6, -40]])[0]].sort((a, b) => a[0] - b[0]), 3, 12, 40); burn(G([[10, 60]])[0], 1.9, 44, 2.6, 2); }
 
-  // ================= the near arm, down and in; the fist round the foot of the staff
-  K.arm([SN, EN, WN], [38, 35, 30, 26, 19], QT, ['upperarm_n', 'forearm_n'], { in: -1, seam: true, folds: 1.1, after: () => { for (const v of [-20, -4, 12]) f.line(Q.spline([[266 + v, 284], [258 + v, 360], [250 + v * 1.05, 420]], 5), 1.4, QT[4], { op: 0.6, dash: '5 3' }); } });
-  f.bone('upperarm_n'); snow([[238, 296], [262, 280], [288, 282]], 7); hoar([[226, 330], [220, 390], [222, 430]], 9, [0.5, 0.7]); { const w = K.halberd ? [[232, 330], [298, 334], [294, 354], [230, 350]] : 0; f.flat([[231, 334], [262, 340], [300, 336], [299, 350], [262, 354], [230, 348]], RD[2], { op: 0.95 }); f.line([[231, 334], [262, 340], [300, 336]], 1.4, INK, { op: 0.8 }); f.line([[230, 348], [262, 354], [299, 350]], 1.4, INK, { op: 0.8 }); f.line([[233, 338], [262, 344], [298, 340]], 1.2, RD[0], { op: 0.7 }); }   // the corporal's band
-  f.bone('forearm_n'); solid([[294, 408], [312, 406], [334, 412], [336, 442], [314, 450], [294, 450]], [{ p: [[290, 429], [338, 427]], r: [24, 19], h: 1 }], LE, { iw: 1.2, ih: 2.6, after: () => { f.line([[298, 408], [301, 428], [298, 450]], 1.8, LE[0], { op: 0.7 }); } }); ice([[232, 460], [266, 460], [310, 450]], 6, 14, 58);
+  f.bone('forearm_n'); solid([[294, 408], [312, 406], [334, 412], [336, 442], [314, 450], [294, 450]], [{ p: [[290, 429], [338, 427]], r: [24, 19], h: 1 }], LE, { iw: 1.2, ih: 2.6, after: () => { f.line([[298, 408], [301, 428], [298, 450]], 1.8, LE[0], { op: 0.7 }); } }); ice([[226, 446], [262, 456], [296, 450]], 5, 14, 50);
   f.bone('hand_n'); fist(f, WN, add(HB, [2, 6]), Math.atan2(-u[1], -u[0]), 36, GV);
   f.bone('root'); f.flat([[180, 791], [280, 785], [400, 786], [450, 791], [330, 798], [220, 797]], '#141a26', { op: 0.42 });
   return f;

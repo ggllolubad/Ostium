@@ -5,15 +5,16 @@
 // other: the forearm clasp is what holds the arch up. Where the song went, between the two mouths, a hole in the air.
 // Order: void last | far arms | a: tail, far leg, near leg, coat, head, hood | b the same | near arms: a's forearm, b's over it, a's hand on b's, b's on a's | braids.
 'use strict';
-const S = require('./kit_silenceB');
+const { steady } = require('./kit_motionB'), S = steady(require('./kit_silenceB'));
 const { Q, E, INK, P5, clipDraw, split, side, dense, Z, dot, rnd, cap, el, fo, hide, limb, ruff, hand, boot, band, beads, toggle, seam, cordTo, snowOn, ici, scuff, unmade, face, tattoo, hairOn, headF, combed, sk5 } = S;
+const { lips, still } = require('./kit_motionC');
 const { add, sub, mul, lerp, rot, mix, ell, norm, frame } = E;
 const GY = 788;
-const A_ = { P: [206, 524], T: [226, 484], N: [298, 362], SN: [262, 392], EN: [292, 494], WN: [398, 462], SF: [312, 392], EF: [336, 472], WF: [392, 450], HN: [206, 536], KN: [150, 640], AN: [104, 742], HF: [224, 536], KF: [270, 642], AF: [252, 744] };
-const B_ = { P: [526, 478], T: [506, 436], N: [446, 316], SN: [482, 350], EN: [480, 474], WN: [368, 504], SF: [434, 346], EF: [424, 440], WF: [372, 462], HN: [524, 492], KN: [578, 616], AN: [618, 740], HF: [508, 488], KF: [472, 618], AF: [488, 744] };
+const A_ = { P: [206, 524], T: [226, 484], N: [298, 362], SN: [262, 392], EN: [292, 494], WN: [406, 462], SF: [312, 392], EF: [344, 440], WF: [392, 408], HN: [206, 536], KN: [150, 640], AN: [104, 742], HF: [224, 536], KF: [270, 642], AF: [252, 744] };
+const B_ = { P: [526, 478], T: [506, 436], N: [446, 316], SN: [482, 350], EN: [480, 474], WN: [402, 502], SF: [434, 346], EF: [428, 416], WF: [378, 420], HN: [524, 492], KN: [578, 616], AN: [618, 740], HF: [508, 488], KF: [472, 618], AF: [488, 744] };
 const SKA = ['#f0e4dc', '#d3c4be', '#a7999c', '#706575', '#332f3d'], SKB = ['#f8e9df', '#e2ccc2', '#bba2a0', '#806c77', '#3c3445'];
 function singers() {
-  const { f, G } = S.person(1206, 820, GY);
+  const P0 = S.person(1206, 820, GY), f = P0.f, G = still(f, P0.G);
   const j = (p, J) => { const n = x => p + '_' + x; f.joint(n('pelvis'), J.P, null).joint(n('torso'), J.T, n('pelvis')).joint(n('head'), J.N, n('torso')); for (const s of ['n', 'f']) { const c = s.toUpperCase(); f.joint(n('upperarm_' + s), J['S' + c], n('torso')).joint(n('forearm_' + s), J['E' + c], n('upperarm_' + s)).joint(n('hand_' + s), J['W' + c], n('forearm_' + s)).joint(n('thigh_' + s), J['H' + c], n('pelvis')).joint(n('shin_' + s), J['K' + c], n('thigh_' + s)).joint(n('foot_' + s), J['A' + c], n('shin_' + s)); } };
   j('a', A_); j('b', B_); const HA = headF([330, 322], -0.3, 92, 1), HB = headF([449, 277], -0.2, 94, -1), VO = [394, 327];
   f.joint('a_braid', HA([[-0.3, 0.12]])[0], 'a_head').joint('a_tail', [178, 512], 'a_pelvis').joint('b_braid', HB([[-0.3, 0.14]])[0], 'b_head').joint('b_tail', [556, 466], 'b_pelvis').joint('void', VO, null);
@@ -66,8 +67,10 @@ function singers() {
   const neck = (bone, HF, q, w, sk) => { f.bone(bone); G.form([...HF([[-0.28, 0.12], [0.16, 0.36], [0.22, 0.6]]), ...q], [cap([HF([[-0.04, 0.3]])[0], lerp(q[0], q[q.length - 1], 0.5)], [26, 30]), fo([HF([[-0.12, 0.3]])[0], lerp(q[0], q[q.length - 1], 0.4)], [4, 5], 0.9)], sk, { dark: 0.3 }); };
   neck('a_head', HA, [[334, 392], [304, 396], [284, 372]], 26, SKA); neck('b_head', HB, [[412, 344], [444, 346], [462, 320]], 26, SKB);
   f.bone('a_head'); face(f, HA, SKA, { open: 1.0, teeth: false, mouth: '#050307', eye: 'shut', gaunt: 0.75, wide: 0.1, brow: 1.0, browCol: '#e6e9ea', nose: [0.012, 0.03], age: 2, over: () => { for (const q of [[[0.12, 0.1], [0.05, 0.2], [0.04, 0.32]], [[0.05, 0.06], [-0.01, 0.16], [-0.01, 0.28]], [[0.2, 0.12], [0.13, 0.22], [0.12, 0.3]], [[0.24, -0.38], [0.14, -0.41], [0.04, -0.38]]]) f.stroke(HA(q), 1.8, INK, { op: 0.5 }); f.flat(HA([[0.1, 0.03], [0.24, 0.04], [0.27, 0.1], [0.12, 0.12]]), '#a5706c', { op: 0.3 }); } });
+  lips(f, HA, SKA, { open: 1.0, wide: 0.1, gap: 2, tooth: ['#e2d6b4', '#9c8c68', '#5a5040'] });
   { const J = Q.FACE({ open: 1.0, wide: 0.1 }).J; tattoo(f, HA, [[[0.02, 0.02], [0.1, 0.1], [0.14, 0.18]], [[-0.03, 0.06], [0.05, 0.14], [0.09, 0.22]], [[0.33, 0.37], [0.32, 0.46]].map(J), [[0.28, 0.37], [0.265, 0.46]].map(J), [[0.23, 0.36], [0.21, 0.45]].map(J)], 1.9, 0.78); }
   f.bone('b_head'); face(f, HB, SKB, { open: 1.12, teeth: false, mouth: '#050307', eye: 'narrow', iris: '#2f3742', white: '#e2dcd6', gaunt: 0.12, wide: 0.9, brow: 0.8, browCol: '#23262e', nose: [-0.05, 0.0], age: 0.2, over: () => { f.flat(HB([[0.06, 0.03], [0.25, 0.03], [0.3, 0.12], [0.18, 0.2], [0.04, 0.14]]), '#b9665f', { op: 0.36 }); } });
+  lips(f, HB, SKB, { open: 1.12, wide: 0.9, red: '#a3504c' });
   tattoo(f, HB, [[[0.13, 0.06], [0.2, 0.07], [0.27, 0.06]], [[0.12, 0.1], [0.19, 0.115], [0.26, 0.105]]], 2, 0.78); { const J = Q.FACE({ open: 1.12, wide: 0.9 }).J; tattoo(f, HB, [[[0.3, 0.37], [0.29, 0.43], [0.275, 0.48]].map(J)], 3, 0.78); for (const v of [0.22, 0.38]) f.flat(ell(HB([J([v, 0.43])])[0], 2, 2, 0, 6), '#1d2230'); }
   for (const H of [HA, HB]) for (let i = 0; i < 4; i++) f.stroke(H([[0.19 + i * 0.036, -0.05], [0.2 + i * 0.038, -0.03], [0.212 + i * 0.04, -0.012]]), 1.1, '#f6fbfb', { op: 0.85 });   // rime on the lashes
   // hair: the old one's thin and white, parted, drawn back over the ear; the young one's black and heavy
@@ -85,12 +88,13 @@ function singers() {
   const pb = at(B_.EN, B_.WN); f.bone('b_forearm_n'); band(f, G, [pb(0.56, -29), pb(0.6, 0), pb(0.56, 29)], 11, [P5.SEAL, P5.HIDE], 0, 'bar');
   void aN; void bN;
   // each hand on the other's arm, fingers gone in to the bone of it
-  f.bone('a_hand_n'); G.form([pa(0.6, -11), pa(0.84, -10.5), pa(1.06, -11), pa(1.06, 11), pa(0.84, 11), pa(0.6, 12)], [cap([pa(0.6, 0), pa(1.1, 0)], [12.4, 11.4])], SKA, {}); hand(f, A_.WN, 0.16, 62, sk5(SKA), { relief: {}, curls: [0.42, 0.5, 0.56, 0.64], cdir: 1, spread: 0.08, thumb: [-0.5, 0.5], sq: 0.94, nails: '#8d7f86' });
-  { const h_ = [Math.cos(0.16), Math.sin(0.16)]; S.wristOver(f, G, pa(0.86, 0), A_.WN, add(A_.WN, mul(h_, 13)), [10.4, 8.4, 8.6], SKA); }
-  f.bone('a_forearm_n'); ruff(f, [pa(0.71, -25), pa(0.75, 0), pa(0.71, 25)], 13, () => norm(sub(A_.WN, A_.EN)), { k: 8, rows: [[1, 1, 1.1], [0.75, 0, 0.9]] });
-  f.bone('b_hand_n'); G.form([pb(0.6, -12), pb(0.84, -11), pb(1.06, -11.5), pb(1.06, 11.5), pb(0.84, 11.5), pb(0.6, 13)], [cap([pb(0.6, 0), pb(1.1, 0)], [13, 12])], SKB, {}); hand(f, B_.WN, Math.PI + 0.3, 64, sk5(SKB), { relief: {}, flip: true, curls: [0.36, 0.44, 0.5, 0.58], cdir: -1, spread: 0.08, thumb: [-0.5, 0.5], sq: 0.94, nails: '#a08f92' });
-  { const h_ = [Math.cos(Math.PI + 0.3), Math.sin(Math.PI + 0.3)]; S.wristOver(f, G, pb(0.86, 0), B_.WN, add(B_.WN, mul(h_, 13)), [11, 8.8, 9], SKB); }
+  const ang = (P, R) => Math.atan2(R[1] - P[1], R[0] - P[0]);
+  const wristA = () => { f.bone('a_hand_n'); G.form([pa(0.6, -12), pa(0.84, -11), pa(1.06, -11.5), pa(1.06, 11.5), pa(0.84, 11.5), pa(0.6, 13)], [cap([pa(0.6, 0), pa(1.1, 0)], [13, 12])], SKA, {}); f.bone('a_forearm_n'); ruff(f, [pa(0.71, -25), pa(0.75, 0), pa(0.71, 25)], 13, () => norm(sub(A_.WN, A_.EN)), { k: 8, rows: [[1, 1, 1.1], [0.75, 0, 0.9]] }); };
+  // b takes a's wrist from below, thumb and four fingers round it; a's hand is laid over b's forearm and shut on it
+  wristA(); f.bone('b_hand_n'); G.form([pb(0.6, -13), pb(0.84, -12), pb(1.04, -12), pb(1.04, 12), pb(0.84, 12), pb(0.6, 14)], [cap([pb(0.6, 0), pb(1.1, 0)], [14, 13])], SKB, {});
+  hand(f, B_.WN, ang(B_.WN, pa(0.86, 0)), 58, sk5(SKB), { relief: {}, flip: false, curls: [0.62, 0.7, 0.76, 0.84], cdir: -1, spread: 0.05, thumb: [-0.6, 0.4], sq: 1.0, nails: '#a08f92' });
   f.bone('b_forearm_n'); ruff(f, [pb(0.71, -26), pb(0.75, 0), pb(0.71, 26)], 14, () => norm(sub(B_.WN, B_.EN)), { k: 8, rows: [[1, 1, 1.1], [0.75, 0, 0.9]] });
+  f.bone('a_hand_n'); hand(f, A_.WN, ang(A_.WN, pb(0.3, 4)), 58, sk5(SKA), { relief: {}, curls: [0.42, 0.5, 0.56, 0.64], cdir: 1, spread: 0.05, thumb: [-0.5, 0.5], sq: 0.98, nails: '#8d7f86' });
   f.bone('a_forearm_n'); ici(f, [[272, 526], [312, 524]], 3, 14, 42); f.bone('b_forearm_n'); ici(f, [[462, 508], [500, 508]], 3, 14, 46); f.bone('b_upperarm_n'); G.hoar([[522, 440], [526, 396], [516, 352]], 9, [0.2, 1]);
 
   // ================= braids, plumb, over the arms

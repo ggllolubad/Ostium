@@ -5,12 +5,13 @@
 // through the block, one through the near forearm. Facing right, his right side near. Order: probe, far leg, far arm, near leg, hood, coat, belt and knife,
 // head, far mitten, block, near arm and mitten.
 'use strict';
-const S = require('./kit_silenceB');
+const { steady } = require('./kit_motionB'), S = steady(require('./kit_silenceB'));
 const { Q, E, INK, P5, clipDraw, split, side, dense, Z, dot, rnd, cap, el, fo, hide, limb, ruff, rootSeam, boot, band, beads, toggle, seam, cordTo, snowOn, ici, scuff, unmade, face, hairOn } = S;
+const { lips, still } = require('./kit_motionC');
 const { add, sub, mul, lerp, rot, mix, ell, norm, frame } = E;
 const GY = 1128;
 function builder() {
-  const { f, G } = S.person(1207, 1160, GY);
+  const P0 = S.person(1207, 1160, GY), f = P0.f, G = still(f, P0.G);
   const J = { P: [292, 756], T: [296, 716], N: [288, 556], SN: [250, 590], EN: [236, 458], WN: [254, 334], SF: [334, 572], EF: [372, 446], WF: [378, 326], HN: [268, 760], KN: [236, 916], AN: [184, 1080], HF: [318, 762], KF: [392, 908], AF: [408, 1080] };
   Q.humanJoints(f, J); const BC = [318, 226], BA = -0.045, BF = frame(BC, BA, 1);
   f.joint('block', [318, 314], 'hand_n').joint('probe', [226, 640], 'torso').joint('knife', [300, 736], 'pelvis').joint('skirt', [296, 740], 'pelvis').joint('hood', [246, 556], 'torso');
@@ -46,7 +47,8 @@ function builder() {
 
   // ---- the head, between his arms, squinting up along the light at what he holds
   f.bone('head'); G.form([...h([-0.3, 0.1], [0.24, 0.42], [0.16, 0.66]), [346, 566], [282, 572], [272, 552]], [cap([h([-0.02, 0.3])[0], [312, 566]], [30, 40]), fo([h([-0.12, 0.3])[0], [308, 552], [326, 570]], [4, 6, 4], 0.9)], P5.SKIN, { dark: 0.3 });
-  face(f, HF, ['#f0e2d8', '#d6c4bc', '#ad9b9b', '#776b75', '#383441'], { eye: 'narrow', iris: '#4e5866', white: '#cfc9c4', gaunt: 0.3, wide: 1.1, brow: 1.1, browCol: '#343741', nose: [0.0, 0.0], age: 1.1, ear: true, open: 0.12, over: () => { f.flat(h([0.1, 0.03], [0.26, 0.04], [0.3, 0.12], [0.18, 0.19], [0.07, 0.14]), '#b0726c', { op: 0.35 }); } });
+  face(f, HF, ['#f0e2d8', '#d6c4bc', '#ad9b9b', '#776b75', '#383441'], { eye: 'narrow', iris: '#4e5866', white: '#cfc9c4', gaunt: 0.3, wide: 1.1, brow: 1.1, browCol: '#343741', nose: [0.0, 0.0], age: 1.1, ear: true, open: 0.42, over: () => { f.flat(h([0.1, 0.03], [0.26, 0.04], [0.3, 0.12], [0.18, 0.19], [0.07, 0.14]), '#b0726c', { op: 0.35 }); } });
+  lips(f, HF, ['#f0e2d8', '#d6c4bc', '#ad9b9b', '#776b75', '#383441'], { open: 0.42, wide: 1.1, nose: [0, 0], red: '#8a4644' });
   for (const q of [[[0.3, 0.25], [0.31, 0.29]], [[0.35, 0.24], [0.352, 0.28]], [[0.33, 0.3], [0.335, 0.34]]]) f.stroke(HF(q), 1.8, '#5a2a2c', { op: 0.8 });   // split lips
   hairOn(f, G, h([0.29, -0.4], [0.18, -0.5], [-0.04, -0.57], [-0.28, -0.52], [-0.45, -0.34], [-0.49, -0.08], [-0.42, 0.14], [-0.3, 0.22], [-0.23, 0.1], [-0.2, -0.06], [-0.08, -0.12], [-0.06, -0.26], [0.1, -0.33], [0.22, -0.33]), [el(h([-0.12, -0.16])[0], 46, 42, 38)], P5.HAIR, p => norm(sub(p, h([0.24, -0.3])[0])), { hair: 13, tuft: 8 }); ruff(f, h([0.28, -0.42], [0.06, -0.56], [-0.22, -0.54], [-0.44, -0.34]), 12, p => norm(add(sub(p, h([-0.05, 0.0])[0]), [-12, 0])), { pal: P5.HAIR, k: 6, rows: [[1, 1, 1]] }); G.hoar(h([0.26, -0.42], [0.0, -0.58], [-0.26, -0.54], [-0.46, -0.3]), 8, [-0.2, -0.9], 1); G.hoar(h([0.34, 0.42], [0.2, 0.52], [0.06, 0.47]), 5, [0, 1], 1);
 
@@ -69,9 +71,16 @@ function builder() {
     for (const [x, y, s] of [[W2 - 6, TP + 4, 1], [-W2 + 3, BT - 4, -1]]) { const q = Z([[x - 20 * s, y - 5 * s], [x + 2 * s, y - 8 * s], [x + 6 * s, y + 16 * s], [x - 5 * s, y + 9 * s]]); f.flat(BF(q), s > 0 ? SNW[2] : SNW[3], { stroke: INK, sw: 1.4 }); }
     f.line(BF(Z([[-28, -12], [-60, -26], [-74, -20], [-96, -40]])), 2, '#4b5a69'); f.line(BF(Z([[30, 6], [52, 22], [60, 44]])), 2, '#4b5a69'); snowOn(f, G, BF([[-W2 + 6, TP], [-40, TP - 1], [30, TP - 1], [W2 - 22, TP + 1]]), 15); unmade(f, BF([[0, -6]])[0], 26, 25); ici(f, BF([[-W2 + 16, BT + D - 2], [-96, BT + D - 2]]), 2, 14, 40); ici(f, BF([[-22, BT + D - 2], [30, BT + D - 2]]), 4, 12, 46); ici(f, BF([[94, BT + D - 4], [W2 - 14, BT + D - 4]]), 2, 14, 30); G.hoar(BF([[-W2 - 1, -50], [-W2 - 2, 0], [-W2, 44]]), 10, [-0.6, 0.6]); }
   // ---- the near arm, over the block's edge
-  const na = limb(f, G, J.SN, J.EN, lerp(J.EN, J.WN, 0.84), [44, 33, 31, 23], { sewn: true, capR: false, root: 0.24, folds: (a, U, L) => [fo([U(0.2, 0.96), U(0.34, 0.2), U(0.3, -0.9)], [5, 9, 6], -0.7), el(L(0.24, 0.3), 14, 34, 8, { add: true })], bones: ['upperarm_n', 'forearm_n'], cast: true, out: [-1, 0.1], hair: 12, sharp: false, after: (a, U, L) => { seam(f, [U(-0.1, 0.0), U(0.3, 0.24), U(0.8, 0.1)]); } });
-  { const d = norm(sub(J.WN, J.EN)), n = [-d[1], d[0]], at = (t, v) => add(lerp(J.EN, J.WN, t), mul(n, v)); f.bone('forearm_n'); band(f, G, [at(0.7, -27), at(0.68, 0), at(0.7, 27)], 11, [P5.SEAL, P5.HIDE], 0, 'bar'); unmade(f, at(0.34, 2), 9.6, 9); f.bone('upperarm_n'); rootSeam(f, na, 0.24); ici(f, [[204, 468], [214, 474]], 2, 16, 44); G.hoar([[204, 520], [212, 480], [210, 450]], 10, [-0.3, 1]);
-    f.bone('hand_n'); under(J.WN, cN, 0, P5.SEAL); { const F = q => q.map(p => add(cN, rot(p, BA))); hide(f, G, F([[8, 8], [6, -14], [10, -36], [20, -44], [30, -38], [32, -16], [32, 6], [20, 14]]), [cap(F([[20, 6], [20, -30]]), [14, 11])], P5.SEAL, { smooth: true, cast: true, open: p => p[1] > cN[1] + 4 }); }
+  const na = limb(f, G, J.SN, J.EN, lerp(J.EN, J.WN, 0.84), [46, 33, 31, 23], { capR: false, root: 0.16, open: p => p[1] > 556 || p[1] < 356, folds: (a, U, L) => [fo([U(-0.16, 0.7), U(0.12, 0.42), U(0.46, 0.5)], [5, 9, 5], -0.8), fo([U(-0.16, 0.2), U(0.16, 0.02), U(0.5, -0.2)], [5, 10, 5], -0.8), fo([U(-0.14, -0.4), U(0.14, -0.46), U(0.42, -0.72)], [5, 9, 5], -0.8), el(L(0.24, 0.3), 14, 34, 8, { add: true })], bones: ['upperarm_n', 'forearm_n'], cast: true, out: [-1, 0.1], hair: 12, sharp: false});
+  // the sleeve ends along the armhole, not in a straight hem: only the upper arm's own drawing is cut (the last piece but one)
+  { const id = f.id('ah'); f.defs.push(`<clipPath id="${id}"><path d="M120,634L199,636C203,612 214,604 250,599C276,596 290,588 298,576L330,560L420,540L420,200L120,200Z"/></clipPath>`); const n = f.out.length - 2; f.out[n] = `<g clip-path="url(#${id})">${f.out[n]}</g>`; void na; }
+  // the coat goes up with the arm: no hem at the shoulder, only the pull of the cloth from the pit of the arm up over it
+  { f.bone('torso'); const top = [[199, 634], [208, 612], [226, 600], [250, 597], [276, 592], [298, 574]];
+    f.stroke(top.map(q => add(q, [0, -6])), 8, '#343a46', { op: 0.55 }); seam(f, top.map(q => add(q, [1, 6]))); f.line(top, 2.6, INK, { op: 0.9 }); }
+  { const d = norm(sub(J.WN, J.EN)), n = [-d[1], d[0]], at = (t, v) => add(lerp(J.EN, J.WN, t), mul(n, v)); f.bone('forearm_n'); band(f, G, [at(0.7, -27), at(0.68, 0), at(0.7, 27)], 11, [P5.SEAL, P5.HIDE], 0, 'bar'); unmade(f, at(0.34, 2), 9.6, 9); f.bone('upperarm_n'); ici(f, [[204, 468], [214, 474]], 2, 16, 44); G.hoar([[204, 520], [212, 480], [210, 450]], 10, [-0.3, 1]);
+    f.bone('hand_n'); under(J.WN, cN, 0, P5.SEAL); { const F = q => q.map(p => add(cN, rot(p, BA))), low = p => p[1] > cN[1] + 6; // the mitten's fingers lie together up the face of the block, the thumb stands off from them
+      hide(f, G, F([[-36, 14], [-38, -8], [-34, -32], [-24, -44], [-8, -46], [4, -38], [8, -14], [10, 2], [16, 14]]), [cap(F([[-15, 12], [-16, -26]]), [24, 21], 0.8), fo(F([[-34, -14], [-16, -8], [6, -14]]), [3, 5, 3], -0.8), fo(F([[-32, 2], [-14, 8], [8, 2]]), [3, 5, 3], -0.8)], P5.SEAL, { smooth: true, cast: true, open: low });
+      hide(f, G, F([[2, 14], [8, -2], [14, -20], [24, -34], [35, -32], [37, -18], [32, 0], [26, 14]]), [cap(F([[16, 10], [28, -22]]), [13, 10])], P5.SEAL, { smooth: true, cast: true, open: low }); f.stroke(F([[8, 0], [10, 8], [18, 12]]), 2.6, INK, { op: 0.6 }); f.stroke(F([[-28, -34], [-20, -39], [-10, -40]]), 2.6, P5.SEAL[0], { op: 0.8 }); }
     f.bone('forearm_n'); ruff(f, [at(0.84, -25), at(0.82, 0), at(0.84, 25)], 16, () => d, { k: 9, rows: [[1, 1, 1.1], [0.75, 0, 0.9]] }); }
   return f;
 }
