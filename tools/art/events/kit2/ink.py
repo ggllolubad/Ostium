@@ -142,6 +142,7 @@ def lines(G, L, S, x0, y0, SS=1):
     ink = np.maximum(ink, .62 * np.clip(np.maximum(lo * .55 * S * zf * wv * .5, .4 * SS) + .5 - d, 0, 1) * ss(-.9, -.1, noise(Z.shape, x0, y0, 20 * S, 23)))
     ink = ink * pen * np.where((G[..., 15] > 0) & (e2 == 0), .45, 1); ink = np.maximum(ink, G[..., 16] * .85) * np.where(cv2.dilate(G[..., 18], np.ones((3, 3))) > .3, .25, 1)
     pale = ss(.10, .5, cvx) * (J < .2); pale = cv2.GaussianBlur(pale, (0, 0), max(.3, .22 * S)) * ss(-.7, .3, noise(Z.shape, x0, y0, 12 * S, 24))
+    if np.ndim(pen): pale = pale * ss(.0, .12, pen)   # where a thing is told to have no outline it has no worn edge either: that came out in dashes
     return ink, np.clip(pale * 1.3, 0, 1)
 
 

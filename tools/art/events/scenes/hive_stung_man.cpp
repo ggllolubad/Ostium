@@ -3,7 +3,7 @@
 // finger of the other is in the dust, where he has begun to draw the way to the brood chamber. Black runs out along his veins from the
 // thing in his chest. The bag at its end is still working. What it belonged to is under his boot.
 #include "hive.h"
-void build() {
+void build() { COMBPEN = .12f; COMBLN = .75f;
   camera({-.52f, .98f, -1.12f}, {.06f, .56f, .36f}, 54); lamp({-.92f, .95f, -.60f}, 0xffcc8c, 3.3f, 3.0f, 1, 6); lamp({.95f, 1.15f, .10f}, 0xff9428, 1.9f, 2.0f, 1, 7); lamp({-.10f, .74f, .02f}, 0xffd8a0, .5f, .5f, 0); look("\"near\":1.6,\"amb\":\"#33260f\",\"ambk\":0.62,\"air\":\"#1c1208\",\"airz\":[2.0,4.2],\"airk\":0.65,\"fill\":\"#a8803c\",\"fillk\":0.24,\"bg\":\"#120b05\",\"sheen\":0.9");
   auto fl = [](int i, int j) { float k = h1(i, j, 25) + .35f * ns(V(i * .4f, j * .4f, 2)); return k > .72f ? 2 : k > .40f ? 1 : 0; }; at({0, -.2f, .98f}, [&] { combWall(5.4f, 3.4f, .088f, fl, [](float x, float y) { return .10f * ns(V(x * 1.1f, y * 1.1f, 3)) + .30f * ss(.55f, .1f, y) + .22f * expf(-sq((x + 1.2f) / .4f)) - .10f * expf(-sq((x - .16f) / .35f) - sq((y - .9f) / .45f)); }, .2f); });
   // the floor: dust of old wax, thick enough to write in

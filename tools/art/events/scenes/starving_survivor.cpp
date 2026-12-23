@@ -24,8 +24,8 @@ void build() {
     head(P, F, skin); hair(P, 5, hr, .13f); beard(P, hr, .045f); bareTrunk(P, skin, -.012f, 0, 1);
     for (int i : {0, 1}) { bareArm(P, i, skin, -.0105f); hand(P, i, skin, -1, .0014f, 0x5a4a38, i ? 8 : 0).paint; bareFoot(P, i, skin, 1.24f); trouser(P, i, rag2, .010f, .70f); bareLeg(P, i, skin, -.010f); }
     // what is left of a coat, off one shoulder
-    { Coat c; c.hem = .20f; c.loose = .004f; c.fold_ = .014f; Obj &o = coat(P, rag, c); auto f = o.f; v3 cs = P.cst; M3 R = P.Rc; o.f = [=](v3 p) { float d = f(p); v3 b = inv(R, p - cs); float cut = b.z > 0 ? .11f - fabsf(b.x + .02f) * (1 - .5f * ss(.05f, -.2f, b.y)) + .02f * ns(p * 14.f) + .01f * ns(p * 40.f) : -.1f; float inn = d + .009f; return fmaxf(fmaxf(d, -inn), fmaxf(cut, b.y - .16f)); }; o.k = .55f; }
-    sleeve(P, 0, rag, .005f, .035f, .72f); sleeve(P, 1, rag, .004f, .045f, .50f);
+    { Coat c; c.hem = .20f; c.loose = .004f; c.fold_ = .014f; Obj &o = coat(P, rag, c); auto f = o.f; v3 cs = P.cst; M3 R = P.Rc; o.f = [=](v3 p) { float d = f(p); v3 b = inv(R, p - cs); float cut = b.z > 0 ? .11f - fabsf(b.x + .02f) * (1 - .5f * ss(.05f, -.2f, b.y)) + .02f * ns(p * 14.f) + .01f * ns(p * 40.f) : -.1f; cut = fmaxf(cut, fminf(b.x - .045f + .02f * ns(p * 17.f), b.y + .10f + .3f * b.x)); float inn = d + .009f; return fmaxf(fmaxf(d, -inn), fmaxf(cut, b.y - .16f)); }; o.k = .55f; }
+    /* that shoulder is bare: the coat has gone from it */ sleeve(P, 1, rag, .004f, .045f, .50f);
     // the bone, ground to a point
     { v3 h = P.wr[0] + P.Rn[0].z * .070f - P.Rn[0].y * .022f, d = nrm(cross(P.Rn[0].z, P.Rn[0].y)); v3 a = h - d * .10f, b = h + d * .20f; Mat m = BONEM(); add((a + b) * .5f, .22f, m, [=](v3 p) { float t; float e = coneT(p, a, b, .0125f, .0025f, t); e = smin(e, len(p - a) - .020f, .012f); return e; }).paint = [=](Sf &s) { bloodOn(s, .75f * ss(.02f, .16f, dot(s.q - h, d))); }; } });
   // his candle, and his leavings
