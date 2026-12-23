@@ -4,7 +4,7 @@
 // It has the beads twice round it and the crucifix over its knuckles, and it is not lying there: it is holding on. Black fire goes on
 // at the edges of the heap, and bends away from it.
 #include "pyre.h"
-static float heap(float x, float z) { float r = len2(x * .82f, z - .10f); return .30f * expf(-sq(r / .42f)) + .06f * expf(-sq((x + .55f) / .25f) - sq((z - .3f) / .3f)) + .018f * ns(V(x * 5, 1, z * 5)) + .006f * ns(V(x * 16, 2, z * 16)) + (.030f + .016f * ns(V(x * 9, 4, z * 9))) * expf(-sq(len2(x - .008f, z + .004f) / .072f)) + .012f * ns(V(x * 30, 5, z * 30)) * expf(-sq((len2(x, z) - .05f) / .03f)); }
+static float heap(float x, float z) { float r = len2(x * .82f, z - .10f); return .30f * expf(-sq(r / .42f)) + .06f * expf(-sq((x + .55f) / .25f) - sq((z - .3f) / .3f)) + .018f * ns(V(x * 5, 1, z * 5)) + .006f * ns(V(x * 16, 2, z * 16)) + (.012f + .016f * ns(V(x * 9, 4, z * 9))) * expf(-sq(len2(x - .008f, z + .004f) / .072f)) + .012f * ns(V(x * 30, 5, z * 30)) * expf(-sq((len2(x, z) - .05f) / .03f)); }
 void build() {
   camera({-.24f, .72f, -.74f}, {.045f, .415f, .06f}, 43); sun({-.52f, .92f, -.42f}, 1.15f, 12); lamp({.62f, .75f, .35f}, 0x8c84b4, .9f, 1.8f, 1, 6); look("\"sun\":\"#ffe8c4\",\"sunk\":1.45,\"near\":0.85,\"amb\":\"#33303c\",\"ambk\":0.62,\"air\":\"#16141a\",\"airz\":[1.1,3.6],\"airk\":0.8,\"fill\":\"#7a7690\",\"fillk\":0.22,\"bg\":\"#0c0b0e\"");
   GOBO = [](v3 p) { float k = 3 - p.y; v3 q = p + V(-.52f, .92f, -.42f) * (k / .92f); float r = len2(q.x + 1.52f, (q.z + 1.22f) * .8f); return .06f + .94f * ss(.42f, .20f, r + .05f * ns(V(q.x * 5, 1, q.z * 5))); };
