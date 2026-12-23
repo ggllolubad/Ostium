@@ -43,7 +43,7 @@ function draw(f) {
     B.dust(f, [[300, 1080], [710, 1080], [710, 1360], [300, 1360]], 420, [[310, 1330], [710, 1320]], { reach: 0.75, k: 1.3 }); });
     B.mould(f, [396, 1260], 36, 20, { k: 1.3 }); B.mould(f, [352, 1100], 14, 26, { k: 1.2 }); B.mould(f, [620, 1290], 26, 14, { k: 1.2 }); B.mould(f, [470, 1180], 16, 12, { k: 1.1 });
     const p = [[500, 1080], [566, 1070], [574, 1140], [504, 1150]].map(q => [...q, 1]); B.form(f, p, B.CL(f, C.linenD, { cast: false, inkW: 1.4, inkHeavy: 2.2 }), () => FL([[490, 1110], [580, 1104], [580, 1160], [490, 1160]], C.linenD.d, 0.6)); for (let i = 0; i < 4; i++) for (const t of [0.15, 0.4, 0.65, 0.9]) { const m = lerp(p[i], p[(i + 1) % 4], t), z = mul(norm(sub(m, [536, 1110])), 6); f.line([sub(m, z), add(m, z)], 1.8, '#cfc8ab'); }
-  }, [['torso', side([530, 800], [0.2, -1], 220)], ['skirt', side([530, 800], [-0.2, 1], 220)]]);
+  }, [['torso', side([530, 800], [0.2, -1], 90)], ['skirt', side([530, 800], [-0.2, 1], 220)]]);
   f.bone('skirt'); B.ice(f, [[350, 1302, 30, 6], [412, 1320, 20, 5], [500, 1312, 34, 6], [548, 1314, 18, 4], [634, 1306, 30, 6], [676, 1296, 18, 4]].map(([x, y, l, w]) => [x, y, Math.min(l, GY - y - 2), w]));
 
   // ---- the apron: a tanner's hide, stiff, salted white along its folds
@@ -93,7 +93,10 @@ function draw(f) {
   f.bone('torso'); { const a = [486, 664], b = [560, 572]; f.line([a, b], 9, INK); f.line([a, b], 5.4, '#d6cba8'); f.line([lerp(a, b, 0.06), lerp(a, b, 0.9)].map(q => add(q, [1, -1])), 1.6, '#f6efd4'); const e = lerp(a, b, 0.9); f.line([e, add(e, [14, 26]), [548, 660], [520, 710], [500, 760]], 2, '#d8d2b8'); }
 
   // ---- the bowl, the hand under it, and the hand over it
+  // the last turns of linen run over the far wrist, so hand and arm are one
+  const wrist = () => { const w = [[806, 928], [872, 898], [897, 950], [878, 990], [842, 1010], [814, 1001], [800, 970]]; B.form(f, w, B.CL(f, C.linenD, { cast: false, inkW: 1.8, inkHeavy: 3 }), () => { FL([[790, 1000], [850, 985], [910, 930], [910, 1040], [790, 1050]], C.linenD.d, 0.6); for (const k of [0, 24, 50]) f.line([[798 + k, 962 - k * 0.3], [826 + k * 0.9, 996 - k * 0.2], [842 + k * 0.9, 1036 - k * 0.4]], 2.4, INK, { op: 0.75 }); }); };
   f.bone('hand_f'); const palm = F3.hand(f, WF, -0.06, 176, greenF, { view: 'back', fl: -1, curls: [0.5, 0.42, 0.36, 0.3], cdir: -1, spread: 0.1, sq: 0.9, thumb: null });
+  f.bone('hand_f'); wrist();
   f.bone('bowl'); const bw = 146, F = q => q.map(([x, y, z]) => [BC[0] + x * bw, BC[1] + y * bw, z]), W = C.wood;
   f.flat(F(ell([0, 0], 1, 0.17, 0, 26)), '#1a1714', { stroke: INK, sw: 3 });
   { const s = F([[-0.9, 0], [-0.7, -0.12], [-0.46, -0.24], [-0.24, -0.3], [0.0, -0.4], [0.2, -0.31], [0.44, -0.28], [0.66, -0.13], [0.9, 0], [0.4, 0.14], [-0.4, 0.14]]), S = pal('#b3bab2', { d: '#6d7b7d', dd: '#3b4649', l: '#eef2ea' }); B.form(f, s, { fill: S.c, shadow: S.d, light: S.l, shade: 0.2, inkW: 1.6, inkHeavy: 3, hatch: false }, () => { FL(F([[-1, -0.2], [-0.24, -0.3], [-0.16, -0.05], [-0.3, 0.2], [-1, 0.2]]), S.d, 0.7);

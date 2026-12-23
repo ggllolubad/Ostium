@@ -128,7 +128,7 @@ function jotunThane() {
     // hide lashed round the grip
     for (let i = 0; i < 7; i++) { const t = -0.13 + i * 0.042; f.stroke([q(t, -28), q(t + 0.026, 0), q(t + 0.03, 28)], 21, INK); f.stroke([q(t, -27), q(t + 0.026, 0), q(t + 0.03, 27)], 15, i % 2 ? '#54412f' : '#6b5440'); f.stroke([q(t + 0.004, -18), q(t + 0.022, -4)], 4, '#a68d6f', { op: 0.7 }); }
     f.stroke([q(0.17, 20), q(0.24, 60), q(0.22, 96)], 9, INK); f.stroke([q(0.17, 20), q(0.24, 60), q(0.22, 94)], 5.4, '#6b5440');
-    run(q(1.02, 60), 26, 6); f.flat(ell(add(CL, [20, 68]), 92, 9, 0, 16), '#bcd3dc', { op: 0.55 }); }
+    run(q(1.02, 60), 26, 6); f.bone('root'); f.flat(ell(add(CL, [20, 68]), 92, 9, 0, 16), '#bcd3dc', { op: 0.55 }); f.bone('club'); }
 
   const nnA = (v => [-v[1], v[0]])(norm(sub(WN, EN)));
   // ================= the near arm: from the shoulder blade's hill to the grip
