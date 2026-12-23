@@ -1416,7 +1416,7 @@ func _begin_run() -> void:
 		Run.r.commission = hub_commission   # only a Hunt is sent after a ruler
 		Run.save()
 	UiFeel.forget()
-	UiFeel.seal(104.0)
+	UiFeel.seal(104.0, Vector2(-1, -1), 0.06)
 	Sfx.play("door.open")
 	if co.session():
 		co.set_out(false)   # every player goes down together; the map is drawn on each machine alike
@@ -3833,7 +3833,7 @@ func show_reward() -> void:
 				for j in min(3, cards.size()):
 					_magnify(_card(cards[j], Vector2(x + 220 - 1.5 * UiCard.W * 0.62 - 12 + j * (UiCard.W * 0.62 + 12), 550), 0.62))
 				var key: String = sk
-				_go("Become " + subs[sk], Vector2(x + 60, 736), Vector2(320, 56), func(): UiFeel.seal(); Sfx.play("levelup"); h.subclass = key; Run.path_taken(h); next.call())
+				_go("Become " + subs[sk], Vector2(x + 60, 736), Vector2(320, 56), func(): UiFeel.seal(0.0, Vector2(-1, -1), 0.06); Sfx.play("levelup"); h.subclass = key; Run.path_taken(h); next.call())
 				i += 1
 		"talent":
 			var h: Dictionary = Run.r.heroes[p.hero]
@@ -3852,7 +3852,7 @@ func show_reward() -> void:
 				var k: String = picks[i]
 				var t: Dictionary = Run.C.talents[k]
 				_talent(k, t, Vector2(800 - 630 + i * 430, 500), Vector2(400, 250), func():
-					UiFeel.seal(74.0)
+					UiFeel.seal(74.0, Vector2(-1, -1), 0.06)
 					Sfx.play("levelup")
 					h.talents.append(k)
 					if t.has("remove"):
@@ -4173,6 +4173,8 @@ func show_end() -> void:
 	lines += Run.r.log.slice(max(0, Run.r.log.size() - 6))
 	var hs: Array = Run.r.heroes
 	var x := 800 - hs.size() * 110
+	if not Run.r.get("opened", []).filter(func(w): return Demo.world_in_demo(w)).is_empty():
+		get_tree().create_timer(0.55).timeout.connect(UiFeel.unseal.bind(Vector2(800, 384), 120.0, false, "door.unlock"))   # a door's seal gives
 	for h in hs:
 		_oval(h, Vector2(x + 40, 190), 140)
 		x += 220
