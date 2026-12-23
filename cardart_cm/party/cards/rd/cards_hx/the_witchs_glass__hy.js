@@ -5,7 +5,7 @@ const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../part
 module.exports = () => {
   const C = hy.card('the_witchs_glass', { land: [404, 300] }), lit = '#fff4c8', L = N.cottageLight(C), c = [398, 300], R = 186;
   L.out(() => { const k = 1.26, M = Y.foe(C, [[934, 850], [930, 700], [920, 540], [902, 412], [866, 312]], k, -1, { L: [1000, 0], lit, eyes: 'wide', rimW: 5, alw: 4.6, seed: 5, head: 2, shadow: false });
-    M.axe([970, 440], [1030, 504], [984, 400], -116, 104, 70, -1, 96); J.up(C, M, [856, 448], [790, 540], [738, 408], true); });
+    M.axe([970, 440], [1030, 504], [984, 400], -116, 104, 70, 1, 96); J.up(C, M, [856, 448], [790, 540], [738, 408], true); });
   L.frame();
   C.raw(`<ellipse cx="430" cy="548" rx="250" ry="24" fill="#58c070" opacity="0.55" filter="url(#soft)"/><ellipse cx="450" cy="546" rx="120" ry="10" fill="#e0ffb0" opacity="0.8" filter="url(#soft)"/>`);
   N.witchBall(C, c, R, [c[0], 44], P => { N.roundRoom(C, P);

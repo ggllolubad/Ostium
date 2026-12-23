@@ -1,14 +1,16 @@
 'use strict';
-// Scourge (batch bw-b2, 2026-12-22). A small bare chapel by day, nobody in it but him. He stands bowed before the altar in the one shaft of light -> with his own hand he has swung a five-tailed scourge back over his own shoulder -> its iron knots have bitten his back plate, and blood flies from the joints behind it. His other hand rests flat on the altar's edge.
-// Anchor: his raised fist. Layers: chapel -> far arm -> him -> tails over his back -> handle -> fist -> blood, sparks.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), P2 = require('../r2parts'), B4 = require('../parts_bw4'), { hy, f, smooth, INK } = K;
+// Scourge (batch bw-b2, 2026-12-22; restaged 2026-12-22 under the owner's rule that a hero never harms himself). A small bare chapel by day. A foe has come up behind him and swung a five-tailed scourge across his plated back and shoulder ->
+// the iron knots have bitten: blood runs from the joints of the plate -> but the tails are caught on the thorns that stand on his armour, pulled tight as bowstrings, and the foe's arm is stopped short. He stands and takes it, head up, mace low.
+// Anchor: the taut tails between the foe's fist and the thorns. Layers: chapel -> foe -> him -> thorns -> tails, knots, blood -> handle, foe's fist.
+const K = require('../r2kit'), F9 = require('../parts_fix9'), F5 = require('../parts_fix5'), A = require('../parts_al'), A5 = require('../parts_al5'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), P2 = require('../r2parts'), B4 = require('../parts_bw4'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('bw_k_scourge', { land: [560, 240] }); B4.penitentChapel(C);
-  const g = [530, 104], R = W.him(C, { torso: 24, head: 18 }, { at: [432, 378], scale: 0.86, feet: { n: [362, 562], f: [530, 558] }, lit: { dx: -7, dy: 6, rim: '#fff0c8' } }, { n: { to: g, len: 1.35, bend: -1, grip: 222 }, f: { to: [796, 354], open: true, len: 1.95, bend: 1, spread: 0.3, curl: 0.1 } });
-  R.shadow(606); R.draw(); const bk = (x, y) => R.P('torso', [R.h.J.pelvis.pivot[0] + x, R.h.J.pelvis.pivot[1] + y]);
-  const T = [[[400, 6], [330, 40], [330, 120], bk(-84, -196)], [[380, 0], [290, 50], [286, 150], bk(-92, -160)], [[366, -4], [252, 60], [246, 180], bk(-96, -122)], [[350, -6], [212, 70], [208, 214], bk(-96, -84)], [[340, -8], [176, 60], [140, 150], [168, 226]]];
-  B4.scourge(C, g, 222, T, { len: 84 }); R.top('n', ['hand'], true);
-  for (const [x, y, l, w] of [[-84, -196, 60, 6], [-90, -160, 84, 7], [-94, -122, 56, 6], [-92, -84, 66, 6]]) PV.bleed(C, [bk(x, y)[0] + 6, bk(x, y)[1] + 8], l, w, l);
-  const z = bk(-100, -130); for (let i = 0; i < 12; i++) { const a = (150 + i * 13) * Math.PI / 180, l = 40 + (i * 37) % 90; P2.bloodDrop(C, [z[0] + Math.cos(a) * l, z[1] + Math.sin(a) * l * 0.9], 4 + (i % 4) * 1.6); }
+  const C = hy.card('bw_k_scourge', { land: [500, 220] }), lit = '#fff0c8', L = [700, 160]; B4.penitentChapel(C, { win: [482, 34] });
+  const g = [318, 150], M = Y.foe(C, [[150, 690], [154, 540], [160, 390], [170, 268], [180, 212]], 0.84, 1, { L, lit, eyes: 'wide', seed: 6, head: 2, rimW: 4, glow: 0.12 });
+  A5.foeArm(C, M, [172, 300], [268, 300], [g[0], g[1] + 4], 0.9, { hand: null, r: [38, 31, 19] });
+  const R = W.him(C, { torso: 4, head: 4 }, { at: [640, 352], scale: 0.93, feet: { n: [588, 560], f: [706, 556] }, lit: { dx: -6, dy: 5, rim: lit } }, { n: { to: [610, 402], len: 1.35, bend: -1, mace: true, grip: 126, maxBend: 100 }, f: { to: [770, 408], len: 1.35, bend: 1, grip: -60 } }); R.shadow(606); R.draw();
+  const bk = (x, y) => R.P('torso', [R.h.J.pelvis.pivot[0] + x, R.h.J.pelvis.pivot[1] + y]);
+  // the other thorns of his plate, free
+  for (const [x, y, d, l] of [[-8, -238, -84, 54], [14, -214, -52, 46], [-64, -58, 170, 46], [-22, -178, 200, 40]]) W.ironSpike(C, bk(x, y), d, l, 9, { lx: -1, lit });
+  F9.caughtScourge(C, M, g, 24, [bk(-40, -226), bk(-78, -190), bk(-92, -140), bk(-92, -88)], { lit });
   return C.svg();
 };

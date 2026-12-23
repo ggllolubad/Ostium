@@ -2,7 +2,7 @@
 // Bright Margin (EA, 2026-12-22). A singers' gallery, tall candles burning. A foe has laid its hand on the open choir book -> the painted border of that page has come alive, each of its four sides in another course -> all four climb off the page
 // up the foe's sleeve. He has his finger on the edge of the page and looks up at it. The version's own course is the one that has climbed farthest.
 // Layers: church -> foe -> him -> desk, book -> living border -> foe's arm on the page -> courses on the arm -> his arm, hand.
-const { K, A, PV, M, E, E4, E5, E6, hy, f, smooth, G, foe7, him7, lerp, mix, clip, shadow, V3, tendril, choirGallery, choirMargin } = require('../parts_el7');
+const { K, A, PV, M, E, E4, E5, E6, hy, f, smooth, G, foe7, him7, lerp, mix, clip, shadow, V3, rng, tendril, choirGallery, choirMargin } = require('../parts_el7');
 module.exports = (course = 'fire') => {
   const C = hy.card('el_bright_margin', { land: [700, 440], course }), cl = M.CC[course][3], i0 = M.COURSES.indexOf(course), CS = [0, 1, 3, 4].map(k => M.COURSES[(i0 + k) % 6]);
   choirGallery(C);
@@ -17,16 +17,18 @@ module.exports = (course = 'fire') => {
   M.light(C, course, [700, 470], 200, 0.6);
   // the four sides of the foe's page: right side = the version's course, then foot, top, gutter
   const S = rt.sides, own = [[1, 1], [3, 2], [0, 3], [2, 0]]; for (const [s, k] of own) if (s && s !== 2 && (CS[k] === 'toxin' || CS[k] === 'water')) E4.living(C, S[s], 11, CS[k], { seed: 4 + s, k: 0.8 }); else E5.flow(C, CS[k], [{ q: S[s].filter((_, i) => i % 4 === 0), W: s === 0 ? [3, 5, 5, 3] : [5, 7, 7, 5] }], { up: -80, k: 0.55, lively: 0.9, seed: 4 + s });
-  // its arm down on the page
-  const sh = [886, 330], el = [858, 452], wr = [742, 484]; M.light(C, course, [850, 400], 130, 0.75); F.arm(U(sh), U(el), U(wr), 'open'); F.eyes();
-  // the four of them going up its sleeve: each from its own side of the margin, the version's own the farthest
-  const aw = 34, armO = [[886 - aw, 330], [858 - aw * 0.95, 430], [736, 460], [738, 506], [862, 486], [858 + aw, 462], [886 + aw, 336]], AF = { outline: armO, eyesAt: F.eyesAt }, c4 = CS;   // CS[0] the version's own
-  tendril(C, c4[3], [[598, 500], [630, 520], [676, 508], [716, 496], [744, 490]], 4.2, { seed: 3, curl: -1 });
-  tendril(C, c4[2], [[700, 566], [736, 548], [752, 512], [782, 494], [812, 470]], 4.4, { seed: 5, curl: -1 });
-  tendril(C, c4[1], [[700, 404], [752, 420], [796, 440], [836, 446], [862, 420], [868, 384]], 4.6, { seed: 7 });
-  tendril(C, c4[0], [[832, 540], [866, 510], [890, 462], [868, 420], [898, 376], [880, 336], [896, 316]], 5.4, { seed: 9, leaf: 13, curl: -1 });
-  for (const [k, p, R, s] of [[3, [756, 482], 15, 4], [2, [808, 474], 17, 6], [1, [858, 424], 20, 3], [0, [886, 350], 27, 5]]) { if (c4[k] === 'water' || c4[k] === 'toxin') V3.soaked(C, M, c4[k], AF, [p[0], p[1] - 2], R * 1.05, { seed: s }); else { E6.take6(C, c4[k], AF, { c: [p[0], p[1] + R * 0.5], r: R }, { seed: s }); E6.hit6(C, c4[k], p, c4[k] === 'lightning' ? R * 0.62 : R, { dir: [0.4, -1], seed: s, avoid: F.keep(40) }); } }
+  // the shoots of the other three stay in the border: each one curl lifted off it
+  for (const [k, q, sd, cu] of [[3, [[598, 470], [614, 458], [626, 440]], 3, 1], [2, [[652, 566], [664, 548], [684, 540]], 5, -1], [1, [[668, 402], [682, 420], [702, 424]], 7, 1]]) tendril(C, CS[k], q, 3.4, { seed: sd, leaf: 8, curl: cu });
+  // its arm down on the page, and the one thick vine off the right margin that winds up it: the turns behind the arm first
+  const sh = [886, 330], el = [858, 452], wr = [742, 484], AX = PV.curve([[800, 470], [834, 460], [858, 440], [872, 392], [884, 344], [896, 306]], 60), hz = t => (t < 0.35 ? 27 : 33) * (1 - Math.max(0, t - 0.82) * 1.4), hx = t => { const i = Math.min(59, Math.floor(t * 60)), a = AX[i], b = AX[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, o = Math.cos(t * 15.4 + 0.2) * (hz(t) + 7); return [a[0] - (b[1] - a[1]) / l * o, a[1] + (b[0] - a[0]) / l * o]; }, turn = (t0, t1) => Array.from({ length: 9 }, (_, i) => hx(t0 + (t1 - t0) * i / 8)), T0 = Math.PI / 15.4, o0 = -0.2 / 15.4;
+  M.light(C, course, [850, 400], 130, 0.75); for (const i of [1, 3]) tendril(C, CS[0], turn(o0 + T0 * i - 0.01, o0 + T0 * (i + 1) + 0.01), 4.6, { seed: 9 + i, leaf: 22, fat: 0.4, every: 24, tail: false });
+  F.arm(U(sh), U(el), U(wr), 'open');
   for (const [w, o] of [[6, 0.35], [2.6, 0.95]]) C.raw(`<path d="${smooth([[858, 326], [844, 380], [829, 440], [788, 455], [746, 461]], false)}" stroke="${mix(cl, '#ffffff', 0.3)}" stroke-width="${w}" fill="none" stroke-linecap="round" opacity="${o}"/>`);
+  tendril(C, CS[0], [[838, 566], [842, 536], [834, 512], ...turn(0.004, o0 + T0)], 5.8, { seed: 9, leaf: 24, fat: 0.4, every: 26, tail: false });
+  tendril(C, CS[0], turn(o0 + T0 * 2 - 0.01, o0 + T0 * 3 + 0.01), 5.2, { seed: 11, leaf: 23, fat: 0.4, every: 26, tail: false });
+  tendril(C, CS[0], turn(o0 + T0 * 4 - 0.01, 0.985), 4.6, { seed: 13, leaf: 21, fat: 0.4, every: 24, curl: -1 });
+  // the course alive on it, small, at a few leaves
+  for (const [t, z] of [[o0 + T0 * 0.5, 22], [o0 + T0 * 2.5, 25], [o0 + T0 * 4.45, 28]]) { const p = hx(t); if (course === 'lightning') M.arc(C, [p[0] - z, p[1] + z * 0.3], [p[0] + z, p[1] - z * 0.7], { w: 4, w1: 1.4, s: 0.2, seed: Math.round(t * 90), br: 3, deep: 0, depth: 4 }); else if (course === 'water' || course === 'toxin') V3.drip(C, [p, [p[0] - 1, p[1] + z * 0.7], [p[0] - 2, p[1] + z * 1.5]], 6, rng(Math.round(t * 99)), { col: M.CC[course][0], dp: '#0c2436', lt: '#f4ffff', lw: 2 }); else M.lick(C, course, p, z, { seed: Math.round(t * 50) + 3 }); }
   F.eyes();
   // his finger on the edge of the page
   const H = E4.handPoint(C, wr1, pg, hk, { course }), Sl = E6.sleeve6(C, m.el_n, wr1, pg, 30 * hk, {}); m.top('n', ['sleeve']); Sl.back(); H.draw(); Sl.front(); m.top('n', ['sleeve']);

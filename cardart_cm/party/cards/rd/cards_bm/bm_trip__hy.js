@@ -9,8 +9,8 @@ module.exports = () => { const C = hy.card('bm_trip', { land: [610, 270] }), lit
   const F = { L, lit, glow: 0.14, rimW: 4, shadow: false }, kf = 0.76, M0 = PV.cloak(C, { spine: [[-300, 0], [-300, 10], [-300, 20], [-300, 30], [-300, 40]], k: 0.1, ...F }), Z = q => q.map(([x, y]) => [552 + (x - 572) * 0.78, 424 + (y - 416) * 0.78]);
   // one boot kicked up free, the other on the beak: the beak goes behind the ankle and its point comes out above
   BM.foeLeg(C, M0, [528, 414], [616, 376], [664, 296], -14, 0.66); BM.foeLeg(C, M0, [530, 430], [an[0] - 104, an[1] - 8], an, 70, 0.66);
-  const wn = [196, 556], M = Y.foe(C, [[556, 424], [500, 420], [444, 428], [384, 448], [336, 470]], kf, -1, { ...F, eyes: 'wide', seed: 5, head: -72, w: [56, 66, 78, 88, 46], hem: true, far: { el: [272, 520], wr: [168, 512], hand: 'open' } });
+  const wn = [232, 566], M = Y.foe(C, [[556, 424], [500, 420], [444, 428], [384, 448], [336, 470]], kf, -1, { ...F, eyes: 'wide', seed: 5, head: -72, w: [56, 66, 78, 88, 46], hem: true, far: { el: [262, 498], wr: [142, 458], hand: 'open' } });
   // the robe rucked up over the thighs as it falls: it slides back in loose folds and hangs to the setts
   require('../parts_fix8').hemFall(C, M, Z([[508, 344], [556, 346], [598, 356], [630, 372]]), Z([[640, 392], [622, 404], [628, 428], [604, 436], [612, 466], [586, 470], [588, 498], [560, 494], [546, 512], [522, 496], [500, 478]]), [[[540, 356], [576, 392], [584, 440]], [[566, 356], [604, 384], [612, 410]], [[520, 380], [546, 430], [556, 474]], [[500, 410], [516, 450], [524, 482]]].map(Z));
-  F9.handWater(C, wn, 1, 'under'); M.arm([404, 484], [322, 566], wn, 'open'); F9.handWater(C, wn, 1, 'over');
+  F9.handWater(C, wn, 1, 'under'); M.arm([410, 486], [352, 578], wn, 'open'); F9.handWater(C, wn, 1, 'over');
   W.sword(C, [120, 330], [30, 268], { w: 10 }); return C.svg(); };

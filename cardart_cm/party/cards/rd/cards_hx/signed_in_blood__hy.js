@@ -8,7 +8,7 @@ module.exports = () => {
   M.sword([188, 252], [118, 318], [70, 280], 242, 116, 9);
   { const F = Z.frame([222, 318], 4); N.bloodName(C, (u, v) => F((u - 0.5) * 118, v * 25), 4.6, { runs: [[0.12, 66], [0.4, 96], [0.62, 54], [0.84, 74]], tail: false }); }
   M.arm([256, 250], [334, 322], [276, 372], 'open', true);
-  const q = [[716, 570], [262, 474], [352, 270], [790, 366]]; N.slopeDesk(C, q); const P = N.longWrit(C, q, { end: 0.3, rows: 6 }); N.bloodName(C, (u, v) => P(0.05 + u * 0.86, 0.47 + v * 0.105), 6.6, {});
+  const q = [[716, 570], [262, 474], [352, 270], [790, 366]]; N.slopeDesk(C, q); const P = N.longWrit(C, q, { end: 0.3, rows: 6 }); { const h0 = P(0, 0.01); require('../parts_hxu').rollEnd(C, [h0[0] - 24, h0[1] + 74], 17, 19); } N.bloodName(C, (u, v) => P(0.05 + u * 0.86, 0.47 + v * 0.105), 6.6, {});
   const s = 1.42, g = [648, 274], o = { at: [936, 446], scale: s, mirror: true, hide: ['pin', 'poppet', 'hand_n', 'hand_f'] }, w = [786, 468], R = U.fit(C, 'hexweaver', { torso: 10, head: 4 }, o, { n: w, f: g }); N.her(C, R, s, { dx: 6, dy: 3, rim: lit }, { k: 1.15 });
   const nib = P(0.905, 0.474), q0 = -67 * Math.PI / 180, along = l => [nib[0] + Math.cos(q0) * l, nib[1] + Math.sin(q0) * l], hk = 0.37, pt = along(46), ha = 170, wf = [pt[0] - Math.cos(ha * Math.PI / 180) * 172 * hk, pt[1] - Math.sin(ha * Math.PI / 180) * 172 * hk];
   // the bent wrist: skin from the forearm's end round into the hand, the rag below it

@@ -1,8 +1,19 @@
-# Card-art redraw: start a new chat here (updated 2026-12-22, 22:20)
+# Card-art redraw: start a new chat here (updated 2026-12-22, 23:05)
 
 ## Paste this as the first message of the new chat
-> Continue the Ostium card art. Set up the workspace from the `cardart-workspace` branch of ggllolubad/ostium (its README.md), then read cardart_cm/MIGRATION.md down to the end of section 0000, and the last 40 lines of cardart_cm/sheets/for_cole.md.
-> I have plenty of usage: run four builders at once and independent reviewers, all kept warm with SendMessage; look at every card full size before it ships; push in few, larger groups. Report only big milestones.
+> Continue the Ostium card art through the night: work without stopping until 8:00 a.m. Pacific, and do not wait for me. Set up the workspace from the `cardart-workspace` branch of ggllolubad/ostium (its README.md), then read cardart_cm/MIGRATION.md down to the end of section 0000 and the last 50 lines of cardart_cm/sheets/for_cole.md, and follow its NIGHT QUEUE.
+> I have plenty of usage: run four builders at once and independent reviewers, all kept warm with SendMessage; look at every card full size before it counts as finished. Push nothing to living-ink: finished cards go on the clean lists, sources and tools go to `cardart-workspace` after every round. Decide yourself; write questions for me into sheets/for_cole.md. Report at 8:00, or earlier only if everything is finished or blocked.
+
+## NIGHT QUEUE (in this order; four builders, so four lines run side by side)
+1. **Line A, Elementalist:** `m50_repairs.md` (group B, shared cures A to D first), then groups C and D of `el_pictures.md` (20 cards), then `el_repairs.md` (61). Seven versions a card.
+2. **Line B, Vessel:** his arms, girdle, thumb and sleeve stub at the source first, then `ve_pictures.md` groups A to H (85), `ve_repairs.md` (18). Brief: `brief_ve.md`.
+3. **Line C, Oracle, then Alchemist:** her arms at the source first (`or_repairs.md` says how), then `or_pictures.md` A to C (30), `or_repairs.md` (72), `al_pictures.md` (20), `al_repairs4.md` (45).
+4. **Line D, World and Shared:** `wo_pictures.md` (60, a world at a time), `sh_pictures.md` (49).
+5. **Between them, small jobs:** `m51_repairs.md` (13 Pursuivant), `m52_repairs.md`, `bw_scourge.md`, `newhero_look.md`, what is left of `pv_repairs.md`, `hx_repairs.md` "ALL (after m38)", `hx_live.md` ROUND 2, live_repairs 9, 11, 15, 18, 21, 24, blank backgrounds.
+6. **When the lists are empty:** render every finished card with the new heroes, look at each (`newhero_look.md`), then a last blind look over all 1,057.
+A builder takes 8 to 10 cards a round and its own parts file; retire it near 600,000 tokens and start a fresh one with the same brief. Copy `brief_ve.md` for a hero without a brief.
+**Staying awake:** never end a turn while no helper is running. Before a turn ends with helpers at work, set a check-in in this chat for 25 minutes later (send_later), so a lost message cannot stop the night. Save the branch after every round. The container may be lost: only what is on the branch survives (renders do not travel).
+**Limits of the night:** no push to living-ink or main; no change to heroes; a picture that would need Cole's yes is written down in for_cole.md and skipped.
 
 ## Ruling
 > **RULING (Cole, 2026-12-22 07:48). This replaces every content ban written in the night of 12-21/22.**
@@ -20,7 +31,7 @@
 - **Imagery:** raise only what an ordinary player would see unprompted or what he ruled out by name. "Defenceless foe with raised hands" is far-fetched to him: no weapon rule.
 - **Hexweaver:** face A2 is approved for everywhere. Here: her cards only. Her in-game figure, three paths, portraits and cover are the OTHER chat's work (sheets/hexface/install/INSTALL.md); do not touch the heroes here.
 - Judgment is mine on the rest: Witness Against It, Auto-da-fe, Blood Feather get the new pictures; Under Oath, Line Them Up, Clean Copy, Censer, Borrowed Strength, Stolen Hour keep theirs.
-- He wants to SEE the redrawn self-damage cards (Blood Offering, Old Wounds seen in first version; Blood Pact, Crow Skull, Pricked Thumb, Blood Debt, Cleansing Flame) before they go live.
+- He wants to SEE the redrawn self-damage cards before they go live. Sheet of all eight sent 22 Dec about 22:30 (Blood Offering, Blood Pact, Crow Skull, Old Wounds, Pricked Thumb, Blood Debt, Cleansing Flame, Blood Feather); no answer yet. Their drawing faults (m50) may be repaired meanwhile.
 
 ## THE BAR (Cole, 2026-12-22, 19:47). Replaces every softer reading of "A-"
 > "I want little to no comment of criticism on any of the art in the game." A- means the only remarks left are matters of taste or finish: a hue that might differ, how one part of a garment looks, an item that may not suit this character best.
@@ -40,15 +51,12 @@
 **PRE-RELEASE (Cole, 22:33): push nothing to living-ink.** Cards and the art team's branch `sharp-4k` are finished separately and merged together, on his word. Finished cards go on the clean lists; their sources live on this branch.
 **NEW HEROES (Cole, 22:22):** every card shows the nine redrawn heroes of `sharp-4k`. They are installed here (party/*.js, party/worlds/*.js are real files; our few changes are listed in sheets/for_cole.md, 22:22). Before the merge: fetch sharp-4k again, take over newer figures, render EVERY card anew (the live ones too), look at each. First full render: out/n4/<hero> (script in this section's spirit: render_all.js per cards_<hero> folder), check not begun at 22:35.
 **Live:** Bulwark, Billman, Duelist complete; 45 more repaired older cards (group 3, build 51259903870 passed). 1,057 cards, 0 faults in artcheck.
-**Clean, not shipped:** `sheets/live_clean.txt` (older cards), `sheets/hx_clean.txt` (hers without a face), `sheets/hx_wait_face.txt` (hers, now rendered with A2 in out/hxA2; look, then ship).
-**Being drawn when this was written** (a new chat has none of these helpers; whatever is in the files is what counts):
-- Hexweaver: her 51 new cards are drawn; `hx_A2.md` (9 face faults), `hx_m43.md`, `hx_repairs.md` section "ALL (after m38)", `hx_live.md` ROUND 2, and the self-damage cards. All 84 of her cards re-rendered with A2: `out/hxA2`; review m48 (30 older ones) running.
-- Elementalist: `el_pictures.md` (40), `brief_el.md`. Group A drawn (parts_el7), group B drawn (parts_el8, second round after my look). Groups C and D not begun. Every card in 7 versions.
-- Pursuivant: rows of `pv_repairs.md` down to pv_lantern_quarrel are done (28 in review m49); go on from pv_double_charge. His body and bow: parts_pv4, parts_pv5.
-- Older cards: `al_repairs5.md` (11) and `live_repairs25.md` (17, with the new Scourge) are being repaired (parts_fix9). Next: `al_repairs4.md` (45), `el_repairs.md` (61), `or_repairs.md` (72, arms at the source first), `ve_repairs.md` (18, arms at the source first), live_repairs 9, 11, 15, 18, 21, 24.
-**Next never-redrawn:** Elementalist C, D; Vessel 85 (`ve_pictures.md`, `brief_ve.md` ready); then World about 67, Shared about 41, Oracle 30, Alchemist 20 (ids in `interim_t1.json`; pictures to be decided first, one table per hero, like ve_pictures.md).
+**Clean, not shipped:** `sheets/live_clean.txt` (older cards), `sheets/hx_clean.txt`, `sheets/hx_wait_face.txt` (hers; face A2 is in now: look, then clean). Their renders did not travel: render again before shipping.
+**Picture tables, all decided:** el, ve, or, al, sh (shared, afflictions, tokens), wo (world). Nothing is left without a picture.
+**State of the last helpers of the old chat:** see the end of sheets/for_cole.md.
+**The new Duelist is a bearded man** (pony tail, red sash). Old hand-drawn close-ups show a woman: mend them.
 **At the end:** renders again for the shared cleaver and hand; last look over all 1,057.
-**How a round goes:** builder reports -> I look at every card full size (`sheets/two.py`) -> `sheets/audit/blind.py mNN B:id ...` (next free: m51) -> strict reviewer who saw no source -> faults to the builder -> clean ids to live_clean -> ship about 40 to 60 at once (steps: README, `ship.py`, `mkimport.py`, `artcheck.py`, Patch-Note trailer, push to living-ink, both builds must pass).
+**How a round goes:** builder reports -> I look at every card full size (`sheets/two.py`) -> `sheets/audit/blind.py mNN B:id ...` (next free: m53) -> strict reviewer who saw no source -> faults to the builder -> clean ids to live_clean -> ship about 40 to 60 at once (steps: README, `ship.py`, `mkimport.py`, `artcheck.py`, Patch-Note trailer, push to living-ink, both builds must pass).
 **Do not:** let helpers write through symlinks into the game repo; edit party/dirAC2.js as if it were the game's (here it is a real file with the new head).
 
 ### Before that

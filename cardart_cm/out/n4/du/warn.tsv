@@ -1,0 +1,64 @@
+du_all_in	tilt 0 outside attack 2..8, clamped
+du_answering_steel	tilt 0 outside attack 2..8, clamped
+du_answering_steel	head 244,303,479,774 not wholly in the window
+du_answering_steel	forearm_n crosses the face
+du_barbers_trade	head 386,151,615,611 not wholly in the window
+du_bled_pale	tilt 0 outside attack 2..8, clamped
+du_blood_for_blood	head 260,241,506,588 not wholly in the window
+du_blood_for_blood	forearm_n crosses the face
+du_blood_for_blood	anatomy: shoulder_f at -147 degrees (allowed -118..190)
+du_bowl_passed_round	head 128,41,441,696 not wholly in the window
+du_charged_point	tilt 0 outside attack 2..8, clamped
+du_charged_point	head 179,201,435,715 not wholly in the window
+du_close_the_measure	tilt 0 outside attack 2..8, clamped
+du_drag_them_up	head -137,21,136,451 not wholly in the window
+du_duellists_eye	head 207,79,720,929 not wholly in the window
+du_find_your_feet	head 666,39,812,293 not wholly in the window
+du_find_your_feet	anatomy: ankle_f turned -71 degrees from rest (allowed -50..50)
+du_first_touch	tilt 0 outside attack 2..8, clamped
+du_full_letting	anatomy: ankle_f turned -55 degrees from rest (allowed -50..50)
+du_hanging_day	tilt 0 outside attack 2..8, clamped
+du_haul_forward	tilt -8 outside attack 2..8, clamped
+du_haul_forward	anatomy: shoulder_f at -132 degrees (allowed -118..190)
+du_heading_stroke	forearm_n crosses the face
+du_heading_stroke	anatomy: ankle_f turned -51 degrees from rest (allowed -50..50)
+du_hot_iron	tilt 0 outside attack 2..8, clamped
+du_in_the_wake	tilt 0 outside attack 2..8, clamped
+du_let_the_fever_out	anatomy: ankle_n turned -109 degrees from rest (allowed -50..50)
+du_lunge	tilt 0 outside attack 2..8, clamped
+du_make_an_example	tilt 0 outside attack 2..8, clamped
+du_measure_the_neck	head 103,127,470,674 not wholly in the window
+du_measure_the_neck	forearm_n crosses the face
+du_mercy_stroke	anatomy: ankle_n turned -66 degrees from rest (allowed -50..50)
+du_mercy_stroke	anatomy: ankle_f turned -65 degrees from rest (allowed -50..50)
+du_nick_the_vein	head 219,220,429,604 not wholly in the window
+du_no_quarter	tilt 0 outside attack 2..8, clamped
+du_open_every_vein	head 163,169,452,698 not wholly in the window
+du_open_every_vein	forearm_n crosses the face
+du_open_guard	head 504,41,633,214 not wholly in the window
+du_quick_hands	tilt 0 outside attack 2..8, clamped
+du_quick_hands	forearm_n crosses the face
+du_red_hands	tilt 0 outside attack 2..8, clamped
+du_red_hands	head 524,191,696,582 not wholly in the window
+du_second_intention	tilt 0 outside attack 2..8, clamped
+du_second_intention	forearm_n crosses the face
+du_second_intention	anatomy: ankle_f turned -63 degrees from rest (allowed -50..50)
+du_sighting_cut	tilt 0 outside attack 2..8, clamped
+du_sighting_cut	head 194,85,569,738 not wholly in the window
+du_sighting_cut	forearm_n crosses the face
+du_slip_and_cut	tilt 0 outside attack 2..8, clamped
+du_square_tip	anatomy: ankle_f turned -55 degrees from rest (allowed -50..50)
+du_staunch	head 430,28,612,458 not wholly in the window
+du_staunch	anatomy: ankle_f turned -63 degrees from rest (allowed -50..50)
+du_sweep	tilt 0 outside attack 2..8, clamped
+du_sweep	anatomy: ankle_f turned -65 degrees from rest (allowed -50..50)
+du_the_bowl_runs_over	forearm_n crosses the face
+du_the_endless_measure	anatomy: ankle_f turned -70 degrees from rest (allowed -50..50)
+du_the_long_sentence	anatomy: ankle_f turned -68 degrees from rest (allowed -50..50)
+du_turn_of_the_wrist	tilt 0 outside attack 2..8, clamped
+du_turn_of_the_wrist	head -360,-109,368,920 not wholly in the window
+du_turn_the_parry	anatomy: ankle_f turned -78 degrees from rest (allowed -50..50)
+du_two_blades_one_heart	head 435,178,842,754 not wholly in the window
+du_two_step	tilt 0 outside attack 2..8, clamped
+du_two_step	head 448,-370,621,64 not wholly in the window
+du_untouchable	anatomy: ankle_n turned -61 degrees from rest (allowed -50..50)

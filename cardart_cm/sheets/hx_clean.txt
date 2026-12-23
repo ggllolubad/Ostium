@@ -7,3 +7,5 @@ the_final_hour
 pawned_charm
 the_witchs_glass
 mourning_pin
+or_wring_the_bird
+old_wounds

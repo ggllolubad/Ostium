@@ -12,7 +12,7 @@
 // figure is placed so its knee and shin sit on the floor; the cleaver bites a point of the face's own frame.
 // Layers: floor (fades) -> distant foes -> prop stick -> figure (no slung pavise) -> pavise (edge strip, paint, form
 // shading over it, ridge, chips, gouges, mud, iron edging and nails) -> cleaver -> bow and near fist over the rim.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), HX = require('../parts_hx'), G = require('../parts_pv4'), V = require('../parts_pv5'), { hy, f, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), HX = require('../parts_hx'), G = require('../parts_pv4'), V = require('../parts_pv5'), Q6 = require('../parts_pv6'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_pavise', { land: [900, 200] });
   P.inkDefs(C);
@@ -21,28 +21,28 @@ module.exports = () => {
   const o = { at: [330, floorY - 184 * s], scale: s, lit: { dx: -5, dy: 4, rim: '#ffd8a0' } }, him = G.bowman(C, base, o, { deg: 2, state: 'loaded', cant: 40, span: 1.15, head: 'heavy', vane: '#f2e8c8', gf: 2.75 }), X = him.X, B = { at: (t, y) => X.P(t, -y, 6) };
   A.palisade(C, { seed: 12, top: 232, sky: ['#3a2434', '#d08850'], stake: [104, 80, 62], lit: '#ffd8a0' });
   // the foes the cleaver came from, coming on at the right, further off (darker, smaller)
-  { const L = [780, 120], lit = '#ffdca8'; A.cloak(C, { spine: [[1056, 588], [1054, 510], [1048, 430], [1040, 366], [1030, 334]], k: 0.6, face: -1, head: 4, L, lit, eyes: 'slit', seed: 8, glow: 0.24, near: { el: [1012, 450], wr: [980, 482], hand: 'fist' } });
+  { const L = [780, 120], lit = '#ffdca8'; C.raw('<path d="M812,352L850,352L850,404L822,404Z" fill="#33251c"/>'); A.cloak(C, { spine: [[1056, 588], [1054, 510], [1048, 430], [1040, 366], [1030, 334]], k: 0.6, face: -1, head: 4, L, lit, eyes: 'slit', seed: 8, glow: 0.24, near: { el: [1012, 450], wr: [980, 482], hand: 'fist' } });
     A.cloak(C, { spine: [[912, 604], [906, 516], [896, 426], [884, 352], [868, 314]], k: 0.7, face: -1, head: 6, L, lit, eyes: 'wide', seed: 5, glow: 0.24, wind: 0.2, near: { el: [838, 452], wr: [806, 398], hand: 'open' }, far: { el: [946, 330], wr: [934, 262], hand: 'open' } }); }   // the near one has let go of the cleaver it left in the boards
   // ---- the pavise's frame. The rim runs under the stock (two points on its underside); the face hangs from it.
   // it stands right before him and faces front-right (toward the foes coming on from the right and toward us), so it
   // covers him from his back to his knee; the rim is level, at the height of the stock's underside where the stock
   // crosses its right part (the bow rests there and rises to his cheek)
-  const Wp = 2.4 * 101.28 * s * 0.97, tR = 1.95, xR = B.at(tR, 17)[0] + 26, xL = xR - Wp;   // its right part under the stock, the rest over his body
-  const r0 = B.at(tR, 17), ru = [1, 0.035], rimY = x => r0[1] + (x - r0[0]) * ru[1];
-  const bulge = 0.16 * Wp;   // how far the ridge stands out (toward the foes and us); shows as a shift to the right
+  const W0 = 2.4 * 101.28 * s * 0.97, Wp = W0 * 0.6, tR = 2.95, xR = B.at(tR, 17)[0] + 40, xL = xR - Wp;   // (2026-12-22) turned: its face looks at the foes and only a little toward us, so it stands between him and them, foreshortened; its left edge is the nearer one
+  const r0 = B.at(tR, 17), ru = [1, 0.075], rimY = x => r0[1] + (x - r0[0]) * ru[1];
+  const bulge = 0.16 * W0;   // how far the ridge stands out (toward the foes and us); shows as a shift to the right
   const dep = xi => bulge * (1 - Math.pow(Math.abs(xi), 1.25));   // the face's depth across it: a ridge at the middle
   // a point of the face: u 0..1 left to right, v 0..1 top to bottom
-  const at = (uu, v) => { const xi = uu * 2 - 1, x = xL + uu * Wp, yT = rimY(x) - dep(xi) * 0.1, yB = floorY + 6 - 4 * uu;
-    return [x + dep(xi) * 0.17, yT + (yB - yT) * v]; };
+  const at = (uu, v) => { const xi = uu * 2 - 1, x = xL + uu * Wp, yT = rimY(x) - dep(xi) * 0.1, yB = floorY + 10 - 22 * uu;
+    return [x + dep(xi) * 0.72, yT + (yB - yT) * v]; };
   // its outline, with rounded top corners
   const N = 40, top = [], RC = 0.07;
   for (let i = 0; i <= N; i++) { const uu = i / N; let v = 0; if (uu < RC) v = RC * 2.2 * (1 - Math.sqrt(1 - Math.pow((RC - uu) / RC, 2))); if (uu > 1 - RC) v = RC * 2.2 * (1 - Math.sqrt(1 - Math.pow((uu - 1 + RC) / RC, 2))); top.push(at(uu, v * 0.35)); }
   const outline = [...top, at(1, 1), at(0, 1)];
   const Dp = (pts, z = true) => 'M' + pts.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (z ? 'Z' : '');
   // the prop stick behind it: from under its top down and back to the mud behind (only its lower end shows past the edge)
-  P.haft(C, at(0.3, 0.2), [xL - 95, floorY + 2], { r: 8, col: '#5a4230' });
+  P.haft(C, at(0.1, 0.24), [xL - 74, floorY - 6], { r: 8, col: '#5a4230' });
   // the figure behind it
-  him.put();
+  G.soft(C, xL + Wp * 0.7, floorY + 2, Wp * 0.9, 12, 0.7); him.put();
   // the near edge: the boards' thickness, in shade
   const th = 10, e0 = at(0, 0.03), e1 = at(0, 1);
   C.cel(Dp([e0, [e0[0] - th, e0[1] + 4], [e1[0] - th, e1[1] - 2], e1]), '#3e3024', { w: 3, hatch: 0.25, tone: 0.15 });
@@ -80,7 +80,9 @@ module.exports = () => {
   C.raw(`<path d="${Dp(quad(-0.05, 1.05, -0.05, 1.05, 20))}" fill="url(#${gsh})"/>`);
   // the ridge: a lit crease on its right, a dark line on its left; the board joints showing faintly
   { const a = at(0.5, 0), b = at(0.5, 1); C.raw(`<path d="M${f(a[0] - 2)},${f(a[1])}L${f(b[0] - 2)},${f(b[1])}" stroke="#1e140a" stroke-width="3" opacity="0.7"/><path d="M${f(a[0] + 2)},${f(a[1])}L${f(b[0] + 2)},${f(b[1])}" stroke="#fff0cc" stroke-width="2.2" opacity="0.75"/>`);
-    for (const uu of [0.25, 0.75]) { const p = [at(uu, 0), at(uu, 1)]; C.raw(`<path d="${Dp(p, false)}" stroke="#2a1e12" stroke-width="1.2" opacity="0.3"/>`); } }
+    for (const uu of [0.25, 0.75]) { const p = [at(uu, 0), at(uu, 1)]; C.raw(`<path d="${Dp(p, false)}" stroke="#1e140a" stroke-width="2.6" opacity="0.75"/><path d="${Dp(p.map(q => [q[0] + 2.4, q[1]]), false)}" stroke="#fff0cc" stroke-width="1.2" opacity="0.4"/>`); }
+    // the boards' own grain under the worn paint
+    const r = A.rng11(6); for (let i = 0; i < 46; i++) { const uu = 0.04 + r() * 0.92, v = r() * 0.86, l = 0.06 + r() * 0.2, w = (r() - 0.5) * 0.02, q = [at(uu, v), at(uu + w, v + l * 0.5), at(uu, v + l)]; C.raw(`<path d="${K.smooth(q, false)}" stroke="${i % 4 ? '#2a1a0e' : '#f0dcb0'}" stroke-width="${f(0.9 + r() * 1.3)}" fill="none" opacity="${i % 4 ? 0.42 : 0.3}" stroke-linecap="round"/>`); } }
   // old gouges: cuts with a dark groove and a pale lip
   HX.cracks(C, at(0.22, 0.52), 28, 2, { lip: '#e0d0a8', groove: '#20160e', w: 2.6, a0: -30 });
   HX.cracks(C, at(0.82, 0.84), 22, 2, { lip: '#e0d0a8', groove: '#20160e', w: 2.4, a0: 200 });
@@ -90,11 +92,11 @@ module.exports = () => {
   { const tt = top.slice(2, -2); C.raw(`<path d="${Dp([...tt, ...tt.slice().reverse().map(p => [p[0] - 3, p[1] - 6])])}" fill="#6a6a68" stroke="${INK}" stroke-width="2"/>`); }
   C.raw(`<path d="${Dp(top.slice(3, -3), false)}" stroke="#b8b8b4" stroke-width="1.8" fill="none" opacity="0.75"/>`);
   for (let i = 0; i <= 12; i++) { const t = i / 12; for (const c of [at(0.025, 0.05 + t * 0.85), at(0.975, 0.05 + t * 0.85), at(0.07 + t * 0.86, 0.018)]) C.raw(`<circle cx="${f(c[0])}" cy="${f(c[1])}" r="2.8" fill="#8a8a88" stroke="${INK}" stroke-width="1"/><circle cx="${f(c[0] - 0.8)}" cy="${f(c[1] - 0.9)}" r="1" fill="#e8e8e4"/>`); }
-  // the mud heaped against its foot
-  { const pts = []; for (let i = 0; i <= 14; i++) { const t = i / 14, x = xL - 24 + (Wp + 50) * t; pts.push([x, floorY + 4 - Math.sin(Math.PI * t) * 13 - (i % 3) * 2]); }
-    C.cel(Dp([...pts, [xR + 26, 640], [xL - 24, 640]]), '#3e2e20', { w: 2.4, hatch: 0, tone: 0.18 }); C.raw(`<path d="${Dp(pts.slice(2, 13), false)}" stroke="#8a6c4c" stroke-width="2" fill="none" opacity="0.7"/>`); }
+  // it stands on the planks: its shadow at its foot
+  G.soft(C, xL + Wp * 0.5, floorY + 6, Wp * 0.8, 7, 0.75);
   // the cleaver bitten deep into the lit board, its handle standing out toward the foes
-  P.cleaver(C, at(0.74, 0.58), -24, 0.8);
-  // the bow lies on the rim; his fist round the stock over it
+  P.cleaver(C, at(0.66, 0.62), -20, 0.68);
+  // the bow lies on the rim: bow and hands once more over it
+  G.clip(C, `M${f(xL - 30)},100H900V470H${f(xL - 30)}Z`, () => G.bowman(C, base, { ...o, only: 'upper', glow: 0, lit: { dx: -5, dy: 4, rim: '#6a5a44' } }, { deg: 2, state: 'loaded', cant: 40, span: 1.15, head: 'heavy', vane: '#f2e8c8', gf: 2.75 }).put());
   return C.svg();
 };

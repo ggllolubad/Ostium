@@ -1,0 +1,15 @@
+'use strict';
+// Show Your Hand (pv-b2, 2026-12-22). A shed got up as a chapel, its window only painted cloth. He puts his boot to the false altar, bow up and spanned across him -> table, cloth and candles go over at the foe behind it -> it throws up its arms, and out of its wide sleeve flies what it was hiding there: a straw poppet stuck with pins.
+// Anchor: the poppet in the air. Drawn with him at the left, turned at the end. Layers: shed -> foe -> altar -> him, bow -> candles, poppet.
+const K = require('../r2kit'), PV = require('../parts_pv'), X = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), S2 = require('../parts_hx2'), { hy, f, smooth, INK } = K;
+module.exports = () => {
+  const C = hy.card('pv_show_your_hand', { land: [500, 250] }), lit = '#ffd8a0', L = [560, 120]; Z.falseChapel(C);
+  const M = Y.foe(C, [[930, 604], [936, 512], [946, 420], [956, 336], [946, 292]], 0.8, -1, { L, lit, eyes: 'wide', seed: 5, head: -14, rimW: 4 }); M.arm([968, 340], [1046, 320], [1064, 226], 'open', true); M.arm([930, 346], [838, 352], [796, 268], 'open');
+  Z.altarTable(C, [786, 596], 24, 300, 190);
+  const s = 0.86, bt = [214, 214], d = [0.985, -0.17], bw = PV.bow3(C, { butt: bt, dir: d }, { s: 0.94, cant: 62, state: 'loaded', span: 1.2, head: 'heavy' }), R = Z.him(C, { torso: -12, head: 8 }, { at: [250, 340], scale: s }, { n: bw.P(1.05, -14, 6), f: bw.P(2.5, -16, 0), feet: { n: [214, 586], f: [476, 420] } }, { lit }); PV.log('syh', JSON.stringify([R.J('foot_f')])); C.raw('<ellipse cx="226" cy="604" rx="90" ry="11" fill="#000" opacity="0.6" filter="url(#soft)"/>'); R.put(); bw.back(); R.over(['hand_f']); bw.front(); R.over(['hand_n']);
+  // what was on the altar
+  for (const [x, y, a] of [[596, 270, 58], [768, 330, 84]]) C.g(`translate(${x},${y}) rotate(${a})`, C2 => Z.taperLit(C2, [0, 0], 74, 24, { glow: 120, op: 0.7, pan: false }));
+  // the poppet, out of the sleeve
+  PV.arcStreak(C, [[790, 232], [772, 196], [752, 160]], 4, 26, { col: '#ffe8c0', op: 0.35 }); PV.halo(C, [716, 130], 130, 0.6, '#ffe0a8'); { const D = S2.strawDoll(C, [660, 62], -128, 158, { seed: 4 }); for (const [x, y, a] of [[-0.05, 0.4, 200], [0.06, 0.46, -20], [0.02, 0.3, -60]]) { const q = D.Q(x, y), t = a / 57.3, e = [q[0] + Math.cos(t) * 40, q[1] + Math.sin(t) * 40]; X.line(C, [q, e], 6, INK); X.line(C, [q, e], 2.8, '#e8ecf0'); C.raw(`<circle cx="${f(e[0])}" cy="${f(e[1])}" r="6" fill="#a8201c" stroke="${INK}" stroke-width="2.6"/>`); } }
+  PV.flipCard(C); return C.svg();
+};

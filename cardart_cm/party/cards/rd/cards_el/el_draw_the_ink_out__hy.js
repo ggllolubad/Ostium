@@ -1,7 +1,7 @@
 'use strict';
 // Siphon (EA, 2026-12-22). A camp surgeon's tent at dusk. The bulwark sits on a chest, a dark sickness in his shoulder plate. The elementalist holds a bent glass siphon in both fists, its short leg in the plate -> the sickness goes up through
 // the glass and over the bend -> and runs out of the long leg on to the foe that is leaping at them. Layers: tent -> door, chest -> foe -> bulwark -> him -> siphon -> fists -> what runs out -> hit.
-const { K, A, PV, M, W, E5, E6, V3, hy, f, smooth, G, foe7, him7, iceRush, gush, shadow, surgeonTent, darkVein, mix } = require('../parts_el7');
+const { K, A, PV, M, W, E5, E6, V3, hy, f, smooth, G, foe7, him7, iceRush, gush, solid, shadow, surgeonTent, darkVein, mix } = require('../parts_el7');
 module.exports = (course = 'fire') => {
   const C = hy.card('el_draw_the_ink_out', { land: [700, 340], course }), cl = M.CC[course][3], c = surgeonTent(C), gy = 640;
   W.doorAt(C, [78, 470], -8, 0.62);
@@ -12,17 +12,19 @@ module.exports = (course = 'fire') => {
   F.axe([30, -286], [88, -334], [66, -414], -84, 104, 62, -1, 66);
   const R = W.him(C, { torso: 4, head: 4 }, { at: hp, scale: bs, feet: { n: [hp[0] + 150, gy - 36], f: [hp[0] + 116, gy - 44] } }, { n: { to: [hp[0] + 104, hp[1] - 24], grip: 20, bend: 1, len: 1.3 }, f: { to: [hp[0] + 132, hp[1] - 34], grip: 20, bend: 1, len: 1.3 } });
   R.draw();
+  // his near thigh in plate, out from under the mail to the knee, the knee cop over the top of the shin; his fists on it
+  { const kn = R.J('shin_n'), hp2 = R.J('thigh_n'), a = [hp2[0] + (kn[0] - hp2[0]) * 0.3, hp2[1] + (kn[1] - hp2[1]) * 0.3 + 6], ST = { col: '#62646a', dark: '#17171a', lite: '#b8b4aa', w: 4.4, lx: -1 }; K.lit(C, () => { A.tube(C, [a, [(a[0] + kn[0]) / 2, (a[1] + kn[1]) / 2 - 3], [kn[0] - 4, kn[1]]], 52, 42, ST); for (const t of [0.42, 0.7]) { const p = [a[0] + (kn[0] - a[0]) * t, a[1] + (kn[1] - a[1]) * t]; C.raw(`<path d="M${G(p[0] - 4)},${G(p[1] - 24)}q9,24 0,47" stroke="#17171a" stroke-width="3" fill="none"/>`); } C.raw(`<path d="${smooth([[kn[0] - 20, kn[1] - 22], [kn[0] + 6, kn[1] - 27], [kn[0] + 25, kn[1] - 10], [kn[0] + 25, kn[1] + 14], [kn[0] + 8, kn[1] + 29], [kn[0] - 14, kn[1] + 22]])}" fill="#7a7c82" stroke="#17171a" stroke-width="4.4"/><path d="M${G(kn[0] - 8)},${G(kn[1] - 18)}q22,4 24,28" stroke="#d8d4c8" stroke-width="3" fill="none" opacity="0.7"/>`); }, { solid: 1 }); R.top('f', ['hand']); R.top('n', ['fore', 'hand']); }
   const sp = [R.sh_n[0] + 4, R.sh_n[1] + 52];
   const m = him7(C, null, [], { torso: 6, head: 2 }, { p: [500, 664], k: 0.87, course, bag: false }, () => ({ n: { to: [640, 296], grip: 16, bend: 1 }, f: { to: [560, 276], grip: 12, bend: 1 } }));
-  m.draw({ near: false });
+  m.draw();
   darkVein(C, course, sp, 36);
   const w = 11.5, q = [sp, [sp[0] - 26, sp[1] - 44], [sp[0] - 34, sp[1] - 110], [sp[0] - 6, sp[1] - 164], [sp[0] + 66, sp[1] - 176], [424, 232], [540, 271], [640, 296], [694, 318], [716, 352]]; E6.glassPipe(C, q, w, course, { seed: 5 });
   R.only(['head'], true);
   // what comes out of the long leg: on to the foe's front
   const e = [717, 356], h = F.at(16, 0.78); M.light(C, course, e, 60, 0.7);
   if (course === 'toxin') V3.slimeFlow(C, M, [[e[0], e[1] - 6], [752, 380], [800, 384], [h[0] + 6, h[1]]], 26, { seed: 5, w0: 0.42, hang: [[0.3, 40, 8], [0.5, 70, 11], [0.76, 44, 9]] }); else { if (course === 'void') gush(C, course, [e[0], e[1] - 4], 40, 11, [h[0], h[1]], { w: 58, back: 26, seed: 7 }); else if (course === 'frost') iceRush(C, [e[0] - 2, e[1] - 6], h, 7, 34, 44); else M.cast(C, course, [e[0] - 8, e[1] - 18], [h[0] + 4, h[1]], { w: { fire: 66, water: 50, lightning: 80 }[course], sag: 14, seed: course === 'fire' ? 9 : 5 }); }
-  if (course === 'water' || course === 'toxin') V3.soaked(C, M, course, F, [h[0] + 22, h[1] + 34], 50, { seed: 5 }); else { E6.take6(C, course, F, { c: [h[0] + 20, h[1] + 74], r: 50 }, { seed: 5 }); E6.hit6(C, course, h, 52, { dir: [1, 0], seed: 4, avoid: F.keep(40) }); }
-  F.eyes(); m.top('f', ['hand']); m.top('n'); m.eye(); m.veins('n');
+  solid(C, F, () => { if (course === 'water' || course === 'toxin') V3.soaked(C, M, course, F, [h[0] + 22, h[1] + 34], 50, { seed: 5 }); else { E6.take6(C, course, F, { c: [h[0] + 20, h[1] + 74], r: 50 }, { seed: 5 }); E6.hit6(C, course, h, 52, { dir: [1, 0], seed: 4, avoid: F.keep(40) }); } });
+  F.eyes(); m.top('f', ['hand']); m.top('n', ['hand']); m.eye(); m.veins('n');
   return C.svg();
 };
 module.exports.courses = true;

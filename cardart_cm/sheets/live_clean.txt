@@ -18,3 +18,12 @@ pv_heavy_quarrel
 pv_vow_of_silver
 pv_lantern_quarrel
 pv_witness_against_it
+pv_cranequin
+pv_volley
+pv_arbalest_bolt
+pv_goats_foot_lever
+pv_yield_ground
+pv_bodkin
+pv_hold_steady
+pv_aspergill
+pv_snap_shot

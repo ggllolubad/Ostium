@@ -1,7 +1,7 @@
 'use strict';
 // Bottomless Inkwell (EA, 2026-12-22). A village schoolroom at night, seen from beside the master's desk. A brass inkwell no bigger than a fist has gone over on the desk -> the course runs out of it without end, over the desk's edge, down the
 // two steps of the platform, over the floor -> round the hems of three foes that have come in. Everything on the floor plan in metres. Layers: room -> desk's things -> inkwell -> course -> foes, far to near -> course before them.
-const { A, PV, M, E5, E6, hy, f, smooth, G, foe7, V3, goose, villageSchool, inkwellBrass, ribbon, lerp, shadow } = require('../parts_el7');
+const { A, PV, M, E5, E6, hy, f, smooth, G, foe7, V3, goose, villageSchool, inkwellBrass, ribbon, solid, lerp, shadow } = require('../parts_el7');
 module.exports = (course = 'fire') => {
   const C = hy.card('el_bottomless_inkwell', { land: [420, 380], course }), cl = M.CC[course][3], c = villageSchool(C), P = c.P, D = c.D;
   // on the desk: the candle, two books, a sheet of copying
@@ -18,7 +18,7 @@ module.exports = (course = 'fire') => {
   const F3 = foe7(C, c, [feet[0].x, feet[0].z], { ...base, bend: [0, 2, 6, 14, 18], face: -1, head: 14, seed: 9, near: { sh: [6, -290], el: [-56, -226], wr: [-70, -140], hand: 'open' }, far: { sh: [44, -286], el: [96, -220], wr: [122, -148], hand: 'open' } });
   const F1 = foe7(C, c, [feet[1].x, feet[1].z], { ...base, bend: [6, 6, 10, 20, 24], face: -1, head: 14, seed: 5, far: { sh: [44, -288], el: [104, -232], wr: [92, -146], hand: 'open' } }); F1.axe([2, -286], [-62, -236], [-80, -320], -100, 92, 58, -1, 74);
   const F2 = foe7(C, c, [feet[2].x, feet[2].z], { ...base, bend: [0, 0, 2, 6, 8], face: -1, head: 10, seed: 7, near: { sh: [-4, -288], el: [-62, -224], wr: [-72, -306], hand: 'open' }, far: { sh: [36, -288], el: [88, -220], wr: [82, -136], hand: 'fist' } });
-  [[F3, 0], [F1, 1], [F2, 2]].forEach(([F, i]) => { if (course === 'toxin') V3.soaked(C, M, course, F, F.at(4, 0.1), 46 * F.k, { seed: 4 + i }); else E6.take6(C, course, F, { c: F.at(3, 0.1), r: 58 * F.k }, { seed: 4 + i, k: 0.8 }); F.eyes();
+  [[F3, 0], [F1, 1], [F2, 2]].forEach(([F, i]) => { if (course === 'toxin') V3.soaked(C, M, course, F, F.at(4, 0.1), 46 * F.k, { seed: 4 + i }); else solid(C, F, () => E6.take6(C, course, F, { c: F.at(3, 0.1), r: 58 * F.k }, { seed: 4 + i, k: 0.8 })); F.eyes();
     // the course's own wall before the hem, so it stands IN it
     for (const u of [-0.95, -0.55, -0.12, 0.3, 0.72, 1.05]) { const p = [F.p[0] + u * 78 * F.k, F.p[1] + (9 - Math.abs(u) * 7) * F.k]; if (course !== 'water' && course !== 'toxin') M.lick(C, course, p, (26 + 12 * Math.sin(u * 7 + i)) * F.k * 1.3, { seed: Math.round(u * 10) + 14 + i }); }
     if (course === 'water') A.foamEdge(C, PV.curve([[F.p[0] - 88 * F.k, F.p[1] - 6 * F.k], [F.p[0], F.p[1] + 8 * F.k], [F.p[0] + 88 * F.k, F.p[1] - 6 * F.k]], 40), [6 * F.k, 11 * F.k, 6 * F.k], { seed: 3 + i, n: 70, spread: 16 * F.k });

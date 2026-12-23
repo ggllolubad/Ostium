@@ -754,3 +754,29 @@ eq [[465.3391451649401,471.86500598153145],[147.33914516494008,567.8650059815315
 eq [[465.3391451649401,471.86500598153145],[147.33914516494008,567.8650059815315]]
 pv_cleansing_flame arms 0 0 fists n 752,528 f 834,440 head 694,160,864,348 pelvis 906,548
 eq [[465.3391451649401,471.86500598153145],[147.33914516494008,567.8650059815315]]
+pv_double_charge f hand 788,324 elbow 940,351 sh 1114,350
+pv_double_charge n hand 442,340 elbow 508,505 sh 540,692
+pv_double_charge nut 602,329 tips 483,594 577,60 nose 310,294
+pv_the_arbalest arms 0 0 fists n 880,246 f 838,176 head 884,34,1045,194 pelvis 972,372
+ar [[229.25089376000005,419.9],[453.57526717437884,434.41217679275275]]
+pv_show_your_hand arms 0 0 fists n 304,219 f 417,199 head 166,3,327,163 pelvis 250,340
+syh [[473.0703671701156,427.83855241629306]]
+pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 934,320 press 424,292 nose 321,276
+pv_the_pricking arms 0 0 fists n 452,470 f 634,318 head 370,122,553,324 pelvis 318,536
+bm_feed_the_line arms 0 0 fists n 171,122 f 241,131 head 150,55,223,129 pelvis 160,210
+pv_accusing_shot d 0.3 df 2.4 deg 25 m 355,188
+pv_ordeal_by_fire arms 0 0 fists n 238,274 f 292,282 head 138,25,277,169 pelvis 142,330
+bm_take_the_front arms 0 0 fists n 246,330 f 206,350 head 151,76,286,214 pelvis 286,366
+pv_deep_draw el 212,548 rn 6.1 nf 381,354 seat 383,322 tips 710,79 710,565
+pv_recant f 5.4 hf 330,156 h,map,J,P,tip,pts,bbox,most,bones,key,draw
+pv_recant door 654,266,753,615
+pv_recant shield Infinity,Infinity,-Infinity,-Infinity
+pv_recant hand_f Infinity,Infinity,-Infinity,-Infinity
+pv_recant hand_n 599,346,644,387
+pv_recant head 555,194,652,301
+pv_siege_quarrel d 0.7 m 356,285 F 785,464 eyes 924,257
+pv_cranequin_drill rf 2.9 rn 4.3 L 302 hub 381,352 nf 318,378 tips 597,413 502,157 head 329,9,512,195
+pv_siege_engine f 1.6 hf 880,369 tr 646,370 nose 190,304 tips 353,475 450,157
+pv_patient_hunter rn 1.5 rf 1.7 FL 539 kn 663,419 fn 673,543 head 694,78,845,227
+pv_accusing_shot d 0.3 df 2.4 deg 25 m 355,188
+pv_ordeal_by_water f 7.5 n 2.6

@@ -1,4 +1,5 @@
 # The Vessel's 85 never-redrawn cards (director, 2026-12-22). Card (name shown) | picture | PLACE | shot | side he is on
+# THE DUELIST IS A MAN on the new figures: read "he" wherever a row says she/her of the Duelist.
 # He is a tonsured monk in a pale wool habit with a cord girdle who carries the six courses (fire, water, frost, lightning, toxin, void) in his own body. Shots: W wide, M mid, C close, B from behind him, T from above, O object alone, F foe's side.
 # He draws ailments off friends and foes, holds them, gives them out. A held course = lit veins under the skin of forearm and throat, small halos. Several courses in one card stand apart, each doing its own thing (never a rainbow of stripes).
 # No place from cheat/vs.md or another card again; no idea from the ideas_vs / ideas_ey files. A real drawn place behind every card. Objects are drawn new, big and right.

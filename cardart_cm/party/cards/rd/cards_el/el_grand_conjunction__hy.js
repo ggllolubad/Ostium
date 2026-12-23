@@ -1,6 +1,6 @@
 'use strict';
 // Grand Conjunction (EB, 2026-12-22). Night on an open down, a sky that fills the card. Two unlike worlds, a great banded one of the course and a small cratered one of the next, have come together -> where the small one goes in behind the
-// great one's edge the sky breaks open -> both courses come down out of that place in one torrent among three foes. He, very small on the ridge, stands with both arms raised wide to it. Anchor: the place where they touch.
+// great one's edge the sky breaks open -> both courses come down out of that place in one torrent among three foes. He, very small on the ridge, stands with one arm thrown up, the other half raised toward them. Anchor: the place where they touch.
 const P = require('../parts_el8'), { K, A, PV, M, E, E4, E5, E6, hy, f, smooth, lerp } = P;
 module.exports = (course = 'fire') => {
   const C = hy.card('el_grand_conjunction', { land: [760, 230], course }), next = M.NEXT[course], cl = M.CC[course][3], c = P.openDown(C, {});
@@ -20,7 +20,7 @@ module.exports = (course = 'fire') => {
   });
   const F2 = mk(640, 22, { bend: [0, -6, -20, -44, -58], dy: [0, 2, 8, 18, 28], face: 1, head: -18, eyes: 'wide', seed: 6, near: { sh: [-10, -240], el: [40, -300], wr: [86, -350], hand: 'open' }, back: { arm: [[-70, -240], [-160, -262], [-196, -352]], axe: [-128, 88, 74, 1, 50] } }); tuft(F2);
   const F3 = mk(1012, 22, { bend: [0, 8, 22, 46, 58], dy: [0, 2, 8, 18, 26], face: -1, head: -18, eyes: 'wide', seed: 9, near: { sh: [20, -240], el: [-36, -300], wr: [-84, -352], hand: 'open' }, far: { sh: [70, -240], el: [130, -190], wr: [180, -120], hand: 'open' } }); tuft(F3);
-  const p = [196, c.top(196) + 26], m = P.him8(C, null, [], { torso: -10, head: -14 }, { p, k: 0.36, course, hipY: 294 }, (at, s) => ({ n: { to: [at[0] - 170 * s, at[1] - 400 * s], open: true, spread: 0.85, curl: 0, hand: 31, bend: 1, len: 1.12 }, f: { to: [at[0] + 196 * s, at[1] - 404 * s], open: true, spread: 0.85, curl: 0, hand: 31, bend: -1, len: 1.15 } }));
+  const p = [196, c.top(196) + 26], m = P.him8(C, null, [], { torso: -10, head: -14 }, { p, k: 0.36, course, hipY: 294 }, (at, s) => ({ n: { to: [at[0] - 122 * s, at[1] - 424 * s], open: true, spread: 0.85, curl: 0.1, hand: 31, bend: 1, len: 1.12 }, f: { to: [at[0] + 214 * s, at[1] - 232 * s], open: true, spread: 0.8, curl: 0.12, hand: 31, wrist: -16, bend: 1, len: 1.1 } }));
   m.shadow(p[0], p[1], 170); m.draw(); m.eye();
   return C.svg();
 };

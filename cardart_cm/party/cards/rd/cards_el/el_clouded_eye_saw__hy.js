@@ -14,7 +14,7 @@ module.exports = (course = 'fire') => {
   const m = him7(C, null, [], { torso: 22, head: -10 }, { p: [150, 884], k: 1.3, course, bag: false }, () => ({ n: { to: [322, 440], grip: 0, bend: 1 }, f: { to: [430, 440], grip: 0, bend: 1, len: 1.1 } }));
   m.draw({ near: false }); millRoof(C, 'roof'); millRoof(C, 'rail'); m.top('f', ['hand']); m.top('n'); m.veins('n');
   // the clouded eye: no iris left in it, only milk, and the fog drawn to it
-  const e = m.H([351, 231]); PV.halo(C, e, 74, 0.9, '#f4f8ff'); C.raw(`<g transform="translate(${G(e[0])},${G(e[1])}) rotate(8)"><path d="M-13,1Q-2,-10 13,-1Q3,9 -13,1Z" fill="#fbfdff" stroke="#3a3436" stroke-width="2.4"/><ellipse cx="2" cy="-1" rx="5" ry="4.6" fill="#dfe6ee" opacity="0.9"/><path d="M-3,-3Q3,-6 7,-1M-1,2Q4,3 7,0" stroke="#ffffff" stroke-width="1.6" fill="none"/></g>`); PV.halo(C, e, 26, 0.8, '#ffffff');
+  const e = m.H([351, 231]); PV.halo(C, e, 74, 0.9, '#f4f8ff'); C.raw(`<g transform="translate(${G(e[0])},${G(e[1])}) rotate(8) scale(1.4)"><path d="M-13,1Q-2,-10 13,-1Q3,9 -13,1Z" fill="#fbfdff" stroke="#3a3436" stroke-width="2.4"/><ellipse cx="2" cy="-1" rx="5" ry="4.6" fill="#dfe6ee" opacity="0.9"/><path d="M-3,-3Q3,-6 7,-1M-1,2Q4,3 7,0" stroke="#ffffff" stroke-width="1.6" fill="none"/></g>`); PV.halo(C, e, 26, 0.8, '#ffffff');
   return C.svg();
 };
 module.exports.courses = true;
