@@ -31,3 +31,17 @@ al_powder_pot	anatomy: ankle_n turned -94 degrees from rest (allowed -50..50)
 al_lance_the_boil	tilt 0 outside attack 2..8, clamped
 al_lance_the_boil	head 249,13,342,147 not wholly in the window
 fl_salts	f falls 23 px short
+fl_draught	n falls 14 px short
+fl_draught	n grip 20 deg off what the wrist can turn
+fl_draught	n grip 20 deg off what the wrist can turn
+fl_fire	foe height 1000 outside 330..560
+fl_salts	f falls 23 px short
+fl_draught	n falls 14 px short
+fl_fire	foe height 1000 outside 330..560
+fl_iron	f falls 34 px short
+fl_iron	foe height 720 outside 330..560
+fl_iron	foe height 819 outside 330..560
+fl_iron	foe height 819 outside 330..560
+fl_iron	foe head at 920,43 outside the window
+al_hurled_pitch	f grip 18 deg off what the wrist can turn
+al_hurled_pitch	n grip 27 deg off what the wrist can turn

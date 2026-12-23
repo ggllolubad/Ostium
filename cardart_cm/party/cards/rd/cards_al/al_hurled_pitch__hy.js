@@ -27,7 +27,7 @@ module.exports = () => {
   // the handle: a forged iron rod through both fists, a lit edge along its top, a ring at its tail
   const rod = C2 => { C2.cel(poly([[tail[0] + n[0] * 6, tail[1] + n[1] * 6], [neck[0] + n[0] * 5, neck[1] + n[1] * 5], [neck[0] - n[0] * 5, neck[1] - n[1] * 5], [tail[0] - n[0] * 6, tail[1] - n[1] * 6]]), '#5a524c', { w: 2.6, tone: 0.1, hatch: 0, rough: false });
     C2.raw(`<path d="M${f(tail[0] - n[0] * 2.4)},${f(tail[1] - n[1] * 2.4)}L${f(neck[0] - n[0] * 2.4)},${f(neck[1] - n[1] * 2.4)}" stroke="#d0c4b4" stroke-width="2" opacity="0.8"/><circle cx="${f(tail[0] - u[0] * 9)}" cy="${f(tail[1] - u[1] * 9)}" r="9" fill="none" stroke="${INK}" stroke-width="7"/><circle cx="${f(tail[0] - u[0] * 9)}" cy="${f(tail[1] - u[1] * 9)}" r="9" fill="none" stroke="#7a7068" stroke-width="3.4"/>`); };
-  M.man(C, { torso: -9, head: -8, thigh_n: -16, shin_n: 12, thigh_f: 16, shin_f: 4 }, { at, scale }, { n: { to: nf, grip: -30 }, f: { to: ff, grip: -30, front: true }, both: rod }).put();
+  M.man(C, { torso: -9, head: -8, thigh_n: 16, shin_n: 6, thigh_f: -20, shin_f: 8 }, { at, scale }, { n: { to: nf, grip: -30 }, f: { to: ff, grip: -30, front: true }, both: rod }).put();
   // the bowl at the handle's front end, its mouth facing along the swing (up and forward), seen at an angle so its
   // inside shows: the outside is a deep half-round of iron behind the rim; the rim an ellipse; inside, dark iron with
   // its far wall lit by the fire, and the last of the pitch lying in its low side
@@ -55,8 +55,8 @@ module.exports = () => {
   const PIT = Object.assign({}, A.TAR, { core: '#f6d8a8', foam: '#5a3a22' });
   // 2026-12-22: ropes and drops: one heavy rope from the lip into the splat, thick and thin along its way, a second that parts from it and lags above, two short ones torn off below, and drops between
   const T = require('../parts_tu'), along = (t0, t1, off, n = 8) => Array.from({ length: n + 1 }, (_, i) => { const t = t0 + (t1 - t0) * i / n, q = arcP(t), e = i / n; return [q[0] + Math.sin(i * 1.7 + off) * 3, q[1] + off * Math.sin(Math.PI * Math.min(1, e * 0.9)) + Math.sin(i * 2.1 + off) * 3]; }), main = along(0, 1, 0, 12); main[12] = [strike[0] + SR * 0.1, strike[1] + 4];
-  const rope = (q, W, sd) => T.pitchRope(C, q, W, sd);
-  rope(along(0.2, 0.84, -46), [4, 13, 9, 15, 7, 2], 4); rope(along(0.3, 0.72, 44), [5, 14, 9, 12, 3], 7); rope(along(0.52, 0.9, 74, 6), [2, 9, 6, 10, 2], 9); rope(main, [6, 12, 22, 16, 25, 15, 20, 14, 19, 22], 3);
+  // one heavy throw of it: narrow over the lip, swelling to an uneven slab, then torn: lumps of unlike size going on ahead of it, the last already on the foe
+  A3.wetMass(C, [A.ribD(along(0, 0.66, 0, 10), [6, 13, 24, 37, 33, 40, 26, 9, 2], 60, 0.12, 3), A.ribD(along(0.16, 0.6, -24, 8), [5, 16, 22, 14, 19, 5], 40, 0.12, 7), A.ribD(along(0.24, 0.5, 30, 6), [4, 17, 11, 15, 3], 40, 0.12, 5), A.ribD(along(0.7, 0.86, -8, 5), [3, 19, 24, 12, 2], 40, 0.14, 9), A.ribD(along(0.68, 0.78, 44, 4), [2, 13, 9, 2], 30, 0.14, 4), A.ribD(along(0.89, 1, 4, 4), [4, 19, 27, 30], 30, 0.12, 6)], { body: '#1c130d', low: '#0c0705', lite: '#d08a44', deep: '#040201', tear: 7, freq: 0.04, r: 8, gloss: 0.7, seed: 6 });
   T.pitchDrops(C, [[0.36, -66, 6], [0.5, -84, 8], [0.62, -70, 5], [0.7, -50, 9], [0.8, -40, 6], [0.46, 86, 7], [0.58, 112, 9], [0.7, 96, 6], [0.78, 60, 10], [0.86, 84, 7], [0.94, 50, 6], [0.92, -34, 5]].map(([t, dy, rr]) => { const q = arcP(t), q2 = arcP(t + 0.03); return [q[0], q[1] + dy, rr, Math.atan2(q2[1] - q[1] + 6, q2[0] - q[0])]; }));
   // it burns as it flies: an orange glow along its upper edge (it is alight), one flame streaming back off its crown
   const Pp = CK.catmull(main, 6), NN = CK.normals(Pp), ii = Math.round(Pp.length * 0.55), q0 = Pp[ii], up = NN[ii][1] < 0 ? NN[ii] : [-NN[ii][0], -NN[ii][1]];

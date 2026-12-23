@@ -61,7 +61,8 @@ function drawArm(f, T, a, S, El, W, inCard, split) {
   if (!a.bare) {
     if (roll < cut) f.part(KITchain([at(roll - 0.16), at(cut + 0.12)], [41 * w, 38 * w]), SK);
     const g = bend(S, El, at(roll), [26 * w, 23.5 * w, 22 * w]);
-    f.part(g.d, SH({ maxShade: 17, k: 0.95 }));
+    f.raw(`<path d="${E.smooth(g.d, true, 0.95)}" fill="#000" stroke="#000" stroke-width="9" opacity="0.34" filter="url(#cast${f.o.seed})"/>`);
+    f.part(g.d, SH({ maxShade: 17, k: 0.95 })); f.raw(`<path d="${E.smooth(g.d, true, 0.95)}" fill="none" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>`);
     folds(f, g, 23.5 * w);
     // the rolled cuff: two turns of the linen
     const ca = fa + Math.PI / 2;
@@ -113,14 +114,16 @@ function man(C, pose, o, arms) {
   for (const s of ['n', 'f']) if (arm[s]) { const a = arm[s]; R[s] = { S: map(a.S), E: map(a.El), W: map(a.W) }; }
   // where thumb and forefinger meet, for a pinch hand
   R.pinch = s => { const a = arm[s], ha = Math.atan2(a.W[1] - a.El[1], a.W[0] - a.El[0]) + (a.turn || 0) / D, u = a.s ?? (s === "f" ? 27 : 28); return map(HF(a.W, ha, u, !!a.flipHand)([PINCH])[0]); };
-  // put(): all of him. put({ arms: true }): only his arms, what they hold, and his collar and head over their roots, inked but without a glow: for when something stands between his body and his hands
-  R.put = (po = {}) => { if (po.arms) for (const s of ['n', 'f']) if (arm[s]) arm[s].done = 0;
-    let flt = 'fig'; if (po.arms) { flt = 'fi' + C.id_(); C.def(`<filter id="${flt}" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.8" result="d"/><feFlood flood-color="#120906"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`); }
+  // put(): all of him. put({ arms: true | 'n' | 'f' }): only his arms, what they hold, and his collar and head over their roots, inked but without a glow: for when something stands between his body and his hands
+  R.put = (po = {}) => { if (po.arms) for (const s of ['n', 'f']) if (arm[s]) arm[s].done = po.arms === true || po.arms === s ? 0 : 1;
+    let flt = 'fg' + C.id_(); const ink = '<feMorphology in="SourceAlpha" operator="dilate" radius="3.1" result="m0"/><feGaussianBlur in="m0" stdDeviation="1.1" result="m1"/><feComponentTransfer in="m1" result="d"><feFuncA type="linear" slope="3.4" intercept="-1.3"/></feComponentTransfer><feFlood flood-color="#120906"/><feComposite in2="d" operator="in" result="o"/>', hc = (/<filter id="fig"[\s\S]*?flood-color="(#[0-9a-fA-F]{6})" flood-opacity="([\d.]+)"/.exec(C.svg()) || [0, '#e1e9d7', '0.36']);   // the ink closed over small gaps and smoothed: no scraps, no ragged edge
+    C.def(`<filter id="${flt}" x="-150%" y="-150%" width="400%" height="400%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="11" result="hd"/><feGaussianBlur in="hd" stdDeviation="7.7" result="hb"/><feFlood flood-color="${hc[1]}" flood-opacity="${hc[2]}"/><feComposite in2="hb" operator="in" result="halo"/>${ink}<feMerge><feMergeNode in="halo"/><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`);
+    if (po.arms) { flt = 'fi' + C.id_(); C.def(`<filter id="${flt}" x="-20%" y="-20%" width="140%" height="140%">${ink}<feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`); }
     C.def(h.defs); const f = new E.Fig(base(h.f.o.seed)); f.n = UID; UID += 4000; const T = n => n + h.f.o.seed;
     const chainT = b => { const c = []; while (b && J[b]) { c.unshift(b); b = J[b].parent; } return c.filter(k => pose[k]).map(k => `rotate(${pose[k]} ${J[k].pivot[0]} ${J[k].pivot[1]})`).join(' '); };
     const flush = () => { if (f.out.length) C.raw(`<g filter="url(#wob${h.f.o.seed})">${f.out.join('\n')}</g>`); f.out = []; C.def(f.defs.join('\n')); f.defs = []; };
     const inCard = (fn, x) => { flush(); C.raw(`<g transform="${T0}">`); fn(C, x && Object.assign({}, x, { fist: map(x.fist), dir: Math.atan2(Math.sin(x.ang + r), (o.mirror ? -1 : 1) * Math.cos(x.ang + r)) * D })); C.raw('</g>'); };
-    const later = [], pair = !!arms.both, draw = s => { const a = arm[s]; if (!a || a.done) return; a.done = 1; const z = drawArm(f, T, a, a.S, a.El, a.W, inCard, pair); if (pair) later.push(z); flush(); if (pair && later.length === (arm.n ? 1 : 0) + (arm.f ? 1 : 0)) { inCard(arms.both); for (const h2 of later) h2(); flush(); } };
+    const later = [], pair = !!arms.both, draw = s => { const a = arm[s]; if (!a || a.done) return; a.done = 1; const z = drawArm(f, T, a, a.S, a.El, a.W, inCard, pair); if (pair) later.push(z); flush(); if (pair && later.length === ['n', 'f'].filter(q => arm[q] && (!po.arms || po.arms === true || po.arms === q)).length) { inCard(arms.both); for (const h2 of later) h2(); flush(); } };
     K.lit(C, () => { C.raw(`<g transform="${T1}" filter="url(#${flt})">`);
       let past = false; for (const run of h.f.runs()) { const b = run.bone, side = (/^(upperarm|forearm|hand)_([nf])$/.exec(b) || [])[2] || (b === 'flask' ? 'f' : null);
         if (side === 'n') { if (arm.f && arm.f.front && !arm.f.top) { if (arms.chest) inCard(arms.chest); draw('f'); } if (arm.n && !arm.n.top) draw('n'); }

@@ -17,3 +17,12 @@ rot_from_within | rot soft, wet, sunken, rounded, dark ooze (now coal chips); th
 drink_deep | rummer at 45 degrees, longer stem, bowl, stem and foot apart (now a fish); liquid pours into her mouth; the vapour comes in over the rim
 glass_splinters | ONE big framed mirror held by its frame, struck by the hammer in her other hand; far upper arm down at the shoulder; no shard near her fist
 blood_moon | front shin longer; near hand a clear fist or open hand; moonlight on her face, hair, candles and hem so she is known at once (now an ape shape); the ribs on the horizon out
+## L (after m23). Clean and fit: Shears, Buried Bottle
+# Far upper arm never a plank under her chin: it starts at the FAR shoulder, behind the chest.
+silver_tongue | the ribbon broad and flat where it leaves an OPEN mouth, a groove down its middle, narrowing to the far tip (now a hose); near fist and far forearm apart, far upper arm there; the coils keep their distance above the hoods
+burn_the_poppet | NEW STAGING (a straw figure on a pole set alight beside a black figure that catches fire recalls a lynching): no pole, no life size, no torch, nothing tied at a neck. A SMALL straw poppet, a hand long, burns in an iron fire-basket at her feet or in long tongs over it, she watches the foe across the stubble, whose shoulder begins to smoke at the same place; it slaps at it, axe in the other hand. Her nose in the colour of her face; smoke rises from the flames, no dark crack in it
+malediction | cracks thin, sharp, narrowing to a point; bone chips filled with bone colour
+blood_debt | far elbow clear of the pointing hand, or the far hand leaning on the wall; prints thumb size, smudged; the foe's lower hand laid plainly over the glowing mark
+bear_the_burden | the steps drawn through to her soles, no glow over their edges; far elbow and upper arm
+scar_tally | far upper arm; the grey pointed board behind the foe's hand plainly the gate's next picket, or gone
+let_it_run | lancet one unbroken handle through the fist; the raised hand open, palm down over her eyes, or on the bough (no fist at the brow); gall cracked bark in the tree's own colour, dark legs = sunken veins; the sap one uneven rope breaking into drops

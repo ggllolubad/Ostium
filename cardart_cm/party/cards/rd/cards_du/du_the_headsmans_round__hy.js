@@ -1,27 +1,15 @@
 'use strict';
-// Headsman. Chain: the foe is down on its knees before the duelist, its head bowed -> he lays the edge of the
-// headsman's sword (the card's own) across the back of its neck to take his measure, the long blade level from his
-// fist -> where the edge rests, a thin line of blood is drawn across its nape: the place is marked (Mark) -> from now
-// on every head he takes pays him for the next (Rite).
-// Anchor: the sword in his fist (the pin's own blade line). The foe is placed FROM the blade (its nape under the
-// blade's far part); the blood lies on the blade's under edge across the foe's own outline.
-// Layers: foe, sword, hero (fist over the grip), blood line and runs.
-const K = require('../r2kit'), P = require('../r2parts'), D = require('../parts_du'), { hy, f } = K;
+// Headsman (repair 2026-12-22). One level stroke of the headsman's sword: it has gone in at one side of the foe's neck and stands out at the other -> the cut runs round the throat, red, and the head has begun to slip on it -> the foe's hands fly open and its axe drops.
+// Anchor: blade and neck. Layers: sword -> foe below the cut -> the cut -> foe above it, slipped -> him, fist.
+const K = require('../r2kit'), F7 = require('../parts_fix7'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), Y = require('../parts_x2'), F3 = require('../parts_fix3'), { hy, f } = K;
 module.exports = () => {
-  const C = hy.card('du_the_headsmans_round', { land: [700, 330] });
-  const pose = { torso: 8, head: 20, upperarm_n: -30, forearm_n: 4, hand_n: -20, upperarm_f: -100, forearm_f: 0, thigh_n: -24, shin_n: 18, thigh_f: 20, shin_f: 6, cape: -12 };
-  const R = hy.heroProbe(C, 'duelist', pose, { at: [300, 450], scale: 1.08, hide: ['rapier', 'dagger', 'upperarm_f', 'forearm_f', 'hand_f'], hand: 'hand_n' });
-  const G = D.grip(R), id = 'du_the_headsmans_round', gI = [779, 146], tI = [24, 900], L = 420, tip = [G.g[0] + G.u[0] * L, G.g[1] + G.u[1] * L];
-  // the kneeling foe, head bowed, the back of its neck under the blade near its point
-  const rest = [G.g[0] + G.u[0] * L * 0.78, G.g[1] + G.u[1] * L * 0.78];
-  const F = D.foeTo(C, 'kneel', m => m.outline[m.outline.length - 4], [rest[0] + 6, rest[1] + 10]);
-  P.ground(C, 310, 190); P.ground(C, F.outline[0][0] + 100, 150);
-  K.lit(C, () => { D.hold(C, R, 'n', id, gI, tI, L); R.draw(); });
-  // the line of blood where the edge lies: along the blade's under edge, as wide as the foe's own neck there (its
-  // outline's span), drawn after the blade so it shows under it; two short runs go down the cloak from it
-  const sI = L / Math.hypot(tI[0] - gI[0], tI[1] - gI[1]), half = 30 * sI, n = G.u[0] < 0 ? [G.u[1], -G.u[0]] : [-G.u[1], G.u[0]], dn = n[1] > 0 ? n : [-n[0], -n[1]];
-  const ey = rest[1] + dn[1] * half + 2, sp = D.spanAt(D.foePoly(F), ey), x0 = sp[0] + 8, x1 = sp[1] - 10, yOn = x => ey + (x - rest[0]) * (G.u[1] / G.u[0]);
-  D.bloodRun(C, [[x0, yOn(x0)], [(x0 + x1) / 2, yOn((x0 + x1) / 2) + 1.5], [x1, yOn(x1)]], 4.5, 4, { bead: false });
-  for (const [t, len] of [[0.28, 34], [0.62, 52], [0.86, 22]]) { const x = x0 + (x1 - x0) * t; D.bloodRun(C, [[x, yOn(x) + 1], [x + 1, yOn(x) + len * 0.5], [x, yOn(x) + len]], 5.5, 3.6); }
-  return C.svg();
+  const C = hy.card('du_the_headsmans_round', { land: [760, 330] }), L = [560, 200], lit = '#ffe0a8'; F7.towerLeads(C);
+  const o = { at: [286, 452], scale: 1.08, hide: ['rapier', 'dagger'] };
+  const R = U.fit(C, 'duelist', { torso: 10, head: 10, cape: -14, sash: 6 }, o, { n: [520, 324], f: [214, 420], feet: { n: [448, 736], f: [132, 730] } }), hb = R.bbox('hand_n'), g = [(hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2], a = 0.6, Q = F7.turn(g, a, 1);
+  C.raw('<ellipse cx="800" cy="606" rx="150" ry="14" fill="#000" opacity="0.5" filter="url(#soft)"/>'); F7.broadBlade(C, Q(54, 0), a, 440, 17, { lit: '#ffffff' });
+  const foe = () => Y.foe(C, [[806, 640], [812, 510], [808, 404], [792, 314], [774, 272]], 0.86, -1, { L, lit, eyes: 'wide', seed: 9, head: 4, rimW: 3.8, shadow: false }), yc = g[1] + 3, zig = [[600, yc], [1000, yc + 4]];
+  let M; F7.clip(C, `M500,${yc}L1100,${yc + 5}V700H500Z`, () => { M = foe(); }); const nk = { x0: 744, x1: 838 }; F7.neckCut(C, M, yc, nk);
+  C.raw(`<g transform="rotate(6 ${838} ${yc}) translate(6,2)">`); F7.clip(C, `M500,-60H1100V${yc + 2}L500,${yc - 2}Z`, () => { foe(); }); C.raw('</g>'); F7.neckRuns(C, M, yc, nk); void zig;
+  F3.handUp(C, M, [738, 384], [668, 474], [634, 442]); F3.handUp(C, M, [862, 384], [936, 472], [972, 438], { flip: true }); require('../parts_bw').battleAxe(C, [1060, 470], [968, 556], { W: 58, sd: 1 });
+  K.lit(C, () => R.draw(), { dx: 6, dy: 4, rim: '#ffe0a8' }); F7.hilt(C, g, a, { G: 50, P: 44, w: 8, span: 52, brass: '#8a8478', lit: '#fff0d0' }); R.top(['hand_n']); return C.svg();
 };

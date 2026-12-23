@@ -15,3 +15,5 @@ bw_shoulder_their_burden | glow behind arms and pole (now it cuts the pole at bo
 du_hanging_day | his cape solid dark brown with the red lining, the glow BEHIND it (now it fades to haze and the wheel's rim shows through); the two foes no exact mirror images (another arm, another tilt)
 bm_sweep_the_front | the lying foe's hem folded like the other's (now a square cut); the six pale cones outside the door out, or two rough dark corn stooks with tied waists
 bw_iron_maiden | the old dark fist behind the gripping fingers out, its cuff runs straight into the gripping hand; each blood drip starts at a spike's tip and falls straight to a round bead, no square corners
+# ROUND 4 (m24), last
+bw_iron_maiden | the redrawn near arm carries its own glow over chest, back, lower helm and shoulder: the glow BEHIND the whole figure (parts_fix2.noFists or parts_fix3.figWithout), shoulder plate straight on the solid chest and back; far arm solid from chest to the upper hand; drips of different width and length

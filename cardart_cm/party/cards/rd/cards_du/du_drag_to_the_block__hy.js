@@ -6,8 +6,8 @@ module.exports = () => {
   const C = hy.card('du_drag_to_the_block', { land: [560, 300] }), L = [620, 200], lit = '#ffdcb4', g = [836, 262]; F6.plainScaffold(C);
   const o = { at: [964, 336], scale: 0.94, mirror: true, hide: ['rapier', 'dagger'] }; U.feetShadow(C, [868, 1050], 594); const R = U.fit(C, 'duelist', { torso: 10, head: 2, cape: 16, sash: 8 }, o, { n: g, f: [1010, 330], feet: { n: [872, 566], f: [1050, 558] } }); F6.him(C, R, { dx: 6, dy: 3, rim: '#ffdcb4' }); F6.rapierIn(C, R, g, 180, 214, { k: 1.1, kh: 0.98 });
   const M = Y.foe(C, [[560, 572], [552, 470], [534, 368], [504, 276], [474, 222]], 0.84, -1, { head: 12, L, lit, eyes: 'wide', seed: 5, glow: 0.14, rimW: 4 });
-  M.arm([466, 312], [392, 350], [342, 286], 'open'); M.arm([548, 318], [604, 384], [662, 348], 'open', true);
+  M.cleaver([466, 312], [392, 356], [346, 292], -104, -1, 1.0); M.arm([548, 318], [604, 384], [662, 348], 'open', true);
   // the block, near us, with the axe standing in it
-  F6.oakBlock(C, [226, 462], 176, 170, { e: 0.25 }); { const ax = W.battleAxe(C, [52, 242], [246, 396], { sd: 1, W: 78, lit: '#fff4e4' }); F6.edgeIn(C, ax.P(0.62, 0.98), ax.P(-0.52, 0.96), ax.P(0.05, 1.08), 16, 22); }
+  F6.oakBlock(C, [226, 462], 176, 170, { e: 0.25 }); { const ax = W.battleAxe(C, [124, 196], [246, 396], { sd: 1, W: 78, lit: '#fff4e4' }); F6.edgeIn(C, ax.P(0.62, 0.98), ax.P(-0.52, 0.96), ax.P(0.05, 1.08), 16, 22); }
   return C.svg();
 };

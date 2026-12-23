@@ -9,3 +9,9 @@
   a clay bowl with a straight foot = a goblet; a drip under a brown apple = a walnut on a stalk; a clod between a foe's eyes = a beak; a hollow in a tree trunk = crude (leave it out); regular teeth along a ragged hood = bunting (few tears, unlike); eye rings that touch = spectacles.
 - A doll lying down: C.g with matrix(0,-0.62,1,0,0,0) round B7.sewnDoll drawn upright.
 - An arm that comes from off the card must cross the frame's edge: give its elbow well outside.
+## Second run, 2026-12-22 (7 new cards, repairs of the first 8)
+- Places once each: feudLane (cam), darkLodging + burstDoor, fogWall, longDike + stormWall, cardRoom, beamRoom, dialCourt.
+- Things: bigRaven, swordGuard, snuffHand (large pinch, back then front), stubCandle4, lastSmoke, playCard, watchBeetle, tick, earTrumpet, sickBed, stoolCandle, sandFlood / sandPour / sandHeap, sundial4, strapHinge, flySplit, tipChair, kickedTable, flyCup, flyCandle, stabGash, smallBell, blackFeather, crapeSlack, redBreath, foeBoot.
+- Always for her: `J.litClean(C, R, ...)` instead of K.lit (no black hatching on cheek and jaw = no beard). Raised foe hands: `J.up(C, M, sh, el, wr, flip)`. A kick: hide foot_n, then `longAnkle`.
+- Her far shoulder is at the FRONT of her chest: a far arm sent forward shows sleeve, bend and forearm; sent back, only a stump shows. Give that hand work (spade, bell, post, bowl's foot, second fist on the cloth).
+- Wrong reads caught: one lit row of cloud = an elephant's trunk or an arm (light heads all through it); hanging bait with an end sticking up out of the fist = crude (a feather); mould as pale beads round a hole = a wreath (fine fur, uneven); red breath as strands = hair, as small lobes = berries (one soft body, redBreath); splinters with round middles = leaves.

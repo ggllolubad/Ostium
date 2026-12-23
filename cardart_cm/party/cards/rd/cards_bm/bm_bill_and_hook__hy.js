@@ -7,5 +7,5 @@ module.exports = () => { const C = hy.card('bm_bill_and_hook', { land: [420, 90]
   BM.foeLeg(C, M0, [998, 430], [1024, 504], [1070, 566], 128, 0.84); BM.foeLeg(C, M0, [942, 430], [918, 512], [944, 566], 140, 0.86);
   const b = BM.bill(C, [48, 196], [736, 330], { side: 1, k: 0.98, hk: 1.5 }), h = b.heel;
   const M = Y.foe(C, [[1004, 470], [980, 400], [938, 326], [880, 264], [830, 226]], 0.9, -1, { ...F, eyes: 'wide', seed: 5, head: 10, wind: 0.5, w: [92, 92, 88, 82, 42] }); M.sword([930, 320], [1020, 290], [1062, 206], -72, 150, 12);
-  b.put(); M.arm([866, 330], [800, 440], [700, 460], null); BM.kite(C, [h[0] + 30, h[1] - 8], [742, 590], 92, { seed: 5 }); b.over([[100, 30], [118, 12], [205, 12], [210, 95], [100, 95]]);
+  b.put(); M.arm([866, 330], [800, 440], [700, 460], null); BM.kite(C, [h[0] + 30, h[1] - 8], [742, 590], 92, { seed: 5 });
   const P = BM.man(C, { at: [226, 372], scale: 0.88, pose: { torso: -14, head: 8 }, feet: { n: [92, 556], f: [360, 556] }, bill: b, n: 0.14, f: 0.56, lit, noBill: true, el: { n: 1 } }); P.put(); C.def('<clipPath id="bh"><path d="M-20,-20H470V640H-20Z"/></clipPath>'); C.raw('<g clip-path="url(#bh)">'); b.put(); C.raw('</g>'); P.over(['fist_f', 'arm_n', 'spaulder', 'fist_n']); return C.svg(); };

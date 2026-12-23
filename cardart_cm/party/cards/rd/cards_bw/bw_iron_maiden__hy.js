@@ -12,8 +12,8 @@ module.exports = () => {
   M.box();
   const T = Y.foe(C, [[372, 578], [378, 500], [392, 430], [404, 366], [404, 326]], 0.82, 1, { head: 8, L, lit, eyes: 'open', seed: 6, glow: 0.2, shadow: false });
   M.left();
-  const e = t => M.edgeR(t), o = { at: [934, 364], scale: 0.98, mirror: true, feet: { n: [1050, 550], f: [860, 553] } }, R = W.him(C, { torso: 27, head: -10 }, o, { n: { to: [e(0.52)[0] + 20, e(0.52)[1] + 2], len: 1.5, bend: 1 }, f: { to: [e(0.16)[0] + 20, e(0.16)[1] + 3], len: 1.5, bend: 1 } });
-  R.shadow(598); C.raw('<g style="filter:brightness(0.74)">'); R.top('f', ['upper', 'fore'], true); C.raw('</g>'); R.draw({ far: false, near: false }); R.top('n', ['upper', 'fore'], true); M.right(); PG.overEdge(C, [e(0.52)[0] + 12, e(0.52)[1]], 180, 0.98); PG.overEdge(C, [e(0.16)[0] + 12, e(0.16)[1]], 180, 0.9);
+  const e = t => M.edgeR(t), o = { at: [934, 364], scale: 0.98, mirror: true, feet: { n: [1050, 550], f: [860, 553] } }, R = W.him(C, { torso: 27, head: -10 }, o, { n: { to: [e(0.52)[0] + 20, e(0.52)[1] + 2], len: 1.5, bend: 1 }, f: { to: [e(0.16)[0] + 40, e(0.16)[1] + 16], len: 1.5, bend: 1 } });
+  R.shadow(598); F5.drawHandless(C, R); M.right(); PG.overEdge(C, [e(0.52)[0] + 12, e(0.52)[1]], 180, 0.98); PG.overEdge(C, [e(0.16)[0] + 12, e(0.16)[1]], 180, 0.9);
   D5.limb5(C, T, [446, 388], [524, 424], [e(0.34)[0] - 40, e(0.34)[1] + 6], 0.82); PV.foeHand(C, [e(0.34)[0] - 40, e(0.34)[1] + 6], [0.8, -0.6], 0.82, { type: 'open', col: '#0c0908', rim: lit, op: 0.85 });
   // its axe, up in its other fist
   { const w = [226, 356], u = [Math.cos(-1.42), Math.sin(-1.42)]; D5.limb5(C, T, [360, 392], [286, 446], w, 0.82); W.battleAxe(C, [w[0] - u[0] * 60, w[1] - u[1] * 60], [w[0] + u[0] * 120, w[1] + u[1] * 120], { sd: -1, W: 62 }); T.grip(w, -81); }

@@ -472,3 +472,63 @@ pv_patient_aim	CLEAN	CLEAN [trigger fist]
 pv_windlass_turn	RESTAGE	RESTAGE - The same box, drums and pulley as in Windlass hang in empty air, with no bow: cannot be named. Would work: close on the butt of the upright bow, both his hands on the two cranks, cords tight to the string. Restage with Windlass, from another side. - His second fist hangs idle, and a loose jagged shard sits under the drum.
 pv_lantern_quarrel	FIX	FIX [round stub] - Both foes are the colour of the wall, outlines only. Fill solid black, lit on the lantern's side. - The small foe's arm ends in a blunt point with no hand. Draw the hand.
 pv_double_charge	FIX	FIX - The fist lies over one quarrel and holds neither. Finger and thumb round both, or the palm pressing them down. - The arms come in from two different edges: reads as two people (as Tinder). Both from the lower right. - The bow's lower limb is cut by the frame. Move it up.
+bloodletting	FIX	FIX [board] (see imagery) - The basin is tipped up to face us, hangs in the air and has a half-open lid: reads as a toilet. A shallow bowl on the ground or a stone, seen from the side.
+knotted_cord	FIX	FIX [board, leg] - Foe's sword fist sits on its own hood with no arm. Show the arm out to the side. - The cord is stiff short pieces: reads as bone or sticks. One slack twisted cord, pulled into a bend by the blade, the knot catching it.
+el_tinderbox	FIX	FIX [plank] - The far hand is see-through behind the flames, its thumb loose. Draw it solid, cupped round the fire.
+el_chimney_fire	FIX	FIX [plank] - A black hand sticks out of the flames with nobody to it. Remove, or show its foe. - The lower fist closes beside the chain. Chain through both fists.
+glint	CLEAN	CLEAN [board, round stub]
+el_crib_notes	FIX	FIX [plank, round stub] - The lantern's ring lies on the foe's forearm. Hang it from the fingers.
+el_paper_spill	CLEAN	CLEAN [plank]
+ring_the_bell	CLEAN	CLEAN [board, round stub] (finish: fade the top end of the clapper's rod into the dark)
+whispered_name	CLEAN	CLEAN [board, round stub]
+el_burn_the_notes	CLEAN	CLEAN
+el_flashover	FIX	FIX [plank] - The rear foe's arm and hood are one black lump. Gap or rim between them. - The floor fire is a row of separate drops. Join at the base.
+blood_on_the_poppets	FIX	FIX [board] - The dolls stand in front of the counter on nothing, as big as she is. Seat them on the counter, half that size. - The third foe's side is see-through. Fill solid.
+pass_it_on	FIX	FIX [board, old foe] - The near fist is beside the funnel's rim. Fingers round it. - The little doll cannot be read, and the foe is a head without arms at the frame's edge. Larger doll, foe to the waist with hands up.
+el_clean_copy	FIX	FIX (heavy) [plank, round stub] - The picture does not say "clean copy": a burning man on a table. Fresh white sheet lifted off the press, blotted one burning in the foe's hands. - Foe's robe ends in a square cut, no legs. Run it on, or hang it over the edge. - The press bar passes the screw and ends in the foe's fingers. Set it in the screw.
+blood_price	FIX	FIX [board] (see imagery) - No thumb: the needle goes into a closed fist. Thumb up alone, one bead of blood on it. - The far arm comes out of the back of the hair. Show shoulder and upper arm.
+twist_the_pin	FIX	FIX [board, round stub] - The heart reads as a satin cushion. Dull wax with drips, a seam and a wick. - The purple crack and the foe's fingers tangle. Hand below, crack clear above it.
+el_clinker	CLEAN	CLEAN [plank, round stub]
+blood_debt_token	FIX	FIX [board] (see imagery) - The cord's turns are straight bars with ends sticking out past the arm (as Flagellant's Cord). Curve them round, ends hidden behind.
+blood_offering	CLEAN	CLEAN [board] (see imagery)
+el_scrawl	FIX	FIX [plank] - The raised arm starts clear of the chest, with a bright gap. Seat it under the hood's cape.
+sin_eater	FIX	FIX [board] - The pillow is a flat white oval: with the loaf beside it, his head seems served on a plate. Plump pillow, dented, with corners. - The cloth on the right wall hangs from nothing. A rail or a mirror under it, or remove.
+or_hasten	FIX	FIX [pad, wrist stub] - The crank starts beyond the fingertips. Give it a handle through the fist.
+hedge_charm	FIX	FIX [board] - The Duelist's purple scales read as a bunch of grapes. Flat overlapping stone plates, no shine dot on each. - His near forearm begins in a rounded end on the scales, no upper arm. Show it from the shoulder. - Foe's raised hand is wiped out by the smoke. Draw it solid, smoke behind.
+turn_the_glass	CLEAN	CLEAN [board, round stub]
+blight_bloom	FIX	FIX [board] - A round stump sticks out behind her back: the far elbow alone. Show the arm, or hide it wholly. - Roots and the foe's hand are one scribble. A few thick roots, the hand clear of them.
+scapegoat	SERIOUS	SERIOUS - Both her fists stand on the door's edge with no arms: nothing leads from the shoulders. Draw both arms. - The red cloth on the horn is a stiff bent bar. Soft knotted rag.
+toll_the_hour	FIX	FIX [board] - The clapper's rod ends on top of the bell's rim, in front of the metal. End it inside the dark mouth.
+bell_book_candle	FIX	FIX [board] - The book lies open to us, not to her who reads it. Turn it to her side. - Foe's hand is three loose finger outlines. Draw it whole.
+weeping_sores	CLEAN	CLEAN [board, round stub] (finish: the hood's tip touches the top edge)
+deaths_ledger	CLEAN	CLEAN [board]
+witchs_ladder	FIX	FIX [board] - The upper fist stands in front of the cord, not round it. Cord through the fingers, the end coming out.
+backed_with_silver	FIX	FIX [board; grip] - Foe's cleaver fist sits on its own hood with no arm (as Knotted Cord). Arm out to the side.
+lych_gate	CLEAN	CLEAN [board, round stub]
+pact_of_bones	FIX	FIX [board] (see imagery) - The raised hand is laid across the forearm's end at a right angle, with a square-cut wrist. Bend it from a drawn wrist. - Blood runs are tubes with ball ends. Thin runs that follow the bone.
+borrowed_strength	FIX	FIX [board] (see imagery) - The thread on the Bulwark's arm is five loose bars with ends sticking out (as Blood Debt). Curve them round, ends behind. - Foe's near arm is see-through. Fill solid.
+borrowed_malice	FIX	FIX - The black hand narrows to a stem, then meets a forearm three times as wide, cut square. One arm, wrist to elbow. - Her other fist pokes out at the belt with no arm. Show it or hide it.
+or_second_hand	FIX	FIX [empty sleeve, wrist stub] - The watch's chain hangs from the sleeve, not from the hand. From the fist. - The trails are shaky lines drawn over the foe's arm. One smooth faint arc behind it.
+old_wounds	FIX	FIX [board] (see imagery) - The bandage's end reads as a tiny arm with a hand. Plain frayed end. - Where it leaves the arm it is a flat bar across it. Curve it round.
+witching_hour	FIX	FIX [round stub] - The third foe is a see-through half face in the doorway. Fill solid, or remove.
+passing_bell	CLEAN	CLEAN [board, round stub] (finish: let one eye of the rear foe show)
+or_spill_the_ink	FIX	FIX [tubes] - The figures on the map stand upright like brown dolls, one reaching over the map's edge. Lay them flat in the map's perspective, thin ink line only. - Their weapons are blank five-sided paddles. Small clear axes or cleavers.
+or_scarlet_line	FIX	FIX [pad] - The brush is broken: a faint stub above the fist, clear of it, nothing through the hand. One solid brush through the fist to the line. - Foe has only one arm. Show the second. - Two grey rods lie on the floor behind the foe. Remove, or make them its shadow.
+or_woven_mantle	FIX	FIX [tubes] - Her fingers curl in front of the cloth's edge, not over it. Bunch the edge in both hands. - The far end stands up by itself. Show who holds it, or let it fall.
+or_the_last_hour	CLEAN	CLEAN [pad, wrist stub] (finish: the crack in the glass reads as a twig; a pale line sticks out of the skirt's hem; see imagery)
+or_clock_face	FIX	FIX (see imagery) - The knocked-out plate is a bare yellow square with loose arcs round it: cannot be read. A dent with cracks under the mallet's head, or a numeral plate plainly falling. - The mallet only leans on the rim. Head on the face, at the dent.
+or_accelerate	RESTAGE	RESTAGE [pad] - Two horses stand still, seen from behind without legs, heads turned flat to the side: no gallop. Would work: the horses from the side at full stretch, manes and dust flying, the Oracle low over the reins.
+or_reading_the_knots	FIX	FIX [tubes] - The big knot on the sword is made of short pieces with round closed ends: reads as sausages. One continuous rope, over and under. - A grey disc at the foe's elbow and loose white marks on its chest. Remove.
+or_the_bone_pouch	FIX	FIX [pad] - The bones fall out of a neck that is tied shut. Untie it, mouth open. - Both fists are beside the pouch. One on its bottom, one round the neck. - Bones are puffy and all alike: read as popcorn or dog treats. Small knuckle bones, turned different ways.
+or_wring_the_bird	FIX	FIX [wrist stub] (see imagery) - The second hand is see-through and cut by the bottom edge. Draw it solid and wholly in frame.
+or_read_the_signs	CLEAN	CLEAN [pad, wrist stub]
+or_stopped_clock	CLEAN	CLEAN [tubes] (finish: the cleaver touches the foe's hood)
+or_written_ahead	FIX	FIX [tubes] - The scroll is written to be read by us; she reads it upside down (Cole's rule). Turn it to her. - The lines of text run into one another. Wider spacing.
+or_needle_and_thread	FIX	FIX [pad, wrist stub] - The needle hangs beside the fist. Finger and thumb on it. - The thread is an even red tube standing out in a bow. Thin and taut from needle to stitch.
+or_knucklebone_charm	FIX	FIX (heavy) [pad] - Her hand is five loose sausages in a stack, no palm. Draw a hand: palm behind, fingers over the edge. - The stone covers the Bulwark's visor. Hold it clear in front of him. - Dark square blocks stand under the stone on the beach. Remove.
+or_red_knot	FIX	FIX [pad] - The turns on both heroes' wrists are loose bars with ends sticking out (as Blood Debt). Curve them round, ends behind. - Her far hand is a white chip in the thread. Draw it whole.
+or_the_turned_glass	SERIOUS	SERIOUS [old foe] (see imagery) - The Oracle has no arms at all, neither sleeve nor hand. Draw both. - She walks away and nobody turned the glass. One hand on its frame. - Foe's cleaver is an empty outline. Steel cleaver.
+or_painted_eye	SERIOUS	SERIOUS [old foe] - Her near arm is a loose capsule on her back, ending in a round lump: no forearm, no hand. Draw it whole, the brush in its hand. - A pink blot lies under the eye. Remove, or make it wet paint from the brush.
+or_eclipse	FIX	FIX [pad, round stub] - Her far hand is in scraps, its thumb loose in the air. Draw one whole hand. - Left foe's cleaver touches its hood. Move it out.
+or_run_back_the_sand	FIX	FIX [pad, wrist stub] - The fist is beside the funnel. Hand round the cone. - The sand is beads (as Make Up the Hours). Fine dusty stream.
+or_rewind	FIX	FIX [pad, wrist stub] - The fist stands in the ring and touches nothing. Fingers closed round the ring. - White tufts on helmet and shoulder read as hair or grass. Frost as a thin lit crust, or remove. - Blood is a loose red bar. A thin run from the joint.

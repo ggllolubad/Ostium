@@ -7,7 +7,7 @@ const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_
 module.exports = () => {
   const C = hy.card('al_reagent', { land: [660, 260] }); P.inkDefs(C);
   const RE = { body: '#d8662a', core: '#ffe2c0', shade: '#6a2408' }, o = { at: [336, 742], scale: 1.6 }, pose = { torso: 3, head: 10 };
-  const S0 = M.man(C, pose, o, { f: { to: [600, 200] } }).f.S, fA = { to: [S0[0] + 197, S0[1] - 228], hand: 'pinch', front: true, turn: 72, held: C2 => dropper(C2) }, pp = M.man(C, pose, o, { f: fA }).pinch('f'), X0 = pp[0], yb = pp[1] + 14, tip = [X0, yb + 176], my = tip[1] + 62;
+  const S0 = M.man(C, pose, o, { f: { to: [600, 200] } }).f.S, fA = { to: [S0[0] + 197, S0[1] - 228], hand: 'pinch', front: true, turn: 72, w: 0.94, held: C2 => dropper(C2) }, pp = M.man(C, pose, o, { f: fA }).pinch('f'), X0 = pp[0], yb = pp[1] + 14, tip = [X0, yb + 176], my = tip[1] + 62;
   const R = M.man(C, pose, o, { n: { to: [X0 - 64, my + 92], hand: 'clasp', span: 2.3, shift: [9, 0], held: C2 => bottle(C2) }, f: fA });
   // the dropper: an oxblood rubber bulb, a brass collar, a clear glass tube drawn out to a fine tip, the reagent standing in its lower half
   const dropper = C2 => { const g = 'dg' + C.id_(), tube = smooth([[X0 - 13, yb + 30], [X0 - 13.5, yb + 96], [X0 - 12, yb + 128], [X0 - 5, yb + 150], [X0 - 4, tip[1]], [X0 + 4, tip[1]], [X0 + 5, yb + 150], [X0 + 12, yb + 128], [X0 + 13.5, yb + 96], [X0 + 13, yb + 30]], true, 0.5), bulb = smooth([[X0 - 13, yb + 24], [X0 - 21, yb + 2], [X0 - 22, yb - 26], [X0 - 13, yb - 48], [X0, yb - 54], [X0 + 13, yb - 48], [X0 + 22, yb - 26], [X0 + 21, yb + 2], [X0 + 13, yb + 24]], true, 0.8);

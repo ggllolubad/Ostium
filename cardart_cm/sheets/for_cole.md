@@ -47,3 +47,11 @@ Small, done in the repairs without asking: el_sulphur_match (rope behind the foe
 - pv_name_the_witch (q25-3): Name the Witch: mention
 - bonfire (q24-15): Bonfire burns straw people: mention
 - burnt_offering (q24-16): Burnt Offering, straw man head down over an altar: mention
+## RULINGS 2026-12-22 20:49
+- YES to the four Hexweaver changes (twofold_curse, sour_milk, tithe_of_blood, martyrs_pin) as proposed.
+- EVERY card gets a real drawn place behind it, like the new work: no blank or plain-ray backdrop on any card, the older redone ones too ("all cards should have the backgrounds that you have put in all your new work").
+## ASKED 2026-12-22, about 20:58: eleven live cards (picture "More imagery questions.jpg"); wait for his yes
+Self-harm: blood_offering (she pours a bowl of blood on an old barrow stone, roots drink it) | bloodletting = Blood Pact (two red thumbprints side by side on a contract, one not human) | pact_of_bones = Crow Skull (same skull, its sockets lit, her hand on it, no cut, no blood) | old_wounds (a much mended sackcloth doll, many old stitched tears, one new) | blood_price = Pricked Thumb (a spinning wheel's spindle, one red drop, the thread running red; no hand) | blood_debt_token (the notched tally stick nailed to a door, red running down the wood; no arm) | or_wring_the_bird = Blood Feather (the feather stands in a stone cup, its tip red)
+Torture: el_clean_copy (the press prints a clean sheet, the old blots fly off it as sparks at an armed foe who stands)
+Leash: ve_censer (strikes down on the shoulder, chains free) | borrowed_strength (a strand of light from the foe's chest, no cord) | or_stolen_hour (short broken chain on the watch, nothing on the foe)
+No question, done in the repairs: or_bird_bone_ward, pv_clean_the_lock, ve_last_log, ve_give_back, blotted_page, pass_it_on (drawing); or_clock_face, or_the_turned_glass (chest dial with twelve marks, his ruling). To mention: bonfire, burnt_offering, pv_name_the_witch.

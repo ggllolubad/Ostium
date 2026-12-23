@@ -6,8 +6,8 @@ module.exports = () => {
   const C = hy.card('blood_for_blood', { land: [640, 340] }), lit = '#ffe0ac'; J.feudLane(C);
   H.shade(C, 752, 594, 130); const M = Y.foe(C, [[770, 592], [764, 498], [752, 402], [736, 318], [722, 274]], 0.86, -1, { L: [548, 120], lit, eyes: 'wide', seed: 5, rimW: 4, head: -12 }); J.up(C, M, [784, 356], [846, 412], [866, 346]);
   M.sword([722, 326], [640, 258], [634, 154], -46, 170, 10);
-  const e = [694, 360], g = [582, 386]; L6.boneKnife(C, g, [e[0] + 34, e[1] - 6], { w: 11, back: 34 }); J.stabGash(C, e, -12);
-  const s = 0.98, o = { at: [370, 420], scale: s, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 22, head: -14, skirt: 22 }, o, { n: g, f: [252, 330], feet: { n: [496, 588], f: [262, 592] } }); H.shade(C, 380, 596, 170); K.lit(C, () => R.draw(), { dx: -7, dy: 4, rim: lit }); J.armSores(C, R, s);
-  L6.boneKnife(C, g, [e[0] + 34, e[1] - 6], { w: 11, back: 34 }); J.stabGash(C, e, -12); R.top(['hand_n']);
+  const e = [694, 360], g = [582, 386]; L6.boneKnife(C, g, [e[0] + 14, e[1] - 3], { w: 11, back: 34 }); J.stabGash(C, e, -12);
+  const s = 0.98, o = { at: [370, 420], scale: s, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 22, head: -14, skirt: 22 }, o, { n: g, f: [618, 298], feet: { n: [496, 588], f: [262, 592] } }); H.shade(C, 380, 596, 170); J.litClean(C, R, { dx: -7, dy: 4, rim: lit }); J.armSores(C, R, s);
+  L6.boneKnife(C, g, [e[0] + 14, e[1] - 3], { w: 11, back: 34 }); J.stabGash(C, e, -12); R.top(['hand_f']); R.top(['hand_n']);
   return C.svg();
 };

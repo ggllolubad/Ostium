@@ -1,0 +1,5 @@
+# Live cards, SERIOUS and RESTAGE from the audit. Rules as live_repairs.md.
+scapegoat | (Scapegoat) SERIOUS - Both her fists stand on the door's edge with no arms: nothing leads from the shoulders. Draw both arms. - The red cloth on the horn is a stiff bent bar. Soft knotted rag.
+or_accelerate | (Full Gallop) RESTAGE [pad] - Two horses stand still, seen from behind without legs, heads turned flat to the side: no gallop. Would work: the horses from the side at full stretch, manes and dust flying, the Oracle low over the reins.
+or_the_turned_glass | (Turned Glass) SERIOUS [old foe] (see imagery) - The Oracle has no arms at all, neither sleeve nor hand. Draw both. - She walks away and nobody turned the glass. One hand on its frame. - Foe's cleaver is an empty outline. Steel cleaver.
+or_painted_eye | (Painted Eye) SERIOUS [old foe] - Her near arm is a loose capsule on her back, ending in a round lump: no forearm, no hand. Draw it whole, the brush in its hand. - A pink blot lies under the eye. Remove, or make it wet paint from the brush.

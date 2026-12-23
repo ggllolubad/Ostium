@@ -4,10 +4,10 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), H = require('../parts_hx3'), J = require('../parts_hx4'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('black_crape', { land: [460, 170] }), lit = '#fff4dc'; J.draperStreet(C);
-  H.shade(C, 198, 594, 120); const M = Y.foe(C, [[206, 592], [202, 504], [192, 420], [172, 344], [148, 304]], 0.86, 1, { L: [560, 40], lit, eyes: 'wide', seed: 5, rimW: 4, head: -10 }); M.cleaver([150, 384], [94, 442], [84, 496], 104, 1, 0.95); J.up(C, M, [212, 380], [280, 404], [262, 322]);
-  const s = 1.02, o = { at: [900, 408], scale: s, mirror: true, hide: ['pin', 'poppet'] }, g = [722, 226], R = U.fit(C, 'hexweaver', { torso: 12, head: -12, skirt: 22 }, o, { n: g, f: [1010, 316], feet: { n: [800, 588], f: [984, 590] } });
+  H.shade(C, 204, 596, 150, 15, 0.85); const M = Y.foe(C, [[206, 592], [202, 504], [192, 420], [172, 344], [148, 304]], 0.86, 1, { L: [560, 40], lit, eyes: 'wide', seed: 5, rimW: 4, head: -10 }); M.cleaver([150, 384], [94, 442], [84, 496], 104, 1, 0.95); J.up(C, M, [212, 380], [280, 404], [262, 322]);
+  const s = 1.02, o = { at: [900, 408], scale: s, mirror: true, hide: ['pin', 'poppet'] }, g = [722, 226], R = U.fit(C, 'hexweaver', { torso: 12, head: -12, skirt: 22 }, o, { n: g, f: [752, 372], feet: { n: [800, 588], f: [984, 590] } });
   J.crapeRun(C, [g, [664, 146], [580, 96], [496, 90], [434, 128], [408, 196]], [-46, 34], 27, { g: 0.32 });
-  H.shade(C, 890, 594, 150); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit });
-  J.crapeTail(C, [g[0] - 2, g[1] + 12], -14); R.top(['hand_n']);
+  H.shade(C, 890, 594, 150); J.litClean(C, R, { dx: 7, dy: 4, rim: lit });
+  J.crapeSlack(C, g, [752, 372]); R.top(['hand_f']); R.top(['hand_n']);
   return C.svg();
 };

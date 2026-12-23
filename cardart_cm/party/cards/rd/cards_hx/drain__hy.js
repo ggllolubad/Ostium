@@ -5,10 +5,10 @@ const K = require('../r2kit'), A = require('../parts_al'), PV = require('../part
 module.exports = () => {
   const C = hy.card('drain', { land: [560, 300] }), lit = '#ffe4ac'; J.ruinedBath(C);
   const M = Y.foe(C, [[208, 592], [212, 500], [204, 408], [214, 324], [240, 276]], 1, 1, { L: [660, 120], lit, eyes: 'slit', seed: 5, rimW: 4, head: 16 }); J.hollow(C, M); M.arm([246, 362], [304, 414], [306, 470], 'open', true); M.arm([164, 362], [112, 420], [106, 478], 'open', true);
-  const o = { at: [880, 394], scale: 1.08, mirror: true, hide: ['pin', 'poppet'] }, tilt = -8, b = [556, 262]; let R;
+  const o = { at: [880, 394], scale: 1.08, mirror: true, hide: ['pin', 'poppet'] }, tilt = -8, b = [640, 262]; let R;
   const fitR = (n, fr) => U.fit(C, 'hexweaver', { torso: -4, head: -4, skirt: 22 }, o, { n, f: fr, feet: { n: [836, 578], f: [940, 572] } });
-  R = fitR([730, 270], [806, 380]); const m = J.headAt(R, tilt, 1.08, true, 70, -5), P0 = J.clayPipe(new (require('../kit').Card)('x', { back: false }), m, b, { k: 1.15 }), g = P0.at(0.5); R = fitR(g, [740, 350]);
-  H.shade(C, 890, 588, 130); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit }); J.clayPipe(C, m, b, { k: 1.15 }); R.top(['hand_n']);
-  J.redMist(C, [[252, 398], [330, 410], [412, 350], [462, 238], [520, 186], [556, 214], [557, 258]]);
+  R = fitR([730, 270], [806, 380]); const m = J.headAt(R, tilt, 1.08, true, 70, -5), P0 = J.clayPipe(new (require('../kit').Card)('x', { back: false }), m, b, { k: 1.15 }), g = P0.at(0.5); R = fitR(g, [668, 346]);
+  H.shade(C, 890, 588, 130); J.litClean(C, R, { dx: 7, dy: 4, rim: lit }); J.clayPipe(C, m, b, { k: 1.15 }); R.top(['hand_f']); R.top(['hand_n']);
+  J.redBreath(C, [[250, 344], [338, 338], [424, 288], [506, 218], [580, 186], [630, 208], [641, 262]], 23, 2.6);
   return C.svg();
 };

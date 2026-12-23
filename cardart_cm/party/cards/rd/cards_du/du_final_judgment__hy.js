@@ -7,11 +7,11 @@ module.exports = () => {
   C.raw('<ellipse cx="830" cy="592" rx="210" ry="22" fill="#000" opacity="0.5" filter="url(#soft)"/>');
   const M = Y.foe(C, [[862, 612], [862, 552], [856, 488], [840, 430], [820, 394]], 0.72, -1, { L, lit, eyes: 'wide', seed: 5, head: -34, rimW: 4, glow: 0.12 });
   M.arm([814, 452], [744, 476], [704, 428], 'open', true); M.axe([882, 452], [946, 474], [990, 422], -62, 92, 64, 1, 90);
-  const g = [606, 218], o = { at: [380, 280], scale: 0.86, rot: 24, hide: ['rapier', 'dagger'] }, T2 = [806, 424], d = U.ang(g, T2), u = [Math.cos(d * U.D2), Math.sin(d * U.D2)];
+  const g = [622, 250], o = { at: [380, 280], scale: 0.86, rot: 24, hide: ['rapier', 'dagger'] }, T2 = [806, 424], d = U.ang(g, T2), u = [Math.cos(d * U.D2), Math.sin(d * U.D2)];
   PV.arcStreak(C, [[150, 190], [250, 130], [360, 104], [450, 120]], 2, 14, { col: '#fff4d4', op: 0.6 });
   const R = U.fit(C, 'duelist', { torso: 18, head: 2, cape: 66, sash: 50 }, o, { n: g, f: [g[0] - u[0] * 44, g[1] - u[1] * 44], feet: { n: [384, 470], f: [196, 420] }, heel: { n: 34, f: 50 } });
   // the point is home: in under the throat, the torn cloth round it, blood down the robe
-  const wy = [790, T2[1] - (T2[0] - 790) * u[1] / u[0]]; F1.stab(C, wy, u, 1.15, { runs: [[-9, 34, 4.6], [3, 104, 7], [15, 52, 4.4]], rim: lit });
-  K.lit(C, () => R.draw(), { dx: 6, dy: 4, rim: '#ffe0a8' }); const B = [g[0] + u[0] * 54, g[1] + u[1] * 54]; F7.broadBlade(C, B, d, Math.hypot(wy[0] - B[0], wy[1] - B[1]) + 2, 15, { lit: '#ffffff' }); F7.hilt(C, g, d, { G: 50, P: 78, w: 8, span: 50, brass: '#8a8478', lit: '#fff0d0' }); R.top(['hand_f', 'hand_n']);
+  const wy = [790, T2[1] - (T2[0] - 790) * u[1] / u[0]]; F1.stab(C, wy, u, 1.15, { runs: [[-9, 34, 4.6], [3, 82, 6.4], [15, 52, 4.4]], rim: lit });
+  K.lit(C, () => R.draw(), { dx: 6, dy: 4, rim: '#ffe0a8' }); const B = [g[0] + u[0] * 54, g[1] + u[1] * 54]; F7.broadBlade(C, B, d, Math.hypot(wy[0] - B[0], wy[1] - B[1]) + 2, 15, { lit: '#ffffff' }); F7.hilt(C, g, d, { G: 50, P: 62, w: 8, span: 50, brass: '#8a8478', lit: '#fff0d0' }); R.top(['hand_f', 'hand_n']);
   return C.svg();
 };

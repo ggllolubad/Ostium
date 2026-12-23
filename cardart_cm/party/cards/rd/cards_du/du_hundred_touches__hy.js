@@ -14,5 +14,5 @@ module.exports = () => { const C = hy.card('du_hundred_touches', { land: [330, 3
   const o = { at: [812, 350], scale: 0.94, mirror: true, hide: ['rapier', 'dagger'] }, g = [694, 236], e = [398, 262], a = U.ang(g, e), Lb = Math.hypot(e[0] - g[0], e[1] - g[1]); U.feetShadow(C, [700, 904], 600, 1);
   // the same blade a moment ago, twice, faint: every touch comes from this one fist
   for (const [d, l, op] of [[15, 0.98, 0.26], [-13, 0.97, 0.22], [28, 0.92, 0.13]]) { C.raw(`<g opacity="${op}">`); T.steel(C, g, a + d, Lb * l, { w: 10, k: 1.3, part: 'blade' }); C.raw('</g>'); }
-  const R = U.fit(C, 'duelist', { torso: 0, head: 2, cape: 40, sash: 26 }, o, { n: g, f: [946, 118], feet: { n: [694, 572], f: [904, 574] } });
+  const R = U.fit(C, 'duelist', { torso: 0, head: 2, cape: 40, sash: 26 }, o, { n: g, f: [962, 168], flip: 'f', feet: { n: [694, 572], f: [904, 574] } });
   K.lit(C, () => R.draw(), { dx: -5, dy: 5, rim: lit }); T.steel(C, g, a, Lb, { w: 10, k: 1.3 }); D9.foreOnly(C, R); return C.svg(); };

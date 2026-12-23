@@ -3,16 +3,19 @@
 // Anchor: the glass. Layers: vault, still -> foe -> vapour -> her -> glass (back, drink, her nose behind it, front) -> near fist round the stem.
 const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), Y = require('../parts_x2'), A3 = require('../parts_al3'), Z = require('../parts_hx5'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('drink_deep', { land: [560, 260] }), lit = '#ffd8a0'; Z.stillVault(C, { still: [482, 500], L: [540, 440] });
+  const C = hy.card('drink_deep', { land: [560, 260] }), lit = '#ffd8a0'; Z.stillVault(C, { still: [524, 500], L: [540, 440] });
   PV.halo(C, [930, 330], 300, 0.6, '#8c8a5c'); const M = Y.foe(C, [[960, 720], [958, 620], [944, 520], [914, 432], [882, 384]], 1.02, -1, { L: [520, 260], lit: '#e4f4c4', eyes: 'none', head: 10, seed: 5, rimW: 4, alw: 3.6, col0: '#101211' });
   for (const [e, w] of [[M.eyesAt[0], 8], [M.eyesAt[1], 6.6]]) { PV.halo(C, e, 20, 0.35, '#c8d890'); C.raw(`<ellipse cx="${f(e[0])}" cy="${f(e[1])}" rx="${w}" ry="${w * 0.42}" fill="#a8b080" transform="rotate(-18 ${f(e[0])} ${f(e[1])})"/>`); }
   M.arm([948, 446], [1022, 502], [1050, 410], 'open', true); M.arm([890, 450], [812, 560], [866, 536], 'open', false);
-  const o = { at: [206, 650], scale: 1.9, hide: ['pin', 'poppet'] }, lip = [300, 232], a = -6, k = 0.92, gn = [534, 158];
+  const o = { at: [220, 716], scale: 1.9, hide: ['pin', 'poppet'] }, mouth = [300, 288], a = -38, k = 0.86, t = a * Math.PI / 180, low = [mouth[0] + 24, mouth[1] - 12], rimc = [low[0] + 50 * k * Math.sin(t), low[1] - 50 * k * Math.cos(t)], at = (x, y) => [rimc[0] + (x * Math.cos(t) - y * Math.sin(t)) * k, rimc[1] + (x * Math.sin(t) + y * Math.cos(t)) * k], gn = at(214, 8);
   const gas = { body: '#86c028', shade: '#28440a', lite: '#ecffa0', glow: 0.5, seed: 5, tear: 32, thin: 0.42 }; PV.halo(C, [872, 500], 90, 0.5, '#a4e040');
-  A3.gasMass(C, [A.ribD([[884, 540], [838, 506], [770, 474], [716, 404], [660, 330], [600, 276], [548, 258]], [4, 24, 34, 28, 34, 32, 30], 60, 0.3, 4), A.ribD([[886, 500], [830, 462], [760, 420], [700, 330], [650, 268], [590, 250]], [2, 14, 18, 20, 18, 16], 60, 0.3, 6), A.ribD([[742, 452], [690, 448], [650, 416], [622, 424]], [10, 13, 8, 2], 30, 0.3, 8)], gas);
-  const R = U.fit(C, 'hexweaver', { torso: -8, head: -44 }, o, { n: gn, f: [340, 580] }); K.lit(C, () => R.draw(), { dx: 7, dy: 3, rim: lit });
-  A3.gasMass(C, [A.ribD([[640, 312], [596, 274], [548, 258], [500, 262], [450, 258], [410, 236]], [22, 32, 30, 30, 26, 16], 50, 0.3, 9)], gas);
-  Z.rummer(C, lip, a, k, 'back', { level: 24, inside: Q => { for (const [q, w] of [[[Q(150, 90), Q(110, 70), Q(60, 60), Q(20, 52)], 9], [[Q(170, 74), Q(120, 46), Q(80, 48), Q(50, 34)], 6]]) { X.line(C, q, w * 1.9, '#1c4410', 0.5, 'filter="url(#soft)"'); X.line(C, q, w, '#e4ff90', 0.7, 'filter="url(#soft)"'); } } }); Z.rummer(C, lip, a, k, 'front'); R.top(['hand_n']);
-  for (const [p, L, w] of [[[303, 236], 44, 7], [[296, 238], 26, 4.6]]) A.runTo(C, [p, [p[0] + 3, p[1] + L * 0.5], [p[0] - 2, p[1] + L]], w, w * 0.5, { col: '#8cc42c', rim: '#1c3008', lite: '#ecffa0', bead: 1.6, lw: 2.2, seed: L });
+  // the vapour: out of its breast, up behind the glass, over the upper edge of its mouth and down into it
+  A3.gasMass(C, [A.ribD([[884, 540], [838, 506], [780, 440], [720, 350], [640, 280], [540, 236], [440, 190], [370, 130]], [4, 24, 32, 28, 34, 28, 26, 24], 70, 0.3, 4), A.ribD([[886, 500], [830, 440], [760, 360], [690, 290], [600, 236], [500, 180]], [2, 14, 18, 20, 18, 16], 60, 0.3, 6), A.ribD([[742, 420], [690, 420], [650, 396], [622, 404]], [10, 13, 8, 2], 30, 0.3, 8)], gas);
+  const R = U.fit(C, 'hexweaver', { torso: -8, head: -46 }, o, { f: gn, n: [392, 510] }); K.lit(C, () => R.draw(), { dx: 7, dy: 3, rim: lit });
+  const y0 = low[1] - 40; Z.goblet5(C, rimc, a, k, 'back', { y0 }); Z.goblet5(C, rimc, a, k, 'front');
+  A3.gasMass(C, [A.ribD([[430, 150], [372, 112], [316, 126], [282, 168], [296, 214], [330, 236]], [14, 24, 25, 22, 18, 6], 50, 0.3, 9)], gas);
+  R.top(['hand_f']);
+  // it pours over the lower edge of the glass into her open mouth; some runs down her chin
+  { const [x, y] = low; C.raw(`<path d="${smooth([[x + 20, y - 34], [x + 30, y - 22], [x + 8, y - 4], [x - 10, y + 8], [x - 30, y + 17], [x - 33, y + 8], [x - 22, y - 2], [x - 4, y - 14], [x + 8, y - 26]], true, 0.8)}" fill="#a0dc34" stroke="#3c6810" stroke-width="1.6" stroke-linejoin="round"/>`); X.line(C, [[x + 14, y - 24], [x - 4, y - 7], [x - 24, y + 7]], 3.4, '#f4ffc0', 0.9); Z.oozeRun(C, [[x - 24, y + 14], [x - 20, y + 26], [x - 19, y + 38], [x - 23, y + 52]], 5, { col: '#94d02c', lite: '#f4ffc0' }); }
   return C.svg();
 };
