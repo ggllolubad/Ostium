@@ -1,2 +1,8 @@
-assets/art/rigs_li/steam_nymph/forearm_n_rim2.webp
-assets/art/rigs_li/steam_nymph/upperarm_n_rim.webp
+assets/art/rigs_li/spire_termites/08_cone.webp
+assets/art/rigs_li/spire_termites/08_cone.webp.import
+assets/art/rigs_li/spire_termites/08_cone_s.webp
+assets/art/rigs_li/spire_termites/08_cone_s.webp.import
+assets/art/rigs_li/spire_termites/09_root.webp
+assets/art/rigs_li/spire_termites/09_root.webp.import
+assets/art/rigs_li/spire_termites/09_root_s.webp
+assets/art/rigs_li/spire_termites/09_root_s.webp.import
