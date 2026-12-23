@@ -54,3 +54,18 @@ Headless tests return 0 with a SCRIPT ERROR in the log: grep for it.
 ## Still left (small)
 Lantern Cow: rope end a few px under the floor in death, heavy, sweep. Owner: lamp tips and dips in both_hands and death. Canary Priest: thin light seam at the back of the waist, cage before the face in hit_heavy.
 Scalded Attendant: far hand leaves the towels in death. Frog Catcher: drips under the floor in death. Sin-Eater: cape stands up a little in death.
+
+# Late shift, 2026-12-23 (motionC): deaths, strikes, held things
+Tools: `team/tmp/motionC/reg.py` compares every rig's poses before and after a change to a shared set or the engine (numbers, not pictures): only the foes you meant may differ.
+## New set keys (scripts/motion_player.gd, all off unless a set names them)
+hauls {hook: load} (the load drags along the floor behind the hook), belly (how far the trunk may sink) with the key `drop` 0..1 (a beast goes down on folding legs), key groups fore, hind, tail_fall,
+clip lift [legs the clip moves itself], clip foot_to {thigh: [dx, dy]} (a foot that stands on something higher than the floor), clip free (idle's planted legs let go), grip `at` [x, y],
+to_top {layer: [y, height]} (chains, thread or web repeated up past the top of the screen; bone_rig.gd). foe_beast's death is a real collapse now for every four-legged foe.
+## Drawing help
+kit_motionB.steady(kit): kit_forge2.bronze() rolled other dice in every light pass, so its patina moved and left dark blotches when lit (Owner, Crucible, Talos, Bronze Automaton). Wrap the kit in steady() for any new bronze.
+## Lessons
+A clip name and a set option share one name space: "drag" as an option broke a foe with a clip called "drag". Measure a belly from the trunk's bones only, never from what hangs on it.
+What is held lies in the hand's layer order: a beetle on the wrist must be a child of the hand. Strand_wife and wind_seller take about two hours to render (kit_rime2.relief): queue them alone.
+## Still left (small)
+Dead Cart: the reaching hands are tiny. Truffle Boar and Antlered Mother: head or hind legs a little low in death. Void Mammoth hardly sinks. Salamander's tail stays curled. Dray Horse's shaft rears with him.
+Crucible: pourers' feet touch the floor line in death. Stilt Hall: the ladder grazes the floor for a few frames as it falls. Strand-Wife: strands kink at the old cut. Owner hardly dies: his body only sways.
