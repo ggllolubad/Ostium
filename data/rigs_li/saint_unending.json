@@ -1,0 +1,288 @@
+{
+"key": "saint_unending",
+"source": "worlds/world_XIII_saint_unending",
+"scale": 0.6,
+"canvas": [
+960,
+960
+],
+"ground": 942.0,
+"flip": true,
+"ink": [
+76.0,
+-20.0,
+867.33,
+956.67
+],
+"full_box": [
+0.0,
+-20.0,
+960.0,
+980.0
+],
+"bones": {
+"stake": {
+"pivot": [
+532.8,
+798.0
+],
+"parent": null
+},
+"body": {
+"pivot": [
+469.8,
+444.0
+],
+"parent": null
+},
+"head": {
+"pivot": [
+457.2,
+236.4
+],
+"parent": "body"
+},
+"jaw": {
+"pivot": [
+445.44,
+187.8
+],
+"parent": "head"
+},
+"hair_smoke": {
+"pivot": [
+464.34,
+130.98
+],
+"parent": "head"
+},
+"halo": {
+"pivot": [
+449.16,
+159.6
+],
+"parent": "head"
+},
+"arms": {
+"pivot": [
+488.4,
+254.4
+],
+"parent": "body"
+},
+"tooth": {
+"pivot": [
+436.8,
+244.8
+],
+"parent": "body"
+},
+"flames_back": {
+"pivot": [
+504.0,
+798.0
+],
+"parent": null
+},
+"flames_front": {
+"pivot": [
+480.0,
+798.0
+],
+"parent": null
+},
+"flame_reach": {
+"pivot": [
+360.0,
+780.0
+],
+"parent": null
+}
+},
+"layers": [
+{
+"name": "00_flames_back",
+"bone": "flames_back",
+"z": 0,
+"pos": [
+160.8,
+397.2
+],
+"size": [
+626.67,
+508.67
+]
+},
+{
+"name": "01_stake",
+"bone": "stake",
+"z": 1,
+"pos": [
+451.8,
+3.0
+],
+"size": [
+118.0,
+844.0
+]
+},
+{
+"name": "02_root",
+"bone": "root",
+"z": 2,
+"pos": [
+75.6,
+736.2
+],
+"size": [
+792.67,
+220.0
+]
+},
+{
+"name": "03_halo",
+"bone": "halo",
+"z": 3,
+"pos": [
+299.4,
+8.4
+],
+"size": [
+300.0,
+299.33
+]
+},
+{
+"name": "04_hair_smoke",
+"bone": "hair_smoke",
+"z": 4,
+"pos": [
+425.4,
+-20.4
+],
+"size": [
+125.33,
+194.0
+]
+},
+{
+"name": "05_body",
+"bone": "body",
+"z": 5,
+"pos": [
+375.0,
+230.4
+],
+"size": [
+177.33,
+559.33
+]
+},
+{
+"name": "06_arms",
+"bone": "arms",
+"z": 6,
+"pos": [
+355.8,
+223.2
+],
+"size": [
+154.67,
+202.0
+]
+},
+{
+"name": "07_head",
+"bone": "head",
+"z": 7,
+"pos": [
+400.2,
+16.2
+],
+"size": [
+122.67,
+235.33
+]
+},
+{
+"name": "08_jaw",
+"bone": "jaw",
+"z": 8,
+"pos": [
+405.0,
+190.8
+],
+"size": [
+24.0,
+24.67
+]
+},
+{
+"name": "09_tooth",
+"bone": "tooth",
+"z": 9,
+"pos": [
+410.4,
+231.6
+],
+"size": [
+52.0,
+82.0
+]
+},
+{
+"name": "10_flames_front",
+"bone": "flames_front",
+"z": 10,
+"pos": [
+211.8,
+582.6
+],
+"size": [
+525.33,
+320.67
+]
+},
+{
+"name": "11_root",
+"bone": "root",
+"z": 11,
+"pos": [
+121.8,
+753.0
+],
+"size": [
+692.0,
+198.67
+]
+},
+{
+"name": "12_flame_reach",
+"bone": "flame_reach",
+"z": 12,
+"pos": [
+214.2,
+690.6
+],
+"size": [
+146.0,
+210.67
+]
+},
+{
+"name": "13_root",
+"bone": "root",
+"z": 13,
+"pos": [
+82.8,
+16.2
+],
+"size": [
+776.67,
+934.67
+]
+}
+],
+"relit": true,
+"px": 1.5
+}
