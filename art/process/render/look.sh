@@ -7,7 +7,7 @@ if [ ! -x $G ]; then mkdir -p ~/godot; wget -q https://github.com/godotengine/go
 sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers > /tmp/apt.log 2>&1 || tail -5 /tmp/apt.log
 $G --headless --path . --import > /tmp/import.log 2>&1 || true
 k=$1; shift; O=/tmp/shots/$k; mkdir -p $O
-run() { SHOT_SIZE=${SHOT_SIZE:-1920x1200} xvfb-run -a -s "-screen 0 3840x2160x24" $G --path . --rendering-driver ${DRV:-opengl3} --script res://$1 -- "${@:2}" 2>&1 | grep -v -i "alsa\|conf.c\|pcm" | tail -60; }
+run() { SHOT_SIZE=${SHOT_SIZE:-1920x1200} xvfb-run -a -s "-screen 0 ${SHOT_SIZE:-1920x1200}x24" $G --path . --rendering-driver ${DRV:-opengl3} --script res://$1 -- "${@:2}" 2>&1 | grep -v -i "alsa\|conf.c\|pcm" | tail -60; }
 case $k in
 strips) run tests/foe_strip.gd $O "$@";;
 rooms) for r in "$@"; do run tests/rooms_shot.gd $O $r; done; python3 -c "

@@ -5,6 +5,9 @@ func _initialize() -> void:
 	SaveIO.dir = "user://test_saves"
 	var a := OS.get_cmdline_user_args()
 	root.size = Vector2i(1600, 900)
+	if OS.get_environment("SHOT_SIZE") != "":   # e.g. 1920x1200, with a screen of that size: the window fills it (scripts/stage.gd)
+		var wh := OS.get_environment("SHOT_SIZE").split("x")
+		root.size = Vector2i(int(wh[0]), int(wh[1]))
 	var m = load("res://scenes/main.tscn").instantiate()
 	root.add_child(m)
 	await process_frame
