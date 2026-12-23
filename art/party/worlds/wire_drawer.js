@@ -8,6 +8,7 @@
 const G = require('./kit_forge2');
 const { E, INK, F2, F3, P, HOT, pal, clip } = G;
 const { add, sub, mul, lerp, rot, mix, lp, ell, frame, Fig, norm } = E;
+const FX = require('./kit_foefix');
 const S = 1.4, GY = 1366;
 
 function wireDrawer() {
@@ -33,7 +34,7 @@ function wireDrawer() {
   H(() => G.leg(f, HF, KF, [391, 1262], [158, 116, 88], pal('#3f362e', { d: '#241e1a', dd: '#110e0d', l: '#64574a' }), ['thigh_f', 'shin_f'])); f.bone('foot_f'); H(() => G.boot(f, AF, 1.72, pal('#33261f', { d: '#1e1512', dd: '#0f0b09', l: '#59443a' }), GY - 6, { h: 62 }));
 
   // ---- far arm
-  H(() => F3.limb2(f, SF, EF, WF, [106, 96, 72, 82, 56], far, ['upperarm_f', 'forearm_f'])); f.bone('forearm_f'); G.burnTree(f, lp(EF, WF, 0.2, 6), 1.2, 40, 5, { depth: 2 });
+  H(() => FX.limbR(f, SF, EF, WF, [106, 96, 72, 82, 56], far, ['upperarm_f', 'forearm_f'])); f.bone('forearm_f'); G.burnTree(f, lp(EF, WF, 0.2, 6), 1.2, 40, 5, { depth: 2 });
 
   // ---- the trunk, thrown back
   f.bone('torso');
@@ -93,7 +94,7 @@ function wireDrawer() {
   f.bone('hand_f'); H(() => F2.grip(f, CF, gA + Math.PI, WF, 46, LE(glove, { inkW: 1.8, inkHeavy: 3.4 }), { nails: false, back: true, wrist: 20 })); f.bone('forearm_f'); { const t = (a, x) => lp(EF, WF, a, x), l = [t(0.6, 36), t(0.68, 0), t(0.6, -36)]; f.part([t(0.6, 36), t(1.06, 30), t(1.06, -30), t(0.6, -36), t(0.68, 0)], LE(glove)); f.line(l, 13, INK); f.line(l, 8.4, glove.l); }
 
   // ---- near arm: through the hank, elbow back. Bands of wire welded into the meat of it
-  H(() => F3.limb2(f, SN, EN, WN, [138, 124, 90, 110, 68], skin, ['upperarm_n', 'forearm_n'], { after: ({ pu, pv, h }) => { const a1 = Math.atan2(WN[1] - EN[1], WN[0] - EN[0]), a2 = Math.atan2(EN[1] - SN[1], EN[0] - SN[0]); const q = [pv(-0.1, 60), pv(0.3, 60), pv(0.62, 60), pv(1.1, 60), pv(1.1, -60), pv(0.56, -60), pv(0.44, -14), pv(0.3, 6), pv(0.1, 20)]; FL(q, char.c, 0.8); FL([pv(0.5, 10), pv(1.1, 0), pv(1.1, 60), pv(0.2, 60)], char.dd, 0.5); FL([pv(0.4, -20), pv(0.7, -26), pv(1.0, -20), pv(0.8, -8)], char.l, 0.5); G.fern(f, pu(0.42, 10), a2 + 0.3, 44, 1.9, { depth: 5 }); G.fern(f, pu(0.24, -20), a2 - 2.6, 34, 1.8, { depth: 4 }); } }));
+  H(() => FX.limbR(f, SN, EN, WN, [138, 124, 90, 110, 68], skin, ['upperarm_n', 'forearm_n'], { after: ({ pu, pv, h }) => { const a1 = Math.atan2(WN[1] - EN[1], WN[0] - EN[0]), a2 = Math.atan2(EN[1] - SN[1], EN[0] - SN[0]); const q = [pv(-0.1, 60), pv(0.3, 60), pv(0.62, 60), pv(1.1, 60), pv(1.1, -60), pv(0.56, -60), pv(0.44, -14), pv(0.3, 6), pv(0.1, 20)]; FL(q, char.c, 0.8); FL([pv(0.5, 10), pv(1.1, 0), pv(1.1, 60), pv(0.2, 60)], char.dd, 0.5); FL([pv(0.4, -20), pv(0.7, -26), pv(1.0, -20), pv(0.8, -8)], char.l, 0.5); G.fern(f, pu(0.42, 10), a2 + 0.3, 44, 1.9, { depth: 5 }); G.fern(f, pu(0.24, -20), a2 - 2.6, 34, 1.8, { depth: 4 }); } }));
   f.bone('upperarm_n'); for (const t of [0.34, 0.4, 0.46]) { const l = [lp(SN, EN, t - 0.01, 64), lp(SN, EN, t + 0.05, 22), lp(SN, EN, t + 0.05, -22), lp(SN, EN, t - 0.02, -63)]; strand(l, 6, t === 0.4 ? [1, 3] : null); } for (const x of [-40, 6, 44]) { const p = lp(SN, EN, 0.44, x); const z = x === 6 ? 1.25 : 0.95, q = [[-9, -14], [6, -16], [13, -4], [9, 9], [14, 17], [-2, 15], [-12, 8], [-7, -2]].map(v => add(p, rot(mul(v, z), x * 0.02))); FL(q.map(v => add(v, [-3, 4])), skin.dd, 0.7); f.flat(q, P.bronze.d, { stroke: INK, sw: 2 }); FL([q[0], q[1], q[2], lerp(q[3], q[0], 0.4), lerp(q[7], q[2], 0.3)], P.bronze.c, 0.9); FL([lerp(q[0], q[1], 0.4), q[1], q[2], lerp(q[1], p, 0.6)], P.bronze.l, 0.8); }
   // gauntlet, burst over the knuckles
   f.bone('forearm_n'); { const t = (a, x) => lp(EN, WN, a, x), q = [t(0.36, 60), t(0.7, 46), t(1.05, 34), t(1.05, -34), t(0.7, -48), t(0.3, -64)], d = f.part(q, LE(glove)); clip(f, d, () => { FL([t(0.5, 60), t(1.1, 60), t(1.1, 6), t(0.5, 12)], glove.d, 0.75); fold([t(0.46, -40), t(0.62, -2), t(0.86, 20)], 7, glove); fold([t(0.5, 34), t(0.66, 14), t(0.86, -14)], 6, glove); }); const l = [t(0.36, 60), t(0.44, 0), t(0.3, -64)]; f.line(l, 15, INK); f.line(l, 10, glove.c); f.line(l.map(z => add(z, [1, -2.6])), 2.4, glove.l); }

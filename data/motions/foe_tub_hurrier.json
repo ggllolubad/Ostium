@@ -1,0 +1,7 @@
+{
+ "base": "foe_grip_load",
+ "no_lean": true,
+ "tether": {
+  "chain": {"to": "tub", "end": [224.4, 422.4]}
+ }
+}

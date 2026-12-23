@@ -101,6 +101,39 @@ function anchorBrute() {
     const e = A.at(1.05, 0.3), e2 = add(EF, [-6, -52]); f.stroke([add(e, [-20, 8]), add(e, [0, 15]), add(e, [20, 6])], 11, FR.d, { op: 0.8 }); chain(f, [add(e, [4, 14]), add(e, [-2, -14]), add(e, [-10, -44]), add(e, [-22, -74])], 14, iron); f.part([add(e, [-19, 2]), add(e, [-8, 9]), add(e, [8, 9]), add(e, [20, 0]), add(e, [17, 13]), add(e, [0, 20]), add(e, [-17, 14])], look(FR, { fill: '#8d7674', shadow: '#4a3040', cast: false, inkHeavy: 2.4, shade: 0.35 })); for (const x of [-10, 0, 10]) f.line([add(e, [x, 9]), add(e, [x * 1.2, 17])], 1.4, INK, { op: 0.6 }); stain(f, add(e, [-6, 18]), 34, rust, 5, -2); }
 
   // ---- the trunk
+  // (chain, anchor and the hand on it come before the trunk: when he draws the arm in they pass behind his chest, they do not float over it)
+  // ---- the anchor, dragged along on its lower fluke
+  f.bone('anchor');
+  { const D = norm([215, 58]), N = [-D[1], D[0]], A = (u, v) => add(add(RG, mul(D, u)), mul(N, v)), IR = (o = {}) => Object.assign({ fill: iron, shadow: '#17120f', light: '#8b7a6c', shade: 0.28, maxShade: 12, inkW: 1.8, inkHeavy: 4, hatch: false, tex: 'mottle114', texOp: 0.4 }, o);
+    // stock, its far half: oak, square to the arms, running away from us
+    f.part([A(20, -8), A(38, -8), A(52, -66), [...A(48, -74), 1], [...A(36, -73), 1]], { fill: '#4a3826', shadow: '#1a120c', light: '#86683f', shade: 0.35, maxShade: 6, inkHeavy: 3, hatch: false });
+    // arms: one bar bent round the crown, thinning toward the bills, a palm riveted on each
+    const armOf = s => tube([A(226, 0), A(214, s * 34), A(190, s * 66), A(158, s * 90), A(138, s * 100)], [44, 38, 30, 22, 8], { curve: true, steps: 6 });
+    for (const s of [-1, 1]) { const T1 = armOf(s), d = f.part(T1.poly, IR()); clip(f, d, () => { f.flat(T1.band(0, 4, s > 0 ? -0.1 : 0.1, s > 0 ? -1.2 : 1.2), '#1c1613', { op: 0.55 }); f.flat(T1.band(0.3, 3.6, s > 0 ? 0.3 : -0.3, s > 0 ? 0.75 : -0.75), '#a08f7e', { op: s > 0 ? 0.3 : 0.45 }); for (let i = 0; i < 14; i++) f.flat(ell(T1.at(f.r() * 4, f.r() * 1.8 - 0.9), 2 + f.r() * 5, 1.6 + f.r() * 3, f.r() * 3, 7), i % 2 ? rust : '#120d0b', { op: 0.55 }); });
+      const b = A(138, s * 100), pm = [A(196, s * 52), A(172, s * 44), A(140, s * 58), A(124, s * 84), [...A(122, s * 110), 1], A(150, s * 100), A(180, s * 82), A(200, s * 66)], pd = f.part(pm, IR({ fill: '#4e443f' })); clip(f, pd, () => { f.flat([A(200, s * 50), A(170, s * 40), A(130, s * 60), A(130, s * 86), A(160, s * 74), A(196, s * 60)], s > 0 ? '#1c1613' : '#8d7c6e', { op: 0.5 }); f.line([A(192, s * 60), A(156, s * 80), A(126, s * 106)], 2.4, INK, { op: 0.7 }); for (let i = 0; i < 9; i++) f.flat(ell(A(130 + f.r() * 60, s * (50 + f.r() * 50)), 3 + f.r() * 4, 2 + f.r() * 3, f.r() * 3, 7), rust, { op: 0.5 }); }); for (const [u, v] of [[178, 56], [158, 66], [142, 78]]) f.rivet(A(u, s * v), 3, '#6a5c52'); }
+    // shank
+    const S1 = tube([A(-4, 0), A(120, 0), A(236, 0)], [30, 34, 50]); const sd = f.part([...S1.poly.slice(0, 21), A(246, 16), A(250, 0), A(246, -16), ...S1.poly.slice(21)], IR()); clip(f, sd, () => { f.flat(S1.band(0, 2, 0.2, 1.2), '#1c1613', { op: 0.6 }); f.flat(S1.band(0, 2, -0.35, -0.8), '#a3927f', { op: 0.42 }); f.line(S1.run(0, 2, -0.28), 2, INK, { op: 0.45 }); f.line(S1.run(0, 2, 0.22), 1.8, INK, { op: 0.5 }); for (let i = 0; i < 26; i++) f.flat(ell(S1.at(f.r() * 2, f.r() * 1.8 - 0.9), 2 + f.r() * 6, 1.4 + f.r() * 3, f.r() * 3, 7), ['#7a4428', '#120d0b', '#96603a'][i % 3], { op: 0.5 }); });
+    for (const [u, l] of [[70, 22], [130, 24], [176, 22]]) stain(f, A(u, -9), l, rust, 5, -1);
+    { const c = [A(206, -20), A(232, -28), A(252, -14), A(254, 12), A(238, 26), A(214, 20)]; scab(f, c, '#7c7668', { amp: 7 }); reef(f, scatter(f, c, 16, 14), 12, p => Math.atan2(p[1] - 960, p[0] - 800)); musselClump(f, A(188, 22), 5, 20, 7, 1.2); }
+    weed(f, A(150, -78), 66, 14, -4); weed(f, A(92, 16), 58, 14, 3);
+    // stock, near half, coming toward us: iron hoops driven on hot, the end split
+    const st = f.part([A(16, -14), A(42, -14), A(30, 74), [...A(26, 88), 1], [...A(-8, 86), 1], A(-6, 70)], { fill: '#58432c', shadow: '#1e150e', light: '#96744a', shade: 0.3, maxShade: 9, inkHeavy: 3.8, hatch: false }); clip(f, st, () => { for (const x of [4, 14, 24, 32]) f.line([A(x + 10, -14), A(x * 0.9, 90)], 1.6, INK, { op: 0.5 }); f.flat([A(30, -14), A(44, -14), A(34, 90), A(18, 90)], '#1e150e', { op: 0.5 }); f.flat([A(18, -14), A(26, -14), A(10, 84), A(-4, 84)], '#a98656', { op: 0.35 }); }); f.flat([A(-8, 85), A(9, 80), A(26, 87), A(10, 93)], '#7f6440', { stroke: INK, sw: 2 }); f.line([A(4, 86), A(12, 70), A(10, 50)], 2.6, INK);
+    for (const v of [22, 58]) { const k = v / 88, x0 = 16 - 22 * k, x1 = 42 - 14 * k; f.line([A(x0 - 3, v), A((x0 + x1) / 2, v + 5), A(x1 + 3, v)], 11, INK); f.line([A(x0 - 3, v), A((x0 + x1) / 2, v + 5), A(x1 + 3, v)], 7, '#4e443f'); f.line([A(x0, v - 1), A((x0 + x1) / 2, v + 3)], 1.8, '#a3927f', { op: 0.7 }); }
+    { const c = [A(-6, 60), A(10, 66), A(12, 84), A(-6, 84)]; reef(f, scatter(f, c, 6, 11), 10, -2); }
+    // ring through the eye of the shank
+    const r = ell(A(-14, -2), 28, 21, 0.75, 22), q = r.concat([r[0]]); f.line(q, 14, INK); f.line(q, 9.5, '#4a403b'); f.line(ell(add(A(-14, -2), [1.6, -2]), 28, 21, 0.75, 22).slice(12, 21), 2.4, '#ab9a88', { op: 0.75 }); f.flat([A(-4, -13), A(12, -12), A(12, 12), A(-4, 13), A(-10, 0)], iron, { stroke: INK, sw: 2 }); f.line([A(-2, -8), A(9, -8)], 2.2, '#a3927f', { op: 0.7 });
+    f.bone('root'); // what it has ploughed up
+    for (const [x, y, s] of [[676, 1064, 8], [694, 1060, 11], [716, 1066, 9], [740, 1064, 7], [650, 1068, 5], [772, 1068, 6]]) f.part([[x - s, y + s * 0.5], [x - s * 0.6, y - s * 0.7], [x + s * 0.4, y - s * 0.9], [x + s, y], [x + s * 0.6, y + s * 0.6]], { fill: '#4c514e', shadow: '#1c2022', light: '#7f8680', shade: 0.4, inkW: 1.3, inkHeavy: 2, cast: false, sharp: true, hatch: false }); }
+
+  // ---- the chain from the wound at his wrist, through the fist, down to the ring
+  f.bone('chain'); chain(f, [[564, 812], [580, 866], [596, 900], [608, 924]], 14, iron);
+  f.bone('hand_f');
+  {
+    const g = grip(f, [580, 866], Math.atan2(-60, -20), [555, 790], 72, look(HD, { inkHeavy: 3 }), { back: false, tone: HD, wrist: 29, nail: '#8d8a84', bar: () => chain(f, [[566, 822], [580, 866], [598, 906]], 14, iron) });
+    // the wrist: the forearm's skin runs on into the heel of the hand
+    const W = [555, 790], v = g.v, u = norm(sub([580, 866], W)), side2 = k => { const a = AFm.at(1.72, k), b = AFm.at(1.72, -k), w = sub(a, b), t = add(W, mul(norm([-u[1], u[0]]), ((-u[1]) * w[0] + u[0] * w[1] > 0 ? 1 : -1) * 28)); return [a, lerp(a, t, 0.6), t, add(t, mul(u, 26))]; };
+    const L1 = side2(1), L2 = side2(-1), [bk, fr] = L1[0][0] < L2[0][0] ? [L1, L2] : [L2, L1]; Q.join(f, bk, fr, HD, look(FR, { fill: mix(FR.c, HD.c, 0.6) }), { lit: 1, in: 0.36, out: 0.7, tint: LV, lOp: 0.3 }); }
+
   f.bone('torso');
   const trunk = [[104, 690], [92, 620], [100, 540], [128, 456], [172, 384], [226, 332], [288, 306], [350, 308], [404, 334], [446, 372], [468, 418], [472, 470], [462, 520], [436, 566], [410, 606], [396, 650], [382, 690], [340, 716], [250, 724], [160, 716]];
   { const d = f.part(UU(trunk), look(SK, { shade: 0.1, maxShade: 26, inkHeavy: 4.4 }));
@@ -166,38 +199,6 @@ function anchorBrute() {
     { const l = UU([[404, 366], [410, 410], [398, 460], [366, 506]]); f.stroke(l.map(q => add(q, [9, 4])), 16, SK.d, { op: 0.7 }); f.line(l, 19, INK); f.line(l, 14, hd.c); f.line(l.map(q => add(q, [3.5, -1])), 3, hd.l, { op: 0.7 }); f.line(l.map(q => add(q, [-4, 1])), 4, hd.dd, { op: 0.6 }); } }
   { const c = UU([[108, 480], [140, 414], [174, 376], [206, 380], [214, 420], [186, 446], [170, 486], [144, 520], [112, 520]]); scab(f, c, '#85806f', { amp: 10 }); reef(f, scatter(f, c, 34, 17), 14, p => Math.atan2(p[1] - 520, p[0] - 260)); musselClump(f, U([140, 530]), 6, 18, 12, 1.3); weed(f, U([134, 540]), 74, 15, -5); }
   unmade(f, U([196, 604]), 19, 11, -0.5);
-
-  // ---- the anchor, dragged along on its lower fluke
-  f.bone('anchor');
-  { const D = norm([215, 58]), N = [-D[1], D[0]], A = (u, v) => add(add(RG, mul(D, u)), mul(N, v)), IR = (o = {}) => Object.assign({ fill: iron, shadow: '#17120f', light: '#8b7a6c', shade: 0.28, maxShade: 12, inkW: 1.8, inkHeavy: 4, hatch: false, tex: 'mottle114', texOp: 0.4 }, o);
-    // stock, its far half: oak, square to the arms, running away from us
-    f.part([A(20, -8), A(38, -8), A(52, -66), [...A(48, -74), 1], [...A(36, -73), 1]], { fill: '#4a3826', shadow: '#1a120c', light: '#86683f', shade: 0.35, maxShade: 6, inkHeavy: 3, hatch: false });
-    // arms: one bar bent round the crown, thinning toward the bills, a palm riveted on each
-    const armOf = s => tube([A(226, 0), A(214, s * 34), A(190, s * 66), A(158, s * 90), A(138, s * 100)], [44, 38, 30, 22, 8], { curve: true, steps: 6 });
-    for (const s of [-1, 1]) { const T1 = armOf(s), d = f.part(T1.poly, IR()); clip(f, d, () => { f.flat(T1.band(0, 4, s > 0 ? -0.1 : 0.1, s > 0 ? -1.2 : 1.2), '#1c1613', { op: 0.55 }); f.flat(T1.band(0.3, 3.6, s > 0 ? 0.3 : -0.3, s > 0 ? 0.75 : -0.75), '#a08f7e', { op: s > 0 ? 0.3 : 0.45 }); for (let i = 0; i < 14; i++) f.flat(ell(T1.at(f.r() * 4, f.r() * 1.8 - 0.9), 2 + f.r() * 5, 1.6 + f.r() * 3, f.r() * 3, 7), i % 2 ? rust : '#120d0b', { op: 0.55 }); });
-      const b = A(138, s * 100), pm = [A(196, s * 52), A(172, s * 44), A(140, s * 58), A(124, s * 84), [...A(122, s * 110), 1], A(150, s * 100), A(180, s * 82), A(200, s * 66)], pd = f.part(pm, IR({ fill: '#4e443f' })); clip(f, pd, () => { f.flat([A(200, s * 50), A(170, s * 40), A(130, s * 60), A(130, s * 86), A(160, s * 74), A(196, s * 60)], s > 0 ? '#1c1613' : '#8d7c6e', { op: 0.5 }); f.line([A(192, s * 60), A(156, s * 80), A(126, s * 106)], 2.4, INK, { op: 0.7 }); for (let i = 0; i < 9; i++) f.flat(ell(A(130 + f.r() * 60, s * (50 + f.r() * 50)), 3 + f.r() * 4, 2 + f.r() * 3, f.r() * 3, 7), rust, { op: 0.5 }); }); for (const [u, v] of [[178, 56], [158, 66], [142, 78]]) f.rivet(A(u, s * v), 3, '#6a5c52'); }
-    // shank
-    const S1 = tube([A(-4, 0), A(120, 0), A(236, 0)], [30, 34, 50]); const sd = f.part([...S1.poly.slice(0, 21), A(246, 16), A(250, 0), A(246, -16), ...S1.poly.slice(21)], IR()); clip(f, sd, () => { f.flat(S1.band(0, 2, 0.2, 1.2), '#1c1613', { op: 0.6 }); f.flat(S1.band(0, 2, -0.35, -0.8), '#a3927f', { op: 0.42 }); f.line(S1.run(0, 2, -0.28), 2, INK, { op: 0.45 }); f.line(S1.run(0, 2, 0.22), 1.8, INK, { op: 0.5 }); for (let i = 0; i < 26; i++) f.flat(ell(S1.at(f.r() * 2, f.r() * 1.8 - 0.9), 2 + f.r() * 6, 1.4 + f.r() * 3, f.r() * 3, 7), ['#7a4428', '#120d0b', '#96603a'][i % 3], { op: 0.5 }); });
-    for (const [u, l] of [[70, 22], [130, 24], [176, 22]]) stain(f, A(u, -9), l, rust, 5, -1);
-    { const c = [A(206, -20), A(232, -28), A(252, -14), A(254, 12), A(238, 26), A(214, 20)]; scab(f, c, '#7c7668', { amp: 7 }); reef(f, scatter(f, c, 16, 14), 12, p => Math.atan2(p[1] - 960, p[0] - 800)); musselClump(f, A(188, 22), 5, 20, 7, 1.2); }
-    weed(f, A(150, -78), 66, 14, -4); weed(f, A(92, 16), 58, 14, 3);
-    // stock, near half, coming toward us: iron hoops driven on hot, the end split
-    const st = f.part([A(16, -14), A(42, -14), A(30, 74), [...A(26, 88), 1], [...A(-8, 86), 1], A(-6, 70)], { fill: '#58432c', shadow: '#1e150e', light: '#96744a', shade: 0.3, maxShade: 9, inkHeavy: 3.8, hatch: false }); clip(f, st, () => { for (const x of [4, 14, 24, 32]) f.line([A(x + 10, -14), A(x * 0.9, 90)], 1.6, INK, { op: 0.5 }); f.flat([A(30, -14), A(44, -14), A(34, 90), A(18, 90)], '#1e150e', { op: 0.5 }); f.flat([A(18, -14), A(26, -14), A(10, 84), A(-4, 84)], '#a98656', { op: 0.35 }); }); f.flat([A(-8, 85), A(9, 80), A(26, 87), A(10, 93)], '#7f6440', { stroke: INK, sw: 2 }); f.line([A(4, 86), A(12, 70), A(10, 50)], 2.6, INK);
-    for (const v of [22, 58]) { const k = v / 88, x0 = 16 - 22 * k, x1 = 42 - 14 * k; f.line([A(x0 - 3, v), A((x0 + x1) / 2, v + 5), A(x1 + 3, v)], 11, INK); f.line([A(x0 - 3, v), A((x0 + x1) / 2, v + 5), A(x1 + 3, v)], 7, '#4e443f'); f.line([A(x0, v - 1), A((x0 + x1) / 2, v + 3)], 1.8, '#a3927f', { op: 0.7 }); }
-    { const c = [A(-6, 60), A(10, 66), A(12, 84), A(-6, 84)]; reef(f, scatter(f, c, 6, 11), 10, -2); }
-    // ring through the eye of the shank
-    const r = ell(A(-14, -2), 28, 21, 0.75, 22), q = r.concat([r[0]]); f.line(q, 14, INK); f.line(q, 9.5, '#4a403b'); f.line(ell(add(A(-14, -2), [1.6, -2]), 28, 21, 0.75, 22).slice(12, 21), 2.4, '#ab9a88', { op: 0.75 }); f.flat([A(-4, -13), A(12, -12), A(12, 12), A(-4, 13), A(-10, 0)], iron, { stroke: INK, sw: 2 }); f.line([A(-2, -8), A(9, -8)], 2.2, '#a3927f', { op: 0.7 });
-    f.bone('root'); // what it has ploughed up
-    for (const [x, y, s] of [[676, 1064, 8], [694, 1060, 11], [716, 1066, 9], [740, 1064, 7], [650, 1068, 5], [772, 1068, 6]]) f.part([[x - s, y + s * 0.5], [x - s * 0.6, y - s * 0.7], [x + s * 0.4, y - s * 0.9], [x + s, y], [x + s * 0.6, y + s * 0.6]], { fill: '#4c514e', shadow: '#1c2022', light: '#7f8680', shade: 0.4, inkW: 1.3, inkHeavy: 2, cast: false, sharp: true, hatch: false }); }
-
-  // ---- the chain from the wound at his wrist, through the fist, down to the ring
-  f.bone('chain'); chain(f, [[564, 812], [580, 866], [596, 900], [608, 924]], 14, iron);
-  f.bone('hand_f');
-  {
-    const g = grip(f, [580, 866], Math.atan2(-60, -20), [555, 790], 72, look(HD, { inkHeavy: 3 }), { back: false, tone: HD, wrist: 29, nail: '#8d8a84', bar: () => chain(f, [[566, 822], [580, 866], [598, 906]], 14, iron) });
-    // the wrist: the forearm's skin runs on into the heel of the hand
-    const W = [555, 790], v = g.v, u = norm(sub([580, 866], W)), side2 = k => { const a = AFm.at(1.72, k), b = AFm.at(1.72, -k), w = sub(a, b), t = add(W, mul(norm([-u[1], u[0]]), ((-u[1]) * w[0] + u[0] * w[1] > 0 ? 1 : -1) * 28)); return [a, lerp(a, t, 0.6), t, add(t, mul(u, 26))]; };
-    const L1 = side2(1), L2 = side2(-1), [bk, fr] = L1[0][0] < L2[0][0] ? [L1, L2] : [L2, L1]; Q.join(f, bk, fr, HD, look(FR, { fill: mix(FR.c, HD.c, 0.6) }), { lit: 1, in: 0.36, out: 0.7, tint: LV, lOp: 0.3 }); }
 
   // ---- near arm, its weight on the knuckles
   f.bone('torso'); f.flat([[262, 400], [360, 380], [330, 480], [306, 560], [296, 640], [330, 700], [250, 712], [180, 660], [176, 600], [214, 520]].map(q => add(q, [-10, 6])), SK.dd, { op: 0.4 });

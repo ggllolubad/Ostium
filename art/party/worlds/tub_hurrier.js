@@ -6,6 +6,7 @@
 'use strict';
 const N = require('./kit_pits2');
 const { G, F3, K, E, B, INK, T, T2, V2, cloth, clipDraw, face, neck, digit, plate, split, side, SUL, SKIN, flesh, add, sub, lerp, rot, mix, ell, norm } = N;
+const D3 = require('./kit_flesh3');
 const GY = 790;
 function tubHurrier() {
   const f = N.fig(430), sk = SKIN, fl = flesh(), flF = Object.assign(flesh({ d: '#523a36', dd: '#251a1c', l: '#a88a72' }), { c: '#8f7260' });
@@ -75,10 +76,9 @@ function tubHurrier() {
   f.bone('upperarm_n'); N.sear(f, [[398, 494], [414, 478], [438, 480], [450, 500], [452, 522], [458, 544], [446, 540], [440, 554], [430, 536], [420, 542], [410, 520], [400, 512]], [[416, 490], [430, 508], [440, 534]], { size: 11, reach: 12 }); f.stroke([[410, 520], [400, 510], [398, 494], [414, 478], [438, 480], [450, 500], [453, 522]], 2.6, INK);
   f.bone('forearm_n'); G.windings(f, lerp(EN, WN, 0.42), lerp(EN, WN, 1.0), 36, 27, 4, hide);
   f.bone('shin_n'); { const pd = [[372, 650], [386, 630], [412, 628], [434, 640], [440, 662], [430, 684], [408, 694], [384, 684]], d = f.part(pd, { fill: hide.c, light: hide.l, shadow: hide.dd, shade: 0.36, maxShade: 11, tex: T(f, 'mottle'), texOp: 0.6, inkW: 1.7, inkHeavy: 3.4 }); f.stitches([[380, 652], [392, 637], [412, 635], [428, 645], [433, 662], [425, 679], [408, 687], [390, 679], [380, 652]], '#c0a070', 1); f.stroke([[432, 650], [434, 664], [426, 678]], 4, hide.l, { op: 0.5 }); for (const [a, b] of [[[372, 656], [352, 668]], [[388, 686], [370, 696]]]) { f.line([a, b], 6.4, INK); f.line([a, b], 3.6, hide.d); } N.grit(f, [398, 684], 7, 6); }
-  f.bone('hand_n'); { const X = (x, y) => add([418, 654], rot([x, y], 0.86)), c = fl.c; f.flat([[396, 644], [420, 636], [444, 654], [446, 680], [420, 684], [400, 668]], '#140c08', { op: 0.55 });
-    for (const [y, l] of [[10, 0.84], [3.6, 1], [-3.4, 1.03], [-10, 0.92]]) digit(f, [X(12, y), X(12 + 12 * l, y - 1), X(12 + 22 * l, y + 2), X(12 + 27 * l, y + 8)], 10, 7.8, c, { nail: true });
-    plate(f, [X(-12, -10), X(0, -14), X(12, -14), X(20, -7), X(19, 8), X(11, 14), X(-1, 13), X(-12, 11)], c, 0, 7, { shadow: fl.d, inside: () => { V2.plane(f, [X(-6, -6), X(8, -12), X(17, -9), X(10, -1), X(-4, 0)], fl, 0.4); for (const y of [-7, 0, 7]) f.stroke([X(-4, y * 0.7), X(6, y), X(15, y)], 1.6, fl.d, { op: 0.8 }); } }); digit(f, [X(-4, -11), X(5, -20), X(15, -23), X(23, -21)], 11, 8.2, c, { nail: true });
-    const st = [X(1, -15), X(-1, -4), X(-1, 5), X(1, 14)]; f.line(st, 10, INK); f.line(st, 7, hide.c); f.line(st.map(q => add(q, [1.6, -1])), 1.3, hide.l, { op: 0.8 }); }
+  // the hand laid flat over the pad: heel on top of the knee, four fingers down its front, the thumb round the inside; the pad shows all round it
+  f.bone('hand_n'); { const X = (x, y) => add([414, 648], rot([x, y], 0.86)); f.flat([[392, 640], [418, 634], [446, 656], [452, 690], [434, 700], [410, 676]], '#140c08', { op: 0.5 }); D3.hand(f, WN, 0.98, 66, fl, { view: 'back', fl: 1, fat: 1.12, spread: 0.13, curls: [0.24, 0.2, 0.24, 0.34], cdir: 1, thumb: [-0.8, 0.3], nailC: '#5a4034' });
+    const st = [X(4, -13), X(2, -4), X(2, 5), X(4, 13)]; f.line(st, 10, INK); f.line(st, 7, hide.c); f.line(st.map(q => add(q, [1.6, -1])), 1.3, hide.l, { op: 0.8 }); }
   return f;
 }
 module.exports = { heroes: [{ key: 'tub_hurrier', name: 'Tub Hurrier', tier: 'human', w: 600, h: 820, flip: true, build: tubHurrier }] };

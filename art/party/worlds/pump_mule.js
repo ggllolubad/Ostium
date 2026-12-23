@@ -52,8 +52,9 @@ function pumpMule() {
 
   // ================================================================ tail
   f.bone('tail');
-  { const t = tube([[612, 312], [572, 330], [548, 392], [540, 470]], [40, 30, 22, 16]); f.part(t, flesh(f, DUN, { inkHeavy: 3.4 })); for (const y of [0.3, 0.5, 0.7, 0.88]) f.line([lerp([590, 330], [530, 470], y), add(lerp([590, 330], [530, 470], y), [18, 5])], 1.6, DUN.dd, { op: 0.6 }); const H = pal('#3a302c', { d: '#211b1b', dd: '#110d0f', l: '#7e6b5a' }); for (const [x, l, b] of [[-14, 150, -22], [10, 164, 8], [-4, 190, -8], [16, 120, 18], [-20, 110, -30]]) { const a = [540 + x * 0.5, 446], q = tube([a, [540 + x * 1.2, 446 + l * 0.4], [540 + x + b * 0.4, 446 + l * 0.8], [540 + b, 446 + l]], [15, 24, 15, 3]); f.part(q, flesh(f, H, { inkW: 1.4, inkHeavy: 2.6, cast: false, maxShade: 6, hatch: false })); f.stroke([add(a, [3, 10]), [543 + x * 1.2, 446 + l * 0.4], [542 + x + b * 0.4, 446 + l * 0.78]], 3, H.l, { op: 0.6 }); } }
+  { const t = tube([[668, 336], [612, 314], [572, 332], [549, 394], [540, 470]], [76, 52, 35, 23, 16]); f.part(t, flesh(f, DUN, { inkHeavy: 3.4 })); for (const y of [0.3, 0.5, 0.7, 0.88]) f.line([lerp([590, 330], [530, 470], y), add(lerp([590, 330], [530, 470], y), [18, 5])], 1.6, DUN.dd, { op: 0.6 }); const H = pal('#3a302c', { d: '#211b1b', dd: '#110d0f', l: '#7e6b5a' }); for (const [x, l, b] of [[-14, 150, -22], [10, 164, 8], [-4, 190, -8], [16, 120, 18], [-20, 110, -30]]) { const a = [540 + x * 0.5, 446], q = tube([a, [540 + x * 1.2, 446 + l * 0.4], [540 + x + b * 0.4, 446 + l * 0.8], [540 + b, 446 + l]], [15, 24, 15, 3]); f.part(q, flesh(f, H, { inkW: 1.4, inkHeavy: 2.6, cast: false, maxShade: 6, hatch: false })); f.stroke([add(a, [3, 10]), [543 + x * 1.2, 446 + l * 0.4], [542 + x + b * 0.4, 446 + l * 0.78]], 3, H.l, { op: 0.6 }); } }
 
+  // (its root is as wide as the croup and comes out of it; nothing is stuck on)
   // ================================================================ far legs
   leg('hf', DUNF, { far: true }); leg('ff', DUNF, { far: true });
 

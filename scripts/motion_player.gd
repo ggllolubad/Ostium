@@ -133,6 +133,8 @@ func _resolve_groups(rig: BoneRig) -> void:
 		var other := "f" if w_side == "n" else "n"
 		if shield_in.call(w_side) and kids.has("hand_" + other) and not shield_in.call(other):
 			w_side = other
+	if set_d.has("weapon"):   # a set can say which hand strikes ("weapon": "n") when both carry something
+		w_side = String(set_d.weapon)
 	var o_side := "f" if w_side == "n" else "n"
 	_sides = {"w": w_side, "o": o_side}
 	for pre in [["w", w_side], ["o", o_side]]:
@@ -235,6 +237,11 @@ var _sides := {"w": "n", "o": "f"}
 ## that part pointing as drawn. The key's own body turn (lean,
 ## torso) is allowed for, so a direction is where the part points on screen. A set with "dual" swings the other arm
 ## the same way wherever a key aims only the weapon arm (a weapon in each hand).
+## Three things a set may say of what a figure holds (2026-12-23), each off unless named:
+## "upright": ["flask"]: it is never turned by an aim, the hand goes with the forearm; give it "dyn": {"flask": "upright"}
+## and it stays mouth up in the turning fist. "wrist": 35: the hand bends no further than this and what is left of an aim
+## turns the haft in the fist (a pole levelled at arm's length broke the wrist square). "dip": 5: a held thing is aimed no
+## further below the level than this (a small figure's torch went through the floor).
 func _resolve_aims(rig: BoneRig) -> void:
 	var names := []
 	for k in set_d:
@@ -263,7 +270,7 @@ func _resolve_aims(rig: BoneRig) -> void:
 			var best := ""
 			var bd := 0.0
 			for b in B:
-				if B[b].parent == H and not String(b).begins_with("finger"):
+				if B[b].parent == H and not String(b).begins_with("finger") and not (set_d.get("dyn", {}).get(b, "") is String and set_d.get("dyn", {}).get(b, "") == "plumb"):
 					var d: float = _far_point(rig, String(b)).distance_to(piv.call(String(b)))
 					if d > bd:
 						bd = d
@@ -277,7 +284,8 @@ func _resolve_aims(rig: BoneRig) -> void:
 				tip = _far_point(rig, String(said))
 			var from: Vector2 = piv.call(best) if best != "" and bd > 16.0 else piv.call(H)
 			if tip.distance_to(from) > 4.0:
-				list.append([H, rad_to_deg((tip - from).angle())])
+				if not set_d.get("upright", []).has(best):
+					list.append([H, rad_to_deg((tip - from).angle()), best if bd > 16.0 else ""])
 		var up := []
 		var cur: Variant = B[U].parent
 		while cur != null:
@@ -326,6 +334,8 @@ func _resolve_aims(rig: BoneRig) -> void:
 					var bone: String = list[i][0]
 					# "rest": the part keeps pointing where it was drawn whatever the arm and body do (a tower shield
 					# stays upright)
+					if i == 2 and set_d.has("dip") and not want[i] is String and float(want[i]) > float(set_d.dip) and float(want[i]) < 180.0 - float(set_d.dip):
+						want[i] = float(set_d.dip) if float(want[i]) <= 90.0 else 180.0 - float(set_d.dip)
 					var screen: float = float(list[i][1]) if want[i] is String else (float(want[i]) if facing > 0.0 else 180.0 - float(want[i]))
 					# the same way round as the last key (rest, for the first): the upper arm and the forearm turn the short
 					# way at their own joints; the held thing the short way on screen, so it never spins through the floor
@@ -344,9 +354,26 @@ func _resolve_aims(rig: BoneRig) -> void:
 		_clear_head(rig, c, keys, parts)
 		if not c.get("loop", false) and not c.get("hold", false):
 			_settle_aims(c, keys, prev, parts)
+		if set_d.has("wrist"):
+			_spare_wrists(keys, parts, float(set_d.wrist))
 		c["keys"] = keys
 		c.erase("_tracks")
 		set_d[n] = Motion._prepare(c)
+
+## The hand keeps to what a wrist can do; the held thing turns the rest of the way about the fist that holds it.
+func _spare_wrists(keys: Array, parts: Dictionary, most: float) -> void:
+	for s in parts:
+		var list: Array = parts[s].list
+		if list.size() < 3 or String(list[2][2]) == "":
+			continue
+		var H: String = list[2][0]
+		var P: String = list[2][2]
+		for key in keys:
+			if key.has("b") and key.b.has(H):
+				var v := float(key.b[H])
+				var h: float = 0.0 if float(key.get("t", 0.0)) >= 1.0 else clampf(v, -most, most)
+				key.b[H] = h
+				key.b[P] = float(key.b.get(P, 0.0)) + v - h
 
 ## A held thing's far end kept out of the face at each pose a clip holds (Cole, 2026-12-10: the audit's prop through
 ## the skull). An aim is written once for every figure of a grip, and on a figure with a short arm or a long haft the
@@ -676,6 +703,8 @@ func apply(rig: BoneRig, delta: float) -> void:
 		pose.lean = 0.0
 		pose.sq = 0.0
 		pose.b.erase("pelvis")
+	if set_d.get("no_lean", false):
+		pose.lean = 0.0   # what stands beside it on wheels would tip up with it (the hurrier's tub)
 	if pose.pel.y > 0.0 and set_d.get("kneels", false):
 		pose.pel.y = 0.0   # a knee is on the floor already
 	if pose.pel != Vector2.ZERO:
@@ -700,6 +729,7 @@ func apply(rig: BoneRig, delta: float) -> void:
 		Motion.plant_feet(rig, legs, _step_feet(rig, pose, delta, mid_action), _shin_ends)
 	else:
 		feet = {}
+	_plant_staffs(rig)
 	_hold_grips(rig)
 	_limit_elbows(rig)
 	_dynamics(rig, delta)
@@ -741,6 +771,36 @@ func _floor(rig: BoneRig) -> void:
 			var parent: Variant = B[b].parent
 			var pb: Transform2D = root * (rig.bone_xform(String(parent), {}) if parent != null else Transform2D.IDENTITY)
 			rig.shifts[b] = rig.shifts.get(b, Vector2.ZERO) + pb.basis_xform_inv(Vector2(0.0, -excess))
+
+## A staff he leans on stands where it was set down ("planted": {"staff": [x, y]}, its foot as drawn, rig px): it turns about
+## its foot and slides through the hand that holds it as the body sinks, sways or falls. In the clips of "lift_in" (by
+## default the blows, a shot and the rouse) it leaves the floor and comes back to it over a sixth of the clip.
+const LIFT_IN := ["strike", "heavy", "sweep", "rouse", "shoot"]
+func _plant_staffs(rig: BoneRig) -> void:
+	var S: Dictionary = set_d.get("planted", {})
+	if S.is_empty():
+		return
+	var w := 1.0
+	if not act.is_empty() and set_d.get("lift_in", LIFT_IN).has(act.name):
+		var u: float = float(act.t) / float(act.clip.dur)
+		w = 1.0 - smoothstep(0.0, 0.17, minf(u, 1.0 - u))
+	if w <= 0.0:
+		return
+	var B: Dictionary = rig.bones()
+	var inv := rig._root().affine_inverse()
+	for b in S:
+		if not B.has(b) or B[b].parent == null:
+			continue
+		var foot := Vector2(S[b][0], S[b][1])
+		var piv := Vector2(B[b].pivot[0], B[b].pivot[1])
+		var par := String(B[b].parent)
+		var P := rig.bone_xform(par, {})
+		var at: Vector2 = inv * (rig.base_offset + foot * rig.ds)
+		var turn: float = (piv - foot).angle_to(P * piv - at) - rig.world_angle(par)
+		var sh: Vector2 = P.affine_inverse() * at - (foot - piv).rotated(turn) - piv
+		var a0 := float(rig.angles.get(b, 0.0))
+		rig.angles[b] = a0 + wrapf(rad_to_deg(turn) - a0, -180.0, 180.0) * w
+		rig.shifts[b] = (rig.shifts.get(b, Vector2.ZERO) as Vector2).lerp(sh, w)
 
 ## A chain or a trace made fast at both ends: the set's "tether" ({"chain": {"to": "tub", "end": [x, y]}}, the end as drawn,
 ## rig px) turns the bone so that its drawn end stays at that point of the other bone. Its length cannot change: draw it a
@@ -785,7 +845,8 @@ func _level(rig: BoneRig, pose: Dictionary) -> void:
 func _resolve_legs_and_crew(rig: BoneRig) -> void:
 	var B: Dictionary = rig.bones()
 	for leg in LEGS:
-		if B.has(leg[0]) and B.has(leg[1]):
+		# a leg that cannot bend (swollen, splinted: "stiff_legs": ["thigh_f"]) rides with the body and is not planted
+		if B.has(leg[0]) and B.has(leg[1]) and not set_d.get("stiff_legs", []).has(leg[0]):
 			legs.append(leg)
 	var kids := {}
 	for b in B:
@@ -1097,6 +1158,9 @@ var _shin_ends := {}      # thigh -> the shin's far end, for legs drawn without 
 ## carrier's acceleration throws it, f = stiffness scale (cloth is stiffer than a chain).
 const DYN_PRESETS := {
 	"hang": {"g": 1.0, "z": 0.3, "max": 175.0, "i": 0.7, "f": 1.0},    # hourglass on its chain, lanterns, chains: free to hang
+	# the same, however heavy, right round if the arm goes right round: a cage, a towel, a kettle, a pan (2026-12-23)
+	"plumb": {"g": 1.0, "z": 0.4, "max": 180.0, "i": 0.5, "f": 1.2, "free": true},
+	"upright": {"g": 1.0, "z": 0.8, "max": 180.0, "i": 0.12, "f": 8.0, "free": true},   # a full flask, a pan, a candle: kept level by the hand
 	"panel": {"g": 1.0, "z": 0.3, "max": 175.0, "i": 0.8, "f": 1.4},     # a cloth panel held up by its top edge
 	"cape": {"g": 0.55, "z": 0.45, "max": 30.0, "i": 0.7, "f": 1.4},    # capes and cloaks
 	"cloth": {"g": 0.5, "z": 0.35, "max": 32.0, "i": 1.0, "f": 1.6},    # cord tails, rags, banners
@@ -1152,7 +1216,8 @@ func _resolve_dynamics(rig: BoneRig) -> void:
 		var w: float = clamp(area / 4000.0, 0.0, 12.0)
 		p.z = min(0.9, float(p.z) + 0.09 * log(1.0 + w))
 		p.i = float(p.i) / (1.0 + 0.2 * w)
-		p.max = float(p.max) / (1.0 + 0.08 * w)
+		if not p.get("free", false):
+			p.max = float(p.max) / (1.0 + 0.08 * w)
 		var L: float = max(12.0, piv.distance_to(com))
 		var tip := _tip(rig, String(b), kids)
 		dyn[b] = {"p": p, "L": L, "w": 0.0, "wt": w, "rest": (tip - piv).angle(), "phi": NAN, "pv": Vector2.INF, "v": Vector2.ZERO}

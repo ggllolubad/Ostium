@@ -10,6 +10,11 @@ const G = require('./kit_forge2');
 const { E, INK, F2, F3, P, HOT, pal, clip } = G;
 const { add, sub, mul, lerp, rot, mix, lp, ell, frame, Fig, norm } = E;
 const GY = 788;
+// a shin wound in whatever there was: turns of different width and slant, one crossing back over the others, one slipped, an end hanging, skin in the gap where they part
+function rags(f, a, b, wa, wb, c, skin, o = {}) { const w = t => (wa + (wb - wa) * t) / 2, gap = o.gap ?? 0.56; f.flat([lp(a, b, gap - 0.05, w(gap)), lp(a, b, gap + 0.08, w(gap)), lp(a, b, gap + 0.08, -w(gap)), lp(a, b, gap - 0.05, -w(gap))], skin.c); f.stroke([lp(a, b, gap - 0.04, w(gap)), lp(a, b, gap + 0.09, w(gap))], 2.4, INK); f.stroke([lp(a, b, gap - 0.04, -w(gap)), lp(a, b, gap + 0.09, -w(gap))], 2.4, INK); f.flat([lp(a, b, gap - 0.05, w(gap)), lp(a, b, gap + 0.01, 0), lp(a, b, gap - 0.05, -w(gap))], skin.dd, { op: 0.6 });
+  const turn = (t0, t1, sl, k, bow = 0.03) => { const q = [lp(a, b, t0 - sl, w(t0) * k), lp(a, b, t0 + bow, w(t0) * 0.35), lp(a, b, t0 + bow + sl * 0.3, -w(t0) * 0.4), lp(a, b, t0 + sl, -w(t0) * k), lp(a, b, t1 + sl * 0.8, -w(t1) * k), lp(a, b, t1 + bow + sl * 0.3, -w(t1) * 0.4), lp(a, b, t1 + bow, w(t1) * 0.35), lp(a, b, t1 - sl * 0.8, w(t1) * k)]; f.part(q, F3.cloth(f, c, { fill: f.r() < 0.4 ? mix(c.c, c.d, 0.4) : c.c, shade: 0.4, maxShade: 7, inkW: 1.3, inkHeavy: 2.6, cast: false, hatch: false })); f.line([lp(a, b, t1 - 0.03 - sl * 0.7, w(t1) * 0.8), lp(a, b, t1 - 0.025 + bow, 0), lp(a, b, t1 - 0.03 + sl * 0.7, -w(t1) * 0.8)], 1, c.l, { op: 0.55 }); if (f.r() < 0.6) f.line([lp(a, b, t0 + 0.04, w(t0) * 0.5), lp(a, b, (t0 + t1) / 2 + 0.03, -w(t0) * 0.1)], 1.4, c.dd, { op: 0.6 }); };
+  turn(0.84, 1.03, 0.02, 1.02); turn(0.66, 0.87, 0.06, 1.05); turn(gap - 0.18, gap - 0.02, -0.02, 1.0); turn(0.2, gap - 0.14, 0.05, 1.08); turn(0.0, 0.23, 0.015, 1.12, 0.05); turn(gap - 0.24, gap + 0.0, o.x ?? -0.17, 1.03);
+  { const p = 0, s = o.side ?? -1, q = lp(a, b, 0.62, s * w(0.62) * 0.96); f.part([q, add(q, [5, 0]), add(q, [8, 10]), add(q, [5, 21]), [...add(q, [2, 17]), 1], add(q, [-1, 23]), add(q, [-2, 9])], F3.cloth(f, c, { shade: 0.3, inkW: 1.1, inkHeavy: 2, cast: false, hatch: false })); void p; } }
 
 function slagSlave() {
   const f = new Fig(G.foeBase(503, { shadowTint: '#1c1618', mud: '#1a1412', grimeY: 700 }));
@@ -42,7 +47,7 @@ function slagSlave() {
   const far = pal('#443c36', { d: '#262020', dd: '#141012', l: '#6c6255' });
   f.bone('foot_f'); G.clog(f, AF, 84, GY - 2, pal('#604c34', { d: '#33271a', dd: '#17110c', l: '#8a704c' }));
   G.leg(f, HF, KF, AF, [70, 44, 28], far, ['thigh_f', 'shin_f'], { slump: false });
-  f.bone('shin_f'); G.windings(f, lp(KF, AF, 0.34), lp(KF, AF, 1.02), 41, 31, 7, pal('#6e6454', { d: '#3b342d', dd: '#1f1a19', l: '#97896f' }));
+  f.bone('shin_f'); rags(f, lp(KF, AF, 0.34), lp(KF, AF, 1.02), 41, 31, pal('#6e6454', { d: '#3b342d', dd: '#1f1a19', l: '#97896f' }), { c: '#6b5046', dd: '#241816' }, { gap: 0.6, x: 0.16, side: 1 });
 
   // ---- the trunk, bent under the hump: one outline from seat to throat
   f.bone('torso');
@@ -63,7 +68,7 @@ function slagSlave() {
   f.bone('pelvis'); f.part([[203, 506], [262, 500], [338, 508], [346, 548], [318, 584], [262, 590], [198, 562]], F3.cloth(f, cloth, { inkW: 1.6, inkHeavy: 3 }));
   f.bone('foot_n'); G.clog(f, AN, 90, GY, wood);
   G.leg(f, HN, KN, AN, [76, 50, 32], cloth, ['thigh_n', 'shin_n'], { slump: false });
-  f.bone('shin_n'); G.windings(f, lp(KN, AN, 0.3), lp(KN, AN, 1.02), 47, 35, 7, rag); 
+  f.bone('shin_n'); rags(f, lp(KN, AN, 0.3), lp(KN, AN, 1.02), 47, 35, rag, { c: '#8d6a5a', dd: '#2e1c1a' }); 
   // a raker's knee-leather, buckled on over the breeches: he kneels at the tap-hole
   { const u = norm(sub(AN, KN)), F = q => q.map(([x, y, k]) => { const m = add(add(KN, mul(u, y)), [x, 0]); return [...m, k || 0]; }); for (const y of [-19, 20]) { const l = F([[-24, y + 3], [0, y + 5], [24, y - 1]]); f.line(l, 8.6, INK); f.line(l, 5.6, '#3a281b'); f.line(l.map(q => add(q, [0, -1.6])), 1.2, '#8a6848', { op: 0.8 }); }
     const q = F([[-4, -30], [16, -30], [29, -12], [31, 8], [22, 28], [4, 33], [-9, 18], [-12, -8]]), d = f.part(q, F3.leather(f, hide, { inkW: 1.8, inkHeavy: 3.2, hatch: false, maxShade: 7 })); clip(f, d, () => { G.cel(f, F([[-16, -34], [2, -30], [0, 6], [8, 36], [-16, 36]]), null, F([[12, -22], [24, -10], [26, 6], [15, 4]]), hide); for (const y of [-8, 8]) f.stroke(F([[-10, y + 4], [8, y], [28, y - 5]]), 3.4, hide.dd, { op: 0.7 }); }); f.stitches(F([[0, -24], [15, -24], [24, -10], [25, 8], [17, 23], [5, 27]]), '#c4a478', 1.1); G.blobs(f, [[...F([[14, 20]])[0], 4]]); }
