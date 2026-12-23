@@ -468,7 +468,7 @@ function elementalist(el = 'fire') {
     f.part(J([[-6, -6], [6, -6], [5, 0], [-5, 0]]), { fill: '#3a2618', shade: 0.3, inkW: 1, cast: false, sharp: true }); f.flat(J([[-2, 18], [2, 18], [1, 23], [-1, 23]]), ink6[3]); }
   for (const [u, a] of [[0.06, -0.35]]) { const q = S.at(u, 0.84), J = frame(q, a, 1);
     f.part(J([[-6, -14], [6, -15], [7, 6], [-5, 7]]), { fill: '#d8c8a0', shade: 0.2, inkW: 1, cast: false });
-    f.line(J([[-3, -10], [0, -7], [-2, -4], [3, -1]]), 1.2, ink6[a < 0 ? 0 : 3], { straight: true }); }
+    f.line(J([[-4, -9], [-1, -9.8], [2, -8.8], [4, -9.2]]), 1.1, ink6[a < 0 ? 0 : 3]); f.line(J([[-4, -5], [-1, -5.7], [2, -4.9], [4, -5.3]]), 1.1, ink6[a < 0 ? 0 : 3]); f.line(J([[-3.6, -1], [-1, -1.6], [1, -1]]), 1.1, ink6[a < 0 ? 0 : 3]); }
   f.bone('satchel');
   f.stitches([[164, 650 + by], [254, 648 + by]]);
   f.spatter([228, 640 + by], 18, 6, '#2f4f8f');
