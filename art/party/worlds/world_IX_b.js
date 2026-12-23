@@ -1898,7 +1898,7 @@ module.exports = {
     { key: 'barrow_chaplain', name: 'Barrow Chaplain', tier: 'elite', w: 1100, h: 1600, flip: true, build: barrowChaplain },
     { key: 'pest_house_watchman', name: 'Pest-House Watchman', tier: 'elite', w: 1100, h: 1600, flip: true, build: pestWatchman },
     { key: 'gravedigger', name: 'Gravedigger', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: gravedigger },
-    { key: 'the_swollen', name: 'The Swollen', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: swollen },
+    { key: 'the_swollen', name: 'The Swollen', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./the_swollen').swollen },
     { key: 'court_fool', name: 'Court Fool', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: courtFool },
     { key: 'kings_hawk', name: "The King's Hawk", tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: kingsHawk },
     { key: 'sexton_beetles', name: 'Sexton Beetles', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: sextonBeetles },
