@@ -3,8 +3,8 @@
 // course in it runs for ever round -> he opens the last tap, the brass one on the return.
 // Anchor: the tap T. Layers: workshop -> post -> coil's far halves -> return pipe -> near halves -> bulb, cradle -> tap -> him, his fist on the key.
 const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E4 = require('../parts_el4'), E6 = require('../parts_el6'), X4 = require('../parts_el14'), { hy, f, smooth } = K;
-const V = require('../parts_el26'), E5 = require('../parts_el5'); // VA, 23 Dec: in the bulb the void is a slow whirl with stars, the frost pointed crystals growing in from the glass
-const bulb = (C, c, rx, ry, course) => { const m0 = E5.matter; if (course === 'void') E5.matter = (K1, co, d) => V.whirl26(K1, d, c, rx * 0.93, ry * 0.9, { seed: 6, stars: 40 }); if (course === 'frost') E5.matter = (K1, co, d) => V.iceIn26(K1, d, c, rx * 0.93, ry * 0.9, { seed: 6, n: 30 }); try { E6.glassBulb(C, c, rx, ry, course, { seed: 5 }); } finally { E5.matter = m0; } };
+const V = require('../parts_el26'), E5 = require('../parts_el5'); // VA, 23 Dec: in the bulb the void is a slow whirl with stars, the frost hoar on the glass and one cluster of crystals up from the floor (WA: crystals from above and below were a mouth with teeth)
+const bulb = (C, c, rx, ry, course) => { const m0 = E5.matter; if (course === 'void') E5.matter = (K1, co, d) => V.whirl26(K1, d, c, rx * 0.93, ry * 0.9, { seed: 6, stars: 40 }); if (course === 'frost') E5.matter = (K1, co, d) => require('../parts_el31').iceBulb31(K1, d, c, rx * 0.93, ry * 0.9, { seed: 6 }); if (course === 'fire') E5.matter = (K1, co, d) => require('../parts_el31').fireBulb31(K1, d, c, rx * 0.93, ry * 0.9, { seed: 6 }); try { E6.glassBulb(C, c, rx, ry, course, { seed: 5 }); } finally { E5.matter = m0; } };
 module.exports = (course = 'fire') => {
   const C = hy.card('el_perpetual_working', { land: [560, 300], course }), cl = M.CC[course][3]; E6.glassWorks(C);
   const X = 340, RX = 158, ry = 34, y0 = 350, dy = 82, N = 3, w = 25, T = [640, 262], IR = { col: '#4a4846', dark: '#0e0d0c', lite: '#c0b4a8', w: 4, lx: 1 };

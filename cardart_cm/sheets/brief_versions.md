@@ -11,7 +11,7 @@ Read sheets/brief_day.md first and follow it. Folder B = el (cards_el, out/el, n
 - VOID: soft black smoke with uneven dissolving edge, purple glow and a few stars, rolling and sinking; holes have depth and a purple rim light. Never solid black rags, strips, leaves, a pale outline, scribbles, slivers, an eye.
 Look at every changed version at 1120 px and at 560 px, crop the changed place at 2x. Backups in sheets/bak_live/<your name>. No git. One report at the end: ids@versions changed (also those beyond the list), what is still weak, under 200 words.
 **Added after the second look (owner's ruling and faults that came back):**
-- A void, smoke or slime stream to a foe is never a cord of even width, a loop round him, or one line joining several foes: he must not look tied or roped. It is narrow at the source, wide and torn at the foe, with gaps and glow.
+- A void, smoke or slime stream to a foe is never a cord of even width, a loop round him, or one line joining several foes: he must not look tied or roped. It is narrow at the source, wide and torn at the foe, its width changing strongly on the way, with spray and drops beside it. (This replaces the older words "with gaps": the body itself is NOT cut into pieces; that made slugs and scraps.) It lands on the chest from the hero's side and ends there.
 - No row or ring of points round a dark opening: icicles over spikes, points under a plate, blocks round an empty middle read as jaws and teeth.
 - Slime never ends in parallel fingers, never makes a lip shape; water never falls in even stripes: thin at the lip, twisting, ropes of unlike width with gaps.
 - Lightning needs a bright narrow core that thins to nothing; never a pale band, never square-cut stubs, never crossing a face.

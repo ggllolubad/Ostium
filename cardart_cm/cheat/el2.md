@@ -188,3 +188,18 @@
 - `cluster30(C, p, R, { g })` hit (g = back to its source), `crys30`, `bank30` (rime, no outline), `ring30` (along brass, a page border), `coat30` (on a stone's upper edge, runs), `throw30` / `rush30` (dense stream), `loose30` (loose spray, gaps; long thin falls of shards28 = beams of light).
 - Caught: broad crystals in a row along a flight = a string of links (use needles, unlike sizes); crystals all round a stone = a sunburst, a jaw with the icicles; five plumes of smoke = a man; F.front drawn after a throw hides its end.
 - frost30 also silences M.take in frost (a second icy patch under a hit = a grin with teeth) and serves other heroes' cards (ve_*, codex_page). Shards in the air: `M.splinter` inside it (pointed at both ends), not `M.chunk` (flat foot).
+
+## parts_el33.js (builder WC, 2026-12-23): effects of single versions, fourth look (includes all of el30)
+- Streams, each ONE unbroken body: `goo33` (slime: smooth above, heavy below; `extra: patch33(...)` = stream and patch one outline), `void33` (shadow, a wisp at its source, wide at the foe; draw it NOT inside F.solid, else it stops at the robe), `torrent33` (dense water in winding ropes with foam: instead of tornFall28 water, which reads as film).
+- `pour33` = slime welling up in a tilted bowl and over its lip. `seep33` = shadow along a whole seam, sinking in veils. `runs33` = water running down out of a splash. `spark33` = lightning on a wick.
+- Frost: `rime33` (a coat on a face, `thin` = bare streaks), `rimeStroke33` (brush stroke). Caught: a coat that follows the rim as an arc = jaw or bird's head (fill the top, let it run down one flank); crystals out of an oval bank = a boat; loose torn strands on slime = thorns.
+
+## parts_el31.js (builder WA, 2026-12-23): effects of single versions, fourth look, list A (includes el26 to el30)
+- `throwWet31(C, cs, pts, w, { prof, side, ropes, drips, R, runs, fan, hit, fade, keep })` = water or slime thrown or poured at one foe, stream AND splash one body, never slugs; `ropes` for a broad fall (el_pour_out, el_grand_conjunction). `throw31` = the same in any course (el_double_flick). `night31` = shadow in flight, one ragged body; `voidLand31` its hit; `nightRing31` a closed ring.
+- `breakWet31` = a wave that breaks on somebody; `soaked31` = one lopsided coat on breast and hood; `iceBulb31`, `fireBulb31` = glass vessels; `cluster31` / `crys31` = ice for a PALE background (dark blue side and outline).
+- Caught: splash level with an upright stream = a cross (throw it on past the hit, slanting); strands that all end at one height = a hand; shreds at the top of a black plume = horns; drip25 hung in the open = a cocktail glass (start it on the sleeve); a fire's glow drawn over shadow turns it brown: fire first.
+
+## parts_el32.js (builder WB, 2026-12-23): slime and fire of single versions, nine cards (loads el24 to el30)
+- `gush32(C, course, pts, W, { drips, side, land: { p, R, clip, runs, tongues } })` = slime stream AND splash as one body; W very unlike along the way (else a cord). `splash32` = the splash alone (flat, torn; instead of hit10 / hit6 slime = slab on legs). `soak32` = an ink blot turning wet in its OWN outline. `clot32` = slime dying in sand. `ink32` = flat wet line on a floor.
+- `blazes32` = crisp fires of unlike height; standing alone give `heap` (a bright bent foot with points = a grin).
+- Caught: tongues up on the left of a splash = a snail's horns; even lobes = a flower; dark strokes inside slime = letters; two bolts that cross twice = links.

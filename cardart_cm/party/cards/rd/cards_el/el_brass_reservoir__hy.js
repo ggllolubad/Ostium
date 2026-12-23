@@ -4,6 +4,7 @@
 // Layers: hill -> tank -> ladder, him -> valve, lever, spout -> foe -> gush -> hit -> spout's rim -> grass.
 const { K, A, PV, M, E, E6, hy, f, smooth, foe7, brassHill, reservoir, ladder, gush, pipeMouth, iceRush, solid, torrent, INK } = require('../parts_el7');
 const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
+const N34 = require('../parts_el34'); // WD: frost strikes as a turned burst
 const N9 = require('../parts_el29'); // VD, 23 Dec: effects by course
 module.exports = (course = 'fire') => {
   const C = hy.card('el_brass_reservoir', { land: [760, 420], course }), cl = M.CC[course][3], hl = brassHill(C, { sun: [1010, 424] }), T = (M.light(C, course, [660, 380], 240, 0.5), reservoir(C, { cx: 480 })), BR = { col: '#a8762a', dark: '#2c1c08', lite: '#ffe29a', w: 4.6, lx: 1 };
@@ -19,7 +20,7 @@ module.exports = (course = 'fire') => {
   const F = foe7(C, null, ...F0), h = F.at(17, 0.66); F.axe([70, -272], [140, -232], [172, -308], -52, 92, 58, -1, 70);
   if (own) (C._foes = C._foes || []).push(F.outline); else solid(C, F, () => T18(C, course, F, h, 48, () => E6.take6(C, course, F, { c: [h[0] + 22, h[1] + 78], r: 46 }, { seed: 6 }), { bolt: false }));
   pipe(); lever(); m.top('n'); m.veins('n'); pipeMouth(C, mo, dg, r, 'front', BR);
-  if (own) N9.strike29(C, course, F, [h[0] + 6, h[1] + 2], 44, { seed: 4, a: 6 }); else solid(C, F, () => E6.hit6(C, course, h, 54, { dir: [0.7, 0.7], seed: 4, avoid: F.keep(34) })); F.eyes();
+  if (course === 'frost') N34.burst34(C, [h[0] + 6, h[1] + 2], 50, { seed: 4, g: -150, F, shape: 1, keep: F.eyesAt.map(e => [...e, 40]) }); else if (own) N9.strike29(C, course, F, [h[0] + 6, h[1] + 2], 44, { seed: 4, a: 6 }); else solid(C, F, () => E6.hit6(C, course, h, 54, { dir: [0.7, 0.7], seed: 4, avoid: F.keep(34) })); F.eyes();
   hl.grass(); PV.flipCard(C); return C.svg();
 };
 module.exports.courses = true;
