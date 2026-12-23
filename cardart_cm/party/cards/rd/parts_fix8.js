@@ -38,3 +38,8 @@ function redCup(C, p, a, R, { h = 0.3, lv = 0.12, seed = 3 } = {}) { const U = r
   C.raw(`<path d="${smooth(S([[-0.98, 0.1], [-0.96, H * 0.45], [-0.74, H * 0.84], [-0.3, H], [0.3, H * 1.01], [0.76, H * 0.82], [0.97, H * 0.42], [0.98, 0.1]]), true, 0.75)}" fill="url(#${id})" stroke="#2a0606" stroke-width="${f(R * 0.06)}"/>`); line(C, S([[-0.72, H * 0.74], [-0.4, H * 0.9], [0.1, H * 0.93]]), R * 0.07, '#ff9a80', 0.6); const cut = S([[0.24, H * 0.92], [0.36, H * 0.62], [0.3, H * 0.3]]); line(C, cut, R * 0.12, '#3a0404', 0.95); line(C, S([[0.3, H * 0.5], [0.34, 0]]), R * 0.09, '#6a0806', 0.9);
   return U.cupGlass(C, p, a, R, { draw: 0, lv, seed }); }
 Object.assign(module.exports, { openPaw, bareBack, redCup });
+// noShine: what fn draws (a cleaver of parts_hx) with an ink line in place of its pale glow, which lay over the wrist that holds it
+function noShine(C, fn) { F5.noGlow(C, () => { const raw = C.raw; C.raw = function (q) { return raw.call(C, String(q).split('url(#hxlit)').join('url(#fig)')); }; try { fn(); } finally { C.raw = raw; } }); }
+// hoodAgain: a foe's hood once more over an arm whose root lay on it: draw = () => the same cloak again, M what it returned
+function hoodAgain(C, M, draw) { const q = [[-46, 28], [-66, -18], [-74, -66], [-74, -112], [-66, -152], [-46, -178], [-22, -170], [10, -152], [42, -130], [62, -98], [69, -54], [60, -8], [38, 26], [0, 38]].map(([x, y]) => M.H(x * 1.03, (y + 60) * 1.03 - 60)); clip(C, smooth(q, true, 0.85), draw); }
+Object.assign(module.exports, { noShine, hoodAgain });

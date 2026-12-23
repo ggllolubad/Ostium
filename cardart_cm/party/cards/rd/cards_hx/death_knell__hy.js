@@ -16,6 +16,6 @@ module.exports = () => {
   C.g('translate(372,474) scale(0.86)', C2 => { const F = D9.fallenFoe9(C2, 0, 0, { L: [180, -200], lit }); if (F.M && F.M.eyesAt) N.eyesOut(C2, F.M.eyesAt); const e = F.heart; U.rent(C2, [[e[0] - 6, e[1] - 6], [e[0] + 40, e[1] + 6], [e[0] + 86, e[1] - 4]], 15, [[0.3, 62, 5], [0.55, 86, 6], [0.8, 60, 4.4]], { seed: 5, lit: '#f0c8a0' }); });
   Z.shade(C, 730, 578, 96, 7, 0.5); W.battleAxe(C, [642, 578], [812, 562], { sd: -1, W: 48 });
   H.clang(C, B.Q(0, 236), 100, 60, [96, 134, 172], { col: '#5c4a2c', w: 6 });
-  N.rookUp(C, [262, 78], 0.9, -1, true); N.rookUp(C, [872, 70], 0.86, 1, true, -26); N.rookUp(C, [706, 134], 0.5, 1, false, -12); N.rookUp(C, [1040, 52], 0.7, 1, true, -8);
+  N.rookUp(C, [262, 78], 0.9, -1, true); N.rookUp(C, [872, 70], 0.86, 1, true, -26); N.rookUp(C, [742, 112], 0.5, 1, false, -12); N.rookUp(C, [1040, 52], 0.7, 1, true, -8);
   return C.svg();
 };

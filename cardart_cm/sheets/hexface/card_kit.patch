@@ -1,0 +1,10 @@
+--- /home/claude/cardart_cm/party/cards/card_kit.js	2026-12-22 18:50:25.951132561 -0800
++++ party/cards/card_kit.js	2026-12-22 21:13:16.997153109 -0800
+@@ -435,6 +435,7 @@
+   const f = h.build(), FW = h.w || 600, J = f.joints;
+   // a pose may carry per-figure corrections, { vary: { <figure key>: { bone: deg } } }, for path variants whose rest arms differ
+   if (pose.vary && pose.vary[key]) pose = Object.assign({}, pose, pose.vary[key]);
++  if (J.plait && pose.plait === undefined) pose = Object.assign({}, pose, { plait: -((pose.pelvis || 0) + (pose.torso || 0) + (pose.head || 0) + (pose.lean || 0)) });
+   const chain = b => { const c = []; while (b && J[b]) { c.push(b); b = J[b].parent; } return c.reverse(); };
+   let body = '';
+   for (const run of f.runs()) {

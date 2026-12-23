@@ -1,0 +1,29 @@
+diff --git a/art/party/dirAC2.js b/art/party/dirAC2.js
+index 746b8485..9ffb9077 100644
+--- a/art/party/dirAC2.js
++++ b/art/party/dirAC2.js
+@@ -389,7 +389,7 @@ function hexweaver() {
+   // ---- matted hair falling down the back (behind everything)
+   const hF = frame(HC, hA, H), hG = frame(HC, 0.2, H); // hG: the hanging hair keeps falling straight down when the head bows
+   f.bone('head');
+-  f.part(hG([[-0.2, -0.5], [-0.56, -0.36], [-0.74, 0.0], [-0.8, 0.5], [-0.9, 0.9], [-0.7, 1.0], [-0.66, 0.74], [-0.52, 0.96], [-0.4, 0.7], [-0.3, 0.3]]), { fill: hair, tex: 'hatch53', texOp: 0.35 });
++if (!process.env.HEXFACE) f.part(hG([[-0.2, -0.5], [-0.56, -0.36], [-0.74, 0.0], [-0.8, 0.5], [-0.9, 0.9], [-0.7, 1.0], [-0.66, 0.74], [-0.52, 0.96], [-0.4, 0.7], [-0.3, 0.3]]), { fill: hair, tex: 'hatch53', texOp: 0.35 });
+   // ---- far arm raised high in front, the iron pin pinched and pointed down at the poppet
+   f.bone('upperarm_f');
+   f.part(ragLimb(f, SF, lerp(SF, EF, 0.95), 38, 40, { depth: 6, teeth: 4 }), RG(ragL));
+@@ -451,6 +451,7 @@ function hexweaver() {
+   f.stroke([[360, 446], [368, 472], [362, 496]], 5, mix(bone, '#000', 0.1));
+   // ---- head: thrust forward and bowed over the poppet; matted hair, bone pin, crooked grin
+   f.bone('head');
++  if (process.env.HEXFACE) { const r0 = f.r; f.r = E.rng(9); require('/home/claude/cardart_cm/sheets/hexface/hexface.js').drawHead(f, E, process.env.HEXFACE, { HC, H, hA, rubric }); f.r = r0; } else {
+   f.part(limb([318, 400], add(HC, [-18, 24]), 32, 28), SKN());
+   const hf = B.head(f, HC, H, hA, {
+     skin, jaw: 0.96, chin: 0.04, nose: 1.24, hook: 0.9, mouth: 'smirk', squint: 0.6, browDown: 0.07, age: true, gaunt: true, glint: true, iris: '#3a4a2a',
+@@ -468,6 +469,7 @@ function hexweaver() {
+   f.part(hf([[-0.3, -0.3], [0.1, -0.7], [0.13, -0.66], [-0.27, -0.26]]), { fill: bone, inkW: 1 }); // bone pin through the knot
+   f.part(hf(ell([0.12, -0.7], 0.035, 0.035, 0, 8)), { fill: bone, inkW: 1 });
+   f.part(hf([[-0.5, -0.14], [-0.6, -0.1], [-0.72, 0.18], [-0.64, 0.22], [-0.58, 0.02], [-0.48, -0.04]]), { fill: rubric, inkW: 1.1, cast: false }); // rubric rag tied in the hair
++  }
+   // ---- wax shoulder plate on the near shoulder: three black tallow candles, wax running down the back
+   const sc = [268, 402];
+   f.bone('torso'); // the wax plate sits on the shoulder, so it stays with the torso when the arm moves

@@ -2,7 +2,7 @@
 // Bleed the Line, "Lacerate" (repair 2026-12-21). A narrow alley in the rain, one lantern. The duelist, on the right, draws one long cut along three foes
 // standing close in a line: the near one is already laid open and running, the next just opening, the blade ends its stroke in the third. One line, in perspective.
 // Anchor: the cut's line (world height, camera at his eyes). Layers: sky gap, walls, cobbles, lantern -> third foe -> second -> first -> cuts -> him -> blade -> his fist -> rain.
-const K = require('../r2kit'), F7 = require('../parts_fix7'), Y = require('../parts_x2'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), F7 = require('../parts_fix7'), F8 = require('../parts_fix8'), Y = require('../parts_x2'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('du_bleed_the_line', { land: [700, 150] }), L = [742, 128], lit = '#ffc27a', vp = [866, 180];
   PV.nightSky(C, { moon: null, stars: 0, hor: 420, top: '#1c2634', low: '#56677a', glow: '#9ab0c4', clouds: 5, roofs: [[[770, 420], [770, 210], [800, 170], [838, 214], [838, 250], [880, 196], [930, 250], [930, 420]]], tone: ['#141a24'] });
@@ -12,7 +12,7 @@ module.exports = () => {
   // timbers of the jetty over the alley, and the lantern on its bracket
   const wd = { pal: { base: '#4a3424', dark: '#120b07', lite: '#7a583c', edge: '#e8b070' }, t: 8, grain: 7 }; PV.fbar(C, [[-20, 26], [790, 132]], [54, 15], Object.assign({ seed: 3 }, wd)); for (const [x, w] of [[96, 40], [360, 29], [545, 21], [668, 15]]) PV.fbar(C, [[x, -20], [x + 2, W.y(x, 0.36)]], w, Object.assign({ seed: x }, wd));
   PV.fbar(C, [[640, 60], [745, 74]], 11, { pal: PV.PAL.iron, t: 3 }); PV.cageLantern(C, [742, 78], 0.62, 4, { glow: 360 });
-  const foe = o => Y.foe(C, o.spine, o.k, o.face, o);
+  const foe = o => { const c0 = PV.cloak; let M; PV.cloak = (...a) => Object.assign(c0(...a), { col: '#120d09' }); try { M = Y.foe(C, o.spine, o.k, o.face, o); } finally { PV.cloak = c0; } return M; };   // sleeves as black as the cloaks
   const F3 = { spine: [[618, 562], [628, 470], [640, 380], [638, 326], [630, 280]], k: 0.8, face: 1, head: 2, L, lit, eyes: 'wide', seed: 5, glow: 0.4 };
   const F2 = { spine: [[424, 660], [440, 540], [448, 430], [438, 366], [428, 306]], k: 1, face: 1, head: 12, L, lit, eyes: 'open', seed: 8, glow: 0.4 };
   const F1 = { spine: [[236, 800], [226, 640], [206, 500], [182, 414], [160, 330]], k: 1.28, face: 1, head: -8, L, lit, eyes: 'wide', seed: 3, glow: 0.4, shadow: false };
@@ -23,7 +23,7 @@ module.exports = () => {
   U.runs(C, [[118, y(118) + 28, 70, 5], [150, y(150) + 33, 150, 7], [178, y(178) + 33, 88, 5], [214, y(214) + 30, 190, 8], [252, y(252) + 22, 104, 5.5]]);
   U.rent(C, [[352, y(352) + 2], [420, y(420) + 11], [510, y(510) + 2]], 10, [], { seed: 9, lit }); U.runs(C, [[398, y(398) + 18, 40, 4], [430, y(430) + 20, 74, 5], [470, y(470) + 16, 30, 3.6]]);
   // all three still fight: the near one has its sword up, the next its axe, the third clutches the cut
-  M1.sword([222, 394], [308, 388], [292, 296], -97, 196, 13); M2.axe([476, 376], [538, 326], [522, 256], -86, 104, 44, 1, 54); M3.arm([650, 356], [692, 446], [634, 392], 'fist');
+  M1.sword([224, 374], [304, 368], [290, 280], -97, 190, 13); F8.hoodAgain(C, M1, () => PV.cloak(C, F1)); M2.axe([480, 352], [538, 312], [530, 238], -88, 100, 42, 1, 54); F8.hoodAgain(C, M2, () => PV.cloak(C, F2)); M3.arm([650, 356], [692, 446], [634, 392], 'fist');
   // him: the stroke carried through, his weight going back off the front foot
   const g0 = [752, y(752) - 2], a = 180 - 12.2, o = { at: [894, 392], scale: 0.86, mirror: true, hide: ['rapier', 'dagger'] };
   U.feetShadow(C, [790, 1010], 590); const R = U.fit(C, 'duelist', { torso: 16, head: -8, cape: -34, sash: -10 }, o, { n: g0, f: [992, 318], feet: { n: [812, 556], f: [1008, 560] }, aimN: a });
