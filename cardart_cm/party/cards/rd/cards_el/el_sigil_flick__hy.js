@@ -2,6 +2,7 @@
 // Sigil Flick (EE, 2026-12-23). A toll gate in morning mist, very close. His forefinger has just shot off the thumb -> off its nail flew one small sign of the course, spinning like a coin -> it has gone edge on into the side of the
 // foe's hood and burst there. Nothing is written on the foe: only the coin's edge bites cloth. Layers: road -> coin's way -> foe -> hit, coin -> hand, sleeve out of the frame.
 const X = require('../parts_el17'), { E9, K, A, PV, M, E5, E6, V3, hy, G, foe7, solid, SOFT, smooth } = X;
+const N22 = require('../parts_el22'); // EN, 23 Dec: the new signs of the courses (no runes)
 module.exports = (course = 'fire') => {
   const C = hy.card('el_sigil_flick', { land: [760, 250], course }), cl = M.CC[course][3]; { const tube = A.tube; A.tube = () => {}; try { X.tollGate(C, {}); } finally { A.tube = tube; } for (let i = C.body.length - 1; i >= 0; i--) if (/fill="#(a8503c|8c8478)"/.test(C.body[i])) C.body.splice(i, 1); }   // the bar is off its posts: it ran in behind his knuckles like a stick in his hand
  

@@ -4,7 +4,8 @@
 // Anchor: the two free edges of the leaves; the glyphs lie on the leaves' own planes. Layers: cliff, passage -> foe -> leaves with glyphs (they hide its sides) -> its arm over the edge -> streams, hits -> him.
 const Z = require('../parts_el15'), { E9, PV, M, E4, hy, G, f, foe7, him7, solid } = Z;
 const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
-module.exports = (course = 'fire') => Z.softWater15(() => {
+const N22 = require('../parts_el22'); // EN, 23 Dec: the new signs of the courses (no runes)
+module.exports = (course = 'fire') => N22.plain22(() => {
   const C = hy.card('el_twin_sigil', { land: [540, 330], course }), nx = M.NEXT[course], cl = M.CC[course][3], c = E4.stoneDoor(C, {});
   const l1 = c.lp(0, 1, 1.2), r1 = c.lp(1, 1, 1.2), mx = (l1[0] + r1[0]) / 2, foot = c.P(0, 0, 2.55), k = c.s(2.55) * 1.98 / 490;
   PV.halo(C, [mx, 260], 230, 0.5, '#8a9ab0'); const F = foe7(C, null, [], { p: [mx + 2, foot[1]], k, w: [92, 88, 84, 80, 44].map(v => v * 0.72 / 0.64), bend: [4, 4, 6, 4, -2], face: -1, head: 6, L: [300, 200], lit: cl, eyes: 'wide', seed: 5, glow: 0.3, shadow: false });

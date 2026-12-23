@@ -602,3 +602,7 @@ rotting_word	tilt 0 outside attack 2..8, clamped
 rotting_word	tilt 0 outside attack 2..8, clamped
 death_watch	hand_n crosses the face
 death_watch	hand_n crosses the face
+bear_the_burden	head 398,33,486,225 not wholly in the window
+bear_the_burden	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)
+bear_the_burden	head 398,33,486,225 not wholly in the window
+bear_the_burden	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)

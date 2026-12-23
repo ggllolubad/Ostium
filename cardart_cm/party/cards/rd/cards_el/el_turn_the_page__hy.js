@@ -4,6 +4,7 @@
 // leaf, shines through it and lights him; his near hand lies flat on the page's edge.
 // Everything on the desk is built in metres and projected. Layers: choir -> him -> desk, book -> far page, what rises there -> leaf -> near page's sign and remnant -> his hands.
 const Z = require('../parts_el21'), { E9, PV, M, E4, E6, EL, hy, G, f, smooth, him7, lerp, mix, SOFT, INK, PL } = Z;
+const N22 = require('../parts_el22'); // EN, 23 Dec: the new signs of the courses (no runes)
 module.exports = (course = 'fire') => Z.softWater15(() => {
   const C = hy.card('el_turn_the_page', { land: [560, 340], course }), pv = E6.PREV[course], cl = M.CC[course][3], c = E6.ruinChoir(C), zg = 1.72, B = Z.book15(C, c, { x0: -0.9, x1: 0.36, zg, w: 0.52, y: 0.72, desk: [-1.08, 0.52, 1.08, 2.42] });
   const lf = B.leaf(1.02, { lift: 0.7 }), hold = lf.at(1, 0.84), palm = B.Q(-1, 0.2, 0.96), ph = c.P(1.08, 0, 1.76);

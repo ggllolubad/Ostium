@@ -19,8 +19,9 @@ N.reed22 = (C, nib, a, l, w, { ink = '#0a0806', inkTo = 0.55 } = {}) => { const 
   C.raw(`<path d="${pl([P(0, w * 0.02), P(w * 1.55, w * 0.01)], false)}" stroke="#1a0e06" stroke-width="2.2"/><path d="${pl([P(inkTo * w, w * 0.08), P(w * 1.4, w * 0.07)], false)}" stroke="#fff0c0" stroke-width="1.3"/>`); return { at: v => P(v, 0) }; };
 // THE SIGNS of the courses (director, 23 Dec): the ones el_crib_notes draws in the air. The old toxin sign (lozenge, crossed feet) and lightning sign (bar over three strokes) read as runes: whoever loads this file gets the new ones from parts_el runePts.
 // fire: peak with a small lozenge; frost: three soft chevrons; lightning: a round spiral; water: three soft waves; toxin: a drop with a ring in it; void: a lozenge in a lozenge, no feet
-{ const EL = require('./parts_el'), L = (n, fn) => Array.from({ length: n + 1 }, (_, i) => fn(i / n)), chev = y => L(14, u => { const x = (u - 0.5) * 2; return [x * 29, y + 13 - 26 * (Math.sqrt(x * x + 0.05) - 0.22) / 0.8]; }), sg = {
-  frost: [-34, -2, 30].map(chev), water: [-29, 0, 29].map(y => L(20, u => [(u - 0.5) * 84, y + 8 * Math.sin(u * 4 * Math.PI)])),
+{ const EL = require('./parts_el'), L = (n, fn) => Array.from({ length: n + 1 }, (_, i) => fn(i / n)), chev = y => L(14, u => { const x = (u - 0.5) * 2; return [x * 29, y + 10 - 21 * (Math.sqrt(x * x + 0.05) - 0.22) / 0.8]; }), sg = {
+  frost: [-34, -2, 30].map(chev), water: [-29, 0, 29].map(y => L(20, u => [(u - 0.5) * 84, y + 5.6 * Math.sin(u * 4 * Math.PI)])),
   lightning: [L(40, u => { const g = u * 5.2 * Math.PI, r = 5 + 38 * u; return [Math.cos(g) * r, Math.sin(g) * r]; })],
-  toxin: [L(24, u => { const g = u * 2 * Math.PI, b = Math.pow(Math.sin(g / 2), 1.5); return [-Math.sin(g) * 27 * b, 14 - Math.cos(g) * (Math.cos(g) > 0 ? 62 : 28)]; }), L(12, u => [Math.cos(u * 2 * Math.PI) * 9, 18 + Math.sin(u * 2 * Math.PI) * 9])],
+  toxin: [L(24, u => { const g = u * 2 * Math.PI, b = Math.pow(Math.sin(g / 2), 1.5); return [-Math.sin(g) * 37 * b, 14 - Math.cos(g) * (Math.cos(g) > 0 ? 62 : 28)]; }), L(12, u => [Math.cos(u * 2 * Math.PI) * 9, 18 + Math.sin(u * 2 * Math.PI) * 9])],
   void: EL.RUNES.void }; N.signs22 = sg; Object.assign(EL.RUNES, sg); }
+N.plain22 = fn => fn();

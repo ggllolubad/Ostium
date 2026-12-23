@@ -3,6 +3,7 @@
 // under the wax the course glows and strains, lifting it in veins, getting out only in small spurts at the rim. On the counter behind, the pan of wax still smokes.
 // Anchor: the seal's face on the foe's breast. Layers: pigeonholes, counter, pan -> chair -> foe -> wax, its light, its leaks -> seal -> wax lip over the seal's edge -> him -> fists on the shaft.
 const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), EL = require('../parts_el'), mixc = require('../parts_bw').mix, X = require('../parts_el14'), { hy, f, smooth } = K;
+const N22 = require('../parts_el22'); // EN, 23 Dec: the new signs of the courses (no runes)
 module.exports = (course = 'fire') => {
   const C = hy.card('el_seal_the_jar', { land: [640, 400], course }), [c0, c1, c2, cl] = M.CC[course], c = E.chancery(C, {}), r = PV.rng11(7);
   c.box(-0.5, 1.4, 0, 0.82, 2.55, 3.05, '#6e4a2e', { w: 3 }); c.box(-0.56, 1.46, 0.82, 0.9, 2.5, 3.08, '#8a6040', { w: 3 });
