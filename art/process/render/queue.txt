@@ -6,18 +6,8 @@
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
 event bog_offering
-event figurehead
 event hive_queens_portion
-event lantern_keeper
-event pyre_ash_reader
-event pyre_unfinished_saint
 event rime_meltwater_font
-event baths_scalding_font
-event sky_unfinished_chord
-event unburnt_relic
-event listening_stone
 event coast_false_light
-event lightning_rod
-event cocooned_knight
-event eel_nest
-event spire_late_arrival
+event pilgrim_corpse
+event fleet_loaded_gun
