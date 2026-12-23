@@ -3520,45 +3520,50 @@ func show_forge() -> void:
 	Telemetry.where("descent: forge")
 	_writ("The Forge", "Set runes into gear sockets. A set rune stays for the run.", "", "forge")
 	_section("Runes held", Vector2(SHEET_L, 178), SHEET_R - SHEET_L)
-	var rx := SHEET_L
-	if Run.r.runes.is_empty():
-		_lbl("None. Runes come from spoils and the Market.", Vector2(SHEET_L, 218), Vector2(800, 30), 18, UiStyle.font_it, UiStyle.BROWN)
+	var held := {}
 	for rn in Run.r.runes:
-		screen.add_child(UiStyle.icon_rect(rn, Vector2(rx, 214), 40))
-		_lbl(Run.C.runes[rn].name, Vector2(rx + 46, 222), Vector2(210, 28), 17, UiStyle.font_sc).tooltip_text = Run.C.runes[rn].text
-		rx += 260
-	var y := 290
+		held[rn] = int(held.get(rn, 0)) + 1
+	if held.is_empty():
+		_lbl("None. Runes come from spoils and the Market.", Vector2(SHEET_L, 218), Vector2(800, 30), 18, UiStyle.font_it, UiStyle.BROWN)
+	var rw: float = minf(272.0, (SHEET_R - SHEET_L) / maxf(1.0, held.size()))
+	var rx := SHEET_L
+	for rn in held:
+		screen.add_child(UiStyle.icon_rect(rn, Vector2(rx, 214), 46))
+		_lbl(Run.C.runes[rn].name + (" \u00d7%d" % held[rn] if held[rn] > 1 else ""), Vector2(rx + 50, 214), Vector2(rw - 54, 24), 17, UiStyle.font_sc)
+		_lbl(Run.C.runes[rn].text, Vector2(rx + 50, 236), Vector2(rw - 54, 24), 15, UiStyle.font_it, UiStyle.BROWN)
+		rx += rw
+	var y := 284
 	for h in Run.living():
-		_panel(Vector2(SHEET_L, y), Vector2(SHEET_R - SHEET_L, 120))
-		_oval(h, Vector2(SHEET_L + 16, y + 12), 80, false)
-		var nl := _lbl(h.name, Vector2(SHEET_L + 112, y + 4), Vector2(172, 112), 20, UiStyle.font_sc)
+		_panel(Vector2(SHEET_L, y), Vector2(SHEET_R - SHEET_L, 128))
+		_oval(h, Vector2(SHEET_L + 16, y + 15), 80, false)
+		var nl := _lbl(h.name, Vector2(SHEET_L + 112, y + 4), Vector2(168, 118), 20, UiStyle.font_sc)
 		nl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		var x := SHEET_L + 290
-		var any := false
-		for slot in Run.SLOTS:
-			if not h.gear[slot].is_empty():
-				any = true
-		if not any:
-			_lbl("No gear to set runes in. Gear comes from spoils and the Market.", Vector2(SHEET_L + 300, y + 4), Vector2(800, 112), 18, UiStyle.font_it, UiStyle.BROWN).vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		for slot in Run.SLOTS:
+		for k in Run.SLOTS.size():
+			var slot: String = Run.SLOTS[k]
+			var at := Vector2(SHEET_L + 300 + k * 264, y + 16)
+			_gear_place(h, slot, at, 188.0)
 			var it: Dictionary = h.gear[slot]
-			if it.is_empty():
+			if it.is_empty() or it.runes.size() >= int(Run.C.gear[it.id].sockets):
 				continue
-			var gd: Dictionary = Run.C.gear[it.id]
-			screen.add_child(UiStyle.icon_rect(it.id, Vector2(x, y + 14), 44))
-			var gl := _lbl("%s\nsockets %d / %d" % [gd.name, it.runes.size(), gd.sockets], Vector2(x + 50, y + 12), Vector2(200, 50), 15)
-			gl.tooltip_text = gd.text
-			gl.mouse_filter = Control.MOUSE_FILTER_PASS
-			for rn in Run.r.runes.duplicate():
-				if it.runes.size() >= gd.sockets:
-					break
+			# every rune held can be set here with one press: its own stone, waiting under the open socket
+			var bx := at.x + 64.0
+			var step: float = minf(40.0, 190.0 / held.size())
+			for rn in held:
 				var hh: Dictionary = h
-				var sl: String = slot
 				var rr: String = rn
-				_btn("+ " + Run.C.runes[rn].name, Vector2(x, y + 70), Vector2(250, 38), func(): UiFeel.struck(rr); _toast(Run.socket_rune(hh, sl, rr)); show_forge())
-				break
-			x += 262
-		y += 132
+				var b := _btn("", Vector2(bx, y + 80), Vector2(38, 38), func(): UiFeel.struck(rr); _toast(Run.socket_rune(hh, slot, rr)); show_forge(), null,
+					"Set %s in %s\n%s" % [Run.C.runes[rn].name, Run.C.gear[it.id].name, Run.C.runes[rn].text])
+				for st in ["normal", "hover", "pressed", "disabled", "focus", "hover_pressed"]:
+					b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+				b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+				b.pivot_offset = Vector2(19, 19)
+				b.add_child(UiStyle.icon_rect(rn, Vector2(1, 1), 36))
+				b.modulate = Color(1, 1, 1, 0.8)
+				_lift(b, 1.16)
+				bx += step
+			var sl := _lbl("set", Vector2(at.x, y + 88), Vector2(56, 24), 15, UiStyle.font_it, UiStyle.BROWN)
+			sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		y += 138
 	_btn("Back", FOOT_R, Vector2(220, 52), show_waypoint)
 
 # ================================================================== rewards queue
@@ -3647,6 +3652,55 @@ func _talent(id: String, t: Dictionary, pos: Vector2, sz: Vector2, cb: Callable)
 		l.set_meta("no_flair", true)
 		b.add_child(l)
 		y += w[4] + 2.0
+
+## What a path gives, set out to be read down the page: the three levels by their numbers, the line it writes on its
+## cards, and what it makes of the deck the hero brought. Set as large as the leaf allows.
+func _path_text(h: Dictionary, sk: String, dp: String, area: Rect2) -> void:
+	var tx: Array = Run.C.subclass_text.get(sk, ["no passive", "no passive", "no passive"])
+	var pd := Paths.path(sk)
+	var deck_head := "Matches your deck"
+	var deck_text := "the passive runs a tier ahead. "
+	if dp == "" or dp == sk:
+		var md: Dictionary = pd.get("mastery", {})
+		deck_text += "At level 10, [i]%s[/i]: %s" % [md.get("name", ""), md.get("text", "")]
+	else:
+		var hk: String = dp + ">" + sk
+		deck_head = "With your %s deck" % Paths.path(dp).get("name", dp)
+		deck_text = Paths.hybrid_text(hk) if Run.meta.get("hybrids_seen", []).has(hk) else "a hybrid passive, found by walking it."
+	var rows := [["4", String(tx[0]), "", ""], ["7", String(tx[1]), "", ""], ["10", String(tx[2]), "", ""],
+		["", "[color=#%s]%s[/color]" % [pd.get("ink", "5a3a2a"), UiStyle.rules_links(String(pd.get("rider", {}).get("text", "")))], "On its cards", "rule"],
+		["", deck_text, deck_head, "rule"]]
+	for fs in [17, 16, 15, 14]:
+		var made: Array = []
+		var y := area.position.y
+		for r in rows:
+			if r[3] == "rule":
+				var ln := ColorRect.new()
+				ln.color = Color(UiStyle.RED_D, 0.35)
+				ln.position = Vector2(area.position.x, y + 4)
+				ln.size = Vector2(area.size.x, 1)
+				ln.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				screen.add_child(ln)
+				made.append(ln)
+				y += 9.0
+			var inset := 0.0
+			if r[0] != "":
+				inset = 40.0
+				var n := _lbl(r[0], Vector2(area.position.x, y - 5), Vector2(34, 30), 24, UiStyle.font_bl, UiStyle.RED_D)
+				n.set_meta("no_flair", true)
+				n.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+				n.autowrap_mode = TextServer.AUTOWRAP_OFF
+				made.append(n)
+			var t := _rich(("[b][color=#%s]%s:[/color][/b] " % [UiStyle.BROWN.to_html(false), r[2]] if r[2] != "" else "") + r[1], Vector2(area.position.x + inset, y), Vector2(area.size.x - inset, 30), fs)
+			t.scroll_active = false
+			made.append(t)
+			var th := float(t.get_content_height())
+			t.size.y = th + 2.0
+			y += maxf(th, 22.0 if r[0] != "" else 0.0) + 5.0
+		if y <= area.end.y or fs == 14:
+			return
+		for n in made:
+			n.free()
 
 ## Which Basic card gives way to `incoming`: the new card on the left, each different Basic in the deck on the right.
 func _basic_pick(h: Dictionary, incoming: String, picked: Callable, back: Callable) -> void:
@@ -3815,25 +3869,15 @@ func show_reward() -> void:
 				var x := x0 + i * 464
 				_panel(Vector2(x, 210), Vector2(440, 600))
 				_lbl(subs[sk], Vector2(x, 228), Vector2(440, 44), 30, UiStyle.font_bl, UiStyle.RED_D).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-				var tx: Array = Run.C.subclass_text.get(sk, ["no passive", "no passive", "no passive"])
-				var pd := Paths.path(sk)
-				var more := "\n[b]Rider:[/b] [color=#%s]%s[/color]" % [pd.get("ink", "5a3a2a"), UiStyle.rules_links(String(pd.get("rider", {}).get("text", "")))]
-				if dp == "" or dp == sk:
-					var md: Dictionary = pd.get("mastery", {})
-					more += "\n[b]Matches your deck:[/b] the passive runs a tier ahead, and at level 10, [i]%s[/i]: %s" % [md.get("name", ""), md.get("text", "")]
-				else:
-					var hk: String = dp + ">" + String(sk)
-					var seen: bool = Run.meta.get("hybrids_seen", []).has(hk)
-					more += "\n[b]With your %s deck:[/b] %s" % [Paths.path(dp).get("name", dp), Paths.hybrid_text(hk) if seen else "a hybrid passive, found by walking it."]
-				_rich("[b]Level 4:[/b] %s\n[b]Level 7:[/b] %s\n[b]Level 10:[/b] %s" % tx + more, Vector2(x + 22, 278), Vector2(396, 266), 16)
+				_path_text(h, String(sk), dp, Rect2(x + 24, 276, 392, 256))
 				var cards := []
 				for cid in Data.CARDS:
 					if Data.CARDS[cid].get("sub", "") == sk:
 						cards.append(cid)
 				for j in min(3, cards.size()):
-					_magnify(_card(cards[j], Vector2(x + 220 - 1.5 * UiCard.W * 0.62 - 12 + j * (UiCard.W * 0.62 + 12), 550), 0.62))
+					_magnify(_card(cards[j], Vector2(x + 220 - 1.5 * UiCard.W * 0.71 - 6 + j * (UiCard.W * 0.71 + 6), 546), 0.71))
 				var key: String = sk
-				_go("Become " + subs[sk], Vector2(x + 60, 736), Vector2(320, 56), func(): UiFeel.seal(0.0, Vector2(-1, -1), 0.06); Sfx.play("levelup"); h.subclass = key; Run.path_taken(h); next.call())
+				_go("Become " + subs[sk], Vector2(x + 60, 748), Vector2(320, 52), func(): UiFeel.seal(0.0, Vector2(-1, -1), 0.06); Sfx.play("levelup"); h.subclass = key; Run.path_taken(h); next.call())
 				i += 1
 		"talent":
 			var h: Dictionary = Run.r.heroes[p.hero]
@@ -3887,6 +3931,40 @@ func show_reward() -> void:
 			next.call()
 
 # ================================================================== roster
+const GEAR_ART := "res://assets/art/ui/gear/"
+const SLOT_KIND := {"weapon": "weapon", "armor": "armor", "trinket1": "trinket", "trinket2": "trinket"}
+
+## A slot of a hero's gear: a place pressed in the vellum with the piece lying in it, its name and its rune sockets
+## beside it. An empty one shows, faintly drawn, the kind of thing that belongs there.
+func _gear_place(h: Dictionary, slot: String, pos: Vector2, name_w := 128.0) -> void:
+	var it: Dictionary = h.gear[slot]
+	var kind: String = SLOT_KIND.get(slot, "trinket")
+	var bed := _tex(GEAR_ART + ("well.png" if not it.is_empty() else "well_%s.png" % kind), pos, Vector2(56, 56))
+	bed.mouse_filter = Control.MOUSE_FILTER_PASS
+	if it.is_empty():
+		bed.tooltip_text = "No %s. Gear comes from spoils, caches and merchants." % SLOT_WORD.get(slot, kind)
+		return
+	var gd: Dictionary = Run.C.gear[it.id]
+	bed.tooltip_text = "%s\n%s" % [gd.name, gd.text] + ("\nRunes: " + ", ".join(it.runes.map(func(k): return Run.C.runes[k].name)) if not it.runes.is_empty() else "")
+	screen.add_child(UiStyle.icon_rect(it.id, pos + Vector2(6, 6), 44))
+	var holes := maxi(int(gd.sockets), it.runes.size())
+	var nl := _lbl(String(gd.name), pos + Vector2(64, 0 if holes > 0 else 6), Vector2(name_w, 32 if holes > 0 else 44), 15, UiStyle.font_rm, UiStyle.INK)
+	nl.add_theme_constant_override("line_spacing", -3)
+	nl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_sockets(it, holes, pos + Vector2(64, 33), 20.0)
+
+## The sockets cut in a piece of gear, the runes set in them lying in their beds.
+func _sockets(it: Dictionary, holes: int, pos: Vector2, w: float) -> void:
+	for k in holes:
+		var at := pos + Vector2(k * (w + 6.0), 0)
+		var hole := _tex(GEAR_ART + "rune_hole.png", at, Vector2(w, w * 1.3))
+		hole.mouse_filter = Control.MOUSE_FILTER_PASS
+		hole.tooltip_text = "An open socket. Runes are set at the Forge in the Camp."
+		if k < it.runes.size():
+			var rd: Dictionary = Run.C.runes[it.runes[k]]
+			hole.tooltip_text = "%s\n%s" % [rd.name, rd.text]
+			screen.add_child(UiStyle.icon_rect(it.runes[k], at + Vector2(-w * 0.16, -w * 0.01), w * 1.32))
+
 ## What the company carries, in one line, and its relics at the line's end: by name while there is room, else as
 ## pictures that tell their names.
 func _stores(pos: Vector2) -> void:
@@ -3950,20 +4028,12 @@ func show_roster() -> void:
 		_tbar(Vector2(252, y + 68), 200, float(h.hp) / Run.max_hp(h), "bar_red", "%d / %d" % [int(h.hp), Run.max_hp(h)])
 		_tbar(Vector2(462, y + 68), 160, float(h.stress) / 200.0, "bar_violet", "Stress %d" % int(h.stress))
 		_rich(("[i]" + ", ".join(stl) + "[/i]\n" if stl.size() > 0 else "") + (("[color=#9c3d2b]Injured: " + ", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name)) + "[/color]") if h.injuries.size() > 0 else ""), Vector2(252, y + 100), Vector2(420, 50), 15)
-		var gx := 690
-		for slot in Run.SLOTS:
-			var it: Dictionary = h.gear[slot]
-			var gy: int = y + 12 + Run.SLOTS.find(slot) * 34
-			if not it.is_empty():
-				screen.add_child(UiStyle.icon_rect(it.id, Vector2(gx, gy), 30))
-			var gl := _lbl(slot.capitalize() + ": " + (Run.C.gear[it.id].name if not it.is_empty() else "empty"), Vector2(gx + 36, gy + 3), Vector2(260, 26), 15, null, UiStyle.INK if not it.is_empty() else UiStyle.BROWN)
-			if not it.is_empty():
-				gl.tooltip_text = Run.C.gear[it.id].text + "\nRunes: " + ", ".join(it.runes.map(func(k): return Run.C.runes[k].name))
-				gl.mouse_filter = Control.MOUSE_FILTER_PASS
+		for k in Run.SLOTS.size():
+			_gear_place(h, Run.SLOTS[k], Vector2(684 + (k % 2) * 196, y + 14 + int(k / 2) * 62))
 		var counts := {}
 		for cid in Run.full_deck(h):
 			counts[cid] = counts.get(cid, 0) + 1
-		_rich("[i]Deck (%d):[/i] " % Run.full_deck(h).size() + ", ".join(counts.keys().map(func(k): return String(Data.CARDS[k].name) + (("\u00a0\u00d7%d" % counts[k]) if counts[k] > 1 else ""))), Vector2(990, y + 12), Vector2(SHEET_R - 1010, 130), 15)
+		_rich("[i]Deck (%d):[/i] " % Run.full_deck(h).size() + ", ".join(counts.keys().map(func(k): return String(Data.CARDS[k].name) + (("\u00a0\u00d7%d" % counts[k]) if counts[k] > 1 else ""))), Vector2(1084, y + 12), Vector2(SHEET_R - 1100, 130), 15 if counts.size() < 15 else 14)
 		y += 154
 	var sx := 100
 	_lbl("Pack:", Vector2(SHEET_L, 832), Vector2(80, 26), 17, UiStyle.font_sc)
@@ -4174,7 +4244,7 @@ func show_end() -> void:
 	var hs: Array = Run.r.heroes
 	var x := 800 - hs.size() * 110
 	if not Run.r.get("opened", []).filter(func(w): return Demo.world_in_demo(w)).is_empty():
-		get_tree().create_timer(0.55).timeout.connect(UiFeel.unseal.bind(Vector2(800, 384), 120.0, false, "door.unlock"))   # a door's seal gives
+		get_tree().create_timer(0.55).timeout.connect(UiFeel.unseal.bind(Vector2(548, 424), 96.0, false, "door.unlock"))   # a door's seal gives
 	for h in hs:
 		_oval(h, Vector2(x + 40, 190), 140)
 		x += 220

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The album's small pieces in the ink hand (2026-12-23), over the ones card_album.py drew: the six rarity tokens, the iron
-ring that shuts the book, the three roundels that are not a calling (cut from the icons, which are modelled), the wax on
-the note and the slip, and the leaf corners without the stray shadow at their far edge. Into assets/art/ui/album/.
+ring that shuts the book, the three roundels that are not a calling (cut from the icons, which are modelled), the note
+and the slip, and the leaf corners without the stray shadow at their far edge. Into assets/art/ui/album/.
 Run: python3 tools/art/ui/album_bits.py   (after card_album.py and seals.py)"""
 import os, sys
 import numpy as np, cv2
@@ -67,17 +67,28 @@ def roundels():
         i = Image.open(os.path.join(ART, "icons", ic + ".png")).convert("RGBA"); a = i.getchannel("A").point(lambda v: 255 if v > 150 else 0); i.putalpha(i.getchannel("A").point(lambda v: max(0, min(255, int((v - 110) * 255 / 90))))); i = i.crop(a.getbbox()); s = 240 * k * .80 / max(i.size); i = i.resize((round(i.width * s), round(i.height * s)), Image.LANCZOS)
         o = Image.new("RGBA", (240, 240), (0, 0, 0, 0)); o.alpha_composite(i, ((240 - i.width) // 2, (240 - i.height) // 2)); o.save(os.path.join(OUT, n + ".png"), optimize=True); print("wrote", n)
 
-def wax():
-    """the note and the slip wear the same seal as every other paper in the game"""
-    import card_album as A
-    A.make_note(); A.make_slip()
+def papers():
+    """the sealed note in a place still to be earned, and the slip a card's record is written on: the chart's own rag paper
+    (tools/art/chart/paper.py), drawn at 3x and 2.4x, under the seal every other paper in the game wears"""
+    sys.path.insert(0, os.path.join(H, "..", "chart")); from paper import paper
     s = Image.open(os.path.join(ART, "ui", "seal_door.png")).convert("RGBA")
-    for n, at, w in (("note.png", None, 46), ("slip.png", None, 96)):
-        p = os.path.join(OUT, n); i = Image.open(p).convert("RGBA"); a = np.asarray(i).astype(int); red = (a[..., 0] > 80) & (a[..., 1] < 45) & (a[..., 2] < 50) & (a[..., 3] > 200)
-        yy, xx = np.nonzero(red); keep = np.abs(yy - np.median(yy)) < w; x_, y_ = int(np.median(xx[keep])), int(np.median(yy[keep])); i.alpha_composite(s.resize((w, w), Image.LANCZOS), (x_ - w // 2, max(0, y_ - w // 2))); i.save(p, optimize=True); print("wax", n, x_, y_)
+    def lay(w, h, S, margin, off, name, seal, at, rules=None, **k):
+        W, Hh = round(w * S), round(h * S); b = round(margin * S); pg, _, edge = paper(W - 2 * b, Hh - 2 * b, S, margin=2.2, holes=False, **k); P = np.zeros((Hh, W, 4), np.float32); P[b:Hh - b, b:W - b] = pg; a = P[..., 3]
+        im = np.zeros((Hh, W, 4), np.float32); put(im, hexc("0c0603"), blur(cv2.warpAffine(a, np.float32([[1, 0, off * .7 * S], [0, 1, off * S]]), (W, Hh)), off * 1.1 * S) * .62)
+        c = P[..., :3]; inn = np.clip(a - cv2.erode(a, np.ones((3, 3))), 0, 1); c = c * (1 - .55 * cv2.GaussianBlur(inn, (0, 0), .7)[..., None])   # the pen finds the sheet's edge
+        if rules:
+            r = np.zeros((Hh, W), np.float32); g = np.random.default_rng(4)
+            for x0, y0, x1, y1, wd in rules:   # Lucan's red ruling, by hand: it swells, starves and never quite meets at the corners
+                n = int(max(abs(x1 - x0), abs(y1 - y0)) / 7) + 2; t = np.linspace(0, 1, n); wob = np.cumsum(g.normal(0, .07, n)); wob -= np.linspace(wob[0], wob[-1], n); px, py = x0 + (x1 - x0) * t + (wob if x0 == x1 else 0), y0 + (y1 - y0) * t + (wob if y0 == y1 else 0)
+                for q in range(n - 1): cv2.line(r, (int(px[q] * S * 16), int(py[q] * S * 16)), (int(px[q + 1] * S * 16), int(py[q + 1] * S * 16)), float(np.clip(.62 + .3 * np.sin(q * .21 + x0) + g.normal(0, .06), .3, .95)), max(1, round(wd * S)), cv2.LINE_AA, 4)
+            c = c * (1 - r[..., None] * .8) + hexc("8e2418") * r[..., None] * .8
+        put(im, c, a); u = Image.fromarray((np.clip(im, 0, 1) * 255 + .5).astype(np.uint8), "RGBA"); q = round(seal * S); u.alpha_composite(s.resize((q, q), Image.LANCZOS), (round(at[0] * S - q / 2), max(0, round(at[1] * S - q / 2)))); u.save(os.path.join(OUT, name), optimize=True); print("wrote", name, u.size)
+    lay(124, 92, 3., 4, 2.6, "note.png", 25, (102, 49), seed=31, folds=(2, 1), wear=.10, dark_edge=.45, wrinkle=.4, mottle=.45, fold=.7)
+    lay(440, 620, 2.4, 8, 8, "slip.png", 50, (220, 22), seed=47, folds=(1, 1), wear=.5, dark_edge=.8, wrinkle=.16, mottle=.55, fold=0,
+        rules=[(34, 92, 406, 91.6, .9), (34, 96, 406, 96.2, .6), (34, 560, 406, 560.3, .6), (34, 564.4, 406, 564, .9), (34.3, 97, 34, 559, .5), (406, 97, 405.8, 559, .5)])
 
 if __name__ == "__main__":
-    A = sys.argv[1:] or ["coins", "ring", "roundels", "wax", "curl"]
+    A = sys.argv[1:] or ["coins", "ring", "roundels", "papers", "curl"]
     for a in A:
         if a == "curl":
             import card_album as C; C.make_curl()
