@@ -5,11 +5,8 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 1.5 mead_bearer firstbreaker jotun_thane
-figures --px 1.5 ore_hauler sleeper_under_the_hold
-figures --px 1.5 fissure_worm glacier_wolverine
-figures --px 1.5 musk_ox riven_jarl
-figures --px 1.5 white_bear
-figures --px 1.5 ships_surgeon frozen_whaler
-figures --px 1.5 icewed_captain sailmaker
-figures --px 2 pit_adder
+figures --px 1.5 barrow_mason the_swollen
+figures --px 1.5 rot_witch
+figures --px 1.5 great_refractor
+figures --px 2 college_tortoise aurora_moth hearth_cat
+figures --px 2.5 powder_monkey
