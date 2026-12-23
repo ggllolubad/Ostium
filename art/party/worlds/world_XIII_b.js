@@ -2157,7 +2157,7 @@ function confessor() {
 
 module.exports = {
   heroes: [
-    { key: 'iron_bull', name: 'The Iron Bull', tier: 'ruler', w: 2400, h: 2300, flip: true, build: ironBull },
+    { key: 'iron_bull', name: 'The Iron Bull', tier: 'ruler', w: 2400, h: 2300, flip: true, build: require('./iron_bull').ironBull },
     { key: 'confessor', name: 'The Confessor', tier: 'ruler', w: 2000, h: 1800, flip: true, build: require('./confessor').build },
     { key: 'questioner', name: 'The Questioner', tier: 'elite', w: 1100, h: 1400, flip: true, build: require('./questioner').build },
     { key: 'bellows_sister', name: 'The Bellows Sister', tier: 'elite', w: 1600, h: 1400, flip: true, build: require('./bellows_sister').build },
@@ -2167,6 +2167,6 @@ module.exports = {
     { key: 'familiar', name: 'The Familiar', tier: 'small', w: 600, h: 820, flip: true, build: require('./familiar').familiar },
     { key: 'faggot_bearer', name: 'Pyre-Bearer', tier: 'large', w: 900, h: 1250, flip: true, build: require('./pyre_bearer').build },
     { key: 'scold', name: 'The Scold', tier: 'human', w: 700, h: 820, flip: true, build: require('./scold').build },
-    { key: 'charred_destrier', name: 'Charred Destrier', tier: 'large', w: 1300, h: 1250, flip: true, build: charredDestrier },
+    { key: 'charred_destrier', name: 'Charred Destrier', tier: 'large', w: 1300, h: 1250, flip: true, build: require('./charred_destrier').charredDestrier },
   ],
 };
