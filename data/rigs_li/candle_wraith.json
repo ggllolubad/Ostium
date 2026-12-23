@@ -1,0 +1,168 @@
+{
+"key": "candle_wraith",
+"source": "worlds/world_XIII_candle_wraith",
+"scale": 0.6,
+"canvas": [
+360,
+492
+],
+"ground": 474.0,
+"flip": true,
+"ink": [
+115.0,
+-83.0,
+330.0,
+476.5
+],
+"full_box": [
+0.0,
+-83.0,
+360.0,
+575.0
+],
+"bones": {
+"skull": {
+"pivot": [
+186.0,
+246.0
+],
+"parent": null
+},
+"jaw": {
+"pivot": [
+193.62,
+260.46
+],
+"parent": "skull"
+},
+"crown": {
+"pivot": [
+193.62,
+198.0
+],
+"parent": "skull"
+},
+"flame_back": {
+"pivot": [
+205.38,
+211.2
+],
+"parent": "skull"
+},
+"flame_front": {
+"pivot": [
+165.72,
+246.3
+],
+"parent": "skull"
+}
+},
+"layers": [
+{
+"name": "00_flame_back",
+"bone": "flame_back",
+"z": 0,
+"pos": [
+146.4,
+-82.8
+],
+"size": [
+183.5,
+362.5
+]
+},
+{
+"name": "01_crown",
+"bone": "crown",
+"z": 1,
+"pos": [
+124.8,
+147.0
+],
+"size": [
+140.5,
+57.5
+]
+},
+{
+"name": "02_skull",
+"bone": "skull",
+"z": 2,
+"pos": [
+123.0,
+163.2
+],
+"size": [
+139.0,
+187.0
+]
+},
+{
+"name": "03_jaw",
+"bone": "jaw",
+"z": 3,
+"pos": [
+129.6,
+251.4
+],
+"size": [
+79.0,
+171.0
+]
+},
+{
+"name": "04_skull",
+"bone": "skull",
+"z": 4,
+"pos": [
+127.8,
+160.2
+],
+"size": [
+129.0,
+119.0
+]
+},
+{
+"name": "05_crown",
+"bone": "crown",
+"z": 5,
+"pos": [
+119.4,
+121.8
+],
+"size": [
+155.0,
+135.5
+]
+},
+{
+"name": "06_flame_front",
+"bone": "flame_front",
+"z": 6,
+"pos": [
+114.6,
+45.0
+],
+"size": [
+119.5,
+205.0
+]
+},
+{
+"name": "07_root",
+"bone": "root",
+"z": 7,
+"pos": [
+120.6,
+413.4
+],
+"size": [
+119.5,
+64.0
+]
+}
+],
+"relit": true,
+"px": 2.0
+}
