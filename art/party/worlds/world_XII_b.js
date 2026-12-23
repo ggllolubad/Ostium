@@ -2305,7 +2305,7 @@ module.exports = {
   heroes: [
     { key: 'the_unspoken_bear', name: 'The Unspoken Bear', tier: 'ruler', w: 2200, h: 2250, flip: true, build: require('./unspoken_bear').unspokenBear },
     { key: 'the_hearth_grandmother', name: 'The Hearth Grandmother', tier: 'ruler', w: 2000, h: TIERS.ruler[1], flip: true, build: hearthGrandmother },
-    { key: 'the_drum_seer', name: 'The Drum-Seer', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: drumSeer },
+    { key: 'the_drum_seer', name: 'The Drum-Seer', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: require('./drum_seer').build },
     { key: 'the_voiceless_chief', name: 'The Voiceless Chief', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: voicelessChief },
     { key: 'ice_fisher', name: 'Ice-Fisher', tier: 'human', w: 600, h: TIERS.human[1], flip: true, build: require('./ice_fisher').build },
     { key: 'hush_child', name: 'Hush-Child', tier: 'small', w: 600, h: TIERS.small[1], flip: true, build: require('./hush_child').build },
