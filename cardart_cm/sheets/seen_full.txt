@@ -1618,3 +1618,5 @@ el:el_tinderbox@water a4099662c7cf03662fd03f5e5fc093c1
 el:el_prism_lance@toxin e751270e8c1bf30c896a038f500180cc
 el:el_ground_the_arc 10c096a2efdc803712ed0c2f8c2a3463
 al:al_tincture 525811307d3a3eff5e351213246c1e08
+sh:aff_baths 2475d05de244da2bb9a9309fe6cd02a1
+el:el_bottomless_inkwell@frost 5686f6819ea28637212e01ed2b35f7b6
