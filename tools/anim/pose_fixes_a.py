@@ -418,7 +418,7 @@ MOTHER["death"] = spread_death("antlered_mother", 236, (58, 160, 176), (122, 20,
 MOTHER["gore"] = C(1.2, 0.64, "melee", P(0.4, "out", None, [-20, 0], 1, b={"neck": 11, "head": 22}, g={"tail": 10}), P(0.5, "lin", None, [-22, 0], 1, b={"neck": 12, "head": 24}),
                    P(0.64, "in", None, [70, 0], 2, b={"neck": 15, "head": 38}, g={"tail": -14}), P(0.84, "out", None, [48, 0], 1, b={"neck": 9, "head": 22}), still=0.9)
 put("antlered_mother", "foe_beast", MOTHER, belly=236, floor_free=["spine_1", "spine_2"])
-put("charred_destrier", "foe_beast", {"death": spread_death("charred_destrier", 206, (70, 164, 176), (124, 20, 168), {"neck": 64, "head": -14}, tail=0.8, extra=swing("reins", (0.3, 0), (0.6, -36), (1.0, -56)))}, belly=206, floor_free=["spine_1", "spine_2", "reins"], dyn={"reins": "plumb"})
+put("charred_destrier", "foe_beast", {"death": spread_death("charred_destrier", 206, (70, 164, 176), (124, 20, 168), {"neck": 64, "head": -14}, tail=0.8, extra=swing("reins", (0.1, 0), (0.24, -20), (0.4, -44), (0.6, -54), (1.0, -70)))}, belly=206, floor_free=["spine_1", "spine_2", "reins"], dyn={"reins": CHAIN})
 put("cinder_hound", "foe_beast", {"death": spread_death("cinder_hound", 152, (150, 176, 180), (138, 22, 168), {"neck": -35, "head": 3}, tail=0.8, jaw=2)}, belly=152, floor_free=["spine_1", "spine_2"])
 put("rift_hound", "foe_beast", {"death": spread_death("rift_hound", 166, (152, 176, 180), (140, 24, 168), {"neck": 14, "head": 2}, tail=0.8)}, belly=166, floor_free=["spine_1", "spine_2"])
 
