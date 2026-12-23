@@ -19,3 +19,8 @@ ledger | NO PLACE YET: draw one. FIX [board] - The book is open to us, not to he
 overreach | NO PLACE YET: draw one. FIX [grip] - The rear leg lies level in the air: he seems to fly. Knee or toe on the floor. - The front boot is cut by the bottom edge. Raise him.
 blotted_page | NO PLACE YET: draw one. CLEAN (finish: the bottle's bright rim and blue tone do not match the page; see imagery)
 lost_hour | NO PLACE YET: draw one. FIX [wrist stub, far fist] - The bulbs are only four crossing lines in a wooden frame. Clear glass outline, bright edge, narrow waist. - She stands in front of a third of the glass and her fists do nothing. Move her aside, one open hand on the empty upper bulb.
+# ROUND 2 on the first four (strict reviewer m37, 2026-12-22). WAITING for her new face and for a builder. Her face and near arm are the rig's.
+sour_milk | the name does not read (slime or apples): cream-white curdled milk with only a green tinge, green in the fumes, a milk churn or jug beside the tub; thin uneven runs on the tub; the dropped cup turned so the milk pours from its MOUTH; her far hand hooks over the rim from outside, forearm behind; third foe whole in the picture
+tithe_of_blood | nothing is "cut palm": a PALM CUT INTO THE STONE: a hand-shaped hollow carved in the slab, a groove across its palm that runs to the bowl; her whole, unhurt hand hovers over it (bowl, slab, sky stay)
+twofold_curse | shovel and rake 90 px along the wall on pegs (now the doll seems on a stick); the foe's lower hand up at the belly
+martyrs_pin | her red hand one natural hand, its BACK to us (or the palm toward the foe), no dark bands between fingers and palm; far fist ON the rim; wall prints tilted different ways, none upright alone

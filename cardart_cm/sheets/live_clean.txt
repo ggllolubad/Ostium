@@ -25,3 +25,4 @@ fl_heal
 fl_iron
 fl_rage
 fl_salts
+du_condemned

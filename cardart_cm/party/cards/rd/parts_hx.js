@@ -419,14 +419,16 @@ function steelCleaver(C, w, u, side = 1, k = 1, { handle = true } = {}) { const 
   // a butcher's cleaver: a broad flat blade (spine along -b, edge along +b), a bright bevel down the edge, a hanging hole
   // near the spine's far end, a wooden handle with two rivets behind the fist
   // (2026-12-22) the pale upright slab with one hole read as a phone at card size: now a dark flat, a sloped nose, a curved belly, a broad bright edge, no hole
-  const blade = [q(4, -9), q(92, -13), q(108, -2), q(115, 16), q(116, 43), q(94, 50), q(66, 52), q(40, 49), q(22, 42), q(8, 18)];
-  const bevel = [q(20, 30), q(42, 36), q(66, 38), q(94, 36), q(115.5, 29), q(116, 43), q(94, 50), q(66, 52), q(40, 49), q(22, 42)];
+  const blade = [q(20, -14), q(122, -16), q(123, 12), q(121, 42), q(96, 48), q(66, 50), q(38, 48), q(20, 44)];
+  const bevel = [q(21, 32), q(42, 36), q(66, 38), q(96, 36), q(122, 30), q(121, 42), q(96, 48), q(66, 50), q(38, 48), q(20, 44)];
+  const neck = [q(-4, -6), q(17, -7), q(17, 8), q(-4, 7)], fer = [q(13, -9), q(22, -9), q(22, 10), q(13, 10)];   // wood and an iron collar between fist and blade, the heel dropping below them: without it the blade read as a hand mirror
   const hdl = [q(2, -6), q(-50, -5), q(-54, 0), q(-50, 6), q(2, 6)];
   lit(C, () => C.raw((handle ? `<path d="${D(hdl, true)}" fill="#5a3a22" stroke="#0a0a0c" stroke-width="2.6" stroke-linejoin="round"/><path d="${D([q(-4, -2), q(-48, -2)])}" stroke="#8a6440" stroke-width="${f(2.4 * k)}"/>` + [-16, -36].map(a2 => `<circle cx="${f(q(a2, 0)[0])}" cy="${f(q(a2, 0)[1])}" r="${f(2.6 * k)}" fill="#c8ccd2" stroke="#0a0a0c" stroke-width="1"/>`).join('') : '')
-    + `<path d="${D(blade, true)}" fill="#5d646d" stroke="#0a0a0c" stroke-width="3" stroke-linejoin="round"/>`
-    + `<path d="${D([q(10, -4), q(90, -8), q(104, 2), q(107, 12), q(12, 14)], true)}" fill="#7d858f" opacity="0.75"/>`
-    + `<path d="${D(bevel, true)}" fill="#e8ecf1"/><path d="${D([q(24, 41.5), q(42, 47.5), q(66, 50), q(92, 48), q(114, 41.5)])}" fill="none" stroke="#ffffff" stroke-width="${f(2.6 * k)}" stroke-linecap="round"/>`
-    + `<path d="${D([q(8, -8), q(91, -12), q(107, -1)])}" fill="none" stroke="#5a6068" stroke-width="${f(2.4 * k)}"/>`));
+    + `<path d="${D(neck, true)}" fill="#7a4e2a" stroke="#0a0a0c" stroke-width="2.6"/>` + `<path d="${D(blade, true)}" fill="#5d646d" stroke="#0a0a0c" stroke-width="3" stroke-linejoin="round"/>`
+    + `<path d="${D(fer, true)}" fill="#8a7a5c" stroke="#0a0a0c" stroke-width="2"/><path d="${D([q(27, -8), q(100, -10), q(100, 8), q(27, 10)], true)}" fill="#7d858f" opacity="0.75"/>`
+    + `<path d="${D(bevel, true)}" fill="#e8ecf1"/><path d="${D([q(23, 42.5), q(42, 46.5), q(66, 48.5), q(94, 46.5), q(119, 41)])}" fill="none" stroke="#ffffff" stroke-width="${f(2.6 * k)}" stroke-linecap="round"/>`
+    + `<path d="${D([q(24, -12), q(120, -14)])}" fill="none" stroke="#5a6068" stroke-width="${f(2.4 * k)}"/>`
+    + `<circle cx="${f(q(112, -5)[0])}" cy="${f(q(112, -5)[1])}" r="${f(4.4 * k)}" fill="#0e0c10"/>`));
   if (handle) require('./hy').regrip(C, q(-13, 0), u);
   return { bite: q(116, 44), edge: [q(22, 42), q(116, 44)], q }; }
 

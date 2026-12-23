@@ -16,6 +16,7 @@ module.exports = () => {
   A3.gasMass(C, [A.ribD([[430, 150], [372, 112], [316, 126], [282, 168], [296, 214], [330, 236]], [14, 24, 25, 22, 18, 6], 50, 0.3, 9)], gas);
   R.top(['hand_f']);
   // it pours over the lower edge of the glass into her open mouth; some runs down her chin
-  { const [x, y] = low; C.raw(`<path d="${smooth([[x + 20, y - 34], [x + 30, y - 22], [x + 8, y - 4], [x - 10, y + 8], [x - 30, y + 17], [x - 33, y + 8], [x - 22, y - 2], [x - 4, y - 14], [x + 8, y - 26]], true, 0.8)}" fill="#a0dc34" stroke="#3c6810" stroke-width="1.6" stroke-linejoin="round"/>`); X.line(C, [[x + 14, y - 24], [x - 4, y - 7], [x - 24, y + 7]], 3.4, '#f4ffc0', 0.9); Z.oozeRun(C, [[x - 24, y + 14], [x - 20, y + 26], [x - 19, y + 38], [x - 23, y + 52]], 5, { col: '#94d02c', lite: '#f4ffc0' }); }
+  // it runs over the lower edge of the glass, one short smooth lip of it, into her open mouth
+  { const [x, y] = low, P = (a2, b2) => [x + a2, y + b2]; C.raw(`<path d="${smooth([P(-26, -26), P(-14, -22), P(-3, -10), P(2, 1), P(-4, 9), P(-13, 15), P(-22, 20), P(-29, 20), P(-32, 14), P(-28, 4), P(-26, -10)], true, 0.9)}" fill="#a0dc34" stroke="#4c8014" stroke-width="1.6"/>`); X.line(C, [P(-20, -18), P(-13, -8), P(-14, 3), P(-22, 13)], 3.4, '#f4ffc0', 0.9); for (const [dx, dy, z] of [[-38, 30, 3], [-30, 42, 2.4]]) C.raw(`<ellipse cx="${f(x + dx)}" cy="${f(y + dy)}" rx="${z}" ry="${z * 1.4}" fill="#a0dc34" stroke="#4c8014" stroke-width="1.2"/>`); }
   return C.svg();
 };

@@ -6,7 +6,7 @@ module.exports = () => {
   const C = hy.card('death_knell', { land: [560, 300] }), lit = '#fff4d8'; const G = N.gatehouse(C);
   Z.clip(C, G.way(22), () => Y.beam(C, [250, 66], [880, 66], 44, { pal: { base: '#54402e', dark: '#140c07', lite: '#8c6c4c', edge: '#ffe8bc' }, seed: 5 }));
   const h = [566, 70], a = 30; H.bellWheel(C, h, 92, a);
-  const B = X.greatBell(C, h, 236, 128, a, { e: 0.3, col: '#8c6c38', lite: '#ffe8a8' }), cl = B.Q(-92, 262); B.clap(cl); if (B.rim) B.rim(); Z7.headstock(C, h, a, 62);
+  const B = X.greatBell(C, h, 236, 128, a, { e: 0.3, col: '#8c6c38', lite: '#ffe8a8' }), cl = B.Q(-84, 246); B.clap(cl, 25, 0.1); if (B.rim) B.rim(); Z7.headstock(C, h, a, 62);
   const wound = (p, k, seed) => U.rent(C, [[p[0] - 34 * k, p[1] - 10 * k], [p[0], p[1]], [p[0] + 32 * k, p[1] + 14 * k]], 13 * k, [[0.3, 60 * k, 4.4 * k], [0.55, 96 * k, 5.2 * k], [0.8, 44 * k, 3.6 * k]], { seed, lit: '#f0c8a0' });
   const foe = (x, y, k, face, seed, head, lean, fn) => { const s = -face, q = (u, v) => [x + u * k * s, y - v * k], M = Y.foe(C, [[x, y], [x + 1, y - 122 * k], [x - (lean * 0.4) * s, y - 240 * k], [x - (8 + lean) * s, y - 340 * k], [x - (28 + lean) * s, y - 408 * k]], k, face, { L: [566, 330], lit, eyes: 'wide', rimW: 3.6, alw: 3.3, seed, head }); fn(M, q); };
   foe(752, 456, 0.5, -1, 7, 4, 4, (M, q) => { M.arm(q(52, 316), q(118, 232), q(120, 130), 'open'); wound(q(-2, 262), 0.5, 4); M.sword(q(-50, 316), q(-124, 230), q(-196, 190), 166, 84, 7); });
@@ -16,6 +16,6 @@ module.exports = () => {
   C.g('translate(372,474) scale(0.86)', C2 => { const F = D9.fallenFoe9(C2, 0, 0, { L: [180, -200], lit }); if (F.M && F.M.eyesAt) N.eyesOut(C2, F.M.eyesAt); const e = F.heart; U.rent(C2, [[e[0] - 6, e[1] - 6], [e[0] + 40, e[1] + 6], [e[0] + 86, e[1] - 4]], 15, [[0.3, 62, 5], [0.55, 86, 6], [0.8, 60, 4.4]], { seed: 5, lit: '#f0c8a0' }); });
   Z.shade(C, 730, 578, 96, 7, 0.5); W.battleAxe(C, [642, 578], [812, 562], { sd: -1, W: 48 });
   H.clang(C, B.Q(0, 236), 100, 60, [96, 134, 172], { col: '#5c4a2c', w: 6 });
-  N.rookUp(C, [262, 78], 0.9, -1, true); N.rookUp(C, [352, 178], 0.62, -1, false, -30); N.rookUp(C, [868, 92], 0.86, 1, true, -26); N.rookUp(C, [738, 168], 0.55, 1, false, -12); N.rookUp(C, [1040, 52], 0.7, 1, true, -8);
+  N.rookUp(C, [262, 78], 0.9, -1, true); N.rookUp(C, [872, 70], 0.86, 1, true, -26); N.rookUp(C, [706, 134], 0.5, 1, false, -12); N.rookUp(C, [1040, 52], 0.7, 1, true, -8);
   return C.svg();
 };

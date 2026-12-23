@@ -139,3 +139,4 @@ bear_the_burden	head 401,33,459,107 not wholly in the window
 bear_the_burden	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)
 drink_deep	tilt 0 outside attack 2..8, clamped
 glass_splinters	tilt 0 outside attack 2..8, clamped
+hall_of_mirrors	anatomy: elbow_f at -173 degrees (allowed -160..107)

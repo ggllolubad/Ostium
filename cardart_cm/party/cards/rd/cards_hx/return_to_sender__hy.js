@@ -6,10 +6,10 @@ module.exports = () => {
   const C = hy.card('return_to_sender', { land: [420, 300] }), lit = '#fffbe4'; Z.openDowns(C);
   Z6.shade(C, 166, 592, 120, 13, 0.7); const M = Y.foe(C, [[150, 592], [142, 538], [140, 486], [150, 440], [168, 406]], 0.72, 1, { L: [340, 80], lit, eyes: 'wide', seed: 5, rimW: 4, alw: 3.4, head: 4, shadow: false });
   J.up(C, M, [130, 466], [66, 416], [112, 346], true); J.up(C, M, [184, 470], [254, 476], [322, 432]);
-  const gf = [770, 206], c = [724, 144], o = { at: [934, 306], scale: 0.94, mirror: true, hide: ['pin', 'poppet'] }, gn = [1030, 262], R = U.fit(C, 'hexweaver', { torso: 4, head: -4, skirt: 22 }, o, { n: gn, f: gf, flip: 'n', feet: { n: [880, 470], f: [984, 470] } });
-  Z6.shade(C, 930, 480, 110, 10, 0.6); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit }); H.thornStaff(C, [1024, 490], [1044, 150], 9, { seed: 11, bend: 6 }); R.top(['hand_n']);
-  Z.flightTrail(C, [[330, 392], [376, 296], [462, 186], [556, 122], [622, 118], [656, 148], [650, 200], [632, 226]]);
-  Z.handGlass(C, c, 46, 58, 48, 66, () => { W5.spear(C, [640, 196], [738, 142], { w: 9, hl: 44, hw: 11 }); }, { tilt: -8 }); R.top(['hand_f']);
-  W5.spear(C, [652, 226], [330, 342], { w: 13, hl: 92, hw: 19 }); 
+  const gf = [756, 212], c = [708, 150], o = { at: [934, 306], scale: 0.94, mirror: true, hide: ['pin', 'poppet'] }, gn = [1030, 262], R = U.fit(C, 'hexweaver', { torso: 4, head: -4, skirt: 22 }, o, { n: gn, f: gf, flip: 'n', feet: { n: [880, 470], f: [984, 470] } });
+  Z6.shade(C, 930, 480, 110, 10, 0.6); J.litClean(C, R, { dx: 7, dy: 4, rim: lit }); H.thornStaff(C, [1024, 490], [1044, 150], 9, { seed: 11, bend: 6 }); R.top(['hand_n']);
+  Z.flightTrail(C, [[690, 190], [668, 206], [644, 220], [616, 236]], { w: 8, gap: 12 });
+  Z.handGlass(C, c, 46, 58, 48, 66, () => Z.spearAtUs(C, [684, 116], [724, 184], 62, 17), { tilt: -8 }); R.top(['hand_f']);
+  W5.spear(C, [606, 244], [306, 356], { w: 13, hl: 92, hw: 19 }); 
   return C.svg();
 };

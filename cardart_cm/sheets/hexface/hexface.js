@@ -7,11 +7,11 @@ const INK = '#14100c';
 const SKIN = '#c4a88a', SKIN_S = '#6e5048', BONE = '#cbbf9f', RUBRIC = '#7a2a1c';
 const V = {
   // A: hair scraped back off the brow into the plait, dark brown going grey at the temple; ear bare; mouth shut, corners down; the leanest face
-  A: { hair: '#4d3a2c', grey: '#9a9082', streaks: 5, style: 'back', mouth: 'shut', iris: '#4a5a34', hollow: 0.3, dx: 0 },
+  A: { hair: '#412f24', grey: '#8f8578', streaks: 5, style: 'back', mouth: 'shut', iris: '#4a5a34', hollow: 0.3, dx: 0 },
   // B: iron grey, parted in the middle, loose lengths falling past the ear before the plait; the oldest of the three; lips parted on a word, plain teeth
   B: { hair: '#645d55', grey: '#a49d92', streaks: 6, style: 'parted', mouth: 'speak', iris: '#4a5a34', hollow: 0.26, dx: 0.004, old: true },
   // C: dark brown with one iron-grey lock and short strands on the brow; the red rag bound round the head as a band; mouth set, a squarer chin
-  C: { hair: '#46352a', grey: '#a39a8c', streaks: 4, style: 'band', mouth: 'set', iris: '#4a5a34', hollow: 0.2, dx: 0.012 },
+  C: { hair: '#3e2e25', grey: '#a39a8c', streaks: 4, style: 'band', mouth: 'set', iris: '#4a5a34', hollow: 0.2, dx: 0.012 },
 };
 function drawHead(f, E, variant, { HC = [370, 350], H = 94, hA = 0.55, neck = [318, 400], rubric = RUBRIC } = {}) {
   const { add, sub, mul, lerp, rot, mix, limb, ell, frame, norm } = E, v = V[variant];
@@ -67,16 +67,16 @@ function drawHead(f, E, variant, { HC = [370, 350], H = 94, hA = 0.55, neck = [3
   LN([[0.048, -0.075], [0.118, -0.105], [0.193, -0.085]], 1, INK, 0.6);   // the heavy lid's fold
   // brows: straight, drawn down to the nose
   const bc = mix(hair, '#000', 0.4);
-  f.stroke(hf([[0.0, -0.128], [0.1, -0.153], [0.216, -0.106]]), H * 0.036, bc); f.stroke(hf([[0.272, -0.112], [0.3, -0.142], [0.327, -0.15]]), H * 0.024, bc);
+  f.stroke(hf([[0.012, -0.132], [0.11, -0.142], [0.222, -0.1]]), H * 0.034, bc); f.stroke(hf([[0.272, -0.112], [0.3, -0.142], [0.327, -0.15]]), H * 0.024, bc);
   LN([[0.232, -0.165], [0.242, -0.1]], 1.1, INK, 0.7); LN([[0.256, -0.165], [0.258, -0.125]], 0.9, INK, 0.5);   // the frown
   // ---- nose: ordinary size, broken once: out at the break, flat below it, a blunt level tip
-  const nose = [[0.258, -0.075], [0.303, -0.055], [0.342, -0.016], [0.348, 0.018], [0.332, 0.052], [0.336, 0.078], [0.364, 0.112], [0.373, 0.132], [0.358, 0.151], [0.32, 0.157], [0.275, 0.157], [0.238, 0.147], [0.232, 0.115], [0.255, 0.085], [0.258, 0.045], [0.272, 0.01], [0.25, -0.03]];
+  const nose = [[0.258, -0.075], [0.303, -0.055], [0.342, -0.016], [0.349, 0.018], [0.337, 0.05], [0.342, 0.08], [0.36, 0.11], [0.366, 0.13], [0.352, 0.149], [0.32, 0.155], [0.28, 0.155], [0.25, 0.146], [0.243, 0.115], [0.255, 0.085], [0.258, 0.045], [0.272, 0.01], [0.25, -0.03]];
   P(nose, { fill: mix(SKIN, '#a3553f', 0.14), shade: 0.3, maxShade: 4, shadow: '#8c6a58', inkW: 0, inkHeavy: 0, cast: false, hatch: false });
   FL([[0.275, -0.05], [0.31, -0.035], [0.346, -0.01], [0.34, 0.03], [0.275, 0.02], [0.262, -0.02]], '#2c211b', 0.3);   // the soot runs over the bridge
-  LN([[0.303, -0.056], [0.342, -0.016], [0.348, 0.018], [0.332, 0.052], [0.336, 0.078], [0.364, 0.112], [0.373, 0.132], [0.358, 0.151], [0.32, 0.158]], 2.3, INK);
+  LN([[0.303, -0.056], [0.342, -0.016], [0.349, 0.018], [0.337, 0.05], [0.342, 0.08], [0.36, 0.11], [0.366, 0.13], [0.352, 0.149], [0.32, 0.156]], 2.3, INK);
   LN([[0.252, -0.035], [0.275, 0.01], [0.259, 0.045], [0.253, 0.085]], 1.1, INK, 0.65);   // the near side of the bridge, kinked with it
   LN([[0.284, 0.022], [0.308, 0.03], [0.332, 0.05]], 1, INK, 0.6);   // the step where it was broken
-  LN([[0.243, 0.1], [0.23, 0.128], [0.247, 0.15], [0.27, 0.148]], 1.2, INK, 0.85); LN([[0.283, 0.148], [0.305, 0.142], [0.325, 0.15]], 1.5, INK);
+  LN([[0.254, 0.104], [0.243, 0.128], [0.257, 0.147], [0.277, 0.146]], 1.2, INK, 0.85); LN([[0.283, 0.148], [0.305, 0.142], [0.325, 0.15]], 1.5, INK);
   // ---- mouth
   const lip = mix(SKIN, '#7a3a2e', 0.3);
   if (v.mouth === 'speak') {
@@ -118,7 +118,7 @@ function drawHead(f, E, variant, { HC = [370, 350], H = 94, hA = 0.55, neck = [3
   const strand = (t, w, c, op, u0 = 0) => { const k = t * (line0.length - 1), j = Math.min(line0.length - 2, Math.floor(k)), a = lerp(line0[j], line0[j + 1], k - j), q = [[a[0] - 0.012, a[1] + 0.004], ...top.map((p, i) => lerp(p, low[i], Math.pow(t, 0.9)))]; LN(u0 ? q.slice(u0) : q, w, c, op); };
   for (let i = 0; i < 9; i++) strand(0.04 + i * 0.115, i % 2 ? 1.1 : 1.7, hairD, 0.8, i % 4 === 2 ? 1 : 0);
   for (let i = 0; i < v.streaks * 2; i++) strand((i + 0.35) / (v.streaks * 2), i % 3 ? 1 : 1.7, i % 3 === 1 ? hairL : v.grey, i % 3 === 1 ? 0.6 : 0.7, i % 5 === 3 ? 2 : 0);
-  if (v.style !== 'parted') for (const t of [0.66, 0.71, 0.76]) strand(t, 2.4, v.grey, 0.75);   // the grey lock from the temple
+  if (v.style !== 'parted') for (const t of [0.68, 0.74]) strand(t, 2.2, v.grey, 0.75);   // the grey lock from the temple
   // ear, over the hair drawn back behind it
   if (v.style !== 'parted') {
     P([[-0.13, -0.1], [-0.2, -0.09], [-0.235, -0.01], [-0.21, 0.08], [-0.165, 0.15], [-0.12, 0.12], [-0.115, 0.02]], { fill: mix(SKIN, '#9a4c3a', 0.18), shade: 0.5, inkW: 1, inkHeavy: 1.6, cast: false });
