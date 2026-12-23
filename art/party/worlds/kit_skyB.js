@@ -18,6 +18,7 @@ const skinOf = (t, lip) => ({ h: t[0], l: t[1], b: t[2], s: t[3], d: t[4], lip: 
 function sky(seed, h, c, k, lw = 1, o = {}) {
   const K = make(seed, h, c, k, lw, Object.assign({ shadowTint: '#1e1830' }, o)), { f } = K, s = lw, S = { GOLD, STONE };
   K.R = (a, b) => a + (b - a) * f.r();
+  const weave0 = K.weave; K.weave = (o1, d, t, n = 0.5) => { if (n > 0.05) weave0(o1, d, t, n); };   // a thread count near nothing threw threads miles off the figure
   // a branch of points: from p along a, l long, n steps, wandering
   const walk = (p, a, l, n, w = 0.9) => { const P = [p]; let b = a; for (let i = 0; i < n; i++) { b = a + (b - a) * 0.6 + (f.r() - 0.5) * w; P.push(add(P[i], rot([l / n * (0.65 + f.r() * 0.7), 0], b))); } return P; };
   const thin = (P, h0, e = 0.5, s0 = 1) => { const n = P.length - 1, A = [], B = []; P.forEach((q, i) => { const d = norm(sub(P[Math.min(n, i + 1)], P[Math.max(0, i - 1)])), v = [-d[1], d[0]], w = h0 * (1 - i / (n + 0.3)) * (0.7 + 0.5 * Math.abs(Math.sin(i * 2.1 + P[0][0]))) * (i ? 1 : s0) / 2 + e * (i ? 1 : s0) * Math.sqrt(s) * 0.5; A.push([...add(q, mul(v, w)), 1]); B.push([...add(q, mul(v, -w)), 1]); }); return [...A, ...B.reverse()]; };
