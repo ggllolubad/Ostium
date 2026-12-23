@@ -1,0 +1,208 @@
+{
+"key": "leviathan_ice",
+"source": "worlds/world_VII_leviathan_in_the_ice",
+"scale": 0.6,
+"canvas": [
+1080,
+960
+],
+"ground": 942.0,
+"flip": true,
+"ink": [
+16.0,
+115.33,
+1112.0,
+951.33
+],
+"full_box": [
+0.0,
+0.0,
+1112.0,
+960.0
+],
+"bones": {
+"ice": {
+"pivot": [
+510.0,
+942.0
+],
+"parent": null
+},
+"back": {
+"pivot": [
+744.0,
+780.0
+],
+"parent": "ice"
+},
+"skull": {
+"pivot": [
+552.0,
+828.0
+],
+"parent": "ice"
+},
+"jaw": {
+"pivot": [
+480.0,
+606.0
+],
+"parent": "skull"
+},
+"eye": {
+"pivot": [
+399.6,
+460.8
+],
+"parent": "skull"
+},
+"lure": {
+"pivot": [
+426.0,
+400.8
+],
+"parent": "skull"
+},
+"plates": {
+"pivot": [
+510.0,
+918.0
+],
+"parent": "ice"
+}
+},
+"layers": [
+{
+"name": "00_back",
+"bone": "back",
+"z": 0,
+"pos": [
+367.2,
+300.0
+],
+"size": [
+744.67,
+632.67
+]
+},
+{
+"name": "01_skull",
+"bone": "skull",
+"z": 1,
+"pos": [
+375.0,
+462.0
+],
+"size": [
+347.33,
+478.0
+]
+},
+{
+"name": "02_jaw",
+"bone": "jaw",
+"z": 2,
+"pos": [
+249.6,
+621.6
+],
+"size": [
+314.0,
+297.33
+]
+},
+{
+"name": "03_skull",
+"bone": "skull",
+"z": 3,
+"pos": [
+39.6,
+280.8
+],
+"size": [
+476.67,
+351.33
+]
+},
+{
+"name": "04_jaw",
+"bone": "jaw",
+"z": 4,
+"pos": [
+30.6,
+465.6
+],
+"size": [
+548.0,
+412.0
+]
+},
+{
+"name": "05_skull",
+"bone": "skull",
+"z": 5,
+"pos": [
+16.8,
+235.8
+],
+"size": [
+636.67,
+402.67
+]
+},
+{
+"name": "06_eye",
+"bone": "eye",
+"z": 6,
+"pos": [
+345.6,
+424.8
+],
+"size": [
+98.67,
+66.67
+]
+},
+{
+"name": "07_lure",
+"bone": "lure",
+"z": 7,
+"pos": [
+43.2,
+115.2
+],
+"size": [
+404.0,
+290.67
+]
+},
+{
+"name": "08_ice",
+"bone": "ice",
+"z": 8,
+"pos": [
+15.6,
+925.8
+],
+"size": [
+1030.67,
+25.33
+]
+},
+{
+"name": "09_plates",
+"bone": "plates",
+"z": 9,
+"pos": [
+36.6,
+780.6
+],
+"size": [
+1046.67,
+170.0
+]
+}
+],
+"relit": true,
+"px": 1.5
+}
