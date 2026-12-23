@@ -20,7 +20,7 @@ module.exports = () => {
   Q.T.backArm(C, { col: '#0c0908' }, [kx + 26, 402], [kx + 118, 372], [kx + 108, 304], 0.68, 'fist', '#f0d0a0');
   B.foeLeg(C, Lm, [kx + 14, 494], [kx + 84, 486], [kx + 78, 562], 4, 0.72);
   const M = G.foe(C, [kx - 6, 578], 296, 1, { k: 0.66, lean: [-8, -14, -8, 4, 14], w: [150, 128, 104, 90, 42], L: [300, 200], lit, eyes: 'wide', head: 10, seed: 5, glow: 0.2, shadow: false });
-  require('../parts_bw').battleAxe(C, [62, 578], [172, 571], { sd: 1, W: 42 });
+  require('../parts_bw').battleAxe(C, [62, 562], [168, 566], { sd: 1, W: 36 });
   // the shield, seen from a little below: planks, iron rim, its grips; the points gone through it
   const sc = [kx + 8, 268], sr = [150, 30], sa = 3, el = (k, dy = 0, n = 40) => V.ell([sc[0], sc[1] + dy], sr[0] * k, sr[1] * k, n, 0, 360, sa);
   M.arm(M.at(24.4, 0.1), [kx - 98, 380], [kx - 74, 304], 'fist');

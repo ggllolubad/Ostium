@@ -8,7 +8,7 @@ module.exports = () => { const C = hy.card('step_through', { land: [520, 260] })
   const R = U.fit(C, 'duelist', { torso: 16, head: 2, cape: 6, sash: 18 }, { at: hip, scale: s, hide: ['rapier', 'dagger'] }, { n: g, f: [x0 + 122, fy - 380 * s], feet: { n: [x0 - 80, fy - 66 * s], f: [x0 + 176, fy - 47 * s] }, heel: { n: 24 } }), lit = { dx: -6, dy: 5, rim: '#ffe8cc', solid: 1 };
   const sw = p => U.rapier(C, g, -44, 284, { part: p, k: 1.05 });
   const back = () => G.halo(C, 0, () => { sw('blade'); R.draw(); sw('hilt'); R.top(['hand_n']); }), all = () => G.halo(C, 0, () => { sw('blade'); K.lit(C, () => R.draw(), lit); sw('hilt'); R.top(['hand_n']); });
-  G.clip(C, hd, back); G.shade(C, x0 + 188, fy - 7, 84, 10, 0.75); G.clip(C, `M${x0},-40H1200V700H${x0 + 60}V446L${x0 + 26},410L${x0},404Z`, all);
+  G.clip(C, hd, back); G.shade(C, x0 + 188, fy - 7, 84, 10, 0.75); G.clip(C, `M314,-40H1200V700H${x0 + 60}V446L${x0 + 26},410L${x0},404V230H314Z`, all);
   for (const [x, y, a, l, w, k] of [[664, 128, -28, 120, 34, 1], [800, 232, 16, 150, 38, 2], [668, 300, -58, 84, 26, 3], [906, 116, 40, 70, 22, 4], [612, 398, 34, 78, 24, 6], [1010, 236, 66, 52, 17, 7], [812, 372, -30, 66, 20, 8]]) G.boardBit(C, [x, y], a, l, w, { seed: k });
   const r = G.rng(6); for (let i = 0; i < 46; i++) { const t = 0.15 + r() * 0.85, a = (r() - 0.5) * 1.5, p = [x0 + 220 + Math.cos(a) * 560 * t, fy - 440 * s + Math.sin(a) * 420 * t], l = 6 + r() * 16; G.line(C, [p, [p[0] + Math.cos(a) * l, p[1] + Math.sin(a) * l]], 2 + r() * 2.4, i % 3 ? '#e8b878' : '#2a1c14', 0.95); }
   return C.svg(); };

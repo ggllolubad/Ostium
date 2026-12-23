@@ -1,14 +1,16 @@
 'use strict';
-// Ill Omen, "Magpie" (repair 2026-12-21). A crossroads at grey dawn. The foe has its sword arm up to strike -> a big black-and-white magpie comes down on that arm, wings
-// open, a gold ring in its beak -> the foe stops and stares at it; the Oracle, half turned away in front, counts it off on her fingers. Anchor: the lifted forearm.
-// Layers: crossroads, finger-post -> foe, sword -> magpie -> her.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), U = require('../parts_du2'), O = require('../parts_or2'), { hy, f, smooth, INK } = K;
+// Magpie (or_ill_omen; OR, 2026-12-23). A crossroads at grey dawn. The foe came on with its sword and a gold ring in its other hand -> a big magpie has snatched the ring out of its fingers and flies off with it toward the Oracle -> the foe grasps after it with an empty hand, its guard open; she lifts a hand to the bird and counts it off.
+// Anchor: the ring in the beak. Layers: crossroads, finger-post -> foe, its sword -> her -> magpie, ring.
+const { PV, O, Q, hy, f, foe, INK, body, PL } = require('../parts_orr');
 module.exports = () => {
-  const C = hy.card('or_ill_omen', { land: [560, 220] }), L = [560, 330], lit = '#f0dcb4'; O.crossroads(C, { post: [434, 520] });
-  const F = { spine: [[986, 650], [984, 540], [972, 440], [972, 370], [986, 300]], k: 1.14, face: -1, head: -20, L, lit, eyes: 'wide', seed: 6, glow: 0.26 }, sh = [930, 396], el = [816, 440], wr = [716, 340]; const M = PV.cloak(C, F); PV.sleeve(C, sh, el, wr, 1.12, { col: M.col, rim: M.rim, op: 0.9, hand: 'fist', lw: 3.2 }); PV.sleeve(C, [1040, 410], [1090, 510], [1050, 582], 1.0, { col: M.col, rim: M.rim, op: 0.9, hand: 'open', lw: 3.2 });
-  const ft = [774, 384];
-  O.bird(C, [756, 262], -20, 206, 'magpie', { up: 1, feet: ft, head: 12, gape: 14, tail: { a: 196, L: 0.95, sp: 20 }, inBeak: p => { PV.halo(C, p, 46, 0.8, '#ffe080'); C.raw(`<circle cx="${f(p[0] - 3)}" cy="${f(p[1] + 13)}" r="14" fill="none" stroke="${INK}" stroke-width="10"/><circle cx="${f(p[0] - 3)}" cy="${f(p[1] + 13)}" r="14" fill="none" stroke="#f0b838" stroke-width="5.4"/><path d="M${f(p[0] - 14)},${f(p[1] + 6)}q4,-7 11,-7" stroke="#fffbe0" stroke-width="3" fill="none" stroke-linecap="round"/>`); }, far: { E: [0.2, -0.5], Z: [0.42, -0.92], a0: -64, a1: -150, Lp: 0.66, Ls: 0.52 }, near: { E: [-0.1, -0.5], Z: [-0.06, -0.96], a0: -104, a1: -190, Lp: 0.74, Ls: 0.6 } });
-  W.sword(C, [708, 328], [572, 96], { w: 11 }); PV.gripFist(C, [716, 334], [-0.5, -0.86], 1.06, { col: '#0d0b09', rim: '#d8c49c' });
-  const o = { at: [250, 474], scale: 1.42, mirror: true }, R = O.orac(C, 'oracle', { torso: 6, head: 16 }, o, { n: [118, 292], f: [78, 254], open: 'f', sp: 0.75, cu: 0.05, wf: 40 }); R.draw(); PV.halo(C, [96, 230], 60, 0.3, '#fff0c8');
+  const C = hy.card('or_ill_omen', { land: [560, 220] }), lit = '#f0dcb4'; O.crossroads(C, { post: [-600, 520] });
+  // the finger-post at the fork, some way off
+  { const x = 506, y = 446, wd = { col: '#8c7452', dark: '#2a2014', lite: lit, w: 3, r: 4 }; C.raw(`<ellipse cx="${x}" cy="${y}" rx="22" ry="4" fill="#12100c" opacity="0.6"/>`); body(C, `M${x - 4},${y}V${y - 104}H${x + 5}V${y}Z`, wd); for (const [a, s] of [[-92, 1], [-68, -1], [-46, 1]]) body(C, PL([[x - s * 10, y + a - 8], [x + s * 40, y + a - 10], [x + s * 52, y + a], [x + s * 40, y + a + 9], [x - s * 10, y + a + 9]]), wd); }
+  const F = foe(C, [1000, 634], 1.04, -1, { L: [560, 330], lit, head: 6, bend: [-16, -6, 4, 26, 52], seed: 6, glow: 0.26, near: { sh: [54, -290], el: [138, -238], wr: [206, -286], hand: 'open' } });
+  F.M.sword(F.z(-26, -290), F.z(-92, -226), F.z(-66, -156), 98, 160, 12);
+  C.raw('<ellipse cx="236" cy="606" rx="150" ry="11" fill="#12100c" opacity="0.6" filter="url(#soft)"/>');
+  const R = Q.seer(C, { at: [212, 462], scale: 1.22, torso: -2, head: -8, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: [392, 304], hand: 'open', abs: -44, dir: [0.2, 1] }, f: { to: [330, 420], hand: 'fist', dir: [0, 1] } }); R.draw();
+  const b = p => { PV.halo(C, p, 50, 0.85, '#ffe080'); C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1] + 15)}" r="15" fill="none" stroke="${INK}" stroke-width="11"/><circle cx="${f(p[0])}" cy="${f(p[1] + 15)}" r="15" fill="none" stroke="#f0b838" stroke-width="6"/><path d="M${f(p[0] - 12)},${f(p[1] + 7)}q4,-7 11,-7" stroke="#fffbe0" stroke-width="3" fill="none" stroke-linecap="round"/>`); };
+  O.bird(C, [572, 262], 184, 156, 'magpie', { up: -1, head: 8, gape: 14, tail: { a: 186, L: 0.86, sp: 18 }, inBeak: b, far: { E: [0.2, -0.42], Z: [0.38, -0.74], a0: -66, a1: -150, Lp: 0.62, Ls: 0.5 }, near: { E: [-0.1, -0.42], Z: [-0.1, -0.76], a0: -106, a1: -190, Lp: 0.7, Ls: 0.58 } });
   return C.svg();
 };

@@ -24,3 +24,9 @@ CM = /home/claude/cardart_cm. In every shell first: `export NODE_PATH=$(npm root
   something floating, clipped by the frame or merged; a wrong scale or depth; an effect without its cause; a name that needs its text to be understood.
 - "A- (just)" does not exist. If the weakest point is one of those, the card goes back.
 - **Permission:** graphical and quality faults may be redrawn on ANY card, live or not, without asking. Only redraws for IMAGERY concerns (how a picture might be taken) need his yes.
+
+## What the reviewers sent back most, 23 Dec (read before the first card)
+- His cured figure: parts_ve4.js; `inked()` of parts_ve6.js puts a dark edge outside his bright rim (cheat/ve_VC.md). Foes: `foeArm` of parts_ve4a.js, `B.foe` of parts_ve5.js. Notes: cheat/ve_VA.md to ve_VD.md.
+- Smoke, gas, ink, molten metal, poison drawn as hard lumps or even-width rods; fists beside the thing, or a ring fist with the shaft behind it; a hand without its arm; a foe's bright edge turned from the enemy or touching his own hood; his halo wiping out hands or an edge;
+  props that hang on nothing or stop in mid-air; pale hard patches in gaps; anything held upright before a face, or at lap height.
+- The machine is shared by many builders with two cores: renders queue; one card a call; delete only your own svg files.

@@ -1,18 +1,24 @@
 'use strict';
-// Book of Hours (or_the_rubric, second drawing, 2026-12-22). A small private chapel, painted saints on gold. The Fatebinder holds out a little jewelled prayer book, one page gilded -> the red words lift off that page in one single line -> it sweeps up and round behind her two companions, over them like an arm.
-// Anchor: the book. Layers: oratory -> the line of words -> companions -> her -> book, hand.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), O = require('../parts_or2'), X = require('../parts_x1'), A3 = require('../parts_al3'), U = require('../parts_du2'), N = require('../parts_or3'), { hy, f, smooth, INK } = K;
+// Book of Hours (or_the_rubric; OR, 2026-12-23). A small private chapel, painted saints on gold. The Fatebinder holds a little jewelled prayer book open before her, both hands under it, its pages to her, its boards to us -> gold light and the red words lift out of it in one single line -> which sweeps up and round behind her two companions, over them like an arm.
+// Anchor: the book. Layers: oratory -> the line of words -> companions -> her, hands -> book -> her thumb on the board -> last word.
+const { K, A, PV, N, Q, U, W, hy, f, line, S, PL, body, path, clip, INK, L2 } = require('../parts_orr');
 module.exports = () => {
   const C = hy.card('or_the_rubric', { land: [560, 330] }), lit = '#ffe0a0', RED = { col: '#e02c1c', edge: '#2a0504', ew: 2.6 }; N.oratory(C, { pk: 0.7, stars: 0.4 });
-  const way = [[46, 470], [70, 330], [134, 206], [250, 122], [400, 80], [560, 68], [700, 84], [796, 142], [836, 226], [826, 320], [786, 386], [738, 424]], st = N.onPath(way, t => 32 - 17 * Math.pow(t, 3)), T = 'vigilate ergo quia nescitis qua hora dominus vester venturus sit', w0 = N.scriptW(T);
+  const way = [[46, 470], [70, 330], [134, 206], [250, 122], [400, 80], [560, 68], [700, 84], [800, 136], [850, 206], [838, 268], [784, 304], [712, 312]], st = N.onPath(way, t => 32 - 17 * Math.pow(t, 3)), T = 'vigilate ergo quia nescitis qua hora dominus vester venturus sit', w0 = N.scriptW(T);
   const words = () => N.script(C, T, (x, t) => st.P(0.3 + x * (st.len - 0.8) / w0, t), Object.assign({ nib: 0.29 }, RED)), mid = Array.from({ length: 12 }, (_, i) => st.P(st.len * (0.01 + i / 11 * 0.97), 0.55)); C.raw(`<path d="${A.ribD(mid, [6, 28, 32, 28, 14], 70, 0, 3)}" fill="#ff5a30" opacity="0.2" filter="url(#soft)"/>`); words();
-  const oB = { at: [214, 616], scale: 1.12, hide: ['door', 'mace', 'bedroll'] }, B = U.fit(C, 'bulwark', { torso: 0, head: 0 }, oB, { n: [290, 560] }); K.lit(C, () => B.draw(), { dx: -6, dy: 5, rim: lit });
-  const oD = { at: [976, 612], scale: 1.18, mirror: true, hide: ['dagger', 'rapier'] }, D = U.fit(C, 'duelist', { torso: -2, head: 0 }, oD, { n: [902, 564], f: [1052, 594] }); K.lit(C, () => D.draw(), { dx: 6, dy: 5, rim: lit });
-  const o = { at: [462, 606], scale: 1.36, hide: ['hand_n', 'quill'] }, w = [588, 498], R = O.orac(C, 'oracle_fatebinder', { torso: 6, head: 12 }, o, { n: w, f: [640, 470] }); K.lit(C, () => R.draw(), { dx: 5, dy: 5, rim: lit });
-  const G = N.hoursBook(C, [664, 470], 96, 132, 4); PV.halo(C, G.PR(0.5, 0.4), 120, 0.5, '#ffd060');
-  for (let i = 0; i < 7; i++) N.script(C, ['deus in ad', 'domine ad', 'gloria pat', 'sicut erat', 'et nunc et', 'in secula', 'amen'][i], (x, t) => G.PL(0.88 - x * 0.092, 0.2 + i * 0.115 - t * 0.05), { nib: 0.26, col: i % 3 ? '#2c1c10' : '#c02418' });
-  // its last word still lying on the gilded page
-  N.clip(C, 'M676,336H800V470H676Z', words);
-  const h = R.J('hand_n'); N.LOG('rub ' + h.map(Math.round)); N.cuffHand(C, R.J('forearm_n'), h, 24, () => A3.gloveHand(C, [h[0] - 4, h[1]], -14, 0.5, { sk: '#b8a088', fg: { thumb: { d: -44, b: [30, 20], w: 30 }, index: { d: -8, b: [18, 26] }, middle: { d: 1, b: [20, 28] }, ring: { d: 9, b: [22, 28] }, little: { d: 18, b: [24, 28] } } }).draw(), { lite: lit });
+  const B = W.him(C, { torso: 0, head: 4 }, { at: [196, 596], scale: 1.06, lit: { dx: -5, dy: 5, rim: lit, solid: 1 } }, { n: { to: [330, 552], open: true, spread: 0.2, curl: 0.3 }, f: { to: [340, 520], open: true, spread: 0.2, curl: 0.3 } }); B.draw();
+  const D = U.fit(C, 'duelist', { torso: -2, head: 0 }, { at: [976, 612], scale: 1.18, mirror: true, hide: ['dagger', 'rapier'] }, { n: [902, 564], f: [1052, 594] }); K.lit(C, () => D.draw(), { dx: 6, dy: 5, rim: lit, solid: 1 });
+  // the book: sb, st0 its spine (away from her); the near board runs from it toward her, the far leaf opens behind
+  const sb = [752, 486], s1 = [772, 346], nb = [612, 508], n1 = [626, 366], fb = [640, 470], f1 = [650, 322], R = Q.seer(C, { cls: 'oracle_fatebinder', hide: ['quill'], at: [456, 606], scale: 1.36, torso: 6, head: 12, lit: { dx: 5, dy: 5, rim: lit } }, { n: { to: [668, 512], hand: 'cup', abs: -4, dir: [-0.2, 1], side: 1 }, f: { to: [736, 502], hand: 'cup', abs: -6, dir: [0, 1] } });
+  R.draw(); PV.halo(C, [690, 350], 170, 0.6, '#ffd060');
+  const P = (a, b, c, d) => (u, v) => L2(L2(a, b, u), L2(d, c, u), v), far = P(f1, s1, sb, fb), nr = P(n1, s1, sb, nb), gold = { col: '#e8b84c', dark: '#8c5a14', lite: '#fffbd8', w: 5, r: 10 };
+  // the far leaves, inside, gilded, bright; the near leaves' top edges
+  body(C, S([far(0, 0), far(0.3, -0.05), far(0.7, -0.04), far(1, 0.02), far(1, 0.5), far(0, 0.5)], 0.35), gold); body(C, PL([[f1[0] - 8, f1[1] - 2], f1, [fb[0], fb[1] - 60], [fb[0] - 8, fb[1] - 60]]), { col: '#6c2028', dark: '#1c0608', lite: '#ff9c80', w: 4, r: 3 });
+  body(C, S([nr(0, 0), [nr(0, 0)[0] + 10, nr(0, 0)[1] - 13], nr(0.4, -0.13), nr(0.8, -0.1), nr(1, 0), nr(0.6, 0.05), nr(0.3, 0.05)], 0.5), { col: '#f4e4b4', dark: '#8c6c34', lite: '#fff', w: 4, r: 4, inside: () => { for (let i = 1; i < 6; i++) line(C, [[n1[0] + 2 + i, n1[1] - i * 2.4], nr(0.5, -0.018 * i - 0.02), nr(1, 0)], 1.4, '#a8843c', 0.8); } });
+  clip(C, 'M600,270H860V372H600Z', words);
+  // the near board: red leather, gold frame and studs, a clasp at its fore edge, the round spine beyond
+  body(C, S([[s1[0] - 4, s1[1] - 4], [s1[0] + 14, s1[1] + 2], [sb[0] + 13, sb[1] + 2], [sb[0] - 4, sb[1] + 5]], 0.4), { col: '#7c242c', dark: '#1c0608', lite: '#ffb890', w: 5, r: 5 }); for (const v of [0.14, 0.38, 0.62, 0.86]) { const a = nr(1, v); line(C, [[a[0] - 3, a[1]], [a[0] + 14, a[1] + 1]], 5, '#e0b048'); }
+  body(C, PL([[n1[0] - 6, n1[1] - 3], [s1[0], s1[1] - 3], [sb[0], sb[1] + 5], [nb[0] - 6, nb[1] + 5]]), { col: '#8c2830', dark: '#240609', lite: '#ffb890', w: 6, r: 11, sh: [-6, -5], inside: () => { const F = (a, b) => PL([nr(a, b), nr(1 - a, b), nr(1 - a, 1 - b), nr(a, 1 - b)]); C.raw(`<path d="${F(0.09, 0.08)}" fill="none" stroke="#e8b84c" stroke-width="5"/><path d="${F(0.16, 0.13)}" fill="none" stroke="#e8b84c" stroke-width="2"/>`); } });
+  { const c = nr(0.5, 0.5), dm = PL([nr(0.5, 0.26), nr(0.72, 0.5), nr(0.5, 0.74), nr(0.28, 0.5)]); body(C, dm, { col: '#d8a840', dark: '#5c3a0c', lite: '#fff4c0', w: 4, r: 5 }); C.raw(`<ellipse cx="${f(c[0])}" cy="${f(c[1])}" rx="11" ry="14" fill="#2c6c9c" stroke="${INK}" stroke-width="4"/><ellipse cx="${f(c[0] - 3)}" cy="${f(c[1] - 5)}" rx="3" ry="4" fill="#d8f0ff"/>`); for (const [a, b] of [[0.12, 0.1], [0.88, 0.1], [0.88, 0.9], [0.12, 0.9]]) { const p = nr(a, b); C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="6.5" fill="#f0c860" stroke="${INK}" stroke-width="3"/>`); } }
   return C.svg();
 };

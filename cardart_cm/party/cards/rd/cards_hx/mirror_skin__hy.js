@@ -8,7 +8,7 @@ module.exports = () => {
   const hl = [756, 392];
   const D = U.fit(C, 'duelist', { torso: 2, head: 2, cape: 0 }, { at: [646, 440], scale: 1.0, hide: ['rapier', 'dagger'] }, { n: hl, f: [hl[0] + 6, hl[1] - 26] }); K.lit(C, () => D.draw(), { dx: -5, dy: 4, rim: lit });
   U.rapier(C, hl, 86, 300, { k: 1.25 }); D.top(['hand_f']); D.top(['hand_n']);
-  Z.mirrorCape(C, [[728, 222], [676, 240], [634, 226], [606, 196]], [[792, 330], [716, 346], [640, 354], [584, 330], [556, 284]], 4, 7, { seed: 4 });
+  Z.mirrorCape(C, [[774, 236], [722, 234], [676, 240], [634, 226], [606, 196]], [[810, 340], [716, 348], [640, 354], [584, 330], [556, 284]], 4, 7, { seed: 4 });
   Z.mirrorCape(C, [[700, 116], [672, 136], [654, 168], [656, 204], [690, 232]], [[668, 100], [622, 112], [592, 150], [588, 200], [612, 246]], 3, 5, { seed: 9 });
   const g1 = [350, 356], g2 = [344, 396];
   const B = W.him(C, { torso: 0, head: 2 }, { at: [452, 440], scale: 0.96, mirror: true, hide: ['bedroll'], lit: { dx: -6, dy: 5, rim: lit } }, { n: { to: g1, len: 1.3, bend: -1, grip: 98, mace: true }, f: { to: g2, len: 1.35, bend: -1, grip: 98 } }); B.draw();
@@ -19,7 +19,7 @@ module.exports = () => {
   M.arm([164, 372], [214, 462], [222, 384], null); M.arm([80, 384], [112, 500], [172, 446], null); { const u = [Math.cos(-52 * U.D2), Math.sin(-52 * U.D2)], g = [222, 384], q = t => [g[0] + u[0] * t, g[1] + u[1] * t]; W.battleAxe(C, q(-118), q(146), { sd: 1, W: 62 }); M.grip(q(0), -52); M.grip(q(-66), -52); }
   PV.halo(C, hit, 40, 0.8, '#ffffff'); Z.glassChips(C, hit, [-70, 120], 13, 92);
   Z6.clean(C, () => R.top(['forearm_n'])); C.raw(`<path d="M112,388L156,380L166,452L128,452Z" fill="#0c0807"/>`); const hN = R.J('hand_n'), wF = [806, 266]; HR.gripBack(C, hN, [787, 322], 184, 0.6); HR.gripBack(C, wF, [787, 272], 176, 0.6);
-  Z.mirrorCape(C, [[728, 222], [676, 240], [634, 226], [606, 196]], [[792, 330], [716, 346], [640, 354], [584, 330], [556, 284]], 4, 7, { seed: 4 }); HR.fingersOver(C, [787, 322], 184, 0.6, { len: [30, 36, 35, 28] }); HR.fingersOver(C, [787, 272], 176, 0.6, { len: [30, 36, 35, 28] }); HR.wraps(C, hN, U.ang(R.J('forearm_n'), hN), 16); HR.wraps(C, wF, U.ang([876, 380], wF), 16);
+  Z.mirrorCape(C, [[774, 236], [722, 234], [676, 240], [634, 226], [606, 196]], [[810, 340], [716, 348], [640, 354], [584, 330], [556, 284]], 4, 7, { seed: 4 }); HR.fingersOver(C, [787, 322], 184, 0.6, { len: [30, 36, 35, 28] }); HR.fingersOver(C, [787, 272], 176, 0.6, { len: [30, 36, 35, 28] }); HR.wraps(C, hN, U.ang(R.J('forearm_n'), hN), 16); HR.wraps(C, wF, U.ang([876, 380], wF), 16);
   Z.glint(C, [492, 262], 48); Z.glint(C, [622, 130], 40, 20); Z.glint(C, [740, 284], 36, 8);
   PV.flipCard(C);
   return C.svg();

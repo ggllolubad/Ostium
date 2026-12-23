@@ -16,6 +16,6 @@ module.exports = () => { const C = hy.card('w_spire_second_hand', { land: [560, 
   // him
   const s = 0.54, bk = top(0.47), fr = h.Q(0.8, 0.94), g = [566, 206], a = 42, R0 = U.fit(C, 'duelist', { torso: 20, head: 14, cape: 44, sash: 30 }, { at: [474, 222], scale: s, hide: ['rapier', 'dagger'] }, { n: g, f: [396, 134], aimN: a, feet: { n: [bk[0], bk[1] - 45 * s], f: [fr[0] - 4, fr[1] - 42 * s + 3] } });
   G.shade(C, bk[0] + 6, bk[1] + 1, 34, 5, 0.6, '#04060a'); G.shade(C, fr[0] + 6, fr[1] + 4, 32, 5, 0.6, '#04060a');
-  V4.bright(C, 1.2, () => K.lit(C, () => R0.draw(), { dx: -4, dy: -3, rim: lit, solid: 1 })); U.rapier(C, g, a, 150, {}); R0.top(['hand_n']); console.log(R0.dn, R0.df, bk, fr, R0.J('head'));
+  V4.bright(C, 1.2, () => K.lit(C, () => R0.draw(), { dx: -4, dy: -3, rim: lit, solid: 1 })); U.rapier(C, g, a, 150, {}); R0.top(['hand_n']);
   for (const [q, w] of [[[[bk[0] - 14, bk[1] + 1], [bk[0] + 34, bk[1] - 1]], 3.4], [[[fr[0] - 14, fr[1] + 1], [fr[0] + 30, fr[1] + 3]], 3.4]]) G.line(C, q, w, '#0a0806', 0.85);
   return C.svg(); };

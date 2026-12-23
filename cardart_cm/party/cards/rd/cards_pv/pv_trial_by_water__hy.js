@@ -10,7 +10,7 @@
 // -> chain, back chains -> chair back to front -> bar -> weed -> front chains -> drops -> rings.
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_trial_by_water', { land: [830, 470] }), r = A.rng11(31), W = A.PAL.wood;
+  const C = hy.card('pv_trial_by_water', { land: [830, 470] }), r = A.rng11(31), W = A.PAL.wood; A.marsh(C, { seed: 9, sky: ['#16202a', '#6a7c80'], water: ['#5c7074', '#0c1418'], tree: '#1c2828', gy: 384 }); C.raw('<rect x="-10" y="-10" width="1140" height="640" fill="#0c141a" opacity="0.34"/>'); A.halo(C, [760, 330], 300, 0.4, '#c8dce0');
   const Dp = (q, c = true) => 'M' + q.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (c ? 'Z' : '');
   const wetW = { base: '#4e4234', dark: '#1a130c', lite: '#8e8270', edge: '#cfd8dc' }, oldW = { base: '#5e4630', dark: '#22160c', lite: '#96785a', edge: '#c0a482' };
   // ---- the water: black, a cold sheen lying on it in broken strokes, going off into mist with no far line

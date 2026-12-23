@@ -6,8 +6,8 @@ module.exports = () => { const C = hy.card('w_rime_shield_wall', { land: [640, 3
   I.iceBridge(C, { gap: [330, 640], cracks: [] });
   const st = { body: '#dcd4d0', shade: '#7c8c98', lite: '#ffffff' };
   G.steamCloud(C, [[[1140, 250], [1010, 210], [930, 120], [820, 40], [640, 20], [470, 30], [380, 0], [420, -40], [1140, -40]]], { ...st, seed: 9, thin: 0.42, op: 0.7, tear: 80, blur: 3 });
-  const pv = G4.man(C, { torso: 14, head: 0, thigh_f: -20, thigh_n: 16 }, { at: [640, 334], scale: 0.82, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: [740, 304], hand: 'fist', grip: -90 }, f: { to: [756, 244], hand: 'fist', grip: -90 } }); G.shade(C, 640, 580, 150, 10); pv.put();
-  G.shade(C, 830, 570, 110, 9); G.clip(C, 'M700,100H960V560L930,566H740L700,572Z', () => PV.paviseFace(C, 742, 172, () => 152, 560)); I.hoarOn(C, [[748, 566], [830, 570], [918, 560]], 9, { seed: 5 });
+  const pv = G4.man(C, { torso: 14, head: 0, thigh_f: -20, thigh_n: 16 }, { at: [640, 334], scale: 0.82, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: [740, 304], hand: 'fist', grip: -90 }, f: { to: [756, 244], hand: 'fist', grip: -90 } }); G.shade(C, 640, 580, 150, 10); G.clip(C, 'M-10,-10H1130V622H604V440H-10Z', () => pv.put());
+  G.shade(C, 830, 570, 110, 9); I.curvedPavise(C, [742, 922, 150, 562], { seed: 6, boss: 0.32 }); I.hoarOn(C, [[752, 568], [832, 580], [914, 566]], 8, { seed: 5 });
   const R = W.him(C, { torso: 16, head: -4 }, { at: [476, 366], scale: 0.88, feet: { n: [368, 574], f: [576, 574] }, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: [596, 336], len: 1.4, bend: 1, grip: -80 }, f: { to: [616, 226], len: 1.5, bend: 1, grip: -80 } });
   R.shadow(604); G.shade(C, 700, 594, 120, 10); R.draw(); X.frontDoor(C, [[608, 190], [776, 174], [784, 576], [614, 598]], { th: 18, seed: 4 }); overEdge(C, [606, 326], 4, 1.0, { lit });
   const al = M4.man(C, { torso: 34, head: 10, thigh_n: -6, shin_n: 84, thigh_f: -84, shin_f: 80 }, { at: [150, 452], scale: 0.8, fore: [1, 1.25], lit: { dx: 4, dy: 3, rim: '#ffc070' } }, { n: { to: [262, 420], hand: 'open' }, f: { to: [286, 330], hand: 'open' } }); C.raw('<g transform="translate(20,0)">'); G.shade(C, 170, 602, 150, 12);

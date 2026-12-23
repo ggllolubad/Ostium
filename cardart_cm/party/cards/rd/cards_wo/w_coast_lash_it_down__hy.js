@@ -17,9 +17,9 @@ H.tarLine(C, [[752, 396], [769, 384], [786, 398], [770, 408], [754, 398]], 9);
   const line = () => H.clip(C, 'M-10,-10H482V622H-10Z', () => H.tarLine(C, [[fN[0] - 18, fN[1] + 8], fN, fF, [540, 220], [636, 188]], 12));
   const him = g => G4.man(C, R0.pose, { ...o, ...(g ? {} : { glow: 0, lit: { dx: 0, dy: 0, rim: '#3a2c20' } }) }, { n: { to: fN, hand: 'fist', grip: an, maxBend: 80 }, f: { to: fF, hand: 'fist', grip: an }, mid: h => { h.back('f'); h.card(line); h.hand('f'); h.arm('n'); h.back('n'); h.hand('n'); } }).put();
   him(true);
-  // one travelling cape, fast at his shoulders, blown out behind him from neck to hem in long waves; its flying edge is torn
-  const root = PV.curve([[262, 196], [240, 262], [252, 350], [280, 470]], 60), end = PV.curve([[132, 176], [92, 214], [112, 268], [70, 318], [88, 372], [44, 424], [92, 470]], 60), at = (c, v) => { const x = Math.max(0, Math.min(59.999, v * 60)), k = Math.floor(x); return G.lerp(c[k], c[k + 1], x - k); }, r = PV.rng11(6), rag = Array.from({ length: 101 }, (_, i) => (i % 9 === 4 ? 0.07 + r() * 0.12 : r() * 0.022));
-  G.drape(C, (u, v) => { const p = at(root, v), q = at(end, v), t = u - rag[Math.round(v * 100)] * Math.pow(u, 9), z = 24 * Math.min(1, u * 1.6) * Math.sin(v * 15.5 + 0.6 + Math.sin(u * 3) * 0.9) + 13 * Math.sin(u * 6.5 + v * 2.4), dy = 13 * Math.sin(u * 5.2 + v * 1.4) * u; return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t + dy - z * 0.1, z]; },
-    { nu: 90, nv: 100, cols: ['#1a110b', '#33251a', '#4a3829', '#604b37', '#7c6750'], L: [0.3, -0.55, 0.78], ink: 4.6, weave: 0.14 });
+  // his short cape, of the coat's own cloth: fast at the collar, blown out behind him in long folds that all run back to it; a torn end
+  const root = PV.curve([[258, 188], [240, 224], [236, 272], [246, 330]], 60), end = PV.curve([[128, 196], [104, 238], [114, 284], [84, 330], [98, 384]], 60), at = (c, v) => { const x = Math.max(0, Math.min(59.999, v * 60)), k = Math.floor(x); return G.lerp(c[k], c[k + 1], x - k); }, r = PV.rng11(6), rag = Array.from({ length: 101 }, (_, i) => (i % 11 === 5 ? 0.06 + r() * 0.1 : r() * 0.02));
+  G.drape(C, (u, v) => { const p = at(root, v), q = at(end, v), t = u - rag[Math.round(v * 100)] * Math.pow(u, 9), z = (6 + 13 * u) * Math.sin(v * 17 + 0.6 + Math.sin(u * 3) * 0.5) + 6 * Math.sin(u * 4 + v * 2), dy = -12 * Math.sin(Math.PI * u) + 7 * Math.sin(u * 5 + v) * u; return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t + dy - z * 0.12, z]; },
+    { nu: 80, nv: 90, cols: ['#150e09', '#2a1e15', '#3e2e21', '#524030', '#6a5540'], L: [0.2, -0.6, 0.78], ink: 4.6, weave: 0.14 });
   him(false);
   H.gale(C, 22, { seed: 9, op: 0.28 }); return C.svg(); };

@@ -1,94 +1,28 @@
 'use strict';
-// Hippocras (al_hippocras). Chain: a hippocras sleeve (a long cone of linen, its mouth sewn to a wooden hoop) rests in the iron
-// ring of a tall ring stand, full of red wine and spices (cinnamon bark, cloves floating at its
-// mouth) -> the alchemist squeezes the cone's lower half in his near fist -> the spiced wine, strained through the
-// cloth, runs from the cone's tip in a thin stream that breaks into drops -> into the green glass goblet he holds
-// under it in his far fist, already half full (Rite: each flask a hero uses steadies them; the drink for the front).
-// Stance PUMP (2nd and last; Foul Bellows is the first): from the thighs up, standing; near fist at the chest
-// squeezing the cone, elbow down; far fist at the hip, the goblet's stem in it.
-// Anchors: the cone's tip T is set from his near shoulder (in reach); the hoop sits plumb over T and rests in the
-// stand's ring (the same ellipse); the goblet's mouth is set plumb under T, its stem grip under the bowl; the far fist is
-// solved onto the stem grip; the near fist is solved onto the cone's side 70% of the way down; the stream runs from T
-// to the wine's surface in the goblet.
-// Layers: the alchemist -> the ring stand -> the hoop's far rim -> the cone (linen, wine stain,
-// folds round the fist) -> the hoop's near rim and the wine at its mouth with the spices -> the near fist again ->
-// the goblet -> the far fist again round its stem -> the stream and drops -> the ripple on the wine.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, INK, smooth } = K;
+// Hippocras (AR, 2026-12-23; the old picture kept). A brick wine vault by candle. A long linen sleeve sewn to a hoop hangs in the ring of an iron stand beside him, full of red wine and spice -> he wrings its lower half in his near fist -> the strained
+// wine runs from its tip into the green goblet he holds under it. Anchors: tip T plumb over the goblet; hoop in the ring; the stand's rod on the far side, clear of him. Layers: vault -> stand's rod, foot -> him, goblet -> sleeve, hoop -> his near arm.
+const K = require('../r2kit'), A = require('../parts_al'), E3 = require('../parts_el3'), M4 = require('../parts_al4'), PV = require('../parts_pv'), Z = require('../parts_al6'), AR = require('../parts_alr'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_hippocras', { land: [700, 140] });
-  P.inkDefs(C);
-  const dbg = process.env.AL_DBG || '/dev/null', r = C.r;
-  const WINE = { body: '#8a1a22', core: '#f0a0a0', shade: '#3a0408' };
-  // ---- the alchemist (placed first by the rig; everything else from his reach)
-  const scale = 1.2, o = { at: [400, 520], scale, hide: ['flask'], hand: 'hand_n' };
-  const R0 = A.hero(C, { head: 6 }, o), sh = R0.J('upperarm_n'), pel = R0.J('pelvis');
-  // the cone's tip and the goblet: in front of him, the goblet held at hip height
-  const T = [sh[0] + 196, sh[1] + 166];
-  const gMouth = [T[0], T[1] + 22], gH = 112, gBase = [gMouth[0], gMouth[1] + gH];
-  const stem = [gMouth[0], gMouth[1] + 88];
-  const bf = A.reach(C, { head: 6 }, 'f', stem, o, { ua: [-180, 180, 5], fa: [-160, 100, 5] });
-  // the cone: hoop centre H, radius rx, cone length Lc down to T
-  const Lc = 200, H = [T[0], T[1] - Lc], rx = 58, ry = 16;
-  const squeeze = [T[0] - 18, T[1] - Lc * 0.32];
-  const bn = A.reach(C, bf.pose, 'n', squeeze, Object.assign({ bend: [-160, -40] }, o), { ua: [-180, 180, 4], fa: [-170, 60, 4] });
-  const R = A.hero(C, bn.pose, o), nf = R.fist('n'), ff = R.fist('f');
-  // the whole scene is drawn 1.15x and moved right (the rig's reach is solved in the scene's own frame)
-  C.raw('<g transform="translate(40,-74) scale(1.15)">');
-  P.ground(C, pel[0] + 60, 380, 640, 0.4);
-  R.put();
-  // ---- the ring stand: an iron ring on three splayed legs (their feet off the bottom edge); the hoop rests in it
-  A.tripod(C, H, rx + 3, 700);
-  // the hoop's far rim (behind the cone's mouth)
-  C.raw(`<path d="M${f(H[0] - rx)},${f(H[1])}A${rx},${ry} 0 0 1 ${f(H[0] + rx)},${f(H[1])}" stroke="${INK}" stroke-width="12" fill="none"/><path d="M${f(H[0] - rx)},${f(H[1])}A${rx},${ry} 0 0 1 ${f(H[0] + rx)},${f(H[1])}" stroke="#8a5a30" stroke-width="7" fill="none"/>`);
-  // the wine's surface inside the mouth: dark red, spices floating
-  C.raw(`<ellipse cx="${f(H[0])}" cy="${f(H[1] + 2)}" rx="${f(rx - 6)}" ry="${f(ry - 4)}" fill="#3a0408"/><ellipse cx="${f(H[0] - 10)}" cy="${f(H[1])}" rx="${f(rx * 0.5)}" ry="${f(ry * 0.4)}" fill="#7a1018" opacity="0.8"/>`);
-  for (let i = 0; i < 3; i++) { const x = H[0] - 34 + i * 28, y = H[1] - 2 + (i % 2) * 3, a = -20 + i * 25; C.raw(`<g transform="translate(${f(x)},${f(y)}) rotate(${a})"><rect x="-22" y="-5" width="44" height="10" rx="4" fill="#8a4a22" stroke="${INK}" stroke-width="1.8"/><path d="M-20,-1l40,0" stroke="#c8804a" stroke-width="2"/><path d="M-21,3q4,-6 8,0" stroke="#5a2a10" stroke-width="1.6" fill="none"/></g>`); }
-  for (let i = 0; i < 5; i++) { const x = H[0] - 40 + r() * 80, y = H[1] - 4 + r() * 8; C.raw(`<g transform="translate(${f(x)},${f(y)})"><path d="M0,0l6,-2" stroke="#2a1408" stroke-width="2.4"/><circle cx="7" cy="-2.4" r="2.6" fill="#4a2410" stroke="${INK}" stroke-width="1"/></g>`); }
-  // ---- the cone of linen: from the hoop to the tip, pinched where the fist squeezes it
-  const pinch = 1 - 0.3;   // the fist's station down the cone
-  const halfW = t => { let w = rx * (1 - t) * (1 - 0.06 * Math.sin(t * Math.PI)); const d = t - pinch; w *= 1 - 0.32 * Math.exp(-d * d / 0.004); return Math.max(3, w); };
-  const Lq = [], Rq = []; for (let i = 0; i <= 30; i++) { const t = i / 30, y = H[1] + Lc * t; Lq.push([H[0] - halfW(t) + (t > 0.95 ? 0 : (r() - 0.5) * 2), y]); Rq.push([H[0] + halfW(t) + (t > 0.95 ? 0 : (r() - 0.5) * 2), y]); }
-  const coneD = smooth([...Lq, ...Rq.slice().reverse()], true, 0.5), cid = 'cn' + C.id_();
-  C.def(`<clipPath id="${cid}"><path d="${coneD}"/></clipPath>`);
-  { const gi = 'lg' + C.id_(); C.def(`<linearGradient id="${gi}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a7a60"/><stop offset="0.3" stop-color="#e8dcc0"/><stop offset="0.55" stop-color="#f6eedc"/><stop offset="1" stop-color="#7a6a50"/></linearGradient>`);
-    C.raw(`<path d="${coneD}" fill="url(#${gi})"/><g clip-path="url(#${cid})">`);
-    // the wine soaking down through the cloth: a dark wet stain from the tip up past the fist, ragged on top
-    const st = []; for (let i = 0; i <= 12; i++) { const x = H[0] - rx + 2 * rx * i / 12; st.push([x, H[1] + Lc * 0.46 + Math.sin(i * 1.7) * 10 + r() * 8]); }
-    const gs = 'ws' + C.id_(); C.def(`<linearGradient id="${gs}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a0206"/><stop offset="0.4" stop-color="#8a1a22"/><stop offset="0.6" stop-color="#a02830"/><stop offset="1" stop-color="#2a0206"/></linearGradient>`);
-    C.raw(`<path d="${smooth([...st, [H[0] + rx, T[1] + 20], [H[0] - rx, T[1] + 20]], true, 0.4)}" fill="url(#${gs})" opacity="0.92"/><path d="${smooth(st, false, 0.4)}" stroke="#5a0a10" stroke-width="3" fill="none" opacity="0.7"/>`);
-    // the weave: faint crossing hatch; a seam down the front; folds drawn into the pinch
-    let wv = ''; for (let y = H[1]; y < T[1]; y += 7) wv += `M${f(H[0] - rx)},${f(y)}L${f(H[0] + rx)},${f(y + 3)}`;
-    C.raw(`<path d="${wv}" stroke="#5a4a30" stroke-width="0.8" opacity="0.25"/><path d="M${f(H[0] + 8)},${f(H[1] + 6)}L${f(T[0] + 1)},${f(T[1] - 6)}" stroke="#6a5a40" stroke-width="1.6" stroke-dasharray="6 4" opacity="0.6"/>`);
-    const py = H[1] + Lc * pinch; let fo = '';
-    for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const x0 = H[0] + s * (halfW(pinch - 0.12) - 4), y0 = py - 34 + k * 10, x1 = H[0] + s * 6, y1 = py - 4 + k * 4; fo += `M${f(x0)},${f(y0)}Q${f((x0 + x1) / 2)},${f(y0 + 16)} ${f(x1)},${f(y1)}`; }
-    C.raw(`<path d="${fo}" stroke="#3a0a0a" stroke-width="2.2" fill="none" opacity="0.6"/>`);
-    // wet beads standing out on the stained cloth
-    for (let j = 0; j < 7; j++) { const t = 0.55 + r() * 0.4, x = H[0] + (r() - 0.5) * halfW(t) * 1.5, y = H[1] + Lc * t; C.raw(`<circle cx="${f(x)}" cy="${f(y)}" r="${f(1.6 + r() * 1.4)}" fill="#f0a0a0" opacity="0.8"/>`); }
-    C.raw('</g>'); }
-  C.raw(`<path d="${coneD}" fill="none" stroke="${INK}" stroke-width="3"/>`);
-  // the hoop's near rim, over the cloth's mouth
-  C.raw(`<path d="M${f(H[0] - rx)},${f(H[1])}A${rx},${ry} 0 0 0 ${f(H[0] + rx)},${f(H[1])}" stroke="${INK}" stroke-width="13" fill="none"/><path d="M${f(H[0] - rx)},${f(H[1])}A${rx},${ry} 0 0 0 ${f(H[0] + rx)},${f(H[1])}" stroke="#a06a38" stroke-width="8" fill="none"/><path d="M${f(H[0] - rx + 8)},${f(H[1] + 5)}A${rx},${ry} 0 0 0 ${f(H[0] + rx - 14)},${f(H[1] + 6)}" stroke="#e0a868" stroke-width="2" fill="none"/>`);
-  require('../rig').rigFig(C, 'alchemist', bn.pose, { at: o.at, scale, rot: C.tilt, hide: o.hide, only: ['forearm_n', 'hand_n'] });   // no halo: its pale rim read as a loop round the fist
-  // ---- the goblet: green glass, a deep bowl on a knopped stem and a wide foot; the wine in it
-  { // drawn in three turned parts (the lathe's outline is convex per column, so a waisted goblet is built up): the
-    // foot, the stem with its knop, then the bowl over the stem's top
-    const GL = { lx: -1, e: 0.22, col: '#4a7a46', dark: '#16301a', lite: '#a8d0a0', spec: '#f2fff0', w: 3, rough: false };
-    A.lathe(C, gBase, [[0, 30], [4, 31], [7, 24], [9, 8]], Object.assign({}, GL, { top: 'none' }));
-    A.lathe(C, [gBase[0], gBase[1] - 8], [[0, 7], [12, 6], [20, 11], [28, 6], [38, 7], [40, 9]], Object.assign({}, GL, { top: 'none' }));
-    const bowlB = [gBase[0], gBase[1] - 44], bowlH = gH - 44;
-    const gb = A.lathe(C, bowlB, [[0, 8], [8, 20], [26, 32], [48, 37], [bowlH, 38]], Object.assign({}, GL, { top: 'open', inside: '#2a0a0a', rimLit: '#c8f0c0' }));
-    // the wine: a dark red body in the bowl (seen through the glass) and its surface
-    const sY = gBase[1] - 94, wr2 = gb.rAt(94 - 44);
-    C.raw(`<g clip-path="${gb.clip}"><rect x="${f(gBase[0] - 50)}" y="${f(sY)}" width="100" height="${f(gBase[1] - 44 - sY + 2)}" fill="#6a0e16" opacity="0.82"/><path d="M${f(gBase[0] - 26)},${f(sY + 10)}q-6,20 4,34" stroke="#f0a0a0" stroke-width="3" fill="none" opacity="0.5"/></g><ellipse cx="${f(gBase[0])}" cy="${f(sY)}" rx="${f(wr2 - 3)}" ry="${f((wr2 - 3) * 0.22)}" fill="#a02028" stroke="#3a0408" stroke-width="1.6"/>`);
-    // a ripple where the drops land
-    C.raw(`<ellipse cx="${f(gBase[0])}" cy="${f(sY)}" rx="12" ry="3" fill="none" stroke="#f0a0a0" stroke-width="1.4" opacity="0.9"/>`);
-    // the knop and foot's glints are the lathe's; the far fist round the stem
-    require('../rig').rigFig(C, 'alchemist', bn.pose, { at: o.at, scale, rot: C.tilt, hide: o.hide, only: ['hand_f'] });
-    // ---- the stream: thin from the cone's tip, breaking into drops above the wine
-    A.ribbon(C, [[T[0], T[1] - 2], [T[0] + 1, T[1] + 16], [T[0], T[1] + 34]], 5, 3, { body: WINE.body, core: WINE.core, shade: WINE.shade });
-    
-    A.bead(C, [T[0] + 1, sY - 12], 3.4, [0, 1], WINE); }
-  C.raw('</g>');
-  require('fs').appendFileSync(dbg, `hippocras bf ${bf.d.toFixed(1)} bn ${bn.d.toFixed(1)} nf ${nf.map(Math.round)} ff ${ff.map(Math.round)} T ${T.map(Math.round)} stem ${stem.map(Math.round)} squeeze ${squeeze.map(Math.round)}\n`);
-  return C.svg();
-};
+  const C = hy.card('al_hippocras', { land: [700, 200] }), lit = '#ffd090', r = Z.rng(5); E3.wineCellar(C, { v: [700, 236], L: [0.2, 1.7, 2.6] });
+  const T = [628, 384], Lc = 224, H = [T[0], T[1] - Lc], rx = 66, ry = 17, IR = { col: '#5c5a58', dark: '#121110', lite: '#c8c0b4', w: 3.4 };
+  // the stand: one iron rod on a wide foot, a collar with a screw, an arm out to the ring the hoop rests in
+  const X0 = T[0] + 176; PV.halo(C, [T[0], 260], 300, 0.35, '#ffc070'); A.tube(C, [[X0, 640], [X0, 300], [X0, 62]], 15, 13, IR); A.lathe(C, [X0, 70], [[0, 8], [8, 12], [18, 9], [26, 2]], { ...IR, e: 0.2, top: 'none' });
+  A.tube(C, [[X0 + 4, H[1] + 9], [H[0] + rx + 30, H[1] + 9], [H[0] + rx - 2, H[1] + 4]], 13, 11, IR); C.raw(`<rect x="${X0 - 17}" y="${H[1] - 14}" width="34" height="44" rx="6" fill="#4a4846" stroke="${INK}" stroke-width="4.6"/><path d="M${X0 - 10},${H[1] - 8}v32" stroke="#c8c0b4" stroke-width="3" opacity="0.7"/>`); A.tube(C, [[X0 + 14, H[1] + 8], [X0 + 34, H[1] + 8]], 9, 9, IR); C.raw(`<ellipse cx="${X0 + 38}" cy="${H[1] + 8}" rx="6" ry="13" fill="#6a6866" stroke="${INK}" stroke-width="4"/>`);
+  // the goblet, in his far hand: green glass on a knopped stem, half full
+  const gB = [T[0], T[1] + 158], gob = X => { const GL = { lx: -1, e: 0.22, col: '#4a7a46', dark: '#16301a', lite: '#a8d0a0', spec: '#f2fff0', w: 3.6, rough: false }; A.lathe(X, gB, [[0, 38], [5, 39], [9, 30], [12, 10]], { ...GL, top: 'none' }); A.lathe(X, [gB[0], gB[1] - 10], [[0, 9], [16, 8], [26, 14], [36, 8], [48, 9], [52, 12]], { ...GL, top: 'none' });
+    const b = [gB[0], gB[1] - 58], g = A.lathe(X, b, [[0, 10], [10, 26], [32, 41], [58, 47], [82, 48]], { ...GL, top: 'open', inside: '#2a0a0a', rimLit: '#c8f0c0' }), sy = b[1] - 46, w = g.rAt(46); X.raw(`<g clip-path="${g.clip}"><rect x="${b[0] - 60}" y="${sy}" width="120" height="${b[1] - sy + 2}" fill="#7a121a" opacity="0.86"/><path d="M${b[0] - 32},${sy + 10}q-6,16 6,30" stroke="#f0a0a0" stroke-width="4" fill="none" opacity="0.6"/></g><ellipse cx="${b[0]}" cy="${sy}" rx="${f(w - 4)}" ry="${f((w - 4) * 0.22)}" fill="#a8222c" stroke="#3a0408" stroke-width="2"/><ellipse cx="${b[0]}" cy="${sy}" rx="15" ry="3.6" fill="none" stroke="#f0a0a0" stroke-width="1.8"/>`); };
+  const sq = [T[0] - 6, T[1] - 74], R = M4.man(C, { torso: 4, head: 12 }, { at: [394, 584], scale: 1.36, hide: ['flask'], fore: [1, 1.3], lit: { dx: 6, dy: 4, rim: lit } }, { f: { to: [gB[0] - 2, gB[1] - 34], grip: -90, held: gob }, n: { to: sq, grip: -84 } }); R.put();
+  // wine at the hoop's mouth, spice floating in it
+  const arc = s => `M${H[0] - rx},${H[1]}A${rx},${ry} 0 0 ${s} ${H[0] + rx},${H[1]}`; C.raw(`<path d="${arc(1)}" stroke="${INK}" stroke-width="14" fill="none"/><path d="${arc(1)}" stroke="#8a5a30" stroke-width="8" fill="none"/><ellipse cx="${H[0]}" cy="${H[1] + 1}" rx="${rx - 5}" ry="${ry - 3}" fill="#5a0c14"/><ellipse cx="${H[0] - 12}" cy="${H[1]}" rx="${rx * 0.55}" ry="${ry * 0.42}" fill="#a02430" opacity="0.8"/>`);
+  for (let i = 0; i < 3; i++) C.raw(`<g transform="translate(${H[0] - 36 + i * 32},${H[1] - 3 + (i % 2) * 4}) rotate(${-20 + i * 26})"><rect x="-23" y="-6" width="46" height="12" rx="5" fill="#8a4a22" stroke="${INK}" stroke-width="2.4"/><path d="M-20,-1H20" stroke="#d08850" stroke-width="2.4"/></g>`);
+  // the sleeve: a cone of linen, twisted and pinched where he wrings it; wine soaked up through it
+  const pin = (sq[1] - H[1]) / Lc, hw = t => Math.max(4, rx * (1 - t * 0.98) * (1 - 0.05 * Math.sin(t * 3.14)) * (1 - 0.3 * Math.exp(-((t - pin) ** 2) / 0.004)) + (t > pin ? 7 * Math.sin((t - pin) / (1 - pin) * 3.14) : 0)), Lq = [], Rq = []; for (let i = 0; i <= 30; i++) { const t = i / 30, y = H[1] + Lc * t; Lq.push([H[0] - hw(t) + (t > 0.95 ? 0 : (r() - 0.5) * 3), y]); Rq.push([H[0] + hw(t) + (t > 0.95 ? 0 : (r() - 0.5) * 3), y]); }
+  const d = smooth([...Lq, ...Rq.slice().reverse()], true, 0.5), id = 'cn' + C.id_(); C.def(`<clipPath id="${id}"><path d="${d}"/></clipPath>`); C.raw(`<path d="${d}" fill="${Z.lin(C, [H[0] - rx, 0], [H[0] + rx, 0], [[0, '#8a7a60'], [0.3, '#e8dcc0'], [0.55, '#f6eedc'], [1, '#7a6a50']])}"/><g clip-path="url(#${id})">`);
+  const st = Array.from({ length: 13 }, (_, i) => [H[0] - rx + 2 * rx * i / 12, H[1] + Lc * 0.4 + Math.sin(i * 1.7) * 12 + r() * 10]); C.raw(`<path d="${smooth([...st, [H[0] + rx, T[1] + 20], [H[0] - rx, T[1] + 20]], true, 0.4)}" fill="${Z.lin(C, [H[0] - 40, 0], [H[0] + 40, 0], [[0, '#3a0408'], [0.4, '#9a1e28'], [0.6, '#b43440'], [1, '#3a0408']])}" opacity="0.93"/>`);
+  let wv = ''; for (let y = H[1]; y < T[1]; y += 7) wv += `M${H[0] - rx},${f(y)}l${2 * rx},4`; C.raw(`<path d="${wv}" stroke="#5a4a30" stroke-width="0.9" opacity="0.28"/>`);
+  for (let i = -3; i <= 3; i++) { const y = H[1] + Lc * pin; Z.line(C, [[H[0] + i * 19, H[1] + 24], [H[0] + i * 13 + 5, H[1] + Lc * 0.36], [H[0] + i * 6 + 6, y - 24], [H[0] + i * 3, y]], 3, i < 0 ? '#5a3a2c' : '#4a1a18', 0.5); Z.line(C, [[H[0] - i * 4, y + 16], [H[0] - i * 5 + 8, y + 36], [H[0] - i * 2 + 2, T[1] - 14]], 2.6, '#3a0408', 0.7); } C.raw(`</g><path d="${d}" fill="none" stroke="${INK}" stroke-width="4.4"/>`);
+  C.raw(`<path d="${arc(0)}" stroke="${INK}" stroke-width="16" fill="none"/><path d="${arc(0)}" stroke="#a06a38" stroke-width="9.6" fill="none"/><path d="M${H[0] - rx + 9},${H[1] + 6}A${rx},${ry} 0 0 0 ${H[0] + rx - 15},${H[1] + 7}" stroke="#eab878" stroke-width="2.6" fill="none"/>`);
+  R.put({ arms: 'n' });
+  // the wine: a thin run from the tip that breaks into drops over the goblet
+  const y0 = T[1] - 4, sy = gB[1] - 104; A3wine(C, T, y0, sy); return C.svg(); };
+const A3wine = (C, T, y0, sy) => { require('../parts_al3').wetMass(C, [A.ribD([[T[0], y0], [T[0] + 1, y0 + 18], [T[0] - 1, y0 + 36]], [6, 3.4, 2.4], 20, 0.1, 3), ...[[0, y0 + 44, 3.6]].flatMap(([x, y, z]) => Z.splashLobes([T[0] + x, y], z, []))], { body: '#a01c28', low: '#7a121a', lite: '#ffc0c0', deep: '#3a0408', tear: 0, r: 3 }); void sy; };

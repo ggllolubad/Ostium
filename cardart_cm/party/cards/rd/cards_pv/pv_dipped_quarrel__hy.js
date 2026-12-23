@@ -6,11 +6,11 @@
 // and hands are the rigs' own (A.limb).
 // Layers: glow -> back of the glass -> dose -> bolt -> bolt under the dose, refracted -> creeping colour -> front of the glass,
 // rim -> her arm and fist round the neck -> his arm and fist.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../parts_pvs'), G4 = S.G, Z = require('../parts_pv3'), X1 = require('../parts_x1'), PR = require('../parts_pvr'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_dipped_quarrel', { land: [600, 430], course: 'toxin' }), r = A.rng11(58);
   const c = [598, 436], R = 148, yL = 416, nk = 47;   // belly centre, radius, liquid line, neck half-width
-  A.halo(C, c, 380, 0.85, '#6cc050');
+  Z.examRoom(C); C.raw('<rect x="-10" y="-10" width="1140" height="640" fill="#10140c" opacity="0.36"/>'); X1.tableTop(C, 476, 660, { seed: 6 }); A.halo(C, c, 330, 0.7, '#6cc050'); C.raw('<ellipse cx="598" cy="584" rx="150" ry="16" fill="#000" opacity="0.7" filter="url(#soft)"/>');
   // ---- the flask: outline neck + sphere
   const sph = (a0, a1, n, q = R) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return [c[0] + Math.cos(a) * q, c[1] + Math.sin(a) * q * 0.96]; }), out = [[c[0] - nk - 12, 226], [c[0] - nk - 8, 238], [c[0] - nk, 246], [c[0] - nk, 288], ...sph(-110, -430, 40).slice(1, -1), [c[0] + nk, 288], [c[0] + nk, 246], [c[0] + nk + 8, 238], [c[0] + nk + 12, 226]], fd = K.smooth(out, true, 0.5);
   C.def(`<clipPath id="fk"><path d="${fd}"/></clipPath><clipPath id="lq"><path d="M0,${yL}H1120V612H0Z"/></clipPath><clipPath id="nlq"><path d="M0,0H1120V${yL}H0Z"/></clipPath><radialGradient id="ds" gradientUnits="userSpaceOnUse" cx="${c[0] - 20}" cy="${c[1] + 40}" r="${R * 1.05}"><stop offset="0" stop-color="#d0f48a"/><stop offset="0.45" stop-color="#6cc04a"/><stop offset="1" stop-color="#1c5226"/></radialGradient>`);
@@ -31,10 +31,8 @@ module.exports = () => {
   C.raw(`<ellipse cx="${c[0]}" cy="228" rx="${nk + 14}" ry="10" fill="none" stroke="#0c1610" stroke-width="9"/><ellipse cx="${c[0]}" cy="228" rx="${nk + 14}" ry="10" fill="none" stroke="#c8ecd8" stroke-width="5"/><path d="M${c[0] - nk - 10},231Q${c[0]},244 ${c[0] + nk + 6},232" stroke="#fff" stroke-width="2" fill="none"/>`);
   // the bolt passes in front of the mouth's far lip, behind its near one: put the shaft back over the far half
   C.raw(`<g clip-path="url(#up)">`); C.def(`<clipPath id="up"><path d="M0,0H1120V228H0Z"/></clipPath>`); bolt(); C.raw('</g>');
-  // ---- her arm, from the right and a little below: the Alchemist rig's own fist closed round the neck under the rim
-  { const M = A.limb(C, 'alchemist', 'f', [c[0] + 4, 268], 194, 2.7, { mirror: true, hide: ['flask'], up: true }); M.draw(); A.log('pv_dipped_quarrel', 'fist ' + M.R.bbox('hand_f').map(Math.round) + ' el ' + M.J('forearm_f').map(Math.round)); }
-  // ---- his arm and fist
-  const G = at(415), H = A.limb(C, 'pursuivant', 'n', G, 26, 2.7, { up: true, hide: ['crossbow'] }); H.draw();
+  // ---- his own two arms, up from below: the left hand shut round the flask's neck, the right let the bolt down into it
+  { const nk0 = [c[0] + 2, 296], g = at(466); G4.man(C, {}, { at: [560, 840], scale: 2.0, only: 'arms', glow: 0.3, lit: { dx: -4, dy: -4, rim: '#cfe8a8' } }, { f: { from: [80, 800], to: g, hand: 'fist', grip: -84, elbow: 1, fore: [1.45, 1.45] }, n: { from: [1040, 800], to: nk0, hand: 'fist', grip: -90, elbow: -1, fore: [1.3, 1.3] }, mid: H => { H.arm('f'); H.card(() => PR.gloveFist(C, g, -84, 1.7, { fa: 150 })); H.arm('n'); H.card(() => PR.gloveFist(C, nk0, -90, 1.8, { fa: 34 })); } }).put(); }
   for (const [x, y, k] of [[540, 338, 4], [664, 330, 3], [622, 300, 2.4]]) C.raw(`<circle cx="${x}" cy="${y}" r="${k}" fill="#c8f49a" opacity="0.5"/>`); A.steamSoft(C, [[c[0] + 36, 222], [c[0] + 66, 176], [c[0] + 48, 118], [c[0] + 92, 50]], 13, { op: 0.2, curls: 2 });
   return C.svg();
 };

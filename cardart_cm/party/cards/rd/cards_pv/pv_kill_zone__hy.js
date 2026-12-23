@@ -31,7 +31,7 @@ module.exports = () => {
     
     S.shot(C, Z([[2, -22]])[0], [0.3, 0.954], { L: 106, out: 78, w: 9, k: 0.7, runs: [[2, 26, 3]], vane: '#efe2bd', head: 'iron', seed: 8 });
     // grass standing in front of it all along
-    G.soft(C, p[0] + 6, p[1] + 20, 128, 9, 0.8, '#0c0a07'); for (let i = 0; i < 30; i++) { const x = p[0] - 150 + r2() * 310, y = p[1] + 12 + r2() * r2() * 54, k = 0.7 + r2() * 0.7; let d = ''; for (let q = -2; q <= 2; q++) d += `M${f(x + q * 2)},${f(y)}q${f(q * 1.6)},-7 ${f(q * 3 + (r2() - 0.5) * 5)},${f((-9 - r2() * 11) * k)}`; C.raw(`<path d="${d}" stroke="${r2() < 0.62 ? '#17130d' : '#7c6a44'}" stroke-width="1.7" fill="none" stroke-linecap="round" opacity="0.75"/>`); } }
+    G.soft(C, p[0] + 6, p[1] + 20, 128, 9, 0.8, '#0c0a07'); for (let i = 0; i < 30; i++) { const x = p[0] - 150 + r2() * 310, y = p[1] + 38 + r2() * r2() * 40, k = 0.6 + r2() * 0.45; let d = ''; for (let q = -2; q <= 2; q++) d += `M${f(x + q * 2)},${f(y)}q${f(q * 1.6)},-7 ${f(q * 3 + (r2() - 0.5) * 5)},${f((-9 - r2() * 11) * k)}`; C.raw(`<path d="${d}" stroke="${r2() < 0.62 ? '#17130d' : '#7c6a44'}" stroke-width="1.7" fill="none" stroke-linecap="round" opacity="0.75"/>`); } }
   spent(GP(-84, 0.6), 84, 1.05, 7.6); spent(GP(130, 0.33), 104, 1.2, 9);
   // ---- the foe: over the line with one foot, thrown up by the bolt
   const m0 = [410, 246], tg0 = [890, 336], ul = Math.hypot(tg0[0] - m0[0], tg0[1] - m0[1]), u = [(tg0[0] - m0[0]) / ul, (tg0[1] - m0[1]) / ul], P1 = a => [m0[0] + u[0] * a, m0[1] + u[1] * a];

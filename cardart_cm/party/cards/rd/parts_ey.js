@@ -469,7 +469,7 @@ const D = (pp, close) => 'M' + pp.map(p => f(p[0]) + ',' + f(p[1])).join('L') + 
 // ---- the rig
 const blank = () => new Kit.Card('x', { back: false });
 // measure a pose without drawing it
-function probe(pose, o) { return rigFig(blank(), CLS, pose, o); }
+function probe(pose, o) { return rigFig(blank(), CLS, pose, Object.assign({ measure: true }, o)); }   // measure: joints only, nothing drawn (23 Dec: a solve drew the whole figure thousands of times)
 // draw the posed figure under the scene light; extra: { only: [...] } redraws just those bones over what came since
 function draw(C, pose, o, extra = {}) { let R; K.lit(C, () => { R = rigFig(C, CLS, pose, Object.assign({ filter: extra.only ? undefined : 'url(#fig)' }, o, extra)); }); return R; }
 // the centre of a fist: the wrist joint (the rig's grip is drawn centred on it)

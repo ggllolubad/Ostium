@@ -4,11 +4,13 @@
 const K = require('../r2kit'), A = require('../parts_al'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), PV = require('../parts_pv'), U = require('../parts_du2'), Z = require('../parts_al6'), W = require('../parts_al7'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_chymical_wedding', { land: [560, 220] }), r = Z.rng(5), gold = '#ffd070', silv = '#cfe4ff';
-  const c = W.naveAt(C); void c; PV.halo(C, [210, 420], 420, 0.6, '#ffb040'); PV.halo(C, [910, 420], 420, 0.55, '#7ab0e8');
+  const c = W.naveAt(C, { hl: 2.38 }); void c; PV.halo(C, [210, 420], 420, 0.6, '#ffb040'); PV.halo(C, [910, 420], 420, 0.55, '#7ab0e8');
   const J = [560, 214], aL = -40, RL = 112, LL = 356, cs = Math.cos(aL * Z.D2), sn = Math.sin(aL * Z.D2), pL = [J[0] - 13 - cs * LL, J[1] - sn * LL], pR = [J[0] + 13 + cs * LL, pL[1]];
-  // him on the loft, both hands on the gold one's neck
-  const N = d => [pL[0] + cs * d, pL[1] + sn * d], R = Z.al(C, { torso: 20, head: 6, thigh_f: -4, shin_f: 6, thigh_n: 12, shin_n: 6 }, { foot: [412, 364], scale: 0.45, lit: { dx: 5, dy: 4, rim: '#ffe4a8' } }, { n: { to: [N(232)[0] - 12, N(232)[1] - 18], hand: 'open', turn: 24 }, f: { to: [N(288)[0] - 8, N(288)[1] - 10], hand: 'open', turn: 20, front: true } });
-  W.clip(C, 'M-10,-10H1130V340H-10Z', () => R.put());
+  // him on the loft, with the long tongs on the gold one's neck, bringing it to the other's mouth
+  const N = d => [pL[0] + cs * d, pL[1] + sn * d], T1 = N(298), T0 = [384, 118], tu = [T1[0] - T0[0], T1[1] - T0[1]], tl = Math.hypot(...tu), at = d => [T0[0] + tu[0] / tl * d, T0[1] + tu[1] / tl * d], tg = Math.atan2(tu[1], tu[0]) / Z.D2;
+  const off = (d, o) => [at(d)[0] - tu[1] / tl * o, at(d)[1] + tu[0] / tl * o];
+  const R = Z.al(C, { torso: 12, head: 8, thigh_f: -16, shin_f: 8, thigh_n: 12, shin_n: 6 }, { foot: [344, 285], scale: 0.42, lit: { dx: 5, dy: 4, rim: '#ffe4a8' } }, { n: { to: off(8, 17), grip: tg + 180 }, f: { to: off(40, -15), grip: tg + 180, front: true } }); const tong = () => A3.bigTongs(C, at(20), T1, { w: 8, open: 20, coal: false });
+  R.put(); tong(); R.put({ arms: true });
   W.cradle(C, [pL[0] - 4, pL[1] + 104], 88, 604); W.cradle(C, [pR[0] + 4, pR[1] + 104], 88, 604);
   // gold: the sun, and its light up the neck
   const sun = [pL[0] + 6, pL[1] - 4], moon = [pR[0] - 2, pR[1] - 6];
@@ -17,7 +19,7 @@ module.exports = () => {
   // silver: the moon in the water
   const VR = W.greatFlask(C, pR, 180 - aL, RL, LL, { tint: '#d0e8ff', edge: '#0c2440', glow: '#c8e4ff', side: -1, fn: P => { C.raw(`<path d="M-10,-10H1130V640H-10Z" fill="${Z.rad(C, moon, 250, [[0, '#b8dcf8'], [0.35, '#5a98c8'], [0.7, '#28588c'], [1, '#10305a']])}"/>`); for (let i = 0; i < 16; i++) { const q = P(-90 + r() * 420, (r() - 0.5) * 150); C.raw(`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="${f(2 + r() * 5)}" fill="none" stroke="#e8f8ff" stroke-width="2" opacity="0.8"/>`); } for (const o of [-0.5, 0.1, 0.55]) Z.line(C, [P(60, o * 60), P(180, o * 26), P(LL, o * 22)], 4, '#d8f0ff', 0.6); } });
   PV.halo(C, moon, 100, 0.8, '#f0f8ff'); { const q = [], s = [moon[0] + 14, moon[1]], M = 50, e = 115 * Z.D2, ex = Math.cos(e) * M, ey = Math.sin(e) * M, cx = -30, ri = Math.hypot(ex - cx, ey), b = Math.atan2(ey, ex - cx); for (let i = 0; i <= 18; i++) { const a = -e + 2 * e * i / 18; q.push([s[0] + Math.cos(a) * M, s[1] + Math.sin(a) * M]); } for (let i = 1; i < 18; i++) { const a = b - 2 * b * i / 18; q.push([s[0] + cx + Math.cos(a) * ri, s[1] + Math.sin(a) * ri]); } C.raw(`<path d="${Z.PL(q)}" fill="${Z.lin(C, [s[0] - 30, 0], [s[0] + 50, 0], [[0, '#9ab4cc'], [0.6, '#ffffff'], [1, '#d0e0f0']])}" stroke="#1c3450" stroke-width="5" stroke-linejoin="round"/>`); }
-  void VL; void VR; R.put({ arms: true });
+  void VL; void VR; W.clip(C, 'M440,150H640V330H440Z', tong);
   // steam off the join: up and out under the vault
   const St = { body: '#d8dcd8', shade: '#8a8c94', lite: '#ffffff', tear: 30, thin: 0.46, deep: 14, fx: 0.011, fy: 0.018 }; A3.gasMass(C, [A.ribD([[560, 210], [566, 150], [590, 96], [640, 56], [720, 40]], [20, 40, 52, 44, 10], 40, 0.3, 4), A.ribD([[564, 200], [568, 140], [576, 80], [600, 20]], [14, 26, 32, 10], 40, 0.3, 6), A.ribD([[640, 84], [720, 90], [800, 70]], [22, 26, 6], 40, 0.3, 8)], { ...St, seed: 7, op: 0.9 });
   // fire falls to the left, water to the right; both reach the one between
@@ -26,8 +28,8 @@ module.exports = () => {
   const wt = { body: '#8ec4e0', low: '#5a9cc4', lite: '#ffffff', deep: '#123a5c', clear: 0.9 }, fallW = (q, w, sd) => A.ribD(q, w, 50, 0.24, sd); A3.wetMass(C, [fallW([[572, 224], [606, 250], [646, 288], [676, 340], [688, 392]], [7, 13, 20, 27, 30], 3), fallW([[568, 232], [574, 290], [578, 380]], [4, 7, 2], 5)], { ...wt, tear: 7, seed: 6 }); for (const [q, w] of [[[[580, 234], [612, 262], [648, 304], [672, 356]], 3], [[[590, 236], [630, 266], [668, 316], [692, 372]], 4], [[[572, 250], [576, 300], [578, 360]], 3]]) Z.line(C, q, w, '#ffffff', 0.75);
   // the foes: three, looking up under it
   const FO = { L: [560, 240], lit: '#ffe0a8', glow: 0.3 };
-  const M1 = Z.foe(C, [560, 598], 236, { ...FO, k: 0.37, face: 1, bend: [0, 0, 0, 2, 0], head: -10, eyes: 'wide', seed: 5, back: { s: -0.7, el: [518, 476], wr: [516, 430], a: -98, kind: 'axe', L: 66, side: 1, W: 38 }, armN: [[592, 486], [604, 442], { hand: 'open', a: 0 }] });
-  const M0 = Z.foe(C, [418, 604], 246, { ...FO, k: 0.385, face: 1, bend: [-6, -4, 0, 4, 6], head: -10, eyes: 'wide', seed: 8, back: { s: -0.7, el: [372, 470], wr: [374, 410], a: -96, kind: 'axe', L: 70, side: 1, W: 40 }, armN: [[448, 480], [458, 436], { hand: 'open', a: 0 }] });
+  const M1 = Z.foe(C, [560, 598], 236, { ...FO, k: 0.37, face: 1, bend: [0, 0, 0, 2, 0], head: -10, eyes: 'wide', seed: 5, armF: [[516, 482], [506, 430], { hand: 'open', a: 0 }], armN: [[592, 486], [604, 442], { hand: 'open', a: 0 }] });
+  const M0 = Z.foe(C, [418, 604], 246, { ...FO, k: 0.385, face: 1, bend: [-6, -4, 0, 4, 6], head: -10, eyes: 'wide', seed: 8, armF: [[374, 474], [368, 420], { hand: 'open', a: 0 }], armN: [[448, 480], [458, 436], { hand: 'open', a: 0 }] });
   const M2 = Z.foe(C, [702, 604], 246, { ...FO, lit: '#cfe0ff', k: 0.385, face: -1, bend: [6, 4, 0, -4, -6], head: -10, eyes: 'wide', seed: 11, back: { s: -0.7, el: [748, 474], wr: [748, 412], a: -84, kind: 'axe', L: 70, side: -1, W: 40 }, armN: [[676, 482], [666, 436], { hand: 'open', a: 0 }] });
   // where it lands: fire over the crown and back of the one, water off hood and shoulders of the other
   const on = (M, l) => l.map(([x, y, a, L, w, b], i) => A2.tongue(M.H(x, y), a, L, w, b, i + 3)); A2.tornFire(C, [A.ribD([M0.H(26, -150), M0.H(-20, -178), M0.H(-66, -140), M0.H(-76, -70)], [4, 9, 10, 4], 30, 0.3, 3), ...on(M0, [[10, -160, -80, 40, 9, 16], [-24, -176, -96, 52, 10, -16], [-56, -156, -110, 42, 9, 14], [-74, -110, -130, 36, 8, -14]]), A.ribD([M0.at(25, -0.9), M0.at(21, -1.0)], [6, 4], 20, 0.3, 4), A2.tongue(M0.at(24, -0.95), -120, 40, 8, 14, 4)], [], { seed: 7, warp: 14, r: [3, 7, 12] });

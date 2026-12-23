@@ -9,7 +9,7 @@ module.exports = () => { const C = hy.card('ve_banked_coals', { land: [560, 360]
   const F = V.foe(C, [1000, 592], 508, -1, { bend: [22, 14, 2, -14, -22], L: [560, 380], lit, eyes: 'wide', seed: 4, head: 8, far: null });
   const mo = V.charStack(C, [566, 552], 262, 452);
   // its sword, straight, driven into the turf at chest height: only the steel right at the turf glows; the other hand up against the heat
-  { const g = [896, 262], a = 189, l = 184, t = a * Math.PI / 180, tip = [g[0] + Math.cos(t) * l, g[1] + Math.sin(t) * l]; PV.halo(C, tip, 74, 0.9, '#ff8a30'); V.turfSlit(C, tip, a, 'hole'); V.thrustSword(C, g, a, l + 13, 19); V.turfSlit(C, tip, a, 'lip');
+  { const g = [896, 262], a = 189, l = 184, t = a * Math.PI / 180, tip = [g[0] + Math.cos(t) * l, g[1] + Math.sin(t) * l]; PV.halo(C, tip, 74, 0.9, '#ff8a30'); V.breach(C, [tip[0] + 6, tip[1] + 2], 33, 35); V.hotSword(C, g, a, l + 6, 19); for (const [x, y, z, t, k] of [[-6, 50, 12, 10, 3], [22, 58, 8, 40, 4], [2, 76, 9, -20, 5], [27, 84, 5, 30, 6], [12, 100, 6, 60, 7], [30, 112, 3.6, 0, 8]]) V.crumb(C, tip[0] + x, tip[1] + y, z, { a: t, seed: k, col: k % 2 ? '#5a4226' : '#56522c' });
     V.foeArm(C, F, F.sh(1), [1000, 312], [928, 272], null, 0.74); const h = V.hilt(C, g, a, 1.05); F.grip([h[0] + 2, h[1]], a); }
   V.foeArm(C, F, F.sh(-1), [936, 226], [874, 172], { open: -122, flip: true }, 0.74);
   V.shade(C, 800, 352, 12, 26, 0.7); V.shade(C, 878, 582, 60, 9, 0.6); V.rake(C, [872, 560], [786, 318]);

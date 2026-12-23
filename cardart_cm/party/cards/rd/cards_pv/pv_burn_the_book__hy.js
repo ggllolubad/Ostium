@@ -6,14 +6,14 @@
 // 3D: end-on. x across the boards, y up, depth d (0 = the foot edge near us, 1 = the head): PT(x, y, d). A leaf is a curve
 // from the gutter swept through the depth; it shows its upper or its under side by which way its outline runs.
 // Layers: glow -> boards -> page blocks -> leaves back to front (left, right, middle) with their fire -> ink -> sparks.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../parts_pvs'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_burn_the_book', { land: [540, 170] }), r = A.rng11(44);
   const Dp = (q, c = true) => 'M' + q.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (c ? 'Z' : ''), rt = -8 * Math.PI / 180, PT = (x, y, d) => { const X = x * (1 - 0.16 * d) + 46 * d, Y = y * (1 - 0.12 * d) + 104 * d; return [556 + X * Math.cos(rt) + Y * Math.sin(rt), 508 + X * Math.sin(rt) - Y * Math.cos(rt)]; };
   const GR = ['#b86420', '#e2902e', '#ffcf74', '#fff0c4'];
   // the fire: orange and yellow, and only in its outermost licks, some of them, the yellow going over to green as it dies
-  const burn = (list, o = {}) => { A.tipFlames(C, list.filter((_, i) => i % 5 < 2).map(q => Object.assign({}, q, { L: q.L * 1.3 + 22, w: q.w * 0.95, a: q.a + (r() - 0.5) * 22, ph: q.ph + 1 }))); A.flames(C, list, Object.assign({ cols: GR }, o)); A.tipFlames(C, list.filter((_, i) => i % 6 === 3).map(q => Object.assign({}, q, { b: [q.b[0], q.b[1] - q.L * 0.35], L: q.L * 0.85 + 16, w: q.w * 0.6, ph: q.ph + 2 })), { op: 0.75 }); };
-  A.halo(C, [560, 250], 460, 0.8); A.halo(C, [560, 200], 300, 0.4, '#5cb06a');
+  const burn = list => { const xs = list.map(q => q.b[0]), ys = list.map(q => q.b[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y1 = Math.max(...ys), L = Math.max(...list.map(q => q.L)); S.onFire(C, [(x0 + x1) / 2, (Math.min(...ys) + y1) / 2 + 8], Math.max(46, x1 - x0 + 16), Math.min(150, L * 1.05), { n: Math.max(2, Math.round((x1 - x0) / 34)), seed: Math.round(x0), char: false, lean: 0.06 }); }; void GR;
+  A.stoneRoom(C, { floorY: null, L: [560, 180], R: 820, warm: '#8a5c38', cold: '#120d0c', bw: 118, bh: 56, seed: 8 }); A.halo(C, [560, 250], 460, 0.7, '#ff9a40'); S.slab(C, 60, 1060, 574, 60, { d: 168, inset: 70, col: '#6a5a4c' });
   C.raw('<ellipse cx="566" cy="592" rx="330" ry="16" fill="#000" opacity="0.5" filter="url(#soft2)"/>');
   // ---- the boards: thick, leather over wood, edges scuffed, iron corners; the spine between them with its end-band
   for (const s of [-1, 1]) { const E = [[s * 24, -14], [s * 396, 74]], th = 20, a = PT(...E[0], 0), b = PT(...E[1], 0), a1 = PT(...E[0], 1), b1 = PT(...E[1], 1), id = 'bo' + C.id_(); C.def(`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4630"/><stop offset="1" stop-color="#24110b"/></linearGradient>`);
@@ -52,7 +52,7 @@ module.exports = () => {
   // paper, each above the bare patch it left; black, and only the highest few burning away at one edge, green and gold
   const bits = [[[0, 14], [-3, 2], [5, -12], [16, -8], [11, 4]], [[-14, -5], [0, -9], [17, -4]], [[-6, 16], [4, 4], [3, -12], [13, -19]], [[-12, 6], [-3, 13], [9, 8], [15, -5]], [[-5, -14], [-12, -3], [-3, 7], [8, 3]], [[3, -17], [0, 0], [5, 15]], [[-16, 3], [-5, -4], [4, 3], [15, -3]]], HI = [64, 26, 40, 100, 24, 74, 34, 106, 58, 30, 98];
   LEFT.forEach(([s, t, d], i) => { const o = PT(...arch(s, t), d), h = HI[i], p = [o[0] + s * (6 + h * 0.16) + Math.sin(i * 2.3) * 10, o[1] - h], k = [1.5, 0.9, 1.15, 1.9, 0.8, 1, 1.25, 1.7, 1.05, 0.85, 1.4][i], ro = Math.sin(i * 1.9) * (0.25 + h / 170), sq = 0.5 + 0.5 * Math.min(1, h / 70), top = h > 90; A.halo(C, p, top ? 46 : 40, top ? 0.7 : 0.45, '#ffc870');
-    for (const [m, dx, dy] of [[i % 7, 0, 0], ...(i % 3 ? [] : [[(i + 3) % 7, 15, -6]]), ...(i % 4 === 1 ? [[(i + 5) % 7, -13, 8]] : [])]) { const q = bits[m].map(([x, y]) => { const X = (x + dx) * k, Y = (y + dy) * k * sq; return [p[0] + X * Math.cos(ro) - Y * Math.sin(ro), p[1] + X * Math.sin(ro) + Y * Math.cos(ro)]; }); if (top) A.quill(C, q.map(e => [e[0] + 1.2, e[1] - 1.8]), 6.6 * k, '#e8b850', '#58c078', { at: 0.3 }); A.quill(C, q, 5.4 * k, '#0c0604'); }
+    for (const [m, dx, dy] of [[i % 7, 0, 0], ...(i % 3 ? [] : [[(i + 3) % 7, 15, -6]]), ...(i % 4 === 1 ? [[(i + 5) % 7, -13, 8]] : [])]) { const q = bits[m].map(([x, y]) => { const X = (x + dx) * k, Y = (y + dy) * k * sq; return [p[0] + X * Math.cos(ro) - Y * Math.sin(ro), p[1] + X * Math.sin(ro) + Y * Math.cos(ro)]; }); if (top) A.quill(C, q.map(e => [e[0] + 1.2, e[1] - 1.8]), 6.6 * k, '#e8b850', '#f08a30', { at: 0.3 }); A.quill(C, q, 5.4 * k, '#0c0604'); }
     if (top) for (let j = 0; j < 3; j++) A.fleck(C, [p[0] + (r() - 0.5) * 26, p[1] - 8 - r() * 20], 1.1 + r(), [0.1, -1], 3); C.raw(`<circle cx="${f(p[0] - 14 * k)}" cy="${f(p[1] + 12 * k)}" r="${f(1.4 * k)}" fill="#0c0604"/>`); });
   for (let i = 0; i < 26; i++) A.fleck(C, [260 + r() * 620, 30 + r() * 330], 1.1 + r() * r() * 2.8, [(r() - 0.5) * 0.7, -1], 3);
   return C.svg();

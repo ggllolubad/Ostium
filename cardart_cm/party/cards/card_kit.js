@@ -428,18 +428,20 @@ const D = {
 // Builds a hero (or foe) from its world module and poses it the way card_figure.js does: each draw-order run rotated
 // about its bone chain's rest pivots, parent outermost. Returns the SVG pieces and a function that maps a point drawn
 // on a bone to where it lands after the pose (for placing FX on a hand or a blade tip).
+const MEASURED = {};
 function hero(mod, key, pose = {}, list = 'heroes', o = {}) {
   const Dm = require(path.join(PARTY, mod));
   const h = Dm[list].find(q => q.key === key);
   if (!h) throw new Error('no figure ' + key + ' in ' + mod);
-  const f = pose.drained ? h.build({ drained: true }) : h.build(), FW = h.w || 600, J = f.joints;   // pose { drained: true }: the Hexweaver's second state
+  const mk = mod + key + list + (pose.drained ? 'd' : ''), f = (o.measure && MEASURED[mk]) || (pose.drained ? h.build({ drained: true }) : h.build()), FW = h.w || 600, J = f.joints;   // pose { drained: true }: the Hexweaver's second state
   // a pose may carry per-figure corrections, { vary: { <figure key>: { bone: deg } } }, for path variants whose rest arms differ
   if (pose.vary && pose.vary[key]) pose = Object.assign({}, pose, pose.vary[key]);
   // the Hexweaver's plait hangs plumb whatever her body and head do
   if (J.plait && pose.plait === undefined) pose = Object.assign({}, pose, { plait: -((pose.pelvis || 0) + (pose.torso || 0) + (pose.head || 0) + (pose.lean || 0)) });
   const chain = b => { const c = []; while (b && J[b]) { c.push(b); b = J[b].parent; } return c.reverse(); };
   let body = '';
-  const RS = f.runs(), farCap = key === 'duelist' && Math.abs(pose.upperarm_f || 0) > 22 ? RS.findIndex((r, i) => r.bone === 'torso' && i && RS[i - 1].bone === 'forearm_f') : -1;   // the Duelist's far shoulder is a piece of the doublet drawn over the root of his RAISED arm: with the arm anywhere else it stands up as a stub
+  if (o.measure) MEASURED[mk] = f;   // o.measure: only the joints are wanted; the build is kept and nothing is put together
+  const RS = o.measure ? [] : f.runs(), farCap = key === 'duelist' && Math.abs(pose.upperarm_f || 0) > 22 ? RS.findIndex((r, i) => r.bone === 'torso' && i && RS[i - 1].bone === 'forearm_f') : -1;   // the Duelist's far shoulder is a piece of the doublet drawn over the root of his RAISED arm: with the arm anywhere else it stands up as a stub
   for (const run of RS) {
     if (run === RS[farCap]) continue;
     if ((o.hide || []).includes(run.bone)) continue;
@@ -458,7 +460,7 @@ function hero(mod, key, pose = {}, list = 'heroes', o = {}) {
     return q;
   };
   const joint = name => at(J[name].parent || name, J[name].pivot);
-  return { f, defs: f.sharedDefs() + f.defs.join('\n'), body: `<g transform="${wrap}">${body}</g>`, at, joint, J, pose, W: FW, H: h.h || 820, flip: !!h.flip };
+  return { f, defs: o.measure ? '' : f.sharedDefs() + f.defs.join('\n'), body: `<g transform="${wrap}">${body}</g>`, at, joint, J, pose, W: FW, H: h.h || 820, flip: !!h.flip };
 }
 // place figure-space content so that figure point `anchor` lands on card point `to`, at scale s (mirror with sx -1)
 function place(body, anchor, to, s, o = {}) {

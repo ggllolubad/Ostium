@@ -18,11 +18,16 @@
 // Layers: floor shadow -> furnace (slab, bricks, door, fire) -> the beak (its root goes under the head) -> the
 // cucurbit -> its seam and rivets -> the head -> its collar rivets, the beak's flange, the finial -> the block ->
 // the bark -> the flask -> the drops.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), CK = require('../../card_kit'), { hy, f, poly, smooth, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), CK = require('../../card_kit'), PV = require('../parts_pv'), AR = require('../parts_alr'), Z = require('../parts_al6'), { hy, f, poly, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_alembic', { land: [600, 300] });
   P.inkDefs(C);
   const floorY = 598, dbg = process.env.AL_DBG || '/dev/null', r = C.r;
+  // the place (AR, 2026-12-23): a still-house cellar at dusk: rough stone, one deep lancet with the last green daylight in it, shelves of jars, bundles of bark hung to dry, casks in the corner
+  { const c = AR.chamber(C, { v: [600, 250], H: 1.3, zb: 3.9, hw: 3.4, h: 2.9, wall: 'stone', col: '#6c6a5c', floor: 'flags', fcol: '#5a5446', ccol: '#4a3626', L: [-0.9, 1.0, 2.6], R: 5.6, warm: '#ffb468', cold: '#0a0c0b', amb: 0.2, wins: [{ x: 0.75, y: 1.15, w: 0.62, h: 1.35, kind: 'lancet', sky: ['#7c9a90', '#d8dca8'], bars: [2, 5], glow: 210 }], seed: 11, spill: 0.08 });
+    AR.jars(C, c, 1.62, 2.75, 1.9, 3.75, { seed: 9 }); AR.jars(C, c, 1.62, 2.75, 1.25, 3.75, { seed: 14 }); AR.jars(C, c, -3.0, -1.9, 1.75, 3.75, { seed: 21 });
+    for (const [x, k, s] of [[-0.55, 0.8, 5], [-0.2, 0.66, 8], [1.35, 0.7, 11]]) { const p = c.P(x, 2.66, 3.3); A.herbHang(C, p, k, { seed: s, col: '#5c5038', lite: '#a89468' }); }
+    PV.halo(C, [470, 540], 330, 0.55, '#ff9a40'); }
   // the furnace: a squat block of brick, its top face lit, a fire door in its front
   const fx0 = 300, fx1 = 660, fyFar = 420, fyNear = 454;
   P.ground(C, (fx0 + fx1) / 2, 360, floorY + 4, 0.5);

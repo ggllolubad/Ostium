@@ -10,7 +10,8 @@
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_blessed_font', { land: [560, 150] }), r = A.rng11(14);
-  const T = 8 * Math.PI / 180, ph = 22 * Math.PI / 180, O = [548, 196], cT = Math.cos(T), sT = Math.sin(T), cP = Math.cos(ph), sP = Math.sin(ph), a0 = 11 * Math.PI / 180;
+  A.crypt(C, { L: [560, 190], R: 640, lit: '#8fb0b8', stone: '#343c42', fy: 470, far: [60, 330, 790, 1060] }); C.raw('<ellipse cx="556" cy="556" rx="260" ry="24" fill="#000" opacity="0.75" filter="url(#soft)"/><ellipse cx="540" cy="560" rx="420" ry="44" fill="#5aa8d8" opacity="0.16" filter="url(#soft2)"/>');
+  const T = 1.6 * Math.PI / 180, ph = 22 * Math.PI / 180, O = [548, 196], cT = Math.cos(T), sT = Math.sin(T), cP = Math.cos(ph), sP = Math.sin(ph), a0 = 11 * Math.PI / 180;
   const W3 = (rr, a, h) => { const x = rr * Math.cos(a), z = rr * Math.sin(a); return [x * cT + h * sT, h * cT - x * sT, z]; }, S2 = p => [O[0] + p[0], O[1] - p[1] * cP + p[2] * sP], V = (rr, i, h) => S2(W3(rr, a0 + i * Math.PI / 4, h));
   const Dp = (q, c = true) => 'M' + q.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (c ? 'Z' : '');
   const mix = (a, b, t) => '#' + [1, 3, 5].map(k => Math.round(parseInt(a.slice(k, k + 2), 16) * (1 - t) + parseInt(b.slice(k, k + 2), 16) * t).toString(16).padStart(2, '0')).join('');
@@ -26,7 +27,6 @@ module.exports = () => {
   A.halo(C, [O[0], O[1]], 520, 0.5, '#5aa8e0');
   // ---- foot and stem first (the bowl overhangs them)
   // the broken underside: the foot was torn off its bed; a ragged edge, crumbs of mortar still dropping from it
-  { const q = []; for (let i = 0; i <= 40; i++) { const i0 = i / 40 * 4.4 - 0.2, k = Math.floor(i0), t = i0 - k, a = V(150, k, -372), b = V(150, k + 1, -372); q.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + 5 + r() * 15]); } const top = [0, 1, 2, 3, 4].map(i => V(150, i, -364)); C.cel(Dp(q.concat(top.reverse())), '#3a3c42', { w: 2.4, tone: 0.3, hatch: 0.2, rough: false }); }
   ring(118, -330, 135, -331); ring(134, -331, 150, -340); ring(150, -340, 150, -374); ring(118, -312, 118, -330); ring(98, -294, 118, -312); ring(74, -272, 98, -294); ring(66, -258, 74, -272);
   ring(64, -164, 66, -258);
   // the stem's shallow blind niches, one per face
@@ -81,7 +81,8 @@ module.exports = () => {
     C.raw(`<path d="${d}" fill="none" stroke="#5cb8f0" stroke-width="9" opacity="0.5" filter="url(#soft)" style="mix-blend-mode:screen"/><ellipse cx="${f(x0 - 2)}" cy="${f(y0 + 26)}" rx="26" ry="46" fill="#7cd4ff" opacity="0.6" filter="url(#soft)" style="mix-blend-mode:screen"/>`);
     for (const [dx, a, b, w] of [[-16, -6, 84, 2.6], [-6, 4, 120, 1.6], [6, -4, 60, 2.2], [15, 10, 128, 1.8], [24, 4, 70, 2.4]]) C.raw(`<path d="M${f(x0 + dx - 12)},${f(y0 + a - 14)}Q${f(x0 + dx)},${f(y0 + a)} ${f(x0 + dx * 0.9)},${f(y0 + b)}" stroke="#dcf6ff" stroke-width="${w}" fill="none" opacity="0.8" stroke-linecap="round"/>`);
     for (const [dx, a, b, w] of [[-9, 134, 208, 7], [3, 138, 252, 5.5], [13, 144, 190, 6]]) { const q = [], e = []; for (let i = 0; i <= 10; i++) { const t = i / 10, x = x0 + dx + Math.sin(t * 7 + dx) * 2.2, y = y0 + a + (b - a) * t, ww = w * (1 - 0.75 * t) * (0.8 + 0.35 * Math.sin(t * 11)) / 2 + 0.6; q.push([x - ww, y]); e.unshift([x + ww, y]); } C.raw(`<path d="${K.smooth(q.concat(e), true, 0.7)}" fill="#8cd0f6" opacity="0.9"/><path d="M${f(q[1][0] + 2)},${f(q[1][1])}L${f(q[8][0] + 1)},${f(q[8][1])}" stroke="#e4f8ff" stroke-width="1.2" opacity="0.8"/>`); }
-    for (const [dx, y, rr] of [[-9, 224, 6], [-11, 246, 4], [12, 208, 6.5], [15, 232, 4], [3, 270, 7], [1, 294, 4.4], [-10, 282, 5], [13, 268, 5.4], [5, 322, 6], [-8, 330, 3.6], [14, 306, 4], [0, 352, 4.8], [10, 366, 5.4], [-7, 378, 4.6], [4, 398, 3.8]]) A.waterDrop(C, [x0 + dx, y0 + y], rr, [0, 1], { op: 0.9 }); }
-  for (const [x, y, s] of [[470, 578, 5], [520, 596, 3.4], [600, 588, 4.4], [560, 602, 2.4], [646, 576, 2.6]]) C.raw(`<path d="M${x - s},${y}l${s * 0.6},${-s * 0.8}l${s},${s * 0.2}l${s * 0.4},${s}l${-s},${s * 0.5}Z" fill="#8a8e96" stroke="${INK}" stroke-width="1.2"/>`);
+    for (const [dx, y, rr] of [[-9, 224, 6], [-11, 246, 4], [12, 208, 6.5], [15, 232, 4], [3, 270, 7], [1, 294, 4.4], [-10, 282, 5], [13, 268, 5.4], [5, 322, 6], [-8, 330, 3.6], [14, 306, 4], [0, 352, 4.8], [10, 366, 5.4], [-7, 378, 4.6], [4, 398, 3.8]]) if (y0 + y < 548) A.waterDrop(C, [x0 + dx, y0 + y], rr, [0, 1], { op: 0.9 }); }
+  // the water it has shed lies round its foot, on the lip's side
+  { const p = [860, 560]; C.raw(`<ellipse cx="${p[0] - 20}" cy="${p[1]}" rx="150" ry="17" fill="#2c5a74" opacity="0.85"/><path d="M${p[0] - 140},${p[1] + 3}Q${p[0] - 40},${p[1] + 15} ${p[0] + 100},${p[1] + 4}" stroke="#cfeeff" stroke-width="2.6" fill="none" opacity="0.7" stroke-linecap="round"/><ellipse cx="${p[0] - 46}" cy="${p[1] - 2}" rx="34" ry="5" fill="none" stroke="#dff6ff" stroke-width="2" opacity="0.8"/>`); }
   return C.svg();
 };

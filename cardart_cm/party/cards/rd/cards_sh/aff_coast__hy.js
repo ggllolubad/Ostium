@@ -1,0 +1,15 @@
+'use strict';
+// False Light (SC, 2026-12-23). The end of a cliff path by night. The Pursuivant has seen a house with a warm window ahead and walks toward it, one hand out -> there is no house: it is a storm lantern on a wrecker's pole, wedged in the cliff and hung out over the drop -> his next step is air, stones already fall from under his boot; behind him, on the hill, the company's own small light goes the other way.
+// Wide. Anchor: the lantern. Layers: sky, sea, hill, company -> cliff -> the seen house -> pole, lantern -> his shadow, him -> falling stones.
+const K = require('../r2kit'), P4 = require('../parts_pv4'), BM = require('../parts_bm'), M2 = require('../parts_el2'), U = require('../parts_du2'), W = require('../parts_bw'), X = require('../parts_sh3'), { H, G, G1, PV } = X, { hy } = K;
+module.exports = () => { const C = hy.card('aff_coast', { land: [880, 320] }), lp = [884, 330], e = [640, 474], c = X.cliffEnd(C, { e, lp });
+  // the company, going the other way with its own light
+  { const g = [92, 368]; PV.halo(C, g, 120, 0.7, '#ffc070'); G.shade(C, 160, 412, 60, 6, 0.6); X.halo(C, 0, () => X.dimmed(C, 0.8, () => { W.him(C, { torso: 6, head: 0 }, { at: [206, 412 - 52], scale: 0.165, mirror: true, feet: { n: [214, 405], f: [196, 405] }, lit: { dx: 2, dy: 1, rim: '#ffc890' } }, { n: { to: [196, 366], grip: 0 } }).draw(); M2.mage(C, { torso: 6, head: 0 }, { at: [146, 407 - 50], scale: 0.168, mirror: true, lit: { dx: 2, dy: 1, rim: '#ffc890' } }, { n: { to: [120, 352], grip: -90 }, f: { to: [124, 366], grip: 0 } }).draw(); })); H.lampOn(C, [112, 352], 24, 0, { glow: 0.5 }); }
+  X.falseWindow(C, [lp[0], lp[1] - 6], 1);
+  // the pole, wedged in the rock under the edge
+  { const a = [e[0] - 6, 560], b = [lp[0] + 4, 238]; X.A.tube(C, [a, X.lerp(a, b, 0.5), b], 21, 13, { col: '#6a4c30', dark: '#120a06', lite: '#ffc070', w: 4 }); H.slateRock(C, [[e[0] - 96, 640], [e[0] - 84, 584], [e[0] - 40, 566], [e[0] - 22, 544], [e[0] + 6, 540], [e[0] + 26, 562], [e[0] + 18, 590], [e[0] + 34, 640]], { L: [lp[0] - 60, lp[1] + 100], R: 640, seed: 12, g: 48, col: '#6c747a' }); const t = X.lerp(a, b, 0.96); for (const o of [-7, 0, 7]) G.line(C, [[t[0] - 10 + o, t[1] - 6 + o * 0.4], [t[0] + 8 + o, t[1] + 12 + o * 0.4]], 4, '#1a120a'); H.lampOn(C, [b[0] - 2, b[1] + 4], 104, 4, { glow: 0.55 }); }
+  const s = 0.66, at = [518, 470 - 300 * s], F = U.fit(C, 'pursuivant', { torso: 6, head: -4 }, { at, scale: s }, { feet: { n: [462, 447], f: [616, 451] } }), lit = { dx: -5, dy: 3, rim: '#ffbc60' };
+  G.shade(C, 458, 470, 60, 7, 0.7); G.shade(C, 596, 472, 40, 5, 0.6); C.raw(`<path d="M440,474L590,470L300,490L60,484L250,472Z" fill="#050403" opacity="0.6" ${X.blur(C, 5)}/>`);
+  P4.man(C, F.pose, { at, scale: s, lit, glow: 0.2 }, { n: { to: [658, 212], hand: 'open' }, f: { to: [584, 292], hand: 'open' } }).put();
+  X.fallingStones(C, [[668, 500, 8, 20], [690, 540, 13, -30], [676, 580, 7, 60], [712, 596, 9, 10], [655, 487, 5, 40], [722, 520, 5, 0], [700, 505, 4, 80]]);
+  return C.svg(); };

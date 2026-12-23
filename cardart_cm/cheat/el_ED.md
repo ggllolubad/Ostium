@@ -1,0 +1,11 @@
+# Elementalist, builder ED (2026-12-23): parts_el10.js (hands on everything of parts_el8)
+- `foe10(C, c, [x, z], o)` = foe8's call with foe7's proportions (hood no bigger than HIS head: hd 0.66, close shots 0.58). All arm points keep foe8's units (shoulder -240) and are lifted by 45. `back` arms close a real fist9 over the haft. F.solid(fn), F.front(sh, el, wr), F.eyes() last. A raised armed arm needs its elbow 140 to 165 out and the wrist 345 up, or the hood hides the fist.
+- `fire10(C, a, b, { lick, n, both })` = fire poured between two edge lines: soft body, bright streaks, living flames on it. No hard orange skirt (torn paper), no flame9 bundles for a wide stream (goldfish, leaves).
+- `fall10` = a broad fall of water or slime, whole from top to foot. flux over w 70 tears into legs and one hole (animal, navel): use fall10. `stream10` = one stream of any course up to w 60.
+- `strike10` = where a fall lands (flat pool, bed of flames, blocks, forks, low smoke), `pool10` = a flat pool with lobes (pour9's pools on open ground look like sausages).
+- `hit10` / `take10` = E6's, but shadow = pit9 and lightning without the pink burn marks. `iced10` = ice on hood and shoulders, uneven (an even fan on a hood = a crown).
+- `ink10` = a bolt of black ink turning into the course; `pen10` = a dart that has gone in (nothing drawn past the hole; `fore` foreshortens); `coat10` = a brushed band for all six. Slime stripes across a band = a comb: few and short.
+- `armLine` = thin rims on an upper arm lying over its own black robe.
+- A.ribD widths are HALF widths. Small fire on a foe under 40 px: M.lick, not hit (its embers have a fixed size and cover the hood).
+- Two sleeves of his below each other = three sleeves: put the far elbow out of the frame or 100 px away.
+- Slow screenshots when the machine is full: node -r a preload that sets page.setDefaultTimeout(280000).

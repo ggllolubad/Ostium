@@ -1,54 +1,34 @@
 'use strict';
-// Padlock (seated). Chain: the Fatebinder sits at her desk in a high-backed chair -> she has
-// written the word and shut it in an iron-bound casket (a corner of the paper, with its red word, caught under the
-// lid) -> she holds the lid down with her other fist while the padlock hangs locked through the hasp -> what is
-// written is kept, to be paid out when it is needed (Retain; Prime, more for every card kept).
-// Anchor: the casket's lid (its geometry is drawn, so its points are exact): the hasp hangs from the lid's front edge
-// at the middle, the padlock hangs from the hasp's staple by the traced top of its shackle opening
-// (trace/or__or_bind_fate.json), turned so its traced body centre lies plumb below; her far fist is solved onto the
-// lid; the candle stands on the desk by its traced foot and the light glows from its traced flame.
-// Layers: chair back -> the Oracle -> desk -> candle -> casket -> paper -> hasp plate -> padlock -> staple front ->
-// her far fist again over the lid.
-const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), O = require('../parts_or'), { hy, f } = K;
+// Padlock (or_bind_fate; OR, 2026-12-23). The great cabin of a ship at night, moon on the sea behind the stern windows. The Fatebinder has written the word and shut it in an iron-bound casket, a corner of the paper caught under the lid -> one hand holds the lid down -> the other turns the key in the big padlock on its hasp: what is written is kept until it is wanted.
+// Anchor: the padlock. Layers: sea, windows, beams -> her -> table -> casket, paper, hasp -> her far hand on the lid -> lock, key -> her near arm, the key between finger and thumb.
+const { K, A, A2, PV, W, Q, N, hy, f, line, S, PL, body, path, clip, L2, INK, SOFT, rng, lg, rg } = require('../parts_orr'), OO = require('../parts_or'), HL = require('../parts_sh1').halo;
 module.exports = () => {
-  const cF = O.feats('corpse_candle'), cH = O.place('corpse_candle', cF.points.foot, [920, 470], 0, 0.27), flame = cH.at(cF.points.flame);
-  const C = hy.card('or_bind_fate', { land: flame }); P.inkDefs(C);
-  const id = 'or_bind_fate', F = O.feats(id);
-  const deskFar = 428, deskNear = 552;
-  // the chair's high back behind her: a carved dark-wood panel between two posts, finials on top, lit down its edges
-  const cx0 = 150, cx1 = 384, cyT = 118;
-  const post = (x) => { C.cel(`M${x - 13},${deskFar + 20}L${x - 13},${cyT + 30}L${x + 13},${cyT + 30}L${x + 13},${deskFar + 20}Z`, '#3e2818', { w: 4, tone: 0.2 }); C.raw(`<ellipse cx="${x}" cy="${cyT + 14}" rx="17" ry="20" fill="#4a3020" stroke="#120a06" stroke-width="3.5"/><ellipse cx="${x - 5}" cy="${cyT + 8}" rx="5" ry="7" fill="#a07850" opacity="0.6"/><path d="M${x - 8},${cyT + 40}L${x - 8},${deskFar}" stroke="#8a6440" stroke-width="2" opacity="0.6"/>`); };
-  C.cel(`M${cx0},${cyT + 60}Q${(cx0 + cx1) / 2},${cyT - 10} ${cx1},${cyT + 60}L${cx1},${deskFar + 20}L${cx0},${deskFar + 20}Z`, '#33200f', { w: 4, tone: 0.25, hatch: 0.3 });
-  C.raw(`<path d="M${cx0 + 30},${cyT + 70}Q${(cx0 + cx1) / 2},${cyT + 20} ${cx1 - 30},${cyT + 70}L${cx1 - 30},${deskFar}L${cx0 + 30},${deskFar}Z" fill="none" stroke="#120a06" stroke-width="3" opacity="0.7"/><path d="M${cx0 + 34},${cyT + 72}Q${(cx0 + cx1) / 2},${cyT + 26} ${cx1 - 34},${cyT + 72}" fill="none" stroke="#7a5638" stroke-width="2" opacity="0.6"/>`);
-  post(cx0); post(cx1);
-  // the Oracle, seated: her pelvis below the desk's far edge; quill in her near hand, her far fist on the lid
-  const o = { cls: 'oracle_fatebinder', at: [272, 478], scale: 1.18, hide: ['hourglass', 'robe_front', 'quill'], hand: 'hand_f' }, base = { torso: 2, head: 14, hand_n: 0, hand_f: 0 };
-  const box = O.casket.bind(null, C);
-  const bx0 = 520, bx1 = 790, byF = 372, lidDepth = 44;
-  const lidPt = [bx0 + (bx1 - bx0) * 0.24, byF + lidDepth * 0.55];
-  // her near fist rests on the desk in front of her, by the edge
-  const bn = O.reach(C, base, 'n', [410, 452], o), bf = O.reach(C, bn.pose, 'f', [lidPt[0], lidPt[1] - 14], o), R = O.hero(C, bf.pose, o);
-  R.put();
-  // the desk: a heavy board, its top lit by the candle, grain along it
-  S.slab(C, -60, 1180, deskFar, deskNear, { col: '#5a3c26', inset: 150 });
-  C.raw(`<g opacity="0.5">${[0.25, 0.45, 0.68, 0.86].map(t => { const y = deskFar + (deskNear - deskFar) * t; return `<path d="M0,${f(y)}Q560,${f(y + 6)} 1120,${f(y - 3)}" fill="none" stroke="#2a180e" stroke-width="1.4"/>`; }).join('')}</g>`);
-  C.glow(flame[0], deskFar + 70, 300, '#f4c070', 0.35);
-  O.drawPin(C, cH);
-  C.glow(flame[0], flame[1], 120, '#ffd890', 0.6);
-  const B = O.casket(C, bx0, bx1, byF, { depth: lidDepth, lid: 26, front: 84 });
-  // the paper caught under the lid at the left of the front: a cream tongue with the end of a red word brushed on it
-  const pa = B.seam(0.3), paper = [[pa[0] - 34, pa[1] - 1], [pa[0] + 26, pa[1] - 1], [pa[0] + 30, pa[1] + 26], [pa[0] - 6, pa[1] + 32], [pa[0] - 38, pa[1] + 22]];
-  C.raw(`<path d="${O.D(paper, true)}" fill="#e8dcc0" stroke="#2a1c10" stroke-width="2" stroke-linejoin="round"/><path d="${O.D([[pa[0] - 32, pa[1] + 2], [pa[0] + 24, pa[1] + 2], [pa[0] + 26, pa[1] + 8], [pa[0] - 34, pa[1] + 8]], true)}" fill="#7a6a50" opacity="0.5"/>`);
-  // the word, seen too small to read: one brushed red line of writing, uneven, broken once, pooled where the pen lifted
-  P.dry(C, [[pa[0] - 27, pa[1] + 16], [pa[0] - 18, pa[1] + 13], [pa[0] - 9, pa[1] + 17], [pa[0] - 2, pa[1] + 14]], 3.4, '#9a1a14', { dry: 0.5, body: true, op: 0.95, bristles: 3 });
-  P.dry(C, [[pa[0] + 3, pa[1] + 15], [pa[0] + 10, pa[1] + 18], [pa[0] + 18, pa[1] + 15]], 3.6, '#9a1a14', { dry: 0.5, body: true, op: 0.95, bristles: 3 });
-  C.raw(`<circle cx="${f(pa[0] + 19)}" cy="${f(pa[1] + 16)}" r="2.6" fill="#7a0e0a"/>`);
-  // the hasp from the lid's front edge at the middle; the padlock hung from its staple, plumb
-  const Hs = O.hasp(C, [(bx0 + bx1) / 2, B.yN + 2], 52, 22), hI = F.points.hang, cI = F.points.cen;
-  const tilt = 90 - Math.atan2(cI[1] - hI[1], cI[0] - hI[0]) * 180 / Math.PI, sc = 0.1;
-  const L = O.place(id, hI, Hs.staple, tilt, sc);
-  O.drawPin(C, L);
-  Hs.front();
-  R.over(['forearm_n', 'hand_n', 'hand_f']);
-  C._R = R; return C.svg();
+  const C = hy.card('or_bind_fate', { land: [930, 330] }), r = rng(7), lit = '#ffd8a0';
+  // the stern: panelled wall, a row of leaded windows leaning out over the wake
+  path(C, 'M-10,-10H1130V640H-10Z', rg(C, [[0, '#7c5434'], [0.5, '#4c3222'], [1, '#1a100c']], [900, 330], 820));
+  const win = (x0, x1, y0, y1) => { const s = 12, d = PL([[x0 + s, y0], [x1 - s, y0], [x1, y1], [x0, y1]]); body(C, PL([[x0 + s - 16, y0 - 16], [x1 - s + 16, y0 - 16], [x1 + 18, y1 + 16], [x0 - 18, y1 + 16]]), { col: '#6c4628', dark: '#1c0f08', lite: lit, w: 5, r: 8 }); path(C, d, lg(C, [[0, '#0e1836'], [0.6, '#3c5080'], [0.61, '#1c3050'], [1, '#2c4464']], 0, y0, 0, y1), `stroke="${INK}" stroke-width="4"`);
+    clip(C, d, () => { let st = ''; for (let i = 0; i < 26; i++) st += `<circle cx="${f(x0 + r() * (x1 - x0))}" cy="${f(y0 + r() * 120)}" r="${f(0.7 + r() * 1.4)}" fill="#fff" opacity="${f(0.4 + r() * 0.6)}"/>`; C.raw(st); PV.halo(C, [676, 128], 170, 0.8, '#c8d8ff'); C.raw('<circle cx="676" cy="126" r="27" fill="#f4f0dc"/>'); for (let i = 0; i < 24; i++) { const y = y0 + (y1 - y0) * (0.63 + r() * 0.37), x = r() < 0.5 ? 676 + (r() - 0.5) * 80 : x0 + r() * (x1 - x0), w = 6 + r() * 18; line(C, [[x - w, y], [x, y - 1.4], [x + w, y]], 2, Math.abs(x - 676) < 50 ? '#e8ecff' : '#7c94bc', 0.7); } for (let k = 1; k < 4; k++) { const x = x0 + (x1 - x0) * k / 4; line(C, [[x, y0], [x + (k - 2) * 5, y1]], 3.4, '#1a1410'); } for (let k = 1; k < 5; k++) { const y = y0 + (y1 - y0) * k / 5; line(C, [[x0, y], [x1, y]], 3.4, '#1a1410'); } }); };
+  for (const [a, b] of [[-60, 116], [152, 328], [364, 540 + 6], [582, 758], [794, 970], [1006, 1180]]) win(a, b, 74, 292);
+  body(C, 'M-20,306H1140V340H-20Z', { col: '#7c5230', dark: '#20120a', lite: lit, w: 5, r: 8 }); for (let i = 0; i < 8; i++) { const x = 20 + i * 150; body(C, `M${x},356H${x + 116}V470H${x}Z`, { col: '#5c3c26', dark: '#180d08', lite: '#c89464', w: 4, r: 8, sh: [5, 5] }); }
+  for (const [y, h] of [[-14, 46]]) { body(C, `M-20,${y}H1140V${y + h}H-20Z`, { col: '#5a3a24', dark: '#140b07', lite: lit, w: 5, r: 9 }); for (let i = 0; i < 6; i++) body(C, PL([[60 + i * 190, 30], [112 + i * 190, 30], [104 + i * 190, 64], [68 + i * 190, 64]]), { col: '#6c4628', dark: '#1c0f08', lite: lit, w: 4, r: 6 }); }
+  PV.halo(C, [930, 330], 430, 0.75, '#ffb860');
+  const bow = [578, 520], R = Q.seer(C, { cls: 'oracle_fatebinder', hide: ['quill'], at: [306, 520], scale: 1.34, torso: 14, head: 12, lit: { dx: 6, dy: 5, rim: lit } }, { n: { to: bow, hand: 'pinch', abs: 16, dir: [-0.2, 1] }, f: { to: [560, 344], hand: 'flat', abs: 14, dir: [0.3, -1], e: [446, 334] } }); R.draw();
+  // the table: one thick board, its grain, the candle's light on it
+  const tq = [[90, 430], [1080, 430], [1180, 590], [-60, 590]]; body(C, PL([[-60, 588], [1180, 588], [1180, 640], [-60, 640]]), { col: '#4c301c', dark: '#120a05', lite: '#c08c58', w: 5, r: 9 }); body(C, PL(tq), { col: '#8a5c36', dark: '#2a180c', lite: '#ffd49a', w: 5, r: 12, sh: [0, -6], inside: () => { for (let i = 0; i < 26; i++) { const y = 434 + i * 6.2, x = r() * 700 - 40; line(C, [[x, y], [x + 200, y + 3], [x + 430, y]], 1.8, i % 3 ? '#4a2c18' : '#c89058', 0.5); } } }); PV.halo(C, [930, 500], 260, 0.55, '#ffc070');
+  // candle in its dish
+  C.raw(`<ellipse cx="944" cy="534" rx="92" ry="12" fill="#1a0e07" opacity="0.6" ${SOFT}/>`); A.lathe(C, [940, 530], [[0, 40], [7, 62], [15, 74], [18, 72]], { col: '#a87c3c', dark: '#2c1a08', lite: '#ffe8b0', w: 4.6, lx: -1, e: 0.24, top: 'open', inside: '#6c4a20' }); W.taper(C, [940, 518], 150, 15);
+  const B = OO.casket(C, 446, 786, 326, { depth: 50, lid: 34, front: 136 }), pa = B.seam(0.24);
+  // the paper caught under the lid, its red word running out of the seam
+  { const q = [[pa[0] - 40, pa[1] - 1], [pa[0] + 30, pa[1] - 1], [pa[0] + 34, pa[1] + 26], [pa[0] + 18, pa[1] + 38], [pa[0] - 8, pa[1] + 33], [pa[0] - 36, pa[1] + 40], [pa[0] - 45, pa[1] + 20]]; body(C, PL(q), { col: '#ecdfbc', dark: '#8a6c40', lite: '#fff', w: 3.4, r: 4 }); N.script(C, 'nox', (x, t) => [pa[0] - 30 + x * 15, pa[1] + 27 - t * 15], { nib: 0.3, col: '#b01c14' }); }
+  HL(C, 0, () => clip(C, 'M474,180H800V420H474Z', () => R.wrap(() => R.arm('f'))));
+  const cx = 620, Hs = OO.hasp(C, [cx, B.yN + 2], 60, 26), st = Hs.staple, top = st[1];
+  // the padlock: shackle through the staple, a fat iron body bound in brass
+  C.raw(`<path d="M${cx - 34},${top + 52}V${top + 22}Q${cx - 34},${top - 9} ${cx},${top - 9}Q${cx + 34},${top - 9} ${cx + 34},${top + 22}V${top + 52}" fill="none" stroke="${INK}" stroke-width="21"/><path d="M${cx - 34},${top + 52}V${top + 22}Q${cx - 34},${top - 9} ${cx},${top - 9}Q${cx + 34},${top - 9} ${cx + 34},${top + 22}V${top + 52}" fill="none" stroke="#6c6c76" stroke-width="12"/><path d="M${cx - 37},${top + 50}V${top + 22}Q${cx - 36},${top - 11} ${cx - 2},${top - 12}" fill="none" stroke="#e4e0dc" stroke-width="3" opacity="0.8"/>`);
+  const y0 = top + 44; C.raw(`<ellipse cx="${cx + 12}" cy="${y0 + 92}" rx="66" ry="9" fill="#120a05" opacity="0.6" ${SOFT}/>`); body(C, S([[cx - 54, y0], [cx + 54, y0], [cx + 58, y0 + 40], [cx + 44, y0 + 82], [cx, y0 + 94], [cx - 44, y0 + 82], [cx - 58, y0 + 40]], 0.45), { col: '#c0924a', dark: '#3a220a', lite: '#fff0c0', w: 6, r: 11, sh: [-6, 5], inside: () => { line(C, [[cx - 60, y0 + 16], [cx, y0 + 19], [cx + 60, y0 + 16]], 4, '#4c3010', 0.8); } }); for (const [x, y] of [[-44, 8], [44, 8], [0, 84]]) PV.rivet(C, [cx + x, y0 + y], 4.4, '#ecc880');
+  const kh = [cx - 4, y0 + 46]; C.raw(`<circle cx="${kh[0]}" cy="${kh[1] - 5}" r="11" fill="#140a04"/><path d="M${kh[0] - 5},${kh[1]}L${kh[0] - 9},${kh[1] + 20}H${kh[0] + 9}L${kh[0] + 5},${kh[1]}Z" fill="#140a04"/>`);
+  if (Hs.front) Hs.front();
+  // the key in it, its stem toward her, the bow between her finger and thumb
+  const kb = [bow[0] - 2, bow[1]], stem = [kh, L2(kh, kb, 0.55), kb]; line(C, stem, 13, INK); line(C, stem, 7, '#a8a4a8'); line(C, stem.map(p => [p[0], p[1] - 2]), 2, '#fff', 0.8); C.raw(`<ellipse cx="${kb[0] - 8}" cy="${kb[1] + 2}" rx="19" ry="15" fill="none" stroke="${INK}" stroke-width="13"/><ellipse cx="${kb[0] - 8}" cy="${kb[1] + 2}" rx="19" ry="15" fill="none" stroke="#a8a4a8" stroke-width="6.4"/>`);
+  HL(C, 0, () => clip(C, 'M250,431L420,431L440,400H800V640H250Z', () => R.wrap(() => R.arm('n'))));
+  return C.svg();
 };

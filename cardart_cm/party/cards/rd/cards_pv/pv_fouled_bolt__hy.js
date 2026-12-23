@@ -5,10 +5,10 @@
 // 3D: plan view. The tiller runs up the card, 8 deg off plumb; the prod across its top, slack and uneven; the bolt lies ACROSS the
 // tiller at ~50 deg, over the groove, on top of the nut.
 // Layers: shadow -> prod -> tiller, groove, split, bands -> nut -> loose string half -> bolt -> windings -> frayed ends -> rust, dust.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../parts_pvs'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_fouled_bolt', { land: [560, 330], course: 'toxin' }), r = A.rng11(66);
-  C.raw('<rect width="1120" height="612" fill="#0a0c06" opacity="0.4"/>'); A.halo(C, [560, 330], 480, 0.75, '#8a9a3c'); A.halo(C, [600, 330], 240, 0.45, '#b8c860');
+  A.bench(C, { L: [300, 110], seed: 6, wood: [118, 96, 66] }); C.raw('<rect x="-10" y="-10" width="1140" height="640" fill="#10140a" opacity="0.3"/>');
   C.raw('<path d="M520,660L604,60L690,70L640,660Z" fill="#000" opacity="0.45" filter="url(#soft2)"/>');
   const X = A.xbow(C, [494, 770], [590, 86], { k: 2.5, cant: 1.24, bend: 40, nutAt: 0.56, string: false, stir: false, seed: 7 }), T = X.T, L = X.L, u = X.u, ns = L * 0.56;
   // the split: running up the stock from the lock, opening, pale raw wood inside it
@@ -36,10 +36,11 @@ module.exports = () => {
     // head: bent, blunted, rusted
     C.cel('M' + [[72, -15], [40, -20], [34, -30], [6, -10], [-4, 6], [10, 14], [36, 24], [42, 19], [72, 15]].map(p => B(...p).map(f)).join('L') + 'Z', '#767c7e', { w: 3.6, tone: 0.24, hatch: 0.16, rough: false }); C.raw(`<path d="M${B(38, -4).map(f)}L${B(2, 2).map(f)}" stroke="#2a2c2e" stroke-width="2.4"/>`); rust(B(34, 2), 20); rust(B(60, 0), 13); }
   // ---- the other half: slack from the left nock, then wound hard round shaft and nut, turn on turn, crossing, and burst at its end
-  hemp([[X.tipA[0] + 4, X.tipA[1] + 14], [X.tipA[0] + 40, X.tipA[1] + 116], [N[0] - 122, N[1] - 26], [N[0] - 62, N[1] + 4], B(238, 24)]);
-  const turn = (a, w0, sk, w = 11) => { const p = [B(a, -w0), B(a + sk * 0.3, -w0 * 0.4 - 6), B(a + sk * 0.7, w0 * 0.4 - 6), B(a + sk, w0)], d = K.smooth(p, false, 0.8); C.raw(`<path d="${d}" stroke="#1a1208" stroke-width="${w + 4.6}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#a89868" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#efe4b8" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="7 4" transform="translate(-1.6,-1.6)" opacity="0.85"/>`); };
-  for (const [a, w, s] of [[250, 19, -10], [238, 20, 8], [226, 19, -14], [213, 21, 10], [200, 19, -6], [188, 20, 13], [178, 19, -9]]) turn(a, w, s); turn(252, 23, -72, 10); turn(182, 23, 66, 10); turn(236, 25, -34, 9);
-  { const e = B(172, 24); fray(e, 1.15, 10, 66, 1.7); const g = B(258, -24); fray(g, -2.3, 5, 40, 1.2); }
+  // one cord from the nock: it comes in slack, goes over the shaft and under the stock, back over the stock and under the shaft, three times, each turn crossing the last, and its end hangs out frayed
+  { const Tn = (da, o) => T(ns + da, o), Bn = (da, o) => B(214 + da, o); S.hemp(C, [[X.tipA[0] + 4, X.tipA[1] + 14], [X.tipA[0] + 40, X.tipA[1] + 116], [N[0] - 122, N[1] - 26], [N[0] - 66, N[1] + 18], Bn(26, 20)], 12);
+    for (const [da, o] of [[-22, 0], [20, 0]]) S.hemp(C, [Bn(da - 6, -21), Bn(da - 1, -11), Bn(da + 3, 4), Bn(da + 8, 22)], 11); for (const da of [-30, 26]) S.hemp(C, [Tn(da + 7, -31), Tn(da + 3, -14), Tn(da - 2, 8), Tn(da - 8, 32)], 11);
+    S.hemp(C, [Bn(44, 21), [N[0] - 24, N[1] + 6], [N[0] + 4, N[1] - 14], [N[0] + 30, N[1] - 34], Bn(-42, -21)], 11.5); S.hemp(C, [Tn(-44, 31), [N[0] - 16, N[1] + 26], [N[0] + 4, N[1] + 2], [N[0] + 8, N[1] - 26], Tn(40, -30)], 11.5);
+    const e = [N[0] + 96, N[1] + 84]; S.hemp(C, [Bn(-30, 20), [N[0] + 62, N[1] + 10], [N[0] + 92, N[1] + 34], e], 11.5); S.frayed(C, e, 1.3, 40, 12, 11); }
   // a green damp on it all, motes hanging
   for (let i = 0; i < 30; i++) C.raw(`<circle cx="${f(260 + r() * 640)}" cy="${f(40 + r() * 540)}" r="${f(0.8 + r() * 1.8)}" fill="#d8e890" opacity="${f(0.2 + r() * 0.4)}"/>`);
   return C.svg();

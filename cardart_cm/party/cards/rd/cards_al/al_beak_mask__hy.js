@@ -1,44 +1,20 @@
 'use strict';
-// Beak Mask. Chain (close crop, head and shoulders): the plaguewright -> grips the beak of his mask and pulls it down
-// hard over his face -> the dried herbs packed in the beak are crushed and crumble out of its tip in a dusty fall of
-// leaf and flower -> their sweet breath keeps the plague off (Gain Ward; remove ailments from every hero).
-// Stance: MASK (new): extreme close crop, head and shoulders, head bowed a little, near forearm raised across the
-// chest, the fist on the beak's root just in front of the face; far arm hidden. (Nearest existing silhouette: DRINK,
-// but the head is bowed, not thrown back, and nothing goes to the mouth.)
-// 3D: he faces right, his near (left) side toward us; the beak runs forward from the face; his near hand comes up in
-// front of his chest and closes over the top of the beak's root, nearer to us than the beak.
-// Anchors: the fist solved (reach) onto a point on the beak's measured upper edge near its root (head bbox); the beak's
-// tip measured from the head's own drawn polygons (its right-most point below the brim); the crumbs fall from the tip.
-// Layers: backdrop -> a faint herb dust behind -> the plaguewright -> his near arm again over the beak -> the crumbs
-// and sprigs falling from the beak's tip -> a few motes in the light.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, poly, smooth, INK } = K;
-const g = v => (+v).toFixed(2);
+// Beak Mask (AR, 2026-12-23; the old picture kept). A house shut up for the plague: a boarded window with thin day between the boards, a stripped cot. The plaguewright settles his mask before he goes in to the sick: his gloved hand is under the beak,
+// fingers up round its far side, thumb on the near -> pressed, it sheds the dry herbs it is stuffed with from its tip. Anchors: the beak's underside, the elbow of his near arm. Layers: room -> him -> gauntlet and hand from his elbow -> herbs.
+const K = require('../r2kit'), A = require('../parts_al'), M4 = require('../parts_al4'), PV = require('../parts_pv'), Z = require('../parts_al6'), AR = require('../parts_alr'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_beak_mask', { land: [700, 260] });
-  P.inkDefs(C);
-  const cls = 'alchemist_plaguewright', scale = 1.7, base = { newRest: true, torso: 4, head: 10 }, o = { cls, scale, hide: ['flask', 'cane', 'upperarm_f', 'forearm_f', 'hand_f'], at: [400, 670] };
-  const R0 = A.hero(C, base, o), hb = R0.bbox('head');
-  const bn = A.reach(C, base, 'n', [hb[2] - 104, hb[1] + (hb[3] - hb[1]) * 0.6], o, { ua: [-180, 180, 6], fa: [-150, 150, 6] });
-  const R = A.hero(C, bn.pose, o);
-  // the beak's tip: the head drawing's right-most point below the hat's brim
-  const hp = R.pts('head'), brimY = hb[1] + (hb[3] - hb[1]) * 0.42;
-  const tipB = hp.filter(q => q[1] > brimY).reduce((m, q) => q[0] > m[0] ? q : m, [-1e9, 0]);
-  R.put(); R.over(['upperarm_n', 'forearm_n', 'hand_n']);
-  // the herbs: crushed out of the beak's tip, falling and spreading as they fall; flakes of dry leaf (olive, straw,
-  // faded green), crumbs of lavender-grey flower, now and then a broken sprig with two leaves; no two alike
-  const flake = (p, a, k, col) => C.g(`translate(${g(p[0])},${g(p[1])}) rotate(${g(a)}) scale(${g(k)})`, C2 => {
-    C2.raw(`<path d="M-7,0C-4,-5 4,-6 8,-1C5,3 -2,5 -7,0Z" fill="${col}" stroke="${INK}" stroke-width="${g(1.4 / k)}"/><path d="M-6,0L7,-1" stroke="#20180c" stroke-width="${g(0.9 / k)}" opacity="0.6"/>`); });
-  const sprig = (p, a, k) => C.g(`translate(${g(p[0])},${g(p[1])}) rotate(${g(a)}) scale(${g(k)})`, C2 => {
-    C2.raw(`<path d="M0,0L22,2" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/><path d="M0,0L22,2" stroke="#8a7a46" stroke-width="1.8" stroke-linecap="round"/>`);
-    for (const [x, sd] of [[9, -1], [16, 1]]) C2.raw(`<path d="M${x},1C${x + 2},${1 + sd * 9} ${x + 10},${1 + sd * 10} ${x + 12},${1 + sd * 4}C${x + 8},${1 + sd * 2} ${x + 4},${1 + sd * 1} ${x},1Z" fill="#7a8a4a" stroke="${INK}" stroke-width="1.3"/>`); });
-  const cols = ['#8a8a4a', '#a89a5a', '#6e7a40', '#b8a870', '#7a6a3a', '#9a90a8'];
-  for (let i = 0; i < 40; i++) { const t = i / 33, fall = 30 + t * 300, spread = 8 + t * 70, x = tipB[0] - 6 + (C.r() - 0.4) * spread * 2 + t * 30, y = tipB[1] + 8 + fall * (0.7 + C.r() * 0.5);
-    if (y > 600) continue; flake([x, y], C.r() * 360, 1.0 + C.r() * 1.0 * (1 - t * 0.4), cols[i % cols.length]); }
-  for (const [dx, dy, a] of [[10, 70, 40], [-24, 190, -20], [40, 260, 120]]) sprig([tipB[0] + dx, tipB[1] + dy], a, 1.1);
-  // a puff of herb dust where it is crushed out of the tip
-  C.raw(`<ellipse cx="${g(tipB[0] + 4)}" cy="${g(tipB[1] + 22)}" rx="40" ry="26" fill="${C.rad('rgba(200,190,140,0.45)', 'rgba(0,0,0,0)', 0.5, 0.5, 0.5)}"/>`);
-  // crumbs still caught at the tip, spilling over its lip
-  for (const [dx, dy] of [[-8, 4], [-2, 10], [-14, 9]]) flake([tipB[0] + dx, tipB[1] + dy], C.r() * 360, 0.7, '#8a8a4a');
-  require('fs').appendFileSync(process.env.AL_DBG || '/dev/null', `beak bn ${bn.d.toFixed(1)} tip ${tipB.map(Math.round)} fist ${R.fist('n').map(Math.round)}\n`);
-  return C.svg();
-};
+  const C = hy.card('al_beak_mask', { land: [760, 240] }), r = Z.rng(5), D = Math.PI / 180;
+  const c = AR.chamber(C, { v: [640, 240], H: 1.4, zb: 3.8, hw: 3.3, h: 2.8, wall: 'plaster', col: '#8a8a70', timber: '#4a3c2c', floor: 'boards', fcol: '#5c503c', ccol: '#463626', L: [1.1, 1.9, 2.8], R: 6, warm: '#e8f0b0', cold: '#0a0c0a', amb: 0.2, seed: 31, spill: 0.1, wins: [{ x: 1.05, y: 1.05, w: 1.05, h: 1.15, sky: ['#dce8c4', '#f6f4cc'], bars: [1, 1], glow: 260 }] });
+  // boards nailed over the window, askew, day in the slits
+  for (const [y, a, w] of [[1.12, 2, 1.5], [1.36, -3, 1.42], [1.61, 1.5, 1.55], [1.86, -2, 1.46], [2.08, 3, 1.5]]) { const p = c.P(1.05, y, 3.7), s = c.s(3.7), h = 0.2 * s, l = w * s; C.raw(`<g transform="translate(${f(p[0])},${f(p[1])}) rotate(${a})"><rect x="${f(-l / 2)}" y="${f(-h / 2)}" width="${f(l)}" height="${f(h)}" fill="${Z.lin(C, [0, -h / 2], [0, h / 2], [[0, '#8a7450'], [0.3, '#5e4c34'], [1, '#2e2418']])}" stroke="${INK}" stroke-width="4"/><path d="M${f(-l / 2 + 8)},${f(-h * 0.1)}q${f(l / 2)},4 ${f(l - 16)},-2M${f(-l / 2 + 20)},${f(h * 0.2)}h${f(l * 0.4)}" stroke="#1c140c" stroke-width="2" fill="none" opacity="0.7"/>${[-1, 1].map(q => `<circle cx="${f(q * (l / 2 - 12))}" cy="0" r="3.6" fill="#1a1612" stroke="#a09878" stroke-width="1.4"/>`).join('')}</g>`); }
+  A.cot(C, 830, 1140, 520, { k: 1.05, seed: 4 }); A.herbHang(C, c.P(-0.35, 2.5, 3), 0.9, { seed: 6 });
+  // him
+  const o = { cls: 'alchemist_plaguewright', scale: 1.7, hide: ['flask', 'cane', 'upperarm_f', 'forearm_f', 'hand_f'], at: [400, 670] }, base = { newRest: true, torso: 4, head: 10 }, P = [606, 318];
+  const bn = A.reach(C, base, 'n', P, o, { ua: [-180, 180, 5], fa: [-150, 150, 5] }), o2 = Object.assign({}, o, { hide: [...o.hide, 'hand_n'] }), R = A.hero(C, bn.pose, o2); R.put(); const el = R.J('forearm_n');
+  const wr = [P[0] - 26, P[1] + 22], a = Math.atan2(wr[1] - el[1], wr[0] - el[0]);
+  M4.gloveOut(C, el, [P[0], P[1]], { hand: 'under', k: 1.75, cut: 0.42, s: 30 }); void a; void wr;
+  // the herbs: a loose sift out of the beak's end, spreading as it falls; leaf, straw, lavender crumbs, a few sprigs
+  const tip = [692, 316], cols = ['#8a8a4a', '#a89a5a', '#6e7a40', '#c8b870', '#7a6a3a', '#a49ac0'];
+  PV.halo(C, [tip[0] + 6, tip[1] + 40], 80, 0.4, '#d8d090'); for (let i = 0; i < 70; i++) { const t = Math.pow(r(), 0.8), x = tip[0] - 4 + (r() - 0.45) * (12 + t * 90), y = tip[1] + 4 + t * 270, k = 0.7 + r() * 1.0; C.raw(`<g transform="translate(${f(x)},${f(y)}) rotate(${f(r() * 360)}) scale(${f(k)})"><path d="M-7,0C-4,-5 4,-6 8,-1C5,3 -2,5 -7,0Z" fill="${cols[i % 6]}" stroke="${INK}" stroke-width="${f(1.5 / k)}"/><path d="M-6,0L7,-1" stroke="#20180c" stroke-width="${f(0.9 / k)}" opacity="0.6"/></g>`); }
+  for (const [x, y, t, k] of [[704, 380, 50, 1.3], [672, 470, -30, 1.15], [742, 540, 110, 1.2]]) C.raw(`<g transform="translate(${x},${y}) rotate(${t}) scale(${k})"><path d="M0,0L26,2" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path d="M0,0L26,2" stroke="#9a8a50" stroke-width="2"/>${[[7, -1], [13, 1], [19, -1]].map(([q, s]) => `<path d="M${q},1C${q + 2},${1 + s * 9} ${q + 10},${1 + s * 10} ${q + 12},${1 + s * 4}C${q + 8},${1 + s * 2} ${q + 4},${1 + s} ${q},1Z" fill="#7e9048" stroke="${INK}" stroke-width="1.6"/>`).join('')}</g>`);
+  void D; return C.svg(); };

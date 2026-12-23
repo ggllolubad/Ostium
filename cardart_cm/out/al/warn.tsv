@@ -232,3 +232,29 @@ al_plague_pyre	n grip 11 deg off what the wrist can turn
 al_powder_charge	n falls 7 px short
 al_elixir_of_life	anatomy: ankle_n turned -88 degrees from rest (allowed -50..50)
 al_ironbark_rub	anatomy: elbow_f at 96 degrees (allowed -160..12)
+al_plague_pyre	f grip 29 deg off what the wrist can turn
+al_plague_pyre	n grip 11 deg off what the wrist can turn
+al_theriac	forearm_n crosses the face
+al_theriac	anatomy: ankle_n turned -54 degrees from rest (allowed -50..50)
+al_plague_pyre	f grip 29 deg off what the wrist can turn
+al_plague_pyre	n grip 11 deg off what the wrist can turn
+al_plague_pyre	f grip 29 deg off what the wrist can turn
+al_plague_pyre	n grip 11 deg off what the wrist can turn
+al_restock	n falls 14 px short
+al_superheat	f grip 9 deg off what the wrist can turn
+al_superheat	n grip 7 deg off what the wrist can turn
+al_superheat	f grip 9 deg off what the wrist can turn
+al_superheat	n grip 7 deg off what the wrist can turn
+al_athanor	f falls 5 px short
+al_athanor	n grip 27 deg off what the wrist can turn
+al_prima_materia	f grip 24 deg off what the wrist can turn
+al_prima_materia	f grip 24 deg off what the wrist can turn
+al_solve_et_coagula	n falls 16 px short
+al_triage	f grip 18 deg off what the wrist can turn
+al_triage	f grip 18 deg off what the wrist can turn
+al_athanor	f falls 5 px short
+al_athanor	n grip 27 deg off what the wrist can turn
+al_prima_materia	f grip 24 deg off what the wrist can turn
+al_prima_materia	f grip 24 deg off what the wrist can turn
+al_beak_mask	head 316,32,696,343 not wholly in the window
+al_solve_et_coagula	n falls 16 px short

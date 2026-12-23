@@ -11,10 +11,10 @@ module.exports = () => {
     A.veinTree(C, [944, 420], 160, 110, 3.4, { seed: 4, cols: ['#3c3048', '#5c4c64'], op: 0.55 });
     for (const [q, w, k, y] of [[[[884, 492], [886, 532], [880, 580]], 6, 3, 0], [[[848, 500], [846, 556], [838, 606]], 5, 5, 1], [[[904, 392], [908, 416], [905, 440]], 3.6, 7, 0]]) H.bloodRun(C, q, w, k, y ? { ink: '#4a4412', col: '#c8bc60', lite: '#ffffe0', dot: '#ffffff' } : {});
     H.sunkSores(C, [[854, 474, 40, 26, -40], [888, 446, 26, 19, 10], [824, 504, 21, 13, -64], [872, 492, 24, 15, 40]], { seed: 5 }); H.sunkSores(C, [[906, 384, 11, 7, 20]], { seed: 8 }); H.sunkSores(C, [[800, 566, 15, 9, -50], [816, 582, 7, 5, 0]], { seed: 9 }); });
-  const o = { at: [206, 470], scale: 1.3, hide: ['pin', 'poppet'] }, gn = [440, 214], gf = [562, 352], R = U.fit(C, 'hexweaver', { torso: 0, head: 2 }, o, { n: gn, f: gf }); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit });
+  const o = { at: [206, 470], scale: 1.3, hide: ['pin', 'poppet', 'hand_f'] }, gn = [440, 214], gf = [562, 352], R = U.fit(C, 'hexweaver', { torso: 0, head: 2 }, o, { n: gn, f: gf }); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit });
   H.linen(C, [[836, 486], [790, 474], [718, 452], [636, 398], gf, [506, 278], gn, [412, 250], [404, 330], [428, 410], [414, 490]], 50, { tw: [0.36, 0.74], stains: [[0.02, 20], [0.08, 22], [0.14, 18, 'pus'], [0.22, 24], [0.31, 16], [0.5, 20], [0.62, 16, 'pus'], [0.84, 20], [0.94, 16]], seed: 4 });
   // where it is still stuck: its end sunk in the big sore, wet threads drawn up between
   for (const [a, b] of [[[822, 504], [806, 494]], [[838, 508], [822, 498]], [[846, 456], [828, 462]], [[832, 462], [814, 460]]]) { X.line(C, [a, U.L2(a, b, 0.5).map((v, i) => v + (i ? 4 : 0)), b], 5, '#3c080a'); X.line(C, [a, U.L2(a, b, 0.5).map((v, i) => v + (i ? 4 : 0)), b], 2.6, '#d05a48'); }
-  R.top(['hand_f']); R.top(['hand_n']);
+  { const HU = require('../parts_hxu'); HU.farFist(C, R, 1.3, {}); require('../parts_hxr').wraps(C, R.J('hand_f'), U.ang(R.J('forearm_f'), R.J('hand_f')), 18, { n: 3 }); } R.top(['hand_n']);
   return C.svg();
 };

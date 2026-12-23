@@ -8,11 +8,11 @@ module.exports = () => {
   M.axe([940, 312], [1010, 372], [1030, 296], -84, 104, 58, 1, 74);
   Z.charred(C, b, 34, 23, 30, { seed: 5 }); for (const [q, w, sd] of [[[[b[0] - 12, b[1] - 4], [b[0] - 54, b[1] - 34], [b[0] - 112, b[1] - 84], [b[0] - 126, b[1] - 156], [b[0] - 158, b[1] - 226], [b[0] - 164, b[1] - 304]], 30, 6], [[[b[0] - 4, b[1] - 2], [b[0] - 44, b[1] - 16], [b[0] - 92, b[1] - 44], [b[0] - 140, b[1] - 100]], 14, 9]]) Z.reek(C, q, 7, w, { seed: sd, col: '#cbb8ae', thread: '#fff4e4', dark: '#a8948c', op: 0.8, n: 14, fade: 0.55, amp: 20 });
   M.arm([910, 372], [866, 474], [848, 412], 'open', true);
-  const o = { at: [170, 370], scale: 1.04, hide: ['pin', 'poppet', 'upperarm_f', 'forearm_f'] }, g = [262, 330], g2 = [384, 304], R = U.fit(C, 'hexweaver', { torso: 6, head: -6 }, o, { n: g, f: g2, feet: { n: [112, 556], f: [242, 560] } }); Z.shade(C, 116, 572, 70, 10); Z.shade(C, 254, 576, 70, 10); J.litClean(C, R, { dx: -9, dy: 2, rim: hot });
+  const o = { at: [170, 370], scale: 1.04, hide: ['pin', 'poppet', 'upperarm_f', 'forearm_f', 'hand_f'] }, g = [262, 330], g2 = [384, 304], R = U.fit(C, 'hexweaver', { torso: 6, head: -6 }, o, { n: g, f: g2, feet: { n: [112, 556], f: [242, 560] } }); Z.shade(C, 116, 572, 70, 10); Z.shade(C, 254, 576, 70, 10); J.litClean(C, R, { dx: -9, dy: 2, rim: hot });
   Z.farArm(C, [240, 236], [288, 340], [g2[0] - 4, g2[1] + 3], 1.04); Z.overArm(C, R);
   const fb = [500, 584]; Z.fireBasket(C, fb, 62, 170, 'back');
   PV.blaze(C, [fb[0], fb[1] - 126], 120, 48, 15, { seed: 7, lean: 4, char: false });
-  const e = [516, 276], a = [206, 336]; Z.longTongs(C, a, e, 'back'); const D = Z.strawPoppet(C, [522, 282], 178, 4), sh = D.Q(-54, -108); Z.longTongs(C, a, e, 'front'); Z.clean(C, () => R.top(['hand_n'])); R.top(['hand_f']);
+  const e = [516, 276], a = [206, 336]; Z.longTongs(C, a, e, 'back'); const D = Z.strawPoppet(C, [522, 282], 178, 4), sh = D.Q(-54, -108); Z.longTongs(C, a, e, 'front'); Z.clean(C, () => R.top(['hand_n'])); require('../parts_hxr').fingersOver(C, [386, 287], 80, 0.64, { len: [48, 56, 55, 46] });
   Z.charred(C, D.Q(-48, -100), 15, 12, 24, { seed: 4 }); PV.halo(C, sh, 90, 0.7, '#ffb050'); PV.blaze(C, sh, 78, 18, 9, { seed: 4, lean: -6, char: false });
   Z.fireBasket(C, fb, 62, 170, 'front'); Y.sparksUp(C, [450, 560, 60, 240], 22, 5);
   return C.svg();

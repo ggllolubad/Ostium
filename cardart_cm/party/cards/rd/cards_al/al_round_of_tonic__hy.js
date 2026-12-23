@@ -1,57 +1,20 @@
 'use strict';
-// Wassail Bowl (al_round_of_tonic). Chain: the alchemist, at the right and facing left, has carried the steaming
-// pewter wassail bowl to the bulwark and holds it out by one handle -> the bulwark takes the other handle -> the bowl
-// hangs level between their two fists, hot spiced ale steaming off it, a roasted apple bobbing in it: it goes on down
-// the line, every hero a mouthful (Every hero gains 2 Block; Dosed: every hero sheds 3 stress).
-// Anchors: the bowl is the anchor: placed between the figures at waist height; its two handles' grips are the middles
-// of the handles' traced outer bars (trace/al__al_round_of_tonic, lines h0 and h1), mapped through the bowl's pin; the
-// bulwark's near fist is solved onto the left grip and the alchemist's (mirrored) near fist onto the right grip; the
-// ale's surface is the traced liquid ellipse (it is repainted there: the cut-out's row of spice dots is covered).
-// Layers: the bulwark -> the alchemist -> the bowl -> the ale, apple, steam -> both
-// near fists over the handles.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), CK = require('../../card_kit'), { hy, f, poly, smooth, INK } = K;
+// Wassail Bowl / Round of Tonic (AR, 2026-12-23; the old picture kept). A stone hall on a winter's night, snow against the window, the board laid behind. The alchemist has carried the great pewter bowl to the bulwark and holds it out by one ear -> the
+// bulwark's fist closes through the other ear -> it hangs level between them, hot spiced ale steaming, two roasted apples in it. Anchors: the bowl, its two handles; each near fist through a handle, each far hand steadies the bowl from behind.
+const K = require('../r2kit'), A = require('../parts_al'), A3 = require('../parts_al3'), W = require('../parts_bw'), PV = require('../parts_pv'), Z = require('../parts_al6'), AR = require('../parts_alr'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_round_of_tonic', { land: [560, 260] });
-  P.inkDefs(C);
-  const floorY = 598, dbg = process.env.AL_DBG || '/dev/null', r = C.r;
-  const tr = require('/home/claude/cardart_cm/trace/al__al_round_of_tonic.json');
-  const mid = L => L[Math.floor(L.length / 2)];
-  const gL = mid(tr.lines.h0), gR = mid(tr.lines.h1), liq = tr.regions.liquid;
-  // the bowl, level, between them
-  const s = 0.19, bc = [560, 352], ipC = [705, 300], at = q => P.pinAt(ipC, bc, 0, s, q, false), GL = at(gL), GR = at(gR);
-  // the bulwark at the left, facing right; door and mace put down, his far arm hidden (it does not exist without the door)
-  const bopt0 = { cls: 'bulwark', scale: 0.84, hide: ['door', 'mace', 'bedroll', 'upperarm_f', 'forearm_f', 'hand_f'] }, bbase = { torso: 2, head: 4 };
-  const B0 = A.hero(C, bbase, Object.assign({ at: [350, 400] }, bopt0)), blow = Math.max(B0.J('foot_n')[1], B0.J('foot_f')[1]) + 12;
-  const bopt = Object.assign({ at: [350, 400 + floorY - blow] }, bopt0);
-  const bn = A.reach(C, bbase, 'n', GL, bopt, { ua: [-180, 180, 5], fa: [-160, 160, 5] });
-  const B = A.hero(C, bn.pose, bopt), bf = B.fist('n');
-  // the alchemist at the right, facing left, his near arm forward and low on the right handle, his far arm hidden
-  const sc = 0.92, base = { torso: 12, head: 6 }, o0 = { scale: sc, hide: ['flask'], mirror: true, hand: 'hand_n' };
-  const A0 = A.hero(C, base, Object.assign({ at: [760, 400] }, o0)), low = Math.max(A0.J('foot_n')[1], A0.J('foot_f')[1]) + 12 * sc;
-  const o = Object.assign({ at: [760, 400 + floorY - low] }, o0), R0 = A.hero(C, base, o), hip = R0.J('pelvis');
-  const af = A.reach(C, base, 'f', [hip[0] - 10, hip[1] + 90], Object.assign({ bend: [0, 160] }, o), { ua: [-180, 180, 8], fa: [-160, 160, 8] });
-  const an = A.reach(C, af.pose, 'n', GR, Object.assign({ bend: [0, 170] }, o), { ua: [-180, 180, 4], fa: [-170, 170, 4] });
-  const R = A.hero(C, an.pose, o), nf = R.fist('n');
-  P.ground(C, 350, 220, floorY + 4, 0.45); P.ground(C, 760, 200, floorY + 4, 0.45);
-  B.put();
-  R.put();
-  A.pin(C, 'al_round_of_tonic', ipC, bc, 0, s);
-  // the ale: repainted in the traced surface: dark red-brown, lit toward the far rim, a roasted apple bobbing, a few
-  // flecks of spice drifting (each its own size and place), a ripple
-  { const sf = liq.map(at), cid = 'wl' + C.id_(), xs = sf.map(q => q[0]), ys = sf.map(q => q[1]), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2, rx = (Math.max(...xs) - Math.min(...xs)) / 2, ry = (Math.max(...ys) - Math.min(...ys)) / 2;
-    C.def(`<clipPath id="${cid}"><path d="${A.DL(sf, true)}"/></clipPath>`);
-    C.raw(`<path d="${A.DL(sf, true)}" fill="#6a2a12"/><g clip-path="url(#${cid})"><ellipse cx="${f(cx)}" cy="${f(cy - ry * 0.5)}" rx="${f(rx)}" ry="${f(ry * 0.7)}" fill="#a85a2a" opacity="0.6"/><ellipse cx="${f(cx)}" cy="${f(cy + ry * 0.8)}" rx="${f(rx * 1.1)}" ry="${f(ry * 0.5)}" fill="#2a0c04" opacity="0.6"/>`);
-    C.raw(`<path d="M${f(cx - rx * 0.6)},${f(cy - ry * 0.2)}Q${f(cx)},${f(cy - ry * 0.55)} ${f(cx + rx * 0.5)},${f(cy - ry * 0.25)}" stroke="#e8b080" stroke-width="1.6" fill="none" opacity="0.6"/>`);
-    for (let i = 0; i < 6; i++) C.raw(`<ellipse cx="${f(cx - rx * 0.7 + r() * rx * 1.4)}" cy="${f(cy - ry * 0.3 + r() * ry * 0.9)}" rx="${f(1 + r() * 1.6)}" ry="${f(0.6 + r() * 0.8)}" fill="#3a1a08"/>`);
-    C.raw('</g>');
-    // the apple: a roasted crab apple, wrinkled skin, half sunk, its stalk up
-    const ap = [cx + rx * 0.3, cy + 2], ar = ry * 1.15;
-    C.raw(`<path d="M${f(ap[0] - ar * 1.1)},${f(ap[1] + 2)}Q${f(ap[0] - ar * 1.15)},${f(ap[1] - ar * 1.2)} ${f(ap[0])},${f(ap[1] - ar * 1.1)}Q${f(ap[0] + ar * 1.15)},${f(ap[1] - ar * 1.2)} ${f(ap[0] + ar * 1.1)},${f(ap[1] + 2)}Z" fill="#8a3a1a" stroke="${INK}" stroke-width="1.6"/><path d="M${f(ap[0] - ar * 0.6)},${f(ap[1] - ar * 0.7)}q${f(ar * 0.3)},${f(-ar * 0.2)} ${f(ar * 0.5)},0" stroke="#e8a070" stroke-width="1.4" fill="none"/><path d="M${f(ap[0] + 1)},${f(ap[1] - ar * 1.05)}l${f(2)},${f(-ar * 0.45)}" stroke="#3a2010" stroke-width="1.6"/>`);
-    C.raw(`<path d="M${f(ap[0] - ar * 1.5)},${f(ap[1] + 3)}Q${f(ap[0])},${f(ap[1] + 7)} ${f(ap[0] + ar * 1.5)},${f(ap[1] + 3)}" stroke="#d89060" stroke-width="1.2" fill="none" opacity="0.7"/>`);
-    // steam off the hot ale: a few soft rising curls, short
-    P.puffs(C, [cx - rx * 0.25, cy - 4], 130, { n: 6, w: 40, op: 0.6, drift: 0.25 }); }
-  B.over(['hand_n']);
-  R.over(['hand_n']);
-  require('fs').appendFileSync(dbg, `wassail bn ${bn.d.toFixed(1)} an ${an.d.toFixed(1)} af ${af.d.toFixed(1)} GL ${GL.map(Math.round)} GR ${GR.map(Math.round)} bf ${bf.map(Math.round)} nf ${nf.map(Math.round)} head ${R.bbox('head').map(Math.round)} bhead ${B.bbox('head').map(Math.round)}\n`);
-  return C.svg();
-};
+  const C = hy.card('al_round_of_tonic', { land: [560, 280] }), lit = '#ffdca4', r = Z.rng(7);
+  const c = AR.chamber(C, { v: [560, 240], H: 1.32, zb: 4.1, hw: 3.6, h: 3, wall: 'stone', col: '#7e7466', floor: 'flags', fcol: '#6a5c4a', L: [0, 1.4, 2.8], R: 6.4, warm: '#ffc070', cold: '#0b0a0c', amb: 0.2, seed: 21, spill: 0, wins: [{ x: 0, y: 1.25, w: 1.0, h: 1.35, kind: 'lancet', sky: ['#1c2c44', '#5a7490'], bars: [3, 5], glow: 0, view: (c, id) => { for (let i = 0; i < 70; i++) { const p = c.P(-0.5 + r(), 1.25 + r() * 1.4, 4.05); C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(0.8 + r() * 2.2)}" fill="#eaf2fa" opacity="0.9"/>`); } const b = c.P(0, 1.25, 4.05); C.raw(`<path d="M${b[0] - 80},${b[1] + 4}V${b[1] - 16}q40,-14 80,-4t80,-6V${b[1] + 4}Z" fill="#eef4fa"/>`); } }] });
+  // the board behind, with lights, bread and cups on it
+  { const y = 0.82, a = c.P(-2.7, y, 3.4), b = c.P(2.7, y, 3.4), s = c.s(3.4); for (const x of [-2.4, -0.8, 0.8, 2.4]) c.box(x, x + 0.12, 0, y, 3.35, 3.5, '#5a4028'); c.box(-2.7, 2.7, y - 0.07, y, 3.1, 3.7, '#8a6540'); for (const [x, k] of [[-2.45, 0.6], [2.42, 0.6]]) A3.candleBranch(C, c.P(x, y, 3.4), k, { glow: 210 }); A3.loaf && A3.loaf(C, c.P(-1.95, y, 3.3), 0.5); A3.loaf && A3.loaf(C, c.P(2.0, y, 3.3), 0.46); void a; void b; void s; }
+  const foot = [560, 424], H = 132, Wd = 90, cy = foot[1] - H, B = 592, gL = [foot[0] - Wd * 1.42, foot[1] - H * 0.64], gR = [foot[0] + Wd * 1.42, foot[1] - H * 0.64];
+  for (const [x, w] of [[322, 150], [790, 150]]) C.raw(`<ellipse cx="${x}" cy="${B + 4}" rx="${w}" ry="13" fill="#000" opacity="0.55" filter="url(#soft)"/>`);
+  const b = W.him(C, { torso: 4, head: 6 }, { at: [330, B - 290 * 0.88], scale: 0.88, hide: ['bedroll'], lit: { dx: 6, dy: 4, rim: lit } }, { n: { to: [gL[0] - 2, gL[1] + 2], grip: -90, len: 1.3 }, f: { to: [foot[0] - 58, cy + 42], grip: -60, len: 1.45 } }); K.lit(C, () => b.draw(), { dx: 6, dy: 4, rim: lit, solid: 1 });
+  const R = Z.al(C, { torso: 12, head: 8, thigh_n: 6, thigh_f: -10 }, { foot: [752, B], scale: 0.94, mirror: true, lit: { dx: -6, dy: 4, rim: lit } }, { n: { to: [gR[0] + 2, gR[1] + 2], grip: -92 }, f: { to: [foot[0] + 58, cy + 40], hand: 'fist' } }); R.put();
+  // the bowl, both ears whole, over the far hands; ale, apples, steam
+  PV.halo(C, [foot[0], cy], 200, 0.5, '#ffc070'); const fill = (X, m, rx, ry) => { AR.brewTop(C, [m[0], m[1] + 3], rx * 0.93, ry * 0.86, { brew: '#8a3e18', hi: '#f0a860', rings: [[-0.3, 0.2, 0.3], [0.42, 0, 0.3]], seed: 5, n: 14 });
+    for (const [x, y, z] of [[-26, 5, 21], [36, 0, 18]]) { const q = [m[0] + x, m[1] + y]; C.raw(`<path d="${smooth([[q[0] - z, q[1] + 4], [q[0] - z * 1.04, q[1] - z * 0.7], [q[0] - z * 0.4, q[1] - z * 1.16], [q[0], q[1] - z * 1.0], [q[0] + z * 0.45, q[1] - z * 1.16], [q[0] + z * 1.04, q[1] - z * 0.66], [q[0] + z, q[1] + 4], [q[0], q[1] + 9]], true, 0.9)}" fill="${Z.rad(C, [q[0] - z * 0.4, q[1] - z * 0.7], z * 1.7, [[0, '#f0a458'], [0.5, '#a8481e'], [1, '#4a1a0a']])}" stroke="${INK}" stroke-width="3.4"/><path d="M${q[0] + 1},${q[1] - z}l4,${-z * 0.55}" stroke="#2a180c" stroke-width="4" stroke-linecap="round"/><path d="M${q[0] - z * 1.2},${q[1] + 5}q${z * 1.2},9 ${z * 2.4},0" stroke="#f0b070" stroke-width="2.4" fill="none" opacity="0.8"/>`); } };
+  A3.pewterCup(C, foot, Wd, H, { e: 0.3, fill }); A3.pewterCup(C, foot, Wd, H, { e: 0.3, part: 'front' });
+  for (const [x, h, s] of [[520, 170, 4], [566, 230, 7], [604, 150, 11]]) PV.steamJet(C, [[x, cy - 4], [x - 14, cy - h * 0.35], [x + 12, cy - h * 0.7], [x - 6, cy - h]], 11, 30, { op: 0.2, seed: s });
+  b.top('n'); R.put({ arms: 'n' });
+  return C.svg(); };

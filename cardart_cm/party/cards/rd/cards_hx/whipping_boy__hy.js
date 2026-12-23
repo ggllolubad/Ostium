@@ -7,8 +7,8 @@ module.exports = () => {
   const p = [186, 520], k = 0.86, q = (x, y) => [p[0] + x * k, p[1] + y * k]; H.shade(C, p[0], p[1], 100 * k); HS.foeP(C, [q(0, 0), q(0, -110), q(-2, -200), q(-6, -268), q(-2, -306)], k, 1, { L: [420, 60], lit: '#fff4d0', eyes: 'wide', seed: 5, head: -4, rimW: 3.6, alw: 3.4 }, M => { HR.cleaverArm(C, M, k, q(-50, -244), q(-128, -178), q(-140, -262), -112, -1, 0.95); M.arm(q(38, -236), q(112, -190), q(126, -286), 'open'); }); HS.strawSlit(C, q(6, -174), k * 1.04, { dir: -10, seed: 9 });
   H.wellRing(C, [352, 566], 92, 92);
   H.shade(C, 500, 604, 110); HR.scarecrow2(C, [498, 610], 1.1, { lean: -9 });
-  const o = { at: [852, 428], scale: 1.16, mirror: true, hide: ['pin', 'poppet'] }, gf = [668, 350], gn = [726, 368]; H.shade(C, 850, 610, 180); const R = U.fit(C, 'hexweaver', { torso: 18, head: 2, skirt: 22 }, o, { n: gn, f: gf, feet: { n: [760, 604], f: [980, 600] } }); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit, solid: 1 });
+  const o = { at: [852, 428], scale: 1.16, mirror: true, hide: ['pin', 'poppet', 'hand_f'] }, gf = [668, 350], gn = [726, 368]; H.shade(C, 850, 610, 180); const R = U.fit(C, 'hexweaver', { torso: 18, head: 2, skirt: 22 }, o, { n: gn, f: gf, feet: { n: [760, 604], f: [980, 600] } }); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit, solid: 1 });
   H.carpetBeater(C, gn, [556, 326], 76); { const hp = [512, 316]; O.knockLines(C, hp, 12, 5); PV.halo(C, hp, 90, 0.5, '#fff0c0'); for (let i = 0; i < 34; i++) { const a = (118 + (i * 47) % 200), d = 30 + (i * 61) % 150; if ((i % 5 === 0 && d < 60) || (hp[0] + Math.cos(a * Math.PI / 180) * d * 1.1 < 484 && hp[1] + Math.sin(a * Math.PI / 180) * d < 292)) continue; H.straw(C, [hp[0] + Math.cos(a * Math.PI / 180) * d * 1.1, hp[1] + Math.sin(a * Math.PI / 180) * d * 0.9 - 10], a + ((i * 29) % 70) - 35, 22 + (i * 13) % 26, 3.6); } }
-  R.top(['hand_f']); R.top(['hand_n']);
+  HR.fingersOver(C, [662, 341], 104, 0.66, { len: [32, 38, 37, 30] }); R.top(['hand_n']);
   return C.svg();
 };

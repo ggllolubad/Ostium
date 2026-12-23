@@ -13,22 +13,24 @@
 // Layers: floor shadows -> the stool -> the alchemist -> the crate -> the rack's top face and holes -> the four phials
 // -> the rack's front face (hides their feet) -> the near lips of the holes -> the fifth phial and its glow -> his far
 // fist again round its neck.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, INK, smooth, poly } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), PV = require('../parts_pv'), M4 = require('../parts_al4'), Z = require('../parts_al6'), AR = require('../parts_alr'), { hy, f, INK, smooth, poly } = K;
 module.exports = () => {
   const land = [560, 170];
   const C = hy.card('al_quintessence', { land });
   P.inkDefs(C);
   const dbg = process.env.AL_DBG || '/dev/null', r = C.r, floorY = 598;
+  // ---- the place (AR, 2026-12-23): the top room of a tower on a clear night: a great open lancet full of stars, a brass armillary on the sill, books and jars, a rug of moonlight on the boards
+  { const c = AR.chamber(C, { v: [620, 236], H: 1.36, zb: 3.9, hw: 3.3, h: 3.2, wall: 'stone', col: '#62606a', floor: 'boards', fcol: '#544a40', ceil: null, L: [0.0, 1.9, 2.4], R: 5.6, warm: '#ffe6b0', cold: '#090a10', amb: 0.2, seed: 41, spill: 0.12, wins: [{ x: 0.75, y: 0.95, w: 1.5, h: 1.95, kind: 'lancet', sky: ['#101a38', '#4a6490'], bars: [1, 1], glow: 0, view: c => { const q = Z.rng(9); for (let i = 0; i < 120; i++) { const p = c.P(q() * 1.6 - 0.05, 0.95 + q() * 2, 3.88), z = 0.6 + q() * q() * 2.6; C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(z)}" fill="${q() < 0.8 ? '#f4f6ff' : '#ffe2b0'}" opacity="${f(0.5 + q() * 0.5)}"/>`); } const h0 = c.P(-0.1, 1.2, 3.88), h1 = c.P(1.6, 1.12, 3.88), b = c.P(0, 0.9, 3.88); C.raw(`<path d="M${h0.map(f)}Q${f((h0[0] + h1[0]) / 2)},${f(h0[1] - 26)} ${h1.map(f)}V${f(b[1])}H${f(h0[0])}Z" fill="#101624"/>`); } }] });
+    AR.jars(C, c, -2.9, -1.35, 1.95, 3.75, { seed: 5 }); AR.jars(C, c, -2.9, -1.35, 1.35, 3.75, { seed: 17 });
+    const p = c.P(2.3, 0.95, 3.4), R0 = 44; c.box(1.95, 2.7, 0, 0.95, 3.2, 3.6, '#5a4634'); for (const [rx, ry, a] of [[R0, R0, 0], [R0, R0 * 0.34, -24], [R0, R0 * 0.3, 40], [R0 * 0.34, R0, 12]]) for (const [w, k] of [[7, INK], [3.6, '#c8a050']]) C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1] - R0 - 24)}" rx="${f(rx)}" ry="${f(ry)}" transform="rotate(${a} ${f(p[0])} ${f(p[1] - R0 - 24)})" fill="none" stroke="${k}" stroke-width="${w}"/>`); C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1] - R0 - 24)}" r="9" fill="#e0b860" stroke="${INK}" stroke-width="3"/>`); A.lathe(C, p, [[0, 24], [5, 22], [9, 6], [24, 5]], { e: 0.24, col: '#a8803c', dark: '#241606', lite: '#f0d898', w: 3, top: 'none' }); }
   // ---- the alchemist seated: thighs level, shins down, upright, face turned up
   const sc = 1.0, base = { torso: 2, head: -20, thigh_n: -84, shin_n: 86, thigh_f: -80, shin_f: 82 }, o0 = { scale: sc, hide: ['flask', 'apron'], hand: 'hand_f' };
   const A0 = A.hero(C, base, Object.assign({ at: [330, 400] }, o0)), low = Math.max(A0.J('foot_n')[1], A0.J('foot_f')[1]) + 12 * sc;
   const o = Object.assign({ at: [330, 400 + floorY - low] }, o0), R0 = A.hero(C, base, o), hip = R0.J('pelvis'), kneeN = R0.J('shin_n'), hd = R0.J('head');
-  // near hand on his knee; far fist up ahead of his face
-  const bn = A.reach(C, base, 'n', [hip[0] + 52, hip[1] - 4], o, { ua: [-120, 180, 4], fa: [-150, 90, 4] });
-  const fT = [hd[0] + 150, hd[1] - 30];
-  const bf = A.reach(C, bn.pose, 'f', fT, o, { ua: [-180, 180, 4], fa: [-170, 170, 4] });
-  const R = A.hero(C, bf.pose, o), ff = R.fist('f');
-  require('fs').appendFileSync(dbg, `quint hip ${hip.map(Math.round)} knee ${kneeN.map(Math.round)} hd ${hd.map(Math.round)} bn ${bn.d.toFixed(1)} bf ${bf.d.toFixed(1)} ff ${ff.map(Math.round)} fT ${fT.map(Math.round)} feet ${R0.J('foot_n').map(Math.round)} ${R0.J('foot_f').map(Math.round)}\n`);
+  // near hand on his knee; far fist up ahead of his face, round the phial's neck
+  const ff = [hd[0] + 158, hd[1] - 22], pm = [ff[0] + 2, ff[1] - 20], pk = 1.12;
+  const glowPh = X => { X.raw(`<circle cx="${f(pm[0])}" cy="${f(pm[1] + 62 * pk)}" r="54" fill="#fffaf0" opacity="0.5" filter="${A.blurF(C, 14)}"/>`); A.phial(X, pm, -4, pk, { liq: '#fff6d8', level: pm[1] + 40 * pk, tint: '#e8f4f0', fn: C2 => { C2.raw(`<ellipse cx="0" cy="66" rx="20" ry="26" fill="#ffffff" opacity="0.9" filter="${A.blurF(C, 6)}"/><ellipse cx="-4" cy="62" rx="7" ry="11" fill="#ffffff"/>`); } }); };
+  const R = M4.man(C, base, { at: o.at, scale: sc, hide: ['flask', 'apron'], fore: [1, 1.3], lit: { dx: 6, dy: 4, rim: '#ffeec0' } }, { n: { to: [kneeN[0] - 26, kneeN[1] - 30], hand: 'open', turn: 10 }, f: { to: ff, grip: -92, held: glowPh } });
   P.ground(C, hip[0] + 20, 260, floorY + 4, 0.5);
   // ---- the stool: a round seat under his pelvis, three splayed legs to the floor, a stretcher between them
   const seatY = hip[1] + 26 * sc, sx = hip[0] - 4;
@@ -56,13 +58,9 @@ module.exports = () => {
   for (let i = 1; i < 5; i++) A.phial(C, [holeX(i) + 6, holeY - 96 * 0.92 + 14], 0, 0.92, { liq: liqs[i - 1], level: holeY - 46 + i * 3 });
   C.raw(`<path d="${poly(rFr)}" fill="#6e4628" stroke="${INK}" stroke-width="3"/><path d="M${f(rk.x0 + 4)},${f(rk.top + 24)}L${f(rk.x1 - 4)},${f(rk.top + 24)}" stroke="#d09a64" stroke-width="2"/>`);
   for (let i = 0; i < 5; i++) C.raw(`<path d="M${f(holeX(i) + 6 - 17)},${f(holeY)}A17,5.5 0 0 0 ${f(holeX(i) + 6 + 17)},${f(holeY)}" stroke="#c89060" stroke-width="2" fill="none"/>`);
-  // ---- the fifth phial, hung from the fist by its neck: clear, its essence shining
-  const pm = [ff[0] + 2, ff[1] - 16], pk = 1.05;
-  C.raw(`<circle cx="${f(pm[0])}" cy="${f(pm[1] + 62 * pk)}" r="120" fill="#fff4d0" opacity="0.28" filter="${A.blurF(C, 30)}"/><circle cx="${f(pm[0])}" cy="${f(pm[1] + 62 * pk)}" r="54" fill="#fffaf0" opacity="0.45" filter="${A.blurF(C, 14)}"/>`);
-  A.phial(C, pm, -4, pk, { liq: '#fff6d8', level: pm[1] + 40 * pk, tint: '#e8f4f0', fn: C2 => {
-    C2.raw(`<ellipse cx="0" cy="66" rx="20" ry="26" fill="#ffffff" opacity="0.9" filter="${A.blurF(C, 6)}"/><ellipse cx="-4" cy="62" rx="7" ry="11" fill="#ffffff"/>`); } });
+  PV.halo(C, [pm[0], pm[1] + 70], 190, 0.5, '#fff0c4');
   // a few motes of light rising in it
   for (let k = 0; k < 4; k++) C.raw(`<circle cx="${f(pm[0] - 10 + r() * 20)}" cy="${f(pm[1] + (52 + r() * 40) * pk)}" r="${f(1.4 + r() * 1.6)}" fill="#ffffff"/>`);
-  R.over(['hand_f']);
+  R.put({ arms: 'f' });
   return C.svg();
 };

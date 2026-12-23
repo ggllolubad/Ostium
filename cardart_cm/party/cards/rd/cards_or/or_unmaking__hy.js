@@ -16,6 +16,6 @@ module.exports = () => {
   C.raw('<ellipse cx="500" cy="594" rx="92" ry="12" fill="#000" opacity="0.6" filter="url(#soft)"/>'); N.springWire(C, [[296, 482], [312, 530], [352, 576], [410, 592], [440, 588]], { R0: 7, turns: 13, w: 3.2 }); for (const [x, y, rx, ry, t0] of [[486, 586, 56, 14, 0.2], [514, 580, 48, 13, 1.4], [494, 572, 40, 12, 2.8], [520, 566, 34, 10, 4], [500, 560, 26, 8, 5]]) { const q = Array.from({ length: 41 }, (_, i) => { const t = t0 + i / 40 * 6.6; return [x + Math.cos(t) * rx + Math.sin(i * 1.9) * 4, y + Math.sin(t) * ry + Math.cos(i * 1.9) * 3]; }); W1(q, 3.2); }
   for (const [x, y, z, k] of [[350, 520, 8, 20], [390, 548, 9, 140], [322, 566, 8, 250], [428, 526, 7, 60], [372, 590, 9, 310], [300, 594, 7, 190]]) N.openRing(C, [x, y], z, k);
   const p2 = [636, 436], p1 = [690, 318], R = Q.seer(C, { at: [884, 562], scale: 1.4, mirror: true, torso: 2, head: 4, lit: { dx: 6, dy: 5, rim: lit } }, { n: { to: p1, hand: 'pinch', dir: [0.2, 1] }, f: { to: p2, hand: 'pinch', dir: [0, 1] } });
-  R.draw({ mid: () => { W1([g, [572, 520], p2, [664, 380], p1, [712, 330], [722, 376], [716, 420]], 3.6); R.over('f', ['index', 'thumb']); } }); R.wrap(() => R.over('n', ['index', 'thumb']));
+  R.draw(); W1([g, [572, 520], p2, [664, 380], p1, [708, 330], [718, 372], [712, 414]], 3.4); K.lit(C, () => { R.over('f', ['index']); R.over('n', ['index']); }, { dx: 2, dy: 2, rim: lit, solid: 1 });
   return C.svg();
 };

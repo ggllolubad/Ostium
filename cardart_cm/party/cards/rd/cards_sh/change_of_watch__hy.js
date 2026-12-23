@@ -15,5 +15,7 @@ module.exports = () => { const C = hy.card('change_of_watch', { land: [560, 240]
   const arms = { f: { to: [hx, 276], hand: 'fist', grip: -90 }, n: { to: [hx + 1, 390], hand: 'fist', grip: -90 } };
   H.glow(C, 0.3, () => P4.man(C, F.pose, { at, scale: sp, lit }, { ...arms, mid: h => { h.arm('f'); h.arm('n'); h.back('f'); h.back('n'); } }).put()); H.halberd(C, a, b, 1, { w: 15 });
   P4.man(C, F.pose, { at, scale: sp, only: 'arms', glow: 0, lit: { dx: 0, dy: 0, rim: '#ffdca0' } }, { n: arms.n, f: { ...arms.f, front: true }, mid: h => { h.hand('f'); h.hand('n'); } }).put();
-  R.top('f', ['hand']);
+  // his gauntlet closed on the haft: ink only, no halo over the wood
+  require('../parts_du9').inkOnly(C, () => R.top('f', ['hand']));
+  { const fist = K.smooth([[549, 324], [557, 317], [572, 318], [582, 328], [584, 346], [570, 352], [556, 346], [550, 338]], true, 0.7); require('../parts_fix8').clipOut(C, fist, () => H.clip(C, 'M530,284H562L566,300L566,380H530Z', () => H.halberd(C, a, b, 1, { w: 15 }))); }
   return C.svg(); };

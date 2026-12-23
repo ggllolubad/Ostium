@@ -20,3 +20,5 @@
 - BM fists on cloth: `gripA: { n, f }` = square to the forearm (forearm's angle + 90), or the cuff flares off the arm. Far arm UNDER the cloth, only its fist over it.
 - A flapped cloak = the two fists far apart (high and low), folds fanned out of each, a loose uneven far edge, dull brown wool (red = meat, light grey = steel); its gas bank hollowed on the cloth's side. No white air streaks (claw marks).
 - Palms pushing: parts_fix8.layGlove laid on LAST, wrist on the end of the sleeve, fingers over the thing pushed. The rig's gloveOut 'open' has a pale stick thumb. No looseCorner over a gauntlet (a second cuff).
+- For SB's cards (m83), in parts_wo1: `axeDeep` (axe gone into boards that face us: split along the haft, cheek foreshortened, shadow), `thumbOn` (thumb over the front of a leaf, fist behind it), `thinRun` (one thin run of blood), `seaBurst` + `foamOver` (sea broken on a quay), `logStack`, `rubble`.
+- A halo over a held shaft: draw the fist, then the shaft again with parts_fix8 clipOut round the fist. Hands over a fire: its glow BEHIND the figures (H.mute round coalFire), or they fade.

@@ -15,7 +15,7 @@ module.exports = () => {
   for (let i = 0; i < 90; i++) { const x = r() * 1130, h = 10 + r() * 18; line(C, [[x, 460], [x - 5, 460 - h * 0.6], [x - 14, 458 - h]], 2.4, i % 2 ? '#4c5c28' : '#a8b058', 0.9); } for (let i = 0; i < 60; i++) { const y = 472 + r() * 132, k = (y - 460) / 140, x = r() * 1130, l = 50 + 130 * k; line(C, [[x, y], [x + l / 2, y - 1], [x + l, y]], 1.6 + 2.6 * k, i % 2 ? '#7c5c38' : '#fff0c8', 0.35); } for (const y of [520, 580]) line(C, [[-10, y + 4], [560, y], [1130, y - 5]], 10, '#7c5c3c', 0.4);
   // the foe, flung off the road behind
   { const Lm = { rim: '#fff0c0' }; B.foeLeg(C, Lm, [128, 505], [120, 540], [98, 566], 4, 0.6); B.foeLeg(C, Lm, [166, 505], [190, 530], [192, 566], -14, 0.62); }
-  path(C, S([[30, 330], [44, 280], [70, 262], [108, 262], [104, 350]], 0.4), '#14100c');
+  path(C, PL([[34, 340], [40, 280], [50, 250], [66, 240], [108, 240], [104, 350]]), '#14100c');
   const M = Y.foe(C, [[172, 530], [128, 478], [98, 406], [92, 334], [104, 300]], 0.66, 1, { L: [500, 60], lit, eyes: 'wide', seed: 5, head: -26, rimW: 3.6, glow: 0.3, shadow: false, near: { sh: [122, 352], el: [178, 372], wr: [212, 318], hand: 'open', drop: 0 } }); M.arm([70, 350], [22, 318], [36, 256], 'open');
   { const c = [196, 172], a = -28 * U.D2, u = [Math.cos(a), Math.sin(a)], q = (t, o) => [c[0] + u[0] * t - u[1] * o, c[1] + u[1] * t + u[0] * o]; body(C, PL([q(-74, -5), q(44, -4.4), q(44, 4.4), q(-74, 5)]), { col: '#7a5434', dark: '#1e1108', lite: '#ffe0a8', w: 3.4, r: 2 }); BW.battleAxe(C, q(-74, 0), q(32, 0), { sd: -1, W: 48, part: 'head' }); }
   const puff = (x, y, k, o = 0.7) => { for (const [a, b, z] of [[-60, -4, 30], [-34, -24, 34], [0, -34, 36], [34, -18, 30], [58, -2, 24], [0, -6, 40]]) C.raw(`<ellipse cx="${f(x + a * k)}" cy="${f(y + b * k)}" rx="${f(z * 1.25 * k)}" ry="${f(z * 0.8 * k)}" fill="${b < -20 ? '#fff0cc' : '#dcbc88'}" opacity="${o}" ${SOFT}/>`); };
@@ -24,13 +24,14 @@ module.exports = () => {
   for (const [x, y] of [[620, 566], [700, 560], [900, 556]]) puff(x, y, 0.6, 0.6); C.raw(`<ellipse cx="830" cy="582" rx="230" ry="12" fill="#2c1c10" opacity="0.5" ${SOFT}/>`);
   const gn = [500, 318], gf = [536, 284], bend = (a, b, s) => [a, L2(a, b, 0.5).map((v, i) => i ? v + s : v), b], rein = (a, b, s) => { const q = bend(a, b, s); line(C, q, 7, INK); line(C, q, 3.8, '#8c3a24'); line(C, q.map(p => [p[0], p[1] - 1]), 1.2, '#ffc890', 0.8); };
   const H2 = Q.gallop(C, [886, 550], 0.96, { col: '#b0a498', mane: '#4c4440', dark: '#241c1c', lite: '#fff4dc', gait: 1, seed: 7, blaze: false }); rein(gf, H2.bit, 18);
-  const H1 = Q.gallop(C, [796, 582], 1.02, { col: '#8a4e2c', lite: '#ffdca0', seed: 4 });
+  const H1 = Q.gallop(C, [796, 582], 1.02, { col: '#8a4e2c', lite: '#ffdca0', seed: 4 }); rein([gn[0] - 8, gn[1] - 3], H1.bit, 26);
   // the cart: floor, front board, she behind its side, reins through both fists
   const fl = 500, x0 = 236, x1 = 474;
   C.raw(`<ellipse cx="360" cy="592" rx="170" ry="11" fill="#2c1c10" opacity="0.55" ${SOFT}/>`);
   PV.fbar(C, [[x1 - 40, fl + 4], L2([x1 - 40, fl + 4], H1.trace, 0.5), H1.trace], [8, 7, 6], { pal: { base: '#7c5434', dark: '#1e1008', lite: '#b88c5c', edge: '#fff0c0' }, t: 3, grain: 4, seed: 6 });
   const o = { at: [352, 302], scale: 0.7, torso: 14, head: -4, rot: 3, lit: { dx: -4, dy: 5, rim: lit } }, R = Q.seer(C, o, { n: { to: gn, hand: 'fist', a: -30, dir: [0, 1] }, f: { to: gf, hand: 'fist', a: -30, dir: [0, 1] } });
-  R.draw({ mid: () => { rein([gn[0] - 10, gn[1] - 4], H1.bit, 26); const t = [[gn[0] - 4, gn[1] + 10], [gn[0] - 14, gn[1] + 48], [gn[0] - 6, gn[1] + 84]]; line(C, t, 7, INK); line(C, t, 3.8, '#8c3a24'); } });
+  R.draw({ mid: () => { const t = [[gn[0] - 4, gn[1] + 10], [gn[0] - 14, gn[1] + 48], [gn[0] - 6, gn[1] + 84]]; line(C, t, 7, INK); line(C, t, 3.8, '#8c3a24'); } });
+  clip(C, 'M501,290H560V360H501Z', () => rein([gn[0] - 8, gn[1] - 3], H1.bit, 26));
   // near side of the cart over her skirts
   body(C, S([[x0 - 10, 416], [x0 + 30, 428], [x1 - 60, 424], [x1 - 14, 380], [x1 + 14, 372], [x1 + 10, fl - 20], [x1 - 4, fl + 16], [x0 + 6, fl + 18], [x0 - 8, fl - 10]], 0.35), { col: '#8c6038', dark: '#22120a', lite: '#ffe8b0', w: 5.5, r: 10, sh: [-4, 6], inside: () => { for (const y of [448, 474]) { line(C, [[x0 - 12, y], [x1 + 14, y - 3]], 4, '#22120a', 0.85); line(C, [[x0 - 12, y + 4], [x1 + 14, y + 1]], 1.8, '#ffe0a8', 0.5); } for (const x of [x0 + 46, x0 + 122, x1 - 34]) { line(C, [[x, 410], [x + 2, 520]], 13, '#22120a'); line(C, [[x, 410], [x + 2, 520]], 8, '#6c4426'); } } });
   line(C, [[x0 - 10, 416], [x0 + 30, 427], [x1 - 60, 423], [x1 - 14, 380], [x1 + 14, 371]], 13, INK); line(C, [[x0 - 10, 416], [x0 + 30, 427], [x1 - 60, 423], [x1 - 14, 380], [x1 + 14, 371]], 7.5, '#a8743c');

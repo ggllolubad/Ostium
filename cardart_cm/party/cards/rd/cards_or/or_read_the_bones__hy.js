@@ -1,34 +1,27 @@
 'use strict';
-// Read the Bones. Chain: the Oracle bends over her casting cloth -> she opens her fist low over it and lets the
-// knucklebones fall -> they drop and come to rest among the old bones laid out on the cloth (the card's own: skull,
-// ribs, long bones) -> across the table the foe she has chosen already has its cleaver up: the cast tells her the blow
-// before it falls (Omen; more if it means to attack).
-// Anchor: her fist (rig, solved to hang over the cloth's near-left corner). The knucklebones fall straight down from
-// its underside onto the cloth's own quad. The cloth lies in the table top's perspective; the old bones lie on it
-// with a contact shadow under their traced lower edges (trace/or__or_read_the_bones.json).
-// Layers: foe (behind the table) -> table -> cloth -> shadows, old bones, landed knucklebones -> the Oracle -> the
-// falling knucklebones.
-const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), O = require('../parts_or'), { hy, f } = K;
+// Read the Bones (OR, 2026-12-23). A ring of standing stones on the moor before sunrise; the fallen lintel is her table, her red cloth on it, the old bones laid out. She bends and lets the knucklebones fall from her open hand among them -> beyond the stone the foe she has chosen already has its cleaver up: the cast tells her the blow before it falls.
+// Anchor: the falling bones. Layers: sky, moor, stones -> foe -> lintel, cloth, old bones -> landed knucklebones -> her -> falling knucklebones.
+const { K, A2, PV, Q, X, hy, f, foe, line, S, PL, body, path, clip, L2, INK, SOFT, rng, lg, D2 } = require('../parts_orr'), OO = require('../parts_or'), P = require('../r2parts');
 module.exports = () => {
-  const C = hy.card('or_read_the_bones', { land: [640, 300] }); P.inkDefs(C);
-  const id = 'or_read_the_bones', F = O.feats(id);
-  const yF = 344, yN = 646, x0 = 300, x1 = 1260, ins = 80;
-  hy.foe(C, 'raise', { at: [985, 612], h: 456 });
-  S.slab(C, x0, x1, yF, yN, { inset: ins });
-  // the cloth, in the table top's own perspective (u along the table, v from its far edge to its near edge)
-  const TQ = (u, v) => O.lerp(O.lerp([x0 + ins, yF], [x1 - ins, yF], u), O.lerp([x0, yN], [x1, yN], u), v);
-  const CL = O.cloth(C, [TQ(0.1, 0.1), TQ(0.74, 0.1), TQ(0.74, 0.86), TQ(0.1, 0.86)]);
-  // the old bones on it
-  const H = O.place(id, [640, 420], CL.Q(0.56, 0.5), -5, 0.34);
-  for (const k of Object.keys(F.lines)) { const u = F.lines[k].map(q => H.at(q)); C.raw(`<path d="${O.D(u.map(q => [q[0] + 3, q[1] + 5]))}" fill="none" stroke="#120406" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" filter="url(#soft)"/>`); }
-  O.drawPin(C, H);
-  // her fist over the cloth's near-left; the bones already cast lie under it
-  const drop = CL.Q(0.12, 0.6), o = { at: [258, 452], scale: 1.2, hide: ['hourglass', 'upperarm_f', 'forearm_f', 'hand_f', 'robe_front'], hand: 'hand_n' }, base = { torso: 26, head: 16, hand_n: 20 };
-  const b = O.reach(C, base, 'n', [drop[0], drop[1] - 118], o), R = O.hero(C, b.pose, o), hb = R.bbox('hand_n'), fx = (hb[0] + hb[2]) / 2, fy = hb[3] - 4;
-  const land = [[fx - 34, drop[1] + 14, 24, 1.05], [fx + 30, drop[1] - 16, -62, 0.95], [fx + 4, drop[1] + 40, 100, 1]];
-  for (const [x, y, a, k] of land) { C.raw(`<ellipse cx="${f(x + 2)}" cy="${f(y + 7 * k)}" rx="${f(15 * k)}" ry="${f(4.5 * k)}" fill="#120406" opacity="0.55"/>`); O.knuckle(C, [x, y], a, k); }
-  P.ground(C, 270, 150, 650, 0.35);
-  R.put();
-  const n = 3; for (let i = 0; i < n; i++) { const t = (i + 0.6) / (n + 0.4), y = fy + 10 + (drop[1] - 34 - fy) * t; O.knuckle(C, [fx + [-7, 9, -3][i], y], [70, -30, 150][i], 0.9 + 0.08 * i, { fall: 16 + 10 * i }); }
-  C._R = R; return C.svg();
+  const C = hy.card('or_read_the_bones', { land: [640, 300] }), r = rng(8), lit = '#ffdcb0'; P.inkDefs(C);
+  A2.sky(C, 330, '#303858', '#f0b490'); PV.halo(C, [700, 330], 420, 0.9, '#ffdca8'); for (const [x, y, w] of [[180, 90, 190], [470, 150, 170], [960, 70, 190], [820, 190, 150]]) path(C, S([[x - w, y + 7], [x - w * 0.5, y - 8], [x, y - 12], [x + w * 0.5, y - 6], [x + w, y + 5], [x, y + 11]]), '#e8a48c', `opacity="0.45" ${SOFT}`);
+  let st = ''; for (let i = 0; i < 40; i++) st += `<circle cx="${f(r() * 1120)}" cy="${f(r() * 140)}" r="${f(0.7 + r() * 1.2)}" fill="#fff" opacity="${f(0.3 + r() * 0.5)}"/>`; C.raw(st);
+  path(C, S([[-20, 300], [160, 272], [340, 296], [560, 280], [760, 300], [940, 268], [1140, 290], [1140, 420], [-20, 420]], 0.7), '#5c5870', 'stroke="#343450" stroke-width="3"'); path(C, S([[-20, 340], [240, 318], [520, 330], [800, 316], [1140, 334], [1140, 660], [-20, 660]], 0.7), lg(C, [[0, '#6c6450'], [0.4, '#4c4a3c'], [1, '#26261f']], 0, 320, 0, 612), 'stroke="#23241c" stroke-width="3"');
+  // the ring: rough uprights, two still joined by their lintel; the far ones smaller, sunk in the mist
+  const stone = (x, y, w, h, lean, c, s) => { const q = [[-0.5, 0], [-0.56, 0.4], [-0.46, 0.8], [-0.36, 0.98], [0.02, 1.02], [0.36, 0.94], [0.44, 0.7], [0.5, 0.3], [0.52, 0]].map(([a, b], i) => [x + (a + (r() - 0.5) * 0.06) * w + lean * b * h, y - (b + (i > 2 && i < 6 ? (r() - 0.5) * 0.05 : 0)) * h]); C.raw(`<ellipse cx="${x}" cy="${y + 2}" rx="${w * 0.7}" ry="${w * 0.1 + 3}" fill="#14140f" opacity="0.6" ${SOFT}/>`); body(C, S(q, 0.45), { col: c, dark: '#1c1a20', lite: lit, w: 2.6 + s * 2.6, r: w * 0.16, sh: [w * 0.1, 3], inside: () => { for (let i = 0; i < 6; i++) { const a = x + (r() - 0.5) * w * 0.7, b = y - r() * h * 0.9; line(C, [[a, b], [a + (r() - 0.5) * 12, b - h * 0.09], [a + (r() - 0.5) * 16, b - h * 0.17]], 1.6 + s, '#24222c', 0.55); } for (let i = 0; i < 5; i++) C.raw(`<ellipse cx="${f(x + (r() - 0.5) * w * 0.8)}" cy="${f(y - r() * h)}" rx="${f(3 + r() * w * 0.08)}" ry="${f(2 + r() * w * 0.06)}" fill="#a8a878" opacity="0.35"/>`); } }); };
+  stone(412, 344, 40, 104, 0.02, '#75707e', 0.2); stone(516, 340, 34, 88, -0.03, '#75707e', 0.2); body(C, PL([[388, 250], [538, 246], [540, 268], [386, 272]]), { col: '#7c7684', dark: '#24222c', lite: lit, w: 3.2, r: 5 }); stone(690, 346, 34, 78, 0.05, '#7c7684', 0.2);
+  stone(64, 420, 104, 330, 0.04, '#6c6874', 0.8); stone(1078, 420, 96, 300, -0.05, '#6a6672', 0.8);
+  for (let i = 0; i < 130; i++) { const x = r() * 1130, y = 346 + r() * r() * 200, k = (y - 330) / 160; line(C, [[x, y], [x + 1, y - 6 - k * 8], [x - 3 + r() * 6, y - 10 - k * 14]], 1.4 + k, i % 3 ? '#8c8458' : '#2c2c20', 0.7); }
+  const F = foe(C, [920, 620], 0.94, -1, { L: [700, 300], lit, head: 6, near: { el: [118, -240], wr: [158, -318], hand: 'open' } }); F.cleaver([-120, -330], [-104, -428], -76, 1, 1);
+  // the lintel: a long rough slab across two stumps, seen from her side
+  const top = [[322, 398], [520, 384], [840, 378], [1068, 390], [1112, 430], [1130, 520], [900, 532], [600, 538], [300, 532], [252, 512], [290, 440]], front = [[252, 512], [300, 532], [600, 538], [900, 532], [1140, 520], [1140, 584], [880, 596], [560, 600], [310, 594], [262, 572]];
+  body(C, S(front, 0.4), { col: '#575460', dark: '#16141a', lite: '#a89ca4', w: 6, r: 12, inside: () => { for (let i = 0; i < 16; i++) { const x = 270 + r() * 850, y = 540 + r() * 44; line(C, [[x, y], [x + 20, y + 4], [x + 46, y + 1]], 2.4, '#1c1a22', 0.6); } } }); path(C, 'M252,596Q700,630 1140,590V660H240Z', '#14130f', `opacity="0.7" ${SOFT}`);
+  body(C, S(top, 0.4), { col: '#8a8490', dark: '#2c2a34', lite: '#ffe8cc', w: 6, r: 12, sh: [4, -6], inside: () => { for (let i = 0; i < 90; i++) C.raw(`<ellipse cx="${f(260 + r() * 870)}" cy="${f(384 + r() * 150)}" rx="${f(2 + r() * 9)}" ry="${f(1 + r() * 3)}" fill="${['#6c6874', '#a49ca4', '#a8a878', '#5c5864'][i % 4]}" opacity="0.5"/>`); for (const q of [[[1040, 392], [1010, 430], [1030, 470], [1006, 530]], [[300, 470], [340, 490], [350, 530]]]) line(C, q, 3, '#2c2a34', 0.8); } });
+  const CL = OO.cloth(C, [[456, 398], [900, 394], [952, 520], [420, 524]]), id = 'or_read_the_bones', FT = OO.feats(id), H = OO.place(id, [640, 420], CL.Q(0.56, 0.46), -5, 0.3);
+  for (const k of Object.keys(FT.lines)) { const u = FT.lines[k].map(q => H.at(q)); C.raw(`<path d="${OO.D(u.map(q => [q[0] + 3, q[1] + 5]))}" fill="none" stroke="#120406" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" ${SOFT}/>`); } Q.T.noHalo(C, () => OO.drawPin(C, H));
+  const bone = (x, y, L, a, on) => { if (on) C.raw(`<ellipse cx="${x + 2}" cy="${y + L * 0.3}" rx="${L * 0.55}" ry="${L * 0.16}" fill="#1e060c" opacity="0.65" ${SOFT}/>`); Q.bone3(C, [x, y], L, a, { seed: x, light: [0.4, -0.8, 0.4], ink: 2.8, tones: ['#2c1c10', '#6c5838', '#a89468', '#d8c8a0', '#fff4d8'] }); };
+  bone(486, 462, 36, [20, 10, 30], 1); bone(530, 494, 40, [-30, 20, -24], 1); bone(462, 502, 36, [50, 0, 70], 1);
+  const R = Q.seer(C, { at: [218, 470], scale: 1.3, torso: 18, head: 8, lit: { dx: 5, dy: 5, rim: lit } }, { n: { to: [512, 352], hand: 'open', abs: 30, dir: [-0.2, 1] }, f: { to: [418, 424], hand: 'flat', abs: 34, dir: [0.2, 1] } }); R.draw();
+  bone(530, 392, 32, [40, 30, 110]); bone(506, 418, 33, [10, -30, 20]); bone(540, 440, 34, [-20, 50, 60]); for (const [x, y, l] of [[524, 366, 14], [500, 392, 14], [544, 408, 16]]) line(C, [[x, y], [x, y + l]], 2.4, '#fff0d0', 0.55);
+  return C.svg();
 };

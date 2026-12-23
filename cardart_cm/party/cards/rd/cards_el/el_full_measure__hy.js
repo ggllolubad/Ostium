@@ -10,7 +10,7 @@ module.exports = (course = 'fire') => {
   const b = c.P(0.18, 0.86, 2.1), T = P.tub8(C, b, 98, 96, { e: 0.3 }), R0 = T.C0, q = (x, y) => [R0[0] + x, R0[1] + y]; T.body(); T.rim();
   clip(C, T.inD, () => { E5.matter(C, course, T.inD, [R0[0] - 90, R0[1] - 40, R0[0] + 90, R0[1] + 42], { seed: 6 }); }); M.light(C, course, R0, 170, 0.6);
   const a = q(-206, 32), e = q(150, -50), at = t => lerp(a, e, t);
-  const m = P.him8(C, c, [-0.94, 2.1], { torso: 12, head: 4 }, { course, hipY: 290, dx: 0 }, { n: { to: at(0.06), grip: 167, bend: 1, len: 1.05 }, f: { to: at(0.27), grip: 167, bend: 1, len: 1.2 } });
+  const m = P.him8(C, c, [-0.94, 2.1], { torso: 12, head: 4 }, { course, hipY: 290, dx: 0 }, { n: { to: at(0.11), grip: 167, bend: 1, len: 1.05 }, f: { to: at(0.31), grip: 167, bend: 1, len: 1.2 } });
   m.draw({ near: false }); P.plank(C, a, e, 25, { seed: 5, col: '#b48a58' });
   m.top('f', ['hand']); m.top('n'); m.eye(); m.veins('n', course, 0.7);
   const h = F.at(18.4, 0.72); F.solid(() => P.take10(C, course, F, [h[0] + 10, h[1] + 100], 56, { seed: 6 }));

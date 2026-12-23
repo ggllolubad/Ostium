@@ -5,7 +5,7 @@ const K = require('../r2kit'), PV = require('../parts_pv'), A = require('../part
 module.exports = () => { const C = hy.card('w_barrow_vinegar_rag', { land: [760, 350], course: 'toxin' }), lit = '#c8f4cc';
   C.raw('<g transform="translate(-58,-66) scale(1.11)">'); I.moundField(C, {});
   const gas = { body: '#5cb058', shade: '#1c4c28', lite: '#d8ffb0' };
-  G.steamCloud(C, [[[1150, 120], [1040, 150], [960, 120], [900, 170], [930, 250], [880, 330], [900, 420], [860, 500], [900, 640], [1150, 640]]], { ...gas, seed: 6, thin: 0.36, op: 0.86, tear: 70, blur: 3 });
+  I.foulAir(C, [[[[1130, 180], [1040, 230], [960, 270]], 90, 0.8], [[[1130, 400], [1020, 400], [930, 380]], 110, 0.9], [[[1130, 560], [980, 560], [860, 520]], 80, 0.7]], []);
   const h = [662, 772], sc = 1.75, R = U.fit(C, 'duelist', { torso: 2, head: 0, cape: 6, sash: 8 }, { at: h, scale: sc, rot: 0, hide: ['rapier', 'dagger'] }, { n: [800, 640], f: [840, 560], feet: { n: [600, 1300], f: [720, 1300] } });
   K.lit(C, () => R.draw(), { dx: 6, dy: 4, rim: lit, solid: 1 });
   // the tails first, then the cloth over the face, the knot on top
@@ -15,6 +15,12 @@ module.exports = () => { const C = hy.card('w_barrow_vinegar_rag', { land: [760,
   // the knot, half tied: one end over the other
   { const kt = (q, c) => C.raw(I.P0(smooth(q, true, 0.8), c, 'stroke="#0a0c08" stroke-width="4.6" stroke-linejoin="round"')); kt([[650, 340], [664, 348], [660, 372], [650, 394], [636, 392], [640, 366]], '#a8a888'); kt([[618, 352], [634, 344], [654, 360], [662, 380], [650, 388], [630, 376]], '#dcdcc0'); G.line(C, [[624, 354], [640, 360], [654, 378]], 2.6, '#6c705c'); G.line(C, [[626, 350], [642, 354], [656, 368]], 2.4, '#fffff0', 0.9); }
   // the breath comes on in tongues at the cloth, and is turned back
-  G.steamCloud(C, [[[1000, 190], [930, 190], [870, 220], [830, 262], [812, 306], [806, 350], [808, 396], [820, 438], [850, 476], [910, 500], [1000, 490]]], { ...gas, seed: 15, thin: 0.22, op: 0.96, tear: 40, blur: 1.4 });
-  G.steamCloud(C, [[[840, 250], [812, 236], [790, 216], [800, 196], [830, 204], [870, 214]], [[838, 456], [812, 470], [796, 494], [812, 510], [846, 500], [880, 486]]], { ...gas, seed: 9, thin: 0.3, op: 0.85, tear: 26, blur: 1.6 });
+  const air = { body: '#a8c054', shade: '#5c7c38', lite: '#e8f4a8', ly: -1 };
+  G.steamCloud(C, [[[1140, 130], [1030, 170], [960, 230], [900, 270], [850, 320], [836, 360], [870, 410], [920, 450], [980, 520], [1140, 570]]], { ...air, seed: 15, thin: 0.5, op: 0.85, tear: 120, deep: 60, blur: 7 });
+  G.steamCloud(C, [[[1140, 230], [1020, 270], [930, 310], [870, 340], [880, 380], [950, 410], [1040, 460], [1140, 480]]], { ...air, seed: 23, thin: 0.56, op: 0.75, tear: 90, deep: 40, blur: 5 });
+  I.foulAir(C, [], [
+    [[[1120, 200], [980, 216], [900, 256], [850, 296], [806, 316], [794, 298], [806, 282]], 15, 0.8],
+    [[[1120, 320], [960, 336], [880, 340], [830, 348], [798, 352]], 18, 0.9],
+    [[[1120, 440], [980, 420], [900, 384], [850, 378], [802, 380]], 15, 0.8],
+    [[[1120, 540], [960, 506], [890, 452], [840, 420], [800, 414], [792, 434], [806, 450]], 14, 0.75]], { seed: 9 });
   C.raw('</g>'); return C.svg(); };

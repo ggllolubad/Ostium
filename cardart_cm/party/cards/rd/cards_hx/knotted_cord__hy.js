@@ -15,6 +15,6 @@ module.exports = () => {
   HS.ropeKnot(C, [FF[0] + 2, FF[1] + 58], 90, w * 0.76, 'all', { seed: 3 }); HS.ropeKnot(C, [NN[0] + 17, NN[1] - 55], 108, w * 0.76, 'all', { seed: 7 });
   const t = [kn[0] - 6, kn[1] + 4]; HS.ropeKnot(C, kn, 92, w * 1.2, 'back', { sw: -1, seed: 5 }); W.sword(C, h, t, { w: 16 }); HS.ropeKnot(C, [kn[0] + 2, kn[1] + 1], 92, w * 1.2, 'front', { sw: -1, seed: 5 });
    PV.gripFist(C, [h[0], h[1]], [h[0] - t[0], h[1] - t[1]], 1.0, { rim: '#ffecc4', op: 0.9 }); HR.swordFit(C, h, t, { g: 34, p: 44 });
-  O.knockLines(C, [kn[0] + 30, kn[1] - 34], 14, 5); { const r = PV.rng11(5); for (let i = 0; i < 6; i++) { const g = -2.8 + r() * 2.4, q = 40 + r() * 36, x = kn[0] + Math.cos(g) * q, y = kn[1] + Math.sin(g) * q; X.line(C, [[x, y], [x + 6, y - 5 - r() * 6], [x + 13 + r() * 6, y - 2]], 2.4, '#d8bc84'); } } for (const [w0, p, a, d] of [[hf, pF, af, -14], [hn, pN, an, 6]]) { HR.fingersOver(C, p, d, 0.62, { len: [32, 38, 37, 30] }); HR.wraps(C, w0, a, 16, { n: 3 }); }
+  O.knockLines(C, [kn[0] + 30, kn[1] - 34], 14, 5); { const r = PV.rng11(5); for (let i = 0; i < 4; i++) { const g = -1.35 + r() * 0.75, q = 40 + r() * 36, x = kn[0] + Math.cos(g) * q, y = kn[1] + Math.sin(g) * q; X.line(C, [[x, y], [x + 6, y - 5 - r() * 6], [x + 13 + r() * 6, y - 2]], 2.4, '#d8bc84'); } } for (const [w0, p, a, d] of [[hf, pF, af, -14], [hn, pN, an, 6]]) { HR.fingersOver(C, p, d, 0.62, { len: [32, 38, 37, 30] }); HR.wraps(C, w0, a, 16, { n: 3 }); }
   return C.svg();
 };

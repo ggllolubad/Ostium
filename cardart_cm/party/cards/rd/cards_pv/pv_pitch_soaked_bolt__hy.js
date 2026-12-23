@@ -5,7 +5,7 @@ const K = require('../r2kit'), A = require('../parts_pv'), X1 = require('../part
 module.exports = () => {
   const C = hy.card('pv_pitch_soaked_bolt', { land: [430, 280] }), lit = '#ffb468', r = A.rng11(6); A.siegeField(C, { seed: 8 }); C.raw('<rect x="-10" y="-10" width="1140" height="640" fill="#1c1420" opacity="0.5"/>'); A.halo(C, [420, 280], 470, 0.85, '#ff8a30'); G.soft(C, 760, 606, 230, 14, 0.7);
   const M = Y.foe(C, [[790, 740], [784, 610], [778, 480], [800, 366], [826, 306]], 1.08, -1, { L: [430, 300], lit, eyes: 'wide', seed: 5, head: 12, rimW: 4.6, alw: 4.4, glow: 0.14 });
-  M.axe([842, 384], [966, 408], [1002, 292], -88, 150, 88, -1, 74); M.arm([752, 392], [716, 540], [600, 470], null);
+  M.axe([842, 384], [966, 408], [1004, 296], -64, 150, 88, -1, 74); M.arm([752, 392], [716, 540], [600, 470], null);
   const c = [470, 330], w = 158, h = 214; A.roundShield(C, c, w, h, -8, { t: 26, lit, wood: '#7a5434', side: -1, seed: 5 });
   // where the bolt has gone in: a splash of pitch thrown out over the boards, thick, wet, running
   const p = [430, 262], u = [0.86, 0.5], q = []; for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2, z = (i % 3 === 0 ? 1.3 : i % 3 === 1 ? 0.78 : 0.94) * (0.82 + r() * 0.36); q.push([p[0] + Math.cos(a) * 74 * z, p[1] + Math.sin(a) * 58 * z + (Math.sin(a) > 0.3 ? 14 : 0)]); } C.raw(`<path d="${smooth(q, true, 0.9)}" fill="#0c0806" stroke="#050302" stroke-width="4"/><path d="${smooth([[392, 226], [416, 214], [444, 216]], false)}" stroke="#c8a478" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.8"/><path d="${smooth([[476, 296], [470, 310], [452, 318]], false)}" stroke="#8a6a48" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>`);

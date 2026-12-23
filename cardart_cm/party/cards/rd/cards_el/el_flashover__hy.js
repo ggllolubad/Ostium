@@ -5,7 +5,7 @@ const P = require('../parts_el10'), K = require('../r2kit'), PV = require('../pa
 module.exports = (course = 'fire') => {
   const C = hy.card('el_flashover', { land: [420, 300], course }), [c0, c1, c2, cl] = M.CC[course], hd = [704, 284]; const c = V.tapestryRoom(C, {});
   V.roomGoes(C, M, E4, E6, course, 'back', hd);
-  const o = s => ({ L: hd, lit: cl, eyes: 'wide', seed: s, rimW: 4, glow: 0.24, face: 1 }), n = { v: 0 }, on = (F, u, y, r) => { const p = F.at(u, y); n.v++; F.solid(() => P.take10(C, course, F, p, r, { seed: n.v + 3 })); return F; };
+  const o = s => ({ L: hd, lit: cl, eyes: 'wide', seed: s, rimW: 4, glow: 0.24, face: 1, hd: 0.58 }), n = { v: 0 }, on = (F, u, y, r) => { const p = F.at(u, y); n.v++; F.solid(() => P.take10(C, course, F, p, r, { seed: n.v + 3 })); return F; };
   // three foes, clear of one another: the far one with both arms up, the left one armed, the near one with its hand before it
   const F1 = P.foe10(C, null, [], { ...o(8), p: [560, 486], k: 0.66, head: -8, bend: [0, 3, -4, -18, -30], near: { sh: [16, -236], el: [100, -254], wr: [128, -344], hand: 'open' }, far: { sh: [-50, -236], el: [-124, -262], wr: [-140, -352], hand: 'open' } }); on(F1, 13, 0.1, 40);
   const F2 = P.foe10(C, null, [], { ...o(5), p: [142, 572], k: 0.9, head: -10, bend: [0, 4, -4, -20, -28], back: { arm: [[-60, -232], [-110, -262], [-112, -356]], axe: [-100, 84, 62, 1, 56] } }); F2.front([10, -232], [80, -190], [66, -286], 'open', true); on(F2, 14, 0, 52);

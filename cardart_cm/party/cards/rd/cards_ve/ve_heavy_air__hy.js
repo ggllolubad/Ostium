@@ -2,7 +2,7 @@
 // Thurible. In the crossing of a great church he hauls on the pull rope; at its other end a man-high censer flies up the nave, and its smoke comes down behind it like a breaking wave over four foes.
 // Anchor: the censer. Layers: nave -> ropes -> smoke behind -> foes -> smoke over them -> censer -> rope, him.
 const K = require('../r2kit'), PV = require('../parts_pv'), S = require('../surf'), M = require('../parts_ve4'), V = require('../parts_ve4a'), C6 = require('../parts_ve6'), { hy, f, INK } = K;
-module.exports = () => { const C = hy.card('ve_heavy_air', { land: [420, 330] }); C6.crossingNave(C, {}); const lit = '#ffd8a0';
+module.exports = () => { const C = hy.card('ve_heavy_air', { land: [420, 330] }); C6.crossingNave(C, { skip: [-1] }); const lit = '#ffd8a0';
   const cen = [236, 158], a = 50, LA = C6.lobesAlong;
   // the back of the wave
   const back = [...LA([[400, 214], [470, 190], [540, 180]], [18, 28, 40], 9, { seed: 3 }), ...LA([[800, 620], [806, 480], [772, 350], [700, 260], [600, 206], [520, 190]], [74, 80, 78, 66, 56, 44], 30, { seed: 5 }), ...LA([[690, 580], [702, 450], [680, 350], [610, 280]], [78, 76, 66, 54], 14, { seed: 6 })];
@@ -10,7 +10,7 @@ module.exports = () => { const C = hy.card('ve_heavy_air', { land: [420, 330] })
   const foe = (x, y, H, s, seed, b, o = {}) => V.foe(C, [x, y], H, s, { bend: b, L: [600, 60], lit, eyes: 'wide', seed, head: -8, far: null, ...o });
   const F1 = foe(594, 600, 320, 1, 9, [0, 8, 4, -10, -20]); F1.arm(F1.sh(1), [650, 434], [652, 510], 'open');
   const F2 = foe(420, 604, 330, 1, 7, [6, 0, -6, -16, -26]); F2.arm(F2.sh(1), [474, 436], [480, 512], 'open');
-  const F3 = foe(266, 604, 326, 1, 4, [0, 0, -4, -10, -16]); C6.foeSword(C, F3, F3.sh(-1), [196, 426], [184, 350], -98, 118, 10); F3.arm(F3.sh(1), [316, 436], [320, 512], 'open');
+  const F3 = foe(266, 604, 326, 1, 4, [0, 0, -4, -10, -16]); C6.foeSword(C, F3, F3.sh(-1), [202, 440], [186, 374], -99, 96, 10); F3.arm(F3.sh(1), [316, 436], [320, 512], 'open');
   const F4 = foe(76, 602, 322, 1, 6, [0, 0, 0, -6, -10]); F4.arm(F4.sh(1), [126, 436], [116, 362], 'open');
   // its crest coming over them, thin enough to see them through, and its foot running round their hems
   C6.softSmoke(C, [...LA([[660, 270], [580, 226], [510, 226], [450, 254], [404, 296]], [54, 48, 42, 32, 20], 17, { seed: 8 }), ...LA([[720, 330], [704, 430], [700, 530]], [50, 54, 56], 10, { seed: 9 })], { seed: 9, op: 0.95, dens: 1, thin: [3, -0.3], cols: ['#5c5058', '#bcb0a4', '#fff6e4'] });
