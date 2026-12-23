@@ -5,7 +5,7 @@ const K = require('../r2kit'), U = require('../parts_du2'), H = require('../part
 module.exports = () => {
   const C = hy.card('bloodletting', { land: [660, 420] }), lit = '#b8d0e0', sk = J.SK || '#b8967a'; N.rootDen(C);
   const s = 1.62, o = { at: [226, 566], scale: s, hide: ['pin', 'poppet', 'upperarm_n', 'forearm_n', 'hand_n', 'upperarm_f', 'forearm_f', 'hand_f'] }, R = U.fit(C, 'hexweaver', { torso: 22, head: 6 }, o, {});
-  const cx = 676, cy = 446, W = 176, sh = R.J('upperarm_n'), el = [sh[0] + 62, sh[1] + 128], wr = [cx - 184, cy - 22], arm = Z.bareArm(C, R, s, sh, el, wr, { sleeve: 0.5 }), q = arm.at;
+  const cx = 676, cy = 446, W = 176, sh = R.J('upperarm_n'), el = [sh[0] + 62, sh[1] + 128], wr = [cx - 172, cy - 34], arm = Z.bareArm(C, R, s, sh, el, wr, { sleeve: 0.5 }), q = arm.at;
   // far arm behind her: to the far side of the rim
   const fw = [cx - 78, cy - 62]; L6.farArm(C, [sh[0] + 104, sh[1] + 10], [sh[0] + 158, sh[1] + 104], fw, 1.4, { over: 0.24 });
   J.litClean(C, R, { dx: -6, dy: 4, rim: lit });
@@ -16,7 +16,7 @@ module.exports = () => {
   J.litClean(C, { draw() { arm.put(); } }, { dx: -2, dy: 3, rim: lit });
   let h; J.plain(C, () => { h = E6.hand6(C, wr, 14, 0.62, { sk, light: 0, side: 1, fg: { thumb: { d: -26, b: [14] }, index: { d: -2, b: [26, 26] }, middle: { d: 6, b: [28, 28] }, ring: { d: 14, b: [30, 28] }, little: { d: 24, b: [28, 26] } } }); h.draw(); });
   // the wound: ragged, torn at the shoulder, the claw that made it broken off in it; its blood finds its own way down over the back of the hand and in
-  const w0 = q(0.34, -0.02); Z.soaked(C, w0, 34, 5); N.ragWound(C, w0, 64, 32, 15, 6); N.talon(C, [w0[0] - 2, w0[1] + 2], 196, 62);
+  const w0 = q(0.34, -0.02); Z.soaked(C, w0, 34, 5); N.ragWound(C, w0, 64, 32, 15, 6); N.talon(C, [w0[0] - 3, w0[1] + 2], 188, 56);
   N.unevenRun(C, [q(0.44, 0.24), q(0.58, 0.44), q(0.7, 0.3), q(0.84, 0.66), q(0.97, 0.84), q(1.08, 0.72)], [[0, 7], [0.3, 5], [0.7, 8.6], [1, 4]], 3);
   N.unevenRun(C, [q(0.46, -0.3), q(0.6, -0.12), q(0.72, -0.34), q(0.88, -0.2), q(0.97, 0.12)], [[0, 5], [0.5, 3.4], [0.8, 5.4], [1, 2.4]], 5);
   N.unevenRun(C, [q(1.05, 0.5), q(1.2, 0.36), q(1.4, 0.62), q(1.62, 0.3), q(1.84, 0.42), h.P(-4, 6), h.P(26, 14)], [[0, 3], [0.2, 7.4], [0.45, 3.4], [0.7, 6.4], [1, 5]], 7);

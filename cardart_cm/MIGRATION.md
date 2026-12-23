@@ -1,9 +1,8 @@
-# Card-art redraw: start a new chat here (updated 2026-12-22, 19:00)
+# Card-art redraw: start a new chat here (updated 2026-12-22, 22:20)
 
 ## Paste this as the first message of the new chat
-> Continue the Ostium card art: the cards that were never redrawn, now the Duelist's 54. The Billman and the Bulwark are finished. Set up the workspace from the `cardart-workspace` branch of ggllolubad/ostium (its README.md), then
-> read cardart_cm/MIGRATION.md (sections 0000 and Ruling only), cardart_cm/sheets/du_pictures.md, cardart_cm/sheets/brief_du.md and cardart_cm/cheat/du.md. I have plenty of usage: run three or four builders at once and one independent
-> reviewer, all kept warm with SendMessage; look at every card full size before it ships; push in few, larger groups. Report only big milestones.
+> Continue the Ostium card art. Set up the workspace from the `cardart-workspace` branch of ggllolubad/ostium (its README.md), then read cardart_cm/MIGRATION.md down to the end of section 0000, and the last 40 lines of cardart_cm/sheets/for_cole.md.
+> I have plenty of usage: run four builders at once and independent reviewers, all kept warm with SendMessage; look at every card full size before it ships; push in few, larger groups. Report only big milestones.
 
 ## Ruling
 > **RULING (Cole, 2026-12-22 07:48). This replaces every content ban written in the night of 12-21/22.**
@@ -13,6 +12,15 @@
 > - The 35 restaged cards in the game stay as they are. Card names stay unless he says so (Noose is now Snare).
 > - Anything else that seems doubtful (gas, executions, witch-hunt themes): draw it as the card asks and mention it to him. Never restage a passed card without asking.
 > - Not affected: crude shapes, real hate symbols, and all drawing-quality faults.
+
+## Later rulings of the same night (full text in sheets/for_cole.md)
+- **Backgrounds:** every card gets a real drawn place behind it, old ones too (`sheets/blank_bg.txt`, 112).
+- **Self-harm:** the session's own limit: no picture of a hero cutting, piercing or burning himself, or of fresh wounds he made. Cole's standing rule for it (21:53): keep the card's idea and its blood, take the act away from the hero; the injury is from the fight, a foe, or unclear.
+  Do it without asking, tell him which cards. Never straight cuts, nothing on the inner forearm. A picture where nothing says self-inflicted (Bleed for Them) is fine. Say plainly what a limit is and where it comes from; never call it a choice about his game.
+- **Imagery:** raise only what an ordinary player would see unprompted or what he ruled out by name. "Defenceless foe with raised hands" is far-fetched to him: no weapon rule.
+- **Hexweaver:** face A2 is approved for everywhere. Here: her cards only. Her in-game figure, three paths, portraits and cover are the OTHER chat's work (sheets/hexface/install/INSTALL.md); do not touch the heroes here.
+- Judgment is mine on the rest: Witness Against It, Auto-da-fe, Blood Feather get the new pictures; Under Oath, Line Them Up, Clean Copy, Censer, Borrowed Strength, Stolen Hour keep theirs.
+- He wants to SEE the redrawn self-damage cards (Blood Offering, Old Wounds seen in first version; Blood Pact, Crow Skull, Pricked Thumb, Blood Debt, Cleansing Flame) before they go live.
 
 ## THE BAR (Cole, 2026-12-22, 19:47). Replaces every softer reading of "A-"
 > "I want little to no comment of criticism on any of the art in the game." A- means the only remarks left are matters of taste or finish: a hue that might differ, how one part of a garment looks, an item that may not suit this character best.
@@ -28,13 +36,19 @@
 3. Serious faults (missing limb, broken neck) are fixed as they turn up and ship with the next group; imagery concerns go to Cole first.
 4. Repair the rest from the list; last look across all 1,057.
 
-## 0000. Where it stands
-- **2026-12-22, 19:45: THE BULWARK IS FINISHED.** All 51 live (13efd2eb), every one A- or better from the blind reviewer, with Stand Fast and Midwinter repainted on Cole's yes ("Redo all suggested").
-- **NOW: the Duelist's 54.** Pictures decided in sheets/du_pictures.md, brief in sheets/brief_du.md. Four builders, 8 cards each, each with its own parts file (parts_du5 to parts_du8). du_untouchable (Sidestep) is redone in the same batch (Cole's yes).
-- **What worked for the Bulwark** (51 cards in about an hour): the director looks at every first draft and sends named faults with the next 5 cards; the reviewer grades 8 to 16 at a time, shipped cards mixed in; 2 to 3 rounds; the builder ends at about 550k tokens (two batches).
-  New shared helper parts_grip.js (`overEdge`, `strapGrip`): the commonest fault was a fist laid ON the door. Mace head: parts_bw5 `flangeHead`. Stage the card's NAME, not its old id.
-- **Live cards the reviewer would send back, not touched, ask Cole:** sheets/for_cole.md (Long Reach first).
-- After the Duelist: Hexweaver 51, Vessel 87, Elementalist 40, Oracle 30, Alchemist 20, Shared 40, World 67: write one picture table a calling first (sheets/interim_t1.json has the ids).
+## 0000. Where it stands (22:20)
+**Live:** Bulwark, Billman, Duelist complete; 45 more repaired older cards (group 3, build 51259903870 passed). 1,057 cards, 0 faults in artcheck.
+**Clean, not shipped:** `sheets/live_clean.txt` (older cards), `sheets/hx_clean.txt` (hers without a face), `sheets/hx_wait_face.txt` (hers, now rendered with A2 in out/hxA2; look, then ship).
+**Being drawn when this was written** (a new chat has none of these helpers; whatever is in the files is what counts):
+- Hexweaver: her 51 new cards are drawn; `hx_A2.md` (9 face faults), `hx_m43.md`, `hx_repairs.md` section "ALL (after m38)", `hx_live.md` ROUND 2, and the self-damage cards. All 84 of her cards re-rendered with A2: `out/hxA2`; review m48 (30 older ones) running.
+- Elementalist: `el_pictures.md` (40), `brief_el.md`. Group A drawn (parts_el7), group B drawn (parts_el8, second round after my look). Groups C and D not begun. Every card in 7 versions.
+- Pursuivant: rows of `pv_repairs.md` down to pv_lantern_quarrel are done (28 in review m49); go on from pv_double_charge. His body and bow: parts_pv4, parts_pv5.
+- Older cards: `al_repairs5.md` (11) and `live_repairs25.md` (17, with the new Scourge) are being repaired (parts_fix9). Next: `al_repairs4.md` (45), `el_repairs.md` (61), `or_repairs.md` (72, arms at the source first), `ve_repairs.md` (18, arms at the source first), live_repairs 9, 11, 15, 18, 21, 24.
+**Next never-redrawn:** Elementalist C, D; Vessel 85 (`ve_pictures.md`, `brief_ve.md` ready); then World about 67, Shared about 41, Oracle 30, Alchemist 20 (ids in `interim_t1.json`; pictures to be decided first, one table per hero, like ve_pictures.md).
+**At the end:** renders again for the shared cleaver and hand; last look over all 1,057.
+**How a round goes:** builder reports -> I look at every card full size (`sheets/two.py`) -> `sheets/audit/blind.py mNN B:id ...` (next free: m50) -> strict reviewer who saw no source -> faults to the builder -> clean ids to live_clean -> ship about 40 to 60 at once (steps: README, `ship.py`, `mkimport.py`, `artcheck.py`, Patch-Note trailer, push to living-ink, both builds must pass).
+**Do not:** let helpers write through symlinks into the game repo; edit party/dirAC2.js as if it were the game's (here it is a real file with the new head).
+
 ### Before that
 - **2026-12-22, 19:00: THE BILLMAN IS FINISHED.** All 104 cards live (C to F in bd74c980, G to J in the next art commit), every one A- or better from the blind reviewer. Every card in the game has art.
 - **USAGE (Cole, 2026-12-22, 17:36): he has a lot of usage now and wants more builders at once, same quality.** What worked: three builders with 8 cards each side by side (15 minutes), one reviewer on all of it, one round of named
