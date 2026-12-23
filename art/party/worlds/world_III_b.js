@@ -2111,7 +2111,7 @@ function bestFamilies() {
 
 module.exports = {
   heroes: [
-    { key: 'best_families', name: 'The Best Families', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: bestFamilies },
+    { key: 'best_families', name: 'The Best Families', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: require('./best_families').build },
     { key: 'great_copper', name: 'The Great Copper', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: greatCopper },
     { key: 'strigil_master', name: 'The Strigil-Master', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: strigilMaster },
     { key: 'invalid_countess', name: 'The Invalid Countess', tier: 'elite', w: 1700, h: TIERS.elite[1], flip: true, build: invalidCountess }, // widened at the elite scale (guide 2): the bible's 2.5 length

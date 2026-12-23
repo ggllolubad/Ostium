@@ -2339,7 +2339,7 @@ module.exports = {
     { key: 'strand_wife', name: 'The Strand-Wife', tier: 'elite', w: 1600, h: TIERS.elite[1], flip: true, build: strandWife },
     { key: 'lantern_cow', name: 'Lantern Cow', tier: 'large', w: 1600, h: TIERS.large[1], flip: true, build: lanternCow },
     { key: 'ship_breaker', name: 'Ship-Breaker', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: shipBreaker },
-    { key: 'storm_petrels', name: 'Storm Petrels', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: stormPetrels },
+    { key: 'storm_petrels', name: 'Storm Petrels', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: require('./storm_petrels').build },
     { key: 'rock_octopus', name: 'Rock Octopus', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: rockOctopus },
     { key: 'drowned_drummer', name: 'Drowned Drummer', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: drownedDrummer },
     { key: 'cragsman', name: 'Cragsman', tier: 'human', w: 900, h: TIERS.human[1], flip: true, build: cragsman },

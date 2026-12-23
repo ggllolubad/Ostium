@@ -1524,7 +1524,7 @@ function coldStar() {
 
 module.exports = {
   heroes: [
-    { key: 'cold_star', name: 'The Cold Star', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: coldStar },
+    { key: 'cold_star', name: 'The Cold Star', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: require('./cold_star').build },
     { key: 'rime_shade', name: 'Rime Shade', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: rimeShade },
     { key: 'starless_eye', name: 'Starless Eye', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: starlessEye },
     { key: 'void_mammoth', name: 'Void Mammoth', tier: 'elite', w: TIERS.elite[0], h: 1700, flip: true, build: voidMammoth },

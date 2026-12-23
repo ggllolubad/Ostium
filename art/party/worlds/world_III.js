@@ -1539,7 +1539,7 @@ function cauldronBearer() {
 
 module.exports = {
   heroes: [
-    { key: 'simmering_matron', name: 'The Simmering Matron', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: simmeringMatron },
+    { key: 'simmering_matron', name: 'The Simmering Matron', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: require('./simmering_matron').build },
     { key: 'bath_mistress', name: 'The Bath-Mistress', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: bathMistress },
     { key: 'cauldron_bearer', name: 'Cauldron Bearer', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: cauldronBearer },
     { key: 'scalded_attendant', name: 'Scalded Attendant', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: scaldedAttendant },

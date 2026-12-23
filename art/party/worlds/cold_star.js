@@ -1,0 +1,112 @@
+// World XII, the Cold Star, redrawn (2026-12-23). "The black star came down to see what was making all the noise." The disc, its
+// eye and its Tooth stay as players know them. New: a corona of ragged white fire instead of hairs, rings of real broken
+// ice, and under it, at the company's own size, the camp it came down on: a hide tent with its skins drawn up off the poles,
+// a sledge, a cold hearth, two people who looked up. Everything loose lifts toward the star, which ties the sky to the
+// floor. The snow lies in drifts that thin away over whatever floor it is set on: no slab.
+// Bones as before (disc > corona, ring_1..3, tooth, eye > lid_u, lid_l; what is drawn before the disc rides on root).
+'use strict';
+const { K, E, INK, T2, rnd, clipDraw, glow, rib, beam, snowOn, icicle, rope } = require('./kit_foe3');
+const D = require('./kit_flesh3');
+const { add, sub, mul, lerp, rot, mix, ell, frame, Fig, deg } = E;
+const W = 1600, H = 1600, GY = 1570, BLK = '#040405';
+
+function coldStar() {
+  const f = new Fig(K.foeBase(1200, { groundY: GY, grimeY: null, shadowTint: '#262a34' }));
+  const DC = [800, 470], R = 500, ice = '#e8edf0', iceD = '#8d98a6', iceDD = '#4b5563';
+  f.joint('disc', DC); for (const b of ['corona', 'ring_1', 'ring_2', 'ring_3', 'tooth', 'eye']) f.joint(b, DC, 'disc');
+  f.joint('lid_u', [DC[0] + 4000, DC[1]], 'eye').joint('lid_l', [DC[0] + 4000, DC[1]], 'eye');
+  const P = (a, r) => add(DC, [Math.cos(a) * r, Math.sin(a) * r]);
+  const hide = D.pal('#a39d93', { d: '#625f60', dd: '#33343c', l: '#e2dfd6' }), fur = D.pal('#8f8c88', { d: '#55565e', dd: '#2c2e38', l: '#e6e7e6' });
+
+  // =========== the ground
+  f.bone('root');
+  // snow drawn up toward the star in threads
+  for (let i = 0; i < 30; i++) { const x = rnd(f, 330, 1290), y = rnd(f, 1300, 1530), c = 800 + (x - 800) * 0.62, l = rnd(f, 160, 420); f.stroke([[x, y], [x + rnd(f, -14, 14), y - l * 0.35], [lerp([x, 0], [c, 0], 0.5)[0] + rnd(f, -14, 14), y - l * 0.7], [c, y - l]], rnd(f, 2, 6), i % 3 ? '#f4f7f8' : '#8d98a6', { op: rnd(f, 0.3, 0.7) }); }
+  const drift = (pts, h, o = {}) => { const top = pts, lo = pts.map((p, i) => { const t = i / (pts.length - 1); return [p[0], p[1] + h * Math.pow(Math.sin(Math.PI * Math.max(0.02, Math.min(0.98, t))), 0.7)]; }).reverse(), poly = [[...top[0], 1], ...top.slice(1, -1), [...top[top.length - 1], 1], ...lo.slice(1, -1)]; f.part(poly, { fill: '#c9d2d9', shadow: '#6d7b8e', light: '#f7fafb', shade: 0.42, maxShade: h * 0.5, inkW: 0, inkHeavy: 0, cast: false, hatch: false, gritOp: 0.2 });
+    const n = Math.floor(pts.length * 0.86); f.line(pts.slice(1, n), 2.4, INK, { op: 0.7 }); f.stroke(pts.slice(1, n).map(p => add(p, [0, 6])), 7, '#ffffff', { op: 0.75 });
+    clipDraw(f, poly, () => { const b = E.bbox(poly); for (let i = 0; i < (b[2] - b[0]) / 26; i++) { const x = rnd(f, b[0], b[2]), y = rnd(f, b[1] + h * 0.3, b[3]), l = rnd(f, 24, 90); f.stroke([[x - l, y + 2], [x, y - 3], [x + l * 0.7, y + 3]], rnd(f, 2, 5), i % 2 ? '#7f8da0' : '#ffffff', { op: 0.6 }); } }); return poly; };
+  // ends that thin out: wind-drawn tails of snow on the bare floor
+  const tails = (x, y, s, n) => { for (let i = 0; i < n; i++) { const l = rnd(f, 40, 130), yy = y + rnd(f, -16, 16), xx = x + s * rnd(f, 0, 90); f.stroke([[xx - s * l * 0.4, yy + 2], [xx + s * l * 0.4, yy - 2], [xx + s * l, yy + 1]], rnd(f, 3, 9), i % 3 ? '#e3e9ed' : '#8794a6', { op: 0.6 }); } };
+  tails(262, 1548, -1, 13); tails(1352, 1548, 1, 13);
+  drift([[180, 1546], [300, 1516], [430, 1490], [560, 1498], [700, 1482], [860, 1494], [1010, 1470], [1170, 1486], [1310, 1510], [1430, 1548]], 66);
+
+  // ---- the tent: poles crossed and lashed at the top, one skin still tied on, the rest torn off upward
+  const AP = [1020, 1064], feet = [[838, 1520], [902, 1540], [980, 1548], [1072, 1546], [1150, 1534], [1204, 1514]];
+  const pole = (a, b, w) => { const Q = rib([a, lerp(a, b, 0.5), b], [w, w * 0.86, w * 0.62], 8), p = Q.band(0, 1, 1, -1); f.part(p, { fill: '#6a625a', shadow: '#26252b', light: '#b5ada0', shade: 0.4, inkW: 2, inkHeavy: 3.4 }); for (let i = 0; i < 7; i++) { const u = rnd(f, 0.05, 0.8); f.stroke([Q.on(u, rnd(f, -0.6, 0.6)), Q.on(u + 0.12, rnd(f, -0.6, 0.6))], 2.2, '#26252b', { op: 0.7 }); } f.stroke(Q.edge(0.05, 0.95, 0.6, 10), 3, '#e8edf0', { op: 0.7 }); };
+  const past = (b, k) => add(AP, mul(E.norm(sub(AP, b)), k));
+  pole(feet[1], past(feet[1], 96), 9); pole(feet[4], past(feet[4], 84), 9); 
+  // inside: dark, with the frost on the far skin
+  f.part([AP, [1000, 1180], [930, 1380], [880, 1524], [1160, 1524], [1110, 1370], [1050, 1190]], { fill: '#26262d', shadow: '#0c0c11', light: '#4a4c56', shade: 0.3, inkW: 2, inkHeavy: 3, cast: false }); for (let i = 0; i < 14; i++) { const x = rnd(f, 950, 1100), y = rnd(f, 1300, 1500); f.stroke([[x, y], [x + rnd(f, -8, 8), y - 40]], 3, '#5d6470', { op: 0.6 }); }
+  pole(feet[0], past(feet[0], 110), 10); pole(feet[5], past(feet[5], 100), 10);
+  // the near skin on the right, frozen stiff
+  { const s = [add(AP, [4, 18]), [1078, 1170], [1130, 1300], [1186, 1440], [1214, 1520, 1], [1170, 1530], [1120, 1542], [1076, 1548, 1], [1066, 1450], [1052, 1330], [1034, 1200]]; f.part(s, D.leather(f, hide, { inkW: 2.4, inkHeavy: 4.4, maxShade: 40, shade: 0.3 })); clipDraw(f, s, () => { for (const [p, w] of [[[[1030, 1110], [1080, 1280], [1100, 1530]], 18], [[[1040, 1120], [1120, 1320], [1160, 1520]], 18], [[[1064, 1380], [1100, 1420], [1190, 1450]], 14]]) T2.fold(f, p, w, hide.c); f.line([[1052, 1300], [1100, 1290], [1140, 1300]], 3, INK, { dash: '10 7', op: 0.8 }); f.line([[1062, 1440], [1120, 1424], [1180, 1430]], 3, INK, { dash: '10 7', op: 0.8 }); for (let i = 0; i < 60; i++) { const y = rnd(f, 1380, 1540), x = rnd(f, 1064, 1210); f.stroke([[x, y], [x + 3, y - 18]], 3.4, '#f1f5f6', { op: 0.8 }); } }); }
+  // the skins torn loose and drawn up: one long stiff sail with lashings trailing off it
+  { const s = [add(AP, [-6, 22]), [960, 1180], [908, 1300], [862, 1420], [836, 1500, 1], [800, 1470], [812, 1400, 1], [776, 1350], [770, 1270], [800, 1190, 1], [780, 1130], [820, 1060], [872, 1024, 1], [884, 1072], [930, 1050], [974, 1060]]; f.part(s, D.leather(f, hide, { fill: '#918b83', inkW: 2.4, inkHeavy: 4.4, maxShade: 46, shade: 0.3 })); clipDraw(f, s, () => { D.plane(f, [[760, 1500], [780, 1280], [850, 1160], [900, 1120], [880, 1240], [840, 1500]], hide.dd, 0.5); for (const [p, w] of [[[[1000, 1090], [900, 1160], [820, 1320], [810, 1440]], 20], [[[990, 1086], [880, 1110], [800, 1220]], 18], [[[1000, 1096], [930, 1230], [860, 1430]], 18], [[[960, 1070], [880, 1080], [830, 1090]], 13]]) T2.fold(f, p, w, hide.c); });
+    for (const [a, b, c] of [[[872, 1024], [846, 968], [868, 906]], [[800, 1190], [742, 1140], [736, 1070]], [[812, 1400], [764, 1352], [752, 1290]], [[780, 1130], [738, 1040], [764, 990]]]) { f.stroke([a, lerp(a, b, 0.6), b, c], 8, INK); f.stroke([a, lerp(a, b, 0.6), b, c], 4.4, '#b5ada0'); }
+    snowOn(f, [[790, 1120], [826, 1056], [872, 1022]], 14); }
+  rope(f, [add(AP, [-26, -4]), add(AP, [0, 8]), add(AP, [30, -2])], 11, { col: '#8c8474' }); rope(f, [add(AP, [-24, 10]), add(AP, [2, 20]), add(AP, [26, 10])], 11, { col: '#8c8474' }); for (const p of [feet[0], feet[5]]) snowOn(f, [add(p, [-34, 8]), p, add(p, [34, 8])], 26);
+  for (const [b, k] of [[feet[0], 104], [feet[1], 90], [feet[4], 78], [feet[5], 94]]) { const e = past(b, k); snowOn(f, [add(e, [-12, 0]), add(e, [0, -2]), add(e, [12, 2])], 11); }
+
+  // ---- those who looked up. Kneeling or stood in their furs, hoods fallen back, hoar to the bone, what was in the hood gone
+  const person = (o) => { const { x, y, s, dir } = o, q = pts => pts.map(p => [x + p[0] * s * dir, y + p[1] * s, p[2] || 0]), kneel = o.kneel;
+    const body = kneel ? [[-30, -236], [-70, -196], [-92, -120], [-104, -40], [-112, 0, 1], [70, 0, 1], [104, -18], [96, -60], [44, -96], [50, -150], [44, -204], [10, -240]] : [[-34, -430], [-72, -390], [-84, -290], [-92, -180], [-104, -92, 1], [-56, -84], [0, -90], [56, -82], [86, -92, 1], [76, -190], [70, -300], [58, -390], [14, -432]];
+    if (!kneel) for (const [lx, w] of [[-34, 30], [30, 30]]) { f.part(q([[lx - w, -120], [lx + w, -120], [lx + w * 0.9, -40], [lx + w * 1.9, -8], [lx + w * 1.8, 0, 1], [lx - w, 0, 1]]), D.cloth(f, fur, { fill: '#6f6c69', inkW: 2, inkHeavy: 3.6 })); for (const yy of [-84, -50]) f.stroke(q([[lx - w, yy], [lx, yy + 5], [lx + w, yy]]), 6, '#c9c2b2', { op: 0.8 }); }
+    f.part(q(body), D.cloth(f, fur, { inkW: 2.2, inkHeavy: 4.2, maxShade: 34 }));
+    clipDraw(f, q(body), () => { const yt = kneel ? -230 : -420, yb = kneel ? 0 : -90; for (let i = 0; i < 90; i++) { const px = rnd(f, -100, 90), py = rnd(f, yt, yb); f.stroke(q([[px, py], [px + rnd(f, -4, 4), py + 11], [px + rnd(f, -7, 7), py + 22]]), 3.4 * s, i % 3 ? fur.dd : fur.l, { op: 0.55 }); } D.plane(f, q([[-120, yb], [-110, yt * 0.7], [-60, yt], [-40, yt * 0.6], [-66, yb]]), fur.dd, 0.5); f.stroke(q([[-100, yt * 0.52], [-20, yt * 0.47], [74, yt * 0.53]]), 20 * s, '#3b3a40'); f.stroke(q([[-90, yt * 0.53], [-20, yt * 0.485], [64, yt * 0.54]]), 5 * s, '#a7a49c', { op: 0.8 }); f.stroke(q([[-108, yb - 16], [-20, yb - 8], [80, yb - 16]]), 22 * s, '#dfe3e3', { op: 0.9 }); });
+    // arms: one hanging, one lifted a little, palm out, mittened
+    const sh = kneel ? -190 : -376; const A = o.arm || [[18, sh], [64, sh + 66], [112, sh + 6]]; f.part(K.chain(q(A), [58 * s, 50 * s, 40 * s], { steps: 6, bp: [[0, 1, 0.12, 0.2]], bq: [[0, 1, 0.12, 0.2]] }), D.cloth(f, fur, { inkW: 2, inkHeavy: 3.6, maxShade: 14 })); const e = A[2]; f.part(q([[e[0] - 20, e[1] + 8], [e[0] - 16, e[1] - 26], [e[0] + 6, e[1] - 48], [e[0] + 26, e[1] - 40], [e[0] + 26, e[1] - 6], [e[0] + 12, e[1] + 12]]), D.leather(f, hide, { fill: '#77716a', inkW: 1.8, inkHeavy: 3 })); f.stroke(q([[e[0] - 22, e[1] + 4], [e[0] - 4, e[1] + 12], [e[0] + 18, e[1] + 14]]), 13 * s, '#dfe3e3');
+    // the head thrown back in its hood, ringed with fur
+    const hy = kneel ? -268 : -462, hq = v => q(v.map(p => { const r = rot([p[0], p[1]], -0.62); return [r[0] + 6, r[1] + hy, p[2]]; }));
+    f.part(hq([[34, -50], [0, -66], [-44, -58], [-70, -24], [-70, 20], [-48, 54], [-6, 62], [34, 48]]), D.leather(f, hide, { fill: '#8b857d', inkW: 2.2, inkHeavy: 4 })); T2.fold(f, hq([[-10, -60], [-36, -10], [-20, 52]]), 9 * s, hide.c);
+    f.flat(hq([[30, -44], [44, -20], [46, 10], [34, 42], [14, 30], [6, -4], [14, -34]]), '#07070a'); 
+    for (let i = 0; i < 15; i++) { const t = i / 14, p = [[36, -54], [18, -40], [8, -4], [16, 32], [36, 50]], k = t * 4, j = Math.min(3, Math.floor(k)), c = lerp(p[j], p[j + 1], k - j); f.stroke(hq([[c[0] - 16, c[1]], [c[0] - 2, c[1] + 1], [c[0] + 9, c[1] + rnd(f, -7, 7)]]), 11 * s, i % 2 ? '#e4e8e8' : '#9ea3a8'); } 
+    for (const px of [-60, -20, 20]) snowOn(f, q([[px - 26, (kneel ? -214 : -404) + Math.abs(px + 10) * 0.5], [px, (kneel ? -226 : -416) + Math.abs(px + 10) * 0.5], [px + 26, (kneel ? -214 : -404) + Math.abs(px + 10) * 0.6]]).sort((a, b) => a[0] - b[0]), 12 * s);
+    // the breath and the warmth going out of the hood, upward
+    for (let i = 0; i < 4; i++) f.stroke(hq([[34, -10 + i * 6], [80, -20 + i * 10], [130 + i * 14, -14 + i * 8], [190 + i * 26, -30 + i * 6]]), 6 * s, '#f4f7f8', { op: 0.55 - i * 0.08 }); };
+  person({ x: 640, y: 1540, s: 0.94, dir: 1 }); person({ x: 474, y: 1552, s: 0.98, dir: 1, kneel: true, arm: [[-6, -186], [30, -120], [66, -84]] });
+  // the sledge, loaded, its trace cut
+  { const y = 1530; const run = (dy, col) => { const p = [[1166, y + dy], [1260, y + 6 + dy], [1360, y + 4 + dy], [1412, y - 16 + dy], [1434, y - 58 + dy], [1420, y - 78 + dy]]; f.line(p, 19, INK); f.line(p, 12, col); f.stroke(p.map(q => add(q, [0, -3])), 4, '#e8edf0', { op: 0.75 }); }; run(-26, '#4c4741'); for (const x of [1200, 1270, 1340]) beam(f, [x, y - 2], [x + 6, y - 62], 13, { col: '#6a625a', knots: 0 }); beam(f, [1160, y - 64], [1400, y - 66], 16, { col: '#7a7168', knots: 0 }); run(4, '#6a625a');
+    const l = [[1170, y - 70], [1164, y - 116], [1196, y - 146], [1250, y - 138], [1290, y - 164], [1346, y - 150], [1372, y - 112], [1372, y - 70]]; f.part(l, D.leather(f, hide, { inkW: 2.2, inkHeavy: 4.2, maxShade: 30 })); clipDraw(f, l, () => { for (const p of [[[1200, y - 140], [1214, y - 100], [1204, y - 70]], [[1290, y - 160], [1280, y - 110], [1300, y - 70]]]) T2.fold(f, p, 13, hide.c); }); for (const p of [[[1186, y - 66], [1200, y - 110], [1230, y - 142]], [[1240, y - 66], [1262, y - 110], [1310, y - 160]], [[1330, y - 66], [1330, y - 110], [1348, y - 148]], [[1168, y - 100], [1270, y - 96], [1374, y - 100]]]) { f.line(p, 7, INK); f.line(p, 3.6, '#b5ada0'); } snowOn(f, [[1166, y - 122], [1200, y - 148], [1250, y - 142], [1292, y - 166], [1344, y - 152], [1372, y - 122]], 20); rope(f, [[1420, y - 74], [1462, y - 24], [1476, y + 18]], 8, { col: '#8c8474', fray: true }); }
+  // the hearth: black stones, the ash gone up
+  { const c = [800, 1548]; f.flat([[720, 1548, 1], [760, 1532], [806, 1528], [850, 1534], [884, 1550, 1], [840, 1562], [780, 1564]], '#17171c'); for (const [x, y, r] of [[-70, 2, 17], [-44, -14, 15], [40, -14, 15], [74, 0, 18], [48, 14, 20], [6, 20, 22], [-38, 16, 19]]) { const p = [[-1, 0.4], [-0.7, -0.5], [0.1, -0.8], [0.8, -0.4], [1, 0.4], [0, 0.7]].map(q => add(c, [x + q[0] * r, y + q[1] * r])); f.part(p, { fill: '#5d626c', shadow: '#1d1f27', light: '#aeb7c2', shade: 0.45, inkW: 1.8, inkHeavy: 3, cast: false }); f.stroke([[p[1][0], p[1][1] + 3], [p[2][0], p[2][1] + 2], [p[3][0], p[3][1] + 3]], 5, '#f1f5f6', { op: 0.85 }); } for (const [a, b] of [[[770, 1546], [822, 1538]], [[790, 1552], [840, 1546]]]) { f.stroke([a, lerp(a, b, 0.5), b], 10, INK); f.stroke([a, lerp(a, b, 0.5), b], 5, '#3a3632'); } for (let i = 0; i < 7; i++) f.stroke([[770 + i * 11, 1536], [776 + i * 9, 1470 - i * 8], [790 + i * 3, 1400 - (i * 37) % 90]], 3, '#3d4048', { op: 0.5 }); }
+  drift([[220, 1572], [360, 1552], [470, 1548], [590, 1560], [690, 1568]], 24); drift([[1010, 1572], [1120, 1550], [1250, 1548], [1360, 1556], [1452, 1574]], 24); tails(210, 1572, -1, 7); tails(1440, 1574, 1, 7);
+
+  // =========== the rings: ice broken off the sky, each piece turned its own way along the orbit
+  const ring = (bone, r, w, n, big, op) => { f.bone(bone); const ph = f.r() * 6, dens = a => Math.max(0, 0.55 + 0.42 * Math.sin(a * 2 + ph) + 0.28 * Math.sin(a * 5 + ph * 2)); const g = () => (f.r() + f.r() - 1);
+    for (let i = 0; i < 26; i++) { const a = f.r() * 6.283, l = rnd(f, 0.12, 0.5), rr = r + g() * w * 0.5; if (f.r() > dens(a)) continue; f.stroke(Array.from({ length: 9 }, (_, k) => P(a + l * k / 8, rr + 3 * Math.sin(k))), rnd(f, 3, 12), i % 3 ? '#dde4e9' : '#8a95a4', { op: 0.38 * op }); }
+    for (let i = 0; i < n; i++) { const a = (i + f.r()) / n * 6.283; if (f.r() > dens(a) * 0.95) continue; const rr = r + g() * w * 0.5, s = rnd(f, 0.25, 1) ** 1.6 * big + 3, c = P(a, rr), q = frame(c, a + Math.PI / 2 + rnd(f, -0.5, 0.5), s); const v = Array.from({ length: 6 }, (_, k) => { const t = k / 6 * 6.283; return [Math.cos(t) * rnd(f, 0.75, 1.5), Math.sin(t) * rnd(f, 0.4, 0.85), 1]; });
+      f.flat(q(v), i % 4 ? '#d3dde4' : '#aab7c4', { stroke: INK, sw: s > 9 ? 1.8 : 1, op }); if (s > 8) { const m = [rnd(f, -0.2, 0.2), rnd(f, -0.15, 0.15)]; f.flat(q([v[1], v[2], v[3], [...m, 1]]), '#6f7f92', { op: 0.75 * op }); f.flat(q([v[4], v[5], [...m, 1]]), '#ffffff', { op: 0.9 * op }); f.line(q([v[0], m]), 1.2, INK, { op: 0.6 }); if (s > 15) f.line(q([v[3], m]), 1.2, INK, { op: 0.6 }); } }
+    for (let i = 0; i < n * 2.4; i++) { const a = f.r() * 6.283; if (f.r() > dens(a)) continue; const c = P(a, r + g() * w * 0.75), s = rnd(f, 0.9, 2.8); f.flat(ell(c, s * 1.5, s, a, 5), f.r() < 0.75 ? '#ffffff' : '#76808d', { op: 0.85 * op }); } };
+  ring('ring_3', 800, 84, 90, 15, 0.8); ring('ring_2', 684, 60, 120, 21, 0.92); ring('ring_1', 584, 34, 150, 14, 1);
+
+  // =========== the Tooth
+  f.bone('tooth');
+  { const TC = P(deg(36), 650), t = frame(TC, deg(-30), 0.92); const o = t([[-58, -34], [-54, -64], [-32, -74], [-12, -66], [8, -78], [30, -76], [54, -64], [62, -34], [58, 6], [50, 34], [44, 84], [34, 134], [26, 146, 1], [16, 104], [8, 58], [-6, 56], [-14, 106], [-26, 140, 1], [-38, 120], [-46, 70], [-52, 32], [-62, 0]]);
+    f.part(o, { fill: '#c8bfa4', shadow: '#5f5a50', light: '#f3eddb', shade: 0.42, maxShade: 30, inkW: 2.4, inkHeavy: 4.4, tex: 'mottle1200', texOp: 0.3 }); clipDraw(f, o, () => { f.flat(t([[-56, -58], [-30, -70], [-12, -60], [8, -72], [30, -70], [54, -58], [44, -36], [8, -30], [-36, -34]]), '#a59b80', { op: 0.8 }); for (const p of [[[-34, -64], [-22, -48], [-30, -36]], [[10, -70], [2, -50], [8, -34]], [[34, -68], [24, -52], [30, -38]], [[-22, -48], [2, -50], [24, -52]]]) f.stroke(t(p), 6, '#4b4438', { op: 0.85 }); f.stroke(t([[-60, 14], [-20, 28], [24, 26], [58, 12]]), 6, '#5f5a50', { op: 0.8 }); f.stroke(t([[-60, 22], [-20, 36], [24, 34], [58, 20]]), 4, '#f3eddb', { op: 0.6 }); f.stroke(t([[-40, 40], [-34, 84], [-28, 128]]), 5, '#5f5a50', { op: 0.6 }); f.line(t([[-6, -66], [6, -20], [-8, 14], [4, 48]]), 4, INK, { k: 0.4 }); f.line(t([[-2, -64], [10, -20], [-4, 14]]), 1.8, '#f3eddb', { op: 0.8, k: 0.4 }); f.stroke(t([[44, -50], [50, -10], [44, 30]]), 7, '#fffbee', { op: 0.7 }); });
+    snowOn(f, t([[-54, -60], [-30, -76], [-10, -68], [10, -80], [32, -78], [54, -66]]).sort((a, b) => a[0] - b[0]), 12); for (const p of [[-26, 138], [26, 144]]) icicle(f, t([p])[0], 34, 5); }
+
+  // =========== the disc and its fire
+  const disc = ell(DC, R, R, 0, 120);
+  f.bone('disc'); f.flat(disc, BLK); f.line(disc.concat([disc[0]]), 4, INK);
+  f.bone('corona');
+  { // the rim: white, of uneven width, thickest where the light is
+    const N = 150, wd = a => 7 + 6 * Math.max(0, Math.cos(a - 5.4)) + 4 * Math.sin(a * 9) * Math.sin(a * 4 + 1) + 2 * Math.sin(a * 23), o = [], i = []; for (let k = 0; k <= N; k++) { const a = k / N * 6.2832; o.push(P(a, R + 1 + wd(a))); i.push(P(a, R - 2)); }
+    for (let k = 0; k < 230; k++) { const a = f.r() * 6.283, cl = 0.35 + 0.65 * Math.pow(Math.abs(Math.sin(a * 3.5 + 0.6)), 2), l = (14 + Math.pow(f.r(), 2.2) * 120) * cl, w = rnd(f, 3, 9), sw = 0.05 * (0.4 + f.r()), r0 = R + 2; f.stroke([P(a - w * 0.0009, r0 - 6), P(a + sw * 0.35, r0 + l * 0.4), P(a + sw * 0.8, r0 + l * 0.75), P(a + sw * 1.6, r0 + l)], w, k % 5 ? '#ffffff' : '#aab4c0', { op: rnd(f, 0.55, 0.95) }); }
+    f.raw(`<path d="M${o.map(p => p.map(v => v.toFixed(1)).join(',')).join('L')}ZM${i.reverse().map(p => p.map(v => v.toFixed(1)).join(',')).join('L')}Z" fill="#ffffff" fill-rule="evenodd"/>`); f.line(i.concat([i[0]]), 3, BLK);
+    for (let k = 0; k < 36; k++) { const a = f.r() * 6.283, l = rnd(f, 0.02, 0.07); f.stroke([P(a, R + 5), P(a + l / 2, R + 8), P(a + l, R + 5)], 4, '#8995a4', { op: 0.8 }); } }
+
+  // =========== the eye, shut to a slit until it opens
+  f.bone('eye');
+  const EW = 310, EH = 176, al = []; for (let i = 0; i <= 40; i++) { const t = i / 40; al.push(add(DC, [-EW + 2 * EW * t, -(Math.sin(Math.PI * t) ** 0.8) * EH])); } for (let i = 39; i >= 1; i--) { const t = i / 40; al.push(add(DC, [-EW + 2 * EW * t, (Math.sin(Math.PI * t) ** 0.8) * EH * 0.85])); }
+  f.part(al, { fill: '#e3e5e4', shadow: '#767e8a', light: '#ffffff', shade: 0.34, maxShade: 44, inkW: 3, inkHeavy: 4.4, cast: false, tex: 'mottle1200', texOp: 0.15 });
+  clipDraw(f, al, () => { const vein = (p, a, l, w, d) => { const m = add(p, rot([l * 0.5, rnd(f, -0.2, 0.2) * l], a)), q = add(p, rot([l, 0], a + rnd(f, -0.25, 0.25))); f.stroke([p, m, q], w, '#4d5360', { op: 0.75 }); if (d) { vein(m, a + 0.5, l * 0.6, w * 0.7, d - 1); vein(q, a - 0.35, l * 0.6, w * 0.7, d - 1); } }; for (const [y, l] of [[-20, 90], [14, 110], [44, 80]]) { vein(add(DC, [-EW + 14, y * 0.6]), rnd(f, -0.2, 0.2), l, 7, 2); vein(add(DC, [EW - 14, y * 0.6]), Math.PI + rnd(f, -0.2, 0.2), l, 7, 2); }
+    const ic = add(DC, [0, 6]); f.part(ell(ic, 128, 132, 0, 40), { fill: '#1d1f26', shadow: BLK, light: '#4d5460', shade: 0.24, inkW: 5, inkHeavy: 6, cast: false, hatch: false }); for (let i = 0; i < 64; i++) { const a = i / 64 * 6.283, r0 = rnd(f, 48, 62), r1 = rnd(f, 88, 124); f.stroke([add(ic, [Math.cos(a) * r0, Math.sin(a) * r0]), add(ic, [Math.cos(a + 0.04) * (r0 + r1) / 2, Math.sin(a + 0.04) * (r0 + r1) / 2]), add(ic, [Math.cos(a) * r1, Math.sin(a) * r1])], rnd(f, 3, 7), i % 3 ? '#5a6270' : '#aab4c0', { op: 0.75 }); } f.flat(ell(ic, 50, 54, 0, 30), BLK); f.flat([add(ic, [44, -74]), add(ic, [74, -66]), add(ic, [78, -42]), add(ic, [54, -40])], '#ffffff', { op: 0.95 }); f.flat([[DC[0] - EW, DC[1] - 200], [DC[0] + EW, DC[1] - 200], [DC[0] + EW, DC[1] - 96], [DC[0], DC[1] - 128], [DC[0] - EW, DC[1] - 96]], '#767e8a', { op: 0.6 }); });
+  // the lids: the disc's own black; where they meet a lip of hoar, uneven, and the white between
+  const yU = x => DC[1] - 5 - Math.sin(Math.PI * x) * 7, yL = x => DC[1] + 6 + Math.sin(Math.PI * x) * 9, X = t => DC[0] - EW + 2 * EW * t;
+  f.bone('lid_u'); clipDraw(f, disc, () => f.flat([add(DC, [-EW - 44, -EH - 70]), add(DC, [EW + 44, -EH - 70]), add(DC, [EW + 34, 0]), ...Array.from({ length: 31 }, (_, i) => [X(1 - i / 30), yU(1 - i / 30)]), add(DC, [-EW - 34, 0])].map(p => [...p, 1]), BLK));
+  { const e = Array.from({ length: 31 }, (_, i) => [X(i / 30), yU(i / 30)]); f.line(e, 4, '#3a3e47'); for (let i = 0; i < 17; i++) { const t = rnd(f, 0.03, 0.97), k = Math.sin(Math.PI * t), l = 10 + 40 * k * rnd(f, 0.3, 1), p = [X(t), yU(t) - 3], d = (t - 0.5) * 46; f.stroke([p, add(p, [d * 0.3, l * 0.5]), add(p, [d, l])], 3.6, i % 3 ? '#79828f' : '#d5dde3', { op: 0.85 }); } for (let i = 0; i < 9; i++) { const t = rnd(f, 0.08, 0.92), l = rnd(f, 30, 90); f.stroke([[X(t), yU(t) - 26 - 40 * Math.sin(Math.PI * t)], [X(t) + l * 0.5, yU(t) - 34 - 40 * Math.sin(Math.PI * t)], [X(t) + l, yU(t) - 28 - 40 * Math.sin(Math.PI * t)]], 4, '#24272e'); } }
+  f.bone('lid_l'); clipDraw(f, disc, () => f.flat([add(DC, [-EW - 34, 0]), ...Array.from({ length: 31 }, (_, i) => [X(i / 30), yL(i / 30)]), add(DC, [EW + 34, 0]), add(DC, [EW + 44, EH + 70]), add(DC, [-EW - 44, EH + 70])].map(p => [...p, 1]), BLK));
+  { const e = Array.from({ length: 31 }, (_, i) => [X(i / 30), yL(i / 30)]); f.line(e, 4, '#3a3e47'); for (let i = 3; i < 29; i += 5) f.stroke([e[i], add(e[i], [(i - 15) * 0.7, 9 + 9 * f.r()])], 3.4, '#7d8692', { op: 0.85 }); }
+  return require('./kit_foe3').tidy(f);
+}
+module.exports = { build: coldStar, heroes: [{ key: 'cold_star', name: 'The Cold Star', tier: 'ruler', w: W, h: H, flip: true, build: coldStar }] };
