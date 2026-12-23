@@ -16,7 +16,8 @@
  },
  "boss_stage": {
   "x_from": 814,
-  "note": "right 45% kept for the ruler; the breach frames it"
+  "note": "right 45% kept for the ruler; the breach frames it",
+  "x_to": 1480
  },
  "world_dir": "IV"
 }
