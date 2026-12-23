@@ -3,7 +3,8 @@
    census.py [--json out]   run in the work tree; needs git history back to 2026-12-21"""
 import json, os, re, subprocess as s, sys, glob
 R = os.path.abspath(os.path.dirname(os.path.abspath(__file__)) + '/../../..') + '/'; W = R + 'art/party/'
-g = lambda *a: s.run(['git', '-C', R, *a], capture_output=True, text=True).stdout
+H = '/home/claude/push' if os.path.isdir('/home/claude/push/.git') else R   # the clone that is kept up to date with the branch
+g = lambda *a: s.run(['git', '-C', H, *a], capture_output=True, text=True).stdout
 def last(p):
     x = g('log', '-1', '--format=%ct', '--', p).strip(); return int(x) if x else 0
 t = s.run(['node', 'map_rigs.js'], cwd=W, capture_output=True, text=True).stdout; mp = json.loads(t[t.index('{'):])
@@ -12,10 +13,10 @@ new = set(g('log', '--since=2026-12-22T00:00', '--diff-filter=A', '--format=', '
 ptr = {}   # key -> file its build is required from
 for f in glob.glob(W + 'worlds/*.js') + glob.glob(W + 'dirAC*.js'):
     T = open(f).read(); im = {}
-    for m in re.finditer(r"(?:const|let|var) ([^=;\n]+)=\s*require\('\./(?:worlds/)?(\w+)(?:\.js)?'\)(?:\.(\w+))?", T):
+    for m in re.finditer(r"(?:const|let|var) ([^=;\n]+)=\s*require\(['"]\./(?:worlds/)?(\w+)(?:\.js)?['"]\)(?:\.(\w+))?", T):
         for n in re.findall(r"\w+", re.sub(r"\w+\s*:", "", m[1])): im[n] = m[2]
-    for m in re.finditer(r"key: '(\w+)'([^\n]*)", T):
-        r = re.search(r"require\('\./(?:worlds/)?(\w+)(?:\.js)?'\)", m[2]); b = re.search(r"build: (?:\(\) => )?(\w+)", m[2])
+    for m in re.finditer(r"key: ['"](\w+)['"]([^\n]*)", T):
+        r = re.search(r"require\(['"]\./(?:worlds/)?(\w+)(?:\.js)?['"]\)", m[2]); b = re.search(r"build: (?:\(\) => )?(\w+)", m[2])
         if r: ptr[(os.path.basename(f)[:-3], m[1])] = r[1]
         elif b and b[1] in im: ptr[(os.path.basename(f)[:-3], m[1])] = im[b[1]]
 used = set(ptr.values()); loose = [os.path.basename(x)[:-3] for x in sorted(new) if x.endswith('.js') and os.path.basename(x)[:-3] not in used and not os.path.basename(x).startswith(('kit_', 'keeper', 'hero_', 'folk'))]

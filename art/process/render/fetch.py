@@ -21,6 +21,7 @@ def jobs():
         while True:
             d = api(f'runs/{x["id"]}/jobs?per_page=100&page={n}')['jobs']; J += d; n += 1
             if len(d) < 100: break
+        if x['status'] != 'completed' and not any(j['name'] != 'list' for j in J): J.append({'name': '-'.join(A) or 'a run still in the queue', 'status': 'queued', 'conclusion': None})   # its jobs are not listed yet
     return [j for j in J if j['name'] != 'list']
 MEM = '/home/claude/team/fetched.txt'; BR = 'art-hand-over'
 def take(c, name):
