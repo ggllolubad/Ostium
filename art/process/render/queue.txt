@@ -5,15 +5,5 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-room barrow_hall
-room fleet_boss
-room mire_drown
-room pits_vent
-room pyre_stake
-room rime_boss
-room hive_brood
-room coast_boss
-room hive_comb
-room hive_road
-room hive_spires
-room hive_boss
+figures --px 1.5 beekeeper cinder_hound antlered_mother
+figures --px 2 putto
