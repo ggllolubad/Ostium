@@ -7,7 +7,7 @@ module.exports = () => {
   const C = hy.card('bw_hold_the_line', { land: [560, 330] }), L = [600, 200], lit = '#fff0c4'; Z.mistBridge(C, {});
   // the crowd: four on the bridge, each on its own feet with its weapon upright in its fist, the nearest at the right
   Z.soft(C, 600, 366, 170, 26, 0.6, '#ece0b8');
-  for (const [x, y, k, kind, o] of [[584, 398, 0.265, 'bill', { seed: 20, s: 1.3, len: 500 }], [502, 420, 0.32, 'spear', { seed: 17, s: 1.4 }], [662, 414, 0.31, 'axe', { seed: 5, s: 1.5, tilt: 16, len: 440 }], [751, 446, 0.385, 'spear', { seed: 26, s: 1.6, tilt: -10 }]]) F3.guard(C, x, y, k, -1, kind, { L, lit, ...o });
+  for (const [x, y, k, kind, o] of [[584, 398, 0.265, 'spear', { seed: 20, s: 1.2, len: 500 }], [502, 420, 0.32, 'bill', { seed: 17, s: 1.4 }], [664, 414, 0.31, 'bill', { seed: 5, s: 1.3, tilt: -8, len: 500 }], [751, 446, 0.385, 'spear', { seed: 26, s: 1.6, tilt: -10 }]]) F3.guard(C, x, y, k, -1, kind, { L, lit, ...o });
 
   Z.plinth(C, 812, 1030, 512, 604, { lx: -1, seed: 5 }); Z.roundPillar(C, 921, 70, 78, 500, { lx: -1, n: 5, seed: 6 });
   Z.plinth(C, 98, 418, 512, 604, { lx: 1, seed: 8, stump: true });

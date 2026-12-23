@@ -4,7 +4,7 @@
 const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), X = require('../parts_x1'), Y = require('../parts_x2'), BM = require('../parts_bm'), Z = require('../parts_bw7'), G2 = require('../parts_grip'), B5 = require('../parts_bw5'), B = require('../parts_bw6'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('bw_draw_their_eyes', { land: [668, 300] }), L = [660, 260], lit = '#ffd8a0'; B.towerYard(C, { tx: [226, 516] });
-  for (const [x, y, k, a, b] of [[600, 60, 0.95, -24, 0.8], [742, 118, 0.8, -8, -0.5], [856, 48, 1.05, -14, 0.5], [178, 70, 0.8, 196, 0.8], [96, 128, 0.62, 208, -0.5], [1010, 92, 0.7, -20, 0.9]]) B.flyRook(C, [x, y], k, a, b);
+  for (const [x, y, k, a, b] of [[600, 60, 0.95, -24, 0.8], [716, 96, 0.74, -8, -0.5], [1072, 196, 0.8, -14, 0.5], [178, 70, 0.8, 196, 0.8], [96, 128, 0.62, 208, -0.5], [1010, 92, 0.7, -20, 0.9]]) B.flyRook(C, [x, y], k, a, b);
   // going left, looking back at him
   const sp = (x, y, k, b) => [[x, y], [x - 4 * k, y - 98 * k], [x - b * 0.5, y - 196 * k], [x - b, y - 280 * k], [x - b * 0.72, y - 324 * k]];
   const F = (x, y, k, b, o, fn) => fn(Y.foe(C, sp(x, y, k, b), k, 1, Object.assign({ L, lit, eyes: 'wide', rimW: 3.2, head: -4 }, o)));

@@ -7,11 +7,11 @@ module.exports = () => {
   const M = Y.foe(C, [[1020, 900], [1014, 720], [998, 540], [976, 400], [952, 288]], 1.2, -1, { L, lit, eyes: 'wide', seed: 4, head: 12, rimW: 5, glow: 0.14 });
   M.axe([1040, 420], [1104, 330], [1086, 214], -86, 90, 74, -1, 130);
   const g = [410, 500], p = [742, 388], a = U.ang(g, p), len = Math.hypot(p[0] - g[0], p[1] - g[1]);
-  const o = { at: [206, 660], scale: 1.45, hide: ['rapier', 'dagger'] }, R = U.fit(C, 'duelist', { torso: 8, head: 4, cape: 12, sash: 6 }, o, { n: g, f: [40, 620] }); K.lit(C, () => R.draw(), { dx: 6, dy: 6, rim: '#fffbd0' });
+  const o = { at: [206, 660], scale: 1.45, hide: ['rapier', 'dagger'] }, R = U.fit(C, 'duelist', { torso: 8, head: 4, cape: 12, sash: 6 }, o, { n: g, f: [40, 620] }); K.lit(C, () => R.draw(), { dx: 6, dy: 6, rim: '#fffbd0' }); T.nearRim(C, R);
   U.rapier(C, g, a, len, { k: 1.8 }); R.top(['hand_n']);
   T.trellis(C, -20, 664, 536, 760, { s: 118, w: 17 });
   // the hand, large, its back to us
-  M.arm([930, 420], [880, 572], [796, 410], null); PV.foeHand(C, [796, 410], [-0.96, -0.26], 1.75, { type: 'open', col: '#0d0b09', rim: '#fff4c8', op: 0.95, lw: 2.6, flip: true });
+  { const wr = [800, 410], u = [-0.97, -0.22]; PV.foeHand(C, wr, u, 1.75, { type: 'open', col: '#0d0b09', rim: '#fff4c8', op: 0.95, lw: 2.6, flip: true }); M.arm([972, 398], [950, 452], [wr[0] + 20, wr[1] + 5], null); T.cuffBand(C, [wr[0] + 14, wr[1] + 3], u, 36, 30); }
   T.inside(C, T.PL([[560, 200], [900, 200], [900, 612], [560, 612]]), () => U.rapier(C, g, a, len, { k: 1.8, part: 'blade' }));
   T5.slashOn(C, [p[0] - 8, p[1] - 15], [p[0] + 11, p[1] + 14], 6, [], { bow: 0 }); T.run(C, [[p[0] + 4, p[1] + 8], [p[0] + 1, p[1] + 24], [p[0] + 5, p[1] + 42]], 4.6);
   // roses: the white one with the drop on it, others about it

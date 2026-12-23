@@ -13,3 +13,11 @@
 - A cleaver laid broadside on stairs floats: leave it out.
 - The foot of a pour needs an ellipse of the same red over it, or it ends in a point on the surface.
 - Full-size check: crop at 1.5x every fist, neck, contact.
+## Second batch (red_hands, red_tide, telltale, arc_cut, charged_point) and repairs at THE BAR
+- Places: wellYard + wellHead + stoneTrough (back, clip, front), redStrand (redWave, foam, swash, seaRock), snowWood + dropTrail, rainYard (headstone, railing), copperRoofs. Things: reddened (dye a rig's bones), arcSheet (a cut left standing as lightning), breastplate7.
+- nearRim(C, R): thin warm line on forearm, fist and the outer edge of the upper arm, gone before the shoulder; after R.draw, before the hilt. A rim closed round the whole near arm (rimArm) = a pill stuck on the coat; rimArm only for a far arm, before R.draw.
+- Waders: clip each foe at its water line, or its hem shows again under the foam. Foam as bubbles = pearls: a torn band.
+- backDuelist has no arm: PV.sleeve in his brown, a seam at its root, glove cuff, gripFist. Two tubes and a ball = a puppet.
+- Draw leaping bolts before the arc, or their dark edges cut it. No bolt over a face or through an open hand.
+- quiltCoat (removes the cloak's mantle, keeps the hood) + quiltSleeve = a foe in a real padded coat. tuft7 = curled tow, five at most. spit = separate ropes to drops (tornSheet in one colour = a hand). bledFoe = sitting, knees bent, chalk hands; use it instead of waxFoe (a pale hood is out for good).
+- Foe's forearm must run on in the hand's own line: PV.foeHand first, M.arm to just behind the wrist, then cuffBand.

@@ -2,9 +2,9 @@
 // Endure (helper D, 2026-12-22). First light on a field the day after. They broke every shield there was and heaped the wreck on him -> two steel hands have come up out of the heap and hold his door over it again, split from its top edge, roped round to keep it one piece, the sun coming up behind it -> two foes going home have stopped and turned.
 // Anchor: the door against the light. Layers: field, sun -> far foes -> back of the heap -> far arm -> him to the shoulders -> door, rope -> near hand -> front of the heap over his chest.
 const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), Z = require('../parts_bw8'), U = require('../parts_du2'), B3 = require('../parts_bw3'), { hy, f, smooth, INK } = K;
-const G = require('../parts_grip');
+const G = require('../parts_grip'), F2 = require('../parts_fix2');
 module.exports = () => {
-  const C = hy.card('bw_still_here', { land: [560, 200] }), L = [560, 300], lit = '#ffd8a0'; Z.dawnField(C, {});
+  const C = hy.card('bw_still_here', { land: [560, 200] }), L = [560, 300], lit = '#ffd8a0'; F2.dawnSoft(C, {});
   { const M = Y.foe(C, [[196, 472], [200, 430], [214, 384], [238, 350], [250, 334]], 0.46, 1, { L, lit, eyes: 'wide', seed: 4, head: -4, rimW: 2.6 }); M.arm([256, 366], [292, 388], [322, 376], 'open'); M.axe([216, 366], [178, 352], [176, 306], -74, 66, 30, 1, 34); }
   { const M = Y.foe(C, [[1050, 488], [1046, 442], [1030, 392], [1004, 356], [990, 338]], 0.52, -1, { L, lit, eyes: 'wide', seed: 7, head: -6, rimW: 2.8 }); M.sword([1036, 372], [1076, 356], [1074, 304], -100, 84, 5); M.arm([990, 376], [950, 400], [916, 388], 'open'); }
   const sh = (c, R, a, o) => Z.brokenShield(C, c, R, a, Object.assign({ lit }, o));

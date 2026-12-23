@@ -9,3 +9,4 @@ bw_cinder_wall | forearms fade into the heap: both gauntlets set a glowing cinde
 du_parry | the foe's blade almost invisible, a stiff column with one thin arm, empty brown ground: full bright sword, leaning lunge, second arm, blades crossed large, a real place not used before
 du_no_quarter | one foe holds up the flag, weapons lowered or dropped; the cut runs exactly along the blade's path, upper half falling; no white ticks like stitching
 du_reckless_lunge | rear arm broken: straight back from the shoulder; the foe stands on a roof ridge or wall top, upright, knocked back; one toe still on the breaking edge
+bm_stab_through_the_gap | wrist: the forearm meets the fist's side while the cuff points down: turn the cuff into line; the foe behind the helm needs a readable hood and shoulder

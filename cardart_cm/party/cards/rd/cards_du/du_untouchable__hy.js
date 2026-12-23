@@ -7,13 +7,13 @@ module.exports = () => {
   const F = (s, k, fc, o) => Y.foe(C, s, k, fc, Object.assign({ L, lit, eyes: 'wide', glow: 0.12, rimW: 4 }, o));
   // the middle foe, axe already swung through and down on the far side of him; the left one's high cut gone past over the empty place; the right one's sword low and spent
   T5.bridgeDeck(C, 496);
-  const M3 = F([[846, 528], [846, 450], [842, 372], [832, 298], [820, 254]], 0.62, -1, { seed: 7, head: 2, far: { el: [896, 234], wr: [876, 148], hand: 'none' } }); W.battleAxe(C, [856, 190], [922, 58], { sd: 1, W: 62 }); M3.grip([876, 148], -64);
+  const M3 = F([[868, 528], [868, 450], [864, 372], [854, 298], [842, 254]], 0.62, -1, { seed: 7, head: 2, far: { el: [916, 234], wr: [896, 148], hand: 'none' } }); W.battleAxe(C, [876, 190], [942, 58], { sd: 1, W: 62 }); M3.grip([896, 148], -64);
   const M1 = F([[40, 592], [58, 492], [92, 396], [142, 312], [180, 262]], 0.84, 1, { seed: 3, head: 8 });
   const M2 = F([[1112, 592], [1100, 492], [1074, 396], [1030, 318], [994, 274]], 0.84, -1, { seed: 5, head: 8 });
-  const o = { at: [612, 346], scale: 0.86, hide: ['rapier', 'dagger'] }, g = [698, 254], fa = [512, 268]; U.feetShadow(C, [590, 686], 576, 0.8);
-  const R = U.fit(C, 'duelist', { torso: 13, head: -8, cape: 40, sash: 52 }, o, { n: g, f: fa, feet: { n: [582, 554], f: [672, 534] }, heel: { f: 16 } });
-  K.lit(C, () => R.draw(), { dx: 4, dy: 6, rim: '#ffdcb0' }); U.rapier(C, g, 207, 236, { k: 1.5, up: 1 }); R.top(['hand_n']);
-  B2.swish(C, [150, 336], 372, 366, -74, 25, 78, { op: 0.8, col: '#fff0d0' });
-  M1.sword([152, 340], [226, 420], [308, 412], 24, 196, 13); M2.sword([1034, 356], [1026, 456], [968, 446], 122, 168, 12);
+  const o = { at: [612, 346], scale: 0.86, hide: ['rapier', 'dagger'] }, g = [724, 262], fa = [528, 316]; U.feetShadow(C, [590, 686], 576, 0.8);
+  const R = T5.fig5(C, { torso: 13, head: -8, cape: 26, sash: 52 }, o, { n: g, f: fa, feet: { n: [582, 554], f: [672, 534] }, heel: { f: 16 } }, { dx: 4, dy: 6, rim: '#ffdcb0' });
+  U.rapier(C, g, -86, 226, { k: 1.45 }); T5.rimmed(C, () => R.top(['forearm_n', 'hand_n']), { from: R.J('forearm_n'), R: 62 });
+  B2.swish(C, [130, 336], 318, 366, -78, 25.5, 70, { op: 0.8, col: '#fff0d0' });
+  T5.limb5(C, M1, [128, 350], [196, 428], [272, 412], 0.84); W.sword(C, [266, 412], [418, 492], { w: 13 }); M1.grip([270, 414], 27.8); T5.limb5(C, M2, [1052, 366], [1034, 458], [960, 438], 0.84); W.sword(C, [962, 434], [874, 576], { w: 12 }); M2.grip([960, 438], 122);
   return C.svg();
 };

@@ -163,3 +163,73 @@ du_red_hands	tilt 0 outside attack 2..8, clamped
 du_measure_the_neck	tilt 0 outside attack 2..8, clamped
 du_measure_the_neck	head -13,305,276,712 not wholly in the window
 du_red_hands	tilt 0 outside attack 2..8, clamped
+du_measure_the_neck	tilt 0 outside attack 2..8, clamped
+du_charged_point	tilt 0 outside attack 2..8, clamped
+du_charged_point	tilt 0 outside attack 2..8, clamped
+du_blood_for_blood	anatomy: shoulder_f at -147 degrees (allowed -118..190)
+du_bled_pale	tilt 0 outside attack 2..8, clamped
+du_measure_the_neck	tilt 0 outside attack 2..8, clamped
+du_mercy_stroke	tilt 0 outside attack 2..8, clamped
+du_mercy_stroke	anatomy: ankle_f turned -68 degrees from rest (allowed -50..50)
+du_no_quarter	tilt 0 outside attack 2..8, clamped
+du_blood_for_blood	anatomy: shoulder_f at -147 degrees (allowed -118..190)
+du_bled_pale	tilt 0 outside attack 2..8, clamped
+du_charged_point	tilt 0 outside attack 2..8, clamped
+du_two_step	tilt 0 outside attack 2..8, clamped
+du_two_step	head 471,-370,621,-207 not wholly in the window
+du_second_intention	tilt 0 outside attack 2..8, clamped
+du_second_intention	anatomy: ankle_f turned -64 degrees from rest (allowed -50..50)
+du_no_quarter	tilt 0 outside attack 2..8, clamped
+du_untouchable	anatomy: ankle_n turned -61 degrees from rest (allowed -50..50)
+du_slip_and_cut	tilt 0 outside attack 2..8, clamped
+du_in_the_wake	tilt 0 outside attack 2..8, clamped
+du_sighting_cut	tilt 0 outside attack 2..8, clamped
+du_quick_hands	tilt 0 outside attack 2..8, clamped
+du_bled_pale	tilt 0 outside attack 2..8, clamped
+du_sweep	tilt 0 outside attack 2..8, clamped
+du_sweep	anatomy: ankle_f turned -65 degrees from rest (allowed -50..50)
+du_no_quarter	tilt 0 outside attack 2..8, clamped
+du_answering_steel	tilt 0 outside attack 2..8, clamped
+du_close_the_measure	tilt 0 outside attack 2..8, clamped
+du_two_step	tilt 0 outside attack 2..8, clamped
+du_two_step	head 471,-370,621,-207 not wholly in the window
+du_second_intention	tilt 0 outside attack 2..8, clamped
+du_second_intention	anatomy: ankle_f turned -63 degrees from rest (allowed -50..50)
+du_untouchable	anatomy: ankle_n turned -61 degrees from rest (allowed -50..50)
+du_slip_and_cut	tilt 0 outside attack 2..8, clamped
+du_in_the_wake	tilt 0 outside attack 2..8, clamped
+du_quick_hands	tilt 0 outside attack 2..8, clamped
+du_second_intention	tilt 0 outside attack 2..8, clamped
+du_second_intention	anatomy: ankle_f turned -63 degrees from rest (allowed -50..50)
+du_untouchable	anatomy: ankle_n turned -61 degrees from rest (allowed -50..50)
+du_slip_and_cut	tilt 0 outside attack 2..8, clamped
+du_in_the_wake	tilt 0 outside attack 2..8, clamped
+du_open_guard	head 504,41,560,121 not wholly in the window
+du_blood_for_blood	anatomy: shoulder_f at -147 degrees (allowed -118..190)
+du_bled_pale	tilt 0 outside attack 2..8, clamped
+du_staunch	head 427,-280,646,-37 not wholly in the window
+du_staunch	anatomy: ankle_f turned -90 degrees from rest (allowed -50..50)
+du_haul_forward	tilt -8 outside attack 2..8, clamped
+du_haul_forward	anatomy: shoulder_f at -160 degrees (allowed -118..190)
+du_let_the_fever_out	head 375,36,458,142 not wholly in the window
+du_charged_point	tilt 0 outside attack 2..8, clamped
+du_two_step	tilt 0 outside attack 2..8, clamped
+du_two_step	head 471,-370,621,-207 not wholly in the window
+du_sweep	tilt 0 outside attack 2..8, clamped
+du_sweep	anatomy: ankle_f turned -65 degrees from rest (allowed -50..50)
+du_untouchable	anatomy: ankle_n turned -61 degrees from rest (allowed -50..50)
+du_in_the_wake	tilt 0 outside attack 2..8, clamped
+du_quick_hands	tilt 0 outside attack 2..8, clamped
+du_answering_steel	tilt 0 outside attack 2..8, clamped
+du_close_the_measure	tilt 0 outside attack 2..8, clamped
+du_answering_steel	tilt 0 outside attack 2..8, clamped
+du_mercy_stroke	tilt 0 outside attack 2..8, clamped
+du_mercy_stroke	anatomy: ankle_n turned -54 degrees from rest (allowed -50..50)
+du_mercy_stroke	anatomy: ankle_f turned -69 degrees from rest (allowed -50..50)
+du_heading_stroke	tilt 0 outside attack 2..8, clamped
+du_in_the_wake	tilt 0 outside attack 2..8, clamped
+du_forked_blade	tilt 0 outside attack 2..8, clamped
+du_quick_hands	tilt 0 outside attack 2..8, clamped
+du_heavy_sentence	tilt 0 outside attack 2..8, clamped
+du_make_an_example	tilt 0 outside attack 2..8, clamped
+du_in_the_wake	tilt 0 outside attack 2..8, clamped

@@ -4,10 +4,10 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../parts_bw'), Z = require('../parts_bw8'), B4 = require('../parts_bw4'), F3 = require('../parts_fix3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('bw_barbed_haft', { land: [520, 330] }); Z.workTable(C, {});
-  const head = [872, 186], a = -20, k = 1.5; F3.maceShade(C, head, a, k, 820); const Q = Z.flangedMace(C, head, a, k, { haft: 820, lit: '#ffdca0' }); F3.buttCap(C, Q, 820 / k);
+  const head = [872, 186], a = -20, k = 1.5; F3.maceShade(C, head, a, k, 892); const Q = Z.flangedMace(C, head, a, k, { haft: 892, lit: '#ffdca0' }); F3.buttCap(C, Q, 892 / k);
   const wire = Z.barbWind(C, Q, -392, -82, { n: 7, lit: '#ffe4b4', wet: 2 });
-  const g = Q(-436, 0), R = W.him(C, { torso: 0 }, { at: [-298, 1287], scale: 2.5, lit: { dx: 7, dy: -5, rim: '#ffd090' } }, { n: { to: g, len: 1.5, bend: 1, grip: a } });
-  F3.bloodPool(C, [g[0] + 34, g[1] + 78]); R.top('n', ['upper', 'fore', 'hand'], true);
+  const g = Q(-436, 0), R = W.him(C, { torso: 0 }, { at: [-398, 777], scale: 2.5, lit: { dx: 7, dy: -5, rim: '#ffd090' } }, { n: { to: g, len: 1.5, bend: 1, grip: a } });
+  F3.bloodPool(C, [g[0] + 30, g[1] + 96]); R.top('n', ['upper', 'fore', 'hand'], true);
   F3.gloveBlood(C, g, a, wire);
   return C.svg();
 };

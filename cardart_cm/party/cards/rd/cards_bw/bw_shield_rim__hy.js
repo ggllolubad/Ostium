@@ -1,27 +1,21 @@
 'use strict';
-// Shield Rim (batch bw-A, 2026-12-22). Near dark, seen from an arm's length: only hands and iron. An axe is on its way down -> he has driven the bound edge of his door up under it, both gauntlets on the planks -> the rim takes the forearm half way:
-// the arm folds where there is no joint, the fingers fly open, the axe goes on without them. Anchor: the break. Layers: dark, a far fire -> axe -> foe's arm -> door -> gauntlets -> sparks and blood.
-const K = require('../r2kit'), A = require('../parts_al'), BM = require('../parts_bm'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), OE = require('../parts_grip'), Z = require('../parts_bw5'), { hy, f, smooth, INK } = K;
+// Shield Rim (batch bw-A, 2026-12-22; restaged the same day). A camp at night, close. An axe was on its way down -> he has swung his door up level, both fists in the straps on its inner side, and drives its steel-shod end into the arm that holds the axe -> the forearm stops dead, the fingers fly open, the axe goes on without them.
+// We stand on his side of the door: its ledges and straps face us, never its hinges or its ring. Anchor: the rim in the sleeve. Layers: camp, fires -> foe -> axe -> its arm -> door, rim -> straps -> his far arm -> him -> his near arm -> blood.
+const K = require('../r2kit'), BM = require('../parts_bm'), PV = require('../parts_pv'), W = require('../parts_bw'), X = require('../parts_x1'), Y = require('../parts_x2'), OE = require('../parts_grip'), Z = require('../parts_bw5'), F2 = require('../parts_fix2'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('bw_shield_rim', { land: [690, 300] }); Z.nightCamp(C, {});
-  const hit = [912, 352], E = [868, 590], H = [806, 160], rim = '#ffc88c', w = 45, L = [900, 120]; PV.halo(C, [980, 280], 330, 0.75, '#d07434');
-  // the foe itself, close behind its arm
-  const F = Y.foe(C, [[1160, 760], [1156, 620], [1134, 470], [1092, 330], [1062, 256]], 1.36, -1, { L, lit: rim, eyes: 'wide', seed: 7, head: -8, rimW: 5, glow: 0.2, shadow: false }); void F;
-  // the axe, gone on without its hand
-  C.g('scale(2.1)', C2 => W.battleAxe(C2, [318, 74], [240, 34], { sd: -1, W: 40 }));
-  // his far arm: in from the upper left, over the door's top edge
-  { const R = W.him(C, {}, { at: [-60, 560], scale: 1.95, lit: { dx: -6, dy: 5, rim: '#ffd0a0' } }, { n: { to: [392, 262], len: 1.7, bend: -1 } }); R.top('n', ['upper', 'fore'], true); }
-  // the arm: lower half up from the elbow, outer half folded back over the rim
-  const M = Z.brokenArm(C, { hit, S: [1240, 560], E, H, w, rim }), { T, N, u1, u2 } = M, L2 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-  M.fold([[T(E, [60, 24]), T(E, [150, 4])], [T(L2(E, hit, 0.2), N(u1, 30)), T(L2(E, hit, 0.32), N(u1, 0)), T(L2(E, hit, 0.3), N(u1, -26))]]);
-  M.blk(M.hi); PV.foeHand(C, H, [Math.cos(u2), Math.sin(u2)], 1.7, { type: 'open', col: '#0b0807', rim, op: 1, lw: 5 });
-  Z.ironBand(C, L2(E, hit, 0.42), u1, w * 0.98, 24); Z.ironBand(C, L2(hit, H, 0.66), u2, w * 0.76, 24);
-  M.fold([[T(hit, [-22, -14]), T(hit, [4, -34]), T(hit, [30, -40])], [T(hit, [-24, 20]), T(hit, [6, 34]), T(hit, [34, 36])]]);
-  Z.boneOut(C, T(hit, [36, -4]), -8, 100, 20, { rim }); BM.flecks(C, T(hit, [80, 0]), 10, 150, 14, { spread: 80, seed: 6, col: '#c02418' }); PV.bleed(C, T(hit, [48, 18]), 80, 8, 3);
-  Z.doorEnd(C, { q: [[-60, 318], [796, 244], [832, 520], [-60, 720]], ring: [0.815, 0.36] });
-  OE.overEdge(C, [398, 280], 100, 2.4);
-  // his near arm: across the boards from the lower left, elbow down, fist through the strap
-  OE.strapGrip(C, [262, 446], -8, 2.0); { const R = W.him(C, {}, { at: [-110, 800], scale: 2.05, lit: { dx: -6, dy: 5, rim: '#ffd0a0' } }, { n: { to: [262, 440], len: 1.5, bend: 1, grip: -8 } }); R.top('n', null, true); }
-  Z.strikeSparks(C, [866, 300], 24, [[-112, 60, 150, 7], [-60, 40, 120, 5]], { seed: 4 });
+  const C = hy.card('bw_shield_rim', { land: [850, 270] }), L = [930, 90], rim = '#ffc88c'; Z.nightCamp(C, {}); PV.halo(C, [960, 300], 340, 0.8, '#d07434');
+  const F = Y.foe(C, [[1096, 780], [1088, 640], [1068, 500], [1034, 366], [1008, 296]], 1.24, -1, { L, lit: rim, eyes: 'wide', seed: 7, head: -14, rimW: 5, glow: 0.2, shadow: false });
+  C.g('scale(1.9)', C2 => W.battleAxe(C2, [340, 56], [262, 22], { sd: -1, W: 40 }));
+  // its axe arm: shoulder, elbow, and a forearm that has folded over the rim where there is no joint
+  F.arm([896, 430], [872, 292], [786, 186], 'open'); F.arm([1016, 424], [904, 536], [884, 372], null); C.raw(`<path d="M862,330L906,330L914,400L866,400Z" fill="${F.col}"/>`); X.line(C, [[924, 336], [920, 345], [911, 353]], 3.4, rim, 0.8);
+  // the door, level, head first; its inner side to us
+  const q = [[832, 462], [820, 284], [250, 326], [250, 520]], P = Z.hisDoor(C, q, { edge: 'r', th: [-10, -30], back: true, lx: 1, sk: 1.2, tally: false });
+  X.body(C, F2.PL([[800, 252], [842, 248], [858, 464], [818, 470]]), { col: '#a4acb2', dark: '#22262b', lite: '#fff4dc', w: 7, r: 9, sh: [-6, 4], kl: 0.9 }); X.line(C, [[840, 252], [855, 462]], 5, '#ffffff', 0.9); for (const t of [0.12, 0.5, 0.88]) PV.rivet(C, F2.L2([818, 254], [836, 464], t), 6.4, '#d0d4d6');
+  const gn = [496, 444], gf = [606, 384]; for (const g of [gf, gn]) OE.strapGrip(C, g, 94, 1.25);
+  const R = W.him(C, { torso: 20, head: -10 }, { at: [176, 560], scale: 1.16, feet: { n: [40, 860], f: [280, 860] }, lit: { rim: '#ffd0a0' } }, { n: { to: gn, len: 1.45, bend: 1, grip: 94 }, f: { to: gf, len: 1.75, bend: 1, grip: 94 } });
+  R.top('f', null, true); R.draw({ far: false, near: false }); R.top('n', null, true);
+  // the sleeve gives round the rim: hard folds from the corner; blood
+  for (const e of [[[858, 276], [878, 282], [898, 276]], [[858, 300], [880, 312], [900, 312]], [[846, 246], [860, 234], [866, 218]]]) X.line(C, e, 3, rim, 0.8);
+  Z.redRuns(C, [[868, 312, 96, 6], [880, 322, 54, 4.4]]); BM.flecks(C, [880, 262], 10, 110, -50, { spread: 60, seed: 6, col: '#c02418' });
   return C.svg();
 };

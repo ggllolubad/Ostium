@@ -2,7 +2,7 @@
 // Forked Blade (batch du-H, 2026-12-22). A moor under storm. The blade he holds up parts into two points -> from each point its own stroke of lightning -> the lower takes the near foe and jumps to the one beside it, the upper goes over through the oak it once split and into the third.
 // Anchor: the two points. Layers: sky, moor -> oak -> foes far to near -> strokes -> him, blade.
 const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), H = require('../parts_du8'), { hy } = K;
-module.exports = () => { const C = hy.card('du_forked_blade', { land: [700, 300] }), L = [560, 170], lit = '#dfe4ff'; H.moor(C); H.blastedOak(C, [806, 456], 318);
+module.exports = () => { const C = hy.card('du_forked_blade', { land: [700, 300] }), L = [560, 170], lit = '#dfe4ff'; H.moor(C); H.blastedOak(C, [964, 456], 300);
   const F = (s, k, o) => Y.foe(C, s, k, -1, Object.assign({ L, lit, eyes: 'wide', glow: 0.22, rimW: 4 }, o));
   const M3 = F([[1040, 520], [1042, 474], [1042, 424], [1040, 376], [1042, 344]], 0.5, { seed: 8, head: -8 }); M3.axe([1056, 382], [1090, 420], [1084, 466], 88, 42, 40, 1, 52); M3.arm([1026, 386], [1000, 422], [1006, 470], 'fist');
   const M2 = F([[896, 566], [900, 510], [900, 450], [898, 398], [902, 362]], 0.58, { seed: 5, head: -12 }); M2.sword([882, 410], [838, 434], [822, 388], -98, 104, 9); M2.arm([916, 410], [956, 446], [954, 504], 'fist');
