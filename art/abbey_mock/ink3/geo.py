@@ -436,7 +436,19 @@ def holed(poly, holes, th, bevel=0.0):
     q = sg.Polygon(poly)
     for h in holes:
         q = q.difference(sg.Polygon(h).buffer(0))
-    return add([plate(A(p.exterior.coords)[:-1], th, bevel, [A(i.coords)[:-1] for i in p.interiors]) for p in getattr(q, 'geoms', [q]) if p.area > 1e-6])
+    out = []
+    for p in getattr(q, 'geoms', [q]):
+        if p.area <= 1e-6:
+            continue
+        if len(p.interiors) > 1 and bevel == 0:      # many openings: cut into upright strips through their middles (earcut's bridges between holes leave slivers)
+            x0, y0, x1, y1 = p.bounds
+            X = [x0 - 1] + sorted({round((i.bounds[0] + i.bounds[2]) / 2, 4) for i in p.interiors}) + [x1 + 1]
+            for u, v in zip(X[:-1], X[1:]):
+                s = p.intersection(sg.box(u, y0 - 1, v, y1 + 1))
+                out += [t for t in getattr(s, 'geoms', [s]) if t.geom_type == 'Polygon' and t.area > 1e-6]
+        else:
+            out.append(p)
+    return add([plate(A(p.exterior.coords)[:-1], th, bevel, [A(i.coords)[:-1] for i in p.interiors]) for p in out])
 
 
 def letters(text, h, th=0.01, font='assets/fonts/IMFeENsc28P.ttf', bevel=0.0):

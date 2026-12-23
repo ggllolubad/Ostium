@@ -697,15 +697,15 @@ def crypt(S, R):
     for z, nn in ((CZ - CHW - 0.02, 1), (CZ + CHW + 0.02, -1)):
         st, bd = shell.masonry(3.4, 4.6, 'ashlar', int(z * 10))
         f = ((x0, -2.0, z), (1, 0, 0), (0, 1, 0), (0, 0, nn))
-        S.add(shell.on(st, *f), 'stone', '#8a8070', '#6c6458', (0.3, 0.4, 0.6), tag=tg)
-        S.add(shell.on(bd, *f), 'mortar', '#4a4438', tag=tg, ink=0.5)
+        S.add(shell.on(st, *f), 'stone', '#5c5448', '#484038', (0.3, 0.4, 0.6), tag=tg)
+        S.add(shell.on(bd, *f), 'mortar', '#2e2a24', tag=tg, ink=0.5)
     S.add(box(x0 + 2.9, x0 + 3.1, -3, 3, CZ - 1, CZ + 1), 'stone', '#8a8070', tag=tg)
     # a barrel vault following the stair down
-    v = grid(lambda u, t: (x0 + u * 3.0, CAH - CHW - u * 1.5 + np.sin(t * np.pi) * CHW, CZ - np.cos(t * np.pi) * CHW), 12, 17)
-    S.add(v, 'stone', '#7e7466', '#625a50', (0.3, 0.4, 0), tag=tg)
+    v = grid(lambda u, t: (x0 + u * 3.0, CAH - CHW + 0.02 - u * 1.2 + np.sin(t * np.pi) * (CHW - 0.03), CZ - np.cos(t * np.pi) * (CHW - 0.03)), 12, 25)
+    S.add(v, 'stone', '#4c453c', '#3a342e', (0.3, 0.4, 0), tag=tg)
     S.add(box(RX + 0.55, x0 + 3.4, 2.9, 3.2, CZ - 1.4, CZ + 1.4), 'plain', '#0a0808')
-    S.lamp((x0 + 2.35, -0.55, CZ), '#ffb468', 1.7, 0.10, 5, 0.5)
-    S.lamp((x0 + 0.9, 1.3, CZ), '#ffb468', 0.35, 0.10, 3, 0.8)
+    S.lamp((x0 + 2.35, -0.55, CZ), '#ff9c48', 2.6, 0.10, 5, 0.3)
+    S.lamp((x0 + 1.5, 0.35, CZ), '#ff9c48', 0.5, 0.10, 3, 0.5)
     S.glows.append(((x0 + 1.6, 0.0, CZ), 1.0, '#ff9c48', 0.16))
     # skull and bones on the keystone
     def f(p):
@@ -727,11 +727,11 @@ def crypt(S, R):
     S.add(W(ks), 'stone', '#968c7a', '#746c60', (0.4, 0.4, 0), tag=tg)
     S.add(W(add([sk, add(bn)]).move(CZ, CAH + 0.215, 0.10)), 'stone', '#b8ae98', '#8e8472', (0, 0.4, 0), tag=tg)
     # the name, cut and gilt in a lintel stone
-    S.add(W(box(CZ - 0.92, CZ + 0.92, CAH + 0.50, CAH + 0.98, -0.05, 0.075, 0.02, (12, 3, 1), 0.005, 8)), 'stone', '#a29884', '#867c6c', (0.4, 0.3, 0), tag=tg)
-    t = letters('CRYPTA', 0.27, 0.014, bevel=0.003)
+    S.add(W(box(CZ - 0.98, CZ + 0.62, CAH + 0.50, CAH + 0.94, -0.05, 0.075, 0.02, (12, 3, 1), 0.005, 8)), 'stone', '#a29884', '#867c6c', (0.4, 0.3, 0), tag=tg)
+    t = letters('CRYPTA', 0.24, 0.014, bevel=0.003)
     t.V[:, 0] *= -1       # on this wall x runs away from us: turned so it reads from the nave
     t.V[:, 2] *= -1
-    S.add(W(t.move(CZ, CAH + 0.605, 0.090)), 'brass', '#caa04a', '#6e4e24', (0.0,), shine=0.6, tag=tg, ink=0.8)
+    S.add(W(t.move(CZ - 0.18, CAH + 0.605, 0.090)), 'brass', '#caa04a', '#6e4e24', (0.0,), shine=0.6, tag=tg, ink=0.8)
     # the iron gate standing open against the wall; a lantern on its bracket
     G = []
     g0 = CZ + CHW + 0.12
