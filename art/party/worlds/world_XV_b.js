@@ -1829,11 +1829,11 @@ function fourfoldBeast() {
 
 module.exports = {
   heroes: [
-    { key: 'porter_of_heaven', name: 'Porter of Heaven', tier: 'human', w: 760, h: 900, flip: true, build: porter },
-    { key: 'herald_of_heaven', name: 'Herald of Heaven', tier: 'human', w: 1000, h: TIERS.human[1], flip: true, build: herald },
-    { key: 'star_lighter', name: 'Star-Lighter', tier: 'human', w: 640, h: 1000, flip: true, build: starLighter },
-    { key: 'putto', name: 'Putto', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: putto },
-    { key: 'scorched_doves', name: 'Scorched Doves', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: scorchedDoves },
+    { key: 'porter_of_heaven', name: 'Porter of Heaven', tier: 'human', w: 760, h: 900, flip: true, build: require('./porter_of_heaven').build },
+    { key: 'herald_of_heaven', name: 'Herald of Heaven', tier: 'human', w: 1000, h: TIERS.human[1], flip: true, build: require('./herald_of_heaven').build },
+    { key: 'star_lighter', name: 'Star-Lighter', tier: 'human', w: 640, h: 1000, flip: true, build: require('./star_lighter').build },
+    { key: 'putto', name: 'Putto', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: require('./putto').build },
+    { key: 'scorched_doves', name: 'Scorched Doves', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: require('./scorched_doves').build },
     { key: 'throne_lion', name: 'Throne Lion', tier: 'large', w: 1300, h: TIERS.large[1], flip: true, build: throneLion },
     { key: 'rift_crawler', name: 'Rift Crawler', tier: 'large', w: 1250, h: TIERS.large[1], flip: true, build: riftCrawler },
     { key: 'recording_angel', name: 'The Recording Angel', tier: 'elite', w: 1200, h: 1500, flip: true, build: require('./recording_angel').build },
