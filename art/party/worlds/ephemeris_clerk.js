@@ -4,32 +4,41 @@
 // caught by the last wind and frozen standing over him like a wing. He has lifted the quill to check a sum. The ink has frozen on it.
 // Bones as before: the man; desk (torso) > fan, inkhorn; quill (hand_n); board and skirt (pelvis); cap (head).
 'use strict';
-const Q = require('./kit_spire2');
+const Q = require('./kit_spireB');
 const { E, INK, T, SK, Z, make, relief, head, hand, fist, dense, clipDraw, edges, lock, split, side } = Q;
 const { add, sub, mul, lerp, rot, mix, ell, norm, frame } = E;
 
 function ephemerisClerk() {
   const K = make(1124, 820, [300, 790], 1, 1), { f, solid, cyl, plate, rivets, snow, hoar, ice, burn, tube, shoe } = K, GY = 790;
   const GN = ['#878da0', '#4c5164', '#2f3342', '#1d202c', '#0f1118'], SL = ['#e9f1f4', '#b9cbd6', '#889fb0', '#566b80', '#33445a'], HS = ['#dcd8c8', '#aaa596', '#77736a', '#49474a', '#292a32'], PP = ['#fffdf4', '#ece5d0', '#cfc6ae', '#978f7e', '#575350'], dk = (t, k) => t.map(c => mix(c, '#0d1018', k));
-  const Pv = [256, 486], SN = [286, 338], EN = [306, 448], WN = [398, 372], SF = [326, 330], EF = [372, 428], WF = [462, 420], HN = [250, 490], KN = [286, 624], AN = [254, 748], HF_ = [274, 488], KF = [322, 616], AF = [312, 748], HC = [372, 262], H = 102, HF = frame(HC, 0.5, H);
+  const SK_F = Object.fromEntries(Object.entries(SK).map(([k, c]) => [k, mix(c, '#2a3040', 0.22)]));
+  const Pv = [256, 486], SN = [286, 338], EN = [306, 448], WN = [398, 372], SF = [326, 330], EF = [398, 402], WF = [452, 370], HN = [250, 490], KN = [286, 624], AN = [254, 748], HF_ = [274, 488], KF = [322, 616], AF = [312, 748], HC = [372, 262], H = 102, HF = frame(HC, 0.5, H);
   Q.humanJoints(f, { P: Pv, T: [258, 456], N: [318, 300], SN, EN, WN, SF, EF, WF, HN, KN, AN, HF: HF_, KF, AF });
-  f.joint('desk', [330, 420], 'torso').joint('fan', [500, 372], 'desk').joint('quill', WN, 'hand_n').joint('inkhorn', [440, 440], 'desk').joint('board', [226, 498], 'pelvis').joint('skirt', [256, 470], 'pelvis').joint('cap', HF([[-0.1, -0.3]])[0], 'head');
+  f.joint('desk', [330, 420], 'torso').joint('fan', [496, 368], 'desk').joint('quill', WN, 'hand_n').joint('inkhorn', [440, 440], 'desk').joint('board', [226, 498], 'pelvis').joint('skirt', [256, 470], 'pelvis').joint('cap', HF([[-0.1, -0.3]])[0], 'head');
 
   // ================= the tables, standing in the air: one strip, leaf after leaf
   f.bone('fan');
-  { // the spine of the strip: a rising curve; at each fold the two edges of the paper
-    const lo = [[506, 378], [560, 352], [532, 318], [604, 296], [574, 252], [646, 232], [606, 182], [668, 160], [612, 112], [656, 90], [586, 56]], up = [[480, 330], [534, 296], [494, 266], [562, 234], [518, 196], [584, 164], [532, 122], [588, 92], [530, 58], [566, 34], [500, 14]];
-    for (let i = lo.length - 2; i >= 0; i--) { const q = [lo[i], lo[i + 1], up[i + 1], up[i]], lit = i % 2 === 0, bow = v => { const [a, b, c, d] = q, m1 = add(lerp(a, b, 0.5), [lit ? 3 : -2, 5]), m2 = add(lerp(d, c, 0.5), [lit ? 3 : -2, 5]); return v; };
-      const o = [[...q[0], 1], add(lerp(q[0], q[1], 0.5), [0, 5]), [...q[1], 1], [...q[2], 1], add(lerp(q[2], q[3], 0.5), [0, 5]), [...q[3], 1]], d = f.part(o, { fill: lit ? PP[1] : PP[3], shadow: lit ? PP[2] : PP[4], light: lit ? PP[0] : PP[2], shade: 0.3, maxShade: 9, inkW: 1.1, inkHeavy: 1.8, hatch: false, cast: false, gritOp: 0.2, k: 0.9 }), P2 = (u, v) => add(lerp(lerp(q[0], q[1], u), lerp(q[3], q[2], u), v), [0, 5 * Math.sin(Math.PI * u)]);
-      clipDraw(f, d, () => { const c = lit ? '#5d6a78' : '#23272f', op = lit ? 0.75 : 0.65; for (let r = 0; r < 9; r++) f.line([P2(0.05, 0.08 + r * 0.104), P2(0.5, 0.08 + r * 0.104), P2(0.95, 0.08 + r * 0.104)], r === 8 ? 1.4 : 0.6, r === 8 ? '#8a3a34' : c, { op }); for (const u of [0.24, 0.5, 0.76]) f.line([P2(u, 0.04), P2(u, 0.96)], 0.6, c, { op });
-        let s = ''; for (let r = 0; r < 8; r++) for (let k = 0; k < 4; k++) for (let j = 0; j < 3; j++) if (f.r() < 0.9) { const p = P2(0.08 + k * 0.235 + j * 0.055, 0.12 + r * 0.104), e = P2(0.1 + k * 0.235 + j * 0.055, 0.17 + r * 0.104); s += `M${p[0].toFixed(1)},${p[1].toFixed(1)}L${(e[0] + (f.r() - 0.5) * 2).toFixed(1)},${e[1].toFixed(1)}`; } f.raw(`<path d="${s}" stroke="${lit ? '#23262e' : '#101218'}" stroke-width="1.25" fill="none" opacity="0.85"/>`);
-        if (i === 3) f.line(ell(P2(0.4, 0.45), 11, 6, -0.3, 10), 1.4, '#8a3a34'); if (i === 6) f.stroke([P2(0.1, 0.62), P2(0.9, 0.66)], 1.6, '#8a3a34'); });
-      if (lit) { f.stroke([q[0], q[3]], 2, '#ffffff', { op: 0.9 }); hoar([q[3], lerp(q[3], q[2], 0.5), q[2]], 8, [0.1, 1]); } }
-    for (let i = 1; i < lo.length; i += 2) ice([add(lo[i], [-12, 2]), add(lo[i], [2, 0])], 2, 12, 38); }
+  { // a bound book of tables: the wind threw its leaves up about the spine and there they stopped. Each leaf turns on the spine and bends its own way
+    const R0 = [478, 350], sp = [40, 34];
+    const leaf = (deg, len, bend, i, o = {}) => { const n = 12, a0 = deg * Math.PI / 180, A = [], B = []; let p = add(R0, mul(sp, 0)), a = a0; for (let k = 0; k <= n; k++) { const w = 1 + 0.42 * k / n; A.push(p); B.push(add(p, mul(sp, w * (0.92 + 0.08 * Math.sin(k * 0.6 + i))))); a = a0 + bend * Math.pow((k + 1) / n, 1.6); p = add(p, rot([len / n, 0], a)); }
+      const P2 = (u, v) => { const x = Math.max(0, Math.min(n - 1e-6, u * n)), k = Math.floor(x), t = x - k; return lerp(lerp(A[k], A[k + 1], t), lerp(B[k], B[k + 1], t), v); }, e = []; for (let k = 0; k <= 8; k++) e.push([...add(P2(1, k / 8), rot([(f.r() - 0.6) * (o.rag || 5), 0], a)), k % 3 ? 0 : 1]);
+      const lit = Math.cos(a0 - Math.atan2(-0.72, 0.62)) , t = o.back ? [PP[1], PP[2], PP[3], PP[4], '#33323a'] : PP, q = [[...A[0], 1], ...A.slice(1, -1), ...(o.torn ? [[...P2(0.86, 0), 1], [...P2(0.88, 0.2), 1], [...P2(0.96, 0.34), 1], ...e.slice(4)] : e), ...B.slice(1, -1).reverse(), [...B[0], 1]];
+      const d = f.part(q, { fill: t[1], shadow: t[3], light: t[0], shade: 0.16, maxShade: 6, inkW: 1.3, inkHeavy: 2.6, hatch: false, cast: false, gritOp: 0.25, k: 0.9 });
+      clipDraw(f, d, () => { const strip = (v0, v1, c, op) => f.flat([...Array.from({ length: 9 }, (_, k) => P2(k / 8, v0)), ...Array.from({ length: 9 }, (_, k) => P2(1 - k / 8, v1))], c, { op });
+        f.flat([P2(0, -0.1), P2(0.2, -0.1), P2(0.3, 0.5), P2(0.22, 1.1), P2(0, 1.1)], t[4], { op: 0.5 }); f.flat([P2(0.5, -0.1), P2(0.7, -0.1), P2(0.76, 1.1), P2(0.56, 1.1)], t[2], { op: 0.75 }); f.flat([P2(0.8, -0.1), P2(0.93, -0.1), P2(0.95, 1.1), P2(0.84, 1.1)], t[0], { op: 0.7 });
+        const c = '#4e5966'; for (let r = 0; r < 10; r++) f.line(Array.from({ length: 7 }, (_, k) => P2(0.12 + k * 0.14, 0.09 + r * 0.092)), r === 1 ? 1.2 : 0.55, r === 1 ? '#8a3a34' : c, { op: 0.7 }); for (const u of [0.26, 0.44, 0.62, 0.8]) f.line([P2(u, 0.02), P2(u, 0.98)], 0.6, u === 0.44 ? '#8a3a34' : c, { op: 0.75 });
+        let z = ''; for (let r = 1; r < 9; r++) for (let k = 0; k < 5; k++) for (let j = 0; j < 4; j++) { if (f.r() < 0.18) continue; const u0 = 0.13 + k * 0.178 + j * 0.032, p1 = P2(u0, 0.12 + r * 0.092), p2 = P2(u0 + 0.006, 0.17 + r * 0.092), m = add(lerp(p1, p2, 0.5), [(f.r() - 0.5) * 4, (f.r() - 0.5) * 3]); z += `M${p1[0].toFixed(1)},${p1[1].toFixed(1)}Q${m[0].toFixed(1)},${m[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`; } f.raw(`<path d="${z}" stroke="#1d2028" stroke-width="1.2" fill="none" opacity="0.85"/>`);
+        if (o.ring) f.line(ell(P2(0.66, 0.5), 12, 7, a0, 12).concat([P2(0.66, 0.5)]).slice(0, 12), 1.5, '#8a3a34'); if (o.strike) f.stroke([P2(0.5, 0.2), P2(0.72, 0.3), P2(0.93, 0.24)], 1.8, '#8a3a34'); if (o.blot) { f.flat(ell(P2(0.36, 0.7), 8, 6, 0.4, 9), '#14151c', { op: 0.9 }); f.stroke([P2(0.36, 0.7), P2(0.46, 0.82), P2(0.6, 0.86)], 3, '#14151c', { op: 0.85 }); }
+        for (let k = 0; k < 3; k++) { const u = 0.4 + f.r() * 0.5; f.line([P2(u, f.r() * 0.3), P2(u + 0.03, 0.5), P2(u - 0.02, 0.8)], 0.9, t[4], { op: 0.45 }); } });
+      const E1 = Array.from({ length: 7 }, (_, k) => P2(0.35 + k * 0.105, 0)); hoar(E1, 7, [-0.2, -1], { n: 0.45 }); hoar([P2(1, 0.05), P2(0.99, 0.5), P2(1, 0.95)], 9, rot([1, 0], a), { n: 0.8 }); return { P2, a }; };
+    const L = []; for (const q of [[-104, 176, -0.35, 0, { back: 1 }], [-93, 222, 0.1, 1], [-80, 205, 0.42, 2, { back: 1, torn: 1 }], [-66, 232, 0.12, 3, { ring: 1 }], [-50, 218, 0.3, 4, { back: 1 }], [-37, 214, -0.12, 5, { blot: 1 }], [-22, 186, 0.3, 6, { strike: 1, torn: 1 }], [-6, 150, 0.52, 7]]) L.push(leaf(...q));
+    for (const [i, n, a, b] of [[7, 5, 12, 34], [6, 3, 10, 30], [5, 2, 8, 22]]) { const q = L[i].P2; ice([q(0.45, 1), q(0.7, 1), q(0.98, 0.98)].map(p => add(p, [0, -3])).sort((x, y) => x[0] - y[0]), n, a, b); }
+    // the spine: calf over the cords
+    K.strap([add(R0, [-5, -5]), add(R0, mul(sp, 0.5)), add(add(R0, sp), [6, 5])], 17, T.leather, { stitch: false }); for (const u of [0.2, 0.5, 0.8]) { const c = add(R0, mul(sp, u)); f.line([add(c, [5, -8]), add(c, [-5, 7])], 4, INK); f.line([add(c, [5, -8]), add(c, [-5, 7])], 2.2, T.leather[1]); } }
 
   // ================= far leg, far arm
   tube([HF_, KF, AF], [26, 23, 17, 17, 11], dk(HS, 0.4), ['thigh_f', 'shin_f'], { folds: 0.6 }); shoe(AF, GY, 62, 13, 6, dk(T.leather, 0.4), 'foot_f');
-  tube([SF, EF, WF], [25, 23, 21, 18, 14], dk(GN, 0.35), ['upperarm_f', 'forearm_f']);
+  K.arm([SF, EF, WF], [25, 23, 20, 16, 12], dk(GN, 0.35), ['upperarm_f', 'forearm_f']);
 
   // ================= near leg: hose wrinkled at the knee, buckled shoe
   tube([HN, KN, AN], [28, 25, 18, 19, 12], HS, ['thigh_n', 'shin_n'], { folds: 0.8, after: () => { for (let i = 0; i < 5; i++) f.line([[238 + i * 5, 700], [240 + i * 5, 736]], 0.9, INK, { op: 0.35 }); } }); f.bone('shin_n'); solid([[264, 640], [306, 632], [308, 646], [264, 656]], [{ p: [[264, 648], [308, 639]], r: [8, 8], h: 1 }], SL, { iw: 1.1, ih: 2.2 }); hoar([[296, 660], [290, 700], [268, 742]], 8, [-0.5, 0.7]);
@@ -53,15 +62,16 @@ function ephemerisClerk() {
     for (const [x, y] of [[340, 440], [488, 392]]) plate([[x - 7, y - 10], [x + 7, y - 14], [x + 8, y + 8], [x - 6, y + 12]], T.brass, { max: 3, iw: 1, ih: 2 }); burn([484, 390], 2.9, 100, 4, 2); ice([[350, 472], [420, 448], [490, 424]], 8, 12, 44); snow([[486, 362], [504, 356], [520, 358]], 5); }
   f.bone('inkhorn'); { f.line([[440, 432], [446, 452]], 2.4, INK); const o = [[434, 450], [460, 446], [462, 464], [454, 486], [440, 504], [424, 514, 1], [430, 496], [436, 474]]; solid(o, [{ p: [[448, 446], [446, 474], [428, 510]], r: [14, 11, 3], h: 1 }], ['#efe2c4', '#bfa67a', '#86704e', '#4c3d2c', '#271f18'], { iw: 1.2, ih: 2.6 }); f.flat(ell([447, 448], 13, 4, -0.12, 12), '#0c0c14'); Q.icicle(f, [458, 450], 40, 7, { col: '#20222e' }); }
 
-  // ================= the far hand on the board's edge, the tables under its thumb
-  f.bone('hand_f'); hand(f, [458, 418], -0.62, 48, SK, { relief: {}, curls: [0.35, 0.4, 0.4, 0.5], cdir: 1, spread: 0.12, thumb: [-0.5, 0.2] });
+  // ================= the far hand lies on the slope and holds the book down
+  f.bone('hand_f'); { const C = SK_F; hand(f, [452, 372], -0.34, 46, C, { relief: {}, curls: [0.3, 0.35, 0.42, 0.5], cdir: 1, sq: 0.62, spread: 0.1, thumb: [0.75, -0.3], flip: true }); solid([[436, 372], [450, 361], [460, 372], [446, 384]], [{ p: [[430, 384], [462, 360]], r: [11, 10], h: 1 }], dk(SL, 0.25), { iw: 1.1, ih: 2.2 }); }
 
   // ================= the head
   f.bone('head');
-  solid([[302, 286], [330, 270], [352, 294], [336, 318], [308, 312]], [{ p: [[312, 304], [344, 280]], r: [19, 18], h: 1 }], [SK.h, SK.l, SK.b, SK.s, SK.d], { open: () => true });
+  K.neck([[284, 306], [298, 280], [322, 254], [338, 244], [372, 282], [366, 300], [350, 316], [342, 330], [306, 330]], [310, 312], [356, 268], 23, 21, [SK.h, SK.l, SK.b, SK.s, SK.d], { jaw: 0.05 });
+  { const g2 = ell(HF([[0.4, -0.055]])[0], 6, 13, 0.5, 14); f.flat(g2, '#dfe9ee', { op: 0.8 }); f.line([...g2, g2[0]], 3.4, INK); f.line([...g2, g2[0]], 1.6, T.brass[2]); }
   head(f, HF, SK, { relief: { step: 1.7 }, eye: 'narrow', white: '#cfd6d2', iris: '#56707c', gaunt: 1, brow: 0.9, browCol: '#dfe2df', age: 1.6, nose: [0.03, 0.02], wide: -0.7, open: 0, over: () => { burn(HF([[0.02, 0.3]])[0], -1.9, 44, 2.6, 2); } });
   // spectacles: frosted blind
-  { const c = HF([[0.27, -0.06]])[0], g = ell(c, 14, 15, 0.5, 18); f.flat(g, '#e9f2f5', { op: 0.62 }); for (let i = 0; i < 14; i++) { const a = i * 0.45, p = add(c, [Math.cos(a) * 13, Math.sin(a) * 14]); f.stroke([p, lerp(p, c, 0.4), lerp(p, c, 0.65)], 1.5, '#ffffff', { op: 0.9 }); } f.line([...g, g[0]], 3.6, INK); f.line([...g, g[0]], 1.7, T.brass[1]); f.line([add(c, rot([-14, -2], 0.5)), HF([[-0.14, -0.08]])[0]], 3, INK); f.line([add(c, rot([-14, -2], 0.5)), HF([[-0.14, -0.08]])[0]], 1.3, T.brass[1]); const g2 = ell(HF([[0.43, -0.04]])[0], 5, 12, 0.5, 12); f.line([...g2, g2[0]], 2.4, T.brass[2]); }
+  { const c = HF([[0.255, -0.045]])[0], g = ell(c, 12.5, 13.5, 0.5, 18), q = (x, y) => add(c, rot([x, y], 0.5)); clipDraw(f, g, () => { f.flat([q(-14, -2), q(-6, 2), q(0, -3), q(7, 1), q(14, -3), q(14, 15), q(-14, 15)], '#e3edf1', { op: 0.9 }); f.flat([q(-14, 7), q(0, 4), q(14, 8), q(14, 15), q(-14, 15)], '#b7c8d3', { op: 0.8 }); for (let i = 0; i < 12; i++) { const x = -13 + i * 2.3; f.stroke([q(x, 9), q(x + 1.5, 2), q(x + (i % 2 ? 4 : -1), -6 - (i % 3) * 2)], 1.2, '#ffffff', { op: 0.85 }); } f.stroke([q(3, -12), q(9, -5)], 2.6, '#ffffff', { op: 0.7 }); }); f.line([...g, g[0]], 3.6, INK); f.line([...g, g[0]], 1.7, T.brass[1]); f.line(g.slice(9, 14), 1, T.brass[0]); const e = [q(-12, -3), HF([[0.0, -0.09]])[0], HF([[-0.13, -0.07]])[0]]; f.line(e, 3.2, INK); f.line(e, 1.4, T.brass[1]); f.line([q(11, -4), HF([[0.385, -0.07]])[0]], 3, INK); f.line([q(11, -4), HF([[0.385, -0.07]])[0]], 1.4, T.brass[1]); }
   for (let i = 0; i < 22; i++) lock(f, HF([[-0.42 + f.r() * 0.26, -0.12 + f.r() * 0.34]])[0], norm(rot([-0.75, 0.65], 0.35)), 24 + f.r() * 16, 7, (f.r() - 0.5) * 8, ['#e9ecec', '#b9bfc4', '#878e98'][i % 3], 1.4);
   ice(HF([[0.46, 0.13], [0.4, 0.5]]), 2, 9, 24); hoar(HF([[0.3, 0.5], [0.4, 0.44]]), 6, [0, 1]);
   f.bone('cap');
@@ -69,11 +79,11 @@ function ephemerisClerk() {
     const o = HF([[-0.48, -0.1], [-0.52, -0.36], [-0.34, -0.6], [-0.02, -0.66], [0.24, -0.56], [0.38, -0.34], [0.36, -0.22], [0.14, -0.3], [-0.16, -0.26]]); solid(o, [{ c: HF([[-0.08, -0.36]])[0], rx: 46, ry: 32, h: 26, a: 0.5 }, { p: HF([[-0.46, -0.16], [-0.1, -0.31], [0.36, -0.28]]), r: [7, 8, 7], h: 1.2, add: true }], GN, { weave: 0.18 }); snow(HF([[-0.44, -0.5], [-0.24, -0.64], [0.04, -0.67], [0.22, -0.58]]), 7); }
 
   // ================= near arm: the hanging sleeve, the shirt gartered above the elbow
-  tube([SN, EN, WN], [33, 32, 26, 20, 15], GN, ['upperarm_n', 'forearm_n'], { open: p => E.len(sub(p, SN)) < 34 && p[0] > 262 && p[1] < 350 });
-  f.bone('forearm_n'); solid([[352, 386], [382, 362], [402, 384], [370, 412]], [{ p: [[362, 398], [392, 374]], r: [18, 16], h: 1 }], SL, { iw: 1.2, ih: 2.5, after: () => { f.stroke([[352, 392], [366, 406]], 4, '#16161e', { op: 0.8 }); f.flat(ell([384, 384], 5, 7, 0.7, 8), '#16161e', { op: 0.75 }); } }); ice([[296, 472], [330, 462], [360, 430]], 5, 12, 40); f.bone('upperarm_n'); hoar([[264, 370], [270, 330], [288, 308]], 10, [0.3, 1]);
+  K.arm([SN, EN, WN], [32, 30, 25, 20, 15], GN, ['upperarm_n', 'forearm_n'], { in: -1, seam: true });
+  f.bone('forearm_n'); solid([[358, 384], [384, 363], [391, 360], [404, 378], [399, 384], [376, 403]], [{ p: [[350, 410], [402, 366]], r: [16, 13], h: 1 }, ...[0.25, 0.5, 0.75].map((u, i) => ({ p: [lerp([356, 384], [386, 361], u), lerp([374, 404], [402, 382], u + 0.06)], r: [3, 3.4], h: 0.9, add: true, k: i % 2 ? -1 : 1 }))], SL, { iw: 1.2, ih: 2.5, after: () => { f.stroke([[384, 361], [390, 372], [400, 382]], 2, INK, { op: 0.7 }); f.flat(ell([381, 389], 6, 4, -0.7, 8), '#16161e', { op: 0.75 }); f.flat(ell([394, 380], 4, 3, 0, 7), '#16161e', { op: 0.75 }); } }); solid([[353, 381], [360, 376], [382, 402], [374, 409]], [{ p: [[354, 378], [380, 408]], r: [6, 6], h: 1 }], T.black, { iw: 1.1, ih: 2.2 }); ice([[296, 472], [330, 462], [360, 430]], 5, 12, 40); f.bone('upperarm_n'); hoar([[264, 370], [270, 330], [288, 308]], 10, [0.3, 1]);
   f.bone('quill');
   { const a = [408, 388], b = [470, 246], d = norm(sub(b, a)), n = [-d[1], d[0]], L = E.len(sub(b, a)), q = (u, v) => add(lerp(a, b, u), mul(n, v)); f.part([q(0.34, 2), q(0.48, 9), q(0.76, 12), [...q(1, 3), 1], q(0.8, -6), q(0.5, -8), q(0.36, -2)], { fill: '#e4e6e0', shadow: '#828b96', light: '#ffffff', shade: 0.42, maxShade: 6, inkW: 1.2, inkHeavy: 2.4, hatch: false, cast: false }); for (let i = 0; i < 10; i++) { const u = 0.42 + i * 0.055; f.line([q(u, 0), q(u + 0.06, i % 2 ? 9 : -6)], 0.8, '#5a6270', { op: 0.75 }); } f.line([q(-0.06, 0), q(0.96, 1)], 3, INK); f.line([q(-0.06, 0), q(0.96, 1)], 1.5, '#d8ceb0'); f.part([q(0.0, 2.6), [...q(-0.12, 0), 1], q(0.0, -2.6)], { fill: '#2a2630', shade: 0.2, inkW: 1, inkHeavy: 1.4, hatch: false, cast: false }); Q.icicle(f, add(q(-0.11, 0), [0, -2]), 22, 5, { col: '#20222e' }); }
-  f.bone('hand_n'); fist(f, WN, [414, 356], -0.35, 33, SK, { over: (d, G) => { for (const u of [-0.3, 0.1]) f.flat(ell(G([[u, -0.1]])[0], 3, 2.2, 0, 7), '#1a1a24', { op: 0.8 }); } }); burn([402, 372], 2.6, 70, 3.4, 2);
+  f.bone('hand_n'); fist(f, WN, [414, 356], -0.35, 33, SK, { over: (d, G) => { f.flat(G([[-0.6, -0.1], [-0.42, -0.2], [-0.3, 0.06], [-0.5, 0.12]]), '#1a1a24', { op: 0.55 }); } }); burn([402, 372], 2.6, 70, 3.4, 2);
   f.bone('root'); f.flat([[180, 791], [280, 785], [400, 787], [420, 792], [300, 798], [200, 797]], '#141a26', { op: 0.42 });
   return f;
 }
