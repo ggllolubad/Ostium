@@ -16,7 +16,7 @@ function seller() {
   const J = { P: [640, 972], TT: [672, 900], N: [956, 500], SN: [850, 560], SF: [1044, 590], EN: [884, 838], WN: [1128, 770], EF: [1088, 716], WF: [1258, 584], HN: [660, 990], KN: [858, 1230], AN: [838, 1526], HF: [606, 992], KF: [650, 1246], AF: [508, 1474] };
   const SK = tint(T.weather, '#a2a59a', 0.4), SH = T.grey, SH2 = T.slate, OI = T.oil, SC = { col: '#e6dfcf', lip: '#4a3a40', lipOp: 0.55, op: 0.8 };
   const gN = add(J.WN, [74, -14]), gF = add(J.WF, [66, -34]);
-  f.joint('stack', [640, H - 30]); const cordJ = J.WN;
+  f.joint('stack', [640, H - 30]); f.joint('cord', J.WN, 'hand_n').joint('hair', [1080, 230], 'head').joint('shawl_skirt', [650, 950], 'pelvis');
   const crd = [gN, lerp(gN, gF, 0.5), gF, [1352, 400], [1330, 220], [1240, 60], [1262, -120], [1370, -260]];
   // a healed fern, kept inside the limb it is on: lb the limb's centre line, r its half widths
   let HFR = null; const LB = { forearm_n: [[J.EN, J.WN], [66, 46]], forearm_f: [[J.EF, J.WF], [62, 44]], hand_n: [[J.WN, add(gN, [20, -6])], [40, 62]], hand_f: [[J.WF, add(gF, [16, -10])], [38, 56]], shin_n: [[J.KN, lerp(J.KN, J.AN, 0.4), J.AN], [64, 66, 36]], shin_f: [[J.KF, lerp(J.KF, J.AF, 0.4), J.AF], [62, 64, 36]], foot_n: [[J.AN, add(J.AN, [70, 74]), add(J.AN, [190, 96])], [40, 34, 14]], foot_f: [[J.AF, add(J.AF, [70, 74]), add(J.AF, [190, 96])], [40, 34, 14]] };
@@ -37,7 +37,7 @@ function seller() {
     for (const [a, b2, y, w] of [[200, 420, 1880, 16], [520, 760, 1888, 15], [860, 1080, 1886, 16], [1180, 1380, 1878, 13]]) C.foamLine(f, [[a, y + 3], [a + (b2 - a) * 0.35, y - 5], [a + (b2 - a) * 0.7, y + 3], [b2, y - 2]], w); C.surge(f, [262, 1876], 90, 104, { lean: -0.4 }); C.surge(f, [470, 1880], 120, 60, { n: 11 }); C.surge(f, [730, 1884], 130, 76, { n: 11 }); C.surge(f, [990, 1884], 120, 56, { n: 10 }); C.surge(f, [1190, 1878], 92, 118, { lean: 0.5 }); }
 
   // ================================================================ the woman
-  const R = man(f, '', J, { k: 3.2, aw: 0.82, fw: 0.78, wr: 0.92, tw: 0.86, lw: 0.6, shw: 0.92, shd: 0.9, top: OI, armT: OI, tr: tint(SH2, '#5a5650', 0.4), skin: SK, bite: 0.12, roll: 0.34, cuffH: 24, hem: 0.0, hemY: -0.1, HC: [1096, 346], hA: 0.02, HH: 92, nw: 0.74, nd: 0.22, late: ['n'],
+  const R = man(f, '', J, { parent: 'stack', k: 3.2, aw: 0.82, fw: 0.78, wr: 0.92, tw: 0.86, lw: 0.6, shw: 0.92, shd: 0.9, top: OI, armT: OI, tr: tint(SH2, '#5a5650', 0.4), skin: SK, bite: 0.12, roll: 0.34, cuffH: 24, hem: 0.0, hemY: -0.1, HC: [1096, 346], hA: 0.02, HH: 92, nw: 0.74, nd: 0.22, late: ['n'],
     muscle: (B, Wr, d) => { const n = [-d[1], d[0]], q = (t, v) => add(lerp(B, Wr, t), mul(n, v)); return [ridge([q(0.05, -18), q(0.4, -24), q(0.95, -12)], [15, 18, 10], 1), ridge([q(0.05, 18), q(0.4, 22), q(0.95, 14)], [15, 17, 10], 1), ridge([q(0.4, 0), q(1, 1)], [9, 9], 1)]; },
     face: { open: 0.0, eye: 'narrow', white: '#dcd8c6', iris: '#7d8c8a', gaunt: 1.7, wide: -0.2, brow: 2.0, browCol: '#b9b7aa', nose: [0.09, 0.07], age: 3.0, relief: { step: 4, hatch: 12 } },
     back: [(f_, hF) => hair(hF, true)],
