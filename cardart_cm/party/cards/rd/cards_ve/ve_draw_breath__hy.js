@@ -18,3 +18,4 @@ module.exports = () => { const C = hy.card('ve_draw_breath', { land: [560, 300] 
   for (const [o, w] of [[-16, 4], [15, 3.4], [-28, 3]]) C6.wisp(C, [[a[0] - 2, a[1] - 8], [st[2][0] + o * 0.7, st[2][1] + o * 0.5], [st[3][0] + o * 0.3, st[3][1] + o], [st[4][0], st[4][1] + o * 0.4]], w, { col: '#ffd0a0', op: 0.7, seed: 5 + w });
   const r = PV.rng11(5), cv = PV.curve(st, 40); for (let i = 0; i < 14; i++) { const q = cv[4 + Math.floor(r() * 26)], e = cv[Math.min(40, cv.indexOf(q) + 1)]; PV.fleck(C, [q[0] + (r() - 0.5) * 44, q[1] + (r() - 0.5) * 38], 1.5 + r() * 2.4, [e[0] - q[0], e[1] - q[1]], 3); }
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

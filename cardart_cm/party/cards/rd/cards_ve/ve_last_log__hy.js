@@ -13,3 +13,4 @@ module.exports = () => { const C = hy.card('ve_last_log', { land: [780, 240] }),
   PV.halo(C, b, 170, 0.6, '#ff9a3a'); PV.flames(C, [[0.7, 50, 18], [0.78, 84, 24], [0.86, 96, 26], [0.94, 80, 22]].map(([t, l, w], i) => ({ b: [P(t)[0] + 6, P(t)[1] - 12], a: -104 + i * 5, L: l, w, s: i % 2 ? 6 : -6, ph: i * 2 })), {}); Z.charLog(C, a, b, 23, { t0: 0.6 }); H.crisp(C, () => { R.top('f', ['hand']); R.top('n', ['hand']); }, T); R.veins('n', 'fire', 0.8);
   const h = [828, 322]; B.noWash(C, () => EL.hit(C, 'fire', h, 60, { dir: [0.3, -1], avoid: F.eyesAt, seed: 5 })); X.barkChips(C, [806, 300], -140, 10, { spread: 124, r0: 70, R: 168, seed: 8 }); void W;
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

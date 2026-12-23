@@ -12,3 +12,4 @@ module.exports = () => { const C = hy.card('ve_split_tongue', { land: [700, 140]
   const lt = { dx: 5, rim: '#ffd8a0' }, sc = 0.86, at = [180, 604 - 316 * sc], R = M.monk(C, { torso: -7, head: -24 }, { at, scale: sc, lit: lt }, { f: { to: pm, open: true, view: 'palm', point: -70, bend: 1, drop: 40, spread: 0.16 }, n: { to: [262, 356], flat: true, point: -12, cup: 0.25, bend: 1, drop: 34 } });
   V.shade(C, 180, 604, 120, 11, 0.6); C6.inked(C, () => R.draw(), { k: 1.14, tint: [1.05, 1, 0.92] }); F9.driven(C, 9, { seed: 9, y0: 200, y1: 560 });
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

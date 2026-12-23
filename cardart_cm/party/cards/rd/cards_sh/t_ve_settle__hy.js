@@ -13,3 +13,4 @@ module.exports = () => { const C = hy.card('t_ve_settle', { land: [560, 260] }),
   X.path(C, 'M430,452H500L496,560H436Z', '#5c4e3c');   // his far sleeve hangs behind: no gap
   X.halo(C, 0.25, () => C6.inked(C, () => R.draw(), { k: 1.1 }));
   c.beam(0.55); c.motes(380, { clear: [[720, 270, 60], [408, 260, 70], [668, 350, 60]] }); return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

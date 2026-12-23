@@ -20,3 +20,4 @@ module.exports = () => { const C = hy.card('ve_banked_coals', { land: [560, 360]
   C.raw('<path d="M296,392L318,394L334,424L330,452L312,452L298,420Z" fill="#3a2e20" stroke="#3a2e20" stroke-width="8" stroke-linejoin="round"/>');
   R.shadow(200, 600, 130); V.bright(C, 1.16, () => R.draw(), [1.1, 0.98, 0.86]); R.heart('fire', 40, 0.5);
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

@@ -14,3 +14,4 @@ module.exports = () => { const C = hy.card('ve_take_their_place', { land: [600, 
   X.clash(C, [559, 156], 27, { seed: 5, a: 20 }); // the blade is caught in the crossing of his arms
   
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

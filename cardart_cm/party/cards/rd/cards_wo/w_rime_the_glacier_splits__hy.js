@@ -24,3 +24,4 @@ module.exports = () => { const C = hy.card('w_rime_the_glacier_splits', { land: 
   G.shade(C, 262, 582, 110, 10); V4.bright(C, 1.12, () => R.draw(), [1.04, 1, 0.94]); A.tube(C, [T(-0.02), T(0.5), T(1)], 15, 14, { col: '#94683e', dark: '#26150a', lite: '#ffdca8', w: 4 }); C.raw(I.P0(G.PL([T(0.93), [T(0.93)[0] + 9, T(0.93)[1]], [T(1)[0] + 4, T(1)[1] + 6], [T(1)[0] - 4, T(1)[1] + 6], [T(0.93)[0] - 9, T(0.93)[1]]]), '#8c98a4', 'stroke="#05080c" stroke-width="3"')); R.top('f', ['hand']); R.top('n', ['hand']);
   PV.halo(C, S, 60, 0.9, '#ffd890');
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

@@ -20,3 +20,4 @@ module.exports = () => { const C = hy.card('ve_mouthful', { land: [640, 260] }),
   const src = [[0, 25, 0.9], [0, 21, 0.6], [0, 17, 0.5], [0, 13, 0.8], [0, 23, 0], [0, 9, 0.7]];
   CO.forEach((co, j) => { const a = F.at(src[j][1], src[j][2]), e = [c[0] - 92 + j * 15, c[1] - 14], top = [a[0] + (e[0] - a[0]) * 0.55, Math.min(a[1], e[1]) - 120 + j * 22]; for (let i = 0; i < 13; i++) { const t = Math.pow((i + r() * 0.7) / 13, 1.2), u = 1 - t, p = [u * u * a[0] + 2 * u * t * top[0] + t * t * e[0], u * u * a[1] + 2 * u * t * top[1] + t * t * e[1]]; H.wafer(C, [p[0] + (r() - 0.5) * 26, p[1] + (r() - 0.5) * 26], 8 + r() * 6 + t * 3, r() * 180, 0.4 + r() * 0.5, co, { seed: i + j * 20 + 400 }); } });
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

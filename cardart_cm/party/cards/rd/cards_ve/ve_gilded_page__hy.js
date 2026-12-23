@@ -20,3 +20,4 @@ module.exports = () => { const C = hy.card('ve_gilded_page', { land: [800, 260] 
   for (const [y, l, o] of [[-6, 60, 0.8], [2, 90, 0.9], [10, 70, 0.7]]) C6.L(C, [[m[0] + 12, m[1] + y * 0.4], [m[0] + 12 + l * 0.5, m[1] + y], [m[0] + 12 + l, m[1] + y * 1.5 - 3]], 3.4, '#f4f8f4', o);
   C6.goldLeaf(C, [560, 262], 40, -20, { seed: 3 }); C6.goldLeaf(C, [646, 208], 46, 24, { seed: 5, bend: 0.24, sq: 0.62 }); C6.goldLeaf(C, [730, 250], 46, -10, { seed: 8, bend: 0.2, sq: 0.9 });
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

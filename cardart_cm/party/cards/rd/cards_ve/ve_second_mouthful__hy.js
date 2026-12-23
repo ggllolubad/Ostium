@@ -22,3 +22,4 @@ module.exports = () => { const C = hy.card('ve_second_mouthful', { land: [740, 3
   [[86, 470, 58, 120], [232, 486, 54, 112]].forEach(([x, y, w, h], i) => { H.skep(C, [x, y], w, h, { seed: i + 3 }); }); C6.timber(C, [-20, 488], [320, 498], 24, { seed: 4 }); for (const x of [40, 280]) C6.timber(C, [x, 500], [x, 600], 22, { seed: x });
   const r = PV.rng11(5); for (let i = 0; i < 26; i++) { const t = r(), x = 90 + t * 480 + r() * 80, y = 430 - Math.sin(t * 2.2) * 250 * (0.4 + r() * 0.7); if ((x > 260 && x < 720 && y < 340 && x > 270)) continue; H.bee(C, [x, y], 7 + r() * 6, -40 + r() * 60, i); } for (let i = 0; i < 9; i++) H.bee(C, [830 + r() * 220, 110 + r() * 200], 7 + r() * 6, 180 + r() * 60, i);
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

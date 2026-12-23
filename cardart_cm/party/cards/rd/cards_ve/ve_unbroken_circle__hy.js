@@ -23,3 +23,4 @@ module.exports = () => { const C = hy.card('ve_unbroken_circle', { land: [560, 4
   const SK = '#c4a184', GL = '#4a3428', IR = '#8a9098'; for (const [q, a, p, n, z] of [[cN, 0, SK, '#c8b0a8', 0.86], [cNL, 130, SK, '#6a4c38', 0.76], [cNR, 44, IR, '#c8b0a8', 0.76], [cFL, -36, '#6a4c38', '#54402f', 0.62], [cFR, 46, '#54402f', IR, 0.62], [cF, 0, '#54402f', '#6a4c38', 0.6]]) { PV.halo(C, q, 40 * z, 0.7, '#ffe6a0'); H.clasp(C, q, a, p, n, z); }
   H.overhang(C, [[-20, 30, 16, 160], [1140, 24, 166, 160], [-20, 600, -30, 130], [1140, 606, 208, 130]]);
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

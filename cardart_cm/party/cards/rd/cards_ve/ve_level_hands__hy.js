@@ -10,3 +10,4 @@ module.exports = () => { const C = hy.card('ve_level_hands', { land: [560, 200] 
   V.bright(C, 1.12, () => { R.top('f', ['hand']); R.top('n', ['hand']); });
   ['fire', 'water', 'frost', 'lightning', 'toxin'].forEach((c, i) => D.courseDrop(C, [738 + i * 82, 494], 31, c, { seed: i + 3 }));
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

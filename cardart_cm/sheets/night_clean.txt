@@ -1202,3 +1202,10 @@ el:el_tip_the_vessel@lightning
 el:el_painted_sky@toxin
 el:el_full_measure@frost
 el:el_spark@void
+el:el_cross_stroke@lightning
+el:el_crib_notes@frost
+el:el_scrawl@void
+el:el_sixth_ink@water
+el:el_second_ink@frost
+sh:aff_baths
+el:el_bottomless_inkwell@water

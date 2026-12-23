@@ -14,3 +14,4 @@ module.exports = () => { const C = hy.card('ve_ember_bowl', { land: [420, 320] }
   B.noWash(C, () => EL.hit(C, 'fire', [hit[0] - 8, hit[1] + 14], 96, { dir: [-1, -0.1], avoid: F.eyesAt, seed: 5 }));
   H.crisp(C, () => R.top('n', ['hand']), T); R.veins('n', 'fire', 0.9);
   PV.flipCard(C); return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

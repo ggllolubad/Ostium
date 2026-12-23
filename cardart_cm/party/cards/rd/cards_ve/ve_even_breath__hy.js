@@ -14,3 +14,4 @@ module.exports = () => { const C = hy.card('ve_even_breath', { land: [720, 250] 
   void S; void R; V.bright(C, 1.1, () => R.draw()); S.draw();
   for (const [x, y, z] of [[166, 196, 4.6], [190, 164, 5.6], [214, 128, 6.6], [382, 216, 4.6], [394, 176, 5.6], [398, 130, 6.6]]) B.noteLight(C, [x, y], z, -12);
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

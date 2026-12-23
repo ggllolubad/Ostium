@@ -15,7 +15,7 @@ module.exports = () => {
   C.raw('<path d="M500,536L632,536L720,640L420,640Z" fill="#1c1420" opacity="0.6" filter="url(#soft)"/>');
   const P = X.frontDoor(C, [[826, 250], [914, 260], [938, 556], [842, 564]], { th: 14, seed: 6, col: '#6c4c36' }); G.snowLine([[816, 252], [864, 252], [917, 258]], 13);
   // the two who have come up to the light, from behind, in the dark in front
-  for (const [x, y, k, fc, sd] of [[132, 668, 0.66, 1, 3], [1026, 676, 0.7, -1, 8]]) { const M = Y.foe(C, [[x, y], [x + 2 * fc, y - 98 * k], [x + 6 * fc, y - 196 * k], [x + 14 * fc, y - 280 * k], [x + 22 * fc, y - 324 * k]], k, fc, { L: [565, 380], lit: '#ffc070', rear: true, eyes: 'none', seed: sd, rimW: 4.2, glow: 0.1 }); const sh = [x - 34 * fc, y - 262 * k], wr = [x - 88 * k * fc, y - 300 * k]; if (fc > 0) M.axe(sh, [x - 96 * k, y - 196 * k], wr, -96, 74, 58, -1, 60); else M.sword(sh, [x + 100 * k, y - 196 * k], wr, -86, 132, 9); }
+  for (const [x, y, k, fc, sd] of [[132, 668, 0.66, 1, 3], [1026, 676, 0.7, -1, 8]]) { const M = Y.foe(C, [[x, y], [x + 2 * fc, y - 98 * k], [x + 6 * fc, y - 196 * k], [x + 14 * fc, y - 280 * k], [x + 22 * fc, y - 324 * k]], k, fc, { L: [565, 380], lit: '#ffc070', rear: true, eyes: 'none', seed: sd, rimW: 4.2, glow: 0.1 }); const sh = [x - 34 * fc, y - 262 * k], wr = [x - 88 * k * fc, y - 300 * k]; if (fc > 0) M.axe(sh, [x - 96 * k, y - 196 * k], wr, -107, 76, 52, 1, 60); else M.sword(sh, [x + 100 * k, y - 196 * k], wr, -86, 132, 9); }
   B.snowfall(C, 150, { warm: [380, 760] });
   return C.svg();
 };

@@ -16,3 +16,4 @@ module.exports = () => { const C = hy.card('ve_rule_line', { land: [560, 350] })
   FX1.crisp(C, () => R.draw(), { k: 1.14, tint: [1.05, 1, 0.92], w: 4 });
   C6.L(C, [M.lerp(gp, e, -0.75), M.lerp(gp, e, 0.2)], 13, '#8a5a30'); C6.L(C, [M.lerp(gp, e, 0.2), e], 11, K.INK); C6.L(C, [M.lerp(gp, e, 0.2), e], 5.6, '#dfe6ea'); lt.dx = 2; lt.dy = 2; lt.rim = '#d8a868'; V.bright(C, 1.12, () => R.top('n', ['hand']));
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

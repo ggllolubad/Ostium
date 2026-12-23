@@ -9,9 +9,11 @@ module.exports = () => { const C = hy.card('ve_exhale', { land: [300, 270] }); B
   const m = R.mouth(), e = [264, 276], at = t => lerp(m, e, t);
   R.shadow(1052, 588, 60); R.shadow(930, 588, 60);
   B.breathCone(C, m, [e[0] + 30, e[1]], 122, { op: 0.62 });
-  B.noWash(C, () => { EL.hit(C, 'water', e, 128, { dir: [-1, 0], avoid: F.eyesAt, seed: 5 }); }); EL.cast(C, 'toxin', at(0.54), at(0.84), { w: 104, seed: 6 }); EL.hit(C, 'lightning', at(0.47), 62, { dir: [-1, 0], seed: 7 }); EL.hit(C, 'frost', at(0.3), 44, { dir: [-1, 0], seed: 8 }); EL.hit(C, 'fire', at(0.13), 32, { dir: [-1, 0], seed: 9 });
+  B.noWash(C, () => { EL.hit(C, 'water', e, 128, { dir: [-1, 0], avoid: F.eyesAt, seed: 5 }); }); require('../parts_el23').gob23(C, [at(0.53), lerp(at(0.63), [at(0.63)[0], at(0.63)[1] - 12], 1), [at(0.73)[0], at(0.73)[1] - 4], at(0.835)], 46, { seed: 6, runs: [[0.4, 20, 4], [0.58, 34, 5.5], [0.68, 15, 4], [0.84, 24, 5.5]] }); // EP: one thick gob (its strands were the fingers of a hand)
+   EL.hit(C, 'lightning', at(0.47), 62, { dir: [-1, 0], seed: 7 }); EL.hit(C, 'frost', at(0.3), 44, { dir: [-1, 0], seed: 8 }); EL.hit(C, 'fire', at(0.13), 32, { dir: [-1, 0], seed: 9 });
   V.bright(C, 1.12, () => R.draw());
   { const q = R.H([334, 244]); C.raw(`<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="8" ry="12" fill="#3a2018" opacity="0.4" filter="url(#soft)"/>`); }
   // where it leaves his lips: brightest there, over the first burst's edge
   { const u = [m[0] - 5, m[1] + 1], w = at(0.1); C.raw(`<path d="${A.ribD([u, lerp(u, w, 0.5), w], [2.4, 6, 13], 24, 0.1, 3)}" fill="#ffffff" opacity="0.75" filter="url(#soft)"/>`); for (const [y, l] of [[-6, 1], [-2, 1.25], [2, 1.1], [6, 0.9]]) { const e2 = lerp(u, w, l); C.raw(`<path d="${A.ribD([u, [(u[0] + e2[0]) / 2, (u[1] + e2[1]) / 2 + y * 0.8], [e2[0], e2[1] + y * 1.9]], [1, 2, 0.4], 20, 0, 3)}" fill="#ffffff" opacity="0.9"/>`); } }
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

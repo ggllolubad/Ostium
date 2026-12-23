@@ -10,3 +10,4 @@ module.exports = () => { const C = hy.card('ve_stoke', { land: [600, 480] }), li
   const bl = BM.bill(C, [1070, 600], [1078, 60], { side: -1, k: 0.76, hk: 1.3, shine: true, lift: 0.8 }), P = BM.man(C, { at: [1026, 376], scale: 0.76, mirror: true, pose: { torso: 2, head: 2 }, feet: { n: [1056, 584], f: [994, 582] }, bill: bl, n: 0.42, f: 0.56, lit, dx: 5, noBill: true }); BM.shade(C, 1026, 596, 90); H.crisp(C, () => { P.put(); bl.put(); P.over(['fist_f', 'fist_n']); }, { k: 1.12, tint: [1.06, 1, 0.9] });
   const D = BM.duel(C, { torso: 4, head: 2 }, { at: [832, 376], scale: 0.76, mirror: true, hide: ['rapier', 'dagger'] }, { n: [742, 330], f: [750, 290], feet: { n: [864, 586], f: [802, 584] } }, { lit, dx: 5 }); BM.shade(C, 858, 594, 90); H.crisp(C, () => D.put(), { k: 1.12, tint: [1.06, 1, 0.9] });
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

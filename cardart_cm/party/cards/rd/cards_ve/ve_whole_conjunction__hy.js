@@ -25,3 +25,4 @@ module.exports = () => { const C = hy.card('ve_whole_conjunction', { land: [700,
   V.shade(C, 100, 588, 120, 12, 0.6); H.crisp(C, () => R.draw(), { k: 1.14 });
   H.crank(C, [272, 424], up, h); H.crisp(C, () => { R.top('f', ['hand']); R.top('n', ['hand']); }, { k: 1.14 });
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

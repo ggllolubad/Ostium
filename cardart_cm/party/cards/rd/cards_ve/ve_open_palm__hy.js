@@ -11,3 +11,5 @@ module.exports = () => { const C = hy.card('ve_open_palm', { land: [820, 280] })
   const lt = { dx: 7, rim: lit }, R = M.monk(C, { torso: 4, head: 2 }, { at: [330, 446], scale: 1.14, lit: lt }, { f: { to: [486, 212], open: true, view: 'palm', point: -72, fold: [2, 3], bend: 1, spread: 0.02, drop: 40, len: 1.05, hand: 92 }, n: { to: [446, 412], open: true, view: 'palm', point: 14, bend: 1, drop: 44, curls: [0.14, 0.18, 0.24, 0.3], spread: 0.14 } });
   FX1.crisp(C, () => R.draw(), { k: 1.14, tint: [1.04, 1, 0.93], w: 4 });
   return C.svg(); };
+
+module.exports = require('../parts_mx').livingSkin(module.exports);

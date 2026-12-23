@@ -11,3 +11,4 @@ module.exports = () => { const C = hy.card('ve_mend_the_seals', { land: [660, 50
   const lip = Z.waxLadle(C, fs, b, 25, { tail: 58 }); { const q = [lip, [lip[0] + 5, lip[1] + 9], [e[0] + (lip[0] - e[0]) * 0.36, lip[1] + (e[1] - lip[1]) * 0.42], [e[0] + 3, e[1] - 20], [e[0], e[1] - 2]], w = [2.6, 1.9, 2.1, 3.2, 6]; PV.halo(C, e, 34, 0.6, '#ff7a50'); C.raw(`<ellipse cx="${e[0]}" cy="${e[1]}" rx="17" ry="7.6" fill="#e83c26" stroke="#7a120c" stroke-width="2.4"/><path d="M${e[0] - 11},${e[1] + 2}q10,5 21,-1" stroke="#ffd8c8" stroke-width="2.2" fill="none"/>`); C.raw(`<path d="${A.ribD(q, w, 30, 0.12, 4)}" fill="#5a0e0a" stroke="#5a0e0a" stroke-width="3.4"/><path d="${A.ribD(q, w, 30, 0.12, 4)}" fill="#e83c26"/>`); Z.L(C, q.slice(1).map(p => [p[0] - 0.8, p[1]]), 1.4, '#ffc4b0', 0.9); }
   H.crisp(C, () => { R.top('n'); }, T);
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

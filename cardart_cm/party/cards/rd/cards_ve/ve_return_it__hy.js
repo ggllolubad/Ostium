@@ -16,3 +16,4 @@ module.exports = () => { const C = hy.card('ve_return_it', { land: [780, 280] })
   { const g = [21.4, 20.2, 18.8, 17.4].map(i => F.at(i, 0.98)); H.gash(C, null, g, 6, {}); H.bloodSpray(C, g[0], -112, 90, { n: 30 }); }
   FX1.crisp(C, () => R.draw({ far: false }), { k: 1.1, tint: [1.04, 1, 0.94], w: 4 });
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

@@ -15,3 +15,4 @@ module.exports = () => { const C = hy.card('ve_balance_the_scale', { land: [390,
   const R = M.monk(C, { torso: 3, head: 2 }, { at: [930, 548], scale: 1.2, mirror: true, lit: { dx: 7, rim: '#ffd8a0' } }, { n: { to: [778, 322], open: true, view: 'back', point: -112, bend: 1, spread: 0.12, drop: 50 }, f: { to: k5.mid, grip: -90, bend: 1 } });
   V.bright(C, 1.16, () => { R.draw(); R.top('f', ['hand']); });
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

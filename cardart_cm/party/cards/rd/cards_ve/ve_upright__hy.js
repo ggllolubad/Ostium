@@ -14,3 +14,4 @@ module.exports = () => { const C = hy.card('ve_upright', { land: [470, 300] }), 
   V.shade(C, 450, 592, 110, 12, 0.6); H.crisp(C, () => { R.draw(); lt.dx = 1; lt.dy = 1; lt.rim = '#8c7a5c'; R.top('f'); R.top('n', ['mouth', 'fore', 'hand', 'sleeve']); }, { k: 1.14 });
   H.windRush(C, { keep: (x, y) => x < 350 || (x > 690 && (y < 150 || y > 545)) });
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

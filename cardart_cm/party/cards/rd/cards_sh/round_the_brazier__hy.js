@@ -21,3 +21,4 @@ module.exports = () => { const C = hy.card('round_the_brazier', { land: [560, 40
   H.warmHand(C, [562, 640], -90, 0.94, { kind: 'vein', col: '#c4a184', flip: 1, cols: ['#e8772a', '#8a5cc4', '#e4c42c', '#6fae36', '#4a96c8'], sleeve: S([566, 760], 110, 96, '#6c6455') });
   c.flakes(80);
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

@@ -34,3 +34,4 @@ module.exports = () => { const C = hy.card('ve_full_weight', { land: [900, 230] 
   const R = M.monk(C, { torso: -9, head: 8 }, { at, scale: sc, lit: { rim: '#d8b888', dx: -4 } }, { n: { to: M.add(G(0.47), [-9, -3]), grip: g, bend: 1 }, f: { to: M.add(G(0.26), [-9, -2]), grip: g, bend: 1 } });
   C6.inked(C, () => R.draw(), { k: 1.12 }); C6.timber(C, G(1), G(0), 23, { seed: 30 }); V.bright(C, 1.12, () => { R.top('f', ['hand']); R.top('n', ['hand']); });
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

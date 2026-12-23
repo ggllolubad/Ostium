@@ -17,3 +17,4 @@ module.exports = () => { const C = hy.card('ve_ink_band', { land: [600, 300] });
   C6.inkRing(C, a0, b0, h, { drips: [[...Q(l * 0.06, -h * 0.86), 70, 7], [...Q(l * 0.3, -h * 0.96), 42, 5.6], [...Q(-6, h * 0.2), 48, 6]] });
   { const p = Q(l * 0.06, -h * 0.86); C6.inkDrop(C, [p[0], p[1] + 104], 8, 4); }
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

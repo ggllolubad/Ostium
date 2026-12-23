@@ -19,3 +19,5 @@ module.exports = () => { const C = hy.card('ve_warm_hands', { land: [560, 300] }
   F9.steamUp(C, [g[0] - 132, 512], 90, 44, { seed: 4, op: 0.5 }); F9.steamUp(C, [g[0] - 30, 516], 70, 40, { seed: 8, op: 0.5, lean: 0.4 });
   H.snowFall(C, 26, { seed: 9, big: 1.6 });
   return C.svg(); };
+
+module.exports = require('../parts_mx').livingSkin(module.exports);

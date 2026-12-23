@@ -26,3 +26,4 @@ module.exports = () => { const C = hy.card('w_pyre_saints_ash', { land: [560, 33
   G.shade(C, 444, 604, 130, 12, 0.6); S1.halo(C, 0.16, () => v.draw({ near: false })); const U5 = FX.ashUrn(C, w, va, 0.96); FX.noRim(C, () => v.top('f', ['hand'])); v.top('n'); held(); const m = U5(38, 0);
   J.ashFall(C, [m[0], m[1] + 2], [[716, 234], [746, 220], [784, 200]], 26);
   return C.svg(); void A; };
+module.exports = require('../parts_mx').livingSkin(module.exports);

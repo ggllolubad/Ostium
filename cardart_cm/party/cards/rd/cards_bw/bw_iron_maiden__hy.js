@@ -16,6 +16,6 @@ module.exports = () => {
   R.shadow(598); F5.drawHandless(C, R); M.right(); PG.overEdge(C, [e(0.52)[0] + 12, e(0.52)[1]], 180, 0.98); PG.overEdge(C, [e(0.16)[0] + 12, e(0.16)[1]], 180, 0.9);
   D5.limb5(C, T, [446, 388], [524, 424], [e(0.34)[0] - 40, e(0.34)[1] + 6], 0.82); PV.foeHand(C, [e(0.34)[0] - 40, e(0.34)[1] + 6], [0.8, -0.6], 0.82, { type: 'open', col: '#0c0908', rim: lit, op: 0.85 });
   // its axe, up in its other fist
-  { const w = [226, 356], u = [Math.cos(-1.42), Math.sin(-1.42)]; D5.limb5(C, T, [360, 392], [286, 446], w, 0.82); W.battleAxe(C, [w[0] - u[0] * 60, w[1] - u[1] * 60], [w[0] + u[0] * 120, w[1] + u[1] * 120], { sd: -1, W: 62 }); T.grip(w, -81); }
+  { const w = [226, 356], u = [Math.cos(-1.42), Math.sin(-1.42)]; D5.limb5(C, T, [360, 392], [286, 446], w, 0.82); W.battleAxe(C, [w[0] - u[0] * 60, w[1] - u[1] * 60], [w[0] + u[0] * 120, w[1] + u[1] * 120], { sd: 1, W: 62 }); T.grip(w, -81); }
   return C.svg();
 };

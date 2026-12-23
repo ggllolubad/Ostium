@@ -16,3 +16,4 @@ module.exports = () => { const C = hy.card('ve_mothers_tongue', { land: [860, 26
   // his word going in
   const m = [R.mouth()[0] + 8, R.mouth()[1]]; PV.halo(C, [m[0] + 34, m[1] + 6], 50, 0.5, '#ffd890'); { const id = 'bt' + C.id_(); C.def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${m[0]}" y1="0" x2="${m[0] + 142}" y2="0"><stop offset="0" stop-color="#fff0c0" stop-opacity="0.95"/><stop offset="0.5" stop-color="#ffdc98" stop-opacity="0.75"/><stop offset="1" stop-color="#ffb860" stop-opacity="0"/></linearGradient>`); for (let i = 0; i < 6; i++) { const o = (i - 2.5) / 2.5, w = [1.6, 2.6, 2, 3, 1.8, 2.4][i], l = [118, 138, 126, 142, 130, 116][i]; D.L(C, Array.from({ length: 9 }, (_, j) => { const t = j / 8; return [m[0] - 5 + l * t, m[1] + o * (1.5 + t * 22) + t * t * 18 + Math.sin(t * 6.4 + o * 0.9) * 5 * t]; }), w, `url(#${id})`); } }
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

@@ -28,3 +28,4 @@ module.exports = () => { const C = hy.card('ve_sponge', { land: [440, 330] }), l
   H.crisp(C, () => R.draw(), { k: 1.12 });
   for (const [x, y, z] of [[352, 470, 6], [384, 470, 6], [392, 420, 5], [414, 404, 6]]) C.raw(`<path d="M${x},${y - z * 1.8}Q${x + z},${y} ${x},${y + z}Q${x - z},${y} ${x},${y - z * 1.8}Z" fill="#e4f4fa" stroke="#28404c" stroke-width="2"/>`);
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

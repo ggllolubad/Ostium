@@ -19,3 +19,4 @@ module.exports = () => { const C = hy.card('ve_pass_through', { land: [860, 270]
   B.noWash(C, () => { H.iceSpear(C, [pf[0] + 26, pf[1] + 2], [hit[0] + 26, hit[1] + 5], 25, {}); }); H.iceBreak(C, [hit[0] - 2, hit[1]], 62, 180, { n: 9 });
   E4.onFig(C, () => { V.P(C, K.smooth(F.outline, true, 0.7), '#fff'); }, () => D.frostPlates(C, [[912, 292, 34], [924, 336, 22], [920, 250, 22]], { seed: 7 }), { op: 0.95, blend: 'normal' });
   D.flakes(C, 60, 5, 0.8); return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

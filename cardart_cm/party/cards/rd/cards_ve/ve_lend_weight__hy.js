@@ -11,3 +11,4 @@ module.exports = () => { const C = hy.card('ve_lend_weight', { land: [780, 180] 
   const R = M.monk(C, { torso: -2, head: -8 }, { at: [908, 366], scale: 0.84, mirror: true, lit: { rim: lit }, legs: { n: { a: [990, 556] }, f: { a: [844, 558] } } }, { n: { to: [c[0] + 2, c[1] + 62], flat: true, point: 186, cup: 0.6, bend: 1, drop: 36, len: 1.12 }, f: { to: [h[0] + 26, h[1] + 34], grip: -90, bend: -1, len: 1.06, drop: 34 } });
   R.shadow(990, 580, 70); R.shadow(844, 582, 70); V.bright(C, 1.12, () => R.draw()); b.head(); const s = D.leadSinker(C, h, c, 47); s.clasp(); V.bright(C, 1.12, () => { R.top('f', ['hand']); });
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

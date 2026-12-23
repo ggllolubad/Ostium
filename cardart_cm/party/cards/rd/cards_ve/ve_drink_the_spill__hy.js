@@ -19,3 +19,5 @@ module.exports = () => { const C = hy.card('ve_drink_the_spill', { land: [450, 2
   { const Q = (x, y) => G.Q(x, y), rim = PV.curve([Q(-35, -56), Q(-24, -48), Q(0, -45), Q(24, -48), Q(35, -56)], 20); C.raw(`<path d="${B.S(rim, false)}" stroke="${INK}" stroke-width="13" fill="none"/><path d="${B.S(rim, false)}" stroke="#f4cc68" stroke-width="6" fill="none"/>`); for (let i = 0; i < 5; i++) { const q = [mo[0] + [30, -46, 40, 8, -30][i], mo[1] - [22, 34, 44, 30, 8][i]]; C.raw(`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="${2.4 + i % 3}" fill="${i % 2 ? '#ffc050' : '#9ce0f4'}" stroke="#2a1408" stroke-width="1.4"/>`); } }
   V.bright(C, 1.15, () => { R.top('f', ['hand']); R.top('n'); }); B.rainSlant(C, 50);
   return C.svg(); };
+
+module.exports = require('../parts_mx').livingSkin(module.exports);

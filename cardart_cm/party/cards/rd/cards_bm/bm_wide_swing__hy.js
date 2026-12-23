@@ -4,7 +4,7 @@
 const K = require('../r2kit'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), B4 = require('../parts_bm4'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), { hy } = K;
 module.exports = () => { const C = hy.card('bm_wide_swing', { land: [420, 320] }), lit = '#fff2cc', L = [240, 90]; B4.dyerYard(C, {}); const F = { L, lit, glow: 0.1, rimW: 4.4, shadow: false }; BM.shade(C, 214, 596, 130); BM.shade(C, 520, 604, 140); BM.shade(C, 890, 598, 180);
   B2.trail(C, [[1080, 470], [900, 520], [700, 512], [520, 460], [380, 392]], 92, { op: 0.7, side: -1, fade: true });
-  { const h = B2.backArm(C, [180, 330], [78, 300], [72, 196], 0.94, '#d8c49c', -78); W.battleAxe(C, [62, 240], [92, 74], { sd: -1, W: 54 }); h.fist(); }
+  { const h = B2.backArm(C, [180, 330], [78, 300], [72, 196], 0.94, '#d8c49c', -78); W.battleAxe(C, [62, 240], [92, 74], { sd: 1, W: 54 }); h.fist(); }
   Y.foe(C, [[200, 640], [200, 540], [202, 440], [206, 350], [212, 296]], 0.94, 1, { ...F, eyes: 'wide', seed: 9, head: -10 });
   Y.foe(C, [[500, 640], [502, 550], [506, 470], [512, 398], [520, 356]], 0.96, 1, { ...F, eyes: 'wide', seed: 5, head: 12 });
   const S1 = () => BM.roundShield(C, [272, 440], 104, { sq: 0.86, a: 90, col: '#b08a34', seed: 7 }), S2 = () => BM.roundShield(C, [566, 478], 116, { sq: 0.88, a: 90, col: '#3c5c84', seed: 4 });

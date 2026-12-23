@@ -19,3 +19,4 @@ module.exports = () => { const C = hy.card('ve_conduit', { land: [560, 200] }), 
   D8.crackle(C, pa, [[0, 0, 120, 26], [0, 0, -40, 24]], 4, 3); D8.crackle(C, pb, [[0, 0, -120, 24]], 4, 4);
   for (const F of [F2, F3]) { const p = F === F2 ? c2 : c3; PV.halo(C, p, 90, 0.7, '#dfe4ff'); D8.crackle(C, p, [[0, 0, 70, 80], [4, 6, 130, 60], [-4, -4, -20, 56]], 5, 5); }
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

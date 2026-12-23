@@ -17,3 +17,4 @@ module.exports = () => { const C = hy.card('ve_nimbus', { land: [560, 200] }), l
   FX1.crisp(C, () => { R.draw(); lt.dx = 2; lt.dy = 2; lt.rim = '#d8b480'; R.top('f'); FX1.capeEdge(C, [[580, 262], [612, 256], [642, 272], [667, 302], [683, 334]], [[675, 345], [663, 338], [650, 350], [637, 342], [624, 353], [610, 345], [590, 338]]); R.top('n'); }, { k: 1.16, tint: [1.05, 1, 0.92], w: 4 });
   H.blackRain(C, dry, { n: 330, seed: 9 });
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

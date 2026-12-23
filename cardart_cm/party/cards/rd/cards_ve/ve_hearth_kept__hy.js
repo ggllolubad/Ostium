@@ -15,3 +15,4 @@ module.exports = () => { const C = hy.card('ve_hearth_kept', { land: [560, 460] 
   C6.earthHearth(C, H, 104, 'front');
   C6.asleep(C, 'duelist', [1022, 546], 0.74, -1, { cover: false, col: '#7a3a2c', len0: 344, h: 78, neck: 230, seed: 8, cut: 14, lid: [32, -258, 11, '#94785f'] }); C6.looseBlanket(C, [1022, 546], 300, -1, { col: '#7a3a2c', trim: '#c89c64', h: 72, knee: 0.56, seed: 8, arm: 'glove', cloth: '#3a2a2a', k: 1.12 });
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

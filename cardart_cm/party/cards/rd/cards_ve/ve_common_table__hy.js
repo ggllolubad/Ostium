@@ -38,3 +38,4 @@ module.exports = () => { const C = hy.card('ve_common_table', { land: [820, 400]
   { const g = c0 => V.grad(C, [[0, c0], [0.35, c0], [0.75, '#ffe08a'], [1, '#fff4cc']], { x1: 690, x2: 830, y2: 0 }); [[[690, 412], [722, 402], [752, 384], [786, 382], [826, 400]], [[686, 432], [724, 416], [753, 388], [788, 384], [828, 401]], [[688, 458], [730, 434], [755, 393], [790, 386], [830, 402]]].forEach((q, i) => { const c0 = ['#6cbcec', '#98cc48', '#f08a34'][i], G0 = g(c0); C.raw(`<path d="${A.ribD(q, [2, 7, 9, 10, 3], 40, 0.2, i + 3)}" fill="${G0}" opacity="0.4" filter="url(#soft)"/><path d="${A.ribD(q, [0.5, 3.4, 4.2, 4.4, 1], 40, 0.4, i + 5)}" fill="${G0}"/><path d="${A.ribD(q.map(p => [p[0], p[1] - 1]), [0.2, 0.9, 1.6, 1.8, 0.4], 40, 0.5, i + 9)}" fill="#fffbe4"/>`); }); PV.halo(C, [826, 402], 60, 0.8, '#ffe08a'); }
   V.bright(C, 1.12, () => R.top('n'));
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

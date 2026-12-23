@@ -13,3 +13,4 @@ module.exports = () => { const C = hy.card('ve_bare_skin', { land: [500, 250] })
   palms.forEach(([p, a], i) => V.palmWound(C, p, a, 21, 'glow', { seed: 3 + i * 5 })); V.bright(C, 1.14, () => R.draw());
   palms.forEach(([p, a, w], i) => V.palmHole(C, p, a, w, i));
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

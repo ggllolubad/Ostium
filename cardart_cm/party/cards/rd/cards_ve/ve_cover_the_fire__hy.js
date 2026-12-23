@@ -13,3 +13,4 @@ module.exports = () => {
   const r = PV.rng11(4); for (let i = 0; i < 12; i++) PV.fleck(C, [700 + r() * 190, 440 - r() * 60], 1.8 + r() * 2, [0.2 - r() * 0.4, -1]);
   return C.svg();
 };
+module.exports = require('../parts_mx').livingSkin(module.exports);

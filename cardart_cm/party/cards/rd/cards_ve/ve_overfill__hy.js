@@ -19,3 +19,4 @@ module.exports = () => { const C = hy.card('ve_overfill', { land: [600, 300] }),
   for (let i = 0; i < 18; i++) U.lightDrop(C, [e0[0] + 50 + (r() - 0.5) * 190, 420 + r() * 180], 1.8 + r() * 3.4);
   H.crisp(C, () => R.top('n', ['hand']), T);
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

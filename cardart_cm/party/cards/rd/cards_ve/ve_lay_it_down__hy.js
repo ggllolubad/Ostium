@@ -29,3 +29,4 @@ module.exports = () => { const C = hy.card('ve_lay_it_down', { land: [860, 330] 
   R.shadow(156, 550, 70); R.shadow(322, 562, 70); FX1.crisp(C, () => R.draw({ near: false })); pole(-322, -246, T - 22, 13, '#6a4628', '#d89c60'); FX1.crisp(C, () => R.top('f', ['hand'])); pole(-370, -246, T + 6, 16, '#8a5c34', '#ffc888'); FX1.crisp(C, () => R.top('n'));
   B.rainSlant(C, 90, 5, 0.42);
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

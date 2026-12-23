@@ -1,0 +1,10 @@
+'use strict';
+// Hold Them Up (bm-g, 2026-12-22). A farm on fire at night, foes on both sides. The Vessel's legs have gone -> he has the Vessel's arm over his own shoulders and hauls, one fist shut in the robe behind the Vessel's back, the bill planted hard in the other for a prop -> neither of them goes down, and the blades at both edges wait.
+// Anchor: the arm over his shoulders, the fist in the robe; second: the planted bill. Light: the burning roof, left and behind. Layers: farm -> foes -> bill, him -> vessel, the arm over his shoulders -> his far fist in the robe.
+const K = require('../r2kit'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), B4 = require('../parts_bm4'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), V2 = require('../parts_vs2'), { hy } = K;
+module.exports = () => { const C = hy.card('bm_hold_them_up', { land: [600, 240] }), lit = '#ffb878', L = [420, 200]; B4.burningFarm(C, {}); const F = { L, lit, glow: 0.12, rimW: 4.4, shadow: false };
+  BM.shade(C, 60, 604, 120); BM.shade(C, 1044, 520, 70); BM.shade(C, 500, 604, 150); BM.shade(C, 770, 602, 120);
+  { const M = Y.foe(C, [[34, 640], [36, 530], [40, 430], [50, 340], [70, 286]], 0.86, 1, { ...F, eyes: 'open', seed: 5, head: 4 }); M.sword([60, 370], [112, 430], [164, 366], -66, 170, 13); }
+  { const M = Y.foe(C, [[1046, 520], [1044, 466], [1040, 414], [1034, 366], [1024, 338]], 0.44, -1, { ...F, rimW: 3.2, eyes: 'open', seed: 8, head: 2 }); M.axe([1032, 384], [1000, 416], [978, 386], -100, 78, 38, -1, 40); }
+  const b = BM.bill(C, [344, 602], [372, 6], { side: -1, k: 0.94, hk: 1.4 }), P = BM.man(C, { at: [500, 376], scale: 0.94, pose: { torso: 2, head: 4 }, feet: { n: [418, 586], f: [566, 588] }, bill: b, n: 0.62, f: [756, 270], gripA: { f: 70 }, lit, dx: -5, noBill: true, el: { n: 1, f: -1 } }); b.put(); P.put(); P.over(['fist_n']);
+  const v = V2.monk(C, { torso: 11, head: 18 }, { at: [738, 396], scale: 0.88, mirror: true, lit: { dx: -5, rim: lit }, legs: { n: { a: [812, 588] }, f: { a: [748, 592] } } }, { n: { to: [512, 214], grip: 100, bend: 1, len: 1.3 } }); v.draw(); P.over(['fist_f']); return C.svg(); };

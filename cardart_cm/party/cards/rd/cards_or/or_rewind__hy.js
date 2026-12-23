@@ -1,7 +1,7 @@
 'use strict';
 // Winding Key (or_rewind; OT, 2026-12-23). A clearing in a winter wood at blue dusk. The Bulwark stands frozen, ice crusted on helm and shoulder, a wound in his side -> a great brass key is set in his back plate -> the Oracle, behind him, turns it by its ring -> the ice cracks off him and falls: wound up again like a clock.
-// Anchor: her fist on the key's ring. Layers: wood -> key -> Bulwark -> plate round the keyhole -> ice -> her far hand under the stem -> her -> near fist round the ring.
-const { K, PV, Q, W, T3, hy, f, INK, SOFT, body, PL, S, line, snowWood, shade, rng, D2, A, himBox } = require('../parts_ort'), PR = require('../r2parts');
+// Anchor: her two hands closed round the key's ring. Layers: wood -> key -> Bulwark -> plate round the keyhole -> ice -> her, palms behind the ring -> ring again -> her fingers over it.
+const { K, PV, Q, W, T3, hy, f, INK, SOFT, body, PL, S, line, snowWood, shade, rng, D2, A, himBox } = require('../parts_ort'), PR = require('../r2parts'), LX = require('../parts_lx');
 module.exports = () => {
   const C = hy.card('or_rewind', { land: [480, 200] }), lit = '#e8f0ff', c = [540, 306], RR = 62, back = [780, 306]; snowWood(C); PR.inkDefs(C);
   shade(C, 850, 606, 190, 13, 0.5); shade(C, 270, 606, 170, 12, 0.5);
@@ -20,6 +20,9 @@ module.exports = () => {
   { const r = rng(8); for (const [x, y, k] of [[1002, 216, 1.2], [1030, 270, 0.9], [990, 322, 1], [1046, 366, 1.3], [1012, 440, 0.9], [1034, 520, 1.1], [986, 574, 1], [1060, 588, 1.2]]) { const n = 5, a0 = r() * 6, q = Array.from({ length: n }, (_, i) => { const t = a0 + i / n * 6.2832, R = (9 + r() * 6) * k; return [x + Math.cos(t) * R, y + Math.sin(t) * R * 0.8]; }); if (y < 560) line(C, [[x, y - 18 * k], [x, y - 46 * k]], 2.4, '#ffffff', 0.4); body(C, PL(q), { col: '#c4dcf4', dark: '#5c7cac', lite: '#ffffff', w: 3.4, r: 3 }); } }
   // his wound, closing: small, round-edged, one thin run
   { const w = [himBox({ torso: 10, head: 10 }, { at: [858, 448], scale: 1.08 }, 'torso')[0] + 84, c[1] + 92]; const gap = S([[w[0] - 24, w[1] - 12], [w[0] - 8, w[1] - 9], [w[0] + 6, w[1] - 13], [w[0] + 25, w[1] - 2], [w[0] + 14, w[1] + 7], [w[0] - 2, w[1] + 5], [w[0] - 17, w[1] + 3]], 0.25); C.raw(`<path d="${gap}" fill="#0a0406" stroke="${INK}" stroke-width="4"/>`); line(C, [[w[0] - 22, w[1] - 14], [w[0] - 8, w[1] - 12], [w[0] + 6, w[1] - 16], [w[0] + 26, w[1] - 5]], 2.6, '#dfe4ec', 0.9); line(C, [[w[0] - 14, w[1] + 2], [w[0], w[1] + 3], [w[0] + 16, w[1] + 4]], 5, '#7c0c08'); line(C, [[w[0] - 8, w[1] + 1], [w[0] + 6, w[1] + 2]], 2, '#e8705c', 0.9); T3.thinRun(C, [[w[0] + 9, w[1] + 5], [w[0] + 11, w[1] + 34], [w[0] + 7, w[1] + 66]], 4, 2); T3.thinRun(C, [[w[0] - 9, w[1] + 4], [w[0] - 9, w[1] + 15], [w[0] - 10, w[1] + 26]], 3, 5); }
-  Q.seer(C, { at: [268, 440], scale: 1.18, torso: 10, head: 6, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: [c[0] - RR, c[1] + 4], hand: 'fist', abs: 2, dir: [-0.1, 1] }, f: { to: [c[0] + 14, c[1] - RR + 2], hand: 'fist', abs: 50, e: [452, 196] } }).draw();
+  // her two hands are closed on the ring: palms behind it, the ring once more over them, then the fingers that come through its hole and over its front
+  const on = (t, a, o) => LX.ringGrip(C, [c[0] + Math.cos(t * D2) * RR, c[1] + Math.sin(t * D2) * RR], a, 13, { k: 1.12, ...o }), gN = on(162, -14, { th: 1 }), gF = on(-122, 48, { th: -1, sk: '#b8a592' });
+  const R = Q.seer(C, { at: [268, 440], scale: 1.18, torso: 10, head: 6, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: gN.wr, hand: 'none', draw: gN.back, dir: [-0.1, 1] }, f: { to: gF.wr, hand: 'none', draw: gF.back, e: [412, 184] } }); R.draw();
+  LX.clip(C, `M${c[0] - RR - 26},${c[1] - RR - 26}H${c[0] + RR + 8}V${c[1] + RR + 26}H${c[0] - RR - 26}Z`, key); gF.front(); gN.front();
   return C.svg();
 };

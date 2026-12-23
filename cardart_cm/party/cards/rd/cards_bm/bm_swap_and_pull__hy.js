@@ -14,3 +14,4 @@ module.exports = () => { const C = hy.card('bm_swap_and_pull', { land: [420, 250
   const M = Y.foe(C, [[138, 486], [150, 430], [170, 376], [198, 310], [228, 250]], 0.98, 1, { ...F, eyes: 'wide', seed: 5, head: 14, wind: -0.4 });
   BM.clothPeak(C, M, [246, 326], [222, 410], b.heel, { w: 18, hang: 0, rim: '#fff0c8' }); b.over(BM.HORN);
   const P = BM.man(C, { at: [650, 384], scale: 0.92, mirror: true, pose: { torso: 8, head: -2 }, feet: { n: [772, 564], f: [534, 582] }, bill: b, n: 0.06, f: 0.97, lit, dx: -5, noBill: true, el: { n: -1 } }); P.put(); B6.clipX(C, 470, 1140, () => b.put()); P.over(['fist_f', 'arm_n', 'spaulder', 'fist_n']); return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

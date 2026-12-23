@@ -10,3 +10,4 @@ module.exports = () => { const C = hy.card('ve_gilt_edge', { land: [520, 400] })
   C6.spineBook(C, [636, 424], 300, 100, -3, {});
   Object.assign(lt, { dx: 2.4, dy: 2, rim: '#c8a060' }); V.bright(C, 1.12, () => R.top('n'), [1.05, 1, 0.92]);
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

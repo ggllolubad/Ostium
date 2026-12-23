@@ -11,3 +11,4 @@ module.exports = () => { const C = hy.card('ve_kindling', { land: [580, 300] }),
   H.crisp(C, () => R.top('n'), T); R.veins('n', 'fire', 0.9);
   for (let i = 0; i < 22; i++) PV.fleck(C, [640 + r() * 180, 60 + r() * 200], 1.6 + r() * 2.6, [0.3 - r() * 0.5, -1]);
   PV.snowFall(C, 46, 4); return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

@@ -23,3 +23,4 @@ module.exports = () => { const C = hy.card('ve_heavy_air', { land: [420, 330] })
   const lt = { dx: 5, rim: '#c4a478' }, R = M.monk(C, { torso: -8, head: -2 }, { at: [944, 370], scale: 0.8, mirror: true, lit: lt, legs: { n: { a: [1000, 570] }, f: { a: [892, 566] } } }, { n: { to: [872, 276], grip: -88, bend: 1, drop: 40 }, f: { to: [868, 176], grip: -88, bend: 1, drop: 40 } });
   V.shade(C, 946, 594, 120, 12, 0.75); V.shade(C, 1000, 592, 44, 7, 0.7); V.shade(C, 884, 590, 44, 7, 0.7); C6.inked(C, () => R.draw(), { k: 1.12 }); S.rope(C, [[866, -20], [869, 140], [872, 300], [870, 430], [880, 560], [852, 606]], 13); lt.dx = 2.4; V.bright(C, 1.12, () => { R.top('f', ['hand']); R.top('n', ['hand']); });
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

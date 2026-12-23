@@ -19,3 +19,4 @@ module.exports = () => { const C = hy.card('ve_chew', { land: [560, 330] }), fl 
   V.hotDust(C, DQ, 13, 52, { n: 1500, part: 'grains' });
   require('../parts_el3').eyes(C, F, 1);
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

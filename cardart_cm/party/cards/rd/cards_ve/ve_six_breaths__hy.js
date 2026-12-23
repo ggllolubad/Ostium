@@ -10,3 +10,4 @@ module.exports = () => { const C = hy.card('ve_six_breaths', { land: [600, 240] 
   const lt = { dx: -5, rim: '#ffdca8' }, R = M.monk(C, { torso: 0, head: -4 }, { at, scale: s, lit: lt }, { n: { to: [c[0] - 34, c[1] + 22], open: true, view: 'back', point: -36, bend: 1, spread: 0.12, curls: [0.2, 0.22, 0.26, 0.3], drop: 44 }, f: { to: [c[0] + 34, c[1] + 48], flat: true, point: -30, cup: 0.4, bend: 1, drop: 40 } });
   H.crisp(C, () => R.draw(), { k: 1.12, tint: [1.05, 1, 0.94], w: 4 }); H.crisp(C, () => R.top('f', ['back']), { w: 3 }); M2.mouthOrgan(C, [m[0] - 9, m[1]], KS); H.crisp(C, () => { R.top('f', ['front']); R.top('n'); }, { k: 1.12, tint: [1.05, 1, 0.94], w: 3 }); PV.halo(C, R.throat(), 40, 0.6, '#ffd880');
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

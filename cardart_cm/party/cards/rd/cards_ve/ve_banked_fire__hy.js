@@ -15,3 +15,4 @@ module.exports = () => {
   H.crisp(C, () => { R.top('f', ['hand']); R.top('n', ['hand']); }, T); R.heart('gold', 40, 0.4);
   return C.svg();
 };
+module.exports = require('../parts_mx').livingSkin(module.exports);

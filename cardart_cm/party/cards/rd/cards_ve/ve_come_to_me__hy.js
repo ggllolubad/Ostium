@@ -15,3 +15,4 @@ module.exports = () => { const C = hy.card('ve_come_to_me', { land: [560, 260] }
   for (const [r0, o] of [[70, 1], [120, 0.85], [176, 0.65], [238, 0.45]]) { const c = [bell[0] + 20, bell[1]]; const arc = (a0, a1) => K.smooth(Array.from({ length: 9 }, (_, i) => { const t = (g + a0 + (a1 - a0) * i / 8) * Math.PI / 180; return [c[0] + Math.cos(t) * r0, c[1] + Math.sin(t) * r0]; }), false); for (const [a, b] of [[-30, -9], [-4, 15], [20, 42]]) C.raw(`<path d="${arc(a, b)}" stroke="#ffd890" stroke-width="13" fill="none" opacity="${0.35 * o}" filter="url(#soft)"/><path d="${arc(a, b)}" stroke="#fff4cc" stroke-width="${f(5.4 * o)}" fill="none" stroke-linecap="round" opacity="${0.95 * o}"/>`); }
   V.clarion(C, mth, bell); V.bright(C, 1.14, () => { R.top('f', ['hand']); R.top('n', ['hand']); });
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

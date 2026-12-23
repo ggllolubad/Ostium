@@ -13,3 +13,4 @@ module.exports = () => { const C = hy.card('aff_fleet', { land: [650, 220], cour
   // his breath: one short cloud drifting forward from his lips, narrow at the mouth, fraying out before it reaches the hand; rime where it has settled, on lip, chin and the collar's edge
   { const E = require('../parts_fxe'); Y.mouthBreath(C, [501, 326], -7, 112, { seed: 4 }); E.rimeOn(C, [[490, 319], [500, 322]], 1.5, 9, 3); E.rimeOn(C, [[492, 336], [488, 350], [476, 360]], 1.7, 12, 5); E.rimeOn(C, [[486, 372], [512, 394], [548, 408]], 2.2, 30, 7); }
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

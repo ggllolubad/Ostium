@@ -24,3 +24,4 @@ module.exports = () => {
   rain(200, 1.4, 2.8, 40, 90, 0.6, 11);
   return C.svg();
 };
+module.exports = require('../parts_mx').livingSkin(module.exports);

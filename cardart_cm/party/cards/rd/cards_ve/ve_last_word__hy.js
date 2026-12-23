@@ -20,3 +20,4 @@ module.exports = () => { const C = hy.card('ve_last_word', { land: [560, 260] })
   const R = M.monkBack(C, { at: h, scale: s, turn: 0.4, lit: { rim: '#fff0cc' } }, { n: { to: m(-150, 34), open: true, view: 'back', point: 122, bend: -1, flip: true, spread: 0.2 }, f: { to: m(170, -180), open: true, view: 'back', point: -62, bend: 1, spread: 0.22 } });
   V.shade(C, p[0], p[1] + 2, 60, 12, 0.7); V.bright(C, 1.2, () => R.draw());
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

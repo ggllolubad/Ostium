@@ -20,3 +20,4 @@ module.exports = () => { const C = hy.card('ve_flood_the_line', { land: [640, 26
   const R = M.monkBack(C, { at: [388, 640], scale: 0.98, turn: 0.35, legs: null, lit: { rim: '#fff0c8' } }, { n: { to: a, open: true, view: 'back', point: -112, bend: -1, flip: true, spread: 0.2 }, f: { to: b, open: true, view: 'back', point: -62, bend: 1, spread: 0.2 } });
   V.bright(C, 1.15, () => R.draw({ arms: 'front' }));
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

@@ -26,3 +26,4 @@ module.exports = () => { const C = hy.card('ve_bite', { land: [640, 320] }); V.s
   const MM = M.monk(C, { torso: -8, head: 6 }, { at: [218, 352], scale: 0.87, lit: { rim: '#ffb060' }, legs: { n: { a: [120, 566] }, f: { a: [306, 566] } } }, { n: { to: pt(0.06), grip: -4, bend: 1 }, f: { to: pt(0.31), grip: -4, bend: 1 } });
   MM.shadow(212, 590, 130); V.bright(C, 1.14, () => { MM.draw(); }, [1.08, 0.98, 0.9]); V.smithTongs(C, e, j, R, 'near'); V.bright(C, 1.14, () => { MM.top('f', ['hand']); MM.top('n', ['hand']); }, [1.08, 0.98, 0.9]);
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

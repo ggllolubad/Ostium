@@ -16,3 +16,4 @@ module.exports = () => { const C = hy.card('ve_swallow', { land: [560, 200] }), 
   PV.halo(C, [m[0] - 16, m[1] - 16], 80, 0.55, '#ff9a3a'); G.P(C, G.S([[m[0] - 26, m[1] - 2], [m[0] - 12, m[1] - 12], [m[0] + 2, m[1] - 11], [m[0] + 3, m[1] + 9], [m[0] - 8, m[1] + 12], [m[0] - 20, m[1] + 8]], true, 0.8), '#5a1408', G.ST(3.4)); PV.halo(C, [m[0] - 6, m[1]], 14, 1, '#ffd070');
   G.fireLick(C, [T.head, [604, 138], [546, 112], [486, 140], [458, 204], [430, 256], [m[0] + 2, m[1]]], 30);
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

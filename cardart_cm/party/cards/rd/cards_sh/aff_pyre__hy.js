@@ -14,3 +14,4 @@ module.exports = () => { const C = hy.card('aff_pyre', { land: [430, 480], cours
   G1.gasDrift(C, [], [[[[440, 440], [486, 396], [482, 340], [512, 270], [500, 180], [530, 90]], [4, 10, 15, 14, 16, 5]]], { cols: ['#4a4552', '#151318', '#9c94a4'], seed: 6, thin: 0.36, op: 0.9 });
   const d = -40; G.path(C, X.S([[424 + d, 270], [432 + d, 263], [442 + d, 265], [448 + d, 273], [440 + d, 275], [431 + d, 274]], true, 0.8), '#7c5e4c'); G.line(C, [[424 + d, 271], [433 + d, 275], [442 + d, 277], [448 + d, 274]], 2.4, '#22120c', 0.95); C.raw(`<circle cx="${441 + d}" cy="278" r="2.6" fill="#1a100c"/>`);
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);

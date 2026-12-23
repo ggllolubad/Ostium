@@ -17,3 +17,4 @@ module.exports = () => { const C = hy.card('ve_carry_them', { land: [250, 250] }
   A.tube(C, [[488, 236], [476, 330], [452, y(452) - 2]], 12, 11, { col: '#8a6438', dark: '#2a180a', lite: '#ffd898', w: 5 });
   V.bright(C, 1.12, () => { R.top('f', ['hand']); R.top('n', ['hand']); });
   return C.svg(); };
+module.exports = require('../parts_mx').livingSkin(module.exports);
