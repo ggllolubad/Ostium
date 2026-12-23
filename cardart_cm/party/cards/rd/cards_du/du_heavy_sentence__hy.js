@@ -5,8 +5,8 @@ const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../part
 module.exports = () => { const C = hy.card('du_heavy_sentence', { land: [580, 440] }), L = [600, 110], lit = '#ffd488'; H.gamingDen(C);
   const M = Y.foe(C, [[950, 760], [946, 640], [934, 500], [908, 380], [878, 312]], 0.98, -1, { L, lit, eyes: 'wide', glow: 0.32, rimW: 4.6, seed: 5, head: -12, shadow: false });
   M.cleaver([948, 392], [1052, 400], [1070, 290], -80, 1, 1.1); H.gamingTable(C, 424);
-  const P = [512, 508], a = 82, g = [P[0] - Math.cos(a * U.D2) * 212, P[1] - Math.sin(a * U.D2) * 212], k = 1.02; H.deed(C, [592, 506], 1); H.purse(C, P, 1.1, 'back'); H.heading(C, g, a, 220, { k, w: 22, part: 'blade' }); H.purse(C, P, 1.1, 'front');
-  M.arm([876, 402], [806, 456], [752, 352], 'open', true); H.coinsUp(C, P); H.die(C, [776, 550], 52, -16); H.die(C, [894, 530], 50, 14);
-  const o = { at: [244, 450], scale: 1.16, hide: ['rapier', 'dagger'] };
+  const P = [486, 508], a = 94, g = [P[0] - Math.cos(a * U.D2) * 212, P[1] - Math.sin(a * U.D2) * 212], k = 1.02; H.deed(C, [664, 484], 1); const pz = w => C.g(`translate(${2 * P[0]},0) scale(-1,1)`, () => H.purse(C, P, 1.1, w)); pz('back'); H.heading(C, g, a, 220, { k, w: 22, part: 'blade' }); pz('front');
+  M.arm([876, 402], [806, 456], [752, 352], 'open', true); H.patch(C, [[786, 424], [808, 438], [842, 428]], M.col, 11); H.coinsUp(C, P); H.die(C, [790, 554], 52, -16); H.die(C, [906, 534], 50, 14);
+  const o = { at: [286, 450], scale: 1.16, hide: ['rapier', 'dagger'] };
   const R = U.fit(C, 'duelist', { torso: 22, head: 4, cape: 16 }, o, { n: g, f: [g[0] - Math.cos(a * U.D2) * 44, g[1] - Math.sin(a * U.D2) * 44], feet: { n: [350, 800], f: [150, 800] } });
   H.heading(C, g, a, 220, { k, part: 'hilt' }); K.lit(C, () => R.draw(), { dx: 7, dy: -2, rim: '#ffdc9c' }); H.heading(C, g, a, 220, { k, part: 'hilt' }); R.top(['hand_f', 'hand_n']); H.lampOver(C, [690, 96]); return C.svg(); };

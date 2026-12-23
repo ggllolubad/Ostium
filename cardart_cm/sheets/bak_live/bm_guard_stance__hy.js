@@ -1,0 +1,9 @@
+'use strict';
+// Guard Stance (bm-b, redrawn 2026-12-22, owner's approval). A reed bed at dusk. Eyes have opened in the reeds at the left -> the billman has set his feet half a step in front and laid the bill slanting down across their way, point at the reeds -> the Oracle stands upright at his shoulder, one palm raised, and is not afraid.
+// Anchor: the slanting bill between them and the eyes. Light: the last of the sun, right. Layers: reeds, eyes -> bank -> Oracle -> him, bill -> near reeds.
+const K = require('../r2kit'), BM = require('../parts_bm'), PV = require('../parts_pv'), X = require('../parts_x1'), O2 = require('../parts_or2'), B7 = require('../parts_bm7'), { hy } = K;
+module.exports = () => { const C = hy.card('bm_guard_stance', { land: [300, 380] }), lit = '#ffd8a0'; BM.reedBed(C, { eyes: [[64, 262, 1.55], [200, 312, 1.3], [322, 246, 1.25]] });
+  X.body(C, 'M250,640Q300,566 430,548Q700,520 900,526T1140,516V640Z', { col: '#4a4228', dark: '#12100a', lite: '#ffd8a0', w: 5, r: 24, sh: [0, 30] }); BM.shade(C, 560, 600, 170); BM.shade(C, 818, 578, 110);
+  const oo = { at: [822, 324], scale: 0.84, mirror: true }, O = O2.orac(C, 'oracle', { torso: -8, head: -6 }, oo, { n: [790, 238], f: [712, 128], open: 'f' }); BM.litUp(C, () => O.draw(), { dx: 5, dy: 4, rim: lit, k: 1.35 }); B7.robeLong(C, oo.at, oo.scale, { m: -1 });
+  const b = BM.bill(C, [700, 222], [112, 466], { side: -1, k: 0.94, hk: 1.6, lift: 1.26 }), P = BM.man(C, { at: [566, 376], scale: 0.88, mirror: true, pose: { torso: 6, head: 2 }, feet: { n: [684, 588], f: [444, 590] }, bill: b, n: 0.13, f: 0.62, lit, dx: 5, noBill: true, el: { n: -1 } }); P.putWith(b);
+  BM.reedsAt(C, -20, 170, 650, 150, 16, { seed: 12, lean: 0.2 }); BM.reedsAt(C, 1050, 1140, 650, 170, 8, { seed: 14, lean: -0.1 }); return C.svg(); };

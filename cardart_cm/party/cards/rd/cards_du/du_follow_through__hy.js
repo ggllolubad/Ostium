@@ -8,7 +8,7 @@ module.exports = () => {
   const x0 = [634, 258], g = [684, 440], fw = [584, 444], aN = Math.atan2(x0[1] - g[1], x0[0] - g[0]) / U.D2, aF = Math.atan2(x0[1] - fw[1], x0[0] - fw[0]) / U.D2;
   const o = { at: [862, 660], scale: 1.45, mirror: true, hide: ['rapier', 'dagger'] };
   const R = U.fit(C, 'duelist', { torso: 8, head: -4, cape: 24, sash: 8 }, o, { n: g, f: [1040, 540] }); K.lit(C, () => R.draw(), { dx: 7, dy: 6, rim: '#ffecc0' });
-  M.sword([420, 440], [440, 604], fw, aF, 318, 13);
+  M.arm([440, 470], [452, 612], fw, null); const q5 = d => [fw[0] + Math.cos(aF * U.D2) * d, fw[1] + Math.sin(aF * U.D2) * d]; T.bentSword(C, [q5(36), q5(120), q5(220), q5(318)], 13, { cross: 40 }); M.grip(fw, aF);
   U.rapier(C, g, aN, 326, { k: 1.8, up: 1 }); R.top(['hand_n']); T.grind(C, x0, -90, 0.9, { n: 6 });
   return C.svg();
 };

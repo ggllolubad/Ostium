@@ -7,7 +7,7 @@ module.exports = () => { const C = hy.card('du_closing_whirl', { land: [430, 300
   BM.foeLeg(C, F0, [250, 470], [292, 536], [350, 582], 4, 0.9);
   const A1 = Y.foe(C, [[312, 508], [276, 462], [226, 398], [180, 320], [156, 264]], 0.86, 1, { L, lit, eyes: 'wide', seed: 5, head: -20, rimW: 4, glow: 0.16, shadow: false }); A1.arm([212, 330], [262, 240], [336, 208], 'open'); A1.arm([176, 344], [96, 380], [44, 330], 'open');
   // right: taller, spun off, opened across the breast; its axe still in its fist
-  const A2 = Y.foe(C, [[946, 588], [970, 498], [1008, 404], [1050, 314], [1072, 262]], 0.88, -1, { L, lit, eyes: 'wide', seed: 9, head: -14, rimW: 4, glow: 0.16 }); A2.axe([1066, 366], [1100, 446], [1064, 512], 52, 74, 54, 1, 60); 
+  const A2 = Y.foe(C, [[946, 588], [970, 498], [1008, 404], [1050, 314], [1072, 262]], 0.88, -1, { L, lit, eyes: 'wide', seed: 9, head: -14, rimW: 4, glow: 0.16 }); A2.axe([1066, 366], [1096, 430], [1046, 474], 66, 66, 50, 1, 60); 
   const o = { at: [668, 452], scale: 0.93, mirror: true, hide: ['rapier', 'dagger', 'cape'] }, g = [556, 392], a = 168, tip = [g[0] + Math.cos(a * U.D2) * 266, g[1] + Math.sin(a * U.D2) * 266]; U.feetShadow(C, [540, 900], 594, 1);
   const R = U.fit(C, 'duelist', { torso: -10, head: 8, sash: 70 }, o, { n: g, f: [820, 214], feet: { n: [536, 568], f: [906, 576] }, heel: { f: 44 } }), bb = R.bbox('hand_f'), h = [(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2], b = 14, tip2 = [h[0] + Math.cos(b * U.D2) * 132, h[1] + Math.sin(b * U.D2) * 132];
   T.leafWind(C, [tip2, [908, 178], [790, 128], [620, 118], [470, 158], [392, 226]], { w: 26, n: 74, s: 15, near: [1.05, 0.7], seed: 5, op: 0.3 });

@@ -8,8 +8,9 @@ module.exports = () => {
   M.sword([1000, 410], [1074, 520], [1050, 410], -80, 200, 12);
   const n = [644, 446], fa = [566, 236], o = { at: [352, 596], scale: 1.32, hide: ['rapier', 'dagger', 'hand_n', 'hand_f'] };
   const R = U.fit(C, 'duelist', { torso: 16, head: -8, cape: 14 }, o, { n, f: fa }); K.lit(C, () => R.draw(), { dx: 7, dy: 6, rim: '#ffd89c' });
-  G.gloveOpen(C, R.J('hand_n'), [0.98, -0.12], 1.06, { flip: true }); G.gloveOpen(C, R.J('hand_f'), [0.3, -0.95], 1.06, { flip: false });
-  T.coil(C, [646, 316], 74, 122, 84, -62, 26, { rot: 8, op: 0.8, col: '#ffeec4' }); T.dag(C, [676, 316], -58, 1.05, { L: 150, q: 46 });
+  T.coil(C, [646, 316], 74, 122, 70, -62, 26, { rot: 8, op: 0.8, col: '#ffeec4' });
+  G.gloveOpen(C, R.J('hand_n'), [0.98, -0.12], 1.06, { flip: true }); G.gloveOpen(C, R.J('hand_f'), [0.3, -0.95], 1.06, { flip: false }); T.gloveCuff(C, R.J('hand_n'), [0.98, -0.12], 1.06); T.gloveCuff(C, R.J('hand_f'), [0.3, -0.95], 1.0);
+  T.dag(C, [676, 316], -58, 1.05, { L: 150, q: 46 });
   B.table();
   return C.svg();
 };

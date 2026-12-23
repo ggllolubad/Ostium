@@ -4,7 +4,7 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), B2 = require('../parts_bm2'), H = require('../parts_du8'), { hy } = K;
 module.exports = () => { const C = hy.card('du_carry_out_the_sentence', { land: [420, 250] }), L = [620, 160], lit = '#e8ecd8'; H.millDam(C);
   const M = H.headless(C, [[330, 640], [334, 560], [338, 470], [346, 390], [356, 336]], 0.96, 1, { L, lit, glow: 0.24, rimW: 4.6, seed: 5 });
-  M.axe([296, 388], [188, 366], [160, 252], -98, 104, 76, -1, 90); M.arm([398, 400], [470, 470], [540, 424], 'open', true);
+  M.axe([296, 388], [188, 366], [160, 252], -98, 104, 76, -1, 90); M.arm([384, 418], [462, 478], [540, 424], 'open', true);
   const g = [742, 274], a = 181, k = 1.08; H.neckBlood(C, [364, 330], [300, 172]); 
   H.heading(C, g, a, 498, { k, w: 21, part: 'blade', wet: [0.6, 0.97] }); H.flyHood(C, [292, 172], 0.96, -24, { L, lit, seed: 5 });
   const o = { at: [900, 390], scale: 0.98, mirror: true, hide: ['rapier', 'dagger'] }; U.feetShadow(C, [790, 1010], 606);

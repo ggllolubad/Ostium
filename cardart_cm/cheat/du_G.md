@@ -1,0 +1,15 @@
+# Duelist, helper G (2026-12-22): the letting of blood. parts_du7.js
+- Places: dairy (+ milkPan), marbleStair (+ newel, cheekWall), tanGlow (+ glowHide, tanPit), plagueHouse (+ strawLitter), bargeCabin, roseGarden (+ trellis), pressHouse (+ woodTub), tailorLoft (+ dressStand).
+- Things: wallFan (spatter up a wall), stairBlood, waxFoe (seated, bled out), run (one thin run), smear (film on a rapier), bead (one heavy drop), pour, foulPool, fume, lancet, toolRoll, linenRoll, rose, roseLeaf, flat (sword blade, optional grip and cross), bigSleeve, quilted (coat through cloak's `pre`), slitSeam, strawBurst. recol(C, map, fn): red helpers in another colour (gradients too).
+- Stances: short cut from bent arm, blade rising to the neck; standing, point let down from chest height; dagger forward with rapier high behind; springing back, blade held off; arm only from the lower corner; over a rail; blade drawn down from a level fist.
+- A pale hood with a peak is out (hate-group look): waxFoe has a round, sunk, grey hood, and wax white only on the hands. A black foe far behind makes the grey read.
+- Blood down steps: one broad fall per riser, shifted each step. Three even falls crossed by pools = a ladder or an iron-guard grille.
+- thinRun flares at its root: a short one on a breast is a necktie. Use `run`, and soak the cloth round the wound.
+- Stuffing: balls = roses or popcorn, even locks = ribs or claws, scribble = maggots. Only stiff straw at random angles, rooted along the whole seam, reads; the foe must be large (k 1.36).
+- A quilted coat in upright channels with a belt = a barrel: stitch it in lozenges.
+- A long lens-shaped slit in a sleeve = lips: open the rip at the cuff, close it at the point. No thick cap of blood over a column.
+- A foe's sword arm passes in front of its eyes easily: elbow out toward him, below the hood. Its fist goes on the grip behind the cross, not on it.
+- A foe's wound at the wrist = a hand cut off: put it mid-forearm.
+- A cleaver laid broadside on stairs floats: leave it out.
+- The foot of a pour needs an ellipse of the same red over it, or it ends in a point on the surface.
+- Full-size check: crop at 1.5x every fist, neck, contact.

@@ -12,7 +12,7 @@ module.exports = () => {
   const o = { at: [936, 672], scale: 1.45, mirror: true, hide: ['rapier', 'dagger'] }, g = [806, 486], p = [428, 350], a = U.ang(g, p), len = Math.hypot(p[0] - g[0], p[1] - g[1]);
   U.rent(C, [[470, 366], [444, 350], [404, 342]], 12, [[0.25, 60, 6], [0.5, 120, 8]]);
   M.arm([342, 470], [214, 500], [336, 412], 'open', true);
-  T3.thinRun(C, [[372, 392], [366, 420], [368, 446]], 6); T3.thinRun(C, [[398, 380], [402, 410], [398, 434]], 5);
+  T.run(C, [[372, 392], [366, 420], [368, 446]], 4.6); T.run(C, [[398, 380], [402, 410], [398, 434]], 4);
   const R = U.fit(C, 'duelist', { torso: 12, head: 2, cape: 34, sash: 20 }, o, { n: g, f: [1080, 540] }); K.lit(C, () => R.draw(), { dx: -6, dy: 6, rim: '#fff0c4' });
   const B = U.rapier(C, g, a, len + 14, { k: 1.75 }); T.smear(C, B.at, 0.66, 1, 1.75); R.top(['hand_n']);
   return C.svg();

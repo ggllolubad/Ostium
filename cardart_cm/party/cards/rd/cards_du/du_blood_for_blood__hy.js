@@ -14,6 +14,6 @@ module.exports = () => {
   for (const [x, y, L0, w, s] of [[-20, 4, 44, 7, 3], [0, 8, 76, 11, 5], [24, 12, 56, 7, 9]]) T3.drip(C, [b[0] + x, b[1] + y], L0, w, s);
   U.rapier(C, [120, 402], -62, 330, { k: 1.5 });
   const g = [486, 404], o = { at: [262, 676], scale: 1.42, hide: ['rapier', 'dagger'] }, R = U.fit(C, 'duelist', { torso: 6, head: -4, cape: 22, sash: 10 }, o, { n: g, f: [120, 402] }); K.lit(C, () => R.draw(), { dx: 6, dy: 5, rim: '#ffd894' });
-  T5.dag(C, g, U.ang(g, c), 1.35, { L: 176, q: 54 }); R.top(['hand_n']);
+  T5.dag(C, g, U.ang(g, c), 1.35, { L: 204, q: 54 }); R.top(['hand_n']);
   return C.svg();
 };

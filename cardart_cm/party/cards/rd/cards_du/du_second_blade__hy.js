@@ -10,8 +10,8 @@ module.exports = () => {
   U.rapier(C, [1016, 176], 196, 410, { k: 1.8, up: 1 });
   const R = U.fit(C, 'duelist', { torso: 2, head: 4, cape: 10, sash: 8 }, o, { n: g, f: [1016, 176] }); BM.litUp(C, () => R.draw(), { k: 1.25, dx: 7, dy: 6, rim: '#dce8ff' });
   const G = T.dag(C, g, a, k, { part: 'hilt', q: 66 });
-  M.arm([196, 392], [274, 452], [340, 262], null); T.bentSword(C, [[384, 268], [486, 316], [588, 374], [628, 418], [658, 502]], 13); M.grip([346, 252], 23);
-  T.dag(C, g, a, k, { part: 'blade', L: 196 }); R.top(['hand_n']); T.shell(C, G.P, k);
+  M.arm([196, 392], [274, 452], [340, 262], null); T.bentSword(C, [[384, 268], [486, 316], [588, 372], [634, 406], [676, 464]], 13); M.grip([346, 252], 23);
+  T.dag(C, g, a, k, { part: 'blade', L: 196 }); R.top(['hand_n']); T.shell(C, (x, y) => G.P(x * 0.8 + 5, y * 0.8), k * 0.86);
   T.grind(C, X0, 118, 1.0, { n: 5 });
   return C.svg();
 };
