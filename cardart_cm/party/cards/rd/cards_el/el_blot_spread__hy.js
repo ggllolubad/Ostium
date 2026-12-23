@@ -2,6 +2,7 @@
 // Blot Spread (EG, 2026-12-23; EK, 23 Dec: he stands right behind them and pours). A narrow wet street at dusk: he tips his ink horn out over the middle foe's shoulder, it runs down in a great wet blot -> the foe clutches at the two beside it -> the ink runs out along both its arms and soaks into their robes
 // under its hands, a blot on each, and in every blot the same course is alive. One lifts its axe to hack itself loose, the other is dragged over. 
 // Anchor: the two hands on the neighbours. Layers: street -> him -> neighbours, their blots -> middle foe, its arms -> one body of ink over breast, shoulders and sleeves -> fists -> his near arm, horn, what runs out of it -> what lives in the ink.
+const N = require('../parts_el28'); // VC, 23 Dec: one bolt through the ink from foe to foe; slime, water, frost and holes as single unlike bodies
 const X = require('../parts_el22'), { K, A, PV, M, E, E4, E5, E9, hy, f, smooth, lerp, foe10, him7 } = X;
 module.exports = (course = 'fire') => {
   const C = hy.card('el_blot_spread', { land: [560, 420], course }), cl = M.CC[course][3], c = E4.wetStreet(C, {});
@@ -25,7 +26,18 @@ module.exports = (course = 'fire') => {
   // his near arm over them, the horn mouth down, the ink running out of it on to the shoulder
   horn(C); X.pour22(C, [hm[0] - 14, hm[1] + 8], [hm[0] - 18, 412], 15, { seed: 4 }); R.top('f', ['hand']); R.top('n'); R.eye(); R.veins('n');
   // what is alive in it: the same in all three
-  for (const [x, y, z, sd] of [[562, 520, 1.5, 3], [530, 556, 0.8, 5], [604, 548, 0.9, 8], [g1[0] - 26, g1[1] + 52, 0.9, 4], [g2[0] + 34, g2[1] + 52, 0.95, 9], [e1[0] - 2, e1[1] - 2, 0.6, 6], [e2[0] + 2, e2[1] - 2, 0.6, 7]].filter(q => (course !== 'void' && course !== 'toxin') || (q[2] !== 0.8 && q[2] !== 0.9 || q[0] < 400) && (course === 'toxin' || q[2] !== 0.6))) { const w = 46 * z; if (course === 'water') E9.splash(C, [x, y], w * 0.95, 90, sd); else if (course === 'toxin') E9.splat9(C, [x, y - w * 0.1], w * (z > 1 ? 0.84 : 0.62), { seed: sd + 1 }); else if (course === 'void') E9.pit9(C, [x, y - w * 0.05], w * (z > 1 ? 0.56 : 0.44), { seed: sd, up: 0.7 }); else M.lick(C, course, [x, y + w * 0.2], w, { seed: sd }); }
+  const B1 = [g1[0] - 24, g1[1] + 34], B2 = [g2[0] + 32, g2[1] + 34], c1 = [562, 524];
+  if (course === 'lightning') { M.light(C, course, c1, 130, 0.7); M.light(C, course, B1, 70, 0.6); M.light(C, course, B2, 70, 0.6);
+    // it leaps out of the great blot, runs along each sleeve and through the hand into the neighbour's blot
+    N.bolt24(C, [c1, [530, 484], [s1[0] - 4, s1[1] + 44], lerp(s1, e1, 0.6), [e1[0], e1[1] - 2], lerp(e1, g1, 0.5), [g1[0] + 14, g1[1] + 6], B1, [B1[0] - 14, B1[1] + 44]], 8, { seed: 5, w0: 0.9, step: 14, forks: [[0.2, 1, 0.09], [0.44, -1, 0.08], [0.72, 1, 0.09]] });
+    N.bolt24(C, [c1, [592, 486], [s2[0] + 6, s2[1] + 46], lerp(s2, e2, 0.6), [e2[0], e2[1] - 2], lerp(e2, g2, 0.5), [g2[0] - 14, g2[1] + 6], B2, [B2[0] + 16, B2[1] + 46]], 8, { seed: 11, w0: 0.9, step: 14, forks: [[0.26, -1, 0.09], [0.5, 1, 0.08], [0.76, -1, 0.09]] });
+    N.bolt24(C, [[604, 424], [590, 466], [568, 500], c1, [548, 560], [556, 606]], 6, { seed: 8, w0: 0.4, step: 13, forks: [[0.5, 1, 0.2], [0.68, -1, 0.24]] }); PV.halo(C, c1, 26, 0.8, '#d8d0ff'); }
+  else for (const [i, [x, y, z, sd]] of [[562, 520, 1.5, 3], [530, 556, 0.8, 5], [604, 548, 0.9, 8], [g1[0] - 26, g1[1] + 52, 0.9, 4], [g2[0] + 34, g2[1] + 52, 0.95, 9], [e1[0] - 2, e1[1] - 2, 0.6, 6], [e2[0] + 2, e2[1] - 2, 0.6, 7]].entries()) { const w = 46 * z, big = i === 0, near = i === 1 || i === 2, arm = i > 4;
+    if (course === 'fire') M.lick(C, course, [x, y + w * 0.2], w, { seed: sd });
+    else if (near) continue;
+    else if (course === 'frost') N.rimeHit28(C, [x, y + (big ? 6 : 0)], w * (big ? 0.95 : 0.72), { seed: sd, g: [-84, 0, 0, -104, -74, -70, -100][i], n: big ? 15 : arm ? 6 : 9 });
+    else if (course === 'toxin' || course === 'water') N.slimeHit25(C, course, [x, y - w * 0.1], w * (big ? 0.92 : 0.66), { seed: sd, a: [-6, 0, 0, 8, -9, 5, -5][i], up: 0.42, runs: big ? [[-0.66, 0.34, 0.06], [-0.3, 1.25, 0.1], [0.05, 0.3, 0.06], [0.34, 0.8, 0.085], [0.72, 0.2, 0.05]] : [[[-0.5, 1.3, 0.11], [0.2, 0.4, 0.08], [0.6, 0.8, 0.08]], [[-0.44, 0.5, 0.09], [0.36, 1.5, 0.12]], [[-0.1, 0.8, 0.1], [0.5, 0.3, 0.08]]][i % 3] });
+    else if (!arm) { N.hole24(C, [x, y - w * 0.05], w * (big ? 0.47 : 0.36), w * (big ? 0.5 : 0.33), { seed: sd + 6, a: big ? 24 : 14 }); } }
   for (const Q of [F, F1, F2]) Q.eyes();
   return C.svg();
 };

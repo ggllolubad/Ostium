@@ -149,3 +149,28 @@
 - A `//` comment put into the middle of one of these long lines cuts off the rest of the line (an arm, the eyes): own line only.
 - Last look (EP): `spark23` (a spark in flight: uneven burst, bright core, broken trail; one long body = caterpillar, tadpole; even ring of drops = virus, flower). W.him in a lit window: no mace before his face, `lit: { dx: 3.4, dy: 2.6, solid: 1 }` puts the rim on the visor's side.
 - Third follow-up (EP): `gob23` (one thick gob of slime in flight; dark inner folds = leaf, two long drips = pistol), `levelSchool23` (villageSchool on one floor, no platform), `block23` (stone bench), `brow23` (folded wet linen on a brow; striped, stiff = helmet; notched front = teeth). Hands at rest on a lap: hand6 + sleeve6 (aff_baths), far hand side -1 with negative b to hang over the knee; for the far arm leave 'fore' out (its wraps peep out).
+
+## parts_el27.js (builder VB, 2026-12-23): effects of single versions, eleven cards (includes all of el23, el24, el25)
+- Frost: `shards27(C, pts, w0, w1, { dense, big, fade })` = stream; `rimeHit27(C, p, R, { a, up, tall, fan })` = crust with crystals on a body, several overlapping along a path = an iced hedge; `rimeEdge27(C, e, th, { list, sd, bed })` = crust along a line; `crystal27`.
+- Lightning: `strikeIn27` instead of the star on a body (it runs on down the robe; side: null when little room), `hug27` = low arcs along an edge. Fire: `hearthFire27` = logs, coals, three depths; fire over a wide surface = many small blaze24 of unlike size at different depths.
+- Water: `fall27` = a fall in a hearth, `wet27` = foe under a fall, hood whole; `fingers27` = front end on the ground, drawn BEFORE the body. Void: `billow27` = cloud from lumps you place, `voidHit27`, `strawHole27`.
+- Wrong reads caught: crystals in one row on a straight crust = a crocodile's jaw; a thin crust line with spikes = barbed wire; two crystals standing in the middle of a crust = eyes or legs; pale straws all round a hole = an eye with lashes; lumps heaped to a point = a fir tree (let the top drift to one side); two arcs from one point that meet = a loop of cord; blaze24 on a small chest = a crown (use the old hit, a low blaze24 under it).
+
+## parts_el28.js (builder VC, 2026-12-23): effects of single versions, eleven cards (hands on el23, el24, el25)
+- Frost: `shards28(C, pts, w0, w1, { z, n, fan })` = stream or fall; `frostFoot28` (where it lands, round a hem), `rimeHit28` (on cloth; g = back to its source; several roots: one point = leaf, flower), `rimed28` (cap on hood, shoulders; `tall` 0.55, else a feather headdress), `frostPool28`, `pointed28(C, fn)` (a shared place's ice blocks as pointed crystals).
+- Fire: `fireFall28(C, a, b, { ropes, fade })`; `tuft28` (small, on cloth; many on a floor = lotus flowers: use blaze24 along a line there, end tongues low, else a crown).
+- Void: `nightFall28` (big, billows), `nightDrift28` (thin stream, long smears; round puffs in a row = caterpillar; `lights: 0` when wide), `cracks28` (out of a hole, light only inside).
+- Closed signs: `fireRim28`, `iceRim28`, `boltLoop28`, `liquidRim28`, `smokeRim28` (corner points, one unbroken edge; cross lines in ice = birch bark).
+- Liquid: `jet28` (out of a slit), `drop28` (one drop with a tail), `pool28` (see-through water), `slimePool28`; over a table's edge: fall24 with the bend in its edge lines (el_bottomless_inkwell). Lightning strike: `zap28` + a bolt that arrives; four or more limbs without it = a man.
+
+## parts_el29.js (builder VD, 2026-12-23): effects of single versions, eleven cards (versions_D)
+- By course on a body: `strike29(C, cs, F, h, R, { soft, runs, ways })` (not fire, not water; soft = dies away beside a sleeve); lightning is `zap29` (bolts THROUGH a glow), frost `iceHit29`. Along a line: `streak29` (finger, match), `slimeLine29` (one outline, runs [[at, length, half width]]), `crust29` (rime; side 1 = up for a line drawn to the right, `out` = middle it points away from), `dusk29` (smoke; `fade`), `flameLine29`.
+- In flight: `rush29` (thin ice). Falls over a ledge: `tier29`, lightning over a whole stair `stair29`. Ward rims: `rim29`, `pane29`. Written sheets: `page29`. Bellows: `bellows29` + `seams29`. Candle and spill: `spill29`.
+- Caught: one thick smooth crust = a loaf (stack thin ones with many crystals); dark spots in rime = a crab's face; two holes one above the other = an eight (offset them); bank before falls for smoke, else a seam; F.solid swallows the stars of dusk29 (use A.clipTo).
+
+## parts_el26.js (builder VA, 2026-12-23): effects of single versions, eleven cards (loads el24 and el25 too)
+- `flames26(C, base, [[u, length, degrees, half width, curl]], { band, warp })`: fire along any line, up (-90) or hanging torn from a lip (90). `line26` = fire, rime or a bolt along an ink line on the ground. `arcs26(C, pts, heights, widths)`: low leaps from point to point.
+- `film26(C, course, P, { x0, x1, base, runs, hide })`: water or slime over a rim, ONE outline; hide = `poolMask26` melts its upper edge into the pool. A sheet with a flat lower edge and a run at each end = a table; one wide notch = a tent; fall24 on a low fall = letters. `sheath26`: water down outside a hood, the hood's line stays whole. `wash26`: wet stroke.
+- Shadow: `smokeFall26` (over a rim), `smokeUp26` (flame), `whirl26` (in a vessel; three uneven arms, never four alike).
+- Ice: `cryst26`, `crust26` (rime + pointed crystals), `ices26` (icicles), `rush26` (stream; ang under 1.5 = a feather), `iceIn26` (glass). Long crystals at a crust's four corners = a lizard; a fan at each end = leaves.
+- To quiet a shared helper: set M.lick / M.chunk / E5.matter to nothing during the call, put it back in `finally`.
