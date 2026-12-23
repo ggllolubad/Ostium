@@ -8,6 +8,7 @@ module.exports = (course = 'fire') => {
   const o = [600, 322], s = 452, st = EL.runePts('ward', o, s, { sx: 1.02 }), by = st[1][0][1], p = c.P(0.02, 0, 2.7), k = 0.84; { const m = [o[0], st[1].reduce((a, e) => a + e[1], 0) / st[1].length]; st[1] = st[1].map(e => [m[0] + (e[0] - m[0]) * 0.62, m[1] + 44 + (e[1] - m[1]) * 0.62]); } PV.halo(C, [p[0], p[1] - 250 * k], 220, 0.5, '#9cb8dc'); void by;
   const all = [...st[0]], id = 'wg' + C.id_(), col = course === 'void' ? '#7a44cc' : M.CC[course][0]; C.def(`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity="0.6"/><stop offset="0.6" stop-color="${col}" stop-opacity="0.34"/><stop offset="1" stop-color="${col}" stop-opacity="0.42"/></linearGradient>`); C.raw(`<path d="M${all.map(e => e.map(f).join(',')).join('L')}Z" fill="url(#${id})"/>`); M.light(C, course, o, 320, 0.4);
   const F = foe7(C, null, [], { p, k, bend: [0, 0, 0, 4, 8], face: -1, head: 2, L: [600, 300], lit: cl, eyes: 'wide', seed: 5, glow: 0.3 }), top = st[0][0][1];
+  const hit = [st[0][1][0] + 4, p[1] - 392 * k];
   F.axe([44, -272], [116, -210], [84, -300], -84, 104, 58, 1, 66); F.arm([-26, -266], [-92, -214], [-84, -306], 'open'); F.eyes(); { const f0 = c.face; c.rod = () => null; c.face = (q, col, ...a) => col === '#8a5e38' ? null : f0(q, col, ...a); Z.without15(C, /stroke="#1a0e06" stroke-width="2.6"/, () => c.front()); c.face = f0; }
   // the sign, across the passage: panes of light between its strokes, then the strokes themselves
   for (const e of [st[0][0], st[0][4]]) M.light(C, course, e, 90, 0.7);
@@ -20,7 +21,8 @@ module.exports = (course = 'fire') => {
   else if (course === 'void') N.smokeRim28(C, q5, 15, { seed: 5, sink: [[0.05, 44], [0.17, 44], [0.42, 50], [0.6, 56]] });
   else N.fireRim28(C, q5, 8.5, { seed: 5 });
   // where the axe's edge has met the bar
-  F.eyes(); { const hit = [st[0][1][0] + 4, p[1] - 392 * k]; PV.halo(C, hit, 34, 0.9, '#ffffff'); for (let i = 0; i < 9; i++) { const a = (-104 + i * 26) * Math.PI / 180, l = 26 + (i * 37 % 34); C.raw(`<path d="${M.taper([[hit[0] + Math.cos(a) * 22, hit[1] + Math.sin(a) * 16], [hit[0] + Math.cos(a) * (22 + l), hit[1] + Math.sin(a) * (16 + l)]], 5, 0.6)}" fill="#ffffff"/>`); } }
+  if (course === 'void') require('../parts_el10').clip(C, 'M665,152H748V228H665Z', () => F.axe([44, -272], [116, -210], [84, -300], -84, 104, 58, 1, 66));   // the head only: its edge over the smoke
+  F.eyes(); N.flash28(C, course, [hit[0] + (course === 'void' || course === 'lightning' ? 0 : 7), hit[1]], 46, { seed: 5, g: -24, half: true }); // light struck by the axe: its rays fly off outward, the axe's edge stays clear
   U.feetShadow(C, [900, 1010], 596); const h = U.fit(C, 'hexweaver', { torso: 10, head: -2 }, { at: [992, 482], scale: 0.86, mirror: true, hide: ['pin', 'poppet'] }, { n: [908, 480], f: [888, 484], feet: { n: [894, 560], f: [1014, 566] } }); K.lit(C, () => h.draw(), { dx: -5, dy: 3, rim: cl });
   // the barrel she has got down behind: both her arms are on its far side
   Z.E4.cask(C, [896, 596], 216, 84, { lx: -1 });

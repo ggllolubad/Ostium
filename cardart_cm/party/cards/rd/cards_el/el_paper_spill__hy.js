@@ -5,7 +5,7 @@ const K = require('../r2kit'), PV = require('../parts_pv'), M = require('../part
 const N22 = require('../parts_el23');
 const N9 = require('../parts_el29'); // VD, 23 Dec: lightning, frost and shadow passing from wick to paper
 module.exports = (course = 'fire') => {
-  const C = hy.card('el_paper_spill', { land: [720, 220], course }), cl = M.CC[course][3], nx = 772, wk = [nx, 290], t = [712, 216], a = [510, 392];
+  const C = hy.card('el_paper_spill', { land: [720, 220], course }), cl = M.CC[course][3], nx = 772, wk = [nx, 290], t = course === 'void' ? [702, 280] : [712, 216], a = course === 'void' ? [518, 430] : [510, 392];
   // no banister: it read as a pole in the foe's fist; the foe has come up the stair behind the candle, its other arm hangs down
   let off = 0; N22.swap21(C, v => off || v.includes('fill="#060507"') ? null : v, () => V.landingNight(C, { nx, ny: 470, down: () => { const F = Y.foe(C, [[980, 760], [978, 660], [972, 570], [956, 500], [944, 458]], 0.82, -1, { L: wk, lit: cl, eyes: 'open', seed: 5, head: 4, rimW: 4, glow: 0.26 }); F.arm([926, 516], [886, 604], [892, 720], null); F.cleaver([996, 520], [1058, 556], [1052, 466], -96, 1, 0.9); C.raw('<path d="M1002,472L1024,474L1028.5,486L1029,512L1004,512Z" fill="#0c0807"/>'); off = 1; } })); PV.halo(C, [wk[0], wk[1] - 40], 380, course === 'void' ? 0.35 : 0.6, cl);
   C.post(); E5.thickCandle(C, wk, 44, 160, course, { dir: 1 });

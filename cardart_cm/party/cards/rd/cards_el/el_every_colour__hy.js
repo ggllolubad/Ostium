@@ -3,6 +3,7 @@
 // three foes below, and where each lands it does what its course does.
 // Anchor: the petals of the window; each beam runs from its petal to a measured point on a foe's cloth. Layers: wall, gallery -> window -> beams' far ends -> shutter -> foes -> beams' near ends, what they do -> him.
 const X = require('../parts_el23'), { K, A, PV, M, E4, hy, f, foe10, him7 } = X;
+const V26 = require('../parts_el26'); // VA, 23 Dec, second look
 module.exports = (course = 'fire') => {
   const C = hy.card('el_every_colour', { land: [560, 400], course }), cl = M.CC[course][3], c = E4.transept(C, {}), rc = [436, 124], RR = 96; PV.halo(C, rc, 300, 0.6, '#f0e8d0');
   const pet = E4.roseWindow(C, rc, RR), T = X.roundShutter19(C, rc[0] + RR * 1.2 + 14, rc[1] + 2, 60, RR * 1.1);
@@ -15,7 +16,7 @@ module.exports = (course = 'fire') => {
   const gp = c.P(1.42, c.gal, c.zg), k = c.s(c.zg) * 1.8 / 606 * 1.17, n = T.bar(0.86), h = T.bar(0.5), R = him7(C, null, [], { torso: -8, head: 4 }, { p: gp, k, mirror: true, course, hipY: 278, dx: 4, legs: { n: -62, f: 66 }, lit: { rim: '#fff0d0' } }, { n: { to: [n[0] + 2, n[1]], grip: 90, bend: 1, len: 1.05 }, f: { to: [h[0] + 2, h[1]], grip: 90, bend: 1, len: 1.12 } }); R.shadow(gp[0], gp[1], 150); const him = () => { R.draw(); R.eye(); R.veins('n'); }; him();
   for (const q of foes) for (const [cs, a, b] of q.h) X.shaft22(C, a, b, RR * 0.2, 34, cs, { op: cs === course ? 0.8 : 0.6 });
   him(); // he stands clear of the light, unwashed
-  for (const q of foes) { const F = q.F; F.solid(() => { for (const [cs, , b] of q.h) X.hit10(C, cs, b, (cs === course ? 58 : 46) * Math.max(0.84, q.k), { dir: [0.2, 1], avoid: F.keep(40), seed: 5 + cs.length }); }); F.eyes(); }
+  for (const q of foes) { const F = q.F; F.solid(() => { for (const [cs, , b] of q.h) V26.hit26(C, cs, b, (cs === course ? 58 : 46) * Math.max(0.84, q.k), () => X.hit10(C, cs, b, (cs === course ? 58 : 46) * Math.max(0.84, q.k), { dir: [0.2, 1], avoid: F.keep(40), seed: 5 + cs.length }), { seed: 5 + cs.length }); }); F.eyes(); }
   return C.svg();
 };
 module.exports.courses = true;
