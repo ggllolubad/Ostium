@@ -1649,7 +1649,8 @@ func _calling_row(pos: Vector2, w: float, keys: Array, current: String, pick: Ca
 		var disc := TextureRect.new()
 		var at := AtlasTexture.new()
 		at.atlas = load("res://assets/art/ui/portraits/%s.png" % k)
-		at.region = Rect2(28, 4, 150, 150)
+		var u: float = at.atlas.get_width() / 200.0   # the face, in the portrait's 200 x 240
+		at.region = Rect2(28 * u, 4 * u, 150 * u, 150 * u)
 		disc.texture = at
 		disc.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		disc.size = b.size * 0.84

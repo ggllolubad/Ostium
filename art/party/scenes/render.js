@@ -13,7 +13,7 @@ const fs = require('fs');
     const sized = svg.replace(/^<svg([^>]*?)width="[^"]*" height="[^"]*"/, `<svg$1width="${W}" height="${H}"`);
     await page.setViewportSize({ width: W, height: H });
     await page.setContent(`<html><body style="margin:0;background:transparent">${sized}</body></html>`);
-    await page.screenshot({ path: j.out, omitBackground: true, clip: { x: 0, y: 0, width: W, height: H }, timeout: 300000 });
+    await page.screenshot({ path: j.out, omitBackground: true, clip: { x: 0, y: 0, width: W, height: H }, timeout: 0 });
     console.log('rendered', j.out, W + 'x' + H);
   }
   await browser.close();

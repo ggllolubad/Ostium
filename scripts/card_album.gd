@@ -598,7 +598,8 @@ func _build_tabs() -> void:
 		elif CardBook.is_calling(s):
 			var at := AtlasTexture.new()
 			at.atlas = load("res://assets/art/ui/portraits/%s.png" % s)
-			at.region = Rect2(28, 4, 150, 150)
+			var u: float = at.atlas.get_width() / 200.0   # the face, in the portrait's 200 x 240
+			at.region = Rect2(28 * u, 4 * u, 150 * u, 150 * u)
 			disc.texture = at
 		else:
 			for e in CardBook.EXTRA:

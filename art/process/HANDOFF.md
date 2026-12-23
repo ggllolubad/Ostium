@@ -59,3 +59,8 @@
   (`mottle` too strong); a visible square texture tile on hide and ice; smooth airbrush with no ink on the big beasts;
   in rooms, see-through fog and light polygons with hard edges, airbrushed blob clouds, ruled far floor edges.
 - Commits: `Patch-Note:` lines for what players will see (CLAUDE.md). The branch builds nothing until it is merged.
+
+## Portraits (added 2026-12-22)
+After redrawing a base hero run `python3 tools/art/portraits_from_rig.py <key>`: it draws both portraits from the hero's
+script at 4K density (faces are centred per hero by ADJUST in that file). Look at the oval and at the round crop
+(28, 4, 150, 150 of the 200 x 240) the Chapter House uses.
