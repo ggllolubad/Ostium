@@ -29,7 +29,7 @@ function cragsman() {
     // the stake, driven in at a slant away from the pull, its head beaten over, run where the strike went to ground
     f.line([[214, 96], [240, 52]], 17, INK); f.line([[214, 96], [240, 52]], 11, T.iron[2]); f.line([[219, 92], [243, 52]], 2.6, T.iron[0], { op: 0.8 }); part(f, [[226, 54], [234, 42], [252, 46], [256, 56], [246, 62], [230, 60]], T.iron, { maxShade: 4 });
     crust(f, [[60, 700], [200, 706], [330, 700], [350, 760], [50, 764]], 40, 9, -1.4); for (const [x, y, l] of [[108, 706, 60], [250, 716, 54], [322, 700, 46]]) kelp(f, [x, y], l, 20, 3);
-    C.splash(f, [214, 786], 168, { h: 26, n: 8, ry: 10, fw: 11 }); }
+    for (const [a, b2, y, w] of [[60, 170, 800, 8], [230, 360, 802, 8]]) C.foamLine(f, [[a, y + 2], [a + 40, y - 3], [b2 - 30, y + 2], [b2, y - 1]], w); C.surge(f, [70, 794], 46, 44, { lean: -0.4, n: 7 }); C.surge(f, [196, 798], 70, 28, { n: 9 }); C.surge(f, [360, 796], 52, 50, { lean: 0.5, n: 7 }); }
   // ---- the sack of down on his back, burst at a corner
   f.bone('sack'); { const o = [[424, 372], [452, 350], [480, 362], [486, 420], [470, 478], [430, 496], [390, 480], [376, 436], [390, 396]]; solid(f, [egg([432, 430], 56, 66, 0.2, 58), ...folds([[[[452, 360], [430, 410], [396, 430]], 7, 1], [[[470, 370], [452, 430], [440, 486]], 7, 1], [[[384, 450], [420, 462], [470, 450]], 6, 1]], f.L)], tint(T.canvas, '#5c5a50', 0.3), { step: 2.8, pen: 1.2, within: [o], tex: ['weave', 0.45], cast: true, soft: 14 }); belt(f, [[440, 366], [456, 356], [478, 366]], 9, T.rope); feather(f, [404, 392], -2.3, 54, 14); feather(f, [420, 378], -1.95, 46, 12); feather(f, [396, 408], -2.7, 38, 11); F2.rope && C.patch(f, frame([422, 446], 0.2, 1), 15, 14, tint(T.slate, '#7a5a4a', 0.2)); }
 

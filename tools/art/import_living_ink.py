@@ -139,12 +139,12 @@ def _floor(im, y):
 #
 # 2026-12-23: this never reached the game for most of them: figures_dense.py leaves a figure alone when its rest pose
 # changed by more than WARN, and thinning a slab away changes it by more than that. And a slab thinned at its ends is
-# still a slab. The ones redrawn since (shock_eel, storm_petrels, firstbreaker, thunder_whale, stilt_hall and others) end by
+# still a slab. The ones redrawn since (shock_eel, storm_petrels, last_prize, firstbreaker, thunder_whale, stilt_hall and others) end by
 # themselves in the drawing (art/party/worlds/kit_foe3.js: water, vapour, a floor that breaks up) and are not listed. Do the
 # same for the rest when they are redrawn; until then run them with --force to get the fade.
 DISSOLVE = {   # water and pits only. A solid thing (a tub, a couch, a trunk, a throne, a mound, a body) keeps its own drawn
     # ends: the fights' ink outline hardens a fade, and theirs came out as ragged upright cuts (seen in the game, 2026-12-23)
-    "last_prize": {"sea": (170, 170, 80)}, "fen_lurker": {"water": (120, 120, 40)},
+    "fen_lurker": {"water": (120, 120, 40)},
 }
 
 

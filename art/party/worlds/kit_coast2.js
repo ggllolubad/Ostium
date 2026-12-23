@@ -129,7 +129,7 @@ function man(f, id, J, o = {}) {
   f.bone(z('head')); solid(f, [cap([lerp(J.N, HC, -0.2), lerp(J.N, HC, 0.62)], [25 * k * (o.nw || 1), 24 * k * (o.nw || 1)])], dim(SK, o.nd ?? 0.32), { step: st, pen: pn, open: p => E.len(sub(p, J.N)) < 24 * k, soft: 6 });
   for (const b of o.back || []) b(f, hF); const C = sk5(SK); C.lip = o.lip || '#5d5f74'; M.head(f, hF, C, Object.assign({ relief: { step: 2.1 * Math.max(0.8, k), hatch: 6.4 }, open: 0.2, eye: 'blind', gaunt: 0.4, brow: 1, browCol: '#4a4c53', wide: 0.6, age: 0.9, lk: 1.05 * k, look: { inkW: 1.7 * pn, inkHeavy: 3.7 * pn } }, o.face || {})); for (const b of o.hat || []) b(f, hF);
   if (o.collar) { f.bone(z('torso')); o.collar(U); }
-  if (o.farFront) arm('f'); if (o.mid) o.mid(U, hF); arm('n'); for (const s of o.late || []) { f.bone(z('hand_' + s)); o['hand_' + s](f, J['W' + s.toUpperCase()], s === 'f' ? SKf : SK); }
+  if (o.farFront) arm('f'); if (o.mid) o.mid(U, hF); if (!o.noArmN) arm('n'); for (const s of o.late || []) { f.bone(z('hand_' + s)); o['hand_' + s](f, J['W' + s.toUpperCase()], s === 'f' ? SKf : SK); }
   return { U, hF, h, I, up, si, z, HC };
 }
 
@@ -181,3 +181,12 @@ Object.assign(module.exports, { boot2 });
 function knot(f, c, a, w, t = T.rope, o = {}) { const F = frame(c, a, w), P = [[[-0.9, -0.5], [-0.2, -0.95], [0.75, -0.62], [0.95, 0.1]], [[-0.95, 0.2], [-0.3, 0.75], [0.5, 0.8], [1.0, 0.35]], [[-0.55, -0.85], [0.0, -0.1], [0.1, 0.5], [-0.3, 1.0]], [[0.35, -0.95], [0.5, -0.2], [0.05, 0.35], [-0.75, 0.5]]]; for (const q of P) { const l = C_(F(q)); f.line(l, w * 0.62 + 4, INK); f.line(l, w * 0.62, t[2]); f.line(l.map(p => add(p, mul(f.L, w * 0.16))), w * 0.2, t[0], { op: 0.8 }); f.line(l.map(p => add(p, mul(f.L, -w * 0.18))), w * 0.18, t[4], { op: 0.65 }); for (let i = 1; i < l.length - 1; i++) { const d = norm(sub(l[i + 1], l[i])), n = [-d[1], d[0]]; f.line([add(l[i], mul(n, w * 0.28)), add(add(l[i], mul(n, -w * 0.28)), mul(d, w * 0.2))], Math.max(1.2, w * 0.06), INK, { op: 0.6 }); } } }
 const C_ = p => M.spline(p, 4);
 Object.assign(module.exports, { knot });
+// ---- a sea breaking on something: water thrown up in a loose heap of lumps, ink only round the outside, blue-grey behind, white in front,
+// coming apart into drops at the top. c: middle of its foot, w half its width, h its height, o.lean which way it is thrown
+function surge(f, c, w, h, o = {}) { const lean = o.lean || 0, sz = Math.max(4, h * 0.13), blob = (p, r, a) => Array.from({ length: 8 }, (_, i) => add(p, rot([r * rnd(f, 0.75, 1.2), r * rnd(f, -0.2, 0.2)], a + i / 8 * 6.283))), pos = (t, u) => { const env = Math.pow(Math.max(0, 1 - Math.abs(t) ** 2.4), 0.8) * (0.7 + 0.3 * Math.sin(t * 7 + ph)), hh = h * env * u; return [c[0] + t * w + lean * hh * 0.6 + t * hh * 0.28, c[1] - hh]; }, ph = f.r() * 6;
+  const L = [['#5d7079', 1.0, 0.0, 1.15], ['#8ea1a9', 0.86, 0.0, 1.0], ['#c2ced0', 0.66, 0.0, 0.9], ['#f1f5f1', 0.46, 0.0, 0.7]], N = Math.round(26 + w * h / (sz * sz) * 0.5), B = L.map(([col, top, lo, k]) => Array.from({ length: N }, () => { const t = rnd(f, -1, 1), u = Math.pow(f.r(), 0.8) * top; return [pos(t, u), sz * k * rnd(f, 0.5, 1.25) * (1.15 - 0.6 * u), f.r() * 6]; }).map(([p, r, a]) => blob(p, r, a)));
+  for (const b of B[0].concat(B[1])) f.flat(b, INK, { stroke: INK, sw: 4 }); L.forEach(([col], k) => { for (const b of B[k]) f.flat(b, col, { op: k > 1 ? 0.92 : 1 }); });
+  for (const b of B[2]) if (f.r() < 0.35) f.stroke([b[1], b[2], b[3], b[4]], sz * 0.16, '#5d7079', { op: 0.75 });
+  for (let i = 0; i < N * 0.8; i++) { const p = pos(rnd(f, -1.05, 1.05), 0.7 + Math.pow(f.r(), 1.6) * 0.85), r = sz * rnd(f, 0.08, 0.26); f.flat(ell(p, r, r * 1.25, 0, 7), i % 3 ? '#e6ecea' : '#a9bac0', { stroke: INK, sw: r > 2 ? 1 : 0.5 }); }
+  for (let i = 0; i < 7; i++) { const x = c[0] + rnd(f, -1.1, 1.1) * w, l = rnd(f, 0.12, 0.35) * w; f.stroke([[x - l, c[1] + rnd(f, 2, 9)], [x, c[1] + rnd(f, 0, 7)], [x + l, c[1] + rnd(f, 2, 9)]], sz * rnd(f, 0.3, 0.6), i % 3 ? '#e6ecea' : '#8ea1a9', { op: 0.9 }); } }
+Object.assign(module.exports, { surge });

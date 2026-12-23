@@ -2333,7 +2333,7 @@ function lastPrize() {
 
 module.exports = {
   heroes: [
-    { key: 'last_prize', name: 'The Last Prize', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: lastPrize },
+    { key: 'last_prize', name: 'The Last Prize', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: require('./last_prize').prize },
     { key: 'wind_seller', name: 'The Wind-Seller', tier: 'ruler', w: 1700, h: 1900, flip: true, build: require('./wind_seller').seller },
     { key: 'gibbeted_wrecker', name: 'The Gibbeted Wrecker', tier: 'elite', w: TIERS.elite[0], h: 1560, flip: true, build: require('./gibbeted_wrecker').wrecker },
     { key: 'strand_wife', name: 'The Strand-Wife', tier: 'elite', w: 1600, h: TIERS.elite[1], flip: true, build: require('./strand_wife').wife },
