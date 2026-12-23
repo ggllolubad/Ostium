@@ -40,3 +40,15 @@ function ringGrip(C, g, a, W, { k = 1, th = 1, sk = '#cdb7a2', dark = '#3a2a20',
 // PR2: darker by t (minus: lighter)
 function PR2(c, t) { return require('./parts_du2').mix(c, t < 0 ? '#ffffff' : '#000000', Math.abs(t)); }
 Object.assign(module.exports, { ringGrip });
+
+// seatedCuisse: a sitting Bulwark's near thigh in plate, hip end at the left, knee at the right: q [hip top, knee top, knee bottom, hip bottom]; tapers to the knee, two plates with a rolled edge, a strap, hatching like his greaves. Then skirt(): his own mail once more, clipped to the lap behind the edge `hem` (top to bottom), so the thigh comes out from under it and no end is seen
+function seatedCuisse(C, q, hem, skirt) { const [a, b, c, e] = q, L = (u, v) => { const t = L2(a, b, u), z = L2(e, c, u), p = L2(t, z, v), bow = Math.sin(Math.PI * Math.min(1, Math.max(0, u))) * 5 * (v * 2 - 1); return [p[0], p[1] + bow]; }, ed = v => [0, 0.2, 0.4, 0.6, 0.8, 1].map(u => L(u, v)), d = S([...ed(0), ...ed(1).reverse()], 0.5);
+  body(C, d, { col: '#6e6c69', dark: '#1c1a1b', lite: '#d8d2c4', w: 5, r: 6, sh: [1, 7], inside: () => {
+    C.raw(`<path d="${PL([L(-0.1, 0.56), L(1.1, 0.54), L(1.1, 1.3), L(-0.1, 1.3)])}" fill="#4c4643" opacity="0.7"/>`); const r = rng(6); for (let i = 0; i < 24; i++) { const u = (i + r() * 0.7) / 22; line(C, [L(u, 0.6 + r() * 0.12), L(u - 0.09, 0.86 + r() * 0.2)], 1.3, '#171314', 0.42); }
+    line(C, [L(0, 0.54), L(0.5, 0.53), L(1, 0.52)], 2.6, '#c8c2b4', 0.6); line(C, [L(0, 0.2), L(0.5, 0.18), L(0.68, 0.2)], 3, '#bcb6aa', 0.35);
+    for (const u of [0.72, 0.87]) { line(C, [L(u, -0.1), L(u + 0.035, 0.5), L(u, 1.1)], 4.2, '#141112', 0.95); line(C, [L(u + 0.022, 0), L(u + 0.057, 0.5), L(u + 0.022, 1)], 1.8, '#dcd6c8', 0.6); }
+    for (const [u, v, l] of [[0.46, 0.3, 0.06], [0.58, 0.42, 0.05]]) line(C, [L(u, v), L(u + l, v - 0.12)], 1.7, '#d8d2c4', 0.6); } });
+  for (const [u, v] of [[0.79, 0.24], [0.79, 0.84]]) { const p = L(u, v); C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="2.6" fill="#d8d4c8" stroke="${INK}" stroke-width="1.6"/>`); }
+  const h = PV.curve(hem, 24), far = Math.min(...hem.map(p => p[0])) - 130; clip(C, d, () => line(C, h.map(p => [p[0] + 7, p[1] + 2]), 13, '#000', 0.6, SOFT));
+  const n = h.length - 1; clip(C, 'M' + [[far, h[0][1]], ...h, [h[n][0], h[n][1] + 26], [far, h[n][1] + 26]].map(p => p.map(f).join(',')).join('L') + 'Z', skirt); line(C, h, 6.4, INK); line(C, h.map(p => [p[0] - 3.6, p[1]]), 2, '#a8a294', 0.6); }
+Object.assign(module.exports, { seatedCuisse });

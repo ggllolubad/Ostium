@@ -1209,3 +1209,4 @@ el:el_sixth_ink@water
 el:el_second_ink@frost
 sh:aff_baths
 el:el_bottomless_inkwell@water
+el:el_painted_sky@fire

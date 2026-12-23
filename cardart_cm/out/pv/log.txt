@@ -1333,3 +1333,6 @@ pv_stripped_bare f 20.1 n 7.7 gF 638,279 gN 727,321 feet 685,597 1002,594
 pv_cleansing_flame arms 0 0 fists n 752,528 f 834,440 head 694,160,864,348 pelvis 906,548
 pv_writ_of_accusation arms 0 12 fists n 478,344 f 494,178 head 229,109,426,305 pelvis 266,520
 woa [339.81352330895027,322.0771255888883]
+fl_salts B head 296,88,450,256
+fl_salts B head 296,88,450,256
+fl_salts B head 296,88,450,256
