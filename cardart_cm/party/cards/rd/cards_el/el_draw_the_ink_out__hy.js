@@ -4,7 +4,8 @@
 const E9 = require('../parts_el9'), { K, A, PV, M, W, E5, E6, V3, hy, f, smooth, G, foe7, him7, iceRush, gush, solid, shadow, surgeonTent, darkVein, mix } = require('../parts_el7');
 const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 const N9 = require('../parts_el29'); // VD, 23 Dec: effects by course
-module.exports = (course = 'fire') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: no blunt ice blocks
+module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_draw_the_ink_out', { land: [700, 340], course }), cl = M.CC[course][3], c = surgeonTent(C), gy = 640;
   W.doorAt(C, [78, 470], -8, 0.62);
   // the chest he sits on
@@ -33,5 +34,5 @@ module.exports = (course = 'fire') => {
     const b0 = Q(-2, 0), b1 = Q(-26, 0), fr = [Q(-20, -20), Q(-6, -21), Q(3, -19), Q(-4, 0), Q(3, 20), Q(-8, 23), Q(-20, 22)]; C.def(`<linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${G(b0[0])}" y1="${G(b0[1])}" x2="${G(b1[0])}" y2="${G(b1[1])}"><stop offset="0.3" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="${id}m" maskUnits="userSpaceOnUse" x="0" y="0" width="1120" height="640"><rect width="1120" height="640" fill="url(#${id}g)"/></mask>`);
     C.raw(`<g mask="url(#${id}m)"><path d="${smooth([...fr, Q(-34, 14), Q(-34, -12)], true, 0.7)}" fill="#4e453a"/><path d="${smooth(fr, false, 0.7)}" stroke="#120c0a" stroke-width="3.6" fill="none" stroke-linejoin="round"/></g><path d="${smooth([Q(-1, -17), Q(-8, 0), Q(-1, 18)], false)}" stroke="#94866c" stroke-width="2.6" fill="none" opacity="0.75" stroke-linecap="round"/>`); } m.top('n', ['hand']); m.eye(); m.veins('n');
   return C.svg();
-};
+});
 module.exports.courses = true;

@@ -3,7 +3,8 @@
 // the four courses they carry, each glowing where it stands. The version's own course is the nearest. Layers: fog -> foes, far to near, each with a bank of fog over its foot -> sail -> him -> roof, rail -> fists.
 const E9 = require('../parts_el9'), { K, A, PV, M, E5, E6, hy, f, smooth, G, foe7, him7, V3, len, fogDawn, millRoof } = require('../parts_el7');
 const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
-module.exports = (course = 'fire') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: the old frost stamp out, pointed crystals out of one bank of rime
+module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_clouded_eye_saw', { land: [800, 330], course }), cl = M.CC[course][3], i0 = M.COURSES.indexOf(course), CS = [0, 1, 3, 4].map(k => M.COURSES[(i0 + k) % 6]), fg = fogDawn(C);
   const put = (cs, p, k, face, o, [bx, r]) => { const c1 = M.CC[cs][3]; M.light(C, cs, [p[0], p[1] - 230 * k], 210 * k, 0.8); const F = foe7(C, null, [], Object.assign({ p, k, face, lit: c1, L: [p[0] + face * 60 * k, p[1] - 220 * k], glow: 0.5, eyes: 'open', shadow: false }, o)); if (o.go) o.go(F); const h = F.at(18, bx);
     if (cs === 'water' || cs === 'toxin') { V3.soaked(C, M, cs, F, [h[0], h[1] + 8 * k], r * k * 1.3, { seed: 5 }); if (cs === 'water') E9.splash(C, [h[0], h[1] + 4 * k], r * k * 1.05, -90, 4, q => !F.keep(40 * k).some(e => len(e, q) < e[2])); else V3.soaked(C, M, cs, F, [h[0] + 14 * k, h[1] + 74 * k], r * k * 0.8, { seed: 8 }); } else { T18(C, cs, F, h, r * k, () => E6.take6(C, cs, F, { c: [h[0], h[1] + r * k * 1.1], r: r * k * 0.9 }, { seed: 6 }), { bolt: false, burn: 1 }); E6.hit6(C, cs, h, r * k, { dir: [0, -1], seed: 4, avoid: F.keep(40 * k) }); } PV.halo(C, h, 60 * k, 0.3, c1); F.eyes(); return F; };
@@ -17,5 +18,5 @@ module.exports = (course = 'fire') => {
   // the clouded eye: no iris left in it, only milk, and the fog drawn to it
   const e = m.H([351, 231]); PV.halo(C, e, 74, 0.9, '#f4f8ff'); C.raw(`<g transform="translate(${G(e[0])},${G(e[1])}) rotate(8) scale(1.4)"><path d="M-13,1Q-2,-10 13,-1Q3,9 -13,1Z" fill="#fbfdff" stroke="#3a3436" stroke-width="2.4"/><ellipse cx="2" cy="-1" rx="5" ry="4.6" fill="#dfe6ee" opacity="0.9"/><path d="M-3,-3Q3,-6 7,-1M-1,2Q4,3 7,0" stroke="#ffffff" stroke-width="1.6" fill="none"/></g>`); PV.halo(C, e, 26, 0.8, '#ffffff');
   return C.svg();
-};
+});
 module.exports.courses = true;

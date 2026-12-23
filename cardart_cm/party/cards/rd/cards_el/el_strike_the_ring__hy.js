@@ -4,6 +4,7 @@
 // VC, 23 Dec: the widest wave is open and breaks on his breast (a closed ring round him was a loop of rope); a wave of shadow is two arcs of smoke.
 // Drawn with him at the left, turned over at the end. Anchor: hammer on the first tube. Layers: loft -> rings' far sides -> foe -> rings' near sides -> stand -> him -> hammer, hand.
 const N = require('../parts_el28'), X = require('../parts_el17'), { E9, K, A, PV, M, hy, G, lerp, foe10, him7 } = X;
+const N9 = require('../parts_el29'); // VD, 23 Dec: effects by course
 module.exports = (course = 'fire') => {
   const C = hy.card('el_strike_the_ring', { land: [760, 300], course }), cl = M.CC[course][3], c = N.shavings24(C, () => X.luthierLoft(C)), z = 2.42, k2 = M.NEXT[course], k3 = M.NEXT[k2], k4 = M.NEXT[k3];
   X.feet(C, c, -1.3, z); X.feet(C, c, 1.5, z);
@@ -15,7 +16,7 @@ module.exports = (course = 'fire') => {
   const F = foe10(C, c, F0, { L: [560, 280], lit: cl, glow: 0.4, bend: [-8, 0, 14, 36, 50], dy: [0, 0, 4, 12, 18], face: -1, head: -12, eyes: 'wide', seed: 5, back: { arm: [[78, -232], [150, -258], [168, -350]], sword: [-66, 150, 11] }, far: { sh: [0, -236], el: [-58, -166], wr: [-70, -92], hand: 'fist' } });
   const h = F.at(17.4, 0.3); void h; F.eyes();
   F.solid(() => {  for (const v of R.slice(1)) half(...v, false); });
-  M.light(C, course, ax(-34, -196), 150, 0.6); { const q1 = wv(P0, 96, 206, -84, -4), q2 = wv(P0, 96, 206, 80, 8); if (course === 'lightning') q1[5] = q2[5] = ax(-16, -198); N.arc28(C, course, q1, 25, { seed: 6 }); N.arc28(C, course, q2, 21, { seed: 9 }); } if (course === 'lightning') { const p = ax(-16, -198); PV.halo(C, p, 60, 1, '#c8beff'); C.raw(`<circle cx="${G(p[0])}" cy="${G(p[1])}" r="8" fill="#fff" filter="url(#soft)"/>`); F.solid(() => { N.bolt24(C, [p, [p[0] + 26, p[1] + 14], [p[0] + 74, p[1] - 4]], 4.6, { seed: 5, w0: 0.6, step: 10, forks: [[0.4, 1, 0.4]] }); }); } else F.solid(() => N.land28(C, course, F, ax(6, -194), 46, { seed: 6, g: 180, a: -8 }));
+  M.light(C, course, ax(-34, -196), 150, 0.6); { const q1 = wv(P0, 96, 206, -84, -4), q2 = wv(P0, 96, 206, 80, 8); if (course === 'lightning') q1[5] = q2[5] = ax(-16, -198); if (course === 'toxin') { q1[5] = q2[5] = ax(-16, -198); N9.chimeSlime29(C, q1, q2, 16); } else { N.arc28(C, course, q1, 25, { seed: 6 }); N.arc28(C, course, q2, 21, { seed: 9 }); } } if (course === 'lightning') { const p = ax(-16, -198); PV.halo(C, p, 60, 1, '#c8beff'); C.raw(`<circle cx="${G(p[0])}" cy="${G(p[1])}" r="8" fill="#fff" filter="url(#soft)"/>`); F.solid(() => { N.bolt24(C, [p, [p[0] + 26, p[1] + 14], [p[0] + 74, p[1] - 4]], 4.6, { seed: 5, w0: 0.6, step: 10, forks: [[0.4, 1, 0.4]] }); }); } else if (course !== 'toxin') F.solid(() => N.land28(C, course, F, ax(6, -194), 46, { seed: 6, g: 180, a: -8 }));
   [course, k2, k3, k4, M.NEXT[k4], M.NEXT[M.NEXT[k4]]].forEach((k, i) => { M.light(C, k, T[i].at(0.6), 40, 0.5); });
   const hp = T[0].at(0.24), m = him7(C, c, [-1.3, z], { torso: 8, head: 2 }, { course, bag: true, lit: { rim: cl } }, (at, s) => ({ n: { to: [hp[0] - 92, hp[1] + 34], grip: -22, bend: 1, len: 1.05 }, f: { to: [at[0] + 40 * s, at[1] - 60 * s], bend: 1 } }));
   m.draw(); const w = m.wr_n, d = X.ang(w, [hp[0] - 26, hp[1] + 8]), u = [Math.cos(d), Math.sin(d)], n = [-u[1], u[0]], hd = [hp[0] - 26, hp[1] + 8];

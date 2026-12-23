@@ -5,7 +5,8 @@
 const Z = require('../parts_el15'), { E9, PV, M, E4, hy, G, f, foe7, him7, solid } = Z;
 const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 const N25 = require('../parts_el25'); // EV2, 23 Dec: the courses' effects in single versions
-module.exports = (course = 'fire') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: the old frost stamp out, pointed crystals out of one bank of rime
+module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_weigh_the_stacks', { land: [640, 380], course }), cl = M.CC[course][3], c = E4.buildingSite(C, {});
   c.planks(); const z = 3.2, sc = c.s(z) * 1.95 / 606, foot = c.P(-1.95, c.deck, z), pb = [611, 44], q = [pb[0] - 17, pb[1] + 4];
   const Rr = him7(C, null, [], { torso: 12, head: 10 }, { p: foot, k: sc, course, legs: { n: -66, f: 72 }, hipY: 288 }, { n: { to: [foot[0] + 118, foot[1] - 372 * sc], open: true, spread: 0.55, curl: 0, wrist: -20, bend: 1, len: 1.1 }, f: { to: [foot[0] + 64, foot[1] - 262 * sc], open: true, curl: 0.5, bend: 1 } }); Rr.shadow(foot[0], foot[1] + 2, 130); Rr.draw(); Rr.eye(); Rr.veins('n');
@@ -17,5 +18,5 @@ module.exports = (course = 'fire') => {
   if (course === 'lightning') solid(C, F, () => { const s = [tip[0], tip[1] + 14], e = F.at(4.5, 0.42); N25.bolt25(C, [s, [s[0] + 26, s[1] + 74], [e[0] - 16, (s[1] + e[1]) / 2 + 30], e], 6, { seed: 9, forks: 5, w0: 1, w1: 0.05, fork: 0.26 }); });
   pb[0] = tip[0] - 17; q[0] = pb[0] - 17; const eye = E4.plumbBob(C, tip, 60, Math.min(224, tip[1] - 150)); E4.cord(C, [eye, [pb[0] + 17, eye[1] - 30], [pb[0] + 17, pb[1] + 4]]); { const h = Rr.wr_n, t = Rr.fa_n * Math.PI / 180, e = [h[0] + Math.cos(t) * 34 * sc, h[1] + Math.sin(t) * 34 * sc]; E4.cord(C, [q, [540, 66], [480, 78], [432, 132], [e[0] + 44, e[1] - 26], [e[0] + 12, e[1] + 2], [e[0] + 16, e[1] + 26]], 5); for (const [x, y] of [[10, 36], [17, 38], [23, 34]]) C.raw(`<path d="M${f(e[0] + 16)},${f(e[1] + 24)}L${f(e[0] + x)},${f(e[1] + y)}" stroke="#d0b080" stroke-width="2.4" stroke-linecap="round"/>`); } E4.pulley(C, pb, 1);
   return C.svg();
-};
+});
 module.exports.courses = true;

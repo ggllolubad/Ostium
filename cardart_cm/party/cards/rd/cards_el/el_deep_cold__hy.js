@@ -2,7 +2,8 @@
 // Freeze (redraw 2026-12-22; him, foe and tree redrawn by EG 2026-12-23; EK, 23 Dec: a tree in one skin, the caught hand with its palm, rime from his fingers to the ice). A snowed farmyard by moonlight. The well has brimmed over and the foe stands drenched beside it, one hand out for him -> he bends across the well from the other side and sets his palm on its water -> the ice runs over the kerb and up the foe in one crust, arm and all, and has reached its eyes.
 // Anchor: the shell of ice. Layers: yard -> foe -> well -> shell over the foe's body and arm, blocks at its foot -> him, his hand on the ice -> frost under the hand.
 const X = require('../parts_el19'), { K, PV, M, E6, V3, hy, f, foe10, him7 } = X;
-module.exports = () => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: the old frost stamp out, pointed crystals out of one bank of rime
+module.exports = () => N30.frost30(() => {
   const C = hy.card('el_deep_cold', { land: [760, 330], course: 'frost' }), L = [470, 96], lit = '#d8ecff'; X.yard19(C);
   const p = [778, 612], k = 1.2, un = (x, y) => [(x - p[0]) / k, (y - p[1]) / k + 45], F = foe10(C, null, [], { p, k, hd: 0.74, L, lit, eyes: 'wide', face: -1, head: 6, seed: 5, glow: 0.3, bend: [0, 0, -8, -28, -42], dy: [0, 0, 0, 2, 6] });
   F.front(un(716, 318), un(630, 352), un(540, 318), 'open'); F.eyes();
@@ -15,4 +16,4 @@ module.exports = () => {
   R.shadow(178, 602, 160); R.draw(); R.eye(); R.veins('n');
   X.rimeRun19(C, [[418, 428], [448, 428], [478, 436], [512, 446]], [7, 11, 16, 20]); PV.halo(C, [420, 420], 80, 0.7, '#e8f8ff'); R.top('n', ['hand']);
   return C.svg();
-};
+});

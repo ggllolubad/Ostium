@@ -2,7 +2,8 @@
 // Steady Nerves (EF, 2026-12-23). A barred inn room by night; an axe is through the door and the whole house shakes: dust falls from the beams, a jug goes over. On the table he sets the last glass on a tower of glasses, a drop of the course in each; not one of them stirs -> the billman beside the table lets his breath go.
 // Anchor: the tower and the hand on its top glass. Layers: room, door -> billman -> table -> tower -> him -> last glass -> hand -> breath.
 const N = require('../parts_el24'), X = require('../parts_el17'), BM = require('../parts_bm'), { E9, K, A, PV, M, W, hy, G, lerp, ln, him7 } = X;
-module.exports = (course = 'fire') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: the old frost stamp out, pointed crystals out of one bank of rime
+module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_steady_nerves', { land: [462, 230], course }), cl = M.CC[course][3], lathe = A.lathe; A.lathe = () => {}; let c; try { c = X.barredInn(C); } finally { A.lathe = lathe; } for (let i = C.body.length - 1; i >= 0; i--) if (/stroke="#3a3430" stroke-width="6"/.test(C.body[i])) C.body.splice(i, 1);   // no barrel behind the soldier: his light bleached it to a ghost
   const lit = '#ffcf94';
   // the axe through the boards, its edge out, still stuck
@@ -20,5 +21,5 @@ module.exports = (course = 'fire') => {
   // his breath, let go
   { const mo = [872, 172]; for (const [k, dy, op] of [[1, 0, 0.3], [0.72, 1, 0.34]]) C.raw(`<path d="${X.smooth([[0, 0], [-16, -5], [-30, -11], [-44, -9], [-56, -17], [-74, -13], [-86, -3], [-98, 3], [-92, 15], [-78, 16], [-68, 24], [-52, 20], [-40, 22], [-28, 13], [-14, 9]].map(([x, y]) => [mo[0] + x * k, mo[1] + 4 + y * k + dy]), true, 0.9)}" fill="#fbf3e2" opacity="${op}"/>`); ln(C, [[mo[0] - 44, mo[1] + 12], [mo[0] - 56, mo[1] + 6], [mo[0] - 66, mo[1] + 10], [mo[0] - 60, mo[1] + 17]], 2, '#fffaf0', 0.6); ln(C, [[mo[0] - 70, mo[1] - 2], [mo[0] - 80, mo[1] + 1], [mo[0] - 78, mo[1] + 9]], 2, '#fffaf0', 0.5); }
   return C.svg();
-};
+});
 module.exports.courses = true;

@@ -3,7 +3,8 @@
 // it cracks through from his palm and two pieces part from it, rimed along the breaks; the foe reels back, one arm up on each side of it.
 // Anchor: his palm on the foe's breast; every crack runs out from there. Layers: yard -> foe -> plate -> him, hand, cuff -> splinters, sparks.
 const Z = require('../parts_el15'), { E9, PV, M, E, E4, E6, hy, G, foe7, him7 } = Z;
-module.exports = (course = 'frost') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: the old frost stamp out, pointed crystals out of one bank of rime
+module.exports = (course = 'frost') => N30.frost30(() => {
   const C = hy.card('el_strip_the_plate', { land: [640, 380], course }), r = PV.rng11(4); E4.foundryYard(C, {}); PV.halo(C, [720, 320], 330, 0.4, '#ffc890');
   const p = [752, 598], k = 1.1; Z.contact(C, p, 1.05);
   const F = foe7(C, null, [], { p, k, bend: [0, -4, 0, 24, 46], dy: [0, 0, 2, 10, 16], face: -1, head: -16, L: [520, 330], lit: '#ffc48a', eyes: 'wide', seed: 5, glow: 0.26 }); F.axe([54, -266], [138, -206], [168, -284], -60, 84, 48, -1, 60);
@@ -15,4 +16,4 @@ module.exports = (course = 'frost') => {
   for (let i = 0; i < 26; i++) { const a = r() * 6.28, l = 90 + r() * 130, q = [h[0] + Math.cos(a) * l, h[1] + Math.sin(a) * l * 0.85]; if (!av.some(e => Math.hypot(q[0] - e[0], q[1] - e[1]) < 50) && q[0] > h[0] - 60) { if (i % 2) PV.fleck(C, q, 2 + r() * 3, [Math.cos(a), Math.sin(a)]); else M.splinter(C, q, a * 57.3, 12 + r() * 20, 5 + r() * 4, { seed: i }); } }
   PV.snowFall(C, 90, 6); F.eyes();
   return C.svg();
-};
+});

@@ -2,15 +2,22 @@
 // Clinker (redraw 2026-12-22; foe redrawn by EG 2026-12-23). The slag tip behind an ironworks at night, close. From the left he holds out a lump of furnace slag as big as a head, in long tongs, right up to the foe's face -> a rough broken piece, shut between the jaws, the course alight in its cracks and coming out of them -> the foe rears back, one hand up before the light, its axe behind it.
 // Drawn with him at the right and turned over at the end. Anchor: the lump. Layers: tip -> foe -> lump -> what comes out of it -> tongs -> him, fists.
 const N = require('../parts_el24'), X = require('../parts_el22'), { K, PV, A, M, E4, E6, V3, hy, f, foe10 } = X;
-module.exports = (course = 'fire') => {
+const l_ = q => Math.round(Math.abs(q[0][0] * 10));
+const N30 = require('../parts_el30'); // VF, 23 Dec: the old frost stamp out, pointed crystals out of one bank of rime
+module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_clinker', { land: [560, 290], course }), [c0, c1, c2, cl] = M.CC[course], J = [566, 262], R0 = 106; X.heap22(C, {});
   PV.halo(C, J, 420, course === 'void' ? 0.35 : 0.5, cl);
   const F = foe10(C, null, [], { p: [236, 838], k: 1.52, hd: 0.62, L: J, lit: cl, eyes: 'wide', face: 1, head: -8, seed: 5, glow: 0.34, bend: [4, 0, -4, -14, -22], dy: [0, 0, 0, 4, 8], back: { arm: [[-52, -232], [-124, -262], [-118, -372]], axe: [-100, 84, 58, 1, 54] } });
   F.front([14, -228], [84, -186], [128, -262], 'open', true); F.eyes();
   const p = [742, 330], h0 = [1030, 506], h1 = [966, 590];
   const wet = course === 'water' || course === 'toxin'; if (wet) X.strike10(C, course, [J[0] + 10, 586], 112, { seed: 5 });
-  const T = X.slag22(C, J, R0, course); const W0 = (x, y) => [J[0] + x * R0, J[1] + y * R0]; if (course === 'void') X.swap21(C, s => s.includes('stroke="#b06cf4"') ? null : s, () => X.voidSlag19(C, T, J, R0));   // EV1: no loose rods on the stone
-  else if (course === 'frost') { for (const [i, a, l, w] of [[2, -98, 0.62, 0.3], [8, -58, 0.7, 0.28], [7, -128, 0.6, 0.26], [0, -150, 0.5, 0.22], [2, -66, 0.4, 0.24], [3, -20, 0.44, 0.2], [8, -92, 0.42, 0.24]]) M.chunk(C, T.pits[i].p, a, R0 * l * 1.35, R0 * w * 1.3, { seed: i * 3 + 5 }); M.rime(C, W0(0.1, -0.66), R0 * 0.9, R0 * 0.26, { seed: 4, fr: 0 }); M.rime(C, W0(0.5, 0.14), R0 * 0.4, R0 * 0.15, { seed: 9, fr: 0 }); M.rime(C, W0(-0.5, 0.02), R0 * 0.34, R0 * 0.14, { seed: 7, fr: 0 });
+  const T = X.slag22(C, J, R0, course); const W0 = (x, y) => [J[0] + x * R0, J[1] + y * R0]; if (course === 'void') { const w = q => q.map(e => W0(...e));   // VF, 23 Dec: black smoke with a violet edge wells out of the cracks, rises off the top and sinks round the stone; no loose triangles (bats)
+    PV.halo(C, J, 190, 0.5, '#8a4ce0'); const S = (q, W, k, w0 = 0.3) => N30.nightDrift28(C, w(q), W, { seed: k, w0, stars: 14, lights: 0 });
+    S([[0.3, 0.7], [0.16, 0.96], [0.36, 1.3], [0.04, 1.62], [-0.36, 1.8]], 34, 5, 0.42); S([[-0.62, 0.02], [-1.0, 0.1], [-1.3, -0.12], [-1.62, -0.06]], 15, 9); S([[0.02, -0.66], [-0.06, -1.0], [-0.42, -1.3], [-0.5, -1.66], [-1.1, -1.94]], 46, 3, 0.34); S([[0.18, -0.4], [0.22, -0.7], [0.1, -0.95]], 13, 14); }
+  else if (course === 'frost') { const w = q => W0(...q);   // VF, 23 Dec: one coat of rime that lies on the stone's own upper edge, crystals grown out of that edge and out of the cracks
+    for (const [x, y, a, l, b, k] of [[-0.5, -0.66, -128, 40, 13, 1], [-0.36, -0.8, -114, 84, 21, 2], [-0.2, -0.9, -96, 122, 26, 3], [-0.08, -0.88, -76, 58, 16, 4], [0.02, -0.86, -58, 36, 12, 5], [0.62, -0.78, -62, 62, 17, 6], [0.76, -0.62, -40, 34, 12, 7]]) N30.crys30(C, w([x, y]), a, l, b, { seed: k });
+    N30.coat30(C, [[-1.1, -0.16], [-0.88, -0.56], [-0.5, -0.66], [-0.24, -0.94], [0.3, -0.79], [0.56, -0.86], [0.87, -0.43], [0.93, -0.06]].map(w), [2, 8, 11, 17, 13, 15, 10, 2], { seed: 5, in: J, runs: [[0.2, 0.3], [0.4, 0.46], [0.62, 0.26], [0.78, 0.38]] });
+    for (const [q, b, cr] of [[[[-0.42, -0.3], [-0.12, -0.36], [0.2, -0.42]], 5, [[0.3, -104, 30], [0.5, -78, 46], [0.72, -60, 26]]], [[[0.2, -0.42], [0.42, -0.28], [0.62, -0.14], [0.94, -0.06]], 5.5, [[0.5, -70, 34], [0.66, -44, 50], [0.84, -30, 28]]], [[[-0.62, 0.22], [-0.4, 0.22], [-0.18, 0.2]], 5, [[0.25, -120, 24], [0.48, -96, 38], [0.7, -72, 22]]], [[[0.62, -0.14], [0.5, 0.1], [0.38, 0.34]], 4.5, [[0.6, -26, 36], [0.8, 4, 22]]]]) { const P = q.map(w), v = t => { const x = t * (P.length - 1), i = Math.min(P.length - 2, Math.floor(x)); return [P[i][0] + (P[i + 1][0] - P[i][0]) * (x - i), P[i][1] + (P[i + 1][1] - P[i][1]) * (x - i)]; }; for (const [t, a, l] of cr) N30.crys30(C, v(t), a, l, l * 0.24 + 3, { seed: l }); N30.ring30(C, P, b, { seed: 3 + l_(q), gaps: [], groups: 0 }); }
     N.fringe24(C, [[-0.86, 0.56], [-0.7, 0.7], [-0.4, 0.94], [0.06, 0.8], [0.42, 0.92], [0.76, 0.66], [1.1, 0.54]].map(q => W0(...q)), [[0.07, 44, 7], [0.2, 66, 9], [0.33, 112, 12], [0.44, 50, 8], [0.55, 84, 10], [0.67, 128, 12], [0.77, 46, 8], [0.9, 70, 8]], { seed: 5, t: 13, up: 0.9, lw: 2.6 }); }
   else if (course === 'lightning') { for (const [q, w, s, k] of [[[[-0.02, -0.7], [0.1, -1.1], [-0.16, -1.5], [0.06, -2.0]], 7, 3, 1], [[[0.3, -0.6], [0.62, -1.0], [0.7, -1.4]], 4, 8, -1], [[[-0.9, 0.0], [-1.3, 0.12], [-1.66, -0.06], [-2.1, 0.1]], 6, 5, 1], [[[-0.7, -0.5], [-1.0, -0.9], [-1.36, -1.06]], 4, 12, -1], [[[-0.2, 0.7], [-0.34, 1.1], [-0.2, 1.5]], 5, 17, 1], [[[0.36, 0.7], [0.4, 0.98], [0.56, 1.22]], 3.4, 23, -1], [[[-0.86, 0.5], [-1.14, 0.74], [-1.2, 1.0]], 3.4, 29, 1]]) { PV.halo(C, W0(...q[0]), 34, 0.8, '#e8e8ff'); N.bolt24(C, q.map(e => W0(...e)), w, { seed: s, w0: 0.8, step: 15, forks: w > 3.6 ? [[0.36, k, 0.24], [0.62, -k, 0.18]] : [] }); } }   // EV1: seven unlike sparks (three big ones made a man)
  else if (wet) { const g = (list, o) => N.run24(C, course, list.map(([q, w, e]) => [q.map(p => W0(...p)), w, e]), o), y1 = (590 - J[1]) / R0, wa = course === 'water';   // EV1: it wells out of the cracks as threads that swell and meet, no torn upper edge
@@ -20,5 +27,5 @@ module.exports = (course = 'fire') => {
   const R = M.mage(C, { torso: 12, head: 2 }, { at: [1112, 628], scale: 1.5, mirror: true, course, legs: null, bag: false, lit: { solid: 1, rim: cl } }, { n: { to: [902, 516], grip: 229, bend: 1, len: 1.2 }, f: { to: [806, 369], grip: 211, bend: 1, len: 1.24 } });
   R.draw({ near: false }); V3.biteTongs(C, T.grip, R0, p, h0, h1); R.top('f', ['hand']); R.top('n'); R.eye(); R.veins('n'); PV.flipCard(C);
   return C.svg();
-};
+});
 module.exports.courses = true;

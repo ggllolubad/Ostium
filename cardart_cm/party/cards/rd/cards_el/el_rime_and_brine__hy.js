@@ -4,7 +4,8 @@
 // Anchor: his mouth, the foe's near side. Layers: sky, pans, salt -> foe cut by the water -> running water (far side), ice (near side) -> frozen splash -> him -> breath.
 const Z = require('../parts_el21'), K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), W = require('../parts_bw'), X = require('../parts_el14'), { hy, f, smooth } = K;
 const N22 = require('../parts_el23');
-module.exports = (course = 'frost') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: the old frost stamp out, pointed crystals out of one bank of rime
+module.exports = (course = 'frost') => N30.frost30(() => {
   const C = hy.card('el_rime_and_brine', { land: [540, 380], course }), r = PV.rng11(7); let hp = 0; Z.swap21(C, v => /#33282e|#5a464a/.test(v) || (/#b8a4ac/.test(v) && hp++ === 1) ? null : v, () => E4.saltPans(C, {})); const wl = 508, id = 'rb' + C.id_();
   PV.halo(C, [440, 330], 300, 0.35, '#ffd8b0'); C.def(`<clipPath id="${id}"><path d="M-10,-10H1130V${wl}H-10Z"/></clipPath>`); C.raw(`<ellipse cx="430" cy="${wl + 6}" rx="210" ry="26" fill="#1c1a28" opacity="0.6" filter="url(#soft)"/><g clip-path="url(#${id})">`);
   C.raw('</g>'); 
@@ -29,4 +30,4 @@ module.exports = (course = 'frost') => {
   N22.frostBreath22(C, [[676, 250], [632, 268], [590, 300]], 12, 30, { seed: 9, op: 0.8 });
   F.eyes();
   return C.svg();
-};
+});

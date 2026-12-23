@@ -3,7 +3,8 @@
 // course at them -> it beats on the mesh and breaks there, up and aside; behind the guard nothing. Layers: kitchen -> foe -> duelist -> him -> guard's far folds -> the blaze -> hands on the rail -> near fold.
 const X = require('../parts_el11'), { E9, K, A, PV, M, E5, E6, V3, hy, G, foe7, him7, solid } = X, U = require('../parts_du2');
 const N25 = require('../parts_el25'); // EV2, 23 Dec: the courses' effects in single versions
-module.exports = (course = 'fire') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: the old frost stamp out, pointed crystals out of one bank of rime
+module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_reaction_shield', { land: [560, 340], course }), cl = M.CC[course][3], c = X.innKitchen(C, course), z = 2.72, s = c.s(z), pl = [[2.12, 3.5], [1.76, 3.3], [2.06, 2.16], [2.42, 2.34]], GD = X.fireGuard(C, c, course, pl, 1.12);
   const pf = c.P(-0.02, 0, z), pm = c.P(2.86, 0, z), pd = c.P(3.86, 0, z), kd = s * 1.8 / 633; for (const p of [pf, pm, pd]) X.contact(C, p, 0.8);
   const SV = X.hearthPan(C, course, [372, 292], 47, 46), mo = [376, 296], un = p => [(p[0] - pf[0]) / (s * 1.8 / 490), (p[1] - pf[1]) / (s * 1.8 / 490)], g1 = SV.rod(92), g2 = SV.rod(146);
@@ -14,9 +15,9 @@ module.exports = (course = 'fire') => {
   m.draw(); m.eye(); m.veins('n');
   GD.panels(0, 0, 0.2); GD.panels(1, 1, 0.34); m.top('f', ['hand']); m.top('n', ['hand']);
   const h = GD.at(1, 0.44, 0.7), w = { water: 44, toxin: 44, void: 48 }[course], a = [mo[0] + 4, mo[1]];
-  M.light(C, course, h, 230, 0.6); if (w) E9.flux(C, course, [a, [430, 318], [500, 336], [h[0] - 6, h[1]]], w, { seed: 6, w0: 0.4, end: 0.9, drops: 20 }); else if (course === 'frost') X.iceRush(C, a, [h[0] - 14, h[1]], 20, 48, 46, { z: 1.2, seed: 6 }); else M.cast(C, course, a, [h[0] - 6, h[1]], { w: 92, sag: -14, seed: 6 });
+  M.light(C, course, h, 230, 0.6); if (w) E9.flux(C, course, [a, [430, 318], [500, 336], [h[0] - 6, h[1]]], w, { seed: 6, w0: 0.4, end: 0.9, drops: 20 }); else if (course === 'frost') N30.rush30(C, a, [h[0] - 14, h[1]], 20, 48, 46, { z: 1.2, seed: 6 }); else M.cast(C, course, a, [h[0] - 6, h[1]], { w: 92, sag: -14, seed: 6 });
   if (course === 'void') N25.burst25(C, h, 70, { seed: 6, sq: 0.9 }); else E6.hit6(C, course, [h[0], h[1]], 62, { dir: [1, 0], seed: 5 }); SV.front(); GD.panels(2, 2, 0.12);
   F.eyes();
   return C.svg();
-};
+});
 module.exports.courses = true;

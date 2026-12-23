@@ -2,7 +2,8 @@
 // Heft (EF, 2026-12-23). A potter's yard in the morning. A full amphora by both its handles, he has swung it round with his whole body -> its foot goes into the foe's chest -> its striking end breaks open, thick jagged clay, and the course bursts out of the break and seeps from the cracks behind it.
 // EV1, 23 Dec: round ragged holes, uneven slime. Anchor: the foot of the jar on the breast. Layers: yard -> foe -> course on it -> his far side -> jar, broken off -> cracks -> both hands -> blow.
 const N = require('../parts_el24'), X = require('../parts_el17'), { E9, K, A, PV, M, hy, G, lerp, foe10, him7 } = X;
-module.exports = (course = 'fire') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: the old frost stamp out, pointed crystals out of one bank of rime
+module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_weight_of_the_vessel', { land: [700, 300], course }), cl = M.CC[course][3], c = X.potteryYard(C), z = 2.32, k = c.s(z) * 1.8 / 606;
   X.feet(C, c, -0.7, z); X.feet(C, c, 0.92, z);
   const F = foe10(C, c, [0.92, z], { L: [620, 300], lit: cl, glow: 0.4, bend: [-26, -10, 14, 50, 72], dy: [0, 2, 8, 20, 30], face: -1, head: -16, eyes: 'wide', seed: 5, back: { arm: [[88, -232], [158, -262], [170, -356]], axe: [-70, 92, 64, -1, 60] } });
@@ -17,5 +18,5 @@ module.exports = (course = 'fire') => {
   for (const [x, y, z, a, bd] of [[-30, -62, 17, 20, 1], [-66, 78, 20, -30, 0], [6, -96, 11, 60, 0], [-20, 104, 12, 10, 0], [-104, -84, 9, 40, 0]]) X.sherd12(C, [foot[0] + x, foot[1] + y], z, a, { seed: Math.round(z), band: !!bd });
   m.top('f', ['hand']); m.top('n'); m.eye(); m.veins('n'); F.eyes();
   return C.svg();
-};
+});
 module.exports.courses = true;

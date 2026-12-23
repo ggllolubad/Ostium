@@ -3,7 +3,8 @@
 // its head, already turned to the course, stands in the breast of the foe down the walk and the course breaks out there. Anchor: the bolt. Layers: walk -> foe -> course on it -> bolt -> hit -> him.
 const P = require('../parts_el10'), { K, A, PV, M, E, E4, E5, E6, hy, f, smooth, lerp } = P;
 const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
-module.exports = (course = 'fire') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: the old frost stamp out, pointed crystals out of one bank of rime
+module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_ink_bolt', { land: [780, 320], course }), cl = M.CC[course][3], c = P.cloister8(C, {});
   const F = P.foe10(C, c, [1.56, 2.5], { lit: '#ffe8c0', L: [1000, 260], glow: 0.3, bend: [0, 4, 16, 34, 42], dy: [0, 0, 4, 10, 16], face: -1, head: -14, eyes: 'wide', seed: 6, back: { arm: [[72, -234], [142, -258], [168, -346]], sword: [-70, 150, 13] }, far: { sh: [-4, -236], el: [-74, -176], wr: [-112, -96], hand: 'open' } });
   const h = F.at(18.6, 0.62); F.solid(() => T18(C, course, F, [h[0] + 14, h[1] + 4], 52, () => P.take10(C, course, F, [h[0] + 14, h[1] + 102], 46, { seed: 6 }), { bolt: false }));
@@ -13,5 +14,5 @@ module.exports = (course = 'fire') => {
     P.ink10(C, hd, [h[0] - 226, h[1] - 18], [h[0] + 12, h[1] + 2], 34, course, { seed: 5 }); if (course !== 'void') P.hit10(C, course, [h[0] + 14, h[1] + 4], course === 'frost' ? 44 : 30, { dir: [1, 0], seed: 8, avoid: F.keep(70) }); }); F.eyes();
   m.draw(); m.eye(); m.veins('n');
   return C.svg();
-};
+});
 module.exports.courses = true;

@@ -6,6 +6,7 @@ const N = require('../parts_el28'); // VC, 23 Dec: it rolls over the desk's edge
 // EV1, 23 Dec: the bend over the desk's edge, low sparks round the hems, an ice crust on the edge
 const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 const N23 = require('../parts_el23'); // EP, 23 Dec: one level floor, the flood one flat sheet on it (the platform's two steps showed as folds)
+const N27 = require('../parts_el27'); // VB, 23 Dec: ice hangs free from the desk's edge
 module.exports = (course = 'fire') => {
   const C = hy.card('el_bottomless_inkwell', { land: [420, 380], course }), cl = M.CC[course][3], c = N23.levelSchool23(C, () => villageSchool(C)), P = c.P, D = c.D;
   // on the desk: the candle, two books, a sheet of copying
@@ -15,7 +16,7 @@ module.exports = (course = 'fire') => {
   // where it lies: on the desk, on the platform, on the step, on the floor; and what comes down between
   const pools = { desk: [[mo[0] - 12, mo[1] - 11], [mo[0] + 30, mo[1] - 2], [410, 296], [462, 288], [503, 289], [486, 310], [462, 335], [437, 361], [404, 358], [376, 340], [mo[0] + 8, mo[1] + 26], [mo[0] - 12, mo[1] + 13]],
     floor: [[452, 632], [486, 572], [512, 528], [556, 506], [604, 512], [640, 490], [664, 462], [720, 446], [768, 440], [800, 412], [846, 398], [838, 368], [872, 344], [936, 338], [1000, 346], [1060, 334], [1150, 340], [1150, 572], [1092, 582], [1030, 572], [960, 592], [884, 588], [826, 602], [752, 594], [700, 608], [650, 640], [540, 650]] };
-  const roped = course !== 'frost'; if (!roped) pools.curtain = [[437, 357], [468, 326], [498, 289], [512, 295], [519, 318], [516, 400], [515, 530], [500, 566], [478, 606], [452, 650], [440, 640], [434, 520], [430, 376]]; const falls = [];
+  const roped = course !== 'frost'; if (!roped) pools.floor = [[470, 640], [462, 612], [478, 592], [472, 574], [500, 560], [520, 566], [548, 536], [562, 512], ...pools.floor.slice(4, -1), [560, 652]]; const falls = [];
   const lips = [[[438, 361], [502, 292], [270, 236]]];
   const feet = [[0.5, 3.6], [-0.36, 2.86], [1.0, 2.68]].map(([x, z]) => ({ x, z, p: P(x, 0, z), k: c.s(z) * 1.8 / 490 }));
   M.light(C, course, P(-1.2, 0.6, 2.3), 280, 0.4); M.light(C, course, P(0.4, 0.1, 3), 300, 0.3);
@@ -32,7 +33,9 @@ module.exports = (course = 'fire') => {
     N.blaze24(C, [[424, 610], [462, 590], [500, 566], [548, 552], [600, 560], [640, 578]], [[0.06, 34, -0.3, 0.12], [0.2, 112, -0.1, 0.17], [0.36, 64, 0.2, 0.13], [0.48, 88, 0.12, 0.14], [0.66, 38, 0.3, 0.11], [0.8, 52, 0.2, 0.11], [0.95, 18, 0.5, 0.08]], { seed: 7, sparks: 16 });
     for (const [x, y, z, sd, m] of [[846, 556, 28, 21, 0], [724, 584, 66, 14, 2], [1010, 556, 48, 17, 1], [884, 590, 34, 10, 0]]) N.tuft28(C, [x, y], z, { seed: sd, more: m, w: 1.3, melt: 0.4, sparks: z > 50 ? 6 : 2 }); }
   if (course === 'frost') { const cl = [[420, 352, 15], [494, 296, 13], [548, 580, 20], [578, 516, 13], [640, 600, 22], [690, 462, 13], [720, 606, 24], [850, 594, 26], [960, 584, 22], [800, 424, 14], [930, 500, 18], [650, 530, 14], [780, 520, 16]]; cl.sort((a, b) => a[1] - b[1]).forEach(([x, y, z], i) => N.frostFoot28(C, [x, y], z * [1.5, 2.3, 1.1, 1.9][i % 4], { seed: i + 4, n: [5, 8, 4, 6][i % 4], h: [0.8, 0.95, 1.1, 0.6][i % 4], flat: 0.22 }));
-    N.fringe24(C, [[432, 366], [452, 348], [470, 330], [488, 310], [505, 289]], [[0.06, 74, 8], [0.24, 132, 10], [0.38, 48, 6], [0.55, 104, 9], [0.7, 40, 5.5], [0.86, 122, 9], [0.97, 56, 6]], { seed: 5, t: 9, up: 0.9 }); }
+    // no sheet of it: the wood of the desk is seen between icicles that hang free from the crust on its edge, two of them long; under them only a low crust on the boards, snow sifting down between
+    N27.shards27(C, [[462, 336], [476, 420], [474, 500], [486, 580]], 8, 16, { seed: 6, dense: 0.7, big: 0.8, snow: 2.2, fade: 0.1 }); N27.fringe24(C, [[430, 366], [452, 348], [470, 330], [488, 310], [507, 288]], [[0.05, 62, 7], [0.17, 168, 10], [0.29, 38, 5], [0.42, 96, 8], [0.57, 232, 12], [0.69, 54, 6], [0.8, 130, 9], [0.93, 44, 6]], { seed: 5, t: 9, up: 0.9 });
+    N27.rimeHit27(C, [506, 588], 46, { seed: 6, a: -8, up: 0.26, tall: 0.42, light: 0.3, n: 8 }); }
   if (course === 'toxin') for (const [x, y, z] of [[395, 330, 6], [560, 556, 7], [548, 572, 4], [640, 530, 6], [730, 580, 10], [748, 566, 6], [860, 560, 9], [980, 566, 8], [990, 552, 5], [880, 440, 6]]) C.raw(`<circle cx="${x}" cy="${y}" r="${z}" fill="#b4e058" stroke="#2c4a10" stroke-width="1.8" opacity="0.95"/><path d="M${G(x - z * 0.5)},${G(y - z * 0.1)}A${G(z * 0.55)},${G(z * 0.55)} 0 0 1 ${G(x + z * 0.1)},${G(y - z * 0.5)}" stroke="#fbffd8" stroke-width="1.8" fill="none"/>`);
   if (course === 'water') { A.foamEdge(C, [[664, 628], [704, 608], [752, 596], [826, 603], [884, 589], [960, 593], [1030, 574], [1092, 583], [1140, 574]], [3, 5, 6, 5, 6, 4], { seed: 4, n: 110, spread: 12 }); for (const [x, y] of [[504, 540], [488, 572], [470, 602]]) A.foamEdge(C, [[x - 14, y + 2], [x, y + 8], [x + 16, y + 1]], [4, 7, 4], { seed: x, n: 26, spread: 10 }); }
 

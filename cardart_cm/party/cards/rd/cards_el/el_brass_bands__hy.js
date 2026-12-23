@@ -3,7 +3,8 @@
 // sighting bar and swings it round -> the course wakes in the metal: along the engraved limb and round the ring of the star plate.
 // Layers: sky, dome, parapet -> frame -> disc, star plate -> the course -> bar -> him -> fists.
 const X = require('../parts_el13'), { K, A, PV, M, E4, E5, hy, him7 } = X;
-module.exports = (course = 'fire') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: the old frost stamp out, pointed crystals out of one bank of rime
+module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_brass_bands', { land: [400, 330], course }), cl = M.CC[course][3], c = [352, 336], R = 196; E5.starRoof(C);
   // the frame: two posts on sills, a beam across, a brace at each corner
   const T = { col: '#7a5a3c', dark: '#1c110a', lite: '#cca478' }; for (const x of [86, 620]) { X.plank(C, [x - 62, 590], [x + 62, 590], 26, { ...T, seed: 6 }); X.plank(C, [x, 584], [x, 44], 32, { ...T, seed: x }); } X.plank(C, [98, 118], [170, 46], 18, { ...T, seed: 3 }); X.plank(C, [608, 118], [536, 46], 18, { ...T, seed: 5 }); X.plank(C, [40, 30], [668, 30], 34, { ...T, seed: 8 });
@@ -14,5 +15,5 @@ module.exports = (course = 'fire') => {
   const m = him7(C, null, [], { torso: 32, head: -10 }, { p: [792, 596], k: 0.98, mirror: true, course, hipY: 280, dx: 6, legs: { n: 92, f: -92, fy: 4 }, lit: { rim: cl } }, () => ({ n: { to: [g1[0] + 4, g1[1]], grip: 107, bend: 1, len: 1.2 }, f: { to: [g2[0] + 4, g2[1]], grip: 107, bend: 1, len: 1.36 } }));
   X.shadow(C, 818, 598, 170, 13); const dr = () => m.draw({ far: false, near: false }); m.farArm(); S.rule(17, 112); dr(); X.glowOn(C, () => m.draw({ near: false, far: false }), c, 560, cl, [18, -6], 0.9); m.top('f', ['hand']); m.eye(); m.top('n'); m.veins('n'); m.veins('f');
   return C.svg();
-};
+});
 module.exports.courses = true;

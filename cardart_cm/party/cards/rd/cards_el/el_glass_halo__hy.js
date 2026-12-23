@@ -4,7 +4,8 @@
 // Anchor: the mirror's handle in his fist; the foes are drawn inside the glass's own ellipse. Layers: chamber -> bulwark + light -> him + light -> mirror -> his fist on the handle.
 const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), W = require('../parts_bw'), X = require('../parts_el14'), { hy, f, smooth } = K;
 const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
-module.exports = (course = 'fire') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: the old frost stamp out, pointed crystals out of one bank of rime
+module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_glass_halo', { land: [300, 260], course }), cs = [M.NEXT[course], course, M.NEXT[M.NEXT[course]]], col = c => c === 'void' ? '#9a62ec' : M.CC[c][0], cols = cs.map(col); E4.dressingChamber(C, {});
   const Mr = E4.handMirror(C, [266, 236], -17, 154, 190, 134), g = Mr.grip(0.52), from = [430, 300];
   for (const [t, q, w, i] of [[-0.3, [900, 330], 60, 0], [0.0, [900, 440], 56, 1], [-0.1, [650, 420], 60, 2], [0.3, [650, 520], 56, 1]]) E4.beam(C, Mr.P(150 * Math.cos(t), 188 * Math.sin(t)), q, 8, w, cs[i], { op: 0.22 });
@@ -17,5 +18,5 @@ module.exports = (course = 'fire') => {
   Mr.frame();
   R.top('n', ['fore', 'hand', 'sleeve']); R.veins('n');
   return C.svg();
-};
+});
 module.exports.courses = true;

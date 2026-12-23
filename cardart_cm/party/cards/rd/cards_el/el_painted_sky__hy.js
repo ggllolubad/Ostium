@@ -4,7 +4,8 @@
 // EV1, 23 Dec: whole arms before the fire, ropes of slime, thin bolts.
 // out of the painting -> on the foes on the floor far down. Anchor: the brush's tip on the ceiling; the place where the storm lets go. Layers: hall -> storm -> fall, foes -> scaffold -> him.
 const N = require('../parts_el28'), P20 = require('../parts_el20'), P = require('../parts_el16'), { K, A, PV, M, E, E4, E5, E6, hy, f, smooth, lerp } = P;
-module.exports = (course = 'fire') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: no blunt ice blocks
+module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_painted_sky', { land: [330, 300], course }), cl = M.CC[course][3], c = P.paintedVault(C, {});
   c.storm(course);
   const g = c.P(-1.5, 0, 7.25), t = c.V(0.4, 5.9);
@@ -31,5 +32,5 @@ module.exports = (course = 'fire') => {
   const w = m.wr_n, q = d => [w[0] + u[0] * d, w[1] + u[1] * d], L = Math.hypot(tip[0] - w[0], tip[1] - w[1]); A.tube(C, [q(-52), q(L * 0.4), q(L - 50)], 5.5, 6, { col: '#a07444', dark: '#2c1a0a', lite: '#ecc890', w: 2.8 }); A.tube(C, [q(L - 62), q(L - 47)], 7.5, 8.5, { col: '#9aa0a4', dark: '#24282c', lite: '#f0f6f8', w: 2.6 }); C.raw(`<path d="${A.ribD([q(L - 50), q(L - 38), q(L - 20), q(L - 6), q(L + 5)], [8, 12, 11, 6, 0.6], 24, 0.05, 3)}" fill="${course === 'void' ? '#5a2e9c' : M.CC[course][0]}" stroke="${course === 'void' ? '#c8a8f0' : '#14100c'}" stroke-width="2.8"/>`); C.raw(`<path d="${A.ribD([q(L - 49), q(L - 42), q(L - 33), q(L - 26)], [7, 10, 9, 2], 14, 0.2, 5)}" fill="#5c4226"/>`); for (const o of [-4, 0, 4]) C.raw(`<path d="M${q(L - 44).map((v, i) => f(v + o * (i ? u[0] : -u[1]))).join(',')}L${q(L - 10).map((v, i) => f(v + o * 0.7 * (i ? u[0] : -u[1]))).join(',')}" stroke="${o ? '#14100c' : '#fff4e0'}" stroke-width="1.6" opacity="0.6"/>`); PV.halo(C, tip, 60, 0.8, cl); if (course !== 'void' && course !== 'water') M.lick(C, course, q(L - 14), 20);
   m.top('f', ['hand']); m.top('n'); m.eye(); m.veins('n'); c.front();
   return C.svg();
-};
+});
 module.exports.courses = true;

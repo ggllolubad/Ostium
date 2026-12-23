@@ -3,7 +3,8 @@
 // the lip in one broad fall -> on the foe that was climbing the mounting steps. Drawn with him at the left, turned over at the end. Layers: yard -> steps -> foe -> trough's inside -> him -> trough's face -> hands -> fall -> hits.
 const N = require('../parts_el28'); // VC, 23 Dec: thin over the lip, ropes of unlike width, one on hood and shoulder
 const X = require('../parts_el11'), { E9, A, PV, M, E5, E6, V3, hy, G, foe7, him7, solid } = X;
-module.exports = (course = 'fire') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: no blunt ice blocks
+module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_pour_out', { land: [650, 380], course }), cl = M.CC[course][3], c = X.stableYard(C, { v: [676, 135], F: 630 }), z = 3.73;
   X.mountSteps(C, c); const fp = c.P(-0.02, 0.25, z); X.contact(C, fp, 0.55);
   const T = X.stoneTrough(C, c, course, [c.xe - 0.04, c.yb], 27);
@@ -27,7 +28,7 @@ module.exports = (course = 'fire') => {
   m.shadow(m.p[0], m.p[1] + 2, 120); m.draw(); m.eye(); m.veins('n');
   F.arm([22, -278], [-50, -300], [-60, -392], 'open'); if (course !== 'void' && course !== 'fire') solid(C, F, () => N.land28(C, course, F, [h[0] - 2, h[1] + 8], 44, { seed: 7, g: -110, a: -10 })); else solid(C, F, () => E6.hit6(C, course, h, 46, { dir: [0.4, 1], seed: 4, avoid: F.keep(44) })); F.eyes();
   PV.flipCard(C); return C.svg();
-};
+});
 // ice: broken blocks and splinters going over together, close at the lip, opening as they fall
 const P7f = (C, l, m, h) => { X.iceRush(C, [l[0] - 26, l[1] - 2], m, 30, 46, 40, { z: 1.15, seed: 8, haze: 0.5 }); X.iceRush(C, [m[0] + 2, m[1] - 34], [h[0] - 6, h[1] + 20], 40, 54, 40, { z: 1.25, seed: 5, haze: 0.4 }); };
 module.exports.courses = true;

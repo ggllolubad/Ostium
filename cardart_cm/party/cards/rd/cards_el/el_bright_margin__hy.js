@@ -3,7 +3,8 @@
 // up the foe's sleeve. He has his finger on the edge of the page and looks up at it. The version's own course is the one that has climbed farthest.
 // Layers: church -> foe -> him -> desk, book -> living border -> foe's arm on the page -> courses on the arm -> his arm, hand.
 const E9 = require('../parts_el9'), { K, A, PV, M, E, E4, E5, E6, hy, f, smooth, G, foe7, him7, lerp, mix, clip, shadow, V3, rng, tendril, choirGallery, choirMargin } = require('../parts_el7');
-module.exports = (course = 'fire') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: the old frost stamp out, pointed crystals out of one bank of rime
+module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_bright_margin', { land: [700, 440], course }), cl = M.CC[course][3], i0 = M.COURSES.indexOf(course), CS = [0, 1, 3, 4].map(k => M.COURSES[(i0 + k) % 6]);
   choirGallery(C);
   const base = { lit: cl, L: [640, 460], glow: 0.36, eyes: 'wide' }, FP = [944, 712], fk = 1.36, U = p => [(p[0] - FP[0]) / fk, (p[1] - FP[1]) / fk];
@@ -16,7 +17,7 @@ module.exports = (course = 'fire') => {
   shadow(C, 566, 596, 330, 22, 0.7); const T = E6.grimoire(C, [566, 412], [566, 590], 268), lf = choirMargin(C, T, -1, { seed: 5, turned: true }), rt = choirMargin(C, T, 1, { seed: 9, turned: true });
   M.light(C, course, [700, 470], 200, 0.6);
   // the four sides of the foe's page: right side = the version's course, then foot, top, gutter
-  const S = rt.sides, own = [[1, 1], [3, 2], [0, 3], [2, 0]]; for (const [s, k] of own.filter(v => v[0] !== 2)) if (s && s !== 2 && (CS[k] === 'toxin' || CS[k] === 'water')) E4.living(C, S[s], 11, CS[k], { seed: 4 + s, k: 0.8 }); else E5.flow(C, CS[k], [{ q: S[s].filter((_, i) => i % 4 === 0), W: s === 0 ? [3, 5, 5, 3] : [5, 7, 7, 5] }], { up: -80, k: 0.55, lively: 0.9, seed: 4 + s });
+  const S = rt.sides, own = [[1, 1], [3, 2], [0, 3], [2, 0]]; for (const [s, k] of own.filter(v => v[0] !== 2)) if (s && s !== 2 && (CS[k] === 'toxin' || CS[k] === 'water')) E4.living(C, S[s], 11, CS[k], { seed: 4 + s, k: 0.8 }); else if (CS[k] === 'frost') N30.ring30(C, S[s].filter((_, i) => i % 3 === 0), s === 0 ? 5 : 6, { seed: 4 + s, c: [(S[0][0][0] + S[1][0][0]) / 2, (S[0][0][1] + S[3][0][1]) / 2], gaps: [[0.37, 0.4], [0.79, 0.81]], groups: 7, size: 0.95 }); else E5.flow(C, CS[k], [{ q: S[s].filter((_, i) => i % 4 === 0), W: s === 0 ? [3, 5, 5, 3] : [5, 7, 7, 5] }], { up: -80, k: 0.55, lively: 0.9, seed: 4 + s });
   // its arm down on the page, and the one thick vine off the right margin that winds up it: the turns behind the arm first
   const sh = [886, 330], el = [858, 452], wr = [742, 484], AX = PV.curve([[800, 470], [834, 460], [858, 440], [872, 392], [884, 344], [896, 306]], 60), hz = t => (t < 0.35 ? 27 : 33) * (1 - Math.max(0, t - 0.82) * 1.4), hx = t => { const i = Math.min(59, Math.floor(t * 60)), a = AX[i], b = AX[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, o = Math.cos(t * 15.4 + 0.2) * (hz(t) + 7); return [a[0] - (b[1] - a[1]) / l * o, a[1] + (b[0] - a[0]) / l * o]; }, turn = (t0, t1) => Array.from({ length: 9 }, (_, i) => hx(t0 + (t1 - t0) * i / 8)), T0 = Math.PI / 15.4, o0 = -0.2 / 15.4;
   PV.halo(C, [850, 420], 120, 0.4, cl); F.arm(U(sh), U(el), U(wr), 'open');
@@ -30,5 +31,5 @@ module.exports = (course = 'fire') => {
   // his finger on the edge of the page
   const H = E4.handPoint(C, wr1, pg, hk, { course }), Sl = E6.sleeve6(C, m.el_n, wr1, pg, 30 * hk, { col: '#6c6455', lite: '#b8ac94' }); m.top('n', ['sleeve']); Sl.back(); H.draw(); Sl.front(); m.top('n', ['sleeve']);
   return C.svg();
-};
+}, { keep: ['lick', 'chunk'] });
 module.exports.courses = true;

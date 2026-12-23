@@ -3,7 +3,8 @@
 // and out of every hole ice shoots. The foe is thrown back, its arms wide, its axe still in its fist.
 // Anchor: the holes on the cloak; each cluster of ice is rooted in its own hole. Layers: cave, ledge -> him -> foe, solid -> holes -> ice -> the broken phial.
 const X = require('../parts_el23'), { K, A, PV, M, E4, E9, hy, f, foe10, him7 } = X;
-module.exports = (course = 'frost') => {
+const N30 = require('../parts_el30'); // VF, 23 Dec: the old frost stamp out, pointed crystals out of one bank of rime
+module.exports = (course = 'frost') => N30.frost30(() => {
   const C = hy.card('el_cold_for_the_void', { land: [660, 330], course }); X.cave13(C, {});
   const ft = [186, 297], sc = 0.47, R = him7(C, null, [], { torso: 20, head: -4 }, { p: ft, k: sc, course, hipY: 272, legs: { n: -84, f: 70 }, lit: { rim: '#c8ecfa' } }, (at, s) => ({ n: { to: [at[0] + 290 * s, at[1] - 190 * s], open: true, spread: 0.9, curl: 0.05, wrist: -14, bend: 1, len: 1.24, hand: 33 }, f: { to: [at[0] - 60 * s, at[1] - 40 * s], bend: 1 } })); R.shadow(ft[0], ft[1], 130); R.draw(); R.eye(); R.veins('n');
   PV.halo(C, [690, 330], 330, 0.5, '#d8f4ff');
@@ -15,4 +16,4 @@ module.exports = (course = 'frost') => {
   F.solid(() => X.hit10(C, 'frost', [h[0] + 22, h[1] + 62], 50, { dir: [0.7, 0.6], seed: 6, avoid: F.keep(48) })); E9.splash(C, [h[0] + 34, h[1] + 34], 50, 150, 5); PV.halo(C, [h[0] - 40, h[1] - 40], 84, 0.5, '#e8fbff'); X.phial23(C, [h[0] - 14, h[1] - 4], 60, -143, { seed: 6, skip: (x, y) => y < h[1] - 40 || (x < h[0] + 14 && y > h[1] + 40) }); F.eyes();
   PV.arcStreak(C, PV.curve([[R.wr_n[0] + 20, R.wr_n[1]], [400, 92], [500, 130], [h[0] - 126, h[1] - 88]], 60).slice(6, 60), 1.5, 8, { col: '#e8faff', op: 0.6 });
   return C.svg();
-};
+});
