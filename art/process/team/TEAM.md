@@ -13,6 +13,13 @@
   speculum_breaker/bearer, stopped_pilgrim, cinder_hound, thunder_whale): finish them if they are in your area, wire them in, do not start over unless they are poor.
 - "The card chat" works in the same branch on card art and reads hero drawings: never touch heroes, `dirAC*.js`, cards, or shared kits.
 - The bar is Cole's: A- means only touch-up remarks may be left. He would rather wait than see a B. But do not polish past it either: two to four passes.
+- **The game's own poses, one sheet a foe:** `/home/claude/team/strip <outdir> <key>...` (tests/foe_strip.gd in the test copy; copies your figure's files over and imports them; a minute or two).
+  Rest, death x2, guard, heavy, hex, hit, hit_heavy, protect, rouse, step, strike, sweep. Do it once per finished group: hands that let go, a kettle that swings upside down with the arm (hanging things
+  must hang plumb: see `floor`, `grips`, `dyn`, plumb bones in data/motions and scripts/motion_player.gd, and how the Hexweaver's `plait` hangs), a weapon through the floor, a leg outside the skirt.
+- Lessons of the day: `kit_bathsB.js` has `foldArm` (limb2 tears on sharply folded elbows: two whole forms), `vap` (steam that the pen does not cut square), `sore`, `peel`, `furBand`.
+  `figures_dense.py --redrawn --px 1 <key>` runs here in 10 s to 2 min, so pose.py and strip can be used before the GitHub render.
+- The commonest reasons for B+ this morning (reviewer): the near sleeve is a shell or bag with no elbow in it; a fist drawn in front of a haft, not round it; necks are posts with an oval foot; a crowd repeats one head;
+  round white eyes; everything too clean. Look for these six before you call it A-.
 - Independent reviewer: agent `reviewer`. The director sends it your shipped work; its faults come back to you once. Fix what it names, nothing else.
 
 # Ostium art night, 2026-12-22/23: rules for every helper
