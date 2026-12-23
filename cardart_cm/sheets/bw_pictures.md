@@ -6,7 +6,7 @@ bw_mace_blow | the mace comes over the door's top edge onto a foe's iron cap and
 bw_brace | he settles behind the door, shoulder and boot set, two spears glance off its face | drowned stair, ankle-deep water | M | R
 bw_dig_in | the door's lower edge ploughs up flagstones as three foes push and he does not move | church aisle | M | L
 bw_hunker | low and square, boots sunk to the ankle in silt, a wave breaks round him | harbour slip | W | R
-bw_hold_the_line | alone he stands the door across a narrow stone bridge, a crowd of eyes at the far end | bridge in mist | W | L
+bw_hold_the_line | (name: Pillar) the gate of a narrow stone bridge had two great pillars; one lies fallen in drums, and he stands on its empty plinth with the door upright, as tall and as square as the pillar still standing; a crowd of eyes and blades at the far end | bridge in mist | W | L
 bw_interpose | he steps in from the side and a thrown spear stands in the door a hand from the elementalist's face, both upright | library gallery | M | R
 bw_over_the_rim | full overhead blow, seen from the foe's side below: door's top edge dark at the bottom, helm and mace above it | storm sky | F low | -
 bw_shield_rim | only hands and iron: the door's bound edge cracks into a raised axe arm mid-swing | dark, sparks | C | L
@@ -15,13 +15,13 @@ bw_unbroken | on his feet before an empty shattered throne, door before him with
 ## B. taunt and guard (10)
 bw_draw_their_eyes | he beats the door's ring handle with the mace; ring, dust and rooks fly; every foe in the yard has turned its head | belfry yard | W | R
 bw_punishing_wall | the door studded with long spikes fills a gate arch like a portcullis, a foe's lance broken on it | town gate | W | -
-bw_close_ranks | four allies' shoulders and the door make one wall; only faces, rims and weapons in a tight row, all different heights | stair landing | C | -
+bw_close_ranks | (name: Oak Settle) a massive high-backed oak settle (inn bench, carved ends) stands across the hall as a barricade, three bolts stuck in its tall back; the company upright behind it, only faces, shoulders and weapons above its top rail, all different heights | inn hall, hearth light | M | -
 bw_come_and_finish_it | blood from the helm's slit, mace arm wide, he beckons with the open hand at a giant shadow on the wall | throne steps | M | L
 bw_sanctuary | he fills a lit church doorway from inside out, arms on both jambs; small figures of the company in the light behind | snowed church door, night | W | -
 bw_vanguard | he wades forward through shallows past the oracle and duelist, door first, wake behind him | sea cave | M | L
 bw_spiteful_guard | a caltrop the size of a fist on wet cobbles, blood on one point, the door's edge and a foe's limping boot behind | alley | O low | -
 bw_windward_shield | door turned to a howling side wind; duelist upright in its lee, cloak still, snow streaming past both | mountain ledge | M | R
-bw_hold_through_the_night | dusk to dark in one sky from left to right; he and the door the same black shape with a rim of moon, snow up to the knee | hilltop | W | -
+bw_hold_through_the_night | (name: Nightwatch) dusk to dark in one sky from left to right; he and the door the same black shape with a rim of moon, snow up to the knee, one small horn watch-lantern alight on the door's hook | hilltop | W | -
 bw_the_anvil | the door laid level on his shoulder and knee like an anvil; a foe's hammer rebounds off it, haft splitting | forge yard | M | L
 ## C. pushes, pulls, big blows (10)
 bw_weight_of_the_door | he charges behind the door, full face into two foes, both lifted off their heels, planks bowed | long corridor | M | L
