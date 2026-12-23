@@ -5,4 +5,7 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 1.5 rat_king
+figures --px 1.5 clock_jack ephemeris_clerk stopped_pilgrim
+figures --px 1.5 gate_mastiff speculum_bearer
+figures --px 1.5 rodwarden gin_ox
+figures --px 2 patroness_monkey
