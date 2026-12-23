@@ -26,7 +26,7 @@ def source(k):
 def draw(k):
     m, q = source(k)
     for s in ("render_rig.js", "render_rig_lit.js")[:1 if k.startswith("traveller") else 2]:
-        subprocess.run(["node", "render_hd.js", s, "worlds/" + m, q], cwd=PARTY, check=True, env=dict(os.environ, HD=str(PX)))
+        subprocess.run(["node", "render_hd.js", s, "worlds/" + m, q], cwd=PARTY, check=True, env=dict(os.environ, HD=str(PX), RIG_SS=str(PX)))   # RIG_SS: render_rig.js sets its own page scale since 23:52, over render_hd's
 
 
 def trim(k):
@@ -58,6 +58,7 @@ def store(k):
     r["canvas"], r["pad"], r["ground"] = [round(v * PX) for v in r["canvas"]], [round(v * PX) for v in r.get("pad") or [0] * 4], r["ground"] * PX
     for b in r["bones"].values():
         b["pivot"] = [v * PX for v in b["pivot"]]
+    r.pop("ss", None)   # already counted in the numbers above
     json.dump(r, open(os.path.join(src, "rig.json"), "w"))
     L.ROOT = D.ROOT = tmp
     dense = min(1.0, base * 1.5) if base < 1 else 1.0  # the townsfolk are small on the screen: 1.5 of their grid is plenty

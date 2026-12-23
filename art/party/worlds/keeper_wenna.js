@@ -131,7 +131,7 @@ function draw(room) {
   f.bone('head');
   const h0 = frame(HC, hA, H);
   on(f, [h0([[-0.36, 0.2]])[0], h0([[-0.1, 0.5]])[0], h0([[0.16, 0.56]])[0], [394, 306], [372, 318], [340, 316], [326, 300], h0([[-0.46, 0.38]])[0]], wool(f, LIN, { maxShade: 12, inkHeavy: 3, texOp: 0.2 }), () => { folds(f, LIN, [[[h0([[-0.3, 0.26]])[0], [350, 292], [380, 312]], 9, { grow: 0 }], [[h0([[-0.4, 0.36]])[0], [338, 300], [362, 318]], 8, { grow: 0 }]]); });
-  const hf = face(f, HC, H, hA, Object.assign({}, SK, { bare: false, ear: false, iris: '#5c6a58', brow: '#6a5040', browGrey: '#a89680', browW: 0.9, browUp: 0.02, chin: [-0.006, 0.0], jaw: 0.1, jowl: 0.022, nose: 'short', noseRed: 0.24, lid: 0.03, sock: 0.62, bags: 1, mouth: 0.012, lips: 1.1, age: 2, blush: 0.55, look: [0.008, -0.002], hollow: 0.05 }));
+  const hf = face(f, HC, H, hA, Object.assign({}, SK, { bare: false, ear: false, iris: '#5c6a58', brow: '#6a5040', browGrey: '#a89680', browW: 0.9, browUp: 0.02, chin: [-0.006, 0.0], jaw: 0.04, jowl: 0.026, lash: true, nose: 'short', noseRed: 0.24, lid: 0.03, sock: 0.62, bags: 1, mouth: 0.012, lips: 1.9, lipOut: 0.006, age: 1.6, blush: 0.55, look: [0.008, -0.002], hollow: 0.05 }));
   hf.SF([[0.04, -0.02], [0.12, 0.0], [0.2, -0.01], [0.17, 0.05], [0.07, 0.045]], '#5a3a50', 0.42);   // she has not slept
   // ---- the wimple: a band across the brow, the cloth drawn back hard over the skull to a knot, its edge framing the cheek
   { const cap = [[0.285, -0.31], [0.24, -0.45], [0.08, -0.565], [-0.14, -0.6], [-0.36, -0.54], [-0.52, -0.38], [-0.575, -0.16], [-0.55, 0.08], [-0.47, 0.28], [-0.34, 0.46], [-0.16, 0.57], [0.06, 0.6], [0.24, 0.58], [0.27, 0.51], [0.12, 0.5], [-0.02, 0.41], [-0.12, 0.26], [-0.17, 0.08], [-0.16, -0.12], [-0.06, -0.25], [0.1, -0.3]];
