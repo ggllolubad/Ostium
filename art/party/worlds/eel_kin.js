@@ -14,6 +14,7 @@ const { E, INK, foeBase, chain, ragLimb } = K;
 const { add, sub, mul, lerp, rot, mix, lp, ell, frame, Fig } = E;
 const { PAL, fx, spline, clipDraw } = KI;
 const { split, side } = require('../dirAC');
+const D = require('./kit_flesh_dA');   // limb2: a limb with a shoulder, muscle and bone in one outline (2026-12-23: the joints read as pegs on sticks)
 const GY = 790;
 
 function eelKin() {
@@ -62,21 +63,21 @@ function eelKin() {
     for (let i = 0; i < 3; i++) { const a = F[i], b = F[i + 1]; f.flat([a[0], a[1], lerp(a[2], a[3], 0.2), add(lerp(lerp(a[1], a[2], 0.5), lerp(b[1], b[2], 0.5), 0.5), [1, 3]), lerp(b[2], b[3], 0.15), b[1], b[0]], mix(look.fill, '#0b0f18', 0.5), { op: 0.92 });
       f.line([lerp(a[2], a[3], 0.2), add(lerp(lerp(a[1], a[2], 0.5), lerp(b[1], b[2], 0.5), 0.5), [1, 3]), lerp(b[2], b[3], 0.15)], 1, mix(look.fill, '#fff', 0.25), { op: 0.55 }); }
     for (let i = 0; i < 4; i++) { const q = F[i], b = s * (foot ? 0.15 : 0.125);
-      f.part(chain(q, [b * 1.15, b * 1.12, b * 0.86, b * 0.55], { bp: [[1, 0, 0.3, 0.12], [2, 0, 0.2, 0.1]], steps: 5 }), Object.assign({}, look, { inkW: 1, inkHeavy: 1.6, cast: false, shade: 0.42, k: 0.9 }));
+      f.part(chain(q, [b * 1.15, b * 1.12, b * 0.86, b * 0.55], { bp: [[1, 0, 0.3, 0.12], [2, 0, 0.2, 0.1]], steps: 5 }), Object.assign({}, look, { inkW: 1, inkHeavy: 1.6, cast: false, shade: 0.34, maxShade: 3, hatch: false, k: 0.9 }));
       f.stroke([add(q[3], [-2, -2.4]), add(q[3], [s * 0.09, 0]), add(q[3], [s * 0.15, s * 0.07])], s * 0.085, '#d0cbb4'); f.line([add(q[3], [-1, -3]), add(q[3], [s * 0.09, -0.6]), add(q[3], [s * 0.15, s * 0.07])], 0.9, INK, { op: 0.8 });
       f.line([add(q[1], [-b * 0.3, -b * 0.35]), add(q[1], [b * 0.3, -b * 0.3])], 1.1, wet, { op: 0.55 }); }
     const top = w[1] - 4, back = foot
-      ? [[w[0] - s * 0.16, top], [w[0] - s * 0.2, w[1] + (GY - w[1]) * 0.25], [w[0] - s * 0.27, w[1] + (GY - w[1]) * 0.45], [w[0] - s * 0.17, w[1] + (GY - w[1]) * 0.62], [w[0] + s * 0.14, w[1] + (GY - w[1]) * 0.6]]   // the heel off the ground
-      : [[w[0] - s * 0.14, top], [w[0] - s * 0.13, w[1] + s * 0.2], [w[0] - s * 0.12, GY - s * 0.14], [w[0] - s * 0.01, GY - 1], [w[0] + s * 0.2, GY - s * 0.05]];  // the heel of the palm on it
-    f.part([...back, add(kn, [-s * 0.08, s * 0.24]), add(kn, [s * 0.09, s * 0.11]), add(kn, [s * 0.1, -s * 0.05]), add(kn, [-s * 0.08, -s * 0.12]), [w[0] + s * 0.3, w[1] + (GY - w[1]) * (foot ? 0.36 : 0.42)], [w[0] + s * 0.15, w[1] + s * 0.06], [w[0] + s * 0.15, top]], Object.assign({}, look, { cast: false, k: 0.85, inkW: 1.2, inkHeavy: 1.9, shade: 0.3 }));
-    f.part(ell([w[0] + s * 0.02, w[1] + s * 0.04], s * 0.1, s * 0.085, 0.3, 9), Object.assign({}, look, { fill: mix(look.fill, '#fff', 0.1), inkW: 0.7, inkHeavy: 1.2, cast: false, hatch: false })); // wrist or ankle bone
+      ? [[w[0] - s * 0.25, top - 5], [w[0] - s * 0.25, w[1] + (GY - w[1]) * 0.25], [w[0] - s * 0.27, w[1] + (GY - w[1]) * 0.45], [w[0] - s * 0.17, w[1] + (GY - w[1]) * 0.62], [w[0] + s * 0.14, w[1] + (GY - w[1]) * 0.6]]   // the heel off the ground
+      : [[w[0] - s * 0.22, top - 4], [w[0] - s * 0.19, w[1] + s * 0.2], [w[0] - s * 0.12, GY - s * 0.14], [w[0] - s * 0.01, GY - 1], [w[0] + s * 0.2, GY - s * 0.05]];  // the heel of the palm on it
+    f.part([...back, add(kn, [-s * 0.08, s * 0.24]), add(kn, [s * 0.09, s * 0.11]), add(kn, [s * 0.1, -s * 0.05]), add(kn, [-s * 0.08, -s * 0.12]), [w[0] + s * 0.3, w[1] + (GY - w[1]) * (foot ? 0.36 : 0.42)], [w[0] + s * 0.22, w[1] + s * 0.06], [w[0] + s * (foot ? 0.23 : 0.21), top - 5]], Object.assign({}, look, { cast: false, k: 0.85, inkW: 1.2, inkHeavy: 1.9, shade: 0.22, maxShade: 6, hatch: false }));
     for (let i = 0; i < 3; i++) f.line([add(w, [s * (0.0 + i * 0.05), s * 0.12]), lerp(w, F[i][0], 0.6), add(F[i][0], [-2, -1])], 0.9, INK, { op: 0.42 }); // tendons fanning to the knuckles
     f.stroke([add(w, [s * 0.12, 0]), add(kn, [-s * 0.05, -s * 0.14])], 1.8, wet, { op: 0.4 });
     if (!foot) { const th = [add(w, [s * 0.02, s * 0.3]), add(w, [s * 0.3, s * 0.66]), [w[0] + s * 0.52, GY + 4]]; f.part(chain(th, [s * 0.2, s * 0.15, s * 0.08], { steps: 5 }), Object.assign({}, look, { inkW: 1.1, inkHeavy: 1.7, cast: false, shade: 0.4 })); f.stroke([add(th[2], [-2, -2]), add(th[2], [s * 0.12, 2])], s * 0.08, '#d0cbb4'); }
   };
   // a limb drawn as one outline over its middle joint, shared between its two bones
   const cut = (J, a, b, r) => [side(J, n_(sub(a, J)), r), side(J, n_(sub(b, J)), r)];
-  const limb3 = (b1, b2, A, J, B2, ws, bumps, look, after) => { const c = cut(J, A, B2, ws[1] * 0.55); split(f, () => { f.part(chain([A, lerp(A, J, 0.9), J, lerp(J, B2, 0.12), B2], [ws[0], ws[1] * 1.05, ws[1], ws[1] * 0.98, ws[2]], bumps), look); if (after) after(); }, [[b1, c[0]], [b2, c[1]]]); };
+  const limb3 = (b1, b2, A, J, B2, ws, look, leg, after) => { const c = look.fill, p = D.pal(c, { d: mix(c, '#0e1424', 0.55), dd: mix(c, '#070a14', 0.8), l: mix(c, '#a9c4dc', 0.5) });
+    D.limb2(f, A, J, B2, ws, p, [b1, b2], { leg, texOp: 0.3 }); if (after) { const q = cut(J, A, B2, ws[2] * 0.8); split(f, after, [[b1, q[0]], [b2, q[1]]]); } };
 
   X.puddle([286, 787], 215, 0.35);
 
@@ -94,9 +95,9 @@ function eelKin() {
   f.bone('pelvis'); { const a = [], b = []; for (let i = 0; i < 27; i++) { a.push([...add(on(i, -1), mul(add(N[i], [0.3, 0]), -(3 + 10 * Math.sin(Math.min(1, i / 26) * Math.PI)))), i % 3 === 0 ? 1 : 0]); b.push(on(i, -0.4)); } f.part([...a, ...b.reverse()], { fill: '#2c3344', shadow: '#10141f', shade: 0.35, inkW: 1.2, inkHeavy: 1.8, cast: false }); }
 
   // ---- far limbs, in the body's shade
-  limb3('leg_hf_1', 'leg_hf_2', HF, KF, AF, [44, 24, 13], { bq: [[2, 0, 0.3, 0.3]], bp: [[3, 0.3, 0.42, 0.22]] }, FAR());
+  limb3('leg_hf_1', 'leg_hf_2', HF, KF, AF, [56, 50, 31, 36, 19], FAR(), true);
   f.bone('leg_hf_3'); paw(AF, 40, FAR(), { foot: true });
-  limb3('leg_ff_1', 'leg_ff_2', SF, EF, WF, [29, 17, 10], { bp: [[0, 0.45, 0.2, 0.2], [3, 0.24, 0.5, 0.2]], bq: [[2, 0, 0.4, 0.3], [3, 0.2, 0.2, 0.2]] }, FAR(), () => { f.line([lp(EF, WF, 0.2, 3), lp(EF, WF, 0.9, 2)], 1, INK, { op: 0.4 }); });
+  limb3('leg_ff_1', 'leg_ff_2', SF, EF, WF, [40, 34, 22, 29, 16], FAR(), false, () => { f.line([lp(EF, WF, 0.2, 3), lp(EF, WF, 0.9, 2)], 1, INK, { op: 0.4 }); });
   f.bone('leg_ff_3'); paw(WF, 42, FAR());
 
   // ---- the one body: tail, rump, ribs, neck, skull
@@ -195,27 +196,30 @@ function eelKin() {
     const kt = on(b, 0.15); f.part([add(kt, [-9, -5]), add(kt, [2, -9]), add(kt, [10, -2]), add(kt, [7, 8]), add(kt, [-5, 9])], { fill: '#8a774f', shadow: '#33291a', light: '#c9b483', shade: 0.45, inkW: 1.3, inkHeavy: 2.2, tex: 'hatch121', texOp: 0.35 }); f.line([add(kt, [-6, 2]), add(kt, [1, -4]), add(kt, [7, 1])], 1.4, '#3c3120');
     for (const [dx, l] of [[-2, 40], [6, 29]]) { const s = [add(kt, [dx, 6]), add(kt, [dx + 2, 6 + l * 0.5]), add(kt, [dx - 1, 6 + l])]; f.stroke(s, 7, INK); f.line(s, 3.6, '#8a774f'); for (let k = 1; k < 6; k++) { const u = lerp(s[0], s[2], k / 6); f.line([add(u, [-2, -1]), add(u, [2.4, 1.4])], 1, '#3c3120', { op: 0.8 }); } for (const g of [-3, 0, 3]) f.line([s[2], add(s[2], [g, 7])], 1.1, '#a8946a'); }
     X.mussel(add(on(b, -0.55), [-5, 0]), 0.7, 0.5); }
-  X.voidHole(on(near([238, 606]), -0.05), 8.5, 7, 0.2);   // unmade: under the last rib
+  X.voidHole(on(near([240, 604]), 0.0), 4.4, 12, 0.35);   // unmade: under the last rib
   X.barnacles([[...on(near([146, 696]), 0.35), 4.6], [...on(near([140, 704]), 0.05), 3.6], [...on(near([152, 690]), -0.1), 3], [...on(near([112, 736]), 0.2), 3.4]]);
 
   // ---- near hind leg: thigh folded forward under the ribs, a bony knee, a long shin back to the lifted heel
-  limb3('leg_hn_1', 'leg_hn_2', HN, KN, AN, [54, 25, 12], { bq: [[2, 0, 0.36, 0.3], [0, 0.35, 0.14, 0.25]], bp: [[0, 0.4, 0.12, 0.25], [3, 0.26, 0.75, 0.2]] }, NEAR(), () => {
-    f.part([lp(HN, KN, 0.86, -10), lp(HN, KN, 1.06, -8), add(KN, [6, 6]), lp(HN, KN, 0.98, 9), lp(HN, KN, 0.84, 3)], NEAR({ fill: '#5f738d', inkW: 0.9, inkHeavy: 1.8, cast: false, hatch: false })); f.stroke([lp(HN, KN, 0.9, -7), lp(HN, KN, 1.05, -5)], 2.4, wet, { op: 0.65 }); // kneecap
+  limb3('leg_hn_1', 'leg_hn_2', HN, KN, AN, [66, 58, 35, 41, 21], NEAR(), true, () => {
+    // the kneecap is in the limb's own planes now
     f.stroke([lp(HN, KN, 0.36, -17), lp(HN, KN, 0.6, -14), lp(HN, KN, 0.8, -11)], 3, wet, { op: 0.5 }); f.line([lp(HN, KN, 0.4, 8), lp(HN, KN, 0.7, 10), lp(HN, KN, 0.9, 7)], 1.3, INK, { op: 0.55 });
     f.stroke([lp(KN, AN, 0.16, -5), lp(KN, AN, 0.5, -4), lp(KN, AN, 0.86, -3)], 2.2, wet, { op: 0.45 }); f.line([lp(KN, AN, 0.2, 5), lp(KN, AN, 0.5, 5), lp(KN, AN, 0.96, 3)], 1.2, INK, { op: 0.55 });
     f.flat(ell(lp(HN, KN, 0.62, -2), 5, 2.4, 0.4, 8), '#93a4b0', { op: 0.3 }); f.flat(ell(lp(HN, KN, 0.74, 3), 3.6, 2, 0.8, 8), '#93a4b0', { op: 0.3 });
-    const cf = { fill: cloth, shadow: '#29251c', light: '#9c8e6c', shade: 0.4, maxShade: 15, tex: 'weave121', texOp: 0.55 }; { const g = ragLimb(f, lerp(HN, KN, -0.1), lerp(HN, KN, 0.42), 60, 52, { depth: 11, teeth: 7, capA: false }); f.part(g, Object.assign({}, cf, { inkW: 0, inkHeavy: 0, cast: false })); f.line(g.slice(5), 1.6, INK, { straight: false }); f.stroke([lp(HN, KN, 0.02, 31), lp(HN, KN, 0.2, 30), lp(HN, KN, 0.44, 27)], 3.6, INK); f.stroke([lp(HN, KN, 0.16, -29), lp(HN, KN, 0.3, -28), lp(HN, KN, 0.43, -26)], 2.2, INK); } for (const u of [-16, -3, 11]) { f.stroke([lp(HN, KN, -0.02, u), lp(HN, KN, 0.2, u + 2), lp(HN, KN, 0.33, u - 2)], 2.2, '#2a261c', { op: 0.7 }); f.line([lp(HN, KN, 0.0, u - 3), lp(HN, KN, 0.26, u - 1)], 1, '#b3a47e', { op: 0.5 }); }
+    const cf = { fill: cloth, shadow: '#29251c', light: '#9c8e6c', shade: 0.4, maxShade: 15, tex: 'weave121', texOp: 0.55 }; { const g = ragLimb(f, lerp(HN, KN, -0.42), lerp(HN, KN, 0.42), 78, 68, { depth: 11, teeth: 7 }); f.part(g, Object.assign({}, cf, { inkW: 0, inkHeavy: 0, cast: false })); f.line(g.slice(5), 1.6, INK, { straight: false }); D.clip(f, g, () => { const c = D.pal(cloth, { d: '#33301f', dd: '#1a1710', l: '#a99a74' }), q = (t, k) => lp(HN, KN, t, k), W = require('./kit_vessel2');   // over a round haunch: dragged from the belt to the knee, dark under the seat
+      D.plane(f, [q(-0.5, 10), q(-0.1, 14), q(0.3, 14), q(0.6, 16), q(0.6, 60), q(-0.5, 60)], c.d, 0.7); D.plane(f, [q(-0.34, -20), q(-0.1, -32), q(0.2, -30), q(0.34, -20), q(0.05, -10)], c.l, 0.4);
+      for (const [a, b, e, w] of [[q(-0.42, -14), q(-0.12, -4), q(0.3, -12), 7], [q(-0.44, 8), q(-0.08, 14), q(0.38, 8), 8], [q(-0.2, 36), q(0.06, 26), q(0.36, 28), 7], [q(-0.1, -38), q(0.08, -20), q(0.32, -26), 6]]) W.fold(f, [a, b, e], w, c);
+      f.line([q(-0.4, 24), q(0.0, 27), q(0.44, 22)], 1.3, c.dd, { op: 0.9 }); f.stitches([q(-0.4, 28), q(0.0, 31), q(0.44, 26)], '#c9bd98', 1.1); });
+    { const pc = lp(HN, KN, 0.02, -2), pf = z => z.map(u => { const v = add(pc, rot(u, 0.5)); return [v[0], v[1], 1]; }); f.part(pf([[-12, -10], [11, -11], [13, 9], [-11, 11]]), { fill: '#4d5148', shadow: '#24261f', light: '#7f8474', shade: 0.3, inkW: 1.2, inkHeavy: 1.8, cast: false, tex: 'weave121', texOp: 0.5 }); for (const [x, y, dx, dy] of [[-9, -10, 0, -4], [-2, -11, 0, -4], [6, -11, 0, -4], [12, -4, 4, 0], [13, 4, 4, 0], [6, 10, 0, 4], [-3, 11, 0, 4], [-11, 5, -4, 0], [-12, -3, -4, 0]]) f.line([add(pc, rot([x, y - dy * 0.4], 0.5)), add(pc, rot([x + dx, y + dy], 0.5))], 1.2, '#c9bd98', { op: 0.85 }); } f.stroke([lp(HN, KN, 0.02, 31), lp(HN, KN, 0.2, 30), lp(HN, KN, 0.44, 27)], 3.6, INK); f.stroke([lp(HN, KN, 0.16, -29), lp(HN, KN, 0.3, -28), lp(HN, KN, 0.43, -26)], 2.2, INK); } for (const u of [-16, -3, 11]) { f.stroke([lp(HN, KN, -0.02, u), lp(HN, KN, 0.2, u + 2), lp(HN, KN, 0.33, u - 2)], 2.2, '#2a261c', { op: 0.7 }); f.line([lp(HN, KN, 0.0, u - 3), lp(HN, KN, 0.26, u - 1)], 1, '#b3a47e', { op: 0.5 }); }
   });
   f.bone('leg_hn_3'); paw(AN, 44, NEAR(), { foot: true });
 
   // ---- near arm: the elbow cocked back to a point, a stringy forearm driving down to the spread hand
-  limb3('leg_fn_1', 'leg_fn_2', SN, EN, WN, [34, 19, 11], { bp: [[2, 0, 0.45, 0.3], [0, 0.4, 0.14, 0.25], [3, 0.2, 0.2, 0.2]], bq: [[0, 0.5, 0.24, 0.22], [3, 0.24, 0.55, 0.2]] }, NEAR(), () => {
+  limb3('leg_fn_1', 'leg_fn_2', SN, EN, WN, [46, 39, 25, 33, 18], NEAR(), false, () => {
     f.stroke([lp(SN, EN, 0.3, -11), lp(SN, EN, 0.62, -10), lp(SN, EN, 0.84, -7)], 2.8, wet, { op: 0.5 }); f.line([lp(SN, EN, 0.3, 5), lp(SN, EN, 0.6, 7), lp(SN, EN, 0.86, 5)], 1.2, INK, { op: 0.55 });
-    f.part([add(EN, [-10, -4]), add(EN, [-1, -8]), add(EN, [4, 1]), add(EN, [-3, 8]), add(EN, [-10, 5])], NEAR({ fill: '#5f738d', inkW: 0.8, inkHeavy: 1.6, cast: false, hatch: false })); f.stroke([add(EN, [-7, -3]), add(EN, [-1, -5])], 2, wet, { op: 0.6 });
     for (const u of [-3, 1.5]) f.line([lp(EN, WN, 0.24, u), lp(EN, WN, 0.6, u + 0.6), lp(EN, WN, 0.98, u * 0.7)], 1.1, INK, { op: 0.5 }); f.stroke([lp(EN, WN, 0.2, -6), lp(EN, WN, 0.6, -5)], 2.2, wet, { op: 0.45 });
     f.line([lp(EN, WN, 0.42, -8), lp(EN, WN, 0.47, 8)], 1.5, '#7a2a26', { op: 0.7 }); f.line([lp(EN, WN, 0.5, -7), lp(EN, WN, 0.55, 7)], 1.3, '#7a2a26', { op: 0.6 }); // rope burn
   });
-  f.bone('leg_fn_1'); { const LN = { fill: linen, shadow: '#4e4f54', light: '#d2cfb8', shade: 0.4, maxShade: 13, tex: 'weave121', texOp: 0.45 }; { const g = ragLimb(f, lerp(SN, EN, -0.12), lerp(SN, EN, 0.46), 44, 40, { depth: 10, teeth: 6, capA: false }); f.part(g, Object.assign({}, LN, { inkW: 0, inkHeavy: 0, cast: false })); f.line(g.slice(5, 24), 1.5, INK); f.stroke([lp(SN, EN, 0.0, 23), lp(SN, EN, 0.24, 22), lp(SN, EN, 0.47, 20)], 3.2, INK); f.stroke([lp(SN, EN, 0.12, -22), lp(SN, EN, 0.3, -21), lp(SN, EN, 0.46, -20)], 2, INK); f.stroke([lp(SN, EN, -0.2, 14), lp(SN, EN, -0.02, 20), lp(SN, EN, 0.1, 22)], 2, '#55565a', { op: 0.8 }); } for (const u of [-13, -1, 11]) { f.stroke([lp(SN, EN, -0.08, u), lp(SN, EN, 0.18, u + 2), lp(SN, EN, 0.36, u - 1)], 2.2, '#55565a', { op: 0.7 }); f.line([lp(SN, EN, -0.06, u - 3), lp(SN, EN, 0.24, u - 1)], 1, '#e4e1cc', { op: 0.55 }); } f.part([lp(SN, EN, 0.02, 7), lp(SN, EN, 0.14, 3), lp(SN, EN, 0.24, 9), lp(SN, EN, 0.12, 13)], { fill: '#566', shadow: '#223', inkW: 1, cast: false, tex: 'weave121', texOp: 0.5 }); }
+  f.bone('leg_fn_1'); { const LN = { fill: linen, shadow: '#4e4f54', light: '#d2cfb8', shade: 0.4, maxShade: 13, tex: 'weave121', texOp: 0.45 }; { const g = ragLimb(f, lerp(SN, EN, -0.3), lerp(SN, EN, 0.46), 58, 52, { depth: 10, teeth: 6 }); f.part(g, Object.assign({}, LN, { inkW: 0, inkHeavy: 0, cast: false })); f.line(g.slice(5, 24), 1.5, INK); f.stroke([lp(SN, EN, 0.0, 23), lp(SN, EN, 0.24, 22), lp(SN, EN, 0.47, 20)], 3.2, INK); f.stroke([lp(SN, EN, 0.12, -22), lp(SN, EN, 0.3, -21), lp(SN, EN, 0.46, -20)], 2, INK); f.stroke([lp(SN, EN, -0.2, 14), lp(SN, EN, -0.02, 20), lp(SN, EN, 0.1, 22)], 2, '#55565a', { op: 0.8 }); } for (const u of [-13, -1, 11]) { f.stroke([lp(SN, EN, -0.08, u), lp(SN, EN, 0.18, u + 2), lp(SN, EN, 0.36, u - 1)], 2.2, '#55565a', { op: 0.7 }); f.line([lp(SN, EN, -0.06, u - 3), lp(SN, EN, 0.24, u - 1)], 1, '#e4e1cc', { op: 0.55 }); } f.part([lp(SN, EN, 0.02, 7), lp(SN, EN, 0.14, 3), lp(SN, EN, 0.24, 9), lp(SN, EN, 0.12, 13)], { fill: '#566', shadow: '#223', inkW: 1, cast: false, tex: 'weave121', texOp: 0.5 }); }
   f.bone('leg_fn_3'); paw(WN, 43, NEAR());
   return f;
 }

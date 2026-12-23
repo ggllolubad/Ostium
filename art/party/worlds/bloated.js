@@ -24,7 +24,7 @@ function bloatedCorpse() {
   const vein = '#43457c', livid = '#5c4a74';
   const HC = [356, 237], hA = 0.06, H = 102;
   const P = [296, 616], T = [300, 560], N = [334, 286];
-  const SN = [248, 352], EN = [202, 452], WN = [272, 520], SF = [436, 360], EF = [494, 416], WF = [528, 474];
+  const SN = [248, 352], EN = [202, 452], WN = [272, 520], SF = [434, 362], EF = [528, 424], WF = [552, 520];
   const HN = [246, 640], KN = [236, 706], AN = [240, 758], HF = [360, 648], KF = [398, 702], AF = [420, 752];
   humanJoints(f, { P, T, N, SN, EN, WN, SF, EF, WF, HN, KN, AN, HF, KF, AF });
   f.joint('belly', [372, 500], 'torso');
@@ -52,10 +52,10 @@ function bloatedCorpse() {
   f.part(tube([[AF[0] - 15, AF[1] - 12], [AF[0], AF[1] - 7], [AF[0] + 14, AF[1] - 12]], [9, 10, 9]), cloth(f, hose, { inkW: 1.2, inkHeavy: 2, cast: false }));
 
   // ================================================================ far arm, pushed out in front, groping
-  limb2(f, SF, EF, WF, [64, 58, 40, 46, 27], far, ['upperarm_f', 'forearm_f'], { after: ({ pu, pv, h }) => { for (const t of [0.72, 0.8]) f.stroke([pv(t, -h[3]), pv(t + 0.05, 0), pv(t, h[3])], 1.8, far.dd, { op: 0.6 }); marbling(f, pv(0.1, 4), 0.7, 16, vein, 1.6); } });
-  f.bone('hand_f'); hand(f, add(WF, [-2, 0]), 0.86, 62, far, { view: 'back', fat: 1.32, spread: 0.26, curls: [0.16, 0.22, 0.28, 0.34], cdir: 1, thumb: [-0.7, 0.5], sq: 0.94 });
+  limb2(f, SF, EF, WF, [76, 68, 47, 54, 31], far, ['upperarm_f', 'forearm_f'], { after: ({ pu, pv, h }) => { for (const t of [0.72, 0.8]) f.stroke([pv(t, -h[3]), pv(t + 0.05, 0), pv(t, h[3])], 1.8, far.dd, { op: 0.6 }); marbling(f, pv(0.1, 4), 0.7, 16, vein, 1.6); } });
+  f.bone('hand_f'); hand(f, add(WF, [-1, -2]), 1.42, 70, far, { view: 'back', fat: 1.32, spread: 0.24, curls: [0.14, 0.18, 0.22, 0.3], cdir: 1, thumb: [-0.7, 0.5], sq: 0.9 });
   // its sleeve: burst from the armhole down, the cuff a tight ring
-  f.bone('upperarm_f'); { const g = tornTube(f, lerp(SF, EF, -0.05), lerp(SF, EF, 0.62), 70, 66, 17, { capK: 0.7 }), p = pal('#4a3322', { d: '#281a10', dd: '#140c08', l: '#75563a' }); f.part(g, cloth(f, p, { cast: false })); clip(f, g, () => { V.fold(f, [lp(SF, EF, 0.0, 34), lp(SF, EF, 0.22, 8), lp(SF, EF, 0.36, -26)], 8, p); V.fold(f, [lp(SF, EF, 0.3, 34), lp(SF, EF, 0.44, 8), lp(SF, EF, 0.6, -20)], 7, p); }); }
+  f.bone('upperarm_f'); { const g = tornTube(f, lerp(SF, EF, -0.05), lerp(SF, EF, 0.5), 84, 80, 19, { capK: 0.7 }), p = pal('#4a3322', { d: '#281a10', dd: '#140c08', l: '#75563a' }); f.part(g, cloth(f, p, { cast: false })); clip(f, g, () => { V.fold(f, [lp(SF, EF, 0.0, 34), lp(SF, EF, 0.22, 8), lp(SF, EF, 0.36, -26)], 8, p); V.fold(f, [lp(SF, EF, 0.3, 34), lp(SF, EF, 0.44, 8), lp(SF, EF, 0.6, -20)], 7, p); }); }
 
   // ================================================================ the one body
   const trunk = [[318, 268], [286, 280], [246, 300], [206, 330], [176, 372], [157, 424], [149, 478], [153, 530], [164, 576], [184, 616], [212, 640], [248, 652], [292, 658], [336, 668], [384, 680], [430, 680], [472, 664], [504, 634], [524, 592], [530, 544], [522, 494], [506, 448], [482, 406], [456, 368], [430, 336], [402, 306], [372, 284], [344, 272]];
@@ -74,7 +74,7 @@ function bloatedCorpse() {
       // reflected light under the overhang, from the wet floor
       plane(f, [[388, 668], [430, 669], [466, 654], [494, 632], [470, 660], [430, 676]], '#8fa4b8', 0.4);
       // drum-tight: the broad plane of light, a harder one in it, the wet glint
-      plane(f, [[396, 420], [440, 404], [474, 432], [494, 478], [502, 530], [490, 566], [462, 560], [430, 516], [400, 470]], skin.l, 0.42);
+      plane(f, [[400, 440], [440, 424], [474, 440], [494, 478], [502, 530], [490, 566], [462, 560], [430, 516], [400, 470]], skin.l, 0.42);
       plane(f, [[428, 424], [456, 428], [478, 462], [488, 506], [474, 512], [450, 476]], skin.l, 0.6);
       plane(f, [[449, 430], [462, 440], [474, 464], [464, 458]], '#ffffff', 0.75); plane(f, [[478, 474], [484, 486], [485, 502], [479, 490]], '#ffffff', 0.6);
       // the skin giving: silver stretch marks bunched round the lower curve, following it
@@ -86,21 +86,22 @@ function bloatedCorpse() {
       // where it has begun to go: a split in the tight skin low on the side, foul water weeping out of it
       f.flat([[416, 588], [424, 596], [434, 600], [446, 610, 1], [434, 608], [424, 606], [414, 598, 1]], '#241826'); f.line([[415, 587], [424, 594], [435, 598], [447, 609]], 1.5, skin.l, { op: 0.8 }); runlet(f, [[428, 608], [427, 624], [431, 644]], 3, 0.6); runlet(f, [[440, 610], [441, 628]], 2.2, 0.5);
       for (const [x, y, r] of [[374, 590, 6], [384, 600, 3.6], [470, 596, 4.4]]) { f.part(ell([x, y], r, r * 0.8, 0.2, 10), flesh(f, pal('#b9c0a4', { d: '#6a7280' }), { inkW: 0.9, inkHeavy: 1.5, cast: false, hatch: false })); f.flat(ell([x + r * 0.3, y - r * 0.3], r * 0.28, r * 0.2, 0, 6), '#fff', { op: 0.8 }); }
-      // the breasts of a fat man drowned: a fold where the swollen chest rides on the gut
-      f.stroke([[344, 432], [382, 420], [420, 398], [452, 372]], 5, skin.dd, { op: 0.55 }); f.stroke([[350, 436], [386, 424], [424, 401]], 2.2, INK, { op: 0.75 });
+      // the breast of a fat man drowned: two heavy folds riding on the gut, the breastbone lost between them, the ribs long gone under
+      plane(f, [[384, 292], [414, 312], [446, 350], [464, 384], [440, 400], [410, 392], [392, 350]], skin.l, 0.4); plane(f, [[404, 316], [430, 340], [448, 372], [432, 380], [412, 352]], skin.l, 0.45);
+      plane(f, [[340, 414], [372, 420], [400, 408], [410, 416], [392, 432], [356, 436], [336, 430]], skin.d, 0.75); f.stroke([[336, 410], [366, 420], [394, 408], [406, 396]], 5, skin.dd, { op: 0.6 }); f.stroke([[338, 412], [368, 421], [394, 410], [404, 400]], 2, INK, { op: 0.7 }); f.stroke([[412, 408], [438, 410], [462, 396], [474, 386]], 5, skin.dd, { op: 0.55 }); f.stroke([[416, 410], [440, 411], [464, 397]], 2, INK, { op: 0.65 });
+      f.stroke([[388, 300], [392, 340], [404, 384], [410, 404]], 4, skin.dd, { op: 0.4 }); f.stroke([[352, 292], [372, 302], [388, 300], [404, 306]], 4, skin.dd, { op: 0.5 });   // the line between; the pit of the throat
+      f.part([[371, 384], [378, 381], [384, 385], [382, 392], [374, 393]], { fill: '#7a6480', shadow: '#4a3a58', light: '#a894a8', shade: 0.4, inkW: 0.8, inkHeavy: 1.2, cast: false, hatch: false }); f.part([[447, 372], [453, 370], [457, 375], [453, 380], [448, 378]], { fill: '#7a6480', shadow: '#4a3a58', light: '#a894a8', shade: 0.4, inkW: 0.8, inkHeavy: 1.2, cast: false, hatch: false });
+      marbling(f, [366, 330], 1.1, 24, vein, 2); marbling(f, [430, 420], -1.9, 22, vein, 1.8); for (let i = 0; i < 9; i++) { const p = [384 + f.r() * 22, 322 + f.r() * 70]; f.line([p, add(p, [2 + f.r() * 3, 7])], 1, '#3c3a34', { op: 0.6 }); }
     });
     f.line(trunk.slice(13), 2, INK); f.line(trunk.slice(0, 15), 3.4, INK); f.line([[336, 668], [384, 680], [430, 680], [472, 664], [504, 634]], 3.4, INK);
   });
   f.bone('torso'); drawTrunk();
 
-  // ---------------- his clothes, on the swell. Shirt first: the front of it, dragged up and torn off short
-  const hem = torn(f, [[486, 404], [464, 420], [430, 434], [392, 450], [352, 470], [322, 492]], 24, [-0.05, 1], { step: 15 });
-  const drawShirt = () => seeded(f, 55, () => { const sh = [[330, 268], [392, 292], [432, 332], [468, 386], ...hem, [292, 420], [296, 320]];
-    f.part(sh, cloth(f, lin, { maxShade: 10, inkW: 1.2, inkHeavy: 2.2 }));
-    clip(f, sh, () => { plane(f, [[300, 270], [346, 300], [350, 370], [352, 440], [340, 480], [280, 480], [280, 280]], lin.d, 0.6);
-      for (const [a, b, c, w] of [[[332, 306], [362, 330], [372, 372], 7], [[394, 312], [396, 342], [384, 378], 7], [[334, 384], [360, 400], [368, 446], 8], [[334, 384], [366, 376], [396, 382], 7], [[450, 380], [428, 402], [412, 436], 8], [[450, 380], [420, 380], [398, 388], 6]]) V.fold(f, [a, b, c], w, lin);   // dragged straight across, lace to lace
-      plane(f, [[392, 304], [420, 326], [446, 366], [420, 360], [398, 334]], lin.l, 0.5);
-      for (const [x, y, a, b] of [[372, 446, 20, 9], [430, 420, 14, 8]]) plane(f, ell([x, y], a, b, 0.2, 10), '#6f7a58', 0.4); }); });
+  // ---------------- his clothes, on the swell. The shirt has gone the way of the cote: burst from the collar down, a rag of it left
+  // at each edge, so the skin runs from his throat over the breast to the gut without a break
+  const ragN = torn(f, [[352, 284], [356, 330], [362, 384], [350, 436], [336, 486], [318, 520]], 17, [1, 0.15], { step: 17 }), ragF = torn(f, [[392, 300], [416, 334], [444, 378], [470, 420]], 13, [-0.9, 0.4], { step: 17 });
+  const drawShirt = () => seeded(f, 55, () => {
+    for (const [q, e] of [[[...ragN, [296, 520], [292, 420], [300, 320], [330, 268]], ragN], [[...ragF, [486, 418], [462, 366], [432, 330], [398, 296]], ragF]]) { f.part(q, cloth(f, lin, { maxShade: 9, inkW: 0, inkHeavy: 0, castOp: 0.5 })); clip(f, q, () => { plane(f, [[300, 270], [338, 300], [340, 440], [320, 520], [280, 520], [280, 280]], lin.d, 0.55); for (const [a, b, c] of [[[334, 306], [346, 322], [356, 346]], [[336, 384], [348, 396], [356, 420]], [[334, 430], [340, 446], [338, 474]], [[450, 382], [436, 376], [426, 362]], [[428, 344], [420, 340], [410, 332]]]) V.fold(f, [a, b, c], 6, lin); }); f.line(e, 1.9, INK); } });
   drawShirt();
   // the cote: near half and what is left of the far half, its front edges hauled apart
   const near = [[322, 266], [286, 278], [246, 298], [205, 328], [174, 371], [154, 424], [146, 478], [149, 526], [158, 560], [172, 566], [184, 578, 1], [198, 566], [214, 576], [226, 590, 1], [240, 572], [258, 574], [272, 588, 1], [284, 562], [300, 552], [312, 540, 1], [318, 512], [330, 470], [336, 420], [334, 366], [330, 312], [334, 282]];
@@ -117,7 +118,7 @@ function bloatedCorpse() {
     f.line([[325, 274], [322, 320], [326, 372], [328, 424], [320, 472], [308, 514]], 1.2, '#c8a87a', { op: 0.6, dash: '4 3' });   // the hem of the front edge
   });
   // lacing: three points still tied from edge to edge, the rest torn out of their eyelets
-  for (const [a, b, held] of [[[331, 306], [392, 310], 1], [[334, 344], [424, 344], 0], [[335, 384], [450, 380], 1], [[334, 420], [470, 412], 0]]) {
+  for (const [a, b, held] of [[[331, 306], [392, 310], 1], [[334, 344], [424, 344], 0], [[335, 384], [450, 380], 0], [[334, 420], [470, 412], 0]]) {
     for (const z of [a, b]) f.flat(ell(z, 2.8, 2.4, 0, 8), '#0f0b0a');
     if (held) { const m = add(lerp(a, b, 0.5), [0, 5]); f.line([a, m, b], 4, INK); f.line([a, m, b], 2, '#c9b78c'); f.line([[a[0] + 2, a[1] - 1.5], add(m, [0, -1]), [b[0], b[1] - 1]], 0.8, '#efe2bd', { op: 0.8 }); }
     else { const t = add(a, [9, 15]), u = add(b, [-6, 14]); for (const [p, q] of [[a, t], [b, u]]) { f.line([p, lerp(add(p, [6 * Math.sign(q[0] - p[0]), 3]), q, 0.4), q], 3.4, INK); f.line([p, lerp(add(p, [6 * Math.sign(q[0] - p[0]), 3]), q, 0.4), q], 1.7, '#c9b78c'); } }
@@ -153,10 +154,9 @@ function bloatedCorpse() {
     f.part(tube([[a[0] - 18, a[1] + 8], [a[0], a[1] + 13], [a[0] + 20, a[1] + 3]], [7, 7, 7]), leather(f, hide, { inkW: 1.1, inkHeavy: 1.8, cast: false })); f.rivet([a[0] + 12, a[1] + 8], 2.6, '#8a7442'); }
 
   // ================================================================ the gut again, on its own bone
-  { const roll = [[286, 584], [300, 612], [322, 640], [354, 664], [392, 679], [430, 680]], cut = [[352, 446], [384, 430], [424, 414], [470, 410], [540, 440], [560, 560], [530, 660], [450, 700], ...roll.slice().reverse(), [280, 560], [300, 520], [326, 480]];
-    f.bone('belly'); clip(f, cut, drawTrunk); f.stroke([[276, 566], [286, 586], [300, 612], [322, 640], [354, 664], [390, 679], [414, 681]], 5, INK);
-    // the shirt's rags lie on it
-    clip(f, [[318, 470], [340, 436], [384, 416], [424, 398], [470, 390], [500, 390], [500, 470], [420, 500], [318, 520]], drawShirt); crab(f, [420, 402], 16, -0.25); }   // one is at his shirt already
+  { const roll = [[286, 584], [300, 612], [322, 640], [354, 664], [392, 679], [430, 680]], cut = [[330, 446], [384, 436], [424, 422], [470, 410], [540, 440], [560, 560], [530, 660], [450, 700], ...roll.slice().reverse(), [280, 560], [300, 520], [326, 480]];
+    f.bone('belly'); clip(f, cut, drawTrunk); f.stroke([[300, 612], [322, 640], [354, 664], [390, 679], [414, 681]], 3.6, INK);
+    clip(f, [[336, 432], [384, 426], [424, 412], [480, 392], [520, 440], [400, 560], [330, 560], [320, 514], [331, 470]].map(q => [...q, 1]), drawShirt); crab(f, [420, 402], 16, -0.25); }   // one is at his shirt already
 
   // ================================================================ head: the neck gone, the coif a size too small
   f.bone('head');
