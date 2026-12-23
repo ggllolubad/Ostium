@@ -1,0 +1,241 @@
+{
+"key": "lamprey",
+"source": "worlds/world_I_c_lamprey_swarm",
+"scale": 0.6,
+"canvas": [
+360,
+492
+],
+"ground": 474.0,
+"flip": true,
+"ink": [
+18.67,
+126.0,
+312.67,
+488.67
+],
+"full_box": [
+0.0,
+0.0,
+360.0,
+492.0
+],
+"bones": {
+"leg": {
+"pivot": [
+177.6,
+468.0
+],
+"parent": null
+},
+"lamprey_1": {
+"pivot": [
+180.0,
+278.4
+],
+"parent": "leg"
+},
+"lamprey_2": {
+"pivot": [
+189.6,
+279.6
+],
+"parent": "leg"
+},
+"lamprey_8": {
+"pivot": [
+201.6,
+282.0
+],
+"parent": "leg"
+},
+"lamprey_3": {
+"pivot": [
+144.0,
+313.2
+],
+"parent": "leg"
+},
+"lamprey_4": {
+"pivot": [
+202.8,
+313.2
+],
+"parent": "leg"
+},
+"lamprey_5": {
+"pivot": [
+207.6,
+396.0
+],
+"parent": "leg"
+},
+"lamprey_6": {
+"pivot": [
+162.0,
+470.4
+],
+"parent": "leg"
+}
+},
+"layers": [
+{
+"name": "00_root",
+"bone": "root",
+"z": 0,
+"pos": [
+39.6,
+456.0
+],
+"size": [
+272.67,
+32.67
+]
+},
+{
+"name": "01_lamprey_4",
+"bone": "lamprey_4",
+"z": 1,
+"pos": [
+124.8,
+290.4
+],
+"size": [
+156.0,
+176.67
+]
+},
+{
+"name": "02_lamprey_5",
+"bone": "lamprey_5",
+"z": 2,
+"pos": [
+60.0,
+376.2
+],
+"size": [
+202.0,
+89.33
+]
+},
+{
+"name": "03_lamprey_6",
+"bone": "lamprey_6",
+"z": 3,
+"pos": [
+18.6,
+354.6
+],
+"size": [
+158.67,
+131.33
+]
+},
+{
+"name": "04_leg",
+"bone": "leg",
+"z": 4,
+"pos": [
+118.2,
+211.8
+],
+"size": [
+106.0,
+266.0
+]
+},
+{
+"name": "05_lamprey_8",
+"bone": "lamprey_8",
+"z": 5,
+"pos": [
+193.2,
+186.0
+],
+"size": [
+115.33,
+121.33
+]
+},
+{
+"name": "06_lamprey_2",
+"bone": "lamprey_2",
+"z": 6,
+"pos": [
+93.0,
+126.0
+],
+"size": [
+116.0,
+180.0
+]
+},
+{
+"name": "07_lamprey_1",
+"bone": "lamprey_1",
+"z": 7,
+"pos": [
+40.2,
+205.8
+],
+"size": [
+154.0,
+102.67
+]
+},
+{
+"name": "08_leg",
+"bone": "leg",
+"z": 8,
+"pos": [
+141.6,
+280.2
+],
+"size": [
+82.67,
+37.33
+]
+},
+{
+"name": "09_lamprey_5",
+"bone": "lamprey_5",
+"z": 9,
+"pos": [
+60.0,
+382.8
+],
+"size": [
+202.0,
+82.67
+]
+},
+{
+"name": "10_lamprey_4",
+"bone": "lamprey_4",
+"z": 10,
+"pos": [
+144.0,
+290.4
+],
+"size": [
+136.67,
+115.33
+]
+},
+{
+"name": "11_lamprey_3",
+"bone": "lamprey_3",
+"z": 11,
+"pos": [
+36.6,
+287.4
+],
+"size": [
+116.0,
+140.67
+]
+}
+],
+"relit": true,
+"px": 1.5
+}
