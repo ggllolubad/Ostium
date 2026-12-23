@@ -5,8 +5,9 @@
 // Under the window hangs the cloth of estate, seven lengths of blue velvet gone to rags; his carpet still runs down the steps.
 #include "stone.h"
 #include "things.h"
-enum { WALL = 1, WATER, PIER, FLOOR, STEP_, CLOTH, CARPET, GLASS, LEAD, GOLD, WOODM, IRON, CORAL, KELP, VOIDID, SILT, ROOF };
+enum { WALL = 1, WATER, PIER, FLOOR, STEP_, CLOTH, CARPET, GLASS, LEAD, GOLD, WOODM, IRON, CORAL, KELP, VOIDID, SILT, ROOF, SKY };
 #define WATER_ID 2
+#define SKY_ID 18
 #define NEARZ 2.4f
 #define STEP .7f
 #define FARZ 34.f
@@ -14,10 +15,12 @@ enum { WALL = 1, WATER, PIER, FLOOR, STEP_, CLOTH, CARPET, GLASS, LEAD, GOLD, WO
 #define GCELL .07f
 #define SUN_DIR V(-.02f, .36f, 1)
 #define SUN_TOP 11.f
-#define SUN_SOFT 26.f
+#define SUN_SOFT 80.f
+#define SHAFT_SOFT 60.f
 #define SHAFT 1
 #define SHAFT_Z0 7.f
 #define SHAFT_Z1 21.f
+static const float EYE_ = 1.2f;
 static const float AX = 1.5f, AZ = 16.2f, AR = 5.6f;                        // the apse: middle, where its curve begins, radius
 static const float WX = 1.5f, WY = 6.35f, WR = 2.05f;                       // the wheel window
 static const float LX = -8.2f, RX = 7.9f, PX0 = -4.7f;                      // aisle wall, right wall, line of the piers
@@ -26,7 +29,7 @@ static void setup() {}
 static float dais(v3 p, float &r) { r = len2(p.x - 2.2f, (p.z - 18.4f)); int n = 0; float top = 0; for (float R : {8.5f, 7.85f, 7.2f, 6.55f}) { if (r < R) n++; } top = n * .17f; (void)top; float d = 9; int i = 0; for (float R : {8.5f, 7.85f, 7.2f, 6.55f}) { i++; float e = r - R - .012f * ns(V(p.x * 3, i, p.z * 3)); d = fminf(d, smax(e, p.y - .17f * i, .035f)); } return d; }
 static float stepY(float x, float z) { float r = len2(x - 2.2f, z - 18.4f), y = 0; int i = 0; for (float R : {8.5f, 7.85f, 7.2f, 6.55f}) { i++; y += .17f * ss(R + .035f, R - .02f, r); } return y; }
 static float wheel(v3 p, bool lead) {   // the window's stone: ring, hub, eight spokes, eight rounds between; then the leads
-  float x = p.x - WX, y = p.y - WY, z = p.z - (AZ + AR + .28f), r = len2(x, y), a = atan2f(y, x), d; if (lead) { float g = fminf(fabsf(fr(x * 4 + y * 1.2f) - .5f), fabsf(fr(y * 4 - x * 1.2f) - .5f)) / 4; return fmaxf(len2(fminf(g, 9), z) - .006f, r - WR); }
+  float x = p.x - WX, y = p.y - WY, z = p.z - (AZ + AR + .28f), r = len2(x, y), a = atan2f(y, x), d; if (lead) { float g = fminf(fabsf(fr(x * 2.5f + y * .75f) - .5f), fabsf(fr(y * 2.5f - x * .75f) - .5f)) / 2.6f; return fmaxf(len2(fminf(g, 9), z) - .006f, r - WR); }
   float s = fr(a * 8 / 6.28318f + .5f) - .5f, sp = fabsf(s * 6.28318f / 8) * r; d = fmaxf(sp - .055f, r - WR); float ta = s * 6.28318f / 8; (void)ta; float am = (fr(a * 8 / 6.28318f) - .5f) * 6.28318f / 8, rx = r * cosf(am) - 1.46f, ry = r * sinf(am); d = fminf(d, fabsf(len2(rx, ry) - .40f) - .05f); d = fminf(d, fabsf(r - WR) - .09f); d = fminf(d, fabsf(r - .46f) - .06f); d = fminf(d, fabsf(r - 1.0f) - .04f);
   if (x > .5f && y > .3f && x < 1.6f && y < 1.7f) d = fmaxf(d, .16f - len2(x - 1.05f, y - 1.0f) * .3f);   // where the sea broke it
   return sqrtf(sq(fmaxf(d, 0)) + sq(fmaxf(fabsf(z) - .11f, 0))) + fminf(fmaxf(d, fabsf(z) - .11f), 0) - .015f; }
@@ -39,27 +42,27 @@ static float doorR(v3 p) { return archPointed(p.z - 12.3f, p.y, .72f, 1.75f, 1);
 static float pierR(float y) { float r = .74f; r += .30f * ss(.42f, .40f, y) + .10f * ss(.62f, .44f, y) * ss(.36f, .46f, y) + .05f * expf(-sq((y - .56f) / .05f)); r += .06f * expf(-sq((y - 6.6f) / .05f)) + .42f * ss(6.75f, 7.5f, y); return r; }
 static H map(v3 p) { H h = {99, 0};
   if (VIS & 4) { // fore: the shaft of the near pier at the left edge, a fallen capital with coral at the right
-    float r = len2(p.x + 2.62f, p.z - 3.5f) - .56f - .10f * ss(.75f, .3f, p.y); if (r > .3f) put(h, r - .1f, 2000 + PIER); else { float a = atan2f(p.x + 2.62f, 3.5f - p.z); Block b = ashlar(a * .56f, p.y, .62f, 1.4f, .7f, 5); put(h, (r - b.out) * .9f, 2000 + PIER); } if (p.y < .9f) { float sh; v3 q = p; put(h, r - .03f - crust(q, .8f * ss(.85f, .35f, p.y), sh), 2000 + PIER); }
-    { v3 q = rotZ(rotY(p - V(2.62f, -.05f, 3.5f), .5f), .35f); float rr = len2(q.x, q.z), cap = fmaxf(rr - .34f - .24f * ss(.0f, .4f, q.y), fabsf(q.y - .1f) - .32f); cap = fminf(cap, box(q - V(0, .48f, 0), V(.62f, .08f, .62f), .02f)); put(h, cap * .8f - .012f * ns(p * 9), 2000 + PIER); put(h, coral(p - V(2.35f, .42f, 3.4f), .42f, 4), 2000 + CORAL); }
-    { v3 a = V(-2.1f, 3.05f, 3.4f); put(h, weed(p, a, .95f, .035f, 3), 2000 + KELP); put(h, weed(p, a + V(.12f, .1f, .1f), .6f, .03f, 8), 2000 + KELP); }
+    float r = len2(p.x + 3.02f, p.z - 3.5f) - .43f - .10f * ss(.75f, .3f, p.y); if (r > .3f) put(h, r - .1f, 2000 + PIER); else { float a = atan2f(p.x + 3.02f, 3.5f - p.z); Block b = ashlar(a * .43f, p.y, .62f, 1.4f, .7f, 5); put(h, (r - b.out) * .9f, 2000 + PIER); } if (p.y < .9f) { float sh; v3 q = p; put(h, r - .03f - crust(q, .9f * ss(.85f, .35f, p.y) * patchy(p), sh), 2000 + PIER); }
+    { v3 q = rotZ(rotY(p - V(3.0f, -.1f, 3.5f), .5f), .35f); float rr = len2(q.x, q.z), cap = fmaxf(rr - .34f - .24f * ss(.0f, .4f, q.y), fabsf(q.y - .1f) - .32f); cap = fminf(cap, box(q - V(0, .48f, 0), V(.62f, .08f, .62f), .02f)); put(h, cap * .8f - .012f * ns(p * 9), 2000 + PIER); put(h, coral(p - V(2.75f, .36f, 3.4f), .42f, 4), 2000 + CORAL); }
+    { v3 a = V(-2.3f, 3.0f, 3.4f); put(h, weed(p, a, .95f, .035f, 3), 2000 + KELP); put(h, weed(p, a + V(.12f, .1f, .1f), .6f, .03f, 8), 2000 + KELP); }
     if (VIS == 4) return h; }
   if (VIS & 1) {
-    WS w = wall(p); float a = w.a; if (a > .5f) put(h, a - .3f, WALL); else { Block b = ashlar(w.u, w.v, .52f, .95f, .75f, 11 + w.k); float shell, out = b.out; if (p.y < 1.9f) out += crust(V(w.u, w.v, w.k), .55f * ss(1.8f, .9f, w.v) * ss(-.4f, .4f, ns(V(w.u * .8f, w.v * .8f, 2))), shell);
+    WS w = wall(p); float a = w.a; if (a > .5f) put(h, a - .3f, WALL); else { Block b = ashlar(w.u, w.v, .52f, .95f, .75f, 11 + w.k); float shell, out = b.out; if (p.y < 1.9f) out += crust(V(w.u, w.v, w.k), .55f * ss(1.8f, .9f, w.v) * patchy(V(w.u, w.v, w.k)), shell);
       out += .10f * ss(.75f, .70f, p.y) + .05f * expf(-sq((p.y - .78f) / .05f)) + .09f * expf(-sq((p.y - 4.15f) / .07f));            // plinth, its roll, the string course
       float d = a - out; if (w.k == 0) { float o = lancet(p); d = smax(d, -o, .05f); float fz = fmodf(p.z - 5.3f + 34, 3.4f) - 1.7f; (void)fz; float fr2 = fmaxf(fabsf(o - .09f) - .08f, fabsf(p.x - LX) - .07f); put(h, fr2, PIER); }
       if (w.k == 2) { float o = len2(p.x - WX, p.y - WY) - WR - .16f - .5f * fmaxf(0, AZ + AR - .1f - p.z); if (p.z > AZ + 3) d = smax(d, -(o) * .8f, .05f); }
       if (w.k == 1) { float o = doorR(p); d = smax(d, -o, .04f); put(h, fmaxf(fabsf(o - .13f) - .12f, fabsf(p.x - RX) - .10f), PIER); }
-      put(h, d * .9f, w.k == 3 || w.k == 2 ? WALL : WALL); }
-    if (p.z > AZ + 3) { put(h, wheel(p, false) * .9f, PIER); if (p.z > AZ + AR) { put(h, fmaxf(fabsf(p.z - (AZ + AR + .30f)) - .004f, len2(p.x - WX, p.y - WY) - WR), VIS == 1 && !SHAD ? GLASS : GLASS); put(h, wheel(p, true), LEAD); } v3 q = p - V(WX, WY, AZ + AR + .14f); put(h, fmaxf(len(V(q.x, q.y, q.z * 2.2f)) - .40f, -q.z - .2f) * .5f, GOLD); put(h, fminf(box(q + V(0, 0, .17f), V(.045f, .25f, .03f), .01f), box(q + V(0, -.05f, .17f), V(.17f, .045f, .03f), .01f)), LEAD); }
-    for (float z : PZ) { float r = len2(p.x - PX0, p.z - z); if (r > 1.9f) { put(h, r - 1.35f, PIER); continue; } float an = atan2f(p.x - PX0, z - p.z), base = r - pierR(p.y); if (base > .3f) { put(h, base - .12f, PIER); continue; } Block b = ashlar(an * .74f, p.y, .72f, 1.2f, .6f, (int)(z * 3)); float shell, o = b.out + crust(V(an * .74f, p.y, z), .75f * ss(2.4f, .8f, p.y) * ss(-.5f, .3f, ns(p * .9f)), shell); float d = base - o;
+      put(h, fmaxf(d, -(a + .8f)) * .9f, WALL); }
+    if (p.z > AZ + 3) { put(h, wheel(p, false) * .9f, PIER); if (p.z > AZ + AR - .1f) { put(h, wheel(p, true), LEAD); } v3 q = p - V(WX, WY, AZ + AR + .14f); put(h, fmaxf(len(V(q.x, q.y, q.z * 2.2f)) - .40f, -q.z - .2f) * .5f, GOLD); put(h, fminf(box(q + V(0, 0, .17f), V(.055f, .30f, .035f), .01f), box(q + V(0, -.08f, .17f), V(.21f, .055f, .035f), .01f)), LEAD); }
+    for (float z : PZ) { float r = len2(p.x - PX0, p.z - z); if (r > 1.9f) { put(h, r - 1.35f, PIER); continue; } float an = atan2f(p.x - PX0, z - p.z), base = r - pierR(p.y); if (base > .3f) { put(h, base - .12f, PIER); continue; } Block b = ashlar(an * .74f, p.y, .72f, 1.2f, .6f, (int)(z * 3)); float shell, o = b.out + crust(V(an * .74f, p.y, z), .75f * ss(2.4f, .8f, p.y) * patchy(p), shell); float d = base - o;
       if (z == PZ[1]) { v3 q = p - V(PX0 + .58f, 2.95f, z - .5f); float t = tear(q.x * .75f + q.z * .55f, q.y, .32f, .72f, 3); float in = r - .36f; if (t < 0 && d < .02f) { d = fmaxf(d, -t); if (d >= -t - .001f || in < .02f) { put(h, fmaxf(d, .0f), VOIDID); continue; } } else d = fmaxf(d, -t); }
       put(h, d * .85f, PIER); }
     // the vault: only its springing shows, high up
-    { float c = 9.6f - p.y; put(h, c * .9f, ROOF); }
-    { float r, d = dais(p, r); if (d > .3f) put(h, d - .05f, STEP_); else put(h, d, STEP_); }
-    { Block f = paving(p.x, p.z, .92f, 1.25f, .8f, 4); float o = p.y < .1f ? f.out : 0; float silt = .13f * ss(.15f, .75f, ns(V(p.x * .5f, 7, p.z * .5f)) + .7f * ss(-3.2f, -5.2f, p.x) + .35f * ss(9.4f, 10.4f, p.z)) + .012f * ns(V(p.x * 3, 1, p.z * 3)) - .035f; put(h, (p.y - o) * .9f, FLOOR); put(h, (p.y - silt) * .9f, SILT); put(h, p.y + .010f - (PX < .05f ? .0012f * ns(V(p.x * 2, 0, p.z * 4)) : 0), WATER); }
+    put(h, (p.z > AZ + AR + 1.f ? 9.f : 9.6f - p.y) * .9f, ROOF);
+    if (p.y > 1.4f) put(h, p.y - .8f, STEP_); else { float r, d = dais(p, r); if (d > .3f) put(h, d - .05f, STEP_); else put(h, d, STEP_); }
+    if (p.y > .75f) put(h, p.y - .45f, FLOOR); else { Block f = paving(p.x, p.z, .92f, 1.25f, .8f, 4); float o = p.y < .1f ? f.out : 0; float silt = .13f * ss(.15f, .75f, ns(V(p.x * .5f, 7, p.z * .5f)) + .7f * ss(-3.2f, -5.2f, p.x) + .35f * ss(9.4f, 10.4f, p.z)) + .012f * ns(V(p.x * 3, 1, p.z * 3)) - .035f; put(h, (p.y - o) * .9f, FLOOR); put(h, (p.y - silt) * .9f, SILT); put(h, p.y + .010f - (PX < .05f ? .0012f * ns(V(p.x * 2, 0, p.z * 4)) : 0), WATER); }
     // the carpet: down the steps and toward us, rucked, its edges eaten
-    if (p.x > .4f && p.x < 5.2f && p.y < 1.4f) { float cx = 2.35f + .10f * (10 - p.z) * .5f + .06f * sinf(p.z * 1.3f), u = p.x - cx, hw = .98f, y = stepY(p.x, p.z) + .018f; float ruck = .05f * fmaxf(0, sinf(p.z * 2.1f + .8f * sinf(p.x * 1.7f) + .6f)) * ss(.1f, .6f, ns(V(p.x * .7f, 3, p.z * .8f))) + .02f * ns(V(p.x * 2, 3, p.z * 3)); float eat = .16f * fabsf(ns(V(p.z * 1.9f, p.x > cx, 5))) + .07f * fabsf(ns(V(p.z * 7, p.x > cx, 9))); float e = fmaxf(fabsf(u) - hw + eat, fmaxf(4.1f + .3f * ns(V(p.x * 4, 0, 0)) - p.z, p.z - 13.f)); put(h, fmaxf(fabsf(p.y - y - ruck - .012f) - .014f, e) * .6f, CARPET); }
+    if (p.x > .4f && p.x < 5.2f && p.y < 1.4f) { float cx = 2.35f + .10f * (10 - p.z) * .5f + .06f * sinf(p.z * 1.3f), u = p.x - cx, hw = .98f, y = stepY(p.x, p.z) + .018f; float ruck = .05f * fmaxf(0, sinf(p.z * 2.1f + .8f * sinf(p.x * 1.7f) + .6f)) * ss(.1f, .6f, ns(V(p.x * .7f, 3, p.z * .8f))) + .02f * ns(V(p.x * 2, 3, p.z * 3)); float eat = .16f * fabsf(ns(V(p.z * 1.9f, p.x > cx, 5))) + .07f * fabsf(ns(V(p.z * 7, p.x > cx, 9))); float e = fmaxf(fabsf(u) - hw + eat, fmaxf(4.1f + .3f * ns(V(p.x * 4, 0, 0)) - p.z, p.z - 13.f)); put(h, fmaxf(fabsf(p.y - y - ruck - .022f) - .016f, e) * .6f, CARPET); }
     // the cloth of estate: seven lengths on an iron rail across the apse
     if (p.z > 17.5f && p.y > .8f) { float zR = 19.6f; put(h, cylX(p - V(WX, 4.5f, zR), .035f, 3.35f), IRON); for (float x : {-3.3f, 3.3f}) put(h, cone(p, V(WX + x, 4.5f, zR), V(WX + x * 1.0f, 4.55f, zR + 1.6f), .03f, .03f), IRON); static const float LN[] = {2.5f, 2.1f, 2.9f, 1.75f, 1.95f, 2.3f, 2.8f}; for (int i = 0; i < 7; i++) { v3 q = p - V(WX - 2.82f + .94f * i, 4.47f, zR); if (fabsf(q.x) > .9f) { put(h, fabsf(q.x) - .5f, CLOTH); continue; } float f; put(h, hanging(q, .40f, LN[i], .075f, .28f, i * 1.7f + 1, f), CLOTH); } }
     // one of his banners is left on the right wall
@@ -80,20 +83,21 @@ static const Lamp LAMPS[] = {
   {{1.5f, 5.4f, 18.6f}, {.70f, .86f, .92f}, 2.6f, 17, 1},     // the wheel's light, spread by the apse
   {{-7.4f, 4.6f, 9.5f}, {.50f, .68f, .68f}, 1.1f, 7, 1},     // green water-light through the aisle windows
   {{-.6f, 4.4f, 3.2f}, {.70f, .72f, .72f}, .8f, 15, 0},       // what comes in behind us
-  {{1.8f, .5f, 9.2f}, {.62f, .80f, .88f}, .7f, 6, 0},        // thrown back up off the floor
+  {{1.8f, .5f, 9.2f}, {.62f, .80f, .88f}, .9f, 7, 0},        // thrown back up off the floor
+  {{1.5f, 2.4f, 16.0f}, {.60f, .76f, .84f}, 1.2f, 7, 0},      // and off the dais, under the cloths
 };
-#define NLAMP 4
+#define NLAMP 5
 static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; float n1 = ns(p * .8f), n2 = fbm(p * 4.f, 3), drip = ss(.15f, .6f, ns(V(p.x * 2.4f, p.y * .2f, p.z * 2.4f)));
-  auto stone = [&](Block b, float y, v3 q) { v3 c = mix3(hex(0x55625f), hex(0x7d8276), b.h); c = mix3(c, hex(0x7a6a50), .55f * ss(.62f, .95f, b.h2)); s.al = c * (1 + .2f * n2) * (.9f + .2f * b.h2); s.ln = .7f * ss(.016f, .004f, b.edge); s.al = mix3(s.al, s.al * V(.55f, .66f, .64f), .75f * drip); s.wet = .25f + .5f * drip; s.al = mix3(s.al, hex(0x2c4038), .5f * ss(1.1f, .2f, y + .3f * n1)); float sh = 0; crust(q, id0 >= 2000 ? .8f * ss(.85f, .35f, y) : .7f * ss(2.0f, .8f, y) * ss(-.5f, .3f, n1), sh); if (sh > 0) s.al = mix3(hex(0x8c9188), hex(0xb7b6a4), sh); float salt = ss(.10f, .02f, fabsf(y - 2.05f + .1f * ns(p * 2.f))) * ss(-.2f, .3f, ns(p * 4.f)); s.al = mix3(s.al, hex(0xaab2aa), .6f * salt); };
+  auto stone = [&](Block b, float y, v3 q) { v3 c = mix3(hex(0x55625f), hex(0x7d8276), b.h); c = mix3(c, hex(0x7a6a50), .55f * ss(.62f, .95f, b.h2)); s.al = c * (1 + .2f * n2) * (.9f + .2f * b.h2); s.ln = .7f * ss(.016f, .004f, b.edge); s.al = mix3(s.al, s.al * V(.55f, .66f, .64f), .75f * drip); s.wet = .25f + .5f * drip; s.al = mix3(s.al, hex(0x2c4038), .5f * ss(1.1f, .2f, y + .3f * n1)); float sh = 0; crust(q, id0 >= 2000 ? .9f * ss(.85f, .35f, y) : .7f * ss(2.0f, .8f, y) * patchy(p), sh); if (sh > 0) s.al = mix3(hex(0x8c9188), hex(0xb7b6a4), sh); float salt = ss(.10f, .02f, fabsf(y - 2.05f + .1f * ns(p * 2.f))) * ss(-.2f, .3f, ns(p * 4.f)); s.al = mix3(s.al, hex(0xaab2aa), .6f * salt); };
   if (s.id == WALL) { WS w = wall(p); Block b = ashlar(w.u, w.v, .52f, .95f, .75f, 11 + w.k); stone(b, p.y, V(w.u, w.v, w.k)); }
-  else if (s.id == PIER) { Block b = {0, 9, .5f, .5f, 0, 0}; v3 q = p; if (id0 >= 2000) { if (p.x < 0) { float a = atan2f(p.x + 2.62f, 3.5f - p.z); b = ashlar(a * .56f, p.y, .62f, 1.4f, .7f, 5); } } else for (float z : PZ) if (len2(p.x - PX0, p.z - z) < 1.4f) { float an = atan2f(p.x - PX0, z - p.z); b = ashlar(an * .74f, p.y, .72f, 1.2f, .6f, (int)(z * 3)); q = V(an * .74f, p.y, z); } stone(b, p.y, q); if (p.z > AZ + 4) s.al = hex(0x59686a) * (1 + .2f * n2); }
+  else if (s.id == PIER) { Block b = {0, 9, .5f, .5f, 0, 0}; v3 q = p; if (id0 >= 2000) { if (p.x < 0) { float a = atan2f(p.x + 3.02f, 3.5f - p.z); b = ashlar(a * .43f, p.y, .62f, 1.4f, .7f, 5); } } else for (float z : PZ) if (len2(p.x - PX0, p.z - z) < 1.4f) { float an = atan2f(p.x - PX0, z - p.z); b = ashlar(an * .74f, p.y, .72f, 1.2f, .6f, (int)(z * 3)); q = V(an * .74f, p.y, z); } stone(b, p.y, q); if (p.z > AZ + 4) s.al = hex(0x59686a) * (1 + .2f * n2); }
   else if (s.id == FLOOR) { Block f = paving(p.x, p.z, .92f, 1.25f, .8f, 4); s.al = mix3(hex(0x4e5d5e), hex(0x6b736c), f.h) * (1 + .18f * n2); s.ln = .75f * ss(.018f, .005f, f.edge); s.wet = .8f; s.gl = 26; float c = ns(V(p.x * 1.6f + 1.5f * f.h, 3, p.z * 1.6f)); if (f.h2 > .8f) s.ln = fmaxf(s.ln, .5f * ss(.03f, .008f, fabsf(c))); }
   else if (s.id == SILT) { s.al = mix3(hex(0x4c5450), hex(0x5f645a), .5f + .5f * ns(p * 2)) * (1 + .15f * n2); s.wet = .3f; float r = fr(p.x * 3.2f + 1.4f * ns(V(p.x, 0, p.z * 2)) + p.z * .8f); s.ln = .25f * ss(.08f, .03f, fminf(r, 1 - r)); }
   else if (s.id == STEP_) { float r = len2(p.x - 2.2f, p.z - 18.4f), a = atan2f(p.x - 2.2f, 18.4f - p.z); int i = r > 7.85f ? 0 : r > 7.2f ? 1 : r > 6.55f ? 2 : 3; float c = fr(a * 6.f + h1(i, 3)); s.al = mix3(hex(0x5b6968), hex(0x767d75), h1(i, (int)floorf(a * 6.f + h1(i, 3)))) * (1 + .18f * n2); s.ln = .7f * ss(.012f, .003f, fminf(c, 1 - c)); s.wet = .6f; }
   else if (s.id == WATER) { s.al = hex(0x0a1218); s.wet = 1; s.gl = 160; }
   else if (s.id == CLOTH) { s.al = mix3(hex(0x24387a), hex(0x3a539c), .5f + .5f * ns(p * 2.2f)) * (1 + .15f * n2); s.al = mix3(s.al, hex(0x3c4a4a), .55f * ss(.1f, .6f, ns(V(p.x * 3, p.y * 1.1f, p.z * 3) + V(3, 3, 3)))); s.wet = .3f; s.gl = 8; if (p.z > 17) { float y = 4.47f - p.y, x = fabsf(fr((p.x - WX + 2.82f + .47f) / .94f) - .5f) * .94f; if (fabsf(x - .31f) < .012f) s.al = hex(0x9a8344), s.ln = 0; (void)y; } }
   else if (s.id == CARPET) { float cx = 2.35f + .10f * (10 - p.z) * .5f + .06f * sinf(p.z * 1.3f), u = p.x - cx; s.al = mix3(hex(0x22356f), hex(0x33498a), .5f + .5f * ns(p * 1.8f)) * (1 + .15f * n2); float b1 = fabsf(fabsf(u) - .70f), b2 = fabsf(fabsf(u) - .62f); if (b1 < .022f) s.al = hex(0x8f7a45) * (1 + .2f * n2); if (b2 < .008f) s.al = hex(0x7a6a42); float lz = fr(p.z * 1.1f) - .5f, loz = fabsf(lz / 1.1f) + fabsf(u) * .9f; if (fabsf(loz - .30f) < .014f || loz < .05f) s.al = mix3(s.al, hex(0x7f7048), .8f); s.al = mix3(s.al, hex(0x46504a), .7f * ss(.0f, .5f, ns(p * 1.1f + V(5, 0, 2)))); s.wet = .35f; s.gl = 8; }
-  else if (s.id == GLASS) { float k = .5f + .5f * ns(V(p.x * .9f, p.y * .9f, 1)); s.al = mix3(hex(0x8fb4bc), hex(0xd6ecec), sat(k * .7f + .3f * (p.y - 4.2f) / 4)); s.em = V(.35f, .35f, .35f); float x = p.x - WX, y = p.y - WY; int c = (int)floorf(x * 4 + y * 1.2f) * 7 + (int)floorf(y * 4 - x * 1.2f); if (h1(c, 5) < .14f) s.al = mix3(s.al, hex(0x4f7fae), .6f); if (h1(c, 9) < .08f) s.al = s.al * .5f; }
+  else if (s.id == SKY) { v3 r = -s.v; float X = r.x / r.z * 21.8f, Y = EYE_ + r.y / r.z * 21.8f, x = X - WX, y = Y - WY; float k = .5f + .5f * ns(V(X * .9f, Y * .9f, 1)); s.al = mix3(hex(0x9fc6cc), hex(0xe2f4f2), sat(k * .6f + .4f * (y + 2) / 4)); int c = (int)floorf(x * 2.5f + y * .75f + .5f) * 7 + (int)floorf(y * 2.5f - x * .75f + .5f); if (h1(c, 5) < .12f) s.al = mix3(s.al, hex(0x3f73b0), .65f); else if (h1(c, 9) < .10f) s.al = mix3(s.al, hex(0x2f4a58), .7f); }   // what glass is left
   else if (s.id == LEAD) { s.al = hex(0x1c2426); }
   else if (s.id == GOLD) { s.al = mix3(hex(0x9a7d38), hex(0xd6b465), .5f + .5f * n2); s.wet = 1; s.gl = 14; s.em = V(0, 0, 0); }
   else if (s.id == WOODM) { float g = fr((id0 >= 1000 ? atan2f(p.z - 8.7f, p.x + .35f) * 6 : p.x * 20) + 0 * n1); s.al = mix3(hex(0x5c5040), hex(0x74664e), .5f + .5f * n2); s.ln = .25f * ss(.1f, .03f, fminf(g, 1 - g)) * (ns(p * 6) > 0); s.wet = .4f; s.al = mix3(s.al, hex(0x3a4a3e), .5f * ss(.35f, .0f, p.y)); }
