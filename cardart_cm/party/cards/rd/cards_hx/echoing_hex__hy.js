@@ -11,7 +11,7 @@ module.exports = () => {
   PV.cloak(C, F);
   X.boulder(C, [[330, 600], [340, 520], [392, 462], [470, 450], [560, 468], [606, 522], [612, 600]]);
   const A1 = { m: [399, 272] };
-  const o = { at: [100, 410], scale: 1.12, hide: ['pin', 'poppet'] }; U.feetShadow(C, [110, 260], 604); const R = U.fit(C, 'hexweaver', { torso: 19, head: -6 }, o, { n: [A1.m[0] + 6, A1.m[1] + 92], f: [A1.m[0] + 60, A1.m[1] + 10], feet: { n: [30, 588], f: [184, 584] } }); K.lit(C, () => R.draw(), { dx: 6, dy: 3, rim: '#c8f4e8' });
-  X.seaShell(C, [492, 350], 122, -140, -1, { lit: [0.6, -0.7] }); R.top(['head']); R.top(['forearm_n', 'hand_n']);
+  const o = { at: [100, 410], scale: 1.12, hide: ['pin', 'poppet', 'hand_n'] }; U.feetShadow(C, [110, 260], 604); const R = U.fit(C, 'hexweaver', { torso: 19, head: -6 }, o, { n: [330, 330], f: [A1.m[0] + 60, A1.m[1] + 10], feet: { n: [30, 588], f: [184, 584] } }); K.lit(C, () => R.draw(), { dx: 6, dy: 3, rim: '#c8f4e8' });
+  X.seaShell(C, [492, 350], 122, -140, -1, { lit: [0.6, -0.7] }); R.top(['head']); R.top(['forearm_n']); { const h = R.J('hand_n'), a = U.ang(R.J('forearm_n'), h); require('../parts_hxu').palm6(C, h, a - 8, 1.12, { open: 0.7 }); require('../parts_hx4').wristRag2(C, h, a, 20); }
   return C.svg();
 };

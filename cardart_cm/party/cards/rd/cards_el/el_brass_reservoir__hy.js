@@ -6,7 +6,7 @@ const { K, A, PV, M, E, E6, hy, f, smooth, foe7, brassHill, reservoir, ladder, g
 module.exports = (course = 'fire') => {
   const C = hy.card('el_brass_reservoir', { land: [760, 420], course }), cl = M.CC[course][3], hl = brassHill(C, { sun: [1010, 424] }), T = reservoir(C, { cx: 480 }), BR = { col: '#a8762a', dark: '#2c1c08', lite: '#ffe29a', w: 4.6, lx: 1 };
   const lad = ladder(C, [214, 566], [292, 62], 50, 14), s = 0.44, a = lad(6), b = lad(7), piv = [372, 210], tip = [314, 200], hp = [a[0] + 2, a[1] - 312 * s];
-  const m = M.mage(C, { torso: 5, head: 4 }, { at: hp, scale: s, course, bag: false, lit: { dx: -2.5, dy: 2 }, legs: { n: { a: [a[0] - 6, a[1] - 12] }, f: { a: [b[0] + 8, b[1] - 12] } } }, { f: { to: [lad(11.1)[0] + 25, lad(11.1)[1]], grip: 82, bend: 1, len: 1.2 }, n: { to: tip, grip: 22, bend: 1, len: 1 } });
+  const m = M.mage(C, { torso: 5, head: 4 }, { at: hp, scale: s, course, bag: false, lit: { dx: -2.5, dy: 2, solid: 1 }, legs: { n: { a: [a[0] - 6, a[1] - 12] }, f: { a: [b[0] + 8, b[1] - 12] } } }, { f: { to: [lad(11.1)[0] + 25, lad(11.1)[1]], grip: 82, bend: 1, len: 1.2 }, n: { to: tip, grip: 22, bend: 1, len: 1 } });
   m.draw({ near: false }); m.top('f', ['hand']);
   // the cock on the tank's flank, its spout, the lever in his fist
   const mo = [566, 290], dg = 40, r = 34, pipe = () => { A.tube(C, [[420, 206], [420, 244]], 46, 46, BR); A.tube(C, [[372, 226], [460, 226], [516, 244], [556, 281]], 50, 56, BR); for (const x of [396, 446]) A.tube(C, [[x - 7, 226], [x + 7, 226]], 64, 64, BR); }; pipe();

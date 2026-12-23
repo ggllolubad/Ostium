@@ -11,7 +11,7 @@ module.exports = () => {
   H.paintedMask(C, [h[0] + 40, h[1] + 14], 58, 84, 8, 1);
   const cv = M.cleaver([540, 400], [664, 440], [716, 322], 30, -1, 1.25); U.LOG('glam ' + JSON.stringify([cv.bite, cv.edge]));
   { const b = [[790, 430], [826, 446], [862, 448]]; T3.slit(C, b, 10); for (const [q, w, k] of [[[[806, 440], [800, 480], [806, 524]], 7, 1], [[[830, 448], [834, 500], [828, 566]], 9, 2], [[[850, 450], [852, 478], [848, 506]], 6, 3]]) H.bloodRun(C, q, w, k); for (const [x, y, r, a] of [[768, 440, 8, 160], [742, 430, 6, 175], [752, 466, 7, 150], [716, 452, 5, 165], [780, 480, 6, 130], [728, 486, 5, 150]]) H.flung(C, [x, y], r, a, { col: '#ae1f15', ink: '#2c0403', dot: '#ffd0c0' }); }
-  const o = { at: [150, 470], scale: 1.2, hide: ['pin', 'poppet', 'hand_f'] }, gn = [118, 392], gf = [384, 296], R = U.fit(C, 'hexweaver', { torso: 14, head: 2 }, o, { n: gn, f: gf }); K.lit(C, () => { R.draw(); O.palm(C, U.L2(R.J('forearm_f'), R.J('hand_f'), 0.95), U.ang(R.J('forearm_f'), R.J('hand_f')) + 14, 1.15, { spread: 0.7, curl: 0.15 }); }, { dx: 7, dy: 4, rim: lit });
+  const o = { at: [150, 470], scale: 1.2, hide: ['pin', 'poppet', 'hand_f', 'upperarm_n', 'forearm_n', 'hand_n'] }, gn = [118, 392], gf = [384, 296], R = U.fit(C, 'hexweaver', { torso: 14, head: 2 }, o, { n: gn, f: gf }); K.lit(C, () => { R.draw(); require('../parts_hxu').palm6(C, R.J('hand_f'), U.ang(R.J('forearm_f'), R.J('hand_f')) + 10, 1.2, { palm: true }); }, { dx: 7, dy: 4, rim: lit });
   S.curtain(-1); S.lights();
   return C.svg();
 };

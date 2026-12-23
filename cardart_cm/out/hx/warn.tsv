@@ -228,3 +228,5 @@ backed_with_silver	anatomy: ankle_n turned -92 degrees from rest (allowed -50..5
 sin_eater	anatomy: elbow_f at -175 degrees (allowed -160..81)
 hedge_charm	upperarm_n crosses the face
 hedge_charm	anatomy: ankle_f turned -74 degrees from rest (allowed -50..50)
+turn_the_glass	anatomy: shoulder_n at -75 degrees (allowed -75..190)
+glint	head 216,47,369,233 not wholly in the window

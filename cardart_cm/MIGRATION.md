@@ -31,7 +31,7 @@ A builder takes 8 to 10 cards a round and its own parts file; retire it near 600
 - **Imagery:** raise only what an ordinary player would see unprompted or what he ruled out by name. "Defenceless foe with raised hands" is far-fetched to him: no weapon rule.
 - **Hexweaver:** face A2 is approved for everywhere. Here: her cards only. Her in-game figure, three paths, portraits and cover are the OTHER chat's work (sheets/hexface/install/INSTALL.md); do not touch the heroes here.
 - Judgment is mine on the rest: Witness Against It, Auto-da-fe, Blood Feather get the new pictures; Under Oath, Line Them Up, Clean Copy, Censer, Borrowed Strength, Stolen Hour keep theirs.
-- He wants to SEE the redrawn self-damage cards before they go live. Sheet of all eight sent 22 Dec about 22:30 (Blood Offering, Blood Pact, Crow Skull, Old Wounds, Pricked Thumb, Blood Debt, Cleansing Flame, Blood Feather); no answer yet. Their drawing faults (m50) may be repaired meanwhile.
+- **The eight redrawn self-damage cards are APPROVED (Cole, 22:45)** (Blood Offering, Blood Pact, Crow Skull, Old Wounds, Pricked Thumb, Blood Debt, Cleansing Flame, Blood Feather): blood sacrifice reads, the act is not shown. Keep the pictures; mend only the drawing faults of m50. They are the model for later cards of this kind.
 
 ## THE BAR (Cole, 2026-12-22, 19:47). Replaces every softer reading of "A-"
 > "I want little to no comment of criticism on any of the art in the game." A- means the only remarks left are matters of taste or finish: a hue that might differ, how one part of a garment looks, an item that may not suit this character best.

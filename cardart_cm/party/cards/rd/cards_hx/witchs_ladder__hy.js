@@ -9,9 +9,9 @@ module.exports = () => {
     const M = Y.foe(C, [[850, 640], [848, 570], [838, 500], [820, 440], [800, 404]], 0.5, -1, { L, lit: '#ffd8b0', eyes: 'wide', seed: 6, head: 4 }); M.arm([798, 452], [738, 474], [700, 426], 'open', true); M.cleaver([856, 450], [910, 476], [944, 432], -52, 1, 1.2);
     [[812, 490], [858, 498], [806, 540], [836, 466], [872, 548], [838, 534]].forEach(([x, y], i) => { const [a, b] = COL[i]; PV.halo(C, [x, y], 40, 0.55, a); C.raw(`<ellipse cx="${x}" cy="${y + 1}" rx="13" ry="7" fill="${b}" stroke="${a}" stroke-width="4"/>`); PV.flames(C, [{ b: [x - 6, y + 3], a: -100, L: 26, w: 12, s: 4, ph: i }, { b: [x + 7, y + 3], a: -80, L: 23, w: 11, s: -4, ph: i + 2 }, { b: [x, y + 5], a: -90, L: 38, w: 16, s: 4, ph: i + 1 }], { cols: [a, a, b, '#ffffff'], glow: 0 }); }); });
   w.frame(); w.sill();
-  const cord = [[424, 122], [476, 166], [600, 192], [770, 198], [940, 182], [1098, 118]]; const c = U.ropeLine(C, cord, 10, { col: '#c0a070' }); Y.nail(C, [424, 120], 1.2); Y.nail(C, [1098, 116], 1.2); for (const e of [[424, 122, 60], [1098, 118, 120]]) U.frayed(C, [e[0], e[1] + 6], e[2] + 30, 26, 7, 4);
+  const cord = [[456, 104], [496, 160], [600, 192], [770, 198], [940, 182], [1098, 118]]; const c = U.ropeLine(C, cord, 10, { col: '#c0a070' }); Y.nail(C, [456, 102], 1.2); Y.nail(C, [1098, 116], 1.2); for (const e of [[456, 104, 60], [1098, 118, 120]]) U.frayed(C, [e[0], e[1] + 6], e[2] + 30, 26, 7, 4);
   const fea = (p, a, col, i) => { Y.plume(C, [p[0], p[1] + 8], 90 + a, 112, 21, col, { seed: 4 + i * 3, bend: i % 2 ? 0.09 : -0.09 }); Y.tieOn(C, p); }, at = x => c.reduce((m, p) => Math.abs(p[0] - x) < Math.abs(m[0] - x) ? p : m); [[1020, 5], [928, 4], [836, 3], [744, 2], [652, 1]].forEach(([x, i], j) => fea(at(x), (j % 2 ? 6 : -7), COL[i][0], i)); 
-  const o = { at: [252, 476], scale: 1.3, hide: ['pin', 'poppet'] }, n = [506, 262], fr = [574, 180], R = U.fit(C, 'hexweaver', { torso: 4, head: -10 }, o, { n, f: fr }); K.lit(C, () => R.draw(), { dx: 8, dy: 3, rim: '#ffd8b0' });
+  const o = { at: [244, 486], scale: 1.3, hide: ['pin', 'poppet'] }, n = [506, 262], fr = [574, 180], R = U.fit(C, 'hexweaver', { torso: 4, head: -10 }, o, { n, f: fr }); K.lit(C, () => R.draw(), { dx: 8, dy: 3, rim: '#ffd8b0' });
    fea(at(530), 2, COL[0][0], 0); R.top(['hand_f']); R.top(['forearm_n', 'hand_n']);
   PV.flipCard(C); return C.svg();
 };
