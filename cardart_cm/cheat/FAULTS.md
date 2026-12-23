@@ -123,3 +123,4 @@ No angular letter S (in a painted initial or on a seal): it is the sig rune. No 
 - a foe's pale upright cleaver with one hole reads as a phone at card size: (2026-12-22) steelCleaver in parts_hx.js is now a long dark rectangle, square top corner with a small hole, wooden neck and iron collar, heel dropping below the fist, bright edge (a rounded one read as a hand mirror): a new render cures it. At the very end re-render every finished card that uses it.
 - bare trees with straight PAIRED raised branches = life rune (barred): crooked, uneven, alternate branches.
 - the foe's raised hand (parts_fix3.handUp): the cuff's lip is faint now, so the wrist comes OUT of the sleeve: a new render cures old cards.
+- WARNING for every helper: CM/party and parts of CM/party/cards are SYMLINKS into /home/claude/ostium (the game). Writing through one changes the game. Check with ls -l; copy with cp -L.

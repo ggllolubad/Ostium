@@ -1,31 +1,18 @@
 'use strict';
-// Steady Hand. Chain: the alchemist stands square and holds his far arm out dead level -> from his fist hangs the
-// plumb line, straight as a rule, the brass bob at rest -> its point hangs a finger above the very middle of the
-// mouth of a phial standing on a stone block: a hand steady enough to dose it to the drop (Improve 1 flask).
-// Anchors: the line's top end is in the rig's measured far fist and the line hangs straight down from it; the phial
-// is placed FROM the bob (its mouth straight under the bob's point); the block's top is placed from the phial's foot.
-// Layers: block -> phial -> the alchemist -> plumb line and bob -> his fist over the line's end -> the glint.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, f, poly, smooth, INK } = K;
+// Steady Hand (repair 2026-12-22: the hand could not be seen). Seen close, in the masons' drawing house. His arm is out dead level, a plumb line pinched between finger and thumb -> the brass bob at its end hangs
+// quite still -> its point stands a finger over the very middle of a little bottle's mouth: a hand steady enough to dose it to the drop.
+// Anchors: one plumb line through the pinch (asked of the arm): string, bob, the bottle's mouth. Layers: drawing house -> him -> block, bottle -> string and bob, fingers.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M4 = require('../parts_al4'), A2 = require('../parts_al2'), A5 = require('../parts_al5'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_steady_hand', { land: [640, 300] });
-  P.inkDefs(C);
-  const scale = 0.86, at = [330, 598 - 262 * scale], base = { torso: -3, head: 8, upperarm_n: 6, forearm_n: -4 }, o = { at, scale, hide: ['flask'], hand: 'hand_f' };
-  const R0 = A.hero(C, base, o), sh = R0.J('upperarm_f'), L0 = Math.hypot(R0.J('forearm_f')[0] - sh[0], R0.J('forearm_f')[1] - sh[1]) + Math.hypot(R0.J('hand_f')[0] - R0.J('forearm_f')[0], R0.J('hand_f')[1] - R0.J('forearm_f')[1]);
-  const bf = A.reach(C, base, 'f', [sh[0] + L0 * 0.985, sh[1] + L0 * 0.02], Object.assign({ bend: [-30, 0] }, o), { ua: [-90, 150, 3], fa: [-150, 90, 3] });
-  const R = A.hero(C, bf.pose, o), fist = R.fist('f');
-  // the plumb line from his fist, straight down; the bob's point is where everything below is placed from
-  const id = 'al_steady_hand', top = [fist[0] + 2, fist[1] + 4], Lp = 270, H = A.hold(C, id, [168, 8], [168, 1086], top, 90, Lp, { skip: true }), tip = H.at([168, 1088]);
-  const k = 0.9, mouth = [tip[0], tip[1] + 11], foot = mouth[1] + 102 * k;
-  S.slab(C, mouth[0] - 150, mouth[0] + 170, foot - 22, foot + 16, { col: '#6f6a60', inset: 40 });
-  P.ground(C, mouth[0] + 4, 34, foot + 1, 0.5);
-  A.phial(C, mouth, 0, k, { liq: '#7a2a8c', level: mouth[1] + 46 });
-  P.ground(C, at[0] + 10, 150, 600, 0.45);
-  R.put();
-  A.pin(C, id, H.ip, H.cp, H.a, H.s);
-  R.over(['hand_f']);
-  // the bob at rest: one hard glint on its shoulder, and the point's faint mirror in the phial's lip
-  C.glow(tip[0], tip[1] - 60, 46, '#ffe9a8', 0.35);
-  C.raw(`<path d="M${f(tip[0] - 7)},${f(mouth[1] + 3)}h14" stroke="#fff6d8" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>`);
-  require('fs').appendFileSync(process.env.AL_DBG || '/dev/null', `steady reach ${bf.d.toFixed(1)} fist ${fist.map(Math.round)} tip ${tip.map(Math.round)}\n`);
+  const C = hy.card('al_steady_hand', { land: [760, 270] });
+  M4.lay(C, () => A5.tracingHouse(C), { wash: ['#0c0a08', 0.26], pool: [760, 300, 360, '#fff0c8', 0.24], dim: 0.55, soften: 1.2 });
+  const o = { at: [250, 792], scale: 1.94, lit: { dx: -7, dy: 6 } }, pose = { torso: 2, head: 9 }, S0 = M4.man(C, pose, o, { f: { to: [700, 240] }, n: {} }).f.S, fA = { to: [S0[0] + 352, S0[1] - 128], hand: 'pinch', front: true, turn: 24 }, pp = M4.man(C, pose, o, { f: fA, n: {} }).pinch('f'), X = pp[0];
+  const by = 330, bh = 116, tip = by + bh, my = tip + 13, ft = my + 116;
+  // the block, dressed stone, the bottle on it
+  A2.shadow(C, X + 10, 612, 230, 14, 0.7); A5.poly(C, [[X - 168, ft - 18], [X + 178, ft - 18], [X + 214, ft + 14], [X - 200, ft + 14]], '#b0a68e', 4.6); A5.poly(C, [[X - 200, ft + 14], [X + 214, ft + 14], [X + 214, 640], [X - 200, 640]], '#776e5c', 4.6); for (let i = 0; i < 26; i++) { const x = X - 190 + C.r() * 390, y = ft + 18 + C.r() * 30; A5.line(C, [[x, y], [x + 9, y + 7]], 2, C.r() < 0.5 ? '#4a4338' : '#b8ae96', 0.6); } A5.line(C, [[X - 160, ft - 12], [X, ft - 11], [X + 168, ft - 12]], 2.4, '#efe6cc', 0.5); C.raw(`<ellipse cx="${f(X + 12)}" cy="${f(ft + 1)}" rx="58" ry="8" fill="#000" opacity="0.55" filter="url(#soft)"/>`);
+  A5.vessel(C, [X, ft], [[0, 36], [7, 42], [58, 42], [76, 34], [88, 18], [106, 16], [112, 21], [116, 21]], { liq: '#7a3a9c', liqLite: '#d8a0f0', level: 52, thick: 4.4 });
+  // string and bob go up between finger and thumb
+  const R = M4.man(C, pose, o, { f: Object.assign({ held: C2 => { A5.bob(C2, [X, pp[1] - 12], by - pp[1] + 12, bh); } }, fA), n: {} }); PV.halo(C, [X, by + 60], 120, 0.4, '#ffe9a8'); R.put();
+  C.raw(`<path d="M${f(X - 9)},${f(my + 1)}q9,3 18,0" stroke="#fff6d8" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.8"/>`);
   return C.svg();
 };

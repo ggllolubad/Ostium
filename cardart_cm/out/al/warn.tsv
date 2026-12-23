@@ -83,3 +83,5 @@ fl_draught	n falls 14 px short
 fl_fire	foe height 1000 outside 330..560
 al_hurled_pitch	f grip 18 deg off what the wrist can turn
 al_hurled_pitch	n grip 27 deg off what the wrist can turn
+al_refill	f grip 29 deg off what the wrist can turn
+al_refill	f grip 29 deg off what the wrist can turn

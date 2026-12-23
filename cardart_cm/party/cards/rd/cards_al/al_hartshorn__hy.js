@@ -1,57 +1,26 @@
 'use strict';
-// Hartshorn. Chain: the alchemist (close, from the waist, facing left) holds a stag's antler by the beam above its burr
-// in his far fist, out over the brazier -> with the lancet in his near fist he scrapes the beam's under side -> the pale shavings curl off the blade and
-// fall into a small crucible standing in the brazier's coals -> the heated horn gives off its sharp white salts, rising
-// out of the crucible's mouth: smelling salts in the making (A hero sheds 3 stress; Brew Smelling Salts).
-// Anchors: the antler is drawn in its own frame with its grip point in the rig's measured far fist; the scrape point
-// is a point of the antler's beam mapped to the card; the crucible is placed FROM that point (its traced mouth's centre
-// straight under it, trace/al__al_base_to_gold.json) and the brazier from the crucible (its traced coals round the
-// crucible's foot, trace/al__al_cauterize.json); the lancet runs from the near fist to the scrape point.
-// Layers: brazier -> crucible -> the inside of its mouth and the shavings in it -> coals over the crucible's foot ->
-// the alchemist -> antler -> far fist over it -> lancet -> near forearm and fist over it -> falling shavings -> the salts.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, f, poly, smooth, INK } = K;
+// Hartshorn (repair 2026-12-22). A hunters' log house in winter. He holds a stag's antler by its burr, the beam out over the bench, and scrapes its under side with a knife -> pale shavings curl off the edge
+// and fall into the crucible standing in a dish of coals -> the heated horn gives off its sharp white salts: smelling salts in the making. Mirrored: he faces left.
+// Anchors: the scrape is a point of the antler; knife, falling shavings and crucible are placed from it. Layers: lodge -> him -> bench -> coals, crucible -> antler, far fist -> knife, near fist -> shavings, salts.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M4 = require('../parts_al4'), BW = require('../parts_bw'), A2 = require('../parts_al2'), A5 = require('../parts_al5'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_hartshorn', { land: [520, 260] });
-  P.inkDefs(C);
-  const dbg = process.env.AL_DBG || '/dev/null';
-  // the alchemist from the waist up at the right, facing left
-  const scale = 1.3, at = [800, 580], base = { torso: 4, head: -8 }, o = { at, scale, hide: ['flask'], mirror: true, hand: 'hand_n' };
-  const bf = A.reach(C, base, 'f', [596, 360], Object.assign({ bend: [0, 165] }, o), { ua: [-180, 180, 5], fa: [-165, 165, 5] });
-  const R1 = A.hero(C, bf.pose, o), ff = R1.fist('f');
-  // the antler in his far fist, its beam laid out to the left over the crucible
-  const ak = 1.05, aa = -66;
-  const grip = [2, -16], rr = aa * Math.PI / 180, aAt = q => { const x = q[0] - grip[0], y = q[1] - grip[1]; return [ff[0] + (x * Math.cos(rr) - y * Math.sin(rr)) * ak, ff[1] + (x * Math.sin(rr) + y * Math.cos(rr)) * ak]; };
-  const scrape = aAt([-6, -124]), bladeOn = aAt([-10, -112]);
-  // the near fist below and to the right, the lancet's edge up against the beam's under side
-  const bn = A.reach(C, bf.pose, 'n', [scrape[0] + 100, scrape[1] + 110], Object.assign({ bend: [0, 165] }, o), { ua: [-180, 180, 5], fa: [-165, 165, 5] });
-  const R = A.hero(C, bn.pose, o), nf = R.fist('n');
-  // the crucible straight under the scrape, standing in the brazier's coals
-  const cs = 0.115, mouthC = A.cen(A.traced('al_base_to_gold', 'mouth')), mouthAt = [scrape[0] - 6, scrape[1] + 150];
-  const HC = { ip: mouthC, cp: mouthAt, a: 0, s: cs, at: A.at(mouthC, mouthAt, 0, cs) }, foot = HC.at([380, 1040]);
-  const bs = 0.34, coalC = A.cen(A.traced('al_cauterize', 'coals')), coalAt = [foot[0] + 8, foot[1] - 6], HB = { at: A.at(coalC, coalAt, 0, bs) };
-  P.ground(C, coalAt[0], 200, 640, 0.3);
-  A.pin(C, 'al_cauterize', coalC, coalAt, 0, bs);
-  C.glow(coalAt[0], coalAt[1] - 10, 150, '#ff9a40', 0.55);
-  A.pin(C, 'al_base_to_gold', mouthC, mouthAt, 0, cs);
-  // the crucible's mouth: its dark inside, the far wall catching the coals' light, a little heap of shavings in it
-  const mouth = A.tracedAt('al_base_to_gold', 'mouth', HC), mc = A.cen(mouth), mys = mouth.map(q => q[1]), mh = Math.max(...mys) - Math.min(...mys);
-  { const cid = 'cm' + C.id_(); C.def(`<clipPath id="${cid}"><path d="${A.DL(mouth, true)}"/></clipPath>`);
-    C.raw(`<path d="${A.DL(mouth, true)}" fill="#24160e"/><g clip-path="url(#${cid})"><path d="${A.DL(mouth.map(q => [q[0], q[1] + mh * 0.55]), true)}" fill="#6a4630" opacity="0.8"/><path d="${A.DL(mouth.map(q => [q[0], q[1] + mh * 0.75]), true)}" fill="#24160e"/></g><path d="${A.DL(mouth, true)}" fill="none" stroke="${INK}" stroke-width="2"/>`);
-    for (let i = 0; i < 5; i++) A.shaving(C, [mc[0] - 18 + i * 9 + (C.r() - 0.5) * 4, mc[1] + 2 + (i % 2) * 3], C.r() * 360, 0.55 + C.r() * 0.2); }
-  // coals heaped round the crucible's foot, in front of it
-  const near = S.chainOf(A.tracedAt('al_cauterize', 'coals', HB), 'near').filter(q => Math.abs(q[0] - foot[0]) < 70);
-  for (const q of near.filter((q, i) => i % 2 === 0)) S.ember(C, [q[0] + (C.r() - 0.5) * 8, q[1] - 10 - C.r() * 8], 7 + C.r() * 4, { glow: false });
-  R.put();
-  A.antler(C, ff, aa, ak, { grip });
-  R.over(['hand_f']);
-  A.hold(C, 'du_lancet', [215, 575], [806, 10], nf, A.ang(nf, bladeOn), Math.hypot(bladeOn[0] - nf[0], bladeOn[1] - nf[1]));
-  R.over(['hand_n']);
-  // shavings curling off the blade and falling, each its own size and turn, into the crucible's mouth
-  const r = C.r;
-  for (const [t, dx, k, a] of [[0.1, 4, 1.25, 20], [0.33, 14, 0.95, 160], [0.55, -2, 1.1, 260], [0.8, 10, 0.8, 90]]) A.shaving(C, [scrape[0] + (mc[0] - scrape[0]) * t + dx, scrape[1] + 14 + (mc[1] - 16 - scrape[1]) * t], a + r() * 40, k);
-  // the salts going up off the heated horn: sharp white, rising out of the mouth and drawn off to the left, fraying
-  S.smoke(C, [[mc[0] - 8, mc[1] - 8], [mc[0] - 30, mc[1] - 50], [mc[0] - 70, mc[1] - 96], [mc[0] - 130, mc[1] - 150], [mc[0] - 210, mc[1] - 210]], 30, { col: '#f4f3ee', shade: '#a6a49c', op: 0.9 });
-  for (const [dx, k] of [[-10, 1], [4, 0.75]]) P.dry(C, [[mc[0] + dx, mc[1] - 10], [mc[0] + dx - 30 * k, mc[1] - 56 * k], [mc[0] + dx - 70 * k, mc[1] - 100 * k], [mc[0] + dx - 140 * k, mc[1] - 160 * k]], 3, '#ffffff', { dry: 0.8, body: false, op: 0.7, bristles: 2 });
-  require('fs').appendFileSync(dbg, `hartshorn bn ${bn.d.toFixed(1)} bf ${bf.d.toFixed(1)} nf ${nf.map(Math.round)} ff ${ff.map(Math.round)} scrape ${scrape.map(Math.round)} mouth ${mc.map(Math.round)} head ${R.bbox('head').map(Math.round)}\n`);
+  const C = hy.card('al_hartshorn', { land: [470, 330] }), r = PV.rng11(5);
+  M4.lay(C, () => A5.lodge(C), { wash: ['#0a0705', 0.3], pool: [480, 440, 380, '#ffb060', 0.3], dim: 0.6, soften: 1.1 });
+  const fF = [652, 292], aA = 186, L = 330, dry = hy.card('al_hartshorn', { land: [470, 330] }), at = A5.stag(dry, fF, aA, L, { up: -1 }).at, sc = at(0.44, 0.03), fN = [sc[0] + 112, sc[1] + 118];
+  const HORN = C2 => A5.stag(C2, [fF[0] + 34, fF[1] + 4], aA, L, { up: -1, w: 36 }), e = [sc[0] + 34 + 2, sc[1] + 4 + 8];
+  // the knife: butt behind the fist, a plain broad blade laid flat to the horn's under side
+  const KN = C2 => { const a = Math.atan2(e[1] - fN[1], e[0] - fN[0]), c = Math.cos(a), s = Math.sin(a), Q = (x, y) => [fN[0] + x * c - y * s, fN[1] + x * s + y * c], l = Math.hypot(e[0] - fN[0], e[1] - fN[1]); A.tube(C2, [Q(-46, 0), Q(0, 0), Q(38, 0)], 19, 17, { col: '#6e4a2c', dark: '#1c1008', lite: '#d0a070', w: 4 }); A.tube(C2, [Q(38, -12), Q(38, 12)], 9, 9, { col: '#a8843c', dark: '#2a1c08', lite: '#ffe8a8', w: 3 }); const d = smooth([Q(42, -10), Q(l * 0.6, -13), Q(l + 14, -12), Q(l + 34, -4), Q(l + 20, 5), Q(l * 0.6, 9), Q(42, 9)], true, 0.5); C2.raw(`<path d="${d}" fill="#8e979c" stroke="${INK}" stroke-width="4.4" stroke-linejoin="round"/>`); A5.line(C2, [Q(48, 6), Q(l * 0.6, 6), Q(l + 18, 2)], 2, '#3a4448', 0.8); A5.line(C2, [Q(48, -7), Q(l * 0.6, -9.5), Q(l + 14, -9), Q(l + 29, -4)], 4, '#ffffff', 0.92); };
+  const o = { at: [886, 604], scale: 1.36, mirror: true, lit: { dx: -7, dy: 4, rim: '#ffcf94' } }, R = M4.man(C, { torso: 9, head: 8 }, o, { f: { to: fF, grip: 176, front: true, held: HORN, maxBend: 70 }, n: { to: fN, held: KN, grip: Math.atan2(e[1] - fN[1], e[0] - fN[0]) * 57.3, inline: true, shift: [8, 0] } });
+  R.put(); BW.plankBench(C, 530, 598, { L: [420, 420], lit: '#ffc88a' });
+  // a clay dish of coals, the crucible bedded in it
+  const X = e[0] - 8, B = 566; A2.shadow(C, X + 8, B + 2, 160, 14, 0.7); PV.halo(C, [X, B - 30], 190, 0.6, '#ff9a3a'); const dish = A.lathe(C, [X, B], [[0, 78], [12, 104], [40, 122], [46, 124]], { e: 0.17, col: '#7a4e34', dark: '#1e0f08', lite: '#ffb880', top: 'open', inside: '#2a0f06', w: 4.4 }); PV.coalBed(C, [X, B - 46], 216, 26, { seed: 6, size: 15 });
+  const cr = A.lathe(C, [X, B - 44], [[0, 30], [10, 36], [66, 48], [74, 51]], { e: 0.22, col: '#a4785a', dark: '#2e160c', lite: '#ffcf9c', bounce: '#ff8a30', top: 'open', inside: '#1c0e08', w: 4.4 }), m = cr.top; A.seam(C, cr, 60, { nr: 0 });
+  for (const [x, y, z] of [[-62, 4, 13], [-42, 12, 11], [44, 11, 12], [66, 4, 12], [2, 16, 12], [-20, 15, 10], [24, 15, 10]]) { const p = [X + x, B - 46 + y], q = smooth(Array.from({ length: 7 }, (_, i) => { const t = i / 7 * 6.283; return [p[0] + Math.cos(t) * z * (0.8 + r() * 0.35), p[1] + Math.sin(t) * z * 0.72 * (0.8 + r() * 0.35)]; }), true, 0.5); C.raw(`<path d="${q}" fill="#3a1a10" stroke="#140604" stroke-width="3"/><path d="M${f(p[0] - z * 0.5)},${f(p[1] + z * 0.2)}q${f(z * 0.5)},${f(-z * 0.6)} ${f(z)},${f(-z * 0.1)}" stroke="#ff9a3a" stroke-width="3" fill="none" stroke-linecap="round"/>`); }
+  C.raw(`<path d="${A5.PL(dish.ring(44, -1, 1, 30), false)}" stroke="${INK}" stroke-width="12" fill="none"/><path d="${A5.PL(dish.ring(44, -1, 1, 30), false)}" stroke="#a87250" stroke-width="7" fill="none"/>`);
+  const curl = (p, a, k) => { const q = Array.from({ length: 16 }, (_, i) => { const t = i / 15 * 4.6 + a, z = (9 - i * 0.36) * k; return [p[0] + Math.cos(t) * z, p[1] + Math.sin(t) * z * 0.8 + i * 0.5 * k]; }); C.raw(`<path d="${smooth(q, false)}" stroke="${INK}" stroke-width="${f(7.6 * k)}" fill="none" stroke-linecap="round"/><path d="${smooth(q, false)}" stroke="#f0dfb4" stroke-width="${f(4.2 * k)}" fill="none" stroke-linecap="round"/>`); };
+  for (const [x, y, a] of [[-24, 0, 1], [-6, 3, 3], [14, 0, 5], [28, 3, 0.4]]) curl([m.c[0] + x, m.c[1] + y], a, 0.85);
+  // salts: sharp and white off the hot horn, blown a little to the left
+  PV.steamJet(C, [[m.c[0] - 14, m.c[1] - 6], [m.c[0] - 44, m.c[1] - 60], [m.c[0] - 92, m.c[1] - 130], [m.c[0] - 120, m.c[1] - 230], [m.c[0] - 180, m.c[1] - 330]], 15, 50, { op: 0.62, seed: 6 });
+  R.put({ arms: true }); const top = e[1] + 20; for (const [t, dx, k, a] of [[0.02, -6, 1.15, 0.4], [0.27, 5, 1, 2.6], [0.52, -7, 1.1, 4.4], [0.78, 4, 0.9, 1.2]]) curl([X + 4 + dx, top + (m.c[1] - 14 - top) * t], a, k);
   return C.svg();
 };

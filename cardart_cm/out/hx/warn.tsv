@@ -140,3 +140,26 @@ bear_the_burden	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)
 drink_deep	tilt 0 outside attack 2..8, clamped
 glass_splinters	tilt 0 outside attack 2..8, clamped
 hall_of_mirrors	anatomy: elbow_f at -173 degrees (allowed -160..107)
+the_witchs_glass	head -14,-218,51,-147 not wholly in the window
+the_witchs_glass	head -10,-215,24,-166 not wholly in the window
+doubled_image	anatomy: ankle_f turned -51 degrees from rest (allowed -50..50)
+the_witchs_glass	head -12,-192,45,-129 not wholly in the window
+the_witchs_glass	head -3,-202,30,-146 not wholly in the window
+the_witchs_glass	head -6,-185,24,-143 not wholly in the window
+the_witchs_glass	anatomy: ankle_n turned -83 degrees from rest (allowed -50..50)
+the_witchs_glass	head -4,-171,51,-119 not wholly in the window
+the_witchs_glass	head -11,-171,40,-115 not wholly in the window
+the_witchs_glass	head -3,-186,28,-134 not wholly in the window
+the_witchs_glass	head -5,-175,23,-136 not wholly in the window
+the_witchs_glass	head -6,-167,41,-112 not wholly in the window
+doubled_image	anatomy: ankle_f turned -51 degrees from rest (allowed -50..50)
+drink_deep	tilt 0 outside attack 2..8, clamped
+glass_splinters	tilt 0 outside attack 2..8, clamped
+doubled_image	anatomy: ankle_f turned -51 degrees from rest (allowed -50..50)
+glass_splinters	tilt 0 outside attack 2..8, clamped
+drink_deep	tilt 0 outside attack 2..8, clamped
+drink_deep	tilt 0 outside attack 2..8, clamped
+the_witchs_glass	head -11,-171,40,-115 not wholly in the window
+the_witchs_glass	head -3,-186,28,-134 not wholly in the window
+the_witchs_glass	head -5,-175,23,-136 not wholly in the window
+the_witchs_glass	head -6,-167,41,-112 not wholly in the window

@@ -2,7 +2,7 @@
 // Cupping Glass (repair 2026-12-21). A barber-surgeon's shop by day. The foe is held face-down along the bench, three round glass cups stuck to its back, cloth and
 // flesh drawn up in them and filling dark red -> behind the bench the duelist warms the fourth over a taper, about to set it. Anchor: the foe's back line.
 // Layers: wall, window, shelf, basins -> him -> bench -> foe -> cups -> its arm over the bench's edge -> taper and fourth cup -> his fists.
-const K = require('../r2kit'), F7 = require('../parts_fix7'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), U = require('../parts_du2'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), F7 = require('../parts_fix7'), F8 = require('../parts_fix8'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), U = require('../parts_du2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('du_cupping_glass', { land: [640, 250] }), L = [150, 150], lit = '#f0e2b8';
   U.plaster(C, { L, col: [150, 156, 132], seed: 6 }); U.lattice(C, 56, 40, 236, 262, { gr: 380 });
@@ -16,8 +16,9 @@ module.exports = () => {
   C.raw('<ellipse cx="640" cy="545" rx="560" ry="22" fill="#000" opacity="0.6" filter="url(#soft)"/>'); PV.cloak(C, F);
   // the cups: set on the back's own edge, square to it
   const back = x => { let b = null; for (const p of M.outline) if (p[1] < 460 && (!b || Math.abs(p[0] - x) < Math.abs(b[0] - x))) b = p; return b; };
-  for (const [x, R0, dr, lv, s] of [[398, 46, 0.46, 0.74, 3], [510, 48, 0.64, 0.46, 5], [622, 46, 0.62, 0.26, 8]]) { const p = [x, back(x)[1] + 5]; C.raw(`<path d="M${f(x - R0 * 1.9)},${f(p[1] + 14)}Q${f(x - R0)},${f(p[1] + 8)} ${f(x - R0)},${f(p[1] - 6)}H${f(x + R0)}Q${f(x + R0)},${f(p[1] + 8)} ${f(x + R0 * 1.9)},${f(p[1] + 14)}Z" fill="#15100d"/>`); U.cupGlass(C, p, -90 + (x - 660) * 0.03, R0, { draw: dr, lv, seed: s }); U.runs(C, [[x - R0 * 0.5, p[1] + 10, 38 + s * 5, 4.6], [x + R0 * 0.55, p[1] + 10, 26 + s * 3, 3.6]]); }
-  { const m = { rim: '#c8b890' }; PV.foeHand(C, [247, 552], [-1, -0.06], 1.02, { type: 'open', col: '#0c0807', rim: '#c8b890', op: 0.95, lw: 2.6 }); require('../parts_fix3').clothArm(C, m, [388, 494], [324, 556], [236, 551], [33, 29, 15], { lw: 3, cap: false }); }
+  F8.bareBack(C, Array.from({ length: 12 }, (_, i) => back(334 + i * 32)), 22, 22, { seed: 4 });   // the cloak cut open along the back and turned down
+  for (const [x, R0, dr, lv, s] of [[398, 46, 0.4, 0.62, 3], [510, 48, 0.44, 0.27, 5], [622, 46, 0.38, 0.13, 8]]) { const p = [x, back(x)[1] + 5]; F8.redCup(C, p, -90 + (x - 660) * 0.03, R0, { h: dr, lv, seed: s }); U.runs(C, [[x - R0 * 0.5, p[1] + 10, 38 + s * 5, 4.6], [x + R0 * 0.55, p[1] + 10, 26 + s * 3, 3.6]]); }
+  { const m = { rim: '#c8b890' }; require('../parts_fix3').clothArm(C, m, [388, 494], [324, 556], [236, 551], [33, 29, 15], { lw: 3, cap: false }); F8.openPaw(C, [240, 551], [-0.998, -0.06], 0.98, '#c8b890'); }
   // the taper in his far hand, its flame in the mouth of the fourth cup
   const fl = [cup[0] - 2, cup[1] + 46], hf = R.bbox('hand_f'), te = [(hf[0] + hf[2]) / 2 - 12, (hf[1] + hf[3]) / 2 - 8]; PV.halo(C, fl, 150, 0.7, '#ffb050'); for (const [w, c] of [[16, INK], [10, '#e8dcb4']]) C.raw(`<path d="M${te[0] + 26},${te[1] + 10}L${fl[0] + 8},${fl[1] + 4}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`); PV.flames(C, [{ b: [fl[0] + 4, fl[1] + 4], a: -94, L: 66, w: 24, s: 4, ph: 1 }], { glow: 0.6 });
   U.cupGlass(C, [cup[0], cup[1] - 14], -88, 44, { draw: 0, lv: 0, glow: '#ffb050' }); R.top(['hand_f']); R.top(['forearm_n', 'hand_n']);

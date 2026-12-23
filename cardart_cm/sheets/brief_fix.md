@@ -1,4 +1,5 @@
 # Repair brief (director, 2026-12-22)
+Files under CM/party that are symlinks (ls -l) point INTO the game repository: never write through them; copy with cp -L into your own scratch folder.
 CM = /home/claude/cardart_cm. In every shell first: `export NODE_PATH=$(npm root -g)`.
 Read once each: your section of CM/sheets/bw_repairs.md, CM/sheets/brief_bw.md (rules, grips, THE BAR at its end: the owner's own words, it decides everything), CM/cheat/FAULTS.md, CM/cheat/bw.md; grep CM/cheat/bw_A.md, bw_B.md, bw_c.md, bw_d.md for your cards' helpers.
 grep a function and read its lines; no other whole-file reads.

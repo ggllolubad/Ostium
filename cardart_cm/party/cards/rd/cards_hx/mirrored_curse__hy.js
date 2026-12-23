@@ -10,6 +10,6 @@ module.exports = () => {
     { const M = Y.foe(C, [[790, g], [792, g - 56], [790, g - 110], [780, g - 156], [770, g - 182]], 0.5, -1, { ...o, seed: 9, head: 8 }); M.arm([762, g - 134], [722, g - 98], [702, g - 62], 'open'); M.cleaver([800, g - 134], [838, g - 100], [842, g - 150], -82, 1, 1); z(M); } };
   const P = Z.millPond(C, { by, on }), p = [404, 562];
   Z.curseRings(C, p, [26, 84, 170, 290, 440, 620]);
-  const o = { at: [96, 520], scale: 1.0, rot: 34, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 18, head: -6, skirt: 10 }, o, { n: [214, 526], f: [322, 546], flip: 'f', feet: { n: [-60, 600], f: [-90, 600] } }); K.lit(C, () => R.draw(), { dx: 5, dy: 3, rim: lit }); P.near(352, 540); R.top(['upperarm_n', 'forearm_n', 'hand_n']); R.top(['forearm_f', 'hand_f']); R.top(['head']); Z.whisper(C, [304, 472], [p[0] - 6, p[1] - 6]);
+  const o = { at: [96, 520], scale: 1.0, rot: 34, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 18, head: -6, skirt: 10 }, o, { n: [214, 526], f: [322, 546], flip: 'f', feet: { n: [-60, 600], f: [-90, 600] } }); J.litClean(C, R, { dx: 5, dy: 3, rim: lit }); P.near(352, 540); Z6.clean(C, () => R.top(['upperarm_n', 'forearm_n', 'hand_n'])); Z6.clean(C, () => R.top(['forearm_f', 'hand_f', 'head'])); Z.whisper(C, [304, 472], [p[0] - 6, p[1] - 6]);
   return C.svg();
 };

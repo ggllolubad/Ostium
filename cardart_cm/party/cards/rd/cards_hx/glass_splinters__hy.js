@@ -8,7 +8,7 @@ module.exports = () => {
   M.sword([968, 344], [1052, 384], [1056, 300], -96, 160, 10);
   M.arm([890, 344], [836, 446], [806, 412], null); PV.roundShield(C, [784, 414], 60, 96, -5, { t: 16, lit: '#eafcf6', wood: '#6a4a34', side: -1 });
   const o = { at: [208, 440], scale: 1.16, hide: ['pin', 'poppet', 'upperarm_f', 'forearm_f', 'hand_f'] }, gn = [406, 366], R = U.fit(C, 'hexweaver', { torso: -2, head: 6 }, o, { n: gn }); J.litClean(C, R, { dx: 7, dy: 3, rim: lit }); Z6.farArm(C, [276, 268], [346, 354], [426, 236], 1.16); Z6.overArm(C, R);
-  Z.brokenTall(C, [[432, 92], [560, 66], [566, 602], [440, 574]], hit); Z6.overTop(C, [434, 228], 4, 1.0);
+  Z.brokenTall(C, [[432, 92], [560, 66], [566, 602], [440, 574]], hit); Z6.overTop(C, [432, 230], 4, 0.78);
   let i = 0; const at = (x, y) => Math.atan2(y - hit[1], x - hit[0]) * 57.296; for (const [x, y, l, w] of [[768, 352, 130, 11], [754, 404, 150, 13], [774, 452, 120, 10], [806, 392, 104, 9]]) Z.splinter(C, [x, y], at(x, y), l, w, { seed: ++i + 3, sunk: 0.2 });
   for (const [x, y, l, w] of [[868, 312, 126, 11], [902, 334, 104, 9]]) { U.blood(C, [x + 2, y], 54, 6, x); Z.splinter(C, [x, y], at(x, y), l, w, { seed: ++i + 3, sunk: 0.22, chips: null }); }
   PV.halo(C, hit, 100, 0.8, '#ffffff');

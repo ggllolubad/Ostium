@@ -23,22 +23,30 @@ function drawHead(f, E, variant, { HC = [370, 350], H = 94, hA = 0.55, neck = [3
   const drop = (q, pts) => { const a = hf([q])[0]; return pts.map(([x, y]) => add(a, [x, y])); };   // pixels from a head point: hangs with gravity
 
   // ---- the plait: from under the hair at the nape, forward over the shoulder and down the breast (drawn after the face, before the cap of hair)
-  let plaitAt; const rootS = 34, PLAIT = () => {
-  const pl = [hf([[-0.44, 0.02]])[0], hf([[-0.36, 0.24]])[0], [330, 388], [338, 424], [342, 462], [338, 500], [335, 522]], cur = []; {
+  let plaitAt; const rootS = 24, PLAIT = () => {
+  f.joint('plait', hf([[-0.34, 0.27]])[0], 'head').bone('plait');   // its own bone, so it can hang plumb whatever the head does
+  const pl = [hf([[-0.36, 0.12]])[0], hf([[-0.33, 0.28]])[0], [330, 388], [338, 424], [342, 462], [338, 500], [335, 522]], cur = []; {
     const C = i => pl[Math.max(0, Math.min(pl.length - 1, i))]; for (let i = 0; i < pl.length - 1; i++) for (let k = 0; k < 12; k++) { const t = k / 12, a = C(i - 1), b = C(i), c = C(i + 1), d = C(i + 2); cur.push([0, 1].map(j => 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t * t * t))); } cur.push(pl[pl.length - 1]); }
   const L = [0]; for (let i = 1; i < cur.length; i++) L.push(L[i - 1] + Math.hypot(cur[i][0] - cur[i - 1][0], cur[i][1] - cur[i - 1][1])); const tot = L[L.length - 1];
   const at = s => { s = Math.max(0, Math.min(tot, s)); let i = 1; while (i < L.length - 1 && L[i] < s) i++; const p = lerp(cur[i - 1], cur[i], (s - L[i - 1]) / (L[i] - L[i - 1] || 1)), d = norm(sub(cur[i], cur[i - 1])); return [p, d, [-d[1], d[0]]]; };
-  plaitAt = at; const step = 12, n = Math.floor(tot / step), wid = s => 21 - 7 * (s / tot);
-  { const l = [], r = []; for (let i = 0; i <= 14; i++) { const s = tot * i / 14, [p, , nn] = at(s), w = wid(s) / 2 - 1; l.push(add(p, mul(nn, w))); r.push(add(p, mul(nn, -w))); } f.part([...l, ...r.reverse()], HR({ fill: hairD, inkW: 1.6, inkHeavy: 3 })); }
-  for (let i = 0; i < n; i++) for (const sd of i % 2 ? [1, -1] : [-1, 1]) {
+  plaitAt = at; const step = 12, n = Math.floor(tot / step), wid = s => 25 - 8 * (s / tot);
+  { const l = [], r = []; for (let i = 0; i <= 14; i++) { const s = rootS + (tot - rootS) * i / 14, [p, , nn] = at(s), w = wid(s) / 2 - 1; l.push(add(p, mul(nn, w))); r.push(add(p, mul(nn, -w))); } f.part([...l, ...r.reverse()], HR({ fill: hairD, inkW: 1.6, inkHeavy: 3 })); }
+  for (let i = 1; i < n; i++) for (const sd of i % 2 ? [1, -1] : [-1, 1]) {
     const s = i * step + (sd > 0 ? step / 2 : 0), w = wid(s) / 2, [a, , na] = at(s), [b, , nb] = at(s + step * 0.6), [c, , nc] = at(s + step * 1.25), [d, , nd] = at(s + step * 1.75);
-    f.part([add(a, mul(na, sd * w * 0.8)), add(b, mul(nb, sd * w * 1.12)), add(c, mul(nc, sd * w * 0.85)), add(d, mul(nd, sd * w * 0.12)), add(d, mul(nd, -sd * w * 0.3)), add(c, mul(nc, -sd * w * 0.42)), add(b, mul(nb, -sd * w * 0.12)), add(a, mul(na, sd * w * 0.25))], { fill: (i * 2 + (sd > 0)) % 5 === 1 ? mix(hair, v.grey, 0.4) : hair, shade: 0.3, maxShade: 3, shadow: hairD, inkW: 1, inkHeavy: 1.5, cast: false, hatch: false });
-    f.line([add(a, mul(na, sd * w * 0.62)), add(b, mul(nb, sd * w * 0.62)), add(c, mul(nc, sd * w * 0.25)), add(d, mul(nd, -sd * w * 0.08))], 0.8, hairL, { op: 0.6 });
+    f.part([add(a, mul(na, sd * w * 0.8)), add(b, mul(nb, sd * w * 1.12)), add(c, mul(nc, sd * w * 0.85)), add(d, mul(nd, sd * w * 0.12)), add(d, mul(nd, -sd * w * 0.3)), add(c, mul(nc, -sd * w * 0.42)), add(b, mul(nb, -sd * w * 0.12)), add(a, mul(na, sd * w * 0.25))], { fill: (i * 2 + (sd > 0)) % 5 === 1 ? mix(hair, v.grey, 0.55) : mix(hair, v.grey, 0.22), shade: 0.3, maxShade: 3, shadow: hairD, inkW: 1, inkHeavy: 1.5, cast: false, hatch: false });
+    f.line([add(a, mul(na, sd * w * 0.62)), add(b, mul(nb, sd * w * 0.62)), add(c, mul(nc, sd * w * 0.25)), add(d, mul(nd, -sd * w * 0.08))], 1, v.grey, { op: 0.6 });
   }
   { const [e] = at(tot); f.part([add(e, [-7, -2]), add(e, [7, -2]), add(e, [9, 12]), [...add(e, [4, 30]), 1], add(e, [1, 22]), [...add(e, [-3, 33]), 1], add(e, [-8, 13])], HR({ inkW: 1.2, inkHeavy: 2, cast: false })); f.line([add(e, [-1, 6]), add(e, [0, 20])], 0.9, hairL, { op: 0.7 });
     f.part([add(e, [-8, -5]), add(e, [8, -5]), add(e, [8, 4]), add(e, [-8, 4])], { fill: rubric, inkW: 1.1, cast: false }); f.line([add(e, [-8, 0]), add(e, [8, -1])], 1, '#3a100a', { op: 0.7 }); }   // tied off with the same red rag
+  f.bone('head');
   };
 
+  // ---- B only: half of her hair is left loose down her back, behind the neck and the candles
+  if (v.style === 'parted') {
+    const n0 = hf([[-0.5, -0.2]])[0], n1 = hf([[-0.2, 0.2]])[0];
+    f.part([n0, add(n0, [-14, 20]), add(n0, [-31, 48]), add(n0, [-40, 80]), [...add(n0, [-38, 104]), 1], add(n0, [-24, 90]), [...add(n0, [-14, 106]), 1], add(n0, [4, 90]), [...add(n0, [24, 92]), 1], add(n1, [-6, 40]), add(n1, [0, 8])], HR({ shade: 0.3 }));
+    for (const [x, c, w] of [[-33, v.grey, 1.4], [-26, hairD, 1.6], [-20, hairL, 1.1], [-14, v.grey, 1.4], [-7, hairD, 1.5]]) f.line([add(n0, [x * 0.3 + 6, 8]), add(n0, [x * 0.8, 44]), add(n0, [x, 80])], w, c, { op: 0.7 });
+  }
   // ---- the back of the head, behind the face and neck
   P([[0.1, -0.48], [-0.16, -0.54], [-0.4, -0.48], [-0.53, -0.28], [-0.55, -0.04], [-0.48, 0.16], [-0.36, 0.32], [-0.22, 0.28], [-0.1, 0.0]], HR());
   // ---- neck: slimmer than before, a cord and a shadow under the jaw join it to the head
@@ -80,10 +88,10 @@ function drawHead(f, E, variant, { HC = [370, 350], H = 94, hA = 0.55, neck = [3
   // ---- mouth
   const lip = mix(SKIN, '#7a3a2e', 0.3);
   if (v.mouth === 'speak') {
-    FL([[0.175, 0.268], [0.235, 0.236], [0.268, 0.243], [0.305, 0.25], [0.298, 0.275], [0.283, 0.315], [0.225, 0.318]], lip);
-    FL([[0.182, 0.27], [0.236, 0.253], [0.3, 0.258], [0.283, 0.295], [0.228, 0.298]], '#2a0e0a');
-    FL([[0.2, 0.264], [0.24, 0.255], [0.297, 0.26], [0.29, 0.274], [0.235, 0.274]], '#d8ccb0'); for (const x of [0.228, 0.252, 0.275]) LN([[x, 0.257], [x, 0.273]], 0.6, '#6a5a48', 0.8);
-    LN([[0.17, 0.27], [0.236, 0.251], [0.305, 0.257]], 1.3, INK); LN([[0.185, 0.275], [0.228, 0.3], [0.283, 0.297]], 1, INK, 0.8);
+    FL([[0.175, 0.287], [0.235, 0.24], [0.268, 0.243], [0.305, 0.25], [0.298, 0.275], [0.283, 0.315], [0.225, 0.318]], lip);
+    FL([[0.18, 0.288], [0.236, 0.255], [0.3, 0.258], [0.283, 0.295], [0.228, 0.298]], '#2a0e0a');
+    FL([[0.2, 0.273], [0.24, 0.257], [0.297, 0.262], [0.29, 0.274], [0.235, 0.274]], '#d8ccb0'); for (const x of [0.228, 0.252, 0.275]) LN([[x, 0.257], [x, 0.273]], 0.6, '#6a5a48', 0.8);
+    LN([[0.163, 0.297], [0.19, 0.275], [0.236, 0.253], [0.305, 0.26]], 1.4, INK); LN([[0.178, 0.29], [0.228, 0.302], [0.283, 0.297]], 1, INK, 0.8);
   } else {
     const d = v.mouth === 'shut' ? 0.012 : 0.004;
     FL([[0.172, 0.272 + d], [0.225, 0.256], [0.262, 0.259], [0.3, 0.258], [0.308, 0.27], [0.24, 0.272]], lip, 0.85); FL([[0.185, 0.278], [0.24, 0.272], [0.305, 0.274], [0.29, 0.296], [0.228, 0.298]], mix(lip, '#fff1d6', 0.12), 0.85);

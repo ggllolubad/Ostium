@@ -1,39 +1,18 @@
 'use strict';
-// Clean Linen. Chain: the alchemist has been cut high on his far arm, through the sleeve -> he has wound a strip of
-// boiled linen round the arm over the cut, turn lapping turn -> his near fist hauls the tail of it tight across his
-// chest -> the blood is stopped: it has soaked through the first turns in a stain, the outer turn and the tail are
-// clean; the basket of rolled linen it came from stands by him (heals 4, sheds 2 stress).
-// Anchors: every turn runs from one real edge of the rig's upper arm to the other (limb width measured from its drawn
-// polygons); the stain is clipped to the turns; the tail starts on the last turn and ends in the rig's measured near fist.
-// Layers: basket -> the alchemist -> the turns -> the stain in them -> the tail -> his near fist over the tail.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, f, poly, smooth, INK } = K;
+// Clean Linen (repair 2026-12-22). A wash house in the morning, sheets on the poles, the copper steaming. He has been cut on the far arm; he holds it out level and has wound it tight in boiled linen from the elbow
+// up, turn lapping turn -> his near fist hauls the end down hard -> the blood has come through in one soft stain and stopped there. A tub of clean rolls stands by on the bench.
+// Anchors: the turns go round the sleeve of the arm that is drawn (its own shoulder and elbow); the end leaves from under the last turn and goes through the near fist.
+const K = require('../r2kit'), A = require('../parts_al'), M4 = require('../parts_al4'), A2 = require('../parts_al2'), A5 = require('../parts_al5'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_clean_linen', { land: [560, 250] });
-  P.inkDefs(C);
-  const scale = 1.55, at = [226, 608], base = { torso: 4, head: 12 }, o = { at, scale, hide: ['flask'], hand: 'hand_n' };
-  // the cut arm held up and out, clear of his body: upper arm level, forearm up
-  const R0 = A.hero(C, base, o), sh = R0.J('upperarm_f');
-  const bf = A.reach(C, base, 'f', [sh[0] + 300, sh[1] - 74], o, { ua: [-60, 120, 4], fa: [-150, 60, 4] });
-  const R1 = A.hero(C, bf.pose, o), el = R1.J('forearm_f'), mid = A.lerp2(sh, el, 0.56);
-  // the near fist below the arm and back toward his chest, where it hauls the tail
-  const bn = A.reach(C, bf.pose, 'n', [mid[0] - 26, mid[1] + 150], o, { ua: [-170, 60, 4], fa: [-150, 40, 4] });
-  const R = A.hero(C, bn.pose, o), nf = R.fist('n');
-  // the basket of linen standing by
-  const bid = 'al_clean_linen', bs = 0.2, bb = [958, 600], bbI = [383, 1090];
-  P.ground(C, bb[0], 96, 600, 0.5);
-  A.pin(C, bid, bbI, bb, 0, bs);
-  R.put();
-  // the old run of blood down the sleeve below the cut, from before the linen went on
-  const B = { u: [(el[0] - sh[0]) / Math.hypot(el[0] - sh[0], el[1] - sh[1]), (el[1] - sh[1]) / Math.hypot(el[0] - sh[0], el[1] - sh[1])] };
-  // the turns round the upper arm, shoulder side first
-  const W = A.bandage(C, R, 'upperarm_f', 'upperarm_f', 'forearm_f', { turns: 5, t0: 0.38, t1: 0.76, w: 30, slant: 0.5, bow: 13 });
-  // blood soaked through the first two turns over the cut, wicking along the weave
-  A.stain(C, [W.c[1][0] - W.n[0] * W.half * 0.15 - W.u[0] * 6, W.c[1][1] - W.n[1] * W.half * 0.15 - W.u[1] * 6], 30, W.bands.slice(0, 4), { ang: Math.atan2(W.n[1], W.n[0]) * 180 / Math.PI, long: 1.7 });
-  // the tail: off the under edge of the last turn, straight and taut down to his near fist, its loose end past the fist
-  const und = W.n[1] > 0 ? 1 : -1, from = [W.c[4][0] + W.n[0] * W.half * und * 0.9 + W.u[0] * 12, W.c[4][1] + W.n[1] * W.half * und * 0.9 + W.u[1] * 12];
-  const dir = [nf[0] - from[0], nf[1] - from[1]], dl = Math.hypot(dir[0], dir[1]), du = [dir[0] / dl, dir[1] / dl];
-  A.strip(C, [from, A.lerp2(from, nf, 0.5), [nf[0] + du[0] * 4, nf[1] + du[1] * 4]], 30, { tw: [3] });
-  A.strip(C, [[nf[0] + du[0] * 4, nf[1] + du[1] * 4], [nf[0] + du[0] * 36 - 8, nf[1] + du[1] * 36 + 10], [nf[0] + du[0] * 52 - 30, nf[1] + du[1] * 52 + 44], [nf[0] + du[0] * 50 - 34, nf[1] + du[1] * 50 + 86]], 28, { tw: [0.5] });
-  R.over(['hand_n']);
+  const C = hy.card('al_clean_linen', { land: [560, 270] });
+  M4.lay(C, () => A5.washHouse(C), { wash: ['#0a0b0c', 0.3], pool: [520, 270, 420, '#fff0cc', 0.2], dim: 0.55, soften: 1.1 });
+  // the bench with the tub of rolled linen
+  { const W = { col: '#7a5a3c' }; void W; A2.shadow(C, 908, 604, 190, 14, 0.7); for (const x of [776, 1016]) A5.poly(C, [[x, 496], [x + 30, 496], [x + 36, 606], [x - 6, 606]], '#4e3724', 4.4); A5.poly(C, [[748, 470], [1052, 470], [1076, 492], [724, 492]], '#a07c54', 4.6); A5.poly(C, [[724, 492], [1076, 492], [1076, 514], [724, 514]], '#6a4c30', 4.6); A5.line(C, [[750, 480], [900, 482], [1040, 480]], 2, '#d8b484', 0.5);
+    C.raw('<ellipse cx="892" cy="484" rx="92" ry="9" fill="#000" opacity="0.5" filter="url(#soft)"/>'); const v = A5.staveTub(C, [884, 480], 84, 92, { e: 0.2, inside: '#1a120a' }), t = v.top.c; C.raw(`<g>`); for (const [x, y, R] of [[-44, -14, 24], [2, -20, 27], [46, -13, 23], [-20, -44, 23], [25, -45, 22]].sort((a, b) => a[1] - b[1])) A5.roll(C, [t[0] + x, t[1] + y], R, 0.94); C.raw('</g>');
+    const q = v.ring(92, -1, 1, 30), q2 = v.ring(70, -1, 1, 30); C.raw(`<path d="${A5.PL([...q, ...q2.reverse()])}" fill="#8a6540" stroke="${INK}" stroke-width="4"/>`); for (let i = -6; i <= 6; i++) { const u = Math.sin(i / 7 * 1.5); C.raw(`<path d="${A5.PL([v.at(91, u), v.at(71, u)], false)}" stroke="#1a0f06" stroke-width="2.2" opacity="0.8"/>`); } C.raw(`<path d="${A5.PL(v.ring(90, -0.95, 0.4, 24), false)}" stroke="#e8c494" stroke-width="2.4" fill="none" opacity="0.6"/>`); }
+  const o = { at: [236, 646], scale: 1.52, lit: { dx: -6, dy: 5 } }, fA = { to: [664, 236], front: true, elbow: 1 }, pose = { torso: 5, head: 12 }, R0 = M4.man(C, pose, o, { f: fA, n: {} }), S = R0.f.S, E = R0.f.E, mid = [S[0] + (E[0] - S[0]) * 0.62, S[1] + (E[1] - S[1]) * 0.62], fist = [mid[0] - 26, mid[1] + 150], und = [mid[0] - 10, mid[1] + 20];
+  const T = C2 => A5.tail(C2, [und, [(und[0] + fist[0]) / 2 + 3, (und[1] + fist[1]) / 2], [fist[0] + 2, fist[1]], [fist[0] - 10, fist[1] + 46], [fist[0] - 2, fist[1] + 92]], 38, { seed: 4 });
+  const R = M4.man(C, pose, o, { f: fA, n: { to: fist, grip: -80, held: T } }); R.put();
+  const w = A5.wrap(C, R.f.S, R.f.E, { n: 6, t0: 0.38, t1: 0.92, h0: 41, h1: 39, slant: 0.5, bow: 13, dir: 1 }); A5.soak(C, w.at(0.62, -0.12), 25, w.clip, { a: 60, seed: 5 });
   return C.svg();
 };

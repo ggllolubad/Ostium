@@ -1,4 +1,5 @@
 # Helper brief: the Hexweaver's never-redrawn cards (director, 2026-12-22)
+Files under CM/party that are symlinks (ls -l) point INTO the game repository: never write through them; copy with cp -L into your own scratch folder.
 CM = /home/claude/cardart_cm. In every shell first: `export NODE_PATH=$(npm root -g)`.
 1. Read, once each: CM/AGENT_TASK.md (SKIP its plan step: the pictures are decided), CM/cheat/FAULTS.md (ruling, 11 to 13 binding), CM/cheat/hx.md whole (rig, limbs, helpers, wrong reads), CM/sheets/hx_pictures.md (header, HARD LINES, and your
    cards only), CM/sheets/brief_bm.md points 8 to 10, the last sections of CM/sheets/brief_bw.md and brief_du.md (reviewer's lessons, they hold here). Skim CM/cheat/API_shared.md. No other whole-file reads: grep a function, read its lines. grep CM/cheat/*.md when you

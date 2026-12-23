@@ -7,5 +7,10 @@
 - Reach round a foe's neck: her hips about 240 left of its neck at scale 1.24 / k 1.08; the mirror stands over the fist, handle down and back.
 - A foe struck by another: draw it AFTER the sword (the point goes in under it), gash and blood last. An axe needs its edge ON the arm.
 - Two reflections or two images: mirror them about the hinge, not copy.
-- Wrong reads caught: a knife in the teeth pointing forward = a stab in the foe's neck (blade back across the cheek); a black middle in a red eye socket = a key or scissors (solid red, run from it); a white chalk horse at full size = the subject (0.66, dull); a forked thick staff = a dead tree; hands drawn over the face when they hold a hood (wrists 50 out at k 0.5); feet wider than the wall she stands on.
+- Wrong reads caught: a black middle in a red eye socket = a key or scissors (solid red, run from it); a white chalk horse at full size = the subject (0.66, dull); a forked thick staff = a dead tree; hands drawn over the face when they hold a hood (wrists 50 out at k 0.5); feet wider than the wall she stands on.
 - Light thrown on a foe goes BEHIND its hood: laid over it the hood turns into a pale pointed one (forbidden).
+## Round 2, 2026-12-22
+- bellWall (round openings; bells on it, never on posts over hoods = gallows) + swungBell (clapper from the dark inside to the inner wall) + overEars. thiefs_glass is now face to face: mirror high in the far hand, knife low in the near one, purse2 + cutKnife; blade level across the string at the robe's EDGE, or it reads as a stab.
+- glassChips (not sparks) off mirrors; thinRuns (blood); spearAtUs; edgeGrip and overTop k 0.6 to 0.78 (at 1 the fingers are sausages); flatHand (open hand laid on something); noHalo (draw an arm once behind for its glow, again over the tool without it); bellGrip.
+- Two fists on a haft: both sleeves, then the weapon, then both M.grip on points of the haft's own line. bellYard is no longer used.
+- Legs of an image stepping out of a mirror: rear foot 75 px higher than the front one, still in the glass.
