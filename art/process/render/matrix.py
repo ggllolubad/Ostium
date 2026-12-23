@@ -10,6 +10,7 @@ for l in open(H + '/queue.txt'):
     elif k == 'figures': o = [x for x in w[1:] if x.startswith('--')]; name, c = 'figures ' + ' '.join(x for x in w[1:] if not x.startswith('-'))[:60], f'python3 tools/art/figures_dense.py --jobs 3 --redrawn {" ".join(w[1:])}'
     elif k == 'keepers': name, c = 'keepers ' + ' '.join(w[1:])[:60], f'python3 tools/art/keepers_dense.py {" ".join(w[1:])}'
     elif k == 'event': name, c = 'event ' + ' '.join(w[1:])[:60], f'tools/art/events/kit2/final {" ".join(w[1:])}'
+    elif k == 'look': name, c = 'look ' + ' '.join(w[1:])[:60], f'bash art/process/render/look.sh {" ".join(w[1:])}'
     else: raise SystemExit('queue.txt: no such kind: ' + l)
     name = re.sub(r'[^A-Za-z0-9_. -]', '-', name).strip(); assert name not in seen, 'twice: ' + name; seen.add(name)
     J.append(dict(name=name, slug=re.sub(r'[^A-Za-z0-9_-]+', '-', name)[:80], kind=k, cmd=c))

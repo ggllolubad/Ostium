@@ -8,3 +8,4 @@ for l in filter(None, L):
     if os.path.isfile(f): os.makedirs(os.path.dirname(f'{o}/{f}'), exist_ok=True); shutil.copy2(f, f'{o}/{f}'); print(f, os.path.getsize(f))
     elif l[:2].strip() == 'D': gone.append(f)
 if gone: open(o + '/REMOVED.txt', 'w').write('\n'.join(gone) + '\n')
+if os.path.isdir('/tmp/shots'): shutil.copytree('/tmp/shots', o + '/art/process/shots', dirs_exist_ok=True)

@@ -2,6 +2,7 @@
 #   room <room>                    a fight room, 3.5 rays per unit, all three layers and its lights
 #   figures [--px 1.5] <key>...    foes from their scripts (figures_dense.py --redrawn)
 #   keepers <ky_x|folk_x>...       the abbey's people        event <id>...   event pictures
+#   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
 figures --px 2 gallery_rats

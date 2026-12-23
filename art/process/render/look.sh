@@ -1,0 +1,19 @@
+#!/bin/bash
+# look.sh strips <foe>... | rooms <room[:encounter]>... | script <tests/x.gd> [args]: pictures out of the running game (OpenGL, software), on a GitHub machine.
+# They come home as art/process/shots/<kind>/..., which git ignores.
+set -e
+G=~/godot/Godot_v4.3-stable_linux.x86_64
+if [ ! -x $G ]; then mkdir -p ~/godot; wget -q https://github.com/godotengine/godot-builds/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip -O /tmp/g.zip; unzip -q /tmp/g.zip -d ~/godot; fi
+sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 mesa-vulkan-drivers > /tmp/apt.log 2>&1 || tail -5 /tmp/apt.log
+$G --headless --path . --import > /tmp/import.log 2>&1 || true
+k=$1; shift; O=/tmp/shots/$k; mkdir -p $O
+run() { SHOT_SIZE=${SHOT_SIZE:-1920x1200} xvfb-run -a -s "-screen 0 3840x2160x24" $G --path . --rendering-driver ${DRV:-opengl3} --script res://$1 -- "${@:2}" 2>&1 | grep -v -i "alsa\|conf.c\|pcm" | tail -60; }
+case $k in
+strips) run tests/foe_strip.gd $O "$@";;
+rooms) for r in "$@"; do run tests/rooms_shot.gd $O $r; done; python3 -c "
+import glob,os
+from PIL import Image
+for f in glob.glob('$O/*.png'): Image.open(f).convert('RGB').save(f[:-3]+'jpg',quality=90);os.remove(f)";;
+script) s=$1; shift; run $s $O "$@";;
+esac
+ls $O
