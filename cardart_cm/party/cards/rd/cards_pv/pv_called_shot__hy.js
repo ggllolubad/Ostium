@@ -6,19 +6,17 @@
 // is ~5 m behind. What the bulb shows of him is a little larger (scaled about the bolt's point) than what shows past its edge.
 // Layers: dark, glow -> him outside the glass -> far wall of the glass -> him inside, enlarged -> sand cone, thread -> glass
 // (thickness, bubbles, sheens) -> flash -> caps, posts.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), { hy, f, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), G = require('../parts_pvs').G, Z = require('../parts_pv3'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_called_shot', { land: [600, 300] }), r = A.rng11(77);
   const Dp = (q, c = true) => 'M' + q.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (c ? 'Z' : '');
-  const s = 0.64, o = { at: [398, 500], scale: s, skip: [A.RUN.pavise, A.RUN.guige] }, R0 = A.hero(C, {}, o), hj = R0.J('head'), Q = A.aim(C, {}, o, { butt: [hj[0] + 22 * s, hj[1] - 40 * s], deg: 0, ua: [-180, 180, 6], fa: [-160, 40, 6], bend: [-150, 5], wrist: [-150, 150] }), tp = Q.B.boltTip, X = tp[0], Y = tp[1];
-  A.log('pv_called_shot', 'd ' + Q.d.toFixed(1) + ' tip ' + tp.map(Math.round));
+  const s = 0.5, X = 600, Y = 300, o = { at: [X - 196, 400], scale: s, lit: { dx: 3, dy: 3, rim: '#ffd8a0' } }, bwm = () => G.bowman(C, { torso: 4, head: 4, thigh_f: -12, shin_f: 4, thigh_n: 10 }, o, { deg: 0, hold: [X - 188, Y + 4], state: 'loaded', cant: 40, span: 1.2, head: 'heavy', vane: '#f0e4c0' }), R = bwm(), dx = X - R.X.muzzle[0]; void dx;
   // ---- the bulb: neck at yN, widest at 0.55, closing to the foot
   const yN = 66, yB = 574, W = 338, hw = t => { const v = Math.max(0, Math.min(1, t)); return 14 + (W - 14) * Math.pow(Math.sin(Math.PI * Math.min(1, v * 0.8)), 0.95) * (v > 0.62 ? 1 - Math.pow((v - 0.62) / 0.38, 2.4) * 0.1 : 1); }, side = (k, d = 0) => Array.from({ length: 41 }, (_, i) => [X + k * Math.max(3, hw(i / 40) - d), yN + (yB - yN) * i / 40]), bulb = d => K.smooth([...side(-1, d), ...side(1, d).reverse()], true, 0.9);
   C.def(`<clipPath id="in"><path d="${bulb(0)}"/></clipPath><mask id="out" maskUnits="userSpaceOnUse" x="0" y="0" width="1120" height="612"><rect width="1120" height="612" fill="#fff"/><path d="${bulb(0)}" fill="#000"/></mask>`);
-  S.floorFade(C, 540, { col: '#2a221a', op: 0.9, band: 60 }); A.halo(C, [X - 40, Y], 480, 0.55, '#d89a50');
-  C.raw('<g mask="url(#out)" opacity="0.8">'); Q.R.put(); C.raw('</g>');
-  { C.def(`<radialGradient id="gl" gradientUnits="userSpaceOnUse" cx="${f(X)}" cy="${f(Y)}" r="330"><stop offset="0" stop-color="#ffdca0" stop-opacity="0.34"/><stop offset="0.6" stop-color="#c89860" stop-opacity="0.12"/><stop offset="1" stop-color="#cfe4ee" stop-opacity="0.2"/></radialGradient>`); C.raw(`<path d="${bulb(0)}" fill="#120e0c" opacity="0.35"/><path d="${bulb(0)}" fill="url(#gl)"/>`); }
-  C.raw(`<g clip-path="url(#in)"><g transform="translate(${f(X)},${f(Y)}) skewX(-2) scale(1.13,1.09) translate(${f(-X)},${f(-Y)})">`); Q.R.put(); C.raw('</g></g>');
+  Z.towerArmoury(C, { L: [560, 200] }); C.raw('<rect x="-10" y="-10" width="1140" height="640" fill="#1a1008" opacity="0.42"/>'); A.halo(C, [X - 40, Y], 480, 0.5, '#d89a50');
+  { C.def(`<radialGradient id="gl" gradientUnits="userSpaceOnUse" cx="${f(X)}" cy="${f(Y)}" r="330"><stop offset="0" stop-color="#ffdca0" stop-opacity="0.34"/><stop offset="0.6" stop-color="#c89860" stop-opacity="0.12"/><stop offset="1" stop-color="#cfe4ee" stop-opacity="0.2"/></radialGradient>`); C.raw(`<path d="${bulb(0)}" fill="#120e0c" opacity="0.5"/><path d="${bulb(0)}" fill="url(#gl)"/>`); }
+  C.raw(`<g clip-path="url(#in)"><g transform="translate(${f(X)},${f(Y)}) translate(${f(dx)},0) scale(1.06,1.06) translate(${f(-X)},${f(-Y)})">`); R.put(); C.raw('</g></g>');
   // ---- the sand: a real cone, its slopes at rest, a dimple where the thread lands, runs of grains sliding down it
   { const yP = 470, base = 562, slope = x => yP + Math.abs(x - X) * 0.36 + 5 * Math.exp(-Math.pow((x - X) / 9, 2)) * 1.4, top = []; for (let x = X - 330; x <= X + 330; x += 6) top.push([x, slope(x) + (r() - 0.5) * 2.2]);
     C.raw(`<g clip-path="url(#in)">`); C.def(`<linearGradient id="sd" gradientUnits="userSpaceOnUse" x1="${f(X - 250)}" y1="0" x2="${f(X + 260)}" y2="0"><stop offset="0" stop-color="#b08a4c"/><stop offset="0.42" stop-color="#e8c684"/><stop offset="0.52" stop-color="#d0a660"/><stop offset="1" stop-color="#6a4a22"/></linearGradient>`); C.raw(`<path d="${Dp([...top, [X + 330, 640], [X - 330, 640]])}" fill="url(#sd)"/><path d="${Dp(top, false)}" stroke="#ffe8b8" stroke-width="2.4" fill="none" opacity="0.8"/>`);

@@ -36,7 +36,7 @@ async function slot() { const D = '/tmp/rslot', N = +(process.env.RD_SLOTS || 3)
     await pg.setContent(`<html><body style="margin:0;background:#000">${svg}</body></html>`, { timeout: 300000 });
     const png = path.join(OUT, '_full', name + '.png');
     await pg.screenshot({ timeout: 300000, path: png, clip: { x: 0, y: 0, width: 1120, height: 612 } });
-    execFileSync('python3', ['-c', `from PIL import Image; Image.open('${png}').convert('RGB').resize((560,306), Image.LANCZOS).save('${path.join(OUT, name)}.jpg', quality=92)`]);
+await require('sharp')(png).resize(560, 306, { kernel: 'lanczos3' }).jpeg({ quality: 92 }).toFile(path.join(OUT, name) + '.jpg');
     fs.appendFileSync(warnF, warns.map(w => name + '\t' + w.replace(/^\s*HY [^:]+: /, '')).join('\n') + (warns.length ? '\n' : ''));
     process.stdout.write(name + (warns.length ? ' (' + warns.length + ' warnings)' : '') + '\n');
   }

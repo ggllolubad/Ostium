@@ -3,7 +3,7 @@
 // on the handle in the gap. No rope. Anchor: the cleaver in the gap. Layers: stable -> dark gap, sleeve, glove -> cleaver -> post -> door, its split edge -> her, fists on the door.
 const K = require('../r2kit'), PV = require('../parts_pv'), HX = require('../parts_hx'), H2 = require('../parts_hx2'), W = require('../parts_bw'), U = require('../parts_du2'), O = require('../parts_or2'), X = require('../parts_x1'), A3 = require('../parts_al3'), Y = require('../parts_x2'), Q = require('../parts_or4'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('or_stall', { land: [740, 290] }), r = PV.rng11(6), lit = '#ffd8a0'; H2.stable(C, { L: [430, 80] });
+  const C = hy.card('or_stall', { land: [740, 290] }), r = PV.rng11(6), lit = '#ffd8a0'; H2.stable(C, { L: [430, 80] }); PV.fbar(C, [[306, -10], [307, 504]], 92, { pal: { base: '#5c4028', dark: '#120b07', lite: '#8a6644', edge: '#ffd090' }, t: 7, grain: 9, seed: 31 });
   // the stall's front: post at the right, lintel, boards beyond it; the doorway dark
   C.raw(`<rect x="330" y="86" width="500" height="560" fill="#0c0807"/>`); PV.halo(C, [790, 300], 160, 0.35, '#8a6a58');
   // the foe in the doorway: hood and shoulder between door and post, its arm through the gap
@@ -13,7 +13,7 @@ module.exports = () => {
   const c = HX.steelCleaver; Q.T.noHalo(C, () => c(C, w, u, -1, 1.62)); PV.sleeve(C, [868, 420], [850, 420], [806, 344], 1.0, { col: '#0c0908', rim: '#e8b888', op: 0.95, hand: null, drop: 0, lw: 3.4 }); PV.gripFist(C, [w[0] + 26, w[1] + 4], u, 1.1, { col: '#0c0908', rim: '#ffd0a0', op: 0.95 });
   // splinters where the door has bitten
   W.chips(C, [762, 240], -100, 9, { spread: 120, R: 84, seed: 4, big: 1.1 }); W.chips(C, [762, 388], 110, 9, { spread: 120, R: 84, seed: 6, big: 1.1 }); for (const q of [[[760, 246], [740, 214], [744, 182], [728, 146]], [[760, 384], [734, 424], [740, 470], [718, 516]]]) { X.line(C, q, 7, '#140b06'); X.line(C, q.map(p => [p[0] + 4, p[1]]), 2, '#ffdca8', 0.6); } 
-  Y.beam(C, [896, 660], [896, 40], 78, { t: 14, grain: 16 }); Y.beam(C, [330, 66], [990, 62], 58, { t: 14, grain: 16 }); for (const x of [528, 700]) { C.raw(`<circle cx="${x}" cy="54" r="24" fill="#5a6068" stroke="${INK}" stroke-width="5"/><circle cx="${x}" cy="54" r="7" fill="#1a1c20"/><path d="M${x - 16},46A18,18 0 0 1 ${x},36" stroke="#ffe8c8" stroke-width="3" fill="none"/>`); }
+  Y.beam(C, [896, 660], [896, 40], 78, { t: 14, grain: 16 }); Y.beam(C, [330, 66], [990, 62], 58, { t: 14, grain: 16 }); for (const x of [528, 700]) { X.body(C, `M${x - 13},50L${x + 13},50L${x + 13},176L${x - 13},176Z`, { col: '#4a4e54', dark: '#101114', lite: '#e8d8c0', w: 4.4, r: 4 }); Y.nail(C, [x, 120], 0.8); Y.nail(C, [x, 156], 0.8); C.raw(`<circle cx="${x}" cy="54" r="24" fill="#5a6068" stroke="${INK}" stroke-width="5"/><circle cx="${x}" cy="54" r="7" fill="#1a1c20"/><path d="M${x - 16},46A18,18 0 0 1 ${x},36" stroke="#ffe8c8" stroke-width="3" fill="none"/>`); }
   // the door's pull: an iron bar on two feet, near its free edge; both her fists on it
   const bx = 516, b0 = 236, b1 = 470; for (const y of [b0 + 10, b1 - 10]) X.body(C, `M${bx - 26},${y - 15}H${bx + 26}V${y + 15}H${bx - 26}Z`, { col: '#4a4e54', dark: '#101114', lite: '#e8d8c0', w: 4, r: 4 });
   const bar = () => { for (const [d, w, c2] of [[8, 20, '#0a0605'], [0, 19, INK], [0, 11, '#6c7078']]) X.line(C, [[bx + d, b0], [bx + d, (b0 + b1) / 2], [bx + d, b1]], w, c2, d ? 0.5 : 1); X.line(C, [[bx - 3, b0 + 6], [bx - 3, b1 - 6]], 2.6, '#f0dcc0', 0.8); };

@@ -1,0 +1,12 @@
+# Elementalist, builder EE (2026-12-23): parts_el11.js (exports parts_el8 + parts_el7 + E9; `P`, `ln`, `rect`, `clouds`, `contact` = small drawing helpers)
+- Places used once each: stableYard (walled bank, steps), tiltYard, studyNook, innKitchen, stoneRing (eclipse), coveredBridge, tollGate, roundBaptistery (from its gallery: high eye, v above the card), arcadeCorner, ironBridge (winter mill).
+- Big hands with real fingers: `penHand` (writing, quill through the fingers, `sleeve(to)`), `flickHand` (forefinger shot out), both from `handKit` (limb, vol, nail, vein: any pose from a few centre lines + widths). `wideSleeve` = cuff and wool sleeve off the frame.
+- Things: stoneTrough (3D, any tilt), glassLance, cursive / wetScript (joined-up writing wet with a course), flySheet, candle11, fireGuard (folding mesh screen on a floor plan), corona, crookPole, bigLantern (back, front, flap), wetFlame (candle flame of water or slime), sigilCoin, pricket, chandelier, glassDrop, ventSlits.
+- Causes: a course out of a vessel = ONE path from inside it over the lip to the foe, then the vessel's near face drawn again; whoever holds the vessel is drawn after that, or his hands vanish.
+- Strands to a far foe go over the near one's head and are drawn before the near foe.
+- A cam floor needs a dark rect under its tiles (rough joints show the sky). A polygon ground needs its near corners off the card, or its cut shows as a pale box.
+- PV.halo at the sun, no disc: under the grade a white disc turns grey-blue.
+- Oracle's rod: seer with abs = rod's angle + 90, then O.over('f' | 'n', four fingers) after the rod.
+- Stances used: heaving a trough's end; level lance, two fists; hand alone, writing; both fists on a rail; open hand beside the head, other low; finger to a wick (twice: lantern close, candle from above); flicked finger; arm out up at a drop; braced on one knee, breathing out.
+- Wrong reads caught: a glass drop with a brass cap = a light bulb (facets to a point, no cap); level raked lines in sand = floorboards; water `lick` on writing = pebbles, on a wick = a ball; wet joined-up letters set close = a caterpillar, one tall solid letter = a finger (wide letters, open loops); standing stones with round tops = tombstones, two peaks = a cat;
+  a lance's round guard end on = a gold shield; ledge and two bases on a pier = a fireplace; three zigzags in a disc (water's sign) drawn as soft waves; lightning's sign (bar and three strokes) replaced by the ward sign on the coin; a mark burnt ON a foe = branding: the coin bites edge on.

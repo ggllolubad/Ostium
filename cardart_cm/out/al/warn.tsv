@@ -229,3 +229,6 @@ al_theriac	anatomy: ankle_n turned -54 degrees from rest (allowed -50..50)
 al_chymical_wedding	n falls 11 px short
 al_plague_pyre	f grip 29 deg off what the wrist can turn
 al_plague_pyre	n grip 11 deg off what the wrist can turn
+al_powder_charge	n falls 7 px short
+al_elixir_of_life	anatomy: ankle_n turned -88 degrees from rest (allowed -50..50)
+al_ironbark_rub	anatomy: elbow_f at 96 degrees (allowed -160..12)

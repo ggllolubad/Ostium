@@ -1,66 +1,36 @@
 'use strict';
-// Divining Rod (or_cassandra, Augur). Chain: a foe hews at the Bulwark and its cleaver bites into his door (it hits
-// another hero) -> the Augur dowses with a forked hazel rod, a prong in each fist, and its stem wrenches over and points at it -> the foe is thrown
-// back by its own blow, one of her omen bones driven into its striking forearm (it takes damage and is Marked).
-// Anchor: the foe's empty hand (measured on a probe of the foe): the cleaver it let go of hangs with its haft's end just
-// beyond that hand, its blade bitten into the Bulwark's door, and the Bulwark is placed so the door's drawn leading face
-// (measured at the bite's height) stands at the blade; the bone sits in the middle of the foe's forearm (its elbow and
-// hand, measured). The Augur's two fists are solved (O.reach, near then far) to points low before her waist; each prong runs
-// from its fist to the fork, and the stem runs on from the fork aimed at the bone in the foe's forearm.
-// Layers: floor -> foe in the middle (with the bone and its blood) -> the Bulwark at the right (mirrored) and his door ->
-// the cleaver in the door -> the Augur at the left
-// (near arm left for later) -> the far prong, her far forearm and fist over it -> the near prong, the stem -> her near
-// arm and fist over the near prong.
-const K = require('../r2kit'), P = require('../r2parts'), O = require('../parts_or'), { hy, f } = K;
+// Divining Rod (OC, 2026-12-23). A dried-up river bed. The forked hazel in her two fists wrenches down -> it points along the cracks -> and there the water breaks out of the ground, right under a foe, and throws it up in the air.
+// Anchor: the forked rod against the water. Layers: sky, banks, far bed -> cracked mud -> water, foe on it, clods -> the wet crack -> her, rod, fingers.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A2 = require('../parts_al2'), B = require('../parts_bm'), Q = require('../parts_or4'), V = require('../parts_or5'), G = require('../parts_or6'), { hy, f } = K, { body, line, rng, PL, S, SOFT, clip, lg, rg, path, INK, mix, L2 } = Q.T, { dir, add, mul, sub, frame } = G.T6;
 module.exports = () => {
-  const id = 'or_cassandra', C = hy.card(id, { land: [600, 180] }); P.inkDefs(C);
-  const g = O.g, D = O.D, r = C.r, floor = 690;   // the floor line lies below the frame: a closer shot, all three cut at the shins
-  O.flags(C, 450, { vp: [560, -300], lp: [600, 560], lr: 560, col: '#5c564e', lop: 0.42 });
-  // ---- the foe in the middle, facing right, thrown back by its own blow, its empty hand still out where it let go
-  const fh = 480, fx = 600, cAng = 180 - 18, cS = 0.7, cu = [Math.cos(cAng * Math.PI / 180), Math.sin(cAng * Math.PI / 180)];
-  const Fm = hy.foe(C, 'rebound', { at: [fx, floor], h: fh, weapon: 'none', flip: true, measure: true });
-  // the cleaver it let go of: its haft's end 22 px beyond the hand, the blade bitten into the door's face
-  const haftEnd = [Fm.hand[0] + 22, Fm.hand[1] + 46], hit = [haftEnd[0] - cu[0] * 180 * cS, haftEnd[1] - cu[1] * 180 * cS];
-  // ---- the Bulwark at the right, mirrored (facing the foe), braced behind his door: placed so the door's leading
-  // (left) face, measured at the bite's height, stands at the bite
-  const bo = { cls: 'bulwark', at: [960, 380], scale: 0.84, mirror: true, hide: ['mace', 'bedroll', 'upperarm_n', 'forearm_n', 'hand_n'] }, bPose = { torso: 8, head: 4 };
-  { const B0 = O.hero(C, bPose, bo), fb = Math.max(...['foot_n', 'foot_f', 'shin_n', 'shin_f'].map(k => B0.bbox(k)[3]).filter(isFinite)); bo.at = [bo.at[0], bo.at[1] + floor - fb]; }
-  { const B1 = O.hero(C, bPose, bo), fl = B1.pts('door').filter(q => Math.abs(q[1] - hit[1]) < 16).reduce((m, q) => Math.min(m, q[0]), 1e9); bo.at = [bo.at[0] + hit[0] - 6 - fl, bo.at[1]]; }
-  const B = O.hero(C, bPose, bo), db = B.bbox('door');
-  P.ground(C, fx, 150, floor + 2, 0.5); P.ground(C, bo.at[0], 220, floor + 2, 0.5);
-  const F = hy.foe(C, 'rebound', { at: [fx, floor], h: fh, weapon: 'none', flip: true });
-  // the omen bone driven into the middle of its forearm, blood running from the wound
-  const fa = O.lerp(F.elbow, F.hand, 0.5), fu = O.norm([F.hand[0] - F.elbow[0], F.hand[1] - F.elbow[1]]);
-  { const a = Math.atan2(fu[1], fu[0]) + 2.0, tip = [fa[0] + Math.cos(a) * 6, fa[1] + Math.sin(a) * 6], butt = [fa[0] - Math.cos(a) * 44, fa[1] - Math.sin(a) * 44];
-    O.bloodRun(C, [[fa[0], fa[1] + 6], [fa[0] + 2, fa[1] + 22], [fa[0] - 1, fa[1] + 40]], 6, 3);
-    O.litG(C, () => { const nn = [-Math.sin(a), Math.cos(a)];
-      C.raw(`<path d="${D([[butt[0] + nn[0] * 7, butt[1] + nn[1] * 7], [tip[0] + nn[0] * 2, tip[1] + nn[1] * 2], [tip[0] - nn[0] * 2, tip[1] - nn[1] * 2], [butt[0] - nn[0] * 6, butt[1] - nn[1] * 6]], true)}" fill="#e6dcc4" stroke="#140a04" stroke-width="2.4" stroke-linejoin="round"/>`
-        + `<ellipse cx="${g(butt[0])}" cy="${g(butt[1])}" rx="9" ry="7" transform="rotate(${g(a * 180 / Math.PI)} ${g(butt[0])} ${g(butt[1])})" fill="#efe6d0" stroke="#140a04" stroke-width="2.4"/><path d="${D([O.lerp(butt, tip, 0.15), O.lerp(butt, tip, 0.8)].map(p => [p[0] + nn[0] * 2.5, p[1] + nn[1] * 2.5]))}" stroke="#fffaf0" stroke-width="1.6" opacity="0.8"/><path d="${D([O.lerp(butt, tip, 0.2), O.lerp(butt, tip, 0.85)].map(p => [p[0] - nn[0] * 3, p[1] - nn[1] * 3]))}" stroke="#8a7a5a" stroke-width="1.6" opacity="0.7"/>`); });
-    C.raw(`<path d="M${g(tip[0])},${g(tip[1])} l3,2" stroke="#6a0a06" stroke-width="4" stroke-linecap="round"/>`); }
-  B.put();
-  // the cleaver bitten into the door's face, its haft standing out toward the foe, a few splinters lifted round the bite
-  P.cleaver(C, hit, cAng, cS);
-  for (const [dx, dy, a] of [[-2, -20, -40], [-4, 22, 30]]) C.raw(`<path d="M${g(hit[0] + dx)},${g(hit[1] + dy)} l${g(Math.cos(a * Math.PI / 180) * 14)},${g(Math.sin(a * Math.PI / 180) * 14)} l-3,4 Z" fill="#c8a070" stroke="#140a04" stroke-width="1.4"/>`);
-  // ---- the Augur at the left, dowsing: both fists low before her waist, each on one prong of the forked rod, the stem
-  // out ahead of her and wrenched over toward the foe. The far fist sits a little ahead of and above the near one (the
-  // far upper arm hangs hidden behind her body; only its forearm shows)
-  const o = { cls: 'oracle_augur', at: [150, 380], scale: 0.96, hide: ['hourglass', 'robe_front'] }, base = { torso: 8, head: 8 };
-  { o.at = [o.at[0], floor - 301 * o.scale]; }
-  const R0 = O.hero(C, base, o), pv = R0.J('pelvis'), sh = R0.J('upperarm_n');
-  const tn = [sh[0] + 100, pv[1] - 36], tf = [tn[0] + 22, tn[1] - 48];
-  const rn = O.reach(C, base, 'n', tn, o), b1 = Object.assign({}, base, rn.pose), rf = O.reach(C, b1, 'f', tf, o, { ua: [-30, 30], fa: [-140, 6] }), pose = Object.assign({}, b1, rf.pose), R = O.hero(C, pose, o), qn = R.fist('n'), qf = R.fist('f');
-  P.ground(C, o.at[0], 170, floor + 2, 0.5);
-  O.hero(C, pose, Object.assign({}, o, { hide: [...o.hide, 'upperarm_n', 'forearm_n', 'hand_n'] })).put();
-  // the rod: each prong runs out of its fist (the far one first, behind) forward to the fork; the stem goes on from the
-  // fork toward the bone in the foe's arm, bowing down and then up as it is pulled
-  const mid = O.lerp(qn, qf, 0.5), aim = O.norm([fa[0] - mid[0], fa[1] - mid[1]]), fork = [mid[0] + aim[0] * 80, mid[1] + aim[1] * 80];
-  for (const [qq, s2] of [[qf, -1], [qn, 1]]) { const b = [qq[0] - aim[0] * 18, qq[1] - aim[1] * 18 + s2 * 6], m = O.lerp(qq, fork, 0.5); O.twig(C, [b, qq, [m[0] + 4, m[1] + 9 * s2], fork], 9, 7.5, { nodes: 1 }); if (s2 < 0) R.over(['forearm_f', 'hand_f'], true); }
-  const tip = [fork[0] + aim[0] * 104, fork[1] + aim[1] * 104 - 4], m2 = O.lerp(fork, tip, 0.5);
-  O.twig(C, [fork, [m2[0], m2[1] + 12], tip], 10, 4.5, { nodes: 2 });
-  // the quiver of the pull: short arcs either side of the stem's tip
-  { const nn = [-aim[1], aim[0]]; for (const k of [0, 1]) for (const s2 of [-1, 1]) { const c = [tip[0] - aim[0] * (14 + k * 12), tip[1] - aim[1] * (14 + k * 12)], a2 = [c[0] + nn[0] * s2 * (12 + k * 6), c[1] + nn[1] * s2 * (12 + k * 6)];
-    C.raw(`<path d="M${g(a2[0] - aim[0] * 8)},${g(a2[1] - aim[1] * 8)} Q${g(a2[0] + nn[0] * s2 * 4)},${g(a2[1] + nn[1] * s2 * 4)} ${g(a2[0] + aim[0] * 8)},${g(a2[1] + aim[1] * 8)}" stroke="#f4e8c8" stroke-width="${g(2 - k * 0.6)}" fill="none" opacity="${g(0.75 - k * 0.25)}" stroke-linecap="round"/>`); } }
-  R.over(['upperarm_n', 'forearm_n', 'hand_n'], true);
-  if (process.env.OR_DBG) console.error(JSON.stringify({ db, hit, haftEnd, fx, bat: bo.at, hand: F.hand, qn, qf, dn: rn.d, df: rf.d, fork }));
+  const C = hy.card('or_cassandra', { land: [800, 420] }), r = rng(5), lit = '#ffe8b0', hz = 306;
+  A2.sky(C, hz + 10, '#5c9cb8', '#fbe4b4'); PV.halo(C, [300, 70], 420, 0.7, '#fff4cc');
+  for (const [x, y, w] of [[700, 60, 200], [940, 130, 240], [480, 160, 170], [140, 220, 180]]) for (const k of [1, 0.6]) C.raw(`<ellipse cx="${x + (1 - k) * 80}" cy="${y - (1 - k) * 12}" rx="${w * k}" ry="${11 * k}" fill="${k < 1 ? '#ffffff' : '#a8bcbc'}" opacity="0.5" ${SOFT}/>`);
+  path(C, S([[-20, 282], [200, 262], [420, 284], [640, 258], [860, 276], [1140, 250], [1140, 320], [-20, 320]], 0.7), '#9ca490', 'stroke="#5c6450" stroke-width="2"');
+  // the bed, cracked into plates, and its two banks
+  G.saltFlat(C, hz, { eye: 1.45, F: 620, vx: 600, seed: 9, near: '#b08a5c', far: '#dcc090', ridge: '#3c2412', dark: '#f4d8a0' });
+  const bank = (q, s) => { body(C, PL(PV.curve(q.slice(0, 5), 30).concat(q.slice(5))), { col: '#8c6c44', dark: '#2c1c0e', lite: '#f0cc90', w: 4.4, r: 12, sh: [s * 6, -4], inside: () => { const r2 = rng(q[0][1]); for (let i = 0; i < 60; i++) { const x = Math.min(...q.map(p => p[0])) + r2() * 420, y = 270 + r2() * 160; C.raw(`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(4 + r2() * 9)}" ry="${f(3 + r2() * 4)}" fill="${i % 2 ? '#6c5030' : '#c8a474'}" stroke="#2c1c0e" stroke-width="1.4"/>`); } } }); V.tufts(C, q.slice(0, 5), 90, 34, { seed: 5, col: ['#b89c54', '#8c7c44', '#d8bc74', '#6c6438'] }); };
+  bank([[1140, 262], [1040, 272], [950, 288], [890, 304], [848, 322], [900, 330], [980, 350], [1060, 384], [1140, 430]], -1); bank([[-20, 270], [90, 276], [200, 288], [300, 302], [364, 318], [290, 328], [180, 350], [80, 384], [-20, 430]], 1);
+  // the water breaking out: clods of the bed thrown off it, foe on top
+  const e = [806, 516]; V.under(C, e[0], e[1] + 12, 210, 26, 0.7);
+  body(C, PL([[652, 516], [690, 492], [748, 482], [820, 478], [890, 486], [944, 502], [964, 522], [930, 548], [860, 562], [776, 564], [700, 552]]), { col: '#2c4c50', dark: '#0c1c20', lite: '#8cc4c4', w: 5, r: 12 });
+  G.eruption(C, e, { n: 130, w: 96, h: 460, fan: 230, seed: 4, drops: 170 });
+  // the foe, flung up and over
+  const Lm = { rim: '#e8f0e0' }, fx = 806, fy = 176; B.foeLeg(C, Lm, [fx + 74, fy + 14], [fx + 146, fy - 6], [fx + 194, fy + 34], 70, 0.64); B.foeLeg(C, Lm, [fx + 70, fy + 42], [fx + 128, fy + 62], [fx + 152, fy + 116], 60, 0.66);
+  Q.T.backArm(C, { col: '#0c0908' }, [fx - 78, fy - 18], [fx - 70, fy - 88], [fx - 24, fy - 124], 0.64, 'open', '#f0dcb0');
+  const M = G.foe(C, [fx + 100, fy + 40], 320, -1, { k: 0.6, lean: [0, -50, -108, -160, -186], dy: [0, 40, 76, 108, 132], L: [600, 0], lit, eyes: 'wide', head: -10, seed: 7, glow: 0.2, shadow: false, w: [112, 98, 88, 80, 42] });
+  M.arm(M.at(24.2, 0.2), [fx - 120, fy + 78], [fx - 184, fy + 96], 'open');
+  { const Z = frame([1000, 150], 38); require('../parts_bw').battleAxe(C, Z(-70, 0), Z(56, 0), { sd: -1, W: 50 }); }
+  G.eruption(C, e, { n: 80, w: 120, h: 250, fan: 190, seed: 8, drops: 70 });
+  for (const [x, y, a, w, h] of [[640, 470, -28, 62, 30], [980, 468, 30, 66, 32], [600, 400, 20, 36, 22], [1034, 392, -30, 38, 22], [690, 350, 50, 26, 17], [944, 330, -60, 28, 18], [680, 540, -10, 70, 26], [936, 548, 12, 74, 26], [810, 572, 2, 80, 24]]) V.chunk(C, x, y, w * 0.55, a, { seed: x, turf: 0, col: '#b48c5c', dark: '#4c3018' });
+  // the crack that leads there, already wet
+  { const q = [[520, 548], [566, 560], [604, 548], [650, 552]]; line(C, q, 13, '#1c1008', 0.95); line(C, q, 6, '#4c9cac'); line(C, q.map(p => [p[0], p[1] - 1.5]), 2, '#e8ffff', 0.9); for (const z of [[[566, 560], [580, 580], [572, 600]], [[604, 548], [622, 530]]]) { line(C, z, 7, '#1c1008', 0.9); line(C, z, 3, '#4c9cac'); } }
+  // her: the rod drags both fists down
+  V.under(C, 170, 640, 170, 14, 0.5); const o = { at: [176, 420], scale: 1.04, torso: 12, head: 8, lit: { dx: -5, dy: 3, rim: lit } }, gn = [330, 372], gf = [382, 322], fk = [452, 408], tip = [512, 524];
+  const R0 = Q.seer(C, o, { n: { to: gn, hand: 'fist', a: -30 }, f: { to: gf, hand: 'fist', a: -30, dir: [0.4, 1] } }), hz2 = { base: '#7c5432', dark: '#24120a', lite: '#d8a468', edge: '#ffe8b8' };
+  const arm = (p, s) => { const u = sub(fk, p), l = Math.hypot(...u), b = sub(p, mul(u, 34 / l)); const q = [b, p, add(L2(p, fk, 0.6), [0, s * 10]), fk]; PV.fbar(C, PV.curve(q, 10), Array.from({ length: 11 }, (_, i) => 8.5), { pal: hz2, t: 3, grain: 4, seed: 5 }); C.raw(`<circle cx="${f(b[0])}" cy="${f(b[1])}" r="8" fill="#ecd0a0" stroke="${INK}" stroke-width="3.4"/>`); };
+  const stem = () => { PV.fbar(C, PV.curve([L2(fk, tip, -0.02), [486, 446], [504, 486], tip], 10), Array.from({ length: 11 }, (_, i) => 11 - i * 0.4), { pal: hz2, t: 4, grain: 5, seed: 7 }); C.raw(`<ellipse cx="${fk[0]}" cy="${fk[1]}" rx="14" ry="12" fill="#7c5432" stroke="${INK}" stroke-width="4"/><circle cx="${fk[0] - 4}" cy="${fk[1] - 4}" r="4" fill="#d8a468"/>`); for (const [x, y, a] of [[492, 456, -30], [476, 438, 150]]) { const Z = frame([x, y], a); body(C, S([Z(2, 0), Z(12, -8), Z(28, -7), Z(36, 0), Z(27, 8), Z(12, 8)]), { col: '#7c9444', dark: '#24340e', lite: '#e8f0a0', w: 3, r: 3 }); line(C, [Z(4, 0), Z(32, 0)], 1.8, '#2c3c14'); } };
+  R0.wrap(() => { R0.arm('f'); arm(gf, -1); R0.over('f', ['index', 'middle', 'ring', 'little']); R0.body(); arm(gn, 1); stem(); R0.arm('n'); });
+  for (const [d, l] of [[24, 40], [60, 30], [98, 38]]) { const u = dir(d + 20), p = add(tip, mul(u, 16)); void p; void l; }
   return C.svg();
 };

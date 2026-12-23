@@ -1,7 +1,7 @@
 'use strict';
 // Powder Charge (AA, 2026-12-23). The siege lines at dusk. He has fired the train (its burnt track runs back over the mud) and comes running at us, linstock in hand -> behind him the kegs go up under the foes' siege tower ->
 // it breaks across the middle: the top half topples, foes are thrown off it. Layers: sky, castle, field -> top half, foes in the air -> fire -> lower half -> kegs -> gabions, train -> him.
-const K = require('../r2kit'), A = require('../parts_al'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), PV = require('../parts_pv'), G1 = require('../parts_wo1'), Z = require('../parts_al6'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), A = require('../parts_al'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), PV = require('../parts_pv'), G1 = require('../parts_wo1'), Z = require('../parts_al6'), AR = require('../parts_alr'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const P = [756, 440], C = hy.card('al_powder_charge', { land: [740, 330] }), lit = '#ffc070', r = Z.rng(6);
   Z.sky(C, 392, ['#2a2e3a', '#6a4c44', '#d8905a'], { cl: '#3a2c30', op: 0.6, seed: 7, n: 9 }); PV.halo(C, P, 560, 0.55, '#ff9a40');
@@ -14,7 +14,7 @@ module.exports = () => {
   for (let i = 0; i < 90; i++) { const t = r(), y = 480 + 130 * t, x = r() * 1120, z = 3 + 9 * t * r(); C.raw(`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(z * 1.7)}" ry="${f(z * 0.7)}" fill="${r() < 0.5 ? '#1c120a' : '#9a7048'}" opacity="0.6"/>`); }
   // smoke behind it all, then the upper half going over
   A3.gasMass(C, [smooth([[560, 330], [540, 200], [600, 90], [700, 20], [860, -30], [1010, 20], [1100, 130], [1090, 290], [1000, 400], [800, 420]], true, 0.9)], { body: '#5a4438', shade: '#1a1210', lite: '#ffab5c', seed: 9, tear: 70, thin: 0.36, op: 0.95, ly: 1, lx: 0 });
-  C.g('translate(808,240) rotate(-17)', X => Z.towerHalf(C, X, 'top', { w: 92, sd: 66, h: 158, seed: 5 }));
+  C.g('translate(808,240) rotate(-17)', X => AR.towerBroken(C, X, 'top', { w: 92, sd: 66, h: 158, seed: 5 }));
   // foes in the air, whole and armed
   const FO = { L: [P[0], 380], lit, glow: 0.34, rimW: 2.6, eyes: 'wide', shadow: false };
   const fall = (c, a, k, face, bend, o) => C.g(`translate(${c[0]},${c[1]}) rotate(${a})`, () => Z.foe(C, [0, 110 * k / 0.32], 220 * k / 0.32, { ...FO, k, face, bend, ...o }));
@@ -22,7 +22,7 @@ module.exports = () => {
   fall([996, 236], 28, 0.3, -1, [20, 12, 0, -8, -14], { L: [-60, 60], armF: [[44, -56], [52, -104], { hand: 'open' }], armN: [[-44, -14], [-66, -54], { hand: 'open', flip: true }] });
   // the fire: up through the break
   G1.boom(C, [P[0], P[1] - 40], 128, { a0: -176, a1: -4, seed: 7, smoke: false });
-  C.g('translate(752,482)', X => Z.towerHalf(C, X, 'low', { w: 100, sd: 70, h: 172, seed: 8 }));
+  C.g('translate(752,482)', X => AR.towerBroken(C, X, 'low', { w: 100, sd: 70, h: 172, seed: 8 }));
   const T = (x, y, a, l, w, b, s) => A2.tongue([x, y], a, l, w, b, s); A2.tornFire(C, [A.ribD([[660, 316], [730, 300], [800, 302], [880, 300]], [10, 26, 26, 8], 30, 0.3, 4), T(676, 312, -112, 90, 15, 24, 3), T(716, 304, -98, 120, 18, -24, 5), T(764, 300, -84, 104, 18, 24, 7), T(812, 304, -70, 128, 17, -24, 2), T(860, 306, -48, 96, 14, 22, 8)], [], { seed: 6, warp: 34, r: [5, 12, 24], cols: ['#c04c12', '#f09028', '#ffd060', '#fffbe4'], eat: 0.5, glow: 0.8 });
   // the kegs: four, in every stage of going off
   A2.tornFire(C, [A.ribD([[560, 516], [640, 512], [760, 516], [880, 512], [960, 518]], [4, 12, 16, 12, 4], 40, 0.3, 6), T(610, 490, -140, 110, 20, 22, 3), T(660, 480, -116, 90, 20, 22, 4), T(900, 484, -46, 110, 20, 22, 5), T(930, 494, -22, 90, 16, -22, 6), T(580, 500, -166, 80, 14, 20, 7)], [], { seed: 8, warp: 44, r: [6, 14, 26], cols: ['#c04c12', '#f09028', '#ffd060', '#fffbe4'], eat: 0.4, glow: 0.8 });

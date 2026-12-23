@@ -25,12 +25,13 @@ module.exports = () => {
   path(C, PL([E(-110, -26), [150, 236], [90, 600], [330, 600], E(-92, 34)]), lg(C, [[0, '#ffdc78', 0.75], [1, '#ffdc78', 0.18]], 540, 0, 150, 0), SOFT);
   // the foe: both arms flung up between it and the eye, its axe dropped
   require('../parts_du8').droppedAxe(C, [330, 578], 186, 0.9);
+  path(C, S([[52, 284], [66, 210], [84, 192], [120, 186], [134, 290]], 0.4), '#14100c');
   const M = Y.foe(C, [[164, 590], [158, 486], [150, 390], [140, 306], [150, 260]], 0.88, 1, { L: e, lit: '#ffe08c', eyes: 'wide', seed: 5, head: 8, rimW: 4.4, glow: 0.5, near: { sh: [178, 328], el: [268, 352], wr: [276, 256], hand: 'open', drop: 0 } });
   M.arm([104, 326], [40, 268], [82, 178], 'open');
   // her, on the shingle by the bow: brush in one hand, the pot of gold in the other
   C.raw(`<ellipse cx="966" cy="600" rx="130" ry="10" fill="#1c100c" opacity="0.65" ${SOFT}/>`);
   const g = [938, 296], bu = [tip[0] - g[0], tip[1] - g[1]], bl = Math.hypot(...bu), n = [-bu[1] / bl, bu[0] / bl], B = (t, o) => [g[0] + bu[0] * t + n[0] * o, g[1] + bu[1] * t + n[1] * o], pot = [842, 396];
-  const o = { at: [972, 344], scale: 0.86, mirror: true, torso: 6, head: 0, lit: { dx: -5, dy: 4, rim: lit } }, R = Q.seer(C, o, { n: { to: g, hand: 'pinch', dir: [0, 1] }, f: { to: pot, hand: 'fist', abs: 178, dir: [0.2, 1] } });
+  const o = { at: [972, 344], scale: 0.86, mirror: true, torso: 6, head: 0, lit: { dx: -5, dy: 4, rim: lit } }, R = Q.seer(C, o, { n: { to: g, hand: 'fist', abs: -112, dir: [0, 1] }, f: { to: pot, hand: 'fist', abs: 178, dir: [0.2, 1] } });
   R.draw({ back: () => { for (const [w, c2] of [[7, INK], [3.4, '#a8a098']]) C.raw(`<path d="M${pot[0] - 25},${pot[1] + 34}Q${pot[0] - 22},${pot[1]} ${pot[0]},${pot[1] - 2}Q${pot[0] + 22},${pot[1]} ${pot[0] + 25},${pot[1] + 34}" fill="none" stroke="${c2}" stroke-width="${w}"/>`); A.lathe(C, [pot[0], pot[1] + 84], [[0, 22], [10, 29], [34, 31], [50, 27]], { e: 0.26, col: '#5c5a60', dark: '#17151a', lite: '#ffe0b0', w: 4.4, lx: -1, top: 'open', inside: '#e8a828' }); for (const [x, l] of [[-14, 22], [6, 14]]) line(C, [[pot[0] + x, pot[1] + 38], [pot[0] + x, pot[1] + 38 + l]], 5, '#f0b838'); },
     mid: () => { body(C, PL([B(-0.5, -3), B(0.7, -4.4), B(0.7, 4.4), B(-0.5, 3)]), { col: '#a87848', dark: '#2c1608', lite: '#ffe8c0', w: 3.4, r: 2 }); body(C, PL([B(0.68, -5.5), B(0.79, -6), B(0.79, 6), B(0.68, 5.5)]), { col: '#a8a8ac', dark: '#2c2c34', lite: '#fff', w: 3, r: 2 }); body(C, S([B(0.79, -7), B(0.9, -9), B(1.02, -1), B(1.03, 2), B(0.9, 9), B(0.79, 7)], 0.6), { col: '#e8a828', dark: '#5c2c08', lite: '#fff4c0', w: 3.2, r: 3 }); } });
   return C.svg();

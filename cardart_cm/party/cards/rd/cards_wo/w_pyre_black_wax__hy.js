@@ -4,16 +4,15 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), A5 = require('../parts_al5'), G = require('../parts_wo1'), J = require('../parts_wo5'), H = require('../parts_wo2'), H7 = require('../parts_hx7'), { hy } = K;
 module.exports = () => { const C = hy.card('w_pyre_black_wax', { land: [740, 250], course: 'void' }), lit = '#dcc4ff';
   J.candleApse(C, { v: [600, 250], row: [[-3.0, 4.6, 1.5], [-3.9, 4.0, 1.9], [-1.95, 4.9, 1.25], [-0.75, 5.0, 1.3], [0.45, 5, 1.2], [2.75, 4.8, 1.5], [3.6, 4.3, 1.8]] });
-  // the foe, leaning away, one hand up at the wax
-  H.armed(C, { rim: lit }, [936, 250], [1030, 262], [1052, 178], 0.84, -78, { kind: 'axe', L: 92, back: 60, W: 70, side: -1 });
-  const M = A5.foeTall(C, [884, 602], 490, { k: 0.8, face: -1, bend: [-6, 2, 14, 30, 42], head: 12, L: [700, 200], lit, glow: 0.2, eyes: 'wide', seed: 6, armN: [[800, 344], [748, 300], { hand: 'open' }] });
+  // the foe, leaning away, its free hand thrown down and out
+  H.armed(C, { rim: lit }, [878, 250], [972, 262], [1000, 180], 0.84, -76, { kind: 'axe', L: 92, back: 60, W: 70, side: -1 });
+  const M = A5.foeTall(C, [830, 602], 490, { k: 0.8, face: -1, bend: [-8, 0, 10, 26, 40], head: 14, L: [700, 200], lit, glow: 0.2, eyes: 'wide', seed: 6, armN: [[752, 372], [700, 424], { hand: 'open' }] });
   const q = J.greatCandle(C, [470, 590], 432, 80, 31, { black: true, flame: 1.5 });
-  // the wax: off the lip, on to the shoulder, down the robe
-  const s0 = q.lip, sh = [832, 246];
-  J.waxSpill(C, [[[[s0[0] - 26, s0[1] - 6], [s0[0] + 8, s0[1] - 4], [790, 212], [822, 236], [842, 262]], [6, 15, 11, 13, 26]], [[[812, 250], [838, 246], [872, 254]], [8, 17, 6]], [[[834, 254], [838, 300], [832, 350], [838, 396]], [20, 13, 9, 7]], [[[856, 256], [868, 296], [866, 330]], [15, 8, 6]], [[[820, 256], [812, 290], [814, 312]], [12, 6, 5]]], { seed: 6 });
-  for (const [x, y, a, b, t, sd] of [[836, 418, 24, 30, 10, 3], [872, 348, 17, 21, -12, 5], [874, 470, 15, 19, 20, 8]]) J.starHole(C, [x, y], a, b, t, { seed: sd });
+  // the wax: out of the cup, over the lip in one thick fall, spread over the shoulder, down the robe in tongues
+  J.waxSheet(C, [[664, 172], [684, 190], [714, 204], [738, 226], [748, 250], [742, 272], [733, 296], [730, 322], [734, 346], [743, 348], [748, 322], [756, 310], [764, 338], [768, 386], [776, 424], [792, 426], [797, 396], [798, 346], [808, 328], [818, 348], [822, 392], [834, 390], [838, 344], [847, 308], [860, 288], [862, 266], [846, 252], [818, 246], [792, 234], [774, 210], [752, 188], [728, 174], [700, 164], [676, 162]], [[[[706, 184], [740, 202], [762, 234]], 8], [[[754, 262], [776, 255], [812, 261]], 7], [[[776, 294], [778, 338], [782, 388]], 6], [[[740, 296], [737, 312], [738, 330]], 5], [[[824, 288], [828, 318], [829, 364]], 5]]);
+  for (const [x, y, a, b, t, sd] of [[794, 452, 36, 40, 10, 3], [838, 402, 21, 24, -12, 5], [854, 490, 19, 23, 20, 8]]) J.starHole(C, [x, y], a, b, t, { seed: sd });
   // her
-  const o = { at: [372, 372], scale: 0.98, hide: ['pin', 'poppet', 'hand_n', 'hand_f'] }, wf = [556, 292], wn = [520, 352], R = U.fit(C, 'hexweaver', { torso: 22, head: -4, skirt: 14 }, o, { n: wn, f: wf, feet: { n: [246, 556], f: [404, 556] } });
+  const o = { at: [380, 372], scale: 0.98, hide: ['pin', 'poppet', 'hand_n', 'hand_f'] }, wf = [590, 294], wn = [544, 372], R = U.fit(C, 'hexweaver', { torso: 22, head: -4, skirt: 14 }, o, { n: wn, f: wf, feet: { n: [246, 556], f: [404, 556] } });
   G.shade(C, 330, 584, 140, 12, 0.6); K.lit(C, () => R.draw(), { dx: 5, dy: 4, rim: lit, solid: 1 });
-  H7.flatHand(C, wf, -34, 0.44, 1); H7.flatHand(C, wn, -28, 0.46, 1);
-  return C.svg(); void PV; void sh; void M; };
+  J.hxHand(C, wf, -52, 0.36, 1, { arm: -40 }); J.hxHand(C, wn, -44, 0.38, 1, { arm: 8 });
+  return C.svg(); void PV; void M; void H7; };

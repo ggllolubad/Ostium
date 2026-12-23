@@ -1,7 +1,7 @@
 'use strict';
 // Waxed Apron (AA, 2026-12-23). A dyer's yard, wet cloths hung over their poles. The foe at the right has just thrown a whole pail of boiling tar -> it strikes the broad waxed apron and cannot hold there: it runs off the yellow wax in fat
 // black beads -> he lifts his hands clear of it and looks down at it, dry and unhurt. Layers: yard, cloths -> foe, pail -> him (apron and tar on his chest, under his arms) -> tar in the air.
-const K = require('../r2kit'), A = require('../parts_al'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), A5 = require('../parts_al5'), PV = require('../parts_pv'), E3 = require('../parts_el3'), Z = require('../parts_al6'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), A = require('../parts_al'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), A5 = require('../parts_al5'), PV = require('../parts_pv'), E3 = require('../parts_el3'), Z = require('../parts_al6'), AR = require('../parts_alr'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_waxed_apron', { land: [420, 320] }), lit = '#ffeac0', c = E3.cam(C, { v: [560, 236], H: 1.14, F: 520, L: [-0.6, 2.6, 1.6], R: 9, warm: '#fff0c8', cold: '#14120f', amb: 0.45 });
   Z.sky(C, 250, ['#9aa8a4', '#d0ccb0', '#f4e4bc'], { cl: '#fffaf0', op: 0.4, seed: 5 });
@@ -20,7 +20,7 @@ module.exports = () => {
   // its far arm goes over the pail: the hand hooks round the rim's far edge; the near one bears the pail's foot from below
   const M = Z.foe(C, [906, 610], 560, { k: 0.8, face: -1, bend: [18, 12, 0, -14, -26], head: 8, L: [500, 120], lit, glow: 0.26, eyes: 'open', seed: 5, armF: [[838, 168], [768, 180], { hand: null }] });
   Z.pail(C, m, pa, 64, 108, { open: 0.52, inside: Z.lin(C, [m[0] - 30, 0], [m[0] + 34, 0], [[0, '#3a2212'], [0.45, '#180c06'], [1, '#0a0503']]) }); Z.fistOver(C, [762, 192], 128, 0.8, M);
-  const nearArm = () => { A5.foeArm(C, M, M.at(24.4, 0.1), [914, 396], [848, 344], 0.8, { hand: null }); Z.fistOver(C, [834, 322], 236, 0.8, M, { flip: true }); }; nearArm();
+  const nearArm = () => { A5.foeArm(C, M, M.at(24.4, 0.1), [922, 316], [842, 334], 0.8, { hand: null }); Z.fistOver(C, [822, 326], 206, 0.8, M, { flip: true }); }; nearArm();
   // tar: the last of it out of the pail, the body of it over the gap, breaking up
   const TAR = { body: '#1d1613', low: '#0c0908', lite: '#ffdca8', deep: '#000000' };
   const chest = X => {
@@ -37,12 +37,13 @@ module.exports = () => {
   const R = Z.al(C, { torso: -6, head: 40, thigh_f: -18, shin_f: 12, thigh_n: 10, shin_n: 6 }, { foot: [336, 606], scale: 0.92, lit: { dx: -5, dy: 4, rim: lit } }, { chest, f: { to: [500, 118], hand: 'open', front: true, turn: -18 }, n: { to: [262, 402], hand: 'fist', grip: -80 } });
   R.put();
   // tar over the gap: thick, black, torn into ropes and gobs, its front breaking on the wax
-  // the tar comes from inside the pail's mouth, no wider than it, in one falling curve that narrows and twists to the place it strikes; the rest drips from the lip and flies in drops
-  const u0 = [m[0] + 12, m[1] - 14], flow = smooth([u0, [m[0] + 18, m[1] + 8], [m[0] + 10, m[1] + 36], [m[0] - 6, m[1] + 58], [m[0] - 22, m[1] + 54], [676, 296], [640, 272], [600, 257], [558, 250], [516, 251], [482, 258], [452, 268], [430, 284], [436, 306], [424, 326], [400, 322], [380, 334], [352, 326], [330, 332], [312, 316], [306, 294], [316, 276], [304, 256], [318, 236], [344, 238], [364, 226], [390, 232], [412, 226], [430, 240], [446, 250], [478, 243], [514, 234], [558, 228], [602, 226], [644, 226], [682, 232], [706, 240]], true, 0.8), run = (x, y, l, w, b) => A2.roundRun([[x, y], [x + 2, y + l * 0.5], [x - 1, y + l]], w, w * 0.42, b);
-  A3.wetMass(C, [flow, run(338, 308, 104, 14, 11), run(366, 312, 66, 13, 12), run(396, 306, 164, 16, 13), run(420, 306, 84, 11, 10), run(702, 306, 98, 13, 8), run(646, 264, 50, 8, 6), run(570, 246, 40, 6, 5), run(496, 250, 32, 5, 4), ...[[302, 224, 5], [350, 214, 4], [292, 330, 5]].flatMap(([x, y, z]) => Z.splashLobes([x, y], z, []))], { ...TAR, tear: 1.5, seed: 5, r: 8 });
+  // thin at the pail's lip, wider and torn into ropes on its way, then an uneven burst on the wax: rays every way, no two alike
+  const R1 = A.ribD, bu = [352, 276], ray = (a, l, w, e = 0.3) => { const c = Math.cos(a * Z.D2), s = Math.sin(a * Z.D2); return R1([[bu[0], bu[1]], [bu[0] + c * l * 0.55 - s * l * 0.05, bu[1] + s * l * 0.55 + c * l * 0.05], [bu[0] + c * l, bu[1] + s * l + l * 0.04]], [w * 2.1, w * 0.8, w * e], 26, 0.12, (a + 400) | 0); };
+  const blot = [smooth([[300, 250], [322, 214], [362, 224], [396, 214], [420, 246], [412, 292], [424, 322], [384, 330], [352, 346], [322, 326], [296, 318], [306, 284]], true, 0.9)], fly = [R1([[m[0] + 14, m[1] + 6], [690, 250], [650, 236], [600, 228], [540, 230], [470, 246], [400, 266], [350, 276]], [30, 19, 15, 18, 22, 26, 34, 40], 60, 0.12, 5), R1([[664, 242], [610, 252], [556, 262], [500, 284], [440, 296], [380, 292]], [8, 13, 9, 14, 12, 18], 44, 0.2, 7), R1([[640, 234], [590, 210], [540, 204], [490, 214], [430, 236], [370, 256]], [8, 11, 6, 12, 10, 16], 44, 0.2, 9), R1([[590, 254], [548, 284], [510, 312], [486, 322]], [8, 7, 5, 7], 24, 0.2, 3)];
+  const rays = [[146, 74, 17], [172, 108, 6], [207, 66, 19], [229, 116, 7], [258, 60, 17], [283, 96, 6], [118, 112, 8], [96, 78, 21], [66, 104, 9], [52, 66, 18], [336, 60, 16]].map(e => ray(...e)), run = (x, y, l, w, b) => A2.roundRun([[x, y], [x + 2, y + l * 0.5], [x - 1, y + l]], w, w * 0.42, b);
+  A3.wetMass(C, [...blot, ...fly, ...rays, run(330, 316, 82, 13, 10), run(366, 330, 126, 15, 12), run(398, 316, 60, 11, 9), run(700, 296, 84, 11, 7), ...[[236, 292, 4], [272, 186, 5], [262, 172, 3], [380, 166, 4], [292, 388, 5], [404, 384, 4], [326, 206, 4], [248, 250, 3]].flatMap(([x, y, z]) => Z.splashLobes([x, y], z, []))], { ...TAR, body: '#15100e', low: '#0a0706', tear: 9, freq: 0.03, seed: 5, r: 5, edge: 1, gloss: 0.6 });
   // deep in the pail it is dark: the stream's root is lost there
   { const id = 'wp' + C.id_(); C.def(`<clipPath id="${id}"><ellipse cx="${m[0]}" cy="${m[1]}" rx="${64 * 0.52 - 3}" ry="61" transform="rotate(${pa} ${m[0]} ${m[1]})"/></clipPath>`); C.raw(`<g clip-path="url(#${id})"><rect x="${m[0] - 14}" y="180" width="70" height="170" fill="${Z.lin(C, [m[0] - 14, 0], [m[0] + 14, 0], [[0, '#0a0503', 0], [0.75, '#0a0503', 1], [1, '#0a0503', 1]])}"/></g>`); }
-  Z.line(C, [[704, 260], [676, 252], [620, 240], [560, 238], [506, 242]], 5, '#ffe0b0', 0.4, Z.blur(C, 2)); Z.line(C, [[700, 288], [660, 264], [616, 252]], 3, '#000', 0.5, Z.blur(C, 1.5));
   const gb = [[699, 432, 6, 1.5, 1.3], [700, 456, 4, 1.5, 1.3], [618, 338, 5, 1.7, 1.4], [514, 326, 5, 2, 1.4], [600, 210, 6, 2.9, 1.6], [560, 214, 5, 2.8, 1.6], [516, 214, 5, 2.9, 1.7], [580, 296, 5, 2.7, 1.6], [478, 300, 5, 1.6, 1.4]];
   for (const [an, d, z] of [[-70, 60, 4], [-50, 76, 6], [-34, 58, 4], [48, 74, 6], [62, 92, 5], [78, 66, 4], [36, 100, 4]]) gb.push([428 + Math.cos(an * Z.D2) * d * 0.8, 284 + Math.sin(an * Z.D2) * d, z, an * Z.D2, 1.6]);
   A.gobs(C, gb, { body: '#1d1613', lite: '#ffdca8', deep: '#000' });

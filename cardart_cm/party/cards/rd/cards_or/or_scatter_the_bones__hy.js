@@ -16,15 +16,14 @@ module.exports = () => {
   // four foes in an open row, near and further by turns, the sticks driven into them
   const st2 = { L: [860, 60], lit, eyes: 'wide', rimW: 3.4, glow: 0.4 }, src = [706, 262], dn = (cx, y0, k, lean, sd, near) => { const Z = (x, y) => [cx + x * k, y0 - y * k]; return [Y.foe(C, [Z(20, 0), Z(8, 126), Z(-10 - lean * 0.3, 236), Z(-34 - lean * 0.7, 340), Z(-48 - lean, 390)], k, 1, { ...st2, seed: sd, head: -10, near: near && { sh: Z(-14 - lean * 0.6, 306), el: Z(...near[0]), wr: Z(...near[1]), hand: 'open', drop: 0 } }), Z]; };
   const [M1, z1] = dn(258, 502, 0.47, 6, 4); M1.sword(z1(-34, 306), z1(-116, 250), z1(-150, 330), -104, 104, 7);
-  const [M2, z2] = dn(592, 506, 0.48, 0, 7, [[70, 226], [128, 290]]); M2.cleaver(z2(-30, 306), z2(-112, 262), z2(-132, 356), -112, 1, 1.15);
+  const [M2, z2] = dn(592, 506, 0.48, 0, 7, [[70, 226], [128, 290]]); M2.cleaver(z2(-30, 306), z2(-150, 256), z2(-226, 326), -112, -1, 1.15);
   const [N1, y1] = dn(134, 602, 0.63, 18, 5, [[60, 206], [126, 232]]); N1.sword(y1(-56, 296), y1(-112, 226), y1(-122, 176), 98, 104, 8);
-  const [N2, y2] = dn(424, 604, 0.65, 34, 8, [[62, 200], [128, 214]]); N2.cleaver(y2(-60, 296), y2(-116, 214), y2(-106, 130), 98, -1, 1.05);
+  const [N2, y2] = dn(424, 604, 0.65, 34, 8, [[62, 200], [128, 214]]); N2.cleaver(y2(-60, 296), y2(-116, 214), y2(-106, 130), 98, 1, 1.05);
   const hits = [[...z1(20, 214), 58], [...z2(4, 236), 62], [...y1(24, 262), 86], [...y1(56, 108), 84], [...y2(4, 262), 88], [...y2(62, 108), 88]];
   hits.forEach(([x, y, L], i) => { const a = Math.atan2(y - src[1], x - src[0]) / V.D2, p = [x + Math.cos(a * V.D2) * 10, y + Math.sin(a * V.D2) * 10], k = i < 2 ? 0.75 : 1; V.lotStick(C, p, a, L, { w: 6.6 * k, seed: i }); V.entry(C, [x, y], a, k, { tuck: 0, run: 34 + (i * 13) % 26, seed: i + 2 }); });
   // those still in the air
   const fan = [[604, 214, 0], [520, 232, 1], [628, 312, 2], [500, 176, 3], [560, 142, 4], [640, 180, 6], [412, 196, 8], [474, 112, 9]]; for (const [x, y, i] of fan) { const a = Math.atan2(y - src[1], x - src[0]) / V.D2 + ((i * 7) % 5 - 2) * 2; line(C, [L2(src, [x, y], 0.3), L2(src, [x, y], 0.75)], 3, '#fff4d0', 0.45); V.lotStick(C, [x, y], a, 84, { w: 6.8, seed: i + 20 }); }
   // the urn's way round, then her with it: one hand under its foot, the other through its ear
-  { const q = [[1096, 180], [1040, 62], [910, 44], [780, 90], [706, 190]]; for (const [o, w, op] of [[0, 26, 0.26], [26, 7, 0.55]]) C.raw(`<path d="${A.ribD(q.map(p => [p[0], p[1] + o]), [0.4, w * 0.5, w, w * 0.8, 1], 40, 0, 3)}" fill="#fff0c0" opacity="${op}"/>`); }
   V.under(C, 1000, 606, 126, 11); const m = [722, 262], a = 175, H = 226, o = { at: [1000, 346], scale: 0.86, mirror: true, torso: 8, head: 4, lit: { dx: 5, dy: 3, rim: lit } }, t = a * V.D2, Ux = (x, y) => [m[0] - Math.cos(t) * H * x + Math.sin(t) * H * y, m[1] - Math.sin(t) * H * x - Math.cos(t) * H * y], R0 = Q.seer(C, o, { n: { to: Ux(1.0, 0.1), hand: 'cup', a: -24 }, f: { to: Ux(0.3, 0.29), hand: 'fist', a: 60, dir: [0, 1] } });
   R0.draw({ mid: () => { const u = V.lotUrn(C, m, a, H); for (const [s, y, l] of [[-9, -10, 70], [2, 4, 92], [10, 14, 60]]) V.lotStick(C, [m[0] - l, m[1] + y + s * 0.6], 180 + s, l + 16, { w: 6.4, seed: l }); u.mouth(); R0.over('f', ['index', 'middle', 'ring', 'little']); } });
   return C.svg();

@@ -1,53 +1,17 @@
 'use strict';
-// Ash on the Wind. LANDSCAPE (new, no figure): wide, empty, cold.
-// Chain: a burnt-out pyre's heap, low in the left foreground -> the wind drags smoke, ash and embers off its crest -> they
-// cross the empty field on one slant -> five hooded foes, already smouldering, take it each in its own way -> embers flare
-// up where they touch them.
-// 3D: horizon ~ y 430; the heap ~5 m from us; the foes 14-20 m off (nearer = lower and bigger). No drawn band of wind: it
-// is only the density and slant of what it carries. Embers near us are big and few, far ones small.
-// Layers: field -> far smoke -> foes (far to near) + flares -> heap + burnt stubs -> its smoke -> ash flakes -> embers.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), { hy, f, INK } = K;
-const T = require('../parts_tu');
+// Ash on the Wind (redrawn 2026-12-23). A burnt-out farm at the last of the light. The wind has got under the ash heap at the left and is driving it across the yard, grey, with live embers in it -> it blows into five foes whose cloaks already smoulder -> and every fire on them flares up again, all leaning the way the wind goes; they turn, beat at themselves, shield their eyes.
+// 3D: the wind blows from left to right. Layers: ruin -> far foes -> ash -> near foes, fires -> heap, embers.
+const K = require('../r2kit'), A = require('../parts_pv'), X1 = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), S = require('../parts_pvs'), G = S.G, V = require('../parts_pv5'), Q6 = require('../parts_pv6'), PR = require('../parts_pvr'), U = require('../parts_du2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_ash_on_the_wind', { land: [820, 330] }), r = A.rng11(23);
-  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
-  S.floorFade(C, 420, { col: '#26231f', op: 0.95, band: 90 });
-  // the field: burnt stubble in broken rows running away, fading with distance
-  for (let i = 0; i < 150; i++) { const Z = 1 / (0.12 + r() * 0.95), y = 424 + 170 / Z, x = r() * 1120; if (y > 606) continue; const s = 1 / Z; C.raw(`<path d="M${f(x)},${f(y)}l${f((r() - 0.3) * 5 * s)},${f(-3 - 11 * s)}" stroke="${r() < 0.5 ? '#0c0a08' : '#4a443c'}" stroke-width="${f(0.8 + 1.8 * s)}" opacity="${f(0.2 + 0.5 * s)}" stroke-linecap="round"/>`); }
-  const W = [0.96, -0.27];
-  // ---- the foes, far to near
-  Object.assign(hy.FOE_POSES, { pv_w1: { lean: 10, head: 14, F: [[-112, -330], [-184, -350]] }, pv_w2: { lean: 2, head: 12, F: [[-122, -452], [-52, -560]] }, pv_w3: { lean: -2, head: -20, F: [[-92, -320], [-8, -350]], B: [[104, -350], [130, -450]] }, pv_w4: { lean: 18, head: 30, squash: 0.9, F: [[-104, -330], [-34, -300]] }, pv_w5: { lean: 6, head: -4, F: [[-108, -340], [-150, -430]], B: [[96, -330], [110, -236]] } });
-  const row = [['pv_w5', 1056, 482, 188, 0], ['pv_w1', 612, 494, 206, 0], ['pv_w3', 816, 488, 196, 0], ['pv_w4', 944, 544, 268, 0], ['pv_w2', 724, 546, 274, 1]];
-  // the plume off the heap: grey, broad, plainly seen, blown through all of them
-  for (const [q, w, o] of [[[[190, 494], [360, 440], [560, 372], [800, 300], [1130, 210]], 74, 0.62], [[[260, 512], [440, 474], [640, 430], [860, 390], [1140, 330]], 58, 0.55]]) S.smoke(C, q, w, { op: o, col: '#a4a6ac', shade: '#4c4e54' });
-  for (const [ps, x0, y, h0, arm] of row) { const h = h0 * 1.2, x = x0 + { pv_w1: -42, pv_w2: -16, pv_w3: 16, pv_w4: 18, pv_w5: 4 }[ps];
-    C.raw(`<ellipse cx="${x + 14}" cy="${y}" rx="${f(h * 0.24)}" ry="${f(h * 0.035)}" fill="#000" opacity="0.55" filter="url(#soft)"/>`);
-    const F = A.darkFoe(C, ps, { at: [x, y], h }, { rim: '#c8965a', op: 0.6 }), k = h / 600;
-    // what it already carries flares where the embers land: a burning edge on its windward side, each at its own height and length, one along a hem, one over a shoulder
-    const E = F.outline.filter(p => p[0] < F.chest[0] + 12 && p[1] > F.head[1] + h * 0.12).sort((a, b) => a[1] - b[1]), at = v => { const Y = F.head[1] + (y - F.head[1]) * v; let i = 1; while (i < E.length - 1 && E[i][1] < Y) i++; const p = E[i - 1], q = E[i], t = Math.max(0, Math.min(1, (Y - p[1]) / (q[1] - p[1] || 1))); return [p[0] + (q[0] - p[0]) * t + h * 0.016, p[1] + (q[1] - p[1]) * t]; };
-    const run = { pv_w5: [[0.5, 0.74]], pv_w1: [[0.62, 0.95]], pv_w3: [[0.4, 0.55], [0.78, 0.9]], pv_w4: [[0.55, 0.8]], pv_w2: [[0.44, 0.8]] }[ps], hem = { pv_w5: [-0.1, 0.12], pv_w4: [-0.16, 0.02], pv_w2: [-0.04, 0.15] }[ps];
-    A.halo(C, at(run[0][0]), h * 0.3, 0.5); for (const [i, [v0, v1]] of run.entries()) T.burnEdge(C, [at(v1), at((v0 + v1) / 2), at(v0)], h * (0.13 + 0.03 * i), { seed: x + i, lean: 34, k: h / 520, gap: 5 });
-    if (hem) T.burnEdge(C, [[x + hem[0] * h, y - h * 0.012], [x + (hem[0] + hem[1]) / 2 * h, y - h * 0.004], [x + hem[1] * h, y - h * 0.016]], h * 0.1, { seed: x + 7, lean: 24, k: h / 560, gap: 5 }); }
-  // ---- the heap: low, fine-grained, grey, its crest smeared away by the wind; a few burnt stubs lying in it
-  { const top = [[-20, 538], [30, 516], [90, 498], [150, 490], [215, 494], [280, 512], [345, 540], [420, 564], [510, 584], [600, 612]], id = 'ah' + C.id_(), d = K.smooth(top.concat([[600, 640], [-20, 640]]), true, 0.5);
-    C.def(`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94969b"/><stop offset="0.35" stop-color="#74777c"/><stop offset="1" stop-color="#3c3d40"/></linearGradient>`);
-    C.raw(`<path d="${d}" fill="#74777c" opacity="0.6" filter="url(#soft)"/><path d="${d}" fill="url(#${id})"/>`);
-    const yT = x => { for (let i = 1; i < top.length; i++) if (top[i][0] >= x) { const t = (x - top[i - 1][0]) / (top[i][0] - top[i - 1][0]); return top[i - 1][1] + (top[i][1] - top[i - 1][1]) * t; } return 612; };
-    for (const [x, dy, rx, ry, o] of [[90, 40, 150, 16, 0.5], [270, 52, 140, 13, 0.45], [420, 38, 90, 9, 0.4], [60, 82, 120, 14, 0.4]]) C.raw(`<ellipse cx="${x}" cy="${f(yT(x) + dy)}" rx="${rx}" ry="${ry}" fill="#a9abb0" opacity="${o}" filter="url(#soft)"/><ellipse cx="${x + 30}" cy="${f(yT(x) + dy + 18)}" rx="${rx}" ry="${ry}" fill="#4c4d51" opacity="${o}" filter="url(#soft)"/>`);
-    for (let i = 0; i < 420; i++) { const x = r() * 560, y = yT(x) + 3 + r() * r() * 95; if (y > 611) continue; C.raw(`<circle cx="${f(x)}" cy="${f(y)}" r="${f(0.6 + r() * 1.3)}" fill="${r() < 0.6 ? '#c4c6ca' : '#4e5054'}" opacity="0.5"/>`); }
-    // coarse grain and clinker, so it reads as ash and not as snow or stone
-    { let g = ''; for (let i = 0; i < 900; i++) { const x = r() * 580, y = yT(x) + 1 + Math.pow(r(), 1.5) * 110; if (y > 611) continue; const z = 1 + r() * 2.4; g += `<path d="M${f(x)},${f(y)}l${f(z)},${f(-z * 0.8)}l${f(z)},${f(z * 0.7)}l${f(-z)},${f(z * 0.8)}Z" fill="${['#2c2d31', '#55575c', '#8e9096', '#d4d5d8'][Math.floor(r() * 4)]}" opacity="0.8"/>`; } C.raw(g); for (let i = 0; i < 7; i++) { const x = 20 + r() * 500, y = yT(x) + 10 + r() * 60, z = 4 + r() * 5; C.raw(`<path d="${K.smooth(Array.from({ length: 7 }, (_, k) => { const a = k / 7 * 6.283, m = z * (0.7 + r() * 0.5); return [x + Math.cos(a) * m, y + Math.sin(a) * m * 0.7]; }), true, 0.3)}" fill="#3a3b40" stroke="#1c1c20" stroke-width="1.6"/><path d="M${f(x - z * 0.5)},${f(y - z * 0.4)}l${f(z * 0.8)},-1" stroke="#a8aab0" stroke-width="1.8"/>`); } }
-    const stub = (a, b, w, sd) => { A.fbar(C, [a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 2], b], [w, w * 0.92, w * 0.7], { pal: { base: '#2a211b', dark: '#0c0806', lite: '#5c4c40', edge: '#8a7866' }, t: 5, grain: 5, seed: sd }); for (let i = 0; i < 4; i++) { const t = 0.5 + i * 0.12, q = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + (r() - 0.5) * w * 0.5]; C.raw(`<path d="M${f(q[0])},${f(q[1])}l${f((b[0] - a[0]) * 0.05)},${f((b[1] - a[1]) * 0.05 + 2)}l${f((b[0] - a[0]) * 0.06)},${f((b[1] - a[1]) * 0.06 - 2)}" stroke="#ff8a30" stroke-width="1.8" fill="none" opacity="0.8"/>`); } };
-    stub([36, 556], [150, 486], 19, 3); stub([206, 566], [300, 506], 16, 5); stub([110, 590], [262, 574], 20, 7);
-    for (const [x, y, rx] of [[52, 562, 60], [214, 572, 56], [180, 598, 110]]) C.raw(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="13" fill="#85878c" opacity="0.95" filter="url(#soft)"/>`);
-    for (const [x, y, s] of [[176, 540, 6], [92, 530, 4.5], [320, 552, 5], [244, 546, 3.6], [392, 570, 4]]) { A.halo(C, [x, y], s * 5, 0.7); C.raw(`<circle cx="${x}" cy="${y}" r="${s * 0.7}" fill="#ffb050"/>`); }
-    // smoke and loose ash dragged off the crest, thinning to nothing on the slant
-    for (const [x0, y0, L, w, o] of [[120, 496, 420, 30, 0.34], [230, 508, 520, 36, 0.3], [320, 528, 380, 24, 0.26], [60, 500, 300, 22, 0.3]]) for (let i = 0; i < 16; i++) { const t = i / 15, q = [x0 + W[0] * L * t, y0 + W[1] * L * t * (0.75 + 0.5 * t) + Math.sin(t * 6 + x0) * 9]; C.raw(`<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="${f(w * (0.9 + 1.6 * t))}" ry="${f(w * (0.4 + 0.5 * t))}" transform="rotate(-16 ${f(q[0])} ${f(q[1])})" fill="#a4a6aa" opacity="${f(o * Math.pow(1 - t, 1.2))}" filter="url(#soft)"/>`); } }
-  // ---- what the wind carries: ash as small torn flakes, then the embers in loose clumps
-  const path = t => [170 + 930 * t, 500 - 230 * t + 40 * t * t];
-  for (let i = 0; i < 190; i++) { const t = Math.pow(r(), 0.85), c = path(t), y = c[1] + (r() + r() - 1) * (30 + 150 * t), s = 1.4 + r() * 3.4 * (1 - t * 0.5), a = r() * 180; C.raw(`<path d="M${f(-s)},0L0,${f(-s * 0.6)}L${f(s * 1.2)},${f(-s * 0.1)}L${f(s * 0.2)},${f(s * 0.6)}Z" transform="translate(${f(c[0])},${f(y)}) rotate(${f(a)})" fill="${r() < 0.6 ? '#9a9ca2' : '#c8cace'}" opacity="${f(0.35 + r() * 0.4)}"/>`); }
-  const cl = [[0.05, 8], [0.16, 8], [0.27, 9], [0.38, 10], [0.48, 8], [0.58, 9], [0.7, 8], [0.82, 8], [0.93, 5]];
-  for (const [t0, m] of cl) for (let i = 0; i < m; i++) { const t = t0 + (r() - 0.5) * 0.1, c = path(Math.max(0, t)), y = c[1] + (r() + r() - 1) * (26 + 130 * t), b = r(), s = (b > 0.86 ? 5.4 : b > 0.55 ? 3 : 1.7) * (1.15 - t * 0.35); A.fleck(C, [c[0], y], s, [W[0], W[1] + (r() - 0.5) * 0.3], 3 + r() * 3); }
-  A.fleck(C, [430, 332], 7.5, W, 4); A.fleck(C, [560, 470], 6.5, W, 4); A.fleck(C, [300, 420], 5, W, 4);
+  const C = hy.card('pv_ash_on_the_wind', { land: [420, 420] }), lit = '#ffb468', L = [300, 460], r = A.rng11(12); G.burntHouse(C, { x: 900, gy: 440, sun: [240, 380] }); A.halo(C, [300, 480], 380, 0.5, '#ff9a48');
+  const foe = (x, y, k, sd, head, arms, fires, face = -1) => { const P = (a, b) => [x + a * k * -face, y - b * k]; G.soft(C, x, y + 2, 118 * k, 10 * k, 0.7); const M = Y.foe(C, [P(0, 0), P(4, 116), P(0, 228), P(-10, 318), P(-16, 366)], k, face, { L, lit, eyes: 'wide', seed: sd, head, rimW: 2.2 + 2.2 * k, alw: 2 + 2.4 * k, glow: 0.12, wind: 0.5 }); fires.forEach(([a, b, w, h], i) => S.onFire(C, P(a, b), w * k, h * k, { n: 2 + (w > 70 ? 1 : 0), seed: sd + i * 3, lean: 0.36, glow: 0.18 })); for (const [e, q, hd, fl] of arms) M.arm(P(e[0], e[1]), P(e[2], e[3]), P(q[0], q[1]), hd, fl); };
+  foe(1010, 474, 0.48, 6, 10, [[[24, 292, 92, 330], [112, 420], 'open', true], [[-34, 288, -96, 236], [-60, 170], 'open']], [[30, 80, 80, 130]]);
+  foe(400, 486, 0.46, 9, -8, [[[-30, 292, -110, 270], [-150, 344], 'open', true], [[26, 286, 84, 220], [50, 150], 'open']], [[-10, 40, 110, 120], [40, 210, 50, 90]]);
+  S.ashBlow(C, [120, 1120, 330, 500], { seed: 5, n: 30, flakes: 160 });
+  foe(820, 536, 0.64, 4, 14, [[[-34, 288, -100, 214], [-34, 160], 'open'], [[26, 292, 100, 306], [128, 392], 'open', true]], [[10, 40, 120, 150], [40, 262, 56, 84]]);
+  foe(620, 582, 0.8, 11, -14, [[[-34, 292, -112, 320], [-140, 418], 'open', true], [[22, 286, 72, 196], [4, 176], 'open']], [[14, 34, 140, 160], [-40, 246, 56, 92]]);
+  // the heap at the left, its top torn off by the wind; charred ends of beams in it, coals still red
+  { const q = [[-20, 520], [40, 470], [120, 446], [200, 452], [290, 486], [380, 540], [450, 600], [460, 640], [-20, 640]]; G.soft(C, 210, 600, 270, 20, 0.6); C.raw(`<path d="${smooth(q.map(p => [p[0], p[1] - 9]), true, 0.8)}" fill="#8c8984" opacity="0.7" filter="url(#soft2)"/><path d="${smooth(q, true, 0.8)}" fill="${G.lg(C, [[0, '#8e8a84'], [0.4, '#74706a'], [1, '#4a4642']])}" filter="url(#soft)"/>`); G.clip(C, smooth(q, true, 0.8), () => { for (let i = 0; i < 170; i++) { const x = r() * 440, y = 460 + r() * 160; C.raw(`<circle cx="${f(x)}" cy="${f(y)}" r="${f(1 + r() * 3)}" fill="${r() < 0.5 ? '#4a4844' : '#b8b4ac'}" opacity="0.6"/>`); } for (let i = 0; i < 22; i++) { const x = 40 + r() * 340, y = 490 + r() * 110; A.halo(C, [x, y], 16, 0.8, '#ff7a24'); C.raw(`<circle cx="${f(x)}" cy="${f(y)}" r="${f(2 + r() * 3)}" fill="#ffb050"/>`); } }); for (const [a, b] of [[[60, 520], [170, 452]], [[230, 556], [330, 494]]]) A.fbar(C, [a, b], 19, { pal: { base: '#2a1c14', dark: '#080504', lite: '#5a3c28', edge: '#e08a40' }, t: 6, grain: 3 }); }
+  S.ashBlow(C, [60, 1120, 420, 560], { seed: 8, n: 16, flakes: 130, op: 0.26 }); for (let i = 0; i < 74; i++) { const t = r(), x = 180 + t * 920; A.fleck(C, [x, 470 - t * 120 + (r() - 0.5) * 220], 1.4 + r() * 2.6, [1, -0.16], 5 + r() * 5); }
   return C.svg();
 };

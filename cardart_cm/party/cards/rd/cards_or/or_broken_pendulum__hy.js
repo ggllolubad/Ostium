@@ -20,7 +20,7 @@ module.exports = () => {
   Q.T.backArm(C, { col: '#0c0908' }, [kx + 26, 402], [kx + 118, 372], [kx + 108, 304], 0.68, 'fist', '#f0d0a0');
   B.foeLeg(C, Lm, [kx + 14, 494], [kx + 84, 486], [kx + 78, 562], 4, 0.72);
   const M = G.foe(C, [kx - 6, 578], 296, 1, { k: 0.66, lean: [-8, -14, -8, 4, 14], w: [150, 128, 104, 90, 42], L: [300, 200], lit, eyes: 'wide', head: 10, seed: 5, glow: 0.2, shadow: false });
-  require('../parts_bw').battleAxe(C, [64, 590], [176, 584], { sd: 1, W: 54 });
+  require('../parts_bw').battleAxe(C, [62, 578], [172, 571], { sd: 1, W: 42 });
   // the shield, seen from a little below: planks, iron rim, its grips; the points gone through it
   const sc = [kx + 8, 268], sr = [150, 30], sa = 3, el = (k, dy = 0, n = 40) => V.ell([sc[0], sc[1] + dy], sr[0] * k, sr[1] * k, n, 0, 360, sa);
   M.arm(M.at(24.4, 0.1), [kx - 98, 380], [kx - 74, 304], 'fist');
@@ -47,10 +47,10 @@ module.exports = () => {
   V.under(C, 742, 578, 150, 13, 0.6); const oak = (a, b, w, s) => PV.fbar(C, [a, L2(a, b, 0.5), b], [w, w, w], { pal: wood, t: w * 0.4, grain: 9, seed: s });
   oak([836, 582], [806, 372], 13, 4); oak([770, 582], [806, 372], 13, 5);
   G.drum(C, [660, 432], [800, 432], 44, { chainFrom: 676, n: 5 });
-  G.ratchet(C, 742 + 68, 432, 74, { turn: 11 });
+  G.ratchet(C, 742 + 68, 432, 74, { turn: 11, n: 11 });
   oak([690, 582], [652, 370], 15, 6); oak([612, 582], [652, 370], 15, 7); oak([600, 580], [850, 580], 11, 8); C.raw(`<circle cx="652" cy="432" r="15" fill="#5c6068" stroke="${INK}" stroke-width="5"/><circle cx="648" cy="428" r="4" fill="#fff"/>`);
   });
-  G.pawl(C, [800, 296], -118, 1.1); for (const [a, b] of [[[796, 350], [790, 366]], [[770, 346], [774, 362]], [[822, 346], [812, 362]]]) line(C, [a, b], 3.4, '#fff0c0', 0.95);
+  G.pawl(C, [764, 288], -150, 1.2); for (const [a, b] of [[[796, 350], [790, 366]], [[770, 346], [774, 362]], [[822, 346], [812, 362]]]) line(C, [a, b], 3.4, '#fff0c0', 0.95);
   // her: the mallet has just gone through
   V.under(C, 1000, 600, 120, 11, 0.55); const g = [908, 396], ma = 198; const R0 = Q.seer(C, { at: [1002, 342], scale: 0.86, mirror: true, torso: 14, head: 6, lit: { dx: -5, dy: 3, rim: '#ffe0a8' } }, { n: { to: g, hand: 'fist', a: -20 }, f: { to: [880, 272], hand: 'open', a: -6, dir: [0.4, 1] } });
   R0.draw({ mid: () => G.mallet(C, g, ma, 1) });

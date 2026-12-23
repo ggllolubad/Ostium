@@ -18,7 +18,7 @@ module.exports = () => {
   // a torch in its ring lights her side
   PV.torch(C, [622, 176], 0.8);
   // the grains that have stopped, a slack ribbon of them from the glass round the foe
-  Q.goldDust(C, [[606, 296], [664, 232], [716, 160], [780, 108], [858, 92], [930, 116], [990, 190], [1012, 280]], [4, 12, 18, 22, 22, 18, 12, 5], 460, { seed: 4, size: 1.2 }); Q.goldDust(C, [[620, 440], [700, 452], [790, 420], [880, 432], [980, 386]], [3, 10, 14, 12, 5], 200, { seed: 6, size: 1.1 });
+  Q.goldDust(C, [[486, 334], [560, 326], [628, 272], [690, 184], [764, 112], [846, 88], [916, 100]], [3, 7, 12, 17, 20, 16, 6], 460, { seed: 4, size: 1.2 }); Q.goldDust(C, [[486, 344], [560, 372], [628, 420], [690, 444], [736, 436]], [3, 7, 11, 11, 4], 170, { seed: 6, size: 1.1 });
   // the stone it stands on, the glass, she
   const gx = 478, gb = 548, H = 430, W1 = 112; C.raw(`<ellipse cx="${gx + 10}" cy="596" rx="200" ry="14" fill="#0c0806" opacity="0.7" ${SOFT}/>`); body(C, PL([[gx - 150, 556], [gx + 150, 556], [gx + 158, 598], [gx - 158, 598]]), { col: '#7c6450', dark: '#1c1210', lite: lit, w: 5, r: 8, inside: () => { for (const x of [-60, 66]) line(C, [[gx + x, 556], [gx + x - 2, 598]], 3, '#2c1e18', 0.7); } }); body(C, PL([[gx - 150, 556], [gx - 128, 536], [gx + 132, 536], [gx + 150, 556]]), { col: '#a08468', dark: '#3a2a20', lite: '#fff0c8', w: 4, r: 4 });
   C.raw(`<ellipse cx="216" cy="602" rx="140" ry="11" fill="#0c0806" opacity="0.7" ${SOFT}/>`);

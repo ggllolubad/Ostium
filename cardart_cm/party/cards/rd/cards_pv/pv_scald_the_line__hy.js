@@ -4,7 +4,7 @@
 // whole file, each foe thrown aside by it in turn.
 // 3D: the file runs away from us to the right, each smaller and higher in the picture; the line of the shot runs through every breast.
 // Layers: sky, far bank, water -> foes from the back, steam between them -> first foe -> bolt, glow, the burst.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../parts_pvs'), G = S.G, { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_scald_the_line', { land: [380, 340] }), lit = '#cfe0ec', r = A.rng11(5), y = x => 352 + (x - 250) * 0.03, L = [900, 80];
   A.marsh(C, { seed: 21, sky: ['#101c2c', '#4a7ea8'], water: ['#4a86ac', '#0c2238'], tree: '#1c2c38', gy: 356 });
@@ -15,13 +15,15 @@ module.exports = () => {
     { spine: [[1012, 470], [1014, 436], [1014, 398], [1012, 366], [1008, 348]], k: 0.3, seed: 6, head: 4, near: { el: [998, 380], wr: [988, 358], hand: 'open' } },
     { spine: [[868, 492], [874, 446], [882, 398], [892, 356], [896, 334]], k: 0.4, seed: 9, head: -4, near: { el: [856, 366], wr: [842, 330], hand: 'open' } },
     { spine: [[708, 522], [718, 466], [718, 402], [702, 346], [682, 318]], k: 0.52, seed: 12, head: 14, near: { el: [676, 424], wr: [640, 462], hand: 'open' } },
-    { spine: [[494, 562], [488, 494], [492, 418], [510, 346], [522, 306]], k: 0.67, seed: 15, head: 0, near: { el: [450, 440], wr: [414, 484], hand: 'open' }, far: { el: [582, 330], wr: [612, 262], hand: 'open', sh: [540, 356] } }];
+    { spine: [[494, 562], [488, 494], [492, 418], [510, 346], [522, 306]], k: 0.67, seed: 15, head: 0, near: { el: [450, 440], wr: [414, 484], hand: 'open' }, far: { el: [560, 424], wr: [584, 486], hand: 'open', sh: [540, 366] } }];
+  // each stands in the river: cloak drawn on below the surface and cut by it, a broken line of light where the water meets the cloth
+  const inWater = (o, fn) => { const [x, y] = o.spine[0], w = 118 * o.k, q = []; for (let i = 0; i <= 14; i++) q.push([x - w + w * 2 * i / 14, y - 6 * o.k + Math.sin(i / 14 * Math.PI) * 13 * o.k + (i % 2 ? 4 : -3) * o.k]); o.spine[0] = [x, y + 90 * o.k]; G.clip(C, G.PLc([[x - 400, -20], [x - 400, y - 4], ...q, [x + 400, y - 4], [x + 400, -20]]), fn); C.raw(`<path d="${K.smooth(q, false)}" stroke="#0a1826" stroke-width="${f(8 * o.k + 2)}" fill="none" opacity="0.7"/><path d="${K.smooth(q.map(p => [p[0], p[1] + 2]), false)}" stroke="#e4f2fa" stroke-width="${f(3 * o.k + 1)}" fill="none" opacity="0.85" stroke-dasharray="${f(46 * o.k)} ${f(12 * o.k)}" stroke-linecap="round"/>`); o.spine[0] = [x, y]; };
   // the jet: one body from the wound to the frame's edge, seen whole behind the file, and again, thinner, across their breasts
   const jp = [[230, y(230)], [420, y(420) - 3], [640, y(640) + 3], [860, y(860) - 2], [1160, y(1160)]];
   A.steamJet(C, jp, 60, 24, { seed: 4, op: 0.95, licks: [[0.12, 170, 110], [0.24, 120, 84], [0.39, 128, 90], [0.53, 84, 62], [0.67, 70, 54], [0.8, 48, 40], [0.92, 40, 30]] });
-  F.forEach((o, i) => { A.cloak(C, Object.assign({ face: -1, L, lit, eyes: 'wide', glow: 0.24, rimW: 2 + i * 0.4, shadow: false, wind: 0.25 }, o)); wade(o.spine[0][0], o.spine[0][1], 102 * o.k); });
+  F.forEach((o, i) => { inWater(o, () => A.cloak(C, Object.assign({ face: -1, L, lit, eyes: 'wide', glow: 0.14, rimW: 2 + i * 0.4, shadow: false, hem: false, wind: 0.25 }, o))); wade(o.spine[0][0], o.spine[0][1], 102 * o.k); });
   // the first: hit, folding back over it
-  const F1 = { spine: [[236, 606], [222, 512], [224, 420], [246, 326], [268, 276]], k: 0.86, face: -1, head: 0, L, lit, eyes: 'wide', seed: 19, glow: 0.24, shadow: false, far: { el: [170, 290], wr: [150, 196], hand: 'open', sh: [226, 344] }, near: { el: [320, 452], wr: [350, 530], hand: 'open', sh: [276, 366] } }, M = A.cloakAt(C, F1), en = A.crossings(M.outline, [0, y(0)], [1, 0.03])[0]; A.cloak(C, F1); wade(236, 606, 92);
+  const F1 = { spine: [[236, 606], [222, 512], [224, 420], [246, 326], [268, 276]], k: 0.86, face: -1, head: 0, L, lit, eyes: 'wide', seed: 19, glow: 0.14, shadow: false, far: { el: [170, 290], wr: [150, 196], hand: 'open', sh: [226, 344] }, near: { el: [320, 452], wr: [350, 530], hand: 'open', sh: [276, 366] } }, M = A.cloakAt(C, F1), en = A.crossings(M.outline, [0, y(0)], [1, 0.03])[0]; inWater(F1, () => A.cloak(C, Object.assign({ hem: false }, F1))); wade(236, 606, 92);
   const h = [en + 40, y(en + 40)]; A.halo(C, h, 130, 0.9, '#ff8a30'); A.pierce(C, h, [1, 0.03], 0.5, { runs: [], lit: '#ffb060', seed: 3 }); A.streak(C, [-80, y(-80)], [en - 124, y(en - 124)], 18, { lines: 4, col: '#ffe0b0', op: 0.8 }); C.raw('<g filter="url(#fig)">'); A.bolt(C, [h[0] + 46, h[1] + 1], [1, 0.03], 232, { w: 17, head: 'heavy', keep: [46, 246], vane: ['#ffe8c0', '#d8a878'] }); C.raw('</g>');
   A.steamJet(C, [[h[0] + 4, h[1]], [420, y(420) - 3], [640, y(640) + 3], [860, y(860) - 2], [1160, y(1160)]], 40, 13, { seed: 8, op: 0.8 });
   // the burst at the wound, thrown back a little round the shaft

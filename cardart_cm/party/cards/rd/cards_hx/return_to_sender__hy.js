@@ -4,8 +4,8 @@
 const K = require('../r2kit'), HR = require('../parts_hxr'), HS = require('../parts_hxs'), HU = require('../parts_hxu'), PV = require('../parts_pv'), U = require('../parts_du2'), W5 = require('../parts_bw5'), Y = require('../parts_x2'), H = require('../parts_hx3'), J = require('../parts_hx4'), Z6 = require('../parts_hx6'), Z = require('../parts_hx7'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('return_to_sender', { land: [420, 300] }), lit = '#fffbe4'; Z.openDowns(C);
-  Z6.shade(C, 166, 592, 120, 13, 0.7); const M = Y.foe(C, [[150, 592], [142, 538], [140, 486], [150, 440], [168, 406]], 0.72, 1, { L: [340, 80], lit, eyes: 'wide', seed: 5, rimW: 4, alw: 3.4, head: 4, shadow: false });
-  M.arm([130, 466], [66, 420], [104, 346], 'open', true); M.arm([184, 470], [254, 476], [316, 436], 'open');
+  const M = Y.foe(C, [[132, 800], [122, 690], [118, 590], [128, 510], [152, 452]], 1.06, 1, { L: [340, 80], lit, eyes: 'wide', seed: 5, rimW: 4, alw: 3.4, head: 4, shadow: false });
+  M.arm([92, 560], [20, 486], [62, 366], 'open', true); M.arm([176, 560], [272, 584], [352, 512], 'open');
   const gf = [756, 212], c = [733, 118], o = { at: [934, 306], scale: 0.94, mirror: true, hide: ['pin', 'poppet', 'hand_f'] }, gn = [1030, 262], R = U.fit(C, 'hexweaver', { torso: 4, head: -4, skirt: 22 }, o, { n: gn, f: gf, flip: 'n', feet: { n: [880, 470], f: [984, 470] } });
   Z6.shade(C, 930, 480, 110, 10, 0.6); J.litClean(C, R, { dx: 7, dy: 4, rim: lit }); H.thornStaff(C, [1024, 490], [1044, 150], 9, { seed: 11, bend: 6 }); R.top(['hand_n']);
   Z.flightTrail(C, [[694, 172], [672, 194], [646, 214], [616, 236]], { w: 8, gap: 12 });
