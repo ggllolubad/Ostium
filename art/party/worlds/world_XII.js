@@ -1525,12 +1525,12 @@ function coldStar() {
 module.exports = {
   heroes: [
     { key: 'cold_star', name: 'The Cold Star', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: require('./cold_star').build },
-    { key: 'rime_shade', name: 'Rime Shade', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: rimeShade },
-    { key: 'starless_eye', name: 'Starless Eye', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: starlessEye },
+    { key: 'rime_shade', name: 'Rime Shade', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./rime_shade').rimeShade },
+    { key: 'starless_eye', name: 'Starless Eye', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: require('./starless_eye').starlessEye },
     { key: 'void_mammoth', name: 'Void Mammoth', tier: 'elite', w: 2060, h: 1700, flip: true, build: require('./void_mammoth').voidMammoth }, // widened at the elite scale: side on, with his tusks,
     { key: 'silence_stag', name: 'Silence Stag', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: require('./silence_stag').silenceStag },
-    { key: 'frozen_saint', name: 'Frozen Saint', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: frozenSaint },
-    { key: 'pale_hunter', name: 'The Pale Hunter', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: paleHunter },
-    { key: 'hollow_wanderer', name: 'Hollow Wanderer', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: hollowWanderer },
+    { key: 'frozen_saint', name: 'Frozen Saint', tier: 'human', w: 640, h: TIERS.human[1], flip: true, build: require('./frozen_saint').frozenSaint },
+    { key: 'pale_hunter', name: 'The Pale Hunter', tier: 'elite', w: 1180, h: TIERS.elite[1], flip: true, build: require('./pale_hunter').paleHunter },
+    { key: 'hollow_wanderer', name: 'Hollow Wanderer', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./hollow_wanderer').hollowWanderer },
   ],
 };
