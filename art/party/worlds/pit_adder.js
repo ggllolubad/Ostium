@@ -52,7 +52,7 @@ function pitAdder() {
   f.flat([[104, 786], [200, 792], [340, 794], [450, 788], [470, 780], [440, 772], [120, 774]], '#0f131b', { op: 0.55 }); Q.glow(f, [262, 780], 150, 14, P.lamp, 0.28);
   len(arc([262, 740], 144, 45, PI * 0.8, PI * 2.2, 15), [58, 58, 58, 58], { up: 1, dark: 0.4, hv: () => 0.9, fire: () => false, z: 0.4 });
   len(arc([264, 702], 116, 39, PI * 0.8, PI * 2.2, 15), [58, 58, 58, 58], { up: 1, dark: 0.34, hv: () => 0.3, fire: () => false, z: 0.4 });
-  len(arc([260, 668], 86, 31, PI * 0.8, PI * 2.2, 15), [54, 54, 54, 54], { up: 1, dark: 0.3, hv: u => -0.5 + 1.5 * Math.pow(Math.abs(u - 0.5) * 2, 3), z: 0.4 });
+  len(arc([260, 668], 86, 31, PI * 0.8, PI * 2.2, 15), [54, 54, 54, 54], { up: 1, dark: 0.3, hv: u => -0.5 + 1.5 * Math.pow(Math.max(0, u - 0.5) * 2, 3), z: 0.4 });
   f.flat(ell([260, 680], 62, 18, 0, 16), '#0a0d14', { op: 0.9 });
   // tail: out from under, short and blunt, the tip lifted, burning like a wick
   len([[474, 716], [478, 742], [462, 764], [424, 774], [384, 772]], [4, 14, 28, 40, 48], { up: 1, hv: () => 1.4, fire: u => u > 0.12, z: 0.2, per: 18, sc: 7, open: p => p[0] < 402 });
@@ -70,8 +70,8 @@ function pitAdder() {
     B([300, 728], [336, 712], 11); B([338, 711], [362, 706], 9); B([364, 706], [378, 712], 7.6); f.part([[345, 700], [353, 698], [356, 714], [348, 716]], { fill: '#8d8272', shadow: '#2c261f', light: '#e2d8c2', shade: 0.42, inkW: 1.4, inkHeavy: 2.2, hatch: false, cast: false }); B([290, 734], [316, 738], 9); }
   shade([260, 694], 90, 34, 24);
   // front of the top turn: ice
-  len(arc([260, 668], 86, 31, PI * -0.03, PI * 1.03, 13).reverse(), [54, 56, 57, 56, 54], { caps: true, up: -1, hv: u => -0.66 + 0.12 * Math.sin(u * 12) + 1.7 * Math.pow(Math.abs(u - 0.5) * 2, 3.2), z: 0.42, rime: true, after: (q, L) => { // where it burns over: scales curling up black one by one ahead of the crust, a red edge under each, fewer the further in
-    for (let i = 0; i < 90; i++) { const s = f.r() < 0.5 ? 0 : 1, k = f.r() ** 1.5 * 0.36, u = s ? 1 - k : k, v = -0.75 + f.r() * 1.7; if (f.r() < k * 2) continue; const c = q(u, v), a = q(u + 0.012, v), b = q(u - 0.02, v), l = q(u, v + 0.1), r = q(u, v - 0.1); f.flat([a, l, [...b, 1], r], k < 0.16 ? '#241915' : '#4b3a33', { stroke: '#0c0706', sw: 1.2 }); f.line([l, b, r], 1.5, f.r() < 0.6 ? '#d8641f' : '#7a2c12', { op: 0.9 }); void c; } } });
+  len(arc([260, 668], 86, 31, PI * -0.03, PI * 1.03, 13).reverse(), [54, 56, 57, 56, 54], { caps: true, up: -1, hv: u => -0.66 + 0.12 * Math.sin(u * 12) + 1.7 * Math.pow(Math.max(0, u - 0.5) * 2, 3.2), z: 0.42, rime: true, after: (q, L) => { // where it burns over: scales curling up black one by one ahead of the crust, a red edge under each, fewer the further in
+    for (let i = 0; i < 60; i++) { const s = 1, k = f.r() ** 1.5 * 0.36, u = s ? 1 - k : k, v = -0.75 + f.r() * 1.7; if (f.r() < k * 2) continue; const c = q(u, v), a = q(u + 0.012, v), b = q(u - 0.02, v), l = q(u, v + 0.1), r = q(u, v - 0.1); f.flat([a, l, [...b, 1], r], k < 0.16 ? '#241915' : '#4b3a33', { stroke: '#0c0706', sw: 1.2 }); f.line([l, b, r], 1.5, f.r() < 0.6 ? '#d8641f' : '#7a2c12', { op: 0.9 }); void c; } } });
   Q.icicles(f, [[210, 720], [260, 726], [316, 716]], 4, 8, 18);
 
   // ================= the raised third

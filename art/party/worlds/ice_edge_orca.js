@@ -76,7 +76,9 @@ function orca() {
     for (let i = 0; i < 26; i++) { const x = 700 + f.r() * 640, y = 700 + f.r() * 180 - (x - 700) * 0.12; f.stroke([[x, y], [x + 22, y - 9], [x + 50 + f.r() * 30, y - 24]], 1.8, f.r() < 0.5 ? '#0a0c12' : '#5f7284', { op: 0.5 }); }   // wet light and scratches along the grain of him
     f.stroke([[1424, 712], [1450, 700], [1540, 690], [1640, 680], [1700, 672]], 8, '#5d4650', { op: 0.9 });
   } });
-  const cA = [1390, 660], dA = norm([0.9, -0.42]); const BI = share(f, draw, [['body', half(cA, mul(dA, -1), 60)], ['head', half(cA, dA, 60)]]);
+  const cA = [1390, 660], dA = norm([0.9, -0.42]);
+  // the back runs on under the head as a round about its joint, so no wedge opens in the nape when he bows
+  const nape = (() => { const m = [dA[1], -dA[0]], at = (u, v) => add(HJ, add(mul(dA, u), mul(m, v))), P = [at(-3000, 3000), at(0, 3000)]; for (let a = 90; a >= 35; a -= 5) { const t = a * Math.PI / 180; P.push(at(Math.cos(t) * 200, Math.sin(t) * 200)); } P.push(at(34, 0), at(34, -3000), at(-3000, -3000)); return 'M' + P.map(p => p.map(v => v.toFixed(1)).join(',')).join('L') + 'Z'; })(); const BI = share(f, draw, [['body', nape], ['head', half(cA, dA, 60)]]);
 
   // ---- the head's furniture
   f.bone('head');

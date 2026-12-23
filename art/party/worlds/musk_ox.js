@@ -117,7 +117,7 @@ function muskOx() {
   // ---- what is left of the yoke
   f.bone('yoke');
   { const W = o => Object.assign({ fill: '#6e5a45', shadow: '#211710', light: '#ad947a', shade: 0.42, maxShade: 30, inkW: 3, inkHeavy: 7.4, hatch: false, cast: false }, o);
-    f.flat([[1118, 292], [1200, 268], [1300, 286], [1330, 360], [1312, 446], [1236, 476], [1150, 470], [1108, 420], [1100, 340]], '#2b2420', { op: 0.42 });   // the hollow it has worn in the wool
+    f.flat([[1112, 330], [1140, 320], [1200, 420], [1272, 424], [1262, 456], [1226, 470], [1150, 466], [1112, 420]], '#2b2420', { op: 0.42 });   // the hollow it has worn in the wool
     const bow = [[1206, 380], [1172, 480], [1164, 600], [1186, 730], [1230, 840], [1272, 900]]; f.line(bow, 44, INK); f.line(bow, 34, '#7a654e'); f.line(bow.map(p => add(p, [8, -2])), 7, '#c0a88a', { op: 0.8 }); f.line(bow.map(p => add(p, [-10, 2])), 7, '#2e2218', { op: 0.7 }); for (let i = 0; i < 5; i++) { const p = bow[i], q = bow[i + 1]; f.stroke([lerp(p, q, 0.2), add(lerp(p, q, 0.5), [2, 0]), lerp(p, q, 0.85)], 3, INK, { op: 0.6 }); }
     // the beam lies across the neck, so its sawn end faces us: squared, split, bolted
     const b = Z([[1150, 316], [1270, 300], [1292, 326], [1298, 400], [1276, 426], [1160, 440], [1140, 414], [1136, 340]]), d = f.part(b, W()); clipDraw(f, d, () => { for (let i = 0; i < 9; i++) f.stroke([[1144 + i * 4, 330 + i * 12], [1210, 322 + i * 12], [1290 - i * 2, 316 + i * 12]], 3, i % 2 ? '#2c2016' : '#b89f82', { op: 0.6 }); f.flat(Z([[1190, 300], [1206, 344], [1196, 372], [1218, 440], [1208, 440], [1186, 376], [1194, 344], [1180, 302]]), '#140d08'); f.flat(Z([[1136, 300], [1300, 290], [1296, 330], [1240, 324], [1180, 340], [1138, 336]]), '#e8eff1', { op: 0.92 }); });
