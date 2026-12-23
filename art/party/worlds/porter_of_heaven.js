@@ -99,10 +99,12 @@ function porter() {
   f.bone('key'); K.chain([k1([-112, -8]), [566, 508], [540, 552], [500, 548], [474, 524]], 7.6, T.brass);
 
   // ================= the near arm: gilt mail to the biceps, the arm burnt from the shoulder down; fist round the shaft
-  K.bare([SN, EN, WN], [50, 41, 33, 35, 24], GOLD, ['upperarm_n', 'forearm_n'], { ih: 4, after: () => { } });
-  K.burn([330, 372], 1.15, 150, 6.4, { bone: 'upperarm_n', dep: 3 }); K.burn([376, 456], -0.55, 110, 5, { bone: 'forearm_n', dep: 3 }); f.bone('forearm_n'); K.crack([398, 468], -0.7, 60, 5, {}); K.flake([432, 440], 9, -0.6, {}); K.flake([352, 440], 10, 1, { bone: 'upperarm_n' });
+  K.bare([SN, EN, WN], [54, 46, 38, 37, 25], GOLD, ['upperarm_n', 'forearm_n'], { ih: 4, after: () => { } });
+  // the biceps and the arm behind it are one round limb: the black furrow between them read as a loose wedge of gold (2026-12-23)
+  f.bone('upperarm_n'); f.stroke([[343, 386], [349, 414], [359, 442]], 19, GOLD[2], { op: 0.92 }); f.stroke([[338, 388], [345, 416], [355, 444]], 8, GOLD[1], { op: 0.55 }); f.stroke([[318, 392], [328, 420], [343, 452]], 17, GOLD[3], { op: 0.95 }); for (let i = 0; i < 9; i++) f.line([[316 + i * 3.4, 398 + i * 6.4], [330 + i * 3.2, 394 + i * 6.2]], 1.5, INK, { op: 0.5 });
+  K.burn([322, 392], 1.1, 60, 4.6, { bone: 'upperarm_n', dep: 1 }); f.bone('forearm_n'); K.crack([398, 468], -0.7, 60, 5, {}); K.flake([432, 440], 9, -0.6, {}); K.flake([352, 440], 10, 1, { bone: 'upperarm_n' });
   f.bone('upperarm_n'); { const o = [[258, 330], [266, 296], [292, 274], [322, 268], [354, 280], [374, 306], [382, 344], [384, 372, 1], [366, 372], [352, 390, 1], [332, 382], [314, 396, 1], [296, 384], [276, 390, 1], [264, 366]]; solid(o, [{ p: [[314, 320], [326, 392]], r: [58, 54], h: 0.95 }], GOLD, { ih: 4.4, open: p => p[0] > 350 && p[1] < 330, o: { hatch: 0, noise: 0.05, th: [0.94, 0.78, 0.5, 0.2] }, after: (d, lam) => { f.flat([[240, 250], [400, 250], [400, 400], [240, 400]], '#2a1c14', { op: 0.3 }); K.mail(o, lam, MAIL, { g: 9.4, bend: x => -0.0032 * (x - 322) * (x - 322) + 10 });  K.burn([318, 300], 1.4, 90, 5, { in: null, dep: 3 }); } }); }
-  f.bone('hand_n'); fist(f, WN, k1([6, 0]), ka, 54, SKG); K.burn(lerp(WN, kc, 0.1), -0.4, 40, 3.4, { in: null, dep: 1 });
+  f.bone('hand_n'); fist(f, WN, k1([6, 0]), ka, 54, SKG);
 
   f.bone('root'); f.flat([[210, 872], [330, 864], [520, 864], [610, 872], [500, 884], [300, 884]], '#0f0c18', { op: 0.42 });
   return Q.H.tidy(f);

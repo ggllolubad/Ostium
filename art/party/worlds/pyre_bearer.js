@@ -35,11 +35,11 @@ function pyreBearer() {
   const f = K.fig(1327, GY, 1.15), FL = K.FLof(f), sk = pal('#a08f88', { d: '#5b4c54', dd: '#2a222c', l: '#d2c3b6' }), skF = pal('#75686a', { d: '#443a43', dd: '#221c27', l: '#9b8d8a' });
   const sack = pal('#867b66', { d: '#4b443e', dd: '#242022', l: '#bcb092' }), sackF = pal('#5a5247', { d: '#35302d', dd: '#19171a', l: '#81765f' });
   const PV = [398, 786], TO = [420, 736], N = [606, 606], HC = [680, 572], H = 116, HA = -0.06;
-  const SN = [552, 632], EN = [474, 776], WN = [616, 744], SF = [626, 634], EF = [600, 760], WF = [664, 690];
+  const SN = [552, 632], EN = [474, 776], WN = [592, 770], SF = [626, 634], EF = [604, 762], WF = [672, 700];
   const HN = [424, 806], KN = [566, 972], AN = [520, 1158], HF = [370, 794], KF = [322, 986], AF = [226, 1156];
   f.joint('pelvis', PV).joint('torso', TO, 'pelvis').joint('head', N, 'torso').joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n').joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f');
   const S0 = [330, 812], sa = 0.33, SF_ = frame(S0, sa, 1), U = q => SF_(q.map(z => [-z[0], -z[1], z[2] || 0])), u1 = (x, y) => U([[x, y]])[0];
-  f.joint('thigh_n', HN, 'pelvis').joint('shin_n', KN, 'thigh_n').joint('foot_n', AN, 'shin_n').joint('thigh_f', HF, 'pelvis').joint('shin_f', KF, 'thigh_f').joint('foot_f', AF, 'shin_f').joint('frame', [430, 640], 'torso').joint('load_top', u1(60, 470), 'frame').joint('skirt', [420, 740], 'pelvis').joint('cord_1', [352, 776], 'pelvis').joint('cord_2', [176, 1204], 'cord_1');
+  f.joint('thigh_n', HN, 'pelvis').joint('shin_n', KN, 'thigh_n').joint('foot_n', AN, 'shin_n').joint('thigh_f', HF, 'pelvis').joint('shin_f', KF, 'thigh_f').joint('foot_f', AF, 'shin_f').joint('frame', [342, 800], 'torso').joint('load_top', u1(60, 470), 'frame').joint('skirt', [420, 740], 'pelvis').joint('cord_1', [352, 776], 'pelvis').joint('cord_2', [176, 1204], 'cord_1');
 
   f.bone('root'); Y.floor(f, [390, GY - 4], 300, 15, { drifts: 5, bits: 16 });
 
@@ -70,6 +70,8 @@ function pyreBearer() {
     for (const x of [2, 188]) K.rod(f, U([[x, -40], [x + 3, 200], [x - 2, 470]].map(q => q)), [10, 9.4, 8.6], ash, { n: 34 });
     for (const [x, y] of [[2, -8], [188, -8], [2, 452], [188, 452]]) for (const s of [1, -1]) F2.rope(f, U([[x - 15, y - 13 * s], [x, y], [x + 15, y + 13 * s]]), 6.4, '#9c875e');
     F2.rope(f, U([[2, 440], [96, 370], [188, 296], [92, 210], [2, 128], [96, 60], [188, 0]]), 7.6, '#9c875e'); F2.rope(f, U([[188, 440], [96, 330], [2, 262]]), 7, '#8b7650');
+    // the shoulder straps leave the near rail at breast height and go forward over his shoulders, under the pad
+    for (const [a, b] of [[250, [560, 556]], [296, [590, 548]]]) { const o = u1(-4, a); B.band(f, [add(o, [-10, 8]), add(o, [26, -8]), lerp(o, b, 0.6), b], a > 260 ? 15 : 21, T.hide, { cast: true }); F2.rope(f, U([[-12, a - 10], [6, a], [-12, a + 12]]), 6.4, '#9c875e'); }
     longOn(f, u1(206, 484), u1(-126, 494), 40, 7, { burnt: 0.3 }); }
   f.bone('load_top');
   longOn(f, u1(236, 556), u1(-96, 580), 41, 7, { burnt: 0.6, tie: [0.26, 0.7] });
@@ -81,6 +83,8 @@ function pyreBearer() {
   // ================= the trunk: sackcloth to the ribs, and above that what the load has made of him
   leg(HN, KN, AN, '_n', true);
   f.bone('torso');
+  // a bolster of sacking stuffed with straw, from the loins to the shoulder blades: the whole length of the frame lies against it
+  { const b = [[340, 806], [336, 760], [350, 706], [372, 650], [398, 604], [430, 566], [470, 548], [510, 560], [470, 620], [430, 690], [400, 770], [396, 822], [360, 826]]; form(f, b, B.CL(f, sackF, { inkHeavy: 4.4, maxShade: 14 }), () => { for (const [l, w] of [[[[344, 770], [370, 766], [400, 780]], 11], [[[362, 690], [390, 690], [420, 704]], 12], [[[392, 624], [420, 628], [450, 646]], 12], [[[432, 580], [456, 586], [480, 604]], 10]]) fo(f, l, w, sackF); FL([[336, 800], [344, 740], [368, 670], [398, 612], [384, 700], [366, 800]], sack.d, 0.5); }); for (const [a, c] of [[[346, 742], [412, 752]], [[378, 660], [440, 676]], [[424, 590], [486, 604]]]) F2.rope(f, [a, lerp(a, c, 0.5), c], 7, '#8b7650'); }
   { const g = [[600, 584], [548, 566], [492, 572], [436, 606], [392, 660], [362, 724], [352, 788], [420, 822], [520, 816], [590, 776], [640, 724], [660, 676], [650, 626]];
     form(f, g, B.SK(f, sk, { inkHeavy: 5, maxShade: 18 }), () => { FL([[340, 800], [370, 690], [430, 600], [500, 566], [470, 640], [440, 720], [430, 830]], sk.dd, 0.5); FL([[500, 566], [540, 566], [520, 660], [480, 740], [470, 830], [430, 830], [440, 720], [470, 640]], sk.d, 0.6); for (const l of [[[470, 640], [500, 670], [540, 680]], [[450, 680], [484, 706], [530, 716]]]) f.stroke(l, 7, sk.dd, { op: 0.55 }); });
     const c = [[592, 578], [548, 560], [494, 566], [440, 600], [398, 652], [386, 690], [416, 704], [440, 676], [470, 690], [490, 660], [520, 668], [540, 640], [566, 646], [574, 616]]; K.char(f, c, [[[420, 650], [470, 610], [530, 596]], [[470, 660], [510, 636]]], { rag: 1, reach: 17, crust: { size: 17 } }); for (const [p, a, l] of [[[416, 700], 1.9, 60], [[470, 690], 1.2, 50], [[536, 650], 0.7, 44]]) K.crack(f, p, a, l, 2.6, 2);
@@ -97,6 +101,7 @@ function pyreBearer() {
       for (const [l, w] of [[[[376, 804], [356, 880], [340, 950]], 20], [[[412, 816], [402, 890], [398, 954]], 20], [[[452, 818], [450, 890], [444, 950]], 19], [[[500, 880], [506, 920], [502, 950]], 16], [[[580, 906], [580, 930], [572, 948]], 13]]) fo(f, l, w, sack, { open: 1 }); for (const [l, w] of [[[[480, 816], [540, 840], [610, 870]], 16], [[[520, 812], [570, 820], [620, 846]], 14], [[[460, 820], [520, 866], [590, 896]], 15]]) fo(f, l, w, sack); });
     K.scorch(f, g, hm, 32, { hot: 0.45, s: 1.4 }); B.patch(f, [366, 890], 0.1, 24, 26, T.woolF, '#b9ad92'); B.patch(f, [548, 896], -0.4, 20, 20, T.hide, '#c9bb98'); B.hole(f, 428, 920, 10, sack.l); B.hole(f, 318, 918, 9, sack.l); Y.creep(f, [[600, 942], [614, 934], [628, 924]], 26, 6, {}); Y.creep(f, [[312, 950], [334, 954], [356, 954]], 24, 6, {}); }
   f.bone('pelvis');
+  B.band(f, [[322, 800], [346, 806], [420, 834], [512, 830], [588, 792]], 25, T.hide, { cast: true });   // the hip strap: the frame's foot is lashed down on his loins
   { const l = [[346, 780], [420, 812], [516, 808], [596, 768]]; f.stroke(l.map(q => add(q, [0, 14])), 15, '#0d0a0d', { op: 0.5 }); F2.rope(f, l, 13, '#93815c'); F2.rope(f, l.map(q => add(q, [0, 13])), 11.6, '#7d6c4e'); B.knot(f, [540, 806], 12, '#93815c', 2);
     // the willow he binds with: a coil on the belt. The hatchet, thrust through
     for (const [rx, ry, d] of [[30, 40, 0], [26, 35, 3], [31, 42, -3]]) { const e = ell([356 + d, 862], rx, ry, 0.12, 22), q = [...e, e[0]]; f.line(q, 7.4, INK); f.line(q, 4.4, d ? '#7d6a48' : '#98835a'); f.line(e.slice(12, 21), 1.5, '#d0b881', { op: 0.8 }); } for (const x of [346, 366]) F2.rope(f, [[x - 6, 804], [x, 816], [x + 8, 828]], 5, '#7d6a48');
@@ -109,10 +114,13 @@ function pyreBearer() {
   for (let i = 0; i < 26; i++) FL(ell(h([rnd(f, -0.4, 0.28), rnd(f, -0.54, 0.4)]), rnd(f, 1, 3.4), rnd(f, 0.8, 2), 0, 6), i % 3 ? '#2a2228' : '#cfc6c2', 0.55); for (const [x, y] of [[0.24, -0.2], [0.18, -0.36], [0.1, 0.02]]) { const p = h([x, y]); f.flat([[p[0] - 2, p[1]], [p[0], p[1] - 4, 1], [p[0] + 2, p[1]], [p[0], p[1] + 3]], '#d8d2cc', { op: 0.8 }); } K.crack(f, h([-0.3, -0.42]), 1.0, 34, 2); K.crack(f, h([-0.24, 0.3]), 2.2, 40, 2.2);
 
   // ================= pad and shoulder strap: over the shoulder, down his breast, back under the arm to the frame
+  f.bone('torso');
+  // the other strap comes down from the far shoulder; that fist is out ahead of his chest, under the chin, the near one lower on its own strap (2026-12-23)
+  { const L = pal(T.hide.d, { d: mix(T.hide.d, '#0e0a0e', 0.4), dd: '#120d10', l: T.hide.c }); B.band(f, [[640, 588], [666, 608], [678, 642], [668, 688], [636, 730], [596, 760]], 20, L, { cast: true }); }
   f.bone('torso'); { const L = T.hide;
     B.band(f, [[560, 580], [606, 574], [636, 602], [650, 640], [640, 700], [600, 760], [540, 790]], 24, L, { cast: true });
     form(f, [[476, 566], [520, 540], [576, 540], [616, 560], [634, 592], [622, 624], [586, 616], [548, 604], [508, 606], [478, 598]], B.LE(f, L, { inkHeavy: 4.6 }), () => { FL([[466, 620], [480, 560], [510, 548], [520, 590], [560, 600], [640, 622], [600, 640]], L.d, 0.75); FL([[540, 546], [590, 546], [616, 572], [580, 566]], L.l, 0.5); for (const l of [[[520, 544], [516, 574], [524, 604]], [[580, 542], [588, 574], [584, 614]]]) fo(f, l, 11, L); f.stitches([[482, 592], [512, 598], [552, 596], [590, 608], [620, 616]], '#c2a47a', 1.3); }); Y.hem(f, [[480, 596], [512, 604], [548, 602], [588, 614], [622, 622]], 11, { hot: 0.6, s: 1.4 }); K.ashOn(f, [[484, 562], [524, 540], [580, 542], [614, 560]], 7); }
-  f.bone('hand_f'); { const C = [656, 664]; B.grasp(f, C, 1.42, WF, 58, skF, { ts: -1 }); }
+  f.bone('hand_f'); { const C = [682, 662]; B.grasp(f, C, 1.5, WF, 56, skF, { ts: -1 }); }
 
   // ================= near arm: the sleeve burnt away to a cap, a forearm like a thigh
   K.foldArm(f, SN, EN, WN, [122, 86, 92, 56], sk, ['upperarm_n', 'forearm_n']);
@@ -120,7 +128,7 @@ function pyreBearer() {
   f.bone('forearm_n'); K.crack(f, lerp(EN, WN, 0.3), -0.2, 60, 2.6, 1); for (let i = 0; i < 22; i++) FL(ell(lp(EN, WN, f.r(), rnd(f, -30, 26)), rnd(f, 1, 5), rnd(f, 1, 2.6), 0, 6), i % 3 ? '#3a2f35' : '#cfc5bf', 0.5);
   // straps of rag round the wrist
   { const R = W3.rib([lerp(EN, WN, 0.72), lerp(EN, WN, 0.94)], [33, 29], 5); K.cuff(f, R, sack, {}); f.line([R.on(0.5, 1), R.on(0.55, 0), R.on(0.45, -1)], 2, sack.dd); f.line([R.on(0.72, 1), R.on(0.8, 0), R.on(0.7, -1)], 1.6, sack.dd); }
-  f.bone('hand_n'); { const C = [642, 708]; B.grasp(f, C, 1.78, WN, 66, sk, { ts: -1 }); K.crack(f, add(C, [-20, 10]), -0.4, 34, 2, 1); }
+  f.bone('hand_n'); { const C = [622, 736]; B.grasp(f, C, 2.0, WN, 66, sk, { ts: -1 }); K.crack(f, add(C, [-20, 10]), -0.4, 34, 2, 1); }
   return W3.tidy(f);
 }
 module.exports = { build: pyreBearer, heroes: [{ key: 'faggot_bearer', name: 'Pyre-Bearer', tier: 'large', w: 900, h: 1250, flip: true, build: pyreBearer }] };

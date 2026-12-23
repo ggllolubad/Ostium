@@ -249,6 +249,32 @@ put("ash_penitent", "foe_grip_onehand", {
                    P(1.0, "in", [8, 46], None, 3, sq=0.94, b={"torso": 24, "head": 22}, w=[34, 44, 26], o=[70, 50]), *swing("tails", (0.2, 16), (0.5, -30), (0.8, -50), (1, -46))),
 }, dyn={"tails": CHAIN})
 
+# The Pyre-Bearer: the load is the blow. He crouches under it, then bows and the whole burning stack goes over his head at them;
+# the frame turns about its foot on his loins (frame: + tips it forward).
+put("faggot_bearer", "foe_grip_load", {
+    "strike": strike(P(0.34, "out", [-8, 12], [-6, 0], -2, b={"torso": -7, "head": 8, "frame": -3, "load_top": -2}),
+                     P(0.46, "lin", [14, 10], [26, 0], 3, b={"torso": 11, "head": -6, "frame": 33, "load_top": 4}),
+                     P(0.6, "out", [12, 10], [24, 0], 2, b={"torso": 10, "head": -5, "frame": 28, "load_top": -3}),
+                     P(0.8, "io", [6, 6], [14, 0], 1, b={"torso": 4, "head": -2, "frame": 6, "load_top": 1})),
+    "heavy": heavy(P(0.3, "out", [-12, 20], [-8, 0], -3, sq=0.985, b={"torso": -10, "head": 10, "frame": -4, "load_top": -2}),
+                   P(0.46, "io", [-13, 22], [-8, 0], -3, sq=0.985, b={"torso": -11, "head": 11, "frame": -5, "load_top": -3}),
+                   P(0.6, "lin", [20, 20], [36, 0], 4, b={"torso": 17, "head": -8, "frame": 52, "load_top": 7}),
+                   P(0.7, "out", [17, 20], [32, 0], 3, b={"torso": 16, "head": -8, "frame": 45, "load_top": -4}),
+                   P(0.86, "io", [8, 10], [18, 0], 1, b={"torso": 6, "head": -3, "frame": 10, "load_top": 1})),
+    "sweep": sweep(P(0.4, "out", [-12, 14], None, -4, b={"torso": -13, "head": 8, "frame": -4, "load_top": -3}),
+                   P(0.48, "lin", [-12, 14], None, -4, b={"torso": -14, "head": 8, "frame": -5, "load_top": -3}),
+                   P(0.6, "lin", [16, 14], [18, 0], 4, b={"torso": 14, "head": -7, "frame": 42, "load_top": 6}),
+                   P(0.72, "out", [13, 13], [16, 0], 3, b={"torso": 12, "head": -6, "frame": 46, "load_top": -3}),
+                   P(0.88, "io", [6, 7], [8, 0], 1, b={"torso": 5, "head": -2, "frame": 8, "load_top": 1})),
+    "guard": guard(P(0.3, "io", [-4, 18], [-6, 0], 1, sq=0.98, b={"torso": 8, "head": 8, "frame": -2}), P(0.7, "io", [-3, 16], [-6, 0], 1, b={"torso": 7, "head": 7, "frame": -2})),
+    # the knees go and the load comes down over him
+    "death": death(1.2, P(0.0, "lin"), P(0.18, "snap", [-6, 10], [-8, 0], -2, b={"torso": -6, "head": -10, "frame": -4}),
+                   P(0.5, "io", [2, 46], None, 0, b={"torso": 10, "head": 12, "frame": 6, "cord_1": 12, "cord_2": -12}),
+                   P(0.78, "in", [4, 96], None, 1, b={"torso": 20, "head": 26, "frame": 47, "load_top": 6, "cord_1": 28, "cord_2": -28}),
+                   P(0.86, "out", [4, 91], None, 1, b={"torso": 19, "head": 24, "frame": 42, "load_top": -4, "cord_1": 27, "cord_2": -27}),
+                   P(1.0, "in", [4, 96], None, 1, b={"torso": 21, "head": 27, "frame": 50, "load_top": 2, "cord_1": 28, "cord_2": -28})),
+}, floor_free=["frame", "load_top", "cord_1", "cord_2"])
+
 # The Pyre Knight: his shield is a door of the pyre and stands where he set it. The mace comes round in front of it.
 OVER = lambda a, b: [[a, b, {"*mace": 60, "*upperarm_n": 61, "*forearm_n": 62.05, "*hand_n": 63}]]
 put("pyre_knight", "foe_grip_shield", {
