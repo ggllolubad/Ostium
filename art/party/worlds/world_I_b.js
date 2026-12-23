@@ -627,7 +627,7 @@ function pearlDiver() {
     f.bone('shin_' + s2);
     // knee: patella as a soft plane (no separate ball), the tibial head, crease fan behind the knee
     const kc = lp(Kp, H0, 0.04, -quadSide * W(15));
-    f.flat(ell(kc, W(11), W(9), A(H0, Kp), 12), skinL, { op: 0.3 });
+    f.flat(ell(kc, W(9), W(6), A(H0, Kp), 12), skinL, { op: 0.14 });
     f.line([add(kc, rot([-W(10), W(6)], A(H0, Kp))), add(kc, rot([0, W(10)], A(H0, Kp))), add(kc, rot([W(10), W(6)], A(H0, Kp)))], 1.3, dk, { op: 0.6 });
     f.line([lp(Kp, Ap, 0.1, -calfSide * W(15)), lp(Kp, Ap, 0.17, -calfSide * W(10))], 1.2, dk, { op: 0.6 }); // tibial tuberosity
     X.creases(f, lp(Kp, H0, 0.0, quadSide * W(14)), A(H0, Kp) + 1.2, W(14), 3, dk, 0.6);
@@ -673,7 +673,6 @@ function pearlDiver() {
   f.line([add(stone, [W(8), W(4)]), add(stone, [W(16), W(10)]), add(stone, [W(12), W(22)])], 1.2, INK, { op: 0.6 }); // chip
   X.barnacles(f, add(stone, [W(8), W(12)]), W(14), W(12), 6, W(4.5));
   X.verd(f, add(stone, [-W(14), -W(4)]), W(8), W(10), 3, '#4a6a5a');
-  for (let i = 0; i < 3; i++) { const r = W(122 + i * 9); f.line([0.14, 0.07, 0.0].map(a => add(cordTop, [Math.sin(a + 0.14 + i * 0.05) * r, Math.cos(a + 0.14 + i * 0.05) * r])), 1.2, '#c8d4d8', { op: 0.38 - i * 0.1 }); } // the swing, a faint arc behind the stone
   X.drip(f, add(stone, [W(10), W(42)]), k); X.drip(f, add(stone, [-W(6), W(58)]), k * 0.7);
   f.bone('hand_f');
   const gF = B.grip(f, FF, EF, -Math.PI / 2, W(24), mix(skin, skinS, 0.15), { shadow: skinS, tex: 'flesh112', name: 'diver cord' });
@@ -699,22 +698,22 @@ function pearlDiver() {
   X.groove(f, [S.at(-0.44, 0.27), S.at(-0.3, 0.3), S.at(-0.16, 0.3)], W(3), dk, 0.5);
   X.groove(f, [S.at(-0.4, 0.4), S.at(-0.36, 0.6), S.at(-0.4, 0.84)], W(4), dk, 0.4); // the long back muscles
   // spine: vertebral knobs along the top line
-  for (let i = 0; i < 12; i++) { const v = 0.02 + i * 0.075, c = S.at(-0.47, v); f.flat(ell(c, W(5), W(3.4), A(S.at(0, v), S.at(0, v + 0.05)), 8), skinL, { op: 0.5 }); f.line([add(c, [W(3), W(3)]), add(c, [-W(3), W(4)])], 1, dk, { op: 0.5 }); }
-  X.wet(f, [S.at(-0.48, 0.1), S.at(-0.5, 0.3), S.at(-0.46, 0.5), S.at(-0.44, 0.7), S.at(-0.5, 0.9)], 1.6);
+  for (let i = 0; i < 9; i++) { const v = 0.02 + i * 0.075, c = S.at(-(0.4 - 0.12 * Math.sin(Math.max(0, v - 0.2) * 3.4)), v); f.flat(ell(c, W(5), W(3.4), A(S.at(0, v), S.at(0, v + 0.05)), 8), skinL, { op: 0.5 }); f.line([add(c, [W(3), W(3)]), add(c, [-W(3), W(4)])], 1, dk, { op: 0.5 }); }
+  X.wet(f, [S.at(-0.42, 0.1), S.at(-0.45, 0.3), S.at(-0.38, 0.5), S.at(-0.34, 0.7)], 1.6);
   X.veins(f, S.at(0.25, 0.45), W(30), W(20), 4);
-  X.peel(f, S.at(0.2, 0.62), 3, k);
   // nacre crust: clusters of pearls grown into the skin along the spine and over the shoulder blades, some half sunk
   const nacre = (u, v, rx, ry, n, r0) => {
     const c = S.at(u, v), cr = []; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, rr = 0.7 + f.r() * 0.45; cr.push(add(c, [Math.cos(a) * rx * rr, Math.sin(a) * ry * rr])); }
-    f.flat(cr, '#cfd2cc', { op: 0.42 }); f.line(cr.concat([cr[0]]), 1, '#e8e6dc', { op: 0.4 });
+    f.flat(cr, '#b4bab8', { op: 0.3 });
     for (let i = 0; i < n; i++) { const a = f.r() * Math.PI * 2, rr = Math.sqrt(f.r()) * 0.8, p = add(c, [Math.cos(a) * rx * rr, Math.sin(a) * ry * rr]), r = W(r0 * (0.5 + f.r() * 0.7)); f.flat(ell(add(p, [0, r * 0.3]), r * 1.25, r * 0.9, 0, 10), dk, { op: 0.35 }); X.pearl(f, p, r); if (f.r() > 0.6) f.line([add(p, [-r, r * 0.3]), add(p, [0, r * 0.65]), add(p, [r, r * 0.3])], 1.2, mix(skin, skinS, 0.3), { op: 0.9 }); }
   };
-  nacre(-0.46, 0.08, W(26), W(16), 9, 5.5);
-  nacre(-0.3, 0.16, W(30), W(18), 10, 4.8);
-  nacre(-0.48, 0.36, W(20), W(14), 7, 5);
-  nacre(-0.5, 0.58, W(16), W(12), 5, 4.6);
-  nacre(-0.5, 0.78, W(12), W(10), 4, 4);
-  for (const [u, v, r] of [[-0.36, 0.26, 5.5], [-0.46, 0.48, 4.5]]) X.voidHole(f, S.at(u, v), W(r), W(r * 0.85), 0, false); // empty sockets, clean-rimmed
+  // (2026-12-22: brought in from the outline; they hung in the air over his back with a pale smear round them)
+  nacre(-0.36, 0.08, W(24), W(13), 9, 5.5);
+  nacre(-0.24, 0.17, W(28), W(15), 10, 4.8);
+  nacre(-0.39, 0.36, W(20), W(10), 8, 5);
+  nacre(-0.33, 0.56, W(17), W(8), 6, 4.6);
+  nacre(-0.36, 0.72, W(13), W(7), 5, 4);
+  X.voidHole(f, S.at(-0.06, 0.44), W(9), W(4.6), 0.5, false); // a place on his flank that has been unmade: long and torn, never a round socket
 
   // ---- loincloth: a wrap round the hips and a flap hanging plumb between the legs, sodden and dripping
   f.bone('loincloth');
@@ -761,7 +760,7 @@ function pearlDiver() {
   X.creases(f, Z([500, 580]), -0.5, W(18), 3, dk, 0.5);
   X.groove(f, ZZ([[436, 520], [420, 538], [402, 552]]), W(3), dk, 0.4); // trapezius ridge
   const hF = frame(HC, hAng, HH);
-  B.head(f, HC, HH, hAng, { skin, jaw: 1.06, chin: 0.01, nose: 0.82, hook: -0.25, browOut: 0.03, mouth: 'snarl', squint: 0.15, browDown: 0.1, faceShade: 0.38, noEar: true, gaunt: true, age: true, jawShade: 0.34, iris: '#c8d0ce', eyeWhite: '#c0c8c8', browCol: '#3a4050', hairCol: '#2a3038', browW: 0.03 });
+  B.head(f, HC, HH, hAng, { skin, jaw: 0.96, chin: 0.03, nose: 0.94, hook: -0.1, browOut: 0.03, mouth: 'snarl', squint: 0.15, browDown: 0.1, faceShade: 0.38, noEar: true, gaunt: true, age: true, jawShade: 0.34, iris: '#c8d0ce', eyeWhite: '#c0c8c8', browCol: '#3a4050', hairCol: '#2a3038', browW: 0.03 });
   // skull: the cranium and occiput drawn over the back edge of the face plate with no ink, then inked only along its
   // outer contour, so the shaved head reads as one bone mass and never as a mask strapped onto a ball
   const skull = hF([[0.16, -0.47], [-0.1, -0.54], [-0.36, -0.46], [-0.5, -0.26], [-0.53, -0.02], [-0.44, 0.18], [-0.3, 0.3], [-0.2, 0.26], [-0.14, 0.06], [-0.16, -0.2], [-0.04, -0.4]]);
@@ -799,15 +798,15 @@ function pearlDiver() {
   f.line(hF([[0.27, 0.12], [0.22, 0.2], [0.16, 0.25]]), 1.3, INK, { op: 0.8 }); // deep nasolabial fold, pulled by the snarl
   f.line(hF([[0.33, 0.27], [0.36, 0.33]]), 1, INK, { op: 0.6 });
   for (const [x, y, r] of [[-0.3, -0.32, 0.034], [-0.38, -0.14, 0.03], [-0.42, 0.04, 0.026], [-0.18, -0.46, 0.028], [-0.04, -0.52, 0.02], [-0.44, -0.24, 0.022]]) { f.flat(hF(ell([x, y + 0.012], r * 1.2, r * 0.9, 0, 8)), dk, { op: 0.35 }); X.pearl(f, hF([[x, y]])[0], HH * r); }
-  X.wet(f, hF([[-0.2, -0.52], [0.05, -0.55], [0.2, -0.5], [0.3, -0.36]]), 1.6);
+  X.wet(f, hF([[-0.2, -0.47], [0.02, -0.48], [0.15, -0.42], [0.26, -0.32]]), 1.6);
   X.drip(f, hF([[0.26, 0.4]])[0], k * 0.8);
 
   // ---- near arm: planted straight down, the fist knuckles-down on the stones round the knife
   ARM(SN, EN, WN, SK(), ...UA, ...FA, 1, [pool(lp(SN, EN, 0.7, -W(6)), W(10), W(26), 0.32), pool(lp(EN, WN, 0.7, 0), W(14), W(20), 0.38)]);
   f.bone('upperarm_n');
-  const delt = [lp(SN, EN, -0.2, 0), lp(SN, EN, -0.1, W(25)), lp(SN, EN, 0.2, W(26)), [...lp(SN, EN, 0.46, W(6)), 1], lp(SN, EN, 0.24, -W(21)), lp(SN, EN, -0.08, -W(23))];
-  flesh(delt, A(SN, EN), SK({ shade: 0.3, inkW: 0, cast: false }), [], 0.25); // the deltoid over the shoulder joint, no outline of its own
-  f.line([lp(SN, EN, -0.1, W(25)), lp(SN, EN, 0.2, W(26)), lp(SN, EN, 0.46, W(6))], 1.6, INK, { op: 0.8 });
+  const delt = [lp(SN, EN, -0.2, 0), lp(SN, EN, -0.1, W(25)), lp(SN, EN, 0.2, W(26)), lp(SN, EN, 0.42, W(17)), lp(SN, EN, 0.52, W(2)), lp(SN, EN, 0.4, -W(13)), lp(SN, EN, 0.2, -W(22)), lp(SN, EN, -0.08, -W(23))];
+  flesh(delt, A(SN, EN), SK({ shade: 0.1, maxShade: 5, inkW: 0, inkHeavy: 0, hatch: false, cast: false }), [], 0.25); // the deltoid over the shoulder joint, no outline of its own
+  f.stroke([lp(SN, EN, -0.12, W(25)), lp(SN, EN, 0.16, W(27)), lp(SN, EN, 0.38, W(20)), lp(SN, EN, 0.5, W(6))], 4, INK); X.groove(f, [lp(SN, EN, 0.1, W(14)), lp(SN, EN, 0.3, W(12)), lp(SN, EN, 0.46, W(3))], W(7), dk, 0.4); // its back edge turning under
   X.groove(f, [lp(SN, EN, 0.18, -W(19)), lp(SN, EN, 0.34, -W(10)), lp(SN, EN, 0.44, W(3))], W(2.4), dk, 0.5);
   f.line([lp(SN, EN, 0.5, -W(14)), lp(SN, EN, 0.7, -W(16)), lp(SN, EN, 0.85, -W(11))], 1.4, skinL, { op: 0.55 }); // biceps catching light
   X.wet(f, [lp(SN, EN, -0.05, -W(22)), lp(SN, EN, 0.3, -W(19)), lp(SN, EN, 0.6, -W(19))], 1.4);
@@ -1360,7 +1359,12 @@ function wreckCrab() {
   const rim = ell(bc, br, br * 0.95, 0, 40).filter(q => inHull(add(q, [0, 0])) && inHull(add(bc, mul(sub(q, bc), 1.1))));
   const hc0 = hull.reduce((q, h) => add(q, mul(h, 1 / hull.length)), [0, 0]), aOut = Math.atan2(bc[1] - hc0[1], bc[0] - hc0[0]), rel = q => { const v = Math.atan2(q[1] - bc[1], q[0] - bc[0]) - aOut; return Math.atan2(Math.sin(v), Math.cos(v)) + (Math.sin(v) < 0 && Math.cos(v) < 0 ? 0 : 0); };
   rim.sort((p1, p2) => ((rel(p1) + 2 * Math.PI) % (2 * Math.PI)) - ((rel(p2) + 2 * Math.PI) % (2 * Math.PI)));
-  if (rim.length > 2) { f.line(rim, W(2.4), '#e8e2d8', { op: 0.9 }); f.line(rim.map(q => add(bc, mul(sub(q, bc), 1.04))), 1.4, INK); }
+  // (2026-12-22: the edge was a clean pale ring. It is broken timber: the planks' own thickness, raw and splintered, black past
+  // it, a few cracks running back along the grain)
+  if (rim.length > 2) { const R = rim.filter((_, i) => i % 2 === 0), at = (q, m) => add(bc, mul(sub(q, bc), m)), lip = R.map((q, i) => at(q, [0.99, 0.9, 0.97, 0.86, 0.95][i % 5])), out = R.map((q, i) => at(q, 1.05 + 0.05 * (i % 3)));
+    f.part([...out, ...lip.slice().reverse()].map(q => [...q, 1]), { fill: '#7c5c3a', shadow: '#2a1a10', light: '#b08a58', shade: 0.3, maxShade: 4, inkW: 1.6, inkHeavy: 2.6, cast: false, hatch: false });
+    for (let i = 0; i < R.length; i++) f.line([lip[i], out[i]], 1.4, '#2a1a10', { op: 0.7 });
+    for (const i of [1, 4, 7, 10].filter(i => i < R.length)) { const d = E.norm(sub(R[i], bc)), a = out[i], b = add(a, add(mul(d, W(9)), [W(-3), W(1)])), c = add(b, [W(-10), W(2)]); f.stroke([a, b, c], 5, '#140e0a'); if (i % 3 === 1) f.line([a, b], 1.4, '#8a5cc0', { op: 0.7 }); } }
   // the figurehead's face on its back: carved, paint flaked, staring up and back
   const fh = Z([126, 524]), fF = frame(fh, -2.0, W(74));
   f.part(fF([[-0.4, -0.45], [0.1, -0.55], [0.42, -0.36], [0.5, 0.0], [0.42, 0.36], [0.1, 0.56], [-0.3, 0.5], [-0.5, 0.1]]), { fill: '#a89a80', shadow: '#3a3226', tex: 'wood115', texOp: 0.5, inkW: 1.6 });
@@ -1413,11 +1417,11 @@ function wreckCrab() {
 
 module.exports = {
   heroes: [
-    { key: 'hollow_tidewarden', name: 'Hollow Tidewarden', tier: 'elite', w: K.TIERS.elite[0], h: K.TIERS.elite[1], flip: true, build: tidewarden },
-    { key: 'abbess_of_salt', name: 'Abbess of Salt', tier: 'elite', w: K.TIERS.elite[0], h: K.TIERS.elite[1], flip: true, build: abbess },
+    { key: 'hollow_tidewarden', name: 'Hollow Tidewarden', tier: 'elite', w: K.TIERS.elite[0], h: K.TIERS.elite[1], flip: true, build: require('./tidewarden').tidewarden },
+    { key: 'abbess_of_salt', name: 'Abbess of Salt', tier: 'elite', w: K.TIERS.elite[0], h: K.TIERS.elite[1], flip: true, build: require('./abbess').abbess },
     { key: 'pearl_diver', name: 'Pearl Diver', tier: 'elite', w: K.TIERS.elite[0], h: K.TIERS.elite[1], flip: true, build: pearlDiver },
-    { key: 'barnacle_knight', name: 'Barnacle Knight', tier: 'large', w: K.TIERS.large[0], h: K.TIERS.large[1], flip: true, build: barnacleKnight },
-    { key: 'anchor_brute', name: 'Anchor Brute', tier: 'large', w: K.TIERS.large[0], h: K.TIERS.large[1], flip: true, build: anchorBrute },
+    { key: 'barnacle_knight', name: 'Barnacle Knight', tier: 'large', w: K.TIERS.large[0], h: K.TIERS.large[1], flip: true, build: require('./barnacle_knight').barnacleKnight },
+    { key: 'anchor_brute', name: 'Anchor Brute', tier: 'large', w: K.TIERS.large[0], h: K.TIERS.large[1], flip: true, build: require('./anchor_brute').anchorBrute },
     { key: 'wreck_crab', name: 'Wreck Crab', tier: 'large', w: K.TIERS.large[0], h: K.TIERS.large[1], flip: true, build: wreckCrab },
   ],
 };

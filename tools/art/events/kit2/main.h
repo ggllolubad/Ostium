@@ -1,0 +1,45 @@
+// kit2/main.h: include at the FOOT of a scene file. Walks a ray for every picture point and writes what the camera sees for ink.py.
+// usage: <out prefix> <scale: 1 = 600x540> [x0 y0 x1 y1 in 600x540 units]
+#pragma once
+#include "stuff.h"
+struct Hit { float d; int o; };
+#define NCH 21
+// 0 Z | 1-3 normal | 4 id | 5-7 colour | 8 sun | 9 lamps' strength | 10-12 lamps' colour | 13 openness (AO) | 14 sheen | 15 mirror | 16 line | 17 wet | 18 own light | 19 rim fill | 20 clear
+struct RL { std::vector<int> i; std::vector<float> t; };
+static thread_local RL RA, RS; static thread_local std::vector<std::pair<float, int>> TMP_;
+// the things a ray can touch, nearest first
+static void cull(RL &L, v3 o, v3 d, float t1, float wide, int skip, bool shadow) { TMP_.clear(); int n = OB.size(); for (int i = 0; i < n; i++) { const Obj &b = *OB[i]; if (i == skip || (shadow ? !b.shad : !b.eye)) continue; v3 q = b.c - o; float t = dot(q, d), rr = b.r + wide, m = dot(q, q) - t * t; if (m > rr * rr) continue; float h = sqrtf(fmaxf(rr * rr - m, 0)); if (t + h < 0 || t - h > t1) continue; float in = fmaxf(t - h, 0);
+    if (b.hb.x > 0) { v3 a = toL(b.T, o), e = inv(b.T.R, d), k = b.hb + V(wide, wide, wide); float ta = 0, tb = t1; const float *A = &a.x, *E = &e.x, *K = &k.x; bool out = false; for (int j = 0; j < 3; j++) { if (fabsf(E[j]) < 1e-6f) { if (fabsf(A[j]) > K[j]) { out = true; break; } continue; } float u = (-K[j] - A[j]) / E[j], v = (K[j] - A[j]) / E[j]; if (u > v) std::swap(u, v); ta = fmaxf(ta, u); tb = fminf(tb, v); } if (out || ta > tb) continue; in = ta; }
+    TMP_.push_back({in, i}); }
+  std::sort(TMP_.begin(), TMP_.end()); L.i.resize(TMP_.size()); L.t.resize(TMP_.size()); for (size_t k = 0; k < TMP_.size(); k++) { L.i[k] = TMP_[k].second; L.t[k] = TMP_[k].first; } }
+static inline Hit ask(const RL &L, v3 p, float t) { Hit h = {99, -1}; int n = L.i.size(); for (int k = 0; k < n; k++) { if (L.t[k] - t > h.d) break; const Obj &b = *OB[L.i[k]]; float l = b.r > 1e5f ? -1 : len(p - b.c) - b.r; if (l > h.d) continue; if (l > .03f) { h.d = l + .01f; h.o = -1; continue; } v3 q = toL(b.T, p); if (b.hb.x > 0) { float e = box(q, b.hb); if (e > h.d) continue; if (e > .03f) { h.d = e + .01f; h.o = -1; continue; } } float d = b.f(q) * b.k; if (d < h.d) { h.d = d; h.o = L.i[k]; } } return h; }
+static bool walk(const RL &L, v3 o, v3 d, float t0, float t1, float &t, int &ob, float pxk, float pxb = 0) { t = t0; for (int i = 0; i < 420 && t < t1; i++) { PX = pxb + t * pxk; Hit h = ask(L, o + d * t, t); if (h.o >= 0 && h.d < PX * .3f + 5e-5f) { ob = h.o; return true; } t += fmaxf(h.d, PX * .3f); } return false; }
+static v3 normal(const Obj &b, v3 p, float e) { static const v3 k[4] = {{1, -1, -1}, {-1, -1, 1}, {-1, 1, -1}, {1, 1, 1}}; v3 q = toL(b.T, p), n = {0, 0, 0}; for (auto &s : k) n = n + s * b.f(q + s * e); return nrm(mul(b.T.R, n)); }
+static float shade(v3 p, v3 d, float tmax, float k, float t0 = .012f) { cull(RS, p, d, tmax, .08f, -1, true); if (RS.i.empty()) return 1; float r = 1, t = t0; SHAD = 1; PX = .02f; for (int i = 0; i < 160 && t < tmax; i++) { float h = ask(RS, p + d * t, t).d; r = fminf(r, k * (h + .002f) / fminf(t, k * .3f)); if (r < .02f) { r = 0; break; } t += clampf(h * .7f, .006f + t * .006f, .4f); } SHAD = 0; return ss(0, 1, r); }
+static float occ(v3 p, v3 n) { cull(RS, p, n, 1.2f, .7f, -1, true); float o = 0, s = 1; SHAD = 1; PX = .02f; for (int i = 0; i < 6; i++) { float h = .012f + .035f * i * (1 + .9f * i), d = ask(RS, p + n * h, 99).d; o += fmaxf(h - d, 0) / h * s; s *= .78f; } SHAD = 0; return sat(1 - .36f * o); }
+static float Z1 = 60;
+static float lampAt(const Lamp &l, float r) { return l.I * sq(1 - sq(r / l.r)) / (1 + sq(r / l.r * 3)); }
+static int facts(v3 o, v3 rd, float t, int ob, float pxk, float pxb, float *f, float zk, float z0, Sf &s) {
+  const Obj &b = *OB[ob]; s.p = o + rd * t; s.px = pxb + t * pxk; PX = s.px; s.v = -rd; s.Z = z0 + t * zk; s.n = normal(b, s.p, fmaxf(s.px * .55f, .0005f)); if (dot(s.n, rd) > 0) s.n = nrm(s.n - rd * (1.02f * dot(s.n, rd)));
+  s.o = &b; s.sub = b.sub; s.seed = b.seed; s.q = toL(b.T, s.p); if (b.tex) s.q = b.tex(s.q); s.em = V(0, 0, 0); s.wet = b.m.wet; s.gl = b.m.gl; s.ln = 0; s.mirror = s.clear = 0; stuff(s, b.m); if (b.paint) b.paint(s);
+  v3 q = s.p + s.n * fmaxf(.004f, s.px * 1.5f); float sunl = 0, sp = 0, nl = dot(s.n, SUND); if (SUNI > 0 && nl > 0) { float g = GOBO ? GOBO(q) : 1; if (g > 0) sunl = SUNI * nl * g * shade(q, SUND, 30, SUNK); if (sunl > 0) sp += sunl * powf(sat(dot(s.n, nrm(SUND + s.v))), s.gl); }
+  float I = 0; v3 C = {0, 0, 0}; for (auto &l : LAMPS) { v3 d = l.p - q; float r = len(d); if (r > l.r) continue; d = d * (1 / r); float k = dot(s.n, d) * .9f + .1f; if (k <= 0) continue; k *= lampAt(l, r); if (k < .004f) continue; if (l.sh) k *= shade(q, d, r - .06f, l.soft); I += k; C = C + l.c * k; sp += k * .8f * powf(sat(dot(s.n, nrm(d + s.v))), s.gl); }
+  if (I > 1e-4f) C = C * (1 / I);
+  f[0] = s.Z; f[1] = dot(s.n, CAM.R.x); f[2] = dot(s.n, CAM.R.y); f[3] = dot(s.n, CAM.R.z); f[4] = b.id + 1; f[5] = s.al.x; f[6] = s.al.y; f[7] = s.al.z; f[8] = sunl; f[9] = I; f[10] = C.x; f[11] = C.y; f[12] = C.z; f[13] = b.m.k == GLOW ? 1 : occ(s.p, s.n); f[14] = sp * s.wet; f[15] = s.mirror; f[16] = sat(s.ln); f[17] = s.wet; f[18] = fmaxf(s.em.x, fmaxf(s.em.y, s.em.z)); f[19] = sat(dot(s.n, nrm(RIM))); f[20] = s.clear; return ob; }
+static float *mapf(const char *n, int W, int Hh, int C) { int fd = open(n, O_RDWR | O_CREAT | O_TRUNC, 0644); size_t N = 12 + (size_t)W * Hh * C * 4; if (ftruncate(fd, N)) exit(1); char *m = (char *)mmap(0, N, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0); close(fd); int h[3] = {W, Hh, C}; memcpy(m, h, 12); return (float *)(m + 12); }
+int main(int c, char **v) { float S = atof(v[2]), x0 = 0, y0 = 0, x1 = PW, y1 = PH; if (c > 6) { x0 = atof(v[3]); y0 = atof(v[4]); x1 = atof(v[5]); y1 = atof(v[6]); }
+  camera({0, 1.5f, -4}, {0, 1, 0}, 50); build(); int Wd = lrintf((x1 - x0) * S), Hh = lrintf((y1 - y0) * S); float pxk = 1 / (CAM.f * S); char n[700];
+  snprintf(n, 700, "%s.g", v[1]); float *A = mapf(n, Wd, Hh, NCH); snprintf(n, 700, "%s.r", v[1]); float *B = mapf(n, Wd, Hh, NCH); snprintf(n, 700, "%s.t", v[1]); float *T = mapf(n, Wd, Hh, NCH); bool anyR = false, anyT = false;
+  #pragma omp parallel for schedule(dynamic, 2)
+  for (int y = 0; y < Hh; y++) for (int x = 0; x < Wd; x++) { v3 d = {(x0 + (x + .5f) / S - PW / 2.f) / CAM.f, (PH / 2.f - y0 - (y + .5f) / S) / CAM.f, 1}; float l = len(d); v3 r = mul(CAM.R, d) * (1 / l); float *f = A + ((size_t)y * Wd + x) * NCH, t; int ob; Sf s;
+    cull(RA, CAM.e, r, Z1, 0, -1, false); if (!walk(RA, CAM.e, r, .05f, Z1, t, ob, pxk)) continue; facts(CAM.e, r, t, ob, pxk, 0, f, 1 / l, 0, s); float px = t * pxk; v3 p = s.p;
+    if (s.mirror > 0) { v3 nn = s.n, q = nrm(r - nn * (2 * dot(r, nn))); int o2; float t2; Sf s2; cull(RA, p, q, Z1, 0, ob, false); if (walk(RA, p, q, .01f, Z1, t2, o2, pxk, px)) { facts(p, q, t2, o2, pxk, px, B + (f - A), 1 / l, f[0], s2); anyR = true; } }
+    if (s.clear > 0) { int o2; float t2; Sf s2; v3 q = nrm(r - s.n * .12f * (OB[ob]->m.k == ICE || OB[ob]->m.k == GLASS || OB[ob]->m.k == WATER)); cull(RA, p, q, Z1, 0, ob, false); if (walk(RA, p, q, .002f, Z1, t2, o2, pxk, px)) { facts(p, q, t2, o2, pxk, px, T + (f - A), 1 / l, f[0], s2); anyT = true; } } }
+  snprintf(n, 700, "%s.r", v[1]); if (!anyR) unlink(n); snprintf(n, 700, "%s.t", v[1]); if (!anyT) unlink(n); snprintf(n, 700, "%s.s", v[1]); unlink(n);
+  if (AIR) { float Q = .5f; int w = lrintf((x1 - x0) * Q), hh = lrintf((y1 - y0) * Q); float *C = mapf(n, w, hh, 4); // the lit air: colour and thickness
+    #pragma omp parallel for schedule(dynamic, 2)
+    for (int y = 0; y < hh; y++) for (int x = 0; x < w; x++) { v3 d = {(x0 + (x + .5f) / Q - PW / 2.f) / CAM.f, (PH / 2.f - y0 - (y + .5f) / Q) / CAM.f, 1}; float l = len(d); v3 r = mul(CAM.R, d) * (1 / l); int gx = std::min(Wd - 1, (int)((x + .5f) / Q * S)), gy = std::min(Hh - 1, (int)((y + .5f) / Q * S)); float zz = A[((size_t)gy * Wd + gx) * NCH]; if (zz <= 0) zz = 1e3f;
+      const int N = 40; float T_ = 1, dt = (AIR1 - AIR0) / N * l; v3 a = {0, 0, 0}; float hop = h1(x, y, 5); for (int i = 0; i < N && T_ > .02f; i++) { float z = AIR0 + (AIR1 - AIR0) * (i + hop) / N; if (z > zz) break; v3 p = CAM.e + r * (z * l); float k = AIR(p); if (k < .003f) continue; v3 L = V(.10f, .10f, .11f); if (SUNI > 0) { float g = GOBO ? GOBO(p) : 1; if (g > .01f) L = L + V(1, 1, 1) * (g * SUNI * (AIRSH ? shade(p, SUND, 20, 14, .03f) : 1)); }
+        for (auto &q : LAMPS) { v3 e = q.p - p; float rr = len(e); if (rr > q.r) continue; float g = lampAt(q, rr); if (g > .01f) L = L + q.c * (g * (AIRSH && q.sh ? shade(p, e * (1 / rr), rr - .08f, 9, .03f) : 1)); }
+        float o = 1 - expf(-k * dt); a = a + L * (T_ * o); T_ *= 1 - o; } float *g = C + ((size_t)y * w + x) * 4; g[0] = a.x; g[1] = a.y; g[2] = a.z; g[3] = 1 - T_; } }
+  snprintf(n, 700, "%s.look.json", v[1]); FILE *F = fopen(n, "w"); fprintf(F, "{%s}", LOOKJ.c_str()); fclose(F); printf("%dx%d  %zu things\n", Wd, Hh, OB.size()); return 0; }

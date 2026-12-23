@@ -1,0 +1,6 @@
+#!/bin/bash
+# ev <scene> <scale> [x0 y0 x1 y1]: builds scenes/<scene>.cpp, walks it (queued) and inks it to $EV_OUT/<scene>.png. Scale 1 = 600x540, 1.5 a good draft, 3 = the game's file.
+H=$(cd "$(dirname "$0")" && pwd); O=${EV_OUT:-/tmp/events}; mkdir -p "$O"; s=$1; cd "$H/../scenes" || exit 1
+g++ -std=c++17 -O3 -march=native -ffast-math -fopenmp -I"$H" -o "$O/$s.bin" "$s.cpp" 2>&1 | grep -E "error|undefined" | head -12; [ "${PIPESTATUS[0]}" = 0 ] || exit 1
+Q=/home/claude/team/r; [ -x $Q ] || Q=""; cd "$O"; T0=$(date +%s); export OMP_NUM_THREADS=2
+$Q bash -c 'time "$@"' x ./"$s.bin" "$s" "${@:2}" && python3 "$H/ink.py" "$s" "$s.png" "$2" $3 $4 && echo "$(( $(date +%s) - T0 ))s $O/$s.png"
