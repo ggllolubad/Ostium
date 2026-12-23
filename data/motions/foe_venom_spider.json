@@ -57,9 +57,9 @@
  "death": {"dur": 1.7, "hold": true, "still": 1, "free": true, "keys": [
   {"t": 0.1, "e": "snap", "b": {"thread": 3, "body": 12, "chelicera_n": 12, "chelicera_f": 10.8, "palp_n": 0, "palp_f": 0, "leg_n1": 14, "leg_f1": 14}},
   {"t": 0.16, "e": "io", "b": {"body": 6, "leg_n1": 0}},
-  {"t": 0.4, "e": "in", "b": {"thread": 0, "abdomen": -84, "body": -6, "leg_n1": 48.5, "leg_f1": 66.1, "leg_n2": 55.5, "leg_f2": 58.6, "leg_n3": -173.9, "leg_f3": 156.1, "leg_n4": 57.8, "leg_f4": 61.1, "chelicera_n": -16, "chelicera_f": -14.4, "palp_n": 0, "palp_f": 0}, "s": {"abdomen": [-104, 456]}},
-  {"t": 0.47, "e": "out", "b": {"abdomen": -80, "body": -3, "leg_n1": 27.5, "leg_f1": 59.1, "leg_n2": 30.5, "leg_f2": 51.6, "leg_n3": 179.1, "leg_f3": 149.1, "leg_n4": 50.8, "leg_f4": 54.1, "chelicera_n": -6, "chelicera_f": -5.4, "palp_n": 0, "palp_f": 0}, "s": {"abdomen": [-104, 446]}},
-  {"t": 0.54, "e": "io", "b": {"abdomen": -85, "body": -4, "leg_n1": 37.5, "leg_f1": 65.1, "leg_n2": 40.5, "leg_f2": 57.6, "leg_n3": -174.9, "leg_f3": 155.1, "leg_n4": 56.8, "leg_f4": 60.1, "chelicera_n": -10, "chelicera_f": -9, "palp_n": 0, "palp_f": 0}, "s": {"abdomen": [-104, 456]}},
+  {"t": 0.4, "e": "in", "b": {"thread": 0, "abdomen": -84, "body": -6, "leg_n1": 48.5, "leg_f1": 66.1, "leg_n2": 49.5, "leg_f2": 58.6, "leg_n3": -135.9, "leg_f3": -171.9, "leg_n4": 57.8, "leg_f4": 61.1, "chelicera_n": -16, "chelicera_f": -14.4, "palp_n": 0, "palp_f": 0}, "s": {"abdomen": [-104, 456]}},
+  {"t": 0.47, "e": "out", "b": {"abdomen": -80, "body": -3, "leg_n1": 27.5, "leg_f1": 59.1, "leg_n2": 30.5, "leg_f2": 51.6, "leg_n3": -142.9, "leg_f3": -178.9, "leg_n4": 50.8, "leg_f4": 54.1, "chelicera_n": -6, "chelicera_f": -5.4, "palp_n": 0, "palp_f": 0}, "s": {"abdomen": [-104, 446]}},
+  {"t": 0.54, "e": "io", "b": {"abdomen": -85, "body": -4, "leg_n1": 37.5, "leg_f1": 65.1, "leg_n2": 40.5, "leg_f2": 57.6, "leg_n3": -136.9, "leg_f3": -172.9, "leg_n4": 56.8, "leg_f4": 60.1, "chelicera_n": -10, "chelicera_f": -9, "palp_n": 0, "palp_f": 0}, "s": {"abdomen": [-104, 456]}},
   {"t": 1, "e": "io", "b": {"abdomen": -86, "body": -4, "leg_n1": 2.5, "leg_f1": 48.1, "leg_n2": -38.5, "leg_f2": -7.4, "leg_n3": -131.9, "leg_f3": -165.9, "leg_n4": 45.8, "leg_f4": 57.1, "chelicera_n": 20, "chelicera_f": 18, "palp_n": 20, "palp_f": -20}, "s": {"abdomen": [-104, 456]}}
  ]},
  "sweep": {"dur": 1.1, "impact": 0.54, "fx": "melee", "still": 0.9, "free": true, "keys": [

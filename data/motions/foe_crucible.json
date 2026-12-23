@@ -44,10 +44,10 @@
   {"t": 0.14, "e": "hold", "b": {"swing": 1.5, "bar": -2}},
   {"t": 0.2, "e": "in", "b": {"swing": -1.5, "pot": 4, "legs_1": -8, "legs_2": -8, "legs_3": -8}, "s": {"swing": [0, 34]}},
   {"t": 0.3, "e": "io", "b": {"swing": 1.5, "pot": 1, "legs_1": 6, "legs_2": 6, "legs_3": 6}, "s": {"swing": [0, 30]}},
-  {"t": 0.5, "e": "in", "b": {"swing": -1, "pot": -14, "bar": 8, "pourer_1": -6, "pourer_2": -6, "pourer_3": -6, "legs_1": -10, "legs_2": -12, "legs_3": -10, "chains": 2}, "s": {"swing": [0, 200], "chains": [0, 40]}},
-  {"t": 0.57, "e": "out", "b": {"swing": -1, "pot": -18, "bar": 4, "pourer_1": 2, "pourer_2": 2, "pourer_3": 2, "legs_1": 14, "legs_2": 16, "legs_3": 14, "chains": -1}, "s": {"swing": [0, 190], "chains": [0, 60]}},
-  {"t": 0.68, "e": "in", "b": {"swing": -1, "pot": -20, "bar": 9, "pourer_1": 1, "pourer_2": 1, "pourer_3": 1, "legs_1": -6, "legs_2": -7, "legs_3": -6, "chains": 1}, "s": {"swing": [0, 202], "chains": [0, 50]}},
-  {"t": 1, "e": "io", "b": {"swing": -1, "pot": -20, "bar": 8, "pourer_1": 3, "pourer_2": 3, "pourer_3": 3, "chains": 0}, "s": {"swing": [0, 202], "chains": [0, 50]}}
+  {"t": 0.5, "e": "in", "b": {"swing": -1, "pot": -14, "bar": 8, "pourer_1": -6, "pourer_2": -6, "pourer_3": -6, "legs_1": -10, "legs_2": -12, "legs_3": -10, "chains": 2}, "s": {"swing": [0, 182], "chains": [0, 40]}},
+  {"t": 0.57, "e": "out", "b": {"swing": -1, "pot": -18, "bar": 4, "pourer_1": 2, "pourer_2": 2, "pourer_3": 2, "legs_1": 14, "legs_2": 16, "legs_3": 14, "chains": -1}, "s": {"swing": [0, 174], "chains": [0, 60]}},
+  {"t": 0.68, "e": "in", "b": {"swing": -1, "pot": -20, "bar": 9, "pourer_1": 1, "pourer_2": 1, "pourer_3": 1, "legs_1": -6, "legs_2": -7, "legs_3": -6, "chains": 1}, "s": {"swing": [0, 184], "chains": [0, 50]}},
+  {"t": 1, "e": "io", "b": {"swing": -1, "pot": -20, "bar": 8, "pourer_1": 3, "pourer_2": 3, "pourer_3": 3, "chains": 0}, "s": {"swing": [0, 184], "chains": [0, 50]}}
  ]},
  "strike": {"dur": 1, "impact": 0.56, "still": 0.9, "fx": "melee", "plant": false, "keys": [
   {"t": 0.4, "e": "out", "b": {"bar": -14, "pourer_1": -10, "pourer_2": -10}},
