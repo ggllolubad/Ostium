@@ -15,7 +15,7 @@ module.exports = () => {
   J.plain(C, () => E6.hand6(C, [wr[0] - 2, wr[1] - 1], 10, 0.66, { sk: J.SK || '#b8967a', light: 0, side: 1, fg: { thumb: { d: -26, b: [16] }, index: { d: -6, b: [8, 10] }, middle: { d: 0, b: [8, 10] }, ring: { d: 6, b: [6, 10] }, little: { d: 13, b: [4, 8] } } }).draw());
   Z.burnScar(C, [q(0.15, 0.62), q(0.2, 0.36), q(0.28, 0.42), q(0.33, 0.66), q(0.29, 0.95), q(0.2, 0.97), q(0.14, 0.86)]);
   N.arrowHole(C, q(0.3, -0.66), 13, 4);
-  N.biteScar(C, q(0.57, 0.26), 50, 44, { glow: '#c890ff', seed: 5 });
+  N.biteScar(C, q(0.535, 0.24), 48, 38, { glow: '#c890ff', seed: 5 });
   Z.turns(C, q, [[1.12, 0.03, 0.075], [1.03, -0.05, 0.08]]);
   // the strip: off the arm, across to her fist, through it and down to the floor
   const a0 = q(0.96, -0.86); Z.strip(C, [a0, [a0[0] + 90, a0[1] - 2], [a0[0] + 190, a0[1] - 22], [g[0] - 40, g[1] + 4], [g[0] + 30, g[1] - 14]], 24, { tw: [0.4], end: false, seed: 4 }); Z.turns(C, q, [[0.96, 0.03, 0.075]]);

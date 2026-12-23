@@ -192,3 +192,15 @@ blood_price	upperarm_n crosses the face
 blood_debt_token	head 105,123,598,621 not wholly in the window
 blood_offering	anatomy: ankle_n turned -74 degrees from rest (allowed -50..50)
 blood_debt_token	head 105,123,598,621 not wholly in the window
+burnt_offering	tilt 0 outside attack 2..8, clamped
+burnt_offering	upperarm_n crosses the face
+burnt_offering	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)
+toll_the_hour	tilt 0 outside attack 2..8, clamped
+toll_the_hour	upperarm_n crosses the face
+dirge	tilt 0 outside attack 2..8, clamped
+drink_deep	tilt 0 outside attack 2..8, clamped
+drink_deep	head 123,136,511,571 not wholly in the window
+the_witchs_glass	head -10,-150,35,-101 not wholly in the window
+the_witchs_glass	head -2,-164,24,-118 not wholly in the window
+the_witchs_glass	head -5,-154,50,-77 not wholly in the window
+the_witchs_glass	head -7,-146,47,-70 not wholly in the window

@@ -46,7 +46,7 @@
 - Older cards: `al_repairs5.md` (11) and `live_repairs25.md` (17, with the new Scourge) are being repaired (parts_fix9). Next: `al_repairs4.md` (45), `el_repairs.md` (61), `or_repairs.md` (72, arms at the source first), `ve_repairs.md` (18, arms at the source first), live_repairs 9, 11, 15, 18, 21, 24.
 **Next never-redrawn:** Elementalist C, D; Vessel 85 (`ve_pictures.md`, `brief_ve.md` ready); then World about 67, Shared about 41, Oracle 30, Alchemist 20 (ids in `interim_t1.json`; pictures to be decided first, one table per hero, like ve_pictures.md).
 **At the end:** renders again for the shared cleaver and hand; last look over all 1,057.
-**How a round goes:** builder reports -> I look at every card full size (`sheets/two.py`) -> `sheets/audit/blind.py mNN B:id ...` (next free: m50) -> strict reviewer who saw no source -> faults to the builder -> clean ids to live_clean -> ship about 40 to 60 at once (steps: README, `ship.py`, `mkimport.py`, `artcheck.py`, Patch-Note trailer, push to living-ink, both builds must pass).
+**How a round goes:** builder reports -> I look at every card full size (`sheets/two.py`) -> `sheets/audit/blind.py mNN B:id ...` (next free: m51) -> strict reviewer who saw no source -> faults to the builder -> clean ids to live_clean -> ship about 40 to 60 at once (steps: README, `ship.py`, `mkimport.py`, `artcheck.py`, Patch-Note trailer, push to living-ink, both builds must pass).
 **Do not:** let helpers write through symlinks into the game repo; edit party/dirAC2.js as if it were the game's (here it is a real file with the new head).
 
 ### Before that
