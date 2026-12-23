@@ -63,11 +63,17 @@ static float ns(v3 p) {
 static float fbm(v3 p, int o) { float s = 0, a = .5f; for (int i = 0; i < o; i++) { s += a * ns(p); p = V(p.y * 1.63f + p.x * 1.22f + 7.1f, p.y * 1.22f - p.x * 1.63f + 3.7f, p.z * 2.03f + 1.3f); a *= .5f; } return s; }
 // nearest-cell distances (F1, F2) with a chance number for the cell: pebbles, barnacles, cracked mud
 struct Vo { float a, b, r; };
+#include "near27.h"
+#if defined(__AVX512F__)
+static Vo voro(v3 p) { Near2 n = near27(p); return {sqrtf(n.a), sqrtf(n.b), hu(n.h) * (1.f / 4294967296.f)}; }
+static float facets(v3 p, float cell, float amp) { Near2 n = near27(p * (1 / cell)); uint32_t g = hu(n.h); v3 t = {(g & 255) / 128.f - 1, ((g >> 8) & 255) / 128.f - 1, ((g >> 16) & 255) / 128.f - 1}; return amp * (dot(n.c, t) * .8f + ((g >> 24) / 255.f - .5f) * .7f) * ss(0, .16f, sqrtf(n.b) - sqrtf(n.a)); }
+#else
 static Vo voro(v3 p) { int X = (int)floorf(p.x), Y = (int)floorf(p.y), Z = (int)floorf(p.z); Vo o{9, 9, 0};
   for (int k = -1; k < 2; k++) for (int j = -1; j < 2; j++) for (int i = -1; i < 2; i++) { uint32_t h = hi3(X + i, Y + j, Z + k);
     v3 q = {X + i + (h & 1023) / 1023.f - p.x, Y + j + ((h >> 10) & 1023) / 1023.f - p.y, Z + k + ((h >> 20) & 1023) / 1023.f - p.z}; float d = dot(q, q);
     if (d < o.a) { o.b = o.a; o.a = d; o.r = hu(h) * (1.f / 4294967296.f); } else if (d < o.b) o.b = d; }
   o.a = sqrtf(o.a); o.b = sqrtf(o.b); return o; }
+#endif
 // ---------------------------------------------------------------- shapes (centred at the origin)
 IN float box(v3 p, v3 b, float r = 0) { float x = fabsf(p.x) - b.x + r, y = fabsf(p.y) - b.y + r, z = fabsf(p.z) - b.z + r;
   return sqrtf(sq(fmaxf(x, 0)) + sq(fmaxf(y, 0)) + sq(fmaxf(z, 0))) + fminf(fmaxf(x, fmaxf(y, z)), 0) - r; }
@@ -92,9 +98,11 @@ static thread_local int VIS = 1; static int GROUP = 0;
 // relief that changes with depth makes rays fall through the surface (black ragged patches, rings of false shadow).
 template <class F> static v3 onto(F f, v3 p, float a) { const float e = .02f; for (int i = 0; i < 3; i++) { v3 g = {f(V(p.x + e, p.y, p.z)) - a, f(V(p.x, p.y + e, p.z)) - a, f(V(p.x, p.y, p.z + e)) - a}; float l = dot(g, g) / (e * e); p = p - g * (a / e / fmaxf(l, .25f)); if (fabsf(a) < .12f || i == 2) break; a = f(p); if (fabsf(a) < .03f) break; } return p; }
 // Broken faces: the stone parted along flat, tilted planes about `cell` metres wide; amp is how far they stand apart. Metres out.
+#if !defined(__AVX512F__)
 static float facets(v3 p, float cell, float amp) { p = p * (1 / cell); int X = (int)floorf(p.x), Y = (int)floorf(p.y), Z = (int)floorf(p.z); float a = 9, b = 9; v3 c = {0, 0, 0}; uint32_t H = 0;
   for (int k = -1; k < 2; k++) for (int j = -1; j < 2; j++) for (int i = -1; i < 2; i++) { uint32_t h = hi3(X + i, Y + j, Z + k); v3 q = {X + i + (h & 1023) / 1023.f, Y + j + ((h >> 10) & 1023) / 1023.f, Z + k + ((h >> 20) & 1023) / 1023.f}, r = q - p; float d = dot(r, r); if (d < a) { b = a; a = d; c = r; H = h; } else if (d < b) b = d; }
   uint32_t g = hu(H); v3 t = {(g & 255) / 128.f - 1, ((g >> 8) & 255) / 128.f - 1, ((g >> 16) & 255) / 128.f - 1}; return amp * (dot(c, t) * .8f + ((g >> 24) / 255.f - .5f) * .7f) * ss(0, .16f, sqrtf(b) - sqrtf(a)); }
+#endif
 // Bedded, jointed rock. Beds lie across `up` (tilt it a little), pinch out and swell; some are split by leaning joints into blocks
 // that stand out, lean over the bed below, or have fallen. Returns how far the rock comes OUT here (metres, about 0..amp), the
 // distance to the nearest parting (for drawing it), the bed's number and a chance number of the block. Ask it at onto(...), never at p.

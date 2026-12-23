@@ -42,7 +42,7 @@ def noise(shape, x0, y0, cell, seed):
     if k not in _N: _N[k] = np.random.default_rng(seed).random((401, 401), np.float32) * 2 - 1
     h, w = shape
     xs = ((np.arange(w, dtype=np.float32) + x0) / cell) % 400; ys = ((np.arange(h, dtype=np.float32) + y0) / cell) % 400
-    mx, my = np.meshgrid(xs, ys)
+    mx, my = np.meshgrid(xs.astype(np.float32), ys.astype(np.float32))
     return cv2.remap(_N[k], mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_WRAP)
 
 
@@ -123,7 +123,7 @@ def lines(G, L, S, x0, y0):
 
 
 def draw(G, L, S, x0, y0):
-    G = np.asarray(G, np.float32)
+    G = np.array(G, np.float32); G[..., 4] = np.rint(G[..., 4])
     if G.shape[-1] < NCH: G = np.pad(G, ((0, 0), (0, 0), (0, NCH - G.shape[-1])))
     col, t = tone(G, L, S, x0, y0); H = hatch(G, t, L, S, x0, y0) * (G[..., 18] <= 0); ink, pale = lines(G, L, S, x0, y0); I = rgb(L["ink"])
     if L["skyink"] < 1: k = np.clip(G[..., 23], 0, 1) * (1 - L["skyink"]); H = H * (1 - k); pale = pale * (1 - k)
@@ -163,14 +163,21 @@ def main():
                 if g2 is not None and g2.shape == G.shape: BL = (BL[0] + fx.bloom(g2, S, L)[0], BL[1])
             np.save(bf, BL[0])
         elif L["bloom"] and os.path.exists(bf): BL = (np.load(bf), max(1, int(round(S / .5))))
-    for ty in range(0, H, T):
-        for tx in range(0, W, T):
-            y0, y1, x0, x1 = max(0, ty - M), min(H, ty + T + M), max(0, tx - M), min(W, tx + T + M); g = np.array(G[y0:y1, x0:x1])
+    for ty0 in range(0, H, T):
+        for tx0 in range(0, W, T):
+            ty, tx, ty2, tx2 = ty0, tx0, min(H, ty0 + T), min(W, tx0 + T)
+            if grp:   # only the part of the tile where this layer has something, and its outline
+                ow = np.floor(np.rint(np.array(G[ty:ty2, tx:tx2, 4])) / 1000) == grp; e_ = int(4 * S) + 2
+                if not ow.any(): continue
+                rr, cc = np.nonzero(ow.any(1))[0], np.nonzero(ow.any(0))[0]; ty, ty2, tx, tx2 = max(ty, ty + rr[0] - e_), min(ty2, ty + rr[-1] + e_), max(tx, tx + cc[0] - e_), min(tx2, tx + cc[-1] + e_)
+            ty, ty2, tx, tx2 = int(ty), int(ty2), int(tx), int(tx2)
+            y0, y1, x0, x1 = max(0, ty - M), min(H, ty2 + M), max(0, tx - M), min(W, tx2 + M); g = np.array(G[y0:y1, x0:x1]); g[..., 4] = np.rint(g[..., 4])   # the ids must be whole: rooms_fast.py brings them up from fewer rays, and 2.9999998 beside 3 drew a grid of lines
             if grp and not (np.floor(g[..., 4] / 1000) == grp).any(): continue
             px, py = x0 + ox, y0 + oy; c = draw(g, L, S, px, py)
             Yu = (np.arange(y0, y1, dtype=np.float32)[:, None] + oy) / S; Xu = (np.arange(x0, x1, dtype=np.float32)[None] + ox) / S
             if R is not None and (g[..., 4] == wid).any():
-                w = g[..., 4] == wid; r = draw(np.array(R[y0:y1, x0:x1]), dict(L, line=[L["line"][0] * .8, L["line"][1] * .7], hatch=[L["hatch"][0], L["hatch"][1] * .6]), S, px, py)
+                w = g[..., 4] == wid; wr, wc_ = np.nonzero(w.any(1))[0], np.nonzero(w.any(0))[0]; wa, wb, wl, wm = max(0, wr[0] - int(6 * S)), wr[-1] + int(6 * S), max(0, wc_[0] - int(6 * S)), wc_[-1] + int(6 * S); r = np.zeros(w.shape + (3,), np.float32)   # only where there is water
+                r[wa:wb, wl:wm] = draw(np.array(R[y0:y1, x0:x1][wa:wb, wl:wm]), dict(L, line=[L["line"][0] * .8, L["line"][1] * .7], hatch=[L["hatch"][0], L["hatch"][1] * .6]), S, px + wl, py + wa)
                 r = np.where(R[y0:y1, x0:x1, 4:5] > 0, r, rgb(L["mirrorsky"])); gr = np.clip(-g[..., 1:2] * 0 + 1 - np.abs(g[..., 2:3]) * 0, 0, 1)
                 Zw = g[..., 0]; gz = 1.4 / np.hypot(Zw, 1.4); fres = .10 + .90 * (1 - gz) ** 2.2
                 # the mirrored light breaks into flat strokes: contrast up, darks fall to black
@@ -191,10 +198,10 @@ def main():
                 v = 1 - L["vig"] * (np.abs(Xu / 1480 - .5) * 2) ** 2.6; c = c * v[..., None]; qa, qb, qk = L["quiet"]; c = c * (1 - qk * ss(qa - 30, qa + 30, Yu) * ss(qb + 60, qb, Yu))[..., None]
             if grp == 2: c = c * L['forek']
             m = np.mean(c, -1, keepdims=True); c = np.clip(m + (c - m) * L["sat"], 0, 1)
-            sy, sx = slice(ty - y0, min(H, ty + T) - y0), slice(tx - x0, min(W, tx + T) - x0); img[ty:min(H, ty + T), tx:min(W, tx + T), :3] = (c[sy, sx][..., ::-1] * 255 + .5).astype(np.uint8)
+            sy, sx = slice(ty - y0, ty2 - y0), slice(tx - x0, tx2 - x0); img[ty:ty2, tx:tx2, :3] = (c[sy, sx][..., ::-1] * 255 + .5).astype(np.uint8)
             if grp:
                 own = (np.floor(g[..., 4] / 1000) == grp); al = np.clip(1.2 - near(own) / (.5 * S * L["line"][1]), 0, 1); al = np.where(own, 1, al)
-                img[ty:min(H, ty + T), tx:min(W, tx + T), 3] = (al[sy, sx] * 255).astype(np.uint8)
+                img[ty:ty2, tx:tx2, 3] = (al[sy, sx] * 255).astype(np.uint8)
     cv2.imwrite(out, img, [cv2.IMWRITE_PNG_COMPRESSION, 3]); print("inked", out, W, H)
 
 
