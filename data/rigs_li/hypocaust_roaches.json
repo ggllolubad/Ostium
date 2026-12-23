@@ -1,0 +1,228 @@
+{
+"key": "hypocaust_roaches",
+"source": "worlds/world_III_b_hypocaust_roaches",
+"scale": 0.6,
+"canvas": [
+360,
+492
+],
+"ground": 474.0,
+"flip": true,
+"ink": [
+2.0,
+260.0,
+339.0,
+493.0
+],
+"full_box": [
+0.0,
+0.0,
+360.0,
+493.0
+],
+"bones": {
+"heap": {
+"pivot": [
+180.0,
+462.0
+],
+"parent": null
+},
+"grate": {
+"pivot": [
+198.0,
+448.8
+],
+"parent": "heap"
+},
+"crest": {
+"pivot": [
+176.4,
+384.0
+],
+"parent": "heap"
+},
+"spill_1": {
+"pivot": [
+108.0,
+458.4
+],
+"parent": "heap"
+},
+"spill_2": {
+"pivot": [
+58.8,
+466.8
+],
+"parent": "spill_1"
+},
+"runner_1": {
+"pivot": [
+26.4,
+469.2
+],
+"parent": "heap"
+},
+"runner_2": {
+"pivot": [
+304.8,
+471.6
+],
+"parent": "heap"
+},
+"runner_3": {
+"pivot": [
+73.2,
+444.0
+],
+"parent": "heap"
+}
+},
+"layers": [
+{
+"name": "00_root",
+"bone": "root",
+"z": 0,
+"pos": [
+21.6,
+462.6
+],
+"size": [
+317.0,
+18.5
+]
+},
+{
+"name": "01_heap",
+"bone": "heap",
+"z": 1,
+"pos": [
+75.0,
+438.6
+],
+"size": [
+236.0,
+39.5
+]
+},
+{
+"name": "02_grate",
+"bone": "grate",
+"z": 2,
+"pos": [
+114.6,
+294.0
+],
+"size": [
+166.0,
+164.0
+]
+},
+{
+"name": "03_heap",
+"bone": "heap",
+"z": 3,
+"pos": [
+40.2,
+390.6
+],
+"size": [
+251.5,
+102.5
+]
+},
+{
+"name": "04_crest",
+"bone": "crest",
+"z": 4,
+"pos": [
+76.8,
+259.2
+],
+"size": [
+194.0,
+184.0
+]
+},
+{
+"name": "05_spill_1",
+"bone": "spill_1",
+"z": 5,
+"pos": [
+63.6,
+429.6
+],
+"size": [
+76.0,
+61.0
+]
+},
+{
+"name": "06_spill_2",
+"bone": "spill_2",
+"z": 6,
+"pos": [
+39.6,
+448.2
+],
+"size": [
+49.0,
+35.5
+]
+},
+{
+"name": "07_runner_1",
+"bone": "runner_1",
+"z": 7,
+"pos": [
+1.8,
+455.4
+],
+"size": [
+42.0,
+27.5
+]
+},
+{
+"name": "08_runner_3",
+"bone": "runner_3",
+"z": 8,
+"pos": [
+54.0,
+430.2
+],
+"size": [
+36.0,
+29.0
+]
+},
+{
+"name": "09_runner_2",
+"bone": "runner_2",
+"z": 9,
+"pos": [
+288.0,
+456.0
+],
+"size": [
+45.5,
+28.0
+]
+},
+{
+"name": "10_heap",
+"bone": "heap",
+"z": 10,
+"pos": [
+132.0,
+451.8
+],
+"size": [
+147.0,
+36.5
+]
+}
+],
+"relit": true,
+"px": 2.0
+}
