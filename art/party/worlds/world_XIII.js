@@ -1415,7 +1415,7 @@ module.exports = {
   heroes: [
     { key: 'saint_unending', name: 'The Saint Unending', tier: 'ruler', w: TIERS.ruler[0], h: TIERS.ruler[1], flip: true, build: saintUnending },
     { key: 'unburnt_inquisitor', name: 'The Unburnt Inquisitor', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: require('./unburnt_inquisitor').unburntInquisitor },
-    { key: 'pyre_seraph', name: 'Pyre Seraph', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: pyreSeraph },
+    { key: 'pyre_seraph', name: 'Pyre Seraph', tier: 'elite', w: TIERS.elite[0], h: TIERS.elite[1], flip: true, build: require('./pyre_seraph').pyreSeraph },
     { key: 'ash_penitent', name: 'Ash Penitent', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./ash_penitent').ashPenitent },
     { key: 'cinder_hound', name: 'Cinder Hound', tier: 'large', w: TIERS.large[0], h: TIERS.large[1], flip: true, build: require('./cinder_hound').cinderHound },
     { key: 'censer_deacon', name: 'Censer Deacon', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, build: require('./censer_deacon').censerDeacon },
