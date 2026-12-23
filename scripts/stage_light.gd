@@ -81,10 +81,10 @@ static func make_view(host: Control) -> SubViewport:
 	v.disable_3d = true
 	v.world_2d = host.get_viewport().find_world_2d()
 	v.canvas_cull_mask = LAYER
-	v.canvas_transform = Transform2D(0.0, Vector2(SCALE, SCALE), 0.0, -VIEW.position * SCALE)
 	v.gui_disable_input = true
 	v.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	host.add_child(v)
+	v.canvas_transform = Transform2D(0.0, Vector2(SCALE, SCALE), 0.0, -VIEW.position * SCALE)
 	return v
 
 ## The strip of floor the figures' shadows and reflections fall on (over the painted room, under the figures).

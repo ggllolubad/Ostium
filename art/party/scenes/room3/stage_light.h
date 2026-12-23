@@ -32,7 +32,7 @@ static void stagelight(char **v) {
       v3 o = {0, EYE, 0}, e = p - o; int N = 5; for (int i = 0; i < N; i++) { float u = mixf(NEARZ + .4f, SL_Z, (i + h1(k, s, 7 + i)) / N) / SL_Z; v3 q = o + e * u; if (soft(q) > 0) a[19] += sl_sun(q) / (S * N); }
       #if SHAFT
       // and the drawn shafts of light on the way through the room, as main.h lays them over the picture: a figure standing in one has part of it before it
-      if (s % 3 == 1) { int M = 24; for (int i = 0; i < M; i++) { float zz = (SHAFT_Z0 + (SHAFT_Z1 - SHAFT_Z0) * (i + h1(k, s, 40 + i)) / M); v3 q = o + e * (zz / p.z); float w = SUNHIT(q) ? shaftat(q) * GOBO(q) : 0; if (w > .01f && soft(q) > 0) a[24] += w * shade(q, L, (SUN_TOP - q.y) / fmaxf(L.y, .05f), SHAFT_SOFT, .02f) / (M * 3); } }
+      if (s % 3 == 1) { int M = 24; for (int i = 0; i < M; i++) { float zz = (SHAFT_Z0 + (SHAFT_Z1 - SHAFT_Z0) * (i + h1(k, s, 40 + i)) / M); if (zz > SL_Z + .2f) break;   /* what is behind them is behind them */ v3 q = o + e * (zz / p.z); float w = SUNHIT(q) ? shaftat(q) * GOBO(q) : 0; if (w > .01f && soft(q) > 0) a[24] += w * shade(q, L, (SUN_TOP - q.y) / fmaxf(L.y, .05f), SHAFT_SOFT, .02f) / (M * 3); } }
       #endif
       #ifdef VOLUME
       for (int i = 0; i < 4; i++) { v3 q = p; q.z = SL_Z - 1.f + .5f * i; float kk = 0; PX = .03f; v3 c = volume(q, kk); if (kk > 0) { a[20] += c.x * kk / (4 * S); a[21] += c.y * kk / (4 * S); a[22] += c.z * kk / (4 * S); a[23] += kk / (4 * S); } }

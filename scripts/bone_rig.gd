@@ -225,3 +225,17 @@ func _draw() -> void:
 		if to_top.has(l.name):
 			_draw_up(lt, to_top[l.name])
 	draw_set_transform_matrix(Transform2D.IDENTITY)
+
+## The size (display px, squared) of the smallest layer whose box, a few px wide of it, holds a point as the rig stands now; INF when none does.
+func part_at(p: Vector2, margin := 7.0) -> float:
+	var root := _root()
+	var cache := {}
+	var best := INF
+	for l in order:
+		var lt: Array = layer_tex.get(l.name, [])
+		if lt.is_empty() or lt[0] == null or hide_layers.has(l.name) or not rig.bones.has(l.bone):
+			continue
+		var q: Vector2 = (root * bone_xform(String(l.bone), cache)).affine_inverse() * p
+		if Rect2(lt[1], lt[2]).grow(margin / ds).has_point(q):
+			best = minf(best, (lt[2] as Vector2).x * (lt[2] as Vector2).y * ds * ds)
+	return best

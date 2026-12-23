@@ -1014,8 +1014,9 @@ func _begin_fight(e: Dictionary, fresh := true) -> void:
 	for v in unit_views.values():
 		v.queue_free()
 	unit_views.clear()
+	var fit: Dictionary = _fit_foes().scale
 	for u in s.heroes + s.enemies:
-		_make_view(u)
+		_make_view(u, fit.get(u.id, 1.0))
 	plan = []
 	targeting = {}
 	_hand_seen = {}
@@ -1048,8 +1049,9 @@ func _begin_fight(e: Dictionary, fresh := true) -> void:
 	refresh_all()
 	_tutor_combat.call_deferred()
 
-func _make_view(u: Dictionary) -> void:
+func _make_view(u: Dictionary, fit := 1.0) -> void:
 	var v := UiUnit.new()
+	v.fit = fit
 	var sz := Vector2(240, 330 if s.heroes.size() < 4 else 300)
 	var feet := 0.966
 	if u.side == "enemy":
@@ -1061,11 +1063,12 @@ func _make_view(u: Dictionary) -> void:
 	unit_views[u.id] = v
 
 func _layout_units(animate := true) -> void:
+	var fit := _fit_foes()
 	# any unit without a figure (a foe summoned mid-fight) gets one, placed at once rather than sliding in from a corner
 	var fresh_views := {}
 	for u in s.heroes + s.enemies:
 		if not u.dead and not unit_views.has(u.id):
-			_make_view(u)
+			_make_view(u, fit.scale.get(u.id, 1.0))
 			fresh_views[u.id] = true
 			unit_views[u.id].modulate.a = 0.0
 			unit_views[u.id].create_tween().tween_property(unit_views[u.id], "modulate:a", 1.0, 0.35)
@@ -1075,26 +1078,89 @@ func _layout_units(animate := true) -> void:
 		_place(s.heroes[i], hx[i], animate and not fresh_views.has(s.heroes[i].id))
 		if unit_views.has(s.heroes[i].id):
 			unit_views[s.heroes[i].id].set_room(hroom)
+	for e in s.enemies:
+		_place(e, fit.x[e.id], animate and not fresh_views.has(e.id))
+		if not unit_views.has(e.id):
+			continue
+		var v: UiUnit = unit_views[e.id]
+		v.set_room(fit.room[e.id])
+		v.set_figure_dx(fit.dx[e.id], animate and not fresh_views.has(e.id))
+		if fit.behind.has(e.id):   # so wide that even so it reaches the company: it stands behind them, never on them
+			field.move_child(v, 0)
+
+const FOE_X := {1: [1150.0], 2: [1010.0, 1300.0], 3: [972.0, 1196.0, 1414.0], 4: [930.0, 1095.0, 1260.0, 1425.0]}
+const LINE_K := 0.86          # the scaled board crops its edges: the lines are drawn in a little (_place)
+const FOE_RIGHT := 1470.0     # how far right a figure may reach, board px (the screen's edge at 16:10 is 1467)
+const PLATE_RIGHT := 1460.0
+
+## Where the foes stand so that none of them covers the company at rest (2026-12-23: a mule four paces long stood on the Bulwark). In this order: the
+## whole line moves right while there is room; a wide foe's body goes back from its plate, which stays under it; one that still reaches the company is
+## drawn a little smaller, never under 0.85; and what still reaches the company stands behind it. {x: lines before LINE_K, room, dx, scale: by unit id, behind: ids}
+func _fit_foes() -> Dictionary:
+	var out := {"x": {}, "room": {}, "dx": {}, "scale": {}, "behind": {}}
 	var total := 0
 	for e in s.enemies:
 		total += int(e.get("span", 1))
-	var xs: Array = {1: [1150.0], 2: [1010.0, 1300.0], 3: [972.0, 1196.0, 1414.0], 4: [930.0, 1095.0, 1260.0, 1425.0]}.get(clamp(total, 1, 4))
+	var xs: Array = FOE_X.get(clamp(total, 1, 4))
+	var step: float = 0.0 if xs.size() < 2 else abs(float(xs[1]) - float(xs[0])) * LINE_K
+	var n: int = s.heroes.size()
+	# the company's front: as far as whichever hero of it reaches farthest, so that nobody's step moves the foes
+	var hx: Array = HERO_X[clamp(n, 1, 4)]
+	var front := 0.0
+	for h in s.heroes:
+		var hk := UiUnit.rig_key(h, s)
+		front = maxf(front, UiUnit.reach(hk, n).y if hk != "" else 80.0)
+	front += 800.0 + (float(hx[0]) - 800.0) * LINE_K + 4.0
+	var rows := []
 	var slot := 0
 	for e in s.enemies:
 		var sp := int(e.get("span", 1))
 		var x := 0.0
 		for k in sp:
 			x += xs[min(slot + k, xs.size() - 1)]
-		_place(e, x / sp, animate and not fresh_views.has(e.id))
-		if unit_views.has(e.id):
-			unit_views[e.id].set_room(0.0 if xs.size() < 2 else abs(float(xs[1]) - float(xs[0])) * 0.86 * sp)
 		slot += sp
+		var c: float = 800.0 + (x / sp - 800.0) * LINE_K
+		var key := UiUnit.rig_key(e, s)
+		var r: Vector3 = UiUnit.reach(key, n) if key != "" else Vector3(-60, 60, 200)
+		if unit_views.has(e.id):   # it is on the field already: its size stays
+			r *= unit_views[e.id].fit
+			out.scale[e.id] = unit_views[e.id].fit
+		out.room[e.id] = step * sp
+		rows.append({"id": e.id, "c": c, "l": r.x, "r": r.y, "sp": sp})
+	if rows.is_empty():
+		return out
+	var need := 0.0
+	var spare: float = PLATE_RIGHT - (rows[-1].c + (step * rows[-1].sp if step > 0.0 else 180.0) * 0.5 - 6.0)
+	for w in rows:
+		need = maxf(need, front - (w.c + w.l))
+		if w.c + w.r < FOE_RIGHT:   # one that hangs over the edge already is no reason to stay
+			spare = minf(spare, FOE_RIGHT - (w.c + w.r))
+	var all: float = clampf(need, 0.0, clampf(spare, 0.0, 48.0))
+	for w in rows:
+		w.c += all
+		var over: float = front - (w.c + w.l)
+		var dx := 0.0
+		if over > 0.0:
+			# the plate stays under the body, the body on the screen
+			var back := func() -> float: return clampf(front - (w.c + w.l), 0.0, maxf(0.0, minf(-w.l - 40.0, FOE_RIGHT - (w.c + w.r))))
+			dx = back.call()
+			if front - (w.c + w.l + dx) > 6.0 and not out.scale.has(w.id):
+				var f: float = clampf((FOE_RIGHT - front) / (w.r - w.l), 0.85, 1.0)
+				out.scale[w.id] = f
+				w.l *= f
+				w.r *= f
+				dx = back.call()
+			if front - (w.c + w.l + dx) > 6.0:
+				out.behind[w.id] = true
+		out.dx[w.id] = dx
+		out.x[w.id] = 800.0 + (w.c - 800.0) / LINE_K
+	return out
 
 func _place(u: Dictionary, cx: float, animate: bool) -> void:
 	var v: UiUnit = unit_views.get(u.id)
 	if v == null:
 		return
-	cx = 800.0 + (cx - 800.0) * 0.86  # the scaled board crops its edges; draw the lines in a little
+	cx = 800.0 + (cx - 800.0) * LINE_K
 	var p := Vector2(cx - v.size.x / 2, FEET_Y - v.feet_y())
 	if animate:
 		if v.position.distance_to(p) > 8.0:
@@ -3427,7 +3493,7 @@ func _motion_impact(fx: String, v: UiUnit, targets: Array, effect: String, elem:
 
 func _float(v: UiUnit, text: String, col: Color, size: int, dy: float, big := false) -> void:
 	# numbers are stamped over an ink blot; words (statuses, elements, what a unit does) ride on a strip of parchment
-	var at := v.position + Vector2(v.size.x / 2, v.feet_y() * 0.35 + dy * 0.6 + 20)
+	var at := v.position + Vector2(v.size.x / 2 + v.fig_dx, v.feet_y() * 0.35 + dy * 0.6 + 20)
 	var numeric := text.length() > 0 and (text.is_valid_int() or ((text[0] == "-" or text[0] == "+") and text.substr(1).split(" ")[0].is_valid_int()))
 	if numeric or big:
 		UiFlair.stamp(fx_layer, at, text, col, size + (6 if big else 4), 60.0 if big else 40.0, numeric and text[0] == "-")
@@ -3440,7 +3506,7 @@ func _float(v: UiUnit, text: String, col: Color, size: int, dy: float, big := fa
 	l.add_theme_constant_override("outline_size", 6)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.size = Vector2(320, 40)
-	l.position = v.position + Vector2(v.size.x / 2 - 160, v.feet_y() * 0.35 + dy * 0.6)
+	l.position = v.position + Vector2(v.size.x / 2 + v.fig_dx - 160, v.feet_y() * 0.35 + dy * 0.6)
 	fx_layer.add_child(l)
 	var tw := l.create_tween()
 	tw.set_parallel(true)
@@ -3692,7 +3758,7 @@ func _tutor_targets() -> void:
 		return Rect2())
 	Tutor.provide("unit", func(id: String) -> Rect2:
 		var v = unit_views.get(int(id))
-		return v.get_global_rect() if v != null and is_instance_valid(v) else Rect2())
+		return v.frame_rect() if v != null and is_instance_valid(v) else Rect2())
 	Tutor.provide("foes", func(_x: String) -> Rect2: return _units_rect(s.get("enemies", [])))
 	Tutor.provide("heroes", func(_x: String) -> Rect2: return _units_rect(s.get("heroes", [])))
 	Tutor.provide("ordo", func(_x: String) -> Rect2: return (timeline_plan.get_parent() as Control).get_global_rect())
@@ -3723,7 +3789,7 @@ func _units_rect(units: Array) -> Rect2:
 	for u in units:
 		var v = unit_views.get(u.id)
 		if v != null and is_instance_valid(v):
-			r = v.get_global_rect() if r.size == Vector2.ZERO else r.merge(v.get_global_rect())
+			r = v.frame_rect() if r.size == Vector2.ZERO else r.merge(v.frame_rect())
 	return r
 
 ## Offers the combat lessons whose moment has come: the first fight, the first course on a foe, a Conjunction ready in

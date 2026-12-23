@@ -59,6 +59,38 @@ var target_mode := 0   # 0 none, 1 valid, 2 invalid
 var selected := false
 var hovered := false
 
+## Set before setup(): a very wide foe that would stand on the company is drawn a little smaller (main.gd _fit_foes; never under 0.85).
+var fit := 1.0
+## How far the figure stands to the right of its plate's middle, board px (a wide foe's body goes back from the company; its plate stays under it).
+var fig_dx := 0.0
+var _home_x := 0.0
+static var _reach := {}
+
+## How far a rig's drawing reaches left and right of its middle, and up from its feet, in board px (x, y, z).
+static func reach(key: String, heroes: int) -> Vector3:
+	var id := "%s:%d" % [key, 4 if heroes >= 4 else 1]
+	if not _reach.has(id):
+		var j: Dictionary = Data._load_json(BoneRig.path_for(key))
+		var k := LI_DISPLAY * (0.92 if heroes >= 4 else 1.0)
+		var ink: Array = j.get("ink", [0, 0, j.canvas[0], j.canvas[1]])
+		var up := float(j.ground) - float(ink[1]) + 6.0
+		k = minf(k, MAX_RISE / maxf(up, 1.0))
+		var mid := float(j.canvas[0]) / 2.0
+		_reach[id] = Vector3((float(ink[0]) - mid) * k, (float(ink[2]) - mid) * k, up * k)
+	return _reach[id]
+
+## Moves the figure sideways over its plate.
+func set_figure_dx(dx: float, animate := false) -> void:
+	if is_equal_approx(dx, fig_dx):
+		return
+	fig_dx = dx
+	if animate:
+		sprite.create_tween().tween_property(sprite, "position:x", _home_x + dx, 0.3).set_trans(Tween.TRANS_SINE)
+	else:
+		sprite.position.x = _home_x + dx
+	_place_effects()
+	queue_redraw()
+
 func setup(m: Node, u: Dictionary, sz: Vector2, feet := 0.966) -> void:
 	main = m
 	FEET = feet
@@ -85,6 +117,7 @@ func setup(m: Node, u: Dictionary, sz: Vector2, feet := 0.966) -> void:
 	sprite.size = sprite_size
 	sprite.position = Vector2((size.x - sprite_size.x) / 2, 0)
 	sprite.pivot_offset = sprite_size * Vector2(0.5, 1)
+	_home_x = sprite.position.x
 	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(sprite)
 	_make_body()
@@ -120,12 +153,15 @@ func setup(m: Node, u: Dictionary, sz: Vector2, feet := 0.966) -> void:
 
 ## Which Living Ink rig draws this unit: a hero on a path uses that path's rig when one exists.
 func _li_key(u: Dictionary) -> String:
+	return rig_key(u, main.s)
+
+static func rig_key(u: Dictionary, st: Dictionary) -> String:
 	if u.side == "hero" and String(u.get("sub", "")) != "" and BoneRig.has_rig("%s__%s" % [u.key, u.sub]):
 		return "%s__%s" % [u.key, u.sub]
 	# a foe that comes in twos (the crypt's rats) can have a second arrangement for every other one of it on the field
 	if u.side != "hero" and BoneRig.has_rig(String(u.key) + "__alt"):
 		var nth := 0
-		for e in main.s.get("enemies", []):
+		for e in st.get("enemies", []):
 			if e.id == u.id:
 				break
 			if e.key == u.key:
@@ -146,6 +182,7 @@ func _setup_bone(u: Dictionary, key: String) -> void:
 	# the tallest rulers would break the frame: cap the figure's height above its feet
 	if (gy - y0) * k > MAX_RISE:
 		k = MAX_RISE / (gy - y0)
+	k *= fit
 	sprite_size = Vector2(x1 - x0, y1 - y0) * k
 	FEET = (gy - y0) / (y1 - y0)
 	size = Vector2(max(sprite_size.x, 220), sprite_size.y + 110 + PLATE_DROP)
@@ -156,6 +193,7 @@ func _setup_bone(u: Dictionary, key: String) -> void:
 	# off, a raised arm) runs out to that side without shoving the figure over (Cole, 2026-12-09)
 	var mid := (float(j.canvas[0]) / 2.0 - x0) * k
 	sprite.position = Vector2(size.x / 2.0 - mid, 0)
+	_home_x = sprite.position.x
 	sprite.pivot_offset = Vector2(mid, sprite_size.y * FEET)
 	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(sprite)
@@ -518,7 +556,7 @@ func _place_effects() -> void:
 	var rh := 38.0
 	var top: float = -6.0 - rows.size() * (rh + 2.0)
 	top = max(top, 104.0 - position.y)   # never up into the Ordo strip, however tall the figure
-	var cx := size.x / 2.0
+	var cx := size.x / 2.0 + fig_dx
 	for ri in rows.size():
 		var tw := 0.0
 		for c in rows[ri]:
@@ -534,7 +572,7 @@ func _place_effects() -> void:
 ## The ring at the feet (selected, hovered, a target): a node of its own, so that the figures' own view (StageLight) does not see it.
 func _draw_ring() -> void:
 	var fy := feet_y()
-	var cx := size.x / 2
+	var cx := size.x / 2 + fig_dx
 	# feet ring: selection / targeting
 	if target_mode == 1 or selected or hovered:
 		var col := UiStyle.RED if target_mode == 1 else (UiStyle.GOLD_D if selected else UiStyle.BROWN)
@@ -636,6 +674,44 @@ func _draw_plate_top() -> void:
 		var bat := Vector2(b.position.x, b.position.y + 23)
 		plate_top.draw_string_outline(f, bat, str(block), HORIZONTAL_ALIGNMENT_CENTER, 36, bfs, 5, Color(0.05, 0.07, 0.11, 0.95))
 		plate_top.draw_string(f, bat, str(block), HORIZONTAL_ALIGNMENT_CENTER, 36, bfs, Color("fff6e2"))
+
+## The plate, with the floor between it and the feet, in this view's own px.
+func plate_rect() -> Rect2:
+	var w := size.x * 0.78
+	if room > 0.0:
+		w = minf(w, room - 48.0)
+	return Rect2(size.x / 2 - w / 2 - 18, feet_y() - 4.0, w + 36, 84.0 + PLATE_DROP)
+
+## The figure's and the plate's place on screen (the tutor's frame, co-op marks).
+func frame_rect() -> Rect2:
+	var r := Rect2(sprite.position, sprite_size).merge(plate_rect())
+	return get_global_transform() * r
+
+## How well a point (own px) hits this unit: 0 on its plate, else the size of the smallest part of its figure there (so that a small foe before,
+## behind or under a huge one is still found), INF beside it.
+func claim(p: Vector2) -> float:
+	if plate_rect().has_point(p):
+		return 0.0
+	if not is_instance_valid(sprite) or not Rect2(sprite.position, sprite_size).grow(60.0).has_point(p):
+		return INF
+	if bone == null or not bone.visible:
+		return sprite_size.x * sprite_size.y if Rect2(sprite.position, sprite_size).has_point(p) else INF
+	return bone.part_at(p - sprite.position)
+
+## Only the figure and its plate answer the mouse, not the empty box round them; where two figures share a place, the closer fit wins.
+func _has_point(p: Vector2) -> bool:
+	var c := claim(p)
+	if c == INF:
+		return false
+	if main == null or not "unit_views" in main:
+		return true
+	var g := get_global_transform() * p
+	for v in main.unit_views.values():
+		if v != self and is_instance_valid(v) and v.is_visible_in_tree():
+			var o: float = v.claim(v.get_global_transform().affine_inverse() * g)
+			if o < c or (o == c and v.get_index() > get_index()):
+				return false
+	return true
 
 func _gui_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and ev.alt_pressed and main.coop_on():
