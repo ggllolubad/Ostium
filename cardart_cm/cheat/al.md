@@ -133,3 +133,11 @@
 - Things: vessel (clear glass from a profile, stream inside), wrap + soak + tail (bandage), roll, leech (thin), stag, bob, tankard (sideSign 1 = hanging under the fist), oilLamp, hungSkin (water skin), coolRun (metal that cools to crust), staveTub, win (window in a cam wall).
 - Raised hand: give the high grip to the FAR arm (front: true): its upper arm shows from the collar and does not cross the beard; the near arm takes the low grip. A vessel held at his chest with a stream out of it = crude, and a belly against his beard = eating: hold it clear, before the sky.
 - `lit.dx` negative puts the light rim on the side he faces. PV.coalBed has zigzag cracks: draw lumps. The end of a bandage: square and torn; a point reads as a knife.
+
+## Third repair batch, 2026-12-22 (parts_al5.js, one option in parts_al4.js)
+- HIS FOREARM: give man()'s `o` `fore: [1, 1.3]` on every new card (true length for his head and upper arm). Left out = the old short one (finished cards).
+- FOES AT HIS HEIGHT: `foeTall(C, foot, H, { k, armN: [el, wr, opts], armF, bend, dy, ...cloak options })`: full robe to the ground, a head no bigger than his. His height is 624 x scale; k about H / 720. Never E3.stand at k 1 on an open floor beside him (a big head on a short bust). Nearer than he is: a PV.cloak spine that runs out under the bottom edge.
+- A foe standing in water: clip it at the waterline, thin broken ripple arcs over it (al_fen_water).
+- Things: brokenBottle (uneven break), sackSpill (cloth sack held by two corners), shard (curved potsherd), boilLump, bile (bright edge on black cloth), foeBoot, crookTree + lazarGate2, leech with { wet, col, back } for one that must read on a robe.
+- Glove over his helmet: man() with the far arm `front`, put(), then `M4.gloveOut(C, R.f.E, R.f.W, ...)`: hand and gauntlet over the head, the arm's root under the collar.
+- Gas over a pot: a mound no narrower than the pot's mouth, its end inside the rim (a thin end over the rim = a snout); quarry's own cracks are zigzags: filter them (al_quicklime).

@@ -418,7 +418,7 @@ function shoeU(C, c, hw = 50, H = 170, { a = 0, w = 30, rust = 0, nails = [] } =
 function steelCleaver(C, w, u, side = 1, k = 1, { handle = true } = {}) { const nn = [u[1] * side, -u[0] * side], q = (a2, b2) => [w[0] + (u[0] * a2 + nn[0] * b2) * k, w[1] + (u[1] * a2 + nn[1] * b2) * k];
   // a butcher's cleaver: a broad flat blade (spine along -b, edge along +b), a bright bevel down the edge, a hanging hole
   // near the spine's far end, a wooden handle with two rivets behind the fist
-  // (2026-12-22) the pale upright slab with one hole read as a phone at card size: now a dark flat, a sloped nose, a curved belly, a broad bright edge, no hole
+  // (2026-12-22) the pale upright slab with one hole read as a phone at card size: now a dark flat, a sloped nose, a curved belly, a broad bright edge, a small hole at the square corner (wanted: every cleaver has one)
   const blade = [q(20, -14), q(122, -16), q(123, 12), q(121, 42), q(96, 48), q(66, 50), q(38, 48), q(20, 44)];
   const bevel = [q(21, 32), q(42, 36), q(66, 38), q(96, 36), q(122, 30), q(121, 42), q(96, 48), q(66, 50), q(38, 48), q(20, 44)];
   const neck = [q(-4, -6), q(17, -7), q(17, 8), q(-4, 7)], fer = [q(13, -9), q(22, -9), q(22, 10), q(13, 10)];   // wood and an iron collar between fist and blade, the heel dropping below them: without it the blade read as a hand mirror

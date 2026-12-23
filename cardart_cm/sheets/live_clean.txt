@@ -36,3 +36,6 @@ al_hartshorn
 al_steady_hand
 al_boiling_flood
 al_base_to_gold
+pv_windlass
+pv_shepherds_shot
+pv_cranked_tight

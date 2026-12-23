@@ -7,7 +7,7 @@ module.exports = (course = 'fire') => {
   E5.matter(C, course, A_(c.mouth), mb, { seed: 5 }); M.light(C, course, m0, 330, 0.8);
   const L = [560, 320], base = { lit: cl, L, glow: 0.3 };
   const F2 = foe7(C, c, [2.2, 3.1], { ...base, bend: [0, 6, 16, 30, 36], dy: [0, 2, 6, 10, 14], face: -1, head: -12, eyes: 'wide', seed: 8, near: { sh: [24, -240], el: [-44, -176], wr: [-6, -104], hand: 'fist' }, far: { sh: [70, -250], el: [116, -190], wr: [120, -110], hand: 'fist' } });
-  const F3 = foe7(C, c, [2.62, 2.42], { ...base, bend: [4, 6, 14, 30, 40], dy: [0, 0, 4, 8, 14], face: -1, head: 4, eyes: 'slit', seed: 11, far: { sh: [64, -250], el: [120, -160], wr: [104, -70], hand: 'fist' } }); F3.axe([10, -250], [-62, -206], [-62, -300], -84, 104, 62, 1, 76);
+  const F3 = foe7(C, c, [2.62, 2.42], { ...base, bend: [4, 6, 14, 30, 40], dy: [0, 0, 4, 8, 14], face: -1, head: 4, eyes: 'slit', seed: 11, far: { sh: [64, -250], el: [120, -160], wr: [104, -70], hand: 'fist' } }); F3.axe([10, -250], [-64, -206], [-60, -300], -86, 100, 50, -1, 76);
   const D = ironDoor(C, c, [-0.46, 3.18], [-1.0, 2.36], [0.42, 1.98], course, { ext: 0.5, by: 1.24 });
   const m = him7(C, c, [-1.5, 2.46], { torso: 4, head: 0 }, { course, legs: { n: -84, f: 62 }, hipY: 276, dx: -20 }, { n: { to: D.bar(0.4), grip: 174, bend: 1, len: 1 }, f: { to: D.bar(0.13), grip: 174, bend: 1, len: 1.15 } });
   m.shadow(m.p[0], m.p[1] + 2, 170); m.draw({ near: false }); D.pull(); m.top('f', ['hand']); m.top('n'); m.eye(); m.veins('n');

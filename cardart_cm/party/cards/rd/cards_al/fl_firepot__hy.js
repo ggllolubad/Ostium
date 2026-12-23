@@ -4,11 +4,11 @@
 const K = require('../r2kit'), A = require('../parts_al'), M4 = require('../parts_al4'), A5 = require('../parts_al5'), PV = require('../parts_pv'), E3 = require('../parts_el3'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('fl_firepot', { land: [420, 260] }), c = A3.palisadeYard(C), lit = '#ffb068', r = PV.rng11(5), rb = (q, w, sd = 4) => A.ribD(q, w, 34, 0.25, sd), T = (p, a, l, w, b, s) => A2.tongue(p, a, l, w, b, s);
-  const bd = c.P(2.2, c.wy + 0.09, 3.62), sc = 0.46, o = { at: [bd[0] + 6, bd[1] - 283 * sc], scale: sc, mirror: true, hide: ['apron'], lit: { dx: -4, dy: 3, rim: lit } }, pose = { torso: 24, head: -4, thigh_n: 18, shin_n: 10, thigh_f: -30, shin_f: 32 };
+  const bd = c.P(2.2, c.wy + 0.09, 3.62), sc = 0.46, o = { at: [bd[0] + 6, bd[1] - 283 * sc], scale: sc, fore: [1, 1.3], mirror: true, hide: ['apron'], lit: { dx: -4, dy: 3, rim: lit } }, pose = { torso: 24, head: -4, thigh_n: 18, shin_n: 10, thigh_f: -30, shin_f: 32 };
   for (const [x, w] of [[-52, 25], [42, 27]]) C.raw(`<ellipse cx="${f(bd[0] + x)}" cy="${f(bd[1] + 1)}" rx="${w}" ry="4.6" fill="#000" opacity="0.7" filter="url(#soft)"/>`);
   M4.man(C, pose, o, { f: { to: [o.at[0] - 84, o.at[1] - 40], hand: 'open', front: true }, n: {} }).put();
   const G = [480, 330]; PV.halo(C, G, 460, 0.75, '#ff8a34'); A2.shadow(C, 330, 600, 190, 16);
-  const M = E3.stand(C, [330, 602], 1.06, { bend: [60, 30, -10, -50, -66], dy: [0, 2, 8, 20, 26], face: 1, head: -16, L: G, lit, eyes: 'wide', seed: 5, glow: 0.4 }); { const q = ([x, y]) => [330 + x * 1.06, 602 + y * 1.06]; A5.foeArm(C, M, q([-70, -232]), q([-138, -166]), q([-196, -246]), 1.06, { flip: true }); }
+  const M = PV.cloak(C, { spine: [[424, 800], [386, 620], [330, 450], [277, 341], [260, 305]], k: 0.98, face: 1, head: -16, L: G, lit, eyes: 'wide', seed: 5, glow: 0.4, shadow: false }); A5.foeArm(C, M, [262, 352], [186, 424], [130, 340], 0.98, { flip: true });
   const s = M.at(20.5, 0.72), on = (i, o) => M.at(i, o);
   const FC = { cols: ['#8a3410', '#dc6a1c', '#f8ac44', '#fff0b8'], r: [3.4, 9, 16], glow: 0.5, warp: 24, eat: 0.5 };
   // the splash sits on the one shoulder and all of it goes down that side; what leaps up leans away with it. No level run may cross an upright one here.

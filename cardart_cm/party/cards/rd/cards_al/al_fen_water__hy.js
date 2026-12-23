@@ -2,13 +2,15 @@
 // Fen Water (B+ pass 2026-12-22, second round). A stone causeway over a brown fen at dusk. He stands at the foe's side and grips a slack leather water skin by its side, high -> a thin twisting pour of fen water
 // falls from its horn spout through open sky -> it breaks on the crown of the hood in a low splash and runs down as a clear brown skin, the hood's folds showing through it, in streaks of unlike length.
 // Layers: fen -> him -> foe -> film -> pour, splash -> weed -> skin -> fist.
-const K = require('../r2kit'), A = require('../parts_al'), M4 = require('../parts_al4'), A5 = require('../parts_al5'), PV = require('../parts_pv'), E3 = require('../parts_el3'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), A = require('../parts_al'), M4 = require('../parts_al4'), A5 = require('../parts_al5'), PV = require('../parts_pv'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_fen_water', { land: [360, 280] }), lit = '#e8dc9c', L = [660, 200], r = PV.rng11(4); A3.fenRoad(C);
-  const F = [662, 66], o = { at: [820, 334], scale: 0.94, mirror: true, lit: { dx: -6, dy: 4, rim: lit } }; let S;
-  const R = M4.man(C, { torso: 5, head: 8, thigh_n: -6, thigh_f: 12 }, o, { f: { to: F, hand: 'fist', grip: 84, front: true }, n: { to: [668, 188], hand: 'under', turn: 4 }, both: C2 => { S = A5.hungSkin(C2, F, 0.94); } }); A2.shadow(C, 826, 590, 130, 13); R.put();
-  A2.shadow(C, 489, 592, 160, 15); const M = E3.stand(C, [485, 594], 0.8, { bend: [-20, 6, 4, 2, 6], dy: [0, 22, 54, 84, 94], face: 1, head: -2, L, lit, eyes: 'wide', seed: 5, glow: 0.4, }), H = (x, y) => M.H(x, y);
-  { const q = ([x, y]) => [485 + x * 0.8, 594 + y * 0.8 + 16]; A5.foeArm(C, M, q([-44, -186]), q([-122, -128]), q([-176, -210]), 0.8, { flip: true }); A5.foeArm(C, M, q([60, -186]), q([146, -124]), q([206, -186]), 0.8, {}); }
+  const C = hy.card('al_fen_water', { land: [360, 280] }), lit = '#e8dc9c', L = [660, 200], r = PV.rng11(4); A3.fenRoad(C, { v: [1010, 292] });
+  const F = [588, 66], o = { at: [746, 334], scale: 0.94, fore: [1, 1.3], mirror: true, lit: { dx: -6, dy: 4, rim: lit } }; let S;
+  const R = M4.man(C, { torso: 5, head: 8, thigh_n: -6, thigh_f: 12 }, o, { f: { to: F, hand: 'fist', grip: 84, front: true }, n: { to: [594, 188], hand: 'under', turn: 4 }, both: C2 => { S = A5.hungSkin(C2, F, 0.94); } }); A2.shadow(C, 752, 590, 130, 13); R.put();
+  // the foe: in the brown water beside the causeway, thigh deep: the robe goes under at WY
+  const WY = 566, Wc = 404; C.def(`<clipPath id="fwl"><path d="M-10,-10H1130V${WY + 4}H${Wc + 96}Q${Wc + 60},${WY + 13} ${Wc},${WY + 12}T${Wc - 100},${WY + 4}H-10Z"/></clipPath>`); C.raw(`<ellipse cx="${Wc}" cy="${WY + 26}" rx="112" ry="24" fill="#0a0c06" opacity="0.6" filter="url(#soft)"/><g clip-path="url(#fwl)">`);
+  const M = A5.foeTall(C, [Wc, 800], 536, { k: 0.76, bend: [0, 0, 2, 0, 2], face: 1, head: 0, L, lit, eyes: 'wide', seed: 5, glow: 0.4, shadow: false, armF: [[486, 464], [512, 372], {}], armN: [[322, 470], [292, 380], { flip: true }] }), H = (x, y) => M.H(x, y); C.raw('</g>');
+  for (const [rx, ry, dy, w, op, c] of [[84, 11, 3, 3, 0.7, '#c8c488'], [84, 11, 7, 3.4, 0.8, '#12140a'], [112, 16, 6, 2.6, 0.6, '#c8c488'], [146, 22, 9, 2.2, 0.4, '#c8c488']]) C.raw(`<path d="M${Wc - rx},${WY + dy - 3}A${rx},${ry} 0 0 0 ${Wc + rx},${WY + dy - 3}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" opacity="${op}" stroke-dasharray="${rx * 0.9} ${rx * 0.12} ${rx * 0.5} ${rx * 0.2}"/>`);
   const c = H(-22, -174), WC = { body: '#66763a', low: '#465024', lite: '#ccd494', deep: '#161c0a', r: 5, gloss: 0.42 }, rb = (q, w, sd) => A.ribD(q, w, 40, 0.12, sd), D = A3.drip;
   // the skin of water: a cap on the crown, then streaks, each its own length
   A3.hoodClip(C, M, () => A3.wetMass(C, [rb([H(-80, -110), H(-68, -158), H(-44, -182), H(-10, -172), H(32, -142), H(62, -104)], [10, 20, 25, 24, 18, 6], 7), D(H(-70, -130), 96, 8), D(H(-54, -140), 164, 9), D(H(-36, -140), 62, 6), D(H(-20, -140), 128, 8), D(H(2, -134), 40, 6), D(H(20, -128), 36, 5)], { ...WC, clear: 0.5 }), 0.02);

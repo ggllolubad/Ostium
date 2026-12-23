@@ -123,3 +123,10 @@ al_boiling_flood	n falls 19 px short
 al_boiling_flood	n falls 19 px short
 al_infect_the_wound	n grip 19 deg off what the wrist can turn
 al_fen_water	f grip 10 deg off what the wrist can turn
+al_refill	f grip 12 deg off what the wrist can turn
+al_refill	f grip 12 deg off what the wrist can turn
+al_flash_pan	f grip 12 deg off what the wrist can turn
+al_fen_water	f grip 18 deg off what the wrist can turn
+al_infect_the_wound	n grip 17 deg off what the wrist can turn
+al_fen_water	f grip 18 deg off what the wrist can turn
+al_infect_the_wound	n grip 17 deg off what the wrist can turn
