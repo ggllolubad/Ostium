@@ -60,8 +60,8 @@ func _ready() -> void:
 	size = Stage.SIZE
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var desk := TextureRect.new()
-	desk.texture = load(A + "desk.jpg")
-	Stage.centre(desk)
+	desk.texture = load(A + "desk.webp")   # drawn denser than the stage (tools/art/inksdf/table.cpp)
+	Stage.centre(desk, Vector2(2400, 1500))
 	desk.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(desk)
 	# the candle stands off the album's upper left; its light breathes on the desk and the leaves
@@ -77,7 +77,7 @@ func _ready() -> void:
 	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(glow)
 	var book := TextureRect.new()
-	book.texture = load(A + "album.png")
+	book.texture = load(A + "album.webp")
 	book.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	book.position = L_CANVAS.position
 	book.size = L_CANVAS.size
@@ -540,7 +540,7 @@ func _leaf_sheet(pr: Rect2, side: int) -> Control:
 	s.size = Vector2(x1 - x0, pr.size.y + 8)
 	s.pivot_offset = Vector2(s.size.x if side == 0 else 0.0, s.size.y / 2)
 	var at := AtlasTexture.new()
-	at.atlas = load(A + "album.png")
+	at.atlas = load(A + "album.webp")
 	at.region = Rect2((s.position - L_CANVAS.position) * 2.0, s.size * 2.0)
 	var t := TextureRect.new()
 	t.texture = at
