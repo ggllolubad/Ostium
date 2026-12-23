@@ -40,3 +40,28 @@ bw_frostbite_bash | stone = rough lumpy ball of ice, shaded round, no concentric
 bw_vanguard | legs cut at mid-shin or higher by the water, ripples; no boot on the surface
 bw_crown_of_iron_thorns | the crown's ring flattened to the cushion's angle and resting on it
 ## Light touches, one render each: bw_draw_their_eyes (crow away from the helm's top), bw_rake_of_thorns (groove edges splintered, straighter), bw_still_here (fewer, softer rays; dagger off the banner)
+## ROUND 2 (after m1 and n7). THE FAULT THAT REPEATS: a fist on the door's edge with no arm to it, or a far arm lost in glow. On EVERY card: the far forearm is seen, solid, one tone darker, running into the cuff; if the body really hides it, the fist sits where that arm could reach.
+The Bulwark's wrist is now right by itself in parts_bw `him()` (cuff on the forearm; only the fist turns): re-render and look; hand-drawn fists must follow it.
+### 1 (director's additions included)
+bw_the_ledger_of_wounds | a FLANGE bites into the hood, cloth dented there; near shoulder down and back on the torso, no red rim between arm and chest; door at his shield's size
+bw_punishing_wall | far forearm across the belly into the cuff of the shield hand; right foe's arm from the shoulder, elbow, hand
+bw_winter_without_end | right foe: a sword, not the cleaver (reads as a phone), brown halo gone; left foe's free hand whole at the end of its forearm; strip of far forearm into the lower cuff
+bw_the_door_swings | upper hand's cuff meets its forearm; visor clear of the door's end by 30 px; two or three loose rivets, no pin with a tail
+bw_shield_rim | far arm: elbow higher, solid upper arm from the chest; the foe's sleeve slimmed, upper arm, bend, forearm; no orange slivers; rim sunk in folds, blood starts at the edge
+bw_scar_tissue | NO POST (a bleeding helm on a stake reads as a head on a pike): the helm stands on the parapet's coping stone, large, with a contact shadow; blood in round-beaded uneven runs over the rim and down the stone; no shadow on the sky; smoke short, widening, rooted in a roof, or none
+bw_hunker | far forearm into the upper cuff; rear boot with toe and sole braced on the stone
+bw_icebound_retort | axe clear of hood and frame, the pale patch behind it gone; axe hand raised on a bent sleeve; far arm solid, black sliver gone
+bw_spiked_boss | boss centred on the planks we see (door a little more open to us); near forearm into the cuff; loose elbow plate gone or owned by its arm
+bw_still_standing | hand on the tree reads as a thumbs-up: fingers spread flat on the bark, thumb to the side; mace full length, one continuous shaft; strap reaches the door's irons, door rests on his back; the trunk ends in uneven roots
+bw_dig_in | ram's iron cap seated in a dented, cracked plank, splinters along the grain (no sticks round a blob); furrow = a dark trench with broken edges to his feet; slabs = thick grey flagstones; pebbles down at the floor; the beam at the foe's chest, not its mouth
+bw_penitents_blow | three-quarter view of the hands: palms together, little-finger edges toward us, thumbs to his chest; ONE continuous string of thorned beads round both hands, large; each run of blood starts at a thorn, uneven; the hard dark oval over arms and chest gone, soft shadow only
+### 2
+bw_interpose | the fist closes round the strap (fingers over it)
+bw_hook_and_drag | bunched sleeve reads as a giant fist: forearm width, two or three folds where the hook bites; the hand as large as the other one
+bw_barbs_left_in | the two grey bars at the wound = clear spike points with cloth torn round them, or gone; the third spike whole, or clearly snapped with its tip flying
+bw_brace | lower foe: two separate sleeves with elbows, a gap or rim against the body; his far forearm seen into the cuff on the door
+bw_brittle | sword arm: clear elbow, gap between upper arm and forearm, forearm tapering to the wrist
+bw_mace_blow | bedroll filled (the wall shows through)
+bw_unbroken | director: his arms stop as square stubs behind the gauntlets: forearms bent in to the door's top edge
+bw_vanguard | director: the oracle's two pale drips gone; the duelist's lifted front boot down into the water
+### Only the wrist changed (look once, fix if the new wrist made a fault): bw_toll_of_the_tower, bw_ring_the_helm, bw_barbed_haft, bw_hedge_of_spikes, bw_rake_of_thorns, bw_come_and_finish_it, bw_counterweight, bw_draw_their_eyes, bw_vengeance, bw_frostbite_bash, bw_bound_with_rope

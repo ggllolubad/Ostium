@@ -1,6 +1,6 @@
 'use strict';
-// Reckoning (helper C, 2026-12-22). A black field in rain. His door stands planted behind him, crowded with every scar it ever took -> each one has opened on red light -> with that light at his back he brings the mace down, through a foe's lifted sword and onto its hood.
-// Anchor: the mace head breaking the sword, [262, 200]. Layers: rain field -> door, scars, their light -> foe -> him, mace -> sword pieces, rain.
+// Reckoning (helper C, 2026-12-22). A black field in rain. His door stands planted behind him, crowded with every scar it ever took -> each one has opened on red light -> with that light at his back he brings the mace down, onto a foe's hood; its sword is still in its hand.
+// Anchor: the mace head in the hood, [262, 200]. Layers: rain field -> door, scars, their light -> foe -> him, mace -> rain.
 const K = require('../r2kit'), W = require('../parts_bw'), Y = require('../parts_x2'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), B3 = require('../parts_bw3'), PV = require('../parts_pv'), Z = require('../parts_bw7'), { hy } = K;
 module.exports = () => {
   const C = hy.card('bw_the_ledger_of_wounds', { land: [262, 200] }), L = [860, 300], lit = '#ff8a6a', r = Z.rng(11); { const raw = C.raw; C.raw = function (t) { if (!/M109\d,45/.test(t)) return raw.call(C, t); }; Z.blackRain(C, { glow: [860, 520] }); C.raw = raw; }

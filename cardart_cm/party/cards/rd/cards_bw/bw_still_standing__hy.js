@@ -16,7 +16,7 @@ module.exports = () => {
   R.shadow(604); R.top('f', ['upper', 'fore'], true); R.draw({ far: false, near: false }); F2.wrapHand(C, grab, 194, 0.95, { flip: true });
   // two broad straps from the door: one over the near shoulder, down across his breast to the buckle and round under the far arm; one round his waist
   Z.broadStrap(C, [P(0.05, 0.3), T(-66, -222), T(-26, -236), T(18, -196), T(62, -140), T(84, -92)], 13, { t: 0.66, col: '#a8703e' }); { const e = P(0.05, 0.3); for (const [x, y] of [[-2, -5], [-2, 6]]) PV.rivet(C, [e[0] - 8 + x, e[1] + y], 4.4, '#c8c4b8'); }
-  Z.broadStrap(C, [P(0.06, 0.66), T(-72, -112), T(-20, -100), T(40, -104), T(84, -118)], 10, { col: '#a8703e' }); { const e = P(0.06, 0.66); PV.rivet(C, [e[0] - 8, e[1]], 4.4, '#c8c4b8'); }
+  Z.broadStrap(C, [P(0.06, 0.66), T(-74, -92), T(-30, -76), T(30, -78), T(88, -96)], 10, { col: '#a8703e' }); { const e = P(0.06, 0.66); PV.rivet(C, [e[0] - 8, e[1]], 4.4, '#c8c4b8'); }
   R.top('n', null, true); Z.redRuns(C, [[684, 298, 34, 3.2], [704, 302, 50, 3.6]]);
   for (const [p, a2, L, s] of [[[300, 590], -114, 116, 0], [[150, 584], -70, 110, 1]]) Z.shotArrow(C, p, a2, L, { snapped: !!s }); Z.lyingArrow(C, [352, 600], -6, 100); Z.lyingArrow(C, [120, 604], 172, 90, false);
   return C.svg();

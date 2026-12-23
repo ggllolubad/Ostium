@@ -7,8 +7,10 @@
 - splitShield + kettleHelm + biteLip + chips: blade first, then the shield's halves round it. Many splinters along a gape = teeth: 2 at most, the rest fly off above.
 - headless + flyHood split one PV.cloak at its hood; neckBlood = stump, one rope, runs; mistSpray = fine curved spray (thick capped strokes = pills). Smear on steel: one smooth shape.
 - beamScale + boardPan: rigid iron stirrups, no chain. Weights with ring handles read as bells or padlocks: stacked discs.
-- purse (seam, neck, cord; plain ribs = a pumpkin), coin, coinsUp, die, deed, gibbetPost, gibbetFrame (forged swivel, no chain), carrionCrow, tuft, limb (branching bough).
 - A red-yellow-red wall cloth = the Spanish flag; a small round-topped milestone = a gravestone (finger-post instead).
 - PV.sleeve draws a crease at the elbow that smiles when the forearm goes up: patch() lays the sleeve's own black over it. M.sword's guard is about 70 px wide at any size: keep it off the next foe's face.
 - Stances used: hand by the brow, blade out over the foes; deep low lunge mirrored, fist at the ribs; close, forearm across, point rising; both fists over the head, blade falling; level two-hand cut at chest height; standing back, looking up;
   bent over a table, both hands driving down; both hands on a pommel, resting.
+- purse, coin, coinsUp, die, deed; gibbetPost, rustFrame (shut; bright orange bars = a wicker basket), carrionCrow, tuft, limb, bootPrints, droppedAxe / Sword / Cleaver.
+- Set 2 places: archGallery, guardYard (inside blurred(C, 2.6, fn)), chapelLight + kneeler, courtFront, timberFrame, afterField. Things: callipers (graduated arc low, or it is the foe's belt), notchBlade, handFile, brightDust, closedHelm, misericorde, mirrorBlade (seen from the ground: a flat plate with a frame = a mirror), hewnPost, bigChips, lyingFoe, estoc, ironCap (bite), bridgeSill.
+- foreLight(C, R, 'f' | 'n') = forearm and fist in front of the coat without the halo; both a halo and a drawn edge line made it worse. With him leaning, hands clear his face only below the chin: raise his ground, not his arms.

@@ -1,21 +1,23 @@
 'use strict';
-// Windward Shield (batch bw-B, 2026-12-22). A path a stride wide along a cliff, a blizzard coming flat from the right -> he has turned his back to it with the door slung across his shoulders, one hand holding it by the edge, the other reaching up behind his head to its top: the snow breaks white on the boards and goes past over and under
-// -> in the still air before him the duelist stands straight, cloak hanging, hand on the hilt. Anchor: the outer face of the door where the snow breaks. Layers: cliff, far wind -> still air -> duelist -> door edge, him -> snow breaking -> near wind.
-const K = require('../r2kit'), B2 = require('../parts_bm2'), PV = require('../parts_pv'), W = require('../parts_bw'), X = require('../parts_x1'), BM = require('../parts_bm'), G2 = require('../parts_grip'), B5 = require('../parts_bw5'), B = require('../parts_bw6'), { hy, f, smooth, INK } = K;
+// Windward Shield (restaged 2026-12-22). Open snow, no shelter for miles, a field fence going under at the left. The storm comes flat from the right -> he faces into it, his shoulder and both hands to the inner side of his door, one hand in each strap; the snow has set in a thick white mass on its outer side and the wind climbs over it and tears past above
+// -> close behind his back the duelist stands upright in still air, turned away, cloak drawn round him, not a flake on it. We see the door from its inner side. Anchor: his two hands in the straps. Layers: plain, far wind -> still air -> packed snow -> door, straps -> him -> hands -> duelist -> wind over the top, along the ground.
+const K = require('../r2kit'), B2 = require('../parts_bm2'), PV = require('../parts_pv'), W = require('../parts_bw'), BM = require('../parts_bm'), G2 = require('../parts_grip'), B5 = require('../parts_bw5'), B = require('../parts_bw6'), Z = require('../parts_bw7'), Q4 = require('../parts_fix4'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('bw_windward_shield', { land: [880, 300] }), lit = '#e8f4ff', r = PV.rng11(6); B.cliffPath(C);
-  W.flatSnow(C, [[[[1180, 20], [900, 18], [600, 12], [300, 40], [-60, 80]], 26, 90, 0.6]], { seed: 4 });
-  PV.halo(C, [500, 330], 290, 0.42, '#ffe8c4');
-  C.raw('<ellipse cx="462" cy="540" rx="120" ry="13" fill="#1c3450" opacity="0.6" filter="url(#soft)"/>');
-  // the duelist close in under it, shoulders up, the cloak dragged round
-  const d = BM.duel(C, { torso: 9, head: 14, cape: 0 }, { at: [540, 332], scale: 0.8 }, { n: [580, 250], f: [586, 236], feet: { n: [516, 540], f: [566, 538] } }, { lit: '#ffe8c8', dx: -5 }); d.put();
-  B2.rigged(C, () => B.cloakWrap(C, [556, 170], 290, 66, [590, 250]), { lit: '#ffe8c8', dx: -5, wob: 3 }); d.top(['hand_n']); d.top(['head']);
-  // him: back flat to the boards, heels dug in well in front
-  const R = W.him(C, { torso: -17, head: 24 }, { at: [752, 356], scale: 0.84, mirror: true, hide: ['bedroll'], feet: { n: [716, 548], f: [648, 540] }, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: [846, 304], len: 1.2, bend: -1, grip: 96 }, f: { to: [874, 146], len: 1.75, bend: -1, grip: 96, maxBend: 100 } });
-  R.shadow(588); R.farArm();
-  const P = X.frontDoor(C, [[872, 78], [1000, 102], [932, 566], [798, 586]], { th: 28, seed: 6, col: '#7a5638' }); R.draw({ far: false, near: false }); R.top('n', ['upper', 'fore'], true);
-  G2.overEdge(C, [842, 146], 10, 1.0); G2.overEdge(C, [818, 312], 10, 1.02);
-  B.packedDrift(C, P(1, 0), P(1, 1), { seed: 7, w: 62, out: 40, foot: 80 });
-  W.flatSnow(C, [[[[1190, 150], [1130, 150], [1080, 124], [1030, 76], [960, 34]], 60, 100, 0.95], [[[1190, 290], [1120, 292], [1050, 280]], 80, 100, 0.95], [[[1190, 430], [1120, 432], [1040, 424]], 70, 90, 0.95], [[[1010, 78], [930, 34], [800, 14], [600, 12], [360, 30], [-60, 90]], 16, 190, 0.95], [[[1190, 540], [1080, 566], [900, 598], [640, 604], [300, 596], [-60, 570]], 26, 150, 0.9], [[[-60, 200], [120, 170], [260, 130], [420, 60]], 60, 60, 0.6]], { seed: 9 });
+  const C = hy.card('bw_windward_shield', { land: [800, 300] }), lit = '#e8f4ff'; Q4.snowPlain(C);
+  W.flatSnow(C, [[[[1180, 60], [900, 54], [600, 46], [300, 60], [-60, 84]], 40, 90, 0.5]], { seed: 4 });
+  PV.halo(C, [470, 380], 290, 0.45, '#ffe8c8');
+  // the door: its near edge toward us at the right, its far edge behind him
+  const q = [[716, 148], [880, 92], [884, 586], [718, 530]], th = [24, 3], e0 = [q[1][0] + th[0], q[1][1] + th[1]], e1 = [q[2][0] + th[0], q[2][1] + th[1]];
+  Q4.windPack(C, [e0[0] - 4, e0[1] + 4], [e1[0] - 4, e1[1]], { seed: 6 });
+  C.raw('<path d="M560,560L720,530L900,592L860,606L600,606Z" fill="#1c3450" opacity="0.55" filter="url(#soft)"/>');
+  const P = B5.hisDoor(C, q, { edge: 'r', th, back: true, kn: 'r', lx: -1, seed: 6, col: '#80593a' }); W.crust(C, [[714, 146], [796, 117], [884, 90], [906, 96]], 12, { seed: 5 });
+  const hf = P(0.32, 0.31), hn = P(0.56, 0.56); G2.strapGrip(C, hf, 14, 1.0); G2.strapGrip(C, hn, 122, 1.12);
+  const R = W.him(C, { torso: 15, head: -4 }, { at: [622, 366], scale: 0.86, feet: { n: [512, 560], f: [672, 556] }, lit: { dx: 5, dy: 4, rim: '#b4c6d4' } }, { n: { to: hn, len: 1.4, bend: 1, grip: 122 }, f: { to: hf, len: 1.3, bend: 1, grip: 14 } });
+  R.shadow(600); R.draw(); R.top('f', ['hand']); R.top('n', ['hand']);
+  // the duelist, back to his back, in the lee
+  Z.mir(C, 494, () => { C.raw('<ellipse cx="552" cy="582" rx="96" ry="12" fill="#1c3450" opacity="0.6" filter="url(#soft)"/>'); const d = BM.duel(C, { torso: 0, head: 8, cape: 0 }, { at: [560, 356], scale: 0.8, hide: ['rapier', 'dagger', 'cape', 'torso', 'pelvis', 'upperarm_n', 'forearm_n', 'upperarm_f', 'forearm_f', 'hand_f', 'thigh_n', 'thigh_f'] }, { n: [600, 286], f: [606, 272], feet: { n: [532, 566], f: [592, 563] } }, { lit: '#ffe8c8', dx: -5 }); B.clip(C, 'M440,60H720V300H440ZM430,496H740V640H430Z', () => d.put());
+    Q4.stillCloak(C, [566, 200], 334, 62, [604, 282]); d.top(['hand_n']); d.top(['head']); });
+  // the wind: full on the packed side, up over the door's top and away; low along the ground past them
+  W.flatSnow(C, [[[[1190, 210], [1120, 206], [1050, 180], [985, 110], [900, 52]], 60, 110, 0.95], [[[1190, 350], [1110, 350], [1030, 334]], 80, 90, 0.95], [[[1190, 480], [1120, 484], [1060, 476]], 60, 70, 0.95], [[[985, 96], [900, 44], [760, 24], [560, 26], [300, 50], [-60, 120]], 22, 210, 0.95], [[[930, 66], [800, 40], [600, 50], [360, 90], [-60, 200]], 18, 60, 0.7], [[[1190, 580], [1080, 600], [860, 608], [600, 608], [300, 602], [-60, 590]], 16, 120, 0.85]], { seed: 9 });
   return C.svg();
 };

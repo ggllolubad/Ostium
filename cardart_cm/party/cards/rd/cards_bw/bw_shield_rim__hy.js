@@ -11,7 +11,7 @@ module.exports = () => {
   // the door, level, head first; its inner side to us
   const q = [[832, 462], [820, 284], [250, 326], [250, 520]], P = Z.hisDoor(C, q, { edge: 'r', th: [-10, -30], back: true, lx: 1, sk: 1.2, tally: false });
   X.body(C, F2.PL([[800, 252], [842, 248], [858, 464], [818, 470]]), { col: '#a4acb2', dark: '#22262b', lite: '#fff4dc', w: 7, r: 9, sh: [-6, 4], kl: 0.9 }); X.line(C, [[840, 252], [855, 462]], 5, '#ffffff', 0.9); for (const t of [0.12, 0.5, 0.88]) PV.rivet(C, F2.L2([818, 254], [836, 464], t), 6.4, '#d0d4d6');
-  const gn = [496, 444], gf = [606, 384]; for (const g of [gf, gn]) OE.strapGrip(C, g, 94, 1.25);
+  const gn = [496, 412], gf = [608, 374]; for (const g of [gf, gn]) OE.strapGrip(C, g, 94, 1.25);
   const R = W.him(C, { torso: 20, head: -10 }, { at: [176, 560], scale: 1.16, feet: { n: [40, 860], f: [280, 860] }, lit: { rim: '#ffd0a0' } }, { n: { to: gn, len: 1.45, bend: 1, grip: 94 }, f: { to: gf, len: 1.75, bend: 1, grip: 94 } });
   R.top('f', null, true); R.draw({ far: false, near: false }); R.top('n', null, true);
   // the sleeve gives round the rim: hard folds from the corner; blood

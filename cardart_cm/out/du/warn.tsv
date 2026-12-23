@@ -233,3 +233,36 @@ du_quick_hands	tilt 0 outside attack 2..8, clamped
 du_heavy_sentence	tilt 0 outside attack 2..8, clamped
 du_make_an_example	tilt 0 outside attack 2..8, clamped
 du_in_the_wake	tilt 0 outside attack 2..8, clamped
+du_in_the_wake	tilt 0 outside attack 2..8, clamped
+du_sighting_cut	tilt 0 outside attack 2..8, clamped
+du_mercy_stroke	tilt 0 outside attack 2..8, clamped
+du_mercy_stroke	anatomy: ankle_n turned -54 degrees from rest (allowed -50..50)
+du_mercy_stroke	anatomy: ankle_f turned -69 degrees from rest (allowed -50..50)
+du_heading_stroke	tilt 0 outside attack 2..8, clamped
+du_heavy_sentence	tilt 0 outside attack 2..8, clamped
+du_make_an_example	tilt 0 outside attack 2..8, clamped
+du_mercy_stroke	tilt 0 outside attack 2..8, clamped
+du_mercy_stroke	anatomy: ankle_n turned -54 degrees from rest (allowed -50..50)
+du_mercy_stroke	anatomy: ankle_f turned -69 degrees from rest (allowed -50..50)
+du_heading_stroke	tilt 0 outside attack 2..8, clamped
+du_heavy_sentence	tilt 0 outside attack 2..8, clamped
+du_make_an_example	tilt 0 outside attack 2..8, clamped
+du_measure_the_neck	tilt 0 outside attack 2..8, clamped
+du_make_an_example	tilt 0 outside attack 2..8, clamped
+du_forked_blade	tilt 0 outside attack 2..8, clamped
+du_open_guard	head 504,41,560,121 not wholly in the window
+du_staunch	anatomy: ankle_f turned -55 degrees from rest (allowed -50..50)
+du_haul_forward	tilt -8 outside attack 2..8, clamped
+du_the_endless_measure	anatomy: shoulder_f at -148 degrees (allowed -118..190)
+du_the_endless_measure	anatomy: ankle_f turned -70 degrees from rest (allowed -50..50)
+du_staunch	head 469,32,595,163 not wholly in the window
+du_staunch	anatomy: ankle_f turned -63 degrees from rest (allowed -50..50)
+du_haul_forward	tilt -8 outside attack 2..8, clamped
+du_haul_forward	anatomy: shoulder_f at -134 degrees (allowed -118..190)
+du_let_the_fever_out	head 375,36,458,142 not wholly in the window
+du_the_endless_measure	anatomy: ankle_f turned -70 degrees from rest (allowed -50..50)
+du_staunch	head 469,32,595,163 not wholly in the window
+du_staunch	anatomy: ankle_f turned -63 degrees from rest (allowed -50..50)
+du_haul_forward	tilt -8 outside attack 2..8, clamped
+du_haul_forward	anatomy: shoulder_f at -134 degrees (allowed -118..190)
+du_let_the_fever_out	head 375,36,458,142 not wholly in the window

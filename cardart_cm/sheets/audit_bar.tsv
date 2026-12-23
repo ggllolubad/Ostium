@@ -112,3 +112,63 @@ bw_k_bank_the_cold	FIX	FIX - The handle is two broken stubs. Whole bail, up or f
 bw_grit_your_teeth	FIX	FIX - Cuff stands upright on the fist while the forearm comes in from the side: wrist broken at 90 degrees. Turn the cuff onto the forearm's line. - Elbow and upper arm do not meet: open pale gap, no outline. Close the joint. - Blade passes behind the fist. Fingers across the front of it.
 bw_k_come_on_then	SERIOUS	SERIOUS - Far arm ends in a cut stump, no hand. Add the hand, with a second stick or on the rim. - Drum hangs tilted in the air. Strap over the shoulder, or stand it on the ground. - He beats it with the mace: head past the drum's middle, tip broken off by a gap. Real drumstick, head on the skin. - Foes are faint armless round-topped columns (FAULTS 5 and 12). Solid hooded foes with arms, turning to him.
 du_all_in	CLEAN	CLEAN (grip)
+bw_flagellants_cord	FIX	FIX - The four turns of cord are straight bars whose ends stick out past both sides of the arm: reads as sausages laid on it. Curve each turn, and hide its ends behind the arm. - Blood is straight lines with ball heads: reads as pins. Draw thin runs that follow the arm, each from a thorn. - Foes are faint armless round-topped columns (FAULTS 5, 12). Solid hooded foes with arms, or none.
+bw_deathless	SERIOUS	SERIOUS - Near arm is broken at the elbow: the upper arm fades out inside the coffin and the forearm lies on the rim beyond it. Draw upper arm, elbow and forearm in one line over the rim. - Two lid handles float beside the lid. Fix them to its edge. - The cross on the lid is an unfinished outline running off the end, and the lid stands on air. One closed cross; lean the lid on the coffin or the ground.
+bw_iron_maiden	CLEAN	CLEAN (see imagery)
+bw_martyrdom	FIX	FIX - Nothing holds the wheel: the raised fist is in front of the rim, closed on nothing. Put its fingers round the rim or a spoke, or show a strap over the shoulder. - The other fist pokes out at the belly with no forearm. Draw the arm, or hide it wholly. - The two foes and their arms make one black lump. Separate them by a clear gap of sky.
+bw_winter_vigil	CLEAN	CLEAN
+bw_patched_with_lead	FIX	FIX - Mallet handle starts beside the fist. Run it through, butt showing behind. - The lower hand holds nothing and its thumb is a pale loose piece touching the other fist. Press the fingers on the patch's edge, give it a solid thumb.
+bw_rose_of_iron	CLEAN	CLEAN
+bw_tithe_of_blood	FIX	FIX - Dish is tipped up to face us while its table lies flat: reads as a wash-basin or toilet seat. Draw a shallow alms dish in the table's perspective. - Nothing says tithe. Put coins in the dish, blood falling among them. - Blood lies as a floating lens. Let it follow the dish's floor.
+bw_under_the_door	FIX	FIX - The pole does not run true: it stands below the fists, but above them a tan strip shows well to the left and the finial is to the right. One straight pole through both fists to the finial.
+bw_bramble_wall	CLEAN	CLEAN
+bw_defiance	FIX	FIX - Fist does not hold the sword: the grip fades out before it reaches the hand. Solid grip through the fist, pommel below. - Sword is taller than he is and cut by the frame. Reduce and lower it. - Nothing says "drawn". Add the scabbard in the other hand.
+bw_pine_and_iron	CLEAN	CLEAN
+bw_breath_of_the_north	FIX	FIX - Both fists are closed beside or over the horn, thumbs not round it. Lay the horn in open hands, fingers coming up over the front.
+bw_glacier_wall	CLEAN	CLEAN
+bw_undying_watch	CLEAN	CLEAN
+bw_fur_mantle	SERIOUS	SERIOUS - A fist lies on the outside of the fur with no arm to it. Remove it, or bring the far arm across the chest so the hand visibly pulls the edge shut. - Snow on the back is a row of white cut-outs. Soft drifts along the top edge.
+bw_deep_winter	RESTAGE	RESTAGE - A kettle on legs heaped with white: reads as a barbecue or a bowl of ice cream, in empty space. Would work: the Bulwark rooted in snow to the belt behind his door, foes frozen in mid-stride before him.
+bw_frozen_bulwark	CLEAN	CLEAN
+bw_numbing_cold	FIX	FIX - The foe's lower hand is two empty finger outlines over its own robe. Draw the whole black hand, rime on it. - Side foes fade out below the chest. Fill solid.
+bw_aegis_of_the_door	SERIOUS	SERIOUS - The arm at the door ring is broken at the elbow: forearm and upper arm end apart with backdrop between. Join them. - Left foe's axe blade is sunk in its own hood. Move it clear. - The scroll hinges read as digits (6s and 9s). Use plain strap hinges with leaf ends.
+bw_briar_mail	CLEAN	CLEAN
+bw_welded_barbs	FIX	FIX - Hammer haft passes behind the cuff, not through the fist. Move it into the fingers. - Tongs' arms stop short of the fist on its right side. Run both through.
+bw_break_the_bench	CLEAN	CLEAN
+bm_hold_the_haft	FIX	FIX - The Billman's rear upper arm is a pale see-through column behind his neck, no outline. Draw it solid from shoulder to elbow. - The Duelist's rapier lies ACROSS the foe's robe, though it is on the floor. Move it to clear floor.
+bm_overhead	CLEAN	CLEAN
+bm_thrust	CLEAN	CLEAN
+bm_haft_block	FIX	FIX - Haft runs across the hero's face and hides an eye and the nose. Raise it above the brim.
+bw_hot_rivet	SERIOUS	SERIOUS - Near arm has no shoulder or upper arm: bare chest plate with a ghost ring, then a forearm rising from the hip. Draw pauldron, upper arm, elbow, forearm. - Loose tong ends are drawn on the forearm. Bring them out behind the fist. - Foe's near hand is see-through and tangled in the tongs. Fill solid, move clear.
+bw_slag_plate	FIX	FIX - Raised arm folds straight up and back down on itself: reads as a stump with a hand at the shoulder. Bring the elbow out to the left at shoulder height. - The patch and its drips read as a lit window or lantern. Larger, irregular slag spreading over the boards.
+bw_windbreak	FIX	FIX - The sheltered hero's skirt and legs fade to nothing at the snow. Draw the kneeling legs, or a clear snow edge over them.
+bw_last_ditch	FIX	FIX - Right foe's arm and hands are see-through (trench colour), and a second ghost hand lies beside them; left foe's hand too. Fill solid. - Left foe's cleaver is cut by the top edge. Lower it.
+bm_close_up	FIX	FIX - The Billman's fist on the haft is lost in his belt and pouches. Give it a rim and clear space. - The Duelist's hand, red strips and rapier guard make one knot, rapier not held. Hand on the grip, strips away. - The reaching hand stops short of the Duelist. Let it take the shoulder.
+bw_knock_off_the_scale	FIX	FIX - Hammer haft stands clear of the fist. Put it through.
+bm_hook_the_knee	CLEAN	CLEAN
+bm_over_the_shoulder	FIX	FIX - Haft crosses the Bulwark's chin and neck: reads as striking him. Lay it on top of his shoulder plate, helmet wholly in front or clear.
+bw_the_long_night	CLEAN	CLEAN
+bw_the_door_does_not_fall	CLEAN	CLEAN
+bm_drag_under	FIX	FIX - Two purple zigzags sit on the foe with no source: read as stray scribbles. Remove, or run one clear spark from the bill's hook.
+bm_hook	CLEAN	CLEAN
+bw_the_scourged_hand	SERIOUS	SERIOUS - The gripped arm is backdrop-coloured, open-outlined and has no hand past the gauntlet. Solid black arm, its hand showing beyond the grip. - Spikes stand on the back of the fist and do not touch the foe. Turn them into the arm, blood at each. - Blood reads as two pins. Draw runs from the wounds.
+bm_butt_spike	CLEAN	CLEAN
+bm_mend_the_haft	FIX	FIX - Left end of the cord leaves from his wrist, not his fist. Bring it out between the fingers.
+bm_trip	FIX	FIX - Foe falls on its face but its boots point toes up. Turn the feet over.
+bm_broken_shaft	CLEAN	CLEAN
+bm_overswing	FIX	FIX - Standing foe's axe fist sits on the tip of its hood with no arm seen. Move it out to the side, show the arm. - Swing trail is a wide hard-edged pale plank over the wounded body. Thin it, fade its edges.
+bm_reaching_cut	CLEAN	CLEAN (finish: saw-tooth left edges on the columns)
+bm_frost_rimed_edge	FIX	FIX - Both foes turn grey and see-through between hood and ice band, so the heads look cut from the bodies. Fill solid down to the ice.
+bm_road_warden	FIX	FIX - Bill's blade and haft are see-through round the lantern: sky shows in the steel. Fill solid. - Lantern's bail ends behind the blade. Loop it over the hook. - The robed hero walks with knees bent as if on a chair. Straighten the legs into a stride.
+bm_stab_through_the_gap	FIX	FIX - Hand does not hold the haft: fingers stand up in front of it, cuff below, forearm coming in from the side (wrist broken). Close the fingers over the haft, cuff in line with the forearm. - The victim wears a cross-faced great helm and carries a big plank shield: reads as our own Bulwark. Give it the black hood above the shield, or a different helmet over a hood.
+bm_bill_and_hook	FIX	FIX - Hook lies on the shield's face and catches nothing. Put it behind the top rim, shield tipping toward him.
+bm_splintered_hafts	FIX	FIX - Front hand is a brown smudge at the bundle's end, no arm. Draw a clear fist and forearm under the bundle. - Cords stand off the bundle above and below. Pull them tight round it.
+bm_plant_the_butt	CLEAN	CLEAN
+bm_vow_of_the_line	FIX	FIX - His left boot and the bill's butt fade out in the glow. Draw both solid, glow behind. - White drops round the butt read as water. Splinters and dust only.
+bm_all_or_nothing	CLEAN	CLEAN
+bm_sweep_the_front	FIX	FIX - Right foe hangs upright in the air with nothing lifting it (and is cut by the frame). Tip it over backwards like the first, wholly in frame.
+bm_hold_the_breach	FIX	FIX - Tops of the foes' hoods fade out under the bill. Fill solid to the haft. - A dark upright stick stands on the kneeling hero's back (same part as in Purge). Remove.
+bm_long_days_work	CLEAN	CLEAN
+bm_force_the_haft	CLEAN	CLEAN
+bm_sweep_the_line	FIX	FIX - Both forearms come from the near shoulder; the far one has none. Bring the far arm across the chest from its own shoulder. - Swing trail ends well away from the blade. Lead it into the blade's edge.
+bm_shoulder_check	FIX	FIX - His shoulder does not touch the foe: shock lines, but a gap between. Drive the shoulder plate into the foe's chest. - The robed hero stands with knees bent as if on a chair (same part as Road Warden). Straighten.

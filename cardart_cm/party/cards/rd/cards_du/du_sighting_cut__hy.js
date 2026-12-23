@@ -6,7 +6,7 @@ module.exports = () => {
   const C = hy.card('du_sighting_cut', { land: [905, 331] }), L = [900, 120], lit = '#ffe8b4'; T.millHill(C, { mill: [618, 104], mk: 0.6, sun: [1050, 170], crest: 452, dy: 36 });
   C.raw('<ellipse cx="930" cy="524" rx="120" ry="13" fill="#12100a" opacity="0.75" filter="url(#soft)"/>');
   const M = Y.foe(C, [[916, 520], [914, 452], [910, 378], [906, 316], [898, 270]], 0.66, -1, { L: [760, 120], lit, eyes: 'wide', seed: 5, head: 4, rimW: 3.6, glow: 0.14 });
-  T.limb5(C, M, [934, 334], [1002, 404], [996, 318], 0.66); W.battleAxe(C, [998, 366], [990, 206], { sd: 1, W: 58 }); M.grip([996, 318], -92); T.limb5(C, M, [888, 338], [846, 404], [858, 462], 0.66, { hand: 'fist' });
+  T.limb5(C, M, [934, 334], [1002, 404], [996, 318], 0.66); W.battleAxe(C, [998, 366], [990, 206], { sd: 1, W: 58 }); M.grip([996, 318], -92); T.limb5(C, M, [888, 338], [846, 404], [858, 458], 0.66); M.grip([861, 471], -10);
   const cut = [905, 331]; T.slashOn(C, [870, 298], [942, 364], 8.5, [[0.34, 28, 4], [0.66, 52, 5]]);
   Y.grass(C, [[826, 1006, 520, 526, 90, 24], [840, 990, 530, 534, 50, 20]], { lit: '#ffe08c', mid: '#8c8840', dark: '#1c200e' });
   const g = [534, 250], a = Math.atan2(cut[1] - g[1], cut[0] - g[0]) / U.D2, o = { at: [186, 846], scale: 2.5, hide: ['rapier', 'dagger'] };

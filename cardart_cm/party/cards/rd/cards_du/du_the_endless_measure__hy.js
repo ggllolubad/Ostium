@@ -1,23 +1,7 @@
 'use strict';
-// Danse Macabre. Chain: the duelist dances with Death: he turns on one foot, his other leg swung up behind him, his
-// cape flaring out with the turn -> his partner is a skull (the card's own), held up at arm's length on his fist as a
-// dancer holds a hand -> the turn is brushed in round his feet; the dance goes on for the rest of the fight (Rite:
-// Momentum, and every blow after the second lands harder).
-// Anchor: his raised fist (rig hand box). Layers: floor shadow, the turn's rings, hero, skull, his hand again over its jaw.
-const K = require('../r2kit'), P = require('../r2parts'), D = require('../parts_du'), { hy, f } = K;
-module.exports = () => {
-  const C = hy.card('du_the_endless_measure', { land: [600, 200] });
-  const pose = { torso: -10, head: -20, upperarm_n: -34, forearm_n: -30, hand_n: 0, upperarm_f: -100, forearm_f: 0, thigh_n: -10, shin_n: 4, thigh_f: 40, shin_f: 110, cape: 40 };
-  const R = hy.heroProbe(C, 'duelist', pose, { at: [500, 446], scale: 1.08, hide: ['rapier', 'dagger', 'upperarm_f', 'forearm_f', 'hand_f'], hand: 'hand_n' });
-  const fist = R.J('rapier');
-  P.ground(C, 520, 150);
-  // the turn: dry-brush rings round his planted foot
-  const foot = R.J('foot_n');
-  for (const [r, op] of [[150, 0.45], [210, 0.3]]) { const pts = []; for (let i = 0; i <= 12; i++) { const a = 0.2 + 2.6 * i / 12; pts.push([foot[0] + Math.cos(a) * r, 590 + Math.sin(a) * r * 0.16]); } P.dry(C, pts, 10, C.pal[3], { dry: 1, op, bristles: 4, body: false }); }
-  // the skull, its jaw resting on his raised fist, turned to face him
-  // (held: the back of its jaw sits in the middle of his fist, and his hand is drawn again over it, so the fingers
-  // close on the jawbone; the face and teeth stay clear of the hand)
-  const hb = R.bbox('hand_n'), fc = [(hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2], O2 = { at: [500, 446], scale: 1.08, hide: ['rapier', 'dagger', 'upperarm_f', 'forearm_f', 'hand_f'] };
-  K.lit(C, () => { R.draw(); D.pinAlong(C, 'du_the_endless_measure', [470, 770], [360, 40], fc, -100, 168, { flip: true }); D.only(C, 'duelist', pose, O2, ['hand_n']); });
-  return C.svg();
-};
+// Danse Macabre (restaged 2026-12-22). A churchyard at nightfall. Death has asked him to dance -> the Duelist has taken the skeleton's hand and steps with it, each on one foot, his cape out with the turn, its free arm flung up -> it goes on for as long as the fight does.
+// Anchor: the joined hands. Layers: yard -> skeleton -> him -> his fist round its fingers.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), D = require('../parts_du'), D3 = require('../parts_du3'), D6 = require('../parts_du6'), Y = require('../parts_x2'), BM = require('../parts_bm'), O2 = require('../parts_or2'), X1 = require('../parts_fix1'), { hy } = K;
+module.exports = () => { const C = hy.card('du_the_endless_measure', { land: [580, 220] }), lit = '#e8f0cc'; X1.danceYard(C); BM.shade(C, 420, 592, 120); BM.shade(C, 800, 592, 120);
+  const g = [560, 220]; K.lit(C, () => { X1.skeleton(C, { hip: [786, 344], neck: [764, 188], skull: [748, 128], sn: [728, 206], sf: [806, 200], en: [654, 252], wn: [584, 220], ef: [872, 168], wf: [884, 84], kn: [752, 452], an: [806, 566], kf: [868, 410], af: [918, 510], tn: 180, tf: 118 }, 1, { face: -1, headA: 6, hn: 'hold', hf: 'open' }); }, { dx: -4, dy: 4, rim: lit });
+  const o = { at: [404, 350], scale: 0.88, hide: ['rapier', 'dagger'] }, R = U.fit(C, 'duelist', { torso: -6, head: -6, cape: 14, sash: 34 }, o, { n: g, f: [236, 212], feet: { n: [422, 564], f: [232, 470] }, heel: { f: 62 } }); K.lit(C, () => R.draw(), { dx: 5, dy: 4, rim: lit }); R.top(['hand_n']); return C.svg(); };

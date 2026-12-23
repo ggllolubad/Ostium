@@ -9,4 +9,4 @@ module.exports = () => { const C = hy.card('du_heavy_sentence', { land: [580, 44
   M.arm([876, 402], [806, 456], [752, 352], 'open', true); H.patch(C, [[786, 424], [808, 438], [842, 428]], M.col, 11); H.coinsUp(C, P); H.die(C, [724, 560], 24, -16); H.die(C, [782, 546], 23, 14);
   const o = { at: [286, 450], scale: 1.16, hide: ['rapier', 'dagger'] };
   const R = U.fit(C, 'duelist', { torso: 22, head: 4, cape: 16 }, o, { n: g, f: [g[0] - Math.cos(a * U.D2) * 44, g[1] - Math.sin(a * U.D2) * 44], feet: { n: [350, 800], f: [150, 800] } });
-  H.heading(C, g, a, 220, { k, part: 'hilt' }); K.lit(C, () => R.draw(), { dx: 7, dy: -2, rim: '#ffdc9c' }); H.heading(C, g, a, 220, { k, part: 'hilt' }); H.foreLight(C, R, 'f', 1.16); H.foreLight(C, R, 'n', 1.16); H.lampOver(C, [690, 96]); return C.svg(); };
+  H.heading(C, g, a, 220, { k, part: 'hilt' }); K.lit(C, () => R.draw(), { dx: 7, dy: -2, rim: '#ffdc9c' }); H.heading(C, g, a, 220, { k, part: 'hilt' }); H.foreLight(C, R, 'f'); H.foreLight(C, R, 'n'); H.lampOver(C, [690, 96]); return C.svg(); };

@@ -39,3 +39,23 @@ du_lancet | the drop hangs from the tip over the cloth's edge, or is a flat soak
 du_bled_pale | robe and hood stay BLACK; the pallor in chalk-white hands and dim eyes; shoulder at the collar; bent knees under the cloth, a boot on a lower step; the small foe twice the size or gone
 du_nick_the_vein | forearm in line with the pricked hand, a proper wrist with a cuff
 du_arterial_cut | touch: the white cloth on the wall = a plain striped towel
+## ROUND 3 (after n6, n8, n9). Clean now: Encore, Sweep, Saint Elmo's Fire, Killing Thrust, Blade Wheel, Sidestep, Press, Main-Gauche, Sighting Cut, Two-Step, Charged Point, Arc Cut, Nick, Pallor, Lancet, Turned Edge, Jugular, Red Tide
+### E
+du_give_ground | axe edge sunk INTO the split it made (blade now ends behind the log's top); foe's rear arm one closed sleeve, no scraps between the wrists
+du_slip_and_cut | the pale vertical band across the dagger forearm gone: only a thin rim along the outer edge
+du_in_the_wake | shield cuts read as twigs or runes: single plain slashes, thin and SUNK: a dark groove, one pale edge, along the blade's direction, few small splinters, none crossing
+du_quick_hands | the low arm starts at the far SHOULDER behind the chest, solid, same dark cloth and outline as the other (now hollow, from the waist)
+du_second_intention | clean but for one point (director): his dark upper arm runs across his jaw: clear of the mouth
+### F
+du_closing_whirl | right foe's axe haft filled with solid brown wood above and below the fist
+du_drink_and_dance | sword arm: rounded elbow, upper arm solid into it, ponytail clear; the foe's fist and cleaver out and up, clear wall between hand and hood
+du_close_the_measure | leftover dark fist behind the rimmed one gone; the forearm must not rise out of his hair: elbow and upper arm seen beside the head, or the arm forward of the face; the foe's second arm starts at the shoulder
+du_answering_steel | cleaver tilted 30 to 40 degrees away from the rapier and clearly darker; sleeve folds curved from the inside of the elbow
+du_hundred_touches | slits thinner, pointed ends, chipped plaster edge, a short crack (now nails flying); crumbs uneven, mostly on the ground; both the foe's legs come out under the hem
+du_feather_cut | his dagger: pommel, grip, guard, blade in one line through the fist; one clear cut with a torn sleeve edge, the trail off it
+du_the_crowd_watches | target: no bullseye (reads as a fish's head): a plain quartered shield, upright, split through
+### G
+du_opened_seam | sleeves set into armholes, the seam curving over them; the cleaver fist's wrist enters the cuff; stuffing in larger soft torn tufts of uneven size, not popcorn
+du_red_hands | far arm joined to its shoulder or wholly hidden; the reflection straight below his face, upside down, fainter
+du_foul_blood | still a tuft of grass: two or three thick uneven ropes that break into blobs of different size, some running down the robe
+du_telltale | his face: beard along the jaw, brow, corner of the eye; cape lining or sash red; blood = flat uneven spots soaking in, a few smears; close the sleeve's outline. RESTAGE of the foe (a lantern-bearer hunting a wounded dark figure at night can recall an escaped slave): NO figure hides. The trail of drops leads over the snow to an axe leaning against the tree, its blade wet, and big boot prints that go round BEHIND him: the foe itself stands armed, upright and near at the frame's edge behind his shoulder, about to strike: he is the hunted one
