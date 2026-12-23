@@ -280,9 +280,9 @@ function duelist() {
   // far leg back
   f.bone('thigh_f');
   f.part(limb(HF, KF, 56, 34, { q: [[0.3, 0.2, 0.2]], p: [[0.25, 0.12, 0.2]], folds: [[0.85, 'q', 0.35]] }), { fill: breech, tex: 'weave12', texOp: 0.3 });
+  T2.thighCloth(f, HF, KF, 54, 34, mix(breech, '#000', 0.15), { seam: false });   // on the thigh's own bone (card workspace, 2026-12-22: on the shin's it flies off when the knee bends)
   f.bone('shin_f');
   f.part(limb(KF, AF, 38, 24, { q: [[0.25, 0.3, 0.16]], folds: [[0.75, 'p', 0.25], [0.55, 'q', 0.2]] }), { fill: boot, tex: 'mottle12' });
-  T2.thighCloth(f, HF, KF, 54, 34, mix(breech, '#000', 0.15), { seam: false });
   split(f, () => { B.boot(f, AF, 1, 50, boot, { tex: 'mottle12', knee: add(KF, [-2, 8]), kneeW: 40, cuff: true, strap: true }); T2.bootLeg(f, add(KF, [-4, 34]), AF, 36, 26, boot, { scuffs: 5 }); T2.footWear(f, AF, 50, boot); }, [['shin_f', side(AF, mul(ankle(KF, AF), -1), 17)], ['foot_f', side(AF, ankle(KF, AF), 17)]]);
 
   // torso: lean, broad chested, doublet
