@@ -41,7 +41,10 @@ function pitAdder() {
       if (o.after) o.after(q, L);
     });
     // contact: each turn darkens where it lies on the next
-    const cp = [q(0, 1), q(0, -1), q(1, 1), q(1, -1)]; edges(f, dense(O, 1), p => (o.caps && cp.some(c => E.len(sub(c, p)) < 1.5)) || (o.open ? o.open(p) : false), 1.9, 4.2); return { q, L, O }; };
+    const cp = [q(0, 1), q(0, -1), q(1, 1), q(1, -1)]; edges(f, dense(O, 1), p => (o.caps && cp.some(c => E.len(sub(c, p)) < 1.5)) || (o.open ? o.open(p) : false), 1.9, 4.2);
+    if (o.caps) for (const u of [0, 1]) for (let j = 0; j < 9; j++) { const v = -0.92 + j * 0.23, isH = hv ? v < hv(u) : false, s1 = u ? -1 : 1, b = q(u, v), c2 = q(u, v + 0.2), t = norm(sub(q(u, 0), q(u ? 0.96 : 0.04, 0))), k = 5 + f.r() * 4;   // a row of scales laid over the join of the two halves
+      const m = add(lerp(b, c2, 0.5), mul(t, k)), sc = [add(b, mul(t, -5)), add(b, mul(t, k * 0.4)), m, add(c2, mul(t, k * 0.4)), add(c2, mul(t, -5))]; if (v + 0.2 > 1.0) continue; f.line([sc[0], sc[4]].map(p => add(p, mul(t, 5))), 2.2, isH ? '#1d1412' : '#5b7f98', { op: 0.55 }); f.line(sc.slice(1, 4), 1.15, isH ? '#0c0706' : '#1f3245', { op: 0.85 }); }
+    return { q, L, O }; };
 
   // ================= the pile. Each turn: back half behind, front half before
   f.bone('coil');
