@@ -2,12 +2,12 @@
 // Leeches (repair 2026-12-22). A barber-surgeon's shop at dusk, white leech jars on the shelf. He holds a glass jar round its outside in both hands, tipped at the foe -> one last leech slides out over the lip and hangs
 // there -> the rest are already on the foe, thin and flat to its robe, each by its two suckers: forearm, breast, shoulder; blood runs from under one.
 // Anchors: the jar's mouth and lower lip are computed from its axis; the leeches on the foe lie on its drawn arm and breast. Layers: shop -> foe -> leeches -> him -> jar -> hands -> leech over the lip.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M4 = require('../parts_al4'), E3 = require('../parts_el3'), A2 = require('../parts_al2'), A5 = require('../parts_al5'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M4 = require('../parts_al4'), A2 = require('../parts_al2'), A5 = require('../parts_al5'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_leech_jar', { land: [800, 300] }), lit = '#e8d49a', L = [560, 200];
   M4.lay(C, () => A5.barberShop(C), { wash: ['#0b0a06', 0.3], pool: [620, 300, 460, '#e8d08a', 0.2], dim: 0.55, soften: 1.1 });
   A2.shadow(C, 890, 594, 170, 15, 0.7); PV.halo(C, [860, 300], 300, 0.35, '#e8d08a');
-  const F = [886, 596], k = 1.04, P = (x, y) => [F[0] + x * k, F[1] + y * k], M = E3.stand(C, F, k, { bend: [4, 2, 6, 18, 26], dy: [0, 0, 2, 4, 8], face: -1, head: -10, L, lit, eyes: 'wide', seed: 6, glow: 0.3, shadow: false, far: { el: [150, -170], wr: [160, -70], hand: 'open', sh: [82, -244] } });
+  const F = [886, 596], k = 1.04, P = (x, y) => [F[0] + x * k, F[1] + y * k], M = A5.stand2(C, F, k, { bend: [4, 2, 6, 18, 26], dy: [0, 0, 2, 4, 8], face: -1, head: -10, L, lit, eyes: 'wide', seed: 6, glow: 0.3, shadow: false }, [[80, -232], [146, -160], [158, -84]], {});
   const sh = P(-34, -246), el = P(-138, -214), wr = P(-158, -346); A5.foeArm(C, M, sh, el, wr, k, { flip: true });
   const rim = '#d8d090'; A5.leech(C, [P(-170, -300), P(-150, -272), P(-150, -240), P(-128, -214)], 16, { rim }); A5.leech(C, [P(-70, -262), P(-40, -240), P(-10, -246), P(16, -222)], 17, { rim }); A5.leech(C, [P(64, -276), P(58, -244), P(76, -216), P(70, -186)], 16, { rim }); A5.leech(C, [P(-24, -170), P(4, -186), P(32, -174), P(50, -150)], 16, { rim });
   A.runTo(C, [P(-22, -164), P(-21, -120), P(-24, -78)], 1.8, 3.4, { col: '#8a1210', rim: '#2a0404', lite: '#f08070', lw: 1.4, seed: 3 }); A.runTo(C, [P(-13, -166), P(-12, -140), P(-13, -112)], 1.6, 2.8, { col: '#8a1210', rim: '#2a0404', lite: '#f08070', lw: 1.4, seed: 5 });

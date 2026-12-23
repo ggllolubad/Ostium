@@ -214,3 +214,11 @@ party/cards/rd/parts_pv.js (`A`) unless another file is named. The previous long
   Holy water on a row = `Z.dropRain` (separate drops from above, faces kept clear), never a jet. A thrown bucketful = `Z.curlSheet` (bends down, slow uneven edges, fades into ropes and drops): a serrated edge = teeth, round rents = eyes.
   A sheet someone else must read = `Z.turnedSheet`, turned toward them. Eyes behind shutters are drawn BEFORE the boards (guestRoom eyes, gw). burnSpot smoke short (22 k) or it veils the hoods. Skip run 1 of the rig when he sits, and draw the seat.
 - Shutters and grilles: never three dark uprights crossed by level bars (Iron Guard): five or more narrow gaps, one diagonal brace, latch at the side.
+
+## 16. His arms and bow at the source, 2026-12-22: parts_pv4.js (G). Use these instead of figDraw + bow3 + single fists
+- `G.bowman(C, pose, { at, scale, mirror, rot, lit }, { deg (0 level, + down, mirrored too), hold: 'cheek' | 'hip' | [x, y] butt, state, cant, span, gn, gf }).put()`: figure, both arms, bow, one glow behind all of it. R.X = the bow (muzzle, u, P). About 1 s, no solver cache.
+- `G.man(C, pose, o, { n, f, mid(H), top(H) })`: his arms on anything (card points: to, hand, grip, turn, elbow: -1, front; or stock: X.hold(a) with hand 'trigger' | 'cradle'). mid/top set the layers. o.only 'arms' + from: = two arms in from the frame. Feet: pose from U.fit. Deep crouch: skip [1] (the rigid back skirt stands like a pedestal).
+- Over a table: man().put() behind it, then table and things, then the same arms again with only: 'arms', glow: 0 inside a clip.
+- `G.bow` (draw 0..1, stout by itself below scale 0.55, `frame: G.lean(slope, turn, face)` for a bow sloping to the ground), `G.windlass(C, X, { turn, k, arm, grip })` -> far(), cords(), body(), near(), gN, gF, dN, dF.
+- Near crank handle at mouth height = he plays a pipe. A yard from above with level even courses = a wall (rows must grow toward us). `G.bite` for an entry wound (pierce = a spider on a black back). `G.fire` = one blaze, joined.
+- PLACES used: belfry (windlass), yardDown + lanternDown (windlass_turn), burntHouse (cranked_tight). The Vessel's whole arms: parts_vs2 monk.

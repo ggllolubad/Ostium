@@ -99,3 +99,13 @@ al_base_to_gold	f grip 8 deg off what the wrist can turn
 al_base_to_gold	n grip 31 deg off what the wrist can turn
 al_base_to_gold	f grip 8 deg off what the wrist can turn
 al_base_to_gold	n grip 31 deg off what the wrist can turn
+al_flash_pan	head 176,25,254,158 not wholly in the window
+al_flash_pan	head 176,25,254,158 not wholly in the window
+al_chaser	tilt 0 outside attack 2..8, clamped
+al_fen_water	n grip 12 deg off what the wrist can turn
+al_flash_pan	f grip 19 deg off what the wrist can turn
+al_infect_the_wound	n grip 19 deg off what the wrist can turn
+al_fen_water	n falls 13 px short
+al_fen_water	n grip 23 deg off what the wrist can turn
+al_flash_pan	f grip 19 deg off what the wrist can turn
+al_boiling_flood	n falls 26 px short
