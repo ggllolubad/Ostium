@@ -3,8 +3,8 @@ CM = /home/claude/cardart_cm. In every shell first: `export NODE_PATH=$(npm root
 1. Read, once each: CM/AGENT_TASK.md (SKIP its plan step: the pictures are already decided), CM/cheat/FAULTS.md (the ruling and sections 11 to 13 are binding), CM/cheat/bm.md whole
    (rig, bill, helpers, the reviewer's lessons from batches A and B), CM/sheets/bm_pictures.md (header and your batch only). Skim CM/cheat/API_shared.md. No other reading of whole files: grep a
    function, read its lines.
-2. Look at passed cards: CM/out/bm/_full/bm_bill_and_hook.png, bm_haft_block.png, bm_long_reach.png, bm_chop.png; bm_hooked.png, bm_reel_in.png; read the sources of two (party/cards/rd/cards_bm/bm_reel_in__hy.js, bm_haft_block__hy.js).
-3. Draw. Card files: party/cards/rd/cards_bm/<id>__hy.js. New helpers go in a NEW parts file, party/cards/rd/parts_bm3.js (parts_bm.js, parts_bm2.js and all shared files are read-only for you; use their helpers first). Render: `CM/rb.sh bm <id>`.
+2. Look at passed cards: CM/out/bm/_full/bm_bill_and_hook.png, bm_haft_block.png, bm_long_reach.png, bm_chop.png; bm_hold_the_rank.png, bm_take_the_front.png, bm_two_as_one.png; read the sources of two (party/cards/rd/cards_bm/bm_take_the_front__hy.js, bm_hold_the_rank__hy.js).
+3. Draw. Card files: party/cards/rd/cards_bm/<id>__hy.js. New helpers go in a NEW parts file, party/cards/rd/parts_bm4.js (parts_bm.js, parts_bm2.js, parts_bm3.js and all shared files are read-only for you; use their helpers first). Render: `CM/rb.sh bm <id>`.
    Card text and name: /home/claude/ostium/data/cards.json (a dict by id). The picture shows the name first, the effect second.
 4. Each card: draw, render, LOOK at CM/out/bm/_full/<id>.png at full size, name its three worst faults, fix them, look again; at least two looks. Then shrink it to 117 px wide and say in one second what it shows.
    Check each time: both fists closed on one unbroken haft in front of the chest, at the ribs or above; the whole bill readable; the hook really in what it pulls; foes with weapon, arms and a clear shape,
@@ -17,3 +17,7 @@ Keep usage low: crops instead of full views where a crop answers it; no narratio
    shoulder or upper arm, or a shield rim: never a strap, belt, cord, neck or hood of a foe; its feet scrape the ground, never lifted or hanging. The foe comes toward him, facing him. The spike never lies on the breast in a pull.
    Never the hero behind a bent or turned-away foe, no butt or shaft pointing at a rear or lap. No tall empty frames (gallows). Contact points visible at 117 px. Foes in different poses with clear gaps, no two hands on each other.
    Smoke in one soft curl, dust low and thin, ice as a hand-wide crust on black cloth, sweep trails thin, tapered, behind the foes. Not every card a side-on lunge with a raised rear elbow: change camera, height, stance.
+9. From E and F: no loose torn scrap on the hook (reads as a severed hand): join cloth to the robe with stretched folds. Period is about 1500: no T-shirts, bulbs, bunting, circus stripes. Drops never yellow. A bent long haft flexes slightly,
+   never sags. No foe or ally directly behind a bent or kneeling figure, no open hand at another's hip or groin. Two wounds are never level and mirrored on a breast. Blood in thin ropes and drops, never spiky crowns or chunks.
+   Fists never over his chin or mouth. Hands that hold each other: one closed fist round a wrist or forearm, both arms drawn sharp. Allies in poses that make sense for a wounded, armed fighter.
+   Rigs have no front view: "front" in the table = the nearest side or three-quarter staging, or a hand-built back view (B2.manBack).
