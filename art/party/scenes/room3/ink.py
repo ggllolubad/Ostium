@@ -18,6 +18,10 @@ LOOK = dict(
     ink="#0b0a0c", shadow="#101a24", air="#22343c", airz=[9, 30], airk=.5, sun="#dfeeea", sunk=1.5, lampk=1.25, fill="#6b7c88", fillk=.2, amb="#33424e", ambk=.42,
     steps=5, soft=.24, smooth=.22, gamma=.62, shaft="#cfe4e2", shaftk=2.6, hatch=[2.3, .32], hatchat=[.42, .2], line=[.55, 1.15], edge=.5,
     water="#060b10", mirror=.75, vig=.35, quiet=[235, 430, .0], sat=1.0, sheen=.5, forek=.6,
+    mirrorsky="#9fb4b6", sky_id=-1, skyair=0,   # rooms1: what the water shows of open sky; the sky's own id (it takes no air)
+    ground=[],   # rooms1: ids that lie into one another (flags, silt, a skin of water): no outline is drawn between them
+    emline=1.0, bloom=None, streaks=None,   # rooms3: how black the pen is on what glows; light in the air, rain and sparks: see fx.py
+    skyink=1.0,   # rooms2: how strong the pen is on clouds and far things that carry s.sky (0..1)
     glow=1.0, volk=1.0, volcel=.5)   # glow: light from inside things; volk, volcel: how thick lit steam lies, how much it is cut into tones
 
 
@@ -93,12 +97,15 @@ def hatch(G, t, L, S, x0, y0):
 def lines(G, L, S, x0, y0):
     """ink (0..1) and pale worn edges (0..1)"""
     Z = np.where(G[..., 4] > 0, G[..., 0], 60).astype(np.float32); iz = 1 / Z; n = G[..., 1:4]; id_ = G[..., 4]
+    if L["ground"]: id_ = np.where(np.isin(id_, L["ground"]), L["ground"][0], id_)
     h = max(1, int(round(.3 * S))); J = np.zeros(Z.shape, np.float32); cvx = np.zeros(Z.shape, np.float32); cnc = np.zeros(Z.shape, np.float32)
     for dx, dy in ((h, 0), (0, h)):
         a, b = sh(iz, dx, dy), sh(iz, -dx, -dy); J = np.maximum(J, np.abs(a + b - 2 * iz) * Z)
         na, nb = sh(n, dx, dy), sh(n, -dx, -dy); d = (nb - na); ang = 1 - (na * nb).sum(-1)      # nb is the surface on the right (or below)
         s = d[..., 0] if dx else -d[..., 1]                                                      # normals opening outward: an outer edge
         cvx = np.maximum(cvx, np.where(s > 0, ang, 0)); cnc = np.maximum(cnc, np.where(s <= 0, ang, 0))
+    if L["ground"]:   # floor lying in floor: its small steps are drawn by their joints, not by outlines
+        fl = cv2.erode(((id_ == L["ground"][0]) & (n[..., 1] > .3)).astype(np.uint8), np.ones((3, 3))) > 0; J = np.where(fl, J * .12, J)
     idj = np.zeros(Z.shape, bool)
     for dx, dy in ((1, 0), (0, 1)): idj |= sh(id_, dx, dy) != id_
     zf = np.clip(7.5 / cv2.erode(Z, np.ones((3, 3))), .62, 1.7)
@@ -116,13 +123,19 @@ def lines(G, L, S, x0, y0):
 
 
 def draw(G, L, S, x0, y0):
-    G = np.asarray(G, np.float32); col, t = tone(G, L, S, x0, y0); H = hatch(G, t, L, S, x0, y0) * (G[..., 18] <= 0); ink, pale = lines(G, L, S, x0, y0); I = rgb(L["ink"])
+    G = np.asarray(G, np.float32)
+    if G.shape[-1] < NCH: G = np.pad(G, ((0, 0), (0, 0), (0, NCH - G.shape[-1])))
+    col, t = tone(G, L, S, x0, y0); H = hatch(G, t, L, S, x0, y0) * (G[..., 18] <= 0); ink, pale = lines(G, L, S, x0, y0); I = rgb(L["ink"])
+    if L["skyink"] < 1: k = np.clip(G[..., 23], 0, 1) * (1 - L["skyink"]); H = H * (1 - k); pale = pale * (1 - k)
     grit = noise(t.shape, x0, y0, max(1, .34 * S), 31) * .5 + noise(t.shape, x0, y0, max(1, .9 * S), 32) * .5
     col = col * (1 + .10 * grit[..., None])
     col = col + pale[..., None] * L["edge"] * (.05 + col * .9) * (.35 + t[..., None])
     col = col * (1 - H[..., None]) + I * H[..., None]
-    z0, z1 = L["airz"]; k = np.clip((G[..., 0] - z0) / (z1 - z0), 0, 1) ** .8 * L["airk"] * (1 - G[..., 23])
+    z0, z1 = L["airz"]; k = np.clip((G[..., 0] - z0) / (z1 - z0), 0, 1) ** .8 * L["airk"]; k = np.where(G[..., 4] == L["sky_id"], L["skyair"], k) * (1 - np.clip(G[..., 23], 0, 1))
+    if (fire := G[..., 23] > 1.5).any(): ink = ink * (1 - .92 * cv2.dilate(fire.astype(np.float32), np.ones((3, 3))))   # no pen on flames
+    if L["skyink"] < 1: ink = ink * (1 - (1 - L["skyink"]) * np.clip(G[..., 23], 0, 1))
     ink = ink * (1 - k * .75)
+    if L["emline"] < 1: ink = np.where(G[..., 18] > 0, ink * L["emline"], ink)
     col = col * (1 - ink[..., None]) + I * ink[..., None]
     col = col * (1 - k[..., None]) + rgb(L["air"]) * k[..., None]
     return col
@@ -138,7 +151,18 @@ def main():
         A = cv2.GaussianBlur(np.array(A[..., 0]), (0, 0), 1.6)
     if Vl is not None:
         VQ = Vl.shape[1] / (W / S); Vl = cv2.GaussianBlur(np.array(Vl), (0, 0), 1.7)
-    wid = L.get("water_id", 2)
+    wid = L.get("water_id", 2); BL = SG = None
+    if L["bloom"] or L["streaks"]:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import fx
+        if L["streaks"]: SG = fx.segs(L)
+        bf = os.path.splitext(pre)[0] + ".bloom.npy"
+        if L["bloom"] and grp == 0:
+            BL = fx.bloom(G, S, L)
+            for o in "12":
+                g2 = read(pre[:-1] + o + ".g")
+                if g2 is not None and g2.shape == G.shape: BL = (BL[0] + fx.bloom(g2, S, L)[0], BL[1])
+            np.save(bf, BL[0])
+        elif L["bloom"] and os.path.exists(bf): BL = (np.load(bf), max(1, int(round(S / .5))))
     for ty in range(0, H, T):
         for tx in range(0, W, T):
             y0, y1, x0, x1 = max(0, ty - M), min(H, ty + T + M), max(0, tx - M), min(W, tx + T + M); g = np.array(G[y0:y1, x0:x1])
@@ -147,7 +171,7 @@ def main():
             Yu = (np.arange(y0, y1, dtype=np.float32)[:, None] + oy) / S; Xu = (np.arange(x0, x1, dtype=np.float32)[None] + ox) / S
             if R is not None and (g[..., 4] == wid).any():
                 w = g[..., 4] == wid; r = draw(np.array(R[y0:y1, x0:x1]), dict(L, line=[L["line"][0] * .8, L["line"][1] * .7], hatch=[L["hatch"][0], L["hatch"][1] * .6]), S, px, py)
-                r = np.where(R[y0:y1, x0:x1, 4:5] > 0, r, rgb(L["shaft"])); gr = np.clip(-g[..., 1:2] * 0 + 1 - np.abs(g[..., 2:3]) * 0, 0, 1)
+                r = np.where(R[y0:y1, x0:x1, 4:5] > 0, r, rgb(L["mirrorsky"])); gr = np.clip(-g[..., 1:2] * 0 + 1 - np.abs(g[..., 2:3]) * 0, 0, 1)
                 Zw = g[..., 0]; gz = 1.4 / np.hypot(Zw, 1.4); fres = .10 + .90 * (1 - gz) ** 2.2
                 # the mirrored light breaks into flat strokes: contrast up, darks fall to black
                 r = np.clip((r - .035) * 1.25, 0, 1); wc = rgb(L["water"]) + r * (fres * L["mirror"])[..., None]
@@ -161,6 +185,8 @@ def main():
                 mx, my = np.meshgrid((np.arange(x0, x1, dtype=np.float32) + .5) / S * .5 - .5, (np.arange(y0, y1, dtype=np.float32) + .5) / S * .5 - .5); a = cv2.remap(A, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
                 a = np.clip(a * L["shaftk"], 0, 1); q = a * 6 + noise(a.shape, px, py, 5 * S, 41) * .25; a2 = (np.floor(q) + ss(.3, .7, q - np.floor(q))) / 6; a = .55 * a2 + .45 * a
                 c = c + (rgb(L["shaft"]) - c * .4) * a[..., None]
+            if BL is not None: c = fx.add_bloom(c, BL, x0, y0, S)
+            if SG and grp < 2: c = fx.streaks(c, np.where(g[..., 4] > 0, g[..., 0], 99), SG, px, py, S)
             if grp == 0:
                 v = 1 - L["vig"] * (np.abs(Xu / 1480 - .5) * 2) ** 2.6; c = c * v[..., None]; qa, qb, qk = L["quiet"]; c = c * (1 - qk * ss(qa - 30, qa + 30, Yu) * ss(qb + 60, qb, Yu))[..., None]
             if grp == 2: c = c * L['forek']

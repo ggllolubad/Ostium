@@ -26,6 +26,7 @@ function room({ room, look = {}, over = {}, world = 'I', boss = null }) {
   ['far', 'mid', 'fore'].forEach((l, g) => {
     const pre = path.join(OUT, `${room}.g${g}`), png = pre + '.png';
     run('python3', [path.join(DIR, 'ink.py'), pre, png, String(S), String(g), lk]);
+    if (process.env.RK3_PNG && !over[l]) { fs.renameSync(png, path.join(OUT, `${room}_${l}.png`)); for (const e of ['.g', '.r', '.s', '.v']) fs.rmSync(pre + e, { force: true }); return; }   // rooms_render.py: nothing drawn over it, so no browser is needed
     const b = fs.readFileSync(png).toString('base64');
     fs.writeFileSync(path.join(OUT, `${room}_${l}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W * 2}" height="${H * 2}" viewBox="0 0 ${W} ${H}"><defs></defs>${g ? '' : `<rect width="${W}" height="${H}" fill="#0a0e12"/>`}<image width="${W}" height="${H}" xlink:href="data:image/png;base64,${b}"/>${over[l] || ''}</svg>`);
     for (const e of ['.g', '.r', '.s', '.v', '.png']) fs.rmSync(pre + e, { force: true });

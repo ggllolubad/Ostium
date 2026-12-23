@@ -87,3 +87,24 @@ Example rooms: `brine_grotto.cpp` (natural rock and water), `throne.cpp` and `be
 - Courses at one height with upright joints read as masonry. For natural rock use `strata` with a tilt, few joints, `facets`, and big masses under it.
 - Discs with a dark middle (barnacles, coins, rings, hoops seen end on) read as eyes. Turn them, crowd them, or leave the middle out.
 - Everything that hangs needs the peg, everything that leans needs the wall: check with the numbers, not by eye.
+
+## Cold rooms (room3/cold.h, 2026-12-23)
+`#include "cold.h"` after things.h. For ice, snow, frost, fire under a crust and smoke. Worked examples: `rime_*.cpp`.
+- **Ice** has two parts. Shape: `a - iceWall(onto(wall, p, a), up, T, worn, seed, amp)` (cups cut by melt water, hard layers, cracks); `spireIce` a tower, `iceLump` a broken block.
+  Look: `iceSurf(s, q, up, T, sc, clear, frost, seed)` looks *into* the ice: blue with depth, white where bruised, silver sheets behind each other, bubbles, dirt lines, cracks.
+  The room must say how much light stands in the ice: in `setup()` set `ICE_LIGHT` (colour at a point) and `ICE_DEPTH` (metres inside). That is what makes a fire glow through a wall.
+  On flat ice give `up` a sideways direction, or the years draw rings like a map. Keep `ICE_LIGHT` under .65: ice is a dark thing with light in it, not a lamp.
+- **Snow**: height `drift(x, z, y, wind, amp, seed)` (lips lean over their hollows, so pass y) + `banked(...)` against things that stand in it; `snowSurf(s, ash)`.
+- **Frost**: `rimed(s, k, wind)` after any other surface: white on what faces up and into the wind. `icicles(p, a, b, spacing, longest, seed)`: put the line inside what they hang from.
+- **Black glass and fire**: `crustPlates` gives relief and the distance to the seam; `glassSurf`, then `ember(s, seam, half width, heat)`. Fire belongs in a few long cracks: in every crack it reads as leopard skin.
+- **Smoke and cloud** are solid: `column(p, puffs, n, k)` minus `heaped(onto(...), R, seed)`, with the lamp at its root so its underside is lit. Set `s.sky` .5..1 and `skyink` .4 in the look. `steamAt` for thin steam, in `volume()`.
+- **Wood**: `oldWood(s, along, across, seed, dark, pale)`; `charWood(s, {along, across, seed}, heat)`.
+- Traps: a helper box that answers for something far (`if (inside) ... else put(h, distance to the box + .1)`) must use exactly the edges of its `if`, or an invisible wall is drawn. Snow under the sun goes white at once: `sunk` .6.
+
+## Round rooms, clocks and brass (room3/clockwork.h, 2026-12-23)
+Worked examples: `spire_*.cpp`. `Round{cx, cz, R}`: `rWall(r, p)` distance to the wall, `rAng(r, p) * R` metres along it (feed `ashlar`), `onWall(r, p, angle, y)` the space of a
+thing fixed to it. `helix(...)` a stair on the wall; `domeStone` + `domeIn` a dome of cut stone with ribs; `wheel` a toothed wheel; `dialInk` a clock face at one minute to twelve;
+`caseClock`, `turned` (brass column), `hoop`, `globe`; `brassSurf`, `strike` + `struck` (the green burn of the lightning).
+- Rooms with windows or an open roof: answer `{distance outside, WALL}` at the very top of `map` once a point is a metre outside the shell. Light rays run far out, and each
+  step there costs as much as one inside: this halved the time.
+- The sun through a window comes in low (`SUN_DIR` y .4): give it `sunk` 3 or its pattern on the floor is lost beside the lamps.

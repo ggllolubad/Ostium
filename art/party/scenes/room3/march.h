@@ -111,9 +111,9 @@ static Bed strata(v3 p, const Strata &S, float worn) {
   if (j & 1) { if (h1(i, j, sd) < shut) { la = 9; j--; } } else if (h1(i, j + 1, sd) < shut) ra = 9;
   if (k & 1) { if (h1(i, k, sd + 1) < shut) { lb = 9; k--; } } else if (h1(i, k + 1, sd + 1) < shut) rb = 9;
   if (hb2 > .62f) { la = ra = lb = rb = 9; j = k = 0; }                                                 // whole beds without a joint
-  float ej = fminf(fminf(la, ra), fminf(lb, rb)), ev = fminf(fb, 1 - fb) * S.T, w = mixf(.04f, .15f, worn), hc = h1(i * 7 + j, k, sd + 3), e = fminf(ev, ej * 1.5f);
+  float ej = fminf(fminf(la, ra), fminf(lb, rb)), ev = fminf(fb, 1 - fb) * S.T, w = mixf(.065f, .16f, worn), hc = h1(i * 7 + j, k, sd + 3), e = fminf(ev, ej * 1.5f);
   float o = (hb * .62f + hc * .38f) * S.amp + (fb - .45f) * .34f * S.amp * (1 - .6f * worn); if (hc < .16f) o -= .55f * S.amp;   // each bed leans out over the one below; some blocks are gone
-  if (PX < .065f) { float fc = facets(p, .55f, .16f * (1 - .75f * worn)) + facets(p + V(3, 1, 2), .23f, .05f * (1 - .8f * worn)); o += fc; }
+  if (PX < .065f) { float fc = facets(p, .62f, .13f * (1 - .75f * worn)) + facets(p + V(3, 1, 2), .25f, .03f * (1 - .8f * worn)); o += fc; }
   float D = mixf(.3f * S.amp, o, ss(0, w * 1.7f, e)) - (.045f + .05f * worn) * (1 - ss(0, w * .5f, ev)) - .045f * (1 - worn * .5f) * (1 - ss(0, w * .5f, ej));
   if (S.M > 0) { float m = (pa + .8f * pb + .45f * ns(p * .6f + V(2, 2, S.seed)) + .12f * w2) / S.M + S.seed * .37f; int mi = (int)floorf(m); float f = m - mi, em = fminf(f, 1 - f) * S.M;
     D += (h1(mi, sd, 21) - .5f) * .45f * ss(0, .5f, em) - .34f * sq(1 - ss(0, .24f, em)); e = fminf(e, em); }
