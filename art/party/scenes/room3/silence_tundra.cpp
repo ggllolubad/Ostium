@@ -49,7 +49,7 @@ static H map(v3 p) { H h = {999, 0}; int pt;
   return h; }
 static const Lamp LAMPS[] = {
   {{34.f, 24.f, 66.f}, {.98f, 1.f, 1.f}, 1.7f, 180, 0},        // the corona
-  {{-2.f, 5.f, -3.f}, {.66f, .72f, .84f}, .62f, 60, 0},
+  {{-2.f, 5.f, -3.f}, {.70f, .75f, .84f}, 1.25f, 60, 0},
 };
 #define NLAMP 2
 static v3 sky(float x, float y) { float n = ns(V(x * .0026f, y * .012f, 6)) + .5f * ns(V(x * .007f, y * .03f, 7)) + .25f * ns(V(x * .02f, y * .07f, 8)); float q = (n * .5f + .5f) * 5; n = (floorf(q) + ss(.35f, .65f, q - floorf(q))) / 5; v3 c = mix3(V(.42f, .44f, .475f), V(.62f, .64f, .67f), n); c = mix3(c, V(.79f, .81f, .83f), .8f * ss(85, 0, y)); return coldStar(c, x, y, 350, 214, 55, .85f); }

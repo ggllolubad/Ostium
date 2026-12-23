@@ -50,7 +50,7 @@ static H map(v3 p) { H h = {999, 0}; int pt;
   return h; }
 static const Lamp LAMPS[] = {
   {{24.f, 21.f, 62.f}, {.98f, 1.f, 1.f}, 1.7f, 160, 0},        // the corona's white light, low over the camp
-  {{-2.f, 5.f, -3.f}, {.66f, .72f, .84f}, .62f, 60, 0},
+  {{-2.f, 5.f, -3.f}, {.70f, .75f, .84f}, 1.25f, 60, 0},
 };
 #define NLAMP 2
 static v3 sky(float x, float y) { float n = ns(V(x * .0032f, y * .013f, 1)) + .5f * ns(V(x * .008f, y * .03f, 2)) + .25f * ns(V(x * .02f, y * .07f, 3)); float q = (n * .5f + .5f) * 5; n = (floorf(q) + ss(.35f, .65f, q - floorf(q))) / 5; v3 c = mix3(V(.40f, .42f, .455f), V(.60f, .62f, .65f), n); c = mix3(c, V(.76f, .78f, .80f), .8f * ss(70, 0, y)); return coldStar(c, x, y, 268, 208, 57, .85f); }

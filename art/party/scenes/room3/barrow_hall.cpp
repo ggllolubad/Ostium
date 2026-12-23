@@ -78,7 +78,7 @@ static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p;
     case PLANK: oldWood(s, p.y, fabsf(p.x) > XW - .4f ? p.z : p.x, floorf(p.x / .27f), hex(0x302c25), hex(0x625a49)); mould(s, .55f); rimed(s, .22f * ss(2.f, .2f, p.y), WD); break;
     case LOG: oldWood(s, p.z, p.x + p.y, floorf(p.x / .36f), hex(0x2e2820), hex(0x5e513e)); mould(s, .4f); break;
     case POSTM: { bool lvl = id0 < 1000 && (fabsf(p.y - WPL + .12f) < .2f || fabsf(p.y - 1.62f) < .08f || (p.x < -5.9f && p.y > 2.38f)); oldWood(s, lvl ? p.x : p.y, lvl ? p.y : p.x + p.z, 5, hex(0x352e25), hex(0x6c5f4b)); mould(s, .4f); rimed(s, .35f, WD); break; }
-    case EARTH: s.al = mix3(hex(0x2a241c), hex(0x4e4434), .5f + .6f * fbm(p * 3.f, 3)); if (id0 >= 2000) { mould(s, .7f); rimed(s, .4f, WD); } else if (p.y < 1.f) rimed(s, 1.1f * ss(.35f, .85f, s.n.y), WD); break;
+    case EARTH: s.al = mix3(hex(0x2a241c), hex(0x4e4434), .5f + .6f * fbm(p * 3.f, 3)); if (id0 >= 2000) { mould(s, .7f); rimed(s, .4f, WD); } else if (p.y < 1.f) { rimed(s, 1.1f * ss(.35f, .85f, s.n.y), WD); s.al = s.al * (.44f + .12f * ns(p * 5.f)); } break;
     case SKY_ID: s.al = mix3(hex(0x8a98a4), hex(0xc4ced6), .5f + .5f * ns(s.v * 3.f)); s.sky = 1; break;
     case FLOOR: { float n = fbm(p * 2.f, 4); s.al = mix3(hex(0x35312a), hex(0x5c5546), .5f + .7f * n); float a = fr(p.x * 3.3f + 2.f * ns(V(p.x * .8f, 1, p.z * .8f)) + p.z * 2.1f); s.ln = .4f * ss(.05f, .015f, fminf(a, 1 - a)) * ss(-.05f, .3f, ns(V(p.x * 1.4f, 5, p.z * 1.4f))) * (s.px < .02f); mould(s, .5f); s.wet = fmaxf(s.wet, .3f); break; }
     case TABLE: oldWood(s, p.x, p.y + p.z, floorf(p.y / .275f), hex(0x342d24), hex(0x6a5d49)); mould(s, .45f); rimed(s, .3f, WD); break;
