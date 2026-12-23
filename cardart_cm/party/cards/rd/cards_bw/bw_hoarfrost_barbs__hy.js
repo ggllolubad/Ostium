@@ -12,10 +12,12 @@ module.exports = () => {
   M.sword([986, 476], [1078, 420], [1080, 282], -84, 210, 11);
   const y0 = 0.36, a0 = an(y0), b0 = P(0.5, y0), long = () => Z.iceBarb(C, b0, a0, 74, 17, { seed: 21, ice: 236 }), S = long(), u = Z.dir(a0), at = l => [b0[0] + u[0] * l, b0[1] + u[1] * l], pm = at(196), wr = [pm[0] + 26, pm[1] + 44];
   M.arm([908, 500], [790, 540], wr, 'open');
-  C.raw(`<path d="${smooth([[pm[0] - 13, pm[1] - 15], [pm[0] + 3, pm[1] - 19], [pm[0] + 15, pm[1] - 4], [pm[0] + 12, pm[1] + 14], [pm[0] - 3, pm[1] + 19], [pm[0] - 15, pm[1] + 5]], true, 0.7)}" fill="#7c100c" stroke="#e0483c" stroke-width="2.6"/>`);
-  Z.clip(C, Z.PL([[pm[0], pm[1] - 60], [1120, pm[1] - 60], [1120, pm[1] + 90], [pm[0] - 2, pm[1] + 90]]), long); { const n = Z.dir(a0 + 90), q = (l, w) => [at(l)[0] + n[0] * w, at(l)[1] + n[1] * w]; C.raw(`<path d="${Z.PL([q(200, -8), q(236, -7), q(228, -2), q(262, -2), q(240, 2), q(252, 5), q(200, 9)])}" fill="#b41c14" opacity="0.95"/>`); PV.bead(C, [at(246)[0], at(246)[1] + 18], 5, [0, 1]); }
-  // the blood starts at the wound and goes down over the wrist and along the sleeve
-  { const e = [790, 540], w = [e[0] - wr[0], e[1] - wr[1]], l = Math.hypot(...w), v = [w[0] / l, w[1] / l], m = [-v[1], v[0]], T = (x, y) => [wr[0] + v[0] * x + m[0] * y, wr[1] + v[1] * x + m[1] * y], A = require('../parts_al'); for (const [q, z] of [[[[pm[0] - 4, pm[1] + 12], T(-14, 9), T(20, 15), T(64, 11), T(104, 18)], 3.8], [[[pm[0] + 7, pm[1] + 11], T(-10, -9), T(24, -14), T(58, -10)], 3]]) { C.raw(`<path d="${A.ribD(q, [z * 0.7, z, z * 0.8, z * 0.9, z * 1.15, 1], 40)}" fill="#b01a12" stroke="#2c0404" stroke-width="2"/>`); Z.line(C, q.slice(0, 4).map(p => [p[0] - 1.6, p[1] - 1]), 1.8, '#ff9c80', 0.85); } PV.bleed(C, T(30, 24), 44, 5, 4); PV.bleed(C, T(84, 30), 34, 4.6, 7); }
+  C.raw(`<path d="${smooth([[pm[0] - 12, pm[1] - 11], [pm[0] - 2, pm[1] - 17], [pm[0] + 9, pm[1] - 12], [pm[0] + 13, pm[1] - 1], [pm[0] + 11, pm[1] + 11], [pm[0] + 2, pm[1] + 17], [pm[0] - 9, pm[1] + 13], [pm[0] - 14, pm[1] + 1]], true, 0.9)}" fill="#7c100c" stroke="#e0483c" stroke-width="2.6"/>`);
+  Z.clip(C, Z.PL([[pm[0], pm[1] - 60], [1120, pm[1] - 60], [1120, pm[1] + 90], [pm[0] - 2, pm[1] + 90]]), long); { const n = Z.dir(a0 + 90), q = (l, w) => [at(l)[0] + n[0] * w, at(l)[1] + n[1] * w]; C.raw(`<path d="${Z.PL([q(200, -8), q(236, -7), q(228, -2), q(262, -2), q(240, 2), q(252, 5), q(200, 9)])}" fill="#b41c14" opacity="0.95"/>`); require('../parts_mx').redDrop(C, [at(238)[0], at(238)[1] + 24], 4); }
+  // the blood starts at the wound, one run that forks and lies on wrist and sleeve and thins out; what reaches the arm's under edge falls off it in separate drops
+  { const e = [790, 540], w = [e[0] - wr[0], e[1] - wr[1]], l = Math.hypot(...w), v = [w[0] / l, w[1] / l], m = [-v[1], v[0]], T = (x, y) => [wr[0] + v[0] * x + m[0] * y, wr[1] + v[1] * x + m[1] * y], MX = require('../parts_mx');
+    MX.skinRun(C, [T(-20, 5), T(-6, 3), T(12, -3), T(27, -4)], 4.6, 5); MX.skinRun(C, [[pm[0], pm[1] + 11], T(-20, 5), T(2, 9), T(26, 9), T(50, 15)], 8.6, 3);
+    for (const [q, z] of [[T(20, 25), 4], [[T(20, 25)[0] - 1, T(20, 25)[1] + 44], 4.6], [[T(20, 25)[0] + 2, T(20, 25)[1] + 104], 3.8]]) MX.redDrop(C, q, z); }
   PV.snowFall(C, 34, 4);
   return C.svg();
 };

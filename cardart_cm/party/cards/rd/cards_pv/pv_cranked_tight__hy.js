@@ -3,7 +3,7 @@
 // -> the cords stand like bars, the prod is bent to its last inch, the string is hard on the nut: one click more than the maker allowed.
 // 3D: he faces left, turned a third toward us; the bow slopes from his belly to the ground before his far boot; its axle and prod are level (G.lean).
 // Layers: house -> him -> far crank, far fist -> bow, cords, box -> near crank, near fist.
-const K = require('../r2kit'), U = require('../parts_du2'), G = require('../parts_pvs').G, N = require('../parts_pvu'), { hy } = K;
+const K = require('../r2kit'), U = require('../parts_du2'), G = require('../parts_mx').longCrank(1.62), N = require('../parts_pvu'), { hy } = K;
 module.exports = () => {
   const C = hy.card('pv_cranked_tight', { land: [330, 330] }), s = 0.92; N.ruinA().burntHouse(C);
   const fr = G.lean(44, 42, -1), L = 4.03 * 85.78 * 0.95, foot = [508, 544], X = G.bow(C, { butt: [foot[0] - fr[0][0] * L, foot[1] - fr[0][1] * L], dir: [-0.6, 0.7] }, { frame: fr, s: 0.95, draw: 1.02, span: 1.3, stirrup: 1.25 }), W = G.windlass(C, X, { turn: -62, k: 1.3, arm: 0.72, grip: 84 }), t = X.tread(0, 0.58), at = [770, 418];

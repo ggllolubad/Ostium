@@ -13,9 +13,9 @@ module.exports = (course = 'fire') => {
   const at = [104, 720], wr = [368, 486], hk = 0.74, ha = 8, R = M.mage(C, { torso: 8, head: -6 }, { at, scale: 1.75, course, legs: null, bag: false }, { n: { to: wr, open: true, bend: 1, len: 1.1 } }), H = require('../parts_el17').flick17(C, wr, hk, course, { a: -ha });
   R.draw({ near: false }); R.eye();
   // the grain's way: up off the nail and down on the shoulder
-  const n = H.nail, way = PV.curve([n, [n[0] + 40, n[1] - 74], [(n[0] + q[0]) / 2 - 4, Math.min(n[1], q[1]) - 84], [q[0] - 50, q[1] - 62], q], 60), tr = way.slice(2, 57);
+  const n = H.nail, way = PV.curve([n, [n[0] + 40, n[1] - 74], [(n[0] + q[0]) / 2 - 4, Math.min(n[1], q[1]) - 84], [q[0] - 50, q[1] - 62], q], 60), tr = way.slice(2, 35);
   C.raw(`<path d="${smooth(tr.filter((_, i) => i % 5 === 0), false)}" stroke="${cl}" stroke-width="18" fill="none" opacity="0.3" ${SOFT}/>`); PV.arcStreak(C, tr, 1.2, 6, { col: course === 'void' ? '#a274e0' : M.CC[course][1], op: 0.55 });
-  Z.grain15(C, course, way, 0.22, 0.6, 14, { seed: 6 });
+  if (course === 'frost' || course === 'lightning') Z.grain15(C, course, way, 0.22, 0.6, 14, { seed: 6 }); else require('../parts_el23').spark23(C, course, way, 0.56, 21, { seed: 6 }); // EP: a burst with a broken trail (was one long body: caterpillar, tadpole)
   M.light(C, course, n, 60, 0.9); const S = E6.sleeve6(C, R.el_n, wr, -ha, 50 * hk, {}); R.top('n', ['mouth', 'fore', 'sleeve'], true); E9.graded(C, () => { S.back(); H.draw(); S.front(); }); R.top('n', ['sleeve']);
   return C.svg();
 };

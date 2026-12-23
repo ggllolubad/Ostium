@@ -709,3 +709,10 @@ blood_debt_token	head 105,123,598,621 not wholly in the window
 blood_debt_token	head 105,123,598,621 not wholly in the window
 blood_debt_token	head 105,123,598,621 not wholly in the window
 blood_debt_token	head 105,123,598,621 not wholly in the window
+burn_the_poppet	tilt 0 outside attack 2..8, clamped
+burn_the_poppet	tilt 0 outside attack 2..8, clamped
+burn_the_poppet	tilt 0 outside attack 2..8, clamped
+burn_the_poppet	tilt 0 outside attack 2..8, clamped
+burn_the_poppet	tilt 0 outside attack 2..8, clamped
+bear_the_burden	head 398,33,486,225 not wholly in the window
+bear_the_burden	anatomy: ankle_n turned -69 degrees from rest (allowed -50..50)

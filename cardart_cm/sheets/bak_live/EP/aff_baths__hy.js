@@ -1,0 +1,27 @@
+'use strict';
+// Fever (SC, 2026-12-23). The warm room of the Baths, a seat in a tiled niche. The Elementalist has sunk down on it, head back, hands lying on his thighs where they fell -> the heat of the place is inside him now: his cheek and brow burn red, sweat runs down them, steam goes up out of his own hood -> the wet towel laid on his brow has dried stiff and begun to scorch.
+// Whole figure, seated on a marble block in profile. Anchor: his face. Layers: wall, niche -> seat, jug -> steam behind -> lap -> him -> flush, sweat, shut eye -> towel -> steam before.
+const K = require('../r2kit'), M2 = require('../parts_el2'), PV = require('../parts_pv'), A = require('../parts_al'), X = require('../parts_sh3'), H2 = require('../parts_sh2'), E = require('../parts_fxe'), { H, G, G1 } = X, { hy } = K;
+module.exports = () => { const C = hy.card('aff_baths', { land: [300, 200], course: 'fire' }), z = 0.86;
+  X.bathNiche(C, { n: [150, 906, 196, -70, 640] }); E.bathFloor(C, 536); const s = 1.32, at = [336, 474], lit = { dx: -5, dy: 4, rim: '#ffd8b0' }, T = (x, y) => [136 + x * z, 12 + y * z];
+  { const [x1, yt] = T(446, 518); E.marbleSeat(C, [T(120, 0)[0], x1], yt, 600); }
+  C.raw(`<g transform="translate(136,12) scale(${z})">`);
+  // a jug and a bowl of water boiled dry beside him
+  { const J = A.lathe(C, [776, 690], [[0, 26], [14, 40], [48, 46], [84, 34], [106, 20], [128, 19], [142, 26]], { e: 0.2, col: '#b06a34', dark: '#3a180a', lite: '#ffd49a', lx: 1, top: 'open' }); G.line(C, [[800, 562], [834, 576], [836, 618], [818, 644]], 13, '#1c0c06'); G.line(C, [[800, 562], [834, 576], [836, 618], [818, 644]], 7, '#b8743c'); void J; }
+  G.shade(C, 776, 688, 80, 12, 0.7); G.shade(C, 330, 520, 120, 10, 0.6); G.shade(C, 540, 688, 110, 12, 0.75); X.steamUp(C, [[306, 110], [296, 50], [322, 0], [300, -70]], [30, 60, 84, 100], { seed: 5, op: 0.72, thin: 0.42 });
+  const m = M2.mage(C, { torso: -4, head: -8 }, { at, scale: s, rot: -15, legs: null, bag: false, lit }, { n: { to: [470, 446], open: true, curl: 0.5, bend: 1, wrist: 10, flip: true }, f: { to: [552, 424], open: true, curl: 0.5, bend: 1, wrist: 40 } });
+  X.halo(C, 0.3, () => X.clip(C, `M-60,-60H1140V${at[1] + 6}H-60Z`, () => m.draw({ far: false, near: false })));
+  G.path(C, X.S([[300, 402], [312, 397], [334, 402], [344, 426], [300, 430]], true, 0.6), '#544c3e'); // the paper slip at his belt is folded away under the coat
+  // the coat's skirt behind him, spread on the seat
+  X.body(C, X.S([[226, 404], [262, 412], [312, 440], [316, 524], [204, 524], [182, 518], [186, 506], [210, 470]], true, 0.5), { col: '#4c4438', dark: '#120d08', lite: '#d8c098', w: 5, r: 14, sh: [6, 6], inside: () => { for (const q of [[[238, 424], [232, 470], [214, 514]], [[256, 432], [254, 476], [244, 520]]]) G.line(C, q, 4, '#120d08', 0.7, 0.5); G.line(C, [[192, 514], [250, 517]], 2, '#d8c098', 0.5, 0.4); } });
+  H2.seatedRobe(C, [at[0] + 2, at[1] + 6], { k: [486, 486], a: [494, 648] }, { k: [520, 474], a: [560, 640] }, s, 1);
+  X.halo(C, 0, () => { m.farArm(); m.top('n'); });
+  // the fever: a flush over cheek, nose and brow, sweat, the eye shut
+  const fc = X.S([[306, 100], [312, 84], [334, 79], [351, 94], [356, 113], [370, 136], [352, 143], [355, 152], [349, 185], [330, 181], [311, 148]], true, 0.6);
+  X.clip(C, fc, () => { C.raw(`<ellipse cx="327" cy="140" rx="17" ry="11" fill="#c83c20" opacity="0.62" ${X.blur(C, 6)}/><ellipse cx="361" cy="133" rx="8" ry="7" fill="#c83c20" opacity="0.6" ${X.blur(C, 4)}/><ellipse cx="338" cy="104" rx="20" ry="6" fill="#c83c20" opacity="0.5" ${X.blur(C, 5)}/>`); });
+  G.shutEye(C, [324, 119], 25, 4, { skin: '#a05a40', dark: '#1c0c08' }); G.openMouth(C, [349, 161], 9, 7, 1, { lip: '#7a3a28' });
+  for (const [x, y, r] of [[313, 134, 3], [334, 160, 3.4], [342, 116, 2.4]]) C.raw(`<path d="M${x},${y - r * 2.4}q${r * 1.3},${r * 2.2} 0,${r * 3.4}q${-r * 1.3},${-r * 1.2} 0,${-r * 3.4}" fill="#fff0e4" stroke="#7a2c18" stroke-width="1.2"/>`);
+  // the towel, dried stiff as a board, scorched where it lies on him
+  { const d = X.S([[288, 78], [300, 66], [326, 60], [350, 66], [368, 76], [371, 98], [360, 107], [344, 103], [326, 105], [304, 108], [301, 128], [297, 152], [280, 150], [277, 124], [280, 98]], true, 0.42); X.body(C, d, { col: '#e6d8c0', dark: '#6a4a36', lite: '#fffaf0', w: 4, r: 8, sh: [-3, 5], inside: () => { for (const q of [[[371, 90], [346, 94], [320, 95], [303, 100], [297, 128], [294, 152]], [[371, 85], [346, 89], [318, 90], [298, 96], [291, 124], [288, 152]]]) G.line(C, q, 2.6, '#b04a3c', 0.85, 0.5); for (const q of [[[300, 68], [310, 80], [308, 104]], [[328, 62], [332, 80], [328, 104]], [[350, 67], [350, 86], [346, 102]]]) G.line(C, q, 2, '#7a5a44', 0.7, 0.4); C.raw(`<g style="mix-blend-mode:multiply"><ellipse cx="346" cy="108" rx="30" ry="13" fill="#7a3c14" opacity="0.8" ${X.blur(C, 4)}/><ellipse cx="312" cy="112" rx="18" ry="9" fill="#8a4c1c" opacity="0.7" ${X.blur(C, 4)}/></g>`); for (const [x, y] of [[352, 104], [338, 102], [318, 104]]) C.raw(`<path d="M${x},${y}l4,-4l3,5l-5,3Z" fill="#ff7a28"/>`); } }); }
+  for (const [q, w0, w1, sd] of [[[[352, 66], [362, 36], [344, 4], [360, -40]], 7, 24, 3], [[[318, 58], [306, 28], [326, -4], [308, -50]], 9, 30, 5], [[[284, 66], [262, 40], [274, 4], [246, -40]], 9, 32, 8], [[[372, 92], [392, 66], [386, 34], [406, -10]], 5, 17, 6]]) PV.steamJet(C, q, w0, w1, { op: 0.85, seed: sd, col: '#fff2e8', cool: '#d8b8ac' });
+  C.raw('</g>'); return C.svg(); };

@@ -9,7 +9,8 @@ module.exports = () => { const C = hy.card('ve_drink_the_spill', { land: [450, 2
   F.sword(F.sh(-1), [206, 262], [176, 184], -100, 140, 9); F.arm(F.sh(1), [412, 292], [424, 384], 'fist');
   const g = [586, 344], k = 1.5, at = -10, sc = 0.84;
   const R = M.monk(C, { torso: 6, head: 2 }, { at: [822, 598 - 316 * sc], scale: sc, mirror: true, lit: { dx: 7, rim: '#ffecc0' } }, { n: { to: [772, 262], open: true, view: 'back', point: 196, bend: 1, drop: 40 }, f: { to: [594, 370], grip: at - 90, bend: 1, len: 1.12, view: 'palm' } });
-  R.shadow(822, 598, 100); V.bright(C, 1.15, () => R.draw());
+  R.shadow(822, 598, 100); { const H = require('../parts_ve11'); // the arm that holds the cup in the robe's own cream, inked all round, then the rest of him
+    H.crisp(C, () => R.farArm(), { k: 1.42, tint: [1.06, 1, 0.88], w: 3.4 }); H.crisp(C, () => R.draw({ far: false }), { k: 1.15, tint: [1, 1, 1], w: 3.4 }); }
   const G = B.goblet(C, g, at, k, 'gilt', { sh: false, inside: '#6a2c0c' }), mo = G.mouth; PV.halo(C, mo, 110, 0.8, '#ffd070');
   // both fall together, side by side, into it
   B.fireRun(C, [[p[0] + 8, p[1] - 10], [462, 146], [520, 160], [mo[0] - 14, mo[1] - 42], [mo[0] + 12, mo[1] + 4]], [7, 13, 17, 9, 15], { up: 50, n: 11, drops: 0, seed: 5, jit: 0.5 }); B.waterRun(C, [[p[0] + 10, p[1] + 12], [452, 200], [500, 216], [mo[0] - 38, mo[1] - 16], [mo[0] - 20, mo[1] + 6]], [7, 12, 15, 8, 14], { seed: 6, jit: 0.36, drops: 8 });

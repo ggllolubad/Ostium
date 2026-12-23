@@ -1,13 +1,13 @@
 'use strict';
 // Warded Door (el-p2, 2026-12-22; repaired by EI, 2026-12-23). A farmhouse by night, seen from its yard. The heavy door stands shut in its frame and the ward sign burns on it in the living course -> what laid hands on it has been
-// flung off the step and is still in the air, on its back, both legs kicked up. In the lit window beside the door the bulwark waits with his mace; facing him, he who set the sign, his eye alight.
+// flung off the step and is still in the air, on its back, both legs kicked up. In the lit window beside the door the bulwark waits, his helm clear against the lit room; facing him, he who set the sign, his eye alight.
 // Anchor: the sign on the door's leaf. Layers: house -> room behind the window (bulwark, him) -> window bars -> sign -> foe -> burst out of the sign -> hit.
 const Z = require('../parts_el15'), { E9, PV, M, W, E, E4, E6, EL, hy, f, G, solid } = Z;
 const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 const N25 = require('../parts_el25'); // EV2, 23 Dec: the courses' effects in single versions
 module.exports = (course = 'fire') => {
   const C = hy.card('el_sigil_on_the_door', { land: [560, 330], course }), cl = M.CC[course][3], c = E6.farmNight(C, { warm: cl }), l = c.leaf, o = [(l[0][0] + l[1][0]) / 2, (l[0][1] + l[2][1]) / 2 - 8];
-  c.room(() => { const w = c.win, y = w[0][1], x0 = w[0][0], x1 = w[1][0]; const m = M.mage(C, { torso: 0, head: 0 }, { at: [x0 + 22, y + 52], scale: 0.62, course }, { n: { to: [x0 + 62, y + 24], open: true, bend: 1, len: 1 }, f: { to: [x0 + 60, y + 26], open: true, bend: 1 } }); m.draw(); m.eye(); const b = W.him(C, { torso: 0, head: 2 }, { at: [x1 - 48, y + 70], scale: 0.62, mirror: true }, { n: { to: [x1 - 98, y - 8], mace: true, grip: -92, bend: 1, len: 1.3 } }); b.draw(); });
+  c.room(() => { const w = c.win, y = w[0][1], x0 = w[0][0], x1 = w[1][0]; const m = M.mage(C, { torso: 0, head: 0 }, { at: [x0 + 22, y + 52], scale: 0.62, course }, { n: { to: [x0 + 62, y + 24], open: true, bend: 1, len: 1 }, f: { to: [x0 + 60, y + 26], open: true, bend: 1 } }); m.draw(); m.eye(); const b = W.him(C, { torso: 0, head: 2 }, { at: [x1 - 50, y + 84], scale: 0.62, mirror: true, lit: { dx: 3.4, dy: 2.6, rim: '#ffe6b0', solid: 1 } }, { n: { to: [x1 - 74, y + 96], bend: 1, len: 1 } }); b.draw(); });
   // the sign, burning on the planks
   const st = EL.runePts('ward', o, 236, { sx: 1.0 }), ds = `M${l.map(p => p.map(f).join(',')).join('L')}Z`; M.light(C, course, o, 330, 0.75); C.raw(`<path d="${ds}" fill="${cl}" opacity="${course === 'void' ? 0.1 : 0.16}"/>`); E4.cutGlyph(C, st, 15, course, { k: 0.8 });
   const line = (q, W, i, n, k) => course === 'frost' ? E6.iceLine(C, q, W * 1.35, { seed: 4 + i * 5, n }) : E4.living(C, q, W, course, { seed: 4 + i * 5, ks: [0.5, 0.8, 0.5, 0.9, 0.6, 0.5], k });

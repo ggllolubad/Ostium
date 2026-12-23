@@ -12,7 +12,7 @@ module.exports = () => {
   Z.grass(C, 508, 640, { seed: 8 }); C.raw(`<rect x="-10" y="500" width="1140" height="22" fill="#1c1c0c" opacity="0.45" ${Z.blur(C, 6)}/>`);
   for (const [x, y, z] of [[600, 560, 8], [640, 584, 9], [520, 590, 9], [1010, 576, 9], [1060, 596, 10], [90, 590, 9]]) C.raw(`<circle cx="${x}" cy="${y}" r="${z}" fill="#a8301c" stroke="${INK}" stroke-width="3"/><circle cx="${x - 3}" cy="${y - 3}" r="2.4" fill="#ffd8b0"/>`);
   // him, on the wall's copes, thrown right through
-  const hand = [800, 156], R = Z.al(C, { torso: 24, head: -10, thigh_n: 30, shin_n: 2, foot_n: -20, thigh_f: -34, shin_f: 30, foot_f: 6 }, { foot: [982, 394], scale: 0.62, mirror: true, lit: { dx: 5, dy: 4, rim: lit } }, { f: { to: hand, hand: 'open', front: true, turn: 10 }, n: { to: [1046, 252], hand: 'fist' } }); R.put();
+  const hand = [824, 154], R = Z.al(C, { torso: 24, head: -10, thigh_n: 14, shin_n: 5, foot_n: -10, thigh_f: -9, shin_f: 8, foot_f: 1 }, { foot: [1017, 394], scale: 0.62, mirror: true, lit: { dx: 5, dy: 4, rim: lit } }, { f: { to: hand, hand: 'open', front: true, turn: 10 }, n: { to: [1086, 252], hand: 'fist' } }); R.put();
   // the foe, hauled forward by its shield
   const F = { L, lit, eyes: 'wide', seed: 6, glow: 0.24 };
   Z.shade(C, 250, 602, 170, 14, 0.6);

@@ -147,3 +147,4 @@
 - Falls: `fall24` (ropes with gaps, `fade` = it grows out of what is above), `frontSlime24` (instead of front16 for slime), `run24` (out of cracks), `overEdge24` (over a table's edge: streaks start back on the table, no line along the edge), `boxSpill24` (runs close together over a box's front = a mouth with teeth).
 - `hole24` round ragged hole; `blaze24` one fire on a chest; `fringe24` ice crust with icicles; `ice24(C, fn)` blue instead of black icicle outlines; `soot24` loose soot; `shavings24` C curls.
 - A `//` comment put into the middle of one of these long lines cuts off the rest of the line (an arm, the eyes): own line only.
+- Last look (EP): `spark23` (a spark in flight: uneven burst, bright core, broken trail; one long body = caterpillar, tadpole; even ring of drops = virus, flower). W.him in a lit window: no mace before his face, `lit: { dx: 3.4, dy: 2.6, solid: 1 }` puts the rim on the visor's side.

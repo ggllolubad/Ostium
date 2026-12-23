@@ -25,3 +25,4 @@
 - The eight approved cards (blood_debt_token among them): ideas fixed, no restaging, not even under the self-harm rule.
 - m207 row 16, Chimney Fire at toxin shows slime: NOT a fault. It is an attuned card and follows the course. Mentioned to Cole.
 - Full re-render of al bm bw du hx or pv sh ve wo (11:00 to 11:35): no real change anywhere. Cards with the Billman or the Oracle show edges shifted by less than a pixel when rendered eight at a time; one at a time they come out identical.
+- m215 row 18 (Tinderbox at frost shows crystals): not a fault, attuned card.
