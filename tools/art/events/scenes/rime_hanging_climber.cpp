@@ -29,7 +29,8 @@ void build() {
     // his axe, still on its loop from the belt, hanging plumb
     v3 lp = own(W(P.hip[0]) + V(0, .06f, -.12f)), lo = own(W(P.hip[0]) + V(.01f, -.16f, -.13f)); rope({lp, lo}, .005f, hr); v3 dn = own(W(lo) + V(.02f, -.46f, -.01f)); pole(lo, dn, .013f, .015f, OAK()); { v3 u = nrm(dn - lo), sd = nrm(cross(u, P.Rp.x)); add(lo, .20f, IRONM(), [=](v3 p) { v3 q = p - lo - u * .02f; float a = dot(q, sd), b = dot(q, u) - 1.2f * a * a, c1 = dot(q, cross(u, sd)); return fmaxf(fmaxf(fabsf(a) - .15f, fabsf(b) - .014f * (1.15f - fabsf(a) * 6.f)), fabsf(c1) - .008f) * .8f; }); } });
   // drips off the lip, and what has frozen again above the warm
-  icicles({-1.0f, .50f, .1f}, {-.75f, .42f, 1.9f}, 14, .55f, .030f, 3); icicles({.95f, .60f, .0f}, {1.05f, .60f, 2.2f}, 16, .65f, .032f, 8);
+  // each short run of them starts in the wall itself, wherever that stands
+  for (int sd_ = 0; sd_ < 2; sd_++) for (int i = 0; i < 6; i++) { float z0 = .05f + .34f * i, z1 = z0 + .26f, y = (sd_ ? .56f : .44f) - .10f * h1(i, sd_, 7); auto on = [&](float z) { v3 q = V(0, y, z); q.x = sd_ ? wallR(q) : wallL(q); q.x = sd_ ? wallR(q) - .012f + 0 * q.x : wallL(q) + .012f; float c = chip(sd_ ? q + V(7, 0, 0) : q); q.x += sd_ ? c : -c; return q; }; icicles(on(z0), on(z1), 3, .16f + .36f * h1(i, sd_, 5), .024f, 3 + i + 9 * sd_); }
   for (int i = 0; i < 14; i++) { v3 c = V(-.7f + 1.4f * h1(i, 1), .2f - 2.0f * h1(i, 2), .1f + 1.6f * h1(i, 3)); Obj &o = add(c, .03f, mat(PLAIN, 0xcfe4ea, 0xf0f6f6, 1, 60), [=](v3 p) { return ell(p - c, V(.0045f, .012f, .0045f)); }); o.shad = false; }
 }
 #include "main.h"

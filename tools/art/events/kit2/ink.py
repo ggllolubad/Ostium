@@ -145,6 +145,24 @@ def lines(G, L, S, x0, y0, SS=1):
     return ink, np.clip(pale * 1.3, 0, 1)
 
 
+def smooth_air(A, AZ):
+    """the grain taken out of the air, but not across a step in depth: air in front of a pole is not the air behind it"""
+    s = np.zeros_like(A); w = np.zeros(AZ.shape, np.float32)
+    for dy in range(-3, 4):
+        for dx in range(-3, 4):
+            k = np.exp(-(dx * dx + dy * dy) / 3.4) * np.exp(-np.abs(sh(AZ, dx, dy) - AZ) / .06); w += k; s += sh(A, dx, dy) * k[..., None]
+    return s / w[..., None]
+
+
+def lift_air(A, AZ, mx, my, zq):
+    """the air brought up to the picture's size: each point takes from those of the four beside it that look as deep as it does"""
+    H, W = AZ.shape; x0, y0 = np.floor(mx).astype(np.int32), np.floor(my).astype(np.int32); fx, fy = mx - x0, my - y0; s = 0; w = 0
+    for j in (-1, 0, 1, 2):
+        for i in (-1, 0, 1, 2):
+            y, x = np.clip(y0 + j, 0, H - 1), np.clip(x0 + i, 0, W - 1); k = np.maximum(1 - np.abs(fx - i) / 2, 0) * np.maximum(1 - np.abs(fy - j) / 2, 0) * (np.exp(-np.abs(AZ[y, x] - zq) / .06) + 1e-4); w = w + k; s = s + A[y, x] * k[..., None]
+    return (s / w[..., None]).astype(np.float32)
+
+
 def draw(G, L, S, x0, y0, SS=1):
     G = np.asarray(G, np.float32); col, t = tone(G, L, S, x0, y0); H = hatch(G, t, L, S, x0, y0) * ss(.4, .1, G[..., 18]); ink, pale = lines(G, L, S, x0, y0, SS); I = rgb(L["ink"])
     grit = noise(t.shape, x0, y0, max(SS, .34 * S), 31) * .5 + noise(t.shape, x0, y0, max(SS, .9 * S), 32) * .5
@@ -173,7 +191,7 @@ def main():
         k = max(1, int(round(OS))); b = cv2.resize(np.where(gl[..., None], G[..., 5:8], 0).astype(np.float32), (w0 // k + 1, h0 // k + 1), interpolation=cv2.INTER_AREA); BL = sum(cv2.GaussianBlur(b, (0, 0), r) * w for r, w in ((2, .9), (7, .9), (24, 1.1))) * np.float32([.72, .84, 1.15])
     G, R, T = [None if b is None else Up(b, OS, S, X0, Y0, cf) for b in (G, R, T)]
     H, W = G.shape[:2]; img = np.zeros((H, W, 3), np.uint8); TS, M = 1200, int(24 * S); ox, oy = int(X0 * S), int(Y0 * S)
-    if A is not None: A = cv2.GaussianBlur(np.array(A), (0, 0), 1.3)
+    if A is not None: A = np.array(A); AZ = np.log(np.maximum(A[..., 4], 1e-3)); zmax = float(A[..., 4].max()); A = smooth_air(A[..., :4], AZ)
     for ty in range(0, H, TS):
         for tx in range(0, W, TS):
             y0, y1, x0, x1 = max(0, ty - M), min(H, ty + TS + M), max(0, tx - M), min(W, tx + TS + M); sl = (slice(y0, y1), slice(x0, x1)); g = np.array(G[sl]); px, py = x0 + ox, y0 + oy
@@ -187,7 +205,9 @@ def main():
                 sp = g[..., 14] * g[..., 17]; c = c + (ss(.12, .3, sp) * .5 * L["sheen"])[..., None] * k
             Yu = (np.arange(y0, y1, dtype=np.float32)[:, None] + oy) / S; Xu = (np.arange(x0, x1, dtype=np.float32)[None] + ox) / S
             if A is not None:
-                aq = aqs; mx, my = np.meshgrid((np.arange(x0, x1, dtype=np.float32) + .5) / S * aq - .5, (np.arange(y0, y1, dtype=np.float32) + .5) / S * aq - .5); a = cv2.remap(A, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+                aq = aqs; mx, my = np.meshgrid((np.arange(x0, x1, dtype=np.float32) + .5) / S * aq - .5, (np.arange(y0, y1, dtype=np.float32) + .5) / S * aq - .5); zq = np.where(g[..., 4] > 0, g[..., 0], 1e3)
+                if T is not None: b = np.array(T[sl]); zq = np.where(g[..., 20] > 0, np.where(b[..., 4] > 0, b[..., 0], 1e3), zq)
+                a = lift_air(A, AZ, mx, my, np.log(np.clip(zq, 1e-3, zmax)))
                 al = np.clip(a[..., 3], 0, 1); ga = cv2.GaussianBlur(np.hypot(cv2.Sobel(al, cv2.CV_32F, 1, 0, scale=.125), cv2.Sobel(al, cv2.CV_32F, 0, 1, scale=.125)), (0, 0), 2 * S); q = al * 6 + (noise(al.shape, px, py, 6 * S, 41) * .35 + noise(al.shape, px, py, 2.2 * S, 42) * .15) * np.clip(4 * S * 6 * ga / .35, 0, 1); st = (np.floor(q) + ss(.25, .75, q - np.floor(q))) / 6; k = np.where(al > .004, ((1 - L["airq"]) * al + L["airq"] * np.clip(st, 0, 1)) / np.maximum(al, .004), 0)[..., None]
                 c = c * (1 - np.clip(al[..., None] * k, 0, 1)) + np.clip(a[..., :3], 0, 1.5) * k
             if BL is not None: kx = BL.shape[1] / G.shape[1]; mx, my = np.meshgrid((np.arange(x0, x1, dtype=np.float32) + .5) * kx - .5, (np.arange(y0, y1, dtype=np.float32) + .5) * BL.shape[0] / G.shape[0] - .5); bl = cv2.remap(BL, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); c = c + bl * (1 - np.clip(c, 0, 1) * .6)
