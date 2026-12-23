@@ -29,6 +29,8 @@ static H map(v3 p) { H h = {99, 0};
   if (VIS & 1) { WS w = wall(p); int b, t, pt; float u, v;
     if (w.a > .7f) put(h, w.a - .45f, WALL); else { Block k = p.y > SPR ? ashlar(w.u, p.y, CS, .62f, .9f, 9 + w.k) : ashlar(w.u, p.y, .15f, .48f, .95f, 5 + w.k); float d = w.a - k.out * 1.1f; float n = 9; if (p.y < 2.0f && !(w.k == 2 && fabsf(p.x) > 3.4f)) { n = niche(p, w, b, t, u, v); d = smax(d, -n, .03f); d = fmaxf(d, n < .05f ? -w.a - .62f : -9.f);
         if (n < .1f && w.a < .15f && h1(b, t, w.k + 7) > .12f) { float din = -w.a - .32f; put(h, fmaxf(shrouded(V(h1(b, t, 3) > .5f ? u * .98f : -u * .98f, v, din), b * 3 + t), n - .02f), LINEN); } } put(h, d * .72f, WALL); }
+    // the next course up juts out over this one: its underside has to be there for a ray that climbs towards it, or it is only noticed from within
+    if (p.y > SPR - CS && p.y < TOP) { float yb = SPR + CS * (floorf((p.y - SPR) / CS) + 1), in = corb(yb + .5f * CS), L = XW - in - fabsf(p.x), E = ZB - in * .55f - p.z; float a = fminf(L, E) + .012f, y = yb - p.y; put(h, a > 0 && y > 0 ? len2(a, y) : fmaxf(a, y), WALL); }
     // capstones: great slabs laid across, no two alike
     { float d = TOP - p.y; if (d > .8f) put(h, d - .45f, CAPS_); else { float c = p.z / 1.35f + .14f * sinf(p.z * 1.7f), f = fr(c); int i = (int)floorf(c); float o = .10f * (h1(i, 3) - .5f) + .05f * ns(V(p.x * 1.3f, i, p.z * 1.6f)) - .13f * ss(.07f, .0f, fminf(f, 1 - f)) + .06f * h1(i, 4) * (f - .5f); put(h, (d - o) * .8f, CAPS_); } }
     // roots through the roof
