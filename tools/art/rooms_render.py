@@ -34,7 +34,7 @@ def scene_of():
     out = {}
     for f in sorted(glob.glob(os.path.join(PARTY, "scenes", "bg_*.js"))):
         k = os.path.basename(f)[3:-3]
-        out[{"drowned_grotto": "brine_grotto"}.get(k, k.replace("drowned_", ""))] = f
+        out[k.replace("drowned_", "")] = f
     return out
 
 
