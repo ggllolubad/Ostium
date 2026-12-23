@@ -506,6 +506,9 @@ func _still_room(room: String) -> void:
 	pic.texture = Lighting.tex_at(dir + String(R.still))
 	var ps := float(R.get("pic_scale", 1.0))   # drawn at 2x, shown at half (sharp at 2560 x 1440)
 	pic.scale = Vector2.ONE / ps
+	# plain linear, no mipmaps: between its drawn size and half of it (any window from 1600 x 1000 to 4K) the picture's
+	# own pixels are sharper than a blend with its half-size copy
+	pic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	pic.position = ((Vector2(1600, 1000) - pic.texture.get_size() / ps) * 0.5).round()
 	world.add_child(pic)
 	# the keeper live over the room drawn without them, then what stands in front of them (scripts/live_keeper.gd)
@@ -518,6 +521,7 @@ func _still_room(room: String) -> void:
 		fr.centered = false
 		fr.texture = Lighting.tex_at(dir + "front.webp")
 		fr.scale = Vector2.ONE / ps
+		fr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR   # as the room's picture, so the two match where they meet
 		fr.position = Vector2(L.front[0], L.front[1])
 		world.add_child(fr)
 	var hs: Dictionary = R.hotspots
