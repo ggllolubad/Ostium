@@ -22,7 +22,7 @@
   (cards_bw, out/bw). Then Duelist 54, Hexweaver 51, Vessel 87, Elementalist 40, Oracle 30, Alchemist 20, Shared 40, World 67: write one picture table a calling first, the same way (sheets/interim_t1.json has the ids).
 - Roughly half of the first drafts passed; nearly all the rest passed after one or two rounds of named faults. The faults that cost most: the hero behind a lower, bent figure (FAULTS 11); a strap or loose scrap on the hook; the break not shown at the
   blade; things of the wrong century (light bulbs, T-shirts, wine bottles, round green helmets, ball pins); repairs that make a new fault beside the old one.
-- OPEN QUESTION for Cole: bm_guard_stance (batch B, live) shows the Oracle kneeling, blindfolded, under his levelled bill: the reviewer reads a beheading. Not restaged without asking. Same for al_triage (below).
+- Guard Stance and Triage were repainted with Cole's yes (2026-12-22, 19:00): both stand side by side; Triage in a field infirmary (B5.infirmaryTent). No open questions. A hand-built tube arm failed: use the rig's own arm (al_triage).
 - Not done: the blind comparison of the Billman's cards with the rest (the reviewer had one to three shipped cards of other callings mixed into most sets: they graded the same, A- to A).
 - parts_bm2 to parts_bm7.js: helpers of this session, listed in cheat/bm.md. sheets/ship list: done.py out/bm <ids>, ship.py <ids>, mkimport.py, artcheck.py.
 
@@ -41,7 +41,7 @@
   A fresh helper starts at C (the A/B helper ended at 500k tokens). Two batches per helper. Brief for it: the prompt pattern in "Brief to copy" plus "read cheat/bm.md whole; do batch C of bm_pictures.md".
 - AFTER the Billman: a blind comparison of his cards with the rest, then the ~440 never-redrawn cards (sheets/interim_t1.json; Vessel 87, World 67, Duelist 55, Bulwark 51, Hexweaver 51, Shared 41, Elementalist 40, Oracle 30, Alchemist 20).
 - View six at a time: sheets/view.py <tag> B:id ... -> /tmp/pp/<tag>_N.jpg. Sleep in short steps while a helper draws: a finished helper does not always end a long sleep.
-- Mention to Cole when it fits: al_triage (passed, live) has a man leaning over a seated, hunched man from behind (the reviewer calls it crude under FAULTS 11): not restaged without asking.
+- (Settled 2026-12-22: repainted.) al_triage (passed, live) has a man leaning over a seated, hunched man from behind (the reviewer calls it crude under FAULTS 11): not restaged without asking.
 - What works: the director writes a two-line picture with a real PLACE; the helper draws at once, no plan step; the director looks at every card full size; the reviewer grades blind;
   one round of named faults; ship. 10-15 cards a batch, two batches per helper (about 650k tokens), then a fresh helper with the same short brief. Two helpers on different callings can
   run side by side if each has its own parts file. About 75% pass first time.
