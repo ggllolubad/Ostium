@@ -39,7 +39,7 @@ const STYLE := {"smithy": "plate", "sacristy": "plate", "chapter": "plate", "alm
 const STYLE_MARGIN := {"plate": [22, 22, 14, 14], "tag": [34, 14, 14, 14], "slate": [14, 14, 14, 14]}
 ## The light each object is seen by: [x, y, radius, colour, strength], how much it flickers, and what moves in it.
 const AMB := {
-	"smithy": {"light": [1040, 640, 560, Color(1.0, 0.5, 0.2), 0.42], "flick": 0.3, "embers": [1036, 636]},
+	"smithy": {"light": [1012, 700, 560, Color(1.0, 0.5, 0.2), 0.3], "flick": 0.3, "embers": [1012, 706]},
 	"infirmarium": {"light": [760, 180, 1000, Color(0.85, 0.9, 1.0), 0.14], "flick": 0.03},
 	"almonry": {"light": [400, 420, 900, Color(1.0, 0.78, 0.5), 0.22], "flick": 0.14, "candle": [[146, 302]]},
 	"cellarium": {"light": [640, 240, 900, Color(1.0, 0.76, 0.48), 0.16], "flick": 0.12},
