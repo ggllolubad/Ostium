@@ -1,0 +1,9 @@
+# One line, one job on GitHub (workflow "Art renders"). Pushing a change of this file to sharp-4k starts a run of ALL lines: leave only what is to be drawn now.
+#   room <room>                    a fight room, 3.5 rays per unit, all three layers and its lights
+#   figures [--px 1.5] <key>...    foes from their scripts (figures_dense.py --redrawn)
+#   keepers <ky_x|folk_x>...       the abbey's people        event <id>...   event pictures
+#   cmd <name-without-spaces> <any shell command, run in the repo's root>
+# Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
+room foundry_floor
+event ships_galley
+figures jotun_thane

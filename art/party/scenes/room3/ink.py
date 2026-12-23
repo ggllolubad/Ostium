@@ -9,8 +9,9 @@ The rules of the look, the same for every room:
   tone      light is cut into a few steps with firm, slightly ragged edges (cel), a little of the smooth light kept underneath
   hatch     strokes in the half-dark, crossed in the dark; they turn with the surface (top, side, left, right)
   air       far things lose contrast and lean to the air's colour; shafts of light are laid over
-Every width is in room units, so the picture is the same at any scale."""
-import json, os, sys
+Every width is in room units, so the picture is the same at any scale.
+INK_SS=2 INK_RS=<rays per unit>: the pen draws at twice the scale and the picture is brought down at the end (smooth edges); the facts are brought up tile by tile (up.c)."""
+import ctypes, json, os, subprocess, sys, tempfile
 import numpy as np, cv2
 cv2.setNumThreads(int(os.environ.get("OMP_NUM_THREADS", "1")))
 NCH = 24
@@ -33,6 +34,25 @@ def read(f):
     if not os.path.exists(f): return None
     h = np.fromfile(f, "<i4", 3)
     return np.memmap(f, "<f4", "r", 12, (h[1], h[0], h[2]))
+
+
+def _lib():
+    here = os.path.dirname(os.path.abspath(__file__)); so = os.path.join(tempfile.gettempdir(), f"room3_up_{int(os.path.getmtime(os.path.join(here, 'up.c')))}.so")
+    if not os.path.exists(so): subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-fopenmp", "-shared", "-fPIC", "-o", so + str(os.getpid()), os.path.join(here, "up.c"), "-lm"], check=True); os.replace(so + str(os.getpid()), so)
+    return ctypes.CDLL(so)
+
+
+class Up:
+    """facts marched at rs rays per unit, read as if they had been marched at the pen's own scale: G[y0:y1, x0:x1] and G[y0:y1, x0:x1, c]"""
+    def __init__(s, raw, rs, S, X0, Y0):
+        s.raw, s.rs, s.o = raw, rs, (X0, Y0); s.shape = (int(round(raw.shape[0] * S / rs)), int(round(raw.shape[1] * S / rs)), raw.shape[2]); s.lib = _lib()
+
+    def __getitem__(s, k):
+        y, x = k[0], k[1]; y0, y1, _ = y.indices(s.shape[0]); x0, x1, _ = x.indices(s.shape[1]); H, W, n = s.shape; h, w = s.raw.shape[:2]
+        a, b = max(0, int(y0 * h / H) - 3), min(h, int(y1 * h / H) + 4); R = np.ascontiguousarray(s.raw[a:b]); out = np.empty((y1 - y0, x1 - x0, n), np.float32); f = ctypes.c_float
+        # the rows a..b only: the tile's own place is moved up by a rays (a whole number of rays, so the sampling is the same)
+        s.lib.up(R.ctypes.data_as(ctypes.c_void_p), w, b - a, n, W, ctypes.c_int(H), x0, y0, x1 - x0, y1 - y0, f(s.rs), f(s.o[0]), f(s.o[1]), out.ctypes.data_as(ctypes.c_void_p), h, a)
+        return out if len(k) < 3 else out[..., k[2]]
 
 
 _N = {}
@@ -146,7 +166,9 @@ def main():
     X0, Y0 = (float(sys.argv[6]), float(sys.argv[7])) if len(sys.argv) > 7 else (0, 0)
     L = dict(LOOK, **json.load(open(look))); G, R, A = read(pre + ".g"), read(pre + ".r") if grp == 0 else None, read(pre + ".s") if grp == 0 else None
     Vl = read(pre + ".v") if grp == 0 else None
-    H, W = G.shape[:2]; img = np.zeros((H, W, 4 if grp else 3), np.uint8); T, M = 1100, int(24 * S); ox, oy = int(X0 * S), int(Y0 * S)
+    SS = int(os.environ.get("INK_SS", "1")); RS = float(os.environ.get("INK_RS", S)); raw = G; OS = S
+    if SS > 1 or RS != S: S = S * SS; G = Up(raw, RS, S, X0, Y0); R = Up(R, RS, S, X0, Y0) if R is not None else None
+    H, W = G.shape[:2]; img = np.zeros((H, W, 4 if grp else 3), np.uint8); T, M = 1100 if SS < 2 else 1400, int(24 * S); ox, oy = int(X0 * S), int(Y0 * S)
     if A is not None:
         A = cv2.GaussianBlur(np.array(A[..., 0]), (0, 0), 1.6)
     if Vl is not None:
@@ -157,12 +179,13 @@ def main():
         if L["streaks"]: SG = fx.segs(L)
         bf = os.path.splitext(pre)[0] + ".bloom.npy"
         if L["bloom"] and grp == 0:
-            BL = fx.bloom(G, S, L)
+            BL = fx.bloom(raw, RS, L)
             for o in "12":
                 g2 = read(pre[:-1] + o + ".g")
-                if g2 is not None and g2.shape == G.shape: BL = (BL[0] + fx.bloom(g2, S, L)[0], BL[1])
+                if g2 is not None and g2.shape == raw.shape: BL = (BL[0] + fx.bloom(g2, RS, L)[0], BL[1])
             np.save(bf, BL[0])
-        elif L["bloom"] and os.path.exists(bf): BL = (np.load(bf), max(1, int(round(S / .5))))
+        elif L["bloom"] and os.path.exists(bf): BL = (np.load(bf), max(1, int(round(RS / .5))))
+        if BL is not None: BL = (BL[0], BL[1] * S / RS)
     for ty0 in range(0, H, T):
         for tx0 in range(0, W, T):
             ty, tx, ty2, tx2 = ty0, tx0, min(H, ty0 + T), min(W, tx0 + T)
@@ -202,6 +225,14 @@ def main():
             if grp:
                 own = (np.floor(g[..., 4] / 1000) == grp); al = np.clip(1.2 - near(own) / (.5 * S * L["line"][1]), 0, 1); al = np.where(own, 1, al)
                 img[ty:ty2, tx:tx2, 3] = (al[sy, sx] * 255).astype(np.uint8)
+    if SS > 1:   # down to the picture's own size: colours weighed by how solid each point is
+        w, h = int(round(W / SS)), int(round(H / SS))
+        if grp:
+            a = cv2.resize(img[..., 3].astype(np.float32), (w, h), interpolation=cv2.INTER_AREA); q = np.zeros((h, w, 4), np.uint8); q[..., 3] = (a + .5).astype(np.uint8)
+            for c in range(3): q[..., c] = np.clip(cv2.resize(img[..., c].astype(np.float32) * img[..., 3], (w, h), interpolation=cv2.INTER_AREA) / np.maximum(a, 1e-3) + .5, 0, 255) * (a > .4)
+            img = q
+        else: img = cv2.resize(img, (w, h), interpolation=cv2.INTER_AREA)
+        W, H = w, h
     cv2.imwrite(out, img, [cv2.IMWRITE_PNG_COMPRESSION, 3]); print("inked", out, W, H)
 
 
