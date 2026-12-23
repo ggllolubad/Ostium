@@ -926,6 +926,7 @@ func note(text: String, hold := 4.0) -> void:
 	box.add_child(l)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.z_index = 30
+	box.add_to_group("yard_note")
 	add_child(box)
 	box.reset_size()
 	box.position = Vector2(800 - box.size.x / 2, 1000 - box.size.y - (190 if place == "garth" and panel == null else 40))   # in the yard, over the company's faces
@@ -1079,6 +1080,8 @@ func open_panel(shop: String, focus := -1) -> void:
 			s.outline.visible = false
 	hover_id = ""
 	hud.visible = false
+	for n in get_tree().get_nodes_in_group("yard_note"):   # a note from the yard does not lie across the panel
+		n.queue_free()
 	panel = ShopPanel.new()
 	panel.hub = self
 	panel.shop = shop
