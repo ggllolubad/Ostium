@@ -1591,7 +1591,7 @@ module.exports = {
   heroes: [
     { key: 'mire_mother', name: 'The Mire Mother', tier: 'ruler', w: 1600, h: 1600, flip: true, build: mireMother },
     { key: 'bog_troll', name: 'Bog Troll', tier: 'elite', w: 1100, h: 1400, flip: true, build: require('./bog_troll').bogTroll },
-    { key: 'coven_mother', name: 'Coven Mother', tier: 'elite', w: 1100, h: 1400, flip: true, build: covenMother },
+    { key: 'coven_mother', name: 'Coven Mother', tier: 'elite', w: 1100, h: 1400, flip: true, build: require('./coven_mother').covenMother },
     { key: 'bog_body', name: 'Bog Body', tier: 'human', w: 600, h: 820, flip: true, build: require('./bog_body').bogBody },
     { key: 'fen_hag', name: 'Fen Hag', tier: 'human', w: 600, h: 820, flip: true, build: require('./fen_hag').fenHag },
     { key: 'mire_toad', name: 'Mire Toad', tier: 'small', w: 600, h: 820, flip: true, build: require('./mire_toad').mireToad },
