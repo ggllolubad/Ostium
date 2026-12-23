@@ -20,7 +20,8 @@ function arcSmith() {
   f.joint('thigh_n', HN, 'pelvis').joint('shin_n', KN, 'thigh_n').joint('foot_n', AN, 'shin_n').joint('thigh_f', HF, 'pelvis').joint('shin_f', KF, 'thigh_f').joint('foot_f', AF, 'shin_f').joint('hammer', CN, 'hand_n').joint('arc', [206, 56], 'hammer').joint('rod', [232, 452], 'pelvis').joint('apron', [326, 452], 'pelvis').joint('mask', [352, 186], 'head');
 
   // ---- the earthing rod at his hip: copper, bound with tarred cord, its foot trailing
-  f.bone('rod'); { const l = [[238, 448], [222, 540], [200, 640]]; G.floor(f, [272, GY - 3], 176, 10, { bits: 8 }); G.bar(f, l, 7.6, P.copper); for (const t of [0.1, 0.16, 0.22, 0.28]) { const q = lp(l[0], l[2], t, 0); f.line([add(q, [-6, -2]), add(q, [6, 3])], 4.6, INK); f.line([add(q, [-5, -2]), add(q, [5, 3])], 2.4, '#8a7752'); } f.flat(ell([199, 645], 6.4, 8, 0.2, 9), '#231817', { stroke: INK, sw: 1.6 }); G.fern(f, [204, 620], -1.4, 20, 2, { metal: true, depth: 3 }); }
+  f.bone('root'); G.floor(f, [272, GY - 3], 176, 10, { bits: 8 });
+  f.bone('rod'); { const l = [[238, 448], [222, 540], [200, 640]]; G.bar(f, l, 7.6, P.copper); for (const t of [0.1, 0.16, 0.22, 0.28]) { const q = lp(l[0], l[2], t, 0); f.line([add(q, [-6, -2]), add(q, [6, 3])], 4.6, INK); f.line([add(q, [-5, -2]), add(q, [5, 3])], 2.4, '#8a7752'); } f.flat(ell([199, 645], 6.4, 8, 0.2, 9), '#231817', { stroke: INK, sw: 1.6 }); G.fern(f, [204, 620], -1.4, 20, 2, { metal: true, depth: 3 }); }
 
   // ---- far arm: reaching, bare to the glove
   F3.limb2(f, SF, EF, WF, [48, 40, 29, 34, 21], far, ['upperarm_f', 'forearm_f'], { after: ({ pv, h }) => { G.fern(f, pv(0.86, 0), Math.atan2(EF[1] - WF[1], EF[0] - WF[0]), 22, 1.5, { depth: 4 }); } });

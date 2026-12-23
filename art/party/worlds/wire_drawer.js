@@ -1,6 +1,6 @@
 // World V, the Wire-Drawer, redrawn (2026-12-23). "He drew bronze into wire for the automata. The storm runs down every inch he ever made."
 // Hauling wire is done with the back, so he is all lean: heels dug, seat low, the draw-tongs locked in both fists at his belly and the hot
-// length running down from their jaws to a staple in the floor. Everything he ever drew he still carries, two great hanks of it slung on his
+// length just drawn springing away from their jaws, live, its end curling on the floor. Everything he ever drew he still carries, two great hanks of it slung on his
 // shoulders, and in places it has gone into him. The steel plate with its graded holes hangs on his chest like a breastplate.
 // Built facing right, chest turned to us: near = his right. Layers: far hank, far leg, trunk, near leg, apron, belt, plate, head, far arm,
 // near hank, tongs and wire, near arm, the hank's top strands over the shoulder. Bones as before.
@@ -25,8 +25,6 @@ function wireDrawer() {
   const tie = (p, a, w, c = P.copper) => { for (let k = -1; k <= 1; k++) { const F = frame(add(p, rot([k * 8.6, 0], a)), a, 1); f.line(F([[1, -w], [-3, 0], [1, w]]), 10, INK); f.line(F([[1, -w], [-3, 0], [1, w]]), 6.4, c.c); f.line(F([[1, w * 0.1], [2, w * 0.8]]), 1.8, c.h); f.line(F([[1, -w * 0.8], [-1, -w * 0.2]]), 1.8, c.h, { op: 0.6 }); } };
 
   f.bone('root'); G.floor(f, [600, GY - 4], 380, 19, { bits: 9 });
-  { // the staple in the floor, where the wire is made fast
-    const c = [1034, GY - 12]; f.flat([[978, GY - 8], [1000, GY - 18], [1072, GY - 18], [1090, GY - 7], [1080, GY], [984, GY]], P.iron.c, { stroke: INK, sw: 3.4 }); f.line([[996, GY - 14], [1072, GY - 14]], 2.4, P.iron.h, { op: 0.7 }); const l = [[1012, GY - 14], [1012, GY - 44], [1034, GY - 58], [1056, GY - 44], [1056, GY - 14]]; f.line(l, 17, INK); f.line(l, 11, P.iron.c); f.line(l.map(q => add(q, [2, -2])), 2.6, P.iron.h, { op: 0.8 }); G.rivets(f, [[990, GY - 10], [1078, GY - 10]], 4, P.iron); }
 
   // ---- far hank, over the far shoulder
   f.bone('coil_f'); hank([540, 640], 116, 222, -0.1, 15, true); tie([640, 700], 1.5, 26, P.sootbronze); tie([560, 850], 0.2, 26, P.sootbronze);
@@ -88,8 +86,8 @@ function wireDrawer() {
 
   // ---- the tongs: long reins closed by a ring he has slid up; the hooked jaw; the wire
   const ta = Math.atan2(EN_[1] - JW[1], EN_[0] - JW[0]), T = frame(CN, Math.atan2(JW[1] - CN[1], JW[0] - CN[0]), 1), L0 = E.len(sub(JW, CN));
-  f.bone('wire'); { const a = JW, b = [1034, GY - 54], n = 16, l = Array.from({ length: n + 1 }, (_, i) => { const t = i / n; return add(lerp(a, b, t), [Math.sin(t * Math.PI) * -7, Math.sin(t * Math.PI) * 9]); }); G.aura(f, lerp(a, b, 0.06), 80, 0.4, HOT.mid); strand(l, 8.4, [0, 6]); strand(l, 0.01); f.line(l.slice(5, 9), 5, HOT.mid, { op: 0.85 }); f.line(l.slice(8, 11), 3.4, HOT.deep, { op: 0.8 });
-    for (let k = 0; k < 4; k++) { const e = ell([1034, GY - 54 + k * 4], 15, 8, 0.5 + k * 0.2, 12); strand([...e, e[0]], 5); } strand([[1044, GY - 50], [1070, GY - 66], [1078, GY - 90]], 5); G.sparks(f, add(a, [10, 14]), 0.2, 3.4, 13, 14, 78, 1.4); }
+  f.bone('wire'); { // the length he has just drawn: it springs away from the jaws, sweeps down to the floor and will not lie still at the end
+    const c = [JW, [724, 948], [780, 1034], [842, 1126], [910, 1214], [972, 1286], [1024, 1326], [1062, 1322], [1074, 1286], [1052, 1258], [1026, 1270]]; G.aura(f, lerp(c[0], c[1], 0.3), 80, 0.4, HOT.mid); strand(c, 8.4, [0, 4]); f.line(c.slice(3, 5), 5, HOT.mid, { op: 0.85 }); f.line(c.slice(4, 6), 3.4, HOT.deep, { op: 0.8 }); f.line(c.slice(8), 4.4, HOT.hot); G.sparks(f, c[10], 2.8, 2.6, 10, 8, 52, 1.3); G.sparks(f, add(c[0], [10, 14]), 0.2, 3.4, 13, 14, 78, 1.4); }
   f.bone('tongs'); for (const s of [-1, 1]) { const l = T([[-74, s * 20], [-46, s * 15], [0, s * 9], [80, s * 9], [L0 - 66, s * 5], [L0 - 50, -s * 8], [L0 - 26, -s * 21], [L0 - 4, -s * 17], [L0 + 14, -s * 6]]); f.line(l, 17, INK); f.line(l, 12, P.iron.c); f.line(l.slice(6), 12, HOT.deep, { op: 0.8 }); f.line(l.map(q => add(q, [2, -2.4])), 2.8, P.iron.h, { op: 0.75 }); f.line(l.map(q => add(q, [-2.6, 3])), 3, P.iron.dd, { op: 0.7 }); } G.rivets(f, T([[L0 - 58, 0]]), 8, P.iron); { const l = T([[52, -22], [58, 0], [52, 22]]); f.line(l, 16, INK); f.line(l, 10.6, P.brass.c); f.line(l.map(q => add(q, [2, -2])), 2.4, P.brass.h); } { const c = T([[-70, 21], [-86, 12], [-87, -9], [-71, -20]]); f.line(c, 13, INK); f.line(c, 8, P.iron.l); }
   const gA = Math.atan2(JW[1] - CN[1], JW[0] - CN[0]);
   f.bone('hand_f'); H(() => F2.grip(f, CF, gA + Math.PI, WF, 46, LE(glove, { inkW: 1.8, inkHeavy: 3.4 }), { nails: false, back: true, wrist: 20 })); f.bone('forearm_f'); { const t = (a, x) => lp(EF, WF, a, x), l = [t(0.6, 36), t(0.68, 0), t(0.6, -36)]; f.part([t(0.6, 36), t(1.06, 30), t(1.06, -30), t(0.6, -36), t(0.68, 0)], LE(glove)); f.line(l, 13, INK); f.line(l, 8.4, glove.l); }
