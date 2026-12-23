@@ -143,6 +143,18 @@ module.exports = function Town3D(K, cam, EM) {
     unit(b, [f], [], { c: [u0, v0 + h / 2, z - 0.1], bias: -0.4 });
   }
 
+  // bare oak (2026-12-22): grain running the length of the piece, a drying shake, a knot the grain bends round, the arris
+  // rubbed pale along its lit edge. Every timber or plank face that carries no drawing of its own gets it.
+  function woodFace(x) {
+    if (x.pxm < 9) return ''; const W_ = x.umax - x.umin, H_ = x.vmax, along = W_ >= H_, L = along ? W_ : H_, T_ = along ? H_ : W_, r = rng((x.seed || 5) * 31 + 7); let s = '';
+    const pt = (a, b) => along ? x.P(x.umin + a, b, 0.003) : x.P(x.umin + b, a, 0.003), n = Math.max(2, Math.min(9, Math.round(T_ / 0.035))), kn = r() < 0.6 ? [L * (0.2 + r() * 0.6), T_ * (0.3 + r() * 0.4)] : null;
+    for (let i = 0; i < n; i++) { const b0 = T_ * (i + 0.5 + (r() - 0.5) * 0.5) / n, a0 = r() * L * 0.3, a1 = L * (0.55 + r() * 0.45), m = Math.max(3, Math.min(12, Math.round((a1 - a0) / 0.14))); let d = '';
+      for (let j = 0; j <= m; j++) { const a = a0 + (a1 - a0) * j / m; let b = b0 + Math.sin(a * 5 + i) * T_ * 0.02; if (kn) { const dd = (a - kn[0]) / 0.09, e = b - kn[1]; b += Math.sign(e || 1) * Math.exp(-dd * dd) * Math.max(0, 0.035 - Math.abs(e) * 0.4); } const p = pt(a, Math.max(0.003, Math.min(T_ - 0.003, b))); if (p) d += (d ? ' L' : 'M') + f1(p[0]) + ' ' + f1(p[1]); }
+      if (d.includes('L')) s += `<path d="${d}" fill="none" stroke="${i % 3 ? mix(x.col, '#050304', 0.6) : mix(x.col, '#c8a878', 0.3)}" stroke-width="${f1(x.lw * (i === 1 ? 0.8 : 0.4))}" opacity="${i === 1 ? 0.85 : 0.55}"/>`; }
+    if (kn && x.pxm > 20) { const p = pt(...kn); if (p) s += `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1((along ? 0.022 : 0.013) * x.pxm)}" ry="${f1((along ? 0.013 : 0.022) * x.pxm)}" fill="${mix(x.col, '#050304', 0.65)}"/>`; }
+    const e0 = pt(0.01, T_ - 0.006), e1 = pt(L - 0.01, T_ - 0.006); if (e0 && e1) s += seg([e0, e1], x.lw * 0.6, mix(x.col, '#e8cfa4', 0.35), 0.6);
+    return s; }
+
   // ---- drawing a face: lit by the moon, mottled, its decoration clipped to it, inked round
   function faceCtx(b, f, q) {
     const n = f.n; const ey = Math.abs(n[1]) < 0.95 ? norm(sub([0, 1, 0], mul(n, n[1]))) : [0, 0, 1];
@@ -175,6 +187,7 @@ module.exports = function Town3D(K, cam, EM) {
     x.col = col; x.seed = Math.floor(Math.abs(cW[0] * 73.1 + cW[1] * 17.3 + cW[2] * 131.7)) + 1;
     const pre = [], post = [];
     if (!under && f.mat.plaster) pre.push(mottle, wash, stains);
+    if (!under && (f.mat === mats.timber || f.mat === mats.wood) && !f.deco.length) pre.push(woodFace);
     const wall = !under && !roofy && Math.abs(f.n[1]) < 0.3 && !f.mat.emit && f.mat.tex !== false;
     if (wall) post.push(grime, eave, warmPools);
     if (wall && Math.min(...f.p.map(p => p[1])) < 0.05) post.push(LAMPS ? footIn : foot);
@@ -237,9 +250,28 @@ module.exports = function Town3D(K, cam, EM) {
       const g = Math.max(0.016, 1.5 / x.pxm) * (K0.gap || 1);
       const rp = rng(seed * 17 + 3), patch = rp() < 0.55 && x.umax - x.umin > 2.5 ? { u0: x.umin + rp() * (x.umax - x.umin - 1.6), w: 0.9 + rp() * 1.4, v0: rp() * Math.max(0.5, x.vmax - 2), h: 0.8 + rp() * 1.6, c: rp() < 0.6 ? '#8a7a5e' : '#7a7a80' } : null;
       const inPatch = (u, v) => patch && u > patch.u0 && u < patch.u0 + patch.w && v > patch.v0 && v < patch.v0 + patch.h;
-      const block = (pts, c, u, v, w, h) => { const q = x.proj(pts, 0.002); if (!q) return;
-        s += `<path d="${P2(q)}" fill="${c}" stroke="${INK}" stroke-width="${f1(x.lw * 0.45)}" stroke-opacity="0.55"/>`;
-        if (far) return; s += x.line(u + g * 2, v + h - g * 1.6, u + w - g * 2, v + h - g * 1.6, 0.003, x.lw * 0.55, mix(c, '#ffffff', 0.2), 0.6); };
+      // one stone, laid (2026-12-22, the redraw): its edge knocked about, never ruled; a worn lit arris along the top and
+      // the left, a shadowed foot where it overhangs its joint, one broad cel of shade falling across it, tooling or pits on
+      // its face, and now and then a spalled corner or a crack that runs through it
+      const blockN = { k: 0 };
+      const block = (pts, c, u, v, w, h) => {
+        const rb = rng((seed * 7919 + (++blockN.k) * 104729) >>> 0), cx = u + w / 2, cy = v + h / 2;
+        if (!far && pts.length < 9) { const o = []; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.min(4, Math.max(1, Math.round(L / 0.16)));
+            const cr = Math.min(0.03, Math.min(w, h) * 0.12); o.push([a[0] + Math.sign(cx - a[0]) * cr * rb(), a[1] + Math.sign(cy - a[1]) * cr * rb()]);
+            for (let j = 1; j < n; j++) { const t = (j + (rb() - 0.5) * 0.5) / n, k = (rb() - 0.62) * 0.022; o.push([a[0] + (b[0] - a[0]) * t + (b[1] - a[1]) / (L || 1) * k, a[1] + (b[1] - a[1]) * t - (b[0] - a[0]) / (L || 1) * k]); } } pts = o; }
+        const q = x.proj(pts, 0.002); if (!q) return; const P = 'M' + q.map(p => f1(p[0]) + ' ' + f1(p[1])).join(' L') + ' Z';
+        s += `<path d="${P}" fill="${c}" stroke="${INK}" stroke-width="${f1(x.lw * 0.5)}" stroke-opacity="0.6"/>`;
+        if (far) return;
+        const ins = (t, off) => pts.map(([a, b]) => [cx + (a - cx) * t + off, cy + (b - cy) * t]);
+        { const cut = 0.35 + rb() * 0.4, sl = (rb() - 0.5) * 0.3, lo = ins(0.96, 0), ql = x.proj(lo.map(([a, b]) => [a, Math.min(b, v + h * cut + (a - cx) * sl)]), 0.0022); if (ql) s += `<path d="${P2(ql)}" fill="${mix(c, '#07080e', 0.5)}" opacity="${f1(0.2 + rb() * 0.22)}"/>`; }   // its shaded lower part
+        const up = pts.filter(p => p[1] > cy).sort((a, b) => a[0] - b[0]), dn = pts.filter(p => p[1] <= cy).sort((a, b) => a[0] - b[0]);
+        const run = (ch, dy, col, wd, op, t0, t1) => { let d = ''; const n = ch.length; for (let i = Math.floor(n * t0); i < Math.ceil(n * t1); i++) { const p = x.P(ch[i][0] + Math.sign(cx - ch[i][0]) * 0.012, ch[i][1] + dy, 0.003); if (p) d += (d ? ' L' : 'M') + f1(p[0]) + ' ' + f1(p[1]); } return d.includes('L') ? `<path d="${d}" fill="none" stroke="${col}" stroke-width="${f1(wd)}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>` : ''; };
+        s += run(up, -Math.max(0.012, g * 0.7), mix(c, '#f4ecd8', 0.34), x.lw * 0.7, 0.7, rb() * 0.25, 0.75 + rb() * 0.25) + run(dn, Math.max(0.01, g * 0.6), mix(c, '#05060a', 0.62), x.lw * 0.9, 0.6, 0, 1);
+        if (x.pxm > 26) { const k = rb();   // its face: drove-tooled, pitted, or left plain
+          if (k < 0.3 && w > 0.3) { const n = Math.min(7, Math.floor(w / 0.09)), a0 = u + w * (0.12 + rb() * 0.2); for (let j = 0; j < n; j++) { const uu = a0 + j * 0.075; if (uu > u + w * 0.88) break; s += x.line(uu, v + h * (0.25 + rb() * 0.15), uu + 0.05, v + h * (0.6 + rb() * 0.22), 0.003, x.lw * 0.35, mix(c, '#05060a', 0.5), 0.4); } }
+          else if (k < 0.62) { let d = ''; for (let j = 0, n = 2 + Math.floor(rb() * 5); j < n; j++) { const p = x.P(u + w * (0.15 + rb() * 0.7), v + h * (0.2 + rb() * 0.6), 0.003), r = Math.max(0.6, (0.006 + rb() * 0.012) * x.pxm); if (p) d += `M${f1(p[0] - r)} ${f1(p[1])} l${f1(r)} ${f1(-r * 0.7)} l${f1(r * 1.1)} ${f1(r * 0.5)} l${f1(-r * 0.8)} ${f1(r * 0.8)} Z`; } if (d) s += `<path d="${d}" fill="${mix(c, '#05060a', 0.6)}" opacity="0.6"/>`; }
+          if (rb() < 0.09) { const sg = rb() < 0.5 ? -1 : 1, ex = sg < 0 ? u + g : u + w - g, ey = v + g, a = 0.05 + rb() * Math.min(0.12, w * 0.25), b = 0.04 + rb() * h * 0.3, qs = x.proj([[ex, ey], [ex - sg * a, ey], [ex - sg * a * 0.75, ey + b * 0.45], [ex - sg * a * 0.3, ey + b * 0.6], [ex, ey + b]], 0.0032); if (qs) s += `<path d="${P2(qs)}" fill="${mix(c, '#e8dcc0', 0.16)}" stroke="${INK}" stroke-width="${f1(x.lw * 0.4)}" stroke-opacity="0.7"/>`; }   // a spalled corner, the fresh stone paler
+          if (rb() < 0.07) { let d = '', px = u + w * (0.25 + rb() * 0.5); for (let j = 0; j <= 4; j++) { const p = x.P(px, v + h * (1 - j / 4), 0.0034); if (p) d += (d ? ' L' : 'M') + f1(p[0]) + ' ' + f1(p[1]); px += (rb() - 0.5) * 0.09; } s += `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${f1(x.lw * 0.55)}" opacity="0.75"/>`; } } };
       if (K0.flint) {   // lime bed, flints in it, ashlar lacing bands
         const mq = x.proj([[x.umin - 1, -0.5], [x.umax + 1, -0.5], [x.umax + 1, x.vmax + 1], [x.umin - 1, x.vmax + 1]], 0); if (mq) s += `<path d="${P2(mq)}" fill="${mix(base, '#c8c0a8', 0.25)}"/>`;
         const r = rng(seed * 41 + 9);
@@ -309,8 +341,15 @@ module.exports = function Town3D(K, cam, EM) {
       for (let v = -0.1, k = 0; v < x.vmax + 0.36; v += 0.34, k++) { const r = rng((x.seed || 7) * 97 + k * 13 + 3);
         for (let u = x.umin - (k % 2) * 0.17 - 0.2; u < x.umax + 0.4; u += 0.34) { const rr = r(), tt = (r() - 0.5) * 0.32, lift = r();
           if (rr < 0.025) continue;   // slipped: the dark of the battens shows
-          const q = x.proj([[u + g, v - 0.05], [u + 0.34 - g, v - 0.05], [u + 0.34 - g, v + 0.36], [u + g, v + 0.36]], 0.004 + (lift < 0.1 ? 0.03 : 0));
-          if (q) s += `<path d="${P2(q)}" fill="${mix(base, tt < 0 ? '#05060a' : '#c8d0e0', Math.abs(tt))}" stroke="${INK}" stroke-width="${f1(x.lw * 0.4)}" stroke-opacity="0.6"/>`; } }
+          // each slate its own cut: the tail ragged, a corner gone, hung a little crooked; the lit edge of its thickness along
+          // the tail and the shadow it throws on the row below (2026-12-22)
+          const sk = (r() - 0.5) * 0.035, dp = (r() - 0.5) * 0.045, w = 0.34, ch = r(), tail = [[u + g, v - 0.05 + dp - sk], [u + w * 0.3, v - 0.055 + dp + (r() - 0.5) * 0.02], [u + w * 0.68, v - 0.05 + dp + (r() - 0.5) * 0.024], [u + w - g, v - 0.05 + dp + sk]];
+          if (ch < 0.1) tail.splice(3, 1, [u + w - g - 0.07, v - 0.05 + dp], [u + w - g, v + 0.04 + dp]); else if (ch > 0.92) tail.splice(0, 1, [u + g, v + 0.05 + dp], [u + g + 0.08, v - 0.045 + dp]);
+          const off = 0.004 + (lift < 0.1 ? 0.03 : 0), q = x.proj([...tail, [u + w - g, v + 0.36], [u + g, v + 0.36]], off), c = mix(rr > 0.93 ? mix(base, '#6a5a48', 0.4) : rr < 0.12 ? mix(base, '#5a6a58', 0.3) : base, tt < 0 ? '#05060a' : '#c8d0e0', Math.abs(tt));
+          if (q) { const sh = x.proj(tail.map(([a, b]) => [a, b - 0.028]).concat(tail.slice().reverse()), 0.002); if (sh) s += `<path d="${P2(sh)}" fill="#05060a" opacity="0.6"/>`;
+            s += `<path d="${P2(q)}" fill="${c}" stroke="${INK}" stroke-width="${f1(x.lw * 0.4)}" stroke-opacity="0.6"/>`;
+            const tq = tail.map(([a, b]) => x.P(a, b + 0.012, off)); if (x.pxm > 16 && tq.every(Boolean)) s += `<path d="M${tq.map(p => f1(p[0]) + ' ' + f1(p[1])).join(' L')}" fill="none" stroke="${mix(c, '#dfe6f4', 0.38)}" stroke-width="${f1(x.lw * 0.55)}" opacity="0.7"/>`;
+            if (x.pxm > 30 && lift > 0.55) { const a0 = u + w * (0.25 + r() * 0.3); s += x.line(a0, v + 0.02, a0 + 0.03, v + 0.2 + r() * 0.08, off, x.lw * 0.35, mix(c, '#05060a', 0.5), 0.5); } } } }
     }
     if (x.pxm > 7) { const r = rng((x.seed || 7) + 999); for (let i = 0; i < 7; i++) { const u = x.umin + r() * (x.umax - x.umin), v = r() * Math.min(1.8, x.vmax * 0.45), rr = 0.25 + r() * 0.55;
       const q = x.proj(Array.from({ length: 11 }, (_, k) => { const a = k / 11 * Math.PI * 2; return [u + Math.cos(a) * rr * (0.7 + r() * 0.5), v + Math.sin(a) * rr * 0.5 * (0.7 + r() * 0.5)]; }), 0.02);
