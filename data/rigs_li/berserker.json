@@ -1,0 +1,786 @@
+{
+"key": "berserker",
+"source": "worlds/world_VIII_b_berserker",
+"scale": 0.6,
+"canvas": [
+660,
+840
+],
+"ground": 822.0,
+"flip": true,
+"ink": [
+6.67,
+162.67,
+594.67,
+832.0
+],
+"full_box": [
+0.0,
+0.0,
+660.0,
+840.0
+],
+"bones": {
+"pelvis": {
+"pivot": [
+348.0,
+516.0
+],
+"parent": null
+},
+"torso": {
+"pivot": [
+336.0,
+480.0
+],
+"parent": "pelvis"
+},
+"head": {
+"pivot": [
+254.4,
+318.0
+],
+"parent": "torso"
+},
+"upperarm_n": {
+"pivot": [
+324.0,
+336.0
+],
+"parent": "torso"
+},
+"forearm_n": {
+"pivot": [
+392.4,
+445.2
+],
+"parent": "upperarm_n"
+},
+"hand_n": {
+"pivot": [
+388.8,
+540.0
+],
+"parent": "forearm_n"
+},
+"upperarm_f": {
+"pivot": [
+214.8,
+366.0
+],
+"parent": "torso"
+},
+"forearm_f": {
+"pivot": [
+180.0,
+451.2
+],
+"parent": "upperarm_f"
+},
+"hand_f": {
+"pivot": [
+172.8,
+537.6
+],
+"parent": "forearm_f"
+},
+"thigh_n": {
+"pivot": [
+376.8,
+523.2
+],
+"parent": "pelvis"
+},
+"shin_n": {
+"pivot": [
+462.0,
+646.8
+],
+"parent": "thigh_n"
+},
+"foot_n": {
+"pivot": [
+526.8,
+774.0
+],
+"parent": "shin_n"
+},
+"thigh_f": {
+"pivot": [
+320.4,
+528.0
+],
+"parent": "pelvis"
+},
+"shin_f": {
+"pivot": [
+217.2,
+633.6
+],
+"parent": "thigh_f"
+},
+"foot_f": {
+"pivot": [
+180.0,
+774.0
+],
+"parent": "shin_f"
+},
+"axe_n": {
+"pivot": [
+388.8,
+540.0
+],
+"parent": "hand_n"
+},
+"axe_f": {
+"pivot": [
+172.8,
+537.6
+],
+"parent": "hand_f"
+},
+"pelt": {
+"pivot": [
+331.2,
+312.0
+],
+"parent": "torso"
+},
+"hood": {
+"pivot": [
+240.0,
+252.0
+],
+"parent": "head"
+}
+},
+"layers": [
+{
+"name": "00_root",
+"bone": "root",
+"z": 0,
+"pos": [
+81.6,
+813.6
+],
+"size": [
+514.0,
+18.67
+]
+},
+{
+"name": "01_pelt",
+"bone": "pelt",
+"z": 1,
+"pos": [
+259.8,
+276.0
+],
+"size": [
+272.67,
+473.33
+]
+},
+{
+"name": "02_axe_f",
+"bone": "axe_f",
+"z": 2,
+"pos": [
+6.6,
+535.8
+],
+"size": [
+232.67,
+169.33
+]
+},
+{
+"name": "03_upperarm_f",
+"bone": "upperarm_f",
+"z": 3,
+"pos": [
+156.6,
+347.4
+],
+"size": [
+86.67,
+127.33
+]
+},
+{
+"name": "04_forearm_f",
+"bone": "forearm_f",
+"z": 4,
+"pos": [
+149.4,
+428.4
+],
+"size": [
+55.33,
+116.0
+]
+},
+{
+"name": "05_hand_f",
+"bone": "hand_f",
+"z": 5,
+"pos": [
+143.4,
+525.0
+],
+"size": [
+62.0,
+57.33
+]
+},
+{
+"name": "06_thigh_f",
+"bone": "thigh_f",
+"z": 6,
+"pos": [
+187.8,
+485.4
+],
+"size": [
+172.67,
+177.33
+]
+},
+{
+"name": "07_shin_f",
+"bone": "shin_f",
+"z": 7,
+"pos": [
+160.8,
+605.4
+],
+"size": [
+88.67,
+180.67
+]
+},
+{
+"name": "08_foot_f",
+"bone": "foot_f",
+"z": 8,
+"pos": [
+160.8,
+756.6
+],
+"size": [
+38.67,
+29.33
+]
+},
+{
+"name": "09_shin_f",
+"bone": "shin_f",
+"z": 9,
+"pos": [
+160.2,
+640.2
+],
+"size": [
+89.33,
+130.67
+]
+},
+{
+"name": "10_thigh_f",
+"bone": "thigh_f",
+"z": 10,
+"pos": [
+245.4,
+540.0
+],
+"size": [
+35.33,
+45.33
+]
+},
+{
+"name": "11_foot_f",
+"bone": "foot_f",
+"z": 11,
+"pos": [
+93.6,
+731.4
+],
+"size": [
+126.0,
+93.33
+]
+},
+{
+"name": "12_thigh_f",
+"bone": "thigh_f",
+"z": 12,
+"pos": [
+211.8,
+542.4
+],
+"size": [
+77.33,
+106.0
+]
+},
+{
+"name": "13_thigh_n",
+"bone": "thigh_n",
+"z": 13,
+"pos": [
+325.8,
+486.6
+],
+"size": [
+166.67,
+191.33
+]
+},
+{
+"name": "14_shin_n",
+"bone": "shin_n",
+"z": 14,
+"pos": [
+430.8,
+616.2
+],
+"size": [
+116.0,
+170.67
+]
+},
+{
+"name": "15_foot_n",
+"bone": "foot_n",
+"z": 15,
+"pos": [
+507.6,
+755.4
+],
+"size": [
+38.67,
+32.0
+]
+},
+{
+"name": "16_shin_n",
+"bone": "shin_n",
+"z": 16,
+"pos": [
+433.8,
+643.8
+],
+"size": [
+110.0,
+133.33
+]
+},
+{
+"name": "17_foot_n",
+"bone": "foot_n",
+"z": 17,
+"pos": [
+441.0,
+732.0
+],
+"size": [
+126.0,
+92.67
+]
+},
+{
+"name": "18_thigh_n",
+"bone": "thigh_n",
+"z": 18,
+"pos": [
+411.0,
+513.6
+],
+"size": [
+71.33,
+118.67
+]
+},
+{
+"name": "19_torso",
+"bone": "torso",
+"z": 19,
+"pos": [
+179.4,
+297.6
+],
+"size": [
+244.67,
+260.0
+]
+},
+{
+"name": "20_pelvis",
+"bone": "pelvis",
+"z": 20,
+"pos": [
+312.0,
+489.6
+],
+"size": [
+75.33,
+143.33
+]
+},
+{
+"name": "21_head",
+"bone": "head",
+"z": 21,
+"pos": [
+142.2,
+205.2
+],
+"size": [
+178.0,
+234.67
+]
+},
+{
+"name": "22_torso",
+"bone": "torso",
+"z": 22,
+"pos": [
+192.6,
+363.0
+],
+"size": [
+110.67,
+94.0
+]
+},
+{
+"name": "23_pelt",
+"bone": "pelt",
+"z": 23,
+"pos": [
+180.6,
+296.4
+],
+"size": [
+152.0,
+152.67
+]
+},
+{
+"name": "24_hood",
+"bone": "hood",
+"z": 24,
+"pos": [
+61.8,
+162.6
+],
+"size": [
+283.33,
+227.33
+]
+},
+{
+"name": "25_axe_n",
+"bone": "axe_n",
+"z": 25,
+"pos": [
+322.8,
+543.0
+],
+"size": [
+254.67,
+190.0
+]
+},
+{
+"name": "26_upperarm_n",
+"bone": "upperarm_n",
+"z": 26,
+"pos": [
+289.2,
+298.8
+],
+"size": [
+130.67,
+176.0
+]
+},
+{
+"name": "27_forearm_n",
+"bone": "forearm_n",
+"z": 27,
+"pos": [
+355.8,
+416.4
+],
+"size": [
+70.0,
+131.33
+]
+},
+{
+"name": "28_upperarm_n",
+"bone": "upperarm_n",
+"z": 28,
+"pos": [
+338.4,
+385.2
+],
+"size": [
+69.33,
+60.0
+]
+},
+{
+"name": "29_forearm_n",
+"bone": "forearm_n",
+"z": 29,
+"pos": [
+361.8,
+499.2
+],
+"size": [
+56.67,
+51.33
+]
+},
+{
+"name": "30_pelt",
+"bone": "pelt",
+"z": 30,
+"pos": [
+259.8,
+280.8
+],
+"size": [
+150.0,
+128.0
+]
+},
+{
+"name": "31_hand_n",
+"bone": "hand_n",
+"z": 31,
+"pos": [
+357.0,
+532.2
+],
+"size": [
+69.33,
+86.67
+]
+},
+{
+"name": "upperarm_n_rim",
+"bone": "upperarm_n",
+"z": 25.6,
+"pos": [
+360.67,
+454.0
+],
+"size": [
+59.33,
+22.0
+]
+},
+{
+"name": "forearm_n_rim",
+"bone": "forearm_n",
+"z": 25.6,
+"pos": [
+360.67,
+415.33
+],
+"size": [
+48.67,
+30.67
+]
+},
+{
+"name": "forearm_n_rim2",
+"bone": "forearm_n",
+"z": 26.6,
+"pos": [
+368.67,
+534.67
+],
+"size": [
+43.33,
+14.67
+]
+},
+{
+"name": "hand_n_rim",
+"bone": "hand_n",
+"z": 26.6,
+"pos": [
+370.0,
+531.33
+],
+"size": [
+38.0,
+12.0
+]
+},
+{
+"name": "upperarm_f_rim",
+"bone": "upperarm_f",
+"z": 2.6,
+"pos": [
+156.67,
+454.67
+],
+"size": [
+44.0,
+21.33
+]
+},
+{
+"name": "forearm_f_rim",
+"bone": "forearm_f",
+"z": 2.6,
+"pos": [
+162.67,
+427.33
+],
+"size": [
+41.33,
+27.33
+]
+},
+{
+"name": "forearm_f_rim2",
+"bone": "forearm_f",
+"z": 3.6,
+"pos": [
+156.67,
+528.67
+],
+"size": [
+35.33,
+17.33
+]
+},
+{
+"name": "hand_f_rim",
+"bone": "hand_f",
+"z": 3.6,
+"pos": [
+160.0,
+524.0
+],
+"size": [
+31.33,
+18.0
+]
+},
+{
+"name": "thigh_n_rim",
+"bone": "thigh_n",
+"z": 12.6,
+"pos": [
+436.67,
+636.0
+],
+"size": [
+57.33,
+43.33
+]
+},
+{
+"name": "shin_n_rim",
+"bone": "shin_n",
+"z": 12.6,
+"pos": [
+429.33,
+614.67
+],
+"size": [
+50.0,
+47.33
+]
+},
+{
+"name": "shin_n_rim2",
+"bone": "shin_n",
+"z": 13.6,
+"pos": [
+494.67,
+733.33
+],
+"size": [
+52.67,
+54.67
+]
+},
+{
+"name": "foot_n_rim",
+"bone": "foot_n",
+"z": 13.6,
+"pos": [
+490.0,
+730.67
+],
+"size": [
+44.0,
+16.0
+]
+},
+{
+"name": "thigh_f_rim",
+"bone": "thigh_f",
+"z": 5.6,
+"pos": [
+187.33,
+633.33
+],
+"size": [
+52.67,
+30.67
+]
+},
+{
+"name": "shin_f_rim",
+"bone": "shin_f",
+"z": 5.6,
+"pos": [
+202.0,
+604.0
+],
+"size": [
+46.67,
+39.33
+]
+},
+{
+"name": "shin_f_rim2",
+"bone": "shin_f",
+"z": 6.6,
+"pos": [
+158.67,
+734.0
+],
+"size": [
+55.33,
+53.33
+]
+},
+{
+"name": "foot_f_rim",
+"bone": "foot_f",
+"z": 6.6,
+"pos": [
+164.67,
+730.67
+],
+"size": [
+46.67,
+13.33
+]
+}
+],
+"relit": true,
+"px": 1.5
+}
