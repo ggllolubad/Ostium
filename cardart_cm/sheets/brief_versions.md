@@ -25,3 +25,7 @@ Look at every changed version at 1120 px and at 560 px, crop the changed place a
 - Frost hit: an uneven burst from one point, turned with the blow; never a level band with spikes above and icicles below, never points facing each other (a jaw).
 - Void hole: ragged, not square, not a wide slit (an eye); a void ring is closed all round.
 - Curing one version must not make it fall behind its five sisters: look at all six side by side at the end, and at 1120 px on each one you changed.
+**Added after the fifth look (settles "rope" against "scraps"):**
+- A thrown strand is one body, but never even: thin at the source, thickest at least three times the thinnest, one or two slits of air in it, drops beside it, widening into its splash.
+- Runs on a robe start AT the splash and end in a drop; no ticks that hang free.
+- Every version shows its own element first and largest (Blotting Sand's water once showed a bolt after a repair: look at the element's name for every version you render).
