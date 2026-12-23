@@ -58,4 +58,4 @@ function wrecker() {
   f.bone('hand_f'); A.fist(f, J.WF, add(J.WF, [-3, -17]), cA + Math.PI, 45, sk5(dim(C.skin, 0.16)), { lk: 1.08, thumb: false });
   return A.tidy(f);
 }
-module.exports = { build: wrecker, heroes: [{ key: 'wrecker', name: 'Wrecker', tier: 'human', w: 600, h: 820, flip: true, build: wrecker }] };
+module.exports = { build: wrecker, heroes: [{ key: 'wrecker', name: 'Wrecker', tier: 'human', w: 720, h: 820, flip: true, build: wrecker }] };
