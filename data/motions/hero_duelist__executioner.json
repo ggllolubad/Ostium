@@ -47,8 +47,8 @@
      "torso": 10,
      "head": -2,
      "upperarm_n": -64.9,
-     "forearm_n": 55.8,
-     "hand_n": -31.7
+     "forearm_n": 55.2,
+     "hand_n": -29.4
     }
    },
    {
@@ -66,8 +66,8 @@
     "b": {
      "torso": 14,
      "upperarm_n": -24.9,
-     "forearm_n": 85.8,
-     "hand_n": -36.7
+     "forearm_n": 85.2,
+     "hand_n": -34.4
     }
    }
   ],

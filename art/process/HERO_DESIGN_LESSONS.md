@@ -114,3 +114,21 @@ These cost the most rounds. Check for them before sending a look to review.
   - Keep each keyed angle within a half turn of the key before it, or the arm spins the long way round. Where the desired path is the long way (cocking a throw up over the crown), add an in-between key.
   - A far arm hanging on the far side is drawn behind the torso. Clips that bring it in front of the chest (a hug, a shake) or behind the head need z overrides, worked out from the new layer list, not hard-coded layer numbers.
   - Update the abbey (hub) poses and card poses that were built on the old rest, then run the motion audit (`tests/motion_audit.gd`, headless) and compare it with the audit of the old rig.
+
+## Cloth, arms and hands at the newest standard (hero pass, 7 blind review rounds, Dec 22 2026)
+- **Cloth hangs from a body.** Draw the garment as one outline over a real trunk (breast, girdled waist, hip, one eased knee), then let the folds start where the body holds the cloth: gathers at the belt, swags between the shoulders, long falls from the hip and the knee. Even vertical lines from top to hem read as a slab. Tools: `gown`, `upperSleeve`, `wideSleeve`, `cowl` in `art/party/worlds/kit_vessel2.js`.
+- **A fold is a trough, a dark core and a broad lit plane** (`fold()` in kit_vessel2.js). A thin pale line beside a dark one reads as chalk.
+- **No airbrush on cloth.** A soft round glow on a thigh or knee reads as a blur spot. Use a lit shape with an edge (`plane()`).
+- **Where one cloth runs on into another, ink only the free edges** (`open()`). An outline all the way round makes a sleeve look like a separate pod.
+- **Every arm shows shoulder, elbow, forearm.** Three of the four review rounds were spent on this: forearms leaving a sleeve with no elbow, a far arm starting behind the head, a near arm laid on like a sausage. Show the cloth drawn tight over the elbow's point, and let the forearm be its full length.
+- **A hand holds things with jointed fingers** (`hand6` in kit_vessel.js, the hand helper in kit_touch2.js), round the object, not beside it. Anything hanging from a hand hangs plumb from a cord over a finger or wrist.
+- **Belts curve round the waist and end at the outline.** A straight bar with ends past the hips reads as a plank.
+- **Two legs are never the same leg twice.** One takes the weight, the other is eased, and their wear differs.
+- **Reads-as traps found this time:** a ribbed shoulder cape read as a shell and then a pumpkin (keep it short over the arm, long down the back); a round bowl with a flared neck guard read as a 1940s German helmet (a sallet needs its long tail, keel and eye slit); a sack hood with a standing point reads as a Klansman's (round it down); a flat-topped veil read as a lampshade.
+- **After a redraw:** `figures_dense.py --redrawn`, `hub_poses.py`, `hero_motions.py`, `lint.py`, `portraits_from_rig.py`, then `tests/motion_audit.gd` against the old audit. Layer names change, so the motions must be written again even when no pivot moved.
+- **Straps carry weight, so they run whole.** A pack harness or satchel strap starts at a ring or buckle on the load, goes over
+  or round the body, and comes back to another ring; the cloth is dragged into folds where it bites (`hideBand` in kit_touch2.js).
+- **A bare arm has a shoulder cap, biceps over triceps, a blunt elbow and a forearm fullest just below it** (`bareArm` with
+  `swell: true`). Straight edges meeting in a sharp V is the fault reviewers name first.
+- **A bare chest is turned with the body:** breast, arch of the ribs, hollow belly, each a plane with an edge, the far side in shade.
+- **An open coat has two fronts.** Draw the far one too: it covers the root of the far arm.

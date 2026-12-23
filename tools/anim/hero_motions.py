@@ -625,30 +625,34 @@ def elementalist():
 
 
 # ------------------------------------------------------------------ the Hexweaver: pin raised in the far hand, poppet in the near
-# The poppet stays where she holds it at rest so the pin lands in its chest (upperarm_f 0, forearm_f +32, hand_f -47).
+# The poppet stays where she holds it at rest so the pin lands in its chest.
 def hexweaver():
     d = common(0.7, death_arms={"upperarm_n": 20, "forearm_n": 20, "upperarm_f": 40, "forearm_f": 50})
     d["dyn"] = {"skirt": "skirt"}
+    # the pin arm in screen directions (the redrawn arm of 2026-12-22 rises from its own shoulder beside the neck): wound
+    # up over the crown, then driven down so the pin lands in the poppet's chest
+    W = lambda up, fore, pin=40: arm("hexweaver", "f", up, fore, "pin", pin)
+    ST = W(-92, 21, 104)
     d["idle"] = clip(2.2, [
         K(0.0, pel=[0, 0], b={"torso": 0, "head": 0, "forearm_f": 0, "hand_n": 0, "poppet": 0}),
         K(0.3, pel=[1, 3], b={"torso": 1, "head": -3, "forearm_f": -4, "hand_n": 3, "poppet": 4}),
         K(0.6, pel=[0, 1], b={"torso": 0.5, "head": 2, "forearm_f": 2, "hand_n": -2, "poppet": -3}),
     ], loop=True, plant=True)
     d["stab"] = clip(0.75, [
-        K(0.34, "out", pel=[-2, -2], lean=-2, b={"torso": -6, "head": -6, "upperarm_f": -30, "forearm_f": -30, "hand_f": 10}),
-        K(0.46, "snap", pel=[4, 6], lean=2, b={"torso": 6, "head": 4, "upperarm_f": 0, "forearm_f": 32, "hand_f": -47, "poppet": 0}),
-        K(0.54, "snap", pel=[4, 6], lean=2, b={"torso": 6, "head": 4, "upperarm_f": 0, "forearm_f": 32, "hand_f": -47, "poppet": 20}),
-        K(0.76, "out", pel=[2, 4], lean=1, b={"torso": 4, "head": -4, "upperarm_f": -4, "forearm_f": 28, "hand_f": -44, "poppet": 0}),
+        K(0.34, "out", pel=[-2, -2], lean=-2, b={"torso": -6, "head": -6, **W(-102, -44)}),
+        K(0.46, "snap", pel=[4, 6], lean=2, b={"torso": 6, "head": 4, **ST, "poppet": 0}),
+        K(0.54, "snap", pel=[4, 6], lean=2, b={"torso": 6, "head": 4, **ST, "poppet": 20}),
+        K(0.76, "out", pel=[2, 4], lean=1, b={"torso": 4, "head": -4, **W(-95, 14, 104), "poppet": 0}),
     ], impact=0.46, plant=True, still=0.9, fx="hex")
     # three stabs, each from higher and quicker, the last driven home and held
     d["stab_thrice"] = clip(1.05, [
-        K(0.14, "out", b={"upperarm_f": -20, "forearm_f": -20, "hand_f": 10, "head": -4}),
-        K(0.24, "snap", pel=[2, 4], b={"upperarm_f": 0, "forearm_f": 32, "hand_f": -47, "head": 4, "torso": 4}),
-        K(0.34, "out", b={"upperarm_f": -28, "forearm_f": -28, "hand_f": 10, "head": -4, "torso": 0}),
-        K(0.42, "snap", pel=[2, 6], b={"upperarm_f": 0, "forearm_f": 32, "hand_f": -47, "head": 4, "torso": 6}),
-        K(0.52, "out", b={"upperarm_f": -38, "forearm_f": -36, "hand_f": 10, "head": -6, "torso": -4}),
-        K(0.6, "snap", pel=[4, 12], lean=3, b={"upperarm_f": 0, "forearm_f": 32, "hand_f": -47, "head": 4, "torso": 12, "poppet": 20}),
-        K(0.8, "lin", pel=[4, 12], lean=3, b={"upperarm_f": 0, "forearm_f": 32, "hand_f": -47, "head": 4, "torso": 12, "poppet": 10}),
+        K(0.14, "out", b={**W(-94, -24), "head": -4}),
+        K(0.24, "snap", pel=[2, 4], b={**ST, "head": 4, "torso": 4}),
+        K(0.34, "out", b={**W(-100, -38), "head": -4, "torso": 0}),
+        K(0.42, "snap", pel=[2, 6], b={**ST, "head": 4, "torso": 6}),
+        K(0.52, "out", b={**W(-108, -52), "head": -6, "torso": -4}),
+        K(0.6, "snap", pel=[4, 12], lean=3, b={**ST, "head": 4, "torso": 12, "poppet": 20}),
+        K(0.8, "lin", pel=[4, 12], lean=3, b={**ST, "head": 4, "torso": 12, "poppet": 10}),
     ], impact=0.6, plant=True, still=0.9, fx="hex", hits=[0.24, 0.42, 0.6])
     # the poppet thrust up before her face and shaken; the pin arm comes down out of the way
     d["raise_poppet"] = clip(0.95, [
@@ -818,9 +822,9 @@ def vessel():
     ], impact=0.48, release=0.48, plant=True, still=0.9, fx="light")
     # a conduit: one palm to heaven, the other pushed out at shoulder height; he rises, then steps
     d["both_palms"] = clip(0.95, [
-        K(0.36, "io", pel=[0, -4], sq=1.02, b={"head": -8, "upperarm_n": -10, "forearm_n": 50, "hand_n": -40, "forearm_f": -20}),
-        K(0.56, "io", pel=[14, 4], off=[22, 0], lean=2, sq=1.02, b={"head": 0, "upperarm_n": -12, "forearm_n": 55, "hand_n": -44, "upperarm_f": -25, "forearm_f": 15, "hand_f": -20, "nimbus": 8}),
-        K(0.8, "io", pel=[10, 3], off=[18, 0], lean=1, b={"upperarm_n": -10, "forearm_n": 50, "hand_n": -40, "upperarm_f": -22, "forearm_f": 12, "hand_f": -18}),
+        K(0.36, "io", pel=[0, -4], sq=1.02, b={"head": -8, "upperarm_n": -10, "forearm_n": 42, "hand_n": -34, "forearm_f": -20}),
+        K(0.56, "io", pel=[14, 4], off=[22, 0], lean=2, sq=1.02, b={"head": 0, "upperarm_n": -12, "forearm_n": 45, "hand_n": -36, "upperarm_f": -25, "forearm_f": 15, "hand_f": -20, "nimbus": 8}),
+        K(0.8, "io", pel=[10, 3], off=[18, 0], lean=1, b={"upperarm_n": -10, "forearm_n": 42, "hand_n": -34, "upperarm_f": -22, "forearm_f": 12, "hand_f": -18}),
     ], impact=0.56, release=0.56, plant=True, still=0.9, fx="light_big")
     # orans: both forearms wide and up, rising, held
     d["spread"] = clip(1.0, [
@@ -831,8 +835,8 @@ def vessel():
     # draws a course into himself: both hands close on the heart, head bowed
     d["take_in"] = clip(0.9, [
         K(0.3, "io", pel=[2, 0], b={"forearm_f": 20, "head": -4}),
-        K(0.6, "io", pel=[-2, 4], b={"torso": 2, "head": 14, "upperarm_f": -14, "forearm_f": -50, "hand_f": 36, "upperarm_n": 12, "forearm_n": 52, "hand_n": -36}),
-        K(0.8, "io", pel=[-2, 4], b={"torso": 2, "head": 12, "upperarm_f": -12, "forearm_f": -48, "hand_f": 34, "upperarm_n": 10, "forearm_n": 50, "hand_n": -34}),
+        K(0.6, "io", pel=[-2, 4], b={"torso": 2, "head": 14, "upperarm_f": -14, "forearm_f": -42, "hand_f": 30, "upperarm_n": 12, "forearm_n": 43, "hand_n": -30}),
+        K(0.8, "io", pel=[-2, 4], b={"torso": 2, "head": 12, "upperarm_f": -12, "forearm_f": -40, "hand_f": 28, "upperarm_n": 10, "forearm_n": 41, "hand_n": -28}),
     ], impact=0.6, plant=True, still=0.9, fx="buff")
     # head turned back, the near hand reaching back to the ally, the far hand on his heart
     d["give_back"] = clip(0.9, [
@@ -851,7 +855,7 @@ def vessel():
     ], impact=0.38, release=0.36, plant=True, still=0.8, fx="hex")
     # ---- round two: a gather, then a burst
     d["both_palms"] = clip(1.0, [
-        K(0.35, "io", pel=[-2, 4], b={"head": 10, "upperarm_f": -14, "forearm_f": -50, "hand_f": 36, "upperarm_n": 12, "forearm_n": 52, "hand_n": -36}),
+        K(0.35, "io", pel=[-2, 4], b={"head": 10, "upperarm_f": -14, "forearm_f": -42, "hand_f": 30, "upperarm_n": 12, "forearm_n": 43, "hand_n": -30}),
         K(0.56, "snap", pel=[14, 0], off=[22, 0], sq=1.03, b={"head": -4, "forearm_f": 40, "hand_f": -40, "forearm_n": -45, "hand_n": 40, "nimbus": 10}),
         K(0.8, "out", pel=[10, 0], off=[18, 0], sq=1.01, b={"forearm_f": 36, "hand_f": -36, "forearm_n": -40, "hand_n": 36, "nimbus": 4}),
     ], impact=0.56, release=0.56, plant=True, still=0.9, fx="light_big")

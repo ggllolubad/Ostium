@@ -12,6 +12,7 @@ const { E, B, G, INK } = K;
 const { add, sub, mul, lerp, rot, mix, limb, lp, plate, ell, frame, Fig } = E;
 
 // joint cut helpers (as dirAC.js)
+const T2 = require('./kit_touch2');   // second-look modelling (2026-12-22)
 function side(P, d, r = 0, L = 3000) {
   d = E.norm(d); const n = [-d[1], d[0]], pts = [add(P, mul(n, L)), add(add(P, mul(n, L)), mul(d, L)), add(add(P, mul(n, -L)), mul(d, L)), add(P, mul(n, -L))];
   for (let i = 0; i <= 16; i++) { const a = Math.PI * i / 16; pts.push(add(P, add(mul(n, -Math.cos(a) * r), mul(d, -Math.sin(a) * r)))); }
@@ -31,7 +32,7 @@ function split(f, draw, cuts) {
 const P = {
   steel: '#7d838a', steelD: '#5a5f66', steelL: '#a9afb5',
   russet: '#6a3526', russetD: '#4a2419', jack: '#97703c', jackD: '#6f4f28', linen: '#b9ab8c',
-  mail: '#5b5e62', hose: '#4a3828', boot: '#3b2b1f', leather: '#3d2a1c', leatherL: '#5a3e28',
+  mail: '#5b5e62', hose: '#5c4a38', boot: '#46321f', leather: '#3d2a1c', leatherL: '#5a3e28',
   brass: '#a88a4c', ash: '#8b6a44', ashD: '#5e4429', skin: '#c49478', hair: '#3a2a1e', rust: '#6a3418',
 };
 
@@ -162,7 +163,7 @@ function billman(path = 'base') {
   const th = 50 * Math.PI / 180, bd = [Math.cos(th), -Math.sin(th)], bA = Math.atan2(bd[1], bd[0]);
   const WN = add(Pv, [20, -8]), WF = add(WN, mul(bd, 2.1 * h));
   const BUTT = add(WN, mul(bd, -1.3 * h)), SOCK = add(WF, mul(bd, (6.8 - 1.3 - 2.1 - 1.86) * h)), HDS = 1.86 * h / 214;
-  const EN = ik(SN, WN, L.ua, L.fa, back), EF = ik(SF, WF, L.ua, L.fa * 0.65, (a, b) => (a[1] > b[1] ? a : b));
+  const EN = ik(SN, WN, L.ua, L.fa, back), EF = [426, 450];   // (2026-12-22: was 441, 425. The upper arm at its full length and the forearm less folded up on it, so the elbow hangs as the arm's lowest point, where its cop sits)
 
   f.joint('pelvis', Pv).joint('torso', S.at(0, 0.9), 'pelvis').joint('head', S.at(0.06, -0.06), 'torso');
   f.joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f');
@@ -214,7 +215,7 @@ function billman(path = 'base') {
     }
   };
   // low laced ankle boot, hose gartered above it
-  const ankleBoot = (Ax, col) => { B.boot(f, Ax, 1, 56, col, { tex: 'mottle1201', shaft: 0.42 }); for (let i = 0; i < 3; i++) f.line([add(Ax, [10 + i * 3, -16 + i * 7]), add(Ax, [20 + i * 3, -14 + i * 7])], 1.1, '#140e0a', { straight: true }); };
+  const ankleBoot = (Ax, col) => { B.boot(f, Ax, 1, 56, col, { tex: 'mottle1201', shaft: 0.42 }); T2.footWear(f, Ax, 56, col); for (let i = 0; i < 3; i++) f.line([add(Ax, [10 + i * 3, -16 + i * 7]), add(Ax, [20 + i * 3, -14 + i * 7])], 1.1, '#140e0a', { straight: true }); };
   // quilted linen skirt panel hanging from the hip over a thigh: vertical quilting channels, dirty frayed hem, a little
   // flare. It follows its thigh (drawn on the thigh bone), so the panels part where the legs part, as in Ref C.
   const linenPanel = (Hp, K, wTop, wHem, len, dark) => {
@@ -224,9 +225,13 @@ function billman(path = 'base') {
     const col = dark ? mix(P.linen, '#000', 0.1) : P.linen;
     f.part(pts, { fill: col, tex: 'quilt1201', texOp: 0.45, shade: 0.42 });
     for (let i = 1; i < 6; i++) { const t = i / 6; f.line([lerp(pts[0], pts[1], t), lerp(lerp(pts[0], pts[1], t), lerp(pts[6], pts[2], t), 0.5), lerp(pts[6], pts[2], t)], 1.4, mix(col, '#3a2a18', 0.55), { op: 0.85 }); }
+    T2.clipTo(f, pts, () => {
     f.flat([lerp(pts[6], pts[0], 0.2), lerp(pts[2], pts[1], 0.2), pts[2], pts[3], pts[4], pts[5], pts[6]], '#4a3420', { op: 0.4 }); // mud: the bottom fifth only
     f.flat([lerp(pts[6], pts[0], 0.34), lerp(pts[2], pts[1], 0.3), lerp(pts[2], pts[1], 0.2), lerp(pts[6], pts[0], 0.2)], '#4a3420', { op: 0.15 });
+    for (let i = 0; i < 22; i++) { const q = add(lerp(pts[6], pts[2], f.r()), mul(d, -f.r() * f.r() * len * 0.45)), z = 0.8 + f.r() * 1.8; f.flat(ell(q, z * 1.3, z, f.r() * 3, 6), i % 3 ? '#4a3824' : '#7a6444', { op: 0.6 }); }
+    });
     for (let i = 0; i < 7; i++) { const q = lerp(pts[6], pts[2], (i + 0.5) / 7); f.line([q, add(q, add(mul(d, 3 + f.r() * 5), mul(n, (f.r() - 0.5) * 3)))], 1, mix(col, '#000', 0.35), { op: 0.8 }); }
+    T2.clipTo(f, pts, () => { for (const [u0, u1, v0, v1] of [[0.18, 0.3, 0.1, 0.72], [0.5, 0.44, 0.08, 0.9], [0.8, 0.72, 0.12, 0.8]]) { const A = lerp(lerp(pts[0], pts[1], u0), lerp(pts[6], pts[2], u0), v0), B2 = lerp(lerp(pts[0], pts[1], u1), lerp(pts[6], pts[2], u1), v1); T2.fold(f, [A, add(lerp(A, B2, 0.5), mul(n, 3)), B2], 5, mix(col, '#4a3828', 0.25), { lit: 0.45 }); } });
     f.stitches([lerp(pts[0], pts[6], 0.08), lerp(pts[1], pts[2], 0.08)], mix(col, '#000', 0.5), 0.8);
   };
 
@@ -237,6 +242,14 @@ function billman(path = 'base') {
     for (const o of [-0.3, 0.05, 0.38]) f.line([lp(Sx, Ex, 0.08, W(o * 0.5 * w)), lp(Sx, Ex, 0.5, W(o * 0.56 * w)), lp(Sx, Ex, 0.92, W(o * 0.42 * w))], 1, mix(col, '#000', 0.45), { op: 0.65 });
     f.part(limb(Ex, Wx, W(0.42 * w), W(0.29 * w), { p: [[0.22, 0.2, 0.22]], q: [[0.25, 0.14, 0.2]] }), { fill: col, tex: 'quilt1201', texOp: 0.45 });
     for (const o of [-0.25, 0.1]) f.line([lp(Ex, Wx, 0.1, W(o * 0.42 * w)), lp(Ex, Wx, 0.35, W(o * 0.48 * w)), lp(Ex, Wx, 0.8, W(o * 0.3 * w))], 1, mix(col, '#000', 0.45), { op: 0.6 });
+    // stuffed channels: each a lit ridge between its stitched valleys, puckering where the arm bends and at the cuff
+    const chan = (a, b, wa, wb, p, q) => T2.clipTo(f, limb(a, b, W(wa * w), W(wb * w), { p, q }), () => {
+      const h = t => W(wa + (wb - wa) * t) * w / 2 * 1.14, us = [-0.95, -0.5, -0.08, 0.34, 0.74, 1.1];
+      for (let i = 0; i < us.length - 1; i++) { const m = (us[i] + us[i + 1]) / 2, lit = m > 0.1 ? 0.6 : m > -0.3 ? 0.4 : 0.14; f.stroke([0.02, 0.3, 0.62, 0.98].map(t => lp(a, b, t, h(t) * (m + 0.04))), W(0.075) * w, mix(col, '#ffeec4', 0.38), { op: lit }); }
+      for (const u of us.slice(1, -1)) { const l = [0, 0.25, 0.5, 0.75, 1].map(t => lp(a, b, t, h(t) * u)); f.line(l, 2.2, mix(col, '#1a0e08', 0.66), { op: 0.75 }); for (let k = 0; k < 9; k++) { const t = 0.06 + k * 0.11; f.line([lp(a, b, t, h(t) * u - 3), lp(a, b, t + 0.012, h(t) * u), lp(a, b, t, h(t) * u + 3)], 1, mix(col, '#1a0e08', 0.6), { op: 0.6 }); } }
+    });
+    if (!foreshort) { chan(Sx, Ex, 0.5, 0.4, [[0.45, 0.16, 0.25]], [[0.4, 0.1, 0.25]]); chan(Ex, Wx, 0.42, 0.29, [[0.22, 0.2, 0.22]], [[0.25, 0.14, 0.2]]);
+      T2.clipTo(f, limb(Ex, Wx, W(0.44 * w), W(0.31 * w), { p: [[0.22, 0.2, 0.22]], q: [[0.25, 0.14, 0.2]] }), () => { for (const [t, s2] of [[0.12, 1], [0.2, -1], [0.8, 1]]) T2.fold(f, T2.wrap(Ex, Wx, t, s2 * W(0.2 * w), -s2 * W(0.08 * w), 0.04, 0.04 * s2), 3.6, col); }); }
     const crook = E.norm(add(E.norm(sub(Sx, Ex)), E.norm(sub(Wx, Ex))));
     const cn = [-crook[1], crook[0]];   // two soft folds in the crook, curved, faint (sharp ones read as numerals)
     for (const k of [0.7, 1.0]) f.line([add(Ex, add(mul(crook, W(0.1 * k)), mul(cn, W(-0.04)))), add(Ex, add(mul(crook, W(0.18 * k)), mul(cn, W(0.05)))), add(Ex, add(mul(crook, W(0.26 * k)), mul(cn, W(0.07)))), add(Ex, add(mul(crook, W(0.32 * k)), mul(cn, W(0.03))))], 1, INK, { op: 0.35 });
@@ -289,10 +302,8 @@ function billman(path = 'base') {
   }
   // the far arm is one garment in one value, a step darker than the near arm (it is turned from the light)
   const farCol = mix(P.jackD, '#000', HOOK ? 0.2 : 0.12);
-  { const i0 = f.out.length; sleeve(SF, EF, WF, farCol, 1.0); const body = f.out.splice(i0).join('\n');
-    const cut = side(EF, E.norm(sub(WF, EF)), 0);   // split the sleeve at the elbow onto the two bones
-    f.bone('upperarm_f'); { const id = f.id('rk'); f.defs.push(`<clipPath id="${id}"><path d="${side(EF, E.norm(sub(SF, EF)), W(0.2))}"/></clipPath>`); f.raw(`<g clip-path="url(#${id})">${body}</g>`); }
-    f.bone('forearm_f'); { const id = f.id('rk'); f.defs.push(`<clipPath id="${id}"><path d="${side(EF, E.norm(sub(WF, EF)), W(0.2))}"/></clipPath>`); f.raw(`<g clip-path="url(#${id})">${body}</g>`); } }
+  T2.setSleeve(f, SF, EF, WF, [W(0.52), W(0.48), W(0.4), W(0.42), W(0.3)], farCol, ['upperarm_f', 'forearm_f'], split, side, { tex: 'quilt', full: 0.35, after: ({ pu, pv, h, dk, lt }) => {   // the stuffed channels, running down the arm and round the elbow
+    for (const x of [-0.62, -0.18, 0.28, 0.72]) for (const [g, a, b, m, n2] of [[pu, 0.0, 0.94, h[0], h[2]], [pv, 0.08, 1.0, h[3], h[4]]]) { const a2 = g === pv && x < 0 ? 0.32 : a, b2 = g === pu && x < 0 ? 0.68 : b, l = [0, 0.33, 0.66, 1].map(k => g(a2 + (b2 - a2) * k, x * (m + (n2 - m) * k))); f.line(l, 2.2, dk, { op: 0.7 }); f.line(l.map(q => add(q, [-2.6, 0])), 2.4, lt, { op: 0.3 }); } } });
   f.bone('forearm_f');
   if (!HOOK) jointArmour(SF, EF, WF, mix(P.steelD, '#000', 0.1), 0.95, false);
 
@@ -301,11 +312,11 @@ function billman(path = 'base') {
   f.part(limb(HF, KF, W(0.694), W(0.47), { q: [[0.3, 0.16, 0.2]], folds: [[0.86, 'p', 0.3]] }), { fill: hoseF, tex: 'weave1201', texOp: 0.45 });
   f.bone('shin_f');
   f.part(limb(KF, AF, W(0.47), W(0.302), { p: [[0.25, 0.25, 0.16]] }), { fill: hoseF, tex: 'weave1201', texOp: 0.45 });
+  T2.shinCloth(f, KF, AF, W(0.47), W(0.302), hoseF);
   split(f, () => ankleBoot(AF, mix(P.boot, '#000', 0.12)), [['shin_f', side(AF, mul(ankle(KF, AF), -1), 17)], ['foot_f', side(AF, ankle(KF, AF), 17)]]);
   f.bone('shin_f');
   f.line([lp(KF, AF, 0.72, -W(0.17)), lp(KF, AF, 0.74, W(0.17))], 2.6, P.leather, { straight: true });   // garter above the boot
   if (!HOOK) jointArmour(HF, KF, AF, P.steelD, 1.15, false);
-  f.flat(limb(lerp(KF, AF, 0.5), lerp(KF, AF, 0.9), W(0.34), W(0.3), { steps: 3 }), '#3b2a1a', { op: 0.4 });
   f.bone('thigh_f');
   linenPanel(HF, KF, W(0.82), W(0.98), 1.12 * h, true);
 
@@ -314,11 +325,11 @@ function billman(path = 'base') {
   f.part(limb(HN, KN, W(0.717), W(0.47), { q: [[0.3, 0.14, 0.2]], folds: [[0.84, 'p', 0.3]] }), { fill: P.hose, tex: 'weave1201', texOp: 0.45 });
   f.bone('shin_n');
   f.part(limb(KN, AN, W(0.47), W(0.302), { p: [[0.26, 0.24, 0.16]] }), { fill: P.hose, tex: 'weave1201', texOp: 0.45 });
+  T2.shinCloth(f, KN, AN, W(0.47), W(0.302), P.hose);
   split(f, () => ankleBoot(AN, P.boot), [['shin_n', side(AN, mul(ankle(KN, AN), -1), 17)], ['foot_n', side(AN, ankle(KN, AN), 17)]]);
   f.bone('shin_n');
   f.line([lp(KN, AN, 0.72, -W(0.17)), lp(KN, AN, 0.74, W(0.17))], 2.6, P.leather, { straight: true });   // garter above the boot
   if (!HOOK) jointArmour(HN, KN, AN, P.steel, 1.2, true);
-  f.flat(limb(lerp(KN, AN, 0.55), lerp(KN, AN, 0.92), W(0.32), W(0.28), { steps: 3 }), '#3b2a1a', { op: 0.38 });
   f.spatter(lerp(KN, AN, 0.5), 12, 10, '#3b2a1a');
   f.bone('thigh_n');
   linenPanel(HN, KN, W(0.86), W(1.02), 1.12 * h, false);
@@ -597,15 +608,26 @@ function billman(path = 'base') {
   f.line(hF([[-0.2, -0.16], [-0.12, 0.16], [0.04, 0.44], [0.18, 0.5]]), 2.4, P.leather);
   f.line(hF([[-0.2, -0.16], [-0.12, 0.16], [0.04, 0.44]]), 0.8, mix(P.leather, '#fff', 0.3), { op: 0.5 });
   if (BREAK) {
-    // BREAKER: a sallet (no visor), its tail sweeping down over the nape, brow edge above the eyes. No bevor (Cole's
+    // BREAKER: a sallet, its tail sweeping down over the nape, brow edge above the eyes. No bevor (Cole's
     // refs, 2026-12-16): the neck is guarded by a plate gorget and the pauldron's tall haute-piece, so the face shows
     const sF = frame(add(HC, [-2, 2]), 0.07, HH);
-    f.part(sF([[0.44, -0.16], [0.42, -0.42], [0.28, -0.64], [0.0, -0.74], [-0.3, -0.68], [-0.5, -0.44], [-0.58, -0.12], [-0.74, 0.1, 1], [-0.62, 0.12], [-0.4, 0.04], [-0.26, -0.04], [0.0, -0.13], [0.3, -0.15]]), { fill: P.steel, shade: 0.5, k: 0.85 });
-    f.line(sF([[-0.56, -0.1], [-0.3, -0.06], [0.0, -0.15], [0.42, -0.17]]), 2.6, P.steelD);
-    f.line(sF([[-0.42, -0.52], [-0.14, -0.7], [0.18, -0.66]]), 1.5, P.steelL, { op: 0.9 });
-    f.flat(sF(ell([0.18, -0.46], 0.09, 0.05, -0.5, 10)), '#2b2e33', { op: 0.5 });
-    for (let i = 0; i < 5; i++) f.rivet(sF([[-0.4 + i * 0.18, -0.2 + (i < 2 ? 0.05 : 0)]])[0], 1.9);
-    f.scratches(sF([[-0.1, -0.45]])[0], 18, 6);
+    // (2026-12-22: a long-tailed German sallet of about 1480: keeled skull, tail drawn out to a point in two sliding lames, half-visor thrown up on its pivot)
+    const sk = sF([[0.43, -0.17], [0.43, -0.4], [0.32, -0.6], [0.1, -0.74], [-0.14, -0.78], [-0.36, -0.68], [-0.52, -0.46], [-0.6, -0.2], [-0.74, 0.0], [-0.88, 0.15], [-1.02, 0.24, 1], [-0.84, 0.25], [-0.58, 0.18], [-0.38, 0.08], [-0.24, -0.04], [0.0, -0.14], [0.26, -0.17]]);
+    f.part(sk, { fill: P.steel, shade: 0.42, k: 0.85 });
+    T2.clipTo(f, sk, () => {
+      f.flat(sF([[-0.5, -0.4], [-0.34, -0.62], [-0.12, -0.72], [-0.02, -0.7], [-0.16, -0.5], [-0.3, -0.24], [-0.46, -0.04], [-0.62, -0.04]]), P.steelL, { op: 0.4 });
+      for (const l of [[[-0.62, -0.18], [-0.5, -0.04], [-0.38, 0.1]], [[-0.8, 0.02], [-0.7, 0.12], [-0.62, 0.22]]]) { f.line(sF(l), 2.6, INK, { op: 0.9 }); f.line(sF(l.map(q => [q[0] - 0.025, q[1]])), 1.3, P.steelL, { op: 0.9 }); }   // the tail's sliding lames
+    });
+    f.line(sF([[0.38, -0.44], [0.27, -0.58], [0.08, -0.69], [-0.14, -0.725], [-0.33, -0.635], [-0.48, -0.44], [-0.56, -0.2]]), 1.6, INK, { op: 0.75 });   // the medial ridge, just inside the outline
+    f.line(sF([[0.08, -0.715], [-0.14, -0.75], [-0.345, -0.655], [-0.5, -0.45]]), 1.4, '#e2e6e8', { op: 0.9 });
+    f.line(sF([[-0.97, 0.22], [-0.82, 0.22], [-0.57, 0.145], [-0.37, 0.045], [-0.22, -0.075], [0.0, -0.175], [0.4, -0.2]]), 2, P.steelL, { op: 0.75 });   // its turned lower edge
+    const vs = sF([[-0.2, -0.24], [-0.06, -0.36], [0.16, -0.41], [0.38, -0.4], [0.55, -0.34, 1], [0.57, -0.5], [0.51, -0.66], [0.38, -0.76], [0.2, -0.75], [0.0, -0.6], [-0.18, -0.42], [-0.27, -0.3]]);
+    f.part(vs, { fill: mix(P.steel, '#fff', 0.08), shade: 0.4, k: 0.85, inkW: 1.6 });
+    f.flat(sF([[-0.08, -0.45], [0.04, -0.58], [0.2, -0.7], [0.36, -0.71], [0.3, -0.63], [0.12, -0.58], [0.0, -0.47]]), P.steelL, { op: 0.5 });
+    f.flat(sF([[0.06, -0.5], [0.3, -0.555], [0.555, -0.52], [0.555, -0.475], [0.3, -0.505], [0.07, -0.465]]), '#0e0c0d'); f.line(sF([[0.07, -0.45], [0.3, -0.49], [0.545, -0.45]]), 1.3, P.steelL, { op: 0.9 });   // the eye slit
+    f.part(ell(sF([[-0.18, -0.29]])[0], 4.6, 4.6, 0, 10), { fill: P.brass, shade: 0.4, inkW: 1.3, cast: false }); f.flat(ell(sF([[-0.18, -0.29]])[0], 1.4, 1.4, 0, 6), INK);   // the pivot
+    f.rivet(sF([[-0.4, -0.12]])[0], 1.9); f.rivet(sF([[0.02, -0.225]])[0], 1.9); f.rivet(sF([[0.24, -0.25]])[0], 1.9);
+    f.scratches(sF([[-0.34, -0.36]])[0], 14, 5);
   } else {
   // kettle hat, c.1470: a skull forged in two halves with a raised comb that rises to a soft point; a narrow brim (0.12h
   // past the skull) that slopes down 12 deg at front and back, its edge rolled over a wire (no rivet band)
@@ -731,14 +753,8 @@ function billman(path = 'base') {
     { const MH2 = add(SN, [-W(0.72), -W(1.05)]), MB2 = add(Pv, [W(0.7), W(0.5)]), LP2 = lerp(MB2, MH2, 0.86);
       const sl = [LP2, Q(-46, -4), Q(-24, -14), Q(6, -14), Q(34, -6), Q(50, 10), onBody(brigP, -36, 0.1, 0.1, 1.05)];
       f.line(sl, 5.5, '#2e2016'); f.line(sl.map(q => add(q, [0, -1.5])), 1.2, '#7a5a3c', { op: 0.7 }); }
-    // (it flares: narrow at the root, sweeping out and back to a wide rolled top, as in the Milanese refs)
-    const hp = [Q(36, -15), Q(-4, -23), Q(-20, -46), Q(-32, -58, 1), Q(-4, -66), Q(30, -62), Q(54, -52, 1), Q(42, -36)];   // top at jaw height
-    f.part(hp, { fill: P.steelD, shade: 0.45, k: 0.55 });
-    f.line([Q(-31, -57), Q(-4, -65), Q(30, -61), Q(53, -51)], 3.6, P.steel); f.line([Q(-31, -59), Q(-4, -67), Q(30, -63), Q(53, -53)], 1.3, P.steelL, { op: 0.95 });
-    f.line([Q(-4, -25), Q(-18, -44), Q(-28, -55)], 1.3, P.steelL, { op: 0.65 });
-    f.line([Q(34, -18), Q(40, -36), Q(50, -50)], 1.2, INK, { op: 0.45 });
-    for (let i = 0; i < 3; i++) f.rivet(Q(-2 + i * 18, -21 + i * 2.6), 1.8);
-    f.scratches(Q(14, -44), 12, 4);
+    // (2026-12-22: no tall haute-piece; it stood free behind the jaw and joined nothing. The cop's top edge is turned up against the gorget in a low roll)
+    { const l = [Q(-30, -16), Q(-8, -25), Q(16, -26), Q(42, -17)]; f.line(l, 6.4, INK); f.line(l, 4, P.steel); f.line(l.map(q => add(q, [0, -1.2])), 1.3, P.steelL, { op: 0.95 }); }
   } else if (!HOOK) {
   // near spaulder: NOT steel lames. A brigandine spaulder: the same russet cloth over small riveted plates, cut as a
   // rounded cap with a scalloped hem, bound in leather, tied to the collar with a point. It hangs off the shoulder and

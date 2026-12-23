@@ -84,14 +84,14 @@
      "hand_f": 20,
      "torso": 3,
      "head": 6,
-     "thigh_f": -84.43,
-     "shin_f": 94.98,
-     "foot_f": -10.55,
-     "thigh_n": -93.07,
-     "shin_n": 101.39,
-     "foot_n": -8.32
+     "thigh_f": -72.27,
+     "shin_f": 76.08,
+     "foot_f": -3.81,
+     "thigh_n": 11.22,
+     "shin_n": -98.5,
+     "foot_n": 87.28
     },
-    "offset_y": 63.22,
+    "offset_y": 61.86,
     "lean": 0.0
    },
    "kneel": {
@@ -102,14 +102,14 @@
      "hand_f": 20,
      "torso": 2,
      "head": 16,
-     "thigh_n": -10.32,
-     "shin_n": 95.49,
-     "foot_n": -15.17,
-     "thigh_f": -90.37,
-     "shin_f": 106.27,
-     "foot_f": -15.89
+     "thigh_n": 87.54,
+     "shin_n": -92.52,
+     "foot_n": 74.98,
+     "thigh_f": -78.65,
+     "shin_f": 87.38,
+     "foot_f": -8.73
     },
-    "offset_y": 70.16,
+    "offset_y": 68.99,
     "lean": 0.0
    }
   },
@@ -160,14 +160,14 @@
      "hand_f": 20,
      "torso": 3,
      "head": 6,
-     "thigh_f": -84.43,
-     "shin_f": 94.98,
-     "foot_f": -10.55,
-     "thigh_n": -93.07,
-     "shin_n": 101.39,
-     "foot_n": -8.32
+     "thigh_f": -65.14,
+     "shin_f": 65.83,
+     "foot_f": -0.69,
+     "thigh_n": -95.16,
+     "shin_n": 99.13,
+     "foot_n": -3.98
     },
-    "offset_y": 63.22,
+    "offset_y": 60.04,
     "lean": 0.0
    },
    "kneel": {
@@ -178,14 +178,14 @@
      "hand_f": 20,
      "torso": 2,
      "head": 16,
-     "thigh_n": -10.32,
-     "shin_n": 95.49,
-     "foot_n": -15.17,
-     "thigh_f": -90.37,
-     "shin_f": 106.27,
-     "foot_f": -15.89
+     "thigh_n": -12.5,
+     "shin_n": 93.22,
+     "foot_n": -10.72,
+     "thigh_f": -72.6,
+     "shin_f": 77.79,
+     "foot_f": -5.19
     },
-    "offset_y": 70.16,
+    "offset_y": 68.48,
     "lean": 0.0
    }
   },
@@ -725,14 +725,14 @@
      "forearm_f": 15,
      "torso": 3,
      "head": 6,
-     "thigh_f": 10.64,
-     "shin_f": -96.85,
-     "foot_f": 86.21,
-     "thigh_n": -0.29,
-     "shin_n": -105.55,
-     "foot_n": 105.84
+     "thigh_f": -68.09,
+     "shin_f": 75.79,
+     "foot_f": -7.7,
+     "thigh_n": -3.91,
+     "shin_n": -98.98,
+     "foot_n": 102.89
     },
-    "offset_y": 85.97,
+    "offset_y": 85.43,
     "lean": 0.0
    },
    "kneel": {
@@ -742,14 +742,14 @@
      "forearm_f": 15,
      "torso": 2,
      "head": 16,
-     "thigh_n": 74.39,
-     "shin_n": -93.82,
-     "foot_n": 89.43,
-     "thigh_f": 18.26,
-     "shin_f": -93.1,
-     "foot_f": 74.84
+     "thigh_n": 70.67,
+     "shin_n": -86.88,
+     "foot_n": 86.21,
+     "thigh_f": -56.95,
+     "shin_f": 71.75,
+     "foot_f": -14.8
     },
-    "offset_y": 71.22,
+    "offset_y": 69.94,
     "lean": 0.0
    }
   },
@@ -793,8 +793,8 @@
    "sit": {
     "name": "sit",
     "angles": {
-     "upperarm_f": 110,
-     "forearm_f": -40,
+     "upperarm_f": 90,
+     "forearm_f": -13,
      "torso": 3,
      "head": 6,
      "thigh_f": -46.56,
@@ -810,8 +810,8 @@
    "kneel": {
     "name": "kneel",
     "angles": {
-     "upperarm_f": 110,
-     "forearm_f": -40,
+     "upperarm_f": 90,
+     "forearm_f": -13,
      "torso": 2,
      "head": 16,
      "thigh_n": -5.73,
@@ -829,8 +829,8 @@
    "sit": {
     "name": "sit",
     "angles": {
-     "upperarm_f": 110,
-     "forearm_f": -40,
+     "upperarm_f": 90,
+     "forearm_f": -13,
      "torso": 3,
      "head": 6,
      "thigh_f": -46.56,
@@ -846,8 +846,8 @@
    "kneel": {
     "name": "kneel",
     "angles": {
-     "upperarm_f": 110,
-     "forearm_f": -40,
+     "upperarm_f": 90,
+     "forearm_f": -13,
      "torso": 2,
      "head": 16,
      "thigh_n": -5.73,
@@ -865,8 +865,8 @@
    "sit": {
     "name": "sit",
     "angles": {
-     "upperarm_f": 110,
-     "forearm_f": -40,
+     "upperarm_f": 90,
+     "forearm_f": -13,
      "torso": 3,
      "head": 6,
      "thigh_f": -46.56,
@@ -882,8 +882,8 @@
    "kneel": {
     "name": "kneel",
     "angles": {
-     "upperarm_f": 110,
-     "forearm_f": -40,
+     "upperarm_f": 90,
+     "forearm_f": -13,
      "torso": 2,
      "head": 16,
      "thigh_n": -5.73,
@@ -901,8 +901,8 @@
    "sit": {
     "name": "sit",
     "angles": {
-     "upperarm_f": 110,
-     "forearm_f": -40,
+     "upperarm_f": 90,
+     "forearm_f": -13,
      "torso": 3,
      "head": 6,
      "thigh_f": -46.56,
@@ -918,8 +918,8 @@
    "kneel": {
     "name": "kneel",
     "angles": {
-     "upperarm_f": 110,
-     "forearm_f": -40,
+     "upperarm_f": 90,
+     "forearm_f": -13,
      "torso": 2,
      "head": 16,
      "thigh_n": -5.73,
@@ -1013,14 +1013,14 @@
      "forearm_n": 40,
      "torso": 3,
      "head": 6,
-     "thigh_f": 9.12,
-     "shin_f": -96.03,
-     "foot_f": 86.91,
-     "thigh_n": -95.39,
-     "shin_n": 105.65,
-     "foot_n": -10.26
+     "thigh_f": -74.68,
+     "shin_f": 77.02,
+     "foot_f": -2.34,
+     "thigh_n": -94.06,
+     "shin_n": 104.72,
+     "foot_n": -10.66
     },
-    "offset_y": 80.44,
+    "offset_y": 78.15,
     "lean": 0.0
    },
    "kneel": {
@@ -1030,14 +1030,14 @@
      "forearm_n": 40,
      "torso": 2,
      "head": 16,
-     "thigh_n": -11.09,
-     "shin_n": 96.63,
-     "foot_n": -15.54,
-     "thigh_f": 16.04,
-     "shin_f": -99.19,
-     "foot_f": 83.15
+     "thigh_n": -9.92,
+     "shin_n": 96.14,
+     "foot_n": -16.22,
+     "thigh_f": -72.75,
+     "shin_f": 81.81,
+     "foot_f": -9.06
     },
-    "offset_y": 76.67,
+    "offset_y": 76.9,
     "lean": 0.0
    }
   },
@@ -1215,14 +1215,14 @@
      "forearm_f": 10,
      "torso": 3,
      "head": 6,
-     "thigh_f": 4.06,
-     "shin_f": -96.36,
-     "foot_f": 92.3,
-     "thigh_n": -89.1,
-     "shin_n": 105.25,
-     "foot_n": -16.15
+     "thigh_f": 6.88,
+     "shin_f": -95.94,
+     "foot_f": 89.06,
+     "thigh_n": -89.23,
+     "shin_n": 96.26,
+     "foot_n": -7.03
     },
-    "offset_y": 88.05,
+    "offset_y": 86.89,
     "lean": 0.0
    },
    "kneel": {
@@ -1234,14 +1234,134 @@
      "forearm_f": 10,
      "torso": 2,
      "head": 16,
-     "thigh_n": -4.37,
-     "shin_n": 95.35,
-     "foot_n": -20.98,
-     "thigh_f": 11.02,
-     "shin_f": -97.63,
-     "foot_f": 86.61
+     "thigh_n": -4.41,
+     "shin_n": 86.74,
+     "foot_n": -12.33,
+     "thigh_f": 13.77,
+     "shin_f": -98.29,
+     "foot_f": 84.52
     },
-    "offset_y": 81.07,
+    "offset_y": 81.61,
+    "lean": 0.0
+   }
+  },
+  "vessel__hearth": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_n": 3,
+     "forearm_n": -10,
+     "upperarm_f": -3,
+     "forearm_f": 10,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": 6.88,
+     "shin_f": -95.94,
+     "foot_f": 89.06,
+     "thigh_n": -89.23,
+     "shin_n": 96.26,
+     "foot_n": -7.03
+    },
+    "offset_y": 86.89,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_n": 3,
+     "forearm_n": -10,
+     "upperarm_f": -3,
+     "forearm_f": 10,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -4.41,
+     "shin_n": 86.74,
+     "foot_n": -12.33,
+     "thigh_f": 13.77,
+     "shin_f": -98.29,
+     "foot_f": 84.52
+    },
+    "offset_y": 81.61,
+    "lean": 0.0
+   }
+  },
+  "vessel__mouth": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_n": 3,
+     "forearm_n": -10,
+     "upperarm_f": -3,
+     "forearm_f": 10,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": 6.88,
+     "shin_f": -95.94,
+     "foot_f": 89.06,
+     "thigh_n": -89.23,
+     "shin_n": 96.26,
+     "foot_n": -7.03
+    },
+    "offset_y": 86.89,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_n": 3,
+     "forearm_n": -10,
+     "upperarm_f": -3,
+     "forearm_f": 10,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -4.41,
+     "shin_n": 86.74,
+     "foot_n": -12.33,
+     "thigh_f": 13.77,
+     "shin_f": -98.29,
+     "foot_f": 84.52
+    },
+    "offset_y": 81.61,
+    "lean": 0.0
+   }
+  },
+  "vessel__whole": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_n": 3,
+     "forearm_n": -10,
+     "upperarm_f": -3,
+     "forearm_f": 10,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": 6.88,
+     "shin_f": -95.94,
+     "foot_f": 89.06,
+     "thigh_n": -89.23,
+     "shin_n": 96.26,
+     "foot_n": -7.03
+    },
+    "offset_y": 86.89,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_n": 3,
+     "forearm_n": -10,
+     "upperarm_f": -3,
+     "forearm_f": 10,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -4.41,
+     "shin_n": 86.74,
+     "foot_n": -12.33,
+     "thigh_f": 13.77,
+     "shin_f": -98.29,
+     "foot_f": 84.52
+    },
+    "offset_y": 81.61,
     "lean": 0.0
    }
   }
@@ -1254,12 +1374,12 @@
     "forearm_f": -35,
     "hand_f": 20,
     "head": 8,
-    "thigh_f": -2.54,
-    "shin_f": 13.57,
-    "foot_f": -11.02,
-    "thigh_n": -11.17,
-    "shin_n": 12.11,
-    "foot_n": -0.94
+    "thigh_f": 1.47,
+    "shin_f": 7.69,
+    "foot_f": -9.16,
+    "thigh_n": 0.77,
+    "shin_n": -11.23,
+    "foot_n": 10.46
    },
    "offset_y": 0.0,
    "lean": 0.0
@@ -1272,12 +1392,12 @@
     "hand_f": -14,
     "head": 4,
     "torso": 1,
-    "thigh_f": -2.06,
-    "shin_f": 14.18,
-    "foot_f": -12.12,
-    "thigh_n": -12.2,
-    "shin_n": 12.54,
-    "foot_n": -0.34
+    "thigh_f": 2.08,
+    "shin_f": 8.35,
+    "foot_f": -10.43,
+    "thigh_n": 0.18,
+    "shin_n": -11.71,
+    "foot_n": 11.54
    },
    "offset_y": 0.0,
    "lean": 0.0
@@ -1328,14 +1448,14 @@
     "forearm_f": -35,
     "hand_f": 20,
     "head": 8,
-    "thigh_f": -2.54,
-    "shin_f": 13.57,
-    "foot_f": -11.02,
-    "thigh_n": -11.17,
-    "shin_n": 12.11,
-    "foot_n": -0.94
+    "thigh_f": 2.09,
+    "shin_f": 7.1,
+    "foot_f": -9.19,
+    "thigh_n": -17.01,
+    "shin_n": 20.96,
+    "foot_n": -3.96
    },
-   "offset_y": 0.0,
+   "offset_y": 0.27,
    "lean": 0.0
   },
   {
@@ -1346,14 +1466,14 @@
     "hand_f": -14,
     "head": 4,
     "torso": 1,
-    "thigh_f": -2.06,
-    "shin_f": 14.18,
-    "foot_f": -12.12,
-    "thigh_n": -12.2,
-    "shin_n": 12.54,
-    "foot_n": -0.34
+    "thigh_f": 2.48,
+    "shin_f": 8.24,
+    "foot_f": -10.72,
+    "thigh_n": -19.03,
+    "shin_n": 22.85,
+    "foot_n": -3.82
    },
-   "offset_y": 0.0,
+   "offset_y": 0.5,
    "lean": 0.0
   }
  ],
@@ -1882,12 +2002,12 @@
     "upperarm_f": 10,
     "forearm_f": 15,
     "head": 8,
-    "thigh_f": 15.31,
-    "shin_f": -20.71,
-    "foot_f": 5.4,
-    "thigh_n": 1.73,
-    "shin_n": -10.91,
-    "foot_n": 9.17
+    "thigh_f": 1.68,
+    "shin_f": 8.5,
+    "foot_f": -10.18,
+    "thigh_n": -0.16,
+    "shin_n": -6.85,
+    "foot_n": 7.01
    },
    "offset_y": 0.0,
    "lean": 0.0
@@ -1899,12 +2019,12 @@
     "forearm_f": 30,
     "head": 14,
     "torso": 3,
-    "thigh_f": 15.31,
-    "shin_f": -20.71,
-    "foot_f": 5.4,
-    "thigh_n": 1.73,
-    "shin_n": -10.91,
-    "foot_n": 9.17
+    "thigh_f": 1.68,
+    "shin_f": 8.5,
+    "foot_f": -10.18,
+    "thigh_n": -0.16,
+    "shin_n": -6.85,
+    "foot_n": 7.01
    },
    "offset_y": 0.0,
    "lean": 0.0
@@ -1949,8 +2069,8 @@
   {
    "name": "pin_down",
    "angles": {
-    "upperarm_f": 110,
-    "forearm_f": -40,
+    "upperarm_f": 90,
+    "forearm_f": -13,
     "head": 10,
     "thigh_f": 4.53,
     "shin_f": 10.87,
@@ -1965,8 +2085,8 @@
   {
    "name": "whispering",
    "angles": {
-    "upperarm_f": 130,
-    "forearm_f": -30,
+    "upperarm_f": 110,
+    "forearm_f": -3,
     "hand_f": -30,
     "upperarm_n": -10,
     "head": 14,
@@ -2017,8 +2137,8 @@
   {
    "name": "pin_down",
    "angles": {
-    "upperarm_f": 110,
-    "forearm_f": -40,
+    "upperarm_f": 90,
+    "forearm_f": -13,
     "head": 10,
     "thigh_f": 4.53,
     "shin_f": 10.87,
@@ -2033,8 +2153,8 @@
   {
    "name": "whispering",
    "angles": {
-    "upperarm_f": 130,
-    "forearm_f": -30,
+    "upperarm_f": 110,
+    "forearm_f": -3,
     "hand_f": -30,
     "upperarm_n": -10,
     "head": 14,
@@ -2054,8 +2174,8 @@
   {
    "name": "pin_down",
    "angles": {
-    "upperarm_f": 110,
-    "forearm_f": -40,
+    "upperarm_f": 90,
+    "forearm_f": -13,
     "head": 10,
     "thigh_f": 4.53,
     "shin_f": 10.87,
@@ -2070,8 +2190,8 @@
   {
    "name": "whispering",
    "angles": {
-    "upperarm_f": 130,
-    "forearm_f": -30,
+    "upperarm_f": 110,
+    "forearm_f": -3,
     "hand_f": -30,
     "upperarm_n": -10,
     "head": 14,
@@ -2162,9 +2282,9 @@
    "name": "still",
    "angles": {
     "head": 10,
-    "thigh_f": 6.17,
-    "shin_f": -7.68,
-    "foot_f": 1.52,
+    "thigh_f": 1.33,
+    "shin_f": 3.03,
+    "foot_f": -4.36,
     "thigh_n": -7.7,
     "shin_n": 10.05,
     "foot_n": -2.35
@@ -2177,9 +2297,9 @@
    "angles": {
     "head": 16,
     "torso": 2,
-    "thigh_f": 6.17,
-    "shin_f": -7.68,
-    "foot_f": 1.52,
+    "thigh_f": 1.33,
+    "shin_f": 3.03,
+    "foot_f": -4.36,
     "thigh_n": -7.7,
     "shin_n": 10.05,
     "foot_n": -2.35
@@ -2348,6 +2468,87 @@
   }
  ],
  "vessel": [
+  {
+   "name": "bowed",
+   "angles": {
+    "upperarm_n": 3,
+    "forearm_n": -10,
+    "upperarm_f": -3,
+    "forearm_f": 10,
+    "head": 16,
+    "torso": 2
+   },
+   "offset_y": 0.0,
+   "lean": 0.0
+  },
+  {
+   "name": "open",
+   "angles": {
+    "upperarm_n": 5,
+    "forearm_n": -20,
+    "upperarm_f": -5,
+    "forearm_f": 20,
+    "head": 12
+   },
+   "offset_y": 0.0,
+   "lean": 0.0
+  }
+ ],
+ "vessel__hearth": [
+  {
+   "name": "bowed",
+   "angles": {
+    "upperarm_n": 3,
+    "forearm_n": -10,
+    "upperarm_f": -3,
+    "forearm_f": 10,
+    "head": 16,
+    "torso": 2
+   },
+   "offset_y": 0.0,
+   "lean": 0.0
+  },
+  {
+   "name": "open",
+   "angles": {
+    "upperarm_n": 5,
+    "forearm_n": -20,
+    "upperarm_f": -5,
+    "forearm_f": 20,
+    "head": 12
+   },
+   "offset_y": 0.0,
+   "lean": 0.0
+  }
+ ],
+ "vessel__mouth": [
+  {
+   "name": "bowed",
+   "angles": {
+    "upperarm_n": 3,
+    "forearm_n": -10,
+    "upperarm_f": -3,
+    "forearm_f": 10,
+    "head": 16,
+    "torso": 2
+   },
+   "offset_y": 0.0,
+   "lean": 0.0
+  },
+  {
+   "name": "open",
+   "angles": {
+    "upperarm_n": 5,
+    "forearm_n": -20,
+    "upperarm_f": -5,
+    "forearm_f": 20,
+    "head": 12
+   },
+   "offset_y": 0.0,
+   "lean": 0.0
+  }
+ ],
+ "vessel__whole": [
   {
    "name": "bowed",
    "angles": {

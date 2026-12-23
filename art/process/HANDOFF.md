@@ -20,11 +20,16 @@
 - He is fine with several builders at once now (more usage is available), quality unchanged, with an independent reviewer.
 
 ## Where it stands
+- **Heroes: done (Dec 22, night).** All nine and their 27 paths redrawn or touched up. 34 of 36 passed A- in a blind round; the
+  Elementalist's Catalyst and Accumulator were fixed after their last B+ and not graded again (`grades/heroes_2026-12-22_redraws.tsv`).
+  Shared drawing code: `kit_vessel2.js` (cloth), `kit_robe2.js`, `kit_hex2.js`, `kit_touch2.js` (hands, arms, sleeves, belts, straps).
+  After any hero redraw: figures_dense --redrawn, hub_poses, hero_motions, lint, `portraits_from_rig.py --cast`.
+  **Next: the Abbey** (shop panels first, the weakest), then the Drowned Kingdom.
 - **Grades** (blind, independent): `grades/characters_2026-12-22.tsv`, `grades/rooms_2026-12-22.tsv`, one fault each. They were
   given on the first draft of the standard, before the redraw test: use them for order and faults, and write the redraw
   list yourself. A D marked CONTENT is void under the ruling above: grade the drawing. Not graded yet: Pyre, Garden and Sky,
   the 14 figures in import_living_ink.DISSOLVE, the abbey (yard, rooms, keepers, shop panels, title), events.
-- Heroes below A- already: vessel, vessel__whole, vessel__mouth, hexweaver (and pactbound, doomsayer, mirrorhex), oracle, alchemist,
+- (Before the redraws) heroes below A-: vessel, vessel__whole, vessel__mouth, hexweaver (and pactbound, doomsayer, mirrorhex), oracle, alchemist,
   duelist__executioner. Common faults: a raised arm that grows out from behind the head with no shoulder; cap sleeves and
   hanging sleeves as flat slabs that no arm fills; robes with no body under them.
 - **Done:** Eel-kin Biter (`party/worlds/eel_kin.js`), the first redraw and the model to follow.

@@ -37,8 +37,8 @@ POSES = {
         {'name': 'counting', 'stance': 0.8, 'angles': {'upperarm_n': 20, 'forearm_n': 20, 'head': 16, 'torso': 2}},
     ],
     'hexweaver': [
-        {'name': 'pin_down', 'stance': 0.6, 'angles': {'upperarm_f': 110, 'forearm_f': -40, 'head': 10}},
-        {'name': 'whispering', 'stance': 0.6, 'angles': {'upperarm_f': 130, 'forearm_f': -30, 'hand_f': -30, 'upperarm_n': -10, 'head': 14, 'torso': 3}},
+        {'name': 'pin_down', 'stance': 0.6, 'angles': {'upperarm_f': 90, 'forearm_f': -13, 'head': 10}},
+        {'name': 'whispering', 'stance': 0.6, 'angles': {'upperarm_f': 110, 'forearm_f': -3, 'hand_f': -30, 'upperarm_n': -10, 'head': 14, 'torso': 3}},
     ],
     'vessel': [
         {'name': 'bowed', 'stance': 1.0, 'angles': {'upperarm_n': 3, 'forearm_n': -10, 'upperarm_f': -3, 'forearm_f': 10, 'head': 16, 'torso': 2}},

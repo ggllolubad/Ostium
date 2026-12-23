@@ -27,12 +27,7 @@
   },
   "blurb": "The Brewer. Throws Stable Fire and Water for anyone's Volatile to set off, and keeps the company's belt full of flasks.",
   "art": "res://assets/art/alchemist.png",
-  "face": [
-   0.465,
-   0.16,
-   0.239,
-   0.177
-  ],
+  "face": [0.32, 0.04, 0.22, 0.18],
   "unlock": {
    "kind": "tally",
    "key": "conj",
@@ -69,12 +64,7 @@
   },
   "blurb": "The Iron Vow. A church door for a shield: he stands where the blow is going, covers the company with Guard and Taunt, and makes every blow cost the foe.",
   "art": "res://assets/art/bulwark.png",
-  "face": [
-   0.432,
-   0.086,
-   0.182,
-   0.143
-  ]
+  "face": [0.41, 0.01, 0.2, 0.17]
  },
  "duelist": {
   "name": "Duelist",
@@ -104,12 +94,7 @@
   },
   "blurb": "The Quick Blade. Chains actions back to back for Momentum, picks a foe with Mark, cuts in right after the company's blows, and spends it all on a Finisher.",
   "art": "res://assets/art/duelist.png",
-  "face": [
-   0.435,
-   0.214,
-   0.192,
-   0.171
-  ]
+  "face": [0.25, 0.04, 0.2, 0.17]
  },
  "elementalist": {
   "name": "Elementalist",
@@ -140,12 +125,7 @@
   },
   "blurb": "The Conjoiner. Lays one course on a foe and strikes another across it, and sets off what the company leaves behind.",
   "art": "res://assets/art/elementalist.png",
-  "face": [
-   0.448,
-   0.157,
-   0.226,
-   0.177
-  ]
+  "face": [0.45, 0.0, 0.22, 0.19]
  },
  "hexweaver": {
   "name": "Hexweaver",
@@ -175,12 +155,7 @@
   },
   "blurb": "Cunning folk of Toxin and Void. Lays Hex that blunts every blow, spends it for payoffs, and hands the company's ailments to the foes.",
   "art": "res://assets/art/hexweaver.png",
-  "face": [
-   0.448,
-   0.16,
-   0.226,
-   0.171
-  ],
+  "face": [0.26, 0.03, 0.26, 0.22],
   "unlock": {
    "kind": "feat",
    "key": "deaths_door",
@@ -217,12 +192,7 @@
   },
   "blurb": "The Anchorite. Reads the foes' intents, Delays the blow that matters and Primes the company's best.",
   "art": "res://assets/art/oracle.png",
-  "face": [
-   0.448,
-   0.131,
-   0.209,
-   0.166
-  ],
+  "face": [0.34, 0.07, 0.22, 0.19],
   "unlock": {
    "kind": "progress",
    "key": "cleared:drowned",
@@ -259,12 +229,7 @@
   },
   "blurb": "The Prismatic who took the Mother's place, come back to the gate. Courses settle on its skin and wait. Tithe: whenever another hero lays a course on a foe, the Vessel holds 1 stack of it. It gives them back where they hurt most.",
   "art": "res://assets/art/vessel.png",
-  "face": [
-   0.448,
-   0.157,
-   0.226,
-   0.177
-  ],
+  "face": [0.4, 0.06, 0.2, 0.17],
   "unlock": {
    "kind": "secret",
    "key": "",
@@ -300,12 +265,7 @@
   },
   "blurb": "The Hunter. Spans the bow between blows, drives each bolt through the line, and strips the warding from anything that hides behind magic.",
   "art": "res://assets/art/pursuivant.png",
-  "face": [
-   0.29,
-   0.08,
-   0.2,
-   0.18
-  ],
+  "face": [0.3, 0.11, 0.19, 0.17],
   "path_kits": {
    "arbalester": "pv_cranequin",
    "inquisitor": "pv_name_the_witch",
@@ -347,12 +307,7 @@
   },
   "blurb": "The Long Arm. Reaches past the front of the line, drags foes where the company wants them, and keeps the hero beside him standing.",
   "art": "res://assets/art/billman.png",
-  "face": [
-   0.33,
-   0.29,
-   0.17,
-   0.16
-  ],
+  "face": [0.34, 0.32, 0.16, 0.14],
   "path_kits": {
    "hookman": "bm_drag_under",
    "shieldmate": "bm_close_up",

@@ -387,11 +387,11 @@
     "b": {
      "head": 10,
      "upperarm_f": -14,
-     "forearm_f": -50,
-     "hand_f": 36,
+     "forearm_f": -42,
+     "hand_f": 30,
      "upperarm_n": 12,
-     "forearm_n": 52,
-     "hand_n": -36
+     "forearm_n": 43,
+     "hand_n": -30
     }
    },
    {
@@ -527,11 +527,11 @@
      "torso": 2,
      "head": 14,
      "upperarm_f": -14,
-     "forearm_f": -50,
-     "hand_f": 36,
+     "forearm_f": -42,
+     "hand_f": 30,
      "upperarm_n": 12,
-     "forearm_n": 52,
-     "hand_n": -36
+     "forearm_n": 43,
+     "hand_n": -30
     }
    },
    {
@@ -545,11 +545,11 @@
      "torso": 2,
      "head": 12,
      "upperarm_f": -12,
-     "forearm_f": -48,
-     "hand_f": 34,
+     "forearm_f": -40,
+     "hand_f": 28,
      "upperarm_n": 10,
-     "forearm_n": 50,
-     "hand_n": -34
+     "forearm_n": 41,
+     "hand_n": -28
     }
    }
   ],
