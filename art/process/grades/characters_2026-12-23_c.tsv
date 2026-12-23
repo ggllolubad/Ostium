@@ -1,0 +1,46 @@
+figure	world	tier	form	material	construction	detail	character	finish	cap	grade	fault
+thrall	drowned	foe	0	0	0	+1	+1	0		A-	Neck and hump behind the beard are one flat hatched slab; give the neck its own edge. Beard locks are even black teeth
+drowned_king	drowned	boss	+1	0	0	+2	+2	0		A-	The robe over each forearm ends in a hard round top like a cut drum; let the cloth sag into the lap so knees and thighs can be found
+weeping_nun	drowned	foe	0	0	0	+1	+1	0		A-	Two tear streams fall as ruled parallel lines; let them break at the cheek and wrist
+abbess	drowned	elite	0	+1	0	+2	+1	0		A-	Near sleeve turns a square corner at the elbow and hangs as one stiff pennant; round the elbow and fold the drop
+barnacle_knight	drowned	foe	0	+1	0	+2	+1	0		A-	Sword hand, hilt and barnacled arm are one grey tangle at the breast; darken what is behind the gauntlet
+anchor_brute	drowned	foe	+1	+1	0	+1	+1	0		A-	Near knuckles lie exactly over his own foot, so hand and foot read as one lump; move the hand forward by its own width
+kraken_arm	drowned	elite	+1	+1	0	+1	+1	0		A-	Lower rope and chain run round the forearm as level bands; tilt and bite them into the skin. Hole at the foot is the plainest part
+bell_below	drowned	boss	+1	+1	0	+2	+1	0		A-	All the bronze dead have the same profile and cap; change three heads and turn one to face us
+bloated	drowned	foe	-1	0	0	+1	+1	0		B+	Belly is an egg hung on the front of a round leather shell: no ribs, hip or far side join them, and the far arm is a child's. Carry the chest down into the belly and thicken the far arm
+hookline	drowned	foe	0	+1	0	+1	+1	0		A-	Eye is a full white disc in a black patch, the one cartoon note; half close the lid. Boots are blocks
+choirboy	drowned	foe	-1	0	-1	+1	+1	-1		B+	Near sleeve is a clam shell with a second shell for its cuff, and no arm can be followed from shoulder to the hand under the book; lines are softer than the other new foes
+eelkin	drowned	foe	-1	0	0	+1	+1	0		B+	Elbows, knees and wrists are drawn as pegged discs on bare sticks; give each limb its muscle and let the joints be bent skin
+crypt_rats	crypt	foe	0	+1	0	+2	+1	0		A-	All four eyes are the same round black bead; narrow two. The candle rat's belly is lost in the dark
+crypt_rats__alt	crypt	foe	-1	0	0	0	+1	0		B+	Now a generation behind the other pack it fights beside: bodies are smooth eggs with short stamped hair strokes; take the new pack's fur, paws and ribs
+snow_hare	rime	foe	0	+1	0	+1	+1	0		A-	Breast and haunch run together with no foreleg shoulder; one dark fold there would do it
+glacier_wolverine	rime	foe	0	+1	0	+1	+1	0		A-	Near thigh is a pale oval laid on the flank and the leg under it has no hock; let the fur of the back run over its edge
+steam_wraith	rime	foe	0	+1	0	+1	+2	0		A-	Hair is a square block standing off the brow; let it start at the hairline and thin to steam
+jotun_thane	rime	elite	0	+1	-1	+1	+2	0		B+	Ice upper arm ends at the belt and a burnt forearm half as thick starts there from under it; draw one arm through the elbow, then burn its lower half
+sleeper_under_the_hold	rime	boss	0	0	0	+2	+2	0		B+	Feet at the right are plain ice posts with snow caps and read as candle stubs; carve soles and toes. The three mine mouths are one drawing
+ky_abbot_room	abbey	keeper	0	0	0	+1	+1	0		A-	Both bare feet are seen from straight behind while he kneels in profile; turn them with the legs
+ky_aldric	abbey	keeper	0	0	0	+1	+1	0		A-	Jaw is one thick black hook from ear to chin; thin it. The gloved hands lie on each other like one hand with seven fingers
+ky_aldric_room	abbey	keeper	0	0	0	+1	+1	0		A-	Jaw is one thick black hook from ear to chin; thin it. The gloved hands lie on each other like one hand with seven fingers
+ky_fenn	abbey	keeper	0	0	0	+2	+1	0		A-	Fur cuff, thumb and book edge run together under the ledger; separate the thumb by tone
+ky_fenn_counter	abbey	keeper	0	0	0	+1	+1	0		A-	Near forearm lies straight and flat out of the cuff like a glove laid down; bend the wrist and press the fingers
+ky_hild	abbey	keeper	+1	0	0	+2	+2	0		A-	Lightning scars are the same white fork on arm, wrist and far arm; let one run under the sleeve
+ky_hild_room	abbey	keeper	+1	0	0	+2	+2	0		A-	Lightning scars are the same white fork on arm, wrist and far arm; let one run under the sleeve
+ky_hosteller	abbey	keeper	0	0	-1	+1	0	0		B+	Lantern hangs under a closed fist with no ring in it, and the other hand is two fists' worth of fingers over the splint; draw the ring through the grip and clear that hand
+ky_hosteller_room	abbey	keeper	0	0	-1	+1	0	0		B+	Lantern hangs under a closed fist with no ring in it, and the other hand is two fists' worth of fingers over the splint; draw the ring through the grip and clear that hand
+ky_lucan	abbey	keeper	0	0	0	+2	+1	0		A-	Both hands and the page's edge are one pale knot on the desk; shade the writing hand down
+ky_lucan_room	abbey	keeper	0	0	0	+2	+1	0		A-	Both hands and the page's edge are one pale knot on the desk; shade the writing hand down
+ky_godric	abbey	keeper	-1	0	0	+1	+1	-1		B	OLD PICTURE STILL IN THE GAME: the new script is in, its picture is not. Near sleeve one flat bag, oval of dirt past the hem
+ky_godric_room	abbey	keeper	-1	0	0	+1	+1	-1		B	OLD PICTURE STILL IN THE GAME: the new script is in, its picture is not. Near sleeve one flat bag, oval of dirt past the hem
+ky_ide	abbey	keeper	-1	0	0	+1	+1	-1		B	OLD PICTURE STILL IN THE GAME: the new script is in, its picture is not. Glow in the empty air under the table, veil a plank
+ky_ide_room	abbey	keeper	-1	0	0	+1	+1	-1		B	OLD PICTURE STILL IN THE GAME: the new script is in, its picture is not. Glow in the empty air under the table, veil a plank
+ky_wenna	abbey	keeper	-1	0	-1	0	0	-1		B-	OLD PICTURE STILL IN THE GAME: the new script is in, its picture is not. Arms two equal tubes out of cut pipes; apron stains sit like eyes
+ky_wenna_room	abbey	keeper	-1	0	-1	0	0	-1		B-	OLD PICTURE STILL IN THE GAME: the new script is in, its picture is not. Arms two equal tubes out of cut pipes; apron stains sit like eyes
+folk_beggar	abbey	folk	-1	-1	0	0	0	-1		B-	Pushed picture is the old drawing, only denser: straight box from neck to hem, legs two pipes
+folk_crone	abbey	folk	-1	-1	0	0	0	-1		B-	Pushed picture is the old drawing, only denser: gown is a straight slab, no bend of age though she leans on a stick
+folk_digger	abbey	folk	-1	-1	-1	0	0	-1		B-	Pushed picture is the old drawing, only denser: spade blade hangs above the ground and he does not dig
+folk_kneeler	abbey	folk	-1	-1	0	0	+1	-1		B-	Pushed picture is the old drawing, only denser: skirt a flat cone with no knee under it
+folk_novice	abbey	folk	-1	-1	-2	0	0	-1		C	Pushed picture is the old drawing, only denser: yoke lies across the throat, fists sit on it with no forearms, near arm a cut stump
+folk_pilgrim	abbey	folk	-1	-1	0	+1	0	-1		B-	Pushed picture is the old drawing, only denser: cloak a plank behind him, legs straight pipes
+folk_porter	abbey	folk	-1	-1	-1	0	0	-1		B-	Pushed picture is the old drawing, only denser: sack floats behind the head, no hand grips it, no weight on the back
+folk_sweeper	abbey	folk	-1	-1	0	0	0	-1		B-	Pushed picture is the old drawing, only denser: upright box, broom is held and not pushed
+folk_wounded	abbey	folk	-1	-1	0	0	+1	-1		B-	Pushed picture is the old drawing, only denser: blanket a loaf with no knees or feet in it
