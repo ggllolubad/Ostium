@@ -147,14 +147,18 @@ func _resolve_groups(rig: BoneRig) -> void:
 			reach.append([nm, [1.0, 0.45, 0.2][i] * _sign(rig, nm, kids)])
 	else:
 		# the head turns with its own channel; it joins the reach only when nothing else can strike
+		var jaw_strikes := false
 		for pass_i in 2:
 			for b in B:
 				var nm := String(b)
+				if nm == "jaw":   # a biter strikes with the "jaw" channel; the reach would open or shut it a second time
+					jaw_strikes = true
+					continue
 				if pass_i == 0 and (nm == "head" or nm.contains("neck")):
 					continue
 				if _matches(nm, REACH) and not _matches(nm, SKIP_REACH) and B[b].parent != null:
 					reach.append([b, pow(0.6, _depth(B, nm, REACH)) * _sign(rig, nm, kids)])
-			if not reach.is_empty():
+			if jaw_strikes or not reach.is_empty():
 				break
 		# a long chain (a worm's segments) would add up to a fold: cap each chain's whole turn (two claws are two chains)
 		var chains := {}
@@ -538,10 +542,14 @@ func _sign(rig: BoneRig, b: String, kids: Dictionary) -> float:
 ## died with the lower jaw thrown up through the snout. A jaw drawn open has less way left to go, so it opens half as far.
 ## Pairs that close from the sides (an antlion's jaws, a spider's chelicerae) keep _sign.
 func _jaw_weight(rig: BoneRig, b: String, kids: Dictionary) -> float:
-	var old := _sign(rig, b, kids)
-	if b != "jaw" or old > 0.0:
-		return old
-	return 0.5
+	if b != "jaw":
+		return _sign(rig, b, kids)
+	var p := Vector2(rig.bones()[b].pivot[0], rig.bones()[b].pivot[1])
+	for l in rig.rig.layers:
+		if String(l.bone) == b:
+			var d := Vector2(l.pos[0] + l.size[0] * 0.5, l.pos[1] + l.size[1] * 0.5) - p
+			return 0.5 if d.y > 0.25 * absf(d.x) else 0.8
+	return 0.8
 
 ## Turns a sampled pose's group channels into bone angles (and "spread" into shifts: the parts of a swarm or a
 ## cluster moving out from its centre, or in toward it).
@@ -874,8 +882,11 @@ func _floor_props(rig: BoneRig) -> void:
 	var B: Dictionary = rig.bones()
 	var ground_y: float = rig.offset.y + (rig.ground() + FLOOR_SLACK) * rig.ds
 	for b in _long_props:
-		var lim: float = max(ground_y, rig.offset.y + (float(_prop_rest_low.get(b, -INF)) + FLOOR_SLACK) * rig.ds)
-		var low := _low_of(rig, b)
+		var rest_low: float = float(_prop_rest_low.get(b, -INF))
+		if b == "head":
+			rest_low = maxf(rest_low, float(_prop_rest_low.get("jaw", -INF)))
+		var lim: float = max(ground_y, rig.offset.y + (rest_low + FLOOR_SLACK) * rig.ds)
+		var low := _low_with_jaw(rig, b)
 		if low <= lim + 0.5:
 			# the floor lets go of it gently, and only as far as it stays above the floor: easing it all the way back
 			# in one step dropped it through the floor the next frame, and the prop staggered between the two
@@ -884,7 +895,7 @@ func _floor_props(rig: BoneRig) -> void:
 			var held_fix := float(_prop_fix.get(b, 0.0))
 			var eased := move_toward(held_fix, 0.0, 3.0)
 			rig.angles[b] = a_in + eased
-			if eased != held_fix and _low_of(rig, b) > lim + 0.5:
+			if eased != held_fix and _low_with_jaw(rig, b) > lim + 0.5:
 				eased = held_fix
 				rig.angles[b] = a_in + eased
 			_prop_fix[b] = eased
@@ -896,20 +907,20 @@ func _floor_props(rig: BoneRig) -> void:
 		if not set_d.get("floor_rotate", true):
 			continue
 		rig.angles[b] = a0 + 4.0
-		var up := _low_of(rig, b)
+		var up := _low_with_jaw(rig, b)
 		rig.angles[b] = a0 - 4.0
-		var dn := _low_of(rig, b)
+		var dn := _low_with_jaw(rig, b)
 		var dir := 1.0 if up < dn else -1.0
 		var lo_t := 0.0
 		var hi_t := 120.0
 		rig.angles[b] = a0 + dir * hi_t
-		if _low_of(rig, b) > lim:
+		if _low_with_jaw(rig, b) > lim:
 			rig.angles[b] = a0
 			continue
 		for it in 9:
 			var mid := (lo_t + hi_t) * 0.5
 			rig.angles[b] = a0 + dir * mid
-			if _low_of(rig, b) > lim:
+			if _low_with_jaw(rig, b) > lim:
 				lo_t = mid
 			else:
 				hi_t = mid
@@ -951,6 +962,13 @@ func _held(rig: BoneRig, b: String) -> bool:
 		cur = B[cur].parent
 	_held_cache[b] = h
 	return h
+
+## The same for a part laid on the floor: a head comes to rest on its lower jaw.
+func _low_with_jaw(rig: BoneRig, b: String) -> float:
+	var low := _low_of(rig, b)
+	if b == "head" and rig.bones().has("jaw"):
+		low = maxf(low, _low_of(rig, "jaw"))
+	return low
 
 ## The lowest point of a bone's opaque art on screen, as posed now.
 func _low_of(rig: BoneRig, b: String) -> float:

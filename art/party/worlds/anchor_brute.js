@@ -27,16 +27,19 @@ function anchorBrute() {
   f.joint('pelvis', P).joint('torso', T, 'pelvis').joint('head', NK, 'torso');
   f.joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n');
   f.joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f');
-  f.joint('chain', WF, 'forearm_f').joint('anchor', RG, 'chain').joint('chain_tail', EF, 'forearm_f').joint('chain_back', U([372, 334]), 'torso');
+  f.joint('chain', WF, 'forearm_f').joint('anchor', RG, 'chain').joint('chain_tail', EF, 'forearm_f').joint('chain_back', U([96, 512]), 'torso');
   f.joint('thigh_n', HN, 'pelvis').joint('shin_n', KN, 'thigh_n').joint('foot_n', AN, 'shin_n');
   f.joint('thigh_f', HF, 'pelvis').joint('shin_f', KF, 'thigh_f').joint('foot_f', AF, 'shin_f');
   const vein = (p, w = 4) => { f.stroke(p.map(q => add(q, [1.4, 1.6])), w, '#3c3f62', { op: 0.5 }); f.stroke(p, w * 0.7, '#6d7498', { op: 0.65 }); };
 
   f.flat(ell([330, 1066], 300, 23, 0, 26), '#24343a', { op: 0.5 }); f.line(ell([330, 1066], 230, 14, 0, 20).slice(11, 18), 1.4, '#7c9aa4', { op: 0.4 });
 
+  f.flat([[600, 1064], [700, 1056], [800, 1060], [880, 1066], [800, 1074], [640, 1072]], '#10151a', { op: 0.55 }); f.flat(ell([380, 1066], 66, 9, 0, 14), '#0c1216', { op: 0.6 });      // on the ground, not on what is over it
   // ---- the chain where it lies down his back, then the length from the elbow up behind the shoulder
-  f.bone('chain_back'); chain(f, [...UU([[404, 372], [366, 320], [286, 291], [194, 330], [124, 420], [94, 520]]), [74, 640], [72, 720], [66, 800]], 15, iron);
-  f.bone('chain_tail'); chain(f, [[512, 580], [488, 500], [458, 400], [424, 310]], 15, iron);
+  // the run over the back lies on him and goes with him; only the free end hangs from where it leaves his hip
+  f.bone('chain_back'); chain(f, [U([98, 506]), [80, 600], [73, 660], [72, 720], [66, 800]], 15, iron);
+  f.bone('torso'); chain(f, UU([[404, 372], [366, 320], [286, 291], [194, 330], [124, 420], [94, 524]]), 15, iron);
+  f.bone('upperarm_f'); chain(f, [[506, 566], [484, 500], [458, 420], [430, 350]], 15, iron);
 
   // ---- legs: canvas breeches rolled under the knee, shins dark with sunk blood, broad bare feet
   const canvas = Q.dye('#5f594a', { d: '#2a281f', l: '#968d72', dd: '#141310' });
@@ -46,12 +49,14 @@ function anchorBrute() {
     f.bone('foot_' + s);
     { const X = (u, v) => [A[0] + u, A[1] + v]; // far toes, then the foot: heel, arch, the ball spread by a life of loads
       for (const [u, w, l] of [[70, 24, 40], [58, 24, 48]]) f.part([X(u, 30), X(u + l * 0.7, 30), X(u + l, 40), X(u + l - 2, 56), X(u, 57)], look(c, { fill: c.d, cast: false, inkHeavy: 2 }));
-      const d = f.part([X(-30, -20), X(-36, 12), X(-46, 36), X(-42, 56), [...X(-24, 58), 1], X(16, 52), X(52, 58), X(92, 58), [...X(116, 57), 1], X(121, 45), X(108, 34), X(84, 26), X(54, 12), X(34, -6), X(30, -22)], look(c));
+      const d = f.part([X(-6, -14), X(-31, 7), X(-46, 36), X(-42, 56), [...X(-24, 58), 1], X(16, 52), X(52, 58), X(92, 58), [...X(116, 57), 1], X(121, 45), X(108, 34), X(84, 26), X(54, 12), X(34, -6), X(30, -22)], look(c));
       clip(f, d, () => { f.flat([X(-60, -30), X(-12, -30), X(-18, 14), X(-6, 40), X(30, 62), X(-60, 62)], c.d, { op: 0.75 }); f.flat([X(-50, 38), X(10, 48), X(60, 50), X(126, 50), X(126, 64), X(-50, 64)], c.dd, { op: 0.55 }); f.flat([X(14, -20), X(26, 0), X(48, 18), X(76, 30), X(56, 34), X(24, 18), X(4, -8)], c.l, { op: far ? 0.25 : 0.5 }); f.flat([X(-40, -30), X(40, -30), X(60, 24), X(0, 30), X(-40, 20)], LV, { op: 0.3 });
         for (const k of [0, 1, 2]) f.stroke([X(18 + k * 6, -4 + k * 4), X(48 + k * 6, 20 + k * 6), X(82 + k * 4, 38 + k * 5)], 3, c.d, { op: 0.6 }); });
       f.part([X(84, 30), X(108, 33), X(122, 44), X(120, 57), X(94, 58), X(84, 46)], look(c, { cast: false, inkHeavy: 2.2 })); f.flat([X(108, 38), X(119, 43), X(120, 50), X(110, 48)], '#7d7466', { stroke: INK, sw: 1 }); f.line([X(66, 57), X(78, 44), X(84, 34)], 1.6, INK, { op: 0.7 });
-      f.part(ell(X(4, 6), 12, 11, 0, 10), look(c, { cast: false, inkW: 0.8, inkHeavy: 1.6, shade: 0.3 })); }
+    }
     split(f, () => { const d = f.part(T1.poly, look(c)); clip(f, d, () => { shadeForm(f, T1, -1, c, { t0: 0, lOp: far ? 0.25 : 0.5 }); f.flat(T1.band(1.4, 3, -1.2, 1.2), LV, { op: 0.3 }); vein([T1.at(1.1, -0.2), T1.at(1.7, -0.4), T1.at(2.3, -0.1), T1.at(2.8, -0.3)], 4); f.line(T1.run(1.0, 2.9, 0.36 - 0.9), 1.6, c.l, { op: 0.4 }); }); }, [['shin_' + s, side(A, mul(cut, -1), 26)], ['foot_' + s, side(A, cut, 26)]]);
+    { const X = (u, v) => [A[0] + u, A[1] + v], e = [T1.at(2.45, 1), T1.at(2.45, -1)].sort((p, q) => p[0] - q[0]), lt = T1.at(2.5, ((v) => v[0] * f.L[0] + v[1] * f.L[1] > 0 ? 1 : -1)(T1.normal(2.5)));
+      f.bone('foot_' + s); Q.join(f, [e[0], lerp(e[0], X(-31, 0), 0.6), X(-32, 4), X(-45, 32)], [e[1], lerp(e[1], X(31, -8), 0.6), X(33, -6), X(60, 15)], c, look(c), { lit: Math.abs(lt[0] - e[0][0]) < Math.abs(lt[0] - e[1][0]) ? -1 : 1, bump: [...X(3, 4), 11], tint: LV, lOp: far ? 0.2 : 0.4 }); }
     // the breeches: one leg of canvas over the bent knee, bagged above the roll
     const B = tube([H, Kp, lerp(Kp, A, 0.32)], [156, 112, 92], { bp: [[0, 0.35, 0.12, 0.25], [1, 0.4, 0.1, 0.3]], bq: [[0, 0.94, 0.12, 0.12], [0, 0.4, 0.06, 0.2]] }), kn = norm(sub(A, H));
     split(f, () => { const d = f.part(B.poly, { fill: cv.c, shadow: cv.d, light: cv.l, shade: 0.2, maxShade: 22, tex: 'weave114', texOp: 0.45, inkHeavy: 4, hatch: false });
@@ -165,7 +170,6 @@ function anchorBrute() {
   // ---- the anchor, dragged along on its lower fluke
   f.bone('anchor');
   { const D = norm([215, 58]), N = [-D[1], D[0]], A = (u, v) => add(add(RG, mul(D, u)), mul(N, v)), IR = (o = {}) => Object.assign({ fill: iron, shadow: '#17120f', light: '#8b7a6c', shade: 0.28, maxShade: 12, inkW: 1.8, inkHeavy: 4, hatch: false, tex: 'mottle114', texOp: 0.4 }, o);
-    f.flat([[600, 1064], [700, 1056], [800, 1060], [880, 1066], [800, 1074], [640, 1072]], '#10151a', { op: 0.55 });
     // stock, its far half: oak, square to the arms, running away from us
     f.part([A(20, -8), A(38, -8), A(52, -66), [...A(48, -74), 1], [...A(36, -73), 1]], { fill: '#4a3826', shadow: '#1a120c', light: '#86683f', shade: 0.35, maxShade: 6, inkHeavy: 3, hatch: false });
     // arms: one bar bent round the crown, thinning toward the bills, a palm riveted on each
@@ -183,21 +187,24 @@ function anchorBrute() {
     { const c = [A(-6, 60), A(10, 66), A(12, 84), A(-6, 84)]; reef(f, scatter(f, c, 6, 11), 10, -2); }
     // ring through the eye of the shank
     const r = ell(A(-14, -2), 28, 21, 0.75, 22), q = r.concat([r[0]]); f.line(q, 14, INK); f.line(q, 9.5, '#4a403b'); f.line(ell(add(A(-14, -2), [1.6, -2]), 28, 21, 0.75, 22).slice(12, 21), 2.4, '#ab9a88', { op: 0.75 }); f.flat([A(-4, -13), A(12, -12), A(12, 12), A(-4, 13), A(-10, 0)], iron, { stroke: INK, sw: 2 }); f.line([A(-2, -8), A(9, -8)], 2.2, '#a3927f', { op: 0.7 });
-    // what it has ploughed up
+    f.bone('root'); // what it has ploughed up
     for (const [x, y, s] of [[676, 1064, 8], [694, 1060, 11], [716, 1066, 9], [740, 1064, 7], [650, 1068, 5], [772, 1068, 6]]) f.part([[x - s, y + s * 0.5], [x - s * 0.6, y - s * 0.7], [x + s * 0.4, y - s * 0.9], [x + s, y], [x + s * 0.6, y + s * 0.6]], { fill: '#4c514e', shadow: '#1c2022', light: '#7f8680', shade: 0.4, inkW: 1.3, inkHeavy: 2, cast: false, sharp: true, hatch: false }); }
 
   // ---- the chain from the wound at his wrist, through the fist, down to the ring
   f.bone('chain'); chain(f, [[564, 812], [580, 866], [596, 900], [608, 924]], 14, iron);
   f.bone('hand_f');
   {
-    grip(f, [580, 866], Math.atan2(-60, -20), [555, 790], 72, look(HD, { inkHeavy: 3 }), { back: false, tone: HD, wrist: 29, nail: '#8d8a84', bar: () => chain(f, [[566, 822], [580, 866], [598, 906]], 14, iron) }); }
+    const g = grip(f, [580, 866], Math.atan2(-60, -20), [555, 790], 72, look(HD, { inkHeavy: 3 }), { back: false, tone: HD, wrist: 29, nail: '#8d8a84', bar: () => chain(f, [[566, 822], [580, 866], [598, 906]], 14, iron) });
+    // the wrist: the forearm's skin runs on into the heel of the hand
+    const W = [555, 790], v = g.v, u = norm(sub([580, 866], W)), side2 = k => { const a = AFm.at(1.72, k), b = AFm.at(1.72, -k), w = sub(a, b), t = add(W, mul(norm([-u[1], u[0]]), ((-u[1]) * w[0] + u[0] * w[1] > 0 ? 1 : -1) * 28)); return [a, lerp(a, t, 0.6), t, add(t, mul(u, 26))]; };
+    const L1 = side2(1), L2 = side2(-1), [bk, fr] = L1[0][0] < L2[0][0] ? [L1, L2] : [L2, L1]; Q.join(f, bk, fr, HD, look(FR, { fill: mix(FR.c, HD.c, 0.6) }), { lit: 1, in: 0.36, out: 0.7, tint: LV, lOp: 0.3 }); }
 
   // ---- near arm, its weight on the knuckles
   f.bone('torso'); f.flat([[262, 400], [360, 380], [330, 480], [306, 560], [296, 640], [330, 700], [250, 712], [180, 660], [176, 600], [214, 520]].map(q => add(q, [-10, 6])), SK.dd, { op: 0.4 });
   const ANm = arm(SN, EN, WN, [166, 86, 62], ['upperarm_n', 'forearm_n'], SK, A => { vein([A.at(0.44, -0.5), A.at(0.7, -0.44), A.at(0.94, -0.56), A.at(1.1, -0.4), A.at(1.4, -0.12), A.at(1.7, -0.3)], 6); vein([A.at(1.1, -0.4), A.at(1.3, -0.56), A.at(1.6, -0.5)], 5);
     // a gaff once went in here: puckered, sewn with twine
     const s = [A.at(0.56, -0.62), A.at(0.62, -0.2), A.at(0.6, 0.22)]; f.stroke(s.map(q => add(q, [0, 4])), 9, SK.d, { op: 0.7 }); f.stroke(s, 6, '#c4aca0', { op: 0.9 }); f.line(s, 1.8, '#4a2428'); for (let i = 0; i < 7; i++) { const q = i < 3 ? lerp(s[0], s[1], (i + 0.5) / 3.5) : lerp(s[1], s[2], (i - 3 + 0.5) / 3.5); f.line([add(q, [-3, -8]), add(q, [2, 8])], 2.2, '#2a2420', { op: 0.85 }); } });
-  f.bone('hand_n'); f.flat(ell([380, 1066], 66, 9, 0, 14), '#0c1216', { op: 0.6 }); hangFist(f, WN, 1.42, 80, tone('#80828e', { d: '#4a4862', l: '#b7bac0', dd: '#222038' }), { nail: '#8d8a84' });
+  f.bone('hand_n'); hangFist(f, WN, 1.42, 80, tone('#80828e', { d: '#4a4862', l: '#b7bac0', dd: '#222038' }), { nail: '#8d8a84' });
   for (const [x, y] of [[352, 1046], [374, 1052], [398, 1046]]) f.stroke([[x - 6, y], [x, y + 2], [x + 6, y - 1]], 3.4, '#5a1f24', { op: 0.8 });
   f.bone('forearm_n'); { // tarred cord wound at the wrist against the strain, its end hanging
     for (let i = 0; i < 5; i++) { const t = 1.8 + i * 0.034, b = [1.04, 0.5, 0, -0.5, -1.04].map(v => add(ANm.at(t + 0.012 * (1 - v * v), v), [0, 3 * (1 - v * v)])); f.line(b, 10, INK); f.line(b, 6.6, '#5b4c36'); f.line(b.slice(1).map(q => add(q, [0.6, -1.8])), 1.6, '#a08a5e', { op: 0.65 }); } const e = ANm.at(1.92, 0.5); f.line([e, add(e, [-8, 22]), add(e, [-4, 46])], 6, INK); f.line([e, add(e, [-8, 22]), add(e, [-4, 45])], 3.4, '#5b4c36'); }
