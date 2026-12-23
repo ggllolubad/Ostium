@@ -75,3 +75,9 @@
 After redrawing a base hero run `python3 tools/art/portraits_from_rig.py <key>`: it draws both portraits from the hero's
 script at 4K density (faces are centred per hero by ADJUST in that file). Look at the oval and at the round crop
 (28, 4, 150, 150 of the 200 x 240) the Chapter House uses.
+
+## The Abbey's own figures (added 2026-12-22)
+The keepers in their rooms are shown larger than a fight's figures, so they are rendered at twice the size first:
+`python3 tools/art/figures_dense.py --px 2 --ss 2 [--redrawn] ky_hild_room` (all eight `ky_*_room`, and `ky_fenn_counter`).
+The townsfolk: `--px 1.5 folk_novice`. The yard's keepers (`ky_hild` and so on) are small on screen and stay as they are.
+tools/art/import_keepers.py stores them at the old, coarser size: do not use it on these any more.

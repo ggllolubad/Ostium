@@ -18,6 +18,7 @@ const PASSES = {
 // each layer goes to the page as a file, not through setContent, in a browser with room to work: the largest rulers
 // (6 MB of shared defs, 2000 x 1800) crashed the page the other way
 const LAUNCH = { args: ['--disable-gpu', '--js-flags=--max-old-space-size=4096'] };
+const SS = +process.env.RIG_SS || 1;   // picture px per canvas px (tools/art/figures_dense.py --ss): 2 for figures shown larger than a fight's
 async function show(page, svg, tmp) {
   fs.writeFileSync(tmp, svg);
   await page.goto('file://' + tmp);
@@ -48,7 +49,7 @@ async function main() {
     const svgOf = b => `<svg xmlns="http://www.w3.org/2000/svg" width="${PW}" height="${PH}"><defs>${defs}</defs>${wrap(b)}</svg>`;
     // a fresh page for every pass (one page through all five passes of the largest figures crashed)
     if (page) await page.close();
-    page = await browser.newPage(); page.setDefaultTimeout(0);   // the largest layers take minutes
+    page = await browser.newPage({ deviceScaleFactor: SS }); page.setDefaultTimeout(0);   // the largest layers take minutes
     await page.setViewportSize({ width: PW, height: PH });
     const runs = f.runs();
     for (let z = 0; z < runs.length; z++) {
@@ -59,7 +60,7 @@ async function main() {
     fs.rmSync(path.resolve(dir, '_layer.svg'), { force: true });
     console.log(`${key} ${pass}: ${runs.length} layers`);
   }
-  fs.writeFileSync(`${root}/passes.json`, JSON.stringify({ key, module: mod, flip: !!h.flip, passes: Object.keys(PASSES) }));
+  fs.writeFileSync(`${root}/passes.json`, JSON.stringify({ key, module: mod, flip: !!h.flip, passes: Object.keys(PASSES), ss: SS }));
   await browser.close();
 }
 main().catch(e => { console.error(e); process.exit(1); });

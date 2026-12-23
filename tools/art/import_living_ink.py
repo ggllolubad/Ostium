@@ -64,15 +64,19 @@ def rig_map(out):
     return m, missing
 
 
+SRC_SS = 1.0   # the renders' own px per canvas px (rig.json ss, set by import_rig)
+
+
 def crop_scale(im):
+    RS_ = RS / SRC_SS
     bb = im.getchannel("A").getbbox()
     if not bb:
         return None, None
     x0, y0, x1, y1 = max(0, bb[0] - 2), max(0, bb[1] - 2), min(im.width, bb[2] + 2), min(im.height, bb[3] + 2)
     c = im.crop((x0, y0, x1, y1))
-    w, h = max(1, round(c.width * RS)), max(1, round(c.height * RS))
+    w, h = max(1, round(c.width * RS_)), max(1, round(c.height * RS_))
     # place the scaled crop on the scaled grid: snap the origin and let the size follow
-    return c.resize((w, h), Image.LANCZOS), [round(x0 * RS, 2), round(y0 * RS, 2)]
+    return c.resize((w, h), Image.LANCZOS), [round(x0 * RS_, 2), round(y0 * RS_, 2)]
 
 
 def shade_map(flat, passes, box):
@@ -170,7 +174,9 @@ def dissolve(im, name, spec, pl, pt, W, foot, seed):
 
 
 def import_rig(key, src):
+    global SRC_SS
     rig = json.load(open(os.path.join(src, "rig.json")))
+    SRC_SS = float(rig.get("ss", 1))
     # relight passes (art/party/render_rig_lit.js): the layers are stored in flat colour with a shading map beside each
     lit = src.replace(os.sep + "rig" + os.sep, os.sep + "rig_lit" + os.sep)
     relit = all(os.path.isdir(os.path.join(lit, p)) for p in ("flat", "l", "r", "u", "d"))
@@ -187,8 +193,9 @@ def import_rig(key, src):
     # but not below the floor: what is drawn under the canvas's foot (a whale's body under the water, a shadow's far
     # rim) is meant to stay hidden, as the canvas edge hid it before; a figure standing below its canvas keeps down to its feet
     floor_y = pt + max(H, rig["ground"])
-    floor = lambda im: _floor(im, floor_y)
+    floor = lambda im: _floor(im, floor_y * SRC_SS)
     spec = DISSOLVE.get(key)
+    assert not spec or SRC_SS == 1, "the fades of DISSOLVE are measured on renders at 1x"
     thin = lambda im, name: dissolve(im, name, spec, pl, pt, W, floor_y, sum(map(ord, name))) if spec else im
     full = Image.new("RGBA", (round((W + pl + pr) * RS), round((H + pt + pb) * RS)))
     layers = []
@@ -254,7 +261,7 @@ def import_rig(key, src):
                 continue
             vpad = json.load(open(os.path.join(vdir, "rig.json"))).get("pad") or [0, 0, 0, 0]   # its own margin
             vox, voy = vpad[0] * RS, vpad[1] * RS
-            vfloor = lambda im: _floor(im, vpad[1] + max(H, rig["ground"]))
+            vfloor = lambda im: _floor(im, (vpad[1] + max(H, rig["ground"])) * SRC_SS)
             vs = {}
             for L in rig["layers"]:
                 a, b = os.path.join(base_dir, L["name"] + ".png"), os.path.join(vdir, L["name"] + ".png")

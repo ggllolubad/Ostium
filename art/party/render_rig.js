@@ -7,6 +7,7 @@ const path = require('path');
 // each layer goes to the page as a file, not through setContent, in a browser with room to work: the largest rulers
 // (6 MB of shared defs, 2000 x 1800) crashed the page the other way
 const LAUNCH = { args: ['--disable-gpu', '--js-flags=--max-old-space-size=4096'] };
+const SS = +process.env.RIG_SS || 1;   // picture px per canvas px (tools/art/figures_dense.py --ss): 2 for figures shown larger than a fight's
 async function show(page, svg, tmp) {
   fs.writeFileSync(tmp, svg);
   await page.goto('file://' + tmp);
@@ -20,7 +21,7 @@ async function main() {
   for (const x of fs.readdirSync(dir)) fs.unlinkSync(`${dir}/${x}`);
   const defs = f.sharedDefs() + f.defs.join('\n');
   const runs = f.runs(), layers = [];
-  const browser = await chromium.launch(LAUNCH); const page = await browser.newPage(); page.setDefaultTimeout(0);   // the largest layers take minutes
+  const browser = await chromium.launch(LAUNCH); const page = await browser.newPage({ deviceScaleFactor: SS }); page.setDefaultTimeout(0);   // the largest layers take minutes
   // the figure's own extent (Cole, 2026-12-09: no art cut off by its box): parts drawn past the rig's canvas (a crown, a
   // halo, a raised weapon) get a margin of their own, so the layers hold the whole drawing. Measured on the geometry
   // alone (no defs: nothing is painted from it, and the full defs with every layer at once crashed the largest rulers).
@@ -46,7 +47,7 @@ async function main() {
   fs.rmSync(path.resolve(dir, '_layer.svg'), { force: true });
   // the whole figure from its layers (one page holding every layer's SVG at once crashed on the largest rulers)
   const html = path.resolve(dir, '_check.html');
-  fs.writeFileSync(html, `<html><body style="margin:0;background:transparent">${layers.map(l => `<img src="${l.name}.png" style="position:absolute;left:0;top:0">`).join('')}</body></html>`);
+  fs.writeFileSync(html, `<html><body style="margin:0;background:transparent">${layers.map(l => `<img src="${l.name}.png" style="position:absolute;left:0;top:0;width:${PW}px">`).join('')}</body></html>`);
   await page.goto('file://' + html);
   await page.screenshot({ path: `${dir}/check.png`, omitBackground: true, clip: { x: 0, y: 0, width: PW, height: PH } });
   fs.unlinkSync(html);
@@ -54,7 +55,7 @@ async function main() {
   const mirror = p => h.flip ? [W - p[0], p[1]] : p;
   const bones = Object.fromEntries(Object.entries(f.joints).map(([k, v]) => [k, { pivot: mirror(v.pivot), parent: v.parent }]));
   const missing = [...new Set(layers.map(l => l.bone))].filter(b => b !== 'root' && !bones[b]);
-  fs.writeFileSync(`${dir}/rig.json`, JSON.stringify({ key, module: mod, canvas: [W, H], pad, ground: f.o.groundY, flip: !!h.flip, bones, layers, anim: h.anim }, null, 1));
+  fs.writeFileSync(`${dir}/rig.json`, JSON.stringify({ key, module: mod, canvas: [W, H], pad, ss: SS, ground: f.o.groundY, flip: !!h.flip, bones, layers, anim: h.anim }, null, 1));
   console.log(`${key}: ${layers.length} layers, ${Object.keys(bones).length} bones${pad.some(v => v) ? ', pad ' + pad.join(',') : ''}${missing.length ? ', MISSING JOINTS: ' + missing.join(',') : ''}`);
 }
 main().catch(e => { console.error(e); process.exit(1); });
