@@ -1,0 +1,7 @@
+{
+ "base": "foe_grip_caster",
+ "weapon": "f",
+ "dyn": {
+  "mittens": "plumb"
+ }
+}

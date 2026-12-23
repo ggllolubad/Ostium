@@ -1,0 +1,13 @@
+{
+ "base": "foe_grip_load",
+ "no_lean": true,
+ "tether": {
+  "traces": {
+   "to": "sledge",
+   "end": [
+    461.0,
+    574.3
+   ]
+  }
+ }
+}

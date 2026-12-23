@@ -1,3 +1,6 @@
 {
- "base": "foe_grip_onehand_rooted"
+ "base": "foe_grip_onehand_rooted",
+ "dyn": {
+  "line": "plumb"
+ }
 }

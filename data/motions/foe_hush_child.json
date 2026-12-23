@@ -1,0 +1,36 @@
+{
+ "base": "foe_mass_rooted",
+ "death": {
+  "dur": 1.2,
+  "hold": true,
+  "still": 1.0,
+  "keys": [
+   {
+    "t": 0.2,
+    "e": "snap",
+    "lean": -3,
+    "sq": 1.02,
+    "b": {
+     "fist": -12
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "io",
+    "lean": 1,
+    "b": {
+     "fist": 10
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "in",
+    "lean": 4,
+    "sq": 0.98,
+    "b": {
+     "fist": 38
+    }
+   }
+  ]
+ }
+}

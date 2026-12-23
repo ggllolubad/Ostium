@@ -1,5 +1,6 @@
 {
  "base": "foe_humanoid",
+ "tether": {"thread": {"to": "mask", "end": [348.8, 750.5]}},
  "needle": {
   "dur": 0.9,
   "keys": [
