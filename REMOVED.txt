@@ -1,2 +1,0 @@
-assets/art/rigs_li/skald/24_head.webp
-assets/art/rigs_li/skald/24_head_s.webp
