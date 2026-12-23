@@ -1,56 +1,25 @@
 'use strict';
-// Blotted Page (curse token, Elementalist). Chain: an open working-book on the desk, both pages filled with close
-// rows of small sigils and a drawn circle -> the ink pot has gone over on the right-hand page -> one spreading blot
-// has swallowed most of that page, soaking into the paper at its edge, still wet and glossy in the middle, flecks
-// thrown round it -> the brush lies where it was dropped. A still life, seen from above at a slant: a page that is
-// dead weight now. (Departure from the brief: no hand; the book and the blot are the picture.)
-// Anchor: the book's pages (built here: outer edges, bowed top and bottom edges, the gutter); the blot is centred on
-// the right page and clipped to it, the pot's mouth set on the page where the blot starts.
-// Layers: desk -> cover -> page block -> pages -> working -> blot (clipped) -> pot -> brush.
-const K = require('../r2kit'), P = require('../r2parts'), CK = require('../../card_kit'), { hy, f, poly } = K;
+// Blotted Page (redrawn 2026-12-23 with a place of its own). The Elementalist's desk under a stone window, snow peaks in first light, the four courses in their bottles on the sill. A working-book lies open toward whoever writes in it (us), both pages close-written -> the ink bottle has gone over on the right-hand page -> the ink has run out over it in one great wet blot, soaking into the paper round its edge; the brush lies where it was dropped. A page that says nothing now.
+// Anchor: the book's own page planes M(side, u, v). Layers: room -> desk -> book, writing -> soak, blot -> bottle -> brush.
+const K = require('../r2kit'), Z = require('../parts_pv3'), G = require('../parts_dub'), { hy, f, smooth } = K;
 module.exports = () => {
-  const C = hy.card('blotted_page', { land: [640, 300] });
-  const r = C.r, sm = (pts, cl) => CK.pathD(pts, cl);
-  // the desk: dark boards with grain, filling the frame
-  C.raw(`<rect x="0" y="0" width="1120" height="612" fill="#2e2016" opacity="0.88"/>`);
-  for (let i = 0; i < 9; i++) { const y = 30 + i * 70 + r() * 20; C.raw(`<path d="M0,${f(y)}C300,${f(y + 8)} 700,${f(y - 10)} 1120,${f(y + 4)}" stroke="#1a110a" stroke-width="${f(2 + r() * 2)}" fill="none" opacity="0.5"/>`); }
-  // the book: gutter from G0 (far) to G1 (near); each page bows up toward the gutter
-  const G0 = [560, 96], G1 = [548, 528], out = { L: [[192, 124], [150, 500]], R: [[930, 112], [960, 488]] };
-  const page = (side, lift) => { const [a, b] = out[side], top = [], bot = [];
-    for (let i = 0; i <= 10; i++) { const t = i / 10, e = Math.sin(t * Math.PI / 2) ** 2; top.push([a[0] + (G0[0] - a[0]) * t, a[1] + (G0[1] - a[1]) * t - lift * Math.sin(t * Math.PI * 0.5) * (1 - e * 0.6)]); bot.push([b[0] + (G1[0] - b[0]) * t, b[1] + (G1[1] - b[1]) * t - lift * 0.8 * Math.sin(t * Math.PI * 0.5) * (1 - e * 0.6)]); }
-    return top.concat(bot.reverse()); };
-  // the cover showing round the pages, and the page block's edge along the near side
-  C.cel(poly([[126, 112], [574, 80], [990, 98], [1002, 512], [556, 556], [114, 522]]), '#4a1e18', { w: 4, tone: 0.2, hatch: 0.1 });
-  for (let k = 0; k < 4; k++) C.raw(`<path d="M${150 - k},${f(500 + 6 + k * 5)}Q350,${f(522 + k * 5)} ${548},${f(528 + 8 + k * 5)}Q760,${f(512 + k * 5)} ${962 + k},${f(488 + 6 + k * 5)}" stroke="#d6c6a2" stroke-width="3" fill="none"/><path d="M${150 - k},${f(500 + 8 + k * 5)}Q350,${f(524 + k * 5)} ${548},${f(528 + 10 + k * 5)}Q760,${f(514 + k * 5)} ${962 + k},${f(488 + 8 + k * 5)}" stroke="#6a5a40" stroke-width="1.2" fill="none"/>`);
-  const PL = page('L', 9), PR = page('R', 9);
-  C.cel(sm(PL, true), '#e6d8b8', { w: 3.4, tone: 0.12, hatch: 0 });
-  C.cel(sm(PR, true), '#ece0c2', { w: 3.4, tone: 0.1, hatch: 0 });
-  // the gutter's shadow
-  C.raw(`<path d="M${G0[0]},${G0[1]}L${G1[0]},${G1[1]}" stroke="#6a5634" stroke-width="22" opacity="0.28" stroke-linecap="round"/><path d="M${G0[0]},${G0[1]}L${G1[0]},${G1[1]}" stroke="#3a2a18" stroke-width="3" opacity="0.7"/>`);
-  // the close working: rows of small hand-drawn sigils on both pages, and a circle with a sign in it on the left
-  const ink = '#2a1c14', glyph = (x, y, s) => { const k = Math.floor(r() * 5); const d = [
-    `M${f(x)},${f(y)}l${f(s)},${f(-s)}l${f(s * 0.4)},${f(s)}`, `M${f(x)},${f(y - s)}q${f(s)},${f(s * 1.4)} ${f(s * 1.4)},0`, `M${f(x)},${f(y)}l0,${f(-s)}l${f(s)},${f(s * 0.5)}`,
-    `M${f(x + s * 0.6)},${f(y - s * 0.5)}m-${f(s * 0.5)},0a${f(s * 0.5)},${f(s * 0.5)} 0 1,0 ${f(s)},0a${f(s * 0.5)},${f(s * 0.5)} 0 1,0 -${f(s)},0`, `M${f(x)},${f(y - s * 0.5)}l${f(s * 1.2)},0M${f(x + s * 0.6)},${f(y - s)}l0,${f(s)}`][k];
-    return `<path d="${d}" stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.85"/>`; };
-  const rows = (x0, x1, y0, y1, dx) => { let s = ''; for (let y = y0; y < y1; y += 26) for (let x = x0 + r() * 8; x < x1 - 14; x += 15 + r() * 7) { if (r() < 0.12) { x += 14; continue; } s += glyph(x, y + (x - x0) * dx, 9); } return s; };
-  const cL = 'pL' + C.id_(), cR = 'pR' + C.id_(); C.def(`<clipPath id="${cL}"><path d="${sm(PL, true)}"/></clipPath><clipPath id="${cR}"><path d="${sm(PR, true)}"/></clipPath>`);
-  C.raw(`<g clip-path="url(#${cL})">${rows(214, 520, 150, 250, -0.05)}${rows(214, 520, 410, 490, -0.05)}</g>`);
-  C.raw(`<g clip-path="url(#${cL})"><ellipse cx="364" cy="330" rx="96" ry="66" stroke="${ink}" stroke-width="3" fill="none"/><ellipse cx="364" cy="330" rx="74" ry="50" stroke="${ink}" stroke-width="1.6" fill="none"/><path d="M314,330L364,290L414,330L364,370Z M364,290L364,370" stroke="#8a2a1a" stroke-width="3" fill="none"/></g>`);
-  C.raw(`<g clip-path="url(#${cR})">${rows(590, 920, 140, 480, 0.02)}</g>`);
-  // the blot: one great spreading pool of ink over the right page, its edge soaking out into the paper
-  const bc = [742, 300], cB = 'bl' + C.id_();
-  const halo = sm(CK.blob(r, bc, 190, 22, 0.42, 0.78, -0.1), true), body = sm(CK.blob(r, [bc[0] - 6, bc[1] + 4], 160, 22, 0.5, 0.76, -0.1), true), wet = sm(CK.blob(r, [bc[0] - 20, bc[1] - 6], 88, 14, 0.4, 0.7), true);
-  C.def(`<filter id="${cB}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>`);
-  C.raw(`<g clip-path="url(#${cR})"><path d="${halo}" fill="#5a4a5a" opacity="0.45" filter="url(#${cB})"/><path d="${body}" fill="#141018" stroke="#0a080c" stroke-width="2"/><path d="${wet}" fill="#2c2838" opacity="0.7"/>`);
-  // flecks and a few arms thrown out from it, and the gloss of the wet middle
-  for (let i = 0; i < 16; i++) { const a = r() * Math.PI * 2, d = 175 + r() * 80, p = [bc[0] + Math.cos(a) * d, bc[1] + Math.sin(a) * d * 0.76], s = 3 + r() * 9; C.raw(`<path d="${sm(CK.blob(r, p, s, 7, 0.5), true)}" fill="#141018"/>`); }
-  C.raw(`<path d="M${bc[0] - 90},${bc[1] - 40}Q${bc[0] - 50},${bc[1] - 92} ${bc[0] + 30},${bc[1] - 86}" stroke="#a8a4c0" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.6"/><path d="M${bc[0] + 52},${bc[1] - 70}l18,4" stroke="#d8d4e8" stroke-width="5" stroke-linecap="round" opacity="0.6"/></g>`);
-  // the pot, knocked over at the top of the page, its mouth on the paper where the ink came out
-  K.obj(C, 'el_gall_ink', { at: [912, 150], h: 150, rot: -104 });
-  // the last of it still running out of the mouth onto the page
-  C.raw(`<path d="${sm([[850, 158], [858, 174], [838, 196], [810, 224], [774, 236], [782, 206], [812, 184], [834, 166]], true)}" fill="#141018" stroke="#0a080c" stroke-width="2"/><path d="M842,170Q826,184 812,198" stroke="#a8a4c0" stroke-width="3" fill="none" opacity="0.6"/>`);
+  const C = hy.card('blotted_page', { land: [640, 300] }); G.alpStudy(C); const ink = '#141018';
+  C.raw(`<path d="M150,300L960,300L1016,592L96,592Z" fill="#000" opacity="0.45" ${G.SOFT}/>`);
+  const M = Z.book3(C, [552, 548], [386, 0], [6, -262], [0, -30], { bow: 0.7, cover: '#4a1e1a' }), P = (u, v) => u < 0 ? M(-1, -u, v) : M(1, u, v);
+  Z.script(C, (u, v) => P(-1 + u, v), { rows: 5, seed: 5, u0: 0.1, u1: 0.9, v0: 0.06, v1: 0.42, h: 0.03, step: 0.017, w: 2.4 }); Z.script(C, (u, v) => P(-1 + u, v), { rows: 5, seed: 8, u0: 0.46, u1: 0.9, v0: 0.48, v1: 0.92, h: 0.03, step: 0.017, w: 2.4 }); Z.script(C, (u, v) => P(u, v), { rows: 11, seed: 11, u0: 0.1, u1: 0.92, v0: 0.06, v1: 0.92, h: 0.03, step: 0.017, w: 2.4 });
+  // the drawing on the left page: a round flask over a small fire
+  { const Q = (x, y) => P(-0.76 + x * 0.13, 0.72 + y * 0.2), L = (q, w = 3, c = '#6a2a1c') => G.line(C, q.map(p => Q(...p)), w, c, 0.9); L([[-0.3, -1], [-0.28, -0.35], [-0.8, 0.0], [-0.7, 0.42], [0, 0.55], [0.7, 0.42], [0.8, 0.0], [0.28, -0.35], [0.3, -1]]); L([[-0.42, -1], [0.42, -1]]); L([[-0.72, 0.1], [0, 0.18], [0.72, 0.1]], 2); for (const [x, h] of [[-0.3, 0.2], [0, 0.34], [0.3, 0.22]]) L([[x - 0.09, 1.0], [x - 0.12, 1.0 - h * 0.45], [x + 0.02, 1.0 - h], [x + 0.1, 1.0 - h * 0.4], [x + 0.07, 1.0]], 2.4, '#a8481c'); L([[-0.9, 1.04], [0.9, 1.04]]); }
+  // the blot: round-lobed, uneven, drawn on the page's own plane; it has soaked outward
+  const lobes = [[0.24, 0.3], [0.3, 0.19], [0.42, 0.17], [0.52, 0.1], [0.66, 0.12], [0.76, 0.2], [0.9, 0.22], [0.95, 0.33], [0.88, 0.45], [0.92, 0.58], [0.85, 0.72], [0.74, 0.74], [0.7, 0.84], [0.6, 0.86], [0.52, 0.79], [0.42, 0.82], [0.33, 0.93], [0.24, 0.9], [0.23, 0.78], [0.13, 0.73], [0.11, 0.6], [0.19, 0.51], [0.09, 0.44], [0.1, 0.34]], S = (q, t = 0.95) => smooth(q.map(p => P(p[0], p[1])), true, t), mid = [0.5, 0.48], sc = k => lobes.map(p => [Math.max(0.02, Math.min(0.99, mid[0] + (p[0] - mid[0]) * k)), Math.max(0.02, Math.min(0.995, mid[1] + (p[1] - mid[1]) * k))]);
+  C.raw(`<path d="${S(sc(1.12))}" fill="#4a3c4c" opacity="0.5" ${G.SOFT}/><path d="${S(lobes)}" fill="${ink}" stroke="#0a080c" stroke-width="3"/><path d="${S(sc(0.9))}" fill="none" stroke="#3a3448" stroke-width="9" opacity="0.55" ${G.SOFT}/>`);
+  for (const [u, v, w] of [[0.06, 0.56, 7], [0.96, 0.7, 6], [0.13, 0.17, 7], [0.93, 0.86, 8], [0.12, 0.86, 6], [0.5, 0.94, 5], [0.04, 0.2, 4], [0.97, 0.42, 4]]) { const p = P(u, v); C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="${w * 1.2}" ry="${w * 0.8}" fill="${ink}"/>`); }
+  // wet light from the window lying on it
+  for (const [q, w, o] of [[[[0.26, 0.36], [0.33, 0.27], [0.46, 0.26]], 7, 0.7], [[[0.5, 0.245], [0.54, 0.24]], 5, 0.7], [[[0.17, 0.62], [0.2, 0.68]], 5, 0.5], [[[0.56, 0.72], [0.68, 0.68], [0.8, 0.64]], 4, 0.4]]) G.line(C, q.map(p => P(...p)), w, '#c4c0dc', o);
+  // the bottle on its side, the last of the ink joining its mouth to the blot
+  { const m = P(0.62, 0.2), b = P(0.95, 0.13); const a = Math.atan2(m[1] - b[1], m[0] - b[0]) / G.D2, u = [Math.cos(a * G.D2), Math.sin(a * G.D2)], c = [m[0] - u[0] * 104, m[1] - u[1] * 104 - 12]; const o = [c[0] + u[0] * 100, c[1] + u[1] * 100]; C.raw(`<path d="${smooth([[o[0] + 5, o[1] - 14], [o[0] - 14, o[1] - 4], [o[0] - 40, o[1] + 14], [o[0] - 54, o[1] + 40], [o[0] + 24, o[1] + 44], [o[0] + 18, o[1] + 20], [o[0] + 8, o[1] + 14]], true, 0.7)}" fill="${ink}"/>`); G.inkBottle(C, c, a, 1.0); G.line(C, [[o[0] - 8, o[1] + 1], [o[0] - 26, o[1] + 14], [o[0] - 34, o[1] + 28]], 4, '#a8a4c0', 0.6); }
+  // its cork
+  { const x = 1012, y = 420; G.el(C, x + 4, y + 16, 26, 7, '#000', 0.5, G.SOFT); G.body(C, G.PL([[x - 20, y - 12], [x + 18, y - 7], [x + 16, y + 15], [x - 22, y + 11]]), { col: '#b08a58', dark: '#2c1c0c', lite: '#ffe6b4', w: 4.4, r: 6 }); C.raw(`<ellipse cx="${x - 21}" cy="${y}" rx="6" ry="12" fill="#1c161e" stroke="#0a080c" stroke-width="3"/>`); }
   // the brush, dropped across the left page
-  const b0 = [250, 452], b1 = [470, 384]; C.raw(`<path d="M${b0[0]},${b0[1]}L${b1[0]},${b1[1]}" stroke="#1a120c" stroke-width="13" stroke-linecap="round"/><path d="M${b0[0]},${b0[1]}L${b1[0]},${b1[1]}" stroke="#8a5a30" stroke-width="8" stroke-linecap="round"/><path d="M${b0[0] + 4},${b0[1] - 2}L${b1[0] - 6},${b1[1] + 1}" stroke="#d8a868" stroke-width="2" opacity="0.7"/>`);
-  C.raw(`<path d="M${b1[0]},${b1[1]}l16,-5l4,10z" fill="#b08a3a" stroke="#1a120c" stroke-width="2"/><path d="M${b1[0] + 18},${b1[1] - 1}Q${b1[0] + 48},${b1[1] - 16} ${b1[0] + 70},${b1[1] - 14}Q${b1[0] + 46},${b1[1] + 4} ${b1[0] + 20},${b1[1] + 6}z" fill="#141018" stroke="#0a080c" stroke-width="2"/>`);
+  { const b0 = P(-0.94, 0.4), b1 = P(-0.42, 0.52); G.line(C, [[b0[0] + 4, b0[1] + 9], [b1[0] + 40, b1[1] + 9]], 10, '#000', 0.35, G.SOFT); G.line(C, [b0, b1], 14, '#1a120c'); G.line(C, [b0, b1], 8.6, '#8a5a30'); G.line(C, [[b0[0], b0[1] - 2], [b1[0], b1[1] - 2]], 2.2, '#ffd8a0', 0.8); const a = Math.atan2(b1[1] - b0[1], b1[0] - b0[0]), Q = (x, y) => [b1[0] + x * Math.cos(a) - y * Math.sin(a), b1[1] + x * Math.sin(a) + y * Math.cos(a)]; G.body(C, G.PL([Q(-4, -7), Q(20, -8), Q(20, 8), Q(-4, 7)]), { col: '#b08a3a', dark: '#2a1c08', lite: '#fff0b8', w: 3.4, r: 3 }); C.raw(`<path d="${smooth([Q(20, -8), Q(36, -10), Q(66, 1), Q(36, 9), Q(20, 8)], true, 0.6)}" fill="${ink}" stroke="#0a080c" stroke-width="2.4"/>`); }
   return C.svg();
 };

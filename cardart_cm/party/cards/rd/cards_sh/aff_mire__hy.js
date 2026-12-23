@@ -1,8 +1,8 @@
 'use strict';
 // Fen Rot (SC, 2026-12-23). The landing of a stilt hut at dusk, its door lit behind him. The Billman has sat down on the edge and pulled one boot off -> he turns it over: far more brown fen than a boot can hold runs out of it, weed and all -> and on his wet stocking, from the toes to the knee, toadstools have grown.
 // Medium, whole figure seated. Anchor: the stocking foot on its post. Layers: fen, huts -> wall, landing, step -> post -> him (without the near shin) -> landing again under his seat -> near knee, stocking, toadstools -> boot -> fist -> water.
-const K = require('../r2kit'), BM = require('../parts_bm'), A = require('../parts_al'), X = require('../parts_sh3'), { H, G } = X, { hy } = K;
-module.exports = () => { const C = hy.card('aff_mire', { land: [610, 420] }), c = X.fenLanding(C), lit = '#ffe0a0';
+const K = require('../r2kit'), BM = require('../parts_bm'), A = require('../parts_al'), X = require('../parts_sh3'), OF = require('../parts_orf'), { H, G } = X, { hy } = K;
+module.exports = () => { const C = hy.card('aff_mire', { land: [610, 420] }), c = X.fenLanding(C), lit = '#ffe0a0'; OF.rootFoot(C, 810, 354, 30, { seed: 4 }); OF.rootFoot(C, 1067, 414, 46, { seed: 7 });
   G.line(C, [[128, 58], [176, 56]], 8, '#1a120a'); H.lampOn(C, [172, 60], 92, 0, { glow: 0.6 });
   const an = [548, 484], b = [622, 202]; c.post(-0.045, 1.95, 0.175, 0.17);
   const M = BM.man(C, { at: [384, 368], scale: 1.0, noBill: true, pose: { torso: 5, head: 14 }, feet: { n: an, f: [474, 476] }, hide: ['shin_n', 'foot_n'], n: b, f: [572, 342], lit, dx: -5 });
@@ -16,6 +16,6 @@ module.exports = () => { const C = hy.card('aff_mire', { land: [610, 420] }), c 
   const T = [[F(0.92, 0.2), -62, 26, 30], [F(0.7, 0.0), -84, 42, 44], [F(0.52, -0.2), -100, 22, 24], [F(0.24, -0.5), -58, 34, 38], [P(0.72, -0.9), -18, 30, 34], [P(0.5, -0.95), -2, 40, 46], [P(0.34, -0.9), -30, 22, 24], [P(0.62, 0.9), 196, 24, 28]];
   for (const [p, a, h, w] of T) { C.raw(`<ellipse cx="${p[0]}" cy="${p[1]}" rx="${w * 0.24}" ry="${w * 0.18}" fill="#1c1c08" opacity="0.7"/>`); A.toadstool(C, p, a, h, w, { cap: '#b8602a', dark: '#4a1c0a' }); }
   M.over(['arm_n', 'spaulder']); const B = X.oldBoot(C, b, 0.62, 152, -1); M.over(['fist_n']);
-  X.spew(C, X.lerp(B.mouth[1], B.mouth[0], 0.12), X.lerp(B.mouth[1], B.mouth[0], 0.8), [4.6, 3], 572, { seed: 5, n: 120, w: 2.6, spread: 0.4, g: 10, wave: 3.2, cols: ['#cdb87c', '#7a6832', '#54481f', '#16120a'], bd: 0.95, foam: ['#d4c490', '#6c5c30', '#f0e4b8'] });
+  OF.bootPour(C, X.lerp(B.mouth[1], B.mouth[0], 0.1), X.lerp(B.mouth[1], B.mouth[0], 0.86), 34, 570, { seed: 5 });
   H.strands(C, [B.mouth[0], X.lerp(B.mouth[0], B.mouth[1], 0.5), B.mouth[1]], 66, { n: 6, w: 7, seed: 7 }); H.rings(C, [716, 576], 74, 0.2, 2, { w: 3.4, seed: 5, col: '#e0d098' });
   return C.svg(); };

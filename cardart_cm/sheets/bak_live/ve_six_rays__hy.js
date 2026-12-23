@@ -1,0 +1,17 @@
+'use strict';
+// Six Rays. On a spur of rock over the morning mist he lifts a gilded sun disc in both hands; six shafts leave it, wide apart, each another course: five strike the five foes round him, the sixth goes out over the peaks.
+// Anchor: the disc. Layers: sunrise, mist -> ledges -> foes -> shafts, hits -> spur -> him -> disc -> his hands.
+const K = require('../r2kit'), PV = require('../parts_pv'), EL = require('../parts_el2'), E6 = require('../parts_el6'), M = require('../parts_ve4'), V = require('../parts_ve4a'), B = require('../parts_ve5'), C6 = require('../parts_ve6'), F9 = require('../parts_ve9'), { hy } = K;
+module.exports = () => { const C = hy.card('ve_six_rays', { land: [560, 90] }), lit = '#ffdf98', D = [560, 84], R0 = 46; F9.sunSpur(C, {});
+  F9.crag(C, [[-20, 402], [60, 392], [150, 398], [196, 412], [206, 450], [240, 478], [252, 640], [-20, 640]], { seed: 5, col: '#6a5a5c', lx: 1 }); F9.crag(C, [[1140, 396], [1080, 388], [990, 394], [958, 408], [946, 446], [916, 470], [900, 640], [1140, 640]], { seed: 8, col: '#6a5a5c' });
+  F9.crag(C, [[-20, 590], [120, 584], [300, 572], [420, 580], [700, 578], [860, 570], [1000, 582], [1140, 588], [1140, 650], [-20, 650]], { seed: 12, col: '#5c4e52', cuts: 14, lx: 1 });
+  const shaft = (c, h, sd) => { const u = [h[0] - D[0], h[1] - D[1]], l = Math.hypot(...u); F9.courseBeam(C, c, [D[0] + u[0] / l * (R0 + 20), D[1] + u[1] / l * (R0 + 20)], h, 8, 34, { seed: sd }); };
+  [['frost', [112, 262]], ['fire', [334, 412]], ['water', [732, 412]], ['toxin', [946, 420]], ['lightning', [1022, 262]]].forEach(([c, h], i) => shaft(c, h, i + 4)); shaft('void', [60, -96], 9);
+  const FO = [[[96, 404], 250, 1, 'frost', 3], [[316, 590], 300, 1, 'fire', 4], [[752, 590], 300, -1, 'water', 6], [[958, 600], 310, -1, 'toxin', 7], [[1040, 400], 240, -1, 'lightning', 8]].map(([p, H, s, c, sd]) => { const F = B.foe(C, p, H, s, { bend: [0, 0, -6, -14, -20].map(v => v * H / 300), head: -8, L: D, lit, eyes: 'wide', seed: sd, far: null }); return { F, c, H, s, p }; });
+  FO.forEach(({ F, c, H, s, p }, i) => { const k = H / 300, w = [p[0] + s * 74 * k, p[1] - 150 * k], a = [[-70, 'sword'], [-100, 'sword'], [-84, 'sword'], [-76, 'sword'], [-110, 'sword']][i][0]; F.sword(F.sh(1), [p[0] + s * 58 * k, p[1] - 118 * k], w, a, 92 * k, 7 * k); });
+  const hits = FO.map(({ F, H, s, p }) => { const q = F.at(17, 0.3); return [q[0], q[1]]; });
+  FO.forEach(({ F, c, H }, i) => { const h = hits[i], u = [h[0] - D[0], h[1] - D[1]], l = Math.hypot(...u), from = [D[0] + u[0] / l * (R0 + 34), D[1] + u[1] / l * (R0 + 34)]; E6.take6(C, c, F, { c: [h[0], h[1] + 60 * H / 300], r: 44 * H / 300 }, { k: 0.8, seed: i + 3 }); B.noWash(C, () => E6.hit6(C, c, h, 46 * H / 300, { dir: u.map(v => v / l), avoid: F.eyesAt, seed: i + 9 })); });
+  F9.crag(C, [[404, 640], [424, 596], [456, 570], [474, 546], [520, 536], [610, 539], [650, 548], [664, 578], [700, 600], [716, 640]], { seed: 6, col: '#7a6864', cuts: 12 });
+  const sc = 0.565, at = [552, 540 - 316 * sc + 6], lt = { dx: 4, rim: '#ffe4a4' }, R = M.monk(C, { torso: -2, head: -10 }, { at, scale: sc, lit: lt }, { n: { to: [D[0] - 33, D[1] + 40], grip: 40, view: 'palm', bend: -1, drop: 30 }, f: { to: [D[0] + 35, D[1] + 38], grip: -42, view: 'palm', bend: 1, drop: 36 } });
+  R.shadow(552, 542, 120); C6.inked(C, () => R.draw(), { k: 1.16 }); F9.sunDisc(C, D, R0, {}); C6.inked(C, () => { R.top('f', ['hand']); R.top('n', ['hand']); }, { k: 1.16 });
+  return C.svg(); };

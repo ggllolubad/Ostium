@@ -1,0 +1,6 @@
+# Vessel repairs m95 (parts_fxa.js, builder F1, 2026-12-23)
+- THE HINGED PAW: `V.foeArm(..., { open: true })` means open: 1 DEGREE (true = 1), so the hand always points right. Use `FX1.openArm(C, F, sh, el, wr, k, { turn, flip, curl })`: the hand runs on in line with the forearm (turn at most 30). flip: thumb on the other side.
+- heldMantle (half-round cloth held up by its straight edge, corners fall to the ground, clasp), planeBier ('back' | 'side' | 'wheel'), coffin (oblique, lift), hungPall (plumb, border, fringe, cross), shaft + burst (light landing on a foe: draw the foe's arm AFTER it), capeEdge (cowl's cape over his far shoulder), mailThigh, mound / moor / dish = repaired copies of parts_ve8.
+- `filter="url(#soft)"` on a line that runs straight up or level is cut to a hard bar: use style="filter:blur(4px)".
+- A pot tipped in two hands: near hand `flat` under the belly; far arm without its fist (R.parts.f.all = mouth + fore + sleeve), the back of the hand drawn behind the rim, then H.hooked fingers over it.
+- Wrong reads caught: pall without a coffin = a chest; iron ring handle over slime = a slug's eyes; two red clasp stones = eyes; an outlined, brightly lit mail thigh = a bucket; a pale cape with a straight inner edge = a fan.

@@ -14,6 +14,6 @@ module.exports = () => {
   const o = { at: [236, 646], scale: 1.52, fore: [1, 1.3], lit: { dx: -6, dy: 5 } }, fA = { to: [618, 190], front: true, elbow: 1 }, pose = { torso: 5, head: 12 }, R0 = M4.man(C, pose, o, { f: fA, n: {} }), S = R0.f.S, E = R0.f.E, mid = [S[0] + (E[0] - S[0]) * 0.62, S[1] + (E[1] - S[1]) * 0.62], fist = [mid[0] - 26, mid[1] + 150], und = [mid[0] - 10, mid[1] + 20];
   const T = C2 => A5.tail(C2, [und, [(und[0] + fist[0]) / 2 + 3, (und[1] + fist[1]) / 2], [fist[0] + 2, fist[1]], [fist[0] - 8, fist[1] + 50], [fist[0] + 8, fist[1] + 96], [fist[0] + 2, fist[1] + 128]], 38, { seed: 4, fray: false });
   const R = M4.man(C, pose, o, { f: fA, n: { to: fist, grip: -80, held: T } }); R.put();
-  const w = A5.wrap(C, R.f.S, R.f.E, { n: 6, t0: 0.38, t1: 0.86, h0: 41, h1: 39, slant: 0.5, bow: 13, dir: 1 }); A5.soak(C, w.at(0.52, 0.3), 13, w.clip, { a: 78, seed: 5 }); A5.soak(C, w.at(0.57, -0.02), 9, w.clip, { a: 20, seed: 8 }); A5.soak(C, w.at(0.5, 0.72), 7, w.clip, { a: 96, seed: 11 });
+  const w = A5.wrap(C, R.f.S, R.f.E, { n: 6, t0: 0.38, t1: 0.86, h0: 41, h1: 39, slant: 0.5, bow: 13, dir: 1 }); require('../parts_alb').bloodIn(C, w.at(0.53, 0.1), 29, w.clip, { a: 70, seed: 5, sq: 0.6 });
   return C.svg();
 };

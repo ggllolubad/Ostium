@@ -1,49 +1,18 @@
 'use strict';
-// Augury (or_augury_of_birds). Chain: three foes at the far right ready their blows, cleavers raised -> from each raised
-// cleaver crows start up (one for each blow they mean) -> the crows wheel up over the field and come round toward the
-// Oracle, standing far back at the left (rank 4) -> she stands with her augur's crook planted, head lifted, reading
-// their flight (Omen per damage they mean; next round she draws more).
-// Anchor: the cleaver blades (hy.foe measured blade points): each flight path starts just above its foe's blade and
-// runs as one smooth arc through a common apex to a point above her lifted face; the crows are set along those arcs at
-// measured fractions, each heading along its arc's tangent (so the flock reads as one movement from the blows to her).
-// Her near fist (O.reach) holds the crook: the shaft runs along that fist's grip axis, its foot on the floor line.
-// Layers: sky -> floor shadows -> the three foes (the farthest drawn first) -> faint flight trails -> the crows -> the
-// Oracle -> the crook's shaft -> her near fist again over it.
-const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), O = require('../parts_or'), HX = require('../parts_hx'), CK = require('../../card_kit'), { hy, f, smooth } = K;
+// Augury (file id or_augury_of_birds; OS, 2026-12-23). A reaped field on a hill, evening, stooks of straw standing. Three foes come over the rise with their blades up -> their coming puts the birds up, magpies, one after the other, and these fly before them to the Oracle -> she stands with her crooked staff, one hand lifted to them, and reads how many and how they fly.
+// Anchor: the line of birds. Layers: field, stooks -> foes, far to near -> birds -> her far hand -> her -> staff -> her near fist.
+const { K, PV, Q, foe, hy, f, INK, line, body, path, S, PL, SOFT, stubble, stook, armFrom, under, LOG, P2 } = require('../parts_ors'), O = require('../parts_or2');
 module.exports = () => {
-  const id = 'or_augury_of_birds';
-  const C = hy.card(id, { land: [620, 150] }); P.inkDefs(C);
-  const floor = 600;
-  // ---- the foes at the far right, cleavers raised
-  const foes = [[1030, floor - 14, 330], [800, floor - 8, 340], [915, floor - 4, 360]].map(([x, y, h]) => { P.ground(C, x, h * 0.32, y + 2, 0.45); return hy.foe(C, 'raise', { at: [x, y], h: Math.max(330, h), weapon: 'none', hand: 'grip' }); });
-  // their cleavers in steel (the foes' own cleaver outline, parts_hx), so the raised blows read as blades
-  foes.forEach(F => { const u = O.norm([F.hand[0] - F.elbow[0], F.hand[1] - F.elbow[1]]); const CL = HX.steelCleaver(C, F.hand, u, -1, F.s * 1.0); F.blade = CL.q(70, 10); });
-  // ---- the flight: from above each blade, up through the apex, round to above her face
-  const eye = [300, 170], apex = [600, 80];
-  const apx = [[700, 50], [620, 120], [560, 205]], ends = [[330, 75], [470, 230], [300, 160]];
-  const paths = foes.map((F, i) => { const b = [F.blade[0] - 6, F.blade[1] - 62], A = apx[i], E = ends[i], m = [(b[0] + A[0]) / 2 + 30, (b[1] + A[1]) / 2 - 20]; return CK.catmull([b, m, A, [(A[0] + E[0]) / 2, (A[1] + E[1]) / 2 - 10], E], 10); });
-  const ptAt = (pp, t) => { const i = Math.min(pp.length - 2, Math.floor(t * (pp.length - 1))); return { p: pp[i], a: Math.atan2(pp[i + 1][1] - pp[i][1], pp[i + 1][0] - pp[i][0]) * 180 / Math.PI }; };
-  for (const pp of paths) C.raw(`<path d="${O.D(pp)}" fill="none" stroke="${C.pal[3]}" stroke-width="1.4" stroke-dasharray="2 9" opacity="0.28"/>`);
-  // the crows: one just off each blade, the rest along the arcs (more and larger as they come round toward her)
-  const place = [[0, 0.07, 0.7, 0.9], [1, 0.07, 0.75, -0.4], [2, 0.07, 0.8, 0.7], [0, 0.42, 1.05, -0.6], [1, 0.45, 1.15, 0.8], [2, 0.48, 1.2, 0.2], [0, 0.8, 1.45, 0.9], [1, 0.82, 1.5, -0.7], [2, 0.86, 1.6, 0.6]];
-  // each crow moved on along its own arc until it overlaps no other crow and keeps clear of where the crook's head will be
-  const put = [[400, 130, 0.9]];
-  for (const [j, t0, k, fl] of place) { let t = t0, q = ptAt(paths[j], t); while (t < 0.97 && put.some(([x, y, kk]) => Math.hypot(q.p[0] - x, q.p[1] - y) < 48 * (k + kk) * 1.3)) { t += 0.02; q = ptAt(paths[j], t); }
-    put.push([q.p[0], q.p[1], k]); O.crow(C, q.p, q.a, k * 1.3, fl); }
-  // ---- the Oracle far back at the left, head lifted to them, the crook planted by her near fist
-  const o = { at: [205, 345], scale: 0.94, hide: ['hourglass', 'robe_front', 'upperarm_f', 'forearm_f', 'hand_f'], hand: 'hand_n' }, base = { torso: -6, head: -26, hand_n: 0, hand_f: 0 };
-  const bn = O.reach(C, base, 'n', [306, 352], o, { ua: [-60, 60], fa: [-40, 88], score: R => 260 * (1 - Math.abs(R.gripAxis('n')[1])) });
-  const R = O.hero(C, bn.pose, o), fN = R.fist('n'), ax = R.gripAxis('n');
-  P.ground(C, 210, 160, floor + 4, 0.5);
-  R.put();
-  // the crook: a straight ash shaft along the grip axis, its foot on the floor, the top bent over in a spiral (lituus)
-  const kF = (floor + 2 - fN[1]) / -ax[1], foot = [fN[0] - ax[0] * kF, floor + 2], top = [fN[0] + ax[0] * 190, fN[1] + ax[1] * 190];
-  O.litG(C, () => { P.haft(C, foot, top, { r: 6, col: '#8a6238' });
-    // spiral built from the shaft's top: it rises, bends forward and over, and winds in on itself
-    const spi = []; const c0 = [top[0] + 30, top[1]]; for (let i = 0; i <= 44; i++) { const t = i / 44, th = Math.PI + t * Math.PI * 2.2, rr = 30 * (1 - 0.65 * t); spi.push([c0[0] + Math.cos(th) * rr, c0[1] + Math.sin(th) * rr * 1.05]); }
-    const d = smooth(spi, false, 0.5);
-    C.raw(`<path d="${d}" fill="none" stroke="#1a0e06" stroke-width="15" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#8a6238" stroke-width="10" stroke-linecap="round"/><path d="${smooth(spi.slice(0, 30).map(q => [q[0] - 1.5, q[1] - 2]), false, 0.5)}" fill="none" stroke="#d8b080" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>`); });
-  R.over(['hand_n'], true);
-  if (process.env.OR_DBG) console.error(JSON.stringify({ fN, ax, d: bn.d, head: R.bbox('head'), blades: foes.map(F => F.blade) }));
-  C._R = R; return C.svg();
+  const C = hy.card('or_augury_of_birds', { land: [620, 150] }), lit = '#ffd8a0', hz = 300; stubble(C, { hz }); for (const [x, y, h, d] of [[430, 336, 40, 0.5], [500, 332, 36, 0.55], [1000, 340, 44, 0.45], [940, 334, 36, 0.55], [560, 420, 78, 0.25], [90, 380, 80, 0.3]]) stook(C, x, y, h, { dim: d, seed: Math.round(x / 10) });
+  const fo = [[1036, 500, 0.6, 'axe'], [884, 526, 0.66, 'up'], [704, 566, 0.74, 'low']]; for (const [x, y, k, w] of fo) { under(C, x + 8, y + 1, 90 * k, 8, 0.6);
+    const near = { axe: { el: [104, -214], wr: [150, -262], hand: 'open' }, up: { el: [136, -256], wr: [168, -366], hand: 'fist' }, low: { el: [112, -218], wr: [158, -284], hand: 'open' } }[w], F = foe(C, [x, y], k, -1, { L: [560, 200], lit, seed: Math.round(x), head: w === 'up' ? -10 : -4, bend: [-10, 2, 4, 16, 30], near, rimW: 3.4 });
+    if (w === 'up') F.fcleaver(-76, 1); if (w === 'axe') F.axe([-112, -322], [-104, -424], -80, 74, -1, 62, 78); if (w === 'low') F.cleaver([-118, -240], [-124, -138], 70, -1); }
+  for (let i = 0; i < 66; i++) { const F = fo[i % 3], x = F[0] + (((i * 53) % 97) / 97 - 0.5) * 190 * F[2], y = F[1] + 2 + (i % 7), h = 7 + (i % 4) * 3; line(C, [[x, y], [x + (i % 5) - 2, y - h]], 2.4, i % 3 ? '#a8803c' : '#4c3418', 0.95); }
+  // the birds: from over the foes, larger as they come to her
+  const wg = { up: [{ E: [0.2, -0.4], Z: [0.18, -0.74], a0: -84, a1: -160, Lp: 0.52, Ls: 0.46 }, { E: [-0.02, -0.42], Z: [-0.12, -0.72], a0: -112, a1: -196, Lp: 0.56, Ls: 0.5 }], dn: [{ E: [0.2, -0.3], Z: [0.42, -0.5], a0: -40, a1: -140, Lp: 0.5, Ls: 0.44 }, { E: [0.02, 0.24], Z: [-0.1, 0.56], a0: 116, a1: 186, Lp: 0.56, Ls: 0.46, w: 1.1 }], mid: [{ E: [0.24, -0.4], Z: [0.44, -0.6], a0: -56, a1: -150, Lp: 0.54, Ls: 0.46 }, { E: [-0.04, -0.3], Z: [-0.26, -0.5], a0: -146, a1: -206, Lp: 0.58, Ls: 0.48 }] };
+  for (const [x, y, a, L, p] of [[1040, 110, 186, 56, 'up'], [926, 74, 176, 64, 'dn'], [806, 116, 188, 70, 'mid'], [680, 82, 178, 76, 'dn'], [556, 140, 190, 84, 'up']]) O.bird(C, [x, y], a, L, 'magpie', { up: -1, far: wg[p][0], near: wg[p][1], tail: { a: 180, L: 0.6, sp: 13 } });
+  const lt = { dx: -5, dy: 5, rim: lit }, g = [388, 400], top = [350, 196], R = Q.seer(C, { at: [198, 470], scale: 1.2, torso: -2, head: -12, lit: lt }, { n: { to: g, hand: 'fist', abs: -4, dir: [0, 1] }, f: { to: [464, 312], hand: 'open', abs: -30, dir: [0.2, 1] } }); LOG(`aug nS ${P2(R.n.S)} nE ${P2(R.n.E)} fS ${P2(R.f.S)} fE ${P2(R.f.E)}`); under(C, 210, 606, 160, 12, 0.5);
+  // the staff: crooked ash, its head bent over in one open spiral
+  const staff = () => { const h = [[374, 640], [382, 500], g, [396, 280], [392, 180], [402, 134], [434, 112], [464, 130], [464, 160], [442, 172], [428, 156]]; const c = PV.curve(h, 90), L = [], M = []; c.forEach((p, i) => { const a = c[Math.max(0, i - 1)], b = c[Math.min(90, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, w = 9.5 - 4.4 * i / 90 + Math.sin(i * 0.9) * 0.6; L.push([p[0] - (b[1] - a[1]) / l * w, p[1] + (b[0] - a[0]) / l * w]); M.unshift([p[0] + (b[1] - a[1]) / l * w, p[1] - (b[0] - a[0]) / l * w]); }); body(C, S([...L, ...M], 0.8), { col: '#7c5836', dark: '#1c1008', lite: '#ffe0a8', w: 5, r: 4, sh: [-3, 2] }); for (const [x, y] of [[382, 470], [393, 330], [396, 250]]) C.raw(`<ellipse cx="${x}" cy="${y}" rx="4" ry="6" fill="#3c2414"/>`); }; void top;
+  R.draw({ mid: staff }); void K; void path; void PL; void SOFT; void INK; void line; void armFrom; return C.svg();
 };

@@ -2,7 +2,7 @@
 // Diagnosis (B+ pass 2026-12-22). An anatomy theatre, its benches empty. The foe's arm is laid out bare on the dissecting table: he pins the wrist
 // and holds a lens over it -> flat dark plague spots, green at the edges, the green creeping up toward the elbow. The foe hauls back against his grip.
 // Layers: theatre -> foe -> him -> table -> foe's sleeve, bare arm, hand -> spots -> lens -> fists.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), E2 = require('../parts_el2'), A2 = require('../parts_al2'), M4 = require('../parts_al4'), G = require('../parts_sh1'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), E2 = require('../parts_el2'), A2 = require('../parts_al2'), M4 = require('../parts_al4'), G = require('../parts_sh1'), Y = require('../parts_fxf'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_diagnosis', { land: [500, 430] }), L = [600, 60], lit = '#f0e8b0', r = PV.rng11(5); A2.anatomyTheatre(C); PV.halo(C, [200, 300], 320, 0.4, '#e8e0a0');
   PV.cloak(C, { spine: [[250, 740], [240, 600], [226, 470], [178, 340], [120, 270]], k: 1.22, face: 1, head: -16, L, lit, eyes: 'wide', seed: 8, glow: 0.3, far: { el: [330, 330], wr: [300, 236], hand: 'open', sh: [226, 344] } });
@@ -14,7 +14,7 @@ module.exports = () => {
   const SK = '#8e8c74', up = smooth([[196, 360], [250, 348], [318, 392], [376, 412], [398, 424], [408, 474], [402, 536], [344, 542], [262, 514], [196, 456]], true, 0.8), sk = { col: SK, dark: '#1e2016', lite: '#d0ccaa' };
   // one tapering arm, elbow to wrist, the hand grown out of it
   const wr = [668, 484], LB = G.limbOf([[330, 468], [420, 474], [520, 482], [600, 484], [686, 484]], [50, 52, 48, 40, 33, 30, 30]), B = { clip: fn => A.clipTo(C, LB.d, fn) }, at = (t, o) => LB.P(0.16 + t * 0.78, o); G.limbSkin(C, LB, { ...sk, hair: 0 });
-  C.raw(`<path d="${up}" fill="#0c0907" stroke="${INK}" stroke-width="7"/><path d="${up}" fill="none" stroke="#c8bc88" stroke-width="3"/>`); for (const q of [[[236, 380], [300, 430], [384, 456]], [[232, 420], [300, 470], [388, 494]], [[262, 372], [326, 416], [388, 440]]]) C.raw(`<path d="${smooth(q, false)}" stroke="#a89c70" stroke-width="2.4" fill="none" opacity="0.65"/>`);
+  Y.foeSleeve(C, [[128, 330], [196, 372], [272, 424], [346, 466], [416, 478]], [40, 58, 62, 58, 56], { rim: lit });
   G.slackHand(C, wr, 3, 0.76, { ...sk, nails: '#a8a07c', flip: 1, curl: 0.4, w0: 40 });
   // the spots: flat, dark, green-edged, no two alike; the green creeps up the arm in threads
   C._sb = C.id_(); C.def(`<filter id="sb${C._sb}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>`);

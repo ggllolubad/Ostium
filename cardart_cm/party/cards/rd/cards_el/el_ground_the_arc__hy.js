@@ -1,16 +1,16 @@
 'use strict';
 // Grounding (EB, repaired by ED 2026-12-23), WATER ONLY. A brickmaker's yard flooded by a storm. The foe stands with lightning crawling over it; from the right he flings a pail of water across it -> the whole charge runs down the wet robe, through the
 // flood at its feet and into an iron stake driven there. Anchor: the stake. Layers: yard -> foe -> its charge -> water on it -> stake -> him, pail -> sheet of water -> the charge's way down -> rain.
-const P = require('../parts_el10'), { K, A, PV, M, E, E4, E5, E6, hy, f, smooth, lerp, mix } = P;
+const P = require('../parts_el16'), { K, A, PV, M, E, E4, E5, E6, hy, f, smooth, lerp, mix } = P;
 module.exports = () => {
   const C = hy.card('el_ground_the_arc', { land: [420, 330], course: 'water' }), c = P.kilnYard(C, {}), cl = '#c8ccff';
   const F = P.foe10(C, c, [-1.32, 2.72], { lit: cl, L: [560, 330], glow: 0.34, bend: [0, -4, -14, -28, -34], dy: [0, 0, 3, 8, 12], face: 1, head: -14, eyes: 'wide', seed: 6, back: { arm: [[-66, -236], [-150, -262], [-166, -356]], axe: [-116, 90, 64, 1, 56] }, far: { sh: [24, -236], el: [98, -286], wr: [104, -372], hand: 'open' } });
   c.refl(F.p, 90, 60, '#0a0a10'); c.ripple([F.p[0], F.p[1] - 2], 96);
   const S = [c.P(-0.34, 0, 2.66), c.P(-0.26, 0.64, 2.66)];
   const pm = [668, 300], T = P.pail8(C, pm, 190, 58, 112);
-  const m = P.him8(C, c, [1.42, 2.42], { torso: 10, head: -6 }, { course: 'water', mirror: true, hipY: 282, legs: { n: -96, f: 104 } }, { n: { to: lerp(T.grip, T.P(200, 0), 0.12), grip: 10, bend: 1, len: 1.05 }, f: { to: T.P(56, -49), grip: 10, bend: 1, len: 1 } });
+  const m = P.him8(C, c, [1.42, 2.42], { torso: 10, head: -6 }, { course: 'water', mirror: true, hipY: 282, legs: { n: -96, f: 104 } }, { n: { to: lerp(T.grip, T.P(200, 0), 0.12), grip: 10, bend: 1, len: 1.05 }, f: { to: T.P(84, -62), hand: 15, open: true, spread: 0.05, curl: 0.3, bend: 1, len: 1 } });
   c.refl([m.p[0], m.p[1] - 8], 80, 50, '#16120e'); m.draw({ near: false }); c.ripple([m.p[0], m.p[1] - 8], 90);
-  T.body(); T.mouth(); T.handles(); m.top('f', ['hand']); m.top('n'); m.eye(); m.veins('n');
+  T.body(); T.mouth(); T.handles(); P.palm16(C, T.P, m.wr_f, -52, [33, 45, 57, 68], 31); m.top('n'); m.eye(); m.veins('n');
   const h = F.at(18, 0.7);
   F.solid(() => {
   P.take10(C, 'water', F, [h[0] - 4, h[1] + 70], 62, { seed: 6 });

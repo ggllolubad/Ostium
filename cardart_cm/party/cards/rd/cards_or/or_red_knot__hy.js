@@ -1,14 +1,18 @@
 'use strict';
-// Red Knot, "Tangle" (repair 2026-12-21). A tower room with a loom. The notary holds a snarl of red thread stretched between her two raised hands, a cat's cradle gone
-// wrong -> strands run off it to the wrists of the duelist and the Bulwark, who have both pulled -> everything draws tight. Anchor: her two fists.
-// Layers: room, loom -> companions -> strands to them -> her -> snarl -> her fists.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), U = require('../parts_du2'), O = require('../parts_or2'), { hy, f, smooth, INK } = K;
+// Tangle (or_red_knot; OT, 2026-12-23). A tower room with a loom. The Fatebinder holds a snarl of red thread stretched between her two raised hands, a cat's cradle gone wrong -> strands run off it to the wrists of the Duelist and the Bulwark, who have both pulled -> everything draws tight.
+// Anchor: her two fists. Layers: room, loom -> companions, turns on their wrists -> strands to them -> her far fist -> her -> snarl -> near fist, turns.
+const { K, PV, Q, W, U, O, hy, f, INK, SOFT, wraps, shade, L2 } = require('../parts_ort');
 module.exports = () => {
-  const C = hy.card('or_red_knot', { land: [600, 220] }), L = [560, 150], lit = '#e4dcd0'; O.loomRoom(C, { L });
-  const dw = [276, 250], bw = [884, 214], o1 = { at: [140, 392], scale: 0.98, hide: ['rapier', 'dagger'] }; U.feetShadow(C, [60, 210], 604); const Du = U.fit(C, 'duelist', { torso: -10, head: 0, cape: 6 }, o1, { n: dw, f: [92, 330], feet: { n: [214, 560], f: [40, 562] } }); K.lit(C, () => Du.draw(), { dx: -5, dy: 4, rim: '#e8e0f0' });
-  const Bu = W.him(C, { torso: -8, head: -4 }, { at: [1006, 396], scale: 0.98, mirror: true, feet: { n: [940, 584], f: [1078, 582] } }, { n: { to: bw, grip: -100, bend: 1, len: 1.35 }, f: { to: [1080, 390], grip: 60 } }); Bu.shadow(606); Bu.draw(); Bu.top('n');
-  const hn = [604, 290], hf = [792, 286], o = { at: [468, 474], scale: 1.34, hide: ['quill'] }, R = O.orac(C, 'oracle_fatebinder', { torso: 4, head: 4 }, o, { n: hn, f: hf, off: [92, 0] }); 
-  O.redThread(C, [[hf[0] + 4, hf[1]], [850, 236], bw], 6); O.redThread(C, [[hf[0], hf[1] + 14], [850, 262], [bw[0] - 2, bw[1] + 12]], 5); for (const [p, a] of [[[dw[0] - 34, dw[1] - 2], 8], [[bw[0] + 10, bw[1] + 34], 66]]) O.wound(C, p, 22, a);
-  R.draw(); O.redThread(C, [[hn[0], hn[1] - 4], [450, 268], [dw[0] - 26, dw[1] - 6]], 6); O.redThread(C, [[hn[0] + 6, hn[1] + 14], [440, 312], [dw[0] - 26, dw[1] + 8]], 5); O.snarl(C, hn, hf); R.hand('n'); K.lit(C, () => R.F.top(['hand_n'])); O.wound(C, [hn[0] - 4, hn[1] + 16], 24, 90, 3); O.wound(C, [hf[0] - 2, hf[1] + 18], 24, 86, 3);
+  const C = hy.card('or_red_knot', { land: [600, 220] }), lit = '#e4dcd0'; O.loomRoom(C, { L: [560, 150] });
+  const dw = [214, 268], bw = [900, 222]; U.feetShadow(C, [30, 180], 604); const Du = U.fit(C, 'duelist', { torso: -10, head: 0, cape: 6 }, { at: [104, 392], scale: 0.98, hide: ['rapier', 'dagger'] }, { n: dw, f: [62, 330], feet: { n: [176, 560], f: [4, 562] } }); K.lit(C, () => Du.draw(), { dx: -5, dy: 4, rim: '#e8e0f0', solid: 1 });
+  const Bu = W.him(C, { torso: -8, head: -4 }, { at: [1012, 396], scale: 0.98, mirror: true, hide: ['bedroll'], feet: { n: [946, 584], f: [1084, 582] } }, { n: { to: bw, grip: -100, bend: 1, len: 1.35 }, f: { to: [1080, 390], grip: 60 } }); Bu.shadow(606); Bu.draw(); Bu.top('n');
+  const hn = [622, 300], hf = [796, 280], hd = Du.J('hand_n'), ed = Du.J('forearm_n'), dA = Math.atan2(hd[1] - ed[1], hd[0] - ed[0]) * 57.3, dp = [hd[0] - Math.cos(dA / 57.3) * 30, hd[1] - Math.sin(dA / 57.3) * 30 + 2]; let bp = [bw[0] + 14, bw[1] + 38], bA = -70; try { const a = Bu.wr_n, b = Bu.el_n; bA = Math.atan2(a[1] - b[1], a[0] - b[0]) * 57.3; bp = [a[0] - Math.cos(bA / 57.3) * 14, a[1] - Math.sin(bA / 57.3) * 14]; } catch (e) { }
+  require('fs').appendFileSync('/tmp/du.log', `or_red_knot d ${dp.map(Math.round)} ${Math.round(dA)} b ${bp.map(Math.round)} ${Math.round(bA)}\n`);
+  const R = Q.seer(C, { cls: 'oracle_fatebinder', at: [486, 478], scale: 1.3, torso: 4, head: 6, hide: ['quill'], lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: hn, hand: 'fist', abs: -24, dir: [-0.1, 1] }, f: { to: hf, hand: 'fist', abs: -14, dir: [0.1, 1] } });
+  for (const [y, z] of [[-2, 6], [12, 5]]) { O.redThread(C, [[hf[0], hf[1] + y], L2(hf, bp, 0.5).map((v, i) => v + (i ? 4 + y * 0.6 : 0)), [bp[0] - 6, bp[1] + y * 0.7]], z); } const left = () => { for (const [y, z] of [[-2, 6], [12, 5]]) O.redThread(C, [[hn[0] - 26, hn[1] + y], [420, 286 + y], [dp[0] + 10, dp[1] + y * 0.7 + 4]], z); };
+  wraps(C, bp, bA, 21, 4, { gap: 9 });
+  R.draw({ mid: () => O.snarl(C, hn, hf) }); K.lit(C, () => R.over('f', ['index', 'middle', 'ring', 'little']), { dx: 2, dy: 2, rim: lit, solid: 1 });
+  left(); wraps(C, dp, dA, 23, 3);
+  for (const h of [R.n, R.f]) { const a = h.an / 57.3, t = 34 * h.k / 0.48; wraps(C, [h.W[0] + Math.cos(a) * (t + 10), h.W[1] + Math.sin(a) * (t + 10)], h.an, 24, 3, { t: 5, gap: 8 }); }
   return C.svg();
 };

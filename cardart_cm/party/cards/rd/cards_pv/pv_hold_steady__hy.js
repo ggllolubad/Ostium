@@ -2,9 +2,9 @@
 // Hold Steady (redrawn 2026-12-22). A breach battered in a town wall, roofs burning beyond. His pavise stands propped in the gap with its back to us -> in its lee he has set the bow on its nose, his boot in the stirrup, one hand round the top of the stock
 // -> the goat's-foot lever's claws are over the string, his other hand hauls its handle up and in: the string is on its way to the nut.
 // 3D: he faces left, toward the breach; the bow stands before him, its string side away from him. Layers: breach -> pavise -> him -> bow, lever -> fists.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), U = require('../parts_du2'), G = require('../parts_pv4'), Z = require('../parts_pv3'), V = require('../parts_pv5'), Q6 = require('../parts_pv6'), { hy, f, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), U = require('../parts_du2'), G = require('../parts_pvs').G, Z = require('../parts_pv3'), V = require('../parts_pv5'), Q6 = require('../parts_pvu').townBreach(), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_hold_steady', { land: [330, 200] }), floorY = 586; P.inkDefs(C); Q6.breach(C, { gap: [70, 930], L: [390, 320], clear: [560, 960] }); G.soft(C, 220, floorY + 10, 230, 16, 0.75);
+  const C = hy.card('pv_hold_steady', { land: [330, 200] }), floorY = 586; P.inkDefs(C); Q6.breach(C, { gap: [70, 930], L: [390, 320], clear: [510, 960] }); G.soft(C, 220, floorY + 10, 230, 16, 0.75);
   // ---- the pavise, back to us
   const pl = 52, pr = 372, ptop = 118, pbot = floorY + 8, Dp = (pp, z = true) => 'M' + pp.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (z ? 'Z' : '');
   P.haft(C, [pl + 120, 260], [pr + 60, floorY + 4], { r: 8, col: '#5a4230' });   // the prop, leaning out behind (our side)

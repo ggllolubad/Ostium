@@ -1,14 +1,16 @@
 'use strict';
-// Ash-Mark (SC, 2026-12-23). The choir aisle of the burning cathedral, black flames at its piers. Something has laid its hand on the Vessel in passing: the print of it stands on the breast of his pale habit in black ash -> there is no fire in it and no light, yet it smokes, and grains of it run down the cloth -> he looks down at it, his own hand held away.
-// Close. Anchor: the print. Layers: aisle, black fire -> him -> print, laid along the cloth -> smoke.
-const K = require('../r2kit'), M = require('../parts_ve4'), J = require('../parts_wo5'), X = require('../parts_sh3'), { H, G, G1, PV } = X, { hy } = K;
+// Ash-Mark (SC, 2026-12-23; F3 repair). The choir aisle of the burning cathedral. A tall foe has laid its hand on the Vessel in passing: the print of that long thin hand stands on the breast of his pale habit in black ash -> the hand itself, the same shape, is just drawing back from it, grains still between the two -> the print smokes; he looks down at it, his own hands out of the picture.
+// Close. Anchor: print and hand, one gap. Layers: aisle -> foe -> him -> print -> foe's arm, hand -> grains, smoke.
+const K = require('../r2kit'), M = require('../parts_ve4'), J = require('../parts_wo5'), A5 = require('../parts_al5'), X = require('../parts_sh3'), N = require('../parts_fxc'), { H, G, G1, PV } = X, { hy } = K;
 module.exports = () => { const C = hy.card('aff_pyre', { land: [430, 480], course: 'void' });
-  const c = J.pyreNave(C, { v: [800, 250], H: 1.5, F: 600, xw: 2.0, zs: [3.0, 4.6, 6.4, 8.6], zb: 10.5, sp: 2.1, tp: 3.2, h: 4.4, L: [0.2, 1.8, 4.4], lance: [[0, 0.8, 3.9]], seed: 9 });
-  { const a = c.P(1.75, 0, 4.4), b = c.P(1.7, 0, 3.1); J.blackFire(C, [a, X.lerp(a, b, 0.5), b], 190, { seed: 4, lean: -8 }); const p = c.P(-1.5, 0, 7), q = c.P(-1.6, 0, 5.4); J.blackFire(C, [q, X.lerp(p, q, 0.5), p], 90, { seed: 7 }); }
-  const s = 2.0, R = M.monk(C, { torso: -4, head: 30 }, { at: [370, 770], scale: s, legs: null, lit: { dx: -5, dy: 4, rim: '#d8c0ff' } }, { n: { to: [250, 1000], bend: 1, grip: 90 }, f: { to: [700, 450], bend: 1, open: true, view: 'palm', point: -70, curls: [0.2, 0.2, 0.24, 0.3], spread: 0.2 } });
-  X.halo(C, 0.2, () => R.draw()); 
-  X.ashHand(C, [436, 520], -84, 1.1, { fall: 110 });
-  G1.gasDrift(C, [], [[[[478, 478], [520, 430], [514, 366], [548, 290], [530, 190], [560, 110]], [5, 13, 17, 15, 19, 6]], [[[462, 560], [512, 520], [556, 470], [584, 400], [612, 340]], [4, 10, 14, 12, 4]]], { cols: ['#4a4552', '#151318', '#9c94a4'], seed: 6, thin: 0.36, op: 0.95 });
-  // his eye goes down to it
-  G.path(C, X.S([[424, 270], [432, 263], [442, 265], [448, 273], [440, 275], [431, 274]], true, 0.8), '#7c5e4c'); G.line(C, [[424, 271], [433, 275], [442, 277], [448, 274]], 2.4, '#22120c', 0.95); C.raw('<circle cx="441" cy="278" r="2.6" fill="#1a100c"/>');
+  J.pyreNave(C, { v: [800, 250], H: 1.5, F: 600, xw: 2.0, zs: [3.0, 4.6, 6.4, 8.6], zb: 10.5, sp: 2.1, tp: 3.2, h: 4.4, L: [0.2, 1.8, 4.4], lance: [[0, 0.8, 3.9]], seed: 9 });
+  const rim = '#cdb6ee', F = H.foe(C, [946, 1150], 1060, { k: 1.56, face: -1, mark: 'none', bend: [0, 0, 6, 10, -10], head: -4, L: [560, 200], lit: rim, eyes: 'wide', seed: 6, far: null, shadow: false }), sh = F.at(24.4, 0.1);
+  const s = 2.0, R = M.monk(C, { torso: -4, head: 30 }, { at: [330, 770], scale: s, legs: null, lit: { dx: -5, dy: 4, rim: '#d8c0ff' } }, { n: { to: [210, 1000], bend: 1, grip: 90 }, f: { to: [420, 1010], bend: 1, grip: 90 } });
+  X.halo(C, 0.2, () => R.draw());
+  N.longPrint(C, [404, 588], -86, 1.22, { fall: 120 });
+  const w = [640, 548], c0 = [716, 552], e = [846, 562]; N.longHand(C, w, -99, 1.3, { rim, dust: 170, lw: 3, from: [c0[0] + 20, c0[1]] });
+  A5.foeArm(C, F, sh, e, c0, 1.5, { hand: null, lw: 3.6, r: [38, 32, 23] }); N.cuff(C, [c0[0] - 8, c0[1]], 181, 35, { rim, col: '#0c0a0a' });
+  N.grains(C, [450, 470], [600, 480], 150, { w: 150, sag: 70, seed: 5 });
+  G1.gasDrift(C, [], [[[[440, 440], [486, 396], [482, 340], [512, 270], [500, 180], [530, 90]], [4, 10, 15, 14, 16, 5]]], { cols: ['#4a4552', '#151318', '#9c94a4'], seed: 6, thin: 0.36, op: 0.9 });
+  const d = -40; G.path(C, X.S([[424 + d, 270], [432 + d, 263], [442 + d, 265], [448 + d, 273], [440 + d, 275], [431 + d, 274]], true, 0.8), '#7c5e4c'); G.line(C, [[424 + d, 271], [433 + d, 275], [442 + d, 277], [448 + d, 274]], 2.4, '#22120c', 0.95); C.raw(`<circle cx="${441 + d}" cy="278" r="2.6" fill="#1a100c"/>`);
   return C.svg(); };

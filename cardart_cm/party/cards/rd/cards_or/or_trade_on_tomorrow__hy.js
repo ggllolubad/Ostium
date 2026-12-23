@@ -1,22 +1,13 @@
 'use strict';
-// Augur's Fee (still life). Chain: the Augur's knucklebones, her omens of tomorrow, fill the upper bulb of a great
-// hourglass -> they run down through the neck one at a time -> each comes out below as a coin, a bone half turned to
-// metal in the neck -> the lower bulb heaps with coins: today's money (spend all Omen, gain Thrift). Two last bones
-// lie fallen on the stone beside it.
-// Anchor: the hourglass, built in its own frame (centre x X, top disk at yT, bottom disk's top face at yB, glass
-// half-width profile wg(y) between them). The bones are packed inside the upper bulb's own outline below a crater line
-// (each centre tested inside that outline less its size); the coin heap is a cone in the lower bulb, clipped to its
-// outline; the neck bone sits on the neck's measured centre. The slab's top face is the floor the bottom disk stands on.
-// Layers: wall dark -> the slab (top face at yB) -> the bottom disk (the glass stands on its face) -> the back posts -> the glass's back face (dark tint) -> the bones (back
-// to front) -> the coin heap and its coins -> the neck bone and a falling coin -> the glass's front (rim lines, sheen)
-// -> the front posts -> the top disk (over the glass's top) -> the fallen bones on the slab.
-const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), O = require('../parts_or'), CK = require('../../card_kit'), { hy, f, smooth } = K;
+// Augur's Fee (or_trade_on_tomorrow; still life; first drawing 2026-12, place and bones by OT, 2026-12-23). An augur's booth on a market street at dusk, lamps lit in the houses. On its counter a great hourglass: the knucklebones, omens of tomorrow, fill the upper bulb -> they run down through the neck -> each comes out below as a coin, and the coins heap up: today's money. Two last bones lie beside it.
+// Anchor: the hourglass (centre x X, top disk yT, bottom disk yB, half-width wg(y)). Layers: street, awning, posts -> counter -> bottom disk -> back posts -> glass -> bones -> coins -> glass's front -> front posts -> top disk -> fallen bones.
+const T = require('../parts_ort'), K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), O = require('../parts_or'), CK = require('../../card_kit'), { hy, f, smooth } = K;
 module.exports = () => {
   const id = 'or_trade_on_tomorrow';
-  const C = hy.card(id, { land: [520, 230] }); P.inkDefs(C);
+  const C = hy.card(id, { land: [520, 230] }); P.inkDefs(C); T.stallStreet(C);
   const X = 560, yT = 96, yB = 528, Rd = 158, ry = 30, gTop = yT + 34, gBot = yB - 24, yN = (gTop + gBot) / 2, Wm = 118, neck = 7;
-  // the stone ledge it stands on
-  S.slab(C, 60, 1060, yB - 34, yB + 40, { col: '#6c665e', inset: 70, bottom: 660 });
+  // the booth's counter it stands on: boards under a red cloth, its near edge fringed
+  T.stallCounter(C, yB - 34, yB + 40);
   P.ground(C, X, Rd + 30, yB + 12, 0.55);
   // ---- the glass's profile: half-width at y (upper bulb from gTop to the neck, the lower bulb its mirror)
   const prof = [0.62, 0.9, 1.0, 0.97, 0.84, 0.62, 0.36, 0.14, 0];
@@ -39,7 +30,7 @@ module.exports = () => {
   const surf = x => { const d = Math.abs(x - X) / Wm; return gTop + 34 + 84 * Math.exp(-d * d * 6); };
   C.raw(`<g clip-path="url(#${cu})"><path d="${O.D([[X - Wm - 5, yN + 5], ...Array.from({ length: 25 }, (_, k) => { const x = X - Wm + 2 * Wm * k / 24; return [x, surf(x) + 6]; }), [X + Wm + 5, yN + 5]], true)}" fill="#4a3e2c"/>`);
   { const bones = []; let n = 0; for (let y = yN - 20; y > gTop + 40; y -= 17) for (let x = X - Wm; x <= X + Wm; x += 25) { const q = [x + ((y / 17 | 0) % 2) * 12 + (C.r() - 0.5) * 6, y + (C.r() - 0.5) * 5]; if (inside(q, 12) && q[1] > surf(q[0])) bones.push(q); }
-    bones.sort((a, b) => a[1] - b[1]); for (const q of bones) O.knuckle(C, q, (C.r() - 0.5) * 160, 0.95 + C.r() * 0.2); }
+    bones.sort((a, b) => a[1] - b[1]); for (const q of bones) T.Q.bone3(C, q, 30 + C.r() * 5, [C.r() * 360, C.r() * 360, C.r() * 360], { ink: 3 }); }
   C.raw('</g>');
   // ---- the coins in the lower bulb: a cone heap (its peak under the neck), dark gold body, coins lying on its slopes
   const peak = [X, yN + 92], foot = gBot - 4, cone = x => Math.min(foot, peak[1] + Math.abs(x - X) * 0.62);
@@ -49,9 +40,7 @@ module.exports = () => {
     cs.sort((a, b) => a[1] - b[1]); for (const q of cs) coin(q, (C.r() - 0.5) * 30 + (q[0] - X) * 0.12, 0.95 + C.r() * 0.15, 0.36 + C.r() * 0.16); }
   C.raw('</g>');
   // ---- the neck: one bone squeezing through, its lower half already metal; a coin falling below it onto the heap
-  { const p = [X, yN - 2]; O.knuckle(C, [p[0], p[1] - 10], 90, 0.82);
-    const cid = 'nk' + C.id_(); C.def(`<clipPath id="${cid}"><rect x="${f(p[0] - 20)}" y="${f(p[1] - 4)}" width="40" height="30"/></clipPath>`);
-    C.raw(`<g clip-path="url(#${cid})"><g transform="translate(${f(p[0])},${f(p[1] - 10)}) rotate(90) scale(0.82)"><path d="M-13,-6C-11,-10 -5,-10 -3,-7C0,-5.5 3,-5.5 5,-7.5C8,-10.5 13,-9 13.5,-4C14,0 14,3 12.5,6.5C10,10 5,9.5 3,7C0,5.5 -2,5.5 -4,7.5C-7,10.5 -12.5,9.5 -13.5,5C-14.2,1 -14.2,-3 -13,-6Z" fill="#c2993e" stroke="#1a0f08" stroke-width="2.2"/></g></g>`);
+  { const p = [X, yN - 2]; 
     C.glow(p[0], p[1] + 6, 26, '#f4d890', 0.45);
     coin([X + 2, yN + 46], 64, 1, 0.9); coin([X - 3, yN + 74], -20, 0.95, 0.5);
     for (const dy of [26, 38]) C.raw(`<path d="M${f(X + 1)},${f(yN + dy - 10)}l0,8" stroke="#f4dc98" stroke-width="1.4" opacity="0.5"/>`); }
@@ -64,7 +53,6 @@ module.exports = () => {
   post(X - Rd * 0.86); post(X + Rd * 0.86);
   disk(yT, 26);
   // ---- two last bones fallen beside it on the stone
-  for (const [x, a, k] of [[300, 30, 1.4], [352, -70, 1.25]]) { P.ground(C, x, 22, yB + 20, 0.45); O.knuckle(C, [x, yB + 10], a, k); }
-  if (process.env.OR_DBG) require('fs').writeFileSync('/tmp/claude-0/-home-claude/468462dd-895a-51d0-ac72-374b4b2146de/scratchpad/orx/dbg_tt.txt', JSON.stringify({ yN, peak }));
+  for (const [x, a, k] of [[300, 30, 1.4], [352, -70, 1.25]]) { P.ground(C, x, 22, yB + 20, 0.45); T.Q.bone3(C, [x, yB + 8], 36 + k * 6, [a, a * 3, 20 + a], { ink: 4 }); }
   return C.svg();
 };

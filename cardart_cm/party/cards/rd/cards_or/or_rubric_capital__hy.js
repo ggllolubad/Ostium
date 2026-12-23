@@ -1,5 +1,5 @@
 'use strict';
-// Rubric Capital. Still life (no figure). Chain: the Oracle's book lies open on the stone -> all her omens have gone
+// Rubric Capital (place added by OS, 2026-12-23: the deep window of a tower over a river valley at evening). Still life (no figure). Chain: the Oracle's book lies open on the stone -> all her omens have gone
 // into one great red capital at the head of the left page, still wet, ringed in gold leaf, a red vine running from it
 // down the margin -> the red ink horn that held them lies tipped over and empty beside the book, the reed pen laid in
 // the gutter with its nib still red (spend all Omen; Prime for each).
@@ -15,7 +15,8 @@ module.exports = () => {
   const id = 'or_rubric_capital';
   const C = hy.card(id, { land: [560, 120] }); P.inkDefs(C);
   const r = C.r;
-  // ---- the stone it lies on
+  require('../parts_ors').towerWindow(C);
+  // ---- the stone it lies on: the window's own deep sill
   S.slab(C, -40, 1160, 300, 470, { col: '#6e685e', inset: 90, bottom: 660 });
   // ---- the book: page corners (outer top, gutter top, gutter bottom, outer bottom)
   const GT = [535, 140], GB = [540, 428], L = { ot: [190, 168], ob: [168, 452] }, Rp = { ot: [866, 170], ob: [890, 454] };

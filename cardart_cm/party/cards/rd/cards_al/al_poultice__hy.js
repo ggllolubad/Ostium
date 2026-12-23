@@ -1,34 +1,25 @@
 'use strict';
-// Poultice. Chain: the alchemist steadies the stone mortar by its lug with his near fist and bears down on the pestle
-// with his far fist, pounding the herbs to a green mash -> beside the mortar on the block lies the poultice itself: a
-// pad of linen spread thick with the mash, ready to bind on -> the herbs it is made of lie by it (Regen; draws out an
-// ailment).
-// Anchors: the mortar stands on the block's top face; the far fist is solved onto the top of the cut-out's own
-// pestle and the near fist onto its lug; the pad and the herbs lie on the block's top face beside the mortar's foot.
-// Layers: block -> herbs -> the alchemist -> mortar -> both fists over lug and pestle -> the pad and its mash.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, f, poly, smooth, INK } = K;
-const CK = require('../../card_kit');
+// Poultice (BA, 2026-12-23). A bakehouse (bread, milk and comfrey), the oven's embers behind. On the bench a stone bowl of bruised comfrey; he holds up a square of linen spread thick with the hot green mash by its two corners
+// -> he is about to lay it over the angry sore on an ally's bared forearm, which lies on the bench. Layers: bakehouse -> him -> bench -> bowl, leaves -> arm, sore -> cloth and mash -> his hands -> steam.
+const K = require('../r2kit'), A = require('../parts_al'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), M4 = require('../parts_al4'), PV = require('../parts_pv'), Z = require('../parts_al6'), B = require('../parts_alb'), W = require('../parts_al7'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_poultice', { land: [560, 260] });
-  P.inkDefs(C);
-  const topY = 520, id = 'al_poultice', ms = 0.25, mfoot = [612, topY + 14], Hm = { at: A.at([495, 1104], mfoot, 0, ms) };
-  S.slab(C, 400, 1100, topY - 26, topY + 44, { col: '#746f66', inset: 50 });
-  A.herbBunch(C, [1010, topY + 4], 196, 0.8, { len: 150 });
-  const scale = 1.26, at = [300, 520], base = { torso: 8, head: 10 }, o = { at, scale, hide: ['flask'], hand: 'hand_f' };
-  const bf = A.reach(C, base, 'f', Hm.at([676, 16]), o, { ua: [-90, 150, 4], fa: [-150, 60, 4] });
-  const bn = A.reach(C, bf.pose, 'n', Hm.at([44, 580]), Object.assign({ bend: [-165, 0] }, o), { ua: [-180, 60, 4], fa: [-170, 40, 4] });
-  const R = A.hero(C, bn.pose, o);
+  const C = hy.card('al_poultice', { land: [700, 420] }), r = Z.rng(4);
+  B.bakehouse(C, { ox: 0.62, v: [560, 226] });
+  const a = [560, 366], b = [728, 356];
+  const R = Z.al(C, { torso: 12, head: 16 }, { at: [338, 640], scale: 1.24, ground: false, lit: { dx: 6, dy: 4, rim: '#ffd8a0' } }, { f: { to: b, hand: 'fist', grip: 90, front: true, elbow: -1 }, n: { to: a, hand: 'fist', grip: 90 } });
   R.put();
-  P.ground(C, mfoot[0], 110, topY + 12, 0.45);
-  A.pin(C, id, [495, 1104], mfoot, 0, ms);
-  R.over(['hand_n', 'hand_f']);
-  // the poultice: a square of linen lying on the block, a thick lumpy spread of the green mash on it, wet
-  const pc = [836, topY + 10], pad = [[pc[0] - 84, pc[1] - 14], [pc[0] + 62, pc[1] - 20], [pc[0] + 92, pc[1] + 14], [pc[0] - 66, pc[1] + 22]];
-  P.ground(C, pc[0], 90, pc[1] + 12, 0.35);
-  C.raw(`<path d="${smooth(pad, true, 0.25)}" fill="#e6dfcc" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/><path d="${smooth([pad[3], [pc[0] + 10, pc[1] + 22], pad[2]], false, 0.5)}" stroke="#a89c84" stroke-width="5" fill="none" opacity="0.7"/><path d="M${f(pad[0][0] + 16)},${f(pad[0][1] + 5)}L${f(pad[1][0] - 12)},${f(pad[1][1] + 6)}" stroke="#fffaf0" stroke-width="2" opacity="0.7" stroke-linecap="round"/>`);
-  const mash = CK.blob(C.r, [pc[0] + 4, pc[1] - 2], 1, 14, 0.3, 1).map(q => [pc[0] + 4 + (q[0] - pc[0] - 4) * 62, pc[1] - 4 + (q[1] - pc[1] + 2) * 15]), md = smooth(mash, true, 0.8), mcl = 'pm' + C.id_();
-  C.def(`<clipPath id="${mcl}"><path d="${md}"/></clipPath>`);
-  C.raw(`<path d="${md}" fill="#5f7a34" stroke="${INK}" stroke-width="2.4"/><g clip-path="url(#${mcl})"><ellipse cx="${f(pc[0] + 10)}" cy="${f(pc[1] + 8)}" rx="66" ry="9" fill="#2f4216" opacity="0.7"/><path d="M${f(pc[0] - 40)},${f(pc[1] - 9)}q20,-8 44,-4t40,2" stroke="#c9dc8a" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.85"/>${[[-30, 0, 20], [-4, 3, -30], [24, -2, 50], [40, 4, 10]].map(([x, y, a]) => `<path d="M-7,0q7,-5 14,0q-7,5 -14,0z" transform="translate(${f(pc[0] + x)},${f(pc[1] + y)}) rotate(${a})" fill="#3c5a1e"/>`).join('')}</g>`);
-  require('fs').appendFileSync(process.env.AL_DBG || '/dev/null', `poultice reach f ${bf.d.toFixed(1)} n ${bn.d.toFixed(1)}\n`);
-  return C.svg();
-};
+  require('../parts_bw').plankBench(C, 540, 590, { L: [760, 300] });
+  // the bowl and the leaves
+  A3.stoneBowl(C, [206, 588], 84, 96); W.leaf && W.leaf(C, [330, 590], -14, 96, 20, {}); for (const [x, y, t, l] of [[336, 596, 8, 84], [300, 604, 186, 70], [112, 604, 200, 80]]) if (W.leaf) W.leaf(C, [x, y], t, l, 17, {});
+  // the arm: rolled sleeve at the frame's edge, forearm on a folded cloth, hand
+  C.raw(`<path d="M560,592Q760,606 1130,596V566H560Z" fill="#000" opacity="0.5" ${Z.blur(C, 7)}/>`);
+  const e = [1060, 520], w = [664, 546]; B.bareHand(C, [w[0] + 8, w[1]], 178, 0.98, { fl: -1 });
+  const M = A2.bareArm(C, e, w, 52, 31, { side: -1 }); B.wristJoin(C, M);
+  { const q = [[1010, 452], [1040, 440], [1140, 430], [1140, 612], [1050, 598], [1016, 590], [1002, 520]], d = smooth(q, true, 0.6); C.raw(`<path d="${d}" fill="${Z.lin(C, [0, 430], [0, 600], [[0, '#8a4a3c'], [0.5, '#6a3028'], [1, '#2a100c']])}" stroke="${INK}" stroke-width="6"/>`); for (const x of [1030, 1060]) { Z.line(C, [[x, 446], [x - 14, 520], [x, 594]], 7, '#2a100c', 0.6, Z.blur(C, 2)); Z.line(C, [[x + 6, 446], [x - 8, 520], [x + 6, 590]], 2.4, '#d89880', 0.5); } }
+  // the sore, half under the cloth's lower edge
+  B.angrySore(C, [806, 528], 25, -4);
+  // the poultice: his far arm runs behind it, only that fist closes over its corner
+  B.spreadCloth(C, a, b, 150, { seed: 6 });
+  for (const [x, l, w0] of [[610, 170, 12], [668, 220, 16], [708, 150, 11]]) PV.steamJet(C, [[x, 384], [x + 14, 384 - l * 0.4], [x - 10, 384 - l * 0.75], [x + 8, 384 - l]], w0, w0 * 2.2, { op: 0.42, seed: x, col: '#fff8e4', cool: '#d8d0a8' });
+  R.put({ arms: 'n' }); M4.gloveOut(C, [R.f.E[0], R.f.E[1]], b, { hand: 'fist', grip: 90, k: 1.24, cut: 0.5, lit: { dx: 3, dy: 3, rim: '#ffd8a0' } });
+  void A; void r; void f; return C.svg(); };

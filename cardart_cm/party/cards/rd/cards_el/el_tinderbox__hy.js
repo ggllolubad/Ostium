@@ -1,17 +1,21 @@
 'use strict';
-// Tinderbox (repair 2026-12-22). Night, a storm over the moor: he has crept in under a great leaning rock and knelt with his back to the rain's side of it -> on a flat stone before him stands an open tinderbox, a course new-born in the
-// tinder -> he holds both hands round it against the wind; it is the only light, and it lights his face from below.
-// Anchor: the box's mouth. Layers: sky, moor, thorn -> rock -> floor -> far hand -> stone, box -> what burns in it -> him -> near hand -> rain.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), W = require('../parts_bw'), { hy, f, smooth } = K;
+// Tinderbox (repair 2026-12-22; repaired by EI, 2026-12-23). Night, a storm over the moor: he has crept in under a great leaning rock and knelt with his back to the rain's side of it -> on a flat stone before him stands an open
+// tinderbox, a course new-born in the tinder -> he holds both hands round it against the wind, the far one cupped behind it, the near one before it; it is the only light, and it lights his face from below.
+// Anchor: the box's mouth. Layers: sky, moor, thorn -> rock -> floor -> him -> far cuff, far hand -> stone, box -> what burns in it -> near hand -> rain.
+const Z = require('../parts_el15'), { E9, PV, M, E, E4, E6, hy, f, smooth } = Z;
 module.exports = (course = 'fire') => {
-  const C = hy.card('el_tinderbox', { land: [560, 430], course }), cl = M.CC[course][3], S = E4.rockShelter(C, {}), p = [556, 448];
+  const C = hy.card('el_tinderbox', { land: [560, 430], course }), cl = M.CC[course][3], S = E4.rockShelter(C, {}), p = [556, 440];
   M.light(C, course, [p[0], p[1] - 40], 420, course === 'void' ? 0.9 : 0.6);
-  const R = M.mage(C, { torso: 26, head: 6 }, { at: [812, 446], scale: 1.12, mirror: true, course, legs: { n: { a: [950, 566], k: [812, 566] }, f: { a: [690, 566] } } }, { n: { to: [p[0] + 92, p[1] + 6], open: true, spread: 0.3, curl: 0.5, wrist: -34, bend: 1, len: 1.1, hand: 27 }, f: { to: [p[0] - 10, p[1] - 92], open: true, curl: 0.55, spread: 0.3, wrist: 58, bend: 1, len: 1.3, hand: 27 } });
-  R.shadow(820, 598, 190); R.draw({ near: false });
-  E4.onFig(C, () => R.draw({ near: false }), () => PV.halo(C, p, 420, 1, cl), { op: 0.95, edge: [22, -18] });
-  { const q = [[-122, 74], [-108, 50], [-84, 36], [-30, 30], [40, 33], [86, 40], [116, 58], [128, 92], [118, 136], [-112, 140], [-132, 108]].map(e => [p[0] + e[0], p[1] + e[1]]), t = [...q.slice(0, 7), [p[0] + 60, p[1] + 72], [p[0] - 40, p[1] + 80]], P = z => 'M' + z.map(e => e.map(f).join(',')).join('L') + 'Z'; C.raw(`<path d="${smooth(q, true, 0.45)}" fill="#3e362e" stroke="#0a0807" stroke-width="5" stroke-linejoin="round"/><path d="${smooth(t, true, 0.45)}" fill="#8a7862" stroke="#0a0807" stroke-width="2.4"/><path d="M${f(p[0] - 40)},${f(p[1] + 82)}l12,26 -10,30M${f(p[0] + 66)},${f(p[1] + 74)}l-8,44M${f(p[0] - 90)},${f(p[1] + 84)}l-10,24" stroke="#14100c" stroke-width="3" fill="none"/>`); }
-  E4.tinderBox(C, p, 46); if (course === 'void') { for (const [x, w, h, b, sd] of [[-14, 13, 74, -20, 4], [12, 18, 108, 16, 9], [28, 9, 52, 20, 15]]) E4.spurt(C, [[p[0] + x, p[1] + 2], [p[0] + x + b * 0.2, p[1] - h * 0.5], [p[0] + x + b, p[1] - h]], w, { seed: sd, rim: 3 }); } else if (course === 'water') { E4.springOver(C, [p[0], p[1] - 4], 46); } else M.lick(C, course, [p[0], p[1] - 6], 78, { seed: 4 }); PV.halo(C, [p[0], p[1] - 34], 90, 0.6, M.CC[course][course === 'void' ? 3 : 1]);
-  R.eye(); R.top('n'); E4.onFig(C, () => R.top('n'), () => PV.halo(C, p, 420, 1, cl), { op: 0.9, edge: [12, -10] }); R.veins('n'); S.rain();
+  const wf = [p[0] + 6, p[1] - 74], wn = [p[0] + 142, p[1] + 22], R = M.mage(C, { torso: 26, head: 6 }, { at: [812, 446], scale: 1.12, mirror: true, course, legs: { n: { a: [950, 566], k: [812, 566] }, f: { a: [690, 566] } } }, { n: { to: wn, open: true, bend: 1, len: 1.1 }, f: { to: wf, open: true, bend: 1, len: 1.02 } });
+  R.shadow(820, 598, 190); const dr = () => R.draw({ near: false, far: false }); R.top('f', ['mouth', 'fore', 'sleeve'], true); dr(); E4.onFig(C, dr, () => PV.halo(C, p, 420, 1, cl), { op: 0.95, edge: [22, -18] }); R.eye();
+  // the far hand: over and round behind the fire, its palm to it
+  const H2 = E6.hand6(C, wf, 182, 0.6, { course, side: 1, palm: true, fg: { thumb: { d: -48, b: [20] }, index: { d: -10, b: [-20, -30] }, middle: { d: -4, b: [-20, -30] }, ring: { d: 2, b: [-20, -30] }, little: { d: 8, b: [-20, -30] } } }), S2 = E6.sleeve6(C, R.el_f, wf, 182, 32 * 0.6, {});
+  E9.graded(C, () => { S2.back(); H2.draw(); S2.front(); });
+  { const q = [[-122, 74], [-108, 50], [-84, 36], [-30, 30], [40, 33], [86, 40], [116, 58], [128, 92], [118, 136], [-112, 140], [-132, 108]].map(e => [p[0] + e[0], p[1] + e[1]]), t = [...q.slice(0, 7), [p[0] + 60, p[1] + 72], [p[0] - 40, p[1] + 80]]; C.raw(`<path d="${smooth(q, true, 0.45)}" fill="#3e362e" stroke="#0a0807" stroke-width="5" stroke-linejoin="round"/><path d="${smooth(t, true, 0.45)}" fill="#8a7862" stroke="#0a0807" stroke-width="2.4"/><path d="M${f(p[0] - 40)},${f(p[1] + 82)}l12,26 -10,30M${f(p[0] + 66)},${f(p[1] + 74)}l-8,44M${f(p[0] - 90)},${f(p[1] + 84)}l-10,24" stroke="#14100c" stroke-width="3" fill="none"/>`); }
+  E4.tinderBox(C, p, 46); if (course === 'void') E9.night9(C, [[p[0] - 4, p[1] + 2], [p[0] - 14, p[1] - 34], [p[0] + 8, p[1] - 70], [p[0] + 2, p[1] - 112]], 24, { seed: 5, licks: 4, w0: 0.8, end: 0.4 }); else if (course === 'water') { E4.springOver(C, [p[0], p[1] - 4], 40); } else M.lick(C, course, [p[0], p[1] - 6], 92, { seed: 4 }); PV.halo(C, [p[0], p[1] - 34], 90, 0.55, M.CC[course][course === 'void' ? 3 : 1]);
+  // the near hand: cupped round the box's near side
+  const H1 = E6.hand6(C, wn, 186, 0.6, { course, side: -1, fg: { thumb: { d: -62, b: [24] }, index: { d: -14, b: [10, 16] }, middle: { d: -4, b: [10, 16] }, ring: { d: 5, b: [10, 16] }, little: { d: 14, b: [10, 16] } } }), S1 = E6.sleeve6(C, R.el_n, wn, 186, 32 * 0.6, {});
+  R.top('n', ['mouth', 'fore', 'sleeve'], true); E9.graded(C, () => { S1.back(); H1.draw(); S1.front(); }); R.top('n', ['sleeve']); S.rain();
   return C.svg();
 };
 module.exports.courses = true;

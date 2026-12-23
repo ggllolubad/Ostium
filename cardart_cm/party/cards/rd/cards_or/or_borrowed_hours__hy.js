@@ -1,7 +1,7 @@
 'use strict';
 // Borrowed Time (file id or_borrowed_hours; OR, 2026-12-23). A long stone hall by night, tall windows, the moon in them. A great hourglass, taller than she is, stands with most of its sand still above (the hours not yet run) -> with a small hammer the Chronomancer has just knocked a hole low in its upper bulb -> the sand runs out there, not down through the neck, into her open hand.
 // Anchor: the hole and the run of sand. Layers: hall -> hourglass -> cracks, hole -> her far arm, hammer -> her -> her palm -> sand.
-const { K, A, PV, E3, Q, hy, f, smooth, INK, line, S, PL, body, path, clip, SOFT, rng, lg, L2, sandFall } = require('../parts_orr'), G = require('../parts_or');
+const OF = require('../parts_orf'), { K, A, PV, E3, Q, hy, f, smooth, INK, line, S, PL, body, path, clip, SOFT, rng, lg, L2, sandFall } = require('../parts_orr'), G = require('../parts_or');
 module.exports = () => {
   const C = hy.card('or_borrowed_hours', { land: [640, 260] }), lit = '#ffe2a8', r = rng(6);
   const c = E3.cam(C, { v: [470, 268], H: 1.5, F: 560, L: [1.4, 2.2, 2.2], R: 5.6, warm: '#ffd890', cold: '#0b0c14', amb: 0.22 }), zb = 4.6, hw = 3.6; require('../parts_al2').BG(C, '#0b0c14');
@@ -11,9 +11,11 @@ module.exports = () => {
     clip(C, d, () => { let st = ''; for (let i = 0; i < 26; i++) st += `<circle cx="${f(a[0] + r() * w)}" cy="${f(b[1] - w + r() * (a[1] - b[1] + w))}" r="${f(0.7 + r() * 1.3)}" fill="#fff" opacity="${f(0.4 + r() * 0.6)}"/>`; C.raw(st); if (x < -2) { PV.halo(C, [m + 14, b[1] + 26], 100, 0.8, '#c8d8ff'); C.raw(`<circle cx="${f(m + 14)}" cy="${f(b[1] + 26)}" r="20" fill="#f4f0dc"/>`); } line(C, [[m, a[1]], [m, b[1] - w]], 4, '#14121a'); for (let k = 1; k < 6; k++) line(C, [[a[0], a[1] - (a[1] - b[1]) * k / 5], [b[0], a[1] - (a[1] - b[1]) * k / 5]], 3, '#14121a'); });
     path(C, PL([c.P(x + 0.1, 0, zb - 0.6), c.P(x + 0.95, 0, zb - 0.6), c.P(x + 1.5, 0, zb - 2.4), c.P(x + 0.5, 0, zb - 2.4)]), '#a8c0f0', `opacity="0.24" ${SOFT}`); }
   c.box(-hw, hw + 3, 3.3, 3.6, zb - 0.3, zb, '#6c5848'); PV.halo(C, [780, 220], 360, 0.5, '#ffd890'); C.raw(`<ellipse cx="800" cy="592" rx="210" ry="18" fill="#000" opacity="0.6" ${SOFT}/>`);
+  // the top of its foot: one round board, on which the three posts and the glass stand
+  body(C, S(Array.from({ length: 40 }, (_, i) => [806 + Math.cos(i / 40 * 6.2832) * 157, 557 + Math.sin(i / 40 * 6.2832) * 21])), { col: '#8a5a34', dark: '#3a2210', lite: '#ffd8a0', w: 5, r: 8, inside: () => { for (let i = 0; i < 7; i++) line(C, [[655, 543 + i * 5], [806, 541 + i * 5.4], [958, 543 + i * 5]], 2, '#4c2c16', 0.5); for (const [x, y, w] of [[680, 558, 26], [932, 558, 26], [826, 543, 20], [806, 560, 84]]) C.raw(`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w * 0.16 + 2}" fill="#1c0e06" opacity="0.6" ${SOFT}/>`); } });
   const HG = G.hourglass(C, [806, 598], 578, 316, { sand: { up: 0.66, low: 0.1, fall: 0.06 } }), pr = HG.prof(0.35, -1), hole = [pr[0] + 5, pr[1]];
   for (const t of [0.12, 0.6]) { const q = [0, 0.05, 0.1, 0.15, 0.2].map(d => { const p = HG.prof(t + d, 1); return [p[0] - 22, p[1]]; }); C.raw(`<path d="${smooth(q, false)}" stroke="#fff" stroke-width="7" fill="none" opacity="0.65" stroke-linecap="round"/>`); }
-  let d = ''; for (const [a, l] of [[-70, 74], [-28, 96], [12, 80], [48, 58], [96, 46]]) { let p = hole, an = a / 57.3; for (let i = 0; i < 4; i++) { an += (r() - 0.5) * 0.5; const e = [p[0] + Math.cos(an) * l / 4, p[1] + Math.sin(an) * l / 4]; d += `M${p.map(f)}L${e.map(f)}`; if (i === 1) d += `M${e.map(f)}l${f(Math.cos(an + 0.8) * l * 0.26)},${f(Math.sin(an + 0.8) * l * 0.26)}`; p = e; } } C.raw(`<path d="${d}" stroke="#2c3438" stroke-width="5" fill="none" opacity="0.6" stroke-linecap="round"/><path d="${d}" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round"/>`);
+  OF.crazed(C, hole, [[-66, 62], [-34, 88], [-6, 54], [18, 92], [52, 46], [92, 36]], { seed: 5 });
   C.raw(`<path d="${PL([[-12, -14], [-3, -20], [6, -17], [13, -11], [12, -2], [17, 7], [10, 16], [0, 15], [-8, 19], [-15, 8], [-13, -3]].map(([x, y]) => [hole[0] + x, hole[1] + y]))}" fill="#6c4818" stroke="${INK}" stroke-width="3.6" stroke-linejoin="round"/>`);
   C.raw(`<ellipse cx="480" cy="602" rx="140" ry="12" fill="#000" opacity="0.6" ${SOFT}/>`);
   // the hammer: a clock-maker's, small steel head on an ash handle, swung back off the glass

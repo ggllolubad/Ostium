@@ -1,4 +1,5 @@
 'use strict';
+const BA = require('../parts_alb');
 // Hartshorn (repair 2026-12-22). A hunters' log house in winter. He holds a stag's antler by its burr, the beam out over the bench, and scrapes its under side with a knife -> pale shavings curl off the edge
 // and fall into the crucible standing in a dish of coals -> the heated horn gives off its sharp white salts: smelling salts in the making. Mirrored: he faces left.
 // Anchors: the scrape is a point of the antler; knife, falling shavings and crucible are placed from it. Layers: lodge -> him -> bench -> coals, crucible -> antler, far fist -> knife, near fist -> shavings, salts.
@@ -17,10 +18,10 @@ module.exports = () => {
   const cr = A.lathe(C, [X, B - 44], [[0, 22], [8, 30], [40, 44], [72, 46], [84, 43]], { e: 0.24, col: '#54484a', dark: '#120d0d', lite: '#c0a494', bounce: '#ff7a20', kb: 1, top: 'open', inside: '#120a07', w: 4.6 }), m = cr.top; C.raw(`<g clip-path="${cr.clip}"><ellipse cx="${f(X)}" cy="${B - 42}" rx="46" ry="26" fill="#ff8a2a" opacity="0.55" filter="url(#soft)"/></g>`); for (const u of [-0.4, 0.25]) A5.line(C, [cr.at(76, u), cr.at(58, u + 0.05), cr.at(46, u - 0.02)], 1.8, '#1a1212', 0.6);
   for (const [x, y, z] of [[-66, 2, 12], [-44, 9, 12], [-20, 14, 11], [4, 15, 12], [27, 14, 11], [48, 9, 12], [68, 2, 11]]) coal(x, y, z, 0.9);
   C.raw(`<path d="${A5.PL(dish.ring(44, -1, 1, 30), false)}" stroke="${INK}" stroke-width="12" fill="none"/><path d="${A5.PL(dish.ring(44, -1, 1, 30), false)}" stroke="#a87250" stroke-width="7" fill="none"/>`);
-  const curl = (p, a, k) => { const q = Array.from({ length: 16 }, (_, i) => { const t = i / 15 * 4.6 + a, z = (9 - i * 0.36) * k; return [p[0] + Math.cos(t) * z, p[1] + Math.sin(t) * z * 0.8 + i * 0.5 * k]; }); C.raw(`<path d="${smooth(q, false)}" stroke="${INK}" stroke-width="${f(7.6 * k)}" fill="none" stroke-linecap="round"/><path d="${smooth(q, false)}" stroke="#f0dfb4" stroke-width="${f(4.2 * k)}" fill="none" stroke-linecap="round"/>`); };
-  for (const [x, y, a] of [[-24, 0, 1], [-6, 3, 3], [14, 0, 5], [28, 3, 0.4]]) curl([m.c[0] + x, m.c[1] + y], a, 0.85);
+  const curl = (p, a, k) => BA.shaving(C, p, a * 57, k, { ph: a, seed: 3 });
+  for (const [x, y, a] of [[-22, 2, 0.4], [2, 3, 3.3], [24, 1, 5.9]]) curl([m.c[0] + x, m.c[1] + y], a, 0.8);
   // salts: sharp and white off the hot horn, blown a little to the left
   PV.steamJet(C, [[m.c[0] - 14, m.c[1] - 6], [m.c[0] - 44, m.c[1] - 60], [m.c[0] - 92, m.c[1] - 130], [m.c[0] - 120, m.c[1] - 230], [m.c[0] - 180, m.c[1] - 330]], 15, 50, { op: 0.62, seed: 6 });
-  R.put({ arms: true }); const top = e[1] + 20; for (const [t, dx, k, a] of [[0.02, -6, 1.15, 0.4], [0.27, 5, 1, 2.6], [0.52, -7, 1.1, 4.4], [0.78, 4, 0.9, 1.2]]) curl([X + 4 + dx, top + (m.c[1] - 14 - top) * t], a, k);
+  R.put({ arms: true }); const top = e[1] + 20; for (const [t, dx, k, a] of [[0.0, -8, 1.3, 0.6], [0.34, 9, 1.05, 2.4], [0.64, -10, 1.2, 4.6], [0.92, 6, 0.85, 1.2]]) curl([X + 4 + dx, top + (m.c[1] - 14 - top) * t], a, k);
   return C.svg();
 };

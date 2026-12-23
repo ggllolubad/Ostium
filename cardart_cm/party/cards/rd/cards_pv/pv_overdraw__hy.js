@@ -1,7 +1,7 @@
 'use strict';
 // Overdraw (pv-b1, 2026-12-22). The butts by day, a round straw target at the end of the strip. Close at the left he has the crossbow up at his shoulder and hauls the string by hand far past its nut, back under his chin -> the lath is bent round beyond what it can bear -> its upper limb is breaking at the bend, white splinters standing out of it and flying.
 // The bow is at shoulder height. Anchor: the breaking limb. Layers: field, butts -> him -> bow, bolt, string -> fists -> splinters.
-const K = require('../r2kit'), PV = require('../parts_pv'), X = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), B3 = require('../parts_bw3'), G = require('../parts_pv4'), V = require('../parts_pv5'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), PV = require('../parts_pv'), X = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), B3 = require('../parts_bw3'), G = require('../parts_pvs').G, V = require('../parts_pv5'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_overdraw', { land: [640, 220] }), lit = '#fff4d0'; V.withRaw(C, t => t.replace(/fill="#6c7c40" stroke="#2a3418" stroke-width="3"/, `fill="${G.lg(C, [[0, '#8a9a54'], [0.45, '#76864a'], [1, '#76864a', 0]])}"`), () => Z.butts(C));
   G.soft(C, 210, 304, 430, 11, 0.95, '#66763f'); 

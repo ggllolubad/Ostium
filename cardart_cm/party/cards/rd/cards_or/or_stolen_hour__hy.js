@@ -1,42 +1,18 @@
 'use strict';
-// Stolen Hour. Chain: a foe stands turned away, cleaver up, intent on someone else -> the Oracle has crept up behind it,
-// stooping -> her far fist has drawn a gold pocket watch out of its belt; she holds it by the case, its face toward us
-// -> its chain still runs in a slack loop back to the fob ring on the foe's belt: the hour is hers now (spend Ward,
-// gain Thrift and next round's vigour).
-// Anchor: her far fist (O.reach) at the foe's waist height behind it. The watch (trace/or__or_stolen_hour.json: the
-// case's circle, its centre, the crown) is pinned so the case's left rim lies in the fist (case centre one case radius
-// right of the fist); it is clipped to the case and crown, so the library's own chain stub is replaced by a drawn chain
-// that leaves the case at its measured attachment (the case's rim, 8 degrees below level, right side) and hangs in a
-// catenary to the fob ring on the foe's belt. The belt is laid across the foe's measured outline at its waist.
-// Layers: sky -> floor shadows -> the foe (turned away) -> its belt and fob ring -> the Oracle -> the chain -> the watch
-// -> her far fist again over the case's rim.
-const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), O = require('../parts_or'), CK = require('../../card_kit'), { hy, f, smooth } = K;
+// Stolen Hour (OS, 2026-12-23). A quay on a town canal, late at night. A foe goes by with its axe up before it, looking ahead -> close behind it the Oracle has just unhooked its watch: the watch is in her hand, her fingers closed over its rim, its chain swinging loose from the crown, the hook at the end open -> it has noticed nothing.
+// Anchor: the watch. Layers: canal, quay -> foe -> her far hand -> her -> watch -> her near hand -> chain.
+const { K, PV, Q, foe, hy, f, INK, line, body, path, S, rg, D2, canalNight, armFrom, under, LOG, P2 } = require('../parts_ors'), G6 = require('../parts_or6');
 module.exports = () => {
-  const id = 'or_stolen_hour', F = O.feats(id);
-  const C = hy.card(id, { land: [600, 300] }); P.inkDefs(C);
-  const floor = 604;
-  // ---- the foe at the right, turned away (facing right), cleaver raised at someone out of the frame
-  P.ground(C, 790, 170, floor + 2, 0.5);
-  const Fm = hy.foe(C, 'raise', { at: [790, floor], h: 440, flip: true }), fp = O.foePoly(Fm);
-  // its belt: a dark cord across its waist, from edge to edge of its outline, bowed a little round its body
-  const wy = floor - 440 * 0.36, span = O.spanAt(fp, wy), bl = [[span[0] - 2, wy - 4], [(span[0] + span[1]) / 2, wy + 8], [span[1] + 2, wy - 2]];
-  C.raw(`<path d="${smooth(bl, false, 0.5)}" fill="none" stroke="#0c080e" stroke-width="11"/><path d="${smooth(bl, false, 0.5)}" fill="none" stroke="#3a2a30" stroke-width="6"/>`);
-  const ring = [span[0] + 16, wy + 6]; C.raw(`<ellipse cx="${f(ring[0])}" cy="${f(ring[1])}" rx="7" ry="9" fill="none" stroke="#2a1a06" stroke-width="6"/><ellipse cx="${f(ring[0])}" cy="${f(ring[1])}" rx="7" ry="9" fill="none" stroke="#d8a840" stroke-width="3"/>`);
-  // ---- the Oracle, stooping in behind it; her far fist low at its waist height, a little short of its back
-  const o = { at: [300, 470], scale: 1.26, hide: ['hourglass', 'robe_front'], hand: 'hand_f' }, base = { torso: 26, head: 14, upperarm_n: 30, forearm_n: 40, hand_n: 0, hand_f: 0 };
-  const sW = 0.17, rW = F.r * sW, tF = [ring[0] - 150 - rW, wy - 20], bf = O.reach(C, base, 'f', tF, o, { ua: [-120, 60], fa: [-140, 30] });
-  const R = O.hero(C, bf.pose, o), fist = R.fist('f');
-  P.ground(C, 330, 170, floor + 2, 0.5);
-  R.put();
-  const cc = [fist[0] + rW - 8, fist[1] - 6], H = O.place(id, F.points.c, cc, -8, sW);
-  // the chain: from the case's rim (8 degrees below level, right side) in a slack loop to the fob ring
-  const att = H.at([F.points.c[0] + Math.cos(0.14) * F.r, F.points.c[1] + Math.sin(0.14) * F.r]), sag = 70, path = [];
-  for (let k = 0; k <= 30; k++) { const t = k / 30; path.push([att[0] + (ring[0] - att[0]) * t, att[1] + (ring[1] - att[1]) * t + sag * 4 * t * (1 - t)]); }
-  { const Pp = CK.catmull(path, 3); let acc = 0, nxt = 0, j = 0; for (let i = 1; i < Pp.length; i++) { acc += Math.hypot(Pp[i][0] - Pp[i - 1][0], Pp[i][1] - Pp[i - 1][1]); if (acc >= nxt) { const a = Math.atan2(Pp[i][1] - Pp[i - 1][1], Pp[i][0] - Pp[i - 1][0]) * 180 / Math.PI, fl = j % 2;
-        C.raw(`<ellipse cx="${f(Pp[i][0])}" cy="${f(Pp[i][1])}" rx="8" ry="${fl ? 2.4 : 4.6}" transform="rotate(${f(a)},${f(Pp[i][0])},${f(Pp[i][1])})" fill="${fl ? '#c89a3a' : 'none'}" stroke="#2a1a06" stroke-width="${fl ? 1.6 : 5.2}"/>${fl ? '' : `<ellipse cx="${f(Pp[i][0])}" cy="${f(Pp[i][1])}" rx="8" ry="4.6" transform="rotate(${f(a)},${f(Pp[i][0])},${f(Pp[i][1])})" fill="none" stroke="#e8c060" stroke-width="2.6"/>`}`); nxt += 11; j++; } } }
-  // the watch, clipped to its case and crown (the library's chain stub left out)
-  O.drawLit(C, H, { clip: [F.regions.case, F.regions.crown] });
-  R.over(['hand_f'], true);
-  if (process.env.OR_DBG) require('fs').writeFileSync('/tmp/claude-0/-home-claude/468462dd-895a-51d0-ac72-374b4b2146de/scratchpad/orx/dbg_sh.txt', JSON.stringify({ fist, tF, d: bf.d, cc, rW, ring, span }));
-  C._R = R; return C.svg();
+  const C = hy.card('or_stolen_hour', { land: [560, 330] }), lit = '#ffd8a0'; canalNight(C); const W = [574, 372], R1 = 56;
+  under(C, 836, 598, 130, 11, 0.6); const F = foe(C, [838, 598], 0.98, 1, { L: [60, 110], lit: '#c8d0f4', eyes: 'open', seed: 6, head: 2, glow: 0.24, bend: [-14, 0, 4, 12, 22], near: { sh: [38, -290], el: [104, -206], wr: [152, -258], hand: 'fist' } }); F.faxe(-84, 116, 1, 66, 74); F.back([-92, -214], [-60, -126], 'open');
+  // where the chain was hooked: a small brass ring on its robe
+  { const p = F.z(-26, -150); C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="8" fill="none" stroke="${INK}" stroke-width="7"/><circle cx="${f(p[0])}" cy="${f(p[1])}" r="8" fill="none" stroke="#d8a848" stroke-width="3.6"/>`); }
+  under(C, 270, 606, 190, 13, 0.6); const lt = { dx: -5, dy: 5, rim: lit }, R = Q.seer(C, { at: [262, 494], scale: 1.32, torso: 12, head: 2, lit: lt }, { n: { to: [W[0] - 47, W[1] + 8], hand: 'fist', abs: -4, dir: [0, 1] }, f: { to: [470, 488], hand: 'open', abs: 26, dir: [0, 1] } }); LOG(`stolen nS ${P2(R.n.S)} nE ${P2(R.n.E)} nW ${P2(R.n.W)} fS ${P2(R.f.S)} fE ${P2(R.f.E)} head ${P2(R.R.bbox('head'))}`); R.draw();
+  // the watch, tilted a little to her
+  const c = W, t = -24 * D2, up = [Math.sin(-t) * -1, -Math.cos(t)], cr = [c[0] + up[0] * (R1 + 16), c[1] + up[1] * (R1 + 16)]; C.raw(`<circle cx="${c[0] + 4}" cy="${c[1] + 6}" r="${R1 + 4}" fill="#000" opacity="0.4"/>`); body(C, S([[c[0] + up[0] * R1 - 9, c[1] + up[1] * R1 - 3], [cr[0] - 9, cr[1] + 2], [cr[0] - 4, cr[1] - 8], [cr[0] + 7, cr[1] - 5], [cr[0] + 8, cr[1] + 5], [c[0] + up[0] * R1 + 9, c[1] + up[1] * R1 + 3]], 0.4), { col: '#c89c44', dark: '#3c2408', lite: '#fff4c0', w: 4, r: 4 }); const ring = [cr[0] + up[0] * 16, cr[1] + up[1] * 16]; C.raw(`<circle cx="${f(ring[0])}" cy="${f(ring[1])}" r="12" fill="none" stroke="${INK}" stroke-width="9"/><circle cx="${f(ring[0])}" cy="${f(ring[1])}" r="12" fill="none" stroke="#d8b058" stroke-width="4.6"/>`);
+  C.raw(`<circle cx="${c[0]}" cy="${c[1]}" r="${R1}" fill="${rg(C, [[0, '#f0cc74'], [0.75, '#c89c44'], [1, '#7c5820']], [c[0] - 18, c[1] - 20], R1 * 1.5)}" stroke="${INK}" stroke-width="5"/><circle cx="${c[0]}" cy="${c[1]}" r="${R1 - 5}" fill="none" stroke="#fff4c0" stroke-width="2.4" opacity="0.8"/><circle cx="${c[0]}" cy="${c[1]}" r="${R1 - 10}" fill="#f8f0d8" stroke="${INK}" stroke-width="3.4"/>`); const h = (a, r0, r1, w) => { const u = a * D2 + t * -1 - 0.0; line(C, [[c[0] + Math.sin(u + 2 * t) * r0, c[1] - Math.cos(u + 2 * t) * r0], [c[0] + Math.sin(u + 2 * t) * r1, c[1] - Math.cos(u + 2 * t) * r1]], w, '#1c1a24'); }; for (let i = 0; i < 12; i++) h(i * 30, i % 3 ? R1 - 19 : R1 - 23, R1 - 14, i % 3 ? 2.4 : 4); h(330, 0, R1 - 32, 6); h(0, 0, R1 - 20, 4); C.raw(`<circle cx="${c[0]}" cy="${c[1]}" r="4.4" fill="#a8302a" stroke="${INK}" stroke-width="2"/>`); C.raw(`<path d="M${c[0] - 34},${c[1] - 14}A37,37 0 0 1 ${c[0] - 8},${c[1] - 36}" stroke="#fff" stroke-width="5" fill="none" opacity="0.7" stroke-linecap="round"/>`);
+  lt.dx = 2; lt.dy = 2; armFrom(C, R, 'n', { at: 'hand' });
+  // the chain, loose, the open hook at its end
+  const e = [704, 392]; G6.chain6(C, [ring, [ring[0] + 34, ring[1] + 22], [648, 372], [676, 424], [698, 420], e], 7, { col: '#d8b058', dark: '#3c2408', lite: '#fff8d0' }); line(C, [e, [713, 378], [707, 364], [695, 366]], 8, INK); line(C, [e, [713, 378], [707, 364], [695, 366]], 4, '#e8c468'); PV.halo(C, W, 110, 0.35, '#ffe0a0');
+  void path; return C.svg();
 };

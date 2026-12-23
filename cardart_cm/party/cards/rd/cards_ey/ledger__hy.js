@@ -1,43 +1,27 @@
 'use strict';
-// Ledger (exhaust set, Hexweaver, Pactbound; new). A Rite: it pays out whenever an affliction leaves.
-// Chain: the Pactbound keeps her account in a ledger -> she holds it open on her near hand and draws the bloodied tip
-// of the bone knife through an entry -> the struck line is wet blood, and it smokes as the debt it records leaves (the
-// lines she has struck before still smoke faintly: the rite has paid before and will pay again).
-// Anchor: the knife's tip, which is a measured point of the page (a row of the ledger, from ledgerBook's own page
-// geometry). The book is set on her near fist (solved first; the spine's foot sits in the fist); the knife's grip is
-// put back from the tip along the knife; her far fist is solved onto the grip.
-// Layers: hero (without her far arm) -> the ledger -> the struck lines -> their smoke -> her far arm -> the knife ->
-// her far fist again over the grip -> her near fist again over the spine's foot.
-const K = require('../r2kit'), P = require('../r2parts'), CK = require('../../card_kit'), Y = require('../parts_ey'), X = Y.HX, S = Y.S, { hy, f } = K;
-const DBG = process.env.EY_DBG;
+// Ledger (redrawn 2026-12-23 with a place of its own). The back room of a pawnbroker's by lamplight, every pledge on the shelves with its ticket. The Pactbound's great ledger lies on a writing slope, open to HER -> with the bloodied tip of her bone knife she draws a line through an entry, her other hand flat on the page -> the struck line is wet blood and smokes: the debt it records goes up; three older struck lines still smoke a little (each affliction that leaves pays).
+// Anchor: the knife's tip on the entry. Layers: shop -> desk -> ledger, struck lines -> her far hand -> her -> knife, fist -> smoke. Turned round at the end (she sits at the right; no real letters on it).
+const K = require('../r2kit'), PV = require('../parts_pv'), Z = require('../parts_pv3'), Y = require('../parts_ey'), HV = require('../parts_hxv'), HU = require('../parts_hxu'), HR = require('../parts_hxr'), N8 = require('../parts_hx8'), U = require('../parts_du2'), G = require('../parts_dub'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('ledger', { land: [700, 300] }); P.inkDefs(C); Y.defs(C);
-  const sc = 1.2, o = { at: [300, 500], scale: sc, rot: 0, hide: ['pin', 'poppet'] };
-  const base = { torso: 12, head: 12 };
-  // the ledger, held open low in front of her: its left page's foot rests on her far fist, tilted up to her eyes
-  const W = 316, H = 188, rot = -4, c = [622, 452];
-  const blankB = Y.ledgerBook(Y.blank(), c, W, H, rot), hold = blankB.pg(-1, 0.42, 1.04);
-  const far = X.reach(base, o, 'f', [hold[0], hold[1] + 8], { sh: [-60, 220], el: [-140, 140] }), Ff = far.c;
-  // the struck row (right page, row 4) and the knife's tip on it, part way along; the knife down to it from her near fist
-  const [r0, r1] = blankB.row(1, 4), tip = Y.lerp(r0, r1, 0.5);
-  const KA = 20, KL = 160, ka = KA * Math.PI / 180, g = [tip[0] - Math.cos(ka) * KL, tip[1] - Math.sin(ka) * KL];
-  const near = X.reach(far.pose, o, 'n', g, { sh: [-170, 90], el: [-140, 140] }), Fn = near.c, pose = near.pose;
-  X.draw(C, pose, o);
-  const B = Y.ledgerBook(C, c, W, H, rot);
-  // entries struck before: dried brown lines, a thread of smoke still off each
-  const old = [[-1, 2], [-1, 6], [1, 1]];
-  for (const [side, i] of old) { const [a, b] = B.row(side, i, 0.18, 0.93), pts = [a, Y.lerp(a, b, 0.5).map((v, j) => v + (j ? 1.5 : 0)), b]; Y.strike(C, pts, 3, { fresh: false }); }
-  // the entry she strikes now: wet blood from the row's start to the knife's tip
-  { const pts = [r0, Y.lerp(r0, tip, 0.35).map((v, j) => v + (j ? -1.2 : 0)), Y.lerp(r0, tip, 0.7).map((v, j) => v + (j ? 1 : 0)), tip]; Y.strike(C, pts, 4.4, { fresh: true }); }
-  // the smoke: thin curls rising off the struck lines, strongest off the fresh one
-  const SM = { col: '#5a544e', shade: '#1e1a18', op: 0.6 };
-  for (const [side, i] of old) { const [a, b] = B.row(side, i, 0.18, 0.93), m = Y.lerp(a, b, 0.35 + 0.3 * C.r()); Y.wisp(C, [m[0], m[1] - 2], 46, { w: 2.2, sway: 6, seed: i + side * 5, col: '#7a726a' }); }
-  for (const [k, t] of [0.15, 0.42, 0.7, 0.93].entries()) { const m = Y.lerp(r0, tip, t); Y.wisp(C, [m[0], m[1] - 3], 80 + k * 14, { w: 4, sway: 11, seed: 11 + k, col: '#4e4844' }); }
-  Y.boneKnife(C, g, KA, KL);
-  // its tip bloodied: the last finger's length of the blade red
-  { const t0 = Y.lerp(g, tip, 0.78); X.bloodRun(C, [t0, Y.lerp(t0, tip, 0.5), tip], 3.2, 1.4, { bead: false }); }
-  X.draw(C, pose, o, { only: ['upperarm_n', 'forearm_n', 'hand_n'], filter: 'url(#fig)' });
-  X.draw(C, pose, o, { only: ['hand_f'] });
-  if (DBG) { console.warn('  HY x: ' + JSON.stringify({ near: Math.round(near.d), far: Math.round(far.d), Fn, Ff, g, tip })); for (const q of [Fn, Ff, g, tip, c]) C.raw(`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="4" fill="#0ff"/>`); }
-  return C.svg();
+  const C = hy.card('ledger', { land: [560, 300] }); Y.defs(C); G.pawnShop(C, { lamp: [760, 104] }); const lit = '#ffd090';
+  // the desk: a sloping top that rises away from her, its side toward us boarded
+  const s = [446, 456], ex = [26, 82], ey = [360, -74], ez = [-7, -30], D = (x, y) => [s[0] + ex[0] * x + ey[0] * y, s[1] + ex[1] * x + ey[1] * y + 8];
+  { const a = D(1.34, -0.1), b = D(1.34, 1.14), d = D(-1.3, 1.14), e = D(-1.3, -0.1); G.el(C, 660, 600, 330, 20, '#000', 0.6, G.SOFT); G.body(C, G.PL([[a[0], a[1] + 14], [b[0], b[1] + 14], [b[0] - 6, 640], [a[0] + 6, 640]]), { col: '#5c3e26', dark: '#120a05', lite: '#d8965a', w: 6, r: 16, inside: () => { for (let i = 1; i < 6; i++) { const x = a[0] + (b[0] - a[0]) * i / 6; G.line(C, [[x, 400], [x, 640]], 3.4, '#170c06', 0.9); G.line(C, [[x + 3, 400], [x + 3, 640]], 1.6, '#c88a50', 0.35); } } });
+    G.body(C, G.PL([e, d, b, a]), { col: '#8a5c36', dark: '#1e1008', lite: '#ffd49a', w: 6, r: 12 }); G.body(C, G.PL([a, b, [b[0], b[1] + 16], [a[0], a[1] + 16]]), { col: '#9a6a40', dark: '#1e1008', lite: '#ffd49a', w: 5, r: 5 }); Z.grain(C, [e, d, b, a], 16); }
+  const B = Z.book3(C, s, ex, ey, ez, { bow: 0.8, cover: '#3a1e22' });
+  // the entries: lines that run as she reads, a column of sums; three struck long ago
+  for (const sd of [-1, 1]) { Z.script(C, (u, v) => sd > 0 ? B(1, u, v) : B(-1, 1 - u, v), { rows: 9, seed: 5 + sd, u0: 0.1, u1: 0.72, v0: 0.08, v1: 0.94, h: 0.03, step: 0.024, w: 1.8, col: '#2c1a10' }); Z.script(C, (u, v) => sd > 0 ? B(1, u, v) : B(-1, 1 - u, v), { rows: 9, seed: 9 + sd, u0: 0.78, u1: 0.95, v0: 0.08, v1: 0.94, h: 0.03, step: 0.024, w: 1.8, col: '#2c1a10', ragged: 0 }); }
+  const row = j => 0.08 + 0.86 * (j + 0.5) / 9, strike = (sd, j, u0, u1, w, col) => { const q = [0, 0.3, 0.65, 1].map((t, i) => B(sd, sd > 0 ? u0 + (u1 - u0) * t : 1 - (u0 + (u1 - u0) * t), row(j) + [0, -0.006, 0.005, 0][i])); G.line(C, q, w + 1.6, '#2c0403', 0.7); G.line(C, q, w, col); return q; };
+  const old = [strike(1, 1, 0.08, 0.94, 3.4, '#6a1a12'), strike(-1, 2, 0.08, 0.92, 3.4, '#6a1a12'), strike(1, 3, 0.08, 0.9, 3.4, '#6a1a12')], cut = strike(1, 5, 0.06, 0.72, 8, '#b81c12'), tip = cut[3]; G.line(C, cut.map(p => [p[0] - 1, p[1] - 1]), 1.8, '#ff9a80', 0.8);
+  // she leans over it
+  const sc = 1.2, ka = 11, L = 150, g = [tip[0] - Math.cos(ka * G.D2) * (L - 4), tip[1] - Math.sin(ka * G.D2) * (L - 4)], fp = B(-1, 0.86, 0.8);
+  const o = { at: [232, 420], scale: sc, hide: ['pin', 'poppet', 'hand_f'] }, R = HV.fit(C, 'hexweaver', { torso: 12, head: 16 }, o, { n: g, f: [446, 346] });
+  G.crisp(C, () => R.draw());
+  const hf = R.J('hand_f'), ef = R.J('forearm_f'); HU.palm6(C, hf, 4, 1.05, {}); HR.wraps(C, hf, U.ang(ef, hf), 15, { n: 3 });
+  { const b = R.bbox('hand_n'), h = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; Y.boneKnife(C, h, U.ang(h, tip), Math.hypot(tip[0] - h[0], tip[1] - h[1])); const u = [tip[0] - h[0], tip[1] - h[1]], l = Math.hypot(...u), P = d => [tip[0] - u[0] / l * d, tip[1] - u[1] / l * d]; G.line(C, [P(20), P(11), P(2)], 4.6, '#a3170f'); G.line(C, [P(18), P(9)], 1.6, '#ff9a88', 0.8); } R.top(['hand_n']);
+  // the smoke: it climbs off the wet line in two soft threads that lean together; a breath off each old one
+  for (const [t, h, w, sw, sd] of [[0.1, 230, 20, 30, 1.1], [0.5, 290, 26, 34, 1.35], [0.9, 180, 16, 22, 0.9]]) { const p = [cut[0][0] + (tip[0] - cut[0][0]) * t, cut[0][1] + (tip[1] - cut[0][1]) * t]; G.smokeThread(C, p, h, { w, sw, ph: sd }); }
+  for (const q of old) { const p = q[1]; G.smokeThread(C, p, 80, { w: 9, sw: 12, op: 0.6 }); }
+  console.error('hand_n', R.J('hand_n').map(Math.round), 'g', g.map(Math.round), 'tip', tip.map(Math.round), 'hf', hf.map(Math.round), fp.map(Math.round));
+  PV.flipCard(C); return C.svg();
 };

@@ -2,7 +2,7 @@
 // Midnight Oil (file id or_borrowed_time; OS, 2026-12-23). A bare stone study, the wall clock at twelve and the moon in the window. The Chronomancer is still at her desk, her head propped on her far fist, that elbow on the wood, and writes on in the open book, which lies turned to her
 // -> by an oil lamp that has burnt almost dry, the dark line of where its oil stood at dusk high on the glass, its flame small and smoking.
 // Anchor: her chin on her fist. Layers: wall, window, clock -> lamp glow -> her -> desk -> book -> far forearm, chin -> lamp -> quill, near arm.
-const { K, PV, X, Q, N, hy, armOver, LOG, P2, line, body } = require('../parts_ors'), P = require('../r2parts'), S2 = require('../surf'), XE = require('../parts_ex'), T = require('../parts_tu'), A3 = require('../parts_al3');
+const { K, PV, X, Q, N, hy, armFrom, armOver, LOG, P2, line, body } = require('../parts_ors'), P = require('../r2parts'), S2 = require('../surf'), XE = require('../parts_ex'), T = require('../parts_tu'), A3 = require('../parts_al3');
 module.exports = () => {
   const C = hy.card('or_borrowed_time', { land: [800, 260] }), lit = '#ffd08a', L = [800, 270]; P.inkDefs(C); T.nightStudy(C, { L });
   const yF = 456, yN = 574, pg = N.deskPage({ hy: 250, vx: 560, h: 0.62, F: 760 }, [444, 528], -70), W0 = 0.34, H0 = 0.46, xh = 0.0155, LN = ['ad matutinum', 'nox media est', 'oleum deficit', 'et scribo'], v = i => H0 - 0.08 - i * 0.088, u0 = 0.045, uE = u0 + xh * N.scriptW(LN[3]) + 0.008;
@@ -14,6 +14,6 @@ module.exports = () => {
   const G = N.readersBook(C, pg, W0, H0); LN.forEach((t, i) => N.writeOn(C, G, t, u0, v(i), xh, { nib: 0.22, col: '#2c1c10', tall: 1.5 })); ['cum lumine', 'et labore', 'hora prima', 'hora sexta', 'hora nona'].forEach((t, i) => N.writeOn(C, G, t, -W0 + 0.03, v(i), xh, { nib: 0.22, col: '#5a4430', tall: 1.5 }));
   lt.dx = 2; lt.dy = 2; armOver(C, R, 'f', 'M372,300H560V640H372Z');
   const Lm = XE.oilLamp(C, [856, 502], 1.5, { oil: 0.13 }); { const t = Lm.top, b = [Lm.top[0], Lm.flame[1] + 26]; for (const s of [-1, 1]) line(C, [[t[0] + s * 24, t[1]], [t[0] + s * 25, (t[1] * 0.6 + b[1] * 0.4)], [t[0] + s * 34, b[1] - 32], [t[0] + s * 27, b[1]]], 3, '#e8dcc0', 0.75); line(C, [[t[0] - 15, t[1] + 12], [t[0] - 16, (t[1] + b[1]) / 2], [t[0] - 22, b[1] - 34]], 5, '#ffffff', 0.35); } PV.halo(C, Lm.flame, 150, 0.7, '#ffc070'); S2.smoke(C, [[Lm.top[0] + 2, Lm.top[1] - 6], [Lm.top[0] - 8, Lm.top[1] - 40], [Lm.top[0] + 10, Lm.top[1] - 80]], 16, { op: 0.4 });
-  const nib = G(uE, v(3)); A3.fallingQuill(C, nib, qa, 160, { ink: 0 }); armOver(C, R, 'n', `M${R.n.S[0] + 24},0H1120V640H0V458H${R.n.S[0] + 24}Z`);
+  const nib = G(uE, v(3)); A3.fallingQuill(C, nib, qa, 160, { ink: 0 }); armFrom(C, R, 'n', { also: 'M0,438H1120V640H0Z' });
   return C.svg();
 };

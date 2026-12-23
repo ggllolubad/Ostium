@@ -1,19 +1,22 @@
 'use strict';
-// Open Book (el-p2, 2026-12-22). The choir of a ruined church by moonlight. A grimoire as wide as his arms lies open on a stone desk; from its right side he lifts one great leaf over by its edge
-// -> on the page he leaves the course before burns down to nothing much; from the page he lays bare the next one stands up, and lights him.
-// Anchor: the gutter. Layers: choir -> him -> desk -> book -> what rises left and right -> leaf in mid turn -> his hand on its edge.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E4 = require('../parts_el4'), EL = require('../parts_el'), E6 = require('../parts_el6'), { hy, f, smooth } = K;
-module.exports = (course = 'fire') => {
-  const C = hy.card('el_turn_the_page', { land: [520, 340], course }), pv = E6.PREV[course], cl = M.CC[course][3]; E6.ruinChoir(C);
-  const S0 = [470, 372], S1 = [470, 530], w = 296, a = [590, 156], b = [622, 286], g = [606, 226];
-  const m = M.mage(C, { torso: 20, head: 0 }, { at: [946, 510], scale: 1.16, mirror: true, course }, { f: { to: [g[0] + 26, g[1] + 6], grip: -80, bend: -1, len: 1.36 }, n: { to: [806, 470], open: true, spread: 0.6, curl: 0.2, wrist: 14, bend: 1, len: 1 } });
-  PV.halo(C, [860, 260], 300, 0.4, '#0a0c14'); const dr = () => m.draw({ near: false }); dr(); E4.onFig(C, dr, () => PV.halo(C, [650, 380], 460, 1, cl), { op: 0.95, edge: [18, -6] }); m.eye();
-  E6.stoneBlock(C, [150, 800, 352], [96, 850, 582]); const T = E6.grimoire(C, S0, S1, w, { tone: [M.CC[pv][1] === '#fff' ? '#e4d6b2' : '#dccdaa', '#ece0be'] }), pL = T.Q(-1, 0.56, 0.44), pR = T.Q(1, 0.6, 0.5);
-  E6.script(C, T, -1, 0.12, 0.94, 0.06, 0.26, 2, { seed: 5 }); E6.script(C, T, -1, 0.12, 0.94, 0.72, 0.96, 3, { seed: 7 }); E6.script(C, T, 1, 0.12, 0.94, 0.06, 0.26, 2, { seed: 9 }); E6.script(C, T, 1, 0.12, 0.94, 0.76, 0.96, 2, { seed: 11 });
-  for (const [cs, p] of [[pv, pL], [course, pR]]) for (const q of EL.runePts(cs, p, 88, { sx: 1.7, sy: 0.7 })) C.raw(`<path d="M${q.map(e => e.map(f).join(',')).join('L')}" stroke="#2a1a10" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"/><path d="M${q.map(e => e.map(f).join(',')).join('L')}" stroke="${cs === 'void' ? '#a274e0' : M.CC[cs][0]}" stroke-width="3.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`);
-  const up = (cs, sd, p, z, seed) => cs === 'water' ? E6.pageWave(C, T, sd, z * 0.5, { seed }) : E6.risen(C, cs, p, z, { seed }); up(pv, -1, pL, 112, 6); up(course, 1, pR, 150, 4);
-  const Lf = E6.leafUp(C, T, a, b, { l0: M.CC[pv][3], l1: cl, bulge: 26 }); { let s = ''; for (let j = 0; j < 5; j++) for (let i = 0; i < 9; i++) { const p = Lf.at(0.26 + i * 0.075, 0.18 + j * 0.16), e = Lf.at(Math.min(1, 0.26 + i * 0.075 + 0.05), 0.18 + j * 0.16); if ((i * 5 + j * 3) % 7 === 0) continue; s += `M${p.map(f).join(',')}Q${f((p[0] + e[0]) / 2 + 3)},${f((p[1] + e[1]) / 2 - 2)} ${e.map(f).join(',')}`; } C.raw(`<path d="${s}" stroke="#4a3826" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.6"/>`); }
-  m.top('f', ['fore', 'hand']); m.veins('f'); m.top('n'); m.veins('n');
+// Open Book (el-p2, 2026-12-22; built anew by EI, 2026-12-23). The choir of a ruined church by moonlight. He stands at the end of a stone desk and reads: the great grimoire lies open to HIM, its gutter running away from him, its lines and
+// signs upside up for his eyes. His far hand carries one great leaf over by its edge toward us -> on the near page he leaves the course before burns down to nothing much; from the far page he lays bare the next one stands up behind the
+// leaf, shines through it and lights him; his near hand lies flat on the page's edge.
+// Everything on the desk is built in metres and projected. Layers: choir -> him -> desk, book -> far page, what rises there -> leaf -> near page's sign and remnant -> his hands.
+const Z = require('../parts_el15'), { E9, PV, M, E4, E6, EL, hy, G, f, smooth, him7, lerp, mix, SOFT, INK, PL } = Z;
+module.exports = (course = 'fire') => Z.softWater15(() => {
+  const C = hy.card('el_turn_the_page', { land: [560, 340], course }), pv = E6.PREV[course], cl = M.CC[course][3], c = E6.ruinChoir(C), zg = 1.72, B = Z.book15(C, c, { x0: -0.9, x1: 0.36, zg, w: 0.52, y: 0.72, desk: [-1.08, 0.52, 1.08, 2.42] });
+  const lf = B.leaf(1.02, { lift: 0.7 }), hold = lf.at(1, 0.84), palm = B.Q(-1, 0.62, 0.99), ph = c.P(1.08, 0, 1.76);
+  const m = him7(C, null, [], { torso: 24, head: -4 }, { p: ph, k: c.s(1.76) * 1.8 / 606, mirror: true, course }, { f: { to: [hold[0] + 8, hold[1] + 4], grip: -96, bend: 1, len: 1.2 }, n: { to: [palm[0] + 34, palm[1] - 12], open: true, bend: 1, len: 1.05 } });
+  PV.halo(C, [860, 260], 300, 0.4, '#0a0c14'); const dr = () => m.draw({ near: false }); dr(); E4.onFig(C, dr, () => PV.halo(C, [600, 380], 460, 1, cl), { op: 0.9, edge: [18, -6] }); m.eye();
+  B.desk(); B.book(); B.text(1, 7); B.text(-1, 5); const pR = B.Q(1, 0.4, 0.36), pL = B.Q(-1, 0.56, 0.42); B.sign(1, 0.4, 0.36, 0.24, course); B.sign(-1, 0.56, 0.42, 0.24, pv);
+  const up = (cs, p, z, seed) => { M.light(C, cs, [p[0], p[1] - z * 0.3], z * 1.6, 0.6); if (cs === 'water') E4.springOver(C, [p[0], p[1] - 4], z * 0.42); else if (cs === 'void') E9.night9(C, [[p[0], p[1] + 4], [p[0] - z * 0.12, p[1] - z * 0.35], [p[0] + z * 0.1, p[1] - z * 0.7], [p[0] + z * 0.02, p[1] - z * 1.15]], z * 0.24, { seed, licks: 5, w0: 0.9, end: 0.4 }); else E6.risen(C, cs, p, z, { seed }); };
+  // what stands up behind the leaf: water, slime and shadow as one long wave out of the page, curling over to the side (a pool or an upright shaft would show under or beside the leaf)
+  const wave = cs => { M.light(C, cs, [pR[0], pR[1] - 80], 260, 0.7); const q = [[pR[0] - 70, pR[1] + 6], [pR[0] - 96, pR[1] - 90], [pR[0] - 40, pR[1] - 176], [pR[0] + 50, pR[1] - 186], [pR[0] + 116, pR[1] - 132], [pR[0] + 132, pR[1] - 84]]; E9.flux(C, cs, q, cs === 'void' ? 42 : 38, { seed: 5, w0: 0.95, end: 0.86, drops: 18, down: 0.6 }); };
+  if (['water', 'toxin', 'void'].includes(course)) wave(course); else up(course, pR, 250, 4); lf.draw(cl, M.CC[pv][3]); up(pv, pL, 62, 6);
+  m.top('f', ['fore', 'hand']); m.veins('f');
+  const wr = [palm[0] + 30, palm[1] - 6], ha = 176, H = E6.hand6(C, wr, ha, 0.46, { course, side: -1, fg: { thumb: { d: -44, b: [16] }, index: { d: -8, b: [4, 4] }, middle: { d: 0, b: [2, 4] }, ring: { d: 7, b: [0, 0] }, little: { d: 16, b: [-2, -2] } } }), S = E6.sleeve6(C, m.el_n, wr, ha, 34 * 0.46, {});
+  C.raw(`<ellipse cx="${G(wr[0] - 36)}" cy="${G(wr[1] + 12)}" rx="46" ry="9" fill="#1a0f08" opacity="0.5" ${SOFT}/>`); m.top('n', ['mouth', 'fore', 'sleeve'], true); E9.graded(C, () => { S.back(); H.draw(); S.front(); }); m.top('n', ['sleeve']);
   return C.svg();
-};
+});
 module.exports.courses = true;

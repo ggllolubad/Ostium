@@ -1,7 +1,7 @@
 'use strict';
 // Dial (or_clock_face; OT, 2026-12-23). A clock chamber of bare stone, one night window. A great brass dial hangs on the wall -> the Chronomancer brings her mallet round in both fists into its face at the eighth hour -> the brass is stove in there and split -> the hour's plate is off and falling: one hour less.
 // Anchor: the mallet's head at the dent. Layers: wall, window, floor -> dial, dent, cracks -> falling plate -> far arm -> her -> mallet -> near fist.
-const { K, PV, Q, G, P, hy, f, INK, SOFT, body, PL, line, brassDial, hourPlate, starCrack, lancet, nightIn, rng, D2, S } = require('../parts_ort');
+const { K, PV, Q, G, P, hy, f, INK, SOFT, body, PL, line, brassDial, hourPlate, starCrack, lancet, nightIn, rng, D2, S, clip } = require('../parts_ort');
 module.exports = () => {
   const C = hy.card('or_clock_face', { land: [560, 330] }), yb = 520, lit = '#ffdf9c', c = [752, 262], RR = 218; P.inkDefs(C);
   G.wall(C, yb, [860, 60], { lf: [690, 240], lr: 700, dark: 0.93, warm: 0.3 }); G.flags(C, yb, { vp: [560, -300], lp: [560, 600], lr: 520, col: '#605852', lop: 0.4 });
@@ -9,7 +9,7 @@ module.exports = () => {
   // two forged hooks it hangs from
   for (const x of [-60, 60]) body(C, PL([[c[0] + x - 7, 14], [c[0] + x + 7, 14], [c[0] + x + 7, 66], [c[0] + x - 7, 66]]), { col: '#4c4c56', dark: '#0c0c10', lite: '#c0c4d0', w: 4, r: 3 });
   const at = brassDial(C, c, RR, { skip: [8], time: [-72, 18] }), h = at(150, RR * 0.74);
-  { const r = rng(5), q = Array.from({ length: 14 }, (_, i) => { const a = i / 14 * 6.2832, k = 46 + r() * 12; return [h[0] + Math.cos(a) * k, h[1] + Math.sin(a) * k * 0.92]; }); C.raw(`<path d="${S(q)}" fill="#3c2408" opacity="0.75" ${SOFT}/>`); starCrack(C, h, 128, { n: 11, seed: 6, dark: '#1c0e04', lite: '#ffeeb8', w: 4.4 }); }
+  { const r = rng(5), q = Array.from({ length: 14 }, (_, i) => { const a = i / 14 * 6.2832, k = 46 + r() * 12; return [h[0] + Math.cos(a) * k, h[1] + Math.sin(a) * k * 0.92]; }); C.raw(`<path d="${S(q)}" fill="#3c2408" opacity="0.75" ${SOFT}/>`); clip(C, `M${c[0] - RR + 14},${c[1]}a${RR - 14},${RR - 14} 0 1 0 ${2 * RR - 28},0a${RR - 14},${RR - 14} 0 1 0 ${28 - 2 * RR},0Z`, () => starCrack(C, h, 150, { n: 12, seed: 6, dark: '#1c0e04', lite: '#ffeeb8', w: 4.4 })); }
   // the plate, knocked off, turning as it falls
   { const p = [614, 500]; for (const [x, y, l] of [[-22, -52, 46], [4, -58, 62], [28, -50, 40]]) line(C, [[p[0] + x, p[1] + y - l], [p[0] + x, p[1] + y]], 3, '#fff0c0', 0.6); hourPlate(C, p, 24, 66, 60, 8, { lw: 5 }); for (const [x, y] of [[548, 446], [668, 452], [566, 540]]) C.raw(`<circle cx="${x}" cy="${y}" r="5" fill="#e0b860" stroke="${INK}" stroke-width="3"/>`); }
   // the mallet: ash haft, iron-bound head, its face on the dent

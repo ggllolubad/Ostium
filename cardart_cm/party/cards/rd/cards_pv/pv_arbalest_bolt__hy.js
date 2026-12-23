@@ -4,7 +4,7 @@
 // planks have stove in behind it, cracks running out, dust and splinters; one lost boot-print scrape on the ground.
 // 3D: a yard before a palisade gate; the foe's back is against the gate, its feet a foot clear of the ground, its shadow below.
 // Layers: sky -> palisade -> gate (stove in) -> foe -> bolt -> splinters, dust -> him, bow3, fists.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), G = require('../parts_pv4'), V = require('../parts_pv5'), Q6 = require('../parts_pv6'), { hy, f, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../parts_pvs'), G = S.G, V = require('../parts_pv5'), Q6 = require('../parts_pv6'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_arbalest_bolt', { land: [300, 270] }), s = 0.95, o = { cls: 'pursuivant_arbalester', at: [902, 442], scale: s, mirror: true, lit: { dx: 5, dy: 4, rim: '#ffd8a8' } }, r = A.rng11(14), D = (q, z = true) => 'M' + q.map(p => p.map(f).join(',')).join('L') + (z ? 'Z' : '');
   A.nightSky(C, { moon: null, hor: 430, top: '#1e1c20', low: '#6a5440', stars: 14, clouds: 9, seed: 21 });
@@ -26,7 +26,7 @@ module.exports = () => {
   const F = { spine: [[316, 474], [284, 420], [246, 346], [252, 256], [286, 190]], w: [112, 106, 92, 82, 42], k: 0.86, face: 1, head: -6, L: [620, 200], lit: '#ffc88a', col0: '#080504', seed: 17, eyes: 'wide', glow: 0.16, shadow: false, wind: 0.2, far: { el: [388, 244], wr: [470, 176], hand: 'open' }, near: { el: [356, 380], wr: [452, 424], hand: 'open' } };
   const M = A.cloakAt(C, F), t = A.crossings(M.outline, m0, u)[0], en = P1(t + 26), L = 300;
   A.streak(C, P1(4), P1(t - 170), 30, { lines: 6, seed: 6 });
-  V.foeLeg(C, [340, 440], [388, 484], [378, 528], 48, 0.9, { rim: '#ffc88a' }); V.foeLeg(C, [284, 440], [288, 496], [262, 540], 62, 0.94, { rim: '#ffc88a' }); A.cloak(C, F); Q6.stuck(C, P1(t + 24), u, { L, out: 178, w: 21, k: 1.25, runs: [[4, 84, 4.4], [-9, 40, 3]] });
+  V.foeLeg(C, [340, 440], [388, 484], [378, 528], 48, 0.9, { rim: '#d8a870', leather: '#241911' }); V.foeLeg(C, [284, 440], [288, 496], [262, 540], 62, 0.94, { rim: '#d8a870', leather: '#241911' }); A.cloak(C, F); S.shot(C, P1(t + 24), u, { L, out: 178, w: 21, k: 1.25, runs: [[4, 84, 3.6], [-9, 38, 2.8]], seed: 5 });
   // broken wood thrown out round it, and dust shaken off the gate
   for (let i = 0; i < 40; i++) { const a = -Math.PI * 0.95 + r() * Math.PI * 1.9, d = 128 + r() * 120, p = [250 + Math.cos(a) * d * 1.0, 280 + Math.sin(a) * d], l = 30 + r() * 58, w = 2 + r() * 3.4, th = a + (r() - 0.5), c = [Math.cos(th), Math.sin(th)]; if (p[0] < 10 || p[1] < 20 || (p[0] > 200 && p[0] < 400 && p[1] < 220) || (p[0] > 330 && p[1] > 190 && p[1] < 400) || (p[0] > 150 && p[0] < 400 && p[1] > 330)) continue; C.cel(D([[-0.5, 0.2], [-0.42, 1], [0.1, 1.1], [0.5, 0.1], [0.05, -0.8], [-0.36, -1], [-0.46, -0.4], [-0.3, 0]].map(([x, y]) => [p[0] + c[0] * l * x - c[1] * w * y, p[1] + c[1] * l * x + c[0] * w * y])), r() < 0.5 ? '#d8a870' : '#a87848', { w: 1.8, tone: 0.1, hatch: 0, rough: false }); }
   for (let i = 0; i < 60; i++) C.raw(`<circle cx="${f(90 + r() * 420)}" cy="${f(90 + r() * 470)}" r="${f(0.8 + r() * 2)}" fill="#e8c898" opacity="${f(0.25 + r() * 0.4)}"/>`);

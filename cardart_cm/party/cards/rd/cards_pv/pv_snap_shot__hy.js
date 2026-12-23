@@ -4,7 +4,7 @@
 // bolt is through its breast at a yard's range, its cloak still flying behind it across the moon.
 // 3D: the parapet runs behind them; the foe is in the air, its shadow on the flags under it; him at the left, bow nose-up.
 // Layers: sky, moon, roofs -> parapet, floor -> foe (far arm, body, cleaver arm) -> bolt -> him, bow3, fists.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), HX = require('../parts_hx'), G = require('../parts_pv4'), V = require('../parts_pv5'), Q6 = require('../parts_pv6'), { hy, f, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), HX = require('../parts_hx'), S = require('../parts_pvs'), G = S.G, V = require('../parts_pv5'), Q6 = require('../parts_pv6'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_snap_shot', { land: [780, 230] }), s = 0.86, base = { torso: -10, head: -8, thigh_f: -30, shin_f: 14, thigh_n: 18, shin_n: 22 }, o = { at: [262, 366], scale: s, lit: { dx: -5, dy: 4, rim: '#f0e2b8' } };
   const mo = [838, 176];
@@ -17,10 +17,10 @@ module.exports = () => {
   C.raw('<ellipse cx="840" cy="566" rx="170" ry="17" fill="#000" opacity="0.6" filter="url(#soft)"/>'); { const a = R0.J('foot_f'), b = R0.J('foot_n'); for (const q of [a, b]) C.raw(`<ellipse cx="${f(q[0])}" cy="${f(Math.max(a[1], b[1]) + 16)}" rx="50" ry="8" fill="#000" opacity="0.55" filter="url(#soft)"/>`); }
   // the foe, in the air: the skirts of its cloak thrown back, leaning down at him
   const F = { spine: [[1032, 440], [970, 392], [898, 306], [826, 220], [778, 152]], w: [138, 116, 90, 82, 42], k: 0.8, face: -1, head: -26, L: [820, 60], lit: '#f0e2b8', seed: 12, eyes: 'slit', glow: 0.2, col0: '#0a0807', shadow: false, folds: 6, far: { el: [716, 296], wr: [632, 296], hand: 'open', flip: true } };
-  V.foeLeg(C, [960, 420], [1010, 474], [1066, 498], 98, 0.8, { rim: '#f0e2b8' }); V.foeLeg(C, [920, 440], [950, 508], [996, 548], 92, 0.84, { rim: '#f0e2b8' }); A.cloak(C, F); const M = A.cloakAt(C, F), t = A.crossings(M.outline, m0, u)[0], en = P1(t + 26), L = 176;
+  V.foeLeg(C, [960, 420], [1010, 474], [1066, 498], 98, 0.8, { rim: '#d8c8a0', leather: '#231913' }); V.foeLeg(C, [920, 440], [950, 508], [996, 548], 92, 0.84, { rim: '#d8c8a0', leather: '#231913' }); A.cloak(C, F); const M = A.cloakAt(C, F), t = A.crossings(M.outline, m0, u)[0], en = P1(t + 26), L = 176;
   { const el = [966, 236], wr = [1006, 154], ux = [-0.55, -0.835]; const c = { col: '#0a0807', rim: '#f0e2b8', op: 0.85, drop: 0 }; A.sleeve(C, [856, 222], el, wr, 0.8, { ...c, hand: null }); HX.steelCleaver(C, [wr[0] - 2, wr[1] - 8], ux, 1, 0.9, {}); A.gripFist(C, [wr[0] + 4, wr[1] + 2], ux, 0.8, c); }
   A.streak(C, P1(4), P1(t - 40), 20, { lines: 4 });
-  Q6.stuck(C, P1(t + 50), u, { L, out: 124, w: 14, k: 1, runs: [[2, 60, 4], [9, 28, 2.8]] });
+  S.shot(C, P1(t + 50), u, { L, out: 124, w: 14, k: 1, runs: [[2, 66, 3.6], [9, 26, 2.6]], seed: 6, head: 'iron' });
   void en; R0.put();
   return C.svg();
 };

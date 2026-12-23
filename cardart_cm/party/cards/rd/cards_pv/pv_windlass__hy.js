@@ -3,7 +3,7 @@
 // -> bent over it, a hand on each crank -> the cords haul the claw up the stock and the string with it: half drawn.
 // 3D: he faces right; the bow stands a stride before him, its string side away from him and toward us; near crank toward us, far crank beyond.
 // Layers: belfry, bell -> him -> far crank, far fist -> bow, cords, box -> near crank, near arm, near fist -> cape, head.
-const K = require('../r2kit'), U = require('../parts_du2'), G = require('../parts_pv4'), { hy } = K;
+const K = require('../r2kit'), U = require('../parts_du2'), G = require('../parts_pvs').G, { hy } = K;
 module.exports = () => {
   const C = hy.card('pv_windlass', { land: [560, 300] }), s = 0.88; G.belfry(C);
   const X = G.bow(C, { butt: [618, 262], dir: [0.02, 1] }, { s: 0.87, cant: 54, draw: 0.55, span: 1.25, stirrup: 1.2 }), W = G.windlass(C, X, { turn: 158, k: 1.32, arm: 0.7, grip: 62 }), nose = X.tread(0, 0.6), at = [418, 326];

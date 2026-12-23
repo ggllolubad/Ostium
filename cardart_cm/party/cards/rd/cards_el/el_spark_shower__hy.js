@@ -9,10 +9,10 @@ module.exports = (course = 'fire') => {
   E.curtain(C, [34, 34], [168, 34], 560, 4, { tie: [1, 0.56], bright: 0.85, seed: 3 });
   const p = [300, 590]; Z.contact(C, p, 0.95); const F = foe7(C, null, [], { p, k: 0.98, bend: [6, 0, -16, -34, -44], dy: [0, 0, 6, 16, 22], face: 1, head: -14, L: mouth, lit: cl, eyes: 'wide', seed: 6, glow: 0.3 });
   F.arm([-58, -262], [-118, -200], [-136, -290], 'open', true);
-  const q = F.at(18.5, 0.6); solid(C, F, () => Z.take11(C, course, F, { c: [q[0] - 14, q[1] + 90], r: 70 }, { seed: 5 }, q, 66)); 
+  const q = F.at(18.5, 0.6); solid(C, F, () => Z.take11(C, course, F, { c: [q[0] - 14, q[1] + 90], r: 70 }, { seed: 5 }, q, 66)); F.axe([14, -262], [74, -190], [124, -132], -14, 92, 50, 1, 56); 
   const d = [q[0] - mouth[0], q[1] - mouth[1]], l = Math.hypot(...d), nn = [-d[1] / l, d[0] / l], X = (t, o) => [mouth[0] + d[0] * t + nn[0] * o, mouth[1] + d[1] * t + nn[1] * o - Math.sin(t * Math.PI) * 14];
   solid(C, F, () => { for (const [o0, o1, w, sd] of [[-22, -46, 22, 4], [20, 40, 24, 9], [0, 0, 34, 6]]) Z.str15(C, course, [X(0.02, o0 * 0.5), X(0.35, o0), X(0.7, o1), X(0.98, o1 * 0.5)], w, { seed: sd, w0: 0.4 }); Z.hit11(C, course, q, 66, { dir: [-0.7, 0.5], seed: 5, avoid: F.keep(44) }); });
-  for (const [t, o, z] of [[0.06, -10, 17], [0.13, 24, 15], [0.22, -34, 19], [0.32, 12, 22], [0.42, -60, 15], [0.46, 52, 17], [0.58, -8, 21], [0.66, 78, 14], [0.7, -84, 16], [0.8, 34, 18], [0.34, 82, 11], [0.54, -100, 11]]) E.coal(C, X(t, o), z, course, r); F.axe([14, -262], [74, -190], [124, -132], -14, 92, 50, 1, 56); F.eyes();
+  for (const [t, o, z] of [[0.06, -10, 17], [0.13, 24, 15], [0.22, -34, 19], [0.32, 12, 22], [0.42, -60, 15], [0.46, 52, 17], [0.58, -8, 21], [0.66, 78, 14], [0.7, -84, 16], [0.8, 34, 18], [0.34, 82, 11], [0.54, -100, 11]]) E.coal(C, X(t, o), z, course, r); F.eyes();
   const R = him7(C, null, [], { torso: 4, head: -8 }, { p: [920, 604], k: 0.95, mirror: true, course, legs: { n: -86, f: 96 }, hipY: 272 }, { n: { to: at(236), grip: ga, bend: 1, len: 1 }, f: { to: at(128), grip: ga, bend: 1, len: 1.1 } }); R.shadow(916, 606, 170);
   P.lid(); P.pan(); M.light(C, course, mouth, 120, 0.8); R.draw(); R.eye(); P.handle(); R.top('f', ['hand']); R.top('n', ['hand']); R.top('n', ['fore', 'sleeve']); R.veins('n');
   return C.svg();

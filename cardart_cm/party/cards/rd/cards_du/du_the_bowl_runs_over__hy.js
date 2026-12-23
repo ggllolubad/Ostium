@@ -10,5 +10,5 @@ module.exports = () => {
   // over the near lip and down: two that hang under the bowl, one that goes on down the stem and over his fingers
   for (const [d, end, wd] of [[128, 0.98, 6], [62, 0.92, 5], [40, 0.6, 4]]) { const r = S.rim(d), x = r[0] - p[0], y = p[1] + S.under(x) * 1.02 * end + (1 - end) * -150; U.runs(C, [[r[0], r[1] + 4, y - r[1], wd]], { seed: Math.round(d) }); }
   { const r = S.rim(98); U.runs(C, [[r[0], r[1] + 4, 104, 7, 6]], { seed: 9 }); U.runs(C, [[r[0] + 8, r[1] + 96, p[1] - r[1] - 78, 6, 4]], { seed: 4 }); }
-  for (const [x, y, z] of [[-59, 92, 4], [48, -4, 4.6], [49, 120, 4.2], [12, 92, 5], [11, 196, 4.4], [12, 300, 4]]) require('../parts_fix1').bloodDrops(C, [[p[0] + x, p[1] + y, z * 1.5]]); return C.svg();
+  for (const [x, y, z] of [[-59, 92, 3.4], [12, 92, 4.4], [12, 150, 3.4], [11, 246, 3]]) require('../parts_fix1').bloodDrops(C, [[p[0] + x, p[1] + y, z * 1.5]]); return C.svg();
 };

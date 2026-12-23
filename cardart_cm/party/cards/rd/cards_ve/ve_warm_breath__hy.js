@@ -1,14 +1,14 @@
 'use strict';
 // Posset. In an attic sick room, rain on the panes, he holds out a big two-handled posset pot; the Oracle, sitting up in bed, has taken its other handle, the Alchemist in the next bed is already drinking from a cup of it; its steam goes from face to face and the colour is back in their cheeks.
 // Anchor: the pot between two hands. Layers: attic, window -> bed heads, pillows -> Oracle, Alchemist -> quilts -> him -> pot -> hands -> steam.
-const K = require('../r2kit'), PV = require('../parts_pv'), BM = require('../parts_bm'), U = require('../parts_du2'), Q4 = require('../parts_or4'), M = require('../parts_ve4'), V = require('../parts_ve4a'), C6 = require('../parts_ve6'), F9 = require('../parts_ve9'), H = require('../parts_ve11'), { hy } = K;
+const K = require('../r2kit'), PV = require('../parts_pv'), BM = require('../parts_bm'), U = require('../parts_du2'), Q4 = require('../parts_or4'), M = require('../parts_ve4'), V = require('../parts_ve4a'), C6 = require('../parts_ve6'), F9 = require('../parts_ve9'), H = require('../parts_ve11'), X = require('../parts_fxb'), { hy } = K;
 module.exports = () => { const C = hy.card('ve_warm_breath', { land: [430, 300] }), lit = '#fff0d0'; H.attic(C, { L: [520, 300] }); H.herbBundle(C, [246, 60], 92, { seed: 4 }); H.herbBundle(C, [884, 62], 84, { seed: 7, col: '#8c7450' });
   const y = 486; H.sickBed(C, 486, 742, y, 600, 'back'); H.sickBed(C, 806, 1078, y, 600, 'back', { seed: 7 });
   const pc = [412, 330], hr = [pc[0] + 82, pc[1] - 8], hl = [pc[0] - 82, pc[1] - 8];
   const S = Q4.seer(C, { at: [660, 500], scale: 0.86, mirror: true, torso: 4, head: 2 }, { n: { to: [hr[0] - 8, hr[1] + 2], hand: 'fist', abs: 186 }, f: { to: [pc[0] + 40, pc[1] + 40], hand: 'cup', abs: 200 } });
   const inBed = fn => V.clipIn(C, 'M-10,-10H1130V552H790V480H742V552H-10Z', fn); inBed(() => H.crisp(C, () => S.draw(), { k: 1.14 }));
-  const al = U.fit(C, 'alchemist', { torso: 2, head: -4 }, { at: [980, 500], scale: 0.86, mirror: true, hide: ['flask', 'still', 'hose', 'pipe', 'pack'] }, { n: [892, 282], f: [900, 420] });
-  inBed(() => H.crisp(C, () => BM.litUp(C, () => al.draw(), { dx: 4, rim: lit }), { k: 1.12 })); V.beaker(C, [894, 269], 56, 0.6, {}); H.crisp(C, () => BM.litUp(C, () => al.top(['hand_n']), { dx: 4, rim: lit }), { k: 1.12 });
+  const al = U.fit(C, 'alchemist', { torso: 2, head: -4 }, { at: [980, 500], scale: 0.86, mirror: true, hide: ['flask', 'still', 'hose', 'pipe', 'pack'] }, { n: [898, 290], f: [900, 420] });
+  V.clipIn(C, 'M-10,-10H1130V552H790V480H742V552H-10ZM996,256V292L1026,298V256Z', () => H.crisp(C, () => BM.litUp(C, () => al.draw(), { dx: 4, rim: lit }), { k: 1.12 })); V.beaker(C, [900, 277], 62, 0.6, {}); H.crisp(C, () => BM.litUp(C, () => al.top(['hand_n']), { dx: 4, rim: lit }), { k: 1.12 });
   for (const [x, y0] of [[950, 264], [622, 330]]) { PV.halo(C, [x, y0], 17, 0.75, '#e0583c'); }
   H.sickBed(C, 486, 742, y, 600, 'front', { lap: [[492, 484], [520, 452], [552, 446], [590, 470], [640, 486], [700, 484], [732, 482]] });
   H.sickBed(C, 806, 1078, y, 600, 'front', { seed: 7, lap: [[812, 484], [840, 452], [874, 446], [914, 470], [964, 486], [1030, 484], [1068, 482]] });

@@ -1,64 +1,26 @@
 'use strict';
-// Vermilion. Chain: a foe, cut and bleeding, has fallen to its knees -> the Fatebinder stands over it -> she dips her
-// quill, held point down, into the open wound in its belly as into an inkwell -> the nib comes up wet with its red, the
-// rubric she writes with (Prime, more per Bleed on the foe).
-// Anchor: the wound, placed on the kneeling foe's own drawn outline (its front edge at belly height, measured with
-// O.spanAt on hy.foe's outline). Her far fist is solved (O.reach) so the quill, lying square to the forearm (the rig's
-// grip, R.gripAxis), has its nib Ln below the fist exactly in the wound, the quill near upright.
-// Layers: floor -> the Fatebinder -> the foe kneeling (a little nearer than her robe's edge) -> the wound (its lips, the
-// dark inside) -> the blood running from it -> (the foe has a hole cut where her forearm crosses it) -> the quill (bare shaft and nib below the fist, the feather above) -> her fist again over the shaft -> the
-// wound's near lip over the nib's point (so it goes in) -> the red on the nib, a bead about to fall.
-const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), O = require('../parts_or'), CK = require('../../card_kit'), { hy, f, smooth } = K;
+// Vermilion (file id or_red_ink; OS, 2026-12-23). The edge of a bare wood in deep snow. A foe, cut across the breast in the fight, has gone down on its knees, its cleaver let fall in the snow -> the Fatebinder bends over it -> she dips her quill, point down, into the open wound as into an inkwell -> the nib is wet with its red, the colour she writes with; more of it runs down into the snow.
+// Anchor: the wound. Layers: wood, snow -> foe's far arm, foe, wound, blood -> pool -> her -> quill -> her near hand -> snow falling.
+const { K, PV, X, Y, HX, Q, Q5, hy, f, INK, line, body, path, S, clip, rng, SOFT, D2, mix, SH, snowEdge, flakes, under, LOG, P2 } = require('../parts_ors'), T3 = require('../parts_du3'), A3 = require('../parts_al3');
 module.exports = () => {
-  const id = 'or_red_ink';
-  const C = hy.card(id, { land: [600, 230] }); P.inkDefs(C);
-  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
-  O.flags(C, 380, { vp: [560, -300], lp: [600, 560], lr: 560, col: '#625a54', lop: 0.42 });
-  // the foe on its knees at the right, reeling back from the quill (a kneeling pose with the body and head thrown back:
-  // a pose of this card's own, added to hy's table for this render only)
-  hy.FOE_POSES.or_kneel_back = hy.FOE_POSES.or_kneel_back || { lean: -8, head: -24, kneel: true };
-  const fo = { at: [880, 612], h: 480, arms: false, far: [[132, -270], [176, -130]] }, Fm = hy.foe(C, 'or_kneel_back', Object.assign({ measure: true }, fo)), pg = O.foePoly(Fm);
-  const wy = Fm.chest[1] + 26, sp = O.spanAt(pg, wy), wound = [sp[0] + 44, wy], Ln = 128;
-  // the Fatebinder standing over it, close; her far upper arm down at her side, the forearm level, the fist solved so the
-  // nib lands in the wound
-  const base = { torso: 4, head: 4, upperarm_n: 30, forearm_n: 40, hand_f: -34, hand_n: 0 }, sc = 1.5, want = O.norm([-0.74, -0.68]);
-  // her body set from the wound: her far shoulder 130 px behind and 110 px above the fist (upper arm down, forearm level)
-  const sh0 = O.hero(C, base, { cls: 'oracle_fatebinder', at: [0, 0], scale: sc }).J('upperarm_f');
-  const o = { cls: 'oracle_fatebinder', at: [wound[0] - 230 - sh0[0], wound[1] - Ln - 70 - sh0[1]], scale: sc, hide: ['hourglass', 'robe_front', 'quill'], hand: 'hand_f' };
-  const b = O.reach(C, base, 'f', [wound[0] + want[0] * Ln, wound[1] + want[1] * Ln], o, { ua: [-170, 60], fa: [-140, 10], score: R => { const q = R.fist('f'), g = R.gripAxis('f'), w2 = [wound[0] + want[0] * Ln, wound[1] + want[1] * Ln]; return Math.hypot(q[0] - w2[0], q[1] - w2[1]) + 26 * (1 - (g[0] * want[0] + g[1] * want[1])); } });
-  const R = O.hero(C, b.pose, o), fist = R.fist('f'), g = O.norm([fist[0] - wound[0], fist[1] - wound[1]]), nib = [wound[0] - g[0] * 4, wound[1] - g[1] * 4];
-  R.put();
-  // the foe drawn after her body (it kneels a little nearer than her robe's edge), then her arm again over it
-  { // the foe with a hole where her forearm and fist pass in front of it (their drawn outline, convex hull, a little
-    // grown for the ink edge), so the arm stays in front without being drawn twice
-    const pts = [...R.pts('forearm_f'), ...R.pts('hand_f')], hull = (P2 => { P2 = P2.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o2, a, b) => (a[0] - o2[0]) * (b[1] - o2[1]) - (a[1] - o2[1]) * (b[0] - o2[0]), lo = [], up = [];
-      for (const q of P2) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); } for (const q of P2.reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); } return lo.slice(0, -1).concat(up.slice(0, -1)); })(pts);
-    const c = O.cen(hull), grown = hull.map(q => { const d = O.norm([q[0] - c[0], q[1] - c[1]]); return [q[0] + d[0] * 4, q[1] + d[1] * 4]; }), cid = 'ar' + C.id_();
-    C.def(`<clipPath id="${cid}"><path d="M-50,-50H1170V700H-50Z ${O.D(grown, true)}" clip-rule="evenodd"/></clipPath>`);
-    C.raw(`<g clip-path="url(#${cid})">`); hy.foe(C, 'or_kneel_back', fo); C.raw('</g>'); P.ground(C, fo.at[0] - 20, 150, 606, 0.55); }
-  // the wound: a slanting gash across its belly, the blood that has run from it down to the floor
-  const gp = O.gash(C, [[wound[0] - 10, wound[1] - 18], [wound[0] + 2, wound[1]], [wound[0] + 22, wound[1] + 14]], 14, { well: false });
-  O.bloodRun(C, [[wound[0] + 8, wound[1] + 14], [wound[0] + 6, wound[1] + 48], [wound[0], wound[1] + 86], [wound[0] - 2, 596]], 7, 4);
-  require('../parts_tu').flatPool(C, [wound[0] - 10, 598], 104, 11, { seed: 5 });
-  // the quill: a long flight feather; bare horn shaft below the fist to the cut nib, the vane above
-  const nAx = [-g[1], g[0]], top = [fist[0] + g[0] * 135, fist[1] + g[1] * 135], at = (t, w = 0) => [nib[0] + (top[0] - nib[0]) * t + nAx[0] * w, nib[1] + (top[1] - nib[1]) * t + nAx[1] * w];
-  (fn => fn())(() => {
-    // the vane: one broad side and one narrow, curving a little, the tip rounded
-    const L = [], Rr = []; for (let k = 0; k <= 20; k++) { const t = 0.42 + 0.58 * k / 20, sw = Math.sin(Math.PI * Math.min(1, (t - 0.42) / 0.58 * 1.05)) ** 0.6, bend = (t - 0.42) ** 2 * 30; L.push(at(t, -(20 * sw) - bend)); Rr.push(at(t, 9 * sw - bend)); }
-    const vane = [...L, ...Rr.reverse()];
-    C.raw(`<path d="${smooth(vane, true, 0.5)}" fill="${C.lin('#f2ede2', '#8a8478', 0)}" stroke="#1a1410" stroke-width="2.2" stroke-linejoin="round"/>`);
-    for (let k = 0; k < 14; k++) { const t = 0.46 + k * 0.038, a = at(t, -1), bb = at(t + 0.05, -16 * Math.sin(Math.PI * (t - 0.42) / 0.6)); C.raw(`<path d="M${f(a[0])},${f(a[1])}L${f(bb[0])},${f(bb[1])}" stroke="#6a6458" stroke-width="1" opacity="0.6"/>`); }
-    // a split in the vane where the barbs have parted
-    { const a = at(0.7, -1), bb = at(0.74, -17); C.raw(`<path d="M${f(a[0])},${f(a[1])}L${f(bb[0])},${f(bb[1])}" stroke="#1a1410" stroke-width="1.6"/>`); }
-    // the shaft (rachis and bare quill), translucent horn, darker toward the nib
-    C.raw(`<path d="${O.D([at(0, 0), at(1, -6)])}" stroke="#1a1410" stroke-width="6" stroke-linecap="round"/><path d="${O.D([at(0, 0), at(1, -6)])}" stroke="#d8c8a0" stroke-width="3.6" stroke-linecap="round"/><path d="${O.D([at(0.05, -1), at(0.9, -6)])}" stroke="#fff8e8" stroke-width="1.2" opacity="0.8"/>`);
-    // the nib wet with red for its last stretch
-    C.raw(`<path d="${O.D([at(0, 0), at(0.2, 0)])}" stroke="#7a0a08" stroke-width="4.6" stroke-linecap="round"/><path d="${O.D([at(0.02, -0.8), at(0.17, -0.8)])}" stroke="#ff9a88" stroke-width="1.2" opacity="0.8"/>`);
-  });
-  R.over(['hand_f'], true);
-  // the wound's lower lip over the nib's point, so the nib is in it; a wet bead on the shaft just above
-  { const lo = gp.slice(Math.floor(gp.length * 0.35), Math.floor(gp.length * 0.8)); C.raw(`<path d="${O.D(lo.map(q => [q[0], q[1] + 4]))}" fill="none" stroke="#3a0604" stroke-width="7" stroke-linecap="round"/><path d="${O.D(lo.map(q => [q[0], q[1] + 6]))}" fill="none" stroke="#d8a890" stroke-width="2" opacity="0.7"/>`);
-    const bd = at(0.24, 3); P.bloodDrop(C, [bd[0] + 4, bd[1] + 6], 4.5); }
-  if (process.env.OR_DBG) require('fs').writeFileSync('/tmp/claude-0/-home-claude/468462dd-895a-51d0-ac72-374b4b2146de/scratchpad/orx/dbg_ri.txt', JSON.stringify({ wound, nib, fist, d: b.d, head: R.bbox('head'), fhead: Fm.head }));
-  C._R = R; return C.svg();
+  const C = hy.card('or_red_ink', { land: [600, 230] }), r = rng(4), lit = '#e8e4f0'; snowEdge(C);
+  // the foe: kneeling, the robe spread round it on the snow, thrown back a little from her
+  const w = [694, 440]; under(C, 760, 596, 200, 14, 0.5);
+  Q.T.backArm(C, { col: '#0c0807' }, [806, 380], [890, 440], [936, 352], 1.12, 'open', lit);
+  body(C, S([[628, 590], [650, 552], [700, 520], [840, 516], [900, 552], [940, 588], [900, 602], [840, 596], [780, 606], [720, 598], [670, 604]], 0.6), { col: '#0c0807', dark: '#000', lite: '#0c0807', w: 4, r: 8, ink: lit });
+  Y.foe(C, [[770, 640], [768, 560], [758, 470], [768, 392], [786, 336]], 1.12, -1, { L: [420, 160], lit, eyes: 'wide', seed: 5, head: -14, rimW: 4, glow: 0.2, shadow: false, hem: false, w: [104, 96, 90, 84, 44], near: { sh: [716, 398], el: [694, 504], wr: [612, 530], hand: 'open', drop: 0 } });
+  // the wound: a ragged gash across the breast, wet, one long run and a short one
+  const g0 = [[w[0] - 6, w[1] - 26], [w[0] + 14, w[1] - 10], [w[0] + 30, w[1] + 8], [w[0] + 66, w[1] + 24], [w[0] + 58, w[1] + 34], [w[0] + 26, w[1] + 30], [w[0] + 2, w[1] + 12], [w[0] - 12, w[1] - 8]], gd = S(g0, 0.6);
+  C.raw(`<g transform="translate(24,-8)">`); path(C, gd, '#7c100c', `stroke="${lit}" stroke-width="3" stroke-opacity="0.8"`); clip(C, gd, () => { line(C, [[w[0], w[1] - 10], [w[0] + 26, w[1] + 14], [w[0] + 60, w[1] + 28]], 9, '#2c0404', 0.85); line(C, [[w[0] - 4, w[1] - 2], [w[0] + 20, w[1] + 22], [w[0] + 50, w[1] + 32]], 4, '#e84c38', 0.9); }); T3.thinRun(C, [[w[0] + 12, w[1] + 22], [w[0] + 14, w[1] + 64], [w[0] + 6, w[1] + 128]], 6, 3); T3.thinRun(C, [[w[0] + 48, w[1] + 34], [w[0] + 50, w[1] + 52], [w[0] + 48, w[1] + 74]], 4, 6); C.raw('</g>');
+  // the red in the snow: a soft-edged stain that has sunk in, drops round it
+  { const c = [664, 590], q = Array.from({ length: 22 }, (_, i) => { const t = i / 22 * 6.2832, k = 0.84 + r() * 0.3; return [c[0] + Math.cos(t) * 74 * k, c[1] + Math.sin(t) * 13 * k]; }), d = S(q, 0.9); C.raw(`<path d="${d}" fill="#e88c84" stroke="#e88c84" stroke-width="10" opacity="0.6" ${SOFT}/>`); path(C, d, '#a8140e'); line(C, [[c[0] - 44, c[1] - 4], [c[0] - 8, c[1] - 8], [c[0] + 30, c[1] - 5]], 3, '#ff9c8c', 0.8); for (const [x, y, k] of [[548, 580, 5], [566, 596, 3.4], [752, 602, 4], [530, 600, 2.6], [596, 566, 3]]) C.raw(`<ellipse cx="${x}" cy="${y}" rx="${k * 1.5}" ry="${k * 0.7}" fill="#a8140e"/>`); }
+  // its cleaver, dropped, the blade's corner sunk
+  C.raw(`<ellipse cx="996" cy="560" rx="60" ry="7" fill="#7c7c98" opacity="0.6" ${SOFT}/>`); Q.T.noHalo(C, () => HX.steelCleaver(C, [1030, 500], [Math.cos(2.5), Math.sin(2.5)], -1, 0.95, {})); path(C, S([[930, 566], [950, 552], [976, 548], [1004, 554], [1026, 566], [980, 574]], 0.7), '#e4e2ea', 'stroke="#9c9cb4" stroke-width="2.4"');
+  // her: bent over it, the page's hand held back with the open writ
+  const tip = [w[0] + 40, w[1] + 4], qa = 60, g = [tip[0] - Math.cos(qa * D2) * 62, tip[1] - Math.sin(qa * D2) * 62]; under(C, 340, 606, 190, 14, 0.55);
+  const R = Q.seer(C, { cls: 'oracle_fatebinder', at: [356, 520], scale: 1.36, torso: 12, head: 10, hide: ['quill'], lit: { dx: -5, dy: 5, rim: lit } }, { n: { to: g, hand: 'pinch', abs: 16, dir: [0, 1] }, f: { to: [392, 516], hand: 'fist', abs: 100, e: [424, 424] } }); LOG(`ver tip ${P2(tip)} g ${P2(g)} nS ${P2(R.n.S)} nE ${P2(R.n.E)} fS ${P2(R.f.S)} fE ${P2(R.f.E)}`);
+  SH.halo(C, 0, () => R.draw({ mid: () => { A3.fallingQuill(C, tip, qa, 210, { ink: 0 }); line(C, [tip, [tip[0] - Math.cos(qa * D2) * 40, tip[1] - Math.sin(qa * D2) * 40]], 6, '#a8140e'); } }));
+  // the wound's near lip over the nib
+  path(C, S([[tip[0] - 14, tip[1] - 2], [tip[0], tip[1] + 3], [tip[0] + 16, tip[1] + 10], [tip[0] + 12, tip[1] + 18], [tip[0] - 4, tip[1] + 12]], 0.7), '#7c100c'); line(C, [[tip[0] - 14, tip[1] - 1], [tip[0], tip[1] + 5], [tip[0] + 16, tip[1] + 12]], 3, '#e84c38'); flakes(C, 80);
+  void K; void PV; void X; void Q5; void INK; void mix; return C.svg();
 };

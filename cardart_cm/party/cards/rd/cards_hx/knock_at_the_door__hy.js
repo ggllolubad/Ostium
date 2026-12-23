@@ -8,9 +8,10 @@ module.exports = () => {
   R0.frame(); R.top(['hand_f']); J.pryMark(C, [726, 200]);
   const q = [[692, 206], [560, 138], [542, 596], [728, 506]], B = J.burstDoor(C, q, [0.5, 0.33], { n: 5 }); J.strapHinge(C, B.P(0.5, 0.13), B.P(-0.06, 0.12), 15, true); J.strapHinge(C, B.P(0.5, 0.82), [738, 436], 15);
   H.shade(C, 250, 600, 150, 10); J.tipChair(C, [292, 596], 46, 0.92);
-  const M = Y.foe(C, [[366, 446], [318, 474], [262, 462], [212, 402], [188, 356]], 0.68, 1, { L: [760, 260], lit, eyes: 'wide', seed: 5, rimW: 4, head: -30, shadow: false }); J.bootToe2(C, [372, 418], -66, 0.86, lit); J.bootToe2(C, [404, 456], -44, 0.86, lit);
-  J.up(C, M, [236, 388], [304, 356], [312, 286]); J.up(C, M, [196, 404], [126, 414], [84, 356], true); J.tipChair(C, [292, 596], 46, 0.92, 'front');
-  J.kickedTable(C, [486, 492], 58, 12, 92); J.flyCup(C, [470, 372], -40, 1.1); J.flyCandle(C, [500, 424], 28, 0.9);
+  require('../parts_hxw').shins(C, [[[346, 440], [388, 344], -66], [[360, 470], [432, 404], -42]], 0.68, { lit });
+  const M = Y.foe(C, [[366, 446], [318, 474], [262, 462], [212, 402], [188, 356]], 0.68, 1, { L: [760, 260], lit, eyes: 'wide', seed: 5, rimW: 4, head: -30, shadow: false });
+  J.up(C, M, [236, 388], [304, 356], [312, 286]); C.raw(`<path d="${smooth([[262, 386], [300, 380], [324, 368], [332, 380], [338, 402], [318, 426], [270, 424]], true, 0.4)}" fill="${M.col}"/><path d="${smooth([[324, 367], [331, 378], [336, 392], [343, 402]], false, 0.8)}" fill="none" stroke="${M.rim}" stroke-width="4" stroke-linecap="round"/>`); J.up(C, M, [196, 404], [126, 414], [84, 356], true); J.tipChair(C, [292, 596], 46, 0.92, 'front');
+  J.kickedTable(C, [486, 492], 58, 12, 92); J.flyCup(C, [500, 318], -40, 1.1); J.flyCandle(C, [522, 432], 28, 0.9);
   J.flySplit(C, B.P(0.5, 0.33), 176, 62, 330, 30); J.flySplit(C, [702, 190], 200, 60, 120, 10, { seed: 9 });
   return C.svg();
 };

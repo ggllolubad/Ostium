@@ -1,0 +1,12 @@
+# Elementalist, builder EI (2026-12-23): parts_el15.js (hands on parts_el11 + parts_el10), repairs of the older cards Warded Door ... Inking
+- `str15(C, course, pts, w, o)` = a stream of any course in the form that reads: under 28 px half width shards9 / gobs11 / night9 / strand9, over it flux and iceRush (the thin forms turn into paper, leaves and claws there). Short slime (under 340 px) = flux.
+- `flung15` = foe thrown on its back, robe to the knees, both booted legs whole. `take15` (= take11 here) void as pits. `grain15` = one grain in flight as a comet.
+- `jar15` (round glass jar: back, lipBack, matter, glass, lipFront) + `lid15` (lid with a cross-bar: two fists have something to hold; a ball knob vanishes in a fist, an open hand on a lid = a cut hand).
+- `pole15` = pole lying along a board with iron straps. `inkPot15`, E5.bigBrush in a rig fist (k 0.62) = true size.
+- `book15` = open book in metres, turned to a reader at its RIGHT end: Q, desk, book, text, sign, leaf(k).at / draw. What rises on the far page stands behind the leaf: 250 px or it is hidden; water, slime, void there = one curling flux.
+- `tabletSign15` = sign on a waxTablet for a man at its LEFT end. `ring15` = signet ON a finger from above: seal no taller than half the finger, band of 15 px over and under it (a big seal = a button, a tapering band = a golf tee).
+- Curing a shared place without touching it: `without15(C, /regex/, fn)` leaves out matching raw paths, `noTorch15`, `plainMoor15` (coachNight's paired branches), `smoothColumns15` (saw-toothed lathe columns), `softWater15(fn)` (water's sign as soft waves), `blankPal15 / blank15` = measure without drawing, `camIn15` = room behind a door.
+- Fire: standing blaze behind someone = several E6 hits (R 70 to 100), not flame9 columns (thorn branches); fire on a flood or from a bowl = fire10; on a floor = ribbon + a few hits. One flame arc from a hood = a ponytail.
+- hit11 fire under 36 px = three round beads side by side at R 34 to 36: use 37 or more on robes.
+- Foe raised hand under a stream disappears: put it on the other side, weapon low on the stream's side drawn before the stream. Arms drawn after a hit show a cut shoulder.
+- Stances used: both fists on a lid's bar; brush on a blade, pot in the other hand; leaf carried over by its edge, other palm flat; long match.

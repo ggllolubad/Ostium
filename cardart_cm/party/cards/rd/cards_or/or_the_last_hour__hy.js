@@ -1,17 +1,7 @@
 'use strict';
-// Last Light (or_the_last_hour, Chronomancer). Chain: the Chronomancer closes her fist on the clock at her breast -> the
-// great clock-window of the hall stops: every hand stands on the same hour and the glass cracks across -> behind it the
-// sun stays a sliver on the hills, and the last light of the day lies on the floor and on her, as long as she says.
-// Anchor: the window (a round clock of iron tracery and glass, centre W, radius RW): the sun sits on its horizon line,
-// the hands and the crack start at its hub; the pool of its light on the floor is the window's circle thrown down along
-// the beam (an ellipse, its spokes' shadows in it). She stands in that pool: her hem on the floor at the pool's middle;
-// her near fist is solved (O.reach) as near as the rig allows to the clock on her breast (measured on the torso's drawing),
-// and holds the clock's chain, which runs from the ring at the foot of its bezel into the fist. Her shadow is her own
-// drawing, flattened dark and thrown from her hem down along the beam toward us.
-// Layers: wall (window light on it) -> the window (reveal, sky and sun, horizon, glass panes, tracery, hands, crack,
-// bloom) -> floor -> the light pool and its spoke shadows -> the beam -> her shadow -> the Chronomancer (near arm left
-// for later) -> the clock's chain -> her near arm, the fist over the chain's end.
-const K = require('../r2kit'), P = require('../r2parts'), O = require('../parts_or'), { hy, f } = K;
+// Last Light (or_the_last_hour; first drawing 2026-12, repaired by OT, 2026-12-23). The Chronomancer closes her fist on the clock at her breast -> the great clock-window of the hall stops: every hand stands on the same hour, a star of cracks in the glass -> behind it the sun stays a sliver on the hills, and the last light of the day lies on the floor and on her, as long as she says.
+// Anchor: the window (centre W, radius RW). Layers: wall -> window (reveal, sky, sun, panes, tracery, hands, cracks) -> floor, pool of light -> beam -> her shadow -> her.
+const T = require('../parts_ort'), K = require('../r2kit'), P = require('../r2parts'), O = require('../parts_or'), { hy, f } = K;
 module.exports = () => {
   const id = 'or_the_last_hour', W = [790, 214], RW = 176, C = hy.card(id, { land: W }); P.inkDefs(C);
   const yb = 452;
@@ -52,13 +42,8 @@ module.exports = () => {
       let pth = q.concat(spade ? [[tip[0] - u[0] * 30 + nn[0] * 11, tip[1] - u[1] * 30 + nn[1] * 11], tip, [tip[0] - u[0] * 30 - nn[0] * 11, tip[1] - u[1] * 30 - nn[1] * 11]] : [tip]).concat(q.slice().reverse().map(p => { const d = [p[0] - W[0], p[1] - W[1]], al = d[0] * u[0] + d[1] * u[1], pr = [W[0] + u[0] * al, W[1] + u[1] * al]; return [2 * pr[0] - p[0], 2 * pr[1] - p[1]]; }));
       return `<path d="${D(pth, true)}" fill="#1e2430" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/><path d="${D([W, [tip[0] - u[0] * 8, tip[1] - u[1] * 8]])}" stroke="#8a9ab8" stroke-width="1.2" opacity="0.7" transform="translate(${g(-nn[0] * w2 * 0.3)},${g(-nn[1] * w2 * 0.3)})"/>`; };
     C.raw(hand(RW * 0.82, 6, false) + hand(RW * 0.56, 9, true) + hand(RW * 0.9, 2.2, false) + `<circle cx="${g(W[0])}" cy="${g(W[1])}" r="14" fill="#6a5432" stroke="${ink}" stroke-width="3"/><circle cx="${g(W[0] - 3)}" cy="${g(W[1] - 3)}" r="4" fill="#e8cc90"/>`);
-    // the crack: from the hub out across the glass to the rim, jagged, a dark edge and a bright fracture glint; short
-    // branches off it
-    { let p = pol(0.55, 20), pts = [p]; for (let i = 0; i < 9; i++) { const a = 0.55 + (r() - 0.5) * 0.9; p = [p[0] + Math.cos(a) * 18, p[1] + Math.sin(a) * 18]; pts.push(p); }
-      let cs = `<g clip-path="url(#${cid})"><path d="${D(pts)}" stroke="#2a1410" stroke-width="3" fill="none" stroke-linejoin="bevel"/><path d="${D(pts.map(q => [q[0] - 1.2, q[1] - 1.2]))}" stroke="#fffaf0" stroke-width="1.3" fill="none" opacity="0.9"/>`;
-      for (const k of [2, 5, 7]) { const b = pts[k], a = 0.55 + (k % 2 ? 1 : -1) * (0.8 + r() * 0.4), e = [b[0] + Math.cos(a) * 30, b[1] + Math.sin(a) * 30], m = [b[0] + Math.cos(a + 0.3) * 15, b[1] + Math.sin(a + 0.3) * 15];
-        cs += `<path d="${D([b, m, e])}" stroke="#2a1410" stroke-width="2" fill="none"/><path d="${D([b, m, e].map(q => [q[0] - 1, q[1] - 1]))}" stroke="#fffaf0" stroke-width="0.9" fill="none" opacity="0.8"/>`; }
-      C.raw(cs + '</g>'); }
+    // the crack: struck low at the right of the hub: a star of fine rays, a few chords between them, clipped to the glass
+    { C.raw(`<g clip-path="url(#${cid})">`); T.starCrack(C, pol(0.5, RW * 0.58), RW * 0.62, { n: 8, seed: 8, dark: '#ffe8c0', lite: '#4a1c10', w: 1.7, chords: 0 }); C.raw('</g>'); }
     // the bloom: the low sun's glow spilling into the hall round the window
     C.raw(`<circle cx="${g(W[0])}" cy="${g(W[1])}" r="${g(RW + 70)}" fill="#ffb060" opacity="0.14" filter="url(#soft)"/>`); }
   // ---- the floor, and the window's light thrown down on it: the circle squashed along the beam, its spokes in shadow
@@ -75,25 +60,11 @@ module.exports = () => {
     const bid = 'lbeam' + C.id_(); C.def(`<linearGradient id="${bid}" x1="${g(W[0])}" y1="${g(W[1])}" x2="${g(PC[0])}" y2="${g(PC[1])}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffc070" stop-opacity="0.3"/><stop offset="1" stop-color="#ffc070" stop-opacity="0.12"/></linearGradient>`);
     C.raw(`<path d="${D([pol(-2.2, RW), pol(0.9, RW), [PC[0] + PR[0], PC[1]], [PC[0] - PR[0], PC[1]]], true)}" fill="url(#${bid})" filter="url(#soft)"/>`);
     for (let i = 0; i < 26; i++) { const t = r(), p = O.lerp(W, PC, t), q = [p[0] + (r() - 0.5) * 300 * (0.4 + t), p[1] + (r() - 0.5) * 40]; C.raw(`<circle cx="${g(q[0])}" cy="${g(q[1])}" r="${g(0.8 + r() * 1.4)}" fill="#ffe8b8" opacity="${g(0.3 + r() * 0.4)}"/>`); } }
-  // ---- the Chronomancer, standing in the pool, head lifted to the window; her near fist to the clock on her breast
-  // (her soles stand 301 rig units below the pelvis: measured on a render; the rig's foot boxes are unreliable)
-  const sc0 = 0.74, o = { cls: 'oracle_chronomancer', at: [PC[0] - 30, PC[1] - 301 * sc0], scale: sc0, hide: ['hourglass', 'robe_front', 'staff', 'upperarm_f', 'forearm_f', 'hand_f'] }, base = { torso: -8, head: -34 };
-  // the clock on her breast: its centre in the rig's own frame (320.5, 362.5), measured by its pale face on a render of
-  // the rest pose (trace/t_or_clock.txt), carried through the torso bone
-  const CLK = [320.5, 362.5], R0 = O.hero(C, base, o), clk = R0.P('torso', CLK), cr = 18.5 * sc0;
-  const rn = O.reach(C, base, 'n', [clk[0] + cr * 0.2, clk[1] + cr * 1.5], o, { ua: [-150, 60], fa: [-40, 150] }), pose = Object.assign({}, base, rn.pose), R = O.hero(C, pose, o);
-  // her shadow: her own drawing flattened dark, thrown from the hem down along the beam toward us (off the frame)
-  { const F = [o.at[0], PC[1] + 2], fid = 'lflat' + C.id_(); C.def(`<filter id="${fid}" x="-20%" y="-20%" width="140%" height="140%"><feFlood flood-color="#0c0406" flood-opacity="0.78"/><feComposite in2="SourceAlpha" operator="in"/><feGaussianBlur stdDeviation="2.5"/></filter>`);
-    const sc = new (require('../kit').Card)('x', { back: false }); require('../rig').rigFig(sc, o.cls, pose, Object.assign({}, R.opt));
-    C.raw(`<g filter="url(#${fid})"><g transform="translate(${g(F[0])},${g(F[1])}) matrix(1,0,0.5,-0.42,0,0) translate(${g(-F[0])},${g(-F[1])})">${sc.svg().replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')}</g></g>`); }
-  O.hero(C, pose, Object.assign({}, o, { hide: [...o.hide, 'upperarm_n', 'forearm_n', 'hand_n'] })).put();
-  // the clock's chain: from the ring at the foot of its bezel, a short brass chain sagging to her fist, which holds it
-  { const hb = R.bbox('hand_n'), a = [clk[0] + cr * 0.15, clk[1] + cr * 1.05], b = [(hb[0] + hb[2]) / 2 - 2, hb[1] + 5], L2 = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(4, Math.round(L2 / 6.5));
-    let cs = `<circle cx="${f(a[0])}" cy="${f(a[1])}" r="3.4" fill="none" stroke="#120a04" stroke-width="3.2"/><circle cx="${f(a[0])}" cy="${f(a[1])}" r="3.4" fill="none" stroke="#c89a48" stroke-width="1.6"/>`;
-    for (let i = 0; i <= n; i++) { const t = i / n, p = O.lerp(a, b, t), sag = Math.sin(t * Math.PI) * L2 * 0.16, q = [p[0], p[1] + sag], t2 = Math.min(1, t + 0.02), p2 = O.lerp(a, b, t2), q2 = [p2[0], p2[1] + Math.sin(t2 * Math.PI) * L2 * 0.16], an = Math.atan2(q2[1] - q[1], q2[0] - q[0]) * 180 / Math.PI;
-      cs += `<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="4.2" ry="${i % 2 ? 1.4 : 2.6}" transform="rotate(${f(an)} ${f(q[0])} ${f(q[1])})" fill="none" stroke="#120a04" stroke-width="2.8"/><ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="4.2" ry="${i % 2 ? 1.4 : 2.6}" transform="rotate(${f(an)} ${f(q[0])} ${f(q[1])})" fill="none" stroke="${i % 2 ? '#a87a34' : '#e8c070'}" stroke-width="1.3"/>`; }
-    C.raw(cs); }
-  R.over(['upperarm_n', 'forearm_n', 'hand_n'], true);
-  if (process.env.OR_DBG) { console.error(JSON.stringify({ clk, d: rn.d, q: rn.q, at: o.at })); C.raw(`<circle cx="${clk[0]}" cy="${clk[1]}" r="5" fill="#0f0"/>`); }
+  // ---- the Chronomancer, standing in the pool, head lifted to the window: one fist closed on the clock at her breast, the other hand open at her side
+  const sc0 = 0.8, at = [PC[0] - 24, PC[1] + 6 - 300 * sc0], o = { cls: 'oracle_chronomancer', at, scale: sc0, torso: -4, head: -20, lit: { dx: 5, dy: 3, rim: '#ffd090' } }, clk = T.Q.seer(C, o, {}).P('torso', [320.5, 362.5]);
+  const mk = () => T.Q.seer(C, o, { n: { to: [clk[0] + 8, clk[1] + 12], hand: 'fist', abs: -52, dir: [-0.4, 1] }, f: { to: [at[0] + 118, at[1] + 34], hand: 'open', abs: 66, dir: [-0.3, 1], side: 1 } });
+  { const F = [at[0], PC[1] + 6], n0 = C.body.length; mk().draw(); const b = C.body.splice(n0).join(''), fid = 'lflat' + C.id_(); C.def(`<filter id="${fid}" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1500" height="1100"><feColorMatrix values="0 0 0 0 0.05 0 0 0 0 0.02 0 0 0 0 0.02 0 0 0 1.6 -0.8"/><feGaussianBlur stdDeviation="2.5"/></filter>`);
+    C.raw(`<g opacity="0.72" transform="translate(${g(F[0])},${g(F[1])}) matrix(1,0,0.5,-0.42,0,0) translate(${g(-F[0])},${g(-F[1])})"><g filter="url(#${fid})">${b}</g></g>`); }
+  mk().draw();
   return C.svg();
 };

@@ -1,25 +1,26 @@
 'use strict';
-// Wash Bowl (repair 2026-12-21). A tiled bath hall seen from a little above: on the step at the back left he heaves a wide copper bowl from his shoulder -> what was in it breaks on the tiles as the course and
-// sweeps down the floor toward us as a low wave -> it takes three foes at the shins: the first is thrown over backwards, the second staggers with its skirts caught, the third, near us with its back turned, looks down too late.
-// Anchor: the bowl's mouth and the wave's foot line. Layers: hall -> him, bowl -> first and second foe -> wave -> near foe -> wave's front round it.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), { hy, f, smooth } = K;
+// Wash Bowl (repair 2026-12-21; repaired by EI, 2026-12-23). A tiled bath hall seen from a little above: on the step at the left he heaves a wide copper bowl over, a fist on its rim at each side -> what was in it falls on the tiles as the
+// course and sweeps down the floor toward us as a low wave -> it takes three foes at the shins: the first is thrown back, the second staggers, the third, near us, throws up a hand too late.
+// Anchor: the bowl's mouth and the wave's foot line. Layers: hall, step -> first and second foe -> wave -> near foe -> what catches on the skirts -> him, bowl, fists.
+const Z = require('../parts_el15'), { E9, PV, M, E, hy, G, foe7, him7, solid } = Z;
 module.exports = (course = 'fire') => {
-  const C = hy.card('el_wash_of_colour', { land: [620, 420], course }), [c0, c1, c2, cl] = M.CC[course], c = E.bathHouse(C, {}), kk = z => c.s(z) * 1.8 / 490;
-  c.box(-4.2, -2.2, 0, 0.32, 3.3, 4.3, '#b8ac92'); c.tiled([-4.2, 0.325, 3.3], [2.0, 0, 0], [0, 0, 1], 9, 4, '#b8ac92', { brick: false, cols: ['#b8ac92', '#4e7674'], seed: 3, w: 1.4 });
-  const ph = c.P(-2.75, 0.32, 3.6), sm = c.s(3.6) * 1.8 / 606 * 1.12, hp = [ph[0], ph[1] - 296 * sm], m = [hp[0] + 150, hp[1] - 158];
-  const R = M.mage(C, { torso: 12, head: -8 }, { at: hp, scale: sm, course, legs: { n: { a: [ph[0] - 40, ph[1] - 16] }, f: { a: [ph[0] + 46, ph[1] - 16] } } }, { n: { to: [m[0] - 34, m[1] + 44], grip: 118, bend: 1, len: 1.1 }, f: { to: [m[0] - 46, m[1] - 18], grip: 118, bend: 1, len: 1.2 } }); R.shadow(ph[0], ph[1] + 4, 150);
-  const a1 = c.P(-0.62, 0, 3.7), a2 = c.P(0.42, 0, 3.15), a3 = c.P(1.66, 0, 2.35), k1 = kk(3.75) * 1.06, k2 = kk(3.15) * 1.06, k3 = kk(2.35) * 1.06, land = c.P(-1.6, 0, 3.7), path = [land, c.P(-0.75, 0, 3.4), c.P(0.3, 0, 3.0), c.P(1.24, 0, 2.62)];
-  const tox = course === 'toxin'; if (tox) M.sweep(C, course, path, { h: 92, w: 92, part: [[a1[0], a1[1], 92 * k1], [a2[0], a2[1], 92 * k2], [a3[0], a3[1], 92 * k3]] });
-  const F1 = E.stand(C, a1, k1, { bend: [6, 2, 0, -8, -22], dy: [0, 2, 6, 14, 24], face: -1, head: 18, L: [a1[0] - 80, a1[1] - 20], lit: cl, eyes: 'wide', seed: 3, glow: 0.3, near: { el: [66, -150], wr: [30, -76], hand: 'fist', sh: [30, -232] } });
-  const F2 = E.stand(C, a2, k2, { bend: [-26, 0, 26, 60, 80], dy: [0, 4, 12, 26, 38], face: -1, head: -12, L: [a2[0] - 80, a2[1] - 10], lit: cl, eyes: 'open', seed: 6, glow: 0.3, near: { el: [10, -160], wr: [-44, -110], hand: 'open', sh: [50, -230] }, far: { el: [146, -190], wr: [186, -104], hand: 'open', sh: [70, -236] } });
-  M.take(C, course, F1, { c: F1.at(6, 0.2), r: 44 }, { seed: 3 }); M.take(C, course, F2, { c: F2.at(6, 0.2), r: 52 }, { seed: 5 });
-  R.farArm(); E.copperBowl(C, m, 34, 58, {}); R.draw({ far: false }); R.top('n'); R.top('f', ['hand']); R.veins('n'); R.eye(); M.light(C, course, m, 80, 0.8);
-  M.cast(C, course, [m[0] + 6, m[1] + 6], [land[0] + 34, land[1] + 6], { w: 92, sag: -14, seed: 6, avoid: F1.eyesAt.map(e => [...e, 60]) });
-  const F3 = E.stand(C, [a3[0], a3[1]], k3, { bend: [0, 0, 2, 6, 4], dy: [0, 2, 6, 10, 16], face: -1, head: 22, L: [a3[0] - 160, a3[1] - 40], lit: cl, eyes: 'open', seed: 8, glow: 0.34, near: { el: [-60, -150], wr: [-116, -190], hand: 'open', sh: [-20, -240] } });
-  M.take(C, course, F3, { c: F3.at(6, 0.4), r: 60 }, { seed: 9 });
-  if (!tox) M.sweep(C, course, path, { h: 92, w: 62, meet: [[a1[0] - 6, a1[1] - 40], [a2[0] - 14, a2[1] - 50], [a3[0] - 60, a3[1] - 90]] });
-  if (tox) return C.svg(); M.hit(C, course, [land[0] + 34, land[1] + 2], 50, { dir: [0.6, 1], seed: 4 }); for (const [p, z] of [[[a1[0] - 4, a1[1] - 14], 32], [[a2[0] - 14, a2[1] - 18], 38], [[a3[0] - 52, a3[1] - 44], 48]]) M.hit(C, course, p, z, { dir: [1, 0.2], seed: Math.round(z) });
-  E.eyes(C, F1, k1); E.eyes(C, F2, k2);
+  const C = hy.card('el_wash_of_colour', { land: [620, 420], course }), cl = M.CC[course][3], c = E.bathHouse(C, {}), tox = course === 'toxin';
+  c.box(-4.6, -1.72, 0, 0.32, 2.5, 3.6, '#b8ac92'); c.tiled([-4.6, 0.325, 2.5], [2.88, 0, 0], [0, 0, 1.1], 13, 4, '#b8ac92', { brick: false, cols: ['#b8ac92', '#4e7674'], seed: 3, w: 1.4 });
+  const ph = c.P(-2.42, 0.32, 2.95), sm = c.s(2.95) * 1.8 / 606 * 1.06, R0 = 64, m = [ph[0] + 178 * sm + 14, ph[1] - 452 * sm], ba = 38, n = [Math.cos(ba / 57.3), Math.sin(ba / 57.3)], rim = s => [m[0] + n[1] * R0 * 0.98 * s - n[0] * 4, m[1] - n[0] * R0 * 0.98 * s - n[1] * 4];
+  const P = [[-0.28, 3.65], [0.62, 3.0], [1.62, 2.2]], o = { lit: cl, glow: 0.3 }, A1 = P.map(([x, z]) => c.P(x, 0, z)), land = c.P(-1.12, 0, 2.95), path = [land, c.P(-0.5, 0, 3.0), c.P(0.35, 0, 2.62), c.P(1.3, 0, 2.1)];
+  if (tox) M.sweep(C, course, path, { h: 92, w: 92, part: A1.map((a, i) => [a[0], a[1], 92 * c.s(P[i][1]) * 1.8 / 490]) });
+  const F1 = foe7(C, c, P[0], { ...o, bend: [-4, 0, 14, 40, 56], dy: [0, 0, 4, 12, 20], face: -1, head: -14, L: [A1[0][0] - 80, A1[0][1] - 20], eyes: 'wide', seed: 3 }); F1.sword([52, -264], [118, -206], [134, -128], 64, 140, 10); F1.arm([-6, -270], [-66, -214], [-92, -292], 'open');
+  const F2 = foe7(C, c, P[1], { ...o, bend: [-14, -2, 14, 36, 48], dy: [0, 0, 4, 12, 18], face: -1, head: -12, L: [A1[1][0] - 80, A1[1][1] - 10], eyes: 'wide', seed: 6 }); F2.axe([58, -262], [122, -198], [140, -286], -74, 84, 48, -1, 60); F2.arm([-10, -266], [-72, -196], [-118, -240], 'open');
+  // what falls from the bowl, then the wave along the floor
+  const wave = () => { if (['fire', 'water', 'frost'].includes(course)) { const up = [[land[0] - 24, land[1] - 26], c.P(-0.5, 0, 3.4), c.P(0.5, 0, 3.0), c.P(1.5, 0, 2.45), c.P(2.3, 0, 2.3)], lo = [[land[0] - 34, land[1] + 14], c.P(-0.75, 0, 2.55), c.P(0.1, 0, 2.15), c.P(0.86, 0, 1.78), c.P(1.7, 0, 1.6)]; Z.ribbon(C, course, up, lo, { seed: 5, tall: 1, k: 1, dry: A1.map((a, i) => [a[0], a[1], 60 * c.s(P[i][1]) * 1.8 / 490]) }); if (course === 'fire') for (const [x, z, h, s] of [[-0.5, 2.7, 40, 5], [0.2, 2.3, 48, 8], [0.62, 2.62, 42, 4], [1.0, 1.92, 54, 6]]) { const q = c.P(x, 0, z); M.hit(C, 'fire', [q[0], q[1] - h * 0.3], h, { dir: [0, 1], seed: s }); } } else if (!tox) M.sweep(C, course, path, { h: 92, w: 62, meet: A1.map((a, i) => [a[0] - 14 - i * 20, a[1] - 40 - i * 20]) }); };
+  solid(C, [F1, F2], wave); const F3 = foe7(C, c, P[2], { ...o, bend: [-6, 0, 12, 26, 34], dy: [0, 0, 2, 8, 12], face: -1, head: -8, L: [A1[2][0] - 160, A1[2][1] - 40], eyes: 'wide', seed: 8, far: { sh: [52, -268], el: [104, -196], wr: [96, -112], hand: 'fist' } }); F3.arm([-16, -266], [-84, -200], [-116, -278], 'open');
+  for (const [F, i, r] of [[F1, 0, 37], [F2, 1, 42], [F3, 2, 54]]) solid(C, F, () => { const q = F.q(-26, -34), h = F.q(-22, -78); Z.take11(C, course, F, { c: F.at(8, 0.1), r }, { seed: 3 + i * 2 }, h, r * 0.8); if (!tox) Z.hit11(C, course, q, r, { dir: [1, 0.2], seed: 4 + i }); });
+  const R = him7(C, null, [], { torso: 8, head: -8 }, { p: ph, k: sm, course, legs: { n: -70, f: 78 }, hipY: 284 }, { n: { to: rim(-1), grip: ba + 90, bend: 1, len: 1.1 }, f: { to: rim(1), grip: ba + 90, bend: 1, len: 1.35 } }); R.shadow(ph[0], ph[1] + 4, 150);
+  const fall = () => course === 'fire' ? Z.fire10(C, [rim(-0.72), [rim(-0.72)[0] + 26, rim(-0.72)[1] + 26], [land[0] - 42, (m[1] + land[1]) / 2], [land[0] - 34, land[1] + 4]], [rim(0.72), [rim(0.72)[0] + 40, rim(0.72)[1] + 34], [land[0] + 42, (m[1] + land[1]) / 2 - 20], [land[0] + 62, land[1] - 2]], { seed: 6, lick: 34, n: 8 }) : Z.str15(C, course, [[m[0] - 6, m[1] - 2], [m[0] + 34, m[1] + 30], [land[0] + 4, (m[1] + land[1]) / 2], [land[0] + 14, land[1] - 6]], 36, { seed: 6, w0: 0.75, end: 0.9 });
+  fall(); if (!tox) M.hit(C, course, [land[0] + 14, land[1] - 6], 44, { dir: [0.6, 1], seed: 4 });
+  R.farArm(); E.copperBowl(C, m, ba, R0, {}); clipMouth(C, m, ba, R0, () => fall()); R.draw({ far: false }); R.top('f', ['hand']); R.top('n'); R.veins('n'); R.eye(); M.light(C, course, m, 80, 0.8); [F1, F2, F3].forEach(F => F.eyes());
   return C.svg();
 };
+// the part of the fall that is still in the bowl's mouth: seen over its far lip, not over its body
+function clipMouth(C, m, a, R, fn) { const u = [Math.cos(a / 57.3), Math.sin(a / 57.3)], v = [-u[1], u[0]], Q = (x, y) => [m[0] + u[0] * x + v[0] * y, m[1] + u[1] * x + v[1] * y]; Z.clip(C, Z.PL([Q(-R * 0.2, -R * 0.8), Q(-R * 0.3, 0), Q(-R * 0.2, R * 0.8), Q(R * 1.4, R * 1.2), Q(R * 1.4, -R * 1.2)]), fn); }
 module.exports.courses = true;

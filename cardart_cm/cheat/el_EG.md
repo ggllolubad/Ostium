@@ -1,0 +1,11 @@
+# Elementalist, builder EG (2026-12-23): parts_el13.js (exports parts_el8 + parts_el12, so foe10, him7, stream10, fire10, hit10, take10 ...), twenty older cards redrawn
+- Falls over an edge: `sheet13(C, course, a, b, { lick: 0, dim: 0.3 })` between two edge lines, every course: waterCurtain13 (threads fraying to a foot of foam; `dark: true` = shadow), slimeCurtain13, iceCurtain13, fire10, bolt9. Many falls side by side: dim, or fire10's glows drown the card.
+- `lay13(C, course, [outline], [[x, y, z]...], { runs })` = a course lying on level ground (pour9) with living pieces on it; `runs` = bright fire lines (E5.flow).
+- `band13` = a course along a ring or groove (iceRing12, night9, slime with few drips, flow for fire and water). `pressed13` = squeezed out from under an edge. `inkBlot13` + `blotD` = black ink soaking into cloth, the course creeping at its rim. `waterFold13` = a fold of the sea pulled by a fist.
+- `dimmed(k, fn)` = whatever fn draws with its PV.halo glows cut down. `glowOn(C, dr, p, r, col)` = course light on his near rim.
+- Places: guardRoom, harbour13, yard13 (new tree), castle13 / loft13 / cave13 (old places with one fault cut out of their source; they throw if the source changes).
+- Things: astro13 (flat astrolabe: draw, rule(deg, ext)), bigGauge13 (water and slime with a level), pullRod, shovel13, barHub, phial13 (broken flask), boardShutter, rolledSleeve (the rig's own sleeve kept to the upper arm + a roll).
+- Fire: M.lick under 46 px = tulip bulbs, smallFire beside licks = another style: use few licks of 48 px and more. night9 wider than half its length = little ghosts: use waterCurtain13 dark.
+- A far arm raised to strike beside his head: bend -1, elbow in FRONT of the brow (fist left of and above the near one), never behind the hood.
+- Him over a bent foe: hinge or tool below his chin, torso 22, not 30, or the near sleeve covers his mouth.
+- An ink bottle held level by its body = a pistol: hold it mouth down.

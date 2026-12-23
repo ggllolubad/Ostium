@@ -9,7 +9,7 @@ module.exports = () => {
   const map = shadowOf(C, fo, { L: Lp, k, op: 0.96, blur: 2.2, clip: `M-20,-20H1140V${yb}H-20Z` }), q = [map([140, 622]), map([284, 622])];
   C.raw(`<path d="${PL([[150, 618], [286, 618], [q[1][0] - 40, yb], [q[0][0] + 20, yb]])}" fill="#0c0608" opacity="0.6" ${SOFT}/><ellipse cx="212" cy="622" rx="110" ry="12" fill="#000" opacity="0.6" ${SOFT}/>`);
   // the lantern whose light it is, standing on the flags in front
-  PV.halo(C, [46, 520], 260, 0.75, '#ffb860'); require('../parts_bw6').hornLantern(C, [50, 440], 1.25);
+  PV.halo(C, [46, 550], 260, 0.75, '#ffb860'); C.raw(`<ellipse cx="50" cy="597" rx="52" ry="8" fill="#000" opacity="0.65" ${SOFT}/>`); require('../parts_bw6').hornLantern(C, [50, 482], 1.2);
   const F = fo(), real = L2(F.z(116, -262), F.z(190, -352), 0.45), pin = map(real);
   P.crack(C, [pin[0] + 3, pin[1] + 2], [0.85, 0.5], 46, { w: 4 }); P.crack(C, [pin[0] - 3, pin[1] - 2], [-0.7, -0.6], 38, { w: 3.5 }); P.crack(C, [pin[0], pin[1] + 3], [-0.2, 0.9], 30, { w: 3 });
   // the wound: a small round hole, wet, one thin run and a drop

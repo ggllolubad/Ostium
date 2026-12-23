@@ -21,8 +21,8 @@ module.exports = () => {
   const dbg = process.env.AL_DBG || '/dev/null', r = C.r, floorY = 598;
   // ---- the place (AR, 2026-12-23): the top room of a tower on a clear night: a great open lancet full of stars, a brass armillary on the sill, books and jars, a rug of moonlight on the boards
   { const c = AR.chamber(C, { v: [620, 236], H: 1.36, zb: 3.9, hw: 3.3, h: 3.2, wall: 'stone', col: '#62606a', floor: 'boards', fcol: '#544a40', ceil: null, L: [0.0, 1.9, 2.4], R: 5.6, warm: '#ffe6b0', cold: '#090a10', amb: 0.2, seed: 41, spill: 0.12, wins: [{ x: 0.75, y: 0.95, w: 1.5, h: 1.95, kind: 'lancet', sky: ['#101a38', '#4a6490'], bars: [1, 1], glow: 0, view: c => { const q = Z.rng(9); for (let i = 0; i < 120; i++) { const p = c.P(q() * 1.6 - 0.05, 0.95 + q() * 2, 3.88), z = 0.6 + q() * q() * 2.6; C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(z)}" fill="${q() < 0.8 ? '#f4f6ff' : '#ffe2b0'}" opacity="${f(0.5 + q() * 0.5)}"/>`); } const h0 = c.P(-0.1, 1.2, 3.88), h1 = c.P(1.6, 1.12, 3.88), b = c.P(0, 0.9, 3.88); C.raw(`<path d="M${h0.map(f)}Q${f((h0[0] + h1[0]) / 2)},${f(h0[1] - 26)} ${h1.map(f)}V${f(b[1])}H${f(h0[0])}Z" fill="#101624"/>`); } }] });
-    AR.jars(C, c, -2.9, -1.35, 1.95, 3.75, { seed: 5 }); AR.jars(C, c, -2.9, -1.35, 1.35, 3.75, { seed: 17 });
-    const p = c.P(2.3, 0.95, 3.4), R0 = 44; c.box(1.95, 2.7, 0, 0.95, 3.2, 3.6, '#5a4634'); for (const [rx, ry, a] of [[R0, R0, 0], [R0, R0 * 0.34, -24], [R0, R0 * 0.3, 40], [R0 * 0.34, R0, 12]]) for (const [w, k] of [[7, INK], [3.6, '#c8a050']]) C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1] - R0 - 24)}" rx="${f(rx)}" ry="${f(ry)}" transform="rotate(${a} ${f(p[0])} ${f(p[1] - R0 - 24)})" fill="none" stroke="${k}" stroke-width="${w}"/>`); C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1] - R0 - 24)}" r="9" fill="#e0b860" stroke="${INK}" stroke-width="3"/>`); A.lathe(C, p, [[0, 24], [5, 22], [9, 6], [24, 5]], { e: 0.24, col: '#a8803c', dark: '#241606', lite: '#f0d898', w: 3, top: 'none' }); }
+    AR.jars(C, c, 1.98, 3.1, 2.42, 3.75, { seed: 5 });
+    const p = c.P(2.3, 0.95, 3.4), R0 = 44; c.box(1.95, 2.7, 0, 0.95, 3.2, 3.6, '#5a4634'); for (const [rx, ry, a] of [[R0, R0, 0], [R0 * 0.94, R0 * 0.26, -23], [R0 * 0.42, R0, 0], [R0 * 1.16, R0 * 0.3, 0]]) for (const [w, k] of [[rx > R0 ? 12 : 7, INK], [rx > R0 ? 7.6 : 3.6, '#c8a050']]) C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1] - R0 - 24)}" rx="${f(rx)}" ry="${f(ry)}" transform="rotate(${a} ${f(p[0])} ${f(p[1] - R0 - 24)})" fill="none" stroke="${k}" stroke-width="${w}"/>`); C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1] - R0 - 24)}" r="9" fill="#e0b860" stroke="${INK}" stroke-width="3"/>`); A.lathe(C, p, [[0, 24], [5, 22], [9, 6], [24, 5]], { e: 0.24, col: '#a8803c', dark: '#241606', lite: '#f0d898', w: 3, top: 'none' }); }
   // ---- the alchemist seated: thighs level, shins down, upright, face turned up
   const sc = 1.0, base = { torso: 2, head: -20, thigh_n: -84, shin_n: 86, thigh_f: -80, shin_f: 82 }, o0 = { scale: sc, hide: ['flask', 'apron'], hand: 'hand_f' };
   const A0 = A.hero(C, base, Object.assign({ at: [330, 400] }, o0)), low = Math.max(A0.J('foot_n')[1], A0.J('foot_f')[1]) + 12 * sc;
@@ -61,6 +61,6 @@ module.exports = () => {
   { const c = [pm[0], pm[1] + 66]; PV.halo(C, c, 86, 0.85, '#fff0b0'); PV.halo(C, c, 34, 0.9, '#ffffff'); }
   // a few motes of light rising in it
   for (let k = 0; k < 4; k++) C.raw(`<circle cx="${f(pm[0] - 10 + r() * 20)}" cy="${f(pm[1] + (52 + r() * 40) * pk)}" r="${f(1.4 + r() * 1.6)}" fill="#ffffff"/>`);
-
+  R.put({ arms: 'f' });   // his glove stands dark and whole before the light, fingers over the neck
   return C.svg();
 };

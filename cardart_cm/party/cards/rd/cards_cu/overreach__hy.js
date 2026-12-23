@@ -1,38 +1,16 @@
 'use strict';
-// Overreach (curse token, Duelist). Chain: he has lunged too far -> his front knee has run out past his toe and his
-// weight has gone over it, the rear foot dragged off its mark -> the point, driven past where the foe stood, has stuck
-// in a floorboard: his sword arm is locked straight down to it -> his other arm flails up behind for balance and his
-// whole flank hangs open. No foe: the price is his own exposure. Wide, low.
-// Anchor: the floor (y FL); the figure is set so its lower foot stands on it, and the sword arm is solved so the point
-// lands on the floor ahead of the front foot. Layers: floor shadow -> crack at the point -> him -> skid dust.
-const K = require('../r2kit'), P = require('../r2parts'), Du = require('../parts_du'), U = require('../parts_cu'), { hy, f } = K;
-const FL = 562;
+// Overreach (redrawn 2026-12-23 with a place of its own). A riding school's sand floor. He has lunged at the foe and gone too far: his front foot has skidded on, the knee past the toe, the rear foot dragging, the point run into the sand where the foe stood a moment ago -> he hangs over his own sword, back and flank bare -> the foe has only stepped back, its axe already up over him.
+// Anchor: the point in the sand. Layers: hall -> skid marks -> foe -> him -> rapier, fist -> sand thrown up.
+const K = require('../r2kit'), U = require('../parts_du2'), Q = require('../parts_or4'), G = require('../parts_dub'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('overreach', { land: [700, 330] });
-  const base = { torso: 44, head: -10, thigh_n: -64, shin_n: 92, thigh_f: 52, upperarm_f: -24, forearm_f: -96, shin_f: 20, cape: -30 };
-  let o = { at: [520, 380], scale: 1.0, hide: ['dagger'] };
-  // stand him on the floor: the lower of his two feet touches FL
-  const pr = hy.heroProbe(C, 'duelist', base, o), lowY = Math.max(pr.J('foot_n')[1], pr.J('foot_f')[1]) + 22;   // the rig's feet have no polygons of their own: the ankle joint, plus the boot
-  o = Object.assign({}, o, { at: [o.at[0], o.at[1] + FL - lowY] });
-  const pr2 = hy.heroProbe(C, 'duelist', base, o), toe = [pr2.J('foot_n')[0] + 44, FL];
-  // the point stuck in the floor ahead of the front foot: solve the sword arm so the rapier's tip lands there
-  const want = [toe[0] + 140, FL + 4];
-  let best = null;
-  for (let u = -60; u <= 60; u += 3) for (let a = -60; a <= 60; a += 3) { const p = Object.assign({}, base, { upperarm_n: u, forearm_n: a }), R = hy.heroProbe(C, 'duelist', p, o), t = R.tip('rapier');
-    const d = Math.hypot(t[0] - want[0], t[1] - want[1]) + Math.abs(a) * 0.6; if (!best || d < best.d) best = { d, p, t }; }
-  const R = hy.heroProbe(C, 'duelist', best.p, o), tip = R.tip('rapier');
-  
-  // the floorboards: a plank floor seen low, its boards running away from us, worn pale along the top edge
-  const FM = require('../surf').floorFade(C, FL, { col: '#4a3826', op: 0.85, band: 46 }); C.raw(`<g mask="url(#${FM})">`);   // no ruled horizon (Cole, 2026-12-17)
-  for (const [y, op] of [[FL + 14, 0.5], [FL + 31, 0.45]]) C.raw(`<path d="M0,${y}L1120,${y + 1}" stroke="#1a120c" stroke-width="2" opacity="${op}"/>`);
-  for (const x of [120, 340, 610, 930]) C.raw(`<path d="M${x},${FL + 1}L${x - 8},${FL + 14}M${x + 70},${FL + 15}L${x + 60},${FL + 31}" stroke="#1a120c" stroke-width="2" opacity="0.45"/>`); C.raw('</g>');
-  P.crack(C, [tip[0] - 2, tip[1] + 2], [1, 0.08], 70, { w: 5 }); P.crack(C, [tip[0] + 2, tip[1] + 2], [-1, 0.1], 40, { w: 4 });
-  P.ground(C, (toe[0] + o.at[0]) / 2, 420, FL + 4, 0.5);
-  K.lit(C, () => R.draw());
-  // dust off the skidding front foot (the rear one has left the floor)
-  const rf = R.J('foot_f'), ff = R.J('foot_n');
-  Du.dust(C, [ff[0] + 30, FL - 2], [1, -0.1], { w: 50, h: 40 });
-  Du.glint(C, [tip[0], tip[1] - 6], 18, -30);
-  console.error('  overreach: tip', tip.map(Math.round), 'want', want, 'err', best.d.toFixed(1), JSON.stringify(best.p), 'at', o.at.map(Math.round), 'head', R.bbox('head').map(Math.round), 'feet', rf.map(Math.round), ff.map(Math.round));
+  const C = hy.card('overreach', { land: [700, 330] }), lit = '#ffe6b0', L = [200, 80]; G.ridingHall(C);
+  G.skid(C, [286, 590], [470, 594], 12); G.skid(C, [22, 566], [140, 584], 10, 7);
+  const ft = [924, 560], M = G.foe(C, ft, 486, -1, { L, lit, eyes: 'wide', seed: 5, head: -10, lean: [0, 6, 2, -14, -30], w: [120, 100, 86, 80, 42] }), k = M.k, q = (a, b) => [ft[0] + a * k, ft[1] - b * k];
+  Q.foeAxe(C, M, q(-20, 480), q(-164, 462), q(-196, 600), k, -128, 128, { W: 74, sd: -1, back: 56, rim: lit });
+  M.arm(q(70, 440), q(150, 330), q(166, 196), 'fist');
+  U.feetShadow(C, [500, 190], 590);
+  const R = U.fit(C, 'duelist', { torso: 52, head: -20, cape: 6, sash: 10 }, { at: [398, 420], scale: 0.92, hide: ['rapier', 'dagger'] }, { n: [640, 392], f: [398, 180], feet: { n: [486, 556], f: [172, 548] }, heel: { f: 34 } });
+  const g = R.J('hand_n'), tip = [806, 566], a = U.ang(g, tip), l = Math.hypot(tip[0] - g[0], tip[1] - g[1]) + 10; console.error('hand', g.map(Math.round), 'a', a, 'l', l);
+  U.rapier(C, g, a, l, { k: 1.25, part: 'blade' }); G.crisp(C, () => R.draw()); U.rapier(C, g, a, l, { k: 1.3, part: 'hilt' }); R.top(['hand_n']); G.pointIn(C, [tip[0] + 6, tip[1] + 6], a);
   return C.svg();
 };

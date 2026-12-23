@@ -5,7 +5,7 @@
 // 3D: he is at the left, 8 m off; the pillar half way, 1 m through; the foe a pace behind it. Moonlight from the windows.
 // Drawn facing right, then the whole card is flipped.
 // Layers: sky, far wall, floor -> foe -> quarrel's head -> pillar, hole, cracks -> quarrel's tail -> lumps, dust -> him -> block.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), G = require('../parts_pv4'), { hy, f, INK } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../parts_pvs'), G = S.G, { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_heavy_quarrel', { land: [420, 300] }), s = 0.86, r = A.rng11(31), D = (q, z = true) => 'M' + q.map(p => p.map(f).join(',')).join('L') + (z ? 'Z' : ''), lit = '#d4e0e4';
   A.nave(C, { win: [[130, 150], [400, 150], [1010, 150]], moon: [372, 176] });
@@ -13,8 +13,7 @@ module.exports = () => {
   const cx = 726, cw = 58, hy0 = P1((cx - m0[0]) / u[0])[1], wB = 18, L = G.BOLT(s).L * 1.16, kB = 0.76;
   // the foe behind the pillar, struck through it
   const F = { spine: [[888, 596], [880, 480], [900, 374], [954, 288], [948, 224]], k: 0.84, face: -1, head: 12, L: [560, 120], lit, col0: '#08090a', seed: 8, eyes: 'wide', glow: 0.14, wind: 0.1, far: { el: [866, 230], wr: [836, 146], hand: 'open', flip: true } }, M = A.cloakAt(C, F), t = A.crossings(M.outline, m0, u)[0], tip = P1(t + 44), en = P1(t + 14);
-  G.armedBehind(C, [966, 306], [1050, 352], [1062, 250], 0.84, -80, { kind: 'axe', rim: '#aab6ba', col: '#050506', L: 98, side: -1 }); A.cloak(C, F); G.bite(C, en, u, 1.2, [[2, 96, 4.6], [-9, 40, 3], [11, 58, 3.4]]);
-  A.bolt(C, tip, u, L, { w: wB, head: 'heavy', keep: [30, L + 12], vane: '#f0e4c0' });
+  G.armedBehind(C, [966, 306], [1050, 352], [1062, 250], 0.84, -80, { kind: 'axe', rim: '#aab6ba', col: '#050506', L: 98, side: -1 }); A.cloak(C, F); S.shot(C, en, u, { L, out: L - 30, w: wB, k: 1.2, runs: [[2, 92, 3.8], [-9, 36, 2.8]], seed: 6, vane: '#f0e4c0' });
   // the pillar: drums of stone, round, lit from the left, on a moulded base
   { const id = 'pl' + C.id_(); C.def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${cx - cw}" y1="0" x2="${cx + cw}" y2="0"><stop offset="0" stop-color="#5c6468"/><stop offset="0.22" stop-color="#a6b0b2"/><stop offset="0.55" stop-color="#5e666a"/><stop offset="1" stop-color="#1c2022"/></linearGradient>`);
     C.raw(`<ellipse cx="${cx + 40}" cy="586" rx="170" ry="16" fill="#000" opacity="0.6" filter="url(#soft)"/><path d="M${cx - cw},-20V548H${cx + cw}V-20Z" fill="url(#${id})" stroke="${INK}" stroke-width="6"/>`);

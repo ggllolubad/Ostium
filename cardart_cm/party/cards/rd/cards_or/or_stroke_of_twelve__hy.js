@@ -1,7 +1,7 @@
 'use strict';
 // Stroke of Twelve (OS, 2026-12-23). A ledge high on the town's clock tower, the lit dial at midnight. A foe has come round the ledge, in front of the great bell, cleaver in hand -> the Chronomancer throws the lever, both fists on it -> the jack-o'-the-clock, an iron man in a red coat, swings its hammer for twelve and drives the foe back into the bell.
 // Anchor: the hammer. Layers: tower, dial, town -> bell in its frame, sound -> foe -> jack -> hammer -> lever -> her.
-const { K, PV, HX, X, Y, U, Q, N, hy, INK, armOver, LOG, P2 } = require('../parts_ors'), O = require('../parts_or2');
+const { K, PV, HX, X, Y, U, Q, N, hy, INK, armFrom, armOver, LOG, P2 } = require('../parts_ors'), O = require('../parts_or2');
 module.exports = () => {
   const C = hy.card('or_stroke_of_twelve', { land: [780, 240] }), L = [420, 180], lit = '#ffe0a0'; N.clockLedge(C, { c: [400, 176], R: 188, xw: 690 });
   const B = X.greatBell(C, [968, 58], 330, 156, -11, { lx: -1, e: 0.16 }); X.oakBeam(C, [690, 34], [1140, 34], 44); X.oakBeam(C, [1112, 10], [1112, 540], 40); B.clap([1000, 404], 30, 0.05);
@@ -12,6 +12,6 @@ module.exports = () => {
   C.raw('<ellipse cx="120" cy="604" rx="170" ry="14" fill="#000" opacity="0.6" filter="url(#soft)"/>');
   const p0 = [368, 540], p1 = [330, 330], k = t => U.L2(p0, p1, t), lt = { dx: -5, dy: 4, rim: lit }; X.block(C, 330, 516, 402, 552, { col: '#5a5c68', dark: '#101218', lite: lit, seed: 4 });
   const R = Q.seer(C, { cls: 'oracle_chronomancer', at: [112, 530], scale: 1.24, torso: 4, head: 2, lit: lt }, { n: { to: k(0.42), hand: 'fist', abs: -8, dir: [0, 1] }, f: { to: k(0.76), hand: 'fist', abs: -10, dir: [0, 1] } });
-  R.draw({ near: false }); O.lever(C, p0, p1); lt.dx = -2; lt.dy = 2; armOver(C, R, 'f', 'M248,340H440V430H248Z'); armOver(C, R, 'n', `M${R.n.S[0] + 24},0H1120V640H${R.n.S[0] + 24}Z`); LOG(`s12 nS ${P2(R.n.S)} nE ${P2(R.n.E)} fE ${P2(R.f.E)} g ${P2(k(0.42))} ${P2(k(0.76))}`);
+  R.draw(); O.lever(C, p0, p1); lt.dx = -2; lt.dy = 2; armOver(C, R, 'f', 'M248,340H440V430H248Z'); armFrom(C, R, 'n'); LOG(`s12 nS ${P2(R.n.S)} nE ${P2(R.n.E)} fE ${P2(R.f.E)} g ${P2(k(0.42))} ${P2(k(0.76))}`);
   return C.svg();
 };

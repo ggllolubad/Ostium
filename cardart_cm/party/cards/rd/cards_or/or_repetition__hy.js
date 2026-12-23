@@ -30,7 +30,7 @@ module.exports = () => {
     if (q.far) OF.flatHand(C, M.col, T(q.far.wr), q.far.a, k * 0.98, { rim, m: -1 });
     if (q.near) OF.clapArm(C, M, s1, T(q.near.el), T(q.near.wr), q.near.a, { k, rim, m: -1 });
     if (q.sword) { const w = T(q.sword[1]), u = dir(102); Q.T.backArm(C, M, s1, T(q.sword[0]), w, k, null, rim); require('../parts_bw').sword(C, w, add(w, mul(u, 82)), { w: 6 }); PV.gripFist(C, w, u, k * 1.1, { col: M.col, rim, op: 0.95 }); } });
-  { const W = require('../parts_bw'); W.sword(C, [286, 566], [214, 588], { w: 6 }); W.sword(C, [704, 580], [766, 590], { w: 5.4 }); const Z = frame([486, 582], 4); W.battleAxe(C, Z(-46, 0), Z(40, 0), { sd: -1, W: 36 }); }
+  { const W = require('../parts_bw'); W.sword(C, [286, 566], [214, 588], { w: 6 }); W.sword(C, [704, 574], [766, 584], { w: 5.4 }); const Z = frame([474, 580], 4); W.battleAxe(C, Z(-46, 0), Z(40, 0), { sd: -1, W: 36 }); }
   // her
   V.under(C, 92, 596, 90, 8, 0.55); const fx = [150, 322], ba = -64, R0 = Q.seer(C, { at: [84, 402], scale: 0.64, torso: -2, head: -8, lit: { dx: -4, dy: 3, rim: lit } }, { n: { to: fx, hand: 'fist', a: -40 }, f: { to: [180, 400], hand: 'open', a: 0, dir: [0, 1] } });
   for (const [a, l] of [[-20, 24], [12, 30], [44, 24], [-54, 22]]) { const u = dir(a), p = add([196, 252], mul(u, 26)); line(C, [p, add(p, mul(u, l))], 3.2, '#fff4c0', 0.95); }

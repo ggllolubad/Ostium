@@ -1,20 +1,22 @@
 'use strict';
-// Reed Pen (repair 2026-12-22). A hall of old mosaics: with a reed pen as long as his forearm he has drawn one stroke right across the foe's breast, from a patch of the course at one shoulder to a patch of the next at the other ->
-// each course runs in along the line from its own end -> in the middle they meet and break out. The foe is backed against a column, one arm flung round it.
-// Anchor: the stroke on the breast; the pen's nib is at its end, the fist on the pen. Layers: hall -> foe -> patches, stroke -> outbreak -> him -> pen -> fist.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), { hy, f, smooth } = K;
+// Reed Pen (repair 2026-12-22; foe and his other hand redrawn by EG 2026-12-23). A hall of old mosaics: with a reed pen as long as his forearm he has drawn one stroke right across the foe's breast, one course at one end, the next at the other ->
+// each course runs in along the line from its own end -> in the middle they meet and break out. The foe reels back, axe up behind it, one hand flung out. In his other hand he holds the ink pot.
+// Anchor: the stroke on the breast; the pen's nib is at its end, the fist on the pen. Layers: hall -> foe -> stroke -> outbreak -> him, pot in his far hand -> pen -> fist.
+const X = require('../parts_el13'), { K, A, PV, M, E4, E9, hy, f, smooth, foe10 } = X;
 module.exports = (course = 'fire') => {
   const C = hy.card('el_conjoin', { land: [430, 400], course }), nx = M.NEXT[course], cl = M.CC[course][3]; E4.mosaicHall(C, {});
-  PV.halo(C, [380, 300], 330, 0.4, '#d8c8a0'); const F = PV.cloak(C, { spine: [[440, 860], [440, 700], [430, 550], [402, 392], [360, 290]], w: [104, 102, 104, 106, 46], k: 1.4, face: 1, head: -26, L: [560, 420], lit: cl, eyes: 'wide', seed: 6, glow: 0.3, far: { el: [572, 600], wr: [596, 700], hand: 'fist' }, near: { el: [180, 500], wr: [104, 396], hand: 'open' } });
-  const a = [268, 432], b = [548, 392], m = [398, 446], q = PV.curve([[252, 420], [318, 452], [392, 448], [470, 408], b], 60), av = F.eyesAt.map(e => [...e, 50]);
-  M.take(C, course, F, { c: [m[0] - 10, m[1] + 120], r: 44 }, { k: 0.5 });
-  // one long thin line of the pen: it starts at an uneven blot, runs dry and wet, and is another course from its middle on
-  if (nx === 'void') C.raw(`<path d="${smooth(q.slice(29).filter((_, i) => i % 5 === 0), false)}" stroke="#b070ff" stroke-width="26" fill="none" opacity="0.85" filter="url(#soft)"/>`); E4.inkStroke(C, q.slice(29), nx === 'void' ? 13 : 8, nx, { rim: 6, seed: 6, ks: [0.7, 0.5, 0.62, 0.42, 0.5, 0.3] }); E4.inkStroke(C, q.slice(0, 32), 8, course, { ks: [0.1, 0.72, 0.42, 0.6, 0.5, 0.66] });
-  for (const [cs, i0, i1] of [[course, 3, 25], [nx, 36, 57]]) if (cs === 'frost') { let n = 0; for (let i = i0; i < i1; i += 2 + (n++ % 3)) M.chunk(C, q[i], -90 + (n * 47 % 70) - 35, 7 + (n * 5 % 9), 6 + n % 4, { seed: n }); }
-  M.hit(C, course, [m[0] - 15, m[1] + 4], 25, { dir: [0.4, 1], avoid: av, seed: 5 }); M.hit(C, nx, [m[0] + 15, m[1] - 6], 24, { dir: [-0.4, 1], avoid: av, seed: 8 });
-  const g = -64, l = 236, dq = d => [b[0] + 4 + Math.cos(g * Math.PI / 180) * d, b[1] - 2 + Math.sin(g * Math.PI / 180) * d], fist = dq(112);
-  const R = M.mage(C, { torso: 12, head: 2 }, { at: [946, 668], scale: 1.46, mirror: true, course, legs: null, bag: false }, { n: { to: fist, grip: g, bend: 1, len: 1.2 }, f: { to: [812, 588], grip: 20, bend: 1, len: 1 } });
-  R.draw({ near: false }); R.eye(); E4.reedPen(C, dq(0), g, l, 20); R.top('n'); R.veins('n');
+  PV.halo(C, [380, 300], 330, 0.4, '#d8c8a0'); const F = foe10(C, null, [], { p: [412, 856], k: 1.5, hd: 0.62, L: [560, 420], lit: cl, glow: 0.36, face: 1, head: -14, seed: 6, bend: [10, 4, 0, -22, -36], dy: [0, 0, 2, 8, 14], eyes: 'wide', back: { arm: [[-66, -230], [-134, -240], [-150, -330]], axe: [-74, 84, 62, 1, 56] }, far: { sh: [48, -222], el: [84, -172], wr: [124, -166], hand: 'open' } });
+  const b = [500, 414], q = PV.curve([[262, 446], [318, 470], [384, 464], [446, 434], b], 60), m = q[31], av = F.keep(50);
+  F.solid(() => { X.take10(C, course, F, [m[0] - 30, m[1] + 116], 40, { seed: 5 }); X.take10(C, nx, F, [m[0] + 44, m[1] + 130], 34, { seed: 8 }); });
+  // one long line of the pen: a blot at its start, dry and wet, and another course from its middle on
+  if (nx === 'void') C.raw(`<path d="${smooth(q.slice(29).filter((_, i) => i % 5 === 0), false)}" stroke="#b070ff" stroke-width="26" fill="none" opacity="0.85" filter="url(#soft)"/>`); E4.inkStroke(C, q.slice(29), nx === 'void' ? 15 : 11, nx, { rim: 6, seed: 6, ks: [0.7, 0.5, 0.62, 0.42, 0.5, 0.3] }); E4.inkStroke(C, q.slice(0, 32), 12, course, { ks: [0.2, 0.72, 0.42, 0.6, 0.5, 0.66] });
+  for (const [cs, L] of [[course, [6, 15, 23]], [nx, [39, 47, 55]]]) for (const [j, i] of L.entries()) { if (cs === 'frost') M.chunk(C, q[i], -90 + (i * 47 % 60) - 30, 16 + (i * 5 % 9), 9, { seed: i }); else if (cs === 'fire' || cs === 'lightning' || cs === 'void') M.lick(C, cs, [q[i][0], q[i][1] + 3], 44 + j * 3, { seed: i }); }
+  F.solid(() => { X.hit10(C, course, [m[0] - 16, m[1] + 6], 40, { dir: [0.4, 1], avoid: av, seed: 5 }); X.hit10(C, nx, [m[0] + 18, m[1] - 2], 38, { dir: [-0.4, 1], avoid: av, seed: 8 }); });
+  F.eyes();
+  const g = -62, l = 236, dq = d => [b[0] + 4 + Math.cos(g * Math.PI / 180) * d, b[1] - 2 + Math.sin(g * Math.PI / 180) * d], fist = dq(112);
+  const R = M.mage(C, { torso: 12, head: 2 }, { at: [906, 668], scale: 1.46, mirror: true, course, legs: null, bag: false, lit: { solid: 1, rim: cl } }, { n: { to: fist, grip: g, bend: 1, len: 1.2 }, f: { to: [724, 572], open: true, spread: 0.3, curl: 0.5, wrist: 6, bend: 1, len: 1.0, hand: 27 } });
+  R.farArm(); { const w = R.wr_f, p = [w[0] - 34, w[1] - 14]; A.lathe(C, [p[0], p[1] + 8], [[0, 20], [10, 34], [28, 40], [44, 32], [52, 20], [60, 18], [66, 25]], { e: 0.26, top: 'open', inside: '#0a0806', col: '#a4782c', dark: '#2c1c06', lite: '#f4dc98', w: 4 }); R.top('f', ['hand']); A.lathe(C, [p[0], p[1] + 8], [[14, 36], [28, 40], [44, 32], [52, 20], [60, 18], [66, 25]], { e: 0.26, top: 'open', inside: '#0a0806', col: '#a4782c', dark: '#2c1c06', lite: '#f4dc98', w: 4 }); }
+  R.draw({ near: false, far: false }); R.eye(); E4.reedPen(C, dq(0), g, l, 20); R.top('n'); R.veins('n');
   return C.svg();
 };
 module.exports.courses = true;

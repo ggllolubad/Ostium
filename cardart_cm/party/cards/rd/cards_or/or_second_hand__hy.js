@@ -1,47 +1,20 @@
 'use strict';
-// Second Hand. Chain: the Oracle holds her watch up on its chain in her far hand, arm raised, the other at her side -> its second hand, a blued steel
-// needle far longer than the watch, turns on the dial's own pivot (traced) and sweeps round past the case -> its point
-// has just crossed a foe standing inside its circle and laid its cloak open along the arc it travels -> tick: it will
-// come round again (Echo).
-// Anchor: her far fist (rig): the watch hangs plumb from it by the traced top of its chain. The needle turns on the traced
-// pivot; the foe is placed FROM the needle's point (its front edge a hand's breadth inside the point); the cut lies on
-// the point's own circle, where that circle runs inside the foe's drawn outline.
-// Layers: foe -> the sweep's trail -> watch -> needle and its last two ticks -> the Oracle (fist over the chain) -> the
-// cut and its blood.
-const K = require('../r2kit'), P = require('../r2parts'), O = require('../parts_or'), { hy, f, INK } = K;
+// Second Hand (or_second_hand; OT, 2026-12-23). The yard of an old inn by night, gallery and lit windows behind. The Oracle holds her watch up by its chain -> its second hand, a blued needle far longer than the watch, sweeps round past the case -> its point has just run into a foe's breast, its axe still up -> it will come round again.
+// Anchor: the needle, on the watch's own pivot, its point in the foe. Layers: yard -> the needle's arc -> watch, needle -> foe -> wound -> chain through her far fist -> her.
+const { K, A, PV, Q, Q6, T3, hy, f, INK, SOFT, body, PL, line, foe, innYard, barrel, pocketWatch, shade, D2, overArm } = require('../parts_ort');
 module.exports = () => {
-  const C = hy.card('or_second_hand', { land: [640, 300] }); P.inkDefs(C);
-  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
-  const id = 'or_second_hand', F = O.feats(id);
-  const o = { at: [262, 356], scale: 1.0, hide: ['hourglass', 'robe_front'], hand: 'hand_f' }, pose = { torso: -3, head: -6, upperarm_f: -104, forearm_f: -2, hand_f: 0, upperarm_n: 34, forearm_n: 74 };
-  const R = O.hero(C, pose, o), hb = R.bbox('hand_f'), hang = [(hb[0] + hb[2]) / 2 + 2, hb[3] - 9];
-  const H = O.place(id, F.points.chainTop, hang, 0, 0.4), pv = H.at(F.points.pivot);
-  const th = -9 * Math.PI / 180, L = 352, at = (a, r = L) => [pv[0] + Math.cos(a) * r, pv[1] + Math.sin(a) * r], tip = at(th);
-  const Fo = O.foeEdgeAt(C, 'recoil', tip[0] - 48, tip[1], { h: 480, o: { near: [[-142, -404], [-150, -508]], nearHand: 'fist', far: [[116, -330], [96, -232]] } });
-  P.ground(C, 262, 150, 650, 0.4); P.ground(C, (Fo.outline[0][0] + Fo.outline[Fo.outline.length - 1][0]) / 2, 120, 606, 0.45);
-  // the trail of the point: the arc it has just swept, dying away behind it
-  for (const [k, w, op] of [[1, 5, 0.55], [0.93, 3, 0.35], [0.84, 2.4, 0.22]]) { const pts = []; for (let i = 0; i <= 14; i++) pts.push(at(th - 1.25 + 1.25 * i / 14, L * k)); P.dry(C, pts, w, C.pal[3], { dry: 1, op, body: false, bristles: 3, profile: t => Math.pow(t, 1.5) }); }
-  O.drawPin(C, H);
-  // the library dial has a piece bitten out of it: closed with the dial's own cream, its minute marks drawn on
-  { const b = [pv[0] + 26, pv[1] + 40]; C.raw(`<circle cx="${f(b[0])}" cy="${f(b[1])}" r="33" fill="#d9cfb4"/><circle cx="${f(pv[0] + 41)}" cy="${f(pv[1] + 14)}" r="19" fill="#d9cfb4"/>`); for (let i = 0; i < 12; i++) { const t = (18 + i * 7.2) / 57.3, l = i % 5 === 2 ? 14 : 8; C.raw(`<path d="M${f(pv[0] + Math.cos(t) * 78)},${f(pv[1] + Math.sin(t) * 78)}L${f(pv[0] + Math.cos(t) * (78 - l))},${f(pv[1] + Math.sin(t) * (78 - l))}" stroke="#2a1e14" stroke-width="${i % 5 === 2 ? 3 : 1.8}"/>`); } }
-  // the needle: blued steel tapering to its point, a counterweight behind the pivot, a brass cap on the pivot
-  const needle = (a, op) => { C.raw(`<g opacity="${op}">`); P.at(C, pv, a * 180 / Math.PI, 1, C2 => {
-    C2.raw(`<path d="M-58,0L-52,-7.5L-34,-8L-24,-5L0,-6.2L${L * 0.6},-3.6L${L},0L${L * 0.6},3.6L0,6.2L-24,5L-34,8L-52,7.5Z" fill="#22344f" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>`);
-    C2.raw(`<path d="M-50,-4L-34,-4.6L-24,-2.4L0,-3.4L${L * 0.6},-1.8L${L - 16},-0.3" fill="none" stroke="#a9c0e2" stroke-width="2" stroke-linecap="round" opacity="0.9"/><path d="M0,3.8L${L * 0.6},2.2" fill="none" stroke="#0c1424" stroke-width="1.6" opacity="0.7"/>`);
-    C2.raw(`<circle cx="-43" cy="0" r="3.6" fill="#0c1424"/>`); });
-    C.raw('</g>'); };
-  needle(th - 0.2, 0.16); needle(th - 0.1, 0.34);
-  // its shadow on the dial and case, then the needle itself
-  const cid = 'sh' + C.id_(); C.def(`<clipPath id="${cid}"><path d="${O.D(O.tracedAt(id, 'case', H), true)}"/></clipPath>`);
-  C.raw(`<g clip-path="url(#${cid})"><path d="M${f(pv[0] + 3)},${f(pv[1] + 6)}L${f(tip[0] + 3)},${f(tip[1] + 6)}" stroke="#000" stroke-width="7" opacity="0.28" stroke-linecap="round"/></g>`);
-  needle(th, 1);
-  C.raw(`<circle cx="${f(pv[0])}" cy="${f(pv[1])}" r="9" fill="#b08a48" stroke="${INK}" stroke-width="2"/><circle cx="${f(pv[0] - 2)}" cy="${f(pv[1] - 2.4)}" r="2.6" fill="#f2deb0"/>`);
-  R.put();
-  // the cut: on the point's own circle, the part of it that lies inside the foe, down to the point
-  const poly = O.foePoly(Fo), cut = []; for (let a = th - 0.2; a <= th + 0.09; a += 0.02) { const q = at(a, L - 9); if (O.inside(q, poly)) cut.push(q); }
-  if (cut.length > 3) { O.gash(C, cut.filter((_, i) => i % 3 === 0 || i === cut.length - 1), 11, { well: false });
-    const lo = cut[cut.length - 1]; O.bloodRun(C, [[lo[0] - 3, lo[1] + 4], [lo[0] - 5, lo[1] + 30], [lo[0] - 3, lo[1] + 58]], 6, 4); P.bloodDrop(C, [lo[0] - 3, lo[1] + 96], 5); }
-  // the point again, inside the wound's lips
-  C.raw(`<path d="M${f(at(th, L - 60)[0])},${f(at(th, L - 60)[1] - 2.4)}L${f(at(th, L - 4)[0])},${f(at(th, L - 4)[1])}L${f(at(th, L - 60)[0])},${f(at(th, L - 60)[1] + 2.4)}Z" fill="#3a5070" stroke="${INK}" stroke-width="2"/>`);
-  C._R = R; return C.svg();
+  const C = hy.card('or_second_hand', { land: [640, 300] }), lit = '#ffdca0', pv = [432, 318], R0 = 92, L = 356, tip = [pv[0] + L - 6, 322], th = Math.atan2(tip[1] - pv[1], tip[0] - pv[0]);
+  innYard(C, { moon: [90, 56] }); barrel(C, [1060, 560], 150); barrel(C, [1000, 530], 118);
+  // the arc its point has just come down: one smooth band, dying away behind it
+  { const q = Array.from({ length: 30 }, (_, i) => { const t = th - 1.35 + 1.3 * i / 29; return [pv[0] + Math.cos(t) * L, pv[1] + Math.sin(t) * L]; }); C.raw(`<path d="${A.ribD(q, [0.5, 5, 11, 15], 40, 0, 3)}" fill="#cfe0ff" opacity="0.3" ${SOFT}/><path d="${A.ribD(q, [0.4, 1.6, 3.4, 4.6], 40, 0, 3)}" fill="#eef4ff" opacity="0.6"/>`); }
+  shade(C, 880, 600, 130, 13); shade(C, 214, 606, 150, 12);
+  const W = pocketWatch(C, pv, R0, { time: [-150, 62] }), u = [Math.cos(th), Math.sin(th)], n = [-u[1], u[0]], q = (s, o) => [pv[0] + u[0] * s + n[0] * o, pv[1] + u[1] * s + n[1] * o];
+  const needle = () => { body(C, PL([q(-60, 0), q(-52, -9), q(-34, -9), q(-24, -5.5), q(0, -7.5), q(L * 0.6, -5), q(L + 18, -0.6), q(L + 18, 0.6), q(L * 0.6, 5), q(0, 7.5), q(-24, 5.5), q(-34, 9), q(-52, 9)]), { col: '#3c5a8c', dark: '#0c1428', lite: '#d4e4ff', w: 5, r: 4 }); C.raw(`<circle cx="${pv[0]}" cy="${pv[1]}" r="11" fill="#c89838" stroke="${INK}" stroke-width="4"/><circle cx="${pv[0] - 3}" cy="${pv[1] - 3}" r="3" fill="#fff4c0"/>`); }; needle();
+  const F = foe(C, [886, 598], 0.94, -1, { L: [620, 260], lit, head: -8, bend: [6, 2, 0, -2, 2], near: { sh: [30, -286], el: [108, -232], wr: [150, -316], hand: 'open' } }); F.axe([-128, -340], [-128, -446], -100, 96, -1, 68, 76);
+  // the point is in: a round-edged wound, wet, two unequal runs
+  const w = [tip[0] + 26, tip[1] + 1]; C.raw(`<ellipse cx="${f(w[0])}" cy="${f(w[1])}" rx="13" ry="16" fill="#8c120c" stroke="#e8b080" stroke-width="2.2"/><ellipse cx="${f(w[0] - 2)}" cy="${f(w[1])}" rx="8" ry="10" fill="#1c0303"/>`); T3.thinRun(C, [[w[0] + 1, w[1] + 12], [w[0] + 4, w[1] + 48], [w[0] + 2, w[1] + 92]], 6, 2); T3.thinRun(C, [[w[0] + 7, w[1] + 11], [w[0] + 11, w[1] + 34], [w[0] + 10, w[1] + 54]], 4, 1.6);
+  body(C, PL([q(L - 60, -3), q(L + 20, -0.6), q(L + 20, 0.6), q(L - 60, 3)]), { col: '#3c5a8c', dark: '#0c1428', lite: '#d4e4ff', w: 4, r: 3 });
+  const g = [pv[0], 134], R = Q.seer(C, { at: [220, 372], scale: 1.06, torso: -2, head: -4, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: [330, 470], hand: 'open', abs: 58, dir: [-0.4, 1] }, f: { to: g, hand: 'fist', abs: -4, dir: [0, 1] } });
+  R.draw({ back: () => { Q6.chain6(C, [[g[0], g[1] - 6], [g[0] - 1, (g[1] + W.ring[1]) / 2], [W.ring[0], W.ring[1] + 4]], 8, { col: '#d8a840', dark: '#3c2408', lite: '#fff4c0' }); Q6.chain6(C, [[g[0] - 2, g[1] - 4], [g[0] - 14, g[1] - 26], [g[0] - 34, g[1] - 16], [g[0] - 42, g[1] + 26]], 8, { col: '#d8a840', dark: '#3c2408', lite: '#fff4c0' }); } });
+  return C.svg();
 };

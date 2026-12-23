@@ -8,9 +8,9 @@ module.exports = () => {
   let M; H.clip(C, 'M0,380H1120V556H0Z', () => { M = Y.foe(C, [[760, 556], [820, 540], [876, 520], [914, 494], [932, 470]], 0.48, -1, { L: [480, 440], lit, eyes: 'slit', seed: 5, rimW: 3, alw: 3, head: 6, shadow: false }); J.hollow4(C, M, 0.55); });
   J.sickBed(C, 640, 1010, 528, B.fy + 22, 'front', { xa: 664, xb: 866, yt: 488 }); M.arm([886, 516], [848, 516], [820, 540], null); PV.foeHand(C, [820, 538], [-0.3, 0.95], 0.54, { type: 'open', col: '#0c0807', rim: M.rim, op: 0.9, lw: 2.2 });
   H.shade(C, 590, 594, 44, 5); HX.steelCleaver(C, [604, 588], [-1, 0.06], -1, 0.62, {});
-  const s = 1.5, o = { at: [6, 318], scale: s, hide: ['pin', 'poppet'] }, pose = { torso: 60, head: -42, skirt: 10 }, m = [424, 306]; let R = U.fit(C, 'hexweaver', pose, o, { n: [360, 220], f: [250, 292] }); const ear = J.headAt(R, 18, s, false, 33, -24), t = [ear[0] + (m[0] - ear[0]) * 0.57, ear[1] + (m[1] - ear[1]) * 0.57];
+  const s = 1.5, o = { at: [6, 318], scale: s, hide: ['pin', 'poppet'] }, pose = { torso: 60, head: -42, skirt: 10 }, m = [430, 298]; let R = U.fit(C, 'hexweaver', pose, o, { n: [360, 220], f: [250, 292] }); const ear = [291, 152], t = [362, 262]; void m;
   R = U.fit(C, 'hexweaver', pose, o, { n: t, f: [470, 290], flip: 'f' }); H.clip(C, 'M-20,-20H1140V300H-20Z', () => J.litClean(C, R, { dx: 7, dy: 4, rim: '#c8d8f0' }));
-  B.beam(); J.earTrumpet(C, ear, m, 42); R.top(['hand_n']);
+  B.beam(); require('../parts_hxw').earHorn(C, [ear, [294, 196], [318, 236], [366, 264], [412, 274], m], 44); R.top(['hand_n']);
   const W = J.watchBeetle(C, [748, 296], 300, 1, { bow: 26 }); J.tick(C, [W.brow[0] + 14, 292], -22, 84);
   return C.svg();
 };

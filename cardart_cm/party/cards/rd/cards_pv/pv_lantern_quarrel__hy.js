@@ -10,11 +10,11 @@ module.exports = () => {
   A.crypt(C, { L: LL, R: 640, far: [40, 262, 484, 706, 928, 1150], near: [], lit: '#d89a4c' });
   // light behind them on the piers, so that they stand solid black against it; their edges lit from the lantern's side
   A.halo(C, [716, 400], 170, 0.6, '#d8a050'); A.halo(C, [960, 330], 330, 0.6, '#c89048');
-  { const M = Y.foe(C, [[728, 512], [726, 446], [722, 388], [724, 340], [716, 312]], 0.46, -1, { L: LL, lit, eyes: 'wide', seed: 8, glow: 0.1, col0: '#050404', rimW: 3, head: 4, wind: 0.2 }); M.arm([704, 352], [664, 398], [656, 344], 'open'); M.arm([742, 354], [776, 404], [764, 452], 'fist'); }
-  { const M = Y.foe(C, [[978, 640], [984, 520], [1002, 400], [1016, 316], [996, 252]], 0.98, -1, { L: LL, lit, eyes: 'wide', seed: 5, glow: 0.1, col0: '#050404', rimW: 4.4, head: -6, alw: 4, far: { el: [898, 296], wr: [872, 192], hand: 'open' } }); M.arm([968, 384], [936, 478], [866, 452], 'open'); }
+  { const M = Y.foe(C, [[714, 512], [712, 446], [708, 388], [710, 340], [702, 312]], 0.46, -1, { L: LL, lit, eyes: 'wide', seed: 8, glow: 0.1, col0: '#050404', rimW: 3, head: 4, wind: 0.2 }); M.arm([690, 352], [650, 398], [642, 344], 'open'); M.arm([728, 354], [750, 414], [690, 422], 'open', true); }
+  { const M = Y.foe(C, [[978, 640], [984, 520], [1002, 400], [1016, 316], [996, 252]], 0.98, -1, { L: LL, lit, eyes: 'wide', seed: 5, glow: 0.1, col0: '#050404', rimW: 4.4, head: -6, alw: 4, far: { el: [898, 296], wr: [872, 192], hand: 'open' } }); M.arm([968, 384], [944, 480], [884, 450], 'open'); }
   // the shield it has let go of, tumbling to the flags
   C.raw(`<ellipse cx="800" cy="596" rx="96" ry="12" fill="#000" opacity="0.6" filter="url(#soft)"/>`); A.roundShield(C, [774, 544], 54, 74, 52, { t: 12, lit, side: 1, seed: 9 });
-  for (const [a, b] of [[[842, 470], [812, 494]], [[822, 452], [790, 474]], [[858, 494], [834, 514]]]) C.raw(`<path d="M${a}L${b}" stroke="${lit}" stroke-width="3" stroke-linecap="round" opacity="0.55"/>`);
+  for (const [a, b] of [[[872, 508], [850, 526]], [[884, 530], [862, 546]]]) C.raw(`<path d="M${a}L${b}" stroke="${lit}" stroke-width="3" stroke-linecap="round" opacity="0.55"/>`);
   A.streak(C, [-60, y + 34], at(L - 8), 26, { lines: 5, col: '#ffd890', op: 0.6 });
   C.raw('<g filter="url(#fig)">'); A.bolt(C, tip, u, L, { w: 23, head: 'heavy', vane: ['#f4e4bc', '#c8ac78'] });
   // an iron collar round the shaft, the lantern's ring through its eye

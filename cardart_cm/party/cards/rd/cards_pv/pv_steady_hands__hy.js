@@ -1,7 +1,7 @@
 'use strict';
 // Steady Hands (pv-b2, 2026-12-22; hands, bow and breath redrawn the same day). An attic at first light, the dormer open on the roofs across the street. He stands at the window with his bow spanned and loaded, held low and level in both hands -> he looks down at it and lets one long breath go: it hangs white over the string -> nothing else moves.
 // Layers: attic, window -> him, bow, fists -> breath.
-const K = require('../r2kit'), PV = require('../parts_pv'), X = require('../parts_x1'), Z = require('../parts_pv3'), G = require('../parts_pv4'), V = require('../parts_pv5'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), PV = require('../parts_pv'), X = require('../parts_x1'), Z = require('../parts_pv3'), G = require('../parts_pvs').G, V = require('../parts_pv5'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_steady_hands', { land: [430, 380] }), lit = '#ffe4b8'; const Q = V.gableWindow(C);
   const s = 1.2, by = 410, o = { at: [640, by + 194 * 1.2], scale: s, mirror: true, lit: { dx: 5, dy: 4, rim: lit } }, R = G.bowman(C, { torso: 3, head: 4 }, o, { deg: 0, state: 'empty', cant: 20, span: 1.12, gf: 2.02, after: () => { const X = R.X, a = X.Pz(X.sA + 0.03, 22, 0), b = X.Pz(X.PA + 0.42, 22, 0); PV.bolt(C, b, [b[0] - a[0], b[1] - a[1]], Math.hypot(b[0] - a[0], b[1] - a[1]), { w: 13, head: 'iron', vane: '#f4e4bc', halo: 0 }); } });

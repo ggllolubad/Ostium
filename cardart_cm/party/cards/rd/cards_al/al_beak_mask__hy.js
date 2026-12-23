@@ -1,7 +1,7 @@
 'use strict';
 // Beak Mask (AR, 2026-12-23; the old picture kept). A house shut up for the plague: a boarded window with thin day between the boards, a stripped cot. The plaguewright settles his mask before he goes in to the sick: his gloved hand is under the beak,
 // fingers up round its far side, thumb on the near -> pressed, it sheds the dry herbs it is stuffed with from its tip. Anchors: the beak's underside, the elbow of his near arm. Layers: room -> him -> gauntlet and hand from his elbow -> herbs.
-const K = require('../r2kit'), A = require('../parts_al'), M4 = require('../parts_al4'), PV = require('../parts_pv'), Z = require('../parts_al6'), AR = require('../parts_alr'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), A = require('../parts_al'), M4 = require('../parts_al4'), PV = require('../parts_pv'), Z = require('../parts_al6'), AR = require('../parts_alr'), Y = require('../parts_fxf'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_beak_mask', { land: [760, 240] }), r = Z.rng(5), D = Math.PI / 180;
   const c = AR.chamber(C, { v: [640, 240], H: 1.4, zb: 3.8, hw: 3.3, h: 2.8, wall: 'plaster', col: '#8a8a70', timber: '#4a3c2c', floor: 'boards', fcol: '#5c503c', ccol: '#463626', L: [1.1, 1.9, 2.8], R: 6, warm: '#e8f0b0', cold: '#0a0c0a', amb: 0.2, seed: 31, spill: 0.1, wins: [{ x: 1.05, y: 1.05, w: 1.05, h: 1.15, sky: ['#dce8c4', '#f6f4cc'], bars: [1, 1], glow: 260 }] });
@@ -12,10 +12,9 @@ module.exports = () => {
   const o = { cls: 'alchemist_plaguewright', scale: 1.7, hide: ['flask', 'cane', 'upperarm_f', 'forearm_f', 'hand_f'], at: [400, 670] }, base = { newRest: true, torso: 4, head: 10 }, P = [600, 312];
   const bn = A.reach(C, base, 'n', P, o, { ua: [-180, 180, 5], fa: [-150, 150, 5] }), o2 = Object.assign({}, o, { hide: [...o.hide, 'hand_n', 'forearm_n'] }), R = A.hero(C, bn.pose, o2); R.put(); const el = R.J('forearm_n');
   // his coat sleeve: upper arm out from under the cape, round the elbow, forearm to the gauntlet: one piece, inked once round both
-  { const sh = R.J('upperarm_n'), s0 = [sh[0] + 62, sh[1] + 74], e = [el[0] + (P[0] - el[0]) * 0.52, el[1] + (P[1] - el[1]) * 0.52], seg = (a, b, wa, wb, o0, o1) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], n = [-u[1], u[0]], Q = (t, w) => [a[0] + u[0] * l * t + n[0] * w, a[1] + u[1] * l * t + n[1] * w]; return { Q, d: smooth([Q(0, -wa), Q(0.5, -(wa + wb) / 2 - 3), Q(1, -wb), Q(1 + o1 * 0.7, -wb * 0.66), Q(1 + o1, 0), Q(1 + o1 * 0.7, wb * 0.66), Q(1, wb), Q(0.5, (wa + wb) / 2 + 3), Q(0, wa), Q(-o0, 0)], true, 0.7) }; }, U = seg(s0, el, 50, 46, 0.1, 0.34), F = seg(el, e, 45, 38, 0.34, 0.02);
-    for (const s of [U, F]) C.raw(`<path d="${s.d}" fill="${INK}" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>`); C.raw(`<path d="${U.d}" fill="${Z.lin(C, U.Q(0.5, 50), U.Q(0.5, -50), [[0, '#1b1a1c'], [0.6, '#38363a'], [1, '#4c4a4e']])}"/><path d="${F.d}" fill="${Z.lin(C, F.Q(0.5, -48), F.Q(0.5, 48), [[0, '#58565a'], [0.4, '#38363a'], [1, '#1b1a1c']])}"/>`);
-    for (const [q, w] of [[[F.Q(0.72, -26), F.Q(0.82, 0), F.Q(0.8, 20)], 2.6]]) Z.line(C, q, w, '#0c0b0d', 0.8);
-    C.raw(`<ellipse cx="${f(s0[0] - 8)}" cy="${f(s0[1] - 10)}" rx="58" ry="26" transform="rotate(-20 ${f(s0[0])} ${f(s0[1])})" fill="#19181a" filter="url(#soft)"/>`); }
+  // (between collar and glove: his own coat in shadow)
+  C.raw(`<path d="${smooth([[486, 300], [520, 262], [566, 262], [590, 290], [566, 336], [520, 366], [480, 350]], true, 0.6)}" fill="#141214"/>`);
+  { const sh = R.J('upperarm_n'), s0 = [sh[0] + 62, sh[1] + 74], e = [el[0] + (P[0] - el[0]) * 0.52, el[1] + (P[1] - el[1]) * 0.52]; Y.greatSleeve(C, [[s0[0] - 40, s0[1] - 44], s0, [(s0[0] + el[0]) / 2 - 3, (s0[1] + el[1]) / 2 + 4], [el[0], el[1] + 3], [(el[0] + e[0]) / 2 + 3, (el[1] + e[1]) / 2], e], [40, 50, 49, 47, 43, 38]); }
   const wr = [P[0] - 26, P[1] + 22], a = Math.atan2(wr[1] - el[1], wr[0] - el[0]);
   M4.gloveOut(C, el, [P[0], P[1]], { hand: 'clasp', span: 1.75, k: 1.75, cut: 0.42, s: 30, lit: { dx: 3, dy: 3, rim: '#8a8468' } }); void a; void wr;
   // the herbs: a loose sift out of the beak's end, spreading as it falls; leaf, straw, lavender crumbs, a few sprigs

@@ -390,3 +390,26 @@ pv_tinder	n falls 16 px short
 pv_tinder	n grip 8 deg off what the wrist can turn
 pv_tinder	n grip 8 deg off what the wrist can turn
 pv_yield_ground	f falls 8 px short
+pv_kill_zone	n falls 8 px short
+pv_overdraw	f falls 10 px short
+pv_cranked_tight	f grip 32 deg off what the wrist can turn
+pv_cranked_tight	f grip 32 deg off what the wrist can turn
+pv_hold_steady	n falls 40 px short
+pv_patient_aim	  HY pa [[427.18529852921176,458.0574698104205],[602.9881774344597,477.83090793982666],{"S":[402.4532720932565,427.53203667064],"E":[423.5729385031741,518.7182181387429],"W":[491.6979527346697,490.862474817867]},{"S":[422.28806075393265,485.0947082450754],"E":[517.0437723509631,496.818293079683],"W":[589.8872610052493,491.17729279546626]}]
+pv_aspergill	f grip 24 deg off what the wrist can turn
+pv_aspergill	f grip 24 deg off what the wrist can turn
+pv_aspergill	n grip 13 deg off what the wrist can turn
+pv_aspergill	n grip 13 deg off what the wrist can turn
+pv_tinder	n falls 16 px short
+pv_tinder	n grip 8 deg off what the wrist can turn
+pv_tinder	n grip 8 deg off what the wrist can turn
+pv_yield_ground	f falls 8 px short
+pv_overdraw	f falls 10 px short
+pv_kill_zone	n falls 8 px short
+pv_hold_steady	n falls 40 px short
+pv_tinder	n falls 16 px short
+pv_tinder	n grip 8 deg off what the wrist can turn
+pv_tinder	n grip 8 deg off what the wrist can turn
+pv_tinder	n falls 16 px short
+pv_tinder	n grip 8 deg off what the wrist can turn
+pv_tinder	n grip 8 deg off what the wrist can turn

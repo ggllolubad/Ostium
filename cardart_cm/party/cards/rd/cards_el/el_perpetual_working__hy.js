@@ -2,16 +2,18 @@
 // Perpetual Working (el-p2, 2026-12-22). A glass house by its furnace. A glass engine as tall as he is: a great bulb, a coil of thick pipe climbing off it, a return pipe coming down the other side, so the
 // course in it runs for ever round -> he opens the last tap, the brass one on the return.
 // Anchor: the tap T. Layers: workshop -> post -> coil's far halves -> return pipe -> near halves -> bulb, cradle -> tap -> him, his fist on the key.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E4 = require('../parts_el4'), E6 = require('../parts_el6'), { hy, f, smooth } = K;
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E4 = require('../parts_el4'), E6 = require('../parts_el6'), X4 = require('../parts_el14'), { hy, f, smooth } = K;
 module.exports = (course = 'fire') => {
   const C = hy.card('el_perpetual_working', { land: [560, 300], course }), cl = M.CC[course][3]; E6.glassWorks(C);
   const X = 340, RX = 158, ry = 34, y0 = 350, dy = 82, N = 3, w = 25, T = [640, 262], IR = { col: '#4a4846', dark: '#0e0d0c', lite: '#c0b4a8', w: 4, lx: 1 };
-  C.raw(`<ellipse cx="${X + 60}" cy="584" rx="330" ry="18" fill="#000" opacity="0.6" filter="url(#soft)"/>`); M.light(C, course, [X, 300], 420, 0.5); A.tube(C, [[X, -10], [X, 260], [X, 460]], 17, 17, IR);
-  // each turn climbs dy: its near half from the left to the right, its far half back again
-  const half = (i, far) => (q => [[q[0][0], q[0][1] + (far ? 9 : -9)], ...q, [q[8][0], q[8][1] + (far ? 9 : -9)]])(Array.from({ length: 9 }, (_, j) => { const t = Math.PI * j / 8, ya = y0 - i * dy; return far ? [X + RX * Math.cos(t), ya - dy * (0.5 + j / 16) - ry * Math.sin(t)] : [X - RX * Math.cos(t), ya - dy * j / 16 + ry * Math.sin(t)]; }));
-  for (let i = -1; i < N - 1; i++) E6.glassPipe(C, half(i, true), w * 0.94, course, { seed: 20 + i * 3, dim: 0.34 });
-  const XR = X + RX, yt = y0 - (N - 0.5) * dy, yb = y0 + dy / 2; E6.glassPipe(C, [T, [T[0], T[1] + 90], [T[0] - 6, 410], [T[0] - 50, 474], [X + 150, 500]], w, course, { seed: 47 }); E6.glassPipe(C, [[X + 70, 470], [X + 106, 462], [XR - 14, 436], [XR, yb]], w, course, { seed: 61 });
-  for (let i = 0; i < N; i++) E6.glassPipe(C, half(i, false), w, course, { seed: 4 + i * 5 }); E6.glassPipe(C, [[XR, yt + 2], [XR + 1, yt - 40], [XR + 30, 64], [XR + 74, 50], [T[0] - 30, 66], [T[0], 120], [T[0], T[1]]], w, course, { seed: 41 });
+  C.raw(`<ellipse cx="${X + 60}" cy="584" rx="330" ry="18" fill="#000" opacity="0.6" filter="url(#soft)"/>`); M.light(C, course, [X, 300], 420, 0.5);
+  // the engine is ONE glass tube: out of the bulb, up through three turns of a true coil (its centre line a helix, drawn as a stroke, so every turn passes behind and comes round to the next), over the top and down the return pipe
+  const TURN = Math.PI * 2, H = (a, b, n = 120) => Array.from({ length: n + 1 }, (_, i) => { const t = a + (b - a) * i / n; return [X - RX * Math.cos(t), y0 - dy * t / TURN + ry * Math.sin(t)]; }), XR = X + RX, yt = y0 - (N - 0.5) * dy, yb = y0 + dy / 2;
+  for (let i = 0; i < N; i++) X4.pipe14(C, H(-Math.PI + i * TURN, i * TURN), w, course, { seed: 20 + i * 3, dim: [X - RX - w, XR + w, 0.55], hi: i, raw: true });
+  A.tube(C, [[X, -10], [X, 260], [X, 460]], 17, 17, IR);
+  X4.pipe14(C, [T, [T[0], T[1] + 90], [T[0] - 6, 410], [T[0] - 50, 474], [X + 150, 500]], w, course, { seed: 47 }); X4.pipe14(C, [[X + 70, 470], [X + 106, 464], [XR - 12, 440], [XR, yb + 12], [XR, yb]], w, course, { seed: 61 });
+  for (let i = 0; i < N; i++) X4.pipe14(C, H(i * TURN, Math.PI + i * TURN), w, course, { seed: 4 + i * 5, raw: true });
+  X4.pipe14(C, [[XR, yt], [XR, yt - 24], [XR + 4, 92], [XR + 34, 58], [XR + 78, 48], [T[0] - 34, 62], [T[0] - 2, 112], [T[0], 170], [T[0], T[1]]], w, course, { seed: 41 });
   E6.glassBulb(C, [X + 10, 508], 156, 66, course, { seed: 5 }); E6.brassCollar(C, [X + 92, 463], -14, w + 7, 11); E6.brassCollar(C, [X + 160, 500], -8, w + 7, 12);
   A.tube(C, [[X - 116, 546], [X - 50, 570], [X + 10, 577], [X + 80, 570], [X + 146, 546]], 15, 15, IR); for (const [a, b] of [[-112, -168], [142, 190]]) A.tube(C, [[X + a, 546], [X + (a + b) / 2, 570], [X + b, 594]], 15, 13, IR);
   // the tap: two collars, a fat body, a stem toward him, its key

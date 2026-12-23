@@ -1,66 +1,25 @@
 'use strict';
-// Drawing Salve. Chain: the Duelist lies on the floor, sick with every ailment the company carries: the rot spreads
-// over his chest in violet veins -> the Hexweaver bends over him and presses her drawing salve flat on his chest with
-// her near fist -> the salve draws it: the rot wells up into the poultice from underneath, staining it violet -> and
-// comes out of it into her: the same violet veins climb her own forearm from the fist toward the elbow (move every ailment onto yourself).
-// Anchor: the Duelist's chest (the rig's torso joints, lying: the whole figure turned onto its back). The salve
-// (trace/hx__take_the_rot.json: body, c) is pinned lying flat on the top of his chest (squashed, a thing seen lying from
-// the side and a little above), its centre on the chest's upper outline; her near fist is solved onto the salve's
-// middle; the stain in the salve is clipped to its traced outline, the veins on her to her forearm's real outline
-// (X.forearm).
-// Layers: hero (she stands behind him) -> floor shadow -> Duelist -> salve -> the rot in it, beads at its edge -> veins on her
-// forearm -> both her fists again (near on the salve, far on his brow).
-const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_hx'), CK = require('../../card_kit'), { hy, f } = K, { rigFig } = require('../rig');
-const ROTV = { dark: '#3a1650', mid: '#7a3aa0', lite: '#c79ae6' };
-// violet veins of rot branching out from a point p toward dir (degrees), as brushwork: tapering strokes, dark with a
-// paler wet edge, each fork thinner
-function veins(C, p, dir, L, { n = 4, w = 4.5, spread = 70, op = 1 } = {}) { const r = C.r; let s = '', l = '';
-  const seg = (a, b, ww) => { s += `<path d="M${f(a[0])},${f(a[1])}L${f(b[0])},${f(b[1])}" stroke-width="${f(ww)}"/>`; l += `<path d="M${f(a[0] - 0.6)},${f(a[1] - 0.8)}L${f(b[0] - 0.6)},${f(b[1] - 0.8)}" stroke-width="${f(ww * 0.35)}"/>`; };
-  const grow = (q, a, len, ww, depth) => { const m = 5; for (let j = 1; j <= m; j++) { a += (r() - 0.5) * 0.5; const q2 = [q[0] + Math.cos(a) * len / m, q[1] + Math.sin(a) * len / m], w2 = ww * (1 - 0.13 * j); seg(q, q2, w2);
-      if (depth < 2 && (j === 2 || j === 4) && r() < 0.8) grow(q2, a + (r() < 0.5 ? 1 : -1) * (0.5 + r() * 0.5), len * 0.45, w2 * 0.7, depth + 1); q = q2; ww = w2; } };
-  for (let k = 0; k < n; k++) grow(p, (dir + (k / Math.max(1, n - 1) - 0.5) * spread + (r() - 0.5) * 12) * Math.PI / 180, L * (0.7 + 0.5 * r()), w, 0);
-  C.raw(`<g opacity="${op}" stroke-linecap="round" stroke-linejoin="round" fill="none"><g stroke="${ROTV.dark}">${s}</g><g stroke="${ROTV.lite}" opacity="0.7">${l}</g></g>`); }
+// Drawing Salve (rebuilt 2026-12-23, HU). The long ward of an almonry at first light. A sick man lies on the near bed, bare to the waist, a broad smear of green salve on his breast -> she stands over him at the far side, the salve bowl in one hand, and holds the other flat above it -> the sickness comes up through the salve in fine dark threads and goes into her palm, and its veins are already climbing her arm.
+// Anchor: the threads between his breast and her palm. Layers: ward -> her -> bowl -> bed, man, blanket -> salve -> threads -> her near hand.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), J = require('../parts_hx4'), Z = require('../parts_hx5'), HU = require('../parts_hxu'), HR = require('../parts_hxr'), HS = require('../parts_hxs'), HV = require('../parts_hxv'), W = require('../parts_hxw'), { hy, f, smooth } = K;
 module.exports = () => {
-  const C = hy.card('take_the_rot', { land: [600, 420] }); P.inkDefs(C);
-  const floor = 596, ds = 0.98, od = { at: [752, floor - 42], scale: ds, rot: -90, hide: ['rapier', 'dagger'] };
-  const dpose = { head: -14, upperarm_n: 46, forearm_n: 15, upperarm_f: 40, forearm_f: 10, thigh_n: 29, shin_n: -17, thigh_f: -19, shin_f: -3 };   // laid straight out on his back
-  const Rd = rigFig(X.blank(), 'duelist', dpose, od), tp = Rd.pts('torso');
-  // the chest: the top of his torso's drawing, a third of the way down from the neck
-  const hd = Rd.J('head'), pv = Rd.J('pelvis'), cx = hd[0] + (pv[0] - hd[0]) * 0.34, th = hull(tp), cut = [];
-  for (let i = 0; i < th.length; i++) { const a = th[i], b = th[(i + 1) % th.length]; if ((a[0] - cx) * (b[0] - cx) <= 0 && a[0] !== b[0]) cut.push(a[1] + (b[1] - a[1]) * (cx - a[0]) / (b[0] - a[0])); }
-  const chest = [cx, Math.min(...cut)];   // the top of his chest: where a plumb line through it meets his torso's upper outline
-  // the salve lying on his chest
-  const id = 'take_the_rot', T = X.feats(id), ss = 0.105, sv = X.pinPlan(id, T.points.c, [chest[0], chest[1] + 6], 6, ss, { sy: ss * 0.5 });
-  // her near fist on the middle of the salve
-  const sc = 1.3, o = { at: [368, floor - 210], scale: sc, rot: 0, hide: ['poppet'] };
-  const base = { torso: 44, head: 6, thigh_n: -20, shin_n: 20, thigh_f: 16 };
-  const near = X.reach(base, o, 'n', [chest[0] - 2, chest[1] - 6], { sh: [-120, 40], el: [-60, 120] });
-  const brow = [hd[0] + 6, hd[1] - 22 * ds];   // her far hand on his brow, feeling the fever
-  const far = X.reachPick(near.pose, o, 'f', brow, R => R.J('forearm_f')[1], { tol: 6 }), pose = far.pose;
-  X.draw(C, pose, o);
-  P.ground(C, od.at[0] - 40, 300, floor + 2, 0.55);
-  K.lit(C, () => rigFig(C, 'duelist', dpose, Object.assign({ filter: 'url(#fig)' }, od)));
-  sv.put(C);
-  // the salve soaking up the rot: violet welling up into it from its underside (clipped to its traced outline), wet,
-  // darkest where it touches him, with a lit edge
-  const body = X.region(sv, 'body'), bc = X.centroid(body), cb = 'sb' + C.id_(), bys = body.map(q => q[1]), by1 = Math.max(...bys), by0 = Math.min(...bys);
-  C.def(`<clipPath id="${cb}"><path d="${X.D(body, true)}"/></clipPath><linearGradient id="${cb}g" x1="0" y1="${f(by1)}" x2="0" y2="${f(by0)}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${ROTV.dark}" stop-opacity="0.9"/><stop offset="0.5" stop-color="${ROTV.mid}" stop-opacity="0.42"/><stop offset="1" stop-color="${ROTV.mid}" stop-opacity="0"/></linearGradient>`);
-  const blot = CK.blob(C.r, [bc[0] - 6, by1 + 2], (by1 - by0) * 0.95, 14, 0.35, 0.8).map(q => [bc[0] + (q[0] - bc[0]) * 2.4, q[1]]);
-  C.raw(`<g clip-path="url(#${cb})"><path d="${X.D(blot, true)}" fill="url(#${cb}g)"/></g>`);
-  // the rot that has not gone in yet: beads of it on his chest at the salve's edges, running in
-  for (const [dx, r] of [[-0.46, 4.2], [0.5, 3.6], [0.2, 2.8]]) { const p = [bc[0] + dx * (Math.max(...body.map(q => q[0])) - Math.min(...body.map(q => q[0]))), by1 + 3];
-    C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="${f(r * 1.6)}" ry="${f(r)}" fill="${X.ROT.fill}" stroke="${X.ROT.edge}" stroke-width="1.3"/><circle cx="${f(p[0] - r * 0.5)}" cy="${f(p[1] - r * 0.3)}" r="${f(r * 0.3)}" fill="${X.ROT.glint}" opacity="0.8"/>`); }
-  const R0 = X.probe(pose, o), Fn = X.fist(R0, 'n'), A = X.forearm(R0, 'n');
-  // the rot climbing her forearm from the fist toward the elbow (clipped to the forearm's real outline)
-  const ring = []; for (let t = 0.02; t <= 1.0; t += 0.07) ring.push(A.top(t, 1)); for (let t = 1.0; t >= 0.02; t -= 0.07) ring.push(A.bot(t, 1));
-  const cf = 'hf' + C.id_(); C.def(`<clipPath id="${cf}"><path d="${X.D(ring, true)}"/></clipPath>`);
-  C.raw(`<g clip-path="url(#${cf})">`); veins(C, X.lerp(A.bot(0.98, 1), A.top(0.98, 1), 0.5), X.deg([A.e[0] - A.w[0], A.e[1] - A.w[1]]), A.L * 0.95, { n: 3, w: 7.5, spread: 26 }); C.raw('</g>');
-  X.draw(C, pose, o, { only: ['hand_n', 'hand_f'] });
-  if (process.env.HXDBG) console.warn('  HY take_the_rot: ' + ['near', near.a, near.b, near.d.toFixed(1), 'far', far.a, far.b, far.d.toFixed(1), 'chest', chest.map(Math.round), 'Fn', Fn.map(Math.round)].join(' '));
+  const C = hy.card('take_the_rot', { land: [620, 330] }), lit = '#e4f0ec', D = q => smooth(q, true, 0.3); W.infirmary(C);
+  const s = 1.14, palm = [628, 318], n = [612, 312], bowl = [476, 398];
+  const R = HV.fit(C, 'hexweaver', { torso: 26, head: 2 }, { at: [336, 402], scale: s, hide: ['pin', 'poppet', 'hand_n', 'hand_f'] }, { n, f: [428, 434] }, {}); J.litClean(C, R, { dx: 6, dy: 4, rim: lit });
+  // the bowl of salve on her far hand
+  { const wf = R.J('hand_f'), a = U.ang(R.J('forearm_f'), wf); W.cupHand(C, wf, [bowl[0], bowl[1] + 28], 26, 'back', { m: -1 }); X.body(C, smooth([[bowl[0] - 34, bowl[1] - 12], [bowl[0] - 30, bowl[1] + 14], [bowl[0] - 14, bowl[1] + 30], [bowl[0] + 14, bowl[1] + 30], [bowl[0] + 30, bowl[1] + 14], [bowl[0] + 34, bowl[1] - 12]], true, 0.6), { col: '#a87c54', dark: '#2c1a0e', lite: '#ffe8c4', w: 4.4, r: 8 }); C.raw(`<ellipse cx="${bowl[0]}" cy="${bowl[1] - 12}" rx="34" ry="10" fill="#8c9a4c" stroke="#120c08" stroke-width="4.4"/>`); X.line(C, [[bowl[0] - 22, bowl[1] - 13], [bowl[0], bowl[1] - 17], [bowl[0] + 20, bowl[1] - 13]], 3, '#e4ecb0', 0.8); W.cupHand(C, wf, [bowl[0], bowl[1] + 28], 26, 'front', { m: -1 }); HR.wraps(C, wf, a, 13, { n: 3 }); }
+  // the bed: a low box, a straw tick, a pillow; he lies with his head to the right
+  const wd = { col: '#6c543e', dark: '#1a120c', lite: '#dcd4b8', w: 5, r: 8 }, bx = [214, 966], by = 512; X.body(C, D([[bx[1] - 6, by - 128], [bx[1] + 18, by - 140], [bx[1] + 24, 640], [bx[1] - 6, 640]]), wd);
+  X.body(C, D([[bx[0] + 6, by - 14], [bx[1] - 4, by - 18], [bx[1] - 4, by + 18], [bx[0] + 6, by + 18]]), { col: '#a8a48c', dark: '#3c3a30', lite: '#ffffff', w: 4.4, r: 7 }); X.body(C, smooth([[826, by - 6], [836, by - 50], [890, by - 66], [944, by - 56], [956, by - 8], [890, by]], true, 0.8), { col: '#c4c8bc', dark: '#4c5450', lite: '#ffffff', w: 4.6, r: 10 });
+  const x0 = 560, turn = fn => { C.raw(`<g transform="translate(${2 * x0},0) scale(-1,1)">`); fn(); C.raw('</g>'); };
+  turn(() => { const id = 'lm' + C.id_(); C.def(`<clipPath id="${id}"><rect x="0" y="300" width="${x0 - 6}" height="330"/></clipPath>`); C.raw(`<g clip-path="url(#${id})">`); require('../parts_pvr').patched('./parts_hxs', [["body(C, q([[-214, -76], [-196, -84], [-184, -50], [-190, -16], [-206, -12], [-200, -44]], 0.6), O(mix(shirt, '#ffffff', 0.12), 5));", '']]).lyingMan(C, x0, by - 4, { part: 'body', shirt: '#a88a72', skin: '#a88a72', lite: '#f0e4d0' }); C.raw('</g>'); HV.lyingHead(C, [x0 - 298, by - 62], 0.9, { a: 6, skin: '#a08c7c' }); });
+  Z.blanket5(C, [[232, by - 26], [240, by - 84], [262, by - 96], [292, by - 74], [360, by - 66], [440, by - 76], [510, by - 88], [570, by - 104], [592, by - 104], [602, by - 60]], by + 40, { col: '#64706c', lite: '#e8ece0' });
+  X.body(C, D([[bx[0] - 14, by + 30], [bx[1] + 6, by + 26], [bx[1] + 6, by + 66], [bx[0] - 14, by + 70]]), wd); X.body(C, D([[bx[0] - 20, by - 60], [bx[0] + 4, by - 66], [bx[0] + 6, 640], [bx[0] - 20, 640]]), wd);
+  const ch = [[624, by - 108], [656, by - 113], [690, by - 114], [720, by - 107], [746, by - 94]]; turn(() => { const q = l => smooth(l.map(([x, y]) => [x0 + x, by - 4 + y]), true, 0.7), h = [x0 + 38, by - 18]; X.body(C, q([[-198, -62], [-176, -74], [-140, -68], [-104, -54], [-66, -45], [-34, -42], [0, -33], [38, -26], [38, -6], [0, -5], [-40, -7], [-80, -13], [-130, -17], [-176, -26], [-196, -40]]), { col: '#a88a72', dark: '#2c1c14', lite: '#f0e4d0', w: 4.6, r: 8, sh: [-2, 8] }); X.line(C, [[x0 - 72, by - 42], [x0 - 64, by - 34], [x0 - 66, by - 24]], 2, '#4c3428', 0.6); HU.palm6(C, h, 3, 1.0, { side: -1, open: 0.7, k: 0.42, sk: '#a88a72' }); });
+  W.salveSmear(C, ch, 46, [676, by - 108]);
+  // the sickness: up through the salve, into her palm, on up her arm
+  W.drawn(C, [[640, by - 114], [664, by - 118], [688, by - 119], [710, by - 114]], [678, 372], [676, 322]);
+  const w = R.J('hand_n'), a = U.ang(R.J('forearm_n'), w); HU.palm6(C, w, 12, s, { side: -1, k: 0.46 }); HR.wraps(C, w, a, 13.5 * s, { n: 3 });
+  { const e = R.J('forearm_n'); W.armVeins(C, U.L2(e, w, 0.92), U.L2(e, w, 0.14), 12 * s, { seed: 6 }); } W.armVeins(C, [w[0] + 52, w[1] + 12], [w[0] + 8, w[1] + 2], 12, { seed: 9, w: 2.8, n: 2 });
   return C.svg();
 };
-// the convex hull of a set of points (for a clip round a rig bone's drawing)
-function hull(P0) { const p = P0.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], up = [];
-  for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
-  for (const q of p.slice().reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
-  return lo.slice(0, -1).concat(up.slice(0, -1)); }

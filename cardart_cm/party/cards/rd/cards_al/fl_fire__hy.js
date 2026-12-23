@@ -1,71 +1,32 @@
 'use strict';
-// Fire Flask (redo). Chain (close crop on the foe's hood): the alchemist's amber flask -> has struck the crown of the
-// hood and burst: its belly cracked open on the crown, the neck and shoulder rebounding up off it, big amber shards
-// thrown out -> the oil spills out of the break over the crown and runs burning down the front of the hood, dropping
-// fire -> the flames rise from the spilled oil itself (Apply 4 Fire).
-// Stance: none (a close crop on the foe, no figure; one of the two flask cards without him).
-// 3D: the foe faces left (toward the heroes, off the frame); the flask came from the left travelling right and down and
-// burst on the front of the crown. What is left of it rebounds up and back, broken end down toward the strike.
-// Anchors: the crown's measured drawn outline (edgePts); the strike = the crown point a little forward of its top; the
-// broken flask sits just above the strike along the way it came, its break facing the strike; the spill is laid on the
-// foe's own outline from the strike (onFoe); the runs start on the spill's measured lower edge; the flames stand on the
-// spill; the drops fall from the measured front edge.
-// Layers: backdrop -> a warm glow behind -> the foe -> the oil on the hood (clipped) -> the flames on the spill -> the
-// hood's dark again under the flames' roots -> the runs -> the foe's eyes -> shards behind -> the broken flask -> the
-// oil still pouring out of its break -> shards in front -> falling burning drops.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), PVs = require('../parts_pv'), M4 = require('../parts_al4'), { hy, poly, smooth, INK } = K;
-const OIL = { body: '#e0781c', core: '#fff0b0', shade: '#7a2a06', foam: '#ffd27a' };
-const g = v => (+v).toFixed(2);
+// Fire Flask (BA, 2026-12-23; the old picture kept). A lane of lit windows by night, close on one foe. The amber flask has come down on the front of its hood and burst: neck and cork spin off, thick pieces of the belly fly out
+// -> the oil in it splashes over the crown, runs down the cloth and is alight -> the foe throws up a hand, its axe still raised behind. Layers: lane -> foe -> oil on the hood -> flask's back, oil, front pieces -> fire off the crown -> drops of fire.
+const K = require('../r2kit'), A = require('../parts_al'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), PV = require('../parts_pv'), M4 = require('../parts_al4'), Z = require('../parts_al6'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('fl_fire', { land: [600, 210] });
-  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
-  P.inkDefs(C);
-  // a lane of lit windows by night, far behind it
+  const C = hy.card('fl_fire', { land: [600, 210] }), lit = '#ffc07a', r = Z.rng(8);
   M4.lay(C, () => require('../parts_bm3').washAlley(C, { seed: 8 }), { flip: true, wash: ['#0c0e1a', 0.5], pool: [610, 200, 380, '#ff9a48', 0.42], dim: 0.55, soften: 1.6 });
-
-  C.raw(`<circle cx="620" cy="230" r="300" fill="${C.rad('rgba(255,150,60,0.3)', 'rgba(0,0,0,0)', 0.5, 0.5, 0.5)}"/>`);
-  // its arm first, so that the hood and shoulder stand before it: a whole raised hand, warding
-  PVs.sleeve(C, [600, 640], [452, 640], [392, 486], 1.6, { col: '#110c0a', rim: '#d8b480', op: 0.9, hand: 'open', lw: 3 });
-  const F = hy.foe(C, 'stand', { at: [690, 1230], h: 1000, arms: false });
-  const E = A.edgePts(F.outline);
-  const crownY = x => { let yt = Infinity; for (const p of E) if (Math.abs(p[0] - x) < 5 && p[1] < F.head[1]) yt = Math.min(yt, p[1]); return yt; };
-  const top = E.reduce((m, q) => q[1] < m[1] ? q : m, [0, 1e9]);
-  const hit = [top[0] - 26, crownY(top[0] - 26)];
-  // ---- the spill on the hood: from the strike over the crown and down the front, its lower edge wandering
-  const lo = []; for (let x = hit[0] + 110; x >= hit[0] - 70; x -= 12) { const cy = crownY(x); if (!isFinite(cy)) continue; lo.push([x, cy + 26 + 36 * Math.exp(-(((x - hit[0] + 40) / 30) ** 2)) + 6 * Math.sin(x * 0.13)]); }
-  A.onFoe(C, F, () => {
-    const d = smooth([[hit[0] + 120, hit[1] - 120], [hit[0] - 120, hit[1] - 120], ...lo.slice().reverse()], true, 0.5);
-    const gid = 'og' + C.id_(); C.def(`<radialGradient id="${gid}" gradientUnits="userSpaceOnUse" cx="${g(hit[0])}" cy="${g(hit[1])}" r="150"><stop offset="0" stop-color="#ffe9a0"/><stop offset="0.35" stop-color="#e8801e"/><stop offset="1" stop-color="#6a2004"/></radialGradient>`);
-    C.raw(`<path d="${d}" fill="url(#${gid})" opacity="0.9"/>`);
-  });
-  // flames rising from the spill: moderate tongues, the biggest at the strike
-  for (const [dx, W, H] of [[0, 76, 140], [48, 60, 110], [-50, 46, 84], [88, 36, 62]]) { const x = hit[0] + dx, cy = crownY(x); if (isFinite(cy)) A.fireO(C, [x, cy + 12], W, H, { n: 3, smoke: 0, embers: 1 }); }
-  // the hood's own dark over the flames' roots below the spill line (the fire burns on top, not in front of the face)
-  const DK = require('../kit').DK, Dc = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', 0.1);
-  if (F.cloak) { const lw = 'lw' + C.id_(); C.def(`<clipPath id="${lw}"><path d="${smooth([...lo.map(q => [q[0], q[1] + 2]), [lo[lo.length - 1][0] - 80, lo[lo.length - 1][1] + 400], [lo[0][0] + 120, lo[0][1] + 400]], true, 0.5)}"/></clipPath>`); C.raw(`<g clip-path="url(#${lw})">`); F.dress(); C.raw('</g>'); }
-  else A.onFoe(C, F, () => C.raw(`<path d="${smooth([...lo.map(q => [q[0], q[1] + 2]), [lo[lo.length - 1][0] - 80, lo[lo.length - 1][1] + 400], [lo[0][0] + 120, lo[0][1] + 400]], true, 0.5)}" fill="${Dc}"/>`));
-  C.raw(`<path d="${smooth(lo, false, 0.5)}" fill="none" stroke="#2a0a02" stroke-width="3" opacity="0.9"/><path d="${smooth(lo.map(q => [q[0], q[1] - 6]), false, 0.5)}" fill="none" stroke="#ffd890" stroke-width="2.4" opacity="0.6"/>`);
-  // the hood stands before the shoulder: its opening closed at the bottom, a fold of cloth under it
-  { const q = [[548, 426], [556, 474], [574, 500], [602, 512], [632, 504], [655, 478], [664, 426]], d = smooth(q, false, 0.8); C.raw(`<path d="${d}L664,426L548,426Z" fill="#080504"/><path d="${smooth([[549, 446], [553, 480], [570, 514], [602, 530], [640, 520], [668, 488], [672, 446], [663, 446], [654, 478], [632, 504], [602, 512], [574, 500], [556, 474]], true, 0.6)}" fill="#17110e"/><path d="${d}" fill="none" stroke="#d8b480" stroke-width="3" opacity="0.85"/><path d="${smooth([[551, 470], [568, 514], [602, 531], [642, 521], [674, 486]], false, 0.8)}" fill="none" stroke="#d8b480" stroke-width="2.6" opacity="0.6"/>`); }
-  // runs of the oil down the front of the hood from the spill's lower edge, each ending in a bead
-  for (const [i, len, w] of [[lo.length - 2, 58, 6.5], [lo.length - 5, 70, 5.5], [Math.floor(lo.length / 2) - 1, 46, 5]]) if (lo[i]) A.run(C, [lo[i][0], lo[i][1] - 2], len, w, OIL);
-  A.foeEyes(C, F);
-  // ---- the flask: amber glass; its belly burst on the crown; what is left (shoulder and neck) rebounds up and back
-  const k = 1.15, prof = [[0, 38], [8, 50], [36, 58], [64, 52], [86, 32], [98, 15], [124, 13], [134, 16]].map(([h, r]) => [h * k, r * k]);
-  const dir = [0.8, 0.6], a = Math.atan2(-dir[0], dir[1]) * 180 / Math.PI;
-  const base = [hit[0] - dir[0] * 2, hit[1] - 22 - dir[1] * 2];
-  const SH = [[-120, -40, 20, 30, 0], [60, -150, -40, 26, 1], [-40, -170, 70, 22, 2], [150, -60, 120, 30, 0], [-150, 60, -30, 20, 1], [120, 60, 30, 18, 2], [-90, -110, 160, 16, 0]];
-  SH.filter((_, i) => i % 2).forEach(([dx, dy, an, L, v]) => A.glassShard(C, [hit[0] + dx, hit[1] + dy], an, L, { v }));
-  // the break: one uneven curved line with a deep bite in it, not a zigzag (2026-12-22); glassVessel asks for each point's offset in turn
-  const r0 = C.r, NB = 48; let bi = 0; const bk = { h: 40 * k, n: NB, get amp() { const t = bi / NB, y = 11 * Math.sin(t * 5.2 + 0.7) + 5 * Math.sin(t * 12.3 + 2) + 17 * Math.exp(-Math.pow((t - 0.62) / 0.07, 2)) - 9 * Math.exp(-Math.pow((t - 0.36) / 0.05, 2)); return y * (bi++ % 2 ? -1 : 1); } }; C.r = () => 1;
-  const V = A.glassVessel(C, base, a, prof, { brk: bk, cork: '#a87a4a', tint: '#ffb040', far: '#7a3c0a', rimDark: '#4a2004',
-    inside: (C2, L) => C2.raw(`<path d="M-90,${g(-70 * k)}Q0,${g(-84 * k)} 90,${g(-70 * k)}L90,40L-90,40Z" fill="${C.rad('#ffd880', '#d0600e', 0.4, 0.6, 0.8)}"/>`) });
-  C.r = r0;
-  // the oil still pouring out of the break onto the crown
-  const bm = V.brk[Math.floor(V.brk.length / 2)];
-  A.splashUp(C, [hit[0] + 4, hit[1] + 4], 74, { lean: 0.9, fingers: 4, spray: 10, spread: 2.0, heart: 0.2, col: { body: '#f0902a', core: '#fff2c0', shade: '#a8480e', edge: '#4a1804' } });
-  SH.filter((_, i) => !(i % 2)).forEach(([dx, dy, an, L, v]) => A.glassShard(C, [hit[0] + dx, hit[1] + dy], an, L, { v }));
-  for (const dy of [150, 250]) { const q = A.frontAt(F, hit[1] + dy); if (q) A.fireDrop(C, [q.p[0] - 34, q.p[1] + 30], 6, [0, 1], 40); }
-  require('fs').appendFileSync(process.env.AL_DBG || '/dev/null', `fire hit ${hit.map(Math.round)} brk ${bm.map(Math.round)} mouth ${V.mouth.map(Math.round)}\n`);
-  return C.svg();
-};
+  PV.halo(C, [640, 190], 380, 0.8, '#ff9a40');
+  const M = Z.foe(C, [752, 1262], 1070, { k: 1.42, face: -1, bend: [0, 0, 0, 0, -14], head: -6, L: [560, 60], lit, glow: 0.34, eyes: 'wide', seed: 6, shadow: false, back: { s: -0.7, el: [1016, 490], wr: [1004, 312], a: -98, kind: 'axe', L: 160, side: -1, W: 62 }, armN: [[470, 640], [404, 452], { hand: 'open', a: -4, s: 1.02 }] });
+  // the hood's own top edge, measured off a render
+  const o = [[635, 272], [650, 237], [672, 205], [710, 179], [750, 152], [785, 132], [805, 134], [825, 162], [838, 222], [841, 292]], top = [790, 131], crown = x => { for (let i = 1; i < o.length; i++) if (x <= o[i][0]) return o[i - 1][1] + (o[i][1] - o[i - 1][1]) * Math.max(0, x - o[i - 1][0]) / (o[i][0] - o[i - 1][0]); return 292; };
+  const T = (p, a, l, w, b, sd) => A2.tongue(p, a, l, w, b, sd), S = [694, crown(694)], cr = (x, d = 0) => [x, crown(x) + d];
+  // the oil on the hood: one sheet over the crown from the strike, runs of unlike length down the cloth, none across the eyes
+  A3.hoodClip(C, M, () => { const D = q => smooth(q, true, 0.8); A3.wetMass(C, [D([[640, S[1] - 40], [700, S[1] - 70], [800, top[1] - 30], [850, top[1] + 40], [852, top[1] + 120], [838, top[1] + 112], [820, top[1] + 74], [794, top[1] + 92], [770, top[1] + 66], [744, S[1] + 34], [722, S[1] + 22], [706, S[1] + 30], [684, S[1] + 14], [662, S[1] + 34]]), A3.drip([782, top[1] + 70], 120, 9), A3.drip([746, S[1] + 22], 74, 7, 2), A3.drip([822, top[1] + 80], 170, 10, 4), A3.drip([850, top[1] + 100], 90, 7)], { body: '#e8821c', low: '#a8480c', lite: '#fff0b0', deep: '#4a1a04', seed: 5, gloss: 1.1 }); });
+  // the fire off the crown, behind the flask's pieces
+  PV.halo(C, [770, 130], 230, 0.7, '#ffa848');
+  const lk = [[706, 100, 20, -104, 16], [736, 150, 26, -96, -16], [766, 176, 30, -88, 18], [798, 150, 27, -80, -18], [826, 120, 22, -70, 16], [838, 84, 16, -60, -14]];
+  A2.tornFire(C, [A.ribD([[690, S[1] + 4], cr(724, 4), cr(766, 6), cr(806, 6), [836, 210], [842, 270]], [14, 24, 28, 26, 20, 8], 50, 0.3, 5), ...lk.map(([x, l, w, a, b], k) => T(cr(x, 8), a, l, w, b, k + 3)), T([842, 262], -66, 80, 15, 16, 9), T([846, 300], -74, 60, 12, -14, 4)], [], { seed: 7, warp: 26, r: [6, 14, 26], eat: 0.5, glow: 0.5 });
+  // pieces thrown out behind it, up and to the sides, none before the face
+  const sh = (x, y, a, z, v) => A.bottleShard(C, [x, y], a, z, { v, tint: '#d8801c', dark: '#4a1e04', lite: '#ffe8a0' }); for (const e of [[540, 178, 200, 46, 0], [668, 26, 20, 40, 1], [500, 104, 120, 32, 2], [588, 236, 60, 34, 3], [616, 20, -40, 26, 4]]) sh(...e);
+  // the flask: amber glass, its belly broken open on the hood, neck and cork kicked back up the way it came
+  const k = 1.42, prof = [[0, 38], [8, 50], [36, 58], [64, 52], [86, 32], [98, 15], [124, 13], [134, 16]].map(([h, q]) => [h * k, q * k]), dir = [0.78, 0.62], an = Math.atan2(-dir[0], dir[1]) / Z.D2, r0 = C.r, NB = 48; let bi = 0;
+  const bk = { h: 44 * k, n: NB, get amp() { const t = bi / NB, y = 12 * Math.sin(t * 5.2 + 0.7) + 6 * Math.sin(t * 12.3 + 2) + 20 * Math.exp(-Math.pow((t - 0.62) / 0.07, 2)) - 11 * Math.exp(-Math.pow((t - 0.36) / 0.05, 2)); return y * (bi++ % 2 ? -1 : 1); } }; C.r = () => 1;
+  A.glassVessel(C, [S[0] + 6, S[1] - 6], an, prof, { brk: bk, cork: '#a87a4a', tint: '#ffb040', far: '#7a3c0a', rimDark: '#4a2004', inside: C2 => C2.raw(`<path d="M-120,${f(-76 * k)}Q0,${f(-88 * k)} 120,${f(-76 * k)}L120,60L-120,60Z" fill="${C.rad('#ffd880', '#d0600e', 0.4, 0.6, 0.8)}"/>`) }); C.r = r0;
+  // the oil out of the break: thrown forward along the crown and out to the sides in thin torn tongues, all from one place
+  const R1 = A.ribD, c = [S[0] - 16, S[1] - 20];
+  A3.wetMass(C, [smooth([[c[0] - 40, c[1] + 22], [c[0] - 30, c[1] - 12], [c[0] - 4, c[1] - 44], [c[0] + 26, c[1] - 58], [c[0] + 62, c[1] - 52], [c[0] + 98, c[1] - 42], [c[0] + 112, c[1] - 26], [c[0] + 70, c[1] - 12], [c[0] + 34, c[1] + 12], [c[0] + 4, c[1] + 26], [c[0] - 22, c[1] + 40]], true, 0.8), A3.drip([c[0] - 22, c[1] + 32], 34, 6, -4)], { body: '#f0901e', low: '#c8600e', lite: '#fff6c8', deep: '#6a2a08', tear: 9, seed: 8, r: 6, edge: 1.4 });
+  for (const [x, y, z] of [[-74, 44, 7], [-92, 70, 5], [-60, 82, 4], [30, -92, 7], [66, -104, 5], [-6, -84, 5]]) C.raw(`<path d="${smooth([[c[0] + x - z * 1.3, c[1] + y], [c[0] + x, c[1] + y - z * 0.8], [c[0] + x + z * 1.2, c[1] + y - z * 0.2], [c[0] + x, c[1] + y + z * 0.9]], true, 0.9)}" fill="#ffb040" stroke="#5a2206" stroke-width="2.6"/>`); void R1;
+  A2.tornFire(C, [T([c[0] + 6, c[1] - 8], -96, 92, 15, 16, 4), T([c[0] + 34, c[1] - 22], -84, 120, 19, -16, 6), T([c[0] - 14, c[1] + 8], -110, 68, 13, 14, 8), T([c[0] + 70, c[1] - 30], -76, 90, 16, 12, 5), T([c[0] + 98, c[1] - 26], -66, 60, 12, 12, 5)], [], { seed: 11, warp: 18, r: [4, 10, 18], eat: 0.4, glow: 0.4 });
+  // burning drops falling clear of the face and the hand
+  for (const [x, y, z] of [[572, 330, 6], [524, 226, 6], [606, 420, 5], [500, 268, 5], [900, 236, 6], [884, 420, 5]]) A.fireDrop(C, [x, y], z, [0, 1], 34);
+  void A; void A2; void A3; void r; void f; void smooth; void INK; return C.svg(); };

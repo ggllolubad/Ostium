@@ -254,3 +254,9 @@ party/cards/rd/parts_pv.js (`A`) unless another file is named. The previous long
   `splash` (rain on the ground), `cord` (a cord that crosses itself, uncut), `neckHand` (hand round a glass neck, wrist first), `pointHand` (G.man has no 'point': hand 'none', then this in `after`), `ring` (chalk), `mane`.
 - Requiring parts_pvt cures PV.bolt's loose white line beside a broad head (parts_pv.js: light at -hw * 0.82, outside the blade).
 - Patched places without background scraps: rain() (moor road), gate() (bridgehead), heath(), hedged() (riverFord), ruin() (burntHouse), openWater() (marsh). PLACE used: postRoad (called_shot).
+
+## 20. Repairs, second night round, 2026-12-23: parts_pvu.js (N)
+- Every man through `S.G` (parts_pvs), never PV.bowman / PV.hero + aim (washed face, dark scraps for hands). Aim: deg = atan2(target - shoulder), shoulder = `G.man(C, pose, o, {}).J('upperarm_n')`. Prone works: rot 88, hold [head + (4, 26) * s].
+- `S.shot`: L - out must be longer than the head's socket (about 66 to 92 px), or a grey end shows at the wound. `N.exitWound` = where a bolt comes out. `N.strike` = flint on steel. `N.bootSide` = a foe's boot close up. `N.bedroll`, `N.pine`, `N.mistTree`.
+- Patched places: `ruinA` (cranked_tight), `softYard`, `camp`, `townBreach`, `gateRoom2`, `mistMarsh`.
+- His near forearm lying level on a board reads as a kneeling leg: stand him higher, so that the arm comes down straight to the stock.

@@ -1,0 +1,11 @@
+# The Vessel, builder VR (parts_ve12.js = Z, repairs of the 18 old cards, 2026-12-23)
+- Places, used once each: chancel (altar left, three-light window, sacristy door), dyeLoft (hanks on poles, hatch on gables; `skip` = hanks left out behind a head), infirmary (three beds, lantern), monkCell. Mended old places: springers (a dome's ribs over baptistery's frieze), farTown (night town on a hill line), snowHutAt (window moved aside), shrineChapel without its left column (redraw its wall in a clip, same seed), shock (rye sheaves: PV.stook reads as a dress).
+- `armed(C, F, k)` = foe F whose arm() is foeArm: hand it to V.axe, C6.foeSword and so on; wr = the fist's middle.
+- Things: windStream (a course carried by the wind: torn strands of unlike length, never a rod), openCenser (lid ridden up, coals), coalFan (flung coals), embers (coal heap without PV.coalBed's zigzag cracks, which read as runes when large; `flat` for pans), charLog, stick + faggot, chalice + chaliceLip, ringIn, thighBone (head joined by its neck), oatCake, gloveFlat (a gloved hand under / over a thing), lyingHead (face-up profile, open mouth, plain ear) + bed, foldedLetter + bigSeal ('half' | 'open') + waxLadle, candle.
+- Something handed over: both hands flat; 'back' / 'far' parts, the thing, 'front' / 'near' parts.
+- Fire on a foe: B.noWash(EL.hit(..., { avoid })) does not clear the eyes: its flames stand 90 px over the hit, so set the hit 90 px under them, or on the crown.
+- Overflow: dome of light over the brim, one broad H8.torn(U.lightFall) over the far side.
+- A far arm needs a target 170 px or more away (scale 1.3) or its elbow flies up behind the head; else show only its sleeve going down behind a table.
+- A halo laid over a hand after the figure parts it in colour from the forearm: halo first, then the whole figure, no R.top.
+- Dipper or ladle: handle square to the forearm (upright in a level arm), bowl under the fist.
+- Mend the Seals: no needle at his own arm (self-harm rule): he runs hot wax into a broken seal.

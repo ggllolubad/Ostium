@@ -40,12 +40,14 @@ module.exports = () => {
   C.raw(`<ellipse cx="${f(top.c[0])}" cy="${f(top.c[1])}" rx="${f(top.rx)}" ry="${f(top.ry)}" fill="#3a2210" stroke="${INK}" stroke-width="3.4"/>`);
   // the brew: ONE brown surface, a rim of small froth against the staves, rings running out from where the pouch goes in, green bleeding from it
   const bx = top.rx - 12, by = top.ry - 3, beerC = [top.c[0], top.c[1] + 10], pu = (neck[0] - beerC[0]) / bx; AR.brewTop(C, beerC, bx, by, { brew: '#8a5a24', hi: '#f0c070', rings: [], seed: 7, n: 12 });
-  { const fc = 'fc' + C.id_(); C.def(`<clipPath id="${fc}"><ellipse cx="${f(beerC[0])}" cy="${f(beerC[1])}" rx="${f(bx)}" ry="${f(by)}"/></clipPath>`); C.raw(`<g clip-path="url(#${fc})"><ellipse cx="${f(neck[0])}" cy="${f(surfY + 4)}" rx="112" ry="20" fill="#6a9a38" opacity="0.6" filter="${A.blurF(C, 9)}"/>`);
+  { const fc = 'fc' + C.id_(); C.def(`<clipPath id="${fc}"><ellipse cx="${f(beerC[0])}" cy="${f(beerC[1])}" rx="${f(bx)}" ry="${f(by)}"/></clipPath>`); C.raw(`<g clip-path="url(#${fc})">`);
+    // what is under the surface shows dimly; the green clouds out of it, unevenly
+    C.raw(`<ellipse cx="${f(neck[0] + 2)}" cy="${f(surfY + 10)}" rx="74" ry="22" fill="#3a2008" opacity="0.55" filter="${A.blurF(C, 3)}"/>`); for (const [dx, dy, a, b, o] of [[-60, 10, 60, 12, 0.6], [58, 12, 52, 11, 0.55], [0, 24, 70, 10, 0.6], [-112, 2, 40, 8, 0.4], [112, 6, 44, 7, 0.4], [30, 30, 60, 7, 0.4], [-20, -12, 90, 8, 0.4]]) C.raw(`<ellipse cx="${f(neck[0] + dx)}" cy="${f(surfY + dy)}" rx="${a}" ry="${b}" fill="#6f9c34" opacity="${o}" filter="${A.blurF(C, 6)}"/>`); for (const q of [[[-70, 14], [-104, 20], [-128, 12], [-150, 16]], [[60, 18], [96, 26], [126, 18], [150, 20]], [[-10, 28], [16, 34], [50, 32]]]) C.raw(`<path d="${smooth(q.map(e => [neck[0] + e[0], surfY + e[1]]), false)}" stroke="#a8c860" stroke-width="3" fill="none" opacity="0.5" filter="${A.blurF(C, 1.6)}"/>`);
     for (const [k, w, op] of [[1.22, 5, 0.9], [1.56, 3.6, 0.7], [1.98, 2.8, 0.5], [2.46, 2, 0.35]]) C.raw(`<ellipse cx="${f(neck[0])}" cy="${f(surfY + 1)}" rx="${f(pouchW / 2 * k)}" ry="${f(pouchW / 2 * k * 0.2)}" fill="none" stroke="#3a200a" stroke-width="${w + 1}" opacity="${op * 0.7}"/><ellipse cx="${f(neck[0])}" cy="${f(surfY + 3)}" rx="${f(pouchW / 2 * k)}" ry="${f(pouchW / 2 * k * 0.2)}" fill="none" stroke="#f8d898" stroke-width="${w * 0.7}" opacity="${op}"/>`);
     for (let i = 0; i < 90; i++) { const a = r() * Math.PI * 2, k = 0.9 + r() * 0.09, z = 1.5 + r() * r() * 5; C.raw(`<ellipse cx="${f(beerC[0] + bx * Math.cos(a) * k)}" cy="${f(beerC[1] + by * Math.sin(a) * k)}" rx="${f(z * 1.2)}" ry="${f(z * 0.8)}" fill="#f0e2be" stroke="#8a6a3c" stroke-width="0.9" opacity="0.9"/>`); } C.raw('</g>'); void pu; }
   // ---- the pouch: soft tanned leather, gathered at the neck by its drawstring, sagging round its load of herbs;
   // drawn only above the beer's surface
-  const sc = 'sp' + C.id_(); C.def(`<clipPath id="${sc}"><path d="M0,0H1120V${f(surfY)}H0Z"/></clipPath>`);
+  const sc = 'sp' + C.id_(); C.def(`<clipPath id="${sc}"><path d="M0,0H1120V${f(surfY - 16)}H${f(neck[0] + 92)}Q${f(neck[0])},${f(surfY + 30)} ${f(neck[0] - 92)},${f(surfY - 16)}H0Z"/></clipPath>`);   // the waterline runs round the pouch in a curve
   const pc = [neck[0], neck[1] + pouchH * 0.6];
   const pouch = [[neck[0] - 14, neck[1] + 8], [neck[0] - 58, neck[1] + 34], [pc[0] - pouchW / 2, pc[1] - 10], [pc[0] - pouchW / 2 + 4, pc[1] + 30], [pc[0] - 30, neck[1] + pouchH], [pc[0] + 28, neck[1] + pouchH + 2], [pc[0] + pouchW / 2, pc[1] + 26], [pc[0] + pouchW / 2 - 2, pc[1] - 14], [neck[0] + 56, neck[1] + 32], [neck[0] + 14, neck[1] + 8]];
   const pd = smooth(pouch, true, 0.8);
@@ -61,6 +63,7 @@ module.exports = () => {
   // the gathered neck: a ruff of puckered leather above the drawstring
   C.raw(`<path d="${smooth([[neck[0] - 22, neck[1] + 10], [neck[0] - 16, neck[1] - 6], [neck[0] - 4, neck[1] - 2], [neck[0] + 6, neck[1] - 8], [neck[0] + 18, neck[1] - 2], [neck[0] + 22, neck[1] + 10]], true, 0.6)}" fill="#7a4c28" stroke="${INK}" stroke-width="3"/>`);
   C.raw(`</g>`);
+  { const w = `M${f(neck[0] - pouchW / 2 + 1)},${f(surfY - 9)}Q${f(neck[0])},${f(surfY + 26)} ${f(neck[0] + pouchW / 2 - 1)},${f(surfY - 9)}`; C.raw(`<path d="${w}" stroke="#2a1606" stroke-width="7" fill="none" opacity="0.8"/><path d="${w}" stroke="#f8e0a8" stroke-width="3" fill="none" opacity="0.9" transform="translate(0,3)"/>`); }
   // herb sprigs poking up out of the neck (sage and a frond of yarrow), bent by the pouch's mouth
   for (const [dx, a, k] of [[-14, -168, 0.3], [14, -14, 0.28]]) A.herbBunch(C, [neck[0] + dx, neck[1] + 12], a, k, { len: 100 });
   // a few leaves come loose and float on the foam

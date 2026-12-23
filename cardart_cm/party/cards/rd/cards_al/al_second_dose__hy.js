@@ -20,6 +20,7 @@ module.exports = () => {
   const BREW = { body: '#c0582a', core: '#ffc890', shade: '#5a1a08' };
   // ---- the place (AR, 2026-12-23): the camp under a farm cart by night, the pot's fire at the left
   require('../parts_bm2').underCart(C, { L: [372, 470] });
+  require('../parts_pv').fbar(C, [[-30, 98], [560, 95], [1150, 91]], 34, { pal: { base: '#5c4028', dark: '#120a06', lite: '#a87848', edge: '#ffc880' }, t: 6, grain: 8, seed: 4 });   // the cart's side sill, right across: the cross bars end in it
   // ---- the hearth: a low stone step with both its ends in view (a step, not a floor edge: Cole, 2026-12-17), lit by the fire
   S.slab(C, 150, 1000, floorY - 4, floorY + 8, { col: '#5e5850', inset: 8, bottom: 612 });
   // ---- the flasks on the hearth at the right: the empty one under the spoon, a full one beside it
