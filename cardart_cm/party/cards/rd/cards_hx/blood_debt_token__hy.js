@@ -19,10 +19,10 @@ module.exports = () => {
   HZ.underShawl(C, R, [[92, -46], [100, -16], [86, 20], [58, 58], [28, 92], [-10, 110]].map(p => [sh[0] + p[0], sh[1] + p[1]]), arm, s, { dx: -6, dy: 4, rim: lit }, { into: [-0.82, -0.57], deep: 62, ext: 6, w: 7, top: [0.3, 1.0], both: 1.1 });
   // it has opened again: the linen drenched, the blood on its way along the stick, notch by notch, and off its end
   HZ.linenTurns(C, q, [[0.42, 0.53, 0.05], [0.63, 0.74, -0.06], [0.52, 0.65, 0.03]], { s, soaks: [[0.66, 0.05, 30, 25], [0.5, 0.45, 15, 12]], bump: [-0.1, 0.34] });
-  N.unevenRun(C, [P(0.3, 0.05), P(0.36, 0.3), P(0.45, 0.22), P(0.56, 0.6), P(0.64, 0.42), P(0.7, 0.66), P(0.76, 0.3)], [[0, 4], [0.2, 9], [0.45, 5.5], [0.6, 12], [0.8, 7], [1, 9]], 3); N.unevenRun(C, [P(0.74, 0.2), P(0.82, 0.5), P(0.88, 0.36), P(0.94, 0.6), P(0.995, 0.3)], [[0, 6], [0.3, 11], [0.6, 6], [1, 9]], 4);
-  for (const [t, z, d] of nt) { const l = L, e = z / l; C.raw(`<path d="${N.S([P(t - e * 0.44, 0.78), P(t - e * 0.1, 1.0 - 2 * d), P(t + e * 0.3, 0.8), P(t + e * 0.1, 0.4), P(t - e * 0.2, 0.45)], 0.6)}" fill="#a4180f"/>`); }
-  for (const [t, o0, o1, w, k] of [[0.61, 0.1, -1.25, 8, 1], [0.75, -0.1, -1.7, 9.5, 2], [0.875, 0.2, -0.7, 7, 3], [0.94, 0.0, -1.5, 8, 4]]) { const a1 = P(t, o0), l = (o0 - o1) * 24; Z.trickle(C, [a1, [a1[0] - 2, a1[1] + l * 0.4], [a1[0] + 2, a1[1] + l * 0.75], [a1[0], a1[1] + l]], w, k + 3, { bead: true }); }
-  { const b = P(1.0, -0.2); Z.trickle(C, [[b[0], b[1] - 6], [b[0] + 2, b[1] + 14], [b[0], b[1] + 34]], 8, 70, { bead: true }); }
-  { const g = q(0.7, 1.02); Z.trickle(C, [[g[0], g[1] - 5], [g[0] + 1, g[1] + 10], [g[0] - 1, g[1] + 26]], 7.5, 50, { bead: true }); }
+  // it has sunk into the wood: a stain from the linen along the stick, a thin broken film in it; it stands in the notches and drops from two of them and from the linen
+  HZ.soakRun(C, [P(0.27, 0.05), P(0.4, 0.22), P(0.54, 0.36), P(0.68, 0.3), P(0.82, 0.38), P(0.97, 0.3)], 13, [[0.2, 0.27], [0.45, 0.5], [0.66, 0.74], [0.88, 0.91]], { seed: 6 });
+  nt.forEach(([t, z, d], i) => { const e = z / L, h = [1, 0.75, 1, 0.6, 0.85][i], q = [P(t - e * 0.36 * h, 0.8), P(t - e * 0.06, 1.02 - 2 * d), P(t + e * 0.34 * h, 0.82), P(t + e * 0.12, 0.62), P(t - e * 0.1, 0.66)]; C.raw(`<path d="${N.S(q, 0.5)}" fill="#7a150e"/>`); H.line(C, [P(t - e * 0.02, 1.0 - 2 * d + 0.12), P(t + e * 0.2 * h, 0.76)], 1.5, '#d8705c', 0.6); C.raw(`<path d="${N.S([P(t - e * 0.1, 1.0 - 2 * d), P(t + e * 0.08, 1.0 - 2 * d), P(t + e * 0.05, 0.3 - d * 0.5), P(t - e * 0.04, 0.34 - d * 0.4)], 0.6)}" fill="#7a150e" opacity="0.85"/>`); });
+  for (const [t, o0, l, w, k] of [[0.75, -0.55, 21, 5.4, 2], [0.93, -0.6, 13, 4.6, 4]]) { const a1 = P(t, o0); Z.trickle(C, [a1, [a1[0] - 1, a1[1] + l * 0.4], [a1[0] + 1, a1[1] + l * 0.75], [a1[0], a1[1] + l]], w, k + 3, { bead: true }); }
+  { const g = q(0.7, 1.02); Z.trickle(C, [[g[0], g[1] - 5], [g[0] + 1, g[1] + 8], [g[0] - 1, g[1] + 20]], 5.6, 50, { bead: true }); }
   PV.flipCard(C); return C.svg();
 };

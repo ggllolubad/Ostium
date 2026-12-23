@@ -12,6 +12,7 @@ module.exports = () => {
   Z.clean(C, () => R.top(['upperarm_n']));
   HZ.slackNeck(C, [[800, 186], [756, 196], [722, 214], [697, 236], [671, 268], [655, 296], [648, 322], [650, 346]], [62, 44, 25, 18, 14, 12.5, 11, 9.5], { fade: [772, 738], hang: [3, 31] });
   // the forearm once more, in front of braid and tied end: from its elbow up to the fist
+  { const sh = R.J('upperarm_n'), en = R.J('forearm_n'); if (process.env.HXDBG) console.log(sh, en); HZ.upperSleeve(C, [sh[0] + 20, sh[1] + 1], [en[0] - 3, en[1] - 7], 0.9); }
   HZ.foldedArm(C, null, el, gf, 0.86, 'front');
   HU.farFist(C, { J: n => n === 'hand_f' ? gf : el }, 0.86, { m: -1, sk: '#ae9279' }); HR.wraps(C, [gf[0] - 5, gf[1] + 6], U.ang(el, gf), 11, { n: 3 });
   Z.clean(C, () => R.top(['forearm_n', 'hand_n']));

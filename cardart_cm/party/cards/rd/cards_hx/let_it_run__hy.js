@@ -5,7 +5,7 @@ const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../part
 module.exports = () => {
   const C = hy.card('let_it_run', { land: [580, 300] }), lit = '#f0f2cc', B = Z.alderBog(C, {}); const bo = [700, 266, 92], bg = [528, 142];
   const arm = [[352, 216], [440, 262], [504, 156]], o = { at: [282, 358], scale: 1.1, hide: ['pin', 'poppet', 'upperarm_f', 'forearm_f', 'hand_f'] }, g = [462, 306], R = U.fit(C, 'hexweaver', { torso: 6, head: -2 }, o, { n: g, feet: { n: [220, 556], f: [366, 560] } }), h = [g[0] + 9, g[1] - 9];
-  Z.shade(C, 226, 574, 80, 12); Z.shade(C, 380, 578, 80, 12); J.litClean(C, R, { dx: 7, dy: 3, rim: lit }); Z.farArm(C, ...arm, 1.1); Z.overArm(C, R);
+  Z.shade(C, 226, 574, 80, 12); Z.shade(C, 380, 578, 80, 12); J.litClean(C, R, { dx: 7, dy: 3, rim: lit }); require('../parts_hxz').farArm(C, ...arm, 1.1); Z.overArm(C, R);
   Z.sickOak(C, { x0: 720, x1: 1010, bough: bg, boil: bo }); Z.overTop(C, [508, 131], 84, 0.72, 1);
   const L = Z.boilOn(C, bo), { s, p } = Z.sapCut(C, L, 'back'); Z.longLancet(C, h, [s[0] + 6, s[1]]); Z.clean(C, () => R.top(['hand_n']));
   Z.shade(C, s[0] - 12, 586, 90, 14); H.pail(C, [s[0] - 12, 590], -90, 96, 56, { inside: '#0c0812' }); Z.sapRope(C, [p[0] - 2, p[1] + 8], [s[0] - 12, 500]); Z.sapCut(C, L, 'front');

@@ -10,7 +10,7 @@ module.exports = () => {
   HS.tear(C, [250, 356], 46, -14, 13, [[-0.4, 58, 4.6], [0.25, 104, 6]], { seed: 9, lit: '#f0c8a0' }); M.arm([282, 304], [358, 332], [380, 258], 'open', true);
   U.drops(C, [312, 328], [408, 306], 9, { seed: 6, r0: 5, spread: 34, sag: 30 });
   const y = 322, o = { at: [874, 366], scale: 1.1, mirror: true, hide: ['pin', 'poppet', 'upperarm_f', 'forearm_f', 'hand_f'] }, g = [724, 262], R = U.fit(C, 'hexweaver', { torso: 8, head: 0, skirt: 29 }, o, { n: g, feet: { n: [818, 558], f: [948, 564] } }); Z.shade(C, 808, 576, 80, 12); Z.shade(C, 938, 580, 80, 12); J.litClean(C, R, { dx: -7, dy: 4, rim: lit });
-  Z.farArm(C, [836, 254], [762, 352], [634, 412], 1.1); Z.overArm(C, R);
+  require('../parts_hxz').farArm(C, [836, 254], [762, 352], [634, 412], 1.1); Z.overArm(C, R);
   require('../parts_pvr').patched('./parts_hx6', [['for (let y = y0 + 34; y < y1 - 34; n++)', 'for (let y = y1; y < y1 - 34; n++)']]).notchPost(C, 570, 146, 590, 50, { skip: y }); HS.tallyCuts(C, 620, 182, 590, 62, { skip: [y, 26] }); Z.overTop(C, [619, 414], 184, 0.84, -1);
   Z.notch(C, [621, y], 76, 10, { fresh: true, a: -2, seed: 5 }); Z.boneKnife(C, g, [576, 325], { up: 1 }); C.raw(`<path d="M622,${y + 6}L592,${y + 9}L570,${y + 5}L548,${y + 2}L566,${y + 11}L590,${y + 16}L622,${y + 19}Z" fill="#fff0bc"/><path d="M622,${y + 6}L592,${y + 9}L570,${y + 5}" stroke="${INK}" stroke-width="2.4" fill="none"/>`); Z.clean(C, () => R.top(['hand_n']));
   for (const [a, b, z, t] of [[640, 352, 13, 30], [662, 372, 9, -20], [648, 392, 11, 70], [676, 344, 7, 10]]) { const Q = Z.frame([a, b], t, z); Z.body(C, Z.PL([Q(-1.3, -0.2), Q(0, -0.6), Q(1.4, -0.1), Q(0.5, 0.5), Q(-0.8, 0.4)]), { col: '#f0cc84', dark: '#6a4420', lite: '#fffbe0', w: 3, r: 3 }); }
