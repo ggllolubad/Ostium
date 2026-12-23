@@ -3798,7 +3798,7 @@
   {
    "id": "bog_offering",
    "title": "The Bog Offering",
-   "text": "A bog body with a gold torc around its neck. It has been there a thousand years.",
+   "text": "A bog body with a gold torc beside it. It has been there a thousand years.",
    "options": [
     {
      "label": "Take the torc",
