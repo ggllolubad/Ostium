@@ -19,3 +19,9 @@ Look at every changed version at 1120 px and at 560 px, crop the changed place a
 **Added after the third look:**
 - The old frost stamp (blunt four-sided blocks with dark outline on a curly crust) is not used anywhere any more: pointed shard cluster of unequal lengths growing out of one crust.
 - Two parts of one effect (stroke and splash, step and stream) are one body: no outline or seam between them. Bolts taper at both ends and start inside their source. No upturned bow with points (a grin), no wings, no caps, no table with legs. Nothing drawn over a rim that should lie inside it.
+**Added after the fourth look:**
+- A stream is one unbroken body from source to foe, thick enough to see at 560 px; drops only beside it. No row of separate slugs or scraps.
+- Slime: no smooth plank, no bow, no tusk, no stalk, no prongs or fingers at the end, no row of holes; it swells, sags, drips unevenly.
+- Frost hit: an uneven burst from one point, turned with the blow; never a level band with spikes above and icicles below, never points facing each other (a jaw).
+- Void hole: ragged, not square, not a wide slit (an eye); a void ring is closed all round.
+- Curing one version must not make it fall behind its five sisters: look at all six side by side at the end, and at 1120 px on each one you changed.
