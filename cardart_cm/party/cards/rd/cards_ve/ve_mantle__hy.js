@@ -12,4 +12,3 @@ module.exports = () => { const C = hy.card('ve_mantle', { land: [560, 220] }), l
   const Du = BM.duel(C, { torso: 12, head: 2, cape: -8 }, { at: [372, 462], scale: 0.74 }, { n: [432, 372], f: [444, 330], feet: { n: [298, 556], f: [430, 566] }, heel: { n: 60 } }, { lit, dx: -5 }); BM.shade(C, 356, 588, 110); FX1.crisp(C, () => Du.put(), { k: 1.2 });
   const al = U.fit(C, 'alchemist', { torso: 12, head: 6 }, { at: [768, 462], scale: 0.74, mirror: true, hide: ['apron'] }, { n: [704, 392], f: [692, 350], feet: { n: [842, 558], f: [706, 566] }, heel: { n: 60 } }); BM.shade(C, 776, 588, 110); FX1.crisp(C, () => BM.litUp(C, () => al.draw(), { rim: lit }), { k: 1.2 });
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

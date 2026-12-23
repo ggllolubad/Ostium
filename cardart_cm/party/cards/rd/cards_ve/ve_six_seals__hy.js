@@ -15,4 +15,3 @@ module.exports = () => { const C = hy.card('ve_six_seals', { land: [420, 260] })
   // the spears, stopped a hand's breadth short
   [[338, 126, 9, 196], [326, 184, 3, 190], [340, 228, -3, 158]].forEach(([x, y, a, l], i) => { F9.stoppedSpear(C, [x, y], a, l, i + 3); });
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

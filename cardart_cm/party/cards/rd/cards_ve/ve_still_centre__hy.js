@@ -12,4 +12,3 @@ module.exports = () => { const C = hy.card('ve_still_centre', { land: [620, 220]
   for (const [x, y, z, a, s] of [[196, 214, 20, 30, 0.7], [300, 128, 17, -40, 0.8], [884, 160, 19, 60, 0.6], [958, 260, 24, -20, 0.8], [120, 360, 24, 100, 0.7], [236, 470, 30, -30, 0.9], [420, 520, 28, 64, 0.6], [742, 520, 34, -54, 0.85], [902, 452, 30, 20, 0.7], [1034, 400, 26, 80, 0.8], [736, 60, 15, 20, 0.7]]) G.roofTile(C, [x, y], z, a, s);
   G.marketAbove(C, 'roof');
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

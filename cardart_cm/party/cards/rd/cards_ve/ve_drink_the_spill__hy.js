@@ -20,4 +20,3 @@ module.exports = () => { const C = hy.card('ve_drink_the_spill', { land: [450, 2
   V.bright(C, 1.15, () => { R.top('f', ['hand']); R.top('n'); }); B.rainSlant(C, 50);
   return C.svg(); };
 
-module.exports = require('../parts_mx').livingSkin(module.exports);

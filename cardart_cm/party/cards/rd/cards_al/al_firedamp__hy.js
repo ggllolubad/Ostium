@@ -10,7 +10,7 @@ module.exports = () => {
   PV.halo(C, [B[0] - 60, 150], 420, 0.55, '#8ad040');
   const FO = { L: [B[0], 170], lit, glow: 0.3, eyes: 'wide', rimW: 3.6 };
   Z.foe(C, [90, 566], 366, { ...FO, k: 0.55, face: 1, bend: [-20, -14, -6, -4, -6], head: -6, seed: 9, back: { sh: [64, 292], el: [30, 322], wr: [26, 392], a: 84, kind: 'cleaver', side: 1 }, armN: [[144, 330], [162, 264], { hand: 'open' }] });
-  Z.foe(C, [240, 576], 376, { ...FO, k: 0.55, face: 1, bend: [-2, -2, -2, 0, 0], head: 12, seed: 6, back: { sh: [212, 296], el: [172, 330], wr: [180, 400], a: 80, kind: 'axe', L: 64, side: 1, haft: 14 }, armN: [[296, 356], [308, 286], { hand: 'open' }] });
+  Z.foe(C, [240, 576], 376, { ...FO, k: 0.55, face: 1, bend: [-2, -2, -2, 0, 0], head: 12, seed: 6, back: { sh: [212, 296], el: [172, 330], wr: [170, 398], a: 102, kind: 'axe', L: 64, side: -1, haft: 14 }, armN: [[296, 356], [308, 286], { hand: 'open' }] });
   Z.foe(C, [410, 586], 402, { ...FO, k: 0.6, face: 1, bend: [-26, -18, -8, -8, -14], head: -16, seed: 4, back: { sh: [374, 290], el: [338, 346], wr: [346, 412], a: 70, kind: 'sword', L: 92 }, armN: [[476, 330], [488, 256], { hand: 'open' }] });
   // the fire: out of the burst one's breast, up in a leaning body, over against the roof and away along it to the left edge, licking down over their heads
   const gl = (q, w, o) => C.raw(`<path d="${A.ribD(q, w, 50, 0.1, 3)}" fill="#7fd83a" opacity="${o}" ${Z.blur(C, 26)}/>`), run = [[552, 340], [566, 250], [558, 168], [506, 112], [410, 100], [300, 112], [190, 98], [80, 110], [-20, 100]], tg = [];

@@ -9,7 +9,7 @@ module.exports = () => {
   // the second foe, already knocked clear
   C.raw('<g transform="translate(116,56) scale(0.9)">');
   { const k = 0.58, M0 = { rim: lit }; BM.foeLeg(C, M0, [960, 472], [919, 493], [873, 478], -52, k); BM.foeLeg(C, M0, [982, 480], [954, 528], [906, 537], -40, k);
-    const M = Y.foe(C, [[962, 487], [986, 418], [1018, 362], [1044, 320], [1057, 297]], k, -1, { L, lit, seed: 5, head: -16, eyes: 'wide', shadow: false }); M.arm([1018, 334], [977, 307], [962, 258], 'open'); W.battleAxe(C, [1012, 217], [1049, 124], { W: 50, sd: 1 }); } C.raw('</g>');
+    const M = Y.foe(C, [[962, 487], [986, 418], [1018, 362], [1044, 320], [1057, 297]], k, -1, { L, lit, seed: 5, head: -16, eyes: 'wide', shadow: false }); M.arm([1018, 334], [977, 307], [962, 258], 'open'); W.battleAxe(C, [1012, 217], [1049, 124], { W: 50, sd: -1 }); } C.raw('</g>');
   C.raw('<g transform="translate(-46,0)">');
   R.shadow(596); R.draw();
   const P = Z.door(C, [[498, 82], [618, 108], [596, 568], [468, 590]], [-26, 4], { L, bow: [24, 0], hits: [[0.24, 0.3], [0.76, 0.64, 0.15]], tally: [0.14, 0.64, 0.18], seed: 7 });

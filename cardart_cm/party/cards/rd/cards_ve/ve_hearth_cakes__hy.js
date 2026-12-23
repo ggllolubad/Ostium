@@ -12,4 +12,3 @@ module.exports = () => { const C = hy.card('ve_hearth_cakes', { land: [560, 420]
   for (const [x, y, R0, s] of [[396, 420, 47, 11], [508, 408, 45, 12], [622, 408, 46, 15], [730, 420, 47, 13], [452, 452, 50, 14], [668, 452, 50, 17], [560, 462, 51, 19]]) Z.oatCake(C, [x, y], R0, { e: 0.3, a: (s % 3 - 1) * 3, seed: s });
   const far = p => [[290, 230], [700, 220], [940, 250], [482, 262]].every(q => Math.hypot(p[0] - q[0], p[1] - q[1]) > 95); for (let i = 0; i < 30; i++) { const p = [250 + r() * 620, 400 - r() * 330]; if (far(p)) PV.fleck(C, p, 1.3 + r() * 2, [(r() - 0.5) * 0.6, -1]); }
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

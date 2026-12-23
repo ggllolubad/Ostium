@@ -17,4 +17,3 @@ module.exports = () => { const C = hy.card('ve_taste', { land: [850, 250] }), li
   C6.inked(C, () => R.top('f', ['front']), { k: 1.12 });
   G.chopBlock(C, [560, 560], 150, 22); G.saltBox(C, [560, 574], 0.84);
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

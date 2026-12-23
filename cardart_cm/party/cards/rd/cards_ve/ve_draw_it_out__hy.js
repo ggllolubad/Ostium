@@ -18,4 +18,3 @@ module.exports = () => { const C = hy.card('ve_draw_it_out', { land: [720, 200] 
   void cr; C.raw(''); B.crosier(C, bt, sk, 54, { part: 'staff' });
   V.bright(C, 1.12, () => { R.top('f', ['hand']); R.top('n'); });
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

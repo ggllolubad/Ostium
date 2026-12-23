@@ -17,4 +17,3 @@ module.exports = () => { const C = hy.card('ve_stand_near', { land: [360, 300] }
   C6.wisp(C, [[340, 262], [352, 224], [338, 190], [352, 150]], 8, { op: 0.6, seed: 4 });
   for (const [x, y] of [[300, 290], [330, 274], [270, 310], [356, 250], [318, 226]]) C.raw(`<circle cx="${x}" cy="${y}" r="2.6" fill="#ffc060"/>`);
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

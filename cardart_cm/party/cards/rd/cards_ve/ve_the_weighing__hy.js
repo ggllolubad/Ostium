@@ -12,4 +12,3 @@ module.exports = () => { const C = hy.card('ve_the_weighing', { land: [300, 480]
   const R = M.monk(C, { torso: -4, head: -16 }, { at: [1016, 402], scale: 0.62, mirror: true, lit: { dx: 5, rim: lit } }, { n: { to: [922, 306], open: true, view: 'back', point: 214, bend: 1, drop: 40, len: 1.1, curls: [0.05, 0.1, 0.2, 0.3] }, f: { to: [914, 424], flat: true, point: 178, cup: 0.4, bend: 1, drop: 44, len: 1.15, roll: 0.62 } });
   R.shadow(1004, 598, 130); C6.inked(C, () => { R.draw(); }, { k: 1.14 });
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

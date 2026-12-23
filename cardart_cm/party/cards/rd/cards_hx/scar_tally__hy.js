@@ -6,7 +6,7 @@ module.exports = () => {
   const C = hy.card('scar_tally', { land: [640, 300] }), lit = '#fff6d4', B = Z.abbeyField(C, { gx: [70, 560], ax: -34 });
   Y.wicket(C, [492, 268, 566], [398, 316, 452], { n: 4, lit: '#fff0c8' });
   Z.shade(C, 266, 578, 130, 13); const M = Y.foe(C, [[276, 576], [270, 474], [258, 380], [238, 300], [238, 242]], 0.84, 1, { L: [500, 40], lit, eyes: 'wide', head: -14, seed: 5, rimW: 4, alw: 3.6 });
-  HR.cleaverArm(C, M, 0.84, [208, 312], [128, 402], [94, 326], -108, 1, 1.0);
+  HR.cleaverArm(C, M, 0.84, [208, 312], [128, 402], [94, 326], -108, -1, 1.0);
   HS.tear(C, [250, 356], 46, -14, 13, [[-0.4, 58, 4.6], [0.25, 104, 6]], { seed: 9, lit: '#f0c8a0' }); M.arm([282, 304], [358, 332], [380, 258], 'open', true);
   U.drops(C, [312, 328], [408, 306], 9, { seed: 6, r0: 5, spread: 34, sag: 30 });
   const y = 322, o = { at: [874, 366], scale: 1.1, mirror: true, hide: ['pin', 'poppet', 'upperarm_f', 'forearm_f', 'hand_f'] }, g = [724, 262], R = U.fit(C, 'hexweaver', { torso: 8, head: 0, skirt: 29 }, o, { n: g, feet: { n: [818, 558], f: [948, 564] } }); Z.shade(C, 808, 576, 80, 12); Z.shade(C, 938, 580, 80, 12); J.litClean(C, R, { dx: -7, dy: 4, rim: lit });

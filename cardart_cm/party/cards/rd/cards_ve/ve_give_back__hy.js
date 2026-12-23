@@ -18,4 +18,3 @@ module.exports = () => { const C = hy.card('ve_give_back', { land: [760, 330] })
   const R = M.monk(C, { torso: 12, head: 4 }, { at: [232, 362], scale: 0.94, lit: { dx: 5, rim: '#f0ead0' }, legs: { n: { a: [150, 566] }, f: { a: [300, 566] } } }, { n: { to: P(-88, -46), grip: a + 86, bend: 1, len: 1.08, drop: 46 }, f: { to: P(66, 24), flat: true, point: -32, cup: 0.2, bend: 1, drop: 34, len: 1.1 } }), T = { k: 1.12, tint: [1.04, 1, 0.95], w: 3.4 };
   R.shadow(150, 596, 90); R.shadow(302, 596, 90); H.crisp(C, () => R.draw(), T); H.crisp(C, () => R.top('f', ['back']), T); M2.ewer(C, p, a, k, { lx: 1 }); H.crisp(C, () => { R.top('f', ['front']); R.top('n'); }, T); R.veins('n', 'water', 0.8); 
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

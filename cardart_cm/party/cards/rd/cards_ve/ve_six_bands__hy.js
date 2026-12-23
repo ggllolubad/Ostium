@@ -11,4 +11,3 @@ module.exports = () => { const C = hy.card('ve_six_bands', { land: [600, 380] })
   // the last one takes light: short bright rays off its setting, a few sparks of it
   { const p = G.at(0.77, 0.36); for (const [d, l0, l1, w1] of [[20, 44, 82, 5], [48, 44, 70, 3.4], [76, 46, 92, 5], [104, 46, 68, 3.4], [-8, 44, 64, 3.4], [130, 48, 78, 4.4]]) { const q = C6.FR(p, d); V.P(C, V.pl([q(l0, -w1 * 0.6), q(l1, 0), q(l0, w1 * 0.6)]), '#f0ffc0', 'opacity="0.9"'); } }
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

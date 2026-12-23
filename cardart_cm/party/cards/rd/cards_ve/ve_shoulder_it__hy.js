@@ -15,4 +15,3 @@ module.exports = () => { const C = hy.card('ve_shoulder_it', { land: [560, 200] 
   V.clipIn(C, V.pl([[540, 330], [640, 310], [690, 292], [716, 290], [840, 250], [840, 620], [540, 620]]), () => H.crisp(C, () => R.top('f', ['mouth', 'fore', 'hand', 'sleeve']), { k: 1.14 }));
   F9.surge(C, [546, 512], 128, 34, 1, { seed: 8 }); F9.band(C, 512, { amp: 20, wl: 230, seed: 33, dep: 110, ink: 3.6, foam: 1.1 }); F9.band(C, 574, { amp: 22, wl: 300, seed: 47, dep: 80, ink: 4, foam: 1 });
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

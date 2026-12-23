@@ -14,4 +14,3 @@ module.exports = () => { const C = hy.card('ve_gorge', { land: [640, 340] }); C6
   for (const [q, w] of [[[F.at(8, 0.5), [262, 420], [276, 340], [292, 300]], 9], [[F.at(16, 0.2), [236, 330], [262, 306], [292, 292]], 12], [[F.H(-10, -120), [214, 150], [258, 200], [296, 276]], 9]]) E9.flame9(C, q, w, { seed: Math.round(w * 3 + q[1][0]), w0: 0.2 });
   C6.fireRope(C, [[262, 318], [322, 268], [400, 190], [480, 146], [556, 168], [600, 250], [602, 330], [596, 374]], { amp: [4, 20, 30, 28, 16], turns: 2.4, w: 17, n: 5 });
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

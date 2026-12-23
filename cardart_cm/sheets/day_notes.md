@@ -26,3 +26,4 @@
 - m207 row 16, Chimney Fire at toxin shows slime: NOT a fault. It is an attuned card and follows the course. Mentioned to Cole.
 - Full re-render of al bm bw du hx or pv sh ve wo (11:00 to 11:35): no real change anywhere. Cards with the Billman or the Oracle show edges shifted by less than a pixel when rendered eight at a time; one at a time they come out identical.
 - m215 row 18 (Tinderbox at frost shows crystals): not a fault, attuned card.
+- VESSEL'S SKIN: my order to warm it on 123 cards was a mistake (he must look as in the fight). Taken out again; `livingSkin` in parts_mx.js is not to be used. Cole asked (QUESTION 2).

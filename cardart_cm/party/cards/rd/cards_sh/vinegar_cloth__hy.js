@@ -13,4 +13,3 @@ module.exports = () => { const C = hy.card('vinegar_cloth', { land: [600, 260] }
   for (const [x, y, l, w, dx] of [[517, 536, 40, 5, 1], [543, 552, 30, 6, -1], [491, 556, 34, 5, 1]]) G.seep(C, [x, y - 16], l, w, { dx, col: '#c8ccb8', rim: '#3a3c34', lite: '#ffffff' });
   for (const [x, y, z] of [[518, 594, 6]]) G.clearDrop(C, [x, y], z);
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

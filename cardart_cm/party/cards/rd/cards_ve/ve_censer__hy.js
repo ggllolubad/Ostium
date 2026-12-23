@@ -14,4 +14,3 @@ module.exports = () => { const C = hy.card('ve_censer', { land: [420, 300] }), l
   { const g = lerp(O.gap[0], O.gap[1], 0.12); G.fireLick(C, [g, lerp(g, hit, 0.3), lerp(g, hit, 0.6), [hit[0] + 30, hit[1] - 10]], 17, { seed: 5 }); Z.coalFan(C, g, hit, 16, 96, { seed: 7, n: 66 }); }
   B.noWash(C, () => EL.hit(C, 'fire', hit, 78, { dir: [-1, -0.1], avoid: F.eyesAt, seed: 5 }));
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

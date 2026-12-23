@@ -31,4 +31,3 @@ module.exports = () => { const C = hy.card('ve_balanced_hands', { land: [270, 19
   const R = M.monk(C, { torso: 16, head: 4 }, { at: [1022, 326], scale: 0.84, mirror: true, lit: { dx: 7, rim: '#ffe0ac' }, legs: { n: { a: [1078, 552] }, f: { a: [974, 552] } } }, { n: { to: [904, 388], open: true, view: 'palm', point: -168, bend: 1, spread: 0.24, flip: false }, f: { to: [878, 306], open: true, view: 'palm', point: -142, bend: 1, spread: 0.24 } });
   R.shadow(1010, 578, 120); V.bright(C, 1.2, () => R.draw());
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

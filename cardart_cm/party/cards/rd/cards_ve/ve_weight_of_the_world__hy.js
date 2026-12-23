@@ -18,4 +18,3 @@ module.exports = () => { const C = hy.card('ve_weight_of_the_world', { land: [56
   const Rm = M.monk(C, { torso: 24, head: -10 }, { at: [262, 356], scale: 0.82, lit: { dx: 4, rim: '#f0dcb0' }, legs: { n: { a: [174, 566] }, f: { a: [346, 562] } } }, { n: { to: [434, 250], open: true, view: 'back', point: -34, bend: 1, drop: 40, curls: [0.12, 0.14, 0.18, 0.24] }, f: { to: [432, 102], open: true, view: 'back', point: -50, bend: 1, drop: 24, roll: 0.3, curls: [0.12, 0.14, 0.18, 0.24] } });
   V.shade(C, 262, 590, 140, 12, 0.6); H.crisp(C, () => Rm.draw(), { k: 1.1 });
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

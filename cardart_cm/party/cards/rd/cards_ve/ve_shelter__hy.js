@@ -16,4 +16,3 @@ module.exports = () => { const C = hy.card('ve_shelter', { land: [560, 120] }), 
   [[150, 60, 15], [262, 34, 17], [430, 40, 14], [610, 28, 18], [760, 46, 16], [940, 70, 17], [1040, 190, 16], [60, 210, 17], [1086, 380, 15], [990, 330, 13]].forEach(([x, y, z], i) => F9.hailStone(C, [x, y], z, { trail: 80, seed: i + 5 }));
   [[96, 584, 13], [226, 596, 15], [548, 598, 14], [590, 560, 9], [820, 590, 15], [890, 556, 11], [1010, 588, 16], [1070, 548, 10]].forEach(([x, y, z], i) => { V.shade(C, x, y + z * 0.8, z * 1.2, 4, 0.6); F9.hailStone(C, [x, y], z, { seed: i + 25 }); }); F9.hailBreak(C, [956, 560], 24, -90, 31);
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

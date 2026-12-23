@@ -29,4 +29,3 @@ module.exports = () => { const C = hy.card('w_drowned_deep_pressure', { land: [4
   for (const [x, y, z, t] of [[262, 150, 24, 20], [600, 118, 20, -30], [618, 226, 13, 50]]) { const u = t * Math.PI / 180, Q = (a, b) => [x + (a * Math.cos(u) - b * Math.sin(u)) * z, y + (a * Math.sin(u) + b * Math.cos(u)) * z]; H.body(C, H.PL([Q(-1.2, -0.7), Q(0.9, -0.8), Q(1.3, 0.1), Q(0.8, 0.8), Q(-0.9, 0.7), Q(-1.3, 0)]), { col: '#74907e', dark: '#0c1614', lite: '#d8ffe8', w: 4.4, r: 6 }); }
   const R = M4.monk(C, { torso: 7, head: 8 }, { at: [930, 332], scale: 0.8, mirror: true, lit: { dx: 5, dy: 4, rim } }, { n: { to: [782, 350], open: true, view: 'back', point: 172, bend: 1, len: 1.1, spread: 0.1, hand: 84 }, f: { to: [766, 266], open: true, view: 'back', point: 176, bend: 1, len: 1.15, spread: 0.1, hand: 80 } });
   G.shade(C, 930, 584, 120, 13); R.draw(); return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

@@ -12,4 +12,3 @@ module.exports = () => { const C = hy.card('ve_open_page', { land: [500, 220] })
   PV.halo(C, g, 330, 0.4, '#ffe8a8'); H.torn(C, () => { for (const [a, w, l] of [[-150, 10, 300], [-128, 15, 330], [-104, 12, 330], [-80, 16, 330], [-56, 11, 320], [-36, 13, 330]]) { const p = M.lerp(s0, s1, 0.5 - Math.cos(a * Math.PI / 180) * 0.4), e = H.pol(p, a, l); C.raw(`<path d="${H.pl([H.pol(p, a - 90, 3), H.pol(e, a - 90, w * 2.4), H.pol(e, a + 90, w * 2.4), H.pol(p, a + 90, 3)])}" fill="${H.grad(C, [[0, '#fffbe0', 1], [1, '#ffe8a8', 0]], { x1: p[0], y1: p[1], x2: e[0], y2: e[1] })}"/>`); } }, { k: 5, blur: 4 });
   H.motes(C, [240, 0, 860, 340], 260, [500, 230], 330, {});
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

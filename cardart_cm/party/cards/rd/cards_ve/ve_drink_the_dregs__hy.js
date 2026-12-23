@@ -13,4 +13,3 @@ module.exports = () => { const C = hy.card('ve_drink_the_dregs', { land: [640, 2
   B.candle(C, [742, 506], 0.8, { burnt: 0.86 });
   V.bright(C, 1.12, () => R.top('n'));
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

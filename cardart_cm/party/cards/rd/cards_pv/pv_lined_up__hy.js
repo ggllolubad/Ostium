@@ -6,10 +6,10 @@ module.exports = () => {
   const C = hy.card('pv_lined_up', { land: [560, 230] }), L = [560, 60], lit = '#ffdca8'; E.steep().steepLane(C, { v: [560, 116] });
   const F = (s, k, fc, o) => Y.foe(C, s, k, fc, Object.assign({ L, lit, eyes: 'wide' }, o));
   { const k = 0.2, x = 546, y = 168, M = F([[x, y], [x, y - 22], [x - 1, y - 44], [x - 3, y - 62], [x - 5, y - 72]], k, -1, { seed: 3, rimW: 2, alw: 1.6 }); M.axe([x - 6, y - 60], [x - 22, y - 74], [x - 18, y - 108], -86, 30, 20, -1, 18); }
-  { const k = 0.3, x = 486, y = 206, M = F([[x, y], [x + 1, y - 34], [x + 2, y - 70], [x + 5, y - 98], [x + 8, y - 112]], k, 1, { seed: 7, rimW: 2.4, alw: 2 }); M.cleaver([x - 8, y - 92], [x - 30, y - 104], [x - 28, y - 132], -100, 1, 1.2); }
-  { const k = 0.44, x = 632, y = 294, M = F([[x, y], [x - 2, y - 52], [x - 8, y - 102], [x - 18, y - 144], [x - 27, y - 164]], k, -1, { seed: 9, rimW: 2.8, alw: 2.4 }); M.axe([x, y - 134], [x + 40, y - 152], [x + 38, y - 196], -84, 56, 36, 1, 42);  }
+  { const k = 0.3, x = 486, y = 206, M = F([[x, y], [x + 1, y - 34], [x + 2, y - 70], [x + 5, y - 98], [x + 8, y - 112]], k, 1, { seed: 7, rimW: 2.4, alw: 2 }); M.cleaver([x - 8, y - 92], [x - 30, y - 104], [x - 28, y - 132], -104, -1, 1.2); }
+  { const k = 0.44, x = 632, y = 294, M = F([[x, y], [x - 2, y - 52], [x - 8, y - 102], [x - 18, y - 144], [x - 27, y - 164]], k, -1, { seed: 9, rimW: 2.8, alw: 2.4 }); M.axe([x, y - 134], [x + 40, y - 152], [x + 38, y - 196], -68, 56, 36, -1, 42);  }
   Y.tippedCart(C, [592, 392], 0.92, 1);
-  { const k = 0.64, M = F([[478, 446], [491, 390], [507, 330], [523, 276], [535, 250]], k, 1, { seed: 5, head: 10, rimW: 3.6, wind: 0.4 }); M.arm([558, 290], [628, 322], [682, 282], 'open'); M.cleaver([490, 288], [420, 286], [384, 236], -124, 1, 1.15); }
+  { const k = 0.64, M = F([[478, 446], [491, 390], [507, 330], [523, 276], [535, 250]], k, 1, { seed: 5, head: 10, rimW: 3.6, wind: 0.4 }); M.arm([558, 290], [628, 322], [682, 282], 'open'); M.cleaver([490, 288], [420, 286], [384, 236], -100, -1, 1.15); }
   V5.withRaw(C, t => t, () => E.steep().ownBow(C, [540, 206], { fist: [1700, 900] }));
   // his right hand on the stock: it comes up from the lower right, the palm against the stock's side, three fingers lying over its top, the forefinger stretched along it to the lever
   C.raw('<g transform="translate(4,16)">');

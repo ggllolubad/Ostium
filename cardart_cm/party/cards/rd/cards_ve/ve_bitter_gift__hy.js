@@ -23,4 +23,3 @@ module.exports = () => { const C = hy.card('ve_bitter_gift', { land: [430, 260] 
   V.flagon(C, [872, 510], 1.0, -1); V.bright(C, 1.1, () => R.top('n', ['hand']));
   return C.svg(); };
 
-module.exports = require('../parts_mx').livingSkin(module.exports);

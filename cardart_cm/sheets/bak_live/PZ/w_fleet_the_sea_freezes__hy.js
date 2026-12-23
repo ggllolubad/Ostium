@@ -1,0 +1,16 @@
+'use strict';
+// The Sea Freezes (WC, 2026-12-23). A lane of black water between two iced ships. The Elementalist crouches on the edge of a floe and lays his hand on the sea -> from his hand it goes white, a sheet of frost running out -> its front has this moment reached three wading foes and holds them by the ankles.
+// Anchor: his hand on the water. Layers: sky, ships, black water -> white sheet -> foes far to near, ice at their hems -> his floe -> him.
+const K = require('../r2kit'), PV = require('../parts_pv'), M2 = require('../parts_el2'), A5 = require('../parts_al5'), V = require('../parts_pv5'), H = require('../parts_wo2'), G = require('../parts_wo1'), I = require('../parts_wo3'), { hy } = K;
+module.exports = () => { const C = hy.card('w_fleet_the_sea_freezes', { land: [600, 330], course: 'frost' }), h = [452, 560], lit = '#d4f2ff', L = [420, 560];
+  I.seaLane(C, {});
+  I.frostFront(C, h, [[372, 520], [382, 456], [440, 412], [560, 392], [650, 404], [740, 398], [850, 424], [930, 436], [1010, 452], [1090, 466], [1150, 490], [1160, 530], [1100, 540], [1020, 548], [930, 566], [840, 560], [740, 584], [640, 578], [560, 592], [500, 582], [440, 590]], { back: [[420, 580]], L: 26, rays: 70 });
+  const foe = (p, Hh, k, o, arm) => { arm && arm(); const M = A5.foeTall(C, p, Hh, { k, L, lit, glow: 0.2, eyes: 'wide', shadow: false, ...o }); const z = k * 100, b = p[1]; I.iceMass(C, [[p[0] - z * 1.5, b + 6], [p[0] - z * 1.1, b - z * 0.3], [p[0] - z * 0.8, b - z * 0.62], [p[0] - z * 0.45, b - z * 0.3], [p[0] - z * 0.1, b - z * 0.5], [p[0] + z * 0.35, b - z * 0.26], [p[0] + z * 0.75, b - z * 0.56], [p[0] + z * 1.05, b - z * 0.2], [p[0] + z * 1.5, b + 4], [p[0] + z * 0.6, b + z * 0.2], [p[0] - z * 0.6, b + z * 0.22]], { g: z * 0.42, jag: z * 0.04, seed: Math.round(p[0]) }); return M; };
+  foe([612, 414], 226, 0.4, { face: -1, bend: [0, 0, 4, 10, 16], head: -12, seed: 4, armN: [[566, 292], [548, 246], { hand: 'open' }] }, () => V.armed(C, [636, 256], [680, 236], [684, 194], 0.4, -80, { kind: 'axe', L: 48, side: -1, rim: lit }));
+  foe([1000, 468], 292, 0.52, { face: -1, bend: [0, -4, -6, 8, 22], head: 14, seed: 7, armN: [[940, 340], [908, 392], { hand: 'open' }] }, () => V.armed(C, [1044, 268], [1092, 236], [1086, 172], 0.52, -98, { kind: 'cleaver', side: -1, rim: lit }));
+  foe([806, 442], 262, 0.46, { face: -1, bend: [0, 6, 14, 14, 4], head: 6, seed: 9, armN: [[742, 330], [722, 280], { hand: 'open', flip: true }] }, () => V.armed(C, [838, 266], [886, 258], [900, 210], 0.46, -76, { kind: 'axe', L: 56, side: -1, rim: lit }));
+  I.floe(C, [[-60, 556], [60, 536], [220, 526], [330, 534], [404, 548], [396, 566], [410, 592], [380, 640], [-60, 660]], 26, { seed: 6 });
+  G.shade(C, 230, 584, 210, 13, 0.5, '#0c3048');
+  const m = M2.mage(C, { torso: 50, head: -20 }, { at: [262, 408], scale: 0.9, course: 'frost', legs: { n: { k: [200, 540], a: [90, 560] }, f: { a: [360, 548] } }, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: [440, 548], open: true, point: 34, bend: 1, len: 1.5 }, f: { to: [372, 412], open: true, len: 1, bend: 1 } });
+  PV.halo(C, h, 110, 0.9, '#ffffff'); m.draw(); m.eye(); m.veins('n'); PV.halo(C, [h[0] + 8, h[1] + 8], 46, 0.8, '#e8faff');
+  return C.svg(); };

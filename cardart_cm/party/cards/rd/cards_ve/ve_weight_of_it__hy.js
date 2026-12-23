@@ -12,4 +12,3 @@ module.exports = () => { const C = hy.card('ve_weight_of_it', { land: [360, 420]
   V.shade(C, 380, 580, 130, 14, 0.6);
   H.millStone(C, [352, 398], 176, { sx: 0.7, t: 74, a: -9 });
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

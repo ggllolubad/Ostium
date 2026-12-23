@@ -30,4 +30,3 @@ module.exports = () => {
   const H = Z.al(C, { torso: 6, head: 8 }, { at: [926, 466], scale: 0.94, mirror: true, ground: false, lit: { dx: 6, dy: 4, rim: lit } }, { f: { to: [784, 314], hand: 'open', front: true, turn: 0 }, n: { hand: 'fist' } }); H.put();
   W.counter(C, 506, 536, { L: [260, 460] });
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

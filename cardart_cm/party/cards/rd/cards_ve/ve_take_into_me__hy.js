@@ -13,4 +13,3 @@ module.exports = () => { const C = hy.card('ve_take_into_me', { land: [560, 260]
   Z.chaliceLip(C, ch, k); H.crisp(C, () => { R.top('f', ['front']); R.top('n'); }, { k: 1.14, tint: [1.05, 1, 0.94], w: 3 });
   R.veins('n', 'toxin', 1); PV.halo(C, R.breast(), 70, 0.5, '#7ab020');
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

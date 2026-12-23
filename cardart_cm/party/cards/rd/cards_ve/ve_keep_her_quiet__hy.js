@@ -12,4 +12,3 @@ module.exports = () => { const C = hy.card('ve_keep_her_quiet', { land: [820, 20
   require('../parts_el9').flux(C, 'water', [[490, 424], [524, 416], [568, 400], [612, 366], [640, 318], [668, 270], [694, 238]], 19, { prof: t => 0.24 + 0.5 * t + 0.2 * Math.sin(t * 15 + 1) * (0.4 + t * 0.6),  end: 0.97, drops: 16, seed: 6 });
   D.waterBall(C, [808, 180], 148, { beads: [[692, 338, 8], [708, 376, 5]] }); D.shout(C, [[742, 236, 4], [732, 224, 6], [738, 206, 8], [724, 186, 11], [732, 156, 15], [742, 108, 25]]);
   D.flakes(C, 70); return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

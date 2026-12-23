@@ -19,4 +19,3 @@ module.exports = () => { const C = hy.card('ve_illuminated_initial', { land: [82
   { const Z = C6.FR(fi, g), l = M.len(fi, tip); A.tube(C, [Z(-54, 0), Z(0, 0), Z(l - 34, 0)], 8, 9, { col: '#a8783c', dark: '#2a180a', lite: '#ffe0a8', w: 4 }); V.P(C, V.pl([Z(l - 38, -7), Z(l - 22, -8), Z(l - 22, 8), Z(l - 38, 7)]), '#c8ccd0', C6.ST(3)); V.P(C, C6.S([Z(l - 22, -8), Z(l - 8, -9), Z(l + 6, 0), Z(l - 8, 9), Z(l - 22, 8)]), '#2c5a9c', C6.ST(3.6)); C6.L(C, [Z(l - 18, -3), Z(l - 6, -2)], 3, '#a8d0f4'); }
   V.bright(C, 1.26, () => R.top('n', ['hand']));
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

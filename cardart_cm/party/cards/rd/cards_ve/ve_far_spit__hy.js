@@ -23,4 +23,3 @@ module.exports = () => { const C = hy.card('ve_far_spit', { land: [900, 200] }),
   E3.eyes(C, { eyesAt: F.eyesAt.map(p => [p[0], p[1] - 8]) }, F.k * 1.1);
   V.bright(C, 1.2, () => { R.top('f', ['hand']); R.top('n'); });
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

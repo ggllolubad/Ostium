@@ -17,4 +17,3 @@ module.exports = () => { const C = hy.card('ve_gather_the_inks', { land: [420, 4
   V.bright(C, 1.06, () => R.top('n'));
   C6.courseEar(C, [588, 520], [656, 302], 'fire', 21, { bend: 0.03, seed: 9 }); V.bright(C, 1.08, () => R.top('f', ['hand']));
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

@@ -12,4 +12,3 @@ module.exports = () => { const C = hy.card('ve_open_palm', { land: [820, 280] })
   FX1.crisp(C, () => R.draw(), { k: 1.14, tint: [1.04, 1, 0.93], w: 4 });
   return C.svg(); };
 
-module.exports = require('../parts_mx').livingSkin(module.exports);

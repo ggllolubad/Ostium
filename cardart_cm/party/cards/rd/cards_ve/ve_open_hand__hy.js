@@ -11,4 +11,3 @@ module.exports = () => { const C = hy.card('ve_open_hand', { land: [420, 330] })
   R.shadow(866, 598, 90); R.shadow(608, 598, 90); PV.halo(C, pm, 120, 0.9, '#ffb050'); PV.halo(C, pm, 66, 1, '#fff0c0'); H.crisp(C, () => R.draw(), { k: 1.12, tint: [1.05, 1, 0.94] });
   R.veins('n', 'fire', 1); R.heart('fire', 40, 0.6);
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

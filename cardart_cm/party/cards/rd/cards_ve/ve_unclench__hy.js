@@ -22,4 +22,3 @@ module.exports = () => { const C = hy.card('ve_unclench', { land: [660, 300] }),
   H.courseCoin(C, [626, 372], 13, -8, 0.42, 'fire'); H.courseCoin(C, [644, 366], 13, 6, 0.42, 'void');
   H.crisp(C, () => R.draw(), { k: 1.12 });
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

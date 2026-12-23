@@ -17,4 +17,3 @@ module.exports = () => { const C = hy.card('t_ve_spit', { land: [770, 400] }), l
   N.scatter(C, [640, 238], [826, 436], 4, { n: 34, w: 30, seed: 14, big: 9 }); N.burstOn(C, [822, 424], 215, 30, { seed: 3 }); N.burstOn(C, [846, 466], 205, 21, { seed: 8 }); N.burstOn(C, [806, 392], 205, 18, { seed: 12 });
   PV.flipCard(C);
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

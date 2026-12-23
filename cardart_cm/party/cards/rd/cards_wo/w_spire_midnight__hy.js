@@ -18,4 +18,3 @@ module.exports = () => { const C = hy.card('w_spire_midnight', { land: [560, 232
   const s = 0.53, hp = [560, 434], B = M.monkBack(C, { at: hp, scale: s, turn: 0, lit: { dx: 0, dy: 5, rim: lit } }, { n: { to: [462, 300], open: true, view: 'back', point: -100, flip: true, spread: 0.4, bend: -1 }, f: { to: [658, 300], open: true, view: 'back', point: -80, spread: 0.4, bend: 1 } });
   C.raw(`<ellipse cx="560" cy="602" rx="150" ry="16" fill="#02060a" opacity="0.7" ${G.blur(C, 5)}/>`); V4.bright(C, 1.12, () => B.draw(), [0.96, 1.06, 1]);
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

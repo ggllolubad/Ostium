@@ -4,7 +4,7 @@
 const { K, PV, Q, foe, hy, f, INK, line, body, path, S, rg, D2, canalNight, armFrom, under, LOG, P2 } = require('../parts_ors'), G6 = require('../parts_or6');
 module.exports = () => {
   const C = hy.card('or_stolen_hour', { land: [560, 330] }), lit = '#ffd8a0'; canalNight(C); const W = [574, 372], R1 = 56;
-  under(C, 836, 598, 130, 11, 0.6); const F = foe(C, [838, 598], 0.98, 1, { L: [60, 110], lit: '#c8d0f4', eyes: 'open', seed: 6, head: 2, glow: 0.24, bend: [-14, 0, 4, 12, 22], near: { sh: [38, -290], el: [104, -206], wr: [152, -258], hand: 'fist' } }); F.faxe(-84, 116, 1, 66, 74); F.back([-92, -214], [-60, -126], 'open');
+  under(C, 836, 598, 130, 11, 0.6); const F = foe(C, [838, 598], 0.98, 1, { L: [60, 110], lit: '#c8d0f4', eyes: 'open', seed: 6, head: 2, glow: 0.24, bend: [-14, 0, 4, 12, 22], near: { sh: [38, -290], el: [116, -206], wr: [172, -254], hand: 'fist' } }); F.faxe(-68, 116, -1, 66, 74); F.back([-92, -214], [-60, -126], 'open');
   // where the chain was hooked: a small brass ring on its robe
   { const p = F.z(-26, -150); C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="8" fill="none" stroke="${INK}" stroke-width="7"/><circle cx="${f(p[0])}" cy="${f(p[1])}" r="8" fill="none" stroke="#d8a848" stroke-width="3.6"/>`); }
   under(C, 270, 606, 190, 13, 0.6); const lt = { dx: -5, dy: 5, rim: lit }, R = Q.seer(C, { at: [262, 494], scale: 1.32, torso: 12, head: 2, lit: lt }, { n: { to: [W[0] - 47, W[1] + 8], hand: 'fist', abs: -4, dir: [0, 1] }, f: { to: [470, 488], hand: 'open', abs: 26, dir: [0, 1] } }); LOG(`stolen nS ${P2(R.n.S)} nE ${P2(R.n.E)} nW ${P2(R.n.W)} fS ${P2(R.f.S)} fE ${P2(R.f.E)} head ${P2(R.R.bbox('head'))}`); R.draw();

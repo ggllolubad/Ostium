@@ -13,4 +13,3 @@ module.exports = () => { const C = hy.card('ve_spit', { land: [820, 260] }), lit
   // the drops: thrown in a fan, each on its way to one of those places
   const o = G.c; fl.forEach(([x, y], i) => { const e = [x, y - 8], m = [lerp(o, e, 0.5)[0], lerp(o, e, 0.5)[1] - 44 - i * 4], pt = t => { const u = 1 - t; return [u * u * o[0] + 2 * u * t * m[0] + t * t * e[0], u * u * o[1] + 2 * u * t * m[1] + t * t * e[1]]; }; for (const [t, z] of [[0.26 + i * 0.03, 6], [0.46 + (i % 3) * 0.05, 9], [0.68 + (i % 2) * 0.07, 7.6], [0.87, 6]]) { const p = pt(t), q = pt(t + 0.02); F9.flungDrop(C, p, C6.dg(p, q), z); } });
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

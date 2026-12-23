@@ -14,4 +14,3 @@ module.exports = () => { const C = hy.card('ve_spread_arms', { land: [560, 260] 
   V.foeArm(C, F1, F1.sh(-1), [6, 338], [48, 420], { open: 76, curl: 0.4 }, 0.8); V.foeArm(C, F2, F2.sh(-1), [1122, 338], [1084, 424], { open: 104, curl: 0.4, flip: true }, 0.78);
   V.axe(C, F1, F1.sh(1), [96, 330], [156, 236], -24, 90, 96, 1, 46, 17); V.axe(C, F2, F2.sh(1), [1052, 342], [984, 246], 204, 80, 96, -1, 46, 17); hit([312, 280], -52); hit([842, 290], -128);
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

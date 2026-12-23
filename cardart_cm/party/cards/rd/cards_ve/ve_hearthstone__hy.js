@@ -16,4 +16,3 @@ module.exports = () => { const C = hy.card('ve_hearthstone', { land: [420, 260] 
   D.top(['head']); PV.halo(C, [384, 206], 24, 0.7, '#e86a48'); PV.halo(C, [380, 200], 90, 0.35, '#ffc890');
   V.bright(C, 1.12, () => { R.top('f', ['hand']); R.top('n'); }, [1.04, 1, 0.93]);
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

@@ -20,4 +20,3 @@ module.exports = () => { const C = hy.card('ve_warm_hands', { land: [560, 300] }
   H.snowFall(C, 26, { seed: 9, big: 1.6 });
   return C.svg(); };
 
-module.exports = require('../parts_mx').livingSkin(module.exports);

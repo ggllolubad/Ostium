@@ -19,4 +19,3 @@ module.exports = () => { const C = hy.card('ve_chain_word', { land: [500, 300] }
   hits.forEach((h, i) => BM.knock(C, h, 38, { seed: 5 + i * 3, dir: 180, spread: 170, n: 9 }));
   return C.svg(); };
 
-module.exports = require('../parts_mx').livingSkin(module.exports);

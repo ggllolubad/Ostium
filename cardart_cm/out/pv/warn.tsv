@@ -526,3 +526,13 @@ pv_break_the_circle	f grip 9 deg off what the wrist can turn
 pv_break_the_circle	f grip 9 deg off what the wrist can turn
 pv_cranked_tight	f grip 32 deg off what the wrist can turn
 pv_cranked_tight	f grip 32 deg off what the wrist can turn
+pv_cleansing_rain	n falls 8 px short
+pv_cleansing_rain	f grip 17 deg off what the wrist can turn
+pv_cleansing_rain	n grip 28 deg off what the wrist can turn
+pv_cleansing_rain	n grip 28 deg off what the wrist can turn
+pv_cleansing_rain	n falls 8 px short
+pv_cleansing_rain	f grip 17 deg off what the wrist can turn
+pv_cleansing_rain	n grip 28 deg off what the wrist can turn
+pv_cleansing_rain	n grip 28 deg off what the wrist can turn
+pv_ordeal_by_water	n grip 26 deg off what the wrist can turn
+pv_ordeal_by_water	n grip 26 deg off what the wrist can turn

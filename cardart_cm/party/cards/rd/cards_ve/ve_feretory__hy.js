@@ -8,4 +8,3 @@ module.exports = () => { const C = hy.card('ve_feretory', { land: [640, 330] }),
   H.crisp(C, () => R.draw({ far: false, near: false }), T); B.altar(); V3.tapers(C, [[1022, 574, 120, 13], [1054, 590, 80, 14], [1088, 578, 152, 13]]); C.raw('<ellipse cx="730" cy="592" rx="300" ry="16" fill="#000" opacity="0.6" filter="url(#soft)"/>'); F.draw('lid'); F.draw('box');
   H.crisp(C, () => R.farArm(), T); H.crisp(C, () => R.top('n'), T); Z.thighBone(C, a, b, 15); H.crisp(C, () => { R.top('f', ['front']); R.top('n', ['front']); }, T); R.veins('n', 'gold', 0.9); R.heart('gold', 50, 0.6); F.draw('front');
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

@@ -16,4 +16,3 @@ module.exports = () => { const C = hy.card('ve_exhale', { land: [300, 270] }); B
   // where it leaves his lips: brightest there, over the first burst's edge
   { const u = [m[0] - 5, m[1] + 1], w = at(0.1); C.raw(`<path d="${A.ribD([u, lerp(u, w, 0.5), w], [2.4, 6, 13], 24, 0.1, 3)}" fill="#ffffff" opacity="0.75" filter="url(#soft)"/>`); for (const [y, l] of [[-6, 1], [-2, 1.25], [2, 1.1], [6, 0.9]]) { const e2 = lerp(u, w, l); C.raw(`<path d="${A.ribD([u, [(u[0] + e2[0]) / 2, (u[1] + e2[1]) / 2 + y * 0.8], [e2[0], e2[1] + y * 1.9]], [1, 2, 0.4], 20, 0, 3)}" fill="#ffffff" opacity="0.9"/>`); } }
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

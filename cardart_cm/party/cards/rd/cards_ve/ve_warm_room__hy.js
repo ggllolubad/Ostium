@@ -24,4 +24,3 @@ module.exports = () => { const C = hy.card('ve_warm_room', { land: [690, 380] })
   V.shade(C, 946, 588, 130, 12, 0.6); H.crisp(C, () => R.draw(), { k: 1.14, tint: [1.08, 1, 0.88] }); H.forkIron(C, a, b, 11); H.crisp(C, () => { R.top('f', ['hand']); R.top('n', ['hand']); }, { k: 1.14, tint: [1.08, 1, 0.88] });
   for (const [x, y, h] of [[92, 112, 90], [262, 112, 90], [200, 230, 70]]) C6.softSmoke(C, Array.from({ length: 9 }, (_, i) => [x + Math.sin(i * 1.7) * 20 + i * 3, y - i * h / 8, 20 + i * 3]), { cols: ['#8c8078', '#e4d4c0', '#fff4dc'], op: 0.5, tear: 50, seed: x });
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

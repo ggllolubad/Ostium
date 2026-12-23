@@ -15,4 +15,3 @@ module.exports = () => { const C = hy.card('ve_sealed_skin', { land: [600, 250] 
   FX1.openArm(C, F, F.sh(-1), [96, 392], [64, 306], 0.86, { turn: -8 });
   H.snappedBlade(C, [552, 148], -148, 118, 25, 'tip'); PV.halo(C, [h[0] - 26, h[1]], 70, 0.8, '#fff0c0'); H.steelBits(C, [h[0] - 34, h[1] - 2], 200, 96, {});
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

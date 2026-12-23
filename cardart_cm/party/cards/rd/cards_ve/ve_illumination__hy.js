@@ -13,4 +13,3 @@ module.exports = () => { const C = hy.card('ve_illumination', { land: [330, 150]
   C6.inked(C, () => R.draw(), { k: 1.16, w: 3.6 });
   { const p = [306, 176]; C.raw(`<circle cx="${p[0]}" cy="${p[1]}" r="17" fill="#fff0b0" opacity="0.8" style="filter:blur(6px)"/><circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#ffffff" style="filter:blur(2px)"/>`); for (let i = 0; i < 6; i++) { const a = -2.05 + i * 0.2, r0 = 78, r1 = 94 + (i * 37 % 5) * 7; C6.L(C, [[p[0] + Math.cos(a) * r0, p[1] - 8 + Math.sin(a) * r0], [p[0] + Math.cos(a) * r1, p[1] - 8 + Math.sin(a) * r1]], 4, '#fff4c8', 0.9); } }
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

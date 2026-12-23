@@ -16,4 +16,3 @@ module.exports = () => { const C = hy.card('ve_mothers_place', { land: [660, 420
   // the taper from his fist down to the last bowl
   const h = [424, 418], e = [482, 498]; D.taper(C, lerp(h, e, -0.42), e, 9); V.bright(C, 1.16, () => R.top('n', ['hand']), [1.05, 1, 0.92]);
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

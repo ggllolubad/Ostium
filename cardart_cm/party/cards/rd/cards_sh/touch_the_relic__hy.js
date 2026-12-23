@@ -14,4 +14,3 @@ module.exports = () => { const C = hy.card('touch_the_relic', { land: [470, 330]
   // the frost: out of the ridge under his fingers, then up to the shield
   for (const [x, a, l, b, sd] of [[-10, -60, 60, 40, 3], [14, -34, 96, -14, 4], [30, -80, 64, 50, 5], [44, 10, 60, -40, 6], [54, -40, 130, -4, 7], [70, -66, 90, 30, 8], [66, 20, 54, 30, 9]]) H.frond(C, [top[0] + x, top[1] + 2], a, l, { seed: sd, bend: b, w: 5 });
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

@@ -18,4 +18,3 @@ module.exports = () => { const C = hy.card('ve_other_half', { land: [250, 300] }
   H.hooked(C, [760, 114], -8, 1.1, { col: '#b69378' });
   C6.inked(C, () => R.draw({ far: false }), { k: 1.12, tint: [1.05, 1, 0.92], w: 4 });
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

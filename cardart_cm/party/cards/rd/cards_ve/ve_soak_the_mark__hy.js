@@ -18,4 +18,3 @@ module.exports = () => { const C = hy.card('ve_soak_the_mark', { land: [470, 200
   X.scallop(C, sh, 222, 116, { sp: 56, n: 11 }); H.crisp(C, () => R.top('f', ['front']), { k: 1.13 });
   B.noWash(C, () => E6.hit6(C, 'water', cr, 58, { dir: [0, 1], avoid: F.eyesAt, seed: 9 })); void lerp;
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

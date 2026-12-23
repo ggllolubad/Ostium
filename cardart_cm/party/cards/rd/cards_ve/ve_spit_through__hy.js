@@ -12,4 +12,3 @@ module.exports = () => { const C = hy.card('ve_spit_through', { land: [440, 270]
   [[402, 246, 7], [376, 270, 9], [352, 238, 6], [330, 262, 8], [396, 306, 7], [262, 190, 6], [318, 292, 6], [420, 214, 6], [364, 208, 5], [500, 330, 6], [470, 352, 5], [540, 306, 5]].forEach(([x, y, z], i) => F9.flungDrop(C, [x, y], i > 8 ? 120 : 172 - (i % 3) * 7, z)); void e;
   B.noWash(C, () => E6.hit6(C, 'water', [276, 300], 24, { dir: [-1, 0.2], seed: 4 })); B.noWash(C, () => E6.hit6(C, 'water', [164, 178], 30, { dir: [-1, 0.1], avoid: F.eyesAt, seed: 9 }));
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

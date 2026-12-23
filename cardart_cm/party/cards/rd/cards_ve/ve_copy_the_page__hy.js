@@ -20,4 +20,3 @@ module.exports = () => { const C = hy.card('ve_copy_the_page', { land: [470, 340
   // the thumbs, on the face of the sheet
   for (const h of ['n', 'f']) { const w = R['wr_' + h], L = R['hs_' + h], a = R['ha_' + h] * Math.PI / 180, q = (x, y) => [w[0] + (Math.cos(a) * x + Math.sin(a) * y) * L, w[1] + (Math.sin(a) * x - Math.cos(a) * y) * L]; V.bright(C, 1.1, () => B.thumbOn(C, q(0.2, -0.2), q(0.74, -0.3), 12)); }
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

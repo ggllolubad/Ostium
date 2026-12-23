@@ -18,4 +18,3 @@ module.exports = () => { const C = hy.card('ve_warm_breath', { land: [430, 300] 
   H.crisp(C, () => { R2.top('n', ['hand']); R2.top('f', ['front']); }, { k: 1.12 }); H.crisp(C, () => S.hand('n'), { k: 1.14 });
   F9.steamUp(C, [pc[0] + 4, pc[1] - 54], 200, 96, { seed: 5, lean: 0.16, op: 0.85 });
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

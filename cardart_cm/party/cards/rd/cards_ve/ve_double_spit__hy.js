@@ -23,4 +23,3 @@ module.exports = () => { const C = hy.card('ve_double_spit', { land: [760, 260] 
   C.raw(`<path d="${A.ribD([[c.lip[0] + 3, c.lip[1] + 2], [c.lip[0] + 5, c.lip[1] + 30], [c.lip[0] + 6, c.lip[1] + 62]], [4, 1.6, 2.4], 20, 0, 3)}" fill="#f8a030" opacity="0.85"/>`);
   B.dreg(C, [c.lip[0] + 6, c.lip[1] + 74], 14, 'fire');
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

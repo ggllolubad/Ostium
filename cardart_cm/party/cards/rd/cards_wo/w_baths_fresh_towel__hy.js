@@ -22,4 +22,3 @@ module.exports = () => { const C = hy.card('w_baths_fresh_towel', { land: [340, 
   G.clothRoll(C, [[520, 402], [548, 432], [560, 452]], [16, 13, 13], [18, 74], { col: '#d8cab6', dark: '#5a4a3c', lite: '#fffaf0', turns: 4 });
   v.draw();
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

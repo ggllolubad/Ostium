@@ -18,4 +18,3 @@ module.exports = () => { const C = hy.card('w_coast_breaking_sea', { land: [420,
   G.shade(C, 1000, 604, 130, 12, 0.7);
   const R = M4.monk(C, { torso: 24, head: -14 }, { at: [1010, 468], scale: 0.76, mirror: true, legs: { n: { a: [1084, 590], k: [1018, 588] }, f: { a: [926, 572] } }, lit: { dx: 5, dy: 4, rim: '#d8f4ec' } }, { n: { to: [874, 476], flat: true, flip: true, point: 176, bend: 1, len: 1.12, hand: 88 }, f: { to: [862, 398], open: true, view: 'back', point: 176, bend: 1, len: 1.15, spread: 0.12, hand: 82 } }); R.draw();
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

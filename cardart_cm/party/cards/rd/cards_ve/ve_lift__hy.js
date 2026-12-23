@@ -25,4 +25,3 @@ module.exports = () => { const C = hy.card('ve_lift', { land: [560, 260] }), lit
   for (const [x, y, gg, l, w, sd] of [[508, 236, -20, 24, 14, 3], [530, 196, 40, 30, 17, 5], [634, 176, -50, 26, 15, 9], [600, 378, 70, 24, 13, 11], [530, 366, 20, 18, 10, 13]]) EL.chunk(C, [x, y], gg, l, w, { seed: sd });
   return C.svg(); };
 
-module.exports = require('../parts_mx').livingSkin(module.exports);

@@ -20,4 +20,3 @@ module.exports = () => {
   { const B = G.BOLT(s * 1.7), z = P1(e1 - 3), out = 76; C.raw('<g filter="url(#fig)">'); A.bolt(C, P1(e1 + out), u, B.L, { w: B.w, head: 'iron', keep: [0, out + 2] }); C.raw('</g>'); C.raw(`<path d="M${P1(e1).map(f)}L${P1(e1 + out * 0.5).map(f)}" stroke="#8a120c" stroke-width="${f(B.w * 0.62)}" stroke-linecap="round" opacity="0.9"/>`); S.gore(C, z, 0.8, { runs: [[3, 96, 3.4], [-8, 34, 2.6]], seed: 5 }); for (const [d, dy, k] of [[34, 22, 3.6], [58, 34, 3], [92, 26, 3.4]]) P.bloodDrop(C, [z[0] + u[0] * d, z[1] + u[1] * d + dy], k); }
   return C.svg();
 };
-module.exports = require('../parts_mx').livingSkin(module.exports);

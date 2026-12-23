@@ -11,4 +11,3 @@ module.exports = () => { const C = hy.card('ve_swallow_whole', { land: [600, 460
   [['toxin', 310, 470], ['water', 358, 462], ['fire', 406, 456], ['lightning', 452, 452], ['frost', 494, 452], ['void', 536, 456]].forEach(([c, x, y], i) => { const e = [palm[0] - 34 + i * 13, palm[1] + 16], s = (i % 2 ? 1 : -1) * 16; PV.halo(C, [x, y], 34, 0.7, G.CX[c][3]); G.strand(C, [[x, y + 4], [x + s * 0.6, y - 40], [x + (e[0] - x) * 0.45 - s, y - 90], [x + (e[0] - x) * 0.8 + s * 0.4, (y - 90 + e[1]) / 2], e], 10, c, { seed: i + 3 }); });
   R.shadow(810, 592, 170); H.crisp(C, () => X.kneel(C, R, [694, 560], 588), { k: 1.14, tint: [1.04, 1, 0.94] });
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

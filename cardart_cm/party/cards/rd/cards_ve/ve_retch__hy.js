@@ -21,4 +21,3 @@ module.exports = () => { const C = hy.card('ve_retch', { land: [540, 330] }), G 
   const l = D.lip; H.courseStream(C, [[l[0] - 8, l[1] - 5], [l[0] + 5, l[1] + 10], [l[0] + 8, l[1] + 44], [l[0] + 3, l[1] + 84], [l[0] + 7, st[1] - 22], [l[0] + 4, st[1] - 4]], [14, 9, 5.6, 4.4, 4, 7], 'toxin', { seed: 13, beads: 7, tear: 5 });
   H.torn(C, () => C.raw(`<ellipse cx="${st[0] + 8}" cy="${st[1] - 1}" rx="62" ry="8" fill="#8cd434"/><ellipse cx="${st[0] + 6}" cy="${st[1] - 2}" rx="38" ry="5" fill="#f0ffb8"/>`), { k: 14, blur: 0.8 });
   return C.svg(); };
-module.exports = require('../parts_mx').livingSkin(module.exports);

@@ -8,5 +8,5 @@ module.exports = () => { const C = hy.card('bm_wait_for_it', { land: [560, 330] 
   const F = { L, lit, glow: 0.12, rimW: 4.4, shadow: false }, M0 = B2.F0(C, F); C.raw('<ellipse cx="270" cy="580" rx="150" ry="17" fill="#000" opacity="0.6" style="filter:blur(6px)"/>');
   BM.foeLeg(C, M0, [226, 382], [300, 440], [266, 508], 60, 0.92); BM.foeLeg(C, M0, [196, 378], [160, 456], [78, 480], 110, 0.92);
   const M = Y.foe(C, [[196, 434], [212, 366], [240, 298], [276, 236], [304, 198]], 0.92, 1, { ...F, eyes: 'wide', seed: 6, head: 2, w: [84, 92, 92, 84, 42] }); B2.tails(C, M, [130, 410], [250, 450], 160, 120, { n: 5, seed: 5, bend: 0.4 });
-  M.arm([290, 270], [366, 322], [424, 276], 'open'); M.cleaver([226, 250], [150, 214], [180, 142], -46, 1);
+  M.arm([290, 270], [366, 322], [424, 276], 'open'); M.cleaver([226, 250], [150, 214], [180, 142], -84, -1);
   BM.shade(C, 880, 600, 180); const b = BM.bill(C, [716, 306], [1108, 60], { side: -1, k: 0.9, hk: 1.45 }), P = BM.man(C, { at: [888, 400], scale: 0.9, mirror: true, pose: { torso: 4, head: 2 }, feet: { n: [1010, 588], f: [760, 592] }, bill: b, n: 0.5, f: 0.16, lit, dx: -5, noBill: true, el: { n: 1 } }); P.putWith(b); B7.sandMotes(C, [590, 330], 170, 46, { seed: 9 }); return C.svg(); };
