@@ -5,7 +5,10 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 1.5 dead_cart cold_star
-figures --px 1.5 struck_shepherd frozen_saint frozen_halberdier
-figures --px 1.5 silent_singers snow_house_builder
-figures --px 2 lemming_drift
+look rooms barrow_boss barrow_hall barrow_mound barrow_tomb baths_boss baths_cistern baths_furnace baths_pool belfry brine_grotto
+look rooms coast_boss coast_cliffs coast_cove coast_light crypt_stair crypt_vault fleet_boss fleet_deck fleet_hold fleet_ice
+look rooms foundry_boss foundry_floor foundry_mould foundry_roof garden_boss garden_grove garden_heart garden_hedge garden_walk hive_boss
+look rooms hive_brood hive_comb hive_road hive_spires mire_bog mire_boss mire_drown mire_hut nave ossuary
+look rooms pits_boss pits_chapel pits_shaft pits_vent pyre_boss pyre_crypt pyre_nave pyre_stake rime_boss rime_breach
+look rooms rime_crevasse rime_glacier rime_hall silence_boss silence_camp silence_rift silence_shrine silence_tundra sky_boss sky_choir
+look rooms sky_gate sky_ruins sky_throne spire_boss spire_dome spire_orrery spire_stair spire_top stair throne
