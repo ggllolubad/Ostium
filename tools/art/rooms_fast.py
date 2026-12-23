@@ -22,14 +22,16 @@ def up(f):
             Y = (np.arange(y, min(H, y + 120)) + .5) * hh / H - .5; y0 = np.clip(np.floor(Y).astype(int), 0, hh - 2); fy = np.clip(Y - y0, 0, 1).astype('f4')[:, None, None]; ny = np.clip(np.rint(Y).astype(int), 0, hh - 1)
             a0, a1 = y0[0], y0[-1] + 2; C = np.array(G[a0:a1]); r = y0 - a0; A, B, D, E = C[r][:, x0], C[r][:, x0 + 1], C[r + 1][:, x0], C[r + 1][:, x0 + 1]; N = C[np.clip(ny - a0, 0, len(C) - 1)][:, nx]
             zs = np.stack([A[..., 0], B[..., 0], D[..., 0], E[..., 0]], -1); same = (A[..., 4] == B[..., 4]) & (A[..., 4] == D[..., 4]) & (A[..., 4] == E[..., 4]) & (zs.max(-1) - zs.min(-1) < .015 * zs.max(-1)) & ((A[..., 1:4] * E[..., 1:4]).sum(-1) > .8) & ((B[..., 1:4] * D[..., 1:4]).sum(-1) > .8)
-            L = (A * (1 - fx) + B * fx) * (1 - fy) + (D * (1 - fx) + E * fx) * fy; np.where(same[..., None], L, N).astype('<f4').tofile(o)
+            L = (A * (1 - fx) + B * fx) * (1 - fy) + (D * (1 - fx) + E * fx) * fy; L[..., 4] = N[..., 4]; np.where(same[..., None], L, N).astype('<f4').tofile(o)
     del G; os.replace(f + '.n', f)
 env = dict(os.environ)
 DST = R + 'assets/art/rooms/' if not crop else T
 for g in '012':
     for e in 'gr': up(f'{b}.g{g}.{e}')
 for g, l in zip('012', ('far', 'mid', 'fore')):
-    s.run([sys.executable, SC + 'room3/ink.py', f'{b}.g{g}', f'{b}.i{g}.png', str(S), g, b + '.look.json', *crop[:2]], check=True, stdout=s.DEVNULL, env=env)
+    for go in range(4):   # OpenCV 5's remap fails now and then for no reason of ours: the march took twenty minutes, so try the pen again
+        if not s.run([sys.executable, SC + 'room3/ink.py', f'{b}.g{g}', f'{b}.i{g}.png', str(S), g, b + '.look.json', *crop[:2]], stdout=s.DEVNULL, env=env).returncode: break
+    else: sys.exit('ink failed: ' + room)
     im = Image.open(f'{b}.i{g}.png'); im = im.convert('RGB' if l == 'far' else 'RGBA'); im.save(f'{DST}{room}_{l}.webp', quality=88, method=5)
 for f in os.listdir(T):
     if f.startswith(room + '.') and not f.endswith('.webp'): os.remove(T + f)
