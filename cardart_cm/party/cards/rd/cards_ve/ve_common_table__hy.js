@@ -7,10 +7,11 @@ module.exports = () => { const C = hy.card('ve_common_table', { land: [820, 400]
   const P = BM.man(C, { at: [388, 456], scale: 0.86, pose: { torso: 3, head: 0 }, n: [500, 318], f: [492, 384], noBill: true, lit, dx: 5 });
   const al = U.fit(C, 'alchemist', { torso: 6, head: 8 }, { at: [690, 456], scale: 0.88, mirror: true, hide }, { n: [590, 322], f: [600, 384] });
   D.put(); P.put(); const lt = fn => BM.litUp(C, fn, { dx: 5, dy: 4, rim: lit }); lt(() => al.draw());
-  // what each holds: a cup, a piece of bread, a spoon
+  // what each holds: a cup, a piece of bread, an apple
   V.beaker(C, [298, 278], 10, 0.6, {}); lt(() => D.top(['hand_n']));
   B.hunk(C, [512, 300], 24, -30); P.over(['fist_n']);
-  B.tableSpoon(C, [588, 350], [604, 262], 7, '#8a5a30'); lt(() => al.top(['hand_n']));
+  // an apple with a bite out of it, held low before his breast, clear of his face
+  { const [x, y] = [594, 304], z = 21, o = [[0, -0.82], [0.42, -1], [0.9, -0.62], [1, 0.1], [0.68, 0.86], [0.2, 1], [-0.2, 0.98], [-0.66, 0.86], [-0.94, 0.5], [-0.72, 0.36], [-0.5, 0.2], [-0.46, -0.04], [-0.56, -0.16], [-0.44, -0.36], [-0.5, -0.56], [-0.78, -0.72], [-0.48, -0.98]].map(([u, v]) => [x + u * z, y + v * z]); V.P(C, K.smooth(o, true, 0.8), V.grad(C, [[0, '#8a2018'], [0.6, '#c83c28'], [1, '#f08050']], { x1: x - z, x2: x + z, y2: 0 }), `stroke="${INK}" stroke-width="4.4"`); V.P(C, K.smooth([[-0.76, -0.7], [-0.5, -0.56], [-0.44, -0.36], [-0.56, -0.16], [-0.46, -0.04], [-0.5, 0.2], [-0.72, 0.36], [-0.9, 0.48], [-0.5, 0.5], [-0.2, 0.3], [-0.08, -0.06], [-0.16, -0.44], [-0.4, -0.72]].map(([u, v]) => [x + u * z, y + v * z]), true, 0.6), '#f8ecc4', `stroke="#6a3a1c" stroke-width="1.8"`); C.raw(`<path d="M${x},${y - z * 0.8}q1,-9 7,-13" stroke="#3a2414" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M${x + 9},${y - 10}q6,5 6,12" stroke="#ffd8b8" stroke-width="3" fill="none" stroke-linecap="round"/>`); } lt(() => al.top(['hand_n']));
   const LT = { dx: 7, rim: '#ffe8b0' };
   const R = M.monk(C, { torso: 6, head: 12 }, { at: [962, 452], scale: 0.98, mirror: true, legs: null, lit: LT }, { n: { to: [898, 420], open: true, view: 'back', point: 170, bend: 1, drop: 34, len: 1.02, curls: [0.3, 0.35, 0.4, 0.5] }, f: { to: [806, 288], open: true, view: 'palm', point: -112, bend: 1, drop: 22, roll: 0.6, fold: [2, 3], spread: 0.04 } });
   // his raised arm, inked dark along its light side (it stands before a bright sky): whole behind him, then again where his own glow would wash it out

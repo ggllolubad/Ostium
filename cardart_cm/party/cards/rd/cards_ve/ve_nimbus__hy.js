@@ -14,6 +14,6 @@ module.exports = () => { const C = hy.card('ve_nimbus', { land: [560, 200] }), l
   const b = BM.bill(C, [784, 640], [784, 60], { side: 1, k: 0.79, hk: 1.3 }), P = BM.man(C, { at: [700, 416], scale: 0.79, pose: { torso: 0, head: -2 }, feet: { n: [672, 646], f: [736, 642] }, bill: b, n: 0.5, f: 0.66, lit, dx: -5, noBill: true });
   C6.inked(C, () => { P.put(); b.put(); P.over(['fist_f', 'fist_n']); }, { k: 1.1, tint: [1.04, 1, 0.92] });
   const lt = { dx: 5, rim: lit }, R = M.monk(C, { torso: 0, head: 0 }, { at: [556, 424], scale: 0.86, lit: lt }, { n: { to: [596, 326], open: true, view: 'back', point: -24, bend: 1, drop: 44, curls: [0.1, 0.12, 0.16, 0.2] }, f: { to: [566, 338], open: true, view: 'back', point: 206, bend: -1, drop: 36, curls: [0.1, 0.12, 0.16, 0.2] } });
-  C6.inked(C, () => { R.draw(); lt.dx = 2; lt.dy = 2; lt.rim = '#d8b480'; R.top('f'); R.top('n', ['mouth', 'fore', 'hand']); }, { k: 1.16, tint: [1.05, 1, 0.92], w: 4 });
+  C6.inked(C, () => { R.draw(); lt.dx = 2; lt.dy = 2; lt.rim = '#d8b480'; R.top('f'); R.top('n'); }, { k: 1.16, tint: [1.05, 1, 0.92], w: 4 });
   H.blackRain(C, dry, { n: 330, seed: 9 });
   return C.svg(); };

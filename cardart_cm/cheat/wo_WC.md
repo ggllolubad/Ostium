@@ -12,3 +12,4 @@
 - Pavise: PV.paviseFace(C, x, w, () => top, foot) paints soil under itself: clip it at the foot.
 - seer's arm over a rail: R.draw(), rail, R.wrap(() => R.arm('n')).
 - Stances: BM pick stroke down-left; BM low thrust with a faggot; BM two-fisted chop out in front; BW behind a rail; BW maul at arm's length; BW + PV shoulder to shoulder; OR bent over a rail; OR palm on a table; EL crouched, hand down; VE staff planted; DU level blade mirrored; AL tying at a nape.
+- Repairs m76: no outlined orange crack ribbon in a far wall (lightning, cord). seer bent over a rail: torso 48, f with front: 1; draw all of her, the rail, then R.arm / R.hand of both arms clipped below the rail line, without 'fig' halo. BM.bill side -1 = edge down when he faces left. M4.man's glow greys a man in front of him: see vinegar_rag for his glow left out. BM haft past the near fist: over(['fist_f', 'arm_n', 'fist_n']), never 'arm_f' over it.

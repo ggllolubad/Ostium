@@ -3,6 +3,7 @@
 // Close. Anchor: the riser's face. Layers: stair -> lantern -> eight signs, ninth not quite closed -> chalk dust -> him from the right -> the chalk in his fingers, its tip on the brim.
 const K = require('../r2kit'), P4 = require('../parts_pv4'), U = require('../parts_du2'), V3 = require('../parts_ve3'), PV = require('../parts_pv'), H = require('../parts_sh2'), { hy } = K;
 module.exports = () => { const C = hy.card('chalk_the_names', { land: [404, 300] }); H.tombStair(C, { lamp: [404, 306] });
+  for (const [x, y, k, a, fl] of [[104, 316, 0.46, -5, false], [986, 170, 0.32, 7, true]]) { H.shade(C, x, y + 1, 44, 7, 0.7); require('../parts_al').skull(C, [x, y - 22], k, { a, flip: fl, col: '#c8b48c', detail: false, jaw: false }); }
   H.shade(C, 410, 324, 70, 9, 0.7); H.mute(() => V3.handLantern(C, [404, 196], 1.12)); PV.halo(C, [404, 276], 170, 0.35, '#ffd080');
   const N = ['door', 'blade', 'bill', 'flask', 'flame', 'eye', 'bell', 'mirror'], y = 432, X = i => 58 + i * 82, hat = [X(8) + 10, y];
   H.chalk(C, () => { N.forEach((n, i) => H.chalkSign(C, n, [X(i), y + [2, -4, 0, 5, -2, 3, -3, 2][i]], 0.95, { w: 7.6, a: [-2, 3, 1, -3, 2, 0, -2, 1][i] })); H.chalkSign(C, 'hat', hat, 1.0, { w: 7.6, part: 0.8 }); });

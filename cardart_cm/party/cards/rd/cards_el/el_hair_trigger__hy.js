@@ -7,11 +7,11 @@ module.exports = (course = 'fire') => {
   const C = hy.card('el_hair_trigger', { land: [760, 300], course }), cl = M.CC[course][3], w = P.watchShop(C, {}), vd = course === 'void';
   const o = [566, 432], hair = [408, 368], end = [716, 322], S = P.brassSnap(C, o, { hair, armTo: end });
   const F = P.foe10(C, null, [], { p: [904, 690], k: 1.2, lit: cl, L: [620, 320], glow: 0.34, shadow: false, rimW: 4, alw: 4, bend: [0, 0, 0, -10, -14], dy: [0, 0, 3, 8, 12], face: -1, head: -12, eyes: 'wide', seed: 6, far: { sh: [54, -236], el: [118, -262], wr: [124, -356], hand: 'open' } });
-  const h = F.at(20.4, 0.7); F.solid(() => P.take10(C, course, F, [h[0] + 26, h[1] + 92], 56, { seed: 6 }), { cut: 430 });
+  const h = F.at(20.4, 0.7); F.solid(() => P.take10(C, course, F, [h[0] + 74, h[1] + 14], 30, { seed: 6 }), { cut: 430 });
   const a = -10, k = 0.66, H0 = E4.handPoint(C, [0, 0], a, k, { course }), wr = [hair[0] - 5 - H0.tip[0], hair[1] + 2 - H0.tip[1]];
   const m = M.mage(C, { torso: -4, head: 6 }, { at: [14, 640], scale: 1.42, course }, { n: { to: wr, grip: 0, bend: 1, len: 1.0 }, f: { to: [296, 566], grip: -14, bend: 1, len: 1.12 } });
   m.draw({ near: false, far: false }); w.bench(); S.base(); m.top('f', ['mouth', 'fore', 'sleeve'], true); m.top('f', ['hand']);
-  F.front([6, -226], [-34, -128], [-94, -88], 'open', true);
+  F.front([6, -226], [-34, -128], [-94, -88], 'open', true); P.armLine(C, F, [6, -226], [-34, -128]);
   F.solid(() => M.light(C, course, h, 300, 0.7), { cut: 430 }); m.draw({ near: false, far: false }); m.eye();
   S.hairWire(); PV.halo(C, hair, 44, 0.8, cl);
   const H = E4.handPoint(C, wr, a, k, { course }), Sl = E6.sleeve6(C, m.el_n, wr, a, 30 * 1.0, {}); P.graded(C, () => { Sl.back(); H.draw(); Sl.front(); }, 0.98); m.top('n', ['sleeve']); m.only(['head']); m.eye();

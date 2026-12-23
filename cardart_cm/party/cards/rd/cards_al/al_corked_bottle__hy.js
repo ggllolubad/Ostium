@@ -16,7 +16,7 @@ module.exports = () => {
   // the foe: its head knocked back
   const M = Z.foe(C, [904, 880], 800, { k: 1.06, face: -1, head: -11, bend: [0, 0, 0, 4, 12], L: [560, 200], lit, glow: 0.28, eyes: 'wide', seed: 6, back: { s: -0.7, el: [1040, 400], wr: [1078, 296], a: -84, kind: 'axe', L: 98, side: -1 } }), hit = M.H(36, -98);
   // the foam, lit as it flies: pale at the bottle's mouth, burning by the time it is half way, breaking over hood and breast
-  const B = [372, 282], ba = -10, X0 = new (require('../kit').Card)('x', { back: false }), G = W.stoneBottle(X0, B, ba, 0.98), m = G.mouth, bd = hit[0] - 40;
+  const B = [396, 304], ba = -10, X0 = new (require('../kit').Card)('x', { back: false }), G = W.stoneBottle(X0, B, ba, 0.98), m = G.mouth, bd = hit[0] - 40;
   { const fo = (a, b, w, sd) => A.ribD([[m[0] - 8, m[1] + 1], [m[0] + a, m[1] - a * 0.18], [m[0] + b, m[1] - b * 0.24]], w, 40, 0.3, sd); A3.wetMass(C, [fo(70, 176, [13, 22, 26, 3], 7), fo(60, 132, [12, 26, 4], 9)], { body: '#f6dca0', low: '#d89a48', lite: '#ffffff', deep: '#8a5018', tear: 14, seed: 4 });
     const L = [], bb = (x, y, z) => C.raw(`<circle cx="${f(x)}" cy="${f(y)}" r="${f(z)}" fill="#fff2d0" stroke="#d8a058" stroke-width="1.1"/><circle cx="${f(x - z * 0.3)}" cy="${f(y - z * 0.3)}" r="${f(z * 0.3)}" fill="#ffffff"/>`); void L; for (let i = 0; i < 90; i++) { const t = r(), x = m[0] + t * 170, w = (11 + 15 * Math.sin(Math.min(1, t * 1.5) * 1.57)) * (t > 0.7 ? (1 - t) / 0.3 : 1); bb(x, m[1] - (x - m[0]) * 0.2 + (r() * 2 - 1) * w, 2.4 + r() * 4.4); } }
   const u = [hit[0] - m[0], hit[1] - m[1]], P = (t, o) => [m[0] + u[0] * t - u[1] * o / 380, m[1] + u[1] * t + u[0] * o / 380], wy = Math.atan2(u[1], u[0]) / Z.D2;
@@ -29,5 +29,5 @@ module.exports = () => {
   PV.halo(C, hit, 60, 0.8, '#fff0c0'); for (const [a, l] of [[-128, 34], [-88, 44], [-46, 38], [-6, 30], [44, 26]]) Z.line(C, [[hit[0] + Math.cos(a * Z.D2) * 27, hit[1] + Math.sin(a * Z.D2) * 27], [hit[0] + Math.cos(a * Z.D2) * (27 + l), hit[1] + Math.sin(a * Z.D2) * (27 + l)]], 4.6, '#fff6d8', 0.95);
   W.corkShot(C, [hit[0] - 18, hit[1] + 3], -8, 0.86);
   // him, close
-  const R = Z.al(C, { torso: 4, head: 2 }, { at: [146, 588], scale: 1.36, ground: false, lit: { dx: 6, dy: 4, rim: lit } }, { n: { to: [G.P(-6, 92)[0], G.P(-6, 92)[1] + 8], hand: 'under' }, f: { to: [G.neck[0] + 4, G.neck[1] + 26], hand: 'clasp', span: 1.62, front: true, turn: -34 }, both: Q => W.stoneBottle(Q, B, ba, 0.98) }); R.put();
+  const R = Z.al(C, { torso: 6, head: 0 }, { at: [150, 588], scale: 1.36, ground: false, lit: { dx: 6, dy: 4, rim: lit } }, { n: { to: [G.P(-6, 92)[0], G.P(-6, 92)[1] + 8], hand: 'under' }, f: { to: [G.neck[0] + 4, G.neck[1] + 26], hand: 'clasp', span: 1.62, front: true, turn: -34 }, both: Q => W.stoneBottle(Q, B, ba, 0.98) }); R.put();
   return C.svg(); };

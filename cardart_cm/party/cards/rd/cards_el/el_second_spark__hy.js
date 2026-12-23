@@ -7,7 +7,7 @@ module.exports = (course = 'fire') => {
   const po = c.P(-1.78, 0, zo), pm = c.P(-0.78, 0, z), pf = c.P(1.52, 0, z), top = [578, 96];
   X.contact(C, po, 0.7); const g1 = [po[0] + 48, po[1] - 246], g2 = [po[0] + 74, po[1] - 318], pole = [[po[0] + 14, po[1] + 4], g1, g2, [po[0] + 122, po[1] - 422], [420, 58], [512, 46], [566, 66], top];
   const O = Or.seer(C, { at: [po[0], po[1] - 300 * so], scale: so, torso: 3, head: -4, lit: { dx: -5, dy: 3, rim: cl } }, { n: { to: g1, hand: 'fist', abs: 20 }, f: { to: g2, hand: 'fist', abs: 20 } }); O.draw({ mid: () => { X.crookPole(C, pole); O.over('f', ['index', 'middle', 'ring', 'little']); } }); O.over('n', ['index', 'middle', 'ring', 'little']);
-  const L = X.bigLantern(C, course, [top[0] + 2, top[1] + 4], 1.02); L.back(); M.lick(C, course, [L.wick[0], L.wick[1] + 2], 58, { seed: 4 });
+  const L = X.bigLantern(C, course, [top[0] + 2, top[1] + 4], 1.02); L.back(); if (course === 'water' || course === 'toxin') X.wetFlame(C, course, [L.wick[0], L.wick[1] + 2], 58); else M.lick(C, course, [L.wick[0], L.wick[1] + 2], 58, { seed: 4 });
   const base = { L: [640, 230], lit: cl, glow: 0.36, face: -1, eyes: 'wide' }, from = L.Q(34, 118);
   const beam = (a, b, w, op) => C.raw(`<path d="${PL([[from[0], from[1] - 24], [a[0], a[1]], [b[0], b[1]], [from[0], from[1] + 24]])}" fill="${X.grad(C, [[0, X.mix(cl, '#ffffff', 0.4), op], [1, cl, 0]], 'x1="0" y1="0" x2="1" y2="0"')}" ${SOFT}/>`); beam([1130, 60], [1130, 520], 0, 0.6); beam([1130, 200], [1130, 420], 0, 0.4);
   const h0 = [pf[0] - 38, pf[1] - 250], w = { water: 46, toxin: 46, void: 52 }[course], q = [from, [690, 192], [764, 240], [h0[0] + 6, h0[1]]];
@@ -17,7 +17,7 @@ module.exports = (course = 'fire') => {
   const h = F.at(16, 0.68); solid(C, F, () => { E6.take6(C, course, F, { c: [h[0] + 22, h[1] + 96], r: 60 }, { seed: 5 }); }); F.arm([26, -268], [-52, -290], [-66, -376], 'open'); solid(C, F, () => E6.hit6(C, course, h, 60, { dir: [1, 0.3], seed: 5, avoid: F.keep(46) })); F.eyes();
   const a = -4, kh = 0.29, H0 = E4.handPoint(C, [0, 0], a, kh, { course }), wr = [L.wick[0] - 7 - H0.tip[0], L.wick[1] - H0.tip[1]];
   X.contact(C, pm, 0.8); const m = him7(C, c, [-0.78, z], { torso: 6, head: -4 }, { course, legs: { n: -66, f: 70 }, hipY: 288, lit: { dx: -6, dy: 3, rim: cl } }, (o, s) => ({ n: { to: wr, open: true, bend: 1, len: 1.12 }, f: { to: [o[0] + 74 * s, o[1] - 34 * s], grip: 40, bend: 1 } }));
-  m.draw({ near: false }); m.eye(); m.top('n', ['mouth', 'fore']); E9.graded(C, () => E4.handPoint(C, wr, a, kh, { course }).draw()); m.top('n', ['sleeve']); m.veins('n'); PV.halo(C, L.wick, 26, 0.9, X.mix(cl, '#ffffff', 0.5)); M.lick(C, course, [L.wick[0] + 1, L.wick[1] + 3], 34, { seed: 9 });
+  m.draw({ near: false }); m.eye(); m.top('n', ['mouth', 'fore']); E9.graded(C, () => E4.handPoint(C, wr, a, kh, { course }).draw()); m.top('n', ['sleeve']); m.veins('n'); PV.halo(C, L.wick, 26, 0.9, X.mix(cl, '#ffffff', 0.5)); if (course !== 'water' && course !== 'toxin') M.lick(C, course, [L.wick[0] + 1, L.wick[1] + 3], 34, { seed: 9 });
   return C.svg();
 };
 module.exports.courses = true;

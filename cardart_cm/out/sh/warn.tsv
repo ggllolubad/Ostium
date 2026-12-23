@@ -29,3 +29,6 @@ step_through	anatomy: ankle_n turned -63 degrees from rest (allowed -50..50)
 step_through	anatomy: ankle_f turned 54 degrees from rest (allowed -50..50)
 zz_sc2	head 945,205,1198,541 not wholly in the window
 zz_sc2	anatomy: elbow_f at -176 degrees (allowed -160..81)
+change_of_watch	n falls 51 px short
+change_of_watch	n falls 51 px short
+the_vigil	forearm_n crosses the face

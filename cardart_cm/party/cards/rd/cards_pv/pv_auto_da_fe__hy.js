@@ -2,7 +2,7 @@
 // Auto-da-fe (second picture, 2026-12-22; the crowd round a stake is gone). A great stone hall of judgement at dusk. On the dais he holds a foe's sealed confession over a tall iron fire-basket and lets its foot down into the
 // fire -> the fire leaps out of the basket in every course's colour at once: fire, frost, lightning, poison -> out on the floor two armed foes stagger as the same colours catch on them, one on the other.
 // Anchor: the basket and its many-coloured fire. The writ faces him, so we see it at a slant. Layers: hall, banners -> light -> foes, colours on them -> dais -> him -> basket back, fire, writ, basket front -> flying bits.
-const K = require('../r2kit'), PV = require('../parts_pv'), Y = require('../parts_x2'), Z = require('../parts_pv3'), T = require('../parts_tu'), V = require('../parts_ve3'), G = require('../parts_pv4'), V5 = require('../parts_pv5'), { hy, f, INK } = K;
+const K = require('../r2kit'), PV = require('../parts_pv'), Y = require('../parts_x2'), Z = require('../parts_pv3'), T = require('../parts_tu'), V = require('../parts_ve3'), S = require('../parts_pvs'), G = S.G, V5 = require('../parts_pv5'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_auto_da_fe', { land: [540, 300] }), c = T.judgementHall(C, { dais: [-6, -0.5, 0.3] }), B = [464, 372];
   T.standBanner(C, c, -1.42, 6.3, 3.4, { col: '#8a2c30', seed: 4 }); T.standBanner(C, c, 3.1, 5.0, 3.3, { col: '#8a2c30', seed: 7 });
@@ -11,10 +11,10 @@ module.exports = () => {
   for (const [x, y, w, col] of [[700, 590, 170, '#ff9a40'], [880, 600, 150, '#ff9a40']]) C.raw(`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w * 0.16}" fill="${col}" opacity="0.3" filter="url(#soft2)"/>`);
   const F = { L: [560, 280], lit: '#ffd8a0', glow: 0.14, rimW: 4.2 }, sh = (x, y, w) => C.raw(`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w * 0.13}" fill="#000" opacity="0.65" filter="url(#soft)"/>`), mf = T.manyFire;
   // ---- the far foe, sword up, flung back on his heels
-  C.raw('<g transform="translate(12,-2)">');
+  C.raw('<g transform="translate(-18,-2)">');
   sh(976, 572, 90); { const M = Y.foe(C, [[950, 576], [956, 506], [970, 438], [992, 374], [1006, 334]], 0.66, -1, { ...F, eyes: 'wide', seed: 5, head: -14 });
     const E = (o, ...t) => t.map(k => M.at(k, o)); M.sword([1016, 384], [1066, 392], [1080, 306], -86, 196, 10);
-    T.burnEdge(C, [...E(0.96, 1, 5, 9, 13, 16)], 50, { seed: 5, lean: 6 }); T.burnEdge(C, [M.at(0.4, -0.9), M.at(0.6, -0.2), M.at(0.4, 0.6)], 44, { seed: 8 }); M.arm([970, 384], [922, 416], [896, 366], 'open');
+    T.burnEdge(C, [...E(0.96, 1, 5, 9, 13, 16)], 50, { seed: 5, lean: 6 }); T.burnEdge(C, [M.at(0.4, -0.9), M.at(0.6, -0.2), M.at(0.4, 0.6)], 44, { seed: 8 }); M.arm([972, 384], [934, 462], [986, 500], 'open');
     T.arcs(C, [[[990, 402], [1086, 336]], [[1000, 410], [956, 520]], [[1006, 412], [1030, 532]], [[996, 404], [914, 404]]], { seed: 12, w: 4 }); PV.halo(C, [998, 406], 46, 0.9, '#d8c8ff'); }
   C.raw('</g>');
   // ---- the near foe, axe high, an arm up against the blaze

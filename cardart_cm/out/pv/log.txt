@@ -792,3 +792,10 @@ pv_pyre_watch n 7.3 557,554 f 13.8 688,427 head 450,382 {"torso":20,"head":-17,"
 pv_torch_the_rafters f 10.6 n 11.2
 fl [819.6404057131977,224.70235969701463]
 pv_cleansing_rain [[300,230],["knee","dn","sh_n","el_n","wr_n","me_n","df","sh_f","el_f","wr_f","me_f","map","inv","h","sc","mir","H","B","draw","farArm","top","only","mouth","brow","throat","breast","veins","heart","shadow"]]
+pv_cleansing_rain [[300,230],["knee","dn","sh_n","el_n","wr_n","me_n","df","sh_f","el_f","wr_f","me_f","map","inv","h","sc","mir","H","B","draw","farArm","top","only","mouth","brow","throat","breast","veins","heart","shadow"]]
+stl [489.6117500633652,237.66265730267344]
+pv_cleansing_rain [[300,230],["knee","dn","sh_n","el_n","wr_n","me_n","df","sh_f","el_f","wr_f","me_f","map","inv","h","sc","mir","H","B","draw","farArm","top","only","mouth","brow","throat","breast","veins","heart","shadow"]]
+stl [489.6117500633652,237.66265730267344]
+pv_called_shot d 1.1 tip 650,336
+smoke elbow 1020,305
+pv_smoke_the_witch d 22.9 9.4 fist 937,377

@@ -1,6 +1,6 @@
 'use strict';
-// Ice Breaker (WC, 2026-12-23). The gun deck of a frozen man of war. A foe stands cased in rime -> the Billman brings his bill down with the back spike leading -> it goes in at the breast and the whole foe bursts in white plates.
-// Anchor: the spike in the breast. Layers: gun deck -> foe in pieces -> him, haft, fists -> bill head -> plates and bits in the air.
+// Ice Breaker (WC, 2026-12-23). The gun deck of a frozen man of war. A foe stands cased in rime -> the Billman brings his bill down edge first -> it goes in at the breast and the whole foe bursts in white plates.
+// Anchor: the edge in the split breast. Layers: gun deck -> foe in pieces -> him, haft, fists -> bill head -> plates and bits in the air.
 const K = require('../r2kit'), PV = require('../parts_pv'), BM = require('../parts_bm'), B4 = require('../parts_bm4'), W = require('../parts_bw'), W8 = require('../parts_bw8'), A5 = require('../parts_al5'), V = require('../parts_pv5'), D8 = require('../parts_du8'), G = require('../parts_wo1'), I = require('../parts_wo3'), { hy } = K;
 module.exports = () => { const C = hy.card('w_fleet_ice_breaker', { land: [420, 280], course: 'frost' }), lit = '#c8ecff', L = [600, 260];
   I.gunDeck(C, { v: [560, 252], ports: [3.3, 5.0, 6.8], beams: [2.6, 3.8, 5.1, 6.5, 8.0], h: 2.5 });

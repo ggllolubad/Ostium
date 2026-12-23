@@ -17,8 +17,9 @@ H.tarLine(C, [[752, 396], [769, 384], [786, 398], [770, 408], [754, 398]], 9);
   const line = () => H.clip(C, 'M-10,-10H482V622H-10Z', () => H.tarLine(C, [[fN[0] - 18, fN[1] + 8], fN, fF, [540, 220], [636, 188]], 12));
   const him = g => G4.man(C, R0.pose, { ...o, ...(g ? {} : { glow: 0, lit: { dx: 0, dy: 0, rim: '#3a2c20' } }) }, { n: { to: fN, hand: 'fist', grip: an, maxBend: 80 }, f: { to: fF, hand: 'fist', grip: an }, mid: h => { h.back('f'); h.card(line); h.hand('f'); h.arm('n'); h.back('n'); h.hand('n'); } }).put();
   him(true);
-  const cl = { col: '#54402e', dark: '#140d08', lite: '#c8b090', w: 5, r: 12, sh: [4, 9] }, flap = (q, folds, col = '#54402e') => { H.body(C, H.G0(q, true, 0.7), { ...cl, col }); for (const e of folds) { H.line(C, e, 4, '#140d08', 0.75); H.line(C, e.map(p => [p[0], p[1] - 4]), 2, '#c8b090', 0.45); } };
-  flap([[262, 372], [206, 366], [150, 384], [104, 372], [66, 384], [84, 402], [70, 422], [104, 424], [124, 446], [166, 438], [214, 470], [270, 480]], [[[256, 392], [190, 392], [130, 402], [92, 400]], [[256, 424], [200, 418], [150, 428], [116, 432]]]);
-  flap([[246, 192], [204, 188], [162, 202], [126, 192], [98, 204], [116, 218], [106, 234], [146, 236], [176, 250], [216, 252], [250, 262]], [[[240, 210], [190, 210], [142, 216]], [[240, 236], [200, 232], [160, 236]]], '#7c6c58');
+  // one travelling cape, fast at his shoulders, blown out behind him from neck to hem in long waves; its flying edge is torn
+  const root = PV.curve([[262, 196], [240, 262], [252, 350], [280, 470]], 60), end = PV.curve([[132, 176], [92, 214], [112, 268], [70, 318], [88, 372], [44, 424], [92, 470]], 60), at = (c, v) => { const x = Math.max(0, Math.min(59.999, v * 60)), k = Math.floor(x); return G.lerp(c[k], c[k + 1], x - k); }, r = PV.rng11(6), rag = Array.from({ length: 101 }, (_, i) => (i % 9 === 4 ? 0.07 + r() * 0.12 : r() * 0.022));
+  G.drape(C, (u, v) => { const p = at(root, v), q = at(end, v), t = u - rag[Math.round(v * 100)] * Math.pow(u, 9), z = 24 * Math.min(1, u * 1.6) * Math.sin(v * 15.5 + 0.6 + Math.sin(u * 3) * 0.9) + 13 * Math.sin(u * 6.5 + v * 2.4), dy = 13 * Math.sin(u * 5.2 + v * 1.4) * u; return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t + dy - z * 0.1, z]; },
+    { nu: 90, nv: 100, cols: ['#1a110b', '#33251a', '#4a3829', '#604b37', '#7c6750'], L: [0.3, -0.55, 0.78], ink: 4.6, weave: 0.14 });
   him(false);
   H.gale(C, 22, { seed: 9, op: 0.28 }); return C.svg(); };
