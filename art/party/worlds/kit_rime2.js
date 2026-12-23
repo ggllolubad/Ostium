@@ -113,20 +113,30 @@ function split2(f, pts, w = 4, o = {}) {
 // the glaze: skin struck by heat and cold at once, split into plates of char with fire in the gaps between them. region: an
 // outline; o.cell plate size, o.heat(p) 0..1 how bright the gaps burn, o.ice share of plates still white, o.gap width.
 function glaze(f, region, o = {}) {
-  const D = region.length > 40 ? region : dense(region, 5), bb = E.bbox(D), g = o.cell || 15, G = [], heat = o.heat || (() => 0.6);
-  const nx = Math.ceil((bb[2] - bb[0]) / g) + 3, ny = Math.ceil((bb[3] - bb[1]) / (g * 0.86)) + 3;
-  for (let j = 0; j < ny; j++) { G.push([]); for (let i = 0; i < nx; i++) G[j].push([bb[0] - g + i * g + (j % 2) * g * 0.5 + (f.r() - 0.5) * g * 0.75, bb[1] - g + j * g * 0.86 + (f.r() - 0.5) * g * 0.7]); }
+  // a crust in plates (cells, five to seven sided), and one connected net of cracks between them. A crack is as wide and as hot
+  // as the heat where it runs: open and bright at its source (heat near 1), narrowing, dying to a dark hairline (under 0.35).
+  const D = region.length > 40 ? region : dense(region, 5), bb = E.bbox(D), g = (o.cell || 15) * 1.12, G = [], heat = o.heat || (() => 0.6), ph = f.r() * 6;
+  const nx = Math.ceil((bb[2] - bb[0]) / g) + 4, ny = Math.ceil((bb[3] - bb[1]) / (g * 0.86)) + 4, gap = o.gap || 1.8;
+  for (let j = 0; j < ny; j++) { G.push([]); for (let i = 0; i < nx; i++) G[j].push([bb[0] - g * 1.5 + i * g + (j % 2) * g * 0.5 + (f.r() - 0.5) * g * 0.8, bb[1] - g * 1.5 + j * g * 0.86 + (f.r() - 0.5) * g * 0.74]); }
+  const cen = (a, b, c) => mul(add(add(a, b), c), 1 / 3), up = [], dn = [];   // the two triangles of each lattice square; their centres are the corners of the plates
+  for (let j = 0; j < ny - 1; j++) { up.push([]); dn.push([]); for (let i = 0; i < nx - 1; i++) { const a = G[j][i], b = G[j][i + 1], c = G[j + 1][i], e = G[j + 1][i + 1]; if (j % 2) { up[j].push(cen(a, b, e)); dn[j].push(cen(a, e, c)); } else { up[j].push(cen(a, b, c)); dn[j].push(cen(b, e, c)); } } }
+  const hv = p => heat(p) + 0.17 * Math.sin(p[0] / g * 0.9 + ph) * Math.cos(p[1] / g * 0.8 + ph * 1.7), box = p => p[0] > bb[0] - g && p[0] < bb[2] + g && p[1] > bb[1] - g && p[1] < bb[3] + g;
   V.clipDraw(f, region.length > 40 ? 'M' + D.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L') + 'Z' : E.smooth(region), () => {
-    f.flat(D, '#2a100a');
-    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const p = G[j][i]; if (!inside(D, p)) continue; const h = heat(p) + (f.r() - 0.5) * 0.35; if (h > 0.3) f.flat(ell(p, g * 0.75, g * 0.62, f.r() * 3, 8), h > 0.95 ? '#ffc766' : h > 0.7 ? P.lamp : h > 0.5 ? '#b04a16' : '#6a2610'); }
-    for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
-      const q = j % 2 ? [[G[j][i], G[j][i + 1], G[j + 1][i + 1]], [G[j][i], G[j + 1][i + 1], G[j + 1][i]]] : [[G[j][i], G[j][i + 1], G[j + 1][i]], [G[j][i + 1], G[j + 1][i + 1], G[j + 1][i]]];
-      const cells = f.r() < 0.5 ? [[G[j][i], G[j][i + 1], G[j + 1][i + 1], G[j + 1][i]]] : q;
-      for (const c of cells) { const m = mul(c.reduce(add), 1 / c.length); if (seg(D, m) < 1 && !inside(D, m)) continue; const dst = Math.min(...c.map(p => E.len(sub(p, m)))), k = Math.max(0.55, 1 - (o.gap || 1.8) * (0.6 + f.r() * 0.8) / Math.max(4, dst)), s = c.map(p => [...lerp(m, p, k), 1]), ice = f.r() < (o.ice || 0);
-        f.flat(s, o.tone ? o.tone(m) : ice ? '#cfd8dc' : ['#2c2421', '#362c27', '#41352f', '#211b19'][Math.floor(f.r() * 4)]);
-        const e = s.map((p, a) => [p, s[(a + 1) % s.length]]), n = e.map(([a, b]) => { const d = norm(sub(b, a)), v = [d[1], -d[0]], w = sub(lerp(a, b, 0.5), m); return (w[0] * v[0] + w[1] * v[1] > 0 ? 1 : -1) * (v[0] * f.L[0] + v[1] * f.L[1]); }), t = n.indexOf(Math.max(...n)), u = n.indexOf(Math.min(...n));
-        f.line(e[t].map(p => lerp(p, m, 0.12)), 1.3, ice ? '#ffffff' : '#7d6a5c', { op: 0.8, straight: true }); if (f.r() < 0.7) f.line(e[u].map(p => lerp(p, m, 0.08)), 1.6, '#0b0706', { op: 0.8, straight: true }); }
-    }
+    const edges_ = [];
+    for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) { const m = G[j][i]; if (!box(m)) continue; const od = j % 2;
+      const c = od ? [up[j][i - 1], dn[j][i], up[j][i], dn[j - 1][i], up[j - 1][i + 1], dn[j - 1][i + 1]] : [up[j][i - 1], dn[j][i - 1], up[j][i], dn[j - 1][i - 1], up[j - 1][i], dn[j - 1][i]]; if (c.some(p => !p)) continue;
+      c.sort((p, q) => Math.atan2(p[1] - m[1], p[0] - m[0]) - Math.atan2(q[1] - m[1], q[0] - m[0]));
+      const ice = f.r() < (o.ice || 0), s = c.map(p => [...p, 1]); f.flat(s, o.tone ? o.tone(m) : ice ? '#cfd8dc' : ['#2c2421', '#362c27', '#41352f', '#251c1a'][Math.floor(f.r() * 4)]);
+      const e = c.map((p, a) => [p, c[(a + 1) % 6]]), n = e.map(([a, b]) => { const w = norm(sub(lerp(a, b, 0.5), m)); return w[0] * f.L[0] + w[1] * f.L[1]; }), t = n.indexOf(Math.max(...n)), u = n.indexOf(Math.min(...n));
+      if (f.r() < 0.75) f.line(e[t].map(p => lerp(p, m, 0.2)), 1.2, ice ? '#ffffff' : '#8a7667', { op: 0.75, straight: true }); if (f.r() < 0.7) f.line(e[u].map(p => lerp(p, m, 0.17)), 1.8, '#0b0706', { op: 0.65, straight: true });
+      if (f.r() < 0.4) { const a = c[Math.floor(f.r() * 6)]; f.line([lerp(a, m, 0.1), lerp(a, m, 0.7)], 1, '#0b0706', { op: 0.6, straight: true }); }
+      for (const q of e) if (q[0][0] < q[1][0] || (q[0][0] === q[1][0] && q[0][1] < q[1][1])) edges_.push(q); }
+    const wd = p => { const h = hv(p); return h < 0.35 ? 0 : Math.pow(Math.min(1.1, (h - 0.35) / 0.65), 1.3) * gap * 2.5; }, L4 = [[], [], [], []];
+    for (const [a, b] of edges_) { const wa = wd(a), wb = wd(b), d = norm(sub(b, a)), n = [-d[1], d[0]], k = f.r(), mid = add(lerp(a, b, 0.35 + k * 0.3), mul(n, (k - 0.5) * g * 0.16)), wm = (wa + wb) / 2 * (0.7 + f.r() * 0.5);
+      if (wa + wb < 0.5) { f.line([a, mid, b].map(p => [...p, 1]), 1.1 + f.r() * 0.8, '#0b0706', { op: 0.8, straight: true }); continue; }
+      const q = v => [add(a, mul(n, wa * v / 2)), add(mid, mul(n, wm * v / 2)), add(b, mul(n, wb * v / 2)), add(b, mul(n, -wb * v / 2)), add(mid, mul(n, -wm * v / 2)), add(a, mul(n, -wa * v / 2))].map(p => [...p, 1]);
+      f.line([a, mid, b].map(p => [...p, 1]), Math.max(1.6, wm + 2.4), '#0b0605', { straight: true }); L4[0].push(q(1.05)); if (wm > gap * 0.5) L4[1].push(q(0.68)); if (wm > gap * 1.1) L4[2].push(q(0.36)); }
+    for (const q of L4[0]) f.flat(q, '#7a2c10'); for (const q of L4[1]) f.flat(q, '#c9561c'); for (const q of L4[2]) f.flat(q, '#ffb458');
     if (o.after) o.after(D);
   });
   // the singed margin: fur burned short and brown, its stubs standing in over the char all the way round
