@@ -4,4 +4,5 @@
 #   keepers <ky_x|folk_x>...       the abbey's people        event <id>...   event pictures
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 1.5 ship_breaker drowned_drummer drowned_merchant
+figures --px 1.5 bog_body fen_hag
+figures --px 2 mire_toad leech_swarm
