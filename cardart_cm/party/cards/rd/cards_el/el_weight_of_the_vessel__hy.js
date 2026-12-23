@@ -1,12 +1,12 @@
 'use strict';
 // Heft (EF, 2026-12-23). A potter's yard in the morning. A full amphora by both its handles, he has swung it round with his whole body -> its foot goes into the foe's chest -> its striking end breaks open, thick jagged clay, and the course bursts out of the break and seeps from the cracks behind it.
 // Anchor: the foot of the jar on the breast. Layers: yard -> foe -> course on it -> his far side -> jar, broken off -> cracks -> both hands -> blow.
-const X = require('../parts_el17'), { E9, K, A, PV, M, hy, G, lerp, foe10, him7 } = X;
+const N = require('../parts_el24'), X = require('../parts_el17'), { E9, K, A, PV, M, hy, G, lerp, foe10, him7 } = X;
 module.exports = (course = 'fire') => {
   const C = hy.card('el_weight_of_the_vessel', { land: [700, 300], course }), cl = M.CC[course][3], c = X.potteryYard(C), z = 2.32, k = c.s(z) * 1.8 / 606;
   X.feet(C, c, -0.7, z); X.feet(C, c, 0.92, z);
   const F = foe10(C, c, [0.92, z], { L: [620, 300], lit: cl, glow: 0.4, bend: [-26, -10, 14, 50, 72], dy: [0, 2, 8, 20, 30], face: -1, head: -16, eyes: 'wide', seed: 5, back: { arm: [[88, -232], [158, -262], [170, -356]], axe: [-70, 92, 64, -1, 60] } });
-  const h = F.at(18.6, 0.5); F.solid(() => X.take17(C, course, F, [h[0] + 12, h[1] + 6], 58, { seed: 6, c: [h[0] + 34, h[1] + 112], drift: 0.3 })); F.front([20, -232], [-66, -262], [-92, -346], 'open');
+  const h = F.at(18.6, 0.5); F.solid(() => { if (course === 'void') A.clipTo(C, F.outline, () => { N.hole24(C, [h[0] + 28, h[1] + 96], 21, 25, { seed: 5, a: 10 }); N.hole24(C, [h[0] - 6, h[1] + 142], 11, 13, { seed: 8 }); }); else X.take17(C, course, F, [h[0] + 12, h[1] + 6], 58, { seed: 6, c: [h[0] + 34, h[1] + 112], drift: 0.3 }); });   // EV1: round ragged holes F.front([20, -232], [-66, -262], [-92, -346], 'open');
   const L = 284, deg = 183, foot = [h[0] - 4, h[1] - 14], J = X.amphora12(C, foot, deg, L, { R: 0.255 });
   const n = J.h(1), u = J.h(-1), lo = n[1] > u[1] ? n : u, up = n[1] > u[1] ? u : n;
   const m = him7(C, c, [-0.7, z], { torso: 18, head: -14 }, { course, bag: false, legs: { n: -120, f: 104 }, hipY: 272, lit: { rim: cl } }, { n: { to: lo, grip: deg - 90, bend: 1, len: 1.05 }, f: { to: up, grip: deg - 90, bend: 1, len: 1.2 } });

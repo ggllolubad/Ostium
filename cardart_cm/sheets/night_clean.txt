@@ -1128,3 +1128,7 @@ el:el_scrawl@fire
 pv:pv_kill_shot
 el:el_sigils_on_the_skin@fire
 sh:aff_foundry
+al:al_brine_splash
+ve:ve_lift
+pv:pv_searching_gaze
+hx:bear_the_burden

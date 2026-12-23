@@ -22,3 +22,4 @@
 - al_brine_splash: the water at the bucket's mouth still reads as striped cloth: fewer even bands, glassy, breaking edge.
 - Director's look at the six versions (ev_0..69), blobs that read as small animals: el_tinderbox@toxin (slime on the lid), el_soot@toxin (blob on the soot), el_strike_the_ring@toxin (blob on the robe): uneven splash with runs instead. el_painted_sky@toxin: the fall is a smooth tube: tear it into strands.
 - m142 and m143 reports hold the version faults of the Elementalist (one line each): m143 -> builder EV1, m142 -> builder EV2. Wood shavings in el_strike_the_ring: plain C curls. NEXT FREE ROUND m144.
+- The eight approved cards (blood_debt_token among them): ideas fixed, no restaging, not even under the self-harm rule.

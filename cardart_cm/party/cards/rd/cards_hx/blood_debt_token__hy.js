@@ -1,5 +1,5 @@
 'use strict';
-// Blood Debt (blood_debt_token; new picture HX2, 2026-12-22; before: a stick on the forearm in ey). Close, in the vault where a hundred years of tally sticks lie tied in their racks. Her own debt is bound to her upper arm with the bandage of an old hurt from the fight -> the wound under it has opened again (it comes due when she can least afford it): the blood soaks through the linen, runs along the stick from notch to notch, fills each one and falls from its end. She looks at it, grey and tired.
+// Blood Debt (blood_debt_token; new picture HX2, 2026-12-22; before: a stick on the forearm in ey). Close, in the vault where a hundred years of tally sticks lie tied in their racks. Her own debt is bound to her upper arm with the bandage of an old hurt from the fight -> the wound under it has opened again (it comes due when she can least afford it): the blood soaks through the linen into the newest notch, close by it; the older ones are dry. She looks at it, grey and tired.
 // No blade, no cut shown. Anchor: the stick along the upper arm. Layers: vault -> her -> bare arm -> stick -> bandage -> blood.
 const K = require('../r2kit'), U = require('../parts_du2'), H = require('../parts_hx3'), J = require('../parts_hx4'), E6 = require('../parts_el6'), Z = require('../parts_hxt'), PV = require('../parts_pv'), X = require('../parts_x1'), N = require('../parts_hxu'), { hy } = K;
 module.exports = () => {
@@ -14,15 +14,13 @@ module.exports = () => {
   // the stick, bound to the upper arm, its notched edge up, its long end standing free past the elbow
   const an = 9 * Math.PI / 180, L = 352, bd = q(0.62, -0.12), st = [bd[0] - Math.cos(an) * 74, bd[1] - Math.sin(an) * 74], en = [st[0] + Math.cos(an) * L, st[1] + Math.sin(an) * L];
   C.raw(`<path d="M${q(0.45, 0.4).join()}L${q(1.0, 0.1).join()}" stroke="#000" stroke-width="26" opacity="0.4" filter="url(#soft)"/>`);
-  const nt = [[0.6, 24, 0.44], [0.685, 17, 0.3], [0.75, 27, 0.52], [0.86, 19, 0.36], [0.93, 23, 0.46]], P0 = N.tallyRod(C, en, st, 48, nt.map(([t, z, d]) => [1 - t, z, d]), 5), P = (t, o) => P0(1 - t, o);
+  const nt = [[0.43, 26, 0.5], [0.6, 24, 0.44], [0.685, 17, 0.3], [0.75, 27, 0.52], [0.86, 19, 0.36], [0.93, 23, 0.46]], P0 = N.tallyRod(C, en, st, 48, nt.map(([t, z, d]) => [1 - t, z, d]), 5), P = (t, o) => P0(1 - t, o);
   const HZ = require('../parts_hxz');
   HZ.underShawl(C, R, [[92, -46], [100, -16], [86, 20], [58, 58], [28, 92], [-10, 110]].map(p => [sh[0] + p[0], sh[1] + p[1]]), arm, s, { dx: -6, dy: 4, rim: lit }, { into: [-0.82, -0.57], deep: 62, ext: 6, w: 7, top: [0.3, 1.0], both: 1.1 });
   // it has opened again: the linen drenched, the blood on its way along the stick, notch by notch, and off its end
   HZ.linenTurns(C, q, [[0.42, 0.53, 0.05], [0.63, 0.74, -0.06], [0.52, 0.65, 0.03]], { s, soaks: [[0.66, 0.05, 30, 25], [0.5, 0.45, 15, 12]], bump: [-0.1, 0.34] });
-  // it has sunk into the wood: a stain from the linen along the stick, a thin broken film in it; it stands in the notches and drops from two of them and from the linen
-  HZ.soakRun(C, [P(0.27, 0.05), P(0.4, 0.22), P(0.54, 0.36), P(0.68, 0.3), P(0.82, 0.38), P(0.97, 0.3)], 13, [[0.2, 0.27], [0.45, 0.5], [0.66, 0.74], [0.88, 0.91]], { seed: 6 });
-  nt.forEach(([t, z, d], i) => { const e = z / L, h = [1, 0.75, 1, 0.6, 0.85][i], q = [P(t - e * 0.36 * h, 0.8), P(t - e * 0.06, 1.02 - 2 * d), P(t + e * 0.34 * h, 0.82), P(t + e * 0.12, 0.62), P(t - e * 0.1, 0.66)]; C.raw(`<path d="${N.S(q, 0.5)}" fill="#7a150e"/>`); H.line(C, [P(t - e * 0.02, 1.0 - 2 * d + 0.12), P(t + e * 0.2 * h, 0.76)], 1.5, '#d8705c', 0.6); C.raw(`<path d="${N.S([P(t - e * 0.1, 1.0 - 2 * d), P(t + e * 0.08, 1.0 - 2 * d), P(t + e * 0.05, 0.3 - d * 0.5), P(t - e * 0.04, 0.34 - d * 0.4)], 0.6)}" fill="#7a150e" opacity="0.85"/>`); });
-  for (const [t, o0, l, w, k] of [[0.75, -0.55, 21, 5.4, 2], [0.93, -0.6, 13, 4.6, 4]]) { const a1 = P(t, o0); Z.trickle(C, [a1, [a1[0] - 1, a1[1] + l * 0.4], [a1[0] + 1, a1[1] + l * 0.75], [a1[0], a1[1] + l]], w, k + 3, { bead: true }); }
-  { const g = q(0.7, 1.02); Z.trickle(C, [[g[0], g[1] - 5], [g[0] + 1, g[1] + 8], [g[0] - 1, g[1] + 20]], 5.6, 50, { bead: true }); }
+  // only the newest notch, close by the bandage, is wet: one soaked patch in the wood between linen and notch; the older notches are dry wood. Nothing falls on the forearm: the drops come off the linen at the elbow
+  { const [t, z, d] = nt[0], e = z / L, c = P(t - 0.045, 0.1); for (const [rx, ry, col, op] of [[30, 17, '#6c2414', 0.5], [19, 11, '#7a150e', 0.8]]) C.raw(`<path d="${N.blob(PV.rng11(7), c, rx, ry, 14, 0.2)}" fill="${col}" opacity="${op}" filter="url(#soft)"/>`); C.raw(`<path d="${N.S([P(t - e * 0.36, 0.84), P(t - e * 0.06, 1.02 - 2 * d), P(t + e * 0.4, 0.84), P(t + e * 0.16, 0.5), P(t - e * 0.06, -0.12), P(t - e * 0.22, 0.4)], 0.5)}" fill="#7a150e"/>`); H.line(C, [P(t, 1.12 - 2 * d), P(t + e * 0.24, 0.74)], 1.5, '#d8705c', 0.6); }
+  { const g = q(0.7, 1.02); Z.trickle(C, [[g[0], g[1] - 5], [g[0] + 1, g[1] + 8], [g[0] - 1, g[1] + 20]], 5.6, 50, { bead: true }); H.bloodDrop(C, [g[0], g[1] + 44], 3.6); }
   PV.flipCard(C); return C.svg();
 };

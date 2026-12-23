@@ -689,3 +689,6 @@ borrowed_strength	anatomy: ankle_n turned -80 degrees from rest (allowed -50..50
 turn_the_glass	anatomy: shoulder_n at -75 degrees (allowed -75..190)
 glass_splinters	tilt 0 outside attack 2..8, clamped
 doubled_image	forearm_n crosses the face
+pass_it_on	anatomy: shoulder_n at -86 degrees (allowed -75..190)
+blood_debt_token	head 105,123,598,621 not wholly in the window
+blood_debt_token	head 105,123,598,621 not wholly in the window

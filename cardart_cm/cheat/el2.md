@@ -125,3 +125,10 @@
 - Things: `reed22`, `horn22`, `phial22` (clear), `iceBed22`, `inkJar22`, `plate22` + `eaten22`, `curtain22`, `gourd22`, `spout22` (gargoyle on its buttress), `kneelRobe22` (one knee; R.draw({ robe: false }) first, then hands on top).
 - Hands: `bentArm22` (round elbow), `notes22` (words along the arm), `knuckles22` (takes the seam off hand6), `foreArm22` (foe's forearm with wrist and cuff).
 - him leaning back: `rot` 11 with a small torso angle, else the skirt's corner stands out. Three triangles in a gourd's neck = a face; strands rising out of a page = tentacles.
+
+## parts_el23.js (builder EP, 2026-12-23): fifth repairs, thirteen cards
+- `foldArm23` (a foe's arm bent sharply as ONE outline; PV.sleeve lays two capsules: ball at the shoulder, pale triangle in the crook): call it before the hits; `raw: true` = card points, `wide: true` = rim also on the upper arm's inner side. F.rim is a gradient url: never put it in a stop-color, fade it with a mask.
+- `noWheel23(fn)` round M.mage / him7: without the colour wheel on its cord (swings out like a flail when he kneels). `kneelRobe23` = woven, folds from the belt; draw it BEFORE R.draw({ robe: false }).
+- `phial23` (round flask, full of pale blue), `hatch23` + c.kerb() (opening in a loft floor), `bitten23` (plate eaten from its upper edge, no lip), `ropeCoil23`, `recess23` (school recess with rope for the handbag), `jugJar23` (pot whose handle runs through the fist; pale stoneware, dark with a bright loop = kettlebell), `curlWave23` (low breaking wave, water | toxin), `looseSpiral23` (lightning sign for sigilCoin, which else shows the ward sign).
+- PV.curve gives every knot the same share: adding a point moves q[i]. Streams from a sign: start at the sign's lowest point (el_twin_sigil `low`), lightning by bolt17 with w0 0, water by fling22; str15 starts blunt.
+- wetRuns22 have a flat top: draw them behind what they hang from.

@@ -2,6 +2,7 @@
 // Fireguard (EE, 2026-12-23). An inn kitchen by the great hearth. He has pulled the hearth's wrought-iron fireguard out before himself and the duelist and holds it by its top rail -> the foe before the hearth empties a pot of the
 // course at them -> it beats on the mesh and breaks there, up and aside; behind the guard nothing. Layers: kitchen -> foe -> duelist -> him -> guard's far folds -> the blaze -> hands on the rail -> near fold.
 const X = require('../parts_el11'), { E9, K, A, PV, M, E5, E6, V3, hy, G, foe7, him7, solid } = X, U = require('../parts_du2');
+const N25 = require('../parts_el25'); // EV2, 23 Dec: the courses' effects in single versions
 module.exports = (course = 'fire') => {
   const C = hy.card('el_reaction_shield', { land: [560, 340], course }), cl = M.CC[course][3], c = X.innKitchen(C, course), z = 2.72, s = c.s(z), pl = [[2.12, 3.5], [1.76, 3.3], [2.06, 2.16], [2.42, 2.34]], GD = X.fireGuard(C, c, course, pl, 1.12);
   const pf = c.P(-0.02, 0, z), pm = c.P(2.86, 0, z), pd = c.P(3.86, 0, z), kd = s * 1.8 / 633; for (const p of [pf, pm, pd]) X.contact(C, p, 0.8);
@@ -14,7 +15,7 @@ module.exports = (course = 'fire') => {
   GD.panels(0, 0, 0.2); GD.panels(1, 1, 0.34); m.top('f', ['hand']); m.top('n', ['hand']);
   const h = GD.at(1, 0.44, 0.7), w = { water: 44, toxin: 44, void: 48 }[course], a = [mo[0] + 4, mo[1]];
   M.light(C, course, h, 230, 0.6); if (w) E9.flux(C, course, [a, [430, 318], [500, 336], [h[0] - 6, h[1]]], w, { seed: 6, w0: 0.4, end: 0.9, drops: 20 }); else if (course === 'frost') X.iceRush(C, a, [h[0] - 14, h[1]], 20, 48, 46, { z: 1.2, seed: 6 }); else M.cast(C, course, a, [h[0] - 6, h[1]], { w: 92, sag: -14, seed: 6 });
-  if (course === 'void') for (const [x, y, w] of [[34, -92, 30], [70, 30, 26], [-10, 96, 28], [-52, -60, 22]]) E9.flux(C, 'void', [[h[0] - 14, h[1]], [h[0] + x * 0.5 + 8, h[1] + y * 0.45], [h[0] + x, h[1] + y]], w, { seed: 4 + w, w0: 0.9, end: 0.4, drops: 6 }); else E6.hit6(C, course, [h[0], h[1]], 62, { dir: [1, 0], seed: 5 }); SV.front(); GD.panels(2, 2, 0.12);
+  if (course === 'void') N25.burst25(C, h, 74, { seed: 6, sq: 0.92 }); else E6.hit6(C, course, [h[0], h[1]], 62, { dir: [1, 0], seed: 5 }); SV.front(); GD.panels(2, 2, 0.12);
   F.eyes();
   return C.svg();
 };

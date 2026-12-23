@@ -1,0 +1,15 @@
+'use strict';
+// Transference (restaged 2026-12-23, HU). Wet sands at low tide, early. A sick hero stands bowed at the left; a foe has met them at the right. She stands between, one palm on the hero's breast, the other on the foe's -> the sickness leaves him, runs as black veins up the one arm and down the other, and breaks out all over the foe, who throws its hands open.
+// Anchor: her two level arms. Layers: sands -> hero -> foe, its sores -> her -> veins on her arms -> hands.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), J = require('../parts_hx4'), H = require('../parts_hx3'), Y = require('../parts_x2'), HU = require('../parts_hxu'), HR = require('../parts_hxr'), HV = require('../parts_hxv'), W = require('../parts_hxw'), Z = require('../parts_hxz'), F7 = require('../parts_fix7'), { hy } = K;
+module.exports = () => {
+  const C = hy.card('pass_it_on', { land: [860, 340] }), lit = '#ffe4ac'; W.tidalFlats(C);
+  H.shade(C, 196, 594, 130); const D = U.fit(C, 'duelist', { torso: 20, head: 20, cape: -26 }, { at: [190, 336], scale: 0.92, hide: ['rapier', 'dagger'] }, { n: [262, 410], f: [292, 416], feet: { n: [138, 588], f: [226, 584] } }); K.lit(C, () => D.draw(), { dx: -5, dy: 3, rim: lit, solid: 1 });
+  { const d = K.smooth([[190, 200], [290, 210], [300, 300], [280, 400], [150, 400], [166, 300]], true, 0.4); W.rootVeins(C, d, [250, 254], [[160, 80], [215, 66], [110, 84]], { w: 3.4 }); F7.clip(C, d, () => Z.tornHole(C, [222, 240], 19, 8, -36, [[-0.3, 30, 5]], { seed: 7, lit: '#8c7458' })); }
+  H.shade(C, 938, 598, 130); const M = Y.foe(C, [[938, 600], [944, 496], [944, 402], [932, 318], [914, 272]], 0.96, -1, { L: [700, 240], lit, eyes: 'wide', seed: 5, rimW: 3.8, head: -4 }); J.up(C, M, [976, 356], [1022, 408], [1034, 326]); J.up(C, M, [882, 346], [802, 268], [776, 184], true);
+  const s = 1.04, n = [330, 256], ff = [786, 340]; H.shade(C, 506, 584, 70, 9, 0.8); H.shade(C, 604, 578, 70, 9, 0.8); const R = HV.fit(C, 'hexweaver', { torso: 0, head: 2 }, { at: [556, 384], scale: s, hide: ['pin', 'poppet', 'hand_n', 'hand_f'] }, { n, f: ff, feet: { n: [520, 558], f: [610, 552] } }); J.litClean(C, R, { dx: -6, dy: 4, rim: lit }); Z.firmFeet(C, R);
+  // it breaks out on the foe from under her palm
+  const p = [852, 362]; { const d = K.smooth(M.outline, true, 0.7); W.rootVeins(C, d, p, [[84, 190], [52, 170], [18, 120], [-28, 90], [110, 120]], { w: 6 }); F7.clip(C, d, () => { Z.tornHole(C, [908, 402], 34, 13, -32, [[-0.4, 72, 6], [0.35, 34, 5]], { seed: 5 }); Z.tornHole(C, [970, 452], 25, 9, 44, [[0.3, 50, 5]], { seed: 9 }); Z.tornHole(C, [892, 506], 20, 8, 68, [[0.3, 28, 5]], { seed: 14 }); }); }
+  for (const [sd, h, dir] of [['n', n, 1], ['f', ff, -1]]) { const w = R.J('hand_' + sd), e = R.J('forearm_' + sd), a = U.ang(e, w); W.armVeins(C, U.L2(e, w, dir > 0 ? 0.95 : 0.2), U.L2(e, w, dir > 0 ? 0.1 : 0.95), 13 * s, { seed: 4 + dir, w: 4, dark: '#12180a', lite: '#a4c04c' }); HU.palm6(C, w, sd === 'n' ? 184 : 8, s, { side: sd === 'n' ? 1 : -1, k: 0.44 }); HR.wraps(C, w, a, 13.5 * s, { n: 3 }); void h; }
+  return C.svg();
+};
