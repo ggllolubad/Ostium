@@ -1877,6 +1877,6 @@ module.exports = {
     { key: 'frozen_halberdier', name: 'Frozen Halberdier', tier: 'human', w: T.human[0], h: T.human[1], flip: true, build: frozenHalberdier },
     { key: 'clock_sentry', name: 'Clock Sentry', tier: 'large', w: T.large[0], h: T.large[1], flip: true, build: clockSentry },
     { key: 'gear_spider', name: 'Gear Spider', tier: 'small', w: T.small[0], h: T.small[1], flip: true, build: gearSpider },
-    { key: 'aurora_moth', name: 'Aurora Moth', tier: 'small', w: T.small[0], h: T.small[1], flip: true, build: auroraMoth },
+    { key: 'aurora_moth', name: 'Aurora Moth', tier: 'small', w: T.small[0], h: T.small[1], flip: true, build: require('./aurora_moth').heroes[0].build },
   ],
 };

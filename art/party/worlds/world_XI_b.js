@@ -2375,7 +2375,7 @@ module.exports = {
     { key: 'speculum_bearer', name: 'Speculum Bearer', tier: 'large', w: 1300, h: T.large[1], flip: true, build: speculumBearer },
     { key: 'gate_mastiff', name: 'Gate Mastiff', tier: 'large', w: 1300, h: T.large[1], flip: true, build: gateMastiff },
     { key: 'patroness_monkey', name: "The Patroness's Monkey", tier: 'small', w: T.small[0], h: T.small[1], flip: true, build: monkey },
-    { key: 'college_tortoise', name: 'The College Tortoise', tier: 'small', w: T.small[0], h: T.small[1], flip: true, build: collegeTortoise },
+    { key: 'college_tortoise', name: 'The College Tortoise', tier: 'small', w: T.small[0], h: T.small[1], flip: true, build: require('./college_tortoise').heroes[0].build },
     { key: 'the_rodwarden', name: 'The Rodwarden', tier: 'elite', w: 1300, h: 1500, flip: true, build: rodwarden },
     { key: 'the_gin_ox', name: 'The Gin Ox', tier: 'elite', w: 2300, h: 1400, flip: true, build: ginOx },
   ],
