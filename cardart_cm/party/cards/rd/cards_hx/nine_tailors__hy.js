@@ -11,7 +11,7 @@ module.exports = () => {
   const g = { p: [690, 596], H: 520, W: 112 }, up = { up: 0.3, lo: 0.52, broken: -0.95, thread: true };
   J.sandFlood(C, [[704, 566], [640, 548], [560, 534], [480, 512], [424, 498], [392, 502], [414, 518], [356, 528], [292, 538], [250, 548], [280, 562], [220, 572], [150, 584], [98, 598], [150, 608], [300, 606], [450, 604], [640, 612], [720, 608]], null);
   const s = 1.06, oo = { at: [986, 398], scale: s, mirror: true, hide: ['pin', 'poppet'] };
-  const R = U.fit(C, 'hexweaver', { torso: 6, head: -6, skirt: 22 }, oo, { n: [790, 268], f: [792, 392], feet: { n: [944, 590], f: [1040, 588] } }); H.shade(C, 990, 596, 130); J.litClean(C, R, { dx: 7, dy: 4, rim: lit });
+  const R = require('../parts_hxv').fit(C, 'hexweaver', { torso: 6, head: -6, skirt: 22 }, oo, { n: [790, 268], f: [792, 392], feet: { n: [944, 590], f: [1040, 588] } }, { back: 32 }); H.shade(C, 990, 596, 130); J.litClean(C, R, { dx: 7, dy: 4, rim: lit });
   H.shade(C, g.p[0], g.p[1], 150, 14); const G = O3.sandGlass(C, g.p, g.H, g.W, up);
   J.sandPour(C, [G.hole[0] - 6, G.hole[1] + 12], [560, 552], 13); J.sandHeap(C, [554, 594], 84, 58); J.glassBits(C, [[498, 586, 15, 20], [610, 602, 18, 130], [474, 566, 10, 70], [636, 588, 11, -30]]);
   R.top(['hand_f']); R.top(['hand_n']);

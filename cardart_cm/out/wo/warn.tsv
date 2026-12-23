@@ -82,3 +82,5 @@ w_barrow_vinegar_rag	n grip 19 deg off what the wrist can turn
 w_barrow_vinegar_rag	head 636,235,939,663 not wholly in the window
 w_barrow_vinegar_rag	n grip 19 deg off what the wrist can turn
 w_garden_take_the_rot	n grip 14 deg off what the wrist can turn
+w_sky_gold_leaf	EL {"n":[418.7590115534957,493.97285604337435],"w":[640,420],"keys":["course","dn","sh_n","el_n","wr_n","me_n","fa_n","df","sh_f","el_f","wr_f","me_f","fa_f","map","inv","h","sc","mir","H","B","veins","eye","draw","farArm","top","only","mouth","shadow"]}
+w_sky_gold_leaf	n grip 25 deg off what the wrist can turn

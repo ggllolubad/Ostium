@@ -19,9 +19,11 @@ module.exports = () => {
   // the hammer: a clock-maker's, small steel head on an ash handle, swung back off the glass
   const g = [630, 192], hd = [712, 158], palm = [hole[0] - 34, hole[1] + 186], W0 = [palm[0] - 60, palm[1] + 6];
   const ham = () => { const l = Math.hypot(hd[0] - g[0], hd[1] - g[1]), u = [(hd[0] - g[0]) / l, (hd[1] - g[1]) / l], n = [-u[1], u[0]], P = (s, o) => [g[0] + u[0] * s + n[0] * o, g[1] + u[1] * s + n[1] * o]; body(C, PL([P(-46, -6), P(l + 14, -5), P(l + 14, 5), P(-46, 7)]), { col: '#a87c4c', dark: '#2c1a0c', lite: '#ffe8bc', w: 4.4, r: 3 }); body(C, S([P(l - 12, -30), P(l + 12, -30), P(l + 12, 18), P(l + 15, 36), P(l - 15, 36), P(l - 12, 18)], 0.25), { col: '#7c808c', dark: '#1c1e26', lite: '#ffffff', w: 5, r: 6 }); };
-  const R = Q.seer(C, { cls: 'oracle_chronomancer', at: [452, 436], scale: 1.12, torso: 6, head: 0, lit: { dx: 5, dy: 5, rim: lit } }, { n: { to: W0, hand: 'none', dir: [0, 1], abs: 4, draw: z => Q.palmUp(C, [z.W[0] - 4, z.W[1]], 4, 0.46, { sq: 0.6 }) }, f: { to: g, hand: 'fist', abs: -100, e: [606, 330] } });
+  // the sand in her palm: a small soft heap, no hard line round it
+  const heap = q => { const c = q(112, 0), h = [[-34, 6], [-24, -2], [-10, -13], [2, -18], [14, -12], [27, -1], [36, 7], [16, 12], [-14, 12]].map(([x, y]) => [c[0] + x, c[1] + y]), d = S(h, 0.8); C.raw(`<path d="${d}" fill="#c08c40" stroke="#6c4818" stroke-width="2.2"/>`); clip(C, d, () => { let g = ''; for (let i = 0; i < 420; i++) { const x = (r() * 2 - 1) * 36, y = -19 + r() * 31; g += `<circle cx="${f(c[0] + x)}" cy="${f(c[1] + y)}" r="${f(0.8 + r() * 1.1)}" fill="${['#fff2c4', '#f0cc7c', '#d8a44c', '#8c5c24'][Math.floor(r() * (x < 6 ? 3 : 4))]}"/>`; } C.raw(g); }); };
+  const R = Q.seer(C, { cls: 'oracle_chronomancer', at: [452, 436], scale: 1.12, torso: 6, head: 0, lit: { dx: 5, dy: 5, rim: lit } }, { n: { to: W0, hand: 'none', dir: [0, 1], abs: 4, draw: z => Q.palmUp(C, [z.W[0] - 4, z.W[1]], 4, 0.46, { sq: 0.66, fn: heap }) }, f: { to: g, hand: 'fist', abs: -100, e: [606, 330] } });
   R.draw({ back: ham });
-  sandFall(C, [[hole[0] - 2, hole[1] + 8], [hole[0] - 16, hole[1] + 34], [palm[0] + 2, hole[1] + 96], [palm[0], palm[1] - 10]], 6, 10, { n: 700 });
-  { const q = [[-30, 5], [-16, -7], [0, -15], [15, -8], [29, 4], [0, 10]].map(([x, y]) => [palm[0] + x, palm[1] + y]); body(C, S(q, 0.6), { col: '#ecc874', dark: '#8a5c20', lite: '#fff6d4', w: 3, r: 5 }); } sandFall(C, [[palm[0] + 20, palm[1] + 8], [palm[0] + 24, palm[1] + 70], [palm[0] + 22, 590]], 2, 9, { n: 260, core: 0.35, seed: 8 });
+  sandFall(C, [[hole[0] - 2, hole[1] + 8], [hole[0] - 16, hole[1] + 34], [palm[0] + 2, hole[1] + 96], [palm[0] - 6, palm[1] - 12]], 6, 9, { n: 700 });
+  sandFall(C, [[palm[0] + 26, palm[1] + 14], [palm[0] + 28, palm[1] + 74], [palm[0] + 22, 590]], 2, 9, { n: 260, core: 0.35, seed: 8 });
   return C.svg();
 };

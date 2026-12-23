@@ -16,6 +16,6 @@ module.exports = () => { const C = hy.card('aff_mire', { land: [610, 420] }), c 
   const T = [[F(0.92, 0.2), -62, 26, 30], [F(0.7, 0.0), -84, 42, 44], [F(0.52, -0.2), -100, 22, 24], [F(0.24, -0.5), -58, 34, 38], [P(0.72, -0.9), -18, 30, 34], [P(0.5, -0.95), -2, 40, 46], [P(0.34, -0.9), -30, 22, 24], [P(0.62, 0.9), 196, 24, 28]];
   for (const [p, a, h, w] of T) { C.raw(`<ellipse cx="${p[0]}" cy="${p[1]}" rx="${w * 0.24}" ry="${w * 0.18}" fill="#1c1c08" opacity="0.7"/>`); A.toadstool(C, p, a, h, w, { cap: '#b8602a', dark: '#4a1c0a' }); }
   M.over(['arm_n', 'spaulder']); const B = X.oldBoot(C, b, 0.62, 152, -1); M.over(['fist_n']);
-  X.spew(C, X.lerp(B.mouth[1], B.mouth[0], 0.12), X.lerp(B.mouth[1], B.mouth[0], 0.7), [4.4, 3], 572, { seed: 5, n: 120, w: 3, spread: 0.42, g: 10, cols: ['#e0cc98', '#86703a', '#544420', '#120c06'], bd: 0.96, foam: ['#d8c490', '#6c5428', '#f0e0b0'] });
+  X.spew(C, X.lerp(B.mouth[1], B.mouth[0], 0.12), X.lerp(B.mouth[1], B.mouth[0], 0.8), [4.6, 3], 572, { seed: 5, n: 120, w: 2.6, spread: 0.4, g: 10, wave: 3.2, cols: ['#cdb87c', '#7a6832', '#54481f', '#16120a'], bd: 0.95, foam: ['#d4c490', '#6c5c30', '#f0e4b8'] });
   H.strands(C, [B.mouth[0], X.lerp(B.mouth[0], B.mouth[1], 0.5), B.mouth[1]], 66, { n: 6, w: 7, seed: 7 }); H.rings(C, [716, 576], 74, 0.2, 2, { w: 3.4, seed: 5, col: '#e0d098' });
   return C.svg(); };

@@ -4,14 +4,15 @@
 const X = require('../parts_el12'), { E9, K, A, PV, M, E5, hy, G, lerp, foe10, him7 } = X;
 module.exports = (course = 'fire') => {
   const C = hy.card('el_weight_and_measure', { land: [780, 400], course }), cl = M.CC[course][3]; X.assayOffice(C, 'back');
-  const F = foe10(C, null, [], { p: [1004, 634], k: 0.98, L: [780, 400], lit: cl, glow: 0.4, bend: [10, -8, 8, -10, -36], dy: [0, 10, 24, 44, 56], face: -1, head: 16, eyes: 'wide', seed: 5, back: { arm: [[46, -206], [92, -240], [84, -324]], axe: [-82, 78, 56, -1, 50] }, far: { sh: [-22, -190], el: [-104, -132], wr: [-116, -50], hand: 'open' } });
+  const F = foe10(C, null, [], { p: [976, 634], k: 0.98, L: [780, 400], lit: cl, glow: 0.4, bend: [10, -8, 8, -10, -36], dy: [0, 10, 24, 44, 56], face: -1, head: 16, eyes: 'wide', seed: 5, back: { arm: [[46, -206], [92, -240], [84, -324]], axe: [-82, 78, 56, -1, 50] }, far: { sh: [-22, -190], el: [-104, -132], wr: [-116, -50], hand: 'open' } });
   const h = F.at(17, 0.5); F.solid(() => { X.take10(C, course, F, [h[0] + 8, h[1] + 60], 60, { seed: 6 }); X.hit10(C, course, [h[0], h[1]], 60, { dir: [0, 1], seed: 5, avoid: F.keep(50) }); }); F.eyes();
   X.assayOffice(C, 'glass'); X.assayOffice(C, 'desk');
   const S = X.assayScale(C, [560, 520], 372, 206, 15, { l: 150, R: 76 }), q = S.R, a = S.L; S.back();
   // the heap: one lump of the course, taller than the pan is deep
   M.light(C, course, [q[0], q[1] - 30], 150, 0.8);
   const hp = [[-66, 4], [-58, -20], [-40, -44], [-14, -66], [12, -70], [38, -48], [58, -22], [66, 4], [30, 12], [-30, 12]].map(([x, y]) => [q[0] + x, q[1] + y]), d = X.smooth(hp, true, 0.8), dark = course === 'void' ? '#6a3cb0' : M.CC[course][2] || '#000';
-  C.raw(`<path d="${d}" fill="${dark}" stroke="${X.INK}" stroke-width="4"/>`); X.clip(C, d, () => E5.matter(C, course, d, [q[0] - 70, q[1] - 74, q[0] + 70, q[1] + 14], { seed: 6 }));
+  if (course === 'void') { C.raw(`<path d="${d}" fill="#7a46d0" opacity="0.8" filter="url(#soft)" transform="translate(0,-3)"/>`); E9.flux(C, 'void', [[q[0] - 58, q[1] - 12], [q[0], q[1] - 22], [q[0] + 58, q[1] - 12]], 27, { seed: 5, w0: 0.8, prof: t => 0.6 + 0.9 * Math.sin(Math.PI * Math.min(1, Math.max(0, t))), end: 0.98, drops: 6 }); }
+  else C.raw(`<path d="${d}" fill="${dark}" stroke="${X.INK}" stroke-width="4"/>`), X.clip(C, d, () => E5.matter(C, course, d, [q[0] - 70, q[1] - 74, q[0] + 70, q[1] + 14], { seed: 6 }));
   X.tops8(C, course, [[-46, -22, 26], [-22, -46, 34], [6, -58, 40], [34, -40, 32], [52, -14, 22]].map(([x, y, z]) => [q[0] + x, q[1] + y, z]), { seed: 5 }); S.front('R');
   X.weight12(C, [a[0] - 26, a[1] + 8], 40); X.weight12(C, [a[0] + 14, a[1] + 11], 30); X.weight12(C, [a[0] + 42, a[1] + 6], 20); S.front('L'); S.draw();
   for (const [x, hh] of [[846, 46], [892, 36], [930, 27], [960, 20]]) { C.raw(`<ellipse cx="${x + 4}" cy="566" rx="${hh * 0.5}" ry="6" fill="#000" opacity="0.5"/>`); X.weight12(C, [x, 564], hh); }

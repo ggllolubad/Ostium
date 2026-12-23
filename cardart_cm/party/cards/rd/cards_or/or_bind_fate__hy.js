@@ -20,7 +20,7 @@ module.exports = () => {
   const B = OO.casket(C, 446, 786, 326, { depth: 50, lid: 34, front: 136 }), pa = B.seam(0.24);
   // the paper caught under the lid, its red word running out of the seam
   { const q = [[pa[0] - 40, pa[1] - 1], [pa[0] + 30, pa[1] - 1], [pa[0] + 34, pa[1] + 26], [pa[0] + 18, pa[1] + 38], [pa[0] - 8, pa[1] + 33], [pa[0] - 36, pa[1] + 40], [pa[0] - 45, pa[1] + 20]]; body(C, PL(q), { col: '#ecdfbc', dark: '#8a6c40', lite: '#fff', w: 3.4, r: 4 }); N.script(C, 'nox', (x, t) => [pa[0] - 30 + x * 15, pa[1] + 27 - t * 15], { nib: 0.3, col: '#b01c14' }); }
-  HL(C, 0, () => clip(C, 'M474,180H800V420H474Z', () => R.wrap(() => R.arm('f'))));
+  HL(C, 0, () => clip(C, 'M449,300L474,180H800V420H449Z', () => R.wrap(() => R.arm('f'))));
   const cx = 620, Hs = OO.hasp(C, [cx, B.yN + 2], 60, 26), st = Hs.staple, top = st[1];
   // the padlock: shackle through the staple, a fat iron body bound in brass
   C.raw(`<path d="M${cx - 34},${top + 52}V${top + 22}Q${cx - 34},${top - 9} ${cx},${top - 9}Q${cx + 34},${top - 9} ${cx + 34},${top + 22}V${top + 52}" fill="none" stroke="${INK}" stroke-width="21"/><path d="M${cx - 34},${top + 52}V${top + 22}Q${cx - 34},${top - 9} ${cx},${top - 9}Q${cx + 34},${top - 9} ${cx + 34},${top + 22}V${top + 52}" fill="none" stroke="#6c6c76" stroke-width="12"/><path d="M${cx - 37},${top + 50}V${top + 22}Q${cx - 36},${top - 11} ${cx - 2},${top - 12}" fill="none" stroke="#e4e0dc" stroke-width="3" opacity="0.8"/>`);

@@ -8,8 +8,8 @@ module.exports = () => {
   J.rotBough(C, [560, 546]);
   H.shade(C, 930, 592, 130); const M = Y.foe(C, [[940, 592], [944, 500], [946, 410], [958, 326], [968, 280]], 0.94, -1, { L: [500, 40], lit, eyes: 'wide', seed: 5, rimW: 4, head: -14 });
   J.up(C, M, [916, 372], [872, 462], [832, 424], true); J.mouldFall(C, M, [930, 388], 58); J.up(C, M, [1000, 366], [1060, 420], [1060, 340]);
-  const s = 0.94, o = { at: [150, 426], scale: s, hide: ['pin', 'poppet', 'hand_n'] }; let R = U.fit(C, 'hexweaver', { torso: 12, head: -10, skirt: 20 }, o, { n: [270, 340], f: [230, 420] }), m = J.headAt(R, 2, s, false, 70, -4), w = [m[0] - 26, m[1] + 74];
-  R = U.fit(C, 'hexweaver', { torso: 12, head: -10, skirt: 20 }, o, { n: w, f: [318, 430], feet: { n: [206, 592], f: [104, 586] } }); H.shade(C, 150, 598, 130); J.litClean(C, R, { dx: 7, dy: 4, rim: lit });
+  const s = 0.94, o = { at: [150, 426], scale: s, hide: ['pin', 'poppet', 'hand_n'] }; let R = require('../parts_hxv').fit(C, 'hexweaver', { torso: 12, head: -10, skirt: 20 }, o, { n: [270, 340], f: [230, 420] }), m = J.headAt(R, 2, s, false, 70, -4), w = [m[0] - 26, m[1] + 74];
+  R = require('../parts_hxv').fit(C, 'hexweaver', { torso: 12, head: -10, skirt: 20 }, o, { n: w, f: [318, 430], feet: { n: [206, 592], f: [104, 586] } }, { back: 22 }); H.shade(C, 150, 598, 130); J.litClean(C, R, { dx: 7, dy: 4, rim: lit });
   J.palmUp(C, w, -14, 0.33); J.wristRag2(C, [w[0] - 4, w[1] + 1], -4, 15); J.rotApple(C, [334, 404], 22, 10, { k: 1, seed: 21 }); R.top(['hand_f']);
   J.rotBreath(C, [m, [m[0] + 90, m[1] + 4], [480, 300], [630, 300], [770, 306], [884, 344]], 3, 54);
   for (const [x, y, R1, a, k, sd] of [[352, 306, 21, 8, 1, 3], [430, 330, 24, -10, 1, 4], [664, 330, 24, 12, 1, 5], [744, 318, 21, -6, 1, 6], [802, 306, 18, 10, 0.9, 7]]) { H.line(C, [[x + 2, y - R1 * 1.2], [x + 5, y - R1 * 1.2 - 24], [x, y - R1 * 1.2 - 52]], 3.4, '#1c1008'); J.rotApple(C, [x, y], R1, a, { k, seed: sd }); }

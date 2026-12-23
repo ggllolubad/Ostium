@@ -14,12 +14,16 @@
 // Layers: floor glow -> brazier body (iron drum), its fire mouth with coals -> sand surface (the far part of the bath)
 // -> the egg: its contents, glass, neck, seal -> sand heaped round its foot -> the brazier's near rim -> the alchemist
 // (beside it, not overlapping) -> the egg's light on his face.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, f, INK, smooth, poly } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), M4 = require('../parts_al4'), PV = require('../parts_pv'), Z = require('../parts_al6'), AR = require('../parts_alr'), { hy, f, INK, smooth, poly } = K;
 module.exports = () => {
   const egC = [740, 268];
   const C = hy.card('al_the_great_work', { land: egC });
   P.inkDefs(C);
   const dbg = process.env.AL_DBG || '/dev/null', r = C.r, floorY = 598;
+  // ---- the place (AR, 2026-12-23): his laboratory under a brick roof by night: a round window with the full moon in it, shelves of jars, a chart of the furnace pinned to the wall, a stack of charcoal sacks
+  { const c = AR.chamber(C, { v: [420, 240], H: 1.42, zb: 4.0, hw: 3.6, h: 3.1, wall: 'brick', col: '#7c5644', floor: 'flags', fcol: '#5c4e42', ccol: '#4a3424', L: [2.2, 1.2, 2.2], R: 6.4, warm: '#ffc080', cold: '#0b090b', amb: 0.2, seed: 51, spill: 0.05, wins: [{ x: -0.9, y: 1.5, w: 1.0, h: 1.0, kind: 'round', sky: ['#18243c', '#40587c'], bars: [2, 2], glow: 0, view: c => { const p = c.P(-0.72, 2.12, 3.9); PV.halo(C, p, 60, 0.9, '#dce8ff'); C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="21" fill="#f2f4ea"/><circle cx="${f(p[0] - 6)}" cy="${f(p[1] + 3)}" r="5" fill="#c8ccc4"/><circle cx="${f(p[0] + 7)}" cy="${f(p[1] - 6)}" r="3.4" fill="#ccd0c8"/>`); } }] });
+    AR.jars(C, c, -3.1, -1.8, 1.9, 3.85, { seed: 6 }); AR.jars(C, c, -3.1, -1.8, 1.3, 3.85, { seed: 19 }); AR.jars(C, c, 0.05, 0.95, 1.95, 3.85, { seed: 12 }); for (const [x, z, s] of [[-2.7, 3.3, 7], [-2.1, 3.5, 9]]) { const p = c.P(x, 0, z), k = c.s(z) / 300; AR.standSack(C, p, 170 * k, 250 * k, { seed: s, col: '#6e5a48' }); }
+    PV.halo(C, [740, 330], 420, 0.6, '#ffb060'); }
   // ---- the brazier: a squat iron drum on three feet; its top is the sand bath
   const bx = 742, bBase = 572, bH = 120;
   const prof = [[0, 112], [10, 120], [60, 124], [104, 122], [bH, 128]];
@@ -66,17 +70,14 @@ module.exports = () => {
   const turns = 4.5, N = 420, sp = []; for (let i = 0; i <= N; i++) { const s0 = i / N, h = 26 + s0 * 252, th = s0 * Math.PI * 2 * turns - 0.6, R = Le.rAt(h) * (0.18 + 0.66 * Math.pow(s0, 0.7));
     sp.push({ p: [eBase[0] + R * Math.sin(th), eBase[1] - h + R * 0.34 * Math.cos(th)], front: Math.cos(th) > 0, t: s0 }); }
   const runs = []; let cur = null; for (const q of sp) { if (!cur || cur.front !== q.front) { if (cur) cur.pts.push(q.p); cur = { front: q.front, pts: [], t: q.t }; runs.push(cur); } cur.pts.push(q.p); }
-  for (const ru of runs.filter(u => !u.front)) C.raw(`<path d="${smooth(ru.pts, false, 0.5)}" fill="none" stroke="#081014" stroke-width="${f(6 + 10 * ru.t)}" stroke-linecap="round" opacity="0.35"/><path d="${smooth(ru.pts, false, 0.5)}" fill="none" stroke="url(#${vg})" stroke-width="${f(3 + 8 * ru.t)}" stroke-linecap="round" opacity="0.7"/>`);
+  // ONE ribbon of liquid climbing from the foot to the crown: broad where it crosses in front, narrowing as it goes round behind, never cut; its far side first, then the stone, then its near side
+  const wAt = i => { const q = sp[i], th = q.t * Math.PI * 2 * turns - 0.6; return (7 + 15 * q.t) * (0.76 + 0.24 * Math.cos(th)) * Math.min(1, 0.25 + q.t * 6); }, rib = (i0, i1, k = 1, off = 0) => { const U = [], V = []; for (let i = i0; i <= i1; i += 3) { const a = sp[Math.max(0, i - 2)].p, b = sp[Math.min(N, i + 2)].p, l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, w = wAt(i) * k / 2, n = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l], p = [sp[i].p[0], sp[i].p[1] + off * wAt(i)]; U.push([p[0] + n[0] * w, p[1] + n[1] * w]); V.unshift([p[0] - n[0] * w, p[1] - n[1] * w]); } return 'M' + [...U, ...V].map(p => p.map(f).join(',')).join('L') + 'Z'; };
+  const segs = []; { let s0 = 0; for (let i = 1; i <= N; i++) if (i === N || sp[i].front !== sp[s0].front) { segs.push([Math.max(0, s0 - 5), Math.min(N, i + 5), sp[s0].front]); s0 = i; } }
+  for (const [a, b, fr] of segs) if (!fr) C.raw(`<path d="${rib(a, b, 1.25)}" fill="#081014" opacity="0.55"/><path d="${rib(a, b)}" fill="url(#${vg})"/><path d="${rib(a, b)}" fill="#081420" opacity="0.2"/>`);
   // at the heart of the whirl, the stone being born: a white-hot kernel with a fiery skin, the courses wheeling round it
   { const kc = [eBase[0] + 4, eBase[1] - 150]; { const kg = 'kg' + C.id_(); C.def(`<radialGradient id="${kg}"><stop offset="0" stop-color="#fff0c0" stop-opacity="0.9"/><stop offset="0.4" stop-color="#ffa040" stop-opacity="0.45"/><stop offset="1" stop-color="#ff8020" stop-opacity="0"/></radialGradient>`); C.raw(`<circle cx="${kc[0]}" cy="${kc[1]}" r="105" fill="url(#${kg})"/>`); }
     C.raw(`<ellipse cx="${kc[0]}" cy="${kc[1]}" rx="30" ry="36" fill="#d0601c" stroke="${INK}" stroke-width="3"/><ellipse cx="${kc[0] - 4}" cy="${kc[1] - 4}" rx="21" ry="26" fill="#f6a040"/><ellipse cx="${kc[0] - 7}" cy="${kc[1] - 8}" rx="12" ry="15" fill="#fff4d8"/><path d="M${kc[0] + 16},${kc[1] + 14}q-8,10 -22,10" stroke="#7a2a08" stroke-width="3" fill="none"/>`); }
-  // the near half of each turn: a streak of the matter, thin where it leaves the back and swelling across the front
-  // (tapered both ends, so it reads as a swirl of liquid, not a coiled tube), thicker toward the crown
-  for (const ru of runs.filter(u => u.front)) { const n = ru.pts.length; if (n < 4) continue; const wt = 5 + 11 * ru.t;
-    const L = [], Rr = []; for (let i = 0; i < n; i++) { const a = ru.pts[Math.max(0, i - 1)], b = ru.pts[Math.min(n - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, w = wt * Math.pow(Math.sin(Math.PI * i / (n - 1)), 0.6) / 2 + 0.4;
-      L.push([ru.pts[i][0] - dy / l * w, ru.pts[i][1] + dx / l * w]); Rr.push([ru.pts[i][0] + dy / l * w, ru.pts[i][1] - dx / l * w]); }
-    const d = smooth([...L, ...Rr.reverse()], true, 0.4);
-    C.raw(`<path d="${d}" fill="url(#${vg})" stroke="#081014" stroke-width="2" stroke-opacity="0.6"/><path d="${smooth(ru.pts.slice(Math.floor(n * 0.25), Math.ceil(n * 0.7)).map(([x, y]) => [x, y - wt * 0.22]), false, 0.5)}" fill="none" stroke="#ffffff" stroke-width="${f(1 + wt * 0.12)}" stroke-linecap="round" opacity="0.55"/>`); }
+  for (const [a, b, fr] of segs) if (fr) C.raw(`<path d="${rib(a, b, 1.22)}" fill="#081014" opacity="0.75"/><path d="${rib(a, b)}" fill="url(#${vg})"/><path d="${rib(a, b, 0.34, -0.2)}" fill="#ffffff" opacity="0.5"/><path d="${rib(a, b, 0.24, 0.3)}" fill="#0a1a2a" opacity="0.3"/>`);
   // bubbles caught in the whirl near its foot
   for (let i = 0; i < 12; i++) { const h = 40 + r() * 100, u = (r() - 0.5) * 1.4, q = Le.at(h, u * 0.7); C.raw(`<circle cx="${f(q[0])}" cy="${f(q[1] - 6)}" r="${f(2 + r() * 3.5)}" fill="none" stroke="#cfe6ff" stroke-width="1.4" opacity="0.75"/>`); }
   A.fireO(C, [eBase[0], eBase[1] - 270], 64, 40);
@@ -106,19 +107,10 @@ module.exports = () => {
     for (let i = 0; i < 18; i++) C.raw(`<circle cx="${f(ft0[0] - 20 + r() * (ft1[0] - ft0[0] + 40))}" cy="${f(sandY + 2 + r() * 12)}" r="1.4" fill="#5a4024"/>`); }
   // the drum's near rim over the sand
   { const ring = Lb.ring(bH, -1, 1, 34); C.raw(`<path d="${smooth(ring, false, 0.6)}" fill="none" stroke="${INK}" stroke-width="9"/><path d="${smooth(ring, false, 0.6)}" fill="none" stroke="#7a6a5c" stroke-width="4"/><path d="${smooth(ring.slice(4, 16), false, 0.6)}" fill="none" stroke="#f0b880" stroke-width="2" transform="translate(0,-2)"/>`); }
-  // ---- the alchemist: bent forward at the hips, hands behind his back, face to the glass
-  const scale = 0.86, pose = { torso: 46, head: -26, upperarm_n: -18, forearm_n: -90, thigh_n: -10, thigh_f: 8 }, hide = ['flask', 'forearm_n', 'hand_n', 'upperarm_f', 'forearm_f', 'hand_f'];
-  const R0 = A.hero(C, pose, { at: [400, 400], scale, hide });
-  const low = Math.max(R0.J('foot_n')[1], R0.J('foot_f')[1]) + 10, nose0 = R0.nose();
-  const ny = nose0[1] + floorY - low;
-  // the egg's outline on the left at the nose's height
-  let ex = 1e9; for (const q of Le.outline) if (Math.abs(q[1] - ny) < 8) ex = Math.min(ex, q[0]);
-  const at = [400 + (ex - 34) - nose0[0], 400 + floorY - low];
-  const R = A.hero(C, pose, { at, scale, hide });
-  require('fs').appendFileSync(dbg, `egg nose ${R.nose().map(Math.round)} ex ${Math.round(ex)} elbow ${R.J('forearm_n').map(Math.round)}\n`);
-  P.ground(C, R.J('pelvis')[0] + 10, 200, floorY + 4, 0.5);
-  R.put();
-  // the egg's light on his face and chest (warm from the fire band, cold from the frost)
-  { const nz = R.nose(); C.glow(nz[0] + 10, nz[1], 90, '#ffc890', 0.5); }
+  // ---- the alchemist: bent at the hips and a little at the knees, both hands braced on them, his nose a hand's breadth from the glass
+  const pose = { torso: 52, head: -34, thigh_n: -26, shin_n: 34, thigh_f: -12, shin_f: 20 }, o = { at: [400, 400], scale: 0.9, hide: ['flask', 'apron'], fore: [1, 1.3], lit: { dx: 7, dy: 4, rim: '#ffd8a0' } }, R0 = M4.man(C, pose, o, {}); o.at = [400, 400 + floorY - Math.max(R0.J('foot_n')[1], R0.J('foot_f')[1]) - 18];
+  const R1 = M4.man(C, pose, o, {}), nz0 = R1.P('head', [366, 232]); let ex = 1e9; for (const q of Le.outline) if (Math.abs(q[1] - nz0[1]) < 8) ex = Math.min(ex, q[0]); o.at[0] += ex - 40 - nz0[0];
+  const R2 = M4.man(C, pose, o, {}), kn = R2.J('shin_n'), kf = R2.J('shin_f'), R = M4.man(C, pose, o, { n: { to: [kn[0] - 16, kn[1] - 48], hand: 'open', turn: -8 }, f: { to: [kf[0] + 8, kf[1] - 26], hand: 'open' } });
+  C.raw(`<ellipse cx="${f(o.at[0] + 6)}" cy="${floorY + 2}" rx="120" ry="12" fill="#000" opacity="0.55" filter="url(#soft)"/>`); R.put(); PV.halo(C, [ex - 20, nz0[1]], 80, 0.4, '#ffc890');
   return C.svg();
 };

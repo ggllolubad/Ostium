@@ -28,8 +28,8 @@ module.exports = () => {
   const A0 = A.hero(C, base, Object.assign({ at: [330, 400] }, o0)), low = Math.max(A0.J('foot_n')[1], A0.J('foot_f')[1]) + 12 * sc;
   const o = Object.assign({ at: [330, 400 + floorY - low] }, o0), R0 = A.hero(C, base, o), hip = R0.J('pelvis'), kneeN = R0.J('shin_n'), hd = R0.J('head');
   // near hand on his knee; far fist up ahead of his face, round the phial's neck
-  const ff = [hd[0] + 158, hd[1] - 22], pm = [ff[0] + 2, ff[1] - 20], pk = 1.12;
-  const glowPh = X => { X.raw(`<circle cx="${f(pm[0])}" cy="${f(pm[1] + 62 * pk)}" r="54" fill="#fffaf0" opacity="0.5" filter="${A.blurF(C, 14)}"/>`); A.phial(X, pm, -4, pk, { liq: '#fff6d8', level: pm[1] + 40 * pk, tint: '#e8f4f0', fn: C2 => { C2.raw(`<ellipse cx="0" cy="66" rx="20" ry="26" fill="#ffffff" opacity="0.9" filter="${A.blurF(C, 6)}"/><ellipse cx="-4" cy="62" rx="7" ry="11" fill="#ffffff"/>`); } }); };
+  const ff = [hd[0] + 164, hd[1] - 40], pm = [ff[0] + 2, ff[1] - 6], pk = 1.12;
+  const glowPh = X => { X.raw(`<path d="M${pm[0] - 10},${pm[1] - 22}V${pm[1] + 10}H${pm[0] + 10}V${pm[1] - 22}Z" fill="#cfe0dc" fill-opacity="0.6" stroke="${INK}" stroke-width="3"/><path d="M${pm[0] - 13},${pm[1] - 23}h26" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M${pm[0] - 12},${pm[1] - 23}h24" stroke="#e4f0ec" stroke-width="4" stroke-linecap="round"/>`); A.phial(X, pm, -4, pk, { liq: '#ffe084', level: pm[1] + 40 * pk, tint: '#e8f4f0', fn: C2 => { C2.raw(`<ellipse cx="0" cy="66" rx="20" ry="26" fill="#ffffff" opacity="0.9" filter="${A.blurF(C, 6)}"/><ellipse cx="-4" cy="62" rx="7" ry="11" fill="#ffffff"/>`); } }); };
   const R = M4.man(C, base, { at: o.at, scale: sc, hide: ['flask', 'apron'], fore: [1, 1.3], lit: { dx: 6, dy: 4, rim: '#ffeec0' } }, { n: { to: [kneeN[0] - 26, kneeN[1] - 30], hand: 'open', turn: 10 }, f: { to: ff, grip: -92, held: glowPh } });
   P.ground(C, hip[0] + 20, 260, floorY + 4, 0.5);
   // ---- the stool: a round seat under his pelvis, three splayed legs to the floor, a stretcher between them
@@ -39,7 +39,7 @@ module.exports = () => {
       C.raw(`<path d="${poly([[top[0] - 7, top[1]], [top[0] + 7, top[1]], [foot[0] + 6, foot[1]], [foot[0] - 6, foot[1]]])}" fill="${back ? '#3a2416' : '#6a4426'}" stroke="${INK}" stroke-width="3"/><path d="M${f(top[0] - 3)},${f(top[1] + 6)}L${f(foot[0] - 3)},${f(foot[1] - 4)}" stroke="#a07040" stroke-width="2" opacity="${back ? 0.2 : 0.6}"/>`); }
     const sy2 = seatY + (floorY - seatY) * 0.6; C.raw(`<path d="M${f(sx - W * 0.9)},${f(sy2)}L${f(sx + W * 0.92)},${f(sy2)}" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M${f(sx - W * 0.9)},${f(sy2)}L${f(sx + W * 0.92)},${f(sy2)}" stroke="#5a3a20" stroke-width="5" stroke-linecap="round"/>`);
     C.raw(`<path d="M${f(sx - W)},${f(seatY)}L${f(sx - W)},${f(seatY + 12)}A${W},14 0 0 0 ${f(sx + W)},${f(seatY + 12)}L${f(sx + W)},${f(seatY)}Z" fill="#4a2c18" stroke="${INK}" stroke-width="3"/><ellipse cx="${f(sx)}" cy="${f(seatY)}" rx="${W}" ry="14" fill="#8a5a30" stroke="${INK}" stroke-width="3"/><path d="M${f(sx - W + 12)},${f(seatY - 4)}Q${f(sx)},${f(seatY - 14)} ${f(sx + W - 16)},${f(seatY - 5)}" stroke="#c8925a" stroke-width="2.4" fill="none"/>`); }
-  R.put();
+  PV.halo(C, [pm[0], pm[1] + 70], 230, 0.75, '#fff0c4'); R.put();
   // ---- the crate beside his knee, the rack of phials on it
   const cx0 = kneeN[0] + 70, cw = 250, cTop = floorY - 150, cDepth = 34;
   { const fr = [[cx0, cTop + cDepth], [cx0 + cw, cTop + cDepth], [cx0 + cw, floorY], [cx0, floorY]], top = [[cx0 + 22, cTop], [cx0 + cw + 22, cTop], [cx0 + cw, cTop + cDepth], [cx0, cTop + cDepth]], side = [[cx0 + cw, cTop + cDepth], [cx0 + cw + 22, cTop], [cx0 + cw + 22, floorY - 30], [cx0 + cw, floorY]];
@@ -58,9 +58,9 @@ module.exports = () => {
   for (let i = 1; i < 5; i++) A.phial(C, [holeX(i) + 6, holeY - 96 * 0.92 + 14], 0, 0.92, { liq: liqs[i - 1], level: holeY - 46 + i * 3 });
   C.raw(`<path d="${poly(rFr)}" fill="#6e4628" stroke="${INK}" stroke-width="3"/><path d="M${f(rk.x0 + 4)},${f(rk.top + 24)}L${f(rk.x1 - 4)},${f(rk.top + 24)}" stroke="#d09a64" stroke-width="2"/>`);
   for (let i = 0; i < 5; i++) C.raw(`<path d="M${f(holeX(i) + 6 - 17)},${f(holeY)}A17,5.5 0 0 0 ${f(holeX(i) + 6 + 17)},${f(holeY)}" stroke="#c89060" stroke-width="2" fill="none"/>`);
-  PV.halo(C, [pm[0], pm[1] + 70], 190, 0.5, '#fff0c4');
+  { const c = [pm[0], pm[1] + 66]; PV.halo(C, c, 86, 0.85, '#fff0b0'); PV.halo(C, c, 34, 0.9, '#ffffff'); for (let i = 0; i < 12; i++) { const a = i * 0.5236 + 0.2, l = i % 3 === 0 ? 92 : i % 3 === 1 ? 62 : 74, u = [Math.cos(a), Math.sin(a)]; Z.poly(C, [[c[0] + u[0] * 44 - u[1] * 2.4, c[1] + u[1] * 50 + u[0] * 2.4], [c[0] + u[0] * l, c[1] + u[1] * l], [c[0] + u[0] * 44 + u[1] * 2.4, c[1] + u[1] * 50 - u[0] * 2.4]], '#fff4c8', 0.01, 'opacity="0.75"'); } }
   // a few motes of light rising in it
   for (let k = 0; k < 4; k++) C.raw(`<circle cx="${f(pm[0] - 10 + r() * 20)}" cy="${f(pm[1] + (52 + r() * 40) * pk)}" r="${f(1.4 + r() * 1.6)}" fill="#ffffff"/>`);
-  R.put({ arms: 'f' });
+
   return C.svg();
 };

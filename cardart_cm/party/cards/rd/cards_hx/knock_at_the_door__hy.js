@@ -4,7 +4,7 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), H = require('../parts_hx3'), HX2 = require('../parts_hx2'), J = require('../parts_hx4'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('knock_at_the_door', { land: [660, 280] }), lit = '#e4f0ff', D = [742, 952, 128, 470], R0 = J.darkLodging(C, { door: D });
-  const o = { at: [874, 378], scale: 0.62, mirror: true, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 4, head: -4, skirt: 20 }, o, { n: [768, 252], f: [752, 330], feet: { n: [848, 484], f: [902, 484] } }); J.litClean(C, R, { dx: 5, dy: 2, rim: '#ffffff' });
+  const o = { at: [874, 378], scale: 0.62, mirror: true, hide: ['pin', 'poppet'] }, R = require('../parts_hxv').fit(C, 'hexweaver', { torso: 4, head: -4, skirt: 20 }, o, { n: [768, 252], f: [752, 330], feet: { n: [848, 484], f: [902, 484] } }); J.litClean(C, R, { dx: 5, dy: 2, rim: '#ffffff' });
   R0.frame(); R.top(['hand_f']); J.pryMark(C, [726, 200]);
   const q = [[692, 206], [560, 138], [542, 596], [728, 506]], B = J.burstDoor(C, q, [0.5, 0.33], { n: 5 }); J.strapHinge(C, B.P(0.5, 0.13), B.P(-0.06, 0.12), 15, true); J.strapHinge(C, B.P(0.5, 0.82), [738, 436], 15);
   H.shade(C, 250, 600, 150, 10); J.tipChair(C, [292, 596], 46, 0.92);

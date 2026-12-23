@@ -1,0 +1,5 @@
+# Hexweaver, helper HT (2026-12-23, night repairs): parts_hxv.js
+- Arms: bentArm (sleeve narrows to the elbow, folds, torn cuff, bare tapered forearm; cords: true = loose cords; bare: false, plain: true = a shirt sleeve over any rig arm that ends in a glove). parts_hx6.farArm and parts_hx4.wrapArm / wristRag now call it / HR.wraps: the ruled striped board forearm is gone at the source. Draw it after R.draw, then parts_hx6.overArm(C, R).
+- The rig's hand_f is an OPEN RING with a dark hole: hide it always. Rod, neck, handle, cord coming across: HR.fingersOver at the thing's upper edge, pointing across it (deg = the thing's direction + 90), the forearm vanishing behind it. Thing in line with the arm or cloth: HU.farFist over it. Free hand: HU.palm6.
+- parts_hx6.overTop is pale now (it was a brown mitten).
+- strand (drawn-out strength: long smooth curves, all bowed the same way; bowed apart they close into a ring), cupSpilt (fallen cup, pool, curds), palmCut + bloodDrops + palmPool, lyingHead (calm rounded profile with a pale rim: use instead of parts_hxs.lyingHead).

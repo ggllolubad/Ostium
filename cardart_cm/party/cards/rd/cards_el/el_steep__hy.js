@@ -17,10 +17,10 @@ module.exports = (course = 'fire') => {
   F.solid(() => { if (course === 'fire' || course === 'frost') for (const [t, s] of [[0.12, 30], [0.3, 24], [0.5, 34], [0.68, 22], [0.86, 32]]) M.lick(C, course, T.at(t, up * W0 * 0.2), s, { seed: Math.round(t * 60) }); });
   if (course !== 'fire' && course !== 'frost') X.coat10(C, course, [0.02, 0.26, 0.5, 0.74, 0.96].map(t => T.at(t, up * W0 * 0.12)), W0 * 0.42, o, { seed: 5, life: 20 });
   if (course === 'water') X.E9.splash(C, wr, 34, -90, 4); else for (const [dx, dy, s] of [[-40, 2, 26], [34, 6, 24], [-8, 12, 18]]) M.lick(C, course, [wr[0] + dx, wr[1] + dy], s, { seed: 40 + dx });
-  const fk = T.at(0.33), h1 = c.P(-0.55, 1.42, z), dir = [fk[0] - h1[0], fk[1] - h1[1]], dl = len([0, 0], dir), u = [dir[0] / dl, dir[1] / dl], dg = Math.atan2(u[1], u[0]) / X.D2, at = d => [h1[0] + u[0] * d, h1[1] + u[1] * d], tip = at(dl - 36);
-  X.fork12(C, at(-176), tip, 6.5, 26); V.front();
-  const m = him7(C, c, [-1.24, z], { torso: 26, head: 0 }, { course, y: 0.3, bag: false, legs: { n: -84, f: 76 }, hipY: 276, lit: { rim: cl } }, { n: { to: at(-104), grip: dg, bend: 1, len: 1 }, f: { to: at(-8), grip: dg, bend: 1, len: 1.1 } });
-  m.draw(); X.fork12(C, at(-176), at(60), 6.5, 0, 'none'); m.top('f', ['hand']); m.top('n'); m.eye(); m.veins('n');
+  const fk = T.at(0.33), h1 = c.P(-0.45, 1.3, z), dir = [fk[0] - h1[0], fk[1] - h1[1]], dl = len([0, 0], dir), u = [dir[0] / dl, dir[1] / dl], dg = Math.atan2(u[1], u[0]) / X.D2, at = d => [h1[0] + u[0] * d, h1[1] + u[1] * d], tip = at(dl - 36);
+  X.fork12(C, at(-150), tip, 6.5, 26); V.front();
+  const m = him7(C, c, [-1.24, z], { torso: 24, head: 2 }, { course, y: 0.3, bag: false, legs: { n: -84, f: 76 }, hipY: 276, lit: { rim: cl } }, { n: { to: at(-68), grip: dg, bend: 1, len: 1 }, f: { to: at(-8), grip: dg, bend: 1, len: 1.1 } });
+  m.draw(); X.fork12(C, at(-150), at(60), 6.5, 0, 'none'); m.top('f', ['hand']); m.top('n'); m.eye(); m.veins('n');
   for (const [x, dx, w] of [[0.1, -20, 20], [0.6, 16, 26], [0.86, 30, 22]]) { const p = V.surf(x, 0.6); C.raw(`<path d="${X.smooth([[p[0], p[1] - 6], [p[0] + dx, p[1] - 90], [p[0] + dx * 0.2, p[1] - 170], [p[0] + dx * 1.6, p[1] - 270]], false)}" stroke="#ece6d8" stroke-width="${w}" fill="none" stroke-linecap="round" opacity="0.24" filter="url(#soft)"/>`); }
   return C.svg();
 };

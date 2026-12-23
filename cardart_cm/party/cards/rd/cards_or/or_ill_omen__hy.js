@@ -6,7 +6,7 @@ module.exports = () => {
   const C = hy.card('or_ill_omen', { land: [560, 220] }), lit = '#f0dcb4'; O.crossroads(C, { post: [-600, 520] });
   // the finger-post at the fork, some way off
   { const x = 506, y = 446, wd = { col: '#8c7452', dark: '#2a2014', lite: lit, w: 3, r: 4 }; C.raw(`<ellipse cx="${x}" cy="${y}" rx="22" ry="4" fill="#12100c" opacity="0.6"/>`); body(C, `M${x - 4},${y}V${y - 104}H${x + 5}V${y}Z`, wd); for (const [a, s] of [[-92, 1], [-68, -1], [-46, 1]]) body(C, PL([[x - s * 10, y + a - 8], [x + s * 40, y + a - 10], [x + s * 52, y + a], [x + s * 40, y + a + 9], [x - s * 10, y + a + 9]]), wd); }
-  const F = foe(C, [1000, 634], 1.04, -1, { L: [560, 330], lit, head: 6, bend: [-16, -6, 4, 26, 52], seed: 6, glow: 0.26, near: { sh: [54, -290], el: [138, -238], wr: [206, -286], hand: 'open' } });
+  const F = foe(C, [1000, 634], 1.04, -1, { L: [560, 330], lit, head: 6, bend: [-16, -6, 4, 26, 52], seed: 6, glow: 0.26, near: { sh: [54, -290], el: [136, -222], wr: [208, -256], hand: 'open' } });
   F.M.sword(F.z(-26, -290), F.z(-92, -226), F.z(-66, -156), 98, 160, 12);
   C.raw('<ellipse cx="236" cy="606" rx="150" ry="11" fill="#12100c" opacity="0.6" filter="url(#soft)"/>');
   const R = Q.seer(C, { at: [212, 462], scale: 1.22, torso: -2, head: -8, lit: { dx: 5, dy: 4, rim: lit } }, { n: { to: [392, 304], hand: 'open', abs: -44, dir: [0.2, 1] }, f: { to: [330, 420], hand: 'fist', dir: [0, 1] } }); R.draw();

@@ -5,7 +5,7 @@ const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../part
 module.exports = () => {
   const C = hy.card('scapegoat', { land: [440, 220] }), L = [330, 60], lit = '#ffeec0'; Y.desertGate(C);
   // her, leaning out round the gate's edge
-  const n = [944, 372], fr = [944, 288], o = { at: [986, 452], scale: 1.02, mirror: true, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 20, head: 8 }, o, { n, f: fr }); K.lit(C, () => R.draw(), { dx: -6, dy: 4, rim: lit });
+  const n = [944, 372], fr = [944, 288], o = { at: [986, 452], scale: 1.02, mirror: true, hide: ['pin', 'poppet'] }, R = require('../parts_hxv').fit(C, 'hexweaver', { torso: 20, head: 8 }, o, { n, f: fr }, { back: 28 }); K.lit(C, () => R.draw(), { dx: -6, dy: 4, rim: lit });
   Y.plankLeaf(C, [1090, 176, 640], [962, 150, 660], { n: 5 }); R.top(['hand_f']); R.top(['hand_n']);
   // the foe beside it, throwing itself back
   { const M = Y.foe(C, [[200, 566], [198, 486], [184, 406], [156, 336], [130, 300]], 0.6, 1, { L, lit, eyes: 'wide', seed: 6, head: -14 }); M.arm([188, 356], [236, 412], [286, 430], 'open'); M.sword([138, 350], [88, 400], [78, 452], 116, 112, 8); }

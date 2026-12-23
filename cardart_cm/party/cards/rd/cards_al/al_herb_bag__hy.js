@@ -11,26 +11,21 @@
 // Layers: cask body (staves, hoops) -> the beer's surface inside the far rim -> green bleeding out round the pouch ->
 // the pouch (only above the beer: clipped to the surface) -> ripple ring and foam round where it enters, leaves
 // floating -> the cask's near rim -> the alchemist -> the cords from the pouch up into the fist -> the fist again.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, f, INK, smooth, poly } = K;
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), M4 = require('../parts_al4'), PV = require('../parts_pv'), AR = require('../parts_alr'), { hy, f, INK, smooth, poly } = K;
 module.exports = () => {
   const C = hy.card('al_herb_bag', { land: [700, 330] });
   P.inkDefs(C);
   const dbg = process.env.AL_DBG || '/dev/null', r = C.r;
+  // ---- the place (AR, 2026-12-23): the brewhouse cellar: casks on their stillage across the back, a candle, brick
+  require('../parts_bm4').caskCellar(C, { L: [660, 170] });
   // ---- the alchemist from the thighs up at the left
-  const scale = 1.42, base = { torso: 4, head: 14 }, o = { at: [420, 556], scale, hide: ['flask'], hand: 'hand_n' };
-  const R00 = A.hero(C, base, o), pel = R00.J('pelvis');
-  const bf = A.reach(C, base, 'f', [pel[0] + 4, pel[1] + 34], Object.assign({ bend: [-60, 0] }, o), { ua: [-180, 180, 6], fa: [-150, 150, 6] });
-  const R0 = A.hero(C, bf.pose, o), sh = R0.J('upperarm_n');
-  const tgt = [sh[0] + 185, sh[1] + 20];
-  const bn = A.reach(C, bf.pose, 'n', tgt, Object.assign({ bend: [-160, -60] }, o), { ua: [-180, 180, 4], fa: [-170, 170, 4] });
-  const R = A.hero(C, bn.pose, o), nf = R.fist('n');
-  require('fs').appendFileSync(dbg, `herb sh ${sh.map(Math.round)} tgt ${tgt.map(Math.round)} bn ${bn.d.toFixed(1)} nf ${nf.map(Math.round)} bf ${bf.d.toFixed(1)}\n`);
+  const scale = 1.42, base = { torso: 4, head: 14 }, o = { at: [400, 556], scale, hide: ['flask'], fore: [1, 1.3], lit: { dx: 6, dy: 4, rim: '#ffdca4' } }, nf = [584, 262];
   // ---- the pouch hangs under the fist; the cask is set from it
   const cordL = 100, neck = [nf[0] + 4, nf[1] + cordL], pouchH = 160, pouchW = 156;
   const surfY = neck[1] + pouchH * 0.84;   // the beer's surface: the pouch is sunk to a little over a third of its height
   const cx = neck[0] + 40, rimRx = 210, rimRy = 44, rimY = surfY - 22;
   // the alchemist stands behind the cask (it hides him from the belt down)
-  R.put();
+  const R = M4.man(C, base, o, { n: { to: nf, grip: -88 }, f: { to: [cx - 60, rimY + 26], hand: 'none' } }); R.put();
   // the cask: a bellied barrel standing below the frame, its open head just above the beer
   const prof = [[0, 190], [90, 222], [200, 226], [300, 214], [340, rimRx]];
   const Lc = A.lathe(C, [cx, rimY + 340], prof, { draw: false, e: rimRy / rimRx });
@@ -43,20 +38,11 @@ module.exports = () => {
   // the open head: the staves' cut ends round the rim, the beer standing a little below it
   const top = Lc.top;
   C.raw(`<ellipse cx="${f(top.c[0])}" cy="${f(top.c[1])}" rx="${f(top.rx)}" ry="${f(top.ry)}" fill="#3a2210" stroke="${INK}" stroke-width="3.4"/>`);
-  const bx = top.rx - 12, by = top.ry - 3, beerC = [top.c[0], top.c[1] + 10];
-  const bg = 'bg' + C.id_(); C.def(`<radialGradient id="${bg}" cx="0.42" cy="0.4" r="0.7"><stop offset="0" stop-color="#d6a24a"/><stop offset="0.6" stop-color="#9a6a24"/><stop offset="1" stop-color="#4a2c0c"/></radialGradient>`);
-  C.raw(`<ellipse cx="${f(beerC[0])}" cy="${f(beerC[1])}" rx="${f(bx)}" ry="${f(by)}" fill="url(#${bg})"/>`);
-  // the foam: a lumpy pale head lying on it, thickest against the far staves
-  { const fm = []; for (let i = 0; i <= 36; i++) { const a = Math.PI * 2 * i / 36, k = 0.92 + 0.08 * Math.sin(i * 2.3) + (r() - 0.5) * 0.04; fm.push([beerC[0] + bx * Math.cos(a) * k, beerC[1] + by * Math.sin(a) * k]); }
-    const inner = fm.map(([x, y]) => [beerC[0] + 30 + (x - beerC[0]) * 0.34, beerC[1] + 4 + (y - beerC[1]) * 0.36]);
-    const fc = 'fc' + C.id_(); C.def(`<clipPath id="${fc}"><ellipse cx="${f(beerC[0])}" cy="${f(beerC[1])}" rx="${f(bx)}" ry="${f(by)}"/></clipPath>`);
-    C.raw(`<g clip-path="url(#${fc})"><path d="${smooth(fm, true, 0.7)} ${smooth(inner, true, 0.8)}" fill="#efe2c0" fill-rule="evenodd"/><path d="${smooth(inner, true, 0.8)}" fill="none" stroke="#a08050" stroke-width="2"/>`);
-    for (let i = 0; i < 40; i++) { const a = r() * Math.PI * 2, k = 0.72 + r() * 0.26; C.raw(`<circle cx="${f(beerC[0] + bx * Math.cos(a) * k)}" cy="${f(beerC[1] + by * Math.sin(a) * k)}" r="${f(1.5 + r() * 2.5)}" fill="#fff8e8" stroke="#b09060" stroke-width="0.8"/>`); }
-    // the herbs' green bleeding out into the beer round the pouch, in curls
-    C.raw(`<g filter="${A.blurF(C, 6)}">`);
-    for (let i = 0; i < 7; i++) { const a = -0.4 + i * 0.5, L = 50 + r() * 40, q0 = [neck[0] + Math.cos(a) * 40, surfY + Math.sin(a) * 9], q1 = [neck[0] + Math.cos(a + 0.5) * (40 + L), surfY + Math.sin(a + 0.5) * (9 + L * 0.2)];
-      C.raw(`<path d="M${f(q0[0])},${f(q0[1])}Q${f((q0[0] + q1[0]) / 2 + 20)},${f((q0[1] + q1[1]) / 2 - 8)} ${f(q1[0])},${f(q1[1])}" stroke="#6a9a38" stroke-width="${f(10 + r() * 6)}" stroke-linecap="round" fill="none" opacity="0.75"/>`); }
-    C.raw(`</g></g>`); }
+  // the brew: ONE brown surface, a rim of small froth against the staves, rings running out from where the pouch goes in, green bleeding from it
+  const bx = top.rx - 12, by = top.ry - 3, beerC = [top.c[0], top.c[1] + 10], pu = (neck[0] - beerC[0]) / bx; AR.brewTop(C, beerC, bx, by, { brew: '#8a5a24', hi: '#f0c070', rings: [], seed: 7, n: 12 });
+  { const fc = 'fc' + C.id_(); C.def(`<clipPath id="${fc}"><ellipse cx="${f(beerC[0])}" cy="${f(beerC[1])}" rx="${f(bx)}" ry="${f(by)}"/></clipPath>`); C.raw(`<g clip-path="url(#${fc})"><ellipse cx="${f(neck[0])}" cy="${f(surfY + 4)}" rx="112" ry="20" fill="#6a9a38" opacity="0.6" filter="${A.blurF(C, 9)}"/>`);
+    for (const [k, w, op] of [[1.22, 5, 0.9], [1.56, 3.6, 0.7], [1.98, 2.8, 0.5], [2.46, 2, 0.35]]) C.raw(`<ellipse cx="${f(neck[0])}" cy="${f(surfY + 1)}" rx="${f(pouchW / 2 * k)}" ry="${f(pouchW / 2 * k * 0.2)}" fill="none" stroke="#3a200a" stroke-width="${w + 1}" opacity="${op * 0.7}"/><ellipse cx="${f(neck[0])}" cy="${f(surfY + 3)}" rx="${f(pouchW / 2 * k)}" ry="${f(pouchW / 2 * k * 0.2)}" fill="none" stroke="#f8d898" stroke-width="${w * 0.7}" opacity="${op}"/>`);
+    for (let i = 0; i < 90; i++) { const a = r() * Math.PI * 2, k = 0.9 + r() * 0.09, z = 1.5 + r() * r() * 5; C.raw(`<ellipse cx="${f(beerC[0] + bx * Math.cos(a) * k)}" cy="${f(beerC[1] + by * Math.sin(a) * k)}" rx="${f(z * 1.2)}" ry="${f(z * 0.8)}" fill="#f0e2be" stroke="#8a6a3c" stroke-width="0.9" opacity="0.9"/>`); } C.raw('</g>'); void pu; }
   // ---- the pouch: soft tanned leather, gathered at the neck by its drawstring, sagging round its load of herbs;
   // drawn only above the beer's surface
   const sc = 'sp' + C.id_(); C.def(`<clipPath id="${sc}"><path d="M0,0H1120V${f(surfY)}H0Z"/></clipPath>`);
@@ -77,9 +63,6 @@ module.exports = () => {
   C.raw(`</g>`);
   // herb sprigs poking up out of the neck (sage and a frond of yarrow), bent by the pouch's mouth
   for (const [dx, a, k] of [[-14, -168, 0.3], [14, -14, 0.28]]) A.herbBunch(C, [neck[0] + dx, neck[1] + 12], a, k, { len: 100 });
-  // the ripple ring where the pouch enters the beer, a lip of foam pressed up against it
-  { const a1 = pouchW / 2 + 16, a2 = pouchW / 2 + 36;
-    C.raw(`<path d="M${f(pc[0] - a1)},${f(surfY)}A${f(a1)},10 0 0 0 ${f(pc[0] + a1)},${f(surfY)}" fill="none" stroke="#fff4dc" stroke-width="6" stroke-linecap="round"/><path d="M${f(pc[0] - a2)},${f(surfY + 2)}A${f(a2)},15 0 0 0 ${f(pc[0] + a2)},${f(surfY + 2)}" fill="none" stroke="#d8bc80" stroke-width="2.4" opacity="0.7"/>`); }
   // a few leaves come loose and float on the foam
   for (const [dx, dy, a] of [[-112, 6, 20], [96, 14, -30], [140, -2, 60]]) { const q = [pc[0] + dx, surfY + dy]; C.raw(`<path d="${smooth([[q[0] - 12, q[1]], [q[0], q[1] - 5], [q[0] + 12, q[1]], [q[0], q[1] + 4]], true, 0.8)}" fill="#6a9150" stroke="${INK}" stroke-width="1.8" transform="rotate(${a} ${f(q[0])} ${f(q[1])})"/>`); }
   // the cask's near rim over the beer
@@ -92,6 +75,6 @@ module.exports = () => {
   S.knot(C, [neck[0] + 2, neck[1] + 14], 6, 0.3, { col: '#c8a070' });
   // a loose cord end hanging from the fist
   C.raw(`<path d="M${f(nf[0] - 6)},${f(nf[1] + 10)}q-10,30 -4,52" stroke="${INK}" stroke-width="5" fill="none"/><path d="M${f(nf[0] - 6)},${f(nf[1] + 10)}q-10,30 -4,52" stroke="#c8a070" stroke-width="2.6" fill="none"/>`);
-  R.over(['hand_n']);
+  R.put({ arms: 'n' });
   return C.svg();
 };

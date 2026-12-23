@@ -9,7 +9,7 @@ module.exports = () => { const C = hy.card('aff_foundry', { land: [430, 220], co
   const lit = { dx: -5, dy: 4, rim: '#ffe0a0', solid: 1 }, l2 = { dx: -2, dy: 3, rim: '#c89c5c' }, at = [320, 660], s = 1.6, R = U.fit(C, 'duelist', { torso: 9, head: 12, cape: 4 }, { at, scale: s, hide: ['rapier', 'dagger', 'upperarm_n', 'forearm_n', 'hand_n', 'hair_queue', 'upperarm_f', 'forearm_f', 'hand_f'] }, { n: [394, 272], f: [450, 262], flip: 'n' });
   X.PV.halo(C, [400, 330], 260, 0.4, '#e0b070');
   // the far arm: its elbow out before him, its hand going up behind his cheek
-  { const L = G.limbOf([[400, 412], [456, 404], [520, 372]], [38, 34, 28]); X.body(C, L.d, { col: '#2e251c', dark: '#0c0805', lite: '#8a6840', w: 5, r: 14, sh: [-3, 12], kl: 0.2 }); M4.gloveOut(C, [516, 384], [462, 262], { hand: 'open', k: 1.5, s: 27, cut: 0.06, lit: l2 }); }
+  { X.body(C, X.S([[430, 392], [486, 374], [530, 358], [558, 370], [560, 396], [538, 418], [488, 440], [430, 456]], true, 0.8), { col: '#4a3e32', dark: '#120c08', lite: '#e8b870', w: 6, r: 14, sh: [-2, 12], kl: 0.6 }); G.line(C, [[536, 414], [520, 396], [500, 388]], 3, '#1a120c', 0.7); G.line(C, [[512, 430], [500, 410], [484, 400]], 3, '#1a120c', 0.6); M4.gloveOut(C, [516, 384], [462, 262], { hand: 'open', k: 1.5, s: 27, cut: 0.06, lit: l2 }); }
   X.halo(C, 0.04, () => K.lit(C, () => R.draw(), lit));
   X.hairOnEnd(C, [[352, 262], [358, 226], [378, 200], [410, 190], [444, 192], [470, 206]], [418, 292], 84, { seed: 6, n: 70, w: 5.4, arcs: 6, up: 0.2 });
   X.hairOnEnd(C, [[376, 246], [384, 222], [404, 210], [434, 208], [458, 214], [472, 224]], [420, 300], 78, { seed: 12, n: 84, w: 5, arcs: 3, up: 0.2, lite: '#a88058' });

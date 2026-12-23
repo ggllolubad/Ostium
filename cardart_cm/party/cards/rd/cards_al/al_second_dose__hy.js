@@ -39,18 +39,17 @@ module.exports = () => {
   // ---- the pot: a squat black iron pot, wide mouth, on the fire; the brew inside simmering
   const pprof = [[0, 70], [18, 118], [60, 148], [110, 144], [142, 128], [150, 132]];
   for (const dx of [-96, 6, 100]) C.raw(`<path d="${poly([[potC[0] + dx - 12, floorY - 40], [potC[0] + dx + 12, floorY - 40], [potC[0] + dx + 8, floorY + 2], [potC[0] + dx - 10, floorY + 2]])}" fill="#1e1c1a" stroke="${INK}" stroke-width="3"/>`);
-  const Lp = A.lathe(C, [potC[0], floorY - 30], pprof, { e: 0.26, col: '#3a3634', dark: '#0e0c0c', lite: '#8a8078', spec: '#d0c0b0', bounce: '#e07a30', kb: 0.6, lx: 1, top: 'open', inside: '#1a0c06' });
+  const Lp = A.lathe(C, [potC[0], floorY - 30], pprof, { e: 0.26, col: '#2e2a28', dark: '#0a0808', lite: '#6c6258', spec: '#a89888', bounce: '#e07a30', kb: 0.6, lx: 1, top: 'open', inside: '#1a0c06' });
   { const t = Lp.top; AR.brewTop(C, [t.c[0], t.c[1] + 7], t.rx * 0.9, t.ry * 0.84, { brew: BREW.body, hi: '#ffc080', rings: [[0.4, 0.1, 0.34], [-0.4, -0.2, 0.2]], seed: 6, n: 18 });
     // the near rim over the brew
     C.raw(`<path d="M${f(t.c[0] - t.rx)},${f(t.c[1])}A${f(t.rx)},${f(t.ry)} 0 0 0 ${f(t.c[0] + t.rx)},${f(t.c[1])}" fill="none" stroke="${INK}" stroke-width="10"/><path d="M${f(t.c[0] - t.rx)},${f(t.c[1])}A${f(t.rx)},${f(t.ry)} 0 0 0 ${f(t.c[0] + t.rx)},${f(t.c[1])}" fill="none" stroke="#6a625a" stroke-width="5"/>`);
-    P.puffs(C, [t.c[0] + 70, t.c[1] - 6], 120, { n: 4, w: 56, op: 0.42, drift: 0.3 }); }
+    P.puffs(C, [t.c[0] + 108, t.c[1] - 2], 110, { n: 4, w: 40, op: 0.24, drift: 0.5 }); }
   // ---- the flasks: the full one corked, the empty one open and filling
   const ff0 = [fm[0] + 150, fm[1] + 6];
   P.ground(C, fm[0] + 70, 260, floorY + 2, 0.5);
   A.flask(C, ff0, fk * 0.96, { liq: BREW.body, level: ff0[1] + 40 * fk, cork: true });
   const fill = fm[1] + 80 * fk;   // the brew has risen to here in the empty flask
   A.flask(C, fm, fk, { liq: BREW.body, level: fill, cork: false });
-  R.put({ arms: 'n' });
   // the bowl: an iron spoon's deep oval bowl seen from the side and a little above, tipped forward; the brew in it
   { const bw = 46, bh = 22, tip = 16;
     C.raw(`<g transform="rotate(${tip} ${f(bowl[0])} ${f(bowl[1])})"><path d="M${f(bowl[0] - bw)},${f(bowl[1])}Q${f(bowl[0] - bw * 0.8)},${f(bowl[1] + bh * 1.5)} ${f(bowl[0])},${f(bowl[1] + bh * 1.4)}Q${f(bowl[0] + bw * 0.9)},${f(bowl[1] + bh * 1.4)} ${f(bowl[0] + bw)},${f(bowl[1])}Z" fill="#4a4642" stroke="${INK}" stroke-width="3.4"/>`);

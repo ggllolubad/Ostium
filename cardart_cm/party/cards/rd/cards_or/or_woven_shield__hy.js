@@ -24,6 +24,6 @@ module.exports = () => {
   const F = foe(C, [868, 612], 1.02, -1, { L: [560, 260], lit, head: 10, bend: [-20, -6, 0, 22, 44], near: null }); F.back([-116, -240], [-128, -150], 'open');
   { const v = [Math.cos(196 * D2), Math.sin(196 * D2)], w = [bite[0] + 104, bite[1] - 26]; Q.T.noHalo(C, () => HX.steelCleaver(C, w, v, 1, 1.02, {})); const g = [w[0] - v[0] * 20, w[1] - v[1] * 20]; Q.T.backArm(C, F.M, F.z(56, -286), [F.z(112, -250)[0], F.z(112, -236)[1]], g, 1.02, null, lit); PV.gripFist(C, g, v, 1.04, { col: F.M.col, rim: lit, op: 0.9 }); }
   // the blade has slipped in under some of the warp: these threads run on over it, dragged a little toward the edge
-  OO.inImg(C, H, C2 => { for (const [dx, a, b] of [[-66, -300, 84], [-22, -320, 96], [22, -330, 100], [66, -320, 96], [110, -300, 84]]) { const x = bI[0] + dx; OO.thread(C2, [[x + dx * 0.12, bI[1] + a], [x + dx * 0.05, bI[1] + a * 0.5], [x - dx * 0.1, bI[1] - 10], [x, bI[1] + b * 0.6], [x + dx * 0.06, bI[1] + b]], 20, TH); } });
+  OO.inImg(C, H, C2 => { const id = 'wt' + C.id_(); C2.def(`<clipPath id="${id}"><path d="${OO.D(face, true)}"/></clipPath>`); C2.raw(`<g clip-path="url(#${id})">`); for (const [dx, a, b] of [[-66, -300, 84], [-22, -320, 96], [22, -330, 100], [66, -320, 96], [110, -300, 84]]) { const x = bI[0] + dx; OO.thread(C2, [[x + dx * 0.12, bI[1] + a], [x + dx * 0.05, bI[1] + a * 0.5], [x - dx * 0.1, bI[1] - 10], [x, bI[1] + b * 0.6], [x + dx * 0.06, bI[1] + b]], 20, TH); } C2.raw('</g>'); });
   return C.svg();
 };

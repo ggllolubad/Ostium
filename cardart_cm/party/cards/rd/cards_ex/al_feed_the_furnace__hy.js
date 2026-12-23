@@ -10,10 +10,13 @@
 // Layers: floor -> glow -> the furnace (bricks, arch, firebox, sill, plate) -> the fire inside the door -> the flasks
 // and their brew -> him (bent, near arm forward) -> the leaf (in front of the wall beside the door, which turns away
 // from it) and its burning edge -> flames over the edge -> his fist again over the leaf -> vapour.
-const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), X = require('../parts_ex'), CK = require('../../card_kit'), { hy, f, poly, smooth } = K;
+const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), X = require('../parts_ex'), CK = require('../../card_kit'), M4 = require('../parts_al4'), PV = require('../parts_pv'), ALR = require('../parts_alr'), { hy, f, poly, smooth } = K;
 module.exports = () => {
   const C = hy.card('al_feed_the_furnace', { land: [720, 400] }); P.inkDefs(C); const r = C.r, yF = 606;
-  require('../surf').floorFade(C, yF - 30, { col: '#221a14', op: 0.85, band: 50, foot: 640 });   // no ruled horizon (Cole, 2026-12-17)
+  // the place (AR, 2026-12-23): the stoke-hole under his workshop: rough stone, a barred slit at street height with grey day in it, charcoal in sacks, split wood stacked, a shelf of jars
+  { const c = ALR.chamber(C, { v: [540, 250], H: 1.4, zb: 3.9, hw: 3.4, h: 2.9, wall: 'stone', col: '#75695c', floor: 'brick', fcol: '#6a5040', ccol: '#48362a', L: [0.6, 0.9, 2.4], R: 6, warm: '#ffb060', cold: '#0b0908', amb: 0.17, seed: 61, spill: 0.05, wins: [{ x: -0.55, y: 2.0, w: 1.1, h: 0.45, kind: 'square', sky: ['#9aa8ac', '#dcdcc8'], bars: [6, 1], glow: 130 }] });
+    ALR.jars(C, c, 1.5, 2.9, 1.95, 3.75, { seed: 13 }); ALR.jars(C, c, -3.1, -1.9, 1.7, 3.75, { seed: 4 }); for (const [x, z, s] of [[-2.75, 3.1, 3], [-2.1, 3.3, 8], [-1.55, 3.4, 5]]) { const q = c.P(x, 0, z), k = c.s(z) / 300; ALR.standSack(C, q, 165 * k, 235 * k, { seed: s, col: '#5e4e40', lite: '#a89072' }); }
+    const q0 = Math.random; void q0; let n = 0; for (let y = 0; y < 5; y++) for (let x = 0; x < 6 - (y % 2); x++) { const p = c.P(2.0 + x * 0.2 + (y % 2) * 0.1, 0.1 + y * 0.17, 3.3), R = 0.1 * c.s(3.3); C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="${f(R)}" ry="${f(R * (0.86 + (n++ % 3) * 0.06))}" fill="${['#b08a58', '#9c764a', '#c09a68'][n % 3]}" stroke="#1c110a" stroke-width="4"/><ellipse cx="${f(p[0] - 1)}" cy="${f(p[1])}" rx="${f(R * 0.5)}" ry="${f(R * 0.46)}" fill="none" stroke="#6a4a2a" stroke-width="1.8"/>`); } }
   // ---- the furnace: squat, its door at the height of his hand
   const AX = 770, AR = 162, AH = 340;
   P.ground(C, AX, AR + 30, yF + 4, 0.6);
@@ -41,19 +44,13 @@ module.exports = () => {
   // ---- the leaf of recipes, placed from the door: its far end well into the opening at the height of the coals
   const far = [dl + Fu.hw * 0.7, sy - 34], Lf0 = 108, ang = 6 * Math.PI / 180, u = [Math.cos(ang), Math.sin(ang)], nn = [-u[1], u[0]], near = [far[0] - u[0] * Lf0, far[1] - u[1] * Lf0], grip = [near[0] + u[0] * 12, near[1] + u[1] * 12];
   // ---- him: bent to the door, knees bent, the near fist solved onto the leaf's near end; far arm out of sight
-  const cls = 'alchemist', pose0 = { torso: 40, head: -4, thigh_n: -22, shin_n: 34, thigh_f: -12, shin_f: 24, hand_n: 0 }, o = { at: [0, 0], scale: 0.96, hide: ['flask', 'upperarm_f', 'forearm_f', 'hand_f'] };
-  // he stands as far back from the door as his reach allows (the furthest shoulder offset whose solved fist lands on the
-  // grip within 6 px)
-  const R0 = X.fig(C, cls, pose0, o), sole = Math.max(R0.bbox('shin_n')[3], R0.bbox('shin_f')[3]), sh0 = R0.J('upperarm_n'); let bn = null;
-  for (const dx of [150, 130, 115, 100, 85, 70, 55, 40]) { o.at = [grip[0] - dx - sh0[0], yF + 2 - sole]; bn = X.reach2(cls, pose0, o, 'n', grip, { ua: [-170, 90], fa: [-150, 150] }); if (bn.d < 6) break; }
-  const R = X.fig(C, cls, bn.pose, o), fn = R.fist('n');
-  console.error('  feed the furnace: shoulder', R.J('upperarm_n').map(Math.round), 'door', dc.map(Math.round), 'grip', grip.map(Math.round), 'fist', fn.map(Math.round), 'err', bn.d.toFixed(1));
+  const pose = { torso: 46, head: -26, thigh_n: -44, shin_n: 58, thigh_f: 6, shin_f: 30 }, fn = [grip[0], grip[1]], o = { at: [0, 0], scale: 0.96, hide: ['flask', 'apron'], fore: [1, 1.3], lit: { dx: 7, dy: 4, rim: '#ffb868' } }, R0 = M4.man(C, pose, o, {}), sh0 = [R0.P('torso', R0.h.J.upperarm_n.pivot)[0], 0]; o.at = [fn[0] - 172 - sh0[0], yF - 20 - Math.max(R0.J('foot_n')[1], R0.J('foot_f')[1])];
   // the leaf runs from its far end in the door to the fist that actually holds it (the solved fist, a few px past it)
   { const v = X.norm([far[0] - fn[0], far[1] - fn[1]]); u[0] = v[0]; u[1] = v[1]; nn[0] = -v[1]; nn[1] = v[0]; near[0] = fn[0] - v[0] * 14; near[1] = fn[1] - v[1] * 14; }
   const Lf2 = Math.hypot(far[0] - near[0], far[1] - near[1]);
-  P.ground(C, o.at[0] + 30, 150, yF, 0.45);
+  P.ground(C, o.at[0] + 30, 190, yF, 0.55);
   C.glow(dl - 40, sy - 40, 160, '#ffb050', 0.35);
-  R.draw();
+  const kn = M4.man(C, pose, o, {}).J('shin_n'), R = M4.man(C, pose, o, { n: { to: fn, hand: 'pinch', turn: 0 }, f: { to: [kn[0] + 4, kn[1] - 26], hand: 'open', front: false } }); R.put();
   // the leaf: a sheet of his recipes, a little curled, written in brushed lines with a small drawn vessel. It enters the
   // door from his side, so it is nearer than the wall it crosses beside the door (the door is on the face turned to him)
   const Lf = Lf2, lp = (x, y) => [near[0] + u[0] * x + nn[0] * y, near[1] + u[1] * x + nn[1] * y], W2 = 34;
@@ -74,7 +71,7 @@ module.exports = () => {
   C.raw('</g>');
   // flames licking over the burning edge, out of the door's mouth
   X.fire(C, [lp(Lf * 0.9, 0)[0], lp(Lf * 0.9, 0)[1] + 12], 30, 56, { n: 2, smoke: 0, drift: -0.1, bare: true });
-  R.over(['hand_n']);
+  R.put({ arms: 'n' });
   // vapour off the flasks' mouths: short, rising and thinning
   for (const m of mouths) S.smoke(C, [m, [m[0] + 4, m[1] - 26], [m[0] - 8, m[1] - 54], [m[0] + 6, m[1] - 86]], 16, { col: '#d8d4cc', op: 0.55 });
   C._R = R; return C.svg();

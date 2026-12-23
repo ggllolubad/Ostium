@@ -9,10 +9,10 @@ module.exports = () => { const C = hy.card('ve_return_it', { land: [780, 280] })
   // the image: one figure; what is still in the plate lies under it, dim, what is out of it stands free
   const img = () => { const I = B.foe(C, [560, 596], 486, 1, { bend: [-34, -26, -4, 14, 26], head: 4, L: [760, 240], lit: '#ffe8a8', eyes: 'wide', seed: 5, far: null, shadow: false }); return I; };
   V.clipIn(C, MR.face, () => H.asBronze(C, () => { const I = img(); V.foeArm(C, I, I.sh(-1), [470, 372], [452, 446], null, 0.74); }, { op: 0.62, lift: 0.7 }));
-  const F = B.foe(C, [950, 600], 486, -1, { bend: [-10, -4, 0, 14, 32], head: -14, L: [640, 240], lit, eyes: 'wide', seed: 8, far: null }); V.axe(C, F, F.sh(-1), [1068, 236], [1050, 130], -112, 88, 84, -1, 64, 15); V.foeArm(C, F, F.sh(1), [872, 420], [824, 486], { open: true }, 0.74);
   // out of the plate
   PV.halo(C, [600, 330], 240, 0.6, '#ffd070'); 
-  V.clipIn(C, 'M512,-20H1140V640H470L500,480L486,380L520,300L500,210Z', () => H.asBronze(C, () => { const I = img(); V.axe(C, I, I.sh(1), [686, 372], [764, 318], -40, 104, 92, 1, 60, 15); }, {}));
-  H.gash(C, [880, 296], [[868, 268], [882, 294], [900, 322]], 5, {}); H.bloodSpray(C, [876, 280], -128, 120, {});
+  V.clipIn(C, 'M512,-20H1140V640H470L500,480L486,380L520,300L500,210Z', () => H.asBronze(C, () => { const I = img(); V.axe(C, I, I.sh(1), [668, 376], [738, 330], -42, 98, 96, 1, 58, 15); }, { lift: 1.22 }));
+  const F = B.foe(C, [922, 600], 486, -1, { bend: [-10, -4, 0, 14, 32], head: -14, L: [640, 240], lit, eyes: 'wide', seed: 8, far: null }); V.axe(C, F, F.sh(-1), [1040, 236], [1022, 130], -112, 88, 84, -1, 64, 15); V.foeArm(C, F, F.sh(1), [850, 424], [812, 496], { open: true }, 0.74);
+  { const g = [21.4, 20.2, 18.8, 17.4].map(i => F.at(i, 0.98)); H.gash(C, null, g, 6, {}); H.bloodSpray(C, g[0], -112, 90, { n: 30 }); }
   C6.inked(C, () => R.draw({ far: false }), { k: 1.1, tint: [1.04, 1, 0.94], w: 4 });
   return C.svg(); };

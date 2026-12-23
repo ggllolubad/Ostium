@@ -1,0 +1,10 @@
+'use strict';
+const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../parts_bw'), M = require('../parts_ve4'), V = require('../parts_ve4a'), C6 = require('../parts_ve6'), G = require('../parts_ve10'), { hy } = K;
+module.exports = () => { const C = hy.card('ve_sponge', { land: [470, 330] }), lit = '#ffe8c0'; G.soldiersBath(C, {});
+  G.bathTub(C, [120, 540], 120, 120, { canopy: true }); G.bathTub(C, [660, 510], 86, 90, { canopy: true, cloth: true }); G.boiler(C, 930, 1090, 520, 260);
+  const Bw = W.him(C, { torso: 0, head: 0 }, { at: [330, 540], scale: 1.36, lit: { dx: 5, rim: lit } }, { n: { to: [230, 560], len: 1.3, bend: 1 }, f: { to: [600, 560], len: 1.3, bend: 1 } });
+  Bw.draw(); 
+  G.sponge(C, [500, 330], 84, 52, 0);
+  const R = M.monk(C, { torso: 4, head: 6 }, { at: [860, 500], scale: 1.12, mirror: true, lit: { dx: 5, rim: lit } }, { n: { to: [540, 320], open: true, view: 'back', point: 190, bend: 1, len: 1.12 }, f: { to: [560, 200], open: true, view: 'back', point: 190, bend: 1 } });
+  C6.inked(C, () => R.draw(), { k: 1.12 }); console.log(Bw.sh_n, Bw.sh_f);
+  return C.svg(); };

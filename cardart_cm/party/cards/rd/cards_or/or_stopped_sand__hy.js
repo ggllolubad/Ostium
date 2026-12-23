@@ -6,7 +6,7 @@ module.exports = () => {
   const C = hy.card('or_stopped_sand', { land: [60, 330] }), yb = 516, Lp = [-150, 350], k = 1.62, r = rng(5), lit = '#ffd8a0'; P.inkDefs(C);
   O.wall(C, yb, Lp, { lf: [0, 350], lr: 1150, dark: 0.92, warm: 0.3 }); O.flags(C, yb, { vp: [560, -300], lp: [260, 560], lr: 520, col: '#6a6054', lop: 0.4 });
   const fo = () => { const F = foe(C, [212, 622], 0.88, 1, { L: [40, 420], lit, head: -4, bend: [-6, 0, 2, 10, 18], near: { sh: [30, -290], el: [116, -262], wr: [190, -352], hand: 'fist' }, shadow: false }); F.fcleaver(-74, -1, 1.02); F.back([-104, -226], [-92, -132], 'open'); return F; };
-  const map = shadowOf(C, fo, { L: Lp, k, clip: `M-20,-20H1140V${yb}H-20Z` }), q = [map([140, 622]), map([284, 622])];
+  const map = shadowOf(C, fo, { L: Lp, k, op: 0.96, blur: 2.2, clip: `M-20,-20H1140V${yb}H-20Z` }), q = [map([140, 622]), map([284, 622])];
   C.raw(`<path d="${PL([[150, 618], [286, 618], [q[1][0] - 40, yb], [q[0][0] + 20, yb]])}" fill="#0c0608" opacity="0.6" ${SOFT}/><ellipse cx="212" cy="622" rx="110" ry="12" fill="#000" opacity="0.6" ${SOFT}/>`);
   // the lantern whose light it is, standing on the flags in front
   PV.halo(C, [46, 520], 260, 0.75, '#ffb860'); require('../parts_bw6').hornLantern(C, [50, 440], 1.25);
