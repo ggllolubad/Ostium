@@ -10,7 +10,7 @@ const { add, sub, mul, lerp, rot, mix, ell, norm, frame } = E;
 function porter() {
   const K = sky(1531, 900, [380, 870], 1, 1.12), { f, solid, gild, cyl, plate, wire } = K, GY = 870;
   const SKG = skinOf(GOLD, '#7a4a30'), H = 122, HC = [452, 208], HF = frame(HC, 0.12, H);
-  const Pv = [380, 520], SN = [318, 322], EN = [366, 466], WN = [462, 398], SF = [462, 318], EF = [528, 436], WF = [612, 398], HN = [342, 532], KN = [326, 696], AN = [318, 826], HF_ = [424, 530], KF = [462, 692], AF = [482, 822];
+  const Pv = [380, 520], SN = [318, 322], EN = [366, 466], WN = [462, 398], SF = [462, 318], EF = [528, 436], WF = [612, 398], HN = [342, 532], KN = [348, 694], AN = [318, 826], HF_ = [424, 530], KF = [462, 692], AF = [482, 822];
   Q.humanJoints(f, { P: Pv, T: [382, 478], N: [424, 276], SN, EN, WN, SF, EF, WF, HN, KN, AN, HF: HF_, KF, AF });
   const MAIL = dk(GOLD, 0.24, '#2a1c16'), kc = [474, 396], ka = Math.atan2(-122, -158), kF = frame(kc, ka, 1), k1 = p => kF([p])[0];
   f.joint('key', WN, 'hand_n').joint('shield', EF, 'forearm_f').joint('skirt', [381, 474], 'pelvis').joint('halo', [430, 140], 'head').joint('stump', [300, 326], 'torso').joint('wing_f_1', [352, 320], 'torso').joint('wing_f_2', [232, 268], 'wing_f_1').joint('wing_f_3', [226, 330], 'wing_f_2');

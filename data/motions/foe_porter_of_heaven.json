@@ -44,15 +44,15 @@
     "e": "in",
     "lean": 2,
     "pel": [
-     7,
-     18
+     16,
+     46
     ],
-    "sq": 0.95,
+    "sq": 0.94,
     "b": {
-     "torso": 31,
-     "head": 22,
-     "forearm_f": 14,
-     "upperarm_n": -10,
+     "torso": 26,
+     "head": 26,
+     "forearm_f": 10,
+     "upperarm_n": 4,
      "wing_f_1": -14
     }
    }
