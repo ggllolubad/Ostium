@@ -6,8 +6,8 @@
 // so temple, cheekbone and jaw hinge are lit, and the front of the face lies in one hard-edged shadow, as on the Duelist and the Alchemist.
 const INK = '#14100c', BONE = '#cbbf9f', RUBRIC = '#7a2a1c';
 const LOOK = {
-  well:    { skin: '#c9a485', shade: '#7d5b50', warm: '#b0604a', cool: '#54465a', light: '#ecd2ae', lip: '#8a4a40', hair: '#46301f', grey: '#a39a8c', white: 0, iris: '#5c7040', lid: 0, sock: 0.3 },
-  drained: { skin: '#bfa892', shade: '#705c58', warm: '#94685e', cool: '#4a4152', light: '#d8cab4', lip: '#836058', hair: '#4b4038', grey: '#bdb6aa', white: 0.2, iris: '#5c7040', lid: 0.012, sock: 0.62 },
+  well:    { skin: '#c9a485', shade: '#845f57', warm: '#b0604a', cool: '#54465a', light: '#ecd2ae', lip: '#8a4a40', hair: '#46301f', grey: '#a39a8c', white: 0, iris: '#566639', lid: 0, sock: 0.3 },
+  drained: { skin: '#bfa892', shade: '#705c58', warm: '#94685e', cool: '#4a4152', light: '#d8cab4', lip: '#836058', hair: '#4b4038', grey: '#c2bbb0', white: 0.12, iris: '#566639', lid: 0.012, sock: 0.62 },
 };
 function drawHead(f, E, variant, { HC = [370, 350], H = 94, hA = 0.55, neck = [318, 400], rubric = RUBRIC, drained = false } = {}) {
   const { add, sub, mul, lerp, rot, mix, limb, ell, frame, norm, smooth } = E, v = LOOK[drained ? 'drained' : 'well'], S = f.o.seed;
@@ -15,6 +15,7 @@ function drawHead(f, E, variant, { HC = [370, 350], H = 94, hA = 0.55, neck = [3
   const FL = (pts, c, op = 1, k) => f.flat(hf(pts), c, { op, k }), LN = (pts, w, c = INK, op = 1) => f.line(hf(pts), w, c, { op }), ST = (pts, w, c = INK, op) => f.stroke(hf(pts), w, c, { op });
   const clip = (pts, fn, raw) => { const id = f.id('hc'); f.defs.push(`<clipPath id="${id}"><path d="${smooth(raw ? pts : hf(pts), true, 1)}"/></clipPath>`); f.raw(`<g clip-path="url(#${id})">`); fn(); f.raw('</g>'); };
   const spline = (c, n = 10) => { const o = [], C = i => c[Math.max(0, Math.min(c.length - 1, i))]; for (let i = 0; i < c.length - 1; i++) for (let k = 0; k < n; k++) { const t = k / n, a = C(i - 1), b = C(i), d = C(i + 1), e = C(i + 2); o.push([0, 1].map(j => 0.5 * (2 * b[j] + (d[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * d[j] - e[j]) * t * t + (3 * b[j] - a[j] - 3 * d[j] + e[j]) * t * t * t))); } o.push(c[c.length - 1].slice(0, 2)); return o; };
+  const SF = (pts, c, op) => f.raw(`<path d="${smooth(hf(pts), true, 1)}" fill="${c}" opacity="${op}" filter="url(#soft${S})"/>`);   // a change of colour with no edge
   // hatching that wraps the form: strokes run from the shadow's edge round to the front of the face, sagging a little; `x` crosses them where the form turns under
   const wrap = (y0, y1, op = 0.5, w = 1.4) => { for (let y = y0; y < y1; y += 0.074) LN([[-0.22, y - 0.1], [0.0, y - 0.045], [0.18, y + 0.03], [0.42, y + 0.17]], w, INK, op); };
   const cross = (x0, x1, y0, y1, op = 0.42, w = 1.3) => { for (let x = x0; x < x1; x += 0.07) LN([[x + 0.05, y0], [x + 0.01, (y0 + y1) / 2], [x - 0.06, y1]], w, INK, op); };
@@ -29,21 +30,20 @@ function drawHead(f, E, variant, { HC = [370, 350], H = 94, hA = 0.55, neck = [3
   // ================================================================ face: planes
   const face = [[-0.28, -0.38], [-0.08, -0.5], [0.13, -0.49], [0.255, -0.385], [0.31, -0.235], [0.318, -0.17], [0.296, -0.095], [0.292, -0.01], [0.318, 0.06], [0.314, 0.14], [0.3, 0.2], [0.308, 0.238], [0.32, 0.262], [0.307, 0.279], [0.314, 0.298], [0.298, 0.33], [0.31, 0.376], [0.302, 0.428], [0.26, 0.468], [0.18, 0.476], [0.075, 0.425], [-0.06, 0.315], [-0.155, 0.19], [-0.22, 0.03], [-0.33, -0.13]];
   P(face, { fill: v.skin, shade: 0, noShade: false, hi: 0, inkW: 0, inkHeavy: 0, hatch: false, tex: 'mottle' + S, texOp: 0.38 });
-  const h = drained ? 0.05 : 0;   // how far the hollow of the cheek eats back
-  const edge = [[0.1, -0.52], [0.145, -0.42], [0.13, -0.31], [0.172, -0.225], [0.178, -0.15], [0.228, -0.115], [0.226, -0.045], [0.2, 0.005], [0.208, 0.05], [0.178, 0.098], [0.12 - h * 0.6, 0.128], [0.065 - h * 1.6, 0.15 - h * 0.2], [0.055 - h * 1.7, 0.2], [0.09 - h, 0.27], [0.125 - h * 0.6, 0.34], [0.1, 0.392], [0.02, 0.345], [-0.075, 0.25], [-0.15, 0.13]];
+  const h = drained ? 0.038 : 0;   // how far the hollow of the cheek eats back
+  const edge = [[0.09, -0.52], [0.135, -0.42], [0.12, -0.32, 1], [0.165, -0.225], [0.158, -0.155, 1], [0.206, -0.115], [0.202, -0.045], [0.186, 0.01], [0.168 - h * 0.3, 0.06, 1], [0.135 - h, 0.115], [0.112 - h * 1.9, 0.18, 1], [0.12 - h * 1.7, 0.25], [0.146 - h * 0.8, 0.325, 1], [0.12, 0.398], [0.03, 0.352], [-0.075, 0.25], [-0.15, 0.13]];   // brow, orbit, cheekbone, hollow, jaw: one line, turning at each bone
   clip(face, () => {
     // warm and cool in the light: blood under the cheek, a cool temple
-    FL([[-0.03, 0.0], [0.08, 0.01], [0.18, 0.03], [0.17, 0.09], [0.05, 0.12], [-0.06, 0.08]], v.warm, drained ? 0.12 : 0.3);
-    FL([[-0.2, -0.3], [-0.04, -0.32], [0.03, -0.2], [0.0, -0.1], [-0.1, -0.08], [-0.2, -0.14]], v.cool, drained ? 0.22 : 0.13);
+    SF([[-0.03, 0.0], [0.07, 0.0], [0.17, 0.02], [0.14, 0.11], [0.05, 0.16], [-0.05, 0.1]], v.warm, drained ? 0.15 : 0.42);
+    SF([[-0.2, -0.3], [-0.04, -0.34], [0.04, -0.2], [0.0, -0.08], [-0.1, -0.02], [-0.2, -0.1]], v.cool, drained ? 0.34 : 0.24);
+    SF([[-0.14, 0.12], [-0.04, 0.16], [0.03, 0.26], [0.06, 0.36], [-0.04, 0.32], [-0.16, 0.2]], v.cool, 0.16);
+    SF([[-0.03, -0.28], [0.06, -0.33], [0.13, -0.29], [0.15, -0.2], [0.04, -0.2]], v.light, 0.7);
+    SF([[-0.06, 0.04], [0.06, 0.035], [0.13, 0.05], [0.11, 0.08], [0.05, 0.09], [-0.05, 0.08]], v.light, 0.75);   // the ridge of the cheekbone
     FL([...edge, [-0.3, 0.3], [0.0, 0.6], [0.5, 0.6], [0.55, -0.6]], v.shade);   // the one shadow
-    FL([[0.24, 0.35], [0.29, 0.36], [0.29, 0.42], [0.25, 0.44], [0.2, 0.42], [0.2, 0.37]], mix(v.shade, v.skin, 0.4), 0.8);   // the ball of the chin turns back to the light
-    FL([[0.2, -0.36], [0.26, -0.3], [0.28, -0.22], [0.23, -0.21], [0.2, -0.28]], mix(v.shade, v.skin, 0.3), 0.6);   // reflected light on the brow
+    SF([[0.2, 0.36], [0.28, 0.35], [0.3, 0.42], [0.24, 0.45], [0.18, 0.42]], v.skin, 0.5);   // the ball of the chin turns back to the light
+    SF([[0.2, -0.38], [0.27, -0.32], [0.3, -0.2], [0.24, -0.18], [0.2, -0.28]], v.skin, 0.3);   // reflected light on the brow
   });
-  clip([...edge, [-0.3, 0.3], [0.0, 0.6], [0.5, 0.6], [0.55, -0.6]], () => clip(face, () => { wrap(-0.62, 0.52, 0.34, 1.3); cross(-0.12, 0.26, 0.4, 0.52, 0.3); }));
-  // light on the ridge of the cheekbone, the brow and the jaw hinge: close to the skin's own tone
-  const lt = mix(v.skin, v.light, 0.55);
-  FL([[-0.06, 0.055], [0.03, 0.042], [0.11, 0.05], [0.175, 0.058], [0.165, 0.086], [0.1, 0.102], [0.0, 0.098]], lt, 0.75);
-  FL([[-0.05, -0.27], [0.04, -0.3], [0.115, -0.28], [0.14, -0.225], [0.05, -0.205], [-0.03, -0.215]], lt, 0.6);
+  clip([...edge, [-0.3, 0.3], [0.0, 0.6], [0.5, 0.6], [0.55, -0.6]], () => clip(face, () => { wrap(-0.62, 0.52, 0.3, 1.3); cross(-0.12, 0.26, 0.4, 0.52, 0.3); }));
   // ================================================================ eye
   const L = v.lid + 0.006, ball = [[0.052, -0.042], [0.09, -0.076 + L], [0.142, -0.084 + L], [0.192, -0.064 + L * 0.5], [0.208, -0.04], [0.15, -0.026], [0.094, -0.027]];
   FL([[0.02, -0.06], [0.06, -0.108], [0.14, -0.125], [0.225, -0.105], [0.235, -0.04], [0.19, 0.004], [0.11, 0.014], [0.045, -0.012]], mix(v.shade, v.cool, drained ? 0.45 : 0.15), v.sock + 0.12);   // the socket
@@ -81,21 +81,20 @@ function drawHead(f, E, variant, { HC = [370, 350], H = 94, hA = 0.55, neck = [3
   FL([[0.176, 0.28], [0.22, 0.262], [0.265, 0.252], [0.29, 0.256], [0.31, 0.249], [0.322, 0.264], [0.31, 0.276], [0.25, 0.274]], mix(v.lip, v.shade, 0.35));
   FL([[0.19, 0.282], [0.25, 0.276], [0.31, 0.278], [0.315, 0.296], [0.29, 0.31], [0.24, 0.308]], mix(v.lip, v.skin, 0.4));
   FL([[0.235, 0.288], [0.27, 0.285], [0.302, 0.288], [0.288, 0.297], [0.248, 0.297]], v.light, 0.35);
-  ST([[0.158, 0.294], [0.182, 0.281], [0.218, 0.272], [0.262, 0.273], [0.314, 0.277]], 2.3);
+  ST([[0.166, 0.287], [0.186, 0.279], [0.218, 0.272], [0.262, 0.273], [0.314, 0.277]], 2.3);
   LN([[0.215, 0.322], [0.255, 0.33], [0.29, 0.324]], 1.5, mix(v.shade, INK, 0.55), 0.8);
 
   // ================================================================ the years: few lines, each on a fold
-  LN([[0.232, 0.155], [0.188, 0.195], [0.158, 0.262]], 1.5, INK, 0.75);   // nose to mouth
-  LN([[0.148, 0.306], [0.13, 0.335], [0.128, 0.372]], 1.3, INK, 0.65);
+  LN([[0.226, 0.15], [0.196, 0.187], [0.168, 0.235]], 1.3, INK, 0.62);   // nose to mouth
+  LN([[0.14, 0.318], [0.128, 0.345], [0.132, 0.378]], 1.1, INK, 0.55); 
   LN([[0.004, -0.028], [-0.055, 0.0]], 1.1, INK, 0.65); LN([[-0.002, -0.05], [-0.066, -0.05]], 1.1, INK, 0.6);
-  LN([[0.02, -0.29], [0.12, -0.312], [0.24, -0.285]], 1.1, INK, 0.5); LN([[0.04, -0.345], [0.13, -0.362], [0.22, -0.34]], 1, INK, 0.4);
+  LN([[0.0, -0.235], [0.09, -0.262], [0.17, -0.252], [0.25, -0.232]], 1.2, INK, 0.6); LN([[0.02, -0.295], [0.11, -0.32], [0.24, -0.295]], 1.1, INK, 0.5); LN([[0.08, -0.36], [0.15, -0.37], [0.215, -0.352]], 1, INK, 0.4);
   LN([[-0.004, -0.074], [-0.055, -0.098]], 1, INK, 0.5);
-  if (drained) { LN([[0.03, 0.12], [0.04, 0.2], [0.075, 0.27]], 1.2, INK, 0.5); }
   // the outline: thin where the light falls, heavy down the shaded front and under the jaw, as the rig's own parts have it
   LN([[0.13, -0.49], [0.255, -0.385], [0.31, -0.235], [0.318, -0.17], [0.3, -0.1]], 3);
-  LN([[0.314, 0.156], [0.3, 0.2], [0.308, 0.238], [0.32, 0.262], [0.307, 0.279], [0.314, 0.298], [0.298, 0.33], [0.31, 0.376], [0.302, 0.428], [0.26, 0.468], [0.18, 0.476], [0.075, 0.425]], 3.2);
+  LN([[0.314, 0.156], [0.3, 0.2], [0.308, 0.238], [0.32, 0.262], [0.307, 0.279], [0.314, 0.298], [0.298, 0.33], [0.31, 0.376], [0.302, 0.428], [0.26, 0.468], [0.18, 0.476], [0.075, 0.425]], 2.9);
   LN([[0.12, 0.45], [0.075, 0.425], [-0.06, 0.315], [-0.155, 0.19], [-0.2, 0.08]], 1.8);
-  if (drained) { ST([[0.312, 0.15], [0.31, 0.18], [0.302, 0.205], [0.306, 0.236]], 2.8, '#7c1a12'); LN([[0.306, 0.236], [0.3, 0.262]], 1.4, '#7c1a12'); FL(ell([0.299, 0.262], 0.01, 0.013, 0, 8), '#7c1a12'); LN([[0.309, 0.17], [0.303, 0.2]], 0.7, '#c4584a', 0.8); }
+  if (drained) { LN([[0.306, 0.154], [0.284, 0.178], [0.274, 0.21], [0.276, 0.248]], 1.7, '#74160f'); LN([[0.276, 0.248], [0.272, 0.266]], 1.2, '#74160f', 0.9); }   // a thin nosebleed, down the lip
 
   // ================================================================ plait: three strands, each crossing over from the outside to the middle and passing under the next
   let plaitAt; const rootS = 26;
@@ -131,30 +130,31 @@ function drawHead(f, E, variant, { HC = [370, 350], H = 94, hA = 0.55, neck = [3
   // ================================================================ hair over the skull: seven locks drawn back to the nape
   const CAP = [[0.262, -0.388], [0.205, -0.49], [0.03, -0.558], [-0.2, -0.57], [-0.4, -0.505], [-0.54, -0.31], [-0.568, -0.06], [-0.505, 0.14], [-0.425, 0.29], [-0.34, 0.37], [-0.265, 0.31], [-0.235, 0.14], [-0.2, -0.04], [-0.135, -0.14], [-0.05, -0.25], [0.04, -0.34], [0.15, -0.395]];
   clip(face, () => FL([[0.3, -0.37], [0.15, -0.365], [0.045, -0.31], [-0.04, -0.215], [-0.115, -0.11], [-0.14, 0.02], [-0.3, 0.0], [-0.2, -0.5], [0.2, -0.55]], v.shade, 0.7));   // her hair's shadow along the hairline
+  // two short strands that got away, in front of the ear, rooted under the hair
+  ST([[-0.075, -0.27], [-0.07, -0.16], [-0.1, -0.05], [-0.108, 0.04], [-0.082, 0.125]], 4.2, mix(v.hair, '#000', 0.15)); ST([[-0.1, -0.24], [-0.1, -0.12], [-0.126, -0.02], [-0.128, 0.06], [-0.112, 0.1]], 2.6, mix(v.hair, v.grey, 0.45 + v.white));
   P(CAP, { fill: v.hair, shade: 0.4, maxShade: 11, hatch: false });
-  const l0 = [[0.24, -0.43], [0.14, -0.4], [0.035, -0.345], [-0.055, -0.25], [-0.14, -0.14], [-0.195, -0.04]], top = [[-0.02, -0.548], [-0.27, -0.54], [-0.5, -0.31], [-0.545, -0.05], [-0.47, 0.17], [-0.375, 0.34]], low = [[-0.205, -0.02], [-0.215, 0.03], [-0.23, 0.1], [-0.245, 0.16], [-0.265, 0.22], [-0.3, 0.31]];
+  const l0 = [[0.24, -0.43], [0.14, -0.4], [0.035, -0.345], [-0.055, -0.25], [-0.14, -0.14], [-0.195, -0.04]], top = [[-0.02, -0.562], [-0.27, -0.56], [-0.51, -0.35], [-0.562, -0.06], [-0.49, 0.16], [-0.375, 0.34]], low = [[-0.205, -0.02], [-0.215, 0.03], [-0.23, 0.1], [-0.245, 0.16], [-0.265, 0.22], [-0.3, 0.31]];
   const curve = t => { const k = Math.min(0.9999, Math.max(0, t)) * (l0.length - 1), j = Math.floor(k), a = lerp(l0[j], l0[j + 1], k - j), tt = Math.pow(Math.max(0, t), 0.92); return spline([a, ...top.map((p, i) => lerp(p, low[i], tt))], 6); };
   const band = (t, w, u0, u1, c, op, pw = 0.7) => { const a = [], b = [], n = 12; for (let i = 0; i <= n; i++) { const u = u0 + (u1 - u0) * i / n, k = w * Math.pow(Math.sin(Math.PI * Math.min(0.98, Math.max(0.02, i / n))), pw), A = curve(t - k), B = curve(t + k), ix = Math.round(u * (A.length - 1)); a.push(A[ix]); b.push(B[ix]); } FL([...a, ...b.reverse()], c, op, 0.6); };
   const Ts = [0, 0.2, 0.42, 0.62, 0.82, 1], Gs = [0.05, 0.02, 0.1, 0.55, 0.42];   // the grey gathers at the temple
-  clip(CAP, () => {
+  let drawLock; clip(CAP, () => {
     const thin = c => c.filter((_, k) => k % 3 === 0);
-    for (let i = 0; i < 5; i++) {
+    const lock = i => {
       const a = Ts[i], b = Ts[i + 1], w = b - a, col = mix(v.hair, v.grey, Math.min(0.95, Gs[i] + v.white));
       FL([...thin(curve(a)), ...thin(curve(b)).reverse()], col, 1);
       band(a + w * 0.8, w * 0.22, 0, 1, mix(col, '#120c12', 0.5), 0.8, 0.4);            // dark underside
-      band(a + w * 0.36, w * 0.24, 0.22, 0.8, mix(col, '#dcc8a6', 0.2), 0.75);              // lit crest over the turn of the skull
-      band(a + w * 0.32, w * 0.085, 0.36, 0.66, mix(col, '#f0e2c6', 0.36), 0.7);
-      LN(thin(curve(a + w * 0.6)), 0.9, hairD, 0.55); LN(thin(curve(a + w * 0.18)).slice(3), 0.8, hairD, 0.45);
+      band(a + w * 0.36, w * 0.24, 0.22, 0.8, mix(col, '#dcc8a6', 0.17), 0.7);              // lit crest over the turn of the skull
+      band(a + w * 0.32, w * 0.085, 0.36, 0.66, mix(col, '#f0e2c6', 0.3), 0.6);
+      for (const [k, u, o] of [[0.6, 0, 0.6], [0.46, 2, 0.45], [0.18, 3, 0.5], [0.08, 1, 0.4], [0.74, 1, 0.45]]) LN(thin(curve(a + w * k)).slice(u), 0.8, hairD, o); LN(thin(curve(a + w * 0.52)).slice(1, 8), 0.7, mix(col, '#f0e2c6', 0.35), 0.6);
       if (i > 2) { LN(thin(curve(a + w * 0.45)), 1.2, mix(v.grey, '#fff', 0.2), 0.7); LN(thin(curve(a + w * 0.7)).slice(1), 0.9, v.grey, 0.6); }
-    }
-    for (let i = 1; i < 5; i++) LN(thin(curve(Ts[i])), 1.7, INK, 0.85);
+      LN(thin(curve(a)), 1.7, INK, i ? 0.85 : 0.01); LN(thin(curve(b)), 1.7, INK, 0.85);
+    };
+    FL(CAP, mix(v.hair, v.grey, 0.08 + v.white)); drawLock = lock; for (let i = 0; i < 5; i++) lock(i);
     // the front of the crown turns from the light with the brow
     const cs = [[0.02, -0.62], [0.045, -0.5], [0.0, -0.42], [0.06, -0.3], [0.4, -0.3], [0.4, -0.7]]; FL(cs, '#1c1218', 0.5); clip(cs, () => { for (let i = 0; i < 8; i++) LN([[-0.1, -0.72 + i * 0.068], [0.1, -0.64 + i * 0.068], [0.36, -0.5 + i * 0.068]], 1.4, INK, 0.5); });
   });
   f.raw(`<path d="${smooth(hf(CAP), true, 1)}" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`);
   LN([[0.13, -0.53], [0.205, -0.49], [0.262, -0.388]], 3.2);
-  // two short strands that got away, in front of the ear
-  ST([[-0.125, -0.16], [-0.085, -0.06], [-0.09, 0.05], [-0.06, 0.13]], 2.6, mix(v.hair, v.grey, 0.45 + v.white)); LN([[-0.13, -0.14], [-0.108, -0.04], [-0.12, 0.06]], 1.1, hairD, 0.9);
 
   // ================================================================ ear
   const ear = [[-0.142, -0.075], [-0.175, -0.105], [-0.222, -0.092], [-0.247, -0.03], [-0.232, 0.045], [-0.2, 0.1], [-0.182, 0.148], [-0.15, 0.158], [-0.132, 0.125], [-0.135, 0.06], [-0.128, 0.0]];
@@ -165,21 +165,21 @@ function drawHead(f, E, variant, { HC = [370, 350], H = 94, hA = 0.55, neck = [3
   FL([[-0.15, 0.0], [-0.138, 0.01], [-0.14, 0.045], [-0.158, 0.035]], mix(v.skin, v.warm, 0.2)); LN([[-0.158, 0.0], [-0.15, 0.025], [-0.16, 0.05]], 1, INK, 0.7);   // tragus
 
   // ================================================================ cord round the root of the plait
-  { const [a, d, n] = plaitAt(rootS), q = (x, y) => add(a, add(mul(n, -x), mul(d, y))); f.part([q(-11, -6), q(0, -7), q(11, -6), q(12, 0), q(11, 6), q(0, 7), q(-11, 6), q(-12, 0)], { fill: '#7a6748', inkW: 1.6, inkHeavy: 2.8, cast: false, shade: 0.35, maxShade: 5, hatch: false }); for (const y of [-2.6, 1.6]) f.line([q(-11, y), q(0, y + 1.2), q(11, y - 0.6)], 1.2, INK, { op: 0.8 }); f.line([q(-9, -4.4), q(-1, -4)], 1, '#c4b088', { op: 0.8 }); }
+  { const [a, d, n] = plaitAt(rootS), q = (x, y) => add(a, add(mul(n, -x), mul(d, y))); f.part([q(-9.6, -6), q(0, -7), q(9.6, -6), q(10.6, 0), q(9.4, 6), q(0, 7), q(-9.4, 6), q(-10.6, 0)], { fill: '#6e5c40', inkW: 1.5, inkHeavy: 2.6, cast: false, shade: 0.35, maxShade: 5, hatch: false }); for (const y of [-3.4, -0.2, 3]) f.line([q(-10, y + 0.8), q(0, y + 1), q(10, y - 1)], 1.1, INK, { op: 0.8 }); f.stroke([q(8, 3), q(13, 6), q(14, 11)], 2.2, '#6e5c40'); f.line([q(-8, -4.6), q(-1, -4.6)], 1, '#c4b088', { op: 0.8 }); }
 
   // ================================================================ bone pin through the hair, red rag
-  const pin = [[-0.44, -0.262], [-0.3, -0.33], [0.0, -0.535], [0.112, -0.652], [0.142, -0.622], [0.03, -0.505], [-0.28, -0.298]];
+  const pin = [[-0.475, -0.215], [-0.3, -0.345], [0.0, -0.535], [0.112, -0.652], [0.142, -0.622], [0.03, -0.505], [-0.28, -0.285]];
   FL(pin.map(([x, y]) => [x + 0.02, y + 0.04]), '#120c10', 0.45);
   P(pin, { fill: BONE, shade: 0.4, maxShade: 3, shadow: '#7e6e54', inkW: 1.4, inkHeavy: 2.4, cast: false, hatch: false });
   P(ell([0.137, -0.655], 0.038, 0.036, 0, 10), { fill: BONE, shade: 0.4, shadow: '#7e6e54', inkW: 1.4, inkHeavy: 2.4, cast: false, hatch: false });
   LN([[0.075, -0.612], [0.105, -0.582]], 1.1, INK, 0.75); LN([[0.052, -0.59], [0.082, -0.56]], 1.1, INK, 0.75);
-  // a lock laid over the pin's shaft holds it
-  P([[0.0, -0.545], [-0.09, -0.565], [-0.2, -0.5], [-0.26, -0.37], [-0.24, -0.26], [-0.19, -0.27], [-0.17, -0.37], [-0.1, -0.46]], { fill: mix(v.hair, v.grey, 0.1 + v.white), shade: 0.35, maxShade: 5, inkW: 1.4, inkHeavy: 2.4, cast: false, hatch: false }); LN([[-0.03, -0.54], [-0.13, -0.49], [-0.2, -0.38], [-0.215, -0.29]], 1.6, mix(v.hair, '#dcc8a6', 0.4), 0.8);
+  // one lock of the drawn-back hair lies over the pin's shaft: it is run through, not laid on
+  { const A = curve(Ts[1]).filter((_, k) => k % 3 === 0), B = curve(Ts[2]).filter((_, k) => k % 3 === 0); clip([...A, ...B.reverse()], () => clip(CAP, () => drawLock(1))); }
   // the rag: a strip round the drawn-back hair, a knot, two ends
-  { const a = hf([[-0.5, -0.09]])[0], z = (x, y) => add(a, [x, y]), R = (pts, k) => f.part(pts, { fill: mix(rubric, '#000', k), shade: 0.4, maxShade: 5, inkW: 1.4, inkHeavy: 2.4, cast: false, hatch: false });
-    R([z(-1, 0), z(-7, 5), z(-9, 15), z(-14, 26), [...z(-15, 33), 1], z(-10, 31), [...z(-7, 36), 1], z(-4, 24), z(-1, 13), z(3, 4)], 0.12);
-    R([z(-2, -3), z(-10, -2), z(-17, 5), z(-23, 14), [...z(-26, 20), 1], z(-20, 20), [...z(-18, 25), 1], z(-12, 14), z(-6, 7), z(0, 4)], 0);
-    f.line([z(-4, 6), z(-6, 16), z(-10, 27)], 1, '#2c0c08', { op: 0.8 }); f.line([z(-6, 1), z(-14, 8), z(-19, 16)], 1, '#2c0c08', { op: 0.8 });
+  { const a = hf([[-0.5, -0.09]])[0], z = (x, y) => add(a, [x, y]), R = (pts, k) => f.part(pts, { fill: mix(rubric, '#2a1410', k + 0.18), shade: 0.4, maxShade: 5, inkW: 1.4, inkHeavy: 2.4, cast: false, hatch: false });
+    R([z(-1, 0), z(-7, 5), z(-9, 15), z(-12, 22), [...z(-14, 27), 1], z(-9, 25), [...z(-7, 30), 1], z(-4, 21), z(-1, 13), z(3, 4)], 0.12);
+    R([z(-2, -3), z(-10, -2), z(-17, 5), z(-22, 11), [...z(-27, 14), 1], z(-22, 16.5), [...z(-21, 21), 1], z(-13, 13), z(-6, 7), z(0, 4)], 0);
+    f.line([z(-4, 6), z(-6, 14), z(-9, 21)], 1, '#2c0c08', { op: 0.8 }); f.line([z(-6, 1), z(-14, 8), z(-19, 16)], 1, '#2c0c08', { op: 0.8 });
     R([z(4, -6), z(-2, -7), z(-6, -2), z(-5, 4), z(1, 6), z(6, 2)], 0); f.line([z(2, -4), z(-2, -1), z(-1, 3)], 1, '#2c0c08', { op: 0.8 }); }
   return hf;
 }

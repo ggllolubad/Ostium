@@ -16,3 +16,4 @@ bw_aegis_of_the_door | axe edge away from the door: mirror | gap between axe hea
 bm_vow_of_the_line | stubby blades with huge guards read as hammers or crosses: guards halved, blades longer | axe edge away from the soldier: mirror | half-faded hand beside the bill: solid or gone | soldier's right boot over the drop: 25 px left
 du_drag_to_the_block | cleaver's edge faces the foe's own face: flip | foe's hem
 bm_the_schiltron | right-hand soldier's front fist under his chin without an arm: forearm from the far shoulder
+bw_k_scourge | RESTAGE under the self-harm rule (now he flogs himself): same chapel or a like one, a black foe swings the many-tailed scourge at him, it lands on the thorns of his plated back and shoulder, blood on plate and cords, the foe's arm caught short as the tails snag; he stands and takes it, mace low

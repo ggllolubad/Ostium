@@ -2,11 +2,11 @@
 // Cranequin (redrawn 2026-12-22). A camp by night, tilt wagons and a fire. He has laid his bow along the tailboard of his wagon -> the jack sits on the stock behind the nut, its toothed rack hooked on the string -> bent over it, his near hand round the stock's wrist, he winds the crank with the far one: the string comes back tooth by tooth.
 // 3D: he stands behind the board, facing right; the bow lies along it, its upper face turned to us, near limb over the board's edge.
 // Layers: camp -> him -> tailboard -> bow, rack, gear-box, crank -> arms, fists.
-const K = require('../r2kit'), G = require('../parts_pv4'), { hy } = K;
+const K = require('../r2kit'), G = require('../parts_pv4'), V = require('../parts_pv5'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('pv_cranequin', { land: [850, 380] }), s = 1.14, by = 476; G.wagonCamp(C);
-  const X = G.bow(C, { butt: [352, 456], dir: [1, 0.01] }, { s: 1.36, cant: 42, draw: 0.72, span: 1.1, stirrup: 1.1 }), Q = G.cranequin(C, X, { at: 1.42, turn: -38, k: 1.16, arm: 66 }), o = { at: [322, 548], scale: s, lit: { dx: -5, dy: 4, rim: '#ffb870' } }, pose = { torso: 17, head: 12 };
-  const arms = () => ({ f: { to: Q.g, hand: 'fist', grip: Q.d }, n: { hand: 'trigger', stock: X.hold(0.62, -26) } }); G.man(C, pose, o, arms()).put(); G.tailboard(C, by);
+  const C = hy.card('pv_cranequin', { land: [850, 380] }), s = 1.14, by = 476; V.camp2(C);
+  const X = G.bow(C, { butt: [352, 456], dir: [1, 0.01] }, { s: 1.36, cant: 42, draw: 0.72, span: 1.1, stirrup: 1.1 }), Q = G.cranequin(C, X, { at: 1.42, turn: -40, k: 1.16, arm: 66 }), o = { at: [322, 548], scale: s, lit: { dx: -5, dy: 4, rim: '#ffb870' } }, pose = { torso: 17, head: 12 };
+  const arms = () => ({ f: { to: Q.g, hand: 'fist', grip: Q.d, elbow: -1 }, n: { hand: 'trigger', stock: X.hold(0.62, -26) } }); G.man(C, pose, o, arms()).put(); G.tailboard(C, by);
   G.soft(C, 580, by + 8, 330, 12, 0.6);
   // the same arms again over the board, with the bow between them, and his cape and head over their roots
   const mid = { mid: H => { H.arm('f'); H.card(() => { X.back(); Q.rack(); Q.box(); }); H.fore('f'); H.back('f'); H.hand('f'); H.card(X.front); H.arm('n'); }, top: H => { H.fore('n'); H.hand('n'); } }, a2 = arms(); a2.f.front = true;

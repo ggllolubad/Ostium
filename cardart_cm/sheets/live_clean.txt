@@ -1,1 +1,8 @@
 al_reagent
+al_powder_pot
+al_clean_linen
+al_refill
+fl_draught
+al_infect_the_wound
+al_chaser
+fl_brinejar
