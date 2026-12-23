@@ -125,6 +125,11 @@ static void picture(int c, char **v) {
     int h2[3] = {w, hh, 4}; snprintf(n, 600, "%s.g%d.v", v[1], GROUP); F = fopen(n, "wb"); fwrite(h2, 4, 3, F); fwrite(C.data(), 4, C.size(), F); fclose(F); }
   #endif
   printf("%s %dx%d\n", v[1], W, Hh); }
+#if __has_include("stage_light.h")   // the light on the fighters' plane (argument "l"), for tools/art/stage_light.py
+#include "stage_light.h"
+#else
+static void stagelight(char **) {}
+#endif
 int main(int c, char **v) {   // <out prefix> <scale> <groups, e.g. 012: far, mid, fore> [x0 y0 x1 y1 in room units]; writes <prefix>.g<group>.g/.r/.s
-  setup(); if (*v[3] == 'b') { bake(); return 0; }   // "b": only make the grid
+  setup(); if (*v[3] == 'b') { bake(); return 0; } if (*v[3] == 'l') { stagelight(v); return 0; }   // "b": only make the grid
   for (char *g = v[3]; *g; g++) { GROUP = *g - '0'; picture(c, v); fflush(stdout); } }

@@ -26,4 +26,5 @@ if not crop:
     if boss: d['boss_stage'] = dict(d.get('boss_stage', {}), **boss)
     open(p, 'w').write(json.dumps(d, indent=1))
     s.run([sys.executable, R + 'tools/art/room_lights.py', room], check=True, cwd=R)
+    s.run([sys.executable, R + 'tools/art/stage_light.py', room], cwd=R)   # the light where the fighters stand, measured in the same scene (10 s)
 print(f'{room}: march {t1 - t0:.0f}s, rest {time.time() - t1:.0f}s')
