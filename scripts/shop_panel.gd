@@ -344,7 +344,7 @@ func _theme(b: Button, price: String, fs: int) -> void:
 		b.add_theme_stylebox_override(name, sb)
 	var col: Color = {"plate": Color("eadfc6"), "tag": INK, "slate": Color("e6e6dc")}[st]
 	var hov: Color = {"plate": Color("ffcf8a"), "tag": RUBRIC, "slate": Color("ffffff")}[st]
-	var off: Color = {"plate": Color("6e685e"), "tag": Color("8a7e6c"), "slate": Color("8a8c86")}[st]
+	var off: Color = {"plate": Color("968f83"), "tag": Color("5e5444"), "slate": Color("a9aba5")}[st]
 	for k in ["font_color", "font_pressed_color"]:
 		b.add_theme_color_override(k, col)
 	b.add_theme_color_override("font_hover_color", hov)
@@ -1959,14 +1959,14 @@ func _build_chapter() -> void:
 	_lbl("Taken here, they bind every descent. %d of 15 may be sworn." % Run.asc_max(), Vector2(rp[0], rp[1] + 30), Vector2(rp[2], 22), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 	# what the vows pay, and the cards only a sworn company can earn (playtest 2026-12-01)
 	var pay := "%d sworn: +%d%% Ostia and +%d%% experience from every descent." % [nv, int(round((Run.vow_mult("ostia", nv) - 1.0) * 100)), int(round((Run.vow_mult("xp", nv) - 1.0) * 100))] if nv > 0 else "Each vow adds 10% Ostia and 6% experience. Some cards are earned only under vows."
-	_lbl(pay, Vector2(rp[0], rp[1] + 62 + 35 * Run.C.ascension.size() + 6), Vector2(rp[2], 40), 15, UiStyle.font_it, RUBRIC if nv > 0 else BROWN, HORIZONTAL_ALIGNMENT_CENTER)
-	y = rp[1] + 62
+	_lbl(pay, Vector2(rp[0], rp[1] + 569), Vector2(rp[2], 20), 15, UiStyle.font_it, RUBRIC if nv > 0 else BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	y = rp[1] + 58
 	for i in Run.C.ascension.size():
 		var a: Dictionary = Run.C.ascension[i]
 		var sworn: bool = Run.meta.vows.has(a.id)
 		var open: bool = i < Run.asc_max()
 		var vid: String = a.id
-		var r := _row(Vector2(rp[0] - 4, y - 2), Vector2(rp[2] + 8, 36), func(): act(Abbey.toggle_vow(vid)), sworn, a.text if open else "Win a descent to be trusted with this vow.")
+		var r := _row(Vector2(rp[0] - 4, y - 2), Vector2(rp[2] + 8, 33), func(): act(Abbey.toggle_vow(vid)), sworn, a.text if open else "Win a descent to be trusted with this vow.")
 		r.disabled = not open
 		if sworn:
 			var mark := TextureRect.new()
@@ -1987,7 +1987,7 @@ func _build_chapter() -> void:
 			body.add_child(ring)
 		_lbl("%s · %s" % [ROMAN[i], a.name], Vector2(rp[0] + 40, y + 4), Vector2(250, 26), 17, UiStyle.font_sc, (RUBRIC if sworn else INK) if open else BROWN)
 		_lbl(a.text, Vector2(rp[0] + 280, y + 6), Vector2(rp[2] - 300, 26), 14, UiStyle.font_it, BROWN if open else Color(0.36, 0.28, 0.21, 0.85))
-		y += 35   # fifteen vows and the line under them end above the charter's turned-up foot
+		y += 33   # fifteen vows end above the ruled line, and what they pay stands between it and the turned-up foot
 
 ## The Callings (Cole, 2026-12-17): every calling of the order, open or not, can be looked at before it is earned, so
 ## a new player knows what a name in the book means. Callings are no longer bought: each is earned by a deed (heroes.json
