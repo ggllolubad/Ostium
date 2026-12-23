@@ -1871,11 +1871,11 @@ function lastHour() {
 module.exports = {
   heroes: [
     { key: 'the_last_hour', name: 'The Last Hour', tier: 'ruler', w: T.ruler[0], h: T.ruler[1], flip: false, build: lastHour },
-    { key: 'horologist', name: 'The Horologist', tier: 'elite', w: T.elite[0], h: T.elite[1], flip: true, build: horologist },
-    { key: 'rime_colossus', name: 'Rime Colossus', tier: 'elite', w: T.elite[0], h: T.elite[1], flip: true, build: rimeColossus },
+    { key: 'horologist', name: 'The Horologist', tier: 'elite', w: T.elite[0], h: T.elite[1], flip: true, build: require('./horologist').heroes[0].build },
+    { key: 'rime_colossus', name: 'Rime Colossus', tier: 'elite', w: T.elite[0], h: T.elite[1], flip: true, build: require('./rime_colossus').heroes[0].build },
     { key: 'stopped_pilgrim', name: 'Stopped Pilgrim', tier: 'human', w: T.human[0], h: T.human[1], flip: true, build: require('./stopped_pilgrim').heroes[0].build },
-    { key: 'frozen_halberdier', name: 'Frozen Halberdier', tier: 'human', w: T.human[0], h: T.human[1], flip: true, build: frozenHalberdier },
-    { key: 'clock_sentry', name: 'Clock Sentry', tier: 'large', w: T.large[0], h: T.large[1], flip: true, build: clockSentry },
+    { key: 'frozen_halberdier', name: 'Frozen Halberdier', tier: 'human', w: T.human[0], h: T.human[1], flip: true, build: require('./frozen_halberdier').heroes[0].build },
+    { key: 'clock_sentry', name: 'Clock Sentry', tier: 'large', w: T.large[0], h: T.large[1], flip: true, build: require('./clock_sentry').heroes[0].build },
     { key: 'gear_spider', name: 'Gear Spider', tier: 'small', w: T.small[0], h: T.small[1], flip: true, build: gearSpider },
     { key: 'aurora_moth', name: 'Aurora Moth', tier: 'small', w: T.small[0], h: T.small[1], flip: true, build: require('./aurora_moth').heroes[0].build },
   ],

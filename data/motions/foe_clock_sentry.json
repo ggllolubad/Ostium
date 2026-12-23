@@ -1,0 +1,19 @@
+{
+ "base": "foe_grip_polearm",
+ "dyn": {
+  "keys": "plumb"
+ },
+ "planted": {
+  "halberd": [
+   156,
+   642
+  ]
+ },
+ "lift_in": [
+  "strike",
+  "heavy",
+  "sweep",
+  "shoot",
+  "rouse"
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "base": "foe_grip_caster",
+ "dyn": {
+  "sleeve_n": "plumb",
+  "sleeve_f": "plumb",
+  "chatelaine": "plumb"
+ }
+}

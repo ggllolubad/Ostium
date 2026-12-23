@@ -1,0 +1,18 @@
+{
+ "base": "foe_grip_caster",
+ "dyn": {
+  "watch": "plumb",
+  "sleeve_f": "plumb"
+ },
+ "planted": {
+  "cane": [
+   254,
+   819
+  ]
+ },
+ "lift_in": [
+  "strike",
+  "heavy",
+  "sweep"
+ ]
+}

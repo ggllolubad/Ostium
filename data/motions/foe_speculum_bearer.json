@@ -1,0 +1,7 @@
+{
+ "base": "foe_grip_load",
+ "dyn": {
+  "cloth": "plumb",
+  "bag": "plumb"
+ }
+}

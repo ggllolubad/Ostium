@@ -1,0 +1,12 @@
+{
+ "base": "foe_beast",
+ "tether": {
+  "chain": {
+   "to": "spine_1",
+   "end": [
+    690,
+    640
+   ]
+  }
+ }
+}

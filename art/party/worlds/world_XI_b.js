@@ -2370,7 +2370,7 @@ module.exports = {
     { key: 'the_stilled_college', name: 'The Stilled College', tier: 'ruler', w: 1800, h: 1600, flip: true, build: stilledCollege },
     { key: 'the_great_refractor', name: 'The Great Refractor', tier: 'ruler', w: 2200, h: 1600, flip: true, build: require('./great_refractor').heroes[0].build },
     { key: 'ephemeris_clerk', name: 'Ephemeris Clerk', tier: 'human', w: 760, h: T.human[1], flip: true, build: require('./ephemeris_clerk').heroes[0].build },
-    { key: 'the_patroness', name: 'The Patroness', tier: 'human', w: 900, h: T.human[1], flip: true, build: patroness },
+    { key: 'the_patroness', name: 'The Patroness', tier: 'human', w: 900, h: T.human[1], flip: true, build: require('./patroness').heroes[0].build },
     { key: 'clock_jack', name: 'Clock Jack', tier: 'human', w: 800, h: 940, flip: true, build: require('./clock_jack').heroes[0].build },
     { key: 'speculum_bearer', name: 'Speculum Bearer', tier: 'large', w: 1300, h: T.large[1], flip: true, build: require('./speculum_bearer').heroes[0].build },
     { key: 'gate_mastiff', name: 'Gate Mastiff', tier: 'large', w: 1300, h: T.large[1], flip: true, build: require('./gate_mastiff').heroes[0].build },

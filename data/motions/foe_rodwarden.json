@@ -1,0 +1,15 @@
+{
+ "base": "foe_grip_polearm",
+ "planted": {
+  "pole": [
+   102,
+   880
+  ]
+ },
+ "lift_in": [
+  "strike",
+  "heavy",
+  "sweep",
+  "shoot"
+ ]
+}

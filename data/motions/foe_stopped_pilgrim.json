@@ -1,0 +1,18 @@
+{
+ "base": "foe_grip_polearm",
+ "planted": {
+  "staff": [
+   91,
+   473
+  ]
+ },
+ "lift_in": [
+  "strike",
+  "heavy",
+  "sweep",
+  "shoot"
+ ],
+ "dyn": {
+  "gourd": "plumb"
+ }
+}

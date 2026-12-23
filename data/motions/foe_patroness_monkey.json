@@ -1,0 +1,8 @@
+{
+ "base": "foe_grip_unarmed",
+ "kneels": true,
+ "stiff_legs": [
+  "thigh_n",
+  "thigh_f"
+ ]
+}
