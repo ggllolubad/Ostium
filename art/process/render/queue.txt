@@ -5,9 +5,4 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 1.5 rift_hound choir_of_eyes
-figures --px 1.5 fallen_angel storm_shade
-figures --px 1.5 skywreck_knight
-figures --px 1.5 thunder_seraph
-figures --px 1.5 rift_leviathan
-figures --px 1.5 shattered_god
+figures --px 1.5 frozen_saint
