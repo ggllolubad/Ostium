@@ -5,9 +5,23 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-event bog_offering
-event hive_queens_portion
-event rime_meltwater_font
-event coast_false_light
-event pilgrim_corpse
-event fleet_loaded_gun
+room coast_light
+room mire_drown
+room garden_hedge
+room hive_spires
+room pyre_crypt
+room barrow_mound
+room fleet_ice
+room foundry_floor
+room coast_cliffs
+room barrow_hall
+room silence_boss
+room silence_rift
+room silence_tundra
+room silence_camp
+room sky_gate
+room sky_boss
+room sky_choir
+room sky_ruins
+room sky_throne
+room fleet_deck
