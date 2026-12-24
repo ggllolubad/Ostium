@@ -20,7 +20,7 @@ enum { PAVE = 1, BLACK, GILT, CLOTHB, STONE, SKYM, FEATH, IRON, DRUM };
 #define GBOX -12.f, 12.f, -1.6f, 9.6f, 2.8f, 24.f
 #define GCELL .08f
 static const float CZ0 = 15.9f, RI = .30f; static const int NS = 6;                      // the seat's middle; the steps
-static float gobo(v3 p) { float x = p.x - .1f + .05f * p.y, z = p.z - CZ0 - .10f * p.y + .5f, a = atan2f(z, x), r = len2(x, z) / (2.35f + .35f * ns(V(cosf(a) * 2, sinf(a) * 2, 1)) + .20f * ns(V(cosf(a) * 6, sinf(a) * 6, 2))); return ss(1.12f, .82f, r); }
+static float gobo(v3 p) { float x = p.x - .1f + .05f * p.y, z = p.z - CZ0 - .10f * p.y + .5f, a = atan2f(z, x), r = len2(x, z) / (2.35f + .35f * ns(V(cosf(a) * 2, sinf(a) * 2, 1)) + .20f * ns(V(cosf(a) * 6, sinf(a) * 6, 2))); return ss(1.28f, .45f, r); }
 static void setup() {}
 static float slabEdge(v3 p) { float x = fabsf(p.x), a = atan2f(p.x, p.z - 8.f); return fmaxf(p.z - 20.6f, x - 10.6f) + .8f * ns(V(a * 3.1f, 1, 1)) + .35f * ns(V(p.x * .9f, 2, p.z * .9f)) + .12f * ns(V(p.x * 3, 2, p.z * 3)); }
 static float steps(v3 p, int &ri) { float hx = 4.7f, hz = 3.1f, d = 9; ri = 0; for (int i = 0; i < NS; i++) { v3 c = V(0, RI * (i + .5f), CZ0 + .20f * i); float wx = hx - .58f * i, wz = hz - .48f * i; v3 q = p - c; float chip = .10f * fmaxf(0, ns(V(p.x * 1.1f + i * 3, p.y * 2, p.z * 1.1f)) - .12f) * 2.6f + (i == 2 ? .9f * fmaxf(0, .55f - len(V(p.x - 2.6f, p.y - .8f, p.z - CZ0 + wz))) : 0) + (i == 4 ? .8f * fmaxf(0, .5f - len(V(p.x + 1.2f, p.y - 1.4f, p.z - CZ0 + wz - .6f))) : 0); float k = box(q, V(wx, RI * .5f, wz), .015f) + chip; if (k < d) { d = k; ri = i; } } return d; }
@@ -50,7 +50,7 @@ static H map(v3 p) { H h = {99, 0};
     { v3 q = p - V(3.5f, .02f, 9.2f); if (len(q) > 1.2f) put(h, len(q) - .9f, M + CLOTHB); else { float a = atan2f(q.z, q.x), r = len2(q.x, q.z * 1.5f); float y = .06f + .05f * sinf(q.x * 9 + 2 * ns(q * 3.f)) + .04f * sinf(q.z * 13 + q.x * 4); put(h, fmaxf(fabsf(q.y - y) - .010f, r - .62f - .16f * ns(V(cosf(a) * 3, sinf(a) * 3, 1)) - .06f * ns(V(cosf(a) * 11, sinf(a) * 11, 1))) * .6f, M + CLOTHB); } }
     { v3 q = rotY(p - V(-1.7f, .16f, 10.8f), .5f); put(h, len(q) > 1.f ? len(q) - .7f : (box(rotZ(q, .14f), V(.32f, .15f, .22f), .03f) + .03f * ns(q * 5.f)) * .85f, M + BLACK); q = rotY(p - V(2.1f, .12f, 11.4f), -.7f); put(h, len(q) > 1.f ? len(q) - .7f : (box(q, V(.24f, .12f, .30f), .03f) + .03f * ns(q * 5.f)) * .85f, M + BLACK); } }
   return h; }
-static float shaftat(v3 p) { return .75f + .35f * ns(V(p.x * 1.4f, p.y * .12f, p.z * 1.4f)); }
+static float shaftat(v3 p) { return fmaxf(0, .72f + 1.1f * ns(V(p.x * 2.1f + .06f * p.y, .4f, 3)) + .6f * ns(V(p.x * 5.6f + .06f * p.y, 1.7f, 3))); }
 static const Lamp LAMPS[] = { {{-.9f, 4.9f, CZ0 - 2.2f}, {.90f, .90f, 1.f}, 4.2f, 11, 1}, {{-7.f, 6.f, 7.f}, {.56f, .52f, .72f}, 1.7f, 22, 0}, {{8.f, 5.f, 10.f}, {.50f, .44f, .68f}, 1.5f, 18, 0}, {{0, 5.f, 30.f}, {.60f, .54f, .80f}, 4.f, 26, 0}, {{-2.f, 2.2f, 2.9f}, {.72f, .68f, .78f}, .8f, 9, 0} };
 #define NLAMP 5
 static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p;

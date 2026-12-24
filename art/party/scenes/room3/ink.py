@@ -154,8 +154,8 @@ def voids(c, G, V, L, S, x0, y0):
     at = lambda k: (cv2.remap(v.astype(np.uint8), X - W * k * .75, Y + W * k * .66, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE) > 0, cv2.remap(z, X - W * k * .75, Y + W * k * .66, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE))
     q = at(1.0); lip = v & beside(q, z); src = cv2.remap(o, X - W * 1.5, Y + W * 1.3, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); q2 = at(.45); outer = v & beside(q2, z)
     k = np.where(outer, 1.18, .66)[..., None]; o = np.where(lip[..., None], src * k + rgb("#2a2036") * .22, np.where(v[..., None], np.where(o.max(-1, keepdims=True) < .10, o * .35, o), o))
-    q3 = at(2.15); deep = v & ~lip & beside(q3, z); thr = np.abs(noise(sh_, px, py, 7 * S, 64) + .3 * n2)   # a second, darker step behind the first, and threads of what was there still hanging in it
-    o = np.where(deep[..., None], rgb("#2b2138") * (.62 + .5 * np.clip(n1, -1, 1))[..., None], o); tk = v & ~lip & ~deep; o = np.where(tk[..., None], o * .5 + rgb("#1c1430") * (.55 * ss(.14, .0, thr))[..., None], o)
+    q3 = at(3.1); deep = v & ~lip & beside(q3, z); thr = np.abs(noise(sh_, px, py, 7 * S, 64) + .3 * n2)   # a second, darker step behind the first, and threads of what was there still hanging in it
+    o = np.where(deep[..., None], rgb("#2b2138") * (.62 + .5 * np.clip(n1, -1, 1))[..., None], o); tk = v & ~lip & ~deep; o = np.where(tk[..., None], o * .5 + rgb("#1c1430") * (.26 * ss(.10, .0, thr))[..., None], o)
     d = near(~(v & ~lip)); inner = v & ~lip; e = np.clip(.45 * S + .5 - near(inner), 0, 1) * lip; o = o * (1 - e[..., None]) + rgb(L["ink"]) * e[..., None]                       # the lip's inner edge
     g = np.clip(.42 * S + .5 - np.abs(near(inner) - .95 * S), 0, 1) * lip * ss(-.02, .15, n1); o = o * (1 - .8 * g[..., None]) + rgb("#8f66c4") * .8 * g[..., None]                 # the glint, broken
     dv = near(v); out = (~v) & (z > zv * .80 - .4) & (zv > 0); br = out * ss(2.6, .2, dv / np.maximum(W, 1)) * .5; o = o * (1 - br[..., None]) + o * rgb("#6a5a80") * br[..., None]

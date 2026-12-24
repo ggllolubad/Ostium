@@ -55,8 +55,8 @@ static H map(v3 p) { H h = {99, 0};
     (void)pt; }
   return h; }
 static v3 volume(v3 p, float &k) { float n = fbm(V(p.x * .13f, p.y * .9f, p.z * .08f), 4); k = .075f * ss(1.5f, .0f, p.y + .7f * n) * sat(.5f + 1.3f * n) * ss(10, 20, p.z) + .0040f; float g = expf(-sq((p.x / p.z - MAZ) / .30f)); return mix3(V(.10f, .125f, .12f), V(.40f, .48f, .46f), .25f + .75f * g * ss(12, 40, p.z)); }
-static const Lamp LAMPS[] = { {{-2.f, 5.f, 3.f}, {.52f, .60f, .60f}, 1.7f, 20, 0}, {{-3.2f, .9f, 9.f}, {.62f, .72f, .70f}, 1.3f, 8, 0}, {{5.f, 4.f, 9.f}, {.48f, .56f, .56f}, 1.5f, 14, 0}, {{-1.6f, .45f, 11.4f}, {.74f, .90f, .84f}, 5.0f, 11, 0} };      // the last: the moon's road on the water, thrown up under the trees and along the raft
-#define NLAMP 4
+static const Lamp LAMPS[] = { {{-2.f, 5.f, 3.f}, {.52f, .60f, .60f}, 1.7f, 20, 0}, {{-3.2f, .9f, 9.f}, {.62f, .72f, .70f}, 1.3f, 8, 0}, {{5.f, 4.f, 9.f}, {.48f, .56f, .56f}, 1.5f, 14, 0}, {{.6f, .35f, 12.6f}, {.70f, .88f, .82f}, 2.0f, 13, 0}, {{4.6f, .4f, 10.4f}, {.66f, .84f, .80f}, 1.3f, 9, 0} };      // the last: the moon's road on the water, thrown up under the trees and along the raft
+#define NLAMP 5
 static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; static const Sky SK = {{.115f, .14f, .135f}, {.030f, .042f, .044f}, {.095f, .115f, .112f}, {.26f, .32f, .30f}, MAZ, .26f, .20f};
   switch (s.id) {
     case SKY_ID: { fenSky(s, SK); v3 d = -s.v; float az = d.x / d.z, el = d.y / d.z; float r = len2(az - MAZ, el - MEL); float veil = .72f + .5f * ns(V(az * 9, el * 30, 3)); s.al = s.al + V(.34f, .40f, .37f) * (expf(-r / .055f) * .8f); if (r < .038f) { float m = ns(V(az * 50, el * 50, 7)) + .5f * ns(V(az * 120, el * 120, 7)); s.al = mix3(s.al, V(.86f, .90f, .82f) * (.92f + .12f * m), sat(veil + .25f) * ss(.038f, .0355f, r)); s.ln = 0; } break; }
