@@ -6,5 +6,6 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd s1_c python3 tools/art/items3d/sheet.py /tmp/shots/s1_c rl_kraken_beak rl_reliquary rl_queens_stinger rl_smoked_glass rl_glassblowers_pipe rl_coffin_nail rl_pry_bar_tip tools medicine medicine_2 a_padded_jack t_pearl_of_ysolde t_kings_ring rl_drowned_signet a_oilskin fl_simple fl_acid w_philosophers_still w_rusted_mace fl_brinejar w_cracked_retort fl_focus
-cmd s1_t python3 tools/art/items3d/sheet.py /tmp/shots/s1_t --table rl_kraken_beak rl_reliquary rl_queens_stinger rl_smoked_glass rl_glassblowers_pipe rl_coffin_nail rl_pry_bar_tip tools medicine medicine_2 a_padded_jack t_pearl_of_ysolde t_kings_ring rl_drowned_signet a_oilskin fl_simple fl_acid w_philosophers_still w_rusted_mace fl_brinejar w_cracked_retort fl_focus
+cmd mk5a_fig mkdir -p art/process/refs/merchant/m5 /tmp/o && python3 tools/art/merchant/man.py 0 1.0 330 40 1270 900 /tmp/o/fig && python3 art/process/refs/merchant/src/pv5.py /tmp/o/fig art/process/refs/merchant/m5/fig.jpg
+cmd mk5a_open mkdir -p art/process/refs/merchant/m5 /tmp/o && python3 tools/art/merchant/man.py 1 .8 480 80 1120 960 /tmp/o/open && python3 art/process/refs/merchant/src/pv5.py /tmp/o/open art/process/refs/merchant/m5/open.jpg
+cmd mk5a_hands mkdir -p art/process/refs/merchant/m5 /tmp/o && python3 tools/art/merchant/man.py 2 .8 150 0 1450 520 /tmp/o/hands && python3 art/process/refs/merchant/src/pv5.py /tmp/o/hands art/process/refs/merchant/m5/hands.jpg
