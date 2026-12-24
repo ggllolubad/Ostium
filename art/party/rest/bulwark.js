@@ -1,5 +1,5 @@
-// The Bulwark at rest: down on a field stone, both gauntlets folded on the pommel of the mace stood between the feet, the helm sunk over them. The door has been
-// let go of and leans on the back that carried it. Helm, breastplate, faulds, belt, door, mace and bedroll are the standing figure's own; legs, mail and arms sit.
+// The Bulwark at rest: down on their own pack, both gauntlets folded on the pommel of the mace stood between the feet, the helm sunk over them. The door has been
+// let go of and leans on the back that carried it. Helm, breastplate, faulds, belt, door, and mace are the standing figure's own; legs, mail and arms sit. The bedroll is strapped under the pack.
 'use strict';
 const E = require('../engine'), B = require('../body'), G = require('../gear'), T2 = require('../worlds/kit_touch2'), R = require('./kit_rest');
 const { add, sub, mul, lerp, rot, mix, limb, lp, plate, ell, Fig } = E, INK = R.INK;
@@ -16,14 +16,14 @@ function bulwark() {
   f.joint('pelvis', P).joint('torso', [240, 614], 'pelvis').joint('head', nk, 'torso');
   f.joint('thigh_f', HF, 'pelvis').joint('shin_f', KF, 'thigh_f').joint('foot_f', AF, 'shin_f').joint('thigh_n', HN, 'pelvis').joint('shin_n', KN, 'thigh_n').joint('foot_n', AN, 'shin_n');
   f.joint('mace', FOOT, null).joint('door', [214, 790], null).joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f').joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n');
-  R.onGround(f, [[110, 236], [160, 344], [352, 440]], 790);
+  R.onGround(f, [[140, 236], [150, 346], [352, 440]], 790);
 
   // the door, leaning on their back
   H.seat({ at: [530, 787], to: [240, 791], turn: 4 }).put('door', 12);
   // the back is against it: the pack board on the upper hinge band, its shadow on the planks
   f.bone('door'); for (const [dx, op] of [[0, 0.32], [9, 0.4]]) f.flat([[186 + dx * 0.4, 446], [160 + dx, 470], [144 + dx, 510], [136 + dx, 560], [136 + dx, 610], [146 + dx, 660], [150 + dx, 720], [240, 720], [240, 446]], '#0b0706', { op });
-  // the stone, and the bedroll off the shoulders at last, stood against it
-  f.bone('root'); R.stone(f, [[160, 792], [150, 748], [164, 702], [184, 678], [226, 672], [300, 674], [330, 690], [334, 728], [350, 766], [346, 792]], [[[[172, 712], [190, 672], [300, 662], [332, 684], [268, 706], [206, 722]], 'l', 0.4], [[[268, 706], [332, 684], [352, 792], [286, 792], [274, 750]], 'd', 0.5], [[[172, 712], [206, 722], [214, 792], [150, 792]], 'l', 0.14]], '#6d675d');
+  // the seat: their pack, stood on the bedroll that has come off the shoulders, sunk under the weight of all that iron
+  f.bone('root'); R.pack(f, [150, 660, 342, 791], { seat: [262, 70, 20], roll: 40 });
 
   // far leg
   f.bone('thigh_f'); f.part(limb(HF, KF, 62, 48, { p: [[0.3, 0.12, 0.2]] }), { fill: mix(gamb, '#241c18', 0.2), tex: Q('quilt') }); f.part(plate(HF, KF, 0.55, 0.96, 52, 46, { bow: 4 }), { fill: steelD });
@@ -45,8 +45,8 @@ function rest() {
   f.line([lp(HN, KN, 0.84, -24), lp(HN, KN, 0.84, 22)], 1.4, INK, { op: 0.6 }); f.scratches(lerp(HN, KN, 0.8), 14, 5);
   f.bone('shin_n'); f.part(limb(KN, AN, 44, 30, { q: [[0.3, 0.25, 0.18]] }), { fill: gamb }); f.part(plate(KN, AN, 0.06, 0.92, 46, 33, { bow: 3 }), { fill: steel }); T2.greave(f, KN, AN, 0.06, 0.92, 46, 33, steel); G.poleyn(f, KN, -0.75, 32, steel, steelD); f.scratches(lerp(KN, AN, 0.5), 14, 5);
   f.bone('foot_n'); B.boot(f, AN, 1, 54, '#666b72', { tex: Q('mottle'), shaft: 0.2, style: 'sabaton', toe: 1.2 });
-  // the mail: over the lap, its skirt hanging down the side of the stone, heavy as water
-  // the mail makes a lap: from under the belly it runs forward on the near thigh, falls at its side, and lies pressed on the stone behind
+  // the mail: over the lap, its skirt hanging down the side of the pack, heavy as water
+  // the mail makes a lap: from under the belly it runs forward on the near thigh, falls at its side, and lies pressed on the lid behind
   f.bone('pelvis'); { const sk = [[176, 606], [212, 598], [262, 594], [306, 588], [336, 582], [356, 583], [366, 594], [369, 616], [366, 640], [368, 660], [360, 676, 1], [350, 662], [340, 684, 1], [326, 668], [314, 692, 1], [300, 676], [284, 698, 1], [268, 682], [250, 696, 1], [236, 684], [214, 690], [190, 692], [168, 696], [160, 688], [168, 660], [172, 632]];
     const d = f.part(sk, { fill: mail, tex: Q('mail'), texOp: 0.8, maxShade: 16, inkHeavy: 4, cast: true });
     R.clip(f, d, () => { // the thigh's round under it: its top lit from hip to knee, its side turning away, the pit where the belly sits on it
@@ -57,7 +57,6 @@ function rest() {
       f.stroke([[160, 688], [196, 690], [236, 684]], 5, '#0c0a10', { op: 0.6 }); });
     f.line([[163, 685], [190, 687], [214, 685], [236, 679], [250, 690], [268, 676], [284, 692], [300, 670], [314, 686], [326, 662], [340, 678], [350, 656], [360, 670]], 1.2, '#2a2a2a', { op: 0.6 }); }
   H.seat(body).put('torso', 10);
-  H.seat({ at: [230, 226], to: [122, 762], turn: 38 }).put('bedroll', 7);
   // far hand, laid over the pommel; the helm; the near arm over it all
   f.bone('hand_f'); f.flat(ell(lerp(SF, EF, 0.98), 20, 14, 1.2, 14), '#0b0a10', { op: 0.5 }); B.fist(f, add(TOP, [-1, -13]), -2.75, 24, mix(steel, steelD, 0.5), { plate: true, thumb: false }); 
   H.seat(head).put('head', 11);

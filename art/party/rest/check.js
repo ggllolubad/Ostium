@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path'), LIMIT = 1.05, here = __dirname;
 const L = (j, a, b) => j[a] && j[b] ? Math.hypot(j[a].pivot[0] - j[b].pivot[0], j[a].pivot[1] - j[b].pivot[1]) : null;
 if (require.main === module) {
-const files = fs.readdirSync(here).filter(f => f.endsWith('.js') && !/^(kit_|check)/.test(f)), want = process.argv.slice(2); let bad = 0;
+const files = fs.readdirSync(here).filter(f => f.endsWith('.js') && !/^(kit_|check|draft)/.test(f)), want = process.argv.slice(2); let bad = 0;
 for (const f of files) for (const h of require('./' + f).heroes) {
   if (want.length && !want.includes(h.key)) continue;
   const r = h.build().joints, s = h.standing().joints;

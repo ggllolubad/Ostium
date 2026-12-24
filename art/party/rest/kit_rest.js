@@ -5,9 +5,9 @@
 //                         seat: { at: [x, y] a point of the standing figure, to: [x, y] where it comes to lie, turn: degrees }
 //        .put(bone, i...)  sets down its runs i (see list()) on this figure's bone;  .P(p) where a point of the standing figure has gone;  .seat(...) another place for the next put
 //   turned(f, seat, draw)  draws with any kit as if upright, then turns what was drawn (a foot with its toes up)
-//   rope, stone, onGround
+//   rope, pack (the seat every camp has), onGround, lying, lid
 'use strict';
-const E = require('../engine');
+const E = require('../engine'), T2 = require('../worlds/kit_touch2');
 const { add, sub, mul, lerp, rot, mix, ell, norm, Fig } = E;
 const INK = '#1a120c', RAD = Math.PI / 180;
 
@@ -46,15 +46,41 @@ function rope(f, pts, w, col = '#a3936f', o = {}) {
   for (let i = 0; i < p.length - 1; i++) { const a = p[i], b = p[i + 1], L = E.len(sub(b, a)) || 1, d = mul(sub(b, a), 1 / L), n = [-d[1], d[0]]; for (; s < L; s += w * 0.95) { const q = add(a, mul(d, s)); f.line([add(add(q, mul(n, -w * 0.46)), mul(d, -w * 0.32)), add(add(q, mul(n, w * 0.46)), mul(d, w * 0.36))], Math.max(0.8, w * 0.22), dd, { op: 0.8, straight: true }); f.line([add(add(q, mul(n, -w * 0.4)), mul(d, w * 0.14)), add(q, mul(d, w * 0.36))], Math.max(0.7, w * 0.18), l, { op: 0.7, straight: true }); } s -= L; }
   return p;
 }
-// a field stone to sit on: faces with edges, worn round, chipped; earth heaped against its foot
-function stone(f, pts, faces, col = '#5a554e') {
-  const d = f.part(pts, { fill: col, shade: 0.3, maxShade: 26, inkHeavy: 4, tex: 'mottle' + f.o.seed, texOp: 0.5, k: 0.72 });
-  clip(f, d, () => { for (const [p, c, op] of faces) { f.flat(p.map(q => [...q.slice(0, 2), 1]), c === 'l' ? mix(col, '#fff3d8', 0.35) : mix(col, '#141018', 0.6), { op }); f.line(p, 1.4, INK, { op: 0.45 }); }
-    const b = E.bbox(pts); for (let i = 0; i < 26; i++) { const q = [b[0] + f.r() * (b[2] - b[0]), b[1] + f.r() * (b[3] - b[1])]; f.flat(ell(q, 1 + f.r() * 3, 0.8 + f.r() * 1.6, f.r() * 3, 6), i % 3 ? '#2a2622' : '#8a8274', { op: 0.5 }); }
-    for (let i = 0; i < 4; i++) { const q = [b[0] + (0.15 + f.r() * 0.7) * (b[2] - b[0]), b[1] + (0.2 + f.r() * 0.4) * (b[3] - b[1])]; f.line([q, add(q, [6 + f.r() * 8, 10 + f.r() * 8]), add(q, [4 + f.r() * 14, 24 + f.r() * 12])], 1.3, INK, { op: 0.6 }); } });
-  return d;
+// THE SEAT OF THE CAMP: the pack a hero has walked with (Cole, 2026-12-23: a stone does not make sense at every campsite; seats and props are only things the heroes carry).
+// Waxed canvas, a leather lid over it, two buckled straps, leather corners, one outside pocket, and the bedroll strapped under it. box: [x0, y0, x1, y1], y1 on the ground.
+// o.seat: [x, half-width, depth] where somebody sits: the lid sinks there, the canvas creases outward from it and the sides swell. o.roll: the bedroll's thickness (0: none)
+function pack(f, [x0, y0, x1, y1], o = {}) {
+  const sd = f.o.seed, col = o.col || '#6f6248', hide = o.hide || '#4a3020', rc = o.rollCol || '#6b5a3e', rl = o.roll ?? 38, [sx, sw, sk] = o.seat || [(x0 + x1) / 2, 60, 0], W = x1 - x0, yb = y1 - rl * 0.86, H = yb - y0, X = u => x0 + u * W, Y = v => y0 + v * H, dk = '#0e0a0e', lt = '#fff0d0';
+  const top = x => y0 + sk * Math.exp(-Math.pow((x - sx) / sw, 4)), bulge = 0.02 + sk * 0.0022;
+  // the bedroll, pressed flat by what stands on it: a long roll, its end wound like a snail
+  if (rl) { const a = x0 - 4, b = x1 + 2, m = y1 - rl / 2, d = f.part([[a + 12, m - rl * 0.48], [X(0.3), m - rl * 0.44], [X(0.7), m - rl * 0.44], [b - 6, m - rl * 0.47], [b, m], [b - 5, y1], [X(0.6), y1 + 1], [a + 12, y1]], { fill: rc, tex: 'weave' + sd, texOp: 0.55, shade: 0.45, inkHeavy: 3.6 });
+    clip(f, d, () => { f.flat([[a, m - rl], [b, m - rl], [b, m - rl * 0.16], [X(0.5), m - rl * 0.08], [a, m - rl * 0.14]], dk, { op: 0.42 }); for (const u of [0.3, 0.46, 0.6, 0.86]) f.stroke([[X(u), m - rl * 0.4], [X(u) + 5, m], [X(u) + 1, y1 - 3]], 3.4, dk, { op: 0.35 }); f.line([[a + 20, m + rl * 0.2], [X(0.5), m + rl * 0.26], [b, m + rl * 0.18]], 1.3, INK, { op: 0.6 }); });
+    f.part(ell([a + 13, m], rl * 0.35, rl * 0.49, 0, 16), { fill: mix(rc, lt, 0.12), shade: 0.35, inkW: 1.5, inkHeavy: 2.4, cast: false }); const w = []; for (let i = 0; i <= 26; i++) { const t = i / 26, r = 1 - t * 0.86, g = t * 15.5; w.push([a + 13 + Math.cos(g) * rl * 0.3 * r, m + Math.sin(g) * rl * 0.43 * r]); } f.line(w, 1.2, INK, { op: 0.75 }); }
+  // the sack
+  const body = [[X(0.03), Y(0.1)], ...[0.16, 0.32, 0.5, 0.68, 0.84].map(u => [X(u), top(X(u)) + 4]), [X(0.97), Y(0.1)], [X(1 + bulge * 0.7), Y(0.42)], [X(1 + bulge), Y(0.72)], [X(0.985), Y(0.97)], [X(0.78), Y(1.02)], [X(0.5), Y(1)], [X(0.22), Y(1.02)], [X(0.015), Y(0.97)], [X(-bulge), Y(0.72)], [X(-bulge * 0.7), Y(0.42)]];
+  const d = f.part(body, { fill: col, tex: 'weave' + sd, texOp: 0.6, shade: 0.42, maxShade: 24, inkHeavy: 4, k: 0.7 }), lid = 0.46, lp_ = [];
+  clip(f, d, () => {
+    f.flat([[X(0.8), Y(0)], [X(1.2), Y(0)], [X(1.2), Y(1.1)], [X(0.74), Y(1.1)], [X(0.83), Y(0.7)]], dk, { op: 0.34 }); f.flat([[X(-0.1), Y(0.86)], [X(0.3), Y(0.9)], [X(0.7), Y(0.88)], [X(1.1), Y(0.84)], [X(1.1), Y(1.1)], [X(-0.1), Y(1.1)]], dk, { op: 0.36 });
+    f.flat([[X(-0.05), Y(0.4)], [X(0.1), Y(0.44)], [X(0.12), Y(0.7)], [X(0.06), Y(0.86)], [X(-0.06), Y(0.8)]], lt, { op: 0.16 });
+    for (const [u, k, w] of [[0.07, -0.05, 5], [0.2, -0.04, 6], [0.44, 0.0, 5], [0.62, 0.03, 6], [0.9, 0.05, 6]]) { const q = [[X(u), Y(0.45)], [X(u + k), Y(0.66)], [X(u + k * 0.6), Y(0.92)]]; f.stroke(q, w, dk, { op: 0.4 }); f.stroke(q.map(v => add(v, [-4, 1])), w * 0.5, lt, { op: 0.15 }); }   // creases running out from the load
+    f.line([[X(0.0), Y(0.93)], [X(0.5), Y(0.95)], [X(1), Y(0.93)]], 1.1, INK, { op: 0.5 }); });
+  for (const [a, b, c] of [[[X(0.012), Y(0.76)], [X(0.12), Y(1.0)], [X(0.015), Y(0.98)]], [[X(0.99), Y(0.76)], [X(0.88), Y(1.0)], [X(0.985), Y(0.98)]]]) { f.part([[...a, 1], lerp(lerp(a, b, 0.5), c, -0.12), [...b, 1], c], { fill: hide, tex: 'mottle' + sd, texOp: 0.5, shade: 0.4, inkW: 1.3, inkHeavy: 2.2, cast: false }); f.stitches([lerp(a, c, 0.24), lerp(lerp(a, b, 0.5), c, 0.14), lerp(b, c, 0.24)]); }
+  // the lid, sunk where it is sat on, its edge hanging in one long uneven curve
+  for (const u of [0, 0.16, 0.32, 0.5, 0.68, 0.84, 1]) lp_.push([X(u) + (u === 0 ? -3 : u === 1 ? 3 : 0), (u === 0 || u === 1 ? Y(0.05) : top(X(u)))]);
+  const L = f.part([...lp_, [X(1.015), Y(0.3)], [X(0.985), Y(lid - 0.04)], [X(0.8), Y(lid + 0.03)], [X(0.52), Y(lid - 0.01)], [X(0.25), Y(lid + 0.05)], [X(0.02), Y(lid - 0.02)], [X(-0.015), Y(0.3)]], { fill: mix(hide, '#8a6a48', 0.28), tex: 'mottle' + sd, texOp: 0.6, shade: 0.42, maxShade: 16, inkHeavy: 3.6, k: 0.66 });
+  clip(f, L, () => { if (sk) { f.flat([[sx - sw * 1.5, y0 - 4], [sx + sw * 1.5, y0 - 4], [sx + sw * 1.1, y0 + sk + 10], [sx, y0 + sk + 15], [sx - sw * 1.1, y0 + sk + 9]], dk, { op: 0.5 }); for (const k of [-1.15, -0.7, 0.72, 1.12]) f.stroke([[sx + sw * k, y0 + sk + 3], [sx + sw * k * 1.14, y0 + sk + 14], [sx + sw * k * 1.2, y0 + sk + 26]], 3.2, dk, { op: 0.45 }); }
+    f.stroke([[X(0.0), Y(0.12)], [X(0.06), Y(0.2)], [X(0.07), Y(0.38)]], 6, lt, { op: 0.2 }); });
+  f.stitches([[X(0.04), Y(lid - 0.09)], [X(0.25), Y(lid - 0.03)], [X(0.52), Y(lid - 0.08)], [X(0.8), Y(lid - 0.04)], [X(0.965), Y(lid - 0.1)]]);
+  // two straps over lid and roll, each through its buckle; the loose tongue below it
+  for (const u of o.straps || [0.24, 0.74]) { const x = X(u), t0 = top(x), q = [[x, t0 + 1], [x - 2, Y(0.3)], [x, Y(0.62)], [x - 1, Y(0.98)], ...(rl ? [[x, y1 - rl * 0.4], [x + 1, y1 - 2]] : [])];
+    f.stroke(q.map(v => add(v, [5, 2])), 7, dk, { op: 0.35 }); T2.hideBand(f, q, 8);
+    const by = Y(lid + 0.13); f.part([[x - 8, by - 7, 1], [x + 7, by - 7, 1], [x + 7, by + 7, 1], [x - 8, by + 7, 1]], { fill: '#8d8468', shade: 0.45, inkW: 1.4, inkHeavy: 2, cast: false }); f.flat([[x - 4.4, by - 3.6, 1], [x + 3.6, by - 3.6, 1], [x + 3.6, by + 3.6, 1], [x - 4.4, by + 3.6, 1]], '#24160e'); f.line([[x - 6, by], [x + 5, by + 0.6]], 1.8, '#b8ad8c', { straight: true }); }
+  // the outside pocket, between the straps
+  { const a = X(0.37), b = X(0.62), t = Y(lid + 0.1), z = Y(0.93), pk = f.part([[a, t], [(a + b) / 2, t + 3], [b, t - 1], [b + 3, (t + z) / 2], [b - 2, z], [(a + b) / 2, z + 2], [a + 2, z], [a - 3, (t + z) / 2]], { fill: mix(col, '#2a2018', 0.16), tex: 'weave' + sd, texOp: 0.6, shade: 0.42, inkW: 1.4, inkHeavy: 2.6, k: 0.7 });
+    clip(f, pk, () => f.flat([[a - 6, t - 4], [b + 6, t - 4], [b + 6, t + 9], [(a + b) / 2, t + 13], [a - 6, t + 10]], dk, { op: 0.34 })); f.part([[a - 3, t - 5], [(a + b) / 2, t - 3], [b + 3, t - 6], [b + 1, t + 5], [(a + b) / 2, t + 10], [a - 1, t + 6]], { fill: hide, shade: 0.4, inkW: 1.3, inkHeavy: 2.2, cast: false }); f.rivet([(a + b) / 2, t + 4], 2.4, '#a08a5a'); }
+  return top;
 }
-// the ground under a resting hero, on the root and under everything: a tight dark line where each thing touches (spans: [[x0, x1], ...] of stone, heel, seat, hem), and one long
+// the ground under a resting hero, on the root and under everything: a tight dark line where each thing touches (spans: [[x0, x1], ...] of pack, heel, seat, hem), and one long
 // soft shadow falling away from the fire, which is always at the right (a mirrored hero's falls the other way by itself). reach: how far it runs out to the left of x0
 function onGround(f, spans, gy, o = {}) {
   const x0 = Math.min(...spans.map(s => s[0])), x1 = Math.max(...spans.map(s => s[1])), reach = o.reach ?? 86, id = f.id('sh'); f.bone('root');
@@ -76,4 +102,4 @@ function lid(f, P, hf, eye, k, skin, w = 1.7) {
   const at = q => hf([q]).map(P)[0], [a, t, b, low] = eye, m = lerp(t, low, k), e = [at(a), at(add(m, [-0.012, 0])), at(add(m, [0.016, 0.002])), at(b)];
   f.flat([at(add(a, [-0.008, -0.008])), at(add(t, [-0.02, -0.018])), at(add(t, [0.03, -0.014])), at(add(b, [0.008, -0.01])), ...e.slice().reverse()], skin); f.line([at(add(a, [0, -0.012])), at(add(t, [0, -0.012])), at(add(b, [0, -0.014]))], w * 0.6, mix(skin, '#1a0c0a', 0.6), { op: 0.7 }); f.stroke(e, w * 1.7, INK);
 }
-module.exports = { from, turned, placed, where, clip, spline, rope, stone, onGround, lying, lid, INK };
+module.exports = { from, turned, placed, where, clip, spline, rope, pack, onGround, lying, lid, INK };
