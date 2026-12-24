@@ -6,6 +6,45 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd x5 python3 tools/art/items3d/sheet.py /tmp/shots/x5 --floor --px 1.7 --n 12 --cols 3 --wide 3900 'rx_*'
-cmd s5b_all python3 tools/art/items3d/sheet.py /tmp/shots/s5b_all --px 3.6 --n 200 --cols 10 --wide 4000 food food_2 food_3 light light_2 light_3 medicine medicine_2 medicine_3 tools tools_2 tools_3 ostia cull 'fl_*' 'rl_*'
-cmd s5b_t python3 tools/art/items3d/sheet.py /tmp/shots/s5b_t --table food food_2 food_3 light light_2 light_3 medicine medicine_2 medicine_3 tools tools_2 tools_3 ostia cull 'fl_*' 'rl_*'
+cmd fl_barrow_boss OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py barrow_boss
+cmd fl_baths_boss OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py baths_boss
+cmd fl_coast_boss OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py coast_boss
+cmd fl_fleet_boss OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py fleet_boss
+cmd fl_foundry_boss OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py foundry_boss
+cmd fl_garden_boss OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py garden_boss
+cmd fl_hive_boss OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py hive_boss
+cmd fl_mire_boss OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py mire_boss
+cmd fl_pits_boss OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py pits_boss
+cmd fl_pyre_boss OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py pyre_boss
+cmd fl_rime_boss OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py rime_boss
+cmd fl_silence_boss OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py silence_boss
+cmd fl_sky_boss OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py sky_boss
+cmd fl_spire_boss OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py spire_boss
+cmd fl_throne OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py throne
+cmd fl_barrow_hall_barrow_tomb OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py barrow_hall barrow_tomb
+cmd fl_baths_cistern_baths_furnace OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py baths_cistern baths_furnace
+cmd fl_baths_pool_coast_cliffs OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py baths_pool coast_cliffs
+cmd fl_coast_cove_coast_light OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py coast_cove coast_light
+cmd fl_crypt_stair_crypt_vault OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py crypt_stair crypt_vault
+cmd fl_fleet_deck_fleet_hold OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py fleet_deck fleet_hold
+cmd fl_fleet_ice_foundry_floor OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py fleet_ice foundry_floor
+cmd fl_foundry_mould_foundry_roof OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py foundry_mould foundry_roof
+cmd fl_garden_grove_garden_heart OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py garden_grove garden_heart
+cmd fl_garden_hedge_garden_walk OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py garden_hedge garden_walk
+cmd fl_hive_brood_hive_comb OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py hive_brood hive_comb
+cmd fl_hive_road_hive_spires OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py hive_road hive_spires
+cmd fl_mire_bog_mire_drown OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py mire_bog mire_drown
+cmd fl_mire_hut_nave OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py mire_hut nave
+cmd fl_ossuary_pits_chapel OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py ossuary pits_chapel
+cmd fl_pits_shaft_pits_vent OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py pits_shaft pits_vent
+cmd fl_pyre_crypt_pyre_nave OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py pyre_crypt pyre_nave
+cmd fl_pyre_stake_rime_breach OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py pyre_stake rime_breach
+cmd fl_rime_crevasse_rime_glacier OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py rime_crevasse rime_glacier
+cmd fl_rime_hall_silence_camp OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py rime_hall silence_camp
+cmd fl_silence_rift_silence_shrine OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py silence_rift silence_shrine
+cmd fl_silence_tundra_sky_choir OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py silence_tundra sky_choir
+cmd fl_sky_gate_sky_ruins OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py sky_gate sky_ruins
+cmd fl_sky_throne_spire_dome OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py sky_throne spire_dome
+cmd fl_spire_orrery_spire_stair OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py spire_orrery spire_stair
+cmd fl_spire_top_stair OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py spire_top stair
+cmd spoils_film3 bash art/process/render/film.sh film tests/spoils_film.gd spoils3 1600x1000
