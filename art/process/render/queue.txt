@@ -5,4 +5,8 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    look events <id>...   an event as the player sees it    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 1.5 galley_cook
+cmd stage7-0 python3 tools/art/stage_light.py barrow_boss barrow_hall barrow_mound barrow_tomb baths_boss baths_cistern baths_furnace baths_pool belfry brine_grotto coast_boss coast_cliffs coast_cove coast_light
+cmd stage7-1 python3 tools/art/stage_light.py crypt_stair crypt_vault fleet_boss fleet_deck fleet_hold fleet_ice foundry_boss foundry_floor foundry_mould foundry_roof garden_boss garden_grove garden_heart garden_hedge
+cmd stage7-2 python3 tools/art/stage_light.py garden_walk hive_boss hive_brood hive_comb hive_road hive_spires mire_bog mire_boss mire_drown mire_hut nave ossuary pits_boss pits_chapel
+cmd stage7-3 python3 tools/art/stage_light.py pits_shaft pits_vent pyre_boss pyre_crypt pyre_nave pyre_stake rime_boss rime_breach rime_crevasse rime_glacier rime_hall silence_boss silence_camp silence_rift
+cmd stage7-4 python3 tools/art/stage_light.py silence_shrine silence_tundra sky_boss sky_choir sky_gate sky_ruins sky_throne spire_boss spire_dome spire_orrery spire_stair spire_top stair throne
