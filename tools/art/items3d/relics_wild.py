@@ -21,14 +21,17 @@ def _(b):
     q = rng(3); L = [curl([(.074, .020 + .010 * (k % 2), z), (.094, .020 + .008 * (k % 2), z * 1.12), (.108 + .006 * q.random(), .008, z * 1.20)], .0105 - .001 * (k % 3), .0052, 10) for k, z in enumerate((-.036, -.018, .002, .020, .038))]; b.add(add(L), 'food', '#bd7472', '#6e3038', (.3, 1.6), shine=.9, gloss=18)
 
 
-@model('rl_leviathan_molar', turn=24, size=1.0)
+@model('rl_leviathan_molar', turn=-34, size=1.0)
 def _(b):
+    """a tooth as big as a loaf, on its side: four cusps under rime, a waist, two long roots; half of it burnt, the seam still hot"""
     def f(p):
-        d = smin(s_box(p, (.030, .036, 0), (.030, .034, .036), .020), s_ell(p, (.056, .038, 0), (.014, .030, .032)), .010); d = d + .0045 * np.exp(-((p[..., 1] - .036) ** 2 + p[..., 2] ** 2) / .00022) * np.clip((p[..., 0] - .05) * 60, 0, 1)
-        for (a, e, m_) in (((.006, .042, .018), (-.084, .020, .032), (-.040, .034, .030)), ((.006, .030, -.020), (-.076, .010, -.028), (-.036, .020, -.032)), ((.006, .052, -.002), (-.066, .044, .000), (-.03, .052, .0))): d = smin(d, np.minimum(s_cap(p, a, m_, .021, .0155), s_cap(p, m_, e, .0155, .0045)), .010)
+        d = s_box(p, (.046, .038, 0), (.024, .032, .040), .020); d = d - .0050 * np.exp(-((p[..., 0] - .050) / .020) ** 2)
+        for y, z in ((.052, .021), (.052, -.021), (.024, .021), (.024, -.021)): d = smin(d, s_ell(p, (.066, y, z), (.019, .0165, .0175)), .008)
+        d = smin(d, s_ell(p, (.018, .037, 0), (.026, .030, .034)), .014)
+        for a, m_, e in (((.010, .036, .017), (-.034, .030, .027), (-.084, .012, .022)), ((.010, .036, -.017), (-.030, .028, -.027), (-.076, .010, -.034))): d = smin(d, np.minimum(s_cap(p, a, m_, .0225, .0165), s_cap(p, m_, e, .0165, .0050)), .009)
         return smax(d + .0010 * noise(p * 50, 2), -p[..., 1] + .0005, .003)
-    m = surfy(f, (-.095, -.003, -.05), (.078, .078, .05), .0030); s = lambda v: v[:, 2] - .002 - .006 * np.sin(v[:, 0] * 70) - .004 * noise(v * 45, 4); lo, hi = part(m, s); b.bone(lo, ('#dccda2', '#a08656'), shine=.55, gloss=14); hi = part(hi, lambda v: .0030 - s(v)); b.glow(hi[1], '#ff7a26', 1.5, ink=.7); b.stone(hi[0], ('#352c28', '#191412'), shine=.35)
-    q = rng(6); fr = surfy(lambda p: np.maximum(f(p) - .0040 - .0025 * noise(p * 70, 7), np.maximum(.040 + .010 * noise(p * 60, 9) - p[..., 0], p[..., 2] + .004)), (.02, -.003, -.05), (.084, .082, .01), .0028); b.add(fr, 'sheet', '#dfe9f0', '#a9bccb', (0, 0, 0, .3), shine=.7, gloss=16)
+    m = surfy(f, (-.095, -.003, -.055), (.092, .080, .055), .0030); s = lambda v: v[:, 2] - .001 - .007 * np.sin(v[:, 0] * 60 + 1) - .004 * noise(v * 45, 4); lo, hi = part(m, s); cr, ro = part(lo, lambda v: .022 + .004 * np.sin(v[:, 2] * 110) - v[:, 0]); b.bone(cr, ('#eae0c4', '#b7a478'), shine=.8, gloss=18); b.bone(ro, ('#c9b080', '#87693c'), shine=.4) if ro is not None else None; hi = part(hi, lambda v: .0034 - s(v)); b.glow(hi[1], '#ff6e1e', 1.6, ink=.7); b.stone(hi[0], ('#3a302b', '#1b1512'), shine=.35)
+    fr = surfy(lambda p: np.maximum(f(p) - .0036 - .0022 * noise(p * 70, 7), np.maximum(.066 + .008 * noise(p * 60, 9) + .20 * (.05 - p[..., 1]) - p[..., 0], p[..., 2] + .003)), (.02, -.003, -.055), (.098, .084, .012), .0028); b.add(fr, 'sheet', '#e6eff5', '#b4c6d4', (0, 0, 0, .3), shine=.7, gloss=16); b.add(add([tube([(x, y, -.0435 - .001 * k), (x + .001, y - l * .5, -.0450), (x, y - l, -.0440)], [.0042, .0026, .0003], 7) for k, (x, y, l) in enumerate(((.078, .034, .022), (.068, .040, .030), (.086, .024, .014)))]), 'sheet', '#e6eff5', '#b4c6d4', (0, 0, 0, .2), shine=1.0, gloss=20)
 
 
 @model('rl_torn_sky_antler', turn=14, size=1.05)
@@ -44,7 +47,7 @@ def _(b):
 
 @model('rl_gamblers_teeth', turn=0, size=1.08)
 def _(b):
-    P = tk.ragged([(-.098, .070), (-.040, .052), (.008, .080), (.052, .040), (.104, -.010), (.070, -.046), (.030, -.078), (-.020, -.066), (-.060, -.060), (-.082, -.010)], .008, .0022, 3); rise = lambda x, z: .0010 + .0115 * np.abs(np.sin(x * 26 + z * 20 + 1.2 * np.sin(z * 30))) ** 1.6 * np.clip(np.hypot(x / .10, z / .075) - .30, 0, 1) * 1.6; b.cloth(tk.sheet(P, 0, .0022, rise, .0042, 5), ('#465058', '#2a3036'), 380, .15)
+    P = tk.ragged([(-.098, .070), (-.040, .052), (.008, .080), (.052, .040), (.104, -.010), (.070, -.046), (.030, -.078), (-.020, -.066), (-.060, -.060), (-.082, -.010)], .008, .0022, 3); rise = lambda x, z: .0010 + .0170 * np.abs(np.sin(x * 26 + z * 20 + 1.2 * np.sin(z * 30))) ** 1.6 * np.clip(np.hypot(x / .10, z / .075) - .30, 0, 1) * 1.6; b.cloth(tk.sheet(P, 0, .0022, rise, .0042, 5), ('#4d5b68', '#2c353f'), 900, .15)
     def tooth(at, an, k, gold=False, roll=0):
         f = lambda p: smin(s_box(p, (.0085, .0095, 0), (.0085, .0088, .0092), .0052) + .0012 * np.exp(-(p[..., 2] ** 2 + (p[..., 1] - .0095) ** 2) / .000014) * (p[..., 0] > .012), np.minimum(s_cap(p, (.002, .0100, .0050), (-.018, .0060, .0088), .0060, .0016), s_cap(p, (.002, .0090, -.0050), (-.019, .0045, -.0062), .0058, .0015)), .0035)
         m = surfy(lambda p: smax(f(p), -p[..., 1] + .0003, .001), (-.024, -.001, -.014), (.020, .022, .014), .00095, 3); g = lambda q: q.rot('x', roll).scale(k).rot('y', an).move(at[0], .0030, at[1]); cr, rt = part(m, lambda v: .0018 + .0010 * np.sin(v[:, 2] * 700) - v[:, 0]) ; rt, cr = (cr, rt) if cr.V[:, 0].mean() < rt.V[:, 0].mean() else (rt, cr)
@@ -64,7 +67,7 @@ def _(b):
     def f(p):
         x, y, z = p[..., 0], p[..., 1] - .024, p[..., 2]; r = np.maximum(np.abs(x) / .078, np.abs(z) / .060); pin = 1 - .10 * np.clip(1 - np.minimum(np.abs(x) / .078, np.abs(z) / .060) * 1.2, 0, 1); h = .022 * np.sqrt(np.clip(1 - np.clip(r / 1.0 / pin, 0, 1) ** 3.2, 0, 1)) + .0022; dent = .0085 * np.exp(-((z - .012 + x * .1) / .017) ** 2 - (x / .058) ** 4) * (y > 0)
         e = np.maximum(np.abs(x) - .078 * pin, np.abs(z) - .060 * pin); return smax(np.abs(y) - h + dent, e, .006) + .0011 * np.sin(np.arctan2(z, x) * 23) * np.clip(r - .55, 0, 1) * 2
-    b.cloth(surfy(lambda p: smax(f(p), -p[..., 1] + .0004, .002), (-.088, -.002, -.07), (.088, .056, .07), .0032, 1), ('#5a3570', '#33203f'), 420, .1, shine=.22, gloss=8)
+    b.cloth(surfy(lambda p: smax(f(p), -p[..., 1] + .0004, .002), (-.088, -.002, -.07), (.088, .056, .07), .0032, 1), ('#5f3a78', '#362244'), 900, .1, shine=.22, gloss=8)
     C = [(-.077, .024, -.059), (0, .0225, -.0555), (.077, .024, -.059), (.0725, .0225, 0), (.077, .024, .059), (0, .0225, .0555), (-.077, .024, .059), (-.0725, .0225, 0), (-.077, .024, -.059)]; g = ('#c19a44', '#7a5a24'); b.cord(rope(smooth_path(C, 7), .0040, 1), g)
     for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
         x, z = sx * .080, sz * .062; b.cord(ball(.0062, .0060, .0062, 11).move(x, .020, z), g); r = rng(3); b.cord(add([tube([(x, .018, z), (x + sx * .007 + r.normal() * .003, .009, z + sz * .006 + r.normal() * .003), (x + sx * .012 + r.normal() * .005, .0012, z + sz * .011 + r.normal() * .005)], [.0020, .0018, .0010], 5) for _ in range(8)]), g)
@@ -74,16 +77,17 @@ def _(b):
 
 
 # ================================================================== of the sea
-@model('rl_black_pearl', turn=-12, size=1.0)
+@model('rl_black_pearl', turn=-10, size=1.0)
 def _(b):
-    def valve(up, seed):
-        a_ = lambda u: u * TAU; R = lambda a: 1 + .035 * np.sin(a * 5 + seed) + .02 * np.sin(a * 11)
-        def fn(u, v): a = a_(u); k = R(a) * v; rg = .0022 * np.abs(np.sin(v * 21)) * v; return (.074 * (k * np.cos(a)) + .004, .026 * (1 - v ** 2.4) + rg + .002 * np.sin(a * 5 + seed) * v ** 3, .050 * k * np.sin(a) * (1 - .25 * np.cos(a)))
-        m = grid(fn, 72, 26, wrapu=True); roughen(m, .0010, 60, seed); i = grid(lambda u, v: (lambda q: (q[0], q[1] - .0044 - .0022 * np.abs(np.sin(v * 21)) * v, q[2]))(fn(u, v * .965)), 72, 14, wrapu=True); return m, i
-    tl = lambda m: m.rot('x', 21).rot('z', 5).move(-.002, .032, .014); lo = lambda m: m.scale(1, -1, 1).move(0, .0275, 0); O, N = ('#857b70', '#4c443e'), ('#d9d2c8', '#a69cab')
-    for s, tr in ((1, lo), (4, tl)): m, i = valve(1, s); b.stone(tr(m), O, shine=.15); b.add(tr(i), 'sheet', *N, (0, 0, 0, .6), shine=1.0, gloss=14)
-    f = lambda p: s_ell(p, (-.012, .010, .004), (.050, .007, .034)) + .003 * noise(p * 55, 3); b.add(surfy(f, (-.07, 0, -.04), (.05, .024, .045), .0034), 'food', '#7e7470', '#453c40', (.35, 1.8), shine=1.0, gloss=18)
-    b.add(ball(.0175, n=30).move(.036, .0175, -.062), 'glass', '#2a2433', None, (.05,), shine=2.6, gloss=34)
+    """an oyster: two thick shells grown in leaves from the hinge behind, prised apart toward us, and the pearl rolled out of it"""
+    def valve(sd, dome, deep):
+        q = rng(sd); ph = q.random(6) * 6
+        def fn(u, v):                  # u round the rim, v out from the hinge
+            a = -np.pi * (u * 1.0); s = np.cos(a); t = -np.sin(a); R = 1 + .035 * np.sin(u * 17 + ph[0]) + .025 * np.sin(u * 31 + ph[1]); x = .074 * s * v ** .85 * R * (.55 + .45 * np.clip(t * 1.6, 0, 1)); z = .042 - (.092 * t ** .8 * v * R + .004 * v); st = v * 8 + .25 * np.sin(u * 9 + ph[2]); lf = (st - np.floor(st)) ** 2 * .0050 * v ** .5; return x, dome * (1 - np.clip(v, 0, 1) ** 2.2) * (.35 + .65 * np.sin(np.pi * np.clip(v + .10, 0, 1))) * 1.35 + lf - .0010 * np.sin(u * 40) * v, z
+        m = grid(fn, 64, 60); i = grid(lambda u, v: (lambda w: (w[0], w[1] - .0052 - deep * np.sin(np.pi * v) * .3, w[2]))(fn(u, v * .965)), 64, 20); return m, i
+    up_ = lambda m: m.rot('x', 24).move(0, .0300, .004); lo = lambda m: m.scale(1, -.80, 1).move(0, .0250, 0); O, N = ('#8f8a8e', '#4e484e'), ('#dcd6d8', '#a69cb2')
+    for sd, dm, tr in ((1, .022, lo), (4, .026, up_)): m, i = valve(sd, dm, .004); m.T = m.V * 1.6; r = tr(add([m])); r.V[:, 1] = np.maximum(r.V[:, 1], .0004); b.stone(r, O, shine=.12); k = tr(i); k.V[:, 1] = np.maximum(k.V[:, 1], .0008); b.add(k, 'sheet', *N, (0, 0, 0, .6), shine=1.1, gloss=14)
+    f = lambda p: s_ell(p, (0, .0170, -.010), (.050, .0075, .032)) + .0030 * noise(p * 55, 3); b.add(surfy(f, (-.06, .004, -.046), (.06, .030, .03), .0034), 'food', '#857a78', '#4a4046', (.35, 1.8), shine=1.0, gloss=18); b.add(ball(.0215, n=36).move(.030, .0215, -.070), 'glass', '#37304a', None, (.05,), shine=2.4, gloss=30)
 
 
 @model('rl_tidestone', turn=10, size=1.0)
@@ -91,7 +95,7 @@ def _(b):
     f = lambda p: smax(s_ell(p, (-.012, .025, 0), (.066, .025, .040)) + .0028 * noise(p * 14, 3), -s_cap(p, (.034, -.01, .004), (.034, .06, .004), .0062, .0062), .003); m = surfy(f, (-.085, -.003, -.05), (.06, .055, .05), .0026); w = lambda v: np.abs(v[:, 0] + .022 + .35 * v[:, 2] + .003 * np.sin(v[:, 2] * 90)) - .0026; vein, st = part(m, w); w2 = lambda v: np.abs(v[:, 0] - .004 + .30 * v[:, 2] + .002 * np.sin(v[:, 2] * 120)) - .0011; v2, st = part(st, w2)
     b.stone(st, ('#4e6a5a', '#2c4238'), shine=1.0, gloss=22); b.add(vein, 'sheet', '#d5dcd0', '#a4b0a2', (0, 0, 0, .3), shine=.9, gloss=22, ink=.4); b.add(v2, 'sheet', '#c3ccbe', '#94a092', (0, 0, 0, .3), shine=.9, gloss=22, ink=.3)
     c = ('#a89058', '#6e5b34'); b.cord(rope([(.034, .012, .004), (.034, .044, .004), (.052, .043, -.004), (.062, .018, -.012), (.078, .0045, -.022), (.104, .0045, -.024), (.116, .0045, -.006), (.098, .0045, .010), (.074, .006, .006), (.058, .022, .010), (.044, .044, .008), (.032, .047, .005)], .0036, 5), c); b.cord(add([ball(.0074, .0062, .0070, 11).move(.112, .006, -.020)]), c); b.cord(rope([(.112, .006, -.020), (.122, .004, -.036), (.116, .0034, -.050)], .0032, 5), c); b.cord(rope([(.112, .006, -.020), (.128, .004, -.024), (.138, .0034, -.034)], .0032, 5), c); b.cord(frayed((.116, .003, -.049), (-.2, -1), n=5, L=.010, r=.0014), c)
-    b.add(add([ball(.0034, .0016, .0028, 9).move(-.044, .0445, -.008), ball(.0024, .0014, .0022, 9).move(-.036, .0415, -.020), ball(.0022, .0008, .0018, 9).move(-.070, .0008, -.030)]), 'glass', '#9fc0b4', None, (.1,), shine=2.4, gloss=30, ink=.5)
+    b.add(add([ball(.0034, .0016, .0028, 9).move(-.044, .0445, -.008), ball(.0024, .0014, .0022, 9).move(-.036, .0415, -.020)]), 'glass', '#9fc0b4', None, (.1,), shine=2.4, gloss=30, ink=.5)
 
 
 @model('rl_figurehead_eye', turn=0, size=1.0)
@@ -121,41 +125,40 @@ def _(b):
 
 @model('rl_toad_stone', turn=6, size=1.0)
 def _(b):
-    m = ball(.036, .030, .034, 34, .0012, 4).move(0, .031, .012); m.T = m.V * 1.2; sp, st = part(m, lambda v: .52 - noise(v * 95, 3) - .5 * noise(v * 40, 5)); st, sp = (sp, st) if len(sp.F) > len(st.F) else (st, sp); b.stone(st, ('#8b6039', '#5a3a22'), shine=1.1, gloss=22); b.paint(sp, '#2a1a12', shine=.9, gloss=22, ink=.2)
-    s = ('#b4b9c4', '#5c5a5e'); cl = []
-    for k, a in enumerate(np.radians((-70, 20, 110, 200))): c, z = np.cos(a), np.sin(a); cl.append(curl([(c * .028, .004, .012 + z * .027), (c * .040, .018, .012 + z * .038), (c * .0375, .042, .012 + z * .0355), (c * .020, .0605, .012 + z * .019)], .0062, .0014, 10))
-    b.steel(add(cl + [ringy((0, .0055, .012), .0295, .0050, 'y', 34)]), .02, s); b.steel(ringy((.038, .006, .032), .0085, .0030, 'y', 16), .02, s)
-    q = smooth_path([(.038, .005, .036), (.056, .004, .050), (.080, .004, .030), (.082, .004, -.012), (.050, .004, -.044), (.000, .004, -.052), (-.050, .004, -.042), (-.066, .004, -.012)], 7); b.leather(sweep(q, [(-1, -.4), (1, -.4), (1, .4), (-1, .4)], .0044, up=(0, 1, 0)), ('#7e4e2a', '#4c2c16')); b.leather(add([ball(.0074, .0056, .0066, 10).move(-.066, .0056, -.010)] + [curl([(-.066, .005, -.010), (-.076, .004, .006 * s_), (-.090, .0026, .008 * s_ + .004)], .0036, .0028, 6) for s_ in (-1, 1)]), ('#7e4e2a', '#4c2c16'))
+    """a dome of toad-brown stone, smooth as an egg, gripped by four silver claws, on a thong"""
+    m = ball(.043, .038, .041, 40, .0010, 4).move(0, .024, .012); m.V[:, 1] = np.maximum(m.V[:, 1], .004); m.T = m.V * 1.2; st, sp = part(m, lambda v: noise(v * 80, 3) + .4 * noise(v * 190, 5) - .50); b.stone(st, ('#a87a4a', '#6c4628'), shine=1.4, gloss=26); b.paint(sp, '#3a2416', shine=1.2, gloss=26, ink=0) if sp is not None else None; s = ('#cfd4de', '#7a7c86'); cl = []
+    for a in np.radians((-52, 38, 128, 218)): c, z = np.cos(a), np.sin(a); cl.append(sweep(smooth_path([(c * .036, .006, .012 + z * .034), (c * .0475, .016, .012 + z * .0455), (c * .0470, .034, .012 + z * .0450), (c * .0335, .0520, .012 + z * .0320), (c * .018, .0615, .012 + z * .0172)], 6), circle(9), np.linspace(1, .12, 25)[:, None] * A((.0088, .0060)), up=(0, 1, 0)))
+    b.steel(add(cl), .0, s); b.steel(ringy((0, .0070, .012), .0425, .0068, 'y', 44), .0, s); b.steel(ringy((.052, .007, .026), .0095, .0036, 'y', 16), .0, s)
+    q = smooth_path([(.054, .005, .032), (.076, .004, .040), (.098, .004, .016), (.092, .004, -.026), (.050, .004, -.052), (-.004, .004, -.058), (-.056, .004, -.044), (-.074, .004, -.012)], 7); b.leather(sweep(q, [(-1, -.4), (1, -.4), (1, .4), (-1, .4)], .0056, up=(0, 1, 0)), ('#9a6236', '#5e371c')); b.leather(add([ball(.0092, .0066, .0082, 10).move(-.074, .0066, -.010)] + [curl([(-.074, .006, -.010), (-.084, .004, .008 * s_), (-.100, .0030, .010 * s_ + .004)], .0046, .0036, 6) for s_ in (-1, 1)]), ('#9a6236', '#5e371c'))
 
 
 @model('rl_mire_ladle', turn=36, size=1.06)
 def _(b):
-    w = ('#7a5430', '#48301a'); R = .034; tilt = lambda m: m.rot('z', -17).move(-.078, .036, 0); prof = [(.0001, -R), (R * .55, -R * .86), (R * .90, -R * .45), (R * 1.0, 0), (R * .98, .004), (R * .90, .004), (R * .88, -.006), (R * .70, -R * .56), (.0001, -R * .78)]; m = lathe(prof, 34, wear=.0012, seed=3, cap=False, crease=.5); m.T = m.V.copy(); b.wood(tilt(m), w, 2.4, .3)
-    P = smooth_path([(-.048, .031, 0), (-.020, .040, .002), (.030, .032, -.001), (.090, .015, .002), (.122, .0082, .003)], 6); t = np.linspace(0, 1, len(P)); h = sweep(P, circle(12), np.stack([np.interp(t, [0, .1, .9, 1], [.0078, .0064, .0076, .0050]), np.interp(t, [0, .1, .9, 1], [.0060, .0056, .0070, .0046])], 1)); b.wood(h, w, 2.4, .4)
-    g = lathe([(R * .92, -.0045), (R * .6, -.0030), (.0001, -.0040)], 30, wear=.0016, seed=6); b.add(g.move(-.078, .034, 0), 'food', '#5b6e2a', '#2c3714', (.4, 2.2), shine=1.6, gloss=24); b.add(add([ball(.0030 * k, .0022 * k, .0030 * k, 10).move(-.078 + x, .0325, z) for x, z, k in ((-.010, -.010, 1.3), (.012, -.004, 1.0), (-.002, .012, .9))]), 'food', '#7f9440', '#4a5a20', (.2, 2.0), shine=1.6, gloss=24)
-    D = [curl([(-.090, .037, -.029), (-.092, .030, -.036), (-.091, .016, -.031), (-.089, .008, -.024)], .0048, .0056, 9)]; b.add(add(D), 'food', '#5b6e2a', '#2c3714', (.4, 2.0), shine=1.4, gloss=22); q = rng(2); b.add(add([ball(.0085 * k, .0060 * k, .0078 * k, 10, .0014, j).move(x, y, z) for j, (x, y, z, k) in enumerate(((-.034, .042, -.002, 1.0), (-.020, .046, .003, .9), (.006, .042, -.002, 1.1), (.018, .0405, .003, .7), (-.044, .037, .002, .9)))]), 'food', '#3a2f1c', '#1e1810', (.4, .9), shine=.5); b.add(ball(.017, .0016, .012, 16, .0008, 2).move(-.094, .0014, -.036), 'food', '#5b6e2a', '#2c3714', (.4, 2.0), shine=1.6, gloss=24)
+    w = ('#8f6438', '#553a20'); R = .036; tl = lambda m: m.rot('z', -17).move(-.078, .038, 0); m = lathe([(.0001, -R), (R * .55, -R * .86), (R * .90, -R * .45), (R * 1.0, 0), (R * .98, .004), (R * .90, .004), (R * .88, -.006), (R * .70, -R * .56), (.0001, -R * .78)], 40, wear=.0012, seed=3, cap=False, crease=.5); m.T = m.V.copy(); b.wood(tl(m), w, 2.4, .3)
+    P = smooth_path([(-.048, .033, 0), (-.020, .042, .002), (.030, .034, -.001), (.090, .017, .002), (.124, .0092, .003)], 6); t = np.linspace(0, 1, len(P)); b.wood(sweep(P, circle(12), np.stack([np.interp(t, [0, .1, .9, 1], [.0088, .0074, .0086, .0060]), np.interp(t, [0, .1, .9, 1], [.0068, .0064, .0078, .0054])], 1)), w, 2.4, .4); g = ('#6d8232', '#3a4a1a')
+    f = lambda p: smin(s_ell(p, (-.078, .031, 0), (.0325, .0065, .0325)), smin(s_ell(p, (-.090, .0345, -.028), (.013, .0062, .012)), s_cap(p, (-.092, .032, -.036), (-.094, .010, -.043), .0080, .0066), .008), .008) + .0016 * noise(p * 60, 3); b.add(surfy(f, (-.115, .002, -.055), (-.04, .045, .036), .0024), 'food', *g, (.5, 1.6), shine=1.0, gloss=20); b.add(surfy(lambda p: np.maximum(s_ell(p, (-.096, .000, -.054), (.028, .0085, .018)) + .0016 * noise(p * 60, 5), -p[..., 1] + .0003), (-.13, -.001, -.08), (-.06, .012, -.03), .0022), 'food', *g, (.5, 1.6), shine=1.0, gloss=20)
+    b.cord(add([curl([(-.090, .038, .006), (-.076, .041, .000), (-.066, .040, -.012)], .0016, .0008, 5), curl([(-.100, .010, -.050), (-.112, .006, -.058), (-.122, .002, -.052)], .0016, .0008, 5)]), ('#8a7f4a', '#4e4826')); k = surfy(lambda p: np.minimum(s_cap(p, (-.036, .046, -.001), (-.012, .049, .003), .0088, .0105), s_cap(p, (.010, .044, -.002), (.024, .041, .002), .0092, .0070)) + .0034 * noise(p * 95, 6), (-.055, .028, -.02), (.04, .066, .02), .0021); k.crease = .4; b.stone(k, ('#4b3d28', '#291f13'), shine=.08)
 
 
 # ================================================================== glass
-@model('rl_cracked_prism', turn=-20, size=1.0)
+@model('rl_cracked_prism', turn=-24, size=1.0)
 def _(b):
-    L, h, w = .062, .058, .036; tri = [(-w, .0006), (w, .0006), (0, h)]
-    def pr(x0, x1, s=1.0, j=0.0): c = h / 3; V = [(x + (j * (k - 1) if i else 0), c + (y - c) * s, z * s) for i, x in enumerate((x0, x1)) for k, (z, y) in enumerate(tri)]; return Mesh(V, [(0, 2, 1), (3, 4, 5), (0, 1, 4), (0, 4, 3), (1, 2, 5), (1, 5, 4), (2, 0, 3), (2, 3, 5)], crease=.99)
-    # colours the light leaves in it, on its far face, broken at the crack
-    for k, c in enumerate(('#c0402c', '#d08a2c', '#d2c84a', '#4a9c58', '#3f78b4', '#6c4aa0')): x = -.040 + k * .0125 + .014; b.glow(Mesh([(x, .004, w * .92), (x + .0115, .004, w * .92), (x + .0215, h * .80, w * .16), (x + .010, h * .80, w * .16)], [(0, 1, 2), (0, 2, 3)], crease=.9), c, .62, ink=0)
-    b.glass(pr(-L, L, 1.0, .002), '#a9c4c4'); on_ = lambda x, v: (x, .0006 + (h - .0006) * v, -w * (1 - v) - .0006)
-    b.glow(add([curl([on_(-.010, .985), on_(-.004, .78), on_(-.014, .60), on_(.004, .40), on_(-.002, .22), on_(.016, .02)], .0013, .0008, 5), curl([on_(-.014, .60), on_(-.030, .50), on_(-.036, .36)], .0009, .0004, 5), curl([on_(.004, .40), on_(.022, .36), on_(.030, .24)], .0009, .0004, 5)]), '#eef8f6', .75, ink=0)
-    b.gem(add([Mesh(A([(0, 0, 0), (.014, 0, .003), (.006, 0, .012), (.006, .006, .005)]) + p, [(0, 1, 3), (1, 2, 3), (2, 0, 3), (0, 2, 1)], crease=.99) for p in ((.030, .0004, -.058), (.052, .0004, -.050))]), '#8fb0b0', .08)
+    """a bar of clear glass, three-sided; light goes in white and lies about inside it in colours, broken off along the crack"""
+    L, h, w = .062, .060, .040; tri = [(-w, .0006), (w, .0006), (0, h)]
+    def pr(x0, x1): return Mesh([(x, y, z) for x in (x0, x1) for z, y in tri], [(0, 2, 1), (3, 4, 5), (0, 1, 4), (0, 4, 3), (1, 2, 5), (1, 5, 4), (2, 0, 3), (2, 3, 5)], crease=.99)
+    F = lambda x, v, o=.0007: (x, .0006 + (h - .0006) * v + o * .55, -w * (1 - v) - o * .85); cx = lambda v: -.012 + .034 * (1 - v) + .006 * np.sin(v * 9)                     # the crack on the near face
+    b.add(pr(-L, L), 'glass', '#6f9a9c', None, (.12,), shine=1.5, gloss=26)
+    for k, c in enumerate(('#c8503a', '#d8923a', '#d6cc58', '#5aa864', '#4a86c4', '#7c5ab0')):
+        v0, v1 = .84 - k * .105, .84 - (k + 1) * .105; g = grid(lambda u, v: (lambda vv, x0: (x0 + (L - .004 - x0) * u, *F(0, vv - .10 * u, .0009)[1:]))(v0 + (v1 - v0) * v, cx(v0 + (v1 - v0) * v) + .004), 6, 3); b.glow(g, c, .60, ink=0)
+    e = lambda P: np.array([F(x, v, .0014) for x, v in P]); b.paint(add([tube(e([(cx(v), v) for v in np.linspace(.99, .01, 16)]), np.linspace(.0020, .0012, 16), 5), tube(e([(cx(.62), .62), (-.022, .50), (-.030, .34)]), [.0012, .0009, .0004], 5), tube(e([(cx(.35), .35), (-.004, .26), (-.010, .12)]), [.0011, .0008, .0004], 5)]), '#f4fbfa', ink=.1); b.paint(add([tube(e([(x0, .92), (x0 + .012, .12)]), [.0016, .0006], 5) for x0 in (-.054, -.046)]), '#d8ecea', ink=0)
+    b.gem(add([Mesh(A([(0, 0, 0), (.020, 0, .003), (.008, 0, .017), (.009, .010, .006)]) + p, [(0, 1, 3), (1, 2, 3), (2, 0, 3), (0, 2, 1)], crease=.99) for p in ((.026, .0004, -.068), (.052, .0004, -.060))]), '#a4c8c8', .15)
 
 
 @model('rl_black_mirror_shard', turn=42, size=1.05)
 def _(b):
-    q = rng(9); n = 17; X = np.linspace(-.030, .112, n); w = np.interp(X, [-.030, -.010, .022, .060, .112], [.010, .024, .031, .021, .0006]); lo = -w * (1 + .10 * q.normal(size=n)) ; hi = w * (1 + .10 * q.normal(size=n)); rows = []
-    for u, y in ((0, .0035), (.22, .0100), (.50, .0158), (.76, .0105), (1, .0035)): rows.append(np.stack([X + (q.normal(size=n) * .0026 if 0 < u < 1 else 0 * X), .0010 + (y + (q.normal(size=n) * .0011 if 0 < u < 1 else 0)) * np.minimum(1, w / .016), lo + (hi - lo) * u + (q.normal(size=n) * .0016 if 0 < u < 1 else 0)], 1))
-    V = np.concatenate(rows + [np.stack([X, 0 * X + .0004, (lo + hi) / 2], 1)]); F = []
-    for r in range(5):
-        a, c = r * n, ((r + 1) % 6) * n if r < 4 else 5 * n
-        for k in range(n - 1): F += [(a + k, a + k + 1, c + k + 1), (a + k, c + k + 1, c + k)] if (k + r) % 2 else [(a + k, a + k + 1, c + k), (a + k + 1, c + k + 1, c + k)]
-    for k in range(n - 1): F += [(5 * n + k, 5 * n + k + 1, k + 1), (5 * n + k, k + 1, k)]
-    b.add(Mesh(V, F, crease=.985), 'glass', '#1d1b24', None, (.02,), shine=3.0, gloss=22, ink=.85); b.paint(add([tube([(X[k], .0052, lo[k] * .985), (X[k + 1], .0052, lo[k + 1] * .985)], .0008, 4) for k in range(1, n - 3, 1)]), '#8d8fa2', ink=0)
-    b.wood(rod(-.092, -.016, .0090, .0110, .0120), ('#5a4028', '#36261a')); c = ('#c0b088', '#80704c'); b.cloth(add([ringy((0, 0, 0), .0126 + .0006 * (k % 2), .0052, 'x', 20).rot('y', 9 - 2 * (k % 3)).move(-.084 + k * .0088, .0136, 0) for k in range(8)]), c, 300, .3); b.cloth(curl([(-.086, .020, -.010), (-.098, .010, -.018), (-.104, .003, -.034), (-.096, .003, -.046)], .0046, .0030, 6), c, 300, .3); sit(b)
+    """a knapped point of black glass: one long smooth face to look in, struck edges, a rag round its tang"""
+    n = 15; X = np.linspace(-.030, .114, n); w = np.interp(X, [-.030, -.012, .020, .058, .114], [.012, .026, .034, .022, .0008]); q = rng(9); sc = np.where(np.arange(n) % 2, 1.0, .90); lo, hi = -w * sc, w * np.roll(sc, 1); k_ = np.minimum(1, w / .016); mid = lambda s: np.stack([X + .004 * s * (np.arange(n) % 2), .0010 + .0135 * k_, s * w * .40 + .002 * np.sin(np.arange(n) * 1.3)], 1); R0, R1 = mid(-1), mid(1); E0, E1 = np.stack([X, .0045 * k_, lo], 1), np.stack([X, .0045 * k_, hi], 1); U = np.stack([X, 0 * X + .0004, 0 * X], 1); V = np.concatenate([E0, R0, R1, E1, U]); F = []
+    for r, (a, c) in enumerate(((0, 1), (1, 2), (2, 3), (3, 4), (4, 0))):
+        for k in range(n - 1): i, j = a * n + k, c * n + k; F += [(i, i + 1, j + 1), (i, j + 1, j)] if k % 2 else [(i, i + 1, j), (i + 1, j + 1, j)]
+    m = Mesh(V, F, crease=.93); c = lambda m, col, sh, g: b.add(m, 'glass', col, None, (.015,), shine=sh, gloss=g, ink=.8); c(m, '#1a1922', 1.5, 34); f_ = grid(lambda u, v: (.002 + .074 * u + .010 * (v - .5), .0010 + .0140 * np.ones_like(u), (v - .5) * 2 * .33 * np.interp(.002 + .074 * u, X, w)), 12, 4); b.add(f_, 'plain', '#565b70', '#2a2c38', (0, 0, .2), shine=1.6, gloss=30, ink=.5); b.paint(tube(np.array([(.010 + .055 * t, .0156, -.0062 + .004 * t) for t in np.linspace(0, 1, 8)]), np.array([.0004, .0012, .0016, .0018, .0016, .0012, .0008, .0003]), 5), '#d2d8ea', ink=0); b.paint(add([curl([(X[k], .0054, lo[k] * .96), ((X[k] + X[k + 1]) / 2, .0095, lo[k] * .72), (X[k + 1], .0054, lo[k + 1] * .96)], .0009, .0005, 4) for k in range(1, n - 3)]), '#787d94', ink=0)
+    b.wood(rod(-.092, -.016, .0090, .0110, .0120), ('#5a4028', '#36261a')); c2 = ('#d0c098', '#8f7f58'); b.cloth(add([ringy((0, 0, 0), .0126 + .0006 * (k % 2), .0056, 'x', 20).rot('y', 9 - 2 * (k % 3)).move(-.084 + k * .0088, .0140, 0) for k in range(8)]), c2, 700, .3); b.cloth(curl([(-.086, .020, -.010), (-.098, .010, -.018), (-.104, .004, -.034), (-.096, .004, -.046)], .0058, .0040, 6), c2, 700, .3); sit(b)

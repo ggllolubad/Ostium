@@ -56,7 +56,7 @@ def lay(S, id, c, y, wide, see=True, lift=0.0, clear=True, turn=None, skip=()):
             q = m.copy(); q.V = m.V + (0, lift, 0); k = dict(k); sh = k.pop('shadow', True); S.add(q, kind, c1, c2, p, see=see, shadow=sh, **k)
         return np.concatenate([p[0].V for p in id.parts])
     M, b = parts(id)
-    V = np.concatenate([p[0].V for p in b.parts])
+    V = np.concatenate([p[0].V for i, p in enumerate(b.parts) if i not in b.nofit])
     a = np.radians(-(M['turn'] if turn is None else turn)); R = A([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
     W = V @ R.T; lo, hi = W.min(0), W.max(0)
     s = wide * M['size'] / max(hi[0] - lo[0], (hi[2] - lo[2]) * 1.06, (hi[1] - lo[1]) * 1.32)
@@ -66,7 +66,7 @@ def lay(S, id, c, y, wide, see=True, lift=0.0, clear=True, turn=None, skip=()):
         if not clear and i in b.clear or i in skip: continue
         k = dict(k); sh = k.pop('shadow', True); S.add(q, kind, c1, c2, p, see=see, shadow=sh, **k)
     for p, col, kk in b.lights if see or lift == 0 else []: S.lamp(tuple(put(A([p]))[0]), col, kk * .5, .006, 3, 9.0)
-    return put(V)
+    return put(np.concatenate([p[0].V for p in b.parts]))
 
 
 def shoot(J, id, pl, px=2.2, lift=.035, seed=11, turn=None, flames=False):

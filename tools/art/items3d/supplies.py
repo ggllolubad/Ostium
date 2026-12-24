@@ -26,7 +26,7 @@ def part(m, f):
     return out
 
 
-def crumbs(b, at, n, spread, r=.0030, c=('#d2b478', '#9a7442'), seed=1):
+def crumbs(b, at, n, spread, r=.0056, c=('#d2b478', '#9a7442'), seed=1):
     q = rng(seed); L = []
     for _ in range(n): k = r * q.uniform(.5, 1.2); m = ball(k * 1.2, k * .8, k, 7, k * .3, int(q.integers(99))); m.crease = .8; L.append(m.move(at[0] + q.normal() * spread[0], k * .7, at[1] + q.normal() * spread[1]))
     b.add(add(L), 'food', *c, (.2, .3), shine=.05, ink=.7)
@@ -86,7 +86,7 @@ def leg(b, at=(0, 0, 0), an=0, k=1.0):
 
 def napkin(b, seed=3, R=(.150, .118), h=.004, c=('#8f8468', '#665c44')):
     """a square of coarse linen under a heap, its corners astray, folds where it was pulled"""
-    q = rng(seed); a = np.radians(np.array([38, 142, 218, 322]) + q.normal(size=4) * 5); P = np.stack([np.cos(a) * R[0] * 1.32, np.sin(a) * R[1] * 1.45], 1); m = tk.sheet(tk.ragged(P, .010, .0026, seed), 0, .0022, lambda x, z: h * (.5 + .5 * np.sin(x * 34 + z * 52 + 2 * np.sin(z * 20))) * np.clip(np.hypot(x / R[0], z / R[1]) - .35, 0, 1) * 2.0, .006, seed); b.cloth(m, c, 380, .22)
+    q = rng(seed); a = np.radians(np.array([38, 142, 218, 322]) + q.normal(size=4) * 5); P = np.stack([np.cos(a) * R[0] * 1.32, np.sin(a) * R[1] * 1.45], 1); m = tk.sheet(tk.ragged(P, .010, .0026, seed), 0, .0022, lambda x, z: h * (.5 + .5 * np.sin(x * 34 + z * 52 + 2 * np.sin(z * 20))) * np.clip(np.hypot(x / R[0], z / R[1]) - .35, 0, 1) * 2.0, .006, seed); b.cloth(m, c, 900, .22)
 
 
 def up(f, dy):
@@ -100,17 +100,17 @@ def up(f, dy):
 # ================================================================== bread
 @model('food', turn=-14, size=1.06)
 def _(b):
-    loaf(b, (-.016, 0, .010)); heel(b, (.092, 0, -.040), -24); crumbs(b, (.040, -.062), 9, (.020, .012), seed=4)
+    loaf(b, (-.016, 0, .010)); heel(b, (.092, 0, -.040), -24); crumbs(b, (.034, -.066), 5, (.020, .012), seed=4)
 
 
 @model('food_2', turn=-8, size=1.12)
 def _(b):
-    loaf(b, (-.030, 0, .030), 4); cheese(b, (.026, 0, -.052), 12); heel(b, (-.066, 0, -.062), -20, 8, .92); crumbs(b, (-.010, -.060), 8, (.026, .010), seed=6)
+    loaf(b, (-.030, 0, .030), 4); cheese(b, (.026, 0, -.052), 12); heel(b, (-.066, 0, -.062), -20, 8, .92); crumbs(b, (-.012, -.062), 4, (.026, .010), seed=6)
 
 
 @model('food_3', turn=0, size=1.24)
 def _(b):
-    napkin(b); u = .003; up(loaf, u)(b, (-.034, 0, .062), 8, seed=1); up(loaf, u)(b, (-.060, 0, -.022), -26, .080, .043, .056, 2, None, 6); up(cheese, u)(b, (.052, 0, -.034), -8, 1.05); up(leg, u)(b, (.030, 0, -.092), 14, 1.05); up(heel, u)(b, (.112, 0, .040), 30, 8, .95); up(crumbs, u)(b, (.094, .004), 7, (.016, .012), seed=6)
+    napkin(b); u = .003; up(loaf, u)(b, (-.034, 0, .062), 8, seed=1); up(loaf, u)(b, (-.060, 0, -.022), -26, .080, .043, .056, 2, None, 6); up(cheese, u)(b, (.052, 0, -.034), -8, 1.05); up(leg, u)(b, (.030, 0, -.092), 14, 1.05); up(heel, u)(b, (.112, 0, .040), 30, 8, .95); up(crumbs, u)(b, (.098, .000), 4, (.016, .012), seed=6)
 
 
 # ================================================================== candles
@@ -166,11 +166,11 @@ def _(b):
 
 
 # ================================================================== tinctures
-def sprig(b, P, n=6, leaf=.019, seed=1, c=('#5c7a34', '#35491f')):
+def sprig(b, P, n=6, leaf=.019, seed=1, c=('#86a350', '#516c30')):
     """a cut sprig: opposite leaves with a fold down the middle, each lying its own way"""
     P = smooth_path(P, 6); q = rng(seed); L = []; b.add(tube(P, np.linspace(.0021, .0011, len(P)), 6), 'plain', '#6a7038', None, (0, 0, 0), shine=.1)
     for k in range(n * 2 + 1):
-        t = (k // 2 + 1) / (n + 1) if k < n * 2 else 1.0; i = min(int(t * (len(P) - 1)), len(P) - 1); d = P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]; a = np.arctan2(d[2], d[0]) + (0 if k == n * 2 else (1 if k % 2 else -1) * q.uniform(.75, 1.05)); l = leaf * q.uniform(.8, 1.1) * (1 - .35 * t); w = l * .30; tilt = q.normal() * .22
+        t = (k // 2 + 1) / (n + 1) if k < n * 2 else 1.0; i = min(int(t * (len(P) - 1)), len(P) - 1); d = P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]; a = np.arctan2(d[2], d[0]) + (0 if k == n * 2 else (1 if k % 2 else -1) * q.uniform(.75, 1.05)); l = leaf * q.uniform(.8, 1.1) * (1 - .35 * t); w = l * .36; tilt = q.normal() * .22
         def fn(u, v, a=a, l=l, w=w, tilt=tilt, o=P[i]):
             s = np.sin(np.clip(u, 0, 1) ** .8 * np.pi) ** .8 * (v - .5) * 2 * w; x = u * l; h = np.abs(v - .5) * 2 * w * .55 + .004 * np.sin(u * 3.0) + tilt * s; return (o[0] + np.cos(a) * x - np.sin(a) * s, np.maximum(o[1] + h, .0012), o[2] + np.sin(a) * x + np.cos(a) * s)
         L.append(thick(grid(fn, 9, 5), .0009))
@@ -193,22 +193,22 @@ def bottle(b, at=(0, 0, 0), h=.112, r=.0265, liquid='#8e1f1c', full=.62, lie=Non
 
 
 def roll(b, at=(0, 0, 0), an=0, r=.031, L=.052, seed=1, k=1.0):
-    """a linen bandage rolled up, on its side, its spiral toward us; the loose end lies out"""
+    """a linen bandage rolled up, standing on its edge so that its spiral looks up; the loose end trails out"""
     n = 200; a = np.linspace(0, 5.3 * TAU, n); rr = .0022 + (r - .0022) * (a / a[-1]) ** .9; a1 = a - a[-1] - 1.75; P = np.stack([np.cos(a1) * rr, np.sin(a1) * rr], 1)
     U = np.linspace(-L / 2, L / 2, 7); g = np.array([[(p[0], p[1], u + (.0010 * np.sin(i * .21) if abs(u) > L * .49 else 0)) for u in U] for i, p in enumerate(P)]); m = grid(lambda u, v: tuple(np.moveaxis(g[(u * (n - 1)).round().astype(int), (v * 6).round().astype(int)], -1, 0)), n, 7); core = lathe([(.0001, -L * .47), (r * .97, -L * .47), (r * .97, L * .47), (.0001, L * .47)], 30).rot('x', 90)
-    f = grid(lambda u, v: (P[-1, 0] + u * .044, -r + .0022 + .0030 * np.sin(u * 7) * u + (1 - np.minimum(u * 3, 1)) ** 2 * (P[-1, 1] + r), (v - .5) * L * (1 + .06 * np.sin(u * 5))), 18, 5); g_ = lambda m: m.scale(k).rot('y', an).move(at[0], at[1] + r * k, at[2])
-    b.add(g_(thick(m, .0013)), 'sheet', '#d3c8aa', '#988b6c', (0, 0, 0, .4), shine=.05); b.add(g_(core), 'sheet', '#7c7058', '#5c523e', (0, 0, 0, .3), shine=.02, ink=.3); b.add(g_(thick(f, .0014)), 'sheet', '#d3c8aa', '#988b6c', (0, 0, 0, .4), shine=.05)
+    f = grid(lambda u, v: (P[-1, 0] + u * .044, -r + .0022 + .0030 * np.sin(u * 7) * u + (1 - np.minimum(u * 3, 1)) ** 2 * (P[-1, 1] + r), (v - .5) * L * (1 + .06 * np.sin(u * 5))), 18, 5); g_ = lambda m: m.rot('x', 90).scale(k).rot('y', an).move(at[0], at[1] + L * k / 2, at[2])
+    b.add(g_(thick(m, .0013)), 'sheet', '#e8dec2', '#b8aa86', (0, 0, 0, .4), shine=.05); b.add(g_(core), 'sheet', '#7c7058', '#5c523e', (0, 0, 0, .3), shine=.02, ink=.3); b.add(g_(thick(f, .0014)), 'sheet', '#e8dec2', '#b8aa86', (0, 0, 0, .4), shine=.05)
     b.cord(g_(add([tube([(np.cos(a_) * (r + .0014), np.sin(a_) * (r + .0014), .004 + .0008 * np.sin(a_ * 3)) for a_ in np.linspace(0, TAU, 30)], .0018, 6), ball(.0040, .0034, .0040, 9).move(.006, r + .002, .003), tube([(.006, r + .002, .003), (.016, r * .96 + .004, -.006), (.024, r * .74 + .002, -.010)], .0016, 5)])), ('#a08a50', '#6a5830'))
 
 
 @model('medicine', stands=True, size=1.04)
 def _(b):
-    roll(b, (-.036, 0, .012), 26, .034, .050); bottle(b, (.034, 0, .012)); sprig(b, [(-.020, .004, -.044), (.010, .006, -.050), (.040, .005, -.044), (.072, .004, -.048)], 5, .020, 3); sit(b)
+    roll(b, (-.042, 0, .008), 150, .037, .040); bottle(b, (.034, 0, .012)); sprig(b, [(-.020, .004, -.044), (.010, .006, -.050), (.040, .005, -.044), (.072, .004, -.048)], 4, .029, 3); sit(b)
 
 
 @model('medicine_2', stands=True, size=1.14)
 def _(b):
-    roll(b, (-.052, 0, .020), 26, .034, .050); bottle(b, (.012, 0, .034), seed=2); bottle(b, (.074, 0, .026), .094, .0235, '#a8661a', .70, own=.20, wax='#5a1a18', seed=3, tag=False); sprig(b, [(-.030, .004, -.034), (.004, .006, -.042), (.040, .005, -.036), (.078, .004, -.040)], 5, .021, 3); sit(b)
+    roll(b, (-.056, 0, .016), 150, .037, .040); bottle(b, (.012, 0, .034), seed=2); bottle(b, (.074, 0, .026), .094, .0235, '#a8661a', .70, own=.20, wax='#5a1a18', seed=3, tag=False); sprig(b, [(-.030, .004, -.034), (.004, .006, -.042), (.040, .005, -.036), (.078, .004, -.040)], 4, .029, 3); sit(b)
 
 
 @model('medicine_3', size=1.26)
@@ -216,22 +216,22 @@ def _(b):
     """a leech's roll of soft hide, open: three bottles under their loops, a bandage and a sprig"""
     P = tk.ragged([(-.130, -.072), (.128, -.076), (.134, .078), (-.128, .082)], .012, .0022, 5); m = tk.sheet(P, 0, .0034, lambda x, z: .004 * np.clip((np.abs(x) - .10) / .03, 0, 1) ** 2 + .0014 * np.sin(x * 40 + 1) * np.sin(z * 30), .007, 4); b.leather(m, ('#6b4529', '#432a17')); r = .0200
     for k, (c, f, o, h, w) in enumerate((('#8e1f1c', .74, .16, .106, None), ('#a8661a', .70, .20, .098, '#5a1a18'), ('#3f6b3a', .72, .18, .104, None))): z = .052 - .046 * k; bottle(b, (-.090 + .004 * k, .004, z), h, r, c, .92, 0, o, w, False, k + 1); b.leather(thick(grid(lambda u, v, z=z: (-.056 + (v - .5) * .012, .004 + np.sin(u * np.pi) * (r * 2.06) + .0010, z + np.cos(u * np.pi) * (r * 1.06 + .003 * (1 - np.sin(u * np.pi)))), 18, 4), .0022), ('#8a5a34', '#553418'))
-    roll(b, (.076, .004, .036), 30, .031, .046, 2); sprig(b, [(.030, .007, -.050), (.056, .010, -.040), (.084, .009, -.044), (.112, .008, -.036)], 5, .021, 5); sprig(b, [(.034, .008, -.022), (.060, .012, -.020), (.092, .010, -.014)], 4, .018, 8, ('#6d8a4a', '#42562c'))
+    roll(b, (.078, .004, .032), 200, .033, .034, 2); sprig(b, [(.030, .007, -.050), (.056, .010, -.040), (.084, .009, -.044), (.112, .008, -.036)], 4, .027, 5); sprig(b, [(.034, .008, -.022), (.060, .012, -.020), (.092, .010, -.014)], 3, .024, 8, ('#9aaa6c', '#637244'))
 
 
 # ================================================================== tools
-def hammer(b, at=(0, 0, 0), an=0, k=1.0, c=('#7a4e28', '#4c2e16')):
+def hammer(b, at=(0, 0, 0), an=0, k=1.0, c=('#a46e3e', '#663f20')):
     """a carpenter's hammer: the face, the split claw, the haft wedged through the head"""
     g = lambda m: m.scale(k).rot('y', an).move(*at); y = .014; t = np.linspace(0, 1, 16); b.wood(g(sweep(np.stack([np.linspace(-.100, .070, 16), 0 * t + y - .002, .002 * np.sin(t * 3)], 1), circle(12), np.stack([np.interp(t, [0, .08, .5, 1], [.0088, .0108, .0082, .0072]), np.interp(t, [0, .08, .5, 1], [.0100, .0124, .0094, .0086])], 1))), c, 2.6, .5)
     hd = sdf(lambda p: smin(smin(s_box(p, (.066, y, 0), (.0135, .0125, .017), .003), s_cap(p, (.066, y, -.016), (.066, y, -.030), .0088, .0088), .004), s_box(p, (.066, y, -.040), (.0125, .0125, .0085), .003), .004), (.045, -.001, -.052), (.085, .032, .022), .0020); hd.crease = .8; cl = []; t = np.linspace(0, 1, 12)
     for s in (-1, 1): cl.append(sweep(np.stack([.066 + s * (.0048 + .0050 * t) - .016 * t ** 2, y + 0 * t, .012 + .046 * t], 1), [(-1, -1), (1, -1), (1, 1), (-1, 1)], np.stack([.0046 * (1 - .55 * t), .0092 * (1 - .75 * t)], 1), up=(0, 1, 0), crease=.9))
-    b.iron(g(add([hd] + cl)), .22, ('#80848e', '#74442a'), .5); b.wood(g(box(.079, .0835, y - .0070, y + .0070, -.0065, .0065, .001)), c, 3)
+    b.iron(g(add([hd] + cl)), .22, ('#a4a8b2', '#8a5232'), .5); b.wood(g(box(.079, .0835, y - .0070, y + .0070, -.0065, .0065, .001)), c, 3)
 
 
 def chisel(b, at=(0, 0, 0), an=0, k=1.0, wide=.0078, point=False, handle=True):
     g = lambda m: m.scale(k).rot('y', an).move(*at); y = .0098; t = np.linspace(0, 1, 14); w = np.interp(t, [0, .10, .5, 1], [.0042, .0044, .0052, .0010 if point else wide]); h = np.interp(t, [0, .10, .80, 1], [.0042, .0044, .0036, .0008])
     b.steel(g(sweep(np.stack([.004 + .092 * t, y - (1 - h / h.max()) * .004, 0 * t], 1), [(-1, -1), (1, -1), (1, 1), (-1, 1)], np.stack([w, h], 1), up=(0, 1, 0), crease=.9)), .16)
-    if handle: b.wood(g(turned([(.0001, -.080), (.0078, -.079), (.0096, -.070), (.0088, -.040), (.0066, -.012), (.0072, -.002), (.0060, .004), (.0001, .004)], y, 16, wear=.0005)), ('#8a5a2e', '#573417'), 2.6, .5); b.iron(g(add([turned([(.0070, x - .004), (.0088, x - .0035), (.0088, x + .0035), (.0070, x + .004)], y, 16) for x in (-.076, .001)])), .2)
+    if handle: b.wood(g(turned([(.0001, -.080), (.0078, -.079), (.0096, -.070), (.0088, -.040), (.0066, -.012), (.0072, -.002), (.0060, .004), (.0001, .004)], y, 16, wear=.0005)), ('#b07840', '#6e4522'), 2.6, .5); b.iron(g(add([turned([(.0070, x - .004), (.0088, x - .0035), (.0088, x + .0035), (.0070, x + .004)], y, 16) for x in (-.076, .001)])), .2)
     else: b.iron(g(rod(-.080, .008, .0066, .0050, y)), .3)
 
 
@@ -241,7 +241,7 @@ def pincers(b, at=(0, 0, 0), an=0, k=1.0, open_=9):
     for s in (-1, 1):
         J = smooth_path([(.000, 0, -s * .002), (.012, 0, s * .013), (.030, 0, s * .0195), (.047, 0, s * .0125), (.055, 0, s * .0012)], 6); t = np.linspace(0, 1, len(J)); jaw = sweep(J + (0, .0078, 0), sq, np.stack([np.interp(t, [0, .5, .9, 1], [.0072, .0058, .0050, .0020]), np.interp(t, [0, 1], [.0062, .0076])], 1), up=(0, 1, 0), crease=.85)
         R_ = smooth_path([(.004, 0, s * .002), (-.014, 0, -s * .008), (-.050, 0, -s * .015), (-.092, 0, -s * .0145), (-.106, 0, -s * .017)], 6); arm = tube(R_ + (0, .0078 + s * .0012, 0), np.interp(np.linspace(0, 1, len(R_)), [0, .15, .9, 1], [.0074, .0058, .0048, .0062]), 9); L += [jaw.rot('y', s * open_ * .4), arm]
-    b.iron(g(add(L)), .24, ('#767a84', '#74442a'), .45); b.steel(g(lathe([(.0088, .008), (.0086, .0165), (.0060, .0190), (.0001, .0196)], 14)))
+    b.iron(g(add(L)), .24, ('#9ca0aa', '#8a5232'), .45); b.steel(g(lathe([(.0088, .008), (.0086, .0165), (.0060, .0190), (.0001, .0196)], 14)))
 
 
 def thong(b, c, y, r=.022, an=0):
@@ -249,10 +249,10 @@ def thong(b, c, y, r=.022, an=0):
     L = []
     for k, a0 in enumerate((40, -44, 48)): a = np.linspace(-.1, np.pi + .1, 18); L.append(sweep(np.stack([np.cos(a) * r, np.maximum(np.sin(a) * y, .002) + .0010 * k, .0 * a + (k - 1) * .003], 1), [(-1, -1), (1, -1), (1, 1), (-1, 1)], wh(18, .0036, .0014)).rot('y', a0))
     L += [ball(.0062, .0046, .0056, 10).move(0, y + .003, 0), curl2([(0, y + .003, 0), (.012, y * .9, -.012), (.020, y * .45, -.026), (.016, .003, -.040), (.024, .0025, -.052)], .0030, .0024), curl2([(0, y + .003, 0), (-.010, y * .85, -.014), (-.020, y * .3, -.024), (-.030, .0025, -.030)], .0030, .0022)]
-    b.leather(add(L).rot('y', an).move(c[0], 0, c[1]), ('#b08a52', '#775830'))
+    b.leather(add(L).rot('y', an).move(c[0], 0, c[1]), ('#d2ab6c', '#94703e'))
 
 
-def nail_(L, r=.0024):
+def nail_(L, r=.0036):
     t = np.linspace(0, 1, 8); w = r * (1 - .85 * t ** 1.5); return add([sweep(np.stack([t * L, 0 * t + r * 1.5, 0 * t], 1), [(-1, -1), (1, -1), (1, 1), (-1, 1)], np.stack([w, w], 1), up=(0, 1, 0), crease=.9), rbox(.003, r * 3.4, r * 4.2, .0008).move(0, r * 1.8, 0)])
 
 
@@ -265,7 +265,7 @@ def _(b):
 @model('tools_2', turn=0, size=1.16)
 def _(b):
     chisel(b, (.026, 0, -.040), 8, 1.10); pincers(b, (.030, 0, .054), 14, 1.05); up(hammer, .002)(b, (-.018, 0, .006), 24, 1.10)
-    for k, (x, z, a) in enumerate(((-.080, -.052, 30), (-.064, -.062, 100), (-.092, -.066, -20), (-.074, -.040, 160), (-.054, -.046, 60))): b.iron(nail_(.034).rot('y', a).move(x, .002 * (k % 2), z), .35, ('#686a74', '#7a3f26'), .4)
+    for k, (x, z, a) in enumerate(((-.098, -.042, 24), (-.060, -.078, 96), (-.104, -.066, -16), (-.052, -.046, 152))): b.iron(nail_(.046).rot('y', a).move(x, .002 * (k % 2), z), .35, ('#a0a4ae', '#94522e'), .5)
 
 
 @model('tools_3', turn=0, size=1.28)
@@ -292,7 +292,7 @@ def _(b):
         m, cr, rg = wafer(br); b.add(tf(m), 'food', *c, (.12, .3), shine=.10)
         if cr is not None: b.add(tf(cr), 'food', '#e6d8b2', '#c0a874', (.10, .3), shine=.12)
         for x in rg: b.add(tf(x), 'food', '#b89c66', '#947a4a', (.1, .2), shine=.05, ink=.5)
-    crumbs(b, (.066, -.030), 5, (.010, .008), .0026, ('#dccba0', '#a88c58'), 3)
+    crumbs(b, (.066, -.030), 3, (.012, .010), .0056, ('#dccba0', '#a88c58'), 3)
 
 
 @model('cull', turn=0, size=1.12)

@@ -23,7 +23,7 @@ def model(id, turn=0.0, size=1.0, stands=False):
 class B:
     """collects parts; the same call names as props.py, without a scene"""
     def __init__(s):
-        s.parts, s.clear, s.lights, s.flames = [], [], [], []      # flames: which parts are fire (shoot.py --flames gives them a picture of their own)
+        s.parts, s.clear, s.lights, s.flames, s.nofit = [], [], [], [], []      # flames: which parts are fire (shoot.py --flames gives them a picture of their own); nofit: parts that do not count when the thing is brought to size
 
     def add(s, m, kind='plain', c1='#808080', c2=None, p=(0, 0, 0, 0), **k):
         if m is not None and len(m.F):
