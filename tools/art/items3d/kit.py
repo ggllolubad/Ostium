@@ -71,7 +71,7 @@ class B:
     def wax(s, m, c='#c9b88c', top=9.0, lit=0.0, **k): s.add(m, 'wax', c, None, (top, lit), **{'shine': .45, 'gloss': 14, **k})
     def gem(s, m, c='#1f7f74', own=.05, **k): s.add(m, 'glass', c, None, (own,), **{'shine': 1.4, 'gloss': 26, **k})
     def paint(s, m, c, **k): s.add(m, 'plain', c, None, (0, 0, 0), **{'shine': .12, 'ink': .6, **k})
-    def glow(s, m, c, p=1.6, **k): s.add(m, 'emit', c, None, (p,), **{'shadow': False, 'ink': .5, **k})
+    def glow(s, m, c, p=1.6, **k): s.add(m, 'emit', c, None, (p,), **{'shine': 0, 'shadow': False, 'ink': .5, **k})
     def fire(s, m, c, p=1.6, **k): s.flames.append(len(s.parts)); s.glow(m, c, p, **k)      # a flame of another shape or colour
     def glass(s, m, c='#6f8a86', body=.26, **k):
         """clear glass: what lies under it shows through (shoot.py gives it half its body; its ink and its lights stay whole)"""
