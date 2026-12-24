@@ -54,6 +54,8 @@ The eleven corners were only checked at three points each, not over a whole map.
 - Rime: `burn` in the data is the line of the burnt edge; right of it every ink is the `other` set. Coast: `bands` is the flag's pale cross; only roads change there.
 - Opening: unrolled (ten, each with its own underside; lead slower), wiped (Baths steam, Pits dust, Fleet frost), turned over (Sky gold panel, Foundry bronze: a sheet with a rolled hem does not roll). Reduced motion: it simply lies there.
 - Loading: asked for on a loader thread when a descent begins or is taken up, kept until it ends, about 45 MB of video memory (the old chart's two layers: 63 MB while the map was open).
+- Seen on OpenGL at 16:10 (all fifteen), 1280 x 800, 16:9, 21:9 and 4:3 (one or two each), on Vulkan (Sky, Baths, Rime). Building the screen takes as long as before (36 ms against 43). 16 MB more to download.
+- Not seen: a co-op course drawn on a dark map (the pens are lightened there, `WorldMap.coop_ink`), a map at 3840 x 2400.
 - Import settings are in the .import files on purpose: sheets .60 (compared at 1:1, no difference to see), things .75, marks lossless.
 
 ## Known faults of the mockups
