@@ -20,9 +20,10 @@ OUT = os.path.join(HERE, '../../../assets/art/hub/tables/smithy')
 LAY = json.load(open(os.path.join(OUT, 'table.json')))
 NAME, KEEPER, LAMPS = 'smithy', dict(rs.KEEPER), rs.LAMPS
 ROOM, TABLE = tc.Cam(**LAY['room']), tc.Cam(**LAY['camera'])
-AX, AZ, TOP = -0.15, 4.25, 0.80
-X0, X1, Z0_, Z1 = -1.35, 1.05, 2.855, 4.75       # the bench
-B0, B1, BZ = -0.57, 0.27, 3.85                    # the bay the anvil stands in
+DZ = LAY['anvil_z']                               # how far the anvil has been brought toward us: the piece on it lies in the middle of the picture
+AX, AZ0, AZ, TOP = -0.15, 4.25, 4.25 + DZ, 0.80
+X0, X1, Z0_, Z1, ZR = -1.35, 1.05, 2.855, 4.75, 4.96       # the bench
+B0, B1, BZ = -0.57, 0.27, LAY['bay']                    # the bay the anvil stands in
 SWAP = 0.63                                       # before this moment the keeper stands in her room, after it her hands are at the anvil
 STEPS = 24                                        # pictures from the room to the table, both ends counted out
 
@@ -62,14 +63,21 @@ def build(over=True, things=True):
     rs.keeper_shadow = ks
     # what stood where the bench is now, and what lay on the anvil
     drop(S, -1.30, -0.55, -0.1, 0.9, 3.6, 4.4)
-    S.meshes = [m for m in S.meshes if not (abs(m[0].V[:, 0].mean() - AX) < .45 and abs(m[0].V[:, 2].mean() - AZ) < .45 and m[0].V[:, 1].min() > .76 and m[0].V[:, 1].max() > .862 and m[0].V[:, 1].max() < 1.1)]
-    S.glows = [g for g in S.glows if not (abs(g[0][0] - AX) < 0.1 and abs(g[0][2] - AZ) < 0.1)]
-    S.lamps = [l for l in S.lamps if not (abs(l['p'][0] - AX) < 0.1 and abs(l['p'][2] - AZ) < 0.1)]
+    near = lambda V: abs(V[:, 0].mean() - AX) < .45 and abs(V[:, 2].mean() - AZ0) < .45
+    S.meshes = [m for m in S.meshes if not (near(m[0].V) and m[0].V[:, 1].min() > .76 and m[0].V[:, 1].max() > .862 and m[0].V[:, 1].max() < 1.1)]
+    for m in S.meshes:       # the anvil and its stump come forward into the bay
+        V = m[0].V; lo, hi = V.min(0), V.max(0)
+        if near(V) and lo[0] > AX - .55 and hi[0] < AX + .55 and lo[2] > AZ0 - .5 and hi[2] < AZ0 + .5 and .1 < hi[1] < .90: V[:, 2] += DZ
+    S.glows = [g for g in S.glows if not (abs(g[0][0] - AX) < 0.1 and abs(g[0][2] - AZ0) < 0.1)]
+    S.lamps = [l for l in S.lamps if not (abs(l['p'][0] - AX) < 0.1 and abs(l['p'][2] - AZ0) < 0.1)]
     # the fire's light on the bench: as it stands over it, the eye grows used to the dark
     S.tune = []
-    for (p, c, k, r, f), k0 in zip(LAY['light']['lamps'][:2], (0.9, 0.10)):
+    L_ = LAY['light']['lamps']
+    for (p, c, k, r, f), k0 in ((L_[0], .9), (L_[1], .10), (L_[4], .55)):
         S.lamp(p, c, 1.0, r, 8, f)
         S.tune.append((len(S.lamps) - 1, k0, k))
+    # a lantern on a chain from the beam: it hangs over the anvil, and what lies there is what it lights
+    pr.lantern(S, LAY['lantern'], 3.05, k=.5, s=.85, ry=20)
     S.stains += [(-0.35, .8, 3.80, .22, .6, '#120c09'), (0.15, .8, 3.72, .16, .5, '#120c09'), (-.95, .8, 3.2, .3, .35, '#17100b'), (.7, .8, 3.05, .28, .4, '#17100b'), (.35, .8, 4.6, .3, .5, '#120c09'), (-.6, .8, 4.65, .25, .5, '#120c09'), (.95, .8, 3.0, .35, .45, '#120d0a')]
     bench(S)
     hide(S)
@@ -78,7 +86,7 @@ def build(over=True, things=True):
     tray(S)
     odds(S)
     if things:
-        for f in (tool('temper'), tool('socket'), tool('strip'), tool('give'), stock_tag(0), stock_tag(1), stock_tag(2), till(1), dish(5)):
+        for f in (tool('temper'), tool('socket'), tool('strip'), tool('give'), till(1), dish(5)):
             put_in(S, f)
     if over:
         hild(S)
@@ -113,7 +121,7 @@ def bench(S):
     for a, b, m in ((X0, B0, 3), (B1, X1, 3)):
         q = (b - a) / m
         for k in range(m):
-            T.append(box(a + k * q + .002, a + (k + 1) * q - .002, TOP - .07, TOP + (R.random() - .5) * .005, BZ + .002, Z1 + (R.random() - .5) * .04, .008, (6, 1, 22), .005, int(R.integers(1e6)), 5, long='z'))
+            T.append(box(a + k * q + .002, a + (k + 1) * q - .002, TOP - .07, TOP + (R.random() - .5) * .005, BZ + .002, (ZR if a == B1 else Z1) + (R.random() - .5) * .03, .008, (6, 1, 24), .005, int(R.integers(1e6)), 5, long='z'))
     # knife cuts, saw kerfs and hammer dints: years of use, thickest where the work is done
     S_ = add(T)
     r = rng(17)
@@ -138,7 +146,7 @@ def bench(S):
                 N.append(ball(.0065, .0028, .0065, 8).move(x + (R.random() - .5) * .02, TOP + .002, zs[k] + w * q))
     for a, b in ((X0, B0), (B1, X1)):
         for k in range(3):
-            for z in (BZ + .05, Z1 - .06):
+            for z in (BZ + .05, (ZR if a == B1 else Z1) - .06):
                 N.append(ball(.0065, .0028, .0065, 8).move(a + (b - a) * (k + .5) / 3 + (R.random() - .5) * .05, TOP + .002, z + (R.random() - .5) * .02))
     pr.iron(S, add(N), 0.2, ink=.7)
     L = []
@@ -222,10 +230,10 @@ def middle(S):
         c = P(q)[0]
         N.append(lathe([(.0001, .010), (.007, .008), (.009, .004), (.003, .002), (.003, -.004)], 9).rot('z', 8).move(c[0], TOP, c[1]))
     pr.iron(S, add(N), .2)
-    # ---- a scrap of felt under the three stones she will cut
-    K = LAY['stock']; y = K['at'][0][1]
-    q = tk.ragged(P((K['at'][0][0] - 40, y - 34), (K['at'][2][0] + 150, y - 36), (K['at'][2][0] + 156, y + 28), (K['at'][1][0], y + 31), (K['at'][0][0] - 44, y + 28)), .016, .003, 101)
-    S.add(tk.sheet(q, TOP + .004, .003, None, .03, 9, .003), 'cloth', '#3c2a22', '#2a1c17', (0, 420, 0, .1), shine=.04)
+    # ---- a scrap of felt under the three stones she will cut, on her own side
+    K = LAY['stock']; (xa, y), (xb, _) = K['at'][0], K['at'][-1]
+    q = tk.ragged(P((xa - 36, y - 26), (xb + 34, y - 28), (xb + 40, y + 20), ((xa + xb) / 2, y + 23), (xa - 40, y + 20)), .016, .003, 101)
+    S.add(tk.sheet(q, TOP + .001, .003, None, .03, 9, .003), 'cloth', '#3c2a22', '#2a1c17', (0, 420, 0, .1), shine=.04)
 
 
 def tray(S):
@@ -254,7 +262,7 @@ def odds(S):
     r = rng(203)
     F = []
     def clear(sx, sy):
-        for (x, y, w, h) in ((LAY['slip'][0] - 8, LAY['slip'][1] - 6, LAY['slip'][2] + 16, LAY['slip'][3] + 12), (LAY['tray']['slab'][0] - 8, LAY['tray']['slab'][1] - 6, LAY['tray']['slab'][2] + 16, LAY['tray']['slab'][3] + 12), (486, 574, 622, 226)):
+        for (x, y, w, h) in ((LAY['slip'][0] - 8, LAY['slip'][1] - 6, LAY['slip'][2] + 16, LAY['slip'][3] + 12), (LAY['tray']['slab'][0] - 8, LAY['tray']['slab'][1] - 6, LAY['tray']['slab'][2] + 16, LAY['tray']['slab'][3] + 12), (486, 650, 622, 150)):
             if x < sx < x + w and y < sy < y + h:
                 return False
         return True
@@ -332,10 +340,6 @@ def tool(k):
     tag(b, T[k][0] + w[0], T[k][1] + w[1] + 4, w[2], w[3] - 8, to, {'temper': 1, 'socket': 2, 'strip': 3, 'give': 4}[k]); return b
 
 
-def stock_tag(i):
-    b = kit.B(); K = LAY['stock']; x, y = K['at'][i]; t = K['tag']; tag(b, x + t[0], y + t[1], t[2], t[3] - 2, (x + 14, y, .026), 11 + i); return b
-
-
 HEAPS = (0, 3, 8, 16, 27, 40, 56, 76, 104)
 def dish(level):
     """a pewter dish at your right hand and your ostia in it"""
@@ -344,7 +348,7 @@ def dish(level):
     tk.heap(b, q[0], y + .004, q[1], HEAPS[level], .056 + .012 * min(1, level / 8), 7, .0185, .006); return b
 
 
-FILLS = (8, 18, 30, 44, 60)
+FILLS = (8, 12, 17, 23, 29, 36, 44, 52, 60)
 def till(level):
     """Hild's own till: an oak box bound in iron, its lid thrown back; what you pay lies in it"""
     b = kit.B(); q = P(tuple(LAY['till']))[0]; cx, cz = q[0], q[1]; w, d, h, th = .108, .072, .070, .011; y = TOP + .003; W = ('#5e432a', '#3e2d1f')
@@ -359,10 +363,10 @@ def till(level):
     for s_ in (-1, 1):
         for z in (cz - d, cz + d): I.append(box(cx + s_ * w - .006, cx + s_ * w + .006, y - .001, y + h + .0025, z - .006, z + .006, .0015))
     b.iron(add(I), .16, ('#5a5d68', '#5e3a26'), .3); b.paint(box(cx - .0022, cx + .0022, y + .050, y + .060, cz - d - .0082, cz - d - .0068, .0003), '#050404')
-    b.cloth(box(cx - w + th, cx + w - th, y + .008, y + .030 + .004 * level, cz - d + th, cz + d - th, .004, (4, 1, 4), .002, 5), ('#54201a', '#341310')); tk.heap(b, cx, y + .030 + .004 * level, cz, FILLS[level], .052, 21, .0185, 0.0); return b
+    b.cloth(box(cx - w + th, cx + w - th, y + .008, y + .030 + .0021 * level, cz - d + th, cz + d - th, .004, (4, 1, 4), .002, 5), ('#54201a', '#341310')); tk.heap(b, cx, y + .030 + .0021 * level, cz, FILLS[level], .052, 21, .0185, 0.0); return b
 
 
-THINGS = {**{'tool_' + k: (lambda k=k: tool(k)) for k in ('temper', 'socket', 'strip', 'give')}, **{'tag_%d' % i: (lambda i=i: stock_tag(i)) for i in range(3)}, **{'dish_%d' % i: (lambda i=i: dish(i)) for i in range(9)}, **{'till_%d' % i: (lambda i=i: till(i)) for i in range(5)}}
+THINGS = {**{'tool_' + k: (lambda k=k: tool(k)) for k in ('temper', 'socket', 'strip', 'give')}, **{'dish_%d' % i: (lambda i=i: dish(i)) for i in range(9)}, **{'till_%d' % i: (lambda i=i: till(i)) for i in range(9)}}
 
 
 # ================================================================== Mother Hild
@@ -370,10 +374,10 @@ SK = ('#a97a5c', '#8a5a44')
 
 
 def hild(S):
-    """she has come round to the anvil: one fist on her hammer, one on the lid of her till, the leather of her apron behind the horn"""
+    """she has come round to the anvil: one hand flat on the bench, one on the rim of her till, the leather of her apron behind the horn"""
     def arm(hand, elbow, sh, y, seed, left):
         h, e, s_ = A(hand, float), A(elbow, float), A(sh, float)
-        w = tk.hand_arm(S, h, e, y, left, SK, .0150, .0028)
+        w = tk.hand_arm(S, h, e, y, left, SK, .0150, .0028) if y is not None else h
         ax = (e - w) / np.linalg.norm(e - w)
         def fa(p):
             d = s_cap(p, w - ax * .012, w + (e - w) * .35, .0262, .037)
@@ -402,11 +406,10 @@ def hild(S):
             L.append(tube(A(p) + A((0, .0012, 0)), np.linspace(th, th * .4, len(p)), 5))
         for a in (-.5, .1, .7): grow(.40, a, (r.random() - .5) * .2, 8, .0017)
         S.add(add(L), 'plain', '#dcb8a2', ink=0, shine=.1, shadow=False)
-    # her right (our left): at rest on the horn of the anvil, the hammer in it
-    q = TABLE.at(634, 262, .885); c = A((q[0], .888, q[2])); d = A((1, .02, .20)); d /= np.linalg.norm(d)
-    arm(c, (-.60, 1.13, 4.78), (-.42, 1.48, 5.10), d, 5, False)
-    h, m = rs.hammer(.30, 'cross', .050, 8); T = lambda q: q.rot('z', 90).rot('y', -np.degrees(np.arctan2(d[2], d[0]))).move(*(c - d * .125))
-    pr.wood(S, T(h), ('#8a6a44', '#66502f'), .2, 2, worn=.8); pr.iron(S, T(m), .02, ('#666a75', '#4e3022'), .5)
+    # her right (our left): flat on the corner of the bench, her weight on it, and she looks at what you have brought
+    q = P((556, 96))[0]
+    tk.flat_hand(S, (q[0], q[1]), (-.10, -1), False, TOP + .010, SK)
+    arm((q[0] + .004, TOP + .038, q[1] + .040), (-.60, 1.16, q[1] + .36), (-.40, 1.48, 5.18), None, 5, False)
     # her left (our right): closed on the rim of her till
     q = P(tuple(LAY['till']))[0]; c = A((q[0] - .106, TOP + .082, q[1] + .012))
     arm(c, (q[0] - .150, 1.13, q[1] + .36), (.16, 1.48, 5.16), (.12, .06, 1), 6, True)
