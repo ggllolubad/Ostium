@@ -287,4 +287,4 @@ func _wears() -> void:
 			words.add_child(b)
 		else:
 			_named(Abbey.item_name(it), at.x, at.y + G.name, G.cell - 4, 16, TableSmithy._rar(it), 13)
-	_shadow(_lbl("The company: %d of %d" % [Run.meta.party.size(), int(Abbey.A.party_max)], Vector2(J.tags.take[0], J.tags.take[1] - 30), Vector2(J.tags.take[2], 26), 18, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER))
+	_shadow(_lbl("The company: %d of %d" % [Run.meta.party.size(), int(Abbey.A.party_max)], Vector2(J.tags.take[0], J.tags.take[1] - 37), Vector2(J.tags.take[2], 26), 18, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER))
