@@ -56,6 +56,15 @@ SETS.update({
     # three short strokes on the leather
     "duelist__bloodletter": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0), key(0.5, torso=-0.45, head=0.6, upperarm_n=0.45, upperarm_f=0.45)],
                     [key(0.0), key(0.14, upperarm_n=2.5, forearm_n=-2, hand_n=-3), key(0.28, "out", upperarm_n=-3, forearm_n=2, hand_n=2, head=1), key(0.42, upperarm_n=2.5, forearm_n=-2, hand_n=-3), key(0.56, "out", upperarm_n=-3, forearm_n=2, hand_n=2, head=1.5), key(0.7, upperarm_n=2.5, forearm_n=-2, hand_n=-3), key(0.84, "out", upperarm_n=-3, forearm_n=2, hand_n=2), key(1.0, upperarm_n=0, forearm_n=0, hand_n=0, head=0)], 4.3, 3.8),
+    # the bell is rubbed, three short strokes, and looked at; the clapper never strikes
+    "hexweaver__doomsayer": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0, veil=0), key(0.5, torso=-0.4, head=0.5, upperarm_n=0.4, upperarm_f=0.4, veil=0.2)],
+                                 [key(0.0), key(0.14, forearm_n=-3.5, hand_n=-5), key(0.28, forearm_n=1.5, hand_n=4), key(0.42, forearm_n=-3.5, hand_n=-5), key(0.56, forearm_n=1.5, hand_n=4), key(0.7, forearm_n=0, hand_n=0, head=3), key(0.88, head=3), key(1.0, head=0)], 5.4, 4.6),
+    # the glass is turned to find the fire, and held
+    "hexweaver__mirrorhex": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0), key(0.5, torso=-0.5, head=0.6, upperarm_n=0.5, upperarm_f=0.5)],
+                                 [key(0.0), key(0.24, hand_f=-8, mirror=0, head=-2), key(0.44, hand_f=5, head=2), key(0.62, hand_f=-2, head=1.5), key(0.84, hand_f=-2, head=1.5), key(1.0, hand_f=0, head=0)], 4.7, 4.0),
+    # the bandage drawn tight once more; the head goes down to it
+    "hexweaver__pactbound": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0), key(0.5, torso=-0.5, head=0.7, upperarm_n=0.5, upperarm_f=0.5)],
+                                 [key(0.0), key(0.26, head=3, forearm_f=0), key(0.36, "out", forearm_f=3.5, bandage=-1.5, head=4), key(0.56, forearm_f=3, bandage=-1.3, head=4), key(0.8, forearm_f=0, bandage=0, head=1.5), key(1.0, head=0)], 5.0, 3.8),
 })
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@
 //   plateHand(f, W, ang, L, o)  an open gauntlet: view 'back' (plates, lames) or 'palm' (the leather inside them), thumb at its root, cuff behind the wrist
 //   bareHand(f, W, ang, L, skin, o)  the same hand bare or in a leather glove (o.glove); wrapGrip(f, C, ax, W, s, skin, o) a hand closed on a shaft, from the back or with the fingers toward us
 //   press(f, pts, op)   the soft shadow and dent under a palm, an elbow, a thing laid on cloth
+//   soleFoot(f, P, skin, o)  a bare foot under a sitter, sole up, toes to the left
 //   chain(f, pts, w)    a chain of alternating links
 'use strict';
 const E = require('../engine'), R = require('./kit_rest'), F3 = require('../worlds/kit_flesh3');
@@ -56,10 +57,15 @@ function bareHand(f, W, ang, L, skin, o = {}) {
   return h;
 }
 const wrapGrip = (f, C, ax, W, s, skin, o = {}) => F3.fist(f, C, ax, W, s, o.p || pal(skin, o.dark, o.lit), Object.assign({ nailC: o.glove ? skin : mix(skin, '#f0e0cc', 0.5) }, o.glove ? { fat: 1.1 } : {}, o));
+// a bare foot under a sitter, its instep on the ground and the sole up: heel hidden beneath the seat at the right, arch, ball, five toes laid out to the left. P: where the ball lies (ground under it at P[1] + 14)
+function soleFoot(f, P, skin, o = {}) { const k = o.k || 1, Q = q => [P[0] + (q[0] - 226) * k, P[1] + (q[1] - 777) * k], m = a => a.map(Q), c = t => mix(skin, '#5a463e', t), lt = mix(skin, '#fff3d8', 0.4), look = x => Object.assign({ fill: c(0.16), shadow: o.shadow || '#6e5048', tex: 'mottle' + f.o.seed, texOp: 0.4, shade: 0.32, maxShade: 6, hatch: false, cast: false }, x);
+  for (const [b, l, w, t] of [[[214, 774], 17, 10.4, 0.3], [[216, 778.4], 14, 8, 0.26], [[218, 781.6], 12.4, 7.6, 0.22], [[220.5, 784], 11, 7.2, 0.18], [[224, 786], 9.6, 7, 0.14]]) { const a = Q(b), e = add(a, [-l * k, l * k * 0.16]); f.part(E.limb(a, e, w * k * 0.9, w * k, { steps: 6, capK: 0.95 }), look({ fill: c(t), inkW: 1.1, inkHeavy: 1.8 })); f.flat(ell(add(e, [0.4, -w * k * 0.16]), w * k * 0.36, w * k * 0.22, 0.1, 8), lt, { op: 0.45 }); f.line([add(e, [4.6 * k, -w * k * 0.42]), add(e, [5.6 * k, 0]), add(e, [4.8 * k, w * k * 0.36])], 0.9, INK, { op: 0.5 }); }
+  const d = f.part(m([[212, 774], [216, 767], [226, 763], [238, 764], [252, 763], [266, 756], [280, 744], [300, 738], [300, 791], [262, 791], [238, 790.5], [224, 789], [216, 784], [213, 779]]), look({ inkW: 1.4, inkHeavy: 2.6 }));
+  R.clip(f, d, () => { f.flat(m(ell([226, 770], 9, 5, 0, 12)), lt, { op: 0.3 }); f.flat(m([[232, 767], [248, 769], [264, 763], [270, 772], [252, 779], [236, 776]]), '#6e4c40', { op: 0.32 }); f.stroke(m([[236, 768], [250, 771], [264, 765]]), 2.6 * k, INK, { op: 0.4 }); f.line(m([[219, 771], [224, 777], [222, 785]]), 1, INK, { op: 0.4 }); f.flat(m([[214, 786], [250, 784], [300, 782], [300, 796], [214, 796]]), '#3a2420', { op: 0.4 }); }); }
 const along = (pts, step) => { const C = R.spline(pts, 10), r = []; let d = 0, s = 0; for (let i = 0; i < C.length - 1; i++) { const L = E.len(sub(C[i + 1], C[i])) || 1e-6, u = mul(sub(C[i + 1], C[i]), 1 / L); for (; s < L; s += step) r.push({ p: add(C[i], mul(u, s)), d: u }); s -= L; } return r; };
 function chain(f, pts, w = 6, o = {}) {
   const L = w * 1.5, q = along(pts, L), c = o.col || '#5e6266'; if (o.cast) f.line(q.map(v => add(v.p, [2, 4])), w, '#0c0809', { op: 0.35 });
   q.forEach((v, i) => { if (i % 2) { const e = ell(v.p, L * 0.7, w * 0.52, Math.atan2(v.d[1], v.d[0]), 12); f.line([...e, e[0]], 3.4, INK); f.line([...e, e[0]], 1.9, c); f.line(e.slice(7, 11), 1, '#a8acb0', { op: 0.8 }); } else { const a = add(v.p, mul(v.d, -L * 0.62)), b = add(v.p, mul(v.d, L * 0.62)); f.line([a, b], w * 0.5 + 2.4, INK, { straight: true }); f.line([a, b], w * 0.5, mix(c, '#000', 0.18), { straight: true }); f.line([a, b].map(z => add(z, [-0.5, -0.8])), 0.9, '#9a9ea2', { straight: true, op: 0.8 }); } });
   return q;
 }
-module.exports = { from, press, pal, soft, handShade, plateHand, bareHand, wrapGrip, along, chain };
+module.exports = { from, press, pal, soft, handShade, plateHand, bareHand, wrapGrip, soleFoot, along, chain };
