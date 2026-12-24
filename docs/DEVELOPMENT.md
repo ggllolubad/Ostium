@@ -313,3 +313,19 @@ Nothing in the interface is one small picture stretched to its size any more; th
   pointing hands and portrait rings: `tools/art/ui_controls.py`.
 - To look at all of it: `tests/ui_tour.gd` (groups title settings buttons cards abbey chapter prepare run rewards end dialogs
   fight; `SHOT_SIZE` for the window).
+
+### A keeper's own table (2026-12-23)
+
+Cole: the shops are "physicalized and ingrained within the world". The Smithy is the first; the others keep their panel until he has seen it. Clicking the keeper sends the camera
+over their table in a second (any press or key ends it), and the trade is done with the things that lie there: a thing is what you click, its tag only names it and its price.
+
+- **What the eye rests on goes in the middle** (Cole): the thing in hand and what can be done with it lie in the centre and the lower middle; the further out, the less it matters.
+- `TableView` (`scripts/table_view.gd`) is a `ShopPanel`, so `hub.panel`, `.sel`, `.refresh()` and `.act()` work as before. Each shop says what lies where (`goods`, `_write`): `scripts/table_smithy.gd`.
+  A refresh keeps what did not change, sends what moved to its new place, and leaves a chalk line where a thing in hand was.
+- `TableSet` holds one table's layout, cameras and pictures while the player is in that room (asked for at the door, let go on leaving). `TableMove` is the camera's way: 24 pictures, each carried on to the very
+  moment by where its parts go, so it runs at the player's own frame rate. `TablePiece` is one thing: picture, shadow, lift.
+- Nothing travels with "Interface effects: Subtle", Reduced motion or without a window; the old panel comes back with `-- --old-panels` or `"shop_tables": false` in `settings.json`.
+- **Pictures** (`assets/art/hub/tables/<shop>/`): `art/abbey_mock/ink3/table_smithy.py` builds the bench into the room's own scene and draws `still`, `room`, `move`, `flow`, `things`; `tools/art/items3d/` draws every piece
+  of gear and rune as a solid in this table's light. `table.json` is shared by the drawing scripts and the game: move a place there, draw again, and the game follows. After a change of the camera or
+  the bench run all of them; `keeper` and `tests/keeper_still.gd` renew the keeper's own picture and light.
+- To look at it: `tests/table_film.gd` (stills of every state, or a film). Test: `tests/table_view_test.gd` (in the gate).

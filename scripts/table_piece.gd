@@ -1,0 +1,182 @@
+class_name TablePiece
+extends Node2D
+## One thing lying on a keeper's table: its picture, its shadow, and how both stand while the camera moves. It rises off the cloth when the pointer is
+## on it, and goes from place to place when it is taken up or put down.
+
+const RISE := 11.0       # stage px it comes up
+const SHADOW := preload("res://shaders/table_shadow.gdshader")
+const CHALK := preload("res://shaders/table_chalk.gdshader")
+
+var kit: TableSet
+var key := ""                # what it is (TableView._lay)
+var ref: Variant = null      # the item's own record, where it has one
+var place := ""
+var id := ""
+var spot := Vector2.ZERO     # where it lies, stage px of the table's view
+var baked := false           # the pictures of the move have it drawn in: it is only shown when the camera has come to rest
+var hit: Button = null
+var world := Vector3.ZERO
+var pic: Sprite2D
+var views: Array = []        # the same thing drawn from the door and from half way: [{cam, spr, d}], for the camera's way
+var shade: Sprite2D
+var lift := 0.0: set = _set_lift
+var trip := Vector2.ZERO     # how far it still is from its spot, while it travels
+var grow := 1.0
+var _d := {}
+var _mat: ShaderMaterial
+var _u := 1.0
+var _tw: Tween
+var _tl: Tween
+
+## `under`: the layer of shadows; this node goes into the layer of things.
+func setup(k: TableSet, plc: String, thing: String, at: Vector2, under: Node) -> TablePiece:
+	kit = k
+	place = plc
+	id = thing
+	baked = plc == "things"
+	var S := k.sheet(plc)
+	_d = S.map.get(thing, {})
+	spot = Vector2(_d.at[0], _d.at[1]) if _d.has("at") else at
+	var pl: Dictionary = (k.J.places as Dictionary).get(plc, {})
+	world = k.table.at(spot, float(pl.get("y", k.top + 0.008)))
+	pic = _sprite(S.tex, _d.get("r", []))
+	add_child(pic)
+	shade = _sprite(S.sh, _d.get("s", []))
+	_mat = ShaderMaterial.new()
+	_mat.shader = SHADOW
+	shade.material = _mat
+	under.add_child(shade)
+	for v in [["room_", k.room], ["mid_", k.mid]]:
+		var vp := String(v[0]) + plc.get_slice("_", 0)
+		if k.has_thing(vp, thing):
+			var d: Dictionary = k.sheet(vp).map[thing]
+			var sp := _sprite(k.sheet(vp).tex, d.r)
+			add_child(sp)
+			views.append({"cam": v[1], "spr": sp, "d": d})
+	tree_exiting.connect(func():
+		if is_instance_valid(shade):
+			shade.queue_free())
+	pose(1.0)
+	return self
+
+static func _sprite(t: Texture2D, r: Array) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = t
+	s.centered = false
+	s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	if r.size() == 4:
+		s.region_enabled = true
+		s.region_filter_clip_enabled = true
+		s.region_rect = Rect2(r[0], r[1], r[2], r[3])
+	return s
+
+## How it stands at the moment u of the camera's way. `c`: the camera there (kit.between(u)).
+func pose(u: float, c: TableSet.Cam = null) -> void:
+	_u = u
+	if _d.is_empty():
+		return
+	var up := lift * RISE
+	if u >= 1.0:
+		position = spot + trip
+		pic.position = Vector2(_d.o[0], _d.o[1]) * grow - Vector2(0, up)
+		pic.scale = Vector2(_d.w[0] / _d.r[2], _d.w[1] / _d.r[3]) * grow * (1.0 + 0.03 * lift)
+		shade.position = position + Vector2(_d.so[0], _d.so[1]) * grow
+		shade.scale = Vector2(_d.sw[0] / _d.s[2], _d.sw[1] / _d.s[3]) * grow
+		pic.modulate.a = 1.0
+		pic.visible = true
+		visible = true
+		shade.visible = true
+		for v in views:
+			v.spr.visible = false
+		if hit != null:
+			for n in hit.get_children():        # the words on its tag go up with it
+				if n is Control:
+					if not n.has_meta("rest"):
+						n.set_meta("rest", (n as Control).position.y)
+					(n as Control).position.y = float(n.get_meta("rest")) - up
+		return
+	if baked:
+		visible = false
+		shade.visible = false
+		return
+	if c == null:
+		c = kit.between(u)
+	position = c.see(world)
+	var st := _stand(pic, _d, kit.table, c)
+	shade.position = position + Vector2(_d.so[0], _d.so[1] * st.y) * st.x
+	shade.scale = Vector2(_d.sw[0] / _d.s[2], _d.sw[1] / _d.s[3] * st.y) * st.x
+	pic.modulate.a = 1.0
+	if views.size() == 2:
+		# each picture is shown while the eye is near the place it was drawn from; the later one comes in over the earlier
+		var w := [1.0, smoothstep(0.30, 0.40, u), smoothstep(0.60, 0.70, u)]
+		for i in 2:
+			var v: Dictionary = views[i]
+			var spr: Sprite2D = v.spr
+			_stand(spr, v.d, v.cam, c)
+			spr.visible = w[i + 1] < 1.0 and w[i] > 0.0
+			spr.modulate.a = w[i]
+		pic.modulate.a = w[2]
+		pic.visible = w[2] > 0.0
+		move_child(pic, -1)
+
+## A picture drawn from `from`, as it stands seen from `c`: nearer or farther, and flatter the lower the eye is. Returns both factors.
+func _stand(s: Sprite2D, d: Dictionary, from: TableSet.Cam, c: TableSet.Cam) -> Vector2:
+	var k := c.scale_at(world) / from.scale_at(world)
+	var q := c.steep(world) / from.steep(world)
+	s.position = Vector2(d.o[0], d.o[1] * q) * k
+	s.scale = Vector2(d.w[0] / d.r[2], d.w[1] / d.r[3] * q) * k
+	return Vector2(k, q)
+
+func _set_lift(v: float) -> void:
+	lift = v
+	if _mat != null:
+		_mat.set_shader_parameter("lift", v)
+	z_index = 1 if v > 0.02 else 0
+	if _u >= 1.0:
+		pose(1.0)
+
+func raise(on: bool) -> void:
+	if _tl != null and _tl.is_valid():
+		_tl.kill()
+	_tl = create_tween()
+	_tl.tween_property(self, "lift", 1.0 if on else 0.0, 0.13 if on else 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT if on else Tween.EASE_IN)
+
+## Comes from another spot, or down onto its own.
+func come(from: Vector2, size_there := 1.0) -> void:
+	if _tw != null and _tw.is_valid():
+		_tw.kill()
+	var a := from - spot
+	var far_ := a.length() > 4.0
+	var go := func(u: float) -> void:
+		trip = a * (1.0 - u)
+		grow = lerpf(size_there, 1.0, u)
+		lift = (sin(u * PI) * 1.6 if far_ else 1.0 - u)
+	go.call(0.0)
+	_tw = create_tween()
+	_tw.tween_method(go, 0.0, 1.0, clampf(0.16 + a.length() / 3600.0, 0.16, 0.36)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+## Picked up and gone.
+func go() -> void:
+	if hit != null:
+		hit.queue_free()
+		hit = null
+	var tw := create_tween()
+	tw.tween_property(self, "lift", 1.6, 0.14)
+	tw.parallel().tween_property(self, "modulate:a", 0.0, 0.16)
+	tw.parallel().tween_property(shade, "modulate:a", 0.0, 0.16)
+	tw.tween_callback(queue_free)
+
+## The chalk line where it lay.
+static func mark(k: TableSet, plc: String, thing: String, at: Vector2) -> Node2D:
+	var n := Node2D.new()
+	var d: Dictionary = k.sheet(plc).map.get(thing, {})
+	if d.is_empty():
+		return n
+	var s := _sprite(k.sheet(plc).tex, d.r)
+	var m := ShaderMaterial.new()
+	m.shader = CHALK
+	s.material = m
+	s.position = at + Vector2(d.o[0], d.o[1])
+	s.scale = Vector2(d.w[0] / d.r[2], d.w[1] / d.r[3])
+	n.add_child(s)
+	return n

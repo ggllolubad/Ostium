@@ -494,6 +494,9 @@ var still_room := false
 
 func _still_room(room: String) -> void:
 	var dir := ROOMS + room + "/"
+	if TableSet.has(room):      # its keeper sells over a table of their own: the room has it in it
+		TableSet.enter(room)
+		dir = TableSet.DIR + room + "/room/"
 	var R: Dictionary = Lighting._json(dir + "room.json")
 	still_room = true
 	guests = []
@@ -513,7 +516,7 @@ func _still_room(room: String) -> void:
 		var L: Dictionary = R.live
 		var bx := Rect2(L.box[0], L.box[1], L.box[2], L.box[3])
 		var mb := Rect2(L.mult[0], L.mult[1], L.mult[2], L.mult[3])
-		world.add_child(LiveKeeper.make(String(L.rig), bx, bool(L.flip), Lighting.tex_at(dir + "mult.png"), mb, L.get("lamps", []), "abbey_" + room))
+		world.add_child(LiveKeeper.make(String(L.rig), bx, bool(L.flip), Lighting.tex_at(dir + "mult.png"), mb, L.get("lamps", []), ("table_" if TableSet.has(room) else "abbey_") + room))
 		var fr := Sprite2D.new()
 		fr.centered = false
 		fr.texture = Lighting.tex_at(dir + "front.webp")
@@ -521,6 +524,8 @@ func _still_room(room: String) -> void:
 		fr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR   # as the room's picture, so the two match where they meet
 		fr.position = Vector2(L.front[0], L.front[1])
 		world.add_child(fr)
+	bench = null
+	_lay_bench()
 	var hs: Dictionary = R.hotspots
 	for k in hs:
 		spots.append({"id": k, "poly": _poly(hs[k].poly), "label": String(hs[k].label), "outline": _outline(dir + "hover/%s_outline.png" % k)})
@@ -532,6 +537,24 @@ func _still_room(room: String) -> void:
 		main.coop.set_place(ROOM_NAMES.get(room, room))
 	Tutor.event("room:" + room)
 	Tutor.offer("room_" + room)
+
+## What lies on the keeper's table, seen from the door (TableView has the same things from above).
+var bench: Node2D = null
+func _lay_bench() -> void:
+	if not still_room or not TableSet.has(place):
+		return
+	if bench != null and is_instance_valid(bench):
+		bench.queue_free()
+	bench = Node2D.new()
+	world.add_child(bench)
+	var sh := Node2D.new()
+	bench.add_child(sh)
+	var kit := TableSet.enter(place)
+	for w in (load(TableSet.SHOPS[place]) as GDScript).goods(kit):
+		var p := TablePiece.new()
+		bench.add_child(p)
+		p.setup(kit, w.place, w.id, w.at, sh)
+		p.pose(0.0)
 
 ## Out of a rebuilt room: a small board at the foot of the view (the door is behind you), like the yard's company row.
 func _back_sign() -> void:
@@ -659,7 +682,11 @@ func _hero_figure(h: Dictionary, feet: Vector2, height: float, z: float, act := 
 	return true
 
 # ================================================================== shared scene bits
+func _exit_tree() -> void:
+	TableSet.leave()
+
 func _clear_scene() -> void:
+	TableSet.leave()
 	if ring != null:
 		yard_heading = ring.heading
 	ring = null
@@ -1082,11 +1109,24 @@ func open_panel(shop: String, focus := -1) -> void:
 	hud.visible = false
 	for n in get_tree().get_nodes_in_group("yard_note"):   # a note from the yard does not lie across the panel
 		n.queue_free()
-	panel = ShopPanel.new()
+	var table := still_room and place == shop and TableSet.has(shop)
+	panel = TableView.make(shop) if table else ShopPanel.new()
 	panel.hub = self
 	panel.shop = shop
 	panel.focus = focus
 	ui.add_child(panel)
+	if not table:
+		_set_down()
+	Tutor.event("panel:" + shop)
+	if not Run.meta.has("panels_seen"):
+		Run.meta.panels_seen = []
+	if not Run.meta.panels_seen.has(place):
+		Run.meta.panels_seen.append(place)
+		Run.meta_save()
+	if shop == "company":
+		Tutor.offer("company")
+
+func _set_down() -> void:
 	# the object is set down in front of you (2026-12-02): it comes in a little large and high, tilted, and settles
 	panel.modulate.a = 0.0
 	panel.pivot_offset = Vector2(800, 560)
@@ -1098,14 +1138,6 @@ func open_panel(shop: String, focus := -1) -> void:
 	tw.tween_property(panel, "scale", Vector2.ONE, 0.34).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(panel, "position", Vector2.ZERO, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_property(panel, "rotation_degrees", 0.0, 0.38).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	Tutor.event("panel:" + shop)
-	if not Run.meta.has("panels_seen"):
-		Run.meta.panels_seen = []
-	if not Run.meta.panels_seen.has(place):
-		Run.meta.panels_seen.append(place)
-		Run.meta_save()
-	if shop == "company":
-		Tutor.offer("company")
 
 func close_panel() -> void:
 	if panel == null:
@@ -1114,6 +1146,16 @@ func close_panel() -> void:
 	panel = null
 	Sfx.play("ui.close")
 	hud.visible = true
+	if p is TableView:            # the camera goes back; the room is already as it is now
+		_lay_bench()
+		for c in hud.get_children():
+			c.queue_free()
+		_hud()
+		if not TableView.still_eye():
+			hud.modulate.a = 0.0
+			hud.create_tween().tween_property(hud, "modulate:a", 1.0, 0.2).set_delay(TableView.OUT_S - 0.15)
+		(p as TableView).leave()
+		return
 	# and taken away: it lifts off and slides down out of the light
 	p.pivot_offset = Vector2(800, 560)
 	var tw := p.create_tween().set_parallel()
