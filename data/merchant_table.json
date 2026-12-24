@@ -1,0 +1,23 @@
+{
+ "about": "The wandering merchant's table (scripts/merchant_table.gd; drawn by art/abbey_mock/ink3/table_merchant.py and tools/art/items3d/shoot.py). Places are stage px (1600 x 1000) in the view from over the table; the most important lies in the middle.",
+ "camera": {"cx": 0.0, "cz": 2.83, "E": 1.86, "HZ": 500, "FL": 1358.0, "th": 0.0, "ph": 1.0821},
+ "top": 0.76,
+ "light": {"lamps": [[[-0.42, 1.36, 3.52], "#ffb468", 2.5, 0.05, 0.62], [[1.5, 1.9, 3.95], "#9fb8be", 1.15, 0.25, 0.20], [[-0.5, 2.3, 2.4], "#c8c8c4", 0.42, 0.40, 0.14]], "amb": [0.036, 0.040, 0.046], "expo": 1.45, "vig": 0.62, "focus": [0.0, -0.06]},
+ "dir": [0.66, -0.34],
+ "wide": [-400, -125, 2400, 1250],
+ "places": {
+  "find": {"at": [800, 440], "y": 0.773, "m": 0.128, "ground": ["cloth", "#1c1e24", "#14151a", [0, 330, 0, 0.0]], "only": ["w_", "a_", "t_", "r_", "rl_"]},
+  "flask": {"at": [440, 872], "y": 0.773, "m": 0.105, "ground": ["cloth", "#1c1e24", "#14151a", [0, 330, 0, 0.0]], "only": ["fl_"]},
+  "supply": {"at": [200, 345], "y": 0.773, "m": 0.142, "ground": ["cloth", "#1c1e24", "#14151a", [0, 330, 0, 0.0]], "only": ["food", "light", "medicine", "tools"]},
+  "service": {"at": [1400, 250], "y": 0.773, "m": 0.128, "ground": ["cloth", "#1c1e24", "#14151a", [0, 330, 0, 0.0]], "only": ["cull"]}
+ },
+ "cards": {"y": 684, "strip_y": 566, "price_dy": 115, "w": [168, 160, 152, 146], "gap": 9, "group": 24, "yaw": [-1.6, 1.1, 0.9, -1.4, 1.5, -0.8, -1.2, 1.7]},
+ "finds": {"x": [432, 616, 800, 984, 1164], "y": [428, 442, 440, 442, 430], "tag_dy": 74, "turn": [-2, 1.2, -0.6, 1.5, -1.4]},
+ "supplies": [{"k": "food", "at": [118, 252], "tag": [118, 336]}, {"k": "light", "at": [288, 262], "tag": [290, 332]}, {"k": "medicine", "at": [112, 424], "tag": [112, 508]}, {"k": "tools", "at": [284, 430], "tag": [286, 512]}],
+ "flasks": [{"at": [300, 878], "tag": [424, 896]}, {"at": [566, 884], "tag": [690, 896]}],
+ "strike": {"at": [1420, 236], "tag": [1424, 310]},
+ "upgrade": {"at": [1326, 436], "x": 1496, "y": 372, "dy": 36},
+ "purse": [1112, 884], "purse_tag": [1318, 906],
+ "box": [1186, 258],
+ "title": [44, 940, 420, 44], "says": [420, 14, 760, 32], "back": [675, 942, 250, 44], "camp": [930, 942, 250, 44]
+}
