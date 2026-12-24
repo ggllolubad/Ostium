@@ -64,6 +64,44 @@ def boards(S):
     pr.wood(S, add(L), WD, .3)
 
 
+def wear(im, cov, cam, win, px):
+    """what fifteen worlds have left on the cloth and the boards: tide marks, rings of cups, the print of coins, wax, a tally in chalk, scratches. Laid on by the place on the table, so it is the same from every eye"""
+    import cv2
+    h, w = im.shape[:2]; X, Y = np.meshgrid(win[0] + (np.arange(w) + .5) / px, win[1] + (np.arange(h) + .5) / px); d = cam.rays(X, Y).astype(np.float64); t = (TOP + .009 - cam['E']) / np.minimum(d[..., 1], -1e-4); x = cam['cx'] + d[..., 0] * t; z = cam['cz'] + d[..., 2] * t; ok = (t > 0) & (np.abs(x) < 1.02) & (z > 2.93) & (z < 3.96)
+    import shapely.geometry as sg; q = np.stack([x, z, 0 * x], -1); f = lambda k, s, o: geo.fbm((q * k).reshape(-1, 3), s, o).reshape(h, w); C = np.asarray(C0); lo, hi = np.interp(z, C[[0, 13, 12, 11]][:, 1], C[[0, 13, 12, 11]][:, 0]), np.interp(z, C[[4, 5, 6, 7]][:, 1], C[[4, 5, 6, 7]][:, 0]); on = np.clip(np.minimum(np.minimum(x - lo, hi - x), z - 3.0) / .012, 0, 1)
+    n0, n1, n2 = f(6, 71, 3), f(23, 72, 2), f(90, 73, 2); m = np.ones((h, w, 3)); a = np.zeros((h, w)); col = np.zeros((h, w, 3)); hexc = lambda c: A([int(c[i:i + 2], 16) for i in (1, 3, 5)]) / 255
+    def put_(k, c): nonlocal a, col; k = np.clip(k, 0, 1); col = col * (1 - k[..., None]) + hexc(c) * k[..., None]; a = 1 - (1 - a) * (1 - k)
+    m *= 1 + .16 * (n0 * on)[..., None] + .05 * n2[..., None]
+    for cx, cz, r, k in ((-.50, 3.62, .115, .30), (.30, 3.40, .150, .22), (.62, 3.16, .085, .28), (-.17, 3.12, .070, .26), (-.62, 3.10, .060, .20)):      # something was spilt and dried
+        e = np.hypot(x - cx, (z - cz) * 1.1) + .022 * n1 + .030 * n0 - r; m *= 1 - (on * k * (.22 * (1 / (1 + np.exp(np.clip(e / .006, -30, 30)))) + .62 * np.exp(-(e / .0035) ** 2)))[..., None]
+    for cx, cz, r in ((-.245, 3.735, .034), (-.215, 3.700, .034), (.545, 3.50, .030)): e = np.abs(np.hypot(x - cx, z - cz) - r); m *= 1 - (on * .34 * np.exp(-(e / .0022) ** 2) * np.clip(.55 + 1.2 * n0, .1, 1))[..., None]     # a cup stood here
+    zl, zh = np.interp(x, C[:5, 0], C[:5, 1]), 3.905; ds = [x - lo, hi - x, z - zl, zh - z]; e_ = np.min(ds, 0) + .0012 * n1; side = np.argmin(ds, 0); run = np.where(side < 2, z, x)      # a woven border, from the days when it was somebody's good cloth
+    band = lambda c, w: np.clip((w - np.abs(e_ - c)) / .0008 + .5, 0, 1); thr = np.clip(.62 + .9 * n2 + .5 * n0, .12, 1)
+    put_(band(.0385, .0026) * thr * .62, '#7a3e2c'); put_(band(.0725, .0026) * thr * .62, '#7a3e2c'); put_(band(.0330, .0010) * thr * .5, '#8a7a4c'); put_(band(.0780, .0010) * thr * .5, '#8a7a4c')
+    u = (run % .052) / .052 - .5; v = (e_ - .0555) / .026; dm = np.abs(np.abs(u) + np.abs(v) * .62 - .30); put_((np.abs(v) < .5) * np.clip((.055 - dm) / .02 + .5, 0, 1) * thr * .55, '#8a7a4c'); put_((np.abs(v) < .5) * np.clip((.045 - np.abs(np.abs(u) - .5)) / .02 + .5, 0, 1) * (np.abs(v) < .22) * thr * .5, '#7a3e2c')
+    R = rng(91)
+    for k in range(26):                                     # coins, pressed into the nap where he counts and where you do
+        cx, cz = ((.36 + .10 * R.random(), 3.60 + .11 * R.random()) if k < 12 else (.29 + .20 * R.random(), 3.06 + .10 * R.random())); e = np.abs(np.hypot(x - cx, z - cz) - .0165); g = R.random() * 6.28; m *= 1 + (on * .30 * np.exp(-(e / .0011) ** 2) * np.clip(np.cos(np.arctan2(z - cz, x - cx) - g) + .35, 0, 1))[..., None]
+    for k in range(9):                                      # his tally, in chalk, half rubbed out
+        x0, z0 = .520 + .0115 * (k % 5 if k % 5 < 4 else 1.5) + .066 * (k // 5), 3.415; s = .42 if k % 5 == 4 else .06 * np.sin(k * 3); u = np.clip((z - z0) / .034, 0, 1); e = np.abs(x - x0 - (s * .10 if k % 5 == 4 else s * .034) * (u - .5)) + np.maximum(np.abs(z - z0 - .017) - .017, 0); put_(on * .50 * np.exp(-(e / .0016) ** 2) * np.clip(.7 + 1.4 * n2, 0, 1), '#b8b09c')
+    for cx, cz, r in ((-.385, 3.575, .0065), (-.372, 3.592, .0040), (-.402, 3.560, .0030), (.02, 3.655, .0050), (.033, 3.648, .0030)): e = np.hypot(x - cx, z - cz) - r * (1 + .3 * n1); put_(on * .80 / (1 + np.exp(np.clip(e / .0007, -30, 30))), '#a89870'); m *= 1 - (on * .35 * np.exp(-(np.maximum(e, 0) / .0016) ** 2))[..., None]     # wax
+    # the threads show where the folds have rubbed
+    for v, c in ((x, -.372), (x, .004), (x, .379), (z, 3.235), (z, 3.505)): m *= 1 + (on * .30 * np.exp(-((v - c - .006 * n0) / .0045) ** 2) * np.clip(.3 + 1.6 * n1, 0, 1))[..., None]
+    wd = 1 - np.clip(np.minimum(np.minimum(x - lo, hi - x), z - 2.99) / .004, 0, 1)
+    for k in range(46):                                     # the boards: knives, nails, whatever was dragged over them
+        x0 = (-.93 + .20 * R.random()) if R.random() < .5 else (.74 + .20 * R.random()); z0 = 2.96 + .85 * R.random(); g = (R.random() - .5) * 1.6; L = .02 + .07 * R.random(); u = (x - x0) * np.cos(g) + (z - z0) * np.sin(g); v = -(x - x0) * np.sin(g) + (z - z0) * np.cos(g); e = np.abs(v + .08 * u * u / L) + np.maximum(np.abs(u) - L / 2, 0); m *= 1 + (wd * (.55 if k % 3 else -.45) * np.exp(-(e / .0009) ** 2))[..., None]
+    m *= 1 + (wd * .22 * np.clip(n1 + .2, -1, 1))[..., None]
+    k = (ok & cov)[..., None]; lum = np.clip(im.mean(-1, keepdims=True) * 4.6 + .02, 0, 1); return np.where(k, np.clip(im * m, 0, 1) * (1 - a[..., None]) + col * lum, im)
+
+
+def crumbs(S):
+    R = rng(33); K, T_, W_ = [], [], []
+    for k in range(30): c = (-.70 + .15 * R.random(), 3.70 + .10 * R.random()) if k < 22 else (-.45 + .5 * R.random(), 3.35 + .3 * R.random()); r = .0016 + .0028 * R.random(); K.append(ball(r, r * .7, r, 6).move(c[0], TOP + .012 + r * .4, c[1]))
+    S.add(add(K), 'plain', '#a07c4a', '#7a5a32', (0, 0, 0), shine=.05, ink=.4)
+    for k in range(9): x, z, g = -.6 + 1.25 * R.random(), 3.1 + .7 * R.random(), R.random() * 6.28; L = .012 + .02 * R.random(); T_.append(tube([(x, TOP + .012, z), (x + L * np.cos(g), TOP + .0135, z + L * np.sin(g)), (x + L * 1.3 * np.cos(g + .9), TOP + .012, z + L * 1.3 * np.sin(g + .9))], .0009, 5))
+    S.add(add(T_), 'straw', '#6a6048', '#4a4232', ink=.5)
+
+
 def cloth(S):
     o = tk.ragged(C0, .012, .0050, 23)
     S.add(tk.sheet(o, TOP + .003, .0042, rise, .012, 6, .004), 'cloth', '#1f2128', '#14151a', (0, 330, 0, .06), shine=.04)
@@ -159,11 +197,12 @@ def main(a):
     from PIL import Image
     n = lambda im: (np.clip(im, 0, 1) * 255 + .5).astype(np.uint8); INKC = (render.INK * 255).astype(np.uint8); os.makedirs(OUT, exist_ok=True); W = LAY['wide']; win = (W[0], W[1], W[0] + W[2], W[1] + W[3])
     if a[0] == 'look':
-        S = scene(); boards(S); cloth(S)
-        for f in (purse(5), box_(3), anvil()): lay_all(f, S)
-        sc = float(a[2]) if len(a) > 2 else .6; w = tuple(map(float, a[3:7])) if len(a) > 6 else (0, 0, 1600, 1000); im = S.shot(sc, w, spp=1.0); Image.fromarray(n(im)).save(a[1], quality=93)
+        S = scene(); boards(S); cloth(S); crumbs(S)
+        sc = float(a[2]) if len(a) > 2 else .6; w = tuple(map(float, a[3:7])) if len(a) > 6 else (0, 0, 1600, 1000); im = S.shot(sc, w, spp=1.0); im = wear(im, np.asarray(S.g['oid']) >= 0, CAM, w, sc); Image.fromarray(n(im)).save(a[1], quality=93)
     elif a[0] == 'still':
-        S = scene(); boards(S); cloth(S); im = n(S.shot(2.4, win, spp=1.5)); cov = np.asarray(S.g['oid']) >= 0; ink = np.asarray(S.inkA); al = np.where(cov, 1., ink); Image.fromarray(np.dstack([np.where(cov[..., None], im, INKC), n(al)])).save(os.path.join(OUT, 'table.webp'), quality=90, method=6); print('still', im.shape)
+        S = scene(); boards(S); cloth(S); crumbs(S); im = S.shot(2.4, win, spp=1.5); im = n(wear(im, np.asarray(S.g['oid']) >= 0, CAM, win, 2.4)); cov = np.asarray(S.g['oid']) >= 0; ink = np.asarray(S.inkA); al = np.where(cov, 1., ink); Image.fromarray(np.dstack([np.where(cov[..., None], im, INKC), n(al)])).save(os.path.join(OUT, 'table.webp'), quality=90, method=6); print('still', im.shape)
+    elif a[0] == 'arrive':         # the same table, as you come up to it
+        S = scene(); S.cam = tc.Cam(**LAY['room']); boards(S); cloth(S); crumbs(S); w = LAY['arrive']; win = (w[0], w[1], w[0] + w[2], w[1] + w[3]); im = S.shot(2.4, win, spp=1.5); im = n(wear(im, np.asarray(S.g['oid']) >= 0, S.cam, win, 2.4)); cov = np.asarray(S.g['oid']) >= 0; ink = np.asarray(S.inkA); Image.fromarray(np.dstack([np.where(cov[..., None], im, INKC), n(np.where(cov, 1., ink))])).save(os.path.join(OUT, 'arrive.webp'), quality=90, method=6); print('arrive', im.shape)
     elif a[0] == 'light':          # how the lamps light a white card anywhere on the table (scripts/card_lie.gd)
         S = scene(); m = grid(lambda u, v: (-2.2 + 4.4 * u, 0 * u + TOP + .014, 2.2 + 2.6 * v), 2, 2); m.T = m.V[:, [0, 2, 1]].copy(); S.add(m, 'plain', '#ffffff', '#ffffff', (0, 0, 0), shine=0, ink=0); im = S.shot(.1, win, spp=3.0, hatch=0); import cv2; Image.fromarray(n(cv2.GaussianBlur(np.asarray(im, np.float32), (0, 0), 3))).save(os.path.join(OUT, 'light.png')); print('light', im.shape, im.mean((0, 1)))
     elif a[0] == 'things':
