@@ -3,8 +3,6 @@
 one light from the upper left, stepped tones, an ink line heavier on the shadow side, pen strokes in the dark.
   assets/art/ui/feel/coin.png     a struck gold coin turning: 8 frames of 72 px in a row (shown at half)
   assets/art/ui/feel/wafer.png    the same turn for the order's lead ostia (its face is assets/art/ui/shop/wafer.png)
-  assets/art/ui/feel/pack_back.png, pack_front.png   the company's satchel looking over the screen's foot, mouth open:
-                                  what is bought drops in between the two (480 x 300, shown at half)
   assets/art/ui/feel/puff.png     four wisps of dust, 128 px each
   assets/art/ui/feel/seal_l.png, seal_r.png          the order's seal broken across (halves of ui/seal_door.png)
 Run: python3 tools/art/ui/feel.py   (after seals.py and strips.py: it reads their pictures)
@@ -61,53 +59,6 @@ def turning(face, rim, name, F=8, px=72, k=4):
         out[:, f * N:(f + 1) * N] = und
     save(out, name, (px * F, px))
 
-# ------------------------------------------------------------------ the satchel
-def sdbox(x, y, x0, y0, x1, y1, r):
-    dx = np.maximum(np.maximum(x0 + r - x, x - x1 + r), 0); dy = np.maximum(np.maximum(y0 + r - y, y - y1 + r), 0)
-    return np.hypot(dx, dy) - r + np.minimum(np.maximum(np.maximum(x0 + r - x, x - x1 + r), np.maximum(y0 + r - y, y - y1 + r)), 0)
-
-LEA = [hexc(c) for c in ("150c07", "2e1a0f", "4f301b", "744a2a", "966a40")]
-def leather(H, W, h, mask, seed, k=9.0, cols=LEA):
-    g = h + 3.2 * (fbm(H, W, 60, seed, 3) - .5) + .9 * (fbm(H, W, 10, seed + 1, 2) - .5)
-    d = light(blur(g, 2.4), .028) @ L; t = steps(d, [.30, .46, .60, .76], .05)
-    c = tone(t, cols); c *= (1 - .6 * strokes((H, W), np.ones((H, W)), ss(.50, .10, d), 9, 58, seed, 1.7))[..., None]
-    c *= (.86 + .28 * fbm(H, W, 90, seed + 7))[..., None]
-    return c
-
-def pack():
-    W, H = 960, 600; y, x = np.mgrid[0:H, 0:W].astype(np.float32); cx = W / 2
-    u = (x - cx) / (W / 2)
-    warp = 10 * (fbm(H, W, 160, 2) - .5)
-    # --- behind: the flap thrown back, and the dark of the mouth
-    top = 66 + 46 * u ** 2 + warp; side = 392 - 26 * ss(100, 420, y)
-    d = np.maximum(top - y, np.abs(x - cx) - side); m = ss(2, -2, d)
-    e = -np.log(np.exp(-np.clip(y - top, 0, 400) / 26) + np.exp(-np.clip(side - np.abs(x - cx), 0, 400) / 26)) * 26   # rounded corners
-    dome = 26 * np.sqrt(np.clip(e / 40, 0, 1)) - 7 * ss(24, 30, e) * ss(44, 38, e) + 14 * ss(120, 300, y) * -1
-    c = leather(H, W, dome, m, 11); back = np.zeros((H, W, 4), np.float32)
-    put(back, np.broadcast_to(INK, (H, W, 3)), ss(8, 4, d)); put(back, c * .8, m)
-    mouth = ((x - cx) / 356) ** 2 + ((y - 246) / 86) ** 2
-    dk = ss(1.06, .92, mouth); put(back, np.broadcast_to(hexc("0a0604"), (H, W, 3)), dk)
-    save(back, "pack_back.png", (W // 2, H // 2))
-    # --- in front: the body, its rolled lip, two straps with iron buckles
-    lip = 246 + 84 * np.sqrt(np.clip(1 - (u / .76) ** 2, 0, 1)) + warp * .6
-    side = 366 + 40 * ss(240, 600, y); d = np.maximum(lip - y, np.abs(x - cx) - side); m = ss(2, -2, d)
-    roll = ss(0, 18, y - lip) * ss(44, 26, y - lip); body = 64 * np.sqrt(np.clip(1 - ((x - cx) / (side + 40)) ** 2, 0, 1))
-    sag = 9 * np.sin(x / 80 + 1.2 * np.sin(y / 110)) * ss(330, 560, y)
-    c = leather(H, W, body + 13 * roll + sag, m, 23); front = np.zeros((H, W, 4), np.float32)
-    put(front, np.broadcast_to(INK, (H, W, 3)), ss(8, 4, d)); put(front, c, m)
-    put(front, np.broadcast_to(INK, (H, W, 3)), .55 * m * ss(3.2, .8, np.abs(y - lip - 46)) )
-    st = np.abs(y - lip - 60); dash = (np.sin(x / 7.2) > -.1); put(front, np.broadcast_to(hexc("c9a878"), (H, W, 3)), .75 * m * ss(3.2, 1.4, st) * dash * ss(side - 16, side - 30, np.abs(x - cx)))
-    for sx, sd in ((-190, 3), (184, 5)):
-        w = 38; X = x - cx - sx - 7 * np.sin(y / 90 + sd); ds = np.abs(X) - w; on = m * ss(lip - 30, lip - 20, y)
-        put(front, np.broadcast_to(INK, (H, W, 3)), on * ss(9, 4, ds) * .9)
-        put(front, leather(H, W, 12 * np.sqrt(np.clip(-ds / w, 0, 1)) + body, on, 40 + sd, cols=[a * .82 for a in LEA]), on * ss(2, -2, ds))
-        put(front, np.broadcast_to(hexc("b08f62"), (H, W, 3)), .7 * on * ss(3, 1.2, np.abs(np.abs(X) - w + 9)) * (np.sin(y / 6.6) > 0))
-        by = 440 + sd * 2; bd = np.abs(sdbox(x, y, cx + sx - 60, by - 44, cx + sx + 60, by + 44, 20)) - 9
-        for_m = ss(1.5, -1.5, bd); hh = 20 * np.sqrt(np.clip(-bd / 9, 0, 1)); dd = light(blur(hh, 1.4), .12) @ L
-        put(front, np.broadcast_to(INK, (H, W, 3)), ss(8, 3, bd) * .95); put(front, tone(steps(dd, [.34, .5, .66, .84], .04), [hexc(q) for q in ("17181b", "33363b", "5a5e64", "8d9197", "cfd2d4")]), for_m)
-        pin = np.maximum(np.abs(x - cx - sx) - 5, np.abs(y - by) - 46); put(front, np.broadcast_to(INK, (H, W, 3)), ss(5, 2, pin)); put(front, np.broadcast_to(hexc("868a90"), (H, W, 3)), ss(1, -1, pin))
-    save(front, "pack_front.png", (W // 2, H // 2))
-
 # ------------------------------------------------------------------ dust, and the seal broken
 def puffs():
     N = 256; out = np.zeros((N, N * 4, 4), np.float32); y, x = np.mgrid[0:N, 0:N].astype(np.float32)
@@ -137,4 +88,4 @@ if __name__ == "__main__":
     turning(gold_face(), hexc("8a6220"), "coin.png")
     w = rd(os.path.join(UI, "shop", "wafer.png")); a = w[..., 3] > .5; ys, xs = np.where(a); w = w[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     turning(cv2.resize(w, (400, 400), interpolation=cv2.INTER_CUBIC), hexc("6a6e72"), "wafer.png")
-    pack(); puffs(); halves()
+    puffs(); halves()     # (the satchel is modelled: art/party/ink3d/panels/satchel.py)

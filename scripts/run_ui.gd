@@ -2318,7 +2318,6 @@ func _buy_rune(rn: Dictionary) -> void:
 	if Run.spend(rn.price):
 		Run.r.runes.append(rn.id)
 		rn.sold = true
-		Sfx.play("shop.buy")
 		UiFeel.paid({"icon": rn.id})
 	else:
 		_no_gold()
@@ -2327,7 +2326,6 @@ func _buy_rune(rn: Dictionary) -> void:
 func _buy_supply(k: String, cost: int) -> void:
 	if Run.spend(cost):
 		Run.r.supplies[k] += 1
-		Sfx.play("shop.buy")
 		UiFeel.paid({"icon": k})
 	else:
 		_no_gold()
@@ -2340,7 +2338,6 @@ func _buy_card(c: Dictionary) -> void:
 	Run.r.heroes[c.hero].deck.append(c.card)
 	Telemetry.bought(Run.r.heroes[c.hero], c.card)
 	c.sold = true
-	Sfx.play("shop.buy")
 	UiFeel.paid({"card": c.card})
 	show_merchant()
 
@@ -2352,7 +2349,6 @@ func _buy_gear(g: Dictionary) -> void:
 	it.paid_gold = int(g.price)
 	Run.r.stash.append(it)
 	g.sold = true
-	Sfx.play("shop.buy")
 	UiFeel.paid({"icon": it.id})
 	msg = "Bought. Equip it from the company screen."
 	show_merchant()
@@ -2367,7 +2363,6 @@ func _buy_relic(rl: Dictionary) -> void:
 		return
 	Run.r.relics.append(rl.id)
 	rl.sold = true
-	Sfx.play("shop.buy")
 	UiFeel.paid({"icon": rl.id})
 	show_merchant()
 
@@ -2381,7 +2376,6 @@ func _buy_flask(f: Dictionary) -> void:
 		return
 	Run.r.belt.append(f.card)
 	f.sold = true
-	Sfx.play("shop.buy")
 	UiFeel.paid({"icon": f.card})
 	show_merchant()
 
@@ -2755,7 +2749,7 @@ func _shrine_coin(from: Vector2, to: Vector2) -> void:
 	var tw := c.create_tween()
 	tw.tween_method(func(t: float): c.position = from.lerp(mid, t).lerp(mid.lerp(to, t), t) - Vector2(16, 16), 0.0, 1.0, 0.55).set_trans(Tween.TRANS_SINE)
 	# it stays in the dish, small, a little apart from the others
-	tw.tween_callback(func(): Sfx.play("shop.buy", {"vol_db": -8.0}))
+	tw.tween_callback(func(): Sfx.play("shop.buy.few", {"vol_db": -7.0}))
 	tw.tween_property(c, "scale", Vector2(0.55, 0.55), 0.15)
 	tw.parallel().tween_property(c, "position", to - Vector2(16, 16) + Vector2(randf_range(-14, 14), randf_range(-6, 2)), 0.15)
 
@@ -3137,7 +3131,7 @@ func _spoils_row(gains: Array, pos: Vector2, w: float, from := Vector2(-1, -1), 
 			var up := from - tile.pivot_offset + Vector2(0, -150)
 			var fl := tile.create_tween()
 			fl.tween_interval(i * 0.22)
-			fl.tween_callback(func(): Sfx.play("shop.buy" if String(g.icon) == "gold" else "relic.gain", {"vol_db": -6.0}))
+			fl.tween_callback(func(): Sfx.play("shop.buy.some" if String(g.icon) == "gold" else "relic.gain", {"vol_db": -6.0}))
 			fl.tween_property(tile, "modulate", Color.WHITE, 0.15)
 			fl.parallel().tween_property(tile, "position", up, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			fl.parallel().tween_property(tile, "scale", Vector2(0.55, 0.55), 0.3)

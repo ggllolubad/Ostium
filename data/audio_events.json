@@ -14870,37 +14870,44 @@
    "desc": "buying (coins counted onto wood)",
    "tier": 1,
    "files": [
-    "shop/buy/buy_01.wav"
+    "shop/buy/some/some_01.wav",
+    "shop/buy/some/some_02.wav",
+    "shop/buy/some/some_03.wav",
+    "shop/buy/some/some_04.wav",
+    "shop/buy/some/some_05.wav",
+    "shop/buy/some/some_06.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
-    0.96,
-    1.04
+    0.955,
+    1.045
    ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
+   "vol_jitter_db": 1.2,
+   "max_poly": 2,
    "cooldown": 0.03,
-   "status": "final",
-   "recipe_hash": "49174d43c5"
+   "status": "final"
   },
   "shop.sell": {
    "bus": "UI",
-   "desc": "selling (coins received)",
-   "tier": 2,
+   "desc": "wafers into the pewter dish (sell)",
+   "tier": 1,
    "files": [
-    "shop/sell/sell_03.wav"
+    "shop/sell/sell_01.wav",
+    "shop/sell/sell_02.wav",
+    "shop/sell/sell_03.wav",
+    "shop/sell/sell_04.wav",
+    "shop/sell/sell_05.wav",
+    "shop/sell/sell_06.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
-    0.96,
-    1.04
+    0.955,
+    1.045
    ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03,
-   "fallback": "reward.ostia",
-   "status": "final",
-   "recipe_hash": "e3f1350a53"
+   "vol_jitter_db": 1.2,
+   "max_poly": 2,
+   "cooldown": 0.05,
+   "status": "final"
   },
   "hub.hero.hover": {
    "bus": "UI",
@@ -24057,6 +24064,138 @@
     1.0
    ],
    "vol_jitter_db": 0.0
+  },
+  "shop.buy.few": {
+   "bus": "UI",
+   "desc": "gold counted out of a leather purse onto wood (few)",
+   "tier": 1,
+   "files": [
+    "shop/buy/few/few_01.wav",
+    "shop/buy/few/few_02.wav",
+    "shop/buy/few/few_03.wav",
+    "shop/buy/few/few_04.wav",
+    "shop/buy/few/few_05.wav",
+    "shop/buy/few/few_06.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.955,
+    1.045
+   ],
+   "vol_jitter_db": 1.2,
+   "max_poly": 2,
+   "cooldown": 0.05,
+   "status": "final"
+  },
+  "shop.buy.some": {
+   "bus": "UI",
+   "desc": "gold counted out of a leather purse onto wood (some)",
+   "tier": 1,
+   "files": [
+    "shop/buy/some/some_01.wav",
+    "shop/buy/some/some_02.wav",
+    "shop/buy/some/some_03.wav",
+    "shop/buy/some/some_04.wav",
+    "shop/buy/some/some_05.wav",
+    "shop/buy/some/some_06.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.955,
+    1.045
+   ],
+   "vol_jitter_db": 1.2,
+   "max_poly": 2,
+   "cooldown": 0.05,
+   "status": "final"
+  },
+  "shop.buy.many": {
+   "bus": "UI",
+   "desc": "gold counted out of a leather purse onto wood (many)",
+   "tier": 1,
+   "files": [
+    "shop/buy/many/many_01.wav",
+    "shop/buy/many/many_02.wav",
+    "shop/buy/many/many_03.wav",
+    "shop/buy/many/many_04.wav",
+    "shop/buy/many/many_05.wav",
+    "shop/buy/many/many_06.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.955,
+    1.045
+   ],
+   "vol_jitter_db": 1.2,
+   "max_poly": 2,
+   "cooldown": 0.05,
+   "status": "final"
+  },
+  "shop.ostia.few": {
+   "bus": "UI",
+   "desc": "lead wafers laid on wood (few)",
+   "tier": 1,
+   "files": [
+    "shop/ostia/few/few_01.wav",
+    "shop/ostia/few/few_02.wav",
+    "shop/ostia/few/few_03.wav",
+    "shop/ostia/few/few_04.wav",
+    "shop/ostia/few/few_05.wav",
+    "shop/ostia/few/few_06.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.955,
+    1.045
+   ],
+   "vol_jitter_db": 1.2,
+   "max_poly": 2,
+   "cooldown": 0.05,
+   "status": "final"
+  },
+  "shop.ostia.some": {
+   "bus": "UI",
+   "desc": "lead wafers laid on wood (some)",
+   "tier": 1,
+   "files": [
+    "shop/ostia/some/some_01.wav",
+    "shop/ostia/some/some_02.wav",
+    "shop/ostia/some/some_03.wav",
+    "shop/ostia/some/some_04.wav",
+    "shop/ostia/some/some_05.wav",
+    "shop/ostia/some/some_06.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.955,
+    1.045
+   ],
+   "vol_jitter_db": 1.2,
+   "max_poly": 2,
+   "cooldown": 0.05,
+   "status": "final"
+  },
+  "shop.ostia.many": {
+   "bus": "UI",
+   "desc": "lead wafers laid on wood (many)",
+   "tier": 1,
+   "files": [
+    "shop/ostia/many/many_01.wav",
+    "shop/ostia/many/many_02.wav",
+    "shop/ostia/many/many_03.wav",
+    "shop/ostia/many/many_04.wav",
+    "shop/ostia/many/many_05.wav",
+    "shop/ostia/many/many_06.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.955,
+    1.045
+   ],
+   "vol_jitter_db": 1.2,
+   "max_poly": 2,
+   "cooldown": 0.05,
+   "status": "final"
   }
  },
  "hero_voices": {

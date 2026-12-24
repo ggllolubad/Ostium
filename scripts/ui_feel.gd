@@ -18,6 +18,7 @@ extends RefCounted
 const DIR := "res://assets/art/ui/feel/"
 const PURSE_KEYS := ["gold", "ostia"]
 const REPEAT_MS := 1000        # a medium act this soon after another is a repeat, and smaller
+const MONEY_MS := 3000         # a sum this soon after another is heard softer
 const LATE_MS := 4000          # a press older than this did not cause what is happening now
 const GOOD := [Color("37602c"), Color("b4dca2")]    # the tint of a figure that rose: on parchment, on a dark ground
 const BAD := [Color("a5231a"), Color("f08a74")]
@@ -35,6 +36,9 @@ static var _streak := 0
 static var _groups: Array = []     # the gestures on show
 static var _pack: Node2D           # the satchel, while it is up
 static var _pack_tw: Tween
+static var _bag_end: Tween
+static var _money_n := 0            # sums heard in a row
+static var _money_ms := -100000
 static var _hush := -1
 static var _mine := true
 static var _sent := [-1, -1]
@@ -490,53 +494,151 @@ static func _lies(what: Dictionary, r: Rect2) -> Rect2:
 	return Rect2(r.position + Vector2(24, r.size.y * 0.5), Vector2.ZERO) if r.size.x > r.size.y * 2.0 else Rect2(r.get_center(), Vector2.ZERO)
 
 # ------------------------------------------------------------------ the satchel
-## The company's pack looks over the foot of the window, mouth open, and sinks again when nothing more comes.
-static func _pack_up() -> Vector2:
-	var foot := Vector2(196, Stage.SIZE.y + maxf(Stage.off.y, 0.0))
-	var up := foot - Vector2(0, 58)
-	if _pack == null or not is_instance_valid(_pack):
+## The company's bag (art/party/ink3d/panels/satchel.py: modelled leather in twelve frames). It is swung in on its strap, set
+## down at the window's foot, its flap thrown open; what was bought drops in and the leather gives; the flap falls shut and it
+## is swung away. More bought in the meantime and it stays open. bag_front.webp is only its front hide: what drops in goes
+## between the two.
+const BAG_ORIGIN := Vector2(166, 330)     # where it stands, in a frame of 340 x 392
+const BAG_K := 0.8                        # its size on the stage
+const BAG_MOUTH := Vector2(0, -112)       # the middle of its mouth, from where it stands
+const BAG_HAND := 272.0                   # how high above the ground the hand holds the strap
+const BAG_HOLD := 0.34                    # it waits this long after the last thing went in
+
+static func _bag_up() -> Vector2:
+	var rest := Vector2(186, Stage.SIZE.y + maxf(Stage.off.y, 0.0) - 34.0)
+	var fresh := _pack == null or not is_instance_valid(_pack)
+	if fresh:
 		_pack = Node2D.new()
 		_pack.set_meta("no_flair", true)
 		_stage.add_child(_pack)
-		_sprite(_pack, "pack_back.png", Vector2.ZERO, 0.46)
-		var load_ := Node2D.new()      # what drops in, between the back and the front
-		load_.name = "In"
-		_pack.add_child(load_)
-		_sprite(_pack, "pack_front.png", Vector2.ZERO, 0.46)
-		_pack.position = foot + Vector2(0, 80)
+		for n in ["Hide", "In", "Front"]:
+			var c: Node2D = Node2D.new() if n == "In" else Sprite2D.new()
+			c.name = n
+			if c is Sprite2D:
+				c.texture = load(DIR + ("bag.webp" if n == "Hide" else "bag_front.webp"))
+				c.hframes = 4
+				c.vframes = 3
+				c.centered = false
+				c.offset = -BAG_ORIGIN * 2.0
+				c.scale = Vector2.ONE * 0.5 * BAG_K
+			_pack.add_child(c)
+	var st := String(_pack.get_meta("state", "away"))
+	if st == "open":
+		return rest
 	if _pack_tw != null and _pack_tw.is_valid():
 		_pack_tw.kill()
+	_pack.set_meta("state", "open")
 	_pack_tw = _pack.create_tween()
-	_pack_tw.tween_property(_pack, "position", up, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_pack_tw.tween_interval(0.62)
-	_pack_tw.tween_property(_pack, "position", foot + Vector2(0, 84), 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	var gone := _pack
+	if fresh:
+		_bag_frame(0)
+		_bag_swing(0.0, rest)
+		_pack_tw.tween_method(_bag_swing.bind(rest), 0.0, 1.0, 0.21)
+		_pack_tw.tween_callback(_bag_frame.bind(1))
+		_pack_tw.tween_property(_pack, "scale", Vector2(1.035, 0.95), 0.03)     # it lands with its weight
+	else:                                                                      # caught as it was closing or leaving
+		_pack_tw.tween_property(_pack, "position", rest, 0.06)
+		_pack_tw.parallel().tween_property(_pack, "rotation", 0.0, 0.06)
+	for f in [3, 4, 5, 6, 7]:
+		_pack_tw.tween_callback(_bag_frame.bind(f))
+		if f == 3:
+			_pack_tw.tween_property(_pack, "scale", Vector2.ONE, 0.036)
+		else:
+			_pack_tw.tween_interval(0.036)
+	return rest
+
+static func _bag_frame(f: int) -> void:
+	if _pack != null and is_instance_valid(_pack):
+		(_pack.get_node("Hide") as Sprite2D).frame = f
+		(_pack.get_node("Front") as Sprite2D).frame = f
+
+## The bag hangs from the hand and trails it: the hand rises into view, the bag swings past and back under it. u 0 below the
+## window, 1 standing.
+static func _bag_swing(u: float, rest: Vector2) -> void:
+	if _pack == null or not is_instance_valid(_pack):
+		return
+	var arm := BAG_HAND * BAG_K
+	var e := 1.0 - pow(1.0 - u, 2.2)
+	var hand := rest + Vector2(-30.0 * (1.0 - e), 330.0 * (1.0 - e) - arm)
+	var a := deg_to_rad(46.0 * pow(1.0 - u, 0.9) * cos(PI * 0.5 * u / 0.7))      # out to one side, through, a little past, still
+	_pack.rotation = a
+	_pack.position = hand + Vector2(0, arm).rotated(a)
+
+## Something went in: the leather gives, and the bag waits a little longer.
+static func _bag_took() -> void:
+	if _pack == null or not is_instance_valid(_pack) or String(_pack.get_meta("state", "")) != "open":
+		return
+	var g := _pack.create_tween()
+	g.tween_callback(_bag_frame.bind(8))
+	g.tween_property(_pack, "scale", Vector2(1.03, 0.965), 0.04)
+	g.tween_property(_pack, "scale", Vector2.ONE, 0.08)
+	g.tween_callback(func(): if String(_pack.get_meta("state", "")) == "open": _bag_frame(7))
+	_bag_wait(BAG_HOLD)
+
+static func _bag_wait(t: float) -> void:
+	if _bag_end != null and _bag_end.is_valid():
+		_bag_end.kill()
+	_bag_end = _pack.create_tween()
+	_bag_end.tween_interval(t)
+	_bag_end.tween_callback(_bag_shut)
+
+static func _bag_shut() -> void:
+	if _pack == null or not is_instance_valid(_pack):
+		return
+	if _pack_tw != null and _pack_tw.is_valid():
+		_pack_tw.kill()
+	var bag := _pack
+	bag.set_meta("state", "shut")
+	bag.scale = Vector2.ONE
+	var rest := bag.position
+	_pack_tw = bag.create_tween()
+	for f in [[9, 0.045], [10, 0.045], [2, 0.03], [11, 0.045], [2, 0.05], [1, 0.03], [0, 0.0]]:   # it falls shut, puffs, and is lifted
+		_pack_tw.tween_callback(_bag_frame.bind(f[0]))
+		_pack_tw.tween_interval(maxf(float(f[1]), 0.001))
+	_pack_tw.tween_method(func(u: float): _bag_swing(1.0 - u, rest), 0.0, 1.0, 0.2)
 	_pack_tw.tween_callback(func():
-		gone.queue_free()
-		if _pack == gone:
+		bag.queue_free()
+		if _pack == bag:
 			_pack = null)
-	return up
 
 static func _into_pack(what: Dictionary, r: Rect2) -> void:
-	var up := _pack_up()
+	var rest := _bag_up()
 	var bag: Node2D = _pack.get_node("In")
-	var h := _ghost(bag, what, Rect2(r.position - _pack.position, r.size))
-	var a := r.get_center()        # it keeps its own way while the satchel rises under it: placed against the satchel each frame
-	var b := up + Vector2(randf_range(-22, 22), -14)
-	var mid := Vector2(lerpf(a.x, b.x, 0.55), minf(a.y, b.y - 150.0) - 24.0)
-	var small := 0.3 if what.has("card") else 36.0 / float(what.get("px", 52.0))
+	var h := _ghost(bag, what, Rect2(Vector2.ZERO, r.size))
+	var a := r.get_center()        # it goes its own way while the bag swings in under it: placed against the bag each frame
+	var b := rest + BAG_MOUTH * BAG_K + Vector2(randf_range(-26, 26), 0)
+	var mid := Vector2(lerpf(a.x, b.x, 0.6), minf(a.y, b.y - 190.0) - 24.0)
+	var small := 0.27 if what.has("card") else 36.0 / float(what.get("px", 52.0))
+	h.global_position = a
+	_bag_wait(1.2)
 	var tw := h.create_tween()
 	tw.tween_method(func(u: float):
-		h.position = a.lerp(mid, u).lerp(mid.lerp(b, u), u) - bag.global_position
-		h.rotation = 0.35 * u * signf(a.x - b.x) * -1.0
-		h.scale = Vector2.ONE * lerpf(1.0, small, minf(u * 1.35, 1.0)), 0.0, 1.0, 0.42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tw.tween_property(h, "position", Vector2(b.x - up.x, 70.0), 0.09).set_ease(Tween.EASE_IN)
+		h.global_position = a.lerp(mid, u).lerp(mid.lerp(b, u), u)
+		h.global_rotation = 0.35 * u * signf(a.x - b.x) * -1.0
+		h.scale = Vector2.ONE * lerpf(1.0, small, minf(u * 1.35, 1.0)), 0.0, 1.0, 0.44).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(h, "position", Vector2(b.x - rest.x, -34.0 * BAG_K), 0.08).set_ease(Tween.EASE_IN)
+	tw.tween_callback(_bag_took)
 	tw.tween_callback(h.queue_free)
+
+# ------------------------------------------------------------------ what money sounds like
+## Coins (or the order's wafers) heard for a sum: few, some or a small pour, six takes of each and never the same twice in a
+## row (audio.gd). Sums that follow within three seconds are heard softer and smaller each time, so buying a stall out is one
+## long murmur and not eight bright rattles. Takes: tools/audio/coins.py.
+## `back`: money coming in, into the pewter dish.
+static func money_sound(amount: int, ostia := false, delay := 0.0, back := false) -> void:
+	var now := Time.get_ticks_msec()
+	_money_n = _money_n + 1 if now - _money_ms < MONEY_MS else 0
+	_money_ms = now
+	var size := (0 if amount <= 15 else (1 if amount <= 60 else 2)) - mini(_money_n, 2)
+	Sfx.play("shop.sell" if back else "shop.%s.%s" % ["ostia" if ostia else "buy", ["few", "some", "many"][maxi(size, 0)]],
+		{"vol_db": -2.2 * mini(_money_n, 3), "delay": delay if full() else 0.0})
 
 # ================================================================== the acts
 ## Bought at a stall: coins from the purse to the price, the thing into the satchel. `what`: {"icon": id} or {"card": id}.
 static func paid(what := {}, purse := "gold") -> void:
 	hush()
+	if not what.is_empty():        # what left the purse since its figure was last shown
+		var has := int(Run.r.get("gold", 0)) if purse == "gold" else int(Run.meta.get("ostia", 0))
+		money_sound(absi(int(_seen.get(purse, has)) - has), purse == "ostia", 0.26)
 	var k := _begin()
 	if k <= 0.0 or not _fresh():
 		return

@@ -280,6 +280,7 @@ func play(id: String, opts := {}) -> Node:
 	act.append(p)
 	_active[rid] = act
 	var delay := float(opts.get("delay", 0.0))
+	p.set_meta("due", Time.get_ticks_msec() + int(delay * 1000.0) + 30)   # spoken for until it starts
 	if delay > 0.0:
 		get_tree().create_timer(delay).timeout.connect(func(): if is_instance_valid(p): p.play())
 	else:
@@ -319,7 +320,7 @@ func _make_player(bus: String) -> AudioStreamPlayer:
 func _free_player(bus: String, positional: bool) -> Node:
 	if positional:
 		for p in _pool2d:
-			if not p.playing:
+			if not p.playing and Time.get_ticks_msec() >= int(p.get_meta("due", 0)):
 				return p
 		if _pool2d.size() < 24:
 			var p2 := AudioStreamPlayer2D.new()
@@ -332,7 +333,7 @@ func _free_player(bus: String, positional: bool) -> Node:
 		return _oldest(_pool2d)
 	var arr: Array = _pool.get(bus, [])
 	for p in arr:
-		if not p.playing:
+		if not p.playing and Time.get_ticks_msec() >= int(p.get_meta("due", 0)):
 			return p
 	if arr.size() < int(POOL.get(bus, 8)):
 		var np := _make_player(bus)

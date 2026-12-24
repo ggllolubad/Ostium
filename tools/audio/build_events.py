@@ -216,7 +216,10 @@ def build():
     E["hub.hero.select"] = ev("UI", "selecting a hero in the garth", 1)
     E["hub.church"] = ev("SFX", "entering the church toward the doors", 1)
     E["shop.buy"] = ev("UI", "buying (coins counted onto wood)", 1)
-    E["shop.sell"] = ev("UI", "selling (coins received)", 2, fallback="reward.ostia")
+    E["shop.sell"] = ev("UI", "selling (wafers into the pewter dish)", 2, fallback="reward.ostia")
+    for size, what in (("few", "one or two"), ("some", "three or four"), ("many", "a small pour")):   # takes: coins.py
+        E["shop.buy." + size] = ev("UI", "gold counted onto wood: " + what, 1)
+        E["shop.ostia." + size] = ev("UI", "ostia wafers laid on wood: " + what, 1, fallback="shop.buy." + size)
     E["hub.hero.hover"] = ev("UI", "hovering a hero in the garth", 2, cooldown=0.08, fallback="hub.building.hover")
     E["hub.building.exit"] = ev("SFX", "leaving a building back to the garth", 2, fallback="hub.building.enter")
     E["shop.cant_afford"] = ev("UI", "not enough Ostia", 1)

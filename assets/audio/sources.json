@@ -2023,6 +2023,30 @@
   ],
   "synth": []
  },
+ "hub.saint.answer": {
+  "sources": [],
+  "synth": [
+   "tools/audio/saints.py (synthesised: stone modes, scrape, additive bell; no library audio)"
+  ]
+ },
+ "hub.saint.press": {
+  "sources": [],
+  "synth": [
+   "tools/audio/saints.py (synthesised: stone modes, scrape, additive bell; no library audio)"
+  ]
+ },
+ "hub.saint.reset": {
+  "sources": [],
+  "synth": [
+   "tools/audio/saints.py (synthesised: stone modes, scrape, additive bell; no library audio)"
+  ]
+ },
+ "hub.saint.wrong": {
+  "sources": [],
+  "synth": [
+   "tools/audio/saints.py (synthesised: stone modes, scrape, additive bell; no library audio)"
+  ]
+ },
  "infirmary.treat": {
   "sources": [
    "2015/RDGSFX007 - Rips and Tears v.2/RIPS AND TEARS Paper Bag Rips 05.wav",
@@ -4441,10 +4465,28 @@
   "synth": []
  },
  "shop.buy": {
-  "sources": [
-   "2015/Varazuvi - California Foley/coins2.wav"
-  ],
-  "synth": []
+  "sources": [],
+  "synth": [
+   "tools/audio/coins.py"
+  ]
+ },
+ "shop.buy.few": {
+  "sources": [],
+  "synth": [
+   "tools/audio/coins.py"
+  ]
+ },
+ "shop.buy.many": {
+  "sources": [],
+  "synth": [
+   "tools/audio/coins.py"
+  ]
+ },
+ "shop.buy.some": {
+  "sources": [],
+  "synth": [
+   "tools/audio/coins.py"
+  ]
  },
  "shop.cant_afford": {
   "sources": [
@@ -4453,12 +4495,29 @@
   ],
   "synth": []
  },
+ "shop.ostia.few": {
+  "sources": [],
+  "synth": [
+   "tools/audio/coins.py"
+  ]
+ },
+ "shop.ostia.many": {
+  "sources": [],
+  "synth": [
+   "tools/audio/coins.py"
+  ]
+ },
+ "shop.ostia.some": {
+  "sources": [],
+  "synth": [
+   "tools/audio/coins.py"
+  ]
+ },
  "shop.sell": {
-  "sources": [
-   "2015/Eiravaein Works - Vaeyan II/Apparel,bracelet,silver,ceramic,glass,leather,adjusting,clamorous,alternate.M.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav"
-  ],
-  "synth": []
+  "sources": [],
+  "synth": [
+   "tools/audio/coins.py"
+  ]
  },
  "status": {
   "sources": [
@@ -5177,29 +5236,5 @@
    "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/MAGAngl_Magic Light Spell Enchantment Potion Effect Tonal Bright 03_ESM_FG2.wav"
   ],
   "synth": []
- },
- "hub.saint.press": {
-  "sources": [],
-  "synth": [
-   "tools/audio/saints.py (synthesised: stone modes, scrape, additive bell; no library audio)"
-  ]
- },
- "hub.saint.wrong": {
-  "sources": [],
-  "synth": [
-   "tools/audio/saints.py (synthesised: stone modes, scrape, additive bell; no library audio)"
-  ]
- },
- "hub.saint.reset": {
-  "sources": [],
-  "synth": [
-   "tools/audio/saints.py (synthesised: stone modes, scrape, additive bell; no library audio)"
-  ]
- },
- "hub.saint.answer": {
-  "sources": [],
-  "synth": [
-   "tools/audio/saints.py (synthesised: stone modes, scrape, additive bell; no library audio)"
-  ]
  }
 }

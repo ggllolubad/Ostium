@@ -22,6 +22,9 @@ func _initialize() -> void:
 	root.add_child(m)
 	await process_frame
 	Tutor.set_enabled(false)
+	if OS.get_environment("NO_MUSIC") != "":     # to hear and measure the acts alone
+		Sfx.set_volume("Music", 0.0, false)
+		Sfx.set_volume("Ambience", 0.0, false)
 	if m.hub.title_ui:
 		m.hub.title_ui.queue_free()
 		m.hub.title_ui = null
@@ -265,3 +268,50 @@ func _end() -> void:
 	note("a world cleared")
 	m.run_ui.show_end()
 	await fr(60)
+
+## The stall bought out: eight things one after another, at a player's pace.
+func _buyout() -> void:
+	await _run()
+	Run.r.gold = 900
+	UiFeel.seen("gold", 900)
+	m.run_ui.show_merchant()
+	await fr(45)
+	await click(on(cards(m.run_ui.screen)[1]), "1 card")
+	await fr(16)
+	var st: Dictionary = Run.merchant_stock()
+	await click(ware(st.gear[0].item.id), "2 gear")
+	await fr(9)
+	await click(ware(st.flasks[0].card), "3 flask")
+	await fr(9)
+	await click(ware("food"), "4 bread", 7)
+	await fr(6)
+	await click(ware("light"), "5 candles", 5)
+	await fr(6)
+	await click(ware("medicine"), "6 tincture", 5)
+	await fr(6)
+	await click(ware("tools"), "7 tools", 5)
+	await fr(6)
+	await click(on(cards(m.run_ui.screen)[3]), "8 card")
+	await fr(60)
+	await click(ware("food"), "after a rest")
+	await fr(55)
+
+## One keeper: three things bought from Brother Fenn and one sold back.
+func _almonry() -> void:
+	m.run_ui.visible = false
+	Run.r = {}
+	SaveIO.remove(Run.run_path())
+	Run.meta.ostia = 900
+	UiFeel.seen("ostia", 900)
+	for id in ["w_templar_hammer", "a_brigandine"]:
+		Run.meta.armoury.append({"id": id, "runes": []})
+	Abbey.save()
+	m.hub.visible = true
+	m.hub.input_on = true
+	await _panel("almonry")
+	for i in 3:
+		await click(on(find(m.hub.panel.body, "waits in the armoury")), "fenn %d" % (i + 1), 6)
+		await fr(12)
+	await fr(10)
+	await click(on(find(m.hub.panel.body, "Fenn pays")), "fenn sell")
+	await fr(40)

@@ -18,6 +18,11 @@ func wait(n := 3) -> void:
 func secs(s: float) -> void:
 	await create_timer(s).timeout
 
+## Everything in the tree but the sound director's pool of players, which grows to eight and stays.
+func _nodes() -> int:
+	var a := root.get_node_or_null("Audio")
+	return get_node_count() - (a.get_child_count() if a != null else 0)
+
 ## The first button on show whose text, tooltip or tag holds `word`.
 func _find(n: Node, word: String) -> Control:
 	for c in n.get_children():
@@ -84,7 +89,7 @@ func _initialize() -> void:
 	_press(_ware(ui, "food"))   # the first one, for the count of nodes to stand on
 	await secs(2.2)
 	var g0 := int(Run.r.gold)
-	var n0 := get_node_count()
+	var n0 := _nodes()
 	for i in 50:
 		_press(_ware(ui, "food"))
 		await wait(1 + i % 3)
@@ -92,7 +97,7 @@ func _initialize() -> void:
 	ok(UiFeel._groups.size() <= 2, "never more than one gesture and the one leaving (%d)" % UiFeel._groups.size())
 	await secs(2.2)
 	ok(UiFeel.alive() == 0, "nothing left on the layer after fifty purchases (%d)" % UiFeel.alive())
-	ok(absi(get_node_count() - n0) <= 4, "nothing left in the tree (%d nodes before, %d after)" % [n0, get_node_count()])
+	ok(absi(_nodes() - n0) <= 4, "nothing left in the tree (%d nodes before, %d after)" % [n0, _nodes()])
 	ok(_gold_label(ui).text == str(int(Run.r.gold)), "the purse shows the true sum (%s)" % _gold_label(ui).text)
 
 	# --- a roll taken up again by a redrawn screen, and its end
@@ -130,7 +135,28 @@ func _initialize() -> void:
 		_press(_ware(ui, "food"))
 		await wait(3)
 		var ids: Array = a.history.map(func(h): return String(h.id))
-		ok(ids.count("shop.buy") == 1 and not ids.has("ui.press"), "a purchase is heard once (%s)" % str(ids))
+		var paid := ids.filter(func(i): return i.begins_with("shop.buy"))
+		ok(paid.size() == 1 and not ids.has("ui.press"), "a purchase is heard once (%s)" % str(ids))
+		# eight in a row: never the same take twice running, each no louder than the last; the bag opens once and stays open
+		await secs(3.2)
+		Run.r.gold = 5000
+		UiFeel.seen("gold", 5000)
+		ui.show_merchant()
+		a.history.clear()
+		var bags := {}
+		for i in 8:
+			_press(_ware(ui, "medicine"))
+			await secs(0.3)
+			if UiFeel._pack != null:
+				bags[UiFeel._pack.get_instance_id()] = String(UiFeel._pack.get_meta("state"))
+		var files: Array = a.history.filter(func(h): return String(h.id).begins_with("shop.buy")).map(func(h): return String(h.file))
+		var twice := false
+		for i in range(1, files.size()):
+			twice = twice or files[i] == files[i - 1]
+		ok(files.size() == 8 and not twice and not files.has(""), "eight purchases, eight sounds, no take twice running (%s)" % str(files.map(func(f): return f.get_file())))
+		ok(bags.size() == 1 and bags.values() == ["open"], "one bag, open all the while (%s)" % str(bags.values()))
+		await secs(1.6)
+		ok(UiFeel._pack == null and UiFeel.alive() == 0, "then it is shut and carried off (%d)" % UiFeel.alive())
 
 	# --- nothing on the layer takes the mouse: a real click lands on the button under a seal and a satchel
 	var hits := [0]
@@ -236,7 +262,7 @@ func _initialize() -> void:
 	m.hub.show_room("cellarium")
 	m.hub.open_panel("cellarium")
 	await secs(1.4)
-	n0 = get_node_count()
+	n0 = _nodes()
 	for i in 50:
 		var p: ShopPanel = m.hub.panel
 		var w := _find(p.body, "Put one back") if i % 2 == 1 else _find(p.body, "Up to")
@@ -244,7 +270,7 @@ func _initialize() -> void:
 		_press(w)
 		await wait(1 + i % 3)
 	await secs(2.0)
-	ok(UiFeel.alive() == 0 and absi(get_node_count() - n0) <= 4, "nothing left after fifty acts in the cellar (%d; %d and %d nodes)" % [UiFeel.alive(), n0, get_node_count()])
+	ok(UiFeel.alive() == 0 and absi(_nodes() - n0) <= 4, "nothing left after fifty acts in the cellar (%d; %d and %d nodes)" % [UiFeel.alive(), n0, _nodes()])
 	ok(m.hub.panel.ostia_l.text == "%d ostia" % int(Run.meta.ostia), "the dish shows the true sum (%s)" % m.hub.panel.ostia_l.text)
 	print("PASS" if fails == 0 else "%d failed" % fails)
 	quit(0 if fails == 0 else 1)
