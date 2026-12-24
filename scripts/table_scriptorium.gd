@@ -216,6 +216,8 @@ func _flow(paras: Array, r: Rect2, r2: Rect2, fs: int, big := 0) -> void:
 	while not rest.is_empty() and rest[0] == "":
 		rest.pop_front()
 	l.text = "\n".join(rest if over else paras.slice(0, n))
+	l.position = r2.position if over else r.position
+	l.size = r2.size if over else r.size
 
 func _tall_at(l: RichTextLabel, p: Array, fs: int) -> float:
 	for k in ["normal_font_size", "italics_font_size", "bold_font_size"]:
@@ -295,7 +297,7 @@ func _page_bestiary() -> void:
 		return
 	var fk: Array = Abbey.codex_foe(k)
 	_title(e.name, r)
-	_under("%s · %s · met %d, slain %d" % [Data.WORLDS[e.world].name, KINDS.get(e.get("tier", "foe"), "foe"), int(fk[0]), int(fk[1])], r)
+	_under("%s · %s · met %d, slain %d" % [Data.WORLDS.get(e.world, {}).get("name", "The Crypt"), KINDS.get(e.get("tier", "foe"), "foe"), int(fk[0]), int(fk[1])], r)
 	var paras: Array = Array(_codex_moves(e, d).split("\n"))
 	var foot := 620.0 if d >= 3 else 588.0
 	var tall := 0.0              # what the account leaves free goes to the drawing
@@ -328,7 +330,7 @@ func _page_bestiary() -> void:
 			if res[el] is float or res[el] is int:
 				how = "resist" if float(res[el]) < 1.0 else "weak"
 			parts.append(String({"resist": "it resists %s", "weak": "it is weak to %s", "immune": "%s does nothing"}.get(how, "%s: " + how)) % str(el).capitalize())
-		var c := _t("Courses: " + (("; ".join(parts) + ".") if not parts.is_empty() else "no element troubles it more than another."), Vector2(r[0], r[1] + 626), Vector2(r[2], 46), 18, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+		var c := _t("Courses: " + (("; ".join(parts) + ".") if not parts.is_empty() else "no element troubles it more than another."), Vector2(r[0] + 46, r[1] + 624), Vector2(r[2] - 92, 50), 18, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
 		c.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		c.add_theme_constant_override("line_spacing", -4)
 	else:

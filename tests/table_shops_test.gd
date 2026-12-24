@@ -350,6 +350,12 @@ func _all() -> String:
 			o += l.get_parsed_text() + "\n"
 	return o
 
+func _whole() -> bool:
+	for l in P.words.find_children("*", "RichTextLabel", true, false):
+		if not l.is_queued_for_deletion() and l.visible and (l as RichTextLabel).get_content_height() > l.size.y + 3.0:
+			return false
+	return true
+
 func _do_scriptorium() -> void:
 	var ks: Array = Data.WORLDS.drowned.foes
 	var o := int(d.ostia)
@@ -372,10 +378,47 @@ func _do_scriptorium() -> void:
 	P.refresh()
 	await fr()
 	var a := _all()
+	ok(_whole(), "nothing written is cut off")
 	ok((P as TableScriptorium).more and await press_tip("over the leaf") and (P as TableScriptorium).over and _all() != a and await press_tip("Turn back") and _all() == a, "a long page goes on over the leaf, and back")
 	var last: Dictionary = Data.ENEMIES.burning_lung.phases.back()
 	await press_tip("over the leaf")
-	ok(_all().contains(String(last.text).left(30)), "to the last of its phases")
+	ok(_all().contains(String(last.text).left(30)) and _whole(), "to the last of its phases")
+	var long := []
+	for k in Data.ENEMIES:
+		d.codex.foes[k] = [9, 9]
+		for side in [false, true]:
+			P.sel = {"kind": "foe", "key": k}
+			(P as TableScriptorium).over = side
+			P.refresh()
+			if not _whole():
+				long.append(k)
+	ok(long.is_empty(), "every foe's account has its place on the page (%s)" % ", ".join(long.slice(0, 8)))
+	for id in Tutor.data().order:
+		P.tab = "lessons"
+		for side in [false, true]:
+			P.sel = {"kind": "lesson", "id": id}
+			(P as TableScriptorium).over = side
+			P.refresh()
+			if not _whole():
+				long.append(id)
+	ok(long.is_empty(), "and every tip (%s)" % ", ".join(long.slice(0, 8)))
+	P.tab = "worlds"
+	d.doors = Data.STORY.order.duplicate()
+	d.cleared = Data.STORY.order.duplicate()
+	for k in Data.STORY.order:
+		for t in ["worlds", "truth"]:
+			P.tab = t
+			P.sel = {"kind": "world" if t == "worlds" else "page", "key": k}
+			P.refresh()
+			if not _whole():
+				long.append(t + " " + k)
+	ok(long.is_empty(), "and every world and page of the Truth (%s)" % ", ".join(long.slice(0, 8)))
+	d.doors = ["drowned"]
+	d.cleared = []
+	P.tab = "bestiary"
+	P.sel = {}
+	P.refresh()
+	await fr()
 	for t in [["ledger", "cards earned"], ["worlds", "Fifteen doors"], ["truth", "Every Tooth"], ["chronicle", "Descents begun"], ["lessons", "Every tip"]]:
 		ok(await press("tab:" + t[0]) and P.tab == t[0] and _all().contains(t[1]) and P.pieces.any(func(p): return p.key == "tab:%s:on" % t[0]), "the tongue opens %s" % t[0])
 	ok(P.pieces.filter(func(p): return String(p.key).ends_with(":l")).size() == 5, "what was turned past lies at the left")
