@@ -1,0 +1,60 @@
+          at: GDScript::reload (res://scripts/ui_unit.gd:182)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/main.gd:-1)
+ERROR: Failed to load script "res://scripts/main.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript.cpp:2936)
+ok   a room with its floor uses it, another keeps the sheets
+FAIL three cards for the first hero
+FAIL the others' packs wait face down
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array[Node]')
+          at: take (res://tests/spoils_test.gd:88)
+FAIL the card taken is in the deck
+FAIL the next hero's cards are turned over
+FAIL nothing can be taken
+FAIL Press on asks once while a hero has not chosen
+FAIL pressed again it leaves the cards
+ok   and the chart is next
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array[Node]')
+          at: take (res://tests/spoils_test.gd:88)
+FAIL a fallen hero is not asked
+FAIL gear, rune and relic lie there
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array[Node]')
+          at: take (res://tests/spoils_test.gd:88)
+FAIL they still lie there when the cards are gone
+FAIL pressing on
+FAIL gear nobody took is in the pack
+FAIL so are the relic and the rune
+FAIL nothing is owed any more
+FAIL gear can be given at once
+FAIL and is worn, not packed
+FAIL the cards still wait
+FAIL a relic can be left lying
+ok   only as many relics lie there as can be carried
+FAIL the cap holds
+SCRIPT ERROR: Invalid access to property or key 'picks' on a base object of type 'Dictionary'.
+          at: pages (res://tests/spoils_test.gd:159)
+FAIL one may go on past the cards
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array[Node]')
+          at: take (res://tests/spoils_test.gd:88)
+FAIL a level is chosen before the company goes on
+SCRIPT ERROR: Invalid access to property or key 'picks' on a base object of type 'Dictionary'.
+          at: levels (res://tests/spoils_test.gd:180)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array[Node]')
+          at: take (res://tests/spoils_test.gd:88)
+ok   a reload owes the same
+ok   it opens on the floor again and pays no gold twice
+ok   with the same things lying there
+ok   the camp waits behind the spoils
+FAIL then the camp opens
+ok   a ruler's spoils lie there
+ok   and their thing, if it is drawn
+FAIL and the descent ends after them
+ok   the setting brings the old sheets back
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array[Node]')
+          at: take (res://tests/spoils_test.gd:88)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array[Node]')
+          at: take (res://tests/spoils_test.gd:88)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array[Node]')
+          at: take (res://tests/spoils_test.gd:88)
+FAIL floor and sheets give the same: [[[0, 0, 0], 0, 0, 5, "map"], [[1, 1, 1], 1, 1, 0, "map"]]
+24 failed
