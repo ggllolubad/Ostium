@@ -1,0 +1,2 @@
+T=/home/claude/team/tmp/spoils; cd $T; python3 camp_bg.py cbg_field.png r/N_nave.png camp_field.json; python3 camp_bg.py cbg_way.png r/N_crypt_vault.png camp_way.json
+cd /home/claude/play; timeout 400 /home/claude/team/r --godot xvfb-run -a -s "-screen 0 2560x1600x24" /home/claude/godot/Godot_v4.3-stable_linux.x86_64 --path . --rendering-driver opengl3 --script $T/gd/camp.gd -- $T "$@" 2>&1 | grep -E "saved|ERROR|at: .*gd" | grep -v "status < 0"

@@ -1,0 +1,3 @@
+# ht.sh <test names>: headless tests in the test copy with my files
+cd /home/claude/ostium; for f in scripts/spoils_*.gd scripts/card_lie.gd shaders/card_lie*.gdshader tests/spoils_*.gd; do cmp -s $f /home/claude/play/$f || cp -p $f /home/claude/play/$f; done
+cd /home/claude/play; for t in "$@"; do timeout 240 /home/claude/team/r --godot /home/claude/godot/Godot_v4.3-stable_linux.x86_64 --headless --path . --script res://tests/$t.gd > /tmp/ht_$t.log 2>&1; echo "== $t rc $? ok $(grep -c '^ok ' /tmp/ht_$t.log)"; grep -E "FAIL|SCRIPT ERROR|Parse Error|at: .*gd:|passed|failed" /tmp/ht_$t.log | head -${N:-14}; done

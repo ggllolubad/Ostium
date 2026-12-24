@@ -4,7 +4,10 @@ extends SceneTree
 ## Saves <room>_<what>_0 (just fought), _fall1.._fall3 (the camera on its way), _a (it lies there), _hover, _b (the next hero), _c (everybody has chosen).
 var m: Node
 var out := ""
+## SHOT_FEW=1: only the two that show a floor with everything on it, _a and _c
 func snap(n: String) -> void:
+	if OS.get_environment("SHOT_FEW") != "" and not (n.ends_with("_a") or n.ends_with("_c")):
+		return
 	await process_frame
 	await process_frame
 	root.get_texture().get_image().save_jpg(out.path_join(n + ".jpg"), 0.93)

@@ -58,10 +58,12 @@ var gold_l: Label
 var busts := {}                # hero index -> where their portrait is
 
 static var _things := {}
+## Floors that were looked at with cards on them, and hold. Every other drawn floor waits (art/process/handover/end_of_fight_and_camp.md); --all-floors shows them.
+const SEEN := ["belfry", "barrow_mound", "brine_grotto", "throne__drowned_king"]
 
 # ================================================================== whether, and the way in
 static func on(r: String) -> bool:
-	return r != "" and bool(UiStyle.settings.get("spoils_floor", true)) and not OS.get_cmdline_user_args().has("--old-spoils") and ResourceLoader.exists(DIR + r + "/floor.webp")
+	return r != "" and bool(UiStyle.settings.get("spoils_floor", true)) and not OS.get_cmdline_user_args().has("--old-spoils") and (SEEN.has(r) or OS.get_cmdline_user_args().has("--all-floors")) and ResourceLoader.exists(DIR + r + "/floor.webp")
 
 ## The floor for this fight: the room's, or for a ruler the one where a thing of theirs lies ("throne__drowned_king").
 static func room_of(n: Dictionary) -> String:
@@ -847,6 +849,11 @@ func _loot_words() -> void:
 
 ## What a thing does, wrapped to its place. Under the cards two lines are all there is room for: the rest is on its tip, and whole once the cards are gone.
 func _lines(t: String, at: Vector2, fs: int, w: float, most: int) -> Label:
+	# no single word left over in the last line: as narrow as the same number of lines allows
+	var tall := UiStyle.font_it.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_CENTER, w, fs).y
+	while w > 120.0 and UiStyle.font_it.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_CENTER, w - 10.0, fs).y <= tall:
+		w -= 10.0
+	w += 6.0
 	var l := UiStyle.label(t, fs, UiStyle.font_it, CREAM)
 	l.add_theme_color_override("font_outline_color", Color(0.03, 0.02, 0.02, 0.86))
 	l.add_theme_constant_override("outline_size", 7)
