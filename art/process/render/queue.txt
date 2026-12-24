@@ -6,5 +6,7 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd fl_m1 python3 tools/art/spoils_floors.py throne__drowned_king
-cmd fl_m2 python3 tools/art/spoils_floors.py barrow_mound brine_grotto belfry
+cmd mk5b_fig mkdir -p art/process/refs/merchant/m5 /tmp/o && python3 tools/art/merchant/man.py 0 1.0 330 40 1270 900 /tmp/o/fig && python3 art/process/refs/merchant/src/pv5.py /tmp/o/fig art/process/refs/merchant/m5/fig.jpg
+cmd mk5b_open mkdir -p art/process/refs/merchant/m5 /tmp/o && python3 tools/art/merchant/man.py 1 .8 480 80 1120 960 /tmp/o/open && python3 art/process/refs/merchant/src/pv5.py /tmp/o/open art/process/refs/merchant/m5/open.jpg
+cmd merchant_still2 python3 art/abbey_mock/ink3/table_merchant.py still
+cmd merchant_arrive python3 art/abbey_mock/ink3/table_merchant.py arrive
