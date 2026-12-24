@@ -121,3 +121,12 @@ thing fixed to it. `helix(...)` a stair on the wall; `domeStone` + `domeIn` a do
 - Rooms with windows or an open roof: answer `{distance outside, WALL}` at the very top of `map` once a point is a metre outside the shell. Light rays run far out, and each
   step there costs as much as one inside: this halved the time.
 - The sun through a window comes in low (`SUN_DIR` y .4): give it `sunk` 3 or its pattern on the floor is lost beside the lamps.
+
+## The light on the fighters (tools/art/stage_light.py, 2026-12-23)
+The figures take the room's own light. `room3/stage_light.h` walks the finished scene once more and measures, over the plane the fighters stand on (Z 6.3, feet at y 424), what light comes from
+right, left, above, below, in front and behind, from the sun and lamps with their shadows and off every wall, floor and glowing thing round about; how lit the air is; what the floor is like. The result is
+`data/rooms/<room>_stage.json`; `rooms_fast.py` makes it with every room. Alone: `python3 tools/art/stage_light.py <room>` (10 s), all on GitHub: `render 'cmd stagelight python3 tools/art/stage_light.py --all'`.
+**A room whose scene or `look` changed must be measured again**, or its figures stand in the old light.
+- So a lamp you put in for the walls also falls on people. A lamp on our side of the stage without shadows lights all faces alike and flattens them; one strong light from the side or from behind seats them best.
+- The measure of brightness is a white card stood on the stage and drawn by the pen. If figures look wrong, change the room's lamps, not the shader.
+- Snow or rain in `streaks` that falls over the whole stage near the eye (a box wider than 10 m that begins nearer than 6.5) also falls in front of the fighters.
