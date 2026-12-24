@@ -48,18 +48,12 @@ Cole, 2026-12-24, on the Cellarium and Almonry tables: "no notes on the tables, 
 - A relic in the case that is not known lies in a veil; more than 18 make a second tray (the arrows by "The relic case"). The lid shows the Teeth brought home, as the old panel did.
 - Left open: from the door one square lies on the cloth, however many the company may carry (the pictures of the way in know no save); a parchment note can cover the cloth's hem (tooltips are the whole game's).
 
-## Infirmarium: half built by shops1, taken over by `shops4` (2026-12-24, 11:20)
-Drawn and written, **nothing of it has run in the game yet** and no finals are drawn. Do not start over; go on from here:
-- `table_infirmarium_lay.py` writes table.json (all places). `table_infirmarium.py`: board, patient's sheet, three remedies, slips on pegs, instruments, daybook, mortar as till, Wenna's bare arms. `table_bones.py`: the Wound Man as solids pressed flat, so the room's pen draws him; `regions()` gives what the game washes red (in table.json as `hurt`). `tools/art/items3d/ward.py`: the patients' slips (`ward_*`, `ward_on_*`).
-- `table_infirmarium_keeper.webp/.json` and `data/stage/table_infirmarium.json` are made. Her own little bench is left out by `HIDE` (room.json `live.hide`).
-- `scripts/table_infirmarium.gd`: every function of the old panel (patients by need, pages, stress, hurts with Treat on the slip or on the body, ease, dread, mend, daybook). Not compiled, not tested. Still to do: its line in `TableSet.SHOPS` (only together with the pictures), `_do_infirmarium` in the test, `ACTS` and a seed with hurt heroes in `table_look.gd`.
-- Seen in the last drafts, to mend first: the pan of coals lies over its tag (remedies about 15 px higher); the bandage round the splints is thin strips on edge and must lie flat; the black in the Dread's phial does not show; a strap's end lies across the rolled bandages; the bone roll's end is a loose oval; ink on the splints in the room picture is too heavy.
-- Good and to be kept: the Wound Man, the layout, the hands, the room picture's light.
+## Infirmarium: built (`shops4`): see shop_tables_4.md
 
 ## The five still to build
 | Shop | Table | What it sells or does |
 |---|---|---|
-| Infirmarium (Wenna): see above | her treatment table, made real; the Wound Man as a sheet of paper on it, instruments and draughts with tags | ease stress, lift dread, mend injuries, by patient |
+| Infirmarium (Wenna): built, see shop_tables_4.md | her treatment table, made real; the Wound Man as a sheet of paper on it, instruments and draughts with tags | ease stress, lift dread, mend injuries, by patient |
 | Guesthouse (Hosteller) | small board: open guest book, keys on hooks for beds, three letters for the strangers | recruits, beds, hero sheet, leave behind |
 | Scriptorium (Lucan) | a real sloping desk, today's pages in the open book | the Codex, the Album, a study for 40 |
 | Chapter House (Aldric) | his ledger table: three books in a stack, a chosen deck dealt out as real cards | works, vows, callings, decks |
