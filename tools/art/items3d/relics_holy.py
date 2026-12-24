@@ -41,14 +41,14 @@ def _(b):
 @model('rl_grave_dirt_locket', turn=10, size=1.04)
 def _(b):
     """a silver locket sprung open, the lower shell heaped with grave earth, some of it spilled over the rim"""
-    s = ('#d4d9e4', '#7c808c'); b.steel(pot(shell_of([(.030, 0), (.046, .003), (.055, .010), (.058, .018), (.058, .023)], .0062), .0004, 2, 56), .0, s); lid = pot(shell_of([(.024, 0), (.044, .0025), (.054, .008), (.058, .016)], .0058), .0004, 3, 56); b.steel(lid.rot('x', 122).move(0, .052, .082), .0, s); i = grid(lambda u, v: (np.cos(u * TAU) * .047 * v, .0072 + .0020 * v ** 4, np.sin(u * TAU) * .047 * v), 48, 6, wrapu=True); i.T = i.V.copy(); b.add(i.rot('x', 122).move(0, .052, .082), 'sheet', '#aab2c0', '#7e8694', (0, 0, 0, .5), shine=.8, gloss=12); b.steel(add([turned([(.0062, -.017), (.0062, .017)], 0, 12).move(0, .0215, .0600)]), .0, s); b.steel(add([ringy((0, .0100, -.076), .0135, .0044, 'y', 22), turned([(.0066, -.007), (.0066, .007)], 0, 10).rot('y', 90).move(0, .0125, -.0600)]), .0, s); q = rng(8)
+    s = ('#d4d9e4', '#7c808c'); b.steel(pot(shell_of([(.030, 0), (.046, .003), (.055, .010), (.058, .018), (.058, .023)], .0062), .0004, 2, 56), .0, s); lid = pot(shell_of([(.024, 0), (.044, .0025), (.054, .008), (.058, .016)], .0058), .0004, 3, 56); lid.T = lid.V.copy(); b.steel(lid.rot('x', 122).move(0, .052, .082), .0, s); i = grid(lambda u, v: (np.cos(u * TAU) * .047 * v, .0072 + .0020 * v ** 4, np.sin(u * TAU) * .047 * v), 48, 6, wrapu=True); i.T = i.V.copy(); b.add(i.rot('x', 122).move(0, .052, .082), 'sheet', '#aab2c0', '#7e8694', (0, 0, 0, .5), shine=.8, gloss=12); b.steel(add([turned([(.0062, -.017), (.0062, .017)], 0, 12).move(0, .0215, .0600)]), .0, s); b.steel(add([ringy((0, .0100, -.076), .0135, .0044, 'y', 22), turned([(.0066, -.007), (.0066, .007)], 0, 10).rot('y', 90).move(0, .0125, -.0600)]), .0, s); q = rng(8)
     K = [(q.uniform(-.036, .036), q.uniform(-.034, .034), q.uniform(.0085, .0135)) for _ in range(16)]; top = lambda x, z: .019 + .024 * np.clip(1 - np.hypot(x, z) / .055, 0, 1) ** .75
     def f(p):
         d = np.maximum(p[..., 1] - top(p[..., 0], p[..., 2]), np.hypot(p[..., 0], p[..., 2]) - .0505) * .8
         for x, z, r in K: d = smin(d, s_box(p, (x, top(x, z) + r * .15, z), (r, r * .7, r * .85), r * .35), .0025) if np.hypot(x, z) < .044 else d
-        for x, y, z, r in ((.046, .024, -.028, .0130), (.060, .013, -.040, .0140), (.070, .006, -.054, .0135), (.088, .005, -.050, .0095), (.054, .005, -.062, .0090)): d = smin(d, s_box(p, (x, y, z), (r, r * .75, r * .85), r * .35), .0045)
+        for x, y, z, r in ((.045, .025, -.026, .0130), (.058, .014, -.034, .0140), (.066, .007, -.048, .0140), (.074, .006, -.028, .0120), (.050, .006, -.060, .0115), (.086, .005, -.044, .0085)): d = smin(d, s_box(p, (x, y, z), (r, r * .75, r * .85), r * .35), .0045)
         return np.maximum(d + .0030 * noise(p * 80, 3) + .0016 * noise(p * 190, 4), -p[..., 1] + .0004)
-    m = sdf(f, (-.058, -.001, -.082), (.104, .062, .056), .0022); m.crease = .62; m.T = m.V * 1.6; b.stone(m, ('#6b5b4a', '#3a3028'), shine=.02, ink=.55)
+    m = sdf(f, (-.058, -.001, -.082), (.104, .062, .056), .0022); m.crease = .62; m.T = m.V * 1.6; b.stone(m, ('#4d453d', '#27221d'), shine=.02, ink=.55)
 
 
 # ================================================================== books and papers
@@ -86,8 +86,7 @@ def _(b):
         while k < x + w: t = h * (1.55 if q.random() < .22 else 1.0) * q.uniform(.9, 1.1); out += ln([(k, z), (k + h * .22, z + t)], r); out.extend(ln([(k + h * .18, z + t * .96), (k + h * .55, z + t * .5)], r * .8) if q.random() < .4 else []); k += h * q.uniform(.42, .62)
     for z in np.linspace(.036, -.0497, 8):
         for x in (-.0435, -.0240, .0120, .0295):
-            if q.random() < .88: hand(x, z - .0056, q.uniform(.0085, .0140), .0036, .00055, M)
-            if q.random() < .75: hand(x, z - .0108, q.uniform(.0050, .0130), .0030, .00050, H if q.random() < .16 else M)
+            if q.random() < .86: hand(x, z - .0088, q.uniform(.0070, .0130), .0044, .00055, H if q.random() < .14 else M)
     b.paint(add(M), '#4a3420', ink=0); hand(.0115, .0575, .030, .0066, .0009, H); hand(.0115, .0445, .026, .0036, .0006, H); b.paint(add(H), '#96301e', ink=0)
     a = np.linspace(-1.15, 1.15, 14); cr = [(-.030 + np.cos(t) * .0095, .056 + np.sin(t) * .0095) for t in a] + [(-.0345 + np.cos(t) * .0098, .056 + np.sin(t) * .0086) for t in a[::-1]]; b.paint(slab(sg.Polygon(cr).buffer(0), .0010, 0, 0, .003, 2, .0004).move(0, Y(-.022, .056) - .0004, 0), '#3a2818', ink=0)
 

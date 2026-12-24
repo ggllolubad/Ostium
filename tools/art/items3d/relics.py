@@ -206,8 +206,8 @@ def _(b):
     """two clay vessels, one over the other: the small bowl behind and above lets its water go by a long lip, drop by drop, into the scored jar in front"""
     c = ('#c06a3e', '#7e3c22'); b.stone(pot(shell_of([(.034, 0), (.038, .004), (.052, .024), (.053, .042), (.046, .054), (.0415, .058), (.0465, .066), (.0475, .069)], .005), .0008, 3, 56).move(0, 0, -.022), c, shine=.45); still(b, (0, .040, -.022), .043, '#3f6a78', .10)
     b.stone(add([sweep(smooth_path([(-.030, .010, .026), (-.046, .040, .044), (-.044, .078, .060), (-.024, .094, .068)], 6), circle(10), np.interp(np.linspace(0, 1, 19), [0, .5, 1], [.0085, .0070, .0085])), sweep(smooth_path([(.030, .010, .026), (.046, .040, .044), (.044, .078, .060), (.024, .094, .068)], 6), circle(10), np.interp(np.linspace(0, 1, 19), [0, .5, 1], [.0085, .0070, .0085]))]), c, shine=.35)
-    C = A((0, .086, .070)); b.stone(pot(shell_of([(.014, 0), (.022, .003), (.036, .016), (.0415, .032), (.0425, .036)], .004), .0007, 4, 48).move(*C), ('#cc7646', '#8a4426'), shine=.45); still(b, C + (0, .029, 0), .0365, '#a9d2d8', .22)
-    lip = [(0, .100, .034), (0, .100, .018), (0, .098, .000), (0, .093, -.012)]; b.stone(sweep(smooth_path(lip, 5), circle(12), np.linspace(.0100, .0062, 16)), ('#cc7646', '#8a4426'), shine=.45); w = '#bfeaf2'; b.add(add([lathe([(.0001, 0), (.0046, .0030), (.0040, .0070), (.0001, .0140)], 12).move(0, .078, -.015), lathe([(.0001, 0), (.0042, .0028), (.0034, .0064), (.0001, .0120)], 12).move(0, .056, -.016)]), 'glass', w, None, (.75,), shine=2, gloss=30, ink=.5)
+    C = A((0, .086, .070)); b.stone(pot(shell_of([(.014, 0), (.022, .003), (.036, .016), (.0415, .032), (.0425, .036)], .004), .0007, 4, 48).move(*C), ('#cc7646', '#8a4426'), shine=.45); still(b, C + (0, .024, 0), .0345, '#4c7f8d', .07)
+    lip = [(0, .100, .034), (0, .100, .018), (0, .098, .000), (0, .093, -.012)]; b.stone(sweep(smooth_path(lip, 5), circle(12), np.linspace(.0100, .0062, 16)), ('#cc7646', '#8a4426'), shine=.45); w = '#bfeaf2'; b.add(add([lathe([(.0001, 0), (.0062, .0040), (.0052, .0100), (.0020, .0190), (.0008, .0260)], 14).move(0, .066, -.0150)]), 'glass', w, None, (.75,), shine=2, gloss=30, ink=.5)
     r = lambda y: np.interp(y, [.004, .024, .042, .054], [.038, .052, .053, .046]) + .0008; b.paint(add([tube([(np.sin(a) * r(y), y, -.022 - np.cos(a) * r(y)) for a in np.linspace(-l, l, 14)], .0016, 5) for y, l in ((.014, .55), (.022, .30), (.030, .55), (.038, .30), (.046, .55))]), '#4e2010', ink=.2)
 
 
@@ -321,12 +321,12 @@ def _(b):
 def _(b):
     """ironbark steeped in spirits: a flat-sided bottle on its side, splints of the grey bark lashed over half of it, the amber showing between"""
     y = .031; b.add(turned([(.0001, -.066), (.0255, -.065), (.0265, .012), (.0001, .014)], y, 30), 'glass', '#c08428', None, (.24,), shine=1.0); b.glass(turned([(.0001, -.074), (.027, -.073), (.0305, -.067), (.0305, .020), (.019, .036), (.0120, .044), (.0120, .076), (.0155, .078), (.0155, .084)], y, 36), '#b4aa84'); b.bone(turned([(.0118, .074), (.0150, .088), (.0160, .106), (.0001, .108)], y, 18, wear=.001), ('#c2955c', '#80603a')); R = .0315
-    for k, (a0, x0, x1, w) in enumerate(((-68, -.072, .022, .0125), (-34, -.066, .034, .0130), (0, -.076, .016, .0110))):       # each splint bent to the glass, its ends broken
+    for k, (a0, x0, x1, w) in enumerate(((-82, -.072, .022, .0120), (-46, -.064, .032, .0125))):       # each splint bent to the glass, its ends broken
         n = 30; q = rng(k + 3); e0, e1 = q.normal(size=7) * .0035, q.normal(size=7) * .0045; U = np.linspace(-1, 1, 7); g = np.zeros((n, 7, 3))
         for i in range(n):
             for j, u in enumerate(U): f = i / (n - 1); a = np.radians(a0) + u * w / R; r_ = R + .0058 + .0022 * np.abs(np.sin(j * 1.9 + k)) + .0011 * np.sin(i * .7 + j); g[i, j] = ((x0 + e0[j]) * (1 - f) + (x1 + e1[j]) * f, y + np.cos(a) * r_, np.sin(a) * r_)
         m = grid(lambda s, v: tuple(np.moveaxis(g[(s * (n - 1)).round().astype(int), (v * 6).round().astype(int)], -1, 0)), n, 7); m.T = np.stack([m.V[:, 0], m.V[:, 2] * 1.3, m.V[:, 1]], 1); b.wood(thick(m, .0060), ('#a09a92', '#6a645e'), 2.4, .1)
-    r = R + .0098; b.cord(add([tube([(x + .0010 * np.sin(a * 2), max(y + np.cos(a) * r, .0028), np.sin(a) * r) for a in np.linspace(0, TAU, 40)], .0032, 7) for x in (-.056, -.049, -.002, .005)] + [ball(.0058, n=10).move(-.052, y + r * .80, -r * .62), curl([(-.052, y + r * .80, -r * .64), (-.058, y + .010, -r * 1.12), (-.066, .004, -r * 1.25)], .0028, .0022, 6)]), ('#e0c078', '#9c7c40')); sit(b)
+    r = R + .0150; ro = lambda a: R + .0030 + .0125 * np.clip(1.6 - np.abs(np.angle(np.exp(1j * (a - np.radians(-64))))) / np.radians(40), 0, 1); b.cord(add([tube([(x + .0010 * np.sin(a * 2), max(y + np.cos(a) * ro(a), .0028), np.sin(a) * ro(a)) for a in np.linspace(0, TAU, 48)], .0032, 7) for x in (-.056, -.049, -.002, .005)] + [ball(.0058, n=10).move(-.052, y + r * .60, -r * .82), curl([(-.052, y + r * .60, -r * .84), (-.058, y + .010, -r * 1.12), (-.066, .004, -r * 1.25)], .0028, .0022, 6)]), ('#e0c078', '#9c7c40')); sit(b)
 
 
 @model('fl_rage', turn=-8, size=1.04)

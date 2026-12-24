@@ -141,14 +141,14 @@ def _(b):
 
 
 # ================================================================== glass
-@model('rl_cracked_prism', turn=40, size=1.02)
+@model('rl_cracked_prism', turn=64, size=1.02)
 def _(b):
     """a three-sided bar of clear glass, one end toward us; a white crack runs over its long face, and past the crack the light in it has come apart"""
-    L, h, w = .060, .064, .040; tri = [(-w, .0006), (w, .0006), (0, h)]; V = [(x, y, z) for x in (-L, L) for z, y in tri]; b.add(Mesh(V, [(0, 1, 4), (0, 4, 3), (1, 2, 5), (1, 5, 4), (2, 0, 3), (2, 3, 5)], crease=.99), 'glass', '#a9c8c6', None, (.16,), shine=1.2, gloss=26); b.add(Mesh([(-L - .0004, y, z) for z, y in tri] + [(L + .0004, y, z) for z, y in tri], [(0, 2, 1), (3, 4, 5)], crease=.99), 'glass', '#5d8586', None, (.10,), shine=.8, gloss=22)
+    L, h, w = .058, .062, .042; tri = [(-w, .0006), (w, .0006), (0, h)]; V = [(x, y, z) for x in (-L, L) for z, y in tri]; b.add(Mesh(V, [(0, 1, 4), (0, 4, 3), (1, 2, 5), (1, 5, 4), (2, 0, 3), (2, 3, 5)], crease=.99), 'glass', '#a9c8c6', None, (.16,), shine=1.2, gloss=26); b.add(Mesh([(-L - .0004, y, z) for z, y in tri] + [(L + .0004, y, z) for z, y in tri], [(0, 2, 1), (3, 4, 5)], crease=.99), 'glass', '#5d8586', None, (.10,), shine=.8, gloss=22)
     F = lambda x, v, o=.0007: (x, .0006 + (h - .0006) * v + o * .55, -w * (1 - v) - o * .85); cx = lambda v: -.018 + .030 * (1 - v) + .007 * np.sin(v * 8 + .6) + .003 * np.sin(v * 23)
     for c, a0, a1, sh in (('#8f76b4', .70, .94, .0008), ('#74aa92', .44, .74, .0010), ('#d0a552', .20, .48, .0012)):      # three broad soft bands, fanned from the crack, over each other at their edges
         def g(u, v, a0=a0, a1=a1, sh=sh): p = a0 + (a1 - a0) * v; f = .52 + (p - .52) * (.62 + .50 * u) + .012 * np.sin(u * 6 + a0 * 9); f = np.clip(f, .05, .96); s = cx(f) + .004; return (s + (L - .003 - s) * u, *F(0, f, sh)[1:])
-        b.glow(grid(g, 16, 5), c, .62, ink=0)
+        b.add(grid(g, 16, 5), 'glass', c, None, (.22,), shine=.5, gloss=20, ink=0)
     e = lambda P: np.array([F(x, v, .0018) for x, v in P]); b.paint(add([tube(e([(cx(v), v) for v in np.linspace(.985, .02, 18)]), np.interp(np.linspace(0, 1, 18), [0, .3, 1], [.0034, .0024, .0014]), 6), tube(e([(cx(.60), .60), (-.030, .50), (-.040, .30)]), [.0018, .0013, .0004], 5)]), '#ffffff', ink=.15); b.paint(tube(np.array([(-L + .004, h - .001, -.0012), (L - .004, h - .001, -.0012)]), .0014, 5), '#eefaf8', ink=0)
     b.paint(tube(np.array([(-L - .0016, .012, -.024), (-L - .0016, .044, -.006)]), [.0004, .0016], 5), '#d8eeec', ink=0)
 
