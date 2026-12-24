@@ -54,7 +54,7 @@
   {
    "ruler": "barrow_king",
    "name": "The Barrow King",
-   "text": "He sealed his kingdom in to stop the plague. The Tooth is the seal on his signet; the Riven Jarl wore a copy. Unseal the barrow long enough to take it."
+   "text": "He sealed his kingdom in to stop the plague. The Tooth is the seal on his signet; the Riven Jarl, his sworn man, wore a copy. Unseal the barrow long enough to take it."
   },
   {
    "ruler": "rat_king",
@@ -132,7 +132,7 @@
   {
    "ruler": "wind_seller",
    "name": "The Wind-Seller",
-   "text": "She sold the wreckers every storm they used. She is untying the last cords now, and if the third knot comes undone the coast is hers. Cut the cord."
+   "text": "She ties the foundry's storm into knotted cord and sells it to the wreckers. She is untying the last cords now, and if the third knot comes undone the coast is hers. Cut the cord."
   }
  ],
  "foundry": [
@@ -156,7 +156,7 @@
   {
    "ruler": "saint_unending",
    "name": "The Saint Unending",
-   "text": "she preached that heaven was a garden and a woman kept it, and burned for it. Prior Aldric came out of this cathedral with his scars; he asks for the Tooth at her throat."
+   "text": "she preached that heaven was a woman, and that her eyes fell in a garden, and burned for it. Prior Aldric came out of this cathedral with his scars; he asks for the Tooth at her throat."
   },
   {
    "ruler": "iron_bull",
@@ -246,7 +246,7 @@
   {
    "ruler": "procession",
    "name": "The Procession",
-   "text": "The pilgrims were carrying their saint to the shrine when the storm broke, and the hive carries them now. A saint is not the hive's to carry. Lay the bearers down."
+   "text": "The pilgrims were carrying their saint to the observatory when the storm broke, and the hive carries them now. A saint is not the hive's to carry. Lay the bearers down."
   },
   {
    "ruler": "cicada_under_the_road",

@@ -511,7 +511,7 @@ func show_hub() -> void:
 	# world's door standing open on its world along the east wall, six below and nine on the gallery, the sealed door
 	# among them and the crypt's door in the right wall. Each door is picked where it stands: hover rings it and names it,
 	# the chosen one is ringed in light, a door not yet open is in shadow.
-	var sub := "The chamber of doors. The road runs through them in order; each world points to the next." if not road_open else "The road is walked. Every door stands open; cast lots or choose."
+	var sub := Tale.question(hub_world) if not road_open else "The road is walked. Every door stands open; cast lots or choose."
 	if Demo.active():
 		sub = "Demo: only the first door opens here. The other fourteen worlds are in the full game, a free download on itch.io."
 	# a redraw of the church already on show (a door picked, a suggestion come in) keeps what lives on it: the views
@@ -664,7 +664,7 @@ func show_hub() -> void:
 	_lbl("Door %s · %s · %s and %s%s" % [ROMAN[int(w.story)], w.act_name, w.pair[0].capitalize(), w.pair[1].capitalize(), "  ·  cleared" if Run.meta.cleared.has(hub_world) else ""], Vector2(142, 770), Vector2(510, 24), 17, UiStyle.font_it, UiStyle.BROWN, words)
 	var bl := _lbl(w.blurb, Vector2(142, 799), Vector2(510, 48), 18, UiStyle.font_rm, UiStyle.INK, words)
 	var ry := 799.0 + bl.get_line_count() * bl.get_line_height() + 8.0
-	_rich("[i][color=#7a2a1a]The road:[/color] %s[/i]" % w.lead, Vector2(142, ry), Vector2(510, 940.0 - ry), 17, words)
+	_rich("[i][color=#7a2a1a]%s:[/color] %s[/i]" % ["Learned here" if Run.meta.cleared.has(hub_world) else "Why go", Abbey.A.pages[hub_world] if Run.meta.cleared.has(hub_world) else w.lead], Vector2(142, ry), Vector2(510, 940.0 - ry), 17, words)
 	_lbl("Ostia %d  ·  doors open %d of 15  ·  worlds cleared %d" % [Run.meta.ostia, 15 if road_open else Run.meta.doors.size(), Run.meta.cleared.size()], Vector2(142, 941), Vector2(510, 24), 16, UiStyle.font_sc, UiStyle.BROWN, words)
 	var vr := ColorRect.new()
 	vr.color = Color(UiStyle.INK, 0.35)
@@ -723,8 +723,18 @@ func show_hub() -> void:
 	msg = ""
 	_send_church("doors")
 	crypt_offer_open = false
-	if Tutor.enabled() and not Run.guest and not bool(Run.meta.get("crypt_offered", false)):
+	# the Abbot speaks first when he has something to say (Tale): the welcome of a new save, a word on a Tooth come home
+	if TaleView.church(self, _after_abbot):
+		crypt_offer_open = true   # the crypt's offer and the doors' tip wait for him
+	elif Tutor.enabled() and not Run.guest and not bool(Run.meta.get("crypt_offered", false)):
 		_crypt_offer()
+
+func _after_abbot() -> void:
+	crypt_offer_open = false
+	if Tutor.enabled() and not bool(Run.meta.get("crypt_offered", false)):
+		_crypt_offer()
+	else:
+		Tutor.offer("church")
 
 # ------------------------------------------------------------------ the crypt beneath the church (data/crypt.json)
 var crypt_offer_open := false
@@ -1713,12 +1723,18 @@ func show_map() -> void:
 		if Run.r.outcome == "victory" and not Run.r.pending.is_empty():
 			show_reward()
 			return
+		if Run.r.outcome == "victory" and Tale.owes("won"):
+			TaleView.won(self, show_map)   # what the company learned here, before the way home or on
+			return
 		if Run.can_press_on() and not main.coop.session():
 			show_threshold()   # a won first descent: home, or press on (co-op goes home for now)
 			return
 		show_end()
 		return
 	main.warm_company()   # the heroes' pictures and their cards' art start loading now, ahead of the next fight
+	if Tale.owes("arrive"):
+		TaleView.arrive(self, show_map)   # a world entered for the first time: what it was, and why they have come
+		return
 	Tutor.offer.call_deferred("map")
 	var wk: String = String(Run.r.get("world", "drowned"))
 	Sfx.world(wk)
@@ -3556,6 +3572,9 @@ func show_waypoint() -> void:
 	if String(Run.node(Run.r.at).get("type", "")) == "waypoint" and String(Run.r.get("resolving", "")) != String(Run.r.at):
 		Run.r.resolving = Run.r.at
 		Run.save()
+	if Tale.owes("found"):
+		TaleView.found(self, show_waypoint)   # past the guardian: what points to the next door
+		return
 	_place_music("camp")
 	_writ("The Camp", "A dry chapter house the living still hold.", "", "waypoint")
 	Tutor.offer.call_deferred("waypoint")
@@ -4450,7 +4469,8 @@ func show_end() -> void:
 	for wk in Run.r.get("opened", []):
 		if not Demo.world_in_demo(wk):
 			continue   # the demo's next door stays shut; the end-of-demo sheet says why
-		opens.append("[b]A door unseals: %s.[/b]\n[i]%s[/i]" % [Data.WORLDS[wk].name, UiFlair.initial(Data.WORLDS[wk].lead, 38)])
+		# where it leads was told on the page before this one; here the door, and who waits to speak of it (Tale)
+		opens.append("[b]A door unseals: %s.[/b] The Abbot will want a word in the church." % Data.WORLDS[wk].name)
 	if Run.r.get("road_done", false):
 		opens.append("[b]The road is walked. Every door now stands open, and you may cast lots.[/b]\n[i]%s[/i]" % UiFlair.initial(Data.STORY.finale, 38))
 	if Run.r.get("vessel_unlocked", false):

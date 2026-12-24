@@ -1881,6 +1881,7 @@ static func press_on(shape_key: String, world: String, commission := "") -> Stri
 	Telemetry.event("press_on", "%s %s" % [shape_key, world])
 	meta_save()
 	save()
+	Tale.set_out()
 	return ""
 
 ## A company that falls in its second descent leaves below everything found in both: the stash, runes, relics it did

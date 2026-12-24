@@ -117,7 +117,7 @@ func _ready() -> void:
 	elif not Run.meta.roster.is_empty():
 		sel_hero = int(Run.meta.roster[0].id)
 	var kp: Dictionary = Abbey.A.keepers.get(shop, {})
-	msg = ("\"%s\"" % Abbey.pick(kp.hello)) if not kp.is_empty() else "Click a hero to take them in or leave them behind. Two to four go through the door."
+	msg = ("\"%s\"" % Tale.hello(shop, true)) if not kp.is_empty() else "Click a hero to take them in or leave them behind. Two to four go through the door."
 	refresh()
 	_built = true
 	UiFeel.shop_shown()
@@ -1521,7 +1521,7 @@ func _build_sacristy() -> void:
 
 # ================================================================== Scriptorium: the Codex
 func _build_scriptorium() -> void:
-	var tabs := [["bestiary", "Bestiary"], ["ledger", "Ledger"], ["worlds", "The Worlds"], ["truth", "The Truth"], ["chronicle", "Chronicle"], ["lessons", "Tips"]]
+	var tabs := [["bestiary", "Bestiary"], ["ledger", "Ledger"], ["worlds", "The Worlds"], ["story", "The Story"], ["chronicle", "Chronicle"], ["lessons", "Tips"]]
 	var tb: Array = L.tabs
 	_tongues(tabs, tab, func(k): tab = k; page = 0; sel = {}; refresh())
 	_album_book(Vector2(tb[0] + 70, tb[1] + tabs.size() * 70 + 8))
@@ -1879,27 +1879,43 @@ func _codex_worlds() -> void:
 		return
 	_head(w.name, Vector2(rp[0], rp[1] - 4), rp[2], RUBRIC, 34)
 	_lbl("Act %s, %s · %s and %s · %s" % [ROMAN[int(w.act) - 1], w.act_name, str(w.pair[0]).capitalize(), str(w.pair[1]).capitalize(), w.conjunction], Vector2(rp[0], rp[1] + 44), Vector2(rp[2], 24), 16, UiStyle.font_sc, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
-	_rich("%s\n\n[color=#7a2a1a][i]The road: %s[/i][/color]" % [w.blurb, w.lead], Vector2(rp[0] + 20, rp[1] + 84), Vector2(rp[2] - 40, 300), 18)
+	_rich("%s\n\n[color=#7a2a1a][i]Why the company came: %s[/i][/color]" % [w.blurb, w.lead], Vector2(rp[0] + 20, rp[1] + 84), Vector2(rp[2] - 40, 300), 18)
 	var rulers: Array = w.bosses.map(func(k): return Data.ENEMIES[k].name if Abbey.codex_depth(k) > 0 else "unrecorded")
 	_lbl(("Rulers: " if rulers.size() > 1 else "Ruler: ") + ", ".join(rulers), Vector2(rp[0] + 20, rp[1] + 420), Vector2(rp[2] - 40, 50), 18, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
 
-func _codex_truth() -> void:
+## The story so far (Cole, 2026-12-24): each world as the company met it, what it found there and what it learned, with
+## the sentence Lucan wrote. A world is written as far as it has been told.
+func _codex_story() -> void:
 	var lp: Array = L.left
 	var rp: Array = L.right
-	_head("Pages of the Truth", Vector2(lp[0], lp[1] - 6), lp[2], RUBRIC, 30)
+	_head("The Story", Vector2(lp[0], lp[1] - 6), lp[2], RUBRIC, 30)
 	var ws: Array = Data.STORY.order
 	var cl: Array = Run.meta.get("cleared", [])
-	_list_page(lp, ws, func(wk): var i: int = ws.find(wk); return ["Page %s" % ROMAN[i], INK if cl.has(wk) else BROWN, "written" if cl.has(wk) else "blank"],
-		func(wk): sel = {"kind": "page", "key": wk}; refresh(), func(wk): return sel.get("key", "") == wk, 15)
 	if sel.get("kind", "") != "page":
-		_lbl("Every Tooth brought home, Lucan writes one sentence more.", Vector2(rp[0] + 20, rp[1] + 200), Vector2(rp[2] - 40, 60), 19, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
-		return
+		# opened at the newest world there is something to read of
+		var at := String(ws[0])
+		for wk in ws:
+			if cl.has(wk) or Tale.told("arrive:" + wk):
+				at = wk
+		sel = {"kind": "page", "key": at}
+	_list_page(lp, ws, func(wk): var i: int = ws.find(wk); var known: bool = cl.has(wk) or Tale.told("arrive:" + wk); return ["%s \u00b7 %s" % [ROMAN[i], Data.WORLDS[wk].name if known else "Not yet written"], INK if known else BROWN, "learned" if cl.has(wk) else ("begun" if known else "")],
+		func(wk): sel = {"kind": "page", "key": wk}; refresh(), func(wk): return sel.get("key", "") == wk, 15)
 	var wk: String = sel.key
-	_head("Page %s" % ROMAN[ws.find(wk)], Vector2(rp[0], rp[1]), rp[2], RUBRIC, 34)
-	if cl.has(wk):
-		_rich("[i]%s[/i]" % Abbey.A.pages[wk], Vector2(rp[0] + 30, rp[1] + 90), Vector2(rp[2] - 60, 300), 22)
-	else:
-		_lbl("The page is ruled and blank. Its Tooth is still out in the worlds.", Vector2(rp[0] + 20, rp[1] + 100), Vector2(rp[2] - 40, 60), 18, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	var t: Dictionary = Tale.world(wk)
+	var done: bool = cl.has(wk)
+	if not done and not Tale.told("arrive:" + wk):
+		_head("Not Yet Written", Vector2(rp[0], rp[1]), rp[2], RUBRIC, 34)
+		_lbl("Lucan writes what the company learns, world by world. This page is ruled and waiting.", Vector2(rp[0] + 20, rp[1] + 100), Vector2(rp[2] - 40, 60), 18, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+		return
+	_head(Data.WORLDS[wk].name, Vector2(rp[0], rp[1] - 4), rp[2], RUBRIC, 34)
+	_lbl(Tale.question(wk), Vector2(rp[0], rp[1] + 44), Vector2(rp[2], 26), 17, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	var parts := [String(t.arrive)]
+	if done or Tale.told("found:" + wk):
+		parts.append(String(t.found))
+	if done:
+		parts.append(String(t.won))
+		parts.append("[color=#7a2a1a][i]%s[/i][/color]" % Abbey.A.pages[wk])
+	_rich("\n\n".join(parts), Vector2(rp[0] + 20, rp[1] + 84), Vector2(rp[2] - 40, rp[3] - 96), 17)
 
 func _codex_chronicle() -> void:
 	var lp: Array = L.left

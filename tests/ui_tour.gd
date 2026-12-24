@@ -312,7 +312,7 @@ func _abbey() -> void:
 		m.hub.panel.sel = {"kind": "foe", "key": Data.WORLDS.drowned.foes[0]}
 		m.hub.panel.refresh()
 		await _shot("bestiary", 1.4)
-		for t in ["ledger", "worlds", "truth", "chronicle", "lessons"]:
+		for t in ["ledger", "worlds", "story", "chronicle", "lessons"]:
 			m.hub.panel.tab = t
 			m.hub.panel.sel = {}
 			m.hub.panel.refresh()

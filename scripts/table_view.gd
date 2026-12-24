@@ -84,7 +84,7 @@ func _ready() -> void:
 		sel_hero = focus
 	elif not Run.meta.roster.is_empty():
 		sel_hero = int(Run.meta.roster[0].id)
-	msg = "“%s”" % Abbey.pick(Abbey.A.keepers[shop].hello)
+	msg = "“%s”" % Tale.hello(shop, true)
 	refresh()
 	_built = true
 	UiFeel.shop_shown()

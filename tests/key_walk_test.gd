@@ -97,6 +97,15 @@ func _initialize() -> void:
 		m.open_church()
 	await _wait(1.2)
 	var ui = m.run_ui
+	# the Abbot's welcome comes first on a new save (Tale), and is answered by the keys alone
+	kw._let_go()
+	for b in Tale.D.intro:
+		if not kw.on:
+			await _tab()
+		ok(_text() == String(b.reply), "abbot: the keys stand on the reply (%s, wanted %s)" % [_text(), b.reply])
+		await _key(KEY_ENTER)
+		await _wait(0.6)
+	ok(Tale.told("intro"), "abbot: he is heard out")
 	kw._let_go()
 	await _tab()
 	ok(_text() == "Prepare the expedition", "church: the keys come in on Prepare the expedition (%s)" % _text())
@@ -125,6 +134,13 @@ func _initialize() -> void:
 	await _key(KEY_ENTER)
 	await _wait(3.0)
 	ok(not Run.r.is_empty(), "prepare: Enter on Descend sets out")
+	# the page on first entering a world (Tale)
+	kw._let_go()
+	await _tab()
+	ok(_text() == "Go in", "arrival: the keys come in on Go in (%s)" % _text())
+	await _key(KEY_ENTER)
+	await _wait(1.0)
+	ok(not Tale.owes("arrive"), "arrival: Enter goes on to the map")
 	# --- the map
 	ui.show_map()
 	await _wait(1.6)

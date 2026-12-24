@@ -86,7 +86,7 @@
   "story": 7,
   "act": 3,
   "act_name": "The Long Cold",
-  "lead": "The fleet's charts end at a white sea and a glacier with fire beneath it. The leviathan was fleeing that heat.",
+  "lead": "The fleet's charts end at a glacier with fire beneath it. The leviathan was not hunting. It was running from the heat.",
   "difficulty": 0.88
  },
  "foundry": {
@@ -130,7 +130,7 @@
   "story": 4,
   "act": 2,
   "act_name": "The Fires Beneath",
-  "lead": "Every powder cart went to one buyer: a foundry in the clouds. The Canary Priests sang its name to the gas."
+  "lead": "Cart after cart of powder from the Pits went to one buyer: a foundry in the clouds. The Canary Priests still sing its name to the gas."
  },
  "baths": {
   "name": "The Boiling Baths",
@@ -173,7 +173,7 @@
   "story": 2,
   "act": 1,
   "act_name": "The Waters Below",
-  "lead": "The fen hags sold their black mud to a temple of baths as a cure. The Mire Mother's head is still warm. Something upstream is boiling.",
+  "lead": "The fen runs warm. The hags sold their black mud to a temple of baths upstream, and what the temple sends back is boiling.",
   "difficulty": 0.91
  },
  "pits": {
@@ -217,7 +217,7 @@
   "story": 3,
   "act": 2,
   "act_name": "The Fires Beneath",
-  "lead": "The baths were never heated with wood. Their furnaces burned brimstone, carted up from the pits below.",
+  "lead": "The baths were never heated with wood. Their furnaces burn brimstone, carted up from the pits below.",
   "difficulty": 1.09
  },
  "pyre": {
@@ -261,7 +261,7 @@
   "story": 12,
   "act": 5,
   "act_name": "The Hollow Heaven",
-  "lead": "The Frozen Saints died praying toward a black flame. They were pilgrims, fleeing a cathedral where saints were burned.",
+  "lead": "The frozen saints died watching a black flame on the horizon. They were pilgrims, running from a cathedral that burned its own.",
   "difficulty": 0.97
  },
  "spire": {
@@ -305,7 +305,7 @@
   "story": 10,
   "act": 4,
   "act_name": "The Stilling",
-  "lead": "Pilgrims crossed the hive plain to an observatory, to watch the stars stop. Some of them are still walking.",
+  "lead": "The hive keeps the cloaks of the pilgrims it took. All of them were bound for an observatory, to watch the stars be stopped.",
   "difficulty": 1.19
  },
  "fleet": {
@@ -349,7 +349,7 @@
   "story": 6,
   "act": 3,
   "act_name": "The Long Cold",
-  "lead": "The wreckers' ledger lists every ship they took, and the one fleet they let pass: a war fleet sailing north to kill a leviathan.",
+  "lead": "The wreckers' ledger lists every ship they took, and the one fleet they let pass: a war fleet sailing north after a leviathan.",
   "difficulty": 0.92
  },
  "barrow": {
@@ -393,7 +393,7 @@
   "story": 8,
   "act": 3,
   "act_name": "The Long Cold",
-  "lead": "The Jarl's hold buried its plague dead in barrows beyond the ice. The Riven Jarl wore a barrow-lord's ring.",
+  "lead": "The Jarl was a king's man. The king ordered him to bring his plague dead to the barrows beyond the ice, and to seal himself in with them.",
   "difficulty": 1.13
  },
  "silence": {
@@ -437,7 +437,7 @@
   "story": 11,
   "act": 4,
   "act_name": "The Stilling",
-  "lead": "The Last Hour's hand points at one star: the one the astronomers stopped time to keep from falling. It fell.",
+  "lead": "The clocks of the Spire all point at one star, the one the astronomers stopped time to hold up. It fell anyway, on the tundra to the east.",
   "difficulty": 0.96
  },
  "coast": {
@@ -481,7 +481,7 @@
   "story": 5,
   "act": 2,
   "act_name": "The Fires Beneath",
-  "lead": "The foundry cast bells for the sea-kingdoms. Its storm broke loose and drifted out over the coast, and it has not stopped since."
+  "lead": "The foundry caught a storm to drive its hammers and could not hold all of it. The rest went out over the coast, and has not stopped since."
  },
  "hive": {
   "name": "The Venom Spires",
@@ -524,7 +524,7 @@
   "story": 9,
   "act": 4,
   "act_name": "The Stilling",
-  "lead": "The Barrow King's plague came up the trade road from the south, inside a traveller who moved when the larvae did.",
+  "lead": "The plague came up the trade road from the south, inside a traveller who moved when the larvae did.",
   "difficulty": 0.96
  },
  "sky": {
@@ -534,7 +534,7 @@
    "void"
   ],
   "conjunction": "Discharge",
-  "blurb": "A heaven torn open by a war of gods. The ruins float in the storm, and through the tears something looks in.",
+  "blurb": "Heaven, torn open from the inside. The ruins float in the storm, and through the tears something looks in.",
   "rooms": [
    "sky_ruins",
    "sky_gate",
@@ -568,7 +568,7 @@
   "story": 14,
   "act": 5,
   "act_name": "The Hollow Heaven",
-  "lead": "Every eye in the garden looks up. The Antlered Mother's roots grow toward a tear in the sky.",
+  "lead": "Every eye in the garden looks up. The roots grow after them, toward a tear in the sky, where the rest of her is.",
   "difficulty": 1.12
  },
  "mire": {
@@ -612,7 +612,7 @@
   "story": 1,
   "act": 1,
   "act_name": "The Waters Below",
-  "lead": "The Drowned King's crown is packed with fen peat. The tide that took his kingdom still runs inland, to a poison fen.",
+  "lead": "The silt on the drowned floors is fen peat. The tide that took the kingdom still runs inland, to a poison fen.",
   "difficulty": 1.15
  },
  "garden": {
@@ -656,6 +656,6 @@
   "story": 13,
   "act": 5,
   "act_name": "The Hollow Heaven",
-  "lead": "The Saint Unending was burned for one sermon: that heaven was a garden, and a woman kept it. Her ash still drifts toward it."
+  "lead": "The Saint was burned for one sermon: that heaven was a woman, that she fell, and that her eyes came down in a garden."
  }
 }

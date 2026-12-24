@@ -212,6 +212,10 @@ func _host() -> void:
 	ok(await _wait(func(): return m.coop.in_run and not Run.r.is_empty(), 10.0), "the company sets out")
 	ok(await _wait(func(): return m.coop.run_checks.get(m.run_ui.serial, {}).size() == 2, 20.0), "the guest reports the map")
 	ok(_checks_agree(), "both machines hold the same descent")
+	# the page on first entering a world (Tale): the host turns it for both
+	ok(Tale.owes("arrive") and m.run_ui.press("btn:Go in"), "the host turns the arrival's page")
+	ok(await _wait(func(): return m.run_ui.screen_kind == "map" and m.coop.run_checks.get(m.run_ui.serial, {}).size() == 2, 20.0), "and both come to the map")
+	ok(_checks_agree(), "the same map")
 	if OS.get_environment("SHOTS") != "":
 		var pts := PackedVector2Array()
 		var x := 300.0

@@ -356,3 +356,24 @@ over their table in a second (any press or key ends it), and the trade is done w
   the bench run all of them; `keeper` and `tests/keeper_still.gd` renew the keeper's own picture and light.
 - **The next shop:** `art/abbey_mock/ink3/table_shop.py` holds every command and the light, `table_folk.py` the hands, sleeves and feet as they look from above; the shop's own script (`table_cellarium.py`, `table_almonry.py`) says only what stands there. In the game: a `table_<shop>.gd` with `goods`, `goods_now` and `_write`, and its line in `TableSet.SHOPS`. `SHOP=<shop>` with `tests/table_look.gd` shows it; `tests/table_shops_test.gd` presses everything on it.
 - To look at it: `tests/table_film.gd` (stills of every state, or a film). Test: `tests/table_view_test.gd` (in the gate).
+
+## The story as it is played (2026-12-24)
+
+Cole: a player could go through the game and never know the story of what they did. The story is now told at the moments nobody passes by. The words are in `data/tale.json`, the rules in `scripts/tale.gd` (`Tale`), the screens in `scripts/tale_view.gd` (`TaleView`).
+
+| When | What | Words |
+|---|---|---|
+| First time in the church, on a new save | The Abbot's conversation: the doors, the worlds, the Teeth, why to begin. Then the crypt's offer | `intro` |
+| Looking at a door | "Why go" (a cleared world: "Learned here") | `lead` in `worlds.json`; `pages` in `abbey.json` |
+| First time through a door | The arrival: what the place was, and the question its act asks | `arrive`, `questions` |
+| On a Hunt, behind the midpoint guardian | The finding: what points to the next door | `found` |
+| On a Hunt, when the ruler falls | What was learned, the Page Lucan will write, where the road goes on | `won`, `pages`, `lead` |
+| Next visit to the church | The Abbot's word on that Tooth; the door it opened is the one looked at | `abbot` |
+| A keeper whose old world has opened or been cleared | Their word instead of a greeting, once | `keepers` |
+| Scriptorium, The Story | All of it so far, to read again | the same |
+
+- Each is told once a save (`meta.tale`). What a descent still owes is settled as it sets out (`Tale.set_out`, in `Run.r.tale`), so co-op machines turn the same pages. A save from before this owes nothing for the worlds it had cleared.
+- No text may depend on which of a world's three rulers was slain, or on an event having come up.
+- Every world is a pair of courses that met when the Mother of Courses broke; each shares a course with the world before it and holds the clue to the next. Each clue is seen three times: in an event of its world, behind the guardian, and on the next door.
+- The sealed door has no descent behind it yet. The Abbot's last word says so in the fiction (it is warm, it has not opened).
+- Test: `tests/tale_test.gd` (in the gate).

@@ -707,6 +707,9 @@ func open_church() -> void:
 		coop.ask_church()
 		run_ui.follow_church()
 		return
+	var spoke := Tale.abbot_owes()   # a Tooth has come home: the door it opened is the one looked at
+	if spoke != "" and Tale.next_world(spoke) != "" and Run.door_open(Tale.next_world(spoke)) and Demo.world_in_demo(Tale.next_world(spoke)):
+		run_ui.hub_world = Tale.next_world(spoke)
 	run_ui.show_hub()
 	Tutor.event("place:church")
 	if not run_ui.crypt_offer_open:   # the crypt's offer comes first; the doors lesson after it

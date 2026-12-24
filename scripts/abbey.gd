@@ -779,6 +779,7 @@ static func start_descent(objective: String, world: String, seed: int) -> String
 	if party.size() < int(A.party_min):
 		return "The door takes no fewer than %d." % int(A.party_min)
 	Run.new_run_roster(party, objective, Run.meta.vows.filter(func(v): return _vow_index(v) < Run.asc_max()), seed, world)
+	Tale.set_out()
 	return ""
 
 static func _vow_index(id: String) -> int:

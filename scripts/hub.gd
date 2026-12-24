@@ -1076,7 +1076,7 @@ func _speak() -> void:
 	var box := PanelContainer.new()
 	box.add_theme_stylebox_override("panel", ShopPanel.sbox("btn", 18))
 	var l := Label.new()
-	l.text = "%s:  \"%s\"" % [k.name, Abbey.pick(k.hello)]
+	l.text = "%s:  \"%s\"" % [k.name, Tale.hello(place)]
 	l.add_theme_font_override("font", UiStyle.font_it)
 	l.add_theme_font_size_override("font_size", 19)
 	l.add_theme_color_override("font_color", Color("2b1d12"))

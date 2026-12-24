@@ -23,7 +23,7 @@
 
 **Played it?** [Rate Ostium on itch.io](https://lemoncarton.itch.io/ostium) and leave a comment, or tell us on the [Discord](https://discord.gg/xHvkPQNhpN) what worked and what didn't. Every rating helps other players find the game, and every note goes into the next build.
 
-Fifteen worlds wait behind the doors of the Abbey of the Threshold: a cathedral kingdom at the bottom of the sea where the bells still ring for the drowned, a forge inside a thunderhead, a heaven torn open by a war of gods. Each one is crowded with things that are no longer human, or never were.
+Fifteen worlds wait behind the doors of the Abbey of the Threshold: a cathedral kingdom at the bottom of the sea where the bells still ring for the drowned, a forge inside a thunderhead, a heaven torn open from the inside. Each one is crowded with things that are no longer human, or never were.
 
 Ostium is a turn-based roguelike of planned fights and lasting wounds. Take two to four heroes through a door, and in every fight the foes' moves are laid out before you act: what each will do, how hard, and to whom. You set your cards into that plan and watch it play out sequentially. Whatever the worlds do to your heroes comes home with them, to an abbey that can mend most of it, for a price. Kill a world's ruler, carry its Tooth home, and the next door opens.
 

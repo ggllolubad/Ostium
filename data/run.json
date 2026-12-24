@@ -2440,7 +2440,7 @@
   {
    "id": "tide_shrine",
    "title": "Tide Shrine",
-   "text": "A shrine to a sea-saint, its offering bowl brimming with black water.",
+   "text": "A shrine to a sea-saint, its offering bowl brimming with black water. It smells of a bog, not of the sea.",
    "options": [
     {
      "label": "Drink from the bowl",
@@ -2682,7 +2682,7 @@
   {
    "id": "frozen_scout",
    "title": "The Frozen Scout",
-   "text": "A scout froze mid-stride on the ice, pack still on her back. The ice around her feet is hot to the touch.",
+   "text": "A scout froze mid-stride on the ice, pack still on her back. The ice around her feet is hot to the touch. A letter with a king's seal on it is frozen into her glove.",
    "options": [
     {
      "label": "Chip her free (1 Tools)",
@@ -2828,7 +2828,7 @@
   {
    "id": "storm_capacitor",
    "title": "The Storm Jar",
-   "text": "A glass jar the height of a man holds a captured storm. It hums in your teeth.",
+   "text": "A glass jar the height of a man holds a captured storm. It hums in your teeth. The rack beside it held a dozen more. Those are broken, and empty.",
    "options": [
     {
      "label": "Smash it",
@@ -2912,7 +2912,7 @@
   {
    "id": "towel_cupboard",
    "title": "The Linen Store",
-   "text": "Clean linen, folded and dry, in a cupboard the steam never reached.",
+   "text": "Clean linen, folded and dry, in a cupboard the steam never reached. There is yellow dust on the sill, and it smells of brimstone.",
    "options": [
     {
      "label": "Take bandages",
@@ -3010,7 +3010,7 @@
   {
    "id": "powder_cache",
    "title": "A Powder Cache",
-   "text": "Kegs of blasting powder, dry, stacked by a collapsed tunnel.",
+   "text": "Kegs of blasting powder, dry, stacked by a collapsed tunnel. Every keg is branded with a hammer and a cloud.",
    "options": [
     {
      "label": "Blast the tunnel (1 Light)",
@@ -3190,7 +3190,7 @@
   {
    "id": "star_chart",
    "title": "The Star Chart",
-   "text": "A chart of the frozen sky, annotated in a shaking hand.",
+   "text": "A chart of the frozen sky, annotated in a shaking hand. One star has been struck out, hard enough to tear the sheet.",
    "options": [
     {
      "label": "Study it",
@@ -3379,7 +3379,7 @@
   {
    "id": "plague_doctor",
    "title": "The Barrow Physician",
-   "text": "A dead physician in a beaked mask, still holding a bag of cures.",
+   "text": "A dead physician in a beaked mask, still holding a bag of cures. On the bag he has written: it came with the traveller, by the south road.",
    "options": [
     {
      "label": "Take the bag",
@@ -3417,7 +3417,7 @@
   {
    "id": "frozen_campfire",
    "title": "A Frozen Campfire",
-   "text": "A campfire, still burning, frozen in ice. The flames do not move.",
+   "text": "A campfire, still burning, frozen in ice. The flames do not move. A line of footprints leads away from it, and every few steps whoever made them had turned to look back.",
    "options": [
     {
      "label": "Thaw it (1 Light)",
@@ -3636,7 +3636,7 @@
   {
    "id": "cocooned_knight",
    "title": "The Cocooned Knight",
-   "text": "A knight wrapped in silk, still breathing. His sword hangs outside the cocoon.",
+   "text": "A knight wrapped in silk, still breathing. His sword hangs outside the cocoon. There is a pilgrim's badge sewn on his cloak, a tower and a star.",
    "options": [
     {
      "label": "Cut him free",
@@ -4267,7 +4267,7 @@
   {
    "id": "pyre_ash_reader",
    "title": "The Ash Reader",
-   "text": "An old man sifts the ash of the stakes through a sieve and reads what stays behind. He offers to read yours, though you have not burned yet.",
+   "text": "An old man sifts the ash of the stakes through a sieve and reads what stays behind. He offers to read yours, though you have not burned yet. The finest of it keeps drifting the same way, he says, toward a garden.",
    "options": [
     {
      "label": "Let him read (30 gold)",
@@ -4492,7 +4492,7 @@
   {
    "id": "fleet_paymaster",
    "title": "The Paymaster's Chest",
-   "text": "The paymaster sits frozen on the fleet's wages, pen in hand, the muster book open before him. Your names are not in it.",
+   "text": "The paymaster sits frozen on the fleet's wages, pen in hand, the muster book open before him. Your names are not in it. A column at the end is headed: extra, for the men who saw fire under the ice.",
    "options": [
     {
      "label": "Sign on",
@@ -4744,7 +4744,7 @@
   {
    "id": "coast_wreckers_table",
    "title": "The Wreckers' Table",
-   "text": "Three wreckers have laid a drowned captain's goods out on a hatch cover and are dicing for them. They look up. One pushes the dice toward you.",
+   "text": "Three wreckers have laid a drowned captain's goods out on a hatch cover and are dicing for them. They look up. One pushes the dice toward you. Their ledger lies open at a page with one line on it: a war fleet, too many to lure, let pass to the north.",
    "options": [
     {
      "label": "Throw the dice (30 gold)",
@@ -4963,7 +4963,7 @@
   {
    "id": "mire_punt",
    "title": "The Punt",
-   "text": "A flat boat waits at the edge of the black water with a pole laid across it. A coin has been left on the seat, face down.",
+   "text": "A flat boat waits at the edge of the black water with a pole laid across it. A coin has been left on the seat, face down. The water under it is as warm as a bath.",
    "options": [
     {
      "label": "Take the punt",
@@ -5041,7 +5041,7 @@
   {
    "id": "garden_sleeper",
    "title": "The Sleeper in the Roots",
-   "text": "A gardener lies asleep in a bed of white roots that have grown in at his ears. He is smiling. His lips move with someone else's words.",
+   "text": "A gardener lies asleep in a bed of white roots that have grown in at his ears. He is smiling. His lips move with someone else's words. Look up, they say. Look up.",
    "options": [
     {
      "label": "Cut him free (1 Tools)",

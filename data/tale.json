@@ -1,0 +1,210 @@
+{
+ "_doc": "The story as the player meets it (2026-12-24, scripts/tale.gd). intro: the Abbot's first conversation in the church. questions: what each act asks. worlds: arrive (the page on first entering), found (after the midpoint guardian: what points to the next door), won (when the ruler falls), abbot (his words in the church afterwards). keepers: what a keeper says when their old world's door opens and when it is cleared. The Pages of the Truth are in abbey.json, the clue on each door is the world's lead in worlds.json. No text here may depend on which ruler was slain.",
+ "intro": [
+  {
+   "say": "You have come about the work. Forgive me if I do not rise. I am the Abbot here, and somebody has to watch this door.",
+   "reply": "And the other doors?"
+  },
+  {
+   "say": "Fifteen of them. Behind each is a world that was a place once, like yours: a kingdom, a fen, a town of smiths. Then two of the six courses met over it, fire and frost, water and void, and never let go of each other.",
+   "reply": "What are we to do there?"
+  },
+  {
+   "say": "Each world has a ruler, and in each there is a Tooth. The Tooth is what holds the two courses locked together. Slay a ruler, bring the Tooth home, and that world goes quiet.",
+   "reply": "Whose teeth are they?"
+  },
+  {
+   "say": "That is the question. The Prior believes the answer will mend the world. I have listened at this door for years, and I am less sure. Every Tooth you carry back will tell us a little more.",
+   "reply": "Where do we begin?"
+  },
+  {
+   "say": "At the first door. There is water coming up through our crypt, and at night there are bells in it. This church has no bell. Go down and find out where that water comes from.",
+   "reply": "We will go."
+  }
+ ],
+ "questions": [
+  "Where is the water in our crypt coming from?",
+  "Who was all that fire for?",
+  "What was everyone in the north running from?",
+  "What did the astronomers see falling?",
+  "Who broke her?"
+ ],
+ "worlds": {
+  "drowned": {
+   "arrive": "This was a cathedral kingdom beside the sea. Water and void met over it, and it went down with the people still in their pews. This is where the water in the crypt comes from. Find the ruler, take the Tooth, and see what sent the sea in.",
+   "found": "What has settled in the shrines and on these floors is not sea mud. It is fen peat, black and sour, and more is still drifting in. The tide that drowned this kingdom runs on, inland, to somewhere with a bog.",
+   "won": "The bells under the crypt have gone quiet. One of them was ours. Long ago the order threw the abbey's own bell through this door to silence it, and it has rung down here ever since.",
+   "abbot": "So that was our own bell. I was always told it had cracked. I wonder what else this house has thrown through a door and not written down.",
+   "art": {
+    "found": "events/tide_shrine"
+   }
+  },
+  "mire": {
+   "arrive": "These were fen villages, built on stilts above clean water. The drowned kingdom's tide ran inland and met toxin here. Now the water is poison, and nothing that dies in it rots. The company has followed the peat back to where it was cut.",
+   "found": "The fen is warm. Jars of black mud stand packed by a landing, sold to a temple of baths upstream as a cure. The temple sends its old water back down the same stream, and it comes hotter every year.",
+   "won": "The fen has begun to rot again, as a fen should, and its dead can finish dying. The hags do not thank you. They say the water was sweet until the heat came down.",
+   "abbot": "Peat on a cathedral floor, and bath-water in a fen. The worlds touch, somewhere beneath us. I have always said so.",
+   "art": {
+    "found": "events/mire_punt"
+   }
+  },
+  "baths": {
+   "arrive": "This was a temple where the rich came to be cured. Fire got into the water and never left it, and the bathers have not left either. The heat that spoiled the fen starts here. Find out what keeps it burning.",
+   "found": "There is no wood in the furnace room. The carts by the door are heaped with brimstone, yellow as butter, and a mine's tally is chalked on every one.",
+   "won": "The pools are cooling. So that is the water in our crypt: a sunken kingdom, a fen and a bath-house, all draining into one another. They were neighbours once. They traded.",
+   "abbot": "Each Tooth you bring home, the door breathes. I can hear it breathe.",
+   "art": {
+    "found": "rooms/baths_furnace_far"
+   }
+  },
+  "pits": {
+   "arrive": "These mines dug the brimstone that heats the baths. Fire and toxin met at the rock face, and now the air itself will burn. Brother Fenn kept the books here before he came to us. He would like to know who else was buying.",
+   "found": "The ledgers are still in the weigh-house. The baths took a few carts a month. All the rest, year upon year, went to a single buyer: a foundry in the clouds.",
+   "won": "The gas has settled. The miners were never told what the powder was for, and none of them had asked. Brother Fenn has the ledgers now, and one name to look for.",
+   "abbot": "You carry teeth home in a sack, and the Prior counts them like coins. Has he told you they are warm? They should not be warm.",
+   "art": {
+    "found": "events/powder_cache"
+   }
+  },
+  "foundry": {
+   "arrive": "This was a guild-city of smiths, who cast bells and armour and bronze men that walked. They caught a storm to drive the hammers, and fire and lightning have not let go of each other since. All that powder was coming here.",
+   "found": "The spire on the roof was built to hold a storm, and one of its great cables has burst. Half the storm still drives the hammers. The other half got loose, and went out over the sea.",
+   "won": "The hammers have stopped. The guild's mark is on the drowned kingdom's bells, on its knights' armour, on half of what the company has fought. Everyone bought from the foundry.",
+   "abbot": "Aldric wants what is behind this door made whole. I want it quiet. We have both told you so.",
+   "art": {
+    "found": "rooms/foundry_roof_far"
+   }
+  },
+  "coast": {
+   "arrive": "The people of this coast lit false lamps to bring ships onto the rocks, and lived on what washed in. Then the foundry's storm came out over the water and stayed. Now the false lamps strike.",
+   "found": "The wreckers kept a ledger of every ship they took. One line has no prize beside it: a war fleet, too many to lure, sailing north after a leviathan.",
+   "won": "The storm is blowing itself out. Brimstone, powder, bells and lightning were all one trade, and it made these places rich. None of them was at war. Whatever ended them came from somewhere else.",
+   "abbot": "Lucan writes that heaven was a body, as if it were a riddle. Say it plainly. She was a woman, and she was whole.",
+   "art": {
+    "found": "events/coast_wreckers_table"
+   }
+  },
+  "fleet": {
+   "arrive": "This fleet sailed north to kill a leviathan. The sea froze in the middle of the battle, with every man at his post, and they are at them still. Godric came home from this ice short of two fingers. He asks you to count your candles.",
+   "found": "The paymaster froze over the fleet's orders. The leviathan's course is inked on them, and it runs south, away from a glacier marked with a flame. It had not come to hunt. It was running.",
+   "won": "The ice has let go of the fleet. The leviathan was never the danger. It was only the first thing to run.",
+   "abbot": "Even a leviathan ran from it. Whatever happened in the north, it was not a war. Things do not run from a war in one direction.",
+   "art": {
+    "found": "events/fleet_paymaster"
+   }
+  },
+  "rime": {
+   "arrive": "This was a hold of miners on the back of a glacier. They dug down until they met fire coming up, and fire and frost have been tearing the place in two ever since. This is the heat the leviathan ran from.",
+   "found": "A scout froze here with a king's order in her glove. Bring your plague dead to the barrows beyond the ice, it says, and shut yourselves in with them. The Jarl was that king's man. He never answered it.",
+   "won": "The hold has stopped pulling itself apart. Fire and frost met here as water and void met over the sea, two courses that should have passed each other by. Lucan has begun to see why.",
+   "abbot": "Fifteen worlds from one wound. Count them, child, and count what that makes us.",
+   "art": {
+    "found": "events/frozen_scout"
+   }
+  },
+  "barrow": {
+   "arrive": "A king buried his whole people alive in these mounds to keep a plague from spreading. Frost and toxin met behind the doors he sealed, and the cold has kept everything, the plague included. Sister Wenna went in with ten others and came out alone.",
+   "found": "The court physician wrote down the first to fall sick. It was a traveller, up the trade road from the south. He had been dead for some days, the notes say, and something inside him was still walking.",
+   "won": "The north ran from the heat, and from the cold, and from the plague. This king sealed his doors to save his people, and sealed it in with them. The abbey has been sealing doors for centuries.",
+   "abbot": "The Barrow King sealed his door with the plague inside. I have thought of nothing else for nine nights.",
+   "art": {
+    "found": "events/plague_doctor"
+   }
+  },
+  "hive": {
+   "arrive": "Every road between the north and the south used to cross this plain. Lightning and toxin met over it, and the insects built towers to catch the storm. What walked into the barrows with the plague in it set out from here.",
+   "found": "The hive keeps the cloaks of its dead, hundreds of them, folded into the comb. The same badge is sewn on every one: a tower and a star. They were pilgrims, all bound for one observatory, to watch the stars be stopped.",
+   "won": "The hum has gone out of the towers, and the pilgrims' road is open. There were thousands of them. Someone had told them the sky was about to fall.",
+   "abbot": "There is a voice behind this door, in the hours before dawn. She does not curse. She asks. I have not told the brothers what she asks for.",
+   "art": {
+    "found": "events/cocooned_knight"
+   }
+  },
+  "spire": {
+   "arrive": "The astronomers here saw a black star falling, and swore to stop time itself to hold it up. Frost met lightning in the tower, and the clocks stopped one minute short of twelve. Brother Lucan was their scribe. He walked out in the last minute.",
+   "found": "Every hand on every clock points out of the same window, at a gap where a star used to be. They stopped the hour, but not the star. It came down to the east, on the tundra.",
+   "won": "The clocks have struck twelve. The astronomers were not mad. Something was falling, and they knew what it was.",
+   "abbot": "They tried to keep her from falling. They were too late, and so, I think, are we.",
+   "art": {
+    "found": "events/stopped_clock"
+   }
+  },
+  "silence": {
+   "arrive": "Herders lived on this tundra until the black star came down on it. Frost met void, and the warmth went out, and then the sound. Sister Ide came here with her eyes and went home without them.",
+   "found": "There are saints frozen in the snow, all facing one way. Follow their stare and there is a black flame on the horizon. They were not praying to it. They were making sure it had not followed them.",
+   "won": "Sound has come back to the tundra. The star the astronomers saw was part of a face. There are eyes in this snow, and they are looking for the rest of it.",
+   "abbot": "The eye in the snow looked at me through yours. It knew me.",
+   "art": {
+    "found": "rooms/silence_rift_far",
+    "won": "rooms/silence_shrine_far"
+   }
+  },
+  "pyre": {
+   "arrive": "This cathedral burned its own saints. Fire met void in the nave, and now the flame is black, gives no light and will not go out. Prior Aldric was a novice here. The last Saint was burned for a sermon. Find out what she said.",
+   "found": "The sermon is still chained to the lectern, scorched and whole. Heaven was a woman, it says. She fell, and her eyes came down in a garden. They burned the preacher and could not burn the page.",
+   "won": "The black fire is out. They burned a woman nine hundred years for telling the truth. Lucan's pages have been saying the same thing since the foundry.",
+   "abbot": "It was not a war. I know the voice that broke her. It is the quiet between my prayers.",
+   "art": {
+    "found": "rooms/pyre_crypt_far",
+    "won": "rooms/pyre_stake_far"
+   }
+  },
+  "garden": {
+   "arrive": "This was the loveliest garden in the world. Some of her eyes had fallen here, and pilgrims wept on its paths and never knew why. Then toxin met void, and it rotted. The Lady who planted it is not the woman in the sermon. She only owned the ground.",
+   "found": "There are eyes in the leaves, in the bark, on the wings of the moths. Not one of them looks at you. They all look up, and the roots have begun to grow after them, toward a tear in the sky.",
+   "won": "The garden has stopped growing. Most of its eyes have closed. The last of them are still turned upward, to where the rest of her is.",
+   "abbot": "Of the six, only one wanted to be all six. I have prayed in the quiet of this church for thirty years, and never once asked what the quiet was.",
+   "art": {
+    "found": "rooms/garden_heart_far",
+    "won": "rooms/garden_hedge_far"
+   }
+  },
+  "sky": {
+   "arrive": "This was heaven. It was never a place: it was her, and this is where she tore. What is left of her body lies at the heart of the storm. It has no will in it any more, and it will not know that you came to help.",
+   "found": "Every crack in heaven runs outward. Nothing broke in. Whatever did this was already inside her, and it is still leaking from the seams. It is void.",
+   "won": "Void was one part of her, the quiet between the other five, and it wanted to be the whole. That is all the war there ever was. What lies in the storm is only her body. The last Tooth is yours.",
+   "abbot": "Every Tooth is home. I would seal her in. Aldric would wake her. When this door opens, the choosing will be yours. It is warm now, but it has not opened. Until it does, the worlds will not stay quiet. Go down again.",
+   "art": {
+    "found": "events/rift_edge",
+    "won": "rooms/sky_gate_far"
+   }
+  }
+ },
+ "keepers": {
+  "almonry": {
+   "world": "pits",
+   "open": "The Pits. I kept their books. Every cart of powder, every miner's wage. If the ledger still burns, bring it home.",
+   "clear": "Paid in full. I'll close the account."
+  },
+  "smithy": {
+   "world": "foundry",
+   "open": "My coal came out of that door. Mind the anvils. They strike back.",
+   "clear": "The forge burned blue all night. I think it knows."
+  },
+  "cellarium": {
+   "world": "fleet",
+   "open": "Count your candles before you go. Count them twice. We ran out on the third night.",
+   "clear": "They can come home now. No. Don't tell me who was still at their post."
+  },
+  "infirmarium": {
+   "world": "barrow",
+   "open": "I left ten in that barrow. Bring back their names if you find them. Leave the rest.",
+   "clear": "He sealed it to save them. The order has done the same, and called it holy."
+  },
+  "scriptorium": {
+   "world": "spire",
+   "open": "I was a scribe there. I walked out with the last minute still waiting. I have not let an hour go unwritten since.",
+   "clear": "Did the clock strike? Then I will write it down. Exactly as it was."
+  },
+  "sacristy": {
+   "world": "silence",
+   "open": "The cold is coming through that door already. I can feel it on my eyes.",
+   "clear": "Let me hold the Tooth. It is the first warm thing that ever came out of there."
+  },
+  "chapter": {
+   "world": "pyre",
+   "open": "I was a novice in that house. It burns its own, and it calls that keeping faith. It is why I will not seal anything again.",
+   "clear": "She prayed for nine hundred years, and the courses answered. I would like to be answered."
+  }
+ }
+}

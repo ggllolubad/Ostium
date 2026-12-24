@@ -246,7 +246,7 @@
    "more": [
     "The Bestiary: every foe you have met. Meet one and I have its name and moves; slay one and I write what each move does; slay three, or pay for a study, and I know its courses and phases.",
     "The Ledger: cards the order has not yet earned, each with the deed that earns it and how far along you are. A few are mysteries, with only a rumour.",
-    "The Worlds, The Truth and the Chronicle: what lies behind each door, the story as the Teeth reveal it, and what your companies have done. Lessons: every lesson you have heard, to read again, including the crypt."
+    "The Worlds, The Story and the Chronicle: what lies behind each door, what your companies have learned so far, and what they have done. Lessons: every lesson you have heard, to read again, including the crypt."
    ]
   },
   "room_chapter": {
@@ -708,7 +708,7 @@
    "more": [
     "A ruler of this world. Hover it: its traits are its obstacle, and every ruler has an answer, often a course it is weak to or a window in its count.",
     "Rulers change as they weaken: at set health they enter a new phase with new moves, and Doom or an Execute only drops them to the next phase. Plan for the change, not just the blow.",
-    "Slay it, and its Tooth is yours: Seal it with me, or lay it on the altar for the Prior. What the order does with the Teeth decides how this ends."
+    "Slay it and bring the Tooth home. Lucan will have another page to write, and the next door will open."
    ]
   },
   "rewards": {
