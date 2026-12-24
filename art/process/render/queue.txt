@@ -6,6 +6,6 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd gh_still python3 art/abbey_mock/ink3/table_guesthouse.py still
-cmd gh_items python3 art/abbey_mock/ink3/table_guesthouse.py items gear
-cmd gh_items2 python3 art/abbey_mock/ink3/table_guesthouse.py items room_gear,mid_gear
+figures --px 1.5 capstan_gang
+figures --px 1.5 the_shrouds
+figures --px 1.5 the_broadside
