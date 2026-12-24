@@ -14,7 +14,7 @@ git config status.renames false; git config diff.renames false
 git -C $H/push config user.name Claude; git -C $H/push config user.email noreply@anthropic.com; git -C $H/push config diff.renames false; git -C $H/push fetch -q origin sharp-4k art-hand-over
 T=$H/team; mkdir -p $T/{slots,sheets,shots,tmp,bank,notes}; cp -rn art/process/team/. $T/ ; rm -rf $T/__pycache__; mkdir -p $T/tmp/motionB && cp -rn art/process/team/motion_mini $T/tmp/motionB/mini; chmod +x $T/{ship,render,look,strip,r,poses} $T/*.py
 echo $HEAD > $T/base; echo $HEAD > $T/base0; : > $T/synced; touch $T/shipped; echo 3 > $T/slots/n
-[ -s $T/fetched.txt ] || git -C $H/push rev-list origin/art-hand-over > $T/fetched.txt     # pictures already brought home by earlier chats: do not fetch them again
+[ -s $T/fetched.txt ] || { git -C $H/push rev-list origin/art-hand-over; git ls-remote --heads origin "art-renders/*" | cut -f1; } > $T/fetched.txt     # pictures already brought home by earlier chats: do not fetch them again
 pip install -q --break-system-packages "numpy>=2" "opencv-python-headless>=4.10" pillow scipy numba manifold3d embreex shapely mapbox_earcut scikit-image trimesh soundfile fonttools cairocffi
 G=$H/godot/Godot_v4.3-stable_linux.x86_64; mkdir -p $H/godot
 [ -x $G ] || { curl -sSL -o $H/godot/g.zip https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip && unzip -oq $H/godot/g.zip -d $H/godot && chmod +x $G && rm $H/godot/g.zip; }
