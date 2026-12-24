@@ -9,7 +9,8 @@ for (const f of fs.readdirSync(path.join(ROOT, 'data', 'rigs_li'))) {
   const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'rigs_li', f), 'utf8'));
   want.set(j.source.replace(/^rig\//, ''), f.slice(0, -5));
 }
-const mods = ['dirAC', 'dirAC2', ...fs.readdirSync(path.join(__dirname, 'worlds')).filter(f => /^(world_|hero_|crypt|folk_li|keepers)/.test(f) && f.endsWith('.js')).map(f => 'worlds/' + f.slice(0, -3))];
+const mods = ['dirAC', 'dirAC2', ...fs.readdirSync(path.join(__dirname, 'worlds')).filter(f => /^(world_|hero_|crypt|folk_li|keepers)/.test(f) && f.endsWith('.js')).map(f => 'worlds/' + f.slice(0, -3)),
+  ...(fs.existsSync(path.join(__dirname, 'rest')) ? fs.readdirSync(path.join(__dirname, 'rest')).filter(f => f.endsWith('.js') && !f.startsWith('kit_')).map(f => 'rest/' + f.slice(0, -3)) : [])];   // the company at rest by the fire
 const out = {};
 for (const mod of mods) {
   let D; try { D = require('./' + mod); } catch (e) { console.error('skip', mod, e.message); continue; }

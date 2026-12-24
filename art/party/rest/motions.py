@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""The company at rest by the fire: writes data/motions/rest_<id>.json. Each has "idle", a slow loop (they breathe, no two at the same pace), and "gesture", played
+now and then (every 8 to 20 s, never two heroes at once): a small thing of their own. Only turns and shifts of a few bones; nothing is planted and nothing leaves the floor.
+    python3 art/party/rest/motions.py [id ...]"""
+import json, os, sys
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "data", "motions")
+
+
+def key(t, e="io", s=None, **b):
+    k = {"t": t, "e": e, "b": b}
+    if s:
+        k["s"] = s
+    return k
+
+
+def rest(idle, gesture, idur, gdur):
+    return {"auto_dyn": False, "floor": [], "floor_props": False, "grips": [], "slots": {},
+            "idle": {"dur": idur, "loop": True, "still": 1.0, "keys": idle}, "gesture": {"dur": gdur, "still": 1.0, "impact": 0.5, "keys": gesture}}
+
+
+SETS = {
+    # breath lifts the plates; the arms give way at the shoulder so that the hands stay on the mace. Now and then the helm sinks, catches itself and comes up
+    "bulwark": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0), key(0.45, torso=-0.7, head=0.9, upperarm_n=0.7, upperarm_f=0.7)],
+                    [key(0.0), key(0.4, head=5.5, torso=0.8, upperarm_n=-0.8, upperarm_f=-0.8), key(0.5, "out", head=2, torso=0, upperarm_n=0, upperarm_f=0), key(0.66, head=-2.5), key(0.86, head=-1), key(1.0, head=0)], 5.2, 4.2),
+    # the plait and the far hand move with the breath; the gesture draws the next knot tight and looks at it
+    "hexweaver": rest([key(0.0, torso=0, head=0, plait=0, upperarm_n=0, upperarm_f=0), key(0.5, torso=-0.6, head=0.8, plait=0.8, upperarm_n=0.6, upperarm_f=0.6)],
+                      [key(0.0), key(0.24, forearm_f=-5, hand_f=6, head=2.5), key(0.36, "out", forearm_f=2, hand_f=-3, forearm_n=1.5, head=3), key(0.5, forearm_f=-4, hand_f=5, head=2.5), key(0.62, "out", forearm_f=1.5, hand_f=-2, forearm_n=1.2, head=3.5), key(0.82, head=1.5, forearm_f=0, forearm_n=0, hand_f=0), key(1.0, head=0)], 4.4, 3.6),
+    # holds still: a breath, the ring behind the head turning a hair. The gesture: the fingers of both hands lift and settle, and the head goes down to them
+    "vessel": rest([key(0.0, torso=0, head=0, nimbus=-1.5), key(0.5, torso=-0.35, head=0.5, nimbus=1.5)],
+                   [key(0.0), key(0.35, head=6, hand_n=-5, hand_f=-4, nimbus=3), key(0.6, head=6.5, hand_n=-4, hand_f=-5, nimbus=4), key(1.0, head=0, hand_n=0, hand_f=0, nimbus=0)], 6.4, 5.0),
+}
+
+if __name__ == "__main__":
+    for k, d in SETS.items():
+        if len(sys.argv) < 2 or k in sys.argv[1:]:
+            json.dump(d, open(os.path.join(OUT, f"rest_{k}.json"), "w"), indent=1)
+            print("wrote rest_" + k)

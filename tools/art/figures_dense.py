@@ -125,6 +125,7 @@ def one(job):
         old["px"] = px
         for f in glob.glob(os.path.join(dst, "*.webp")):
             os.remove(f)
+        os.makedirs(dst, exist_ok=True)
         for f in glob.glob(os.path.join(td, "*.webp")):
             shutil.copy(f, dst)
         for f in glob.glob(os.path.join(dst, "*.webp.import")):
@@ -143,6 +144,10 @@ def main():
     px, jobs, force, redrawn = float(opt("--px", "1.5")), int(opt("--jobs", "2")), "--force" in A, "--redrawn" in A
     ss = int(opt("--ss", "1"))
     only = [a for a in A if not a.startswith("--")]
+    for k in only:   # a hero at rest by the fire (art/party/rest/<calling>.js, key <id>) that has no data yet: enough of it to be drawn
+        p = os.path.join(ROOT, "data", "rigs_li", k + ".json")
+        if k.startswith("rest_") and not os.path.exists(p):
+            json.dump({"key": k, "source": f"rest/{k[5:].split('__')[0]}_{k[5:]}", "scale": 0.6, "px": 0, "bones": {}, "layers": []}, open(p, "w"))
     out = subprocess.run(["node", "map_rigs.js"], cwd=PARTY, check=True, capture_output=True, text=True).stdout
     mp = json.loads(out[out.index("{"):])
     todo = []
