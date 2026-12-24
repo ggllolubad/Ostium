@@ -1,0 +1,16 @@
+assets/art/rigs_li/icewed_captain/foot_f_rim.webp.import
+assets/art/rigs_li/icewed_captain/foot_n_rim.webp.import
+assets/art/rigs_li/icewed_captain/forearm_f_rim.webp.import
+assets/art/rigs_li/icewed_captain/forearm_f_rim2.webp.import
+assets/art/rigs_li/icewed_captain/forearm_n_rim.webp.import
+assets/art/rigs_li/icewed_captain/forearm_n_rim2.webp.import
+assets/art/rigs_li/icewed_captain/hand_f_rim.webp.import
+assets/art/rigs_li/icewed_captain/hand_n_rim.webp.import
+assets/art/rigs_li/icewed_captain/shin_f_rim.webp.import
+assets/art/rigs_li/icewed_captain/shin_f_rim2.webp.import
+assets/art/rigs_li/icewed_captain/shin_n_rim.webp.import
+assets/art/rigs_li/icewed_captain/shin_n_rim2.webp.import
+assets/art/rigs_li/icewed_captain/thigh_f_rim.webp.import
+assets/art/rigs_li/icewed_captain/thigh_n_rim.webp.import
+assets/art/rigs_li/icewed_captain/upperarm_f_rim.webp.import
+assets/art/rigs_li/icewed_captain/upperarm_n_rim.webp.import
