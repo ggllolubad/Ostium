@@ -24,22 +24,20 @@ saved 02_way_66
 saved 02_way_72
 saved 02_way_90
 saved 03_table
-saved 04_over_price_1
+saved 04_over_relic_rl_hourglass
 saved 04_then
-saved 05_over_flask_2
+saved 05_over_relic_rl_salt_crown
 saved 05_then
-saved 06_over_widen
+saved 06_over_price_0
 saved 06_then
-saved 07_over_arm
-saved 07_then
-saved 08_after
-saved 09_room_after
+saved 07_after
+saved 08_room_after
 PASS look
 ERROR: 14 shaders of type CanvasShaderGLES3 were never freed
    at: ~ShaderGLES3 (drivers/gles3/shader_gles3.cpp:835)
 ERROR: 1 RID allocations of type 'N5GLES38MaterialE' were leaked at exit.
 ERROR: 14 RID allocations of type 'N5GLES36ShaderE' were leaked at exit.
-ERROR: 15 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: 16 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
 ERROR: Texture with GL ID of 89: leaked 1048575 bytes.
    at: ~Utilities (drivers/gles3/storage/utilities.cpp:79)
 ERROR: Texture with GL ID of 92: leaked 46380 bytes.
@@ -68,13 +66,15 @@ ERROR: Texture with GL ID of 113: leaked 5592404 bytes.
    at: ~Utilities (drivers/gles3/storage/utilities.cpp:79)
 ERROR: Texture with GL ID of 114: leaked 5592404 bytes.
    at: ~Utilities (drivers/gles3/storage/utilities.cpp:79)
+ERROR: Texture with GL ID of 1084: leaked 3 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:79)
 ERROR: Texture with GL ID of 128: leaked 283460 bytes.
    at: ~Utilities (drivers/gles3/storage/utilities.cpp:79)
-ERROR: 76 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
+ERROR: 70 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
 ERROR: 4 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
 WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
      at: cleanup (core/object/object.cpp:2284)
-ERROR: 70 resources still in use at exit (run with --verbose for details).
+ERROR: 68 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:604)
 ERROR: Pages in use exist at exit in PagedAllocator: N7Variant5Pools11BucketSmallE
    at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
