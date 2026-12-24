@@ -6,6 +6,6 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd campr5_sky_ruins python3 tools/art/camp_rooms.py --out /tmp/shots/camp sky_ruins
-cmd campr5_sky_choir python3 tools/art/camp_rooms.py --out /tmp/shots/camp sky_choir
-cmd campr5_hive_brood python3 tools/art/camp_rooms.py --out /tmp/shots/camp hive_brood
+cmd bag_shapes CASES="drowned:fire coast:way rime:many drowned:over drowned:deck" bash art/process/render/film.sh stills tests/bag_shot.gd bag_shapes 1600x1000 1920x1080 1280x960 2560x1080
+cmd bag_vk CASES="drowned:fire coast:way drowned:off drowned:deckcard" bash art/process/render/film.sh stills tests/bag_shot.gd bag_vk 1600x1000:vulkan
+cmd bag_tests bash art/process/render/tests.sh bag 900 bag_test camp_test map_test key_walk_test
