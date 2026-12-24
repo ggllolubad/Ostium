@@ -224,6 +224,14 @@ func _do_sacristy() -> void:
 
 # ---------------------------------------------------------------- the Guesthouse (2026-12-24)
 func _before_guesthouse() -> void:
+	d.roster = d.roster.slice(0, 3)       # the shops before this one have been at work on the save
+	for h in d.roster:
+		h.gear = {"weapon": {}, "armor": {}, "trinket1": {}, "trinket2": {}}
+		h.injuries = []
+		h.shattered = 0
+		h.deck = h.deck.filter(func(c): return c != "dread")
+	d.unlocked.erase("beds")
+	d.ostia = 900
 	d.roster[0].gear.weapon = {"id": "w_templar_hammer", "runes": []}
 	d.roster[0].gear.trinket1 = {"id": "t_grave_moss", "runes": []}
 	d.party = [d.roster[0].id, d.roster[1].id]
@@ -447,8 +455,10 @@ func _do_scriptorium() -> void:
 	await fr(3)
 
 # ---------------------------------------------------------------- the Infirmarium (2026-12-24)
+var ward := {}              # the guests as they were: the shops after this one count them
+
 func _before_infirmarium() -> void:
-	d.stock.gear = []
+	ward = {"roster": d.roster.duplicate(true), "ostia": d.ostia}
 	while d.roster.size() < 9:
 		d.roster.append(Abbey.make_hero(Data.CLASS_ORDER[d.roster.size() % Data.CLASS_ORDER.size()], "Faith", 1))
 	var h: Dictionary = d.roster[0]
@@ -487,10 +497,11 @@ func _do_infirmarium() -> void:
 	P.refresh()
 	ok(not await press("remedy:ease") and not await press("treat:festering"), "without ostia nothing is done")
 	d.ostia = 900
-	var keep: Array = d.roster
 	d.roster = []
 	P.refresh()
 	await fr(3)
 	ok(words().contains("Nobody lies here") and count("patient:") == 0 and not await press("remedy:ease"), "an empty ward says so")
-	d.roster = keep
+	d.roster = ward.roster
+	d.ostia = ward.ostia
+	Abbey.save()
 	P.refresh()
