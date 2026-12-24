@@ -11,7 +11,7 @@ uniform vec3 room_ink = vec3(0.04, 0.035, 0.04);
 uniform float room_sat = 0.3;
 uniform float rim_k = 1.0;
 uniform float body_k = 0.42;
-uniform float hem_k = 1.0;
+uniform float hem_k = 0.3;        // the floor's light is in the measurement itself (side 3): here only a touch more where cloth hangs close over it
 uniform float grade_k = 1.0;
 
 vec4 tile(vec2 uv, float i) {
