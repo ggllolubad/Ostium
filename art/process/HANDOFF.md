@@ -1,4 +1,4 @@
-# The art pass: start a new chat here (written 2026-12-23, 23:50, at a change of chat)
+# The art pass: start a new chat here (state of 2026-12-24, 16:00)
 
 **First: `bash art/process/team/setup_here.sh`** (clone with push access, branch `sharp-4k`). It lays out /home/claude/{ostium,push,play,team,godot} as every tool expects, and Godot, Python parts, the test copy.
 Then read this page, `art/process/GRADING.md`, and only the handover note of what you work on. Details of older days further down are for looking up.
@@ -14,30 +14,23 @@ Then read this page, `art/process/GRADING.md`, and only the handover note of wha
 ## Done
 70 rooms, 290 foes, 68 events, church doors, Abbey, title, album; light on figures; interface pass, four window shapes, keyboard; fifteen maps (all pass the third review); vials and signs; satchel; coins by the price; every hero's own thing under the hand.
 
-**State of 2026-12-24, 10:50.** The two-player test passes and is in the release gate (tools/run_tests.sh); single tests on GitHub: `cmd <name> bash art/process/render/tests.sh <name> <seconds> <test>...`. All 36 resting poses A-. Hands of causes 2 to 4 done.
-Rulers' things: the 18 of the last six worlds done. Weak = broken ring; old plates, old stage and unused signs deleted. Cole, today: Cellarium and Almonry "no notes, they look amazing"; inventory = idea B, everyone round the fire, gear on coloured cloths, things can be taken off and
-handed over, runes only at the forge; weapons seen in the hero's hands: likes it, asked about armour, not decided. In work: merchant (first view's arms), hands of cause 1, rulers' first half, floors, trophies' mockups, shops (three helpers), camp. Grades: grades/2026-12-24.tsv.
+**State of 2026-12-24, 16:00.** Live on sharp-4k and passed by the reviewer: merchant; weak sign (broken ring); all hands; 36 resting poses; all 45 rulers' things; 68 of 70 end-of-fight floors plus crypt and Gauntlet;
+camp by the fire; the eight keeper tables; the inventory round the fire or lantern; the two-player test (in the release gate). Single tests on GitHub: `cmd <name> bash art/process/render/tests.sh <name> <seconds> <test>...`. Grades: grades/2026-12-24.tsv.
 
-## Open: `art/process/handover/` (pictures in `pics/`)
-| What | Note | State |
+## Open (say what is finished in this table when it is)
+| What | Note, helper | State |
 |---|---|---|
-| Merchant | merchant.md | decided and built, switched OFF. Draw him once more, show Cole (he has not seen the built one), review, then on |
-| Shop tables | shop_tables.md | Smithy, Cellarium, Almonry in the game (the last two not yet shown to Cole, second review due); five to build |
-| End of a fight | end_of_fight_and_camp.md | live in 17 rooms; all 70 floors drawn, 31 to be looked at with cards on, 23 to mend; the rulers' things to be laid there |
-| Camp by the fire | same note | mockups approved; to build |
-| Resting poses | resting_poses.md, resting_poses_second_half.md, art/party/rest/README.md | 20 of 36 drawn (Bulwark, Hexweaver, Vessel, Duelist, Elementalist, each with paths); only the first three graded; missing: Billman, Pursuivant, Alchemist, Oracle, each with paths. Never seen moving |
-| Things in 3D, rulers' things | things_3d*.md | 131 of 133 and all gear pass, but the game still shows pictures of older models: shoot loot and tables again; rulers 12 of 44 built (7 pass, 5 redone and not graded), plus the crown |
-| Hands of all characters | hands.md, hands_cause1.md, hands_cause2to4.md | Barrow Thane and five Baths foes mended, not graded; 16 A figures wait, then the B list |
-| Strip under the hands | fight_screen.md | in the game; look again by the reviewer; two questions for Cole |
-| **Trophies of slain rulers in the church** | trophies.md | new wish, he likes the idea: mockups and questions first |
-| **Inventory (the Company sheet), immersive** | inventory.md | new wish: a spreadsheet of words on parchment; his complaints are in the note; mockups first |
-| Small art faults | | capstan_gang, skald, galvanic_beetle, pump_mule, rat_king (gap), powder_ogre, ship_breaker (shoulder), ships_galley (ice) |
-| 3D fighters | refs/trial3d, trial3d | held off by Cole for now ("would love to move toward this in the future") |
-| Before release | | blind review of all new screens, whole gate (`team/render 'look gate <name>'`), both renderers, then store pictures. Never checked here: a real graphics card, real Windows and Mac |
+| **Faults Cole saw in the shop rooms** | shop_tables.md; review/rooms1.md, rooms2.md; `rooms1`, `rooms2` | cellarer without a neck, flasks hanging, Wenna's hands on nothing, guests not at their table. Six rooms' passes withdrawn, being mended. Show him before and after |
+| **Weapons in the heroes' hands** | weapons; `weapons` | all 18 drawn, A-; Gatebreaker slowed; to switch on after the fight pictures and gate. Executioner, Bloodletter, Catalyst, Doomsayer, Mirrorhex keep their own |
+| **Trophies: the low stone table in the nave** | trophies.md, third round; `shrine` | mockup approved by Cole 15:40, being built. A real altar may come later (the Teeth proposal of another chat), then the two must look clearly different |
+| Inventory | inventory.md; `bag` | live; last gate `bagfinal` to be read |
+| Small art faults | | snow_house_builder's ice hole reads as an eye; last_prize's pike crosses a hand; capstan fiddler bows left-handed |
+| 3D fighters | refs/trial3d, trial3d | held off by Cole for now |
+| **Before release** | | blind review of all new screens, asking FIRST: head on a neck, hands and seats carried with a shadow, things standing on something, order of depth (these passed the reviewer and Cole found them); whole gate; both renderers; then store pictures, cover, GIF, banner, devlog, on his word only. Never checked: a real graphics card, real Windows and Mac, a gamepad in hand |
 
 **Cole's answers (2026-12-24, 00:11):** the old fight plates, the old stage, unused sign sets and other old unused things may be deleted (run the gate with and without them). The Hangman's Knot stays. The Mire Mother's silver tooth goes or is replaced: "we want
 things to remain thematically consistent with lore" (the world's Tooth is never shown; hold every ruler's thing against the lore). The merchant's wrists "kind of taper into nothing when they should be visibly connected to some kind of arms coming out from his stomach/ inner area".
-**Sign for weak, decided (00:17):** quieter bullseye 1, the broken ring: "looks great and read clearly". To do: exchange the seven pictures (handover/quieter_bullseyes.py says how), then the unused sets go. Nothing else is waiting for his answer.
+**Sign for weak:** the broken ring, done.
 About 120 leftover `art-renders/*` branches can be deleted by Cole.
 
 ## Interface (Cole, 2026-12-23, 12:47 and 13:31)
