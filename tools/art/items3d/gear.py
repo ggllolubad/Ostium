@@ -34,16 +34,16 @@ def _(b):
     b.wood(rod(-.21, .10, r, r, y - .006), ('#85572f', '#573821'))
     b.leather(rod(-.205, -.085, r * 1.2, r * 1.2, y - .006), ('#5e3a22', '#3c2415'))
     b.leather(wrap(-.200, -.090, r * 1.28, .0045, 7, y - .006), ('#704629', '#452a19'))
-    b.iron(turned([(.0001, -.226), (.016, -.224), (.018, -.212), (.013, -.206), (.0001, -.206)], y - .006), .40, ('#6a6e78', '#a86038'))
-    b.iron(turned([(r, -.082), (r * 1.6, -.078), (r * 1.6, -.070), (r, -.066)], y - .006, cap=False), .40, ('#6a6e78', '#a86038'))
+    b.iron(turned([(.0001, -.226), (.016, -.224), (.018, -.212), (.013, -.206), (.0001, -.206)], y - .006), .40, ('#6a6e78', '#d07a48'))
+    b.iron(turned([(r, -.082), (r * 1.6, -.078), (r * 1.6, -.070), (r, -.066)], y - .006, cap=False), .40, ('#6a6e78', '#d07a48'))
     b.leather(tube(smooth_path([(-.200, .034, .006), (-.215, .012, .030), (-.180, .0045, .062), (-.128, .0045, .056), (-.120, .0045, .024), (-.165, .010, .012), (-.196, .030, .004)], 6), .0045, 7), ('#8a5430', '#553420'))
-    b.iron(turned([(r * 1.05, .088), (.021, .094), (.021, .104), (.016, .112), (.022, .125), (.026, .15), (.026, .185), (.018, .205), (.0001, .23)], y), .42, ('#6a6e78', '#a86038'))
+    b.iron(turned([(r * 1.05, .088), (.021, .094), (.021, .104), (.016, .112), (.022, .125), (.026, .15), (.026, .185), (.018, .205), (.0001, .23)], y), .42, ('#6a6e78', '#d07a48'))
     for k in range(7):
         a = k / 7 * 360 + 12
         p = plate([(.105, .018), (.128, .050), (.168, .058), (.205, .040), (.212, .016)], .0085, .0022).move(0, 0, -.0042)
         roughen(p, .0012, 60, k)
-        b.iron(p.rot('x', a).move(0, y, 0), .42, ('#6c707a', '#b0643a'), .5)
-    b.iron(turned([(.012, .200), (.010, .215), (.0001, .262)], y, 6), .34, ('#6a6e78', '#a86038'))
+        b.iron(p.rot('x', a).move(0, y, 0), .42, ('#6c707a', '#d8804c'), .5)
+    b.iron(turned([(.012, .200), (.010, .215), (.0001, .262)], y, 6), .34, ('#6a6e78', '#d07a48'))
 
 
 @model('w_gatebreaker', turn=42, size=1.12)
@@ -585,10 +585,10 @@ def _(b):
 def _(b):
     """a pearl as big as a plum with a pearl's own light: warm where it looks at us, cooling to a dark edge, a cold gleam low on the other side; held by thin gold wires under a small cross, on a broken chain"""
     c = A((0, .046, -.040)); g = ('#d8b254', '#7e5e28'); m = ball(.0445, n=90).move(*c); m.T = m.V.copy(); E = A((-.30, .84, -.45)); E /= np.linalg.norm(E); V_ = A((0, .78, -.62)); lo = A((.52, -.10, -.85)); lo /= np.linalg.norm(lo); ex = lambda v: (v - c) / .0445
-    h = lambda v: .72 * (ex(v) @ E) + .28 * (ex(v) @ V_) + .30 * np.exp(-((ex(v) @ lo - .93) / .10) ** 2) * (ex(v) @ V_ < .75) + .03 * noise(v * 26, 3); N = 22; TH = np.linspace(-.10, .985, N); ST = [(-.10, '#4e4254'), (.20, '#74627a'), (.45, '#a58c9c'), (.65, '#cfb0ac'), (.80, '#ecd2be'), (.92, '#fbeedb'), (1.0, '#fffdf6')]; rest = m
+    h = lambda v: .72 * (ex(v) @ E) + .28 * (ex(v) @ V_) + .30 * np.exp(-((ex(v) @ lo - .93) / .10) ** 2) * (ex(v) @ V_ < .75) + .03 * noise(v * 26, 3); N = 22; TH = np.linspace(-.10, .985, N); ST = [(-.10, '#2c2230'), (.25, '#4a3a4a'), (.50, '#7c6264'), (.68, '#b08e7c'), (.82, '#d8b898'), (.92, '#f2dcba'), (1.0, '#fff6e4')]; rest = m
     def col(t): i = max(1, next((k for k, (a, _) in enumerate(ST) if a >= t), len(ST) - 1)); (a, ca), (b_, cb) = ST[i - 1], ST[i]; return mix(ca, cb, float(np.clip((t - a) / (b_ - a), 0, 1)))
-    for k_, th in enumerate(TH): a, rest = split(rest, lambda v, th=th: h(v) - th); b.glow(a, col(th - .02), .62, ink=1.0 if k_ < 3 else 0, shadow=k_ < 6) if a is not None else None
-    b.glow(rest, '#fffdf6', .68, ink=0) if rest is not None else None; q = np.linspace(-1.45, 1.45, 28); b.brass(add([tube(np.stack([np.cos(q) * .0452, 0 * q, np.sin(q) * .0452], 1), .0013, 7).rot('z', a).move(*c) for a in (28, 88, 148, 208, 268, 328)]), 0, g, shine=1.0, ink=.5)
+    for k_, th in enumerate(TH): a, rest = split(rest, lambda v, th=th: h(v) - th); b.glow(a, col(th - .02), .40, ink=1.0 if k_ < 3 else 0, shadow=k_ < 6) if a is not None else None
+    b.glow(rest, '#fffaf0', .52, ink=0) if rest is not None else None; q = np.linspace(-1.45, 1.45, 28); b.brass(add([tube(np.stack([np.cos(q) * .0452, 0 * q, np.sin(q) * .0452], 1), .0013, 7).rot('z', a).move(*c) for a in (28, 88, 148, 208, 268, 328)]), 0, g, shine=1.0, ink=.5)
     b.brass(lathe([(.017, -.002), (.018, .002), (.011, .007), (.007, .013), (.009, .017), (.0001, .021)], 24).rot('x', 90).move(c[0], c[1], c[2] + .043), 0, g, shine=1.0); b.gem(lathe([(.0001, .016), (.0062, .009), (.0075, .004), (.004, 0), (.0001, 0)], 12).rot('x', -90).move(c[0], c[1] - .004, c[2] - .046), '#2a5a8c', .12); y = .020; b.brass(add([box(-.0046, .0046, y - .005, y + .005, .020, .070, .0018, (1, 1, 5)), box(-.020, .020, y - .005, y + .005, .045, .0535, .0018, (5, 1, 1))] + [ball(.0068, n=12).move(*p) for p in ((-.022, y, .049), (.022, y, .049), (0, y, .072))]), 0, g, shine=1.0); b.brass(ringy((0, .014, .086), .0088, .0030, 'y', 18), 0, g); L = lambda P: b.brass(links(P, .0086, .0026), 0, g, ink=.6); L([(-.002, .008, .094), (-.024, .004, .110), (-.050, .004, .100), (-.062, .004, .070)]); L([(.004, .008, .094), (.024, .004, .114), (.054, .004, .108), (.074, .004, .078), (.072, .004, .036), (.062, .004, .006)])
 
 

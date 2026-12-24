@@ -55,10 +55,10 @@ class B:
         """a filling with a flat top: a leaned flat surface mirrors the lamp and turned every liquid to cream. The top gets the liquid's own colour, a step lighter, without gloss, and a thin bright rim"""
         V, F = m.V, m.F; n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); a = np.linalg.norm(n, axis=1); up = n[:, 1] / np.maximum(a, 1e-12); y = V[:, 1][F]; hi = V[:, 1].max(); t = (np.abs(up) > .995) & (y.min(1) > hi - 1e-3 * max(np.ptp(V[:, 1]), 1e-6) - 1e-5)
         if a[t].sum() < .10 * a.sum() or t.all(): return m
-        T = Mesh(V, F[t], crease=.9); e = np.concatenate([F[t][:, [0, 1]], F[t][:, [1, 2]], F[t][:, [2, 0]]]); q = np.round(V, 6); _, w = np.unique(q, axis=0, return_inverse=True); w = w.ravel(); ew = np.sort(w[e], 1); u, i0, cnt = np.unique(ew, axis=0, return_index=True, return_counts=True); R = np.ptp(V[np.unique(F[t])][:, [0, 2]], axis=0).max() / 2; E = [e[i] for i, z in zip(i0, cnt) if z == 1 and np.linalg.norm(V[e[i][0]] - V[e[i][1]]) > 1e-6]
+        T = Mesh(V.copy(), F[t], crease=.9); e = np.concatenate([F[t][:, [0, 1]], F[t][:, [1, 2]], F[t][:, [2, 0]]]); q = np.round(V, 6); _, w = np.unique(q, axis=0, return_inverse=True); w = w.ravel(); ew = np.sort(w[e], 1); u, i0, cnt = np.unique(ew, axis=0, return_index=True, return_counts=True); R = np.ptp(V[np.unique(F[t])][:, [0, 2]], axis=0).max() / 2; E = [e[i] for i, z in zip(i0, cnt) if z == 1 and np.linalg.norm(V[e[i][0]] - V[e[i][1]]) > 1e-6]
         s.parts.append((T, 'plain', mix(c, '#ffffff', .16), None, (0, 0, 0), dict(shine=0, ink=.4)))
         if E: s.parts.append((add([tube([V[i] * (.985, 1, .985) + V[np.unique(F[t])].mean(0) * (.015, 0, .015) + (0, R * .010, 0), V[j] * (.985, 1, .985) + V[np.unique(F[t])].mean(0) * (.015, 0, .015) + (0, R * .010, 0)], R * .030, 4) for i, j in E]), 'plain', mix(c, '#ffffff', .52), None, (0, 0, 0), dict(shine=0, ink=0)))
-        return Mesh(V, F[~t], crease=m.crease) if m.T is None else (lambda g: (setattr(g, 'T', m.T), g)[1])(Mesh(V, F[~t], crease=m.crease))
+        g = Mesh(V.copy(), F[~t], crease=m.crease); g.T = m.T if m.T is not None else g.T; return g
 
     # ---- what they are made of
     def iron(s, m, rust=0.0, c=('#6a6e78', '#6a3d26'), bright=.35, **k): s.add(m, 'iron', c[0], tone(c[1], .66, .74), (rust or -.4, k.pop('ham', 6), bright), **{'shine': .7, 'gloss': 12, **k})
