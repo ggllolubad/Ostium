@@ -614,13 +614,13 @@ func _gear_piece(h: Dictionary, slot: String, x: float, any: bool) -> void:
 	var spots: Array = SOCKET_AT.get(it.id, [])
 	for i in int(g.sockets):
 		var q: Array = spots[i] if i < spots.size() else [0.35 + 0.3 * i, 0.6]
-		var c := t.transform * (t.box.position + t.box.size * Vector2(q[0], q[1]))
+		var c := t.spot(Vector2(q[0], q[1]))
 		var sock := put("socket", c, true, 0.84, 0.0)
 		if i < it.runes.size():
 			put(String(it.runes[i]), c, true, 0.46, 0.0)
 		elif held:
 			sock.tint = Color(1.30, 1.08, 0.74)
-			_ring(sock, 0.30)
+			_ring(sock, 0.15)
 	var set_in: Array = it.runes.map(func(q): return "%s: %s" % [Run.C.runes[q].name, Run.C.runes[q].text])
 	var tip := "%s\n%s%s" % [g.name, g.text, "\n" + "\n".join(set_in) if not set_in.is_empty() else ""]
 	if int(g.sockets) == 0:

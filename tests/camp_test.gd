@@ -32,6 +32,7 @@ func _initialize() -> void:
 	await words()
 	await seats()
 	await layout()
+	await aim()
 	await keys()
 	await still()
 	await lantern()
@@ -390,6 +391,29 @@ func lantern() -> void:
 	await frames(3)
 	ok(c.fire.lamp and c.seats.size() == 4 and t.position.distance_to(Vector2(300, 520)) < 2.0 and absf(c.place_of(0).y - c.seats[0].position.y) < 1.0, "the same circle round a lantern, for the inventory")
 	c.queue_free()
+
+## On the first opening everything is measured where it will lie, not where the eye still is.
+func aim() -> void:
+	var bad := []
+	await at("way")
+	var c: CampView = ui.camp
+	c.see(0.0)
+	c._step(1)
+	c.take_all(true)
+	var t := c.put("medicine", Vector2(470, 446), true, 1.15)
+	var r := t.rect()
+	var q := t.spot(Vector2(0.5, 0.5))
+	c.see(1.0)
+	var now := Rect2(t.position + t.box.position * t.scale.x, t.box.size * t.scale.x)
+	if now.position.distance_to(r.position) > 1.0 or now.size.distance_to(r.size) > 1.0 or q.distance_to(t.transform * t.box.get_center()) > 1.0:
+		bad.append("over %s %s" % [r, now])
+	var f := c.put("bedroll", Vector2(402, 704))
+	r = f.rect()
+	c.see(0.0)
+	now = Rect2(f.position + f.box.position * f.scale.x, f.box.size * f.scale.x)
+	if now.position.distance_to(r.position) > 1.0:
+		bad.append("far %s %s" % [r, now])
+	ok(bad.is_empty(), "what is pressed lies where it is seen, from the first moment %s" % str(bad))
 
 func off() -> void:
 	await at("field", 3, 5, 3, 200, false)

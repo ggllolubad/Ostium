@@ -100,8 +100,9 @@ def coals(b, n, hot, R0, seed, front=False):
 
 
 def hearth(b, part):
+    b.add(add([ball(.004, .002, .004, 6).move(x, .002, z) for x in (-.50, .50) for z in (-.42, .42)]), 'stone', '#2a2422', '#161211', (0, .6, 0), shine=0)      # four crumbs: both halves are measured by them, so that they fit together
     if part == 'back':
-        P = [((np.cos(a) * k, np.sin(a) * k)) for a in np.linspace(0, 2 * np.pi, 60)[:-1] for k in (.285 + .018 * np.sin(a * 5) + .010 * np.sin(a * 13),)]
+        P = [((np.cos(a) * k, np.sin(a) * k)) for a in np.linspace(0, 2 * np.pi, 60)[:-1] for k in (.262 + .014 * np.sin(a * 5) + .010 * np.sin(a * 13),)]
         b.add(tk.sheet(A(P), .001, .003, lambda x, z: .026 * np.exp(-(x * x + z * z) / .03) + .007 * geo.fbm(np.stack([x * 30, 0 * x, z * 30], -1), 3, 3), .012, 4, .002), 'stone', '#5a5550', '#2a2624', (0, .9, 0), shine=0, ink=.12)      # ash, white where it lies loose
         coals(b, 46, .55, .23, 300); charred(b, (.16, .035, .27), (-.06, .16, -.02), .036, 5, -1); charred(b, (-.20, .035, .22), (.05, .19, -.01), .033, 6); charred(b, (.02, .04, .10), (.10, .15, .02), .026, 9)
     else:
@@ -278,7 +279,7 @@ def flat(job):
 
 
 def ring(part):
-    name = part if part == 'lantern' else 'hearth_' + part; wide = .44 if part == 'lantern' else .84
+    name = part if part == 'lantern' else 'hearth_' + part; wide = .44 if part == 'lantern' else 1.0
     J = dict(camera=FAR, light=dict(LIGHT, lamps=[[[0, .20, 4.00], '#ff8a38', 1.5, .10, 2.6], [[0, 1.6, 3.4], '#ffb070', .9, .2, .5], [[0, 1.7, .3], '#ffd0a0', .30, .15, .3]])); c = tc.Cam(**FAR).stage(A(FIRE)); im, sh, w = shoot.quiet(shoot.shoot, J, name, dict(at=[float(c[0]), float(c[1])], y=0.0, m=wide, ground=['plain', '#8a7a66', None, [0, 0, 0]]), 2.4 * PX / 2)
     save(im, name + '.webp', 92); Image.fromarray(sh, 'RGB').save(os.path.join(OUT, name + '_s.webp'), quality=88, method=5); print(part, w, flush=True); return name, dict({k: w[k] for k in ('o', 'w', 'so', 'sw')}, at=[round(float(v), 2) for v in c])
 

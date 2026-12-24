@@ -9,6 +9,7 @@ const SHADE := preload("res://shaders/table_shadow.gdshader")
 var id := ""
 var at := Vector3.ZERO                 # its place, metres
 var from: TableSet.Cam                 # the eye its picture was made for
+var home: TableSet.Cam                 # the eye it is meant to be seen from: what is pressed or set on it is measured there, wherever the eye is on its way
 var k := 1.0
 var pic: Sprite2D
 var shade: Sprite2D
@@ -102,9 +103,16 @@ func toward(fire: Vector2, strong: float) -> void:
 	rim = strong
 	_lit.set_shader_parameter("to_fire", ((fire - _pos).normalized()).rotated(-rotation))
 
-## Its picture on the stage as it lies now.
+## Its picture on the stage, as it lies once the eye is where it is meant to be seen from.
 func rect() -> Rect2:
-	return Rect2(_pos + box.position * scale.x, box.size * scale.x)
+	var h := home if home != null else from
+	var s := k * h.scale_at(at) / from.scale_at(at)
+	return Rect2(h.see(at) + box.position * s, box.size * s)
+
+## The stage px of a point of its picture (0..1 across and down), seen from there.
+func spot(q: Vector2) -> Vector2:
+	var h := home if home != null else from
+	return h.see(at) + ((box.position + box.size * q) * k * h.scale_at(at) / from.scale_at(at)).rotated(rotation)
 
 func alpha(a: float) -> void:
 	modulate.a = a

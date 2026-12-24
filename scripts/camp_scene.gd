@@ -384,6 +384,7 @@ func put(id: String, at: Vector2, over := false, k := 1.0, turn := 0.0) -> CampT
 	(above if over else things).add_child(t)
 	t.lay(id, over, place(at if over else at + Vector2(0, lift), near if over else far), near if over else far, k, turn, shadows)
 	t.set_meta("over", over)
+	t.home = near if over else _sit
 	laid.append(t)
 	t.see(eye)
 	_show(t)

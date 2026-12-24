@@ -25,11 +25,14 @@ func setup(J: Dictionary, lantern := false) -> CampFire:
 	lamp = lantern
 	if lamp:
 		_halo = _light(Vector2(0, -40), 620.0, Color(1.0, 0.62, 0.28, 0.15))
+		_ring(J, "lantern", "_s")
 		_ring(J, "lantern")
 		_glow = _light(Vector2(0, -38), 190.0, Color(1.0, 0.66, 0.26, 0.42))
 		_light(Vector2(0, -30), 62.0, Color(1.0, 0.86, 0.55, 0.55))      # the candle behind the horn
 		return self
 	_halo = _light(Vector2(0, -80), 900.0, Color(1.0, 0.50, 0.18, 0.15))
+	_ring(J, "hearth_back", "_s")
+	_ring(J, "hearth_front", "_s")
 	_ring(J, "hearth_back")
 	_sheet(0.0, Vector2(0, -8))
 	_ring(J, "hearth_front")
@@ -61,11 +64,12 @@ func setup(J: Dictionary, lantern := false) -> CampFire:
 		add_child(_sparks)
 	return self
 
-func _ring(J: Dictionary, id: String) -> void:
+## A picture of the hearth, or (`_s`) the shadow it throws: all shadows lie under everything, the flames too.
+func _ring(J: Dictionary, id: String, what := "") -> void:
 	var d: Dictionary = J.get(id, {})
 	if d.is_empty() or not ResourceLoader.exists(DIR + id + ".webp"):
 		return
-	for s in [["_s", "so", "sw"], ["", "o", "w"]]:
+	for s in [["_s", "so", "sw"]] if what != "" else [["", "o", "w"]]:
 		var p := Sprite2D.new()
 		SpoilsThing._sprite(p, load(DIR + id + String(s[0]) + ".webp"), d[s[1]], d[s[2]])
 		if s[0] == "_s":
