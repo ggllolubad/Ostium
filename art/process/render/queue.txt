@@ -6,5 +6,4 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd floors_a python3 tools/art/spoils_floors.py belfry throne
-cmd floors_b python3 tools/art/spoils_floors.py barrow_mound mire_bog
+cmd maps-g cd tools/art/maps && export INK3_TMP=/tmp && (python3 build.py 2.4 sky & python3 things.py pyre & wait)
