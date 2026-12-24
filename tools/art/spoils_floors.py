@@ -48,6 +48,7 @@ static v3 camrot(v3 d) { static const float c = cosf(CAMP), s = sinf(CAMP); retu
     r('return map(V(GB[0] + x * GCELL, GB[2] + y * GCELL, GB[4] + z * GCELL)).d;', 'return room_map(V(GB[0] + x * GCELL, GB[2] + y * GCELL, GB[4] + z * GCELL)).d;')
     r('static inline float soft(v3 p) { float g = gridd(p); return g > -50 ? g : map(p).d; }', 'static inline float soft(v3 p) { float g = gridd(p); return fminf(g > -50 ? g : room_map(p).d, fl_props(p).d); }')
     r('float g = gridd(o + d * t); if (g > GCELL * 2.6f)', 'float g = gridd(o + d * t); if (g > -50) g = fminf(g, fl_props(o + d * t).d); if (g > GCELL * 2.6f)')
+    r('i < 120 && t < tmax', 'i < 340 && t < tmax'); r('t += clampf(h * .55f, .03f, .28f + t * .04f);', 't += clampf(h * .20f, .009f, .16f + t * .03f);')      # finer steps: on a flat floor the coarse ones drew bands like wood grain
     r('setup();', 'setup(); if (getenv("SPOTS")) { fl_spots(); return 0; } fl_lay(); where(v[1]);')
     r('__has_include("stage_light.h")', '1'); r('#include "stage_light.h"', 'static void stagelight(char **) {}')
     return m
