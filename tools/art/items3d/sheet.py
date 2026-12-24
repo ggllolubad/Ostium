@@ -61,10 +61,9 @@ def on_floor(a):
 RJ = dict(FJ, camera=dict(FJ['camera'], ph=.70, E=1.05))      # a lower eye than on the floor, for a thing on a shelf
 
 
-SIDES = 24
 def one_side(a):
     """one of the 24 sides: the picture and where it lies from the thing's middle"""
-    i, k, px = a; im, sh, w = shoot.quiet(shoot.shoot, RJ, i, dict(at=[800, 640], y=0.0, m=.55, ground=FG), px, turn=k * 360.0 / SIDES); return i, k, im, w
+    i, k, px, turn = a; im, sh, w = shoot.quiet(shoot.shoot, RJ, i, dict(at=[800, 640], y=0.0, m=.55, ground=FG), px, turn=turn); return i, k, im, w
 
 
 if __name__ == '__main__':
@@ -72,7 +71,7 @@ if __name__ == '__main__':
     px, n, cols, wide, out = float(opt('--px', 6.9)), int(opt('--n', 12)), int(opt('--cols', 3)), int(opt('--wide', 2100)), a[0]; os.makedirs(out, exist_ok=True); ids = [k for k in kit.MODELS if any(k == q or (q.endswith('*') and k.startswith(q[:-1])) for q in a[1:])]; C = []
     if '--round' in a:
         SIDES = int(opt('--sides', 24))      # fewer for a quick look
-        with Pool(int(os.environ.get('ITEMS_JOBS', os.cpu_count()))) as P: G = P.map(one_side, [(i, k, px) for i in ids for k in range(SIDES)], chunksize=1)
+        with Pool(int(os.environ.get('ITEMS_JOBS', os.cpu_count()))) as P: G = P.map(one_side, [(i, k, px, k * 360.0 / SIDES) for i in ids for k in range(SIDES)], chunksize=1)
         for i in ids:
             V = [(k, im, w) for j, k, im, w in G if j == i]; x0, y0 = min(w['o'][0] for *_, w in V), min(w['o'][1] for *_, w in V); x1, y1 = max(w['o'][0] + w['w'][0] for *_, w in V), max(w['o'][1] + w['w'][1] for *_, w in V); W, H = int((x1 - x0) * px) + 2, int((y1 - y0) * px) + 2; strip = Image.new('RGB', (min(8, SIDES) * 320, -(-SIDES // 8) * int(320 * H / W)), (92, 90, 88))
             for k, im, w in V: q = Image.new('RGBA', (W, H)); q.paste(Image.fromarray(im), (int((w['o'][0] - x0) * px), int((w['o'][1] - y0) * px))); q.save(f'{out}/{i}_{k:02d}.webp', quality=88, method=6); t = q.resize((320, int(320 * H / W)), Image.LANCZOS); strip.paste(t, (k % 8 * 320, k // 8 * t.height), t)
