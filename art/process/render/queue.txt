@@ -6,4 +6,4 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd campset10 JOBS=4 python3 tools/art/camp_set.py --px 2.0 --out /tmp/shots/campset hearth lantern whetstone lamp near_socket near_nothing near_brigandine_open cloths
+cmd fl_w1 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py silence_boss
