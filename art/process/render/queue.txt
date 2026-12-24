@@ -6,13 +6,15 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 1.5 great_copper invalid_countess siren
-figures --px 1.5 mother_of_brine bloated steam_nymph
-figures --px 1.5 leech_barber pearl_diver stilt_hall
-figures --px 1.5 choirboy anchor_brute gas_miner gas_burner
-figures --px 1.5 timberman bronze_automaton cyclops_smith
-figures --px 1.5 crucible turf_wife stilt_fowler
-figures --px 2 frog_catcher
-keepers --px 2 ky_hosteller
-keepers --px 2 ky_hosteller_room
-keepers --px 3 folk_crone folk_novice folk_digger
+cmd fl_c1 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py barrow_boss coast_cove garden_boss mire_drown rime_boss sky_gate
+cmd fl_c2 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py barrow_hall coast_light garden_grove mire_hut rime_breach sky_ruins
+cmd fl_c3 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py barrow_mound crypt_stair garden_heart nave rime_crevasse sky_throne
+cmd fl_c4 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py barrow_tomb crypt_vault garden_hedge ossuary rime_glacier spire_boss
+cmd fl_c5 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py baths_boss fleet_boss garden_walk pits_boss rime_hall spire_dome
+cmd fl_c6 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py baths_cistern fleet_deck hive_boss pits_chapel silence_boss spire_orrery
+cmd fl_c7 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py baths_furnace fleet_hold hive_brood pits_shaft silence_camp spire_stair
+cmd fl_c8 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py baths_pool fleet_ice hive_comb pits_vent silence_rift spire_top
+cmd fl_c9 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py belfry foundry_boss hive_road pyre_boss silence_shrine stair
+cmd fl_c10 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py brine_grotto foundry_floor hive_spires pyre_crypt silence_tundra throne
+cmd fl_c11 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py coast_boss foundry_mould mire_bog pyre_nave sky_boss throne__drowned_king
+cmd fl_c12 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py coast_cliffs foundry_roof mire_boss pyre_stake sky_choir
