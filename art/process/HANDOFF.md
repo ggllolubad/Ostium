@@ -1,34 +1,29 @@
-# The art pass: start a new chat here (2026-12-23, afternoon; kept up to date while the day shift runs)
+# The art pass: start a new chat here (kept up to date while helpers run)
 
 ## Paste this as the first message
 > Continue the Ostium art pass on the `sharp-4k` branch of ggllolubad/ostium (never push to living-ink without asking me). Read
 > art/process/HANDOFF.md, then art/process/team/TEAM.md, GRADING.md and ROOM_METHOD.md. Finish what the handoff lists as open, in its order. Use up to
 > 10 helpers, all Opus at high effort, with an independent reviewer. Pull before you push: other chats work on the card art.
 
-## Where it stands
-- **GitHub renders work** (`art/process/render/`): push a queue with `team/render`, bring pictures home with `render/fetch.py`. A room takes 4 minutes, a foe 2 to 5, dozens at once. Each job hands
-  over one commit on the branch `art-hand-over` (this workspace cannot reach GitHub's artifact store, and may not delete branches: about 120 leftover `art-renders/*` branches from the first run
-  can be deleted by Cole). `look strips <foe>` and `look rooms <room>` shoot the running game there.
-- **Rooms:** all 70 drawn, smooth edges, seen in real fights. Round 5: 48 pass, 22 below. `grades/round5_rooms.tsv` has the list; the agent `rooms` was on floors and light first.
-- **Foes:** all 290 have a new drawing (14:00). In work: repairs of the ones below A- and of poses (`motionC`, `foefixD`), then the review's list. Known: mole_catcher needs his own motions.
-- **Church doors:** the 47 views behind them show the new rooms (`python3 art/grim/door_vistas.py --game assets/art/hub/vistas`: run again when rooms change); picking a door restarts nothing.
-- **Events:** all 68 redrawn twice; not graded again since. **Abbey, title, church, charts, album, shrine, cache:** done (B+ to A-).
-- **Characters in the room (Cole, 2026-12-23: "they look literally pasted in"; "many rooms have unique tints and colors that should cast off walls and onto the characters"):** each room measures the light
-  that reaches the stage (`room3/stage_light.h`, `tools/art/stage_light.py`); scripts and shaders by the agent `scenelight`. Look for the commit "characters are lit by the room they stand in"; until
-  then the patch is in its private copy only.
+## Where it stands (2026-12-23, 20:20)
+- **Art:** all 70 rooms, 290 foes, 68 events, the church doors, Abbey, title, album and tips are redrawn. Round 6 passed nearly all of them; repairs made after it are not graded again. Small faults left:
+  capstan_gang, skald, galvanic_beetle, pump_mule, rat_king (gap), powder_ogre, ship_breaker (shoulder), ships_galley (ice, the weakest event).
+- **Light on figures:** done and measured in all 70 rooms, the Abbey and the yard. **Fight plates:** blood vials at the feet, weak / resists / immune always shown (target, shield, lock; Cole asked for signs, has not confirmed these).
+- **Maps:** fifteen, each its own material and ink, in the game. **Coins:** sound A, one coin heard and seen per slice of the price.
+- **Smithy bench:** in the game (scripts/table_set.gd; `"shop_tables": false` in settings.json brings the old panel back). Shown to Cole 20:20; **the other seven shops wait for his word.**
+- **GitHub does the heavy work** (`art/process/render/`): `team/render '<queue line>'`, `python3 art/process/render/fetch.py`. Whole test gate: `look gate <name>`. About 120 leftover `art-renders/*` branches can be deleted by Cole.
+- **Cole looks at pictures here:** https://claude.ai/artifact/699ouT8gpY3JWz2RkMkmQK (source team/viewer in the workspace only).
 
-## Open, in this order (17:35)
-Art itself is nearly done: round 6 passed 66 of 70 rooms and 189 of 212 foes graded; the rest was redrawn after it and is not graded again. All 68 events redrawn or repaired; about 2,000 old files deleted.
-1. `scenelight` (a505a7d24a09d1207): Cole: dark is fine "as long as the lighting is correctly bouncing off characters based on their position in the scene and of the light sources"; proves it room by room; then Abbey and yard.
-2. **Physical screens** (Cole, 15:23 to 17:30: everything immersive in the world, mockups first, he picks; pictures in his viewer page, source /home/claude/team/viewer):
-   - Abbey shops as the keepers' tables with a camera move of about 1 s: `tables` (a9657a80ff0b02d27) builds the Smithy; he sees it before the other seven. Goods as 3D solids (tools/art/items3d), physical cards, keepers with a purse of their own, little blur.
-   - The merchant: `market` (a0d3c5739a83650aa): a shrouded, dark, almost amorphous man; starts as a 2D figure, the camera pans down, only wrists and hands stay. Mockups running.
-   - The end of a fight: `spoils` (a4c70ffb0d03b6089): the floor where they fell, no bodies, blood, a ruler's key thing in 3D; one hero at a time; loot to the pack. Pilot in three rooms and one ruler. The camp round a blanket: mockups of every part.
-   - Fight plates: `uiA` (a4c91a0d159d0961d): vials at the feet, weaknesses and resistances ALWAYS shown; freed space to larger figures (assumed, he skipped the question).
-   - Maps: `maps` (a532f321c80fca9b5): each world's own material and ink; mockups running.
-   - Layout rule for all: eyes go to the lower middle first; the most important thing in the centre, lesser things outward.
-3. Blind review part 3: events, repaired foes and rooms, poses, interface. 4. The whole gate runs on GitHub: `render 'look gate <name>'`, then fetch.py gate. Both renderers.
-5. New cover, GIF, banner (all nine heroes) and social preview go up WITH the big update, not before (Cole). 6. Merge only when Cole says so.
+## Open, in this order
+1. **Physical screens** (mockups first, he picks; eyes go to the lower middle; lesser things outward):
+   - The merchant (`market` a0d3c5739a83650aa): six shrouded men for him to mix; then his table for real. Smaller than "the tall one", shroud a little open, something beside the hands shifts between worlds, light finger taps.
+   - End of a fight (`spoils` a4c70ffb0d03b6089): pilot in three rooms and the Drowned King. No bodies, some blood, a ruler's key thing in 3D, one hero's cards at a time, untouched loot goes to the pack, no parchment
+     behind heroes, glass ampules. Then all 70 rooms. The camp round a blanket: mockups of every part, talked over first.
+   - Abbey shops (`tables` a9657a80ff0b02d27): seven more after his notes on the Smithy.
+   - Goods as solids (`solids` a8f27e96da7aa54df): 119 relics and flasks, supplies.
+2. Interface: `uiB` a69ec0535058ffcfc (four window shapes, keyboard, saints_test), `uiA` a4c91a0d159d0961d (film of a fight; question for Cole: resting hand laid open, sheets/hand_spacing.jpg, `OSTIUM_HAND=wide`).
+3. Blind review of the new screens and the small faults above. The whole gate and both renderers again. Never checked here: a real graphics card, real Windows and Mac machines.
+4. New cover, GIF, banner (all nine heroes) and social preview go up WITH the big update (Cole). Merge only when Cole says so.
 
 ## Interface (Cole, 2026-12-23, 12:47 and 13:31)
 "tack on interface work ... I just want to make sure the whole game feels spotless and polished ... interfaces across the entire game and buttons and any UI element", everything about the cards except their art; and

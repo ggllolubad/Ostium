@@ -33,3 +33,13 @@ Grade by GRADING.md (what would a redraw change). Shots: /home/claude/team/shots
 ## After (14:45; seen again at 1920x1200, 1280x800, 1440x1080, 2560x1080)
 1 A- · 2 A- (tests/refresh_shot.gd measures it: no frame carries more than a quarter of a change, unchanged parts stay put) · 3 A- · 4 A- · 5 A- · 6 A- · 7 A- · 8 A- · 9 A- · 10 A- · 11 A- · 12 A- · 13 B+ (empty gear slots are bare words) · 14 A- · 15 A- · 16 B+ (much text over small cards) · 17 A- · 18 A- · 19 B+ (keyline added, picture not redrawn) · 20 A- · 21 A- · 22 A- · 23 A- · 24 B+ (one rune button a slot) · 25 A-
 Album pieces: tokens B to A-, ring B- to A-, tab emblems C to A-, leaf corners B to B+, note and slip B to B+ (new wax only).
+
+## Second round (16:45)
+Roster gear A- · A Calling A- · forge A- · crypt offer A- · album note and slip A-. Twelve screens looked at 1:1 at 3840x2160: nothing soft, no line lost. All 14 redraws on Vulkan: largest step .37, most .25.
+Co-op: coop_test 0 failures on the published branch; a guest's writ and event pass over (.35, .23) and leave no old picture. Sheets uiB_5, uiB_6.
+
+## Third round, after the blind review (20:00). Own grades, not reviewed again. Sheet uiB_7_review.jpg
+A-: threshold, event result, paths sheet, conjunctions, roster, field camp, the camp, settings, unsealed card, upgrade / Make Room, abandon.
+B+: fight record (second leaf still empty in round one), forge, church sheet, homecoming, writ (left column long), cache, shrine, dialogs, strike a card, event.
+"0 of 30" came from the test's save (a real descent passes the deed's words); the tour now does the same. Dark letters on the blue plate were the tour's too: the shops letter it cream.
+Left with others: fight hand, tag numbers, warnings, small words (uiA); map (maps). Not touched: album candle, title signs.

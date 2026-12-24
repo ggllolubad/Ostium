@@ -28,19 +28,19 @@ Rank: S small (many a minute: a touch only) · M medium (a purchase, a reward: 0
 | Prepare: shape, ruler, course, deck | redrawn (uiB makes it pass over) | nothing more: uiB's pass-over is the feedback | - |
 | Start the descent | door.open, ink wipe | the order's seal is pressed on the writ, then the door | M |
 | Abbey shop: buy | wafers fly, count runs, figure bounced 18% | wafers kept, fewer, they land; count by the shared function, no bounce | M |
-| - Smithy | hammer sound | + sparks off the anvil | M |
+| - Smithy | hammer sound | + sparks where the piece lies on the anvil | M |
 | - Chapter: sign a work, a deck; swear a vow | pen and stamp sound; a vow silent | + the seal pressed where it was signed | M |
 | - Guesthouse: recruit | the same | + the seal pressed in the book | M |
 | - Infirmary | bandage sound | + stress figure rolls, bar flows down | M |
 | - Cellar | coins | + chalk dust off the board; one wafer when repeated | S |
-| - Almonry, relic case | coins | + seal of the sale | M |
+| - Almonry, relic case | coins | wafers only (a seal here would land on the next thing for sale, the list closes up) | M |
 | Carry a relic, take a hero into the company | silent redraw | set down with a little dust, buckle | S |
 | Sell | wafers to the dish | kept | M |
 | Locked or unaffordable thing clicked | nothing at all | it holds: a 3 px dull shake, the price red, one low knock | S |
 | Ostia brought home | number cut | on the first look at the dish: wafers drop in, the count rolls up, reward.ostia | M |
 | A new card (after a descent) | card dealt | it lies under the order's seal; the wax cracks in two and falls, low candlelight | L |
 | - the next cards | dealt (Cole's calm motion, 12-21) | seal cracks at once, half as long | M |
-| A door unsealed (end of a descent) | a line of text | see the last lines below | L |
+| A door unsealed (end of a descent) | a line of text | the same cracking seal between title and lines, door.unlock | L |
 | Tabs, page turn, album | leaf turns, sound | nothing | - |
 | Settings switch, slider | latch sound | nothing | - |
 | Fight: play, queue, reorder, take back, end the turn | lift, ribbon, reorder sound, wax crack, latch | nothing: already full, and scenelight owns the light | - |

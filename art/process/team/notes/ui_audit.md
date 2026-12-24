@@ -32,3 +32,16 @@ Taken by uiA: rows marked A (shared textures, buttons, cards, dialogs, fight HUD
 | 27 | "Back" over the crumbs on the sheet | B | crossing | B |
 | 28 | Album, map, shrine, cache, title, church | A- / B+ | small things only | - |
 | 29 | Card frames, cost coin, text fit | B+ | keep | - |
+
+## After (uiA, 2026-12-23 evening; own grades, not yet reviewed blind). Sheets: sheets/ui_buttons, ui_cards, ui_fight, ui_panels .jpg
+| Rows | Now | Left |
+|---|---|---|
+| 1 plates, tags, slates | B+ | shop_panel.gd and ui/shop now belong to `tables` |
+| 2, 5 paper and picked slip | A- | - |
+| 3, 4 veil, chronicle | B+ | - |
+| 6 ribbons | B+ | the two kit ribbons over each other keep their tails close to the vigour disc |
+| 7, 8, 10 plate numbers, Block, empty places | B+ | - |
+| 9 "queued" badge | - | never shown in play: hands drop a queued card. Left alone |
+| 11 to 15 | B+ to A- | - |
+| 23, 24, 26 infirmary, sacristy, smithy words | B+ | to be rebuilt by `tables` |
+| 16 to 22, 25, 27 | - | uiB |

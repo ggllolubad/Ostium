@@ -216,3 +216,6 @@ Keep: hub/hub_bg.png (the last fallback of RunUI._screen), hub/garth/crow_0..2.p
 - ui/album/ (3.10 MB): album.png, desk.jpg
 - ui/tex/ (0.10 MB): btn_red.png, btn_red_down.png, btn_red_hover.png
 - ui/vignettes/ (1.86 MB): shrine.png
+
+### Superseded by the interface work (uiA, 2026-12-23): nothing loads these any more
+ui/btn*.png, ui/tab*.png, ui/tex/btn_parch*.png, ui/tex/btn_red*.png, ui/tex/slip_sel.png, ui/tex/bar_*.png (20 files, small). Not deleted.
