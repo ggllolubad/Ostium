@@ -6,6 +6,4 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 1.5 great_copper best_families
-figures --px 1.5 mole_catcher the_gardener boiled_brute
-figures --px 1.5 hypocaust_stoker votive_pilgrim
+keepers --px 2 folk_crone folk_novice folk_digger
