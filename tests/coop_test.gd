@@ -72,7 +72,7 @@ func _queue_kind(kinds: Array) -> bool:
 				return await _wait(func(): return m.plan.size() > n0, 10.0)
 	return false
 
-## The fight, on both machines alike: every foe is brought to 1 HP (the same change on both, so the checksums still
+## The fight, on both machines alike: every foe is brought to 1 HP without a shield (the same change on both, so the checksums still
 ## agree), each player queues a card for their own hero, and both press Ready, until the fight is won.
 func _fight() -> void:
 	var rounds := 0
@@ -83,6 +83,8 @@ func _fight() -> void:
 		for e in m.s.enemies:
 			if not e.dead:
 				e.hp = 1
+				for k in ["armor", "plate", "block", "ward"]:   # some fights bring a foe whose armour drinks a starting hero's whole blow, every round
+					e[k] = 0
 		var rnd: int = m.s.round
 		var mine := await _queue_one()
 		if rounds == 0:
