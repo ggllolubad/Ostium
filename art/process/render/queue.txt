@@ -6,14 +6,19 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd celA_still python3 art/abbey_mock/ink3/table_cellarium.py still
-cmd celA_room python3 art/abbey_mock/ink3/table_cellarium.py room
-cmd celA_things python3 art/abbey_mock/ink3/table_cellarium.py things
-cmd celA_items python3 art/abbey_mock/ink3/table_cellarium.py items
-cmd celA_m1 python3 art/abbey_mock/ink3/table_cellarium.py move 1 6
-cmd celA_m2 python3 art/abbey_mock/ink3/table_cellarium.py move 7 12
-cmd celA_m3 python3 art/abbey_mock/ink3/table_cellarium.py move 13 18
-cmd celA_m4 python3 art/abbey_mock/ink3/table_cellarium.py move 19 24
-cmd smithyD_a python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place rack_f,rack_n,gear_f all
-cmd smithyD_b python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place gear_n,anvil all
-cmd smithyD_c python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place room_rack,room_gear,mid_rack,mid_gear all
+cmd ms3-mire cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 mire
+cmd ms3-sky cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 sky
+cmd ms3-baths cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 baths
+cmd ms3-foundry cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 foundry
+cmd ms3-pyre cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 pyre
+cmd ms3-garden cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 garden
+cmd ms3-pits cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 pits
+cmd ms3-hive cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 hive
+cmd ms3-silence cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 silence
+cmd ms3-barrow cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 barrow
+cmd ms3-coast cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 coast
+cmd ms3-fleet cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 fleet
+cmd ms3-spire cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 spire
+cmd ms3-drowned cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 drowned
+cmd ms3-rime cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 rime
+cmd ms3-backs cd tools/art/maps && export INK3_TMP=/tmp && python3 backs.py strip turn
