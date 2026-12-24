@@ -60,8 +60,11 @@ static void fl_lay() { VIS = 3; PX = .002f; FLOOR_Y = .6f; FLOOR_Y = fl_groundY(
   for (int i = 0; i < CHIPS; i++) { v3 p = fl_at(-400 + 2400 * RND(i, 31), -TOP + (1125 + TOP) * RND(i, 32)); float k = .003f + .013f * powf(RND(i, 33), 4); CHIPS_.push_back({V(p.x, fl_groundY(p.x, p.z) + k * .3f, p.z), V(k * 1.3f, k * .6f, k), RND(i, 34) * 6, (RND(i, 35) - .5f) * .8f, 0}); }
   for (int i = 0; i < SLIVERS; i++) { v3 p = fl_at(-400 + 2400 * RND(i, 51), -TOP + (1125 + TOP) * RND(i, 52)); float k = .012f + .05f * powf(RND(i, 53), 2); CHIPS_.push_back({V(p.x, fl_groundY(p.x, p.z) + .002f, p.z), V(k, .0013f, .0012f + .0014f * RND(i, 56)), RND(i, 54) * 6, 0, 1}); }
   // blood, laid round one place in metres (x right, z away), turned and sized: 0 a pool and one long arc, 1 dragged away, 2 a trail of drops that ends in a pool, 3 a wide fine spray, 4 two pools and a run between them
+#if TOP > 125
+  v3 b = fl_at(806, 250);
 #ifdef THING
-  v3 b = fl_at(806, 250); thinglay(fl_at(890, 213));
+  thinglay(fl_at(890, 213));
+#endif
 #else
   v3 b = fl_at(1000 + 70 * (RND(BLOOD, 80) - .5f), 185);
 #endif

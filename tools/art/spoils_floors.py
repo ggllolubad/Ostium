@@ -58,6 +58,9 @@ def draw(key, W, light):
     s = open(os.path.join(S3, room + '.cpp')).read(); crop = [str(v) for v in (CROP[0], -c.get('top', 125), *CROP[2:])]
     for cut in c.get('cut', []): assert cut in s, room + ': rooms.json cuts what is not there: ' + cut; s = s.replace(cut, '')
     for old, new in c.get('add', []): assert old in s, room + ': rooms.json adds to what is not there: ' + old; s = s.replace(old, new, 1)
+    if 'top' in c and 'add' not in c:       # a ruler's thing lies in the best light: one soft lamp more, over it
+        x, z = c['at']; s, k = re.subn(r'(static const Lamp LAMPS\[\] = \{)', lambda m: m[1] + '\n  {{%.2ff, 1.6f, %.2ff}, {.92f, .90f, .86f}, %.2ff, 2.6f, 1},' % (x - .42, z + .18, c.get('lamp', 2.6)), s); assert k == 1, room + ': no lamps to add to'
+        s, k = re.subn(r'#define NLAMP (\d+)', lambda m: '#define NLAMP %d' % (int(m[1]) + 1), s); assert k == 1
     s = re.sub(r'\bmap\(', 'room_map(', s).replace('static void surf(Sf &s)', 'static void room_surf(Sf &s)').replace('#include "main.h"', '')
     v = dict(MYCELL=f(cell), LIGHT=int(light), FX=f(c.get('at', [1.22, 5.62])[0]), FZ=f(c.get('at', [1.22, 5.62])[1]))
     v.update({k.upper(): c[k] for k in ('slivers', 'chips', 'blood', 'top') if k in c}); v.update({k.upper(): f(c[k]) for k in ('close', 'soaks', 'pits', 'turn', 'size', 'wet', 'sink') if k in c})
