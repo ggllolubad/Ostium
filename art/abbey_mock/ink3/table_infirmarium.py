@@ -214,12 +214,16 @@ def demo(S):
     for i in (0, 1, 3): put_in(S, treat(i))
 
 
+TAU2 = 2 * np.pi
+
+
 def one_skin(S, i):
     """hand and forearm are one: no line where the two solids meet"""
     m, o, sh, see = S.meshes[i]; S.meshes[i] = (add([m, S.meshes.pop()[0]]).one(), o, sh, see)
+    import render; q = S.obj[o]; S.obj[o] = (render.KIND['plaster'], q[1], q[2], (-9., -9., 0, 0), *q[4:])      # the pen lays no stain on 'skin': plaster that never flakes takes the grey of her finger ends
 
 
-SK = ('#a26c57', '#7c4b3b'); HAB = ('#4e463d', '#332d27'); APR = ('#8a816c', '#5f5848')
+SK = ('#a0705f', '#784c40'); HAB = ('#4e463d', '#332d27'); APR = ('#8a816c', '#5f5848')
 def wenna(S, down):
     """a surgeon's arms, bare to the elbow, strong, chapped red, the finger ends grey with old stains; between them the apron, bloodied, with what hangs from her cord"""
     lift = A((0, .34, .20)) * (1 - down) ** 1.5; cx = KEEPER['p'][0] + .20; n0 = len(S.obj)
@@ -229,14 +233,22 @@ def wenna(S, down):
         fk.sleeve(S, e + (w - e) * .16, e + d * .05, sh, HAB, 5 + s, r=(.078, .086, .105), turnback=('#5c5449', '#3e3830'))
         F = A((fwd[0], 0, fwd[1])); F /= np.linalg.norm(F); X = np.cross((0, 1, 0), F) * (-1 if left else 1); _, J, T_ = fk.hand_f(cu, 1.05, 1.0, 1.10)
         for b_, m_, n_, e_, r_, dd in J:
-            for p, rr, g in ((e_, .017, .72), (n_, .012, .40)): v = A((o[0], y, o[1])) + (X * p[0] + A((0, 1., 0)) * p[1] + F * p[2]) * 1.14; S.stains.append((*v, rr, g, '#4c5450'))
-        v = A((o[0], y, o[1])) + (X * T_[3][0] + A((0, 1., 0)) * T_[3][1] + F * T_[3][2]) * 1.14; S.stains.append((*v, .017, .65, '#4c5450'))
+            for p, rr, g in ((e_, .030, .95), (n_, .028, .80), (m_, .024, .35)): v = A((o[0], y, o[1])) + (X * p[0] + A((0, 1., 0)) * p[1] + F * p[2]) * 1.14; S.stains.append((*v, rr, g, '#5b625c'))
+        v = A((o[0], y, o[1])) + (X * T_[3][0] + A((0, 1., 0)) * T_[3][1] + F * T_[3][2]) * 1.14; S.stains.append((*v, .031, .95, '#5b625c'))
     S.moves = (n0, len(S.obj)); zc = Z1 + .48; R_ = lambda y: np.interp(y, [.2, .95, 1.5], [.40, .325, .29]); zf = lambda x, y: zc - np.sqrt(max(0, 1 - ((x - cx) / R_(y)) ** 2)) * R_(y) * .74
     def body(a, v_): t = (a - .5) * 3.3; y = 1.55 - 1.33 * v_; r_ = R_(y) * (1 + .040 * np.sin(a * 38 + 2 * np.sin(v_ * 3)) * np.clip(v_ * 1.8 - .5, 0, 1)); return cx + np.sin(t) * r_, y, zc - np.cos(t) * r_ * .74
     S.add(thick(grid(body, 130, 56), .006), 'cloth', *HAB, (0, 260, 0, .2), shine=.03)
     def ap(a, v_): t = (a - .5) * (1.55 + .25 * v_); y = 1.46 - 1.16 * v_; r_ = R_(y) * (1 + .030 * np.sin(a * 21 + 1.4 * np.sin(v_ * 4)) * np.clip(v_ * 1.8 - .4, 0, 1)) + .018; return cx + np.sin(t) * r_, y, zc - np.cos(t) * r_ * .74
     S.add(thick(grid(ap, 70, 60), .006), 'cloth', *APR, (0, 240, 0, .3), shine=.02)
-    for x, y, r_, g in ((-.06, .92, .050, .75), (.03, .80, .070, .6), (-.10, .72, .034, .8), (.10, .95, .022, .8), (.08, .66, .040, .7), (-.02, .60, .028, .7), (.13, .80, .016, .8), (-.15, .88, .018, .7), (.0, 1.0, .020, .6)): S.stains.append((cx + x, y, zf(cx + x, y) - .02, r_, g, '#5a1a12'))
+    apn = len(S.obj) - 1; S.grp = {**getattr(S, 'grp', {}), apn: 2}; q_ = rng(23)      # old blood, washed and washed: the same weave, dyed
+    def blot(x, y, r_, c, sq=1.0):
+        w = q_.random(3) * 6.28
+        def g_(u, v):
+            t = u * TAU2; k = v * r_ * (1 + .18 * np.sin(2 * t + w[0]) + .12 * np.sin(3 * t + w[1]) + .08 * np.sin(5 * t + w[2])); X_, Y_ = x + np.cos(t) * k, y + np.sin(t) * k * sq
+            v_ = (1.46 - Y_) / 1.16; a = .5 + np.arcsin(np.clip(X_ / (R_(Y_) + .018), -.98, .98)) / (1.55 + .25 * v_); p = ap(a, v_); return p[0], p[1], p[2] - .0065
+        S.add(grid(g_, 26, 5), 'cloth', *c, (0, 240, 0, .3), ink=0, shine=.02, shadow=False); S.grp[len(S.obj) - 1] = 2
+    B1, B2 = ('#6e5141', '#4e382d'), ('#806650', '#594737')
+    for q in ((-.075, .74, .044, B1, 1.3), (-.060, .62, .017, B1), (-.095, .655, .009, B1), (-.040, .69, .007, B1), (.085, .60, .052, B2, .8), (.125, .72, .014, B1), (.108, .675, .008, B1), (.02, .52, .030, B1, 1.4), (-.115, .84, .020, B2), (.045, .775, .010, B1)): blot(*q)
     S.add(add([rope([(cx + np.sin(a) * (R_(1.06) + .030), 1.06 + .010 * np.cos(a * 2), zc - np.cos(a) * (R_(1.06) + .030) * .76) for a in np.linspace(-1.5, 1.5, 24)], .0125, 2)]), 'straw', '#9c8754', '#6c5a36')
     f = lambda x, y, o: (cx + x, y, zf(cx + x, y) - o); pr.bandage(S, *f(-.115, 1.00, .058), .030, .080, 8, 3)      # what hangs there: a roll of linen, her keys, a bunch of herbs head down
     a = np.linspace(0, 6.283, 29)[:-1]; k = A(f(.02, .955, .046)); pr.iron(S, tube(np.stack([k[0] + np.cos(a) * .036, k[1] + np.sin(a) * .036, k[2] + 0 * a], 1), .0040, 6, closed=True), 0, ('#7c808a', '#4a4c54'), .3)
