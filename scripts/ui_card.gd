@@ -11,6 +11,7 @@ const H := 252
 const FRAME_SH := preload("res://shaders/card_frame.gdshader")
 const PAPER_SH := preload("res://shaders/card_paper.gdshader")
 const HALO_SH := preload("res://shaders/card_halo.gdshader")
+var _rules_fs := 15     # the size its rules are set in
 const SOFT_SH := preload("res://shaders/soft_edge.gdshader")
 const FX_SH := preload("res://shaders/card_fx.gdshader")
 const NOISE := preload("res://assets/art/ui/card/noise.png")
@@ -260,6 +261,7 @@ func setup(m: Node, hid: int, idx: int, cid: String) -> void:
 				fl = ""
 				continue
 			rules_fs -= 1
+	_rules_fs = rules_fs
 	var rules := UiStyle.rich(rules_fs)
 	rules.text = "[center]" + UiStyle.prime_marks(UiStyle.rules_links(shown), rules_fs + 3) \
 		+ ("\n[color=#%s]Primed +%d[/color]" % [UiStyle.PRIME_INK, primed] if primed > 0 else "") \
@@ -549,7 +551,7 @@ func remote_hover(on: bool, col: Color) -> void:
 	if on:
 		_hover = true
 		z_index = 40
-		_go(_lift_at(), 0.0, UiStyle.read_scale(), true)
+		_go(_lift_at(), 0.0, lift_scale(), true)
 		self_modulate = Color(1, 1, 1, 1)
 		modulate = Color(0.85, 0.83, 0.8, 1.0).lerp(col, 0.12)   # a touch of the player's ink
 	else:
@@ -566,10 +568,18 @@ func remote_lift(on: bool) -> void:
 	tw.tween_property(self, "position:y", base_y - 18 if on else base_y, 0.22 if on else 0.16)
 	z_index = 5 if on else 0
 
-## Where the lifted card stands. At the large reading size it is a quarter bigger, so it is kept clear of the
-## window's side edges (it grows from the middle of its bottom edge).
+## How large a card of a hand comes up: at least the reading size, and in a small window until its rules stand READ_PX of
+## the screen high (long rules are set small), but never past LIFT_MAX.
+const READ_PX := 12.0
+const LIFT_MAX := 1.55
+func lift_scale() -> float:
+	var win := 1.0 if not is_inside_tree() else get_tree().root.get_final_transform().get_scale().x
+	return clampf(READ_PX / (_rules_fs * maxf(win, 0.1)), UiStyle.read_scale(), LIFT_MAX)
+
+## Where the lifted card stands. Where it comes up larger than itself it is kept clear of the window's side edges (it
+## grows from the middle of its bottom edge).
 func _lift_at() -> Vector2:
-	var k := UiStyle.read_scale()
+	var k := lift_scale()
 	if k <= 1.0:
 		return lift_pos
 	var over := W * (k - 1.0) / 2.0
@@ -675,7 +685,7 @@ func _notification(what: int) -> void:
 			if main.has_method("card_hovered"):
 				main.card_hovered(self, true)
 			_set_hover_fx(true)
-			_go(_lift_at(), 0.0, UiStyle.read_scale(), true)
+			_go(_lift_at(), 0.0, lift_scale(), true)
 		elif what == NOTIFICATION_MOUSE_EXIT:
 			if not _hover:
 				return
