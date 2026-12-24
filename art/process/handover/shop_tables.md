@@ -63,3 +63,5 @@ Books gain least: small text needs a page seen almost straight on. Relics and fl
 - Chalk crosses by the candles bought today sit a little above their candle.
 - Some 300 MB of video memory while in a room (an estimate). Not tried on a real graphics card, Windows or a Mac.
 - `tests/feel_film.gd` still looks for words of the old Almonry panel (a filming script, not a test).
+- **Co-op test fails since tonight, not at a table:** `coop_test` (23:35, host 7, guest 5 fails) stops at "the fight is won together": no victory after 8 rounds. It passed at 19:35 with the Smithy in. Fight and end-of-fight code changed in between (main.gd, combat, spoils_view); which change did it is not traced. The gate does not run this test: run `coop.sh`.
+- The release gate itself passed at 23:30 with all three tables.
