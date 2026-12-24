@@ -1304,8 +1304,9 @@ function fireSign(f, fx, ink6) { T2.courseSign(f, fx, 'fire', ink6); }
 function glyph(f, c, r, col, k, w = 1.3, o = {}) {
   const e = ell(c, r, r, 0, 12); f.line(e.concat([e[0]]), w, col, o);
   const X = (dx, dy) => add(c, [dx * r, dy * r]);
-  const m = [[[X(-0.5, 0.5), X(0, -0.6), X(0.5, 0.5)]], [[X(0, -0.7), X(0, 0.7)], [X(-0.6, 0), X(0.6, 0)]], [[X(-0.3, -0.7), X(0.2, -0.1), X(-0.2, 0.1), X(0.3, 0.7)]], [[X(-0.6, -0.1), X(-0.2, 0.2), X(0.2, -0.2), X(0.6, 0.1)]], [[X(-0.5, -0.5), X(0.5, 0.5)], [X(-0.1, 0.4), X(0.4, -0.1)]], [[X(-0.4, 0), X(0.4, 0)]]][k];
+  const m = [[[X(-0.5, 0.5), X(0, -0.6), X(0.5, 0.5)]], [], [[X(-0.3, -0.7), X(0.2, -0.1), X(-0.2, 0.1), X(0.3, 0.7)]], [[X(-0.6, -0.1), X(-0.2, 0.2), X(0.2, -0.2), X(0.6, 0.1)]], [[X(-0.5, -0.5), X(0.5, 0.5)], [X(-0.1, 0.4), X(0.4, -0.1)]], [[X(-0.4, 0), X(0.4, 0)]]][k];
   for (const l of m) f.line(l, w * 0.85, col, Object.assign({ straight: true }, o));
+  if (k === 1) f.flat(ell(c, r * 0.24, r * 0.24, 0, 10), col, { op: o.op ?? 1 });   // Frost: a ring with a dot (Cole, 2026-12-23), never a cross in a ring
 }
 
 // path: 'accumulator' | 'catalyst' | 'prismatic'

@@ -413,12 +413,13 @@ function inkMark(f, g, t, h, u0, sz, k, col, L) {
   for (const l of M) { f.line(l.map(P), 2.2, mix(col, '#0c0810', 0.35), { op: 0.9, straight: true }); }
 }
 // the six courses STITCHED round a hem, each its own mark (the ring and stroke of glyph() in hero_paths_A.js), on a dyed border.
+// Frost is a ring with a dot (Cole, 2026-12-23): its old upright cross in a ring is a hate sign.
 // The work follows the cloth: it dips into each pleat, is swallowed in the crease, narrows on the faces that turn away; the
 // threads are faded and worn, with runs missing and ends hanging. Creases: x of the pleats where they reach the border
 function hemRings(f, robe, ink6, creases = [196, 221, 264, 320, 367, 401]) {
   const near = x => creases.reduce((b, c) => Math.abs(x - c) < Math.abs(x - b) ? c : b, creases[0]);
   const W = ([x, y]) => { const c = near(x), d = x - c, k = Math.max(0, 1 - Math.abs(d) / 11); return [c + d * (1 - 0.32 * k), y + 4.5 * k * k - 0.045 * (x - 300) + 1.5 * Math.sin(x * 0.11)]; };
-  const M = [[[[-0.5, 0.5], [0, -0.6], [0.5, 0.5]]], [[[0, -0.7], [0, 0.7]], [[-0.6, 0], [0.6, 0]]], [[[-0.3, -0.7], [0.2, -0.1], [-0.2, 0.1], [0.3, 0.7]]], [[[-0.6, -0.1], [-0.2, 0.2], [0.2, -0.2], [0.6, 0.1]]], [[[-0.5, -0.5], [0.5, 0.5]], [[-0.1, 0.4], [0.4, -0.1]]], [[[-0.4, 0], [0.4, 0]]]];
+  const M = [[[[-0.5, 0.5], [0, -0.6], [0.5, 0.5]]], [[[-0.16, 0.02], [0.02, -0.16], [0.16, 0.02], [-0.02, 0.16], [-0.16, 0.02]]], [[[-0.3, -0.7], [0.2, -0.1], [-0.2, 0.1], [0.3, 0.7]]], [[[-0.6, -0.1], [-0.2, 0.2], [0.2, -0.2], [0.6, 0.1]]], [[[-0.5, -0.5], [0.5, 0.5]], [[-0.1, 0.4], [0.4, -0.1]]], [[[-0.4, 0], [0.4, 0]]]];
   const at = [[207, 723, 9, 0.62, 0.1], [242, 717, 10.5, 1, -0.14], [289, 724, 9, 0.95, 0.12], [329, 718, 11.5, 1.05, -0.08], [376, 725, 9.5, 0.8, 0.16], [406, 719, 9.5, 0.4, 0]], wear = [[0.55, 0.74], [0.08, 0.2], [0.8, 0.98], [0.3, 0.42], [0.6, 0.86], [0.1, 0.26]];
   clipTo(f, robe, () => {
     const row = y => { const l = []; for (let x = 150; x <= 430; x += 5) l.push(W([x, y])); return l; };

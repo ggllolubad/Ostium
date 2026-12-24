@@ -17,7 +17,7 @@ const INK6 = ['#8a2a1c', '#6f8faa', '#8e6c26', '#1e3868', '#56622a', '#2a1a32'];
 const DEPTH = [0.6, 0.62, 0.58, 0.64, 0.6, 0.6];
 const GOLD = '#d2ad58', GOLDD = '#8a6a2a'; // gold leaf: the rules are gilded, the Vessel is holy (Director note 2026-11-23)
 const GAP = 2.6; // a hair of bare skin between two inks: the ruled line the scribe left
-const SKIN = '#c4a184'; // the Elementalist's skin: same person
+const SKIN = '#ce9870'; // the Elementalist's features, his skin a little warmer, so he does not read as a statue in his pale robe (Cole, 2026-12-23)
 // how a dyed band is laid: the skin's own mottle, stronger, so the dye sits unevenly in it like ink in vellum
 const DYE = f => ({ tex: 'mottle' + f.o.seed, texOp: 0.7 });
 const bandCol = (i, skin = SKIN) => mix(skin, INK6[i], DEPTH[i]);
