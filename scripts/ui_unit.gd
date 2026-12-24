@@ -293,6 +293,7 @@ func refresh(u: Dictionary, pred: Dictionary, s: Dictionary) -> void:
 	hp = u.hp
 	max_hp = u.max_hp
 	block = u.block
+	_make_shield_room()
 	if sunk != null:   # sunk into its heap while it holds Block
 		sunk.visible = block > 0
 		bone.visible = block <= 0
@@ -361,6 +362,8 @@ func _fit_status() -> void:
 	status_r.add_theme_font_size_override("normal_font_size", fs)
 	status_r.add_theme_constant_override("line_separation", -2 if lines.size() > 1 else 0)
 	(info.get_child(1) as Control).custom_minimum_size.y = 34.0 if side == "hero" or lines.size() < 2 else 25.0
+	if block > 0 and lines.size() > 1:   # Armor stands beside the shield's foot
+		lines = ["\u2003\u2003" + String(lines[0])] + lines.slice(1)
 	status_r.text = "[center]" + "\n".join(lines) + "[/center]"
 
 func _status_text(u: Dictionary) -> Array:
@@ -617,6 +620,20 @@ func set_room(r: float) -> void:
 	info.pivot_offset = Vector2(aw / 2.0, 0)
 	plate.queue_redraw()
 
+var _shield := -1.0     # 0..1: how far the bars have made room for the Block shield
+var _shield_tw: Tween
+func _make_shield_room() -> void:
+	var to := 1.0 if block > 0 else 0.0
+	if _shield < 0.0 or not is_inside_tree():
+		_shield = to
+		return
+	if _shield_tw != null and _shield_tw.is_valid():
+		_shield_tw.kill()
+	if is_equal_approx(_shield, to):
+		return
+	_shield_tw = create_tween()
+	_shield_tw.tween_method(func(v: float): _shield = v; plate.queue_redraw(), _shield, to, 0.15)
+
 func _draw_plate() -> void:
 	var fy := feet_y()
 	var cx := size.x / 2
@@ -631,13 +648,16 @@ func _draw_plate() -> void:
 	if TAB_BOX == null:
 		TAB_BOX = UiStyle.tex_box("btn_parch")
 	plate.draw_style_box(TAB_BOX, tab)
-	var r := Rect2(cx - w / 2, fy + 22, w, 18)
+	# the Block shield stands inside the plate, never over its edge where a neighbour's plate would cover it: the bars
+	# give it room at their left end while there is Block
+	var give := 22.0 * maxf(0.0, _shield)
+	var r := Rect2(cx - w / 2 + give, fy + 22, w - give, 18)
 	_hp_rect = r
 	if hp_bar != null:
 		hp_bar.position = r.position
 		hp_bar.size = r.size
 	if side == "hero":
-		_st_rect = Rect2(cx - w / 2, r.end.y + 2, w, 5)
+		_st_rect = Rect2(r.position.x, r.end.y + 2, r.size.x, 5)
 		if st_bar != null:
 			st_bar.position = _st_rect.position
 			st_bar.size = _st_rect.size
@@ -667,13 +687,13 @@ func _draw_plate_top() -> void:
 	plate_top.draw_string_outline(f, at, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color(UiStyle.INK, 0.92))
 	plate_top.draw_string(f, at, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, tcol)
 	if block > 0:
-		# a shield hung over the plate's edge, the Block on it (tools/art/ui/marks.py)
-		var b := Rect2(r.position.x - 37, r.position.y - 13, 36, 40)
-		plate_top.draw_texture_rect(SHIELD, b, false)
-		var bfs := 18 if block < 100 else 14
-		var bat := Vector2(b.position.x, b.position.y + 23)
-		plate_top.draw_string_outline(f, bat, str(block), HORIZONTAL_ALIGNMENT_CENTER, 36, bfs, 5, Color(0.05, 0.07, 0.11, 0.95))
-		plate_top.draw_string(f, bat, str(block), HORIZONTAL_ALIGNMENT_CENTER, 36, bfs, Color("fff6e2"))
+		# the shield before the bars, the Block on it (tools/art/ui/marks.py)
+		var b := Rect2(r.position.x - 35, r.position.y - 2, 32, 36)
+		plate_top.draw_texture_rect(SHIELD, b, false, Color(1, 1, 1, maxf(0.0, _shield)))
+		var bfs := 17 if block < 100 else 13
+		var bat := Vector2(b.position.x, b.position.y + 21)
+		plate_top.draw_string_outline(f, bat, str(block), HORIZONTAL_ALIGNMENT_CENTER, 32, bfs, 5, Color(0.05, 0.07, 0.11, 0.95))
+		plate_top.draw_string(f, bat, str(block), HORIZONTAL_ALIGNMENT_CENTER, 32, bfs, Color("fff6e2"))
 
 ## The plate, with the floor between it and the feet, in this view's own px.
 func plate_rect() -> Rect2:
