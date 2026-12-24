@@ -12,6 +12,7 @@
 // everything lower is behind it; art/abbey_mock/props_bake.py splits that picture by bone name (arm_*, hand_* lie over the top).
 'use strict';
 const Q = require('./kit_keep2');
+const { nape, pressHand, behindTable } = require('./kit_keep3');
 const { KK, V2, T2, K, E, B, INK, split, side, T, folds, on, plane, face, neck, flatHand, skinLook, rope, belt, ropeEnd, ropeKnot, hide, wool, breath, furRoll, locks, shoe, hoseLeg, quill } = Q;
 const { add, sub, mul, lerp, rot, mix, limb, lp, ell, frame, norm, Fig } = E;
 const { clipTo, inkedFinger } = T2;
@@ -20,8 +21,8 @@ const SK = { skin: '#d39c80', shade: '#87503f', light: '#f6d6b8', warm: '#bb4a3c
 
 function head(f, HC, H, hA, NB, o) {
   f.bone('head');
-  neck(f, NB, add(HC, [-14, 30]), 62, 58, SK);
   const h0 = frame(HC, hA, H);
+  nape(f, h0, NB[0], NB[1], SK, { top: [-0.4, 0.1], under: [0.16, 0.56], fat: 1 });
   // the second chin, a soft roll between jaw and collar
   on(f, h0([[0.27, 0.42], [0.25, 0.54], [0.15, 0.62], [0.0, 0.62], [-0.15, 0.54], [-0.26, 0.38], [-0.2, 0.24], [0.05, 0.36]]), { fill: SK.skin, shadow: SK.shade, light: SK.light, shade: 0.34, maxShade: 8, inkW: 1.4, inkHeavy: 2.8, tex: T(f, 'mottle'), texOp: 0.3, hatch: false }, () => { f.flat(h0([[-0.3, 0.2], [0.05, 0.36], [0.24, 0.44], [0.3, 0.52], [0.1, 0.52], [-0.12, 0.42], [-0.3, 0.34]]), SK.shade, { op: 0.7 }); for (let i = 0; i < 8; i++) f.line(h0([[-0.2 + i * 0.055, 0.34 + i * 0.012], [-0.16 + i * 0.055, 0.44 + i * 0.012], [-0.1 + i * 0.055, 0.52 + i * 0.01]]), 1.1, INK, { op: 0.4 }); });
   const hf = face(f, HC, H, hA, Object.assign({}, SK, { iris: '#54503a', brow: '#5c4432', browGrey: '#a08a70', browW: 1.05, browUp: o.up || 0, jaw: 0.16, jowl: 0.055, fat: true, nose: 'bulb', noseRed: 0.42, lid: o.lid ?? 0.03, sock: 0.24, bags: 0.62, mouth: o.mouth, mouthW: 0.014, lips: 1.25, lipOut: 0.004, chin: [-0.02, 0.0], age: 1.6, blush: 0.75, look: o.look,
@@ -43,6 +44,8 @@ function head(f, HC, H, hA, NB, o) {
   hf.cord = h0([[c1[0] - 0.08, c1[1] + 0.02]])[0];
   return hf;
 }
+// the spectacles' cord: from the rim back over the ear, and down behind it into the cowl
+function cord(f, hf) { f.line([hf.cord, hf([[-0.02, -0.02]])[0], hf([[-0.12, -0.085]])[0], hf([[-0.17, -0.112]])[0]], 1.5, '#2a1c12'); f.line([hf([[-0.215, 0.12]])[0], hf([[-0.26, 0.26]])[0], hf([[-0.27, 0.42]])[0]], 1.4, '#2a1c12', { op: 0.85 }); }
 // the cowl: its bag thrown back between the shoulders, the thick roll round the neck
 function hoodBag(f, p) { f.bone('torso'); on(f, p, wool(f, HABD, { maxShade: 12, inkHeavy: 3.4 }), () => { const [a, b, c, d] = [p[0], p[2], p[4], p[6]]; folds(f, HABD, [[[lerp(a, b, 0.4), lerp(b, d, 0.3), lerp(c, d, 0.4)], 11, { grow: 0 }], [[lerp(a, b, 0.8), lerp(b, c, 0.5), lerp(c, d, 0.7)], 9, { grow: 0 }]]); }); }
 function roll(f, U, ws) { f.bone('torso'); f.flat(V2.band(U.map(q => add(q, [2, 8])), ws), '#0c0808', { op: 0.45 }); on(f, V2.band(U, ws), wool(f, HABD, { maxShade: 9, inkHeavy: 3 }), () => { for (let i = 0; i < U.length - 1; i++) { const m = lerp(U[i], U[i + 1], 0.5), d = norm(sub(U[i + 1], U[i])), n = [-d[1], d[0]], w = ws[i] / 2; V2.fold(f, [add(m, add(mul(n, w), mul(d, -6))), m, add(m, add(mul(n, -w), mul(d, 6)))], 6, HABD, { grow: 0, op: 0.8 }); } }); }
@@ -79,7 +82,7 @@ function beads(f, x, y, a) {   // his counting board: four wires of bone and jet
 
 function yard() {
   const f = new Fig(KK.KB(1705, { light: [0.6, -0.8], keyTint: '#ffcf90', shadowTint: '#1a1e30', rim: '#9fb0d8', rimDir: [-1, -0.25], grimeY: 716 }));
-  const H = 96, HC = [354, 252], NB = [318, 312], hA = 0.04;
+  const H = 96, HC = [350, 260], NB = [[282, 318], [350, 336]], hA = 0.04;
   const SN = [270, 346], EN = [268, 446], WN = [346, 470], SF = [374, 344], EF = [424, 412], WF = [470, 378], GF = [486, 368];
   const WB = [308, 516], dW = [0, 1], AF = [352, 760], AN = [262, 762];
   f.joint('pelvis', [306, 530]).joint('torso', WB, 'pelvis').joint('head', [318, 306], 'torso').joint('skirt', WB, 'pelvis').joint('robe_back', [262, 322], 'torso');
@@ -132,7 +135,7 @@ function yard() {
   hoodBag(f, [[300, 296], [272, 282], [246, 284], [230, 304], [232, 334], [254, 352], [286, 346], [308, 320]]);
   const hf = head(f, HC, H, hA, NB, { mouth: 0.012, look: [0.012, 0.0], up: 0.012 });
   roll(f, [[276, 306], [290, 322], [316, 334], [344, 332], [366, 318], [372, 302]], [16, 22, 24, 23, 20, 14]);
-  f.bone('head'); f.line([hf.cord, hf([[-0.02, 0.24]])[0], [318, 318]], 1.3, '#2a1c12'); breath(f, hf([[0.41, 0.27]])[0], [1, -0.06]);
+  f.bone('head'); cord(f, hf); breath(f, hf([[0.41, 0.27]])[0], [1, -0.06]);
 
   // ---- near arm: sleeve, fur, and the day ledger lying along it
   f.bone('hand_n');
@@ -155,9 +158,45 @@ function yard() {
   return f;
 }
 
+function atTable() {
+  const f = new Fig(KK.KB(1709, { light: [0.45, -0.9], keyTint: '#ffd49a', shadowTint: '#24161a', rim: '#8fa4d0', rimDir: [-1, -0.2], grimeY: 2000 }));
+  const H = 98, HC = [368, 268], NB = [[296, 326], [364, 346]], hA = -0.02;
+  const SN = [262, 356], EN = [232, 446], WN = [164, 460], SF = [394, 350], EF = [430, 446], WF = [494, 460];
+  f.joint('torso', [320, 540]).joint('head', [334, 312], 'torso').joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, null).joint('arm_n', EN, null).joint('arm_f', EF, null);   // what lies on the board stays where it lies while he breathes
+  f.joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'arm_f');
+  // ---- the trunk, leaning in over the counter; the belly is pressed against its far side, out of sight
+  f.bone('torso');
+  on(f, [[320, 306], [288, 312], [256, 326], [234, 356], [222, 402], [216, 456], [214, 520], [222, 610], [420, 610], [434, 530], [436, 460], [428, 408], [412, 366], [390, 334], [364, 314], [342, 306]], wool(f, HAB, { maxShade: 28, inkHeavy: 4 }), () => {
+    plane(f, [[300, 380, 1], [342, 380], [372, 410, 1], [372, 460], [320, 470, 1], [292, 430]], HAB.l, 0.22); plane(f, [[414, 370], [444, 430], [444, 620], [410, 620], [420, 470]], '#0e090c', 0.36);
+    folds(f, HAB, [[[[286, 332], [310, 376], [356, 402]], 14, { grow: 0 }], [[[266, 360], [296, 412], [344, 434]], 13, { grow: 0, op: 0.8 }], [[[398, 350], [394, 382], [374, 404]], 12, { grow: 0 }], [[[276, 420], [286, 460], [292, 520]], 13, { open: 1 }], [[[396, 420], [394, 470], [396, 520]], 12, { open: 1 }]]);
+  });
+  on(f, [[332, 312], [374, 314], [394, 352], [404, 420], [406, 480], [404, 610], [334, 610], [338, 480], [336, 410], [328, 356]], wool(f, SCAP, { maxShade: 14, inkHeavy: 3 }), () => { plane(f, [[352, 400, 1], [382, 404], [390, 440, 1], [384, 480], [354, 480, 1], [346, 440]], SCAP.l, 0.3); folds(f, SCAP, [[[[346, 330], [362, 370], [388, 388]], 11, { grow: 0 }], [[[342, 410], [346, 470], [346, 540]], 10, { open: 1 }], [[[396, 420], [392, 470], [392, 540]], 10, { open: 1 }]]); });
+  belt(f, [[216, 534], [270, 552], [330, 556], [390, 550], [430, 536]], 7, 214.5, 433);
+  // ---- the arms, elbows out on the board, a hand on what is his at either end: the right with its quill on the open ledger, the left flat by the till. Between
+  // them his flasks stand in their tray, nearer to us than either arm. The board's far edge is at y 462 of this canvas, the ledger's page at 466..479, and no arm
+  // comes lower than 478 (room scale: art/abbey_mock/ink3/table_almonry.py, KEEPER over_z)
+  f.bone('arm_f');
+  f.flat([[404, 464], [440, 460], [500, 462], [548, 472], [540, 479], [470, 478], [410, 474]], '#0c0604', { op: 0.5 });
+  T2.setSleeve(f, SF, EF, lerp(EF, WF, 0.8), [52, 58, 54, 50, 44], HABD.c, ['arm_f', 'arm_f'], split, side, { full: 0.62 });
+  f.bone('hand_f'); f.flat([[500, 470], [520, 466], [544, 472], [536, 478], [504, 479]], '#0c0604', { op: 0.5 }); { const g = [506, 459], M0 = frame(g, Math.atan2(0.16, 1), 20), M = p => M0([p])[0]; M.s = 20; penFist(f, M, [543, 475], { len: 92, w: 10 }); }
+  f.bone('arm_f'); { const d = norm(sub(WF, EF)), n = [-d[1], d[0]], c = lerp(EF, WF, 0.58); furRoll(f, add(c, mul(n, 22)), add(c, mul(n, -25)), 19, d, FUR, { seed: 5, dark: 'a' }); }
+  f.bone('arm_n');
+  f.flat([[250, 458], [226, 464], [190, 468], [158, 472], [160, 477], [200, 477], [246, 473], [262, 466]], '#0c0604', { op: 0.55 });
+  f.bone('hand_n'); pressHand(f, [WN[0] - 2, 467], Math.PI - 0.16, 70, SK.skin, SK.shade, -1, { el: 0.36, fw: 1.14, spread: 1.2 });
+  f.bone('arm_n'); T2.setSleeve(f, SN, EN, lerp(EN, WN, 0.8), [66, 72, 62, 54, 46], HAB.c, ['arm_n', 'arm_n'], split, side, { full: 0.62, calm: true });
+  { const d = norm(sub(WN, EN)), n = [-d[1], d[0]], c = lerp(EN, WN, 0.6); furRoll(f, add(c, mul(n, 22)), add(c, mul(n, -22)), 20, d, FUR, { seed: 9 }); }
+  cape(f, [[318, 304], [286, 310], [254, 324], [224, 350], [207, 388], [199, 424], [222, 431], [258, 420], [292, 420], [326, 432], [360, 430], [398, 420], [428, 400], [424, 368], [408, 340], [384, 318], [352, 306]], [[202, 417], [222, 424], [258, 413], [292, 413], [326, 425], [360, 423], [396, 413], [425, 394]],
+    [[[[266, 326], [236, 366], [216, 424]], 15, { open: 1 }], [[[296, 336], [272, 380], [258, 418]], 18, { open: 1, op: 0.9 }], [[[314, 344], [328, 376], [362, 398]], 14, { grow: 0, op: 0.8 }], [[[306, 350], [312, 388], [342, 416]], 12, { grow: 0, op: 0.7 }], [[[388, 330], [398, 358], [384, 392]], 14, { grow: 0, op: 0.9 }], [[[402, 338], [418, 366], [420, 402]], 12, { open: 1 }]]);
+  hoodBag(f, [[312, 300], [282, 284], [252, 286], [234, 308], [236, 340], [260, 358], [296, 352], [320, 326]]);
+  const hf = head(f, HC, H, hA, NB, { mouth: 0.03, look: [0.0, -0.004], up: 0.022, specs: 0.055, lid: 0.018 });
+  roll(f, [[282, 304], [294, 326], [322, 343], [356, 346], [384, 334], [396, 316]], [18, 23, 26, 25, 21, 14]);
+  f.bone('head'); cord(f, hf);
+  return behindTable(f, 464, ['arm_n', 'hand_n', 'arm_f', 'hand_f']);
+}
+// the old room (the game's old panels), its counter drawn for these arms
 function counter() {
   const f = new Fig(KK.KB(1709, { light: [0.45, -0.9], keyTint: '#ffd49a', shadowTint: '#24161a', rim: '#8fa4d0', rimDir: [-1, -0.2], grimeY: 2000 }));
-  const H = 98, HC = [374, 258], NB = [334, 318], hA = -0.02;
+  const H = 98, HC = [368, 268], NB = [[296, 326], [364, 346]], hA = -0.02;
   const SN = [262, 356], EN = [256, 474], WN = [346, 486], SF = [394, 350], EF = [432, 462], WF = [494, 466];
   f.joint('torso', [320, 540]).joint('head', [334, 312], 'torso').joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n');
   f.joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f');
@@ -183,8 +222,8 @@ function counter() {
     [[[[270, 328], [246, 366], [230, 420]], 14, { open: 1 }], [[[296, 336], [272, 380], [258, 418]], 18, { open: 1, op: 0.9 }], [[[314, 344], [328, 376], [362, 398]], 14, { grow: 0, op: 0.8 }], [[[306, 350], [312, 388], [342, 416]], 12, { grow: 0, op: 0.7 }], [[[388, 330], [398, 358], [384, 392]], 14, { grow: 0, op: 0.9 }], [[[402, 338], [418, 366], [420, 402]], 12, { open: 1 }]]);
   hoodBag(f, [[312, 300], [282, 284], [252, 286], [234, 308], [236, 340], [260, 358], [296, 352], [320, 326]]);
   const hf = head(f, HC, H, hA, NB, { mouth: 0.03, look: [0.0, -0.004], up: 0.022, specs: 0.055, lid: 0.018 });
-  roll(f, [[290, 312], [304, 328], [332, 340], [362, 338], [384, 324], [390, 308]], [16, 22, 25, 24, 20, 14]);
-  f.bone('head'); f.line([hf.cord, hf([[-0.02, 0.24]])[0], [336, 324]], 1.3, '#2a1c12');
+  roll(f, [[282, 304], [294, 326], [322, 343], [356, 346], [384, 334], [396, 316]], [18, 23, 26, 25, 21, 14]);
+  f.bone('head'); cord(f, hf);
   return f;
 }
-module.exports = { yard, counter, heroes: [{ key: 'fenn', w: 600, h: 820, build: yard }, { key: 'fenn_counter', w: 600, h: 820, flip: true, build: counter }] };
+module.exports = { yard, counter, atTable, heroes: [{ key: 'fenn_table', w: 600, h: 820, flip: true, build: atTable }, { key: 'fenn', w: 600, h: 820, build: yard }, { key: 'fenn_counter', w: 600, h: 820, flip: true, build: counter }] };

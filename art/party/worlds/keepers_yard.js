@@ -25,6 +25,8 @@ module.exports = {
     { key: 'godric_room', name: 'Godric in his cellar', tier: 'human', w: W, h: H_, build: () => require('./keeper_godric').draw(true), flip: true },
     { key: 'wenna', name: 'Sister Wenna, the Infirmarer (yard)', tier: 'human', w: W, h: H_, build: () => require('./keeper_wenna').draw(false) },
     { key: 'wenna_room', name: 'Sister Wenna in her ward', tier: 'human', w: W, h: H_, build: () => require('./keeper_wenna').draw(true) },
+    { key: 'wenna_table', name: 'Sister Wenna, her hands on the treatment table', tier: 'human', w: W, h: H_, build: () => require('./keeper_wenna').draw('table') },
+    { key: 'fenn_table', name: 'Brother Fenn behind his own table', tier: 'human', w: W, h: H_, build: () => require('./keeper_fenn').atTable(), flip: true },
     { key: 'hosteller', name: 'The Hosteller (yard)', tier: 'human', w: W, h: H_, build: () => require('./keeper_hosteller').build('yard') },
     { key: 'hosteller_room', name: 'The Hosteller in his hall', tier: 'human', w: W, h: H_, build: () => require('./keeper_hosteller').build('room'), flip: true },
     ...[0, 1, 2, 3, 4, 5].map(v => ({ key: 'traveller' + v, name: v > 3 ? 'A brother at his carrel' : 'A traveller at the guesthouse table', tier: 'human', w: W, h: H_, build: () => require('./keeper_seated').build(v) })),

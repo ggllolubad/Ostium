@@ -10,6 +10,7 @@
 // side toward him, its chalked side toward us. Bones and parents as in the first drawing (worlds/keepers.js godric).
 'use strict';
 const Q = require('./kit_keep2');
+const { nape } = require('./kit_keep3');
 const { KK, V2, T2, K, E, B, INK, split, side, T, folds, on, plane, face, skinLook, rope, belt, ropeEnd, ropeKnot, hide, wool, breath, stain, shoe, knitBand, garters, tallow, hoseLeg, densePath } = Q;
 const { add, sub, mul, lerp, rot, mix, limb, lp, ell, frame, norm, Fig } = E;
 const { clipTo, inkedFinger } = T2;
@@ -131,8 +132,10 @@ function draw(room) {
     on(f, [[-1.2, -0.56], [-0.6, -0.72], [0.0, -0.74], [0.36, -0.52], [0.42, 0.0], [0.4, 0.5], [0.2, 0.86], [-0.4, 0.78], [-1.2, 0.56]].map(M), { fill: KNIT, shadow: kc.d, light: kc.l, shade: 0.34, maxShade: 8, inkW: 1.6, inkHeavy: 2.8, cast: false, hatch: false }, () => { for (let r = 0; r < 8; r++) for (let k = 0; k < 8; k++) { const x = -1.25 + r * 0.22, y = -0.8 + k * 0.22; f.line([[x, y], [x + 0.16, y + 0.1]].map(M), 1.3, kc.dd, { op: 0.6 }); f.line([[x, y + 0.2], [x + 0.16, y + 0.1]].map(M), 1.3, kc.dd, { op: 0.6 }); } });
     { const J = [[-0.6, -0.1], [-0.24, -0.26], [0.14, -0.16], [0.42, -0.08]].map(M); inkedFinger(f, J, 13.4, 9.6, mix(SK.skin, SK.warm, 0.2), null, { nail: true }); knit(J, 15, 14, 1.1); } }
 
-  // ---- head. The shawl's last turns go round the neck and up to the jaw
-  f.bone('head');
+  // ---- head. The neck comes forward out of the hump and carries it; the shawl's last turn goes round behind the neck, and in front of it up to the jaw
+  f.bone('torso'); knitBand(f, [[256, 326], [262, 308], [280, 297], [304, 297], [330, 306], [360, 318]], [24, 26, 24, 22, 20, 16], mix(SHAWL, '#1e1610', 0.42), { stitch: 6, under: false });
+  f.flat([[262, 312], [290, 300], [350, 312], [364, 340], [300, 350], [262, 334]], '#1c130e');   // the dark inside the wrap
+  f.bone('head'); nape(f, frame(HC, hA, H), [278, 336], [352, 344], SK, { top: [-0.43, -0.02], under: [0.2, 0.47], fat: 0.35, hair: '#cfc9bd' });
   const hf = face(f, HC, H, hA, Object.assign({}, SK, { bare: false, iris: '#5e7078', brow: '#cfc9bd', browGrey: '#f4f0e6', browW: 1.7, browUp: 0.05, tilt: 0.3, chin: [-0.006, 0.004], jaw: 0.14, jowl: 0.036, nose: 'bulb', noseRed: 0.62, lid: 0.012, sock: 0.44, bags: 0.85, mouth: -0.024, lips: 0.6, age: 3, blush: 0.72, beard: true, look: [0.018, 0.01] }));
   { const r = E.rng(31); clipTo(f, hf(hf.O), () => { for (let i = 0; i < 230; i++) { const u = -0.17 + r() * 0.49, v = 0.1 + r() * 0.37; if (v < 0.2 - u * 0.2 || (u > 0.17 && v < 0.33 && v > 0.235) || (u > 0.24 && v < 0.2)) continue; const a = 1.2 + (0.2 - u) * 1.4 + (r() - 0.5) * 0.5, p = hf([[u, v]])[0]; f.line([p, add(p, rot([3.4 + r() * 2.6, 0], a + hA))], 0.9 + r() * 0.5, i % 4 ? '#eee9dd' : '#a09a90', { op: 0.85 }); } }); }   // a week's white stubble, each hair laid with the jaw
   f.line(hf([[0.31, 0.155], [0.312, 0.176], [0.309, 0.19]]), 2.2, '#dfeaf0', { op: 0.85 });   // his nose runs in the cold
@@ -147,8 +150,8 @@ function draw(room) {
     const T0 = [[0.335, -0.325], [0.22, -0.335], [0.06, -0.305], [-0.12, -0.245], [-0.28, -0.165], [-0.42, -0.07], [-0.52, 0.0]], B0 = [[0.338, -0.255], [0.23, -0.268], [0.07, -0.23], [-0.1, -0.155], [-0.25, -0.06], [-0.37, 0.04], [-0.45, 0.12]], g = (A, t) => { const k = t * 6, j = Math.min(5, k | 0); return lerp(A[j], A[j + 1], k - j); };
     on(f, h0([...T0, ...B0.slice().reverse()]), { fill: mix(CAP, '#2a1a12', 0.12), shadow: cc.d, light: cc.l, shade: 0.34, maxShade: 8, inkW: 1.8, inkHeavy: 3.4, hatch: false, tex: T(f, 'mottle'), texOp: 0.3 }, () => { for (let i = 0; i <= 26; i++) { const t = i / 26, a = g(T0, t), b = g(B0, t), m = add(lerp(a, b, 0.5), [0.012, 0]); f.line(h0([a, m, b]), 2.4, cc.dd, { op: 0.8 }); const a2 = g(T0, Math.min(1, t + 0.018)), b2 = g(B0, Math.min(1, t + 0.018)); f.line(h0([lerp(a2, b2, 0.08), add(lerp(a2, b2, 0.5), [0.012, 0]), lerp(a2, b2, 0.92)]), 2, cc.l, { op: 0.5 }); } }); }
   f.bone('torso');
-  knitBand(f, [[258, 330], [280, 352], [320, 368], [360, 358], [380, 334]], [10, 34, 44, 38, 10], mix(SHAWL, '#3a2e20', 0.12), { stitch: 6, folds: kf([[0.3, 9], [0.62, 9]]) });
-  knitBand(f, [[274, 308], [286, 330], [318, 346], [352, 342], [372, 324]], [10, 28, 34, 30, 10], SHAWL, { stitch: 6, folds: kf([[0.35, 8], [0.7, 8]]) });
+  knitBand(f, [[250, 330], [272, 354], [316, 370], [360, 360], [384, 334]], [18, 36, 44, 38, 14], mix(SHAWL, '#3a2e20', 0.12), { stitch: 6, folds: kf([[0.3, 9], [0.62, 9]]) });
+  knitBand(f, [[256, 312], [268, 332], [298, 349], [340, 350], [370, 336], [382, 318]], [22, 27, 32, 32, 26, 14], SHAWL, { stitch: 6, folds: kf([[0.35, 8], [0.7, 8]]) });
   f.bone('head'); if (!room) breath(f, hf([[0.4, 0.28]])[0], [1, 0.05]);
   return f;
 }

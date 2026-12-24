@@ -9,6 +9,7 @@
 // Bones and parents as in the first drawing (worlds/keepers.js wenna).
 'use strict';
 const Q = require('./kit_keep2');
+const { pressHand, behindTable } = require('./kit_keep3');
 const { KK, V2, T2, K, E, B, INK, split, side, T, folds, on, plane, face, flatHand, rope, belt, ropeEnd, hide, wool, breath, stain, shoe, hoseLeg } = Q;
 const { add, sub, mul, lerp, rot, mix, limb, lp, ell, frame, norm, Fig } = E;
 const { clipTo } = T2;
@@ -73,13 +74,18 @@ function saw(f) {   // a bone saw hung by its grip from the back of the belt: ir
 }
 
 function draw(room) {
+  const tbl = room === 'table';
   const f = new Fig(KK.KB(1604, room ? { light: [0.55, -0.8], keyTint: '#ffc888', shadowTint: '#221618', rim: '#8fa4d0', rimDir: [-1, -0.3], grimeY: 690 }
     : { light: [0.6, -0.8], keyTint: '#ffc078', shadowTint: '#1a1e30', rim: '#9fb0d8', rimDir: [-1, -0.25], grimeY: 690 }));
   const H = 96, HC = [390, 246], hA = 0.06;
-  const SN = [300, 336], EN = [334, 426], WN = [396, 492], SF = [392, 330], EF = [416, 414], WF = [462, 478];
+  // in the ward she stands behind her own treatment table: its far edge at y 524 of this canvas, the patient's sheet from 543 on (art/abbey_mock/ink3/table_infirmarium.py). Both arms
+  // go down straight, elbows locked, and the hands lie on the sheet: HN, HF are where the wrists stand on the board. In the yard she leans on her trestle, whose top is at 466..506
+  const HN = [267, 541], HF = [452, 533];
+  const SN = tbl ? [296, 338] : [300, 336], EN = tbl ? [266, 434] : [334, 426], WN = tbl ? [272, 520] : [396, 492], SF = tbl ? [392, 332] : [392, 330], EF = tbl ? [431, 424] : [416, 414], WF = tbl ? [456, 512] : [462, 478];
   const WB = [300, 474], AF = [350, 756], AN = [250, 760];
   f.joint('pelvis', [286, 494]).joint('torso', WB, 'pelvis').joint('head', [348, 300], 'torso').joint('skirt', WB, 'pelvis').joint('robe_back', [280, 316], 'torso').joint('apron', [334, 472], 'torso');
   f.joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n').joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f');
+  if (tbl) f.joint('hand_n', WN, null).joint('forearm_n', WN, null).joint('hand_f', WF, null).joint('forearm_f', WF, null);   // her weight is on them: they stay where they are while she breathes
   f.joint('thigh_f', [326, 504], 'pelvis').joint('shin_f', [342, 632], 'thigh_f').joint('foot_f', AF, 'shin_f').joint('thigh_n', [262, 504], 'pelvis').joint('shin_n', [254, 634], 'thigh_n').joint('foot_n', AN, 'shin_n');
   f.joint('mask', [268, 486], 'pelvis').joint('saw', [238, 474], 'pelvis').joint('table', [490, 790], null);
 
@@ -94,7 +100,7 @@ function draw(room) {
   f.line([[208, 694], [224, 701], [244, 692], [266, 702], [290, 693], [314, 703], [338, 694], [362, 701], [384, 693], [402, 697]], 1, HAB.dd, { op: 0.7, dash: '4 3' });
 
   // ---- far arm behind the breast: rolled sleeve, bare forearm, hand flat
-  T2.bareArm(f, SF, EF, WF, [58, 56, 46, 52, 34], mix(SK.skin, SK.shade, 0.16), ['upperarm_f', 'forearm_f'], split, side, { swell: true });
+  T2.bareArm(f, SF, EF, WF, tbl ? [56, 52, 44, 48, 31] : [58, 56, 46, 52, 34], mix(SK.skin, SK.shade, 0.16), ['upperarm_f', 'forearm_f'], split, side, { swell: true });
   f.bone('upperarm_f'); T2.rolledSleeve(f, add(SF, [1, 2]), EF, 66, 62, 0.56, HABD.c);
 
   // ---- trunk: broad back, bust hanging forward with the lean, girdled hard
@@ -108,7 +114,7 @@ function draw(room) {
     plane(f, [[340, 366, 1], [372, 362], [394, 384, 1], [384, 414], [350, 424, 1], [334, 398]], LIN.l, 0.4); plane(f, [[330, 510, 1], [364, 506], [380, 560, 1], [376, 620], [350, 616, 1], [334, 560]], LIN.l, 0.36); plane(f, [[326, 422], [400, 420], [388, 470], [306, 472]], '#3a3024', 0.3);
     folds(f, LIN, [[[[348, 344], [362, 372], [392, 384]], 9, { grow: 0 }], [[[330, 392], [350, 424], [390, 428]], 10, { grow: 0 }], [[[292, 490], [286, 580], [284, 668]], 16, { open: 1 }], [[[322, 492], [314, 580], [316, 664]], 15, { open: 1 }], [[[376, 490], [384, 580], [388, 664]], 14, { open: 1 }], [[[350, 600], [346, 630], [346, 668]], 10, { open: 1 }], [[[304, 490], [310, 510], [308, 536]], 7, { grow: -0.4 }], [[[348, 488], [350, 512], [346, 540]], 7, { grow: -0.4 }], [[[364, 488], [368, 506], [366, 526]], 6, { grow: -0.4 }]]);
     // years of other people: old brown washed in, newer rust over it, and where she wipes each hand, every time in the same place
-    for (const [x, y, r, o] of [[332, 640, 22, 0.24], [378, 548, 16, 0.26], [300, 610, 15, 0.22], [360, 400, 12, 0.24]]) stain(f, [x, y], r, '#8a6240', o); for (const [x, y, r] of [[352, 520, 9], [340, 588, 12], [372, 612, 7], [318, 566, 6], [388, 640, 6]]) stain(f, [x, y], r, RUST, 0.6);
+    for (const [x, y, r, o] of [[332, 640, 22, 0.24], [378, 548, 16, 0.26], [300, 610, 15, 0.22]]) stain(f, [x, y], r, '#8a6240', o); for (const [x, y, r] of [[352, 520, 9], [340, 588, 12], [372, 612, 7], [318, 566, 6], [388, 640, 6]]) stain(f, [x, y], r, RUST, 0.6);
     for (const [x, y, w, l] of [[300, 520, 5, 44], [307, 516, 6, 56], [314, 519, 5, 48], [321, 526, 4, 36]]) f.stroke([[x, y], [x - 3, y + l * 0.5], [x - 5, y + l]], w * 1.5, RUST, { op: 0.42 }); for (const [x, y, l] of [[372, 506, 40], [379, 510, 34], [366, 512, 28]]) f.stroke([[x, y], [x + 3, y + l * 0.5], [x + 5, y + l]], 6.5, RUST, { op: 0.4 });
     for (let i = 0; i < 16; i++) f.flat(ell([300 + f.r() * 96, 480 + f.r() * 160], 0.9 + f.r() * 1.7, 0.9 + f.r() * 1.4, 0, 6), RUST, { op: 0.6 });
   });
@@ -119,13 +125,15 @@ function draw(room) {
   f.bone('torso'); for (const [p] of [[[[242, 474], [230, 500], [234, 536]]], [[[246, 474], [244, 498], [252, 524]]]]) { f.stroke(p, 9, INK); f.stroke(p, 6.4, LIN.c); f.stroke(p.map(q => add(q, [1, 0])), 2, LIN.l, { op: 0.7 }); }   // the apron's tapes
   belt(f, [[236, 466], [262, 478], [304, 484], [344, 484], [380, 476]], 6.2, 237, 380); belt(f, [[236, 474], [263, 486], [304, 492], [344, 492], [380, 484]], 6.2, 236, 380);
   saw(f); f.bone('pelvis');
+  f.flat(ell([330, 509], 13, 13, 0, 14), mix(LIN.c, LIN.d, 0.5));   // no spot inside the ring: a round with a dark middle is an eye
   KK.keyRing(f, [330, 490], 10, [[-0.26, 32, 4.4], [0.02, 38, 5], [0.28, 30, 4.2]], { drop: 18 });
   { const x = 300, y = 488; f.line([[x + 8, y + 14], [x + 12, y + 34], [x + 7, y + 52]], 6.4, INK); f.line([[x + 8, y + 14], [x + 12, y + 34], [x + 7, y + 52]], 4, LIN.c); on(f, [[x - 13, y], [x + 11, y - 2], [x + 14, y + 10], [x + 11, y + 22], [x - 12, y + 24], [x - 16, y + 12]], wool(f, LIN, { maxShade: 5, inkHeavy: 2.6 }), () => { for (const k of [5, 11, 17]) f.line([[x - 15, y + k], [x, y + k + 1.6], [x + 14, y + k - 1]], 1.2, LIN.d, { op: 0.85 }); }); }   // the bandage roll, an end loose
   bunch(f, [356, 496], 42, '#6e7e58', 1); bunch(f, [373, 490], 34, '#56684a', 6); KK.badgeOn(f, [318, 490], [317, 514], 9);
   mask(f, 268, 524);
 
-  table(f, room);
-  f.bone('hand_f'); flatHand(f, [462, 484], -0.05, 68, mix(SK.skin, SK.shade, 0.08), SK.shade, { thumb: 'near', tips: FROST, spread: 1.3, dep: 0.36 });
+  if (!tbl) table(f, room);
+  if (tbl) { f.bone('hand_f'); pressHand(f, HF, 0.36, 70, mix(SK.skin, SK.shade, 0.08), SK.shade, 1, { tips: FROST, el: 0.36, spread: 1.6, press: 0.5, stand: 0.215 }); }
+  else f.bone('hand_f'), flatHand(f, [462, 484], -0.05, 68, mix(SK.skin, SK.shade, 0.08), SK.shade, { thumb: 'near', tips: FROST, spread: 1.3, dep: 0.36 });
 
   // ---- head. The vinegar cloth and the wimple's throat are the torso's; the face looks out from them
   f.bone('head');
@@ -148,11 +156,12 @@ function draw(room) {
     const k = [386, 324]; for (const p of [[[k[0], k[1]], [380, 340], [370, 352], [366, 366]], [[k[0], k[1]], [396, 338], [398, 354], [392, 370]]]) { const b = V2.band(p, [9, 13, 16, 15]); on(f, b, wool(f, VIN, { maxShade: 5, inkHeavy: 2.8 }), () => { V2.fold(f, p, 5, VIN, { open: 1 }); }); } on(f, [[-9, -4], [0, -9], [9, -5], [10, 4], [2, 9], [-8, 7]].map(q => add(k, q)), wool(f, VIN, { maxShade: 4, inkHeavy: 2.8 }), () => { f.stroke([[-8, -5], [-1, 0], [1, 9]].map(q => add(k, q)), 2.6, VIN.dd); f.stroke([[0, -9], [4, -2], [10, 3]].map(q => add(k, q)), 2.2, VIN.dd); }); }
 
   // ---- near arm: sleeve rolled and pinned, a forearm that has held men down, the hand flat with her weight on it
-  T2.bareArm(f, SN, EN, WN, [68, 64, 54, 62, 38], SK.skin, ['upperarm_n', 'forearm_n'], split, side, { swell: true });
+  T2.bareArm(f, SN, EN, WN, tbl ? [64, 58, 50, 56, 35] : [68, 64, 54, 62, 38], SK.skin, ['upperarm_n', 'forearm_n'], split, side, { swell: true });
   f.bone('upperarm_n'); T2.rolledSleeve(f, SN, EN, 74, 70, 0.6, HAB.c);
   { const p = lp(SN, EN, 0.72, -20), q = lp(SN, EN, 0.84, -12); f.line([p, q], 3.4, INK, { straight: true }); f.line([p, q], 1.7, '#c8ccd0', { straight: true }); f.flat(ell(p, 2.6, 2.6, 0, 8), '#e4e8ea', { stroke: INK, sw: 1.1 }); }
-  f.bone('hand_n'); flatHand(f, [WN[0] - 2, 498], -0.05, 74, SK.skin, SK.shade, { thumb: 'far', tips: FROST, spread: 1.35, fw: 1.05, dep: 0.36 });
+  if (tbl) { f.bone('hand_n'); pressHand(f, HN, 0.44, 74, SK.skin, SK.shade, -1, { tips: FROST, el: 0.36, spread: 1.6, press: 0.5, fw: 1.05, stand: 0.245 }); }
+  if (!tbl) f.bone('hand_n'), flatHand(f, [WN[0] - 2, 498], -0.05, 74, SK.skin, SK.shade, { thumb: 'far', tips: FROST, spread: 1.6, fw: 1.05, dep: 0.36 });
   if (!room) { f.bone('head'); breath(f, hf([[0.4, 0.27]])[0], [1, 0.0]); }
-  return f;
+  return tbl ? behindTable(f, 526, ['hand_n', 'forearm_n', 'hand_f', 'forearm_f'], ['thigh_n', 'thigh_f', 'shin_n', 'shin_f', 'foot_n', 'foot_f']) : f;
 }
-module.exports = { draw, heroes: [{ key: 'wenna', w: 600, h: 820, build: () => draw(false) }, { key: 'wenna_room', w: 600, h: 820, build: () => draw(true) }] };
+module.exports = { draw, heroes: [{ key: 'wenna', w: 600, h: 820, build: () => draw(false) }, { key: 'wenna_room', w: 600, h: 820, build: () => draw(true) }, { key: 'wenna_table', w: 600, h: 820, build: () => draw('table') }] };
