@@ -6,6 +6,8 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-room pyre_boss
-room pits_vent
-room sky_gate
+figures --px 1.5 struck_shepherd gravedigger
+figures --px 1.5 mead_bearer ship_breaker
+figures --px 1.5 riven_jarl tithe_reeve
+figures --px 2.5 powder_monkey
+figures --px 1.5 galley_cook the_swollen ships_surgeon
