@@ -6,31 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd fina_still python3 art/abbey_mock/ink3/table_almonry.py still
-cmd fina_room python3 art/abbey_mock/ink3/table_almonry.py room
-cmd fina_things python3 art/abbey_mock/ink3/table_almonry.py things
-cmd fina_flow python3 art/abbey_mock/ink3/table_almonry.py flow
-cmd fina_m1 python3 art/abbey_mock/ink3/table_almonry.py move 1 8
-cmd fina_m2 python3 art/abbey_mock/ink3/table_almonry.py move 9 16
-cmd fina_m3 python3 art/abbey_mock/ink3/table_almonry.py move 17 24
-cmd finc_still python3 art/abbey_mock/ink3/table_cellarium.py still
-cmd finc_room python3 art/abbey_mock/ink3/table_cellarium.py room
-cmd finc_things python3 art/abbey_mock/ink3/table_cellarium.py things
-cmd finc_flow python3 art/abbey_mock/ink3/table_cellarium.py flow
-cmd finc_m1 python3 art/abbey_mock/ink3/table_cellarium.py move 1 8
-cmd finc_m2 python3 art/abbey_mock/ink3/table_cellarium.py move 9 16
-cmd finc_m3 python3 art/abbey_mock/ink3/table_cellarium.py move 17 24
-cmd fins_still python3 art/abbey_mock/ink3/table_smithy.py still
-cmd fins_room python3 art/abbey_mock/ink3/table_smithy.py room
-cmd fins_things python3 art/abbey_mock/ink3/table_smithy.py things
-cmd fins_flow python3 art/abbey_mock/ink3/table_smithy.py flow
-cmd fins_m1 python3 art/abbey_mock/ink3/table_smithy.py move 1 8
-cmd fins_m2 python3 art/abbey_mock/ink3/table_smithy.py move 9 16
-cmd fins_m3 python3 art/abbey_mock/ink3/table_smithy.py move 17 24
-cmd fina_i1 python3 art/abbey_mock/ink3/table_almonry.py items good,room_good,mid_good
-cmd fina_i2 python3 art/abbey_mock/ink3/table_almonry.py items arm,room_arm,mid_arm
-cmd fina_i3 python3 art/abbey_mock/ink3/table_almonry.py items flask,room_flask,mid_flask,belt,room_belt,mid_belt
-cmd finc_i python3 art/abbey_mock/ink3/table_cellarium.py items
-cmd fins_i1 python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place rack_f,rack_n,gear_f all
-cmd fins_i2 python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place gear_n,anvil,stock,tray all
-cmd fins_i3 python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place room_rack,room_gear,mid_rack,mid_gear all
+cmd fl_m1 python3 tools/art/spoils_floors.py throne__drowned_king
+cmd fl_m2 python3 tools/art/spoils_floors.py barrow_mound brine_grotto belfry
