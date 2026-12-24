@@ -13,7 +13,12 @@ function man(seed, k, lean = 0) {
   return { f, m, A, Q: at(add(m.H, rot([4.5, 0], deg(m.lean + 90))), A) };   // the haft runs a little before the wrist's own point, through the palm
 }
 function close(f, m, A) {
-  f.bone('fist'); B.grip(f, m.H, m.EL, A, 20, skin, { tex: 'mottle' + f.o.seed, texOp: 0.35, name: 'given staff' });
+  f.bone('fist'); const F = B.grip(f, m.H, m.EL, A, 20, skin, { tex: 'mottle' + f.o.seed, texOp: 0.35, name: 'given staff' }).F;
+  // the courses have stained his fingers, on this hand as on the other: strongest at the last joint, creeping up
+  [['#4b2a5c', -0.6, 0.31, 0.78], ['#7d9a3a', -0.3, 0.3, 0.8], ['#2f4f8f', 0, 0.29, 0.76], ['#c9a43a', 0.28, 0.27, 0.66]].forEach(([c, y, h, x]) => {
+    const k = mix(c, skin, 0.14); f.flat(F([[x - 0.36, y + 0.05], [x - 0.02, y + 0.05], [x + 0.02, y + h * 0.6], [x - 0.07, y + h - 0.05], [x - 0.3, y + h - 0.05]]), k, { op: 0.42 });
+    f.flat(F([[x - 0.2, y + 0.05], [x - 0.02, y + 0.06], [x + 0.02, y + h * 0.58], [x - 0.07, y + h - 0.05], [x - 0.24, y + h - 0.06]]), k, { op: 0.74 }); f.flat(F(ell([x - 0.11, y + 0.09], 0.07, 0.035, 0, 7)), mix(c, '#fff', 0.55), { op: 0.7 }); });
+  f.flat(F([[0.3, -0.82], [0.46, -0.81], [0.58, -0.7], [0.48, -0.58], [0.28, -0.6]]), '#8fb2c9', { op: 0.62 });
   book(f, m.belt);
 }
 // the grimoire put away: its wrapper runs on past the boards into a tail pulled up under the belt and knotted; it hangs head down, shut, light still in its pages
@@ -97,21 +102,33 @@ function prismRod(k) {
   turned(f, Q, [[-74, 4], [-71, 9], [-63, 11.5], [-55, 9], [-49, 5.5]], br, { rings: [3] });
   K.wound(f, Q, -48, 42, 13.4, 10, '#3f2f5c');
   turned(f, Q, [[41, 7], [45, 11], [52, 11], [57, 6.5], [90, 6], [112, 7], [120, 11], [128, 17], [134, 15]], v, { rings: [2, 7] });
-  // the crystal: three of its six sides to us, the bevelled crown above
-  const X = [128, 141, 204, 222], q = (u, vv) => Q(u, vv), W = 23, w0 = 14, w1 = 12;
-  const L = [[-W, -W * 0.34], [-W * 0.34, W * 0.52], [W * 0.52, W]], cols = ['#cfd8e4', '#8e9ab0', '#565f78'];
-  K.glow(f, Q(172, 0), 40, '#cfdcff', 0.16);
-  L.forEach(([a, b], i) => { const s0 = w0 / W, s1 = w1 / W;
-    f.part(S([q(X[0], a * s0), q(X[1], a), q(X[1], b), q(X[0], b * s0)]), { fill: mix(cols[i], '#2a2f44', 0.35), shade: 0.2, inkW: 1.2, inkHeavy: 1.4, cast: false, hatch: i === 2 });
-    f.part(S([q(X[1], a), q(X[2], a), q(X[2], b), q(X[1], b)]), { fill: cols[i], shade: 0.12, inkW: 1.4, inkHeavy: 1.8, cast: false, hatch: i > 0 });
-    f.part(S([q(X[2], a), q(X[3], a * s1), q(X[3], b * s1), q(X[2], b)]), { fill: mix(cols[i], '#ffffff', 0.3), shade: 0.15, inkW: 1.2, inkHeavy: 1.4, cast: false, hatch: false }); });
-  const hull = S([q(X[1], -W), q(X[2], -W), q(X[2], W), q(X[1], W)]);
-  clip(f, hull, () => {   // the light it splits lies slantwise across the two near sides; flaws inside
-    ['#d8402e', '#e88a2a', '#e6cf4a', '#4aa85e', '#3f7ed0', '#7a4ab8'].forEach((c, i) => { const u = 152 + i * 6.6; f.flat(S([Q(u, -W * 0.34), Q(u + 6.6, -W * 0.34), Q(u + 19.6, W * 0.52), Q(u + 13, W * 0.52)]), c, { op: 0.86 }); f.flat(S([Q(u + 13, W * 0.52), Q(u + 19.6, W * 0.52), Q(u + 15, W), Q(u + 8.4, W)]), mix(c, '#1a1a34', 0.4), { op: 0.8 }); });
-    f.line([Q(146, -W * 0.7), Q(198, -W * 0.7)], 3, '#ffffff', { op: 0.85, straight: true }); f.line([Q(150, -W * 0.5), Q(176, -W * 0.5)], 1.2, '#ffffff', { op: 0.7, straight: true });
-    for (const l of [[[146, 2], [156, 7], [151, 11]], [[196, -4], [188, 3], [198, 8]]]) f.line(l.map(z => Q(...z)), 1, '#ffffff', { op: 0.6, straight: true });
+  // the crystal: dark and clear. Its six sides: three to us, and through them the edges of the three behind; what light goes in comes out in
+  // thin broken colours along the edges, nowhere as a field
+  const X = [128, 141, 204, 222], W = 23, sc = [14 / W, 1, 1, 12 / W], q = (i, v) => Q(X[i], v * sc[i]), nb = [-W, -W * 0.34, W * 0.52, W], bb = [-W, -W * 0.52, W * 0.34, W];
+  K.glow(f, Q(172, 0), 38, '#b8c8e8', 0.1);
+  const hull = S([q(0, -W), q(1, -W), q(2, -W), q(3, -W), q(3, W), q(2, W), q(1, W), q(0, W)]);
+  f.part(hull, { fill: '#39445c', shade: 0.3, light: '#6c7e9c', shadow: '#141a2a', maxShade: 10, hatch: false, inkW: 1.7, inkHeavy: 3, cast: true });
+  clip(f, hull, () => {
+    // looking in: the far sides, darker and lighter by turns, the bronze foot seen through the lower end
+    f.flat(S([q(1, bb[1]), q(2, bb[1]), q(2, bb[2]), q(1, bb[2])]), '#1c2436', { op: 0.75 }); f.flat(S([q(1, bb[2]), q(2, bb[2]), q(2, W), q(1, W)]), '#55678a', { op: 0.45 });
+    f.flat(S([q(0, -W), q(1, bb[1]), q(1, bb[2]), q(0, W)]), '#4c4a34', { op: 0.55 });
+    for (const b of [bb[1], bb[2]]) f.line([q(0, b), q(1, b), q(2, b), q(3, b)], 1.1, '#8fa4c4', { op: 0.6, straight: true });
+    f.line([q(1, bb[0]), q(1, bb[1] + 3), q(1, bb[2] - 2), q(1, bb[3])].map((p, i) => add(p, rot([-3 * (i === 1 || i === 2), 0], A))), 1, '#8fa4c4', { op: 0.45, straight: true }); f.line([q(2, bb[0]), q(2, bb[3])].map(p => add(p, rot([4, 0], A))), 1, '#8fa4c4', { op: 0.45, straight: true });
+    // the near sides: each a thin veil of its own light over that
+    f.flat(S([q(1, nb[0]), q(2, nb[0]), q(2, nb[1]), q(1, nb[1])]), '#c8d8ee', { op: 0.34 }); f.flat(S([q(2, nb[0]), q(3, nb[0]), q(3, nb[1]), q(2, nb[1])]), '#eef4ff', { op: 0.6 }); f.flat(S([q(2, nb[1]), q(3, nb[1]), q(3, nb[2]), q(2, nb[2])]), '#a8bcd8', { op: 0.42 });
+    f.flat(S([q(0, nb[0]), q(1, nb[0]), q(1, nb[1]), q(0, nb[1])]), '#a8bcd8', { op: 0.3 }); f.flat(S([q(1, nb[2]), q(2, nb[2]), q(2, nb[3]), q(1, nb[3])]), '#0c1220', { op: 0.42 });
+    f.flat(S([Q(150, nb[1]), Q(166, nb[1]), Q(192, nb[2]), Q(176, nb[2])]), '#dbe7fa', { op: 0.2 }); f.flat(S([Q(172, nb[1]), Q(176, nb[1]), Q(202, nb[2]), Q(198, nb[2])]), '#dbe7fa', { op: 0.3 });   // one light going slantwise through
+    // flaws, an old crack
+    f.line([Q(146, 1), Q(156, 6), Q(153, 11), Q(163, 14)], 1, '#dfe9fa', { op: 0.55, straight: true }); f.line([Q(156, 6), Q(161, 2)], 0.9, '#dfe9fa', { op: 0.45, straight: true });
+    for (let i = 0; i < 5; i++) f.line([lerp(q(1, nb[2]), q(2, nb[2]), 0.12 + i * 0.17), lerp(q(1, W), q(2, W), 0.2 + i * 0.17)], 0.9, INK, { op: 0.4 });
+    // the colours, where light leaves
+    const sp = (u0, u1, v, c, w = 1.9) => { K.glowLine(f, [Q(u0, v), Q(u1, v)], 4, c, 0.4); f.line([Q(u0, v), Q(u1, v)], w, c, { op: 0.95, straight: true }); };
+    sp(177, 197, nb[2] - 1.8, '#e8503a'); sp(181, 200, nb[2] - 4.2, '#f0b43c', 1.6); sp(186, 201, nb[2] - 6.4, '#5cc08a', 1.4); sp(147, 156, nb[1] + 2, '#5a96e0', 1.7); sp(152, 158, nb[1] + 4.1, '#8a62d0', 1.4); sp(208, 217, nb[1] * 0.72 + 1.6, '#f0b43c', 1.5);
   }, 0.01);
-  for (const b of [-W * 0.34, W * 0.52]) f.line([Q(X[1], b), Q(X[2], b)], 1.5, '#f4f8ff', { op: 0.8, straight: true });
+  // its edges: ink, and the light that sits on them
+  for (const b of [nb[1], nb[2]]) { f.line([q(0, b), q(1, b), q(2, b), q(3, b)], 2.2, INK, { op: 0.8, straight: true }); K.edge(f, add(q(1, b), [-0.8, -0.8]), add(q(2, b), [-0.8, -0.8]), '#eef4ff', 1.4, 0.85); }
+  for (const i of [1, 2]) { const e = nb.map(v => q(i, v)); f.line(e, 1.9, INK, { op: 0.8, straight: true }); f.line(e.slice(0, 3).map(p => add(p, rot([1.6, 0], A))), 1.1, '#eef4ff', { op: 0.7, straight: true }); }
+  f.line([Q(148, -W * 0.72), Q(196, -W * 0.72)], 2.6, '#ffffff', { op: 0.9, straight: true }); f.line([Q(152, -W * 0.54), Q(168, -W * 0.54)], 1.1, '#ffffff', { op: 0.7, straight: true }); f.flat(ell(Q(207, -W * 0.5), 2, 1.6, 0, 7), '#ffffff');
   // claws
   for (const s of [-1, 1]) { const p = [Q(126, 11 * s), Q(138, 25 * s), Q(158, 26.5 * s), Q(172, 22.5 * s)], t = tube(p, z => 7 - 4.4 * z, 16); f.part(t.pg, { fill: v, shade: 0.4, ...small }); f.line(t.L.slice(2, 13).map((z, i) => lerp(z, t.C[i + 2], 0.5)), 1.1, '#d0c48c', { op: 0.75 }); }
   collar(f, Q, 121, 133, 15.5, 17, v);
@@ -129,7 +146,7 @@ for (const [w, [fn, name, u, lean]] of Object.entries(MK)) {
     elementalist: { staff: { as: '16_book' }, fist: { as: '17_hand_f' }, held_belt: { bone: 'pelvis', z: 13.4, hang: 'strap' }, ...z(16.3) },
     elementalist__accumulator: { draw: w + '__acc', staff: { as: '15_book' }, fist: { as: '16_hand_f' }, held_belt: { bone: 'pelvis', z: 12.4, hang: 'strap' }, ...z(15.3) },
     // his own staff's globe carried the attuned course: that light goes into the coal, the glass or the crystal
-    elementalist__prismatic: { staff: { as: '10_hand_f' }, fist: { as: '11_hand_f' }, ...z(10.3), move: { sign: [c[0] - 455.4, c[1] - 108.7] } },
+    elementalist__prismatic: { staff: { as: '10_hand_f' }, fist: { as: '11_hand_f' }, ...z(10.3), top: { '17_hand_n': 288 }, move: { sign: [c[0] - 455.4, c[1] - 108.7] } },
   };
 }
 module.exports = { heroes, held };

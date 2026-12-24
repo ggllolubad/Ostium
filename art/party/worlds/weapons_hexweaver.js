@@ -24,7 +24,7 @@ function ragPoppet() {
   // head
   const hd = ell(P(1, -36), 19, 18, 0, 22).map((p, i) => add(p, [Math.sin(i * 2.3) * 0.9, Math.cos(i * 1.7) * 0.9]));
   // straw, tied at the crown and standing up
-  for (const [x, y, w] of [[-17, -64, 3.4], [-9, -71, 3.6], [-1, -75, 3.8], [8, -72, 3.6], [16, -66, 3.4], [22, -58, 3], [-22, -56, 3]]) { const p = [P(x * 0.3, -50), P(x * 0.75, y * 0.5 - 28), P(x, y)]; f.line(p, w + 1.8, INK); f.line(p, w, '#b89a4a'); f.line(p.map(z => add(z, [-0.8, -0.4])), 1, '#e6d08a', { op: 0.8 }); }
+  for (const [x, y, w] of [[-17, -64, 3.4], [-9, -71, 3.6], [-1, -75, 3.8], [8, -72, 3.6], [16, -66, 3.4], [22, -58, 3], [-22, -56, 3]]) { const p = [P(x * 0.3, -50), P(x * 0.75, y * 0.5 - 28), P(x, y)]; f.line(p, w + 1.8, INK); f.line(p, w, '#94804c'); f.line(p.map(z => add(z, [-0.8, -0.4])), 1, '#c2ae78', { op: 0.75 }); }
   f.part(hd, { fill: ln, tex: 'weave' + T, texOp: 0.6, shade: 0.42, inkW: 1.5, inkHeavy: 2.8, cast: false });
   f.line([P(-1, -53), P(-3, -44), P(-10, -30), P(-12, -21)], 1.1, INK, { op: 0.55 });   // the seam of the head
   const X = (x, y, r) => { for (const d of [[r, r], [r, -r]]) f.line([P(x - d[0], y - d[1]), P(x + d[0], y + d[1])], 2.4, '#17100c', { straight: true }); };
@@ -39,7 +39,7 @@ function ragPoppet() {
 
 // ------------------------------------------------------------------ COFFIN NAIL: as long as a forearm, square, black, bent once in the drawing; the thong is for the hand
 function coffinNail() {
-  const f = fig(7802), A = 145 * Math.PI / 180, Q = at(WF, A), ir = '#4a4a50';
+  const f = fig(7802), A = 138 * Math.PI / 180, Q = at(WF, A), ir = '#4a4a50';
   f.bone('thing');
   const c = [[-36, 0], [0, 0], [36, 1], [66, 0], [88, 6], [104, 15]].map(z => Q(...z)), t = tube(c, q => 17 * (1 - 0.32 * q) * Math.min(1, (1 - q) / 0.2 + 0.06), 50);
   f.part(t.pg, { fill: ir, shade: 0.1, hatch: false, k: 0.4, inkW: 1.6, inkHeavy: 3, cast: false });
@@ -66,12 +66,12 @@ function coffinNail() {
 
 // ------------------------------------------------------------------ WITCH'S SKULL: one who did this before her; wine-red wax on the crown, a candle in it, a chain so that it stays
 const M = q => add(WN, rot([q[0] - 2, q[1]], -0.02));
-const FRONT = [[-16, -9], [-3, -15], [4, -27], [13, -36], [24, -34], [23, -26], [17, -18], [13, -8], [20, -5], [31, -5.5], [44, -4], [51, -12], [52, -24], [58, -31], [67, -22], [64, 6], [30, 22], [-16, 22]];
+const FRONT = [[-16, -9], [-3, -15], [4, -27], [13, -36], [24, -34], [23, -26], [17, -18], [13, -8], [20, -5], [31, -5.5], [46, -2], [55, -8], [60, -17], [66, -22], [78, -15], [72, 10], [30, 22], [-16, 22]];
 function witchSkull() {
   const f = fig(7803), bn = '#cfc2a0', C = add(WN, [31, -43]), P = (x, y) => add(C, rot([x * 1.12, y * 1.12], 0.06)), wx = '#6e1f3a';
-  f.bone('hand'); T2.cupHand(f, M, skin, [], { elbow: EN });
+  f.bone('hand'); T2.cupHand(f, M, skin, [], { elbow: EN, open: 0.7 });
   f.bone('thing');
-  K.glow(f, P(0, -50), 26, '#ffb84a', 0.24);
+  K.glow(f, P(-11, -48), 26, '#ffb84a', 0.24);
   f.flat([[4, -6], [12, -18], [40, -18], [52, -8], [34, -2]].map(M), '#1c120e', { op: 0.6 });
   // jaw, wired on
   f.part([P(-7, 14), P(-3, 24), P(6, 32), P(18, 34), P(25, 30), P(25, 23), P(12, 23), P(4, 16)], { fill: mix(bn, '#3a2618', 0.16), shade: 0.42, inkW: 1.4, inkHeavy: 2.6, cast: false });
@@ -90,11 +90,12 @@ function witchSkull() {
   const wax = [P(-27, -6), P(-26, -14), P(-16, -26), P(0, -31.5), P(15, -28), P(25, -17), P(26.5, -9), P(24, -5), P(21.5, -12), P(17, -14), P(14.5, -8), P(12, -14), P(5, -16), P(2.5, -5), P(0, 1), P(-2.6, -5), P(-4, -14), P(-10, -13), P(-12, -3), P(-13.5, 5), P(-16, 9), P(-18.5, 4), P(-19, -5), P(-23, -7), P(-25, -1)];
   f.part(wax, { fill: wx, shade: 0.4, maxShade: 9, hatch: true, k: 0.85, inkW: 1.4, inkHeavy: 2.4, cast: false }); f.stroke([P(-20, -14), P(-12, -23), P(0, -27.5)], 4, '#c86a86', { op: 0.75 }); for (const l of [[[-16, -2], [-16, 5]], [[0, -9], [0, -3]]]) f.line(l.map(z => P(...z)), 1.6, '#c86a86', { op: 0.75 });
   // the candle
+  const PC = P; { const P = (x, y) => PC(x - 11, y + 1.5);   // left of the crown, so that the needle's point is seen over the wax
   f.part([P(-7, -29), P(-6.4, -42), P(-1, -44), P(5.6, -42), P(6, -29.5), P(0, -27)], { fill: '#d8ccae', shade: 0.42, k: 0.6, ...small }); f.part([P(-7, -36), P(-5, -43), P(0, -44.5), P(-1, -38), P(-3, -31), P(-6, -29)], { fill: '#e8dec4', shade: 0.2, ...small, hatch: false });
-  { const c = P(0, -45); f.line([c, add(c, [0.6, -5])], 1.6, '#1a120c'); const fl = k => [add(c, [-4.4 * k, -4]), add(c, [-3.4 * k, -10 * k]), [...add(c, [1, -23 * k]), 1], add(c, [4.2 * k, -10 * k]), add(c, [4.2 * k, -4]), add(c, [0, -1])]; f.flat(fl(1.12), '#c8641e'); f.flat(fl(0.92), '#f0a03a'); f.flat(fl(0.55), '#ffe8a0'); }
+  { const c = P(0, -45); f.line([c, add(c, [0.6, -5])], 1.6, '#1a120c'); const fl = k => [add(c, [-4.4 * k, -4]), add(c, [-3.4 * k, -10 * k]), [...add(c, [1, -23 * k]), 1], add(c, [4.2 * k, -10 * k]), add(c, [4.2 * k, -4]), add(c, [0, -1])]; f.flat(fl(1.12), '#c8641e'); f.flat(fl(0.92), '#f0a03a'); f.flat(fl(0.55), '#ffe8a0'); } }
   // the chain, round under the jaw and hanging from her hand
   K.chain(f, [P(-24, 9), P(-20, 20), P(-6, 30), P(12, 37), P(27, 33), P(30, 20)], 8);
-  f.bone('front'); clip(f, FRONT.map(q => [...M(q), 1]), () => T2.cupHand(f, M, skin, [], { elbow: EN }), 0.01);
+  f.bone('front'); clip(f, FRONT.map(q => [...M(q), 1]), () => T2.cupHand(f, M, skin, [], { elbow: EN, open: 0.7 }), 0.01);
   K.chain(f, [M([57, -20]), M([62, -6]), M([58, 10]), M([61, 28]), M([57, 40])], 7.4);
   return f;
 }

@@ -65,6 +65,9 @@ func hold(e: Dictionary) -> void:
 				for v in rig.get("variants", {}):
 					if rig.variants[v].has(l.name):
 						_nudge(rig.variants[v][l.name], "pos", by)
+	for l in rig.layers:
+		if e.get("top", {}).has(l.name):
+			l.top = e.top[l.name]
 	var gone: Array = e.get("hide", [])
 	rig.layers = rig.layers.filter(func(l): return not gone.has(l.name))
 	for p in e.put:
@@ -273,7 +276,13 @@ func _draw() -> void:
 			draw_set_transform_matrix(root * bone_xform(String(l.bone), cache))
 		else:
 			draw_set_transform_matrix(floor_xf)
-		draw_texture_rect(lt[0], Rect2(lt[1], lt[2]), false)
+		var over := float(l.get("top", -INF)) - (lt[1] as Vector2).y   # what lies above "top" belonged to a thing put away for a given weapon (hold)
+		if over > 0.0:
+			var tw := Vector2((lt[0] as Texture2D).get_size())
+			var part := over / (lt[2] as Vector2).y
+			draw_texture_rect_region(lt[0], Rect2((lt[1] as Vector2) + Vector2(0.0, over), (lt[2] as Vector2) - Vector2(0.0, over)), Rect2(0.0, tw.y * part, tw.x, tw.y * (1.0 - part)))
+		else:
+			draw_texture_rect(lt[0], Rect2(lt[1], lt[2]), false)
 		if to_top.has(l.name):
 			_draw_up(lt, to_top[l.name])
 	draw_set_transform_matrix(Transform2D.IDENTITY)

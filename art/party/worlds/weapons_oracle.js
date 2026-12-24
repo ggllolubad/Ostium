@@ -55,7 +55,7 @@ function boneDice() {
   f.bone('thing'); cup(f, P0, 26, false);
   const w = [add(WN, [-8, -8]), add(WN, [-3, 2]), add(WN, [2, 9]), add(WN, [7, 15])];
   openHand(f, MF, skin, EN);
-  f.bone('dice'); f.flat([[8, -4], [14, -18], [30, -24], [48, -20], [54, -8], [36, -3]].map(MF), '#1c120e', { op: 0.6 }); die(f, MF([24, -9]), 18.5, 0.45, [6, 5, 3]); die(f, MF([44, -12]), 17.5, 1.1, [4, 2, 6]); die(f, MF([33, -27]), 17, 0.8, [5, 3, 1]);
+  f.bone('dice'); f.flat([[8, -4], [14, -18], [30, -24], [48, -20], [54, -8], [36, -3]].map(MF), '#1c120e', { op: 0.6 }); die(f, MF([24, -9]), 18.5, 0.45, [6, 5, 3]); die(f, MF([44, -12]), 17.5, 0.16, [2, 4, 1]); die(f, MF([33, -27]), 17, 0.8, [5, 3, 1]);
   openFront(f, MF, skin, EN); f.line(w, 4.2, INK); f.line(w, 2.2, '#b09a62');   // the cord round her wrist, that the cup hangs by
   f.bone('hang'); cup(f, P0, 26, true);
   hook(f); putBy(f); return f;
@@ -76,11 +76,10 @@ function lens(f, Q, r) {
   for (const [u, v] of [[18, 3], [34, -4], [66, r * 1.24]]) f.flat(ell(Q(u, v), 2.6, 1.8, u, 7), GREEN[u % 4], { op: 0.8 });
 }
 function seersLens() {
-  const f = fig(7702), A = -54 * Math.PI / 180;
-  f.bone('thing'); lens(f, at(add(WN, [2, 0]), A), 25);
-  { const p = at(add(WN, [2, 0]), A)(-46, 0), l = [p, add(p, [-8, 10]), add(p, [-2, 20]), add(p, [6, 12]), add(p, [2, 1])]; f.line(l, 3.6, INK); f.line(l, 1.9, '#5c4a7a'); }
-  f.bone('hand'); B.grip(f, WN, EN, -Math.PI / 2 - 0.9, 18, skin, { shadow: skinS, tex: 'mottle' + f.o.seed, inline: true, bend: -0.08, quiet: true });
-  f.line([...ell(add(WN, [5, -5]), 3, 4, 0, 8), ell(add(WN, [5, -5]), 3, 4, 0, 8)[0]], 1.6, '#cfc8b8');   // her ring of bone
+  // her own fist, as it held the hourglass's cord: the handle goes across the palm, in at the thumb and out below the little finger
+  const f = fig(7702), A = -104 * Math.PI / 180, G = add(WN, [7, 1]), Q = at(G, A);
+  f.bone('thing'); lens(f, (u, v) => Q(u + (u > 44 ? 14 : 14 * Math.max(0, u) / 44), v), 25);
+  { const p = Q(-50, 0), l = [p, add(p, [-7, 9]), add(p, [-4, 24]), add(p, [3, 25]), add(p, [6, 10]), add(p, [1, 0])]; f.line(l, 3.6, INK); f.line(l, 1.9, '#5c4a7a'); }
   f.bone('hang'); const Qh = at(add(P0, [1, 30]), Math.PI / 2);
   { const l = [add(P0, [0, 2]), add(P0, [-6, 18]), add(P0, [-2, 36]), add(P0, [4, 36]), add(P0, [8, 18]), add(P0, [2, 2])]; f.line(l, 3.6, INK); f.line(l, 1.9, '#5c4a7a'); }
   f.part(ell(add(P0, [0, 8]), 4.5, 5, 0, 9), { fill: red, shade: 0.4, ...small }); lens(f, (u, v) => Qh((u + 52) * 0.8, v * 0.8), 25);
@@ -114,14 +113,14 @@ const hang = (part, glass, piv, belt) => ({ [part]: { as: glass, at: [piv[0] - P
 const others = part => ({
   oracle__augur: { ...hang(part, '35_hourglass', [458, 392], { z: 24.3, at: [-46, 2] }), hook: { bone: 'hand_n', z: 35.3, at: [58, 80] } },
   oracle__chronomancer: { ...hang(part, '35_hourglass', [458, 392], { z: 24.3, at: [-50, 2] }), hook: { bone: 'hand_n', z: 35.3, at: [58, 80] } },
-  oracle__fatebinder: hang(part, '35_hourglass', [388, 398], { z: 24.3, at: [8, 2] }),
+  oracle__fatebinder: hang(part, '35_hourglass', [388, 398], { z: 24.3, at: [-17, 3] }),
 });
 const bb = { bone: 'pelvis', z: 14.3, hang: 'hang' };
 module.exports = {
   heroes: [{ key: 'w_bone_dice', name: 'Bone Dice', build: boneDice }, { key: 'w_seers_lens', name: "Seer's Lens", build: seersLens }, { key: 'w_astrolabe', name: 'Drowned Astrolabe', build: astrolabe }],
   held: {
     w_bone_dice: { oracle: { thing: { as: '23_hourglass' }, hand: { as: '24_hand_n' }, dice: { bone: 'hand_n', z: 24.2 }, front: { bone: 'hand_n', z: 24.4 }, held_belt: bb }, ...others('hang') },
-    w_seers_lens: { oracle: { thing: { bone: 'hand_n', z: 23.2 }, hand: { as: '24_hand_n' }, held_belt: bb, hide: ['23_hourglass'] }, ...others('hang') },
+    w_seers_lens: { oracle: { thing: { bone: 'hand_n', z: 23.2 }, held_belt: bb, hide: ['23_hourglass'] }, ...others('hang') },
     w_astrolabe: { oracle: { thing: { as: '23_hourglass' }, held_belt: bb }, ...others('thing') },
   },
 };

@@ -9,7 +9,7 @@ The module's `held` table says for every weapon and rig where each part goes. A 
     as: takes that layer's place (its bone and depth)      bone, z / after / before: a layer of its own on that bone, at that depth or next to that bone's layers
     at: moved by so much (canvas px)                        hang: a bone of its own (pivot: the joint of the part's name) that swings by that preset of motion_player.gd
     thrown: not worn; what flies when a clip throws the thing the hand holds
-and beside the parts: draw (another drawing than the weapon's own), hide [layers], move {bone: [dx, dy]}.
+and beside the parts: draw (another drawing than the weapon's own), hide [layers], move {bone: [dx, dy]}, top {layer: y} (what a layer has above y is not drawn).
 The file the game reads (scripts/held_weapon.gd): weapon -> {"swap": {clip: clip}, "rigs": {rig: {"put": [..], "bones": {..}, "hide": [..], "move": {..}, "thrown": {..}}}}, on the rig's own grid.
 """
 import json, os, shutil, subprocess, sys, tempfile
@@ -69,6 +69,10 @@ def main():
                     if b == "hide":
                         assert all(n in by for n in s), (w, rig, s)
                         o["hide"] = s
+                        continue
+                    if b == "top":
+                        assert all(n in by for n in s), (w, rig, s)
+                        o["top"] = {n: round(y * 0.6, 2) for n, y in s.items()}
                         continue
                     if b == "move":
                         o["move"] = {k: [round(v * 0.6, 2) for v in xy] for k, xy in s.items()}

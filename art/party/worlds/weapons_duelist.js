@@ -10,7 +10,8 @@ const fig = seed => { const f = K.figure(seed, ['back', 'front'], [428, 386]); r
 function notchedRapier() {
   const f = fig(7401), col = '#84794c';
   f.bone('back');
-  const b = blade(f, Q, 0, 192, t => (6 - 3 * t) * Math.min(1, (1 - t) / 0.07), () => 0, { ridge: 0.05, nicks: [[0.17, -1, 4.6], [0.3, 1, 4], [0.42, -1, 5], [0.49, -1, 3], [0.6, 1, 4], [0.72, -1, 3.6]] });
+  const b = blade(f, Q, 0, 192, t => (6 - 3 * t) * Math.min(1, (1 - t) / 0.07), () => 0, { ridge: 0.05, nicks: [[0.14, -1, 1.9], [0.27, -1, 5.4], [0.52, 1, 5], [0.585, -1, 1.8], [0.7, -1, 4.4]] });
+  clip(f, b.pg, () => { for (const [t, v, l] of [[0.08, 2, 7], [0.2, -3, 9], [0.36, 1, 12], [0.4, -4, 6], [0.46, 3, 8], [0.64, 0, 10], [0.79, -2, 7], [0.86, 1, 6]]) { const p = Q(192 * t, v), q = add(p, [l * 0.55, l * 0.1]); f.line([p, q], 1.1, INK, { op: 0.7, straight: true }); f.line([add(p, [0.6, 1]), add(q, [0.6, 1])], 0.8, '#eef2f5', { op: 0.6, straight: true }); } }, 0.35);   // the rest only scratched it
   stain(f, b.pg, Q(30, 0), 16, 5, ['#6e4a30', '#5a3a26'], 0.35, 0.35); clip(f, b.pg, () => f.spatter(Q(150, 0), 22, 14), 0.35);
   f.part([Q(-1, -8), Q(13, -6.5), Q(15, 0), Q(13, 6.5), Q(-1, 8)], { fill: mix(col, '#000', 0.2), ...K.small });   // the ricasso's collar
   G.rapierHilt(f, GH, A, 20, col, { only: 'back', w: 3 });
@@ -27,15 +28,16 @@ function stormglass() {
   const cv = t => -30 * Math.pow(t, 1.8) + 6 * Math.sin(t * 3), hw = t => (6.8 + 2.4 * Math.sin(t * 2.6)) * Math.min(1, Math.pow((1 - t) / 0.3, 0.75));
   f.bone('back');
   K.glowLine(f, [0.1, 0.35, 0.6, 0.85].map(t => Q(190 * t, cv(t))), 20, '#8fc8dc', 0.14);
-  const b = blade(f, Q, 4, 186, hw, cv, { ridge: -0.1, lit: '#7fb0c0', dark: '#2f5b70', white: '#e4fbff', shine: 1.8, hatch: false });
+  const b = blade(f, Q, 4, 186, hw, cv, { ridge: -0.1, lit: '#5b96b8', dark: '#1f4666', white: '#e4fbff', shine: 1.8, hatch: false });
   clip(f, b.pg, () => {
-    for (let i = 0; i < 6; i++) { const t = 0.08 + i * 0.15; f.flat([Q(190 * t, cv(t) + hw(t)), Q(190 * t + 16, cv(t) - hw(t)), Q(190 * t + 22, cv(t) - hw(t)), Q(190 * t + 9, cv(t) + hw(t))], i % 2 ? '#b8e2ea' : '#4d8296', { op: 0.28 }); }   // flows in the glass
+    for (let i = 0; i < 6; i++) { const t = 0.08 + i * 0.15; f.flat([Q(190 * t, cv(t) + hw(t)), Q(190 * t + 16, cv(t) - hw(t)), Q(190 * t + 22, cv(t) - hw(t)), Q(190 * t + 9, cv(t) + hw(t))], i % 2 ? '#9ccfe8' : '#33688c', { op: 0.3 }); }   // flows in the glass
     f.line(b.dn.slice(2, 44).map((p, i) => lerp(p, b.mid[i + 2], 0.16)), 1.6, '#cfeef2', { op: 0.75 });   // the ground edge
-    const z = [[0.02, 0.1], [0.09, -0.35], [0.15, 0.25], [0.25, -0.4], [0.32, 0.2], [0.43, -0.3], [0.52, 0.3], [0.62, -0.25], [0.72, 0.15], [0.84, -0.2]].map(([t, k]) => Q(4 + 186 * t, cv(t) + k * hw(t)));
-    const twig = [[[0.15, 0.25], [0.21, 0.7]], [[0.25, -0.4], [0.33, -0.85]], [[0.43, -0.3], [0.5, -0.8]], [[0.52, 0.3], [0.6, 0.75]]].map(l => l.map(([t, k]) => Q(4 + 186 * t, cv(t) + k * hw(t))));
-    K.glowLine(f, z, 8, '#ffd76a', 0.5);
-    for (const l of twig) { f.line(l, 1.4, '#ffe08a', { straight: true }); }
-    f.line(z, 2.4, '#ffcf56', { straight: true }); f.line(z, 1, '#fffbe6', { straight: true });
+    // one bolt, that forked and never went out: thin, white, brightest where it broke
+    const at2 = l => l.map(([t, k]) => Q(4 + 186 * t, cv(t) + k * hw(t)));
+    const z = at2([[0.03, 0.05], [0.1, -0.3], [0.17, 0.12], [0.3, -0.18], [0.35, 0.3], [0.47, -0.05], [0.58, 0.18], [0.7, -0.12], [0.8, 0.1]]), tw = [at2([[0.3, -0.18], [0.38, -0.62], [0.47, -0.55]]), at2([[0.35, 0.3], [0.42, 0.72]]), at2([[0.58, 0.18], [0.66, 0.62], [0.71, 0.58]]), at2([[0.17, 0.12], [0.23, 0.6]])], hot = z[4];
+    K.glowLine(f, z, 7, '#a8dcff', 0.4); K.glow(f, hot, 15, '#e8f8ff', 0.75);
+    for (const l of tw) f.line(l, 0.9, '#d8f0ff', { straight: true, op: 0.85 });
+    f.line(z, 1.5, '#e4f5ff', { straight: true }); f.line(z.slice(3, 6), 2.4, '#ffffff', { straight: true }); f.flat(ell(hot, 2.6, 2.6, 0, 8), '#ffffff');
   }, 0.35);
   f.part(S([Q(-6, -10), Q(8, -9), Q(12, 0), Q(8, 9), Q(-6, 10)]), { fill: br, shade: 0.4, ...K.small }); f.line([Q(-3, -6), Q(7, -5.5)], 1.4, '#f0d898', { op: 0.8 });
   f.bone('front');
@@ -54,10 +56,14 @@ function widowmaker() {
   f.bone('back');
   const b = blade(f, Q, 2, 194, hw, cv, { ridge: 0, lit: '#5d5e6a', dark: '#25242b', white: '#b9bcc8', shine: 1.3, N: 72 });
   clip(f, b.pg, () => {   // the last third is red, and stays so: it runs back in tongues along the hollows
-    const t0 = 0.66, n = 72, i0 = Math.round(t0 * n), e = b.up.slice(i0), g = b.dn.slice(i0);
-    f.flat([Q(196 * t0 - 26, cv(t0) - 4), ...e, ...g.slice().reverse(), Q(196 * t0 - 15, cv(t0) + 6), Q(196 * t0 + 4, cv(t0) + 1)], '#8c1510', { op: 0.96, k: 0.5 });
-    f.flat([...b.mid.slice(i0 + 1), ...b.dn.slice(i0 + 1).reverse()], '#560c0a', { op: 0.85, k: 0.4 });
-    f.line(b.up.slice(i0 + 2, n - 3).map((p, i) => lerp(p, b.mid[i0 + 2 + i], 0.4)), 1.5, '#f08070', { op: 0.8 });
+    const n = 72, X2 = (t, k) => Q(2 + 194 * t, cv(t) + k * hw(t)), T = [], D = [];
+    // how far back the red has run, over the breadth of the blade: farthest in the groove, short at the edges, in drops
+    const run = [[-1, 0.8], [-0.62, 0.74], [-0.42, 0.79], [-0.2, 0.6], [-0.06, 0.4], [0.02, 0.36], [0.1, 0.43], [0.24, 0.63], [0.4, 0.7], [0.55, 0.62], [0.68, 0.71], [1, 0.78]].map(([k, t]) => X2(t, k));
+    for (let i = Math.round(0.8 * n); i <= n; i++) T.push(b.up[i]); for (let i = n; i >= Math.round(0.78 * n); i--) D.push(b.dn[i]);
+    f.flat([...T, ...D, ...run.slice().reverse()], '#8c1510', { op: 0.96, k: 0.6 });
+    { const i0 = Math.round(0.72 * n); f.flat([...b.mid.slice(i0), ...b.dn.slice(i0 + 5).reverse(), X2(0.72, 0.4)], '#560c0a', { op: 0.85, k: 0.4 }); }
+    for (const [t, k, r] of [[0.31, 0.03, 1.7], [0.26, 0, 1.1], [0.55, 0.52, 1.4], [0.52, -0.2, 1.2]]) f.flat(ell(X2(t, k), r * 1.8, r, A, 8), '#8c1510', { op: 0.95 });
+    f.line(b.up.slice(Math.round(0.83 * n), n - 3).map((p, i) => lerp(p, b.mid[Math.round(0.83 * n) + i], 0.4)), 1.5, '#f08070', { op: 0.8 }); f.line([X2(0.42, 0), X2(0.52, 0), X2(0.6, 0.02)], 1, '#e06a5a', { op: 0.75 });
   }, 0.35);
   f.part([Q(-2, -8), Q(10, -7), Q(20, 0), Q(10, 7), Q(-2, 8)], { fill: mix(dk, '#fff', 0.06), ...K.small });
   f.bone('held_hang');   // the ribbon: tied round the cross, both ends free
