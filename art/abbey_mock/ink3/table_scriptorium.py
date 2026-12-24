@@ -57,7 +57,7 @@ def build(over=True, things=True, down=1.0):
     w = 1.0 if not over else 1 - down
     if w > .02: written(On(S), w)
     if things:
-        for f in [tongue(k, 'on' if k == 0 else 'r') for k in range(6)] + [album(), curl('r')]: put_flat(S, f)
+        for f in [tongue(k, 'on' if k == 0 else 'r') for k in range(6)] + [album(), curl('r'), limning(0)]: put_flat(S, f)
         for f in (dish(5), till(1)): ts.put_in(S, f)
     if over: lucan(S, down)
     return S
@@ -92,7 +92,7 @@ def shelf(S):
     R = rng(91); pr.wood(S, add([box(X0 - .02, X1 + .02, SY - .034, SY, SZ - .008, SZ + SD / 2 - .001, .008, (60, 1, 4), .0024, 5, 5), box(X0 - .02, X1 + .02, SY - .034, SY + .0006, SZ + SD / 2 + .001, SZ + SD + .01, .008, (60, 1, 4), .0024, 6, 5)]), ('#65462e', '#472f20'), .34, .9, worn=.12, shine=.03)
     # the rod, on three stirrups, just under the shelf's lip
     e = On(S); rod = [(X0 + .10, .026, LEN - .022), (X1 - .10, .026, LEN - .022)]; pr.iron(S, lay_on(add([tube(rod, .0062, 9)] + [ball(.0105, n=9).move(*q) for q in rod] + [sweep(np.stack([0 * t + x, .004 + np.sin(t) * .031, LEN - .022 + np.cos(t) * .016], 1), [(-.007, -.002), (.007, -.002), (.007, .002), (-.007, .002)], up=(1, 0, 0)) for x in (X0 + .16, .42, X1 - .16) for t in [np.linspace(-.1, np.pi + .1, 12)]])), .15, ink=.8)
-    c = LAY['light']['lamps'][1][0]; b = kit.B(); ts.candle(b, (c[0], c[2]), SY, .095, .0175); ts.put_in(S, b)
+    c = LAY['light']['lamps'][1][0]; b = kit.B(); ts.candle(b, (c[0], c[2]), SY, .076, .0180); ts.put_in(S, b)
     # the Codex's chain: off its staple, over the rod, along the shelf to a ring let into the wood
     x = GX - WL - .040 + .20; p0 = O + U * x + N_ * .020 + V_ * (ZT + .036); K = smooth_path([p0, O + U * (x + .004) + N_ * .040 + V_ * (LEN - .022), (x + .014, SY + .008, SZ + .012), (x + .050, SY + .006, SZ + .045), (x + .105, SY + .006, SZ + .040), (x + .145, SY + .006, SZ + .075), (x + .150, SY + .010, SZ + .115)], 3); pr.iron(S, add([chain(a, b_, .030, .0040, .0) for a, b_ in zip(K[:-1:2], K[2::2])]), .15, ink=.8); pr.iron(S, add([tube([(x + .150 + np.cos(a) * .014, SY + .006 + .004 * np.sin(a), SZ + .127 + np.sin(a) * .014) for a in np.linspace(0, 6.283, 17)], .0032, 7, closed=True), lathe([(.0001, 0), (.012, 0), (.010, .004), (.0001, .006)], 12).move(x + .150, SY, SZ + .141)]), .2, ink=.8)
     # ink in a horn set through the shelf, a second quill in it; the sand caster; red in a mussel shell
@@ -171,29 +171,50 @@ def ornament(S, near=True):
         while z < ZT - .012:
             a0, l = .004, .005 + .017 * R.random() ** 1.8; G.append(tube([_on(GX + sd * (a0 + l * t), z + .0012 * np.sin(t * 2 + z * 40), .0004) for t in (0, .3, .65, 1)], [.0006, .0006, .0004, .0001], 4)); z += .0026 + .0022 * R.random()
     if G: S.add(add(G), 'plain', '#96845f', ink=0, shadow=False)
-    # a slit the flayer's knife left at the foot, sewn before the skin was dry
-    q0, q1 = at(300, 862, TOPN), at(352, 858, TOPN); Q = [_on(q0[0] + (q1[0] - q0[0]) * t, q0[1] + (q1[1] - q0[1]) * t + .0018 * np.sin(t * 3.1), .0004) for t in np.linspace(0, 1, 12)]; S.add(tube(Q, [.0004] + [.0014] * 10 + [.0004], 5), 'plain', '#3e2e1e', ink=0, shadow=False)
-    S.add(add([tube([(Q[i][0] - .0012, Q[i][1] + .0004, Q[i][2] - .0052), (Q[i][0], Q[i][1] + .0022, Q[i][2]), (Q[i][0] + .0016, Q[i][1] + .0004, Q[i][2] + .0050)], .0008, 5) for i in range(1, 11, 2)]), 'straw', '#8a6e48', '#5a452c', ink=.3)
-    hare(S, 470, 866)
-    def vine(Kx, seed, dens=.030):
-        r = rng(seed); Q = smooth_path([(a, 0, b) for a, b in Kx], 14); q = [_on(a, b, .0012) for a, _, b in Q]; S.add(tube(q, .0011, 5), 'plain', '#5a5636', ink=0, shadow=False); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]); G, H, B = [], [], []
-        for i, t in enumerate(np.arange(.01, d[-1], dens)):
-            c = A([np.interp(t, d, Q[:, k]) for k in (0, 2)]); c2 = A([np.interp(t + .004, d, Q[:, k]) for k in (0, 2)]); v = (c2 - c) / max(np.linalg.norm(c2 - c), 1e-9); sd = 1 if i % 2 else -1; n = A((-v[1], v[0])) * sd; l = .0085 + .003 * r.random(); e = c + n * l + v * l * .5
-            S.add(tube([_on(*c, .0012), _on(*((c + e) / 2 + v * .002), .0014), _on(*e, .0013)], .0007, 4), 'plain', '#4a4a30', ink=0, shadow=False)
-            if i % 5 == 3: B.append(ball(.0031, .0012, .0031, 10).move(*_on(*e, .0012)))
-            else:      # an ivy leaf: three lobes
-                an = np.degrees(np.arctan2(n[0] + v[0] * .5, n[1] + v[1] * .5)); o = [(0, -.0030), (.0040, -.0042), (.0066, -.0006), (.0042, .0016), (.0030, .0058), (0, .0092), (-.0030, .0058), (-.0042, .0016), (-.0066, -.0006), (-.0040, -.0042)]; k = 1.25 + .5 * r.random(); m = plate([(a * k, b * k) for a, b in o], .0006).place((0, 0, 0), (1, 0, 0), (0, 0, 1), (0, -1, 0)).rot('y', an); (G if i % 3 else H).append(m.move(*_on(*e, .0016)))
-        S.add(add(G), 'plain', '#55643c', ink=.35, shadow=False); S.add(add(H), 'plain', '#39556e', ink=.35, shadow=False); S.add(add(B), 'plain', '#a03424', ink=.35, shadow=False)
-    xl = GX - WL + .019; vine([(xl + .012, ZT - .012), (xl + .001, ZT - .10), (xl + .007, ZT - .24), (xl - .001, ZT - .38), (xl + .006, ZT - .52)], 3); vine([(xl + .045, ZT - .015), (xl + .11, ZT - .011), (xl + .185, ZT - .015)], 4)
-    xr = GX + WR - .021; vine([(xr - .001, ZB + .14), (xr - .007, ZB + .30), (xr + .001, ZB + .44), (xr - .005, ZB + .56)], 5); vine([(xr - .42, ZB + .016), (xr - .28, ZB + .021), (xr - .14, ZB + .015)], 6)
 
 
-def hare(S, sx, sy):
-    """a hare that has stolen a quill and is making off with it along the foot of the page"""
-    o = [(0, 6), (3, 9), (8, 12), (14, 13), (20, 12), (25, 13), (28, 16), (25, 22), (20, 27), (22, 28), (28, 23), (31, 18), (34, 17), (31, 24), (33, 25), (37, 17), (41, 14), (43, 11), (40, 9), (35, 8), (33, 6), (38, 3), (44, 1), (43, -1), (36, 0), (29, 4), (21, 4), (14, 3), (8, 0), (-1, -3), (-7, -4), (-7, -2), (-1, 0), (3, 3), (0, 3), (-3, 5), (-2, 7)]
-    q = at(sx, sy, TOPN); k = 1 / 800.; P_ = smooth_path([(a * k, b * k, 0) for a, b in o], 3, closed=True)[:, :2]; f = lambda m, n=.0008: m.place((q[0], float(rise(A([q[0]]), A([q[1]]))[0]) + n + .0024, q[1]), (1, 0, 0), (0, 0, 1), (0, -1, 0))
-    S.add(f(plate(P_, .0005)), 'plain', '#8c6a46', ink=.55, shadow=False); S.add(f(plate([(37.2 * k, 13.2 * k), (38.6 * k, 13.8 * k), (39 * k, 12.8 * k), (37.8 * k, 12.4 * k)], .0003), .0016), 'plain', '#20140c', ink=0, shadow=False)
-    S.add(add([f(plate([(41 * k, 9.4 * k), (58 * k, 17 * k), (58.4 * k, 16 * k), (41.4 * k, 8.4 * k)], .0003), .0014), f(plate([(24 * k, 2.6 * k), (30 * k, 4 * k), (42 * k, 9 * k), (41 * k, 10 * k), (33 * k, 9.5 * k), (27 * k, 6.5 * k)], .0003), .0015)]), 'plain', '#d8ceb0', ink=.35, shadow=False)
+IVY = (('#55643c', '#39556e'), ('#5c6a34', '#8a6a2a'), ('#39556e', '#6a4a62'), ('#4a4a44', '#7a3226'), ('#55643c', '#8a4a2a'), ('#39556e', '#55643c'))
+def vine(S, Kx, seed, cols, dens=.030):
+    """a stem along Kx with ivy at both sides and a berry here and there"""
+    r = rng(seed); Q = smooth_path([(a, 0, b) for a, b in Kx], 14); q = [_on(a, b, .0012) for a, _, b in Q]; S.add(tube(q, .0011, 5), 'plain', '#5a5636', ink=0, shadow=False); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]); G, H, B = [], [], []
+    for i, t in enumerate(np.arange(.01, d[-1], dens)):
+        c = A([np.interp(t, d, Q[:, k]) for k in (0, 2)]); c2 = A([np.interp(t + .004, d, Q[:, k]) for k in (0, 2)]); v = (c2 - c) / max(np.linalg.norm(c2 - c), 1e-9); sd = 1 if i % 2 else -1; n = A((-v[1], v[0])) * sd; l = .0085 + .003 * r.random(); e = c + n * l + v * l * .5
+        S.add(tube([_on(*c, .0012), _on(*((c + e) / 2 + v * .002), .0014), _on(*e, .0013)], .0007, 4), 'plain', '#4a4a30', ink=0, shadow=False)
+        if (i + seed) % 5 == 3: B.append(ball(.0031, .0012, .0031, 10).move(*_on(*e, .0012)))
+        else:      # an ivy leaf: three lobes
+            an = np.degrees(np.arctan2(n[0] + v[0] * .5, n[1] + v[1] * .5)); o = [(0, -.0030), (.0040, -.0042), (.0066, -.0006), (.0042, .0016), (.0030, .0058), (0, .0092), (-.0030, .0058), (-.0042, .0016), (-.0066, -.0006), (-.0040, -.0042)]; k = 1.25 + .5 * r.random(); m = plate([(a * k, b * k) for a, b in o], .0006).place((0, 0, 0), (1, 0, 0), (0, 0, 1), (0, -1, 0)).rot('y', an); (G if i % 3 else H).append(m.move(*_on(*e, .0016)))
+    S.add(add(G), 'plain', cols[0], ink=.35, shadow=False); S.add(add(H), 'plain', cols[1], ink=.35, shadow=False); S.add(add(B), 'plain', '#a03424', ink=.35, shadow=False) if B else None
+
+
+def limning(k, part=None):
+    """each part of the Codex has its own corner of ivy and its own beast at the foot of a page. part: a, b the two sprigs, c the beast (each its own picture for the game, or the sheet grows to the size of the book)"""
+    b = kit.B(); xl, xr = GX - WL + .019, GX + WR - .021; T_, B_ = ZT, ZB; sv = lambda x, d, z0, n: [(x + d * (.006 if i % 2 else -.004), z0 + i * .085 * n) for i in range(5)]
+    P_ = (([(xl + .012, T_ - .012), (xl + .001, T_ - .10), (xl + .007, T_ - .24), (xl - .001, T_ - .38), (xl + .006, T_ - .52)], [(xl + .045, T_ - .015), (xl + .11, T_ - .011), (xl + .185, T_ - .015)]),
+          ([(xr - .001, B_ + .14), (xr - .007, B_ + .28), (xr + .001, B_ + .40)], [(xr - .40, B_ + .016), (xr - .28, B_ + .021), (xr - .15, B_ + .015)]),
+          ([(xr - .010, T_ - .012), (xr + .001, T_ - .09), (xr - .006, T_ - .20), (xr + .001, T_ - .31)], [(xr - .05, T_ - .014), (xr - .12, T_ - .011), (xr - .20, T_ - .015)]),
+          ([(xl + .010, B_ + .012), (xl + .001, B_ + .10), (xl + .007, B_ + .22), (xl, B_ + .34)], [(xl + .05, B_ + .016), (xl + .15, B_ + .021), (xl + .26, B_ + .015)]),
+          ([(xl + .002, T_ - .30), (xl - .003, T_ - .40), (xl + .005, T_ - .52), (xl - .001, T_ - .62)], [(xr - .30, B_ + .016), (xr - .18, B_ + .021), (xr - .05, B_ + .015)]),
+          ([(xl + .002, B_ + .16), (xl + .007, B_ + .28), (xl - .001, B_ + .40), (xl + .005, B_ + .50)], [(xl + .24, B_ + .016), (xl + .36, B_ + .021), (xl + .48, B_ + .015)]))[k]
+    for i, q in enumerate(P_):
+        if part in (None, 'ab'[i]): vine(b, q, 3 + 2 * k + i, IVY[k])
+    if part in (None, 'c'): beast(b, k)
+    return b
+
+
+# each beast: where it stands (stage px), then parts: (outline or line, colour, height, ink); px, y up
+BEASTS = (
+    ((470, 868), [([(0, 6), (3, 9), (8, 12), (14, 13), (20, 12), (25, 13), (28, 16), (25, 22), (20, 27), (22, 28), (28, 23), (31, 18), (34, 17), (31, 24), (33, 25), (37, 17), (41, 14), (43, 11), (40, 9), (35, 8), (33, 6), (38, 3), (44, 1), (43, -1), (36, 0), (29, 4), (21, 4), (14, 3), (8, 0), (-1, -3), (-7, -4), (-7, -2), (-1, 0), (3, 3), (0, 3), (-3, 5), (-2, 7)], '#8c6a46', 0, .55), ([(37.2, 13.2), (38.6, 13.8), (39, 12.8), (37.8, 12.4)], '#20140c', 2, 0), ([(41, 9.4), (58, 17), (58.4, 16), (41.4, 8.4)], '#d8ceb0', 2, .3), ([(24, 2.6), (30, 4), (42, 9), (41, 10), (33, 9.5), (27, 6.5)], '#d8ceb0', 1, .3)]),
+    ((770, 874), [([(-6, 9), (10, 10.5), (18, 10), (24, 6), (30, 8), (34, 13), (36, 18), (39, 20.4), (45, 19.6), (40, 23.2), (36, 25), (31, 24), (28, 20), (19, 18), (8, 14)], '#23262e', 0, .5), ([(23, 7.5), (29, 9), (32, 14), (28, 16), (23, 12)], '#d8ceb0', 1, .2), ([(10, 12), (20, 12.4), (26, 16), (19, 17)], '#33506a', 1, .2), ([(35, 21.8), (36, 22.8), (37, 21.8), (36, 21)], '#d8ceb0', 2, 0), 'l', [(26, 7), (25, 1), (29, 0)], [(29, 8), (30, 1), (34, 0)], ([(45, 22), (47, 22.6), (49.4, 21.6), (50, 19), (48.6, 16.8), (46, 16.6), (44.4, 18.4)], '#cdbf98', 2, .5)]),
+    ((300, 874), [([(-4, 11), (4, 16), (12, 17), (18, 15), (26, 16), (34, 17), (37, 21), (38, 25.5), (41, 22), (44, 21), (51, 16.5), (46, 14.6), (42, 13), (40, 9), (43, 3), (45, 0), (41, 0), (37, 7), (33, 9), (27, 9), (24, 5), (21, 2), (19, 0), (15.5, 0), (17, 4), (18, 9), (12, 11), (4, 8), (-3, 8)], '#a35a2c', 0, .55), ([(-4, 11), (1.5, 14), (3, 9), (-3, 8)], '#d8ceb0', 1, .2), ([(33, 9.4), (38, 8.4), (42, 13), (47, 15), (42, 16), (37, 13.5)], '#d8ceb0', 1, .1), ([(42.6, 18.6), (43.8, 19), (44, 18), (43, 17.6)], '#20140c', 2, 0), ([(49.6, 17), (51, 16.5), (50, 15.9)], '#20140c', 2, 0), 'l', [(30, 9), (31, 4), (30, 0), (33, 0)], [(22, 9), (27, 4), (29, 0), (32, 0)]]),
+    ((1060, 874), [([(6, 1), (14, 1), (18, 6), (19, 14), (17, 19), (18, 25.5), (13.6, 23), (10, 23.4), (6.4, 23), (2, 25.5), (3, 19), (1, 14), (2, 6)], '#7a6242', 0, .55), ([(6.4, 3), (13.6, 3), (15.6, 8), (14.6, 14), (10, 15.4), (5.4, 14), (4.4, 8)], '#c0ab82', 1, .15), ([(4.4, 20.6), (10, 21.6), (15.6, 20.6), (15, 16.6), (10, 15), (5, 16.6)], '#a48c64', 1, .15), ([(9.2, 17.6), (10.8, 17.6), (10, 15)], '#2a1c10', 2, 0), 'l', [(5.6, 18.6), (7.2, 17.8), (8.6, 18.6)], [(11.4, 18.6), (12.8, 17.8), (14.4, 18.6)], [(7, 12), (7.6, 11)], [(10, 11.6), (10, 10.4)], [(13, 12), (12.4, 11)], [(8.4, 8.6), (8.6, 7.4)], [(11.6, 8.6), (11.4, 7.4)], [(7, 1), (6.4, -1)], [(13, 1), (13.6, -1)], [(-8, -1), (30, -1.4)]]),
+    ((560, 874), [([(0, 4), (3, 12), (9, 18), (18, 20), (27, 17), (32, 11), (32, 2), (6, 1)], '#5a4836', 0, .5), ([(28, 13), (33, 10.6), (38, 7), (43, 4.4), (42, 3), (36, 1.6), (29, 1.6), (27, 7)], '#a58a66', 1, .4), ([(35, 7.4), (36.2, 7.8), (36.4, 6.8), (35.4, 6.4)], '#20140c', 2, 0), ([(42, 5), (44, 4.6), (43, 3)], '#20140c', 2, 0), 'l', *[[(18 + np.cos(a) * r0, 5 + np.sin(a) * r0 * .82), (18 + np.cos(a + .16) * (r0 + 5.5), 5 + np.sin(a + .16) * (r0 + 5.5) * .84)] for r0, n in ((7, 7), (13, 10)) for a in np.linspace(.35, 2.9, n)], [(10, 1), (10, -1)], [(28, 1), (28, -1)], ([(12, 18.6), (12.6, 22.6), (16, 24), (19.4, 22.4), (19.8, 19), (16, 17.6)], '#a03424', 2, .5)]),
+    ((960, 874), [([(4, 0), (20, 0), (21, 6), (24, 11), (30, 14), (34, 13.4), (34, 16.6), (28, 17.6), (22, 16), (22, 19), (24, 22), (23.6, 27.6), (20, 25), (16, 25), (12.6, 27.6), (12.6, 22), (12, 18.6), (8, 14), (5, 8), (1, 8), (-4, 13), (-7, 12), (-3, 5.6), (2, 2)], '#3a332e', 0, .5), ([(17, 6), (20, 9), (20, 15), (16.6, 16), (14.6, 12)], '#cbbd98', 1, .1), 'l', [(15, 21.6), (16.4, 20.8), (17.6, 21.6)], [(19.6, 21.6), (21, 20.8), (22.2, 21.6)], ([(17.8, 19.4), (19.4, 19.4), (18.6, 18.4)], '#a05a4a', 2, 0)]))
+def beast(S, k):
+    (sx, sy), P_ = BEASTS[k]; q = at(sx, sy, TOPN); u = 1 / 800.; hgt = float(rise(A([q[0]]), A([q[1]]))[0]) + .0030; put = lambda m, n: m.place((q[0], hgt + .0006 * n, q[1]), (1, 0, 0), (0, 0, 1), (0, -1, 0))
+    for p in P_:
+        if p == 'l': continue
+        if isinstance(p, tuple) and isinstance(p[1], str): o, c, n, i = p; o = A(o, float) * u; o = smooth_path(np.c_[o, 0 * o[:, 0]], 3, closed=True)[:, :2] if len(o) > 6 else o; S.add(put(plate(o, .0004), n), 'plain', c, ink=i, shadow=False)
+        else: o = A(p, float) * u; S.add(put(tube(np.c_[o, 0 * o[:, 0]], .00062, 5), 3), 'plain', '#1e140c' if k not in (4,) else '#2a2018', ink=0, shadow=False)
 
 
 def written(S, w):
@@ -216,12 +237,16 @@ def mix_(a, b, t): p = [int(a[i:i + 2], 16) * (1 - t) + int(b[i:i + 2], 16) * t 
 
 # ================================================================== what the game moves
 def tongue(k, how):
-    """the index: a leather tongue glued under its leaf. r: not yet turned to; on: the part that lies open, its tongue drawn out and gilt; l: turned past, at the left"""
-    b = kit.B(); t = LAY['tabs']; y, h = t['y'][k], t['h']; left = how == 'l'; w = t['on'] if how == 'on' else t['w'] - 3 * (k % 2); x = BK['x0'] if left else BK['x1']; d = -1 if left else 1; j = 7 if how != 'on' else 9
-    q = P((x - d * 14, y + 2), (x + d * (w - 16), y), (x + d * (w - 4), y + 7), (x + d * w, y + h * .5), (x + d * (w - 4), y + h - 7), (x + d * (w - 16), y + h), (x - d * 14, y + h - 2)); o = tk.ragged(q, .010, .0007, 11 + k); e0 = q[0][0]; L = ('#5a3a28', '#3a2418') if how != 'on' else ('#74281c', '#451510')
-    n0 = .036 if how != 'on' else .050; r_ = lambda a, c: n0 - .55 * np.clip(np.abs(a - at(x, y)[0]) - .010, 0, None) * .30 + .0006 * np.sin(c * 90 + k); b.add(tk.sheet(o, 0.0, .0028, r_, .009, 7 + k, .0010), 'leather', *L, shine=.05)
-    m = P((x + d * 6, y + j), (x + d * (w - 17), y + j - 1), (x + d * (w - 10), y + h * .5), (x + d * (w - 17), y + h - j + 1), (x + d * 6, y + h - j)); c = np.concatenate([np.linspace(m[i], m[i + 1], 8) for i in range(4)]); ln = np.stack([c[:, 0], r_(c[:, 0], c[:, 1]) + .0030, c[:, 1]], 1)
-    b.add(tube(ln, .0010, 5), 'brass' if how == 'on' else 'plain', '#c89a48' if how == 'on' else '#a5683c', '#7a5a28', (-.2,) if how == 'on' else (0, 0, 0), ink=.15, shine=.5); return b
+    """the index: a leather tongue glued to a leaf of its own, coming out from between the others: the page lies over its root. r: not yet turned to; on: the part that lies open, drawn out further and gilt; l: turned past, at the left"""
+    b = kit.B(); t = LAY['tabs']; y, h = t['y'][k], t['h']; left = how == 'l'; w = t['on'] if how == 'on' else (t['wl'] if left else t['w'] - 3 * (k % 2)); x = BK['x0'] if left else BK['x1']; d = -1 if left else 1; j = 7 if how != 'on' else 9; L = ('#5a3a28', '#3a2418') if how != 'on' else ('#74281c', '#451510'); n0 = TOPN - .010
+    e = float(_q(x, y)[0]); r_ = lambda a, c: n0 - .16 * np.clip(np.abs(a - e) - .016, 0, None) + .0006 * np.sin(c * 90 + k); PQ = lambda *q: tk.lay(D.table, q, n0)
+    o = tk.ragged(PQ((x - d * 3, y + 1), (x + d * (w - 18), y), (x + d * (w - 5), y + 7), (x + d * w, y + h * .5), (x + d * (w - 5), y + h - 7), (x + d * (w - 18), y + h), (x - d * 3, y + h - 1)), .010, .0007, 11 + k); b.add(tk.sheet(o, 0.0, .0028, r_, .009, 7 + k, .0008), 'leather', *L, shine=.05)
+    m = PQ((x - d * 2, y + j), (x + d * (w - 19), y + j - 1), (x + d * (w - 11), y + h * .5), (x + d * (w - 19), y + h - j + 1), (x - d * 2, y + h - j)); c = np.concatenate([np.linspace(m[i], m[i + 1], 8) for i in range(4)]); ln = np.stack([c[:, 0], r_(c[:, 0], c[:, 1]) + .0030, c[:, 1]], 1)
+    b.add(tube(ln, .0010, 5), 'brass' if how == 'on' else 'plain', '#c89a48' if how == 'on' else '#a5683c', '#7a5a28', (-.2,) if how == 'on' else (0, 0, 0), ink=.15, shine=.5)
+    for i, (wd, f) in enumerate(((13, .42), (7, .22))):      # what the page's edge throws on it, darker toward the root
+        z = np.linspace(y + 1.5, y + h - 1.5, 26); g = [x + d * (wd + 1.6 * np.sin(q * .21 + i * 2) + .8 * np.sin(q * .63 + k)) for q in z]; q = np.concatenate([PQ(*[(x - d * 3, v) for v in z]), PQ(*list(zip(g, z)))[::-1]]); V = np.stack([q[:, 0], r_(q[:, 0], q[:, 1]) + .0031 + .0004 * i, q[:, 1]], 1); n = len(z); a = np.arange(n - 1); b.add(Mesh(V, np.concatenate([np.stack([a, a + 1, 2 * n - 2 - a], 1), np.stack([a, 2 * n - 2 - a, 2 * n - 1 - a], 1)])).one(), 'plain', mix_('#120a06', L[0], f), ink=0, shine=0, shadow=False)
+    p0, p1 = _q(x - d * 4, y - 3), _q(x + d * .4, y + h + 3); b.add(box(min(p0[0], p1[0]), max(p0[0], p1[0]), TOPN - .0002, TOPN + .0012, min(p0[1], p1[1]), max(p0[1], p1[1]), .0002, (1, 1, 8)), 'sheet', *LEAF, (0, 0, 0, .45), shine=0, ink=0, shadow=False)      # the edge of the page over it
+    q = [_q(x + d * (.2 + .5 * np.sin(v * .3)), v) for v in np.linspace(y - 3, y + h + 3, 14)]; b.add(tube([(a[0], TOPN + .0014, a[1]) for a in q], .0007, 4), 'plain', '#2a1c12', ink=0, shadow=False); return b
 
 
 def album():
@@ -262,7 +287,7 @@ def _lvl(): x, v = _stand_at(); return O + U * x + V_ * v, (O + V_ * (v + SDP / 
 def stand(S):
     """a small stand cut to the slope so that its top is level: a dish slides off anything else"""
     f, y = _lvl(); x, z = f[0], f[2]; h = SW / 2; ck = [(z, f[1]), (z + SDP, y - .010), (z, y - .010)]
-    pr.wood(S, add([plate(ck, .014, .002).place((x + s * (h - .010) - .007, 0, 0), (0, 0, 1), (0, 1, 0), (1, 0, 0)) for s in (-1, 1)] + [box(x - h + .004, x + h - .004, f[1] - .002, y - .010, z - .001, z + .011, .003, (6, 3, 1), .002, 5)]), ('#5e412b', '#422c1e'), .3)
+    pr.wood(S, add([plate(ck, .014, .002).place((x + s * (h - .010) - .007, 0, 0), (0, 0, 1), (0, 1, 0), (1, 0, 0)) for s in (-1, 1)] + [box(x - h + .004, x + h - .004, y - .030, y - .010, z + .002, z + .012, .003, (6, 1, 1), .002, 5)]), ('#5e412b', '#422c1e'), .3)
     pr.wood(S, box(x - h - .006, x + h + .006, y - .012, y, z - .010, z + SDP, .004, (8, 1, 6), .0018, 9), ('#74523a', '#523925'), .3, worn=.12)
 def dish(level):
     """pewter, dented; your ostia"""
@@ -275,7 +300,7 @@ def till(level):
     b.brass(add([box(x + a * w / 2 - .007, x + a * w / 2 + .007, y + .002, y + h + .0012, z + c * d / 2 - .007, z + c * d / 2 + .007, .001) for a in (-1, 1) for c in (-1, 1)]), .2); tk.heap(b, x, y + .006, z, (2, 5, 9, 14, 20, 27, 35, 44, 54)[level], .040, 5, .0165, 0); b.lies = 'shelf'; return b
 
 
-THINGS = {**{'tab_%d_%s' % (k, h): sloped(lambda k=k, h=h: tongue(k, h), 'slope') for k in range(6) for h in ('r', 'on', 'l')}, 'album': sloped(album), 'curl_l': sloped(lambda: curl('l'), 'page'), 'curl_r': sloped(lambda: curl('r'), 'page'), 'slip_0': sloped(lambda: slip(0), 'page'), 'slip_1': sloped(lambda: slip(1), 'page'),
+THINGS = {**{'tab_%d_%s' % (k, h): sloped(lambda k=k, h=h: tongue(k, h), 'slope') for k in range(6) for h in ('r', 'on', 'l')}, 'album': sloped(album), **{'limning_%d%s' % (k, q): sloped(lambda k=k, q=q: limning(k, q), 'page') for k in range(6) for q in 'abc'}, 'curl_l': sloped(lambda: curl('l'), 'page'), 'curl_r': sloped(lambda: curl('r'), 'page'), 'slip_0': sloped(lambda: slip(0), 'page'), 'slip_1': sloped(lambda: slip(1), 'page'),
           **{'dish_%d' % i: (lambda i=i: dish(i)) for i in range(9)}, **{'till_%d' % i: (lambda i=i: till(i)) for i in range(9)}}
 
 
@@ -304,14 +329,34 @@ def shell_(S, x, z, c, ry):
 
 
 SK = ('#a67a62', '#7e5644'); HAB = ('#4a4a48', '#2f2f30'); LIN = ('#a89c80', '#7e7358')
+def inked(S, o, fwd, left, y, cu, sp):
+    """a writer's hand: black in the skin of thumb and first two fingers of the one, of every finger end of the other"""
+    F = A((fwd[0], 0, fwd[1]), float); F /= np.linalg.norm(F); X = np.cross((0, 1, 0), F) * (-1 if left else 1); f, J, T_ = fk.hand_f(cu, sp, 1.0, .84); r = rng(9 + left)
+    tips = [(T_[3], .0155), (J[0][3], .0165), (J[1][3], .0140)] if not left else [(J[i][3], (.0120, .0150, .0125, .0100)[i]) for i in range(4)] + [(T_[3], .0110)]; more = [((J[0][2] + J[0][1]) / 2, .0065), (A((-.030, .034, .040)), .0045), (T_[2] + (.002, .006, 0), .0060)] if not left else [((J[1][1] + J[1][2]) / 2, .0050), (A((.012, .034, .070)), .0036)]
+    for c, rad in tips + more:
+        c = A(c, float); g = lambda p: smax(f(p) - .0007, np.linalg.norm(p - c, axis=-1) - rad + .0062 * noise(p * 260, 7), .0004)
+        m = sdf(g, c - rad - .004, c + rad + .004, .0011)
+        if len(m.F): S.add(m.scale(1.04).place((o[0], y, o[1]), X, (0, 1, 0), F), 'skin', '#5c463c', '#3c2d27', shine=.08, ink=0)
+
+
+def cuff(S, w, e, seed):
+    """the mouth of the writing sleeve: a hem, and what has dripped on it"""
+    d = (e - w) / np.linalg.norm(e - w); up = np.cross(np.cross(d, (0, 1, 0)), d); up /= np.linalg.norm(up); si = np.cross(d, up); r = rng(seed); a = np.linspace(0, 6.283, 41)[:-1]; ring = lambda t, R: np.array([w - d * .012 + d * t + (up * np.cos(k) + si * np.sin(k)) * R for k in a])
+    S.add(tube(ring(.001, .0425), .0030, 7, closed=True), 'cloth', '#b8ac8e', '#8a7e62', (0, 700, 0, .2), shine=.04, ink=.8); G = []
+    for _ in range(16): k, t = (r.random() - .5) * 2.4, .004 + .075 * r.random() ** 1.3; R = .0435 + .13 * t * .8; z = .0016 + .0040 * r.random() ** 2; c = w - d * .012 + d * t + (up * np.cos(k) + si * np.sin(k)) * R; n = up * np.cos(k) + si * np.sin(k); G.append(ball(z, .0010, z * (1 + .8 * r.random()), 9).place(c, np.cross(n, d), n, d))
+    S.add(add(G), 'plain', '#1d1613', ink=0, shadow=False)
+
+
 def lucan(S, down):
     """long dry hands: one writes on the leaf at the shelf, the other lies flat to hold it; ink in the grain of every finger. Linen over-sleeves, spattered, tied at the elbow over grey wool"""
     lift = A((0, .34, .20)) * (1 - down) ** 1.5; cx = .15; n0 = len(S.obj); h0 = [T.table.at(*q, SY) for q in LAY['hands']]
     for (q, fwd, left, cu, sp) in ((h0[0], (-.30, -1), False, .85, .5), (h0[1], (.20, -1), True, .22, 1.0)):
-        s = 1 if left else -1; o = (q[0], q[2] + lift[2]); w = fk.hand(S, o, fwd, left, SY + .003 + lift[1], SK, 1.04, curl=cu, spread=sp, bony=1.0, fat=.84, grime=.6, nails=('#8a6f5e', '#4a382e')); e = (cx + s * .40, 1.26 + lift[1] * .8, q[2] + .27 + lift[2] * .8); fk.sleeve(S, w, e, (cx + s * .28, 1.55, SZ + SD + .46), LIN, 5 + s, r=(.040, .058, .084)); r = rng(4 + s)
+        s = 1 if left else -1; o = (q[0], q[2] + lift[2]); w = fk.hand(S, o, fwd, left, SY + .003 + lift[1], SK, 1.04, curl=cu, spread=sp, bony=1.0, fat=.84, nails=('#4c3b33', '#2c211c')); inked(S, o, fwd, left, SY + .003 + lift[1], cu, sp)
+        F = A((fwd[0], 0, fwd[1]), float); F /= np.linalg.norm(F); w2 = w + F * .050 + (0, .001, 0); e = A((cx + s * .40, 1.26 + lift[1] * .8, q[2] + .27 + lift[2] * .8)); fk.sleeve(S, w2, e, (cx + s * .28, 1.55, SZ + SD + .46), LIN, 5 + s, r=(.041, .056, .084)); cuff(S, w2, e, 4 + s)
     S.moves = (n0, len(S.obj))
-    q = h0[0]; F = A((-.30, 0, -1.)); F /= np.linalg.norm(F); X = np.cross((0, 1, 0), F); w = lambda x, y, z: A((q[0], SY + .003, q[2])) + (X * x + F * z) * 1.04 + (0, y, 0) + lift; tip, end = w(-.054, .003, .126), w(-.100, .150, -.020); v = end - tip; S.add(tube([tip, tip + v * .5, end], [.0009, .0024, .0014], 6), 'hide', '#d6cdb2', '#a09372', shine=.3); u = np.cross(v, (0, 1, 0)); u /= np.linalg.norm(u)
-    def vane(a, b): k = .36 + .64 * a; wd = np.sin(np.clip(a, 0, 1) ** .55 * np.pi) ** .7 * .019 * (1 + .10 * np.sin(a * 60)); p = tip + v * k[..., None] + u * ((b - .4) * 2 * wd)[..., None] + np.array((0, 1, 0)) * (.006 * np.abs(b - .4) * 2)[..., None]; return p[..., 0], p[..., 1], p[..., 2]
+    # the quill: its shaft between thumb and first finger, its feather back over the hand
+    q = h0[0]; F = A((-.30, 0, -1.)); F /= np.linalg.norm(F); X = np.cross((0, 1, 0), F); w = lambda x, y, z: A((q[0], SY + .003, q[2])) + (X * x + F * z) * 1.04 + (0, y, 0) + lift; tip, end = w(-.0600, .0015, .152), w(-.0330, .104, -.082); v = end - tip; S.add(tube([tip, tip + v * .5, end], [.0012, .0033, .0016], 7), 'hide', '#d6cdb2', '#a09372', shine=.3); S.add(tube([tip, tip + v * .06], [.0011, .0017], 6), 'plain', '#17110d', ink=0); u = np.cross(v, (0, 1, 0)); u /= np.linalg.norm(u)
+    def vane(a, b): k = .50 + .50 * a; wd = np.sin(np.clip(a, 0, 1) ** .55 * np.pi) ** .7 * .019 * (1 + .10 * np.sin(a * 60)); p = tip + v * k[..., None] + u * ((b - .4) * 2 * wd)[..., None] + np.array((0, 1, 0)) * (.006 * np.abs(b - .4) * 2)[..., None]; return p[..., 0], p[..., 1], p[..., 2]
     S.add(thick(grid(vane, 40, 7), .0010), 'sheet', '#d8d2c2', '#a8a08c', (0, 0, 0, .3), ink=.7); S.moves = (n0, len(S.obj))
     def body(a, v_): t = (a - .5) * 3.3; r = np.interp(v_, [0, .45, 1], [.25, .27, .32]) * (1 + .030 * np.sin(a * 34) * np.clip(v_ * 1.6 - .4, 0, 1)); return cx + np.sin(t) * r, 1.58 - 1.2 * v_, SZ + SD + .42 - np.cos(t) * r * .8
     S.add(thick(grid(body, 90, 50), .006), 'cloth', *HAB, (0, 260, 0, .2), shine=.04)
