@@ -1,0 +1,60 @@
+          at: take (res://tests/spoils_test.gd:89)
+FAIL the card taken is in the deck
+FAIL the next hero's cards are turned over
+FAIL nothing can be taken
+FAIL Press on asks once while a hero has not chosen
+FAIL pressed again it leaves the cards
+ok   and the chart is next
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array[Node]')
+          at: take (res://tests/spoils_test.gd:89)
+FAIL a fallen hero is not asked
+FAIL gear, rune and relic lie there
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array[Node]')
+          at: take (res://tests/spoils_test.gd:89)
+FAIL they still lie there when the cards are gone
+FAIL pressing on
+FAIL gear nobody took is in the pack
+FAIL so are the relic and the rune
+FAIL nothing is owed any more
+FAIL gear can be given at once
+FAIL and is worn, not packed
+FAIL the cards still wait
+FAIL a relic can be left lying
+ok   only as many relics lie there as can be carried
+FAIL the cap holds
+SCRIPT ERROR: Invalid access to property or key 'picks' on a base object of type 'Dictionary'.
+          at: pages (res://tests/spoils_test.gd:160)
+FAIL one may go on past the cards
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array[Node]')
+          at: take (res://tests/spoils_test.gd:89)
+FAIL a level is chosen before the company goes on
+SCRIPT ERROR: Invalid access to property or key 'picks' on a base object of type 'Dictionary'.
+          at: levels (res://tests/spoils_test.gd:181)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array[Node]')
+          at: take (res://tests/spoils_test.gd:89)
+ok   a reload owes the same
+ok   it opens on the floor again and pays no gold twice
+ok   with the same things lying there
+ok   the camp waits behind the spoils
+FAIL then the camp opens
+ok   a ruler's spoils lie there
+ok   and their thing, if it is drawn
+FAIL and the descent ends after them
+SCRIPT ERROR: Invalid call. Nonexistent function 'rig_key' in base 'GDScript'.
+          at: _fit_foes (res://scripts/main.gd:1178)
+SCRIPT ERROR: Invalid access to property or key 'scale' on a base object of type 'Dictionary'.
+          at: _begin_fight (res://scripts/main.gd:1074)
+FAIL the first hero's three cards lie on the crypt's floor
+SCRIPT ERROR: Cannot call method 'get_children' on a null value.
+          at: hall_cards (res://tests/spoils_test.gd:262)
+SCRIPT ERROR: Out of bounds get index '1' (on base: 'Array')
+          at: hall (res://tests/spoils_test.gd:244)
+ok   the setting brings the old sheets back
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array[Node]')
+          at: take (res://tests/spoils_test.gd:89)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array[Node]')
+          at: take (res://tests/spoils_test.gd:89)
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array[Node]')
+          at: take (res://tests/spoils_test.gd:89)
+FAIL floor and sheets give the same: [[[0, 0, 0], 0, 0, 5, "map"], [[1, 1, 1], 1, 1, 0, "map"]]
+25 failed
