@@ -6,6 +6,11 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd t2_front python3 art/process/handover/trophies_src/church_ways2.py draw front /tmp/shots/t2_front
-cmd t2_loculi python3 art/process/handover/trophies_src/church_ways2.py draw loculi /tmp/shots/t2_loculi
-cmd t2_shrine python3 art/process/handover/trophies_src/church_ways2.py draw shrine /tmp/shots/t2_shrine
+cmd inf2_still python3 art/abbey_mock/ink3/table_infirmarium.py still
+cmd inf2_things python3 art/abbey_mock/ink3/table_infirmarium.py things
+cmd inf2_items python3 art/abbey_mock/ink3/table_infirmarium.py items
+cmd inf2_room python3 art/abbey_mock/ink3/table_infirmarium.py room
+cmd inf2_flow python3 art/abbey_mock/ink3/table_infirmarium.py flow
+cmd inf2_mv1 python3 art/abbey_mock/ink3/table_infirmarium.py move 1 8
+cmd inf2_mv2 python3 art/abbey_mock/ink3/table_infirmarium.py move 9 16
+cmd inf2_mv3 python3 art/abbey_mock/ink3/table_infirmarium.py move 17 24
