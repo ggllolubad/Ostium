@@ -19,7 +19,7 @@ def band(r, w, th, y, bez=None, tilt=0):
 # ================================================================== rings, tokens, coins
 @model('rl_drowned_signet', turn=-14, size=.96)
 def _(b):
-    b.verdigris(band(.052, .017, .011, .024), .32, ('#a87c30', '#5f8676')); up = lambda q: q.rot('x', 30).move(0, .034, .058); b.verdigris(up(lathe([(.0001, .012), (.028, .012), (.031, .009), (.031, 0), (.022, -.008), (.0001, -.010)], 34)), .15, ('#b2873a', '#5f8676'))
+    b.patina(band(.052, .017, .011, .024), .24, ('#c0923c', '#5a8474'), 4); up = lambda q: q.rot('x', 30).move(0, .034, .058); b.patina(up(lathe([(.0001, .012), (.028, .012), (.031, .009), (.031, 0), (.022, -.008), (.0001, -.010)], 34)), .14, ('#c89a42', '#5a8474'), 6)
     b.paint(up(add([tube([(x, .0128, .010 + .0035 * np.sin(x * 420 + k)) if k < 9 else (x, .0128, 0) for x in np.linspace(-.020, .020, 16)], .0011, 5).move(0, 0, -.007 * k - .008) for k in range(2)] + [tube([(-.018, .0128, .006), (-.015, .0128, .018), (-.008, .0128, .010), (0, .0128, .021), (.008, .0128, .010), (.015, .0128, .018), (.018, .0128, .006)], .0013, 5)])), '#4a3410'); b.barnacles((-.044, .036, -.040), 5, .0095, 3)
 
 
@@ -71,16 +71,15 @@ def _(b):
 def _(b): nail(b, .190, .0125, 2.3, .22, -.055, (-.09, 0, .02)); b.wax(add([ball(.010, .0035, .006, 12).move(.090, .006, -.024)]), '#5a1410')
 
 
-@model('rl_coffin_nail', turn=-24)
+@model('rl_coffin_nail', turn=-20)
 def _(b):
-    """one long forged nail of black iron, square in the shank, its head beaten broad, bent where it was drawn; on its point a splinter of the lid came with it"""
-    c = ('#6e717c', '#7a4a32'); P = smooth_path([(-.092, .0250, .004), (-.040, .0205, .000), (.018, .0170, -.004), (.046, .0165, .004), (.066, .0165, .026), (.088, .0165, .058)], 8); t = np.linspace(0, 1, len(P)); w = np.interp(t, [0, .08, .6, .9, 1], [.0108, .0098, .0082, .0052, .0008]); m = sweep(P, [(-1, -1), (1, -1), (1, 1), (-1, 1)], np.stack([w, w], 1), up=(0, 1, 0), crease=.9); roughen(m, .0008, 60, 3); b.iron(m, 0, c, .5)
-    r0, q = .0262, rng(4); rim = np.stack([np.zeros(12), .0255 + np.sin(np.arange(12) * TAU / 12) * r0 * q.uniform(.86, 1.08, 12), .004 + np.cos(np.arange(12) * TAU / 12) * r0 * q.uniform(.86, 1.08, 12)], 1); V = np.concatenate([rim + (-.0885, 0, 0), rim * (1, 1, 1) + (-.0965, 0, 0), [(-.1090, .0270, .0045), (-.0860, .025, .004)], (rim - (0, .0255, .004)) * .52 + (-.1060, .0262, .0042)]); F = []
-    for k in range(12): j = (k + 1) % 12; F += [(k, j, 12 + j), (k, 12 + j, 12 + k), (12 + k, 12 + j, 26 + j), (12 + k, 26 + j, 26 + k), (26 + k, 26 + j, 24), (k, j, 25)]
-    m = Mesh(V, F, crease=.93); m.V[:, 1] = np.maximum(m.V[:, 1], .0004); b.iron(m, .10, ('#868a95', '#7a4a32'), .6)
-    def f(p):                          # torn along its grain, both ends broken to needles
-        u = (p - A((.082, .013, .050))) @ np.stack([A((.96, 0, -.28)), A((0, 1, 0)), A((.28, 0, .96))], 1); g = noise(np.stack([u[..., 2] * 150, u[..., 1] * 90, 0 * u[..., 0]], -1), 5); return smax(s_box(u, (0, 0, 0), (.060, .0095, .0150), .001), np.abs(u[..., 0] + .006 * np.sin(u[..., 2] * 60)) - .034 + .0070 * np.sin(u[..., 2] * 260 + np.sign(u[..., 0]) * 1.3) + .0050 * np.sin(u[..., 2] * 610 + np.sign(u[..., 0]) * 2 + u[..., 1] * 90), .001)
-    m = sdf(f, (.020, 0, .000), (.146, .027, .102), .0016); m.T = np.stack([m.V[:, 0] * .96 - m.V[:, 2] * .28, m.V[:, 0] * .28 + m.V[:, 2] * .96, m.V[:, 1]], 1); b.wood(m, ('#8d8272', '#544a3e'), 3.2, .1); sit(b)
+    """one long forged nail, square and black, bent hard where the bar caught it; the splinter of the lid that it was driven through is still on it, split along its grain"""
+    c = ('#6a6e7a', '#7a4a32'); K = [(-.104, .0270, .002), (.018, .0190, .000), (.026, .0185, .004), (.031, .0180, .013), (.068, .0150, .106)]; P = np.concatenate([np.linspace(K[0], K[1], 14)[:-1], A(K[1:4]), np.linspace(K[3], K[4], 12)[1:]]); t = np.linspace(0, 1, len(P)); w = np.interp(t, [0, .55, .85, 1], [.0112, .0100, .0072, .0010]); m = sweep(P, [(-1, -1), (1, -1), (1, 1), (-1, 1)], np.stack([w, w], 1), up=(0, 1, 0), crease=.96); roughen(m, .0005, 60, 3); b.iron(m, 0, c, .6, shine=.9); b.paint(add([tube([(-.080, .0382, -.006), (-.040, .0352, -.0040)], [.0014, .0004], 5), tube([(.000, .0310, .004), (-.024, .0330, .0050)], [.0012, .0004], 5)]), '#c4c8d6', ink=0)
+    r0, q = .0280, rng(4); n = 9; cs = np.arange(n) * TAU / n + .2; j_ = q.uniform(.90, 1.08, n); ri = lambda x, s: np.stack([np.full(n, x), .0275 + np.sin(cs) * r0 * j_ * s, .002 + np.cos(cs) * r0 * j_ * s], 1); V = np.concatenate([ri(-.098, .96), ri(-.107, 1), ri(-.118, .55), [(-.1220, .0275, .002), (-.096, .0275, .002)]]); F = []
+    for k in range(n): j = (k + 1) % n; F += [(k, j, n + j), (k, n + j, n + k), (n + k, n + j, 2 * n + j), (n + k, 2 * n + j, 2 * n + k), (2 * n + k, 2 * n + j, 3 * n), (k, j, 3 * n + 1)]
+    m = Mesh(V, F, crease=.94); m.V[:, 1] = np.maximum(m.V[:, 1], .0004); b.iron(m, 0, ('#8a8e9c', '#7a4a32'), .7, shine=1.0)
+    M_ = lambda m: m.rot('z', -34).rot('y', 14).move(-.026, .0250, .000); C_ = np.radians(-34); lid = [(-.034, -.066), (-.012, -.074), (-.004, -.060), (.008, -.082), (.022, -.066), (.030, -.070), (.034, -.010), (.030, .044), (.020, .052), (.014, .080), (.002, .060), (-.010, .072), (-.020, .054), (-.032, .058), (-.036, .010)]      # a piece of board, broken at both ends, the nail square through its face
+    bd = plate(tk.ragged(lid, .008, .0012, 5), .0140, .0010); bd.V -= (0, 0, .0070); bd.place((0, 0, 0), (0, 1, 0), (0, 0, 1), (1, 0, 0)); bd.T = np.stack([bd.V[:, 2], bd.V[:, 1], bd.V[:, 0]], 1); b.wood(M_(bd), ('#a08c70', '#5e5040'), 3.0, .1); ck = lambda x, P, w_: tube([(x, y, z) for y, z in P], w_, 5); b.paint(M_(add([ck(s * .0074, [(.004, .006), (.007, .030), (.003, .056)], [.0014, .0010, .0003]) for s in (-1, 1)] + [ck(s * .0074, [(-.004, -.008), (-.007, -.032), (-.004, -.058)], [.0014, .0010, .0003]) for s in (-1, 1)] + [ck(-.0074, [(.018, -.050), (.020, .000), (.018, .040)], .0005), ck(-.0074, [(-.020, -.056), (-.022, .000), (-.020, .046)], .0005)])), '#241a12', ink=0); sit(b)
 
 
 @model('rl_butchers_hook', turn=10)
@@ -169,16 +168,12 @@ def _(b):
     b.iron(add([sweep([(x, .002, -.0345), (x, h(x), -.0350), (x, h(x) + .001, 0), (x, h(x), .0350), (x, .002, .0345)], [(-1, -1), (1, -1), (1, 1), (-1, 1)], (.0125, .0030), up=(1, 0, 0)) for x in (.052,)] + [ball(.0034, .0028, .0034, 8).move(.052, h(.052) + .002, z) for z in (-.020, .020)]), .25)
 
 
-@model('rl_pry_bar_tip', turn=-14)
+@model('rl_pry_bar_tip', turn=-20)
 def _(b):
-    """the working end of a pry bar, snapped off: square iron, drawn over in a crook and hammered out flat into two claws; the break is bright and grainy"""
-    c = ('#565a66', '#744632'); P = smooth_path([(-.098, .0125, -.040), (-.040, .0125, -.030), (.020, .0125, -.012), (.056, .0130, .018), (.056, .0140, .050), (.030, .0140, .070)], 8); t = np.linspace(0, 1, len(P)); b.iron(sweep(P, [(-1, -.55), (-.55, -1), (.55, -1), (1, -.55), (1, .55), (.55, 1), (-.55, 1), (-1, .55)], np.stack([np.interp(t, [0, .75, 1], [.0125, .0120, .0145]), np.interp(t, [0, .75, 1], [.0120, .0110, .0068])], 1), up=(0, 1, 0), crease=.94), 0, c, .5, shine=.45)
-    d = P[-1] - P[-3]; d /= np.linalg.norm(d); n = A((-d[2], 0, d[0])); O = P[-1] - d * .004; W = lambda u, s: O + d * u + n * s
-    for s in (-1, 1):
-        R = []; U = np.linspace(0, 1, 13)
-        for u in U: ce = s * (.0070 + .0135 * u ** 1.3); hw = .0078 * (1 - u ** 3 * .82); th = .0062 * (1 - .84 * u); p = W(.056 * u, ce); yy = .0140 - .0060 * u + .0030 * np.sin(u * 3.0); R.append([p + n * -hw + (0, yy - .0140, 0), p + (0, yy - .0140 + th, 0) - n * hw * .55, p + (0, yy - .0140 + th, 0) + n * hw * .55, p + n * hw + (0, yy - .0140, 0), p + (0, yy - .0140 - th, 0)])
-        R = np.array(R); k = 5; F = [t_ for i in range(12) for j in range(k) for a, e in (((i * k + j), (i * k + (j + 1) % k)),) for t_ in ((a, e, e + k), (a, e + k, a + k))] + [(12 * k, 12 * k + 1, 12 * k + 2), (12 * k, 12 * k + 2, 12 * k + 3), (12 * k, 12 * k + 3, 12 * k + 4)]; m = Mesh(R.reshape(-1, 3), F, crease=.93).one(); m.V[:, 1] = np.maximum(m.V[:, 1], .0005); b.steel(m, .03, ('#a2a8b6', '#744632'), shine=.9)
-    e = P[0]; dd = P[0] - P[2]; dd /= np.linalg.norm(dd); q = rng(4); b.steel(add([ball(.0042, .0040, .0042, 6, .0012, k).move(*(e + dd * .001 + A((0, y_ * .0078, 0)) + np.cross(dd, (0, 1, 0)) * z_ * .0080)) for k, (y_, z_) in enumerate((a, g) for a in (-.9, 0, .9) for g in (-.9, 0, .9))]), 0, ('#dfe3ec', '#8a8c96'), ink=.35); sit(b)
+    """the working end of a pry bar, snapped short: a flat iron bar that broadens into two flat prongs with a V between them, bent up to get under a lid; the break is bright and grainy"""
+    c = ('#6c707c', '#744632'); y_ = lambda x: .0004 + .034 * np.clip((x - .000) / .098, 0, 1) ** 1.8; O = [(-.098, -.0150), (-.020, -.0155), (.014, -.0190), (.040, -.0280), (.074, -.0345), (.098, -.0340), (.099, -.0170), (.078, -.0110), (.056, -.0040), (.048, 0), (.056, .0040), (.078, .0110), (.099, .0170), (.098, .0340), (.074, .0345), (.040, .0280), (.014, .0190), (-.020, .0155), (-.098, .0150), (-.093, .007), (-.100, .001), (-.095, -.007)]; m = slab(sg.Polygon(O), .0135, 0, .0005, .0050, 3, .0024); x = m.V[:, 0]; k = np.clip((x - .030) / .068, 0, 1); m.V[:, 1] = m.V[:, 1] * (1 - .74 * k) + y_(x); m.crease = .90; b.iron(m, 0, c, .6, shine=.8)
+    T = lambda P, w, col: b.paint(tube([(x, float(.0135 * (1 - .74 * np.clip((x - .030) / .068, 0, 1)) + y_(np.float64(x)) + .0006), z) for x, z in P], w, 5), col, ink=0); [T([(.094, s * .0185), (.095, s * .0255), (.094, s * .0325)], .0017, '#eef0f6') for s in (-1, 1)]; [T([(.052, s * .0045), (.068, s * .0095), (.090, s * .0165)], .0012, '#c4c8d6') for s in (-1, 1)]; T([(-.084, -.0110), (-.040, -.0115), (.010, -.0140)], .0012, '#b4b8c8'); T([(-.050, .003), (-.034, -.004)], .0010, '#23242c'); T([(-.020, .006), (-.008, .001)], .0009, '#23242c'); q = rng(4)
+    b.steel(add([ball(.0032, .0030, .0036, 6, .0012, k).move(-.0965 + q.uniform(-.002, .002), yy, zz) for k, (yy, zz) in enumerate((a, g) for a in (.0035, .0075, .0110) for g in np.linspace(-.0125, .0125, 6))]), 0, ('#dfe3ec', '#8a8c96'), ink=.35); sit(b)
 
 
 @model('rl_rusted_gate_key', turn=-24)
@@ -216,12 +211,12 @@ def _(b):
     q = rng(9); G = q.normal(size=(22, 3)); G /= np.linalg.norm(G, axis=1)[:, None]; G = G * (.0185, .0135, .0150) + (.066, .0145, 0); G[:, 1] = np.maximum(G[:, 1], .0006); m = sub(Mesh(G, ConvexHull(G).simplices, crease=.99), 3); m.T = m.V.copy(); S = G; k = lambda v: (lambda d: (d[:, 1] - d[:, 0]) / 2)(np.sort(np.linalg.norm(v[:, None] - S[None], axis=2), axis=1)) + .0007 * noise(v * 260, 3); st, hot = split(m, lambda v: .0017 - k(v)); b.stone(st, ('#4a3c3a', '#241a1a'), shine=.5); b.glow(hot, '#ff7a24', 1.6, ink=0); b.lights.append(((.066, .040, -.030), '#ff7a30', .24)); b.flame((.062, .0220, .002), .058, 1.15, 5, False); b.flame((.076, .0200, -.003), .036, 1.0, 8, False)
 
 
-@model('rl_glassblowers_pipe', turn=-22)
+@model('rl_glassblowers_pipe', turn=-26)
 def _(b):
-    """as long as a man's arm: an iron blowpipe with a wooden grip, and on its end the bubble of orange glass he had just begun to blow, sagging of its own weight"""
-    y = .0165; b.iron(rod(-.205, .052, .0058, .0062, y), .1, ('#a8acb8', '#6a4430'), .5); b.wood(turned([(.0060, -.160), (.0098, -.157), (.0108, -.130), (.0098, -.092), (.0104, -.078), (.0060, -.075)], y, 20), ('#a47844', '#69482a'), 2.4, .5); b.brass(turned([(.0058, -.212), (.0092, -.210), (.0092, -.200), (.0070, -.194)], y, 18), 0); f = lambda p, o=0: smin(s_cap(p, (.046, y, 0), (.066, y + .001, 0), .0092 - o, .0120 - o), s_ell(p, (.102, .0245, .002), (.036 - o, .0245 - o, .0285 - o)), .018)
-    m = surfy(lambda p: smax(f(p), -p[..., 1] + .0004, .002), (.034, -.001, -.032), (.145, .056, .036), .0022); neck_, bub = split(m, lambda v: v[:, 0] - .066 - .003 * np.sin(v[:, 2] * 180)); hot, rest = split(bub, lambda v: v[:, 0] - .088 + .35 * (v[:, 1] - .024) - .003 * np.sin(v[:, 2] * 120)); b.glow(neck_, '#ff9a34', 1.1, ink=.35); b.glass(hot, '#ff8a2c', .82, own=.75, ink=.5); b.glass(rest, '#e0581a', .62, own=.55, ink=.7); b.lights.append(((.10, .05, -.045), '#ff8a30', .22))
-    W = lambda P, r_: b.paint(tube(smooth_path(A(P), 6), r_, 5), '#fff0c8', ink=0); t = np.linspace(0, 1, 13); W([(.082, .0480, -.0090), (.098, .0505, -.0100), (.114, .0465, -.0085)], np.sin(t * 3.0 + .07) * .0022 + .0002); W([(.127, .0330, -.0150), (.1320, .0270, -.0130), (.1335, .0210, -.0110)], np.sin(t * 3.0 + .07) * .0012 + .0002)
+    """as long as a man's arm: an iron blowpipe with a wooden grip, and on its end a hollow bubble of orange glass, wide as a fist, sagging of its own weight"""
+    y = .0200; b.iron(rod(-.300, .060, .0062, .0070, y), 0, ('#8a8e9a', '#6a4430'), .5); b.wood(turned([(.0060, -.232), (.0104, -.229), (.0116, -.196), (.0104, -.150), (.0112, -.132), (.0060, -.128)], y, 20), ('#a47844', '#69482a'), 2.4, .5); b.brass(turned([(.0062, -.308), (.0100, -.306), (.0100, -.294), (.0076, -.287)], y, 18), 0); f = lambda p, o=0: smin(s_cap(p, (.052, y, 0), (.078, y + .003, 0), .0098 - o, .0140 - o), smin(s_ell(p, (.122, .0385, -.002), (.044 - o, .0385 - o, .0400 - o)), s_ell(p, (.142, .0200, -.022), (.0300 - o, .0200 - o, .0260 - o)), .020), .020)
+    m = surfy(lambda p: smax(f(p), -p[..., 1] + .0004, .002), (.038, -.001, -.056), (.184, .084, .046), .0026); neck_, bub = split(m, lambda v: v[:, 0] - .078 - .003 * np.sin(v[:, 2] * 180)); hot, rest = split(bub, lambda v: v[:, 0] - .098 + .35 * (v[:, 1] - .030) - .004 * np.sin(v[:, 2] * 90)); b.glow(neck_, '#ffa040', 1.1, ink=.35); b.glass(hot, '#ff8a2c', .70, own=.75, ink=.6, shine=.8); b.glass(rest, '#e8641c', .36, own=.55, ink=1.0, shine=.8); b.lights.append(((.12, .06, -.055), '#ff8a30', .20))
+    ba = surfy(lambda p: smax(f(p, .0042), np.abs(p[..., 1] - .012 - .35 * (p[..., 0] - .1)) - .0030, .001), (.080, .000, -.054), (.180, .060, .044), .0026); b.glow(ba, '#b8380c', .55, ink=0) if len(ba.F) else None; W = lambda P, r_, c='#fff4d8': b.paint(tube(smooth_path(A(P), 6), np.sin(np.linspace(.06, 3.08, (len(P) - 1) * 6 + 1)) * r_, 6), c, ink=0); W([(.092, .0640, -.0270), (.112, .0730, -.0240), (.134, .0690, -.0240)], .0036); W([(.160, .0350, -.0350), (.1680, .0230, -.0320), (.1650, .0130, -.0370)], .0016); W([(.110, .0500, .0355), (.136, .0480, .0340), (.154, .0360, .0250)], .0016, '#ffd08a')
 
 
 @model('rl_dosing_spoon', turn=16)
@@ -307,11 +302,12 @@ def _(b):
 
 @model('rl_smoked_glass', turn=8)
 def _(b):
-    """a round of amber glass smoked over a flame to look at the sun by: the table shows through where it is clear, the soot thickens off to one side; an iron rim, chipped, and a thong"""
-    I = ('#9699a4', '#5c4a42'); cx = .012; a = np.linspace(np.radians(-10), np.radians(334), 70); b.iron(tube(np.stack([cx + np.cos(a) * .0600, 0 * a + .0085, np.sin(a) * .0600], 1), .0068, 12), .05, I, .5); b.iron(ringy((cx, .0135, 0), .0560, .0016, 'y', 60), .0, ('#c0c4ce', '#5c4a42'), .5); g = grid(lambda u, v: (cx + np.cos(u * TAU) * .0560 * v, .0095 + .0035 * (1 - v ** 2), np.sin(u * TAU) * .0560 * v), 72, 34, wrapu=True); g.T = g.V.copy(); w = lambda v: (v[:, 2] * .75 + (v[:, 0] - cx) * .66) / .056 + .20 * noise(v * np.array([40, 1, 40]), 5) + .10 * noise(v * np.array([110, 1, 110]), 6); rest = g
-    for th, col, bd in ((-.42, '#c8862e', .20), (-.10, '#a4682a', .36), (.20, '#6e4826', .56), (.50, '#42301f', .74)): p_, rest = split(rest, lambda v, th=th: w(v) - th); b.glass(p_, col, bd, ink=0, shine=.4) if p_ is not None else None
-    b.glass(rest, '#221a16', .88, ink=0, shine=.4) if rest is not None else None; s = lambda x0, z0, x1, z1, w_, col='#fff2d2': b.paint(tube(np.array([(x0 + (x1 - x0) * t, .0138 - .0022 * abs(t - .5), z0 + (z1 - z0) * t) for t in np.linspace(0, 1, 11)]), np.sin(np.linspace(.05, 3.09, 11)) * w_, 5), col, ink=0); s(-.030, -.010, .010, -.044, .0026); s(-.022, -.002, .018, -.036, .0010); s(.020, .038, .040, .020, .0007, '#8a6e4c')
-    b.iron(ringy((-.058, .0085, 0), .0098, .0034, 'y', 18), .05, I, .5); b.leather(sweep(smooth_path([(-.060, .0030, .002), (-.066, .0130, .001), (-.080, .0050, .014), (-.106, .0036, .012), (-.122, .0036, -.016), (-.110, .0036, -.046), (-.084, .0036, -.054)], 7), [(-1, -.3), (1, -.3), (1, .3), (-1, .3)], .0048, up=(0, 1, 0)), ('#9a6e48', '#5e3f28'))
+    """a round of clear glass held over a flame to look at the sun by: the table is seen through it, and from one side a cloud of soot has crept in; an iron rim, chipped, and a thong"""
+    I = ('#8a8e9a', '#5c4a42'); cx = .012; a = np.linspace(np.radians(-10), np.radians(334), 70); b.iron(tube(np.stack([cx + np.cos(a) * .0600, 0 * a + .0085, np.sin(a) * .0600], 1), .0060, 12), 0, I, .5); g = grid(lambda u, v: (cx + np.cos(u * TAU) * .0565 * v, .0095 + .0035 * (1 - v ** 2), np.sin(u * TAU) * .0565 * v), 110, 54, wrapu=True); g.T = g.V.copy()
+    n = lambda v: np.hypot(v[:, 0] - cx - .044, v[:, 2] - .030) / .056 + .34 * noise(v * np.array([34, 1, 34]), 5) + .20 * noise(v * np.array([90, 1, 90]), 6) + .10 * noise(v * np.array([230, 1, 230]), 7); rest = g      # a cloud: it thins outward in puffs
+    for th, col, bd in ((.50, '#17110e', .94), (.66, '#241a14', .80), (.78, '#33241a', .60), (.90, '#4a3422', .38), (1.02, '#6a4a2c', .20)): p_, rest = split(rest, lambda v, th=th: n(v) - th); b.glass(p_, col, bd, ink=0, shine=0) if p_ is not None else None
+    b.glass(rest, '#e8dcb8', .05, own=.0, ink=0, shine=.0); s = lambda x0, z0, x1, z1, w_, col='#ffffff': b.paint(tube(np.array([(x0 + (x1 - x0) * t, .0140 - .0022 * abs(t - .5), z0 + (z1 - z0) * t) for t in np.linspace(0, 1, 11)]), np.sin(np.linspace(.05, 3.09, 11)) * w_, 5), col, ink=0); s(-.034, .006, .004, -.040, .0024); s(-.025, .012, .012, -.034, .0009); t = np.linspace(2.2, 4.1, 20); b.paint(tube(np.stack([cx + np.cos(t) * .0525, 0 * t + .0110, np.sin(t) * .0525], 1), np.sin(np.linspace(.05, 3.09, 20)) * .0011, 5), '#e8f0ee', ink=0)
+    b.iron(ringy((-.058, .0085, 0), .0098, .0034, 'y', 18), 0, I, .5); b.leather(sweep(smooth_path([(-.060, .0030, .002), (-.066, .0130, .001), (-.080, .0050, .014), (-.106, .0036, .012), (-.122, .0036, -.016), (-.110, .0036, -.046), (-.084, .0036, -.054)], 7), [(-1, -.3), (1, -.3), (1, .3), (-1, .3)], .0048, up=(0, 1, 0)), ('#9a6e48', '#5e3f28'))
 
 
 @model('rl_copper_coil', turn=-20)

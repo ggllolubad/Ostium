@@ -48,7 +48,17 @@ class B:
 
     def add(s, m, kind='plain', c1='#808080', c2=None, p=(0, 0, 0, 0), **k):
         if m is not None and len(m.F):
+            if kind == 'glass' and not k.pop('solid', False) and p[0] >= .10: m = s._level(m, c1, p, k)
             s.parts.append((m, kind, c1, c2, p, k))
+
+    def _level(s, m, c, p, k):
+        """a filling with a flat top: a leaned flat surface mirrors the lamp and turned every liquid to cream. The top gets the liquid's own colour, a step lighter, without gloss, and a thin bright rim"""
+        V, F = m.V, m.F; n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); a = np.linalg.norm(n, axis=1); up = n[:, 1] / np.maximum(a, 1e-12); y = V[:, 1][F]; hi = V[:, 1].max(); t = (np.abs(up) > .995) & (y.min(1) > hi - 1e-3 * max(np.ptp(V[:, 1]), 1e-6) - 1e-5)
+        if a[t].sum() < .10 * a.sum() or t.all(): return m
+        T = Mesh(V, F[t], crease=.9); e = np.concatenate([F[t][:, [0, 1]], F[t][:, [1, 2]], F[t][:, [2, 0]]]); q = np.round(V, 6); _, w = np.unique(q, axis=0, return_inverse=True); w = w.ravel(); ew = np.sort(w[e], 1); u, i0, cnt = np.unique(ew, axis=0, return_index=True, return_counts=True); R = np.ptp(V[np.unique(F[t])][:, [0, 2]], axis=0).max() / 2; E = [e[i] for i, z in zip(i0, cnt) if z == 1 and np.linalg.norm(V[e[i][0]] - V[e[i][1]]) > 1e-6]
+        s.parts.append((T, 'plain', mix(c, '#ffffff', .16), None, (0, 0, 0), dict(shine=0, ink=.4)))
+        if E: s.parts.append((add([tube([V[i] * (.985, 1, .985) + V[np.unique(F[t])].mean(0) * (.015, 0, .015) + (0, R * .010, 0), V[j] * (.985, 1, .985) + V[np.unique(F[t])].mean(0) * (.015, 0, .015) + (0, R * .010, 0)], R * .030, 4) for i, j in E]), 'plain', mix(c, '#ffffff', .52), None, (0, 0, 0), dict(shine=0, ink=0)))
+        return Mesh(V, F[~t], crease=m.crease) if m.T is None else (lambda g: (setattr(g, 'T', m.T), g)[1])(Mesh(V, F[~t], crease=m.crease))
 
     # ---- what they are made of
     def iron(s, m, rust=0.0, c=('#6a6e78', '#6a3d26'), bright=.35, **k): s.add(m, 'iron', c[0], tone(c[1], .66, .74), (rust or -.4, k.pop('ham', 6), bright), **{'shine': .7, 'gloss': 12, **k})
@@ -62,6 +72,14 @@ class B:
         a, g = split(m, q); s.brass(a, .1, (c[0], mix(c[0], '#3a2a14', .5)), **k) if a is not None else None
         if g is not None: s.add(g, 'stone', c[1], mix(c[1], '#20302a', .4), (0, .3, 0), **{**k, 'shine': .12, 'ink': k.get('ink', 1.0) * .45})
 
+    def patina(s, m, t=.25, c=('#c0903a', '#5f8676'), seed=3, **k):
+        """gold or brass that lay in the sea and was worn again: green only in the hollows, inside a band, underneath, in pits, over the part t of it, its edge soft"""
+        from scipy.spatial import cKDTree
+        V, F = m.V, m.F; fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); a = np.linalg.norm(fn, axis=1); ce = V[F].mean(1); fn = fn / np.maximum(a, 1e-12)[:, None]; mid = (V.max(0) + V.min(0)) / 2; R = max(np.ptp(V, axis=0).max(), 1e-6); T = cKDTree(ce); o = 1 if (np.sum(fn * (ce - mid), 1) * a).sum() > 0 else -1
+        def q(v): j = T.query(v, k=4)[1]; n_ = fn[j].mean(1) * o; d = mid - v; d /= np.maximum(np.linalg.norm(d, axis=1), 1e-9)[:, None]; return .55 * np.sum(n_ * d, 1) - .35 * n_[:, 1] + .75 * noise(v * 7 / R, seed) + .45 * noise(v * 21 / R, seed + 1)
+        f = q(ce); i = np.argsort(-f); th = f[i][np.searchsorted(np.cumsum(a[i]) / a.sum(), t).clip(0, len(i) - 1)]; g_, rest = split(m, lambda v: th - q(v)); h_, met = split(rest, lambda v: th - .10 - q(v)) if rest is not None else (None, None)
+        s.brass(met, 0, (c[0], mix(c[0], '#3a2a14', .5)), **k) if met is not None else None; s.add(h_, 'stone', mix(c[0], c[1], .55), mix(mix(c[0], c[1], .55), '#20302a', .35), (0, .3, 0), shine=.3, ink=0) if h_ is not None else None; s.add(g_, 'stone', c[1], mix(c[1], '#20302a', .4), (0, .3, 0), shine=.12, ink=.12) if g_ is not None else None
+
     def wood(s, m, c=('#80573010'[:7], '#5a3e26'), gs=2.0, worn=.4, **k): s.add(m, 'wood', tone(c[0], .66, 1.0, 34, .5), tone(c[1], .62, .95, 34, .5), (gs, 0, .15, worn), **{'shine': .2, **k})
     def leather(s, m, c=('#6a4128', '#452818'), **k): s.add(m, 'leather', tone(c[0], .80, .90), tone(c[1], .80, .84), **{'shine': .24, **k})
     def cloth(s, m, c=('#8a7a5c', '#5e5240'), w=420, stain=.15, **k): s.add(m, 'cloth', c[0], c[1], (0, w * 2.4, 0, stain), **{'shine': .05, **k})
@@ -69,14 +87,14 @@ class B:
     def cord(s, m, c=('#94804f', '#665534'), **k): s.add(m, 'straw', c[0], c[1], **{'shine': .08, 'ink': .8, **k})
     def stone(s, m, c=('#75767a', '#57585c'), **k): s.add(m, 'stone', c[0], c[1], (0, .7, 0), **{'shine': .12, **k})
     def wax(s, m, c='#c9b88c', top=9.0, lit=0.0, **k): s.add(m, 'wax', c, None, (top, lit), **{'shine': .45, 'gloss': 14, **k})
-    def gem(s, m, c='#1f7f74', own=.05, **k): s.add(m, 'glass', c, None, (own,), **{'shine': 1.4, 'gloss': 26, **k})
+    def gem(s, m, c='#1f7f74', own=.05, **k): s.add(m, 'glass', c, None, (own,), solid=True, **{'shine': 1.4, 'gloss': 26, **k})
     def paint(s, m, c, **k): s.add(m, 'plain', c, None, (0, 0, 0), **{'shine': .12, 'ink': .6, **k})
     def glow(s, m, c, p=1.6, **k): s.add(m, 'emit', c, None, (p,), **{'shine': 0, 'shadow': False, 'ink': .5, **k})
     def fire(s, m, c, p=1.6, **k): s.flames.append(len(s.parts)); s.glow(m, c, p, **k)      # a flame of another shape or colour
     def glass(s, m, c='#6f8a86', body=.26, **k):
         """clear glass: what lies under it shows through (shoot.py gives it half its body; its ink and its lights stay whole)"""
         s.clear.append(len(s.parts)); s.body[len(s.parts)] = body      # body: how much it hides (.26 clear, .9 sooted)
-        s.add(m, 'glass', c, None, (k.pop('own', .03),), **{'shine': 2.0, 'gloss': 30, 'shadow': False, **k})
+        s.add(m, 'glass', c, None, (k.pop('own', .03),), solid=True, **{'shine': 2.0, 'gloss': 30, 'shadow': False, **k})
 
     def flame(s, p, h=.05, w=1.0, seed=1, wick=True, cols=('#c8380a', '#ff8418', '#ffd873')):
         """a small fire on its wick: p is where the wick leaves the wax. No outline: skin, body and heart lie before one another along our line of sight; no two alike.

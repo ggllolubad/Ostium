@@ -34,16 +34,16 @@ def _(b):
     b.wood(rod(-.21, .10, r, r, y - .006), ('#85572f', '#573821'))
     b.leather(rod(-.205, -.085, r * 1.2, r * 1.2, y - .006), ('#5e3a22', '#3c2415'))
     b.leather(wrap(-.200, -.090, r * 1.28, .0045, 7, y - .006), ('#704629', '#452a19'))
-    b.iron(turned([(.0001, -.226), (.016, -.224), (.018, -.212), (.013, -.206), (.0001, -.206)], y - .006), .3)
-    b.iron(turned([(r, -.082), (r * 1.6, -.078), (r * 1.6, -.070), (r, -.066)], y - .006, cap=False), .3)
+    b.iron(turned([(.0001, -.226), (.016, -.224), (.018, -.212), (.013, -.206), (.0001, -.206)], y - .006), .40, ('#6a6e78', '#a86038'))
+    b.iron(turned([(r, -.082), (r * 1.6, -.078), (r * 1.6, -.070), (r, -.066)], y - .006, cap=False), .40, ('#6a6e78', '#a86038'))
     b.leather(tube(smooth_path([(-.200, .034, .006), (-.215, .012, .030), (-.180, .0045, .062), (-.128, .0045, .056), (-.120, .0045, .024), (-.165, .010, .012), (-.196, .030, .004)], 6), .0045, 7), ('#8a5430', '#553420'))
-    b.iron(turned([(r * 1.05, .088), (.021, .094), (.021, .104), (.016, .112), (.022, .125), (.026, .15), (.026, .185), (.018, .205), (.0001, .23)], y), .35)
+    b.iron(turned([(r * 1.05, .088), (.021, .094), (.021, .104), (.016, .112), (.022, .125), (.026, .15), (.026, .185), (.018, .205), (.0001, .23)], y), .42, ('#6a6e78', '#a86038'))
     for k in range(7):
         a = k / 7 * 360 + 12
         p = plate([(.105, .018), (.128, .050), (.168, .058), (.205, .040), (.212, .016)], .0085, .0022).move(0, 0, -.0042)
         roughen(p, .0012, 60, k)
-        b.iron(p.rot('x', a).move(0, y, 0), .38, ('#63666f', '#7d4426'), .5)
-    b.iron(turned([(.012, .200), (.010, .215), (.0001, .262)], y, 6), .25)
+        b.iron(p.rot('x', a).move(0, y, 0), .42, ('#6c707a', '#b0643a'), .5)
+    b.iron(turned([(.012, .200), (.010, .215), (.0001, .262)], y, 6), .34, ('#6a6e78', '#a86038'))
 
 
 @model('w_gatebreaker', turn=42, size=1.12)
@@ -385,35 +385,39 @@ def _(b):
 
 @model('a_padded_jack', turn=4, size=1.0)
 def _(b):
-    """a soldier's quilted jack laid on its back: a standing collar, two short sleeves, the front open a hand's breadth with its ties hanging; stuffing shows at one shoulder"""
-    lc = ('#b0986a', '#786444'); fo = lambda x, z: .0088 * (np.sqrt(np.abs(np.sin(x * np.pi / .0210 + np.pi / 2))) - .7); S_ = []
-    for s in (-1, 1):                  # sleeves first: they come out from under
-        ol = outline([(s * .058, .094), (s * .084, .080), (s * .122, .030), (s * .116, .012), (s * .092, .002), (s * .076, .010), (s * .060, .044)], .007, .001, 7 + s); m, r = puff(ol, .026, 0, .0034, 5 + s, .65, lambda x, z, s=s: .0076 * (np.sqrt(np.abs(np.sin((x * s * .80 + z * .60) * np.pi / .0190))) - .7)); b.cloth(m, lc, 700, .22); b.paint(ball(.0190, .0095, .0060, 14).rot('y', s * 25).move(s * .1055, .0110, .0050), '#1c140c', ink=.5); f = on(r, 0, .002); S_ += [tube([(x - .004 * s, f(x - .004 * s, z + .003), z + .003), (x + .004 * s, f(x + .004 * s, z - .003), z - .003)], .0017, 5) for x, z in ((s * .078, .062), (s * .092, .042), (s * .104, .024))]
+    """a soldier's quilted jack laid on its back: a standing collar sewn on all round, two short sleeves with turned cuffs, the front open a hand's breadth with its ties hanging; stuffing shows at one shoulder"""
+    lc = ('#b0986a', '#786444'); dc = ('#8a744e', '#5a4a32'); fo = lambda x, z: .0088 * (np.sqrt(np.abs(np.sin(x * np.pi / .0210 + np.pi / 2))) - .7); S_ = []
     for s in (-1, 1):
-        ol = outline([(s * .004, -.128), (s * .009, -.060), (s * .007, .010), (s * .012, .074), (s * .020, .100), (s * .046, .110), (s * .076, .096), (s * .078, .070), (s * .068, .040), (s * .064, -.010), (s * .068, -.070), (s * .074, -.126)], .008, .001, 5 + s); m, r = puff(ol, .034, .001, .0032, 3 + s, .55, fo); b.cloth(m, lc, 700, .22); f = on(r, .001, .0022)
+        ol = outline([(s * .050, .098), (s * .084, .082), (s * .120, .034), (s * .114, .016), (s * .092, .006), (s * .076, .012), (s * .058, .044)], .007, .001, 7 + s); m, r = puff(ol, .026, 0, .0034, 5 + s, .65, lambda x, z, s=s: .0076 * (np.sqrt(np.abs(np.sin((x * s * .80 + z * .60) * np.pi / .0190))) - .7)); b.cloth(m, lc, 700, .22); f = on(r, 0, .002); S_ += [tube([(x - .004 * s, f(x - .004 * s, z + .003), z + .003), (x + .004 * s, f(x + .004 * s, z - .003), z - .003)], .0017, 5) for x, z in ((s * .078, .062), (s * .092, .044))]
+        D = A((s * .56, 0, -.83)); X = A((.83, 0, s * .56)); O = A((s * .1030, .0135, .0140)); cu = lambda v, rr, tt: O + D * v + X * np.cos(tt) * .0205 * rr + A((0, 1, 0)) * np.sin(tt) * .0125 * rr; t = np.linspace(0, TAU, 30)      # the cuff: a turned band with a mouth one can put a hand into
+        gr = grid(lambda u, v: tuple(np.moveaxis(O + D * ((v - .5) * .015)[..., None] + X * (np.cos(u * TAU) * .0212)[..., None] + A((0, 1, 0)) * (np.sin(u * TAU) * .0130)[..., None], -1, 0)), 36, 5, wrapu=True); b.cloth(thick(gr, .0036), dc, 700, .2); b.paint(Mesh([cu(.0055, 0, 0)] + [cu(.0055, .92, q_) for q_ in t[:-1]], [(0, 1 + k, 1 + (k + 1) % 29) if s > 0 else (0, 1 + (k + 1) % 29, 1 + k) for k in range(29)], crease=.1), '#2a1c12', ink=.3, shine=0)
+    yo = outline([(-.056, .100), (-.036, .118), (0, .124), (.036, .118), (.056, .100), (.044, .084), (-.044, .084)], .007, .001, 9); m, ry = puff(yo, .030, 0, .0034, 9, .6); b.cloth(m, lc, 700, .22)
+    for s in (-1, 1):
+        ol = outline([(s * .004, -.128), (s * .009, -.060), (s * .007, .010), (s * .010, .070), (s * .016, .092), (s * .040, .108), (s * .072, .098), (s * .078, .070), (s * .068, .040), (s * .064, -.010), (s * .068, -.070), (s * .074, -.126)], .008, .001, 5 + s); m, r = puff(ol, .034, .001, .0032, 3 + s, .55, fo); b.cloth(m, lc, 700, .22); f = on(r, .001, .0022)
         for z in (.076, .042, .008, -.028, -.064, -.100): S_ += [tube([(x - .005, f(x - .005, z), z), (x, f(x, z) + .0008, z), (x + .005, f(x + .005, z), z)], .0017, 5) for x in s * np.array([.0205, .0370, .0540])]
         if s < 0: b.cloth(strip_on(f, [(-.052, -.082), (-.030, -.080)], .034, .0024), ('#8a342c', '#561e1a'), 700); fl = f
         else: fr = f
-    b.paint(add(S_), '#2a1c10', ink=.4); b.cloth(tk.sheet(tk.ragged([(-.012, -.122), (.012, -.122), (.012, .080), (-.012, .080)], .01, .001, 3), .0040, .001, None, .006, 2), ('#4a3c2a', '#2e2418'), 700, .1, ink=.3)
-    a = np.linspace(np.radians(-52), np.radians(232), 48); k = lambda t, v: (np.cos(t) * (.0325 + .0035 * v), .026 + .030 * v + .0030 * np.sin(t) * v, .1080 + np.sin(t) * (.0190 + .0030 * v)); g = grid(lambda u, v: k(a[0] + (a[-1] - a[0]) * u, v), 60, 8); g.V += .0014 * np.sin(np.repeat(np.linspace(a[0], a[-1], 60), 8) * 9)[:, None] * A((1, 0, 1)); b.cloth(thick(g, .0065), lc, 700, .2); b.paint(add([tube([k(t, .10), k(t, .92)], .0012, 5) for t in np.linspace(a[0] + .12, a[-1] - .12, 13)]), '#4a3820', ink=0); b.paint(ball(.0290, .0020, .0160, 20).move(0, .0290, .1080), '#1a120a', ink=0)
+    b.paint(add(S_), '#2a1c10', ink=.4); b.cloth(tk.sheet(tk.ragged([(-.012, -.122), (.012, -.122), (.014, .092), (-.014, .092)], .01, .001, 3), .0040, .001, None, .006, 2), ('#4a3c2a', '#2e2418'), 700, .1, ink=.3)
+    a0, a1 = np.radians(-66), np.radians(246); k = lambda t, v: (np.cos(t) * (.0360 + .0020 * v), .022 + .036 * v, .0980 + np.sin(t) * (.0215 + .0020 * v)); g = grid(lambda u, v: k(a0 + (a1 - a0) * u, v), 60, 8); b.cloth(thick(g, .0065), lc, 700, .2); b.paint(add([tube([k(t, .16), k(t, .92)], .0012, 5) for t in np.linspace(a0 + .12, a1 - .12, 13)]), '#4a3820', ink=0); b.paint(add([tube([np.array(k(t, .04)) + A((np.cos(t), .004, np.sin(t))) * .0042 for t in np.linspace(a0, a1, 40)], .0016, 5)]), '#5a4628', ink=.3); b.paint(ball(.0310, .0020, .0180, 20).move(0, .0270, .0980), '#1a120a', ink=0)
     b.cloth(sdf(lambda p: np.min([s_ell(p, (x, y, z), (.011, .009, .010)) for x, y, z in ((.070, .030, .084), (.079, .024, .078), (.064, .032, .076), (.077, .027, .090))], 0) + .0015 * noise(p * 130, 3), (.045, .005, .055), (.098, .048, .108), .0024), ('#f0eada', '#b4ac98'), 900, 0); lt = ('#8a5c3c', '#54361f'); f0 = lambda x, z: (fl if x < 0 else fr)(x, z)
     for z in (.058, .020, -.022, -.064): b.leather(add([curl2([(s * .016, f0(s * .016, z), z), (s * .009, f0(s * .010, z) - .002, z - .010), (s * .004 + .002, .012, z - .022), (s * .008, .0110, z - .034)], .0028, .0020) for s in (-1, 1)] + [ball(.0040, .0030, .0040, 9).move(s * .017, f0(s * .017, z), z) for s in (-1, 1)]), lt)
 
 
 @model('a_oilskin', turn=-4, size=1.04)
 def _(b):
-    lc = ('#5a6630', '#38421e'); K = dict(shine=.30, gloss=9)
+    lc = ('#5a6630', '#38421e'); K = dict(shine=.75, gloss=13); G = []
     for s_ in (-1, 1):
         ol = outline([(s_ * .046, .066), (s_ * .070, .044), (s_ * .084, .004), (s_ * .092, -.050), (s_ * .066, -.058), (s_ * .056, -.010), (s_ * .044, .030)][::s_], .008, .001, 7)
-        m, r = puff(ol, .018, 0, .006, 4, .6, lambda x, z: .0035 * np.sin(z * 190 + x * 40)); b.leather(m, lc, **K)
+        m, r = puff(ol, .018, 0, .006, 4, .6, lambda x, z: .0035 * np.sin(z * 190 + x * 40)); b.add(m, 'food', *lc, (.05, .4), **K)
     ol = outline([(-.034, .100), (.034, .100), (.050, .060), (.058, .0), (.066, -.070), (.072, -.122), (.030, -.130), (.006, -.118), (-.004, -.118), (-.030, -.130), (-.072, -.122), (-.066, -.070), (-.058, .0), (-.050, .060)], .008, .0012, 8)
     fo = lambda x, z: .0075 * np.cos(x * 150 + .6) * np.clip((-z + .02) * 9, 0, 1) - .009 * np.exp(-((x - .002) / .005) ** 2)
-    m, r = puff(ol, .027, .001, .0055, 5, .5, fo); b.leather(m, lc, **K); f = on(r, .001, .002)
+    m, r = puff(ol, .027, .001, .0055, 5, .5, fo); b.add(m, 'food', *lc, (.05, .4), **K); f = on(r, .001, .002)
     ol = outline([(-.024, .108), (.024, .108), (.050, .082), (.074, .036), (.060, .026), (.030, .020), (.006, .026), (-.004, .026), (-.030, .020), (-.060, .026), (-.074, .036), (-.050, .082)], .008, .001, 9)
-    m, r2 = puff(ol, .020, .017, .0055, 6, .45, lambda x, z: .004 * np.cos(x * 120) - .008 * np.exp(-((x - .001) / .004) ** 2)); b.leather(m, ('#667236', '#404b22'), **K)
+    m, r2 = puff(ol, .020, .017, .0055, 6, .45, lambda x, z: .004 * np.cos(x * 120) - .008 * np.exp(-((x - .001) / .004) ** 2)); b.add(m, 'food', '#667236', '#404b22', (.05, .4), **K)
     b.leather(strip_on(on(r2, .017, .004), [(-.024, .102), (0, .108), (.024, .102)], .022, .005), ('#4e582a', '#30391a'), **K)
     b.wood(add([tube([(-.010, f(-.010, z + .003) + .003, z + .003), (.012, f(.012, z - .003) + .003, z - .003)], .0033, 6) for z in (.004, -.022, -.048)]), ('#a08a5e', '#6e5c3a'), 3); b.leather(tube(smooth_path([(-.014, .044, .108), (0, .042, .122), (.016, .044, .110)], 5), .0032, 6), ('#7a4c2c', '#4a2e1b'))
-    
+    w = lambda P, r_, ff, c='#dfe8b8': b.paint(tube(np.array([(x, ff(x, z) - .0012, z) for x, _, z in smooth_path(A([(x, 0, z) for x, z in P]), 6)]), np.sin(np.linspace(.08, 3.06, (len(P) - 1) * 6 + 1)) * r_, 6), c, ink=0); f2 = on(r2, .017, .002)      # long wet lights along the folds, and what still runs off it
+    [w(P, r_, f) for P, r_ in (([(-.038, -.020), (-.044, -.060), (-.046, -.104)], .0026), ([(-.008, -.030), (-.008, -.070), (-.010, -.106)], .0018), ([(.036, -.024), (.041, -.066), (.040, -.110)], .0024), ([(.028, .012), (.030, -.010)], .0014))]; [w(P, r_, f2) for P, r_ in (([(-.052, .046), (-.036, .074), (-.022, .094)], .0026), ([(.030, .040), (.028, .066)], .0018), ([(.050, .052), (.036, .078)], .0014))]; b.pool((.050, -.146), (.012, .005), '#6a8a78', 4, .1); b.pool((-.034, -.150), (.018, .006), '#6a8a78', 6, .1)
     neck(b, -.017, .017, .099, .012, .042)
 
 
@@ -579,21 +583,23 @@ def _(b):
 
 @model('t_pearl_of_ysolde', turn=12, size=1.02)
 def _(b):
-    """a pearl as big as a plum, rosy and grey toward its edge, held by three thin gold wires under a small cross, on a broken chain"""
-    c = A((0, .046, -.040)); g = ('#d8b254', '#7e5e28'); m = ball(.0445, n=80).move(*c); m.T = m.V.copy(); E = A((-.10, .77, -.62)); E /= np.linalg.norm(E); k = lambda v: (v - c) @ E / .0445 + .05 * noise(v * 34, 3); rest = m
-    for th, col in zip(np.linspace(.10, .97, 14), [mix('#75697c', '#f6eee2', t) for t in np.linspace(0, 1, 14) ** .62]): a, rest = split(rest, lambda v, th=th: k(v) - th); b.add(a, 'plain', col, tone(col, 1, .72), (0, 0, 0), shine=.18, gloss=9, ink=1.0 if th < .11 else 0) if a is not None else None
-    b.add(rest, 'plain', '#fbf5ea', '#c4b8b0', (0, 0, 0), shine=.2, gloss=9, ink=0) if rest is not None else None; pt = lambda P, r_, col: b.paint(tube(smooth_path([c + (lambda e: e / np.linalg.norm(e) * .0448)(A(p)) for p in P], 6), np.sin(np.linspace(.12, 3.02, (len(P) - 1) * 6 + 1)) * r_, 6), col, ink=0); pt([(-.62, .58, -.40), (-.44, .80, -.38), (-.16, .92, -.34)], .0030, '#ffffff'); pt([(.30, .10, -.95), (.62, .30, -.72), (.80, .52, -.26)], .0022, '#e8c8c4'); pt([(-.70, .16, -.70), (-.40, .02, -.92), (-.05, -.02, -1.0)], .0018, '#a8b8c8')
-    q = np.linspace(-1.45, 1.45, 28); b.brass(add([tube(np.stack([np.cos(q) * .0458, 0 * q, np.sin(q) * .0458], 1), .0022, 8).rot('z', a).move(*c) for a in (18, 78, 138, 198, 258, 318)]), 0, g, shine=1.0); b.brass(lathe([(.017, -.002), (.018, .002), (.011, .007), (.007, .013), (.009, .017), (.0001, .021)], 24).rot('x', 90).move(c[0], c[1], c[2] + .043), 0, g, shine=1.0); b.gem(lathe([(.0001, .016), (.0062, .009), (.0075, .004), (.004, 0), (.0001, 0)], 12).rot('x', -90).move(c[0], c[1] - .004, c[2] - .046), '#2a5a8c', .12); y = .020; b.brass(add([box(-.0046, .0046, y - .005, y + .005, .020, .070, .0018, (1, 1, 5)), box(-.020, .020, y - .005, y + .005, .045, .0535, .0018, (5, 1, 1))] + [ball(.0068, n=12).move(*p) for p in ((-.022, y, .049), (.022, y, .049), (0, y, .072))]), 0, g, shine=1.0); b.brass(ringy((0, .014, .086), .0088, .0030, 'y', 18), 0, g); L = lambda P: b.brass(links(P, .0086, .0026), 0, g, ink=.6); L([(-.002, .008, .094), (-.024, .004, .110), (-.050, .004, .100), (-.062, .004, .070)]); L([(.004, .008, .094), (.024, .004, .114), (.054, .004, .108), (.074, .004, .078), (.072, .004, .036), (.062, .004, .006)])
+    """a pearl as big as a plum with a pearl's own light: warm where it looks at us, cooling to a dark edge, a cold gleam low on the other side; held by thin gold wires under a small cross, on a broken chain"""
+    c = A((0, .046, -.040)); g = ('#d8b254', '#7e5e28'); m = ball(.0445, n=90).move(*c); m.T = m.V.copy(); E = A((-.30, .84, -.45)); E /= np.linalg.norm(E); V_ = A((0, .78, -.62)); lo = A((.52, -.10, -.85)); lo /= np.linalg.norm(lo); ex = lambda v: (v - c) / .0445
+    h = lambda v: .72 * (ex(v) @ E) + .28 * (ex(v) @ V_) + .30 * np.exp(-((ex(v) @ lo - .93) / .10) ** 2) * (ex(v) @ V_ < .75) + .03 * noise(v * 26, 3); N = 22; TH = np.linspace(-.10, .985, N); ST = [(-.10, '#4e4254'), (.20, '#74627a'), (.45, '#a58c9c'), (.65, '#cfb0ac'), (.80, '#ecd2be'), (.92, '#fbeedb'), (1.0, '#fffdf6')]; rest = m
+    def col(t): i = max(1, next((k for k, (a, _) in enumerate(ST) if a >= t), len(ST) - 1)); (a, ca), (b_, cb) = ST[i - 1], ST[i]; return mix(ca, cb, float(np.clip((t - a) / (b_ - a), 0, 1)))
+    for k_, th in enumerate(TH): a, rest = split(rest, lambda v, th=th: h(v) - th); b.glow(a, col(th - .02), .62, ink=1.0 if k_ < 3 else 0, shadow=k_ < 6) if a is not None else None
+    b.glow(rest, '#fffdf6', .68, ink=0) if rest is not None else None; q = np.linspace(-1.45, 1.45, 28); b.brass(add([tube(np.stack([np.cos(q) * .0452, 0 * q, np.sin(q) * .0452], 1), .0013, 7).rot('z', a).move(*c) for a in (28, 88, 148, 208, 268, 328)]), 0, g, shine=1.0, ink=.5)
+    b.brass(lathe([(.017, -.002), (.018, .002), (.011, .007), (.007, .013), (.009, .017), (.0001, .021)], 24).rot('x', 90).move(c[0], c[1], c[2] + .043), 0, g, shine=1.0); b.gem(lathe([(.0001, .016), (.0062, .009), (.0075, .004), (.004, 0), (.0001, 0)], 12).rot('x', -90).move(c[0], c[1] - .004, c[2] - .046), '#2a5a8c', .12); y = .020; b.brass(add([box(-.0046, .0046, y - .005, y + .005, .020, .070, .0018, (1, 1, 5)), box(-.020, .020, y - .005, y + .005, .045, .0535, .0018, (5, 1, 1))] + [ball(.0068, n=12).move(*p) for p in ((-.022, y, .049), (.022, y, .049), (0, y, .072))]), 0, g, shine=1.0); b.brass(ringy((0, .014, .086), .0088, .0030, 'y', 18), 0, g); L = lambda P: b.brass(links(P, .0086, .0026), 0, g, ink=.6); L([(-.002, .008, .094), (-.024, .004, .110), (-.050, .004, .100), (-.062, .004, .070)]); L([(.004, .008, .094), (.024, .004, .114), (.054, .004, .108), (.074, .004, .078), (.072, .004, .036), (.062, .004, .006)])
 
 
 @model('t_kings_ring', turn=-16, size=.94)
 def _(b):
-    vg = ('#9a7430', '#5f8676')
-    a = np.linspace(0, 2 * np.pi, 65)[:-1]; P = np.stack([np.cos(a) * .056, 0 * a, np.sin(a) * .056], 1); sec = A([(-1, -.9), (.4, -1), (1, -.55), (1, .55), (.4, 1), (-1, .9)]); w = 1 + .30 * np.exp(-((((a - np.pi / 2 + np.pi) % (2 * np.pi)) - np.pi) / .7) ** 2); m = sweep(P, sec * (.0125, .0170), np.stack([w, w], 1), closed=True, up=(0, 1, 0)); T = lambda q: q.move(0, .023, -.020); b.verdigris(T(m), .30, vg)
+    vg = ('#c0923c', '#5a8474')
+    a = np.linspace(0, 2 * np.pi, 65)[:-1]; P = np.stack([np.cos(a) * .056, 0 * a, np.sin(a) * .056], 1); sec = A([(-1, -.9), (.4, -1), (1, -.55), (1, .55), (.4, 1), (-1, .9)]); w = 1 + .30 * np.exp(-((((a - np.pi / 2 + np.pi) % (2 * np.pi)) - np.pi) / .7) ** 2); m = sweep(P, sec * (.0125, .0170), np.stack([w, w], 1), closed=True, up=(0, 1, 0)); T = lambda q: q.move(0, .023, -.020); b.patina(T(m), .24, vg, 3)
     # the crown that is its bezel stands at the far side, holding the stone
-    up = lambda q: q.rot('x', 34).move(0, .034, .044); b.verdigris(up(lathe([(.030, 0), (.033, .004), (.031, .010), (.036, .024), (.034, .024), (.028, .010), (.0001, .008)], 32, cap=False)), .22, vg)
+    up = lambda q: q.rot('x', 34).move(0, .034, .044); b.patina(up(lathe([(.030, 0), (.033, .004), (.031, .010), (.036, .024), (.034, .024), (.028, .010), (.0001, .008)], 32, cap=False)), .22, vg, 5)
     for k in range(8):
-        q = np.radians(k * 45 + 10); m = plate([(-.0105, 0), (.0105, 0), (.0070, .012), (0, .030), (-.0070, .012)], .0040, .001).move(0, .018, .032).rot('y', k * 45); b.verdigris(up(m), .18, vg); b.brass(up(ball(.0052, n=10).move(0, .050, .0345).rot('y', k * 45)), .05)
+        q = np.radians(k * 45 + 10); m = plate([(-.0105, 0), (.0105, 0), (.0070, .012), (0, .030), (-.0070, .012)], .0040, .001).move(0, .018, .032).rot('y', k * 45); b.patina(up(m), .16, vg, k); b.brass(up(ball(.0052, n=10).move(0, .050, .0345).rot('y', k * 45)), .05)
     b.gem(up(lathe([(.020, .010), (.026, .018), (.0235, .030), (.014, .038), (.0001, .039)], 9, crease=.98)), '#0f766a', .10); b.barnacles((.042, .034, -.056), 4, .0085, 3); b.weed([(-.044, .044, .014), (-.066, .020, .006), (-.076, .004, -.024), (-.070, .003, -.060)], .0085, 2); b.weed([(-.030, .045, .030), (-.052, .044, .026), (-.070, .020, .034)], .0075, 5)
 
 

@@ -170,7 +170,7 @@ def sprig(b, P, n=6, leaf=.019, seed=1, c=('#86a350', '#516c30')):
 def bottle(b, at=(0, 0, 0), h=.112, r=.0265, liquid='#8e1f1c', full=.62, lie=None, own=.16, wax=None, tag=True, seed=1, glass='#93a29a'):
     """a tincture bottle of poor green glass: a thick foot, square shoulders, a long cork; what is in it stands level. lie: on its side, neck this way (degrees)"""
     n0 = len(b.parts); neck = r * .40; sh = h * .64; prof = [(.0001, 0), (r * .92, 0), (r, .004), (r * 1.01, sh * .5), (r, sh * .90), (r * .84, sh * 1.03), (neck * 1.1, sh * 1.14), (neck, sh * 1.22), (neck, h * .90), (neck * 1.32, h * .915), (neck * 1.32, h * .955), (neck, h * .965)]
-    i = r * .90; y1 = sh * full; b.add(lathe([(.0001, .006), (i, .006), (i, y1), (.0001, y1)], 26), 'glass', liquid, None, (own,), shine=.9, gloss=22); b.add(lathe([(.0001, y1 + .0003), (i * .99, y1 + .0003)], 26), 'glass', liquid, None, (own * 2.2,), shine=1.5, gloss=30, ink=.5)
+    i = r * .90; y1 = sh * full; b.add(lathe([(.0001, .006), (i, .006), (i, y1), (.0001, y1)], 26), 'glass', liquid, None, (own,), shine=.9, gloss=22);
     b.glass(lathe(prof, 30, wear=.0005, seed=seed), glass); ck = lathe([(neck * .80, h * .90), (neck * .92, h * .97), (neck * 1.14, h * 1.03), (neck * 1.06, h * 1.085), (.0001, h * 1.09)], 16, wear=.0009, seed=seed)
     if wax: b.wax(lathe([(neck * 1.36, h * .905), (neck * 1.44, h * .96), (neck * 1.25, h * 1.05), (neck * .9, h * 1.10), (.0001, h * 1.11)], 18, wear=.0014, seed=seed), wax)
     else: b.bone(ck, ('#b48c54', '#7a5a34'))
@@ -246,8 +246,9 @@ def nail_(L, r=.0036):
 
 @model('tools', turn=0, size=1.08)
 def _(b):
-    """a hammer, a pair of pincers and a chisel, laid across one another and tied once"""
-    up(chisel, .001)(b, (.012, 0, .010), -78, 1.16, .0098); up(pincers, .012)(b, (.004, 0, .014), 142, 1.22); up(hammer, .020)(b, (-.004, 0, -.006), 34, 1.08); thong(b, (.004, .004), .046, .024, -8)
+    """a hammer, a saw and a chisel laid out side by side"""
+    up(hammer, 0)(b, (-.004, 0, .048), 8, 1.22); T = np.linspace(-.070, .112, 24); saw = [(-.074, .020), (.106, .012), (.112, .002)] + [(x - (0 if k % 2 else .0038), -.0125 - (.0056 if k % 2 else 0) + (x + .070) * .040) for k, x in list(enumerate(T))[::-1]]; g = lambda m: m.rot('y', 5).move(.004, 0, -.008)
+    b.steel(g(plate(saw, .0026).rot('x', -90).move(0, .0085, 0)), 0, ('#b4bac8', '#7a4a2c'), shine=.6); b.wood(g(sdf(lambda p: smax(s_box(p, (-.084, .0095, 0), (.026, .0088, .0240), .006), -s_ell(p, (-.087, .0095, -.001), (.012, .03, .0105)), .003), (-.120, -.001, -.030), (-.050, .022, .030), .0022)), ('#8a5a2e', '#573417'), 2.6, .5); b.brass(g(add([lathe([(.0038, 0), (.0032, .0016), (.0001, .0020)], 12).move(x, .0180, z) for x, z in ((-.064, .010), (-.064, -.008))])), 0); chisel(b, (.000, 0, -.062), 4, 1.26, .0105)
 
 
 @model('tools_2', turn=0, size=1.16)
