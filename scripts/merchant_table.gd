@@ -54,6 +54,7 @@ var _flats: Array = []            # [mesh, its points on the table, uvs, faces]:
 var marks: Node2D
 var shadows: Node2D
 var things: Node2D
+var near: Node2D                  # what lies on your side of the cards
 var words: Node2D
 var lying: Node2D
 var pieces := {}                  # key -> TablePiece
@@ -106,6 +107,7 @@ func _stand(run_ui: RunUI) -> void:
 	things.y_sort_enabled = true
 	words = _layer()
 	lying = _layer()
+	near = _layer()
 	if man != null:
 		root.add_child(man.hands)
 		root.move_child(man.hands, marks.get_index() + 1)
@@ -290,7 +292,7 @@ func _stand_at(to: float) -> void:
 		_flats[1][0].modulate.a = 1.0 - smoothstep(0.10, 0.34, to)
 	# him: he stands behind the table, upright; his hands lie on it
 	var at := Vector3(0.0, own.top + 0.10, 3.74)
-	for v in [["fig", own.room, 1.0 - smoothstep(0.34, 0.60, to)], ["table", own.table, smoothstep(0.30, 0.52, to)]]:
+	for v in [["fig", own.room, 1.0 - smoothstep(0.52, 0.74, to)], ["table", own.table, smoothstep(0.62, 0.84, to)]]:
 		var from: TableSet.Cam = v[1]
 		man.place(v[0], v[2], c.see(at) - from.see(at), c.scale_at(at) / from.scale_at(at), from.see(at))
 	var hz := c.hz - c.fl * tan(c.ph) if c.ph < 1.2 else -9999.0
@@ -300,6 +302,7 @@ func _stand_at(to: float) -> void:
 	lit.set_shader_parameter("pool", Vector2(800, 905).lerp(Vector2(760, 500), smoothstep(0.0, 1.0, to)))
 	lit.set_shader_parameter("spill_at", c.see(Vector3(0.0, own.top, 3.70)))
 	lit.set_shader_parameter("spill_reach", Vector2(330, 90).lerp(Vector2(430, 330), smoothstep(0.0, 1.0, to)))
+	lit.set_shader_parameter("spill", lerpf(0.4, 1.0, to))
 	for p in pieces.values():
 		p.pose(to, c)
 		for w in p.views:
@@ -307,6 +310,7 @@ func _stand_at(to: float) -> void:
 	for l in cards.values():
 		l._p.cam = c
 		l._shape()
+		l._build()
 	marks.visible = to >= 1.0
 
 func _process(_dt: float) -> void:
@@ -439,7 +443,7 @@ func _dim(but: Node) -> void:
 			c.self_modulate = Color.WHITE
 			c.create_tween().tween_property(c, "modulate", (Color(0.66, 0.64, 0.64) if but != null else Color.WHITE) * Color.WHITE.lerp(tint, 0.30), 0.12)
 	var k := Color(0.74, 0.72, 0.72) if but != null else Color.WHITE
-	for n in [things, words]:
+	for n in [things, near, words]:
 		n.create_tween().tween_property(n, "modulate", k, 0.12)
 
 ## Where a card lay: the cloth is cleaner there.
@@ -699,7 +703,7 @@ func _settle(want: Dictionary) -> void:
 			push_warning("merchant table: no picture of %s" % a[1])
 			continue
 		var p := TablePiece.new()
-		things.add_child(p)
+		(near if k == "purse" or String(k).begins_with("flask") else things).add_child(p)
 		p.setup(own, a[0], a[1], a[2], shadows)
 		p.pic.material = lit
 		p.baked = false

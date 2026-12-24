@@ -1,6 +1,6 @@
 extends SceneTree
 ## Pictures of the wandering merchant's table (scripts/merchant_table.gd):
-##   godot --path . --script res://tests/merchant_table_shot.gd -- <out dir> <case> [case ...]      case: world[:state[:heroes]]   state: full, hover, sold, poor, camp, ware, arrive
+##   godot --path . --script res://tests/merchant_table_shot.gd -- <out dir> <case> [case ...]      case: world[:state[:heroes]]   state: first (as you come upon him), way (the camera's way), full, hover, sold, poor, camp, ware, arrive
 ## SHOT_SIZE=3840x2160 sets the window (give xvfb-run a screen that large).
 var m: Node
 var out := ""
@@ -61,6 +61,18 @@ func shoot(ui: RunUI, c: String) -> void:
 		ui.stall.leave()
 	_point(null)
 	ui.show_merchant()
+	if state in ["first", "way"]:        # as you come upon him; or the whole way down in steps
+		var q := ui.stall
+		if q._sit != null:
+			q._sit.kill()
+		q.modulate = Color.WHITE
+		if q.man != null:
+			q.man.clock = 7.0
+		for k in ([0.0] if state == "first" else [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]):
+			q._eye(k)
+			await wait(0.35)
+			await snap("%s_%s%s" % [f[0], state, "" if state == "first" else str(int(k * 100))])
+		return
 	if state == "arrive":
 		for k in 4:
 			await wait(0.09)

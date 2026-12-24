@@ -6,7 +6,7 @@ static std::vector<std::pair<std::string, int>> NAMES; static std::vector<int> F
 static void name_(const char *n) { NAMES.push_back({n, OB.back()->id}); }
 static const float X = -.03f;
 static v3 bez(const std::vector<v3> &k, float u) { int n = k.size() - 1; float t = clampf(u, 0, .9999f) * n; int i = (int)t; t -= i; v3 a = k[std::max(i - 1, 0)], b = k[i], d = k[i + 1], e = k[std::min(i + 2, n)]; return (b * 2 + (d - a) * t + (a * 2 - b * 5 + d * 4 - e) * (t * t) + (b * 3 - a - d * 3 + e) * (t * t * t)) * .5f; }
-static std::vector<Key> body_() { return {{.0f, .60f, .48f, X, ZB + .04f}, {.55f, .565f, .46f, X, ZB + .02f}, {.80f, .505f, .430f, X, ZB}, {1.02f, .450f, .400f, X, ZB - .01f}, {1.25f, .395f, .37f, X + .01f, ZB - .02f}, {1.44f, .340f, .33f, X + .02f, ZB - .03f}, {1.58f, .255f, .27f, X + .02f, ZB - .03f}, {1.655f, .10f, .12f, X + .02f, ZB - .02f}}; }
+static std::vector<Key> body_() { return {{.0f, .60f, .48f, X, ZB + .04f}, {.55f, .565f, .46f, X, ZB + .02f}, {.80f, .505f, .430f, X, ZB}, {1.02f, .450f, .400f, X, ZB - .01f}, {1.25f, .395f, .37f, X + .01f, ZB - .02f}, {1.44f, .340f, .33f, X + .02f, ZB - .03f}, {1.55f, .235f, .25f, X + .02f, ZB - .03f}, {1.615f, .10f, .12f, X + .02f, ZB - .02f}}; }
 static uint32_t glowC(uint32_t c) { return PASS ? 0x000000 : 0x000000; }
 // ---- the door and the frame he carries it on
 static void doorOld(float hw, float H, float open) { Mat w = mat(WOOD, 0x40362c, 0x64563f, .45f, 26), fw = mat(WOOD, 0x342b24, 0x564a3a, .4f, 24), ir = mat(IRON, 0x40342c, 0x6a3a22, .4f, 20);
@@ -21,7 +21,7 @@ static void doorOld(float hw, float H, float open) { Mat w = mat(WOOD, 0x40362c,
   v3 g[3] = {{-hw - .02f, H * .80f, -.12f}, {-hw * 1.35f, H * .45f, -.24f}, {-hw + .05f, H * .92f, -.10f}}; if (PASS) { lamp(W(g[0]), 0xffffff, 2.4f, 2.6f, 1, 5); lamp(W(g[1]), 0xffffff, 1.2f, 1.7f, 1, 5); lamp(W(g[2]), 0xffffff, .8f, .9f, 1, 5); } else lamp(W({-.10f, H * .78f, -.95f}), 0xffd8a8, 2.2f, 1.6f, 0); }
 #include "dress.h"
 static int DREND = 0;
-static void doorway() { v3 o = {.07f, .80f, ZB + .36f}; M3 R = turn(0, 8, -7); const float hw = .30f, H = 1.24f; at(o, R, [&] { doorOld(hw, H, 30); dress(hw, H); DREND = NID;
+static void doorway() { v3 o = {.07f, .88f, ZB + .36f}; M3 R = turn(0, 8, -7); const float hw = .30f, H = 1.24f; at(o, R, [&] { doorOld(hw, H, 30); dress(hw, H); DREND = NID;
     // the fingers of whatever holds it from the other side
     Mat sk = mat(SKIN, 0x8a8478, 0xaca595, .3f, 30); at({hw, 0, -.012f}, yaw(-30), [&] { for (int f = 0; f < 4; f++) { float y = 1.150f - .027f * f, L = f == 3 ? .8f : 1; v3 a = {-.605f, y, .030f}, b = {-.612f - .012f * L, y + .002f, -.030f}, c = {-.560f - .02f * (1 - L), y - .006f, -.040f}, d = {-.505f - .03f * (1 - L), y - .014f, -.030f}; Obj &q = add((a + d) * .5f, .10f, sk, [=](v3 p) { float e = cone(p, a, b, .0100f, .0098f); e = smin(e, cone(p, b, c, .0098f, .0088f), .004f); return smin(smin(e, cone(p, c, d, .0086f, .0062f), .003f), len(p - c) - .0100f, .004f); }); q.k = .6f; q.paint = [=](Sf &s) { v3 r = s.q - d; float u = r.x / .012f, v = r.y / .0062f; if (u * u + v * v < 1 && r.z < 0) s.al = hex(0x2a221c); for (v3 g : {b, c}) s.ln = fmaxf(s.ln, .5f * ss(.4f, .2f, fabsf(fr(len(s.q - g) / .004f) - .5f)) * ss(.014f, .008f, len(s.q - g))); }; } }); });
   // the carrying frame: two poles up his back, a yoke and a foot bar, lashed to the door's own posts
@@ -76,8 +76,8 @@ static void him4() { auto A = body_(); Hood O{{X - .075f, 1.515f, ZB - .42f}, -.
   CLOTHS.push_back(&lay4(X, A, {11, .044f, 3.3f, 1.44f, .6f, .8f, .8f}, {2, 4, 0x4a4638, 0x645e4c, 0x3a4640}, Q, .022f, .007f, .815f, 1.42f, 1.1f, .010f, nullptr, clear_(O)));
   CLOTHS.push_back(&lay4(X, A, {10, .034f, 6.1f, 1.50f, .8f, .9f, .8f}, {1, 2, 0x2e2a30, 0x443c44, 0x7a6a44}, Q, .044f, .009f, .955f, 1.48f, 1.2f, .024f, nullptr, clear_(O)));
   CLOTHS.push_back(&lay4(X, A, {9, .025f, 8.1f, 1.44f, .8f, .8f, .7f}, {0, 5, 0x1e2024, 0x30343a, 0x5a4a38}, Q, .062f, .006f, 1.09f, 1.41f, 1.4f, .036f, nullptr, clear_(O)));
-  CLOTHS.push_back(&lay4(X, A, {8, .030f, 2.2f, 1.60f, 1.0f, .9f, .8f}, {3, 0, 0x38322c, 0x504840, 0x625848}, Q, .108f, .011f, 1.165f, 1.84f, .55f, .046f, nullptr, clear_(O)));
+  CLOTHS.push_back(&lay4(X, A, {8, .030f, 2.2f, 1.60f, 1.0f, .9f, .8f}, {3, 0, 0x38322c, 0x504840, 0x625848}, Q, .086f, .011f, 1.165f, 1.84f, .55f, .046f, nullptr, clear_(O)));
   { v3 c = hoodP(O, V(.012f, -.010f, -.060f)); Obj &g = add(c, .17f, mat(GLOW, 0, 0), [=](v3 p) { v3 q = rotX(rotY(p - O.c, O.a), O.b) - V(.012f, -.010f, -.050f); return box(q, V(.10f, .15f, .002f)); }); g.shad = false; g.pen = 0; name_("hood"); if (PASS) lamp(hoodP(O, V(-.02f, -.02f, -.135f)), 0xffffff, .55f, .24f, 0); }
   inside(); straps_(A, hd);
-  Mat sk = mat(SKIN, 0x8e897c, 0xb4ad9c, .3f, 32); for (int i : {0, 1}) { HandP H = place(i, X, .235f, .080f, .070f, V(.30f, -.32f, -1), V(.05f, 1, -.35f), 1.5f, 4, 1.12f, SPR, i ? LU1 : LU0, 12); inked(H, sk, 0); FRONT.push_back(OB.back()->id); sleeve6(H, V(X + (i ? 1 : -1) * .300f, 1.12f, ZB - .15f), .125f, .056f, i ? fab(0x4a4638, 0x645e4c) : fe, 41 + i, .018f); FRONT.push_back(OB.back()->id); }
+  Mat sk = mat(SKIN, 0x8e897c, 0xb4ad9c, .3f, 32); for (int i : {0, 1}) { HandP H = place(i, X, .235f, .080f, -.005f, V(.30f, -.32f, -1), V(.05f, 1, -.35f), 1.5f, 4, 1.12f, SPR, i ? LU1 : LU0, 12); inked(H, sk, 0); FRONT.push_back(OB.back()->id); sleeve6(H, V(X + (i ? 1 : -1) * .300f, 1.12f, ZB - .15f), .125f, .056f, i ? fab(0x4a4638, 0x645e4c) : fe, 41 + i, .018f); FRONT.push_back(OB.back()->id); }
   if (PASS) lamp({X, .95f, ZF - .30f}, 0xffffff, .55f, .75f, 1, 4); else front(0xffd0a0, .62f); }
