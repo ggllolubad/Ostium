@@ -6,10 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd l4_half python3 art/process/handover/trophies_src/low_shrine.py church /tmp/shots/l4_half low_half half 2.0
-cmd l4_start python3 art/process/handover/trophies_src/low_shrine.py church /tmp/shots/l4_start low_start start 2.0
-cmd l4_full python3 art/process/handover/trophies_src/low_shrine.py church /tmp/shots/l4_full low_full full 2.0
-cmd l5_half python3 art/process/handover/trophies_src/low_shrine.py top /tmp/shots/l5_half half 2.0
-cmd l5_start python3 art/process/handover/trophies_src/low_shrine.py top /tmp/shots/l5_start start 2.0
-cmd l5_full python3 art/process/handover/trophies_src/low_shrine.py top /tmp/shots/l5_full full 2.0
-cmd l5_near python3 art/process/handover/trophies_src/low_shrine.py near /tmp/shots/l5_near 2.0
+cmd bag_last CASES="drowned:fire coast:way foundry:over rime:many garden:dead" bash art/process/render/film.sh stills tests/bag_shot.gd bag_last 1280x960 2560x1080 1920x1080:vulkan
+cmd bag_tests3 bash art/process/render/tests.sh bag3 900 bag_test camp_test key_walk_test road_test
