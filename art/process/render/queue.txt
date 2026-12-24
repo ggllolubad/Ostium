@@ -2,29 +2,28 @@
 #   room <room>                    a fight room, 3.5 rays per unit, all three layers and its lights
 #   figures [--px 1.5] <key>...    foes from their scripts (figures_dense.py --redrawn)
 #   keepers <ky_x|folk_x>...       the abbey's people        event <id>...   event pictures
-#   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
+#   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    look events <id>...   an event as the player sees it    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-room sky_gate
-room sky_throne
-room sky_boss
-room sky_choir
-room sky_ruins
-room hive_brood
-room pits_vent
-room rime_breach
-room rime_crevasse
-room fleet_deck
-room fleet_hold
-room hive_boss
-room rime_hall
-room pyre_boss
-room pyre_crypt
-room mire_drown
-room stair
-room ossuary
-room belfry
-room brine_grotto
-room coast_cove
-room garden_boss
-room silence_shrine
+look events cocooned_knight bog_offering eel_nest coast_false_light fleet_paymaster starving_survivor
+event rime_hanging_climber
+event barrow_paid_mourner
+event abandoned_anvil
+event baths_anointing_room
+event baths_scalding_font
+event canary_cage
+event confession_fire
+event drowned_chapel
+event fairy_ring
+event fleet_loaded_gun
+event foundry_shift_bell
+event lightning_rod
+event mire_hags_washing
+event mire_punt
+event pyre_ash_reader
+event pyre_unfinished_saint
+event rime_meltwater_font
+event steam_vent
+event storm_capacitor
+event unburnt_relic
+event wreck_hold
