@@ -6,4 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd campset5 JOBS=4 python3 tools/art/camp_set.py --px 2.0 --out /tmp/shots/campset2 satchel whetstone rl_field_kettle
+cmd mfin_fig python3 tools/art/merchant/man.py final fig
+cmd mfin_table python3 tools/art/merchant/man.py final table
