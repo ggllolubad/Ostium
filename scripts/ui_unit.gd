@@ -38,6 +38,8 @@ const SHADOW_SH := preload("res://shaders/unit_shadow.gdshader")
 const SHADOW_BOX := Vector2(1200, 520)   # long low-light shadows must fade out inside it, never end on a straight edge
 ## Display px per stored Living Ink rig px: the rooms' camera draws figures at 0.2971 of rig px, stored at 0.6.
 const LI_DISPLAY := 0.2971 / 0.6 * 1.18
+## The vial hangs this far below the feet (board px): the floor with the figure's shadow and contact shows between (2026-12-23).
+const PLATE_DROP := 13.0
 const MAX_RISE := 400.0   # display px a figure may stand above its feet
 var vial: UnitVial = null   # what is read under the figure
 var effects: Control
