@@ -256,6 +256,7 @@ def garden(S):
             o[m] = (H * v)[m]; a += w_
         return p + n * (o[:, None] - 6)
     p = np.vstack([rim_(up, True, 3), rim_(lo, False, 8)])
+    p[:, 1] = np.where(p[:, 1] < 108, 108 - 8 * (1 - np.exp(-(108 - p[:, 1]) / 8)), p[:, 1])      # clear of the header's paper
     s = Sheet(-46, 84, 1706, 868, S, 20); s.al = s.poly(p); stl = limb(None, (20, 520), (-44, 556), 22, 15, 2, .1)[1]; s.al = np.maximum(s.al, s.poly(stl))
     for x, y, r_ in ((640, 98, 30), (30, 650, 30), (1550, 716, 34), (940, 930, 34), (1300, 98, 24), (700, 116, 16)): s.al *= 1 - sst(1, -1, np.hypot(s.X - x, s.Y - y) - r_ - 5 * np.abs(np.sin(np.arctan2(s.Y - y, s.X - x) * 5)))
     e = s.edge(); P1, P2 = s.pen(2), s.pen(3); mid = spline([(-20, 530), (300, 556), (700, 500), (1100, 528), (1616, 514)], 30); P1.line(mid, 13, 1, .3, .3); st = np.r_[0, np.cumsum(np.hypot(*np.diff(mid, axis=0).T))]
