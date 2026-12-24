@@ -59,7 +59,7 @@ var busts := {}                # hero index -> where their portrait is
 
 static var _things := {}
 ## Floors that were looked at with cards on them, and hold. Every other drawn floor waits (art/process/handover/end_of_fight_and_camp.md); --all-floors shows them.
-const SEEN := ["belfry", "barrow_mound", "brine_grotto", "throne__drowned_king"]
+const SEEN := ["belfry", "barrow_mound", "brine_grotto", "throne__drowned_king", "nave", "stair", "ossuary", "barrow_hall", "barrow_tomb", "baths_furnace", "baths_pool", "coast_cliffs", "coast_cove", "fleet_deck", "fleet_hold", "foundry_floor", "foundry_mould"]
 
 # ================================================================== whether, and the way in
 static func on(r: String) -> bool:
