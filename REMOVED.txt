@@ -1,0 +1,14 @@
+assets/art/rigs_li/obsidian_maiden/foot_f_rim.webp.import
+assets/art/rigs_li/obsidian_maiden/foot_n_rim.webp.import
+assets/art/rigs_li/obsidian_maiden/forearm_f_rim.webp.import
+assets/art/rigs_li/obsidian_maiden/forearm_f_rim2.webp.import
+assets/art/rigs_li/obsidian_maiden/forearm_n_rim.webp.import
+assets/art/rigs_li/obsidian_maiden/hand_f_rim.webp.import
+assets/art/rigs_li/obsidian_maiden/shin_f_rim.webp.import
+assets/art/rigs_li/obsidian_maiden/shin_f_rim2.webp.import
+assets/art/rigs_li/obsidian_maiden/shin_n_rim.webp.import
+assets/art/rigs_li/obsidian_maiden/shin_n_rim2.webp.import
+assets/art/rigs_li/obsidian_maiden/thigh_f_rim.webp.import
+assets/art/rigs_li/obsidian_maiden/thigh_n_rim.webp.import
+assets/art/rigs_li/obsidian_maiden/upperarm_f_rim.webp.import
+assets/art/rigs_li/obsidian_maiden/upperarm_n_rim.webp.import
