@@ -54,7 +54,7 @@ static H map(v3 p) { H h = {99, 0};
     if (p.z < 5.f) { float e = (-3.02f - .13f * (p.z - 3) - p.x + .22f * sinf(p.y * 1.3f + 1) - .10f * p.y) * -.8f; float a = fmaxf(e, fabsf(p.z - 3.5f) - .55f); v3 q = V(p.x, p.y, p.z); float l = smax(-(p.x * -1 - 2.86f - .22f * sinf(p.y * 1.45f + .6f) - .22f * ss(1.2f, 0, p.y) + .42f * ss(1.6f, 2.7f, p.y)) * .85f, fabsf(p.z - 3.6f) - .5f, .3f); (void)a; put(h, l > .7f ? l - .45f : (l - .6f * iceWall(q, UP, .5f, .5f, 9, .5f)) * .8f, 2000 + FORE_ICE);
       float ly = 2.74f + .10f * sinf(p.x * 1.3f) + .07f * sinf(p.x * 3.7f + 1) + .14f * ss(.8f, 3, fabsf(p.x)) * -1; float lp = smax(ly - p.y, fabsf(p.z - 3.55f) - .38f, .16f); put(h, lp > .5f ? lp - .3f : (lp - .05f * ns(p * 3) - .4f * iceWall(p, UP, .4f, .6f, 3, .4f)) * .8f, 2000 + FORE_ICE);
       if (p.y > 1.7f) put(h, icicles(p, V(-2.9f, 2.70f, 3.34f), V(3.4f, 2.72f, 3.34f), .115f, .46f, 5), 2000 + ICICLE);
-      float g = ell(p - V(2.75f, -.35f, 3.9f), V(1.15f, .95f, .7f)); if (g < .5f) { v3 qq = p; Crust c = crustPlates(qq, .34f, 3); g -= c.out * .8f; g *= .7f; } else g -= .2f; put(h, g, 2000 + GLASS); }
+      float g = ell(p - V(4.35f, -.35f, 3.9f), V(1.15f, .95f, .7f)); if (g < .5f) { v3 qq = p; Crust c = crustPlates(qq, .34f, 3); g -= c.out * .8f; g *= .7f; } else g -= .2f; put(h, g, 2000 + GLASS); }
     if (VIS == 4) return h; }
   if (VIS & 1) {
     float aL = wallL(p), aR = wallR(p), a = fminf(aL, aR); if (a > 1.35f) put(h, a - .85f, ICE); else { bool L = aL < aR; v3 q = L ? onto(wallL, p, aL) : onto(wallR, p, aR); float top = p.y - 13.f - .8f * ns(V(p.x * .3f, 0, p.z * .3f)); put(h, smax(a - relief(q), 0 > top ? top * .8f : top, .2f) * .9f, ICE); }

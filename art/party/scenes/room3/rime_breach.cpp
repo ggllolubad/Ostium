@@ -69,7 +69,7 @@ static H map(v3 p) { H h = {99, 0}; int ir;
     if (p.z < 5.6f) { v3 q = p - V(-2.98f, 0, 3.95f); float d = pole(p, V(-3.02f, -.3f, 3.95f), V(-2.93f, 2.62f, 3.95f), .20f, 3); float al, b = timber(p, V(-5.2f, 2.68f, 3.9f), V(-1.25f, 2.76f, 3.98f), .34f, .30f, 0, 1, 2, al); d = fminf(d, b); d = fminf(d, timber(p, V(-2.95f, 1.75f, 3.95f), V(-2.05f, 2.62f, 3.97f), .16f, .16f, 0, 0, 4, al)); (void)q; put(h, d * .85f, 2000 + FPROP);
       if (p.y > 1.6f) put(h, icicles(p, V(-4.f, 2.56f, 3.78f), V(-1.45f, 2.60f, 3.82f), .13f, .5f, 3), 2000 + ICICLE);
       v3 pc = p - V(0, .03f, 0); if (p.y > 2.7f) { float c = fmaxf(box(rotZ(p - V(-3.2f, 2.88f, 3.94f), -.02f), V(1.9f, .05f, .17f), .05f), .0f + -1) + .03f * ns(p * 4); put(h, c * .8f, 2000 + SNOW); } (void)pc;
-      float g = ell(p - V(2.95f, -.30f, 3.95f), V(1.2f, 1.02f, .75f)); if (g < .5f) { Crust c = crustPlates(p, .36f, 5); g = (g - c.out * .9f) * .7f; } else g -= .2f; put(h, g, 2000 + GLASS); } else put(h, p.z - 5.f, 2000 + GLASS);
+      float g = ell(p - V(4.45f, -.30f, 3.95f), V(1.2f, 1.02f, .75f)); if (g < .5f) { Crust c = crustPlates(p, .36f, 5); g = (g - c.out * .9f) * .7f; } else g -= .2f; put(h, g, 2000 + GLASS); } else put(h, p.z - 5.f, 2000 + GLASS);
     if (VIS == 4) return h; }
   if (VIS & 1) {
     float fa = face(p), a = air(p); float cav = 9, rim = 9; if (p.z > 17.5f && p.y > 4 && p.y < 7.6f) for (auto &c : AD) { float r, d = adit(p, c, r); cav = fminf(cav, d); rim = fminf(rim, r); }

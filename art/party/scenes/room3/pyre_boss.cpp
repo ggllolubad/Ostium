@@ -63,7 +63,7 @@ static H map(v3 p) { H h = {99, 0};
   return h; }
 static float shaftat(v3 p) { return .8f; }
 static const Lamp LAMPS[] = {
-  {{AX, 4.2f, AZ + 4.4f}, {.94f, .95f, .97f}, 11.f, 17, 1},                       // the lancets, all together
+  {{AX, 4.2f, AZ + 4.4f}, {.94f, .95f, .97f}, 8.f, 17, 1},                       // the lancets, all together
   {{PX_ - .4f, 1.5f, PZ_ - .9f}, {.84f, .87f, .92f}, 3.6f, 9, 1},                  // the day on the pyre, thrown back
   {{-6.9f, 4.f, 9.4f}, {.68f, .72f, .80f}, 1.8f, 8.f, 1}, {{-5.3f, 2.6f, 17.4f}, {.68f, .72f, .80f}, 2.f, 4.5f, 0},
   {{-.8f, 3.4f, 2.8f}, {.72f, .70f, .75f}, .8f, 17, 0},
@@ -78,7 +78,7 @@ static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; WS w = wall(
     case STEP_: case TOMBM: stoneS(s, Block{0, 9, .8f, .3f, 0, 0}, p); s.al = s.al * 1.1f; break;
     case FLOOR: { float pr = len2(p.x - PX_, p.z - PZ_), an = atan2f(p.x - PX_, p.z - PZ_); Block f = paving(p.x, p.z, .92f, 1.2f, .7f, 6); stoneSurf(s, f, p, hex(0x47454a), hex(0x6e6a6e), hex(0x605650), -9, 0, -9); s.wet = .6f; s.gl = 26; float ash = .06f * ss(.3f, .8f, ns(V(p.x * .5f, 5, p.z * .5f))) - .03f, k = pr < 2.9f ? 0 : ss(-.004f, .012f, ash - f.out); s.al = mix3(s.al, hex(0x8a878c), .7f * k); s.ln *= 1 - k;
       if (pr < 2.9f) { int rg = (int)floorf(pr / .48f); float n = 8 + 8 * rg, c = an / 6.283f * n + .5f * (rg & 1), g = fr(c), e = fminf(fminf(g, 1 - g) * 6.283f * pr / n, fminf(fr(pr / .48f), 1 - fr(pr / .48f)) * .48f); bool on = ((int)floorf(c) + rg) & 1; s.al = (on ? hex(0x8e8a8c) : hex(0x4a464e)) * (1 + .15f * fbm(p * 5.f, 3)); s.ln = .75f * ss(.014f, .005f, e); float so = ss(1.4f, 2.0f, pr + .4f * ns(p * 2.f)); s.al = mix3(hex(0xaaa6a8) * (.9f + .15f * ns(p * 8.f)), s.al, so); if (so < .5f) s.ln *= .3f; float br = ss(.30f, .1f, fabsf(pr - 2.1f + .3f * ns(p * 1.7f))); s.al = s.al * (1 - .65f * br); } break; }
-    case GLASS: { float side = w.k == 2 ? 1.f : .5f; float n = .5f + .5f * fbm(p * .7f, 3); s.al = mix3(hex(0xc6ccd4), hex(0xf4f6f8), n) * side; s.em = V(.04f, .04f, .04f); float u = w.u * 2.2f, a = fabsf(fr(u + p.y * 1.7f) - .5f), b = fabsf(fr(u - p.y * 1.7f) - .5f); if (fminf(a, b) < .035f && s.px < .03f) s.al = s.al * .55f; break; }
+    case GLASS: { float side = w.k == 2 ? 1.f : .5f; float n = .5f + .5f * fbm(p * .7f, 3); s.al = mix3(hex(0xc6ccd4), hex(0xf4f6f8), n) * side * .62f; s.em = V(.02f, .02f, .02f); float u = w.u * 2.2f, a = fabsf(fr(u + p.y * 1.7f) - .5f), b = fabsf(fr(u - p.y * 1.7f) - .5f); if (fminf(a, b) < .035f && s.px < .03f) s.al = s.al * .55f; break; }
     case FLAME: blackFlame(s, id0 >= 1000 ? .3f : p.z > 15 && p.x < 0 ? sat((p.y - 1.2f) / 2.f) : .3f); break;
     case WAX: s.al = mix3(hex(0xaca49a), hex(0xd8d0c4), .5f + .5f * ns(p * 20.f)); s.wet = .3f; break;
     case IRON: blackIron(s, .4f); break;

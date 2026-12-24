@@ -24,7 +24,7 @@ static const float CX0 = 4.6f, CZ0 = 13.6f, WR = 16.f, BX = 4.9f, BZ = 10.8f;   
 static const float TX1 = -3.3f, TX0 = -11.f, TZ = 13.2f;                               // the tower: its right corner, its left, its west face
 static const float GY[] = {3.1f, 6.1f, 9.3f};                                          // the galleries
 static void setup() {}
-static float gobo(v3 p) { float x = p.x + .46f * p.y - BX, z = p.z - .10f * p.y - BZ, a = atan2f(z, x), r = len2(x, z) / (1.75f + .35f * ns(V(cosf(a) * 2, sinf(a) * 2, 1)) + .22f * ns(V(cosf(a) * 6, sinf(a) * 6, 2))); return ss(1.10f, .84f, r); }
+static float gobo(v3 p) { float x = p.x + .46f * p.y - BX, z = p.z - .10f * p.y - BZ, a = atan2f(z, x), r = len2(x, z) / (1.75f + .35f * ns(V(cosf(a) * 2, sinf(a) * 2, 1)) + .22f * ns(V(cosf(a) * 6, sinf(a) * 6, 2))); return ss(1.22f, .52f, r); }
 static float tower(v3 p, int &k, float &u) { float fx = p.x - TX1, fz = TZ - p.z; float d = fmaxf(fx, fz); d = fmaxf(d, TX0 - p.x); k = fz > fx ? 0 : 1; u = k ? p.z : p.x; float bt = box(V(p.x - TX1 + .45f, 0, p.z - TZ - .15f), V(.62f, 9, .62f)) + .28f * ss(4.4f, 5.2f, p.y) + .30f * ss(8.f, 8.8f, p.y); if (bt < d) { d = bt; k = fabsf(p.x - TX1 + .45f) > fabsf(p.z - TZ - .15f) ? 3 : 2; u = k == 3 ? p.z : p.x; } return d; }
 static float doorF(v3 p) { return archRound(p.x + 6.55f, p.y, 1.02f, 1.75f); }
 static H map(v3 p) { H h = {99, 0};

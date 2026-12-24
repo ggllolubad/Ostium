@@ -68,9 +68,10 @@ static float shaftat(v3 p) { return .9f; }
 static const Lamp LAMPS[] = {
   {{.3f, 1.3f, 12.3f}, {.80f, .85f, .92f}, 5.5f, 13, 1},                        // the light, thrown up off the desk and the flags
   {{-.7f, 2.9f, 12.7f}, {.78f, .83f, .90f}, 2.6f, 6.f, 1},                       // round the grating
-  {{-.8f, 1.9f, 2.9f}, {.72f, .70f, .74f}, 1.0f, 13, 0}, {{-6.4f, 1.5f, 9.f}, {.50f, .46f, .58f}, .9f, 7, 0}, {{6.6f, 1.5f, 9.f}, {.50f, .46f, .58f}, .9f, 7, 0},
+  {{1.25f, 2.35f, 8.7f}, {.70f, .82f, .98f}, 5.2f, 6.5f, 1},                       // the shaft's light come round the pier: a cold edge on whoever stands at the right
+  {{-.8f, 1.9f, 2.9f}, {.72f, .70f, .74f}, .7f, 13, 0}, {{-6.4f, 1.5f, 9.f}, {.50f, .46f, .58f}, .9f, 7, 0}, {{6.6f, 1.5f, 9.f}, {.50f, .46f, .58f}, .35f, 7, 0},
 };
-#define NLAMP 5
+#define NLAMP 6
 static void stoneS(Sf &s, const Block &b, v3 q) { stoneSurf(s, b, q, hex(0x5a5658), hex(0x88827e), hex(0x7a6a5c), .4f, 0, -9); s.wet *= .5f; float so = ss(-.1f, .5f, ns(V(s.p.x * 1.4f, s.p.y * .5f, s.p.z * 1.4f) + V(3, 0, 0))); s.al = s.al * (1 - .4f * so); }
 static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; float dx, dz, px, pz; int i, j; cell(p, dx, dz, px, pz, i, j);
   switch (s.id) {

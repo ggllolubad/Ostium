@@ -16,6 +16,7 @@ enum { FLOOR = 1, WATER, POST, BEAM, ROOF, WALL, BENCH, KERB, LOG, FLAME, POT, C
 #define SUN_TOP 11.f
 #define SUN_SOFT 14.f
 #define SUNHIT(p) sunhit(p)
+#define GOBO(p) ragged(p)
 #define STEP .74f
 #define GBOX -8.4f, 8.4f, -.7f, 10.2f, 2.6f, 34.f
 #ifndef GCELL
@@ -29,7 +30,9 @@ enum { FLOOR = 1, WATER, POST, BEAM, ROOF, WALL, BENCH, KERB, LOG, FLAME, POT, C
 #define VOL_Z1 33.f
 static const float Z0 = 8.6f, DZ = 3.6f, PXX = 4.6f, WX = 8.f, WY = 3.4f, SL = .8f, GZ = 33.f;
 static bool sunhit(v3 p) { float k = 7.f - p.y; if (k < -1) return true; float x = p.x - .34f * k, z = p.z + .06f * k; return x > -5.7f && x < -2.3f && z > 13.9f && z < 18.3f; }
-static float shaftat(v3 p) { return p.y > 0 ? .55f + .3f * ns(p * V(1.2f, .4f, 1.2f)) : 0; }
+// the hole is where the snow broke through: no box
+static float ragged(v3 p) { float k = 7.f - p.y, x = (p.x - .34f * k + 4.f) / 1.7f, z = (p.z + .06f * k - 16.1f) / 2.2f; return ss(1.0f, .55f, len2(x, z) * .92f + .34f * ns(V(x * 1.6f, 1, z * 1.6f)) + .14f * ns(V(x * 4.5f, 1, z * 4.5f))); }
+static float shaftat(v3 p) { return p.y > 0 ? .50f + .55f * ns(V((p.x + .34f * p.y) * 2.1f, 1, p.z * 2.1f)) : 0; }
 static float splitX(float z) { return -2.35f + .30f * sinf(z * .55f + 1) + .13f * sinf(z * 1.7f) + .05f * sinf(z * 5.1f); }
 static float splitD(float x, float z) { float w = .26f + .09f * sinf(z * 1.1f + 2) + .05f * sinf(z * 3.9f), d = fabsf(x - splitX(z)) - w; d += .05f * ns(V(x * 4, 0, z * 4)); float b = fabsf(x - splitX(z) - (z - 10.6f) * .52f) - .07f; if (z > 10.4f && z < 13.2f && x > splitX(z)) d = fminf(d, b + .10f * ss(11.8f, 13.2f, z)); return d; }
 static float burn(v3 p) { return ss(-.9f, 2.6f, p.x + 1.5f * ns(p * V(.7f, .8f, .5f)) + .5f * ns(p * 2.3f)); }

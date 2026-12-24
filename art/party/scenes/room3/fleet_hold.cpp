@@ -59,7 +59,7 @@ static H map(v3 p) { H h = {99, 0};
     { v3 q = p - V(-1.05f, .17f, 8.05f); float r = len2(q.x, q.z), R = .15f + .10f * (q.y + .17f); float d = fmaxf(fabsf(r - R) - .012f, fabsf(q.y) - .17f); d = fminf(d, fmaxf(r - R, fabsf(q.y + .12f) - .02f)); put(h, d, M + WOODM); put(h, fmaxf(fabsf(r - R - .012f) - .006f, fabsf(fabsf(q.y) - .11f) - .018f), M + IRON); v3 w = rotX(q - V(0, .17f, 0), .9f); put(h, fmaxf(len2(len2(w.x, w.y) - .17f, w.z) - .009f, -w.y), M + IRON); }
     { v3 q = p - V(3.55f, .36f, 8.85f); if (len(q) > 1.f) put(h, len(q) - .8f, M + WOODM); else put(h, cask(rotY(q, .9f), .28f, .34f, .46f, k) * .8f, M + (k == 1 ? IRON : WOODM)); } { v3 q = p - V(4.6f, .34f, 9.6f); if (len(q) > 1.f) put(h, len(q) - .8f, M + WOODM); else put(h, cask(rotZ(rotY(q, -.3f), .25f), .26f, .32f, .43f, k) * .8f, M + (k == 1 ? IRON : WOODM)); } }
   return h; }
-static float shaftat(v3 p) { return p.y > 0 ? 1 : 0; }
+static float shaftat(v3 p) { float k = fmaxf(0, CEIL + 1.2f - p.y), x = (p.x + .10f * k - HX) / HWX, z = (p.z - .12f * k - HZ_) / HWZ; return p.y > 0 ? ss(1.08f, .30f, fmaxf(fabsf(x), fabsf(z)) + .40f * ns(V(x * 1.7f, 1, z * 1.7f))) * (.62f + .70f * ns(V(x * 3.1f, 2, z * 3.1f)) + .3f * ns(V(x * 8, 2, z * 8))) * (.45f + .75f * ss(-.2f, 3.f, p.y)) : 0; }      // rays, frayed at the sides
 static const Lamp LAMPS[] = {
   {{HX, .9f, 8.6f}, {.74f, .82f, .90f}, 1.7f, 9.5f, 1},           // the foot of the daylight, thrown back up off the snow
   {{HX + .2f, 2.6f, 9.0f}, {.70f, .79f, .88f}, 1.1f, 11, 1},
