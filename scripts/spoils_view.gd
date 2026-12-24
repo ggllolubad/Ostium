@@ -34,6 +34,9 @@ var light := {}
 var li: Image
 var rect := Rect2(-400, -125, 2400, 1250)      # what the floor's picture shows
 var ruler := false             # a ruler fell here: a thing of theirs lies above the cards, whole and in the light
+var rx := ""                   # which thing that is (rx_<ruler>), where it is not drawn into the floor itself
+var rx_t: SpoilsThing
+var rx_k := 1.0
 var pan := 0.0                 # how far the view has risen
 var purse: SpoilsThing
 var sum := {}
@@ -55,6 +58,7 @@ var cards: Array = []          # the cards laid out now
 var loot := {}                 # the pending entry's key -> SpoilsThing
 var coins: Array = []
 var gold_l: Label
+var gold_g: Control
 var busts := {}                # hero index -> where their portrait is
 
 static var _things := {}
@@ -75,6 +79,15 @@ static func room_of(n: Dictionary) -> String:
 				return r + "__" + String(k)
 	return r
 
+## The thing a ruler leaves where they fell (tools/art/items3d/rulers.py), "" when none did or it is not drawn yet.
+static func thing_of(n: Dictionary) -> String:
+	var e: Dictionary = Data.ENCOUNTERS[Run.room_for(n)]
+	if String(e.get("tier", "")) == "boss":
+		for k in e.get("enemies", []):
+			if String((Data.ENEMIES.get(String(k), {}) as Dictionary).get("tier", "")) == "boss" and SpoilsThing.known("rx_" + String(k)):
+				return "rx_" + String(k)
+	return ""
+
 ## The floor's picture loads while the fight is fought.
 static func want(r: String) -> void:
 	if on(r) and DisplayServer.get_name() != "headless":
@@ -84,7 +97,7 @@ static func want(r: String) -> void:
 static func open(run_ui: RunUI, s: Dictionary, n: Dictionary) -> SpoilsView:
 	var v := SpoilsView.new()
 	v.sum = s
-	v._stand(run_ui, room_of(n))
+	v._stand(run_ui, room_of(n), thing_of(n))
 	v._fall_in()
 	return v
 
@@ -97,13 +110,24 @@ static func again(run_ui: RunUI) -> SpoilsView:
 		return null
 	var v := SpoilsView.new()
 	v.paid = true
-	v._stand(run_ui, room_of(n))
+	v._stand(run_ui, room_of(n), thing_of(n))
 	v.floor_t.visible = true
 	v._furnish()
 	return v
 
-func _stand(run_ui: RunUI, r: String) -> void:
+func _stand(run_ui: RunUI, r: String, thing := "") -> void:
 	ui = run_ui
+	_order()
+	_ground(r, thing)
+	if ruler and not _choosing():
+		_risen(LIFT)
+	ui.add_child(self)
+	ui.move_child(self, 0)
+	ui.spoils = self
+	ui.visible = true
+
+## The floor of the room, its light, and the layers for what lies and what is written on it.
+func _ground(r: String, thing := "") -> void:
 	room = r
 	size = Vector2(1600, 1000)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -112,6 +136,9 @@ func _stand(run_ui: RunUI, r: String) -> void:
 	ruler = bool(J.get("ruler", false))
 	if J.has("rect"):
 		rect = Rect2(J.rect[0], J.rect[1], J.rect[2], J.rect[3])
+	if not ruler and thing != "" and rect.position.y <= -LIFT:      # the view can only rise where the floor's picture goes on
+		ruler = true
+		rx = thing
 	cam.read({"cx": J.at[0], "cz": float(J.at[1]) - 0.7264, "E": ground + 1.4256, "FL": 1400.0, "HZ": 500.0, "th": 0.0, "ph": 1.10})
 	var lt: Texture2D = load(DIR + r + "/light.png")
 	li = lt.get_image()
@@ -128,9 +155,6 @@ func _stand(run_ui: RunUI, r: String) -> void:
 	floor_t.visible = false
 	floor_t.set_meta("no_flair", true)
 	add_child(floor_t)
-	_order()
-	if ruler and not _choosing():
-		_risen(LIFT)
 	for k in 3:
 		var n := Node2D.new()
 		add_child(n)
@@ -143,7 +167,7 @@ func _stand(run_ui: RunUI, r: String) -> void:
 	var dusk := TextureRect.new()
 	var gr := Gradient.new()
 	gr.set_color(0, Color(0.03, 0.025, 0.03, 0.0))
-	gr.set_color(1, Color(0.03, 0.025, 0.03, 0.62))
+	gr.set_color(1, Color(0.03, 0.025, 0.03, 0.74))
 	var gt := GradientTexture2D.new()
 	gt.gradient = gr
 	gt.fill_from = Vector2(0, 0)
@@ -157,10 +181,6 @@ func _stand(run_ui: RunUI, r: String) -> void:
 	words.add_child(dusk)
 	Stage.bleed(dusk, Stage.LEFT | Stage.RIGHT | Stage.BOTTOM)
 	foot = _layer()
-	ui.add_child(self)
-	ui.move_child(self, 0)
-	ui.spoils = self
-	ui.visible = true
 
 func _layer() -> Control:
 	var c := Control.new()
@@ -208,10 +228,10 @@ func _fall_in() -> void:
 		return
 	# the fight without what is written over it, as it stands at this moment
 	going = true
-	var m: Node = ui.main
+	var m: Node = _main()
 	var hid := _bare(m)
 	visible = false
-	if ui.screen != null and is_instance_valid(ui.screen):
+	if ui.visible and ui.screen != null and is_instance_valid(ui.screen):
 		ui.screen.visible = false
 	m.board.visible = true
 	await get_tree().process_frame
@@ -291,6 +311,9 @@ func _arrive() -> void:
 		fall.queue_free()
 		fall = null
 	_furnish()
+	_begin()
+
+func _begin() -> void:
 	ui.show_map()               # which finds that the fight still owes something, and asks `step`
 
 ## Gone: the chart, the camp or the end of the descent is next.
@@ -315,8 +338,8 @@ func _say(t: String, at: Vector2, fs: int, f: FontFile, col := CREAM, al := HORI
 	l.position = at - Vector2(w * 0.5 if al == HORIZONTAL_ALIGNMENT_CENTER else (w if al == HORIZONTAL_ALIGNMENT_RIGHT else 0.0), 0)
 	return l
 
-## A soft dark on the ground under words that must read on snow as well as on slate.
-func _gloom(c: Vector2, sz: Vector2, a := 0.5) -> void:
+## A soft dark on the ground under words that must read on snow as well as on slate. It lies under the cards and things, never on them, and goes with the screen it was made for (`keep`: stays).
+func _gloom(c: Vector2, sz: Vector2, a := 0.88, keep := false) -> TextureRect:
 	var g := TextureRect.new()
 	g.texture = load("res://assets/art/ui/shop/light.png")
 	g.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -325,7 +348,21 @@ func _gloom(c: Vector2, sz: Vector2, a := 0.5) -> void:
 	g.self_modulate = Color(0.02, 0.018, 0.022, a)
 	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	g.set_meta("no_flair", true)
-	ui.screen.add_child(g)
+	marks.add_child(g)
+	if not keep:
+		_page().tree_exiting.connect(g.queue_free)
+	return g
+
+func _main() -> Node:
+	return ui.main
+
+## What this step's cards, words and buttons lie on; it goes when the step is over.
+func _page() -> Control:
+	return ui.screen
+
+## The company as the picture's foot shows it.
+func _people() -> Array:
+	return Run.r.heroes.map(func(h): return {"key": h.key, "name": String(h.name), "hp": int(h.hp), "max": Run.max_hp(h), "stress": int(h.stress), "dead": bool(h.dead), "level": int(h.level)})
 
 ## The view risen by so much: the floor, its light and the eye over it.
 func _risen(v: float) -> void:
@@ -334,6 +371,8 @@ func _risen(v: float) -> void:
 	light.rect = seen()
 	floor_t.position = light.rect.position
 	floor_t.size = light.rect.size
+	if rx_t != null:
+		rx_t.put(THING + Vector2(0, pan), rx_k * (1.0 + (NEARER - 1.0) * pan / LIFT))
 
 ## Where the floor's picture lies now: as the view rises it also goes nearer to the ruler's thing.
 func seen() -> Rect2:
@@ -349,10 +388,12 @@ func _rise() -> void:
 		_risen(LIFT)
 		purse.glide(to, purse.k * NEARER, purse.pic.modulate, 0.01)
 		gold_l.position.y += LIFT
+		gold_g.position.y += LIFT
 		return
 	var a := gold_l.position.y
+	var g := gold_g.position.y
 	purse.glide(to, purse.k * NEARER, purse.pic.modulate, 0.5, 0.0)
-	create_tween().tween_method(func(t: float): _risen(LIFT * t); gold_l.position.y = a + LIFT * t, 0.0, 1.0, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	create_tween().tween_method(func(t: float): _risen(LIFT * t); gold_l.position.y = a + LIFT * t; gold_g.position.y = g + LIFT * t, 0.0, 1.0, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 
 ## The purse lies at the left edge; with a ruler's thing above the cards a little higher, so that it is still seen when the view has risen.
 func _purse_at(risen: bool) -> Vector2:
@@ -375,16 +416,28 @@ func _thing(id: String, at: Vector2, k := 1.0, turn := 0.0) -> SpoilsThing:
 	t.lay(id, at, k, turn, lit(at), marks)
 	return t
 
+## The ruler's thing: whole between the picture's upper edge and the cards, and the best lit thing there.
+func _lay_rx() -> void:
+	var e := SpoilsThing.extent(rx)
+	rx_k = minf(minf(520.0 / e.x, 296.0 / e.y), 1.15)
+	rx_t = _thing(rx, THING, rx_k)
+	rx_t.pic.modulate = lit(THING).lerp(Color.WHITE, 0.45)
+	_risen(pan)
+
 func _furnish() -> void:
 	var n: Dictionary = Run.node(Run.r.at)
+	_gloom(Vector2(230, 42), Vector2(900, 190), 0.88, true)      # the words lie on snow as well as on slate
 	_say("Of %s  ·  %s" % [Run.world_name(), String(n.get("room_name", ""))], Vector2(24, 14), 24, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_LEFT, null, 900.0)
 	var line := "The ruler is slain." if String(n.get("tier", "")) == "boss" else ("The guardian falls." if String(n.get("tier", "")) == "guardian" else "The room is won.")
 	if int(sum.get("xp", 0)) > 0:
 		line += "   +%d experience" % int(sum.xp)
 	_say(line, Vector2(24, 46), 20, UiStyle.font_it, SOFT, HORIZONTAL_ALIGNMENT_LEFT, null, 900.0)
+	if rx != "":
+		_lay_rx()
 	_company()
 	var up := Vector2(0, pan - (120.0 if ruler else 0.0))
 	purse = _thing("purse_open", _purse_at(pan > 0.0), NEARER if pan > 0.0 else 1.0, 32.0)
+	gold_g = _gloom(Vector2(PILE.x, 789) + up, Vector2(300, 110), 0.88, true)
 	gold_l = _say("", Vector2(PILE.x, 772) + up, 30, UiStyle.font_sc, GILT)
 	if paid:
 		UiFeel.seen("gold", int(Run.r.gold))
@@ -410,13 +463,13 @@ func _pack_at(i: int) -> Array:
 
 func _pack(hero: int, i: int) -> void:
 	var at: Array = _pack_at(i)
-	var h: Dictionary = Run.r.heroes[hero]
+	var h: Dictionary = _people()[hero]
 	var who: Texture2D = load("res://assets/art/ui/portraits/%s_oval.png" % h.key)
 	var a := []
 	for k in 3:
 		var c := CardLie.new()
 		lying.add_child(c)
-		c.lay(ui.main, "", {"cam": cam, "at": _spot(at[0] + Vector2(k * 1.5, 0)) + Vector3(0, k * 0.0055, 0), "yaw": at[1] + [-0.05, 0.06, 0.0][k], "w": PACK_W, "light": light, "seed": hero * 7 + k, "wear": 0.5}.merged({"whose": who} if k == 2 else {}))
+		c.lay(_main(), "", {"cam": cam, "at": _spot(at[0] + Vector2(k * 1.5, 0)) + Vector3(0, k * 0.0055, 0), "yaw": at[1] + [-0.05, 0.06, 0.0][k], "w": PACK_W, "light": light, "seed": hero * 7 + k, "wear": 0.5}.merged({"whose": who} if k == 2 else {}))
 		a.append(c)
 	packs[hero] = a
 
@@ -477,7 +530,7 @@ func _key(p: Dictionary) -> String:
 func _loot_at(i: int, n: int) -> Array:
 	var mid := not _choosing()
 	var step := minf(300.0 if mid else 236.0, (980.0 if mid else 860.0) / maxf(1, n))
-	return [Vector2(806.0 + (i - (n - 1) / 2.0) * step, (655.0 if ruler else 540.0) if mid else (800.0 if ruler else 771.0)), mid]
+	return [Vector2(806.0 + (i - (n - 1) / 2.0) * step, (668.0 if ruler else 540.0) if mid else (800.0 if ruler else 771.0)), mid]
 
 ## How large it lies there: as large as its place allows, whatever its shape.
 func _loot_k(id: String, mid: bool, n: int) -> float:
@@ -510,7 +563,7 @@ func _fits(p: Dictionary) -> Array:
 func _company() -> void:
 	for c in foot.get_children():
 		c.free()
-	var hs: Array = Run.r.heroes
+	var hs := _people()
 	for i in hs.size():
 		var h: Dictionary = hs[i]
 		var x := 14.0 + 268.0 * i
@@ -535,7 +588,7 @@ func _company() -> void:
 		if h.dead:
 			_say("Fallen", Vector2(x + 112, 918), 24, UiStyle.font_bl, RED, HORIZONTAL_ALIGNMENT_LEFT, foot, 158.0)
 			continue
-		for b in [["hp", 921.0, float(h.hp) / Run.max_hp(h), "%d/%d" % [int(h.hp), Run.max_hp(h)]], ["stress", 948.0, float(h.stress) / 200.0, str(int(h.stress))]]:
+		for b in [["hp", 921.0, float(h.hp) / h.max, "%d/%d" % [h.hp, h.max]], ["stress", 948.0, float(h.stress) / 200.0, str(int(h.stress))]]:
 			var g := Panel.new()               # old glass, pale behind the liquid, as under the fighters
 			var sb := StyleBoxFlat.new()
 			sb.bg_color = Color(0.74, 0.68, 0.55, 0.42)
@@ -546,7 +599,7 @@ func _company() -> void:
 			g.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			g.set_meta("no_flair", true)
 			foot.add_child(g)
-			foot.add_child(InkBar.make(b[0], Vector2(x + 110, b[1]), Vector2(104, 24), b[2], true, b[0] == "hp" and int(h.hp) <= 0))
+			foot.add_child(InkBar.make(b[0], Vector2(x + 110, b[1]), Vector2(104, 24), b[2], true, b[0] == "hp" and h.hp <= 0))
 			_say(b[3], Vector2(x + 219, b[1]), 17, UiStyle.font_sc, CREAM if b[0] == "hp" else Color("cdb4e4"), HORIZONTAL_ALIGNMENT_LEFT, foot, 62.0)
 		var note := []
 		for t in sum.get("levels", []) + sum.get("injuries", []):
@@ -557,9 +610,10 @@ func _company() -> void:
 			_say(", ".join(note), Vector2(x + 112, 973), 16, UiStyle.font_it, RED if hurt else GILT, HORIZONTAL_ALIGNMENT_LEFT, foot, 170.0)
 
 func _turn_of(hero: int) -> void:
-	for i in Run.r.heroes.size():
+	var hs := _people()
+	for i in hs.size():
 		var o: Control = foot.get_node_or_null("bust%d" % i)
-		if o != null and not Run.r.heroes[i].dead:
+		if o != null and not hs[i].dead:
 			o.create_tween().tween_property(o, "modulate", Color.WHITE if i == hero else Color(0.66, 0.64, 0.64), 0.2)
 		var l: Label = foot.get_node_or_null("name%d" % i)
 		if l != null:
@@ -648,7 +702,7 @@ func _offer(p: Dictionary) -> void:
 			c.go(_spot(at) + Vector3(0, 0.002, 0), yaw, CARD_W * k, 0.42, true, 0.07 * i)
 		cards.append(c)
 		var rar := String(Data.CARDS[cid].get("rarity", "C"))
-		_gloom(at + Vector2(0, -216 * k + 4), Vector2(230, 64), 0.72)
+		_gloom(at + Vector2(0, -216 * k + 4), Vector2(300, 96))
 		_say({"C": "common", "U": "uncommon", "R": "rare", "L": "legendary", "X": "path card", "N": "neutral", "W": "of this world"}.get(rar, ""), at + Vector2(0, -216 * k - 10), 20, UiStyle.font_sc, GILT if rar in ["R", "L"] else CREAM, HORIZONTAL_ALIGNMENT_CENTER, ui.screen)
 		# the real card stands ready where this one comes up to: it takes the pointer, and is seen once it is there
 		var sc := 1.75 * k
@@ -661,7 +715,7 @@ func _offer(p: Dictionary) -> void:
 			_next())
 		_ready_card(cv, c, Rect2(r.position, r.size))
 		if not bs.is_empty():
-			_gloom(Vector2(at.x, 711), Vector2(250, 62), 0.72)
+			_gloom(Vector2(at.x, 711), Vector2(320, 92))
 			var b := ui._btn("Replace a Basic", Vector2(at.x - 80, 698), Vector2(160, 26), func(): ui._swap_for_basic(p, h, kind, picks, cid, _next), null,
 				"Take %s and replace %s with it. The deck stays at %d cards." % [Data.CARDS[cid].name, ("a " + Data.CARDS[bs[0]].name) if bs.size() == 1 else "one Basic card", h.deck.size()])
 			_word_button(b, 19, true)
@@ -710,6 +764,7 @@ func _move_up() -> void:
 			for k in a.size():
 				a[k].go(_spot(at[0] + Vector2(k * 1.5, 0)) + Vector3(0, k * 0.0055, 0), at[1] + [-0.05, 0.06, 0.0][k], PACK_W, 0.3)
 			var nm := String(Run.r.heroes[p.hero].name).get_slice(" ", 0)
+			_gloom(at[0] + Vector2(0, 102), Vector2(260, 84))
 			_say(("%s is next" if i == 0 else "then %s") % nm, at[0] + Vector2(0, 90), 18, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER, ui.screen)
 			i += 1
 
@@ -794,7 +849,7 @@ func _loot_words() -> void:
 		var f := _facts(p)
 		var big: bool = a[1]
 		var y: float = a[0].y + ((86.0 if ruler else 118.0) if big else 48.0)
-		_gloom(Vector2(a[0].x, y + (44 if big else 30)), Vector2(330, 150) if big else Vector2(270, 104))
+		_gloom(Vector2(a[0].x, y + (44 if big else 30)), Vector2(400, 190) if big else Vector2(330, 140), 0.88)
 		var nm := _say(f[0], Vector2(a[0].x, y), 26 if big else 20, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, ui.screen, 300.0)
 		var w := 284.0 if big else minf(226.0, 860.0 / maxf(1, ls.size()) - 12.0)
 		var ln := _lines(f[1], Vector2(a[0].x, y + (32 if big else 22)), 19 if big else 17, w, 6 if big else (1 if ruler else 2))
@@ -883,6 +938,7 @@ func _foot_buttons(p: Dictionary) -> void:
 		var picks: Array = p.picks
 		var nb := ui._btn("Take nothing", Vector2(1230, 850), Vector2(150, 34), func(): Telemetry.offer(h, String(p.kind), picks, ""); _next())
 		_word_button(nb, 21, true)
+		_gloom(Vector2(1306, 868), Vector2(260, 84), 0.8)
 		if p.kind == "card":
 			var ok := Run.can_strike(h)
 			var sb := ui._btn("Strike one instead", Vector2(1396, 850), Vector2(196, 34), func():
@@ -891,6 +947,7 @@ func _foot_buttons(p: Dictionary) -> void:
 				ui.show_map(), null,
 				"Take no card; remove one card from %s's deck instead." % h.name if ok else "%s's deck is down to %d cards: nothing more can be struck." % [h.name, Run.MIN_DECK])
 			_word_button(sb, 21, true)
+			_gloom(Vector2(1494, 868), Vector2(320, 84), 0.8)
 			sb.disabled = sb.disabled or not ok
 	elif p.kind == "talent":
 		return                       # a level is chosen before the company goes on

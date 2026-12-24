@@ -58,6 +58,14 @@ static func _sprite(s: Sprite2D, t: Texture2D, o: Array, w: Array) -> void:
 	s.scale = s.get_meta("s")
 	s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
+## Moved with the ground it lies on, as the eye moves.
+func put(at: Vector2, size_k: float) -> void:
+	_at = at
+	k = size_k
+	position = at
+	scale = Vector2(k, k)
+	_follow()
+
 func _follow() -> void:
 	if shade == null:
 		return

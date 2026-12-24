@@ -3669,7 +3669,15 @@ var spoils := {}
 ## weighted by depth), deterministic per room; `done` runs after the last hero.
 func _spoils_steps(done: Callable) -> void:
 	spoils = {}
+	var f: Dictionary = Data.CRYPT.fights[crypt_pos] if crypt else Data.ENCOUNTERS[encounter_idx]
+	var r := String(f.get("room", "nave"))
+	if SpoilsView.on(r):             # on the floor of the room, as in a descent
+		SpoilsHall.open_hall(self, r, ("The crypt  ·  " if crypt else "The Gauntlet  ·  ") + String(f.get("name", "")), _spoils_picks, done)
+		return
 	_spoils_step(0, done)
+
+func _spoils_picks(hi: int) -> Array:
+	return _reward_picks(s.heroes[hi].key, (encounter_idx if not crypt else 900 + crypt_pos) * 31 + hi * 7 + attempt)
 
 func _spoils_step(hi: int, done: Callable) -> void:
 	if hi >= s.heroes.size():
@@ -3726,7 +3734,7 @@ func _spoils_step(hi: int, done: Callable) -> void:
 		l.size = Vector2(270, 32)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		overlay.add_child(l)
-	var picks := _reward_picks(key, (encounter_idx if not crypt else 900 + crypt_pos) * 31 + hi * 7 + attempt)
+	var picks := _spoils_picks(hi)
 	var sc := 1.75
 	var cw: float = UiCard.W * sc
 	var gap := 48.0

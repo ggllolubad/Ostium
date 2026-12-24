@@ -1,6 +1,6 @@
 extends SceneTree
 ## Pictures of the end of a fight on the floor of its room (scripts/spoils_view.gd), out of a real run:
-##   godot --path . --script res://tests/spoils_shot.gd -- <out dir> <case> [case ...]      case: room[:what[:party]]     what: plain (cards, gear, rune), loot (nothing but things), elite, talent, four, ruler
+##   godot --path . --script res://tests/spoils_shot.gd -- <out dir> <case> [case ...]      case: room[:what[:party[:ruler]]]     what: plain (cards, gear, rune), loot (nothing but things), elite, talent, four, ruler
 ## Saves <room>_<what>_0 (just fought), _fall1.._fall3 (the camera on its way), _a (it lies there), _hover, _b (the next hero), _c (everybody has chosen).
 var m: Node
 var out := ""
@@ -30,11 +30,43 @@ func _initialize() -> void:
 		if not c.begins_with("--"):          # --all-floors is for the view itself
 			await shoot(c)
 	quit()
+## The crypt's own way out of a fight (scripts/spoils_hall.gd).
+func crypt(room: String) -> void:
+	m.hub.visible = false
+	m.run_ui.visible = false
+	m.crypt = true
+	m.party = ["bulwark", "hexweaver", "vessel"]
+	m.crypt_pos = 0 if room == "crypt_stair" else 2
+	m._build_crypt_fight()
+	await wait(3.0)
+	for e in m.s.enemies.duplicate():
+		if m.unit_views.has(e.id):
+			m.unit_views[e.id].queue_free()
+			m.unit_views.erase(e.id)
+	m.s.enemies = []
+	m.s.outcome = "victory"
+	m._spoils_steps(func(): print("the hall is done: ", m.spoils))
+	await wait(3.0)
+	await snap(room + "_crypt_a")
+	var v = m.overlay
+	if not v is SpoilsHall:
+		print("no floor for ", room)
+		return
+	for k in 3:
+		(v.page.get_children().filter(func(x): return x is UiCard)[0] as UiCard).reward_cb.call()
+		await wait(1.0)
+		if k == 0:
+			await snap(room + "_crypt_next_a")
+	m._clear_overlay()
+	m.crypt = false
 func shoot(c: String) -> void:
 	var f := c.split(":")
 	var room: String = f[0]
 	var what: String = f[1] if f.size() > 1 else "plain"
-	var tag := room + "_" + what
+	if what == "crypt":
+		await crypt(room)
+		return
+	var tag := room + "_" + what + ("_" + f[3] if f.size() > 3 else "")
 	SaveIO.remove(Run.meta_path())
 	Run.meta_load()
 	m.hub.visible = false
@@ -47,7 +79,7 @@ func shoot(c: String) -> void:
 	seed(7)
 	Run.r.seed = 4242
 	var keys: Array = ["bulwark", "hexweaver", "vessel", "billman"] if what == "four" else ["bulwark", "hexweaver", "vessel"]
-	if f.size() > 2:
+	if f.size() > 2 and f[2] != "":
 		keys = Array(f[2].split(","))
 	var names := ["Gunnhild", "Isaut of the Gate", "Bede", "Torvald of No House"]
 	while Run.r.heroes.size() < keys.size():
@@ -65,6 +97,8 @@ func shoot(c: String) -> void:
 	n.type = {"ruler": "boss", "elite": "elite", "four": "elite"}.get(what, "combat")
 	n.tier = {"ruler": "boss", "elite": "elite", "four": "elite"}.get(what, "foe")
 	for i in Data.ENCOUNTERS.size():
+		if f.size() > 3 and not (Data.ENCOUNTERS[i].get("enemies", []) as Array).has(f[3]):
+			continue
 		if String(Data.ENCOUNTERS[i].get("room", "")) == room and (String(Data.ENCOUNTERS[i].tier) == String(n.tier) or not n.has("room")):
 			n.room = i
 			if String(Data.ENCOUNTERS[i].tier) == String(n.tier):

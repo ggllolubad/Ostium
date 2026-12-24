@@ -27,6 +27,7 @@ func _initialize() -> void:
 	await reload()
 	await guardian()
 	await ruler()
+	await hall()
 	await switched_off()
 	await same_as_sheets()
 	SaveIO.remove(Run.meta_path())
@@ -216,8 +217,49 @@ func ruler() -> void:
 	await won("boss", [{"kind": "relic"}, {"kind": "gear"}])
 	Run.r.outcome = "victory"
 	ok(ui.spoils != null and Run.r.pending.size() == 2, "a ruler's spoils lie there")
+	var at: Dictionary = Run.node(Run.r.at)
+	ok(ui.spoils.rx == SpoilsView.thing_of(at) and (ui.spoils.rx == "") == (ui.spoils.rx_t == null), "and their thing, if it is drawn")
+	if ui.spoils.rx_t != null:
+		ok(ui.spoils.ruler and ui.spoils.rx_t._at == SpoilsView.THING + Vector2(0, SpoilsView.LIFT) and ui.spoils.rx_t.k > ui.spoils.rx_k, "the view has risen to it")
 	await click("Press on")
 	ok(ui.spoils == null and Run.r.relics.size() == 1, "and the descent ends after them")
+
+## The crypt and the Gauntlet: a card for each hero, on the floor, and what is chosen goes to main.gd.
+func hall() -> void:
+	if ui.spoils != null:
+		ui.spoils.leave()
+	ui.visible = false
+	m.crypt = true
+	m.crypt_pos = 0
+	m.party = ["bulwark", "hexweaver", "vessel"]
+	m._build_crypt_fight()
+	for k in 5:
+		await process_frame
+	var ends := []
+	m.spoils = {}
+	var v := SpoilsHall.open_hall(m, "belfry", "The crypt", m._spoils_picks, func(): ends.append(m.spoils.duplicate()))
+	for k in 5:
+		await process_frame
+	ok(m.overlay == v and v.turn == 0 and hall_cards(v).size() == 3, "the first hero's three cards lie on the crypt's floor")
+	var c: UiCard = hall_cards(v)[1]
+	var id := String(m._spoils_picks(0)[1])
+	c.reward_cb.call()
+	for k in 3:
+		await process_frame
+	ok(v.turn == 1 and m.spoils.get("bulwark", "") == id, "the card pressed is the card taken, and the next hero's turn comes")
+	var nb: Button = v.page.get_children().filter(func(x): return x is Button and x.text == "Take nothing")[0]
+	nb.pressed.emit()
+	for k in 3:
+		await process_frame
+	ok(v.turn == 2 and m.spoils.size() == 1 and ends.is_empty(), "nothing may be taken")
+	hall_cards(v)[0].reward_cb.call()
+	ok(ends.size() == 1 and ends[0].size() == 2, "after the last hero the way goes on, once")
+	m._clear_overlay()
+	m.crypt = false
+	ui.visible = true
+
+func hall_cards(v: SpoilsHall) -> Array:
+	return v.page.get_children().filter(func(x): return x is UiCard)
 
 func switched_off() -> void:
 	await won("foe", three(), 100, false)
