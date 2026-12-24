@@ -1,42 +1,26 @@
-# Hands, cause 1 (the fists of kit_rime2.js): where it stands, 2026-12-23, 23:35
-The check itself, with every fault and the order of work: `hands.md` beside this file. Causes 2 to 4: `hands_cause2to4.md` (another helper).
+# Hands, cause 1 (the fists of kit_rime2.js): where it stands, 2026-12-24, 11:15
+The check itself: `hands.md`. Causes 2 to 4: `hands_cause2to4.md` (another helper).
 
-## Mended: 1 figure
-**barrow_thane, both hands** (picture: `pics/hands_fixed_1.jpg`). Flail hand: neutral grip, palm side to us, haft upright and leaning back 27 degrees, one of the three weights hangs behind the arm.
-Belt hand: a whole left hand, back to us, four fingers over the belt, thumb toward the buckle. Old and new compared at draft size: outside the hands, flail and chains nothing changed.
-Bones, parents and pivots are the same, only `chain_1..3` hang at the haft's new end. 4K pictures, light maps and joint rims are new.
-Motions (`data/motions/foe_barrow_thane.json`, same numbers in `tools/anim/hand/barrow.py`): the third number of each aim follows the new grip, and `"wrist": 40` keeps the hand from bending further.
-Seen in the game's own poses (foe_strip): the grip holds in all of them. **Weakest point:** in the heavy hit the three weights swing behind his helm for a moment.
-**Not yet graded by anyone but its maker: the reviewer must see him blind.**
+## State: all 41 figures of the list are drawn anew, A and B
+Reviewer (his answers: /home/claude/team/review/hands1.md, on that machine only): barrow_thane A-. Batch 1 (27 figures): 22 passed at A-, 5 came back at B+ (fleet_marine f, deck_hand n f, frozen_whaler f, obsidian_maiden n, ephemeris_clerk n) and are mended.
+Batch 2: those five again, and wind_seller, icewed_captain, stopped_pilgrim, horologist, drowned_drummer, strand_wife, steam_wraith, berserker, barrow_king, gravedigger, the_swollen, capstan_gang, the_shrouds, the_broadside, last_prize.
+See the end of this page for what still waits.
 
-## Waiting: everything else of cause 1, not begun
-- **A first:** wind_seller n f, icewed_captain f n, stopped_pilgrim n, horologist n f, drum_seer f, jotun_thane n, galley_cook n f, frost_selkie f, herald_of_heaven n. Own drawing by hand: firstbreaker n f, mead_bearer n.
-- **Then B:** cragsman, drowned_drummer, strand_wife, wrecker, last_prize, frozen_whaler, deck_hand, fleet_marine, sailmaker, ships_surgeon, capstan_gang, the_shrouds, the_broadside, obsidian_maiden, rime_thrall,
-  steam_wraith, berserker, fire_setter, barrow_king, barrow_draugr, gravedigger, the_swollen, rime_colossus, clock_jack, speculum_bearer, ephemeris_clerk, great_refractor, hearth_grandmother, sledge_hauler, snow_house_builder.
-  What each should become stands in the table of `hands.md`.
+## The functions: `art/party/worlds/kit_fist.js` (the old `fist()` is untouched; good figures go on using it)
+- `regrasp(f, [W, c, a, s, opts], W, c, ha, s, C, o)`: the new hand in place of an old `fist()`; the first list is the old call, so that the figure's chance numbers stay as they were. `grasp` draws only the hand. `ha` points toward the THUMB's end of the haft.
+- `o.side` 'l' | 'r' as the player sees it (a foe faces left: near = l, far = r), `o.view` 'back' | 'palm'. **Near hands show the back, far hands the palm side**: that is right for nearly every grip. `o.auto: true` turns `ha` round by itself when it disagrees with side and view.
+- `o.el` the elbow, always give it. `o.lo` / `o.near` (0.28 / 0.66): lower both (0.2 / 0.5) when the haft runs nearly in line with the arm (sabre, club, cane held low), else the wrist runs away up the arm. `o.out` a direction for the fingers.
+- **How the wrist ends (what the reviewer sees first).** Sleeve: `o.mouth: [[x, y], [x, y]]` the cuff's edge, the hand shows only in front of it, with a shadow; for kit_fleet2's rolled cuffs put the mouth at the cuff's middle (`bow: 0`) and draw the cuff once more with `recuff(f, bone, e, d, r, h, tones)`.
+  Bare arm: nothing to do, it runs over into the arm (`o.fade` 0.3; `o.arm` how broad, `o.back` how far it stays whole). Hand drawn before the sleeve: `fade: 0`.
+- `bar(c, a, s, o)`: the same as a `hand_n:` of a sailor (kit_fleet_men, kit_coast2); `o.old: [c, a, s]` when you moved it.
+- `openPalm`, `openBack`: `hand()` of kit_rime2 with a thumb that grows out of the wrist. `aside(f, draw, was)`: draw anything new with its own chance numbers.
+- Check: `node rc.js <file>` (in my scratch; ten lines: build the old and the new script, compare the next three `f.r()`) says whether anything else in the figure can have moved.
 
-## The new function: `art/party/worlds/kit_fist.js`
-`fist()` in kit_rime2.js is untouched; good figures go on using it. Move the faulty callers one by one:
-```js
-const { regrasp } = require('./kit_fist');
-// was: fist(f, W, c, a, s, C, opts)
-regrasp(f, [W, c, a, s, opts], W, c, a + Math.PI, s, C, { side: 'l', el: ELBOW, name: 'wind_seller n' });
-```
-- `grasp(f, W, c, ha, s, C, o)` draws the hand. **ha points toward the THUMB's end of the haft** (the old `a` pointed the other way, hence + PI; where the old thumb was on the wrong side, leave `a` as it is).
-- `o.view: 'palm'` for a hand seen from the fingertips' side (most far hands), else the back. `o.side: 'l'|'r'` is the hand as the PLAYER sees it (a foe faces left: near = l, far = r); a wrong thumb prints a warning when the script is run.
-  `o.flip: false` for a script that draws the figure already facing left.
-- `o.el` the elbow: with it a wrist that lies too near the haft is moved back along the forearm. `o.out` a direction for the fingers if they still come out the wrong way.
-- `o.thumb: 'over' | 'up' | false`, `o.tuck` (over 1: tighter or longer fingers), `o.nails: null` for gloves, `o.wr` wrist, `o.over(d, P)` marks, `o.lk` line weight as before.
-- `regrasp` = grasp in place of an old fist. `aside(f, draw, was)` = the same for any new piece: it gives the piece its own chance numbers and uses up the figure's as before, so rust, fur and folds elsewhere stay as they were.
-  `was` is the old drawing as a function, or how many numbers it took.
-
-## How to do one figure (about 10 minutes, several at once on GitHub)
-1. `NODE_PATH=$(npm root -g) node art/process/team/hand_draft.js out.png <module> <key> 0.6` (whole), then `... 2 x y w h` on the hand. One or two seconds each.
-2. Ship the script, `render 'figures --px 1.5 <key> ...'` (never below `px` in data/rigs_li), `fetch.py --wait <key>`; look at 1:1 with `hands_sheet.py <out> --single <key>`.
-3. Compare old and new; run the pose strip if a weapon was turned; ship `assets/art/rigs_li/<key> data/rigs_li/<key>.json`.
+## Drafts
+- On GitHub: `render 'cmd x1 NODE_PATH=$(npm root -g) node art/process/team/hand_crops.js /tmp/shots/x1 600 wrecker cragsman'`: every hand of a figure, large, 3 minutes. Finals: `figures --px 1.5 <key>`; look with `hands_sheet.py <out> --single <key>`.
+- `render_rig.js`: pages were 18000 wide for the coast's figures (a half-plane inside a clip), an hour each; now at most 400 beyond the canvas, 3 minutes.
 
 ## Traps
-- The haft must cross the forearm at 40 degrees or more, or no hand can hold it so. Turning a haft moves the pivots of what hangs from its end.
-- A turned rest grip changes every blow: `motion_player.gd` aims the haft, so the hand bends by the difference from the new rest. Keep haft and forearm within about 20 degrees at the moment of the blow and 50 behind the head; set `"wrist"`.
-- The old fists were often drawn too large (the Thane's belt hand 118, now 92). Four fingers are about 0.4 of the head's height.
-- Before-pictures of all cause 1 figures: in the branch's history before this commit.
+- A turned rest grip changes every blow: look at the pose strip (done for jotun_thane, mead_bearer, barrow_thane, icewed_captain, the_swollen: all hold).
+- Creases, veins and dirt drawn for the OLD wrist lie across the new one: look for strokes on the forearm's bone near W.
+- Folded arms in kit_* `man()`: the upper sleeve covers the forearm; draw cuff and forearm once more in front (the_broadside, gunner 1).
