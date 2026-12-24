@@ -6,7 +6,7 @@
 // The kerb is a real piece of kerb standing on the floor, broken at both ends. Bones as before. Built facing right.
 'use strict';
 const { K, E, INK, T2, split, side, rnd, clipDraw, fadeIn, soft, glow, rib, foamLine, drip, chain, vapour, roundLight, lens } = require('./kit_foe3');
-const D = require('./kit_flesh3');
+const D = require('./kit_flesh3'), H5 = require('./kit_hand5');
 const { add, sub, mul, lerp, rot, mix, ell, frame, Fig } = E;
 const W = 1600, H = 1600, GY = 1570;
 
@@ -69,7 +69,7 @@ function bestFamilies() {
     fadeIn(f, R.on(0.0, 0), R.on(o.fade || 0.16, 0), () => { f.part(poly, SK(P, { shade: 0, inkW: 0, inkHeavy: 0, castOp: 0.4, hi: 0 })); clipDraw(f, poly, () => { roundLight(f, R, [0.6, -0.8], { sh: P.d, deep: 0.85, op: 0.74, lw: ws[1] * 0.2, runs: 4, lit: P.l, lop: 0.65, hw: 1.9, gap: 8 }); f.stroke([R.on(ej - 0.01, bend * 1.05), R.on(ej, bend * 0.5), R.on(ej + 0.004, 0.1 * bend)], ws[2] * 0.22, P.dd, { op: 0.9 }); f.stroke([R.on(ej + 0.03, bend * 1.02), R.on(ej + 0.04, bend * 0.5)], ws[2] * 0.12, P.dd, { op: 0.75 }); f.stroke([R.on(ej - 0.05, bend * 1.02), R.on(ej - 0.055, bend * 0.6)], ws[2] * 0.1, P.dd, { op: 0.6 }); f.flat(ell(R.on(ej, -bend * 0.62), ws[2] * 0.3, ws[2] * 0.24, 0, 9), P.l, { op: 0.45 }); for (let i = 0; i < 18; i++) { const u = rnd(f, 0.68, 1), v = rnd(f, -0.8, 0.8); f.stroke([R.on(u, v - 0.16), R.on(u + 0.014, v), R.on(u, v + 0.16)], 1.9, P.dd, { op: 0.45 }); } });
     const u0 = o.u0 ?? 0.12; R.ink(f, u0, 1, 1, 3.6); R.ink(f, o.u1 ?? u0, 1, -1, 3.6); });
     if (o.front) o.front(R);
-    if (hnd) { const h = D.hand(f, add(W2, mul(R.at(1).d, -3)), hnd.a, hnd.L, P, Object.assign({ fat: 1.24, nailC: '#e6cfae' }, hnd)); if (hnd.ring) for (const [i, t] of hnd.ring) { const g = h.J[i], c = lerp(g.k0, g.k1, t), n = [0, 0.075]; f.part(h.F([add(c, [-0.024, -0.075]), add(c, [0.03, -0.075]), add(c, [0.03, n[1]]), add(c, [-0.024, n[1]])]), { fill: silver, shadow: '#4e4f58', light: '#f1f2f4', shade: 0.4, inkW: 1.5, inkHeavy: 2.2, cast: false, hatch: false }); f.flat(ell(h.S(c), hnd.L * 0.036, hnd.L * 0.042, 0, 8), '#3b4262', { stroke: INK, sw: 1.6 }); } return { R, h }; } return { R }; };
+    if (hnd) { const ha = [f, add(W2, mul(R.at(1).d, -3)), hnd.a, hnd.L, P, Object.assign({ fat: 1.24, nailC: '#e6cfae' }, hnd)], h = H5.re(f, () => D.hand(...ha), () => H5.hand(...ha)); if (hnd.ring) for (const [i, t] of hnd.ring) { const g = h.J[i], c = lerp(g.k0, g.k1, t), n = [0, 0.075]; f.part(h.F([add(c, [-0.024, -0.075]), add(c, [0.03, -0.075]), add(c, [0.03, n[1]]), add(c, [-0.024, n[1]])]), { fill: silver, shadow: '#4e4f58', light: '#f1f2f4', shade: 0.4, inkW: 1.5, inkHeavy: 2.2, cast: false, hatch: false }); f.flat(ell(h.S(c), hnd.L * 0.036, hnd.L * 0.042, 0, 8), '#3b4262', { stroke: INK, sw: 1.6 }); } return { R, h }; } return { R }; };
 
   // =========== steam, and the kerb of the seventh pool with its water behind
   f.bone('heap');

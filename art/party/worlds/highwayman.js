@@ -6,7 +6,7 @@
 // limb comes toward us and down, its far limb goes away and up; the string is drawn back to the nut.
 // Layers: cloak's back, far leg, far arm, near leg, trunk, belt, head and hood, bow, far hand, near arm and hand, cloak over the shoulder.
 'use strict';
-const B = require('./kit_roadB');
+const B = require('./kit_roadB'), H5 = require('./kit_hand5');
 const { R, M, G, W3, E, INK, F2, F3, pal, clip, split, side, rnd, form, fo } = B;
 const { add, sub, mul, lerp, rot, mix, lp, ell, frame, norm } = E;
 const GY = 790;
@@ -86,13 +86,17 @@ function highwayman() {
     B.wasp(f, on(176, -22), -0.3, 11, { wings: 'up' }); }
 
   // =========== the far hand under the tiller, welded there; stolen rings sunk in the swelling
-  f.bone('hand_f'); const bk = pal('#4d3c3c', { d: '#2b2125', dd: '#120e11', l: '#8a7067' }); F3.fist(f, CF, ax, WF, 46, bk, { view: 'tips', thumbSide: 1, r: 15, ww: 0.34, nailC: '#19131a' }); for (const [d, c] of [[-6.5, '#c3a14c'], [6, '#b9b7ac']]) { const l = [on(152 + d - 6, 4), on(152 + d, 1.6), on(152 + d + 6, 4)]; f.line(l, 4.8, INK); f.line(l, 2.8, c); }
+  f.bone('hand_f'); const bk = pal('#4d3c3c', { d: '#2b2125', dd: '#120e11', l: '#8a7067' }); H5.re(f, () => { F3.fist(f, CF, ax, WF, 46, bk, { view: 'tips', thumbSide: 1, r: 15, ww: 0.34, nailC: '#19131a' }); for (const [d, c] of [[-6.5, '#c3a14c'], [6, '#b9b7ac']]) { const l = [on(152 + d - 6, 4), on(152 + d, 1.6), on(152 + d + 6, 4)]; f.line(l, 4.8, INK); f.line(l, 2.8, c); } },
+      // the stock lies in his palm: back of the hand below it, four fingers up its near side and over the edge, the thumb on the far side
+      () => { const g = H5.close(f, on(152, 18), ax, WF, 48, bk, { side: 'f', view: 'back', thumb: false, E: EF, len: 0.02, nailC: '#19131a', ts: 1 }); for (const [y, c] of [[-0.14, '#c3a14c'], [0.14, '#b9b7ac']]) { const l = [g.P(0.23, y - 0.15), g.P(0.27, y), g.P(0.23, y + 0.15)]; f.line(l, 4.8, INK); f.line(l, 2.8, c); } });
 
   // =========== the near arm: elbow dropped, hand at the tickler
   { f.bone('forearm_n'); const Q = W3.rib([lerp(EN, WN, 0.1), lerp(EN, WN, 0.42), lerp(EN, WN, 0.76), lerp(EN, WN, 1.08)], [25, 26, 20, 16], 7); B.flesh(f, Q, sk, () => { FL(Q.band(0.6, 1, 1.2, -1.2), '#33262c', 0.5); for (const v of [0.2, -0.3]) f.stroke([Q.on(0.2, v), Q.on(0.6, v * 0.8), Q.on(1, v * 0.6)], 2.8, sk.dd, { op: 0.5 }); B.vein(f, [Q.on(1, 0), Q.on(0.66, 0.2), Q.on(0.36, -0.1), Q.on(0, 0.1)], 3.6, 26); }); }
   F3.sleeve(f, SN, EN, lerp(EN, WN, 0.34), [74, 70, 60, 58, 56], R.dust, ['upperarm_n', 'forearm_n'], { full: 0.7 });
   f.bone('forearm_n'); { const c = [lp(EN, WN, 0.2, -29), lp(EN, WN, 0.4, -29), [...lp(EN, WN, 0.52, -20), 1], [...lp(EN, WN, 0.42, -9), 1], [...lp(EN, WN, 0.55, 2), 1], [...lp(EN, WN, 0.42, 12), 1], [...lp(EN, WN, 0.5, 26), 1], lp(EN, WN, 0.24, 30), lp(EN, WN, 0.16, 0)]; form(f, c, B.CL(f, R.dust, { maxShade: 6, inkHeavy: 3.6 }), () => { FL([lp(EN, WN, 0.36, -36), lp(EN, WN, 0.34, 0), lp(EN, WN, 0.36, 36), lp(EN, WN, 0.7, 36), lp(EN, WN, 0.7, -36)], '#1b1513', 0.8); fo(f, [lp(EN, WN, 0.2, -30), lp(EN, WN, 0.27, 0), lp(EN, WN, 0.22, 30)], 7, R.dust); }); }
-  f.bone('hand_n'); F3.fist(f, CN, ax, WN, 50, pal('#594444', { d: '#33272b', dd: '#151014', l: '#987a6e' }), { view: 'tips', thumbSide: 1, r: 15, ww: 0.36, nailC: '#19131a' }); { const l = [on(42, 5), on(49, 2), on(56, 5)]; f.line(l, 5, INK); f.line(l, 3, '#c3a14c'); f.flat(ell(on(49, 1), 3, 2.6, 0, 7), '#5a7a4a', { stroke: INK, sw: 1.2 }); }
+  f.bone('hand_n'); const nk = pal('#594444', { d: '#33272b', dd: '#151014', l: '#987a6e' }); H5.re(f, () => { F3.fist(f, CN, ax, WN, 50, nk, { view: 'tips', thumbSide: 1, r: 15, ww: 0.36, nailC: '#19131a' }); { const l = [on(42, 5), on(49, 2), on(56, 5)]; f.line(l, 5, INK); f.line(l, 3, '#c3a14c'); f.flat(ell(on(49, 1), 3, 2.6, 0, 7), '#5a7a4a', { stroke: INK, sw: 1.2 }); } },
+    // back of the hand to us, pointing along the stock: thumb over its top, the fingers hooked under the long tickler
+    () => { const L = 88, h = H5.hand(f, add(WN, [2, -5]), -0.6, L, nk, { view: 'back', fl: 1, tuck: true, lean: 1.15, curls: [0.3, 0.3, 0.3, 0.3], cdir: 1, spread: 0.1, len: [0.34, 0.35, 0.33, 0.27], thumb: [-0.75, -0.12], nailC: '#19131a' }), j = h.J[1], c = lerp(j.k0, j.k1, 0.62), n = rot([0, 0.075], j.a + j.c * 0.5), l = [h.S(add(c, mul(n, -1))), h.S(add(c, [0.02, 0])), h.S(add(c, n))]; f.line(l, 5, INK); f.line(l, 3, '#c3a14c'); f.flat(ell(l[1], 3, 2.6, 0, 7), '#5a7a4a', { stroke: INK, sw: 1.2 }); });
   // the short cape of the hood over the near shoulder
   f.bone('cape'); { const h = B.hem(f, [[190, 516], [232, 516], [270, 508], [306, 482]], 13), p = [[318, 436], [298, 412], [260, 412], [228, 430], [204, 466], ...h, [320, 460]]; form(f, p, B.CL(f, ck, { inkHeavy: 4.2, maxShade: 10 }), () => { FL([[180, 530], [204, 460], [236, 424], [240, 460], [224, 530]], ck.dd, 0.5); FL([[270, 428], [296, 424], [302, 446], [276, 460]], ck.l, 0.34); for (const [l, w] of [[[[250, 420], [226, 462], [216, 510]], 11], [[[268, 420], [254, 466], [250, 508]], 10], [[[288, 424], [280, 462], [276, 502]], 10], [[[306, 430], [304, 460], [304, 490]], 8]]) fo(f, l, w, ck, { open: 1, grow: 0.8 }); B.dusty(f, 226, 310, 440, 500, 14); }); }
   return W3.tidy(f);

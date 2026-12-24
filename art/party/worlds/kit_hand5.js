@@ -91,7 +91,9 @@ function hand(f, W, ang, L, p, o = {}) {
     if (o.nail) { const nn = o.nail; f.part(F([Q([-0.03, -w * 0.33]), Q([0.05, -w * 0.3]), Q([nn * 0.6, -w * 0.14]), [...Q([nn, 0]), 1], Q([nn * 0.5, w * 0.2]), Q([0.03, w * 0.32]), Q([-0.03, w * 0.3])]), { fill: o.nailC || '#565a58', shadow: '#1c2028', light: '#a8aea4', shade: 0.4, inkW: 0.9, inkHeavy: 1.4, cast: false, hatch: false }); }
     else if (back) { const z = Q([0.0, 0]); f.flat(F(ell(z, 0.05, w * 0.32, g.e, 9)), o.nailC || mix(p.c, '#3a4068', 0.42), { op: 0.9 }); f.line(F([add(z, rot([-0.04, -w * 0.24], g.e)), add(z, rot([-0.052, 0], g.e)), add(z, rot([-0.04, w * 0.24], g.e))]), w1 * 0.7, INK, { op: 0.6 }); }
     return F([g.t3])[0]; };
-  R = D.hand(f, W, ang, L, p, Object.assign({}, o, { thumb: null, thumbUnder: false })); delete f.line;
+  // tuck: the fingers' ends go away from us round what they hold: no nails, their last joint in the dark
+  if (o.tuck) { const fl0 = f.flat, ln0 = f.line, pt0 = f.part; f.flat = function (q, c, x) { return c === '#nail' ? undefined : fl0.call(f, q, c, x); }; const ln1 = f.line; f.line = function (q, w, c, x) { return w === w1 * 0.7 && x && x.op === 0.6 ? undefined : ln1.call(f, q, w, c, x); }; void ln0; void pt0; try { R = D.hand(f, W, ang, L, p, Object.assign({}, o, { thumb: null, thumbUnder: false, nailC: '#nail' })); } finally { delete f.flat; } }
+  else R = D.hand(f, W, ang, L, p, Object.assign({}, o, { thumb: null, thumbUnder: false })); delete f.line;
   if (o.corner) f.line(F([[0.12, 0.185], [0.3, 0.215], [0.44, 0.205], [0.5, 0.155], [0.545, 0.055]].map(q => [q[0], q[1] * (0.7 + 0.3 * fat)])), iw[1], INK);   // the little finger bent away: the hand's own corner is the edge
   if (th) R.tt = thumb(); return R;
 }
