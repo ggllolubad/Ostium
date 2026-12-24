@@ -29,7 +29,7 @@ function powderMonkey() {
   // ---- far arm under the case
   limb(f, [SF, EF, WF], [38, 34, 30, 26, 22], JF, ['upperarm_f', 'forearm_f'], { cloth: 1, step: 3, tex: ['weave', 0.25] });
 
-  f.bone('forearm_f'); cuff(f, [420, 522], norm(sub(WF, EF)), 32, 34, T.linen.map(c => mix(c, '#4a5568', 0.35)), {}); icicles(f, [[398, 548], [430, 562]], 3, 10, 30, 6);
+  f.bone('forearm_f'); cuff(f, [420, 522], norm(sub(WF, EF)), 32, 34, T.linen.map(c => mix(c, '#4a5568', 0.35)), {});
 
   // ---- jacket: a man's, on a boy; tails and hem flung back stiff
   f.bone('pelvis');
@@ -92,11 +92,11 @@ function powderMonkey() {
   f.bone('hand_f'); { const u = [Math.cos(-0.98), Math.sin(-0.98)], v = [-u[1], u[0]], X = (x, y) => add([446, 446], add(mul(u, x), mul(v, y))), sk = dim(SKN, 0.2); for (const [x, l, r, k] of [[-98, 30, 8.6, -5], [-79, 37, 9.4, -4], [-59, 38, 9.4, -2], [-40, 32, 8.8, 1]]) { const p = [X(x - 3, 66), X(x, 50), X(x + k * 0.5, 50 - l * 0.45), X(x + k, 50 - l)]; f.flat([X(x - 13, 58), X(x - 13 + k, 46 - l), X(x + k, 38 - l), X(x + 9 + k, 46 - l), X(x + 9, 58)].map(q => add(q, [-3, 5])), '#0b0c12', { op: 0.5 }); solid(f, [cap(p, [r * 1.05, r * 1.08, r, r * 0.74]), bump(X(x, 47), r * 0.9, r * 0.9, 0, r * 0.4), bump(p[2], r * 0.7, r * 0.7, 0, r * 0.3)], sk, { step: 2, pen: 1.05, soft: 3, hatch: 6 }); for (const q of [-0.35, 0.3]) f.line([add(p[2], add(mul(u, -r * 0.6), mul(v, q * r))), add(p[2], mul(v, q * r - 1)), add(p[2], add(mul(u, r * 0.6), mul(v, q * r)))], 1.2, INK, { op: 0.6 }); const n = X(x + k, 50 - l + 2); f.part(ell(n, r * 0.5, r * 0.62, -0.98, 9), { fill: '#4a4663', light: '#8d89a6', shadow: '#24223a', shade: 0.3, inkW: 1, inkHeavy: 1.6, hatch: false, cast: false }); } }
 
   // ---- near arm over the top of it: slack sleeve, four turns of cuff with the lining out, a boy's thin wrist
-  D.sleeveArm(f, SN, EN, lerp(EN, WN, 0.72), [48, 41, 35, 31, 30], JK, ['upperarm_n', 'forearm_n'], { step: 3, pen: 1.1, tex: ['weave', 0.22], root: 1.05, lap: 26, cast: true, slack: 0.3 });
+  require('./kit_poseA').setIn(f, [346, 366], EN, lerp(EN, WN, 0.72), [42, 38, 35, 31, 30], JK, ['upperarm_n', 'forearm_n'], { neck: [384, 338], nr: 20, slack: 0.3, step: 3, pen: 1.1, tex: ['weave', 0.22], lap: 26 });
   f.bone('forearm_n'); { const d = norm(sub(WN, EN)); solid(f, [cap([lerp(EN, WN, 0.8), add(WN, mul(d, 14))], [20, 19])], SKN, { step: 2.4, open: p => p[0] > WN[0] + 4 || p[0] < 392 }); const LN = T.linen.map(c => mix(c, '#55627a', 0.2)); for (const [t, r, w] of [[0.72, 37, 42], [0.63, 41, 15]]) cuff(f, lerp(EN, WN, t), d, r, w, w > 20 ? LN : JF, { tex: ['weave', 0.4], soft: 3 }); for (const k of [-0.55, 0.05, 0.5]) f.stroke([add(lerp(EN, WN, 0.66), [0, k * 60]), add(lerp(EN, WN, 0.74), [2, k * 62 + 4]), add(lerp(EN, WN, 0.82), [0, k * 56])], 3, '#3a3f4d', { op: 0.7 }); }
-  f.bone('hand_n'); f.flat([[430, 456], [462, 456], [488, 452], [496, 468], [484, 480], [462, 484], [436, 476]], '#0b0c12', { op: 0.42 }); Q.hand(f, add(WN, [2, 0]), -0.1, 102, sk5(SKN), { relief: {}, lk: 1.4, sq: 0.9, curls: [0.5, 0.62, 0.7, 0.8], cdir: 1, spread: 0.1, thumb: [-0.95, 0.35], nails: '#4a4663', over: (d, F, G) => { for (const g of G) f.flat(F(ell(g.b0, 0.06, 0.045, 0, 8)), '#6a5f84', { op: 0.5 }); f.flat(F([[0.44, -0.3], [0.5, 0], [0.44, 0.3], [0.7, 0.3], [0.7, -0.3]]), '#4a4360', { op: 0.35 }); } });
+  f.bone('hand_n'); f.flat([[426, 452], [462, 450], [494, 446], [508, 466], [494, 490], [462, 496], [430, 484]], '#07070b', { op: 0.78 }); Q.hand(f, add(WN, [2, 0]), -0.1, 102, sk5(SKN), { relief: {}, lk: 1.4, sq: 0.9, curls: [0.5, 0.62, 0.7, 0.8], cdir: 1, spread: 0.1, thumb: [-0.95, 0.35], nails: '#4a4663', over: (d, F, G) => { for (const g of G) f.flat(F(ell(g.b0, 0.06, 0.045, 0, 8)), '#6a5f84', { op: 0.5 }); f.flat(F([[0.44, -0.3], [0.5, 0], [0.44, 0.3], [0.7, 0.3], [0.7, -0.3]]), '#4a4360', { op: 0.35 }); } });
   D.seam(f, add(WN, [1, 0]), sub(WN, EN), 22, [18, 17, 19], SKN, { step: 2.2 });
-  f.bone('upperarm_n'); needles(f, [[330, 312], [364, 306], [394, 326]], 10, { gap: 2.4 }); f.bone('forearm_n'); icicle(f, EN[0] - 14, EN[1] + 36, 52, 12); icicle(f, EN[0] + 8, EN[1] + 40, 30, 9); icicle(f, EN[0] - 32, EN[1] + 24, 22, 7);
+  f.bone('upperarm_n'); needles(f, [[330, 312], [364, 306], [394, 326]], 10, { gap: 2.4 });
   // his breath, a thread of it, gone at once
   return f;
 }

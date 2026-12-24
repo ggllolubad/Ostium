@@ -21,7 +21,7 @@ function sailmaker() {
   { const s = M.spline(L([[304, -10], [260, -16], [200, -22], [120, -20], [30, -20], [-70, -30], [-160, -14], [-250, -6], [-300, -14]]), 5); f.line(s, 4, INK); f.line(s.map(p => add(p, [0, 3])), 2, CV[0], { op: 0.8 }); for (let i = 1; i < s.length - 1; i += 2 + (i % 5 === 1 ? 1 : 0)) { const d = norm(sub(s[i + 1], s[i - 1])), n = [-d[1], d[0]], q = 0.75 + 0.6 * f.r(); f.line([add(s[i], mul(n, 9 * q)), add(add(s[i], mul(n, -9 * q)), mul(d, 6))], 5.4, INK); f.line([add(s[i], mul(n, 9 * q)), add(add(s[i], mul(n, -9 * q)), mul(d, 6))], 2.8, '#d9cba2'); }
     const n = Lp([304, -48]); for (const a of [-2.6, -2.0, 0.2, 0.8, 2.4]) f.stroke([add(n, rot([8, 0], a)), add(n, rot([20, 0], a)), add(n, rot([34, 0], a))], 2.8, CV[4], { op: 0.75 }); f.line([add(n, [-13, 6]), n, add(n, [13, 8])], 6, INK); f.line([add(n, [-13, 6]), n, add(n, [13, 8])], 3.2, '#d9cba2'); f.stroke([add(n, [1, 6]), add(n, [4, 14]), add(n, [2, 24])], 5, '#5a1f26', { op: 0.8 }); }
   for (const x of [176, -30, -196]) { const l = L([[x, -72], [x + 8, 0], [x - 2, 74]]); f.line(l, 11, INK); f.line(l, 7.4, '#8d846c'); f.line(l.map(p => add(p, [2, 0])), 2, '#d8cca6', { op: 0.8 }); }   // turns of small stuff that hold him in the shape of a man
-  rimeOn(f, BI, Lp([-316, -40]), Lp([-60, -62]), 14); rimeOn(f, BI, Lp([-20, -66]), Lp([210, -62]), 16); needles(f, L([[250, -52], [290, -58], [330, -44], [350, -16]]), 13, { gap: 2.6 }); icicles(f, L([[-300, 68], [-60, 50]]), 7, 14, 56, 9); icicles(f, L([[240, 44], [330, 34]]), 4, 14, 50, 8);
+  rimeOn(f, BI, Lp([-316, -40]), Lp([-60, -62]), 14); rimeOn(f, BI, Lp([-20, -66]), Lp([210, -62]), 16); needles(f, L([[250, -52], [290, -58], [330, -44], [350, -16]]), 13, { gap: 2.6 });
 
   const R = sailor(f, '', J, { k: 1.16, top: tint(T.linen, '#8a7a5c', 0.3), pat: M.stripe('#3f4c66', 17, 6), weave: 0.42, elbow: { n: { r: [40, 36, 31, 28, 26], slack: 0.3 }, f: { r: [36, 32, 28, 26, 24], slack: 0.25 } }, tr: tint(T.tar, '#4a5566', 0.3), roll: 0.42, hem: 0.56, hemY: -0.1, boots: true, HC: [622, 326], hA: 0.12, HH: 100,
     face: { open: 0.0, eye: 'narrow', white: '#d5dcdc', iris: '#7f96a3', gaunt: 0.5, wide: 1.5, brow: 1.7, browCol: '#d8dad6', nose: [0.02, 0.03], age: 1.8, relief: { step: 2.2, hatch: 7 } },
@@ -43,7 +43,7 @@ function sailmaker() {
       const mo = add([622, 326], rot([0.41 * 116, 0.27 * 116], 0.12)); f.bone('twine'); const tw = [N([[-26, 0]])[0], add(g, [-52, 4]), [690, 414], add(mo, [16, 14]), mo]; f.line(M.spline(tw, 5), 4.4, INK); f.line(M.spline(tw, 5), 2.2, '#d9cba2'); },
     hand_n: (f_, W, t) => { // the strop over his shoulder
       f.bone('torso'); const l = [[520, 268], [560, 300], [590, 360], [600, 420], [596, 462]]; rope(f, l, 13, '#8d846c', {}); f.bone('hand_n'); M.fist(f, W, [604, 430], 1.5, 54, sk5(t), { lk: 1.2, flip: false, thumb: true }); f.bone('torso'); rope(f, [[602, 460], [608, 490], [600, 516]], 11, '#8d846c', { cast: false, fray: true }); } });
-  f.bone('upperarm_n'); rind(f, [[500, 372], [528, 340], [560, 330]], 11); f.bone('forearm_n'); icicles(f, [[466, 488], [510, 494]], 3, 14, 44, 8); f.bone('forearm_f'); icicles(f, [[640, 520], [690, 500]], 3, 12, 40, 7);
+  f.bone('upperarm_n'); rind(f, [[500, 372], [528, 340], [560, 330]], 11);
   return f;
 }
 module.exports = { sailmaker, heroes: [{ key: 'sailmaker', name: 'The Sailmaker', tier: 'human', w: 900, h: 820, flip: true, build: sailmaker }] };

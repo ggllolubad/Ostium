@@ -20,7 +20,7 @@ function deckHand() {
     hand_n: (f_, W, t) => { const c = add(W, [8, -34]), a = -2.66; f.bone('cutlass'); const g = M.cutlass(f, frame(c, a, 1), 232, 27, { blood: true }); f.bone('hand_n'); M.fist(f, W, c, a, 56, sk5(t), { lk: 1.25, thumb: true }); f.bone('cutlass'); { // a plain iron shell at the root of the blade and a bow from it, outside the fingers, to the pommel
       const F = frame(c, a, 1), look = x => Object.assign({ fill: T.iron[1], shadow: T.iron[3], light: T.iron[0], shade: 0.4, maxShade: 5, inkW: 1.8, inkHeavy: 3.8, hatch: false }, x), bow = M.F2.tube(F([[33, 20], [26, 38], [2, 43], [-24, 38], [-42, 20], [-47, 2]]), [11, 10, 9, 9, 10, 11], { curve: true, steps: 6 }); f.part(bow.poly, look()); f.stroke(bow.run(0.3, 4.6, 0.3), 2, '#eef3f5', { op: 0.8 });
       f.part(F([[30, -25], [36, -27], [43, -14], [45, 4], [42, 22], [35, 31], [29, 27], [33, 2]]), look({ maxShade: 7 })); f.stroke(F([[36, -20], [40, -4], [38, 18]]), 2.4, '#eef3f5', { op: 0.8 }); f.part(ell(F([[-48, 0]])[0], 9, 10, a, 10), look()); } needles(f, frame(c, a, 1)([[60, 14], [130, 16], [210, 2]]), 10, { gap: 3 }); icicles(f, frame(c, a, 1)([[40, -14], [190, -10]]), 4, 12, 40, 7); } });
-  f.bone('torso'); rind(f, [[218, 306], [252, 276], [292, 264]], 13); f.bone('forearm_n'); icicles(f, [[150, 288], [196, 298]], 4, 18, 64, 9); f.bone('pelvis'); icicles(f, [[222, 494], [372, 488]], 7, 10, 40, 8);
+  f.bone('torso'); rind(f, [[218, 306], [252, 276], [292, 264]], 13); f.bone('pelvis'); icicles(f, [[222, 494], [372, 488]], 7, 10, 40, 8);
   return f;
 }
 module.exports = { deckHand, heroes: [{ key: 'drowned_deckhand', name: 'Drowned Deckhand', tier: 'human', w: 600, h: 820, flip: true, build: deckHand }] };
