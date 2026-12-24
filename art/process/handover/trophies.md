@@ -1,4 +1,4 @@
-# Trophies of the slain rulers (new wish of Cole's, 2026-12-23, 23:16; nothing built)
+# Trophies of the slain rulers (new wish of Cole's, 2026-12-23, 23:16; mockups 2026-12-24, nothing built)
 His words: "we're already doing all the work to make these really beautiful 3D items, we should make a trophy haul or something, or some way where we can display and later view these little trophies of the various bosses that the player has killed. That would
 also be a great achievement opportunity. If we ever get the game to Steam, we could have an achievement for defeat all bosses from the Drowned Kingdom ... whether it's like a display case or by the doors or somewhere else ... Let me know what you think would work best."
 Proposed to him, and he said (23:26): "Yeah, that sounds like a good idea. We can clear up exactly what we want it to look like in the new chat."
@@ -9,3 +9,17 @@ Proposed to him, and he said (23:26): "Yeah, that sounds like a good idea. We ca
 - Achievements: one a world (its three rulers), one for all 45. Record from the first day (who, when, which company), so nobody loses progress if Steam comes.
 **First step: mockups and questions, he picks** (his rule for every new screen). Open: how large the niches can be beside the fifteen doors; how the thing turns (24 pictures round from `tools/art/items3d/shoot.py`, or a light live model: see things_3d notes); what
 old saves get (`scripts/run.gd` pays for `s.slain`; `scripts/abbey.gd` line 587 on keeps a Codex level per foe: 2 = slain, so earlier kills are known, without date and company).
+
+## Mockups (2026-12-24): `pics/tro_*.jpg`, sources `trophies_src/` (they import `inventory_src/invkit.py`)
+Measured in the church picture (1600 x 1000): a door is about 110 px wide, its opening about 45; six below, nine on the gallery. Three things side by side at a door are 15 to 25 px each: seen as "something lies there", never as which thing. So near is for looking, far is for counting: the lit candle must carry it.
+| | Good | Bad |
+|---|---|---|
+| tro_1 a niche over every door | tidy, out of the way of the doors | farthest from the eye; covers the painted words and touches the window; only about 45 px wide |
+| **tro_2 at the foot of each door** | laid down where it came from, in the light, on the way of the eye to the doors; the candle joins those that burn there | the gallery's nine lie on the parapet, before their doors |
+| tro_3 one aumbry beside us | largest, all fifteen at one glance, set out like the doors | not at the doors; hides the left pier and part of the stair |
+Leaned in (tro_4, tro_5): the threshold of that world in its own stone, a red cloth, tags on cords, an outline in the dust for what is missing, the candle at the right dark or lit. A thing pressed comes up and is turned (24 pictures round, see things_3d.md).
+**Maker's recommendation: tro_2.**
+- Clicking: the step and the door lie one over the other. The step needs its own spot (about 95 x 30 px, on a small screen 76 x 24): lift it, name it ("The Drowned Kingdom, two of three") and let the keys and the pad stop there.
+- Draw again on GitHub: `cmd mock_foot python3 art/process/handover/trophies_src/church_ways.py draw foot /tmp/shots/mock_foot` (over, pier alike), then `church_ways.py compose foot <dir> out.jpg`. Leaned in: `leaned.py out.jpg two|turn 2`, a minute here.
+- Trap: a thing a few px wide drawn by the pen at that size is a black blot. `small` draws it large and lays it in small.
+- The Drowned King's crown now has a solid (rulers_a.py).
