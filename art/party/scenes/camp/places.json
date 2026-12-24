@@ -11,13 +11,13 @@
  "pits_chapel": {"at": [0.7, 5.6], "fire": 4.0, "fall": 0.7},
  "pyre_stake": {"at": [-0.25, 5.3], "fire": 4.5, "night": 0.45, "fall": 0.75},
  "pyre_crypt": {"at": [0.55, 5.4], "fire": 4.5, "fall": 0.7},
- "spire_top": {"at": [0.7, 5.8], "fire": 3.2, "night": 0.42, "fall": 0.75},
+ "spire_top": {"at": [0.7, 5.8], "fire": 4.6, "night": 0.36, "fall": 0.75},
  "spire_stair": {"at": [0.8, 5.5], "fire": 5.0, "fall": 0.7},
  "fleet_deck": {"at": [0.1, 5.6], "fire": 3.6, "night": 0.45, "fall": 0.75},
  "fleet_hold": {"at": [0.35, 5.6], "fire": 5.0, "fall": 0.7},
  "barrow_mound": {"at": [1.35, 5.6], "fire": 3.4, "night": 0.40, "fall": 0.8},
  "barrow_tomb": {"at": [0.8, 5.5], "fire": 4.5, "fall": 0.7},
- "silence_camp": {"at": [2.2, 5.6], "fire": 2.0, "night": 0.34, "fall": 0.8},
+ "silence_camp": {"at": [2.2, 5.6], "fire": 2.7, "night": 0.34, "fall": 0.8},
  "silence_shrine": {"at": [0.27, 5.7], "fire": 5.0, "night": 0.5, "fall": 0.7},
  "coast_cliffs": {"at": [1.7, 5.5], "fire": 4.0, "night": 0.45, "fall": 0.75},
  "coast_cove": {"at": [0.98, 5.9], "fire": 5.0, "night": 0.5, "fall": 0.7},
@@ -25,8 +25,8 @@
  "hive_brood": {"at": [0.45, 5.65], "fire": 4.0, "fall": 0.7},
  "sky_ruins": {"at": [0.9, 5.5], "fire": 3.6, "night": 0.42, "fall": 0.75},
  "sky_choir": {"at": [0.5, 5.65], "fire": 4.5, "fall": 0.7},
- "mire_bog": {"at": [2.6, 5.0], "fire": 4.5, "night": 0.5, "fall": 0.75},
+ "mire_bog": {"at": [2.4, 5.5], "fire": 4.8, "night": 0.5, "fall": 0.75},
  "mire_hut": {"at": [0.9, 5.5], "fire": 4.5, "fall": 0.7},
  "garden_grove": {"at": [-0.6, 6.2], "fire": 4.5, "night": 0.45, "fall": 0.75},
- "garden_walk": {"at": [0.7, 5.65], "fire": 4.5, "night": 0.42, "fall": 0.75}
+ "garden_walk": {"at": [0.7, 5.65], "fire": 4.5, "night": 0.36, "fall": 0.75}
 }

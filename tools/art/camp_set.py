@@ -105,8 +105,7 @@ def whetstone(b):
     m = rbox(.30, .046, .092, .007, (18, 3, 6), .004, 3); m.V[:, 1] -= .010 * np.exp(-(m.V[:, 0] / .10) ** 2) * (m.V[:, 1] > 0); roughen(m, .0012, 40, 4); b.add(m.move(0, .047, 0), 'stone', '#7e8a8c', '#59646a', (0, .5, 0), shine=.35)
     b.wood(rbox(.35, .026, .118, .006, (8, 1, 3), .003, 5).move(0, .013, 0), ('#5e4228', '#3e2b1b')); [b.wood(rbox(.016, .030, .118, .004).move(x, .037, 0), ('#6a4a2c', '#46301c')) for x in (-.162, .162)]
     L = [q.rot('z', 4).rot('y', -31).move(-.150, .072, -.095) for q in blade_()]; b.steel(L[0], .04); b.dark(L[1]); b.leather(L[2], ('#4a2c1c', '#2c1a10')); b.brass(L[3], .1)
-    m = grid(lambda u, v: (.10 + .058 * np.cos(u * 6.283) * v, .0746 + 0 * u - .002 * v, .002 + .026 * np.sin(u * 6.283) * v), 26, 3, True); b.pool((-.035, .0705, .012), .030, '#5a6a70', 4)      # water on the stone
-    P = [(-.235, .010, -.085), (-.262, .012, -.135), (-.215, .012, -.170), (-.165, .012, -.145), (-.175, .010, -.095)]; m = kit.puff(tk.ragged(A([(-.27, -.17), (-.14, -.18), (-.12, -.09), (-.25, -.075)]), .02, .004, 3), .020, 0, .008, 3); b.cloth(m, ('#8c7f64', '#5e5442'), stain=.6)      # an oily rag
+    P = [(-.235, .010, -.085), (-.262, .012, -.135), (-.215, .012, -.170), (-.165, .012, -.145), (-.175, .010, -.095)]; m = kit.puff(tk.ragged(A([(-.27, -.17), (-.14, -.18), (-.12, -.09), (-.25, -.075)]), .02, .004, 3), .020, 0, .008, 3)[0]; b.cloth(m, ('#8c7f64', '#5e5442'), stain=.6)      # an oily rag
 
 
 def blade_():
@@ -127,11 +126,24 @@ def anvil(b):
 
 @model('satchel_shut', turn=8)
 def satchel_shut(b):
-    pg = [(-.150, -.095), (.150, -.095), (.162, -.02), (.150, .095), (-.150, .095), (-.162, -.02)]; m = kit.puff(kit.outline(A(pg), .012, .002, 3), .110, 0, .010, 4, .30); b.leather(m, ('#6e4526', '#452818')); g = lambda x, z: .5 * (0 * x) + .112
-    f = kit.puff(kit.outline(A([(-.156, -.098), (-.146, .02), (.146, .02), (.156, -.098), (.120, -.118), (-.120, -.118)]), .012, .002, 5), .030, .098, .010, 6, .5); b.leather(f, ('#7d5230', '#50301c'))
+    pg = [(-.150, -.095), (.150, -.095), (.162, -.02), (.150, .095), (-.150, .095), (-.162, -.02)]; m = kit.puff(kit.outline(A(pg), .012, .002, 3), .110, 0, .010, 4, .30)[0]; b.leather(m, ('#6e4526', '#452818')); g = lambda x, z: .5 * (0 * x) + .112
+    f = kit.puff(kit.outline(A([(-.156, -.098), (-.146, .02), (.146, .02), (.156, -.098), (.120, -.118), (-.120, -.118)]), .012, .002, 5), .030, .098, .010, 6, .5)[0]; b.leather(f, ('#7d5230', '#50301c'))
     for x in (-.075, .075): P = [(x, .134, .015), (x, .136, -.05), (x, .116, -.105), (x, .060, -.130), (x, .040, -.128)]; b.leather(sweep(smooth_path(P, 6), rbox(.026, .005, .001, .001).V[:4, :2] * 0 + A([(-.013, -.003), (.013, -.003), (.013, .003), (-.013, .003)])), ('#4a2c18', '#2e1a0e')); b.brass(kit.buckle((x, 0, -.108), .112, .016), .2)
     P = [(-.155, .075, .03), (-.215, .040, -.02), (-.235, .012, -.10), (-.170, .010, -.165), (-.050, .010, -.185), (.060, .010, -.170), (.130, .012, -.150)]; b.leather(tube(smooth_path(P, 9), .0085, 7), ('#5a3a22', '#38220f'))
-    b.cloth(kit.puff(kit.outline(A([(.02, .03), (.13, .03), (.14, .10), (.03, .105)]), .010, .002, 8), .030, .100, .010, 9), ('#8c7f64', '#5e5442')); r = tube(smooth_path([(-.12, .118, .07), (.0, .125, .078), (.05, .118, .075)], 6), .016, 12); b.cloth(r, ('#cbb88e', '#8e7a54'))      # a map's end looks out
+    b.cloth(kit.puff(kit.outline(A([(.02, .03), (.13, .03), (.14, .10), (.03, .105)]), .010, .002, 8), .030, .100, .010, 9)[0], ('#8c7f64', '#5e5442')); r = tube(smooth_path([(-.12, .118, .07), (.0, .125, .078), (.05, .118, .075)], 6), .016, 12); b.cloth(r, ('#cbb88e', '#8e7a54'))      # a map's end looks out
+
+
+@model('splint', turn=-24)
+def splint(b):
+    for z, a, l, sd in ((-.034, 1.5, .37, 3), (.036, -2.0, .35, 7)):      # two slats, whittled
+        m = rbox(l, .013, .040, .005, (16, 2, 4), .006, sd); roughen(m, .0018, 26, sd); b.wood(m.rot('y', a).move(.004 * sd - .02, .012, z), ('#9a7a4c', '#6c5232'), worn=.7)
+    for x, w, a in ((-.092, .046, 8), (.014, .050, -5), (.104, .042, 6)):      # linen round both
+        t = np.linspace(0, 2 * np.pi, 30); pr = [(.0635 * np.sign(np.cos(q)) * abs(np.cos(q)) ** .55, .0135 + .0125 * np.sign(np.sin(q)) * abs(np.sin(q)) ** .7) for q in t[:-1]]
+        for k in range(3):
+            o = (k - 1) * w * .31; P = [(x + o + np.radians(a) * z * .9, y + .0016 * k + .0010, z) for z, y in pr]; m = sweep(A(P), A([(-w * .20, -.0011), (w * .20, -.0011), (w * .20, .0011), (-w * .20, .0011)]), closed=True, up=(1, 0, 0)); roughen(m, .0010, 60, k + int(abs(x) * 500), 2); b.cloth(m, ('#d8ccae', '#9c8f70'), w=700, stain=.12)
+    P = [(.118, .028, .02), (.150, .020, .070), (.182, .006, .112), (.150, .004, .150), (.196, .003, .178)]; m = sweep(smooth_path(P, 9), A([(-.014, -.001), (.014, -.001), (.014, .001), (-.014, .001)])); b.cloth(m, ('#d8ccae', '#9c8f70'), w=700)      # its loose end
+    b.wood(turned([(.0001, -.034), (.020, -.034), (.020, -.027), (.010, -.024), (.010, .024), (.020, .027), (.020, .034), (.0001, .034)], .020, 20).rot('y', 62).move(-.105, 0, .118), ('#6a4a2c', '#46301c')); b.cord(turned([(.0105, -.024), (.0175, -.021), (.0180, .0), (.0175, .021), (.0105, .024)], .020, 22).rot('y', 62).move(-.105, 0, .118), ('#3c3a36', '#22201e'))
+    P = [(-.092, .036, .124), (-.050, .018, .142), (-.010, .004, .120), (.030, .003, .136), (.052, .004, .118)]; b.cord(tube(smooth_path(P, 9), .0014, 5), ('#3c3a36', '#22201e')); t = np.linspace(-1.15, 1.15, 18); b.steel(tube(np.stack([.078 + .034 * np.sin(t), .0045 + 0 * t, .150 - .034 * np.cos(t)], -1), np.linspace(.0030, .0008, 18), 7), 0)      # thread and a curved needle
 
 
 def cut_out(S, px, win, spp=1.5):
@@ -159,8 +171,12 @@ PLACES = {'bedroll': (396, 716, .50, 0), 'rl_field_kettle': (668, 706, .30, 0), 
           'medicine_3': (800, 722, .40, -8), 'anvil': (520, 706, .34, 0), 'cull': (1078, 728, .33, -12), 'rl_wreckers_lantern': (1330, 716, .25, 0), 'satchel_shut': (258, 726, .36, 0), 'r_wrath': (418, 772, .085, -12), 'r_iron': (468, 790, .085, -12), 'purse_open': (1470, 850, .20, 0), 'medicine': (1428, 800, .15, 0)}
 
 
+# the same, seen as one leans over the blanket: near_<id>
+OVER = {'near_medicine': (480, 420, .30, 0), 'near_fl_salts': (806, 420, .20, 0), 'near_splint': (1132, 420, .34, 0), 'near_purse_open': (150, 470, .25, 0), 'near_anvil': (1330, 640, .34, 0)}
+
+
 def one(id):
-    x, y, m, t = PLACES[id]; J = dict(camera=FAR, light=LIGHT); im, sh, w = shoot.quiet(shoot.shoot, J, id, dict(at=[x, y], y=.016, m=m, tilt=t, ground=['plain', '#8a7a66', None, [0, 0, 0]]), 2.4 * PX / 2)
+    x, y, m, t = {**PLACES, **OVER}[id]; J = dict(camera=FAR, light=LIGHT) if id in PLACES else dict(camera=NEAR, light=LNEAR); im, sh, w = shoot.quiet(shoot.shoot, J, id if id in PLACES else id[5:], dict(at=[x, y], y=.016, m=m, tilt=t, ground=['plain', '#8a7a66', None, [0, 0, 0]]), 2.4 * PX / 2)
     save(im, id + '.webp', 92); Image.fromarray(sh, 'RGB').save(os.path.join(OUT, id + '_s.webp'), quality=88, method=5); print(id, w['w'], flush=True); return id, dict({k: w[k] for k in ('o', 'w', 'so', 'sw')}, at=[x, y])
 
 
@@ -178,7 +194,7 @@ def ring(part):
 
 if __name__ == '__main__':
     f = os.path.join(OUT, 'set.json'); T = json.load(open(f)) if os.path.exists(f) else {}; T.update(far=FAR, near=NEAR, fire=FIRE); want = ARGS or ['blanket', 'hearth', 'cloths', 'things']; n = int(os.environ.get('JOBS', '1'))
-    flats = ([('blanket', v, 0) for v in ('far', 'near')] if 'blanket' in want else []) + ([('cloth', 'far', x) for x in SEATS] + [('cloth', 'near', 0)] if 'cloths' in want else []); ids = [i for i in PLACES if i in want or 'things' in want]
+    flats = ([('blanket', v, 0) for v in ('far', 'near')] if 'blanket' in want else []) + ([('cloth', 'far', x) for x in SEATS] + [('cloth', 'near', 0)] if 'cloths' in want else []); ids = [i for i in (*PLACES, *OVER) if i in want or 'things' in want]
     with get_context('fork').Pool(n) as p:
         T.update(dict(p.map(flat, flats, 1))); T.update(dict(p.map(ring, ['back', 'front'] if 'hearth' in want else [], 1))); T.update(dict(p.map(one, ids, 1)))
     json.dump(T, open(f, 'w'), separators=(',', ':'), sort_keys=True)
