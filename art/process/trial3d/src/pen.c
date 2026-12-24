@@ -78,6 +78,7 @@ void shade(int W,int H,const i32*tri,const f*b1,const f*b2,const i32*F,const f*A
     f z=cl(.34f+tn*.95f,.28f,1.25f);f r1=n1>th+.06f?1:0;mixc(c,lp(.33f,.45f,r1)*z,lp(.19f,.245f,r1)*z,lp(.135f,.15f,r1)*z,kk);
     f g=6.2f;i32 X=(i32)floorf(rx/g),Y=(i32)floorf(ry/g),Z=(i32)floorf(rz/g);f px=(X+.2f+.6f*h1(X,Y,Z))*g-rx,py=(Y+.2f+.6f*h1(X,Y,Z+91))*g-ry;f r=h1(X+3,Y,Z);if(r>.72f&&m!=8){f rr=.5f+1.1f*h1(X,Y+7,Z);f q=1-ss(rr*.8f,rr,sqrtf(px*px+py*py));mixc(c,.13f,.085f,.07f,q*.75f);}
   }
+  if(m==2){f z=cl(.4f+tn,.3f,1.5f);mixc(c,.415f*z,.29f*z,.227f*z,rnd*.36f);}   // each plate its own brown
   if(m==3){f s=vn(rx*.02f+ry*.10f,ry*.02f-rx*.05f,rz*.05f);f q=ss(.775f,.79f,s)*.55f*ss(.35f,.6f,tn);mixc(c,.86f,.84f,.80f,q);}
   if(m==5){f n1=fb(rx*.02f+3,ry*.02f,rz*.02f);mixc(c,.20f,.235f,.13f,ss(.53f,.56f,n1)*.42f);mixc(c,.13f,.12f,.09f,ss(.60f,.62f,fb(rx*.05f,ry*.035f,rz*.05f+8))*.35f);}
   if(m==7||m==10||m==6){f n1=fb(rx*.05f+3,ry*.05f,rz*.05f+rnd);mixc(c,c[0]*.62f,c[1]*.6f,c[2]*.58f,ss(.56f,.59f,n1)*.6f);}

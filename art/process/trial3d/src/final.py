@@ -35,7 +35,7 @@ if __name__=='__main__':
     for i in range(45): T0=m.step(m.body({n:0. for n in KEYS},0,0.),1/30)
     w=sys.argv[1]
     if w=='full':
-        b=(-370,235,-28,820);px=1400/848;im,f=render(M,T0,0,px,b,ss=3,raw=True,smn=3000);png(O+'/trial3d_full.png',ground(im,f['V'],M['F'],(-.35,1,.12),px,b))
+        b=(-370,235,-28,820);px=1400/848;im,f=render(M,T0,0,px,b,ss=3,raw=True,smn=3000);png(O+'/trial3d_full.png',ground(im,f['V'],M['F'],(-.13,1,.10),px,b))
     if w=='room': bake(M,O+'/thane_room.png',T0,px=2.)
     if w=='turn':
         from PIL import Image,ImageDraw,ImageFont
@@ -44,7 +44,7 @@ if __name__=='__main__':
         for y,n in ((-46,'side'),(0,'three quarter front (as he stands in the fight)'),(46,'front'),(135,'three quarter back'),(226,'back')):
             m=Man(M)
             for i in range(45): T=m.step(m.body({n_:0. for n_ in KEYS},y,0.),1/30)
-            im,f=render(M,T,0,px,b,ss=3,raw=True,smn=2600);a=over(ground(im,f['V'],M['F'],(-.35,1,.12),px,b),(120,112,104));a=np.vstack([a,np.full((56,a.shape[1],3),(120,112,104),np.uint8)]);q=Image.fromarray(a);d=ImageDraw.Draw(q);F_=[g for g in glob.glob('/home/claude/ostium/assets/fonts/*') if g.lower().endswith(('.ttf','.otf'))];F_=[g for g in F_ if 'fell' in g.lower()] or F_;t=ImageFont.truetype(sorted(F_)[0],30);d.text((a.shape[1]/2,a.shape[0]-34),n,(28,24,22),font=t,anchor='mm');V_.append(np.array(q))
+            im,f=render(M,T,0,px,b,ss=3,raw=True,smn=2600);a=over(ground(im,f['V'],M['F'],(-.13,1,.10),px,b),(120,112,104));a=np.vstack([a,np.full((56,a.shape[1],3),(120,112,104),np.uint8)]);q=Image.fromarray(a);d=ImageDraw.Draw(q);F_=[g for g in glob.glob('/home/claude/ostium/assets/fonts/*') if g.lower().endswith(('.ttf','.otf'))];F_=[g for g in F_ if 'fell' in g.lower()] or F_;t=ImageFont.truetype(sorted(F_)[0],30);d.text((a.shape[1]/2,a.shape[0]-34),n,(28,24,22),font=t,anchor='mm');V_.append(np.array(q))
         Image.fromarray(np.hstack(V_)).save(O+'/trial3d_full_turn.jpg',quality=92)
     if w=='frames':
         from film import frames

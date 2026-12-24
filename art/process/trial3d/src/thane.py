@@ -197,7 +197,7 @@ def lamellar():
             hang=(rs.normal()*.022);ti=np.radians(6.5+rs.random()*3.2);
             if (sk and rs.random()<.05) or (top<270 and rs.random()<.13): hang+=rs.choice([-1,1])*.38;ti+=.10
             y=-dn;y2=y*np.cos(ti)-out*np.sin(ti);o2=out*np.cos(ti)+y*np.sin(ti);y3=y2*np.cos(hang)+x*np.sin(hang);x3=x*np.cos(hang)-y2*np.sin(hang)
-            Vp,Fp=plate(W0*.97*(1+.04*rs.normal()),hh*(1+.03*rs.normal()),2.2,1.5+rs.random()*.8,1.5);fl=np.interp(top-hh,_h,_W)/np.interp(top,_h,_W)-1;Vp[:,0]*=1+np.clip(fl,-.03,.12)*(-Vp[:,1]/hh)*1.1;R=np.stack([x3,y3,o2]);Vv,F,N,old=autosmooth(Vp,Fp,34);tb=np.where(Vv[:,1]>-6,-.16,np.where(Vv[:,1]>-12,-.0,.12))+np.interp(Vv[:,0],[-7,-3,0,4,7],[-.26,-.14,-.02,.02,.16])
+            Vp,Fp=plate(W0*.97*(1+.04*rs.normal()),hh*(1+.03*rs.normal()),2.2,1.5+rs.random()*.8,1.5);fl=np.interp(top-hh,_h,_W)/np.interp(top,_h,_W)-1;Vp[:,0]*=1+np.clip(fl,-.03,.12)*(-Vp[:,1]/hh)*1.1;R=np.stack([x3,y3,o2]);Vv,F,N,old=autosmooth(Vp,Fp,34);tb=np.where(Vv[:,1]>-6,-.16,np.where(Vv[:,1]>-12,-.04,.07))+np.interp(Vv[:,0],[-7,-3,0,4,7],[-.26,-.14,-.02,.02,.16])
             wr=np.interp(Vv[:,1],[-hh,-hh*.62,-hh*.3,0],[.52,.18,-.05,.06]);wt=skirt_w(p,top-15) if sk else {'torso':ss(380,430,top),'pelvis':1-ss(380,430,top)+1e-6}
             B.add(c+Vv@R,F,PLATE,{k:float(np.max(v)) for k,v in wt.items()},N=N@R,uv=Vv[:,:2]+V(p*85,top),tb=tb,wr=wr,name='plate',tint=.26,hatch=0,lw=.9)
             for sx in (-3.3,3.3): # the laces
@@ -394,8 +394,8 @@ def cape():
     h=Vv[:,1];a=ss(560,470,h);b=ss(430,330,h);w={'torso':1-ss(600,560,h),'cape1':ss(600,560,h)*(1-a),'cape2':a*(1-b),'cape3':b}
     B.add(Vv,F,CLOAK,w,uv=np.stack([uv[:,0]*290,h],1),name='cloak',lw=1.25,tb=np.tile(np.repeat([.06,.24],1),len(Vv)//2) if False else np.r_[-.05+ft,.24-ft],hatch=0.,tint=0)
     X=Vv[:n].reshape(nv,nu,3)
-    for c in (1,nu-2): hoar(X[14:-2,c],nrm(-fc*.3+lc*(1 if c>5 else -1)),{'cape2':np.linspace(1,0,nv-16),'cape3':np.linspace(0,1,nv-16)},260,13)
-    for off in (3,5): hoar(X[-off,3:-3],nrm(-fc),'cape3',230,12);hoar(X[-off,3:-3],fc,'cape3',230,12)
+    for c in (1,nu-2): hoar(X[14:-2,c],nrm(-fc*.12+lc*(.55 if c>5 else -.55)-UP*1.0),{'cape2':np.linspace(1,0,nv-16),'cape3':np.linspace(0,1,nv-16)},260,13)
+    for off in (3,5): hoar(X[-off,3:-3],nrm(-fc*.5+UP),'cape3',230,12);hoar(X[-off,3:-3],nrm(fc*.5+UP),'cape3',230,12)
     for i in range(3,nu-3):
         if L[i]<=L[max(0,i-6):i+7].min(): icicle(X[-1,i]+UP*3,18+rs.random()*34,3.2,'cape3')
     for i,j in ((30,150),(36,165),(44,140),(26,40),(40,60),(46,95),(33,110)): sprig(X[i,j]-fc*2,-fc,'cape2' if i<34 else 'cape3',13)
