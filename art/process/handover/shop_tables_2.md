@@ -14,3 +14,8 @@ Four books: Works and Vows open in the middle, Callings and Decks open to the le
 ## Traps
 - `things.y_sort_enabled` is off on these two: a tag lies on a letter, a seal on a page. `_settle_shades` moves their shadows up with them.
 - The Chapter House's moon is let down on the way in (`mood` in table_chapter.py), or the table is grey and misty.
+## State (2026-12-24, 13:15)
+Both passed the independent reviewer at **B+** (Guesthouse at once, Chapter House at the second round); its touch-ups are made in both and drawn. Not yet seen by Cole.
+Tests: table_shops_test for both, flow_test, table_view_test, co-op (host and guest 0 fails); four window shapes, OpenGL and Vulkan. Not tried on a real graphics card, Windows or a Mac.
+**The reviewer's cap, worth remembering:** Aldric's dark gloves first read as a dark-skinned man's bare hands with a manacle at the wrist. A glove needs seams, a cuff that goes up into the sleeve and a bit of the wearer's own skin (`glove` in table_chapter.py); never put a ring round a wrist.
+Small things left open: some bare wood between the closed books and the open one in the Chapter House; two large dark knots in its planks (change `rng(88)` in `board`, then draw `still` and `move` again).
