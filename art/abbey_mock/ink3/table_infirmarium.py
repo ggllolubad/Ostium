@@ -6,7 +6,8 @@ from base import *
 import props as pr
 import table_shop as ts, table_kit as tk, table_folk as fk, room_infirmarium as RM, table_bones as tb
 from table_shop import kit, put_in, drop
-import supplies as su, ward, hands      # hands: what each calling carries; a patient's own thing lies by their slip, and on the sheet of the one that is chosen
+import kit as kit_, supplies as su, ward, hands      # hands: what each calling carries; a patient's own thing lies by their slip, and on the sheet of the one that is chosen
+for k_ in ('hand_alchemist', 'hand_vessel'): kit_.MODELS[k_]['lean'] = 5      # here one looks down on them: upright, their shoulders and rims are seen
 NAME = 'infirmarium'; T = ts.Table(NAME); LAY, TOP, P, at = T.lay, T.top, T.P, T.at
 KEEPER = dict(p=(-.22, 0, 4.30), ppm=325, flip=False, over=['20_hand_f', '26_hand_n', '24_forearm_n', '11_forearm_f']); LAMPS = [((-.02, 1.92, 3.60), 1.3), (RM.BRAZ, 1.2), ((-2.4, 2.2, 2.2), .6)]
 HIDE = ['19_table']                # the little bench of the yard's drawing
@@ -109,13 +110,20 @@ def odds(S):
     p = LAY['light']['lamps'][1][0]; b = kit.B(); ts.candle(b, (p[0], p[2]), TOP + .002, .118, .0165); put_in(S, b)
     x, y, w, h = LAY['roll']; pl = lambda m, sx, sy, a: (lambda c: m.rot('y', a).move(c[0], TOP + .013, c[1]))(at(sx, sy))
     ST = ('iron', '#9aa0ac', '#5c5e68', (-.4, 5, .3)); ir = lambda m: S.add(m, *ST, shine=1.0, gloss=18); lea = lambda m: S.add(m, 'leather', '#40281b', '#281710', shine=.2)
-    # the saw, a bow of iron with its blade; two hooks and a probe; the forceps; the cautery with its burnt end
-    bl = [(-.10 + .20 * i / 26, -.0105 - .0040 * (i % 2)) for i in range(27)]; ir(pl(plate(bl + [(.10, .0030), (-.10, .0030)], .0014, .0004).rot('x', 90), x + 150, y + 42, 5)); ir(pl(tube(smooth_path([(-.103, 0, 0), (-.106, .002, .034), (-.090, .003, .046), (.086, .003, .046), (.104, .002, .034), (.102, 0, 0)], 5), .0036, 7), x + 150, y + 42, 5)); pr.wood(S, pl(lathe([(.0001, 0), (.010, .002), (.0125, .018), (.0105, .038), (.0135, .060), (.011, .074), (.0001, .076)], 16).rot('z', -90).move(.104, 0, .002), x + 150, y + 42, 5), ('#6b4529', '#432a18'), 2., shine=.3)
-    for i, (dy, l) in enumerate(((84, .110), (104, .122), (124, .102))): ir(pl(tube(smooth_path([(-l, 0, 0), (l * .7, 0, 0), (l * .94, .002, .004 if i < 2 else 0), (l * 1.0, .003, .014 if i < 2 else 0)] + ([(l * .93, .003, .019)] if i < 2 else []), 5), np.linspace(.0040, .0016, 21 if i < 2 else 16), 7), x + 128 + 5 * i, y + dy, (9, -7, 5)[i])); ir(pl(add([ball(.0056, .0040, .0056, 9).move(-l + .010 * q, 0, 0) for q in range(3)]), x + 128 + 5 * i, y + dy, (9, -7, 5)[i]))
-    for s in (-1, 1): ir(pl(tube(smooth_path([(-.078, 0, s * .013), (-.040, 0, s * .010), (.010, .001 * s, s * .002), (.030, .001 * s, -s * .005), (.062, 0, -s * .004), (.074, 0, -s * .001)], 6), .0037, 7), x + 120, y + 160, -9)); ir(pl(tube([(-.078 - .012 * np.cos(a), 0, s * (.013 + 0) + .010 * np.sin(a) + s * .008) for a in np.linspace(0, 6.283, 17)[:-1]], .0031, 6, closed=True), x + 120, y + 160, -9))
-    ir(pl(ball(.0052, .0044, .0052, 9), x + 125, y + 160, 0)); ir(pl(tube([(-.055, 0, 0), (.040, 0, 0)], .0044, 8), x + 290, y + 150, 62)); S.add(pl(rbox(.030, .009, .017, .003).move(.052, 0, 0), x + 290, y + 150, 62), 'iron', '#3a3c46', '#6a3420', (.35, 6, .3), shine=.5); pr.wood(S, pl(lathe([(.0001, 0), (.010, .002), (.0115, .03), (.0095, .055), (.0001, .057)], 14).rot('z', 90).move(-.050, 0, 0), x + 290, y + 150, 62), ('#6b4529', '#432a18'), 2., shine=.3)
-    for sx, sl in ((x + 78, -9), (x + 188, 7)):       # the bands that hold them
-        a, b_ = P((sx, y + 72), (sx + sl, y + 180)); lea(tk.sheet(tk.ragged([(a[0] - .009, a[1]), (a[0] + .009, a[1]), (b_[0] + .009, b_[1]), (b_[0] - .009, b_[1])], .012, .0006, 3), TOP + .0150, .0030, lambda u, v: .0012 * np.sin(v * 260), .008, 3))
+    # side by side, handles toward her hand's side: the long knife, a hook, the cautery with its burnt end, the forceps, the saw; one strap over them, sewn down between
+    bone_ = ('#a8966e', '#766440'); hw = ('#6b4529', '#432a18'); X_ = [x + 48, x + 104, x + 158, x + 216, x + 292]; yc = y + 98; an = (91, 86, 93, 89, 87); pl = lambda m, sx, sy, a: (lambda c: m.scale(1.2).rot('y', a).move(c[0], TOP + .0145, c[1]))(at(sx, sy))
+    def grip(k, l=.092, r_=.0118, bone=False):
+        m = lathe([(.0001, 0), (r_ * .80, .002), (r_ * 1.05, l * .16), (r_ * .82, l * .42), (r_ * 1.0, l * .72), (r_ * .70, l * .97), (.0001, l)], 16, wear=.0008, seed=k).rot('z', 90).move(-.012, 0, 0); m = pl(m, X_[k], yc, an[k]); (S.add(m, 'hide', *bone_, shine=.35) if bone else pr.wood(S, m, hw, 2., shine=.3)); ir(pl(tube([(-.018, 0, 0), (-.008, 0, 0)], r_ * .86, 12), X_[k], yc, an[k]))
+    grip(0); ir(pl(plate([(-.010, -.0070), (.060, -.0115), (.105, -.0090), (.134, .0060), (.120, .0120), (.080, .0105), (-.010, .0070)], .0030, .0010).rot('x', 90), X_[0], yc, an[0]))
+    grip(1, bone=True); ir(pl(tube(smooth_path([(-.012, 0, 0), (.070, 0, 0), (.104, .001, -.002), (.122, .002, .010), (.116, .003, .026), (.100, .002, .028)], 6), np.linspace(.0062, .0030, 31), 9), X_[1], yc, an[1]))
+    grip(2); ir(pl(tube([(-.012, 0, 0), (.084, 0, 0)], .0062, 9), X_[2], yc, an[2])); S.add(pl(rbox(.040, .012, .026, .004, (2, 1, 2), .001, 3).move(.100, 0, 0), X_[2], yc, an[2]), 'iron', '#34353e', '#6a3420', (.35, 6, .3), shine=.4)
+    for s in (-1, 1): ir(pl(tube(smooth_path([(-.092, 0, s * .020), (-.050, 0, s * .016), (.020, .002 * s, s * .004), (.044, .002 * s, -s * .009), (.090, 0, -s * .008), (.112, 0, -s * .001)], 6), np.linspace(.0062, .0046, 31), 9), X_[3], yc, an[3])); ir(pl(tube([(-.104 - .013 * np.cos(a), 0, s * .026 + .012 * np.sin(a)) for a in np.linspace(0, 6.283, 17)[:-1]], .0046, 7, closed=True), X_[3], yc, an[3]))
+    ir(pl(ball(.0085, .0072, .0085, 10).move(.026, .002, 0), X_[3], yc, an[3]))
+    bl = [(-.006 + .128 * i / 20, -.0190 - .0050 * (i % 2)) for i in range(21)]; ir(pl(plate(bl + [(.122, -.0040), (-.006, -.0040)], .0026, .0008).rot('x', 90), X_[4], yc, an[4])); ir(pl(tube(smooth_path([(-.010, 0, .012), (-.012, .002, -.024), (.000, .003, -.040), (.112, .003, -.040), (.126, .002, -.026), (.124, 0, .012)], 5), .0058, 9), X_[4], yc, an[4])); grip(4, .086, .0135)
+    q0, q1 = at(x + 14, yc + 14), at(x + w - 14, yc + 10); bz = lambda a: q0[1] + (q1[1] - q0[1]) * (a - q0[0]) / (q1[0] - q0[0]); cx_ = [at(v, yc + 12)[0] for v in X_]; wd = (.020, .017, .018, .036, .031)
+    lift = lambda a, b: .0235 * np.max([np.exp(-(np.abs(a - c) / k) ** 3.2) for c, k in zip(cx_, wd)], 0); q = [(q0[0], q0[1] + .012), (q1[0], q1[1] + .012), (q1[0], q1[1] - .012), (q0[0], q0[1] - .012)]
+    S.add(tk.sheet(tk.ragged(q, .008, .0005, 3), TOP + .0085, .0030, lift, .006, 3), 'leather', '#40281b', '#281710', shine=.2); mid = [q0[0] + .010] + [(a + b) / 2 for a, b in zip(cx_, cx_[1:])] + [q1[0] - .010]
+    S.add(add([tube([(m - .0045, TOP + .0125, bz(m) - s * .009), (m + .0045, TOP + .0125, bz(m) - s * .004)], .0013, 5) for m in mid for s in (-1, 1)]), 'straw', '#a08a5a', '#6e5c38', ink=.4)
     # her basin of vinegar and water, a rag over its rim; the daybook is a gathering of rough leaves
     c = at(1282, 196); m = lathe([(.0001, .004), (.060, .004), (.092, .020), (.112, .046), (.118, .048), (.116, .040), (.096, .014), (.064, 0), (.0001, 0)], 48, wear=.0014, seed=6); S.add(m.move(c[0], TOP + .001, c[1]), 'brass', '#7e828a', '#4a4c54', (.12,), shine=.7, gloss=14); S.add(lathe([(.0001, .030), (.098, .030)], 40, cap=False).move(c[0], TOP + .001, c[1]), 'water', '#5c4232', '#35241a', shine=1.0, gloss=30, ink=.5)
     a_ = lambda u, v: (c[0] + .082 + .070 * v * np.cos(.5) - (u - .5) * .066 * np.sin(.5), TOP + .002 + np.maximum(.050 * np.clip(1 - np.abs(v - .32) / .30, 0, 1) ** .6 * (v < .75), .001) + .0035 * np.sin(u * 14 + v * 5), c[1] - .050 - .070 * v * np.sin(.9) * .7 + (u - .5) * -.066 * np.cos(.5)); S.add(thick(grid(a_, 16, 22), .003), 'cloth', '#958c76', '#6a6250', (0, 380, 0, .3), shine=.02)
@@ -217,9 +225,26 @@ def demo(S):
 TAU2 = 2 * np.pi
 
 
-def one_skin(S, i):
+def sinews(m, out):
+    """the sinews that stand out on a wrist that has held men down: they run up from the back of the hand into the muscle. The skin itself is raised along them"""
+    n = np.zeros_like(m.V); fn = np.cross(m.V[m.F[:, 1]] - m.V[m.F[:, 0]], m.V[m.F[:, 2]] - m.V[m.F[:, 0]]); [np.add.at(n, m.F[:, k], fn) for k in range(3)]; n /= np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None]; h = np.zeros(len(m.V))
+    for a0, a1, k in ((-.40, .9, 1.0), (.08, -.1, .9), (.52, -1.1, .8)):
+        P = np.array([out(t, a0 + a1 * t) for t in np.linspace(-.02, .62, 60)]); d = np.linalg.norm(m.V[:, None] - P[None], axis=2); i = d.argmin(1); h = np.maximum(h, k * .0105 * np.exp(-(d.min(1) / .0070) ** 2) * np.sin(np.clip(i / 59, 0, 1) * np.pi) ** .7)
+    m.V = m.V + n * h[:, None]; return m
+
+
+VEINS = [[(.06, .75), (.24, .52), (.38, .66), (.56, .42), (.74, .52)], [(.38, .66), (.52, .86), (.70, .92)], [(.10, -.70), (.30, -.46), (.48, -.62), (.70, -.40)], [(.30, -.46), (.44, -.22), (.62, -.16)]]
+def veins(S, out):
+    """a forked vein on either side, blue in the skin (a tube of its own gets a black line); old brown splashes that vinegar did not lift"""
+    for q in VEINS:
+        P = np.interp(np.linspace(0, len(q) - 1, 22), np.arange(len(q)), [t for t, a in q]), np.interp(np.linspace(0, len(q) - 1, 22), np.arange(len(q)), [a for t, a in q])
+        for t, a in zip(*P): S.stains.append((*out(t, a), .0085, .62, '#6f6a80'))
+    for t, a, r_ in ((.30, .10, .024), (.36, .22, .012), (.22, -.16, .013), (.60, -.20, .030)): S.stains.append((*out(t, a), r_, .75, '#6a3426'))
+
+
+def one_skin(S, i, out):
     """hand and forearm are one: no line where the two solids meet"""
-    m, o, sh, see = S.meshes[i]; S.meshes[i] = (add([m, S.meshes.pop()[0]]).one(), o, sh, see)
+    m, o, sh, see = S.meshes[i]; S.meshes[i] = (add([m, sinews(S.meshes.pop()[0], out)]).one(), o, sh, see)
     import render; q = S.obj[o]; S.obj[o] = (render.KIND['plaster'], q[1], q[2], (-9., -9., 0, 0), *q[4:])      # the pen lays no stain on 'skin': plaster that never flakes takes the grey of her finger ends
 
 
@@ -229,7 +254,7 @@ def wenna(S, down):
     lift = A((0, .34, .20)) * (1 - down) ** 1.5; cx = KEEPER['p'][0] + .20; n0 = len(S.obj)
     for q, fwd, left, cu in ((at(*LAY['hands'][0]), (.10, -1), False, .16), (at(*LAY['hands'][1]), (-.16, -1), True, .26)):
         s = 1 if left else -1; y = TOP + .003 + lift[1]; o = (q[0], q[1] + lift[2]); h0 = len(S.meshes); w = fk.hand(S, o, fwd, left, y, SK, 1.14, curl=cu, spread=1.05, bony=1.0, fat=1.10, nails=('#8a8d84', '#565a54'))
-        e = A((cx + s * .47, 1.12 + lift[1] * .8, q[1] + .37 + lift[2] * .8)); sh = (cx + s * .29, 1.48, Z1 + .58); fk.forearm(S, w, e, sh, SK, (.0300, .0470, .0510, .0600)); one_skin(S, h0); d = A(sh) - e; d /= np.linalg.norm(d)
+        e = A((cx + s * .47, 1.12 + lift[1] * .8, q[1] + .37 + lift[2] * .8)); sh = (cx + s * .29, 1.48, Z1 + .58); out = fk.forearm(S, w, e, sh, SK, (.0325, .0610, .0660, .0740), res=.0042); one_skin(S, h0, out); veins(S, out); d = A(sh) - e; d /= np.linalg.norm(d)
         fk.sleeve(S, e + (w - e) * .16, e + d * .05, sh, HAB, 5 + s, r=(.078, .086, .105), turnback=('#5c5449', '#3e3830'))
         F = A((fwd[0], 0, fwd[1])); F /= np.linalg.norm(F); X = np.cross((0, 1, 0), F) * (-1 if left else 1); _, J, T_ = fk.hand_f(cu, 1.05, 1.0, 1.10)
         for b_, m_, n_, e_, r_, dd in J:
