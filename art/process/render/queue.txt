@@ -6,4 +6,4 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-room sky_gate
+cmd maps-f cd tools/art/maps && (python3 build.py 2.4 hive & python3 build.py 2.4 fleet & wait)
