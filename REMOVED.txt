@@ -1,0 +1,15 @@
+assets/art/rigs_li/lustral_priest/hand_n_rim.webp
+assets/art/rigs_li/physic_of_the_waters/foot_f_rim.webp.import
+assets/art/rigs_li/physic_of_the_waters/foot_n_rim.webp.import
+assets/art/rigs_li/physic_of_the_waters/forearm_f_rim.webp.import
+assets/art/rigs_li/physic_of_the_waters/forearm_n_rim.webp.import
+assets/art/rigs_li/physic_of_the_waters/forearm_n_rim2.webp.import
+assets/art/rigs_li/physic_of_the_waters/hand_n_rim.webp.import
+assets/art/rigs_li/physic_of_the_waters/shin_f_rim.webp.import
+assets/art/rigs_li/physic_of_the_waters/shin_f_rim2.webp.import
+assets/art/rigs_li/physic_of_the_waters/shin_n_rim.webp.import
+assets/art/rigs_li/physic_of_the_waters/shin_n_rim2.webp.import
+assets/art/rigs_li/physic_of_the_waters/thigh_f_rim.webp.import
+assets/art/rigs_li/physic_of_the_waters/thigh_n_rim.webp.import
+assets/art/rigs_li/physic_of_the_waters/upperarm_f_rim.webp.import
+assets/art/rigs_li/physic_of_the_waters/upperarm_n_rim.webp.import
