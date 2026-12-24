@@ -6,4 +6,6 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd fl_w1 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py silence_boss
+cmd sc5_look env SHOP=scriptorium bash art/process/render/film.sh stills tests/table_look.gd sc5_look 1920x1200
+look gate sc5
+cmd sc5_vk env SHOP=scriptorium bash art/process/render/film.sh stills tests/table_look.gd sc5_vk 1600x900:vulkan
