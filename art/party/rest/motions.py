@@ -67,6 +67,21 @@ SETS.update({
                                  [key(0.0), key(0.26, head=3, forearm_f=0), key(0.36, "out", forearm_f=3.5, bandage=-1.5, head=4), key(0.56, forearm_f=3, bandage=-1.3, head=4), key(0.8, forearm_f=0, bandage=0, head=1.5), key(1.0, head=0)], 5.0, 3.8),
 })
 
+SETS.update({
+    # both hands turn a little in the warmth, never quite together
+    "elementalist": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0, ring=-1.2), key(0.5, torso=-0.5, head=0.7, upperarm_n=0.5, upperarm_f=0.5, ring=1.2)],
+                    [key(0.0), key(0.22, hand_n=8, hand_f=-6, head=1.5), key(0.42, hand_n=-6, hand_f=8, forearm_n=1.5), key(0.62, hand_n=7, hand_f=-5, forearm_f=1.5, head=2.5), key(0.82, hand_n=-3, hand_f=4), key(1.0, hand_n=0, hand_f=0, forearm_n=0, forearm_f=0, head=0)], 4.8, 4.6),
+    # the left hand works the tap a hair open and shut; the head goes back toward the vessel, listening
+    "elementalist__accumulator": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0, ring=-1), key(0.5, torso=-0.35, head=0.6, upperarm_n=0.35, upperarm_f=0.35, ring=1)],
+                    [key(0.0), key(0.3, head=-4, hand_f=2.5), key(0.5, head=-4.5, hand_f=-2), key(0.7, head=-3, hand_f=2), key(1.0, head=0, hand_f=0)], 5.4, 4.8),
+    # the spark goes from finger to finger
+    "elementalist__catalyst": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0, spark=-3), key(0.5, torso=-0.5, head=0.8, upperarm_n=0.5, upperarm_f=0.5, spark=3)],
+                    [key(0.0), key(0.2, s={"spark": [-7, -4]}, hand_n=-2, head=1), key(0.4, "out", s={"spark": [6, 1]}, hand_n=3, head=2), key(0.6, s={"spark": [-5, -6]}, hand_n=-2), key(0.8, "out", s={"spark": [3, 1]}, hand_n=2, head=1), key(1.0, s={"spark": [0, 0]}, hand_n=0, head=0)], 4.5, 4.0),
+    # on their feet, nearly asleep: the head sinks, and comes up again
+    "elementalist__prismatic": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0), key(0.5, torso=-0.3, head=0.6, upperarm_n=0.3, upperarm_f=0.3)],
+                    [key(0.0), key(0.45, head=6), key(0.55, "out", head=1.5), key(0.75, head=-2), key(1.0, head=0)], 6.2, 5.0),
+})
+
 if __name__ == "__main__":
     for k, d in SETS.items():
         if len(sys.argv) < 2 or k in sys.argv[1:]:

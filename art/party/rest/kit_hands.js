@@ -73,6 +73,8 @@ function hand(f, at, o = {}) {
     for (let i = 0; i <= Dn.length; i++) { const c = Dn[i % Dn.length], m = Dn[(i + 1) % Dn.length], e = norm(sub(m, c)), nn = [e[1] * ar, -e[0] * ar], h = nn[0] * f.L[0] + nn[1] * f.L[1] < -0.15; if (!keep(c)) { flush(); run = []; continue; } if (hv !== null && h !== hv) flush(); hv = h; run.push(c); } flush();
   }
   if (!done) o.thing();
+  // skin runs on from the arm into the hand: the step at the wrist is melted
+  if (!o.glove && o.seam !== false) { const id = f.id('hw'), w0 = P([-0.035, 0, 0]), an = Math.atan2(...sub(P([0.1, 0, 0]), P([-0.1, 0, 0])).reverse()), half = Math.max(4, E.len(sub(P([0, 0.1, 0]), P([0, -0.1, 0]))) / 2); f.defs.push(`<filter id="${id}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${(L * 0.034).toFixed(1)}"/></filter>`); f.raw(`<path d="${E.smooth(ell(w0, L * 0.1, half * 0.52, an, 14), true)}" fill="${mix(skin, '#24140f', 0.06)}" opacity="0.85" filter="url(#${id})"/>`); }
   function detail(s) {
     const seen = D([0, 0, 1]);   // how much of the back we see
     if (s.kind === 'palm') {
