@@ -80,7 +80,7 @@ def main():
     # the abbey's older lit interiors (hub/int; every room now has its painted still), and the stills, music and
     # ambience of every building but the church: the demo's yard opens only the church
     pats.append("assets/art/hub/int/*")
-    for top in ("assets/art/hub/rooms", "assets/audio/mus/abbey", "assets/audio/amb/abbey"):
+    for top in ("assets/art/hub/rooms", "assets/art/hub/tables", "assets/audio/mus/abbey", "assets/audio/amb/abbey"):
         for d in sorted(os.listdir(top)):
             if os.path.isdir(os.path.join(top, d)) and d != KEEP_BUILDING:
                 pats.append(f"{top}/{d}/*")
