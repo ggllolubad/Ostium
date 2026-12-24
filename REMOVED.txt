@@ -1,6 +1,0 @@
-assets/art/rigs_li/ship_breaker/34_forearm_n.webp
-assets/art/rigs_li/ship_breaker/34_forearm_n_s.webp
-assets/art/rigs_li/ship_breaker/35_hand_n.webp
-assets/art/rigs_li/ship_breaker/35_hand_n_s.webp
-assets/art/rigs_li/ship_breaker/36_forearm_n.webp
-assets/art/rigs_li/ship_breaker/36_forearm_n_s.webp
