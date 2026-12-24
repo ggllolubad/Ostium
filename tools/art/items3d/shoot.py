@@ -13,7 +13,7 @@ import json, os, sys, time
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import kit, gear, relics, relics_iron
+import kit, gear, relics, relics_iron, supplies, relics_wild, relics_holy, relics_craft
 import cv2, render, table_cam as tc
 from geo import *
 INKC = (render.INK * 255).astype(np.uint8)
@@ -49,7 +49,7 @@ def parts(id):
     return _made[id]
 
 
-def lay(S, id, c, y, wide, see=True, lift=0.0, clear=True, turn=None):
+def lay(S, id, c, y, wide, see=True, lift=0.0, clear=True, turn=None, skip=()):
     """puts the thing in the scene; returns its corners. id may be a kit.B built where it lies, in the scene's own metres"""
     if isinstance(id, kit.B):
         for i, (m, kind, c1, c2, p, k) in enumerate(id.parts):
@@ -63,13 +63,13 @@ def lay(S, id, c, y, wide, see=True, lift=0.0, clear=True, turn=None):
     mid = A([(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2]); put = lambda v: (v @ R.T - mid) * s + (c[0], y + lift + .0006, c[2])
     for i, (m, kind, c1, c2, p, k) in enumerate(b.parts):
         q = m.copy(); q.V = put(m.V); q.T = m.T * TS.get(kind, .62); q.crease = m.crease
-        if not clear and i in b.clear: continue
+        if not clear and i in b.clear or i in skip: continue
         k = dict(k); sh = k.pop('shadow', True); S.add(q, kind, c1, c2, p, see=see, shadow=sh, **k)
     for p, col, kk in b.lights if see or lift == 0 else []: S.lamp(tuple(put(A([p]))[0]), col, kk * .5, .006, 3, 9.0)
     return put(V)
 
 
-def shoot(J, id, pl, px=2.2, lift=.035, seed=11, turn=None):
+def shoot(J, id, pl, px=2.2, lift=.035, seed=11, turn=None, flames=False):
     """-> picture RGBA, shadows RG, where they lie (stage px from the place's middle)"""
     ck = pl.get('cam', 'camera'); cam = tc.Cam(**J[ck]); y = pl.get('y', .808); px = pl.get('px', px)
     c = tc.Cam(**J['camera']).at(*pl['of'], y) if 'of' in pl else cam.at(*pl['at'], y); at = cam.stage(c); wide = pl.get('m', 1)
@@ -77,13 +77,17 @@ def shoot(J, id, pl, px=2.2, lift=.035, seed=11, turn=None):
     S = new(); W = lay(S, id, c, y, wide, turn=turn); q = cam.stage(W); a = np.floor(q.min(0)) - 5; b = np.ceil(q.max(0)) + 5
     a, b = np.floor(a / 2) * 2, np.ceil(b / 2) * 2
     win = (*a, *b); ground(S, pl, c, see=False); n = lambda im: (np.clip(im, 0, 1) * 255 + .5).astype(np.uint8)
-    im = n(S.shot(px, win, spp=1.5)); cov = np.asarray(S.g['oid']) >= 0; ink = np.asarray(S.inkA)
+    im = n(S.shot(px, win, spp=1.5)); cov = np.asarray(S.g['oid']) >= 0; ink = np.asarray(S.inkA); first = np.asarray(S.g['oid']).copy()
     if clear:                      # clear glass: what is in it and behind it, then the glass over that
         oid = np.asarray(S.g['oid']).copy(); gl = np.isin(oid, clear); S = new(); lay(S, id, c, y, wide, clear=False, turn=turn); ground(S, pl, c, see=False); i2 = n(S.shot(px, win, spp=1.5)); c2 = np.asarray(S.g['oid']) >= 0
         lum = im.max(-1) / 255.; g = np.clip(.26 + .9 * np.clip(lum - .42, 0, 1), 0, 1); g = np.where(gl, np.maximum(g, ink), 1.)[..., None]
         al = np.where(gl, np.maximum(np.maximum(c2, 0) * 1., g[..., 0]), 1.); im = np.where(gl[..., None], (im * g + i2 * c2[..., None] * (1 - g)) / np.maximum(g + c2[..., None] * (1 - g), 1e-3), im); alpha = np.where(cov, al, ink)
     else: alpha = np.where(cov, 1.0, ink)
     im = np.dstack([np.where(cov[..., None], im, INKC).astype(np.uint8), n(alpha)])
+    fire = [] if isinstance(id, kit.B) or not flames else parts(id)[1].flames
+    if fire:                       # the fire on a picture of its own; the thing again without it (its light stays), clear glass whole
+        o1 = np.asarray(first); on = np.isin(o1, fire); S = new(); lay(S, id, c, y, wide, turn=turn, skip=fire); ground(S, pl, c, see=False); i3 = n(S.shot(px, win, spp=1.5)); c3 = np.asarray(S.g['oid']) >= 0; k3 = np.asarray(S.inkA)
+        near = cv2.dilate(on.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0; fl_ = np.dstack([im[..., :3], np.where(near, im[..., 3], 0).astype(np.uint8)]); im = np.where(near[..., None], np.dstack([np.where(c3[..., None], i3, INKC).astype(np.uint8), n(np.where(c3, 1.0, k3))]), im)
     # the shadows, wider than the thing, half as dense
     mg = 34 if ck == 'camera' else 16; w2 = (a[0] - mg, a[1] - mg * .6, b[0] + mg * 1.8, b[1] + mg * 1.8); sp = px / 2
     def fl(see_item, up):
@@ -94,7 +98,7 @@ def shoot(J, id, pl, px=2.2, lift=.035, seed=11, turn=None):
     r, g = np.clip(s_(g1) / z, 0, 1), np.clip(cv2.GaussianBlur(s_(g2), (0, 0), 2.0) / z, 0, 1)
     # nothing at the rim of the picture, so no edge is ever seen
     h, w = r.shape; e = np.minimum(np.minimum(np.arange(w), w - 1 - np.arange(w))[None], np.minimum(np.arange(h), h - 1 - np.arange(h))[:, None]); e = np.clip(e / 9., 0, 1); r, g = 1 - (1 - r) * e, 1 - (1 - g) * e
-    return im, np.dstack([n(r), n(g), n(g * 0 + 1)]), dict(o=[round(float(v), 2) for v in a - at], w=[round(im.shape[1] / px, 2), round(im.shape[0] / px, 2)], so=[round(float(w2[0] - at[0]), 2), round(float(w2[1] - at[1]), 2)], sw=[round(w / sp, 2), round(h / sp, 2)])
+    return im, np.dstack([n(r), n(g), n(g * 0 + 1)]), dict(({'_f': fl_} if fire else {}), o=[round(float(v), 2) for v in a - at], w=[round(im.shape[1] / px, 2), round(im.shape[0] / px, 2)], so=[round(float(w2[0] - at[0]), 2), round(float(w2[1] - at[1]), 2)], sw=[round(w / sp, 2), round(h / sp, 2)])
 
 
 def pack(P, f, pad=3, mode='RGBA'):
@@ -113,7 +117,8 @@ def pack(P, f, pad=3, mode='RGBA'):
 def write(T, out, name):
     """T: {id: (picture, shadows, where)} -> <out>/<name>.webp, <name>_s.webp, <name>.json {id: {r: rect in the sheet, s: rect in the shadows' sheet, o, w, so, sw}}"""
     os.makedirs(out, exist_ok=True); R, Q = pack({k: v[0] for k, v in T.items()}, os.path.join(out, name + '.webp')), pack({k: v[1] for k, v in T.items()}, os.path.join(out, name + '_s.webp'), mode='RGB')
-    json.dump({k: dict(v[2], r=R[k], s=Q[k]) for k, v in T.items()}, open(os.path.join(out, name + '.json'), 'w'), separators=(',', ':'))
+    F = {k: v[2].pop('_f') for k, v in T.items() if '_f' in v[2]}; F = pack(F, os.path.join(out, name + '_f.webp')) if F else {}
+    json.dump({k: dict(v[2], r=R[k], s=Q[k], **({'f': F[k]} if k in F else {})) for k, v in T.items()}, open(os.path.join(out, name + '.json'), 'w'), separators=(',', ':'))
 
 
 def quiet(f, *a, **k):
@@ -133,10 +138,10 @@ def things(J, T, out, px=2.2):
 
 if __name__ == '__main__':
     a = sys.argv[1:]; opt = lambda k, d: (a.pop(a.index(k) + 1), a.remove(k))[0] if k in a else d
-    out, px, pls = opt('--out', None), float(opt('--px', 2.2)), opt('--place', None); J = json.load(open(a[0])); out = out or os.path.join(os.path.dirname(a[0]), 'items'); ids = [i for i in kit.MODELS if any(q == 'all' or i == q or (q.endswith('_') and i.startswith(q)) for q in a[1:])]
+    out, px, pls = opt('--out', None), float(opt('--px', 2.2)), opt('--place', None); fl = '--flames' in a; a = [x for x in a if x != '--flames']; J = json.load(open(a[0])); out = out or os.path.join(os.path.dirname(a[0]), 'items'); ids = [i for i in kit.MODELS if any(q == 'all' or i == q or (q.endswith('_') and i.startswith(q)) for q in a[1:])]
     for place in (pls.split(',') if pls else J['places']):
         pl = J['places'][place]; T = {}
         for id in ids:
             if pl.get('only') and not id.startswith(tuple(pl['only'])): continue
-            t = time.time(); T[id] = quiet(shoot, J, id, pl, px); print(place, id, round(time.time() - t, 1), 's', flush=True)
+            t = time.time(); T[id] = quiet(shoot, J, id, pl, px, flames=fl); print(place, id, round(time.time() - t, 1), 's', flush=True)
         if T: write(T, out, place)

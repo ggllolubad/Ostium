@@ -23,7 +23,7 @@ def model(id, turn=0.0, size=1.0, stands=False):
 class B:
     """collects parts; the same call names as props.py, without a scene"""
     def __init__(s):
-        s.parts, s.clear, s.lights = [], [], []
+        s.parts, s.clear, s.lights, s.flames = [], [], [], []      # flames: which parts are fire (shoot.py --flames gives them a picture of their own)
 
     def add(s, m, kind='plain', c1='#808080', c2=None, p=(0, 0, 0, 0), **k):
         if m is not None and len(m.F):
@@ -45,6 +45,7 @@ class B:
     def gem(s, m, c='#1f7f74', own=.05, **k): s.add(m, 'glass', c, None, (own,), **{'shine': 1.4, 'gloss': 26, **k})
     def paint(s, m, c, **k): s.add(m, 'plain', c, None, (0, 0, 0), **{'shine': .12, 'ink': .6, **k})
     def glow(s, m, c, p=1.6, **k): s.add(m, 'emit', c, None, (p,), **{'shadow': False, 'ink': .5, **k})
+    def fire(s, m, c, p=1.6, **k): s.flames.append(len(s.parts)); s.glow(m, c, p, **k)      # a flame of another shape or colour
     def glass(s, m, c='#6f8a86', **k):
         """clear glass: what lies under it shows through (shoot.py gives it half its body; its ink and its lights stay whole)"""
         s.clear.append(len(s.parts))
@@ -55,6 +56,7 @@ class B:
         m.V[:, 0] += .10 * h * np.sin(m.V[:, 1] / h * 3)
         i = lathe([(.0001, 0), (.10, .08), (.13, .22), (.09, .42), (.0001, .66)], 12, crease=-1).scale(h * 1.05 * w, h, h * 1.05 * w)
         i.V[:, 0] += .10 * h * np.sin(i.V[:, 1] / h * 3)
+        s.flames += [len(s.parts), len(s.parts) + 1]
         s.add(m.move(*p), 'emit', '#ff9a34', None, (1.9,), shadow=False, ink=.4)
         s.add(i.move(p[0], p[1], p[2] - h * .13 * w), 'emit', '#ffe6a4', None, (3.2,), shadow=False, ink=0)
         s.lights.append(((p[0], p[1] + h * .5, p[2]), '#ffb060', .22))
