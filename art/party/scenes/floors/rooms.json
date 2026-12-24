@@ -1,0 +1,6 @@
+{
+ "belfry": {"at": [0.86, 5.74], "slivers": 6},
+ "barrow_mound": {"at": [0.35, 5.3], "close": 0.22, "chips": 26, "soaks": 0.045},
+ "mire_bog": {"at": [1.22, 5.62], "close": 0.6, "chips": 30, "slivers": 10, "soaks": 0.03},
+ "throne": {"at": [1.05, 5.5], "thing": "crown_drowned_king.h", "chips": 60}
+}
