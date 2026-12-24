@@ -256,6 +256,16 @@ func hall() -> void:
 	ok(ends.size() == 1 and ends[0].size() == 2, "after the last hero the way goes on, once")
 	m._clear_overlay()
 	m.crypt = false
+	m.encounter_idx = Data.GAUNTLET[0]         # the Gauntlet asks at the same place
+	var on_ := []
+	m._spoils_steps(func(): on_.append(1))
+	for k in 5:
+		await process_frame
+	ok(m.overlay is SpoilsHall and m.overlay.title.begins_with("The Gauntlet") and m.overlay.room == String(Data.ENCOUNTERS[Data.GAUNTLET[0]].room), "the Gauntlet's cards lie on the floor of its room")
+	for k in 3:
+		m.overlay._take("")
+	ok(on_.size() == 1 and m.spoils.is_empty(), "and it goes on")
+	m._clear_overlay()
 	ui.visible = true
 
 func hall_cards(v: SpoilsHall) -> Array:
