@@ -36,6 +36,7 @@
 #define SINK 0.f
 #endif
 // GLOSS 0..1: how much of the room's wet shine is left (from above a wet floor is one white glare); TREAD: how deep the company's boots went in, metres (snow); SEED: every room its own chips
+// CRACK 0..1: hair cracks (none in snow, wood, moss, iron); CLOTHID: a stuff that never cracks nor has pits (the carpet)
 // BUMP 0..1: how rough the ground is to the light (0: iron, ice); PUDDLE: water stands in the joints; BONES, BARN: how many small bones, clumps of barnacles; MOULD 0..1
 #ifndef GLOSS
 #define GLOSS .45f
@@ -51,6 +52,12 @@
 #endif
 #ifndef BARN
 #define BARN 0
+#endif
+#ifndef CRACK
+#define CRACK 1.f
+#endif
+#ifndef CLOTHID
+#define CLOTHID -1
 #endif
 #ifndef MOULD
 #define MOULD 0.f
@@ -91,7 +98,7 @@ static void fl_lay() { VIS = 3; PX = .002f; FLOOR_Y = .6f; FLOOR_Y = fl_groundY(
   for (int i = 0; i < CHIPS; i++) { v3 p = fl_at(-400 + 2400 * RND(i + SEED * 131, 31), -TOP + (1125 + TOP) * RND(i + SEED * 131, 32)); float k = .003f + .013f * powf(RND(i + SEED * 131, 33), 4); CHIPS_.push_back({V(p.x, fl_groundY(p.x, p.z) + k * .3f, p.z), V(k * 1.3f, k * .6f, k), RND(i + SEED * 131, 34) * 6, (RND(i + SEED * 131, 35) - .5f) * .8f, 0}); }
   for (int i = 0; i < SLIVERS; i++) { v3 p = fl_at(-400 + 2400 * RND(i + SEED * 131, 51), -TOP + (1125 + TOP) * RND(i + SEED * 131, 52)); float k = .012f + .05f * powf(RND(i + SEED * 131, 53), 2); CHIPS_.push_back({V(p.x, fl_groundY(p.x, p.z) + .002f, p.z), V(k, .0013f, .0012f + .0014f * RND(i + SEED * 131, 56)), RND(i + SEED * 131, 54) * 6, 0, 1}); }
   for (int i = 0; i < BONES; i++) { v3 c = fl_free(i, 101); float t = RND(i + SEED, 103) * 6.28f, l = i % 5 == 0 ? .085f : .022f + .020f * RND(i, 104), r = i % 5 == 0 ? .0095f : .0052f + .003f * RND(i, 105), y = fl_groundY(c.x, c.z) + r * .7f; v3 d = V(cosf(t) * l, .004f * (RND(i, 106) - .5f), sinf(t) * l); BONE_.push_back({V(c.x, y, c.z) - d, V(c.x, y, c.z) + d, r, i % 3 == 1 ? .2f : 1.f}); }
-  for (int i = 0; i < BARN; i++) { v3 c = fl_free(i, 111); int n = 16 + (int)(16 * RND(i, 113)); for (int j = 0; j < n; j++) { float a = 2.4f * j, q = .0205f * sqrtf((float)j) * (1 + .3f * RND(j, 114)), k = .0095f + .0105f * RND(i * 31 + j, 115); v3 e = V(c.x + cosf(a) * q * 1.7f, 0, c.z + sinf(a) * q); e.y = fl_groundY(e.x, e.z); BARN_.push_back({e, k, k * (.8f + .5f * RND(j, 116)), 6.28f * RND(j, 117)}); } }
+  for (int i = 0; i < BARN; i++) { v3 c = fl_free(i, 111); int n = 16 + (int)(16 * RND(i, 113)); for (int j = 0; j < n; j++) { float a = 2.4f * j, q = .0165f * sqrtf((float)j) * (1 + .3f * RND(j, 114)), k = .0095f + .0105f * RND(i * 31 + j, 115); v3 e = V(c.x + cosf(a) * q * 1.7f, 0, c.z + sinf(a) * q); e.y = fl_groundY(e.x, e.z); BARN_.push_back({e, k, k * (.8f + .5f * RND(j, 116)), 6.28f * RND(j, 117)}); } }
   // blood, laid round one place in metres (x right, z away), turned and sized: 0 a pool and one long arc, 1 dragged away, 2 a trail of drops that ends in a pool, 3 a wide fine spray, 4 two pools and a run between them
 #if TOP > 125
   v3 b = fl_at(806, 250);
@@ -161,10 +168,11 @@ static float fl_grain(v3 p) { v3 q = OWN(p); float a = fbm(q * 9.f, 3) * .0030f 
 static float fl_hollow(v3 p) { v3 q = OWN(p); return ss(.10f, -.26f, fbm(q * 19.f, 4) + .25f * ns(q * 70)); }
 static void fl_closeup(Sf &s) { v3 p = s.p; if (s.n.y < .55f || s.wet < 0 || s.id == WATER_ID) return; const float e = .0022f; float g0 = fl_grain(p), gx = (fl_grain(p + V(e, 0, 0)) - g0) / e, gz = (fl_grain(p + V(0, 0, e)) - g0) / e; s.n = nrm(s.n - V(gx, 0, gz) * .85f); v3 q = OWN(p); float f = fbm(q * 5.f + V(3, 0, 8), 4), m = ns(q * 210);
   s.al = s.al * (1 + CLOSE * (.30f * f + .10f * m)); s.al = mix3(s.al, s.al * V(.62f, .60f, .58f), CLOSE * .55f * ss(.08f, .75f, fbm(q * 2.3f + V(9, 0, 1), 4))); s.al = mix3(s.al, s.al * V(1.28f, 1.26f, 1.20f), CLOSE * .6f * ss(.18f, .5f, fbm(q * 8.f, 3)));
+  if (s.id == CLOTHID) return;
   Vo o = voro(q * 62); if (PIT(q, o.r)) s.al = s.al * (1 - .5f * CLOSE * ss(.30f, .12f, o.a));
   // hair cracks: short, jagged, in a few places only
-  v3 w = q * 2.4f + V(.040f * ns(q * 9) + .045f * ns(q * 31) + .022f * ns(q * 90), 0, .040f * ns(q * 9 + V(7, 0, 7)) + .045f * ns(q * 31 + V(3, 0, 1)) + .022f * ns(q * 90 + V(5, 0, 2))); Vo c = voro(V(w.x, .5f, w.z)); float cr = c.b - c.a, k = ss(.08f, .30f, ns(q * 2.6f + V(2, 0, 5))); s.ln = fmaxf(s.ln, .75f * CLOSE * k * ss(.013f * k, .003f, cr)); }
-static void fl_bleed(Sf &s, float b) { v3 k = s.al * V(.36f, .055f, .045f) + hex(0x1a0202) * .5f; s.al = mix3(s.al, k, sat(b)); s.wet = mixf(s.wet, .42f, b); s.gl = 34; }
+  v3 w = q * 2.4f + V(.040f * ns(q * 9) + .045f * ns(q * 31) + .022f * ns(q * 90), 0, .040f * ns(q * 9 + V(7, 0, 7)) + .045f * ns(q * 31 + V(3, 0, 1)) + .022f * ns(q * 90 + V(5, 0, 2))); Vo c = voro(V(w.x, .5f, w.z)); float cr = c.b - c.a, k = ss(.08f, .30f, ns(q * 2.6f + V(2, 0, 5))); s.ln = fmaxf(s.ln, .75f * CRACK * CLOSE * k * ss(.013f * k, .003f, cr)); }
+static void fl_bleed(Sf &s, float b) { v3 k = s.al * V(.36f, .055f, .045f) + hex(0x1a0202) * .5f; s.al = mix3(s.al, k, sat(b)); s.wet = mixf(s.wet, .42f, b); s.gl = 34; s.gv = s.gv * (1 - .92f * sat(b)); }
 static void surf(Sf &s) { v3 p = s.p; int id = s.id;
   if (id == Q_WHITE) { s.al = V(.8f, .8f, .8f); s.ln = 0; return; }
   if (id == Q_SLIV) s.al = mix3(hex(0x2e261b), hex(0x5e523c), .5f + .8f * ns(p * 7));

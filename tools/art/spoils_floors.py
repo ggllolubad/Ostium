@@ -76,7 +76,8 @@ def draw(key, W, light):
         s, k = re.subn(r'#define NLAMP (\d+)', lambda m: '#define NLAMP %d' % (int(m[1]) + 1), s); assert k == 1
     s = re.sub(r'\bmap\(', 'room_map(', s).replace('static void surf(Sf &s)', 'static void room_surf(Sf &s)').replace('#include "main.h"', '')
     v = dict(MYCELL=f(cell), LIGHT=int(light), SEED=zlib.crc32(key.encode()) % 97, FX=f(c.get('at', [1.22, 5.62])[0]), FZ=f(c.get('at', [1.22, 5.62])[1]))
-    v.update({k.upper(): c[k] for k in ('slivers', 'chips', 'blood', 'top', 'bones', 'barn') if k in c}); v.update({k.upper(): f(c[k]) for k in ('close', 'soaks', 'pits', 'turn', 'size', 'wet', 'sink', 'gloss', 'tread', 'bump', 'puddle', 'mould') if k in c})
+    v.update({k.upper(): c[k] for k in ('slivers', 'chips', 'blood', 'top', 'bones', 'barn') if k in c}); v.update({k.upper(): f(c[k]) for k in ('close', 'soaks', 'pits', 'turn', 'size', 'wet', 'sink', 'gloss', 'tread', 'bump', 'puddle', 'mould', 'crack') if k in c})
+    if 'clothid' in c: v['CLOTHID'] = c['clothid']
     if 'thing' in c and not light: v['THING'] = f'"{c["thing"]}"'
     V = ''.join(f'#undef {k}\n#define {k} {x}\n' for k, x in v.items())     # after the room's own words, which may be the same
     open(b + '.cpp', 'w').write('#include <map>\n#include <vector>\n#include <algorithm>\n#include <cstring>\n#include <cstdlib>\n#include <cstdio>\n' + s + '\n' + V + f'\n#include "floor.h"\n#include "eng.h"\n'); open(os.path.join(W, 'eng.h'), 'w').write(engine())
