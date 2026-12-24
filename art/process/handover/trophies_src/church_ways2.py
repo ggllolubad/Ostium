@@ -61,7 +61,7 @@ def front(S):
     S.lamp((-2.6, 4.6, 11.0), '#ffc890', .30, .15, 5, .30); S.lamp((2.6, 4.6, 11.0), '#ffc890', .30, .15, 5, .30)      # the corona's ends reach it: it must be seen
     z = GZ - .03; ts.drop(S, -RX - .1, RX + .1, GY - .001, GY + .66, GZ - .12, GZ + .19); y0, y1 = GY + .03, GY + .56; ends = []; pal = ('#8a8682', '#74716f')      # the pierced rail goes; its little arches come back as these openings
     for w, x in UPPER:
-        cx = line_up(S, x, GY + .3, RZ, z); ends.append(cx); cell(S, w, cx, y0 + .045, .90, .445, z); h = .007 + y0 + .045; things(S, w, [(cx + q, h + .012, z - .02) for q in (-.29, 0, .29)], .355, .22, .7); light_candle(S, cx + .405, h, z + .02, .11, CW.HAVE.get(w, 0) == 3, .20, .20)
+        cx = line_up(S, x, GY + .3, RZ, z); ends.append(cx); cell(S, w, cx, y0 + .135, .90, .37, z); h = .007 + y0 + .145; things(S, w, [(cx + q, h + .012, z - .02) for q in (-.29, 0, .29)], .355, .22, .7); light_candle(S, cx + .405, h, z + .02, .11, CW.HAVE.get(w, 0) == 3, .20, .20)
     R = rng(4); e = [-RX + .68] + ends + [RX]
     for a, b in ((e[0], ends[0] - .49), (ends[-1] + .49, RX)): S.add(roughen(box(a, b, GY, y1 + .02, z, z + .16, .012, (6, 6, 2), .004, 9), .004, 6, 3), 'stone', *pal, (.2, .3, .6))
     x = e[0]
@@ -124,7 +124,7 @@ def still(way, state, d, name, sc, win, hero=False):
 
 
 def draw(way, d):
-    still(way, 'half', d, 'whole', 2.0, (0, 0, 1600, 1000), True)
+    still(way, 'half', d, 'whole', 2.0, (0, 0, 1600, 1000))
     for s in STATE: still(way, s, d, s, 4.0, NEAR[way])
     if way != 'shrine': [slab(k, d, 'slab_%d' % k) for k in (0, 2, 3)]
 
@@ -136,16 +136,16 @@ TEXT = {'front': ('Slots of stone in the gallery, over each door', 'choose a doo
 def art_(p): return Image.open(os.path.join(ROOT, 'assets/art/hub/rooms/church', p)).convert('RGBA')
 
 
-def in_game(im, mask, win, sc, chosen=True):
+def in_game(im, mask, win, sc, chosen=True, way=''):
     """what the game lays into its church: the living views behind the open doors, the dark over the shut ones, the ring of the chosen one"""
     J = json.load(open(os.path.join(ROOT, 'assets/art/hub/rooms/church/room.json')))['spots']; ui = Image.open(UI).convert('RGB').resize((1600, 1000), Image.LANCZOS); x0, y0, x1, y1 = (int(v) for v in win); u = ui.crop((x0, y0, x1, y1)).resize(im.size, Image.BICUBIC); m = Image.open(mask).convert('RGB').resize(im.size); r, g, _ = m.split(); im = im.copy(); im.paste(u, (0, 0), r.filter(ImageFilter.GaussianBlur(.5 * sc)))
     def lay_(p, at, sz, col, a, only=None):
-        q = art_(p).resize((int(sz[0] * sc), int(sz[1] * sc)), Image.LANCZOS).split()[3].point(lambda v: int(v * a)); L = Image.new('L', im.size, 0); L.paste(q, (int((at[0] - x0) * sc), int((at[1] - y0) * sc))); im.paste(col, (0, 0), L)
+        q = art_(p).resize((int(sz[0] * sc), int(sz[1] * sc)), Image.LANCZOS).split()[3].point(lambda v: int(v * a)); L = Image.new('L', im.size, 0); L.paste(q, (int((at[0] - x0) * sc), int((at[1] - y0) * sc))); only and L.paste(0, (0, int((only - y0) * sc), *im.size)); im.paste(col, (0, 0), L)
     for w in ALL:
         s_ = J['door_' + w]
-        if w == 'drowned' and chosen: lay_('hover/door_%s.png' % w, s_['at'], s_['size'], (255, 199, 102), .95)
+        if w == 'drowned' and chosen: lay_('hover/door_%s.png' % w, s_['at'], s_['size'], (255, 199, 102), .95, 694 if way == 'shrine' else None)
     if chosen and np.asarray(g).any():      # its slot is ringed with it
-        a = (np.asarray(g) > 128).astype(np.uint8); k = np.ones((int(3 * sc) | 1,) * 2, np.uint8); a = cv2.morphologyEx(a, cv2.MORPH_CLOSE, np.ones((int(30 * sc) | 1,) * 2, np.uint8)); e = cv2.dilate(a, k) - cv2.erode(a, np.ones((max(1, int(sc)),) * 2, np.uint8)); e = np.clip(cv2.GaussianBlur(e.astype(np.float32), (0, 0), .6 * sc) + .5 * cv2.GaussianBlur(e.astype(np.float32), (0, 0), 3 * sc), 0, 1); im.paste((255, 199, 102), (0, 0), Image.fromarray((e * 235).astype(np.uint8)))
+        a = (np.asarray(g) > 128).astype(np.uint8); k = np.ones((int(3 * sc) | 1,) * 2, np.uint8); ct, _ = cv2.findContours(a, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); a = cv2.drawContours(a * 0, ct, -1, 1, -1); e = cv2.dilate(a, k) - cv2.erode(a, np.ones((max(1, int(sc)),) * 2, np.uint8)); e = np.clip(cv2.GaussianBlur(e.astype(np.float32), (0, 0), .6 * sc) + .5 * cv2.GaussianBlur(e.astype(np.float32), (0, 0), 3 * sc), 0, 1); im.paste((255, 199, 102), (0, 0), Image.fromarray((e * 235).astype(np.uint8)))
     return im
 
 
@@ -157,11 +157,11 @@ def slab_on(W, d, n, x, y, k=1.0):
 
 
 def page1(way, d, out):
-    im = in_game(Image.open(os.path.join(d, 'whole.jpg')).convert('RGB'), os.path.join(d, 'whole_ways.png'), (0, 0, 1600, 1000), 2.0, True); ui = Image.open(UI).convert('RGB').resize(im.size, Image.LANCZOS)
+    im = in_game(Image.open(os.path.join(d, 'whole.jpg')).convert('RGB'), os.path.join(d, 'whole_ways.png'), (0, 0, 1600, 1000), 2.0, True, way); ui = Image.open(UI).convert('RGB').resize(im.size, Image.LANCZOS)
     def take(x0, y0, x1, y1): b = tuple(int(v * 2) for v in (x0, y0, x1, y1)); m = Image.new('L', im.size, 0); ImageDraw.Draw(m).rectangle(b, fill=255); im.paste(ui, (0, 0), m.filter(ImageFilter.GaussianBlur(3)))
     if way != 'shrine': take(110, 700, 974, 990); take(1012, 722, 1488, 806)
     W = Words(im); t, u = TEXT[way]; W.put(t, 40, 38, 32, 'sc', CREAM, 'l'); W.put(u, 42, 70, 21, 'it', CREAM, 'l')
-    if way != 'shrine': slab_on(W, d, 2, 642, 694); W.put('Settings', 1105, 944, 23, 'it')
+    if way != 'shrine': slab_on(W, d, 2, 657, 694); W.put('Settings', 1105, 944, 23, 'it')
     W.link('Back to the yard', 1290, 944, 24); save(W.im, out); return W.im
 
 
