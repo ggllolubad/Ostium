@@ -17,12 +17,18 @@
   that reaches the stage (`room3/stage_light.h`, `tools/art/stage_light.py`); scripts and shaders by the agent `scenelight`. Look for the commit "characters are lit by the room they stand in"; until
   then the patch is in its private copy only.
 
-## Open, in this order (15:20)
-1. `scenelight`: the fights are live (43146c609b); now Abbey rooms, yard, other screens with live figures. 2. `motionC`: poses of Silence, Spire, Hive and small leftovers. 3. `eventfix`: the events below B+.
-   4. `uiA`, `uiB`, `feel` (below). 5. Reviewer, round 6 part 2: rooms, repaired foes, light; then part 3: the repaired events, the interface, Silence/Spire/Hive poses. Then repair what it lists
-   (known: sky_boss's light column plain white, hive_brood dim, mire_drown very dark, sky_ruins cloud a lump). 6. `tools/run_tests.sh` whole on a clean import; both renderers.
-   7. Asked of Cole on 2026-12-23, 14:30, waiting for his answer: when the new cover, GIF, banner and social preview go up (/art/cover/hand2, nothing uploaded); whether the Vessel may stand on the banner;
-   whether the about 2,000 unused picture files may be deleted (art/process/team/notes/unused_art.md). 8. Merge only when Cole says so. The church's door views follow the rooms: rerun door_vistas.py after room changes.
+## Open, in this order (17:35)
+Art itself is nearly done: round 6 passed 66 of 70 rooms and 189 of 212 foes graded; the rest was redrawn after it and is not graded again. All 68 events redrawn or repaired; about 2,000 old files deleted.
+1. `scenelight` (a505a7d24a09d1207): Cole: dark is fine "as long as the lighting is correctly bouncing off characters based on their position in the scene and of the light sources"; proves it room by room; then Abbey and yard.
+2. **Physical screens** (Cole, 15:23 to 17:30: everything immersive in the world, mockups first, he picks; pictures in his viewer page, source /home/claude/team/viewer):
+   - Abbey shops as the keepers' tables with a camera move of about 1 s: `tables` (a9657a80ff0b02d27) builds the Smithy; he sees it before the other seven. Goods as 3D solids (tools/art/items3d), physical cards, keepers with a purse of their own, little blur.
+   - The merchant: `market` (a0d3c5739a83650aa): a shrouded, dark, almost amorphous man; starts as a 2D figure, the camera pans down, only wrists and hands stay. Mockups running.
+   - The end of a fight: `spoils` (a4c70ffb0d03b6089): the floor where they fell, no bodies, blood, a ruler's key thing in 3D; one hero at a time; loot to the pack. Pilot in three rooms and one ruler. The camp round a blanket: mockups of every part.
+   - Fight plates: `uiA` (a4c91a0d159d0961d): vials at the feet, weaknesses and resistances ALWAYS shown; freed space to larger figures (assumed, he skipped the question).
+   - Maps: `maps` (a532f321c80fca9b5): each world's own material and ink; mockups running.
+   - Layout rule for all: eyes go to the lower middle first; the most important thing in the centre, lesser things outward.
+3. Blind review part 3: events, repaired foes and rooms, poses, interface. 4. The whole gate runs on GitHub: `render 'look gate <name>'`, then fetch.py gate. Both renderers.
+5. New cover, GIF, banner (all nine heroes) and social preview go up WITH the big update, not before (Cole). 6. Merge only when Cole says so.
 
 ## Interface (Cole, 2026-12-23, 12:47 and 13:31)
 "tack on interface work ... I just want to make sure the whole game feels spotless and polished ... interfaces across the entire game and buttons and any UI element", everything about the cards except their art; and
