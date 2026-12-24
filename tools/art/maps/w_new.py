@@ -28,7 +28,7 @@ def mire(S):
 # ================================================================ the Baths: the floor itself
 def l_baths(l):
     dome(l, 196, 252, 120, 118); dome(l, 408, 250, 66, 78, .5, False, 3); aqueduct(l, 1070, 1330, 252, 74, 5); dome(l, 1450, 254, 92, 104)
-    cauldron(l, 1440, 830, 150); dolphin(l, 300, 824, 92); dolphin(l, 420, 818, 80); dolphin(l, 700, 822, 88, -1); dolphin(l, 1020, 822, 88); dolphin(l, 1140, 816, 80)
+    cauldron(l, 1440, 830, 150); dolphin(l, 310, 836, 134); dolphin(l, 470, 830, 118); dolphin(l, 740, 836, 134, -1); dolphin(l, 1020, 836, 134); dolphin(l, 1176, 830, 112)
     aqueduct(l, 480, 700, 470, 44, 5); dome(l, 1120, 590, 60, 66, .5, False, 3); dome(l, 330, 650, 54, 60, .5, False, 3); [l.form([(x, y), (x, y - 44), (x + 11, y - 44), (x + 11, y)], 4, 0) for x, y in ((880, 420), (906, 420), (932, 420), (850, 730), (876, 730), (620, 700), (1290, 430), (1316, 430))]
 def baths(S):
     s, e = frame(S, 12, None, 3., .9); l = L(s, 3, 1.35); l_baths(l); cx, cy = 6.6, 6.3; u = s.X / cx + .5 * hsh(np.floor(s.Y / cy) * 3.1) + .25 * s.n(30, 3, 2); v = s.Y / cy; iu, iv = np.floor(u), np.floor(v); fu, fv = u - iu, v - iv; idc = iu * 57.3 + iv * 131.7; j = hsh(idc)
@@ -41,7 +41,7 @@ def baths(S):
     for x, y, r_ in ((548, 128, 0), (1500, 640, 34), (72, 470, 30), (930, 880, 26), (640, 300, 18), (1240, 640, 15)): 
         if r_: lost |= samp(np.exp(-((s.X - x) ** 2 + (s.Y - y) ** 2) / r_ ** 2) + .6 * (s.n(16, 4, 2) - .5)) > .55
     lost |= samp(e) < 3.5; tile = tile * (~lost); h = tile * (1.3 + .6 * hsh(idc * 2.3)) + 1.2 * tile * (fu - .5) * (hsh(idc * 5.1) - .5) + .4 * s.n(3, 11, 2) + 4 * s.n(200, 12, 2); col = col * (.94 + .12 * s.n(2.4, 13, 2))[..., None] * (.93 + .14 * s.n(170, 15, 3))[..., None]; col = mix(full(s, 0xa68f84) * (.75 + .4 * s.n(4, 14, 3))[..., None], col, tile); col = mix(col, hexc(0x6a5448), .30 * sst(.60, .84, s.n(90, 16, 4)))
-    s.line = np.zeros_like(s.h); d = np.abs(s.X - 742 - 70 * (s.n((60, 120), 17, 3) - .5) * 3 - (s.Y - 500) * .18); ck = np.exp(-(d / 1.0) ** 2); col = mix(col, hexc(0x33231d), ck * .85); h -= ck * 2.5; s.th = 11; s.side = hexc(0x5a3a30); return finish(s, col, h, tile * .32)
+    C = s.pen(7); q = outline([(716, 104), (742, 230), (700, 330), (752, 452), (736, 560), (786, 676), (770, 780), (800, 912)], 9, 13, 5, False, .8); C.line(q, 2.6, 1, .5, .4); [C.line(outline(b, 5, 11, k, False, .8), 1.8, 1, .5, .9) for k, b in enumerate(([(706, 320), (640, 352), (604, 410)], [(748, 556), (820, 590), (860, 640)], [(784, 672), (730, 726), (700, 790)]))]; ck = np.clip(C.a, 0, 1); col = mix(col, hexc(0x33231d), ck * .85); h -= ck * 2.5; s.th = 11; s.side = hexc(0x5a3a30); return finish(s, col, h, tile * .32)
 # ================================================================ the Pits: a slate
 def l_pits(l):
     g0 = lambda x: 262 + 7 * np.sin(x / 70.) + 4 * np.sin(x / 23.)
@@ -90,7 +90,7 @@ def l_coast(l):
     cliff(l, 1560, 1300, 262, 92, 5) if False else None
     c = np.array([(1556, 172), (1420, 170), (1330, 176), (1312, 206), (1326, 232), (1300, 264), (1556, 266)]); q = outline(c[:6], 3, 9, 5, False); l.wipe(np.vstack([q, [(1556, 266)]])); l.ln(q, 3.2); [l.hat([(1322 + i * 26, 182), (1338 + i * 26, 182), (1332 + i * 26, 258), (1310 + i * 26, 258)], 100, 4.4, 1.7, .95 - .12 * i, cut=.2 + .1 * i) for i in range(6)]
     l.ln([(1400, 170), (1400, 122), (1440, 122)], 3.6); l.ln([(1402, 138), (1418, 123)], 2.4); l.ln([(1436, 122), (1436, 134)], 1.8); l.blk(tr(spline([(-.16, 0), (-.2, .5), (-.1, .9), (.1, .9), (.2, .5), (.14, 0), (0, -.2)], 4, True), 1436, 136, 26)); l.lamp.append(lighthouse(l, 1494, 174, 60)); waves(l, 1110, 1300, 262, 26, 2.8, 1, 1)
-    ribs(l, 1440, 826, 116); l.cv([(1330, 838), (1400, 828), (1480, 834), (1560, 826)], 2)
+    ribs(l, 1440, 826, 108); l.cv([(1330, 838), (1400, 828), (1480, 834), (1560, 826)], 2)
     waves(l, 190, 1300, 838, 34, 3, 1, 1); wreck(l, 520, 824, 88, 24, -1); whale(l, 860, 822, 84); wreck(l, 1130, 826, 70, 12)
     for x, y, s_ in ((620, 420, 52), (980, 560, 56), (330, 620, 52), (1250, 400, 48), (760, 690, 48)): wreck(l, x, y, s_, 14 if x % 40 else 22, 1 if x % 20 else -1); waves(l, x - 60, x + 70, y + 8, 22, 2.2, 1, 2, 9)
     for x0, x1, y in ((140, 260, 470), (430, 560, 560), (860, 1000, 380), (1100, 1220, 700), (1290, 1430, 560), (540, 680, 740), (200, 300, 730), (720, 840, 300)): waves(l, x0, x1, y, 24, 2.4, 1, 2, 10)
@@ -101,7 +101,7 @@ def coast(S):
     for k, (x, y, r_) in enumerate(((1640, 960, 330), (-20, 60, 170), (760, 980, 220), (1180, 60, 150))): d = np.hypot(s.X - x, s.Y - y) + 60 * (s.n(70, 20 + k, 3) - .5) - r_; col = mix(col, hexc(0xd5d8d0), .5 * np.exp(-(d / 1.8) ** 2) * s.n(30, 30 + k, 2) * 1.6)
     fray = np.exp(-np.clip(1566 - s.X, 0, 999) / 16); s.al = s.al * (1 - sst(.56, .60, fray * (.35 + s.n((60, 2.2), 31, 2)) * 1.1) * (s.X > 1520)); 
     # a patch, sewn on in another hand's cloth; a shot hole
-    for x, y, a_, b_, an in ((1120, 640, 62, 44, .1), (300, 330, 40, 32, -.12)): X_, Y_ = (s.X - x) * np.cos(an) + (s.Y - y) * np.sin(an), -(s.X - x) * np.sin(an) + (s.Y - y) * np.cos(an); d = np.maximum(np.abs(X_) - a_, np.abs(Y_) - b_); m = sst(.6, -.6, d); col = mix(col, hexc(0x67665c) * (.9 + .15 * w[..., None]), m * .8); h += m * 1.6; g = ((np.where(np.abs(X_) / a_ > np.abs(Y_) / b_, Y_, X_)) % 8) / 8; z = (np.abs(d) < 3.6) * (np.abs(g - .5) < .14); col = mix(col, hexc(0xb8b09a), z * .9); h += z * 1.2
+    for x, y, a_, b_, an in ((1120, 640, 62, 44, .1), (300, 330, 40, 32, -.12)): X_, Y_ = (s.X - x) * np.cos(an) + (s.Y - y) * np.sin(an), -(s.X - x) * np.sin(an) + (s.Y - y) * np.cos(an); d = np.maximum(np.abs(X_) - a_, np.abs(Y_) - b_) + 9 * (s.n(34, 33, 3) - .5) + .06 * X_ * np.sign(Y_); m = sst(.6, -.6, d); m = m * (.75 + .25 * s.n(12, 35, 2)); col = mix(col, hexc(0x5e6a6c) * (.85 + .25 * w[..., None]) * (.8 + .4 * s.n(30, 36, 3))[..., None], m * .8); h += m * 1.4 + m * 3 * s.n(26, 37, 2); g = ((np.where(np.abs(X_) / a_ > np.abs(Y_) / b_, Y_, X_)) % 8) / 8; z = (np.abs(d) < 3.6) * (np.abs(g - .5) < .14); col = mix(col, hexc(0x8d8a7c), z * .8); h += z * 1.2
     hd = sst(76, 74, s.X); h += hd * 2.6; col = mix(col, hexc(0xa09880), hd * .9); r2 = np.clip(1 - ((s.X - 30) / 7.5) ** 2, 0, 1); rp = (r2 > 0) & (s.Y > 100) & (s.Y < 918); tw = ((s.Y + (s.X - 30) * 1.2) / 11) % 1; h = np.where(rp, np.sqrt(r2) * 10 + 3, h); s.al = np.maximum(s.al, rp * 1.); col = np.where(rp[..., None], full(s, 0x8d8060) * (1 - .5 * np.exp(-((tw - .5) / .13) ** 2))[..., None], col)
     for k in range(11): y = 134 + k * 76; d = np.hypot(s.X - 58, s.Y - y); h += np.where(d < 6, 2.5 * np.exp(-((d - 4.6) / 1.2) ** 2), 0); col = np.where((d < 3)[..., None], hexc(0x4a4436), col)
     l = L(s, 3, 1.2); l_coast(l); ia, it = inkof(l, s, .55); a = np.clip(ia * (.78 + .32 * sst(.3, .6, w * .4 + .6 * s.n(5, 8, 2))), 0, 1); y_ = np.zeros_like(h)

@@ -53,7 +53,7 @@ def make(S):
     # a burnt stick: it takes on the high side of every strip, and dust falls beside it
     gr = .60 + .62 * sst(.25, .6, .55 * g + .45 * s.n(2.4, 31, 2) + .10 * np.sin(f_ * np.pi)); a = np.clip(a * gr * (.86 + .26 * s.n(18, 32, 2)), 0, 1); dust = np.clip(blur(shift(l.P.a, 1.5 * S, 2.5 * S), 3 * S), 0, 1) * s.n(1.8, 33, 1); s.col = mix(s.col, hexc(0x3a342b), np.clip(dust * .55, 0, .5)); s.col = mix(s.col, hexc(0x4b4334), np.clip(tn * .62 * gr, 0, .7)); s.col = mix(s.col, hexc(0x17130f), a * .95)
     # cells still on the back of it, where the rim is broken: right side and lower left
-    for cx, cy, R_, n_, sd in ((1566, 470, 11.5, 3, 4), (30, 872, 10.5, 3, 7), (1560, 520, 11.5, 2, 9)):
+    for cx, cy, R_, n_, sd in ((1548, 470, 11.5, 3, 4), (42, 870, 10.5, 3, 7), (1550, 520, 11.5, 2, 9)):
         r = rng(sd)
         for a_ in range(-n_, n_ + 1):
             for b_ in range(-n_, n_ + 1):

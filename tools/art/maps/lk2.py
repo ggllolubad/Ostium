@@ -75,9 +75,10 @@ def cliff(l, x0, x1, y, h, sd=1):
 def wreck(l, x, y, s, a=16, fx=1):
     f = lambda p: tr(p, x, y, s, a * fx, fx); [l.ln(f([(u, -.22), (u + .03, -b)]), 3.2) for u, b in ((-.2, .86), (.18, .60))]; l.ln(f([(-.42, -.70), (.06, -.66)]), 2.6); l.cv(f([(-.40, -.69), (-.34, -.46), (-.22, -.52), (-.06, -.40), (.04, -.66)]), 2.2); l.form(f([(-.54, -.28), (-.42, .02), (.40, .02), (.60, -.38), (.22, -.24), (-.3, -.24)]), 3.2, 0, black=.92); [l.ln(f([(-.2 + e, -.24), (-.18, -.8)]), 1.3) for e in (-.24, .2)]
 def ribs(l, x, y, s):
-    """what is left of a hull on the sand"""
-    l.cv([(x - s * .7, y), (x - s * .2, y + s * .05), (x + s * .5, y), (x + s * .74, y - s * .30)], 5)
-    for i in range(7): u = -.52 + i * .17; h = s * (.50 - .30 * abs(u) + .04 * np.sin(i * 5)); q = x + u * s; l.cv([(q, y), (q - s * .07, y - h * .5), (q + s * .03, y - h)], 4.2); l.cv([(q + s * .05, y - 2), (q + s * .13, y - h * .4), (q + s * .11, y - h * .78)], 2.6, .9)
+    """what is left of a hull on the sand: the keel, the stem, bent ribs on both sides, two planks still holding"""
+    f = lambda p: tr(p, x, y, s); l.cv(f([(-.86, -.02), (-.4, .08), (.4, .06), (.72, -.10), (.88, -.52), (.98, -.66)]), 6)
+    for i in range(7): u = -.66 + i * .205; h = .56 - .22 * abs(u + .05); l.cv(f([(u + .10, .02), (u + .20, -h * .5), (u + .12, -h * .92)]), 2.6, .8); l.cv(f([(u, .06), (u - .15, -h * .30), (u - .12, -h * .78), (u + .03, -h * 1.12)]), 4.6)
+    for v, a, b in ((-.16, -.80, .16), (-.30, -.46, .44)): l.cv(f([(a, v), ((a + b) / 2, v + .05), (b, v - .02)]), 3)
 def ship(l, x, y, s, a=0, fx=1):
     f = lambda p: tr(p, x, y, s, a, fx)
     for m, h in ((-.30, .92), (.04, 1.12), (.34, .84)): l.ln(f([(m, -.2), (m, -h)]), 1.6 + s * .016); [l.ln(f([(m - w, -h * k), (m + w, -h * k)]), 1.2 + s * .013) for k, w in ((.86, .12), (.64, .17))]; [l.ln(f([(m, -h * .96), (m + e, -.24)]), 1.3) for e in (-.16, .16, .24)]
