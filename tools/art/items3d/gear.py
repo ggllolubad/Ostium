@@ -1,5 +1,6 @@
 """Weapons, armour, trinkets: one maker each, from its icon and its words (data/run.json)."""
 from kit import *
+TAU = 2 * np.pi
 
 
 # ================================================================== hafted
