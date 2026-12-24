@@ -43,8 +43,10 @@ def shape_of(id, cam=None):
 
 def lay_in(S, im, win, sc):
     """the small things into the picture: each where it stands, in the light that falls there"""
+    tg = np.array([str(t).startswith('cloth_') for t in S.tags]); o_ = np.asarray(S.g['oid']); cl = ((o_ >= 0) & tg[S.ot[np.maximum(o_, 0)]]) if tg.any() else None      # dust lies on cloth, never on the stone round it
     for id, p, size in getattr(S, 'dust', []):      # the empty place: the shape of what is missing, in dust
         q = shape_of(id, getattr(S, 'camf', None)); a = S.stage(A(p)); k = S.cam['FL'] / S.toC(A(p))[2] * size / max(q.width, q.height * getattr(S, 'tall', 1.05)) * sc; w, h = max(2, round(q.width * k)), max(2, round(q.height * k)); X, Y = round((a[0] - win[0]) * sc - w / 2), round((a[1] - win[1]) * sc - h + 2 * sc); m = np.pad(np.asarray(q.resize((w, h), Image.LANCZOS), np.float32)[..., 3] / 255, 4)
+        if cl is not None: hh, ww = m.shape; box_ = np.zeros((hh, ww), np.float32); y0, x0 = max(0, Y - 4), max(0, X - 4); y1, x1 = min(cl.shape[0], Y - 4 + hh), min(cl.shape[1], X - 4 + ww); box_[y0 - Y + 4:y1 - Y + 4, x0 - X + 4:x1 - X + 4] = cl[y0:y1, x0:x1] if y1 > y0 and x1 > x0 else 0; m = m * cv2.erode(box_, np.ones((3, 3), np.uint8))
         rim = np.clip(cv2.dilate(m, np.ones((3, 3), np.uint8)) - cv2.erode(m, np.ones((3, 3), np.uint8)), 0, 1); im.paste((196, 180, 152), (X - 4, Y - 4), Image.fromarray(np.clip((rim * .55 + m * .16) * getattr(S, 'faint', 1.0) * 255, 0, 255).astype(np.uint8)))
     for id, p, size in sorted(getattr(S, 'laid', []), key=lambda t: -t[1][2]):
         q = shape_of(id, getattr(S, 'camf', None)); a = S.stage(A(p)); k = S.cam['FL'] / S.toC(A(p))[2] * size / max(q.width, q.height * getattr(S, 'tall', 1.05)) * sc; w, h = max(2, round(q.width * k)), max(2, round(q.height * k)); X, Y = (a[0] - win[0]) * sc - w / 2, (a[1] - win[1]) * sc - h + 2 * sc

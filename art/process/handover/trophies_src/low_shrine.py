@@ -34,7 +34,7 @@ def calm(c, k=.36):
 def hole(q, kind, k=1.0): x, v, w, d = q; return shell.arch(w - 2 * SIDE * k, d - (SILL + HEAD) * k, kind, 14, x, v + SILL * k)
 
 
-def place_tile(S, w, q, put, k=1.0, em=True, cloth_t=.075):
+def place_tile(S, w, q, put, k=1.0, em=True, cloth_t=.050):
     """one place: a frame of its door's stone with an opening of its door's shape, red cloth sunk in it, its door's sign on the sill"""
     x, v, a, d = q; st = tuple(calm(c) for c in (RC.STONE[w] if w in RC.STONE else ('#4a4c56', '#3a3c46'))); h = hole(q, RC.SHAPE.get(w, 'segment'), k); r_ = [(x - a / 2 + .0025, v + .0025), (x + a / 2 - .0025, v + .0025), (x + a / 2 - .0025, v + d - .0025), (x - a / 2 + .0025, v + d - .0025)]
     S.add(put(roughen(plate(r_, .10 * k, .004 * k, [h]), .0012 * k, 14 / k, int(abs(x) * 70 / k) + int(v * 9))), *(('wood', *st, (1.4, .2, .4, .1)) if w == 'fleet' else (('iron', *st, (.16, 16, .2)) if w == 'foundry' else ('stone', *st, GRAIN.get(w, (.2, .1, .5))))), tag='cell_' + w)
@@ -72,21 +72,24 @@ def spots(q): x, v, a, d = q; w, h = a - 2 * SIDE, d - SILL - HEAD; return [(x +
 def fill(S, real=False):
     for w, q in tiles().items():
         if w == 'sealed': continue
-        P_, wd = spots(q); n = CW.HAVE.get(w, 0); have = ids(w); lost = miss(w)
+        P_, wd = spots(q); n = CW.HAVE.get(w, 0); have = ids(w); lost = miss(w); x0, v0, a, d = q; h = d - SILL - HEAD
         for i, (x, v) in enumerate(P_):
-            m = wd * (.80 if i == 0 else .64); p = on(x, v - (.10 * wd if i == 0 and not real else 0), .070)
+            m = wd * (.80 if i == 0 else .60) * (1.0 if real else .84)
+            if not real: v = v0 + SILL + (.115 if i else .60 * h)      # from the church the sill hides the near strip of the cloth: they lie behind it
+            p = on(x, v, .046)
             if i < n:
-                if real: c = on(x, v + .10 * wd, .070); n_ = len(S.obj); lay(S, have[i], (c[0], 0, c[2]), on(x, v - m * .22, .062)[1], m, tilt=-12, skip=list(shoot.parts(have[i])[1].nofit)); S.stains.append((c[0], c[1], c[2], m * .36, .55, '#140505')); S.obj[n_:] = [(*o[:5], o[5] * .32, o[6], o[7]) for o in S.obj[n_:]]
+                if real: c = on(x, v + .10 * wd, .046); n_ = len(S.obj); lay(S, have[i], (c[0], 0, c[2]), on(x, v - m * .22, .040)[1], m, tilt=-12, skip=list(shoot.parts(have[i])[1].nofit)); S.stains.append((c[0], c[1], c[2], m * .36, .55, '#140505')); S.obj[n_:] = [(*o[:5], o[5] * .32, o[6], o[7]) for o in S.obj[n_:]]
                 else: small(S, have[i], (p[0], 0, p[2]), p[1], m, 0)
-            elif w in OPEN: S.dust = getattr(S, 'dust', []) + [(lost[i - n], tuple(p), m * .95)]
-        x, v, a, d = q; c = on(x + a / 2 - .030, v + d - .035); (stub(S, c, n == 3) if real else light_candle(S, c[0], c[1] - .004, c[2], .060, n == 3, .16, .13, .060))
+            elif w in OPEN: S.dust = getattr(S, 'dust', []) + [(lost[i - n], tuple(p), m * .84)]
+        c = on(x0 + a / 2 - .030, v0 + d - .035) if v0 > .5 else on(x0 + a / 2 - .045, .030); (stub(S, c, n == 3) if real else light_candle(S, c[0], c[1] - .004, c[2], .060, n == 3, .16, .13, .060))      # each row's candles on its own rim
 
 
 def stub(S, c, on_, k=1.0):
     """a short candle seen from above: drawn upright in the picture, wherever it stands"""
     b = kit.B(); x, y, z = c[0], c[1] - .004, c[2]; r = .017; b.iron(lathe([(.0001, 0), (.030, 0), (.036, .006), (.031, .005), (.0001, .003)], 20).move(x, y, z), .2); b.wax(lathe([(r * 1.1, 0), (r, .006), (r * .94, .042), (r * .5, .045), (.0001, .042)], 18).move(x, y, z), '#cdbb8c', .045, .5 if on_ else 0)
     if on_: b.flame((x, y + .044, z), .050, 1.2); b.lights = []; S.lamp((x, y + .11, z - .02), '#ffb45c', .12, .03, 5, 1.6); S.glows.append(((x, y + .06, z), .15, '#ffae58', .5))
-    else: b.dark(tube([(x, y + .042, z), (x + .001, y + .053, z)], .0018, 5))
+    else: b.dark(tube([(x, y + .042, z), (x + .006, y + .056, z + .002)], .0019, 5))
+    b.wax(add([tube(smooth_path([(x + r * .8, y + .043, z - r * .5), (x + r * 1.05, y + .034, z - r * .62), (x + r * 1.10, y + .012, z - r * .66)], 4), .0042, 6), ball(.0060, .0070, .0050, 9).move(x + r * 1.10, y + .010, z - r * .66)]), '#cdbb8c', .045, 0)      # wax has run down it: a used candle, no ring round a dot
     for m, *_ in b.parts: m.V = (m.V - (x, y, z)) * k + (x, y, z)
     x0 = float(S.stage(A((x, y, z)))[0])
     for m, *_ in b.parts:
@@ -101,7 +104,6 @@ def set_state(state): CW.HAVE.clear(); CW.HAVE.update({w: 0 for w in ALL}); CW.H
 def shrine(S, up=False):
     body(S)
     for w, q in tiles().items(): place_tile(S, w, q, flat)
-    votives(S, 1.0, up)
 
 
 GAME = (-160, -100, 1760, 1100)
@@ -132,9 +134,11 @@ def top(d, state, sc):
 
 def top_words(d, state, out, hot=None):
     set_state(state); im = Image.open(os.path.join(d, 'top_%s.jpg' % state)); W_ = Words(im); J = json.load(open(os.path.join(d, 'top.json'))); n = sum(CW.HAVE.values())
+    names = lambda w: SHORT(w) if w in OPEN else 'sealed'; row = {w for w, _ in UPPER}; zu = 18
+    while max(W_.font('sc', zu).getlength(SHORT(w)) / W_.k - J[w][1] for w in row) > -24: zu -= .5      # one size for all nine, clear of the stone's edges
     for w, ((x, y), a) in J.items():
         if w == 'sealed': continue
-        t = SHORT(w) if w in OPEN else 'sealed'; z = 18
+        t = SHORT(w) if w in OPEN else 'sealed'; z = zu if w in row else 18
         while W_.font('sc', z).getlength(t) / W_.k > a - 10: z -= .5
         W_.put(t, x, y, z, 'sc' if w in OPEN else 'it', (GOLD if CW.HAVE.get(w, 0) == 3 else CREAM) if w in OPEN else '#a89c84')
     W_.put('%d of 45 brought back' % n, 40, 42, 26, 'sc', CREAM, 'l'); W_.link('Step back', 720, 958); save(W_.im, out)
@@ -144,7 +148,7 @@ def top_words(d, state, out, hot=None):
 K = 3.65; TOP = LN.TOP; C = LN.C; LOW = TOP - .24
 NEAR = (('rx_drowned_king', (806, 252), .53, (716, 366)), ('rx_bell_below', (620, 580), .44, (500, 700)), ('rx_mother_of_brine', (980, 572), .44, (848, 698)))
 def near(d, sc, lit=False):
-    os.makedirs(d, exist_ok=True); set_state('full' if lit else 'half'); L = LN.light(lit); L['lamps'][2][2] = .35; L['lamps'][1][2] *= 1.55; L['lamps'][0][2] = 2.6 if lit else .8; S = scene(LN.CAM, L); q = tiles()['drowned']; z0 = 2.70; put = lambda m: m.place((0, TOP, z0), (1, 0, 0), (0, 0, 1), (0, -1, 0)); T_ = {w: tuple(p * K for p in (t[0] - q[0], t[1] - q[1], t[2], t[3])) for w, t in tiles().items()}
+    os.makedirs(d, exist_ok=True); set_state('full' if lit else 'half'); L = LN.light(lit); L['lamps'][2][2] = .35; L['lamps'][1][2] *= 1.55; L['lamps'][0][2] = 2.6 if lit else 1.9; L['lamps'][1][2] *= 1.0 if lit else .72; S = scene(LN.CAM, L); q = tiles()['drowned']; z0 = 2.70; put = lambda m: m.place((0, TOP, z0), (1, 0, 0), (0, 0, 1), (0, -1, 0)); T_ = {w: tuple(p * K for p in (t[0] - q[0], t[1] - q[1], t[2], t[3])) for w, t in tiles().items()}
     for w in ('drowned', 'pits', 'sealed', 'mire', 'sky', 'garden'): place_tile(S, w, T_[w], put, K, True, (TOP - LOW + .036) / K)
     S.add(put(roughen(plate([(-4, -.30), (4, -.30), (4, -.008), (-4, -.008)], .34, .03), .006, 4, 3)), 'stone', '#8a8681', '#6d6a66', (.2, .4, .4)); have = NEAR if lit else NEAR[:2]
     for id, at, m, tg in have: c_ = C.at(*at, LOW); lay(S, id, (c_[0], 0, c_[2]), LOW - (.016 if 'king' in id else .004), m, skip=list(shoot.parts(id)[1].nofit)); S.stains.append((c_[0] + (-.05 if 'king' in id else 0), LOW, c_[2] - (.10 if 'king' in id else 0), m * .34, .72, '#120404'))
