@@ -16,7 +16,7 @@ rooms) for r in "$@"; do run tests/rooms_shot.gd $O $r; done; python3 -c "
 import glob,os
 from PIL import Image
 for f in glob.glob('$O/*.png'): Image.open(f).convert('RGB').save(f[:-3]+'jpg',quality=90);os.remove(f)";;
-events) for e in "$@"; do EVENT=$e SCR=event run tests/shot.gd scr $O/$e.png; done; python3 -c "
+events) for e in "$@"; do NOLESSONS=1 EVENT=$e SCR=event run tests/shot.gd scr $O/$e.png; done; python3 -c "
 import glob,os
 from PIL import Image
 for f in glob.glob('$O/*.png'): Image.open(f).convert('RGB').save(f[:-3]+'jpg',quality=90);os.remove(f)";;
