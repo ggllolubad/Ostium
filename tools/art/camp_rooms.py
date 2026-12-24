@@ -57,7 +57,7 @@ def finish(ims, c):
     im = ims['pic']; h, w = im.shape[:2]; y, x = np.mgrid[0:h, 0:w].astype(np.float32); x = CROP[0] + x / w * 2400; y = CROP[1] - UP + y / h * (CROP[3] - CROP[1])
     d = np.hypot((x - 800) / 1000, (y - 420) / 640); n = c.get('fall', .55); im = im * (1 - n * np.clip((d - .45) / .9, 0, 1) ** 1.2)[..., None]
     g = lambda n: cv2.GaussianBlur(ims[n], (0, 0), 5).mean(-1) + 2; q = np.clip(g('half') / g('full'), .4, 1)
-    H, W = ims['none'].shape[:2]; a = ims['none'][int(H * .45):int(H * .80), int(W * .22):int(W * .78)].reshape(-1, 3).mean(0)[::-1] / 60.
+    H, W = ims['none'].shape[:2]; a = ims['none'][int(H * .45):int(H * .80), int(W * .22):int(W * .78)].reshape(-1, 3).mean(0)[::-1] / 49.
     return np.clip(im, 0, 255).astype(np.uint8), cv2.resize(q, (480, 267), interpolation=cv2.INTER_AREA), [round(float(v), 3) for v in a]
 
 

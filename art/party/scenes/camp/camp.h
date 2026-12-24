@@ -38,6 +38,6 @@ static void surf(Sf &s) { v3 p = s.p; bool own = s.id != SKYNO; room_surf(s); if
   float r = len2((p.x - FX) * .92f, p.z - FZ) + .07f * ns(p * 5.f) + .03f * ns(p * 21.f);
   if (s.n.y > .3f && p.y < FLY_ + .3f) { float k = SOOT * ss(.62f, .26f, r); s.al = mix3(s.al, V(.045f, .040f, .038f) * (1 + .5f * ns(p * 60)), .92f * k); s.ln *= 1 - .6f * k; if (k > .5f) s.wet *= .3f; }
 #if LIGHT
-  s.al = V(.26f, .26f, .26f); s.ln = 0; s.wet = 0; s.em = V(0, 0, 0);
+  s.al = V(.07f, .07f, .07f); s.ln = 0; s.wet = 0; s.em = V(0, 0, 0);
 #endif
 }
