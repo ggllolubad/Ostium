@@ -6,18 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 1.5 wind_seller icewed_captain stopped_pilgrim
-figures --px 1.5 galley_cook frost_selkie herald_of_heaven
-figures --px 1.5 horologist drum_seer jotun_thane
-figures --px 1.5 firstbreaker mead_bearer
-figures --px 1.5 cragsman drowned_drummer strand_wife
-figures --px 1.5 wrecker frozen_whaler deck_hand
-figures --px 1.5 fleet_marine sailmaker ships_surgeon
-figures --px 1.5 capstan_gang the_shrouds
-figures --px 1.5 the_broadside last_prize
-figures --px 1.5 obsidian_maiden rime_thrall steam_wraith
-figures --px 1.5 berserker fire_setter barrow_king
-figures --px 1.5 barrow_draugr gravedigger the_swollen
-figures --px 1.5 rime_colossus clock_jack speculum_bearer
-figures --px 1.5 ephemeris_clerk great_refractor hearth_grandmother
-figures --px 1.5 sledge_hauler snow_house_builder
+cmd rb17 python3 tools/art/items3d/sheet.py /tmp/shots/rb17 --floor --px 3 --n 6 rx_stilled_college rx_great_refractor
+cmd rb17r python3 tools/art/items3d/sheet.py /tmp/shots/rb17r --round --sides 4 --px 1.0 rx_stilled_college rx_great_refractor
