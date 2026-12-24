@@ -77,4 +77,6 @@ function rest() {
   f.joint('stack_void', R.where(head)([285, 266]), 'head'); H.seat(head).put('stack_void', 33);
   return f;
 }
-module.exports = { heroes: [{ key: 'vessel', name: 'The Vessel, resting', w: 600, h: 820, build: rest, standing: own }] };
+const path = p => () => require('../worlds/hero_paths_B').heroes.find(h => h.key === 'vessel_' + p).build();
+const hero = (k, name, build) => ({ key: 'vessel__' + k, name, w: 600, h: 820, build, standing: path(k) });
+module.exports = { heroes: [{ key: 'vessel', name: 'The Vessel, resting', w: 600, h: 820, build: rest, standing: own }] };   // the paths: hero('hearth', 'The Hearth, resting', <builder>), ...

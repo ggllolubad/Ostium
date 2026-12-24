@@ -93,7 +93,7 @@ function pelt(f, poly, flow, tone, o = {}) { const D = E.bbox(poly), d = f.part(
 function ironwarden() {
   const sd = 7201, f = begin(sd), st = '#7d858e', sD = '#5d646c', P = [222, 614], body = { at: S0.P, to: P, turn: 6 }, H = RA.from(f, path('ironwarden'), body), nk = H.P(S0.NK), head = { at: S0.NK, to: nk, turn: 17 };
   const J = { P, T: [222, 592], NK: nk, SN: H.P(S0.SN), SF: H.P(S0.SF), HN: [234, 626], KN: [372, 591], AN: [342, 728], HF: [272, 618], KF: [416, 580], AF: [426, 711] };
-  Object.assign(J, { EN: add(J.SN, [64, 132]), WN: add(J.SN, [152, 78]), EF: add(J.SF, [44, 104]), WF: add(J.SF, [118, 60]) }); joints(f, J); f.joint('door', [300, 790], null).joint('cloak', H.P([200, 300]), 'torso');
+  Object.assign(J, { EN: add(J.SN, [64, 132]), WN: add(J.SN, [152, 78]), EF: add(J.SF, [44, 104]), WF: add(J.SF, [118, 60]) }); joints(f, J); f.joint('door', [300, 790], null).joint('mace', [304, 748], null).joint('cloak', H.P([200, 300]), 'torso');
   R.onGround(f, [[92, 540]], 790);
   // the door on the ground, its head toward the fire, seen along its length: the face, then the thickness of the planks
   H.lay('door', 12, [-0.2, 0.3, -0.72, 0, 776, 613], 90);
@@ -110,6 +110,7 @@ function ironwarden() {
   f.bone('hand_f'); RA.plateHand(f, J.WF, -0.62, 74, { steel: mix(st, sD, 0.5), view: 'palm', sq: 0.78, curls: [0.14, 0.16, 0.18, 0.26], thumb: [-0.7, 0.3] });
   H.seat(body).put('torso', 8);
   thigh(f, J.HN, J.KN, '_n', st, sd); lapMail(f, sd, lap(J.HN, -0.08));
+  f.bone('mace'); RA.soft(f, limb([262, 520], [312, 748], 16, 40), 0.55, 5); H.limb('mace', 16, [318, 424], [500, 236], [254, 494], [304, 748]);   // the mace leans on the lap, its head on the planks
   H.limb('shin_n', 6, S0.KN, S0.AN, J.KN, J.AN); H.seat({ at: S0.AN, to: J.AN, turn: 0 }).put('foot_n', 7);
   H.seat(body).put('torso', 10); H.seat(head).put('head', 11);
   H.limb('upperarm_n', 13, S0.SN, S0.EN, J.SN, J.EN); H.seat(body).put('torso', 14);
@@ -159,7 +160,7 @@ function lastBastion() {
 function thornguard() {
   const sd = 7203, f = begin(sd), st = '#6d7177', sD = '#4f5358', goat = '#3d3127', barbC = '#4a4642', P = [218, 636], body = { at: S0.P, to: P, turn: 27 }, H = RA.from(f, path('thornguard'), body), nk = H.P(S0.NK), head = { at: S0.NK, to: nk, turn: 46 };
   const J = { P, T: [218, 614], NK: nk, SN: H.P(S0.SN), SF: H.P(S0.SF), HN: [226, 646], KN: [364, 624], AN: [344, 742], HF: [264, 638], KF: [408, 610], AF: [418, 728] };
-  Object.assign(J, { EN: [312, 572], WN: [414, 588], EF: [414, 560], WF: [462, 592] }); joints(f, J); f.joint('door', [196, 790], null).joint('chain', J.WF, 'hand_f').joint('cord', H.P([322, 500]), 'pelvis');
+  Object.assign(J, { EN: [312, 572], WN: [414, 588], EF: [414, 560], WF: [462, 592] }); joints(f, J); f.joint('door', [196, 790], null).joint('mace', [308, 762], null).joint('chain', J.WF, 'hand_f').joint('cord', H.P([322, 500]), 'pelvis');
   R.onGround(f, [[132, 226], [128, 316], [324, 420], [438, 530]], 790);
   // the door leans on the pack behind them, its thorns outward
   H.seat({ at: [464, 789], to: [196, 791], turn: -4 }).put('door', 12);
@@ -178,6 +179,7 @@ function thornguard() {
   thigh(f, J.HN, J.KN, '_n', st, sd); lapMail(f, sd, lap(J.HN, -0.04));
   H.limb('shin_n', 6, S0.KN, S0.AN, J.KN, J.AN); H.seat({ at: S0.AN, to: J.AN, turn: 0 }).put('foot_n', 7);
   H.seat(body); { const q = [[140, 230], [420, 230], [420, 456], [320, 462], [262, 464], [246, 464], [246, 520], [196, 520], [190, 470], [140, 470]].map(H.P); f.bone('torso'); R.clip(f, 'M' + q.map(v => v.map(z => z.toFixed(1)).join(',')).join('L') + 'Z', () => H.put('torso', 10)); }
+  f.bone('mace'); RA.soft(f, limb([102, 788], [312, 780], 10, 36), 0.6, 4); H.limb('mace', 16, [318, 424], [500, 236], [96, 783], [308, 762]);   // the mace has been put down before the pack
   // the badge and the flagellant's cords have fallen over the lap
   f.bone('cord'); { const h = H.P([326, 456]); f.part(limb(add(h, [-7, -9]), add(h, [9, 8]), 9, 8, { steps: 4 }), { fill: '#4a3424', tex: 'wood' + sd, shade: 0.4, inkW: 1.2, cast: false }); const t0 = add(h, [9, 8]);
     for (let i = 0; i < 5; i++) { const l = 52 + (i % 2) * 8 + i * 3, p = [t0, add(t0, [l * 0.34, 3 + i * 2.6]), add(t0, [l * 0.62, 14 + i * 5]), add(t0, [l * 0.72 - i * 4, 34 + i * 6])]; f.line(p.map(q => add(q, [1.5, 3])), 3, '#0c0809', { op: 0.4 }); f.line(p, 3.4, INK); f.line(p, 2, i % 2 ? '#5a4632' : '#4a3a2a'); for (const q of p.slice(1)) f.part(ell(q, 3.4, 3, 0, 8), { fill: '#3a2a1c', inkW: 1, inkHeavy: 1.2, cast: false, shade: 0.4 }); f.flat(ell(add(p[3], [0, 3]), 1.6, 2.2, 0, 6), '#4a0c08', { op: 0.8 }); }
