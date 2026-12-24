@@ -1,2 +1,0 @@
-assets/art/rigs_li/hypocaust_stoker/forearm_f_rim2.webp
-assets/art/rigs_li/votive_pilgrim/hand_n_rim.webp
