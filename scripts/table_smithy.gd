@@ -321,10 +321,10 @@ func _order(it: Dictionary, owner_: Dictionary) -> void:
 		_lbl("Take up a piece, and lay it on the anvil.", Vector2(s[0] + 20, s[1] + 34), Vector2(s[2] - 40, 34), 22, UiStyle.font_it, TAG_INK, HORIZONTAL_ALIGNMENT_CENTER, words)
 		return
 	var nm := Abbey.item_name(it)
-	var fs := 32
+	var fs := 28
 	while fs > 20 and UiStyle.font_bl.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > float(s[2]) - 50.0:
 		fs -= 1
-	_lbl(nm, Vector2(s[0] + 10, s[1] - 1), Vector2(s[2] - 20, 44), fs, UiStyle.font_bl, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER, words)
+	_lbl(nm, Vector2(s[0] + 10, s[1] + 5), Vector2(s[2] - 20, 40), fs, UiStyle.font_bl, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER, words)
 	var g: Dictionary = Run.C.gear[it.id]
 	var a := String(g.text)
 	var ts := Abbey.temper_stats(it)
@@ -341,4 +341,4 @@ func _order(it: Dictionary, owner_: Dictionary) -> void:
 		var f := 17
 		while f > 13 and UiStyle.font_it.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, f).x > float(s[2]) - 24.0:
 			f -= 1
-		_lbl(t, Vector2(s[0] + 8, s[1] + 43 + i * 24), Vector2(s[2] - 16, 26), f, UiStyle.font_it, TAG_INK, HORIZONTAL_ALIGNMENT_CENTER, words)
+		_lbl(t, Vector2(s[0] + 8, s[1] + 45 + i * 23), Vector2(s[2] - 16, 26), f, UiStyle.font_it, TAG_INK, HORIZONTAL_ALIGNMENT_CENTER, words)

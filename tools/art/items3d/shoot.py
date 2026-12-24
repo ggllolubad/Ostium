@@ -13,7 +13,7 @@ import json, os, sys, time
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import kit, gear
+import kit, gear, relics
 import cv2, render, table_cam as tc
 from geo import *
 INKC = (render.INK * 255).astype(np.uint8)
@@ -126,7 +126,7 @@ def things(J, T, out, px=2.2):
     """what a table has of its own (tools, heaps, a till): T {name: function giving a kit.B built where it lies}"""
     D = {}
     for k, f in T.items():
-        t = time.time(); pl = dict(at=[0, 0], y=J['top'] + .004, ground=['wood', '#5a412a', '#443629', [.9, 0, .42, .25]]); b = f(); V = np.concatenate([p[0].V for p in b.parts]); q = tc.Cam(**J['camera']).stage(np.array([(V[:, 0].min() + V[:, 0].max()) / 2, pl['y'], (V[:, 2].min() + V[:, 2].max()) / 2])); pl['at'] = [float(q[0]), float(q[1])]
+        t = time.time(); pl = dict(at=[0, 0], y=J['top'] + .004, ground=['plain', '#5a412a', None, [0, 0, 0]]); b = f(); V = np.concatenate([p[0].V for p in b.parts]); q = tc.Cam(**J['camera']).stage(np.array([(V[:, 0].min() + V[:, 0].max()) / 2, pl['y'], (V[:, 2].min() + V[:, 2].max()) / 2])); pl['at'] = [float(q[0]), float(q[1])]
         im, sh, w = quiet(shoot, J, b, pl, px); w['at'] = [round(v, 2) for v in pl['at']]; D[k] = (im, sh, w); print(k, round(time.time() - t, 1), 's', flush=True)
     write(D, out, 'things')
 

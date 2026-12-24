@@ -81,7 +81,27 @@ func hold(p: Vector2, n := 10) -> void:      # the pointer goes there, over n fr
 		e.global_position = e.position
 		Input.parse_input_event(e)
 		await process_frame
-var hand := Vector2(800, 900)
+var hand := Vector2(800, 900):
+	set(v):
+		hand = v
+		if arrow != null:
+			arrow.position = v
+var arrow: Polygon2D = null
+func _pointer() -> void:      # a film has no pointer of its own
+	var l := CanvasLayer.new()
+	l.layer = 120
+	root.add_child(l)
+	arrow = Polygon2D.new()
+	arrow.polygon = PackedVector2Array([Vector2(0, 0), Vector2(0, 25), Vector2(6, 19.5), Vector2(10.5, 29), Vector2(14.5, 27), Vector2(10, 18), Vector2(18, 17.5)])
+	arrow.color = Color("f2ead6")
+	var rim := Line2D.new()
+	rim.points = arrow.polygon
+	rim.closed = true
+	rim.width = 2.0
+	rim.default_color = Color("14100c")
+	arrow.add_child(rim)
+	arrow.position = hand
+	l.add_child(arrow)
 
 func _k() -> float:      # window px a stage px
 	return root.size.y / root.get_visible_rect().size.y
@@ -136,10 +156,14 @@ func _stills() -> void:
 
 func _film() -> void:
 	await fr(50)
-	await hold(Vector2(1010, 640), 26)
+	_pointer()
+	await hold(Vector2(770, 560), 26)
 	await fr(14)
 	await click()
 	await fr(100)
+	if hub.panel == null:
+		print("FAIL the click did not reach the keeper")
+		return
 	await hold(at("rack", 1), 26)
 	await fr(18)
 	await hold(at("rack", 4), 18)

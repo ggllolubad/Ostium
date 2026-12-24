@@ -439,14 +439,17 @@ func act(result: String) -> void:
 		UiFeel.hush()
 	refresh()
 	if paid > 0:
-		Sfx.play({"smithy": "forge.upgrade", "infirmarium": "infirmary.treat", "chapter": "recruit"}.get(shop, "shop.buy"))
+		var work := String({"smithy": "forge.upgrade", "infirmarium": "infirmary.treat", "chapter": "recruit"}.get(shop, ""))
+		if work != "":
+			Sfx.play(work)
+		UiFeel.money_sound(paid, true, 0.26)      # the wafers are seen to land in the till, so they are heard too
 		UiFeel.send(dish + Vector2(0, -8), till + Vector2(0, 14), paid, {"ostia": true, "spread": Vector2(16, 6), "size": 24, "landed": func():
 			if is_instance_valid(self):
 				spent += paid
 				_coins_moved()})
 		_worked()
 	elif paid < 0:
-		Sfx.play("shop.sell")
+		UiFeel.money_sound(-paid, true, 0.26)
 		UiFeel.send(till, dish, -paid, {"ostia": true, "spread": Vector2(18, 8), "size": 24, "landed": func():
 			if is_instance_valid(self):
 				spent = maxi(0, spent + paid)
