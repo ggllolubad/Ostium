@@ -7,6 +7,7 @@
 // near arm and hand. Bones, names and parents as before; the legs are inside the gown.
 'use strict';
 const D = require('./kit_bathsB');
+const H5 = require('./kit_hand5');   // mended hands (2026-12-24)
 const { V, SK, man, skull, shoe, fist, K, KI, E, INK, pal, clip, plane, hatch, open, flesh, cloth, leather, tube, limb2, torn, runlet, R, LINEN, COP, BRONZE, HIDE, WOOD, IRON, jag, body, crease, sore, peel, stain, blister, steam, capSleeve, copper, K2 } = D;
 const { add, sub, mul, lerp, rot, mix, lp, ell, norm, Fig } = E;
 
@@ -24,7 +25,7 @@ function bathMistress() {
   const sleeveUp = (S, Eb, w, p, bone) => { capSleeve(f, S, Eb, w, 0.84, p, bone, { w1: w * 0.94, folds: [[[-0.02, 0.8], [0.3, 0.3], [0.8, 0.3], 0.13], [[-0.1, 0.0], [0.34, -0.3], [0.82, -0.2], 0.12], [[0.3, 0.98], [0.5, 0.3], [0.62, -0.5], 0.1], [[0.62, -0.98], [0.7, -0.2], [0.78, 0.5], 0.09]] });
     for (const [t, k] of [[0.93, 0.5], [0.83, 0.53]]) { const q = [lp(S, Eb, t - 0.03, w * k), lp(S, Eb, t + 0.05, w * 0.2), lp(S, Eb, t + 0.05, -w * 0.2), lp(S, Eb, t - 0.03, -w * k)], b = tube(q, [22, 27, 27, 21]); f.part(b, cloth(f, p, { inkW: 1.7, inkHeavy: 3.2, castOp: 0.5, maxShade: 8 })); clip(f, b, () => { for (const [a, c] of [[0.3, 0.2], [0.05, 0.0], [-0.24, -0.3]]) f.stroke([lp(S, Eb, t - 0.02, w * a), lp(S, Eb, t + 0.04, w * (a + c) / 2), lp(S, Eb, t + 0.1, w * c)], 3, p.dd, { op: 0.6 }); }); } };
   limb2(f, SF, EF, WF, [92, 82, 60, 62, 42], redF, ['upperarm_f', 'forearm_f']); sleeveUp(SF, EF, 112, gwF, 'upperarm_f');
-  f.bone('hand_f'); fist(f, G2, ax, WF, 68, redF, { view: 'tips', part: 'behind', r: 14, thumbSide: 1 });
+  f.bone('hand_f'); H5.re(f, () => fist(f, G2, ax, WF, 68, redF, { view: 'tips', part: 'behind', r: 14, thumbSide: 1 }), () => H5.close(f, G2, ax, WF, 68, redF, { side: 'f', E: EF, root: 0, fade: 0.1, view: 'palm', part: 'behind' }));
 
   // ================================================================ shoes, legs inside the gown
   for (const [z, A0, Kn, An, p] of [['f', HF, KF, AF, '#2a2024'], ['n', HN, KN, AN, '#2f2428']]) { f.bone('foot_' + z); shoe(f, An, 1.5, pal(z === 'n' ? '#3a2c28' : '#2a2020', { l: '#7c665a' }), GY, { strap: false }); f.bone('shin_' + z); f.flat(tube([lerp(Kn, An, -0.05), An], [90, 54]), p); f.bone('thigh_' + z); f.flat(tube([A0, lerp(A0, Kn, 1.04)], [110, 90]), p); }
@@ -90,13 +91,13 @@ function bathMistress() {
     copper(f, c, 98, 25, 112, { part: 'front', prof: [[1, 0], [0.98, 0.14], [0.94, 0.36], [0.82, 0.6], [0.6, 0.82], [0.3, 0.96], [0.1, 1]], lime: [[-0.62, 0.5, 8], [0.3, 0.34, 7], [0.8, 0.6, 9]], green: [[-0.3, 0.6, 8], [0.62, 0.42, 6]] }); for (const x of [-46, -20]) f.rivet(add(c, [x, 66 + (x + 46) * 0.6]), 4.6, COP.c);
     for (const [x, y, l] of [[78, 30, 34], [86, 18, 50], [-30, 112, 26]]) { runlet(f, [add(c, [x, y]), add(c, [x + 2, y + l * 0.6]), add(c, [x, y + l])], 3.2, 0.7); }
     D.vap(f, [add(c, [-70, 14]), add(c, [-96, -70]), add(c, [-60, -170]), add(c, [-10, -226]), add(c, [50, -200]), add(c, [96, -90]), add(c, [74, 14])], { op: 0.85, k: 0.42 }); }
-  f.bone('hand_f'); fist(f, G2, ax, WF, 68, redF, { view: 'tips', part: 'over', r: 14, thumbSide: 1 });
+  f.bone('hand_f'); H5.re(f, () => fist(f, G2, ax, WF, 68, redF, { view: 'tips', part: 'over', r: 14, thumbSide: 1 }), () => H5.close(f, G2, ax, WF, 68, redF, { side: 'f', E: EF, root: 0, fade: 0.1, view: 'palm', part: 'over' }));
 
   // ================================================================ near arm
   limb2(f, SN, EN, WN, [102, 92, 68, 74, 46], red, ['upperarm_n', 'forearm_n']);
   f.bone('forearm_n'); peel(f, lp(EN, WN, 0.3, 22), lp(EN, WN, 0.52, 24), 46, pal('#d89c86', { d: '#8a4a48', dd: '#4a2028', l: '#f6d2bc' }), { taper: 0.3 }); blister(f, [[...lp(EN, WN, 0.62, -8), 6], [...lp(EN, WN, 0.67, 2), 4.5]], red);
   sleeveUp(SN, EN, 128, gw, 'upperarm_n');
-  f.bone('hand_n'); fist(f, G1, ax, WN, 74, red, { view: 'back', r: 14, thumbSide: 1, ww: 0.36 });
+  f.bone('hand_n'); H5.re(f, () => fist(f, G1, ax, WN, 74, red, { view: 'back', r: 14, thumbSide: 1, ww: 0.36 }), () => H5.close(f, G1, ax, WN, 74, red, { side: 'n', E: EN }));
   return f;
 }
 module.exports = { bathMistress, heroes: [{ key: 'bath_mistress', name: 'The Bath-Mistress', tier: 'elite', w: 1100, h: 1400, flip: true, build: bathMistress }] };

@@ -7,6 +7,7 @@
 // head, near arm. Bones, names and parents as before; the canvas is wider so that pan and iron fit.
 'use strict';
 const D = require('./kit_bathsB');
+const H5 = require('./kit_hand5');   // mended hands (2026-12-24)
 const { V, SK, man, skull, foot, fist, K, KI, E, INK, pal, clip, plane, hatch, open, flesh, cloth, leather, tube, limb2, torn, runlet, R, LINEN, BRONZE, HIDE, WOOD, IRON, jag, body, crease, sore, peel, stain, blister, steam, K2 } = D;
 const { add, sub, mul, lerp, rot, mix, lp, ell, norm, Fig } = E;
 
@@ -28,7 +29,7 @@ function hypocaustStoker() {
   // ================================================================ far arm, far leg
   const sooty = ({ pv, h }) => { plane(f, [pv(0.42, h[3] * 1.4), pv(0.55, 0), pv(0.46, -h[3] * 1.4), pv(1.1, -h[4] * 2), pv(1.1, h[4] * 2)], SOOT, 0.5); plane(f, [pv(0.66, h[3] * 1.4), pv(0.74, 0), pv(0.7, -h[3] * 1.4), pv(1.1, -h[4] * 2), pv(1.1, h[4] * 2)], SOOT, 0.45); };
   const hand0 = pal('#6b5148', { d: '#3c2a2b', dd: '#1f1517', l: '#a88a78' }), handF = pal('#574239', { d: '#322325', dd: '#1a1113', l: '#866c5e' });
-  limb2(f, SF, EF, WF, [44, 40, 28, 31, 19], far, ['upperarm_f', 'forearm_f'], { after: sooty }); f.bone('hand_f'); fist(f, G2, ax, WF, 37, handF, { view: 'tips', part: 'behind', r: 7, thumbSide: -1 });
+  limb2(f, SF, EF, WF, [44, 40, 28, 31, 19], far, ['upperarm_f', 'forearm_f'], { after: sooty }); f.bone('hand_f'); H5.re(f, () => fist(f, G2, ax, WF, 37, handF, { view: 'tips', part: 'behind', r: 7, thumbSide: -1 }), () => H5.close(f, G2, ax, WF, 37, handF, { side: 'f', E: EF, view: 'palm', part: 'behind' }));
   const kneeRag = (z, A0, Kn, An, p) => { const u = norm(sub(A0, Kn)), v = norm(sub(An, Kn)); f.bone('shin_' + z); for (const [k, w, o] of [[0, 30, 2], [1, 27, -9], [2, 26, 12]]) { const c = add(Kn, mul(v, 6 + o)), n = [-v[1], v[0]], q = [add(c, mul(n, w)), add(add(c, mul(n, w * 0.3)), mul(v, 5)), add(add(c, mul(n, -w * 0.4)), mul(v, 3)), add(c, mul(n, -w))]; f.part(tube(q, [14, 17, 17, 13]), cloth(f, p, { inkW: 1.3, inkHeavy: 2.4, castOp: 0.4, maxShade: 5 })); f.stroke([add(q[0], [0, 1]), q[1], q[2]], 1.8, p.dd, { op: 0.5 }); } const c = add(Kn, [2, 4]), h = jag(f, [add(c, [-7, -5]), add(c, [4, -8]), add(c, [10, 0]), add(c, [3, 8]), add(c, [-7, 6])], 2.4); f.flat(h, '#8e4c48'); f.line([...h, h[0]], 1.5, INK, { op: 0.9 }); };
   const leg = (z, A0, Kn, An, p, ws, rg) => { f.bone('foot_' + z); foot(f, An, 0.92, p, GY); f.flat([[An[0] - 20, 782], [An[0] + 46, 780], [An[0] + 50, 791], [An[0] - 22, 791]], SOOT, { op: 0.5 }); limb2(f, A0, Kn, An, ws, p, ['thigh_' + z, 'shin_' + z], { leg: true, after: ({ pu, pv, h }) => { for (const t of [0.3, 0.52]) f.stroke([pu(t, -h[1]), pu(t + 0.04, -h[1] * 0.3), pu(t - 0.02, h[1] * 0.2)], 2.4, p.dd, { op: 0.45 }); for (const t of [0.5, 0.64, 0.78]) f.stroke([pv(t, h[4] * 1.4), pv(t + 0.03, 0), pv(t, -h[4] * 1.4)], 2, p.dd, { op: 0.45 }); plane(f, [pv(0.6, h[3] * 1.4), pv(0.7, 0), pv(0.62, -h[3] * 1.4), pv(1.1, -h[4] * 2), pv(1.1, h[4] * 2)], SOOT, 0.42); } }); kneeRag(z, A0, Kn, An, rg); };
   leg('f', HF, KF, AF, far, [74, 62, 44, 42, 24], pal('#6f665a', { d: '#3f3835', dd: '#231e20', l: '#978c7a' }));
@@ -77,11 +78,11 @@ function hypocaustStoker() {
     const e = sh(154), c = [e, add(e, [20, 6]), add(e, [38, -2]), add(e, [42, -22]), add(e, [28, -36]), add(e, [12, -34])]; f.part(tube(c, [12, 13, 13, 12, 10, 4]), leather(f, IRON, { inkW: 1.7, inkHeavy: 3.2, castOp: 0.6, maxShade: 4, hatch: false })); f.stroke([add(e, [30, 4]), add(e, [38, -8]), add(e, [36, -24]), add(e, [20, -36])], 6, '#d0662a', { op: 0.5 }); f.stroke([add(e, [32, -30]), add(e, [22, -36]), add(e, [13, -34])], 3, '#ffc070', { op: 0.9 });
     // what it has raked together
     for (const [x, y, r] of [[-6, 6, 6], [6, 12, 5], [54, 8, 6], [-22, 9, 4.6]]) { const p = [e[0] + x, 780 + y * 0.6]; f.part(jag(f, [add(p, [-r, r * 0.4]), add(p, [-r * 0.3, -r * 0.8]), add(p, [r, -r * 0.2]), add(p, [r * 0.4, r * 0.7])], 2), { fill: '#2b2322', shadow: '#0e0a0a', light: '#6a605c', shade: 0.4, inkW: 1, inkHeavy: 1.6, hatch: false }); } }
-  f.bone('hand_f'); fist(f, G2, ax, WF, 37, handF, { view: 'tips', part: 'over', r: 7, thumbSide: -1 });
+  f.bone('hand_f'); H5.re(f, () => fist(f, G2, ax, WF, 37, handF, { view: 'tips', part: 'over', r: 7, thumbSide: -1 }), () => H5.close(f, G2, ax, WF, 37, handF, { side: 'f', E: EF, view: 'palm', part: 'over' }));
   // ================================================================ near arm
   limb2(f, SN, EN, WN, [52, 46, 32, 36, 21], sk, ['upperarm_n', 'forearm_n'], { after: sooty });
   f.bone('upperarm_n'); peel(f, lp(SN, EN, 0.3, 14), lp(SN, EN, 0.3, -12), 30, sk); 
-  f.bone('hand_n'); fist(f, G1, ax, WN, 40, hand0, { view: 'back', r: 7, thumbSide: 1, ww: 0.3 });
+  f.bone('hand_n'); H5.re(f, () => fist(f, G1, ax, WN, 40, hand0, { view: 'back', r: 7, thumbSide: 1, ww: 0.3 }), () => H5.close(f, G1, ax, WN, 40, hand0, { side: 'n', E: EN, v: [0, 1] }));
   return f;
 }
 module.exports = { hypocaustStoker, heroes: [{ key: 'hypocaust_stoker', name: 'Hypocaust Stoker', tier: 'human', w: 760, h: 820, flip: true, build: hypocaustStoker }] };

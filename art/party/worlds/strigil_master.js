@@ -7,6 +7,7 @@
 // towel over the near shoulder, near arm, blade, glove, hand. Bones, names and parents as before.
 'use strict';
 const D = require('./kit_bathsB');
+const H5 = require('./kit_hand5');   // mended hands (2026-12-24)
 const { V, SK, man, skull, foot, fist, hand, K, KI, E, INK, pal, clip, plane, hatch, open, flesh, cloth, leather, tube, limb2, torn, runlet, R, LINEN, BRONZE, HIDE, WOOD, IRON, jag, body, crease, sore, peel, stain, blister, steam, clog, K2 } = D;
 const { add, sub, mul, lerp, rot, mix, lp, ell, norm, Fig } = E;
 
@@ -25,7 +26,7 @@ function strigilMaster() {
 
   // ================================================================ far arm, bearing down; its glove; its hand
   limb2(f, SF, EF, WF, [146, 128, 94, 102, 78], far, ['upperarm_f', 'forearm_f'], { after: ({ pu, pv, h }) => { crease(f, [pv(0.4, h[3]), pv(0.5, 0), pv(0.44, -h[3])], 7, far, 1, 1.6); } }); band('forearm_f', EF, WF, 0.76, 42, pal('#4a3022', { l: '#8a6244' }), far);
-  f.bone('hand_f'); hand(f, add(WF, [2, 2]), 0.5, 206, rawF, { view: 'back', fl: 1, fat: 1.36, spread: 0.2, curls: [0.16, 0.2, 0.24, 0.3], cdir: 1, thumb: [-0.7, 0.34], nailC: '#6c2229', w1: 2 }); for (const [a, b] of [[[30, 6], [66, 34]], [[44, -10], [90, 14]], [[24, 24], [54, 58]]]) { const p = add(WF, a), e = add(WF, b); f.stroke([p, lerp(p, e, 0.5), e], 5, '#f0a488', { op: 0.55 }); }
+  f.bone('hand_f'); H5.re(f, () => hand(f, add(WF, [2, 2]), 0.5, 206, rawF, { view: 'back', fl: 1, fat: 1.36, spread: 0.2, curls: [0.16, 0.2, 0.24, 0.3], cdir: 1, thumb: [-0.7, 0.34], nailC: '#6c2229', w1: 2 }), () => H5.hand(f, add(WF, [2, 2]), 0.5, 206, rawF, { view: 'back', fl: -1, fat: 1.36, spread: 0.2, curls: [0.16, 0.2, 0.24, 0.3], cdir: 1, thumb: [-0.7, 0.34], nailC: '#6c2229', w1: 2 })); for (const [a, b] of [[[30, 6], [66, 34]], [[44, -10], [90, 14]], [[24, 24], [54, 58]]]) { const p = add(WF, a), e = add(WF, b); f.stroke([p, lerp(p, e, 0.5), e], 5, '#f0a488', { op: 0.55 }); }
   f.bone('glove_f'); MB.emptySkin(f, add(WF, [-12, 10]), 188, pal('#c9a79a', { d: '#87606a', dd: '#4a2c3a', l: '#eed8ca' }), 1);
 
   // ================================================================ legs, on clogs
@@ -90,7 +91,7 @@ function strigilMaster() {
     // what it took off: curls of skin along the lip
     for (const [t, l, k] of [[0.56, 34, 1], [0.68, 46, -1], [0.8, 30, 1], [0.92, 38, 1]]) { const i = Math.floor(n * t), c = Q[i]; const q = tube([add(c, [-3, -4]), add(c, [k * 5, l * 0.36]), add(c, [-k * 4, l * 0.7]), add(c, [-k * 15, l * 0.8]), add(c, [-k * 14, l * 0.52])], [13, 13, 11, 9, 5]); f.part(q, flesh(f, sk, { fill: sk.l, inkW: 1.4, inkHeavy: 2.4, hatch: false, maxShade: 4, castOp: 0.5 })); f.stroke([add(c, [1, 2]), add(c, [k * 7, l * 0.36]), add(c, [-k * 1, l * 0.66])], 2.4, '#c0786a', { op: 0.75 }); } const d = Q[Math.floor(n * 0.74)]; f.stroke([add(d, [2, 8]), add(d, [3, 34]), add(d, [1, 56])], 5, '#a58438', { op: 0.7 }); }
   f.bone('glove_n'); MB.emptySkin(f, add(WN, [0, 14]), 178, sk, -1);
-  f.bone('hand_n'); fist(f, [838, 440], Math.atan2(-64, 20), add(WN, [0, 0]), 108, raw, { view: 'back', r: 14, fat: 1.2, thumbSide: 1, ww: 0.4 });
+  f.bone('hand_n'); H5.re(f, () => fist(f, [838, 440], Math.atan2(-64, 20), add(WN, [0, 0]), 108, raw, { view: 'back', r: 14, fat: 1.2, thumbSide: 1, ww: 0.4 }), () => H5.close(f, [838, 440], Math.atan2(-64, 20), WN, 108, raw, { side: 'n', E: EN, fat: 1.08, reach: 0.74, root: 0.04, fade: 0.14 }));
   { const c = (x, y) => add([822, 456], [x, y]); for (const [a, b] of [[[-10, 14], [18, -8]], [[-16, -6], [10, -28]]]) f.stroke([c(...a), lerp(c(...a), c(...b), 0.5), c(...b)], 6, '#f8b498', { op: 0.5 }); }
   return f;
 }

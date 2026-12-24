@@ -7,6 +7,7 @@
 // hand at the flask on her breast. Bones, names and parents as before.
 'use strict';
 const D = require('./kit_bathsB');
+const H5 = require('./kit_hand5');   // mended hands (2026-12-24)
 const { V, SK, man, skull, foot, fist, hand, K, KI, E, INK, pal, clip, plane, hatch, open, flesh, cloth, leather, tube, limb2, torn, runlet, R, LINEN, BRONZE, HIDE, WOOD, IRON, jag, body, crease, sore, peel, stain, blister, steam, capSleeve, hair, K2 } = D;
 const { add, sub, mul, lerp, rot, mix, lp, ell, norm, Fig } = E;
 
@@ -85,7 +86,7 @@ function votivePilgrim() {
 
   // ================================================================ near arm, straight down onto the grip
   limb2(f, SN, EN, WN, [44, 38, 28, 30, 18], sk, ['upperarm_n', 'forearm_n']); capSleeve(f, SN, EN, 58, 0.68, dr, 'upperarm_n', { torn: 8, w1: 56 });
-  f.bone('forearm_n'); blister(f, [[...lp(EN, WN, 0.4, -5), 3.6], [...lp(EN, WN, 0.47, 1), 2.6]], sk); f.bone('hand_n'); fist(f, cr(179), Math.atan2(cd[1], cd[0]), WN, 37, sk, { view: 'back', r: 7.5, thumbSide: -1, ww: 0.28 });
+  f.bone('forearm_n'); blister(f, [[...lp(EN, WN, 0.4, -5), 3.6], [...lp(EN, WN, 0.47, 1), 2.6]], sk); f.bone('hand_n'); H5.re(f, () => fist(f, cr(179), Math.atan2(cd[1], cd[0]), WN, 37, sk, { view: 'back', r: 7.5, thumbSide: -1, ww: 0.28 }), () => H5.close(f, cr(179), Math.atan2(cd[1], cd[0]) + Math.PI / 2, WN, 37, sk, { side: 'n', E: EN }));
   // ================================================================ far forearm across her, the flask of temple water in its hand
   f.bone('torso'); { const c = [372, 372]; f.line([[338, 326], [352, 346], c], 2.2, '#4a3828'); f.line([[374, 320], [374, 346], c], 2.2, '#4a3828'); const q = [[-6, 0], [6, 0], [6, 9], [16, 20], [17, 36], [8, 46], [-8, 46], [-17, 36], [-16, 20], [-6, 9]].map(z => add(c, z)); f.part(q, leather(f, CLAY, { inkW: 1.5, inkHeavy: 2.8, castOp: 0.6 })); clip(f, q, () => { plane(f, [add(c, [3, 14]), add(c, [12, 22]), add(c, [11, 36]), add(c, [4, 38])], CLAY.l, 0.7); f.stroke([add(c, [-14, 24]), add(c, [-5, 20]), add(c, [0, 26]), add(c, [6, 21])], 2, CLAY.dd, { op: 0.7 }); }); f.part([[-7, -5], [7, -5], [7, 2], [-7, 2]].map(z => add(c, z)), leather(f, WOOD, { inkW: 1.1, inkHeavy: 1.8, cast: false })); }
   { const W = [404, 382]; f.bone('forearm_f'); const A = tube([EF, lerp(EF, W, 0.5), W], [30, 27, 18]); f.part(A, flesh(f, far, { inkW: 1.5, inkHeavy: 2.8, maxShade: 8 })); f.bone('hand_f'); hand(f, W, -2.7, 52, far, { view: 'back', fl: -1, spread: 0.07, curls: [0.42, 0.46, 0.5, 0.55], cdir: -1, thumb: [-0.5, 0.4] }); f.bone('upperarm_f'); { const c = tube([lp(SF, EF, 0.72, 0), EF, lerp(EF, W, 0.3)], [40, 42, 40]); f.part(c, cloth(f, wlF, { maxShade: 9, inkW: 1.5, inkHeavy: 2.8 })); clip(f, c, () => { V.fold(f, [lp(SF, EF, 0.8, -16), lp(SF, EF, 0.94, 2), add(EF, [10, 12])], 7, wlF); }); } }
