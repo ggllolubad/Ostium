@@ -1338,6 +1338,10 @@ static func merchant_stock() -> Dictionary:
 	var gear := []
 	for i in 3:
 		var it := gear_drop()
+		for again in 8:   # never the same piece twice on one table (2026-12-24)
+			if not gear.any(func(g): return g.item.id == it.id):
+				break
+			it = gear_drop()
 		gear.append({"item": it, "price": shop_price({"C": 50, "U": 85, "R": 140}[C.gear[it.id].rarity])})
 	var relic := relic_drop()
 	Telemetry.shop_stock(cards)
