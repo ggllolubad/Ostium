@@ -3,15 +3,10 @@
 #   figures [--px 1.5] <key>...    foes from their scripts (figures_dense.py --redrawn)
 #   keepers <ky_x|folk_x>...       the abbey's people        event <id>...   event pictures
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    look events <id>...   an event as the player sees it    (about 12 minutes: it imports the game first)
+#   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd table_still python3 art/abbey_mock/ink3/table_smithy.py still
-cmd table_room python3 art/abbey_mock/ink3/table_smithy.py room
-cmd table_move_a python3 art/abbey_mock/ink3/table_smithy.py move 0 6
-cmd table_move_b python3 art/abbey_mock/ink3/table_smithy.py move 7 13
-cmd table_move_c python3 art/abbey_mock/ink3/table_smithy.py move 14 19
-cmd table_move_d python3 art/abbey_mock/ink3/table_smithy.py move 20 24
-cmd table_items_a python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place rack_f,rack_n,tray,stock all
-cmd table_items_b python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place gear_f,gear_n,room_gear all
-cmd table_items_c python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place anvil,room_rack all
-cmd table_things python3 art/abbey_mock/ink3/table_smithy.py things
+low barrow_hall
+low rime_crevasse
+low baths_furnace
+low foundry_roof
