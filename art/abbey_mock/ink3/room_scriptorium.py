@@ -5,7 +5,7 @@ hall; an iron corona; the colour table with its shells, slab and gold; the moon 
 Brother Lucan at his own desk in the middle of the floor."""
 import sys
 from base import *
-import base
+import base, seats, seated_hands
 
 NAME = 'scriptorium'
 RX, RZ, RH = 3.0, 9.0, 6.4
@@ -14,7 +14,7 @@ CORONA = (-0.35, 3.10, 5.7)
 KEEPER = dict(p=(0.35, 0, 4.1), ppm=325, flip=False)
 LAMPS = [(CORONA, 1.5), ((1.0, 1.55, 4.0), 0.7), ((-2.55, 1.25, 4.5), 0.45), ((2.55, 1.25, 7.0), 0.45)]
 LZ = (2.0, 4.5, 7.0)
-TRAV = os.path.join(base.HERE, '../../party/out/rig/worlds/keepers_yard_traveller')
+FOLK = True        # table_scriptorium.py: over the desk the drawn brothers and their hands are left out
 
 
 def build():
@@ -42,13 +42,10 @@ def build():
     for z in LZ:
         for s in (-1, 1):
             carrel(S, R, s, z)
-    for s, z, v, d in ((-1, 4.5, 5, True), (1, 7.0, 4, False)):
-        p = (s * (RX - 1.12), 0.02, z)
-        pr.stool(S, p[0] + s * 0.02, 0, z, 0.17, 0.45, 7 + v)
-        for f, b, l in (('00_legs.png', -0.02, 0.5), ('01_body.png', 0.50, 0.75)):
-            if os.path.exists(TRAV + str(v) + '/' + f):
-                S.figure(TRAV + str(v) + '/' + f, p, flip=d, light=(l * 1.12, l * 0.92, l * 0.72), bias=b)
-        keeper_shadow(S, p, 1.25, 0.22)
+    if FOLK:
+        for w in ('reader', 'writer'):
+            q = seats.foot(w); pr.stool(S, q[0], 0, q[2], 0.17, 0.45, 12 if w == 'reader' else 11)
+        seated_hands.brothers(S, {w: (l * 1.12, l * 0.92, l * 0.72) for w, l in (('reader', .75), ('writer', .72))})
     drying(S, R)
     pr.ring_of_lights(S, CORONA, 0.56, RH - 0.25, 8, 3, 2.4)
     colours(S, R)
@@ -226,7 +223,7 @@ def carrel(S, R, s, zc):
     ex = np.cross(ey, ez)
     for (m, i, a_, b_) in mk.meshes:
         ob = mk.obj[i]
-        m.place(A((X(0.56), slope(0.56) + 0.022, zc + 0.02)), ex, ey, ez)
+        m.place(A((X(0.67), slope(0.67) + 0.022, zc + 0.02)), ex, ey, ez)      # near the edge: seen past the desk's side, and under its reader's hands
         S.meshes.append((m, len(S.obj), a_, b_))
         S.obj.append(ob)
     c = (X(0.22), slope(0.22) + 0.02, zc - 0.36 if zc < 6 else zc - 0.37)

@@ -13,12 +13,11 @@ KEEPER = dict(RM.KEEPER, p=(CX - .02, 0, Z1 + .20)); LAMPS = [(RM.FIRE, 2.6), ((
 SWAP = .68
 _fo = ts.bake.front_of      # a drawn guest nearer than he is hides him too, also where only the floor is behind the guest
 ts.bake.front_of = lambda S, M, zk: _fo(S, M, zk) | ((S.Z < zk) & (S.toC(S.wpf.astype(float))[..., 2] - S.Z > .06))
-RM.TRAV = os.path.join(ts.HERE, 'folk/traveller')      # the four at supper: drawn by tools/art/keepers_dense.py --draw-only, kept here because GitHub has no art/party/out
 OAK_ = ('#5e432b', '#443222')
 
 
 def build(over=True, things=True, down=1.0):
-    S = ts.room_scene(sys.modules[__name__], T, over)
+    RM.FOLK = not over; S = ts.room_scene(sys.modules[__name__], T, over)
     drop(S, 1.40, 3.19, -.1, 1.70, 3.45, 4.80)      # the sack and the staff that stood where the board goes
     for t in S.meshes:      # the cloaks hang closer to the wall
         lo, hi = t[0].V.min(0), t[0].V.max(0)

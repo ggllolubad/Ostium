@@ -7,7 +7,6 @@ from base import *
 import props as pr
 import table_shop as ts, table_kit as tk, table_folk as fk, room_scriptorium as RM
 from table_shop import kit, drop
-RM.TRAV = os.path.join(ts.HERE, 'folk/seated')      # the two brothers at the carrels (tools/art/keepers_dense.py --draw-only ky_traveller4 ...): they are only in rooms' pictures
 NAME = 'scriptorium'; T = ts.Table(NAME); LAY = T.lay; SL = LAY['slope']
 KEEPER = dict(p=(-.36, 0, 4.42), ppm=325, flip=False, over=['forearm_f', 'hand_f', 'knife', 'forearm_n', 'hand_n']); LAMPS = [(RM.CORONA, 1.3), ((-.1, 2.3, 3.7), .45), ((-.85, 1.2, 3.95), .22)]
 HIDE = ['00_desk']                 # the little desk he has in the yard's drawing: here he stands at this one
@@ -98,12 +97,25 @@ def shelf(S):
     # ink in a horn set through the shelf, a second quill in it; the sand caster; red in a mussel shell
     x, z = -.46, SZ + .10; S.add(lathe([(.0001, .001), (.026, .001), (.031, .010), (.030, .030), (.020, .040), (.015, .043), (.0165, .052), (.0115, .053), (.0105, .040)], 22).move(x, SY, z), 'food', '#3c3f45', '#23262b', (.1, 1.2), shine=.55); S.add(ball(.0104, .0012, .0104, 12).move(x, SY + .046, z), 'plain', '#07060a', shine=1.2)
     x2 = -.62; S.add(lathe([(.020, 0), (.024, .004), (.021, .020), (.026, .044), (.028, .050), (.022, .051), (.0001, .047)], 20).move(x2, SY, z + .02), 'wood', '#7c5a38', '#54391f', (2, 0, .2, .4), shine=.2); S.add(add([ball(.0018, .0006, .0018, 6).move(x2 + np.cos(a) * r_, SY + .0498, z + .02 + np.sin(a) * r_) for r_, n_ in ((.007, 6), (.014, 11)) for a in np.arange(n_) * 6.283 / n_]), 'plain', '#1a120c', ink=0)
-    # his own copy desk, a small one set on the shelf and turned to where he stands: it rises from his left hand to his right
-    xa, xb, za, zb, ha, hb = .015, .335, SZ + .105, SZ + .235, .155, .355; sl = A((xb - xa, hb - ha, 0)); L_ = np.linalg.norm(sl); u = sl / L_; nn = A((-u[1], u[0], 0))
-    pr.wood(S, add([plate([(xa, SY), (xb, SY), (xb, SY + hb), (xa, SY + ha)], .013, .002).move(0, 0, z) for z in (za, zb - .013)] + [box(xb - .013, xb, SY + .002, SY + hb - .004, za + .012, zb - .012, .003, (1, 5, 3), .002, 81, long='y')]), ('#6e4e34', '#4c3423'), .3)
-    pr.wood(S, plate([(xa + .05, SY + .035), (xb - .05, SY + .035), (xb - .05, SY + hb - .075), (xa + .05, SY + ha - .025)], .005, .002).move(0, 0, za - .003), ('#5c402a', '#3e2a1c'), .3)
-    fr = lambda m: m.place((xa, SY + ha, (za + zb) / 2), u, nn, (0, 0, 1)); pr.wood(S, fr(box(-.020, L_ + .012, 0, .013, -.085, .085, .004, (8, 1, 4), .002, 83)), ('#74533a', '#523a27'), .3, worn=.2); pr.wood(S, fr(box(-.026, -.012, 0, .026, -.085, .085, .003, (1, 1, 4), .002, 84, long='z')), ('#5e412b', '#422c1e'), .3)
-    S.add(fr(tk.sheet(tk.ragged([(.004, -.072), (L_ - .03, -.070), (L_ - .032, .068), (.006, .070)], .012, .0014, 7), .0135, .0010, lambda a, c: .004 * (a / L_) ** 2, .02, 3, .003)), 'paper', '#c2b38a', '#7a1e18', (.0125, .055, .12, 0), shine=.05)
+    copy_desk(S)
+
+
+def canvas_at(x, y, z):
+    """the room's point at depth z that the camera sees where his drawing has (x, y) on its canvas: what he touches is built to the hand that touches it"""
+    c = T.room; k = A(KEEPER['p'], float); q = k + ((x - 300) / 325, (790 - y) / 325, 0); e = A((c['cx'], c['E'], c['cz'])); d = q - e; return e + d * ((z - e[2]) / d[2])
+
+
+def copy_desk(S):
+    """his own small desk set on the shelf, turned to where he stands. Its near edge runs under his hands as the one in his drawing does (keeper_lucan.js slope()), the board leans a little toward us, the leaf lies on it"""
+    za, D, tau = SZ + .070, .225, np.radians(17); a, b = canvas_at(392, 402, za), canvas_at(566, 337.3, za); u = b - a; L_ = np.linalg.norm(u); u /= L_; w = A((0, np.sin(tau), np.cos(tau))); w -= u * (w @ u); w /= np.linalg.norm(w); nn = np.cross(w, u)
+    lo = lambda t, v: a + u * (L_ * t) + w * (D * v) - nn * .016; xa, xb = lo(.07, .06)[0], lo(.95, .06)[0]; P_ = []
+    for v in (.06, .90): p, q = lo(.07, v), lo(.95, v); P_.append(plate([(xa, SY), (xb, SY), (xb, q[1]), (xa, p[1])], .013, .002).move(0, 0, p[2]))
+    pr.wood(S, add(P_ + [box(xb - .013, xb, SY + .002, lo(.95, .06)[1] - .004, lo(0, .06)[2] + .012, lo(0, .90)[2] + .004, .003, (1, 5, 3), .002, 81, long='y')]), ('#6e4e34', '#4c3423'), .3); p, q = lo(.07, .06), lo(.95, .06)
+    pr.wood(S, plate([(xa + .045, SY + .030), (xb - .045, SY + .030), (xb - .045, q[1] - .055), (xa + .045, p[1] - .030)], .005, .002).move(0, 0, p[2] - .004), ('#5c402a', '#3e2a1c'), .3)
+    fr = lambda m: m.place(a, u, nn, w); pr.wood(S, fr(box(-.014, L_ + .006, -.016, -.002, 0, D, .004, (8, 1, 4), .002, 83)), ('#74533a', '#523a27'), .3, worn=.2); pr.wood(S, fr(box(-.020, -.006, -.016, .014, 0, D, .003, (1, 1, 4), .002, 84, long='z')), ('#5e412b', '#422c1e'), .3)
+    S.add(fr(tk.sheet(tk.ragged([(.012, .016), (L_ - .012, .014), (L_ - .014, D - .012), (.014, D - .014)], .012, .0014, 7), .0002, .0010, lambda a_, c: .004 * (a_ / L_) ** 2, .02, 3, .003)), 'paper', '#c2b38a', '#7a1e18', (.0125, .055, .12, 0), shine=.05)
+    # his hands and the near forearm, unseen: their shadow lies on the leaf
+    H = [canvas_at(x, y, za + .09) for x, y in ((440, 366), (462, 372), (478, 356), (500, 350), (530, 334))]; S.add(add([ball(.034, .020, .034, 10).move(*h) for h in H] + [tube([tuple(canvas_at(330, 414, za + .12)), tuple(H[0])], [.05, .034], 9)]), 'plain', see=False)
 
 
 # ================================================================== the Codex

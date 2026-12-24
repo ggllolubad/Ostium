@@ -4,14 +4,14 @@ spit and boots drying; the stair up the left wall to the rooms, candlelight fall
 dog. A lantern over the board. The Hosteller with his own lantern and the guest book."""
 import sys
 from base import *
-import base
+import base, seats, seated_hands
 
 NAME = 'guesthouse'
 RX, RZ, RH = 3.2, 8.0, 2.7
 FIRE = (0.4, 0.6, 7.8)
+FOLK = True        # table_guesthouse.py: from over his board the drawn guests would lie flat, so they and their hands are left out
 KEEPER = dict(p=(2.4, 0, 5.0), ppm=325, flip=False)
 LAMPS = [(FIRE, 2.6), ((-0.1, 1.15, 3.5), 0.9), ((2.05, 1.0, 4.85), 0.6), ((-2.6, 3.0, 7.6), 0.6)]
-TRAV = os.path.join(base.HERE, '../../party/out/rig/worlds/keepers_yard_traveller')
 TX0, TX1, TZ0, TZ1, TH = -0.8, 0.6, 2.0, 4.9, 0.76
 HX0, HX1, HY = -0.75, 1.55, 1.42
 SW = (-RX, -1.62, 5.0, RZ)       # the stair's hole in the floor above
@@ -152,22 +152,24 @@ def hearth(S, R):
     S.glows.append(((0.4, 0.55, 7.9), 1.9, '#ff7c30', 0.15))
     # ---- the fowl on the spit, trussed, brown and wet; a pan under it for the fat
     fz = zf - 0.075
-    fo = lambda p: smin(smin(s_ell(p, (0, 0, 0), (0.135, 0.085, 0.088)), s_ell(p, (-0.05, 0.022, 0), (0.090, 0.078, 0.076)), 0.03), smin(smin(s_cap(p, (0.06, -0.02, -0.06), (0.15, -0.035, -0.045), 0.040, 0.020), s_cap(p, (0.06, -0.02, 0.06), (0.15, -0.035, 0.045), 0.040, 0.020), 0.01), smin(s_cap(p, (-0.07, 0.0, -0.075), (0.02, -0.03, -0.092), 0.024, 0.014), s_cap(p, (-0.07, 0.0, 0.075), (0.02, -0.03, 0.092), 0.024, 0.014), 0.01), 0.01), 0.018)
-    S.add(sdf(fo, (-0.17, -0.11, -0.12), (0.2, 0.12, 0.12), 0.009).move(0.44, 0.445, fz), 'food', '#94522a', '#54280f', (0.3, 2.0), shine=0.9, gloss=16)
+    leg = lambda p, k: smin(s_cap(p, (0.045, 0.005, k * .058), (0.150, 0.046, k * .050), 0.046, 0.021), s_cap(p, (0.150, 0.046, k * .050), (0.192, 0.066, k * .046), 0.013, 0.010), 0.012)
+    wing = lambda p, k: smin(s_cap(p, (-0.085, 0.020, k * .078), (-0.010, -0.022, k * .092), 0.024, 0.019), s_cap(p, (-0.010, -0.022, k * .092), (-0.080, -0.036, k * .084), 0.017, 0.010), 0.008)
+    fo = lambda p: smin(smin(smin(s_ell(p, (0, 0, 0), (0.135, 0.082, 0.086)), s_ell(p, (-0.055, 0.026, 0), (0.092, 0.078, 0.078)), 0.03), smin(leg(p, -1), leg(p, 1), 0.004), 0.010), smin(wing(p, -1), wing(p, 1), 0.004), 0.006) + .0012 * noise(p * 60, 2)
+    fw = sdf(fo, (-0.18, -0.13, -0.13), (0.23, 0.13, 0.13), 0.008); tip = fw.V[fw.F].mean(1)[:, 0] > .166
+    for k_, c in ((~tip, ('#a05c2a', '#582c12')), (tip, ('#c8b890', '#8a7450'))): g = Mesh(fw.V.copy(), fw.F[k_], crease=fw.crease); g.T = fw.T.copy(); S.add(g.scale(1.22).move(0.44, 0.445, fz), 'food', *c, (0.3, 2.0), shine=0.35, gloss=10)
+    S.add(add([tube([(0.44 + x * 1.22, 0.445 + np.cos(a) * ry, fz + np.sin(a) * rz) for a in np.linspace(0, 6.283, 25)[:-1]], .004, 5, closed=True) for x, ry, rz in ((-.03, .128, .120), (.135, .085, .085))]), 'straw', '#6a5230', '#3e2c18', ink=.7)
     pr.iron(S, lathe([(0.0001, 0.012), (0.17, 0.012), (0.20, 0.045), (0.193, 0.047), (0.165, 0.018), (0.0001, 0.018)], 26, cap=False).scale(1.2, 1, 0.55).move(0.44, 0.05, fz - 0.03), 0.1)
     # ---- on hooks along the mantel: ladle, flesh-fork, skillet, gridiron; the bread peel leaning; logs in their stack
     T = []
     zz = RZ - 0.665
     hk = lambda x: T.append(tube([(x, HY + 0.10, zz + 0.02), (x, HY + 0.07, zz - 0.02), (x, HY + 0.03, zz - 0.022), (x + 0.008, HY + 0.02, zz - 0.034)], 0.0042, 6, smooth=3))
-    for x in (HX0 - 0.20, HX0 + 0.14, HX1 - 0.16, HX1 + 0.20):
+    for x in (HX0 - 0.20, HX0 + 0.14, HX1 + 0.20):      # (a skillet hung at HX1 - 0.16: it stood out behind the pilgrim's neck like a part of him)
         hk(x)
     y = HY + 0.03
     x = HX0 - 0.20
     T += [tube([(x, y, zz - .026), (x, y - 0.36, zz - .026), (x + .006, y - 0.42, zz - .04)], 0.006, 6, smooth=3), lathe([(0.0001, -0.03), (0.03, -0.025), (0.048, 0), (0.045, 0.001), (0.0001, -0.024)], 16).move(x + .006, y - 0.42, zz - .085)]
     x = HX0 + 0.14
     T += [tube([(x, y, zz - .026), (x, y - 0.32, zz - .026)], 0.006, 6)] + [tube([(x, y - 0.32, zz - .026), (x + s * 0.028, y - 0.345, zz - .028), (x + s * 0.028, y - 0.44, zz - .03)], [.006, .005, .002], 6, smooth=3) for s in (-1, 1)]
-    x = HX1 - 0.16
-    T += [tube([(x, y, zz - .026), (x, y - 0.26, zz - .026)], 0.009, 6), lathe([(0.0001, 0), (0.115, 0), (0.13, 0.03), (0.125, 0.031), (0.11, 0.007), (0.0001, 0.007)], 28, cap=False).rot('x', 90).move(x, y - 0.385, zz - .034)]
     x = HX1 + 0.20
     T += [tube([(x, y, zz - .026), (x, y - 0.18, zz - .026)], 0.007, 6)] + [tube([(x - 0.10 + 0.04 * k, y - 0.18, zz - .026), (x - 0.10 + 0.04 * k, y - 0.40, zz - .026)], 0.0045, 5) for k in range(6)] + [tube([(x - 0.10, q, zz - .026), (x + 0.10, q, zz - .026)], 0.006, 5) for q in (y - 0.18, y - 0.40)]
     pr.iron(S, add(T), 0.1)
@@ -249,14 +251,14 @@ def board(S, R):
     for k in range(4):
         m = box(TX0 + k * w + .002, TX0 + (k + 1) * w - .002, TH - 0.065, TH + (R.random() - .5) * .003, TZ0 + 0.02 * R.random(), TZ1 + 0.02 * R.random(), 0.009, (4, 1, 24), 0.0035, int(R.integers(1e6)), 5, long='z')
         P.append(m)
-    pr.wood(S, add(P), ('#745537', '#59452f'), 0.35, worn=1.0)
+    pr.wood(S, add(P), ('#745537', '#59452f'), 0.35, worn=0.45)
     L = []
     for z in (TZ0 + 0.32, TZ1 - 0.32):          # trestles, a long rail keyed through them
         for s in (-1, 1):
             L.append(beam((-0.1 + s * 0.46, 0.05, z), (-0.1 + s * 0.30, TH - 0.12, z), 0.08, 0.09, 0.012, 0.005, 4 + s))
         L += [beam((TX0 + 0.10, TH - 0.10, z), (TX1 - 0.10, TH - 0.10, z), 0.09, 0.08, 0.012, 0.004, 7), beam((TX0 + 0.12, 0.045, z), (TX1 - 0.12, 0.045, z), 0.10, 0.09, 0.012, 0.005, 8)]
     L.append(beam((-0.1, 0.34, TZ0 + 0.18), (-0.1, 0.34, TZ1 - 0.18), 0.06, 0.12, 0.012, 0.005, 9))
-    for bx in (TX0 - 0.62, TX1 + 0.62):
+    for bx in (TX0 - 0.36, TX1 + 0.36):          # a bench is pushed in when people sit at it: a hand's breadth between its edge and the board's
         b = box(bx - 0.16, bx + 0.16, 0.40, 0.455, 2.64, TZ1 - 0.05, 0.014, (2, 1, 20), 0.005, int(abs(bx) * 90), long='z')
         L.append(b)
         for z in (2.86, TZ1 - 0.4):
@@ -265,15 +267,15 @@ def board(S, R):
     pr.wood(S, add(L), pr.WOOD, 0.4)
     # rings left by wet mugs, burns, a name cut into the edge
     rr = rng(9)
-    M = [tube([(x + np.cos(a) * r, TH + 0.0025, z + np.sin(a) * r) for a in np.linspace(0, 5.2 + rr.random(), 20)], 0.0022, 4) for x, z, r in ((-0.35, 2.75, .045), (0.28, 3.05, .045), (-0.05, 4.05, .042), (0.40, 3.40, .045), (-0.62, 3.55, .045))]
-    S.add(add(M), 'plain', '#2a1a10', ink=0)
+    M = [tube([(x + np.cos(a) * r, TH + 0.0025, z + np.sin(a) * r) for a in np.linspace(0, 5.2 + rr.random(), 20)], 0.0013, 4) for x, z, r in ((-0.10, 2.62, .040), (0.40, 3.40, .040), (-0.62, 3.55, .040))]
+    S.add(add(M), 'plain', '#4e3220', ink=0, shadow=False)
     h = TH + 0.002
     B = lambda x, z, k, c=('#6e5236', '#4a3624'): (pr.jar(S, x, h, z, 'bowl', 0.085, 0.062, c[0], c[1], k), S.add(lathe([(0.0001, 0.046), (0.05, 0.046), (0.074, 0.044)], 18, wear=0.003, seed=k, cap=False).move(x, h, z), 'food', ('#7a5228', '#6a5a2c')[k % 2], '#4a3018', (0.4, 1.6), shine=0.8, ink=0.7), pr.wood(S, add([tube([(x + 0.02, h + 0.05, z), (x + 0.09, h + 0.085, z - 0.03), (x + 0.16, h + 0.115, z - 0.06)], [0.008, 0.0055, 0.007], 7, smooth=3)]), pr.PALE, 0.3, 3))
-    B(-0.52, 2.98, 1); B(0.30, 2.42, 2); B(-0.55, 4.36, 3); B(0.36, 4.55, 4); B(0.33, 3.72, 5)
-    for x, z in ((-0.52, 2.98), (0.30, 2.42), (0.36, 4.55)):
+    B(-0.33, 3.09, 1); B(0.20, 2.42, 2); B(-0.28, 4.16, 3); B(0.10, 4.56, 4); B(0.33, 3.72, 5)
+    for x, z in ((-0.33, 3.09), (0.10, 4.56)):        # the sleeper's has gone cold
         S.flames.append(air.smoke((x, h + 0.05, z), 0.045, 0.34, '#b0aaa0', 0.26, int(z * 9), 0.05))
     # staved mugs, a pewter can
-    for x, z, k in ((0.10, 3.28, 1), (0.44, 4.26, 2), (-0.42, 3.72, 3), (-0.60, 4.74, 4)):
+    for x, z, k in ((0.34, 3.24, 1), (-0.13, 4.02, 2), (-0.46, 3.74, 3), (-0.46, 4.74, 4)):
         if k == 3:
             S.add(add([lathe([(0.048, 0), (0.052, 0.006), (0.045, 0.02), (0.040, 0.10), (0.046, 0.145), (0.042, 0.145), (0.036, 0.09), (0.0001, 0.02)], 22), tube([(0.040, 0.125, 0), (0.085, 0.12, 0), (0.085, 0.045, 0), (0.042, 0.035, 0)], 0.006, 7, smooth=4)]).rot('y', 40).move(x, h, z), 'iron', '#7c8088', '#5a5a58', (0, 30, 0.2), shine=0.9, gloss=14)
             continue
@@ -284,27 +286,39 @@ def board(S, R):
         S.add(lathe([(ri * 0.98, 0.118), (0.0001, 0.124)], 16, wear=0.002, cap=False).move(x, h, z), 'food', '#b0a078', '#8a7448', (0.3, 0.8), ink=0.6)
     pr.jar(S, -0.06, h, 4.30, 'jug', 0.095, 0.25, '#7a5636', '#523620', 7, glaze='#3a4630', ry=150)
     # bread on its board, the knife in it, a heel torn off; cheese; a dish of onions; salt
-    pr.wood(S, box(-0.40, 0.08, h, h + 0.022, 2.92, 3.18, 0.008, (5, 1, 3), 0.003, 5), pr.PALE, 0.2)
-    pr.loaf(S, -0.20, h + 0.022, 3.05, 0.098, 5, 8, 1.4)
-    pr.loaf(S, 0.02, h + 0.022, 3.10, 0.052, 6, 60, 1.0)
-    S.add(plate([(0, -0.010), (0.17, -0.012), (0.20, 0.004), (0.17, 0.012), (0, 0.012)], 0.003, 0.001).rot('y', -8).rot('z', 4).move(-0.06, h + 0.055, 2.94), 'iron', '#9298a4', '#56443a', (0, 60, 0.3), shine=1.4, gloss=22)
-    pr.wood(S, tube([(-0.06, h + 0.055, 2.942), (-0.16, h + 0.048, 2.93)], 0.010, 7), pr.OAK)
+    pr.wood(S, box(-0.26, 0.22, h, h + 0.022, 3.12, 3.38, 0.008, (5, 1, 3), 0.003, 5), pr.PALE, 0.2)
+    cut_loaf(S, (-0.075, h + 0.022, 3.26))
+    pr.loaf(S, 0.16, h + 0.022, 3.30, 0.052, 6, 60, 1.0)
+    S.add(plate([(0, -0.010), (0.17, -0.012), (0.20, 0.004), (0.17, 0.012), (0, 0.012)], 0.003, 0.001).rot('x', 90).rot('y', -8).move(0.05, h + 0.029, 3.16), 'iron', '#9298a4', '#56443a', (0, 60, 0.3), shine=1.4, gloss=22)
+    pr.wood(S, tube([(0.055, h + 0.031, 3.16), (-0.045, h + 0.031, 3.148)], 0.009, 7), pr.OAK)
     pr.cheese(S, 0.16, h, 4.02, 0.10, 0.075, 3)
-    pr.jar(S, -0.22, h, 3.42, 'bowl', 0.045, 0.035, '#7c8088', '#5a5a58', 8, kindm='iron')
     for k in range(4):
         S.add(pr.onion(0.030, k).rot('z', 60 * k).move(0.30 + 0.055 * (k % 2), h + 0.028, 4.88 - 0.2 + 0.05 * (k // 2)), 'food', '#8e5a30', '#5e3018', (0.18, 1.2), shine=0.5)
     pr.candle(S, -0.08, h, 3.58, 0.12, 0.019, seed=11, k=1.15, dish='iron')
     rr = rng(3)
-    S.add(add([ball(0.004 + .004 * rr.random(), n=5).move(-0.15 + rr.normal() * .22, h + .003, 3.05 + rr.normal() * .22) for _ in range(50)]), 'food', '#a07844', '#6a4a28', ink=0.3)
+    S.add(add([ball(0.004 + .004 * rr.random(), n=5).move(-0.02 + rr.normal() * .20, h + .003, 3.25 + rr.normal() * .16) for _ in range(50)]), 'food', '#a07844', '#6a4a28', ink=0.3)
+
+
+def cut_loaf(S, o):
+    """a household loaf, slashed before the oven, one end cut off and the slice fallen before it: dark crust, pale crumb"""
+    def f(p):
+        d = s_ell(p, (0, .046, 0), (.150, .062, .092)) + .0030 * noise(p * 34, 3)
+        for k in range(4): x = -.095 + k * .052; d = smax(d, -s_cap(p, (x - .016, .118, -.055), (x + .022, .118, .050), .0165), .007)
+        return smax(d, p[..., 0] + .25 * p[..., 2] - .078 - .003 * noise(p * 110, 5), .002)
+    m = sdf(f, (-.17, -.02, -.11), (.13, .12, .11), .0042); m.V[:, 1] = np.maximum(m.V[:, 1], 0); q = m.V[m.F].mean(1); cr = (q[:, 0] + .25 * q[:, 2] > .070) & (q[:, 1] > .008) & (((q[:, 1] - .046) / .054) ** 2 + (q[:, 2] / .084) ** 2 < .80)
+    sl = np.zeros(len(q), bool)
+    for k in range(4): x = -.095 + k * .052; sl |= (np.abs(q[:, 0] - x - .35 * q[:, 2]) < .013) & (q[:, 1] > .088) & (np.abs(q[:, 2]) < .06)
+    t = rbox(.016, .088, .150, .007, (2, 5, 7), .004, 4); t.V[:, 1] *= 1 - .9 * (t.V[:, 2] / .150) ** 2; t = t.rot('z', 78).rot('y', 12)
+    t.V[:, 1] -= t.V[:, 1].min(); S.add(t.move(o[0] + .165, o[1] + .001, o[2] - .055), 'food', '#c4a472', '#8e6e44', (.25, 1.6), shine=.04, ink=.8)
+    for k_, c in ((~cr & ~sl, ('#8a5a30', '#4e2f18')), (cr, ('#ceb482', '#a68a5a')), (sl & ~cr, ('#b98a52', '#8a5e34'))):
+        if k_.any(): g = Mesh(m.V.copy(), m.F[k_], crease=-1); g.T = m.T.copy(); S.add(g.rot('y', 36).move(*o), 'food', *c, (.25, 1.6), shine=.05, ink=.8)
 
 
 def guests(S):
-    for v, x, z, fl in ((1, TX0 - 0.62, 4.3, False), (0, TX1 + 0.62, 4.6, True), (2, TX0 - 0.62, 2.9, False), (3, TX1 + 0.62, 2.85, True)):
-        l = 0.62 if z > 4 else 0.50
-        for f, b, k in (('00_legs.png', -0.03, 0.55), ('01_body.png', 0.34, 1.0)):
-            if os.path.exists(TRAV + str(v) + '/' + f):
-                S.figure(TRAV + str(v) + '/' + f, (x, 0, z), flip=fl, light=(l * k * 1.06, l * k * 0.92, l * k * 0.80), bias=b)
-        keeper_shadow(S, (x, 0, z), 1.28 if v != 3 else 0.95, 0.21)
+    """planned in seats.py, bodies in folk/, hands and shadows in seated_hands.py"""
+    if not FOLK: return
+    k = {'soldier': .50, 'boy': .50, 'woman': .62, 'pilgrim': .62}
+    seated_hands.supper(S, {w: (v * 1.06, v * .92, v * .80) for w, v in k.items()})
 
 
 def rightside(S, R):
