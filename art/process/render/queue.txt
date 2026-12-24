@@ -6,5 +6,6 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd rb20 python3 tools/art/items3d/sheet.py /tmp/shots/rb20 --floor --px 3 --n 6 rx_hive_queen rx_saint_unending
-cmd rb20r python3 tools/art/items3d/sheet.py /tmp/shots/rb20r --round --sides 4 --px 1.0 rx_hive_queen rx_saint_unending
+cmd mock_over python3 art/process/handover/trophies_src/church_ways.py draw over /tmp/shots/mock_over
+cmd mock_foot python3 art/process/handover/trophies_src/church_ways.py draw foot /tmp/shots/mock_foot
+cmd mock_pier python3 art/process/handover/trophies_src/church_ways.py draw pier /tmp/shots/mock_pier
