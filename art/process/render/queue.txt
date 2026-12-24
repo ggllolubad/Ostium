@@ -5,5 +5,4 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    look events <id>...   an event as the player sees it    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-look gate as_it_is
-look gate slim art/process/render/unused.txt
+look events cocooned_knight bog_offering eel_nest coast_false_light fleet_paymaster barrow_paid_mourner
