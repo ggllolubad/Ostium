@@ -53,4 +53,4 @@ Asked of each: is it truly his (his figure, his bible entry), does it show the w
 
 ## Grades of the second half (independent reviewer, 2026-12-24, mark B+): all 18 pass
 A-: lady_of_the_bower, last_hour, green_lion, hearth_grandmother, shattered_god. B+: saint_unending, iron_bull, confessor, cold_star, unspoken_bear, antlered_mother, stilled_college, great_refractor, wheel_of_thrones, fourfold_beast, hive_queen, procession, cicada_under_the_road.
-Left, not needed for the pass: the College's cap shows no skull-cap from the front; Hive Queen's puddles are smooth; Fourfold Beast's coverts could be calmer. Small touch-ups of the last remarks (knife, snapped tine, hollow, fingertip, frost on XI) were made after the grading.
+Left, not needed for the pass: the College's cap shows no skull-cap from the front; Hive Queen's puddles are smooth; Fourfold Beast's coverts could be calmer. Small touch-ups of the last remarks (knife, snapped tine, fingertip, frost on XI) were made after the grading. The hollow in the antler stays full of roots: tried dark and open, it was an eye.
