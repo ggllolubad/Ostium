@@ -26,6 +26,8 @@ for i in range(3):
     for k in range(5): q = rng(i * 10 + k).uniform(0, 6.28); rr = 214 + rng(i * 10 + k + 5).uniform(0, 22); a = np.maximum(a, sst(1.5, -1.5, np.hypot(xx - 256 - rr * np.cos(q), yy - 256 - rr * np.sin(q)) - rng(i + k).uniform(1.5, 5)))
     a = cv2.resize(a, (N, N), interpolation=cv2.INTER_AREA); save(np.dstack([np.ones((N, N, 3), F32), a]), f'blot{i + 1}')
 n = noise(512, 512, 60, 9, 4); n2 = noise(512, 512, (60, 4), 10, 2); d = np.hypot(xx - 256, yy - 256) / 256 + .20 * (n - .5); a = sst(.98, .52, d) * (.86 + .28 * (n2 - .5)); save(np.dstack([np.ones((N, N, 3), F32), cv2.resize(a, (N, N), interpolation=cv2.INTER_AREA)]), 'rub')
+# one long stroke of a flat brush, for words on a light map: full at the left, running dry at the right
+W_, H_ = 1600, 72; yy, xx = np.mgrid[0:H_, 0:W_].astype(F32); n = lambda c, sd, o=3: noise(W_, H_, c, sd, o); top = 7 + 7 * (n((120, 30), 51) - .5) + 4 * (n((14, 9), 52) - .5); bot = H_ - 7 + 7 * (n((150, 30), 53) - .5) + 4 * (n((14, 9), 54) - .5); a = sst(-1, 1.5, yy - top) * sst(-1, 1.5, bot - yy); hair = n((260, 2.4), 55, 2); lft = 16 + 26 * (n((40, 5), 56, 2) - .3); rgt = W_ - 20 - 60 * n((60, 3), 57, 2); a *= sst(-2, 3, xx - lft) * sst(-3, 5, rgt - xx); a *= 1 - .75 * sst(.60, .76, hair) * sst(W_ * .80, W_, xx); a *= .90 + .10 * n((90, 8), 58); save(np.dstack([np.ones((H_, W_, 3), F32), a]), 'stroke')
 T = sorted(os.listdir(D)); im = Image.new('RGB', (7 * 200, 3 * 200), (120, 40, 40))
 for i, f in enumerate(x for x in T if x.endswith('.webp')): q = Image.open(f'{D}/{f}').resize((196, 196)); im.paste(q, ((i % 7) * 200, (i // 7) * 200), q)
 im.save('/tmp/marks.jpg'); print(len(T))
