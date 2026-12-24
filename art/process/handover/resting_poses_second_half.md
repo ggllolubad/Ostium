@@ -1,12 +1,11 @@
 # Heroes at rest by the camp fire, second half (Duelist, Elementalist, Alchemist, Oracle)
-State of 2026-12-24, about 09:45. The guide is `art/party/rest/README.md`; this is only what stands and what is missing. Mark to reach: A-, by the reviewer (`/home/claude/team/review/rest.md`, `rest2.md`).
+State of 2026-12-24, about 10:25. The guide is `art/party/rest/README.md`; this is only what stands and what is missing. Mark to reach: A-, by the reviewer (`/home/claude/team/review/rest.md`, `rest2.md`).
 
 | Figure | State |
 |---|---|
-| all four Alchemists, all four Oracles, all four Elementalists, `duelist`, `__executioner`, `__bloodletter` | **A-**, touch-ups made |
-| `duelist__bladedancer` | twice B+ for the crossed legs; now sat back on the heels, back with the reviewer |
+| all sixteen: Duelist, Elementalist, Alchemist, Oracle, each with the three paths | **A-** by the reviewer (10:10), touch-ups made |
 
-`check.js` passes for all sixteen. The motions were played with `art/party/rest/play.py` (gesture, every key): no hand slides off, no tip leaves the ground. Not yet seen in the game itself.
+`check.js` passes for all sixteen. The motions were played with `art/party/rest/play.py` (gesture, every key): no hand slides off, no tip leaves the ground. Seen in the game itself too (`look tests/rest_strip.gd <dir> rest_<id> ...`, OpenGL renderer; not yet under Vulkan). Cole has not seen them yet.
 Picture: `pics/rest_alchemist_oracle.jpg` (the eight new ones, and two companies by the fire).
 Not begun by anybody: `billman` and `pursuivant` with their paths.
 
