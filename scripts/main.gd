@@ -5,7 +5,11 @@ var party: Array = ["bulwark", "duelist", "elementalist"]
 const FEET_Y := 466.0
 ## The board (room, units, effects) is drawn in its own 1600x600 space and scaled up to fill the screen's width and
 ## most of its height (Cole, 2026-11-25: the board is the centre of attention; titles and buttons stay small).
+## The numbers here are the stage as it was with the parchment plates. With the vials (Cole, 2026-12-23) it is drawn
+## stage_k times larger about the middle of its top edge, and the feet line drops from y 632 to 682: _fit_stage().
 const BOARD_SCALE := 1.2
+const STAGE_K := 1.075
+const STAGE_PIN := Vector2(800, -40)
 ## Full-screen world (Cole, 2026-11-25): the room fills the screen and every panel is layered over it. The room is
 ## scaled so its floor line (the camera's feet line, 430 of 480) sits at FLOOR_Y; units stand on that line.
 ## Since 2026-12-23 they stand a hand's breadth farther in (StageLight.FEET_ROOM_Y, 424 of 480), and their plates hang a little lower
@@ -39,6 +43,11 @@ var carry := {}
 var field: Control
 var board: Control
 var room_root: Control
+var room_low: TextureRect     # the room's floor painted on below its frame, where it has been (_set_room)
+var room_lowfore: TextureRect
+var room_front: Control
+var stage_k := 1.0        # how much larger than its old self the stage is drawn (_fit_stage)
+var stage_shade: TextureRect
 var floor_ext: TextureRect
 var ceil_ext: TextureRect   # the room's top edge carried up to a tall window's top (scripts/stage.gd)
 var room_far: TextureRect
@@ -170,6 +179,7 @@ func _build_static() -> void:
 	shade.size = Vector2(1600, 360)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(shade)
+	stage_shade = shade
 	Stage.bleed(shade, Stage.LEFT | Stage.RIGHT | Stage.BOTTOM)
 	var top_shade := TextureRect.new()
 	var gt2 := GradientTexture2D.new()
@@ -194,6 +204,7 @@ func _build_static() -> void:
 	field.size = Vector2(1600, 600)
 	field.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	room_far = _room_layer()
+	room_low = _low_layer()      # opaque, over the far painting's last rows; what stands in the middle stands on it
 	room_mid = _room_layer()
 	board.add_child(field)
 	# the figures' shadows and reflections on the painted floor (scripts/stage_light.gd)
@@ -222,13 +233,17 @@ func _build_static() -> void:
 	board.add_child(motes)
 	flair_motes = UiFlair.motes(board, Rect2(80, 120, 1440, 420), 28)   # warm dust hanging in the room's light
 	room_fore = _room_layer()
-	var room_front := Control.new()   # the foreground layer draws in front of the units
+	room_front = Control.new()   # the foreground layer draws in front of the units
 	room_front.scale = room_root.scale
 	room_front.position = room_root.position
 	room_front.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(room_front)
 	room_root.remove_child(room_fore)
 	room_front.add_child(room_fore)
+	room_lowfore = _low_layer()
+	room_root.remove_child(room_lowfore)
+	room_fore.add_child(room_lowfore)   # it sways with the near frame it belongs to
+	room_lowfore.position -= room_fore.position
 	var frame := Panel.new()
 	var fsb := StyleBoxFlat.new()
 	fsb.draw_center = false
@@ -353,15 +368,15 @@ func _build_static() -> void:
 	add_child(pile_exhaust)
 	pile_belt = UiPile.new("belt", PILE_K)
 	add_child(pile_belt)
-	pile_cap = UiStyle.label("", 13, UiStyle.font_sc, UiStyle.CREAM)
-	pile_labels = [UiStyle.label("exhausted", 13, UiStyle.font_sc, UiStyle.CREAM), UiStyle.label("belt", 13, UiStyle.font_sc, UiStyle.CREAM)]
+	pile_cap = UiStyle.label("", 17, UiStyle.font_sc, UiStyle.CREAM)
+	pile_labels = [UiStyle.label("exhausted", 17, UiStyle.font_sc, UiStyle.CREAM), UiStyle.label("belt", 17, UiStyle.font_sc, UiStyle.CREAM)]
 	pile_subs = []
 	for l in [pile_cap] + pile_labels:
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		l.clip_text = true
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.add_theme_color_override("font_outline_color", UiStyle.INK)
-		l.add_theme_constant_override("outline_size", 4)
+		l.add_theme_constant_override("outline_size", 5)
 		add_child(l)
 	belt_layer = Control.new()
 	belt_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -383,10 +398,11 @@ func _build_static() -> void:
 	kit_box.position = Vector2(1190, 800)
 	kit_box.add_theme_constant_override("separation", 6)
 	add_child(kit_box)
-	hint_l = UiStyle.label("", 15, UiStyle.font_it, UiStyle.RED_D)
-	hint_l.position = Vector2(200, 692)
-	hint_l.size = Vector2(980, 24)
+	hint_l = UiStyle.label("", 17, UiStyle.font_it, UiStyle.INK)
+	hint_l.add_theme_stylebox_override("normal", UiStyle.tex_box("btn_parch", 8, Vector2(18, 6)))
 	hint_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hint_l.modulate.a = 0.0
 	add_child(hint_l)
 	hand_layer = Control.new()
 	hand_layer.position = Vector2(0, 0)
@@ -447,11 +463,6 @@ func _layout_overlay(tl: Panel) -> void:
 		if c is Label and c.text.begins_with("then"):
 			c.position = Vector2(950, 14)
 	timeline_enemy.position = Vector2(1014, 8)
-	hint_l.position = Vector2(200, 120)
-	hint_l.size = Vector2(1200, 26)
-	hint_l.add_theme_color_override("font_color", UiStyle.CREAM)
-	hint_l.add_theme_color_override("font_outline_color", UiStyle.INK)
-	hint_l.add_theme_constant_override("outline_size", 5)
 	# the order summary is read beside the Chronicle (Cole, 2026-12-11: few read it every round, and its corner now
 	# holds the two piles); _toggle_log shows the two together
 	# The two stand side by side, centred across the screen and in the height between the Ordo strip (its foot at
@@ -482,8 +493,8 @@ func _layout_overlay(tl: Panel) -> void:
 	for i in 3:
 		var pl: UiPile = piles[i]
 		pl.position = Vector2(pxs[i], 888.0) - pl.card_rect().position - Vector2(0.0, pl.H)
-		(caps[i] as Label).position = Vector2(pxs[i] + pl.W / 2.0 - 66.0, 742.0)
-		(caps[i] as Label).size = Vector2(132, 18)
+		(caps[i] as Label).position = Vector2(pxs[i] + pl.W / 2.0 - 76.0, 739.0)
+		(caps[i] as Label).size = Vector2(152, 23)
 	kit_box.position = Vector2(1196, 734)
 	kit_box.z_index = 12   # the belt above the foes' plates, never under them (Cole, 2026-12-06)
 	deck_l.visible = false
@@ -514,15 +525,15 @@ func _light_rooms() -> void:
 	# pass, its fires flicker on what is near them (Cole, 2026-12-07; shaders/room_fx)
 	if not relit and RoomLight.active:
 		sh = load("res://shaders/room_fx.gdshader")
-	for pair in [[room_far, 0.8], [room_mid, 1.0], [room_fore, 0.7], [floor_ext, 0.75], [ceil_ext, 0.8]]:
+	for pair in [[room_far, 0.8], [room_mid, 1.0], [room_fore, 0.7], [floor_ext, 0.75], [ceil_ext, 0.8], [room_low, 0.8], [room_lowfore, 0.7]]:
 		if not RoomLight.active:
 			(pair[0] as CanvasItem).material = null
 			continue
 		var m := RoomLight.material(sh)
 		m.set_shader_parameter("depth_k", pair[1])
 		if pair[0] == floor_ext:
-			m.set_shader_parameter("fade", Vector2(0.0, 42.0))
-		elif pair[0] == room_mid or pair[0] == room_fore:   # what stands near the eye runs down into the dark of the floor, never to a cut edge
+			m.set_shader_parameter("fade", Vector2(0.0, 42.0 if not room_low.visible else 8.0))
+		elif (pair[0] == room_mid and not room_low.visible) or (pair[0] == room_fore and not room_lowfore.visible):   # what stands near the eye runs down into the dark of the floor, never to a cut edge
 			m.set_shader_parameter("fade", Vector2(pair[0].size.y - 1.0, pair[0].size.y - 30.0))
 		(pair[0] as CanvasItem).material = m
 	if room_glow != null:
@@ -538,6 +549,33 @@ func _light_rooms() -> void:
 	room_root.add_child(room_glow)
 	RoomLight.version = 1
 
+## Whether the fighters wear vials (UnitVial), or the parchment plates of before. OSTIUM_PLATES=sheets, or "fight_plates":
+## "sheets" in the settings file, brings the plates back, and the old stage with them; it holds from the next fight.
+func vials() -> bool:
+	return (OS.get_environment("OSTIUM_PLATES") if OS.get_environment("OSTIUM_PLATES") != "" else String(UiStyle.settings.get("fight_plates", "vials"))) != "sheets"
+
+func board_scale() -> float:
+	return BOARD_SCALE * stage_k
+
+## How high the chips over a head may climb, in board px: never up into the Ordo strip.
+func chips_top() -> float:
+	return (104.0 * BOARD_SCALE + BOARD_POS.y - board.position.y) / board_scale()
+
+## Sets the stage to its size: the room, the board the fighters stand on, the floor carried on below, the shade under the
+## hands and the light's own view of the figures. In the room's own units nothing moves.
+func _fit_stage() -> void:
+	stage_k = STAGE_K if vials() else 1.0
+	for p in [[room_root, ROOM_POS, ROOM_SCALE], [room_front, ROOM_POS, ROOM_SCALE], [board, BOARD_POS, BOARD_SCALE]]:
+		(p[0] as Control).position = STAGE_PIN + (p[1] - STAGE_PIN) * stage_k
+		(p[0] as Control).scale = Vector2.ONE * float(p[2]) * stage_k
+	var fy: float = STAGE_PIN.y + (676.0 - STAGE_PIN.y) * stage_k
+	Stage.rebase(floor_ext, Rect2(0, fy, 1600, 1000.0 - fy))
+	var sy := 640.0 + (50.0 if stage_k > 1.0 else 0.0)
+	Stage.rebase(stage_shade, Rect2(0, sy, 1600, 1000.0 - sy))
+	for l in [pile_cap] + pile_labels:
+		(l as Label).position.y = 743.0 if stage_k <= 1.0 else 747.0
+	StageLight.fit_view(figure_view, stage_floor, stage_k)
+
 func _room_layer() -> TextureRect:
 	var r := TextureRect.new()
 	r.position = Vector2(60, 96)
@@ -547,6 +585,14 @@ func _room_layer() -> TextureRect:
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	r.pivot_offset = r.size / 2
 	room_root.add_child(r)
+	return r
+
+const LOW := Vector2(468, 624)     # the rows of the painting (480 high) that <room>_low.webp holds
+func _low_layer() -> TextureRect:
+	var r := _room_layer()
+	r.position.y = 96.0 + LOW.x * 470.0 / 480.0
+	r.size.y = (LOW.y - LOW.x) * 470.0 / 480.0
+	r.visible = false
 	return r
 
 func _set_room(room: String) -> void:
@@ -566,8 +612,19 @@ func _set_room(room: String) -> void:
 		ceil_ext.texture = ct
 	room_mid.texture = load("res://assets/art/rooms/%s_mid.%s" % [room, ext])
 	room_fore.texture = load("res://assets/art/rooms/%s_fore.%s" % [room, ext])
+	for pair in [[room_low, "low"], [room_lowfore, "lowfore"]]:
+		var lp := "res://assets/art/rooms/%s_%s.webp" % [room, pair[1]]
+		(pair[0] as TextureRect).texture = load(lp) if stage_k > 1.0 and ResourceLoader.exists(lp) else null
+		(pair[0] as TextureRect).visible = (pair[0] as TextureRect).texture != null
+	if room_low.visible:   # the strip only runs on under a window taller than the stage
+		var lt := AtlasTexture.new()
+		lt.atlas = room_low.texture
+		lt.region = Rect2(room_low.texture.get_width() * 0.17, room_low.texture.get_height() * 0.93, room_low.texture.get_width() * 0.66, room_low.texture.get_height() * 0.06)
+		floor_ext.texture = lt
+		Stage.rebase(floor_ext, Rect2(0, 1000, 1600, 24))
 	RoomLight.load_room(room, room_far)
 	StageLight.set_floor(stage_floor, figure_view)
+	StageLight.floor_to(stage_floor, room_low.visible)
 	StageLight.set_motes(motes)
 	flair_motes.modulate = StageLight.dust_colour()
 	_light_rooms()
@@ -1008,6 +1065,7 @@ func resume_run_fight(f: Dictionary) -> void:
 		_commit.call_deferred()
 
 func _begin_fight(e: Dictionary, fresh := true) -> void:
+	_fit_stage()
 	board.visible = true
 	if run_ui != null:
 		run_ui.visible = false
@@ -1073,7 +1131,7 @@ func _layout_units(animate := true) -> void:
 			unit_views[u.id].modulate.a = 0.0
 			unit_views[u.id].create_tween().tween_property(unit_views[u.id], "modulate:a", 1.0, 0.35)
 	var hx: Array = HERO_X[clamp(s.heroes.size(), 1, 4)]
-	var hroom: float = 0.0 if hx.size() < 2 else abs(float(hx[0]) - float(hx[1])) * 0.86
+	var hroom: float = 0.0 if hx.size() < 2 else abs(float(hx[0]) - float(hx[1])) * LINE_K
 	for i in s.heroes.size():
 		_place(s.heroes[i], hx[i], animate and not fresh_views.has(s.heroes[i].id))
 		if unit_views.has(s.heroes[i].id):
@@ -1089,9 +1147,16 @@ func _layout_units(animate := true) -> void:
 			field.move_child(v, 0)
 
 const FOE_X := {1: [1150.0], 2: [1010.0, 1300.0], 3: [972.0, 1196.0, 1414.0], 4: [930.0, 1095.0, 1260.0, 1425.0]}
-const LINE_K := 0.86          # the scaled board crops its edges: the lines are drawn in a little (_place)
-const FOE_RIGHT := 1470.0     # how far right a figure may reach, board px (the screen's edge at 16:10 is 1467)
-const PLATE_RIGHT := 1460.0
+const LINE_K0 := 0.86         # the scaled board crops its edges: the lines are drawn in a little (_place)
+const FOE_RIGHT0 := 1470.0    # how far right a figure may reach, board px (the screen's edge at 16:10 is 1467)
+const PLATE_RIGHT0 := 1460.0
+# the line keeps its width on the screen when the stage grows: only the figures do
+var LINE_K: float:
+	get: return LINE_K0 / stage_k
+var FOE_RIGHT: float:
+	get: return 800.0 + (FOE_RIGHT0 - 800.0) / stage_k
+var PLATE_RIGHT: float:
+	get: return 800.0 + (PLATE_RIGHT0 - 800.0) / stage_k
 
 ## Where the foes stand so that none of them covers the company at rest (2026-12-23: a mule four paces long stood on the Bulwark). In this order: the
 ## whole line moves right while there is room; a wide foe's body goes back from its plate, which stays under it; one that still reaches the company is
@@ -1314,13 +1379,14 @@ func refresh_all() -> void:
 			elif float(h.hp) / max(1, h.max_hp) < 0.3:
 				nd = max(nd, 0.5)
 		(near_death.material as ShaderMaterial).set_shader_parameter("strength", nd)
+	_tell_held()
 	commit_btn.disabled = resolving
 	leave_btn.disabled = resolving
 	coop_refresh_ready()
 	var log_lines: Array = s.log.slice(max(0, s.log.size() - 160))
 	log_r.text = "\n".join(log_lines)
 	if targeting.is_empty() and not resolving:
-		hint_l.text = ""
+		_say("")
 
 func preview_has_died(id: int) -> bool:
 	return not preview.is_empty() and Combat.find(preview.state, id).is_empty()
@@ -1633,9 +1699,13 @@ func _rebuild_hand() -> void:
 	_refresh_piles()
 
 ## How far apart a resting fan's cards sit. While another hand is open the fan draws in further (squeezed).
+## OSTIUM_HAND=wide: resting hands laid open far enough to read each card's name. A trial for Cole (2026-12-23).
+static var HAND_WIDE := OS.get_environment("OSTIUM_HAND") == "wide"
 func _rest_spacing(n: int, squeezed: bool) -> float:
 	var cw := UiCard.W * REST_SCALE
 	var sp: float = min(cw * 0.3, (min(REST_W, _hand_colw * 0.55) - cw) / max(1, n - 1))
+	if HAND_WIDE and not squeezed:
+		sp = min(cw * 0.58, (_hand_colw - 56.0 - cw) / max(1, n - 1))
 	return max(8.0, sp * 0.6) if squeezed else sp
 
 func _rest_width(hid: int, squeezed: bool) -> float:
@@ -1697,7 +1767,7 @@ func _hand_pose(hid: int, k: int, n: int, open: bool) -> Array:
 	# a resting fan is held like cards in a hand; its whole spread stays within 18 degrees, and its outer cards dip
 	# only a little, so a long hand never hangs over the buttons below it
 	# an open hand keeps a little of the fan (Cole, 2026-12-11: dead upright it read as a row, not a hand of cards)
-	var rot := deg_to_rad(off * (OPEN_FAN_DEG if open else min(5.0, 18.0 / max(1, n - 1))))
+	var rot := deg_to_rad(off * (OPEN_FAN_DEG if open else min(3.0 if HAND_WIDE else 5.0, 18.0 / max(1, n - 1))))
 	var dip: float = off * off * OPEN_FAN_DIP if open else min(off * off * 2.0, 5.0)
 	var px := c + off * spacing - UiCard.W / 2.0
 	var py: float = ROW_Y - (8.0 if open else 16.0) - UiCard.H + dip
@@ -2018,6 +2088,42 @@ func card_hovered(cv: UiCard, on: bool) -> void:
 		hovered_card = cv
 	elif hovered_card == cv:
 		hovered_card = null
+	_tell_held()
+
+## The courses ("physical" is one) a card would bring to a foe.
+func courses_of(cid: String, hid: int) -> Array:
+	var c: Dictionary = Data.CARDS.get(cid, {})
+	var out := {}
+	if c.is_empty() or c.get("target", "") in ["ally", "self", "all_allies"]:
+		return []
+	for fx in c.get("fx", []):
+		if String(fx.get("to", "")) in ["self", "allies", "ally"] or fx.t in ["consume", "take", "give"]:
+			continue
+		if fx.t == "dmg" and c.cat == "physical":
+			out["physical"] = true
+		if fx.t in ["apply_attuned", "spread_attuned"] or String(fx.get("e", "")) == "attuned":
+			out[UiCard._attuned_elem(self, hid)] = true
+		elif Data.ELEMENTS.has(String(fx.get("e", ""))):
+			out[String(fx.e)] = true
+	out.erase("")
+	return out.keys()
+
+## Every foe's marks answer the card that is being aimed, or else the one under the pointer.
+func _tell_held() -> void:
+	var l := []
+	if not resolving:
+		if not targeting.is_empty():
+			l = courses_of(String(targeting.get("card", "")), int(targeting.get("hero", -1)))
+		elif hovered_card != null and is_instance_valid(hovered_card):
+			l = courses_of(hovered_card.card_id, hovered_card.hero_id)
+	for v in unit_views.values():
+		if is_instance_valid(v) and v.vial != null:
+			v.vial.hold(l)
+
+## A player's first fight (the crypt's first, or a descent's): the names stay up all through it.
+func first_fight() -> bool:
+	var mt: Dictionary = Run.meta
+	return not mt.is_empty() and not bool(mt.get("fought", false)) and not bool(mt.get("crypt_done", false)) and int(mt.get("runs", 0)) <= 1 and CardBook._book().is_empty()
 
 # ------------------------------------------------------------------ what the Ordo will do
 ## A readable list of what changed between two states: damage, Block, healing, stress, statuses, elements and deaths.
@@ -2360,8 +2466,8 @@ func _draw_energy() -> void:
 	for o in [Vector2(2, 2), Vector2(-1, 1), Vector2(1, -1)]:
 		energy_view.draw_string(UiStyle.font_sc, c + Vector2(-60, 12) + o, txt, HORIZONTAL_ALIGNMENT_CENTER, 120, 32, UiStyle.INK)
 	energy_view.draw_string(UiStyle.font_sc, c + Vector2(-60, 12), txt, HORIZONTAL_ALIGNMENT_CENTER, 120, 32, UiStyle.CREAM)
-	energy_view.draw_string(UiStyle.font_sc, c + Vector2(-60, 76) + Vector2(1, 1), "vigour", HORIZONTAL_ALIGNMENT_CENTER, 120, 17, UiStyle.INK)
-	energy_view.draw_string(UiStyle.font_sc, c + Vector2(-60, 76), "vigour", HORIZONTAL_ALIGNMENT_CENTER, 120, 17, UiStyle.CREAM)
+	energy_view.draw_string_outline(UiStyle.font_sc, c + Vector2(-60, 78), "vigour", HORIZONTAL_ALIGNMENT_CENTER, 120, 23, 7, UiStyle.INK)
+	energy_view.draw_string(UiStyle.font_sc, c + Vector2(-60, 78), "vigour", HORIZONTAL_ALIGNMENT_CENTER, 120, 23, UiStyle.CREAM)
 
 # ================================================================== planning input
 ## Hand indices of this hero's cards that the Ordo has taken: played, or given up to an Offer card.
@@ -2403,7 +2509,7 @@ func _offer_hint() -> void:
 	var t := "Offer: give up %d of %s's other cards for %s, or click %s again to pay %d vigour · right-click or Esc to cancel." % [
 		n, Combat.find(s, offering.hero).name, c.name, c.name, int(offering.cost)]
 	_hint(t, "")
-	hint_l.text = t
+	_say(t)
 
 func _offer_click(hid: int, idx: int) -> void:
 	var a: Dictionary = offering
@@ -2610,7 +2716,8 @@ func _begin_action(a: Dictionary) -> void:
 		Sfx.play("card.pick")   # lifted to aim; a card with no target goes straight to the Ordo and plays only card.queue
 	_hint("Choose a target for %s · right-click or Esc to cancel." % c.name, "")
 	refresh_all()
-	hint_l.text = "Choose a target for %s · right-click or Esc to cancel." % c.name
+	_say("Choose a target for %s · right-click or Esc to cancel." % c.name)
+	_tell_held()
 
 func on_unit_clicked(id: int) -> void:
 	if resolving:
@@ -2740,8 +2847,28 @@ func highlight_slot(i: int, on: bool) -> void:
 	for id in unit_views:
 		unit_views[id].queue_redraw()
 
+## A word to the player on a slip of paper under the Ordo, as wide as what it says. "" takes it away again.
+var _say_tw: Tween = null
+func _say(t: String) -> void:
+	if t == hint_l.text and hint_l.modulate.a >= 1.0:
+		return
+	if t != "":
+		hint_l.text = t
+		hint_l.size = Vector2.ZERO
+		hint_l.size = hint_l.get_minimum_size()
+		hint_l.position = Vector2(roundf(800.0 - hint_l.size.x / 2.0), 119.0)
+	if _say_tw != null and _say_tw.is_valid():
+		_say_tw.kill()
+	if t == "" and hint_l.modulate.a <= 0.0:
+		hint_l.text = ""
+		return
+	_say_tw = hint_l.create_tween()
+	_say_tw.tween_property(hint_l, "modulate:a", 0.0 if t == "" else 1.0, 0.18)
+	if t == "":
+		_say_tw.tween_callback(func(): hint_l.text = "")
+
 func _hint(t: String, sfx := "card.invalid") -> void:
-	hint_l.text = t
+	_say(t)
 	if t != "":
 		Sfx.play(sfx)
 		if sfx == "card.invalid":
@@ -2753,6 +2880,7 @@ func _toggle_log() -> void:
 	log_panel.visible = not log_panel.visible
 	summary_panel.visible = log_panel.visible
 	if log_panel.visible:
+		FightSheets.record(summary_panel, summary_r, log_panel, log_r)
 		UiFlair.appear(log_panel)
 		UiFlair.appear(summary_panel)
 
@@ -2763,41 +2891,7 @@ func _toggle_glossary() -> void:
 		glossary.queue_free()
 		glossary = null
 		return
-	glossary = PanelContainer.new()
-	glossary.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(34, 26)))
-	glossary.z_index = 60
-	glossary.mouse_filter = Control.MOUSE_FILTER_STOP
-	glossary.gui_input.connect(func(ev): if ev is InputEventMouseButton and ev.pressed: _toggle_glossary())
-	add_child(glossary)
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 6)
-	glossary.add_child(col)
-	var head := UiStyle.label("Conjunctions", 30, UiStyle.font_bl, UiStyle.RED_D)
-	col.add_child(head)
-	var how := UiStyle.rich(16)
-	how.fit_content = true
-	how.custom_minimum_size = Vector2(1180, 0)
-	how.text = "[i]A [color=#a3261b]Volatile[/color] course landing on a unit that already carries a different course sets off their Conjunction at once and spends the stacks. [color=#4d5a66]Stable[/color] courses wait. Power grows with the stacks spent. Click anywhere or press G to close.[/i]"
-	col.add_child(how)
-	var grid := GridContainer.new()
-	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 18)
-	grid.add_theme_constant_override("v_separation", 8)
-	col.add_child(grid)
-	var keys: Array = Data.REACTIONS.keys()
-	keys.sort_custom(func(a, b): return String(Data.REACTIONS[a].name) < String(Data.REACTIONS[b].name))
-	for k in keys:
-		var r: Dictionary = Data.REACTIONS[k]
-		var pair: Array = String(k).split("+")
-		var t := UiStyle.rich(15)
-		t.fit_content = true
-		t.custom_minimum_size = Vector2(380, 0)
-		t.text = "[b]%s[/b]  [color=#%s]%s[/color] + [color=#%s]%s[/color]\n%s" % [r.name,
-			Data.ELEMENT_COLOR[pair[0]].to_html(false), String(pair[0]).capitalize(), Data.ELEMENT_COLOR[pair[1]].to_html(false), String(pair[1]).capitalize(), r.desc]
-		grid.add_child(t)
-	glossary.reset_size()
-	glossary.position = ((Vector2(1600, 1000) - glossary.get_combined_minimum_size()) / 2.0).max(Vector2(8, 8))
-	UiFlair.appear(glossary)
+	glossary = FightSheets.conjunctions(self, _toggle_glossary)
 
 ## The paths glossary (Cole, 2026-12-09): for each calling in the fight, its paths' riders and masteries, shown from
 ## the start, and its six hybrids, each hidden until that deck-into-path pairing has been walked once.
@@ -2807,51 +2901,7 @@ func _toggle_paths() -> void:
 		paths_sheet.queue_free()
 		paths_sheet = null
 		return
-	paths_sheet = PanelContainer.new()
-	paths_sheet.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(34, 26)))
-	paths_sheet.z_index = 60
-	paths_sheet.mouse_filter = Control.MOUSE_FILTER_STOP
-	paths_sheet.gui_input.connect(func(ev): if ev is InputEventMouseButton and ev.pressed: _toggle_paths())
-	add_child(paths_sheet)
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 6)
-	paths_sheet.add_child(col)
-	col.add_child(UiStyle.label("Paths", 30, UiStyle.font_bl, UiStyle.RED_D))
-	var how := UiStyle.rich(15)
-	how.fit_content = true
-	how.custom_minimum_size = Vector2(1180, 0)
-	how.text = "[i]At level 4 a hero takes a path: the path upgrades its cards in the deck and prints its rider on every card of the path. A deck that matches the path runs the passive a tier ahead and earns the mastery at level 10; a deck of another path gives a hybrid passive instead. Click anywhere or press P to close.[/i]"
-	col.add_child(how)
-	var seen: Array = Run.meta.get("hybrids_seen", []) if not Run.meta.is_empty() else []
-	var done := {}
-	for h in s.get("heroes", []):
-		var cls := String(h.get("key", ""))
-		if done.has(cls) or not Data.HEROES.has(cls):
-			continue
-		done[cls] = true
-		var subs: Dictionary = Data.HEROES[cls].subclasses
-		var t := UiStyle.rich(14)
-		t.fit_content = true
-		t.custom_minimum_size = Vector2(1180, 0)
-		var txt := "[b]%s[/b]" % Data.HEROES[cls].name
-		for sk in subs:
-			var pd := Paths.path(sk)
-			var md: Dictionary = pd.get("mastery", {})
-			txt += "\n[b]%s[/b]: [color=#%s]%s[/color]  [i]Mastery, %s:[/i] %s" % [subs[sk], pd.get("ink", "5a3a2a"),
-				UiStyle.rules_links(String(pd.get("rider", {}).get("text", ""))), md.get("name", ""), md.get("text", "")]
-		var hy := []
-		for a in subs:
-			for b in subs:
-				if a != b:
-					var hk := "%s>%s" % [a, b]
-					hy.append("%s deck walking %s: %s" % [subs[a], subs[b], Paths.hybrid_text(hk) if seen.has(hk) else "[i]not yet found[/i]"])
-		for k in range(0, hy.size(), 2):   # two to a line, so four callings still fit on the sheet
-			txt += "\n" + "    \u00b7    ".join(hy.slice(k, k + 2))
-		t.text = txt
-		col.add_child(t)
-	paths_sheet.reset_size()
-	paths_sheet.position = ((Vector2(1600, 1000) - paths_sheet.get_combined_minimum_size()) / 2.0).max(Vector2(8, 8))
-	UiFlair.appear(paths_sheet)
+	paths_sheet = FightSheets.paths(self, s.get("heroes", []), _toggle_paths)
 
 func _input(ev: InputEvent) -> void:
 	if entering_fight and (ev is InputEventKey or ev is InputEventMouseButton):
@@ -2926,7 +2976,7 @@ func _commit() -> void:
 	Sfx.play("ordo.commit")
 	commit_btn.disabled = true
 	leave_btn.disabled = true
-	hint_l.text = "The Ordo unfolds..."
+	_say("The Ordo unfolds...")
 	Combat.commit_cards(s, plan)
 	var ts_before := Engine.time_scale
 	Engine.time_scale = ts_before * SettingsPanel.anim_speed()   # the attack-speed option plays the round faster
@@ -2965,6 +3015,9 @@ func _commit() -> void:
 	Engine.time_scale = ts_before
 	plan = []
 	if s.outcome != "":
+		if not Run.meta.is_empty() and not Run.guest and not bool(Run.meta.get("fought", false)):
+			Run.meta.fought = true   # the first fight is over: from now on names show only as a fight opens
+			Run.meta_save()
 		_sync_views()
 		await get_tree().create_timer(0.5).timeout
 		if run_mode:

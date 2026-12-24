@@ -43,6 +43,7 @@ const LI_DISPLAY := 0.2971 / 0.6 * 1.18
 ## The plate hangs this far below the feet (board px): the floor with the figure's shadow and contact shows between (2026-12-23).
 const PLATE_DROP := 13.0
 const MAX_RISE := 400.0   # display px a figure may stand above its feet
+var vial: UnitVial = null   # what is read under the figure, when the fight wears vials (main.gd vials()); else the plate below
 var info: VBoxContainer
 var name_l: Label
 var status_r: RichTextLabel
@@ -230,6 +231,10 @@ func _setup_bone(u: Dictionary, key: String) -> void:
 
 func _setup_info(u: Dictionary) -> void:
 	set_process(true)
+	if main.vials():
+		vial = UnitVial.make(self, u)
+		_make_effects()
+		return
 	# the plate and its text sit above the room's foreground layer, which otherwise cuts across them
 	plate = Control.new()
 	plate.size = size
@@ -272,6 +277,9 @@ func _setup_info(u: Dictionary) -> void:
 	status_r.custom_minimum_size = Vector2(size.x, 20)
 	status_r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	info.add_child(status_r)
+	_make_effects()
+
+func _make_effects() -> void:
 	# active effects ride above the figure's head as icon chips; the plate keeps what the unit is (armor, resistances)
 	effects = Control.new()
 	effects.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -315,6 +323,9 @@ func refresh(u: Dictionary, pred: Dictionary, s: Dictionary) -> void:
 		if st_bar != null:
 			st_bar.set_value(clamp(stress / 100.0, 0.0, 1.0), -1.0, _bars_ready)
 		_bars_ready = true
+	if vial != null:
+		vial.refresh(u, _bars_ready)
+		_bars_ready = true
 	_status_parts = _status_text(u)
 	_fit_status()
 	_build_effects(_effect_list(u))
@@ -327,7 +338,7 @@ func refresh(u: Dictionary, pred: Dictionary, s: Dictionary) -> void:
 			if t.get("on", "") == "hit":
 				tt = tt.trim_suffix(".") + " (at most %d times a round)." % Combat.TRIGGER_LIMIT
 			tip += "\n%s: %s" % [t.get("name", ""), tt]
-		tooltip_text = tip
+		tooltip_text = tip if vial == null else ""   # the vial has a slip of its own
 	queue_redraw()
 
 var _status_parts := []
@@ -519,14 +530,26 @@ func _build_effects(list: Array) -> void:
 			tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			chip.add_child(tr)
 			if int(x[2]) >= 0:
-				var l := UiStyle.label(str(x[2]), 21, UiStyle.font_sc, UiStyle.HI)
-				l.add_theme_color_override("font_outline_color", x[4] if x[4] != UiStyle.INK else UiStyle.INK)
-				l.add_theme_constant_override("outline_size", 6)
-				l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-				l.position = Vector2(8, 16)
-				l.size = Vector2(34, 26)
+				# on a small disc of ink inside the tag, so that it reads on any picture and never hangs over the edge
+				var n := str(x[2])
+				var disc := Panel.new()
+				disc.size = Vector2(11.0 + 9.0 * n.length(), 20)
+				disc.position = Vector2(37, 37) - disc.size
+				disc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				var ds := StyleBoxFlat.new()
+				ds.bg_color = Color(UiStyle.INK, 0.88)
+				ds.set_corner_radius_all(10)
+				ds.set_border_width_all(1)
+				ds.border_color = Color(UiStyle.CREAM, 0.7)
+				disc.add_theme_stylebox_override("panel", ds)
+				chip.add_child(disc)
+				var l := UiStyle.label(n, 18, UiStyle.font_sc, UiStyle.HI)
+				l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+				l.position = Vector2(0, -2)
+				l.size = disc.size
 				l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-				chip.add_child(l)
+				disc.add_child(l)
 		else:
 			chip = PanelContainer.new()
 			chip.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 6, Vector2(6, 2)))
@@ -558,7 +581,7 @@ func _place_effects() -> void:
 		rw += (gap if rw > 0.0 else 0.0) + w
 	var rh := 38.0
 	var top: float = -6.0 - rows.size() * (rh + 2.0)
-	top = max(top, 104.0 - position.y)   # never up into the Ordo strip, however tall the figure
+	top = max(top, main.chips_top() - position.y)   # never up into the Ordo strip, however tall the figure
 	var cx := size.x / 2.0 + fig_dx
 	for ri in rows.size():
 		var tw := 0.0
@@ -601,6 +624,8 @@ var room := 0.0
 
 func set_room(r: float) -> void:
 	room = r
+	if vial != null:
+		vial.lay()
 	if info == null:
 		return
 	var iw: float = size.x if room <= 0.0 else min(size.x, (room - 8.0) / 0.84)
@@ -623,6 +648,8 @@ func set_room(r: float) -> void:
 var _shield := -1.0     # 0..1: how far the bars have made room for the Block shield
 var _shield_tw: Tween
 func _make_shield_room() -> void:
+	if plate == null:
+		return
 	var to := 1.0 if block > 0 else 0.0
 	if _shield < 0.0 or not is_inside_tree():
 		_shield = to
@@ -697,6 +724,10 @@ func _draw_plate_top() -> void:
 
 ## The plate, with the floor between it and the feet, in this view's own px.
 func plate_rect() -> Rect2:
+	if vial != null:
+		var b := vial.box().grow(5.0)
+		b = b.merge(Rect2(b.position.x, -3.0, b.size.x, 6.0))
+		return Rect2(vial.position + b.position * vial.scale, b.size * vial.scale)
 	var w := size.x * 0.78
 	if room > 0.0:
 		w = minf(w, room - 48.0)
@@ -744,10 +775,14 @@ func _gui_input(ev: InputEvent) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_MOUSE_ENTER:
 		hovered = true
+		if vial != null:
+			vial.point(true)
 		queue_redraw()
 		main.on_unit_hover(unit_id, true)
 	elif what == NOTIFICATION_MOUSE_EXIT:
 		hovered = false
+		if vial != null:
+			vial.point(false)
 		queue_redraw()
 		main.on_unit_hover(unit_id, false)
 

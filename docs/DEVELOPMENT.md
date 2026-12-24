@@ -314,6 +314,22 @@ Nothing in the interface is one small picture stretched to its size any more; th
 - To look at all of it: `tests/ui_tour.gd` (groups title settings buttons cards abbey chapter prepare run rewards end dialogs
   fight; `SHOT_SIZE` for the window).
 
+### What stands under the fighters (2026-12-23)
+
+Cole found the parchment plates bulky: now every fighter has a vial of blood at their feet and the stage is 7.5% larger.
+
+- `UnitVial` (`scripts/unit_vial.gd`) is a child of `UiUnit`: the vial with the health left in it, Block on its shoulder, Armor on its neck, stress as a line,
+  Death's Door in words, and one row of what a foe is weak to, resists and is immune to. The name shows for the first seconds of a fight and all through a
+  player's first one (`Run.meta.fought`); everything else is on the slip that opens under the pointer.
+- The row comes from the rules themselves (`Combat.res_of`), always in the order fire, frost, lightning, water, toxin, void, iron. While a card is held or
+  aimed, the marks its courses touch swell and the rest step back (`main._tell_held`).
+- Its signs are a set of pictures that can be exchanged whole: `UnitVial.signs`, `assets/art/ui/signs/<set>/` (`tools/art/ui/signs.py`; `courses.py` for the
+  courses' own signs). `OSTIUM_SIGNS=numbers` (arrows, bodies, words, blood, burst) tries another.
+- The stage: `main.STAGE_K` about `STAGE_PIN`, set by `_fit_stage()` at the start of a fight. `<room>_low.webp` and `<room>_lowfore.webp` carry a room's floor on below
+  its frame, down behind the hands (rows 468 to 624 of the painting).
+- The plates and the old stage are still there: `OSTIUM_PLATES=sheets`, or `"fight_plates": "sheets"` in `settings.json`.
+- `tests/plates_test.gd` looks at every fighter of every fight (15 minutes, or `-- 10` for every tenth); `tests/vials_shot.gd` takes the pictures.
+
 ### A keeper's own table (2026-12-23)
 
 Cole: the shops are "physicalized and ingrained within the world". The Smithy is the first; the others keep their panel until he has seen it. Clicking the keeper sends the camera

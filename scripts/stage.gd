@@ -111,6 +111,14 @@ static func bleed(c: Control, edges := ALL) -> Control:
 	(func(): _apply(c)).call_deferred()
 	return c
 
+## Gives a control that bleeds another place on the stage.
+static func rebase(c: Control, r: Rect2) -> void:
+	c.position = r.position
+	c.size = r.size
+	if c.has_meta("stage_bleed"):
+		c.set_meta("stage_bleed", [r, c.get_meta("stage_bleed")[1]])
+		_apply(c)
+
 ## Sets a TextureRect to its texture's own size, centred on the stage: for art painted wider and taller than the
 ## stage (the church, the abbey's scenes), whose middle 1600x1000 is the stage and whose margins fill the window.
 ## `drawn`: the size in stage px the art was drawn for, when its picture is stored denser than that (4K).

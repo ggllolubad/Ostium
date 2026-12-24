@@ -70,6 +70,7 @@ static func _c(a: Array) -> Vector3:
 ## and their picture for the wet floor's reflection.
 const LAYER := 2                       # bit of CanvasItem.visibility_layer
 const VIEW := Rect2(0, 96, 1600, 568)  # the part of the stage it covers, canvas px
+const VIEW_LARGE := Rect2(-60, 60, 1720, 680)   # the same on the larger stage (main.gd _fit_stage)
 const SCALE := 0.5
 const FLOOR_SH := preload("res://shaders/stage_floor.gdshader")
 
@@ -101,6 +102,15 @@ static func make_floor(view: SubViewport) -> ColorRect:
 	r.set_meta("no_flair", true)
 	r.visible = false
 	return r
+
+## The view and the strip follow the stage's size.
+static func fit_view(v: SubViewport, r: ColorRect, k: float) -> void:
+	var w := VIEW if k <= 1.0 else VIEW_LARGE
+	v.size = Vector2i(w.size * SCALE)
+	v.canvas_transform = Transform2D(0.0, Vector2(SCALE, SCALE), 0.0, -w.position * SCALE)
+	(r.material as ShaderMaterial).set_shader_parameter("view_rect", Vector4(w.position.x, w.position.y, w.size.x, w.size.y))
+	r.position.y = 560.0 if k <= 1.0 else 600.0
+	r.size.y = 240.0 if k <= 1.0 else 270.0
 
 ## How far down the floor goes: the picture ends at row 480; where the room is drawn on below it (<room>_low.webp) shadows and reflections run on with it.
 static func floor_to(r: ColorRect, low: bool) -> void:
