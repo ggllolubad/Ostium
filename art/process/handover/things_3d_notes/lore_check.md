@@ -50,3 +50,7 @@ Asked of each: is it truly his (his figure, his bible entry), does it show the w
 | hive_queen | end of the abdomen with the sting | yes; Tooth was set in the stinger: its bed is bare and the clasps stand open; the sting is black chitin so nobody takes it for the stone |
 | procession | plinth ORA NOBIS, grey comb, the iron halo with its gilt flaking, candles, gourd | yes; no Tooth |
 | cicada_under_the_road | split husk, green-veined wing, milestone | yes; no Tooth |
+
+## Grades of the second half (independent reviewer, 2026-12-24, mark B+): all 18 pass
+A-: lady_of_the_bower, last_hour, green_lion, hearth_grandmother, shattered_god. B+: saint_unending, iron_bull, confessor, cold_star, unspoken_bear, antlered_mother, stilled_college, great_refractor, wheel_of_thrones, fourfold_beast, hive_queen, procession, cicada_under_the_road.
+Left, not needed for the pass: the College's cap shows no skull-cap from the front; Hive Queen's puddles are smooth; Fourfold Beast's coverts could be calmer. Small touch-ups of the last remarks (knife, snapped tine, hollow, fingertip, frost on XI) were made after the grading.
