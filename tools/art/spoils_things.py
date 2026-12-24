@@ -7,12 +7,13 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ite
 import shoot, spoils, rulers, kit
 from PIL import Image
 OUT = sys.argv.pop(sys.argv.index('--out') + 1) if '--out' in sys.argv else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets/art/spoils/things')
-def clean(s):
+def clean(s, long=False):
     """the ground's own grain is no shadow: what the rim of the picture shows is full light"""
     import numpy as np
     a = np.asarray(s).astype(np.float32); h, w = a.shape[:2]
     for c in (0, 1):
         q = a[..., c]; r = np.concatenate([q[12:16, 12:-12].ravel(), q[-16:-12, 12:-12].ravel(), q[12:-12, 12:16].ravel(), q[12:-12, -16:-12].ravel()]); a[..., c] = np.clip(q * 255 / max(1, np.percentile(r, 30)), 0, 255)
+    if long: x = np.minimum(np.arange(w), w - 1 - np.arange(w))[None]; y = np.minimum(np.arange(h), h - 1 - np.arange(h))[:, None]; k = np.clip(np.minimum(x, y) / 60., 0, 1)[..., None]; a[..., :2] = 255 - (255 - a[..., :2]) * k * k * (3 - 2 * k)      # a long shadow thins out before the picture ends
     return a.astype(np.uint8)
 
 
@@ -25,7 +26,7 @@ WIDE = [('coin', .052), ('purse', .25), ('r_', .118), ('rl_', .19), ('t_', .17),
 f = os.path.join(OUT, 'things.json'); T = json.load(open(f)) if os.path.exists(f) else {}
 want = sys.argv[1:] or [p for p, _ in WIDE if p]
 def one(id):
-    m = next(v for p, v in WIDE if id.startswith(p)); im, sh, w = shoot.quiet(shoot.shoot, J, id, dict(at=[800, 640], y=0.0, m=m, ground=G), 3.4 if id.startswith('rx_') else 2.4); sh = clean(sh)      # a ruler's thing is seen from nearer at the end
+    m = next(v for p, v in WIDE if id.startswith(p)); im, sh, w = shoot.quiet(shoot.shoot, J, id, dict(at=[800, 640], y=0.0, m=m, ground=G), 3.4 if id.startswith('rx_') else 2.4); sh = clean(sh, id.startswith('rx_'))      # a ruler's thing is seen from nearer at the end
     Image.fromarray(im, 'RGBA').save(os.path.join(OUT, id + '.webp'), quality=92, method=6); Image.fromarray(sh, 'RGB').save(os.path.join(OUT, id + '_s.webp'), quality=88, method=6); print(id, w['w'], flush=True); return id, w
 
 
