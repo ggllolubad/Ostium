@@ -6,4 +6,14 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd floor_things2 python3 tools/art/spoils_things.py rl_ a_pilgrim_robes
+cmd celA_still python3 art/abbey_mock/ink3/table_cellarium.py still
+cmd celA_room python3 art/abbey_mock/ink3/table_cellarium.py room
+cmd celA_things python3 art/abbey_mock/ink3/table_cellarium.py things
+cmd celA_items python3 art/abbey_mock/ink3/table_cellarium.py items
+cmd celA_m1 python3 art/abbey_mock/ink3/table_cellarium.py move 1 6
+cmd celA_m2 python3 art/abbey_mock/ink3/table_cellarium.py move 7 12
+cmd celA_m3 python3 art/abbey_mock/ink3/table_cellarium.py move 13 18
+cmd celA_m4 python3 art/abbey_mock/ink3/table_cellarium.py move 19 24
+cmd smithyD_a python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place rack_f,rack_n,gear_f all
+cmd smithyD_b python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place gear_n,anvil all
+cmd smithyD_c python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place room_rack,room_gear,mid_rack,mid_gear all
