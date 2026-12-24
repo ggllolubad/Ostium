@@ -32,7 +32,7 @@ async function main() {
   await show(page, `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><g id="__all">${flipG(runs.map(r => r.body).join(''))}</g></svg>`, path.resolve(dir, '_measure.svg'));
   const bb = await page.evaluate(() => { const r = document.getElementById('__all').getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; });
   fs.rmSync(path.resolve(dir, '_measure.svg'), { force: true });
-  const M = 32, over = v => v > 0.5 ? Math.ceil(v) + M : 0;
+  const M = 32, over = v => v > 0.5 ? Math.min(Math.ceil(v), 400) + M : 0;   // at most 400: a half-plane 9000 wide inside a clip (kit_coast2's slate) is no art, and pages 18000 wide take an hour (2026-12-24)
   const pad = [over(-bb[0]), over(-bb[1]), over(bb[2] - W), over(bb[3] - H)];
   const PW = W + pad[0] + pad[2], PH = H + pad[1] + pad[3];
   const wrap = b => `<g transform="translate(${pad[0]},${pad[1]})">${flipG(b)}</g>`;

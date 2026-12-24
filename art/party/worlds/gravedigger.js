@@ -19,7 +19,7 @@ function build() {
   const ash = pal('#8a7452', { d: '#4d3f2d', dd: '#241d16', l: '#c0a878' }), I = C.steel;
   const PV = [264, 502], TO = [262, 474], N = [366, 336], SN = [312, 372], SF = [372, 380], HN = [286, 510], AN = [432, 660], HF = [252, 506], AF = [122, 730];
   const sB = [474, 712], sT = [520, 176], sa = Math.atan2(sT[1] - sB[1], sT[0] - sB[0]), at = y => lerp(sB, sT, (y - sB[1]) / (sT[1] - sB[1])), CF = at(366), CN = at(452);
-  const WN = add(CN, [-44, 2]), WF = add(CF, [-35, 22]), EN = B.ik(SN, WN, 104, 100, 1), EF = B.ik(SF, WF, 86, 84, 1), KN = B.ik(HN, AN, 152, 142, -1), KF = B.ik(HF, AF, 138, 134, -1);
+  const WN = add(CN, [-44, 2]), WF0 = add(CF, [-40, 6]), WF = add(CF, [-35, 22]), EN = B.ik(SN, WN, 104, 100, 1), EF = B.ik(SF, WF, 86, 84, 1), EF0 = B.ik(SF, WF0, 86, 84, 1), KN = B.ik(HN, AN, 152, 142, -1), KF = B.ik(HF, AF, 138, 134, -1);
   f.joint('pelvis', PV).joint('torso', TO, 'pelvis').joint('head', N, 'torso').joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n').joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f');
   f.joint('thigh_n', HN, 'pelvis').joint('shin_n', KN, 'thigh_n').joint('foot_n', AN, 'shin_n').joint('thigh_f', HF, 'pelvis').joint('shin_f', KF, 'thigh_f').joint('foot_f', AF, 'shin_f');
   f.joint('spade', WF, 'hand_f').joint('mattock', [282, 356], 'torso').joint('rope', [318, 340], 'torso').joint('sack', [214, 506], 'pelvis').joint('skirt', PV, 'pelvis');
@@ -46,11 +46,11 @@ function build() {
   f.bone('foot_f'); B.turned(f, 0.3, [AF[0] + 62, GY - 3], () => { G.boot(f, AF, 0.98, shF, GY - 3, { h: 58 }); B.earth(f, [AF[0] - 16, GY - 14], [AF[0] + 70, GY - 8], 7, 0, 16); B.rime(f, [[146, 756], [172, 766], [196, 775]], 6); });
 
   // ================= far arm: up to the shaft, the sleeve gone at the elbow
-  F3.sleeve(f, SF, EF, lerp(EF, WF, 0.26), [58, 54, 50, 50, 46], tnF, ['upperarm_f', 'forearm_f'], { full: 0.5 });
-  B.bare(f, EF, WF, [22, 25, 19, 14], skF, 'forearm_f', tnF, { cu: 0.24 });
+  { const far = (EF, WF) => { F3.sleeve(f, SF, EF, lerp(EF, WF, 0.26), [58, 54, 50, 50, 46], tnF, ['upperarm_f', 'forearm_f'], { full: 0.5 });
+  B.bare(f, EF, WF, [22, 25, 19, 14], skF, 'forearm_f', tnF, { cu: 0.24 }); }; require('./kit_fist').aside(f, () => far(EF, WF), () => far(EF0, WF0)); }
 
   // ================= the spade: ash shaft, a wooden blade shod with iron, half of it in the ground
-  f.bone('hand_f'); require('./kit_fist').aside(f, () => 0, () => require('./kit_poseA').clasp(f, CF, sa + Math.PI, WF, 48, 8, skF, { view: 'tips', part: 'under', wrist: 14 }));
+  f.bone('hand_f'); require('./kit_fist').aside(f, () => 0, () => require('./kit_poseA').clasp(f, CF, sa + Math.PI, WF0, 48, 8, skF, { view: 'tips', part: 'under', wrist: 14 }));
   f.bone('spade');
   { const q = [[446, 716], [462, 706], [488, 706], [504, 713], [505, 750], [500, 790], [452, 790], [447, 750]], bl = [[...[444, 716], 1], [462, 704], [488, 704], [...[506, 712], 1], [506, 750], [...[501, 792], 1], [...[450, 792], 1], [445, 750]];
     form(f, [[506, 712, 1], [514, 709, 1], [513, 750], [508, 792, 1], [500, 792, 1], [505, 750]], { fill: ash.d, shadow: ash.dd, shade: 0.3, inkW: 1.6, inkHeavy: 2.8, hatch: false });
@@ -63,7 +63,7 @@ function build() {
     // iron strap where shaft and blade are let into each other; ground heaved up round the blade
     { const p = at(690), F = frame(p, sa + Math.PI / 2, 1); form(f, F([[-13, -7, 1], [13, -7, 1], [13, 7, 1], [-13, 7, 1]]), { fill: I.c, shadow: I.d, light: I.l, shade: 0.36, maxShade: 4, inkW: 1.6, inkHeavy: 2.8, hatch: false }); G.rivets(f, F([[4, 0]]), 2.4, I); }
     clodsAt(f, [[466, 782, 7], [490, 784, 8]]); }
-  f.bone('hand_f'); require('./kit_fist').aside(f, () => require('./kit_fist').grasp(f, WF, CF, sa, 45, { h: '#c6cabb', l: skF.l, b: skF.c, s: skF.d, d: skF.dd }, { side: 'r', view: 'palm', el: EF, name: 'digger f' }), () => require('./kit_poseA').clasp(f, CF, sa + Math.PI, WF, 48, 8, skF, { view: 'tips', part: 'over' }));
+  f.bone('hand_f'); require('./kit_fist').aside(f, () => require('./kit_fist').grasp(f, WF, CF, sa, 45, { h: '#c6cabb', l: skF.l, b: skF.c, s: skF.d, d: skF.dd }, { side: 'r', view: 'palm', el: EF, name: 'digger f' }), () => require('./kit_poseA').clasp(f, CF, sa + Math.PI, WF0, 48, 8, skF, { view: 'tips', part: 'over' }));
 
   // the earth he has thrown up, heaped against the blade on our side: his heel is on it, and it bears him when the spade comes out
   f.bone('root'); { const o = [[352, 792], [366, 768], [384, 744], [404, 724], [426, 716], [446, 722], [458, 742], [470, 768], [486, 792]]; form(f, o, { fill: '#3b382d', shadow: '#1d1d19', light: '#625c48', shade: 0.24, maxShade: 12, inkW: 1.8, inkHeavy: 3.8, hatch: false, k: 0.8 }); clodsAt(f, G.strew(f, o.map(q => lerp([420, 764], q, 0.86)), 15).sort((p, q) => p[1] - q[1]).map(p => [p[0], p[1] + 3, rnd(f, 7, 10) + (p[1] - 716) * 0.06])); }
