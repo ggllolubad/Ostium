@@ -259,15 +259,16 @@ def _(b):
     b.brass(rod(-.050, .050, .026, .026, y, 24), .1, ('#8a4a26', '#4e2a18')); t = np.linspace(0, 1, 15 * 22); a = t * 15 * TAU; b.brass(tube(np.stack([-.046 + .092 * t, y + np.cos(a) * .0290, np.sin(a) * .0290], 1), .0033, 7), .22, ('#b8683a', '#4e8070')); b.brass(curl([(.046, y - .028, -.006), (.052, .014, -.044), (.076, .004, -.062), (.094, .003, -.050)], .0033, .0030, 7), .1, ('#b8683a', '#4e8070')); b.glow(add([tube([(.096, .004, -.050), (.106, .006, -.042), (.102, .008, -.036), (.114, .004, -.030)], .0012, 5), ball(.0042, n=8).move(.096, .005, -.050)]), '#a8d8ff', 2.0)
 
 
-@model('rl_lodestone', turn=6)
+@model('rl_lodestone', turn=-8)
 def _(b):
-    """a cut lump of grey magnet stone; two clout nails cling flat to it and a third stands off its end; iron filings bristle at both poles"""
-    R = A((.074, .054, .058)); m = ball(.05, n=56); u = m.V / np.linalg.norm(m.V, axis=1)[:, None]; q = rng(7); N = q.normal(size=(15, 3)); N = np.concatenate([N, [(.1, 1, -.35), (-.5, .55, -.7), (.55, .5, -.7)]]); N /= np.linalg.norm(N, axis=1)[:, None]; D = np.concatenate([q.uniform(.70, .84, 15), [.76, .76, .78]]); s = np.min(np.where(u @ N.T > .12, D / np.maximum(u @ N.T, .12), 9), axis=1); m.V = u * R * np.clip(s, .60, 1.0)[:, None]; m.V[:, 1] = np.maximum(m.V[:, 1] + .036, 0); m.crease = .985; m.T = m.V.copy(); b.stone(m, ('#7d808b', '#53565f'), shine=.8, gloss=14)
-    V = m.V; Y = lambda x, z: float(V[np.argsort((V[:, 0] - x) ** 2 + (V[:, 2] - z) ** 2 + 9 * (V[:, 1] < .036))[:3], 1].mean()); S = ('#dfe3ec', '#8a5a3a')
-    def clout(P, r=.0046):
-        P = A(P); d = P[1] - P[0]; d /= np.linalg.norm(d); L = np.linalg.norm(P[1] - P[0]); t = np.linspace(0, 1, 8); up_ = np.cross(np.cross(d, (0, 1., 0)), d); b.steel(tube(P[0] + np.outer(t * L, d), r * np.interp(t, [0, .72, 1], [1, .92, .10]), 9), .05, S, ink=.8); h = turned([(.0001, -.0050), (.0092, -.0044), (.0106, -.0010), (.0050, .0012)], 0, 16); a = np.degrees(np.arctan2(-d[2], d[0])); b.steel(h.rot('z', np.degrees(np.arcsin(d[1]))).rot('y', a).move(*P[0]), .03, S)
-    clout([(-.040, Y(-.040, .010) + .008, .010), (.022, Y(.022, .002) + .005, .002)]); clout([(-.030, Y(-.030, -.030) + .009, -.034), (.020, Y(.020, -.022) + .005, -.022)]); clout([(.094, .056, .012), (.052, .042, .004)], .0040)
-    r = rng(4); L = []
-    for cx, cy, cz in ((-.054, .034, -.006), (.050, .030, -.010)):
-        for _i in range(20): d = r.normal(size=3) * A((.4, .8, .8)); d[0] = np.sign(cx) * (abs(d[0]) + .7); d /= np.linalg.norm(d); p = A((cx, cy, cz)) + r.normal(size=3) * .0060; L.append(tube([p, p + d * r.uniform(.012, .019)], [.0030, .0012], 5))
-    k = add(L); k.V[:, 1] = np.maximum(k.V[:, 1], .0006); b.steel(k, .0, ('#b4b8c2', '#74706e'), ink=.35)
+    """a split block of grey magnet stone, all flat breaks and hard edges; two clout nails cling flat to it and a third stands off its end; iron filings bristle at both poles"""
+    from scipy.spatial import ConvexHull
+    P = A([(-.062, .012, -.030), (-.066, .040, .004), (-.050, .010, .034), (-.036, .066, -.020), (-.040, .064, .024), (-.020, .000, -.044), (-.026, .000, .038), (.004, .078, .004), (.022, .070, -.026), (.030, .072, .022), (.028, .000, -.046), (.034, .000, .036), (.060, .046, -.022), (.064, .040, .018), (.066, .010, -.014), (.056, .006, .024), (-.046, .034, -.046), (.012, .036, -.056), (.048, .022, -.044), (-.044, .000, -.004), (.050, .000, .000)]); h = ConvexHull(P); m = Mesh(P, h.simplices, crease=.985); top = h.equations[h.equations[:, 1] > .05]; Y = lambda x, z: float(np.min(-(top[:, 0] * x + top[:, 2] * z + top[:, 3]) / top[:, 1])); m = sub(m, 3); V = m.V; m.V = V + (noise(V * 60, 4) * .0012)[:, None] * (V - V.mean(0)) / .05; m.T = m.V.copy(); b.stone(m, ('#858892', '#565962'), shine=.7, gloss=14); S = ('#e6eaf2', '#8a5a3a')
+    def clout(p, q, r=.0046, lay=True):
+        if lay: L_ = [A((p[0] + (q[0] - p[0]) * t, 0, p[1] + (q[1] - p[1]) * t)) for t in (0, 1)]; ys = [Y(v[0], v[2]) for v in L_]; mid = Y((p[0] + q[0]) / 2, (p[1] + q[1]) / 2); lift = max(0, mid - sum(ys) / 2); a, c = L_[0] + (0, ys[0] + lift + .0085, 0), L_[1] + (0, ys[1] + lift + .0050, 0)
+        else: a, c = A(p), A(q)
+        d = c - a; L = np.linalg.norm(d); d /= L; t = np.linspace(0, 1, 8); b.steel(tube(a + np.outer(t * L, d), r * np.interp(t, [0, .72, 1], [1, .92, .10]), 9), .05, S, ink=.8); hd = turned([(.0001, -.0050), (.0096, -.0044), (.0110, -.0010), (.0050, .0012)], 0, 16); b.steel(hd.rot('z', np.degrees(np.arcsin(d[1]))).rot('y', np.degrees(np.arctan2(-d[2], d[0]))).move(*a), .03, S)
+    clout((-.036, .012), (.026, .006)); clout((-.030, -.026), (.020, -.008)); clout((.104, .054, .006), (.060, .036, .002), .0042, False); r = rng(4); L = []
+    for cx, cy, cz in ((-.060, .030, -.004), (.058, .026, -.012)):
+        for _i in range(18): d = r.normal(size=3) * A((.35, .8, .9)); d[0] = np.sign(cx) * (abs(d[0]) + .8); d /= np.linalg.norm(d); p = A((cx, cy, cz)) + r.normal(size=3) * .0070; L.append(tube([p, p + d * r.uniform(.009, .014)], [.0026, .0010], 5))
+    k = add(L); k.V[:, 1] = np.maximum(k.V[:, 1], .0006); b.dark(k, ('#80838e', '#4c4c54'), ink=.4)
