@@ -368,6 +368,9 @@ func _do_scriptorium() -> void:
 	var ks: Array = Data.WORLDS.drowned.foes
 	var o := int(d.ostia)
 	ok(count("tab:") == 6 and count("album") == 1 and _all().contains("Bestiary") and _all().contains("entries begun"), "the Codex lies open at the Bestiary, six tongues at its edge, the Album beside it")
+	ok(P.sel.get("key", "") == ks[1] and _all().contains("met 4, slain 3"), "it lies open at the foe met last")
+	P.sel = {}
+	P.refresh()
 	ok(count("slip") == 0 and _all().contains("Choose an entry"), "nothing chosen: a word of Lucan's, no slip")
 	ok(await _line(Data.ENEMIES[ks[0]].name) and _all().contains("met 2, slain 1") and _all().contains("Moves"), "an entry opens on the right-hand page")
 	ok(_all().contains("courses") and count("slip") == 1, "its courses are unknown: a slip offers a study")

@@ -7,6 +7,7 @@ extends TableView
 
 const PARTS := [["bestiary", "Bestiary"], ["ledger", "Ledger"], ["worlds", "The Worlds"], ["truth", "The Truth"], ["chronicle", "Chronicle"], ["lessons", "Tips"]]
 const KINDS := {"foe": "foe", "elite": "elite", "boss": "ruler"}
+const HEAD := "[color=#8a1a14]%s[/color]"      # a heading in an account, in red
 const TOOLED := Color("f3d9a0")
 
 var over := false            # the right-hand page shows the second part of a long account
@@ -17,6 +18,32 @@ var per := 14
 var slip := {}               # what lies on the page to be done: {name, price, off, tip, cb}
 var leaf: Leaf = null
 var _was_at := ""            # part, list page and leaf as they were drawn last
+
+## The book lies open at the foe the company met last.
+func _ready() -> void:
+	var met: Dictionary = Run.meta.get("codex", {}).get("foes", {})
+	var foes := _foes()
+	var last := ""
+	for k in met:
+		if foes.has(k) and Abbey.codex_depth(k) > 0:
+			last = k
+	if last != "":
+		sel = {"kind": "foe", "key": last}
+		page = foes.find(last)
+	super._ready()
+
+## Every foe of the worlds whose doors are open, in the order of the road.
+static func _foes() -> Array:
+	var foes := []
+	var opened: Array = Run.meta.get("doors", ["drowned"])
+	for wk in Data.STORY.order:
+		if not (opened.has(wk) or Run.all_cleared()):
+			continue
+		var w: Dictionary = Data.WORLDS[wk]
+		for k in w.foes + w.elites + w.bosses:
+			if not foes.has(k):
+				foes.append(k)
+	return foes
 
 static func goods(_kit: TableSet, _v := {}) -> Array:
 	return []                # all of it lies in the room's own picture
@@ -37,7 +64,7 @@ func goods_now() -> Array:
 		var how := "on" if i == now else ("l" if i < now else "r")
 		var w: float = T.on if i == now else T.w
 		var y: float = T.y[i]
-		var r := Rect2(float(B.x0) - w, y - 4, w - 2, float(T.h) + 8) if how == "l" else Rect2(float(B.x1) + 2, y - 4, w - 2, float(T.h) + 8)
+		var r := Rect2(float(B.x0) - float(T.wl), y - 4, float(T.wl) - 2, float(T.h) + 8) if how == "l" else Rect2(float(B.x1) + 2, y - 4, w - 2, float(T.h) + 8)
 		var key: String = PARTS[i][0]
 		var t := {"key": "tab:%s:%s" % [key, how], "place": "things", "id": "tab_%d_%s" % [i, how], "rect": r, "tongue": PARTS[i][1], "side": how}
 		if i != now:
@@ -45,6 +72,8 @@ func goods_now() -> Array:
 		else:
 			t.tip = "This part lies open."
 		out.append(t)
+	for q in ["a", "b", "c"]:          # each part has its own ivy and its own beast in the margins
+		out.append({"key": "limning:%d%s" % [now, q], "place": "things", "id": "limning_%d%s" % [now, q]})
 	var A: Dictionary = J.album
 	var ar: Array = A.rect
 	var at: Array = A.tag
@@ -70,11 +99,11 @@ func _aim(b: Button, w: Dictionary) -> void:
 	if not w.has("tongue"):
 		return
 	var lit: bool = w.side == "on"
-	var x := 10.0 if w.side == "l" else 0.0
+	var x := 6.0 if w.side == "l" else 2.0
 	var fs := 20                 # one size for the set
 	for t in PARTS:
-		fs = mini(fs, _fit_fs(t[1], float(kit.J.tabs.w) - 16.0, 20, 14))
-	var l := _lbl(w.tongue, Vector2(x, 2), Vector2(b.size.x - 10.0, b.size.y - 4), fs, UiStyle.font_sc, Color("ffe9b8") if lit else TOOLED, HORIZONTAL_ALIGNMENT_CENTER, b)
+		fs = mini(fs, _fit_fs(t[1], float(kit.J.tabs.wl) - 14.0, 20, 14))
+	var l := _lbl(w.tongue, Vector2(x, 2), Vector2(b.size.x - 8.0, b.size.y - 4), fs, UiStyle.font_sc, Color("ffe9b8") if lit else TOOLED, HORIZONTAL_ALIGNMENT_CENTER, b)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	l.add_theme_color_override("font_outline_color", Color("1c0d08"))
@@ -213,7 +242,7 @@ func _flow(paras: Array, r: Rect2, r2: Rect2, fs: int, big := 0) -> void:
 	while n > 1 and paras[n - 1] == "":
 		n -= 1
 	# a heading is not left alone at the foot
-	if n > 1 and String(paras[n - 1]).begins_with("[b]") and String(paras[n - 1]).ends_with("[/b]"):
+	if n > 1 and String(paras[n - 1]).begins_with(HEAD.left(8)):
 		n -= 1
 	var rest := paras.slice(n)
 	while not rest.is_empty() and rest[0] == "":
@@ -273,24 +302,16 @@ func _list(items: Array, y0: float, rows: int, pitch: float, label: Callable, pi
 func _page_bestiary() -> void:
 	var l := _lp()
 	var r := _rp()
-	var foes := []
-	var opened: Array = Run.meta.get("doors", ["drowned"])
-	for wk in Data.STORY.order:
-		if not (opened.has(wk) or Run.all_cleared()):
-			continue
-		var w: Dictionary = Data.WORLDS[wk]
-		for k in w.foes + w.elites + w.bosses:
-			if not foes.has(k):
-				foes.append(k)
+	var foes := _foes()
 	var seen := foes.filter(func(k): return Abbey.codex_depth(k) > 0).size()
 	_title("Bestiary", l)
 	_under("%d of %d entries begun" % [seen, foes.size()], l)
 	_list(foes, 74, 14, 40, func(k):
 		var d := Abbey.codex_depth(k)
-		return [Data.ENEMIES[k].name, INK, "%s · met %d" % [KINDS.get(Data.ENEMIES[k].get("tier", "foe"), "foe"), int(Abbey.codex_foe(k)[0])]] if d > 0 else ["· unrecorded ·", Color("6d563c"), ""],
+		return [Data.ENEMIES[k].name, INK, "%s · met %d" % [KINDS.get(Data.ENEMIES[k].get("tier", "foe"), "foe"), int(Abbey.codex_foe(k)[0])]] if d > 0 else ["· unrecorded ·", Color("513c27"), ""],
 		func(k): choose({"kind": "foe", "key": k}), func(k): return sel.get("key", "") == k)
 	if sel.get("kind", "") != "foe":
-		_quiet("Brother Lucan writes down every thing the company meets. Choose an entry.")
+		_quiet("Brother Lucan writes down everything the company meets. Choose an entry.")
 		return
 	var k: String = sel.key
 	var e: Dictionary = Data.ENEMIES[k]
@@ -301,7 +322,7 @@ func _page_bestiary() -> void:
 	var fk: Array = Abbey.codex_foe(k)
 	_title(e.name, r)
 	_under("%s · %s · met %d, slain %d" % [Data.WORLDS.get(e.world, {}).get("name", "The Crypt"), KINDS.get(e.get("tier", "foe"), "foe"), int(fk[0]), int(fk[1])], r)
-	var paras: Array = Array(_codex_moves(e, d).split("\n"))
+	var paras: Array = Array(_codex_moves(e, d).split("\n")).map(func(t): return HEAD % t if t in ["[b]Moves[/b]", "[b]Traits[/b]", "[b]Phases[/b]"] else t)
 	var foot := 620.0 if d >= 3 else 588.0
 	var tall := 0.0              # what the account leaves free goes to the drawing
 	if not over:
@@ -388,7 +409,7 @@ func _page_ledger() -> void:
 		var right := "earned"
 		if locked:
 			right = "a mystery" if t.get("mystery", false) else ("best %d / %d" if String(t.kind) == "fight" else "%d / %d") % [mini(Unlocks.progress(t), int(t.need)), int(t.need)]
-		return [Data.CARDS[id].name, Color("6d563c") if locked else INK, right],
+		return [Data.CARDS[id].name, Color("513c27") if locked else INK, right],
 		func(id): choose({"kind": "card", "id": id}), func(id): return sel.get("id", "") == id)
 	if sel.get("kind", "") != "card":
 		_quiet("Every deed of the order is written here, and what it earns. Choose a card.")
@@ -428,7 +449,7 @@ func _page_worlds() -> void:
 	_under("%d of %d cleared" % [Run.meta.get("cleared", []).size(), ws.size()], l)
 	_list(ws, 74, 15, 38, func(wk):
 		var open: bool = Run.door_open(wk)
-		return ["%s · %s" % [ROMAN[ws.find(wk)], Data.WORLDS[wk].name if open else "Sealed"], INK if open else Color("6d563c"), "cleared" if Run.meta.cleared.has(wk) else ("open" if open else "")],
+		return ["%s · %s" % [ROMAN[ws.find(wk)], Data.WORLDS[wk].name if open else "Sealed"], INK if open else Color("513c27"), "cleared" if Run.meta.cleared.has(wk) else ("open" if open else "")],
 		func(wk): choose({"kind": "world", "key": wk}), func(wk): return sel.get("key", "") == wk)
 	if sel.get("kind", "") != "world":
 		_quiet("Fifteen doors, one road. Choose a world.")
@@ -482,7 +503,7 @@ func _page_truth() -> void:
 	var cl: Array = Run.meta.get("cleared", [])
 	_title("Pages of the Truth", l)
 	_under("%d of %d written" % [ws.filter(func(k): return cl.has(k)).size(), ws.size()], l)
-	_list(ws, 74, 15, 38, func(wk): return ["Page %s" % ROMAN[ws.find(wk)], INK if cl.has(wk) else Color("6d563c"), "written" if cl.has(wk) else "blank"],
+	_list(ws, 74, 15, 38, func(wk): return ["Page %s" % ROMAN[ws.find(wk)], INK if cl.has(wk) else Color("513c27"), "written" if cl.has(wk) else "blank"],
 		func(wk): choose({"kind": "page", "key": wk}), func(wk): return sel.get("key", "") == wk)
 	if sel.get("kind", "") != "page":
 		_quiet("Every Tooth brought home, Lucan writes one sentence more.")
@@ -531,7 +552,7 @@ func _page_lessons() -> void:
 	Ink.choice_row(words, Vector2(lx + lw + 12.0, l[1] + 62), [[true, "on", "Each tip plays once, when its moment comes."], [false, "off", "When off, no tip plays."]], on, func(v): Tutor.set_enabled(v); refresh(), 21, false, "·")
 	_list(ids, 108, 13, 40, func(id):
 		var t := Tutor.lesson_of(id)
-		return [t.get("title", id), INK if Tutor.is_done(id) else Color("6d563c"), t.get("group", "")],
+		return [t.get("title", id), INK if Tutor.is_done(id) else Color("513c27"), t.get("group", "")],
 		func(id): choose({"kind": "lesson", "id": id}), func(id): return sel.get("id", "") == id)
 	if sel.get("kind", "") != "lesson":
 		_quiet("Every tip, at more length. Choose one.")
