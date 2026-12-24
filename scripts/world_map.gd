@@ -7,7 +7,9 @@ extends RefCounted
 
 const DIR := "res://assets/art/map/worlds/"
 const MARKS := "res://assets/art/map/marks/"
-const MARK_IDS := ["start", "combat", "elite", "event", "merchant", "shrine", "camp", "hidden", "waypoint", "boss", "compass", "pennant", "cloud1", "cloud2", "cloud3", "blot1", "blot2", "blot3", "rub", "stroke"]
+const MARK_IDS := ["start", "combat", "elite", "event", "merchant", "shrine", "camp", "hidden", "waypoint", "boss", "compass", "here", "cloud1", "cloud2", "cloud3", "blot1", "blot2", "blot3", "rub", "stroke"]
+## Rulers of whom only a part is drawn on the map (a share of the picture): the Cold Star, without the camp under it, and with rays.
+const CROP := {"cold_star": Rect2(0.045, 0.079, 0.895, 0.69)}
 const TABLE := Rect2(-400, -120, 2400, 1240)
 
 static var _data := {}
@@ -95,14 +97,17 @@ static func burn_x(line: Array, y: float) -> float:
 			return lerpf(line[i][1], line[i + 1][1], clampf(inverse_lerp(line[i][0], line[i + 1][0], y), 0.0, 1.0))
 	return line[line.size() - 1][1]
 
-static func _mat(k: Dictionary, figure := false) -> ShaderMaterial:
+static func _mat(k: Dictionary, figure := "") -> ShaderMaterial:
 	var id := "%s%s" % [k.ink + k.fill + k.red, figure]
 	if not _mats.has(id):
 		var m := ShaderMaterial.new()
-		m.shader = load("res://shaders/map_figure.gdshader" if figure else "res://shaders/map_mark.gdshader")
+		m.shader = load("res://shaders/map_figure.gdshader" if figure != "" else "res://shaders/map_mark.gdshader")
 		m.set_shader_parameter("ink", Color(k.ink))
-		if figure:
+		if figure != "":
 			m.set_shader_parameter("wash", Color(k.fill).lerp(Color(k.wash), 0.25))
+			var tones: Array = (data().get("rulers", {}) as Dictionary).get(figure, [0.13, 0.34])
+			m.set_shader_parameter("low", float(tones[0]))
+			m.set_shader_parameter("high", float(tones[1]))
 		else:
 			for q in ["fill", "red", "wash"]:
 				m.set_shader_parameter(q, Color(k[q]))
@@ -137,7 +142,7 @@ static func _mark(parent: Node, id: String, c: Vector2, px: float, k: Dictionary
 	t.material = _mat(k)
 	return t
 
-static func _word(ui, text: String, r: Rect2, fs: int, k: Dictionary, col: String, parent: Node) -> Label:
+static func _word(ui, text: String, r: Rect2, fs: int, k: Dictionary, parent: Node) -> Label:
 	# a long name breaks where its two lines come out most alike
 	var f: FontFile = UiStyle.font_sc
 	var wide := func(s: String) -> float: return f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
@@ -148,26 +153,30 @@ static func _word(ui, text: String, r: Rect2, fs: int, k: Dictionary, col: Strin
 			var two := [" ".join(words.slice(0, i)), " ".join(words.slice(i))]
 			if lines.size() == 1 or maxf(wide.call(two[0]), wide.call(two[1])) < maxf(wide.call(lines[0]), wide.call(lines[1])):
 				lines = two
-	var l: Label = ui._lbl("\n".join(lines), r.position, r.size, fs, f, Color(k[col]), parent)
+	var l: Label = ui._lbl("\n".join(lines), r.position, r.size, fs, f, Color(k.fill), parent)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	if bool(k.get("light", false)) or k.has("bands"):
-		# dark words get lost on cloth and stone: they are lettered light on a stroke of the map's own ink, a stroke a line
-		l.add_theme_color_override("font_color", Color(k.fill))
-		for i in lines.size():
-			var w: float = wide.call(lines[i]) + 34.0
-			var h: float = l.get_line_height()
-			var st := _pic(parent, tex(MARKS + "stroke.webp"), Rect2(r.position + Vector2((r.size.x - w) / 2.0, i * h + 1.0), Vector2(w, h - 1.0)), Color(Color(k.ink), 0.92))
-			parent.move_child(st, l.get_index())
-		return l
-	l.add_theme_color_override("font_outline_color", Color(Color(k.halo), 0.9))
-	l.add_theme_constant_override("outline_size", 6)
+	# words get lost on cloth, leaf and stone: they are lettered light on a stroke of the map's own ink, a stroke a line
+	l.add_theme_color_override("font_color", Color(k.fill))
+	for i in lines.size():
+		var w: float = wide.call(lines[i]) + 34.0
+		var h: float = l.get_line_height()
+		var st := _pic(parent, tex(MARKS + "stroke.webp"), Rect2(r.position + Vector2((r.size.x - w) / 2.0, i * h + 1.0), Vector2(w, h - 1.0)), Color(Color(k.ink), 0.92))
+		parent.move_child(st, l.get_index())
 	return l
+
+## Where a name is lettered under its room.
+static func _name_box(c: Vector2) -> Rect2:
+	return Rect2(c + Vector2(-85, 50), Vector2(170, 44))
 
 static func rect(a: Array) -> Rect2:
 	return Rect2(a[0], a[1], a[2], a[3])
 
 static func place(n: Dictionary) -> Vector2:
 	return Vector2(150 + n.layer * (1300.0 / (Run.layers() - 1)), 116 + n.x * 790)
+
+## How much smaller the marks are where the columns stand close (the Long Road's twenty), so that no room touches the next.
+static func crowd() -> float:
+	return clampf(1300.0 / (Run.layers() - 1) / 90.0, 0.78, 1.0)
 
 ## Everything that lies on the table for this world, in `chart`; `ui` is the run's screen (RunUI), which keeps the pen's progress.
 static func lay(ui, chart: Control, wk: String, fresh: bool) -> void:
@@ -182,7 +191,7 @@ static func lay(ui, chart: Control, wk: String, fresh: bool) -> void:
 		var n: Dictionary = nodes[id]
 		var c := place(n)
 		var known: bool = n.revealed or n.visited
-		_at(chart, "rub", c, (156.0 if nexts.has(id) else 132.0) if known else 100.0, Color(Color(inks(wk, c).rub), 0.80 if known else 0.24 if bool(of(wk).light) else 0.42))
+		_at(chart, "rub", c, ((160.0 if nexts.has(id) else 140.0) if known else 112.0) * crowd(), Color(Color(inks(wk, c).rub), 0.88 if known else 0.62))
 	# a warm light under the rooms one may enter now, slowly breathing
 	var glow := Control.new()
 	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -190,7 +199,9 @@ static func lay(ui, chart: Control, wk: String, fresh: bool) -> void:
 	for id in nexts:
 		var c := place(nodes[id])
 		var k := inks(wk, c)
-		_at(glow, "rub", c, 182.0, Color(Color(k.red).lerp(Color("d08a40"), 0.35), 0.46))
+		_at(glow, "rub", c, 182.0 * crowd(), Color(Color(k.red).lerp(Color("d08a40"), 0.35), 0.46))
+	if nodes.has(at):      # and the light of the company's lantern where it stands
+		_at(glow, "rub", place(nodes[at]), 216.0 * crowd(), Color(1.0, 0.76, 0.30, 0.62))
 	if not UiStyle.reduced_motion():
 		var br := glow.create_tween().set_loops()
 		br.tween_property(glow, "modulate:a", 0.45, 1.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -199,7 +210,11 @@ static func lay(ui, chart: Control, wk: String, fresh: bool) -> void:
 	roads.size = ui.size
 	roads.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	chart.add_child(roads)
-	roads.draw.connect(func(): _roads(ui, roads, wk, nodes, nexts, at))
+	var ways := {}      # each road's line, found once: the pen draws this again every frame as it goes
+	for id in nodes:
+		for l in nodes[id].links:
+			ways[String(id) + String(l)] = way(ui, nodes, String(id), String(l))
+	roads.draw.connect(func(): _roads(ui, roads, wk, nodes, nexts, at, ways))
 	ui._start_quill(roads)
 	if ui._lock():
 		ui._lay_ink(chart)
@@ -262,7 +277,7 @@ static func _strokes(cv: Control, wk: String, p: PackedVector2Array, col: String
 	for x in out:
 		cv.draw_polyline(x, Color(Color((road_inks(wk, x[0]) if col == "road" else inks(wk, x[0]))[col]), a), w, true)
 
-static func _roads(ui, cv: Control, wk: String, nodes: Dictionary, nexts: Array, at: String) -> void:
+static func _roads(ui, cv: Control, wk: String, nodes: Dictionary, nexts: Array, at: String, ways: Dictionary) -> void:
 	var open_ones := []
 	for id in nodes:
 		var n: Dictionary = nodes[id]
@@ -270,7 +285,7 @@ static func _roads(ui, cv: Control, wk: String, nodes: Dictionary, nexts: Array,
 		for l in n.links:
 			var m: Dictionary = nodes[l]
 			var known: bool = seen and (m.revealed or m.visited)
-			var p: PackedVector2Array = ui._road(place(n), place(m), String(id) + String(l), 44.0 if known else 32.0, 15.0)
+			var p: PackedVector2Array = ways[String(id) + String(l)]
 			if n.visited and m.visited:
 				if l == at and ui._quill < 1.0:
 					var part := p.slice(0, int(max(2.0, p.size() * ui._quill)))
@@ -290,8 +305,94 @@ static func _roads(ui, cv: Control, wk: String, nodes: Dictionary, nexts: Array,
 	var fr: float = clamp((ui._quill - 0.55) / 0.45, 0.0, 1.0)
 	for id in nexts:
 		var c := place(nodes[id])
-		var p: PackedVector2Array = ui._ring_line(c, 47.0, String(id), fr)
+		var p: PackedVector2Array = ui._ring_line(c, 47.0 * crowd(), String(id), fr)
 		_line(cv, p, inks(wk, c), "red", 5.0, 1.0, 3.0, 0.95)
+
+## The line of one road, from room a to room b.
+static func way(ui, nodes: Dictionary, a: String, b: String) -> PackedVector2Array:
+	var n: Dictionary = nodes[a]
+	var m: Dictionary = nodes[b]
+	var known: bool = (n.revealed or n.visited) and (m.revealed or m.visited)
+	return _round(ui._road(place(n), place(m), a + b, (44.0 if known else 32.0) * crowd(), 15.0), nodes, a, b)
+
+## A road goes round any room it does not lead to, and stops short of a name; else it would tell the company a wrong way.
+## Where the columns stand close (the long road of two worlds) there is less room to give, so it asks for less.
+static func _round(line: PackedVector2Array, nodes: Dictionary, a: String, b: String) -> PackedVector2Array:
+	var best := line
+	var free := _nearest(line, nodes, a, b)
+	for berth in [56.0, 50.0, 42.0, 34.0, 27.0]:
+		if free >= berth - 4.0:
+			break
+		for wide in [5200.0, 2200.0, 900.0]:
+			var p := _bend(line.duplicate(), nodes, a, b, berth, wide)
+			var d := _nearest(p, nodes, a, b)
+			if d > free + 1.0:
+				free = d
+				best = p
+			if free >= berth - 4.0:
+				break
+	for id in [a, b]:
+		var m: Dictionary = nodes[id]
+		if (m.revealed or m.visited) and (m.type == "boss" or m.get("final", false)):
+			best = _short_of(best, _name_box(place(m)).grow(10.0), id == a)
+	return best
+
+static func _nearest(p: PackedVector2Array, nodes: Dictionary, a: String, b: String) -> float:
+	var d := 9999.0
+	for id in nodes:
+		if id != a and id != b:
+			var c := place(nodes[id])
+			for i in p.size() - 1:
+				d = minf(d, Geometry2D.get_closest_point_to_segment(c, p[i], p[i + 1]).distance_to(c))
+	return d
+
+static func _bend(p: PackedVector2Array, nodes: Dictionary, a: String, b: String, berth: float, wide: float) -> PackedVector2Array:
+	var n := p.size()
+	for turn in 6:
+		var moved := false
+		for id in nodes:
+			if id == a or id == b:
+				continue
+			var c := place(nodes[id])
+			var at := 0
+			for i in range(1, n):
+				if p[i].distance_squared_to(c) < p[at].distance_squared_to(c):
+					at = i
+			var away := p[at] - c
+			var d := away.length()
+			if at == 0 or at == n - 1 or d >= berth - 0.5:
+				continue
+			var nrm := (p[mini(n - 1, at + 1)] - p[maxi(0, at - 1)]).normalized().orthogonal()
+			if nrm.dot(away) < 0.0 or (d < 2.0 and hash(id) % 2 == 0):
+				nrm = -nrm
+			var from := p[at]
+			for i in range(1, n - 1):
+				var s := p[i].distance_to(from)
+				p[i] += nrm * (berth - d) * exp(-s * s / wide) * smoothstep(0.0, 30.0, minf(p[i].distance_to(p[0]), p[i].distance_to(p[n - 1])))
+			moved = true
+		if not moved:
+			break
+	return p
+
+## Cut where it meets the name; a road that would be all but lost goes up beside it.
+static func _short_of(p: PackedVector2Array, box: Rect2, leaves: bool) -> PackedVector2Array:
+	if leaves:
+		p.reverse()
+	var out := PackedVector2Array()
+	var long := 0.0
+	for i in p.size():
+		if box.has_point(p[i]):
+			break
+		if i > 0:
+			long += p[i].distance_to(p[i - 1])
+		out.append(p[i])
+	if out.size() < p.size() and long < 24.0:
+		out = PackedVector2Array()
+		for q in p:
+			out.append(Vector2(box.position.x - 1.0, q.y) if box.has_point(q) else q)
+	if leaves:
+		out.reverse()
+	return out
 
 static func _solid(cv: Control, wk: String, p: PackedVector2Array) -> void:
 	var from := 0
@@ -311,7 +412,7 @@ static func _room(ui, chart: Control, wk: String, id: String, n: Dictionary, nex
 	var gone: bool = n.visited and id != at
 	if known:
 		# its blot: the mark is painted light on a pool of the map's own ink, so it stands before the land on any stuff
-		var px := (112.0 if big else 100.0) + (6.0 if live else 0.0)
+		var px := ((112.0 if big else 100.0) + (6.0 if live else 0.0)) * crowd()
 		var bl := _at(chart, "blot%d" % (1 + absi(h) % 3), c, px, Color(Color(k.ink), 0.34 if gone else 1.0 if live or id == at else 0.90))
 		bl.pivot_offset = bl.size / 2.0
 		bl.rotation = (absi(h) / 7 % 62) / 10.0
@@ -322,27 +423,45 @@ static func _room(ui, chart: Control, wk: String, id: String, n: Dictionary, nex
 	b.material = _mat(k)
 	b.ignore_texture_size = true
 	b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-	var s := 48.0 if not known else 82.0 if big else 74.0 if live or id == at else 66.0
+	var s := (52.0 if not known else 82.0 if big else 74.0 if live or id == at else 66.0) * crowd()
 	b.size = Vector2(s, s)
 	b.position = c - b.size / 2.0
 	b.pivot_offset = b.size / 2.0
 	b.focus_mode = Control.FOCUS_NONE
 	b.disabled = not live
-	b.modulate.a = 0.55 if gone else 0.78 if not known else 1.0
+	b.modulate.a = 0.55 if gone else 0.92 if not known else 1.0
 	ui._room_button(b, id, n, ruler, live)
 	chart.add_child(b)
+	if id == at:      # its lantern, lit, in colours no other mark has; the room's own sign waits beneath
+		b.modulate.a = 0.0
+		_at(chart, "here", c, 118.0 * crowd())
 	if known and n.get("final", false):
-		_word(ui, String(n.final_name), Rect2(c + Vector2(-85, 50), Vector2(170, 44)), 18, k, "redt", chart)
+		_word(ui, String(n.final_name), _name_box(c), 18, k, chart)
 	if n.type == "boss" and known:
 		var fp := "res://assets/art/rigs_li/%s/full.webp" % ruler
 		if ruler != "" and ResourceLoader.exists(fp):
 			_at(chart, "rub", c + Vector2(0, -112), 176, Color(Color(k.rub), 0.72))
-			var fig := _pic(chart, load(fp), Rect2(c + Vector2(-65, -182), Vector2(130, 130)))
+			var pic: Texture2D = load(fp)
+			if CROP.has(ruler):
+				var part := AtlasTexture.new()
+				part.atlas = pic
+				part.region = Rect2(pic.get_size() * (CROP[ruler] as Rect2).position, pic.get_size() * (CROP[ruler] as Rect2).size)
+				pic = part
+			var fig := _pic(chart, pic, Rect2(c + Vector2(-65, -182), Vector2(130, 130)).grow(26.0 if CROP.has(ruler) else 0.0))
+			if CROP.has(ruler):
+				fig.position.y -= 14.0
+				var rays := Control.new()
+				rays.position = fig.position + fig.size / 2.0
+				rays.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				rays.draw.connect(func():
+					for i in 26:
+						var a := i / 26.0 * TAU + sin(i * 7.3) * 0.05
+						var u := Vector2(cos(a), sin(a))
+						rays.draw_colored_polygon(PackedVector2Array([u.rotated(-0.045) * 64.0, u.rotated(0.045) * 64.0, u * (80.0 + 13.0 * absf(sin(i * 2.1)))]), Color(k.ink)))
+				chart.add_child(rays)
 			fig.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			fig.material = _mat(k, true)
-		_word(ui, Data.ENEMIES[ruler].name if ruler != "" and Data.ENEMIES.has(ruler) else "The ruler", Rect2(c + Vector2(-85, 50), Vector2(170, 44)), 18, k, "redt", chart)
-	if id == at:
-		_mark(chart, "pennant", c + Vector2(44, -48), 62, k)
+			fig.material = _mat(k, ruler)
+		_word(ui, Data.ENEMIES[ruler].name if ruler != "" and Data.ENEMIES.has(ruler) else "The ruler", _name_box(c), 18, k, chart)
 
 ## The key along the foot: every sign as it stands on the map, on its own small blot.
 static func _key(ui, chart: Control, wk: String) -> void:

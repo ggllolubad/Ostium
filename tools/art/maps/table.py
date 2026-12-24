@@ -12,7 +12,7 @@ P = dict(
 LIGHT = 'baths foundry fleet rime hive silence pyre sky'.split(); OPEN = dict(baths='wipe', pits='wipe', fleet='wipe', sky='turn', foundry='turn')
 FILM = dict(baths=['e8e4e0', 'b8aca6'], pits=['8a8478', '4c4a46'], fleet=['f4fafc', 'b4ccd6'])
 BURN = [[y, round(1010 + 46 * __import__('math').sin(y / 74.) + 30 * __import__('math').sin(y / 31. + 1) - (y - 500) * .16, 1)] for y in range(100, 921, 20)]
-SHIFT = dict(coast=[(-80, 60), (0, 10)], foundry=[(-15, 0), (0, 32)], pits=[(0, 0), (28, 40)], barrow=[(0, 0), (0, 70)], garden=[(0, 0), (-20, -210)], mire=[(-16, -10), (16, 4)], spire=[(0, 0), (42, 8)], hive=[(0, -62), (0, 0)], fleet=[(-8, 0), (0, 0)])      # clear of the marks, the ruler's name and the key
+SHIFT = dict(baths=[(-30, 78), (0, 0)], coast=[(-80, 60), (0, 10)], foundry=[(-15, 0), (0, 32)], pits=[(0, 0), (28, 40)], barrow=[(0, 0), (0, 70)], garden=[(0, 0), (-20, -210)], mire=[(-16, -10), (16, 4)], spire=[(0, 0), (42, 8)], hive=[(0, -62), (0, 0)], fleet=[(-8, 0), (0, 0)])      # clear of the marks, the ruler's name and the key
 out = {'wipe': [[60, 250], [780, 190], [1540, 240], [1500, 400], [800, 420], [70, 440], [110, 610], [820, 600], [1540, 620], [1480, 800], [760, 810], [60, 800]], 'worlds': {}}
 for w, p in P.items():
     d = C(p); d['light'] = w in LIGHT; d['open'] = OPEN.get(w, 'unroll'); o = old.get('worlds', {}).get(w, {})
@@ -25,4 +25,10 @@ for w, p in P.items():
             os.remove(q)
             if k == 'things': d[k] = [[r[0] + a, r[1] + b, r[2], r[3]] for r, (a, b) in zip(d[k], SHIFT.get(w, [(0, 0)] * 2))]
     out['worlds'][w] = d
+# where each ruler's darks end and lights begin, so that every one comes out in three tones of ink (map_figure.gdshader)
+import numpy as np; from PIL import Image; R = os.path.dirname(F) + '/../'; out['rulers'] = {}
+for w, v in json.load(open(R + 'data/worlds.json')).get('worlds', json.load(open(R + 'data/worlds.json'))).items():
+    for b in (v.get('bosses') or []) if isinstance(v, dict) else []:
+        q = R + f'assets/art/rigs_li/{b}/full.webp'
+        if os.path.exists(q): im = Image.open(q).convert('RGBA'); im.thumbnail((300, 300)); z = np.asarray(im).astype(float) / 255; g = (z[..., :3] @ [.3, .59, .11])[z[..., 3] > .6]; lo, hi = max(.06, np.percentile(g, 34)), np.percentile(g, 72); out['rulers'][b] = [round(float(lo), 3), round(float(max(hi, lo + .05)), 3)]
 json.dump(out, open(F, 'w'), indent=1); print(len(out['worlds']), [w for w, d in out['worlds'].items() if not d['rect'] or len(d['things']) != 2])

@@ -25,6 +25,8 @@ func _initialize() -> void:
 			continue
 		m.run_ui.visible = true
 		m.run_ui.hub_world = w
+		if OS.get_environment("SHAPE") != "":      # road, purge, delve, escort
+			m.run_ui.hub_obj = OS.get_environment("SHAPE")
 		SaveIO.remove(Run.meta_path())
 		Run.meta_load()
 		var coms: Array = Data.COMMISSIONS.get(w, [])
