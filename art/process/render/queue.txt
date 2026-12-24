@@ -6,5 +6,4 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd inf5_look env SHOP=infirmarium bash art/process/render/film.sh stills tests/table_look.gd inf5_look 1920x1200 1280x800 1920x1080:vulkan
-look gate infgate2
+figures --px 1.5 the_broadside
