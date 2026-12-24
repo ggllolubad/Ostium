@@ -44,7 +44,7 @@ function elementalist() {
     const top = [[100, 772], [150, 762], [196, 758], [240, 760], [280, 755], [320, 742], [360, 738], [404, 742], [414, 738]], bot = [[414, 800], [360, 790], [300, 800], [100, 802]]; f.flat([...top, ...bot], '#241a14', { op: 0.34 }); f.line(top, 2.6, INK, { op: 0.5 }); f.line(top, 1.3, '#7d6a4a', { op: 0.75, dash: '5 3.4' });
     for (const [x, y, r, i, sq, a] of [[158, 775, 8, 0, 0.9, 0.3], [212, 774, 9, 1, 0.8, 0], [256, 773, 9, 2, 0.8, -0.1], [312, 762, 10, 3, 0.9, -0.2], [358, 754, 9.5, 4, 0.8, 0], [394, 756, 8.5, 5, 0.5, 0.1]]) mark(f, [x, y], r, i, sq, a); });
   H.seat(body).put('torso', 5); f.bone('torso');
-  { const b = [BP([207, 442]), BP([244, 452]), BP([290, 453]), BP([322, 448])]; R.rope(f, b, 9, '#8a7552', { cast: true }); R.clip(f, poly(BP, [[262, 436], [312, 436], [312, 474], [262, 474]]), () => H.seat(body).put('torso', 7, 11)); }
+  { const b = [BP([188, 434]), BP([207, 442]), BP([244, 452]), BP([290, 453]), BP([326, 447]), BP([350, 438])]; R.clip(f, [BP([196, 380]), BP([199, 420]), BP([206, 460]), [180, 700], [200, 760], [300, 740], [309, 704], [303, 672], [300, 640], BP([300, 380])], () => R.rope(f, b, 9, '#8a7552', { cast: true })); { const q = [[306, 640], [310, 672], [309, 706], [303, 734]]; f.stroke(q.map(v => add(v, [-5, 2])), 9, '#1a1410', { op: 0.5 }); f.stroke(q, 5, INK, { op: 0.85 }); f.stroke(q.map(v => add(v, [5, 0])), 5, '#b8ac94', { op: 0.5 }); } R.clip(f, poly(BP, [[262, 436], [312, 436], [312, 474], [262, 474]]), () => H.seat(body).put('torso', 7, 11)); }
   // the ring of the six courses, slid down on its cord
   { const c = [252, 726]; f.bone('ring'); f.line([BP([297, 456]), [250, 700], c], 2.6, INK); f.line([BP([297, 456]), [250, 700], c], 1.4, '#a08c62'); R.clip(f, ell(add(c, [0, 14]), 19, 19, 0, 20), () => H.seat({ at: [297, 616], to: add(c, [0, 14]), turn: 0 }).put('ring', 7)); }
   // the book, shut, stood on the thighs against the belly
@@ -63,16 +63,19 @@ const written = (far, LU, LF) => ({ pu, pv, h }) => { const K = [ink6[0], '#5f88
 function catalyst() {
   const f = base(722), T = n => n + 722, st = path('catalyst'), P0 = [266, 486], body = { at: P0, to: [212, 742], turn: 25 }, H = R.from(f, st, body), BP = R.where(body), nk = BP([300.8, 261.7]), head = { at: [300.8, 261.7], to: nk, turn: 38 };
   const ST = { HN: [247, 486], KN: [221, 630], AN: [214, 754], HF: [294, 486], KF: [354, 622], AF: [356, 752] };
-  const J = { P: [212, 742], W: BP([267, 450]), neck: nk, SN: BP([257.4, 292]), SF: add(BP([320, 298]), [-6, 2]), HN: [222, 744], KN: [340, 694], AN: [398, 762], HF: [232, 740], KF: [380, 704], AF: [430, 756] };
+  const J = { P: [212, 742], W: BP([267, 450]), neck: nk, SN: BP([257.4, 292]), SF: add(BP([320, 298]), [-6, 2]), HN: [222, 744], KN: [340, 694], AN: [398, 754], HF: [232, 740], KF: [380, 700], AF: [430, 750] };
   J.EN = [324, 646]; J.WN = [406, 662]; J.EF = [402, 632]; J.WF = [470, 660];
   joints(f, J); f.joint('spark', [452, 622], 'hand_n');
   R.onGround(f, [[164, 290], [372, 492]], 790, { reach: 60 });
   const leg = (s, t, o, a) => { const c = s.toUpperCase(); U.limbTo(f, H, 'shin_' + s, [o.s], ST['K' + c], ST['A' + c], J['K' + c], J['A' + c]); U.stamp(H, 'foot_' + s, [o.f], ST['A' + c], J['A' + c], a); U.limbTo(f, H, 'thigh_' + s, t, ST['H' + c], ST['K' + c], J['H' + c], J['K' + c], { k: o.k || 1 }); };
   { const i0 = f.out.length; T2.bareArm(f, J.SF, J.EF, J.WF, [38, 34, 26, 31, 17], mix(skinL, '#3a2438', 0.14), ['upperarm_f', 'forearm_f'], split, side, { swell: true, after: written(true, 100, { f, l: 80 }) }); void i0; }
   { const i0 = f.out.length; leg('f', [6], { s: 5, f: 2 }, -14); shade(f, i0, 0.2); }
-  f.bone('pelvis'); f.part([[166, 722], [208, 712], [256, 716], [276, 744], [268, 776], [238, 790], [194, 790], [170, 778], [158, 748]], { fill: '#5e5244', tex: T('weave'), texOp: 0.4, cast: false }); T2.fold(f, [[180, 736], [190, 760], [218, 782]], 6, '#5e5244');
+  f.bone('pelvis'); f.part([[176, 716], [208, 704], [250, 712], [272, 742], [264, 774], [240, 789], [198, 791], [174, 782], [164, 752]], { fill: '#6e6250', tex: T('weave'), texOp: 0.4, cast: false, shade: 0.3 });
   H.seat(body).put('torso', 11); f.bone('torso'); R.clip(f, poly(BP, [[190, 400], [345, 400], [345, 490], [325, 490], [300, 480], [190, 480]]), () => H.seat(body).put('torso', 12));
-  leg('n', [9], { s: 8, f: 3 }, -8);
+  leg('n', [9], { s: 8, f: 3, k: 0.72 }, 0);
+  // seat and thigh are one: the line between them is a crease that runs out; the purple sash goes round over the root of the thigh, the copper disc on its cord
+  f.bone('pelvis'); f.flat([[196, 722], [226, 712], [246, 730], [238, 762], [212, 774], [190, 752]], '#6e6250', { op: 0.92 }); f.flat([[196, 722], [226, 712], [246, 730], [238, 762], [212, 774], [190, 752]], `url(#weave${f.o.seed})`, { op: 0.4 }); T2.fold(f, [[190, 742], [214, 752], [248, 744]], 6, '#6e6250'); T2.fold(f, [[186, 760], [212, 768], [240, 762]], 5, '#6e6250');
+  { const sh = [[170, 688], [190, 708], [218, 716], [248, 706], [276, 690], [296, 682]]; U.soft(f, sh.map(q => add(q, [2, 12])).concat(sh.slice().reverse()), 0.45, 3); U.band(f, sh, [17, 20, 21, 18, 11, 3], '#4a3870', { folds: [0.26, 0, -0.26] }); f.line([[232, 720], [246, 734], [254, 744]], 2.6, INK); f.line([[232, 720], [246, 734], [254, 744]], 1.3, '#a08c62'); R.clip(f, ell([256, 752], 19, 19, 0, 20), () => H.seat({ at: [327, 532], to: [256, 752], turn: 0 }).put('ring', 12)); }
   // the tails of the girdle and the ring, on the ground by the hip
   { const a = BP([214, 456]); U.band(f, [a, [180, 716], [172, 750], [150, 776], [126, 786]], [7, 9, 10, 9, 8], '#8e1f17'); }
   H.seat(head).put('head', 13); lidDown(f, head, [312.3, 226.1], 0.04, 94, 0.42, mix(skinL, '#8a4a30', 0.45));
@@ -88,13 +91,13 @@ function catalyst() {
 // ---- THE PRISMATIC: still on their feet, all the weight on the staff, both hands high on it; one boot rests on the other and the star cloak hangs to the ground. The light in the rings burns low
 function prismatic() {
   const f = base(725), st = path('prismatic'), P0 = [266, 486], body = { at: P0, to: [250, 494], turn: 7 }, H = R.from(f, st, body), BP = R.where(body), nk = BP([329, 280]), head = { at: [329, 280], to: nk, turn: 17 };
-  const J = { P: [250, 494], W: BP([264.5, 449.7]), neck: nk, SN: BP([277, 293]), SF: BP([334, 319]), HN: BP([247, 487]), KN: [246, 628], AN: [292, 736], HF: BP([294, 484]), KF: [288, 630], AF: [262, 752] };
+  const J = { P: [250, 494], W: BP([264.5, 449.7]), neck: nk, SN: BP([277, 293]), SF: BP([334, 319]), HN: BP([247, 487]), KN: [246, 628], AN: [322, 727], HF: BP([294, 484]), KF: [288, 630], AF: [262, 752] };
   const X = 440, hn = [X, 352], hf = [X, 306]; J.EN = [350, 382]; J.WN = [403, 360]; J.EF = [370, 386]; J.WF = [402, 326];
   joints(f, J); f.joint('back', BP([223, 309.5]), 'torso').joint('staff', [X, 789], null).joint('skirt', J.W, 'pelvis');
-  R.onGround(f, [[164, 268], [240, 322], [328, 362], [X - 7, X + 7]], 790, { reach: 60 });
+  R.onGround(f, [[164, 268], [240, 322], [328, 352], [X - 7, X + 7]], 790, { reach: 60 });
   const wF = wideArm(f, 'f', J.SF, J.EF, J.WF, woolD, [38, 38, 34, 32, 30], mix(skin, '#3a2a30', 0.14), { t: 0.6, fw: 22 }); wF();
   { const i0 = f.out.length; U.stamp(H, 'foot_f', [1], [356, 752], J.AF, 0); shade(f, i0, 0.24); }
-  U.stamp(H, 'foot_n', [2], [214, 754], J.AN, 34);
+  U.stamp(H, 'foot_n', [2], [214, 754], J.AN, 50);   // on its toe, beyond the other boot
   H.seat(body).put('torso', 3).put('skirt', 4).put('torso', 5, 6);
   // the staff, planted; the rings' heart is down to an ember
   U.stamp(H, 'staff', [10], [324.5, 786.2], [X, 789], -10.93); { const c = R.where({ at: [324.5, 786.2], to: [X, 789], turn: -10.93 })([455.4, 108.7]); f.flat(ell(c, 15, 15, 0, 20), '#1a1216', { op: 0.42 }); glow(f, c, 15, EMBER, 0.55); f.flat(ell(c, 3, 3, 0, 10), '#ffc27a'); }
@@ -119,7 +122,9 @@ function accumulator() {
   R.onGround(f, [[78, 214], [200, 300], [312, 384], [384, 452], [462, 512]], 790, { reach: 56 });
   // the vessel in its frame, stood on its shelf's feet; it leans a hair away from the back that leans on it
   const S = B.spine(add(add(P0, rot(sub([312, 280], P0), 0.28)), [-4, 14]), add(add(P0, rot(sub([256, 362], P0), 0.28)), [-30, -6]), P0, 94), vf = E.frame(S.at(-1.12, 0.42), Math.PI / 2 + 0.3, 1.12), tk = { at: vf([[134, 0]])[0], to: [146, 789], turn: -21 }, V = q => R.where(tk)(vf([q])[0]);
-  U.stamp(H, 'back', [0], tk.at, tk.to, tk.turn);
+  R.clip(f, 'M0,0H600V791H124V772H100V791H0Z', () => U.stamp(H, 'back', [0], tk.at, tk.to, tk.turn));
+  // the brush on its cord has come to rest on the floor, its hair bent against it
+  { const a = [110, 768], b = [117, 779]; f.line([a, b], 7, INK, { straight: true }); f.line([a, b], 4.2, '#c87a3a', { straight: true }); f.part([[112, 776, 1], [122, 774, 1], [131, 782], [143, 787], [146, 790, 1], [124, 790], [114, 785]], { fill: '#3a3430', shade: 0.4, inkW: 1.3, inkHeavy: 2.2, cast: false }); for (const q of [[[118, 778], [126, 784], [138, 788]], [[116, 781], [124, 787], [131, 789]]]) f.line(q, 0.9, '#8a7e70', { op: 0.8 }); }
   // the shade of the body on the brass
   U.soft(f, [[196, 548], [226, 560], [222, 660], [214, 730], [188, 730], [184, 640]], 0.5, 5);
   // far arm along the raised thigh; far leg
@@ -151,6 +156,8 @@ function accumulator() {
   T2.setSleeve(f, J.SN, J.EN, lerp(J.EN, J.WN, 0.94), [48, 50, 40, 36, 28], '#6a5a48', ['upperarm_n', 'forearm_n'], split, side, { full: 0.5 });
   { const a = J.EN, b = J.WN; f.bone('forearm_n'); f.part(plate(a, b, 0.42, 0.98, 36, 31), { fill: '#7a4a24', shade: 0.4, tex: T('mottle'), texOp: 0.4 }); for (let i = 0; i < 7; i++) f.line([lp(a, b, 0.5 + i * 0.055, -16), lp(a, b, 0.52 + i * 0.055, 0), lp(a, b, 0.5 + i * 0.055, 16)], 1.8, i % 2 ? '#c87a34' : '#e0a050', { op: 0.9 }); for (const t of [0.44, 0.94]) { const l = [lp(a, b, t, -18), lp(a, b, t + 0.03, 0), lp(a, b, t, 18)]; f.line(l, 7, INK); f.line(l, 4.6, '#b8943e'); f.line(l.map(q => add(q, [-1, -1])), 1.1, '#fff0c0', { op: 0.7 }); } }
   H.seat(body).put('torso', 19);
+  // the two last fingers lie over the end of the hose
+  f.bone('hand_n'); R.clip(f, ell([146, 526], 13, 12, 0.3, 16), () => hand(f, J.WN, { side: 'R', L: 74, dir: -112, back: 8, skin, inks: NEAR, flex: [[4, 6, 4], [3, 6, 4], [4, 7, 4], [6, 8, 5]], spread: 10, thumb: { a: 56, t: 8, b1: 6, b2: 4 }, seam: false }));
   return f;
 }
 module.exports = { heroes: [

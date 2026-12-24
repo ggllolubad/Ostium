@@ -24,6 +24,7 @@ function wideArm(f, s, S, El, W, ws, o = {}) {
 function foreOver(f, El, W, t, w, o = {}) { const C = lerp(El, W, t), d = norm(sub(W, El)), a = Math.atan2(d[1], d[0]), h = w / 2, n = [-d[1], d[0]], col = o.col || robe; f.bone('forearm_n');
   f.part(ell(C, h * 0.42, h * 1.04, a, 18), { fill: '#120d16', shade: 0.2, inkW: 1.6, inkHeavy: 2.4, cast: false, hatch: false }); const L = limb(add(C, mul(d, -h * 0.2)), add(W, mul(d, 3)), o.fw || 27, (o.fw || 27) * 0.64, { steps: 8 }); f.part(L, { fill: o.skin || skin, shade: 0.35, maxShade: 6, inkW: 1.4, inkHeavy: 2.6, cast: false, tex: 'mottle' + f.o.seed, texOp: 0.3 });
   const e = []; for (let i = 0; i <= 10; i++) { const g = Math.PI * (0.5 + i / 10); e.push(add(C, add(mul(d, Math.cos(g) * h * 0.42), mul(n, Math.sin(g) * h * 1.04)))); } const lip = [...e, ...e.slice().reverse().map(q => add(q, mul(d, -7)))]; f.part(lip, { fill: mix(col, '#c8b4e0', 0.12), shade: 0.3, inkW: 1.3, inkHeavy: 2.2, cast: false }); f.stitches(e.map(q => add(q, mul(d, -4))), '#8a7a9c', 0.8); }
+const poly_ = (P, q) => q.map(p => P(p));
 // the star charts inked on the lining: a constellation through these points
 const stars = (f, run) => { f.line(run, 1, '#3a2a4a', { straight: true, op: 0.7 }); run.forEach((p, i) => { const r = i % 2 ? 2.6 : 3.6; f.line([add(p, [-r, 0]), add(p, [r, 0])], 1.2, '#2a1a3a', { straight: true }); f.line([add(p, [0, -r]), add(p, [0, r])], 1.2, '#2a1a3a', { straight: true }); }); };
 const LC = V2.dye(lining, { d: '#6a5a6a', l: '#f4ead0', dd: '#3a2c3c' });
@@ -35,7 +36,7 @@ const mud = (f, pts) => { f.flat(pts, '#1c140c', { op: 0.5 }); };
 function oracle() {
   const f = base(152), T = n => n + 152, body = { at: P0, to: [212, 732], turn: 11 }, H = R.from(f, own, body), BP = R.where(body), nk = BP(NK), head = { at: NK, to: nk, turn: 18 };
   const J = { P: [212, 732], W: BP([296, 476]), neck: nk, SN: BP([262, 352]), SF: BP([352, 346]), HN: [202, 738], KN: [286, 754], AN: [360, 772], HF: [240, 728], KF: [370, 738], AF: [296, 772] };
-  J.EN = [250, 676]; J.WN = [316, 694]; J.EF = [352, 672]; J.WF = [386, 706];
+  J.EN = [250, 676]; J.WN = [316, 694]; J.EF = [356, 672]; J.WF = [398, 712];
   joints(f, J); f.joint('hourglass', [356, 700], 'hand_n').joint('tablet', [128, 756], 'pelvis');
   R.onGround(f, [[92, 236], [226, 330], [322, 424]], 790, { reach: 60 });
   H.seat(head).put('head', 0);
@@ -54,7 +55,7 @@ function oracle() {
       const q = [[204, 748, 1], [226, 745, 1], [229, 768, 1], [207, 772, 1]]; f.part(q, { fill: mix(robe, '#6a5a4a', 0.34), light: '#8a7a80', maxShade: 6, inkW: 1, inkHeavy: 1.6, cast: false }); for (let k = 0; k < 4; k++) for (let i = 0; i < 3; i++) { const a = q[k], b = q[(k + 1) % 4], m = lerp(a, b, (i + 0.5) / 3), n = norm([a[1] - b[1], b[0] - a[0]]); f.line([add(m, mul(n, -3)), add(m, mul(n, 2.4))], 1.1, '#a898b8', { op: 0.8 }); }
       mud(f, [[80, 772], [150, 768], [220, 774], [290, 768], [330, 762], [330, 800], [80, 800]]); }); }
   // rope belt, wax tablet at the hip
-  R.clip(f, poly(BP, [[196, 490], [226, 482], [262, 496], [262, 560], [196, 560]]), () => H.seat(body).put('torso', 10));
+  { const S = { at: [232, 486], to: BP([238, 486]), turn: 34 }; U.soft(f, poly_(R.where(S), [[212, 500], [262, 500], [262, 566], [212, 566]]), 0.5, 4); R.clip(f, poly(R.where(S), [[196, 488], [272, 488], [272, 564], [196, 564]]), () => H.seat(S).put('tablet', 10)); }
   R.clip(f, poly(BP, [[352, 474], [392, 474], [392, 541], [352, 541]]), () => H.seat({ at: [366, 470], to: BP([354, 474]), turn: 4 }).put('torso', 10));
   // far arm along the far thigh, its hand lying on the knee
   const doneF = wideArm(f, 'f', J.SF, J.EF, J.WF, [36, 38, 38, 38, 36], { col: mix(robe, '#000', 0.16), skin: skinF, t: 0.5 }); f.bone('hand_f'); hand(f, J.WF, { side: 'L', L: 70, dir: 26, back: 74, skin: skinF, flex: [[14, 20, 12], [16, 22, 14], [18, 24, 14], [22, 26, 16]], spread: 6, thumb: { a: 40, t: 16, b1: 8, b2: 8 }, on: [2, 5, 0.6] }); doneF();
@@ -92,9 +93,9 @@ function augur() {
   const f = base(754), T = n => n + 754, st = path('augur'), body = { at: P0, to: [188, 662], turn: 6 }, H = R.from(f, st, body), BP = R.where(body), nk = BP(NK), head = { at: NK, to: nk, turn: 2 };
   const J = { P: [188, 662], W: BP([296, 476]), neck: nk, SN: BP([262, 352]), SF: BP([352, 346]), HN: [180, 668], KN: [226, 772], AN: [104, 770], HF: [216, 662], KF: [336, 648], AF: [342, 752] };
   J.EN = [226, 610]; J.WN = [294, 586]; J.EF = [306, 620]; J.WF = [372, 588];
-  const foot = [268, 787], top = [98, 158], SV = { at: [474, 786], to: foot, turn: Math.atan2(top[1] - foot[1], top[0] - foot[0]) * 180 / Math.PI - Math.atan2(196 - 786, 414 - 474) * 180 / Math.PI }, SP = R.where(SV);
+  const foot = [292, 787], top = [98, 158], SV = { at: [474, 786], to: foot, turn: Math.atan2(top[1] - foot[1], top[0] - foot[0]) * 180 / Math.PI - Math.atan2(196 - 786, 414 - 474) * 180 / Math.PI }, SP = R.where(SV);
   joints(f, J); f.joint('cage', [92, 789], null).joint('staff', foot, null).joint('raven', [380, 580], 'hand_f').joint('hourglass', [284, 596], 'forearm_n').joint('braid', BP([326, 300]), 'head');
-  R.onGround(f, [[36, 146], [120, 252], [328, 398], [262, 274]], 790, { reach: 30 });
+  R.onGround(f, [[36, 146], [120, 270], [328, 398], [285, 299]], 790, { reach: 30 });
   R.clip(f, 'M0,600H300V790H0Z', () => H.seat({ at: [196, 464], to: [94, 790], turn: 0 }).put('cage', 0));
   H.seat(head).put('head', 1);
   // the near foot behind, its sole up; the far foot flat, its shin in the kirtle
@@ -108,10 +109,10 @@ function augur() {
     R.clip(f, d, () => { V2.plane(f, [[266, 634], [316, 620], [346, 628], [342, 646], [300, 648], [262, 656]], VC, 0.28); V2.fold(f, [[348, 632], [350, 676], [356, 726]], 11, VC, { open: 1 }); V2.fold(f, [[326, 640], [322, 684], [324, 726]], 12, VC, { open: 1 }); V2.fold(f, [[296, 650], [288, 690], [288, 728]], 12, VC, { open: 1 }); f.flat([[240, 650], [280, 664], [270, 740], [236, 730]], VC.dd, { op: 0.45 }); V2.crease(f, [[320, 648], [340, 656], [358, 648]], 2.6); }); }
   H.seat(body).put('torso', 12);
   // the near thigh, kneeling: straight down to the knee on the ground, the skirt dragged back over the calf
-  { const Q = [BP([226, 462]), BP([262, 474]), BP([330, 476]), [256, 652], [262, 690], [262, 730], [256, 762], [244, 780], [222, 776], [198, 783], [172, 774], [146, 781], [122, 772], [102, 776], [92, 768], [98, 740], [106, 704], [118, 662]];
+  { const Q = [BP([226, 462]), BP([262, 474]), BP([330, 476]), [252, 652], [256, 690], [264, 724], [276, 750], [276, 770], [262, 782], [236, 779], [198, 783], [172, 774], [146, 781], [122, 772], [102, 776], [92, 768], [98, 740], [106, 704], [118, 662]];
     const d = f.part(Q, wool(f, { maxShade: 16 }));
     R.clip(f, d, () => { V2.plane(f, [[196, 660], [232, 656], [250, 700], [250, 744], [230, 764], [212, 720]], VC, 0.26); V2.plane(f, [[116, 706], [134, 664], [150, 676], [138, 726], [116, 756]], VC, 0.24); f.flat([[156, 700], [186, 720], [206, 760], [170, 776], [134, 760]], VC.dd, { op: 0.24 });
-      V2.fold(f, [[236, 660], [246, 710], [240, 776]], 11, VC, { open: 1 }); V2.fold(f, [[208, 664], [214, 722], [206, 778]], 14, VC, { open: 1 }); V2.fold(f, [[176, 660], [174, 720], [160, 778]], 15, VC, { open: 1 }); V2.fold(f, [[144, 656], [136, 716], [112, 774]], 14, VC, { open: 1 }); V2.crease(f, [[186, 740], [214, 752], [246, 748]], 3); V2.crease(f, [[126, 742], [152, 748], [180, 742]], 3);
+      V2.fold(f, [[238, 660], [250, 712], [258, 742]], 9, VC); V2.plane(f, [[236, 738], [258, 736], [272, 752], [266, 770], [244, 768]], VC, 0.34); V2.crease(f, [[214, 760], [238, 748], [262, 744]], 3.4); V2.fold(f, [[252, 756], [246, 770], [232, 782]], 8, VC, { open: 1 }); V2.fold(f, [[208, 664], [214, 722], [206, 778]], 14, VC, { open: 1 }); V2.fold(f, [[176, 660], [174, 720], [160, 778]], 15, VC, { open: 1 }); V2.fold(f, [[144, 656], [136, 716], [112, 774]], 14, VC, { open: 1 }); V2.crease(f, [[186, 740], [214, 752], [246, 748]], 3); V2.crease(f, [[126, 742], [152, 748], [180, 742]], 3);
       f.flat([[84, 764], [140, 756], [200, 766], [264, 752], [270, 790], [84, 790]], '#1c140c', { op: 0.36 }); }); }
   R.clip(f, poly(BP, [[210, 456], [372, 456], [372, 478], [390, 560], [330, 560], [330, 490], [210, 490]]), () => H.seat(body).put('torso', 17)); H.seat({ at: [296, 476], to: BP([296, 478]), turn: 0 }).put('charms', 18);
   // far arm, held out for a perch
@@ -133,11 +134,11 @@ function chronomancer() {
   const ST = { KN: [248, 622], AN: [234, 754], KF: [368, 614], AF: [362, 750] };
   const J = { P: [212, 740], W: BP([296, 476]), neck: nk, SN: BP([262, 352]), SF: BP([352, 346]), HN: [218, 748], KN: [330, 724], AN: [420, 752], HF: [230, 738], KF: [330, 660], AF: [346, 752] };
   J.EN = [230, 706]; J.EF = [292, 640]; J.WF = [338, 628];
-  const ck = [180, 594], HN_ = { side: 'R', L: 74, dir: -112, back: 24, skin, flex: [[26, 34, 18], [30, 36, 20], [36, 42, 24], [44, 48, 28]], spread: 5, thumb: { a: 40, t: 40, b1: 14, b2: 12 }, anchor: [0.72, 0, -0.12] }, gn = hand(f, ck, Object.assign({ dry: true }, HN_)); J.WN = gn.wrist;
+  const ck = [180, 594], HN_ = { side: 'R', L: 74, dir: -104, back: -14, skin, flex: [[22, 34, 18], [24, 36, 20], [28, 38, 22], [32, 42, 24]], spread: 4, thumb: { a: 52, t: 14, b1: 6, b2: 6 }, anchor: [0.72, 0, -0.12] }, gn = hand(f, ck, Object.assign({ dry: true }, HN_)); J.WN = gn.wrist;
   joints(f, J); f.joint('frame', [104, 789], null).joint('dial', ck, 'hand_n').joint('hourglass', [392, 652], 'hand_f').joint('staff', [240, 784], null).joint('apron', J.W, 'pelvis');
   R.onGround(f, [[36, 142], [116, 300], [300, 442], [338, 392]], 790, { reach: 20 });
   // the staff on the ground behind everything: the bob at the left, the shaft running away under the knees
-  U.limbTo(f, H, 'staff', [], [414, 200], [474, 786], [64, 760], [446, 782]); { const S1 = { at: [412, 166], to: [64, 757], turn: -80 }; R.clip(f, 'M0,600H86V820H0Z', () => H.seat(S1).put('staff', 34)); const q = [[76, 764], [442, 783]]; f.line(q, 12, INK, { straight: true }); f.line(q, 9, iron, { straight: true }); f.line(q.map(v => add(v, [0, -2.6])), 1.4, '#9a9c9e', { straight: true, op: 0.6 }); }
+  U.limbTo(f, H, 'staff', [], [414, 200], [474, 786], [64, 760], [446, 782]); { const S1 = { at: [412, 166], to: [64, 757], turn: -80 }; R.clip(f, 'M0,600H86V820H0Z', () => H.seat(S1).put('staff', 34)); const q = [[76, 764], [442, 783]]; f.line(q, 12.4, INK, { straight: true }); f.line(q, 9.4, '#3a3c3e', { straight: true }); f.line(q.map(v => add(v, [0, 2.4])), 3, '#1c1d1f', { straight: true, op: 0.8 }); f.line(q.map(v => add(v, [0, -2.4])), 1.6, '#9a9c9e', { straight: true, op: 0.6 }); for (const u of [0.86, 0.94]) f.flat(ell(add(lerp(q[0], q[1], u), [0, 0]), 6, 2.6, 0, 8), '#5a3a22', { op: 0.6 }); { const e = q[1]; f.part([add(e, [-5, -7]), add(e, [4, -8]), add(e, [8, -3]), add(e, [16, -4]), add(e, [17, 1]), add(e, [8, 3]), add(e, [3, 7]), add(e, [-5, 7])].map(p => [...p, 1]), { fill: '#5a5c5e', inkW: 1.2, shade: 0.4, cast: false }); } }
   // the frame: the rope drum stood on its foot, the broken wheel above it; the driving weight set down beside it, its rope slack
   { const S = { at: [186, 443], to: [104, 789], turn: 2 }; R.clip(f, poly(R.where(S), [[100, 250], [330, 250], [330, 446], [150, 446], [100, 446]]), () => H.seat(S).put('frame', 0)); }
   U.soft(f, [[118, 640], [146, 620], [156, 700], [150, 780], [126, 780], [120, 710]], 0.45, 4);
@@ -177,16 +178,16 @@ function fatebinder() {
   const J = { P: [196, 690], W: BP([296, 476]), neck: nk, SN: BP([262, 352]), SF: BP([352, 346]), HN: [198, 702], KN: [318, 756], AN: [192, 776], HF: [216, 696], KF: [342, 750], AF: [226, 774] };
   J.WN = gn.wrist; J.EN = [216, 650]; J.EF = [326, 624]; J.WF = [352, 654];
   joints(f, J); f.joint('back', BP([252, 400]), 'torso').joint('quill', pn, 'hand_n').joint('ledger', [310, 712], null).joint('hourglass', [262, 676], 'forearm_n');
-  R.onGround(f, [[92, 190], [140, 350], [320, 424]], 790, { reach: 56 });
+  R.onGround(f, [[56, 190], [100, 350], [320, 424]], 790, { reach: 56 });
   H.seat(body).put('back', 0); H.seat(head).put('head', 1);
-  f.bone('foot_n'); RA.soleFoot(f, [104, 776], skin, { k: 0.94 });
+  f.bone('foot_n'); RA.soleFoot(f, [82, 776], skin, { k: 0.94 });
   // far knee, the robe over it, its pale charted lining turned up along the edge on the ground
   f.bone('skirt'); { const Q = [BP([330, 470]), [330, 704], [368, 722], [390, 744], [396, 768], [390, 787], [356, 790], [318, 788], [290, 740]], d = f.part(Q, wool(f, { fill: mix(robe, '#000', 0.1) })); R.clip(f, d, () => { V2.plane(f, [[336, 714], [364, 726], [380, 744], [364, 744], [340, 730]], VC, 0.24); V2.fold(f, [[372, 732], [382, 760], [376, 788]], 10, VC, { open: 1 }); mud(f, [[280, 774], [400, 766], [400, 800], [280, 800]]); });
-    const q = [[362, 790], [372, 778], [388, 770], [404, 772], [420, 778], [432, 787], [410, 791], [386, 789]], e = f.part(q, V2.wool(f, LC, { maxShade: 6, inkHeavy: 2.6 })); R.clip(f, e, () => { V2.fold(f, [[386, 770], [400, 778], [412, 790]], 6, LC, { open: 1 }); stars(f, [[384, 781], [397, 777], [412, 783]]); f.flat([[360, 786], [440, 783], [440, 796], [360, 796]], '#3a2a18', { op: 0.35 }); }); }
+    const q = [[372, 734], [384, 744], [394, 758], [402, 774], [414, 784], [406, 791], [390, 789], [384, 770], [374, 750]], e = f.part(q, V2.wool(f, LC, { maxShade: 6, inkHeavy: 2.6 })); R.clip(f, e, () => { V2.fold(f, [[380, 742], [392, 766], [398, 790]], 5, LC, { open: 1 }); stars(f, [[386, 754], [396, 772], [402, 783]]); f.flat([[360, 780], [440, 777], [440, 796], [360, 796]], '#3a2a18', { op: 0.35 }); }); }
   H.seat(body).put('torso', 10, 14, 16);
   // the near half of the robe: over the thigh to the knee, and back over the heels
-  { const Q = [BP([226, 478]), BP([262, 488]), BP([318, 490]), [280, 700], [312, 716], [338, 736], [348, 758], [340, 778], [320, 789], [286, 785], [254, 791], [220, 785], [184, 791], [156, 785], [134, 789], [122, 776], [120, 744], [126, 700]], d = f.part(Q, wool(f, { maxShade: 16 }));
-    R.clip(f, d, () => { V2.plane(f, [[196, 700], [246, 700], [304, 728], [332, 748], [296, 750], [232, 728]], VC, 0.26); V2.plane(f, [[126, 710], [148, 690], [160, 716], [150, 752], [128, 764]], VC, 0.24); f.flat([[190, 742], [260, 756], [320, 768], [330, 792], [190, 792]], VC.dd, { op: 0.28 });
+  { const Q = [BP([226, 478]), BP([262, 488]), BP([318, 490]), [280, 700], [312, 716], [338, 736], [348, 758], [340, 778], [320, 789], [286, 785], [254, 791], [220, 785], [184, 791], [156, 785], [134, 790], [112, 786], [98, 768], [94, 742], [104, 712], [122, 684]], d = f.part(Q, wool(f, { maxShade: 16 }));
+    R.clip(f, d, () => { V2.plane(f, [[196, 700], [246, 700], [304, 728], [332, 748], [296, 750], [232, 728]], VC, 0.26); V2.plane(f, [[106, 724], [130, 694], [150, 706], [142, 748], [116, 766]], VC, 0.26); V2.fold(f, [[132, 700], [118, 740], [120, 786]], 11, VC, { open: 1 }); f.flat([[190, 742], [260, 756], [320, 768], [330, 792], [190, 792]], VC.dd, { op: 0.28 });
       V2.fold(f, [[322, 734], [332, 758], [322, 788]], 10, VC, { open: 1 }); V2.fold(f, [[292, 730], [294, 760], [280, 788]], 13, VC, { open: 1 }); V2.fold(f, [[252, 718], [250, 756], [232, 788]], 14, VC, { open: 1 }); V2.fold(f, [[212, 706], [204, 752], [186, 790]], 15, VC, { open: 1 }); V2.fold(f, [[168, 694], [162, 744], [146, 788]], 13, VC, { open: 1 }); V2.crease(f, [[284, 754], [312, 760], [336, 754]], 2.8); V2.crease(f, [[150, 704], [184, 716], [220, 712]], 3);
       mud(f, [[110, 774], [200, 770], [280, 776], [350, 764], [350, 800], [110, 800]]); }); }
   // the written linen over the lap and down before the knees

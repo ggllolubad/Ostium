@@ -16,9 +16,11 @@ function leg(f, H, sfx, J, r, ft, o = {}) {
   const c = sfx.toUpperCase(), i0 = f.out.length, b = '_' + sfx, h = J['H' + c], k = J['K' + c], a = J['A' + c], shin = () => { U.limbTo(f, H, 'shin' + b, r.s, ST['K' + c], ST['A' + c], k, a, { k: o.kw || 1 }); }, foot = () => U.stamp(H, 'foot' + b, [r.o], ST['A' + c], a, ft), thigh = () => { U.limbTo(f, H, 'thigh' + b, [r.t], ST['H' + c], ST['K' + c], h, k, { k: o.kt || 1 }); if (sfx === 'f') T2.thighCloth(f, h, k, 54, 34, mix('#4a4038', '#000', 0.15), { seam: false }); };
   if (o.shinFirst) { shin(); if (!o.hideFoot) foot(); thigh(); } else { thigh(); if (o.under) o.under(); shin(); foot(); }
 }
-const shadeBones = (f, i0, op) => { for (let i = i0; i < f.out.length; i++) { const id = f.id('sd'); f.defs.push(`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%"><feFlood flood-color="#120c12" flood-opacity="${op}" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="d"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge></filter>`); f.out[i] = `<g filter="url(#${id})">${f.out[i]}</g>`; } };
+const shadeBones = (f, i0, op, col = '#120c12') => { for (let i = i0; i < f.out.length; i++) { const id = f.id('sd'); f.defs.push(`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%"><feFlood flood-color="${col}" flood-opacity="${op}" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="d"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge></filter>`); f.out[i] = `<g filter="url(#${id})">${f.out[i]}</g>`; } };
 const cuff = (f, A, W, t0, t1, w0, w1, col) => { f.part(plate(A, W, t0, t1, w0, w1), { fill: col, shade: 0.4 }); f.line([lp(A, W, t0 + 0.05, w0 * 0.46), lp(A, W, t0 + 0.07, 0), lp(A, W, t0 + 0.05, -w0 * 0.46)], 1.1, mix(col, '#e8d0a8', 0.35), { op: 0.7 }); };
 
+// nothing drawn since mark i0 shows below the ground line
+const above = (f, i0, y = 789.5) => { const id = f.id('gl'); f.defs.push(`<clipPath id="${id}"><path d="M-100,0H800V${y}H-100Z"/></clipPath>`); for (let i = i0; i < f.out.length; i++) f.out[i] = `<g clip-path="url(#${id})">${f.out[i]}</g>`; };
 // ---- THE DUELIST: down on the ground, leaning back on his left hand, near knee up, that forearm over it; the rapier hangs from his fingers with its point on the ground, and he rolls the pommel round and round
 function duelist() {
   const f = base(112), T = n => n + 112, body = { at: ST.P, to: [246, 738], turn: -28 }, H = R.from(f, own, body), BP = R.where(body), nk = BP([277.7, 254.6]), head = { at: [277.7, 254.6], to: nk, turn: 8 };
@@ -52,10 +54,10 @@ function duelist() {
   H.seat(head).put('head', 18); U.stamp(H, 'hair_queue', [19], [258, 200], R.where(head)([258, 200]), -6); H.seat(head).put('head', 20);
   { const hf = E.frame([296, 210], -0.1, 96); f.bone('head'); R.lid(f, R.where(head), hf, [[0.055, -0.058], [0.11, -0.09], [0.172, -0.062], [0.112, -0.032]], 0.5, mix(skin, '#5a3a30', 0.35), 1.4); }
   // the rapier hangs from finger and thumb over the knee; its point is on the ground
-  const HO = { side: 'R', L: 80, dir: 38, back: 48, pitch: 8, flex: [[36, 42, 20], [40, 44, 22], [44, 46, 24], [50, 48, 26]], spread: 5, thumb: { touch: 'middle' }, anchor: 'wrist', glove: true, skin: '#40322a' }, at = add(J.WN, [6, 0]), gp = hand(f, at, Object.assign({ dry: true }, HO)) .pinch;
+  const HO = { side: 'R', L: 80, dir: 40, back: 112, pitch: 6, flex: [[22, 30, 16], [26, 34, 18], [38, 42, 24], [48, 48, 28]], spread: 4, thumb: { touch: 'index' }, anchor: 'wrist', glove: true, skin: '#40322a' }, at = add(J.WN, [6, 0]), gp = hand(f, at, Object.assign({ dry: true }, HO)) .pinch;
   const gA = Math.atan2(518 - 396, 588 - 446), tip = [gp[0] + Math.sqrt(219 * 219 - (786 - gp[1]) ** 2), 786], tA = Math.atan2(tip[1] - gp[1], tip[0] - gp[0]), rs = { at: [421, 376], to: gp, turn: (tA - gA) * 180 / Math.PI };
   U.soft(f, [[tip[0] - 34, 789], [tip[0] - 4, 785], [tip[0] + 2, 789], [tip[0] - 20, 792]], 0.6, 2);
-  hand(f, at, Object.assign({ zThing: -0.12, thing: () => { H.seat(rs).put('rapier', 24, 26); f.bone('hand_n'); } }, HO));
+  hand(f, at, Object.assign({ zThing: -0.07, thing: () => { H.seat(rs).put('rapier', 24, 26); f.bone('hand_n'); } }, HO));
   T2.setSleeve(f, J.SN, J.EN, J.WN, [50, 44, 34, 36, 25], leath, ['upperarm_n', 'forearm_n'], split, side, { tex: 'mottle', full: 0.3, after: ({ pu }) => { for (const x of [-10, -1, 8]) { const l = [pu(0.2, x), pu(0.38, x * 1.25), pu(0.58, x)]; f.stroke(l, 8, INK); f.stroke(l, 5, '#8d877b'); f.stroke(l.map(q => add(q, [1, 1.4])), 1.6, '#57524a'); } } });
   f.bone('forearm_n'); cuff(f, J.EN, J.WN, 0.64, 1.08, 33, 37, '#241c17');
   return f;
@@ -68,21 +70,21 @@ const lidDown = (f, head, k = 0.5) => { const hf = E.frame([296, 210], -0.1, 96)
 // ---- THE BLADEDANCER: cross-legged, back straight, the side-sword over the knees; the end of the long sash goes down the blade in the right hand. The other sword lies sheathed behind
 function bladedancer() {
   const f = base(713), T = n => n + 713, st = path('bladedancer'), body = { at: ST.P, to: [230, 744], turn: 5 }, H = R.from(f, st, body), BP = R.where(body), nk = BP([277.7, 254.6]), head = { at: [277.7, 254.6], to: nk, turn: 17 };
-  const J = { P: [230, 744], W: BP([285.9, 446]), neck: nk, SN: BP([295, 283]), SF: add(BP([247.5, 290]), [16, 2]), HN: [244, 730], KN: [388, 736], AN: [270, 772], HF: [246, 734], KF: [406, 728], AF: [330, 772] };
+  const J = { P: [230, 744], W: BP([285.9, 446]), neck: nk, SN: BP([295, 283]), SF: add(BP([247.5, 290]), [16, 2]), HN: [244, 730], KN: [340, 760], AN: [236, 779], HF: [250, 732], KF: [406, 730], AF: [346, 780] };
   J.EN = add(J.SN, [40, 90]); J.WN = [372, 684]; J.EF = [292, 638]; J.WF = [330, 688]; J.queue = R.where(head)([258, 200]);
   joints(f, J); f.joint('plume', R.where(head)([250, 170]), 'head').joint('rapier', [340, 700], null).joint('sash', [410, 706], 'hand_n');
-  R.onGround(f, [[110, 200], [184, 420]], 790, { reach: 40 });
+  R.onGround(f, [[110, 200], [184, 352], [366, 400]], 790, { reach: 40 });
   H.seat(head).put('plume', 0);
   // the second sword, sheathed, on the ground behind; the thrown tail of the sash across it
   f.bone('pelvis'); { const a = [206, 776], b = [92, 786], d = norm(sub(b, a)), n = [-d[1], d[0]]; U.soft(f, [[70, 788], [140, 784], [210, 784], [210, 793], [80, 793]], 0.5, 2); f.part([add(a, mul(n, 6)), add(b, mul(n, 3.4)), add(b, mul(d, 5)), add(b, mul(n, -3.4)), add(a, mul(n, -6))], { fill: '#2a201a', shade: 0.35, inkW: 1.2, hatch: false }); f.part([add(add(b, mul(d, -12)), mul(n, 4.4)), add(b, mul(n, 4)), add(b, mul(d, 7)), add(b, mul(n, -4)), add(add(b, mul(d, -12)), mul(n, -4.4))], { fill: '#8a8680', shade: 0.35, inkW: 1, cast: false, hatch: false }); f.line([add(a, mul(n, 3)), add(b, mul(n, 1.6))], 1, '#6a5a4a', { op: 0.6 }); }
   { const a = BP([240, 432]); U.band(f, [a, [176, 746], [158, 768], [134, 780], [108, 779], [86, 786]], [14, 16, 17, 8, 15, 14], mix(red, '#000', 0.12), { tw: [0.52, 0.7], fringe: true }); }
   // far leg, then the seat, the trunk and the girdle
-  { const i0 = f.out.length; leg(f, H, 'f', J, { t: 8, s: [10], o: 11 }, 160, { shinFirst: true, hideFoot: true }); shadeBones(f, i0, 0.22); }
+  { const i0 = f.out.length; leg(f, H, 'f', J, { t: 8, s: [10], o: 11 }, 160, { shinFirst: true, hideFoot: true, kw: 1, kt: 0.86 }); above(f, i0); f.bone('shin_f'); f.flat([[400, 716], [416, 730], [404, 746], [372, 770], [354, 776], [348, 764], [368, 742]], '#a88c6c', { op: 0.3 }); f.bone('shin_f'); f.stroke([[404, 712], [420, 726], [414, 742]], 4, '#c8b08c', { op: 0.55 }); }
   T2.setSleeve(f, J.SF, J.EF, J.WF, [52, 50, 42, 42, 27], shirtD, ['upperarm_f', 'forearm_f'], split, side, { full: 0.85 });
   f.bone('pelvis'); f.part([[190, 726], [230, 716], [272, 722], [290, 750], [280, 782], [248, 791], [208, 790], [186, 776], [180, 748]], { fill: '#4a4038', tex: T('weave'), texOp: 0.3, cast: false }); T2.fold(f, [[202, 734], [210, 758], [236, 780]], 5, '#4a4038');
   H.seat(body).put('torso', 12); f.bone('pelvis'); f.part([[186, 716], [212, 726], [208, 748], [190, 764], [172, 758], [172, 736]], { fill: shirtD, tex: T('weave'), texOp: 0.4, shade: 0.45 }); girdle(f, H, body, 13, [[232, 408], [346, 408], [346, 490], [268, 490], [262, 456], [246, 452], [232, 446]]);
   // near leg, folded under
-  leg(f, H, 'n', J, { t: 14, s: [16], o: 17 }, 148);
+  { const i0 = f.out.length; leg(f, H, 'n', J, { t: 14, s: [16], o: 17 }, 158, { kw: 0.9, kt: 0.9 }); above(f, i0); f.bone('thigh_n'); f.stroke([[268, 712], [310, 726], [348, 738]], 4, '#a09078', { op: 0.4 }); f.stroke([[352, 736], [372, 748], [372, 768]], 3.4, '#a08a6c', { op: 0.5 }); }
   // the sash's long tail: from the knot over the lap and up to the hand
   { const a = BP([246, 438]); f.bone('pelvis'); U.soft(f, [[250, 742], [320, 738], [380, 726], [384, 736], [320, 750], [250, 752]], 0.4, 3); U.band(f, [a, [250, 728], [288, 728], [330, 722], [366, 712], [398, 704]], [12, 14, 15, 9, 14, 15], mix(red, '#000', 0.06), { tw: [0.5, 0.66] }); }
   // the blade over both knees, its hilt in the left hand
@@ -110,7 +112,7 @@ function executioner() {
   H.put('torso', 0);
   { const i0 = f.out.length; leg(f, H, 'f', J, { t: 3, s: [5], o: 6 }, 0); shadeBones(f, i0, 0.16); }
   T2.bareArm(f, J.SF, J.EF, J.WF, [44, 36, 28, 30, 21], mix(PALE, '#3a2a38', 0.22), ['upperarm_f', 'forearm_f'], split, side);
-  leg(f, H, 'n', J, { t: 9, s: [11], o: 12 }, 131, { shinFirst: true });
+  { const i0 = f.out.length; leg(f, H, 'n', J, { t: 9, s: [11], o: 12 }, 131, { shinFirst: true }); above(f, i0); }
   H.seat(body).put('torso', 7);
   { const a = BP([236, 440]); U.band(f, [a, [172, 640], [170, 690], [178, 742]], [15, 18, 18, 17], mix(red, '#000', 0.15)); U.band(f, [add(a, [8, 2]), [190, 644], [194, 700], [200, 764]], [14, 17, 17, 16], red); }
   girdle(f, H, body, 8);
@@ -147,22 +149,23 @@ function bloodletter() {
   { const i0 = f.out.length; leg(f, H, 'f', J, { t: 6, s: [8], o: 9 }, 0); shadeBones(f, i0, 0.2); }
   f.bone('root'); R.pack(f, [132, 690, 312, 791], { seat: [232, 66, 16], roll: 30, col: '#665844', hide: '#43301f', rollCol: '#5c5040', straps: [0.3, 0.8] });
   // the smock's back, sat on and hanging over the pack's edge
-  f.bone('pelvis'); { const c = smockD, P = [[178, 632], [214, 628], [262, 636], [282, 668], [276, 700], [254, 712], [226, 716], [204, 730], [180, 742], [160, 736], [152, 712], [160, 676]]; const d = f.part(P, { fill: c, tex: T('weave'), texOp: 0.45, shade: 0.3, maxShade: 14, k: 0.8 }); R.clip(f, d, () => { for (const [l, w] of [[[[190, 640], [176, 684], [172, 738]], 9], [[[214, 650], [206, 690], [200, 730]], 9], [[[240, 664], [236, 694], [228, 716]], 8]]) T2.fold(f, l, w, c); f.flat([[150, 716], [200, 712], [280, 690], [280, 750], [150, 750]], '#120c0c', { op: 0.25 }); f.flat([[150, 726], [180, 732], [226, 710], [230, 722], [180, 748], [150, 744]], '#5a3a1e', { op: 0.5 }); }); }
+  f.bone('pelvis'); { const c = smockD, P = [BP([234, 438]), BP([256, 440]), [262, 636], [282, 668], [276, 700], [254, 712], [226, 716], [204, 730], [180, 742], [160, 736], [152, 712], [160, 676]]; const d = f.part(P, { fill: c, tex: T('weave'), texOp: 0.45, shade: 0.3, maxShade: 14, k: 0.8 }); R.clip(f, d, () => { for (const [l, w] of [[[[190, 640], [176, 684], [172, 738]], 9], [[[214, 650], [206, 690], [200, 730]], 9], [[[240, 664], [236, 694], [228, 716]], 8]]) T2.fold(f, l, w, c); f.flat([[150, 716], [200, 712], [280, 690], [280, 750], [150, 750]], '#120c0c', { op: 0.25 }); f.flat([[150, 726], [180, 732], [226, 710], [230, 722], [180, 748], [150, 744]], '#5a3a1e', { op: 0.5 }); }); }
   T2.bareArm(f, J.SF, J.EF, J.WF, [40, 34, 28, 31, 21], '#cfa27f', ['upperarm_f', 'forearm_f'], split, side); f.bone('upperarm_f'); T2.rolledSleeve(f, J.SF, J.EF, 46, 42, 0.74, mix(smock, '#120c10', 0.1));
   // the apron's skirt between the legs
   f.bone('pelvis'); { const P = [BP([300, 452]), BP([350, 448]), [352, 604], [392, 612], [408, 640], [410, 690], [404, 728], [386, 738], [366, 730], [348, 700], [320, 680]]; const d = f.part(P, { fill: mix(apr, '#120c0c', 0.12), tex: T('mottle'), texOp: 0.5, shade: 0.4, maxShade: 12, k: 0.8 }); R.clip(f, d, () => { for (const [l, w] of [[[[372, 612], [384, 670], [380, 734]], 8], [[[394, 620], [400, 670], [396, 730]], 6]]) T2.fold(f, l, w, apr); f.flat([[380, 640], [396, 648], [398, 690], [388, 716], [380, 690]], '#4a1208', { op: 0.6 }); }); }
-  H.seat(body).put('torso', 10); girdle(f, H, body, 11, [[214, 408], [346, 408], [346, 456], [214, 456]]);
+  { const q = [[180, 220], [420, 220], [420, 452], [300, 446], [228, 422], [180, 404]].map(BP); R.clip(f, 'M' + q.map(p => p.join(',')).join('L') + 'Z', () => H.seat(body).put('torso', 10)); } girdle(f, H, body, 11, [[214, 404], [346, 404], [346, 454], [290, 452], [250, 444], [234, 434], [214, 426]]);
   leg(f, H, 'n', J, { t: 12, s: [14], o: 15 }, 0);
   // the smock's front over the near thigh, down the side of the pack, slit at the hip; the oiled apron over it to the knee
-  f.bone('pelvis'); { const c = smock, P = [BP([222, 442]), BP([258, 446]), [268, 630], [296, 606], [326, 590], [352, 590], [372, 592], [380, 610], [372, 632], [360, 662], [344, 690], [322, 698], [300, 720], [276, 716], [256, 730], [234, 716], [222, 690], [218, 660]]; const d = f.part(P, { fill: c, tex: T('weave'), texOp: 0.5, shade: 0.3, maxShade: 14, k: 0.8 });
+  f.bone('pelvis'); { const c = smock, P = [BP([240, 430]), BP([256, 432]), BP([286, 432]), BP([318, 428]), [308, 600], [326, 590], [352, 590], [372, 592], [380, 610], [372, 632], [360, 662], [344, 690], [322, 698], [300, 720], [276, 716], [256, 730], [234, 716], [222, 690], [218, 660]]; const d = f.part(P, { fill: c, tex: T('weave'), texOp: 0.5, shade: 0.3, maxShade: 14, k: 0.8 });
     R.clip(f, d, () => { f.flat([[234, 648], [290, 624], [350, 598], [374, 602], [366, 622], [300, 648], [240, 672]], '#e0d4b8', { op: 0.3 }); f.flat([[226, 694], [300, 672], [380, 628], [380, 740], [226, 740]], '#2a2018', { op: 0.32 });
       for (const [l, w] of [[[[350, 606], [350, 646], [336, 692]], 8], [[[318, 626], [318, 668], [302, 716]], 10], [[[284, 644], [282, 684], [276, 716]], 10], [[[250, 664], [252, 696], [256, 726]], 9]]) T2.fold(f, l, w, c); f.flat([[270, 690], [292, 680], [298, 704], [282, 720]], '#5a1810', { op: 0.5 }); f.spatter([300, 690], 22, 12, '#5a1810'); f.flat([[222, 704], [260, 716], [300, 706], [350, 676], [360, 690], [300, 730], [230, 740]], '#5a3a1e', { op: 0.45 }); });
     const Q = [[290, 634], [296, 610], [330, 592], [362, 586], [380, 592], [386, 612], [378, 636], [358, 650], [334, 654], [316, 664], [304, 640]], e = f.part(Q, { fill: apr, tex: T('mottle'), texOp: 0.5, shade: 0.35, maxShade: 12, k: 0.75 });
     R.clip(f, e, () => { f.flat([[312, 618], [350, 594], [378, 594], [376, 610], [340, 620], [314, 636]], '#a07a50', { op: 0.36 }); for (const [l, w] of [[[[362, 598], [366, 620], [358, 648]], 6], [[[334, 612], [336, 634], [330, 656]], 7]]) T2.fold(f, l, w, apr); f.flat([[326, 624], [344, 616], [350, 634], [338, 648], [328, 640]], '#4a1208', { op: 0.6 }); }); f.line([[380, 612], [373, 633], [356, 645], [334, 649], [317, 658]], 1.3, '#c8a070', { op: 0.6 }); }
+  girdle(f, H, body, 11, [[214, 404], [346, 404], [346, 454], [290, 452], [250, 444], [234, 434], [214, 426]]); { const l = [BP([216, 446]), BP([250, 452]), BP([290, 450]), BP([326, 442])]; for (const [u, a, b] of [[0.12, 3, 22], [0.34, 2, 26], [0.58, 0, 24], [0.8, -2, 18]]) { const p = lerp(l[0], l[3], u); f.stroke([add(p, [0, 6]), add(p, [a * 0.5, b * 0.6]), add(p, [a, b])], 3, '#3a2a20', { op: 0.75 }); } }   // the sash holds the smock, which is gathered into it
   // the bone saw against the pack
   { const s = { at: [120, 120], to: [214, 742], turn: 0 }; void s; f.bone('saw'); U.stamp(H, 'saw', [4], [204, 204], [164, 756], 122, 0.92); }
   // the strop: the free end of the belt, taut from under the knee to the left hand
-  f.bone('strop'); const sb = [486, 562], sl = [BP([336, 438]), [334, 602], [364, 589], sb]; f.line(sl.map(q => add(q, [1, 5])), 9, '#120a07', { op: 0.35, straight: true }); f.line(sl, 11, INK, { straight: true }); f.line(sl, 8, '#4a3626', { straight: true }); f.line(sl.map(q => add(q, [0, -2.4])), 1.6, '#a08260', { op: 0.7, straight: true }); f.line([sb, add(sb, [3, 20]), add(sb, [0, 42])], 10, INK); f.line([sb, add(sb, [3, 20]), add(sb, [0, 42])], 7, '#4a3626');
+  f.bone('strop'); const sb = [486, 562], sl = [BP([336, 438]), [334, 602], [364, 589], sb]; f.line(sl, 11, INK, { straight: true }); f.line(sl, 8, '#4a3626', { straight: true }); f.line(sl.map(q => add(q, [0, -2.4])), 1.6, '#a08260', { op: 0.7, straight: true }); f.line([sb, add(sb, [3, 20]), add(sb, [0, 42])], 10, INK); f.line([sb, add(sb, [3, 20]), add(sb, [0, 42])], 7, '#4a3626');
   f.bone('hand_f'); hand(f, J.WF, { side: 'L', L: 72, dir: 8, back: 176, bar: 0.05, anchor: 'wrist', skin: '#cfa27f', shadow: '#a87656' });
   H.seat(head).put('head', 18); lidDown(f, head, 0.5);
   // the knife, its edge laid on the leather
