@@ -308,6 +308,8 @@ func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
 	veil.size = size
 	Stage.bleed(veil)
 	screen.add_child(veil)
+	if bg.size.x > Stage.SIZE.x and bgp.contains("/rooms/church/"):
+		Stage.shore(screen, Rect2(bg.position, bg.size))
 	if title != "":
 		var t := _lbl(title, Vector2(0, 26), Vector2(1600, 60), 44, UiStyle.font_bl, UiStyle.GOLD if hub else UiStyle.RED_D)
 		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -396,6 +398,7 @@ func _card(cid: String, pos: Vector2, sc := 0.7, cb := Callable(), parent: Node 
 			cv.tooltip_text = "%s chooses." % main.coop.slot_name(who)
 	else:
 		cv.reward_cb = func(): pass
+		cv.set_meta("walk_skip", true)   # only shown: the keys step past it (key_walk.gd)
 	(parent if parent != null else screen).add_child(cv)
 	return cv
 
@@ -637,7 +640,7 @@ func show_hub() -> void:
 	hover_name.move_to_front()
 	# the chosen door
 	var w: Dictionary = Data.WORLDS[hub_world]
-	_panel(Vector2(112, 712), Vector2(860, 268))
+	_panel(Vector2(112, 702), Vector2(860, 286))
 	var words := Control.new()
 	words.name = "DoorWords"
 	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -654,29 +657,29 @@ func show_hub() -> void:
 		old_words.free()
 	var rulers: Array = w.bosses
 	var rx := 672.0   # its rulers stand at the right, each with a face; what it is, at the left
-	_lbl(w.name, Vector2(142, 724), Vector2(510, 42), 32, UiStyle.font_bl, UiStyle.RED_D, words)
-	_lbl("Door %s · %s · %s and %s%s" % [ROMAN[int(w.story)], w.act_name, w.pair[0].capitalize(), w.pair[1].capitalize(), "  ·  cleared" if Run.meta.cleared.has(hub_world) else ""], Vector2(142, 766), Vector2(510, 24), 17, UiStyle.font_it, UiStyle.BROWN, words)
-	var bl := _lbl(w.blurb, Vector2(142, 796), Vector2(510, 48), 18, UiStyle.font_rm, UiStyle.INK, words)
-	var ry := 796.0 + bl.get_line_count() * bl.get_line_height() + 8.0
+	_lbl(w.name, Vector2(142, 728), Vector2(510, 42), 32, UiStyle.font_bl, UiStyle.RED_D, words)
+	_lbl("Door %s · %s · %s and %s%s" % [ROMAN[int(w.story)], w.act_name, w.pair[0].capitalize(), w.pair[1].capitalize(), "  ·  cleared" if Run.meta.cleared.has(hub_world) else ""], Vector2(142, 770), Vector2(510, 24), 17, UiStyle.font_it, UiStyle.BROWN, words)
+	var bl := _lbl(w.blurb, Vector2(142, 799), Vector2(510, 48), 18, UiStyle.font_rm, UiStyle.INK, words)
+	var ry := 799.0 + bl.get_line_count() * bl.get_line_height() + 8.0
 	_rich("[i][color=#7a2a1a]The road:[/color] %s[/i]" % w.lead, Vector2(142, ry), Vector2(510, 940.0 - ry), 17, words)
-	_lbl("Ostia %d  ·  doors open %d of 15  ·  worlds cleared %d" % [Run.meta.ostia, 15 if road_open else Run.meta.doors.size(), Run.meta.cleared.size()], Vector2(142, 944), Vector2(510, 24), 16, UiStyle.font_sc, UiStyle.BROWN, words)
+	_lbl("Ostia %d  ·  doors open %d of 15  ·  worlds cleared %d" % [Run.meta.ostia, 15 if road_open else Run.meta.doors.size(), Run.meta.cleared.size()], Vector2(142, 941), Vector2(510, 24), 16, UiStyle.font_sc, UiStyle.BROWN, words)
 	var vr := ColorRect.new()
 	vr.color = Color(UiStyle.INK, 0.35)
-	vr.position = Vector2(rx - 16, 734)
-	vr.size = Vector2(1, 226)
+	vr.position = Vector2(rx - 16, 730)
+	vr.size = Vector2(1, 232)
 	vr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	words.add_child(vr)
-	_lbl("Its rulers" if rulers.size() > 1 else "Its ruler", Vector2(rx, 728), Vector2(280, 26), 19, UiStyle.font_sc, UiStyle.RED_D, words)
+	_lbl("Its rulers" if rulers.size() > 1 else "Its ruler", Vector2(rx, 734), Vector2(280, 26), 19, UiStyle.font_sc, UiStyle.RED_D, words)
 	var rh := minf(58.0, 174.0 / maxf(1.0, rulers.size()))
 	for k in rulers.size():
 		var shut: bool = Demo.active() and hub_world == Demo.WORLD and String(rulers[k]) != Demo.RULER
-		_ruler_thumb(String(rulers[k]), Vector2(rx, 758 + k * rh), Vector2(rh * 1.1, rh - 4), words)
-		var rn := _lbl(Data.ENEMIES[rulers[k]].name + (" (full game)" if shut else ""), Vector2(rx + rh * 1.1 + 12, 758 + k * rh), Vector2(290 - rh * 1.1 - 12, rh - 4), 17, UiStyle.font_sc, UiStyle.INK if not shut else UiStyle.BROWN, words)
+		_ruler_thumb(String(rulers[k]), Vector2(rx, 763 + k * rh), Vector2(rh * 1.1, rh - 4), words)
+		var rn := _lbl(Data.ENEMIES[rulers[k]].name + (" (full game)" if shut else ""), Vector2(rx + rh * 1.1 + 12, 763 + k * rh), Vector2(290 - rh * 1.1 - 12, rh - 4), 17, UiStyle.font_sc, UiStyle.INK if not shut else UiStyle.BROWN, words)
 		rn.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var names := []
 	for k in w.foes + w.elites:
 		names.append(Data.ENEMIES[k].name)
-	var fl := _lbl("and %d kinds of foe within" % names.size(), Vector2(rx, 944), Vector2(280, 24), 16, UiStyle.font_it, UiStyle.BROWN, words)
+	var fl := _lbl("and %d kinds of foe within" % names.size(), Vector2(rx, 941), Vector2(280, 24), 16, UiStyle.font_it, UiStyle.BROWN, words)
 	fl.mouse_filter = Control.MOUSE_FILTER_STOP
 	fl.tooltip_text = ", ".join(names) + "."
 	# one large action, the rest beneath it only when they apply, then the way out set quietly at the foot
@@ -2234,6 +2237,7 @@ func _slip(label: String, pos: Vector2, w: float, cb: Callable, ok := true, h :=
 	var lx := 54.0 if icon == "" else 112.0
 	rl.position = Vector2(lx, (h - 82.0) / 2.0 + (12 if tail != "" else 24))
 	rl.size = Vector2(w - lx - 26, h - 16)
+	b.set_meta("pen", [lx, minf(UiStyle.font_sc.get_string_size(head, HORIZONTAL_ALIGNMENT_LEFT, -1, 23).x, w - lx - 26), rl.position.y + UiStyle.font_sc.get_ascent(23)])
 	b.add_child(rl)
 	if icon != "":   # what the choice is, drawn in the lozenge's place
 		var ic := UiStyle.icon_rect(icon, Vector2(24, (h - 72.0) / 2.0), 72)
@@ -3219,6 +3223,9 @@ func _spoils_row(gains: Array, pos: Vector2, w: float, from := Vector2(-1, -1), 
 		dl.position = Vector2(12, isz + 48)
 		dl.custom_minimum_size = Vector2(tw - 24, 0)
 		dl.size = Vector2(tw - 24, th - isz - 54)
+		if th >= 240.0 and dl.get_line_count() > 4:   # long words: a size smaller, rather than cut
+			dl.add_theme_font_size_override("font_size", 14)
+			dl.max_lines_visible = 5
 		if dl.get_line_count() > dl.max_lines_visible or UiStyle.font_sc.get_string_size(nl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x > nl.size.x:
 			tile.mouse_filter = Control.MOUSE_FILTER_PASS   # said again only where it could not all be printed
 			tile.tooltip_text = "%s\n%s" % [g.name, g.text]

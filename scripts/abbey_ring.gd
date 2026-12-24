@@ -234,6 +234,7 @@ func _push() -> void:
 	_mat.set_shader_parameter("fl", view_fl)
 	_mat.set_shader_parameter("eye", view_eye)
 	_mat.set_shader_parameter("lift", lift)
+	_mat.set_shader_parameter("title", title)
 	_mat.set_shader_parameter("rect_origin", _rect.position)
 	_mat.set_shader_parameter("rect_size", _rect.size)
 

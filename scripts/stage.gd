@@ -131,6 +131,30 @@ static func centre(t: TextureRect, drawn := Vector2.ZERO) -> TextureRect:
 		t.position = ((SIZE - t.size) * 0.5).round()
 	return t
 
+## A scene's painted sides fall off into the dark, where the window is wider than the painting (else nothing is laid).
+## `r`: the painting's place in `on`.
+static func shore(on: Node, r: Rect2, dark := Color(0.022, 0.018, 0.02)) -> void:
+	for left in [true, false]:
+		var t := TextureRect.new()
+		var g := GradientTexture2D.new()
+		g.gradient = Gradient.new()
+		g.gradient.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+		g.gradient.colors = PackedColorArray([dark, Color(dark, 0.55), Color(dark, 0.0)])
+		g.width = 128
+		g.height = 4
+		t.texture = g
+		t.flip_h = not left
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		t.position = Vector2(r.position.x - 2.0 if left else r.end.x - 258.0, r.position.y)
+		t.size = Vector2(260, r.size.y)
+		on.add_child(t)
+		var see := func(): t.visible = vs.x > r.size.x + 4.0
+		see.call()
+		var root: Window = (Engine.get_main_loop() as SceneTree).root
+		root.size_changed.connect(see, CONNECT_DEFERRED)
+		t.tree_exiting.connect(func(): root.size_changed.disconnect(see))
+
 ## The window's rect in a canvas item's local coordinates (for drawing or placing things out to the edges).
 static func window_in(ci: CanvasItem) -> Rect2:
 	var inv := ci.get_global_transform().affine_inverse()

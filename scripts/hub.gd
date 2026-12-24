@@ -511,6 +511,7 @@ func _still_room(room: String) -> void:
 	pic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	pic.position = ((Vector2(1600, 1000) - pic.texture.get_size() / ps) * 0.5).round()
 	world.add_child(pic)
+	Stage.shore(world, Rect2(pic.position, pic.texture.get_size() / ps))
 	# the keeper live over the room drawn without them, then what stands in front of them (scripts/live_keeper.gd)
 	if R.has("live") and BoneRig.has_rig(String(R.live.rig)):
 		var L: Dictionary = R.live

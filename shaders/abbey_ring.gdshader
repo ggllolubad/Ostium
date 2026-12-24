@@ -16,6 +16,7 @@ uniform vec2 rect_size = vec2(1600.0, 1000.0);
 uniform vec2 eye = vec2(800.0, 600.0); // the view's centre column and horizon, in stage px
 uniform float lift = 0.0;              // the view tilted up by this many stage px (the title's: scripts/abbey_ring.gd)
 uniform float vignette = 0.7;
+uniform float title = 0.0;             // 1 behind the title's menu: the names on the houses' boards are not lettered yet (they come up on the way in)
 const float SKY_ROW = 0.25;            // how far down the panorama (in its fl) its painted sky starts handing over to the open sky
 // hover: the building whose mask colour is hover_col lifts a little and is ringed in gold (yard_mask.png, pano.py --mask)
 uniform sampler2D mask : filter_nearest, repeat_enable;
@@ -131,6 +132,13 @@ void fragment() {
 	float v0 = pq.y;
 	float v = clamp(v0, 0.5, pano_size.y - 0.5);
 	vec3 c = pano_rgb(vec2(pq.x, v / pano_size.y));
+	if (title > 0.0) {   // the three boards in that view (yard_0/1.webp: left, top, right, bottom in its pixels; the church's crosses the seam)
+		vec2 b = vec2(fract(pq.x) * pano_size.x, v);
+		vec2 w = vec2(b.x < 6000.0 ? b.x + pano_size.x : b.x, b.y);
+		bool on_board = (b.x > 10057.0 && b.y > 1346.0 && b.x < 10314.0 && b.y < 1399.0) || (w.x > 11388.0 && w.y > 1401.0 && w.x < 11660.0 && w.y < 1447.0)
+			|| (b.x > 981.0 && b.y > 1650.0 && b.x < 1182.0 && b.y < 1699.0);
+		if (on_board) c = mix(c, min(c, vec3(0.150, 0.102, 0.088)), title);
+	}
 	// the sky: from a little below the panorama's top the painted sky hands over to the open sky worked out per
 	// direction, over a band wide enough that no edge shows; painted things there (the church's cross, a roof, the
 	// moon) stay, as only the dark blue of the painted sky is replaced

@@ -433,7 +433,7 @@ func _page_controls(y: float) -> float:
 	note.size = Vector2(OPT_X + OPT_W - 10, 22)
 	note.clip_text = true
 	_sheet.add_child(note)
-	y += 60
+	y = _hint("Outside a fight, Tab and the arrows step from thing to thing, Enter presses, and Esc goes back.", y + 44, 2) + 6.0
 	y = _head("Controller", y)
 	y = _choices("Pointer speed", [["slow", "Slow"], ["normal", "Normal"], ["fast", "Fast"]], String(UiStyle.settings.get("pad_speed", "normal")), y, func(v): _put("pad_speed", v))
 	y = _hint("The left stick moves the pointer. A clicks, X is the right click, B and Start are Esc, Y plays the Ordo, the shoulder buttons step from hand to hand, and the right stick scrolls.", y, 4)

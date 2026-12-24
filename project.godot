@@ -16,6 +16,7 @@ Audio="*res://scripts/audio.gd"
 UpdateCheck="*res://scripts/update_check.gd"
 StageFit="*res://scripts/stage.gd"
 Pad="*res://scripts/pad.gd"
+KeyWalk="*res://scripts/key_walk.gd"
 
 [display]
 

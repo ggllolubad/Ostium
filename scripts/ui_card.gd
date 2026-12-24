@@ -230,6 +230,10 @@ func setup(m: Node, hid: int, idx: int, cid: String) -> void:
 	var tl := UiStyle.label(line, _fit_size(UiStyle.font_it, line, W - 20, 12, 9), UiStyle.font_it, UiStyle.BROWN)
 	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tl.clip_text = true
+	if c.has("use"):   # the ranks explain themselves under the pointer, like the underlined words
+		tl.mouse_filter = Control.MOUSE_FILTER_PASS
+		tl.mouse_entered.connect(func(): _tip_on(ranks_tip(c)))
+		tl.mouse_exited.connect(func(): _kw_off(null))
 	v.add_child(tl)
 	# Fit the rules (and the flavour, which goes first) into the space under the art: shrink the rules text down to
 	# 10 rather than let it run off the card.
@@ -422,13 +426,30 @@ func _kw_on(meta: Variant) -> void:
 	_kw_off(meta)
 	var k := String(meta)
 	var d: String = Data.KEYWORDS.get(k, "")
-	if d == "":
-		return
+	if d != "":
+		_tip_on("[b]%s[/b]: %s" % [k, d])
+
+## What the numbers under the picture say: where the hero must stand, and which places the card reaches.
+static func ranks_tip(c: Dictionary) -> String:
+	var said := func(a: Array) -> String:
+		if a.size() >= 4:
+			return "any rank"
+		var w := a.map(func(x): return str(x))
+		return "rank " + (", ".join(w.slice(0, -1)) + " or " + w[-1] if w.size() > 1 else String(w[0] if w.size() == 1 else "-"))
+	var t := "[b]%s[/b]: played by a hero in %s." % [UiStyle._r(c.use), said.call(c.use)]
+	if c.has("hit"):
+		var many := String(c.get("target", "enemy")) == "all_enemies"
+		t = "[b]%s[/b] \u25b8 [b]%s[/b]: played by a hero in %s, on %s in %s." % [UiStyle._r(c.use), UiStyle._r(c.hit), said.call(c.use), ("every foe" if many else "a foe"), said.call(c.hit)]
+	return t + " Rank 1 is the front."
+
+## A slip beside the card with a word explained on it.
+func _tip_on(text: String) -> void:
+	_kw_off(null)
 	_kw_tip = PanelContainer.new()
 	_kw_tip.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(12, 8)))
 	_kw_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var r := UiStyle.rich(14)
-	r.text = "[b]%s[/b]: %s" % [k, d]
+	r.text = text
 	r.fit_content = true
 	r.custom_minimum_size = Vector2(240, 0)
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE

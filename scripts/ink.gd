@@ -262,6 +262,10 @@ static func entry(b: Button) -> void:
 		var lines := b.text.split("\n").size()
 		var lh: float = f.get_height(fs)
 		var y: float = b.size.y / 2.0 - lines * lh / 2.0 + f.get_ascent(fs) + 3.5
+		if b.has_meta("pen"):   # the screen letters the entry itself: where its first line stands [x, width, baseline]
+			x0 = b.get_meta("pen")[0]
+			w = b.get_meta("pen")[1]
+			y = float(b.get_meta("pen")[2]) + 3.5
 		_pen_line(stroke, x0, w, y)
 	b.resized.connect(sync)
 	b.mouse_entered.connect(func():

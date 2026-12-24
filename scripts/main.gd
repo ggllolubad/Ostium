@@ -133,12 +133,17 @@ func _ready() -> void:
 
 # ================================================================== static layout
 func _build_static() -> void:
+	var night := ColorRect.new()   # past a scene's own edges, in a very wide window: the dark, not the paper below
+	night.color = Color(0.022, 0.018, 0.02)
+	night.size = Vector2(1600, 1000)
+	night.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Stage.bleed(night)
+	add_child(night)
 	var bg := TextureRect.new()
 	bg.texture = load("res://assets/art/paper.png")
 	bg.self_modulate = UiStyle.PAGE_TINT
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.size = Vector2(1600, 1000)
-	Stage.bleed(bg)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	room_root = Control.new()
