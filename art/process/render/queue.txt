@@ -6,5 +6,4 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd s3_a python3 tools/art/items3d/sheet.py /tmp/shots/s3_a rl_leviathan_molar rl_flagellants_scourge rl_grave_dirt_locket rl_cracked_prism rl_tithe_penny rl_bathhouse_token rl_kindling_coal rl_gallows_thread fl_simple cull rl_weathervane rl_reliquary
-cmd s3_b python3 tools/art/items3d/sheet.py /tmp/shots/s3_b rl_mire_ladle rl_scrying_bowl rl_ash_urn rl_hourglass rl_thurible rl_leech_jar rl_candle_stub fl_fire rl_smoked_glass rl_cartographers_needle rl_canary_cage rl_fencers_cuff
+look gate evening1
