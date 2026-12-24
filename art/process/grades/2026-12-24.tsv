@@ -531,3 +531,12 @@ oracle_with_seers_lens	character (weapon)	A-	2	frame over the end of her blindfo
 hexweaver_with_rag_poppet	character (weapon)	A-	2	needle runs into the pin
 hexweaver_with_coffin_nail	character (weapon)	A-	2	-
 hexweaver_with_witchs_skull	character (weapon)	A-	2	-
+trophies_stone_table	mockup	B	2, corrected	from afar the lower things lie over the stone, not on their cloth
+room_and_table_cellarium	shop room and table	B	four questions, old passes withdrawn	no neck between head and scarf
+room_and_table_almonry	shop room and table	B	four questions, old passes withdrawn	flasks lie on his sleeve
+room_and_table_infirmarium	shop room and table	B	four questions, old passes withdrawn	hands hang over the table
+room_and_table_guesthouse	shop room and table	B	four questions, old passes withdrawn	guests touch neither table nor each their place
+room_and_table_sacristy	shop room and table	B	four questions, old passes withdrawn	hand floats, relics across the bars
+room_and_table_scriptorium	shop room and table	B	four questions, old passes withdrawn	hands float, leaf broken in two
+room_and_table_smithy	shop room and table	B+	four questions, old passes withdrawn	no shadow under the hands
+room_and_table_chapter	shop room and table	B+	four questions, old passes withdrawn	no shadow under the hands, glow over the left
