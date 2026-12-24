@@ -11,8 +11,8 @@ Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
 [client] ok   goes down with the company
 [client] ok   walks into the fight the host chose
 [client] ok   queues a card for its own hero in the shared Ordo
-[client] round 1 (now 2, 0.5 s): queued true, plan ["2:el_sigil_flick>4", "1:du_close_the_measure>4"], ready [], resolving false, outcome '', foes ["5 hp 1"]
-[client] round 2 (now 2, 0.0 s): queued true, plan ["2:el_ink_bolt>5", "1:du_lunge>5"], ready [], resolving true, outcome 'victory', foes []
+[client] round 1 (now 2, 0.6 s): queued true, plan ["2:el_strike_across>4", "1:du_lunge>4"], ready [], resolving false, outcome '', foes ["5 hp 1"]
+[client] round 2 (now 2, 0.0 s): queued true, plan ["2:el_ink_bolt>5", "1:du_close_the_measure>5"], ready [], resolving true, outcome 'victory', foes []
 [client] ok   the fight is won together
 [client] ok   sees the spoils screen
 [client] ok   cannot move the company on
