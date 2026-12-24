@@ -31,6 +31,18 @@ SETS = {
                    [key(0.0), key(0.35, head=6, hand_n=-5, hand_f=-4, nimbus=3), key(0.6, head=6.5, hand_n=-4, hand_f=-5, nimbus=4), key(1.0, head=0, hand_n=0, hand_f=0, nimbus=0)], 6.4, 5.0),
 }
 
+SETS.update({
+    # both palms are turned a little to the warmth and back
+    "bulwark__ironwarden": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0), key(0.48, torso=-0.6, head=0.8, upperarm_n=0.6, upperarm_f=0.6)],
+                                [key(0.0), key(0.22, hand_n=9, hand_f=-8, head=2), key(0.4, hand_n=-6, hand_f=6, forearm_n=1.5, forearm_f=1.2), key(0.58, hand_n=8, hand_f=-6, forearm_n=0, forearm_f=0, head=2.5), key(0.78, hand_n=-3, hand_f=3), key(1.0, hand_n=0, hand_f=0, head=0)], 5.6, 4.4),
+    # the breath catches at the wound; the helm sinks toward the breast and comes up again
+    "bulwark__last_bastion": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0), key(0.4, torso=-0.8, head=1.2, upperarm_n=0.8, upperarm_f=0.8), key(0.5, torso=-0.6, head=1.0, upperarm_n=0.6, upperarm_f=0.6)],
+                                  [key(0.0), key(0.45, head=6, torso=0.4), key(0.6, head=6.5, torso=0.4), key(0.72, "out", head=-1.5, torso=-0.6), key(1.0, head=0, torso=0)], 4.8, 5.0),
+    # one link of the chain, turned over
+    "bulwark__thornguard": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0), key(0.5, torso=-0.5, head=0.6, upperarm_n=0.5, upperarm_f=0.5)],
+                                [key(0.0), key(0.25, hand_f=10, head=2.5), key(0.45, hand_f=-7, head=3), key(0.65, hand_f=9, hand_n=-3), key(0.85, hand_f=-3, head=1), key(1.0, hand_f=0, hand_n=0, head=0)], 6.0, 4.2),
+})
+
 if __name__ == "__main__":
     for k, d in SETS.items():
         if len(sys.argv) < 2 or k in sys.argv[1:]:

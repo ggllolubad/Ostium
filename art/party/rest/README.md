@@ -41,22 +41,31 @@ Units: the drawing's own (600 x 820, ground at 790). The game's rig is 0.6 of th
   canvas and swells the sides; `roll` is the bedroll's thickness (0: none). It gives back the lid's height at any x, to lay cloth on. Change `col`, `hide`, size and `straps` from hero to hero. The Bulwark's: `bulwark.js`.
 - `rope(f, points, width)`, `clip(f, shape, draw)`, `spline(points)`.
 
+More tools in `kit_restA.js`: `from()` that brings only the defs it needs, with `.limb()` (a standing shin, foot or arm set down whole on new joints: same length, same gear) and `.lay()` (a door or
+board laid down in perspective); `plateHand`, `bareHand` (bare or gloved, back or palm), `wrapGrip`, `chain`, `soft`, `handShade`.
+
 ## Rules (each was a fault in the first three)
 1. **Measure the legs.** `node art/party/rest/check.js <id>`. Thigh and shin at most 1.05 of the standing ones, shorter when turned toward us. Set the joints `thigh_ shin_ foot_`, `_n` and
-   `_f`, also under a robe, and draw the cloth over those legs, not over a guess. Do this BEFORE drawing cloth.
+   `_f`, also under a robe, and draw the cloth over those legs, not over a guess. Do this BEFORE drawing cloth. Arms too: upper arm plus forearm at most 1.05 of the longer standing arm (`check.js` measures both).
 2. **A real lap.** The standing trunk may be set down whole; what hangs below its belt may not. Belly over the belt, then skirt, mail or apron runs forward ON the thigh toward the knee, then
    falls at its side, then lies pressed on the seat. A straight fall from the belt is a standing figure cut short.
 3. **Cloth on the ground lies.** Its edge runs along the ground in long flat curves, two or three folds spread outward. No row of points standing on the ground line.
 4. **Limbs to their end.** Where a shin goes under, show the bent knee and the first third of the shin. Wrists come out of the dark mouth of a sleeve, lining above and below. Feet have toes.
 5. **Sleeves bend with the elbow** and lie on the lap; they do not fall from shoulder to floor.
 6. **Eyes to the fire or to the hands.** The fire is low: about knee height of someone seated. Head down 10 to 20 degrees more than in the fight. Never level.
-7. **Hands touch what they hold and rest on what they rest on**: a soft shadow under a palm on cloth.
+7. **Hands touch what they hold and rest on what they rest on**: a shadow under a palm on cloth, soft, brown-black and in the hand's own shape (`handShade`, `soft` in `kit_restA.js`). Never an
+   ellipse, never an edge.
 8. **Two arms, two knees, told apart.** Leave ground or a dark step between elbow and knee, and between the two knees.
 9. **Contact line tight, shadow long and away from the fire.** A leaning thing shows where it touches, with a shadow there.
 10. **Facing right** (a place left of the fire). On the right the whole rig is mirrored: add no lettering. Two carry writing already (`vessel__mouth`'s scroll, `oracle__fatebinder`'s hem and page): lay it so it is seen aslant or folded, and say so in your report.
-11. **Width:** at most about 430 units (260 stage px between two places). Nothing that matters in the lowest 16 units: names stand there.
+11. **Width:** without the shadow at most about 430 units (260 stage px between two places). Nothing that matters in the lowest 16 units: names stand there.
 12. **Heights differ on purpose**, 45 to 95 % of standing; a company of four should be a hill, not a fence.
 13. **Few bones:** torso, head, the arms, one loose end (plait, tail, feather), and the feet nailed down. Bones that do not move need no name beyond the legs' joints.
+14. **Whole hands, logical grips** (Cole, 2026-12-23: he looks at hands, and players will). Palm or back, four fingers, a thumb that grows out of the palm on the right side for that hand and that
+    view. What is held runs through the fist along its axis, in at the thumb and out by the little finger, never out between the fingers. The wrist is in line with the forearm. Look at every hand
+    at five times its size. Which side: a hero faces right, so the NEAR arm is the right one. Right hand forward, palm up: thumb toward us. Palm down: thumb away from us. The far hand the other way.
+15. **Nothing stands by itself, nothing sticks in the ground**: some camps have flagstones. A staff, bill, banner, board or door is held, or leans on the sitter or their pack (the contact shows), or
+    is strapped to the back, or lies down.
 
 ## Making one, step by step
     export NODE_PATH=$(npm root -g)
@@ -110,20 +119,20 @@ outline and hands. Percent: height against standing.
 | `oracle__augur` | kneeling on one knee, the birdcage set down open, crooked staff against the shoulder (62 %, the staff higher) | the raven has come down to the wrist; a finger smooths its breast |
 | `oracle__chronomancer` | on the ground against their wicker frame with the gear-wheel, one wrapped leg out, lamp staff laid down (54 %) | holds the clock at the breast to the ear, then lets it hang |
 | `oracle__fatebinder` | sat on the heels, the chained book on the knees as a desk, scroll quiver on the back (62 %) | writes with the quill; the other hand keeps the page flat |
-| `billman` | standing, weight on one hip, ankles crossed, bill grounded in the crook of the arm (96 %) | both hands folded round the shaft, cheek against them |
+| `billman` | standing, weight on one hip, ankles crossed, head bowed, bill grounded in the crook of the arm (94 %) | both hands folded round the shaft, cheek against them |
 | `billman__breaker` | on the ground, knees up, sallet's visor raised as in the fight, bill laid behind (55 %) | the hammer across the knees; a thumb feels along its notched edge |
-| `billman__hookman` | squatting, back against the upright bill, the coil of rope off the shoulder between the feet (52 %, the bill higher) | passes the rope hand over hand, looking for the worn place; the grapnel hangs at its end |
+| `billman__hookman` | squatting, the bill leaning on the shoulder, its foot by the heel, the coil of rope off the shoulder between the feet (52 %, the bill higher) | passes the rope hand over hand, looking for the worn place; the grapnel hangs at its end |
 | `billman__shieldmate` | on one knee, leaning on the grounded bill toward the neighbour (68 %, the bill higher) | the small round shield on the raised knee, wiped with the sleeve, round and round |
-| `pursuivant` | on the ground, back against the stood pack-board, hat tipped low, ankles crossed (52 %, the board higher) | arms folded over the crossbow in the lap; one finger taps |
+| `pursuivant` | on the ground, back against the pack-board, still strapped on, whose foot stands on the ground behind the seat; hat tipped low, ankles crossed (52 %, the board higher) | arms folded over the crossbow in the lap; one finger taps |
 | `pursuivant__arbalester` | on the pack-board laid flat, knees high, crossbow over them (58 %) | runs thumb and finger along the string from end to end |
 | `pursuivant__inquisitor` | upright on a black pack, knees together, long coat closed over it, hat square (76 %) | reads the small book from the belt, its chain hanging; a thumb turns the leaf |
 | `pursuivant__pyrewarden` | on one knee right at the fire, the scorched board still on the back (62 %) | blows on the lit match held in cupped gloves; the censer stands before them |
 | `bulwark__ironwarden` | on the pack under the fur, which falls round it to the ground; the icy door flat, feet on it (72 %) | palms to the fire, the rime on the knuckles wet |
-| `bulwark__last_bastion` | on the ground against the roped door laid at a slant, arrows still in the back, banner upright behind (55 %, the banner higher) | one hand lies open on the ground, the other in the lap on the mace |
+| `bulwark__last_bastion` | on the ground, the roped door aslant behind them on their pack, arrows still in the back, the banner on the back as in the fight (55 %, the banner higher) | one hand lies open on the ground, the other in the lap on the mace |
 | `bulwark__thornguard` | bent far forward on the pack, the sack almost on the knees, iron ball beside the foot, chain slack in a curve (62 %) | holds one link of the chain and turns it |
-| `hexweaver__doomsayer` | on the ground, small under the long black veil: a cone, with only face, hands and toes out (48 %, the staff upright behind) | polishes the hand bell with a corner of the veil and never lets it ring |
+| `hexweaver__doomsayer` | on the ground, small under the long black veil: a cone, with only face, hands and toes out (48 %, the staff higher, in the crook of the arm) | polishes the hand bell with a corner of the veil and never lets it ring |
 | `hexweaver__mirrorhex` | on the ground, both legs to one side, green skirt spread in a fan (55 %) | tilts the hand mirror until it throws the fire on their own face |
-| `hexweaver__pactbound` | on the ground, cross-legged, back bent, the forked branch with its dolls on the back (55 %, the branch higher) | presses the headcloth's end on the cut forearm; the knife stands in the ground |
+| `hexweaver__pactbound` | on the ground, cross-legged, back bent, the forked branch with its dolls on the back (55 %, the branch higher) | presses the headcloth's end on the cut forearm; the knife lies in the lap |
 | `vessel__hearth` | sat back on one hip, the wide mantle opened out on the ground to one side, room for somebody under it (60 %) | one hand holds the mantle's edge up; the other palm down, still |
 | `vessel__mouth` | cross-legged, the lettered scroll run out over the knees and on along the ground (58 %) | a finger follows the line, the lips just parted |
 | `vessel__whole` | knelt upright, not on the heels, mantle over one arm, the beam with its two pans laid on the ground before them (74 %) | sets one pan straight with a finger and waits |
