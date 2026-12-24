@@ -34,7 +34,9 @@ end-of-fight scene changed since. The release gate does not run it: add it.
 | 3D fighters | refs/trial3d, trial3d | held off by Cole for now ("would love to move toward this in the future") |
 | Before release | | blind review of all new screens, whole gate (`team/render 'look gate <name>'`), both renderers, then store pictures. Never checked here: a real graphics card, real Windows and Mac |
 
-**Questions waiting for Cole:** the quieter bullseye (pics/fight_quieter_bullseyes.jpg, the broken ring recommended); may the old plates, stage and unused signs go; the merchant sells the trinket Hangman's Knot, a noose: keep it? The Mire Mother's thing shows her silver tooth, though the world's Tooth is never shown: fine, or an empty gold collar?
+**Cole's answers (2026-12-24, 00:11):** the old fight plates, the old stage, unused sign sets and other old unused things may be deleted (run the gate with and without them). The Hangman's Knot stays. The Mire Mother's silver tooth goes or is replaced: "we want
+things to remain thematically consistent with lore" (the world's Tooth is never shown; hold every ruler's thing against the lore). The merchant's wrists "kind of taper into nothing when they should be visibly connected to some kind of arms coming out from his stomach/ inner area".
+**Still waiting for him:** which quieter bullseye, if any (pics/fight_quieter_bullseyes.jpg, sent to him 00:12; 1, the broken ring, recommended).
 About 120 leftover `art-renders/*` branches can be deleted by Cole.
 
 ## Interface (Cole, 2026-12-23, 12:47 and 13:31)

@@ -11,6 +11,9 @@ Pictures: `pics/merchant5_first.jpg` (as you come upon him), `pics/merchant5_tab
 - Earlier: built like the Abbey shops: first a view of him, then about one second of camera down until only hands stay; "just some light finger taps or other fidgeting"; cards must look like real cards lying there; most important in the middle; names always shown, small; click the things themselves.
 - Not asked yet: his yes to merchant5, and the independent review (the coordinator wants A- for him, B+ for the table) BEFORE it is switched on.
 
+- **On merchant5 (00:11):** "one note i want to make on the merchant is his wrists kind of taper into nothing when they should be visibly connected to some kind of arms coming out from his stomach/ inner area." So: forearms that can be followed from the hands back
+  into the opening among the ribs, in the first view, on the camera's way and over the table. The Hangman's Knot "is fine".
+
 ## State
 - In the game but SWITCHED OFF: `READY := false` in `scripts/merchant_table.gd`. Players get the old writ. To see it: `"merchant_table": true` in settings.json. To release it: READY := true.
 - Works: buying everything, prices, sold marks, cannot afford, camp's market, keyboard, arrival camera with him, light and door dress of 15 worlds, reduced motion. `tests/merchant_table_test.gd`: 129 ok (last run 23:28). margin_test, stops_test, offer_ui_test, flow_test, shape_test passed earlier this evening, with an earlier state of the table.

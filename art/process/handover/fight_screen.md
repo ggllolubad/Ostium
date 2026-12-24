@@ -46,3 +46,6 @@ Everything is on `sharp-4k` (last: b73df34614). Never push to `living-ink`. How 
 - Three small bubbles are a face, black drops are holes, clean stripes are a breakfast bowl. Compare each thing with the hero's own figure in assets/art/<calling>.png.
 - The Fell figures hang below the line; inside anything small use OstiumFigures.
 - main.gd is everybody's: diff it against the branch before shipping, and ship only your own lines.
+
+## Cole, 2026-12-24, 00:11
+"yes old and unused things can be deleted": the old plates, the old stage and the unused sign sets may go. The quieter bullseyes were sent to him; his pick is still open.

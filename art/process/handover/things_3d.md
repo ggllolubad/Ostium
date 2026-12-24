@@ -40,3 +40,6 @@ A flat glow or liquid that leans mirrors the lamp: `shine=0`, or let `kit._level
 - Before it ships: a shadow for each side (`shoot` returns it, `--round` drops it), snow, ash and puddles left out on a shelf (parts of `snow`, `wet`, `grains`), and the things seen from behind once each: they were made for one side.
 - **A live model:** 34 000 to 101 000 faces, 16 to 57 parts each. The stuffs and the ink are numba code, not materials: they would have to be baked to vertex colours and the outline made new in a Godot shader for both renderers. Free turning, but days of work and another look. My advice: pictures.
 - The crown has no solid: it needs one (`rx_drowned_king`) to stand with the others.
+
+## Cole, 2026-12-24, 00:11
+The Mire Mother's silver tooth: "should go or be replaced, we want things to remain thematically consistent with lore". Pick another thing of hers, then hold all 45 against the lore.
