@@ -6,10 +6,8 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd smithyE_still python3 art/abbey_mock/ink3/table_smithy.py still
-cmd smithyE_room python3 art/abbey_mock/ink3/table_smithy.py room
-cmd smithyE_things python3 art/abbey_mock/ink3/table_smithy.py things
-cmd smithyE_m1 python3 art/abbey_mock/ink3/table_smithy.py move 1 6
-cmd smithyE_m2 python3 art/abbey_mock/ink3/table_smithy.py move 7 12
-cmd smithyE_m3 python3 art/abbey_mock/ink3/table_smithy.py move 13 18
-cmd smithyE_m4 python3 art/abbey_mock/ink3/table_smithy.py move 19 24
+cmd mk4_21 python3 art/process/refs/merchant/src/run4.py 21
+cmd mk4_22 python3 art/process/refs/merchant/src/run4.py 22
+cmd mk4_23 python3 art/process/refs/merchant/src/run4.py 23
+cmd mk4_24 python3 art/process/refs/merchant/src/run4.py 24
+cmd merchant_things python3 art/abbey_mock/ink3/table_merchant.py things
