@@ -6,6 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd r5_all python3 tools/art/items3d/sheet.py /tmp/shots/r5_all --px 3.6 --n 200 --cols 10 --wide 4000 food food_2 food_3 light light_2 light_3 medicine medicine_2 medicine_3 tools tools_2 tools_3 ostia cull 'fl_*' 'rl_*'
-cmd r5_t python3 tools/art/items3d/sheet.py /tmp/shots/r5_t --table food food_2 food_3 light light_2 light_3 medicine medicine_2 medicine_3 tools tools_2 tools_3 ostia cull 'fl_*' 'rl_*'
-cmd r5_g python3 tools/art/items3d/sheet.py /tmp/shots/r5_g 'w_*' 'a_*' 't_*' 'r_*'
+cmd trial3d_stills3 bash art/process/trial3d/run.sh stills
+cmd trial3d_film3 bash art/process/trial3d/run.sh film
