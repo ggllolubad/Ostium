@@ -26,15 +26,6 @@ float tongue(vec2 p, float x0, float h, float w, float s, float t) {
 	r *= 1.0 + 0.24 * n2(vec2(p.y * 17.0 - t * 8.0, s + 4.0)) + 0.10 * n2(vec2(p.y * 46.0 - t * 15.0, s + 9.0));
 	return (r - abs(p.x - cx)) / max(w, 0.001) - 0.06 - smoothstep(0.90, 1.12, v);
 }
-// a lick torn off a tongue: it rises, thins and is gone
-float lick(vec2 p, float s, float t) {
-	float c = fract(t * (0.62 + 0.25 * h1(s)) + h1(s + 3.0));
-	float n = floor(t * (0.62 + 0.25 * h1(s)) + h1(s + 3.0));
-	vec2 o = vec2((h1(n + s) - 0.5) * 0.24, 0.34 + 0.34 * c) * vec2(1.0, mix(0.5, 1.0, power));
-	vec2 q = p - o - vec2(0.02 * sin(p.y * 30.0 - t * 9.0), 0.0);
-	float l = 0.030 * (1.0 - c), w = 0.0095 * (1.0 - c) * smoothstep(0.0, 0.12, c);
-	return (w * sqrt(max(1.0 - q.y * q.y / max(l * l, 1e-5), 0.0)) - abs(q.x)) / 0.03 - 0.03;
-}
 void fragment() {
 	vec2 p = vec2((UV.x - 0.5) * 0.92, 1.0 - UV.y) * 0.80;     // metres, nearly: the tallest tongue is .5
 	float t = clock * mix(1.0, 0.22, calm) + seed;
@@ -47,7 +38,6 @@ void fragment() {
 		d = max(d, tongue(p, -0.050, 0.29, 0.044, 7.2, t));
 		d = max(d, tongue(p, -0.175, 0.20, 0.036, 9.1, t));
 		d = max(d, tongue(p, 0.185, 0.21, 0.036, 0.3, t));
-		if (calm < 0.5) { d = max(d, max(lick(p, 1.0, t), lick(p, 2.0, t))); }
 	} else {
 		d = max(d, tongue(p, -0.075, 0.155, 0.034, 3.3, t));
 		d = max(d, tongue(p, 0.030, 0.20, 0.036, 6.1, t));
@@ -63,9 +53,13 @@ void fragment() {
 	c = mix(c, vec3(0.88, 0.33, 0.07), smoothstep(-a2, a2, heat + 0.02));
 	c = mix(c, vec3(0.98, 0.56, 0.16), smoothstep(-a2, a2, heat - 0.20));
 	c = mix(c, vec3(1.0, 0.82, 0.40), smoothstep(-a2, a2, heat - 0.40));
-	c = mix(c, vec3(1.0, 0.95, 0.74), smoothstep(-a2, a2, heat - 0.62));
-	c = mix(vec3(0.20, 0.035, 0.012), c, smoothstep(0.05, 0.05 + aa + 0.04, d + 0.03 * n2(p * 90.0)));     // the pen's edge
+	c = mix(c, vec3(1.0, 0.94, 0.70), smoothstep(-a2, a2, heat - 0.56));
+	c = mix(c, vec3(1.0, 0.985, 0.90), smoothstep(-a2, a2, heat - 0.76));
+	// the pen's edge: at the tips, where a flame is thin and red; its foot melts into the glow of the logs
+	float ink = smoothstep(0.30, 0.75, up + 0.10 * n2(p * 14.0 + t));
+	c = mix(mix(vec3(0.74, 0.20, 0.04), vec3(0.26, 0.045, 0.014), ink), c, smoothstep(0.03, 0.03 + aa + 0.025, d + 0.03 * n2(p * 90.0)));
+	c = mix(vec3(0.90, 0.30, 0.05), c, smoothstep(0.01, 0.15, p.y));       // out of the embers
 	float a = smoothstep(-aa * 0.5, aa * 0.5, d);
-	a *= smoothstep(-0.005, 0.03, p.y);
+	a *= smoothstep(0.0, 0.05, p.y);
 	COLOR = vec4(c, a * mix(0.97, 0.82, clamp(up - 0.55, 0.0, 1.0))) * COLOR.a;
 }

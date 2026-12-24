@@ -31,7 +31,7 @@ func _initialize() -> void:
 	Tutor.quiet = true
 	UiStyle.settings["camp_view"] = true
 	if OS.get_environment("STILL") != "":
-		UiStyle.settings["effects"] = "subtle"
+		UiStyle.settings["ui_effects"] = "subtle"
 	for c in a.slice(1):
 		if not c.begins_with("--"):
 			await shoot(c)
@@ -96,7 +96,7 @@ func circle(world: String, tag: String, room: String) -> void:
 		for s in Run.SLOTS:
 			var it: Dictionary = Run.r.heroes[i].gear[s]
 			if not it.is_empty():
-				c.put(it.id, Vector2(x + [-78, 80, -82, 84][k], [500, 498, 636, 636][k]))
+				c.put(it.id, Vector2(x + [-78, 80, -82, 84][k], [524, 522, 654, 654][k]))
 			k += 1
 	c.put("satchel", Vector2(800, 580), false, 1.3)
 	await wait(1.5)

@@ -3,6 +3,7 @@ extends Node2D
 ## A thing on the camp's blanket: its picture and its own shadow (three layers of tools/art/items3d/shoot.py), lying at a place of the ground in metres, so it stays there while the eye moves.
 ## Pictures: assets/art/camp/set (seen from the fire's side, `far`, or leaning over, `near`), else the floor's things (assets/art/spoils/things), which are seen from nearly the same height as `near`.
 
+const LIT := preload("res://shaders/camp_thing.gdshader")
 const SHADE := preload("res://shaders/table_shadow.gdshader")
 
 var id := ""
@@ -16,6 +17,7 @@ var box := Rect2()                     # its picture round its place at size 1, 
 var lift := 0.0: set = _set_lift
 var _pos := Vector2.ZERO
 var _tw: Tween
+var _lit: ShaderMaterial
 
 static func known(which: String, near: bool) -> bool:
 	return (CampScene.table().has(which) or CampScene.table().has("far_" + which)) if not near else (CampScene.table().has("near_" + which) or SpoilsThing.known(which))
@@ -52,6 +54,9 @@ func lay(which: String, near: bool, place: Vector3, eye: TableSet.Cam, size_k: f
 		SpoilsThing._sprite(shade, pic.texture, [-56, -54], [124, 124])
 		shade.modulate = Color(0, 0, 0, 0.55)
 		box = Rect2(-62, -62, 124, 124)
+	_lit = ShaderMaterial.new()
+	_lit.shader = LIT
+	pic.material = _lit
 	shadows.add_child(shade)
 	add_child(pic)
 	see(eye)
@@ -89,6 +94,13 @@ func light(tone: Color, power: float, dull := false) -> void:
 		var g := c.get_luminance()
 		c = c.lerp(Color(g, g, g), 0.5) * 0.52
 	pic.modulate = Color(c.r, c.g, c.b, 1.0)
+	_lit.set_shader_parameter("edge", 0.0 if dull else rim * power)
+
+## Where the fire is, stage px; `strong`: how much of an edge it gives.
+var rim := 0.0
+func toward(fire: Vector2, strong: float) -> void:
+	rim = strong
+	_lit.set_shader_parameter("to_fire", ((fire - _pos).normalized()).rotated(-rotation))
 
 ## Its picture on the stage as it lies now.
 func rect() -> Rect2:

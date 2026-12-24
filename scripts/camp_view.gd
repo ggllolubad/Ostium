@@ -14,7 +14,7 @@ const FIELD := [
 	["rest", "bedroll", 402.0, "Rest"], ["talk", "rl_field_kettle", 672.0, "Talk"], ["hone", "whetstone", 934.0, "Hone"], ["mend", "tools_3", 1204.0, "Mend the Kit"]]
 const WAY := [
 	["company", "satchel", 250.0, "The Company"], ["forge", "anvil", 524.0, "The Forge"], ["tend", "medicine_3", 800.0, "Tend the Wounded"],
-	["strike", "cull", 1082.0, "Strike a Card"], ["market", "rl_wreckers_lantern", 1352.0, "The Market"]]
+	["strike", "cull", 1082.0, "Strike a Card"], ["market", "lamp", 1352.0, "The Market"]]
 const CARD_TOP := 178.0
 const CARD_FOOT := 846.0
 const SLOT_NAMES := {"weapon": "weapon", "armor": "armor", "trinket1": "trinket", "trinket2": "trinket"}
@@ -153,7 +153,7 @@ func _word_button(b: Button, fs: int, col := CREAM, f: FontFile = null) -> void:
 
 ## "Back to the fire", "Pass": a pointing hand and a word, at the lower right.
 func _link(t: String, at: Vector2, cb: Callable, tip := "") -> Button:
-	var b := ui._btn(t, at, Vector2(250, 40), cb, null, tip)
+	var b := ui._btn(t, at, Vector2(maxf(250.0, UiStyle.font_it.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x + 58.0), 40), cb, null, tip)
 	_word_button(b, 26)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.icon = load("res://assets/art/ui/ink/hand_l.png")
@@ -178,7 +178,7 @@ func _press(t: CampThing, name: String, cb: Callable, tip: String, can := true, 
 	return b
 
 func _title(t: String, sub: String, sub2 := "") -> void:
-	_gloom(Vector2(260, 44), Vector2(960, 200), 0.80)
+	_gloom(Vector2(260, 44), Vector2(1200, 230), 0.60)
 	_w(t, Vector2(26, 14), 27, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_LEFT, 900.0)
 	_w(sub, Vector2(26, 49), 20, UiStyle.font_it, SOFT, HORIZONTAL_ALIGNMENT_LEFT, 900.0)
 	if sub2 != "":
@@ -191,14 +191,20 @@ func _under_them() -> void:
 	for i in hs.size():
 		var h: Dictionary = hs[i]
 		var at := place_of(i)
-		var x := at.x - 150.0
-		_gloom(Vector2(at.x + 10.0, 478), Vector2(480, 110), 0.62)
-		var nm := _w(String(h.name).get_slice(" ", 0), Vector2(x, 455), 24, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_LEFT, 150.0)
+		# name and ampoules are one block, under the middle of the person: the name ends where the glass begins
+		var said := String(h.name).get_slice(" ", 0)
+		var hurt := ", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name))
+		var w := minf(146.0, maxf(UiStyle.font_sc.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x, UiStyle.font_it.get_string_size(hurt, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x) + 4.0)
+		var all := w + 12.0 + 164.0
+		var x := clampf(middle_of(i) - all * 0.5, 10.0, 1590.0 - all)
+		if absf(x + all * 0.5 - 800.0) < all * 0.5 + 132.0:          # never into the fire's stones
+			x = 668.0 - all if at.x < 800.0 else 932.0
+		_gloom(Vector2(x + all * 0.5, 472), Vector2(all * 1.7, 112), 0.80)
+		var nm := _w(said, Vector2(x + w, 447), 24, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_RIGHT, w)
 		nm.clip_text = true
-		vials.append(ampoules(h, Vector2(at.x - 8.0, 452), ui.screen))
-		if not h.injuries.is_empty():
-			var l := _w(", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name)), Vector2(x, 481), 17, UiStyle.font_it, RED, HORIZONTAL_ALIGNMENT_LEFT, 146.0)
-			l.clip_text = true
+		vials.append(ampoules(h, Vector2(x + w + 8.0, 444), ui.screen))
+		if hurt != "":
+			_w(hurt, Vector2(x + w, 472), 17, UiStyle.font_it, RED, HORIZONTAL_ALIGNMENT_RIGHT, w).clip_text = true
 
 ## While `b` is pointed at, the ampoules' figures say what it would make of them.
 func _foresee(b: Button, ahead: Array) -> void:
@@ -292,12 +298,12 @@ func field() -> void:
 	_go(0.0)
 
 func _caption(b: Button, x: float, name: String, sub: String, can := true) -> void:
-	var n := _w(name, Vector2(x, 796), 28, UiStyle.font_sc, GILT if can else Color(SOFT, 0.6))
-	_w(sub, Vector2(x, 831), 19, UiStyle.font_it, CREAM if can else Color(SOFT, 0.6), HORIZONTAL_ALIGNMENT_CENTER, 300.0)
+	var n := _w(name, Vector2(x, 770), 28, UiStyle.font_sc, GILT if can else Color(SOFT, 0.6))
+	_w(sub, Vector2(x, 805), 19, UiStyle.font_it, CREAM if can else Color(SOFT, 0.6), HORIZONTAL_ALIGNMENT_CENTER, 300.0)
 	if can and not b.disabled:
 		b.mouse_entered.connect(func(): if is_instance_valid(n): n.add_theme_color_override("font_color", Color("ffe6a8")))
 		b.mouse_exited.connect(func(): if is_instance_valid(n): n.add_theme_color_override("font_color", GILT))
-	b.size.y = maxf(b.size.y, 858.0 - b.position.y)      # its name presses it too
+	b.size.y = maxf(b.size.y, 832.0 - b.position.y)      # its name presses it too
 
 func _on(t: String, cb: Callable) -> void:
 	var was: int = ui.who
@@ -366,14 +372,12 @@ func way() -> void:
 	for f in WAY:
 		var id: String = f[1]
 		var t := put(id, Vector2(f[2], THINGS_Y), false, THINGS_K)
-		if f[0] == "market":
-			t.tint = Color(1.0, 0.72, 0.62)          # its own green is of another world: here a flame burns in it
 		ui.who = 0 if f[0] == "tend" else 1          # in co-op each player heals their own: anyone may turn to it
 		var b := _press(t, f[3], acts[f[0]], "%s\n%s" % [f[3], tips[f[0]]])
 		_caption(b, f[2], f[3], said[f[0]])
 	var rs: Array = Run.r.runes.slice(0, 2)
 	for i in rs.size():
-		put(rs[i], Vector2(424 + 38 * i, 752 + 8 * i), false, 1.05, -8.0 + 20.0 * i)
+		put(rs[i], Vector2(616 + 26 * i, 690 + 30 * i), false, 1.0, -8.0 + 20.0 * i)
 	if gold > 0:
 		put("purse_open", Vector2(104, 884), false, 0.98).tint = Color(1.75, 1.6, 1.5)
 	var gl := _w("", Vector2(116, 930), 24, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, 220.0)
@@ -446,7 +450,7 @@ func _company_foot(pick := Callable(), tip := "") -> void:
 			b.mouse_exited.connect(func(): if is_instance_valid(o): o.modulate = Color(0.58, 0.56, 0.56); nm.add_theme_color_override("font_color", CREAM))
 
 func _head(t: String, sub: String, y := 58.0) -> void:
-	_gloom(Vector2(800, y + 40), Vector2(1100, 170), 0.55)
+	_gloom(Vector2(800, y + 40), Vector2(1700, 260), 0.30)
 	_w(t, Vector2(800, y), 34, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, 900.0)
 	_w(sub, Vector2(800, y + 44), 21, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER, 1200.0)
 
@@ -457,8 +461,8 @@ func _to_fire(cb: Callable = Callable()) -> void:
 	ui.who = was
 
 func _purse_near() -> void:
-	put("purse_open", Vector2(1448, 520), true, 1.0)
-	var gl := _w("", Vector2(1448, 640), 26, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, 260.0)
+	put("purse_open", Vector2(118, 700), true, 0.86)
+	var gl := _w("", Vector2(124, 806), 26, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, 260.0)
 	UiFeel.count(gl, "gold", int(Run.r.gold), "%d gold")
 
 ## Linen, salts, splint: one hero at a time, whoever is picked at the foot.
@@ -479,7 +483,7 @@ func tend() -> void:
 	_head("Tend the Wounded", "%s:  %d of %d health,  %d stress%s" % [h.name, int(h.hp), most, int(h.stress), ",  " + ", ".join(hurt) if not hurt.is_empty() else ""])
 	_company_foot(func(i): sel = i; tend(), "Turn to them")
 	_purse_near()
-	var xs := [458.0, 800.0, 1142.0]
+	var xs := [470.0, 812.0, 1154.0]
 	var ids := ["medicine", "fl_salts", "splint"]
 	var names := ["Clean Linen", "Salts and Quiet", "Splint and Stitch"]
 	var need := [int(h.hp) < most, int(h.stress) > 0 or dread > 0, not h.injuries.is_empty()]
@@ -558,7 +562,7 @@ func forge() -> void:
 	for i in kinds.size():
 		var rn: String = kinds[i]
 		var x := 190.0 + (i % 4) * step if many else 800.0 + (i - (kinds.size() - 1) / 2.0) * step
-		var y := 645.0 + 98.0 * int(i / 4.0) if many else 684.0
+		var y := 590.0 + 94.0 * int(i / 4.0) if many else 606.0
 		var t := put(rn, Vector2(x, y), true, 0.86 if many else 1.0, [-6.0, 5.0, -3.0, 8.0][i % 4])
 		if rune == rn:
 			t.lift = 1.0
@@ -566,86 +570,87 @@ func forge() -> void:
 		var b := _press(t, String(Run.C.runes[rn].name), func(): rune = "" if rune == rn else rn; Sfx.play("ui.toggle"); ui.show_forge(), "%s\n%s\n%s" % [Run.C.runes[rn].name, Run.C.runes[rn].text, "Press the gear it goes into." if rune == rn else "Press to take it up."], open > 0, 8.0 if many else 16.0)
 		if many:                              # its words press it too
 			b.position = Vector2(x - 46.0, y - 46.0)
-			b.size = Vector2(step - 20.0, 92.0)
+			b.size = Vector2(step - 20.0, 88.0)
 		if rune == rn:
 			for c in b.mouse_exited.get_connections():
 				b.mouse_exited.disconnect(c.callable)
 		var al := HORIZONTAL_ALIGNMENT_LEFT if many else HORIZONTAL_ALIGNMENT_CENTER
-		_w(String(Run.C.runes[rn].name).trim_prefix("Rune of ").trim_prefix("the ") + ("  ×%d" % held[rn] if held[rn] > 1 else ""), Vector2(x + 42.0, y - 32.0) if many else Vector2(x, 730), 21, UiStyle.font_sc, GILT if rune == rn else CREAM, al, step - 50.0 if many else step - 6.0)
-		var does := _w(String(Run.C.runes[rn].text).trim_suffix("."), Vector2(x + 42.0, y - 6.0) if many else Vector2(x, 755), 16, UiStyle.font_it, SOFT, al, 196.0 if many else step - 8.0)
+		_w(String(Run.C.runes[rn].name).trim_prefix("Rune of ").trim_prefix("the ") + ("  ×%d" % held[rn] if held[rn] > 1 else ""), Vector2(x + 42.0, y - 32.0) if many else Vector2(x, 654), 22, UiStyle.font_sc, GILT if rune == rn else CREAM, al, step - 50.0 if many else step - 6.0)
+		var does := _w(String(Run.C.runes[rn].text).trim_suffix(".").replace("at the start of each fight", "each fight"), Vector2(x + 42.0, y - 6.0) if many else Vector2(x, 681), 17, UiStyle.font_it, SOFT, al, 196.0 if many else step - 8.0)
 		does.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		does.add_theme_constant_override("line_spacing", -4)
 		does.size.x = 196.0 if many else step - 8.0
-	put("anvil", Vector2(1424 if many else 1396, 712), true, 0.9).tint = Color(0.66, 0.66, 0.72)
+	put("anvil", Vector2(1452 if many else 1406, 662), true, 0.9).tint = Color(0.66, 0.66, 0.72)
 	_to_fire()
 	_go(1.0)
 
+## Where a rune sits on each piece that can take one: across and down its picture, 0..1.
+const SOCKET_AT := {
+	"w_templar_hammer": [[0.83, 0.36]], "w_gatebreaker": [[0.80, 0.42], [0.50, 0.44]], "w_stormglass_blade": [[0.36, 0.62]], "w_widowmaker": [[0.26, 0.60], [0.50, 0.42]], "w_drowned_sceptre": [[0.44, 0.60]],
+	"w_prism_rod": [[0.58, 0.48], [0.36, 0.68]], "w_brass_alembic": [[0.30, 0.64]], "w_philosophers_still": [[0.27, 0.62], [0.27, 0.91]], "w_seers_lens": [[0.47, 0.57]], "w_astrolabe": [[0.62, 0.58], [0.62, 0.82]],
+	"w_coffin_nail": [[0.33, 0.48]], "w_witch_skull": [[0.50, 0.25], [0.76, 0.36]], "a_hauberk": [[0.42, 0.62]], "a_pilgrim_robes": [[0.80, 0.80]], "a_thorned_mail": [[0.50, 0.47]], "a_saints_plate": [[0.50, 0.52], [0.50, 0.78]],
+	"a_shroud": [[0.32, 0.72], [0.68, 0.72]], "t_eel_tooth": [[0.25, 0.36]], "t_candle_stub": [[0.55, 0.86]], "t_grave_moss": [[0.76, 0.62]], "t_hangmans_knot": [[0.56, 0.34]], "t_pearl_of_ysolde": [[0.48, 0.36], [0.52, 0.86]],
+	"t_kings_ring": [[0.30, 0.80], [0.80, 0.80]]}
+
+## One piece of a hero's gear, large, its sockets on it: a rune is hammered into the thing itself.
 func _gear_piece(h: Dictionary, slot: String, x: float, any: bool) -> void:
 	var it: Dictionary = h.gear[slot]
-	_w(SLOT_NAMES[slot], Vector2(x, 164), 18, UiStyle.font_sc, SOFT)
+	_w(SLOT_NAMES[slot], Vector2(x, 160), 18, UiStyle.font_sc, SOFT)
 	if it.is_empty():
-		_w("bare hands" if slot == "weapon" else "an empty place", Vector2(x, 326), 20, UiStyle.font_it, Color(SOFT, 0.75))
+		put("nothing", Vector2(x, 316), true, 0.9)
+		_w("bare hands" if slot == "weapon" else "nothing worn", Vector2(x, 304), 20, UiStyle.font_it, Color(SOFT, 0.75))
 		return
 	var g: Dictionary = Run.C.gear[it.id]
 	var e := SpoilsThing.extent(it.id)
-	var t := put(it.id, Vector2(x, 330), true, minf(minf(230.0 / e.x, 220.0 / e.y), 1.0), [7.0, -4.0, 5.0, -6.0][Run.SLOTS.find(slot)])
+	var id: String = "brigandine_open" if it.id == "a_brigandine" and CampThing.known("brigandine_open", true) else String(it.id)
+	var t := put(id, Vector2(x, 322), true, minf(minf(276.0 / e.x, 250.0 / e.y), 1.35), [5.0, -3.0, 4.0, -4.0][Run.SLOTS.find(slot)])
 	var free := _open(it)
-	var name := _w(String(g.name), Vector2(x, 470), 23, UiStyle.font_sc, GILT if rune != "" and free > 0 else CREAM, HORIZONTAL_ALIGNMENT_CENTER, 306.0)
+	var held := rune != ""
+	if held and free == 0:
+		t.tint = Color(0.50, 0.50, 0.54)               # steps back: nothing can be set there
+	var name := _w(String(g.name), Vector2(x, 462), 23, UiStyle.font_sc, (GILT if free > 0 else Color(SOFT, 0.7)) if held else CREAM, HORIZONTAL_ALIGNMENT_CENTER, 306.0)
 	name.clip_text = true
-	_w(String(g.text).trim_suffix("."), Vector2(x, 500), 17, UiStyle.font_it, SOFT, HORIZONTAL_ALIGNMENT_CENTER, 304.0).clip_text = true
-	var n := int(g.sockets)
-	for i in n:
-		var c := Vector2(x + (i - (n - 1) / 2.0) * 46.0, 552.0)
+	_w(String(g.text).trim_suffix("."), Vector2(x, 491), 17, UiStyle.font_it, SOFT, HORIZONTAL_ALIGNMENT_CENTER, 304.0).clip_text = true
+	var spots: Array = SOCKET_AT.get(it.id, [])
+	for i in int(g.sockets):
+		var q: Array = spots[i] if i < spots.size() else [0.35 + 0.3 * i, 0.6]
+		var c := t.transform * (t.box.position + t.box.size * Vector2(q[0], q[1]))
+		var sock := put("socket", c, true, 0.84, 0.0)
 		if i < it.runes.size():
-			var ic := UiStyle.icon_rect(it.runes[i], c - Vector2(19, 19), 38)
-			ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			ui.screen.add_child(ic)
-		else:
-			_hole(c, rune != "")
-	if n == 0:
-		_w("no socket", Vector2(x, 540), 17, UiStyle.font_it, Color(SOFT, 0.6))
+			put(String(it.runes[i]), c, true, 0.46, 0.0)
+		elif held:
+			sock.tint = Color(1.30, 1.08, 0.74)
+			_ring(sock, 0.30)
 	var set_in: Array = it.runes.map(func(q): return "%s: %s" % [Run.C.runes[q].name, Run.C.runes[q].text])
 	var tip := "%s\n%s%s" % [g.name, g.text, "\n" + "\n".join(set_in) if not set_in.is_empty() else ""]
-	if rune != "":
+	if int(g.sockets) == 0:
+		tip += "\nIt has no socket."
+	if held:
 		var rn := rune
 		var b := _press(t, "%s, %s" % [g.name, slot], func():
 			UiFeel.struck(rn)
 			ui._toast(Run.socket_rune(h, slot, rn))
-			ui.show_forge(), tip + ("\nHammer the %s into it." % Run.C.runes[rn].name if free > 0 else "\nIt has no open socket."), free > 0)
-		b.size.y = maxf(b.size.y, 578.0 - b.position.y)
+			ui.show_forge(), tip + ("\nHammer the %s into it." % Run.C.runes[rn].name if free > 0 else ("\nIt has no open socket." if int(g.sockets) > 0 else "")), free > 0, 10.0, 300.0)
+		t.set_meta("dull", false)
+		b.size.y = maxf(b.size.y, 516.0 - b.position.y)
 	else:
 		var hint := Control.new()          # nothing to press yet: only its tip
 		var r := t.rect()
 		hint.position = r.position
-		hint.size = Vector2(r.size.x, 578.0 - r.position.y)
+		hint.size = Vector2(r.size.x, 516.0 - r.position.y)
 		hint.tooltip_text = tip + ("\n%d open socket%s." % [free, "" if free == 1 else "s"] if free > 0 and any else "")
 		hint.mouse_filter = Control.MOUSE_FILTER_PASS
 		ui.screen.add_child(hint)
 
-## An open socket: a small sunk oval on the cloth, gilt while a rune is in hand.
-func _hole(c: Vector2, lit: bool) -> void:
-	var p := Panel.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.04, 0.03, 0.03, 0.72)
-	sb.border_color = GILT if lit else Color(SOFT, 0.55)
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(9)
-	p.add_theme_stylebox_override("panel", sb)
-	p.position = c - Vector2(14, 17)
-	p.size = Vector2(28, 34)
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	p.set_meta("no_flair", true)
-	ui.screen.add_child(p)
-
 ## A warm light round what is held.
-func _ring(t: CampThing) -> void:
+func _ring(t: CampThing, a := 0.24) -> void:
 	var g := TextureRect.new()
 	g.texture = load("res://assets/art/ui/shop/light.png")
 	g.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	var r := t.rect().grow(60.0)
 	g.position = r.position
 	g.size = r.size
-	g.self_modulate = Color(1.0, 0.72, 0.32, 0.24)
+	g.self_modulate = Color(1.0, 0.72, 0.32, a)
 	var m := CanvasItemMaterial.new()
 	m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	g.material = m
@@ -786,9 +791,9 @@ func hone(h: Dictionary, after: Callable, cost: int, back: Callable) -> void:
 	_company_foot()
 	_deal(order.map(func(i): return String(h.deck[i])), func(k): ui._confirm_upgrade(h, order[k], after, cost, back), func(c): return ui._upgradable(c), func(c): return c + "+" if ui._upgradable(c) else "",
 		{}, func(c): return "Already honed." if String(c).ends_with("+") else "This card has no better form.")
-	_link("Pass", Vector2(1310, 874), after, "%s leaves their cards as they are." % h.name)
+	_link("Leave this deck as it is", Vector2(1240, 874), after, "%s leaves their cards as they are." % h.name)
 	if back.is_valid():
-		_link("Back to the fire", Vector2(1310, 924), back, "Nothing has been honed yet: the food goes back in the pack.")
+		_link("Back to the fire", Vector2(1240, 924), back, "Nothing has been honed yet: the food goes back in the pack.")
 	_go(1.0)
 
 ## The card as it is and as it will be, side by side: say yes or go back (RunUI._confirm_upgrade).
@@ -836,7 +841,7 @@ func strike(h: Dictionary, title: String, sub: String, picked: Callable, pass_la
 		h.deck.erase(cc)
 		Run.save()
 		picked.call(cc), func(_c): return true, Callable(), c[1])
-	_link(pass_label, Vector2(1310, 924), pass_cb)
+	_link("Leave this deck as it is" if pass_label == "Pass" else pass_label, Vector2(1240, 924), pass_cb)
 	_go(1.0)
 
 func _copies(h: Dictionary) -> Array:

@@ -32,6 +32,8 @@ func _initialize() -> void:
 	await words()
 	await seats()
 	await layout()
+	await keys()
+	await still()
 	await lantern()
 	await off()
 	SaveIO.remove(Run.meta_path())
@@ -128,7 +130,10 @@ func places() -> void:
 	for f in CampView.FIELD + CampView.WAY:
 		if not CampThing.known(f[1], false):
 			bad.append(f[1])
-	for id in ["medicine", "fl_salts", "splint", "purse_open", "anvil"]:
+	for id in Run.C.gear:
+		if int(Run.C.gear[id].sockets) > (CampView.SOCKET_AT.get(id, []) as Array).size():
+			bad.append("no place for a rune on " + id)
+	for id in ["medicine", "fl_salts", "splint", "purse_open", "anvil", "socket", "nothing"]:
 		if not CampThing.known(id, true):
 			bad.append("near " + id)
 	ok(bad.is_empty(), "everything on the blanket is drawn %s" % str(bad))
@@ -142,8 +147,8 @@ func same() -> void:
 		"rest": ["field", [["Rest"]], [["Rest"]]],
 		"talk": ["field", [["Talk"]], [["Talk"]]],
 		"press on": ["field", [["Press on"]], [["Press on"]]],
-		"hone, one card each": ["field", [["Hone"], ["up", 0], ["Hone it"], ["up", 1], ["Hone it"], ["Pass"]], [["Hone"], ["up", 0], ["Upgrade"], ["up", 1], ["Upgrade"], ["Pass"]]],
-		"mend the kit": ["field", [["Mend"], ["any", 0], ["Pass"], ["any", 2]], [["Mend"], ["any", 0], ["Pass"], ["any", 2]]],
+		"hone, one card each": ["field", [["Hone"], ["up", 0], ["Hone it"], ["up", 1], ["Hone it"], ["Leave this deck"]], [["Hone"], ["up", 0], ["Upgrade"], ["up", 1], ["Upgrade"], ["Pass"]]],
+		"mend the kit": ["field", [["Mend"], ["any", 0], ["Leave this deck"], ["any", 2]], [["Mend"], ["any", 0], ["Pass"], ["any", 2]]],
 		"heal the third": ["way", [["Tend"], ["Bede"], ["Clean Linen"], ["Back to the fire"], ["Leave"]], [["20 gold", 2], ["Leave"]]],
 		"respite lifts a dread": ["way", [["Tend"], ["Bede"], ["Salts"], ["Back to the fire"]], [["15 gold", 2]]],
 		"an injury for gold": ["way", [["Tend"], ["Splint"]], [["35 gold"]]],
@@ -217,8 +222,8 @@ func honing() -> void:
 	await take(cid)
 	await click("Hone it")
 	ok(Run.r.heroes[0].deck.has(cid + "+") and buttons("Back to the fire").is_empty(), "once a card is honed there is no way back")
-	await click("Pass")
-	await click("Pass")
+	await click("Leave this deck")
+	await click("Leave this deck")
 	ok(ui.camp == null and Run.r.resolving == "", "after the last hero the company goes on")
 
 func mending() -> void:
@@ -342,6 +347,36 @@ func layout() -> void:
 				if q.size.x > 12.0 and q.size.y > 12.0:
 					bad.append("%s %s: %s over %s %s" % [c[0], c[1], rs[i][1], rs[j][1], q.size])
 	ok(bad.is_empty(), "nothing lies over another, nothing outside %s" % str(bad.slice(0, 6)))
+
+## Keyboard and controller reach all that can be pressed; Esc goes back to the fire.
+func keys() -> void:
+	var kw: Node = root.get_node_or_null("KeyWalk")
+	if kw == null:
+		kw = load("res://scripts/key_walk.gd").new()
+		root.add_child(kw)
+	var missed := []
+	for c in [["field", []], ["field", ["Hone"]], ["way", []], ["way", ["Tend"]], ["way", ["The Forge"]], ["way", ["The Forge", "Rune of Iron"]], ["way", ["Strike"]]]:
+		await at(c[0], 4)
+		for t in c[1]:
+			await click(t)
+		await frames(2)
+		var got: Array = kw.things().map(func(x): return x.get("node"))
+		for b in ui.screen.find_children("*", "Button", true, false) + cards():
+			if not b.is_queued_for_deletion() and not (b is Button and b.disabled) and not got.has(b):
+				missed.append("%s %s" % [c[1], b.text if b is Button else b.card_id])
+		if not c[1].is_empty():
+			if not kw._back(m):
+				missed.append("%s: no way back" % str(c[1]))
+	ok(missed.is_empty(), "the keyboard reaches everything %s" % str(missed.slice(0, 8)))
+
+## Interface effects: Subtle. The fire hardly moves, nobody stirs, the eye is there at once.
+func still() -> void:
+	UiStyle.settings["ui_effects"] = "subtle"
+	await at("field")
+	var p: float = ui.camp.fire.power
+	await frames(20)
+	ok(ui.camp.fire.still and is_equal_approx(p, ui.camp.fire.power) and ui.camp.seats.all(func(x): return x.move == null or x.move.act.is_empty()), "with less movement asked for, the light is steady")
+	UiStyle.settings["ui_effects"] = "full"
 
 func lantern() -> void:
 	await at("way", 4)

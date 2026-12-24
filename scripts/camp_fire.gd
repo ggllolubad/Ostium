@@ -32,13 +32,13 @@ func setup(J: Dictionary, lantern := false) -> CampFire:
 	_halo = _light(Vector2(0, -80), 900.0, Color(1.0, 0.50, 0.18, 0.15))
 	_ring(J, "hearth_back")
 	_sheet(0.0, Vector2(0, -8))
-	_sheet(1.0, Vector2(2, 8))
 	_ring(J, "hearth_front")
+	_sheet(1.0, Vector2(2, -16))              # small ones along the great logs
 	_glow = _light(Vector2(0, -70), 330.0, Color(1.0, 0.56, 0.20, 0.34))
 	if not still and DisplayServer.get_name() != "headless":
 		_sparks = CPUParticles2D.new()
 		_sparks.position = Vector2(0, -60)
-		_sparks.amount = 14
+		_sparks.amount = 22
 		_sparks.lifetime = 2.6
 		_sparks.preprocess = 2.0
 		_sparks.randomness = 0.9
@@ -50,8 +50,8 @@ func setup(J: Dictionary, lantern := false) -> CampFire:
 		_sparks.initial_velocity_min = 40.0
 		_sparks.initial_velocity_max = 120.0
 		_sparks.angular_velocity_max = 90.0
-		_sparks.scale_amount_min = 0.020
-		_sparks.scale_amount_max = 0.055
+		_sparks.scale_amount_min = 0.03
+		_sparks.scale_amount_max = 0.12
 		_sparks.texture = Vfx.DOT
 		var g := Gradient.new()
 		g.set_color(0, Color(1.0, 0.86, 0.45, 1.0))

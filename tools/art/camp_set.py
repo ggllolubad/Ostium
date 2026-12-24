@@ -102,7 +102,7 @@ def coals(b, n, hot, R0, seed, front=False):
 def hearth(b, part):
     if part == 'back':
         P = [((np.cos(a) * k, np.sin(a) * k)) for a in np.linspace(0, 2 * np.pi, 60)[:-1] for k in (.285 + .018 * np.sin(a * 5) + .010 * np.sin(a * 13),)]
-        b.add(tk.sheet(A(P), .004, .012, lambda x, z: .024 * np.exp(-(x * x + z * z) / .03) + .007 * geo.fbm(np.stack([x * 30, 0 * x, z * 30], -1), 3, 3), .012, 4, .01), 'stone', '#5a5550', '#2a2624', (0, .9, 0), shine=0, ink=.4)      # ash, white where it lies loose
+        b.add(tk.sheet(A(P), .001, .003, lambda x, z: .026 * np.exp(-(x * x + z * z) / .03) + .007 * geo.fbm(np.stack([x * 30, 0 * x, z * 30], -1), 3, 3), .012, 4, .002), 'stone', '#5a5550', '#2a2624', (0, .9, 0), shine=0, ink=.12)      # ash, white where it lies loose
         coals(b, 46, .55, .23, 300); charred(b, (.16, .035, .27), (-.06, .16, -.02), .036, 5, -1); charred(b, (-.20, .035, .22), (.05, .19, -.01), .033, 6); charred(b, (.02, .04, .10), (.10, .15, .02), .026, 9)
     else:
         coals(b, 30, .7, .20, 500, True); charred(b, (-.475, .050, -.255), (.105, .165, .030), .043, 7, -1); charred(b, (.455, .048, -.245), (-.120, .150, -.020), .040, 8, 1); charred(b, (-.075, .035, -.235), (.02, .115, .03), .027, 11)

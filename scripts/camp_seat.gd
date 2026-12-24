@@ -19,6 +19,7 @@ var hero := {}
 var top := 0.0                         # how high they reach over their place, stage px
 var wide := Vector2.ZERO               # how far to the left and right of it
 var _dpi := 1.0
+var shade: Sprite2D                   # the shadow they throw (CampScene._cast)
 var _was := -1.0
 var _next := 0.0
 

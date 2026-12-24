@@ -88,7 +88,7 @@ func pitch(r: String) -> void:
 	_fire_map = load(PLACES + r + "/fire.png")
 	var gr: Array = J.get("rect", [-400, -125, 2400, 1335])
 	_whole = Rect2(gr[0], gr[1], gr[2], gr[3])
-	_flat(ground, load(PLACES + r + "/ground.webp"), _whole, far, _whole, false)
+	(_flat(ground, load(PLACES + r + "/ground.webp"), _whole, far, _whole, false).material as ShaderMaterial).set_shader_parameter("night", 1.0)
 	_furnish()
 
 ## Any fight room as it is in the fights, and the company's lantern set down in it.
@@ -275,6 +275,8 @@ func _soft_shadow(mat: String) -> void:
 ## The company takes its places. `hs`: heroes of the run (Run.living()). Whoever is wide sits inside, whoever carries writing on the left; else in their own order.
 func sit(hs: Array) -> void:
 	for s in seats:
+		if is_instance_valid(s.shade):
+			s.shade.queue_free()
 		s.queue_free()
 	seats = []
 	spots = places_for(hs)
@@ -287,7 +289,21 @@ func sit(hs: Array) -> void:
 		s.set_meta("at", place(at))
 		s.position = at
 		seats.append(s)
+		_cast(s, at, f)
 	see(u)
+
+## The soft shadow someone throws on the ground, away from the light.
+func _cast(s: CampSeat, at: Vector2, light: Vector2) -> void:
+	var t := Sprite2D.new()
+	t.texture = load("res://assets/art/ui/shop/light.png")
+	var mid := at + Vector2((s.wide.y - s.wide.x) * 0.5, -6.0)
+	var away := (mid - light).normalized()
+	var w := s.wide.x + s.wide.y
+	t.position = mid + Vector2(away.x * 74.0, 2.0) - Vector2(0, lift)
+	t.scale = Vector2(w * 1.55 + 60.0, 92.0) / t.texture.get_size()
+	t.self_modulate = Color(0.02, 0.015, 0.02, 0.62 if lamp else 0.72)
+	s.shade = t
+	ground.add_child(t)
 
 static func places_for(hs: Array) -> Array:
 	var n := mini(hs.size(), 4)
@@ -321,6 +337,10 @@ static func _orders(a: Array) -> Array:
 		for q in _orders(rest):
 			out.append([x] + q)
 	return out
+
+## The middle of someone as they sit there (their place is where the figure's own canvas has its middle).
+func middle_of(i: int) -> float:
+	return SEATS[spots[i]].x + (seats[i].wide.y - seats[i].wide.x) * 0.5
 
 func place_of(i: int) -> Vector2:
 	return SEATS[spots[i]] - Vector2(0, lift)
@@ -417,6 +437,8 @@ func see(v: float) -> void:
 		var s2 := eye.scale_at(p) / far.scale_at(p)
 		seats[i].scale = Vector2(s2, s2)
 		seats[i].visible = v < 0.9
+		if is_instance_valid(seats[i].shade):
+			seats[i].shade.modulate.a = 1.0 - smoothstep(0.0, 0.25, v)
 		seats[i].rest(v >= 0.9)
 	for t in laid:
 		t.see(eye)
@@ -469,7 +491,8 @@ func _process(dt: float) -> void:
 	if _from_above != null and _from_above.visible:
 		_from_above.self_modulate.a = (0.34 if not lamp else 0.16) * clampf(1.0 + (fire.power - 1.0) * 1.8, 0.0, 1.4)
 	for t in laid:
-		t.light(tone, fire.power, bool(t.get_meta("dull", false)))
+		t.toward(fire.position, (0.55 if u < 0.5 else 0.30) * (0.6 if lamp else 1.0))
+		t.light(tone * 1.12, fire.power, bool(t.get_meta("dull", false)))
 	# one of them stirs, never two at once
 	_next_move -= dt
 	if _next_move <= 0.0 and not seats.is_empty() and u < 0.5 and UiFeel.full():
