@@ -1,4 +1,0 @@
-assets/art/rigs_li/ephemeris_clerk/21_quill.webp
-assets/art/rigs_li/ephemeris_clerk/21_quill_s.webp
-assets/art/rigs_li/ephemeris_clerk/22_hand_n.webp
-assets/art/rigs_li/ephemeris_clerk/22_hand_n_s.webp
