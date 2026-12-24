@@ -177,7 +177,7 @@ def small(b, x, y, w, h, seed, up=0.0):
 
 def tag(n):
     """a slip tied by a thread to the fringe of the cloth over it"""
-    b = kit.B(); x, y, w, h = LAY['tags'][n]; small(b, x, y, w, h, {'take': 12, 'away': 17}[n]); a, e = P((x + 13, y + h / 2))[0], P((x + (18 if n == 'take' else 34), LAY['cloth'][1] + LAY['cloth'][3] + 8))[0]; m = (a + e) / 2 + (.004 if n == 'take' else -.008, 0)
+    b = kit.B(); x, y, w, h = LAY['tags'][n]; small(b, x, y, w, h, {'take': 12, 'away': 17}[n]); a, e = P((x + 13, y + h / 2))[0], P((x + 18, LAY['cloth'][1] + LAY['cloth'][3] + 8) if n == 'take' else (x + 20, LAY['tags']['take'][1] + LAY['tags']['take'][3] - 4))[0]; m = (a + e) / 2 + (.004 if n == 'take' else -.003, 0)
     b.cord(add([tube(smooth_path([(a[0] + d, TOP + .0062, a[1]), (m[0] + d * 2, TOP + .0048, m[1]), (e[0] + d, TOP + .0052, e[1])], 6), .0009, 5) for d in (-.0012, .0012)] + [ball(.0030, .0022, .0030, 8).move(e[0], TOP + .0056, e[1])]), ('#8a744a', '#5e4e34')); return b
 
 
