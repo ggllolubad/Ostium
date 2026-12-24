@@ -24,7 +24,7 @@ def draw(view, S, b, out, **env):
     for n in (n0, n1): [os.remove(D + n + e) for e in ('.g', '.r', '.t', '.png', '.look.json') if os.path.exists(D + n + e)]
     return ids
 OUT = os.path.join(H, '../../../assets/art/merchant/man'); TLIFT = 102      # over the table he is drawn at 50 degrees, the table at 62: his hands are brought to the same place
-VIEWS = dict(fig=(0, (330, 60, 1270, 760), 125), table=(2, (150, 60, 1450, 560), -TLIFT)); DOOR = (680, 70, 1080, 400)
+VIEWS = dict(fig=(0, (330, 60, 1270, 760), 125), table=(2, (150, -60, 1450, 560), -TLIFT)); DOOR = (680, 70, 1080, 400)
 def final(what, S=1.2):
     """into assets/art/merchant/man: fig | table | dress. Rects are stage px; the openings' places are parts of the picture (middle, half size)"""
     import json; from PIL import Image

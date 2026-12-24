@@ -39,7 +39,7 @@ C0 = [(-.735, 3.01), (-.36, 2.992), (.02, 3.004), (.40, 2.990), (.745, 3.012), (
 def rise(x, z):
     q = np.stack([x, z, 0 * x], -1)
     h = .0050 * (1 + geo.fbm(q * (5, 7, 1), 8, 2)) + .0016 * (1 + geo.fbm(q * (16, 5, 1), 3, 2))
-    for a, w, k in ((-.372, .0080, .0085), (.004, .0080, .0100), (.379, .0080, .0080)): h = h + k * np.exp(-((x - a - .006 * np.sin(z * 9)) / w) ** 2)
+    for a, w, k in ((-.372, .0080, .0085), (.004, .0110, .0050), (.379, .0080, .0080)): h = h + k * np.exp(-((x - a - .006 * np.sin(z * 9)) / w) ** 2)
     for a, w, k in ((3.235, .0080, .0070), (3.505, .0080, .0085)): h = h + k * np.exp(-((z - a - .005 * np.sin(x * 7)) / w) ** 2)
     far_ = np.clip((z - 3.63) / .16, 0, 1)                  # toward him it is no longer laid out: it goes up into what he wears
     return h + far_ ** 1.5 * (.028 + .020 * np.sin(x * 13 + 1.2 * np.sin(x * 5)) + .012 * np.sin(x * 31 + z * 9))
@@ -94,7 +94,22 @@ def wear(im, cov, cam, win, px):
     k = (ok & cov)[..., None]; lum = np.clip(im.mean(-1, keepdims=True) * 4.6 + .02, 0, 1); return np.where(k, np.clip(im * m, 0, 1) * (1 - a[..., None]) + col * lum, im)
 
 
+def keepsakes(S):
+    """what he has not put a price on: a key, a raven's feather, a tooth on a thread"""
+    def at(px, a):
+        q = P(px)[0]; c, s = np.cos(a), np.sin(a); g = np.linspace(-.05, .05, 9); X, Z = np.meshgrid(q[0] + g, q[1] + g); y = TOP + .0085 + float(np.max(rise(X.ravel(), Z.ravel()))); return lambda u, v, h=0: (q[0] + u * c - v * s, y + h, q[1] + u * s + v * c)
+    k = at((470, 250), .5); r = [k(-.030 + .0105 * np.cos(t), .0085 * np.sin(t), .003) for t in np.linspace(0, 6.283, 15)]
+    S.add(add([tube(r, .0021, 7), tube([k(-.0195, 0, .003), k(.030, 0, .003)], .0022, 7), tube([k(.028, 0, .003), k(.028, .0105, .003)], .0020, 6), tube([k(.0215, 0, .003), k(.0215, .0080, .003)], .0020, 6)]), 'iron', '#8a867c', '#6a4a30', shine=.35)
+    f = at((818, 268), -.95); t = np.linspace(0, 1, 30); L = .135; bend = lambda u: .014 * np.sin(u * 2.2); V = lambda u: .0165 * np.sin(np.pi * np.clip(u, 0, 1) ** .62) ** .8
+    for sgn, c1, c2 in ((1, '#2a2f40', '#171a26'), (-1, '#3a4156', '#20253a')):
+        g = grid(lambda u, v: tuple(np.stack([np.asarray(f(L * (.16 + .84 * a) - .010 * b, sgn * b * V(a) * (1 - .16 * (np.sin(a * 61) > .86)) + bend(a), .0022 + .0030 * b * (1 - b) * 2 + .004 * a * a)) for a, b in zip(np.ravel(u), np.ravel(v))]).T), 60, 5); S.add(g, 'plain', c1, c2, (0, 0, 0), shine=.25, ink=.8)
+    S.add(tube([f(L * u, bend((u - .16) / .84), .0036 + .004 * u * u) for u in t[:28]], .0010, 6), 'straw', '#8a8470', '#5a5648', ink=.6)
+    o = at((1092, 352), 1.9); S.add(tube([o(-.014, 0, .004), o(-.004, .001, .0045), o(.006, .004, .004), o(.015, .010, .003)], [.0052, .0050, .0036, .0008], 9), 'bone' if 'bone' in getattr(render, 'KINDS', ()) else 'plain', '#b4a684', '#7c6c4c', shine=.3)
+    S.add(tube([o(-.013, -.005, .004), o(-.020, -.012, .001), o(-.030, -.010, .001), o(-.040, -.020, .001), o(-.052, -.012, .001), o(-.050, .004, .001), o(-.034, .008, .001), o(-.018, .007, .002), o(-.013, .005, .004)], .0010, 6), 'straw', '#6a4a34', '#4a3424', ink=.6)
+
+
 def crumbs(S):
+    keepsakes(S)
     R = rng(33); K, T_, W_ = [], [], []
     for k in range(30): c = (-.70 + .15 * R.random(), 3.70 + .10 * R.random()) if k < 22 else (-.45 + .5 * R.random(), 3.35 + .3 * R.random()); r = .0016 + .0028 * R.random(); K.append(ball(r, r * .7, r, 6).move(c[0], TOP + .012 + r * .4, c[1]))
     S.add(add(K), 'plain', '#a07c4a', '#7a5a32', (0, 0, 0), shine=.05, ink=.4)

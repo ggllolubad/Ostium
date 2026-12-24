@@ -272,10 +272,19 @@ func _floor_on(n: Node2D, s: Sprite2D, k: float) -> void:
 		p.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		p.polygon = PackedVector2Array([Vector2(m + (x0 - m) * wa, 1000.0 + a[1]), Vector2(m + (x1 - m) * wa, 1000.0 + a[1]), Vector2(m + (x1 - m) * wb, 1000.0 + b[1]), Vector2(m + (x0 - m) * wb, 1000.0 + b[1])])
 		p.uv = PackedVector2Array([Vector2(0, T.y * (1.0 - a[0])), Vector2(T.x, T.y * (1.0 - a[0])), Vector2(T.x, T.y * (1.0 - b[0])), Vector2(0, T.y * (1.0 - b[0]))])
-		var ca := Color(0.74, 0.74, 0.76, a[2])
-		var cb := Color(0.74, 0.74, 0.76, b[2])
+		var ca := Color(0.46, 0.46, 0.48, a[2]) if a[1] > 0.0 else Color(0.74, 0.74, 0.76, a[2])
+		var cb := Color(0.46, 0.46, 0.48, b[2])
 		p.vertex_colors = PackedColorArray([ca, ca, cb, cb])
 		n.add_child(p)
+	if Stage.off.y > 0.0:              # a window taller than the stage: its upper edge goes on as well
+		var h := Stage.off.y + 4.0
+		var t := Polygon2D.new()
+		t.texture = s.texture
+		t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		t.polygon = PackedVector2Array([Vector2(x0, -h), Vector2(x1, -h), Vector2(x1, 0), Vector2(x0, 0)])
+		t.uv = PackedVector2Array([Vector2(0, h / k), Vector2(T.x, h / k), Vector2(T.x, 0), Vector2(0, 0)])
+		t.vertex_colors = PackedColorArray([Color(0.3, 0.3, 0.31), Color(0.3, 0.3, 0.31), Color(0.74, 0.74, 0.76), Color(0.74, 0.74, 0.76)])
+		n.add_child(t)
 
 ## The eye comes upon him and goes down onto the table, about a second. Any press ends it.
 func _sit_down() -> void:
@@ -417,7 +426,7 @@ func _card(i: int, c: Dictionary, h: Dictionary, at: Vector2, w: float, yaw: flo
 		lying.add_child(cl)
 		cl.lay(ui.main, c.card, {"cam": own.table, "at": _on(at), "yaw": yaw, "w": _wide_at(at, w), "hero": int(c.hero), "seed": hash(c.card) + i,
 			"light": {"map": own.tex(HOME + "light.png"), "rect": Rect2(J.wide[0], J.wide[1], J.wide[2], J.wide[3]), "dir": Vector2(J.dir[0], J.dir[1])}})
-		cl.modulate = Color.WHITE.lerp(tint, 0.30)
+		cl.modulate = Color.WHITE.lerp(tint, 0.52)
 		cl.set_meta("id", c.card)
 		cards[i] = cl
 	var lie: CardLie = cards[i]
@@ -447,7 +456,7 @@ func _card(i: int, c: Dictionary, h: Dictionary, at: Vector2, w: float, yaw: flo
 		lie.z_index = 6 if yes else 0
 		_dim(lie if yes else null)
 		var tw := lie.raise(to if yes else Rect2(), 0.13 if yes else 0.16)
-		lie.modulate = Color.WHITE if yes else Color.WHITE.lerp(tint, 0.30)
+		lie.modulate = Color.WHITE if yes else Color.WHITE.lerp(tint, 0.52)
 		if yes:
 			tw.tween_callback(func():
 				if is_instance_valid(cv) and cv._hover:
@@ -464,7 +473,7 @@ func _dim(but: Node) -> void:
 	for c in cards.values():
 		if is_instance_valid(c) and c != but:
 			c.self_modulate = Color.WHITE
-			c.create_tween().tween_property(c, "modulate", (Color(0.66, 0.64, 0.64) if but != null else Color.WHITE) * Color.WHITE.lerp(tint, 0.30), 0.12)
+			c.create_tween().tween_property(c, "modulate", (Color(0.66, 0.64, 0.64) if but != null else Color.WHITE) * Color.WHITE.lerp(tint, 0.52), 0.12)
 	var k := Color(0.74, 0.72, 0.72) if but != null else Color.WHITE
 	for n in [things, near, words]:
 		n.create_tween().tween_property(n, "modulate", k, 0.12)
@@ -519,16 +528,20 @@ func _side(st: Dictionary, want: Dictionary) -> void:
 	want["anvil"] = ["things", "anvil", Vector2.ZERO]
 	var U: Dictionary = J.upgrade
 	var alive := Run.living()
+	_say(_slip("strip", 1, _v(U.head), -0.8), "Upgrade a card", Rect2(-72, -15, 144, 25), 18, UiStyle.font_sc, INK)
 	for i in alive.size():
 		var h: Dictionary = alive[i]
 		var cost := Run.price(60)
 		ui.who = ui._owner(h)
 		var at := Vector2(U.x, U.y + i * U.dy)
 		var t := _slip("line", i % 3, at, [1.0, -0.8, 0.7, -1.0][i % 4])
-		var nm := "Upgrade " + String(h.name).split(" ")[0]
-		_say(t, nm, Rect2(-88, -17, 122, 28), _fit(nm, 118, 17), UiStyle.font_sc, INK, HORIZONTAL_ALIGNMENT_LEFT)
-		_price(t, cost, Vector2(62, -2), 19)
-		var b := _hit("upgrade%d" % i, Rect2(at - Vector2(94, 17), Vector2(188, 34)), func():
+		for s in t.get_children():      # the name alone: a shorter slip, clear of the anvil
+			s.scale.x *= 0.80
+			s.position.x *= 0.80
+		var nm := "For " + String(h.name).split(" ")[0]
+		_say(t, nm, Rect2(-68, -17, 90, 28), _fit(nm, 88, 17), UiStyle.font_sc, INK, HORIZONTAL_ALIGNMENT_LEFT)
+		_price(t, cost, Vector2(48, -2), 19)
+		var b := _hit("upgrade%d" % i, Rect2(at - Vector2(76, 17), Vector2(152, 34)), func():
 			if Run.r.gold < cost:
 				ui._no_gold()
 				return
