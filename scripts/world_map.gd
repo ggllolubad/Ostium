@@ -150,7 +150,7 @@ static func _word(ui, text: String, r: Rect2, fs: int, k: Dictionary, col: Strin
 				lines = two
 	var l: Label = ui._lbl("\n".join(lines), r.position, r.size, fs, f, Color(k[col]), parent)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	if bool(k.get("light", false)):
+	if bool(k.get("light", false)) or k.has("bands"):
 		# dark words get lost on cloth and stone: they are lettered light on a stroke of the map's own ink, a stroke a line
 		l.add_theme_color_override("font_color", Color(k.fill))
 		for i in lines.size():
@@ -355,7 +355,7 @@ static func _key(ui, chart: Control, wk: String) -> void:
 		items.append([it[0], t, w])
 		total += 36.0 + 5.0 + w + 18.0
 	var x := 800.0 - total / 2.0
-	var lit: bool = of(wk).light
+	var lit: bool = bool(of(wk).light) or of(wk).has("bands")
 	if lit:
 		var st := _pic(chart, tex(MARKS + "stroke.webp"), Rect2(x - 16.0, 839.0, total + 74.0, 46.0), Color(Color(of(wk).ink), 0.92))
 		chart.move_child(st, (items[0][1] as Label).get_index())
