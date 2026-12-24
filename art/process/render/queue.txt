@@ -6,5 +6,7 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-look gate day1
-cmd vials_d bash art/process/render/film.sh stills tests/vials_shot.gd vials_d 1920x1200
+figures --px 1.5 best_families the_gardener ladys_fool
+figures --px 1.5 lustral_priest physic_of_the_waters tinker
+figures --px 1.5 mole_catcher hookline
+figures --px 1.5 unburnt_inquisitor cauldron_bearer
