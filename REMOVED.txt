@@ -1,0 +1,8 @@
+assets/art/rigs_li/mead_bearer/24_hand_n.webp
+assets/art/rigs_li/mead_bearer/24_hand_n_s.webp
+assets/art/rigs_li/mead_bearer/25_upperarm_n.webp
+assets/art/rigs_li/mead_bearer/25_upperarm_n_s.webp
+assets/art/rigs_li/mead_bearer/26_forearm_n.webp
+assets/art/rigs_li/mead_bearer/26_forearm_n_s.webp
+assets/art/rigs_li/mead_bearer/27_upperarm_n.webp
+assets/art/rigs_li/mead_bearer/27_upperarm_n_s.webp
