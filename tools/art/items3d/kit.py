@@ -51,8 +51,8 @@ class B:
             s.parts.append((m, kind, c1, c2, p, k))
 
     # ---- what they are made of
-    def iron(s, m, rust=0.0, c=('#6a6e78', '#6a3d26'), bright=.35, **k): s.add(m, 'iron', c[0], tone(c[1], .66, .74), (rust, k.pop('ham', 6), bright), **{'shine': .7, 'gloss': 12, **k})
-    def steel(s, m, rust=0.0, c=('#a4aab6', '#7a4a2c'), **k): s.add(m, 'iron', c[0], tone(c[1], .66, .74), (rust, k.pop('ham', 4), .3), **{'shine': 1.1, 'gloss': 20, **k})
+    def iron(s, m, rust=0.0, c=('#6a6e78', '#6a3d26'), bright=.35, **k): s.add(m, 'iron', c[0], tone(c[1], .66, .74), (rust or -.4, k.pop('ham', 6), bright), **{'shine': .7, 'gloss': 12, **k})
+    def steel(s, m, rust=0.0, c=('#a4aab6', '#7a4a2c'), **k): s.add(m, 'iron', c[0], tone(c[1], .66, .74), (rust or -.4, k.pop('ham', 4), .3), **{'shine': 1.1, 'gloss': 20, **k})
     def dark(s, m, c=('#3c3e48', '#26262e'), **k): s.add(m, 'iron', c[0], c[1], (0, k.pop('ham', 5), .35), **{'shine': .9, 'gloss': 16, **k})
     def brass(s, m, t=.1, c=('#a8803a', '#5a4a2c'), **k): s.add(m, 'brass', c[0], mix(c[1], c[0], .5), (t * .6 - .32,), **{'shine': .9, 'gloss': 12, **k})      # one colour, one long light: even flecks are camouflage
     def copper(s, m, c=('#d88a66', '#8c4a38'), **k): s.add(m, 'brass', c[0], mix(c[1], c[0], .4), (-.3,), **{'shine': 1.0, 'gloss': 14, **k})
