@@ -6,10 +6,10 @@ UP = 190; CAM = dict(B1.CAM, HZ=500.0 - UP); C = tc.Cam(**CAM); P = lambda *q, y
 FIRE = dict(lamps=[[[.10, .55, 5.35], '#ff9a4a', 1.5, .10, .9], [[.10, 1.9, 4.5], '#ffb572', 1.8, .10, .5], [[.1, 1.7, 1.7], '#ffc890', .55, .15, .3]], amb=[.036, .040, .046], expo=1.35, vig=.70, focus=[0, .12])
 WAY = dict(lamps=[[[.10, .40, 5.30], '#ffb060', 1.0, .05, .9], [[.10, 1.9, 4.4], '#d8d2c4', 1.45, .14, .5], [[.1, 1.7, 1.7], '#c8d0d8', .60, .15, .3], [[-3.5, 3.4, 5.5], '#9ab8d0', 1.1, .25, .12]], amb=[.050, .058, .066], expo=1.35, vig=.70, focus=[0, .12])
 COL = {'bulwark': 196, 'hexweaver': 548, 'vessel': 1052, 'duelist': 1404}; HAVE = dict(B1.HAVE); PL = ((-78, 486), (80, 484), (-82, 622), (84, 622)); NY = (544, 544, 688, 688); TINT = {'bulwark': ('#3b3d46', '#26272e'), 'hexweaver': ('#2b372a', '#1c251b'), 'vessel': ('#6a6250', '#484133'), 'duelist': ('#4a201e', '#2f1413')}
-NINE = (('w_witch_skull', 462, 772, .155, "Witch's Skull", GOLD), ('w_stormglass_blade', 628, 778, .235, 'Stormglass Blade', BLUE), ('a_hauberk', 800, 772, .185, 'Hauberk', BLUE), ('t_eel_tooth', 968, 778, .155, "Eel's Tooth", BLUE), ('a_brigandine', 1132, 774, .185, 'Brigandine', CREAM), ('w_rag_poppet', 528, 892, .145, 'Rag Poppet', CREAM), ('t_pearl_of_ysolde', 706, 890, .14, 'Pearl of Ysolde', GOLD), ('t_hangmans_knot', 884, 888, .145, "Hangman's Knot", BLUE), ('a_padded_jack', 1062, 892, .145, 'Padded Jack', CREAM))
+NINE = (('w_witch_skull', 462, 772, .155, "Witch's Skull", GOLD), ('w_stormglass_blade', 628, 778, .235, 'Stormglass Blade', BLUE), ('a_hauberk', 800, 772, .185, 'Hauberk', BLUE), ('t_eel_tooth', 968, 778, .155, "Eel's Tooth", BLUE), ('a_brigandine', 1132, 774, .185, 'Brigandine', CREAM), ('w_rag_poppet', 528, 892, .145, 'Rag Poppet', CREAM), ('t_pearl_of_ysolde', 706, 890, .14, 'Pearl of Ysolde', GOLD), ('t_hangmans_knot', 884, 888, .145, "Hangman's Knot", BLUE), ('w_cracked_retort', 1062, 890, .15, 'Cracked Retort', CREAM))
 SPARE = (('w_witch_skull', 492, 782, .225, "Witch's Skull", '+2 Might, 2 Ward', 'for Isaut', GOLD), ('w_stormglass_blade', 700, 786, .325, 'Stormglass Blade', '+1 Might, 1 Momentum', 'for Thibault', BLUE), ('a_hauberk', 908, 784, .27, 'Drowned Hauberk', '+1 Armor, +6 max HP', 'for anyone', BLUE), ('t_eel_tooth', 1108, 786, .215, "Eel's Tooth", '+1 Might', 'for anyone', BLUE))
 RAR = {'w_templar_hammer': BLUE, 'w_coffin_nail': BLUE, 'a_pilgrim_robes': BLUE, 'a_shroud': GOLD, 't_grave_moss': BLUE, 't_candle_stub': BLUE}
-STORES = (('food', 58, '6'), ('light', 150, '4'), ('medicine', 242, '2'), ('tools', 334, '3'), ('coins_gold', 426, '145'))
+STORES = (('food', 58, '6'), ('light', 150, '4'), ('medicine', 242, '2'), ('tools', 326, '3'), ('coins_gold', 404, '145'))
 MOVE = {'pass': ('t_rosary', 'bulwark', 2), 'off': ('t_salt_pouch', 'duelist', 2)}
 
 
@@ -30,7 +30,7 @@ def build(where, act):
     S = scene(CAM, FIRE if where == 'fire' else WAY); cloths(S); mv = MOVE.get(act); where == 'way' and lantern(S)
     for k, x in COL.items():
         for i, id in enumerate(HAVE[k]):
-            px, py = x + PL[i][0], PL[i][1]
+            px, py = x + PL[i][0] + (8 if id == 'w_templar_hammer' else 0), PL[i][1]
             if id == 0: continue
             if id is None or (mv and mv[1:] == (k, i)): B1.P = P; B1.empty(S, px, py, bool(mv) and (mv[1:] == (k, i) and act == 'off' or act == 'pass' and k == 'hexweaver' and i == 3), 60, 40); continue
             thing(S, id, px, py + 12, {'w': .345, 'a': .315, 't': .262}[id[0]] * {'t_candle_stub': .62, 't_grave_moss': .84, 't_salt_pouch': .95, 'w_coffin_nail': .86, 'w_templar_hammer': .88, 'a_oilskin': .94}.get(id, 1), .038, tilt=-16)

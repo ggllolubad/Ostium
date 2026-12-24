@@ -29,7 +29,7 @@ def light_candle(S, x, y, z, h, on, k=.55, g=.34):
     put_in(S, b)
 
 
-CAMF = dict(cx=0.0, cz=-2.2, E=2.75, HZ=500.0, FL=1500.0, th=0.0, ph=.80); LF = dict(lamps=[[[-.9, 1.7, -1.0], '#ffc078', 2.3, .08, .35], [[1.0, 1.6, -1.2], '#ffd8a8', .9, .1, .35]], amb=[.05, .05, .058], expo=1.5, vig=0.0, focus=[0, 0]); CUT = {}
+CAMF = dict(cx=0.0, cz=-2.2, E=2.75, HZ=500.0, FL=1500.0, th=0.0, ph=.80); LF = dict(lamps=[[[-.9, 1.7, -1.0], '#ffe6cc', 2.1, .08, .35], [[1.0, 1.6, -1.2], '#e8ecf4', .9, .1, .35]], amb=[.05, .05, .058], expo=1.5, vig=0.0, focus=[0, 0]); CUT = {}
 def small(S, id, c, y, size, tilt):
     """a thing a few px wide is drawn large and laid in small, as the game does it: drawn at its own size the pen would make a blot of it"""
     S.laid = getattr(S, 'laid', []); S.laid.append((id, (c[0], y, c[2]), size))
@@ -48,7 +48,7 @@ def lay_in(S, im, win, sc):
     for id, p, size in sorted(getattr(S, 'laid', []), key=lambda t: -t[1][2]):
         q = shape_of(id); a = S.stage(A(p)); k = 780 / S.toC(A(p))[2] * size / max(q.width, q.height * 1.05) * sc; w, h = max(2, round(q.width * k)), max(2, round(q.height * k)); X, Y = (a[0] - win[0]) * sc - w / 2, (a[1] - win[1]) * sc - h + 2 * sc
         if X + w < 0 or Y + h < 0 or X > im.width or Y > im.height: continue
-        e = np.asarray(q.resize((w, h), Image.LANCZOS), np.float32).copy(); l = np.asarray(im.crop((int(X - w * .3), int(Y), int(X + w * 1.3), int(Y + h * 1.2))), np.float32).mean() if X > 0 else 40; e[..., :3] = np.clip(e[..., :3] * np.clip(.80 + l / 170, .95, 1.45), 0, 255); g_ = cv2.GaussianBlur(e[..., 3], (0, 0), max(.6, w * .02)); rim = np.clip(cv2.Sobel(g_, cv2.CV_32F, 0, 1) / 160 - cv2.Sobel(g_, cv2.CV_32F, 1, 0) / 260, 0, 1)[..., None]; e[..., :3] = np.clip(e[..., :3] + rim * np.array((150, 104, 52)), 0, 255)
+        e = np.asarray(q.resize((w, h), Image.LANCZOS), np.float32).copy(); l = np.asarray(im.crop((int(X - w * .3), int(Y), int(X + w * 1.3), int(Y + h * 1.2))), np.float32).mean() if X > 0 else 40; e[..., :3] = np.clip(e[..., :3] * np.clip(.80 + l / 170, .95, 1.45), 0, 255); g_ = cv2.GaussianBlur(e[..., 3], (0, 0), max(.6, w * .02)); rim = np.clip(cv2.Sobel(g_, cv2.CV_32F, 0, 1) / 160 - cv2.Sobel(g_, cv2.CV_32F, 1, 0) / 260, 0, 1)[..., None]; e[..., :3] = np.clip(e[..., :3] + rim * np.array((92, 62, 30)), 0, 255)
         s_ = Image.new('L', im.size, 0); ImageDraw.Draw(s_).ellipse((X + w * .02, Y + h - 3 * sc, X + w * .98, Y + h + 2 * sc), fill=170); im.paste((6, 4, 4), (0, 0), s_.filter(ImageFilter.GaussianBlur(1.4 * sc))); q = Image.fromarray(e.astype(np.uint8)); im.paste(q, (round(X), round(Y)), q)
     return im
 
@@ -71,9 +71,9 @@ def over(S):
 def foot(S):
     """what was brought back is laid down at the door it came from: below on a step before the threshold, above on the parapet; one candle stands by"""
     for w, x in LOWER:
-        z = RZ - .44; S.add(roughen(box(x - .46, x + .46, 0, .15, z - .15, z + .15, .020, (14, 3, 5), .006, 7), .004, 6, 5), 'stone', *RC.STONE[w], (.1, .5, .4)); S.add(tk.sheet(tk.ragged([(x - .36, z - .17), (x + .36, z - .165), (x + .35, z + .11), (x - .35, z + .12)], .03, .006, 9), .151, .005, None, .03, 3), 'cloth', *CLOTH, (0, 300, 0, .1)); show(S, w, (x - .26, x + .01, x + .27), .158, z - .02, .44); light_candle(S, x + .41, .15, z, .13, HAVE[w] == 3)
+        z = RZ - .44; S.add(roughen(box(x - .46, x + .46, 0, .15, z - .15, z + .15, .020, (14, 3, 5), .006, 7), .004, 6, 5), 'stone', *RC.STONE[w], (.1, .5, .4)); S.add(tk.sheet(tk.ragged([(x - .36, z - .17), (x + .36, z - .165), (x + .35, z + .11), (x - .35, z + .12)], .03, .006, 9), .151, .005, None, .03, 3), 'cloth', *CLOTH, (0, 300, 0, .1)); show(S, w, (x - .29, x, x + .285), .158, z - .02, .385); light_candle(S, x + .41, .15, z, .13, HAVE[w] == 3)
     for w, x in UPPER:
-        y = GY + .62; z = GZ + .045; S.add(add([box(x - .46, x + .46, y - .02, y + .035, z - .20, z + .17, .012, (10, 2, 3), .004, 4)] + [box(x + s_ * .30 - .05, x + s_ * .30 + .05, y - .16, y - .02, z - .17, z - .05, .014, (2, 2, 2), .004, 9) for s_ in (-1, 1)]), 'stone', *RC.STONE[w], (.1, .5, .4)); S.add(tk.sheet(tk.ragged([(x - .34, z - .15), (x + .34, z - .145), (x + .33, z + .12), (x - .33, z + .12)], .03, .006, 9), y + .036, .005, None, .03, 3), 'cloth', *CLOTH, (0, 300, 0, .1)); show(S, w, (x - .25, x, x + .25), y + .043, z - .02, .42); light_candle(S, x + .37, y + .035, z, .12, HAVE[w] == 3)
+        y = GY + .62; z = GZ + .045; S.add(add([box(x - .46, x + .46, y - .02, y + .035, z - .20, z + .17, .012, (10, 2, 3), .004, 4)] + [box(x + s_ * .30 - .05, x + s_ * .30 + .05, y - .16, y - .02, z - .17, z - .05, .014, (2, 2, 2), .004, 9) for s_ in (-1, 1)]), 'stone', *RC.STONE[w], (.1, .5, .4)); S.add(tk.sheet(tk.ragged([(x - .34, z - .15), (x + .34, z - .145), (x + .33, z + .12), (x - .33, z + .12)], .03, .006, 9), y + .036, .005, None, .03, 3), 'cloth', *CLOTH, (0, 300, 0, .1)); show(S, w, (x - .29, x, x + .285), y + .043, z - .02, .385); light_candle(S, x + .37, y + .035, z, .12, HAVE[w] == 3)
 
 
 PIER = dict(x=-2.95, z=6.30, w=1.16, y=.42, h=2.30)
