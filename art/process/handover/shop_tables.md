@@ -1,5 +1,5 @@
 # Shop tables: handover (2026-12-24)
-Click a keeper in the Abbey: the camera goes over their own table in a second and you trade with the things that lie there. Done: Smithy, Cellarium, Almonry. To build: five.
+Click a keeper in the Abbey: the camera goes over their own table in a second and you trade with the things that lie there. Done: Smithy, Cellarium, Almonry, Sacristy.
 Read next: `art/abbey_mock/ink3/TABLES.md` (the full how-to), `docs/DEVELOPMENT.md` "A keeper's own table". Pictures: `art/process/handover/pics/table_<shop>_room.jpg`, `_table.jpg`.
 Everything is on `sharp-4k`, nothing on `living-ink`.
 
@@ -37,9 +37,16 @@ About two to three hours each; the ones with books longer.
 | Shop | Independent grade before the last mends | Mine now |
 |---|---|---|
 | Smithy | B+ | A- |
-| Cellarium | B | B+ |
-| Almonry | B | B+ |
-No second independent grading has been done since the mends.
+| Cellarium | B (08:36), mended since | second look asked 13:05 |
+| Almonry | B+ (08:36), mended since | second look asked 13:05 |
+| Sacristy | **B+ (12:00)**, its touch-ups made | second look asked 13:05 |
+
+Cole, 2026-12-24, on the Cellarium and Almonry tables: "no notes on the tables, they look amazing!" Their look and layout are the measure: do not change them.
+
+## Sacristy: how it is made
+- Places: `table_sacristy_lay.py` writes table.json (18 cells, 15 niches, five squares on the cloth: the middle one first). Teeth and veiled relics: `tools/art/items3d/sacristy.py`. Game: `scripts/table_sacristy.gd`.
+- A relic in the case that is not known lies in a veil; more than 18 make a second tray (the arrows by "The relic case"). The lid shows the Teeth brought home, as the old panel did.
+- Left open: from the door one square lies on the cloth, however many the company may carry (the pictures of the way in know no save); a parchment note can cover the cloth's hem (tooltips are the whole game's).
 
 ## Infirmarium: half built by shops1, taken over by `shops4` (2026-12-24, 11:20)
 Drawn and written, **nothing of it has run in the game yet** and no finals are drawn. Do not start over; go on from here:
@@ -53,13 +60,16 @@ Drawn and written, **nothing of it has run in the game yet** and no finals are d
 | Shop | Table | What it sells or does |
 |---|---|---|
 | Infirmarium (Wenna): see above | her treatment table, made real; the Wound Man as a sheet of paper on it, instruments and draughts with tags | ease stress, lift dread, mend injuries, by patient |
-| Sacristy (Ide) | top of the vestment chest, relic case open on it, altar cloth for what is carried | identify, buy, carry relics; the 15 Teeth |
 | Guesthouse (Hosteller) | small board: open guest book, keys on hooks for beds, three letters for the strangers | recruits, beds, hero sheet, leave behind |
 | Scriptorium (Lucan) | a real sloping desk, today's pages in the open book | the Codex, the Album, a study for 40 |
 | Chapter House (Aldric) | his ledger table: three books in a stack, a chosen deck dealt out as real cards | works, vows, callings, decks |
 Books gain least: small text needs a page seen almost straight on. Relics and flasks are all modelled (`tools/art/items3d`).
 
 ## Traps
+- **The pen lays stains only on stone, wood, plaster and cloth, never on `skin`:** soot, cold or old stains on a hand do not show. `ide()` in table_sacristy.py gives that one hand the stuff `plaster` (p = -9, -9), which takes them. Hild's soot has the same fault.
+- A thing that is moved to a layer of its own (the squares on the altar cloth) must take its shadow along, or it lies black under itself.
+- `look` ends with PASS also when a table's script does not compile: one still in the folder instead of fifteen is the sign.
+- The Cellarium's goods: how many there are of each stands twice, `WAYS` in provisions.py and in table_cellarium.gd.
 - The room's own `keeper_shadow` lies where the keeper used to stand: a black patch on the table in the room picture. `NO_SHADOW = True` in the table's script.
 - A figure with furniture of its own (Ide's case, Wenna's bench): `HIDE = [layer names]`.
 - Coins seen from the door are a heap of ink: put dish and till in with `ts.coins(S, f, over)`.
@@ -75,4 +85,4 @@ Books gain least: small text needs a page seen almost straight on. Relics and fl
 - Some 300 MB of video memory while in a room (an estimate). Not tried on a real graphics card, Windows or a Mac.
 - `tests/feel_film.gd` still looks for words of the old Almonry panel (a filming script, not a test).
 - **Co-op test fails since tonight, not at a table:** `coop_test` (23:35, host 7, guest 5 fails) stops at "the fight is won together": no victory after 8 rounds. It passed at 19:35 with the Smithy in. Fight and end-of-fight code changed in between (main.gd, combat, spoils_view); which change did it is not traced. The gate does not run this test: run `coop.sh`.
-- The release gate itself passed at 23:30 with all three tables.
+- The release gate itself passed at 23:30 on 23 December with the first three tables.
