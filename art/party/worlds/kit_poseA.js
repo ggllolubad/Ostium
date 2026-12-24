@@ -11,7 +11,7 @@ const Q = require('./kit_fleet2');
 const { E, INK, solid, cap, egg, ridge, bump, folds, share, clipDraw } = Q;
 const { add, sub, mul, lerp, norm, len, mix } = E;
 function setIn(f, S, J, C, r, tones, bones, o = {}) {
-  if (!o.gloss) tones = [mix(tones[1], tones[0], 0.4), mix(tones[1], tones[2], 0.35), ...tones.slice(2)];   // cloth takes no shine: a bright shoulder read as a polished ball (blind review, 2026-12-23)
+  if (!o.gloss) tones = [mix(tones[1], tones[0], 0.12), mix(tones[1], tones[2], 0.4), ...tones.slice(2)];   // cloth takes no shine: a bright shoulder read as a polished ball (blind review, 2026-12-23)
   const u = norm(sub(J, S)), v = norm(sub(C, J)), nu = [-u[1], u[0]], nv = [-v[1], v[0]], s = u[0] * v[1] - u[1] * v[0] > 0 ? 1 : -1, out = norm(sub(u, v)), LU = len(sub(J, S));   // out: the elbow's side
   const a = (t, k = 0) => add(lerp(S, J, t), mul(nu, -k * s * r[1])), b = (t, k = 0) => add(lerp(J, C, t), mul(nv, -k * s * r[3]));   // +k: the elbow's side, -k: the crook's
   const cr = add(J, mul(out, -r[2] * 0.6)), w = r[2] * 0.2 * (o.cloth ?? 1.2), dn = nv[1] * -s > 0 ? 1 : -1, sl = o.slack ?? 0.35, base = { step: o.step, pen: o.pen, tex: o.tex };
@@ -52,8 +52,9 @@ function clasp(f, C, ax, W, s, h, pal, o = {}) {
     return P;
   }
   // 'back'. The bar is drawn already. Its shade, then the thumb along the bar, then the fingers going round it, the back of the hand over their roots
-  const y1 = o.len ?? H + 0.03; f.flat([P(-0.56, -H), P(0.62, -H), P(0.6, H), P(-0.56, H)], '#120c0b', { op: 0.4 });
-  if (o.thumb !== false) { S([cap([P(-0.02, -H - 0.2), P(0.32, -H - 0.13), P(0.6, -H - 0.03), P(0.76, -H + 0.06)], [s * 0.19, s * 0.155, s * 0.14, s * 0.105], s * 0.14), ...folds([[[P(0.5, -H - 0.2), P(0.53, -H - 0.06), P(0.5, -H + 0.1)], s * 0.018, 0.9]], f.L)], t); const n = P(0.72, -H + 0.0), q = (a, b) => add(n, add(mul(ux, a * s), mul(uy, b * s))); f.flat([q(-0.05, -0.075), q(0.06, -0.05), q(0.08, 0.0), q(0.0, 0.0), q(-0.06, -0.025)], mix(t[0], '#d8c8b0', 0.35), { stroke: t[4], sw: pen * 0.8, op: 0.9 }); }
+  const y1 = o.len ?? H + 0.03, Ht = Math.min(H, 0.17);   // on a thick beam the thumb lies on its face
+  f.flat([P(-0.56, -H), P(0.62, -H), P(0.6, H), P(-0.56, H)], '#120c0b', { op: 0.4 });
+  if (o.thumb !== false) { S([cap([P(-0.02, -Ht - 0.2), P(0.32, -Ht - 0.13), P(0.6, -Ht - 0.03), P(0.76, -Ht + 0.06)], [s * 0.19, s * 0.155, s * 0.14, s * 0.105], s * 0.14), ...folds([[[P(0.5, -Ht - 0.2), P(0.53, -Ht - 0.06), P(0.5, -Ht + 0.1)], s * 0.018, 0.9]], f.L)], t); const n = P(0.72, -Ht), q = (a, b) => add(n, add(mul(ux, a * s), mul(uy, b * s))); f.flat([q(-0.05, -0.075), q(0.06, -0.05), q(0.08, 0.0), q(0.0, 0.0), q(-0.06, -0.025)], mix(t[0], '#d8c8b0', 0.35), { stroke: t[4], sw: pen * 0.8, op: 0.9 }); }
   for (let i = 3; i >= 0; i--) { const x = X[i], r = R[i] * s, y = y1 + L[i], k = lean * (i - 1.5) * 0.5;
     S([cap([P(x - k, y + 0.02), P(x - k * 1.6 + 0.02, y + 0.16)], [r * 0.86, r * 0.7], r * 0.6)], low.map(v => mix(v, '#0e0a0b', 0.3)));   // the next joint, already turning in under the bar
     S([cap([P(x + k * 0.4, -0.16), P(x - k * 0.5, y * 0.5 - 0.04), P(x - k, y)], [r * 1.04, r * 0.96, r * 1.04], r), bump(P(x - k, y - 0.01), r * 0.7, r * 0.5, ax, r * 0.2)], t, { after: () => { f.flat([P(x - k - 0.2, y + 0.05), P(x - k, y + 0.075), P(x - k + 0.2, y + 0.05), P(x - k + 0.2, y + 0.3), P(x - k - 0.2, y + 0.3)], t[4], { op: 0.55 }); for (const e of [-0.02, 0.022]) f.stroke([P(x - k - 0.07, y + e), P(x - k, y + e + 0.014), P(x - k + 0.07, y + e)], pen * 0.9, t[4], { op: 0.6 }); } }); }
