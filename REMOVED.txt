@@ -1,0 +1,12 @@
+assets/art/rigs_li/leech_barber/foot_n_rim.webp.import
+assets/art/rigs_li/leech_barber/forearm_f_rim.webp.import
+assets/art/rigs_li/leech_barber/forearm_n_rim.webp.import
+assets/art/rigs_li/leech_barber/forearm_n_rim2.webp.import
+assets/art/rigs_li/leech_barber/hand_n_rim.webp.import
+assets/art/rigs_li/leech_barber/shin_f_rim.webp.import
+assets/art/rigs_li/leech_barber/shin_n_rim.webp.import
+assets/art/rigs_li/leech_barber/shin_n_rim2.webp.import
+assets/art/rigs_li/leech_barber/thigh_f_rim.webp.import
+assets/art/rigs_li/leech_barber/thigh_n_rim.webp.import
+assets/art/rigs_li/leech_barber/upperarm_f_rim.webp.import
+assets/art/rigs_li/leech_barber/upperarm_n_rim.webp.import
