@@ -10,7 +10,7 @@ The task: `hands.md` (the check of every hand, with the table of faults). This h
 | votive_pilgrim | n (A): now over the crutch's cross bar, knuckles up, thumb forward |
 | boiled_brute | n (A), f (thumb was on the wrong side) |
 | hypocaust_stoker | n, f |
-In each of them only the layers hand_n / hand_f changed; bones, pivots and every other layer's drawing are the same to the letter (checked on the SVG).
+In each of them only the layers hand_n / hand_f changed; bones, pivots and every other layer's drawing are the same to the letter (checked on the SVG). The finished 4K pictures are home and shipped, with rig data, light maps (`_s`) and joint rims drawn anew; old and new were compared layer by layer. **Not done: seen moving (no motion strip) and not graded.**
 
 ## Waiting, A first
 - **A:** highwayman (n, f), best_families (hand on the floor e, then c d f g), simmering_matron (f), confessor (the great hand), mead_bearer (n), firstbreaker (n, f).
