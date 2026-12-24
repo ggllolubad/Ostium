@@ -137,7 +137,8 @@ func _build_static() -> void:
 	bg.texture = load("res://assets/art/paper.png")
 	bg.self_modulate = UiStyle.PAGE_TINT
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bg.size = Vector2(1600, 1000)   # the stage only: past a scene's own edges the window falls into shadow (stage.gd), not onto this paper
+	bg.size = Vector2(1600, 1000)
+	Stage.bleed(bg)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	room_root = Control.new()
