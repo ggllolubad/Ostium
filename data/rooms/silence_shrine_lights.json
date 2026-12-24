@@ -1,0 +1,30 @@
+{
+ "room": "silence_shrine",
+ "lights": [
+  {
+   "u": 0.4629,
+   "v": 0.5255,
+   "kind": "flame",
+   "col": [
+    1.0,
+    0.838,
+    0.679
+   ],
+   "I": 1.491,
+   "range": 290.0
+  },
+  {
+   "u": 0.4722,
+   "v": 0.4227,
+   "kind": "flame",
+   "col": [
+    1.0,
+    0.84,
+    0.681
+   ],
+   "I": 0.875,
+   "range": 214.0
+  }
+ ],
+ "made_by": "tools/art/room_lights.py"
+}
