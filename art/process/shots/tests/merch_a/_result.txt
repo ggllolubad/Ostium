@@ -1,3 +1,0 @@
-merchant_table_test exit 1 73 s, FAIL lines: 1, script errors: 0
-flow_test exit 0 30 s, FAIL lines: 0, script errors: 0
-offer_ui_test exit 0 7 s, FAIL lines: 0, script errors: 0
