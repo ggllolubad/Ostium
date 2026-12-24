@@ -6,19 +6,9 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd ms3-mire cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 mire
-cmd ms3-sky cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 sky
-cmd ms3-baths cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 baths
-cmd ms3-foundry cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 foundry
-cmd ms3-pyre cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 pyre
-cmd ms3-garden cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 garden
-cmd ms3-pits cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 pits
-cmd ms3-hive cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 hive
-cmd ms3-silence cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 silence
-cmd ms3-barrow cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 barrow
-cmd ms3-coast cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 coast
-cmd ms3-fleet cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 fleet
-cmd ms3-spire cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 spire
-cmd ms3-drowned cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 drowned
-cmd ms3-rime cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 rime
-cmd ms3-backs cd tools/art/maps && export INK3_TMP=/tmp && python3 backs.py strip turn
+cmd mt3-a cd tools/art/maps && export INK3_TMP=/tmp && python3 things.py drowned garden fleet
+cmd mt3-b cd tools/art/maps && export INK3_TMP=/tmp && python3 things.py rime mire barrow
+cmd mt3-c cd tools/art/maps && export INK3_TMP=/tmp && python3 things.py baths pyre hive
+cmd mt3-d cd tools/art/maps && export INK3_TMP=/tmp && python3 things.py pits foundry coast
+cmd mt3-e cd tools/art/maps && export INK3_TMP=/tmp && python3 things.py spire silence sky
+cmd ms3b-rime cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 rime
