@@ -3,5 +3,98 @@
  "weapon": "f",
  "dyn": {
   "mittens": "plumb"
+ },
+ "strike": {
+  "dur": 0.62,
+  "keys": [
+   {
+    "t": 0.34,
+    "e": "out",
+    "pel": [
+     -4,
+     3
+    ],
+    "lean": -2,
+    "b": {
+     "torso": -6,
+     "head": -3
+    },
+    "aim": {
+     "w": [
+      100,
+      -30,
+      -60
+     ],
+     "o": [
+      "rest",
+      "rest",
+      "rest"
+     ]
+    }
+   },
+   {
+    "t": 0.46,
+    "e": "lin",
+    "pel": [
+     6,
+     4
+    ],
+    "off": [
+     8,
+     0
+    ],
+    "lean": 3,
+    "b": {
+     "torso": 6,
+     "head": 2
+    },
+    "aim": {
+     "w": [
+      5,
+      -5,
+      -10
+     ],
+     "o": [
+      "rest",
+      "rest",
+      "rest"
+     ]
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "out",
+    "pel": [
+     4,
+     3
+    ],
+    "off": [
+     6,
+     0
+    ],
+    "lean": 2,
+    "b": {
+     "torso": 4,
+     "head": 1
+    },
+    "aim": {
+     "w": [
+      15,
+      0,
+      0
+     ],
+     "o": [
+      "rest",
+      "rest",
+      "rest"
+     ]
+    }
+   }
+  ],
+  "impact": 0.46,
+  "release": 0.46,
+  "plant": true,
+  "still": 0.85,
+  "fx": "bolt"
  }
 }

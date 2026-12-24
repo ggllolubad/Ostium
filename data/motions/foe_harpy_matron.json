@@ -1,4 +1,48 @@
 {
  "base": "foe_flier",
- "still_base": true
+ "still_base": true,
+ "death": {
+  "dur": 1.1,
+  "off_floor": true,
+  "keys": [
+   {
+    "t": 0.2,
+    "e": "snap",
+    "off": [
+     0,
+     0
+    ],
+    "lean": 0,
+    "g": {
+     "wing": -40,
+     "head": -9.8
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "in",
+    "off": [
+     0,
+     0
+    ],
+    "lean": 0,
+    "sq": 1.0,
+    "g": {
+     "wing": -60,
+     "head": 21.0
+    },
+    "b": {
+     "body": 64
+    },
+    "s": {
+     "body": [
+      96,
+      118
+     ]
+    }
+   }
+  ],
+  "hold": true,
+  "still": 1.0
+ }
 }

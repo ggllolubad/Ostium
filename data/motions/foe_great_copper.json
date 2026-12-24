@@ -67,5 +67,132 @@
   "Weeping Seams": "valve",
   "Rake the Coals": "rake",
   "Shovel": "rake"
+ },
+ "strike": {
+  "dur": 0.7,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "off": [
+     0,
+     0
+    ],
+    "lean": -0.0,
+    "sq": 0.94,
+    "g": {
+     "reach": -20.0,
+     "spread": -10
+    },
+    "b": {
+     "boiler": -2
+    }
+   },
+   {
+    "t": 0.52,
+    "e": "snap",
+    "off": [
+     0,
+     0
+    ],
+    "lean": 0.0,
+    "sq": 1.03,
+    "g": {
+     "reach": 40.0,
+     "spread": 14
+    },
+    "b": {
+     "boiler": 4,
+     "valve": 30
+    },
+    "s": {
+     "steam_1": [
+      90,
+      10
+     ]
+    }
+   },
+   {
+    "t": 0.75,
+    "e": "out",
+    "off": [
+     0.0,
+     0
+    ],
+    "lean": 0.0,
+    "sq": 0.97,
+    "g": {
+     "reach": 20.0
+    },
+    "b": {
+     "boiler": 2,
+     "valve": 22
+    },
+    "s": {
+     "steam_1": [
+      130,
+      0
+     ]
+    }
+   }
+  ],
+  "impact": 0.52,
+  "still": 0.8,
+  "fx": "melee"
+ },
+ "death": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.2,
+    "e": "snap",
+    "off": [
+     0,
+     0
+    ],
+    "sq": 1.02
+   },
+   {
+    "t": 1.0,
+    "e": "in",
+    "off": [
+     0,
+     0
+    ],
+    "sq": 0.94,
+    "g": {
+     "spread": 0
+    },
+    "b": {
+     "boiler": 9,
+     "valve": 40,
+     "door": -20,
+     "attendant": 20,
+     "stoker_1": 24,
+     "stoker_2": 24,
+     "stoker_3": 20,
+     "stoker_4": 24
+    },
+    "s": {
+     "boiler": [
+      0,
+      20
+     ]
+    }
+   }
+  ],
+  "hold": true,
+  "still": 1.0,
+  "hide": [
+   [
+    0.5,
+    1,
+    [
+     "02_steam_1",
+     "03_steam_2",
+     "04_steam_3"
+    ]
+   ]
+  ]
  }
 }

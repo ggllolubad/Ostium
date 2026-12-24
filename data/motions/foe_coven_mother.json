@@ -1,10 +1,20 @@
 {
  "base": "foe_grip_polearm",
  "dyn": {
-  "cord": "plumb"
+  "cord": {
+   "g": 1.0,
+   "z": 0.9,
+   "max": 180.0,
+   "i": 0.06,
+   "f": 14.0,
+   "free": true
+  }
  },
  "planted": {
-  "staff": [126, 822]
+  "staff": [
+   126,
+   822
+  ]
  },
  "lift_in": []
 }

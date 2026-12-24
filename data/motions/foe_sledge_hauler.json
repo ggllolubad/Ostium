@@ -1,33 +1,468 @@
 {
  "base": "foe_grip_load",
  "no_lean": true,
- "tether": {"traces": {"to": "sledge", "end": [461, 574.3]}},
- "intents": {"The Sledge Swings": "swing", "Slip Back": "strike", "Lean into the Strap": "protect"},
- "swing": {"dur": 1.3, "impact": 0.56, "fx": "melee", "still": 0.9, "plant": true, "keys": [
-  {"t": 0.26, "e": "io", "pel": [-10, 12], "b": {"sledge": 0, "torso": 9, "head": -6}, "s": {"sledge": [-14, 0]}},
-  {"t": 0.4, "e": "io", "pel": [-12, 14], "b": {"sledge": -3, "torso": 11, "head": -7}, "s": {"sledge": [-10, 0]}},
-  {"t": 0.56, "e": "lin", "pel": [8, 8], "off": [-14, 0], "b": {"sledge": 6, "torso": -14, "head": 6}, "s": {"sledge": [356, -8]}},
-  {"t": 0.64, "e": "out", "pel": [8, 8], "off": [-14, 0], "b": {"sledge": 0, "torso": -15, "head": 6}, "s": {"sledge": [372, 0]}},
-  {"t": 0.78, "e": "io", "pel": [5, 8], "off": [-10, 0], "b": {"sledge": 0, "torso": -8, "head": 3}, "s": {"sledge": [360, 0]}}
- ]},
- "strike": {"dur": 0.8, "impact": 0.48, "fx": "melee", "still": 0.9, "plant": true, "keys": [
-  {"t": 0.32, "e": "out", "pel": [-10, 8], "off": [-10, 0], "lean": -1, "b": {"torso": -12, "head": 6}, "aim": {"w": [120, 40, "rest"]}},
-  {"t": 0.4, "e": "io", "pel": [-10, 8], "off": [-10, 0], "b": {"torso": -13, "head": 6}, "aim": {"w": [124, 36, "rest"]}},
-  {"t": 0.48, "e": "lin", "pel": [18, 12], "off": [26, 0], "b": {"torso": 10, "head": -6}, "aim": {"w": [14, 4, "rest"]}},
-  {"t": 0.7, "e": "out", "pel": [14, 11], "off": [22, 0], "b": {"torso": 7, "head": -4}, "aim": {"w": [20, 8, "rest"]}}
- ]},
- "heavy": {"dur": 1.3, "impact": 0.56, "fx": "melee", "still": 0.9, "plant": true, "keys": [
-  {"t": 0.26, "e": "io", "pel": [-10, 12], "b": {"sledge": 0, "torso": 9, "head": -6}, "s": {"sledge": [-14, 0]}},
-  {"t": 0.4, "e": "io", "pel": [-12, 14], "b": {"sledge": -3, "torso": 11, "head": -7}, "s": {"sledge": [-10, 0]}},
-  {"t": 0.56, "e": "lin", "pel": [8, 8], "off": [-14, 0], "b": {"sledge": 6, "torso": -14, "head": 6}, "s": {"sledge": [356, -8]}},
-  {"t": 0.64, "e": "out", "pel": [8, 8], "off": [-14, 0], "b": {"sledge": 0, "torso": -15, "head": 6}, "s": {"sledge": [372, 0]}},
-  {"t": 0.78, "e": "io", "pel": [5, 8], "off": [-10, 0], "b": {"sledge": 0, "torso": -8, "head": 3}, "s": {"sledge": [360, 0]}}
- ]},
- "sweep": {"dur": 1.3, "impact": 0.56, "fx": "melee", "still": 0.9, "plant": true, "keys": [
-  {"t": 0.26, "e": "io", "pel": [-10, 12], "b": {"sledge": 0, "torso": 9, "head": -6}, "s": {"sledge": [-14, 0]}},
-  {"t": 0.4, "e": "io", "pel": [-12, 14], "b": {"sledge": -3, "torso": 11, "head": -7}, "s": {"sledge": [-10, 0]}},
-  {"t": 0.56, "e": "lin", "pel": [8, 8], "off": [-14, 0], "b": {"sledge": 6, "torso": -14, "head": 6}, "s": {"sledge": [356, -8]}},
-  {"t": 0.64, "e": "out", "pel": [8, 8], "off": [-14, 0], "b": {"sledge": 0, "torso": -15, "head": 6}, "s": {"sledge": [372, 0]}},
-  {"t": 0.78, "e": "io", "pel": [5, 8], "off": [-10, 0], "b": {"sledge": 0, "torso": -8, "head": 3}, "s": {"sledge": [360, 0]}}
- ]}
+ "tether": {
+  "traces": {
+   "to": "sledge",
+   "end": [
+    461,
+    574.3
+   ]
+  }
+ },
+ "intents": {
+  "The Sledge Swings": "swing",
+  "Slip Back": "strike",
+  "Lean into the Strap": "protect"
+ },
+ "swing": {
+  "dur": 1.3,
+  "impact": 0.56,
+  "fx": "melee",
+  "still": 0.9,
+  "plant": true,
+  "keys": [
+   {
+    "t": 0.26,
+    "e": "io",
+    "pel": [
+     -10,
+     12
+    ],
+    "b": {
+     "sledge": 0,
+     "torso": 9,
+     "head": -6
+    },
+    "s": {
+     "sledge": [
+      -14,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.4,
+    "e": "io",
+    "pel": [
+     -12,
+     14
+    ],
+    "b": {
+     "sledge": -3,
+     "torso": 11,
+     "head": -7
+    },
+    "s": {
+     "sledge": [
+      -18,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.56,
+    "e": "lin",
+    "pel": [
+     16,
+     10
+    ],
+    "off": [
+     30,
+     0
+    ],
+    "b": {
+     "sledge": 7,
+     "torso": 12,
+     "head": -6
+    },
+    "s": {
+     "sledge": [
+      44,
+      -4
+     ]
+    }
+   },
+   {
+    "t": 0.64,
+    "e": "out",
+    "pel": [
+     16,
+     10
+    ],
+    "off": [
+     30,
+     0
+    ],
+    "b": {
+     "sledge": 0,
+     "torso": 13,
+     "head": -6
+    },
+    "s": {
+     "sledge": [
+      56,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.78,
+    "e": "io",
+    "pel": [
+     12,
+     9
+    ],
+    "off": [
+     24,
+     0
+    ],
+    "b": {
+     "sledge": 0,
+     "torso": 8,
+     "head": -4
+    },
+    "s": {
+     "sledge": [
+      48,
+      0
+     ]
+    }
+   }
+  ]
+ },
+ "strike": {
+  "dur": 0.8,
+  "impact": 0.48,
+  "fx": "melee",
+  "still": 0.9,
+  "plant": true,
+  "keys": [
+   {
+    "t": 0.32,
+    "e": "out",
+    "pel": [
+     -10,
+     8
+    ],
+    "off": [
+     -10,
+     0
+    ],
+    "lean": -1,
+    "b": {
+     "torso": -12,
+     "head": 6
+    },
+    "aim": {
+     "w": [
+      120,
+      40,
+      "rest"
+     ]
+    }
+   },
+   {
+    "t": 0.4,
+    "e": "io",
+    "pel": [
+     -10,
+     8
+    ],
+    "off": [
+     -10,
+     0
+    ],
+    "b": {
+     "torso": -13,
+     "head": 6
+    },
+    "aim": {
+     "w": [
+      124,
+      36,
+      "rest"
+     ]
+    }
+   },
+   {
+    "t": 0.48,
+    "e": "lin",
+    "pel": [
+     18,
+     12
+    ],
+    "off": [
+     26,
+     0
+    ],
+    "b": {
+     "torso": 10,
+     "head": -6
+    },
+    "aim": {
+     "w": [
+      14,
+      4,
+      "rest"
+     ]
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "out",
+    "pel": [
+     14,
+     11
+    ],
+    "off": [
+     22,
+     0
+    ],
+    "b": {
+     "torso": 7,
+     "head": -4
+    },
+    "aim": {
+     "w": [
+      20,
+      8,
+      "rest"
+     ]
+    }
+   }
+  ]
+ },
+ "heavy": {
+  "dur": 1.3,
+  "impact": 0.56,
+  "fx": "melee",
+  "still": 0.9,
+  "plant": true,
+  "keys": [
+   {
+    "t": 0.26,
+    "e": "io",
+    "pel": [
+     -10,
+     12
+    ],
+    "b": {
+     "sledge": 0,
+     "torso": 9,
+     "head": -6
+    },
+    "s": {
+     "sledge": [
+      -14,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.4,
+    "e": "io",
+    "pel": [
+     -12,
+     14
+    ],
+    "b": {
+     "sledge": -3,
+     "torso": 11,
+     "head": -7
+    },
+    "s": {
+     "sledge": [
+      -18,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.56,
+    "e": "lin",
+    "pel": [
+     16,
+     10
+    ],
+    "off": [
+     30,
+     0
+    ],
+    "b": {
+     "sledge": 7,
+     "torso": 12,
+     "head": -6
+    },
+    "s": {
+     "sledge": [
+      44,
+      -4
+     ]
+    }
+   },
+   {
+    "t": 0.64,
+    "e": "out",
+    "pel": [
+     16,
+     10
+    ],
+    "off": [
+     30,
+     0
+    ],
+    "b": {
+     "sledge": 0,
+     "torso": 13,
+     "head": -6
+    },
+    "s": {
+     "sledge": [
+      56,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.78,
+    "e": "io",
+    "pel": [
+     12,
+     9
+    ],
+    "off": [
+     24,
+     0
+    ],
+    "b": {
+     "sledge": 0,
+     "torso": 8,
+     "head": -4
+    },
+    "s": {
+     "sledge": [
+      48,
+      0
+     ]
+    }
+   }
+  ]
+ },
+ "sweep": {
+  "dur": 1.3,
+  "impact": 0.56,
+  "fx": "melee",
+  "still": 0.9,
+  "plant": true,
+  "keys": [
+   {
+    "t": 0.26,
+    "e": "io",
+    "pel": [
+     -10,
+     12
+    ],
+    "b": {
+     "sledge": 0,
+     "torso": 9,
+     "head": -6
+    },
+    "s": {
+     "sledge": [
+      -14,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.4,
+    "e": "io",
+    "pel": [
+     -12,
+     14
+    ],
+    "b": {
+     "sledge": -3,
+     "torso": 11,
+     "head": -7
+    },
+    "s": {
+     "sledge": [
+      -18,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.56,
+    "e": "lin",
+    "pel": [
+     16,
+     10
+    ],
+    "off": [
+     30,
+     0
+    ],
+    "b": {
+     "sledge": 7,
+     "torso": 12,
+     "head": -6
+    },
+    "s": {
+     "sledge": [
+      44,
+      -4
+     ]
+    }
+   },
+   {
+    "t": 0.64,
+    "e": "out",
+    "pel": [
+     16,
+     10
+    ],
+    "off": [
+     30,
+     0
+    ],
+    "b": {
+     "sledge": 0,
+     "torso": 13,
+     "head": -6
+    },
+    "s": {
+     "sledge": [
+      56,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.78,
+    "e": "io",
+    "pel": [
+     12,
+     9
+    ],
+    "off": [
+     24,
+     0
+    ],
+    "b": {
+     "sledge": 0,
+     "torso": 8,
+     "head": -4
+    },
+    "s": {
+     "sledge": [
+      48,
+      0
+     ]
+    }
+   }
+  ]
+ }
 }

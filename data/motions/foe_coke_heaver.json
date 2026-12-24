@@ -1,4 +1,10 @@
 {
  "base": "foe_grip_onehand",
- "grips": []
+ "grips": [
+  {
+   "prop": "shovel",
+   "side": "n",
+   "slide": true
+  }
+ ]
 }

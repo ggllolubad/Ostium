@@ -506,5 +506,78 @@
   "plant": true,
   "still": 1.0,
   "hold": true
+ },
+ "protect": {
+  "dur": 0.75,
+  "keys": [
+   {
+    "t": 0.35,
+    "e": "out",
+    "pel": [
+     -8,
+     3
+    ],
+    "off": [
+     -16,
+     0
+    ],
+    "lean": -2,
+    "g": {
+     "oreach": 6
+    },
+    "b": {
+     "torso": -4,
+     "head": -4
+    },
+    "aim": {
+     "o": [
+      null,
+      null,
+      "rest"
+     ],
+     "w": [
+      70,
+      -20,
+      -60
+     ]
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "io",
+    "pel": [
+     -6,
+     3
+    ],
+    "off": [
+     -10,
+     0
+    ],
+    "lean": -2,
+    "g": {
+     "oreach": 5
+    },
+    "b": {
+     "torso": -3,
+     "head": -3
+    },
+    "aim": {
+     "o": [
+      null,
+      null,
+      "rest"
+     ],
+     "w": [
+      72,
+      -18,
+      -58
+     ]
+    }
+   }
+  ],
+  "impact": 0.35,
+  "plant": true,
+  "still": 0.9,
+  "fx": "ward"
  }
 }
