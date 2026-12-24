@@ -5,14 +5,26 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-event abbess_ghost
-event spire_astronomers_supper
-event barrow_paid_mourner
-event rime_hanging_climber
-event starving_survivor
-event fleet_paymaster
-event rift_edge
-event hive_stung_man
-event honey_cell
-event fallen_feather
-event sky_scales
+room sky_gate
+room sky_throne
+room sky_boss
+room sky_choir
+room sky_ruins
+room hive_brood
+room pits_vent
+room rime_breach
+room rime_crevasse
+room fleet_deck
+room fleet_hold
+room hive_boss
+room rime_hall
+room pyre_boss
+room pyre_crypt
+room mire_drown
+room stair
+room ossuary
+room belfry
+room brine_grotto
+room coast_cove
+room garden_boss
+room silence_shrine
