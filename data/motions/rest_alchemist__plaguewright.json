@@ -1,0 +1,80 @@
+{
+ "auto_dyn": false,
+ "floor": [],
+ "floor_props": false,
+ "grips": [],
+ "slots": {},
+ "idle": {
+  "dur": 6.6,
+  "loop": true,
+  "still": 1.0,
+  "keys": [
+   {
+    "t": 0.0,
+    "e": "io",
+    "b": {
+     "torso": 0,
+     "head": 0,
+     "upperarm_n": 0,
+     "upperarm_f": 0,
+     "pomander": -1.6
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "io",
+    "b": {
+     "torso": -0.3,
+     "head": 0.4,
+     "upperarm_n": 0.3,
+     "upperarm_f": 0.3,
+     "pomander": 1.6
+    }
+   }
+  ]
+ },
+ "gesture": {
+  "dur": 5.4,
+  "still": 1.0,
+  "impact": 0.5,
+  "keys": [
+   {
+    "t": 0.0,
+    "e": "io",
+    "b": {}
+   },
+   {
+    "t": 0.25,
+    "e": "io",
+    "b": {
+     "head": -4,
+     "pomander": 2
+    }
+   },
+   {
+    "t": 0.45,
+    "e": "io",
+    "b": {
+     "head": -4,
+     "pomander": -1.5
+    }
+   },
+   {
+    "t": 0.75,
+    "e": "io",
+    "b": {
+     "head": 3,
+     "pomander": 1
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "io",
+    "b": {
+     "head": 0,
+     "pomander": 0
+    }
+   }
+  ]
+ }
+}

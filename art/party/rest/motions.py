@@ -91,6 +91,21 @@ SETS.update({
                           [key(0.0), key(0.2, hand_n=4, head=2), key(0.36, hand_n=4, head=2), key(0.7, hand_n=2, head=2), key(1.0, hand_n=0, head=0)], 6.8, 5.6),
 })
 
+SETS.update({
+    # the tap a hair open, a hair shut; the head goes down to watch the drop
+    "alchemist": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0), key(0.5, torso=-0.4, head=0.7, upperarm_n=0.4, upperarm_f=0.4)],
+                    [key(0.0), key(0.2, head=2.5, hand_n=2.5), key(0.36, hand_n=-2, head=3), key(0.52, hand_n=2, head=3.5), key(0.75, hand_n=0, head=3), key(1.0, hand_n=0, head=0)], 4.6, 4.4),
+    # the lower hand strips down the stalk twice, the tip gives a little
+    "alchemist__apothecary": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0), key(0.5, torso=-0.4, head=0.6, upperarm_n=0.4, upperarm_f=0.4)],
+                    [key(0.0), key(0.14, forearm_n=-5, hand_n=4, head=1), key(0.32, "out", forearm_n=3.5, hand_n=-3, stalk=1.2, head=2.5), key(0.46, forearm_n=-5, hand_n=4, stalk=0), key(0.64, "out", forearm_n=3.5, hand_n=-3, stalk=1.2, head=3), key(0.82, forearm_n=0, hand_n=0, stalk=0, head=1.5), key(1.0, head=0)], 5.0, 4.4),
+    # he does not move; then the beak goes slowly round to the fire and down
+    "alchemist__plaguewright": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0, pomander=-1.6), key(0.5, torso=-0.3, head=0.4, upperarm_n=0.3, upperarm_f=0.3, pomander=1.6)],
+                    [key(0.0), key(0.25, head=-4, pomander=2), key(0.45, head=-4, pomander=-1.5), key(0.75, head=3, pomander=1), key(1.0, head=0, pomander=0)], 6.6, 5.4),
+    # the alembic goes round, and he looks through it
+    "alchemist__transmuter": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0), key(0.5, torso=-0.35, head=0.5, upperarm_n=0.35, upperarm_f=0.35)],
+                    [key(0.0), key(0.14, hand_f=4, forearm_f=-1.2, head=-1), key(0.28, hand_f=-4, forearm_f=1.2), key(0.42, hand_f=4, forearm_f=-1.2, head=-2), key(0.56, hand_f=-3, forearm_f=1), key(0.72, hand_f=0, forearm_f=-1.5, head=-2.5), key(0.88, forearm_f=-1.5, head=-2), key(1.0, forearm_f=0, head=0)], 5.4, 4.8),
+})
+
 if __name__ == "__main__":
     for k, d in SETS.items():
         if len(sys.argv) < 2 or k in sys.argv[1:]:
