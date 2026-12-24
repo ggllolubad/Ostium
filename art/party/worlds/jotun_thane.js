@@ -18,7 +18,7 @@ function jotunThane() {
   const Pv = [440, 830], SN = [452, 420], EN = [404, 700], WN = [596, 868], SF = [716, 430], EF = [846, 640], WF = [900, 846], HN = [398, 850], KN = [520, 1066], AN = [396, 1286], HF_ = [548, 846], KF = [690, 1050], AF = [652, 1282];
   const HC = [806, 332], hA = 0.1, HH = 226, HF = frame(HC, hA, HH), CL = [1010, 1300], GR = [622, 932];
   Q.humanJoints(f, { P: Pv, T: [470, 740], N: [672, 372], SN, EN, WN, SF, EF, WF, HN, KN, AN, HF: HF_, KF, AF });
-  f.joint('club', WN, 'hand_n').joint('kilt', [450, 800], 'pelvis').joint('beard', HF([[0.12, 0.36]])[0], 'head').joint('chain', WF, 'hand_f');
+  f.joint('club', [622, 932], 'hand_n').joint('kilt', [450, 800], 'pelvis').joint('beard', HF([[0.12, 0.36]])[0], 'head').joint('chain', WF, 'hand_f');
   const Z = q => q.map(p => [p[0], p[1], 1]);
   // where the burn begins, across the whole figure
   const line = Q.jag(f, [[1120, 520], [900, 600], [740, 640], [640, 700], [560, 716], [480, 780], [380, 800], [260, 880], [80, 960]], 14, 26), hot = [...line, [80, 1500], [1120, 1500]];

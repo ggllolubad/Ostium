@@ -16,7 +16,7 @@ function horologist() {
   const GN = ['#8d98b0', '#4d5871', '#303a50', '#1e2536', '#0f131d'], CS = ['#a8b0ba', '#6b7480', '#474e5a', '#2c313b', '#171a21'], BL = ['#e3eef4', '#a9c0cf', '#748fa3', '#48617a', '#26364a'], BR = T.brass, HR = ['#f6f9f9', '#d3dbdf', '#a0abb4', '#687482', '#3b4553'], dk = (t, k) => t.map(c => mix(c, '#0b0d14', k)), ST = [SK.h, SK.l, SK.b, SK.s, SK.d];
   const Pv = [506, 822], SN = [484, 506], EN = [470, 726], WN = [612, 782], SF = [648, 498], EF = [776, 582], WF = [850, 420], HN = [468, 836], KN = [474, 1090], AN = [452, 1306], HF_ = [560, 832], KF = [596, 1084], AF = [604, 1306], HC = [648, 322], H = 172, HF = frame(HC, 0.1, H), AC = [288, 330];
   Q.humanJoints(f, { P: Pv, T: [508, 780], N: [600, 444], SN, EN, WN, SF, EF, WF, HN, KN, AN, HF: HF_, KF, AF });
-  f.joint('watch', [866, 398], 'hand_f').joint('cane', WN, 'hand_n').joint('armillary', [420, 492], 'torso').joint('stole', [604, 470], 'torso').joint('skirt', [506, 770], 'pelvis').joint('sleeve_f', lerp(EF, WF, 0.3), 'forearm_f').joint('beard', HF([[0.18, 0.34]])[0], 'head');
+  f.joint('watch', [866, 398], 'hand_f').joint('cane', [654, 780], 'hand_n').joint('armillary', [420, 492], 'torso').joint('stole', [604, 470], 'torso').joint('skirt', [506, 770], 'pelvis').joint('sleeve_f', lerp(EF, WF, 0.3), 'forearm_f').joint('beard', HF([[0.18, 0.34]])[0], 'head');
 
   // ================= the armillary: hoops of brass, back halves first, the earth in the middle on its rod
   f.bone('armillary');
@@ -112,7 +112,7 @@ function horologist() {
 
   // ================= the cane, and the near hand on it
   f.bone('cane');
-  { cyl([651, 822], [676, 1366], 11, 9, T.oak, { o: { step: 2.4, hatch: 8, hl: 14 }, after: () => { for (let i = 0; i < 26; i++) { const u = f.r(), p = lerp([651, 822], [676, 1366], u); f.stroke([add(p, [(f.r() - 0.5) * 14, 0]), add(p, [(f.r() - 0.5) * 12 + 1, 34])], 2, i % 3 ? T.oak[4] : T.oak[0], { op: 0.65 }); } } }); cyl([673, 1300], [676, 1368], 13, 11, BR); cyl([652, 848], [654, 888], 15, 15, BR, { after: () => { for (let i = 0; i < 4; i++) f.line([[637, 855 + i * 9], [671, 854 + i * 9]], 2, BR[4]); } });
+  { cyl([649.6, 790], [676, 1366], 11, 9, T.oak, { o: { step: 2.4, hatch: 8, hl: 14 }, after: () => { for (let i = 0; i < 26; i++) { const u = f.r(), p = lerp([649.6, 790], [676, 1366], u); f.stroke([add(p, [(f.r() - 0.5) * 14, 0]), add(p, [(f.r() - 0.5) * 12 + 1, 34])], 2, i % 3 ? T.oak[4] : T.oak[0], { op: 0.65 }); } } }); cyl([673, 1300], [676, 1368], 13, 11, BR); cyl([652, 848], [654, 888], 15, 15, BR, { after: () => { for (let i = 0; i < 4; i++) f.line([[637, 855 + i * 9], [671, 854 + i * 9]], 2, BR[4]); } });
     const cr = K.rib([[560, 784], [600, 772], [652, 784], [700, 774], [728, 746]], [16, 28, 30, 25, 12], BR, { m: q => [{ p: [q(0.2, 0), q(0.8, 0)], r: [5, 5], h: 0.6, add: true }] }); hoar([[664, 880], [674, 1100], [682, 1300]], 13, [-0.4, 1], { n: 0.6 }); ice([[700, 790], [724, 766]], 2, 16, 40); }
   K.arm([SN, EN, WN], [64, 60, 54, 44, 29], GN, ['upperarm_n', 'forearm_n'], { in: -1, seam: true, folds: 1.2 });
   // the gown's sleeve: a bell from the elbow, turned back over its lining; the brass at the elbow showing through where it tore

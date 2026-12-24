@@ -14,7 +14,7 @@ function ephemerisClerk() {
   const SK_F = Object.fromEntries(Object.entries(SK).map(([k, c]) => [k, mix(c, '#2a3040', 0.22)]));
   const Pv = [256, 486], SN = [286, 338], EN = [306, 448], WN = [398, 372], SF = [326, 330], EF = [398, 402], WF = [452, 370], HN = [250, 490], KN = [286, 624], AN = [254, 748], HF_ = [274, 488], KF = [322, 616], AF = [312, 748], HC = [372, 262], H = 102, HF = frame(HC, 0.5, H);
   Q.humanJoints(f, { P: Pv, T: [258, 456], N: [318, 300], SN, EN, WN, SF, EF, WF, HN, KN, AN, HF: HF_, KF, AF });
-  f.joint('desk', [330, 420], 'torso').joint('fan', [496, 368], 'desk').joint('quill', WN, 'hand_n').joint('inkhorn', [440, 440], 'desk').joint('board', [226, 498], 'pelvis').joint('skirt', [256, 470], 'pelvis').joint('cap', HF([[-0.1, -0.3]])[0], 'head');
+  f.joint('desk', [330, 420], 'torso').joint('fan', [496, 368], 'desk').joint('quill', [457, 366], 'hand_n').joint('inkhorn', [440, 440], 'desk').joint('board', [226, 498], 'pelvis').joint('skirt', [256, 470], 'pelvis').joint('cap', HF([[-0.1, -0.3]])[0], 'head');
 
   // ================= the tables, standing in the air: one strip, leaf after leaf
   f.bone('fan');
@@ -81,6 +81,7 @@ function ephemerisClerk() {
   // ================= near arm: the hanging sleeve, the shirt gartered above the elbow
   K.arm([SN, EN, WN], [32, 30, 25, 20, 15], GN, ['upperarm_n', 'forearm_n'], { in: -1, seam: true });
   f.bone('forearm_n'); solid([[358, 384], [384, 363], [391, 360], [404, 378], [399, 384], [376, 403]], [{ p: [[350, 410], [402, 366]], r: [16, 13], h: 1 }, ...[0.25, 0.5, 0.75].map((u, i) => ({ p: [lerp([356, 384], [386, 361], u), lerp([374, 404], [402, 382], u + 0.06)], r: [3, 3.4], h: 0.9, add: true, k: i % 2 ? -1 : 1 }))], SL, { iw: 1.2, ih: 2.5, after: () => { f.stroke([[384, 361], [390, 372], [400, 382]], 2, INK, { op: 0.7 }); f.flat(ell([381, 389], 6, 4, -0.7, 8), '#16161e', { op: 0.75 }); f.flat(ell([394, 380], 4, 3, 0, 7), '#16161e', { op: 0.75 }); } }); solid([[353, 381], [360, 376], [382, 402], [374, 409]], [{ p: [[354, 378], [380, 408]], r: [6, 6], h: 1 }], T.black, { iw: 1.1, ih: 2.2 }); ice([[296, 472], [330, 462], [360, 430]], 5, 12, 40); f.bone('upperarm_n'); hoar([[264, 370], [270, 330], [288, 308]], 10, [0.3, 1]);
+  f.bone('hand_n'); require('./kit_fist').aside(f, () => penHand(f, SK, true), 0);   // the thumb, on the far side of the pen
   f.bone('quill');
   { const a = [459, 365], b = [482, 212], d = norm(sub(b, a)), n = [-d[1], d[0]], L = E.len(sub(b, a)), q = (u, v) => add(lerp(a, b, u), mul(n, v)); f.part([q(0.34, 2), q(0.48, 9), q(0.76, 12), [...q(1, 3), 1], q(0.8, -6), q(0.5, -8), q(0.36, -2)], { fill: '#e4e6e0', shadow: '#828b96', light: '#ffffff', shade: 0.42, maxShade: 6, inkW: 1.2, inkHeavy: 2.4, hatch: false, cast: false }); for (let i = 0; i < 10; i++) { const u = 0.42 + i * 0.055; f.line([q(u, 0), q(u + 0.06, i % 2 ? 9 : -6)], 0.8, '#5a6270', { op: 0.75 }); } f.line([q(-0.06, 0), q(0.96, 1)], 3, INK); f.line([q(-0.06, 0), q(0.96, 1)], 1.5, '#d8ceb0'); f.part([q(0.0, 2.6), [...q(-0.12, 0), 1], q(0.0, -2.6)], { fill: '#2a2630', shade: 0.2, inkW: 1, inkHeavy: 1.4, hatch: false, cast: false }); Q.icicle(f, add(q(-0.11, 0), [0, -2]), 22, 5, { col: '#20222e' }); }
   f.bone('hand_n'); require('./kit_fist').aside(f, () => penHand(f, SK), () => fist(f, WN, [414, 356], -0.35, 33, SK, { over: (d, G) => { f.flat(G([[-0.6, -0.1], [-0.42, -0.2], [-0.3, 0.06], [-0.5, 0.12]]), '#1a1a24', { op: 0.55 }); } })); burn([402, 372], 2.6, 70, 3.4, 2);
@@ -88,11 +89,11 @@ function ephemerisClerk() {
   return f;
 }
 // his near hand with the quill, seen from the little finger's side: the heel on the slope, two fingers curled under, middle and forefinger down to the pen, the thumb behind it (2026-12-24)
-function penHand(f, C) {
+function penHand(f, C, thumb) {
   const V2 = require('./kit_rime2'), KF = require('./kit_fist'), T5 = [C.h, C.l, C.b, C.s, C.d], lk = x => Object.assign({ fill: C.b, shadow: C.s, light: C.l, shade: 0.2, maxShade: 4, hatch: false, cast: false, inkW: 1.2, inkHeavy: 2.4, gritOp: 0.2, k: 0.9 }, x), rl = (d, q, m) => V2.relief(f, d, V2.E.bbox(q), m, T5, { step: 1.3, soft: 2, th: [0.92, 0.73, 0.43, 0.17], hatch: 5, hw: 1.1, hl: 6, noise: 0.03 });
   const fin = (A, r, nail) => { const q = KF.limb(A, r), d = f.part(q, lk()); rl(d, q, [{ p: A, r, h: 1 }, { c: A[1], rx: r[1] * 0.8, ry: r[1] * 0.8, h: 1.6, add: true }]); if (nail) f.part(nail, lk({ fill: '#d9d6c8', inkW: 0.7, inkHeavy: 1, maxShade: 1 })); };
-  fin([[418, 362], [440, 368], [455, 369]], [5.6, 5, 3.8], [[451, 366], [457, 366.4], [459, 369], [456, 371.6], [451, 371]]);   // the thumb's end, on the far side of the pen
-  { const a = [456.2, 382.6], b = [462.4, 342], c = [457.6, 373.5]; f.line([c, b], 3.4, INK); f.line([c, b], 1.7, '#d8ceb0'); f.part([add(c, [-2, 0]), add(c, [2.2, 0.4]), [...a, 1]], { fill: '#2a2630', shade: 0.2, inkW: 1, inkHeavy: 1.4, hatch: false, cast: false }); }
+  if (thumb) { fin([[418, 362], [440, 368], [455, 369]], [5.6, 5, 3.8], [[451, 366], [457, 366.4], [459, 369], [456, 371.6], [451, 371]]);   // the thumb's end, on the far side of the pen
+  return; }
   fin([[423, 347], [446, 343], [458, 360]], [5.4, 5, 3.6], [[455, 353], [459, 355], [461, 361], [458, 363], [455, 359]]); fin([[420, 352], [439, 353], [450, 370]], [5.5, 5, 3.7]); fin([[414, 358], [429, 363], [423, 377]], [5.4, 5, 4]); fin([[408, 364], [420, 371], [409, 381]], [5, 4.6, 3.8]);
   const W = [398, 372], q = [[389, 364], [396, 358], [408, 347], [418, 341], [426, 340], [430, 346], [428, 352], [425, 356], [422, 360], [418, 364], [416, 369], [411, 377], [404, 383], [396, 382]], d = f.part(q, lk({ inkW: 0, inkHeavy: 0 })); rl(d, q, [{ p: [W, [408, 362], [420, 352]], r: [10, 13, 9], h: 0.7 }, ...[[426, 346], [422, 351], [418, 357], [412, 364]].map(c => ({ c, rx: 4.6, ry: 4.4, h: 4, add: true })), ...[[[402, 364], [424, 347]], [[402, 368], [419, 353]], [[402, 372], [413, 361]]].map(p => ({ p, r: [1.3, 1.5], h: 0.8, add: true }))]);
   f.stroke([[414, 354], [419, 350], [423, 349]], 2.2, '#1a1a24', { op: 0.35 }); V2.edges(f, V2.dense(q, 4), p => p[0] < 399, 1.2, 2.4);
