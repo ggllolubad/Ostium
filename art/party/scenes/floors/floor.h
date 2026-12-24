@@ -35,6 +35,16 @@
 #ifndef SINK
 #define SINK 0.f
 #endif
+// GLOSS 0..1: how much of the room's wet shine is left (from above a wet floor is one white glare); TREAD: how deep the company's boots went in, metres (snow); SEED: every room its own chips
+#ifndef GLOSS
+#define GLOSS 1.f
+#endif
+#ifndef TREAD
+#define TREAD 0.f
+#endif
+#ifndef SEED
+#define SEED 0
+#endif
 #ifndef WATER_ID
 #define WATER_ID -1
 #endif
@@ -53,12 +63,14 @@ static v3 fl_at(float sx, float sy) { v3 d = V((sx - 800) / CAMF, (500 - sy) / C
 #ifdef THING
 #include THING
 #endif
+static void fl_boots();
 static void fl_lay() { VIS = 3; PX = .002f; FLOOR_Y = .6f; FLOOR_Y = fl_groundY(FX, FZ); CAMO.y = FLOOR_Y + 1.4256f; std::vector<float> g; for (float sx = 300; sx <= 1300; sx += 125) for (float sy = 250; sy <= 850; sy += 100) { v3 p = fl_at(sx, sy); g.push_back(fl_groundY(p.x, p.z)); } std::sort(g.begin(), g.end()); FLOOR_Y = g[g.size() * 6 / 10]; CAMO.y = FLOOR_Y + 1.4256f;
 #if LIGHT
   FLOOR_Y += .02f; return;
 #endif
-  for (int i = 0; i < CHIPS; i++) { v3 p = fl_at(-400 + 2400 * RND(i, 31), -TOP + (1125 + TOP) * RND(i, 32)); float k = .003f + .013f * powf(RND(i, 33), 4); CHIPS_.push_back({V(p.x, fl_groundY(p.x, p.z) + k * .3f, p.z), V(k * 1.3f, k * .6f, k), RND(i, 34) * 6, (RND(i, 35) - .5f) * .8f, 0}); }
-  for (int i = 0; i < SLIVERS; i++) { v3 p = fl_at(-400 + 2400 * RND(i, 51), -TOP + (1125 + TOP) * RND(i, 52)); float k = .012f + .05f * powf(RND(i, 53), 2); CHIPS_.push_back({V(p.x, fl_groundY(p.x, p.z) + .002f, p.z), V(k, .0013f, .0012f + .0014f * RND(i, 56)), RND(i, 54) * 6, 0, 1}); }
+  if (TREAD > 0) fl_boots();
+  for (int i = 0; i < CHIPS; i++) { v3 p = fl_at(-400 + 2400 * RND(i + SEED * 131, 31), -TOP + (1125 + TOP) * RND(i + SEED * 131, 32)); float k = .003f + .013f * powf(RND(i + SEED * 131, 33), 4); CHIPS_.push_back({V(p.x, fl_groundY(p.x, p.z) + k * .3f, p.z), V(k * 1.3f, k * .6f, k), RND(i + SEED * 131, 34) * 6, (RND(i + SEED * 131, 35) - .5f) * .8f, 0}); }
+  for (int i = 0; i < SLIVERS; i++) { v3 p = fl_at(-400 + 2400 * RND(i + SEED * 131, 51), -TOP + (1125 + TOP) * RND(i + SEED * 131, 52)); float k = .012f + .05f * powf(RND(i + SEED * 131, 53), 2); CHIPS_.push_back({V(p.x, fl_groundY(p.x, p.z) + .002f, p.z), V(k, .0013f, .0012f + .0014f * RND(i + SEED * 131, 56)), RND(i + SEED * 131, 54) * 6, 0, 1}); }
   // blood, laid round one place in metres (x right, z away), turned and sized: 0 a pool and one long arc, 1 dragged away, 2 a trail of drops that ends in a pool, 3 a wide fine spray, 4 two pools and a run between them
 #if TOP > 125
   v3 b = fl_at(806, 250);
@@ -98,7 +110,12 @@ static H fl_props(v3 p) { H h = {99, 0};
 #endif
   if (p.y > FLOOR_Y + .20f) put(h, p.y - FLOOR_Y - .14f, Q_CHIPM); else for (auto &c : CHIPS_) { v3 q = p - c.c; float r = len(q), R = c.h.x + .03f; if (r > R + .03f) { put(h, r - R, Q_CHIPM); continue; } float ca = cosf(c.a), sa = sinf(c.a); q = V(q.x * ca + q.z * sa, q.y + q.x * c.b * .4f, -q.x * sa + q.z * ca); if (c.k) { q.z += .004f * sinf(q.x * 40 + c.a * 9); put(h, box(q, c.h, .0008f) * .8f, Q_SLIV); continue; } put(h, box(q, c.h, c.h.y * .3f) - .22f * c.h.y * ns(q * 70), Q_CHIPM); }
   return h; }
-static H map(v3 p) { H h = room_map(p); if (SINK > 0 && !LIGHT && h.id < 900 && p.y < FLOOR_Y + .25f && h.d < .05f) { fl_blood(p); h.d += SINK * ss(.012f, -.016f, JOINT); h.d *= .8f; } if (VIS & 1) { H q = fl_props(p); if (q.d < h.d) h = q; } return h; }
+// boot prints round the place where things will lie, never under it: screen x, y, heading (radians from away), left or right
+struct Boot { float x, z, c, s; }; static std::vector<Boot> BOOTS;
+static void fl_boots() { static const float W[][5] = {{-330, 940, .50f, 6, 1}, {1290, 230, -1.05f, 5, 1}, {260, -60, 1.9f, 5, 1}, {1420, 1100, -.12f, 8, 0}, {620, 60, 2.7f, 2, 0}};     // where a walk begins, its heading, steps, whether it is straight
+  for (int k = 0; k < 5; k++) { v3 a = fl_at(W[k][0], W[k][1]); float g = W[k][2] + .5f * (RND(SEED, 60 + k) - .5f), x = a.x, z = a.z; for (int i = 0; i < (int)W[k][3]; i++) { float sd = i & 1 ? 1.f : -1.f, t = g + sd * .16f + .22f * (RND(i + SEED, 70 + k) - .5f); { v3 b = V(x + cosf(g) * sd * .075f, FLOOR_Y, z - sinf(g) * sd * .075f), d = b - CAMO; float c = cosf(CAMP), q = sinf(CAMP), y1 = d.y * c + d.z * q, z1 = -d.y * q + d.z * c, sx = 800 + CAMF * d.x / z1, sy = 500 - CAMF * y1 / z1; if (!(sx > 270 && sx < 1350 && sy > 270 && sy < 880) && !(TOP > 125 && sx > 500 && sx < 1110 && sy > -60 && sy < 320)) BOOTS.push_back({b.x, b.z, cosf(t), sinf(t)}); } float l = (W[k][4] ? .40f : .27f) + .08f * (RND(i + SEED, 90 + k) - .5f); x += sinf(g) * l; z += cosf(g) * l; g += .16f * (RND(i + SEED, 80 + k) - .5f); } } }
+static float fl_print(v3 p) { float best = 0; v3 o = p; p.x += .007f * ns(o * 21.f); p.z += .007f * ns(o * 21.f + V(4, 0, 9)); for (auto &b : BOOTS) { float dx = p.x - b.x, dz = p.z - b.z; if (fabsf(dx) + fabsf(dz) > .30f) continue; float u = dx * b.c - dz * b.s, v = dx * b.s + dz * b.c; float d = smin(smin(len2((u - .004f) / .049f, (v - .050f) / .084f) - 1, len2(u / .036f, (v + .088f) / .046f) - 1, .5f), len2(u / .033f, (v + .02f) / .11f) - 1, .25f); float in = ss(.16f, -.30f, d) * (.78f + .22f * ss(.02f, .14f, fabsf(v - .02f))); best += in - .30f * ss(.75f, .25f, d) * ss(.05f, .22f, d); } return clampf(best, -.35f, 1.1f); }
+static H map(v3 p) { H h = room_map(p); if (SINK > 0 && !LIGHT && h.id < 900 && p.y < FLOOR_Y + .25f && h.d < .05f) { fl_blood(p); h.d += SINK * ss(.012f, -.016f, JOINT); h.d *= .8f; } if (TREAD > 0 && !LIGHT && h.id < 900 && p.y < FLOOR_Y + .25f && h.d < .06f) h.d = (h.d + TREAD * fl_print(p)) * .8f; if (VIS & 1) { H q = fl_props(p); if (q.d < h.d) h = q; } return h; }
 // SPOTS=1 in the environment: no picture, but the best places of this room's stage, "spot x z score | share that sticks out, share of water, height"
 static void fl_spots() { VIS = 3; PX = .004f; auto gy = [](float x, float z, int &id) { float y = 1.3f; for (int i = 0; i < 90; i++) { H h = room_map(V(x, y, z)); id = h.id % 1000; if (h.d < .001f) break; y -= h.d * .8f; if (y < -1) break; } return y; };
   struct C { float x, z, s, a, w, y; }; std::vector<C> L; CAMO = {0, 1.4256f, -.7264f}; FLOOR_Y = 0; std::vector<v3> g; for (float sx = -60; sx <= 1660; sx += 86) for (float sy = 20; sy <= 1000; sy += 82) g.push_back(fl_at(sx, sy));
@@ -109,7 +126,7 @@ static void fl_spots() { VIS = 3; PX = .004f; auto gy = [](float x, float z, int
 #define PITS 1.f
 #endif
 #define PIT(q, r) ((r) > 1.02f - PITS * .42f * ss(.12f, .55f, ns((q) * 2.2f + V(1, 0, 6))))   // in patches, never spread evenly
-static float fl_grain(v3 p) { v3 q = V(p.x, 0, p.z); float a = fbm(q * 19.f, 4) * .0042f + .0011f * ns(q * 160); v3 r = V(q.x * .82f + q.z * .57f, 0, q.z * .82f - q.x * .57f); a += .0011f * sinf(r.x * 210 + 9 * ns(q * 7)) * ss(.0f, .4f, ns(q * 3.3f + V(4, 0, 4))); Vo o = voro(q * 62); if (PIT(q, o.r)) a -= .0032f * ss(.34f, .10f, o.a); return a * CLOSE; }
+static float fl_grain(v3 p) { v3 q = V(p.x, 0, p.z); float a = fbm(q * 19.f, 4) * .0042f + .0011f * ns(q * 160); v3 r = V(q.x * .82f + q.z * .57f, 0, q.z * .82f - q.x * .57f); if (PITS > 0) a += .0011f * sinf(r.x * 210 + 9 * ns(q * 7)) * ss(.0f, .4f, ns(q * 3.3f + V(4, 0, 4))); Vo o = voro(q * 62); if (PIT(q, o.r)) a -= .0032f * ss(.34f, .10f, o.a); return a * CLOSE; }
 // how low a point lies, without the tool marks: blood gathers there
 static float fl_hollow(v3 p) { v3 q = V(p.x, 0, p.z); return ss(.10f, -.26f, fbm(q * 19.f, 4) + .25f * ns(q * 70)); }
 static void fl_closeup(Sf &s) { v3 p = s.p; if (s.n.y < .55f || s.wet < 0 || s.id == WATER_ID) return; const float e = .0022f; float g0 = fl_grain(p), gx = (fl_grain(p + V(e, 0, 0)) - g0) / e, gz = (fl_grain(p + V(0, 0, e)) - g0) / e; s.n = nrm(s.n - V(gx, 0, gz) * .85f); v3 q = V(p.x, 0, p.z); float f = fbm(q * 5.f + V(3, 0, 8), 4), m = ns(q * 210);
@@ -127,5 +144,5 @@ static void surf(Sf &s) { v3 p = s.p; int id = s.id;
 #endif
     return; }
   else if (id == Q_CHIPM) { int v = VIS; VIS = 3; s.id = room_map(V(p.x, p.y - .03f, p.z)).id % 1000; VIS = v; room_surf(s); s.id = id; s.p = p; s.al = s.al * 1.15f; s.ln *= .3f; }
-  else { room_surf(s); fl_closeup(s); }
+  else { room_surf(s); if (id != WATER_ID && s.wet > 0) s.wet *= GLOSS; fl_closeup(s); if (TREAD > 0) s.al = s.al * (1 - .10f * sat(fl_print(p))); }
   if (s.n.y > .4f) { float b = fl_blood(p), low = fl_hollow(p), ln = s.ln; if (JOINT < .085f && ln > .3f) b = fmaxf(b, ss(.3f, .6f, ln) * ss(.085f, .02f, JOINT)); if (b > 0 || SOAK > 0) { if (id == WATER_ID) s.al = s.al * (1 - .93f * sat(s.wet)); s.al = s.al * mix3(V(1, 1, 1), V(.58f, .46f, .44f), SOAK * (1 - b)); float deep = fmaxf(low, ss(.25f, .6f, ln)); fl_bleed(s, b * (.62f + .38f * deep)); s.al = s.al * (1 - .45f * b * deep); s.wet = s.wet * (.35f + .65f * deep); } } }

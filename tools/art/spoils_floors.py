@@ -3,7 +3,7 @@
     python3 tools/art/spoils_floors.py [--draft] [--rays 1.0] [--out dir] <room> ...
 Writes assets/art/spoils/<room>/floor.webp (3840 x 2000, the stage and 400 px round it at the sides, 125 above and below), light.png (how a white card is lit there, 480 x 250) and floor.json
 {eye: height of the ground, at: the spot, dir: which way shadows fall there}. What differs from room to room stands in floors/rooms.json. A room that is changed must be drawn again here too."""
-import json, os, re, subprocess, sys, tempfile, time
+import glob, json, os, re, subprocess, sys, tempfile, time, zlib
 import cv2, numpy as np
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'); S3 = os.path.join(R, 'art/party/scenes/room3'); FL = os.path.join(R, 'art/party/scenes/floors')
 A = sys.argv[1:]; opt = lambda k, d: (A.pop(A.index(k) + 1), A.remove(k))[0] if k in A else d
@@ -14,6 +14,10 @@ WHERE = '''static void where(const char *o) { char n[700]; snprintf(n, 700, "%s.
   D = nrm(D + V(0, .02f, 0)); fprintf(f, "%f %f %f %f", FLOOR_Y, D.x, D.y, D.z); fclose(f); }
 '''
 CROP = [-400, -125, 2000, 1125]
+# some of the rooms' materials were made for six metres and show flat shapes from one and a half: header, what stands there, what the floor's camera gets
+NEAR = [('cold.h', 'if (s.px < .008f && ns(p * 60.f) > .62f) s.al = s.al * .82f;', 's.al = s.al * (1 + .05f * ns(p * 95.f) + .05f * ns(p * 230.f));'),      # snow: loose dashes; now its grain
+        ('mire_things.h', 's.al = s.al * (.82f + .36f * k.r); s.ln = .26f * ss(.10f, .02f, k.b - k.a) * (s.px < .014f) * ss(-.1f, .3f, ns(p * 2.f));',       # moss: flat shards; now small cushions, dark between them
+         's.al = s.al * (1.22f - .62f * ss(.05f, .62f, k.a)) * (.90f + .20f * k.r) * (1 + .16f * ns(p * 120.f) + .10f * ns(p * 260.f)); s.n = nrm(s.n + V(ns(p * 60.f), 0, ns(p * 60.f + V(9, 0, 4))) * .28f);')]
 
 
 def engine():
@@ -46,32 +50,41 @@ static v3 camrot(v3 d) { static const float c = cosf(CAMP), s = sinf(CAMP); retu
     return m
 
 
-def look(room, light):
+def conf(key): return json.load(open(os.path.join(FL, 'rooms.json'))).get(key, {})
+
+
+def look(room, light, room_key):
     js = f"const m=require('module'),o=m._load;m._load=function(r,...a){{return r.includes('room_kit3')?{{room:q=>console.log(JSON.stringify(q.look||{{}})),P:()=>[0,0],K:()=>1}}:o.call(this,r,...a)}};require({json.dumps(os.path.abspath(os.path.join(S3, '..', f'bg_{room}.js')))})"
     L = json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1]); L.update(vig=0.0, streaks=None, shaftk=.3 * min(1, L.get('shaftk', 2.6) / 2.6), volk=L.get('volk', 1) * .25, smooth=.62, soft=.46)   # tones run into one another: up close their broken edges read as dots
+    if (x := conf(room_key).get('expo')): L.update(sunk=L.get('sunk', 1.5) * x, lampk=L.get('lampk', 1.25) * x, fillk=L.get('fillk', .2) * x, ambk=L.get('ambk', .42) * x ** .62)   # the whole room's light, up or down
     if light: L.update(shaftk=0, hatch=[2.3, 0], smooth=1.0, edge=0, line=[0, 0])
     return L
 
 
 def draw(key, W, light):
-    c = json.load(open(os.path.join(FL, 'rooms.json'))).get(key, {}); room = c.get('room', key); f = lambda v: f'{float(v)}f'; b = os.path.join(W, 'l' if light else 'f'); cell = '.12' if DRAFT or light else '.08'
+    c = conf(key); room = c.get('room', key); f = lambda v: f'{float(v)}f'; b = os.path.join(W, 'l' if light else 'f'); cell = '.12' if DRAFT or light else '.08'
     s = open(os.path.join(S3, room + '.cpp')).read(); crop = [str(v) for v in (CROP[0], -c.get('top', 125), *CROP[2:])]
     for cut in c.get('cut', []): assert cut in s, room + ': rooms.json cuts what is not there: ' + cut; s = s.replace(cut, '')
     for old, new in c.get('add', []): assert old in s, room + ': rooms.json adds to what is not there: ' + old; s = s.replace(old, new, 1)
-    if 'top' in c and 'add' not in c:       # a ruler's thing lies in the best light: one soft lamp more, over it
+    if 'lamp' in c or ('top' in c and 'add' not in c):       # a ruler's thing lies in the best light: one soft lamp more, over it
         x, z = c['at']; s, k = re.subn(r'(static const Lamp LAMPS\[\] = \{)', lambda m: m[1] + '\n  {{%.2ff, 1.6f, %.2ff}, {.92f, .90f, .86f}, %.2ff, 2.6f, 1},' % (x - .42, z + .18, c.get('lamp', 2.6)), s); assert k == 1, room + ': no lamps to add to'
         s, k = re.subn(r'#define NLAMP (\d+)', lambda m: '#define NLAMP %d' % (int(m[1]) + 1), s); assert k == 1
     s = re.sub(r'\bmap\(', 'room_map(', s).replace('static void surf(Sf &s)', 'static void room_surf(Sf &s)').replace('#include "main.h"', '')
-    v = dict(MYCELL=f(cell), LIGHT=int(light), FX=f(c.get('at', [1.22, 5.62])[0]), FZ=f(c.get('at', [1.22, 5.62])[1]))
-    v.update({k.upper(): c[k] for k in ('slivers', 'chips', 'blood', 'top') if k in c}); v.update({k.upper(): f(c[k]) for k in ('close', 'soaks', 'pits', 'turn', 'size', 'wet', 'sink') if k in c})
+    v = dict(MYCELL=f(cell), LIGHT=int(light), SEED=zlib.crc32(key.encode()) % 97, FX=f(c.get('at', [1.22, 5.62])[0]), FZ=f(c.get('at', [1.22, 5.62])[1]))
+    v.update({k.upper(): c[k] for k in ('slivers', 'chips', 'blood', 'top') if k in c}); v.update({k.upper(): f(c[k]) for k in ('close', 'soaks', 'pits', 'turn', 'size', 'wet', 'sink', 'gloss', 'tread') if k in c})
     if 'thing' in c and not light: v['THING'] = f'"{c["thing"]}"'
     V = ''.join(f'#undef {k}\n#define {k} {x}\n' for k, x in v.items())     # after the room's own words, which may be the same
     open(b + '.cpp', 'w').write('#include <map>\n#include <vector>\n#include <algorithm>\n#include <cstring>\n#include <cstdlib>\n#include <cstdio>\n' + s + '\n' + V + f'\n#include "floor.h"\n#include "eng.h"\n'); open(os.path.join(W, 'eng.h'), 'w').write(engine())
+    for h in glob.glob(os.path.join(S3, '*.h')):       # the room's headers, beside it: they read each other from there
+        t = open(h).read()
+        for n, old, new in NEAR:
+            if n == os.path.basename(h): assert old in t, n + ' has changed: ' + old[:60]; t = t.replace(old, new)
+        open(os.path.join(W, os.path.basename(h)), 'w').write(t)
     subprocess.run(['g++', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-w', '-I', W, '-I', FL, '-I', S3, '-o', b + '.bin', b + '.cpp'], check=True)
     if SPOTS:
         print(room, subprocess.run([b + '.bin', b, '1', '0'], capture_output=True, text=True, env=dict(os.environ, SPOTS='1')).stdout.strip().replace('\n', '  '), flush=True); return None
     rays, px = (.16, .5) if light else (RAYS, PX if DRAFT or 'top' not in c else 2.0);   # a ruler's floor is seen from nearer at the end
-    json.dump(look(room, light), open(b + '.json', 'w')); env = dict(os.environ, RK3_GRID=os.path.join(W, f'grid{cell}'))
+    json.dump(look(room, light, key), open(b + '.json', 'w')); env = dict(os.environ, RK3_GRID=os.path.join(W, f'grid{cell}'))
     env.setdefault('OMP_NUM_THREADS', '2'); subprocess.run([b + '.bin', b, str(rays), '01', *crop], check=True, env=env)
     im = None
     for g in '01':
