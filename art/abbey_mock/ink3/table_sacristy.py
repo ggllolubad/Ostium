@@ -11,7 +11,7 @@ NAME = 'sacristy'; T = ts.Table(NAME); LAY, TOP, P, at = T.lay, T.top, T.P, T.at
 KEEPER = dict(p=(-0.02, 0, 4.36), ppm=325, flip=False, over=['24_hand_n', '25_forearm_n']); LAMPS = [((-.02, 1.95, 3.60), 1.3), ((0.45, 1.35, 6.6), .7), (RM.LAMP, .35)]
 HIDE = ['00_relic_case']           # the case she stands at in the yard's drawing: here it is the one on the chest
 X0, X1, Z0_, Z1 = -1.46, 1.42, 2.45, 4.15
-SWAP = .68; C = LAY['case']; LID = LAY['lid']; GOLD = ('#b08638', '#5e4420'); WAL = ('#4e3222', '#34221a')
+SWAP = .68; NO_SHADOW = True; C = LAY['case']; LID = LAY['lid']; GOLD = ('#b08638', '#5e4420'); WAL = ('#4e3222', '#34221a')
 _t = np.radians(LID['tilt']); LU, LV, LN = A((1., 0, 0)), A((0, np.sin(_t), np.cos(_t))), A((0, np.cos(_t), -np.sin(_t)))      # along the lid, up it, out of it
 def lid(m, u=0., v=0., n=0.): """x along the lid, y up it, z out of it toward us"""; return m.move(u, v, n).place((C['cx'], LID['y'], LID['z']), LU, LV, LN)
 
@@ -24,7 +24,7 @@ def build(over=True, things=True, down=1.0):
     ts.lamps(S, sys.modules[__name__], T); S.stains += [(-.9, TOP, 2.7, .30, .45, '#17100b'), (.9, TOP, 3.0, .30, .4, '#17100b'), (1.2, TOP, 3.9, .25, .5, '#120d0a')]
     chest(S); case(S); cover(S); cloths(S); odds(S)
     if things:
-        for f in [price(i) for i in range(2)] + [palls(2)]: put_in(S, f)
+        for f in [price(i) for i in range(2)] + [palls(1)]: put_in(S, f)
         for f in (dish(5), bowl(1)): ts.coins(S, f, over)
     if os.environ.get('DEMO'): demo(S)
     if over: ide(S, down)
@@ -106,7 +106,7 @@ def cloths(S):
     S.add(tk.sheet(tk.ragged(q, .02, .0018, 33), TOP + .001, .0022, fo, .012, 5, .002), 'cloth', '#a59b84', '#7c725e', (0, 460, 0, .20), shine=.02); xa, xb, zf, zb = q[3, 0], q[2, 0], q[2, 1], q[0, 1]; ins = lambda k: np.array([[xa + (q[0, 0] - xa) * .9 + k, zb - k], [xb - (xb - q[1, 0]) * .9 - k, zb - k], [xb - .006 - k, zf + k], [xa + .006 + k, zf + k]])
     c = lambda k, r_, col, ink=.35: S.add(tube(np.stack([ins(k)[:, 0], 0 * ins(k)[:, 0] + TOP + .0066, ins(k)[:, 1]], 1), r_, 5, closed=True), 'straw', *col, ink=ink)
     c(.016, .0016, ('#8c2a26', '#5a1816')); c(.022, .0010, ('#a07a34', '#6a4e20')); S.add(tk.stitches(np.concatenate([ins(.030), ins(.030)[:1]]), TOP + .0058, .010, .007, .0010), 'straw', '#6c6450', '#4c4638', ink=.2)
-    for s in (-1, 1): X = (xa if s < 0 else xb) - s * .062; Z = (zf + zb) / 2; S.add(add([rbox(.0060, .0016, .050, .0006).move(X, TOP + .0066, Z), rbox(.050, .0016, .0060, .0006).move(X, TOP + .0066, Z)] + [rbox(.016, .0016, .0050, .0006).rot('y', a).move(X + dx, TOP + .0066, Z + dz) for dx, dz, a in ((0, .025, 0), (0, -.025, 0), (.025, 0, 90), (-.025, 0, 90))]), 'straw', '#8c2a26', '#5a1816', ink=.3)
+    for s in (-1, 1): X = (xa if s < 0 else xb) - s * .052; Z = (zf + zb) / 2; S.add(add([rbox(.0050, .0016, .040, .0006).move(X, TOP + .0066, Z), rbox(.040, .0016, .0050, .0006).move(X, TOP + .0066, Z)] + [rbox(.013, .0016, .0042, .0006).rot('y', a).move(X + dx, TOP + .0066, Z + dz) for dx, dz, a in ((0, .020, 0), (0, -.020, 0), (.020, 0, 90), (-.020, 0, 90))]), 'straw', '#8c2a26', '#5a1816', ink=.3)
     r = rng(12); F = []
     for t in np.linspace(.004, .996, 118): X = xa + (xb - xa) * t; l = .017 + .007 * r.random(); s_ = (r.random() - .5) * .008; F.append(tube([(X, TOP + .005, zf + .003), (X + s_ * .4, TOP + .0045, zf - l * .5), (X + s_, TOP + .002, zf - l)], .0014, 4))
     S.add(add(F), 'straw', '#a2977c', '#746a54', ink=.35)
@@ -139,7 +139,7 @@ def palls(n):
     """one square of stiffened linen, edged and with a cross on it, for every relic the company may carry"""
     b = kit.B(); G = LAY['cloth']
     for k in range(n):
-        sx = G['cx'] + (k - (n - 1) / 2) * G['cell']; c = at(sx, G['y'] + 3); s = .098; r = rng(k * 3 + n); a = np.radians(r.normal() * 1.6); R_ = lambda x, z: (c[0] + x * np.cos(a) - z * np.sin(a), c[1] + x * np.sin(a) + z * np.cos(a)); q = A([R_(*p) for p in ((-s, -s * .92), (s, -s * .92), (s, s * .92), (-s, s * .92))])
+        sx = G['at'][k][0]; c = at(sx, G['at'][k][1] + 3); s = .0935; r = rng(k * 3 + 2); a = np.radians(r.normal() * 1.6); R_ = lambda x, z: (c[0] + x * np.cos(a) - z * np.sin(a), c[1] + x * np.sin(a) + z * np.cos(a)); q = A([R_(*p) for p in ((-s, -s * .92), (s, -s * .92), (s, s * .92), (-s, s * .92))])
         b.add(tk.sheet(tk.ragged(q, .014, .0006, 5 + k), TOP + .0045, .0040, lambda x, z: .0030 * np.exp(-(((x - c[0]) ** 2 + (z - c[1]) ** 2) / .0050)) * -1 + .0030, .010, 3 + k, .0010), 'cloth', '#2a3052', '#181b34', (0, 640, 0, .12), shine=.12)
         u = A([R_(*p) for p in ((-s + .008, -s * .92 + .008), (s - .008, -s * .92 + .008), (s - .008, s * .92 - .008), (-s + .008, s * .92 - .008))]); b.brass(tube(np.stack([u[:, 0], 0 * u[:, 0] + TOP + .0122, u[:, 1]], 1), .0019, 5, closed=True), .1, ('#b08638', '#5e4420'), ink=.4)
         b.cord(add([ball(.0056, .0050, .0056, 9, .0008, i).move(c[0] + (p[0] - c[0]) * .97, TOP + .0085, c[1] + (p[1] - c[1]) * .97) for i, p in enumerate(q)] + [tube([(c[0] + (p[0] - c[0]) * .93, TOP + .0085, c[1] + (p[1] - c[1]) * .93), (c[0] + (p[0] - c[0]) * 1.10, TOP + .0055, c[1] + (p[1] - c[1]) * 1.10)], [.0026, .0056], 7) for p in q]), ('#b08a40', '#705424'))
@@ -169,7 +169,7 @@ def demo(S):
     ids = 'rl_saints_finger rl_drowned_lantern rl_salt_crown veil_0 rl_kraken_beak rl_reliquary rl_hourglass rl_mourning_veil veil_1 rl_barbed_rosary rl_tithe_box rl_canary_cage rl_weathervane veil_3 rl_rearguard_horn rl_scrying_bowl'.split()
     for i, c in zip(ids, LAY['cells']): put(i, c[:2])
     for i, p in zip(('rl_wreckers_lantern', 'rl_thurible'), LAY['sale']['at']): put(i, p, TOP + .008)
-    for i, x in zip(('rl_bell_clapper', 'rl_whetstone_psalter'), (-.5, .5)): put(i, (LAY['cloth']['cx'] + x * LAY['cloth']['cell'], LAY['cloth']['y']), TOP + .012)
+    for i, p in zip(('rl_bell_clapper', 'rl_whetstone_psalter'), LAY['cloth']['at']): put(i, p, TOP + .012)
     for i in range(int(os.environ.get('TEETH', 9))): k = i if i < 8 else 12; c = T.table.at(*LAY['niche'][k], pt['y']); shoot.lay(S, 'tooth_%02d' % k, c, pt['y'], pt['m'], tilt=pt['tilt'])
 
 
