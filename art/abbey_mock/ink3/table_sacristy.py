@@ -89,8 +89,8 @@ def cover(S):
     for i in range(16): x = -hw + .030 + nw * i; M += [lid(tube([(x, .040, .0205), (x, d - .110, .0205)], .0034, 7)), lid(ball(.0062, .0050, .0045, 9), x, .040, .021), lid(ball(.0062, .0050, .0045, 9), x, d - .110, .021)] + ([lid(ball(.0068, .0068, .0040, 10), x, d - .046, .021)] if 0 < i < 15 else [])
     M += [lid(tube([(-hw + .004, .006, .0268), (hw - .004, .006, .0268), (hw - .004, d - .010, .0268), (-hw + .004, d - .010, .0268)], .0040, 7, closed=True))]; gilt(S, add(M), .08)
     N = []
-    for i in range(15): m = letters(pr_roman(i + 1), .021, .0016); k = min(1., .052 / max(np.ptp(m.V[:, 0]), 1e-6)); N.append(lid(m.scale(k, 1, -1), -hw + .030 + nw * (i + .5), .052, .0042))
-    S.add(add(N), 'brass', '#c09a4c', '#6e5226', (0.,), shine=.5, ink=.4)
+    for i in range(15): m = letters(pr_roman(i + 1), .027, .0016); k = min(1., .060 / max(np.ptp(m.V[:, 0]), 1e-6)); N.append(lid(m.scale(k, 1, -1), -hw + .030 + nw * (i + .5), .046, .0042))
+    S.add(add(N), 'brass', '#dcb866', '#a8843e', (0.,), shine=.2, ink=.12)
     x = hw + .004; G = []           # the stays, and the hinges on the rim between lid and case
     for s in (-1, 1): a, b = lid(ball(.001, n=4), s * x, d * .62, .010).V.mean(0), A((C['cx'] + s * x, TOP + .046, C['zb'] - .20)); G += [tube([a, (a + b) / 2 + (0, -.004, 0), b], .0036, 7), ball(.0075, .0060, .0075, 10).move(*a), ball(.0075, .0060, .0075, 10).move(*b)]
     for u in (-.52, 0, .52): G += [tube([(C['cx'] + u - .045, TOP + .054, C['zb'] + .006), (C['cx'] + u + .045, TOP + .054, C['zb'] + .006)], .0072, 9), rbox(.085, .0030, .030, .0012).move(C['cx'] + u, TOP + .0515, C['zb'] - .008)]
@@ -173,7 +173,7 @@ def demo(S):
     for i in range(int(os.environ.get('TEETH', 9))): k = i if i < 8 else 12; c = T.table.at(*LAY['niche'][k], pt['y']); shoot.lay(S, 'tooth_%02d' % k, c, pt['y'], pt['m'], tilt=pt['tilt'])
 
 
-SK = ('#a98676', '#7c5a50'); COLD = ('#8d97a2', '#5b6470'); GLV = ('#aaa395', '#726b5e'); HAB = ('#6f6759', '#4a443a'); SCAP = ('#1f1e26', '#131219')
+SK = ('#a98676', '#7c5a50'); COLD = ('#8d97a2', '#5b6470'); GLV = ('#8d8677', '#5e574b'); HAB = ('#6f6759', '#4a443a'); SCAP = ('#1f1e26', '#131219')
 def ide(S, down):
     """thin old hands: the right, bare, its finger ends gone grey with cold, on the rim of the lid, rime growing on the gilt under them; the left gloved in linen by her bell. Between them the black scapular, keys and cord ends"""
     lift = A((0, .34, .20)) * (1 - down) ** 1.5; cx = KEEPER['p'][0]; n0 = len(S.obj); top = lid(ball(.001, n=4), 0, LID['d'] - .010, .026).V.mean(0); yh = float(top[1]) + .002
