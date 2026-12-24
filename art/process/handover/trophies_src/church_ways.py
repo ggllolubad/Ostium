@@ -35,18 +35,19 @@ def small(S, id, c, y, size, tilt):
     S.laid = getattr(S, 'laid', []); S.laid.append((id, (c[0], y, c[2]), size))
 
 
-def shape_of(id):
-    if id not in CUT: q, _, _ = cut(CAMF, LF, id, (800, 640), 0, .60, 1.6); CUT[id] = q.crop(q.getbbox())
-    return CUT[id]
+def shape_of(id, cam=None):
+    k = (id, cam is None)
+    if k not in CUT: q, _, _ = cut(cam or CAMF, LF, id, (800, 640), 0, .60, 1.6); CUT[k] = q.crop(q.getbbox())
+    return CUT[k]
 
 
 def lay_in(S, im, win, sc):
     """the small things into the picture: each where it stands, in the light that falls there"""
     for id, p, size in getattr(S, 'dust', []):      # the empty place: the shape of what is missing, in dust
-        q = shape_of(id); a = S.stage(A(p)); k = 780 / S.toC(A(p))[2] * size / max(q.width, q.height * 1.05) * sc; w, h = max(2, round(q.width * k)), max(2, round(q.height * k)); X, Y = round((a[0] - win[0]) * sc - w / 2), round((a[1] - win[1]) * sc - h + 2 * sc); m = np.pad(np.asarray(q.resize((w, h), Image.LANCZOS), np.float32)[..., 3] / 255, 4)
-        rim = np.clip(cv2.dilate(m, np.ones((3, 3), np.uint8)) - cv2.erode(m, np.ones((3, 3), np.uint8)), 0, 1); im.paste((196, 180, 152), (X - 4, Y - 4), Image.fromarray(np.clip((rim * .55 + m * .16) * 255, 0, 255).astype(np.uint8)))
+        q = shape_of(id, getattr(S, 'camf', None)); a = S.stage(A(p)); k = 780 / S.toC(A(p))[2] * size / max(q.width, q.height * getattr(S, 'tall', 1.05)) * sc; w, h = max(2, round(q.width * k)), max(2, round(q.height * k)); X, Y = round((a[0] - win[0]) * sc - w / 2), round((a[1] - win[1]) * sc - h + 2 * sc); m = np.pad(np.asarray(q.resize((w, h), Image.LANCZOS), np.float32)[..., 3] / 255, 4)
+        rim = np.clip(cv2.dilate(m, np.ones((3, 3), np.uint8)) - cv2.erode(m, np.ones((3, 3), np.uint8)), 0, 1); im.paste((196, 180, 152), (X - 4, Y - 4), Image.fromarray(np.clip((rim * .55 + m * .16) * getattr(S, 'faint', 1.0) * 255, 0, 255).astype(np.uint8)))
     for id, p, size in sorted(getattr(S, 'laid', []), key=lambda t: -t[1][2]):
-        q = shape_of(id); a = S.stage(A(p)); k = 780 / S.toC(A(p))[2] * size / max(q.width, q.height * 1.05) * sc; w, h = max(2, round(q.width * k)), max(2, round(q.height * k)); X, Y = (a[0] - win[0]) * sc - w / 2, (a[1] - win[1]) * sc - h + 2 * sc
+        q = shape_of(id, getattr(S, 'camf', None)); a = S.stage(A(p)); k = 780 / S.toC(A(p))[2] * size / max(q.width, q.height * getattr(S, 'tall', 1.05)) * sc; w, h = max(2, round(q.width * k)), max(2, round(q.height * k)); X, Y = (a[0] - win[0]) * sc - w / 2, (a[1] - win[1]) * sc - h + 2 * sc
         if X + w < 0 or Y + h < 0 or X > im.width or Y > im.height: continue
         e = np.asarray(q.resize((w, h), Image.LANCZOS), np.float32).copy(); l = np.asarray(im.crop((int(X - w * .3), int(Y), int(X + w * 1.3), int(Y + h * 1.2))), np.float32).mean() if X > 0 else 40; e[..., :3] = np.clip(e[..., :3] * np.clip(.80 + l / 170, .95, 1.45), 0, 255); g_ = cv2.GaussianBlur(e[..., 3], (0, 0), max(.6, w * .02)); rim = np.clip(cv2.Sobel(g_, cv2.CV_32F, 0, 1) / 160 - cv2.Sobel(g_, cv2.CV_32F, 1, 0) / 260, 0, 1)[..., None]; e[..., :3] = np.clip(e[..., :3] + rim * np.array((92, 62, 30)), 0, 255)
         s_ = Image.new('L', im.size, 0); ImageDraw.Draw(s_).ellipse((X + w * .02, Y + h - 3 * sc, X + w * .98, Y + h + 2 * sc), fill=170); im.paste((6, 4, 4), (0, 0), s_.filter(ImageFilter.GaussianBlur(1.4 * sc))); q = Image.fromarray(e.astype(np.uint8)); im.paste(q, (round(X), round(Y)), q)
