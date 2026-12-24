@@ -6,6 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 1.5 crucible
-figures --px 1.5 great_copper
-keepers --px 2 folk_crone folk_digger folk_novice
+cmd rb11 python3 tools/art/items3d/sheet.py /tmp/shots/rb11 --floor --px 3 --n 6 rx_wheel_of_thrones rx_green_lion rx_antlered_mother
+cmd rb11r python3 tools/art/items3d/sheet.py /tmp/shots/rb11r --round --sides 4 --px 1.0 rx_wheel_of_thrones rx_green_lion rx_antlered_mother
