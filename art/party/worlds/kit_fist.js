@@ -116,4 +116,7 @@ function openBack(f, W, ang, L, C, o = {}) { return aside(f, () => { const m0 = 
 // the sleeve's rolled cuff drawn once more, over the wrist (kit_fleet2's cuff, on the forearm's bone): e its middle, d down the arm, r half its breadth, h its height.
 function recuff(f, bone, e, d, r, h, t, o = {}) { aside(f, () => { const b = f.marks[f.marks.length - 1].bone; f.bone(bone); require('./kit_fleet2').cuff(f, e, norm(d), r, h, t, Object.assign({ tex: ['weave', 0.3], pen: 1.15, step: 3 }, o)); f.bone(b); }, 0, Math.round(e[0] + e[1])); }
 
-module.exports = { recuff, openBack, ending, openPalm, grasp, regrasp, bar, aside, hull, limb };
+// the open hand of kit_fleet_men (hand_n: open(...)), its thumb out of the wrist and the wrist running into the arm
+const openArm = (a, l = 78, o = {}) => (f, W, t) => openBack(f, W, a, l, { h: t[0], l: t[1], b: t[2], s: t[3], d: t[4] }, Object.assign({ was: [W, a, l, { h: t[0], l: t[1], b: t[2], s: t[3], d: t[4] }, Object.assign({ relief: {}, lk: l / 72, sq: 0.8, curls: [0.35, 0.4, 0.45, 0.55], cdir: 1, spread: 0.1, thumb: [-0.8, 0.3], nails: '#4f4a68' }, o.old)], relief: {}, lk: l / 72, sq: 0.8, curls: [0.35, 0.4, 0.45, 0.55], cdir: 1, spread: 0.1, thumb: [-0.8, 0.3], nails: '#4f4a68', fade: 0.14 }, o));
+
+module.exports = { openArm, recuff, openBack, ending, openPalm, grasp, regrasp, bar, aside, hull, limb };
