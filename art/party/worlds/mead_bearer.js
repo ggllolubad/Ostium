@@ -129,7 +129,7 @@ function meadBearer() {
   f.bone('hand_n');
   { const w = [398, 448], c = [420, 492], wr = [[390, 436], [408, 436], [422, 466], [402, 474]], d = f.part(wr, { fill: SKN.b, shadow: SKN.s, light: SKN.l, shade: 0.4, inkW: 1.4, inkHeavy: 2.6, hatch: false, cast: false }); f.flat([[393, 446], [406, 443], [410, 450], [396, 454]], '#8f5f58', { op: 0.75 }); f.line([[394, 446], [406, 443]], 1, '#e4c4ba', { op: 0.8 });   // the old burn at the wrist
     // the palm under the horn, four fingers up over it, the thumb along its top (blind review, 2026-12-23)
-    void w; void c; f.flat([[396, 486], [430, 480], [462, 490], [466, 524], [430, 534], [396, 526]], '#0f0a07', { op: 0.6 }); require('./kit_mireB').grasp(f, [430, 506], -0.06, WN, 56, { c: SKN.b, l: SKN.l, d: SKN.s, dd: SKN.d }, { ts: 1, wrist: 17 }); }
+    void w; void c; f.flat([[396, 486], [430, 480], [462, 490], [466, 524], [430, 534], [396, 526]], '#0f0a07', { op: 0.6 }); require('./kit_poseA').clasp(f, [430, 504], -0.06, [408, 456], 50, 15, { c: SKN.b, l: SKN.l, d: SKN.s, dd: SKN.d }, { wrist: 14 }); }
   f.bone('root'); f.flat([[130, 790], [220, 785], [360, 784], [490, 789], [420, 796], [260, 798]], '#141a26', { op: 0.4 });
   return f;
 }
