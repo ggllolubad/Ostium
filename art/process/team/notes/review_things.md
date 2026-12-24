@@ -281,3 +281,96 @@ Gear: **Bone Dice** make cubes. **Salt Pouch** loose heap, grey shade inside it.
 Bandage of all **Tinctures**: off-white linen, looser turns, one end hanging. **Black Wick** no black core, darker violet. **Mourning Veil** sheer, ground seen through. **Frost Phial** spikes from the table side only, clear glass in the middle. **Shrine Candle Stub**, **Twin-Wick Candle** pooled wax with a sunk middle, flames on wicks. **Brine Jar** cloth lid smaller, brine and weed in view. **Toad-Stone** smooth brown stone, four claws. **Rime-Glass Lens** clear centre that magnifies the cloth, frost ferns from the rim. **Smelling Salts** two thirds of the size, mouth towards us. **Tithe Penny** worn dark silver. **Cartographer's Needle** seen from above, on a scrap of map with lines. **Knotted Cord** curves. **Wax Seal** cut face towards us with its sign, wax on it. **Reliquary** one gold. **Quicksilver** bright mirror beads, green glass bottle. **Tools** hammer, saw and chisel fanned out. **Wrecker's Lantern** glow with a gradient, pane in the roof's perspective. **Hair Shirt** bristles over all of it, soft folds. **Pry-Bar Tip** smooth flat forged claw, bright worn edge.
 
 **What must be kept:** the ink line and warm light are one family throughout; flasks, tools, food, bones, books and cords are strong; the skull, the hammer, the sceptre and the leather with its pockets would carry any shop.
+
+# Second grading, after the redraw (2026-12-23, evening)
+The 176 pictures of `solids_all.jpg` and `solids_gear.jpg` were cut free of names and icons, shuffled anew, and guessed into a file before the names were opened. **Less blind than the first time:** I now know the list of names and what I had asked for, so "right" is worth less than in the first table. The maker's notes were not read. "Half" stays below the mark, as before.
+
+| | A- | B+ | B | B- | C |
+|---|---|---|---|---|---|
+| 46 solids | 12 | 24 | 9 | 1 | 0 |
+| 12 gear | 6 | 4 | 2 | 0 | 0 |
+
+| Thing | Guess | Named | Before | Now | Worst fault left |
+|---|---|---|---|---|---|
+| Stilled Astrolabe Hand | broken astrolabe, frosted | right | C | **A-** | the hand's rivet could be larger |
+| Kindling Coal | glowing coal | right | C | **A-** | cracks glow on one face only |
+| Sundial Gnomon | broken sundial | right | C | **B+** | the fin stands off the edge of the plate instead of on it |
+| Cracked Prism | glass prism throwing a rainbow | right | C | **B+** | the glass is an opaque grey sheet; the rainbow is good |
+| Scrying Bowl | bowl of water with moon and face | right | C | **B+** | moon is a white blob, the face a loose line |
+| Charnel Lamp | skull with a candle in it | right | C | **B+** | chain is one black lump behind the ear |
+| Coffin Nail | bent nail with a splinter, or an arrow | half | C | **B** | the splinter is tied on like the feathers of an arrow; the shank is a smooth curve |
+| Bell Clapper | bell clapper or small mace on a ring | right | B- | **B+** | round dark dents on the bulb look like spots |
+| Glass-Blower's Pipe | stick with a blob of hot glass or honey | half | B- | **B** | still a short stick with an orange drop: honey dipper or match at real size |
+| Wineskin | sewn wineskin | right | B- | **B+** | loose red drop reads as a pin |
+| Steam Flask | copper steam bottle with valve | right | B- | **B+** | the puff of steam is a grey crumb |
+| Iron Hinge | iron hinge with its pin | right | B- | **B+** | leaf's fish-tail end is odd |
+| Kraken's Beak | two folded brown pads or a beak, with raw meat | half | B- | **B-** | two brown bananas in hide patches; largest thing on the sheet; no hooked tip closing over the lower half |
+| Moneylender's Scale | gold balance lying collapsed, with weights | right | B- | **B+** | weights are the same gold as the pans |
+| Smoked Glass | a small pan of brown broth; perhaps dark glass | half | B- | **B** | a pan of brown broth: soot bands run straight across, nothing seen through the glass |
+| Leech Jar | leeches in a jar | right | B- | **A-** | leeches a little stiff |
+| Hive Queen's Stinger | something brown and yellow in a test tube, an insect part | half | B- | **B** | brown sting on brown behind haze; only the yellow sac shows |
+| Pyre Tongs | tongs with a burning coal | right | B- | **B+** | dark spots in the small flame make a skull's face |
+| The Last Hour's Hand | clock hand | right | B- | **A-** | one small thing: vary the line |
+| Copper Coil | copper wire on a spool | right | B- | **A-** | the white spark is a star sticker |
+| Beggar's Bowl | cracked, stapled bowl with a coin | right | B- | **A-** | one small thing: vary the line |
+| Warding Salt | sack with a trail of salt | right | B- | **A-** | one small thing: vary the line |
+| Butcher's Hook | hook through raw meat | right | B- | **B+** | fat along the bottom reads as a slice of cake |
+| Wall Rivet | rivet through a stone slab | right | B- | **B+** | slab hovers over its crumbs |
+| Antler of the Torn Sky | antler | right | B- | **A-** | tines at equal distances |
+| Black Wick | (no guess written down beforehand) | - | B | **B+** | legs end in cut tubes |
+| Mourning Veil | black veil on a comb | right | B | **B+** | sheer now, but nearly gone on the dark cloth |
+| Frost Phial | ice-covered flask | right | B | **B+** | small; crystals sit on one end only |
+| Shrine Candle Stub | candle in a mug | right | B | **A-** | one small thing: vary the line |
+| Brine Jar | jar with a cloth lid, blue water | right | B | **B+** | lid is still a large pale disc |
+| Toad-Stone | polished brown stone or nut in claws, on a thong | right | B | **B+** | pores make it a little like a bun |
+| Rime-Glass Lens | frosted hand glass | right | B | **B+** | glass still opaque |
+| Tinctures | bandage, bottle, herb | right | B | **B** | bandage mended; the bottle's liquid now has a thick white top with red crumbs, like milk or snow |
+| Smelling Salts | jar of salts, spilled | right | B | **B+** | grey on grey at real size |
+| Tithe Penny | silver token on a cord | right | B | **B+** | a yellow corner on worn silver |
+| Cartographer's Needle | compass needle on a map | right | B | **A-** | one small thing: vary the line |
+| Knotted Cord | knotted cord | right | B | **A-** | one small thing: vary the line |
+| Tinctures, a few | bandage, two bottles, herb | right | B | **B** | the same white tops, twice |
+| Wax Seal | seal stamp and green wax | right | B | **A-** | one small thing: vary the line |
+| Reliquary of Bones | golden shrine with a skull | right | B | **B** | roof and front lie in one flat plane, ochre above, olive below; it lost its depth and grew too large |
+| Quicksilver | broken flask of quicksilver | right | B | **B+** | small beside the other flasks |
+| Tools | bundle of tools | right | B | **B** | still a knot: hammer reads, saw and chisel do not; four pale bars cross at one point |
+| Twin-Wick Candle | candle with two flames | right | B | **B+** | drips hang like fingers of a glove |
+| Wrecker's Lantern | green lantern | right | B | **B+** | flame is a faint outline in the green, so it seems unlit |
+| Hair Shirt | folded hairy shirt | right | B | **B+** | sleeves still stiff |
+| Pry-Bar Tip | a claw or thorned branch; perhaps a pry bar | half | B | **B** | two thin thorns on a round bent bar; a claw needs flat, broad prongs with a slot |
+| Pilgrim's Robes | folded robe with a pilgrim's hat | right | C | **B+** | hat takes up more room than the robe |
+| Padded Jack | quilted jacket, open | right | B- | **B** | collar stands off the shoulders on a thread; sleeves end in black points |
+| Coffin Nail (gear) | iron nail, bound, bloody tip | right | B- | **B+** | red tip looks dipped, a dagger at pocket size |
+| Shroud of the Drowned | cloth or scroll with a face printed on it | right | B- | **B+** | the face is drawn like a mask; the lower folds are a notepad's |
+| Philosopher's Still | glass still with receiver | right | B- | **A-** | one small thing: vary the line |
+| Grave Moss | gravestone with moss and red cups | right | B- | **A-** | one small thing: vary the line |
+| Bone Dice | dice and cup | right | B | **A-** | one small thing: vary the line |
+| Salt Pouch | pouch and spilled salt | right | B | **A-** | one small thing: vary the line |
+| Pearl of Saint Ysolde | glass orb or perfume ball in a gold cage, on a chain | half | B | **B** | a grey-white ball with a seam; no lustre, reads as a perfume or glass ball |
+| Brigandine | studded red coat | right | B | **B+** | hem still flares like a sack |
+| Brass Alembic | brass alembic | right | B | **A-** | one small thing: vary the line |
+| Thorned Mail | mail shirt with thorns | right | B | **A-** | one small thing: vary the line |
+| Rune of Thorns | rune stone, green | right | B | **B+** | sheet only; Hild's shelf not seen again |
+| Rune of the Eye | rune stone, violet | right | B | **B+** | sheet only; Hild's shelf not seen again |
+
+## Got worse through the shared changes
+| Thing | Before | Now | Why |
+|---|---|---|---|
+| Drowned King's Ring (gear) | A- | **B** | cut in two: one half pure gold, the other pure blue-green, with a hard seam |
+| The Drowned King's Signet | B+ | **B** | the same two halves |
+| Oilskin Coat | B+ | **B** | now speckled all over: moss or wool, no longer wet oilcloth |
+| Garden Simple | B+ | **B** | white cream on top of the green |
+| Acid Flask | A- | **B+** | the same white band above the acid; still passes |
+| Rusted Mace | A- | **B+** | lost its rust: plain dark iron; still passes |
+
+Better through them: Drowned Astrolabe, Thurible, Censer Chain, Field Kettle, Water-Clock, Ash Urn, Cracked Hourglass, Notched Hour-Candle, Salamander Ash; the flames, the loose salt and ash, and the three sizes work.
+
+## What is left to do, most worth first
+1. **Liquid in upright bottles** (Tinctures, Tinctures a few, Garden Simple, Acid Flask; the still slightly): the surface of the liquid is painted almost white and opaque. Give it the liquid's own colour, one step lighter, with a thin bright rim.
+2. **Verdigris on the two rings:** it now follows one half of the round. Put it in the hollows: under the bezel, inside the band, round the barnacles; about a quarter of the surface, soft edge.
+3. **Kraken's Beak:** black-brown horn in one colour, upper half hooked down over a shorter lower half, mouth a little open, thin torn rim of flesh; two thirds of its size.
+4. **Reliquary:** turn it a quarter so that a gable end shows; roof slopes away from us; one gold for both; last size step down.
+5. **Hive Queen's Stinger:** black barbed sting, clear glass without haze. **Smoked Glass:** the table must show through; soot as a cloud from one side, not bands. **Glass-Blower's Pipe:** pipe twice as long, a sagging hollow bubble as wide as a fist. **Coffin Nail (relic):** one hard bend, square edges, the splinter driven through by the nail, not across its end. **Pry-Bar Tip:** two flat broad prongs with a V slot, short piece of flat bar.
+6. **Tools:** untie them; hammer, saw and chisel side by side as in "Tools, plenty". **Padded Jack:** collar sewn to the shoulders, cuffs with openings. **Pearl:** warm to cool sheen, one soft light and a darker edge, straps half as wide. **Oilskin Coat:** large smooth wet lights along the folds instead of specks.
+7. **Rust** back on the Rusted Mace.
+8. **The new dark rim** under each thing runs round the lit side too, so on stone each thing wears a soot halo. Keep it on the shadow side and under touching points only.

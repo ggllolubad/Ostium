@@ -97,3 +97,32 @@ A leaf at a glance now, and the false road is gone.
 - **Silence (B+)**: ruler's star 1635,365 - 1845,570: a fifth smaller, without the white crumbs round it. Black sun 65,155 - 315,350: make it an eclipse with a thin rim, so the star is the only one. Hard grey flecks in the fur read as confetti.
 - **Pyre (B+)**: bring the black flame back on one stretch of the edge as charred thread with a dim violet glow; remove the violet scratch on the table 1885,965 - 1915,1000.
 - **Sky (B+)**: islands 40,195 - 460,310 and 1540,200 - 1880,300: hanging rock below the rim, as the small one 1335,205 - 1505,285 has. Cabbage clouds at the foot are one stamp four times.
+
+---
+# Third look (2026-12-23, sheets of 22:49)
+Asked: Coast, Barrow and Garden again; roads into the ruler's room, lantern and ruler pictures on all fifteen; whether any of the twelve got worse. The small changes listed above for the twelve were not checked one by one.
+
+**All fifteen now pass.** Coast **B+** (was B), Barrow **B+** (was B), Garden **B+** (was B). **None of the twelve got worse; their grades stand.** Ground noise is as before; where texture came back it stays well inside the target (sd: Baths 4.7, Foundry 1.9, Pyre 4.1).
+
+## Shared
+1. **Roads to the ruler: mended on all fifteen.** Every road reaches the throne in a soft curve; no dead end, no right angle, none through a name or behind a picture. Left over: two roads run into each other just before the throne, their dashes overlapping: Fleet 1640,600 - 1690,690; Rotmire 1645,605 - 1690,665; Foundry 1645,505 - 1690,600; Spire 1655,630 - 1710,690; Sky 1640,500 - 1695,570. Let them meet the room at points 25 px apart, or merge them into one.
+2. **Lantern: right now.** About 104 px. On dark maps the lit part reaches L 63 against 86 before, so the rings lead, and it is still found at once in the blurred picture. Left over: to a ring level with it on the left only a stub of red road shows (Foundry, Pits, Venom Spires, Garden, Pyre). Draw a link shorter than 30 px as one solid stroke, not a dash.
+3. **Ruler pictures: clean edges, an outline, no pixel steps.** The Coast's whale and the Pyre's saint read now. Still not readable: Hive Queen 1690,455 - 1820,575 (tail and wings show, no head to be found); fewer tones inside the body and a clear head. The Drowned King 1685,445 - 1815,560 is good enlarged; at real size king and arch run together a little.
+4. **Spots under the clouds**: 3-6 L now (were 8-19). Done. Long names in two lines are clear of the rim. Done.
+
+## Coast: B+
+Two different landmarks, a skeleton that is one, a cliff with beds of rock.
+1. Fire 1655,245 - 1715,312: a flat yellow tulip with an even outline. Tongues of flame, a glow on the men and the boat.
+2. Cliff 98,230 - 455,320 still begins with a ruled upright line at the left; let the rock run under the hoist.
+3. Sea arch 1350,185 - 1470,320 reads as a hut with a door: open the arch to the sky, no planks.
+
+## Barrow: B+
+The funeral reads at a glance and is the best small scene of the fifteen.
+1. Heads of three bearers are lost behind the coffin (540,905 - 800,1010): bend them out in front of it, as on the stumbling man.
+2. Ship grave 60,270 - 260,320 and ring of stones 1345,250 - 1560,320 are thin and small: they read as more gravestones. Half as large again; the ring as an oval seen from above.
+
+## Garden: B+
+A leaf now: uneven teeth, ribs that run through as dark furrows and are not taken for roads, starved deer, rotting flowers.
+1. Hole 1575,380 - 1620,415 lies where a road ends and looks like a room. Move holes out of the room field.
+2. Midrib changes at one point from a pale ridge to a dark furrow (100-150,650 and 1785,615). Fade over 150 px.
+3. Teeth along the right rim 1650,170 - 1890,560 are still small and even.
