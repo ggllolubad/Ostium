@@ -14,8 +14,9 @@ Then read this page, `art/process/GRADING.md`, and only the handover note of wha
 ## Done
 70 rooms, 290 foes, 68 events, church doors, Abbey, title, album; light on figures; interface pass, four window shapes, keyboard; fifteen maps (all pass the third review); vials and signs; satchel; coins by the price; every hero's own thing under the hand.
 
-**Look at this first: the two-player test fails** (`bash art/process/render/coop.sh <name>` as a `cmd` line on GitHub: host 7, guest 5 failures, the fight never ends in victory). It passed at 19:35 on 2026-12-23; the fight, the strip under the hands and the
-end-of-fight scene changed since. The release gate does not run it: add it.
+**State of 2026-12-24, 10:50.** The two-player test passes and is in the release gate (tools/run_tests.sh); single tests on GitHub: `cmd <name> bash art/process/render/tests.sh <name> <seconds> <test>...`. All 36 resting poses A-. Hands of causes 2 to 4 done.
+Rulers' things: the 18 of the last six worlds done. Weak = broken ring; old plates, old stage and unused signs deleted. Cole, today: Cellarium and Almonry "no notes, they look amazing"; inventory = idea B, everyone round the fire, gear on coloured cloths, things can be taken off and
+handed over, runes only at the forge; weapons seen in the hero's hands: likes it, asked about armour, not decided. In work: merchant (first view's arms), hands of cause 1, rulers' first half, floors, trophies' mockups, shops (three helpers), camp. Grades: grades/2026-12-24.tsv.
 
 ## Open: `art/process/handover/` (pictures in `pics/`)
 | What | Note | State |
