@@ -191,8 +191,12 @@ func _prose(text: String, r: Rect2, fs: int, col := INK) -> RichTextLabel:
 	return l
 
 ## Paragraphs set into `r`; what does not go in stands on the leaf's other side (`r2`), and a hand at the foot shows the way there.
-func _flow(paras: Array, r: Rect2, r2: Rect2, fs: int) -> void:
+func _flow(paras: Array, r: Rect2, r2: Rect2, fs: int, big := 0) -> void:
 	var l := _prose("\n".join(paras), r2 if over else r, fs)
+	while not over and fs < big and _tall_at(l, paras, fs + 1) <= r.size.y:      # a short page is written larger
+		fs += 1
+	if not over:
+		_tall_at(l, paras, fs)
 	var n := paras.size()
 	while n > 1 and _tall(l, paras.slice(0, n)) > r.size.y:
 		n -= 1
@@ -212,6 +216,11 @@ func _flow(paras: Array, r: Rect2, r2: Rect2, fs: int) -> void:
 	while not rest.is_empty() and rest[0] == "":
 		rest.pop_front()
 	l.text = "\n".join(rest if over else paras.slice(0, n))
+
+func _tall_at(l: RichTextLabel, p: Array, fs: int) -> float:
+	for k in ["normal_font_size", "italics_font_size", "bold_font_size"]:
+		l.add_theme_font_size_override(k, fs)
+	return _tall(l, p)
 
 func _tall(l: RichTextLabel, p: Array) -> float:
 	l.size = Vector2(l.size.x, 10)
@@ -292,7 +301,7 @@ func _page_bestiary() -> void:
 	var tall := 0.0              # what the account leaves free goes to the drawing
 	if not over:
 		var probe := _prose("", Rect2(r[0] + 4, 0, r[2] - 8, 10), 18)
-		tall = clampf(foot - 322 - 12 - _tall(probe, paras), 0.0, 96.0)
+		tall = clampf(foot - 322 - 40 - _tall(probe, paras), 0.0, 96.0)
 		probe.free()
 		_figure(k, d, Rect2(r[0], r[1] + 78, 240, 232 + tall))
 		var x: float = r[0] + 256
@@ -308,15 +317,18 @@ func _page_bestiary() -> void:
 			fx += 84
 		var lore: String = "[i]%s[/i]" % e.get("lore", "") if d >= 2 else "[i][color=#5a4030]Slay one, and Lucan can write what it is and what it does.[/color][/i]"
 		_prose(lore, Rect2(x, y + 66, w, 172), 19)
-	_flow(paras, Rect2(r[0] + 4, r[1] + 322 + tall, r[2] - 8, foot - 322 - tall - (0 if tall > 0.0 else 40)), Rect2(r[0] + 4, r[1] + 84, r[2] - 8, foot - 84 - 40), 18)
+	_flow(paras, Rect2(r[0] + 4, r[1] + 320 + tall, r[2] - 8, foot - 320 - tall - (0 if tall > 0.0 else 40)), Rect2(r[0] + 4, r[1] + 84, r[2] - 8, foot - 84 - 40), 18, 21)
 	if more:       # the hand takes a line of its own at the foot
 		_overleaf(r[1] + foot - 38)
 	if d >= 3:
 		var res: Dictionary = e.get("resist", {})
 		var parts := []
 		for el in res:
-			parts.append("%s %s" % [str(el).capitalize(), ("resists" if float(res[el]) < 1.0 else "suffers") if res[el] is float or res[el] is int else str(res[el])])
-		var c := _t("Courses: " + (", ".join(parts) if not parts.is_empty() else "no element troubles it more than another."), Vector2(r[0], r[1] + 626), Vector2(r[2], 46), 18, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+			var how := str(res[el])
+			if res[el] is float or res[el] is int:
+				how = "resist" if float(res[el]) < 1.0 else "weak"
+			parts.append(String({"resist": "it resists %s", "weak": "it is weak to %s", "immune": "%s does nothing"}.get(how, "%s: " + how)) % str(el).capitalize())
+		var c := _t("Courses: " + (("; ".join(parts) + ".") if not parts.is_empty() else "no element troubles it more than another."), Vector2(r[0], r[1] + 626), Vector2(r[2], 46), 18, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
 		c.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		c.add_theme_constant_override("line_spacing", -4)
 	else:
@@ -425,9 +437,38 @@ func _page_worlds() -> void:
 	_title(w.name, r)
 	_under("Act %s, %s" % [ROMAN[int(w.act) - 1], w.act_name], r)
 	_under("%s and %s · %s" % [str(w.pair[0]).capitalize(), str(w.pair[1]).capitalize(), w.conjunction], r, 66)
-	_prose("%s\n\n[color=#7a2a1a][i]The road: %s[/i][/color]" % [w.blurb, w.lead], Rect2(r[0] + 8, r[1] + 116, r[2] - 16, 430), 22)
+	_miniature("nave" if wk == "drowned" else String(w.rooms[0]), Rect2(r[0] + 6, r[1] + 106, r[2] - 12, 244))
+	_prose("%s\n\n[color=#7a2a1a][i]The road: %s[/i][/color]" % [w.blurb, w.lead], Rect2(r[0] + 8, r[1] + 368, r[2] - 16, 230), 21)
 	var rulers: Array = w.bosses.map(func(k): return Data.ENEMIES[k].name if Abbey.codex_depth(k) > 0 else "unrecorded")
-	_t(("Rulers: " if rulers.size() > 1 else "Ruler: ") + ", ".join(rulers), Vector2(r[0], r[1] + 590), Vector2(r[2], 60), 21, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+	_t(("Rulers: " if rulers.size() > 1 else "Ruler: ") + ", ".join(rulers), Vector2(r[0], r[1] + 606), Vector2(r[2], 60), 20, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+
+## The limner's small picture of a place, laid on the vellum in thin colour.
+func _miniature(room: String, r: Rect2) -> void:
+	var fp := "res://assets/art/hub/vistas/%s.webp" % room
+	if not ResourceLoader.exists(fp):
+		return
+	var tx: Texture2D = load(fp)
+	var at := AtlasTexture.new()
+	at.atlas = tx
+	var h := float(tx.get_height())
+	var w := h * r.size.x / r.size.y
+	at.region = Rect2((tx.get_width() - w) / 2.0, 0, w, h)
+	var t := TextureRect.new()
+	t.texture = at
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.position = r.position
+	t.size = r.size
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var m := ShaderMaterial.new()
+	m.shader = MINIATURE
+	m.set_shader_parameter("noise", UiFlair.NOISE)
+	var ts := tx.get_size()
+	m.set_shader_parameter("part", Vector4(at.region.position.x / ts.x, 0.0, at.region.size.x / ts.x, 1.0))
+	m.set_shader_parameter("size", r.size)
+	t.material = m
+	words.add_child(t)
+const MINIATURE := preload("res://shaders/codex_miniature.gdshader")
 
 func _page_truth() -> void:
 	var l := _lp()
@@ -444,7 +485,7 @@ func _page_truth() -> void:
 	var wk: String = sel.key
 	_title("Page %s" % ROMAN[ws.find(wk)], r)
 	if cl.has(wk):
-		_prose("[i]%s[/i]" % Abbey.A.pages[wk], Rect2(r[0] + 22, r[1] + 96, r[2] - 44, 520), 27)
+		_prose("[i]%s[/i]" % UiFlair.initial(Abbey.A.pages[wk], 58), Rect2(r[0] + 22, r[1] + 96, r[2] - 44, 520), 27)
 	else:
 		_quiet("The page is ruled and blank. Its Tooth is still out in the worlds.")
 
@@ -504,7 +545,7 @@ func _page_lessons() -> void:
 			parts.append("")
 		parts.append(s)
 	var box := Rect2(r[0] + 6, r[1] + 88, r[2] - 12, 486)
-	_flow(parts, box, box, 20)
+	_flow(parts, box, box, 20, 22)
 	_overleaf(r[1] + 578)
 	slip = {"name": "Play it again", "price": 0, "tip": "Plays the next time you reach it (a room, a screen, or a moment in a fight).", "cb": func(): Tutor.replay(id); act("It will play again the next time its moment comes.")}
 

@@ -6,7 +6,7 @@ const ACTS := {"guesthouse": ["price:1", "take", "bed:2", "bed:0"], "chapter": [
 	"almonry": ["price:1", "flask:2", "widen", "arm"],
 	"infirmarium": ["patient:903", "treat:broken_arm", "remedy:ease", "remedy:dread", "remedy:mend"],
 	"sacristy": ["relic:rl_hourglass", "relic:rl_salt_crown", "price:0"],
-	"scriptorium": ["@300,264", "slip", "@300,384", "tab:ledger", "@300,316", "next", "tab:worlds", "@300,264", "tab:truth", "@300,264", "tab:chronicle", "tab:lessons", "@300,300", "tab:bestiary", "@300,264"]}
+	"scriptorium": ["@300,264", "slip", "@300,384", "tab:ledger", "@300,316", "next", "tab:worlds", "@300,264", "tab:truth", "@300,264", "tab:chronicle", "tab:lessons", "@300,300", "tab:bestiary", "!foe:burning_lung", "~over the leaf", "album"]}
 var out := ""
 var m
 var hub: Hub
@@ -112,6 +112,7 @@ func _codex(d: Dictionary) -> void:
 		if i % 5 != 4:
 			d.codex.foes[ks[i]] = [5 - i % 4, (3 if i == 1 else i % 3)]
 	d.codex.foes[ks[0]] = [3, 1]
+	d.codex.foes["burning_lung"] = [6, 4]
 	for id in Data.CARDS.keys().slice(0, 60):
 		d.codex.cards.append(id)
 
@@ -146,6 +147,9 @@ func click() -> void:
 		await fr(2)
 
 func at(k: String) -> Vector2:
+	if k.begins_with("!"):       # an entry of the Codex, opened for it
+		hub.panel.choose({"kind": k.substr(1).get_slice(":", 0), "key": k.get_slice(":", 1)})
+		return Vector2(800, 700)
 	if k.begins_with("@"):       # a place on the stage
 		return Vector2(float(k.substr(1).get_slice(",", 0)), float(k.get_slice(",", 1)))
 	if k.begins_with("~"):

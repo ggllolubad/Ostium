@@ -12,7 +12,7 @@ cam = {k: round(float(v), 5) for k, v in c.items()}
 room = dict(cx=-0.05, cz=0.75, E=1.65, ph=0.0, FL=860, HZ=530, th=0.045 * float(np.sin(0.6)))
 mid = {k: round(float(v), 6) for k, v in tc.between(tc.Cam(**room), tc.Cam(**cam), .5).items()}
 B = dict(gutter=674, x0=100, x1=1248, y0=146, y1=878)      # the leaves as they are seen; the boards stand out past them
-J = dict(shop='scriptorium', camera=cam, room=room, mid=mid, top=round(float(o(.5)[1]), 4), slope=SL, title=[40, 942, 560, 44], says=[742, 8, 352, 56], back=[675, 938, 250, 50],
+J = dict(shop='scriptorium', camera=cam, room=room, mid=mid, top=round(float(o(.5)[1]), 4), slope=SL, title=[40, 942, 560, 44], says=[764, 8, 334, 56], back=[675, 938, 250, 50],
     dish=[1474, 258], count=[1394, 348, 160, 30], till=[1296, 62], book=B,
     left=[134, 172, 498, 672], right=[718, 172, 498, 672],
     tabs=dict(y=[192, 296, 400, 504, 608, 712], h=62, w=100, on=112),
