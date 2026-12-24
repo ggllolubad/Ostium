@@ -6,14 +6,10 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd sac_still python3 art/abbey_mock/ink3/table_sacristy.py still
-cmd sac_room python3 art/abbey_mock/ink3/table_sacristy.py room
-cmd sac_things python3 art/abbey_mock/ink3/table_sacristy.py things
-cmd sac_itA python3 art/abbey_mock/ink3/table_sacristy.py items relic
-cmd sac_itB python3 art/abbey_mock/ink3/table_sacristy.py items room_relic
-cmd sac_itC python3 art/abbey_mock/ink3/table_sacristy.py items mid_relic
-cmd sac_itD python3 art/abbey_mock/ink3/table_sacristy.py items tooth,room_tooth,mid_tooth
-cmd sac_flow python3 art/abbey_mock/ink3/table_sacristy.py flow
-cmd sac_mv1 python3 art/abbey_mock/ink3/table_sacristy.py move 1 8
-cmd sac_mv2 python3 art/abbey_mock/ink3/table_sacristy.py move 9 16
-cmd sac_mv3 python3 art/abbey_mock/ink3/table_sacristy.py move 17 24
+cmd campf0 python3 tools/art/camp_rooms.py nave barrow_mound
+cmd campf1 python3 tools/art/camp_rooms.py crypt_vault rime_hall
+cmd campe2 python3 tools/art/camp_rooms.py --draft --out /tmp/shots/campe foundry_floor foundry_mould baths_cistern baths_furnace rime_crevasse pits_shaft pits_chapel
+cmd campe3 python3 tools/art/camp_rooms.py --draft --out /tmp/shots/campe pyre_stake pyre_crypt spire_top spire_stair fleet_deck fleet_hold barrow_tomb
+cmd campe4 python3 tools/art/camp_rooms.py --draft --out /tmp/shots/campe silence_camp silence_shrine coast_cliffs coast_cove hive_road hive_brood
+cmd campe5 python3 tools/art/camp_rooms.py --draft --out /tmp/shots/campe sky_ruins sky_choir mire_bog mire_hut garden_grove garden_walk
+cmd campset JOBS=3 python3 tools/art/camp_set.py --px 1.0 --out /tmp/shots/campset
