@@ -108,6 +108,7 @@ func _client() -> void:
 	await _watch("guest_prepare_fast", func(): m.coop.suggest("shape:delve", "The Delve"), 4)
 	m.coop.suggest("shape:road", "The Long Road")
 	ok(await _wait(func(): return m.coop.in_run and not Run.r.is_empty() and not ui.tags.is_empty(), 400.0), "goes down")
+	await _secs(3.0)   # the chart is reported to the host before this machine changes it
 	_make_event()
 	ok(await _wait(func(): return ui.tags.any(func(t): return String(t).begins_with("btn:")) and not ui.tags.any(func(t): return String(t).begins_with("node:")), 400.0), "stands before the event")
 	await _secs(3.0)
