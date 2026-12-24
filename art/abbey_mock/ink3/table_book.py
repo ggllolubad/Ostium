@@ -72,7 +72,7 @@ def geo_mix(a, b, t): return '#%02x%02x%02x' % tuple(int(round(int(a[i:i + 2], 1
 
 
 def line(s, d, u, v, r=.00050):
-    n = 60; a, b = np.linspace(u[0], u[1], n), np.linspace(v[0], v[1], n); x, y, z = s.page(d, a, b, .0013); return tube(np.stack([x + 0 * z, y + 0 * z, z + 0 * x], 1), r, 3)
+    n = 60; a, b = np.linspace(u[0], u[1], n), np.linspace(v[0], v[1], n); x, y, z = s.page(d, a, b, .0019); return tube(np.stack([x + 0 * z, y + 0 * z, z + 0 * x], 1), r, 3)
 
 
 def closed(S, o, w, h, t, c='#4a1e1a', ry=0.0, seed=1, bt=.0052, sq=.006, edge=('#ad9c72', '#7e6d4a'), tool='#a8843c', dev='cross', clasps=True, cords=4):
