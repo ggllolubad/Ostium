@@ -153,3 +153,29 @@ spoil_barrow_king	ruler's thing	B	1	crown seen from its edge: a spiked club
 spoil_powder_mill	ruler's thing	B	1	reads as an open hearth
 spoil_rat_king	ruler's thing	B	1	guts with brooms
 spoil_the_shrouds	ruler's thing	B	1	Father Christmas's cap
+rest_alchemist	character (rest)	A-	2	-
+rest_alchemist__plaguewright	character (rest)	A-	2	slit over the belly
+rest_alchemist__apothecary	character (rest)	A-	2	far trouser leg in splinters
+rest_alchemist__transmuter	character (rest)	A-	2	eye reads as shut
+spoil_shattered_god	ruler's thing	B+	1	thin at played size
+spoil_fourfold_beast	ruler's thing	B+	1	shine in blotches
+spoil_hive_queen	ruler's thing	B+	1	slime smooth jelly, green peas
+spoil_procession	ruler's thing	B+	1	comb reads as oysters
+choirboy	character (hands)	A-	3	far wrist melts into the near thumb
+stilt_hall	character (hands)	A-	3	-
+ship_breaker	character (hands)	A-	2	olive patch round the hand
+skald	character (hands)	A-	2	finger tips one drawing
+powder_ogre	character (hands)	A-	2	-
+galvanic_beetle	character (hands)	A-	2	eye like a coffee bean
+pump_mule	character (hands)	A-	2	tufts in even teeth
+spoil_lady_of_the_bower	ruler's thing	A-	1	stones like ping-pong balls
+spoil_last_hour	ruler's thing	A-	1	icicles hang from a lying dial
+spoil_confessor	ruler's thing	B+	1	blank squared beams behind
+spoil_stilled_college	ruler's thing	B+	1	cap a thin square board
+spoil_great_refractor	ruler's thing	B+	1	glass one flat mint colour
+spoil_cicada	ruler's thing	B	2	husk's lip comes through the wing
+rest_bulwark__last_bastion	character (rest)	A-	3	forearm one plain plate
+rest_hexweaver__pactbound	character (rest)	A-	3	-
+rest_vessel__hearth	character (rest)	A-	3	-
+rest_vessel__mouth	character (rest)	A-	3	-
+rest_bulwark__ironwarden	character (rest)	A-	3	frost like pebbles
