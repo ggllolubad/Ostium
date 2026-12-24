@@ -58,7 +58,9 @@ FACES = np.array([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, -1], [0, 
 def bake(room, d):
     L = look(room); g = L["gamma"]; hf = d["hf"]; sun, fill, amb = rgb(L["sun"]), rgb(L["fill"]), rgb(L["amb"]) * L["ambk"]; S = hf[8:11]; P = d["plane"]; ny, nx = P.shape[:2]
     # what each ray sees, in the pen's colours
-    G = d["gather"]; al, sn, I, C, ao, em, ff, gv, t = G[..., 1:4], G[..., 4], G[..., 5], G[..., 6:9], G[..., 9], G[..., 10], G[..., 11], G[..., 12:15], G[..., 15]
+    G = d["gather"]; odd = ~np.isfinite(G).all(-1)   # a painted sky is made for the look ahead: asked exactly sideways some divide by nothing. Such a ray sees what the others see of it
+    if odd.any(): sky_ = ~odd & (G[..., 0] == 2); G = G.copy(); G[odd] = G[sky_].mean(0) if sky_.any() else 0; G[odd, 0] = 2 if sky_.any() else 0
+    al, sn, I, C, ao, em, ff, gv, t = G[..., 1:4], G[..., 4], G[..., 5], G[..., 6:9], G[..., 9], G[..., 10], G[..., 11], G[..., 12:15], G[..., 15]
     a, b, c = L["sunk"] * sn, L["lampk"] * I, L["fillk"] * ff * (.35 + .65 * ao); w = a + b + c + 1e-6; col = (a[..., None] * sun + b[..., None] * C + c[..., None] * fill) / w[..., None]
     K = lit_to_k(L, w * (.45 + .55 * ao), col, amb * (.35 + .65 * ao[..., None])); see = np.where(em[..., None] > 0, al * (1 + em[..., None]), al * K) + np.clip(gv, 0, 2) * L["glow"] * .9
     D = d["dirs"]; miss = G[..., 0] == 0; up = D[:, 1] > .6; hit = G[..., 0]; outdoor = float((hit[..., up] != 1).mean()) > .5
@@ -156,6 +158,7 @@ def bake(room, d):
     out["src"] = dict(sun=[round(float(v), 3) for v in S], sunk=L["sunk"], lampk=L["lampk"], lamps=[[round(float(v), 2) for v in q[:6]] + [int(q[8])] for q in d["lamps"]], at=[[u, *[round(float(v), 3) for v in d["reach"][int(u / 1480 * nx)]]] for u in PLACES])
     A4 = lambda c, al_=None: np.concatenate([c, np.ones(c.shape[:2] + (1,)) if al_ is None else al_[..., None]], -1)
     tiles = [A4(r), A4(l), A4(u), A4(dn), A4(fr), A4(back), A4(np.stack([q[..., 0], q[..., 1], sv], -1)), A4(air, aa)]
+    assert all(np.isfinite(t_).all() for t_ in tiles) and np.isfinite(floor).all(), "broken numbers"
     out["tex"] = pack(np.concatenate(tiles, 0)); out["floor"] = pack(floor); out["front"] = base64.b64encode(cv2.imencode(".png", (a * 255 + .5).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 9])[1]).decode()
     return out, dict(Eb=Eb, around=around, K=Kf, air=air, aa=aa, back=back, lean=q, front=a, floor=floor, A=A, sv=sv)
 
