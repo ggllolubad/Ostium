@@ -15,8 +15,8 @@ from kit import model, turned, split
 A = np.array; ARGS = sys.argv[1:]; opt = lambda k, d: (ARGS.pop(ARGS.index(k) + 1), ARGS.remove(k))[0] if k in ARGS else d
 PX = float(opt('--px', 2.0)); OUT = opt('--out', os.path.join(R, 'assets/art/camp/set')); os.makedirs(OUT, exist_ok=True)
 FAR = dict(cx=0.0, cz=0.0, E=1.30, HZ=395.0, FL=1150.0, th=0.0, ph=.25); NEAR = dict(cx=0.0, cz=2.12, E=1.4256, HZ=500.0, FL=1400.0, th=0.0, ph=1.10); FIRE = (0.0, 0.0, 4.02)
-LIGHT = dict(lamps=[[[0, .50, 3.86], '#ff9a4a', 1.55, .10, .9], [[0, 1.9, 2.9], '#ffb572', 1.55, .12, .5], [[0, 1.7, .3], '#ffd0a0', .42, .15, .3]], amb=[.040, .043, .050], expo=1.35, vig=0.0, focus=[0, 0])
-LNEAR = dict(lamps=[[[0, .95, 4.0], '#ff9a4a', 2.3, .16, .55], [[.5, 1.7, 2.2], '#ffc890', .95, .20, .4]], amb=[.055, .056, .060], expo=1.30, vig=0.0, focus=[0, 0])
+LIGHT = dict(lamps=[[[0, .46, 3.80], '#ff9a4a', 2.1, .10, .9], [[0, 1.9, 2.9], '#ffb572', 1.35, .12, .5], [[0, 1.7, .3], '#ffd0a0', .42, .15, .3]], amb=[.040, .043, .050], expo=1.35, vig=0.0, focus=[0, 0])
+LNEAR = dict(lamps=[[[0, .80, 3.95], '#ff9a4a', 3.4, .14, .60], [[.5, 1.7, 2.2], '#ffc890', .95, .20, .4]], amb=[.055, .056, .060], expo=1.30, vig=0.0, focus=[0, 0])
 W2 = lambda s, a: (lambda x, z: a * (1 + geo.fbm(np.stack([x * 4, z * 5, 0 * x], -1), s, 2)))
 BX, Z0, Z1 = 1.60, 1.40, 3.56          # the blanket: half its width, its near and far edge
 
@@ -35,8 +35,8 @@ def scene(cam, L, seed=5):
 def rise(x, z):
     """how it lies: long soft folds pulled from the corners, a few sharp ones where somebody sat, trodden flat in the middle"""
     f = W2(9, .005)(x, z)
-    for a, b, k, w in ((-1.02, .10, .013, .030), (-.33, -.07, .007, .040), (.62, .12, .010, .030), (1.22, -.09, .012, .026)): f = f + k * np.exp(-((x - a - b * (z - 2.4) - .035 * np.sin(z * 4 + a * 9)) / w) ** 2) * (.35 + .65 * np.abs(np.sin(z * 1.7 + a * 3)))
-    for a, b, k, w in ((1.86, .05, .011, .030), (3.12, -.04, .010, .034)): f = f + k * np.exp(-((z - a - b * x - .03 * np.sin(x * 3 + a)) / w) ** 2) * (.3 + .7 * np.abs(np.sin(x * 1.3 + a)))
+    for a, b, k, w in ((-1.02, .10, .026, .034), (-.33, -.07, .014, .044), (.62, .12, .020, .034), (1.22, -.09, .024, .030)): f = f + k * np.exp(-((x - a - b * (z - 2.4) - .035 * np.sin(z * 4 + a * 9)) / w) ** 2) * (.35 + .65 * np.abs(np.sin(z * 1.7 + a * 3)))
+    for a, b, k, w in ((1.86, .05, .020, .034), (3.12, -.04, .019, .038)): f = f + k * np.exp(-((z - a - b * x - .03 * np.sin(x * 3 + a)) / w) ** 2) * (.3 + .7 * np.abs(np.sin(x * 1.3 + a)))
     return f
 
 
@@ -48,7 +48,8 @@ def blanket(S):
     S.add(tk.sheet(tk.ragged(rect(-BX, Z0, BX, Z1), .03, .012, 11), .002, .009, rise, .026, 5, .012), 'cloth', *lo, (0, 520, .3, .10), shine=.02)
     for s in (-1, 1):      # woven bands across both ends, dark threads beside them
         for a, w, c in ((1.235, .070, hi), (1.125, .012, ('#26211f', '#161312')), (1.345, .012, ('#26211f', '#161312')), (1.045, .022, ('#7d6a48', '#544630'))):
-            S.add(tk.sheet(tk.ragged(rect(s * a - w, Z0 + .008, s * a + w, Z1 - .008), .03, .0022, int(a * 90) + 7 * s), .0128, .0014, rise, .026, 6), 'cloth', *c, (0, 520, .3, .08), shine=.02)
+            z = np.arange(Z0 + .010, Z1 - .006, .024); q = rng(int(a * 90) + 7 * s); n = lambda: np.cumsum(q.normal(size=len(z))) * .0007; S.add(tk.sheet(np.concatenate([np.stack([s * a - w + n(), z], 1), np.stack([s * a + w + n(), z], 1)[::-1]]), .0128, .0014, rise, .026, 6), 'cloth', *c, (0, 520, .3, .08), shine=.02, ink=.45)
+        L = [tk.sheet(A([(s * 1.235 - .034, z), (s * 1.235, z - .043), (s * 1.235 + .034, z), (s * 1.235, z + .043)]), .0185, .0010, rise, .02, 3) for z in np.arange(Z0 + .12, Z1 - .08, .152)]; S.add(add(L), 'cloth', '#94804f', '#665534', (0, 520, .3, .10), shine=.02, ink=.4)      # lozenges woven into the band
         r = rng(40 + s); L = []      # its fringe: knotted cords, some gone
         for z in np.arange(Z0 + .03, Z1 - .02, .034):
             if r.random() < .07: continue
@@ -64,7 +65,7 @@ def stones():
     r = rng(12); out = []
     for i in range(11):
         a = i / 11 * 2 * np.pi + r.normal() * .06; q = .335 + r.normal() * .012; w, h, d = r.uniform(.150, .190), r.uniform(.088, .128), r.uniform(.105, .130)
-        m = ball(w / 2, h / 2, d / 2, 22, .10, 60 + i, .30); roughen(m, .010, 9, 70 + i, 3); roughen(m, .0022, 46, 90 + i, 2); m.crease = .55; m = m.rot('y', -np.degrees(a) + 90 + r.normal() * 8).rot('x', r.normal() * 5).move(np.cos(a) * q, h * .40, np.sin(a) * q); out.append((np.sin(a), m, i))
+        m = ball(w / 2, h / 2, d / 2, 24, .010, 60 + i, .30); roughen(m, .020, 8, 70 + i, 2); roughen(m, .0022, 46, 90 + i, 2); m.crease = .55; m = m.rot('y', -np.degrees(a) + 90 + r.normal() * 8).rot('x', r.normal() * 5).move(np.cos(a) * q, h * .40, np.sin(a) * q); out.append((np.sin(a), m, i))
     return out
 
 
@@ -77,7 +78,7 @@ def hearth(b, part):
             P = smooth_path([(x0, y0, z0), ((x0 + x1) / 2, (y0 + y1) / 2 + .006, (z0 + z1) / 2 + .008), (x1, y1, z1)], 9); m = tube(P, np.linspace(r0, r0 * .82, len(P)), 13); roughen(m, .007, 16, int(abs(x0) * 900) + 3, 3); u = lambda v: np.hypot(v[..., 0], v[..., 2]) - .165 + .03 * np.sin(v[..., 0] * 60)
             f = split(m, u); b.add(f[0], 'wood', '#241a16', '#0f0b0a', (2.0, 0, .3, .2), shine=.10, ink=.8); b.wood(f[1], ('#5a4632', '#3c2c1e'))
         L = []
-        for i in range(34): a, q, k = r.uniform(0, 6.28), .19 * np.sqrt(r.random()), r.uniform(.010, .021); m = ball(k * 1.3, k * .8, k, 7, .25, i); L.append(m.move(np.cos(a) * q, .030 + .035 * np.exp(-q * q / .02) + k * .4, np.sin(a) * q))
+        for i in range(34): a, q, k = r.uniform(0, 6.28), .19 * np.sqrt(r.random()), r.uniform(.010, .021); m = ball(k * 1.3, k * .8, k, 8, .003, i); L.append(m.move(np.cos(a) * q, .030 + .035 * np.exp(-q * q / .02) + k * .4, np.sin(a) * q))
         b.glow(add(L[:16]), '#ff7a24', 1.5); b.glow(add(L[16:27]), '#e8480f', 1.1); b.add(add(L[27:]), 'stone', '#2a2422', '#161211', (0, .6, 0), shine=0)
     for s, m, i in stones():
         if (s > -.30) == (part == 'back'): c = (('#6d6a66', '#47433f'), ('#5f5e60', '#3e3c3e'), ('#756c60', '#4c443b'))[i % 3]; b.add(m, 'stone', c[0], c[1], (0, .9, 0), shine=.10)
@@ -97,7 +98,7 @@ def bedroll(b):
         t = np.linspace(0, 1, 80); a = t * 4.4 * 2 * np.pi; r = .010 + .072 * t; b.cord(tube(np.stack([0 * t + s * (.311 + .004 * np.cos(a * .5)), .100 + np.cos(a) * r, np.sin(a) * r], 1), .0044, 6), ('#532923', '#2c1714'))
         q = s * .17; b.leather(turned([(.1035, q - .016), (.1105, q - .014), (.1105, q + .014), (.1035, q + .016)], .100, 34), ('#5a3a22', '#38220f')); b.brass(kit.buckle((q, 0, -.030), .214, .021), .2)
         P = [(q + .004, .205, -.055), (q + .008, .165, -.100), (q + .012, .100, -.119), (q + .016, .052, -.112)]; b.leather(tube(smooth_path(P, 6), .0068, 6), ('#5a3a22', '#38220f'))
-    m = ball(.105, .034, .080, 26, 0, 3, .25); roughen(m, .006, 14, 8, 2); b.cloth(m.rot('z', 4).move(-.02, .222, .012), ('#9a8c6c', '#6a5e46'))      # a folded shirt for a pillow, under the strap's end
+    m = ball(.105, .034, .080, 26, .004, 3, .25); roughen(m, .006, 14, 8, 2); b.cloth(m.rot('z', 4).move(-.02, .222, .012), ('#9a8c6c', '#6a5e46'))      # a folded shirt for a pillow, under the strap's end
 
 
 @model('whetstone', turn=-14)
