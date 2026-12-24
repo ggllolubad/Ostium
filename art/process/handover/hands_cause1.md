@@ -2,9 +2,8 @@
 The check itself: `hands.md`. Causes 2 to 4: `hands_cause2to4.md` (another helper).
 
 ## State: all 41 figures of the list are drawn anew, A and B
-Reviewer (his answers: /home/claude/team/review/hands1.md, on that machine only): barrow_thane A-. Batch 1 (27 figures): 22 passed at A-, 5 came back at B+ (fleet_marine f, deck_hand n f, frozen_whaler f, obsidian_maiden n, ephemeris_clerk n) and are mended.
-Batch 2: those five again, and wind_seller, icewed_captain, stopped_pilgrim, horologist, drowned_drummer, strand_wife, steam_wraith, berserker, barrow_king, gravedigger, the_swollen, capstan_gang, the_shrouds, the_broadside, last_prize.
-See the end of this page for what still waits.
+Reviewer: 39 passed at A- (three batches, 10:50 to 12:58). the_shrouds and the_broadside came back once more (thumbs of the hanging hands; the rammer's far arm) and are mended: see the last line of this page for their grade.
+Small things he left, not hands or not ours: snow_house_builder's round hole in the ice block reads as an eye; one pike's blade in last_prize lies across another man's hand; the capstan's fiddler bows with his left hand.
 
 ## The functions: `art/party/worlds/kit_fist.js` (the old `fist()` is untouched; good figures go on using it)
 - `regrasp(f, [W, c, a, s, opts], W, c, ha, s, C, o)`: the new hand in place of an old `fist()`; the first list is the old call, so that the figure's chance numbers stay as they were. `grasp` draws only the hand. `ha` points toward the THUMB's end of the haft.
@@ -14,13 +13,16 @@ See the end of this page for what still waits.
   Bare arm: nothing to do, it runs over into the arm (`o.fade` 0.3; `o.arm` how broad, `o.back` how far it stays whole). Hand drawn before the sleeve: `fade: 0`.
 - `bar(c, a, s, o)`: the same as a `hand_n:` of a sailor (kit_fleet_men, kit_coast2); `o.old: [c, a, s]` when you moved it.
 - `openPalm`, `openBack`: `hand()` of kit_rime2 with a thumb that grows out of the wrist. `aside(f, draw, was)`: draw anything new with its own chance numbers.
-- Check: `node rc.js <file>` (in my scratch; ten lines: build the old and the new script, compare the next three `f.r()`) says whether anything else in the figure can have moved.
+- `openArm(a, l, o)`: the open hand of a sailor (`hand_n: open(...)`), thumb and web in one skin with the back of the hand (`web: true` in `openBack`), wrist run into the arm.
+- `pin(f, n, draw)`: when joints or a whole arm move, the drawing uses other amounts of chance numbers and frost and ice elsewhere change. Count n once in the old script, then everything after it stays as it was.
+- Check: `art/process/team/chance_check.js <old script> <file in worlds, without .js>` builds both and compares the next numbers: 'same' means nothing else in the figure can have moved.
 
 ## Drafts
 - On GitHub: `render 'cmd x1 NODE_PATH=$(npm root -g) node art/process/team/hand_crops.js /tmp/shots/x1 600 wrecker cragsman'`: every hand of a figure, large, 3 minutes. Finals: `figures --px 1.5 <key>`; look with `hands_sheet.py <out> --single <key>`.
-- `render_rig.js`: pages were 18000 wide for the coast's figures (a half-plane inside a clip), an hour each; now at most 400 beyond the canvas, 3 minutes.
+- `render_rig.js`: pages were 18000 wide for the coast's figures (a half-plane inside a clip), an hour each; now at most 1300 beyond the canvas (the Wind-Seller's cord needs 700).
 
 ## Traps
-- A turned rest grip changes every blow: look at the pose strip (done for jotun_thane, mead_bearer, barrow_thane, icewed_captain, the_swollen: all hold).
+- A turned rest grip changes every blow: look at the pose strip (done for jotun_thane, mead_bearer, barrow_thane, icewed_captain, the_swollen, horologist, ephemeris_clerk, the_shrouds, the_broadside: all hold).
+- What is held turns about its own joint: `f.joint('cane', ...)` must lie IN the fist, not at the wrist, else it leaves the hand in the big blows (it did, with cane and quill).
 - Creases, veins and dirt drawn for the OLD wrist lie across the new one: look for strokes on the forearm's bone near W.
 - Folded arms in kit_* `man()`: the upper sleeve covers the forearm; draw cuff and forearm once more in front (the_broadside, gunner 1).
