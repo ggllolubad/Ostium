@@ -26,7 +26,7 @@ def empty(S, x, y, lit=False, w=56, h=42):
 
 def bundles(S):
     """what is not to be handed out now stays packed: the stores in a sack, the relics in their box, the belt over it. Press one and it is laid out"""
-    c = C.at(212, 928, 0); pr.sack(S, c[0], .016, c[2], h=.19, w=.085, seed=4, ry=12); c = C.at(1385, 920, 0); b = kit.B(); W, H, D = .25, .105, .15; n = len(b.parts)
+    c = C.at(212, 928, 0); pr.sack(S, c[0], .016, c[2], h=.14, w=.066, seed=4, ry=12); c = C.at(1385, 920, 0); b = kit.B(); W, H, D = .25, .105, .15; n = len(b.parts)
     b.wood(rbox(W, H, D, .008, (10, 4, 6), .004, 3).move(0, H / 2, 0), ('#5e4228', '#3e2b1b')); b.wood(rbox(W * 1.04, .034, D * 1.05, .010, (10, 2, 6), .004, 4).move(0, H + .017, 0), ('#6a4a2c', '#46301c'))
     for x in (-.082, .082): b.iron(add([rbox(.020, H + .040, .006, .002).move(x, (H + .038) / 2, -D / 2 - .006), rbox(.020, .006, D * 1.08, .002).move(x, H + .036, 0)]), .3)
     b.iron(rbox(.036, .044, .010, .004).move(0, H - .012, -D / 2 - .008), .15)
@@ -56,13 +56,13 @@ def picture(state, sc):
     z = np.asarray(bg, np.float32); y, x = np.mgrid[0:z.shape[0], 0:z.shape[1]] / sc; d = np.hypot((x - 800) / 620, (y - 440) / 400); k = 1 - .60 * np.clip((d - .30) / .9, 0, 1); bg = Image.fromarray(np.clip(z * k[..., None], 0, 255).astype(np.uint8)); F = (800, 430)
     for key, xx, yy, fl in (('bulwark', 206, 450, False), ('hexweaver', 540, 438, False), ('vessel', 1066, 440, True), ('duelist', 1398, 450, True)):
         up = eq and key == 'duelist'; st = 1.45 if not eq else (2.4 if up else .55)
-        if up: f, _ = posed('duelist', 'upperarm_n=30,forearm_n=-52,hand_n=-10,upperarm_f=-128,forearm_f=70,thigh_f=-14,thigh_n=16,shin_f=6,shin_n=-8', skip=('rapier', 'dagger')); figure(bg, f, 1400, yy + 4, .48, True, F, power=st, reach=420, amb=(.13, .15, .18))
+        if up: f, _ = posed('duelist', 'upperarm_n=8,forearm_n=-40,hand_n=-4,upperarm_f=-128,forearm_f=70,thigh_f=-14,thigh_n=16,shin_f=6,shin_n=-8', skip=('rapier', 'dagger')); figure(bg, f, 1400, yy + 4, .48, True, F, power=st, reach=420, amb=(.13, .15, .18))
         else: figure(bg, 'rest_' + key, xx, yy, .64, fl, F, power=st, reach=420, rim=1.1 if not eq else .4, amb=(.12, .14, .17) if not eq else (.06, .07, .09))
     S = build(state); im = over(bg, S, sc, spp=1.5 if sc > 1 else .6)
     if eq:
         im = dim(im, ((1406, 620, 215, 230), (1400, 330, 190, 260), (1010, 880, 420, 130), (800, 720, 190, 180)), .42); g = cut(CAM, LIGHT, 'w_stormglass_blade', (1100, 900), .06, .34)
-        for dx, dy, a, an, k in ((-170, -14, .30, 4, .95), (-40, -30, .42, 12, 1.0), (50, -44, .5, 28, 1.0)): im = ghost(im, g, dx, dy, a, blur=34, ang=an, k=k)
-        im = ghost(im, g, 132, -58, 1.0, k=1.12, tint=(1.12, 1.1, 1.05))
+        for dx, dy, a, an, k in ((-150, 30, .30, 0, .95), (-40, 22, .42, 6, 1.0), (50, 4, .5, 20, 1.0)): im = ghost(im, g, dx, dy, a, blur=34, ang=an, k=k)
+        im = ghost(im, g, 128, -22, 1.0, k=1.12, tint=(1.12, 1.1, 1.05))
     return im
 
 

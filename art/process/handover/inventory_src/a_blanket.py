@@ -40,7 +40,8 @@ def place(S, k, lit=False):
 
 def pouch(S, x, y, rune=None, k=1.0):
     """a socket: a little leather keeper sewn to the cloth beside the thing; the rune stone is thrust into it"""
-    q = P((x - 25 * k, y - 22 * k), (x + 25 * k, y - 24 * k), (x + 27 * k, y + 26 * k), (x - 27 * k, y + 28 * k)); S.add(tk.sheet(tk.ragged(q, .008, .001, int(x)), TOP + .007, .003, lambda a, b: 0 * a + .001, .008, 4, .002), 'leather', '#5a3a22', '#3a2416', shine=.15); S.add(tk.stitches(np.concatenate([q * .86 + q.mean(0) * .14, (q * .86 + q.mean(0) * .14)[:1]]), TOP + .013, .007, .005, .0010), 'straw', '#a8925e', ink=.3)
+    S.add(tk.sheet(tk.ragged(P((x - 34 * k, y - 32 * k), (x + 34 * k, y - 33 * k), (x + 36 * k, y + 36 * k), (x - 36 * k, y + 37 * k)), .012, .0008, int(x) + 3), TOP + .004, .002, lambda a, b: 0 * a, .010, 4, .001), 'cloth', '#33402c', '#222c1e', (0, 620, .1, .05), shine=.02) if k < 1 else None
+    q = P((x - 25 * k, y - 22 * k), (x + 25 * k, y - 24 * k), (x + 27 * k, y + 26 * k), (x - 27 * k, y + 28 * k)); S.add(tk.sheet(tk.ragged(q, .008, .0005 if k < 1 else .001, int(x)), TOP + .007, .003, lambda a, b: 0 * a + .001, .008, 4, .002), 'leather' if k == 1 else 'cloth', '#5a3a22' if k == 1 else '#4e3018', '#3a2416', shine=.15 if k == 1 else .05); S.add(tk.stitches(np.concatenate([q * .86 + q.mean(0) * .14, (q * .86 + q.mean(0) * .14)[:1]]), TOP + .013, .007, .005, .0010), 'straw', '#a8925e', ink=.3)
     if rune: thing(S, rune, x, y, .098, TOP + .012)
 
 
@@ -75,9 +76,9 @@ def build(state):
     c = C.at(470, 812, TOP); satchel(S, (c[0], c[2]), TOP, 6, .74)
     for id, x, y, m in SPARE:
         if not (eq and id == 'w_witch_skull'): thing(S, id, x, y, m, TOP + .004)
-    for x, y in ((782, 790), (966, 790), (1034, 796), (1262, 790)): pouch(S, x, y, None, .62)
-    eq or pouch(S, 782, 750, None, .62)
-    if eq: pouch(S, 536, 416, None, .8); pouch(S, 536, 372, None, .8); thing(S, 'w_coffin_nail', 716, 742, .27, TOP + .004); c = C.at(452, 352, TOP + .10); S.hold = lay(S, 'w_witch_skull', (c[0], 0, c[2]), TOP + .10, .262, tilt=-14)
+    for x, y in ((782, 790), (966, 790), (1034, 796), (1262, 790)): pouch(S, x, y, None, .80)
+    eq or pouch(S, 782, 744, None, .80)
+    if eq: pouch(S, 430, 424, None, .8); pouch(S, 478, 424, None, .8); thing(S, 'w_coffin_nail', 716, 742, .27, TOP + .004); c = C.at(452, 352, TOP + .10); S.hold = lay(S, 'w_witch_skull', (c[0], 0, c[2]), TOP + .10, .262, tilt=-14)
     her(S, eq)
     # what everyone lives on, at your left; what the company was given, at your right
     for id, x, y, m in (('food_3', 118, 262, .205), ('light_2', 240, 262, .19), ('medicine_2', 112, 432, .18), ('tools_2', 238, 430, .185)): thing(S, id, x, y, m, TOP + .002)

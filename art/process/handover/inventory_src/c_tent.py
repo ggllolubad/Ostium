@@ -50,8 +50,8 @@ def build(state):
     for id, x, y, m in SPARE:
         if not (eq and id == 'w_gatebreaker'): thing(S, id, x, y, m, .016, tilt=-20)
     if eq: thing(S, 'w_templar_hammer', 640, 860, .32, .016, tilt=-20)
-    for id, x, y, m in (('food_3', 172, 806, .20), ('light_2', 286, 806, .19), ('medicine_2', 116, 900, .18), ('tools_2', 244, 902, .18), ('r_iron', 1262, 800, .115), ('r_haste', 1262, 884, .115), ('rl_drowned_lantern', 1352, 808, .17), ('rl_black_pearl', 1448, 812, .15), ('rl_hourglass', 1376, 900, .16), ('rl_whetstone_psalter', 1494, 902, .165)): thing(S, id, x, y, m, .016, tilt=-14)
-    S.deck = deck(S, 338, 950, .016, yaw=8, size=.82); thing(S, 'purse_open', 66, 984, .10, .016, tilt=-10); thing(S, 'coins_gold', 104, 990, .040, .016); belt(S, 860, 978, .016, 3, 58, .58); thing(S, 'fl_heal', 889, 978, .09, .034, turn=62); thing(S, 'fl_frost', 947, 978, .09, .034, turn=70); return S
+    for id, x, y, m in (('food_3', 70, 822, .165), ('light_2', 158, 820, .155), ('medicine_2', 242, 822, .15), ('tools_2', 326, 824, .145), ('r_iron', 1262, 800, .115), ('r_haste', 1262, 884, .115), ('rl_drowned_lantern', 1352, 808, .17), ('rl_black_pearl', 1448, 812, .15), ('rl_hourglass', 1376, 900, .16), ('rl_whetstone_psalter', 1494, 902, .165)): thing(S, id, x, y, m, .016, tilt=-14)
+    S.deck = deck(S, 330, 938, .016, yaw=8, size=.82); thing(S, 'purse_open', 120, 930, .13, .016, tilt=-10); thing(S, 'coins_gold', 172, 940, .048, .016); belt(S, 860, 978, .016, 3, 58, .58); thing(S, 'fl_heal', 889, 978, .09, .034, turn=62); thing(S, 'fl_frost', 947, 978, .09, .034, turn=70); return S
 
 
 def shade(im, S, key, x, y, k, flip, a):
@@ -77,14 +77,14 @@ def words(im, state):
     p('Gunnhild', 1010, 716, 28, 'sc', GOLD); W.vial(894, 742, 60, 35 / 42, 'hp'); p('35/42', 988, 742, 17, 'sc', CREAM, 'l'); W.vial(1046, 742, 60, .1, 'stress'); p('20', 1140, 742, 17, 'sc', VIO, 'l')
     N = {'armour': ('armour', 'Brigandine', '+1 Armor', CREAM, 388), 'trinket': ('trinket', 'Iron Rosary', 'begin with 4 Block', CREAM, 344), 'trinket2': ('trinket', 'a free hook', '', DIM, 344)}
     for k, (h, n, t, c, y) in N.items(): p(h, X[k], 96, 16, 'sc', DIM, a=f); p(n, X[k], y, 21, 'sc', c, a=f); t and p(t, X[k], y + 24, 17, 'it', a=f)
-    if not eq: p('weapon', 838, 96, 16, 'sc', DIM); p("Templar's Hammer", 838, 122, 22, 'sc', BLUE); p('+1 Might, +1 Armor', 838, 146, 18, 'it')
-    else: p('Gatebreaker', 838, 92, 23, 'sc', GOLD); p('Might +1 > +2', 838, 118, 21, 'sc', '#a9d48a'); p('Block 0 > 6', 780, 143, 19, 'it', '#a9d48a'); p('Armor +1 > 0', 898, 143, 19, 'it', RED)
+    if not eq: p('weapon', 836, 182, 16, 'sc', DIM); p("Templar's Hammer", 836, 207, 22, 'sc', BLUE); p('+1 Might, +1 Armor', 836, 231, 18, 'it')
+    else: p('Gatebreaker', 836, 130, 23, 'sc', GOLD); p('Might +1 > +2', 836, 157, 21, 'sc', '#a9d48a'); p('Block 0 > 6', 836, 182, 19, 'it', '#a9d48a'); p('Armor +1 > 0', 836, 206, 19, 'it', RED)
     for n, x in (('Isaut', 250), ('Bede', 1344), ('Thibault', 1504)): p(n, x, 660, 21, 'sc', a=.8 * f + .1)
     T = [('Gatebreaker', ['+2 Might, 6 Block'], GOLD), ('Thorned Mail', ['+4 max HP, 3 Thorns'], BLUE), ("Eel's Tooth", ['+1 Might'], BLUE), ('Stormglass Blade', ["only Thibault's"], DIM)]
     if eq: T[0] = ("Templar's Hammer", ['back in the satchel'], BLUE)
     for i, ((id, x, y, m), (n, t, c)) in enumerate(zip(SPARE, T)): p(n, x, 922, 19, 'sc', c, a=1 if i == 0 else f); [p(q, x, 943, 16, 'it', a=1 if i == 0 else f) for q in t]
-    for t, x, y in (('6 bread', 172, 852), ('4 light', 286, 852), ('2 linen', 116, 942), ('3 tools', 244, 942), ('Lantern', 1352, 852), ('Pearl', 1448, 852), ('Hourglass', 1376, 942), ('Psalter', 1494, 942), ('Iron', 1262, 832), ('Haste', 1262, 916)): p(t, x, y, 16, 'sc', a=f)
-    p('145 gold', 116, 984, 16, 'sc', GOLD, al='l', a=f); p('her deck, 14', 396, 976, 16, 'sc', al='l', a=f); p('Wineskin, Frost', 1062, 974, 16, 'sc', al='l', a=f); W.link('Back to the map', 1330, 978, 25); return W.im
+    for t, x, y in (('6 bread', 70, 862), ('4 light', 158, 862), ('2 linen', 242, 862), ('3 tools', 326, 862), ('Lantern', 1352, 852), ('Pearl', 1448, 852), ('Hourglass', 1376, 942), ('Psalter', 1494, 942), ('Iron', 1262, 832), ('Haste', 1262, 916)): p(t, x, y, 16, 'sc', a=f)
+    p('145 gold', 146, 978, 16, 'sc', GOLD, a=f); p('her deck, 14', 330, 988, 16, 'sc', a=f); p('Wineskin, Frost', 1062, 974, 16, 'sc', al='l', a=f); W.link('Back to the map', 1330, 978, 25); return W.im
 
 
 if __name__ == '__main__': a = sys.argv[1:]; save(words(picture(a[1], float(a[2]) if len(a) > 2 else 1.0), a[1]), a[0])
