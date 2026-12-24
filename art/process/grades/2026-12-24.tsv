@@ -383,3 +383,29 @@ floor_hive_comb	floor	B+	2	-
 floor_spire_top	floor	B+	2	-
 floor_rime_boss	floor	B+	2	-
 rulers_things_on_floors	end of fight	B+	1	bell shard hangs above its shadow
+merchant_first_view	character	A-	3	both roots slope down to the middle at one angle
+merchant_over_table	character	A-	2	-
+table_sacristy	shop table	B+	1	tag cords tied to nothing
+stopped_pilgrim	character (hands)	B+	2	far hand is a left hand on the right arm
+fleet_marine	character (hands)	A-	3	-
+deck_hand	character (hands)	A-	3	-
+frozen_whaler	character (hands)	A-	3	-
+obsidian_maiden	character (hands)	A-	3	-
+ephemeris_clerk	character (hands)	A-	3	-
+jotun_thane	character (hands)	A-	3	-
+great_refractor	character (hands)	A-	3	-
+ships_surgeon	character (hands)	A-	3	-
+clock_jack	character (hands)	A-	3	-
+mead_bearer	character (hands)	A-	3	-
+wrecker	character (hands)	A-	3	-
+wind_seller	character (hands)	A-	2	burnt lumps on the finger ends
+icewed_captain	character (hands)	A-	2	torn pixels at the heel of the hand
+last_prize	character (hands)	A-	2	lump over the thumb
+barrow_king	character (hands)	A-	2	-
+strand_wife	character (hands)	A-	2	pole's end hidden
+horologist	character (hands)	A-	2	-
+drowned_drummer	character (hands)	A-	2	-
+steam_wraith	character (hands)	A-	2	-
+berserker	character (hands)	A-	2	-
+gravedigger	character (hands)	A-	2	-
+the_swollen	character (hands)	A-	2	-
