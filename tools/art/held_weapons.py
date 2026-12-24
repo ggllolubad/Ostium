@@ -1,21 +1,22 @@
-"""The weapons a hero can be given, as layers for their fist (trial 2026-12-24: the Bulwark's three).
+"""The weapons a hero can be given, as layers for their hands in a fight (2026-12-24; all eighteen).
 
     python3 tools/art/held_weapons.py [--px 1.5] [weapon ...]
-Draws each weapon of art/party/worlds/weapons_<calling>.js with the same two renders as every figure (render_rig.js, render_rig_lit.js), turns it into
-flat colour and shading map with import_living_ink.py, and writes assets/art/held/<weapon>.webp, <weapon>_s.webp and its place in data/held_weapons.json
-(rig px of the calling's rig; scripts/held_weapon.gd puts it in the native weapon's place). One layer a weapon, about 20 s each. Needs what figures_dense.py needs.
+Draws each weapon of art/party/worlds/weapons_<calling>.js with the same two renders as every figure (render_rig.js, render_rig_lit.js), turns every layer
+into flat colour and shading map with import_living_ink.py, and writes assets/art/held/<drawing>_<part>.webp, .._s.webp and data/held_weapons.json.
+Needs what figures_dense.py needs (NODE_PATH). Seconds to a minute a weapon.
+
+The module's `held` table says for every weapon and rig where each part goes. A part is a name given with f.bone():
+    as: takes that layer's place (its bone and depth)      bone, z / after / before: a layer of its own on that bone, at that depth or next to that bone's layers
+    at: moved by so much (canvas px)                        hang: a bone of its own (pivot: the joint of the part's name) that swings by that preset of motion_player.gd
+    thrown: not worn; what flies when a clip throws the thing the hand holds
+and beside the parts: draw (another drawing than the weapon's own), hide [layers], move {bone: [dx, dy]}.
+The file the game reads (scripts/held_weapon.gd): weapon -> {"swap": {clip: clip}, "rigs": {rig: {"put": [..], "bones": {..}, "hide": [..], "move": {..}, "thrown": {..}}}}, on the rig's own grid.
 """
-import json, os, shutil, sys, tempfile
+import json, os, shutil, subprocess, sys, tempfile
 sys.argv, A = sys.argv[:1], sys.argv[1:]
 import figures_dense as FD
 L, ROOT, OUT = FD.L, FD.ROOT, FD.OUT
-
-# calling: module, the bone of the native weapon, the layer's bone it lies under (the haft runs through the palm, so on the far side of hand and forearm), and the
-# rigs whose hand holds the native weapon in the same place
-CALLINGS = {
-    "bulwark": {"bone": "mace", "under": "forearm_n", "rigs": ["bulwark", "bulwark__ironwarden", "bulwark__last_bastion", "bulwark__thornguard"],
-                "weapons": ["w_rusted_mace", "w_templar_hammer", "w_gatebreaker"]},
-}
+CALLINGS = ["bulwark", "duelist", "elementalist", "alchemist", "oracle", "hexweaver"]
 
 
 def main():
@@ -26,28 +27,75 @@ def main():
     out = json.load(open(jp)) if os.path.exists(jp) else {}
     dst = os.path.join(ROOT, "assets", "art", "held")
     os.makedirs(dst, exist_ok=True)
-    for calling, c in CALLINGS.items():
-        for w in c["weapons"]:
+    for calling in CALLINGS:
+        mod = "worlds/weapons_" + calling
+        M = json.loads(subprocess.run(["node", "-e", f"const m=require('./{mod}');console.log(JSON.stringify({{held:m.held,swap:m.swap||{{}}}}))"], cwd=FD.PARTY, check=True, capture_output=True, text=True).stdout)
+        rigs = {r: json.load(open(os.path.join(ROOT, "data", "rigs_li", r + ".json"))) for v in M["held"].values() for r in v}
+        for w, per in M["held"].items():
             if A and w not in A:
                 continue
-            mod = "worlds/weapons_" + calling
-            d = f"{mod}_{w}"
-            for k in ("rig", "rig_lit"):
-                shutil.rmtree(os.path.join(OUT, k, d), ignore_errors=True)
-            FD.draw(d, {d: (mod, "heroes", w)})
-            tmp = tempfile.mkdtemp(prefix="held_")
-            base = json.load(open(os.path.join(ROOT, "data", "rigs_li", c["rigs"][0] + ".json")))["scale"]
-            L.ROOT, L.RS = tmp, base * px
-            L.import_rig(w, os.path.join(OUT, "rig", d))
-            j = json.load(open(os.path.join(tmp, "data", "rigs_li", w + ".json")))
-            assert len(j["layers"]) == 1, "one weapon, one layer"
-            l = j["layers"][0]
-            for s in ("", "_s"):
-                shutil.copy(os.path.join(tmp, "assets", "art", "rigs_li", w, l["name"] + s + ".webp"), os.path.join(dst, w + s + ".webp"))
-            out[w] = {"bone": c["bone"], "under": c["under"], "rigs": c["rigs"], "pos": [round(v / px, 2) for v in l["pos"]], "size": [round(v / px, 2) for v in l["size"]]}
-            shutil.rmtree(tmp)
-            print(w, out[w]["pos"], out[w]["size"], flush=True)
-    json.dump(out, open(jp, "w"), indent=1)
+            parts = {}
+            for dr in sorted({s.get("draw", w) for s in per.values()}):
+                d = f"{mod}_{dr}"
+                for k in ("rig", "rig_lit"):
+                    shutil.rmtree(os.path.join(OUT, k, d), ignore_errors=True)
+                FD.draw(d, {d: (mod, "heroes", dr)})
+                tmp = tempfile.mkdtemp(prefix="held_")
+                L.ROOT, L.RS = tmp, 0.6 * px
+                L.import_rig(dr, os.path.join(OUT, "rig", d))
+                j = json.load(open(os.path.join(tmp, "data", "rigs_li", dr + ".json")))
+                used = {b for s in per.values() if s.get("draw", w) == dr for b in s}
+                parts[dr] = {}
+                for l in j["layers"]:
+                    b = l["bone"]
+                    if b not in used:
+                        continue
+                    assert b not in parts[dr], f"{dr}: the part {b} is drawn in two runs"
+                    fn = f"{dr}_{b}" if len(j["layers"]) > 1 else dr
+                    for s in ("", "_s"):
+                        shutil.copy(os.path.join(tmp, "assets", "art", "rigs_li", dr, l["name"] + s + ".webp"), os.path.join(dst, fn + s + ".webp"))
+                    parts[dr][b] = {"file": fn, "pos": [v / px for v in l["pos"]], "size": [v / px for v in l["size"]], "pivot": [v / px for v in j["bones"][b]["pivot"]]}
+                shutil.rmtree(tmp)
+            e = {"rigs": {}}
+            if M["swap"].get(w):
+                e["swap"] = M["swap"][w]
+            for rig, spec in per.items():
+                R = rigs[rig]
+                by = {l["name"]: l for l in R["layers"]}
+                o = {"put": []}
+                for b, s in spec.items():
+                    if b == "draw":
+                        continue
+                    if b == "hide":
+                        assert all(n in by for n in s), (w, rig, s)
+                        o["hide"] = s
+                        continue
+                    if b == "move":
+                        o["move"] = {k: [round(v * 0.6, 2) for v in xy] for k, xy in s.items()}
+                        continue
+                    p = parts[spec.get("draw", w)][b]
+                    at = [v * 0.6 for v in s.get("at", [0, 0])]
+                    q = {"file": p["file"], "pos": [round(p["pos"][i] + at[i], 2) for i in (0, 1)], "size": [round(v, 2) for v in p["size"]]}
+                    if s.get("thrown"):
+                        o["thrown"] = q
+                        continue
+                    if "as" in s:
+                        n = by[s["as"]]
+                        q.update(name=n["name"], bone=n["bone"], z=s.get("z", n["z"]))
+                        assert not s.get("hang")
+                    else:
+                        zs = [l["z"] for l in R["layers"] if l["bone"] == s.get("after", s.get("before"))]
+                        z = s["z"] if "z" in s else max(zs) + 0.4 if "after" in s else min(zs) - 0.4
+                        q.update(name="held_" + b.replace("held_", ""), bone=s["bone"], z=z)
+                        assert s["bone"] in R["bones"], (rig, s["bone"])
+                        if s.get("hang"):
+                            q["bone"] = "held_" + b.replace("held_", "")
+                            o.setdefault("bones", {})[q["bone"]] = {"pivot": [round(p["pivot"][i] + at[i], 2) for i in (0, 1)], "parent": s["bone"], "dyn": s["hang"]}
+                    o["put"].append(q)
+                e["rigs"][rig] = o
+            out[w] = e
+            print(w, {k: [q["name"] for q in v["put"]] for k, v in e["rigs"].items()}, flush=True)
+    json.dump({w: out[w] for w in sorted(out)}, open(jp, "w"), indent=1)
 
 
 main()

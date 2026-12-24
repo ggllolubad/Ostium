@@ -248,7 +248,11 @@ function hornCurl(f, pts, w, col, n) {
   }, 0.6);
 }
 
+const rigs = () => ({ bulwark: { mace: { as: '15_mace', z: 13.5 } }, bulwark__ironwarden: { mace: { as: '16_mace', z: 14.5 } }, bulwark__last_bastion: { mace: { as: '16_mace', z: 14.5 } }, bulwark__thornguard: { mace: { as: '16_mace', z: 14.5 } } });   // under the forearm: the haft goes through the palm
 module.exports = {
+  held: { w_rusted_mace: rigs(), w_templar_hammer: rigs(), w_gatebreaker: rigs() },
+  // too heavy for his own quick blows (Cole, 2026-12-24): the same motions with weight in them (data/motions/hero_bulwark.json)
+  swap: { w_gatebreaker: { overhead: 'overhead_heavy', wide_swing: 'wide_swing_heavy', rally: 'rally_heavy', taunt: 'taunt_heavy' } },
   heroes: [
     { key: 'w_rusted_mace', name: 'Rusted Mace', build: rustedMace },
     { key: 'w_templar_hammer', name: "Templar's Hammer", build: templarHammer },
