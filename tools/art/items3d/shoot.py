@@ -54,7 +54,7 @@ def parts(id):
 def over_edge(v, y, p, q, r=.016, fall=78):
     """what lies past the line p-q (world x, z) bends round it and hangs down: a coat over an anvil"""
     p, q = A(p), A(q); d = (q - p) / np.linalg.norm(q - p); n = A((d[1], -d[0])); n = n if n[1] < 0 else -n      # toward us
-    t = (v[:, [0, 2]] - p) @ n; h = v[:, 1] - y; e = np.maximum(t, 0); m = np.radians(fall); a = np.minimum(e / r, m); rest = np.maximum(e - r * m, 0)
+    t = (v[:, [0, 2]] - p) @ n; h = v[:, 1] - y; e = np.maximum(t, 0); m = np.radians(fall); R = r + .8 * max(h.max(), 0); a = np.minimum(e / R, m); rest = np.maximum(e - R * m, 0)      # measured along its upper side: a thick coat is pressed together below, not torn open above
     f = r * np.sin(a) + rest * np.cos(m) + h * np.sin(a); g = -(r * (1 - np.cos(a)) + rest * np.sin(m)) + h * np.cos(a); o = v.copy(); k = t > 0
     o[k, 1] = y + g[k]; s = np.where(k, f - e, 0); o[:, 0] += n[0] * s; o[:, 2] += n[1] * s; return o
 
