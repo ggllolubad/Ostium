@@ -225,6 +225,8 @@ Cole: the figures looked "pasted in, not like they're really within that scene".
 - The floor strip reads the figures' shape from a small second view of the fight (`StageLight.make_view`, 800 x 284) that sees only what is marked with `StageLight.mark` (visibility layer 2). A new node that should cast a shadow must be marked, and so must everything it hangs from.
 - The effects' lights (`RoomLight.fx_*`) are laid on top as before. A room without a measurement keeps the older lights read off the painting.
 - Figures stand on `FLOOR_Y` 632 and plates hang `UiUnit.PLATE_DROP` below the feet, so that the floor shows between.
+- Outside the fights the same light falls on the keepers in their rooms and on the people of the yard, by the same shader text (`shaders/stage_light.gdshaderinc`, used by `rig_lit`, `unit_lit` and `figure_ink`). The rooms: `data/stage/abbey_<room>.json` from `art/abbey_mock/ink3/stage.py <room>`, handed over by `LiveKeeper.make(..., place)`. The yard: `data/stage/yard.json` from `art/abbey_mock/yard3d/stage.py <scene.bin>`, a metre's grid read by `StageLight.Ground`; `YardLife` turns it to the way the player looks and lays each figure's shadow on the ground. Both bakes run their measurement by themselves.
+- A new scene with a live figure: give its room module a `KEEPER` (place, px a metre) and run `stage.py`, or write the same tiles from its own tracer; then `StageLight.light_keeper(...)` with the rig's material and the material it is shown with. Pictures: `tests/abbey_people_shot.gd`.
 - For comparisons: `OSTIUM_STAGE=0` turns only this off, `OSTIUM_FLAT=1` all fight lighting. Pictures: `tests/scene_shot.gd` (`PARTS=1` lays the parts on one after another), motion and hover: `tests/scene_motion.gd`.
 
 ## Version

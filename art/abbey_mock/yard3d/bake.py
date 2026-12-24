@@ -41,5 +41,5 @@ def main(work, sc=2.4, ss=2):
     Image.fromarray(outlines(work, m, ray)).save(os.path.join(OUT, 'yard_mask.png'), optimize=True)
     info = json.load(open(scene + '.json')); lay = json.load(open(os.path.join(HERE, 'layout.json'))); life = lay['life']; life['keepers'] = list(lay['keepers'].values()); life['warm'] += [[round(v, 2) for v in w] for w in info['warm']]; at = lambda p: (math.atan2(p[0], p[2]), hz - fl * (p[1] - 2.4) / math.hypot(p[0], p[2]))
     meta = {'fl': fl, 'hz': hz, 'width': W, 'height': H, 'views': 16, 'split': {'half': half, 'pad': pad}, 'life': life, 'saints': [[round(v, 5) for v in at(p)] for p in info['saints']], 'buildings': {n: dict(zip(('az', 'v'), at(info['anchors'][n])), colour=list(c)) for n, c in PAL.values()}}
-    json.dump(meta, open(os.path.join(OUT, 'yard.json'), 'w'), indent=1); print('wrote', W, 'x', H)
+    json.dump(meta, open(os.path.join(OUT, 'yard.json'), 'w'), indent=1); print('wrote', W, 'x', H); import stage; stage.main(scene, ray)   # the light the people of the yard stand in
 if __name__ == '__main__': v = [x for x in sys.argv[1:] if not x.startswith('--')]; main(v[0], float(v[1]) if len(v) > 1 else 2.4, int(v[2]) if len(v) > 2 else 2)

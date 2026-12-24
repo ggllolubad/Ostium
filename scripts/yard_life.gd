@@ -21,6 +21,8 @@ const LOOP_R := 10.6
 var ring: AbbeyRing
 var life: Dictionary
 var eye := 2.4
+var ground: StageLight.Ground   # the light measured where they walk (data/stage/yard.json); without it, the older guesses below
+var casts: Node2D               # their shadows on the ground, under all of them
 var people: Array = []          # {fig: FolkFigure, spr, shadow, path: [Vector2 m], s, dir, speed, pause, at: Vector2, face_to}
 
 static func arc(a0: float, a1: float, r: float = LOOP_R, n: int = 24) -> Array:
@@ -32,6 +34,9 @@ static func arc(a0: float, a1: float, r: float = LOOP_R, n: int = 24) -> Array:
 
 func setup(r: AbbeyRing, meta: Dictionary) -> void:
 	ring = r
+	ground = StageLight.Ground.read()
+	casts = Node2D.new()
+	add_child(casts)
 	life = meta.get("life", {})
 	eye = float(life.get("eye", 2.4))
 	var pl: Dictionary = life.get("places", {})
@@ -71,6 +76,9 @@ func _add_keeper(name: String, at: Vector2) -> void:
 		P.mat = LiveKeeper.lit_material()
 		P.chest = LiveKeeper.chest_of(box)
 		lk.bone.material = P.mat
+		if ground != null:
+			var cv := Rect2(Vector2(LiveKeeper.PAD, LiveKeeper.PAD) * LiveKeeper.SS, box.size * LiveKeeper.SS)
+			_stage(P, lk.ink_mat, lk.view.get_texture(), cv, Vector2(lk.view.size), KFOOT.y / 820.0, 820.0 / KPPM)
 	people.append(P)
 
 func _add(kind: String, o: Dictionary) -> void:
@@ -124,16 +132,118 @@ func _add(kind: String, o: Dictionary) -> void:
 		P.mat = LiveKeeper.lit_material()
 		P.chest = (foot - Vector2(0, 1.1 * PX_PER_M * float(j.get("scale", 0.45))) + Vector2(PAD, PAD)) * k0
 		b.material = P.mat
+		if ground != null:
+			_stage(P, spr.material, vp.get_texture(), Rect2(b.base_offset, Vector2(j.canvas[0], j.canvas[1]) * k0), Vector2(vp.size),
+				float(j.ground) / float(j.canvas[1]), float(j.canvas[1]) / (PX_PER_M * float(j.get("scale", 0.45))))
 	people.append(P)
 	f._pose(0.0, 0.0)
+
+## A figure that takes the yard's measured light, with its two shadows (the moon's, and the nearest lamp's).
+func _stage(P: Dictionary, shown: ShaderMaterial, pic: Texture2D, canvas: Rect2, vp: Vector2, foot: float, tall: float) -> void:
+	StageLight.ready_walker(P.mat, shown, canvas, vp, foot, tall)
+	P.shown = shown
+	P.casts = []
+	for i in 2:
+		var c := Cast.new()
+		c.setup(pic, canvas, vp, foot, tall)
+		casts.add_child(c)
+		P.casts.append(c)
+
+const CAST_SH := preload("res://shaders/stage_shadow.gdshader")
+const CAST_ROWS := 6
+
+## A figure's shape laid on the ground away from a light, row by row in the yard's own perspective.
+class Cast extends Node2D:
+	var pic: Texture2D
+	var uv := Rect2()
+	var foot := 0.96
+	var tall := 2.1
+	var wide := 1.5
+	var pts := PackedVector2Array()
+	var cols := PackedColorArray()
+
+	func setup(t: Texture2D, canvas: Rect2, vp: Vector2, f: float, h: float) -> void:
+		pic = t
+		uv = Rect2(canvas.position / vp, canvas.size / vp)
+		foot = f
+		tall = h
+		wide = h * canvas.size.x / canvas.size.y
+		var m := ShaderMaterial.new()
+		m.shader = CAST_SH
+		m.set_shader_parameter("stage_rect", Vector4(uv.position.x, uv.position.y, uv.size.x, uv.size.y))
+		m.set_shader_parameter("stage_foot", f)
+		material = m
+
+	func _draw() -> void:
+		if pts.is_empty():
+			return
+		for r in CAST_ROWS:
+			var v0 := uv.position.y + uv.size.y * foot * (1.0 - float(r) / CAST_ROWS)
+			var v1 := uv.position.y + uv.size.y * foot * (1.0 - float(r + 1) / CAST_ROWS)
+			var q := PackedVector2Array([pts[r * 2], pts[r * 2 + 1], pts[r * 2 + 3], pts[r * 2 + 2]])
+			draw_polygon(q, PackedColorArray([cols[r], cols[r], cols[r + 1], cols[r + 1]]),
+				PackedVector2Array([Vector2(uv.position.x, v0), Vector2(uv.end.x, v0), Vector2(uv.end.x, v1), Vector2(uv.position.x, v1)]), pic)
+
+## Lays one shadow: `dir` away from the light along the ground, `run` how far the head's shadow falls (m), `dark` how much of the ground's light it takes.
+func _lay(c: Cast, p: Vector2, dir: Vector2, run: float, dark: float, moon: bool, mirror: bool) -> void:
+	c.visible = dark > 0.04
+	if not c.visible:
+		return
+	var across := Vector2(dir.y, -dir.x)          # a body is round: it throws its breadth whichever way the light comes
+	if across.dot(Vector2(p.y, -p.x)) < 0.0:      # its left stays on its left
+		across = -across
+	if mirror:
+		across = -across
+	c.pts.resize((CAST_ROWS + 1) * 2)
+	c.cols.resize(CAST_ROWS + 1)
+	for r in CAST_ROWS + 1:
+		var q := p + dir * (run * r / CAST_ROWS)
+		var a := project(q - across * c.wide * 0.5)
+		var b := project(q + across * c.wide * 0.5)
+		if a[2] < 0.5 or b[2] < 0.5:
+			c.visible = false
+			return
+		c.pts[r * 2] = a[0]
+		c.pts[r * 2 + 1] = b[0]
+		# where the moon does not come anyway (a house's shade, under a roof) there is nothing to take away
+		c.cols[r] = Color(0.018, 0.022, 0.05, (ground.moon(q).x if moon else dark) * 0.9)
+	c.queue_redraw()
+
+## The measured light on a figure at `p`, and its shadows.
+func _take_light(P: Dictionary, p: Vector2, mirror: bool) -> void:
+	var away := p.normalized()
+	var k := ground.sides(p, away)
+	var L := Vector3(0.3, 0.55, 0.15)
+	var lx := k[0].dot(L) - k[1].dot(L)
+	var ly := k[3].dot(L) - k[2].dot(L)
+	StageLight.light_walker(P.mat, P.shown, k, Vector2(lx / maxf(k[0].dot(L) + k[1].dot(L), 0.01), 0.7 * ly / maxf(k[2].dot(L) + k[3].dot(L), 0.01)), mirror)
+	var c: Cast = P.casts[0]
+	var h := c.tall * c.foot
+	var g := ground.moon(p)
+	var md := Vector2(MOON.x, MOON.z)
+	_lay(c, p, -md.normalized(), h * md.length() / MOON.y, g.x, true, mirror)
+	# the lamp that does most for the ground here; one that would give more than there is stands behind something
+	var best := 0.0
+	var at := Vector3.ZERO
+	for l in life.get("warm", []):
+		var v := Vector3(float(l[0]) - p.x, float(l[1]), float(l[2]) - p.y)
+		var dd := v.length_squared()
+		var r2 := float(l[3]) * float(l[3])
+		if dd < r2 and v.y > 0.3:
+			var e := pow(1.0 - dd / r2, 2.0) * float(l[4]) * 2.0 / (1.0 + 14.0 * dd / r2) * v.y / sqrt(dd)
+			if e > best and e < g.y * 1.1:
+				best = e
+				at = v
+	var ld := Vector2(at.x, at.z)
+	_lay(P.casts[1], p, -ld.normalized() if ld.length() > 0.01 else Vector2.RIGHT, clampf(ld.length() * h / maxf(at.y - h, 0.25), 0.3, 2.6), clampf(best / maxf(g.y, 0.05), 0.0, 0.8), false, mirror)
 
 ## The contact shadow under a figure's feet.
 class Shadow extends Node2D:
 	var w := 30.0
 	func _draw() -> void:
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.28))
-		draw_circle(Vector2.ZERO, w, Color(0.02, 0.02, 0.05, 0.42))
-		draw_circle(Vector2.ZERO, w * 0.6, Color(0.02, 0.02, 0.05, 0.3))
+		for r in [[1.0, 0.14], [0.8, 0.18], [0.58, 0.24], [0.38, 0.32]]:   # dark where the soles touch, thinning out round them
+			draw_circle(Vector2.ZERO, w * r[0], Color(0.02, 0.02, 0.05, r[1]))
 
 static func _len(path: Array) -> float:
 	var L := 0.0
@@ -257,9 +367,13 @@ func _process(delta: float) -> void:
 			var kn: Node2D = P.node
 			var krel := wrapf(atan2(P.at.x, P.at.y) - ring.view_heading(), -PI, PI)
 			kn.visible = kp[2] > 0.5 and absf(krel) < 1.25
+			for c in P.get("casts", []):
+				c.visible = kn.visible
 			if kn.visible:
 				kn.position = kp[0]
-				if P.has("mat"):
+				if P.has("shown"):
+					_take_light(P, P.at, false)
+				elif P.has("mat"):
 					var am := _ambient_at(P.at)
 					LiveKeeper.set_lights(P.mat, P.chest, _lights_at(P.at), false, am[0], am[1])
 				var ks: float = (float(kp[1]) / KPPM) / float(P.k0)
@@ -310,6 +424,8 @@ func _process(delta: float) -> void:
 		var zc: float = pr[2]
 		var rel := wrapf(atan2(pos.x, pos.y) - ring.view_heading(), -PI, PI)
 		node.visible = zc > 0.5 and absf(rel) < 1.25
+		for c in P.get("casts", []):
+			c.visible = node.visible
 		if not node.visible:
 			continue
 		node.position = pr[0]
@@ -323,7 +439,9 @@ func _process(delta: float) -> void:
 		f.scale = Vector2(-f.facing * sc, sc)
 		(P.shadow as Shadow).w = 0.42 * pxm
 		(P.shadow as Shadow).queue_redraw()
-		if P.has("mat"):
+		if P.has("shown"):
+			_take_light(P, pos, f.facing > 0.0)
+		elif P.has("mat"):
 			var am := _ambient_at(pos)
 			LiveKeeper.set_lights(P.mat, P.chest, _lights_at(pos), f.facing > 0.0, am[0], am[1])
 		else:
@@ -334,4 +452,4 @@ func _process(delta: float) -> void:
 	# far to near
 	order.sort_custom(func(a, b): return a[0] > b[0])
 	for i in order.size():
-		move_child(order[i][1], i)
+		move_child(order[i][1], i + 1)   # over the shadows

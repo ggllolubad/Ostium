@@ -174,3 +174,111 @@ static func dust_colour() -> Color:
 	var im := tex.get_image()
 	var c := im.get_pixel(im.get_width() / 2, int(5.4 * im.get_height() / 8.0))
 	return Color(c.r, c.g, c.b) / maxf(maxf(c.r, c.g), maxf(c.b, 0.01)) * Color(0.8, 0.8, 0.8, 1.0) + Color(0, 0, 0, 1)
+
+# ------------------------------------------------------------------ one figure in a place of the Abbey
+## The same light for the figures outside the fights: the keepers in their rooms (data/stage/abbey_<room>.json, art/abbey_mock/ink3/stage.py) and the people of
+## the yard (data/stage/yard.json, art/abbey_mock/yard3d/stage.py). Each of them is drawn by its rig into a picture of its own (shaders/rig_lit) and shown with
+## the abbey's pen (shaders/figure_ink); both materials read the light here.
+static func place(name: String) -> Dictionary:
+	var path := "res://data/stage/%s.json" % name
+	if not FileAccess.file_exists(path) or OS.get_environment("OSTIUM_STAGE") == "0":
+		return {}
+	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return d if d is Dictionary else {}
+
+## A keeper in a room: `canvas` is the rig's canvas in its own viewport (px), `vp` the viewport's size, `foot` the soles (0..1 down the canvas), `tall` its height in metres.
+static func light_keeper(d: Dictionary, rig: ShaderMaterial, shown: ShaderMaterial, canvas: Rect2, vp: Vector2, foot: float, tall: float, mirror: bool) -> void:
+	var t := _half(d.tex)
+	if t == null:
+		return
+	for m in [rig, shown]:
+		m.set_shader_parameter("stage_on", true)
+		m.set_shader_parameter("stage_tex", t)
+		m.set_shader_parameter("stage_flip", mirror)
+		m.set_shader_parameter("stage_y", Vector2(0, 1))
+		m.set_shader_parameter("light_count", 0)
+	_frame(rig, shown, canvas, vp, foot, tall)
+	shown.set_shader_parameter("room_ink", _c(d.ink))
+	shown.set_shader_parameter("room_sat", float(d.sat))
+
+static func _frame(rig: ShaderMaterial, shown: ShaderMaterial, canvas: Rect2, vp: Vector2, foot: float, tall: float) -> void:
+	var k := Vector2(1480.0, 1.0) / canvas.size
+	rig.set_shader_parameter("stage_xf", Vector4(-canvas.position.x * k.x, -canvas.position.y * k.y, k.x, k.y))
+	shown.set_shader_parameter("stage_rect", Vector4(canvas.position.x / vp.x, canvas.position.y / vp.y, canvas.size.x / vp.x, canvas.size.y / vp.y))
+	shown.set_shader_parameter("stage_foot", foot)
+	shown.set_shader_parameter("stage_tall", tall)
+
+## A figure that may walk: its light is handed over as twelve colours (light_walker), not as tiles.
+static func ready_walker(rig: ShaderMaterial, shown: ShaderMaterial, canvas: Rect2, vp: Vector2, foot: float, tall: float) -> void:
+	_frame(rig, shown, canvas, vp, foot, tall)
+	var span := Vector2(foot - 1.45 / tall, foot - 0.45 / tall)   # the chest's row and the shins' row
+	for m in [rig, shown]:
+		m.set_shader_parameter("stage_on", true)
+		m.set_shader_parameter("stage_at", true)
+		m.set_shader_parameter("stage_y", span)
+		m.set_shader_parameter("light_count", 0)
+	shown.set_shader_parameter("room_ink", Vector3(0.045, 0.05, 0.075))
+	shown.set_shader_parameter("room_sat", 0.3)
+
+static func light_walker(rig: ShaderMaterial, shown: ShaderMaterial, k: PackedVector3Array, lean: Vector2, mirror: bool) -> void:
+	for m in [rig, shown]:
+		m.set_shader_parameter("stage_k", k)
+		m.set_shader_parameter("stage_flip", mirror)
+	shown.set_shader_parameter("stage_lean", lean)
+
+## The yard's light on its metre grid.
+class Ground extends RefCounted:
+	var v := PackedFloat32Array()   # by height, row, column: 18 colours (+x -x above below +z -z), then the moon's share of the ground's light and that light
+	var x0 := 0.0
+	var z0 := 0.0
+	var nx := 0
+	var nz := 0
+
+	static func read() -> Ground:
+		var d := StageLight.place("yard")
+		if d.is_empty():
+			return null
+		var raw := Marshalls.base64_to_raw(d.z).decompress(int(d.n), FileAccess.COMPRESSION_DEFLATE)
+		if raw.size() != int(d.n):
+			return null
+		var g := Ground.new()
+		g.x0 = d.x0
+		g.z0 = d.z0
+		g.nx = int(d.nx)
+		g.nz = int(d.nz)
+		g.v.resize(raw.size() / 2)
+		for i in g.v.size():
+			g.v[i] = raw.decode_half(i * 2)
+		return g
+
+	func _at(h: int, p: Vector2, c: int) -> float:
+		var x := clampf(p.x - x0, 0.0, nx - 1.001)
+		var z := clampf(p.y - z0, 0.0, nz - 1.001)
+		var i := int(x)
+		var j := int(z)
+		var b := ((h * nz + j) * nx + i) * 20 + c
+		var r := nx * 20
+		return lerpf(lerpf(v[b], v[b + 20], x - i), lerpf(v[b + r], v[b + r + 20], x - i), z - j)
+
+	func _col(h: int, p: Vector2, side: int) -> Vector3:
+		return Vector3(_at(h, p, side * 3), _at(h, p, side * 3 + 1), _at(h, p, side * 3 + 2))
+
+	## The twelve colours a figure at `p` takes when it is looked at along `away` (a unit vector on the ground, from the eye to it).
+	func sides(p: Vector2, away: Vector2) -> PackedVector3Array:
+		var out := PackedVector3Array()
+		var right := Vector2(away.y, -away.x)
+		for h in [1, 0]:
+			var c := [_col(h, p, 0), _col(h, p, 1), _col(h, p, 2), _col(h, p, 3), _col(h, p, 4), _col(h, p, 5)]
+			var toward := func(d: Vector2) -> Vector3:   # a face turned that way: its share of the two faces it lies between
+				return c[0 if d.x > 0.0 else 1] * (d.x * d.x) + c[4 if d.y > 0.0 else 5] * (d.y * d.y)
+			out.append(toward.call(right))
+			out.append(toward.call(-right))
+			out.append(c[2])
+			out.append(c[3])
+			out.append(toward.call(-away))
+			out.append(toward.call(away))
+		return out
+
+	## x: how much of the ground's light is the moon's, y: how much light that is.
+	func moon(p: Vector2) -> Vector2:
+		return Vector2(_at(0, p, 18), _at(0, p, 19))

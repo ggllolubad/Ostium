@@ -11,6 +11,7 @@ extends Node2D
 
 const SS := 2.0
 const PAD := 24.0
+const RIG_PPM := 325.0   # rig canvas px a metre when the canvas is 820 tall
 const INK_SH := preload("res://shaders/figure_ink.gdshader")
 
 var key := ""
@@ -18,9 +19,11 @@ var bone: BoneRig
 var t0 := 0.0
 var rig_bones := {}
 var ink_mat: ShaderMaterial
+var view: SubViewport
 
+## `place`: the room whose measured light it takes (StageLight.place); without one it is lit by `lamps` as before.
 ## A keeper over `box` (stage px: the rig canvas's rect as the picture drew it), mirrored if `flip`.
-static func make(rig_key: String, box: Rect2, flip := false, mult: Texture2D = null, mult_box := Rect2(), lamps: Array = []) -> LiveKeeper:
+static func make(rig_key: String, box: Rect2, flip := false, mult: Texture2D = null, mult_box := Rect2(), lamps: Array = [], place := "") -> LiveKeeper:
 	var n := LiveKeeper.new()
 	n.key = rig_key
 	n.t0 = randf() * 20.0
@@ -38,6 +41,7 @@ static func make(rig_key: String, box: Rect2, flip := false, mult: Texture2D = n
 	b.offset = pad
 	vp.add_child(b)
 	n.add_child(vp)
+	n.view = vp
 	n.bone = b
 	if b.relit():
 		n._light(box, lamps, flip)
@@ -58,6 +62,9 @@ static func make(rig_key: String, box: Rect2, flip := false, mult: Texture2D = n
 		m.set_shader_parameter("mult_rect", Vector4(mult_box.position.x - tr.position.x, mult_box.position.y - tr.position.y, mult_box.size.x, mult_box.size.y))
 	tr.material = m
 	n.add_child(tr)
+	var d := StageLight.place(place) if place != "" and b.relit() else {}
+	if not d.is_empty():
+		StageLight.light_keeper(d, b.material, m, Rect2(pad, disp), Vector2(vp.size), float(j.ground) / float(j.canvas[1]), 820.0 / RIG_PPM, flip)
 	n._pose(0.0)
 	return n
 

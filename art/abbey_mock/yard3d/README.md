@@ -12,6 +12,7 @@ each throwing its own shadow, then set down as ink. Replaces `ring.js` + `pano.p
 | `houses.py` | the nine houses, the gate, the wall and its towers, cart, well, memorial |
 | `yard.py` | the ground, ways, grass, pond, trees, small things; puts it all together |
 | `ray.cpp` | the picture: `materials.h` (stone by kind, oak, plaster, slate, mud ...), `sky.h`, `shade.h` (light, tones, hatching, the pen) |
+| `probe.h`, `stage.py` | the light where people walk, measured in the same scene: `data/stage/yard.json` (bake.py runs it) |
 | `title_art.py` | the title's gilded name and rule |
 
     node yard3d/layout.js > yard3d/layout.json                      # only if the plan (plan.js) changes

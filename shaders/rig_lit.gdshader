@@ -24,8 +24,7 @@ uniform vec2 key_dir = vec2(-0.6, -0.8);     // the painted look's light, toward
 uniform float key_side = 0.85;               // how far round to the side the painted key light stands (0 front, 1 side)
 
 // the room's measured light (scripts/stage_light.gd): four small tiles, read at this pixel's own place on the fighters' plane
-uniform bool stage_on = false;
-uniform sampler2D stage_tex : filter_linear, repeat_disable;
+#include "res://shaders/stage_light.gdshaderinc"
 uniform vec4 stage_xf = vec4(0.0, 0.0, 1.0, 1.0);   // canvas px -> the painting's units: offset, scale
 uniform vec2 stage_y = vec2(30.0, 446.0);
 uniform float side_p = 1.15;                 // how soon a form that turns away from us takes its own side's light (2: a smooth cylinder)
@@ -37,10 +36,6 @@ varying float flick;
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 	flick = sin(TIME * 7.3) * 0.5 + sin(TIME * 13.1 + 1.0) * 0.3 + sin(TIME * 2.3) * 0.2;
-}
-
-vec4 tile(vec2 uv, float i) {
-	return textureLod(stage_tex, vec2(uv.x, (i + uv.y) / 8.0), 0.0);
 }
 
 vec3 to_lin(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), c)); }
@@ -63,6 +58,10 @@ void fragment() {
 		// the layer's own axes against the screen's, both ways, scale taken out
 		vec2 ax = normalize(vec2(ux.x, uy.x) + vec2(1e-6, 0.0)), ay = normalize(vec2(ux.y, uy.y) + vec2(0.0, 1e-6));
 		float gx = sx * ax.x + sy * ay.x, gy = sx * ax.y + sy * ay.y;   // the map's slopes turned to screen axes
+		if (stage_flip) {
+			gx = -gx;
+			uv.x = 1.0 - uv.x;
+		}
 		// each pixel takes the light of the sides it is turned to, and no other: what turns from the light falls into the room's shade
 		vec2 g = clamp(vec2(gx, gy) * relief, -1.0, 1.0), w = pow(abs(g), vec2(side_p));
 		float ws = w.x + w.y;

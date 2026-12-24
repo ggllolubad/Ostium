@@ -158,6 +158,9 @@ def main(args):
     keeper_files(S, im, mod, d)
     with_keeper(S, im, mod).resize((1920, 1200), Image.LANCZOS).save(os.path.join(CACHE, room + '_seen.jpg'), quality=92)
     print('baked', room, im.size)
+    if hasattr(mod, 'KEEPER'):      # the light at the keeper's place, measured in the same room (stage.py)
+        import subprocess
+        subprocess.run([sys.executable, os.path.join(HERE, 'stage.py'), room])
 
 
 if __name__ == '__main__':

@@ -17,6 +17,12 @@ uniform sampler2D mult : filter_linear;
 uniform vec4 mult_rect;                // in this node's own px
 uniform bool has_mult = false;
 
+#include "res://shaders/stage_light.gdshaderinc"
+uniform vec4 stage_rect = vec4(0.0, 0.0, 1.0, 1.0);   // where the rig's canvas lies in this picture (UV: offset, size)
+uniform vec2 stage_y = vec2(0.0, 1.0);                 // the rows of the canvas (0..1) the tiles run over
+uniform float stage_foot = 0.96;                       // the soles, 0..1 down the canvas
+uniform float stage_tall = 2.4;                        // the canvas's height in metres
+
 varying vec2 world;
 varying vec2 lp;
 
@@ -37,6 +43,25 @@ void fragment() {
 	if (has_mult) {
 		vec2 u = (lp - mult_rect.xy) / mult_rect.zw;
 		c.rgb *= texture(mult, clamp(u, vec2(0.0), vec2(1.0))).rgb;
+	}
+	if (stage_on && c.a > 0.003) {
+		vec2 f = (UV - stage_rect.xy) / stage_rect.zw;
+		float sg = stage_flip ? -1.0 : 1.0;
+		vec2 uv = vec2(stage_flip ? 1.0 - f.x : f.x, clamp((f.y - stage_y.x) / (stage_y.y - stage_y.x), 0.032, 0.968));
+		vec2 m = vec2(stage_rect.w * TEXTURE_PIXEL_SIZE.x / TEXTURE_PIXEL_SIZE.y, stage_rect.w) / stage_tall;   // a metre, in UV
+		float rt = 1.0 - 0.5 * (textureLod(TEXTURE, UV + vec2(sg * m.x * 0.048, 0.0), 0.0).a + textureLod(TEXTURE, UV + vec2(sg * m.x * 0.114, 0.0), 0.0).a);
+		float lt = 1.0 - 0.5 * (textureLod(TEXTURE, UV - vec2(sg * m.x * 0.048, 0.0), 0.0).a + textureLod(TEXTURE, UV - vec2(sg * m.x * 0.114, 0.0), 0.0).a);
+		vec2 px = m * max(0.016, 1.1 * length(dFdy(UV)) / max(m.y * length(dFdy(world)), 1e-6));   // the rim: 1.6 cm, a stage px at least
+		vec2 dirv = vec2(0.0);
+		float open = 0.0;
+		for (int i = 0; i < 8; i++) {
+			float a = float(i) * 0.7853982 + 0.39;
+			vec2 q = vec2(cos(a), sin(a));
+			float h = 1.0 - textureLod(TEXTURE, UV + vec2(q.x * sg, q.y) * px * (i % 2 == 0 ? 1.0 : 0.5), 0.0).a;
+			dirv += q * h;
+			open += h;
+		}
+		c.rgb = clamp(stage_finish(c.rgb, uv, (stage_foot - f.y) * stage_tall * 103.5, rt, lt, dirv, open * 0.125, c.a), 0.0, 1.0);
 	}
 	// texture px to a stage px here (the figure is drawn at its own scale and mirrored freely)
 	float tpp = length(dFdx(UV) / TEXTURE_PIXEL_SIZE) / max(length(dFdx(world)), 1e-4);

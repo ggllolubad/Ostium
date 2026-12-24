@@ -98,6 +98,9 @@ static bool trace(V3 o,V3 d,F tmax,Hit&h,int mode,bool any){V3 iv(1/(fabsf(d.x)<
 #include "materials.h"
 #include "sky.h"
 #include "shade.h"
+#if __has_include("probe.h")
+#include "probe.h"
+#endif
 int main(int c,char**v){if(const char*q=getenv("CAM")){F h=0;sscanf(q,"%f,%f,%f,%f",&EYE.x,&EYE.y,&EYE.z,&h);CAMA=h*3.14159265f/180;}if(c<2){fprintf(stderr,"args\n");return 1;}
   FILE*f=fopen(v[1],"rb");if(!f)return 1;int hd[10];size_t rr=fread(hd,4,10,f);int nt=hd[0],np=hd[1],nn=hd[2],nl=hd[3],ns=hd[4],nx=hd[5],nw=hd[6],ng=hd[7];
   vector<F>ps(nt*9),uv(nt*6);vector<int>tp(nt),tn(nt);rr+=fread(ps.data(),36,nt,f);rr+=fread(uv.data(),24,nt,f);rr+=fread(tp.data(),4,nt,f);rr+=fread(tn.data(),4,nt,f);
@@ -112,6 +115,7 @@ int main(int c,char**v){if(const char*q=getenv("CAM")){F h=0;sscanf(q,"%f,%f,%f,
     T.resize(nt);for(int i=0;i<nt;i++){F*q=&ps[ix[i]*9];Tri&t=T[i];t.a=V3(q[0],q[1],q[2]);t.e1=V3(q[3],q[4],q[5])-t.a;t.e2=V3(q[6],q[7],q[8])-t.a;t.id=ix[i];}}
   A.resize(nt);for(int i=0;i<nt;i++){A[i].part=tp[i];A[i].n=tn[i];memcpy(A[i].uv,&uv[i*6],24);}ps.clear();ps.shrink_to_fit();uv.clear();uv.shrink_to_fit();
   if(c>4&&!strcmp(v[2],"pick")){for(int i=3;i+1<c;i+=2){F a=atof(v[i])*3.14159265f/180,e=atof(v[i+1])*3.14159265f/180;V3 d(sinf(a)*cosf(e),sinf(e),cosf(a)*cosf(e)),o=EYE;F t0=0;for(int k=0;k<6;k++){Hit h;if(!trace(o+d*t0,d,400,h,0,false))break;t0+=h.t+.002f;const Part&p=P[A[T[h.id].id].part];V3 w=o+d*t0;printf("%s,%s t %.2f mat %d part %d house %d at %.2f %.2f %.2f line %d col %.2f %.2f %.2f\n",v[i],v[i+1],t0,p.mat,A[T[h.id].id].part,p.house,w.x,w.y,w.z,p.line,p.r,p.g,p.b);}}return 0;}
+  if(c>8&&!strcmp(v[2],"light")){prepLamps();prepGround();return probe(c,v);}
   if(c<13)return 0;prepLamps();prepGround();
   fprintf(stderr,"%d tris %d parts %d nodes %d lamps\n",nt,np,(int)B.size(),nl);
   for(int o=2;o+10<c;o+=11){Job j;char**w=v+o-2;j.W=atoi(w[3]);j.H=atoi(w[4]);j.fl=atof(w[5]);j.hz=atof(w[6]);j.x0=atoi(w[7]);j.x1=atoi(w[8]);j.y0=atoi(w[9]);j.y1=atoi(w[10]);j.S=atoi(w[11]);run(j,atoi(w[12]),w[2]);}return 0;}
