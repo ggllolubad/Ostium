@@ -13,7 +13,7 @@ In the file (`tex`: a little picture, base64 PNG, 16 bit, value = max * (v / 655
   0 right  1 left  2 above  3 below  4 front   how much of its own colour a surface shows that faces that way (the pen's K)
   5 behind  the same for what faces away from us: the rim     6 lean  where that light leans to: r right-left, g below-above; b sun on the plane
   7 air     the lit air before the figure (premultiplied colour), a how thick it is
-`floor` 74 x 10 tiles over y 385..480 of the painting: 0, 1, 2 what the floor keeps when the first, second, third light is taken away (0..1), wetness in the first's a; 3 its colour
+`floor` 74 x 26 tiles over y 385..632 of the painting (below 480: where the larger stage shows the floor drawn on, rooms_low.py): 0, 1, 2 what the floor keeps when the first, second, third light is taken away (0..1), wetness in the first's a; 3 its colour
 `front`  the ground that stands before the shoes (8 bit alpha, from 8 units above the feet line to 4 below)
 """
 import base64, glob, io, json, os, re, subprocess as s, sys, tempfile
@@ -107,7 +107,17 @@ def bake(room, d):
     # where they stand and where the light is, not evened out)
     F0 = float(np.exp(np.log(np.maximum(lum(Kf[ny // 3:, cx, 4]), .05)).mean())); Kf[:, :, :5] *= .84 * F0 ** -.40
     # the brightest side ends where the pen's own paint ends (the white card: about 1.1), however strong the lamp
-    m = np.maximum(Kf[:, :, :5].max(-1, keepdims=True), 1e-4); Kf[:, :, :5] *= np.where(m > .7, .7 + .55 * (1 - np.exp(-(m - .7) / .55)), m) / m; r, l, u, dn, fr, back = [Kf[:, :, f] for f in range(6)]
+    m = np.maximum(Kf[:, :, :5].max(-1, keepdims=True), 1e-4); Kf[:, :, :5] *= np.where(m > .7, .7 + .55 * (1 - np.exp(-(m - .7) / .55)), m) / m
+    # the pen draws every picture darker toward its left and right ends (ink.py `vig`): whoever stands there is in the same picture
+    vig = (1 - L["vig"] * (np.abs((np.arange(nx) + .5) / nx - .5) * 2) ** 2.6)[None, :, None]; Kf *= vig[:, :, None]
+    # and the judge of how bright a figure is: a white card on the stage, drawn by the room's own pen (stage_card.py), place by place. What was measured above says from
+    # which side the light comes and in what colour; the card says how much of it the painting shows. A dark room stays as dark as it is painted
+    kc = np.ones(nx); cf = SC + f"room3/card/{room}.json"
+    if os.path.exists(cf):
+        cj = json.load(open(cf)); cy = slice(int((290 - hf[1]) / (hf[2] - hf[1]) * ny), int((330 - hf[1]) / (hf[2] - hf[1]) * ny) + 1); fr_ = lum(Kf[cy, :, 4]).mean(0); uX_ = (np.arange(nx) + .5) * 1480 / nx
+        pt = [(u_, np.log(lum(np.array(c_)) / np.interp(u_, uX_, fr_))) for u_, c_ in zip(cj["u"], cj["card"]) if c_]
+        if pt: kc = np.exp(np.clip(np.interp(uX_, *np.array(pt).T), -.9, .25)); kc = cv2.blur(kc.astype(np.float32)[None], (5, 1), borderType=cv2.BORDER_REPLICATE)[0].astype(float); Kf[:, :, :5] *= kc[None, :, None, None]
+    r, l, u, dn, fr, back = [Kf[:, :, f] for f in range(6)]
     # what lies straight behind the figure at each place: its glare wraps round the edge
     lean = np.stack([lum(Kf[:, :, 0] - Kf[:, :, 1]), lum(Kf[:, :, 3] - Kf[:, :, 2])], -1); cone = np.clip((D[:, 2] - .3), 0, None) * 1.0
     dirx = np.einsum("yxdc,d->yxc", see, cone * D[:, 0]); diry = np.einsum("yxdc,d->yxc", see, cone * -D[:, 1]); tot = np.einsum("yxdc,d->yxc", see, cone); q = up_(np.stack([lum(dirx) / np.maximum(lum(tot), 1e-3), lum(diry) / np.maximum(lum(tot), 1e-3)], -1))
@@ -121,7 +131,7 @@ def bake(room, d):
     low = np.clip((Y_ + .1) / 1.9, 0, 1); haze = .04 * L["airk"] / .5 * np.clip(14 / L["airz"][0], .3, 1) * (1.25 - .75 * low); airc = .5 * rgb(L["air"]) + .5 * np.clip(E[:, :, 5] * .8 + E[:, :, 4] * .2, 0, 1); ba = beam
     aa = 1 - (1 - haze) * (1 - va) * (1 - ba); air = airc * haze[..., None] + vol * va[..., None] + sh * ba[..., None]
     aa, air = [cv2.GaussianBlur(v.astype(np.float32), (0, 0), 1.6).astype(float) for v in (aa, air)]   # nothing before a figure has an edge
-    cap = np.minimum(1, .10 / np.maximum(aa, 1e-3)); aa = aa * cap; air = air * cap[..., None]   # however thick the smoke, whom you fight is seen
+    cap = np.minimum(1, .10 / np.maximum(aa, 1e-3)); aa = aa * cap; air = air * cap[..., None] * vig   # however thick the smoke, whom you fight is seen
     # floor
     Fd = d["floor"]; fal, wet, fs, fao, ffil, fz, fem = Fd[..., :3], Fd[..., 3], Fd[..., 4], Fd[..., 5], Fd[..., 6], Fd[..., 7], Fd[..., 8]; FL_ = Fd[..., 10:]
     lc = d["lamps"][:, 3:6]
@@ -163,7 +173,7 @@ def bake(room, d):
     tiles = [A4(r), A4(l), A4(u), A4(dn), A4(fr), A4(back), A4(np.stack([q[..., 0], q[..., 1], sv], -1)), A4(air, aa)]
     assert all(np.isfinite(t_).all() for t_ in tiles) and np.isfinite(floor).all(), "broken numbers"
     out["tex"] = pack(np.concatenate(tiles, 0)); out["floor"] = pack(floor); out["front"] = base64.b64encode(cv2.imencode(".png", (a * 255 + .5).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 9])[1]).decode()
-    return out, dict(kb=kb, Eb=Eb, around=around, K=Kf, air=air, aa=aa, back=back, lean=q, front=a, floor=floor, A=A, sv=sv)
+    return out, dict(kb=kb, Eb=Eb, around=around, card=kc, K=Kf, air=air, aa=aa, back=back, lean=q, front=a, floor=floor, A=A, sv=sv)
 
 
 def pack(a):
@@ -216,7 +226,7 @@ def main():
         try:
             with tempfile.TemporaryDirectory() as T: o, x = bake(room, measure(room, T))
         except Exception as e: bad.append(room); print(room, "FAILED", repr(e)[:300]); continue
-        json.dump(o, open(f"{dst}{room}_stage.json", "w")); rows.append((room, x)); print(room, os.path.getsize(f"{dst}{room}_stage.json") // 1024, "KB bounce r l u d f b", "x %.2f" % x["kb"], np.round(x["kb"] * x["Eb"].mean((0, 1)).max(-1), 2).tolist(), "expo", o["expo"], "around %.3f" % x["around"], [c["w"] for c in o["casters"]], "wet", o["wet"], "water", o["water"], "sat", o["sat"], "ink", o["ink"], "outdoor", o["outdoor"])
+        json.dump(o, open(f"{dst}{room}_stage.json", "w")); rows.append((room, x)); print(room, os.path.getsize(f"{dst}{room}_stage.json") // 1024, "KB bounce r l u d f b", "x %.2f" % x["kb"], np.round(x["kb"] * x["Eb"].mean((0, 1)).max(-1), 2).tolist(), "expo", o["expo"], "around %.3f" % x["around"], "card x%.2f..%.2f" % (x["card"].min(), x["card"].max()), [c["w"] for c in o["casters"]], "wet", o["wet"], "water", o["water"], "sat", o["sat"], "ink", o["ink"], "outdoor", o["outdoor"])
     if sh: sheet(rows, sh)
     if bad: sys.exit("failed: " + " ".join(bad))
 

@@ -15,7 +15,9 @@
 #define SL_Z 6.3f
 #endif
 // the front strip is levelled: SL_RY0..SL_RY1 is searched for where the ground at the plane ends, column by column (tools/art/stage_light.py)
-static const int SL_NX = 48, SL_NY = 16, SL_GX = 28, SL_GY = 8, SL_ND = 768, SL_FX = 74, SL_FY = 10; static const float SL_Y0 = 30, SL_Y1 = 446, SL_FY0 = 385, SL_FY1 = 480, SL_RY0 = 380, SL_RY1 = 446, SL_RS = 1.6f;
+static const int SL_NX = 48, SL_NY = 16, SL_GX = 28, SL_GY = 8, SL_ND = 768, SL_FX = 74, SL_FY = 26; static const float SL_Y0 = 30, SL_Y1 = 446, SL_FY0 = 385, SL_FY1 = 632, SL_RY0 = 380, SL_RY1 = 446, SL_RS = 1.6f;
+// the floor is measured down to row 632 of the painting, 26 rows of 9.5: the larger stage shows it below the picture (rooms_low.py, rows 468..624). Down there the eye looks at its own feet, so its rays start nearer than NEARZ
+static inline float sl_near(float uy) { return mixf(NEARZ, fminf(NEARZ, 1.7f), sat((uy - 484) / 50)); }
 static v3 sl_at(float ux, float uy, float z) { return V((ux - CX) * z / FL, EYE - (uy - HZ) * z / FL, z); }
 static float sl_sun(v3 p) { v3 L = nrm(SUN_DIR); if (!SUNHIT(p)) return 0; return GOBO(p) * shade(p, L, (SUN_TOP - p.y) / fmaxf(L.y, .05f), SUN_SOFT, .02f); }
 static float sl_fall(const Lamp &l, float r) { return r > l.r ? 0 : l.I * sq(1 - sq(r / l.r)) / (1 + sq(r / l.r * 3)); }
@@ -55,7 +57,7 @@ static void stagelight(char **v) {
   // 3. the floor about the feet: colour 0-2, wet 3, sun 4, closeness 5, fill 6, distance 7, own light 8, id 9, then each lamp's strength there
   int NQ = 10 + lc; std::vector<float> Q((size_t)SL_FX * SL_FY * NQ, 0.f); const float pxk = 1 / (FL * 2.f);
   #pragma omp parallel for schedule(dynamic, 4)
-  for (int k = 0; k < SL_FX * SL_FY; k++) { float *q = &Q[(size_t)k * NQ]; const int S = 6; for (int s = 0; s < S; s++) { VIS = 3; float ux = (k % SL_FX + h1(k, s, 1)) * W0 / SL_FX, uy = SL_FY0 + (k / SL_FX + (s + .5f) / S) * (SL_FY1 - SL_FY0) / SL_FY; v3 d = {(ux - CX) / FL, (HZ - uy) / FL, 1}; float l = len(d), t, f[NCH]; H h; d = d * (1 / l); v3 o = {0, EYE, 0}; if (!march(o, d, NEARZ, 30, t, h, pxk)) continue; facts(o, d, t, h, pxk, f, 1 / l); VIS = 3;
+  for (int k = 0; k < SL_FX * SL_FY; k++) { float *q = &Q[(size_t)k * NQ]; const int S = 6; for (int s = 0; s < S; s++) { VIS = 3; float ux = (k % SL_FX + h1(k, s, 1)) * W0 / SL_FX, uy = SL_FY0 + (k / SL_FX + (s + .5f) / S) * (SL_FY1 - SL_FY0) / SL_FY; v3 d = {(ux - CX) / FL, (HZ - uy) / FL, 1}; float l = len(d), t, f[NCH]; H h; d = d * (1 / l); v3 o = {0, EYE, 0}; if (!march(o, d, sl_near(uy), 30, t, h, pxk)) continue; facts(o, d, t, h, pxk, f, 1 / l); VIS = 3;
       q[0] += f[5] / S; q[1] += f[6] / S; q[2] += f[7] / S; q[3] += sat(f[17]) / S; q[4] += f[8] / S; q[5] += f[13] / S; q[6] += f[19] / S; q[7] += f[0] / S; q[8] += f[18] / S; if (h.id == WATER_ID) q[9] += 1.f / S;
       v3 nn = {f[1], f[2], f[3]}, w = o + d * t + nn * .02f; for (int i = 0; i < NLAMP; i++) { const Lamp &m = LAMPS[i]; v3 e = m.p - w; float r = len(e); e = e * (1 / r); float a = fmaxf(dot(nn, e) * .85f + .15f, 0) * sl_fall(m, r); if (a > .004f && m.sh) a *= shade(w, e, r - .1f, 6); q[10 + i] += a / S; } } }
   fwrite(Q.data(), 4, Q.size(), F);
