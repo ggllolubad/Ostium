@@ -139,6 +139,7 @@ def world(w):
     """each of the two as its own picture with its own shadow on clear ground: <world>_<n>.webp and its place on the stage in things_<world>.json"""
     Sc = float(os.environ.get('MAP_S', 2.4)); os.makedirs(O, exist_ok=True); J = []
     for n_, win in enumerate(WIN[w]):
+        win = (win[0] - 70, win[1] - 80, win[2] + 120, win[3] + 120)      # room for the long shadows
         res = []
         for full in (1, 0):
             S = tc.TableScene(CAM, 4); lamps(S); S.add(box(-1.6, 1.6, TOP - .02, TOP, -.9, 1., .001), 'plain', '#8a8a8a', ink=0, shine=0); n0 = len(S.obj)

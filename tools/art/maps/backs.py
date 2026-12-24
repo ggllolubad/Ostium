@@ -12,6 +12,7 @@ if 'strip' in do:
             r = rng(3); h_ = np.full(c.shape, .40, F32) * np.array([1., .985, .95], F32)
             for _ in range(5200): y, q = r.uniform(-10, 994), r.uniform(-8, 104); L_ = r.uniform(10, 26); v = r.choice((.22, .40, .56, .70, .82)); cv2.line(h_, (int(q * 16), int(y * 16)), (int((q + r.normal(0, 3)) * 16), int((y + L_) * 16)), (v, v * .985, v * .94), 1, cv2.LINE_AA, 4)
             c = h_
+        if w in ('pyre', 'spire'): c = np.minimum(c, .62) * (1 - .6 * np.clip(1 - np.minimum(np.arange(984), 983 - np.arange(984)) / 34., 0, 1))[:, None, None]      # the burnt rim, the brass
         out(c, O + f'roll_{w}.webp')
 if 'turn' in do:
     s, li, *_ = build.make('foundry', S); s.h = -s.h; s.col = mix(s.col * .62, hexc(0x3a3a2c), .35 + .3 * sst(.45, .7, s.n(90, 77, 4))[..., None] * np.ones(3)); s.em = None; light(s, **li); out(np.dstack([s.out, s.al])[:, ::-1], O + 'back_foundry.webp')
