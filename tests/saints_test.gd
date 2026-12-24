@@ -14,7 +14,7 @@ func _switch_shown(host: Control) -> bool:
 	var p := SettingsPanel.open(host)
 	var found := false
 	for c in p._sheet.get_children():
-		if c is Button and String(c.text).begins_with("Playtest: unlock everything"):
+		if c is Button and String(c.text).begins_with("Unlock everything"):
 			found = true
 	p.queue_free()
 	return found
@@ -98,7 +98,7 @@ func _initialize() -> void:
 	SettingsPanel.page = "game"
 	var p := SettingsPanel.open(main)
 	for c in p._sheet.get_children():
-		if c is Button and String(c.text).begins_with("Playtest: unlock everything"):
+		if c is Button and String(c.text).begins_with("Unlock everything"):
 			(c as Button).pressed.emit()
 			break
 	await process_frame
