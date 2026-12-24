@@ -51,10 +51,10 @@ def parts(id):
     return _made[id]
 
 
-def over_edge(v, y, p, q, r=.016, fall=78):
+def over_edge(v, y, p, q, H=0., r=.016, fall=78):
     """what lies past the line p-q (world x, z) bends round it and hangs down: a coat over an anvil"""
     p, q = A(p), A(q); d = (q - p) / np.linalg.norm(q - p); n = A((d[1], -d[0])); n = n if n[1] < 0 else -n      # toward us
-    t = (v[:, [0, 2]] - p) @ n; h = v[:, 1] - y; e = np.maximum(t, 0); m = np.radians(fall); R = r + .8 * max(h.max(), 0); a = np.minimum(e / R, m); rest = np.maximum(e - R * m, 0)      # measured along its upper side: a thick coat is pressed together below, not torn open above
+    t = (v[:, [0, 2]] - p) @ n; h = v[:, 1] - y; e = np.maximum(t, 0); m = np.radians(fall); R = r + .8 * H; a = np.minimum(e / R, m); rest = np.maximum(e - R * m, 0)      # measured along its upper side: a thick coat is pressed together below, not torn open above
     f = r * np.sin(a) + rest * np.cos(m) + h * np.sin(a); g = -(r * (1 - np.cos(a)) + rest * np.sin(m)) + h * np.cos(a); o = v.copy(); k = t > 0
     o[k, 1] = y + g[k]; s = np.where(k, f - e, 0); o[:, 0] += n[0] * s; o[:, 2] += n[1] * s; return o
 
@@ -71,7 +71,7 @@ def lay(S, id, c, y, wide, see=True, lift=0.0, clear=True, turn=None, skip=(), f
     if tilt: q = np.radians(tilt); R = A([[1, 0, 0], [0, np.cos(q), -np.sin(q)], [0, np.sin(q), np.cos(q)]]) @ R
     W = V @ R.T; lo, hi = W.min(0), W.max(0)
     s = wide * M['size'] / max(hi[0] - lo[0], (hi[2] - lo[2]) * 1.06, (hi[1] - lo[1]) * 1.32)
-    mid = A([(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2]); le = np.radians(M.get('lean', 0) if see or foot else 0); Q = A([[1, 0, 0], [0, np.cos(le), -np.sin(le)], [0, np.sin(le), np.cos(le)]]); bend = (lambda v: over_edge(v, y + lift, *drape)) if drape else (lambda v: v); put = lambda v: bend(((v @ R.T - mid) * s) @ Q.T + (c[0], y + lift + .0006, c[2]))      # leaned back only for the eye, never for the shadow
+    mid = A([(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2]); le = np.radians(M.get('lean', 0) if see or foot else 0); Q = A([[1, 0, 0], [0, np.cos(le), -np.sin(le)], [0, np.sin(le), np.cos(le)]]); bend = (lambda v: over_edge(v, y + lift, *drape, H=(hi[1] - lo[1]) * s)) if drape else (lambda v: v); put = lambda v: bend(((v @ R.T - mid) * s) @ Q.T + (c[0], y + lift + .0006, c[2]))      # leaned back only for the eye, never for the shadow
     if foot: return [(put(m.V), (m.V @ R.T - mid)[:, 1] * s, m.F, i in b.clear) for i, (m, *_) in enumerate(b.parts) if i not in b.nofit]
     whole = (hi[0] - lo[0]) * max(hi[2] - lo[2], (hi[1] - lo[1]) * .8)
     for i, (m, kind, c1, c2, p, k) in enumerate(b.parts):
