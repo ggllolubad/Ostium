@@ -6,9 +6,16 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd hw_cra env FRAMES=40 HELD="fight w_cracked_retort - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_brass_alembic - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_philosophers_still - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_philosophers_still plaguewright ossuary:49 foundry_floor:75;blow w_brass_alembic - foundry_floor:75 throw;blow w_brass_alembic - foundry_floor:75 throw" bash art/process/render/film.sh stills tests/held_weapon_shot.gd hw_cra 1920x1200
-cmd hw_crb env FRAMES=40 HELD="fight w_cracked_retort - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_brass_alembic - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_philosophers_still - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_philosophers_still plaguewright ossuary:49 foundry_floor:75;blow w_brass_alembic - foundry_floor:75 throw;blow w_brass_alembic - foundry_floor:75 throw" bash art/process/render/film.sh stills tests/held_weapon_shot.gd hw_crb 1920x1200
-cmd hw_crc env HELD_OFF=1 FRAMES=40 HELD="fight w_cracked_retort - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_brass_alembic - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_philosophers_still - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_philosophers_still plaguewright ossuary:49 foundry_floor:75;blow w_brass_alembic - foundry_floor:75 throw;blow w_brass_alembic - foundry_floor:75 throw" bash art/process/render/film.sh stills tests/held_weapon_shot.gd hw_crc 1920x1200
-cmd hw_crd env HELD_OFF=1 FRAMES=40 HELD="fight w_cracked_retort - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_brass_alembic - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_philosophers_still - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_philosophers_still plaguewright ossuary:49 foundry_floor:75;blow w_brass_alembic - foundry_floor:75 throw;blow w_brass_alembic - foundry_floor:75 throw" bash art/process/render/film.sh stills tests/held_weapon_shot.gd hw_crd 1920x1200
-cmd hw_cre env FRAMES=40 HELD="fight w_philosophers_still plaguewright foundry_floor:75;blow w_brass_alembic - foundry_floor:75 throw;blow w_brass_alembic - foundry_floor:75 throw;blow w_brass_alembic - foundry_floor:75 throw;blow w_brass_alembic - foundry_floor:75 throw;blow w_brass_alembic - foundry_floor:75 throw" bash art/process/render/film.sh stills tests/held_weapon_shot.gd hw_cre 1920x1200
-cmd hw_crf env HELD_OFF=1 FRAMES=40 HELD="fight w_philosophers_still plaguewright foundry_floor:75;blow w_brass_alembic - foundry_floor:75 throw;blow w_brass_alembic - foundry_floor:75 throw;blow w_brass_alembic - foundry_floor:75 throw;blow w_brass_alembic - foundry_floor:75 throw;blow w_brass_alembic - foundry_floor:75 throw" bash art/process/render/film.sh stills tests/held_weapon_shot.gd hw_crf 1920x1200
+figures --px 2 --ss 2 ky_wenna_table
+cmd r1_alm_still python3 art/abbey_mock/ink3/table_almonry.py still
+cmd r1_alm_room python3 art/abbey_mock/ink3/table_almonry.py room
+cmd r1_alm_flow python3 art/abbey_mock/ink3/table_almonry.py flow
+cmd r1_alm_move_1_8 python3 art/abbey_mock/ink3/table_almonry.py move 1 8
+cmd r1_alm_move_9_16 python3 art/abbey_mock/ink3/table_almonry.py move 9 16
+cmd r1_alm_move_17_24 python3 art/abbey_mock/ink3/table_almonry.py move 17 24
+cmd r1_cel_still python3 art/abbey_mock/ink3/table_cellarium.py still
+cmd r1_cel_room python3 art/abbey_mock/ink3/table_cellarium.py room
+cmd r1_cel_flow python3 art/abbey_mock/ink3/table_cellarium.py flow
+cmd r1_cel_move_1_8 python3 art/abbey_mock/ink3/table_cellarium.py move 1 8
+cmd r1_cel_move_9_16 python3 art/abbey_mock/ink3/table_cellarium.py move 9 16
+cmd r1_cel_move_17_24 python3 art/abbey_mock/ink3/table_cellarium.py move 17 24
