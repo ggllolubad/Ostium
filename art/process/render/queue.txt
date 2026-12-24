@@ -6,5 +6,10 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd r1_a python3 tools/art/items3d/sheet.py /tmp/shots/r1_a rl_kindling_coal rl_coffin_nail rl_sundial_gnomon rl_astrolabe_hand rl_cracked_prism rl_scrying_bowl rl_charnel_lamp rl_bell_clapper rl_glassblowers_pipe fl_heal fl_steam rl_iron_hinge rl_kraken_beak rl_moneylenders_scale rl_smoked_glass rl_leech_jar rl_queens_stinger rl_pyre_tongs rl_last_hours_hand rl_copper_coil rl_beggars_bowl rl_warding_salt rl_butchers_hook rl_wall_rivet rl_torn_sky_antler 
-cmd r1_t python3 tools/art/items3d/sheet.py /tmp/shots/r1_t --table rl_kindling_coal rl_coffin_nail rl_sundial_gnomon rl_astrolabe_hand rl_cracked_prism rl_scrying_bowl rl_charnel_lamp rl_bell_clapper rl_glassblowers_pipe fl_heal fl_steam rl_iron_hinge rl_kraken_beak rl_moneylenders_scale rl_smoked_glass rl_leech_jar rl_queens_stinger rl_pyre_tongs rl_last_hours_hand rl_copper_coil rl_beggars_bowl rl_warding_salt rl_butchers_hook rl_wall_rivet rl_torn_sky_antler 
+cmd smithyE_still python3 art/abbey_mock/ink3/table_smithy.py still
+cmd smithyE_room python3 art/abbey_mock/ink3/table_smithy.py room
+cmd smithyE_things python3 art/abbey_mock/ink3/table_smithy.py things
+cmd smithyE_m1 python3 art/abbey_mock/ink3/table_smithy.py move 1 6
+cmd smithyE_m2 python3 art/abbey_mock/ink3/table_smithy.py move 7 12
+cmd smithyE_m3 python3 art/abbey_mock/ink3/table_smithy.py move 13 18
+cmd smithyE_m4 python3 art/abbey_mock/ink3/table_smithy.py move 19 24
