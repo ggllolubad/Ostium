@@ -177,6 +177,29 @@ func _initialize() -> void:
 	await secs(2.4)
 	ok(UiFeel.alive() == 0, "every act cleans up after itself (%d)" % UiFeel.alive())
 
+	# --- money between any two points, on any node: it lands, is heard, counts, and stays only when asked to
+	var table := Node2D.new()
+	ui.screen.add_child(table)
+	var sum := UiStyle.label("", 20)
+	ui.screen.add_child(sum)
+	UiFeel.seen("t_sum", 10)
+	await secs(1.1)
+	var hit := [0]
+	var sent := UiFeel.send(Vector2(100, 100), Vector2(400, 300), 60, {"on": table, "keep": true, "landed": func(): hit[0] += 1, "count": [sum, "t_sum", 70]})
+	ok(sent == 5 and table.get_child_count() == 5, "60 gold is five coins on the table (%d)" % sent)
+	await secs(1.3)
+	ok(hit[0] == 1 and sum.text == "70" and table.get_child_count() == 5, "they land once, the figure says 70 and they lie there")
+	UiFeel.send(Vector2(400, 300), Vector2(100, 100), 60, {"on": table, "ostia": true})
+	await secs(1.3)
+	ok(table.get_child_count() == 5 and UiFeel.alive() == 0, "those not kept are gone again (%d on the table)" % table.get_child_count())
+	UiStyle.settings["ui_effects"] = "subtle"
+	UiFeel.send(Vector2(100, 100), Vector2(400, 300), 60, {"on": table, "landed": func(): hit[0] += 1, "count": [sum, "t_sum", 90]})
+	await secs(0.9)
+	ok(table.get_child_count() == 5 and hit[0] == 2 and sum.text == "90", "Subtle: nothing crosses, the figure and the landing still come")
+	UiStyle.settings.erase("ui_effects")
+	table.queue_free()
+	sum.queue_free()
+
 	# --- less, when less is asked for
 	for set in [["ui_effects", "subtle"], ["reduced_motion", true]]:
 		UiStyle.settings[set[0]] = set[1]

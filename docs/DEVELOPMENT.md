@@ -264,6 +264,7 @@ What a player's act on a screen feels like is in one file, `scripts/ui_feel.gd`:
 | `UiFeel.unseal(at)` | large: a seal cracks and falls off something new; any press ends it |
 | `UiFeel.shop_act(...)` | the Abbey's shops: wafers, then the keeper's own touch (sparks, seal, chalk) |
 
+- **Money anywhere:** `UiFeel.send(from, to, amount, {ostia, on, keep, sound, count, landed, ...})` sends coins or wafers between any two points on any node, by amount, with the landing, its sound and the figure rolling; `keep` leaves them lying there (a purse emptied on a table). `paid` and the shops are built on the same pieces.
 - **Figures** that change go through `UiFeel.count(label, key, value, "%d")` (or `count_in` for several in one rich text): they roll from what was last shown under that key, tint for a moment, and end on the true number, also when the screen is drawn again in the middle. `UiFeel.price(label)` marks a price so a refusal finds it.
 - A clicked button that is disabled shakes a little by itself; give it the meta `feel_quiet` if it should not.
 - An act with its own sound calls `UiFeel.hush()` (most of the calls above do), and the button's click stays silent.

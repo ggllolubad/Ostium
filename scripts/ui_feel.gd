@@ -365,13 +365,45 @@ static func _sprite(g: Node, file: String, at: Vector2, k: float, frames := 1) -
 	g.add_child(s)
 	return s
 
-## Coins that go from one place to another in a low arc, turning, one after the other.
-static func _coins(g: Node2D, from: Vector2, to: Vector2, n: int, ostia := false) -> void:
+## Money that crosses from any point to any point (a purse on a table, a dish, a hand, a price), for any screen.
+## `amount`: what it is worth; more of it is more pieces. Returns how many were sent. Points are in the space of the node
+## the pieces are laid on. `opts`, all optional:
+##   ostia: true for the order's lead wafers instead of gold     on: the node to lay them on (default: UiFeel's own layer)
+##   n: how many pieces (default by amount, 2 to `most`, 5)      spread: how far apart they land, Vector2
+##   size: a piece's width in px (default 29)                    lift: how high the arc goes (default by distance)
+##   keep: true and they stay lying where they land; they are then the caller's, in the group "feel_coins" of `on`
+##   sound: an event id heard as the first one lands             landed: a Callable called as the last one lands
+##   count: [label, key, value, text]: the figure rolls to its new value as they land (or leave, with `leave`: true)
+## With the Subtle setting, or another player's act in co-op, nothing crosses: the sound, the figure and `landed` still come.
+static func send(from: Vector2, to: Vector2, amount: int, opts := {}) -> int:
+	var arrive := 0.36
+	var fig: Array = opts.get("count", [])
+	if not fig.is_empty():
+		count(fig[0], fig[1], fig[2], fig[3] if fig.size() > 3 else "%d", 1, 0.0 if opts.get("leave", false) else arrive)
+	var k := _begin()
+	var own := not opts.has("on")
+	var n := int(opts.get("n", clampi(absi(amount) / 14 + 2, 2, int(opts.get("most", 5))))) if k > 0.0 else 0
+	if k > 0.0 and k < 1.0 and not opts.get("keep", false):
+		n = maxi(1, int(n * k))
+	if n > 0:
+		_coins(_group(arrive + 0.05 * n + 0.4) if own else opts.on, from, to, n, bool(opts.get("ostia", false)), opts)
+	if _ensure() and (opts.has("sound") or opts.has("landed")):
+		var tw := _tree.create_tween()
+		tw.tween_interval(arrive if n > 0 else 0.01)
+		tw.tween_callback(func(): if opts.has("sound"): Sfx.play(String(opts.sound)))
+		tw.tween_interval(0.05 * maxi(n - 1, 0) + 0.01)
+		tw.tween_callback(func(): if opts.has("landed") and (opts.landed as Callable).is_valid(): (opts.landed as Callable).call())
+	return n
+
+## The pieces themselves: a low arc, turning, one after the other, and flat where they land.
+static func _coins(g: Node, from: Vector2, to: Vector2, n: int, ostia := false, opts := {}) -> void:
+	var sp: Vector2 = opts.get("spread", Vector2(9, 5))
+	var size := float(opts.get("size", 29.0)) / 72.0
 	for i in n:
 		var a := from + Vector2(randf_range(-5, 5), randf_range(-3, 3))
-		var b := to + Vector2(randf_range(-9, 9), randf_range(-4, 5))
-		var mid := (a + b) * 0.5 - Vector2(0, clampf(a.distance_to(b) * 0.16, 26.0, 90.0) + randf() * 14.0)
-		var s := _sprite(g, "wafer.png" if ostia else "coin.png", a, 0.4, 8)
+		var b := to + Vector2(randf_range(-sp.x, sp.x), randf_range(-sp.y, sp.y))
+		var mid := (a + b) * 0.5 - Vector2(0, float(opts.get("lift", clampf(a.distance_to(b) * 0.16, 26.0, 90.0))) + randf() * 14.0)
+		var s := _sprite(g, "wafer.png" if ostia else "coin.png", a, size, 8)
 		s.modulate.a = 0.0
 		var spin := randi() % 8
 		var tw := s.create_tween()
@@ -381,8 +413,12 @@ static func _coins(g: Node2D, from: Vector2, to: Vector2, n: int, ostia := false
 			s.position = a.lerp(mid, u).lerp(mid.lerp(b, u), u)
 			s.frame = (spin + int(u * 11.0)) % 8, 0.0, 1.0, 0.36).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		tw.tween_callback(func(): s.frame = 0)
-		tw.tween_property(s, "scale", Vector2(0.34, 0.3), 0.05)
+		tw.tween_property(s, "scale", Vector2(size * 0.86, size * 0.76), 0.05)
+		if opts.get("keep", false):
+			s.add_to_group("feel_coins")
+			continue
 		tw.tween_property(s, "modulate:a", 0.0, 0.16)
+		tw.tween_callback(s.queue_free)
 
 ## A little dust pressed out from under something set down.
 static func _dust(g: Node2D, at: Vector2, w: float, n := 5, tint := Color(1, 1, 1), alpha := 0.6) -> void:
