@@ -631,6 +631,13 @@ func _expand(p: Dictionary, gr: Dictionary = {}) -> Dictionary:
 			p.b[bw[0]] = p.b.get(bw[0], 0.0) + float(p.g[g]) * float(bw[1])
 	return p
 
+## Clips played in place of others from now on: a weapon too heavy for the quick ones (HeldWeapon).
+func stand_in(swap: Dictionary) -> void:
+	if swap.is_empty():
+		return
+	set_d = set_d.duplicate()
+	set_d.swap = (set_d.get("swap", {}) as Dictionary).merged(swap, true)
+
 func has_clip(n: String) -> bool:
 	return set_d.has(n) and set_d[n] is Dictionary and set_d[n].has("_tracks")
 
@@ -1318,6 +1325,9 @@ const FOE_DYN := [["cape", ["cape", "cope", "cloak", "mantle", "shroud"]], ["hai
 func _resolve_dynamics(rig: BoneRig) -> void:
 	var B: Dictionary = rig.bones()
 	var spec: Dictionary = set_d.get("dyn", {}).duplicate()
+	for b in B:
+		if B[b].has("dyn"):
+			spec[b] = B[b].dyn   # what hangs from a given weapon or was hung on the belt for it (BoneRig.hold)
 	if set_d.get("auto_dyn", false):
 		for b in B:
 			if spec.has(b) or B[b].parent == null:

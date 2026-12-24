@@ -3431,6 +3431,26 @@ func _intent_slot(it: Dictionary) -> String:
 			return "focus"
 	return "sweep" if tg == "all_heroes" else "hex"
 
+## Heroes stand behind the foes in the drawing order, so the head of a weapon used to vanish behind the one it struck. From the top of the swing (`t0`)
+## until the arm is back (`t1`) the hero who strikes is drawn last; then the line is as it was. Several may overlap: each goes back to its own place.
+var _strikers := []
+var _line_order := []
+func _strike_in_front(v: UiUnit, t0: float, t1: float) -> void:
+	await get_tree().create_timer(t0).timeout
+	if not is_instance_valid(v) or v.get_parent() != field or _strikers.has(v):
+		return
+	if _strikers.is_empty():
+		_line_order = field.get_children()
+	_strikers.append(v)
+	field.move_child(v, -1)
+	await get_tree().create_timer(maxf(0.0, t1 - t0)).timeout
+	_strikers = _strikers.filter(func(x): return is_instance_valid(x) and x != v)
+	var at := 0
+	for c in _line_order:
+		if is_instance_valid(c) and c.get_parent() == field and not _strikers.has(c):
+			field.move_child(c, at)
+			at += 1
+
 ## Effects for a keyframed motion: timed to the clip's impact (or the moment a thrown thing leaves the hand), and
 ## shaped by how the clip delivers it (data/motions/*.json "fx").
 func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem: String) -> void:
@@ -3449,6 +3469,8 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 	var col: Color = Vfx.EL.get(elem, Color("c8b8e8")) if elem != "" else UiStyle.CREAM
 	var thrown := fx.begins_with("flask") or fx.begins_with("bolt") or fx.begins_with("sand") or fx.begins_with("light") or fx == "wave"
 	var t0 := 0.0
+	if v.side == "hero" and fx in ["melee", "pierce"]:
+		_strike_in_front(v, float(res.impact) * 0.75, float(res.dur) * 0.94)
 	if thrown:
 		await get_tree().create_timer(float(res.release)).timeout
 		t0 = float(res.release)

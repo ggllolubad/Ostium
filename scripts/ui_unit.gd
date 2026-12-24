@@ -195,8 +195,8 @@ func _setup_bone(u: Dictionary, key: String) -> void:
 	add_child(sprite)
 	bone = BoneRig.new()
 	bone.setup(key, Vector2(j.canvas[0], j.canvas[1]) * k)
-	if u.side == "hero":
-		bone.hold(HeldWeapon.of(int(u.get("run_index", -1)), key))
+	var given := HeldWeapon.of(int(u.get("run_index", -1)), key) if u.side == "hero" else {}
+	bone.hold(given)
 	bone.base_offset = Vector2(-x0, -y0) * k
 	# the rig's own rect is what the body's CanvasGroup draws inside (plus its margin): the whole ink, not just the
 	# canvas, or art reaching past the canvas's right or bottom edge is cut off in a box (Cole, 2026-12-09)
@@ -221,6 +221,7 @@ func _setup_bone(u: Dictionary, key: String) -> void:
 	var m := MotionPlayer.new()
 	if m.setup(Motion.set_name_for(key, String(u.side)), facing, seed_phase, bone):
 		mp = m
+		mp.stand_in(given.get("swap", {}))
 		# rulers move with more weight than their court: slower wind-ups, longer holds (effects stay in sync)
 		var tier := String(Data.ENEMIES.get(String(u.key), {}).get("tier", "")) if u.side != "hero" else ""
 		mp.speed = 0.82 if tier == "boss" else (0.92 if tier == "elite" else 1.0)
@@ -794,6 +795,8 @@ func play_hit(heavy := false) -> void:
 func held_texture(bone_name: String) -> Texture2D:
 	if bone == null:
 		return null
+	if not bone.thrown.is_empty():
+		return bone.thrown[0]   # a mouthful out of the vessel; the vessel stays in the hand
 	for l in bone.rig.get("layers", []):
 		if String(l.bone) == bone_name:
 			return bone.layer_tex.get(l.name, [null])[0]
@@ -802,6 +805,8 @@ func held_texture(bone_name: String) -> Texture2D:
 ## How dense that picture is over the rig's own grid, so the thrown copy keeps its size.
 func held_density(bone_name: String) -> float:
 	if bone != null:
+		if not bone.thrown.is_empty():
+			return BoneRig.density(bone.thrown)
 		for l in bone.rig.get("layers", []):
 			var e: Array = bone.layer_tex.get(l.name, [])
 			if String(l.bone) == bone_name and not e.is_empty() and e[0] != null:

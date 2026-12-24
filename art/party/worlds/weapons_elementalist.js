@@ -35,7 +35,7 @@ function book(f, k) {
 
 // ------------------------------------------------------------------ ASH STAFF: a hedge-cut ash pole whose fork closed on a coal, and the coal is still alight
 function ashStaff(k) {
-  const { f, m, A, Q } = man(7501, k, -4), w = '#a08a66', T = 7501;
+  const { f, m, A, Q } = man(7501, k, -4), w = '#b39d76', T = 7501;
   f.bone('staff');
   const bend = u => 3.2 * Math.sin(u / 41) + 1.6 * Math.sin(u / 17), P = [-176, -130, -84, -40, 0, 40, 84, 126, 160].map(u => Q(u, bend(u)));
   const top = Q(160, bend(160)), prong = s => [Q(150, bend(155) + s * 2), Q(172, s * 13), Q(194, s * 20), Q(216, s * 16), Q(231, s * 7)];

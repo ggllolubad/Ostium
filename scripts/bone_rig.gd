@@ -47,27 +47,45 @@ func setup(k: String, display_size: Vector2) -> void:
 	if relit():
 		material = RoomLight.material(RIG_LIT)   # lit by the scene's lights (shaders/rig_lit.gdshader)
 
-## A weapon in the native one's place (HeldWeapon.entry): the layer on its bone keeps its name and gets another picture, corner and place in the
-## drawing order. Call it before a MotionPlayer is set up on the rig: that one measures what a hand carries.
+## The weapon a hero was given, in their hands (HeldWeapon.entry; tools/art/held_weapons.py says what each part is). A part takes the place of a layer of
+## the rig and keeps its name, so the motions' own draw order still finds it, or is a layer of its own, on a bone of the rig or on one that hangs from it.
+## Call it before a MotionPlayer is set up on the rig: that one measures what a hand carries.
+var thrown := []   # what flies when a clip throws what the hand holds, as an entry of layer_tex: the weapon itself stays in the hand
 func hold(e: Dictionary) -> void:
 	if e.is_empty():
 		return
 	rig = rig.duplicate(true)
-	var z := INF
+	rig.bones.merge(e.get("bones", {}))
+	for b in e.get("move", {}):
+		var by := Vector2(e.move[b][0], e.move[b][1])
+		_nudge(rig.bones[b], "pivot", by)
+		for l in rig.layers:
+			if String(l.bone) == String(b):
+				_nudge(l, "pos", by)
+				for v in rig.get("variants", {}):
+					if rig.variants[v].has(l.name):
+						_nudge(rig.variants[v][l.name], "pos", by)
+	var gone: Array = e.get("hide", [])
+	rig.layers = rig.layers.filter(func(l): return not gone.has(l.name))
+	for p in e.put:
+		var at: Dictionary = {}
+		for l in rig.layers:
+			if String(l.name) == String(p.name):
+				at = l
+		if at.is_empty():
+			rig.layers.append(at)
+		at.merge(p, true)
+	layer_tex = {}
 	for l in rig.layers:
-		if String(l.bone) == String(e.under):
-			z = minf(z, float(l.z) - 0.5)
-	for l in rig.layers:
-		if String(l.bone) == String(e.bone):
-			l.file = e.file
-			l.pos = e.pos
-			l.size = e.size
-			if z < INF:
-				l.z = z
-			layer_tex[l.name] = _entry(String(l.file), l)
+		layer_tex[l.name] = _entry(String(l.get("file", l.name)), l)
+	if e.has("thrown"):
+		thrown = _entry(String(e.thrown.file), e.thrown)
 	order = rig.layers.duplicate()
 	order.sort_custom(func(a, b): return a.z < b.z)
 	queue_redraw()
+
+static func _nudge(d: Dictionary, k: String, by: Vector2) -> void:
+	d[k] = [float(d[k][0]) + by.x, float(d[k][1]) + by.y]
 
 const RIG_LIT := preload("res://shaders/rig_lit.gdshader")
 
@@ -136,9 +154,17 @@ func set_variant(v: String) -> void:
 		layer_tex[l.name] = _entry(String(l.get("file", l.name)), l)
 	var vs: Dictionary = rig.variants.get(v, {})
 	for ln in vs:
+		if _given(String(ln)):
+			continue   # a given weapon is there, or the layer is put away: the course changes nothing on it
 		var x: Dictionary = vs[ln]
 		layer_tex[ln] = _entry(String(x.file), x)
 	queue_redraw()
+
+func _given(n: String) -> bool:
+	for l in rig.layers:
+		if String(l.name) == n:
+			return l.has("file")
+	return true
 
 func bones() -> Dictionary:
 	return rig.get("bones", {})
@@ -237,7 +263,7 @@ func _draw() -> void:
 	var cache := {}
 	for l in order:
 		var lt: Array = layer_tex.get(l.name, [])
-		if lt.is_empty() or lt[0] == null or hide_layers.has(l.name):
+		if lt.is_empty() or lt[0] == null or (hide_layers.has(l.name) and not l.has("file")):
 			continue
 		if not skip_bones.is_empty() and _under(String(l.bone), skip_bones):
 			continue

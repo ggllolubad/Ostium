@@ -2,8 +2,8 @@ extends SceneTree
 ## The weapons a hero can be given, in the fist (scripts/held_weapon.gd; the setting is switched on for this test only).
 ##   godot --path . --rendering-driver opengl3 --script res://tests/held_weapon_shot.gd -- <outdir> poses <rig,rig> <weapon,weapon|own>   every motion, one sheet a rig and weapon
 ##   ... -- <outdir> film <rig> <weapon> <clip>                    one motion frame by frame at 60 a second, <clip>_NNN.png, on grey
-##   ... -- <outdir> fight <weapon> <path or -> <room> [room ...]  a real fight in each room, first hero a Bulwark with that weapon
-##   ... -- <outdir> blow <weapon> <path or -> <room> <clip>       the same fight, the Bulwark's blow frame by frame
+##   ... -- <outdir> fight <weapon> <path or -> <room> [room ...]  a real fight in each room, the first hero one of the weapon's calling who wears it
+##   ... -- <outdir> blow <weapon> <path or -> <room> <clip>       the same fight, that hero's motion frame by frame, with the drawing order and what flies
 var a: PackedStringArray
 var out := ""
 
@@ -14,8 +14,21 @@ func _initialize() -> void:
 	DirAccess.make_dir_recursive_absolute(out)
 	if a[1] == "stills":   # art/process/render/film.sh: another window or renderer on a GitHub machine
 		OS.set_environment("SHOT_SIZE", a[2])
-		OS.set_environment("FRAMES", "40")
-		a = PackedStringArray([out, "blow", "w_templar_hammer", "-", "foundry_floor:75", "overhead"])
+		if OS.get_environment("FRAMES") == "":
+			OS.set_environment("FRAMES", "40")
+		var what := OS.get_environment("HELD") if OS.get_environment("HELD") != "" else "blow w_templar_hammer - foundry_floor:75 overhead"   # what would stand after <outdir>; several with ;
+		for w in what.split(";", false):
+			a = PackedStringArray([a[0]]) + w.strip_edges().split(" ", false)
+			await _do()
+	else:
+		await _do()
+	quit()
+
+func _do() -> void:
+	out = a[0]
+	if a[1] == "blow":
+		out = out.path_join("%s_%s" % [a[2], a[5]])
+		DirAccess.make_dir_recursive_absolute(out)
 	match String(a[1]):
 		"poses":
 			for r in a[2].split(","):
@@ -25,7 +38,6 @@ func _initialize() -> void:
 			await _film(a[2], a[3], a[4])
 		_:
 			await _fights()
-	quit()
 
 func _figure(key: String, weapon: String, tile: Vector2i, floor_y: float, x: float, sc: float) -> Array:
 	var vp := SubViewport.new()
@@ -52,15 +64,30 @@ func _figure(key: String, weapon: String, tile: Vector2i, floor_y: float, x: flo
 	vp.add_child(r)
 	var mp := MotionPlayer.new()
 	mp.setup(Motion.set_name_for(key, "hero"), 1.0, 0.0, r)
+	if weapon != "own":
+		mp.stand_in(HeldWeapon.entry(weapon, key).get("swap", {}))
 	return [vp, r, mp]
 
+## A calling's attacks and gestures, each once, with what a given weapon plays in their place.
+func _clips(mp: MotionPlayer) -> Array:
+	var out := []
+	for sl in mp.set_d.get("slots", {}):
+		for n in mp.set_d.slots[sl]:
+			var c := String(mp.set_d.get("swap", {}).get(n, n))
+			if not out.has(c) and mp.has_clip(c):
+				out.append(c)
+	for n in ["bottle_swing", "hit_heavy", "death"]:
+		if mp.has_clip(n):
+			out.append(n)
+	return out
+
 func _poses(key: String, weapon: String) -> void:
-	var tile := Vector2i(430, 400)
-	var f := _figure(key, weapon, tile, 372.0, 190.0, 0.62)
+	var tile := Vector2i(430, 420)
+	var f := _figure(key, weapon, tile, 392.0, 200.0, 0.62)
 	var vp: SubViewport = f[0]
 	var r: BoneRig = f[1]
 	var mp: MotionPlayer = f[2]
-	var clips := ["overhead", "wide_swing", "rally", "taunt", "door_bash", "brace", "interpose", "hit_heavy", "death"]
+	var clips := _clips(mp)
 	var C := 6
 	var o := Image.create(tile.x * C, tile.y * clips.size(), false, Image.FORMAT_RGB8)
 	for ci in clips.size():
@@ -88,7 +115,7 @@ func _poses(key: String, weapon: String) -> void:
 				o.blit_rect(im, Rect2i(Vector2i.ZERO, tile), Vector2i(i * tile.x, ci * tile.y))
 				i += 1
 	o.save_jpg(out.path_join("%s_%s.jpg" % [key, weapon]), 0.88)
-	print(key, " ", weapon)
+	print(key, " ", weapon, " ", " ".join(clips))
 	vp.queue_free()
 	await process_frame
 
@@ -121,7 +148,8 @@ func _fights() -> void:
 	m.gauntlet = true
 	m.carry = {}
 	m.run_mode = false
-	m.party = ["bulwark", "hexweaver", "vessel"]
+	var cls := String(Data._load_json("res://data/run.json").gear.get(a[2], {}).get("cls", "bulwark"))
+	m.party = [cls, "vessel", "billman"]
 	for word in a.slice(4, 5 if a[1] == "blow" else a.size()):
 		var room := String(word).get_slice(":", 0)   # room:N takes encounter N
 		var enc := 3
@@ -141,11 +169,14 @@ func _fights() -> void:
 		for k in 45:
 			await process_frame
 		if a[1] != "blow":
-			root.get_texture().get_image().save_png(out.path_join("%s_%s%s.png" % [room, a[2], "" if a[3] == "-" else "_" + a[3]]))
+			root.get_texture().get_image().save_jpg(out.path_join("%s_%s%s.jpg" % [room, a[2], "" if a[3] == "-" else "_" + a[3]]), 0.93)
 			print("saved ", room)
 			continue
 		var v: UiUnit = m.unit_views[m.s.heroes[0].id]
-		v.mp.play(a[5])
-		for fr in int(OS.get_environment("FRAMES")) if OS.get_environment("FRAMES") != "" else 66:
+		var res := v.play_clip(a[5])
+		m._motion_fx(res, v, [m.unit_views[m.s.enemies[0].id]], "hit", "")
+		for fr in int(OS.get_environment("FRAMES")) if OS.get_environment("FRAMES") != "" else 84:
 			await process_frame
-			root.get_texture().get_image().save_png(out.path_join("blow_%03d.png" % fr))
+			root.get_texture().get_image().save_jpg(out.path_join("blow_%03d.jpg" % fr), 0.93)
+	m.queue_free()
+	await process_frame

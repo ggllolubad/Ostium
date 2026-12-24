@@ -64,7 +64,7 @@ function brassAlembic() {
   // the lute at the waist: clay, and the green that weeps from it
   for (const y of [-14, 15]) { const p = [q(-14, y - 2), q(-6, y + 1), q(5, y + 1.5), q(14, y - 2)]; f.line(p, 7.4, INK); f.line(p, 5, '#5e5348'); f.line(p.map(z => add(z, [0, -1.4])), 1.1, '#9a8c78', { op: 0.7 }); }
   for (const [x, l] of [[-9, 20], [-3, 11], [10, 15]]) f.stroke([q(x, 17), q(x * 1.4, 17 + l * 0.55), q(x * 1.6, 17 + l)], 5, '#6f9c86', { op: 0.9 });
-  f.part([q(87, 17), q(90, 25), q(87, 30), q(83, 25)], { fill: '#b8d84a', shade: 0.25, ...small, hatch: false });
+  f.part([q(86.5, 13), q(90, 21), q(87, 27), q(83, 21)], { fill: '#b8d84a', shade: 0.25, ...small, hatch: false });
   gob(f, '#c4cf4a', '#6c6e1c'); return f;
 }
 

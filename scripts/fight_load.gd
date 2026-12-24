@@ -72,8 +72,10 @@ static func paths(room: String, units: Array, cards: Array = []) -> Array:
 static func for_fight(room: String, foes: Array, hero_rows: Array) -> Array:
 	var units := []
 	var cards := []
+	var held := []
 	for h in hero_rows:
 		units.append(unit_key(String(h.key), String(h.get("sub", ""))))
+		held += HeldWeapon.pictures(int(h.get("index", -1)), units[-1])
 		cards += h.get("deck", [])
 		cards += Data.HEROES.get(String(h.key), {}).get("kit", [])
 	var count := {}
@@ -82,7 +84,7 @@ static func for_fight(room: String, foes: Array, hero_rows: Array) -> Array:
 		count[k] = int(count.get(k, 0)) + 1
 		if int(count[k]) == 2 and BoneRig.has_rig(String(k) + "__alt"):
 			units.append(String(k) + "__alt")   # every other one of a foe that comes in twos has its own arrangement
-	return paths(room, units, cards)
+	return paths(room, units, cards) + held
 
 ## The rig key a unit's figure uses (as UiUnit picks it): a hero's path variant where it has one.
 static func unit_key(key: String, sub := "") -> String:

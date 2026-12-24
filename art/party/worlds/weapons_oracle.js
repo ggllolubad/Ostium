@@ -53,11 +53,10 @@ function openFront(f, M, sk, elbow) { f.bone('front'); clip(f, FRONT.map(q => [.
 function boneDice() {
   const f = fig(7701);
   f.bone('thing'); cup(f, P0, 26, false);
-  const w = [add(WN, [-13, 2]), add(WN, [-6, 11]), add(WN, [5, 14])];
+  const w = [add(WN, [-8, -8]), add(WN, [-3, 2]), add(WN, [2, 9]), add(WN, [7, 15])];
   openHand(f, MF, skin, EN);
-  f.line(w, 4, INK); f.line(w, 2, '#b09a62');   // the cord round her wrist
   f.bone('dice'); f.flat([[8, -4], [14, -18], [30, -24], [48, -20], [54, -8], [36, -3]].map(MF), '#1c120e', { op: 0.6 }); die(f, MF([24, -9]), 18.5, 0.45, [6, 5, 3]); die(f, MF([44, -12]), 17.5, 1.1, [4, 2, 6]); die(f, MF([33, -27]), 17, 0.8, [5, 3, 1]);
-  openFront(f, MF, skin, EN);
+  openFront(f, MF, skin, EN); f.line(w, 4.2, INK); f.line(w, 2.2, '#b09a62');   // the cord round her wrist, that the cup hangs by
   f.bone('hang'); cup(f, P0, 26, true);
   hook(f); putBy(f); return f;
 }
