@@ -95,7 +95,7 @@ func _step(who := 1) -> void:
 	ui.next_who = who
 	ui._screen("", "", "res://assets/art/paper.png", true)
 	building = false
-	ui.screen.theme = _night()
+	ui.screen.theme = _note_theme()
 	for c in cards:
 		if is_instance_valid(c):
 			c.queue_free()
@@ -103,7 +103,7 @@ func _step(who := 1) -> void:
 
 ## The notes that stand by the pointer: dark cloth with pale words, as everything written at the camp; no parchment here.
 static var _notes: Theme = null
-static func _night() -> Theme:
+static func _note_theme() -> Theme:
 	if _notes == null:
 		_notes = Theme.new()
 		var b := StyleBoxTexture.new()
