@@ -19,7 +19,7 @@ Pictures: `pics/weap_1_four_in_a_row.jpg`, `weap_2_nine_fights.jpg` (dark ossuar
 
 ## Found on the way and mended: swings were cut off in a box
 In real fights every weapon that left the figure's resting outline by more than 32 px was cropped, his own mace too (a Control reports its own size to the renderer, the body's CanvasGroup draws only inside that). `BoneRig._draw` now lets the renderer measure what is drawn. It touches every fighter. Seen in the game with the Bulwark; no other figure was looked at.
-It shows a second thing that the crop had hidden: heroes are drawn behind foes, so at the moment a blow lands the weapon's head is behind the foe it hits (`weap_3_blow.jpg`, fourth picture; his own mace too). Open: draw the one who strikes in front for the length of the blow (`field.move_child` in main.gd). Not done.
+It shows a second thing that the crop had hidden: heroes are drawn behind foes, so at the moment a blow lands the weapon's head is behind the foe it hits (seen in the film; his own mace too). Open: draw the one who strikes in front for the length of the blow (`field.move_child` in main.gd). Not done.
 The film plays the motion alone (`mp.play`): no card, no damage, no effects.
 
 ## What the other fifteen would take (counted from the figures at rest, not tried)

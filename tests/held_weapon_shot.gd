@@ -12,6 +12,10 @@ func _initialize() -> void:
 	a = OS.get_cmdline_user_args()
 	out = a[0]
 	DirAccess.make_dir_recursive_absolute(out)
+	if a[1] == "stills":   # art/process/render/film.sh: another window or renderer on a GitHub machine
+		OS.set_environment("SHOT_SIZE", a[2])
+		OS.set_environment("FRAMES", "40")
+		a = PackedStringArray([out, "blow", "w_templar_hammer", "-", "foundry_floor:75", "overhead"])
 	match String(a[1]):
 		"poses":
 			for r in a[2].split(","):
