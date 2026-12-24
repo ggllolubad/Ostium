@@ -43,7 +43,7 @@ def rise(x, z):
 def rect(x0, z0, x1, z1): return A([(x0, z0), (x1, z0), (x1, z1), (x0, z1)], float)
 
 
-def blanket(S):
+def blanket(S, Z1=Z1):
     lo, hi = ('#5a4635', '#3b2c20'), ('#4f1d18', '#32110f')
     S.add(tk.sheet(tk.ragged(rect(-BX, Z0, BX, Z1), .03, .012, 11), .002, .009, rise, .026, 5, .012), 'cloth', *lo, (0, 520, .3, .10), shine=.02)
     for s in (-1, 1):      # woven bands across both ends, dark threads beside them
@@ -142,7 +142,7 @@ def splint(b):
         t = np.linspace(0, 2 * np.pi, 30); pr = [(.0635 * np.sign(np.cos(q)) * abs(np.cos(q)) ** .55, .0135 + .0125 * np.sign(np.sin(q)) * abs(np.sin(q)) ** .7) for q in t[:-1]]
         for k in range(3):
             o = (k - 1) * w * .31; P = [(x + o + np.radians(a) * z * .9, y + .0016 * k + .0010, z) for z, y in pr]; m = sweep(A(P), A([(-w * .20, -.0011), (w * .20, -.0011), (w * .20, .0011), (-w * .20, .0011)]), closed=True, up=(1, 0, 0)); roughen(m, .0010, 60, k + int(abs(x) * 500), 2); b.cloth(m, ('#d8ccae', '#9c8f70'), w=700, stain=.12)
-    P = [(.118, .028, .02), (.150, .020, .070), (.182, .006, .112), (.150, .004, .150), (.196, .003, .178)]; m = sweep(smooth_path(P, 9), A([(-.014, -.001), (.014, -.001), (.014, .001), (-.014, .001)])); b.cloth(m, ('#d8ccae', '#9c8f70'), w=700)      # its loose end
+    P = [(.110, .030, .03), (.128, .024, .068), (.150, .010, .104), (.186, .004, .124), (.232, .003, .118)]; m = sweep(smooth_path(P, 9), A([(-.014, -.001), (.014, -.001), (.014, .001), (-.014, .001)])); b.cloth(m, ('#d8ccae', '#9c8f70'), w=700)      # its loose end
     b.wood(turned([(.0001, -.034), (.020, -.034), (.020, -.027), (.010, -.024), (.010, .024), (.020, .027), (.020, .034), (.0001, .034)], .020, 20).rot('y', 62).move(-.105, 0, .118), ('#6a4a2c', '#46301c')); b.cord(turned([(.0105, -.024), (.0175, -.021), (.0180, .0), (.0175, .021), (.0105, .024)], .020, 22).rot('y', 62).move(-.105, 0, .118), ('#3c3a36', '#22201e'))
     P = [(-.092, .036, .124), (-.050, .018, .142), (-.010, .004, .120), (.030, .003, .136), (.052, .004, .118)]; b.cord(tube(smooth_path(P, 9), .0014, 5), ('#3c3a36', '#22201e')); t = np.linspace(-1.15, 1.15, 18); b.steel(tube(np.stack([.078 + .034 * np.sin(t), .0045 + 0 * t, .150 - .034 * np.cos(t)], -1), np.linspace(.0030, .0008, 18), 7), 0)      # thread and a curved needle
 
@@ -171,7 +171,7 @@ SEATS = (194, 548, 1052, 1406)
 def cloth(S, view, x):
     C = S.cam; g = lambda a, b: rise(a, b) * .8 + .002
     if view == 'far': q = tk.lay(C, [(x - 160, 540), (x + 160, 540), (x + 172, 812), (x - 172, 812)], 0.0)
-    else: q = rect(-.74, NEAR['cz'] + .02 + .32, .74, NEAR['cz'] + 1.02)
+    else: q = rect(-.74, NEAR['cz'] + .34, .74, NEAR['cz'] + 1.25)
     S.add(tk.sheet(tk.ragged(q, .02, .005, x), .019, .005, g, .02, 7, .005), 'cloth', '#a8a29a', '#77716a', (0, 620, .2, .06), shine=.02); mid = q.mean(0); P = q * .95 + mid * .05; S.add(tk.stitches(np.concatenate([P, P[:1]]), .0245, .014, .012, .0016, rise=g), 'straw', '#8c867c', '#5e5850', ink=.6)
 
 
@@ -191,7 +191,7 @@ def one(id):
 
 def flat(job):
     k, view, x = job; cam, L = (FAR, LIGHT) if view == 'far' else (NEAR, LNEAR); win = (-400, -126, 2000, 1210) if view == 'far' else (-400, -126, 2000, 1126); S = scene(cam, L)
-    if k == 'blanket': blanket(S); name = 'blanket_' + view
+    if k == 'blanket': blanket(S, Z1 if view == 'far' else 3.74); name = 'blanket_' + view
     else: cloth(S, view, x); name = 'cloth_' + (str(SEATS.index(x)) if view == 'far' else 'near'); win = (x - 240, 500, x + 240, 860) if view == 'far' else win
     p, r = crop(cut_out(S, PX, win), win, PX); save(p, name + '.webp'); print(name, r, flush=True); return name, r
 
