@@ -23,10 +23,10 @@
 6. Blind review of all new screens, the whole gate on GitHub (`team/render 'look gate <name>'`), both renderers. Never checked here: a real graphics card, real Windows and Mac machines.
 7. New cover, GIF, banner (all nine heroes) and social preview go up WITH the big update (Cole). Merge only when Cole says so.
 
-## After the update: fighters in 3D (a question of Cole's, no decision)
+## After the update: fighters in 3D (Cole, 22:30: held off for now, "this looks amazing and i would love to move toward this in the future but for now let's keep the revised 2d models")
 The Barrow Thane was built three ways (art/process/refs/trial3d, sources art/process/trial3d): hidden depth under the drawing gains little at fight size; the full model looks like Ostium, weaker as a still, better in motion. 71 minutes for him; about
 45 each for the next, so some 245 helper hours for 326 figures without motions. Not proven: bare faces, robes, beasts, a live model in Godot (he has 538,000 triangles, 40,000 to 80,000 wanted; the pen as shaders on both renderers).
-Advice given: ship first, then a live test with the Thane and one bare-faced robed hero, then rulers first.
+The proportions must follow the drawing more closely (he noticed: neck longer, helm and mantle smaller, cloak narrow). Advice given: ship first, then a live test with the Thane and one bare-faced robed hero, then rulers first.
 
 ## Interface (Cole, 2026-12-23, 12:47 and 13:31)
 "tack on interface work ... I just want to make sure the whole game feels spotless and polished ... interfaces across the entire game and buttons and any UI element", everything about the cards except their art; and
