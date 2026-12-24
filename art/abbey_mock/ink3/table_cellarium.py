@@ -40,13 +40,13 @@ def counter(S):
     for k in range(n): T_.append(box(X0 + (R.random() - .5) * .05, X1 + (R.random() - .5) * .05, TOP - .065, TOP + (R.random() - .5) * .003, Z0_ + k * w + .0022, Z0_ + (k + 1) * w - .0022, .008, (60, 1, 10), .004, int(R.integers(1e6)), 5))
     m = add(T_)
     for k in range(40): c = (r.random() * (X1 - X0) + X0, r.random() * (Z1 - Z0_) + Z0_); d = np.hypot(m.V[:, 0] - c[0], m.V[:, 2] - c[1]); m.V[:, 1] -= .0020 * np.exp(-(d / .016) ** 2) * (m.V[:, 1] > TOP - .02)
-    pr.wood(S, m, ('#604a34', '#48382a'), .42, .9, worn=.28, shine=.13); f = box(X0 - .02, X1 + .02, TOP - .14, TOP + .004, Z0_ - .05, Z0_ + .002, .012, (50, 4, 1), .006, 3); pr.wood(S, f, ('#4c3825', '#3a2c1e'), .2, .8, worn=.4)
+    pr.wood(S, m, ('#604a34', '#48382a'), .42, .9, worn=.08, shine=.03); f = box(X0 - .02, X1 + .02, TOP - .14, TOP + .004, Z0_ - .05, Z0_ + .002, .012, (50, 4, 1), .006, 3); pr.wood(S, f, ('#4c3825', '#3a2c1e'), .2, .8, worn=.4)
     N = [ball(.0068, .003, .0068, 8).move(x + (R.random() - .5) * .02, TOP + .002, Z0_ + (k + q) * w) for k in range(n) for x in (X0 + .07, -.42, .40, X1 - .07) for q in (.25, .75)]; pr.iron(S, add(N), .2, ink=.7)
     pr.iron(S, add([rbox(.050, .15, .062, .005, (2, 4, 3), .0012, 4 + int(x * 9)).move(x, TOP - .066, Z0_ - .024) for x in (X0 + .10, -.45, .42, X1 - .10)] + [ball(.009, .009, .006, 9).move(x, TOP - .066 + d, Z0_ - .058) for x in (X0 + .10, -.45, .42, X1 - .10) for d in (-.045, .045)]), .2)
     for x in (X0 + .42, X1 - .42): pr.barrel(S, x, 0, 3.1, .33, .735, int(x * 10) + 90)
     # chalk: the line between his side and yours, and a stroke between lane and lane
     a = np.linspace(0, 1, 120); y = LAY['line'] + 4 * np.sin(a * 5) + 1.2 * np.sin(a * 40); L = [tk.rule(P(*np.stack([LX[0] - 6 + a * (LX[-1] + LW - LX[0] + 12), y + d], 1)), TOP + .0040, r_) for d, r_ in ((0, .0030), (3.2, .0016))]
-    for x in LX[1:]: b = np.linspace(0, 1, 60); L.append(tk.rule(P(*np.stack([x + 2 * np.sin(b * 9 + x), LAY['line'] + 16 + b * 366], 1)), TOP + .0040, .0014))
+    for x in LX[1:]: b = np.linspace(0, 1, 60); L.append(tk.rule(P(*np.stack([x + 2 * np.sin(b * 9 + x), LAY['line'] + 16 + b * 334], 1)), TOP + .0040, .0014))
     S.add(add(L), 'plain', '#c9c4b2', ink=0, shadow=False)
 
 
@@ -102,7 +102,7 @@ def slate(S):
 
 def odds(S):
     """what lies about: a tallow light by the slate, crumbs, a cheese rind, wax drips, the mouse's share"""
-    b = kit.B(); q = at(*LAY['stub']); b.iron(lathe([(.0001, 0), (.040, 0), (.046, .003), (.054, .011), (.052, .012), (.042, .006), (.0001, .005)], 32, wear=.001, seed=3).move(q[0], TOP, q[1]), .25, ('#74777f', '#6a3d26')); m = lathe([(.018, 0), (.0172, .012), (.0162, .070), (.013, .074), (.0001, .070)], 22, wear=.0016, seed=5); m.T[:, 0] = m.V[:, 1]; b.wax(m.move(q[0], TOP + .005, q[1]), '#cdbb8a', .075, .55); b.wax(add([tube([(q[0] + np.cos(a) * .015, TOP + .074, q[1] + np.sin(a) * .015), (q[0] + np.cos(a) * .0178, TOP + .054, q[1] + np.sin(a) * .0178), (q[0] + np.cos(a) * .0176, TOP + .074 - l, q[1] + np.sin(a) * .0176)], [.003, .003, .0046], 7) for a, l in ((-1.9, .05), (-1.1, .034), (-2.6, .044))]), '#cdbb8a', .07, .4); b.paint(tube([(q[0], TOP + .074, q[1]), (q[0] + .002, TOP + .086, q[1])], .0018, 5), '#1c1410'); b.flame((q[0] + .002, TOP + .082, q[1]), .050); b.lights = []
+    b = kit.B(); ts.candle(b, at(*LAY['stub']), TOP, .086)
     r = rng(8); c = at(LX[0] + LW * .8, LAY['line'] - 14); su.crumbs(b, (c[0], c[1]), 16, (.05, .012), .0040, seed=4)
     for m, *_ in b.parts[-1:]: m.V[:, 1] += TOP
     put_in(S, b)
@@ -132,25 +132,27 @@ def purse(level):
 THINGS = {**{'buy_' + k: (lambda k=k: buy(k, True)) for k in KEYS}, **{'out_' + k: (lambda k=k: buy(k, False)) for k in KEYS}, **{'dish_%d' % i: (lambda i=i: dish(i)) for i in range(9)}, **{'till_%d' % i: (lambda i=i: purse(i)) for i in range(9)}}
 
 
-SK = ('#a8765c', '#84543f'); KN = ('#6e6a62', '#46433e'); GREY = ('#4a4a4c', '#2f3033')
+SK = ('#a8765c', '#84543f'); KN = ('#4a4640', '#2e2b28'); GREY = ('#57524a', '#38342f'); CUFF = ('#43454a', '#2b2d31')
 def godric(S, down):
     n0 = len(S.obj)
     """hands in knitted mitts with the fingers out, one by the bread and one by his purse; behind them his leather apron with the candles in its pocket, the rope and the keys"""
     lift = A((0, .34, .20)) * (1 - down) ** 1.5; cx = KEEPER['p'][0] + .02
     for (q, fwd, left, cu) in ((at(*LAY['hands'][0]), (.12, -1), False, .30), (at(*LAY['hands'][1]), (-.10, -1), True, .55)):
         s = 1 if left else -1; o = (q[0], q[1] + lift[2]); w = fk.hand(S, o, fwd, left, TOP + .003 + lift[1], SK, 1.17, curl=cu, spread=1.0, bony=.75, fat=1.1); fk.mitt(S, o, fwd, left, TOP + .003 + lift[1], KN, 1.17, curl=cu, spread=1.0, bony=.75, fat=1.1)
-        fk.sleeve(S, w, (cx + s * .40, 1.14 + lift[1] * .8, q[1] + .36 + lift[2] * .8), (cx + s * .27, 1.48, Z1 + .58), GREY, 3 + s, turnback=KN)
+        fk.sleeve(S, w, (cx + s * .40, 1.14 + lift[1] * .8, q[1] + .36 + lift[2] * .8), (cx + s * .27, 1.48, Z1 + .58), GREY, 3 + s, turnback=CUFF)
     S.moves = (n0, len(S.obj))      # what comes down with his hands: the move's pictures are carried along it
     # his tally post stays where the figure has it, at his right hand
     pr.wood(S, box(cx - .47, cx - .37, 0, 1.75, Z1 + .36, Z1 + .44, .008, (2, 26, 2), .004, 9, long='y'), ('#6e5234', '#4a3724'), .3, worn=.4); S.add(add([tube([(cx - .455 + .012 * j, .30 + .13 * i, Z1 + .357), (cx - .450 + .012 * j, .36 + .13 * i, Z1 + .357)], .0016, 4) for i in range(10) for j in range(4 + i % 3)]), 'plain', '#cfc9b6', ink=0, shadow=False)
-    # the front of him
-    def body(u, v): a = (u - .5) * 3.3; r = np.interp(v, [0, .45, 1], [.27, .29, .36]) * (1 + .030 * np.sin(u * 40) * np.clip(v * 1.6 - .5, 0, 1)); return cx + np.sin(a) * r, 1.46 - 1.20 * v, Z1 + .47 - np.cos(a) * r * .72
-    S.add(thick(grid(body, 90, 50), .006), 'cloth', *GREY, (0, 260, 0, .2), shine=.04); S.add(add([tk_knit(cx + s_ * .10, Z1 + .20, s_) for s_ in (-1, 1)]), 'cloth', '#6f6a58', '#4c4838', (0, 150, 0, .1), shine=.03)
-    def ap(u, v): a = (u - .5) * 2.0; r = np.interp(v, [0, .45, 1], [.282, .302, .374]) + .034; return cx + np.sin(a) * r, 1.12 - .84 * v, Z1 + .47 - np.cos(a) * r * .72 - .004 * np.sin(u * 13)
-    S.add(thick(grid(ap, 60, 40), .006), 'leather', '#5c3a22', '#3a2314', shine=.2); z = Z1 + .47 - .345 * .72
-    S.add(rope([(cx + np.sin(a) * .336, 1.12 + .010 * np.cos(a * 2), Z1 + .47 - np.cos(a) * .336 * .74) for a in np.linspace(-1.5, 1.5, 24)], .012, 2), 'straw', '#94804f', '#665534')
-    S.add(box(cx - .062, cx + .062, .82, .95, z - .034, z - .012, .006, (5, 5, 1), .002, 3), 'leather', '#6a4428', '#442a18', shine=.22); S.add(add([lathe([(.011, 0), (.0115, .09), (.006, .10), (.0001, .10)], 12).rot('z', a).move(cx + x, .90, z - .023) for x, a in ((-.036, 5), (-.010, -3), (.018, 2), (.042, -6))]), 'wax', '#cdbf96', p=(9., 0), shine=.3)
-    a = np.linspace(0, 6.283, 25)[:-1]; kx = cx - .235; kz = Z1 + .30; pr.iron(S, add([tube(np.stack([kx + np.cos(a) * .040, 1.03 + np.sin(a) * .040, kz + 0 * a - .02], 1), .004, 6, closed=True)] + [add([tube([(0, 0, 0), (0, -.075, 0)], .0040, 6), rbox(.022, .018, .004, .001).move(.010, -.070, 0), tube([(np.cos(t) * .010, .008 + np.sin(t) * .010, 0) for t in a], .003, 5, closed=True)]).rot('z', d).move(kx + d * .0012, .985, kz - .022) for d in (-26, -9, 8, 24)]), .1, ('#5a5d68', '#5e3a26'))
+    # the front of him, as the figure has it: a pleated tunic, half an apron with the candles in its pocket, the cord with its two tails, the ring of keys at his hip. We look down on it: what counts hangs below the table's height
+    zf = lambda x, y: Z1 + .47 - np.sqrt(max(0, 1 - ((x - cx) / np.interp(y, [.2, .9, 1.46], [.40, .33, .27])) ** 2)) * np.interp(y, [.2, .9, 1.46], [.29, .235, .19])
+    def body(u, v): a = (u - .5) * 3.3; r = np.interp(v, [0, .45, 1], [.27, .33, .40]) * (1 + .055 * np.sin(u * 46 + 2 * np.sin(v * 3)) * np.clip(v * 1.9 - .5, 0, 1)); return cx + np.sin(a) * r, 1.46 - 1.26 * v, Z1 + .47 - np.cos(a) * r * .72
+    S.add(thick(grid(body, 160, 60), .006), 'cloth', '#5c5952', '#3a3833', (0, 260, 0, .2), shine=.03); S.add(add([tk_knit(cx + s_ * .10, Z1 + .20, s_) for s_ in (-1, 1)]), 'cloth', '#625c4e', '#423d33', (0, 150, 0, .1), shine=.03)
+    def ap(u, v): x = cx - .235 + .29 * u + .010 * np.sin(v * 5); y = 1.10 - .76 * v; z = np.array([[zf(a_, b_) for a_, b_ in zip(p_, q_)] for p_, q_ in zip(np.atleast_2d(x), np.atleast_2d(y))]); return x, y, z - .030 - .008 * np.sin(u * 17 + v * 2) * np.clip(v * 1.5, 0, 1)
+    S.add(thick(grid(ap, 60, 40), .006), 'leather', '#5a3524', '#381f15', shine=.12); front = lambda x, y, o: (x, y, zf(x, y) - o)
+    pk = cx - .100; S.add(add([box(pk - .066, pk + .066, .50, .64, zf(pk, .57) - .062, zf(pk, .57) - .036, .008, (5, 5, 1), .003, 3)]), 'leather', '#643d2a', '#40241a', shine=.12); S.add(add([tube([front(pk - .056, .515 + .014 * k, .0635), front(pk - .056, .523 + .014 * k, .0635)], .0014, 4) for k in range(8)] + [tube([front(pk + .056, .515 + .014 * k, .0635), front(pk + .056, .523 + .014 * k, .0635)], .0014, 4) for k in range(8)]), 'straw', '#b59d66', ink=.3)
+    S.add(add([lathe([(.0110, 0), (.0115, .10), (.006, .112), (.0001, .112)], 12).rot('z', a).move(pk + x, .60, zf(pk, .6) - .050) for x, a in ((-.038, 5), (-.006, -3), (.030, 4))]), 'wax', '#d6cba4', p=(9., 0), shine=.2)
+    S.add(add([rope([(cx + np.sin(a) * .345, 1.08 + .012 * np.cos(a * 2), Z1 + .47 - np.cos(a) * .345 * .77) for a in np.linspace(-1.5, 1.5, 24)], .012, 2)] + [rope(smooth_path([front(cx + .080, 1.07, .055), front(cx + .080 + .012 * k, .86, .060), front(cx + .078 + .022 * k, .62 - .05 * k, .058), front(cx + .080 + .022 * k, .50 - .05 * k, .058)], 5), .0095, 2) for k in (0, 1)] + [lathe([(.0001, .03), (.010, .028), (.013, .012), (.017, -.026), (.0001, -.026)], 12, wear=.002).move(*front(cx + .080 + .022 * k, .485 - .05 * k, .058)) for k in (0, 1)]), 'straw', '#94804f', '#665534')
+    a = np.linspace(0, 6.283, 29)[:-1]; kx, ky = cx + .205, .70; kz = zf(kx, ky) - .040; pr.iron(S, tube(np.stack([kx + np.cos(a) * .046, ky + np.sin(a) * .046, kz + 0 * a], 1), .0042, 6, closed=True), 0, ('#7c808a', '#4a4c54'), .3); pr.iron(S, add([add([tube([(0, 0, 0), (0, -.095, 0)], .0048, 6), rbox(.026, .020, .005, .001).move(.012, -.086, 0), tube([(np.cos(t) * .012, .010 + np.sin(t) * .012, 0) for t in a], .0036, 5, closed=True)]).rot('z', d).move(kx + d * .0013, ky - .046, kz - .004) for d in (-30, -13, 3, 19, 34)]), .05, ('#4a4d57', '#4e3426'), .3)
 
 
 def tk_knit(x, z, s): return tube(smooth_path([(x + s * .10, 1.52, z + .10), (x + s * .03, 1.36, z + .03), (x - s * .06, 1.20, z + .01), (x - s * .13, 1.12, z + .03)], 6), .070, 14)

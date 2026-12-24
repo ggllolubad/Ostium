@@ -168,8 +168,19 @@ def main(M, a):
     elif c == 'flow': d = os.path.join(OUT, 'move'); os.makedirs(d, exist_ok=True); R = {'%02d' % i: flow(M, i, d) for i in range(STEPS + 1)}; json.dump(dict(steps=STEPS, reach=R), open(os.path.join(OUT, 'move.json'), 'w')); print('flow', max(R.values()))
 
 
-def tag(b, T, x, y, w, h, to, seed=1, up=0.0):
-    """a paper tag lying at stage (x, y, w, h), its head to the left, tied with twine to the stage point `to`: (sx, sy, height)"""
+def tag(b, T, x, y, w, h, to, seed=1, up=0.0, nail=True):
+    """a paper tag lying at stage (x, y, w, h), its head to the left. Its cord is tied to something: a nail in the board just above it, or (nail=False) the thing at the stage point `to`: (sx, sy, height)"""
     c = 11; P, TOP = T.P, T.top + up; q = P((x, y + h / 2 - 6), (x + c, y + 1), (x + w * .5, y), (x + w, y + 2), (x + w + 1, y + h * .5), (x + w - 1, y + h), (x + w * .5, y + h - 1), (x + c, y + h - 1), (x, y + h / 2 + 6)); o = tk.ragged(q, .009, .0008, seed); f = lambda a, d: .0012 * (1 + geo.fbm(np.stack([a * 16, d * 16, 0 * a + seed], -1), 5, 2)) + .0035 * np.clip((a - q[3][0] + .018) / .018, 0, 1) ** 2
-    b.add(tk.sheet(o, TOP + .006, .0011, f, .009, seed, .0016), 'hide', '#c9b588', '#a18a5e', shine=.05, ink=.85); h0 = P((x + 12, y + h / 2))[0]; b.leather(kit.ringy((h0[0], TOP + .0105, h0[1]), .0058, .0018), ('#7a3422', '#4e2016')); e = P((to[0], to[1]))[0]; m = (h0 + e) / 2 + (0, .010)
-    b.cord(add([tube(smooth_path([(h0[0], TOP + .010, h0[1]), (m[0], TOP + .013 + to[2] * .4, m[1] + d), (e[0], TOP + to[2], e[1] + d * .4)], 5), .0017, 5) for d in (-.004, .006)]))
+    b.add(tk.sheet(o, TOP + .006, .0011, f, .009, seed, .0016), 'hide', '#cdb98c', '#a68f62', shine=.05, ink=.85); h0 = P((x + 12, y + h / 2))[0]; b.leather(kit.ringy((h0[0], TOP + .0105, h0[1]), .0058, .0018), ('#7a3422', '#4e2016')); tw = ('#b39a60', '#7c673c')
+    if nail:
+        e = P((x + 5 + 4 * (seed % 3), y - 13))[0]; b.iron(add([ball(.0062, .0030, .0062, 10).move(e[0], TOP + .0135, e[1]), tube([(e[0], TOP, e[1]), (e[0], TOP + .012, e[1])], .0022, 6)]), .1, ('#83868f', '#5e3a26')); a = np.linspace(0, 6.283, 15); L = [tube(np.stack([e[0] + np.cos(a) * .0052, TOP + .0065 + .0016 * k + 0 * a, e[1] + np.sin(a) * .0052], 1), .0015, 5) for k in range(3)]
+        b.cord(add(L + [tube(smooth_path([(h0[0] + d * .3, TOP + .0100, h0[1]), ((h0[0] + e[0]) / 2 + d, TOP + .0085, (h0[1] + e[1]) / 2 + d * .4), (e[0] + d * .8, TOP + .0080, e[1])], 5), .0016, 5) for d in (-.005, .005)]), tw); return
+    e = P((to[0], to[1]))[0]; m = (h0 + e) / 2 + (0, .010); b.cord(add([tube(smooth_path([(h0[0], TOP + .010, h0[1]), (m[0], TOP + .013 + to[2] * .4, m[1] + d), (e[0], TOP + to[2], e[1] + d * .4)], 5), .0017, 5) for d in (-.004, .006)]), tw)
+
+
+def candle(b, q, TOP, h=.105, r=.0172, seed=3, dish=('#74777f', '#6a3d26')):
+    """the one candle of every table: a tallow stub run down over its iron dish, the flame of the things (kit.B.flame). Give the table a small lamp at its place"""
+    b.iron(lathe([(.0001, 0), (.040, 0), (.046, .003), (.054, .011), (.052, .012), (.042, .006), (.0001, .005)], 32, wear=.001, seed=3).move(q[0], TOP, q[1]), .2, dish); m = lathe([(r * 1.05, 0), (r, .012), (r * .95, h * .94), (r * .76, h), (.0001, h * .95)], 24, wear=.0016, seed=5); m.T[:, 0] = m.V[:, 1]; b.wax(m.move(q[0], TOP + .005, q[1]), '#d6c69a', h, .55)
+    g = rng(seed); L = []
+    for k in range(5): a, l = -1.6 + (k - 2) * .8 + g.normal() * .2, h * (.3 + .45 * g.random()); c, s_ = np.cos(a), np.sin(a); L.append(tube([(q[0] + c * r * .88, TOP + h, q[1] + s_ * r * .88), (q[0] + c * r * 1.03, TOP + h - l * .4, q[1] + s_ * r * 1.03), (q[0] + c * r * 1.03, TOP + h - l, q[1] + s_ * r * 1.03)], [r * .16, r * .15, r * .25], 7))
+    b.wax(add(L), '#d6c69a', h, .4); b.flame((q[0], TOP + h + .001, q[1]), .056, seed=seed); b.lights = []

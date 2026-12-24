@@ -304,8 +304,13 @@ def odds(S):
     pr.iron(S, add(N), .12, ink=.8)
     # a tallow stub in a pool of its own fat, by her left hand
     p, c, k, r_, f = LAY['light']['lamps'][2]
-    pr.candle(S, p[0], TOP + .004, p[2], .130, .017, seed=12, k=0.0, dish='iron')
+    b = kit.B(); ts_candle(b, (p[0], p[2]), TOP + .004); put_in(S, b)
     S.lamp(p, c, k, r_, 5)
+
+
+def ts_candle(*a, **k):
+    from table_shop import candle
+    candle(*a, **k)
 
 
 # ================================================================== what can be taken up, or grows and shrinks: things of their own
@@ -390,21 +395,11 @@ def hild(S, down=1.0):
     """she has come round to the anvil: a hand flat on the bench to either side of it, broad and knotted as the figure's, the leather of her apron behind the horn"""
     lift = A((0, .34, .20)) * (1 - down) ** 1.5; n0 = len(S.obj)
     def arm(q, fwd, left, seed, **k):
-        w = fk.hand(S, (q[0], q[1] + lift[2]), fwd, left, TOP + .006 + lift[1], SK, 1.20, bony=1.0, fat=1.12, res=.0021, **k); s = 1 if left else -1
-        out = fk.forearm(S, w, (AX + s * .52, 1.16 + lift[1] * .8, q[1] + .38 + lift[2] * .8), (AX + s * .30, 1.50, 5.18), SK, (.0305, .046, .050, .062)); fk.bracer(S, out, .10, .42)
-        # the pale branches the lightning left on her
-        r = rng(seed); L = []
-        def grow(t, an, da, n, th):
-            p = [out(t, an)]
-            for k in range(n):
-                t += .055 + .02 * r.random(); an += da + (r.random() - .5) * .42; p.append(out(min(t, .98), an))
-                if k in (1, 3) and th > .0012: grow(t, an, da + (.5 if r.random() < .5 else -.5), 3, th * .7)
-            L.append(tube(A(p) + A((0, .0012, 0)), np.linspace(th, th * .4, len(p)), 5))
-        for a in (-.5, .1, .7): grow(.46, a, (r.random() - .5) * .2, 7, .0017)
-        S.add(add(L), 'plain', '#dcb8a2', ink=0, shine=.1, shadow=False)
+        w = fk.hand(S, (q[0], q[1] + lift[2]), fwd, left, TOP + .006 + lift[1], SK, 1.20, bony=1.15, fat=1.12, res=.0021, **k); s = 1 if left else -1
+        out = fk.forearm(S, w, (AX + s * .52, 1.16 + lift[1] * .8, q[1] + .38 + lift[2] * .8), (AX + s * .30, 1.50, 5.18), SK, (.0305, .046, .050, .062)); fk.strap(S, out) if not left else None; fk.scars(S, out, .26 if not left else .10, seed)
     # her right (our left) on the corner of the hide, her left (our right) between the anvil and her till: her weight on both, and she looks at what you have brought
-    z = P(tuple(LAY['hands'][0]))[0][1]; arm((B0 - .070, z), (-.10, -1), False, 5, curl=.30, spread=1.1, hook=True, grime=1.0, burn=(.016, .0345, .046))      # the thumb hooked over the bench's edge
-    arm(P(tuple(LAY['hands'][1]))[0], (.10, -1), True, 6, curl=.55, spread=.9, grime=.9)
+    z = P(tuple(LAY['hands'][0]))[0][1]; arm((B0 - .070, z), (-.10, -1), False, 5, curl=.30, spread=1.1, hook=True, grime=1.35, burn=(.016, .0345, .046))      # the thumb hooked over the bench's edge
+    arm(P(tuple(LAY['hands'][1]))[0], (.10, -1), True, 6, curl=.55, spread=.9, grime=1.35)
     S.moves = (n0, len(S.obj))
     def ap(u, v):
         x = AX + .03 + (u - .5) * np.interp(v, [0, .25, 1], [.44, .60, .72])

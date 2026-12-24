@@ -206,7 +206,7 @@ func _write() -> void:
 		var away := not it.is_empty() and is_same(arm[i], it)
 		if away:
 			marks.add_child(TablePiece.mark(kit, "rack_f" if i - q0 < 6 else "rack_n", arm[i].id, Vector2(r.get_center().x, r.position.y + J.rack.mid)))
-		_named(Abbey.item_name(arm[i]), r.get_center().x, r.position.y + J.rack.name, r.size.x + 2, 17, _name_col(arm[i], 0.7 if away else 1.0))
+		_named(Abbey.item_name(arm[i]), r.get_center().x, r.position.y + J.rack.name, r.size.x - 8, 17, _name_col(arm[i], 0.7 if away else 1.0))
 	if arm.is_empty():
 		var r := hook(J, 4)
 		_shadow(_lbl("The blanket is bare. Brother Fenn sells gear; the road gives it.", Vector2(r.position.x - 120, r.position.y + 10), Vector2(370, 60), 18, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER, words))

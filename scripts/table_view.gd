@@ -9,7 +9,7 @@ const IN_S := 1.0
 const OUT_S := 0.6
 const FADE_S := 0.15           # "Interface effects: Subtle": no camera, a short fade
 const PENCIL := Color("e9d9b4")
-const TAG_INK := Color("2f2013")
+const TAG_INK := Color("1c1008")
 
 var kit: TableSet
 var still: TextureRect
@@ -98,7 +98,6 @@ func _step_back(r: Array) -> void:
 	b.text = "Step back"
 	b.add_theme_font_size_override("font_size", 24)
 	b.focus_mode = Control.FOCUS_NONE
-	b.tooltip_text = "Step away from the table (Esc)"
 	b.position = Vector2(r[0], r[1])
 	b.size = Vector2(r[2], r[3])
 	Ink.link(b, true, true)
@@ -283,6 +282,10 @@ func _named(t: String, c: float, y: float, w: float, fs: int, col: Color, least 
 	_shadow(l)
 	return l
 
+func _lines(l: Label) -> int:
+	var fs := l.get_theme_font_size("font_size")
+	return 1 if UiStyle.font_sc.get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_CENTER, l.size.x, fs).y < UiStyle.font_sc.get_height(fs) * 1.5 else 2
+
 ## Brings the table from how it lies to how it should lie: what is the same stays as it is, what has moved goes there, what is new is set down.
 func _settle(want: Array) -> void:
 	var old := pieces
@@ -390,9 +393,9 @@ func _aim(b: Button, w: Dictionary) -> void:
 func _tag_words(b: Button, w: Dictionary) -> void:
 	var r: Rect2 = w.tag
 	r.position -= b.position
-	var col := Color("7d6c50") if b.disabled else (RUBRIC if b.is_hovered() else TAG_INK)
+	var col := Color("5c4b34") if b.disabled else (RUBRIC if b.is_hovered() else TAG_INK)
 	var x1 := r.end.x - 9.0
-	var fs := int(w.get("fs", 17))
+	var fs := int(w.get("fs", 19))
 	var h: Control = Control.new()
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h.name = "Tag"

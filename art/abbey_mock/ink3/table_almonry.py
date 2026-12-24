@@ -32,7 +32,7 @@ def counter(S):
     for k in range(n): T_.append(box(X0 + (R.random() - .5) * .03, X1 + (R.random() - .5) * .03, TOP - .065, TOP + (R.random() - .5) * .003, Z0_ + k * w + .002, Z0_ + (k + 1) * w - .002, .010 if k else .020, (60, 1, 10), .004, int(R.integers(1e6)), 5))
     m = add(T_)
     for k in range(36): c = (r.random() * (X1 - X0) + X0, r.random() * (Z1 - Z0_) + Z0_); d = np.hypot(m.V[:, 0] - c[0], m.V[:, 2] - c[1]); m.V[:, 1] -= .0018 * np.exp(-(d / .016) ** 2) * (m.V[:, 1] > TOP - .02)
-    pr.wood(S, m, ('#6a4a30', '#4c3826'), .38, .9, worn=.30, shine=.07); f = box(X0 - .01, X1 + .01, TOP - .16, TOP - .066, Z0_ + .02, Z0_ + .06, .010, (50, 4, 1), .005, 3); pr.wood(S, f, ('#4a3626', '#3a2c20'), .3)
+    pr.wood(S, m, ('#6a4a30', '#4c3826'), .38, .9, worn=.12, shine=.03); f = box(X0 - .01, X1 + .01, TOP - .16, TOP - .066, Z0_ + .02, Z0_ + .06, .010, (50, 4, 1), .005, 3); pr.wood(S, f, ('#4a3626', '#3a2c20'), .3)
     B = []; x = X0 + .04
     while x < X1 - .08: u = min(.13 + .07 * R.random(), X1 - .04 - x); B.append(box(x + .002, x + u - .002, .04, TOP - .16, Z0_ + .05, Z0_ + .075, .006, (2, 10, 1), .004, int(R.integers(1e6)), 6, long='y')); x += u
     for s_, x in ((-1, X0 + .04), (1, X1 - .04)): B.append(box(x - .015, x + .015, .03, TOP - .07, Z0_ + .08, Z1 - .04, .006, (1, 10, 14), .004, 5 + s_, long='y'))
@@ -65,7 +65,7 @@ def papers(S):
     q = at(*LAY['ledger']); pr.openbook(S, q[0], TOP, q[1], .150, .215, 176, 5, lines=.0125); q = at(*LAY['ink']); S.add(lathe([(.026, 0), (.030, .01), (.028, .03), (.014, .038), (.016, .046), (.010, .046), (.009, .03)], 18).move(q[0], TOP, q[1]), 'food', '#3a3c40', '#24262a', (.1, 1.2), shine=.5); S.add(ball(.0088, .0012, .0088, 12).move(q[0], TOP + .044, q[1]), 'plain', '#07060a', shine=1.2)
     x, y, w, h = LAY['note']; o = tk.ragged(P((x + 8, y), (x + w - 2, y + 2), (x + w, y + h), (x, y + h - 3)), .010, .0022, 51); f = lambda a, b: .0016 * (1 + geo.fbm(np.stack([a * 9, b * 9, 0 * a], -1), 23, 2)); S.add(tk.sheet(o, TOP + .001, .0012, f, .011, 6, .010), 'hide', '#b09a6c', '#8a744c', shine=.06)
     for (sx, sy), s in (((x + 16, y + 4), 1), ((x + w - 14, y + h - 6), .8)): c = at(sx, sy); m = ball(.017 * s, .010 * s, .014 * s, 14, .002, int(sx)); m.V[:, 1] = np.maximum(m.V[:, 1] + .008, .0); S.add(m.move(c[0], TOP + .004, c[1]), 'stone', '#6e6f74', '#4c4d52', (0, .7, 0), shine=.15)
-    p, c, k, r_, f_ = LAY['light']['lamps'][1]; pr.candle(S, p[0], TOP + .002, p[2], .135, .016, seed=3, k=0.0, dish='iron')
+    p = LAY['light']['lamps'][1][0]; b = kit.B(); ts.candle(b, (p[0], p[2]), TOP + .002, .118, .0165); put_in(S, b)
 
 
 def price(i):
@@ -128,11 +128,11 @@ def demo(S):
     put(['w_templar_hammer', 'a_thorned_mail', 't_kings_ring', 'w_stormglass_blade', 't_pearl_of_ysolde'], LAY['goods']['at'], 'good'); put(['fl_fire', 'fl_frost', 'fl_iron', 'fl_rage'], LAY['flasks']['at'], 'flask'); K = LAY['belt']; put(['fl_heal', 'fl_salts'], [(K['x'] + (k + .5) * K['cell'], K['y']) for k in range(2)], 'belt'); A_ = LAY['arm']; put(['a_hauberk', 't_grave_moss', 'w_bone_dice', 'a_oilskin', 'w_witch_skull', 'w_widowmaker'], [(A_['x'][k % 2] + A_['slant'] * (k // 2), A_['y'] + A_['row'] * (k // 2)) for k in range(6)], 'arm')
 
 
-SK = ('#b07c60', '#8a5844'); HAB = ('#543826', '#38251a'); FUR = ('#a89a7c', '#786c54')
+SK = ('#b07c60', '#8a5844'); HAB = ('#3e2d25', '#271c18'); FUR = ('#7c6a52', '#4c4032')
 def fenn(S, down):
     """soft plump hands: one holds the quill over the ledger, the other lies by the board, where the money goes; ragged fleece at his cuffs"""
     lift = A((0, .34, .20)) * (1 - down) ** 1.5; cx = KEEPER['p'][0]; n0 = len(S.obj)
-    for (q, fwd, left, cu, sp) in ((at(*LAY['hands'][0]), (-.55, -1), False, .75, .55), (at(*LAY['hands'][1]), (.25, -1), True, .30, .85)):
+    for (q, fwd, left, cu, sp) in ((at(*LAY['hands'][0]), (-.10, -1), False, .75, .55), (at(*LAY['hands'][1]), (.25, -1), True, .30, .85)):
         s = 1 if left else -1; o = (q[0], q[1] + lift[2]); w = fk.hand(S, o, fwd, left, TOP + .004 + lift[1], SK, 1.06, curl=cu, spread=sp, bony=.25, fat=1.28); e = (cx + s * .46, 1.30 + lift[1] * .8, q[1] + .30 + lift[2] * .8); fk.sleeve(S, w, e, (cx + s * .29, 1.62, Z1 + .56), HAB, 5 + s, r=(.058, .084, .105))
         d = A(e) - w; d /= np.linalg.norm(d); r = rng(8 + s); c0 = w + d * .010      # a cuff of fleece: locks, not a ring
         up = np.cross(np.cross(d, (0, 1, 0)), d); up /= np.linalg.norm(up); si = np.cross(d, up); K_ = [(c0 + d * (.017 * (k % 3) - .016 + .005 * r.normal()) + (up * np.cos(t) + si * np.sin(t)) * (.049 + .004 * r.normal()), .0135 + .005 * r.random()) for k, t in enumerate(np.linspace(0, 6.283 * 3, 57))]
@@ -142,13 +142,14 @@ def fenn(S, down):
             return o + .0022 * noise(p * 150, 3)
         S.add(sdf(wool, c0 - .085, c0 + .085, .0032), 'fur', *FUR, shine=.02, ink=.75)
     # the quill between finger and thumb, its feather back over the hand
-    q = at(*LAY['hands'][0]); F = A((-.55, 0, -1.)); F /= np.linalg.norm(F); X = np.cross((0, 1, 0), F); w = lambda x, y, z: A((q[0], TOP + .004, q[1])) + (X * x + F * z) * 1.06 + (0, y, 0) + lift; tip, end = w(-.052, .006, .165), w(-.012, .150, -.060); v = end - tip; S.add(tube([tip, tip + v * .5, end], [.0009, .0024, .0014], 6), 'bone' if False else 'hide', '#d6cdb2', '#a09372', shine=.3); u = np.cross(v, (0, 1, 0)); u /= np.linalg.norm(u)
+    q = at(*LAY['hands'][0]); F = A((-.10, 0, -1.)); F /= np.linalg.norm(F); X = np.cross((0, 1, 0), F); w = lambda x, y, z: A((q[0], TOP + .004, q[1])) + (X * x + F * z) * 1.06 + (0, y, 0) + lift; tip, end = w(-.054, .003, .126), w(-.104, .152, -.030)      # nib on the page, held by thumb and first finger, leaning out over the thumb
+    v = end - tip; S.add(tube([tip, tip + v * .5, end], [.0009, .0024, .0014], 6), 'bone' if False else 'hide', '#d6cdb2', '#a09372', shine=.3); u = np.cross(v, (0, 1, 0)); u /= np.linalg.norm(u)
     def vane(a, b): k = .36 + .64 * a; wd = np.sin(np.clip(a, 0, 1) ** .55 * np.pi) ** .7 * .020 * (1 + .10 * np.sin(a * 60)); p = tip + v * k[..., None] + u * ((b - .4) * 2 * wd)[..., None] + np.array((0, 1, 0)) * (.006 * np.abs(b - .4) * 2)[..., None]; return p[..., 0], p[..., 1], p[..., 2]
     S.add(thick(grid(vane, 40, 7), .0010), 'sheet', '#d8d2c2', '#a8a08c', (0, 0, 0, .3), ink=.7); S.moves = (n0, len(S.obj))
     def body(a, v_): t = (a - .5) * 3.3; r = np.interp(v_, [0, .45, 1], [.30, .335, .37]) * (1 + .026 * np.sin(a * 34) * np.clip(v_ * 1.6 - .4, 0, 1)); return cx + np.sin(t) * r, 1.62 - 1.2 * v_, Z1 + .50 - np.cos(t) * r * .76
     S.add(thick(grid(body, 90, 50), .006), 'cloth', *HAB, (0, 260, 0, .2), shine=.04)
     def scap(a, v_): t = (a - .5) * .92; r = np.interp(v_, [0, .45, 1], [.306, .345, .384]) + .012; return cx + np.sin(t) * r, 1.62 - 1.2 * v_, Z1 + .50 - np.cos(t) * r * .76
-    S.add(thick(grid(scap, 40, 50), .006), 'cloth', '#26262c', '#18181d', (0, 320, 0, .15), shine=.05); S.add(rope([(cx + np.sin(t) * .356, 1.235 + .012 * np.cos(t * 2), Z1 + .50 - np.cos(t) * .356 * .78) for t in np.linspace(-1.5, 1.5, 24)], .012, 2), 'straw', '#a89a72', '#786a48')
+    S.add(thick(grid(scap, 40, 50), .006), 'cloth', '#17171d', '#0f0f13', (0, 320, 0, .15), shine=.02); S.add(rope([(cx + np.sin(t) * .356, 1.235 + .012 * np.cos(t * 2), Z1 + .50 - np.cos(t) * .356 * .78) for t in np.linspace(-1.5, 1.5, 24)], .012, 2), 'straw', '#a89a72', '#786a48')
     S.add(add([rope([(cx + .02 + .012 * k, 1.23, Z1 + .222), (cx + .022 + .014 * k, 1.06, Z1 + .205), (cx + .018 + .020 * k, .90, Z1 + .200)], .0085, 2) for k in (0, 1.6)]), 'straw', '#a89a72', '#786a48')
 
 

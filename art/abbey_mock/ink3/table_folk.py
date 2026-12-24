@@ -95,7 +95,7 @@ def shoe(S, at, yaw=0.0, left=False, kind='clog', c=('#4a3020', '#2c1b12'), sole
             for z, h in ((.082, .0030), (.094, .0036), (.107, .0026)): a = z + .010 * np.cos(q[..., 0] * 40); d = d + h * np.exp(-((q[..., 2] - a) / .0034) ** 2) * np.clip((q[..., 1] - y0 - .02) * 60, 0, 1)
             d = d + .0016 * noise(q * 55, seed); top = hi + .004 * np.sin(q[..., 0] * 70 + 2) if hi > .1 else y0 + .052 + .010 * np.clip(-q[..., 2] * 20, 0, 1); d = smax(d, q[..., 1] - top, .003)
             return smax(d, -(q[..., 1] - y0 + .002), .002)
-        m = sdf(f, (-.075, -.002, -.10), (.075, hi + .02, .225), .0036); S.add(Q(m), 'leather', *c, shine=.17, gloss=7)
+        m = sdf(f, (-.075, -.002, -.10), (.075, hi + .02, .225), .0036); S.add(Q(m), 'leather', *c, shine=.05, gloss=5)
         ys = np.linspace(y0, .16, 120)
         def up(x, z, off=.0014):
             p = np.stack([np.full(120, x), ys, np.full(120, z)], 1); i = np.nonzero(f(p) < 0)[0]; return (x, (ys[i[-1]] if len(i) else y0) + off, z)
@@ -156,3 +156,24 @@ def sleeve(S, w, elbow, sh, c, seed=1, r=(.050, .072, .092), turnback=None, kind
     def g(u, v): i = (v * (n - 1)).round().astype(int); an = u * TAU_; f = 1 + .045 * np.sin(v * 46 + 2.2 * np.sin(an + seed)) * np.clip(1.4 - np.abs(v - .45) * 2.2, .15, 1) + .05 * np.sin(an * 3 + seed + v * 5); q = P[i] + (up[i] * np.cos(an)[..., None] + si[i] * np.sin(an)[..., None]) * (R[i] * f)[..., None]; return q[..., 0], q[..., 1], q[..., 2]
     S.add(thick(grid(g, 44, n, wrapu=True), .005), kind, *c, (0, 260, 0, .2), shine=.05)
     if turnback: i = 0; an = np.linspace(0, TAU_, 30)[:-1]; o = np.stack([P[1] + (up[1] * np.cos(q) + si[1] * np.sin(q)) * R[1] * 1.02 for q in an]); S.add(sweep(o, [(-1, -1), (1, -1), (1.3, 0), (1, 1), (-1, 1)], [(.006, .021)] * len(an), closed=True, up=tuple(d[1])), 'cloth', *turnback, (0, 160, 0, .1), shine=.03)
+
+
+def scars(S, out, t0=.12, seed=5, th=.0030, n=5, c='#f2cfba'):
+    """the pale branches lightning leaves in the skin (Hild), up the bare forearm; out: from forearm()"""
+    r = rng(seed); L = []
+    def grow(t, an, da, k_, w):
+        p = [out(t, an)]
+        for k in range(k_):
+            t += .070 + .025 * r.random(); an += da + (r.random() - .5) * .40; p.append(out(min(t, .98), an))
+            if k in (0, 2, 4) and w > .0012: grow(t, an, da + (.55 if (k // 2 + seed) % 2 else -.55), 3, w * .66)
+        L.append(tube(A(p) + A((0, .0008, 0)), np.linspace(w, w * .35, len(p)), 6))
+    for a in np.linspace(-.8, .8, n): grow(t0 + .08 * r.random(), a, (r.random() - .5) * .16, 9, th)
+    S.add(add(L), 'plain', c, ink=0, shine=.1, shadow=False)
+
+
+def strap(S, out, ts=(.05, .10, .15), c=('#4e3120', '#33200f'), w=.0062):
+    """a leather thong wound crosswise round a bare wrist"""
+    L = []
+    for k, t in enumerate(ts):
+        for s_ in (-1, 1): a = np.linspace(0, TAU_, 30); L.append(sweep(np.array([out(t + s_ * .030 * np.sin(q + k), q, .002) for q in a[:-1]]), [(-1, -.35), (1, -.35), (1, .35), (-1, .35)], w, closed=True, up=(0, 0, 1)))
+    S.add(add(L), 'leather', *c, shine=.12)

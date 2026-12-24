@@ -128,8 +128,8 @@ func _write() -> void:
 		var c := float(G.at[s][0])
 		var y := float(G.at[s][1])
 		var nm := _named(Abbey.item_name(it), c, y + G.name[0], G.name[1], 19, TableSmithy._rar(it))
-		var ny := 24.0 if UiStyle.font_sc.get_multiline_string_size(nm.text, HORIZONTAL_ALIGNMENT_CENTER, G.name[1], nm.get_theme_font_size("font_size")).y < 34.0 else 44.0
-		var l := _lbl(gd.text + ((" For the %s." % Data.HEROES[gd.cls].name) if gd.cls != null else ""), Vector2(c - G.text[1] / 2.0, y + G.name[0] + ny), Vector2(G.text[1], 88), 16, UiStyle.font_it, Color("f0e4c8"), HORIZONTAL_ALIGNMENT_CENTER, words)
+		var ny := 24.0 if _lines(nm) < 2 else 43.0
+		var l := _lbl(gd.text + ((" For the %s." % Data.HEROES[gd.cls].name) if gd.cls != null else ""), Vector2(c - G.text[1] / 2.0, y + G.name[0] + ny), Vector2(G.text[1], 88), 18, UiStyle.font_it, Color("fbf2dc"), HORIZONTAL_ALIGNMENT_CENTER, words)
 		l.add_theme_constant_override("line_spacing", -3)
 		_shadow(l)
 	for s in gone:
@@ -142,7 +142,7 @@ func _write() -> void:
 	var fl: Array = Run.meta.stock.get("flasks", [])
 	_shadow(_lbl("Flasks, brewed by the Alchemists · %d each" % int(Abbey.A.almonry.flask_price), Vector2(F.head[0], F.head[1]), Vector2(F.head[2], F.head[3]), 18, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_CENTER, words))
 	for i in mini(fl.size(), F.at.size()):
-		_named(Data.CARDS[fl[i]].name, F.at[flask_seats[i]][0], F.name, F.cell, 16, Color("f0e4c8"))
+		_named(Data.CARDS[fl[i]].name, F.at[flask_seats[i]][0], F.name, F.cell, 16, Color("fbf2dc"))
 	# the belt
 	var B: Dictionary = J.belt
 	var on: int = Run.meta.provisions.belt.size()
@@ -166,7 +166,7 @@ func _write() -> void:
 		var r: int = (i - q0) / 2
 		var c: float = A.x[(i - q0) % 2] + A.slant * r
 		var y: float = A.y + A.row * r
-		_named(Abbey.item_name(arm[i]), c, y + A.name, A.cell, 16, TableSmithy._rar(arm[i]), 13)
-		_price(Vector2(c, y + A.price), Abbey.sell_value(arm[i]), true)
+		var nl := _named(Abbey.item_name(arm[i]), c, y + A.name, A.cell - 4, 16, TableSmithy._rar(arm[i]), 13)
+		_price(Vector2(c, y + A.price + (17 if _lines(nl) > 1 else 0) + 6), Abbey.sell_value(arm[i]), true)
 	if arm.is_empty():
 		_shadow(_lbl("Nothing hangs in the armoury. Gear found on the road comes home here.", Vector2(A.sub[0] + 14, 300), Vector2(A.sub[2] - 28, 120), 18, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER, words))

@@ -294,7 +294,7 @@ func _initialize() -> void:
 	n0 = _nodes()
 	for i in 50:
 		var p: ShopPanel = m.hub.panel
-		var w := _find(p.body, "Put one back") if i % 2 == 1 else _find(p.body, "Up to")
+		var w := _find(p.body, "put it back") if i % 2 == 1 else _find(p.body, "Up to")
 		p._pressed_at(w)
 		_press(w)
 		await wait(1 + i % 3)
