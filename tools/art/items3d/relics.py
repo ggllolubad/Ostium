@@ -115,9 +115,9 @@ def _(b):
 def _(b):
     """a lump of black coal caught in a cradle of bent iron; one deep crack in it is still alight"""
     m = ball(.064, .044, .050, 26, .010, 6); u = m.V / np.linalg.norm(m.V, axis=1)[:, None]; q = rng(11); N = q.normal(size=(26, 3)); N /= np.linalg.norm(N, axis=1)[:, None]; D = q.uniform(.80, .97, 26); s = np.min(np.where(u @ N.T > .15, D / np.maximum(u @ N.T, .15), 9), axis=1); m.V = u * A((.064, .046, .052)) * np.clip(s, .78, 1.02)[:, None]; m.V[:, 1] = np.maximum(m.V[:, 1] + .038, 0); m.crease = .90; m.T = m.V.copy()
-    def crack(v):                      # distance from two broken lines across the side that faces us
+    def crack(v):                      # distance from a broken line across the side that faces us (one crack only: two glowing marks are a pair of eyes)
         d = np.full(len(v), 9.)
-        for P, w in (([(.030, .074, -.020), (.022, .060, -.034), (.034, .046, -.042), (.022, .030, -.048), (.030, .014, -.046)], 1.0), ([(-.030, .066, -.026), (-.040, .052, -.034), (-.032, .038, -.042)], 1.5)):
+        for P, w in (([(.030, .074, -.020), (.022, .060, -.034), (.034, .046, -.042), (.022, .030, -.048), (.030, .014, -.046)], 1.0),):
             P = A(P)
             for a, c in zip(P[:-1], P[1:]): t = np.clip(((v - a) @ (c - a)) / ((c - a) @ (c - a)), 0, 1); d = np.minimum(d, np.linalg.norm(v - (a + t[:, None] * (c - a)), axis=1) * w)
         return d
