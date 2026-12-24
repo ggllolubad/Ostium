@@ -6,4 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd gal2 mkdir -p /tmp/shots/gal2 && EV_OUT=/tmp/shots/gal2 tools/art/events/kit2/ev ships_galley 1.5 && rm -f /tmp/shots/gal2/*.bin
+look strips highwayman ship_breaker anchor_brute hookline the_gardener cyclops_smith gas_burner boiled_brute
+look strips mole_catcher unburnt_inquisitor ladys_fool tinker lustral_priest rat_king pump_mule great_copper
