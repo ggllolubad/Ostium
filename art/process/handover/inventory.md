@@ -9,6 +9,14 @@ His words: "something else i wanted to do and include as part of our immersive U
   "Arms and runes" mockup (pics/eof_camp_4_arms_runes.jpg), the camera that leans in, every hero's own thing. An obvious first idea: the satchel is opened and laid out on a cloth, one hero at a time, things are picked up and given to a hero.
 - It must agree with the camp and the shop tables: the same thing always looks and moves the same.
 
+## Cole's choice (2026-12-24, 09:45): B, round the fire
+- "i like the layout of everyone sitting at the camp with their colored blankets with their gear on them. i think that is the easiest to read and looks nice too."
+- Take a thing off, and hand it straight from hero to hero: "yes add those two things that's nice QOL".
+- Runes only at the forge: "the way we talk about it is that they're hammered into a piece of equipment". In the inventory they are seen, never set.
+- The weapon they were given in the hero's hands in every fight: "i think that is awesome", **not decided**. His questions: new weapons drawn to the level of the native mace? what about armour? how many weapons and tomes are there? He was asked about a trial with the Bulwark, and told that armour is not drawn on the body.
+  Facts: data/run.json has 18 weapons, three each for Bulwark, Duelist, Elementalist, Alchemist, Oracle, Hexweaver; none for Vessel, Billman, Pursuivant. The mockup only laid the 3D thing into the mace's layer (`invkit.posed`): it shows the place works, not the finish.
+- Next: one more picture of B: names and things larger, relics, belt and runes seen without another press, taking off, passing on, and what the screen is on the way, where no fire burns.
+
 ## The present screen, walked in the code (2026-12-24; `run_ui.show_roster`, `_stores`, `_gear_place`, `_deck_fan`)
 Opened from the chart ("The company") and at a waypoint. Not played by hand: the game was not imported yet, so there are no pictures of it here.
 **What it must go on doing:** commission, world, second descent · gold, food, light, medicine, tools, doom and its level, the warning in the dark, the pilgrim's heart · relics with n of cap (4 to 10 and more) and what each does ·
@@ -34,6 +42,6 @@ A controller moves the pointer (pad.gd), the keys step it from thing to thing (k
 | **B Round the fire** (inv_B1, B2) | all four at once, each with their things before them; you hand a thing to a person, who stands up if they can use it | 3 | the company as people, nothing to page through; uses the resting poses | things and names small; busy; needs every room's camp view |
 | **C Dressed by lantern light** (inv_C1, C2) | one hero large before you in the company's tent, their things hang on the line; the others are shadows on the canvas | 3 or 4 | most like dressing someone; one picture for all worlds | only the weapon changes on the figure (a layer of its own in the rig: `invkit.posed(..., put={'mace': picture})`), the rest hangs beside; another view than shops and camp |
 
-**State 2026-12-24, 09:40: reviewed twice, all three B+; waiting for Cole's choice.** Maker's recommendation: A, with C's weapon in the hand taken over into camp and fights. In all three a press on a thing takes it up, a second press on a place or person puts it there; dragging does the same; what cannot be used says whose it is.
+**State 2026-12-24, 09:40: reviewed twice, all three B+; Cole chose B (above).** Maker's recommendation: A, with C's weapon in the hand taken over into camp and fights. In all three a press on a thing takes it up, a second press on a place or person puts it there; dragging does the same; what cannot be used says whose it is.
 Draw again: `python3 inventory_src/a_blanket.py out.jpg main|equip 2` (also b_circle, c_tent): one to two minutes each. `invkit.py`: `hang` hangs any thing of items3d upright, `satchel` is the game's satchel as a solid (satchel_mesh.py), `figure` lights a drawn hero by a fire, `cut` and `ghost` show a thing on its way.
 Numbers follow data/run.json; names and wounds are invented. A hand that holds: `fk.hand` with curl 1 laid on the thing.
