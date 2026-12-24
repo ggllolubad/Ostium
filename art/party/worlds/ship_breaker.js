@@ -42,7 +42,7 @@ function breaker() {
 
   // the near arm: a bare forearm out of a sleeve that is set into the smock and bends (blind review, 2026-12-23)
   function armN(t) { f.bone('forearm_n'); solid(f, [cap([J.EN, lerp(J.EN, J.WN, 0.4), J.WN], [52, 56, 36]), ridge([lerp(J.EN, J.WN, 0.1), lerp(J.EN, J.WN, 0.42), lerp(J.EN, J.WN, 0.9)], [16, 22, 10], 0.7)], t, { step: 4, pen: 1.7, soft: 14, open: p => E.len(sub(p, J.WN)) < 24 });
-    const e = lerp(J.EN, J.WN, 0.16); require('./kit_poseA').setIn(f, J.SN, J.EN, e, [66, 60, 56, 50, 48], SM, ['upperarm_n', 'forearm_n'], { neck: [470, 356], nr: 34, slack: 0, step: 4, pen: 1.7, tex: ['weave', 0.4], lap: 36 }); f.bone('forearm_n'); require('./kit_fleet2').cuff(f, e, norm(sub(J.WN, J.EN)), 54, 30, SM, { tex: ['weave', 0.3], pen: 1.7, step: 3.6 }); }
+    const e = lerp(J.EN, J.WN, 0.16); require('./kit_poseA').setIn(f, J.SN, J.EN, e, [66, 60, 56, 50, 48], SM, ['upperarm_n', 'forearm_n'], { neck: [422, 376], nr: 58, slack: 0, step: 4, pen: 1.7, tex: ['weave', 0.4], lap: 36 }); f.bone('forearm_n'); require('./kit_fleet2').cuff(f, e, norm(sub(J.WN, J.EN)), 54, 30, SM, { tex: ['weave', 0.3], pen: 1.7, step: 3.6 }); }
   // his right hand shut round the timber: the palm behind, four fingers over its face from the far edge, the thumb across them
   function grip(W, t) { const pt = { c: t[2], l: t[0], d: t[3], dd: t[4] }; f.bone('hand_n'); const F = frame(gN, aK, 1); f.flat(F([[-66, 34], [0, 48], [66, 34], [60, -52], [-60, -52]]), INK, { op: 0.42 });
     require('./kit_mireB').grasp(f, gN, aK, W, 128, pt, { ts: -1, wrist: 38 }); }
