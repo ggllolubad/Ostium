@@ -29,7 +29,14 @@ def build(over=True, things=True, down=1.0):
     drop(S, 1.27, 1.53, .88, 1.27, 4.40, 4.70)      # the lectern's shadow where it stood before
     if not over: S.add(box(LX - .16, LX + .16, .9, 1.25, Z1 + .10, Z1 + .36), 'plain', see=False)
     ts.lamps(S, sys.modules[__name__], T); S.stains += [(CX - .1, TOP, Z0_ + .06, .22, .4, '#140d0a'), (1.93, TOP, 3.96, .06, .5, '#0c0906')]
-    board(S); p = at(*LAY['candle']); b = kit.B(); ts.candle(b, (p[0], p[2]), TOP + .001, .100, .0125); put_in(S, b); S.glows.append(((p[0], TOP + .125, p[2]), .26, '#ffb060', .16))
+    board(S); p = at(*LAY['candle']); b = kit.B(); ts.candle(b, (p[0], p[2]), TOP + .001, .100, .0125)
+    if not over:      # from the door it is 6 px wide: the outlines of its drips alone made the wax black, and the flame hung in the air
+        w_ = [t for t in b.parts if t[1] == 'wax']; b.parts = [t if t[1] != 'wax' else (*t[:5], dict(t[5], ink=.35)) for t in b.parts if t is not w_[-1]]
+    put_in(S, b); gl = air.glow((p[0], TOP + .125, p[2]), .26, '#ffb060', .16)
+    if over:      # the glow hangs behind his hand, never over it like a fog
+        def g_(S_, out): h = np.asarray(S_.g['oid']); h = (h >= S_.moves[0]) & (h < S_.moves[1]); k_ = out[h].copy(); gl(S_, out); out[h] = k_
+        S.flames.append(g_)
+    else: S.flames.append(gl); S.lamp((p[0], TOP + .16, p[2] - .20), '#ffcf90', 1.1, .01, 1, 60, False, False)      # its own light on its near side
     if things:
         for f in [open_('works'), written()] + [shut(k) for k in ('vows', 'callings', 'decks')] + [plan(), note(), tools(), pen(), coffer(1), dish(5)]: put_in(S, f)
     if os.environ.get('DEMO'): demo(S)

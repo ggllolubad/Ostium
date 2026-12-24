@@ -398,8 +398,8 @@ def hild(S, down=1.0):
         w = fk.hand(S, (q[0], q[1] + lift[2]), fwd, left, TOP + .006 + lift[1], SK, 1.20, bony=1.15, fat=1.12, res=.0021, **k); s = 1 if left else -1
         out = fk.forearm(S, w, (AX + s * .52, 1.16 + lift[1] * .8, q[1] + .38 + lift[2] * .8), (AX + s * .30, 1.50, 5.18), SK, (.0305, .046, .050, .062)); fk.strap(S, out) if not left else None; fk.scars(S, out, .26 if not left else .10, seed)
     # her right (our left) on the corner of the hide, her left (our right) between the anvil and her till: her weight on both, and she looks at what you have brought
-    z = P(tuple(LAY['hands'][0]))[0][1]; arm((B0 - .070, z), (-.10, -1), False, 5, curl=.30, spread=1.1, hook=True, grime=1.35, burn=(.016, .0345, .046))      # the thumb hooked over the bench's edge
-    arm(P(tuple(LAY['hands'][1]))[0], (.10, -1), True, 6, curl=.55, spread=.9, grime=1.35)
+    z = P(tuple(LAY['hands'][0]))[0][1]; arm((B0 - .104, z), (-.10, -1), False, 5, curl=.30, spread=1.1, grime=1.35, burn=(.016, .0345, .046))      # whole on the bench, thumb and all
+    arm(P(tuple(LAY['hands'][1]))[0] + A((.032, 0)), (.10, -1), True, 6, curl=.55, spread=.9, grime=1.35)
     S.moves = (n0, len(S.obj))
     def ap(u, v):
         x = AX + .03 + (u - .5) * np.interp(v, [0, .25, 1], [.44, .60, .72])
@@ -421,7 +421,7 @@ def shot(t, sc, win=(-160, -100, 1760, 1100), things=True, spp=1.0):
     over = t > SWAP; d = float(np.clip((t - SWAP) / (.93 - SWAP), 0, 1)); d = round(d * d * (3 - 2 * d), 3) if over else 1.0; k = (over, things, d)
     if k not in SC: SC.clear(); SC[k] = build(over, things, d)
     S = SC[k]; S.cam = tc.between(ROOM, TABLE, t); mood(S, float(tc.ease(t)))
-    im = (S.shot(sc, win, spp=spp) * 255 + .5).astype(np.uint8)
+    import table_shop as ts; me = sys.modules[__name__]; im = S.shot(sc, win, spp=spp); im = ((ts.palms if over else ts.touch)(S, me, im) * 255 + .5).astype(np.uint8)      # dark where a thing, or a hand, meets the bench
     return S, im
 
 

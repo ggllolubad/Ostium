@@ -5,7 +5,7 @@ then laid on it (`lay_on`). See table_shop.py for the commands; the places are m
 import os, sys
 from base import *
 import props as pr
-import table_shop as ts, table_kit as tk, table_folk as fk, room_scriptorium as RM
+import hand_shade, table_shop as ts, table_kit as tk, table_folk as fk, room_scriptorium as RM
 from table_shop import kit, drop
 NAME = 'scriptorium'; T = ts.Table(NAME); LAY = T.lay; SL = LAY['slope']
 KEEPER = dict(p=(-.36, 0, 4.42), ppm=325, flip=False, over=['forearm_f', 'hand_f', 'knife', 'forearm_n', 'hand_n']); LAMPS = [(RM.CORONA, 1.3), ((-.1, 2.3, 3.7), .45), ((-.85, 1.2, 3.95), .22)]
@@ -362,12 +362,18 @@ def cuff(S, w, e, seed):
 def lucan(S, down):
     """long dry hands: one writes on the leaf at the shelf, the other lies flat to hold it; ink in the grain of every finger. Linen over-sleeves, spattered, tied at the elbow over grey wool"""
     lift = A((0, .34, .20)) * (1 - down) ** 1.5; cx = .15; n0 = len(S.obj); h0 = [T.table.at(*q, SY) for q in LAY['hands']]
+    old = fk.hand_f
+    def writes(cu, *a):      # the writing hand (the one drawn up): the quill between thumb and first finger, the thumb's end laid over it
+        f, J, T_ = old(cu, *a)
+        if cu > .6: J[0] = (J[0][0], A((-.0440, .046, .110)), A((-.0500, .031, .138)), A((-.0530, .0135, .154)), J[0][4], J[0][5]); T_[:] = [A((-.024, .0195, .010)), A((-.058, .0230, .042)), A((-.0790, .0290, .082)), A((-.0665, .0300, .1180))]
+        return f, J, T_
+    fk.hand_f = writes
     for (q, fwd, left, cu, sp) in ((h0[0], (-.30, -1), False, .85, .5), (h0[1], (.20, -1), True, .22, 1.0)):
-        s = 1 if left else -1; o = (q[0], q[2] + lift[2]); w = fk.hand(S, o, fwd, left, SY + .003 + lift[1], SK, 1.04, curl=cu, spread=sp, bony=1.0, fat=.84, nails=('#4c3b33', '#2c211c')); inked(S, o, fwd, left, SY + .003 + lift[1], cu, sp)
+        s = 1 if left else -1; o = (q[0], q[2] + lift[2]); w = fk.hand(S, o, fwd, left, SY + .003 + lift[1], SK, 1.04, curl=cu, spread=sp, bony=1.0, fat=.84, nails=('#4c3b33', '#2c211c')); inked(S, o, fwd, left, SY + .003 + lift[1], cu, sp); hand_shade.under(S, o, fwd, left, SY, 1.04, cu, sp, 1.0, .84, .62 * down ** 2)
         F = A((fwd[0], 0, fwd[1]), float); F /= np.linalg.norm(F); w2 = w + F * .050 + (0, .001, 0); e = A((cx + s * .40, 1.26 + lift[1] * .8, q[2] + .27 + lift[2] * .8)); fk.sleeve(S, w2, e, (cx + s * .28, 1.55, SZ + SD + .46), LIN, 5 + s, r=(.041, .056, .084)); cuff(S, w2, e, 4 + s)
-    S.moves = (n0, len(S.obj))
+    S.moves = (n0, len(S.obj)); fk.hand_f = old
     # the quill: its shaft between thumb and first finger, its feather back over the hand
-    q = h0[0]; F = A((-.30, 0, -1.)); F /= np.linalg.norm(F); X = np.cross((0, 1, 0), F); w = lambda x, y, z: A((q[0], SY + .003, q[2])) + (X * x + F * z) * 1.04 + (0, y, 0) + lift; tip, end = w(-.0600, .0015, .152), w(-.0330, .104, -.082); v = end - tip; S.add(tube([tip, tip + v * .5, end], [.0012, .0033, .0016], 7), 'hide', '#d6cdb2', '#a09372', shine=.3); S.add(tube([tip, tip + v * .06], [.0011, .0017], 6), 'plain', '#17110d', ink=0); u = np.cross(v, (0, 1, 0)); u /= np.linalg.norm(u)
+    q = h0[0]; F = A((-.30, 0, -1.)); F /= np.linalg.norm(F); X = np.cross((0, 1, 0), F); w = lambda x, y, z: A((q[0], SY + .003, q[2])) + (X * x + F * z) * 1.04 + (0, y, 0) + lift; tip, end = w(-.0670, .0010, .172), w(-.0290, .1000, -.092); v = end - tip; S.add(tube([tip, tip + v * .5, end], [.0012, .0033, .0016], 7), 'hide', '#d6cdb2', '#a09372', shine=.3); S.add(tube([tip, tip + v * .06], [.0011, .0017], 6), 'plain', '#17110d', ink=0); u = np.cross(v, (0, 1, 0)); u /= np.linalg.norm(u)
     def vane(a, b): k = .50 + .50 * a; wd = np.sin(np.clip(a, 0, 1) ** .55 * np.pi) ** .7 * .019 * (1 + .10 * np.sin(a * 60)); p = tip + v * k[..., None] + u * ((b - .4) * 2 * wd)[..., None] + np.array((0, 1, 0)) * (.006 * np.abs(b - .4) * 2)[..., None]; return p[..., 0], p[..., 1], p[..., 2]
     S.add(thick(grid(vane, 40, 7), .0010), 'sheet', '#d8d2c2', '#a8a08c', (0, 0, 0, .3), ink=.7); S.moves = (n0, len(S.obj))
     def body(a, v_): t = (a - .5) * 3.3; r = np.interp(v_, [0, .45, 1], [.25, .27, .32]) * (1 + .030 * np.sin(a * 34) * np.clip(v_ * 1.6 - .4, 0, 1)); return cx + np.sin(t) * r, 1.58 - 1.2 * v_, SZ + SD + .42 - np.cos(t) * r * .8
