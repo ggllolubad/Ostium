@@ -1,5 +1,5 @@
 #!/bin/bash
-# look.sh strips <foe>... | rooms <room[:encounter]>... | script <tests/x.gd> [args]: pictures out of the running game (OpenGL, software), on a GitHub machine.
+# look.sh strips <foe>... | rooms <room[:encounter]>... | events <id>... | script <tests/x.gd> [args]: pictures out of the running game (OpenGL, software), on a GitHub machine.
 # They come home as art/process/shots/<kind>/..., which git ignores.
 set -e
 G=~/godot/Godot_v4.3-stable_linux.x86_64
@@ -11,6 +11,10 @@ run() { SHOT_SIZE=${SHOT_SIZE:-1920x1200} xvfb-run -a -s "-screen 0 ${SHOT_SIZE:
 case $k in
 strips) run tests/foe_strip.gd $O "$@";;
 rooms) for r in "$@"; do run tests/rooms_shot.gd $O $r; done; python3 -c "
+import glob,os
+from PIL import Image
+for f in glob.glob('$O/*.png'): Image.open(f).convert('RGB').save(f[:-3]+'jpg',quality=90);os.remove(f)";;
+events) for e in "$@"; do EVENT=$e SCR=event run tests/shot.gd scr $O/$e.png; done; python3 -c "
 import glob,os
 from PIL import Image
 for f in glob.glob('$O/*.png'): Image.open(f).convert('RGB').save(f[:-3]+'jpg',quality=90);os.remove(f)";;
