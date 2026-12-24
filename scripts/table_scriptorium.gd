@@ -71,8 +71,12 @@ func _aim(b: Button, w: Dictionary) -> void:
 		return
 	var lit: bool = w.side == "on"
 	var x := 10.0 if w.side == "l" else 0.0
-	var l := _lbl(w.tongue, Vector2(x, 2), Vector2(b.size.x - 12.0, b.size.y - 4), _fit_fs(w.tongue, b.size.x - 18.0, 19, 15), UiStyle.font_sc, Color("ffe9b8") if lit else TOOLED, HORIZONTAL_ALIGNMENT_CENTER, b)
+	var fs := 20                 # one size for the set
+	for t in PARTS:
+		fs = mini(fs, _fit_fs(t[1], float(kit.J.tabs.w) - 16.0, 20, 14))
+	var l := _lbl(w.tongue, Vector2(x, 2), Vector2(b.size.x - 10.0, b.size.y - 4), fs, UiStyle.font_sc, Color("ffe9b8") if lit else TOOLED, HORIZONTAL_ALIGNMENT_CENTER, b)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	l.add_theme_color_override("font_outline_color", Color("1c0d08"))
 	l.add_theme_constant_override("outline_size", 5)
 
@@ -164,9 +168,9 @@ func _t(text: String, pos: Vector2, sz: Vector2, fs: int, font: FontFile, col: C
 func _title(text: String, p: Array, fs := 36) -> void:
 	while fs > 24 and UiStyle.font_bl.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > p[2]:
 		fs -= 1
-	_t(text, Vector2(p[0], p[1] - 6 + (36 - fs) / 2), Vector2(p[2], 48), fs, UiStyle.font_bl, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+	_t(text, Vector2(p[0], p[1] - 2 + (36 - fs) / 2), Vector2(p[2], 48), fs, UiStyle.font_bl, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
 
-func _under(text: String, p: Array, y := 42.0, fs := 17) -> void:
+func _under(text: String, p: Array, y := 45.0, fs := 17) -> void:
 	while fs > 15 and UiStyle.font_it.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > p[2]:
 		fs -= 1
 	_t(text, Vector2(p[0], p[1] + y), Vector2(p[2], 24), fs, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
@@ -238,9 +242,9 @@ func _list(items: Array, y0: float, rows: int, pitch: float, label: Callable, pi
 		b.reparent(words, false)
 		var lab: Array = label.call(it)
 		var rw := UiStyle.font_it.get_string_size(lab[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x + 4.0
-		var nw: float = p[2] - 24.0 - rw
+		var nw: float = p[2] - 30.0 - rw
 		var fs := _fit_fs(lab[0], nw, 21, 17)
-		var n := _t(lab[0], Vector2(p[0] + 8, y), Vector2(nw, pitch - 2), fs, UiStyle.font_sc, lab[1])
+		var n := _t(lab[0], Vector2(p[0] + 12, y), Vector2(nw, pitch - 2), fs, UiStyle.font_sc, lab[1])
 		n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		var e := _t(lab[2], Vector2(p[0] + p[2] - 8 - rw, y + 1), Vector2(rw, pitch - 2), 17, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_RIGHT)
 		e.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -264,7 +268,7 @@ func _page_bestiary() -> void:
 	_under("%d of %d entries begun" % [seen, foes.size()], l)
 	_list(foes, 74, 14, 40, func(k):
 		var d := Abbey.codex_depth(k)
-		return [Data.ENEMIES[k].name, INK, "%s · met %d" % [KINDS.get(Data.ENEMIES[k].get("tier", "foe"), "foe"), int(Abbey.codex_foe(k)[0])]] if d > 0 else ["· unrecorded ·", Color("7d664c"), ""],
+		return [Data.ENEMIES[k].name, INK, "%s · met %d" % [KINDS.get(Data.ENEMIES[k].get("tier", "foe"), "foe"), int(Abbey.codex_foe(k)[0])]] if d > 0 else ["· unrecorded ·", Color("6d563c"), ""],
 		func(k): choose({"kind": "foe", "key": k}), func(k): return sel.get("key", "") == k)
 	if sel.get("kind", "") != "foe":
 		_quiet("Brother Lucan writes down every thing the company meets. Choose an entry.")
@@ -279,10 +283,13 @@ func _page_bestiary() -> void:
 	_title(e.name, r)
 	_under("%s · %s · met %d, slain %d" % [Data.WORLDS[e.world].name, KINDS.get(e.get("tier", "foe"), "foe"), int(fk[0]), int(fk[1])], r)
 	var paras: Array = Array(_codex_moves(e, d).split("\n"))
-	var foot := 668.0 if d >= 3 else 566.0
-	var all := Rect2(r[0] + 4, r[1] + 80, r[2] - 8, foot - 40 - 80)
+	var foot := 620.0 if d >= 3 else 588.0
+	var tall := 0.0              # what the account leaves free goes to the drawing
 	if not over:
-		_figure(k, d, Rect2(r[0], r[1] + 74, 238, 236))
+		var probe := _prose("", Rect2(r[0] + 4, 0, r[2] - 8, 10), 18)
+		tall = clampf(foot - 322 - 12 - _tall(probe, paras), 0.0, 96.0)
+		probe.free()
+		_figure(k, d, Rect2(r[0], r[1] + 78, 240, 232 + tall))
 		var x: float = r[0] + 256
 		var w: float = r[2] - 256
 		var y: float = r[1] + 78
@@ -296,10 +303,9 @@ func _page_bestiary() -> void:
 			fx += 84
 		var lore: String = "[i]%s[/i]" % e.get("lore", "") if d >= 2 else "[i][color=#5a4030]Slay one, and Lucan can write what it is and what it does.[/color][/i]"
 		_prose(lore, Rect2(x, y + 66, w, 172), 19)
-		all = Rect2(r[0] + 4, r[1] + 322, r[2] - 8, foot - 322)
-	_flow(paras, Rect2(r[0] + 4, r[1] + 322, r[2] - 8, foot - 322 - (48 if d >= 3 else 0)), Rect2(r[0] + 4, r[1] + 84, r[2] - 8, foot - 84), 18)
+	_flow(paras, Rect2(r[0] + 4, r[1] + 322 + tall, r[2] - 8, foot - 322 - tall - (0 if tall > 0.0 else 40)), Rect2(r[0] + 4, r[1] + 84, r[2] - 8, foot - 84 - 40), 18)
 	if more:       # the hand takes a line of its own at the foot
-		_overleaf(r[1] + foot - (76 if d >= 3 else 4))
+		_overleaf(r[1] + foot - 38)
 	if d >= 3:
 		var res: Dictionary = e.get("resist", {})
 		var parts := []
@@ -321,7 +327,15 @@ func _figure(k: String, d: int, r: Rect2) -> void:
 	if not ResourceLoader.exists(fp):
 		return
 	var dr := TextureRect.new()
-	dr.texture = load(fp)
+	var tx: Texture2D = load(fp)
+	dr.texture = tx
+	var J: Dictionary = Lighting._json("res://data/rigs_li/%s.json" % k)      # how much of its sheet the drawing fills
+	if fp.contains("rigs_li") and J.has("ink") and J.has("canvas"):
+		var at := AtlasTexture.new()
+		at.atlas = tx
+		var q := Vector2(tx.get_width() / float(J.canvas[0]), tx.get_height() / float(J.canvas[1]))
+		at.region = Rect2(J.ink[0] * q.x, J.ink[1] * q.y, (J.ink[2] - J.ink[0]) * q.x, (J.ink[3] - J.ink[1]) * q.y).grow(4)
+		dr.texture = at
 	dr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	dr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	dr.position = r.position
@@ -352,7 +366,7 @@ func _page_ledger() -> void:
 		var right := "earned"
 		if locked:
 			right = "a mystery" if t.get("mystery", false) else ("best %d / %d" if String(t.kind) == "fight" else "%d / %d") % [mini(Unlocks.progress(t), int(t.need)), int(t.need)]
-		return [Data.CARDS[id].name, Color("7d664c") if locked else INK, right],
+		return [Data.CARDS[id].name, Color("6d563c") if locked else INK, right],
 		func(id): choose({"kind": "card", "id": id}), func(id): return sel.get("id", "") == id)
 	if sel.get("kind", "") != "card":
 		_quiet("Every deed of the order is written here, and what it earns. Choose a card.")
@@ -392,7 +406,7 @@ func _page_worlds() -> void:
 	_under("%d of %d cleared" % [Run.meta.get("cleared", []).size(), ws.size()], l)
 	_list(ws, 74, 15, 38, func(wk):
 		var open: bool = Run.door_open(wk)
-		return ["%s · %s" % [ROMAN[ws.find(wk)], Data.WORLDS[wk].name if open else "Sealed"], INK if open else Color("7d664c"), "cleared" if Run.meta.cleared.has(wk) else ("open" if open else "")],
+		return ["%s · %s" % [ROMAN[ws.find(wk)], Data.WORLDS[wk].name if open else "Sealed"], INK if open else Color("6d563c"), "cleared" if Run.meta.cleared.has(wk) else ("open" if open else "")],
 		func(wk): choose({"kind": "world", "key": wk}), func(wk): return sel.get("key", "") == wk)
 	if sel.get("kind", "") != "world":
 		_quiet("Fifteen doors, one road. Choose a world.")
@@ -417,7 +431,7 @@ func _page_truth() -> void:
 	var cl: Array = Run.meta.get("cleared", [])
 	_title("Pages of the Truth", l)
 	_under("%d of %d written" % [ws.filter(func(k): return cl.has(k)).size(), ws.size()], l)
-	_list(ws, 74, 15, 38, func(wk): return ["Page %s" % ROMAN[ws.find(wk)], INK if cl.has(wk) else Color("7d664c"), "written" if cl.has(wk) else "blank"],
+	_list(ws, 74, 15, 38, func(wk): return ["Page %s" % ROMAN[ws.find(wk)], INK if cl.has(wk) else Color("6d563c"), "written" if cl.has(wk) else "blank"],
 		func(wk): choose({"kind": "page", "key": wk}), func(wk): return sel.get("key", "") == wk)
 	if sel.get("kind", "") != "page":
 		_quiet("Every Tooth brought home, Lucan writes one sentence more.")
@@ -466,7 +480,7 @@ func _page_lessons() -> void:
 	Ink.choice_row(words, Vector2(lx + lw + 12.0, l[1] + 62), [[true, "on", "Each tip plays once, when its moment comes."], [false, "off", "When off, no tip plays."]], on, func(v): Tutor.set_enabled(v); refresh(), 21, false, "·")
 	_list(ids, 108, 13, 40, func(id):
 		var t := Tutor.lesson_of(id)
-		return [t.get("title", id), INK if Tutor.is_done(id) else Color("7d664c"), t.get("group", "")],
+		return [t.get("title", id), INK if Tutor.is_done(id) else Color("6d563c"), t.get("group", "")],
 		func(id): choose({"kind": "lesson", "id": id}), func(id): return sel.get("id", "") == id)
 	if sel.get("kind", "") != "lesson":
 		_quiet("Every tip, at more length. Choose one.")

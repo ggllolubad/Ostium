@@ -159,7 +159,7 @@ def _on(x, z, n=.0014): return x, float(rise(A([x]), A([z]))[0]) + n + .0020, z
 def ornament(S, near=True):
     """what the limner did before the scribe came: red ruling, prickings, a vine up two margins, and a hare in it"""
     def line(a, b, c, r, wob=.0004):
-        t = np.linspace(0, 1, 40); q = [_on(a[0] + (b[0] - a[0]) * k + wob * np.sin(k * 23 + a[0] * 9), a[1] + (b[1] - a[1]) * k + wob * np.sin(k * 31 + a[1] * 7), .0010) for k in t]; S.add(tube(q, r, 4), 'plain', c, ink=0, shadow=False)
+        t = np.linspace(0, 1, 40); q = [_on(a[0] + (b[0] - a[0]) * k + wob * np.sin(k * 23 + a[0] * 9), a[1] + (b[1] - a[1]) * k + wob * np.sin(k * 31 + a[1] * 7), .0010 + (.0007 if a[1] == b[1] else 0)) for k in t]; S.add(tube(q, r, 4), 'plain', c, ink=0, shadow=False)
     for (x, y, w, h), s in ((LAY['left'], -1), (LAY['right'], 1)):
         a, b = at(x - 9, y - 8, .055), at(x + w + 9, y + h + 6, .055)
         for xx in (a[0], b[0]): line((xx, ZB + .004), (xx, ZT - .004), '#a5604c', .00055)
@@ -169,8 +169,8 @@ def ornament(S, near=True):
     for sd in (-1, 1) if near else ():      # from the door these run together into a black seam
         z = ZB + .012
         while z < ZT - .012:
-            a0, l = .005 + .003 * R.random(), .006 + .014 * R.random() ** 1.6; G.append(tube([_on(GX + sd * (a0 + l * t), z + .0012 * np.sin(t * 2 + z * 40), .0004) for t in (0, .3, .65, 1)], [.0008, .0007, .0005, .0002], 4)); z += .0055 + .005 * R.random()
-    if G: S.add(add(G), 'plain', '#8a7856', ink=0, shadow=False)
+            a0, l = .004, .005 + .017 * R.random() ** 1.8; G.append(tube([_on(GX + sd * (a0 + l * t), z + .0012 * np.sin(t * 2 + z * 40), .0004) for t in (0, .3, .65, 1)], [.0006, .0006, .0004, .0001], 4)); z += .0026 + .0022 * R.random()
+    if G: S.add(add(G), 'plain', '#96845f', ink=0, shadow=False)
     # a slit the flayer's knife left at the foot, sewn before the skin was dry
     q0, q1 = at(300, 862, TOPN), at(352, 858, TOPN); Q = [_on(q0[0] + (q1[0] - q0[0]) * t, q0[1] + (q1[1] - q0[1]) * t + .0018 * np.sin(t * 3.1), .0004) for t in np.linspace(0, 1, 12)]; S.add(tube(Q, [.0004] + [.0014] * 10 + [.0004], 5), 'plain', '#3e2e1e', ink=0, shadow=False)
     S.add(add([tube([(Q[i][0] - .0012, Q[i][1] + .0004, Q[i][2] - .0052), (Q[i][0], Q[i][1] + .0022, Q[i][2]), (Q[i][0] + .0016, Q[i][1] + .0004, Q[i][2] + .0050)], .0008, 5) for i in range(1, 11, 2)]), 'straw', '#8a6e48', '#5a452c', ink=.3)
@@ -184,7 +184,7 @@ def ornament(S, near=True):
             else:      # an ivy leaf: three lobes
                 an = np.degrees(np.arctan2(n[0] + v[0] * .5, n[1] + v[1] * .5)); o = [(0, -.0030), (.0040, -.0042), (.0066, -.0006), (.0042, .0016), (.0030, .0058), (0, .0092), (-.0030, .0058), (-.0042, .0016), (-.0066, -.0006), (-.0040, -.0042)]; k = 1.25 + .5 * r.random(); m = plate([(a * k, b * k) for a, b in o], .0006).place((0, 0, 0), (1, 0, 0), (0, 0, 1), (0, -1, 0)).rot('y', an); (G if i % 3 else H).append(m.move(*_on(*e, .0016)))
         S.add(add(G), 'plain', '#55643c', ink=.35, shadow=False); S.add(add(H), 'plain', '#39556e', ink=.35, shadow=False); S.add(add(B), 'plain', '#a03424', ink=.35, shadow=False)
-    xl = GX - WL + .019; vine([(xl + .012, ZT - .012), (xl + .001, ZT - .10), (xl + .007, ZT - .24), (xl - .001, ZT - .38), (xl + .006, ZT - .52)], 3); vine([(xl + .06, ZT - .017), (xl + .20, ZT - .013), (xl + .34, ZT - .019)], 4)
+    xl = GX - WL + .019; vine([(xl + .012, ZT - .012), (xl + .001, ZT - .10), (xl + .007, ZT - .24), (xl - .001, ZT - .38), (xl + .006, ZT - .52)], 3); vine([(xl + .045, ZT - .015), (xl + .11, ZT - .011), (xl + .185, ZT - .015)], 4)
     xr = GX + WR - .021; vine([(xr - .001, ZB + .14), (xr - .007, ZB + .30), (xr + .001, ZB + .44), (xr - .005, ZB + .56)], 5); vine([(xr - .42, ZB + .016), (xr - .28, ZB + .021), (xr - .14, ZB + .015)], 6)
 
 
