@@ -24,18 +24,8 @@ saved 02_way_66
 saved 02_way_72
 saved 02_way_90
 saved 03_table
-saved 04_over_buy_food
-saved 04_then
-saved 05_over_buy_light
-saved 05_then
-saved 06_over_buy_medicine
-saved 06_then
-saved 07_over_buy_tools
-saved 07_then
-saved 08_over_food_101
-saved 08_then
-saved 09_after
-saved 10_room_after
+saved 04_after
+saved 05_room_after
 PASS look
 ERROR: 14 shaders of type CanvasShaderGLES3 were never freed
    at: ~ShaderGLES3 (drivers/gles3/shader_gles3.cpp:835)
@@ -74,11 +64,11 @@ ERROR: Texture with GL ID of 1088: leaked 3 bytes.
    at: ~Utilities (drivers/gles3/storage/utilities.cpp:79)
 ERROR: Texture with GL ID of 128: leaked 283460 bytes.
    at: ~Utilities (drivers/gles3/storage/utilities.cpp:79)
-ERROR: 41 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
+ERROR: 44 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
 ERROR: 4 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
 WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
      at: cleanup (core/object/object.cpp:2284)
-ERROR: 68 resources still in use at exit (run with --verbose for details).
+ERROR: 70 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:604)
 ERROR: Pages in use exist at exit in PagedAllocator: N7Variant5Pools11BucketSmallE
    at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
