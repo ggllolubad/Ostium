@@ -170,8 +170,8 @@ func _ring(c: Vector2, n: int, lit: bool, r := 19.0) -> void:
 
 func _sheet(t: String, sub: String) -> void:
 	var n: Array = kit.J.note_r
-	_lbl(t, Vector2(n[0] + 26, n[1] + 30), Vector2(n[2] - 50, 150), 19, UiStyle.font_it, TAG_INK, HORIZONTAL_ALIGNMENT_LEFT)
-	_lbl(sub, Vector2(n[0] + 26, n[1] + 184), Vector2(n[2] - 50, 76), 17, UiStyle.font_it, RUBRIC, HORIZONTAL_ALIGNMENT_LEFT)
+	_lbl(t, Vector2(n[0] + 22, n[1] + 30), Vector2(n[2] - 40, 100), 18, UiStyle.font_it, TAG_INK, HORIZONTAL_ALIGNMENT_LEFT)
+	_lbl(sub, Vector2(n[0] + 22, n[1] + 124), Vector2(n[2] - 40, 78), 16, UiStyle.font_it, RUBRIC, HORIZONTAL_ALIGNMENT_LEFT)
 
 # ------------------------------------------------------------------ the works
 func _works() -> void:
@@ -213,8 +213,8 @@ func _vows() -> void:
 		r.disabled = not open
 		if not sworn:
 			_ring(a + Vector2(20, 22), 0, open, 13.0)
-		_lbl("%s · %s" % [ROMAN[i], v.name], a + Vector2(46, 1), Vector2(274, 25), 19, UiStyle.font_sc, (RUBRIC if sworn else INK) if open else Color("7a664c"))
-		_lbl(v.text, a + Vector2(46, 23), Vector2(274, 22), _fit_it(v.text, 272.0, 15), UiStyle.font_it, BROWN if open else Color(0.36, 0.28, 0.21, 0.8))
+		_lbl("%s · %s" % [ROMAN[i], v.name], a + Vector2(46, 1), Vector2(274, 25), 19, UiStyle.font_sc, (RUBRIC if sworn else INK) if open else Color("57432e"))
+		_lbl(v.text, a + Vector2(46, 23), Vector2(274, 22), _fit_it(v.text, 272.0, 15), UiStyle.font_it, BROWN if open else Color(0.33, 0.24, 0.17, 0.95))
 	var nv: int = Run.meta.vows.filter(func(v): return Abbey._vow_index(v) < Run.asc_max()).size()
 	_sheet("Taken here, they bind every descent. %d of 15 may be sworn." % Run.asc_max(),
 		"%d sworn: +%d%% Ostia and +%d%% experience from every descent." % [nv, int(round((Run.vow_mult("ostia", nv) - 1.0) * 100)), int(round((Run.vow_mult("xp", nv) - 1.0) * 100))] if nv > 0 else "Each vow adds 10% Ostia and 6% experience. Some cards are earned only under vows.")
@@ -472,7 +472,7 @@ func _lay_out(deck: Array) -> void:
 ## The game's own card stands ready over the one that lies there: it takes the pointer, and is what you read once it is up.
 func _reader(i: int, id: String, n: int, r: Rect2) -> void:
 	var up := Vector2(UiCard.W, UiCard.H) * READ
-	var to := Rect2(Vector2(clampf(r.get_center().x - up.x / 2.0, 8.0, 1592.0 - up.x), clampf(r.get_center().y - up.y / 2.0, 90.0, 930.0 - up.y)), up)
+	var to := Rect2(Vector2(clampf(r.end.x + 8.0 - up.x, 8.0, 1592.0 - up.x), clampf(r.position.y - 14.0, 0.0, 932.0 - up.y)), up)      # to the left and down: your ostia stay in sight
 	var cv := UiCard.new()
 	cv.setup(hub.main, -1, -1, id)
 	cv.reward_cb = func(): pass

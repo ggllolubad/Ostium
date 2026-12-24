@@ -75,6 +75,16 @@ def line(s, d, u, v, r=.00050):
     n = 60; a, b = np.linspace(u[0], u[1], n), np.linspace(v[0], v[1], n); x, y, z = s.page(d, a, b, .0019); return tube(np.stack([x + 0 * z, y + 0 * z, z + 0 * x], 1), r, 3)
 
 
+def scribble(S, bk, o, L, seed=3):
+    """what is written on an open page, seen from across the room and on the way in (over the table the game writes the words itself): L [(side, u0, u1, v, thick, colour)]"""
+    r = rng(seed); C = {}
+    for d, u0, u1, v, th, c in L:
+        u = u0
+        while u < u1 - .02:
+            e = min(u1, u + .05 + .13 * r.random()); n = 9; a = np.linspace(u, e, n); uu = a if d > 0 else 1 - a; x, y, z = bk.page(d, uu, np.full(n, v), .0010); z = z + th * .5 * np.sin(np.arange(n) * 2.4 + r.random() * 6); C.setdefault(c, []).append(tube(np.stack([x, y, z], 1), th, 4)); u = e + .022
+    for c, m in C.items(): S.add(add(m).move(*o), 'plain', c, ink=0, shine=0, shadow=False)
+
+
 def closed(S, o, w, h, t, c='#4a1e1a', ry=0.0, seed=1, bt=.0052, sq=.006, edge=('#ad9c72', '#7e6d4a'), tool='#a8843c', dev='cross', clasps=True, cords=4):
     """a shut book on its back board, spine left, head away from us. dev: what is stamped on the board (cross, seal, key, cards)"""
     P = lambda m: m.rot('y', ry).move(*o); add_ = lambda m, *a, **k: S.add(P(m), *a, **k); dk = geo_mix(c, '#120a06', .45); W, H = w / 2, h / 2

@@ -28,10 +28,10 @@ def build(over=True, things=True, down=1.0):
     finally: RM.ledgers = kl
     drop(S, 1.27, 1.53, .88, 1.27, 4.40, 4.70)      # the lectern's shadow where it stood before
     if not over: S.add(box(LX - .16, LX + .16, .9, 1.25, Z1 + .10, Z1 + .36), 'plain', see=False)
-    ts.lamps(S, sys.modules[__name__], T); S.stains += [(CX - .1, TOP, Z0_ + .06, .22, .4, '#140d0a'), (CX + .55, TOP, Z1 - .2, .16, .4, '#0c0a10'), (1.93, TOP, 3.96, .06, .5, '#0c0906')]
+    ts.lamps(S, sys.modules[__name__], T); S.stains += [(CX - .1, TOP, Z0_ + .06, .22, .4, '#140d0a'), (1.93, TOP, 3.96, .06, .5, '#0c0906')]
     board(S); p = at(*LAY['candle']); b = kit.B(); ts.candle(b, (p[0], p[2]), TOP + .001, .100, .0125); put_in(S, b); S.glows.append(((p[0], TOP + .125, p[2]), .26, '#ffb060', .16))
     if things:
-        for f in [open_('works')] + [shut(k) for k in ('vows', 'callings', 'decks')] + [plan(), note(), tools(), pen(), coffer(1), dish(5)]: put_in(S, f)
+        for f in [open_('works'), written()] + [shut(k) for k in ('vows', 'callings', 'decks')] + [plan(), note(), tools(), pen(), coffer(1), dish(5)]: put_in(S, f)
     if os.environ.get('DEMO'): demo(S)
     if over: lectern(S); aldric(S, down)
     return S
@@ -59,7 +59,14 @@ def board(S):
 
 
 # ---------------------------------------------------------------- the four books
-def shut(k): b = kit.B(); q = at(*LAY['shelf'][k]); i = list(LEA).index(k); w, h = LAY['shelf']['size']; s = T.table.scale(q); tb.closed(b, (q[0], TOP + .0012, q[2]), w / s, h / s * 1.10, (.036, .030, .040, .034)[i], LEA[k], (2.5, -2, 1.2, -3)[i], 20 + i, dev=DEV[k]); return b
+def shut(k): b = kit.B(); q = at(*LAY['shelf'][k]); i = list(LEA).index(k); w, h = LAY['shelf']['size']; s = T.table.scale(q); tb.closed(b, (q[0], TOP + .0012, q[2]), w / s, h / s * 1.10, (.036, .030, .040, .034)[i], LEA[k], (2.0, -5.5, 1.4, -1.5)[i], 20 + i, dev=DEV[k]); return b
+
+
+def written():
+    b = kit.B(); q = at(*LAY['book']['c']['at']); B = LAY['book']; k = tb.Open(B['w'], B['h'], B['tl'], B['tr'], seed=4); L = [(d, .26, .80, .935, .0026, '#7a2018') for d in (-1, 1)]
+    for d, n in ((-1, 5), (1, 4)):
+        for i in range(n): v = .800 - .150 * i; L += [(d, .13, .13 + .20 + .06 * ((i * 3) % 4) / 3, v, .0019, '#3a2a1e'), (d, .13, .52 + .13 * ((i * 5 + 1) % 4) / 3, v - .044, .0011, '#6a5642'), (d, .84, .90, v - .02, .0050, '#6e2a20')]
+    tb.scribble(b, k, (q[0], TOP + .0012, q[2]), L); return b
 
 
 def open_(k): b = kit.B(); q = at(*LAY['book']['l' if k in ('callings', 'decks') else 'c']['at']); i = list(LEA).index(k); B = LAY['book']; tb.Open(B['w'], B['h'], B['tl'], B['tr'], seed=(4, 7, 11, 15)[i]).put(b, (q[0], TOP + .0012, q[2]), c=LEA[k], page=(('#aa9d80', '#8c7e60'), ('#a39a84', '#857a62'), ('#ab9b78', '#8c7a58'), ('#a89f86', '#8a8066'))[i], ribbon=('#7a1e1c', '#2a3452', '#46562f', '#7a5a1e')[i], tail=.034, clasps=False, rules=(.085, .945, .075, .895, 0)); return b
@@ -81,7 +88,7 @@ def wax(b, s):
 # ---------------------------------------------------------------- what lies beside a book of works or vows
 def plan():
     """the abbey drawn from above by a mason long dead: church, cloister, ranges, the wall and its gate"""
-    b = kit.B(); x, y, w, h = LAY['note_l']; f = lambda a, d: .0012 * (1 + geo.fbm(np.stack([a * 18, d * 18, 0 * a], -1), 23, 2)) + .0022 * np.exp(-np.abs(a - cx) / .004) + .0020 * np.exp(-np.abs(d - cz) / .004); q = P(*ts.rect(x, y, w, h, -1.5)); cx, cz = q.mean(0); b.add(tk.sheet(tk.ragged(q, .010, .0013, 51), TOP + .001, .0009, f, .008, 6, .005), 'hide', '#9e8f6e', '#7c6c4c', shine=.05)
+    b = kit.B(); x, y, w, h = LAY['note_l']; f = lambda a, d: .0012 * (1 + geo.fbm(np.stack([a * 18, d * 18, 0 * a], -1), 23, 2)) + .0022 * np.exp(-np.abs(a - cx) / .004) + .0020 * np.exp(-np.abs(d - cz) / .004); q = P(*ts.rect(x, y, w, h, -4.5)); cx, cz = q.mean(0); b.add(tk.sheet(tk.ragged(q, .010, .0013, 51), TOP + .001, .0009, f, .008, 6, .005), 'hide', '#9e8f6e', '#7c6c4c', shine=.05)
     s = np.linalg.norm(q[1] - q[0]) / 2; L = []; up = lambda X, Z: TOP + .0022 + f(X, Z) + .0006
     def ln(*p, r=.0008):
         p = A(p) * s * .92 + (cx, cz); d = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))]); t = np.linspace(0, d[-1], max(3, int(d[-1] / .004))); X, Z = np.interp(t, d, p[:, 0]), np.interp(t, d, p[:, 1]); L.append(tube(np.stack([X, up(X, Z), Z], 1), r, 4))
@@ -93,7 +100,7 @@ def plan():
     for a in np.linspace(0, 6.28, 9)[:-1]: ln((.58 + np.cos(a) * .05, -.35 + np.sin(a) * .05), (.58 + np.cos(a + .78) * .05, -.35 + np.sin(a + .78) * .05))
     b.add(add(L), 'plain', '#3a261a', ink=0, shine=0, shadow=False); L.clear()
     ln((-.80, .72), (-.70, .72)); ln((-.75, .67), (-.75, .77)); R4(.10, .30, .34, .60, .0007); b.add(add(L), 'plain', '#8a2a1c', ink=0, shine=0, shadow=False)
-    for (sx, sy), r in (((x + 14, y + 12), 1), ((x + w - 14, y + h - 12), .85)): weight(b, sx, sy, r)
+    for (sx, sy), r in (((x + 26, y + 2), 1), ((x + w - 24, y + h - 4), .85)): weight(b, sx, sy, r)
     return b
 
 
@@ -102,8 +109,8 @@ def weight(b, sx, sy, k=1.0):
 
 
 def note():
-    b = kit.B(); x, y, w, h = LAY['note_r']; q = P(*ts.rect(x, y, w, h, 1.2)); f = lambda a, d: .0012 * (1 + geo.fbm(np.stack([a * 18, d * 18, 0 * a], -1), 29, 2)); b.add(tk.sheet(tk.ragged(q, .010, .0012, 57), TOP + .001, .0009, f, .008, 8, .005), 'hide', '#a99b7a', '#897a58', shine=.05)
-    for (sx, sy), r in (((x + w - 14, y + 12), .9), ((x + 14, y + h - 12), 1.05)): weight(b, sx, sy, r)
+    b = kit.B(); x, y, w, h = LAY['note_r']; q = P(*ts.rect(x, y, w, h, 2.2)); e = q[2] - q[3]; r_ = rng(6); dn = q[3] - q[0]; dn = dn / np.linalg.norm(dn); q = np.concatenate([q[:3], [q[2] - e * t + dn * (r_.random() * .020 - .012 - .012 * np.sin(t * 5)) for t in np.linspace(.07, .93, 13)], q[3:]]); f = lambda a, d: .0012 * (1 + geo.fbm(np.stack([a * 18, d * 18, 0 * a], -1), 29, 2)); b.add(tk.sheet(tk.ragged(q, .005, .0010, 57), TOP + .001, .0009, f, .008, 8, .005), 'hide', '#a99b7a', '#897a58', shine=.05)
+    weight(b, x + w * .54, y + 6, 1.05)
     return b
 
 
@@ -145,8 +152,8 @@ TILL = (2, 7, 13, 21, 31, 43, 57, 73, 90)
 def coffer(level):
     """the order's coffer: iron over oak, three hasps, red cloth inside; what is paid is stood in stacks of six, squared by his thumb"""
     b = kit.B(); q = at(*LAY['till']); w, d, h, t = .186, .112, .044, .0065; x, z, y = q[0], q[2], TOP + .001; W = [box(x - w / 2, x + w / 2, y, y + h, z - d / 2, z - d / 2 + t, .002, (12, 3, 1), .0009, 4), box(x - w / 2, x + w / 2, y, y + h, z + d / 2 - t, z + d / 2, .002, (12, 3, 1), .0009, 5)] + [box(x + s * (w / 2 - t / 2) - t / 2, x + s * (w / 2 - t / 2) + t / 2, y, y + h, z - d / 2 + t, z + d / 2 - t, .002, (1, 3, 6), .0009, 6, long='z') for s in (-1, 1)]
-    lid = lambda m: m.rot('x', 62).move(x, y + h, z + d / 2 + .003); prof = np.linspace(0, np.pi, 11); W.append(lid(add([sweep(A([(-w / 2, 0, 0), (w / 2, 0, 0)]) + (0, .002, d / 2), [(np.cos(a) * d / 2, np.sin(a) * .020 + .001) for a in prof], up=(0, 1, 0))])) if False else lid(box(-w / 2, w / 2, 0, .009, 0, d, .0025, (12, 1, 6), .0009, 7)))
-    b.wood(add(W), ('#3e2a1e', '#2c1e16'), 3, .2); b.cloth(add([box(x - w / 2 + t, x + w / 2 - t, y + .003, y + .0055, z - d / 2 + t, z + d / 2 - t, .001, (10, 1, 6), .0006, 3)]), ('#5e1c1a', '#3e1210'), 900); I = []
+    lid = lambda m: m.rot('x', 24).move(x, y + h, z + d / 2 + .003); prof = np.linspace(0, np.pi, 11); W.append(lid(add([sweep(A([(-w / 2, 0, 0), (w / 2, 0, 0)]) + (0, .002, d / 2), [(np.cos(a) * d / 2, np.sin(a) * .020 + .001) for a in prof], up=(0, 1, 0))])) if False else lid(box(-w / 2, w / 2, 0, .009, 0, d, .0025, (12, 1, 6), .0009, 7)))
+    b.wood(add(W), ('#3e2a1e', '#2c1e16'), 3, .2); b.cloth(add([box(x - w / 2 + t, x + w / 2 - t, y + .003, y + .0055, z - d / 2 + t, z + d / 2 - t, .001, (10, 1, 6), .0006, 3), lid(box(-w / 2 + .007, w / 2 - .007, .0085, .0102, .007, d - .007, .001, (10, 1, 6), .0006, 4))]), ('#5e1c1a', '#3e1210'), 900); I = []
     for s in (-1, 0, 1): a = x + s * w * .36; I += [box(a - .0065, a + .0065, y - .0005, y + h + .001, z - d / 2 - .0018, z - d / 2 + .001, .0006), lid(box(s * w * .36 - .0065, s * w * .36 + .0065, -.0018, .0002, 0, d, .0006)), rbox(.017, .017, .0030, .001).move(a, y + h - .018, z - d / 2 - .0026), lid(tube([(s * w * .36 - .0035, -.002, d - .005), (s * w * .36 - .0035, -.003, d + .010), (s * w * .36 + .0035, -.003, d + .010), (s * w * .36 + .0035, -.002, d - .005)], .0014, 5))]
     I += [box(x + s * (w / 2) - .0012, x + s * (w / 2) + .0012, y + .001, y + h + .001, z - d / 2 - .001, z - d / 2 + .012, .0005) for s in (-1, 1)] + [ball(.0018, .0018, .0012, 7).move(x + u, y + v, z - d / 2 - .0014) for u in np.linspace(-w * .45, w * .45, 9) for v in (.006,)]; b.iron(add(I), .08, ('#565962', '#4a3024'), .3); b.paint(add([box(x + s * w * .36 - .0010, x + s * w * .36 + .0010, y + h - .024, y + h - .014, z - d / 2 - .0048, z - d / 2 - .0040) for s in (-1, 0, 1)]), '#050404', ink=0)
     D, C = [], []; R = rng(14); left = TILL[level]; r = .0112; per = 6
@@ -165,15 +172,51 @@ def demo(S):
     for i, p in enumerate(((712, 470), (712, 620), (1100, 540))): c = at(*p); shoot.lay(S, 'wax_%d' % i, (c[0], 0, c[2]), LAY['places']['seal']['y'], LAY['places']['seal']['m'])
 
 
-GL = ('#2a2627', '#191718'); HAB = ('#7d7364', '#5c5448'); CLO = ('#1e1c21', '#131217')
+GL = ('#201e22', '#121114'); HAB = ('#7d7364', '#5c5448'); CLO = ('#1e1c21', '#131217'); PALE = ('#b98e76', '#94685a'); THREAD = ('#77705f', '#544e42')
+def glove(S, wrist, fwd, left, y, curl, spread, up, k=1.0):
+    """a stitched black glove as the figure wears it: blunt ends, a seam down every finger, three ribs on the back, a laced cuff that goes up into the sleeve. Thumb and first finger are cut
+    short for turning leaves, and his own pale fingertips stand out of them. up: the way his arm goes. -> where the wrist is"""
+    F = A((fwd[0], 0, fwd[1])); F /= np.linalg.norm(F); X = np.cross((0, 1, 0), F) * (-1 if left else 1); f, J, Th = fk.hand_f(curl, spread, .25, 1.02); o = A((wrist[0], y, wrist[1])); put = lambda m: m.scale(k).place(o, X, (0, 1, 0), F); g0 = fk._groove
+    b, m, n, e, r, q = J[0]; tips = [(n + (e - n) * .10, e, r), (Th[2] + (Th[3] - Th[2]) * .15, Th[3], .0100)]; cut = lambda p, c, t, rr: s_cap(p, c + (t - c) * .5, t + (t - c) * 1.3, rr * 1.55)
+    def fg(p):
+        d = f(p) - .0017
+        for b_, m_, n_, e_, r_, q_ in J[1:]: d = smin(d, s_ell(p, e_ + (0, .0008, 0), (r_ * 1.02, r_ * .98, r_ * 1.05)), .003)      # blunt, with a little air in the end
+        for c, t, rr in tips: d = smax(d, -cut(p, c, t, rr), .0008)
+        return d
+    fk._groove = lambda d, *a: d
+    try: G = sdf(fg, (-.095, -.004, -.050), (.075, .066, .200), .0021)
+    finally: fk._groove = g0
+    S.add(put(G), 'leather', *GL, shine=.26, gloss=7, ink=.95); S.add(put(sdf(lambda p: smax(f(p), np.minimum(*[s_cap(p, c - (t - c) * .3, t + (t - c), rr * 1.45) for c, t, rr in tips]), .001), (-.095, -.004, .040), (.040, .060, .200), .0018)), 'skin', *PALE, shine=.18, ink=.9)
+    N = []
+    for (c, t, rr), h in zip(tips, (.62, .80)): v = t - c; v /= np.linalg.norm(v); u = np.cross(np.cross(v, (0, 1, 0)), v); u /= np.linalg.norm(u); N.append(ball(rr * .62, .0014, rr * .78, 12).place(t + u * rr * (.64 if h < .7 else .78) + v * rr * .28, np.cross(u, v), u, v))
+    S.add(put(add(N)), 'skin', '#c9a48c', '#a07a68', shine=.5, ink=.8)
+    def skin_y(x, z):      # the top of the glove over (x, z)
+        ys = np.linspace(.062, .002, 61); p = np.stack([np.full(61, x), ys, np.full(61, z)], 1); fk._groove = lambda d, *a: d
+        try: d = fg(p)
+        finally: fk._groove = g0
+        i = np.nonzero(d < 0)[0]; return ys[i[0]] if len(i) else .012
+    St = []
+    def seam(P_, r_=.0007, dash=True):
+        P_ = A([(x, skin_y(x, z) + .0005, z) for x, z in P_]); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P_, axis=0), axis=1))]); at_ = lambda s: A([np.interp(s, d, P_[:, i]) for i in range(3)])
+        for s in np.arange(.001, d[-1] - .004, .0068 if dash else .004): St.append(tube([at_(s), at_(min(d[-1], s + .0044))], r_, 4))
+    for i, (b_, m_, n_, e_, r_, q_) in enumerate(J): sd = A((q_[2], 0, -q_[0])) * r_ * (.55 if i < 2 else -.55); en = tips[0][0] if i == 0 else e_; seam([((1 - t) * b_ + t * en + sd)[[0, 2]] for t in np.linspace(.05, .97, 14)])
+    seam([((1 - t) * Th[1] + t * tips[1][0] + A((-.004, 0, .003)))[[0, 2]] for t in np.linspace(0, .95, 10)]); S.add(put(add(St)), 'straw', *THREAD, ink=.25)
+    Rb = [tube(smooth_path([(x0, skin_y(x0, .030) + .0004, .030), ((x0 + x1) / 2, skin_y((x0 + x1) / 2, .056) + .0006, .056), (x1, skin_y(x1, .080) + .0004, .080)], 5), .0015, 6) for x0, x1 in ((-.012, -.018), (.002, .002), (.015, .020))]; S.add(put(add(Rb)), 'leather', *GL, shine=.35, ink=.9)
+    # the cuff, one piece with the glove: wider as it goes up the arm, laced on its upper side, its end inside the sleeve
+    up = A(up) / np.linalg.norm(up); w0 = o + (X * .001 + F * .012) * k + A((0, .0205, 0)) * k; w1 = o - F * .030 * k + A((0, .0245, 0)) * k; w2 = w1 + up * .115; Pt = smooth_path([w0, w1, w1 + up * .05, w2], 8); nn = len(Pt); D = np.gradient(Pt, axis=0); D /= np.linalg.norm(D, axis=1)[:, None]; U = np.cross(np.cross(D, (0, 1, 0)), D); U /= np.linalg.norm(U, axis=1)[:, None]; Sd = np.cross(D, U); t = np.linspace(0, 1, nn); ra, rb = np.interp(t, [0, .25, 1], [.0345, .0340, .0480]) * k, np.interp(t, [0, .25, 1], [.0235, .0265, .0440]) * k
+    surf = lambda j, a, off=0.0: Pt[j] + Sd[j] * np.sin(a) * (ra[j] + off) + U[j] * np.cos(a) * (rb[j] + off)
+    def cf(u, v): j = (v * (nn - 1)).round().astype(int); a = u * 2 * np.pi; w = 1 + .025 * np.sin(v * 21 + 2 * np.sin(a)); p = Pt[j] + Sd[j] * (np.sin(a) * ra[j] * w)[..., None] + U[j] * (np.cos(a) * rb[j] * w)[..., None]; return p[..., 0], p[..., 1], p[..., 2]
+    S.add(thick(grid(cf, 44, nn, wrapu=True), .0018), 'leather', *GL, shine=.24, gloss=7, ink=.9); js = np.linspace(nn * .28, nn - 2, 6).astype(int); La = []
+    for j0, j1 in zip(js[:-1], js[1:]): La += [tube([surf(j0, -.17, .0022), (surf(j0, 0, .0040) + surf(j1, 0, .0040)) / 2, surf(j1, .17, .0022)], .0011, 5), tube([surf(j0, .17, .0022), (surf(j0, 0, .0046) + surf(j1, 0, .0046)) / 2, surf(j1, -.17, .0022)], .0011, 5)]
+    S.add(add(La), 'straw', *THREAD, ink=.5); return w1
+
+
 def aldric(S, down):
-    """black gloves, one flat by the candle, one near the coffer; wide undyed sleeves fallen open at the wrist, the black cloak on his arms; scapular, the two red cords of his book, the ring of keys"""
+    """his two gloved hands, one flat by the candle, one near the coffer; wide undyed sleeves fallen open over the glove's cuffs, the black cloak on his arms; scapular, the two red cords of his book, the ring of keys"""
     lift = A((0, .34, .20)) * (1 - down) ** 1.5; cx = KEEPER['p'][0]; n0 = len(S.obj)
     for i, (fwd, left, cu, sp) in enumerate((((-.10, -1), False, .42, .80), ((.14, -1), True, .30, .75))):
-        s = 1 if left else -1; q = at(*LAY['hands'][i]); w = fk.hand(S, (q[0], q[2] + lift[2]), fwd, left, TOP + .003 + lift[1], GL, 1.0, curl=cu, spread=sp, bony=.95, fat=.96, nails=GL); d = A((s * .20, .20, .26)); e = w + d * 1.02
-        F = A((fwd[0], 0, fwd[1])); F /= np.linalg.norm(F); X = np.cross((0, 1, 0), F) * (-1 if left else 1); St = [tube([A((q[0], TOP + .003 + lift[1], q[2] + lift[2])) + X * a + F * u + (0, y_, 0) for u, y_ in ((.030, .0365), (.058, .0360), (.082, .0325))], .0008, 4) for a in (-.014, .002, .018)]; S.add(add(St), 'plain', '#4a464c', ink=0, shadow=False)      # the three seams on the back of a glove
-        S.add(tube([w + F * .006 + (np.cross(F, X) * np.cos(a) + X * np.sin(a)) * .0300 for a in np.linspace(0, 6.283, 25)[:-1]], .0040, 7, closed=True), 'leather', *GL, shine=.2)
-        fk.sleeve(S, w + d * .16, e, (cx + s * .23, 1.42, Z1 + .44), HAB, 6 + s, r=(.076, .080, .094)); fk.sleeve(S, w + d * .13, w + d * .5, w + d * .8, ('#38322c', '#28231f'), 9 + s, r=(.064, .060, .056))
+        s = 1 if left else -1; q = at(*LAY['hands'][i]); d = A((s * .20, .20, .26)); w = glove(S, (q[0], q[2] + lift[2]), fwd, left, TOP + .003 + lift[1], cu, sp, d); e = w + d * 1.02
+        fk.sleeve(S, w + d * .15, e, (cx + s * .23, 1.42, Z1 + .44), HAB, 6 + s, r=(.076, .080, .094)); fk.sleeve(S, w + d * .13, w + d * .5, w + d * .8, ('#38322c', '#28231f'), 9 + s, r=(.066, .062, .058))
         fk.sleeve(S, w + d * .74, e + (s * .02, .06, .05), (cx + s * .26, 1.46, Z1 + .46), CLO, 12 + s, r=(.100, .108, .118))
     S.moves = (n0, len(S.obj)); zc = Z1 + .34; W = lambda y: np.interp(y, [.2, .9, 1.42], [.37, .29, .25]); zf = lambda x, y: zc - np.sqrt(max(0, 1 - ((x - cx) / W(y)) ** 2)) * W(y) * .74
     def body(u, v): a = (u - .5) * 3.3; y = 1.42 - 1.25 * v; r = W(y) * (1 + .045 * np.sin(u * 38 + 1.6 * np.sin(v * 3)) * np.clip(v * 1.9 - .4, 0, 1)); return cx + np.sin(a) * r, y, zc - np.cos(a) * r * .74

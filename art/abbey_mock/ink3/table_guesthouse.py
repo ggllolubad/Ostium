@@ -27,7 +27,7 @@ def build(over=True, things=True, down=1.0):
     ts.lamps(S, sys.modules[__name__], T); S.stains += [(CX - .3, TOP, Z0_ + .1, .2, .4, '#17100b'), (CX + .36, TOP, Z1 - .12, .12, .4, '#120d0a'), (1.6, TOP, 4.5, .13, .5, '#120c08')]
     board(S); lantern(S) if over else None; book(S); cloth(S); supper(S); rack(S)
     if things:
-        for f in [slip(k) for k in range(3)] + [key(k) for k in range(3, 6)] + [letter(i) for i in range(3)] + [price(i) for i in range(3)] + [tag('take'), tag('away'), box_(1), dish(5)]: put_in(S, f)
+        for f in [slip(k) for k in range(3)] + [key(k) for k in range(3, 6)] + [written()] + [letter(i) for i in range(3)] + [price(i) for i in range(3)] + [tag('take'), tag('away'), box_(1), dish(5)]: put_in(S, f)
     if os.environ.get('DEMO'): demo(S)
     if over: S.sprites = []; hosteller(S, down)      # from above a drawn guest would lie flat
     return S
@@ -64,6 +64,14 @@ def lantern(S):
 
 def book(S):
     B = LAY['book']; q = at(*B['at']); tb.Open(B['w'], B['h'], B['tl'], B['tr'], seed=4).put(S, (q[0], TOP + .001, q[2]), c='#54321e', ribbon='#46562f', tail=.030, clasps=False, rules=(.085, .945, .075, .895, 0)); S.stains += [(q[0] - .30, TOP + .03, q[2] - .20, .07, .35, '#7a6238'), (q[0] + .33, TOP + .04, q[2] + .19, .06, .3, '#7a6238'), (q[0], TOP + .03, q[2], .045, .5, '#4a3620')]
+
+
+def written():
+    B = LAY['book']; q = at(*B['at']); b = kit.B(); k = tb.Open(B['w'], B['h'], B['tl'], B['tr'], seed=4); L = [(-1, .26, .80, .925, .0026, '#7a2018'), (1, .42, .86, .915, .0026, '#7a2018')]
+    for i in range(3): v = .845 - .098 * i; L += [(-1, .14, .21, v - .02, .0085, '#3c3a3c'), (-1, .24, .50 + .10 * (i % 2), v, .0019, '#3a2a1e'), (-1, .24, .56, v - .040, .0011, '#6a5642'), (-1, .74, .88, v, .0011, '#7a5a2c')]
+    for j in range(7): L.append((1, .13, .30, .90 - .032 * j, .0072, '#38373a'))
+    L += [(1, .43, .74, .82, .0017, '#3a2a1e'), (1, .43, .60, .775, .0012, '#6a5642'), (1, .43, .84, .73, .0014, '#6a5642')] + [(1, .12, e, v, .0014, '#4a3828') for e, v in ((.88, .60), (.84, .555), (.30, .51), (.52, .34), (.46, .18))]
+    tb.scribble(b, k, (q[0], TOP + .001, q[2]), L); return b
 
 
 def cloth(S):
@@ -166,7 +174,7 @@ TILL = (4, 9, 15, 23, 32, 43, 56, 72, 92)
 def box_(level):
     """his cash-box: oak bound with iron, the lid thrown back, the takings of the house loose in it"""
     b = kit.B(); q = at(*LAY['till']); w, d, h, t = .164, .104, .046, .007; x, z, y = q[0], q[2], TOP + .001; W = [box(x - w / 2, x + w / 2, y, y + .006, z - d / 2, z + d / 2, .002, (10, 1, 6), .001, 3), box(x - w / 2, x + w / 2, y, y + h, z - d / 2, z - d / 2 + t, .002, (10, 3, 1), .001, 4), box(x - w / 2, x + w / 2, y, y + h, z + d / 2 - t, z + d / 2, .002, (10, 3, 1), .001, 5)] + [box(x + s * (w / 2 - t / 2) - t / 2, x + s * (w / 2 - t / 2) + t / 2, y, y + h, z - d / 2 + t, z + d / 2 - t, .002, (1, 3, 6), .001, 6, long='z') for s in (-1, 1)]
-    lid = lambda m: m.rot('x', 66).move(x, y + h, z + d / 2 + .003); W2 = [lid(box(-w / 2, w / 2, .0, .008, 0, d, .002, (10, 1, 6), .001, 7)) if False else lid(box(-w / 2, w / 2, 0, .008, 0, d, .002, (10, 1, 6), .001, 7))]
+    lid = lambda m: m.rot('x', 26).move(x, y + h, z + d / 2 + .003); W2 = [lid(box(-w / 2, w / 2, .0, .008, 0, d, .002, (10, 1, 6), .001, 7)) if False else lid(box(-w / 2, w / 2, 0, .008, 0, d, .002, (10, 1, 6), .001, 7))]
     b.wood(add(W), ('#5e4228', '#42301e'), 3, .3); b.wood(add(W2), ('#654829', '#48341f'), 3, .3); I = []
     for s in (-1, 1): a = x + s * w * .31; I += [box(a - .006, a + .006, y - .0005, y + h + .001, z - d / 2 - .0016, z - d / 2 + .001, .0006), box(a - .006, a + .006, y + h - .001, y + h + .0016, z - d / 2 - .0012, z - d / 2 + t, .0006), lid(box(s * w * .31 - .006, s * w * .31 + .006, -.0016, .0002, 0, d, .0006))] + [ball(.0020, .0020, .0012, 7).move(a, y + v, z - d / 2 - .002) for v in (.010, .034)]
     I += [rbox(.022, .024, .003, .0012).move(x, y + h - .016, z - d / 2 - .0014), lid(tube([(-.004, -.002, d - .006), (-.004, -.003, d + .012), (.004, -.003, d + .012), (.004, -.002, d - .006)], .0016, 5))]; b.iron(add(I), .12, ('#6a6d76', '#5e3a26')); b.paint(box(x - .0012, x + .0012, y + h - .022, y + h - .012, z - d / 2 - .0036, z - d / 2 - .0028), '#050404', ink=0)
