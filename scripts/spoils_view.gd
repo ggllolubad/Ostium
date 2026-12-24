@@ -34,7 +34,7 @@ var light := {}
 var li: Image
 var rect := Rect2(-400, -125, 2400, 1250)      # what the floor's picture shows
 var ruler := false             # a ruler fell here: a thing of theirs lies above the cards, whole and in the light
-var rx := ""                   # which thing that is (rx_<ruler>), where it is not drawn into the floor itself
+var rx := ""                   # which thing that is (rx_<ruler>)
 var rx_t: SpoilsThing
 var rx_k := 1.0
 var pan := 0.0                 # how far the view has risen
@@ -69,21 +69,15 @@ const SEEN := [
 	"fleet_hold", "fleet_ice", "foundry_boss", "foundry_floor", "foundry_mould", "foundry_roof", "garden_boss", "hive_boss", "hive_spires",
 	"mire_bog", "mire_boss", "mire_drown", "mire_hut", "nave", "ossuary", "pits_boss", "pits_chapel", "pits_shaft",
 	"pits_vent", "pyre_boss", "pyre_crypt", "pyre_nave", "pyre_stake", "rime_glacier", "rime_hall", "silence_rift", "sky_gate",
-	"spire_boss", "spire_dome", "spire_orrery", "spire_stair", "stair", "throne", "throne__drowned_king"]
+	"spire_boss", "spire_dome", "spire_orrery", "spire_stair", "stair", "throne"]
 
 # ================================================================== whether, and the way in
 static func on(r: String) -> bool:
 	return r != "" and bool(UiStyle.settings.get("spoils_floor", true)) and not OS.get_cmdline_user_args().has("--old-spoils") and (SEEN.has(r) or OS.get_cmdline_user_args().has("--all-floors")) and ResourceLoader.exists(DIR + r + "/floor.webp")
 
-## The floor for this fight: the room's, or for a ruler the one where a thing of theirs lies ("throne__drowned_king").
+## The floor for this fight: its room's.
 static func room_of(n: Dictionary) -> String:
-	var e: Dictionary = Data.ENCOUNTERS[Run.room_for(n)]
-	var r := String(e.get("room", "nave"))
-	if String(e.get("tier", "")) == "boss":
-		for k in e.get("enemies", []):
-			if String((Data.ENEMIES.get(String(k), {}) as Dictionary).get("tier", "")) == "boss" and ResourceLoader.exists(DIR + r + "__" + String(k) + "/floor.webp"):
-				return r + "__" + String(k)
-	return r
+	return String(Data.ENCOUNTERS[Run.room_for(n)].get("room", "nave"))
 
 ## The thing a ruler leaves where they fell (tools/art/items3d/rulers.py), "" when none did or it is not drawn yet.
 static func thing_of(n: Dictionary) -> String:
@@ -139,10 +133,9 @@ func _ground(r: String, thing := "") -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	J = Lighting._json(DIR + r + "/floor.json")
 	ground = float(J.ground)
-	ruler = bool(J.get("ruler", false))
 	if J.has("rect"):
 		rect = Rect2(J.rect[0], J.rect[1], J.rect[2], J.rect[3])
-	if not ruler and thing != "" and rect.position.y <= -LIFT:      # the view can only rise where the floor's picture goes on
+	if thing != "" and rect.position.y <= -LIFT:      # the view can only rise where the floor's picture goes on
 		ruler = true
 		rx = thing
 	cam.read({"cx": J.at[0], "cz": float(J.at[1]) - 0.7264, "E": ground + 1.4256, "FL": 1400.0, "HZ": 500.0, "th": 0.0, "ph": 1.10})

@@ -1,5 +1,5 @@
 // floors/floor.h: the ground where the foes fell, looked down on (2026-12-23). tools/art/spoils_floors.py puts it at the foot of any room3 room: the room's own ground and lamps, a second
-// camera, and what a fight leaves: chips, splinters, blood soaked in; for a ruler, one thing of theirs. LIGHT 1 draws a white card instead of the ground: how that place lights what lies there.
+// camera, and what a fight leaves: chips, splinters, blood soaked in; LIGHT 1 draws a white card instead of the ground: how that place lights what lies there.
 // The room's file is read with map -> room_map and surf -> room_surf. Settings (rooms.json): FX FZ the spot, metres; CLOSE how much grain the ground gets; SLIVERS, CHIPS how many; SOAKS how far blood
 // spreads at its rim; THING the ruler's (its file, thing(), thinglay(), thingsurf()).
 #pragma once
