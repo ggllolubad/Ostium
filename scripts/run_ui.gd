@@ -224,7 +224,7 @@ func _coop_banner(who: int) -> void:
 		tx = "%s chooses." % co.slot_name(who)
 	var slip := PanelContainer.new()
 	slip.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 10, Vector2(14, 4)))
-	slip.position = Vector2(60, 934)
+	slip.position = Vector2(60, 934) if camp == null else Vector2(1180, 14)      # at the camp the company is at the foot
 	slip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	slip.z_index = 5
 	var l := UiStyle.label(tx, 19, UiStyle.font_sc, co.slot_ink(who) if who > 0 else UiStyle.INK)

@@ -55,9 +55,9 @@ def blanket(S, Z1=Z1):
             if r.random() < .07: continue
             l = r.uniform(.055, .105); q = r.normal() * .016; P = [(s * (BX - .015), .016, z), (s * (BX + l * .4), .013, z + q * .4), (s * (BX + l), .006, z + q)]; L.append(tube(smooth_path(P, 4), np.linspace(.0062, .0040, 9), 6)); L.append(ball(.0085, n=8).move(s * (BX + l * .38), .014, z + q * .4))
         S.add(add(L), 'straw', '#8a7550', '#5c4c34', shine=.04, ink=.7)
-    for q, c, sd in (((-1.00, 2.98, -.56, 3.27), ('#66543c', '#46382a'), 3), ((.72, 1.62, 1.00, 1.86), ('#4a4a42', '#30302c'), 4)):      # patches, sewn on
+    for q, c, sd in (((-1.00, 2.98, -.56, 3.27), ('#66543c', '#46382a'), 3)):      # patches, sewn on
         P = tk.ragged(rect(*q) @ A([[1, .07], [-.05, 1]]) + (0, .02), .03, .004, sd); S.add(tk.sheet(P, .0135, .0018, rise, .02, sd), 'cloth', *c, (0, 640, .2, .12), shine=.02); mid = P.mean(0); S.add(tk.stitches(np.concatenate([P, P[:1]]) * .93 + mid * .07, .0172, .020, .013, .0021, rise=rise), 'straw', '#a9966a', '#7a6a48', ink=.7)
-    for x, z, a, l in ((.18, 1.72, .5, .12), (-.42, 1.98, 1.9, .09), (1.42, 2.6, 1.2, .10)):      # darns
+    for x, z, a, l in ():      # darns
         S.add(tk.stitches(A([(x - np.cos(a) * l / 2, z - np.sin(a) * l / 2), (x + np.cos(a) * l / 2, z + np.sin(a) * l / 2)]), .0165, .012, .008, .0018, rise=rise), 'straw', '#8a7a58', '#5a4c34', ink=.6)
 
 
@@ -98,7 +98,6 @@ def bedroll(b):
         t = np.linspace(0, 1, 80); a = t * 4.4 * 2 * np.pi; r = .010 + .072 * t; b.cord(tube(np.stack([0 * t + s * (.311 + .004 * np.cos(a * .5)), .100 + np.cos(a) * r, np.sin(a) * r], 1), .0044, 6), ('#532923', '#2c1714'))
         q = s * .17; b.leather(turned([(.1035, q - .016), (.1105, q - .014), (.1105, q + .014), (.1035, q + .016)], .100, 34), ('#5a3a22', '#38220f')); b.brass(kit.buckle((q, 0, -.030), .214, .021), .2)
         P = [(q + .004, .205, -.055), (q + .008, .165, -.100), (q + .012, .100, -.119), (q + .016, .052, -.112)]; b.leather(tube(smooth_path(P, 6), .0068, 6), ('#5a3a22', '#38220f'))
-    m = ball(.105, .034, .080, 26, .004, 3, .25); roughen(m, .006, 14, 8, 2); b.cloth(m.rot('z', 4).move(-.02, .222, .012), ('#9a8c6c', '#6a5e46'))      # a folded shirt for a pillow, under the strap's end
 
 
 @model('whetstone', turn=-14)

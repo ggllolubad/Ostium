@@ -376,7 +376,7 @@ func say(t: String, at: Vector2, fs: int, f: FontFile, col := CREAM, al := HORIZ
 func ampoules(h: Dictionary, at: Vector2, on: Control, seep := false) -> Array:
 	var most := Run.max_hp(h)
 	var out := []
-	for b in [["hp", 0.0, float(h.hp) / most, "%d/%d" % [int(h.hp), most]], ["stress", 26.0, float(h.stress) / 200.0, str(int(h.stress))]]:
+	for b in [["hp", 0.0, float(h.hp) / most, "%d/%d" % [int(h.hp), most]], ["stress", 24.0, float(h.stress) / 200.0, str(int(h.stress))]]:
 		var g := Panel.new()
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = Color(0.74, 0.68, 0.55, 0.42)

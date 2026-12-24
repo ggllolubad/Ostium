@@ -8,7 +8,8 @@ extends CampScene
 ## Off: the setting "camp_view" false, --old-camp, or a world whose place is not drawn: then the old sheets.
 
 const READY := false                    # switched on when the reviewer has passed it; before that: "camp_view": true in settings.json, or --camp
-const THINGS_Y := 742.0
+const THINGS_Y := 704.0
+const THINGS_K := 1.14
 const FIELD := [
 	["rest", "bedroll", 402.0, "Rest"], ["talk", "rl_field_kettle", 672.0, "Talk"], ["hone", "whetstone", 934.0, "Hone"], ["mend", "tools_3", 1204.0, "Mend the Kit"]]
 const WAY := [
@@ -189,12 +190,12 @@ func _under_them() -> void:
 		var h: Dictionary = hs[i]
 		var at := place_of(i)
 		var x := at.x - 150.0
-		_gloom(Vector2(at.x + 10.0, 484), Vector2(480, 120), 0.62)
-		var nm := _w(String(h.name).get_slice(" ", 0), Vector2(x, 462), 24, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_LEFT, 150.0)
+		_gloom(Vector2(at.x + 10.0, 478), Vector2(480, 110), 0.62)
+		var nm := _w(String(h.name).get_slice(" ", 0), Vector2(x, 455), 24, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_LEFT, 150.0)
 		nm.clip_text = true
-		vials.append(ampoules(h, Vector2(at.x - 8.0, 460), ui.screen))
+		vials.append(ampoules(h, Vector2(at.x - 8.0, 452), ui.screen))
 		if not h.injuries.is_empty():
-			var l := _w(", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name)), Vector2(x, 489), 17, UiStyle.font_it, RED, HORIZONTAL_ALIGNMENT_LEFT, 146.0)
+			var l := _w(", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name)), Vector2(x, 481), 17, UiStyle.font_it, RED, HORIZONTAL_ALIGNMENT_LEFT, 146.0)
 			l.clip_text = true
 
 ## While `b` is pointed at, the ampoules' figures say what it would make of them.
@@ -274,7 +275,7 @@ func field() -> void:
 			ui._strike_each(Run.living().duplicate(), func(): ui._done_node("By the fire the company mends its kit and leaves the dead weight behind."))}
 	var ok := {"rest": can, "talk": can, "hone": can and hone, "mend": can and tools >= 1 and strike}
 	for f in FIELD:
-		var t := put(f[1], Vector2(f[2], THINGS_Y))
+		var t := put(f[1], Vector2(f[2], THINGS_Y), false, THINGS_K)
 		var why := ""
 		if not ok[f[0]]:
 			why = "\nNot enough food: a camp takes 2." if not can else ("\nNo tools left to mend it with." if f[0] == "mend" and tools < 1 else ("\nNo deck can spare a card." if f[0] == "mend" else "\nEvery card is honed already."))
@@ -289,12 +290,12 @@ func field() -> void:
 	_go(0.0)
 
 func _caption(b: Button, x: float, name: String, sub: String, can := true) -> void:
-	var n := _w(name, Vector2(x, 826), 26, UiStyle.font_sc, GILT if can else Color(SOFT, 0.6))
-	_w(sub, Vector2(x, 858), 18, UiStyle.font_it, CREAM if can else Color(SOFT, 0.6), HORIZONTAL_ALIGNMENT_CENTER, 300.0)
+	var n := _w(name, Vector2(x, 796), 28, UiStyle.font_sc, GILT if can else Color(SOFT, 0.6))
+	_w(sub, Vector2(x, 831), 19, UiStyle.font_it, CREAM if can else Color(SOFT, 0.6), HORIZONTAL_ALIGNMENT_CENTER, 300.0)
 	if can and not b.disabled:
 		b.mouse_entered.connect(func(): if is_instance_valid(n): n.add_theme_color_override("font_color", Color("ffe6a8")))
 		b.mouse_exited.connect(func(): if is_instance_valid(n): n.add_theme_color_override("font_color", GILT))
-	b.size.y = maxf(b.size.y, 884.0 - b.position.y)      # its name presses it too
+	b.size.y = maxf(b.size.y, 858.0 - b.position.y)      # its name presses it too
 
 func _on(t: String, cb: Callable) -> void:
 	var was: int = ui.who
@@ -333,7 +334,7 @@ func _spend(choice: String) -> void:
 
 # ================================================================== the camp behind the guardian
 func way() -> void:
-	_step(0)
+	_step(1)
 	take_all(false)
 	clear_cloth()
 	rune = ""
@@ -362,15 +363,18 @@ func way() -> void:
 		"company": func(): ui.show_roster()}
 	for f in WAY:
 		var id: String = f[1]
-		var t := put(id, Vector2(f[2], THINGS_Y - (12.0 if f[0] in ["forge", "market"] else 0.0)))
+		var t := put(id, Vector2(f[2], THINGS_Y), false, THINGS_K)
+		if f[0] == "market":
+			t.tint = Color(1.0, 0.72, 0.62)          # its own green is of another world: here a flame burns in it
+		ui.who = 0 if f[0] == "tend" else 1          # in co-op each player heals their own: anyone may turn to it
 		var b := _press(t, f[3], acts[f[0]], "%s\n%s" % [f[3], tips[f[0]]])
 		_caption(b, f[2], f[3], said[f[0]])
 	var rs: Array = Run.r.runes.slice(0, 2)
 	for i in rs.size():
-		put(rs[i], Vector2(420 + 36 * i, 790 + 8 * i), false, 0.9, -8.0 + 20.0 * i)
+		put(rs[i], Vector2(424 + 38 * i, 752 + 8 * i), false, 1.05, -8.0 + 20.0 * i)
 	if gold > 0:
-		put("purse_open", Vector2(120, 890), false, 0.95)
-	var gl := _w("", Vector2(236, 912), 24, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_LEFT, 220.0)
+		put("purse_open", Vector2(130, 868), false, 1.15).tint = Color(1.75, 1.6, 1.5)
+	var gl := _w("", Vector2(130, 930), 24, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, 220.0)
 	UiFeel.count(gl, "gold", gold, "%d gold")
 	_on("Leave the Camp", func(): ui._done_node(""))
 	_go(0.0)
