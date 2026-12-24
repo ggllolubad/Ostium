@@ -20,7 +20,8 @@ NEAR = [('cold.h', 'if (s.px < .008f && ns(p * 60.f) > .62f) s.al = s.al * .82f;
          'k = voro(p * 31.f + V(1.1f * ns(p * 7.f), 0, 1.1f * ns(p * 7.f + V(4, 0, 9)))); s.al = s.al * (1.08f - .30f * ss(.12f, .62f, k.a)) * (.92f + .16f * k.r) * (1 + .20f * ns(p * 120.f) + .14f * ns(p * 260.f)); s.n = nrm(s.n + V(ns(p * 60.f), 0, ns(p * 60.f + V(9, 0, 4))) * .28f);'),
         ('stone.h', 'float e = fminf(ez, ex) + (.010f + .012f * wear) * ns(V(x * 6, 3, z * 6));',       # flags like cushions, with wavy joints; now flat, straight, their edges chipped
          'float e = fminf(ez, ex) + .0035f * ns(V(x * 3, 3, z * 3)) - .030f * wear * ss(.30f, .66f, ns(V(x * 7.3f, 3, z * 7.3f)) + .25f * ns(V(x * 29, 5, z * 29))) - .004f * wear * fabsf(ns(V(x * 37, 1, z * 37)));'),
-        ('stone.h', 'ss(.004f, .028f, e)) + .003f * ns(V(x * 9, 2, z * 9))', 'ss(.003f, .014f, e)) + .0007f * ns(V(x * 9, 2, z * 9))')]
+        ('stone.h', 'ss(.004f, .028f, e)) + .003f * ns(V(x * 9, 2, z * 9))', 'ss(.003f, .014f, e)) + .0007f * ns(V(x * 9, 2, z * 9))'),
+        ('sky_things.h', 'static void giltSurf(Sf &s, float u', 'static void gild(Sf &s, float g, float w) { v3 p = s.p; float e = g + w * (.16f * ns(p * 27.f) + .10f * ns(p * 70.f)); if (e > w * 1.25f) return; float gone = ss(.30f, .37f, ns(p * 2.1f + V(7, 0, 3)) + .22f * ns(p * 9.f) + .10f * ns(p * 31.f)), worn = ss(-.10f, .42f, fbm(p * 6.f, 4) + .32f * ns(p * 24.f) + .40f * e / w - .10f), sc = fabsf(ns(V(p.x * 7 + p.z * 58, 3, p.z * 7 - p.x * 58))); v3 gr = s.al * .40f + hex(0x3a1c10) * .30f, gv = mix3(hex(0x3e2a10), hex(0xa07c38), .5f + .6f * fbm(p * 9.f, 3)); if (e < w) { s.al = mix3(mix3(gv, gr, .78f * worn), gr, gone); s.wet = mixf(1.9f * (1 - .75f * worn), .1f, gone); s.gl = 26; s.ln = .45f * ss(.06f, .015f, sc) * (1 - gone) * ss(-.1f, .3f, ns(p * 4.f)) + .55f * ss(.5f, .1f, fabsf(gone - .5f)) * (gone > .05f && gone < .95f); s.n = nrm(s.n + V(ns(p * 14.f), 0, ns(p * 14.f + V(3, 0, 9))) * .09f); } s.ln = fmaxf(s.ln, .70f * ss(.20f * w, .05f * w, fabsf(e - w)) * ss(-.40f, .10f, ns(p * 11.f))); }\nstatic void giltSurf(Sf &s, float u')]       # gold let into stone, worn thin
 
 
 def engine():
@@ -48,6 +49,7 @@ static v3 camrot(v3 d) { static const float c = cosf(CAMP), s = sinf(CAMP); retu
     r('return map(V(GB[0] + x * GCELL, GB[2] + y * GCELL, GB[4] + z * GCELL)).d;', 'return room_map(V(GB[0] + x * GCELL, GB[2] + y * GCELL, GB[4] + z * GCELL)).d;')
     r('static inline float soft(v3 p) { float g = gridd(p); return g > -50 ? g : map(p).d; }', 'static inline float soft(v3 p) { float g = gridd(p); return fminf(g > -50 ? g : room_map(p).d, fl_props(p).d); }')
     r('float g = gridd(o + d * t); if (g > GCELL * 2.6f)', 'float g = gridd(o + d * t); if (g > -50) g = fminf(g, fl_props(o + d * t).d); if (g > GCELL * 2.6f)')
+    r('  Sf s; s.p = o + rd * t;', '  for (int k = 0; k < 4; k++) { PX = t * pxk; t += map(o + rd * t).d * .9f; }      // right onto the ground: where the ray stopped a little short, slopes were covered with fine lines\n  Sf s; s.p = o + rd * t;')
     r('i < 120 && t < tmax', 'i < 340 && t < tmax'); r('t += clampf(h * .55f, .03f, .28f + t * .04f);', 't += clampf(h * .20f, .009f, .16f + t * .03f);')      # finer steps: on a flat floor the coarse ones drew bands like wood grain
     r('setup();', 'setup(); if (getenv("SPOTS")) { fl_spots(); return 0; } fl_lay(); where(v[1]);')
     r('__has_include("stage_light.h")', '1'); r('#include "stage_light.h"', 'static void stagelight(char **) {}')
@@ -76,7 +78,7 @@ def draw(key, W, light):
         s, k = re.subn(r'#define NLAMP (\d+)', lambda m: '#define NLAMP %d' % (int(m[1]) + 1), s); assert k == 1
     s = re.sub(r'\bmap\(', 'room_map(', s).replace('static void surf(Sf &s)', 'static void room_surf(Sf &s)').replace('#include "main.h"', '')
     v = dict(MYCELL=f(cell), LIGHT=int(light), SEED=zlib.crc32(key.encode()) % 97, FX=f(c.get('at', [1.22, 5.62])[0]), FZ=f(c.get('at', [1.22, 5.62])[1]))
-    v.update({k.upper(): c[k] for k in ('slivers', 'chips', 'blood', 'top', 'bones', 'barn') if k in c}); v.update({k.upper(): f(c[k]) for k in ('close', 'soaks', 'pits', 'turn', 'size', 'wet', 'sink', 'gloss', 'tread', 'bump', 'puddle', 'mould', 'crack') if k in c})
+    v.update({k.upper(): c[k] for k in ('slivers', 'chips', 'blood', 'top', 'bones', 'barn', 'leaves', 'grass', 'roots', 'heaps', 'pebs', 'pond', 'husks', 'flags_') if k in c}); v.update({k.upper(): f(c[k]) for k in ('close', 'soaks', 'pits', 'turn', 'size', 'wet', 'sink', 'gloss', 'tread', 'bump', 'puddle', 'mould', 'crack', 'silt_') if k in c})
     if 'clothid' in c: v['CLOTHID'] = c['clothid']
     if 'thing' in c and not light: v['THING'] = f'"{c["thing"]}"'
     V = ''.join(f'#undef {k}\n#define {k} {x}\n' for k, x in v.items())     # after the room's own words, which may be the same
