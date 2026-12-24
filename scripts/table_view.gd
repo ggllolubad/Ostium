@@ -484,3 +484,43 @@ func _landed(paid: int) -> void:
 func _coins_moved() -> void:
 	purse_shown = int(Run.meta.ostia)
 	_settle(goods_now())
+
+# ================================================================== what several tables write
+## A sum and a wafer beside it.
+func _price(c: Vector2, n: int, lit: bool) -> void:
+	var l := _lbl("%d" % n, c + Vector2(-32, -11), Vector2(28, 22), 17, UiStyle.font_sc, CREAM if lit else Color("b9b2a2"), HORIZONTAL_ALIGNMENT_RIGHT, words)
+	_shadow(l)
+	UiFeel.price(l)
+	var w := TextureRect.new()
+	w.texture = load(SHOP_UI + "wafer.png")
+	w.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	w.size = Vector2(18, 18)
+	w.position = c + Vector2(1, -8)
+	w.modulate = Color(0.95, 0.9, 0.8) if lit else Color(0.62, 0.6, 0.56)
+	w.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	words.add_child(w)
+
+## A heading, and the way to its other pages.
+func _pager(r: Array, t: String, n: int, at: int, turn: Callable) -> void:
+	var tw: float = UiStyle.font_sc.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
+	_shadow(_lbl(t, Vector2(r[0], r[1]), Vector2(r[2], r[3]), 20, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_CENTER, words))
+	if n <= 1:
+		return
+	var c: float = r[0] + r[2] / 2.0
+	_shadow(_lbl("%d of %d" % [at + 1, n], Vector2(c + tw / 2.0 + 40, r[1] + 3), Vector2(64, 24), 15, UiStyle.font_it, PENCIL, HORIZONTAL_ALIGNMENT_LEFT, words))
+	for d in [-1, 1]:
+		var b := _spot_button()
+		b.text = "‹" if d < 0 else "›"
+		b.add_theme_font_override("font", UiStyle.font_sc)
+		b.add_theme_font_size_override("font_size", 34)
+		for k in ["font_color", "font_pressed_color"]:
+			b.add_theme_color_override(k, CREAM)
+		b.add_theme_color_override("font_hover_color", Color("ffd890"))
+		b.add_theme_color_override("font_disabled_color", Color(CREAM, 0.25))
+		b.position = Vector2(c - tw / 2.0 - 42 if d < 0 else c + tw / 2.0 + 6, r[1] - 10)
+		b.size = Vector2(34, 44)
+		b.disabled = at + d < 0 or at + d >= n
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		b.tooltip_text = "The page before." if d < 0 else "The next page."
+		b.pressed.connect(turn.bind(d))
+		words.add_child(b)

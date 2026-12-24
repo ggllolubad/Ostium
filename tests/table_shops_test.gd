@@ -55,6 +55,10 @@ func _initialize() -> void:
 	m = load("res://scenes/main.tscn").instantiate()
 	root.add_child(m)
 	await fr(5)
+	if m.get_script() == null or m.get("hub") == null:
+		print("FAIL the game itself did not load")
+		quit(1)
+		return
 	hub = m.hub
 	Tutor.quiet = true
 	hub.enter()
@@ -131,3 +135,53 @@ func _do_cellarium() -> void:
 	d.provisions.tools = 0
 	P.refresh()
 	ok(not await press("buy:tools"), "without ostia nothing comes across")
+
+func _before_almonry() -> void:
+	d.armoury = []
+	for id in ["w_templar_hammer", "a_hauberk", "t_kings_ring", "w_stormglass_blade", "a_thorned_mail", "t_grave_moss", "w_bone_dice", "a_oilskin", "a_shroud", "w_witch_skull"]:
+		d.armoury.append({"id": id, "runes": []})
+	d.armoury[1].runes = ["r_iron"]
+	d.provisions.belt = []
+	d.belt_max = 2
+	Abbey.save()
+
+func _do_almonry() -> void:
+	var n: int = d.stock.gear.size()
+	var o := int(d.ostia)
+	ok(count("good:") == n and count("price:") == n and n > 1, "%d pieces lie on the baize, each with its price" % n)
+	var first: Dictionary = d.stock.gear[0].item
+	var cost := int(d.stock.gear[0].price)
+	var last_at: Vector2 = P.pieces.filter(func(p): return p.key == "good:%d" % (n - 1))[0].spot
+	ok(await press("price:0") and int(d.ostia) == o - cost and d.armoury.any(func(x): return is_same(x, first)), "one is bought by its price (%d) and waits in the armoury" % cost)
+	ok(count("good:") == n - 1 and P.pieces.filter(func(p): return p.key == "good:%d" % (n - 1))[0].spot == last_at, "the others keep their places")
+	ok(await press("good:%d" % (n - 1)) and d.stock.gear.size() == n - 2, "one is bought by taking hold of it")
+	var f: int = d.stock.flasks.size()
+	ok(f > 2 and count("flask:") == f, "%d flasks lie in the straw" % f)
+	ok(await press("flask:") and await press("flask:") and d.provisions.belt.size() == 2 and count("belt:") == 2, "two go on the belt")
+	ok(not await press("flask:"), "a full belt takes no more")
+	o = int(d.ostia)
+	ok(await press("widen") and int(d.belt_max) == 3 and int(d.ostia) == o - 30, "a wider belt")
+	ok(await press("widen") and int(d.belt_max) == 4 and not await press("widen"), "and another, and that is the widest")
+	ok(count("arm") == 8, "eight of the armoury to a page")
+	ok(await press_tip("The next page") and P.page2 == 1 and count("arm") == d.armoury.size() - 8, "and the rest on the next")
+	await press_tip("The page before")
+	var it: Dictionary = d.armoury[1]
+	var v := Abbey.sell_value(it)
+	o = int(d.ostia)
+	var runes: int = d.runes.size()
+	for p in P.pieces:
+		if p.ref != null and is_same(p.ref, it):
+			p.hit.button_down.emit()
+			p.hit.pressed.emit()
+			break
+	await fr(2)
+	ok(int(d.ostia) == o + v and not d.armoury.any(func(x): return is_same(x, it)) and d.runes.size() == runes + 1, "Fenn takes one for %d and its rune comes back" % v)
+	d.armoury.clear()
+	d.stock.gear.clear()
+	d.stock.flasks.clear()
+	P.refresh()
+	await fr(3)
+	ok(words().contains("shelves are bare") and words().contains("Nothing hangs"), "bare shelves and an empty armoury say so")
+	d.ostia = 0
+	P.refresh()
+	ok(not await press("widen"), "without ostia nothing is sold")

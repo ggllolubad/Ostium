@@ -194,13 +194,13 @@ func _write() -> void:
 	var list := heroes()
 	var hp := pages(list.size(), ROWS)
 	var p0: int = clampi(page / ROWS, 0, hp - 1) * ROWS
-	_over_head(J.gear.head, "The company's gear", hp, p0 / ROWS, func(d): page = (p0 / ROWS + d) * ROWS; refresh())
+	_pager(J.gear.head, "The company's gear", hp, p0 / ROWS, func(d): page = (p0 / ROWS + d) * ROWS; refresh())
 	for i in range(p0, mini(list.size(), p0 + ROWS)):
 		_hero(list[i], i - p0, it)
 	var arm: Array = Run.meta.armoury
 	var ap := pages(arm.size(), PER)
 	var q0: int = clampi(page2, 0, ap - 1) * PER
-	_over_head(J.rack.head, "The armoury", ap, q0 / PER, func(d): page2 = q0 / PER + d; refresh())
+	_pager(J.rack.head, "The armoury", ap, q0 / PER, func(d): page2 = q0 / PER + d; refresh())
 	for i in range(q0, mini(arm.size(), q0 + PER)):
 		var r := hook(J, i - q0)
 		var away := not it.is_empty() and is_same(arm[i], it)
@@ -232,45 +232,11 @@ func _write() -> void:
 static func _rune_word(id: String) -> String:
 	return String(Run.C.runes[id].name).replace("Rune of ", "").replace("the ", "").capitalize()
 
-func _price(c: Vector2, n: int, lit: bool) -> void:
-	var l := _lbl("%d" % n, c + Vector2(-32, -11), Vector2(28, 22), 17, UiStyle.font_sc, CREAM if lit else Color("b9b2a2"), HORIZONTAL_ALIGNMENT_RIGHT, words)
-	_shadow(l)
-	UiFeel.price(l)
-	var w := TextureRect.new()
-	w.texture = load(SHOP_UI + "wafer.png")
-	w.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	w.size = Vector2(18, 18)
-	w.position = c + Vector2(1, -8)
-	w.modulate = Color(0.95, 0.9, 0.8) if lit else Color(0.62, 0.6, 0.56)
-	w.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	words.add_child(w)
-
 func _name_col(it: Dictionary, a := 1.0) -> Color:
-	return Color({"C": Color("e2d6be"), "U": Color("cde0fb"), "R": Color("eccb76")}[Run.C.gear[it.id].rarity], a)
+	return _rar(it, a)
 
-func _over_head(r: Array, t: String, n: int, at: int, turn: Callable) -> void:
-	var tw: float = UiStyle.font_sc.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
-	_shadow(_lbl(t, Vector2(r[0], r[1]), Vector2(r[2], r[3]), 20, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_CENTER, words))
-	if n <= 1:
-		return
-	var c: float = r[0] + r[2] / 2.0
-	_shadow(_lbl("%d of %d" % [at + 1, n], Vector2(c + tw / 2.0 + 40, r[1] + 3), Vector2(64, 24), 15, UiStyle.font_it, PENCIL, HORIZONTAL_ALIGNMENT_LEFT, words))
-	for d in [-1, 1]:
-		var b := _spot_button()
-		b.text = "‹" if d < 0 else "›"
-		b.add_theme_font_override("font", UiStyle.font_sc)
-		b.add_theme_font_size_override("font_size", 34)
-		for k in ["font_color", "font_pressed_color"]:
-			b.add_theme_color_override(k, CREAM)
-		b.add_theme_color_override("font_hover_color", Color("ffd890"))
-		b.add_theme_color_override("font_disabled_color", Color(CREAM, 0.25))
-		b.position = Vector2(c - tw / 2.0 - 42 if d < 0 else c + tw / 2.0 + 6, r[1] - 10)
-		b.size = Vector2(34, 44)
-		b.disabled = at + d < 0 or at + d >= n
-		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		b.tooltip_text = "The page before." if d < 0 else "The next page."
-		b.pressed.connect(turn.bind(d))
-		words.add_child(b)
+static func _rar(it: Dictionary, a := 1.0) -> Color:
+	return Color({"C": Color("e2d6be"), "U": Color("cde0fb"), "R": Color("eccb76")}[Run.C.gear[it.id].rarity], a)
 
 ## One hero's row: who they are, their pockets.
 func _hero(h: Dictionary, i: int, it: Dictionary) -> void:

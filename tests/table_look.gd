@@ -1,7 +1,8 @@
 extends SceneTree
 # Any keeper's table in the running game, for the eye (SHOP=<shop> in the environment): "<outdir> stills|film <WxH>", as art/process/render/film.sh calls it.
 # What is pressed for each shop stands in ACTS: piece keys in order; "~" before a word presses the button whose tooltip has it.
-const ACTS := {"cellarium": ["buy:food", "buy:light", "buy:medicine", "buy:tools", "food:101"]}
+const ACTS := {"cellarium": ["buy:food", "buy:light", "buy:medicine", "buy:tools", "food:101"],
+	"almonry": ["price:1", "flask:2", "widen", "arm"]}
 var out := ""
 var m
 var hub: Hub
