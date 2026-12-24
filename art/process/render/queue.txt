@@ -6,5 +6,4 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd z1 python3 tools/art/items3d/sheet.py /tmp/shots/z1 --floor --px 1.7 --n 12 --cols 3 --wide 3900 'rx_*'
-cmd z_round python3 tools/art/items3d/sheet.py /tmp/shots/z_round --round --px 1.2 rx_riven_jarl rx_bell_below
+cmd last_cel env SHOP=cellarium bash art/process/render/film.sh stills tests/table_look.gd last_cel 1920x1200
