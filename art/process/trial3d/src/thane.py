@@ -129,7 +129,7 @@ def hand(O,a,w,b,sfx,r,wr0,sc=1.):
     D=[palm]+[lambda p,c=c:finger(p,c) for c in chains]+[lambda p:finger(p,th)]
     pts=np.array([x for c in chains+[th] for x,_ in c]+[wp,P(0,0,q+18)]);lo=pts.min(0)-14;hi=pts.max(0)+14
     for i,fn in enumerate(D): # each finger its own solid, so that the pen draws round it
-        name='palm' if i==0 else 'thumb' if i==5 else 'finger';Vv,F,N=mesh_sdf(fn,lo,hi,1.35);tb=0 if i else -.03
+        name='palm' if i==0 else 'thumb' if i==5 else 'finger';Vv,F,N=mesh_sdf(fn,lo,hi,1.35);tb=-.12 if i else -.14
         B.add(Vv,F,SKIN,'hand_'+sfx,N=N,uv=np.stack([(Vv-O)@a,(Vv-O)@w],1),name=name,lw=.9,tb=tb,hatch=np.pi/2,tint=.05)
         if i: # nail
             c=(chains+[th])[i-1];p0,r0=c[-1];p1,_=c[-2];d=nrm(p0-p1);out=-b if i<5 else nrm(-b*.8-w*.4);ball(p0+d*r0*.35+out*r0*.72,(r0*.50,r0*.62,r0*.32),BLACK,'hand_'+sfx,ax=np.stack([a if i<5 else np.cross(d,out),d,out]),name='nail',lw=.5,tb=.32)
@@ -149,7 +149,7 @@ def shoe(A,d,sfx):
     c=lerp(A,A+UP,1);sh=nrm(J['shin_'+sfx]-A)
     for h,ti in ((55,.5),(63,-.4)): ring(P(-3.5,h,0),UP+d*.05*ti,22.5,22.5,3.1,LEATH,{'shin_'+sfx:.6,'foot_'+sfx:.4},tilt=ti,name='cord',tb=.08,wob=.02)
     tube(spline([P(17,60,8),P(21,50,9),P(24,40,6)],8),2.,LEATH,'foot_'+sfx,m=6,name='cord',tb=.1)
-    P0=np.array([P(x,y+1.5,3) for x,y in ((22,41),(30,37),(38,33),(47,28.5),(56,25.5),(64,23),(72,18.5))]);rime(spline(P0,16),nrm(UP+d*.35),'foot_'+sfx,w=4.2,t=2.2,spike=9,dens=1.1)
+    P0=np.array([P(x,y-1.,-6) for x,y in ((22,41),(30,37),(38,33),(47,28.5),(56,25.5),(64,23),(72,18.5))]);rime(spline(P0,16),nrm(UP+d*.2-s*.7),'foot_'+sfx,w=4.2,t=2.2,spike=9,dens=1.1)
 def leg(sfx,face):
     h,k,a=J['thigh_'+sfx],J['shin_'+sfx],J['foot_'+sfx];f,l=FL(face)
     P,kk=bentpath(h+V(0,14,0),k,a,44,.16);r=np.interp(np.linspace(0,1,44),[0,.15,kk-.05,kk+.1,kk+.25,1],[47,45,30,29,29,17])
@@ -160,8 +160,8 @@ def leg(sfx,face):
     for t,ti in ((.17,.5),(.5,-.5),(.83,.45)): r=lerp(34.5,21,t)+5.6;ring(lerp(g0,g1,t),T,r,r,3.2,LEATH,'shin_'+sfx,tilt=ti,n=34,name='strap',tb=.07,wob=.012)
     c=k+f*15+V(0,1,0);ax=np.stack([f,UP,l])  # the knee cop, dished
     def cop(p):
-        q=(p-c)@ax.T;d=sd_ell(p,c,ax,(33,37,31));y=q[:,1]/35;d=d-2.2*np.exp(-(q[:,2]/2.6)**2);sh=np.maximum(d,-(d+3.4));out=np.sqrt((q[:,2]/29.5)**2+(np.where(q[:,1]<0,q[:,1]/38,q[:,1]/33))**2)-1;return np.maximum(np.maximum(sh,out*22),4-q[:,0])
-    sdf(cop,c-48,c+48,1.9,IRON,{'thigh_'+sfx:.45,'shin_'+sfx:.55},name='kneecop',lw=1.2,wr=.32,tb=-.06,hatch=.3)
+        q=(p-c)@ax.T;d=sd_ell(p,c,ax,(33,37,31));y=q[:,1]/35;d=d-3.2*np.exp(-(q[:,2]/3.)**2)+1.6*np.exp(-((np.abs(q[:,2])-7)/3.)**2);sh=np.maximum(d,-(d+3.4));out=np.sqrt((q[:,2]/29.5)**2+(np.where(q[:,1]<0,q[:,1]/38,q[:,1]/33))**2)-1;return np.maximum(np.maximum(sh,out*22),4-q[:,0])
+    sdf(cop,c-48,c+48,1.9,IRON,{'thigh_'+sfx:.45,'shin_'+sfx:.55},name='kneecop',lw=1.2,wr=.14,tb=-.20,hatch=.3)
     for x,y in ((-19,20),(19,20),(-17,-21),(17,-21)):
         z=31*np.sqrt(max(0,1-(x/31)**2-(y/37)**2));ball(c+l*x+UP*y+f*(z+3.0),2.7,SILV,{'thigh_'+sfx:.45,'shin_'+sfx:.55},lw=.6)
     ring(c-f*8,UP*.15+f,31,34,2.6,LEATH,{'thigh_'+sfx:.45,'shin_'+sfx:.55},name='strap',tb=-.1)
@@ -197,7 +197,7 @@ def lamellar():
             hang=(rs.normal()*.022);ti=np.radians(6.5+rs.random()*3.2);
             if (sk and rs.random()<.05) or (top<270 and rs.random()<.13): hang+=rs.choice([-1,1])*.38;ti+=.10
             y=-dn;y2=y*np.cos(ti)-out*np.sin(ti);o2=out*np.cos(ti)+y*np.sin(ti);y3=y2*np.cos(hang)+x*np.sin(hang);x3=x*np.cos(hang)-y2*np.sin(hang)
-            Vp,Fp=plate(W0*.97*(1+.04*rs.normal()),hh*(1+.03*rs.normal()),2.2,1.5+rs.random()*.8,1.5);fl=np.interp(top-hh,_h,_W)/np.interp(top,_h,_W)-1;Vp[:,0]*=1+np.clip(fl,-.03,.12)*(-Vp[:,1]/hh)*1.1;R=np.stack([x3,y3,o2]);Vv,F,N,old=autosmooth(Vp,Fp,34);tb=np.where(Vv[:,1]>-6,-.34,np.where(Vv[:,1]>-12,-.12,0.))+np.interp(Vv[:,0],[-7,-3,0,4,7],[-.26,-.14,-.02,.02,.16])
+            Vp,Fp=plate(W0*.97*(1+.04*rs.normal()),hh*(1+.03*rs.normal()),2.2,1.5+rs.random()*.8,1.5);fl=np.interp(top-hh,_h,_W)/np.interp(top,_h,_W)-1;Vp[:,0]*=1+np.clip(fl,-.03,.12)*(-Vp[:,1]/hh)*1.1;R=np.stack([x3,y3,o2]);Vv,F,N,old=autosmooth(Vp,Fp,34);tb=np.where(Vv[:,1]>-6,-.16,np.where(Vv[:,1]>-12,-.0,.12))+np.interp(Vv[:,0],[-7,-3,0,4,7],[-.26,-.14,-.02,.02,.16])
             wr=np.interp(Vv[:,1],[-hh,-hh*.62,-hh*.3,0],[.52,.18,-.05,.06]);wt=skirt_w(p,top-15) if sk else {'torso':ss(380,430,top),'pelvis':1-ss(380,430,top)+1e-6}
             B.add(c+Vv@R,F,PLATE,{k:float(np.max(v)) for k,v in wt.items()},N=N@R,uv=Vv[:,:2]+V(p*85,top),tb=tb,wr=wr,name='plate',tint=.26,hatch=0,lw=.9)
             for sx in (-3.3,3.3): # the laces
@@ -309,7 +309,7 @@ def flail():
     tube(np.linspace(P(-66),P(-44),8),[8.6,10.4,10.8,10.6,10.2],IRON,'flail',m=14,name='pommel',lw=1.1,tb=.02);ring(P(-39),a,10.4,10.4,3.4,LEATH,'flail',n=20,name='strap');ring(P(-34),a+u*.2,10.2,10.2,3.0,LEATH,'flail',n=20,name='strap')
     tube(np.linspace(P(58),P(108),16),np.array([9.5,12,12.4,12.0,12.8,13.0,12.4,13,13,12.2,12,11.6,11,9.5,8,5]),RUST,'flail',m=16,name='socket',lw=1.2,wr=.12,disp=lambda s,p:.8*np.sin(p*4+s*20))
     ring(TIP+a*2-UP*2,V(0,0,1)+a*.25,10.5,11.5,2.7,RUST,'flail',n=28,m=9,name='eye',lw=1.05,tb=.08)
-    pt=np.linspace(56,27,14);rime(np.array([P(x,8.4) for x in pt]),u,'flail',w=6.5,t=3.2,spike=12,dens=1.4,hang=.9)
+    pt=np.linspace(56,27,14);rime(np.array([P(x,6.2,-6.2) for x in pt]),nrm(u-np.cross(a,u)*.8),'flail',w=6.5,t=3.2,spike=12,dens=1.4,hang=.9)
     for x,l in ((54,15),(43,27),(33,33),(27,14)): icicle(P(x,-7.5),l,2.8,'flail')
     X0=TIP+a*2-UP*13
     for i,(n,r) in enumerate(LINKS):
@@ -325,7 +325,7 @@ def flail():
             for e in dirs: d=np.maximum(d,q@e-r*.93)      # ice breaks flat
             return d+.5*np.sin(q[:,0]*.33+q[:,1]*.21+i)*np.sin(q[:,2]*.31)
         sdf(lump,c-r*1.25,c+r*1.25,1.5,ICE,b,name='ice',lw=1.2,wr=1.,tint=.0,hatch=.5,tb=-.14)
-        for e in ((-1,.42,.1),(1,.36,.15),(-.92,-.55,.2),(.92,-.5,.15),(.15,-.75,.8),(0,.1,-1),(.7,.2,-.75),(-.75,-.1,-.7)): e=nrm(e);tube(np.linspace(c+e*r*.86,c+e*(r*1.48),5),[r*.19,r*.17,r*.12,r*.07,.3],IRON,b,m=8,up=(.1,.9,.3),name='spike',lw=.95)
+        for e in ((-1,.42,.1),(1,.36,.15),(-.92,-.55,.2),(.92,-.5,.15),(0,.1,-1),(.7,.2,-.75),(-.75,-.1,-.7)): e=nrm(e);tube(np.linspace(c+e*r*.86,c+e*(r*1.48),5),[r*.19,r*.17,r*.12,r*.07,.3],IRON,b,m=8,up=(.1,.9,.3),name='spike',lw=.95)
         for k in range(5): q=k*1.3+i;icicle(c+V(np.cos(q)*r*.5,-r*.80,np.sin(q)*r*.5),r*(.55+rs.random()*.6),r*.10+.8,b)
 def fur():
     nph=144;phs=np.linspace(-np.pi,np.pi,nph,endpoint=False)
@@ -387,7 +387,7 @@ def cape():
         t=Vv_;half=lerp(96,150,ss(0,1,t)**.9);bk=lerp(54,112,t**.8);curve=lerp(38,58,t)
         am=(3.+22*t**.75);q=U*2*np.pi;fold=am*(np.sin(q*5.0+.6*np.sin(q*2)+.5*t)+.35*np.sin(q*9.3+1.3+t));fold=np.sign(fold)*np.abs(fold/am)**.8*am
         fn.t=fold/am;lat=psi*half+4*np.sin(q*5+1.5)*t;back=bk-curve*psi**2*1.05+fold*.72
-        wW=np.interp(h,_h,_W)+16;dD=np.interp(h,_h,_D)+16;mn_=dD*np.sqrt(np.clip(1-(lat/wW)**2,0,1))+3;b_=back+fold*.72;fold=0;back=np.where(np.abs(lat)<wW,smax_(b_,mn_,10),b_)
+        mg=np.interp(h,[420,500],[16,0]);wW=np.interp(h,_h,_W)+mg;dD=np.interp(h,_h,_D)+mg;mn_=dD*np.sqrt(np.clip(1-(lat/wW)**2,0,1))+3;b_=back+fold*.72;fold=0;back=np.where(np.abs(lat)<wW,smax_(b_,mn_,10),b_);ku=ss(500,400,h);lim=np.interp(h,_h,_W)*.93;lat=np.clip(lat,-lim,lim)*(1-ku)+lat*ku;up_=dD*np.sqrt(np.clip(1-(lat/(wW+2))**2,0,1))+2.5;back=up_*(1-ku)+back*ku
         return V(-3,0,2)+lc*lat[...,None]-fc*back[...,None]+UP*h[...,None]
     Vv,F,uv=loft(fn,nu,nv,False,2.6);ft=.16*fn.t.ravel();N=tri_normals(Vv,F);c=(uv[:,1]);o=(N*(-fc)).sum(1);n=len(Vv)//2
     if o[:n].mean()<0:F=F[:,::-1]

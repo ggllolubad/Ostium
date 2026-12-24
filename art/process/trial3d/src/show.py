@@ -44,7 +44,7 @@ def render(M,T=None,yaw=0.,px=1.0,box=(-345,215,-22,822),light=NEUTRAL,ss=2,ink=
         gap=np.abs(z[a]-z[b]);near=np.where(z[a]<z[b],lw[a],lw[b]);sil=cov[a]!=cov[b];do=ob[a]!=ob[b];dg=gr[a]!=gr[b]
         w=np.zeros_like(gap);w=np.where(do&~dg,np.interp(gap,[2.2,4.5,16,50],[0,.5,.95,1.6]),w);w=np.where(dg,np.interp(gap,[0,3,10,40,90],[.75,.9,1.15,1.6,1.9]),w)
         nd=(nr[a]*nr[b]).sum(-1);slope=np.minimum(np.abs(nr[a][...,2]),np.abs(nr[b][...,2]));jump=~do&cov[a]&cov[b]&(gap>5+4/np.maximum(slope,.12)/S);w=np.where(jump,np.interp(gap,[5,20,60],[.8,1.3,2.0]),w);w=np.where(~do&(nd<.62)&~jump,np.maximum(w,.6),w)
-        w=w*near;w=np.where(sil,np.where(near<.3,.25,np.maximum(near,.45)*1.5),w)
+        w=w*near;w=np.where(sil,np.where(near<.01,0,np.maximum(near,.45)*1.5),w)
         wid[a]=np.maximum(wid[a],w);wid[b]=np.maximum(wid[b],w)
     # weight: heavier under and away from the light, thinner where it falls; the hand's own unevenness
     nv=nz2(W,H,38*S,3)*.75+nz2(W,H,11*S,4)*.5;wid*=np.clip(1.0+nv-.42*np.clip(cv2.blur(tn,(5,5))-.55,-.5,.6),.45,1.7)

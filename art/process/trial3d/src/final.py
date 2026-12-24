@@ -40,7 +40,7 @@ if __name__=='__main__':
     if w=='turn':
         from PIL import Image,ImageDraw,ImageFont
         import glob
-        b=(-335,335,-40,825);px=1.25;V_=[]
+        b=(-400,360,-40,825);px=1.25;V_=[]
         for y,n in ((-46,'side'),(0,'three quarter front (as he stands in the fight)'),(46,'front'),(135,'three quarter back'),(226,'back')):
             m=Man(M)
             for i in range(45): T=m.step(m.body({n_:0. for n_ in KEYS},y,0.),1/30)

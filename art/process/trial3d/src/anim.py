@@ -61,7 +61,7 @@ class Man:
         n=14;h=dt/n
         for q in range(1,n+1):
             for i,c in enumerate(s.ch):
-                P,Q=c['P'],c['Q'];v=(P-Q)*(1-1.3*h);g=V(0,-3300,0)+Ry@(c['g']*3300*.92);N=P+v+g*h*h;c['Q']=P;N[0]=s.last[i]+(a1[i]-s.last[i])*q/n;w=np.r_[0,np.ones(len(P)-2),.4]
+                P,Q=c['P'],c['Q'];v=(P-Q)*(1-3.4*h);g=V(0,-3300,0)+Ry@(c['g']*3300*.92);N=P+v+g*h*h;c['Q']=P;N[0]=s.last[i]+(a1[i]-s.last[i])*q/n;w=np.r_[0,np.ones(len(P)-2),.4]
                 hold(N,w,c['L'])
                 r=[20,21,27][i];N[-1,1]=max(N[-1,1],r+4);c['P']=N
             B=[c['P'] for c in s.ch]

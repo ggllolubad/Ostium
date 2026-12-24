@@ -86,7 +86,7 @@ void shade(int W,int H,const i32*tri,const f*b1,const f*b2,const i32*F,const f*A
   if(m==9){ // ice: clear, the iron in it, white cracks
     f fr=mx(N[2],0);mixc(c,.30f,.22f,.20f,ss(.72f,.9f,fr+(nz)*.35f)*.55f*cl(wr*2,0,1));f g=fabsf(vn(rx*.075f,ry*.075f,rz*.075f+rnd*50)-.5f);mixc(c,.93f,.97f,1.f,(1-ss(.008f,.02f,g))*.75f*cl(wr*2,0,1));}
   if(m!=9&&m!=12&&m!=13){ // grit: the fine dirt of the drawings, dots and short scores
-    f g=3.1f;i32 X=(i32)floorf(rx/g),Y=(i32)floorf(ry/g),Z=(i32)floorf(rz/g);f r=h1(X,Y,Z+500);if(r>(m==4||m==0?.965f:.88f)){f px=(X+.5f)*g-rx+.8f*(h1(X,Y,Z+7)-.5f),py=(Y+.5f)*g-ry;f q=1-ss(.3f,.62f,sqrtf(px*px*(r>.95f?.12f:1.f)+py*py));ink=mx(ink,q*.5f);}
+    f g=3.1f;i32 X=(i32)floorf(rx/g),Y=(i32)floorf(ry/g),Z=(i32)floorf(rz/g);f r=h1(X,Y,Z+500);if(r>(m==4||m==0?.965f:.88f)){f px=(X+.5f)*g-rx+.8f*(h1(X,Y,Z+7)-.5f),py=(Y+.5f)*g-ry;f q=1-ss(.3f,.62f,sqrtf(px*px*((m==7||m==10)&&r>.95f?.12f:1.6f)+py*py*((m==7||m==10)?1.f:1.6f)));ink=mx(ink,q*.5f);}
     f d=vn(rx*.028f+7,ry*.028f,rz*.028f);f k=ss(.62f,.72f,d)*.22f*(m==4?.5f:1);for(int q=0;q<3;q++)c[q]*=1-k;}
   // hatching: strokes across the form, in the dark tones only, broken like a pen's
   f hd=ss(.50f,.18f,tn)*L->hatch*(m==8||m==12||m==13||m==9||m==15?0:m==4?.45f:1);
