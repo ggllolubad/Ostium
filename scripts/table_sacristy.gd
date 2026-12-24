@@ -159,10 +159,10 @@ func _write() -> void:
 		if on.has(id):
 			_shadow(_lbl("on the cloth", Vector2(c[0] - c[3] / 2.0, c[1] - 6), Vector2(c[3], 24), 16, UiStyle.font_it, Color("c9a99a"), HORIZONTAL_ALIGNMENT_CENTER, words))
 		elif Run.meta.relics[id] == "veiled":
-			_named("Veiled", c[0] - 26, c[2] + 6, 80, 17, CREAM)
-			_price(Vector2(c[0] + 34, c[2] + 18), ip, lit)
+			_named("Veiled", c[4] - 26, c[2] + 6, 80, 17, CREAM)
+			_price(Vector2(c[4] + 34, c[2] + 18), ip, lit)
 		else:
-			var l := _named(Run.C.relics[id].name, c[0], c[2] + 6, c[3], 17, CREAM, 14)
+			var l := _named(Run.C.relics[id].name, c[4], c[2] + 6, c[3], 17, CREAM, 14)
 			if _lines(l) > 1:
 				l.position.y -= 13
 	if ids.is_empty():
