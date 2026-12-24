@@ -15,15 +15,15 @@ dump('barrow_king',{'base':'foe_humanoid_rooted','weapon':'n','dip':13,'kneels':
 d=json.load(open(OUT+'foe_barrow_king.json'));d['strike']=dict(d['sweep'],dur=.95);d['heavy']=d['axe'];d['hex']=dict(d['winter'],fx='hex');d['guard']=d['shield'];d['protect']=d['shield'];d['rouse']=d['summon'];dump('barrow_king',d)
 # ---- barrow_thane
 T='barrow_thane'
-dump(T,{'base':'foe_grip_onehand','weapon':'f','dyn':{'chain_1':'plumb','chain_2':'plumb','chain_3':'plumb'},
+dump(T,{'base':'foe_grip_onehand','weapon':'f','wrist':40,'dyn':{'chain_1':'plumb','chain_2':'plumb','chain_3':'plumb'},
  'intents':{'Flail of Chains':'heavy','Rotting Cut':'strike','Frozen Weights':'sweep','Oath of the Barrow':'rouse'},
- 'strike':clip(.8,.52,k(.34,'out',pel=(-6,5),lean=-2,torso=-7,w=[-30,-100,-150],o=Q),k(.5,'lin',pel=(10,10),off=22,lean=4,torso=9,head=-3,w=[10,-6,24],o=Q),k(.72,'out',pel=(8,9),off=18,lean=3,torso=7,head=-2,w=[24,10,42],o=Q)),
- 'heavy':clip(1.15,.6,k(.18,'io',torso=-5,w=[-20,-85,-60],o=Q),k(.34,'io',pel=(-8,5),lean=-4,torso=-10,w=[-50,-120,-170],o=Q),k(.48,'io',pel=(-9,5),lean=-4,torso=-11,w=[-62,-130,-205],o=Q),k(.59,'lin',pel=(15,14),off=32,lean=6,torso=14,head=-4,w=[14,4,38],o=[115,90]),k(.8,'out',pel=(12,12),off=27,lean=4,torso=11,head=-3,w=[32,24,60],o=[118,80])),
- 'sweep':clip(1.1,.6,k(.38,'out',pel=(-8,7),lean=-4,torso=-13,w=[-10,-80,-140],o=Q),k(.48,'io',pel=(-8,7),lean=-4,torso=-14,w=[-12,-84,-146],o=Q),k(.59,'lin',pel=(12,11),off=18,lean=5,torso=13,head=-3,w=[-4,-14,-4],o=Q),k(.8,'out',pel=(9,9),off=14,lean=3,torso=10,w=[22,12,30],o=Q)),
- 'hex':clip(.9,.55,k(.36,'out',pel=(-2,2),torso=-5,head=-7,w=[2,-84,-60],o=Q),k(.55,'snap',pel=(5,5),off=8,lean=2,torso=6,head=3,w=[-4,-44,-24],o=Q),k(.78,'out',pel=(3,3),off=5,torso=3,w=[4,-54,-24],o=Q),fx='hex',release=.55),
- 'guard':clip(.7,.3,k(.3,'io',pel=(-5,9),off=-10,lean=-2,sq=.98,torso=7,head=7,w=[40,-40,-55],o=[118,20]),k(.7,'io',pel=(-4,8),off=-8,lean=-2,torso=6,head=6,w=[40,-40,-55],o=[118,20]),fx='ward'),
- 'protect':clip(.75,.35,k(.35,'out',pel=(-5,6),off=-9,lean=-2,torso=-4,head=-4,w=[30,-50,-40],o=Q),k(.7,'io',pel=(-4,5),off=-7,lean=-2,torso=-3,head=-3,w=[30,-50,-40],o=Q),fx='ward'),
- 'rouse':clip(1.0,.45,k(.42,'out',pel=(0,-3),lean=-3,torso=-7,head=-10,w=[-42,-76,-62],o=Q),k(.7,'io',pel=(0,-3),lean=-3,torso=-7,head=-10,w=[-44,-78,-66],o=Q),fx='buff')})
+ 'strike':clip(.8,.52,k(.34,'out',pel=(-6,5),lean=-2,torso=-7,w=[-30,-100,-150],o=Q),k(.5,'lin',pel=(10,10),off=22,lean=4,torso=9,head=-3,w=[18,8,12],o=Q),k(.72,'out',pel=(8,9),off=18,lean=3,torso=7,head=-2,w=[32,24,34],o=Q)),
+ 'heavy':clip(1.15,.6,k(.18,'io',torso=-5,w=[-20,-85,-130],o=Q),k(.34,'io',pel=(-8,5),lean=-4,torso=-10,w=[-50,-120,-170],o=Q),k(.48,'io',pel=(-9,5),lean=-4,torso=-11,w=[-62,-130,-190],o=Q),k(.59,'lin',pel=(15,14),off=32,lean=6,torso=14,head=-4,w=[20,12,16],o=[115,90]),k(.8,'out',pel=(12,12),off=27,lean=4,torso=11,head=-3,w=[36,34,46],o=[118,80])),
+ 'sweep':clip(1.1,.6,k(.38,'out',pel=(-8,7),lean=-4,torso=-13,w=[-10,-80,-140],o=Q),k(.48,'io',pel=(-8,7),lean=-4,torso=-14,w=[-12,-84,-142],o=Q),k(.59,'lin',pel=(12,11),off=18,lean=5,torso=13,head=-3,w=[-4,-14,-4],o=Q),k(.8,'out',pel=(9,9),off=14,lean=3,torso=10,w=[22,14,18],o=Q)),
+ 'hex':clip(.9,.55,k(.36,'out',pel=(-2,2),torso=-5,head=-7,w=[2,-84,-125],o=Q),k(.55,'snap',pel=(5,5),off=8,lean=2,torso=6,head=3,w=[-4,-44,-60],o=Q),k(.78,'out',pel=(3,3),off=5,torso=3,w=[4,-54,-92],o=Q),fx='hex',release=.55),
+ 'guard':clip(.7,.3,k(.3,'io',pel=(-5,9),off=-10,lean=-2,sq=.98,torso=7,head=7,w=[40,-40,-82],o=[118,20]),k(.7,'io',pel=(-4,8),off=-8,lean=-2,torso=6,head=6,w=[40,-40,-82],o=[118,20]),fx='ward'),
+ 'protect':clip(.75,.35,k(.35,'out',pel=(-5,6),off=-9,lean=-2,torso=-4,head=-4,w=[30,-50,-95],o=Q),k(.7,'io',pel=(-4,5),off=-7,lean=-2,torso=-3,head=-3,w=[30,-50,-95],o=Q),fx='ward'),
+ 'rouse':clip(1.0,.45,k(.42,'out',pel=(0,-3),lean=-3,torso=-7,head=-10,w=[-42,-76,-118],o=Q),k(.7,'io',pel=(0,-3),lean=-3,torso=-7,head=-10,w=[-44,-78,-122],o=Q),fx='buff')})
 # ---- gibbeted_wrecker: he can only move as his cage lets him
 G='gibbeted_wrecker'
 def cg(t,e,ch=0,cage=0,body=0,head=0,tn=0,sn=0,tf=0,sf=0,**b):return k(t,e,b={'chain':ch,'cage':cage,'pelvis':body,'head':head,'thigh_n':tn,'shin_n':sn,'thigh_f':tf,'shin_f':sf,**b})
