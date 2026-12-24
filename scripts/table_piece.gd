@@ -155,15 +155,23 @@ func come(from: Vector2, size_there := 1.0) -> void:
 	_tw = create_tween()
 	_tw.tween_method(go, 0.0, 1.0, clampf(0.16 + a.length() / 3600.0, 0.16, 0.36)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
-## Picked up and gone.
-func go() -> void:
+## Picked up and gone; `to`: put down there first.
+func go(to := Vector2.INF) -> void:
 	if hit != null:
 		hit.queue_free()
 		hit = null
 	var tw := create_tween()
-	tw.tween_property(self, "lift", 1.6, 0.14)
-	tw.parallel().tween_property(self, "modulate:a", 0.0, 0.16)
-	tw.parallel().tween_property(shade, "modulate:a", 0.0, 0.16)
+	if to != Vector2.INF and to.distance_to(spot) > 4.0:
+		var a := to - spot
+		tw.tween_method(func(v: float):
+			trip = a * v
+			lift = sin(v * PI) * 1.6, 0.0, 1.0, 0.26).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tw.tween_property(self, "modulate:a", 0.0, 0.10)
+		tw.parallel().tween_property(shade, "modulate:a", 0.0, 0.10)
+	else:
+		tw.tween_property(self, "lift", 1.6, 0.14)
+		tw.parallel().tween_property(self, "modulate:a", 0.0, 0.16)
+		tw.parallel().tween_property(shade, "modulate:a", 0.0, 0.16)
 	tw.tween_callback(queue_free)
 
 ## The chalk line where it lay.

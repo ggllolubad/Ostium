@@ -59,7 +59,7 @@ func _initialize() -> void:
 	hub.enter()
 	hub.show_room("smithy")
 	await fr()
-	ok(TableSet.has("smithy") and not TableSet.has("cellarium"), "the smithy has a table, the cellar still its panel")
+	ok(TableSet.has("smithy") and not TableSet.has("church"), "the smithy has a table")
 	ok(hub.bench != null and hub.bench.get_child_count() > TableSmithy.PER, "the goods lie on the bench in the room")
 	var kit := TableSet.now
 	for id in Run.C.gear:

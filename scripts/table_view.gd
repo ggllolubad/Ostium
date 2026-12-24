@@ -464,23 +464,21 @@ func act(result: String) -> void:
 		if work != "":
 			Sfx.play(work)
 		UiFeel.money_sound(paid, true, 0.26)      # the wafers are seen to land in the till, so they are heard too
-		UiFeel.send(dish + Vector2(0, -8), till + Vector2(0, 14), paid, {"ostia": true, "spread": Vector2(16, 6), "size": 24, "landed": func():
-			if is_instance_valid(self):
-				spent += paid
-				_coins_moved()})
+		UiFeel.send(dish + Vector2(0, -8), till + Vector2(0, 14), paid, {"ostia": true, "spread": Vector2(16, 6), "size": 24, "landed": _landed.bind(paid)})
 		_worked()
 	elif paid < 0:
 		UiFeel.money_sound(-paid, true, 0.26)
-		UiFeel.send(till, dish, -paid, {"ostia": true, "spread": Vector2(18, 8), "size": 24, "landed": func():
-			if is_instance_valid(self):
-				spent = maxi(0, spent + paid)
-				_coins_moved()})
+		UiFeel.send(till, dish, -paid, {"ostia": true, "spread": Vector2(18, 8), "size": 24, "landed": _landed.bind(paid)})
 	else:
 		UiFeel.shop_shown()
 
 ## After a paid piece of work: sparks at the anvil, a stitch, a seal. Each shop's own.
 func _worked() -> void:
 	pass
+
+func _landed(paid: int) -> void:
+	spent = maxi(0, spent + paid)
+	_coins_moved()
 
 ## The heap and the till as they are once the coins have crossed.
 func _coins_moved() -> void:

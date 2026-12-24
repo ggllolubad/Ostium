@@ -388,7 +388,7 @@ SK = ('#a97a5c', '#8a5a44')
 
 def hild(S, down=1.0):
     """she has come round to the anvil: a hand flat on the bench to either side of it, broad and knotted as the figure's, the leather of her apron behind the horn"""
-    lift = A((0, .34, .20)) * (1 - down) ** 1.5
+    lift = A((0, .34, .20)) * (1 - down) ** 1.5; n0 = len(S.obj)
     def arm(q, fwd, left, seed, **k):
         w = fk.hand(S, (q[0], q[1] + lift[2]), fwd, left, TOP + .006 + lift[1], SK, 1.20, bony=1.0, fat=1.12, res=.0021, **k); s = 1 if left else -1
         out = fk.forearm(S, w, (AX + s * .52, 1.16 + lift[1] * .8, q[1] + .38 + lift[2] * .8), (AX + s * .30, 1.50, 5.18), SK, (.0305, .046, .050, .062)); fk.bracer(S, out, .10, .42)
@@ -405,6 +405,7 @@ def hild(S, down=1.0):
     # her right (our left) on the corner of the hide, her left (our right) between the anvil and her till: her weight on both, and she looks at what you have brought
     z = P(tuple(LAY['hands'][0]))[0][1]; arm((B0 - .070, z), (-.10, -1), False, 5, curl=.30, spread=1.1, hook=True, grime=1.0, burn=(.016, .0345, .046))      # the thumb hooked over the bench's edge
     arm(P(tuple(LAY['hands'][1]))[0], (.10, -1), True, 6, curl=.55, spread=.9, grime=.9)
+    S.moves = (n0, len(S.obj))
     def ap(u, v):
         x = AX + .03 + (u - .5) * np.interp(v, [0, .25, 1], [.44, .60, .72])
         z = 4.90 - .10 * np.cos((u - .5) * 2.6) + .022 * np.sin(u * 15 + 1) * np.clip(v * 1.5, 0, 1) + .014 * np.sin(u * 7 + v * 4)
@@ -495,18 +496,23 @@ def light():
     mod.build = b; sys.modules['room_table_smithy'] = mod; o, K_, le = stage.measure('table_smithy'); json.dump(o, open(os.path.join(HERE, '../../../data/stage/table_smithy.json'), 'w')); print('light', o['sat'])
 
 
+def dn_(t): d = float(np.clip((t - SWAP) / (.93 - SWAP), 0, 1)); return d * d * (3 - 2 * d)
+
+
 def flow(i, d):
     """where each place of picture i goes on the way to the next one, and where it came from (stage px, a tenth of its size): the game carries the pictures along it"""
     from PIL import Image
     t = i / STEPS; over = t > SWAP
-    if (over, True) not in SC: SC.clear(); SC[(over, True)] = build(over, True)
-    S = SC[(over, True)]; S.cam = tc.between(ROOM, TABLE, t); g = S.shot(.1, (-160, -100, 1760, 1100), only_geo=True); Z = np.asarray(g['Z']).copy(); H, W = Z.shape
+    k = (over, True, round(dn_(t), 3) if over else 1.0)
+    if k not in SC: SC.clear(); SC[k] = build(*k)
+    S = SC[k]; S.cam = tc.between(ROOM, TABLE, t); g = S.shot(.1, (-160, -100, 1760, 1100), only_geo=True); Z = np.asarray(g['Z']).copy(); H, W = Z.shape
     if not over:                  # the drawn keeper stands at her own depth
         box, zk = bake.place(S, sys.modules[__name__]); A_ = bake.sil(sys.modules[__name__], box, S.view)[..., 3]; Z[(A_ > .4) & (Z > zk)] = zk
     X, Y = np.meshgrid(-160 + (np.arange(W) + .5) * 10, -100 + (np.arange(H) + .5) * 10)
     P_ = np.array([S.cam['cx'], S.cam['E'], S.cam['cz']]) + S.cam.rays(X, Y).astype(float) * Z[..., None]; o = []
+    hd = np.isin(np.asarray(g['oid']), np.arange(*S.moves)) if over else None; dn = lambda t_: (lambda d: d * d * (3 - 2 * d))(float(np.clip((t_ - SWAP) / (.93 - SWAP), 0, 1)))      # her hands come down while the camera goes: their places are carried along that too
     for j in (i + 1, i - 1):
-        c = tc.between(ROOM, TABLE, min(max(j / STEPS, 0), 1)); q = c.toC(P_); w = np.maximum(q[..., 2], .3); o.append(np.stack([800 + c['FL'] * q[..., 0] / w - X, c['HZ'] - c['FL'] * q[..., 1] / w - Y], -1))
+        c = tc.between(ROOM, TABLE, min(max(j / STEPS, 0), 1)); q = c.toC(P_ + hd[..., None] * A((0, .34, .20)) * ((1 - dn(j / STEPS)) ** 1.5 - (1 - dn(t)) ** 1.5) if over and j / STEPS > SWAP else P_); w = np.maximum(q[..., 2], .3); o.append(np.stack([800 + c['FL'] * q[..., 0] / w - X, c['HZ'] - c['FL'] * q[..., 1] / w - Y], -1))
     v = np.concatenate(o, -1); R = max(.5, float(np.percentile(np.abs(v), 99.8))); n = np.clip(v / R * .5 + .5, 0, 1)
     im = np.concatenate([np.dstack([n[..., k], n[..., k + 1], n[..., k] * 0]) for k in (0, 2)], 1); Image.fromarray((im * 255 + .5).astype(np.uint8)).save(os.path.join(d, 'f%02d.webp' % i), lossless=True, method=6); print(i, round(R, 1), flush=True); return round(R, 3)
 

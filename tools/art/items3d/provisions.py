@@ -3,7 +3,7 @@ from supplies import *
 import geo
 
 WAYS = 4
-RYE = {'#9a5a26': ('#875630', '#4e2f1a'), '#b87c3e': ('#a57a4a', '#6c482a')}      # a darker, duller crust than the wheaten loaf of the icon
+RYE = {'#9a5a26': ('#96613a', '#5a3820'), '#b87c3e': ('#b38652', '#7a5230')}      # a darker, duller crust than the wheaten loaf of the icon
 def one_loaf(b, i, at=(0, 0, 0), an=0):
     """0 a long loaf, 1 a round one cut crosswise, 2 one with its end torn off, 3 a stubby one"""
     n0 = len(b.parts)

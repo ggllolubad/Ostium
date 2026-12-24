@@ -6,7 +6,7 @@ extends RefCounted
 const DIR := "res://assets/art/hub/tables/"
 ## The tables there are; every other shop keeps its panel (ShopPanel). The old panel of a shop with a table comes back with
 ## `-- --old-panels` on the command line or "shop_tables": false in settings.json.
-const SHOPS := {"smithy": "res://scripts/table_smithy.gd"}
+const SHOPS := {"smithy": "res://scripts/table_smithy.gd", "cellarium": "res://scripts/table_cellarium.gd"}
 
 static var now: TableSet = null
 

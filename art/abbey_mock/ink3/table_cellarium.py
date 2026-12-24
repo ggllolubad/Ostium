@@ -14,7 +14,7 @@ SWAP = .68; LW = LAY['lane']; LX = LAY['lanes']; KEYS = ('food', 'light', 'medic
 
 def build(over=True, things=True, down=1.0):
     S = ts.room_scene(sys.modules[__name__], T, over)
-    drop(S, -1.9, -.75, -.1, 1.0, 2.2, 3.6); drop(S, .5, 1.75, -.1, 1.1, 3.0, 4.65); drop(S, -1.3, -.3, -.1, .6, 4.6, 5.7); drop(S, -1.9, 1.9, -.1, .06, 2.2, 4.0)
+    drop(S, -1.9, -.75, -.1, 1.0, 2.2, 3.6); drop(S, .5, 1.75, -.1, 1.1, 3.0, 4.65); drop(S, -1.3, -.3, -.1, .6, 4.6, 5.7); drop(S, -.90, -.68, -.1, 1.9, 3.8, 4.0); drop(S, -1.9, 1.9, -.1, .06, 2.2, 4.0)
     ts.lamps(S, sys.modules[__name__], T); S.stains += [(-.3, .8, 3.4, .30, .5, '#17100b'), (.6, .8, 2.7, .34, .45, '#17100b'), (-1.0, .8, 2.6, .3, .45, '#120d0a'), (.2, .8, 3.1, .12, .5, '#2a0f0c')]
     counter(S); stores(S); slate(S); odds(S)
     if things:
@@ -87,7 +87,7 @@ def buy(k, there):
         if k == 'food': pv.one_loaf(b, 0, (c[0] + .004, TOP + .092, c[1] + .002), -10)
         elif k == 'light':
             for j, z in enumerate((-.013, .013)): su.taper(b, (c[0] + .004 * j, TOP + .078, c[1] + z + .010), -7, .236, .0114, 5 + j, 0, .018)
-            su.band(b, c[0], TOP + .089, .0135, .0290, .0026, 2)
+            su.band(b, c[0], TOP + .089, .0135, .0290, .0026, 2, False)
             for m, *_ in b.parts[-1:]: m.V[:, 2] += c[1] + .010
         elif k == 'medicine': su.bottle(b, (c[0] - .002, TOP + .030, c[1] - .036), .138, .0290, '#8e1f1c', .7, seed=9, own=.24, glass='#a8322c')
         else: q = at(LX[i] + LW / 2 - 4, y + 30); pv.pry(b, (q[0], TOP + .006, q[1]), 2, 25, .95, True)
@@ -132,13 +132,15 @@ def purse(level):
 THINGS = {**{'buy_' + k: (lambda k=k: buy(k, True)) for k in KEYS}, **{'out_' + k: (lambda k=k: buy(k, False)) for k in KEYS}, **{'dish_%d' % i: (lambda i=i: dish(i)) for i in range(9)}, **{'till_%d' % i: (lambda i=i: purse(i)) for i in range(9)}}
 
 
-SK = ('#a8765c', '#84543f'); KN = ('#6e6a62', '#46433e'); GREY = ('#5c6066', '#3c4046')
+SK = ('#a8765c', '#84543f'); KN = ('#6e6a62', '#46433e'); GREY = ('#4a4a4c', '#2f3033')
 def godric(S, down):
+    n0 = len(S.obj)
     """hands in knitted mitts with the fingers out, one by the bread and one by his purse; behind them his leather apron with the candles in its pocket, the rope and the keys"""
     lift = A((0, .34, .20)) * (1 - down) ** 1.5; cx = KEEPER['p'][0] + .02
     for (q, fwd, left, cu) in ((at(*LAY['hands'][0]), (.12, -1), False, .30), (at(*LAY['hands'][1]), (-.10, -1), True, .55)):
         s = 1 if left else -1; o = (q[0], q[1] + lift[2]); w = fk.hand(S, o, fwd, left, TOP + .003 + lift[1], SK, 1.17, curl=cu, spread=1.0, bony=.75, fat=1.1); fk.mitt(S, o, fwd, left, TOP + .003 + lift[1], KN, 1.17, curl=cu, spread=1.0, bony=.75, fat=1.1)
         fk.sleeve(S, w, (cx + s * .40, 1.14 + lift[1] * .8, q[1] + .36 + lift[2] * .8), (cx + s * .27, 1.48, Z1 + .58), GREY, 3 + s, turnback=KN)
+    S.moves = (n0, len(S.obj))      # what comes down with his hands: the move's pictures are carried along it
     # his tally post stays where the figure has it, at his right hand
     pr.wood(S, box(cx - .47, cx - .37, 0, 1.75, Z1 + .36, Z1 + .44, .008, (2, 26, 2), .004, 9, long='y'), ('#6e5234', '#4a3724'), .3, worn=.4); S.add(add([tube([(cx - .455 + .012 * j, .30 + .13 * i, Z1 + .357), (cx - .450 + .012 * j, .36 + .13 * i, Z1 + .357)], .0016, 4) for i in range(10) for j in range(4 + i % 3)]), 'plain', '#cfc9b6', ink=0, shadow=False)
     # the front of him
