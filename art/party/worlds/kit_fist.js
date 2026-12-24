@@ -8,6 +8,7 @@
 //   o.flip (default true): the figure is drawn facing right and turned over for the game. A script that draws as shown: false.
 //   o.el the elbow (or any point up the forearm): a wrist nearer to the haft than o.near (0.66 s) is moved back toward it.
 //   o.lo: how far (in s) the wrist must stand behind the haft at least, 0.28; less for a hand that lies slantwise on it (sabre, club, cane: haft nearly in line with the arm).
+//   o.auto: with o.side and o.view given, ha may point either way; the thumb goes to the right end.
 //   o.thumb: 'over' (default: across the first finger, ending on the haft) | 'up' (along the haft) | false. o.nails colour | null. o.tuck: how far
 //   the fingers close, 1 a tight fist. o.wr: half the wrist's breadth in s. o.over(d, P) marks on the back or the heel. o.lk line scale.
 // Returns P(u, v): u along the haft toward the thumb, v from the wrist across it, in s.
@@ -44,7 +45,11 @@ function aside(f, draw, was, seed = 11) {
 // grasp in place of a fist(): was = the old call's [W, c, a, s, options]
 function regrasp(f, was, W, c, ha, s, C, o = {}) { return aside(f, () => grasp(f, W, c, ha, s, C, o), () => Q.fist(f, was[0], was[1], was[2], was[3], C, was[4] || {}), Math.round(W[0] * 7 + W[1])); }
 
+// a hand for a man of kit_fleet_men / kit_coast2 (hand_n: bar(...)): c the middle of the grip from the wrist, a the bar's angle either way round (the thumb's end is found from o.side and o.view)
+function bar(c, a, s, o = {}) { return (f, W, t) => regrasp(f, [W, add(W, c), a, s, { thumb: o.was ?? true }], W, add(W, c), a, s * (o.k || 0.94), { h: t[0], l: t[1], b: t[2], s: t[3], d: t[4] }, Object.assign({ auto: true, lk: s / 44 }, o)); }
+
 function grasp(f, W, c, ha, s, C, o = {}) {
+  if (o.auto) { const u0 = [Math.cos(ha), Math.sin(ha)], g = o.el ? sub(W, o.el) : sub(c, W); let v0 = [-u0[1], u0[0]]; const off = dot(sub(c, W), v0) / s; if ((o.out ? dot(o.out, v0) : Math.abs(off) > 0.12 ? off : dot(g, v0)) < 0) v0 = mul(v0, -1); const left = (u0[0] * v0[1] - u0[1] * v0[0] < 0) !== (o.view === 'palm') !== (o.flip !== false); if (left !== (o.side === 'l')) ha += Math.PI; }
   const palm = o.view === 'palm', u = [Math.cos(ha), Math.sin(ha)], k = o.lk || s / 44, sk = Math.sqrt(k), T5 = [C.h, C.l, C.b, C.s, C.d], who = o.name || 'a hand';
   let v = [-u[1], u[0]]; const fore = o.el ? norm(sub(W, o.el)) : norm(sub(c, W)), off = dot(sub(c, W), v) / s;
   if (o.out) { if (dot(o.out, v) < 0) v = mul(v, -1); } else if ((Math.abs(off) > 0.12 ? off : dot(fore, v)) < 0) v = mul(v, -1);   // wrist almost on the haft: the forearm says which way the hand looks
@@ -82,4 +87,12 @@ function grasp(f, W, c, ha, s, C, o = {}) {
   }
   return P;
 }
-module.exports = { grasp, regrasp, aside, hull, limb };
+// an open hand seen from the palm: hand() of kit_rime2 (palm: true) with a thumb that grows out of its ball instead of a tube laid on the wrist. Same options.
+function openPalm(f, W, ang, L, C, o = {}) { return aside(f, () => {
+  const part = f.part; let n = 0, cut = -1, H; f.part = function (...a) { if (++n === 6) cut = f.out.length; return part.apply(this, a); }; try { H = Q.hand(f, W, ang, L, C, Object.assign({}, o, { palm: true })); } finally { f.part = part; } if (cut >= 0) f.out.length = cut;
+  const sq = Math.abs(o.sq ?? 0.86), [ta, tb] = o.thumb || [-0.75, 0.25], go = (p, l, a) => [p[0] + Math.cos(a) * l, p[1] + Math.sin(a) * l], t0 = [0.07, -0.045], t1 = go([0.06, -0.08], 0.2, ta), t2 = go(t1, 0.17, ta + tb), t3 = go(t2, 0.12, ta + tb * 2), A = H.F([t0, t1, t2, t3]), k = o.lk || L / 60, sk = Math.sqrt(k), r = [0.112, 0.098, 0.072, 0.054].map(x => x * L * Math.sqrt(sq / 0.86)), q = limb(A, r);
+  const d = f.part(q, { fill: C.b, shadow: C.s, light: C.l, shade: 0.2, maxShade: 4 * k, hatch: false, cast: false, inkW: 0, inkHeavy: 0, gritOp: 0.2, k: 0.9 }); relief(f, d, E.bbox(q), [{ p: A, r, h: 1 }, { c: A[2], rx: r[2] * 0.9, ry: r[2] * 0.9, h: r[2] * 0.3, add: true }], [C.h, C.l, C.b, C.s, C.d], { step: Math.max(1.4, L / 100), soft: 4, th: [0.92, 0.73, 0.43, 0.17], hatch: Math.max(5, L / 26), hw: 1.3 * sk, hl: L / 14, noise: 0.03 });
+  edges(f, dense(q, 4), p => E.len(sub(p, A[0])) < r[0] * 1.25, 1.2 * sk, 2.4 * sk); const e = norm(sub(A[3], A[2])), m = [-e[1], e[0]]; for (const z of [0, 0.25]) f.line([add(add(A[2], mul(e, z * r[2])), mul(m, -r[2] * 0.7)), add(add(A[2], mul(e, z * r[2] + r[2] * 0.12)), [0, 0]), add(add(A[2], mul(e, z * r[2])), mul(m, r[2] * 0.7))], 0.9 * sk, INK, { op: 0.55 });
+  return H; }, () => Q.hand(f, W, ang, L, C, o), Math.round(W[0] * 3 + W[1])); }
+
+module.exports = { openPalm, grasp, regrasp, bar, aside, hull, limb };

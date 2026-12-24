@@ -76,7 +76,7 @@ function sledgeHauler() {
   const na = limb(f, G, J.SN, J.EN, lerp(J.EN, J.WN, 0.7), [47, 38, 35, 28], { bones: ['upperarm_n', 'forearm_n'], cast: true, out: [0.6, 1], hair: 13, after: (a, U) => { seam(f, [U(-0.2, 0.0), U(0.2, 0.24), U(0.8, 0.2)]); } });
   { const d = norm(sub(J.WN, J.EN)), n = [-d[1], d[0]], at = (t, v) => add(lerp(J.EN, J.WN, t), mul(n, v)), SK = ['#f4ece8', '#d9cfce', '#aea3ab', '#726979', '#343041'];
     f.bone('hand_n'); G.form([at(0.5, -13), at(0.8, -12.5), at(1.06, -13), at(1.06, 13), at(0.8, 13), at(0.5, 14)], [cap([at(0.5, 0), at(1.1, 0)], [15, 13])], SK, { dark: 0.05 });
-    { const c = [250, 505], ha = Math.atan2(232, -202) + Math.PI, ca = [Math.cos(ha), Math.sin(ha)]; fist(f, J.WN, c, ha, 42, sk5(SK), { lk: 0.95 }); // frostbite: the last joints have gone
+    { const c = [250, 505], ha = Math.atan2(232, -202) + Math.PI, ca = [Math.cos(ha), Math.sin(ha)]; require('./kit_fist').regrasp(f, [J.WN, c, ha, 42, { lk: 0.95 }], J.WN, c, ha, 41, sk5(SK), { side: 'l', el: J.EN, name: 'hauler n', auto: true, nails: null, lk: 0.95 }); // frostbite: the last joints have gone
       let nn = [-ca[1], ca[0]]; if (dot(nn, sub(c, J.WN)) < 0) nn = mul(nn, -1); for (const [u, v] of [[-0.39, 0.32], [-0.13, 0.38], [0.13, 0.36], [0.39, 0.28]]) f.flat(ell(add(c, add(mul(ca, u * 42), mul(nn, v * 42))), 5.4, 4.8, ha, 8), '#1d1c28', { op: 0.66 }); }
     f.bone('forearm_n'); band(f, G, [at(0.48, -32), at(0.53, 0), at(0.48, 32)], 12, [P5.SEAL, P5.HIDE], 0, 'tooth'); unmade(f, at(0.2, 2), 11, 10); ruff(f, [at(0.68, -29), at(0.73, 0), at(0.68, 29)], 16, () => d, { k: 9, rows: [[1, 1, 1.1], [0.75, 0, 0.9]] }); ici(f, [[330, 532], [376, 530]], 4, 16, 50); f.bone('upperarm_n'); G.hoar([[356, 452], [380, 400], [400, 368]], 10, [-0.2, 1]); }
 

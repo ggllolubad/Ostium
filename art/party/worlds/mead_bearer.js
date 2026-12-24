@@ -122,7 +122,7 @@ function meadBearer() {
   { const b = add(HQ(0.66, -sd * 1.25), [0, 0]), m = HQ(0.71, -sd * 0.86), t = HQ(0.765, -sd * 0.42), o = Q.K.chain([b, m, t], [14, 13, 9], { steps: 4 }); f.line([m, lerp(m, t, 0.5), add(t, [0, 1])], 14, '#0f0a07', { op: 0.9 }); const d = f.part(o, { fill: SKN.b, shade: 0.1, inkW: 0, hatch: false, cast: false }); relief(f, d, E.bbox(o), [{ p: [b, m, t], r: [7.6, 7, 5], h: 1 }], [SKN.h, SKN.l, SKN.b, SKN.s, SKN.d], { step: 1.4, soft: 3, hatch: 5, hw: 1.2, hl: 7 }); edges(f, dense(o, 4), p => E.len(sub(p, b)) < 9, 1.3, 2.6); f.part(ell(lerp(m, t, 0.86), 4.4, 3, Math.atan2(t[1] - m[1], t[0] - m[0]), 8), { fill: '#d8d6c8', shade: 0.2, inkW: 0.9, inkHeavy: 1.2, hatch: false, cast: false }); }
 
   // the near hand under the tail of the horn, drawn before the sleeve so that the wrist goes into it (2026-12-24)
-  f.bone('hand_n'); require('./kit_fist').aside(f, () => { f.flat([[384, 494], [420, 488], [448, 494], [450, 520], [420, 530], [388, 524]], '#0f0a07', { op: 0.5 });
+  f.bone('hand_n'); require('./kit_fist').aside(f, () => { f.flat([[384, 494], [420, 490], [448, 494], [449, 512], [420, 517], [388, 514]], '#0f0a07', { op: 0.5 });
     require('./kit_fist').grasp(f, WN, [420, 507], -0.04, 46, { h: SKN.h, l: SKN.l, b: SKN.b, s: SKN.s, d: SKN.d }, { side: 'l', el: EN, name: 'mead n', wr: 0.31, lk: 1, over: (d, P) => { f.flat(P([[-0.62, -0.74], [-0.5, -0.94], [-0.42, -0.86], [-0.54, -0.64]]), '#8f5f58', { op: 0.75 }); } }); }, 0);
 
   // ---- the near arm over it all

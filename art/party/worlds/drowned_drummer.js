@@ -38,8 +38,8 @@ function drummer() {
     collar: U => { solid(f, [cap([U(-28, 1.0), U(4, 0.95), U(32, 1.0)], [15, 18, 13], 1), ...folds([[[U(-20, 1.03), U(6, 0.98), U(28, 1.03)], 4, 1]], f.L)], T.slateD, { step: 2.7, pen: 1.1, soft: 8 }); f.bone('torso'); },
     mid: U => { f.bone('torso'); const s0 = U(-36, 0.98), s2 = [336, 512]; C.strapOn(f, [s0, U(6, 0.72), U(34, 0.42), s2], 21, T.leather); for (const t of [0.24, 0.5, 0.76]) C.rivet(f, lerp(s0, s2, t), 4, T.brass);
       drum(); },
-    hand_n: (f_, W, t) => { stick('stick_n', gN, aN, 150); f.bone('hand_n'); C.fist(f, W, gN, aN, 52, sk5(t), { lk: 1.2, thumb: true }); burn(f, add(W, [6, -6]), -0.7, 36, 2, { lip: '#e8e6d8', col: '#4a3036' }); },
-    hand_f: (f_, W, t) => { stick('stick_f', gF, aF, 152); f.bone('hand_f'); C.fist(f, W, gF, aF, 50, sk5(t), { lk: 1.2, thumb: true }); }, late: ['n'],
+    hand_n: (f_, W, t) => { stick('stick_n', gN, aN, 150); f.bone('hand_n'); require('./kit_fist').regrasp(f, [W, gN, aN, 52, { lk: 1.2, thumb: true }], W, gN, aN, 50, sk5(t), { side: 'l', el: J.EN, name: 'drummer n', lk: 1.2 }); burn(f, add(W, [6, -6]), -0.7, 36, 2, { lip: '#e8e6d8', col: '#4a3036' }); },
+    hand_f: (f_, W, t) => { stick('stick_f', gF, aF, 152); f.bone('hand_f'); require('./kit_fist').regrasp(f, [W, gF, aF, 50, { lk: 1.2, thumb: true }], W, gF, aF, 48, sk5(t), { side: 'r', view: 'palm', el: J.EF, name: 'drummer f', lk: 1.2 }); }, late: ['n'],
     after_leg: (s, { hq, sk }) => { const Kk = J['K' + s.toUpperCase()], A = J['A' + s.toUpperCase()]; if (s === 'f') { f.bone('shin_f'); burn(f, lerp(Kk, A, 0.42), 1.5, 46, 2.4, { lip: '#e8e6d8', col: '#5a3a40' }); } C.slipped(f, Kk, A, 0.66, 28, s === 'f' ? dim(T.sand, 0.3) : T.sand, 'shin_' + s); C.shoe(f, A, s === 'f' ? 0.52 : 0, 100, s === 'f' ? dim(T.black, 0.25) : T.black, 'foot_' + s, { buckle: true }); } });
   f.bone('upperarm_n'); crust(f, [[214, 336], [240, 306], [270, 300], [282, 316], [252, 328], [226, 356]], 13, 8, -2.1);
   function drum() { f.bone('drum');

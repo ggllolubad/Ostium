@@ -15,7 +15,7 @@ const feather = (f, p, a, l, w, o = {}) => { const F = frame(p, a, 1), n = o.t |
 function cragsman() {
   const f = new Fig(C.base(6129, 820));
   const ST = [232, 84], J = { P: [446, 506], TT: [456, 478], N: [522, 330], SN: [478, 356], SF: [560, 354], EN: [424, 438], WN: [360, 366], EF: [646, 346], WF: [714, 382], HN: [428, 514], KN: [474, 622], AN: [376, 664], HF: [474, 512], KF: [566, 588], AF: [560, 696] };
-  const WL = tint(T.slate, '#5e6a62', 0.3), BR = tint(T.sand, '#4b4a48', 0.45), SK = tint(T.drown, '#c0a488', 0.18), aP = -0.9, gF = add(J.WF, [26, 15]), gN = add(J.WN, [-12, -26]);
+  const WL = tint(T.slate, '#5e6a62', 0.3), BR = tint(T.sand, '#4b4a48', 0.45), SK = tint(T.drown, '#c0a488', 0.18), aP = -0.9, gF = add(J.WF, [26, 15]), gN = add(J.WN, [-1, -33]);
   const rp = [ST, [286, 208], gN, [388, 430], [420, 494]], aR = Math.atan2(gN[1] - 208, gN[0] - 286);
   f.joint('crag', [220, 790]).joint('rope', ST, 'crag').joint('basket', [420, 520], 'pelvis').joint('sack', [470, 380], 'torso').joint('pole', J.WF, 'hand_f');
 
@@ -49,8 +49,8 @@ function cragsman() {
     belt: (U, z) => waist(U),
     collar: U => { f.bone('torso'); solid(f, [cap([U(-24, 1.0), U(4, 0.93), U(26, 0.98)], [12, 15, 11], 1)], WL, { step: 2.6, pen: 1.1, soft: 8 }); C.ribbing(f, U(-22, 1.04), U(24, 1.03), [3, 14], 8, 2, WL[4]); },
     mid: U => { f.bone('rope'); F2.rope(f, rp, 12.5, T.rope[1], {}); f.stroke([[250, 120], [276, 184], [300, 236]], 7, '#141010', { op: 0.7 }); f.stroke([[376, 400], [398, 452], [416, 488]], 7, '#141010', { op: 0.55 }); for (const t of [[262, 150], [330, 308], [402, 462]]) for (let i = 0; i < 3; i++) f.stroke([t, add(t, rot([rnd(f, 8, 18), 0], rnd(f, -3, 0.5)))], 2.4, T.rope[1]); { const n = [231, 76]; for (const o of [-6, 1, 8]) { f.line([add(n, [-12, o + 3]), add(n, [2, o + 6]), add(n, [15, o - 2])], 11, INK); f.line([add(n, [-12, o + 3]), add(n, [2, o + 6]), add(n, [15, o - 2])], 7.4, T.rope[1]); f.line([add(n, [-8, o + 2]), add(n, [2, o + 4])], 1.8, T.rope[0]); } } },
-    hand_f: (f_, W, t) => { pole(); f.bone('hand_f'); C.fist(f, W, gF, aP, 52, sk5(t), { lk: 1.15, thumb: true }); },
-    hand_n: (f_, W, t) => { C.fist(f, W, gN, aR, 54, sk5(t), { lk: 1.2, thumb: true }); f.stroke([add(gN, rot([-24, -4], aR)), add(gN, rot([-30, 2], aR))], 14, '#141010', { op: 0.8 }); weld(f, add(gN, rot([27, 3], aR)), 7, { beads: 2 }); burn(f, add(W, [2, -4]), 0.9, 66, 3, { lip: '#ecdfc8', col: '#5a3034' }); },
+    hand_f: (f_, W, t) => { pole(); f.bone('hand_f'); require('./kit_fist').regrasp(f, [W, gF, aP, 52, { lk: 1.15, thumb: true }], W, gF, aP, 50, sk5(t), { side: 'r', view: 'palm', el: J.EF, name: 'cragsman f', auto: true, lk: 1.15 }); },
+    hand_n: (f_, W, t) => { require('./kit_fist').regrasp(f, [W, gN, aR, 54, { lk: 1.2, thumb: true }], W, gN, aR + Math.PI, 50, sk5(t), { side: 'l', el: J.EN, name: 'cragsman n', lo: 0.2, near: 0.5, lk: 1.2 }); f.stroke([add(gN, rot([-24, -4], aR)), add(gN, rot([-30, 2], aR))], 14, '#141010', { op: 0.8 }); weld(f, add(gN, rot([27, 3], aR)), 7, { beads: 2 }); burn(f, add(W, [2, -4]), 0.9, 66, 3, { lip: '#ecdfc8', col: '#5a3034' }); },
     after_leg: (s, { hq, sk }) => { const Kk = J['K' + s.toUpperCase()], A = J['A' + s.toUpperCase()]; f.bone('shin_' + s); burn(f, lerp(Kk, A, 0.3), Math.atan2(A[1] - Kk[1], A[0] - Kk[0]) + 0.1, 62, 3, { lip: '#ecdfc8', col: '#5a3034' }); } });
   function waist(U) { f.bone('pelvis'); // sheepskin under the rope, two turns and a bowline; knife; the tail of the rope hanging
     const w = [U(-46, 0.04), U(-14, -0.07), U(20, -0.08), U(48, 0.0)]; belt(f, w, 30, T.fur); for (let i = 0; i < 40; i++) { const u = f.r(), p = add(lerp(w[0], w[3], u), [rnd(f, -3, 3), Math.sin(u * 3.1) * 12 + rnd(f, -11, 13)]); f.stroke([p, add(p, [3, 5]), add(p, [1, 10])], 3.4, i % 3 ? T.fur[1] : T.fur[4], { op: 0.85 }); } for (const o of [-6, 6]) F2.rope(f, w.map(p => add(p, [0, o])), 10, T.rope[1], { cast: false });

@@ -27,7 +27,7 @@ function fireSetter() {
     // the water, frozen as it slopped over the lip
     G.form(F([[-wT - 2, 0], [-26, -11], [0, -14], [26, -11], [wT + 2, 0], [wT + 7, 14], [wT + 3, 34], [wT - 3, 20], [30, 14], [24, 34], [16, 50], [11, 26], [-4, 12], [-16, 26], [-22, 12], [-36, 10]]), [el(F([[0, 0]])[0], 52, 18, 12), cap(F([[14, 6], [17, 46]]), [9, 4], 1), cap(F([[wT, 2], [wT + 3, 30]]), [7, 3], 1), cap(F([[-15, 4], [-16, 24]]), [6, 3], 1)], T.ICE, { cast: true }); f.flat(F([[-30, -3], [-8, -9], [20, -7], [6, -2], [-14, 1]]), '#ffffff', { op: 0.7 }); Q.icicles(f, [F([[-wB, L + 2]])[0], F([[0, L + 9]])[0], F([[wB, L + 2]])[0]].sort((a, b) => a[0] - b[0]), 5, 10, 30);
     for (const x of [-44, 44]) { const c = F([[x, 7]])[0]; G.form([add(c, [-7, -8]), add(c, [7, -8]), add(c, [6, 9]), add(c, [-6, 9])], [el(c, 9, 11, 7)], T.IRON, {}); f.rivet(add(c, [0, 2]), 2, '#d6d3ca'); } }
-  f.bone('hand_f'); fist(f, WF, add(WF, [-5, 12]), Math.PI + 0.42, 38, CI, { lk: 1.1, thumb: true, flip: false });
+  f.bone('hand_f'); require('./kit_fist').regrasp(f, [WF, add(WF, [-5, 12]), Math.PI + 0.42, 38, { lk: 1.1, thumb: true, flip: false }], WF, add(WF, [-5, 12]), 0.42, 37, CI, { side: 'r', view: 'palm', el: EF, name: 'setter f', lk: 1.1 });
 
   // ---- legs: the far one forward and light, the near one taking the weight
   const icy = a => { Q.icicles(f, [a.V(0.06, -24), a.V(0.02, 10)].sort((p, q) => p[0] - q[0]), 3, 10, 26); };
@@ -88,7 +88,7 @@ function fireSetter() {
     f.bone('forearm_n'); for (let i = 0; i < 9; i++) { const p = a.pv(0.1 + i * 0.09, (i % 2 ? 1 : -1) * rnd(f, 10, 15) * (1 - i * 0.05)); f.flat(Z([p, add(p, rot([7, -2], i)), add(p, rot([4, 4], i))]), i % 3 ? '#2c2421' : '#8a7668', { stroke: INK, sw: 1 }); }
     // the crack round the shoulder, the burnt edge of the sleeve that was
     f.bone('torso'); { const J = Q.jag(f, [a.pu(-0.16, 28), add(SN, [22, 2]), add(SN, [28, 26]), add(SN, [10, 42]), add(SN, [-16, 38]), add(SN, [-32, 18])], 4, 8); G.crack(J, 1.3); for (let i = 0; i < 26; i++) { const p = J[Math.floor(f.r() * J.length)], d = norm(sub(p, SN)); f.stroke([p, add(p, mul(d, 6)), add(p, mul(d, 10 + f.r() * 8))], 3, i % 3 ? '#0e0909' : '#eef4f4', { op: 0.75 }); } }
-    f.bone('hand_n'); { const c = add(WN, [6, -22]); fist(f, WN, c, -0.2 + Math.PI, 40, CH, { lk: 1.1, over: (d, F) => { split2(f, F([[0.0, -0.6], [0.1, -0.36], [-0.04, -0.1]]), 3, { glowOp: 0.3 }); } }); } }
+    f.bone('hand_n'); { const c = add(WN, [6, -22]); require('./kit_fist').regrasp(f, [WN, c, -0.2 + Math.PI, 40, { lk: 1.1 }], WN, c, -0.2 + Math.PI, 39, CH, { side: 'l', auto: true, el: EN, name: 'setter n', lk: 1.1, over: (d, F) => { split2(f, F([[0.0, -0.6], [0.1, -0.36], [-0.04, -0.1]]), 3, { glowOp: 0.3 }); } }); } }
   f.bone('root'); f.flat([[160, 870], [280, 865], [440, 865], [520, 870], [430, 877], [240, 877]], '#141a26', { op: 0.42 });
   return f;
 }

@@ -42,7 +42,7 @@ function sailmaker() {
       // twine from the eye to his mouth
       const mo = add([622, 326], rot([0.41 * 116, 0.27 * 116], 0.12)); f.bone('twine'); const tw = [N([[-26, 0]])[0], add(g, [-52, 4]), [690, 414], add(mo, [16, 14]), mo]; f.line(M.spline(tw, 5), 4.4, INK); f.line(M.spline(tw, 5), 2.2, '#d9cba2'); },
     hand_n: (f_, W, t) => { // the strop over his shoulder
-      f.bone('torso'); const l = [[520, 268], [560, 300], [590, 360], [600, 420], [596, 462]]; rope(f, l, 13, '#8d846c', {}); f.bone('hand_n'); M.fist(f, W, [604, 430], 1.5, 54, sk5(t), { lk: 1.2, flip: false, thumb: true }); f.bone('torso'); rope(f, [[602, 460], [608, 490], [600, 516]], 11, '#8d846c', { cast: false, fray: true }); } });
+      f.bone('torso'); const l = [[520, 268], [560, 300], [590, 360], [600, 420], [596, 462]]; rope(f, l, 13, '#8d846c', {}); f.bone('hand_n'); require('./kit_fist').regrasp(f, [W, [604, 430], 1.5, 54, { lk: 1.2, flip: false, thumb: true }], W, [606, 430], 1.5, 51, sk5(t), { side: 'l', el: J.EN, name: 'sailmaker n', auto: true, lk: 1.2 }); f.bone('torso'); rope(f, [[602, 460], [608, 490], [600, 516]], 11, '#8d846c', { cast: false, fray: true }); } });
   f.bone('upperarm_n'); rind(f, [[500, 372], [528, 340], [560, 330]], 11);
   return f;
 }

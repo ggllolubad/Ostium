@@ -50,7 +50,7 @@ function build() {
   B.bare(f, EF, WF, [22, 25, 19, 14], skF, 'forearm_f', tnF, { cu: 0.24 });
 
   // ================= the spade: ash shaft, a wooden blade shod with iron, half of it in the ground
-  f.bone('hand_f'); require('./kit_poseA').clasp(f, CF, sa + Math.PI, WF, 48, 8, skF, { view: 'tips', part: 'under', wrist: 14 });
+  f.bone('hand_f'); require('./kit_fist').aside(f, () => 0, () => require('./kit_poseA').clasp(f, CF, sa + Math.PI, WF, 48, 8, skF, { view: 'tips', part: 'under', wrist: 14 }));
   f.bone('spade');
   { const q = [[446, 716], [462, 706], [488, 706], [504, 713], [505, 750], [500, 790], [452, 790], [447, 750]], bl = [[...[444, 716], 1], [462, 704], [488, 704], [...[506, 712], 1], [506, 750], [...[501, 792], 1], [...[450, 792], 1], [445, 750]];
     form(f, [[506, 712, 1], [514, 709, 1], [513, 750], [508, 792, 1], [500, 792, 1], [505, 750]], { fill: ash.d, shadow: ash.dd, shade: 0.3, inkW: 1.6, inkHeavy: 2.8, hatch: false });
@@ -63,7 +63,7 @@ function build() {
     // iron strap where shaft and blade are let into each other; ground heaved up round the blade
     { const p = at(690), F = frame(p, sa + Math.PI / 2, 1); form(f, F([[-13, -7, 1], [13, -7, 1], [13, 7, 1], [-13, 7, 1]]), { fill: I.c, shadow: I.d, light: I.l, shade: 0.36, maxShade: 4, inkW: 1.6, inkHeavy: 2.8, hatch: false }); G.rivets(f, F([[4, 0]]), 2.4, I); }
     clodsAt(f, [[466, 782, 7], [490, 784, 8]]); }
-  f.bone('hand_f'); require('./kit_poseA').clasp(f, CF, sa + Math.PI, WF, 48, 8, skF, { view: 'tips', part: 'over' });
+  f.bone('hand_f'); require('./kit_fist').aside(f, () => require('./kit_fist').grasp(f, WF, CF, sa, 45, { h: '#c6cabb', l: skF.l, b: skF.c, s: skF.d, d: skF.dd }, { side: 'r', view: 'palm', el: EF, name: 'digger f' }), () => require('./kit_poseA').clasp(f, CF, sa + Math.PI, WF, 48, 8, skF, { view: 'tips', part: 'over' }));
 
   // the earth he has thrown up, heaped against the blade on our side: his heel is on it, and it bears him when the spade comes out
   f.bone('root'); { const o = [[352, 792], [366, 768], [384, 744], [404, 724], [426, 716], [446, 722], [458, 742], [470, 768], [486, 792]]; form(f, o, { fill: '#3b382d', shadow: '#1d1d19', light: '#625c48', shade: 0.24, maxShade: 12, inkW: 1.8, inkHeavy: 3.8, hatch: false, k: 0.8 }); clodsAt(f, G.strew(f, o.map(q => lerp([420, 764], q, 0.86)), 15).sort((p, q) => p[1] - q[1]).map(p => [p[0], p[1] + 3, rnd(f, 7, 10) + (p[1] - 716) * 0.06])); }
@@ -130,7 +130,7 @@ function build() {
   f.bone('upperarm_n'); { const p = lp(SN, EN, 0.62, 6); B.hole(f, p[0], p[1], 6.5); }
   const T = B.bare(f, EN, WN, [27, 31, 23, 16], sk, 'forearm_n', tn, { cu: 0.22, in: T => { F3.marbling(f, T.on(0.32, 0.1), 0.1, 26, '#3f4c44', 2); FL(T.band(0.82, 1, 1, -1), '#4d5450', 0.4); } });
   B.blister(f, T.on(0.5, 0.5), 5, sk); B.blister(f, T.on(0.62, 0.2), 3.6, sk);
-  f.bone('hand_n'); require('./kit_poseA').clasp(f, CN, sa + Math.PI, WN, 54, 8, sk, { wrist: 17 });
+  f.bone('hand_n'); require('./kit_fist').aside(f, () => require('./kit_fist').grasp(f, WN, CN, sa, 49, { h: '#ecedde', l: sk.l, b: sk.c, s: sk.d, d: sk.dd }, { side: 'l', el: EN, wr: 0.31, name: 'digger n' }), () => require('./kit_poseA').clasp(f, CN, sa + Math.PI, WN, 54, 8, sk, { wrist: 17 }));
   // the ground heaved up round the blade stays where it is when the spade comes out
   f.bone('root'); clodsAt(f, [[438, 784, 15], [516, 786, 17], [462, 790, 14], [494, 791, 15], [418, 790, 10], [540, 790, 10], [478, 794, 12]]);
   return W3.tidy(f);

@@ -79,7 +79,7 @@ function steamWraith() {
   armC(SN, EN, WN, [54, 36, 22], C, ['upperarm_n', 'forearm_n'], 30, (a, b) => { split2(f, [a(0.62, 0.2), a(0.84, 0.1), b(0.06, 0.3), b(0.3, 0.2)], 3, { glowOp: 0.2, lipCol: '#ffffff' }); });
   f.bone('upperarm_n'); veil(f, [[[286, 316], [262, 296], [236, 296], [212, 280], [196, 246], [204, 210]], [[256, 356], [234, 338], [212, 332], [190, 304], [174, 262], [180, 220]]], T1, { n: 26, w: 8, wave: 6, fade: [0.35, 0.5] });
   f.bone('forearm_n'); run(add(lerp(EN, WN, 0.12), [2, 18]), 30, 3.2); run(add(lerp(EN, WN, 0.55), [0, 14]), 20, 2.6);
-  f.bone('hand_n'); hand(f, WN, -0.2, 88, C, { relief: {}, palm: true, flip: false, spread: 0.2, curls: [0.34, 0.3, 0.26, 0.3], cdir: -1, thumb: [-0.9, 0.3], sq: 0.72 }); run([434, 384], 26, 2.8); run([472, 366], 18, 2.2);
+  f.bone('hand_n'); require('./kit_fist').openPalm(f, WN, -0.2, 88, C, { relief: {}, flip: true, spread: 0.2, curls: [0.34, 0.3, 0.26, 0.3], cdir: -1, thumb: [-0.9, 0.3], sq: 0.72 }); run([434, 384], 26, 2.8); run([472, 366], 18, 2.2);
 
   // ---- the head: neck strained, face scalded, lids sealed, hair gone up in steam
   f.bone('head');
