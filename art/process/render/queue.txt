@@ -6,5 +6,7 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd rxA3 python3 tools/art/items3d/four.py /tmp/shots/rxA3 --px 2.6 rx_thunder_whale rx_last_prize rx_wind_seller rx_drowned_king
-cmd rxA4 python3 tools/art/items3d/four.py /tmp/shots/rxA4 --px 2.6 rx_anvil_titan rx_crucible rx_storm_catcher
+cmd t_a bash art/process/render/tests.sh a 240 abbey_test card_test gate3_test map_test map_ways_test shape_test paths_test unlocks_test starter_decks_test new_cards_test audit_cards_test map_back_test road_test playdata_test tenacity_test abandon_test
+cmd t_b bash art/process/render/tests.sh b 240 phase_enrage_test review_fixes_test delay_test rules_small_test save_backup_test hand_hover_test settings_test key_walk_test tips_test events_test fight_load_test relics_test relics2_test prime_test kept_test pay_test
+cmd t_c bash art/process/render/tests.sh c 240 burn_test layer2_cards_test offer_ui_test audio_test stops_test ruler_spoils_test album_test flow_test feel_test phase1_test basic_swap_test press_on_test callings_test saints_test lent_test fit_test table_view_test table_shops_test hand_things_test
+cmd vials_e SHOTS=1 bash art/process/render/look.sh script tests/vials_shot.gd three crowd worst
