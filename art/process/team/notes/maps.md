@@ -62,8 +62,10 @@ The eleven corners were only checked at three points each, not over a whole map.
 Cole: the Rotmire had too much stitching (now six leaves, sixteen before); all maps reviewed (`notes/maps_review.md`). All fifteen drawn again.
 - **Gate:** `tools/art/maps/check.py` (noise 6, lines 5 %, unscouted road 3 : 1; the Rime's weave may have noise 13). Before: 6 of 15 passed. Now all. And `tests/map_ways_test.gd`.
 - **Where you stand** is a lit lantern in its own amber (`marks/here.webp`), never an ink of the map or the red of a choice. Nothing moves there, so reduced motion loses nothing.
-- **Roads** bend round rooms (`WorldMap._round`: 52 units clear, less on the Long Road, where all marks are drawn at 0.78) and stop at the name's band.
-- **Rulers** in three tones of the map's ink (`map_figure.gdshader`; where dark ends and light begins for each is measured by table.py), the Cold Star cut to the star with rays.
+- **Roads** bend round rooms (`WorldMap._round`: 52 units clear, less on the Long Road, where all marks are drawn at 0.78).
+- **Rulers** are cut as engravings in three tones (`tools/art/maps/rulers.py` -> `assets/art/map/rulers`), inked like the marks; a new ruler needs one run of it.
+- **The last road** comes to the throne in one soft curve beside the name or the picture (`WorldMap._to_seat`); long names go in two lines.
+- On dark maps only the lantern burns, on a dark disc (`here_dark.webp`).
 - No false roads left: railway, galleries, cart roads, midrib and long cracks are gone from the room field. One landmark left, another right.
 - Taken out: a gibbet (Coast) and a tree hung with things (Rotmire): in silhouette they read as a hanging.
 - Table things turned to show what they are: branding iron with its mark in the cloth, a pick for the lamp, a strigil from the side, a towel with folds, a knife with its blade on the leaf.

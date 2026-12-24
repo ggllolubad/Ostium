@@ -7,9 +7,8 @@ extends RefCounted
 
 const DIR := "res://assets/art/map/worlds/"
 const MARKS := "res://assets/art/map/marks/"
-const MARK_IDS := ["start", "combat", "elite", "event", "merchant", "shrine", "camp", "hidden", "waypoint", "boss", "compass", "here", "cloud1", "cloud2", "cloud3", "blot1", "blot2", "blot3", "rub", "stroke"]
-## Rulers of whom only a part is drawn on the map (a share of the picture): the Cold Star, without the camp under it, and with rays.
-const CROP := {"cold_star": Rect2(0.045, 0.079, 0.895, 0.69)}
+const MARK_IDS := ["start", "combat", "elite", "event", "merchant", "shrine", "camp", "hidden", "waypoint", "boss", "compass", "here", "here_dark", "cloud1", "cloud2", "cloud3", "blot1", "blot2", "blot3", "rub", "stroke"]
+const RULERS := "res://assets/art/map/rulers/"      # each as a small engraving (tools/art/maps/rulers.py), inked like the marks
 const TABLE := Rect2(-400, -120, 2400, 1240)
 
 static var _data := {}
@@ -43,6 +42,8 @@ static func paths(wk: String) -> Array:
 			out += [MARKS + "film.webp", MARKS + "when.webp", MARKS + "rag.webp"]
 	for m in MARK_IDS:
 		out.append(MARKS + m + ".webp")
+	if ResourceLoader.exists(RULERS + String(Run.r.get("commission", "")) + ".webp"):
+		out.append(RULERS + String(Run.r.commission) + ".webp")
 	return out
 
 ## Asked for on a loader thread when a descent begins or is taken up again, and once more (at no cost) as each fight ends.
@@ -97,20 +98,13 @@ static func burn_x(line: Array, y: float) -> float:
 			return lerpf(line[i][1], line[i + 1][1], clampf(inverse_lerp(line[i][0], line[i + 1][0], y), 0.0, 1.0))
 	return line[line.size() - 1][1]
 
-static func _mat(k: Dictionary, figure := "") -> ShaderMaterial:
-	var id := "%s%s" % [k.ink + k.fill + k.red, figure]
+static func _mat(k: Dictionary) -> ShaderMaterial:
+	var id: String = k.ink + k.fill + k.red
 	if not _mats.has(id):
 		var m := ShaderMaterial.new()
-		m.shader = load("res://shaders/map_figure.gdshader" if figure != "" else "res://shaders/map_mark.gdshader")
-		m.set_shader_parameter("ink", Color(k.ink))
-		if figure != "":
-			m.set_shader_parameter("wash", Color(k.fill).lerp(Color(k.wash), 0.25))
-			var tones: Array = (data().get("rulers", {}) as Dictionary).get(figure, [0.13, 0.34])
-			m.set_shader_parameter("low", float(tones[0]))
-			m.set_shader_parameter("high", float(tones[1]))
-		else:
-			for q in ["fill", "red", "wash"]:
-				m.set_shader_parameter(q, Color(k[q]))
+		m.shader = load("res://shaders/map_mark.gdshader")
+		for q in ["ink", "fill", "red", "wash"]:
+			m.set_shader_parameter(q, Color(k[q]))
 		_mats[id] = m
 	return _mats[id]
 
@@ -142,36 +136,74 @@ static func _mark(parent: Node, id: String, c: Vector2, px: float, k: Dictionary
 	t.material = _mat(k)
 	return t
 
-static func _word(ui, text: String, r: Rect2, fs: int, k: Dictionary, parent: Node) -> Label:
-	# a long name breaks where its two lines come out most alike
-	var f: FontFile = UiStyle.font_sc
-	var wide := func(s: String) -> float: return f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+## A name under its room: in two lines where it is long, broken where they come out most alike.
+const NAME_FS := 18
+static func _wide(s: String) -> float:
+	return (UiStyle.font_sc as Font).get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_FS).x
+
+static func _lines(text: String) -> Array:
 	var lines := [text]
-	if wide.call(text) > r.size.x - 8.0:
+	if _wide(text) > 124.0:
 		var words := text.split(" ")
 		for i in range(1, words.size()):
 			var two := [" ".join(words.slice(0, i)), " ".join(words.slice(i))]
-			if lines.size() == 1 or maxf(wide.call(two[0]), wide.call(two[1])) < maxf(wide.call(lines[0]), wide.call(lines[1])):
+			if lines.size() == 1 or maxf(_wide(two[0]), _wide(two[1])) < maxf(_wide(lines[0]), _wide(lines[1])):
 				lines = two
-	var l: Label = ui._lbl("\n".join(lines), r.position, r.size, fs, f, Color(k.fill), parent)
+	return lines
+
+static func _word(ui, text: String, r: Rect2, k: Dictionary, parent: Node) -> void:
+	var lines := _lines(text)
+	var l: Label = ui._lbl("\n".join(lines), r.position, r.size, NAME_FS, UiStyle.font_sc, Color(k.fill), parent)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	# words get lost on cloth, leaf and stone: they are lettered light on a stroke of the map's own ink, a stroke a line
-	l.add_theme_color_override("font_color", Color(k.fill))
 	for i in lines.size():
-		var w: float = wide.call(lines[i]) + 34.0
+		var w := _wide(lines[i]) + 34.0
 		var h: float = l.get_line_height()
 		var st := _pic(parent, tex(MARKS + "stroke.webp"), Rect2(r.position + Vector2((r.size.x - w) / 2.0, i * h + 1.0), Vector2(w, h - 1.0)), Color(Color(k.ink), 0.92))
 		parent.move_child(st, l.get_index())
-	return l
 
-## Where a name is lettered under its room.
-static func _name_box(c: Vector2, nodes: Dictionary) -> Rect2:
-	var r := Rect2(c + Vector2(-85, 50), Vector2(170, 44))
-	for id in nodes:      # a room of the column before may lie level with it: the name makes way
-		if r.grow(24.0).has_point(place(nodes[id])):
-			r.position.x += 28.0
-			break
+static func name_of(n: Dictionary) -> String:
+	if n.type == "boss":
+		var ruler := String(Run.r.get("commission", ""))
+		return Data.ENEMIES[ruler].name if ruler != "" and Data.ENEMIES.has(ruler) else "The ruler"
+	return String(n.get("final_name", "")) if n.get("final", false) else ""
+
+## The column before stands close: is there a room of it between y0 and y1, and where does its right side end?
+static func _beside(id: String, nodes: Dictionary, y0: float, y1: float) -> float:
+	var c := place(nodes[id])
+	var x := -1.0
+	for o in nodes:
+		var q := place(nodes[o])
+		if o != id and q.x < c.x and q.x > c.x - 170.0 and q.y > y0 and q.y < y1:
+			x = maxf(x, q.x + 30.0 * crowd())
+	return x
+
+## Whether a road comes up (or down) to this room past another of the column before; the name (or the picture) then leaves it a lane.
+static func _lane(id: String, nodes: Dictionary, down: bool) -> bool:
+	var c := place(nodes[id])
+	for o in nodes:
+		var q := place(nodes[o])
+		if (nodes[o].links as Array).has(id) and (q.y > c.y + 60.0 if down else q.y < c.y - 60.0):
+			if _beside(id, nodes, c.y + 24.0 if down else q.y + 30.0, q.y - 30.0 if down else c.y - 24.0) > 0.0:
+				return true
+	return false
+
+## Where the last room's name is lettered, under it.
+static func name_box(id: String, nodes: Dictionary) -> Rect2:
+	var c := place(nodes[id])
+	var lines := _lines(name_of(nodes[id]))
+	var half := 0.0
+	for s in lines:
+		half = maxf(half, _wide(s) / 2.0 + 17.0)
+	var r := Rect2(c + Vector2(-half, 49), Vector2(half * 2.0, 23.0 * lines.size()))
+	var x := _beside(id, nodes, r.position.y - 26.0, r.end.y + 26.0)
+	r.position.x = clampf(maxf(x, x + 24.0 if _lane(id, nodes, true) and x > 0.0 else r.position.x), r.position.x, maxf(r.position.x, 1562.0 - r.size.x))
 	return r
+
+## Where the ruler's picture is drawn, over its room.
+static func pic_box(id: String, nodes: Dictionary) -> Rect2:
+	return Rect2(place(nodes[id]) + Vector2(-51 if _lane(id, nodes, false) else -65, -182), Vector2(130, 130))
 
 static func rect(a: Array) -> Rect2:
 	return Rect2(a[0], a[1], a[2], a[3])
@@ -182,6 +214,11 @@ static func place(n: Dictionary) -> Vector2:
 ## How much smaller the marks are where the columns stand close (the Long Road's twenty), so that no room touches the next.
 static func crowd() -> float:
 	return clampf(1300.0 / (Run.layers() - 1) / 90.0, 0.78, 1.0)
+
+## Whether the ground at a place is dark: the half of the Rime that burnt is.
+static func lies_dark(wk: String, p: Vector2) -> bool:
+	var d := of(wk)
+	return not bool(d.light) or (d.has("burn") and p.x > burn_x(d.burn, p.y))
 
 ## Everything that lies on the table for this world, in `chart`; `ui` is the run's screen (RunUI), which keeps the pen's progress.
 static func lay(ui, chart: Control, wk: String, fresh: bool) -> void:
@@ -196,7 +233,8 @@ static func lay(ui, chart: Control, wk: String, fresh: bool) -> void:
 		var n: Dictionary = nodes[id]
 		var c := place(n)
 		var known: bool = n.revealed or n.visited
-		_at(chart, "rub", c, ((160.0 if nexts.has(id) else 140.0) if known else 112.0) * crowd(), Color(Color(inks(wk, c).rub), 0.88 if known else 0.62))
+		var pale := 0.36 if lies_dark(wk, c) else 0.20
+		_at(chart, "rub", c, ((160.0 if nexts.has(id) else 140.0) if known else 112.0) * crowd(), Color((inks(wk, c) if known else road_inks(wk, c)).rub, 0.88 if known else pale))
 	# a warm light under the rooms one may enter now, slowly breathing
 	var glow := Control.new()
 	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -206,7 +244,8 @@ static func lay(ui, chart: Control, wk: String, fresh: bool) -> void:
 		var k := inks(wk, c)
 		_at(glow, "rub", c, 182.0 * crowd(), Color(Color(k.red).lerp(Color("d08a40"), 0.35), 0.46))
 	if nodes.has(at):      # and the light of the company's lantern where it stands
-		_at(glow, "rub", place(nodes[at]), 216.0 * crowd(), Color(1.0, 0.76, 0.30, 0.62))
+		var night := lies_dark(wk, place(nodes[at]))
+		_at(glow, "rub", place(nodes[at]), (170.0 if night else 190.0) * crowd(), Color(1.0, 0.76, 0.30, 0.28 if night else 0.55))
 	if not UiStyle.reduced_motion():
 		var br := glow.create_tween().set_loops()
 		br.tween_property(glow, "modulate:a", 0.45, 1.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -318,7 +357,15 @@ static func way(ui, nodes: Dictionary, a: String, b: String) -> PackedVector2Arr
 	var n: Dictionary = nodes[a]
 	var m: Dictionary = nodes[b]
 	var known: bool = (n.revealed or n.visited) and (m.revealed or m.visited)
-	return _round(ui._road(place(n), place(m), a + b, (44.0 if known else 32.0) * crowd(), 15.0), nodes, a, b)
+	var clear := (44.0 if known else 32.0) * crowd()
+	var p := _round(ui._road(place(n), place(m), a + b, clear, 15.0), nodes, a, b)
+	if (m.revealed or m.visited) and (m.type == "boss" or m.get("final", false)):
+		var word := name_box(b, nodes).grow(5.0)
+		var pic := pic_box(b, nodes).grow(3.0)
+		for q in p:
+			if word.has_point(q) or (m.type == "boss" and pic.has_point(q)):
+				return _to_seat(ui, nodes, a, b, clear)
+	return p
 
 ## A road goes round any room it does not lead to, and stops short of a name; else it would tell the company a wrong way.
 ## Where the columns stand close (the long road of two worlds) there is less room to give, so it asks for less.
@@ -336,11 +383,51 @@ static func _round(line: PackedVector2Array, nodes: Dictionary, a: String, b: St
 				best = p
 			if free >= berth - 4.0:
 				break
-	for id in [a, b]:
-		var m: Dictionary = nodes[id]
-		if (m.revealed or m.visited) and (m.type == "boss" or m.get("final", false)):
-			best = _short_of(best, _name_box(place(m), nodes).grow(10.0), id == a)
 	return best
+
+## The last road: one soft curve that comes up beside the name, or down beside the picture, and into the room from its left.
+static func _to_seat(ui, nodes: Dictionary, a: String, b: String, clear: float) -> PackedVector2Array:
+	var from := place(nodes[a])
+	var c := place(nodes[b])
+	var down := from.y > c.y
+	var box := name_box(b, nodes) if down else pic_box(b, nodes)
+	var s := 1.0 if down else -1.0
+	var gap := _beside(b, nodes, c.y + 24.0 if down else from.y + 30.0, from.y - 30.0 if down else c.y - 24.0)
+	var lane := box.position.x - 9.0 if gap < 0.0 else maxf((gap + box.position.x) / 2.0, box.position.x - 14.0)
+	var end := c + Vector2(-44.0 * crowd(), 14.0 * s)
+	var line := PackedVector2Array()
+	var best := -1.0
+	for soon in [Vector2(3.0, 0.45), Vector2(14.0, 0.22), Vector2(34.0, 0.08), Vector2(60.0, 0.04)]:      # how early it swings out from the room it leaves
+		for by in [0.0, -4.0, 4.0, -8.0, 8.0, -13.0, 13.0, -18.0, 18.0, 24.0, -24.0]:
+			var p1 := Vector2(lane + by + soon.x, lerpf(from.y, c.y, soon.y))
+			var p2 := Vector2(lane + by - 3.0, c.y + 24.0 * s)
+			var fine := PackedVector2Array()
+			var over := 0
+			for i in 61:
+				var q := from.bezier_interpolate(p1, p2, end, i / 60.0)
+				if q.distance_to(from) >= clear:
+					fine.append(q)
+					over += int(box.grow(3.0).has_point(q))
+			var good := minf(_nearest(fine, nodes, a, b), 40.0 * crowd()) - 4.0 * over
+			if line.is_empty() or good > best + 0.5:
+				best = good
+				line = fine
+			if best >= 40.0 * crowd() - 0.5:
+				break
+		if best >= 40.0 * crowd() - 0.5:
+			break
+	# the hand sets it down in short steps
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(a + b)
+	var out := PackedVector2Array()
+	var acc := 99.0
+	for i in line.size():
+		if i > 0:
+			acc += line[i].distance_to(line[i - 1])
+		if acc >= 13.0 or i == line.size() - 1:
+			out.append(line[i] + Vector2(rng.randf_range(-0.8, 0.8), rng.randf_range(-0.8, 0.8)))
+			acc = 0.0
+	return out
 
 static func _nearest(p: PackedVector2Array, nodes: Dictionary, a: String, b: String) -> float:
 	var d := 9999.0
@@ -378,36 +465,6 @@ static func _bend(p: PackedVector2Array, nodes: Dictionary, a: String, b: String
 		if not moved:
 			break
 	return p
-
-## Cut where it meets the name; a road that would be all but lost goes up beside it.
-static func _short_of(p: PackedVector2Array, box: Rect2, leaves: bool) -> PackedVector2Array:
-	if leaves:
-		p.reverse()
-	var out := PackedVector2Array()
-	var long := 0.0
-	for i in p.size():
-		if box.has_point(p[i]):
-			break
-		if i > 0:
-			long += p[i].distance_to(p[i - 1])
-		out.append(p[i])
-	if out.size() < p.size() and long < 24.0:
-		out = PackedVector2Array()
-		for q in p:
-			out.append(Vector2(box.position.x - 1.0, q.y) if box.has_point(q) else q)
-		for turn in 2:      # its corner taken off
-			var soft := PackedVector2Array([out[0]])
-			for i in out.size() - 1:
-				soft.append(out[i].lerp(out[i + 1], 0.16))
-				soft.append(out[i].lerp(out[i + 1], 0.84))
-			soft.append(out[out.size() - 1])
-			out = soft
-		for i in out.size():
-			if box.grow(-9.0).has_point(out[i]):
-				out[i].x = box.position.x + 9.0
-	if leaves:
-		out.reverse()
-	return out
 
 static func _solid(cv: Control, wk: String, p: PackedVector2Array) -> void:
 	var from := 0
@@ -449,34 +506,15 @@ static func _room(ui, chart: Control, wk: String, id: String, n: Dictionary, nex
 	chart.add_child(b)
 	if id == at:      # its lantern, lit, in colours no other mark has; the room's own sign waits beneath
 		b.modulate.a = 0.0
-		_at(chart, "here", c, 118.0 * crowd())
+		_at(chart, "here_dark" if lies_dark(wk, c) else "here", c, 98.0 * crowd())
 	if known and n.get("final", false):
-		_word(ui, String(n.final_name), _name_box(c, Run.r.map.nodes), 18, k, chart)
+		_word(ui, name_of(n), name_box(id, Run.r.map.nodes), k, chart)
 	if n.type == "boss" and known:
-		var fp := "res://assets/art/rigs_li/%s/full.webp" % ruler
-		if ruler != "" and ResourceLoader.exists(fp):
-			_at(chart, "rub", c + Vector2(0, -112), 176, Color(Color(k.rub), 0.72))
-			var pic: Texture2D = load(fp)
-			if CROP.has(ruler):
-				var part := AtlasTexture.new()
-				part.atlas = pic
-				part.region = Rect2(pic.get_size() * (CROP[ruler] as Rect2).position, pic.get_size() * (CROP[ruler] as Rect2).size)
-				pic = part
-			var fig := _pic(chart, pic, Rect2(c + Vector2(-65, -182), Vector2(130, 130)).grow(26.0 if CROP.has(ruler) else 0.0))
-			if CROP.has(ruler):
-				fig.position.y -= 14.0
-				var rays := Control.new()
-				rays.position = fig.position + fig.size / 2.0
-				rays.mouse_filter = Control.MOUSE_FILTER_IGNORE
-				rays.draw.connect(func():
-					for i in 26:
-						var a := i / 26.0 * TAU + sin(i * 7.3) * 0.05
-						var u := Vector2(cos(a), sin(a))
-						rays.draw_colored_polygon(PackedVector2Array([u.rotated(-0.045) * 64.0, u.rotated(0.045) * 64.0, u * (80.0 + 13.0 * absf(sin(i * 2.1)))]), Color(k.ink)))
-				chart.add_child(rays)
-			fig.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			fig.material = _mat(k, ruler)
-		_word(ui, Data.ENEMIES[ruler].name if ruler != "" and Data.ENEMIES.has(ruler) else "The ruler", _name_box(c, Run.r.map.nodes), 18, k, chart)
+		if ruler != "" and ResourceLoader.exists(RULERS + ruler + ".webp"):
+			var box := pic_box(id, Run.r.map.nodes)
+			_at(chart, "rub", box.get_center(), 176, Color(Color(k.rub), 0.5))
+			_pic(chart, tex(RULERS + ruler + ".webp"), box).material = _mat(k)
+		_word(ui, name_of(n), name_box(id, Run.r.map.nodes), k, chart)
 
 ## The key along the foot: every sign as it stands on the map, on its own small blot.
 static func _key(ui, chart: Control, wk: String) -> void:

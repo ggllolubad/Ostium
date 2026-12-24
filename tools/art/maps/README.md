@@ -5,8 +5,9 @@ What each is made of and why: art/process/team/notes/maps.md. In the game: scrip
     python3 build.py 2.4 <world|all>     assets/art/map/worlds/<world>.webp: the lit sheet with its shadow on clear ground, and <world>.json, its place on the stage (x y w h)
     python3 things.py <world|all>        <world>_0.webp and _1.webp: the two things that hold it down, things_<world>.json their places (the abbey rooms' pen: art/abbey_mock/ink3)
     python3 marks.py                     assets/art/map/marks: the rooms' marks as tones, inked by map_mark.gdshader; clouds, blots, rubbed ground
+    python3 rulers.py [id ...]           assets/art/map/rulers: every ruler cut as an engraving in three tones, from its own picture; run it for a new ruler
     python3 backs.py                     the undersides (rolls, the turned panels) and the dust, steam and frost that is wiped away
-    python3 table.py                     data/world_maps.json: inks, places, how each opens, the rulers' tones
+    python3 table.py                     data/world_maps.json: inks, places, how each opens
     python3 check.py [world ...]         MAY IT SHIP? the reviewer's limits: noise <= 6, lines <= 5 %, an unscouted road >= 3 : 1. Run it on every map that changes
 
 2.4 px a stage unit is a 4K window. Draw on GitHub: `render 'cmd maps-x cd tools/art/maps && python3 build.py 2.4 mire baths'`.

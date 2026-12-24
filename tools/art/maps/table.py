@@ -25,10 +25,4 @@ for w, p in P.items():
             os.remove(q)
             if k == 'things': d[k] = [[r[0] + a, r[1] + b, r[2], r[3]] for r, (a, b) in zip(d[k], SHIFT.get(w, [(0, 0)] * 2))]
     out['worlds'][w] = d
-# where each ruler's darks end and lights begin, so that every one comes out in three tones of ink (map_figure.gdshader)
-import numpy as np; from PIL import Image; R = os.path.dirname(F) + '/../'; out['rulers'] = {}
-for w, v in json.load(open(R + 'data/worlds.json')).get('worlds', json.load(open(R + 'data/worlds.json'))).items():
-    for b in (v.get('bosses') or []) if isinstance(v, dict) else []:
-        q = R + f'assets/art/rigs_li/{b}/full.webp'
-        if os.path.exists(q): im = Image.open(q).convert('RGBA'); im.thumbnail((300, 300)); z = np.asarray(im).astype(float) / 255; g = (z[..., :3] @ [.3, .59, .11])[z[..., 3] > .6]; lo, hi = max(.06, np.percentile(g, 34)), np.percentile(g, 72); out['rulers'][b] = [round(float(lo), 3), round(float(max(hi, lo + .05)), 3)]
 json.dump(out, open(F, 'w'), indent=1); print(len(out['worlds']), [w for w, d in out['worlds'].items() if not d['rect'] or len(d['things']) != 2])
