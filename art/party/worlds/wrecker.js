@@ -55,7 +55,7 @@ function wrecker() {
   // the arm that carries it: burnt
   f.bone('forearm_n'); const u = Math.atan2(J.EN[1] - J.WN[1], J.EN[0] - J.WN[0]);
   { const n = [Math.sin(u), -Math.cos(u)], w = (t, k) => add(lerp(J.WN, J.EN, t), mul(n, k)), reg = [w(-0.05, -17), w(0.4, -24), w(0.72, -24), w(0.72, 24), w(0.4, 24), w(-0.05, 17)].map(p => [...p, 1]); clipDraw(f, reg, () => { fern(f, w(0.08, 2), u, 92, 2.7, { depth: 2, lop: 0.4 }); fern(f, w(0.0, -6), u + 0.24, 46, 2, { depth: 1, lop: 0.4 }); fern(f, w(0.02, 8), u - 0.2, 52, 2, { depth: 1, lop: 0.4 }); f.flat([w(-0.1, -30), w(0.3, -30), w(0.66, -30), w(0.6, -17), w(0.3, -14), w(-0.1, -8)], A.LAMP.mid, { op: 0.4 }); }); }
-  f.bone('hand_n'); require('./kit_fist').regrasp(f, [J.WN, grip, 0.1, 47, { lk: 1.12, thumb: false }], J.WN, grip, 0.1, 46, sk5(C.skin), { side: 'l', el: J.EN, name: 'wrecker n', lo: 0.2, near: 0.5, lk: 1.12 });
+  f.bone('hand_n'); require('./kit_fist').regrasp(f, [J.WN, grip, 0.1, 47, { lk: 1.12, thumb: false }], J.WN, grip, 0.1, 46, sk5(C.skin), { side: 'l', el: J.EN, name: 'wrecker n', lo: 0.14, near: 0.4, lk: 1.12 });
   f.bone('hand_f'); require('./kit_fist').regrasp(f, [J.WF, add(J.WF, [-3, -17]), cA + Math.PI, 45, { lk: 1.08, thumb: false }], J.WF, add(J.WF, [-3, -17]), cA, 44, sk5(dim(C.skin, 0.16)), { side: 'r', view: 'palm', el: J.EF, name: 'wrecker f', lk: 1.08 });
   return A.tidy(f);
 }

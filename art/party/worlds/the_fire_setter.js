@@ -27,7 +27,7 @@ function fireSetter() {
     // the water, frozen as it slopped over the lip
     G.form(F([[-wT - 2, 0], [-26, -11], [0, -14], [26, -11], [wT + 2, 0], [wT + 7, 14], [wT + 3, 34], [wT - 3, 20], [30, 14], [24, 34], [16, 50], [11, 26], [-4, 12], [-16, 26], [-22, 12], [-36, 10]]), [el(F([[0, 0]])[0], 52, 18, 12), cap(F([[14, 6], [17, 46]]), [9, 4], 1), cap(F([[wT, 2], [wT + 3, 30]]), [7, 3], 1), cap(F([[-15, 4], [-16, 24]]), [6, 3], 1)], T.ICE, { cast: true }); f.flat(F([[-30, -3], [-8, -9], [20, -7], [6, -2], [-14, 1]]), '#ffffff', { op: 0.7 }); Q.icicles(f, [F([[-wB, L + 2]])[0], F([[0, L + 9]])[0], F([[wB, L + 2]])[0]].sort((a, b) => a[0] - b[0]), 5, 10, 30);
     for (const x of [-44, 44]) { const c = F([[x, 7]])[0]; G.form([add(c, [-7, -8]), add(c, [7, -8]), add(c, [6, 9]), add(c, [-6, 9])], [el(c, 9, 11, 7)], T.IRON, {}); f.rivet(add(c, [0, 2]), 2, '#d6d3ca'); } }
-  f.bone('hand_f'); require('./kit_fist').regrasp(f, [WF, add(WF, [-5, 12]), Math.PI + 0.42, 38, { lk: 1.1, thumb: true, flip: false }], WF, add(WF, [-5, 12]), 0.42, 37, CI, { side: 'r', view: 'palm', el: EF, name: 'setter f', lk: 1.1 });
+  f.bone('hand_f'); require('./kit_fist').regrasp(f, [WF, add(WF, [-5, 12]), Math.PI + 0.42, 38, { lk: 1.1, thumb: true, flip: false }], WF, add(WF, [-5, 12]), 0.42, 37, CI, { side: 'r', view: 'palm', el: EF, name: 'setter f', mouth: [[213.4, 531.3], [180.2, 517.1]], lk: 1.1 });
 
   // ---- legs: the far one forward and light, the near one taking the weight
   const icy = a => { Q.icicles(f, [a.V(0.06, -24), a.V(0.02, 10)].sort((p, q) => p[0] - q[0]), 3, 10, 26); };

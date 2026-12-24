@@ -100,7 +100,7 @@ function maiden() {
     G.form([q(-14, 0), q(-2, -7), q(16, -7.5), q(16, 7.5), q(-2, 7)], [cap([q(-12, 0), q(16, 0)], [6, 9])], T.IRON, { dark: 0.3 });
     const T0 = L - 6; flake(f, [q(T0, -7), q(T0 + 18, -12), q(T0 + 44, -14), q(T0 + 76, -8), q(T0 + 104, 2), q(T0 + 72, 11), q(T0 + 42, 13), q(T0 + 16, 10), q(T0, 6)], { s: 50, ridge: q(T0 + 50, 1), glint: 1, ink: 2.8 }); f.line([q(T0 + 8, 0), q(T0 + 50, 1), q(T0 + 100, 2)], 1.6, OB[5], { op: 0.8 }); split2(f, [q(T0 + 14, 4), q(T0 + 30, 6), q(T0 + 48, 4)], 2.4, { glowOp: 0.35 });
     for (let i = 0; i < 6; i++) G.strap([q(T0 - 18 + i * 5, -7), q(T0 - 15 + i * 5, 7)], 3.4, ['#e0cfa8', '#b9a47c', '#8a7654', '#574930', '#2a2318']); G.hoar([q(T0 - 60, -6), q(T0 - 26, -7)], 7, [0, 1]); Q.icicles(f, [q(T0 - 70, 6), q(T0 - 40, 6)], 2, 7, 16);
-    f.bone('hand_n'); const c = q(E.len(sub(WN, A)) + 14, 0); require('./kit_fist').regrasp(f, [WN, c, Math.atan2(-d[1], -d[0]), 42, { lk: 1.2 }], WN, c, Math.atan2(-d[1], -d[0]), 41, SC, { side: 'l', auto: true, el: EN, name: 'maiden n', lk: 1.2, over: (dd, F) => { G.cut(F([[-0.2, -0.3]])[0], F([[0.1, -0.2]])[0], 1.4); } }); }
+    f.bone('hand_n'); const c = q(E.len(sub(WN, A)) + 14, 0); require('./kit_fist').regrasp(f, [WN, c, Math.atan2(-d[1], -d[0]), 42, { lk: 1.2 }], WN, c, Math.atan2(-d[1], -d[0]), 41, SC, { side: 'l', auto: true, el: EN, name: 'maiden n', mouth: [[267.7, 437.0], [236.1, 458.0]], lk: 1.2, over: (dd, F) => { G.cut(F([[-0.2, -0.3]])[0], F([[0.1, -0.2]])[0], 1.4); } }); }
   f.bone('root'); f.flat([[110, 790], [230, 785], [400, 785], [480, 790], [400, 797], [200, 797]], '#141a26', { op: 0.42 });
   return f;
 }

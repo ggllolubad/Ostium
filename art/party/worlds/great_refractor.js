@@ -137,7 +137,7 @@ function greatRefractor() {
   leg(HF_, KF, AF, 0.35, 'f');
   // far arm: up under the tube to the focusing collar
   split(f, () => man([[158, 392], [186, 378], [214, 396], [244, 414], [262, 412], [256, 392], [284, 388], [292, 430], [276, 460], [244, 460], [206, 440], [176, 420]], [{ p: [SF, EF], r: [24, 21], h: 1 }, { p: [EF, WF], r: [21, 16], h: 1 }, ...[[[232, 412], [240, 430], [234, 452]], [[252, 414], [262, 432], [262, 458]], [[262, 412], [276, 420], [290, 416]]].map((p, i) => ({ p, r: [4, 6, 4], h: 0.8, add: true, k: i % 2 ? -1 : 1 }))], T.slate.map(c => mix(c, '#141a24', 0.35)), p => p[0] < 176), [['upperarm_f', side(EF, norm(sub(SF, EF)), 22)], ['forearm_f', side(EF, norm(sub(WF, EF)), 22)]]);
-  f.bone('hand_f'); require('./kit_fist').regrasp(f, [[268, 394], [262, 366], -1.35, 32, { thumb: true }], [268, 394], [262, 366], -0.15, 32, SK, { side: 'r', view: 'palm', el: EF, name: 'refractor f', auto: true });
+  f.bone('hand_f'); require('./kit_fist').regrasp(f, [[268, 394], [262, 366], -1.35, 32, { thumb: true }], [268, 394], [262, 366], -0.15, 32, SK, { side: 'r', view: 'palm', el: EF, name: 'refractor f', mouth: [[290.3, 392.6], [253.7, 397.5]], auto: true });
   leg(HN, KN, AN, 0, 'n');
   // the coat: quilted, belted, split skirts; frost on the side the wind came from
   f.bone('torso');
@@ -163,7 +163,7 @@ function greatRefractor() {
   // near arm, down to the slow-motion rod
   split(f, () => man([[112, 404], [130, 382], [156, 384], [172, 408], [184, 446], [206, 472], [240, 474], [262, 478], [264, 512], [236, 518], [196, 524], [168, 512], [148, 480], [122, 440]], [{ p: [SN, EN], r: [31, 26], h: 1 }, { p: [EN, WN], r: [26, 18], h: 1 }, ...[[[156, 494], [176, 486], [194, 466]], [[166, 510], [188, 498], [206, 474]], [[146, 470], [164, 458], [182, 442]], [[222, 520], [228, 500], [226, 476]]].map((p, i) => ({ p, r: [4, 6, 4], h: 0.85, add: true, k: i % 2 ? -1 : 1 }))], T.slate, p => p[1] < 392 && p[0] < 165, { after: () => { for (let i = 0; i < 3; i++) f.line([[118 + i * 12, 426 + i * 26], [150 + i * 8, 420 + i * 24], [180 + i * 8, 412 + i * 24]], 2, T.slate[4], { op: 0.6 }); } }), [['upperarm_n', side(EN, norm(sub(SN, EN)), 27)], ['forearm_n', side(EN, norm(sub(WN, EN)), 27)]]);
   f.bone('forearm_n'); man([[248, 474], [270, 476], [272, 512], [250, 516]], [{ p: [[250, 495], [272, 494]], r: [21, 21], h: 1 }], T.black, null); ice([[180, 522], [240, 518]], 4, 12, 34); f.bone('upperarm_n'); hoar([[116, 420], [124, 392], [146, 382]], 14, [0.2, 1]);
-  f.bone('hand_n'); require('./kit_fist').regrasp(f, [[268, 494], [290, 494], 0.15 + Math.PI / 2, 33], [268, 494], [292, 494], 0.15 + Math.PI / 2, 33, SK, { side: 'l', el: EN, name: 'refractor n', auto: true });
+  f.bone('hand_n'); require('./kit_fist').regrasp(f, [[268, 494], [290, 494], 0.15 + Math.PI / 2, 33], [268, 494], [292, 494], 0.15 + Math.PI / 2, 33, SK, { side: 'l', el: EN, name: 'refractor n', mouth: [[270.4, 471.1], [273.9, 515.1]], auto: true });
 
   f.bone('root'); f.flat([[60, 1562], [300, 1554], [1000, 1552], [1240, 1558], [1330, 1568], [1000, 1580], [300, 1582], [40, 1574]], '#141a26', { op: 0.45 });
   return f;
