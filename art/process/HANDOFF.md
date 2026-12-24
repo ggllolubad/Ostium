@@ -29,7 +29,7 @@ end-of-fight scene changed since. The release gate does not run it: add it.
 | Hands of all characters | hands.md, hands_cause1.md, hands_cause2to4.md | Barrow Thane and five Baths foes mended, not graded; 16 A figures wait, then the B list |
 | Strip under the hands | fight_screen.md | in the game; look again by the reviewer; two questions for Cole |
 | **Trophies of slain rulers in the church** | trophies.md | new wish, he likes the idea: mockups and questions first |
-| **Inventory (the Company sheet), immersive** | inventory.md | new wish: it is all parchment and does not work well; ask him what bothers him, then mockups |
+| **Inventory (the Company sheet), immersive** | inventory.md | new wish: a spreadsheet of words on parchment; his complaints are in the note; mockups first |
 | Small art faults | | capstan_gang, skald, galvanic_beetle, pump_mule, rat_king (gap), powder_ogre, ship_breaker (shoulder), ships_galley (ice) |
 | 3D fighters | refs/trial3d, trial3d | held off by Cole for now ("would love to move toward this in the future") |
 | Before release | | blind review of all new screens, whole gate (`team/render 'look gate <name>'`), both renderers, then store pictures. Never checked here: a real graphics card, real Windows and Mac |
