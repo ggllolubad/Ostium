@@ -10,7 +10,7 @@ from multiprocessing import get_context
 from PIL import Image
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); sys.path[:0] = [os.path.join(R, 'art/abbey_mock/ink3'), os.path.join(R, 'tools/art/items3d')]
 from geo import *
-import geo, render, table_cam as tc, table_kit as tk, kit, shoot
+import geo, render, table_cam as tc, table_kit as tk, kit, shoot, spoils
 from kit import model, turned, split
 A = np.array; ARGS = sys.argv[1:]; opt = lambda k, d: (ARGS.pop(ARGS.index(k) + 1), ARGS.remove(k))[0] if k in ARGS else d
 PX = float(opt('--px', 2.0)); OUT = opt('--out', os.path.join(R, 'assets/art/camp/set')); os.makedirs(OUT, exist_ok=True)
