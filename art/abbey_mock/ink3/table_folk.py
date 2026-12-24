@@ -134,3 +134,19 @@ def foot(S, Q, h, side, w, l, skin, straps):
         for z, r in ((.112, .0205), (.050, .045)):
             a = np.linspace(-.15, np.pi + .15, 20); L.append(sweep(np.stack([np.cos(a) * (.049 if z > .1 else .039) * w, h + np.sin(a) * (.036 if z > .1 else .066), np.full(20, z * l) - .012 * np.sin(a)], 1), [(-1, -1), (1, -1), (1, 1), (-1, 1)], np.tile(A([[.0095, .0022]]), (20, 1)), up=(0, 1, 0)))
         S.add(Q(add(L)), 'leather', '#5a3a22', '#34200f', shine=.25)
+
+
+# ================================================================== what is worn on hands and arms
+def mitt(S, wrist, fwd, left=False, y=.8, c=('#6e6a62', '#46433e'), k=1.0, curl=.35, spread=1.0, bony=.6, fat=1.0, res=.0026):
+    """a knitted mitt over the same hand, open past the knuckles"""
+    F = A((fwd[0], 0, fwd[1]), float); F /= np.linalg.norm(F); X = np.cross((0, 1, 0), F) * (-1 if left else 1); h, J, T = hand_f(curl, spread, bony * .4, fat)
+    def f(p): d = h(p) - .0036 - .0011 * np.sin(p[..., 2] * 900) * np.sin(p[..., 0] * 900 + np.round(p[..., 2] * 286) * 1.57); rim = p[..., 2] - .108 - .004 * np.sin(p[..., 0] * 120) + np.clip(-p[..., 0] - .046, 0, 1) * 1.9; return smax(d, rim, .002)
+    m = sdf(f, (-.095, -.002, -.062), (.076, .068, .130), res).scale(k); S.add(m.place((wrist[0], y, wrist[1]), X, (0, 1, 0), F), 'cloth', *c, (0, 190, 0, .15), shine=.03)
+
+
+def sleeve(S, w, elbow, sh, c, seed=1, r=(.050, .072, .092), turnback=None, kind='cloth'):
+    """a wide sleeve from the wrist up, folded where the arm bends; turnback: the colour of its cuff"""
+    w, e, s_ = A(w, float), A(elbow, float), A(sh, float); P = smooth_path([w - (e - w) / np.linalg.norm(e - w) * .012, w + (e - w) * .5, e, e + (s_ - e) * .5, s_], 9); n = len(P); t = np.linspace(0, 1, n); R = np.interp(t, [0, .5, 1], r); a = np.linspace(0, 1, 36); d = np.gradient(P, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]; up = np.cross(np.cross(d, (0, 1, 0)), d); up /= np.maximum(np.linalg.norm(up, axis=1), 1e-6)[:, None]; si = np.cross(d, up)
+    def g(u, v): i = (v * (n - 1)).round().astype(int); an = u * TAU_; f = 1 + .045 * np.sin(v * 46 + 2.2 * np.sin(an + seed)) * np.clip(1.4 - np.abs(v - .45) * 2.2, .15, 1) + .05 * np.sin(an * 3 + seed + v * 5); q = P[i] + (up[i] * np.cos(an)[..., None] + si[i] * np.sin(an)[..., None]) * (R[i] * f)[..., None]; return q[..., 0], q[..., 1], q[..., 2]
+    S.add(thick(grid(g, 44, n, wrapu=True), .005), kind, *c, (0, 260, 0, .2), shine=.05)
+    if turnback: i = 0; an = np.linspace(0, TAU_, 30)[:-1]; o = np.stack([P[1] + (up[1] * np.cos(q) + si[1] * np.sin(q)) * R[1] * 1.02 for q in an]); S.add(sweep(o, [(-1, -1), (1, -1), (1.3, 0), (1, 1), (-1, 1)], [(.006, .021)] * len(an), closed=True, up=tuple(d[1])), 'cloth', *turnback, (0, 160, 0, .1), shine=.03)

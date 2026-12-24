@@ -1,0 +1,168 @@
+"""What every keeper's table is drawn with (2026-12-23; first made in table_smithy.py). A shop's own script says what stands there:
+    NAME, KEEPER, LAMPS, RM (its room script), TOP, SWAP, build(over, things, down) -> scene, mood(S, u), THINGS {name: maker of a kit.B}
+and ends with  table_shop.main(sys.modules[__name__], sys.argv[1:]).   Commands:
+    look t out.jpg [scale] [x0 y0 x1 y1]   a draft at the moment t of the way (0 the room, 1 the table)
+    still | room | move [first last] | things | items [ids]    the finals, on GitHub:  render 'cmd cel_still python3 art/abbey_mock/ink3/table_cellarium.py still'
+    flow | outline                          here, after the room; a minute and a second
+    keeper <dir>                            their place, lamps and light, for tests/keeper_still.gd (run it, put its two files beside the script as table_<shop>_keeper.webp/.json), then `room` and `move`
+The layout, the cameras and the light stand in assets/art/hub/tables/<shop>/table.json: the game reads the same file."""
+import json, os, sys
+import numpy as np
+from geo import *
+import base, bake, render, geo
+import table_cam as tc, table_kit as tk
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../../..')
+sys.path.insert(0, os.path.join(ROOT, 'tools/art/items3d'))
+import kit
+STEPS = 24
+
+
+class Table:
+    """the layout of one shop, and the way between its two cameras"""
+    def __init__(s, name):
+        s.out = os.path.join(ROOT, 'assets/art/hub/tables', name); s.lay = json.load(open(os.path.join(s.out, 'table.json'))); s.room, s.table = tc.Cam(**s.lay['room']), tc.Cam(**s.lay['camera']); s.top = s.lay['top']
+    def P(s, *q, y=None): return tk.lay(s.table, q, s.top if y is None else y)
+    def at(s, x, y, h=None): return s.P((x, y), y=h)[0]
+
+
+def solve(top, z0, z1, sy0, sy1, px, cx=0.0, zm=None, FL=1800):
+    """a camera that sees the near edge z0 of a table at stage height sy0, the far edge z1 at sy1, px stage px a metre in the middle"""
+    from scipy.optimize import least_squares
+    mk = lambda p: tc.Cam(cx=cx, cz=p[0], E=p[1], ph=p[2], FL=FL); zm = (z0 + z1) / 2 if zm is None else zm
+    e = lambda p: [mk(p).stage((cx, top, z0))[1] - sy0, mk(p).stage((cx, top, z1))[1] - sy1, mk(p).scale(np.array((cx, top, zm))) - px]
+    c = mk(least_squares(e, [z0 - 1.1, top + 2.2, .95]).x); return {k: round(float(v), 5) for k, v in c.items()}
+
+
+def middle(a, b):
+    """the camera half way, for the things' own pictures of the move"""
+    return {k: round(float(v), 6) for k, v in tc.between(tc.Cam(**a), tc.Cam(**b), .5).items()}
+
+
+def rect(x, y, w, h, rot=0.0):
+    c = A((x + w / 2, y + h / 2)); r = np.radians(rot); M = A([[np.cos(r), np.sin(r)], [-np.sin(r), np.cos(r)]]); return [tuple(c + A(q) @ M) for q in ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2))]
+
+
+def drop(S, x0, x1, y0, y1, z0, z1):
+    """takes away what stands wholly inside a box of the room"""
+    k = []
+    for t in S.meshes:
+        lo, hi = t[0].V.min(0), t[0].V.max(0)
+        if not ((lo > (x0, y0, z0)).all() and (hi < (x1, y1, z1)).all()): k.append(t)
+    S.meshes = k
+
+
+def put_in(S, b):
+    for m, kind, c1, c2, p, k in b.parts: S.add(m, kind, c1, c2, p, **k)
+    for p, c, k in b.lights: S.lamp(p, c, k, .012, 4)
+
+
+def room_scene(M, T, over):
+    """the shop's room as its own script builds it, seen from either camera"""
+    class Sc(tc.TableScene):
+        def __init__(s, cam, seed=1): super().__init__(T.table if over else T.room, seed)
+    R = M.RM; R.KEEPER = M.KEEPER; R.Scene = Sc; ks = getattr(R, 'keeper_shadow', None)
+    if over or getattr(M, 'NO_SHADOW', False): R.keeper_shadow = lambda *a, **k: None
+    try: return R.build()
+    finally:
+        if ks: R.keeper_shadow = ks
+
+
+def lamps(S, M, T):
+    """the table's own lamps: k0 while we are in the room, k over the table"""
+    S.tune = []; n = len(S.lamps); S.dim0 = [l['k'] for l in S.lamps]
+    for (p, c, k, r, f), k0 in zip(T.lay['light']['lamps'], T.lay['light']['k0']): S.lamp(p, c, 1.0, r, 8, f); S.tune.append((len(S.lamps) - 1, k0, k))
+
+
+def mood(S, T, u):
+    L = T.lay['light']
+    for i, k in enumerate(S.dim0): S.lamps[i]['k'] = k * (1 - (1 - L.get('dim', 1.0)) * u)
+    for i, a, b in S.tune: S.lamps[i]['k'] = a + (b - a) * u
+    S.vig, S.focus, S.expo = .55 + (L['vig'] - .55) * u, tuple(A(L.get('focus0', (-.12, .08))) * (1 - u) + A(L['focus']) * u), L.get('expo0', 1.35) * (1 - u) + L['expo'] * u
+    if 'amb' in L: S.amb0 = getattr(S, 'amb0', tuple(S.amb)); S.amb = tuple(A(S.amb0) * (1 - u) + A(L['amb']) * u)
+
+
+SC = {}
+def scene(M, t, things):
+    over = t > M.SWAP; d = float(np.clip((t - M.SWAP) / (.93 - M.SWAP), 0, 1)); d = round(d * d * (3 - 2 * d), 3) if over else 1.0; k = (over, things, d)
+    if k not in SC: SC.clear(); SC[k] = M.build(over, things, d)
+    S = SC[k]; S.cam = tc.between(M.T.room, M.T.table, t); mood(S, M.T, float(tc.ease(t))); return S
+
+
+def shot(M, t, sc, win=(-160, -100, 1760, 1100), things=True, spp=1.0):
+    S = scene(M, t, things); return S, (S.shot(sc, win, spp=spp) * 255 + .5).astype(np.uint8)
+
+
+def own(M, f): return os.path.join(HERE, 'table_%s_keeper.%s' % (M.NAME, f))
+def with_keeper(M, S, im):
+    """the drawn keeper as the game shows them in this room's light, hidden by what is nearer"""
+    from PIL import Image
+    import cv2
+    if not os.path.exists(own(M, 'webp')): return im
+    J = json.load(open(own(M, 'json'))); box, zk = bake.place(S, M); x0, y0, sc, W, H = S.view; k = box[2] / J['box'][2]; p = Image.open(own(M, 'webp')).convert('RGBA'); a = np.asarray(p, np.float32).copy(); a[..., :3] *= a[..., 3:] / 255; w, h = p.width / J['px'] * k * sc, p.height / J['px'] * k * sc
+    X, Y = (box[0] - J['pad'] * k - x0) * sc, (box[1] - J['pad'] * k - y0) * sc; L = cv2.warpAffine(cv2.GaussianBlur(a, (0, 0), max(.01, .42 * a.shape[1] / w)), np.float32([[w / a.shape[1], 0, X], [0, h / a.shape[0], Y]]), (W, H), flags=cv2.INTER_LINEAR); f = cv2.GaussianBlur((~bake.front_of(S, M, zk)).astype(np.float32), (0, 0), .7)[..., None]
+    return np.clip(im * (1 - L[..., 3:] / 255 * f) + L[..., :3] * f, 0, 255).astype(np.uint8)
+
+
+def outline(M):
+    """the light round them when the pointer is on them, and the shape that is clicked, cut from them as the game shows them"""
+    from PIL import Image
+    import cv2
+    d = os.path.join(M.T.out, 'room'); R = json.load(open(os.path.join(d, 'room.json'))); J = json.load(open(own(M, 'json'))); q = 2; W, H = 1920 * q, 1200 * q; L = R['live']; k = L['box'][2] / J['box'][2]
+    def lay(al, x, y, w, h): return cv2.warpAffine(al.astype(np.float32), np.float32([[w * q / al.shape[1], 0, (x + 160) * q], [0, h * q / al.shape[0], (y + 100) * q]]), (W, H), flags=cv2.INTER_AREA)
+    p = np.asarray(Image.open(own(M, 'webp')).convert('RGBA'))[..., 3]; h = lay(p, L['box'][0] - J['pad'] * k, L['box'][1] - J['pad'] * k, p.shape[1] / J['px'] * k, p.shape[0] / J['px'] * k); f = lay(np.asarray(Image.open(os.path.join(d, 'front.webp')).convert('RGBA'))[..., 3], *L['front'])
+    m = ((h > 110) & (f < 128)).astype(np.uint8); n, lb, st, _ = cv2.connectedComponentsWithStats(m); m = np.isin(lb, [i for i in range(1, n) if st[i][4] > 900 * q * q]).astype(np.uint8) * 255; e = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, e(5 * q)); m = ((cv2.GaussianBlur(m, (0, 0), 1.6 * q) > 127) * 255).astype(np.uint8); line = np.clip(cv2.dilate(m, e(3 * q)).astype(np.float32) - m, 0, 255); halo = cv2.GaussianBlur(line, (0, 0), 4 * q); al = cv2.resize(np.clip(np.maximum(line, halo * 1.4), 0, 255), (1920, 1200), interpolation=cv2.INTER_AREA)
+    o = np.zeros((1200, 1920, 4), np.uint8); o[..., :3] = 255, 236, 200; o[..., 3] = al; os.makedirs(os.path.join(d, 'hover'), exist_ok=True); Image.fromarray(o).save(os.path.join(d, 'hover', 'keeper_outline.png'), optimize=True)
+    c = cv2.convexHull(np.argwhere(m[::4, ::4] > 0)[:, ::-1].astype(np.int32))[:, 0]; R['hotspots']['keeper']['poly'] = [[round(float(x) * 4 / q - 160, 1), round(float(y) * 4 / q - 100, 1)] for x, y in c]; json.dump(R, open(os.path.join(d, 'room.json'), 'w'), indent=1); print('outline', len(c))
+
+
+def light(M):
+    """data/stage/table_<shop>.json: the light where the keeper stands, measured in this room (stage.py)"""
+    import stage
+    n = 'table_' + M.NAME; mod = type(sys)('room_' + n); mod.KEEPER, mod.NAME = M.KEEPER, M.NAME
+    def b(*a, **k):
+        M.NO_SHADOW = True
+        try: S = M.build(False, True, 1.0)
+        finally: M.NO_SHADOW = False
+        mood(S, M.T, 0.0); return S
+    mod.build = b; sys.modules['room_' + n] = mod; o, K_, le = stage.measure(n); json.dump(o, open(os.path.join(ROOT, 'data/stage/%s.json' % n), 'w')); print('light', o['sat'])
+
+
+def flow(M, i, d):
+    """where each place of picture i goes on the way to the next one, and where it came from (stage px, a tenth of its size): the game carries the pictures along it"""
+    from PIL import Image
+    t = i / STEPS; S = scene(M, t, True) if t > M.SWAP or i == 0 else scene(M, t, True); g = S.shot(.1, (-160, -100, 1760, 1100), only_geo=True); Z = np.asarray(g['Z']).copy(); H, W = Z.shape
+    if t <= M.SWAP: box, zk = bake.place(S, M); A_ = bake.sil(M, box, S.view)[..., 3]; Z[(A_ > .4) & (Z > zk)] = zk      # the drawn keeper stands at their own depth
+    X, Y = np.meshgrid(-160 + (np.arange(W) + .5) * 10, -100 + (np.arange(H) + .5) * 10); P_ = np.array([S.cam['cx'], S.cam['E'], S.cam['cz']]) + S.cam.rays(X, Y).astype(float) * Z[..., None]; o = []
+    for j in (i + 1, i - 1): c = tc.between(M.T.room, M.T.table, min(max(j / STEPS, 0), 1)); q = c.toC(P_); w = np.maximum(q[..., 2], .3); o.append(np.stack([800 + c['FL'] * q[..., 0] / w - X, c['HZ'] - c['FL'] * q[..., 1] / w - Y], -1))
+    v = np.concatenate(o, -1); R = max(.5, float(np.percentile(np.abs(v), 99.8))); n = np.clip(v / R * .5 + .5, 0, 1); im = np.concatenate([np.dstack([n[..., k], n[..., k + 1], n[..., k] * 0]) for k in (0, 2)], 1); Image.fromarray((im * 255 + .5).astype(np.uint8)).save(os.path.join(d, 'f%02d.webp' % i), lossless=True, method=6); return round(R, 3)
+
+
+IMPORT = {'': (.92, 'true'), 'move/m': (.85, 'false'), 'move/f': (None, 'false')}
+def main(M, a):
+    from PIL import Image
+    OUT = M.T.out; src = os.path.join(ROOT, 'assets/art/hub/rooms/%s/room.json' % M.NAME); c = a[0]
+    if c == 'look':
+        t, f, sc = float(a[1]), a[2], float(a[3]) if len(a) > 3 else .5; win = tuple(float(v) for v in a[4:8]) if len(a) > 7 else (0, 0, 1600, 1000); S, im = shot(M, t, sc, win, os.environ.get('BARE') is None, float(os.environ.get('INK3_SPP', .45))); im = with_keeper(M, S, im) if t <= M.SWAP else im; Image.fromarray(im).save(f, quality=93); print(f, im.shape)
+    elif c == 'still': S, im = shot(M, 1.0, 2.0, (-400, -125, 2000, 1125), things=False, spp=1.5); Image.fromarray(im).save(os.path.join(OUT, 'table.webp'), quality=93, method=6)
+    elif c == 'room':
+        S, im = shot(M, 0.0, 2.0, spp=1.0); d = os.path.join(OUT, 'room'); os.makedirs(d, exist_ok=True); im = Image.fromarray(im); im.save(os.path.join(d, 'room.webp'), quality=93, method=6); json.dump(json.load(open(src)), open(os.path.join(d, 'room.json'), 'w')); bake.keeper_files(S, im, M, d); outline(M) if os.path.exists(own(M, 'json')) else None
+    elif c == 'move':
+        d = os.path.join(OUT, 'move'); os.makedirs(d, exist_ok=True); i0, i1 = (int(a[1]), int(a[2])) if len(a) > 2 else (1, STEPS)
+        for i in range(max(i0, 1), i1 + 1):
+            t = i / STEPS; S, im = shot(M, t, .75); im = with_keeper(M, S, im) if t <= M.SWAP else im; Image.fromarray(im).save(os.path.join(d, 'm%02d.webp' % i), quality=84, method=6); print('frame', i, flush=True)
+    elif c == 'things': import shoot; shoot.things(M.T.lay, M.THINGS, OUT)
+    elif c == 'items':
+        import shoot
+        for pl in (a[1].split(',') if len(a) > 1 else M.T.lay['places']):
+            p = M.T.lay['places'][pl]; ids = [i for i in kit.MODELS if (i in p['ids'] if 'ids' in p else i.startswith(tuple(p['only'])))]; Q = {i: shoot.quiet(shoot.shoot, M.T.lay, i, p, p.get('px', 2.2)) for i in ids}; shoot.write(Q, os.path.join(OUT, 'items'), pl); print(pl, len(Q), flush=True)
+    elif c == 'keeper': d = a[1]; os.makedirs(d, exist_ok=True); S, im = shot(M, 0.0, .5, spp=.4); json.dump(json.load(open(src)), open(os.path.join(d, 'room.json'), 'w')); bake.keeper_files(S, Image.fromarray(im), M, d); light(M)
+    elif c == 'outline': outline(M)
+    elif c == 'flow': d = os.path.join(OUT, 'move'); os.makedirs(d, exist_ok=True); R = {'%02d' % i: flow(M, i, d) for i in range(STEPS + 1)}; json.dump(dict(steps=STEPS, reach=R), open(os.path.join(OUT, 'move.json'), 'w')); print('flow', max(R.values()))
+
+
+def tag(b, T, x, y, w, h, to, seed=1):
+    """a paper tag lying at stage (x, y, w, h), its head to the left, tied with twine to the stage point `to`: (sx, sy, height)"""
+    c = 11; P, TOP = T.P, T.top; q = P((x, y + h / 2 - 6), (x + c, y + 1), (x + w * .5, y), (x + w, y + 2), (x + w + 1, y + h * .5), (x + w - 1, y + h), (x + w * .5, y + h - 1), (x + c, y + h - 1), (x, y + h / 2 + 6)); o = tk.ragged(q, .009, .0008, seed); f = lambda a, d: .0012 * (1 + geo.fbm(np.stack([a * 16, d * 16, 0 * a + seed], -1), 5, 2)) + .0035 * np.clip((a - q[3][0] + .018) / .018, 0, 1) ** 2
+    b.add(tk.sheet(o, TOP + .006, .0011, f, .009, seed, .0016), 'hide', '#c9b588', '#a18a5e', shine=.05, ink=.85); h0 = P((x + 12, y + h / 2))[0]; b.leather(kit.ringy((h0[0], TOP + .0105, h0[1]), .0058, .0018), ('#7a3422', '#4e2016')); e = P((to[0], to[1]))[0]; m = (h0 + e) / 2 + (0, .010)
+    b.cord(add([tube(smooth_path([(h0[0], TOP + .010, h0[1]), (m[0], TOP + .013 + to[2] * .4, m[1] + d), (e[0], TOP + to[2], e[1] + d * .4)], 5), .0017, 5) for d in (-.004, .006)]))

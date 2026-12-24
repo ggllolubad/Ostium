@@ -1,0 +1,157 @@
+"""Godric's counter across the aisle (2026-12-24): on his side the stores, then a chalk line, and before it, one by one, what goes down with you.
+See table_shop.py for the commands."""
+import os, sys
+from base import *
+import props as pr
+import table_shop as ts, table_kit as tk, table_folk as fk, room_cellarium as RM
+from table_shop import kit, put_in, drop
+import supplies as su, provisions as pv
+NAME = 'cellarium'; T = ts.Table(NAME); LAY, TOP, P, at = T.lay, T.top, T.P, T.at
+KEEPER = dict(RM.KEEPER, p=(-0.10, 0, 4.30)); LAMPS = RM.LAMPS + [((-.10, 1.85, 4.15), .8)]
+X0, X1, Z0_, Z1 = -1.42, 1.36, 2.24, 3.94
+SWAP = .68; LW = LAY['lane']; LX = LAY['lanes']; KEYS = ('food', 'light', 'medicine', 'tools')
+
+
+def build(over=True, things=True, down=1.0):
+    S = ts.room_scene(sys.modules[__name__], T, over)
+    drop(S, -1.9, -.75, -.1, 1.0, 2.2, 3.6); drop(S, .5, 1.75, -.1, 1.1, 3.0, 4.65); drop(S, -1.3, -.3, -.1, .6, 4.6, 5.7); drop(S, -1.9, 1.9, -.1, .06, 2.2, 4.0)
+    ts.lamps(S, sys.modules[__name__], T); S.stains += [(-.3, .8, 3.4, .30, .5, '#17100b'), (.6, .8, 2.7, .34, .45, '#17100b'), (-1.0, .8, 2.6, .3, .45, '#120d0a'), (.2, .8, 3.1, .12, .5, '#2a0f0c')]
+    counter(S); stores(S); slate(S); odds(S)
+    if things:
+        for f in [buy(k, True) for k in KEYS] + [purse(1), dish(5)]: put_in(S, f)
+    if os.environ.get('DEMO'): demo(S)
+    if over: godric(S, down)
+    return S
+
+
+def demo(S):
+    """a full order, to judge the lanes by (the game lays the pieces itself)"""
+    for i, (k, n) in enumerate(zip(KEYS, (14, 11, 5, 4))):
+        R_ = LAY['rows'][k]
+        for q in range(n):
+            c = at(LX[i] + R_['at'][0] + (q % R_['cols']) * R_['step'][0], R_['at'][1] + (q // R_['cols']) * R_['step'][1]); b = kit.B(); kit.MODELS['one_%s_%d' % (k, (q * 7 + q // 4) % 4)]['f'](b); V = np.concatenate([p[0].V for p in b.parts]); m = LAY['places'][k]['m'] / (V[:, 0].max() - V[:, 0].min())
+            for p in b.parts: p[0].scale(m).move(c[0], TOP + .003, c[1])
+            put_in(S, b)
+
+
+def counter(S):
+    """three oak planks of one tree on two casks: a door once, by the holes where its hinge was"""
+    R = rng(401); T_ = []; n = 4; w = (Z1 - Z0_) / n; r = rng(9)
+    for k in range(n): T_.append(box(X0 + (R.random() - .5) * .05, X1 + (R.random() - .5) * .05, TOP - .065, TOP + (R.random() - .5) * .003, Z0_ + k * w + .0022, Z0_ + (k + 1) * w - .0022, .008, (60, 1, 10), .004, int(R.integers(1e6)), 5))
+    m = add(T_)
+    for k in range(40): c = (r.random() * (X1 - X0) + X0, r.random() * (Z1 - Z0_) + Z0_); d = np.hypot(m.V[:, 0] - c[0], m.V[:, 2] - c[1]); m.V[:, 1] -= .0020 * np.exp(-(d / .016) ** 2) * (m.V[:, 1] > TOP - .02)
+    pr.wood(S, m, ('#604a34', '#48382a'), .42, .9, worn=.28, shine=.13); f = box(X0 - .02, X1 + .02, TOP - .14, TOP + .004, Z0_ - .05, Z0_ + .002, .012, (50, 4, 1), .006, 3); pr.wood(S, f, ('#4c3825', '#3a2c1e'), .2, .8, worn=.4)
+    N = [ball(.0068, .003, .0068, 8).move(x + (R.random() - .5) * .02, TOP + .002, Z0_ + (k + q) * w) for k in range(n) for x in (X0 + .07, -.42, .40, X1 - .07) for q in (.25, .75)]; pr.iron(S, add(N), .2, ink=.7)
+    pr.iron(S, add([rbox(.050, .15, .062, .005, (2, 4, 3), .0012, 4 + int(x * 9)).move(x, TOP - .066, Z0_ - .024) for x in (X0 + .10, -.45, .42, X1 - .10)] + [ball(.009, .009, .006, 9).move(x, TOP - .066 + d, Z0_ - .058) for x in (X0 + .10, -.45, .42, X1 - .10) for d in (-.045, .045)]), .2)
+    for x in (X0 + .42, X1 - .42): pr.barrel(S, x, 0, 3.1, .33, .735, int(x * 10) + 90)
+    # chalk: the line between his side and yours, and a stroke between lane and lane
+    a = np.linspace(0, 1, 120); y = LAY['line'] + 4 * np.sin(a * 5) + 1.2 * np.sin(a * 40); L = [tk.rule(P(*np.stack([LX[0] - 6 + a * (LX[-1] + LW - LX[0] + 12), y + d], 1)), TOP + .0040, r_) for d, r_ in ((0, .0030), (3.2, .0016))]
+    for x in LX[1:]: b = np.linspace(0, 1, 60); L.append(tk.rule(P(*np.stack([x + 2 * np.sin(b * 9 + x), LAY['line'] + 16 + b * 366], 1)), TOP + .0040, .0014))
+    S.add(add(L), 'plain', '#c9c4b2', ink=0, shadow=False)
+
+
+def crate(S, c, w, d, h, col, seed=1):
+    B = [box(c[0] - w, c[0] + w, TOP + .002, TOP + h, c[1] + s * d - .007, c[1] + s * d + .007, .004, (12, 3, 1), .003, seed + s) for s in (-1, 1)] + [box(c[0] + s * w - .007, c[0] + s * w + .007, TOP + .002, TOP + h, c[1] - d, c[1] + d, .004, (1, 3, 8), .003, seed + 3 + s, long='z') for s in (-1, 1)] + [box(c[0] - w, c[0] + w, TOP + .001, TOP + .012, c[1] - d, c[1] + d, .002, (6, 1, 4), .002, seed)]
+    pr.wood(S, add(B), col, .4, .8, worn=.3); pr.iron(S, add([ball(.0032, .0032, .002, 7).move(c[0] + s * w, TOP + y, c[1] - d - .008) for s in (-.96, .96) for y in (h * .3, h * .7)]), .2)
+
+
+def straw(S, c, w, d, y, n, seed=1, col=('#a88e54', '#6e5a34')):
+    r = rng(seed); L = []
+    for _ in range(n): a, l = r.random() * 3.14, .03 + .04 * r.random(); p = A((c[0] + (r.random() - .5) * 2 * w, y + .012 * r.random(), c[1] + (r.random() - .5) * 2 * d)); L.append(tube([p, p + (np.cos(a) * l * .5, .006, np.sin(a) * l * .5), p + (np.cos(a) * l, 0, np.sin(a) * l)], .0013, 4))
+    S.add(add(L), 'straw', *col, ink=.4)
+
+
+def stores(S):
+    """what he has: more than you will take. The topmost of each is the one that comes to you (buy)"""
+    r = rng(5); y = LAY['store']
+    c = at(LX[0] + LW / 2, y); pr.basket(S, c[0], TOP, c[1], .172, .070, 5, handle=False); S.add(tk.sheet(tk.ragged([(c[0] + np.cos(a) * .190, c[1] + np.sin(a) * .172) for a in np.linspace(0, 6.28, 25)[:-1]], .02, .010, 4), TOP + .030, .003, lambda a, b: .046 * np.clip(np.hypot(a - c[0], b - c[1]) / .16, 0, 1.0) ** 3 - .06 * np.clip(np.hypot(a - c[0], b - c[1]) / .172 - 1.0, 0, 1), .014, 3), 'cloth', '#a89a78', '#776a50', (0, 420, 0, .25), shine=.03)
+    b = kit.B(); spot = [(-.078, .030, 80), (.076, .042, 96), (.000, .072, 8), (-.070, -.060, 60), (.068, -.052, 118), (.0, -.020, 20)]
+    for i, (dx, dz, a) in enumerate(spot): pv.one_loaf(b, i + (i > 2), (c[0] + dx, TOP + .034 + .010 * (i % 2), c[1] + dz), a)
+    put_in(S, b)
+    c = at(LX[1] + LW / 2, y); crate(S, c, .150, .098, .062, pr.WOOD, 3); b = kit.B()
+    for l in range(3):
+        for k in range(7 - l): su.taper(b, (c[0] + (r.random() - .5) * .024, TOP + .014 + l * .0205, c[1] - .076 + .0252 * k + .0126 * l), (r.random() - .5) * 4, .238, .0112, k + l * 9, 30 * k, 0 if k % 3 else .014)
+    put_in(S, b)
+    c = at(LX[2] + LW / 2, y); crate(S, c, .150, .098, .070, pr.PALE, 11); straw(S, c, .135, .085, TOP + .030, 190, 3); b = kit.B()
+    for k, (dx, dz, h) in enumerate(((-.104, .046, .128), (-.036, .052, .112), (.034, .046, .132), (.102, .050, .114), (-.102, -.040, .110), (.100, -.040, .126))): su.bottle(b, (c[0] + dx, TOP + .014, c[1] + dz), h, .0260, *((pv.LIQ[k % 4][0], .66)), glass=pv.LIQ[k % 4][0], wax=pv.LIQ[k % 4][1], seed=k, tag=k % 2 == 0)
+    put_in(S, b); straw(S, c, .13, .08, TOP + .052, 40, 9)
+    x = LX[3]; q = P((x + 14, y - 74), (x + LW - 16, y - 78), (x + LW - 6, y + 74), (x + 6, y + 76)); S.add(tk.sheet(tk.ragged(q, .016, .003, 9), TOP + .001, .003, lambda a, b_: .003 * (1 + geo.fbm(np.stack([a * 6, b_ * 6, 0 * a], -1), 3, 2)), .014, 3, .004), 'cloth', '#6a6148', '#4a4232', (0, 320, 0, .2), shine=.04); b = kit.B()
+    for i, (dy, a) in enumerate(((-50, 3), (-14, -4))): c = at(x + LW / 2 - 6, y + dy); pv.pry(b, (c[0], TOP + .005, c[1]), a, 20 + i, .92, i == 0)
+    put_in(S, b)
+
+
+def buy(k, there):
+    """what you take hold of to buy one: the topmost of his store, and its tag. there False: he will give no more, the tag alone lies there"""
+    b = kit.B(); i = KEYS.index(k); y = LAY['store']; t = LAY['tag']; c = at(LX[i] + LW / 2, y); to = (LX[i] + 40, y + 60, .05)
+    if there:
+        if k == 'food': pv.one_loaf(b, 0, (c[0] + .004, TOP + .092, c[1] + .002), -10)
+        elif k == 'light':
+            for j, z in enumerate((-.013, .013)): su.taper(b, (c[0] + .004 * j, TOP + .078, c[1] + z + .010), -7, .236, .0114, 5 + j, 0, .018)
+            su.band(b, c[0], TOP + .089, .0135, .0290, .0026, 2)
+            for m, *_ in b.parts[-1:]: m.V[:, 2] += c[1] + .010
+        elif k == 'medicine': su.bottle(b, (c[0] - .002, TOP + .030, c[1] - .036), .138, .0290, '#8e1f1c', .7, seed=9, own=.24, glass='#a8322c')
+        else: q = at(LX[i] + LW / 2 - 4, y + 30); pv.pry(b, (q[0], TOP + .006, q[1]), 2, 25, .95, True)
+    ts.tag(b, T, LX[i] + t[0], t[1], t[2], t[3], to, i + 1); return b
+
+
+def slate(S):
+    """his slate, flat on the board at your left: the count of what you carry"""
+    x, y, w, h = LAY['slate']; c = P((x + 10, y), (x + w - 4, y), (x + w, y + h), (x - 8, y + h)); up = lambda m: m.place((0, TOP + .004, 0), (1, 0, 0), (0, 0, 1), (0, 1, 0)); S.add(up(plate(c, .010, .001)), 'stone', '#2b3036', '#22272c', (.15, .2, 0), shine=.12); F = [beam((a[0], TOP + .012, a[1]), (b[0], TOP + .012, b[1]), .030, .020, .004, .002, i + 3) for i, (a, b) in enumerate(zip(c, np.roll(c, -1, 0)))]; pr.wood(S, add(F), pr.PALE, .4, worn=.4)
+    q = at(x + w * .62, y + h + 34); S.add(tube([(q[0] - .030, TOP + .008, q[1]), (q[0] + .026, TOP + .008, q[1] + .006)], [.0070, .0080], 9), 'plain', '#d8d4c6', shine=.03); q = at(x + w * .2, y + h + 38); S.add(tk.sheet(tk.ragged([(q[0] - .05, q[1] - .03), (q[0] + .05, q[1] - .036), (q[0] + .056, q[1] + .03), (q[0] - .044, q[1] + .034)], .01, .004, 3), TOP + .001, .003, lambda a, b: .010 * (1 + geo.fbm(np.stack([a * 30, b * 30, 0 * a], -1), 7, 2)), .007, 4), 'cloth', '#7e7460', '#565040', (0, 420, 0, .5))
+
+
+def odds(S):
+    """what lies about: a tallow light by the slate, crumbs, a cheese rind, wax drips, the mouse's share"""
+    b = kit.B(); q = at(*LAY['stub']); b.iron(lathe([(.0001, 0), (.040, 0), (.046, .003), (.054, .011), (.052, .012), (.042, .006), (.0001, .005)], 32, wear=.001, seed=3).move(q[0], TOP, q[1]), .25, ('#74777f', '#6a3d26')); m = lathe([(.018, 0), (.0172, .012), (.0162, .070), (.013, .074), (.0001, .070)], 22, wear=.0016, seed=5); m.T[:, 0] = m.V[:, 1]; b.wax(m.move(q[0], TOP + .005, q[1]), '#cdbb8a', .075, .55); b.wax(add([tube([(q[0] + np.cos(a) * .015, TOP + .074, q[1] + np.sin(a) * .015), (q[0] + np.cos(a) * .0178, TOP + .054, q[1] + np.sin(a) * .0178), (q[0] + np.cos(a) * .0176, TOP + .074 - l, q[1] + np.sin(a) * .0176)], [.003, .003, .0046], 7) for a, l in ((-1.9, .05), (-1.1, .034), (-2.6, .044))]), '#cdbb8a', .07, .4); b.paint(tube([(q[0], TOP + .074, q[1]), (q[0] + .002, TOP + .086, q[1])], .0018, 5), '#1c1410'); b.flame((q[0] + .002, TOP + .082, q[1]), .050); b.lights = []
+    r = rng(8); c = at(LX[0] + LW * .8, LAY['line'] - 14); su.crumbs(b, (c[0], c[1]), 16, (.05, .012), .0040, seed=4)
+    for m, *_ in b.parts[-1:]: m.V[:, 1] += TOP
+    put_in(S, b)
+
+
+HEAPS = (0, 3, 8, 16, 27, 40, 56, 76, 104)
+def dish(level):
+    """a wooden trencher at your right hand and your ostia on it"""
+    b = kit.B(); q = at(*LAY['dish']); y = TOP + .004; m = lathe([(.0001, .004), (.074, .004), (.088, .009), (.099, .017), (.103, .017), (.100, .008), (.088, .0005), (.0001, 0)], 48, wear=.0012, seed=6).move(q[0], y, q[1]); m.T = m.V.copy(); b.wood(m, ('#8a6238', '#5a3c20'), 2.2, .5); tk.heap(b, q[0], y + .005, q[1], HEAPS[level], .058 + .012 * min(1, level / 8), 7, .0185, .006); return b
+
+
+FILLS = (8, 12, 17, 23, 29, 36, 44, 52, 60)
+def purse(level):
+    """the cellarer's till: the sawn-off foot of a brandy keg, hooped, its staves chalked with what he owes himself"""
+    b = kit.B(); q = at(*LAY['till']); y = TOP + .003; n = 15; h = .092; r0, r1, th = .092, .104, .011; W = []; R = rng(77)
+    for k in range(n):
+        a0, a1 = (k + .012) / n * 2 * np.pi, (k + .988) / n * 2 * np.pi; top = h + (R.random() - .5) * .007; A_ = np.linspace(a0, a1, 6)
+        for_ = lambda r, yy: [(np.cos(a) * r, yy, np.sin(a) * r) for a in A_]; V = np.array(for_(r0, 0) + for_(r1, top) + for_(r1 - th, top) + for_(r0 - th, 0)); F = []
+        for u in range(5):
+            for lo, hi in ((0, 6), (6, 12), (12, 18), (18, 0)): F += [(lo + u, lo + u + 1, hi + u + 1), (lo + u, hi + u + 1, hi + u)]
+        F += [(0, 6, 12), (0, 12, 18), (5, 17, 11), (5, 23, 17)]; m = Mesh(V, [f[::-1] for f in F], crease=.9); m.T = np.stack([V[:, 1] * 1.0 + k, V[:, 0] * .3, V[:, 2] * .3], 1); W.append(m.one())
+    b.wood(add(W).move(q[0], y, q[1]), ('#8a5e36', '#573a20'), 1.6, .45); hoop = lambda yy: lathe([(r0 + (r1 - r0) * (yy - .007) / h + .0005, yy - .007), (r0 + (r1 - r0) * (yy - .007) / h + .0032, yy - .0065), (r0 + (r1 - r0) * (yy + .007) / h + .0032, yy + .0065), (r0 + (r1 - r0) * (yy + .007) / h + .0005, yy + .007)], 48, cap=False)
+    b.iron(add([hoop(.020), hoop(.068)]).move(q[0], y, q[1]), .22, ('#62656f', '#6e3e26'), .4); b.wood(lathe([(.0001, 0), (r0 - th + .001, 0)], 40).move(q[0], y + .012, q[1]), ('#4a3220', '#2e1f14'), 2, .1)
+    g = lambda x, yy: (q[0] + np.sin(x) * (r0 + (r1 - r0) * yy / h + .0016), y + yy, q[1] - np.cos(x) * (r0 + (r1 - r0) * yy / h + .0016)); b.paint(add([tube([g(x, .032), g(x + .02, .056)], .0011, 4) for x in (-.30, -.22, -.14, -.06)] + [tube([g(-.36, .036), g(-.01, .052)], .0011, 4)] + [tube([g(x, .032), g(x + .02, .056)], .0011, 4) for x in (.14, .22)]), '#d6d0bc'); tk.heap(b, q[0], y + .030 + .0034 * level, q[1], FILLS[level], .052, 21, .0185, 0.0); b.wood(lathe([(.0001, 0), (r0 - th + .004, 0)], 40).move(q[0], y + .028 + .0034 * level, q[1]), ('#3a281a', '#241810'), 2, 0); return b
+
+
+THINGS = {**{'buy_' + k: (lambda k=k: buy(k, True)) for k in KEYS}, **{'out_' + k: (lambda k=k: buy(k, False)) for k in KEYS}, **{'dish_%d' % i: (lambda i=i: dish(i)) for i in range(9)}, **{'till_%d' % i: (lambda i=i: purse(i)) for i in range(9)}}
+
+
+SK = ('#a8765c', '#84543f'); KN = ('#6e6a62', '#46433e'); GREY = ('#5c6066', '#3c4046')
+def godric(S, down):
+    """hands in knitted mitts with the fingers out, one by the bread and one by his purse; behind them his leather apron with the candles in its pocket, the rope and the keys"""
+    lift = A((0, .34, .20)) * (1 - down) ** 1.5; cx = KEEPER['p'][0] + .02
+    for (q, fwd, left, cu) in ((at(*LAY['hands'][0]), (.12, -1), False, .30), (at(*LAY['hands'][1]), (-.10, -1), True, .55)):
+        s = 1 if left else -1; o = (q[0], q[1] + lift[2]); w = fk.hand(S, o, fwd, left, TOP + .003 + lift[1], SK, 1.17, curl=cu, spread=1.0, bony=.75, fat=1.1); fk.mitt(S, o, fwd, left, TOP + .003 + lift[1], KN, 1.17, curl=cu, spread=1.0, bony=.75, fat=1.1)
+        fk.sleeve(S, w, (cx + s * .40, 1.14 + lift[1] * .8, q[1] + .36 + lift[2] * .8), (cx + s * .27, 1.48, Z1 + .58), GREY, 3 + s, turnback=KN)
+    # his tally post stays where the figure has it, at his right hand
+    pr.wood(S, box(cx - .47, cx - .37, 0, 1.75, Z1 + .36, Z1 + .44, .008, (2, 26, 2), .004, 9, long='y'), ('#6e5234', '#4a3724'), .3, worn=.4); S.add(add([tube([(cx - .455 + .012 * j, .30 + .13 * i, Z1 + .357), (cx - .450 + .012 * j, .36 + .13 * i, Z1 + .357)], .0016, 4) for i in range(10) for j in range(4 + i % 3)]), 'plain', '#cfc9b6', ink=0, shadow=False)
+    # the front of him
+    def body(u, v): a = (u - .5) * 3.3; r = np.interp(v, [0, .45, 1], [.27, .29, .36]) * (1 + .030 * np.sin(u * 40) * np.clip(v * 1.6 - .5, 0, 1)); return cx + np.sin(a) * r, 1.46 - 1.20 * v, Z1 + .47 - np.cos(a) * r * .72
+    S.add(thick(grid(body, 90, 50), .006), 'cloth', *GREY, (0, 260, 0, .2), shine=.04); S.add(add([tk_knit(cx + s_ * .10, Z1 + .20, s_) for s_ in (-1, 1)]), 'cloth', '#6f6a58', '#4c4838', (0, 150, 0, .1), shine=.03)
+    def ap(u, v): a = (u - .5) * 2.0; r = np.interp(v, [0, .45, 1], [.282, .302, .374]) + .034; return cx + np.sin(a) * r, 1.12 - .84 * v, Z1 + .47 - np.cos(a) * r * .72 - .004 * np.sin(u * 13)
+    S.add(thick(grid(ap, 60, 40), .006), 'leather', '#5c3a22', '#3a2314', shine=.2); z = Z1 + .47 - .345 * .72
+    S.add(rope([(cx + np.sin(a) * .336, 1.12 + .010 * np.cos(a * 2), Z1 + .47 - np.cos(a) * .336 * .74) for a in np.linspace(-1.5, 1.5, 24)], .012, 2), 'straw', '#94804f', '#665534')
+    S.add(box(cx - .062, cx + .062, .82, .95, z - .034, z - .012, .006, (5, 5, 1), .002, 3), 'leather', '#6a4428', '#442a18', shine=.22); S.add(add([lathe([(.011, 0), (.0115, .09), (.006, .10), (.0001, .10)], 12).rot('z', a).move(cx + x, .90, z - .023) for x, a in ((-.036, 5), (-.010, -3), (.018, 2), (.042, -6))]), 'wax', '#cdbf96', p=(9., 0), shine=.3)
+    a = np.linspace(0, 6.283, 25)[:-1]; kx = cx - .235; kz = Z1 + .30; pr.iron(S, add([tube(np.stack([kx + np.cos(a) * .040, 1.03 + np.sin(a) * .040, kz + 0 * a - .02], 1), .004, 6, closed=True)] + [add([tube([(0, 0, 0), (0, -.075, 0)], .0040, 6), rbox(.022, .018, .004, .001).move(.010, -.070, 0), tube([(np.cos(t) * .010, .008 + np.sin(t) * .010, 0) for t in a], .003, 5, closed=True)]).rot('z', d).move(kx + d * .0012, .985, kz - .022) for d in (-26, -9, 8, 24)]), .1, ('#5a5d68', '#5e3a26'))
+
+
+def tk_knit(x, z, s): return tube(smooth_path([(x + s * .10, 1.52, z + .10), (x + s * .03, 1.36, z + .03), (x - s * .06, 1.20, z + .01), (x - s * .13, 1.12, z + .03)], 6), .070, 14)
+
+
+if __name__ == '__main__': ts.main(sys.modules[__name__], sys.argv[1:])
