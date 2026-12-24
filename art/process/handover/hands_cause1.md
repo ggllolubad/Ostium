@@ -1,8 +1,8 @@
-# Hands, cause 1 (the fists of kit_rime2.js): where it stands, 2026-12-24, 11:15
+# Hands, cause 1 (the fists of kit_rime2.js): finished 2026-12-24, 14:00
 The check itself: `hands.md`. Causes 2 to 4: `hands_cause2to4.md` (another helper).
 
 ## State: all 41 figures of the list are drawn anew, A and B
-Reviewer: 39 passed at A- (three batches, 10:50 to 12:58). the_shrouds and the_broadside came back once more (thumbs of the hanging hands; the rammer's far arm) and are mended: see the last line of this page for their grade.
+Reviewer: all 41 passed at A- (four batches, 10:50 to 13:30). His last touch-up (the_broadside, the boy's cuff) was made at 13:55, after his last look. **Nothing waits.**
 Small things he left, not hands or not ours: snow_house_builder's round hole in the ice block reads as an eye; one pike's blade in last_prize lies across another man's hand; the capstan's fiddler bows with his left hand.
 
 ## The functions: `art/party/worlds/kit_fist.js` (the old `fist()` is untouched; good figures go on using it)
