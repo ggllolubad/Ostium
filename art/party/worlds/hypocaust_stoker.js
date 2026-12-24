@@ -7,7 +7,7 @@
 // head, near arm. Bones, names and parents as before; the canvas is wider so that pan and iron fit.
 'use strict';
 const D = require('./kit_bathsB');
-const H5 = require('./kit_hand5');   // mended hands (2026-12-24)
+const H5 = require('./kit_hand5');   // mended hands (2026-12-23)
 const { V, SK, man, skull, foot, fist, K, KI, E, INK, pal, clip, plane, hatch, open, flesh, cloth, leather, tube, limb2, torn, runlet, R, LINEN, BRONZE, HIDE, WOOD, IRON, jag, body, crease, sore, peel, stain, blister, steam, K2 } = D;
 const { add, sub, mul, lerp, rot, mix, lp, ell, norm, Fig } = E;
 

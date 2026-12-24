@@ -1,4 +1,4 @@
-// Mended hands (2026-12-24, after the check of every hand: notes/hands.md, causes 2, 3 and 4). New functions; the old ones in kit_flesh3, kit_flesh_dA, kit_motionB and
+// Mended hands (2026-12-23, after the check of every hand: notes/hands.md, causes 2, 3 and 4). New functions; the old ones in kit_flesh3, kit_flesh_dA, kit_motionB and
 // kit_gardenB stay as they are for the figures whose hands are good.
 //   re     puts a mended hand in the old one's place and leaves the rest of the figure as it was, to the dot: the old call still runs, unseen, so every random number after it is the same
 //   close  a hand shut on a bar (kit_foe2's grip, the best in the game): the back of the hand never leaves the knuckles, the thumb has a ball and lies over the bar, the wrist grows out of the
