@@ -89,8 +89,11 @@ def bake(room, d):
     tint = hue(E, TINT); al_ = .86 * lum(amb); A = al_ * (np.clip(lum(E) / lum(mean), .2, 4) ** .75)[..., None] * tint
     P[..., :20] = np.stack([cv2.GaussianBlur(P[..., i].astype(np.float32), (0, 0), .6) for i in range(20)], -1); lamp = P[..., 1:19].reshape(ny, nx, 6, 3) * L["lampk"]; sv = P[..., 0]; Kf = np.zeros((ny, nx, 6, 3))
     # the pen's grey `fill` and the painters' lamps without shadows on our side of the stage stand for that same light: they keep their strength and take its colour
+    # How much bounce in all: 1.4 times what one look gives (light goes from wall to wall more than once), but never so much that what faces us stands out from the
+    # painted things that face us in the same place: over bright snow the painter keeps them dark, and a card stood there and drawn by the pen is the judge
+    w4 = L["sunk"] * sv * max(0., FACES[4] @ S) + lamp[:, :, 4].max(-1); c4 = L["fillk"] * (FACES[4] @ FILL); kb = float(min(1.4, (.3 * c4 + .2 * (w4.mean() + c4) + .02) / max(Eb[ny // 3:, :, 4].max(-1).mean(), 1e-4)))
     for f in range(6):
-        a = L["sunk"] * sv * max(0., FACES[f] @ S); lc = lamp[:, :, f]; b = lc.max(-1); c = L["fillk"] * max(0, FACES[f] @ FILL) * (1 if f == 4 else .6); c *= .6; B_ = 1.4 * Eb[:, :, f]; w = a + b + c + B_.max(-1) + 1e-6   # 1.4: what goes from wall to wall more than once; the pen's even fill stood for all of it
+        a = L["sunk"] * sv * max(0., FACES[f] @ S); lc = lamp[:, :, f]; b = lc.max(-1); c = L["fillk"] * max(0, FACES[f] @ FILL) * (1 if f == 4 else .6); c *= .6; B_ = kb * Eb[:, :, f]; w = a + b + c + B_.max(-1) + 1e-6   # the pen's even fill stood for all of the bounce
         fc = lum(fill) * tint[:, :, f]; lt = (.5 * lc + .5 * lum(lc)[..., None] * tint[:, :, f]) if f == 4 else lc
         col = (a[..., None] * sun + lt + c * fc + B_) / w[..., None]; Kf[:, :, f] = lit_to_k(L, w, col, A[:, :, f])
     Kf[:, :, 5] += np.maximum(E[:, :, 5] * hue(E[:, :, 5], .3) * lum(E[:, :, 5])[..., None] / np.maximum(lum(E[:, :, 5] * hue(E[:, :, 5], .3)), 1e-4)[..., None] - A[:, :, 5], 0)   # from behind: all that stands there, sky and all, at its worth
@@ -160,7 +163,7 @@ def bake(room, d):
     tiles = [A4(r), A4(l), A4(u), A4(dn), A4(fr), A4(back), A4(np.stack([q[..., 0], q[..., 1], sv], -1)), A4(air, aa)]
     assert all(np.isfinite(t_).all() for t_ in tiles) and np.isfinite(floor).all(), "broken numbers"
     out["tex"] = pack(np.concatenate(tiles, 0)); out["floor"] = pack(floor); out["front"] = base64.b64encode(cv2.imencode(".png", (a * 255 + .5).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 9])[1]).decode()
-    return out, dict(Eb=Eb, around=around, K=Kf, air=air, aa=aa, back=back, lean=q, front=a, floor=floor, A=A, sv=sv)
+    return out, dict(kb=kb, Eb=Eb, around=around, K=Kf, air=air, aa=aa, back=back, lean=q, front=a, floor=floor, A=A, sv=sv)
 
 
 def pack(a):
@@ -213,7 +216,7 @@ def main():
         try:
             with tempfile.TemporaryDirectory() as T: o, x = bake(room, measure(room, T))
         except Exception as e: bad.append(room); print(room, "FAILED", repr(e)[:300]); continue
-        json.dump(o, open(f"{dst}{room}_stage.json", "w")); rows.append((room, x)); print(room, os.path.getsize(f"{dst}{room}_stage.json") // 1024, "KB bounce r l u d f b", np.round(1.4 * x["Eb"].mean((0, 1)).max(-1), 2).tolist(), "expo", o["expo"], "around %.3f" % x["around"], [c["w"] for c in o["casters"]], "wet", o["wet"], "water", o["water"], "sat", o["sat"], "ink", o["ink"], "outdoor", o["outdoor"])
+        json.dump(o, open(f"{dst}{room}_stage.json", "w")); rows.append((room, x)); print(room, os.path.getsize(f"{dst}{room}_stage.json") // 1024, "KB bounce r l u d f b", "x %.2f" % x["kb"], np.round(x["kb"] * x["Eb"].mean((0, 1)).max(-1), 2).tolist(), "expo", o["expo"], "around %.3f" % x["around"], [c["w"] for c in o["casters"]], "wet", o["wet"], "water", o["water"], "sat", o["sat"], "ink", o["ink"], "outdoor", o["outdoor"])
     if sh: sheet(rows, sh)
     if bad: sys.exit("failed: " + " ".join(bad))
 
