@@ -100,7 +100,7 @@ def keepsakes(S):
         q = P(px)[0]; c, s = np.cos(a), np.sin(a); g = np.linspace(-.05, .05, 9); X, Z = np.meshgrid(q[0] + g, q[1] + g); y = TOP + .0085 + float(np.max(rise(X.ravel(), Z.ravel()))); return lambda u, v, h=0: (q[0] + u * c - v * s, y + h, q[1] + u * s + v * c)
     k = at((470, 250), .5); r = [k(-.030 + .0105 * np.cos(t), .0085 * np.sin(t), .003) for t in np.linspace(0, 6.283, 15)]
     S.add(add([tube(r, .0021, 7), tube([k(-.0195, 0, .003), k(.030, 0, .003)], .0022, 7), tube([k(.028, 0, .003), k(.028, .0105, .003)], .0020, 6), tube([k(.0215, 0, .003), k(.0215, .0080, .003)], .0020, 6)]), 'iron', '#8a867c', '#6a4a30', shine=.35)
-    f = at((818, 268), -.95); t = np.linspace(0, 1, 30); L = .135; bend = lambda u: .014 * np.sin(u * 2.2); V = lambda u: .0165 * np.sin(np.pi * np.clip(u, 0, 1) ** .62) ** .8
+    f = at((770, 258), -.95); t = np.linspace(0, 1, 30); L = .135; bend = lambda u: .014 * np.sin(u * 2.2); V = lambda u: .0165 * np.sin(np.pi * np.clip(u, 0, 1) ** .62) ** .8
     for sgn, c1, c2 in ((1, '#2a2f40', '#171a26'), (-1, '#3a4156', '#20253a')):
         g = grid(lambda u, v: tuple(np.stack([np.asarray(f(L * (.16 + .84 * a) - .010 * b, sgn * b * V(a) * (1 - .16 * (np.sin(a * 61) > .86)) + bend(a), .0022 + .0030 * b * (1 - b) * 2 + .004 * a * a)) for a, b in zip(np.ravel(u), np.ravel(v))]).T), 60, 5); S.add(g, 'plain', c1, c2, (0, 0, 0), shine=.25, ink=.8)
     S.add(tube([f(L * u, bend((u - .16) / .84), .0036 + .004 * u * u) for u in t[:28]], .0010, 6), 'straw', '#8a8470', '#5a5648', ink=.6)
