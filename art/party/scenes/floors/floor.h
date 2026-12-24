@@ -41,7 +41,7 @@ static void lay() { VIS = 3; PX = .002f; FLOOR_Y = .6f; FLOOR_Y = groundY(FX, FZ
   for (int i = 0; i < SLIVERS; i++) { v3 p = at(-400 + 2400 * RND(i, 51), -125 + 1250 * RND(i, 52)); float k = .012f + .05f * powf(RND(i, 53), 2); CHIPS_.push_back({V(p.x, groundY(p.x, p.z) + .002f, p.z), V(k, .0013f, .0012f + .0014f * RND(i, 56)), RND(i, 54) * 6, 0, 1}); }
   // blood: where he went down, what ran from it, and what flew from the blow
 #ifdef THING
-  thinglay(at(700, 330)); static const float PO[][3] = {{600, 330, .11f}, {720, 380, .12f}, {500, 300, .07f}, {820, 340, .07f}, {640, 440, .05f}, {900, 380, .035f}}; v3 b = at(760, 380); const float A0 = -.55f;
+  thinglay(at(1240, 215)); static const float PO[][3] = {{1140, 215, .11f}, {1250, 262, .12f}, {1040, 190, .07f}, {1360, 230, .07f}, {1170, 320, .05f}, {960, 220, .035f}}; v3 b = at(1060, 240); const float A0 = 3.55f;
 #else
   static const float PO[][3] = {{1005, 175, .085f}, {1085, 150, .070f}, {930, 205, .050f}, {1030, 235, .040f}, {1150, 185, .035f}, {875, 180, .022f}}; v3 b = at(990, 190); const float A0 = 3.62f;
 #endif

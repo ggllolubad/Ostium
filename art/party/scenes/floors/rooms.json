@@ -1,7 +1,7 @@
 {
  "belfry": {"at": [0.86, 5.74], "slivers": 6},
- "barrow_mound": {"at": [0.35, 5.3], "close": 0.22, "chips": 26, "soaks": 0.045, "pits": 0},
+ "barrow_mound": {"at": [1.55, 5.25], "close": 0.22, "chips": 26, "soaks": 0.045, "pits": 0},
  "mire_bog": {"at": [1.22, 5.62], "close": 0.6, "chips": 30, "slivers": 10, "soaks": 0.03, "pits": 0},
  "throne": {"at": [1.78, 5.42], "thing": "crown_drowned_king.h", "chips": 60},
- "brine_grotto": {"at": [1.22, 5.62], "close": 0.8, "chips": 60}
+ "brine_grotto": {"at": [1.0, 5.45], "close": 0.8, "chips": 60}
 }
