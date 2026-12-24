@@ -7,7 +7,7 @@ import kit, table_kit as tk
 def _slip(k, on):
     @model(('ward_on_%d' if on else 'ward_%d') % k, turn=0, size=1.0)
     def _(b):
-        w, h = .214, .0525; r = rng(k * 7 + 3); j = lambda v: v + r.normal() * .0012; P = [(-w, j(-h * .62)), (-w + .016, j(-h)), (-.04, j(-h - .001)), (w, j(-h)), (j(w + .001), 0), (w, j(h)), (.05, j(h + .001)), (-w + .016, j(h)), (-w, j(h * .62))]
+        w, h = .190, .0525; r = rng(k * 7 + 3); j = lambda v: v + r.normal() * .0012; P = [(-w, j(-h * .62)), (-w + .016, j(-h)), (-.04, j(-h - .001)), (w, j(-h)), (j(w + .001), 0), (w, j(h)), (.05, j(h + .001)), (-w + .016, j(h)), (-w, j(h * .62))]
         f = lambda x, z: .0012 * (1 + fbm(np.stack([x * 14, z * 14, 0 * x + k], -1), 5, 2)) + .0060 * np.clip((x - w + .040) / .040, 0, 1) ** 2 * (1 if k % 2 else .4) + .0030 * np.clip((np.abs(z) - h + .016) / .016, 0, 1) ** 2
         b.add(tk.sheet(tk.ragged(P, .010, .0010, k + 2), .0010, .0012, f, .010, k, .0016), 'hide', *(('#d2be90', '#ab9466') if on else (('#c3ae7f', '#9c875a'), ('#bba676', '#947f53'), ('#c6b288', '#a08c62'), ('#b7a47a', '#8f7c54'))[k]), shine=.05, ink=.85)
         hx = -w + .016; b.leather(ringy((hx, .0060, 0), .0062, .0019), ('#7a3422', '#4e2016')); c = ('#9c2a24', '#5e1614') if on else ('#a08a58', '#6c5a36')
