@@ -70,7 +70,7 @@ def fill(S, real=False):
         for i, (x, v) in enumerate(P_):
             m = wd * (.80 if i == 0 else .64); p = on(x, v, .070)
             if i < n:
-                if real: c = on(x, v + .10 * wd, .070); n_ = len(S.obj); lay(S, have[i], (c[0], 0, c[2]), on(x, v - m * .22, .068)[1], m, tilt=-12, skip=list(shoot.parts(have[i])[1].nofit)); S.obj[n_:] = [(*o[:5], o[5] * .32, o[6], o[7]) for o in S.obj[n_:]]
+                if real: c = on(x, v + .10 * wd, .070); n_ = len(S.obj); lay(S, have[i], (c[0], 0, c[2]), on(x, v - m * .22, .062)[1], m, tilt=-12, skip=list(shoot.parts(have[i])[1].nofit)); S.obj[n_:] = [(*o[:5], o[5] * .32, o[6], o[7]) for o in S.obj[n_:]]
                 else: small(S, have[i], (p[0], 0, p[2]), p[1], m, 0)
             elif w in OPEN: S.dust = getattr(S, 'dust', []) + [(lost[i - n], tuple(p), m * .95)]
         x, v, a, d = q; c = on(x + a / 2 - .030, v + d - .035); (stub(S, c, n == 3) if real else light_candle(S, c[0], c[1] - .004, c[2], .060, n == 3, .16, .13, .060))
@@ -136,15 +136,15 @@ def top_words(d, state, out, hot=None):
 
 # ------------------------------------------------------------------ one place, near
 K = 3.65; TOP = LN.TOP; C = LN.C; LOW = TOP - .24
-NEAR = (('rx_drowned_king', (800, 268), .53, (672, 404)), ('rx_bell_below', (624, 598), .44, (500, 736)), ('rx_mother_of_brine', (980, 598), .44, (848, 736)))
+NEAR = (('rx_drowned_king', (800, 258), .53, (672, 386)), ('rx_bell_below', (624, 572), .44, (500, 698)), ('rx_mother_of_brine', (980, 572), .44, (848, 698)))
 def near(d, sc, lit=False):
     os.makedirs(d, exist_ok=True); set_state('full' if lit else 'half'); L = LN.light(lit); L['lamps'][2][2] = .35; L['lamps'][1][2] *= 1.55; L['lamps'][0][2] = 2.6 if lit else .8; S = scene(LN.CAM, L); q = tiles()['drowned']; z0 = 2.70; put = lambda m: m.place((0, TOP, z0), (1, 0, 0), (0, 0, 1), (0, -1, 0)); T_ = {w: tuple(p * K for p in (t[0] - q[0], t[1] - q[1], t[2], t[3])) for w, t in tiles().items()}
-    for w in ('drowned', 'pits', 'sealed', 'mire', 'sky', 'garden'): place_tile(S, w, T_[w], put, K, True, (TOP - LOW - .010) / K)
+    for w in ('drowned', 'pits', 'sealed', 'mire', 'sky', 'garden'): place_tile(S, w, T_[w], put, K, True, (TOP - LOW + .036) / K)
     S.add(put(roughen(plate([(-4, -.30), (4, -.30), (4, -.008), (-4, -.008)], .34, .03), .006, 4, 3)), 'stone', '#8a8681', '#6d6a66', (.2, .4, .4)); have = NEAR if lit else NEAR[:2]
     for id, at, m, tg in have: c_ = C.at(*at, LOW); lay(S, id, (c_[0], 0, c_[2]), LOW, m, skip=list(shoot.parts(id)[1].nofit))
-    c_ = C.at(-60, 330, LOW); lay(S, ids('pits')[0], (c_[0], 0, c_[2]), LOW, .56, skip=list(shoot.parts(ids('pits')[0])[1].nofit))      # its neighbour, half in the picture
+    c_ = C.at(20, 330, LOW); lay(S, ids('pits')[0], (c_[0], 0, c_[2]), LOW, .56, skip=list(shoot.parts(ids('pits')[0])[1].nofit))      # its neighbour, half in the picture
     for i, (id, at, m, tg) in enumerate(have): b = kit.B(); T = type('T', (), dict(table=C, top=LOW, P=staticmethod(lambda *q, y=None: tk.lay(C, q, LOW if y is None else y)))); ts.tag(b, T, *tg, 256, 100, (at[0] - 30, at[1] + 70, .03), i + 3, .010, nail=False); put_in(S, b)
-    c_ = C.at(1128, 88, TOP); stub(S, (c_[0], TOP + .004, c_[2]), lit, 2.6)
+    c_ = C.at(1172, 322, TOP); stub(S, (c_[0], TOP + .004, c_[2]), lit, 2.2)
     im = Image.fromarray((np.clip(S.shot(sc, (0, 0, 1600, 1000), spp=1.5), 0, 1) * 255 + .5).astype(np.uint8))
     if not lit: LN.SPOT.update({i: (*a, m) for i, a, m, _ in NEAR}); LN.TOP = LOW; im = LN.outline(im, 'rx_mother_of_brine', sc)
     im.save(os.path.join(d, 'near_%s.jpg' % ('full' if lit else 'half')), quality=95); print('saved near')
@@ -155,8 +155,8 @@ def near_words(d, lit, out):
     for id, at, m, (x, y) in (NEAR if lit else NEAR[:2]):
         a, b, c = LN.INFO[id]
         for t, dy, z, f, col in ((a, 26, 22, 'sc', '#6e1f16'), (b, 53, 17, 'it', '#2b1d12'), (c, 75, 17, 'it', '#4a3422')): LN.plain(W_, t, x + 136, y + dy, z, f, col)
-    if not lit: W_.put('Mother of Brine', 980, 722, 21, 'sc', '#b9ab8e'); W_.put('not yet slain', 980, 746, 18, 'it', '#b9ab8e')
-    W_.put('The Drowned Kingdom', 40, 950, 30, 'bl', CREAM, 'l'); W_.link('Step back', 720, 958); save(W_.im, out)
+    if not lit: W_.put('Mother of Brine', 980, 700, 21, 'sc', '#b9ab8e'); W_.put('not yet slain', 980, 724, 18, 'it', '#b9ab8e')
+    W_.put('The Drowned Kingdom', 40, 950, 30, 'bl', CREAM, 'l'); W_.link('Step back', 1440, 952); save(W_.im, out)
 
 
 if __name__ == '__main__':

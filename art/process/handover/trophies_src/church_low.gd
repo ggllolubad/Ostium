@@ -20,7 +20,7 @@ func _initialize() -> void:
 		root.size = Vector2i(q[2], q[3])
 		for k in 4: await process_frame
 		await one(q[0], q[1])
-		for k in 150: await process_frame
+		for k in 70: await process_frame
 		root.get_texture().get_image().save_png(a[1] + "/lo_" + q[4] + ".png")
 		print("saved ", q[4])
 	quit()
@@ -81,15 +81,19 @@ func sheet(wk: String) -> void:
 	var wd := 384.0
 	var tx := x + 24.0
 	var tw := wd - 46.0
-	var y := 372.0
-	var p: Panel = ui._panel(Vector2(x, y), Vector2(wd, 604))
+	var bh := UiStyle.font_rm.get_multiline_string_size(w.blurb, HORIZONTAL_ALIGNMENT_LEFT, tw, 18).y
+	var lh := UiStyle.font_it.get_multiline_string_size("The road: " + w.lead, HORIZONTAL_ALIGNMENT_LEFT, tw, 17).y
+	var hh := 112.0 + bh + lh + 304.0      # as long as what is on it, its foot where the wide one had it
+	var y := 976.0 - hh
+	ui._panel(Vector2(x, y), Vector2(wd, hh))
 	ui._lbl(w.name, Vector2(tx, y + 18), Vector2(tw, 42), 31, UiStyle.font_bl, UiStyle.RED_D)
 	var d: Label = ui._lbl("Door %s \u00b7 %s\n%s and %s%s" % [ui.ROMAN[int(w.story)], w.act_name, w.pair[0].capitalize(), w.pair[1].capitalize(), "  \u00b7  cleared" if Run.meta.cleared.has(wk) else ""], Vector2(tx, y + 60), Vector2(tw, 44), 17, UiStyle.font_it, UiStyle.BROWN)
 	d.add_theme_constant_override("line_spacing", -2)
 	var bl: Label = ui._lbl(w.blurb, Vector2(tx, y + 112), Vector2(tw, 48), 18, UiStyle.font_rm, UiStyle.INK)
-	var ry: float = y + 112.0 + bl.get_line_count() * bl.get_line_height() + 8.0
+	var ry: float = y + 112.0 + bh + 8.0
+	bl.size.y = bh + 4
 	ui._rich("[i][color=#7a2a1a]The road:[/color] %s[/i]" % w.lead, Vector2(tx, ry), Vector2(tw, 120), 17)
-	var y2 := y + 318.0
+	var y2 := ry + lh + 30.0
 	ui._rule(Vector2(tx, y2 - 8), tw, 1)
 	ui._lbl("Its rulers", Vector2(tx, y2), Vector2(tw, 26), 19, UiStyle.font_sc, UiStyle.RED_D)
 	for k in w.bosses.size():
