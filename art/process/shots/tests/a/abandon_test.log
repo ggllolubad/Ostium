@@ -1,0 +1,30 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   between rooms a descent is not in a fight
+ok   the finds are the two pieces of gear, the rune and the relic (4)
+ok   the descent is given up, keeping the second find
+ok   it ends as abandoned, not as a rout
+ok   each hero takes the turning-back stress (20)
+ok   the chosen piece is the only gear left in the pack
+ok   the rune and the relic are left behind
+ok   one piece reaches the armoury
+ok   no rune and no relic reach the abbey
+ok   the gold is melted at half rate (10 ostia for 200 gold)
+ok   the descent's save is closed
+ok   with nothing chosen, nothing comes home
+ok   a found weapon is put on below
+ok   a hero's own piece lying in the pack is not a find
+ok   turning back, the hero has the weapon they set out with
+ok   and the found weapon is left behind
+ok   a saved fight makes turning back a rout
+ok   the company breaks and runs
+ok   it is a rout and the fight is gone from the save
+ok   nothing found comes home from a rout, whatever was chosen
+ok   each hero takes the rout's stress (35)
+ok   the hero at Death's Door is carried out
+ok   and comes home Shattered for 1 descent
+ok   no gear reaches the armoury
+ok   the foe's shown attack lands on the fleeing company (48 -> 40 HP)
+ok   three vows would raise a finished descent's Ostia
+ok   but add nothing to an abandoned descent's (28, expected 28)
+FAILS: 0
