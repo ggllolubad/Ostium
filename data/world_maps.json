@@ -1,0 +1,488 @@
+{
+ "wipe": [
+  [
+   60,
+   250
+  ],
+  [
+   780,
+   190
+  ],
+  [
+   1540,
+   240
+  ],
+  [
+   1500,
+   400
+  ],
+  [
+   800,
+   420
+  ],
+  [
+   70,
+   440
+  ],
+  [
+   110,
+   610
+  ],
+  [
+   820,
+   600
+  ],
+  [
+   1540,
+   620
+  ],
+  [
+   1480,
+   800
+  ],
+  [
+   760,
+   810
+  ],
+  [
+   60,
+   800
+  ]
+ ],
+ "worlds": {
+  "drowned": {
+   "ink": "101a1e",
+   "fill": "ece9d6",
+   "red": "ff7a4c",
+   "redt": "ffa27c",
+   "road": "f3f0dc",
+   "text": "f3efdf",
+   "halo": "0c161a",
+   "rub": "1a2c30",
+   "wash": "93a99e",
+   "roll": "5d7276",
+   "light": false,
+   "open": "unroll",
+   "rect": [],
+   "things": []
+  },
+  "mire": {
+   "ink": "17160d",
+   "fill": "efe7c4",
+   "red": "ff6f3c",
+   "redt": "ffa070",
+   "road": "f0e8bf",
+   "text": "f2ebcb",
+   "halo": "14140b",
+   "rub": "24210f",
+   "wash": "a59a62",
+   "roll": "7a6a44",
+   "light": false,
+   "open": "unroll",
+   "rect": [],
+   "things": []
+  },
+  "baths": {
+   "ink": "2a1210",
+   "fill": "f6eee6",
+   "red": "c4101a",
+   "redt": "98101a",
+   "road": "2a1210",
+   "text": "2a1210",
+   "halo": "efe4da",
+   "rub": "e6d8cd",
+   "wash": "b08a80",
+   "roll": "c9b8ae",
+   "light": true,
+   "open": "wipe",
+   "film": [
+    "e8e4e0",
+    "b8aca6"
+   ],
+   "rect": [],
+   "things": []
+  },
+  "pits": {
+   "ink": "0f1114",
+   "fill": "ecebe0",
+   "red": "ff6a40",
+   "redt": "ff9a78",
+   "road": "f3f2ea",
+   "text": "f3f2ea",
+   "halo": "0e1013",
+   "rub": "1e2127",
+   "wash": "9a9c9c",
+   "roll": "3c4148",
+   "light": false,
+   "open": "wipe",
+   "film": [
+    "8a8478",
+    "4c4a46"
+   ],
+   "rect": [],
+   "things": []
+  },
+  "foundry": {
+   "ink": "140e0a",
+   "fill": "f4e8c8",
+   "red": "b80f10",
+   "redt": "7c0c0c",
+   "road": "120d0a",
+   "text": "120d0a",
+   "halo": "f0d8a0",
+   "rub": "d8b878",
+   "wash": "b09a68",
+   "roll": "a08048",
+   "light": true,
+   "open": "turn",
+   "rect": [],
+   "things": []
+  },
+  "coast": {
+   "ink": "121417",
+   "fill": "f0ecde",
+   "red": "c4121a",
+   "redt": "98121a",
+   "road": "111316",
+   "text": "101214",
+   "halo": "d2d8d8",
+   "rub": "b4bdc0",
+   "wash": "9aa2a4",
+   "roll": "8d9498",
+   "light": true,
+   "open": "unroll",
+   "rect": [],
+   "things": []
+  },
+  "fleet": {
+   "ink": "101a20",
+   "fill": "f4f7f5",
+   "red": "c4121c",
+   "redt": "a4121c",
+   "road": "0f171c",
+   "text": "0f171c",
+   "halo": "eaf3f6",
+   "rub": "dce8ec",
+   "wash": "90a4ac",
+   "roll": "bcd0d8",
+   "light": true,
+   "open": "wipe",
+   "film": [
+    "f4fafc",
+    "b4ccd6"
+   ],
+   "rect": [],
+   "things": []
+  },
+  "rime": {
+   "ink": "17181c",
+   "fill": "f0ece2",
+   "red": "c81c1a",
+   "redt": "a01816",
+   "road": "17181c",
+   "text": "15161a",
+   "halo": "e6e3da",
+   "rub": "d2cfc6",
+   "wash": "9a9890",
+   "roll": "a8a49a",
+   "light": true,
+   "open": "unroll",
+   "burn": [
+    [
+     100,
+     1092.4
+    ],
+    [
+     120,
+     1087.1
+    ],
+    [
+     140,
+     1090.4
+    ],
+    [
+     160,
+     1098.9
+    ],
+    [
+     180,
+     1106.1
+    ],
+    [
+     200,
+     1105.2
+    ],
+    [
+     220,
+     1091.6
+    ],
+    [
+     240,
+     1065.9
+    ],
+    [
+     260,
+     1032.8
+    ],
+    [
+     280,
+     1000.5
+    ],
+    [
+     300,
+     977.1
+    ],
+    [
+     320,
+     967.8
+    ],
+    [
+     340,
+     973.0
+    ],
+    [
+     360,
+     988.3
+    ],
+    [
+     380,
+     1006.4
+    ],
+    [
+     400,
+     1019.8
+    ],
+    [
+     420,
+     1024.0
+    ],
+    [
+     440,
+     1019.1
+    ],
+    [
+     460,
+     1009.4
+    ],
+    [
+     480,
+     1001.5
+    ],
+    [
+     500,
+     1001.3
+    ],
+    [
+     520,
+     1011.6
+    ],
+    [
+     540,
+     1030.1
+    ],
+    [
+     560,
+     1050.9
+    ],
+    [
+     580,
+     1065.9
+    ],
+    [
+     600,
+     1068.5
+    ],
+    [
+     620,
+     1055.7
+    ],
+    [
+     640,
+     1030.0
+    ],
+    [
+     660,
+     997.8
+    ],
+    [
+     680,
+     967.6
+    ],
+    [
+     700,
+     946.4
+    ],
+    [
+     720,
+     937.4
+    ],
+    [
+     740,
+     938.8
+    ],
+    [
+     760,
+     945.2
+    ],
+    [
+     780,
+     949.6
+    ],
+    [
+     800,
+     946.6
+    ],
+    [
+     820,
+     935.0
+    ],
+    [
+     840,
+     917.8
+    ],
+    [
+     860,
+     901.6
+    ],
+    [
+     880,
+     893.6
+    ],
+    [
+     900,
+     898.4
+    ],
+    [
+     920,
+     916.5
+    ]
+   ],
+   "charred": {
+    "ink": "0f0c0b",
+    "fill": "f0ece2",
+    "red": "ff6a40",
+    "redt": "ff9468",
+    "road": "efe6d8",
+    "text": "f2e9dc",
+    "halo": "0f0c0a",
+    "rub": "1f1916",
+    "wash": "9a9890",
+    "roll": "3c322b"
+   },
+   "rect": [],
+   "things": []
+  },
+  "barrow": {
+   "ink": "14181a",
+   "fill": "eef0ea",
+   "red": "ff8048",
+   "redt": "ffa478",
+   "road": "f4f6f2",
+   "text": "f4f6f2",
+   "halo": "0f1416",
+   "rub": "2a3134",
+   "wash": "9aa39c",
+   "roll": "6d7376",
+   "light": false,
+   "open": "unroll",
+   "rect": [],
+   "things": []
+  },
+  "hive": {
+   "ink": "17130e",
+   "fill": "f4ecd6",
+   "red": "b41412",
+   "redt": "8c0e0d",
+   "road": "16120d",
+   "text": "16120d",
+   "halo": "efe6d0",
+   "rub": "e0d8c2",
+   "wash": "a09478",
+   "roll": "b0a488",
+   "light": true,
+   "open": "unroll",
+   "rect": [],
+   "things": []
+  },
+  "spire": {
+   "ink": "0a1020",
+   "fill": "e9eef0",
+   "red": "ff7e4e",
+   "redt": "ffa884",
+   "road": "ecf2f4",
+   "text": "eef3f5",
+   "halo": "070c18",
+   "rub": "0e1626",
+   "wash": "86a4b0",
+   "roll": "8a7a58",
+   "light": false,
+   "open": "unroll",
+   "rect": [],
+   "things": []
+  },
+  "silence": {
+   "ink": "16181d",
+   "fill": "f7f7f4",
+   "red": "c4111e",
+   "redt": "a50f1a",
+   "road": "15171c",
+   "text": "14161b",
+   "halo": "f4f6f7",
+   "rub": "eef1f1",
+   "wash": "9aa0a6",
+   "roll": "a8a7a0",
+   "light": true,
+   "open": "unroll",
+   "rect": [],
+   "things": []
+  },
+  "pyre": {
+   "ink": "1a0e0b",
+   "fill": "ece5d9",
+   "red": "b60d16",
+   "redt": "84090f",
+   "road": "1d0f0b",
+   "text": "1b0e0a",
+   "halo": "e2dbd0",
+   "rub": "d6cfc3",
+   "wash": "a0968a",
+   "roll": "a59d90",
+   "light": true,
+   "open": "unroll",
+   "rect": [],
+   "things": []
+  },
+  "garden": {
+   "ink": "12170b",
+   "fill": "f0eed0",
+   "red": "ff6a78",
+   "redt": "ffa0a8",
+   "road": "f0efcc",
+   "text": "f2f1d4",
+   "halo": "0d1207",
+   "rub": "1b2410",
+   "wash": "a8b078",
+   "roll": "6a7444",
+   "light": false,
+   "open": "unroll",
+   "rect": [],
+   "things": []
+  },
+  "sky": {
+   "ink": "140d10",
+   "fill": "f8ecc8",
+   "red": "b00c14",
+   "redt": "780a10",
+   "road": "120c10",
+   "text": "120c10",
+   "halo": "f2d894",
+   "rub": "dcb868",
+   "wash": "b89a60",
+   "roll": "5a3a28",
+   "light": true,
+   "open": "turn",
+   "rect": [],
+   "things": []
+  }
+ }
+}

@@ -1,10 +1,10 @@
 """lk: bold signs for the lands, in stage units. T(P) gives a pen a second layer (tone). Everything in front wipes what is behind it."""
-import numpy as np, cv2, shapely.geometry as sg, shapely.affinity as sa
+import os, numpy as np, cv2, shapely.geometry as sg, shapely.affinity as sa
 from mk import *
 A = lambda *p: np.array(p, float)
 class L:
     def __init__(s, sh, sd=1, wt=1.):
-        s.P = sh.pen(sd); s.sh = sh; s.r = rng(sd + 77); s.t = np.zeros_like(s.P.a); s.wt = wt
+        s.P = sh.pen(sd); s.sh = sh; s.P.fill = (lambda *a, **k: None) if os.environ.get('MAP_BLANK') else s.P.fill; s.r = rng(sd + 77); s.t = np.zeros_like(s.P.a); s.wt = wt
     def tone(s, poly, k):
         a = s.P.a; s.P.a = s.t; s.P.fill(poly, k); s.P.a = a
     def wipe(s, poly):
