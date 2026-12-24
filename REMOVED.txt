@@ -1,0 +1,12 @@
+assets/art/rigs_li/frog_catcher/forearm_f_rim.webp.import
+assets/art/rigs_li/frog_catcher/forearm_n_rim.webp.import
+assets/art/rigs_li/frog_catcher/forearm_n_rim2.webp.import
+assets/art/rigs_li/frog_catcher/hand_n_rim.webp.import
+assets/art/rigs_li/frog_catcher/shin_f_rim.webp.import
+assets/art/rigs_li/frog_catcher/shin_f_rim2.webp.import
+assets/art/rigs_li/frog_catcher/shin_n_rim.webp.import
+assets/art/rigs_li/frog_catcher/shin_n_rim2.webp.import
+assets/art/rigs_li/frog_catcher/thigh_f_rim.webp.import
+assets/art/rigs_li/frog_catcher/thigh_n_rim.webp.import
+assets/art/rigs_li/frog_catcher/upperarm_f_rim.webp.import
+assets/art/rigs_li/frog_catcher/upperarm_n_rim.webp.import
