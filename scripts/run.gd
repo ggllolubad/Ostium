@@ -1311,21 +1311,66 @@ static func socket_rune(h: Dictionary, slot: String, rune: String) -> String:
 	save()
 	return "%s set into %s." % [C.runes[rune].name, C.gear[it.id].name]
 
-static func equip(h: Dictionary, it: Dictionary) -> String:
+## `slot`: which of the two trinket places ("" for the first free one, else the first). What lay there goes into the pack.
+static func equip(h: Dictionary, it: Dictionary, slot := "") -> String:
 	var g: Dictionary = C.gear[it.id]
-	if g.cls != null and g.cls != h.key:
+	if not can_wear(h, it):
 		return "Only the %s can use that." % Data.HEROES[g.cls].name
-	var slot: String = g.slot
-	if slot == "trinket":
-		slot = "trinket1" if h.gear.trinket1.is_empty() else ("trinket2" if h.gear.trinket2.is_empty() else "trinket1")
+	slot = place_for(h, it, slot)
 	var old: Dictionary = h.gear[slot]
 	h.gear[slot] = it
-	r.stash.erase(it)
+	for i in r.stash.size():       # this very thing: erase() would take the first of two that are alike, and leave this one in both places
+		if is_same(r.stash[i], it):
+			r.stash.remove_at(i)
+			break
 	if not old.is_empty():
 		r.stash.append(old)
 	h.hp = min(h.hp, max_hp(h))
 	save()
 	return "%s equips %s." % [h.name, g.name]
+
+static func can_wear(h: Dictionary, it: Dictionary) -> bool:
+	var g: Dictionary = C.gear[it.id]
+	return not h.get("dead", false) and (g.cls == null or g.cls == h.key)
+
+## The place `it` would lie in on this hero; `want` counts only where it fits (a trinket has two places).
+static func place_for(h: Dictionary, it: Dictionary, want := "") -> String:
+	var kind: String = C.gear[it.id].slot
+	if kind != "trinket":
+		return kind
+	if want in ["trinket1", "trinket2"]:
+		return want
+	return "trinket1" if h.gear.trinket1.is_empty() else ("trinket2" if h.gear.trinket2.is_empty() else "trinket1")
+
+## A thing taken off a hero, into the pack (the inventory, 2026-12-24).
+static func take_off(h: Dictionary, slot: String) -> String:
+	var it: Dictionary = h.gear.get(slot, {})
+	if it.is_empty() or h.dead:
+		return ""
+	h.gear[slot] = {}
+	r.stash.append(it)
+	h.hp = min(h.hp, max_hp(h))
+	save()
+	return "%s takes off %s." % [h.name, C.gear[it.id].name]
+
+## A thing handed straight from one hero to another. If their place is taken, what lay there comes back in exchange when the giver can use it, else it goes into the pack.
+static func hand_on(from: Dictionary, slot: String, to: Dictionary, to_slot := "") -> String:
+	var it: Dictionary = from.gear.get(slot, {})
+	if it.is_empty() or is_same(from, to) or from.dead or not can_wear(to, it):
+		return ""
+	to_slot = place_for(to, it, to_slot)
+	var old: Dictionary = to.gear[to_slot]
+	to.gear[to_slot] = it
+	from.gear[slot] = {}
+	if not old.is_empty():
+		if can_wear(from, old):
+			from.gear[slot] = old
+		else:
+			r.stash.append(old)
+	for h in [from, to]:
+		h.hp = min(h.hp, max_hp(h))
+	save()
+	return "%s hands %s to %s." % [from.name, C.gear[it.id].name, to.name]
 
 static func merchant_stock() -> Dictionary:
 	var n := node(r.at)

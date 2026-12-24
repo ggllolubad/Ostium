@@ -291,7 +291,7 @@ func _press() -> void:
 
 ## Esc: the button that goes back, if the screen has one; on a screen that only asks for a choice, the settings, as in a
 ## fight. Never one that ends something (Leave, Take nothing, Turn back). False: whoever is there answers Esc itself.
-const BACK := ["keep the descent", "back", "close", "not now", "cancel", "back to the cards", "back to all the cards", "back to the market", "back to the camp", "back to the fire", "another card", "back to the doors", "back to the yard"]
+const BACK := ["keep the descent", "back", "close", "not now", "cancel", "back to the cards", "back to all the cards", "back to the market", "back to the camp", "back to the fire", "put it back", "back to their things", "back to the map", "another card", "back to the doors", "back to the yard"]
 func _back(m: Node) -> bool:
 	var typing := get_viewport().gui_get_focus_owner()
 	if typing is LineEdit:

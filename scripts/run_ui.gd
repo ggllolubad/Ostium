@@ -4207,6 +4207,10 @@ func _stores(pos: Vector2) -> void:
 
 func show_roster() -> void:
 	Telemetry.where("descent: roster")
+	if BagView.wanted():
+		var at_camp: bool = Run.node(Run.r.at).get("type", "") == "waypoint" and Run.r.get("resolving", "") != ""
+		BagView.open(self, show_waypoint if at_camp else show_map, at_camp)
+		return
 	var what: String = Run.shape().name
 	if Run.shape_id() == "hunt" and Data.ENEMIES.has(String(Run.r.get("commission", ""))):
 		what += ": " + Data.ENEMIES[Run.r.commission].name
