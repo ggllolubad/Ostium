@@ -80,10 +80,14 @@ func _fight() -> void:
 		if rounds == 0:
 			ok(mine, "queues a card for its own hero in the shared Ordo")
 		await _wait(func(): return m.plan.size() >= 2 or m.s.outcome != "", 15.0)
+		var said := str(m.plan.map(func(q): return "%s:%s>%s" % [q.get("hero", "?"), q.get("card", q.get("kit", "?")), q.get("target", "?")]))
 		await _frames(5)
+		var t0 := Time.get_ticks_msec()
 		m._commit()   # Ready
 		await _wait(func(): return m.s.round > rnd or m.s.outcome != "", 60.0)
 		rounds += 1
+		print("[%s] round %d (now %d, %.1f s): queued %s, plan %s, ready %s, resolving %s, outcome '%s', foes %s" % [role, rnd, m.s.round, (Time.get_ticks_msec() - t0) / 1000.0, mine,
+			said, m.coop.ready_slots, m.resolving, m.s.outcome, m.s.enemies.map(func(e): return "%s hp %s%s" % [e.id, e.hp, " dead" if e.dead else ""])])
 	ok(m.s.outcome == "victory", "the fight is won together")
 
 ## The spoils after the fight: each machine presses only what is its own; the other waits.
