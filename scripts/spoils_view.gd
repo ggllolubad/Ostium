@@ -66,11 +66,12 @@ static var _things := {}
 const SEEN := [
 	"barrow_boss", "barrow_hall", "barrow_mound", "barrow_tomb", "baths_boss", "baths_cistern", "baths_furnace", "baths_pool", "belfry",
 	"brine_grotto", "coast_boss", "coast_cliffs", "coast_cove", "coast_light", "crypt_stair", "crypt_vault", "fleet_boss", "fleet_deck",
-	"fleet_hold", "fleet_ice", "foundry_boss", "foundry_floor", "foundry_mould", "foundry_roof", "garden_boss", "garden_grove", "garden_hedge",
-	"garden_walk", "hive_boss", "hive_comb", "hive_spires", "mire_bog", "mire_boss", "mire_drown", "mire_hut", "nave",
-	"ossuary", "pits_boss", "pits_chapel", "pits_shaft", "pits_vent", "pyre_boss", "pyre_crypt", "pyre_nave", "pyre_stake",
-	"rime_boss", "rime_crevasse", "rime_glacier", "rime_hall", "silence_rift", "silence_shrine", "sky_boss", "sky_choir", "sky_gate",
-	"sky_ruins", "sky_throne", "spire_boss", "spire_dome", "spire_orrery", "spire_stair", "spire_top", "stair", "throne"]
+	"fleet_hold", "fleet_ice", "foundry_boss", "foundry_floor", "foundry_mould", "foundry_roof", "garden_boss", "garden_grove", "garden_heart",
+	"garden_hedge", "garden_walk", "hive_boss", "hive_brood", "hive_comb", "hive_spires", "mire_bog", "mire_boss", "mire_drown",
+	"mire_hut", "nave", "ossuary", "pits_boss", "pits_chapel", "pits_shaft", "pits_vent", "pyre_boss", "pyre_crypt",
+	"pyre_nave", "pyre_stake", "rime_boss", "rime_crevasse", "rime_glacier", "rime_hall", "silence_boss", "silence_camp", "silence_rift",
+	"silence_shrine", "silence_tundra", "sky_boss", "sky_choir", "sky_gate", "sky_ruins", "sky_throne", "spire_boss", "spire_dome",
+	"spire_orrery", "spire_stair", "spire_top", "stair", "throne"]
 
 # ================================================================== whether, and the way in
 static func on(r: String) -> bool:
