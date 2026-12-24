@@ -100,6 +100,8 @@ func _check(ui, name: String) -> void:
 	# the map is its own composition: a header strip above a wider chart sheet (rule at x 52 / 1548), with a caption
 	# under it; there only the chart's sides are checked, and the header strip is left to its own panel
 	safe = Rect2(52.0 + MARGIN, 100.0, 1548.0 - 52.0 - 2.0 * MARGIN, 900.0) if name == "map" else SAFE
+	if ui.stall != null:      # the merchant's table fills the stage: things may lie anywhere on it, but not over its edge
+		safe = Rect2(0, 0, 1600, 1000)
 	_walk(ui.screen, bad)
 	for b in bad:
 		print("FAIL %-16s %s" % [name, b])
@@ -131,7 +133,7 @@ func _walk(n: Node, bad: Array) -> void:
 			var r := _ink_rect(ctl)
 			var full: bool = r.size.x >= 1300.0 or r.size.y >= 820.0   # backdrops, the sheet itself, veils
 			var deco: bool = c is TextureRect and String((c as TextureRect).texture.resource_path if (c as TextureRect).texture else "").contains("/map/")   # cartouche, ink emblems
-			if safe != SAFE and (r.position.y < 100.0 or r.position.y > 900.0):
+			if safe != SAFE and safe.position.y > 0.0 and (r.position.y < 100.0 or r.position.y > 900.0):
 				continue   # the map's header strip and its caption
 			if c is Label and r.position.y < 60.0:
 				continue   # the writ's own title, set in the cartouche over the rule

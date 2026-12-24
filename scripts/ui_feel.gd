@@ -495,7 +495,10 @@ static func _ghost(g: Node2D, what: Dictionary, r: Rect2) -> Node2D:
 	var h := Node2D.new()
 	h.position = r.get_center()
 	g.add_child(h)
-	if String(what.get("card", "")) != "":
+	var own: Node2D = ghost_of.call(what) if ghost_of.is_valid() and not what.has("card") else null
+	if own != null:
+		h.add_child(own)
+	elif String(what.get("card", "")) != "":
 		var c := UiCard.new()
 		c.setup(_main if _main != null and is_instance_valid(_main) else h, -1, -1, String(what.card))
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -732,6 +735,10 @@ static func _sum_fresh() -> bool:
 
 # ================================================================== the acts
 ## Bought at a stall: coins from the purse to the price, the thing into the satchel. `what`: {"icon": id} or {"card": id}.
+## Set by a scene that shows where money goes (a keeper's box) and what the things bought look like there: a point of the stage, and a Callable(what) -> Node2D or null.
+static var till := Vector2(-1, -1)
+static var ghost_of := Callable()
+
 static func paid(what := {}, purse := "gold") -> void:
 	hush()
 	var has := int(Run.r.get("gold", 0)) if purse == "gold" else int(Run.meta.get("ostia", 0))
@@ -742,6 +749,8 @@ static func paid(what := {}, purse := "gold") -> void:
 	var r: Rect2 = _press.rect
 	var near := _price_near(r)
 	var to := near.get_global_rect().get_center() if near != null else Vector2(r.end.x - 40.0, r.get_center().y)
+	if till.x >= 0.0:
+		to = till
 	await _tree.process_frame
 	if not _ensure():
 		return

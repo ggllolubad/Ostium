@@ -238,6 +238,7 @@ func _coop_banner(who: int) -> void:
 var _place := ""
 var _same := false
 var spoils: SpoilsView = null   # the floor after a fight, while the fight still owes something (scripts/spoils_view.gd)
+var stall: MerchantTable = null   # the wandering merchant's table, while he is dealt with (scripts/merchant_table.gd)
 var _next_place := ""      # set by the callers that name their own place (the writ, the prepare screen)
 var _bar_was := {}         # what each bar on this place last showed, by where it stands
 
@@ -247,6 +248,8 @@ func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
 		main.board.visible = false   # the fight's HP plates draw on a high layer; never let them show through a screen
 	if spoils != null and not spoils.stays():
 		spoils.leave()
+	if stall != null and not stall.stays():
+		stall.leave()
 	if bgp == "" and not Run.r.is_empty():
 		# inside a run no screen is bare parchment: titled ones are writs, the rest sit on the sheet over the world
 		if title != "":
@@ -301,9 +304,9 @@ func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
 	else:
 		Stage.bleed(bg)
 	screen.add_child(bg)
-	bg.visible = spoils == null   # over the floor after a fight a screen has no ground of its own
+	bg.visible = spoils == null and stall == null   # over the floor after a fight a screen has no ground of its own
 	var veil := ColorRect.new()
-	veil.visible = spoils == null
+	veil.visible = spoils == null and stall == null
 	veil.color = Color(0, 0, 0, 0.18) if hub or bare else UiStyle.DIM
 	veil.size = size
 	Stage.bleed(veil)
@@ -1977,7 +1980,7 @@ func _fight(n: Dictionary) -> void:
 		setup.foe_hp = float(setup.foe_hp) * 1.1   # the guardian is an elite fight at 1.1x HP, and brings an ally too (Cole, 2026-12-02)
 	if n.get("final", false):
 		setup.foe_hp = float(setup.foe_hp) * 1.15   # a shape's end room (reliquary, gauntlet, cache, gate) is a cut above
-	SpoilsView.want(room)
+	SpoilsView.want(SpoilsView.room_of(n))
 	var line: Array = Run.lineup(n, idx)
 	var fseed: int = int(Run.r.seed) + Run.r.nodes_moved * 97
 	main.enter_fight(FightLoad.for_fight(room, line, setup.heroes), func(): main.start_run_fight(idx, setup, fseed, line))
@@ -2268,6 +2271,13 @@ func show_merchant() -> void:
 	Telemetry.where("descent: merchant")
 	_place_music("merchant")
 	var st := Run.merchant_stock()
+	if MerchantTable.on():        # his table, seen from over it; the writ below is what it was before
+		if stall == null:
+			MerchantTable.open(self)
+		stall.step(st)
+		Tutor.offer.call_deferred("merchant")
+		Run.save()
+		return
 	next_who = 0   # co-op: anyone may buy (first click wins); a card goes to its hero's player
 	_writ("The Merchant", "He trades in what %s gives back." % Run.world_name().replace("The ", "the "), "", "merchant")
 	Tutor.offer.call_deferred("merchant")

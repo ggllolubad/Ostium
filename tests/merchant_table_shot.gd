@@ -1,0 +1,93 @@
+extends SceneTree
+## Pictures of the wandering merchant's table (scripts/merchant_table.gd):
+##   godot --path . --script res://tests/merchant_table_shot.gd -- <out dir> <case> [case ...]      case: world[:state[:heroes]]   state: full, hover, sold, poor, camp, ware, arrive
+## SHOT_SIZE=3840x2160 sets the window (give xvfb-run a screen that large).
+var m: Node
+var out := ""
+func snap(n: String) -> void:
+	await process_frame
+	await process_frame
+	root.get_texture().get_image().save_jpg(out.path_join(n + ".jpg"), 0.94)
+	print("saved ", n)
+func wait(s: float) -> void:
+	await create_timer(s).timeout
+func _initialize() -> void:
+	SaveIO.dir = "user://test_saves_merchant"
+	var a := OS.get_cmdline_user_args()
+	out = a[0]
+	root.size = Vector2i(1600, 1000)
+	if OS.get_environment("SHOT_SIZE") != "":
+		var wh := OS.get_environment("SHOT_SIZE").split("x")
+		root.size = Vector2i(int(wh[0]), int(wh[1]))
+	m = load("res://scenes/main.tscn").instantiate()
+	root.add_child(m)
+	await process_frame
+	Tutor.quiet = true
+	UiStyle.settings["merchant_table"] = true
+	SaveIO.remove(Run.meta_path())
+	Run.meta_load()
+	m.hub.visible = false
+	var ui: RunUI = m.run_ui
+	ui.visible = true
+	ui.hub_world = "drowned"
+	ui._begin_run()
+	await wait(0.5)
+	for c in a.slice(1):
+		await shoot(ui, c)
+	quit()
+static func company(n: int) -> void:
+	var names := ["Gunnhild", "Isaut of the Gate", "Bede", "Torvald of No House"]
+	var keys := ["bulwark", "duelist", "elementalist", "billman"]
+	while Run.r.heroes.size() < n:
+		Run.r.heroes.append(Run.r.heroes[0].duplicate(true))
+	Run.r.heroes.resize(n)
+	for i in n:
+		Run.r.heroes[i].key = keys[i]
+		Run.r.heroes[i].name = names[i]
+func shoot(ui: RunUI, c: String) -> void:
+	var f := c.split(":")
+	var state: String = f[1] if f.size() > 1 else "full"
+	company(int(f[2]) if f.size() > 2 else 4)
+	Run.r.world = f[0]
+	seed(11)
+	Run.r.seed = randi()
+	var n: Dictionary = Run.node(Run.r.at)
+	n.erase("stock")
+	n.type = "waypoint" if state == "camp" else "merchant"
+	Run.r.gold = 40 if state == "poor" else 380
+	Run.r.belt = []
+	MerchantTable.done()
+	if ui.stall != null:
+		ui.stall.leave()
+	_point(null)
+	ui.show_merchant()
+	if state == "arrive":
+		for k in 4:
+			await wait(0.09)
+			await snap("%s_arrive%d" % [f[0], k])
+		return
+	await wait(1.4)
+	var t := ui.stall
+	if t == null:
+		print("no table")
+		return
+	match state:
+		"hover":
+			_point(t.hits["card:2"])
+			await wait(0.6)
+		"ware":
+			_point(t.hits["find1"])
+			await wait(0.9)
+		"sold":
+			for k in ["card:1", "find0", "flask1", "food"]:
+				ui.stall.hits[k].pressed.emit() if ui.stall.hits[k] is Button else ui.stall.hits[k].reward_cb.call()
+				await wait(0.3)
+			await wait(2.5)
+	await snap("%s_%s_%d" % [f[0], state, Run.r.heroes.size()])
+	_point(null)
+	await wait(0.3)
+func _point(c: Control) -> void:
+	var e := InputEventMouseMotion.new()
+	e.position = root.get_final_transform() * (c.get_global_rect().get_center() + Vector2(Stage.off)) if c != null else Vector2(3, 3)
+	e.global_position = e.position
+	Input.parse_input_event(e)

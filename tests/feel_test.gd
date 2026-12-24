@@ -306,6 +306,8 @@ func _initialize() -> void:
 
 ## A line of the merchant's ledger by the icon beside it: the button whose rect holds that icon.
 func _ware(ui: Node, icon: String) -> Control:
+	if ui.stall != null:                    # his table: the thing itself
+		return ui.stall.hits.get(icon)
 	var tex := UiStyle.icon(icon)
 	for t in ui.screen.find_children("*", "TextureRect", true, false):
 		if t.texture == tex and t.is_visible_in_tree() and t.global_position.y > 480.0:

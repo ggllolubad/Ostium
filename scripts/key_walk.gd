@@ -86,7 +86,7 @@ func _walk(n: Node, layer: int, z: int, a: float, clip: Rect2, out: Array) -> vo
 	elif n is CanvasItem:
 		var ci := n as CanvasItem
 		a *= ci.modulate.a
-		if not ci.visible or a < 0.06:
+		if not ci.visible or (a < 0.06 and not ci.has_meta("keys_reach")):   # (a card that lies on a table waits unseen over its own picture)
 			return
 		z = (z if ci.z_as_relative else 0) + ci.z_index
 		if ci is Control:
