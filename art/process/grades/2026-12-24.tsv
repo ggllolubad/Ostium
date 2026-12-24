@@ -232,3 +232,72 @@ spoil_simmering_matron	ruler's thing	B+	3	waves read as figures
 loot_glass_blowers_pipe	thing	B+	4	little heat at the joint
 loot_pry_bar_tip	thing	B	4	prongs gape like a beak
 rest_duelist__bladedancer	character (rest)	A-	3	sash stiff as a hose
+floor_barrow_boss	floor	B+	1	-
+floor_barrow_hall	floor	B+	2	-
+floor_barrow_mound	floor	B+	2	-
+floor_barrow_tomb	floor	B+	2	joints round like a hose
+floor_baths_boss	floor	B+	1	-
+floor_baths_cistern	floor	B+	1	-
+floor_baths_furnace	floor	B+	2	-
+floor_baths_pool	floor	B+	2	-
+floor_belfry	floor	B+	2	-
+floor_brine_grotto	floor	B+	2	seams from sharp to blurred
+floor_coast_boss	floor	B+	1	seams from sharp to blurred
+floor_coast_cliffs	floor	B+	2	-
+floor_coast_cove	floor	B+	2	-
+floor_coast_light	floor	B+	1	-
+floor_crypt_stair	floor	B+	1	-
+floor_crypt_vault	floor	B+	1	-
+floor_fleet_boss	floor	B+	1	-
+floor_fleet_deck	floor	B+	2	-
+floor_fleet_hold	floor	B+	2	-
+floor_fleet_ice	floor	B+	1	-
+floor_foundry_boss	floor	B+	1	-
+floor_foundry_floor	floor	B+	2	rust sprayed on
+floor_foundry_mould	floor	B+	2	rust sprayed on
+floor_foundry_roof	floor	B+	1	-
+floor_garden_boss	floor	B+	1	-
+floor_garden_grove	floor	B	1	blurred, leather
+floor_garden_heart	floor	B	1	bare pink ground, no molehills
+floor_garden_hedge	floor	B	1	blurred, wood grain
+floor_garden_walk	floor	B	1	lizard skin, no pond
+floor_hive_boss	floor	B+	1	-
+floor_hive_brood	floor	B	1	two smooth ovals on orange
+floor_hive_comb	floor	B	1	blurred cells
+floor_hive_spires	floor	B+	1	-
+floor_mire_bog	floor	B+	1	-
+floor_mire_boss	floor	B+	1	half the picture smooth green
+floor_mire_drown	floor	B+	1	reeds like bamboo
+floor_mire_hut	floor	B+	1	-
+floor_nave	floor	B+	2	-
+floor_ossuary	floor	B+	2	-
+floor_pits_boss	floor	B+	1	-
+floor_pits_chapel	floor	B+	1	-
+floor_pits_shaft	floor	B+	1	-
+floor_pits_vent	floor	B+	1	seams from sharp to blurred
+floor_pyre_boss	floor	B+	1	-
+floor_pyre_crypt	floor	B+	1	-
+floor_pyre_nave	floor	B+	1	-
+floor_pyre_stake	floor	B+	1	-
+floor_rime_boss	floor	B	1	flat pale shape
+floor_rime_crevasse	floor	B	1	footprints smooth tubs
+floor_rime_glacier	floor	B+	1	-
+floor_rime_hall	floor	B+	1	-
+floor_silence_boss	floor	B	1	flat white tongue
+floor_silence_camp	floor	B	1	printed lines in the footprints
+floor_silence_rift	floor	B+	1	-
+floor_silence_shrine	floor	B	1	footprints smooth tubs
+floor_silence_tundra	floor	B	1	printed lines in the footprints
+floor_sky_boss	floor	B	1	gold like road marking
+floor_sky_choir	floor	B	1	gold like road marking
+floor_sky_gate	floor	B+	1	same spatter as in other rooms
+floor_sky_ruins	floor	B	1	gold like road marking
+floor_sky_throne	floor	B	1	gold like road marking
+floor_spire_boss	floor	B+	1	-
+floor_spire_dome	floor	B+	1	-
+floor_spire_orrery	floor	B+	1	same spatter as in other rooms
+floor_spire_stair	floor	B+	1	-
+floor_spire_top	floor	B	1	two flat sheets
+floor_stair	floor	B+	2	-
+floor_throne	floor	B+	1	-
+floor_throne__drowned_king	floor	B+	2	-
