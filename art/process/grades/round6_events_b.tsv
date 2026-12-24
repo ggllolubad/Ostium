@@ -1,0 +1,61 @@
+event	grade	form	material	construction	detail	character	finish	grade_once_faults_are_fixed	redraw_list	faults_and_cure(picture_px_1200x1080)	round6_grade
+pyre_ash_reader	B	-1	0	0	+1	+2	+1	B+	wrist at the sieve, shin and ankle, thigh	Shoulders and dust are cured. 1 Forearm ends in a round knob outside the sieve's rim while the hand lies inside it (365,555): one wrist going over the rim, sleeve drawn back from it. 2 Crossed shin ends in two balls set beside each other, not an ankle (535,960): ankle bones on both sides, heel, the foot turned in. 3 End of the far thigh is a cut log with rays (590,800)	B
+ships_galley	B	0	-1	0	+1	+1	0	B+	ice wall, hacked hole	1 Ice is still a sheet of misty light with a soft left edge, not a mass (its edge 425,100 to 460,1070): a hard broken front edge with thickness, cracks that go in, white bruises, things frozen inside bent by it. 2 Hacked hole is a handful of folded tin boxes (560,730): one bowl broken into the ice, shell-shaped faces, chips lying on the floor	B
+abbess_ghost	B+	+1	+1	0	+1	+2	+1	A-	mask and face	Dark slit in the veil still crosses her own mouth behind the lattice (520,480)	B+
+barrow_paid_mourner	B+	+1	+1	0	+2	+2	+1	A-	mourner's near arm	Hand on the wall is good. Near arm is a stump behind her back, breast a smooth bell (1010,700)	B+
+barrow_quicklime_pit	B+	+1	+1	+1	+2	+2	+1	A-	rings in the walls	Crow has spread feathers now. Loose rings on the walls read as bubbles (545,300; 1030,420)	B+
+baths_scalding_font	B+	+1	+1	0	+1	+2	+1	A-	front child's neck	Children have faces, curls and hands. The front one has no neck or shoulders under the raised arms (580,990)	B
+bog_offering	B+	+1	0	0	+1	+2	0	A-	hair, bent sword	A bog mummy sunk in peat now, no rope: content note settled. Bent sword is a strip of folded card (430,760): thick leaf-shaped blade, broken once, green edge. Hair is still one helmet plate (130,600): matted strands	B
+coast_false_light	B+	+1	+1	0	+1	+2	+1	A-	grass, ship's windows	Grass cushions are still smooth (1020,930); ship's windows are four white tiles (395,450)	B+
+coast_wreckers_table	B+	+1	+1	-1	+2	+2	+1	A-	lookout's boots	Man in red has neck and both arms now. The lookout stands with his boots ON the table (875,640): put him behind it, cut by its edge	B+
+cocooned_knight	B+	+1	+1	+1	+1	+2	+1	A-	sword, orange hole	Orange hole still has a hard edge like a tag (470,590); threads round the sword are bent pins (655,510)	B+
+collapsed_stair	B+	+1	+1	0	+1	+1	+1	A-	left wall's edge	Mortar on the left edge still crumbles into black bits (300,620)	B+
+confession_fire	B+	+1	+1	0	+1	+2	+1	A-	ground line behind	Flames move now. Behind him floor and night meet in one ruled line (300,390)	B+
+corpse_cart	B+	+1	+1	0	+1	+2	+1	A-	living man's face cloth	Cloth now has bands but no mouth or nose under it: he is hard to tell alive (310,490)	B+
+drowned_guest	B+	+1	+1	0	+1	+2	+1	A-	knee and leg	Wrists are cured. Near leg is a straight post under the water with bubbles for a knee (400,790)	B+
+eel_nest	B+	+1	+1	+1	+1	+2	0	A-	big eel's jaw	Seam is cured. Lower jaw hangs as a loose red tongue-shaped piece (620,760)	B+
+fairy_ring	B+	+1	+1	0	+1	+2	+1	A-	dead man's ribs	Petals and ground are cured. Ribs are four loose hoops in a row between boot and hat (540,430)	B+
+fallen_feather	B+	+1	+1	0	+1	+2	+1	A-	dotted joints	Clouds are cured. Two joints still break into rows of dots (820,820; 1130,1020)	B+
+figurehead	B+	+1	+1	0	+1	+2	+1	A-	neck, chest	Skirt, tears and ice are cured. Shoulders have no neck to sit on: head is stuck on in front (670,195)	B
+fleet_loaded_gun	B+	0	+1	+1	+1	+2	+1	A-	gunner's chest	Face, hand and far ship are cured. Chest is a hollow tailor's dummy ending in a point at the belt (900,560): shirt that hangs and tucks in	B
+frozen_campfire	B+	+1	+1	+1	+1	+2	+1	A-	foot of the flame	Snow foot is cured. White foot of the flame is folded paper (590,790)	B+
+frozen_scout	B+	+1	+1	0	+1	+2	+1	A-	raised arm's shoulder	Staff and water are cured. Raised arm is a square bag set beside the hood, no shoulder (720,280)	B+
+garden_sleeper	B+	+1	+1	0	+2	+2	+1	A-	roots at the head	Roots at the head still turn in pipe corners (150,290)	B+
+gardeners_journal	B+	+1	+1	0	+2	+2	+1	A-	root writing	Roots now grow out of the page, still wire where they start (720,560)	B+
+hag_kettle	B+	+1	+1	0	+1	+1	+1	A-	candle flames in the coals	Three candle flames still stand between the coals, third round running (465,870; 605,1000; 740,980): low flames licking along the coals	B+
+hive_queens_portion	B+	+1	+1	0	+1	+2	0	A-	crown on the seal	No longer reads as anything else. Crown is a flat printed sticker (610,960): press it into the wax, uneven, with a lit edge	B
+hive_stung_man	B+	+1	+1	0	+1	+2	+1	A-	near foot, sting	Sting's sac is torn now but reads as a rose (590,510); a strip of bare foot hangs behind his thigh, joined to nothing (490,930)	B+
+honey_cell	B+	+1	+1	0	+1	+1	+1	A-	stitched cell edges	Curls are gone. Fine dotted line still runs along every cell like a seam (230,350)	B+
+lantern_keeper	B+	+1	0	+1	+1	+2	+1	A-	back of the raised hand	Shawl, apron and handle are cured. Back of the raised hand is one grey lump like a mitten end (465,340)	B
+listening_stone	B+	+1	+1	0	+1	+2	+1	A-	ear hole, stone's foot	Prints sink in now. Ear hole is polished steel (625,410); stone ends in a cut arch over the snow (640,890)	B+
+pilgrim_corpse	B+	0	0	+1	+1	+2	+1	A-	head, edge of the silt	Head, hat and pack are found at once now. White patch and bubble on his cheek cannot be read (630,545); silt has a map's coastline (330,900)	B
+pits_yellow_seam	B+	+1	+1	0	+2	+2	0	A-	pattern of the seam	Neckcloth is cured. Seam is one mosaic of even stones like a giraffe's hide (900,300)	B+
+plague_doctor	B+	0	+1	+1	+1	+1	+1	A-	body under the coat	Skirt is cloth again. Trunk is still a dark lump, arms come from nowhere (560,420)	B+
+pyre_unfinished_saint	B+	0	0	0	+1	+2	+1	A-	charred legs, empty hall	Chest and burning edge are cured. Legs are turned wood with grain and a ball in each knee that reads as an eye (505,930): split char along the bone. Hall behind is still nearly empty	B
+rift_edge	B+	+1	+1	0	+1	+2	+1	A-	iris	Lids are flesh now. Iris is a compass ring of rays (490,510): uneven, shaded by the upper lid	B+
+rime_hanging_climber	B+	+1	+1	-1	+1	+2	+1	A-	blocks in the glow	Icicles are cured. Two ice blocks float over the fire on nothing (510,800): wedge them between the walls	B+
+rime_meltwater_font	B+	+1	+1	0	+1	+1	+1	A-	shape of the pool, edge of the ice	Arm under the ice is cured. The pool is a pointed almond with a tail and reads as a fish (900,620); edge of the ice is one even ribbon (660,680)	B
+silence_warm_place	B+	+1	+1	0	+1	+2	+1	A-	legs in the grass	Grass is varied now. Bare shapes under it cannot be told as a man or as mounds (340,600)	B+
+singing_well	B+	+1	+1	+1	+1	+2	0	A-	hair in the water	Hair has clumps now but stands out round each head like spider's legs (490,450)	B+
+sky_unfinished_chord	B+	+1	+1	0	+1	+2	+1	A-	wrists	Pipes have mouths and breaks now. Round knob still at both wrists (600,860; 830,960)	B+
+spire_astronomers_supper	B+	+1	+1	0	+2	+2	+1	A-	steam, near man's arms	Steam is thinner, still strips of glass (680,750); folded blue arms are one coil (240,650)	B+
+spire_late_arrival	B+	+1	+1	0	+1	+2	+1	A-	fist on the ring	Hand now holds the handle; fingers are a round lump on top (510,600)	B+
+starving_survivor	B+	+1	+1	0	+2	+2	+1	A-	bare shoulder	Sleeve bends now. Bare shoulder is a polished ball with no arm coming from it at first look (640,440)	B+
+steam_vent	B+	+1	+1	0	+2	+2	+1	A-	bedroll	Tripod has three legs. Bedroll is a flat brown slab with cut corners (270,870)	B+
+storm_capacitor	B+	+1	+1	0	+1	+2	+1	A-	sawn edge in the jar	Hand can be read now. Pale saw-toothed band round the jar is cut paper (650,730)	B+
+tide_shrine	B+	+1	+1	0	+1	+2	+1	A-	black drips	Drips now reach the pool; two short ones still end in a ball in the air (535,640; 730,680)	B+
+unburnt_relic	B+	+1	+1	0	+1	+2	+1	A-	thumb and first finger	Wrist and flames are cured. Thumb tip and first finger meet in a peg between them (375,480)	B+
+abandoned_anvil	A-	+1	+1	+1	+1	+2	+1	A-	gloves	Fingers of the hanging gloves are black claws (450,550; 520,550)	A-
+baths_anointing_room	A-	+1	+1	+1	+1	+1	+1	A-	labels	One label shape on every bottle	A-
+canary_cage	A-	+1	+1	+1	+1	+1	+1	A-	breast feathers	Breast is smooth as wax with four cuts (590,350)	A-
+drowned_chapel	A-	+1	+1	+1	+1	+2	+1	A-	small gold figures	Little gold figures are still keyholes with a ball	A-
+fleet_paymaster	A-	+1	+1	+1	+2	+2	+1	A-	coins	Sack is a heap of coins now, its cloth is hard to find (220,1010)	B+
+flooded_armory	A-	+1	+1	+1	+2	+2	+1	A-	axe head	Scabbard hangs on its own peg. Axe head reads as a leather leaf (160,120)	B+
+foundry_cooling_rack	A-	+1	+1	+1	+1	+2	+1	A-	web	Edges are clean. Web is too white and regular (190,190)	B+
+foundry_shift_bell	A-	+1	+1	+1	+1	+2	+1	A-	near smith's shirt	Shirt front is still one plate	A-
+lightning_rod	A-	+1	+1	+1	+1	+2	+1	A-	boots	Bolt lights the rocks now. Boots are one pair five times	B+
+mire_hags_washing	A-	+1	+1	+1	+1	+2	+1	A-	basket	Washing in the basket is one fold repeated	A-
+mire_punt	A-	+1	+1	+1	+1	+2	+1	A-	moss cushion	Moss is still a round pudding (740,520)	A-
+sky_scales	A-	+1	+1	+1	+1	+2	+1	A-	flagstone joints	Clouds and beam are cured. Joints are one even black band	B+
+wreck_hold	A-	+1	+1	+1	+2	+2	+1	A-	teeth on the plank	Bales are sacking now. Teeth on the plank lie in one row	B+
+anchor:smithy_panel	A-	0	0	0	0	0	0	A-	anchor	anchor, came back at its mark	

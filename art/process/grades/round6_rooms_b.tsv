@@ -1,0 +1,24 @@
+room	grade	form	material	construction	detail	character	finish	grade_once_faults_are_fixed	redraw_list	faults_and_cure	as_a_stage	round6_grade
+hive_brood	B+	0	0	+1	+1	+2	+1	A-	pale mole, cords	Light comes from a hole and fades, hammocks are nets, the body hangs in cords: all three cured. Pale animal in the middle of the floor is a plaster toy (x 830-925, y 350-385); cords of the great body are straight black rods (x 1010-1170, y 0-90)	good, one lamp	B
+pits_vent	B+	0	+1	+1	+1	+1	+1	A-	one yellow, left column	Dripstone and flame are cured. One yellow still lies over everything, no cold side to be seen; left column is a bundle of planed strips (x 300-440, y 55-385)	good, bright	B
+sky_gate	B+	0	+1	0	+2	+2	+1	A-	right angel	Eye is an eye now, melted edge has thickness. Right angel still has a belly like a sack and slits for a face (x 1130-1235, y 0-255)	good; dark figures stand clear	B
+sky_throne	B+	+1	+1	0	+1	+2	+1	A-	folds of the lids	Eyes and torn edge are cured. Folds under the eyes are even rolls like a bellows (x 240-400, y 100-165)	good	B
+rime_breach	B+	+1	0	+1	+1	+2	+1	A-	lava, blots on the floor	Foreground rock is off the last place: cured. Lava is still spotted like a cow (x 915-1190, y 40-355); floor has loose dark blots (x 300-1235, y 370-470)	good now	B+
+rime_crevasse	B+	+1	+1	0	+1	+2	+1	A-	smoke	Foreground lump is gone: cured. Smoke over the fire is cut: a grey rectangle with a level foot (x 730-750, y 75-128) and a ruled upright edge in the glow (x 719-735, y 260-305): fix first, it looks like a missing tile	good now	B+
+garden_boss	B+	+1	+1	+1	+1	+2	+1	A-	far trunks	Far trunks are still flat strips with ruled feet at one height (x 385-1235, y 0-305)	good	B+
+hive_boss	B+	+1	0	+1	+1	+2	0	A-	light shaft	Edge of the shaft is still in blotches (x 770-1110, y 0-330)	good, dark	B+
+ossuary	B+	+1	+1	0	+1	+2	+1	A-	skull rows	Tear has depth and a rim now. Skulls stand in ruled rows of one skull (x 670-870, y 220-370)	good	B+
+pyre_boss	B+	+1	+1	+1	+1	+1	+1	A-	broken window	Hole has a rim and ragged lead now. Inside it is still one flat black (x 865-935, y 70-275)	good	B+
+silence_shrine	B+	+1	0	+1	+2	+2	+1	A-	white patch	Eyes sit in the tears now. Plain white patch still stands on the ice (x 680-705, y 230-262)	good, dim	B+
+sky_boss	B+	+1	+1	0	+1	+2	+1	A-	rays, beams on the floor	Eye and light column are cured. One gold ray runs out to a needle point beside the arch (x 885, y 95); fallen beams still lie where all stand (x 260-1235, y 360-470)	beams under the feet	B+
+sky_choir	B+	+1	+1	0	+2	+2	+1	A-	lilac tear	Tear in the right gallery is still a lump of lilac plastic with neon stripes (x 1030-1150, y 10-170), third round	good	B+
+sky_ruins	B+	+1	+1	0	+1	+2	+1	A-	halo, far tower	Floating stones are stones now. A pale halo runs round stones and arch (x 660-900, y 60-330); far tower is a plain box (x 1115-1160, y 45-185)	good	B+
+fleet_hold	A-	+1	+1	+1	+1	+2	+1	A-	hatch light	Light fades to the floor now. Its left side is still a straight line	good	B+
+mire_drown	A-	+1	+1	+1	+1	+2	+1	A-	hanging stone	Trees stand in layers of mist now. Hanging stone is a smooth pebble (x 715, y 330)	good, dark green	B+
+stair	A-	+1	+1	+1	+1	+2	+1	A-	two statues	Tear has a rim and depth now. Both statues are one drawing	good	B+
+belfry	A-	+1	+1	+1	+2	+2	+1	A-	tear	Tear has a rim now, still flat inside	good	A-
+brine_grotto	A-	+1	+1	+1	+2	+2	+1	A-	sea-weed	Tear is cured. Weed hangs in one bunch repeated	good	A-
+fleet_deck	A-	+1	+1	+1	+2	+2	+1	A-	moon	Rolls have snow of their own now. Moon is a clean disc	good	A-
+pyre_crypt	A-	+1	+1	0	+1	+2	+1	A-	pier tops	Crumbs still on both near pier tops (x 525, 955, y 30)	good	A-
+rime_hall	A-	+2	+1	+1	+2	+2	+1	A-	crack	Right third has a fire now: cured. Burning crack still runs under the first hero's feet (x 390-490, y 400-478)	good	A-
+anchor:foundry_floor	A-	0	0	0	0	0	0	A-	anchor	anchor, came back at its mark		
