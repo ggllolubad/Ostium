@@ -56,7 +56,8 @@ def front_of(S, mod, zk):
                 M = Image.new('L', (W, H), 0)
                 M.paste(im, (round((box[0] - x0) * sc + l['pos'][0] * k), round((box[1] - y0) * sc + l['pos'][1] * k)))
                 L = Image.fromarray(np.maximum(np.asarray(L), np.asarray(M)))
-        f = f & ~(np.asarray(L.filter(ImageFilter.MaxFilter(int(3 * sc) * 2 + 1))) > 60)
+        m = np.asarray(L.filter(ImageFilter.MaxFilter(int(3 * sc) * 2 + 1))) > (60 if 'over_z' not in mod.KEEPER else 8)
+        f = f & ~m if 'over_z' not in mod.KEEPER else np.where(m, f & (Z < S.toC((mod.KEEPER['p'][0], 0, mod.KEEPER['over_z']))[2]), f)      # over_z: how far from us the arms lie; what stands nearer than that covers them
     return f
 
 

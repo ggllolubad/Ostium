@@ -100,7 +100,36 @@ def scene(M, t, things):
 
 
 def shot(M, t, sc, win=(-160, -100, 1760, 1100), things=True, spp=1.0):
-    S = scene(M, t, things); return S, (S.shot(sc, win, spp=spp) * 255 + .5).astype(np.uint8)
+    S = scene(M, t, things)
+    if S.meshes is not None and hasattr(S, 'moves'): S.solid = np.concatenate([np.concatenate([q[0].V, q[0].V[q[0].F].mean(1)]) for q in S.meshes if S.moves[0] <= q[1] < S.moves[1]])      # shot() lets the meshes go
+    im = S.shot(sc, win, spp=spp); im = (touch(S, M, im) if t <= M.SWAP else palms(S, M, im)) if hasattr(M, 'X0') and hasattr(M, 'TOP') else im; return S, (im * 255 + .5).astype(np.uint8)
+
+
+def palms(S, M, im, k=.80):
+    """over the table: the board, and whatever lies on it, is dark under the keeper's fingers, palms and wrists (reviewer, 2026-12-24: \"the table's edge meets the hand without a trace\"). Taken from the solids
+    themselves (S.moves: hands, cuffs, sleeves): a narrow dark line where they touch, a wider soft one where they are a finger's breadth above. While they come down it gathers under them"""
+    from scipy.ndimage import distance_transform_edt, gaussian_filter
+    if not hasattr(S, 'solid'): return im
+    q = .002; X0, Z0 = M.X0 - .1, M.Z0_ - .1; N = (int((M.Z1 - Z0 + .1) / q) + 2, int((M.X1 - X0 + .1) / q) + 2); H = np.full(N, 1.0, np.float32)
+    V = S.solid; i, j = ((V[:, 2] - Z0) / q).astype(int), ((V[:, 0] - X0) / q).astype(int); g = (i >= 0) & (i < N[0]) & (j >= 0) & (j < N[1]); np.minimum.at(H, (i[g], j[g]), V[g, 1] - M.TOP)
+    m = np.zeros(N, np.float32)
+    for h, r, w in ((.010, .0065, .95), (.034, .015, .62), (.085, .034, .30)):
+        f = H < h
+        if f.any(): m = np.maximum(m, w * gaussian_filter(np.exp(-(distance_transform_edt(~f, sampling=q) / r) ** 1.5), 1.5 + r * 180))
+    W = S.wpf; h = W[..., 1] - M.TOP; o = np.asarray(S.g['oid']); on = (h > -.02) & (h < .065) & (W[..., 2] < M.Z1 + .004) & ~((o >= S.moves[0]) & (o < S.moves[1])); iz, ix = np.clip(((W[..., 2] - Z0) / q).astype(int), 0, N[0] - 1), np.clip(((W[..., 0] - X0) / q).astype(int), 0, N[1] - 1)
+    return im * (1 - k * (m[iz, ix] * on)[..., None].astype(np.float32) * (1, .97, .92))
+
+
+def touch(S, M, im, k=.62, r=.013):
+    """seen from the door the board lies almost edge-on, and what stands on it hides its own shadow: then a bottle seems to hang in the air. So the board is dark where a thing meets it. Worked out on the board
+    itself (metres), from where the foot of each thing is, never from the outline in the picture: that would darken the board far behind a tall one"""
+    from scipy.ndimage import distance_transform_edt, gaussian_filter
+    W = S.wpf; h = W[..., 1] - M.TOP; q = .003; on = (W[..., 0] > M.X0) & (W[..., 0] < M.X1) & (W[..., 2] > M.Z0_) & (W[..., 2] < M.Z1); N = (int((M.Z1 - M.Z0_) / q) + 2, int((M.X1 - M.X0) / q) + 2)
+    iz, ix = np.clip(((W[..., 2] - M.Z0_) / q).astype(int), 0, N[0] - 1), np.clip(((W[..., 0] - M.X0) / q).astype(int), 0, N[1] - 1); foot, body = np.zeros(N, np.int32), np.zeros(N, np.int32); a = on & (h > .014) & (h < .040); b = on & (h > .024); np.add.at(foot, (iz[a], ix[a]), 1); np.add.at(body, (iz[b], ix[b]), 1)
+    f = foot > 1
+    if not f.any(): return im
+    d, (jz, jx) = distance_transform_edt(~f, sampling=q, return_indices=True); tall = np.clip(gaussian_filter((body > 0).astype(np.float32), 4) * 3, 0, 1)[jz, jx]      # a sheet or a coin is flat and throws less
+    m = gaussian_filter(np.exp(-(d / r) ** 1.3) * (.35 + .65 * tall), 1.0)[iz, ix] * (on & (h < .013) & (h > -.02)); return im * (1 - k * m[..., None].astype(np.float32) * (1, .97, .92))
 
 
 def hidden(M):

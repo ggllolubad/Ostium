@@ -43,7 +43,7 @@ function pressHand(f, W, th, L, skin, shade, thumb, o = {}) {
   const tj = [P(0.1, 0.12 * s, 0.09), P(0.27, 0.27 * s, 0.1), P(0.42, 0.35 * s, 0.07), P(0.55, 0.37 * s, 0.05)], thumbNear = D(0.3, 0.3 * s) > D(0.3, 0);
   // where it lies: the board is dark under it, darkest at the very line of contact
   const foot = hull([[-0.06, 0.15], [-0.06, -0.15], [0.3, -0.24], [0.3, 0.24], ...[0, 1, 2, 3].map(i => [bu[i] + len[i] * 1.06 * Math.cos(an[i]), bv[i] + len[i] * 1.06 * Math.sin(an[i])]), [0.57, 0.38 * s]].map(([u, v]) => P(u, v, 0)));
-  const c0 = foot.reduce((a, q) => add(a, q), [0, 0]).map(v => v / foot.length); Q.soft(f, add(c0, [0, L * 0.05]), L * 0.8, L * (0.12 + 0.3 * el), '#0c0604', 0.62); f.flat(foot.map(q => add(q, [L * 0.01, L * 0.028])), '#0c0604', { op: 0.5 });
+  const c0 = foot.reduce((a, q) => add(a, q), [0, 0]).map(v => v / foot.length); Q.soft(f, add(c0, [0, L * 0.05]), L * 0.8, L * (0.12 + 0.3 * el), '#0c0604', 0.62); f.flat(foot.map(q => add(q, [L * 0.01, L * 0.028])), '#0c0604', { op: 0.5 }); f.line(foot.map((q, i) => [q, i]).filter(([q]) => q[1] >= c0[1] - 1).map(([q]) => add(q, [0, L * 0.012])).sort((a, b) => a[0] - b[0]), 2.6, '#0a0504', { op: 0.8 });      // the very line it touches along
   const digit = (j, k, tip) => { const e = j[3], g = norm(sub(j[3], j[2])); f.stroke([add(j[2], [0, w * 0.42]), add(e, add(mul(g, w * 0.3), [0, w * 0.34]))], w * 0.5, '#0a0504', { op: 0.75 }); inkedFinger(f, j, w * 1.05 * k, w * 0.8 * k, skin, tip, { nail: true }); };
   const drawThumb = () => digit(tj, 1.12, o.tips && o.thumbTip !== false ? o.tips : null);
   if (!thumbNear) drawThumb();

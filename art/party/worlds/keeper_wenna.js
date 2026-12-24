@@ -80,8 +80,8 @@ function draw(room) {
   const H = 96, HC = [390, 246], hA = 0.06;
   // in the ward she stands behind her own treatment table: its far edge at y 524 of this canvas, the patient's sheet from 543 on (art/abbey_mock/ink3/table_infirmarium.py). Both arms
   // go down straight, elbows locked, and the hands lie on the sheet: HN, HF are where the wrists stand on the board. In the yard she leans on her trestle, whose top is at 466..506
-  const HN = [267, 541], HF = [452, 533];
-  const SN = tbl ? [296, 338] : [300, 336], EN = tbl ? [266, 434] : [334, 426], WN = tbl ? [272, 520] : [396, 492], SF = tbl ? [392, 332] : [392, 330], EF = tbl ? [431, 424] : [416, 414], WF = tbl ? [456, 512] : [462, 478];
+  const HN = [243, 540], HF = [452, 533];
+  const SN = tbl ? [296, 338] : [300, 336], EN = tbl ? [254, 434] : [334, 426], WN = tbl ? [249, 519] : [396, 492], SF = tbl ? [392, 332] : [392, 330], EF = tbl ? [431, 424] : [416, 414], WF = tbl ? [456, 512] : [462, 478];
   const WB = [300, 474], AF = [350, 756], AN = [250, 760];
   f.joint('pelvis', [286, 494]).joint('torso', WB, 'pelvis').joint('head', [348, 300], 'torso').joint('skirt', WB, 'pelvis').joint('robe_back', [280, 316], 'torso').joint('apron', [334, 472], 'torso');
   f.joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n').joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f');

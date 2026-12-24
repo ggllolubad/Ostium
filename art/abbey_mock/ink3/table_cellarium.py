@@ -7,14 +7,16 @@ import table_shop as ts, table_kit as tk, table_folk as fk, room_cellarium as RM
 from table_shop import kit, put_in, drop
 import supplies as su, provisions as pv
 NAME = 'cellarium'; T = ts.Table(NAME); LAY, TOP, P, at = T.lay, T.top, T.P, T.at
-KEEPER = dict(RM.KEEPER, p=(-0.10, 0, 4.30)); LAMPS = RM.LAMPS + [((-.10, 1.85, 4.15), .8)]
+KEEPER = dict(RM.KEEPER, p=(-0.10, -.06, 4.30))      # a stooped old man: his belt is below the board, or it lies along its edge like a hem
+LAMPS = RM.LAMPS + [((-.10, 1.85, 4.15), .8)]
 X0, X1, Z0_, Z1 = -1.42, 1.36, 2.24, 3.94
 SWAP = .68; LW = LAY['lane']; LX = LAY['lanes']; KEYS = ('food', 'light', 'medicine', 'tools')
 
 
 def build(over=True, things=True, down=1.0):
+    tk.SETTLE = not over
     S = ts.room_scene(sys.modules[__name__], T, over)
-    drop(S, -1.9, -.75, -.1, 1.0, 2.2, 3.6); drop(S, .5, 1.75, -.1, 1.1, 3.0, 4.65); drop(S, -1.3, -.3, -.1, .6, 4.6, 5.7); drop(S, -.90, -.68, -.1, 1.9, 3.8, 4.0); drop(S, -1.9, 1.9, -.1, .06, 2.2, 4.0)
+    drop(S, -1.9, -.75, -.1, 1.0, 2.2, 3.6); drop(S, .5, 1.75, -.1, 1.1, 3.0, 4.65); drop(S, -1.3, -.3, -.1, .6, 4.6, 5.7); drop(S, -.90, -.68, -.1, 1.9, 3.8, 4.0); drop(S, -1.9, 1.9, -.1, .06, 2.2, 4.0); drop(S, -1.35, -.55, -.1, .8, 5.9, 7.8)      # last, a sack and a pail that showed in slivers on either side of his tally post
     ts.lamps(S, sys.modules[__name__], T); S.stains += [(-.3, .8, 3.4, .30, .5, '#17100b'), (.6, .8, 2.7, .34, .45, '#17100b'), (-1.0, .8, 2.6, .3, .45, '#120d0a'), (.2, .8, 3.1, .12, .5, '#2a0f0c')]
     counter(S); stores(S); slate(S); odds(S)
     if things:

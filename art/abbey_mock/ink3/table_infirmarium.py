@@ -3,19 +3,20 @@ linen, her three remedies; at your left her patients' slips on their pegs, at yo
 See table_shop.py for the commands; the places are made by table_infirmarium_lay.py, the bones by table_bones.py."""
 import os, sys
 from base import *
-import props as pr
+import base, props as pr
 import table_shop as ts, table_kit as tk, table_folk as fk, room_infirmarium as RM, table_bones as tb
 from table_shop import kit, put_in, drop
 import kit as kit_, supplies as su, ward, hands      # hands: what each calling carries; a patient's own thing lies by their slip, and on the sheet of the one that is chosen
 for k_ in ('hand_alchemist', 'hand_vessel'): kit_.MODELS[k_]['lean'] = 5      # here one looks down on them: upright, their shoulders and rims are seen
 NAME = 'infirmarium'; T = ts.Table(NAME); LAY, TOP, P, at = T.lay, T.top, T.P, T.at
-KEEPER = dict(p=(-.22, 0, 4.30), ppm=325, flip=False, over=['20_hand_f', '26_hand_n', '24_forearm_n', '11_forearm_f']); LAMPS = [((-.02, 1.92, 3.60), 1.3), (RM.BRAZ, 1.2), ((-2.4, 2.2, 2.2), .6)]
-HIDE = ['19_table']                # the little bench of the yard's drawing
+base.LIVE[NAME] = 'wenna_table'      # drawn for this table: keeper_wenna.js draw('table')
+KEEPER = dict(p=(-.22, 0, 4.30), ppm=325, flip=False, over=['hand_f', 'hand_n', 'forearm_n', 'forearm_f'], over_z=3.62); LAMPS = [((-.02, 1.92, 3.60), 1.3), (RM.BRAZ, 1.2), ((-2.4, 2.2, 2.2), .6)]
 X0, X1, Z0_, Z1 = -1.36, 1.33, 2.46, 4.12
 SWAP = .68; NO_SHADOW = True; BLOOD = '#3a100c'
 
 
 def build(over=True, things=True, down=1.0):
+    tk.SETTLE = not over
     S = ts.room_scene(sys.modules[__name__], T, over)
     drop(S, .75, 1.42, -.1, .95, 2.8, 3.4); drop(S, -1.4, -.75, -.1, .25, 3.4, 4.05); drop(S, -.5, .5, .75, .95, 3.2, 3.8); drop(S, .1, .75, 1.6, 3.4, 3.2, 4.0); drop(S, -1.6, 1.7, 2.2, 3.3, 1.6, 4.15); drop(S, -1.35, 1.35, -.1, .03, 2.3, 4.6)      # stool, basin and lantern where the table goes, the herbs in the camera's way, rushes under it
     drop(S, -.62, .62, 3.1, 4.5, RM.RZ - .3, RM.RZ + .3)      # the round window: from this door only two blue slivers of it show between the beams, a pair of eyes

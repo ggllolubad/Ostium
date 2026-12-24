@@ -132,6 +132,7 @@ def wafer(r=.019, th=.0032, seed=1):
     return d, add(c)
 
 
+SETTLE = False      # True while a table is drawn as seen from the door: there the eye is a hand above the heap, and a wafer balanced on the edge of another hangs in the air
 def heap(S, x, y, z, n, rad, seed=1, r=.019, bowl=0.0):
     """a heap of n wafers dropped one on another inside a round of radius rad"""
     R, th = rng(seed), .0036
@@ -159,7 +160,7 @@ def heap(S, x, y, z, n, rad, seed=1, r=.019, bowl=0.0):
         A_ = np.stack([gx[m] - px, gz[m] - pz, np.ones(m.sum())], 1)
         s = np.linalg.lstsq(A_, H[m], rcond=None)[0]
         sl = np.clip(s[:2], -.35, .35) * .7
-        lift = np.max(H[m] - A_[:, 0] * sl[0] - A_[:, 1] * sl[1])
+        lift = (lambda e: np.percentile(e, 60) if SETTLE else np.max(e))(H[m] - A_[:, 0] * sl[0] - A_[:, 1] * sl[1])
         d, c = wafer(r, .0032)
         a = R.random() * 360
         nrm = A((-sl[0], 1, -sl[1])); nrm /= np.linalg.norm(nrm)

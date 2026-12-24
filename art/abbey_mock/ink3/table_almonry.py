@@ -3,16 +3,18 @@ your armoury on sacking at the right for him to buy, and his counting board, whe
 See table_shop.py for the commands."""
 import os, sys
 from base import *
-import props as pr
+import base, props as pr
 import table_shop as ts, table_kit as tk, table_folk as fk, room_almonry as RM
 from table_shop import kit, put_in, drop
 NAME = 'almonry'; T = ts.Table(NAME); LAY, TOP, P, at = T.lay, T.top, T.P, T.at
-KEEPER = dict(RM.KEEPER, p=(-0.02, 0, 4.80)); LAMPS = [(RM.LAMP, 2.6), ((-1.02, 1.25, 4.42), .4), ((2.6, 1.6, 4.2), .35)]
+base.LIVE[NAME] = 'fenn_table'      # drawn for this table: keeper_fenn.js atTable()
+KEEPER = dict(RM.KEEPER, p=(-0.02, 0, 4.80), over=['arm', 'hand'], over_z=4.37); LAMPS = [(RM.LAMP, 2.6), ((-1.02, 1.25, 4.42), .4), ((2.6, 1.6, 4.2), .35)]
 X0, X1, Z0_, Z1 = -1.46, 1.42, 2.96, 4.66
 SWAP = .68
 
 
 def build(over=True, things=True, down=1.0):
+    tk.SETTLE = not over
     S = ts.room_scene(sys.modules[__name__], T, over)
     drop(S, -1.62, 1.72, -.1, 1.60, 3.80, 4.90); drop(S, -1.95, -1.25, -.1, .7, 3.1, 3.75); drop(S, -1.7, 1.66, -.1, .10, 2.4, 4.9)
     drop(S, -2.4, 2.4, 1.9, 2.95, 3.2, 3.7)      # hams and onions that hung in the camera's way

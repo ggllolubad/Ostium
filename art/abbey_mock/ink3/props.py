@@ -800,8 +800,9 @@ def bed(S, o, ux, uz, seed=1, sleeper=None, blanket='#6a3a2c', stripe=None, L=1.
         return grid(f, max(8, int((x1 - x0) * 46)), 56, T=lambda u, v: (v * 1.6, x0 + (x1 - x0) * u, 0 * u))
     x0 = 0.44 if sleeper is not None else 0.52
     m = cover(x0, L - 0.035, 0.012, hang, seed)
+    covers = [m.copy()]
     S.add(P(thick(m, 0.012)), 'cloth', blanket, stripe, (0.42 if stripe else 0, 150, 0.1, 0.10), tag=tag, shine=0.06)
-    S.add(P(thick(cover(x0 - 0.10, x0 + 0.10, 0.026, hang * 0.72, seed + 1), 0.010)), 'sheet', '#c8c0ac', '#9c8e74', (0, 0, 0.1, 0.3), tag=tag, ink=0.9)
+    covers.append(cover(x0 - 0.10, x0 + 0.10, 0.026, hang * 0.72, seed + 1)); S.add(P(thick(covers[1].copy(), 0.010)), 'sheet', '#c8c0ac', '#9c8e74', (0, 0, 0.1, 0.3), tag=tag, ink=0.9)
     if patch:
         q = grid(lambda u, v: (1.15 + u * 0.17, tp(1.15 + u * 0.17, 0.20 + v * 0.17) + 0.030 + 0.004 * np.sin(u * 7), 0.20 + v * 0.17), 8, 8)
         S.add(P(q), 'cloth', patch, None, (0, 180, 0, 0.1), tag=tag, ink=0.7)
@@ -814,13 +815,21 @@ def bed(S, o, ux, uz, seed=1, sleeper=None, blanket='#6a3a2c', stripe=None, L=1.
         fc = (U * np.cos(pt) + X * np.sin(pt)) * np.cos(a) + Z * np.sin(a)          # where the face looks
         c = A(o, float) + X * (hx + 0.01) + U * (top + 0.185) + Z * lie
         lay_head(S, head(sleeper, seed), c, np.cross(hu, -fc), hu, -fc, skin, hair, tag)
-    if arm:                       # an arm out of the covers across the chest, a linen sleeve
-        y = lambda x, z: float(tp(A(x), A(z))) + 0.05
-        S.add(P(tube([(0.50, y(.50, -.19) - 0.02, -0.20), (0.72, y(.72, -.17) - .01, -0.19), (0.86, y(.86, -.05), -0.07)], [0.050, 0.044, 0.034], 12, smooth=5)), 'sheet', '#c0b8a4', '#98896e', (0, 0, 0, 0.3), tag=tag)
-        h = add([ball(0.036, 0.018, 0.030, 12)] + [tube([(0.026, 0.002, -0.022 + 0.0145 * k), (0.052, 0.004, -0.020 + 0.0145 * k), (0.072 - 0.004 * abs(k - 1.5), -0.006, -0.018 + 0.0135 * k)], [0.0085, 0.0080, 0.0065], 7, smooth=3) for k in range(4)] + [tube([(0.0, 0.004, -0.028), (0.026, 0.0, -0.044)], [0.010, 0.007], 7)])
-        h.rot('y', -48)
-        S.add(P(h.move(0.90, y(.90, 0.0) + 0.002, -0.025)), 'skin', skin, tag=tag, ink=0.8)
-
+    if arm:                       # an arm out of the covers across the chest: it comes out at the neck, lies on the blanket its whole length, and the hand lies at its end
+        lies = np.concatenate([q.V for q in covers])
+        def y(x, z, up=0.0):       # the blanket's own height there, its folds with it
+            near = lies[(np.abs(lies[:, 0] - x) < 0.035) & (np.abs(lies[:, 2] - z) < 0.035)]
+            return float(np.percentile(near[:, 1], 80)) + 0.012 + up if len(near) else float(tp(A(x), A(z))) + 0.03 + up
+        J = [(0.33, y(.46, -.13) - 0.055, -0.15), (0.46, y(.46, -.18, .026), -0.185), (0.62, y(.62, -.20, .040), -0.205), (0.72, y(.72, -.185, .038), -0.19), (0.82, y(.82, -.10, .030), -0.105), (0.895, y(.89, -.04, .024), -0.040)]
+        S.add(P(tube(J, [0.052, 0.054, 0.049, 0.045, 0.039, 0.037], 14, smooth=5)), 'sheet', '#c0b8a4', '#98896e', (0, 0, 0, 0.3), tag=tag)
+        d = A(J[-1], float) - A(J[-2], float); an = np.degrees(np.arctan2(d[2], d[0])); f = lambda k: (J[-1][0] + np.cos(np.radians(an)) * k, J[-1][2] + np.sin(np.radians(an)) * k)
+        a, b = f(-0.035), f(0.060); S.add(P(tube([(a[0], J[-1][1], a[1]), (b[0], y(*b, .016), b[1])], [0.024, 0.020], 10)), 'skin', skin, tag=tag, ink=0.8)      # the wrist, out of its cuff
+        c = f(0.085)
+        def fing(k, l, sp):        # four fingers a little bent, their ends on the wool
+            q = lambda u, v: (lambda w: (w[0], w[1]))((c[0] + np.cos(np.radians(an)) * u - np.sin(np.radians(an)) * v, c[1] + np.sin(np.radians(an)) * u + np.cos(np.radians(an)) * v))
+            r_ = [q(0.020, sp), q(0.052, sp * 1.12), q(0.052 + l, sp * 1.2)]; return tube([(e[0], y(*e, h), e[1]) for e, h in zip(r_, (.020, .019, .007))], [0.0100, 0.0092, 0.0075], 8, smooth=3)
+        palm = ball(0.043, 0.0165, 0.034, 14).rot('y', -an).move(c[0], y(*c, .013), c[1])
+        S.add(P(add([palm] + [fing(k, (.026, .032, .029, .019)[k], (-0.024, -0.008, 0.008, 0.023)[k]) for k in range(4)] + [fing(0, -0.012, -0.040)])), 'skin', skin, tag=tag, ink=0.8)
 
 def truss(S, RX, RH, RR, zs, seed=1, c=OAK, tie=(0.24, 0.26), purl=(0.36, 0.70), RZ=12.0, boards_=True, z0=-0.4):
     """an open roof: tie-beams, king posts with their struts, principals, purlins, rafters, boards on them"""
