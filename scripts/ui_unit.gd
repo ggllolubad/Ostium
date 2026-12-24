@@ -517,9 +517,10 @@ func _build_effects(list: Array) -> void:
 		var tex: Texture2D = UiStyle.icon(x[0]) if x[0] != "" else null
 		var chip: Control
 		if tex != null:
-			# an icon on a small parchment tab, its stack count in the corner like a die's pip
+			# an icon on a small bone token, its stack count at the foot like a die's pip (review, 2026-12-23: the
+			# parchment tabs hid the heads they stood over)
 			chip = Panel.new()
-			chip.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 6, Vector2(0, 0)))
+			chip.add_theme_stylebox_override("panel", _roundel(true))
 			chip.custom_minimum_size = Vector2(38, 38)
 			var tr := TextureRect.new()
 			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE   # before the size, or the texture's own size wins
@@ -552,8 +553,12 @@ func _build_effects(list: Array) -> void:
 				disc.add_child(l)
 		else:
 			chip = PanelContainer.new()
-			chip.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 6, Vector2(6, 2)))
-			var l := UiStyle.label(String(x[1]) + ((" %d" % int(x[2])) if int(x[2]) >= 0 else ""), 15, UiStyle.font_sc, x[4])
+			var pill := _roundel()
+			pill.content_margin_left = 11
+			pill.content_margin_right = 11
+			chip.add_theme_stylebox_override("panel", pill)
+			var tint: Color = x[4]
+			var l := UiStyle.label(String(x[1]) + ((" %d" % int(x[2])) if int(x[2]) >= 0 else ""), 16, UiStyle.font_sc, UiStyle.CREAM if tint == UiStyle.INK else tint.lerp(UiStyle.CREAM, 0.55))
 			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			chip.custom_minimum_size = Vector2(0, 38)
@@ -563,6 +568,25 @@ func _build_effects(list: Array) -> void:
 		effects.add_child(chip)
 		chips.append(chip)
 	_place_effects()
+
+## A bone token under an icon (its ink lines and dark iron need a pale ground), a dark pill under a word.
+static var _rd: StyleBoxFlat
+static func _roundel(bone_c := false) -> StyleBoxFlat:
+	if _rd == null:
+		_rd = StyleBoxFlat.new()
+		_rd.bg_color = Color(0.085, 0.062, 0.05, 0.84)
+		_rd.set_corner_radius_all(19)
+		_rd.set_border_width_all(1)
+		_rd.border_width_top = 2
+		_rd.border_color = Color(0.62, 0.50, 0.33, 0.85)
+		_rd.shadow_color = Color(0, 0, 0, 0.35)
+		_rd.shadow_size = 3
+	var b: StyleBoxFlat = _rd.duplicate()
+	if bone_c:
+		b.bg_color = Color("bfae8c")
+		b.set_border_width_all(2)
+		b.border_color = Color(0.10, 0.07, 0.05, 0.95)
+	return b
 
 func _place_effects() -> void:
 	var chips := effects.get_children()
@@ -581,8 +605,20 @@ func _place_effects() -> void:
 		rw += (gap if rw > 0.0 else 0.0) + w
 	var rh := 38.0
 	var top: float = -6.0 - rows.size() * (rh + 2.0)
-	top = max(top, main.chips_top() - position.y)   # never up into the Ordo strip, however tall the figure
 	var cx := size.x / 2.0 + fig_dx
+	var lid: float = main.chips_top() - position.y   # never up into the Ordo strip, however tall the figure
+	if lid > top + 14.0:
+		# no room over the head: one under another behind the shoulder, the side its weapon is not on
+		var back := 1.0 if position.x + cx > 800.0 else -1.0
+		var y := lid + 10.0
+		for c in chips:
+			var w: float = c.get_combined_minimum_size().x
+			var x := cx + back * minf(sprite_size.x * 0.30, maxw * 0.42)
+			c.position = Vector2(x if back > 0.0 else x - w, y)
+			c.size = Vector2(w, rh)
+			y += rh + 3.0
+		return
+	top = max(top, lid)
 	for ri in rows.size():
 		var tw := 0.0
 		for c in rows[ri]:

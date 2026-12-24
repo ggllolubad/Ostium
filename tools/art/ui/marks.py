@@ -167,6 +167,15 @@ def shield():
     for a, b in ((-12.4, 5.2), (12.4, 5.2), (-9.8, 21), (9.8, 21), (0, 31.4)): p.over(col("c3c6cc"), p.pen().circle(c + a, b + .6, .8).get()); p.ink(p.pen().line([(c + a + np.cos(t) * .95, b + .6 + np.sin(t) * .95) for t in np.linspace(0, 6.283, 12)], .4, 4, 0, .2, closed=True).get(), .9)
     hp = p.pen(); hatch(hp, c + 11, 12, c + 3, 30, 11, -4.6, 1.4, 8, .5); p.ink(hp.get() * f, .45); p.save("mark/shield.png"); density(2.5)
 
+def armour():
+    """the front of a breastplate, for the Armor on a vial's neck: light rim, neck, arm holes, a ridge and the waist's flare"""
+    density(8.0); W, H = 22, 26; p = Pic(W, H); h, w = px(H), px(W); c = W / 2
+    side = [(3.6, 2.4), (4.6, 1.6), (7.4, 2.6), (6.2, 6.4), (7.0, 9.6), (9.0, 11.6), (8.6, 15.0), (6.8, 18.4), (8.0, 23.2), (4.2, 24.0), (0, 24.4)]
+    pts = [(c + a, b) for a, b in side] + [(c - a, b) for a, b in side[::-1][1:]] + [(c - 2.2, 4.8), (c, 5.6), (c + 2.2, 4.8)]
+    m = p.pen().poly(pts).get(); p.over((.02, .014, .01), blur(shift(m, .5 * D, .9 * D), .8 * D) * .7); p.ink(np.clip(blur(m, .45 * D) * 2.4, 0, 1), .97); d, fc = rim(m); y, x = np.mgrid[0:h, 0:w].astype(np.float32) / D
+    p.over(np.clip(iron(h, w, 5, "a7abb3", .12) * (1.06 - .030 * (x - c) + .45 * np.exp(-d / .8) * np.clip(fc, 0, 1) - .38 * np.exp(-d / 1.2) * np.clip(-fc, 0, 1))[..., None], 0, 1), m)
+    p.ink(p.pen().line([(c, 6.4), (c + .2, 17.6)], .9, 3, 0, .2).line([(c - 6.6, 18.6), (c, 19.8), (c + 6.6, 18.6)], 1.1, 4, 0, .2).get() * m, .85); p.over((1, 1, 1), p.pen().line([(c - .9, 7), (c - .8, 17)], .8, 5, 0, .2).get() * m * .55); p.save("mark/armour.png"); density(2.5)
+
 def slider():
     density(5.0)
     for name, k in (("knob", 1.0), ("knob_hover", 1.2)):
@@ -178,5 +187,5 @@ def slider():
 if __name__ == "__main__":
     def back(): density(4.0); board("back").save("card/back.png"); density(2.5)
     def piles(): a = pile("pile"); put(a, "card/pile_back.png"); put(charred(a), "card/pile_back_charred.png"); put(pile("belt"), "card/pile_back_belt.png")
-    J = {"back": back, "piles": piles, "empty": empty, "rubric": rubric, "shield": shield, "slider": slider}
+    J = {"back": back, "piles": piles, "empty": empty, "rubric": rubric, "shield": shield, "armour": armour, "slider": slider}
     for w in sys.argv[1:] or J: J[w]()

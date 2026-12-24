@@ -328,6 +328,7 @@ Cole found the parchment plates bulky: now every fighter has a vial of blood at 
 - The stage: `main.STAGE_K` about `STAGE_PIN`, set by `_fit_stage()` at the start of a fight. `<room>_low.webp` and `<room>_lowfore.webp` carry a room's floor on below
   its frame, down behind the hands (rows 468 to 624 of the painting).
 - The plates and the old stage are still there: `OSTIUM_PLATES=sheets`, or `"fight_plates": "sheets"` in `settings.json`.
+- The numbers in the vials are set in `OstiumFigures.ttf` (`tools/art/ui/figures.py`): the Fell figures at one height, so that they stand wholly inside the glass.
 - `tests/plates_test.gd` looks at every fighter of every fight (15 minutes, or `-- 10` for every tenth); `tests/vials_shot.gd` takes the pictures.
 
 ### A keeper's own table (2026-12-23)

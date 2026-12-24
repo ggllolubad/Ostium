@@ -29,10 +29,11 @@ func setup(m: Node, i: int, player: bool, title: String, sub: String, badge: Str
 		var tex: Texture2D = load(art)
 		var at := AtlasTexture.new()
 		at.atlas = tex
-		var ah := 48.0
+		var ah := 48.0 if not compact else 33.0   # a short chip keeps its name, under a lower picture
 		var rw: float = min(tex.get_width(), tex.get_height() * aw / ah)
 		at.region = Rect2((tex.get_width() - rw) / 2.0, 0, rw, tex.get_height())
 		tr.texture = at
+		tr.self_modulate = Color(1.3, 1.3, 1.3)   # small, on pale paper: the pictures need more light here
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_SCALE
 		tr.position = Vector2(6, 6)
@@ -64,6 +65,14 @@ func setup(m: Node, i: int, player: bool, title: String, sub: String, badge: Str
 	if not player:
 		x = 38.0
 	if compact and player:
+		var cn := UiStyle.label(title, _fit(title, UiStyle.font_sc, 15, 11, w - 8.0), UiStyle.font_sc)
+		cn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		cn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		cn.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		cn.position = Vector2(4, 39)
+		cn.size = Vector2(w - 8.0, 19)
+		cn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(cn)
 		return
 	var tw: float = w - x - 6.0
 	if tw < 30.0:

@@ -12,10 +12,11 @@ extends Control
 
 const ORDER := ["fire", "frost", "lightning", "water", "toxin", "void", "physical"]
 const SHIELD := preload("res://assets/art/ui/mark/shield.png")
+const PLATE := preload("res://assets/art/ui/mark/armour.png")   # tools/art/ui/marks.py armour
 const LIGHT := preload("res://assets/art/ui/shop/light.png")
 const CREAM := Color("fff3da")
 const MID := 28.0            # the vial's middle, below the feet line
-const BAR_H := 20.0
+const BAR_H := 23.0
 const ROW := 54.0            # the middle of the row of marks
 const NOTCH := 16.0
 const NAME_SECS := 2.6       # from the fight's first frame, the ink's draining included
@@ -43,6 +44,7 @@ var _held_tw: Tween
 var _held_list := []
 var _name_a := 1.0
 var _glass := StyleBoxFlat.new()
+static var _figs: FontFile   # figures all of one height: they stand inside the glass (tools/art/ui/figures.py)
 var _slip: PanelContainer
 var _slip_tw: Tween
 
@@ -54,8 +56,12 @@ static func make(v: UiUnit, who: Dictionary) -> UnitVial:
 	p.z_index = 10
 	p.scale = Vector2.ONE / v.main.board_scale()
 	p.position = Vector2(v.size.x / 2.0, v.feet_y())
-	p._glass.bg_color = Color(0.74, 0.68, 0.55, 0.9)   # old glass is pale: without it an empty vial is lost on dark ground
-	p._glass.set_corner_radius_all(9)
+	p._glass.bg_color = Color(0.29, 0.245, 0.19, 0.94)   # smoked glass: a number stands as clear on the empty part as on the blood
+	p._glass.set_border_width_all(1)
+	p._glass.border_color = Color(0.80, 0.72, 0.56, 0.55)   # and a pale edge, so that an empty vial is not lost on dark ground
+	p._glass.set_corner_radius_all(10)
+	if _figs == null:
+		_figs = load("res://assets/fonts/OstiumFigures.ttf")
 	p.bar = InkBar.new()
 	p.bar.setup("hp")
 	p.bar.set_meta("no_flair", true)
@@ -110,11 +116,16 @@ func refresh(who: Dictionary, ready: bool) -> void:
 func _gap() -> float:
 	return unit.room * unit.main.board_scale() if unit.room > 0.0 else 260.0
 
+## A larger pool stands in a longer vial, in three steps, so that a brute and a rat do not look alike.
+func _length() -> float:
+	var most: int = unit.max_hp
+	return (112.0 if most <= 40 else (136.0 if most <= 80 else 160.0)) + (50.0 if span > 1 else 0.0)
+
 ## The vial's own box, by what stands beside it.
 func vial_rect() -> Rect2:
 	var left := 26.0 * maxf(_sh, 0.0)
 	var ex := left + (12.0 if has_armor else 0.0)
-	var w := clampf(_gap() - 14.0 - ex, 56.0, 150.0 if span < 2 else 210.0)
+	var w := clampf(_gap() - 14.0 - ex, 56.0, _length())
 	return Rect2(-(w + ex) / 2.0 + left, MID - BAR_H / 2.0, w, BAR_H)
 
 ## The row: [what, x, width] from the middle of it, "notch" and words between the marks; drawn smaller where it would not fit.
@@ -155,10 +166,15 @@ func box() -> Rect2:
 		b = b.merge(Rect2(-rw / 2.0, ROW - 13.0, rw, SETS[signs] / 2.0 + 13.0))
 	return b
 
+## The empty head of the ampoule: shorter on a short vial, so that the number always has glass to stand in.
+func _neck(r: Rect2) -> float:
+	return clampf(r.size.x * 0.24, 13.0, 42.0)
+
 func lay() -> void:
 	var r := vial_rect()
 	bar.position = r.position
 	bar.size = r.size
+	bar.mat.set_shader_parameter("neck_px", _neck(r))
 	queue_redraw()
 	top.queue_redraw()
 
@@ -173,7 +189,7 @@ func _draw() -> void:
 	_wash(Rect2(b.position.x - 26.0, 2.0, b.size.x + 52.0, 78.0 if not marks.is_empty() else 52.0), 0.8)
 	if not unit.dd:
 		var r := vial_rect()
-		draw_style_box(_glass, Rect2(r.position + Vector2(1.5, 1.5), Vector2(r.size.x - clampf(r.size.y * 2.0, 9.0, 56.0) - 2.0, r.size.y - 3.0)))
+		draw_style_box(_glass, Rect2(r.position + Vector2(1.5, 1.5), Vector2(r.size.x - _neck(r) - 2.0, r.size.y - 3.0)))
 
 func _ink(t: String, at: Vector2, fs: int, col: Color, ol := 6, f: Font = null) -> void:
 	if f == null:
@@ -181,8 +197,8 @@ func _ink(t: String, at: Vector2, fs: int, col: Color, ol := 6, f: Font = null) 
 	top.draw_string_outline(f, at, t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ol, Color(0.05, 0.03, 0.02, 0.95 * col.a))
 	top.draw_string(f, at, t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
 
-static func _wide(t: String, fs: int) -> float:
-	return UiStyle.font_sc.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+static func _wide(t: String, fs: int, f: Font = null) -> float:
+	return (f if f != null else UiStyle.font_sc).get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 
 ## What is written in the vial, and in what colour.
 func words() -> Array:
@@ -193,36 +209,55 @@ func words() -> Array:
 		t = "Death's Door · %d" % unit.grit
 		col = Color("ff9a84")
 	if p == 0 and unit.hp > 0:
-		return [t + " → ✝", Color("ff9a84")]
+		return [t + "→✝", Color("ff9a84")]
 	if p > 0 and p != unit.hp:
-		return [t + " → %d" % p, Color("ffc6b4") if p < unit.hp else Color("cfeab4")]
+		return [t + "→%d" % p, Color("ffc6b4") if p < unit.hp else Color("cfeab4")]
 	return [t, col]
+
+## The size the health is written in: the vial's height sets it, a long forecast on a short vial makes it smaller.
+func number_size(t: String) -> int:
+	var r := vial_rect()
+	var fs := 20
+	while fs > 11 and _wide(t, fs, _figs) > r.size.x - _neck(r) - 9.0:
+		fs -= 1
+	return fs
 
 func _draw_top() -> void:
 	if u.is_empty():
 		return
 	var r := vial_rect()
 	if u.side == "hero":
-		var s := Rect2(r.position.x + 8.0, 41.0, r.size.x - 30.0, 3.0)
-		top.draw_rect(s.grow(1.4), Color(0.05, 0.03, 0.02, 0.85))
-		top.draw_rect(Rect2(s.position, Vector2(s.size.x * maxf(_stress, 0.0), s.size.y)), Color("a983de"))
+		# as long as the glass above it, in a thin iron rim; the first drop already shows, and a red tick marks where they break
+		var s := Rect2(r.position.x + 5.0, r.end.y + 4.0, r.size.x - _neck(r) - 8.0, 3.0)
+		top.draw_rect(s.grow(1.6), Color(0.05, 0.035, 0.03, 0.95))
+		top.draw_rect(s.grow(1.0), Color(0.42, 0.42, 0.46, 0.9), false, 0.8)
+		top.draw_rect(s, Color(0.12, 0.10, 0.12, 1.0))
+		if _stress > 0.0:
+			top.draw_rect(Rect2(s.position, Vector2(clampf(s.size.x * _stress, 6.0, s.size.x), s.size.y)), Color("b48cf0"))
+		top.draw_rect(Rect2(s.end.x - 2.0, s.position.y - 2.0, 2.0, s.size.y + 4.0), Color("d8452f"))
 	_draw_marks()
 	if unit.block > 0:
 		var c := Vector2(r.position.x - 14.0, MID)
 		top.draw_texture_rect(SHIELD, Rect2(c - Vector2(15.5, 17.0), Vector2(31, 34)), false, Color(1, 1, 1, maxf(_sh, 0.0)))
 		var bt := str(unit.block)
 		var bfs := 17 if unit.block < 100 else 12
-		_ink(bt, c + Vector2(-_wide(bt, bfs) / 2.0, bfs * 0.27), bfs, CREAM, 5)
+		_ink(bt, c + Vector2(-_wide(bt, bfs, _figs) / 2.0, bfs * 0.30), bfs, CREAM, 4, _figs)
 	if has_armor:
 		var dim := Color(1, 1, 1) if armor > 0 else Color(0.55, 0.55, 0.55)
-		top.draw_texture_rect(UiStyle.icon("s_armor"), Rect2(r.end.x - 32.0, MID - 11.0, 22, 22), false, dim)
-		_ink(str(armor), Vector2(r.end.x - 9.0, MID + 6.0), 18, CREAM if armor > 0 else Color("b8ab94"), 5)
+		top.draw_texture_rect(PLATE, Rect2(r.end.x - 29.0, MID - 11.0, 18, 21), false, dim)
+		_ink(str(armor), Vector2(r.end.x - 9.0, MID + 5.5), 17, CREAM if armor > 0 else Color("b8ab94"), 4, _figs)
 	var w := words()
-	var fs := 25 if not unit.dd else 20
-	var fit := r.size.x - 34.0 if not unit.dd else r.size.x + 4.0
-	while fs > 13 and _wide(w[0], fs) > fit:
-		fs -= 1
-	_ink(w[0], Vector2(r.position.x + (r.size.x - 38.0 - _wide(w[0], fs)) / 2.0, MID + fs * 0.29), fs, w[1])
+	if unit.dd:   # no glass left to stand in
+		var ds := 18
+		while ds > 13 and _wide(w[0], ds) > r.size.x + 4.0:
+			ds -= 1
+		_ink(w[0], Vector2(r.position.x + (r.size.x - 38.0 - _wide(w[0], ds)) / 2.0, MID + ds * 0.29), ds, w[1], 5)
+	else:         # painted on the glass: a fine edge, air above and below, and the vial's own gleam runs over it
+		var body := r.size.x - _neck(r)
+		var fs := number_size(w[0])
+		var tw := _wide(w[0], fs, _figs)
+		_ink(w[0], Vector2(r.position.x + (body - tw) / 2.0, MID + fs * 0.327), fs, w[1], 4, _figs)
+		top.draw_line(r.position + Vector2(9.0, 6.0), r.position + Vector2(body - 6.0, 6.0), Color(1, 0.96, 0.88, 0.2), 1.6, true)
 	if _name_a > 0.0:
 		var nm := String(u.name)
 		var nfs := 18
@@ -363,5 +398,11 @@ func _place_slip() -> void:
 	if _slip == null or not is_instance_valid(_slip) or not is_inside_tree():
 		return
 	_slip.reset_size()
-	var at := get_global_transform() * Vector2(0, box().end.y + 8.0)
-	_slip.global_position = Vector2(clampf(at.x - _slip.size.x / 2.0, 6.0, 1594.0 - _slip.size.x), minf(at.y, 992.0 - _slip.size.y))
+	# beside the figure, its foot level with the feet: never over a hand, a vial or the fighter itself
+	var at := get_global_transform() * Vector2(0, -10.0)
+	var half: float = unit.sprite_size.x * 0.40 * unit.main.board_scale() + 10.0
+	var out := 1.0 if at.x > 800.0 else -1.0        # towards the edge of the stage where it fits, else towards the middle
+	var x: float = at.x + half if out > 0.0 else at.x - half - _slip.size.x
+	if x < 6.0 or x + _slip.size.x > 1594.0:
+		x = at.x - half - _slip.size.x if out > 0.0 else at.x + half
+	_slip.global_position = Vector2(clampf(x, 6.0, 1594.0 - _slip.size.x), maxf(at.y - _slip.size.y, 122.0))

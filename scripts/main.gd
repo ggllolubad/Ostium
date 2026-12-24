@@ -87,7 +87,7 @@ var pile_cap: Label
 var pile_labels: Array = []
 var pile_subs: Array = []
 var pile_hid := -1
-const PILE_K := 84.0 / 70.0
+const PILE_K := 76.0 / 70.0
 ## The belt is a third pile (Cole, 2026-12-11; it was a row of parchment buttons above the corner). Pointing at it
 ## opens the flasks on it as cards, the way pointing at a hero's hand opens the hand; away from it they go back into
 ## the pile. The rules have not moved: a flask is in no deck, draw or pile, costs no vigour, and the hero in the
@@ -498,7 +498,7 @@ func _layout_overlay(tl: Panel) -> void:
 	for i in 3:
 		var pl: UiPile = piles[i]
 		pl.position = Vector2(pxs[i], 888.0) - pl.card_rect().position - Vector2(0.0, pl.H)
-		(caps[i] as Label).position = Vector2(pxs[i] + pl.W / 2.0 - 76.0, 739.0)
+		(caps[i] as Label).position = Vector2(pxs[i] + pl.W / 2.0 - 76.0, 751.0)
 		(caps[i] as Label).size = Vector2(152, 23)
 	kit_box.position = Vector2(1196, 734)
 	kit_box.z_index = 12   # the belt above the foes' plates, never under them (Cole, 2026-12-06)
@@ -578,7 +578,7 @@ func _fit_stage() -> void:
 	var sy := 640.0 + (50.0 if stage_k > 1.0 else 0.0)
 	Stage.rebase(stage_shade, Rect2(0, sy, 1600, 1000.0 - sy))
 	for l in [pile_cap] + pile_labels:
-		(l as Label).position.y = 743.0 if stage_k <= 1.0 else 750.0
+		(l as Label).position.y = 751.0 if stage_k <= 1.0 else 761.0
 	StageLight.fit_view(figure_view, stage_floor, stage_k)
 
 func _room_layer() -> TextureRect:
@@ -3202,7 +3202,7 @@ func _play_events() -> void:
 				if v != null and ev.n > 0:
 					Vfx.stress(fx_layer, v.position + v.body_point())
 				if v != null:
-					_float(v, "+%d stress" % ev.n, UiStyle.VIOLET, 18, 100)
+					_float(v, "+%d stress" % ev.n, Color("cdb0f2"), 20, 100)   # pale on a dark edge: violet on white was lost on snow and linen
 				_sync_views()
 				await get_tree().create_timer(0.1).timeout
 			"dd":
@@ -3567,9 +3567,17 @@ func _motion_impact(fx: String, v: UiUnit, targets: Array, effect: String, elem:
 func _float(v: UiUnit, text: String, col: Color, size: int, dy: float, big := false) -> void:
 	# numbers are stamped over an ink blot; words (statuses, elements, what a unit does) ride on a strip of parchment
 	var at := v.position + Vector2(v.size.x / 2 + v.fig_dx, v.feet_y() * 0.35 + dy * 0.6 + 20)
+	# what is said over one figure in the same moment stands line under line, never one word on another
+	var now := Time.get_ticks_msec()
+	var said: Array = v.get_meta("said", [0, 0])
+	said = [now, int(said[1]) + 1 if now - int(said[0]) < int(520.0 / maxf(Engine.time_scale, 0.2)) else 0]
+	v.set_meta("said", said)
+	at.y += 34.0 * (int(said[1]) % 4)
 	var numeric := text.length() > 0 and (text.is_valid_int() or ((text[0] == "-" or text[0] == "+") and text.substr(1).split(" ")[0].is_valid_int()))
 	if numeric or big:
-		UiFlair.stamp(fx_layer, at, text, col, size + (6 if big else 4), 60.0 if big else 40.0, numeric and text[0] == "-")
+		var st := UiFlair.stamp(fx_layer, at, text, col, size + (6 if big else 4), 60.0 if big else 40.0, numeric and text[0] == "-")
+		if col.get_luminance() > 0.4:
+			st.add_theme_color_override("font_outline_color", UiStyle.INK)
 		return
 	if text.strip_edges() != "":
 		UiFlair.ribbon_note(fx_layer, at, text, col, max(15, size - 2), 50.0)

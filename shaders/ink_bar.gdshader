@@ -14,6 +14,7 @@ uniform int crack_style = 3;      // 0 fractures, 1 spider web, 2 rings, 3 crazi
 uniform float crack = 0.0;        // 0 whole .. 1 crazed all over (low HP)
 uniform float broken = 0.0;       // past 0.5 the ampoule is shattered and empty (Death's Door)
 uniform float slosh = 0.0;
+uniform float neck_px = -1.0;         // px from the shoulder to the tip; < 0: by the height
 uniform int vessel = 0;           // 0 glass ampoule (heroes); foe trials: 1 horn, 2 carved bone, 3 iron flask
 uniform int tier = 0;             // foe rank on the vessel: 0 common, 1 elite (iron bands), 2 ruler (bands, iron-shod tip)
 uniform vec3 phase_at = vec3(-1.0);   // a boss's phase thresholds as fractions of max HP (-1 unused): notches        // 1 right after the value changes, easing back to 0: the liquid sloshes harder
@@ -201,7 +202,7 @@ void fragment() {
 	float ow = max(0.9, h * 0.08);                       // ink outline weight
 	// shape: body, shoulder, neck and sealed tip, blown as one piece
 	float r = h * 0.5 - ow * 0.6;
-	float neck_len = clamp(h * 2.0, 9.0, 56.0);
+	float neck_len = neck_px < 0.0 ? clamp(h * 2.0, 9.0, 56.0) : neck_px;
 	float tip_r = max(1.2, h * 0.24);
 	float neck_r = max(0.7, h * 0.13);
 	float bx0 = r + ow * 0.6;
