@@ -48,6 +48,8 @@ const haft = (f, H, bill, r, C, l = 34) => () => { const t = (bill.turn - 50) * 
 // both eyes' lids let down: k how far
 function lidDown(f, head, k = 0.55) { const hf = E.frame(ST.HC, 0.04, 96); f.bone('head'); R.lid(f, R.where(head), hf, [[0.052, -0.052], [0.11, -0.086], [0.174, -0.056], [0.112, -0.026]], k, '#8a5a48', 1.3); }
 
+// the skirt's back, cut to its own outline: in the standing figure its mud runs out past the edge, hidden there by the legs
+const backPanel = (f, H, body, r) => { const q = [[251, 536], [321, 534], [380, 598], [297, 647], [278, 654], [259, 644], [225, 624]].map(R.where(body)); f.bone('pelvis'); R.clip(f, q, () => H.seat(body).put('pelvis', r.back)); };
 // ---- THE BILLMAN: on his feet, as a sentry rests: weight on the near leg, the other foot crossed behind on its toe, both hands folded round the haft, the chin sunk on them
 function billman() {
   const f = new Fig(KB.base(1211)), r = RUN.billman, body = { at: ST.P, to: [250, 492], turn: 6 }, H = A.from(f, std('billman'), body), BP = R.where(body), nk = BP(ST.neck), head = { at: ST.neck, to: add(nk, [-6, 13]), turn: 26 };
@@ -57,7 +59,7 @@ function billman() {
   J.WF = wristOf(f, CF, Object.assign({ bar: 0.085 }, gF)); J.WN = wristOf(f, CN, Object.assign({ bar: 0.085 }, gN)); J.EF = [388, 420]; J.EN = [272, 424];
   joints(f, J); f.joint('bill', foot, null);
   R.onGround(f, [[212, 232], [246, 326], [406, 422]], 790, { reach: 60 });
-  H.seat(body).put('pelvis', r.back);
+  backPanel(f, H, body, r);
   sleeve(f, J, 'f', FAR, { cop: true });
   leg(f, H, 'f', J, r, 40, { dark: 0.22, cop: true }); U.limbTo(f, H, 'thigh_f', [r.pf], ST.HF, ST.KF, J.HF, J.KF);
   leg(f, H, 'n', J, r, 0, { cop: true }); U.limbTo(f, H, 'thigh_n', [r.pn], ST.HN, ST.KN, J.HN, J.KN);
@@ -77,13 +79,13 @@ const COP = [[-20, -34], [40, -40], [56, -20], [58, 34], [40, 52], [30, 100], [-
 function breaker() {
   const f = new Fig(KB.base(1212)), r = RUN.billman_breaker, body = { at: ST.P, to: [236, 738], turn: -4 }, H = A.from(f, std('billman_breaker'), body), BP = R.where(body), nk = BP(ST.neck), head = { at: ST.neck, to: add(nk, [-4, 12]), turn: 30 };
   const J = { P: [236, 738], W: BP([288.4, 509.5]), neck: nk, SN: BP(ST.SN), SF: BP(ST.SF), HN: [222, 742], HF: [250, 740], KN: [332, 646], AN: [368, 763], KF: [378, 668], AF: [442, 763] };
-  J.EN = [214, 664]; J.WN = [286, 638]; J.EF = [352, 634]; J.WF = [424, 604];
-  joints(f, J); f.joint('hammer', [424, 586], 'hand_f').joint('bill', [112, 777], null);
+  J.EN = [214, 660]; J.WN = [286, 627]; J.EF = [352, 634]; J.WF = [424, 604];
+  joints(f, J); f.joint('hammer', [424, 586], 'hand_f').joint('bill', [148, 777], null);
   R.onGround(f, [[66, 300], [346, 432], [424, 504]], 790, { reach: 40 });
   // the pack, and the bill standing at its side, held by two straps
-  f.bone('root'); R.pack(f, [70, 634, 190, 791], { seat: [150, 60, 4], roll: 34, col: '#66583f', hide: '#46301f', straps: [0.62], rollCol: '#5a4c36' });
-  const bill = { at: onBill(0), to: [106, 777], turn: 50 - 92 }; H.seat(bill).put('bill', r.bill); f.bone('root');
-  for (const y of [672, 738]) { const x = 106 - (777 - y) * 0.035; f.stroke([[x - 14, y + 5], [x, y + 8], [x + 16, y + 6]], 6, '#0e0a0e', { op: 0.4 }); T2.hideBand(f, [[x - 26, y - 1], [x - 9, y - 3], [x, y - 4], [x + 9, y - 2], [x + 28, y + 1]], 9); f.part([[x + 12, y - 7, 1], [x + 23, y - 6, 1], [x + 23, y + 7, 1], [x + 12, y + 6, 1]], { fill: '#8d8468', shade: 0.45, inkW: 1.3, inkHeavy: 2, cast: false }); f.flat([[x + 15, y - 3.6, 1], [x + 20, y - 3.2, 1], [x + 20, y + 3.8, 1], [x + 15, y + 3.4, 1]], '#24160e'); }
+  f.bone('root'); R.pack(f, [70, 634, 190, 791], { seat: [150, 60, 4], roll: 34, col: '#66583f', hide: '#46301f', straps: [0.2], rollCol: '#5a4c36' });
+  const bill = { at: onBill(0), to: [148, 777], turn: 50 - 98 }; H.seat(bill).put('bill', r.bill); f.bone('root');
+  for (const y of [672, 738]) { const x = 148 - (777 - y) * 0.14; f.stroke([[x - 14, y + 5], [x, y + 8], [x + 16, y + 6]], 6, '#0e0a0e', { op: 0.4 }); T2.hideBand(f, [[x - 26, y - 1], [x - 9, y - 3], [x, y - 4], [x + 9, y - 2], [x + 28, y + 1]], 9); f.part([[x + 12, y - 7, 1], [x + 23, y - 6, 1], [x + 23, y + 7, 1], [x + 12, y + 6, 1]], { fill: '#8d8468', shade: 0.45, inkW: 1.3, inkHeavy: 2, cast: false }); f.flat([[x + 15, y - 3.6, 1], [x + 20, y - 3.2, 1], [x + 20, y + 3.8, 1], [x + 15, y + 3.4, 1]], '#24160e'); }
   // far leg, far arm behind the knee
   leg(f, H, 'f', J, r, 0, { dark: 0.2, cop: true }); U.limbTo(f, H, 'thigh_f', [r.pf], ST.HF, ST.KF, J.HF, J.KF);
   sleeve(f, J, 'f', FAR, { cop: false });
@@ -121,7 +123,7 @@ function hookman() {
   sleeve(f, J, 'f', mix(JACKD, '#000', 0.2));
   trunk(f, H, body, r); H.seat(body).put('head', r.neck).put('torso', r.collar);
   leg(f, H, 'n', J, r, 0);
-  f.bone('pelvis'); S.sheet(f, [[188, 622], [216, 634], [250, 640], [290, 640]], [[166, 700], [182, 748], [216, 760], [262, 742], [304, 724], [338, 684]], LINEN, { n: 9, right: [[316, 636], [336, 646]], folds: [[0.24, 0.2, 0.2, 0.9, 7], [0.5, 0.48, 0.2, 0.9, 8], [0.76, 0.78, 0.3, 0.92, 7]], fray: 14 });
+  f.bone('pelvis'); S.sheet(f, [[188, 622], [216, 634], [250, 640], [290, 640]], [[172, 700], [190, 738], [222, 753], [264, 742], [304, 724], [338, 684]], LINEN, { n: 9, right: [[316, 636], [336, 646]], folds: [[0.24, 0.2, 0.2, 0.9, 7], [0.5, 0.48, 0.2, 0.9, 8], [0.76, 0.78, 0.3, 0.92, 7]], fray: 14, after: () => { for (const [l, w] of [[[[186, 726], [232, 716], [302, 682]], 9], [[[204, 744], [262, 730], [326, 694]], 9]]) T2.fold(f, l, w, mix(LINEN, '#4a3828', 0.25), { lit: 0.4 }); } });   // drawn toward the knees
   S.sheet(f, [[190, 612], [222, 626], [256, 632], [296, 630]], [[172, 676], [192, 690], [220, 688], [248, 690], [276, 676], [302, 664]], mix(JACK, '#000', 0.22), { n: 7, mud: false, stitch: false });
   cut(f, H, 'pelvis', r.belt, BELT, body); cut(f, H, 'pelvis', r.belt, DAG.q, { at: DAG.at, to: BP(DAG.at), turn: 18 });
   const bill = { at: onBill(0), to: [268, 777], turn: 50 - 88 }; H.seat(bill).put('bill', r.bill);
@@ -145,7 +147,7 @@ function shieldmate() {
   J.EF = [404, 548]; J.WF = wristOf(f, CF, Object.assign({ bar: 0.085 }, gF)); J.EN = [288, 552]; J.WN = [382, 566];
   joints(f, J); f.joint('bill', [486, 777], null).joint('buckler', [404, 604], null);
   R.onGround(f, [[80, 160], [216, 284], [384, 468], [478, 494]], 790, { reach: 50 });
-  H.seat(body).put('pelvis', r.back);
+  backPanel(f, H, body, r);
   sleeve(f, J, 'f', FAR, { cop: true });
   leg(f, H, 'f', J, r, 0, { dark: 0.16, cop: true }); U.limbTo(f, H, 'thigh_f', [r.pf], ST.HF, ST.KF, J.HF, J.KF);
   leg(f, H, 'n', J, r, 112, { shinFirst: true, cop: true }); U.limbTo(f, H, 'thigh_n', [r.pn], ST.HN, ST.KN, J.HN, J.KN);
