@@ -14870,20 +14870,20 @@
    "desc": "buying (coins counted onto wood)",
    "tier": 1,
    "files": [
-    "shop/buy/some/some_01.wav",
-    "shop/buy/some/some_02.wav",
-    "shop/buy/some/some_03.wav",
-    "shop/buy/some/some_04.wav",
-    "shop/buy/some/some_05.wav",
-    "shop/buy/some/some_06.wav"
+    "shop/gold_a/some/some_01.wav",
+    "shop/gold_a/some/some_02.wav",
+    "shop/gold_a/some/some_03.wav",
+    "shop/gold_a/some/some_04.wav",
+    "shop/gold_a/some/some_05.wav",
+    "shop/gold_a/some/some_06.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
-    0.955,
-    1.045
+    0.97,
+    1.03
    ],
-   "vol_jitter_db": 1.2,
-   "max_poly": 2,
+   "vol_jitter_db": 1.0,
+   "max_poly": 3,
    "cooldown": 0.03,
    "status": "final"
   },
@@ -14892,20 +14892,20 @@
    "desc": "wafers into the pewter dish (sell)",
    "tier": 1,
    "files": [
-    "shop/sell/sell_01.wav",
-    "shop/sell/sell_02.wav",
-    "shop/sell/sell_03.wav",
-    "shop/sell/sell_04.wav",
-    "shop/sell/sell_05.wav",
-    "shop/sell/sell_06.wav"
+    "shop/ostia_a/some/some_01.wav",
+    "shop/ostia_a/some/some_02.wav",
+    "shop/ostia_a/some/some_03.wav",
+    "shop/ostia_a/some/some_04.wav",
+    "shop/ostia_a/some/some_05.wav",
+    "shop/ostia_a/some/some_06.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
-    0.955,
-    1.045
+    0.97,
+    1.03
    ],
-   "vol_jitter_db": 1.2,
-   "max_poly": 2,
+   "vol_jitter_db": 1.0,
+   "max_poly": 3,
    "cooldown": 0.05,
    "status": "final"
   },
@@ -24065,135 +24065,231 @@
    ],
    "vol_jitter_db": 0.0
   },
-  "shop.buy.few": {
+  "shop.gold_a.few": {
    "bus": "UI",
-   "desc": "gold counted out of a leather purse onto wood (few)",
+   "desc": "gold, a handful (few)",
    "tier": 1,
    "files": [
-    "shop/buy/few/few_01.wav",
-    "shop/buy/few/few_02.wav",
-    "shop/buy/few/few_03.wav",
-    "shop/buy/few/few_04.wav",
-    "shop/buy/few/few_05.wav",
-    "shop/buy/few/few_06.wav"
+    "shop/gold_a/few/few_01.wav",
+    "shop/gold_a/few/few_02.wav",
+    "shop/gold_a/few/few_03.wav",
+    "shop/gold_a/few/few_04.wav",
+    "shop/gold_a/few/few_05.wav",
+    "shop/gold_a/few/few_06.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
-    0.955,
-    1.045
+    0.97,
+    1.03
    ],
-   "vol_jitter_db": 1.2,
-   "max_poly": 2,
+   "vol_jitter_db": 1.0,
+   "max_poly": 3,
    "cooldown": 0.05,
    "status": "final"
   },
-  "shop.buy.some": {
+  "shop.gold_a.some": {
    "bus": "UI",
-   "desc": "gold counted out of a leather purse onto wood (some)",
+   "desc": "gold, a handful (some)",
    "tier": 1,
    "files": [
-    "shop/buy/some/some_01.wav",
-    "shop/buy/some/some_02.wav",
-    "shop/buy/some/some_03.wav",
-    "shop/buy/some/some_04.wav",
-    "shop/buy/some/some_05.wav",
-    "shop/buy/some/some_06.wav"
+    "shop/gold_a/some/some_01.wav",
+    "shop/gold_a/some/some_02.wav",
+    "shop/gold_a/some/some_03.wav",
+    "shop/gold_a/some/some_04.wav",
+    "shop/gold_a/some/some_05.wav",
+    "shop/gold_a/some/some_06.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
-    0.955,
-    1.045
+    0.97,
+    1.03
    ],
-   "vol_jitter_db": 1.2,
-   "max_poly": 2,
+   "vol_jitter_db": 1.0,
+   "max_poly": 3,
    "cooldown": 0.05,
    "status": "final"
   },
-  "shop.buy.many": {
+  "shop.gold_a.many": {
    "bus": "UI",
-   "desc": "gold counted out of a leather purse onto wood (many)",
+   "desc": "gold, a handful (many)",
    "tier": 1,
    "files": [
-    "shop/buy/many/many_01.wav",
-    "shop/buy/many/many_02.wav",
-    "shop/buy/many/many_03.wav",
-    "shop/buy/many/many_04.wav",
-    "shop/buy/many/many_05.wav",
-    "shop/buy/many/many_06.wav"
+    "shop/gold_a/many/many_01.wav",
+    "shop/gold_a/many/many_02.wav",
+    "shop/gold_a/many/many_03.wav",
+    "shop/gold_a/many/many_04.wav",
+    "shop/gold_a/many/many_05.wav",
+    "shop/gold_a/many/many_06.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
-    0.955,
-    1.045
+    0.97,
+    1.03
    ],
-   "vol_jitter_db": 1.2,
-   "max_poly": 2,
+   "vol_jitter_db": 1.0,
+   "max_poly": 3,
    "cooldown": 0.05,
    "status": "final"
   },
-  "shop.ostia.few": {
+  "shop.gold_b": {
    "bus": "UI",
-   "desc": "lead wafers laid on wood (few)",
+   "desc": "gold, one ting",
    "tier": 1,
    "files": [
-    "shop/ostia/few/few_01.wav",
-    "shop/ostia/few/few_02.wav",
-    "shop/ostia/few/few_03.wav",
-    "shop/ostia/few/few_04.wav",
-    "shop/ostia/few/few_05.wav",
-    "shop/ostia/few/few_06.wav"
+    "shop/gold_b/gold_b_01.wav",
+    "shop/gold_b/gold_b_02.wav",
+    "shop/gold_b/gold_b_03.wav",
+    "shop/gold_b/gold_b_04.wav",
+    "shop/gold_b/gold_b_05.wav",
+    "shop/gold_b/gold_b_06.wav",
+    "shop/gold_b/gold_b_07.wav",
+    "shop/gold_b/gold_b_08.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
-    0.955,
-    1.045
+    0.97,
+    1.03
    ],
-   "vol_jitter_db": 1.2,
-   "max_poly": 2,
+   "vol_jitter_db": 1.0,
+   "max_poly": 3,
    "cooldown": 0.05,
    "status": "final"
   },
-  "shop.ostia.some": {
+  "shop.gold_c": {
    "bus": "UI",
-   "desc": "lead wafers laid on wood (some)",
+   "desc": "gold, a ting and the purse settling",
    "tier": 1,
    "files": [
-    "shop/ostia/some/some_01.wav",
-    "shop/ostia/some/some_02.wav",
-    "shop/ostia/some/some_03.wav",
-    "shop/ostia/some/some_04.wav",
-    "shop/ostia/some/some_05.wav",
-    "shop/ostia/some/some_06.wav"
+    "shop/gold_c/gold_c_01.wav",
+    "shop/gold_c/gold_c_02.wav",
+    "shop/gold_c/gold_c_03.wav",
+    "shop/gold_c/gold_c_04.wav",
+    "shop/gold_c/gold_c_05.wav",
+    "shop/gold_c/gold_c_06.wav",
+    "shop/gold_c/gold_c_07.wav",
+    "shop/gold_c/gold_c_08.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
-    0.955,
-    1.045
+    0.97,
+    1.03
    ],
-   "vol_jitter_db": 1.2,
-   "max_poly": 2,
+   "vol_jitter_db": 1.0,
+   "max_poly": 3,
    "cooldown": 0.05,
    "status": "final"
   },
-  "shop.ostia.many": {
+  "shop.ostia_a.few": {
    "bus": "UI",
-   "desc": "lead wafers laid on wood (many)",
+   "desc": "ostia, fired clay, a handful (few)",
    "tier": 1,
    "files": [
-    "shop/ostia/many/many_01.wav",
-    "shop/ostia/many/many_02.wav",
-    "shop/ostia/many/many_03.wav",
-    "shop/ostia/many/many_04.wav",
-    "shop/ostia/many/many_05.wav",
-    "shop/ostia/many/many_06.wav"
+    "shop/ostia_a/few/few_01.wav",
+    "shop/ostia_a/few/few_02.wav",
+    "shop/ostia_a/few/few_03.wav",
+    "shop/ostia_a/few/few_04.wav",
+    "shop/ostia_a/few/few_05.wav",
+    "shop/ostia_a/few/few_06.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
-    0.955,
-    1.045
+    0.97,
+    1.03
    ],
-   "vol_jitter_db": 1.2,
-   "max_poly": 2,
+   "vol_jitter_db": 1.0,
+   "max_poly": 3,
+   "cooldown": 0.05,
+   "status": "final"
+  },
+  "shop.ostia_a.some": {
+   "bus": "UI",
+   "desc": "ostia, fired clay, a handful (some)",
+   "tier": 1,
+   "files": [
+    "shop/ostia_a/some/some_01.wav",
+    "shop/ostia_a/some/some_02.wav",
+    "shop/ostia_a/some/some_03.wav",
+    "shop/ostia_a/some/some_04.wav",
+    "shop/ostia_a/some/some_05.wav",
+    "shop/ostia_a/some/some_06.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.97,
+    1.03
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 3,
+   "cooldown": 0.05,
+   "status": "final"
+  },
+  "shop.ostia_a.many": {
+   "bus": "UI",
+   "desc": "ostia, fired clay, a handful (many)",
+   "tier": 1,
+   "files": [
+    "shop/ostia_a/many/many_01.wav",
+    "shop/ostia_a/many/many_02.wav",
+    "shop/ostia_a/many/many_03.wav",
+    "shop/ostia_a/many/many_04.wav",
+    "shop/ostia_a/many/many_05.wav",
+    "shop/ostia_a/many/many_06.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.97,
+    1.03
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 3,
+   "cooldown": 0.05,
+   "status": "final"
+  },
+  "shop.ostia_b": {
+   "bus": "UI",
+   "desc": "ostia, fired clay, one ting",
+   "tier": 1,
+   "files": [
+    "shop/ostia_b/ostia_b_01.wav",
+    "shop/ostia_b/ostia_b_02.wav",
+    "shop/ostia_b/ostia_b_03.wav",
+    "shop/ostia_b/ostia_b_04.wav",
+    "shop/ostia_b/ostia_b_05.wav",
+    "shop/ostia_b/ostia_b_06.wav",
+    "shop/ostia_b/ostia_b_07.wav",
+    "shop/ostia_b/ostia_b_08.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.97,
+    1.03
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 3,
+   "cooldown": 0.05,
+   "status": "final"
+  },
+  "shop.ostia_c": {
+   "bus": "UI",
+   "desc": "ostia, fired clay, a ting and the purse settling",
+   "tier": 1,
+   "files": [
+    "shop/ostia_c/ostia_c_01.wav",
+    "shop/ostia_c/ostia_c_02.wav",
+    "shop/ostia_c/ostia_c_03.wav",
+    "shop/ostia_c/ostia_c_04.wav",
+    "shop/ostia_c/ostia_c_05.wav",
+    "shop/ostia_c/ostia_c_06.wav",
+    "shop/ostia_c/ostia_c_07.wav",
+    "shop/ostia_c/ostia_c_08.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.97,
+    1.03
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 3,
    "cooldown": 0.05,
    "status": "final"
   }

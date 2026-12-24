@@ -37,6 +37,7 @@ static var _groups: Array = []     # the gestures on show
 static var _pack: Node2D           # the satchel, while it is up
 static var _pack_tw: Tween
 static var _bag_end: Tween
+static var coin_set := "a"         # what coins sound like: "a" a handful, "b" one ting, "c" a ting and the purse settling (Cole chooses; 2026-12-23)
 static var _money_n := 0            # sums heard in a row
 static var _money_ms := -100000
 static var _hush := -1
@@ -620,16 +621,18 @@ static func _into_pack(what: Dictionary, r: Rect2) -> void:
 	tw.tween_callback(h.queue_free)
 
 # ------------------------------------------------------------------ what money sounds like
-## Coins (or the order's wafers) heard for a sum: few, some or a small pour, six takes of each and never the same twice in a
+## Coins (or the order's wafers) heard for a sum: few, some or many of them, six takes of each and never the same twice in a
 ## row (audio.gd). Sums that follow within three seconds are heard softer and smaller each time, so buying a stall out is one
 ## long murmur and not eight bright rattles. Takes: tools/audio/coins.py.
-## `back`: money coming in, into the pewter dish.
-static func money_sound(amount: int, ostia := false, delay := 0.0, back := false) -> void:
+static func money_sound(amount: int, ostia := false, delay := 0.0) -> void:
 	var now := Time.get_ticks_msec()
 	_money_n = _money_n + 1 if now - _money_ms < MONEY_MS else 0
 	_money_ms = now
 	var size := (0 if amount <= 15 else (1 if amount <= 60 else 2)) - mini(_money_n, 2)
-	Sfx.play("shop.sell" if back else "shop.%s.%s" % ["ostia" if ostia else "buy", ["few", "some", "many"][maxi(size, 0)]],
+	var id := "shop.%s_%s" % ["ostia" if ostia else "gold", coin_set]
+	if coin_set == "a":
+		id += "." + ["few", "some", "many"][maxi(size, 0)]
+	Sfx.play(id,
 		{"vol_db": -2.2 * mini(_money_n, 3), "delay": delay if full() else 0.0})
 
 # ================================================================== the acts

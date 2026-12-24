@@ -4465,25 +4465,9 @@
   "synth": []
  },
  "shop.buy": {
-  "sources": [],
-  "synth": [
-   "tools/audio/coins.py"
-  ]
- },
- "shop.buy.few": {
-  "sources": [],
-  "synth": [
-   "tools/audio/coins.py"
-  ]
- },
- "shop.buy.many": {
-  "sources": [],
-  "synth": [
-   "tools/audio/coins.py"
-  ]
- },
- "shop.buy.some": {
-  "sources": [],
+  "sources": [
+   "2015/Varazuvi - California Foley/coins2.wav"
+  ],
   "synth": [
    "tools/audio/coins.py"
   ]
@@ -4495,26 +4479,90 @@
   ],
   "synth": []
  },
- "shop.ostia.few": {
-  "sources": [],
+ "shop.gold_a.few": {
+  "sources": [
+   "2015/Varazuvi - California Foley/coins2.wav"
+  ],
   "synth": [
    "tools/audio/coins.py"
   ]
  },
- "shop.ostia.many": {
-  "sources": [],
+ "shop.gold_a.many": {
+  "sources": [
+   "2015/Varazuvi - California Foley/coins2.wav"
+  ],
   "synth": [
    "tools/audio/coins.py"
   ]
  },
- "shop.ostia.some": {
-  "sources": [],
+ "shop.gold_a.some": {
+  "sources": [
+   "2015/Varazuvi - California Foley/coins2.wav"
+  ],
+  "synth": [
+   "tools/audio/coins.py"
+  ]
+ },
+ "shop.gold_b": {
+  "sources": [
+   "2015/Varazuvi - California Foley/coins2.wav"
+  ],
+  "synth": [
+   "tools/audio/coins.py"
+  ]
+ },
+ "shop.gold_c": {
+  "sources": [
+   "2015/Varazuvi - California Foley/coins2.wav"
+  ],
+  "synth": [
+   "tools/audio/coins.py"
+  ]
+ },
+ "shop.ostia_a.few": {
+  "sources": [
+   "2015/Varazuvi - California Foley/coins2.wav"
+  ],
+  "synth": [
+   "tools/audio/coins.py"
+  ]
+ },
+ "shop.ostia_a.many": {
+  "sources": [
+   "2015/Varazuvi - California Foley/coins2.wav"
+  ],
+  "synth": [
+   "tools/audio/coins.py"
+  ]
+ },
+ "shop.ostia_a.some": {
+  "sources": [
+   "2015/Varazuvi - California Foley/coins2.wav"
+  ],
+  "synth": [
+   "tools/audio/coins.py"
+  ]
+ },
+ "shop.ostia_b": {
+  "sources": [
+   "2015/Varazuvi - California Foley/coins2.wav"
+  ],
+  "synth": [
+   "tools/audio/coins.py"
+  ]
+ },
+ "shop.ostia_c": {
+  "sources": [
+   "2015/Varazuvi - California Foley/coins2.wav"
+  ],
   "synth": [
    "tools/audio/coins.py"
   ]
  },
  "shop.sell": {
-  "sources": [],
+  "sources": [
+   "2015/Varazuvi - California Foley/coins2.wav"
+  ],
   "synth": [
    "tools/audio/coins.py"
   ]

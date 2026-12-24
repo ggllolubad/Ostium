@@ -156,7 +156,7 @@ func act(result: String) -> void:
 		if spent and work != "":
 			Sfx.play(work)
 		else:
-			UiFeel.money_sound(absi(before - int(Run.meta.ostia)), true, 0.26, not spent)
+			UiFeel.money_sound(absi(before - int(Run.meta.ostia)), true, 0.26)
 	UiFeel.shop_act(shop, before, Vector2(L.dish[0], L.dish[1]), press_at if press_at != Vector2.ZERO else Vector2(800, 500),
 		Vector2(L.anvil[0] + L.anvil[2] / 2.0 + 20.0, 640) if shop == "smithy" else Vector2(-1, -1))
 	ostia_before = -1

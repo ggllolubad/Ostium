@@ -1,14 +1,16 @@
-"""Money changing hands (Cole, 2026-12-23: one bright take of shop.buy, heard at every purchase, was irritating). Modelled, no library sources.
+"""Money changing hands, in three sets for Cole to choose from by ear (2026-12-23). The first sound was one recorded coin three times over, the
+same at every purchase; the second was modelled too low and too dull and no longer sounded like coins.
 
-  shop.buy.few / .some / .many      gold: one or two, three or four, or a small pour of coins, six takes of each
-  shop.ostia.few / .some / .many    the order's lead wafers, the same: drier and lighter, a clack and no ring
-  shop.sell                         wafers into the pewter dish, six takes
+  A  a handful       two to five coins landing on wood at uneven times, every one its own size
+  B  one ting        a single struck coin, another note each time, now and then a tiny second touch
+  C  ting and settle one ting, then the rest of the purse settling, low and quiet
+  shop.gold_a.few / .some / .many, shop.gold_b, shop.gold_c      gold
+  shop.ostia_a.few / .some / .many, shop.ostia_b, shop.ostia_c   the order's wafers: the same three in fired clay
 
-A struck coin is a small thick disc of soft metal: the plate's first modes, each split in two
-because no hammered coin is round (one clean mode beeps), quickly damped, the upper ones weak. Under it
-lies the counter: a few low wood modes and a knock. It comes to rest in two or three shrinking bounces. Before the first one the purse gives: a
-short breath of leather. No two coins of a take share size, force or gap, and no two takes share a rhythm.
-Round on purpose: nothing rings above about 6 kHz, and most of the energy lies between 300 Hz and 4 kHz.
+What a coin is, measured from the recording: a clean pair of partials at 1 : 1.7 (8.3 and 14 kHz there), as a free disc has it (1 : 1.73 : 2.33),
+each split a hair so that it shimmers, ringing 60 to 200 ms, over a contact of a few ms. So: the CONTACT is cut from the real recording
+(grains/coins2_*.wav, Varazuvi - California Foley, from finished game sounds) and turned to the coin's size; the RING is that disc's, longer
+than the old cut let it be. Hammered gold and silver, 3 to 5.5 kHz: a size larger than the modern coin that was recorded.
 Usage: python3 tools/audio/coins.py      writes assets/audio/shop/..., registers the events, prints what measure.py finds
 """
 import json
@@ -19,93 +21,120 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config, dsp, measure   # noqa: E402
 from saints import bp, lp, hp, env, place, SR   # noqa: E402
 
-PLATE = [(1.0, .62, 1.0), (1.42, .40, .8), (1.73, .46, .75), (2.33, .34, .55), (2.96, .16, .4), (3.91, .06, .3)]   # ratio, strength, length of ring
-TAKES = 6
+HERE = os.path.dirname(os.path.abspath(__file__))
+CUTS = [("coins2_a", .000, .122), ("coins2_a", .128, .244), ("coins2_a", .246, .395), ("coins2_b", .000, .086), ("coins2_b", .137, .26)]
+DISC = [(1.0, 1.0, 1.0), (1.73, .62, .72), (2.33, .40, .50), (3.05, .12, .30)]        # ratio, strength, length of ring
+PILE = [(1.0, .80, .9), (1.73, .62, .8), (2.33, .40, .60), (3.05, .15, .40)]        # a coin falling flat on others: its upper partials speak
+CLAY = [(1.0, 1.0, 1.0), (1.59, .55, .7), (2.14, .42, .5), (2.80, .22, .35)]
+NOTES = [3136, 3520, 3951, 4186, 4699, 5274, 3729, 4435]                              # G7 A7 B7 C8 D8 E8 and two between
+CLAY_NOTES = [1976, 2217, 2489, 2637, 2960, 3322, 2349, 2794]
+_g = {}
 
 
-def knock(rng, force, light=1.0):
-    """the counter under it: old oak, struck through a coin"""
-    n = int(0.16 * SR); t = np.arange(n) / SR; out = np.zeros(n)
-    for f, g, d in [(236, .9, .030), (415, .8, .024), (690, .5, .016), (1120, .28, .010)]:
-        f *= rng.uniform(.93, 1.07) * light
-        out += np.sin(2 * np.pi * f * t + rng.uniform(0, 6)) * np.exp(-t / d) * g
-    out += bp(rng.standard_normal(n), 300, 1500) * env(n, .0006, .011) * 1.5
-    return out * np.clip(t / .0009, 0, 1) * force
+def contact(rng, size, ms=16.0):
+    """the first instant of a real coin on a table, played slower for a larger one"""
+    n, a, b = CUTS[rng.integers(len(CUTS))]
+    if n not in _g:
+        _g[n] = dsp.load(os.path.join(HERE, "grains", n + ".wav")).mean(0)
+    x = _g[n][int(a * SR):int(b * SR)]
+    k = size * rng.uniform(.93, 1.07)
+    x = np.interp(np.arange(0, len(x) - 1, k), np.arange(len(x)), x)
+    t = np.arange(len(x)) / SR
+    x = hp(x, 650) * np.exp(-t / (ms / 1000.0)) * np.clip(t / .0003, 0, 1)
+    return x / (np.abs(x).max() + 1e-9)
 
 
-def coin(rng, lead=False, dish=False):
-    """one coin set down: strike, then the shrinking bounces it settles in"""
-    n = int(0.30 * SR); out = np.zeros(n); t = np.arange(n) / SR
-    f0 = rng.uniform(1500, 2150) if lead else rng.uniform(2050, 3050)
-    ring = rng.uniform(.006, .011) if lead else rng.uniform(.016, .030)
-    at, force, gap = 0.0, 1.0, rng.uniform(.024, .040)
-    for b in range(rng.integers(2, 4) if lead else rng.integers(2, 5)):
-        body = np.zeros(n)
-        for r, g, d in PLATE:
-            for q in (-1, 1):
-                body += np.sin(2 * np.pi * f0 * r * (1 + q * rng.uniform(.006, .028)) * t + rng.uniform(0, 6)) * np.exp(-t / (ring * d * rng.uniform(.8, 1.2))) * g * rng.uniform(.4, .75)
-        body *= np.clip(t / .0007, 0, 1)
-        tick = bp(rng.standard_normal(n), 1200, 4800) * env(n, .0005, .005) * (2.0 if lead else 2.4)
-        hit = body * (.62 if lead else .85) + tick
-        if dish:   # pewter under it: a low, dull bowl
-            for f, g, d in [(612, .30, .030), (655, .24, .026), (1043, .24, .022), (1118, .2, .02), (1710, .14, .014)]:
-                hit += np.sin(2 * np.pi * f * rng.uniform(.97, 1.03) * t + rng.uniform(0, 6)) * np.exp(-t / d) * g * .5
-        k = knock(rng, .12 if dish else (.20 if lead else .24), 1.25 if lead else 1.0)
-        hit[:len(k)] += k
-        place(out, hit * force, at)
-        at += gap; gap *= rng.uniform(.58, .74); force *= rng.uniform(.26, .42)
-    return lp(out, 5600 if lead else 6800, 3)
+def ring(rng, f0, tau, modes=DISC, n=None):
+    n = n or int(min(.62, tau * 7) * SR); t = np.arange(n) / SR; x = np.zeros(n)
+    for r, g, d in modes:
+        if f0 * r > 15500:
+            continue
+        s = rng.uniform(.0012, .0050)                       # the split: a slow shimmer in the ring
+        for q, w in ((-1, 1.0), (1, rng.uniform(.35, .8))):
+            x += np.sin(2 * np.pi * f0 * r * rng.uniform(.997, 1.003) * (1 + q * s) * t + rng.uniform(0, 6.28)) * np.exp(-t / (tau * d)) * g * w * rng.uniform(.8, 1.2)
+    return x * np.clip(t / .0004, 0, 1) / 2.4
 
 
-def purse(rng, dur, k=1.0):
-    """leather giving as a hand goes in and out: slow, low, in small creases"""
-    n = int(dur * SR); t = np.arange(n) / SR
-    x = bp(rng.standard_normal(n), 240, 1500) * 1.2 + bp(rng.standard_normal(n), 1500, 3200) * .25
-    g = np.zeros(n)
-    for c in rng.uniform(.012, dur * .8, 7):
-        g += np.exp(-((t - c) / rng.uniform(.005, .014)) ** 2) * rng.uniform(.3, 1)
-    return x * (.25 + g) * np.sin(np.pi * np.clip(t / dur, 0, 1)) ** .8 * k
+def wood(rng, k):
+    n = int(.09 * SR); t = np.arange(n) / SR
+    x = sum(np.sin(2 * np.pi * f * rng.uniform(.93, 1.07) * t + rng.uniform(0, 6)) * np.exp(-t / d) * g for f, g, d in [(255, .8, .018), (430, .7, .013), (760, .45, .009)])
+    return (x + bp(rng.standard_normal(n), 350, 1800) * env(n, .0005, .006)) * np.clip(t / .0007, 0, 1) * k
 
 
-def take(rng, coins, lead=False, dish=False):
-    lead_in = rng.uniform(.040, .058)
-    gaps = rng.uniform(.040, .098, coins) * (1.0 if coins < 5 else np.linspace(1.05, .62, coins))
-    at = lead_in + np.concatenate([[0], np.cumsum(gaps)[:-1]])
-    n = int((at[-1] + .32) * SR); L, R = np.zeros(n), np.zeros(n)
-    p = purse(rng, lead_in + .09, .16 if lead else .24)
-    place(L, p, 0); place(R, np.roll(p, 9), 0)
-    for i, a in enumerate(at):
-        c = coin(rng, lead, dish) * rng.uniform(.62, 1.0) * (1.0 if i == 0 else rng.uniform(.6, .92)) * (.9 ** max(0, i - 3))
-        pan = rng.uniform(-.22, .22)
-        place(L, c * (1 - pan), a); place(R, c * (1 + pan), a + rng.uniform(0, .00025))
-    x = np.stack([L, R]); x = np.stack([hp(c, 110) for c in x])
-    # the hand of the engineer: the hardest strikes rounded off, nothing squared
-    x /= np.abs(x).max() + 1e-9
-    return np.tanh(x * 1.5) / np.tanh(1.5)
+def coin(rng, f0, tau, hard=1.0, clay=False, touch=None, modes=None):
+    """struck once, then the small hops it comes to rest in, each shorter and damped by the table"""
+    out = np.zeros(int(.85 * SR)); at, force, gap = 0., 1., rng.uniform(.030, .058)
+    hops = rng.integers(1, 4) if touch is None else (2 if touch else 1)
+    for b in range(hops):
+        damp = 1.0 if b == 0 else .55
+        r = ring(rng, f0 * rng.uniform(.998, 1.002), tau * damp, CLAY if clay else (modes or DISC)); place(out, r * force * hard, at)
+        c = contact(rng, (.62 if clay else .74) * f0 / (2600. if clay else 4200.), 9. if clay else (13. if modes is None else 26.))
+        place(out, c * force * (.55 if clay else (.42 if modes is None else 1.15)), at)
+        place(out, wood(rng, .10 if touch is not None else .17), at) if b == 0 else None
+        at += gap if touch is None else rng.uniform(.075, .12); gap *= rng.uniform(.5, .72); force *= rng.uniform(.22, .40) if touch is None else rng.uniform(.16, .26)
+    return out
 
 
-SETS = {   # event: (coins in each of the six takes, lead, dish, loudness)
-    "shop.buy.few": ([1, 2, 2, 1, 2, 2], False, False, -23.0), "shop.buy.some": ([3, 4, 3, 4, 3, 4], False, False, -22.0),
-    "shop.buy.many": ([7, 6, 8, 7, 9, 6], False, False, -21.5),
-    "shop.ostia.few": ([1, 2, 2, 1, 2, 2], True, False, -24.0), "shop.ostia.some": ([3, 4, 3, 4, 3, 4], True, False, -23.0),
-    "shop.ostia.many": ([7, 6, 8, 7, 9, 6], True, False, -22.5),
-    "shop.sell": ([2, 3, 3, 2, 4, 3], True, True, -22.5)}
-SAY = {"shop.buy": "gold counted out of a leather purse onto wood", "shop.ostia": "lead wafers laid on wood", "shop.sell": "wafers into the pewter dish"}
+def rattle(rng, n, clay=False):
+    """what is left in the purse shifting down: many small coins, damped by each other and by the leather"""
+    out = np.zeros(int(.75 * SR)); at = 0.
+    for i in range(n):
+        f = rng.uniform(2300, 3900) * (.72 if clay else 1.0); k = (.9 ** i) * rng.uniform(.45, 1.0)
+        place(out, contact(rng, .62, 12.) * .8 * k, at)
+        place(out, ring(rng, f, rng.uniform(.007, .016), CLAY if clay else DISC, int(.07 * SR)) * .7 * k, at)
+        at += rng.uniform(.018, .062)
+    m = int(.3 * SR); place(out, bp(rng.standard_normal(m), 260, 1300) * np.sin(np.pi * np.arange(m) / m) ** 1.5 * .10, 0)
+    return lp(out, 4300, 2)
+
+
+def stereo(parts, dur):
+    L, R = np.zeros(int(dur * SR)), np.zeros(int(dur * SR))
+    for x, at, pan in parts:
+        place(L, x * (1 - pan), at); place(R, x * (1 + pan), at + abs(pan) * .0004)
+    y = np.stack([hp(L, 140), hp(R, 140)]); y /= np.abs(y).max() + 1e-9
+    return np.tanh(y * 1.15) / np.tanh(1.15)
+
+
+def handful(rng, n, clay=False):
+    """no two of the same size, the first the surest, the gaps never even"""
+    lo, hi = (1900, 3400) if clay else (3200, 6000)
+    f = np.geomspace(lo, hi, n) * rng.uniform(.93, 1.07, n); rng.shuffle(f)
+    g = rng.uniform(.045, .150, n) if n < 4 else rng.uniform(.030, .120, n); at = np.concatenate([[0], np.cumsum(g)[:-1]])
+    tau = (lambda: rng.uniform(.010, .022)) if clay else (lambda: rng.uniform(.022, .056))
+    return stereo([(coin(rng, f[i], tau(), 1.0, clay, None, PILE) * (1.0 if i == 0 else rng.uniform(.5, .95)), at[i], rng.uniform(-.28, .28)) for i in range(n)], at[-1] + .8)
+
+
+def ting(rng, v, clay=False):
+    f = (CLAY_NOTES if clay else NOTES)[v]
+    return stereo([(coin(rng, f, rng.uniform(.030, .040) if clay else rng.uniform(.066, .092), 1.1, clay, touch=v % 4 == 2), 0., 0.)], .85)
+
+
+def settle(rng, v, clay=False):
+    f = (CLAY_NOTES if clay else NOTES)[(v * 3 + 1) % 8]
+    a = coin(rng, f, rng.uniform(.026, .034) if clay else rng.uniform(.052, .072), 1.1, clay, touch=False)
+    return stereo([(a, 0., -.08), (rattle(rng, int(rng.integers(5, 10)), clay) * .34, rng.uniform(.085, .125), .14)], .95)
 
 
 def main():
-    ev = json.load(open(config.EVENTS_JSON, encoding="utf-8")); log = json.load(open(os.path.join(config.GAME_AUDIO_DIR, "sources.json"), encoding="utf-8"))
-    for k, (e, (counts, lead, dish, loud)) in enumerate(SETS.items()):
+    ev = json.load(open(config.EVENTS_JSON, encoding="utf-8")); src = os.path.join(config.GAME_AUDIO_DIR, "sources.json"); log = json.load(open(src, encoding="utf-8"))
+    for k in [k for k in ev["events"] if k.startswith(("shop.buy.", "shop.ostia.", "shop.gold_", "shop.ostia_"))]:
+        ev["events"].pop(k); log.pop(k, None)
+    def put(e, takes, loud, say):
         files = []
-        for v in range(TAKES):
-            x = dsp.normalize(dsp.fade(dsp.trim(take(np.random.default_rng(9000 + k * 100 + v), counts[v], lead, dish), -52), .001, .05), loud)
-            rel = "%s/%s_%02d.wav" % (e.replace(".", "/"), e.split(".")[-1], v + 1); dsp.save(os.path.join(config.GAME_AUDIO_DIR, rel), x); files.append(rel)
-            m = measure.metrics(x); print("%-28s %.2fs %5.1f LUFS peak %5.1f centre %5d Hz 85%% under %5d Hz air %4.1f%%" % (rel, m["dur_s"], m["lufs"], m["true_peak_db"], m["centroid_hz"], m["rolloff85_hz"], m["bands_pct"]["air"]))
-        o = ev["events"].setdefault(e, {}); o.update({"bus": "UI", "desc": next(d for p, d in SAY.items() if e.startswith(p)) + " (%s)" % e.split(".")[-1], "tier": 1, "files": files, "vol_db": 0.0,
-            "pitch": [.955, 1.045], "vol_jitter_db": 1.2, "max_poly": 2, "cooldown": .05, "status": "final"}); o.pop("recipe_hash", None); o.pop("fallback", None); log[e] = {"sources": [], "synth": ["tools/audio/coins.py"]}
-    # anything still asking for the plain name gets the middle handful
-    o = ev["events"]["shop.buy"]; o["files"] = list(ev["events"]["shop.buy.some"]["files"]); o.update({"pitch": [.955, 1.045], "vol_jitter_db": 1.2, "max_poly": 2}); o.pop("recipe_hash", None); log["shop.buy"] = {"sources": [], "synth": ["tools/audio/coins.py"]}
-    json.dump(ev, open(config.EVENTS_JSON, "w", encoding="utf-8"), indent=1, ensure_ascii=False); json.dump(log, open(os.path.join(config.GAME_AUDIO_DIR, "sources.json"), "w", encoding="utf-8"), indent=1, sort_keys=True)
+        for v, x in enumerate(takes):
+            x = dsp.normalize(dsp.fade(dsp.trim(x, -50), .0003, .06), loud); rel = "%s/%s_%02d.wav" % (e.replace(".", "/"), e.split(".")[-1], v + 1); dsp.save(os.path.join(config.GAME_AUDIO_DIR, rel), x); files.append(rel)
+            m = measure.metrics(x); b = m["bands_pct"]; print("%-32s %.2fs %5.1f LUFS peak %5.1f centre %5d Hz | under 2.5k %4.1f  2.5-6k %4.1f  over 6k %4.1f" % (rel, m["dur_s"], m["lufs"], m["true_peak_db"], m["centroid_hz"], b["sub"] + b["low"] + b["lowmid"] + b["mid"], b["presence"], b["air"]))
+        ev["events"][e] = {"bus": "UI", "desc": say, "tier": 1, "files": files, "vol_db": 0.0, "pitch": [.97, 1.03], "vol_jitter_db": 1.0, "max_poly": 3, "cooldown": .05, "status": "final"}
+        log[e] = {"sources": ["2015/Varazuvi - California Foley/coins2.wav"], "synth": ["tools/audio/coins.py"]}
+    for clay, name, what, lu in ((False, "gold", "gold", -20.0), (True, "ostia", "ostia, fired clay", -21.0)):
+        s = 40000 if clay else 0
+        for t, (size, counts) in enumerate((("few", [2] * 6), ("some", [3] * 6), ("many", [4, 5, 4, 5, 5, 4]))):
+            put("shop.%s_a.%s" % (name, size), [handful(np.random.default_rng(s + 100 * t + v), counts[v], clay) for v in range(6)], lu + .4 * t - .4, "%s, a handful (%s)" % (what, size))
+        put("shop.%s_b" % name, [ting(np.random.default_rng(s + 500 + v), v, clay) for v in range(8)], lu - 1.0, "%s, one ting" % what)
+        put("shop.%s_c" % name, [settle(np.random.default_rng(s + 600 + v), v, clay) for v in range(8)], lu - .6, "%s, a ting and the purse settling" % what)
+    for e, a in (("shop.buy", "shop.gold_a.some"), ("shop.sell", "shop.ostia_a.some")):    # the plain names: the set in the game now
+        ev["events"][e].update({q: ev["events"][a][q] for q in ("files", "pitch", "vol_jitter_db", "max_poly")}); log[e] = dict(log[a])
+    json.dump(ev, open(config.EVENTS_JSON, "w", encoding="utf-8"), indent=1, ensure_ascii=False); json.dump(log, open(src, "w", encoding="utf-8"), indent=1, sort_keys=True)
 
 
 if __name__ == "__main__":

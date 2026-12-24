@@ -135,8 +135,12 @@ func _initialize() -> void:
 		_press(_ware(ui, "food"))
 		await wait(3)
 		var ids: Array = a.history.map(func(h): return String(h.id))
-		var paid := ids.filter(func(i): return i.begins_with("shop.buy"))
+		var paid := ids.filter(func(i): return i.begins_with("shop.gold"))
 		ok(paid.size() == 1 and not ids.has("ui.press"), "a purchase is heard once (%s)" % str(ids))
+		for set in ["a", "b", "c"]:
+			for money in ["gold", "ostia"]:
+				var e: Dictionary = a.resolve("shop.%s_%s" % [money, set] + (".few" if set == "a" else ""))
+				ok(e.get("files", []).size() >= 6 and a._stream(String(e.files[0])) != null, "coin set %s, %s: %d takes" % [set, money, e.get("files", []).size()])
 		# eight in a row: never the same take twice running, each no louder than the last; the bag opens once and stays open
 		await secs(3.2)
 		Run.r.gold = 5000
@@ -149,7 +153,7 @@ func _initialize() -> void:
 			await secs(0.3)
 			if UiFeel._pack != null:
 				bags[UiFeel._pack.get_instance_id()] = String(UiFeel._pack.get_meta("state"))
-		var files: Array = a.history.filter(func(h): return String(h.id).begins_with("shop.buy")).map(func(h): return String(h.file))
+		var files: Array = a.history.filter(func(h): return String(h.id).begins_with("shop.gold")).map(func(h): return String(h.file))
 		var twice := false
 		for i in range(1, files.size()):
 			twice = twice or files[i] == files[i - 1]

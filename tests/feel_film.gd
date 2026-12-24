@@ -269,9 +269,27 @@ func _end() -> void:
 	m.run_ui.show_end()
 	await fr(60)
 
+## Which set of coin sounds is heard, lettered on the picture (COIN_SET=a, b or c); the music kept low under it.
+func _letter() -> void:
+	var k := OS.get_environment("COIN_SET")
+	if k == "":
+		return
+	UiFeel.coin_set = k
+	Sfx.set_volume("Music", 0.22, false)
+	Sfx.set_volume("Ambience", 0.22, false)
+	var lay := CanvasLayer.new()
+	lay.layer = 110
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(26, 6)))
+	p.add_child(UiStyle.label("%s   %s" % [k.to_upper(), {"a": "a handful", "b": "one ting", "c": "ting and settle"}[k]], 46, UiStyle.font_sc, UiStyle.RED_D))
+	p.position = Vector2(620, 880)
+	lay.add_child(p)
+	root.add_child(lay)
+
 ## The stall bought out: eight things one after another, at a player's pace.
 func _buyout() -> void:
 	await _run()
+	_letter()
 	Run.r.gold = 900
 	UiFeel.seen("gold", 900)
 	m.run_ui.show_merchant()
