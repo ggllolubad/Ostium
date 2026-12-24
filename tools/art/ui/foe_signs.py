@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Picture signs for what a foe is weak to, resists and is immune to, from Cole's own words of 2026-12-23: a small shield for resists, a lock or a
 see-through forbidding ring for immune, and something to aim at for weak. Every piece is told by its outline alone; colour only helps.
-  weak    W1 target: four red wedges point at the sign   W2 an archer's butt   W3 crossed blades behind it   W4 a broken chain   W5 the ground bursts
+  weak    W1 target: four red wedges point at the sign   W2 an archer's butt   W3 crossed blades behind it   W4 a broken chain   W5 the ground bursts   W6 the broken ring: in the game
   resist  R1 the sign on a steel heater shield   R2 on the pale field of one   (never blue, never a number: that is Block)
   immune  I1 on the body of a padlock   I2 ring and slash behind the sign   I3 ring and slash in front, half seen through   I4 behind two bars
 A set is one of each: SETS. Run: python3 tools/art/ui/foe_signs.py [set ...] -> assets/art/ui/signs/<set>/<course>_<state>.png
@@ -62,6 +62,14 @@ def W5(p, k):
         a = -np.pi / 2 + i * 2 * np.pi / n + r.uniform(-.12, .12); q = 15.6 - r.uniform(0, 1.8); P += [(C + np.cos(a) * q, C + np.sin(a) * q), (C + np.cos(a + .30) * 10.4, C + np.sin(a + .30) * 10.4), (C + np.cos(a + .45) * 8.2, C + np.sin(a + .45) * 8.2), (C + np.cos(a + .62) * 10.4, C + np.sin(a + .62) * 10.4)]
     m = p.pen().poly(P).get(); solid(p, m, "e8641c"); p.over(col("ffd060"), p.pen().poly([(C + (x - C) * .78, C + (y - C) * .78) for x, y in P]).get()); disc(p, 7.4); sign_on(p, k, C, C, 5.8)
 
+def W6(p, k):
+    """the broken ring (Cole, 2026-12-24: "looks great and reads clearly"): a dark red ring cut in four, a point in each gap"""
+    q = p.pen()
+    for i in range(4):
+        a = i * np.pi / 2 + np.pi / 4; q.line([(C + np.cos(t) * 13.3, C + np.sin(t) * 13.3) for t in np.linspace(a - .50, a + .50, 16)], 2.9, 3, 0, 0)
+        c, s = np.cos(i * np.pi / 2), np.sin(i * np.pi / 2); q.poly([(C + x * c - y * s, C + x * s + y * c) for x, y in ((9.6, 0), (15.2, -3.5), (15.2, 3.5))])
+    solid(p, q.get(), "97301f", w=.8); disc(p, 9.0); sign_on(p, k, C, C, 6.9)
+
 # ------------------------------------------------ resists
 def heater(s=1.0, x=C, y=C):
     R = [(0, -13.6), (6, -13.0), (12.4, -13.9), (12.6, -3.5), (10.9, 3.6), (6.8, 9.6), (0, 15.2)]
@@ -88,7 +96,7 @@ def I4(p, k):
     sq = [(C - 12, C - 12), (C + 12, C - 12), (C + 12, C + 12), (C - 12, C + 12)]; m = p.pen().poly(sq).get(); solid(p, m, "55585f", iron(px(W), px(W), 8, "565a63", .12), 1.2); p.over(col("1c1a1a"), p.pen().poly([(C + (x - C) * .76, C + (y - C) * .76) for x, y in sq]).get())
     sign_on(p, k, C, C, 7.4, .35); solid(p, p.pen().line([(C - 4.4, C - 11), (C - 4.4, C + 11)], 2.5, 3, 0, 0).line([(C + 4.4, C - 11), (C + 4.4, C + 11)], 2.5, 3, 0, 0).get(), "8d929b")
 
-SETS = {"aim": (W1, R2, I1), "aimring": (W1, R1, I2), "butt": (W2, R1, I1)}
+SETS = {"aim": (W6, R2, I1)}
 if __name__ == "__main__":
     for n in sys.argv[1:] or SETS:
         for k in K.HUE:

@@ -46,7 +46,7 @@ var room_root: Control
 var room_low: TextureRect     # the room's floor painted on below its frame, where it has been (_set_room)
 var room_lowfore: TextureRect
 var room_front: Control
-var stage_k := 1.0        # how much larger than its old self the stage is drawn (_fit_stage)
+var stage_k := STAGE_K        # how much larger than its old self the stage is drawn (_fit_stage)
 var stage_shade: TextureRect
 var floor_ext: TextureRect
 var ceil_ext: TextureRect   # the room's top edge carried up to a tall window's top (scripts/stage.gd)
@@ -554,11 +554,6 @@ func _light_rooms() -> void:
 	room_root.add_child(room_glow)
 	RoomLight.version = 1
 
-## Whether the fighters wear vials (UnitVial), or the parchment plates of before. OSTIUM_PLATES=sheets, or "fight_plates":
-## "sheets" in the settings file, brings the plates back, and the old stage with them; it holds from the next fight.
-func vials() -> bool:
-	return (OS.get_environment("OSTIUM_PLATES") if OS.get_environment("OSTIUM_PLATES") != "" else String(UiStyle.settings.get("fight_plates", "vials"))) != "sheets"
-
 func board_scale() -> float:
 	return BOARD_SCALE * stage_k
 
@@ -569,16 +564,15 @@ func chips_top() -> float:
 ## Sets the stage to its size: the room, the board the fighters stand on, the floor carried on below, the shade under the
 ## hands and the light's own view of the figures. In the room's own units nothing moves.
 func _fit_stage() -> void:
-	stage_k = STAGE_K if vials() else 1.0
 	for p in [[room_root, ROOM_POS, ROOM_SCALE], [room_front, ROOM_POS, ROOM_SCALE], [board, BOARD_POS, BOARD_SCALE]]:
 		(p[0] as Control).position = STAGE_PIN + (p[1] - STAGE_PIN) * stage_k
 		(p[0] as Control).scale = Vector2.ONE * float(p[2]) * stage_k
 	var fy: float = STAGE_PIN.y + (676.0 - STAGE_PIN.y) * stage_k
 	Stage.rebase(floor_ext, Rect2(0, fy, 1600, 1000.0 - fy))
-	var sy := 640.0 + (50.0 if stage_k > 1.0 else 0.0)
+	var sy := 690.0
 	Stage.rebase(stage_shade, Rect2(0, sy, 1600, 1000.0 - sy))
 	for l in [pile_cap] + pile_labels:
-		(l as Label).position.y = 751.0 if stage_k <= 1.0 else 761.0
+		(l as Label).position.y = 761.0
 	StageLight.fit_view(figure_view, stage_floor, stage_k)
 
 func _room_layer() -> TextureRect:
@@ -619,7 +613,7 @@ func _set_room(room: String) -> void:
 	room_fore.texture = load("res://assets/art/rooms/%s_fore.%s" % [room, ext])
 	for pair in [[room_low, "low"], [room_lowfore, "lowfore"]]:
 		var lp := "res://assets/art/rooms/%s_%s.webp" % [room, pair[1]]
-		(pair[0] as TextureRect).texture = load(lp) if stage_k > 1.0 and ResourceLoader.exists(lp) else null
+		(pair[0] as TextureRect).texture = load(lp) if ResourceLoader.exists(lp) else null
 		(pair[0] as TextureRect).visible = (pair[0] as TextureRect).texture != null
 	if room_low.visible:   # the strip only runs on under a window taller than the stage
 		var lt := AtlasTexture.new()

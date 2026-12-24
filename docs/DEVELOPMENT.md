@@ -323,11 +323,9 @@ Cole found the parchment plates bulky: now every fighter has a vial of blood at 
   player's first one (`Run.meta.fought`); everything else is on the slip that opens under the pointer.
 - The row comes from the rules themselves (`Combat.res_of`), always in the order fire, frost, lightning, water, toxin, void, iron. While a card is held or
   aimed, the marks its courses touch swell and the rest step back (`main._tell_held`).
-- Its signs are a set of pictures that can be exchanged whole: `UnitVial.signs`, `assets/art/ui/signs/<set>/` (`tools/art/ui/signs.py`; `courses.py` for the
-  courses' own signs). `OSTIUM_SIGNS=numbers` (arrows, bodies, words, blood, burst, aimring, butt) tries another; `aim`, a target, a shield and a lock (`foe_signs.py`), is the one shown.
+- Its signs are `assets/art/ui/signs/aim/` (`tools/art/ui/foe_signs.py`; `courses.py` for the courses' own signs): a broken ring for weak, a shield for resists, a lock for immune.
 - The stage: `main.STAGE_K` about `STAGE_PIN`, set by `_fit_stage()` at the start of a fight. `<room>_low.webp` and `<room>_lowfore.webp` carry a room's floor on below
   its frame, down behind the hands (rows 468 to 624 of the painting).
-- The plates and the old stage are still there: `OSTIUM_PLATES=sheets`, or `"fight_plates": "sheets"` in `settings.json`.
 - The numbers in the vials are set in `OstiumFigures.ttf` (`tools/art/ui/figures.py`): the Fell figures at one height, so that they stand wholly inside the glass.
 - `tests/plates_test.gd` looks at every fighter of every fight (15 minutes, or `-- 10` for every tenth); `tests/vials_shot.gd` takes the pictures.
 

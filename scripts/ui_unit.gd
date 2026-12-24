@@ -1,13 +1,5 @@
 class_name UiUnit
 extends Control
-const SHIELD := preload("res://assets/art/ui/mark/shield.png")
-static var TAB_BOX: StyleBox
-var plate: Control
-var plate_top: Control
-var hp_bar: InkBar
-var st_bar: InkBar
-var _hp_rect := Rect2()
-var _st_rect := Rect2()
 var _bars_ready := false
 ## One hero or enemy on the field: sprite, intent banner (enemies), name, HP bar with preview, statuses.
 
@@ -46,13 +38,8 @@ const SHADOW_SH := preload("res://shaders/unit_shadow.gdshader")
 const SHADOW_BOX := Vector2(1200, 520)   # long low-light shadows must fade out inside it, never end on a straight edge
 ## Display px per stored Living Ink rig px: the rooms' camera draws figures at 0.2971 of rig px, stored at 0.6.
 const LI_DISPLAY := 0.2971 / 0.6 * 1.18
-## The plate hangs this far below the feet (board px): the floor with the figure's shadow and contact shows between (2026-12-23).
-const PLATE_DROP := 13.0
 const MAX_RISE := 400.0   # display px a figure may stand above its feet
-var vial: UnitVial = null   # what is read under the figure, when the fight wears vials (main.gd vials()); else the plate below
-var info: VBoxContainer
-var name_l: Label
-var status_r: RichTextLabel
+var vial: UnitVial = null   # what is read under the figure
 var effects: Control
 var _fx_sig := ""
 var hp := 0
@@ -237,56 +224,11 @@ func _setup_bone(u: Dictionary, key: String) -> void:
 
 func _setup_info(u: Dictionary) -> void:
 	set_process(true)
-	if main.vials():
-		vial = UnitVial.make(self, u)
-		_make_effects()
-		return
-	# the plate and its text sit above the room's foreground layer, which otherwise cuts across them
-	plate = Control.new()
-	plate.size = size
-	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	plate.z_index = 10
-	plate.draw.connect(_draw_plate)
-	add_child(plate)
-	# HP and stress as liquid in engraved channels (InkBar); their numbers and rims draw on a layer above them
-	hp_bar = InkBar.new()
-	hp_bar.setup("hp")   # foes keep their life in the same blood ampoule as the heroes (Cole, 2026-11-29)
-	hp_bar.set_meta("no_flair", true)
-	plate.add_child(hp_bar)
-	if side == "hero":
-		st_bar = InkBar.new()
-		st_bar.setup("stress")
-		st_bar.set_meta("no_flair", true)
-		plate.add_child(st_bar)
-	plate_top = Control.new()
-	plate_top.size = size
-	plate_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	plate_top.draw.connect(_draw_plate_top)
-	plate.add_child(plate_top)
-	info = VBoxContainer.new()
-	info.position = Vector2(0, sprite_size.y * FEET + 6 + PLATE_DROP)
-	info.size = Vector2(size.x, 100)
-	info.add_theme_constant_override("separation", 1)
-	info.scale = Vector2(0.84, 0.84)   # the board is drawn at 1.2: keep the plates compact over the floor
-	info.pivot_offset = Vector2(info.size.x / 2, 0)
-	info.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	info.z_index = 11
-	add_child(info)
-	name_l = UiStyle.label(u.name, 17, UiStyle.font_sc)
-	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	info.add_child(name_l)
-	var bar_space := Control.new()
-	bar_space.custom_minimum_size = Vector2(size.x, 34)   # clears the HP bar (its numbers ride on it) and the stress strip drawn in _draw
-	bar_space.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	info.add_child(bar_space)
-	status_r = UiStyle.rich(14)
-	status_r.custom_minimum_size = Vector2(size.x, 20)
-	status_r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	info.add_child(status_r)
+	vial = UnitVial.make(self, u)
 	_make_effects()
 
 func _make_effects() -> void:
-	# active effects ride above the figure's head as icon chips; the plate keeps what the unit is (armor, resistances)
+	# active effects ride above the figure's head as icon chips; the vial keeps what the unit is (armor, resistances)
 	effects = Control.new()
 	effects.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	effects.z_index = 11
@@ -307,7 +249,6 @@ func refresh(u: Dictionary, pred: Dictionary, s: Dictionary) -> void:
 	hp = u.hp
 	max_hp = u.max_hp
 	block = u.block
-	_make_shield_room()
 	if sunk != null:   # sunk into its heap while it holds Block
 		sunk.visible = block > 0
 		bone.visible = block <= 0
@@ -319,91 +260,11 @@ func refresh(u: Dictionary, pred: Dictionary, s: Dictionary) -> void:
 		pred_hp = pred.hp if not pred.dead else 0
 	elif main.preview_has_died(unit_id):
 		pred_hp = 0
-	if hp_bar != null:
-		var pf := -1.0
-		if pred_hp >= 0 and pred_hp < hp:
-			pf = float(pred_hp) / max(1, max_hp)
-		hp_bar.set_value(float(hp) / max(1, max_hp), pf, _bars_ready)
-		if side == "hero":
-			hp_bar.set_broken(dd, _bars_ready)   # Death's Door: the ampoule is shattered and empty
-		if st_bar != null:
-			st_bar.set_value(clamp(stress / 100.0, 0.0, 1.0), -1.0, _bars_ready)
-		_bars_ready = true
 	if vial != null:
 		vial.refresh(u, _bars_ready)
 		_bars_ready = true
-	_status_parts = _status_text(u)
-	_fit_status()
 	_build_effects(_effect_list(u))
-	if side == "enemy":
-		var it := Combat.intent_of(u)
-		var tip: String = ("%s intends %s: %s" % [u.name, it.name, it.text]) if not it.is_empty() else String(u.name)
-		# its traits, the rules it always plays by (2026-12-03: the lessons tell players to read them here)
-		for t in Data.ENEMIES.get(String(u.get("key", "")), {}).get("traits", []):
-			var tt: String = t.get("text", "")
-			if t.get("on", "") == "hit":
-				tt = tt.trim_suffix(".") + " (at most %d times a round)." % Combat.TRIGGER_LIMIT
-			tip += "\n%s: %s" % [t.get("name", ""), tt]
-		tooltip_text = tip if vial == null else ""   # the vial has a slip of its own
 	queue_redraw()
-
-var _status_parts := []
-static var _tag_re: RegEx = null
-
-## The line under the bar, always inside its plate: on one line where it fits, else Armor on one and the resistances on
-## the next (a foe has no stress strip, so there is room for both), a size smaller where the plate is narrow.
-func _fit_status() -> void:
-	if status_r == null:
-		return
-	if _tag_re == null:
-		_tag_re = RegEx.create_from_string("\\[img=(\\d+)x\\d+\\][^\\[]*\\[/img\\]|\\[[^\\]]*\\]")
-	var w := size.x * 0.78
-	if room > 0.0:
-		w = min(w, room - 48.0)
-	var avail := (w + 36.0 - 16.0) / 0.84
-	var wide := func(t: String, fs: int) -> float:
-		var icons := 0.0
-		for m in _tag_re.search_all(t):
-			icons += float(m.get_string(1)) if m.get_string(1) != "" else 0.0
-		return UiStyle.font_rm.get_string_size(_tag_re.sub(t, "", true), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + icons
-	var lines := [" · ".join(_status_parts)]
-	var fs := 14
-	while fs > 12 and wide.call(lines[0], fs) > avail:
-		fs -= 1
-	if wide.call(lines[0], fs) > avail:
-		lines = _status_parts
-		fs = 14
-		while fs > 10 and lines.any(func(l): return wide.call(l, fs) > avail):
-			fs -= 1
-	status_r.autowrap_mode = TextServer.AUTOWRAP_OFF
-	status_r.add_theme_font_size_override("normal_font_size", fs)
-	status_r.add_theme_constant_override("line_separation", -2 if lines.size() > 1 else 0)
-	(info.get_child(1) as Control).custom_minimum_size.y = 34.0 if side == "hero" or lines.size() < 2 else 25.0
-	if block > 0 and lines.size() > 1:   # Armor stands beside the shield's foot
-		lines = ["\u2003\u2003" + String(lines[0])] + lines.slice(1)
-	status_r.text = "[center]" + "\n".join(lines) + "[/center]"
-
-func _status_text(u: Dictionary) -> Array:
-	## What the unit is, not what is on it: Armor, resistances and weaknesses, the Elementalist's attunement.
-	## Everything that comes and goes (Block, Ward, element stacks, statuses) is an icon above the head.
-	var parts := []
-	if u.armor > 0:
-		parts.append(UiStyle.icon_tag("s_armor", 18) + "Armor %d/%d" % [int(u.get("plate", 0)), Combat.armor_cap(u)])
-	var rs: Dictionary = u.get("resist", {})
-	if not rs.is_empty():
-		var groups := {"immune": [], "resist": [], "weak": []}
-		for k in rs:
-			groups[rs[k]].append("phys" if k == "physical" else (UiStyle.icon_tag("e_" + k, 16) if UiStyle.icon("e_" + k) != null else k))
-		var bits := []
-		for g in ["immune", "resist", "weak"]:
-			if not groups[g].is_empty():
-				# commas between kinds, so "res phys, water" never reads as "res phys(water)" (playtest 2026-12-01)
-				bits.append("[color=%s]%s %s[/color]" % ["#62804f" if g == "weak" else "#9c3d2b", {"immune": "imm", "resist": "res", "weak": "weak"}[g], ", ".join(groups[g])])
-		parts.append(" · ".join(bits))
-	if u.side == "hero" and u.key in ["elementalist"]:
-		var e: String = Data.ELEMENTS[u.attuned]
-		parts.append("[color=#%s]attuned: %s[/color]" % [Data.ELEMENT_COLOR[e].to_html(false), e])
-	return parts
 
 ## Active effects as [icon id or "", label, number (-1 for none), tooltip, colour].
 func _effect_list(u: Dictionary) -> Array:
@@ -660,123 +521,20 @@ func _draw_ring() -> void:
 func _draw() -> void:
 	if ring != null:
 		ring.queue_redraw()
-	# the plate (HP, block, stress) draws on its own child above the room's foreground layer
-	if plate != null:
-		plate.queue_redraw()
 
-## The width this unit's plate may use, set by the board from the spacing to its neighbours (0 = no limit).
+## The width this unit's vial may use, set by the board from the spacing to its neighbours (0 = no limit).
 var room := 0.0
 
 func set_room(r: float) -> void:
 	room = r
 	if vial != null:
 		vial.lay()
-	if info == null:
-		return
-	var iw: float = size.x if room <= 0.0 else min(size.x, (room - 8.0) / 0.84)
-	# narrow the children first: a container can never be set narrower than its children's minimum width,
-	# and a box left wider than intended sits off-centre once it is shifted by the intended width
-	for c in info.get_children():
-		if c is Control:
-			c.custom_minimum_size.x = min(c.custom_minimum_size.x, iw)
-	if name_l != null:
-		name_l.clip_text = true
-		name_l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		name_l.add_theme_font_size_override("font_size", 17 if iw >= 200.0 else 15)
-	_fit_status()
-	info.size = Vector2(iw, info.size.y)
-	var aw: float = info.size.x   # the width it actually took
-	info.position.x = (size.x - aw) / 2.0
-	info.pivot_offset = Vector2(aw / 2.0, 0)
-	plate.queue_redraw()
 
-var _shield := -1.0     # 0..1: how far the bars have made room for the Block shield
-var _shield_tw: Tween
-func _make_shield_room() -> void:
-	if plate == null:
-		return
-	var to := 1.0 if block > 0 else 0.0
-	if _shield < 0.0 or not is_inside_tree():
-		_shield = to
-		return
-	if _shield_tw != null and _shield_tw.is_valid():
-		_shield_tw.kill()
-	if is_equal_approx(_shield, to):
-		return
-	_shield_tw = create_tween()
-	_shield_tw.tween_method(func(v: float): _shield = v; plate.queue_redraw(), _shield, to, 0.15)
-
-func _draw_plate() -> void:
-	var fy := feet_y()
-	var cx := size.x / 2
-	# hp bar on a parchment tablet so it reads over the floor; never wider than the gap to the next unit
-	var w := size.x * 0.78
-	if room > 0.0:
-		w = min(w, room - 48.0)
-	# compact (Cole, 2026-12-06: the plates ran over the tops of the hands and hid the belt): name, the bar with its
-	# numbers on it, the stress strip, then what the unit is, in 80 px
-	fy += PLATE_DROP
-	var tab := Rect2(cx - w / 2 - 18, fy, w + 36, 80)
-	if TAB_BOX == null:
-		TAB_BOX = UiStyle.tex_box("btn_parch")
-	plate.draw_style_box(TAB_BOX, tab)
-	# the Block shield stands inside the plate, never over its edge where a neighbour's plate would cover it: the bars
-	# give it room at their left end while there is Block
-	var give := 22.0 * maxf(0.0, _shield)
-	var r := Rect2(cx - w / 2 + give, fy + 22, w - give, 18)
-	_hp_rect = r
-	if hp_bar != null:
-		hp_bar.position = r.position
-		hp_bar.size = r.size
-	if side == "hero":
-		_st_rect = Rect2(r.position.x, r.end.y + 2, r.size.x, 5)
-		if st_bar != null:
-			st_bar.position = _st_rect.position
-			st_bar.size = _st_rect.size
-	if plate_top != null:
-		plate_top.size = plate.size
-		plate_top.queue_redraw()
-
-## What sits over the bars: the value, Death's Door, the predicted result and the Block badge.
-func _draw_plate_top() -> void:
-	var r := _hp_rect
-	var cx := size.x / 2
-	var f := UiStyle.font_sc
-	var txt := "%d / %d" % [hp, max_hp]
-	if dd:
-		txt = "DEATH'S DOOR · grit %d" % grit
-	if pred_hp >= 0 and pred_hp != hp:
-		txt += "  →  %s" % (str(pred_hp) if pred_hp > 0 else "✝")
-	# the numbers on the bar itself, cream ringed in ink so they read over blood and empty glass alike
-	# centred on the glass's body, clear of its neck (2 bar heights and a bit, shaders/ink_bar)
-	var tcol := Color("ffc6b4") if (pred_hp >= 0 and pred_hp < hp) or dd else Color("fff6e2")
-	var bw := r.size.x - clampf(r.size.y * 2.0, 9.0, 56.0) - r.size.y * 0.3
-	var fs := 17
-	while fs > 12 and f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > r.size.x - 8.0:
-		fs -= 1
-	var tw := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	var at := Vector2(maxf(r.position.x + 4.0, r.position.x + (bw - tw) / 2.0), r.position.y + r.size.y / 2.0 + fs * 0.27)
-	plate_top.draw_string_outline(f, at, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color(UiStyle.INK, 0.92))
-	plate_top.draw_string(f, at, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, tcol)
-	if block > 0:
-		# the shield before the bars, the Block on it (tools/art/ui/marks.py)
-		var b := Rect2(r.position.x - 35, r.position.y - 2, 32, 36)
-		plate_top.draw_texture_rect(SHIELD, b, false, Color(1, 1, 1, maxf(0.0, _shield)))
-		var bfs := 17 if block < 100 else 13
-		var bat := Vector2(b.position.x, b.position.y + 21)
-		plate_top.draw_string_outline(f, bat, str(block), HORIZONTAL_ALIGNMENT_CENTER, 32, bfs, 5, Color(0.05, 0.07, 0.11, 0.95))
-		plate_top.draw_string(f, bat, str(block), HORIZONTAL_ALIGNMENT_CENTER, 32, bfs, Color("fff6e2"))
-
-## The plate, with the floor between it and the feet, in this view's own px.
+## The vial with its row of signs, and the floor between it and the feet, in this view's own px.
 func plate_rect() -> Rect2:
-	if vial != null:
-		var b := vial.box().grow(5.0)
-		b = b.merge(Rect2(b.position.x, -3.0, b.size.x, 6.0))
-		return Rect2(vial.position + b.position * vial.scale, b.size * vial.scale)
-	var w := size.x * 0.78
-	if room > 0.0:
-		w = minf(w, room - 48.0)
-	return Rect2(size.x / 2 - w / 2 - 18, feet_y() - 4.0, w + 36, 84.0 + PLATE_DROP)
+	var b := vial.box().grow(5.0)
+	b = b.merge(Rect2(b.position.x, -3.0, b.size.x, 6.0))
+	return Rect2(vial.position + b.position * vial.scale, b.size * vial.scale)
 
 ## The figure's and the plate's place on screen (the tutor's frame, co-op marks).
 func frame_rect() -> Rect2:

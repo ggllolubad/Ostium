@@ -1,7 +1,7 @@
 extends SceneTree
 # Real fights with wounds, Block, stress and Death's Door set by hand, for looking at what stands under the fighters (scripts/unit_vial.gd).
 # godot --path . --rendering-driver opengl3 --script res://tests/vials_shot.gd -- <outdir> [three crowd worst ruler]
-# Each fight: as it opens (names up), at rest, a foe under the pointer, a card aimed. SHOT_SIZE=1920x1200; OSTIUM_PLATES=sheets for the old plates.
+# Each fight: as it opens (names up), at rest, a foe under the pointer, a card aimed. SHOT_SIZE=1920x1200.
 var m
 var out := ""
 const FIGHTS := {

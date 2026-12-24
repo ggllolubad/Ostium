@@ -21,11 +21,8 @@ const ROW := 54.0            # the middle of the row of marks
 const NOTCH := 16.0
 const NAME_SECS := 2.6       # from the fight's first frame, the ink's draining included
 
-## The signs of the row: a folder of assets/art/ui/signs (tools/art/ui/signs.py) and the height they are shown at. Any of them can take
-## another's place; "words" also writes what each group is.
-const SETS := {"aim": 30.0, "aimring": 30.0, "butt": 30.0, "burst": 27.0, "numbers": 27.0, "arrows": 25.0, "bodies": 28.0, "words": 23.0, "blood": 26.0}
-const GROUP := {"weak": "weak", "resist": "resists", "immune": "immune"}
-static var signs := OS.get_environment("OSTIUM_SIGNS") if SETS.has(OS.get_environment("OSTIUM_SIGNS")) else "aim"
+## The signs of the row: assets/art/ui/signs/aim (tools/art/ui/foe_signs.py) and the height they are shown at.
+const SIGN_H := 30.0
 
 var unit: UiUnit
 var bar: InkBar
@@ -134,16 +131,11 @@ func _row() -> Array:
 	var x := 0.0
 	for i in marks.size():
 		var st: String = marks[i][1]
-		if i > 0 and st != marks[i - 1][1] and signs != "words" and (st == "resist" or marks[i - 1][1] == "weak"):
+		if i > 0 and st != marks[i - 1][1] and (st == "resist" or marks[i - 1][1] == "weak"):
 			out.append(["notch", x, NOTCH])
 			x += NOTCH
-		if signs == "words" and (i == 0 or st != marks[i - 1][1]):
-			var ww := UiStyle.font_it.get_string_size(GROUP[st], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 3.0
-			x += 6.0 if i > 0 else 0.0
-			out.append([GROUP[st], x, ww])
-			x += ww
 		var t := _mark_tex(marks[i])
-		var w: float = SETS[signs] * t.get_width() / t.get_height()
+		var w: float = SIGN_H * t.get_width() / t.get_height()
 		out.append([marks[i], x, w * 0.93])
 		x += w * 0.93
 	for o in out:
@@ -163,7 +155,7 @@ func box() -> Rect2:
 	var b := Rect2(r.position - Vector2(26.0 * maxf(_sh, 0.0), 8.0), r.size + Vector2(26.0 * maxf(_sh, 0.0) + (24.0 if has_armor else 0.0), 16.0))
 	if not marks.is_empty():
 		var rw := row_width() * row_scale()
-		b = b.merge(Rect2(-rw / 2.0, ROW - 13.0, rw, SETS[signs] / 2.0 + 13.0))
+		b = b.merge(Rect2(-rw / 2.0, ROW - 13.0, rw, SIGN_H / 2.0 + 13.0))
 	return b
 
 ## The empty head of the ampoule: shorter on a short vial, so that the number always has glass to stand in.
@@ -269,7 +261,7 @@ func _draw_marks() -> void:
 	if marks.is_empty():
 		return
 	var z := row_scale()
-	var y: float = ROW + (float(SETS[signs]) - 26.0) / 2.0
+	var y: float = ROW + (SIGN_H - 26.0) / 2.0
 	var swollen := []
 	for o in _row():
 		var x: float = o[1] * z
@@ -280,9 +272,9 @@ func _draw_marks() -> void:
 			_ink(o[0], Vector2(x, y + 5.0 * z), int(15 * z), CREAM, 5, UiStyle.font_it)
 		else:
 			var k: float = _swell.get(o[0][0], 0.0)
-			var h: float = SETS[signs] * z * (1.0 + 0.24 * k)
+			var h: float = SIGN_H * z * (1.0 + 0.24 * k)
 			# it swells upwards from its foot: what is written over the piles stands close below
-			var item := [o[0], Vector2(x + o[2] * z / 2.0, y - (h - SETS[signs] * z) / 2.0), Vector2(h * o[2] / 0.93 / SETS[signs], h), k]
+			var item := [o[0], Vector2(x + o[2] * z / 2.0, y - (h - SIGN_H * z) / 2.0), Vector2(h * o[2] / 0.93 / SIGN_H, h), k]
 			if k > 0.01:
 				swollen.append(item)
 			else:
@@ -292,7 +284,7 @@ func _draw_marks() -> void:
 
 static var _tex := {}   # held: a picture loaded inside a draw call and let go is gone before it is shown
 static func _mark_tex(q: Array) -> Texture2D:
-	var k := "%s/%s_%s" % [signs, q[0], q[1]]
+	var k := "aim/%s_%s" % [q[0], q[1]]
 	if not _tex.has(k):
 		_tex[k] = load("res://assets/art/ui/signs/%s.png" % k)
 	return _tex[k]
