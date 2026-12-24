@@ -202,6 +202,8 @@ func foretold() -> void:
 		var a := BagView.figures(h)
 		var ch := BagView.change(h, slot, Run.r.stash[0])
 		await press("spare", id)
+		bag()._ptr = aim("slot", 0, slot).rect.get_center()
+		await frames(2)
 		var on_screen: Array = words()
 		await press("slot", 0, slot)
 		var b := BagView.figures(h)
@@ -210,7 +212,9 @@ func foretold() -> void:
 			if int(a.get(w[0], 0)) != int(b.get(w[0], 0)):
 				n += 1
 				var line := "%s  %d → %d" % [w[1], int(a.get(w[0], 0)), int(b.get(w[0], 0))]
-				if n <= 5 and not on_screen.any(func(t): return t.begins_with(line)):
+				if w[0] == "stress_res":
+					line = "stress  %s → %s%%" % [BagView.signed(-int(a.get(w[0], 0))), BagView.signed(-int(b.get(w[0], 0)))]
+				if not on_screen.any(func(t): return t.begins_with(line)):
 					bad.append("%s: %s" % [id, line])
 		if n != ch.size() or n == 0:
 			bad.append("%s: %d told, %d true" % [id, ch.size(), n])
@@ -429,8 +433,10 @@ func everywhere() -> void:
 func dead() -> void:
 	await at(["bulwark", "hexweaver", "vessel"], ["a_hauberk"])
 	Run.r.heroes[1].dead = true
+	Run.r.heroes[1].gear.trinket1 = thing("t_rosary")
 	ui.show_roster()
 	await frames(3)
+	ok(words().filter(func(w): return w == "Their gear stays with them.").size() == 1 and Run.take_off(Run.r.heroes[1], "trinket1") == "" and Run.r.stash.size() == 1, "what the fallen wore stays with them, said once")
 	ok(says("dead") and bag().seats.size() == 2 and aim("hero", 1).is_empty(), "the fallen are named and do not sit there")
 	await press("spare", "a_hauberk")
 	await press("hero", 2)

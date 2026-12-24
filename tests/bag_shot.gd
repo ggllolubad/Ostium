@@ -68,6 +68,7 @@ func shoot(c: String) -> void:
 		for q in more.slice(0, 5 if state == "spares" else 13):
 			r.stash.append({"id": q, "runes": []})
 	if state == "many":
+		Run.meta.cleared = Data.WORLDS.keys().slice(0, 6)
 		r.relics = r.relics + ["rl_almanac_page", "rl_barrow_arm_ring", "rl_field_kettle", "rl_flagellants_scourge", "rl_cartographers_needle", "rl_drum_of_the_charge"]
 		r.runes = ["r_iron", "r_haste", "r_blood", "r_wrath", "r_eye", "r_salt", "r_ward", "r_thorn", "r_thorn"]
 		r.belt = ["fl_heal", "fl_frost", "fl_fire"]

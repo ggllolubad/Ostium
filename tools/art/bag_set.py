@@ -42,11 +42,20 @@ def relics():
 
 
 FLATS = {**{'bag_belt_%d' % n: (lambda n=n, c=c: belt(n, cell=c), (20, 720, 470, 850)) for n, c in ((1, 88), (2, 88), (3, 88), (4, 74), (5, 64))}, 'bag_relics': (relics, (1190, 715, 1610, 975))}
-SPOTS = {'light': (100, 870, .20, -10), 'coins_gold': (400, 955, .085, 0), 'nothing': (800, 580, .0, 0)}
+SPOTS = {'satchel_full': (800, 641, .33, 0), 'light': (100, 870, .20, -10), 'coins_gold': (400, 955, .085, 0), 'nothing': (800, 580, .0, 0)}
 
 
 @model('light_bag', turn=20)
 def _l(b): kit.MODELS['light_2']['f'](b)
+
+
+@model('satchel_full', turn=-10)
+def _full(b):
+    """the open satchel with things in it: a rolled shirt, a coil of rope and a bottle's neck look over its edge"""
+    kit.MODELS['satchel']['f'](b); r = cs.roughen; sp = cs.smooth_path
+    m = tube(sp([(-.115, .150, .020), (-.030, .172, .010), (.052, .158, .022)], 8), .036, 16); r(m, .006, 24, 3); b.cloth(m, ('#a8987a', '#75674c'))
+    for x in (-.075, .005): t = np.linspace(0, 2 * np.pi, 22); b.cord(tube([(x, .162 + .012 * (x > 0) + np.cos(q) * .038, .014 + np.sin(q) * .038) for q in t], .0036, 6), ('#5a3a22', '#38220f'))
+    t = np.linspace(0, 4.2 * 2 * np.pi, 120); b.cord(tube(np.stack([.098 + np.cos(t) * .034, .158 + .010 * np.sin(t * .5) + t * .0009, .016 + np.sin(t) * .026], 1), .0072, 7), ('#a88c58', '#6e5834'))
 
 
 def flat(k):
@@ -63,7 +72,18 @@ def spot(k):
     save(im, n + '.webp', 92); Image.fromarray(sh, 'RGB').save(os.path.join(OUT, n + '_s.webp'), quality=88, method=5); print(n, w['w'], flush=True); return n, dict({q: w[q] for q in ('o', 'w', 'so', 'sw')}, at=[x, y])
 
 
+def crumbs():
+    """above the far edge of the ground a shadow picture holds specks (rays that missed it): they hung in the air over lantern, satchel and skull. Wiped, in every shadow of the set; the shadow proper is left as it is"""
+    import glob
+    for f in sorted(glob.glob(os.path.join(OUT, '*_s.webp'))):
+        a = np.asarray(Image.open(f).convert('RGB')); d = 255 - a[..., 0].astype(int); n = (d > 14).sum(1); mid = int((d * np.arange(len(d))[:, None]).sum() / max(d.sum(), 1)); y = int(np.argmax(np.where(np.arange(len(d)) >= mid - 8, n, 0)))
+        while y > 2 and not (n[y - 3:y] < 4).all(): y -= 1
+        if y <= 3 or (d[:y] > 45).sum() < 6: continue      # a soft edge is no speck
+        b = a.copy(); b[:y] = 255; Image.fromarray(b, 'RGB').save(f, quality=92, method=5); print('crumbs', os.path.basename(f), y, 'of', len(d), flush=True)
+
+
 if __name__ == '__main__':
+    if cs.ARGS == ['crumbs']: crumbs(); sys.exit()
     import supplies, spoils  # noqa: F401  their models
     f = os.path.join(OUT, 'bag.json'); T = json.load(open(f)) if os.path.exists(f) else {}; want = cs.ARGS or [*FLATS, *SPOTS]
     with get_context('fork').Pool(int(os.environ.get('JOBS', '1'))) as p: T.update(dict(p.map(flat, [k for k in FLATS if k in want], 1))); T.update(dict(p.map(spot, [k for k in SPOTS if k in want], 1)))

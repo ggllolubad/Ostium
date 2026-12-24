@@ -13,7 +13,7 @@ const LIVE := false                     # switched on when the reviewer has pass
 const UP := 85.0                        # the whole scene lies this much higher than the camp's
 const PER := 10                         # so many spare things lie out at once; the rest wait in the satchel
 const CLOTH_X := [191.0, 547.0, 1052.0, 1408.0]         # the middle of each cloth
-const AT := {"weapon": Vector2(-81, 502), "armor": Vector2(83, 502), "trinket1": Vector2(-81, 632), "trinket2": Vector2(83, 632)}      # the middle of each place
+const AT := {"weapon": Vector2(-72, 502), "armor": Vector2(86, 502), "trinket1": Vector2(-72, 632), "trinket2": Vector2(86, 632)}      # the middle of each place
 const SPOT := Vector2(156, 128)         # how large a place is to the pointer
 const SATCHEL := Vector2(800, 636)
 const RARITY := {"C": Color("f3e8cb"), "U": Color("b9cdf2"), "R": Color("f0c672")}
@@ -21,10 +21,13 @@ const RARE := {"C": "common", "U": "uncommon", "R": "rare"}
 const BACK := Color(0.42, 0.42, 0.46)     # out of the light while something is held
 const GOOD := Color("a9d48a")
 const OWN_ARM := {"vessel": "bare\nhands", "billman": "their\nown bill", "pursuivant": "their\nown bow"}      # no gear is made for these hands
+## How far each thing leans as it lies: its settings lie with it.
+const LEANS := {"w_gatebreaker": -40.0, "w_stormglass_blade": -26.0, "w_widowmaker": -30.0, "w_drowned_sceptre": -34.0, "w_prism_rod": -34.0, "w_seers_lens": -38.0, "w_coffin_nail": 28.0, "t_eel_tooth": -38.0, "a_pilgrim_robes": 5.0, "w_witch_skull": -6.0,
+	"a_shroud": 3.0, "t_grave_moss": 6.0}
 const METAL := ["a_brigandine", "a_hauberk", "a_thorned_mail", "a_saints_plate", "w_rusted_mace", "w_templar_hammer", "w_gatebreaker", "w_notched_rapier", "w_stormglass_blade", "w_widowmaker", "w_coffin_nail", "w_astrolabe",
 	"w_brass_alembic", "w_drowned_sceptre", "w_seers_lens", "t_kings_ring", "t_rosary"]
 const WORDS := [["max_hp", "max HP"], ["hp", "HP"], ["armor", "Armor"], ["might", "Might"], ["grit", "Grit"], ["block", "Block"], ["ward", "Ward"], ["dodge", "Dodge"], ["momentum", "Momentum"], ["focus", "Focus"], ["riposte", "Riposte"],
-	["thorns", "Thorns"], ["regen", "Regen"], ["draw", "extra draw"], ["energy", "vigour"], ["stress_res", "less stress"]]
+	["thorns", "Thorns"], ["regen", "Regen"], ["draw", "extra draw"], ["energy", "vigour"], ["stress_res", "stress"]]
 
 static var _bag := {}
 
@@ -179,6 +182,9 @@ func _named(t: String, at: Vector2, w: float, fs: int, least: int, col := CREAM)
 	var q := fit(t, w, fs, least, UiStyle.font_sc)
 	return _w(q[0], at + Vector2(0, (fs - int(q[1])) * 0.5), q[1], UiStyle.font_sc, col, HORIZONTAL_ALIGNMENT_CENTER, w + 30.0)
 
+static func count_word(n: int) -> String:
+	return ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][n] if n <= 12 else str(n)
+
 static func first(h: Dictionary) -> String:
 	return String(h.name).get_slice(" ", 0)
 
@@ -199,8 +205,25 @@ static func change(h: Dictionary, slot: String, it: Dictionary) -> Array:
 		var x := int(a.get(w[0], 0))
 		var y := int(b.get(w[0], 0))
 		if x != y:
-			out.append([w[1], str(x), "%d%s" % [y, "%" if w[0] == "stress_res" else ""], y > x])
+			if w[0] == "stress_res":             # so much less stress: told as what comes off, "stress -20 → -30%"
+				out.append([w[1], signed(-x), signed(-y) + "%", y > x])
+			else:
+				out.append([w[1], str(x), str(y), y > x])
+	out.sort_custom(func(p, q): return p[3] and not q[3])      # the gains first
 	return out
+
+static func signed(n: int) -> String:
+	return "0" if n == 0 else "%+d" % n
+
+## A hero's bonuses in one line.
+static func bonuses(h: Dictionary) -> String:
+	var st := Run.stats(h)
+	var b := []
+	for k in WORDS:
+		var n := int(st.get(k[0], 0))
+		if n != 0 and k[0] != "max_hp":
+			b.append("%s %s" % [k[1], signed(-n) + "%" if k[0] == "stress_res" else signed(n)])
+	return ", ".join(b)
 
 static func figures(h: Dictionary) -> Dictionary:
 	var s := Run.stats(h)
@@ -247,6 +270,18 @@ static func brief(it: Dictionary) -> String:
 				"max_hp", "armor", "might", "grit", "energy": out.append("%+d %s" % [s[w[0]], w[1]])
 				_: out.append("%d %s" % [s[w[0]], w[1]])
 	return ", ".join(out)
+
+## Broken between two things it does, never inside one.
+static func in_lines(t: String, fs: int, w: float) -> String:
+	var line := ""
+	var out := ""
+	for q in t.split(", "):
+		var next: String = q if line == "" else line + ", " + q
+		if line != "" and _wide(next + ",", fs, UiStyle.font_it) > w:
+			out += line + ",\n"
+			next = q
+		line = next
+	return out + line
 
 # ================================================================== laying it out
 func lay_out() -> void:
@@ -375,6 +410,8 @@ func _hero(i: int, want: Array) -> void:
 			_gloom(Vector2(x_, 388), Vector2(420, 110), 0.7)
 			_w(String(h.name), Vector2(x_, 366), 23, UiStyle.font_sc, SOFT)
 			_w("dead", Vector2(x_, 392), 19, UiStyle.font_it, RED)
+			if Run.SLOTS.any(func(q): return not h.gear[q].is_empty()):       # as Abbey.return_home has it: what they wore stays theirs and comes home with them
+				_w("Their gear stays with them.", Vector2(x_, 566), 20, UiStyle.font_it, SOFT)
 		return
 	var s: int = seat_of[i]
 	var cx: float = CLOTH_X[spots[s]]
@@ -385,9 +422,9 @@ func _hero(i: int, want: Array) -> void:
 	var all := w + 12.0 + 164.0
 	var x: float = cx - all * 0.5
 	if spots[s] == 1:                      # never into the fire's stones
-		x = minf(x, 676.0 - all)
+		x = minf(x, 662.0 - all)
 	elif spots[s] == 2:
-		x = maxf(x, 926.0)
+		x = maxf(x, 943.0)
 	_gloom(Vector2(x + all * 0.5, 388), Vector2(all * 1.6, 104), 0.84)
 	var nm := _w(first(h), Vector2(x + w, 362), 24, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_RIGHT, w)
 	nm.clip_text = true
@@ -413,8 +450,8 @@ func _hero(i: int, want: Array) -> void:
 		var rr := Rect2(p.x - SPOT.x * 0.5, p.y - 56.0, SPOT.x, SPOT.y)
 		var q := {"kind": "slot", "hero": i, "slot": slot, "it": it, "rect": rr, "ring": ring, "none": none}
 		if not it.is_empty():
-			want.append(_fits(it, p, Vector2(150, 96), 1.05))
-			q.name = _named(Abbey.item_name(it), Vector2(p.x, p.y + 49.0), 160.0, 20, 16, RARITY[Run.C.gear[it.id].rarity])
+			want.append(_fits(it, p, Vector2(142, 96), 1.05))
+			q.name = _named(Abbey.item_name(it), Vector2(p.x, p.y + 49.0), 150.0, 20, 16, RARITY[Run.C.gear[it.id].rarity])
 		elif none:
 			var l := _w(OWN_ARM[h.key], Vector2(p.x, p.y - 24.0), 18, UiStyle.font_it, Color(SOFT, 0.85), HORIZONTAL_ALIGNMENT_CENTER, 150.0)
 			l.add_theme_constant_override("line_spacing", -4)
@@ -438,11 +475,12 @@ func _sockets(t: CampThing, it: Dictionary) -> void:
 	for k in maxi(Abbey.sockets(it), it.runes.size()):
 		var f: Array = at_[k] if k < at_.size() else [0.3 + 0.28 * k, 0.74]
 		var p := t.box.position + t.box.size * Vector2(f[0], f[1])
-		_set_on(t, "near_socket", p, 22.0, 1.0 if k < it.runes.size() else 1.7)
+		var turn: float = f[2] if f.size() > 2 else float(LEANS.get(it.id, 0.0))
+		_set_on(t, "near_socket", p, 22.0, 1.0 if k < it.runes.size() else 1.5, turn)
 		if k < it.runes.size():
-			_set_on(t, "far_" + String(it.runes[k]), p, 23.0, 1.0)
+			_set_on(t, "far_" + String(it.runes[k]), p, 23.0, 1.0, turn)
 
-func _set_on(t: CampThing, id: String, p: Vector2, high: float, bright: float) -> void:
+func _set_on(t: CampThing, id: String, p: Vector2, high: float, bright: float, turn: float) -> void:
 	if not ResourceLoader.exists(DIR + id + ".webp"):
 		return
 	var o := Sprite2D.new()
@@ -450,6 +488,7 @@ func _set_on(t: CampThing, id: String, p: Vector2, high: float, bright: float) -
 	o.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	o.scale = Vector2.ONE * high / o.texture.get_size().y
 	o.position = p
+	o.rotation_degrees = turn
 	o.set_meta("socket", bright)
 	t.add_child(o)
 
@@ -482,7 +521,7 @@ func _satchel(want: Array) -> void:
 	base.add_child(spare)
 	base.move_child(spare, 0)
 	pane = spare
-	var sat := _lay("satchel", SATCHEL, 1.08)
+	var sat := _lay("satchel_full" if not Run.r.stash.is_empty() else "satchel", SATCHEL, 1.08)
 	sat.set_meta("bag", true)
 	var n: int = Run.r.stash.size()
 	var rr := Rect2(716, 492, 168, 210)
@@ -492,7 +531,17 @@ func _satchel(want: Array) -> void:
 	if n == 0:
 		_w("nothing spare", Vector2(800, 690), 18, UiStyle.font_it, Color(SOFT, 0.85))
 	elif pages() > 1:
-		_w("%d to %d of %d" % [page * PER + 1, mini(n, (page + 1) * PER), n], Vector2(800, 688), 18, UiStyle.font_it, CREAM)
+		var left := n - mini(n, (page + 1) * PER)       # what comes next: the rest, or the first ones again
+		var tx := "%s more" % count_word(left) if left > 0 else "the first ten"
+		var w_ := _wide(tx, 22, UiStyle.font_it) + 36.0
+		var l := _spot(tx, Rect2(800.0 - w_ * 0.5, 682, w_, 30), _press_bag, false)
+		_word_button(l, 22, GILT)
+		l.clip_text = false
+		l.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		l.icon = load("res://assets/art/ui/ink/hand_l.png")
+		l.add_theme_constant_override("icon_max_width", 28)
+		l.add_theme_color_override("icon_normal_color", GILT)
+		l.add_theme_color_override("icon_hover_color", Color("ffe6a8"))
 	var here_: Array = Run.r.stash.slice(page * PER, (page + 1) * PER)
 	var m := here_.size()
 	for k in m:
@@ -506,7 +555,7 @@ func _satchel(want: Array) -> void:
 		var ws := []
 		var nm := _named(Abbey.item_name(it), Vector2(p.x, p.y + (64.0 if big else 41.0)), step - 6.0, 22 if big else 19, 16, RARITY[g.rarity])
 		if big:
-			var tx := _w(brief(it), Vector2(p.x, p.y + 90.0), 18, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER, step - 14.0)
+			var tx := _w(in_lines(brief(it), 18, step - 16.0), Vector2(p.x, p.y + 90.0), 18, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER, step - 14.0)
 			tx.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			tx.add_theme_constant_override("line_spacing", -4)
 			tx.size.x = step - 14.0
@@ -613,17 +662,10 @@ func _look(name_: String, r: Rect2, lines: Array) -> void:
 
 # ================================================================== words at the thing
 ## What the pointed thing is, beside it: its name, then lines ([text, colour] or text).
-func _tell(r: Rect2, name_: String, col: Color, lines: Array) -> void:
+func _tell(r: Rect2, name_: String, col: Color, lines: Array, fs := 18) -> void:
 	_untell()
 	var box := Panel.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.075, 0.055, 0.045, 0.94)
-	sb.border_color = Color(0.55, 0.45, 0.30, 0.45)
-	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(7)
-	sb.shadow_color = Color(0, 0, 0, 0.5)
-	sb.shadow_size = 9
-	box.add_theme_stylebox_override("panel", sb)
+	box.add_theme_stylebox_override("panel", UiStyle.note_theme().get_stylebox("panel", "TooltipPanel"))
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.z_index = 20
 	box.set_meta("no_flair", true)
@@ -631,7 +673,8 @@ func _tell(r: Rect2, name_: String, col: Color, lines: Array) -> void:
 	var all := [[name_, 22, UiStyle.font_sc, col]]
 	for l in lines:
 		if String(l if l is String else l[0]) != "":
-			all.append([l if l is String else l[0], 18, UiStyle.font_it, CREAM if l is String else l[1]])
+			var figure: bool = fs > 18 and " → " in String(l if l is String else l[0])
+			all.append([l if l is String else l[0], fs if figure else 18, UiStyle.font_sc if figure else UiStyle.font_it, CREAM if l is String else l[1]])
 	var w := 60.0
 	for q in all:
 		w = maxf(w, minf(390.0, _wide(q[0], q[1], q[2])))
@@ -663,17 +706,12 @@ func _untell() -> void:
 func _tell_place(q: Dictionary) -> void:
 	if q.kind == "bag":
 		var n: int = Run.r.stash.size()
-		_tell(q.rect, "The satchel", CREAM, ["nothing spare in it" if n == 0 else "%d spare thing%s" % [n, "" if n == 1 else "s"], "press it to turn over to the next" if pages() > 1 else ""])
+		_tell(q.rect, "The satchel", CREAM, ["nothing spare in it" if n == 0 else "%d spare thing%s" % [n, "" if n == 1 else "s"], "%d to %d lie out: press it to turn over" % [page * PER + 1, mini(n, (page + 1) * PER)] if pages() > 1 else ""])
 		return
 	if q.kind == "hero":
 		var h: Dictionary = Run.r.heroes[q.hero]
 		var need: int = Run.C.xp_levels[mini(9, int(h.level))] if int(h.level) < 10 else 0
-		var st := Run.stats(h)
-		var b := []
-		for k in WORDS:
-			if int(st.get(k[0], 0)) != 0 and k[0] != "max_hp":
-				b.append("%s %+d%s" % [k[1], int(st[k[0]]), "%" if k[0] == "stress_res" else ""])
-		_tell(q.rect, "%s, %s" % [h.name, calling(h)], GILT, ["level %d  ·  xp %d%s  ·  grit %d" % [int(h.level), int(h.xp), " of %d" % need if need > 0 else "", Run.grit(h)], ", ".join(b),
+		_tell(q.rect, "%s, %s" % [h.name, calling(h)], GILT, ["level %d  ·  xp %d%s  ·  grit %d" % [int(h.level), int(h.xp), " of %d" % need if need > 0 else "", Run.grit(h)], bonuses(h),
 			[", ".join(h.injuries.map(func(k): return "%s (%s)" % [Run.C.injuries[k].name, String(Run.C.injuries[k].text).trim_suffix(".")])), RED], ["press: their %d cards and their talents" % Run.full_deck(h).size(), SOFT]])
 		return
 	var it: Dictionary = q.it
@@ -786,7 +824,6 @@ func _put_back(quiet := false) -> void:
 	held = {}
 	if is_instance_valid(o.node):
 		o.node.remove_meta("held")
-		o.node.pic.self_modulate.a = 1.0
 		o.node.tint = Color.WHITE
 		_glide(o, o.spot, o.k, 0.2, 10.0)
 	if not quiet:
@@ -879,7 +916,6 @@ func _deed(i: int, a: Dictionary) -> void:
 		Telemetry.event("bag", "%s %s" % [a.op, it.id])
 	if not held.is_empty() and is_same(held.it, it):
 		held.own.node.remove_meta("held")
-		held.own.node.pic.self_modulate.a = 1.0
 		held.own.node.tint = Color.WHITE
 		held = {}
 	lay_out()
@@ -1003,12 +1039,14 @@ func _carry(quick: float) -> void:
 	if held.is_empty() or not is_instance_valid(held.own.node):
 		return
 	var t: CampThing = held.own.node
-	var to := Vector2(clampf(_ptr.x, 20.0, 1580.0), clampf(_ptr.y - 34.0, 60.0, 980.0))
+	var to := Vector2(clampf(_ptr.x, 20.0, 1580.0), clampf(_ptr.y - 26.0, 60.0, 980.0))
+	if _over_now.get("kind", "") == "slot":          # over a place it hangs above it, wherever the pointer is
+		to = to.lerp((_over_now.rect as Rect2).position + Vector2(SPOT.x * 0.5, 44.0), 0.85)
+	to -= (t.box.position + t.box.size * 0.5) * 1.45 * 0.9      # by its middle
 	t.position = t.position.lerp(to, quick)
-	t.scale = t.scale.lerp(Vector2.ONE * 1.3, quick)
+	t.scale = t.scale.lerp(Vector2.ONE * 1.45, quick)
 	t.tint = Color(1.3, 1.26, 1.2)
-	t.pic.self_modulate.a = 0.42 if _over_now.has("said") else 1.0          # the figures under it are to be read
-	t.shade.transform = Transform2D(t.rotation, t.scale, 0.0, t.position + Vector2(10, 46)) * Transform2D(0.0, t.shade.get_meta("s"), 0.0, t.shade.get_meta("o"))
+	t.shade.transform = Transform2D(t.rotation, t.scale, 0.0, t.position + Vector2(9, 24)) * Transform2D(0.0, t.shade.get_meta("s"), 0.0, t.shade.get_meta("o"))
 
 func _process(dt: float) -> void:
 	super._process(dt)
@@ -1017,6 +1055,8 @@ func _process(dt: float) -> void:
 			if c.has_meta("socket"):
 				var b: float = c.get_meta("socket")
 				c.modulate = Color(o.node.pic.modulate.r * b, o.node.pic.modulate.g * b, o.node.pic.modulate.b * b)
+	if not held.is_empty() and is_instance_valid(held.own.node):       # what is in the hand: its edge warm all round
+		held.own.node._lit.set_shader_parameter("edge", 1.5)
 	if u < 0.5 and leaf < 0:
 		_point_at(_target())
 	if not held.is_empty():
@@ -1054,7 +1094,7 @@ func _point_at(q: Dictionary) -> void:
 			if not o.is_empty() and not (o.has("tw") and o.tw != null and o.tw.is_valid()):
 				o.node.raise(true)
 	else:
-		_preview()
+		_mood()
 		if q.kind == "bag":
 			q.thing.raise(true)
 
@@ -1062,7 +1102,10 @@ func _leave_place(q: Dictionary) -> void:
 	if q.is_empty():
 		return
 	_untell()
-	if q.kind == "hero" and _names.has(q.hero) and is_instance_valid(_names[q.hero]):
+	if not held.is_empty() and (_over_now.is_empty() or is_same(q, _over_now)):
+		_over_now = {}
+		_mood()
+	if held.is_empty() and q.kind == "hero" and _names.has(q.hero) and is_instance_valid(_names[q.hero]):
 		_names[q.hero].add_theme_color_override("font_color", CREAM)
 		seats[seat_of[q.hero]].pic.self_modulate = Color.WHITE
 	elif q.kind == "bag" and is_instance_valid(q.thing):
@@ -1077,26 +1120,31 @@ func _leave_place(q: Dictionary) -> void:
 func _mood() -> void:
 	var it: Dictionary = held.get("it", {})
 	var any := not it.is_empty()
+	var over_: int = _over_now.get("hero", -1) if any else -1      # the one it is held over is in the light, the others back a little
+	if over_ >= 0 and (over_ == held.hero or why_not(over_) != ""):
+		over_ = -1
 	for i in seat_of:
-		var can: bool = not any or i == held.hero or why_not(i) == ""
+		var can: bool = not any or ((i == held.hero or why_not(i) == "") and (over_ < 0 or i == over_))
 		seats[seat_of[i]].dim(0.0 if can else 0.85)
 		var cl := cloths.get("cloth_%d" % spots[seat_of[i]]) as CanvasItem
 		if cl != null:
 			cl.modulate = Color(1, 1, 1, cl.modulate.a) if can else Color(0.5, 0.5, 0.52, cl.modulate.a)
 		if _names.has(i):
-			_names[i].add_theme_color_override("font_color", GILT if any and can and i != held.hero else (CREAM if can else Color(SOFT, 0.5)))
+			_names[i].add_theme_color_override("font_color", GILT if any and i == over_ else (CREAM if can else Color(SOFT, 0.5)))
 	for q in aims:
 		if q.kind == "slot":
 			var out: bool = any and is_same(held.it, q.it)
 			var can: bool = not any or q.hero == held.hero or why_not(q.hero) == ""
+			var lit: bool = can and (over_ < 0 or q.hero == over_)
 			if q.ring != null:
 				q.ring.visible = q.it.is_empty() or out
 				q.ring.tint = Color.WHITE
 			if q.has("name") and is_instance_valid(q.name):
-				q.name.modulate.a = (0.35 if out else 1.0) if can else 0.4
+				q.name.modulate.a = (0.35 if out else 1.0) if lit else 0.5
 			var o := _find(q.it) if not q.it.is_empty() else {}
 			if not o.is_empty():
 				o.node.set_meta("dull", not can)
+				o.node.tint = Color.WHITE if lit else Color(0.55, 0.55, 0.58)
 		elif q.kind == "spare":
 			var o := _find(q.it)
 			if not o.is_empty():
@@ -1114,6 +1162,8 @@ func _mood() -> void:
 	_preview()
 
 func _unpreview() -> void:
+	if not held.is_empty():
+		_untell()
 	for q in aims:
 		if q.has("said") and is_instance_valid(q.said):
 			q.said.queue_free()
@@ -1154,45 +1204,66 @@ func _preview() -> void:
 		var goes := Run.place_for(h, it, String(_over_now.slot) if not _over_now.is_empty() and _over_now.get("hero", -1) == q.hero else "")
 		if goes != q.slot or why_not(q.hero, q.slot) != "":
 			continue
-		_say_change(q, change(h, q.slot, it), over_it or (not _over_now.is_empty() and _over_now.get("hero", -1) == q.hero))
+		var here_: bool = over_it or (not _over_now.is_empty() and _over_now.get("hero", -1) == q.hero)
+		var ch := change(h, q.slot, it)
+		_say_change(q, ch, here_)
+		if here_:
+			_say_all(q, h, ch)
 
-## What would change, at the place: "Block 0 → 4", good in green, bad in red.
+## At a place it could go to: the change itself while it is short, else whether it is better or worse.
 func _say_change(q: Dictionary, ch: Array, lit: bool) -> void:
 	var c := Control.new()
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c.z_index = 10
+	c.z_index = 7
 	base.add_child(c)
 	q.said = c
 	var o := _find(q.it) if not q.it.is_empty() and not is_same(q.it, held.it) else {}
 	if not o.is_empty():
-		o.node.tint = Color(0.40, 0.40, 0.43)
+		o.node.tint = Color(0.34, 0.34, 0.37)
 	elif q.has("name") and q.it.is_empty():
 		q.name.visible = false              # "free"
+	if q.ring != null:
+		q.ring.visible = true
+		q.ring.tint = Color(2.2, 1.7, 0.95) if lit else Color(1.25, 1.12, 0.85)
+	if lit:
+		return
 	var r: Rect2 = q.rect
+	var mid := Vector2(r.get_center().x, r.position.y + 56.0)
 	var g := TextureRect.new()
 	g.texture = load("res://assets/art/ui/shop/light.png")
 	g.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	g.size = Vector2(236, 190)
-	g.position = Vector2(r.get_center().x, r.position.y + 58.0) - g.size * 0.5
+	g.size = Vector2(230, 150)
+	g.position = mid - g.size * 0.5
 	g.self_modulate = Color(0.03, 0.025, 0.03, 0.86)
 	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	g.set_meta("no_flair", true)
 	c.add_child(g)
-	var n := mini(ch.size(), 5)
-	var fs := 20 if n <= 3 else (17 if n == 4 else 16)
-	var y := r.position.y + 58.0 - maxi(n, 1) * (fs + 3) * 0.5 - (4.0 if n > 3 else 0.0)
-	for k in n:
+	var good := ch.filter(func(w): return w[3]).size()
+	if ch.is_empty() or ch.size() > 2:
+		var tx: String = "no change" if ch.is_empty() else ("better" if good == ch.size() else ("worse" if good == 0 else "better and worse"))
+		say(tx, mid - Vector2(0, 15), 20, UiStyle.font_it, SOFT if ch.is_empty() or (good > 0 and good < ch.size()) else (GOOD if good > 0 else RED), HORIZONTAL_ALIGNMENT_CENTER, c, 200.0)
+		return
+	for k in ch.size():
 		var w: Array = ch[k]
 		var tx := "%s  %s → %s" % [w[0], w[1], w[2]]
-		var f := fs
-		while f > 14 and _wide(tx, f, UiStyle.font_sc) > 162.0:
+		var f := 20
+		while f > 17 and _wide(tx, f, UiStyle.font_sc) > 150.0:
 			f -= 1
-		say(tx, Vector2(r.get_center().x, y + k * (fs + 3) - 3.0 + (fs - f) * 0.5), f, UiStyle.font_sc, GOOD if w[3] else RED, HORIZONTAL_ALIGNMENT_CENTER, c, 220.0)
-	if n == 0:
-		say("no change", Vector2(r.get_center().x, y - 3.0), 18, UiStyle.font_it, SOFT, HORIZONTAL_ALIGNMENT_CENTER, c, 200.0)
-	if q.ring != null:
-		q.ring.visible = true
-		q.ring.tint = Color(1.9, 1.55, 0.9) if lit else Color(1.25, 1.12, 0.85)
+		say(tx, mid + Vector2(0, (k - ch.size() * 0.5) * 24.0 - 3.0), f, UiStyle.font_sc, GOOD if w[3] else RED, HORIZONTAL_ALIGNMENT_CENTER, c, 220.0)
+
+## At the place it is held over: everything that would change, on a dark ground of its own beneath the thing.
+func _say_all(q: Dictionary, h: Dictionary, ch: Array) -> void:
+	var r: Rect2 = q.rect
+	var ls := []
+	for w in ch:
+		ls.append(["%s  %s → %s" % [w[0], w[1], w[2]], GOOD if w[3] else RED])
+	if ls.is_empty():
+		ls.append(["nothing changes", SOFT])
+	if not q.it.is_empty():
+		var goes: String = "back to %s" % first(Run.r.heroes[held.hero]) if held.hero >= 0 and Run.can_wear(Run.r.heroes[held.hero], q.it) else "into the satchel"
+		ls.append(["%s: %s" % [Abbey.item_name(q.it), goes], SOFT])
+	_tell(r, first(h), GILT, ls, 21)
+	_hint.position = Vector2(clampf(r.get_center().x - _hint.size.x * 0.5, 8.0, 1592.0 - _hint.size.x), r.position.y + 112.0).round()
 
 # ================================================================== mouse, keys, gamepad
 func _input(ev: InputEvent) -> void:
@@ -1269,16 +1340,7 @@ func _open_leaf(i: int, now := false) -> void:
 		n[cid] = int(n.get(cid, 0)) + 1
 	ids.sort_custom(func(x, y): return String(Data.CARDS[x].name) < String(Data.CARDS[y].name) if String(Data.CARDS[x].name) != String(Data.CARDS[y].name) else x < y)
 	_about(h, Run.full_deck(h).size())
-	var hs := Run.living()
-	_company_foot()
-	for c in ui.screen.get_children():
-		if c != base and c != sheet and c is TextureRect and c.texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS and c.position.y == 874.0:
-			_onto(c)
-	for k in hs.size():
-		if k != sel:
-			var to: int = seat_of.keys().filter(func(q): return seat_of[q] == k)[0]
-			var b := _spot(String(hs[k].name), Rect2(14.0 + 268.0 * k, 880, 254, 116), func(): Sfx.play("hub.hero.select"); _open_leaf(to, true), false)
-			b.tooltip_text = "Their cards"
+	_foot()
 	_show_cards(ids, n)
 	var l := _spot("Back to their things", Rect2(1296, 930, 290, 44), _shut_leaf, false)
 	_word_button(l, 26)
@@ -1296,6 +1358,42 @@ func _open_leaf(i: int, now := false) -> void:
 		lean(1.0, func():
 			if is_instance_valid(s):
 				s.create_tween().tween_property(s, "modulate:a", 1.0, 0.16))
+
+## The others at the picture's foot, in the order they sit in: press one for their cards.
+func _foot() -> void:
+	var hs := Run.living()
+	var order := range(hs.size())
+	order.sort_custom(func(a, b): return spots[a] < spots[b])
+	for n in order.size():
+		var k: int = order[n]
+		var h: Dictionary = hs[k]
+		var x := 14.0 + 268.0 * n
+		var mine := k == sel
+		var o := TextureRect.new()
+		o.texture = load("res://assets/art/ui/portraits/%s.png" % h.key)
+		o.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		o.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		o.size = Vector2(110, 132)
+		o.position = Vector2(x, 874)
+		o.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var fm := ShaderMaterial.new()
+		fm.shader = load("res://shaders/foot_fade.gdshader")
+		o.material = fm
+		o.set_meta("no_flair", true)
+		o.modulate = Color.WHITE if mine else Color(0.58, 0.56, 0.56)
+		pane.add_child(o)
+		var nq := fit(String(h.name), 144.0, 21, 17, UiStyle.font_sc)
+		var nm := _w(nq[0], Vector2(x + 112, 890 + (21 - nq[1])), nq[1], UiStyle.font_sc, GILT if mine else CREAM, HORIZONTAL_ALIGNMENT_LEFT, 150.0)
+		nm.clip_text = true
+		ampoules(h, Vector2(x + 110, 919), pane)
+		if not h.injuries.is_empty():
+			_w(", ".join(h.injuries.map(func(q): return Run.C.injuries[q].name)), Vector2(x + 112, 971), 16, UiStyle.font_it, RED, HORIZONTAL_ALIGNMENT_LEFT, 160.0).clip_text = true
+		if mine:
+			continue
+		var to: int = seat_of.keys().filter(func(q): return seat_of[q] == k)[0]
+		var b := _spot(String(h.name), Rect2(x, 880, 254, 116), func(): Sfx.play("hub.hero.select"); _open_leaf(to, true), false)
+		b.mouse_entered.connect(func(): o.modulate = Color(0.86, 0.84, 0.82); nm.add_theme_color_override("font_color", GILT))
+		b.mouse_exited.connect(func(): if is_instance_valid(o): o.modulate = Color(0.58, 0.56, 0.56); nm.add_theme_color_override("font_color", CREAM))
 
 ## The deck as real cards on the blanket, one of each with how many there are; pointed at, one comes up to the eye.
 func _show_cards(ids: Array, count: Dictionary) -> void:
@@ -1326,9 +1424,13 @@ func _show_cards(ids: Array, count: Dictionary) -> void:
 		cv.set_meta("keys_reach", true)
 		pane.add_child(cv)
 		_lift_card(cv, c, up, "", at.x > 995.0)
-		cv.mouse_exited.connect(func(): if is_instance_valid(c): c.modulate = Color.WHITE)
+		cv.mouse_exited.connect(_bright.bind(c.get_instance_id()))
 		if int(count.get(cid, 1)) > 1:
 			_w("×%d" % int(count[cid]), at + Vector2(w * 0.5 - 14.0, -w * UiCard.H / UiCard.W * 0.5 + 6.0), 24, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, 60.0).z_index = 1
+
+func _bright(card: int) -> void:
+	if is_instance_id_valid(card):
+		(instance_from_id(card) as CanvasItem).modulate = Color.WHITE
 
 func _shut_leaf() -> void:
 	leaf = -1
@@ -1351,20 +1453,27 @@ func _shut_leaf() -> void:
 
 ## Who they are, at the left of their cards.
 func _about(h: Dictionary, n: int) -> void:
-	_gloom(Vector2(120, 420), Vector2(1000, 1500), 0.90)
-	_gloom(Vector2(190, 300), Vector2(620, 900), 0.55)
+	var gr := Gradient.new()                 # the light is on the cards; toward the left it falls off evenly
+	gr.offsets = PackedFloat32Array([0.0, 0.62, 1.0])
+	gr.colors = PackedColorArray([Color(0.03, 0.02, 0.02, 0.66), Color(0.03, 0.02, 0.02, 0.54), Color(0.03, 0.02, 0.02, 0.0)])
+	var gt := GradientTexture2D.new()
+	gt.gradient = gr
+	var t := TextureRect.new()
+	t.texture = gt
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.position = Vector2(-60, 0)
+	t.size = Vector2(620, 1000)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.set_meta("no_flair", true)
+	pane.add_child(t)
+	Stage.bleed(t, Stage.LEFT | Stage.TOP | Stage.BOTTOM)
 	_w(String(h.name), Vector2(30, 24), 32, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_LEFT, 380.0)
 	var need: int = Run.C.xp_levels[mini(9, int(h.level))] if int(h.level) < 10 else 0
 	_w("%s, level %d" % [calling(h), int(h.level)], Vector2(30, 66), 22, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_LEFT, 380.0)
 	_w("xp %d%s  ·  grit %d  ·  %d cards" % [int(h.xp), " of %d" % need if need > 0 else "", Run.grit(h), n], Vector2(30, 95), 19, UiStyle.font_it, SOFT, HORIZONTAL_ALIGNMENT_LEFT, 380.0)
 	var y := 138.0
-	var st := Run.stats(h)
-	var b := []
-	for k in WORDS:
-		if int(st.get(k[0], 0)) != 0 and k[0] != "max_hp":
-			b.append("%s %+d%s" % [k[1], int(st[k[0]]), "%" if k[0] == "stress_res" else ""])
-	if not b.is_empty():
-		y = _part(y, "from gear and talents", [["", ", ".join(b)]], CREAM)
+	if bonuses(h) != "":
+		y = _part(y, "from gear and talents", [["", bonuses(h)]], CREAM)
 	y = _part(y, "wounds", h.injuries.map(func(k): return [String(Run.C.injuries[k].name), String(Run.C.injuries[k].text)]), RED, "none")
 	y = _part(y, "talents", h.talents.map(func(k): return [String(Run.C.talents[k].name), String(Run.C.talents[k].text)]), GILT, "none yet")
 	if String(h.get("subclass", "")) != "":
