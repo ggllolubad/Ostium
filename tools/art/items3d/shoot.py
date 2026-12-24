@@ -113,6 +113,8 @@ def shoot(J, id, pl, px=2.2, lift=.035, seed=11, turn=None, flames=False):
     if 'patch' in pl: on = cv2.erode((z > .02).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0; soft_ = cv2.GaussianBlur(on.astype(np.float32), (0, 0), 1.2); r, g = 1 - (1 - r) * soft_ * on, 1 - (1 - g) * soft_ * on
     # the ground's own grain is no shadow: what most of the rim shows is full light
     for q in (r, g): e = np.concatenate([q[2:6, 6:-6].ravel(), q[-6:-2, 6:-6].ravel(), q[6:-6, 2:6].ravel(), q[6:-6, -6:-2].ravel()]); q[:] = np.clip(q / np.clip(np.percentile(e, 30), .7, 1), 0, 1)
+    see_ = cv2.warpAffine(cov.astype(np.uint8) * 255, np.float32([[sp / px, 0, (a[0] - w2[0]) * sp], [0, sp / px, (a[1] - w2[1]) * sp]]), r.shape[::-1]) > 40; near = cv2.dilate(see_.astype(np.uint8), np.ones((2 * int(6 * sp) + 1,) * 2, np.uint8)) > 0
+    for q in (r, g): nl, lb = cv2.connectedComponents((q < .965).astype(np.uint8)); own = np.zeros(nl, bool); own[np.unique(lb[near])] = True; own[0] = True; stray = cv2.dilate((~own[lb]).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0; q[stray & ~near] = 1
     # where it touches: a tight dark line under every foot, whatever the lamps do
     if not isinstance(id, kit.B):
         M_, Mg = np.zeros(r.shape, np.uint8), np.zeros(r.shape, np.uint8); tr = lambda P: ((cam.stage(P) - (w2[0], w2[1])) * sp * 16).astype(np.int32)
