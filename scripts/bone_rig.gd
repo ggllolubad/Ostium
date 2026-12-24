@@ -47,6 +47,28 @@ func setup(k: String, display_size: Vector2) -> void:
 	if relit():
 		material = RoomLight.material(RIG_LIT)   # lit by the scene's lights (shaders/rig_lit.gdshader)
 
+## A weapon in the native one's place (HeldWeapon.entry): the layer on its bone keeps its name and gets another picture, corner and place in the
+## drawing order. Call it before a MotionPlayer is set up on the rig: that one measures what a hand carries.
+func hold(e: Dictionary) -> void:
+	if e.is_empty():
+		return
+	rig = rig.duplicate(true)
+	var z := INF
+	for l in rig.layers:
+		if String(l.bone) == String(e.under):
+			z = minf(z, float(l.z) - 0.5)
+	for l in rig.layers:
+		if String(l.bone) == String(e.bone):
+			l.file = e.file
+			l.pos = e.pos
+			l.size = e.size
+			if z < INF:
+				l.z = z
+			layer_tex[l.name] = _entry(String(l.file), l)
+	order = rig.layers.duplicate()
+	order.sort_custom(func(a, b): return a.z < b.z)
+	queue_redraw()
+
 const RIG_LIT := preload("res://shaders/rig_lit.gdshader")
 
 ## Relit rigs (Cole, 2026-12-07) store flat colour layers with a shading map beside each (tools/art/import_living_ink.py).
@@ -85,10 +107,11 @@ static func art_image(e: Array) -> Image:
 ## A layer's texture: for a relit rig its flat colour carrying its shading map as the normal texture, which
 ## shaders/rig_lit.gdshader reads to light it from each of the scene's lights.
 func _layer_texture(file: String) -> Texture2D:
-	var t: Texture2D = load("res://assets/art/rigs_li/%s/%s.webp" % [key, file])
+	var at := file if file.begins_with("res://") else "res://assets/art/rigs_li/%s/%s" % [key, file]
+	var t: Texture2D = load(at + ".webp")
 	if t == null or not relit():
 		return t
-	var sp := "res://assets/art/rigs_li/%s/%s_s.webp" % [key, file]
+	var sp := at + "_s.webp"
 	var ct := CanvasTexture.new()
 	ct.diffuse_texture = t
 	# a layer without a map (a variant imported before its relight passes) is lit evenly, not by the default normal
@@ -110,7 +133,7 @@ func set_variant(v: String) -> void:
 		return
 	variant = v
 	for l in rig.layers:
-		layer_tex[l.name] = _entry(String(l.name), l)
+		layer_tex[l.name] = _entry(String(l.get("file", l.name)), l)
 	var vs: Dictionary = rig.variants.get(v, {})
 	for ln in vs:
 		var x: Dictionary = vs[ln]

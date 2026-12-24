@@ -1,0 +1,56 @@
+{
+ "w_rusted_mace": {
+  "bone": "mace",
+  "under": "forearm_n",
+  "rigs": [
+   "bulwark",
+   "bulwark__ironwarden",
+   "bulwark__last_bastion",
+   "bulwark__thornguard"
+  ],
+  "pos": [
+   172.8,
+   101.4
+  ],
+  "size": [
+   164.67,
+   184.0
+  ]
+ },
+ "w_templar_hammer": {
+  "bone": "mace",
+  "under": "forearm_n",
+  "rigs": [
+   "bulwark",
+   "bulwark__ironwarden",
+   "bulwark__last_bastion",
+   "bulwark__thornguard"
+  ],
+  "pos": [
+   180.0,
+   109.2
+  ],
+  "size": [
+   176.0,
+   167.33
+  ]
+ },
+ "w_gatebreaker": {
+  "bone": "mace",
+  "under": "forearm_n",
+  "rigs": [
+   "bulwark",
+   "bulwark__ironwarden",
+   "bulwark__last_bastion",
+   "bulwark__thornguard"
+  ],
+  "pos": [
+   174.0,
+   100.8
+  ],
+  "size": [
+   170.67,
+   182.0
+  ]
+ }
+}

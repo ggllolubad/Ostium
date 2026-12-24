@@ -195,6 +195,8 @@ func _setup_bone(u: Dictionary, key: String) -> void:
 	add_child(sprite)
 	bone = BoneRig.new()
 	bone.setup(key, Vector2(j.canvas[0], j.canvas[1]) * k)
+	if u.side == "hero":
+		bone.hold(HeldWeapon.of(int(u.get("run_index", -1)), key))
 	bone.base_offset = Vector2(-x0, -y0) * k
 	# the rig's own rect is what the body's CanvasGroup draws inside (plus its margin): the whole ink, not just the
 	# canvas, or art reaching past the canvas's right or bottom edge is cut off in a box (Cole, 2026-12-09)

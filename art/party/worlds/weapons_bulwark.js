@@ -98,16 +98,16 @@ function rustedMace() {
   fl.sort((a, b) => a[1] - b[1]);
   const drawF = ([s, c, i]) => {
     const near = c >= 0, lit = s < -0.1;
-    const tone = near ? mix(iron, lit ? '#fff' : '#000', lit ? 0.14 : 0.16) : mix(iron, '#000', 0.42);
+    const tone = near ? mix(iron, lit ? '#fff' : '#000', lit ? 0.14 : 0.16) : mix(iron, '#3a1c10', 0.62);
     const at = (u, r) => Q(X + u - c * 3.2 * (r / 40), r * s);
     const pr = i % 2 ? prof : [...prof.slice(0, 3), [34, 41.6], [36.5, 36], [41, 42], ...prof.slice(3)];   // every other plate has a bite out of its edge
     const out = pr.map(([u, r]) => at(u, r)), pl = [...out, at(80, 5), at(4, 5)];
-    side(f, pl, tone, { shade: lit ? 0.3 : 0.5, k: 0.08, soft: true, hatch: near });
-    if (near) rust(f, pl, at(lit ? 26 : 54, 26), 14, 9, 0.08);
+    side(f, pl, tone, Object.assign({ shade: lit ? 0.3 : 0.5, k: 0.08, soft: true, hatch: near }, near ? {} : { light: mix(tone, '#c08050', 0.12) }));
+    rust(f, pl, at(lit ? 26 : 54, 26), 14, 9, 0.08);
     if (near && Math.abs(s) > 0.3) edge(f, at(27, 38), at(51, 40), '#c9bfb4', 1.2, 0.6);
     // the edge that strikes, as thick as it is turned to us, bright where it has worn
     const t = 2.2 + 5 * Math.max(0, c) ** 3, n = mul([-Math.sin(A), Math.cos(A)], s < 0 ? -1 : 1), e2 = out.map((p, k) => add(p, mul(n, t * (k === 0 || k === out.length - 1 ? 0.4 : 1))));
-    side(f, [...out, ...e2.slice().reverse()], near ? mix(iron, '#fff', lit ? 0.45 : c > 0.9 ? 0.34 : 0.2) : mix(iron, '#000', 0.25), { shade: 0.25, inkW: 1.1, inkHeavy: 1.7, soft: true, k: 0.2, hatch: false });
+    side(f, [...out, ...e2.slice().reverse()], near ? mix(iron, '#fff', lit ? 0.45 : c > 0.9 ? 0.34 : 0.2) : mix(iron, '#3a1c10', 0.4), { shade: 0.25, inkW: 1.1, inkHeavy: 1.7, soft: true, k: 0.2, hatch: false });
   };
   for (const q of fl.filter(q => q[1] < 0)) drawF(q);
   // socket and spike
@@ -116,9 +116,11 @@ function rustedMace() {
   side(f, [Q(X + 78, -9), Q(X + 86, -8), Q(X + 86, 8), Q(X + 78, 9)], mix(iron, '#000', 0.15), small);
   const sp = [Q(X + 84, -6.5), Q(X + 95, -4.5), Q(X + 108, -0.8), Q(X + 108, 1), Q(X + 95, 4.5), Q(X + 84, 6.5)];
   side(f, sp, iron, { soft: true, k: 0.4 }); f.line([Q(X + 86, -1), Q(X + 104, 0)], 1.1, '#aeb0b2', { op: 0.75 });
+  rust(f, sp, Q(X + 92, 1), 9, 6, 0.4);
   for (const q of fl.filter(q => q[1] >= 0).sort((a, b) => Math.abs(b[0]) - Math.abs(a[0]))) drawF(q);
   collar(f, X - 9, X + 3, 9.5, 11.5, '#565258');
-  rust(f, [Q(X - 9, -10), Q(X + 3, -12), Q(X + 3, 12), Q(X - 9, 10)], Q(X - 3, 2), 7, 3);
+  rust(f, [Q(X - 9, -10), Q(X + 3, -12), Q(X + 3, 12), Q(X - 9, 10)], Q(X - 3, 1), 9, 8);
+  rust(f, [Q(48, -8), Q(57, -8), Q(57, 8), Q(48, 8)], Q(53, 1), 6, 5);
   f.spatter(Q(X + 44, 14), 15, 14);
   return f;
 }
@@ -127,10 +129,10 @@ function rustedMace() {
 // A knight's war hammer: a flared square face that goes first, a down-bent beak behind, the order's red cross on the flank.
 function templarHammer() {
   const X = 246, f = figure(7312, X, 1.2), T = 7312, st = '#7f858c', hc = '#553820', red = '#8e1f17';
-  haft(f, -46, X, 12.5, 12, hc, T);
-  wound(f, -44, 64, 14.6, 11, '#611c15');
-  collar(f, -50, -44, 8, 8, '#7d6236');
-  f.part([Q(-50, -7), Q(-55, -9.5), Q(-62, -8.5), Q(-67, -4), Q(-67, 4), Q(-62, 8.5), Q(-55, 9.5), Q(-50, 7)], { fill: '#86693a', shade: 0.45, ...small }); f.line([Q(-55, -5), Q(-61, -4.4)], 1.6, '#d9c08a', { op: 0.75 });
+  haft(f, -38, X, 12.5, 12, hc, T);
+  wound(f, -36, 64, 14.6, 10, '#611c15');
+  collar(f, -41, -36, 8, 8, '#7d6236');
+  f.part([Q(-41, -7), Q(-45, -9), Q(-51, -8.2), Q(-55.5, -4), Q(-55.5, 4), Q(-51, 8.2), Q(-45, 9), Q(-41, 7)], { fill: '#86693a', shade: 0.45, ...small }); f.line([Q(-45, -4.8), Q(-50, -4.2)], 1.6, '#d9c08a', { op: 0.75 });
   collar(f, 66, 75, 8.6, 8.6, '#7d6236');
   // the langet, a strap of steel down the flank of the haft with its rivets
   side(f, [Q(X - 14, -4.2), Q(X - 74, -3.8), Q(X - 81, 0), Q(X - 74, 3.8), Q(X - 12, 4.2)], mix(st, '#000', 0.15), { inkW: 1.1, inkHeavy: 1.7 });
@@ -165,7 +167,7 @@ function templarHammer() {
   // a face that has met doors: dished, scored across, its corners chipped
   const fp = (a, b) => lerp(lerp(face[0], face[1], a), lerp(face[3], face[2], a), b);
   for (let i = 0; i < 6; i++) { const a = 0.12 + f.r() * 0.7, b = 0.1 + f.r() * 0.6; f.line([fp(a, b), fp(a + 0.1 + f.r() * 0.12, b + 0.1 + f.r() * 0.2)], 1, i % 2 ? '#aeb3b8' : INK, { straight: true, op: 0.7 }); }
-  edge(f, face[0], face[1], '#e6e6e2', 1.8, 0.85); edge(f, flank[0], flank[3], '#dcdedf', 1.3, 0.6);
+  for (const [t0, t1, w] of [[0.04, 0.17, 1.2], [0.24, 0.52, 1.4], [0.57, 0.63, 1], [0.76, 0.95, 1.2]]) f.line([lerp(face[0], face[1], t0), lerp(face[0], face[1], t1)], w, '#d4d6d6', { straight: true, op: 0.75 }); edge(f, flank[0], flank[3], '#dcdedf', 1.3, 0.6);
   nick(f, lerp(face[0], face[1], 0.2), A + Math.PI, 5); nick(f, lerp(top[2], top[3], 0.6), A + Math.PI * 0.9, 4);
   f.scratches(P(X, 25, 13), 6, 2); f.scratches(P(X - 2, -4, 14), 10, 3);
   clip(f, S(face), () => f.spatter(P(X - 4, 65, -8), 15, 18), 0.01); clip(f, [...up, ...dn.slice().reverse()], () => f.spatter(P(X - 8, -62, 0), 12, 9), 0.7);
@@ -180,19 +182,23 @@ function gatebreaker() {
   wound(f, -46, 48, 16.8, 8, '#4a2f1e');
   collar(f, -64, -48, 10.5, 9, '#4f5258');
   collar(f, 52, 60, 9.4, 9.4, '#4f5258');
-  // the chain: riveted under the head, wound tight down the haft and stapled off, so that it cannot swing
-  const turns = 4, c0 = 66, c1 = X - 46;
-  for (let k = 0; k <= turns; k++) {
-    const u0 = c0 + (c1 - c0) * k / turns, a = Q(u0 - 10, -10.5), b = Q(u0 + 13, 10.5);
-    for (let i = 0; i < 5; i++) {
-      const p = lerp(a, b, (i + 0.5) / 5), an = Math.atan2(b[1] - a[1], b[0] - a[0]);
-      if (i % 2) { const e = ell(p, 4.6, 3.1, an, 10); f.line([...e, e[0]], 3.6, INK); f.line([...e, e[0]], 1.9, '#60646a'); f.line(e.slice(5, 8), 1, '#b3b6b9', { op: 0.8 }); }
-      else { const d = [Math.cos(an) * 3.6, Math.sin(an) * 3.6]; f.line([sub(p, d), add(p, d)], 5, INK, { straight: true }); f.line([sub(p, d), add(p, d)], 2.8, '#50545a', { straight: true }); }
+  // the chain: one chain, made fast to a ring on the grip's collar, wound up the haft (each run over the front ends at the haft's edge,
+  // where it goes behind) and hooked to the socket under the ram's jaw. Wound tight: nothing swings
+  const u0 = 63, u1 = X - 40, hw = 8.6, runs = 3, pitch = (u1 - u0 + 14) / runs;
+  clip(f, [[...Q(u0 - 6, -hw - 1.6), 1], [...Q(u1 + 8, -hw - 1.6), 1], [...Q(u1 + 8, hw + 1.6), 1], [...Q(u0 - 6, hw + 1.6), 1]], () => {
+    for (let k = 0; k < runs; k++) {
+      const a = Q(u0 + pitch * k - 8, -hw - 2), b = Q(u0 + pitch * (k + 0.8) - 2, hw + 2), L = E.len(sub(b, a)), n = 6, an = Math.atan2(b[1] - a[1], b[0] - a[0]);
+      f.line([add(a, [2.5, 3.5]), add(b, [2.5, 3.5])], 8, '#120b08', { straight: true, op: 0.55 });   // its shadow on the wood
+      for (let i = 0; i < n; i++) {
+        const p = lerp(a, b, (i + 0.5) / n), hl = L / n * 0.66;
+        if ((i + k) % 2) { const e = ell(p, hl, 3.7, an, 12); f.line([...e, e[0]], 3.8, INK); f.line([...e, e[0]], 2.1, '#6a6e74'); f.line(e.slice(6, 10), 1.1, '#c0c3c6', { op: 0.85 }); }
+        else { const d = [Math.cos(an) * hl, Math.sin(an) * hl]; f.line([sub(p, d), add(p, d)], 5.2, INK, { straight: true }); f.line([sub(p, d), add(p, d)], 2.9, '#565a60', { straight: true }); f.line([add(sub(p, d), [0, -0.8]), add(add(p, d), [0, -0.8])], 0.9, '#a4a7ab', { straight: true, op: 0.7 }); }
+      }
     }
-  }
+  });
   const quad = (u0, u1, v0, v1, w) => ({ fl: [P(X + u0, v0, w), P(X + u1, v0, w), P(X + u1, v1, w), P(X + u0, v1, w)], top: [P(X + u1, v0, w), P(X + u1, v1, w), P(X + u1, v1, -w), P(X + u1, v0, -w)] });
   const lip = (u0, u1, v, w) => [P(X + u0, v, w), P(X + u1, v, w), P(X + u1, v, -w), P(X + u0, v, -w)];   // the bit of a strap's or end's far side that stands above the block
-  collar(f, X - 44, X - 24, 9.6, 13, '#4f5258');
+  collar(f, X - 44, X - 24, 9.6, 13, '#4f5258'); f.rivet(Q(X - 35, 5), 2.6);
   // the block, its back end burred over by blows, two straps round it
   const bl = quad(-24, 24, -46, 20, 22), back = quad(-27, 27, -59, -44, 24.5);
   side(f, lip(23, 27, -44, 24.5), mix(ir, '#000', 0.3), small); side(f, back.top, mix(ir, '#fff', 0.2)); side(f, back.fl, mix(ir, '#fff', 0.05), { cast: true, inkHeavy: 3.2 });
@@ -217,8 +223,9 @@ function gatebreaker() {
     for (let i = 0; i < 4; i++) f.line([R(23 - i * 4, 44 + i * 6), R(17 - i * 4, 42 + i * 6)], 1, INK, { op: 0.55 });   // cast wrinkles over the nose
   });
   // brow and eye: a slit cut under a heavy lid, dead iron
-  f.stroke([R(4, 30), R(3, 39), R(8, 47)], 5, '#2a1f2a', { op: 0.5 });
-  f.flat([R(14.5, 34), R(11.5, 41), R(7, 46), R(8.5, 41), R(11, 36)], '#0c0908'); f.part([R(23, 26), R(21, 36), R(15, 44), R(6, 49.5), R(9, 45), R(13, 39.5), R(16, 31)], { fill: mix(ram, '#000', 0.12), shade: 0.45, ...small, hatch: false }); f.line([R(21, 30), R(18.5, 36.5), R(14, 42)], 1.2, '#c4c7cb', { op: 0.7 });
+  f.stroke([R(3, 32), R(2, 41), R(5, 50)], 4.5, '#2a1f2a', { op: 0.5 });
+  f.flat([R(7, 31), R(11, 36), R(11.4, 42), R(9, 49), R(7.4, 42), R(6.4, 36)], '#0c0908');
+  f.part([R(9, 26), R(16, 33), R(17, 43), R(11.5, 53), R(11.6, 47), R(12.2, 40), R(10.5, 34)], { fill: mix(ram, '#000', 0.12), shade: 0.45, ...small, hatch: false }); f.line([R(14, 33), R(15.2, 41), R(13, 48)], 1.2, '#c4c7cb', { op: 0.7 });
   // nostril and mouth
   f.stroke([R(1, 69), R(-3, 71), R(-5, 68)], 3.4, '#0c0908'); f.line([R(-10, 73), R(-10, 62), R(-14, 52)], 1.7, INK);
   // the near horn: out of the crown, back, down and forward again beside the jaw, ridged, its tip free
