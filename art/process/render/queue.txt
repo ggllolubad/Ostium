@@ -6,13 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd fl_b1 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py ossuary
-cmd fl_b2 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py barrow_tomb
-cmd fl_b3 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py baths_pool
-cmd fl_b4 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py brine_grotto
-cmd fl_b5 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py foundry_mould
-cmd fl_b6 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py throne__drowned_king
-cmd fl_b7 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py silence_camp
-cmd fl_b8 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py hive_comb
-cmd fl_b9 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py baths_furnace
-cmd fl_b10 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py mire_bog
+figures --px 1.5 rest_alchemist rest_alchemist__apothecary
+figures --px 1.5 rest_alchemist__plaguewright rest_alchemist__transmuter
