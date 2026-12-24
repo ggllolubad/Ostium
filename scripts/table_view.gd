@@ -27,6 +27,7 @@ var drift := Vector2.ZERO      # how far the room had drifted with the pointer w
 var spent := 0                 # paid over this table since it was opened: it lies in the keeper's till
 var purse_shown := -1          # the heap as it is drawn: it follows the coins, not the press
 var page2 := 0
+var away := {}                 # key -> the spot a thing goes to when it leaves the table (else it is lifted off)
 
 static func make(which: String) -> TableView:
 	return (load(TableSet.SHOPS[which]) as GDScript).new()
@@ -277,7 +278,7 @@ func _named(t: String, c: float, y: float, w: float, fs: int, col: Color, least 
 	var f := UiStyle.font_sc
 	while fs > least and f.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_CENTER, w, fs).y > f.get_height(fs) * 2.2:
 		fs -= 1
-	var l := _lbl(t, Vector2(c - w / 2.0, y), Vector2(w, 36), fs, f, col, HORIZONTAL_ALIGNMENT_CENTER, words)
+	var l := _lbl(t, Vector2(c - w / 2.0, y), Vector2(w, 64), fs, f, col, HORIZONTAL_ALIGNMENT_CENTER, words)
 	l.add_theme_constant_override("line_spacing", -5)
 	_shadow(l)
 	return l
@@ -315,7 +316,7 @@ func _settle(want: Array) -> void:
 				else:
 					n.come(p.position, _size_of(p) / maxf(_size_of(n), 1.0))
 			elif _built and u >= 1.0:
-				n.come(n.spot)
+				n.come(w.get("from", n.spot))
 			if p != null:
 				n.hit = p.hit
 				p.hit = null
@@ -328,11 +329,12 @@ func _settle(want: Array) -> void:
 		left[p] = true
 	for q in old:
 		if u >= 1.0 and _built:
-			q.go()
+			q.go(away.get(q.key, q.spot))
 		else:
 			if q.hit != null:
 				q.hit.queue_free()
 			q.queue_free()
+	away.clear()
 
 static func _size_of(p: TablePiece) -> float:
 	return float(p._d.w[0]) if p._d.has("w") else 1.0

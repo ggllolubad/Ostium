@@ -10,13 +10,14 @@ def _groove(d, p, a, b, r=.0013, k=.0016): return smax(d, -s_cap(p, a, b, r), k)
 
 # across (thumb at -x), length, where it points, how thick
 FING = ((-.0345, .076, -.11, .0108), (-.0115, .087, -.02, .0112), (.0120, .080, .07, .0106), (.0340, .060, .20, .0093))
-def hand_f(curl=.35, spread=1.0, bony=.6, fat=1.0):
+def hand_f(curl=.35, spread=1.0, bony=.6, fat=1.0, hook=False):
     """a right hand, palm down on y = 0, wrist at z = 0, fingers along z. curl 0 flat .. 1 drawn up like a claw; bony: tendons and knuckles"""
     J = []
     for i, (x, l, a, r) in enumerate(FING):
         a = a * spread; r = r * (.85 + .15 * fat); d = A((np.sin(a), 0, np.cos(a))); up = A((0, 1, 0)); b = A((x, .0215, .092 - .0075 * abs(i - 1.25) ** 1.3)); c = curl * (1 + .12 * (i - 1))
         m = b + d * l * (.47 - .06 * c) + up * (.004 + .017 * c); n = m + d * l * (.29 - .06 * c) - up * (.007 + .011 * c); e = n + d * l * (.21 - .06 * c) - up * (.005 + .008 * c); e[1] = max(e[1], r * .74); J.append((b, m, n, e, r, d))
     T = [A((-.024, .0195, .010)), A((-.052, .0175, .036)), A((-.066, .0145, .066)), A((-.0675, .0115, .090))]
+    if hook: T = [A((-.024, .0195, .008)), A((-.054, .0180, .030)), A((-.074, .0060, .052)), A((-.074, -.0200, .064))]      # over the edge of the table and down
     def f(p):
         d = smin(s_ell(p, (.001, .0165, .052), (.0435, .0165, .052)), s_ell(p, (.020, .0145, .030), (.024, .0150, .038)), .010); d = smin(d, s_cap(p, (0, .024, -.055), (0, .0205, .010), .0255 * fat, .0245 * fat), .020); d = smin(d, s_ell(p, (-.026, .0150, .028), (.021, .0140, .032)), .010)
         for i, (b, m, n, e, r, _) in enumerate(J):
@@ -30,14 +31,19 @@ def hand_f(curl=.35, spread=1.0, bony=.6, fat=1.0):
     return f, J, T
 
 
-def hand(S, wrist, fwd, left=False, y=.8, skin=('#a97a5c', '#8a5a44'), k=1.0, curl=.35, spread=1.0, bony=.6, fat=1.0, nails=('#a5826a', '#6a4a3a'), tilt=0.0, res=.0023):
+def hand(S, wrist, fwd, left=False, y=.8, skin=('#a97a5c', '#8a5a44'), k=1.0, curl=.35, spread=1.0, bony=.6, fat=1.0, nails=('#a5826a', '#6a4a3a'), tilt=0.0, res=.0023, hook=False, grime=0.0, burn=None):
     """lays it on the table: wrist (x, z), the way the fingers point (x, z). -> the wrist's own place, for forearm()"""
-    F = A((fwd[0], 0, fwd[1]), float); F /= np.linalg.norm(F); X = np.cross((0, 1, 0), F) * (-1 if left else 1); f, J, T = hand_f(curl, spread, bony, fat); o = (wrist[0], y, wrist[1]); put = lambda m: m.scale(k).rot('x', tilt).place(o, X, (0, 1, 0), F)
-    m = sdf(f, (-.092, -.004, -.060), (.072, .066, .200), res); m.V += .0005 * geo.fbm(m.V * 300, 3, 2)[:, None] * A((0, 1, 0)); S.add(put(m), 'skin', skin[0], skin[1], shine=.18, ink=.9)
+    F = A((fwd[0], 0, fwd[1]), float); F /= np.linalg.norm(F); X = np.cross((0, 1, 0), F) * (-1 if left else 1); f, J, T = hand_f(curl, spread, bony, fat, hook); o = (wrist[0], y, wrist[1]); put = lambda m: m.scale(k).rot('x', tilt).place(o, X, (0, 1, 0), F)
+    m = sdf(f, (-.092, -.040 if hook else -.004, -.060), (.072, .066, .200), res); m.V += .0005 * geo.fbm(m.V * 300, 3, 2)[:, None] * A((0, 1, 0)); S.add(put(m), 'skin', skin[0], skin[1], shine=.18, ink=.9)
+    if grime:                      # soot in the creases, thickest at the tips and between the knuckles
+        for j, (b, m_, n, e, r, d) in enumerate(J):
+            for q, rr, g in ((e, .0125, .62), (n, .0085, .50), (m_, .0090, .42), (b * .5 + J[max(j - 1, 0)][0] * .5, .0105, .55)): w = put(ball(.0001, n=4).move(*q)).V.mean(0); S.stains.append((*w, rr * k, g * grime, '#1d140e'))
+        for q, rr, g in ((T[3], .0125, .6), (T[2], .009, .4), (A((.006, .030, .020)), .016, .30), (A((-.012, .033, .062)), .012, .22)): w = put(ball(.0001, n=4).move(*q)).V.mean(0); S.stains.append((*w, rr * k, g * grime, '#1d140e'))
+    if burn: q = ball(.0110, .0009, .0060, 14, .0024, 5).rot('y', 34).move(burn[0], burn[1], burn[2]); S.add(put(q), 'skin', '#bd8068', '#9a6050', shine=.35, ink=0)      # an old burn, healed smooth
     N = []
     for (b, m_, n, e, r, d) in J:
         v = e - n; v /= np.linalg.norm(v); u = np.cross(np.cross(v, (0, 1, 0)), v); u /= np.linalg.norm(u); N.append(ball(r * .60, .0014, r * .74, 12).place(e + u * r * .62 + v * r * .30, np.cross(u, v), u, v))
-    v = T[3] - T[2]; v /= np.linalg.norm(v); N.append(ball(.0066, .0015, .0084, 12).place(T[3] + (-.0012, .0082, .002), np.cross((0, 1, 0), v), (0, 1, 0), v)); S.add(put(add(N)), 'skin', *nails, shine=.5, ink=.8); return A((wrist[0], y + .0235 * k, wrist[1])) - F * .040 * k
+    v = T[3] - T[2]; v /= np.linalg.norm(v); u = A((-.35, .9, .2)) if hook else A((0, 1., 0)); u = u - v * (u @ v); u /= np.linalg.norm(u); N.append(ball(.0066, .0015, .0084, 12).place(T[3] + u * (.0088 if hook else .0082) + (-.0012, 0, .002), np.cross(u, v), u, v)); S.add(put(add(N)), 'skin', *nails, shine=.5, ink=.8); return A((wrist[0], y + .0235 * k, wrist[1])) - F * .040 * k
 
 
 def forearm(S, w, elbow, sh, skin=('#a97a5c', '#8a5a44'), r=(.0262, .042, .046, .058), res=.0065, add_to=True):

@@ -218,13 +218,13 @@ func _write() -> void:
 	for i in mini(st.size(), J.stock.at.size()):
 		var t := Vector2(J.stock.at[i][0], J.stock.at[i][1])
 		var can := int(Run.meta.ostia) >= sp
-		_shadow(_lbl(_rune_word(st[i]), t + Vector2(-41, J.stock.name), Vector2(82, 20), 17, UiStyle.font_sc, CREAM if can else Color("a3a4aa"), HORIZONTAL_ALIGNMENT_CENTER, words))
+		_shadow(_lbl(_rune_word(st[i]), t + Vector2(-41, J.stock.name), Vector2(82, 20), 17, UiStyle.font_sc, CREAM if can else Color("cbc8bd"), HORIZONTAL_ALIGNMENT_CENTER, words))
 		_price(t + Vector2(0, J.stock.price + 10), sp, can)
 	for i in RUNES.size():
 		var t := Vector2(J.tray.at[i][0], J.tray.at[i][1])
 		var n: int = Run.meta.runes.count(RUNES[i])
 		var nm := _rune_word(RUNES[i])
-		_shadow(_lbl(nm + (" ×%d" % n if n > 1 else ""), t + Vector2(-42, J.tray.name - 1), Vector2(84, 20), 17, UiStyle.font_sc, CREAM if n > 0 else Color("a3a4aa"), HORIZONTAL_ALIGNMENT_CENTER, words))
+		_shadow(_lbl(nm + (" ×%d" % n if n > 1 else ""), t + Vector2(-42, J.tray.name - 1), Vector2(84, 20), 17, UiStyle.font_sc, CREAM if n > 0 else Color("cbc8bd"), HORIZONTAL_ALIGNMENT_CENTER, words))
 		if n > 0:
 			var free: bool = not it.is_empty() and it.get("runes", []).size() < Abbey.sockets(it)
 			_price(t + Vector2(0, J.tray.price + 10), int(Abbey.A.smithy.set.price), free)
@@ -246,7 +246,7 @@ func _price(c: Vector2, n: int, lit: bool) -> void:
 	words.add_child(w)
 
 func _name_col(it: Dictionary, a := 1.0) -> Color:
-	return Color({"C": Color("e2d6be"), "U": Color("a9c3e4"), "R": Color("eccb76")}[Run.C.gear[it.id].rarity], a)
+	return Color({"C": Color("e2d6be"), "U": Color("cde0fb"), "R": Color("eccb76")}[Run.C.gear[it.id].rarity], a)
 
 func _over_head(r: Array, t: String, n: int, at: int, turn: Callable) -> void:
 	var tw: float = UiStyle.font_sc.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
@@ -285,7 +285,7 @@ func _hero(h: Dictionary, i: int, it: Dictionary) -> void:
 	var fits: bool = not g.is_empty() and sel.get("kind", "") == "armoury" and (g.cls == null or g.cls == h.key)
 	var nl := _lbl(h.name, at + Vector2(84, 12), Vector2(J.gear.width - 84, 26), 20, UiStyle.font_sc, Color("ffd890") if on else CREAM, HORIZONTAL_ALIGNMENT_LEFT, words)
 	_shadow(nl)
-	_shadow(_lbl(_hero_line(h), at + Vector2(84, 40), Vector2(J.gear.width - 78, 22), 15, UiStyle.font_it, Color("e0ceac"), HORIZONTAL_ALIGNMENT_LEFT, words))
+	_shadow(_lbl(_hero_line(h), at + Vector2(84, 40), Vector2(J.gear.width - 78, 24), 17, UiStyle.font_it, Color("f0e0c0"), HORIZONTAL_ALIGNMENT_LEFT, words))
 	var b := _spot_button()
 	_aim(b, {"rect": Rect2(at + Vector2(-6, -4), Vector2(J.gear.width + 8, 88)), "tip": "%s\n%s" % [h.name, "Your things go to them. " + Abbey.reason_rule(h)] if on else "Choose %s to give gear to." % h.name, "cb": func(): _pick_hero(id)})
 	b.mouse_entered.connect(func(): nl.add_theme_color_override("font_color", Color("ffd890")); pt.self_modulate = Color(1.18, 1.14, 1.05))

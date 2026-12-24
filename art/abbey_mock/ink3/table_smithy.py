@@ -72,6 +72,11 @@ def build(over=True, things=True, down=1.0):
     for m in S.meshes:       # the anvil and its stump come forward into the bay
         V = m[0].V; lo, hi = V.min(0), V.max(0)
         if near(V) and lo[0] > AX - .55 and hi[0] < AX + .55 and lo[2] > AZ0 - .5 and hi[2] < AZ0 + .5 and .1 < hi[1] < .90: V[:, 2] += DZ
+    near_ = [m for m in S.meshes if near(m[0].V) and .60 < m[0].V[:, 1].min() and m[0].V[:, 1].max() < .90]
+    for m in near_:
+        m[0].T = m[0].V.copy() * 2.4      # forged, not grained
+        o = S.obj[m[1]]
+        if o[1][0] > .2: S.obj[m[1]] = (o[0], tuple(A(o[1]) * (.56, .52, .47)), *o[2:6], .45, *o[7:])      # its face worn and greasy: not the whitest thing here
     S.glows = [g for g in S.glows if not (abs(g[0][0] - AX) < 0.1 and abs(g[0][2] - AZ0) < 0.1)]
     S.lamps = [l for l in S.lamps if not (abs(l['p'][0] - AX) < 0.1 and abs(l['p'][2] - AZ0) < 0.1)]
     # the fire's light on the bench: as it stands over it, the eye grows used to the dark
@@ -203,14 +208,14 @@ def blanket(S):
     """a horse blanket for the armoury: coarse grey wool, a red stripe at each end, scorched"""
     R_ = LAY['rack']['rows']
     e = lambda r: r['at'][0] + 3 * r['cell']
-    ol = [(R_[0]['at'][0] - 12, R_[0]['at'][1] - 12), (e(R_[0]) + 8, R_[0]['at'][1] - 14)]
+    ol = [(R_[0]['at'][0] - 22, R_[0]['at'][1] - 52), (e(R_[0]) + 0, R_[0]['at'][1] - 54)]
     ol += [(e(r) + 14 + (0, 5, -3, 4)[k], r['at'][1] + 80) for k, r in enumerate(R_)]
     ol += [(e(R_[3]) + 20, R_[3]['at'][1] + 166), (R_[3]['at'][0] - 8, R_[3]['at'][1] + 168)]
     ol += [(r['at'][0] - 16 + (0, 4, -4, 2)[k], r['at'][1] + 80) for k, r in reversed(list(enumerate(R_)))]
     o = tk.ragged(P(*ol), .016, .003, 71)
     f = lambda x, z: .0050 * (1 + geo.fbm(np.stack([x * 4, z * 9, 0 * x], -1), 18, 2)) + .007 * np.exp(-((z - (4.13 + .25 * (x - .7))) / .016) ** 2) * np.clip((x - .55) * 6, 0, 1)
     S.add(tk.sheet(o, TOP + .003, .004, f, .018, 6, .003), 'cloth', '#4c4438', '#37302a', (0, 330, 0, .16), shine=.05)
-    y0, y1 = R_[0]['at'][1] - 8, R_[3]['at'][1] + 158
+    y0, y1 = R_[0]['at'][1] - 47, R_[3]['at'][1] + 158
     for r_, yy in ((R_[0], y0), (R_[3], y1)):
         q = P((r_['at'][0] - 8, yy), (e(r_) + 10, yy - 1), (e(r_) + 11, yy + 6), (r_['at'][0] - 9, yy + 7))
         S.add(tk.sheet(tk.ragged(q, .016, .001, 5), TOP + .003, .001, lambda x, z: f(x, z) + .0058, .02, 8), 'cloth', '#6a2a20', '#4a1e18', (0, 330, 0, .1), shine=.04, ink=.5)
@@ -234,9 +239,11 @@ def middle(S):
         c = P(q)[0]
         N.append(lathe([(.0001, .010), (.007, .008), (.009, .004), (.003, .002), (.003, -.004)], 9).rot('z', 8).move(c[0], TOP, c[1]))
     pr.iron(S, add(N), .2)
-    # ---- a scrap of felt under the three stones she will cut, on her own side
-    K = LAY['stock']; (xa, y), (xb, _) = K['at'][0], K['at'][-1]
-    q = tk.ragged(P((xa - 36, y - 26), (xb + 34, y - 28), (xb + 40, y + 20), ((xa + xb) / 2, y + 23), (xa - 40, y + 20)), .016, .003, 101)
+    # ---- a board let in across the bay before her apron, on her side of the anvil: on it a scrap of felt and the three stones she will cut
+    K = LAY['stock']; z0, z1 = K['board']; bd = box(B0 + .003, B1 - .003, TOP - .030, TOP - .001, z0, z1, .006, (16, 2, 6), .004, 12, 5); pr.wood(S, bd, ('#6a4a2c', '#4c3622'), .45, .9, worn=.4, shadow=False)      # it throws no shadow: her boots stand in the lantern's light
+    pr.iron(S, add([rbox(.030, .010, z1 - z0 + .014, .003, (2, 1, 4), .001, 5 + s_).move(x, TOP + .003, (z0 + z1) / 2) for s_, x in enumerate((B0 + .004, B1 - .004))] + [ball(.0055, .004, .0055, 8).move(x, TOP + .009, z) for x in (B0 + .004, B1 - .004) for z in (z0 + .03, z1 - .03)]), .25, shadow=False)
+    (xa, y), (xb, _) = K['at'][0], K['at'][-1]
+    q = tk.ragged(P((xa - 46, y - 20), (xb + 44, y - 22), (xb + 50, y + 22), ((xa + xb) / 2, y + 25), (xa - 50, y + 22)), .016, .003, 101)
     S.add(tk.sheet(q, TOP + .001, .003, None, .03, 9, .003), 'cloth', '#3c2a22', '#2a1c17', (0, 420, 0, .1), shine=.04)
 
 
@@ -330,10 +337,12 @@ def tool(k):
         g = lambda m: m.rot('z', 90).rot('y', 3).move(q[0], TOP + .023 + up, q[1])
         b.wood(g(a), ('#8a6a44', '#5c452a'), 2, .7); b.iron(g(h), 0, ('#6c707c', '#4e3022'), .6); to = (T[k][0] + 112, T[k][1] + 32, .034)
     elif k == 'socket':
-        q0, q1 = c(6, 44), c(118, 22); d = q1 - q0
-        b.iron(add([tube([(q0[0], TOP + .012, q0[1]), (q0[0] + d[0] * .55, TOP + .012, q0[1] + d[1] * .55), (q0[0] + d[0], TOP + .011, q0[1] + d[1])], [.0135, .0125, .0042], 10), ball(.016, .012, .015, 12).move(q0[0], TOP + .0135, q0[1])]), .04, ('#666a76', '#5a3626'), .5)
-        q0, q1 = c(12, 14), c(112, 46); d = q1 - q0
-        b.iron(sweep([(q0[0], TOP + .034, q0[1]), (q0[0] + d[0] * .5, TOP + .030, q0[1] + d[1] * .5), (q0[0] + d[0], TOP + .010, q0[1] + d[1])], [(-1, -1), (1, -1), (1, 1), (-1, 1)], [(.011, .010), (.010, .009), (.014, .0025)], up=(0, 1, 0)), .1, ('#565a66', '#5a3626'), .4); to = (T[k][0] + 96, T[k][1] + 34, .024)
+        # a cold chisel, its edge ground bright and its head beaten over, and a square punch lying beside it
+        q0, q1 = c(2, 24), c(116, 14); d = q1 - q0; L_ = np.linalg.norm(d); g = lambda m, q0=q0, d=d: m.rot('y', -np.degrees(np.arctan2(d[1], d[0]))).move(q0[0], TOP, q0[1]); oc = [(np.cos(a), np.sin(a)) for a in np.radians(np.arange(22.5, 382, 45))]; I = ('#555966', '#5a3626')
+        b.iron(g(sweep([(.012, .015, 0), (L_ * .60, .015, 0), (L_ * .74, .013, 0)], oc, [(.0135, .0135), (.0135, .0135), (.0160, .0105)], up=(0, 1, 0))), .10, I, .4); b.steel(g(sweep([(L_ * .74, .013, 0), (L_ * .88, .010, 0), (L_ * .97, .0075, 0)], [(-1, -1), (1, -1), (1, 1), (-1, 1)], [(.0150, .0100), (.0205, .0055), (.0225, .0010)], up=(0, 1, 0))), 0, ('#c6ccd6', '#8a8e98'))
+        m = ball(.0070, .0175, .0185, 13, .0026, 4).move(.008, .0165, 0); b.steel(g(m), .05, ('#9aa0ac', '#6a4a38'))
+        q0, q1 = c(16, 48), c(98, 43); d = q1 - q0; L_ = np.linalg.norm(d); g = lambda m, q0=q0, d=d: m.rot('y', -np.degrees(np.arctan2(d[1], d[0]))).move(q0[0], TOP, q0[1]); sq = [(-1, -1), (1, -1), (1, 1), (-1, 1)]
+        b.iron(g(sweep([(.006, .0125, 0), (L_ * .62, .0125, 0), (L_ * .95, .0075, 0)], sq, [(.0110, .0110), (.0110, .0110), (.0050, .0050)], up=(0, 1, 0))), .16, I, .4); b.steel(g(ball(.0050, .0135, .0140, 11, .0018, 6).move(.004, .0130, 0)), .05, ('#9aa0ac', '#6a4a38')); to = (T[k][0] + 74, T[k][1] + 24, .030)
     elif k == 'strip':
         q = c(46, 33); m = rs.tongs(.150, .070, 'bow', 4).rot('x', 90).rot('y', -88).scale(1.0).move(q[0], TOP + .012 + up, q[1]); b.iron(m, .06, ('#5a5e6a', '#5a3626'), .3); to = (T[k][0] + 118, T[k][1] + 24, .016)
     else:
@@ -394,8 +403,8 @@ def hild(S, down=1.0):
         for a in (-.5, .1, .7): grow(.46, a, (r.random() - .5) * .2, 7, .0017)
         S.add(add(L), 'plain', '#dcb8a2', ink=0, shine=.1, shadow=False)
     # her right (our left) on the corner of the hide, her left (our right) between the anvil and her till: her weight on both, and she looks at what you have brought
-    arm(P(tuple(LAY['hands'][0]))[0], (-.16, -1), False, 5, curl=.28, spread=1.15)
-    arm(P(tuple(LAY['hands'][1]))[0], (.10, -1), True, 6, curl=.52, spread=.9)
+    z = P(tuple(LAY['hands'][0]))[0][1]; arm((B0 - .070, z), (-.10, -1), False, 5, curl=.30, spread=1.1, hook=True, grime=1.0, burn=(.016, .0345, .046))      # the thumb hooked over the bench's edge
+    arm(P(tuple(LAY['hands'][1]))[0], (.10, -1), True, 6, curl=.55, spread=.9, grime=.9)
     def ap(u, v):
         x = AX + .03 + (u - .5) * np.interp(v, [0, .25, 1], [.44, .60, .72])
         z = 4.90 - .10 * np.cos((u - .5) * 2.6) + .022 * np.sin(u * 15 + 1) * np.clip(v * 1.5, 0, 1) + .014 * np.sin(u * 7 + v * 4)
