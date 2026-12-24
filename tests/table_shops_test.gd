@@ -379,9 +379,9 @@ func _do_scriptorium() -> void:
 	await fr()
 	var a := _all()
 	ok(_whole(), "nothing written is cut off")
-	ok((P as TableScriptorium).more and await press_tip("over the leaf") and (P as TableScriptorium).over and _all() != a and await press_tip("Turn back") and _all() == a, "a long page goes on over the leaf, and back")
+	ok((P as TableScriptorium).more and await press_tip("The rest of what") and (P as TableScriptorium).over and _all() != a and await press_tip("first part of it") and _all() == a, "a long account has a second part, and back")
 	var last: Dictionary = Data.ENEMIES.burning_lung.phases.back()
-	await press_tip("over the leaf")
+	await press_tip("The rest of what")
 	ok(_all().contains(String(last.text).left(30)) and _whole(), "to the last of its phases")
 	var long := []
 	for k in Data.ENEMIES:
@@ -464,7 +464,7 @@ func _do_infirmarium() -> void:
 	var A: Dictionary = Abbey.A.infirmarium
 	var id := int(h.id)
 	ok(count("patient:") == 7 and count("own:") >= 7 and P.pieces.filter(func(p): return p.place == "theirs").size() == 1, "seven patients to a page, each with their own thing, the chosen one's on the sheet")
-	ok(String(P.pieces.filter(func(p): return String(p.key).begins_with("patient:"))[0].key) == "patient:%d" % id, "the worst off lies first")
+	ok(String(P.pieces.filter(func(p): return String(p.key).begins_with("patient:"))[0].key) == "patient:%d" % id and P.sel_hero == id, "the worst off lies first, their sheet laid out")
 	ok(await press("patient:%d" % int(d.roster[1].id)) and P.sel_hero == int(d.roster[1].id) and words().contains("Stress  40 / 200") and words().contains("No injuries"), "a press on a slip lays that patient's sheet out")
 	ok(P.pieces.any(func(p): return p.key == "own:%d" % int(d.roster[1].id) and p.place == "theirs") and P.pieces.any(func(p): return p.key == "own:%d" % id and p.place == "own"), "and their thing on it; the other goes back to its slip")
 	ok(not await press("remedy:dread") and not await press("remedy:mend"), "what they do not need cannot be bought")

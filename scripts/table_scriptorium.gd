@@ -3,14 +3,14 @@ extends TableView
 ## Brother Lucan's writing desk. The Codex lies open on the slope, a giant of a book: at the left what there is to read, at the right what was chosen.
 ## A leather tongue at the fore-edge opens each of its parts; those turned past lie at the left, as in any book. A lifted corner turns to more of a list.
 ## Where there is something to be done (a study, a tip to hear again) a slip of paper lies on the page. The Album lies shut beside it.
-## Everything the panel did (ShopPanel._codex_*) is done here, in larger letters and without anything to scroll: a long page goes on over the leaf.
+## Everything the panel did (ShopPanel._codex_*) is done here, in larger letters and without anything to scroll: a long account has a second part.
 
 const PARTS := [["bestiary", "Bestiary"], ["ledger", "Ledger"], ["worlds", "The Worlds"], ["truth", "The Truth"], ["chronicle", "Chronicle"], ["lessons", "Tips"]]
 const KINDS := {"foe": "foe", "elite": "elite", "boss": "ruler"}
 const TOOLED := Color("f3d9a0")
 
-var over := false            # the right-hand page is turned to its second leaf
-var more := false            # there is a second leaf
+var over := false            # the right-hand page shows the second part of a long account
+var more := false            # there is a second part
 var pages_n := 1             # how many leaves the list runs to, and the one that is open
 var page_at := 0
 var per := 14
@@ -106,8 +106,11 @@ func _turn_list(d: int) -> void:
 		return
 	_turn(func(): page = (page_at + d) * per, d)
 
+## A long account has two parts; the list beside it stays, so no leaf is turned.
 func _turn_over() -> void:
-	_turn(func(): over = not over, -1 if over else 1)
+	Sfx.play("ui.toggle")
+	over = not over
+	refresh()
 
 ## A leaf is taken by its edge and laid over; `what` changes the page meanwhile.
 func _turn(what: Callable, d: int) -> void:
@@ -190,7 +193,7 @@ func _prose(text: String, r: Rect2, fs: int, col := INK) -> RichTextLabel:
 	l.add_theme_constant_override("line_separation", 1)
 	return l
 
-## Paragraphs set into `r`; what does not go in stands on the leaf's other side (`r2`), and a hand at the foot shows the way there.
+## Paragraphs set into `r`; what does not go in is its second part (`r2`, the whole page), and a hand at the foot shows the way there.
 func _flow(paras: Array, r: Rect2, r2: Rect2, fs: int, big := 0) -> void:
 	var l := _prose("\n".join(paras), r2 if over else r, fs)
 	while not over and fs < big and _tall_at(l, paras, fs + 1) <= r.size.y:      # a short page is written larger
@@ -234,10 +237,10 @@ func _overleaf(y: float) -> void:
 		return
 	var r := _rp()
 	var b := Button.new()
-	b.text = "back over the leaf" if over else "on the other side"
+	b.text = "from the beginning" if over else "it goes on"
 	b.add_theme_font_size_override("font_size", 20)
 	b.focus_mode = Control.FOCUS_NONE
-	b.tooltip_text = "Turn back." if over else "It goes on over the leaf."
+	b.tooltip_text = "Back to the first part of it." if over else "The rest of what is written of it."
 	b.size = Vector2(230, 36)
 	b.position = Vector2(r[0] if over else r[0] + r[2] - 230, y)
 	Ink.link(b, true, false, not over)

@@ -9,7 +9,7 @@ import table_shop as ts, table_kit as tk, table_folk as fk, room_scriptorium as 
 from table_shop import kit, drop
 RM.TRAV = os.path.join(ts.HERE, 'folk/seated')      # the two brothers at the carrels (tools/art/keepers_dense.py --draw-only ky_traveller4 ...): they are only in rooms' pictures
 NAME = 'scriptorium'; T = ts.Table(NAME); LAY = T.lay; SL = LAY['slope']
-KEEPER = dict(p=(-.36, 0, 4.42), ppm=325, flip=False, over=['forearm_f', 'hand_f', 'knife', 'forearm_n', 'hand_n']); LAMPS = [(RM.CORONA, 1.3), ((-.1, 2.3, 3.7), 1.0), ((-.85, 1.2, 3.95), .4)]
+KEEPER = dict(p=(-.36, 0, 4.42), ppm=325, flip=False, over=['forearm_f', 'hand_f', 'knife', 'forearm_n', 'hand_n']); LAMPS = [(RM.CORONA, 1.3), ((-.1, 2.3, 3.7), .45), ((-.85, 1.2, 3.95), .22)]
 HIDE = ['00_desk']                 # the little desk he has in the yard's drawing: here he stands at this one
 SWAP = .68; X0, X1 = -1.08, 1.08
 _a = np.radians(SL['deg']); U, N_, V_ = A((1., 0, 0)), A((0, np.cos(_a), -np.sin(_a))), A((0, np.sin(_a), np.cos(_a))); O = A((0, SL['y0'], SL['z0'])); LEN = SL['len']
