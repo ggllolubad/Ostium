@@ -6,4 +6,13 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd maps-d cd tools/art/maps && (python3 build.py 2.4 baths & python3 build.py 2.4 coast & python3 build.py 2.4 hive & wait)
+cmd card-0 python3 tools/art/stage_card.py barrow_boss barrow_hall barrow_mound barrow_tomb baths_boss baths_cistern baths_furnace
+cmd card-1 python3 tools/art/stage_card.py baths_pool belfry brine_grotto coast_boss coast_cliffs coast_cove coast_light
+cmd card-2 python3 tools/art/stage_card.py crypt_stair crypt_vault fleet_boss fleet_deck fleet_hold fleet_ice foundry_boss
+cmd card-3 python3 tools/art/stage_card.py foundry_floor foundry_mould foundry_roof garden_boss garden_grove garden_heart garden_hedge
+cmd card-4 python3 tools/art/stage_card.py garden_walk hive_boss hive_brood hive_comb hive_road hive_spires mire_bog
+cmd card-5 python3 tools/art/stage_card.py mire_boss mire_drown mire_hut nave ossuary pits_boss pits_chapel
+cmd card-6 python3 tools/art/stage_card.py pits_shaft pits_vent pyre_boss pyre_crypt pyre_nave pyre_stake rime_boss
+cmd card-7 python3 tools/art/stage_card.py rime_breach rime_crevasse rime_glacier rime_hall silence_boss silence_camp silence_rift
+cmd card-8 python3 tools/art/stage_card.py silence_shrine silence_tundra sky_boss sky_choir sky_gate sky_ruins sky_throne
+cmd card-9 python3 tools/art/stage_card.py spire_boss spire_dome spire_orrery spire_stair spire_top stair throne
