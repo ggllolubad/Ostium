@@ -77,7 +77,7 @@ function moleCatcher() {
   // =========== the near arm: sleeve rolled over the elbow, forearm bare, the hand shut on the haft
   GB.elbowSleeve(f, SN, EN, lerp(EN, WN, 0.42), [34, 31, 27, 26, 25], sh, ['upperarm_n', 'forearm_n']);
   f.bone('forearm_n'); { const R = rib([lerp(EN, WN, 0.18), lerp(EN, WN, 0.56), WN], [23, 20, 14], 6), p = R.band(0, 1, 1, -1); f.part(p, D.flesh(f, skin, { inkW: 1.9, inkHeavy: 3.8, maxShade: 10 })); clipDraw(f, p, () => { D.plane(f, R.band(0, 1, 0.3, 1.2, 6), skin.dd, 0.38); for (const v of [-0.4, 0.05]) f.stroke([R.on(0.24, v), R.on(0.66, v * 0.8), R.on(1, v * 0.5)], 2.8, skin.dd, { op: 0.55 }); for (let i = 0; i < 4; i++) f.stroke([R.on(0.4 + i * 0.1, -0.7), R.on(0.44 + i * 0.1, -0.2)], 2, '#8f3f38', { op: 0.65 }); }); const c = R.band(0, 0.2, 1.36, -1.36, 4); f.part(c, CO(sh, { maxShade: 6 })); T2.fold(f, [R.on(0.03, 1.2), R.on(0.12, 0), R.on(0.04, -1.2)], 6, sh.c); }
-  f.bone('hand_n'); GB.grip(f, hu(502), Math.PI / 2 + 0.07, WN, 52, Object.assign({ warm: '#a0605a' }, skin), { ts: -1 });
+  f.bone('hand_n'); H5.re(f, () => GB.grip(f, hu(502), Math.PI / 2 + 0.07, WN, 52, Object.assign({ warm: '#a0605a' }, skin), { ts: -1 }), () => H5.close(f, hu(502), Math.PI / 2 + 0.07, WN, 48, skin, { side: 'n', E: EN }));
   return tidy(f);
 }
 module.exports = { build: moleCatcher, heroes: [{ key: 'mole_catcher', name: 'Mole Catcher', tier: 'human', w: W, h: H, flip: true, build: moleCatcher }] };

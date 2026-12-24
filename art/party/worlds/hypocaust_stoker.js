@@ -82,7 +82,7 @@ function hypocaustStoker() {
   // ================================================================ near arm
   limb2(f, SN, EN, WN, [52, 46, 32, 36, 21], sk, ['upperarm_n', 'forearm_n'], { after: sooty });
   f.bone('upperarm_n'); peel(f, lp(SN, EN, 0.3, 14), lp(SN, EN, 0.3, -12), 30, sk); 
-  f.bone('hand_n'); H5.re(f, () => fist(f, G1, ax, WN, 40, hand0, { view: 'back', r: 7, thumbSide: 1, ww: 0.3 }), () => H5.close(f, G1, ax, WN, 40, hand0, { side: 'n', E: EN, v: [0, 1] }));
+  f.bone('hand_n'); H5.re(f, () => fist(f, G1, ax, WN, 40, hand0, { view: 'back', r: 7, thumbSide: 1, ww: 0.3 }), () => H5.close(f, G1, ax, WN, 40, hand0, { side: 'n', E: EN, v: [0, 1], tilt: 1.12, free: 0.2 }));
   return f;
 }
 module.exports = { hypocaustStoker, heroes: [{ key: 'hypocaust_stoker', name: 'Hypocaust Stoker', tier: 'human', w: 760, h: 820, flip: true, build: hypocaustStoker }] };
