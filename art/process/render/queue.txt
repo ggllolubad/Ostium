@@ -5,25 +5,9 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    look events <id>...   an event as the player sees it    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-look events cocooned_knight bog_offering eel_nest coast_false_light fleet_paymaster starving_survivor
-event rime_hanging_climber
-event barrow_paid_mourner
-event abandoned_anvil
-event baths_anointing_room
-event baths_scalding_font
-event canary_cage
-event confession_fire
-event drowned_chapel
-event fairy_ring
-event fleet_loaded_gun
-event foundry_shift_bell
-event lightning_rod
-event mire_hags_washing
-event mire_punt
-event pyre_ash_reader
-event pyre_unfinished_saint
-event rime_meltwater_font
-event steam_vent
-event storm_capacitor
-event unburnt_relic
-event wreck_hold
+figures --px 1.5 ships_surgeon ship_breaker the_swollen
+figures --px 1.5 tithe_reeve galley_cook mead_bearer
+figures --px 1.5 riven_jarl jotun_thane
+figures --px 1.5 simmering_matron rat_king
+figures --px 2.5 powder_monkey rime_gulls
+figures --px 1.5 deck_hand frozen_whaler sailmaker
