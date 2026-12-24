@@ -57,6 +57,13 @@ def dump(name,d,keep=()):
             L.append(f' {json.dumps(a)}: {{{h}, "keys": [\n'+',\n'.join('  '+json.dumps(x) for x in v['keys'])+'\n ]}')
         else:L.append(f' {json.dumps(a)}: {json.dumps(v)}')
     open(p,'w',newline='\n').write('{\n'+',\n'.join(L)+'\n}\n');json.load(open(p))
+    late(name)
+def late(name):
+    """a later correction of the same set (tools/anim/pose_fixes_*.py) goes on top again"""
+    import glob,re,subprocess,sys
+    A=os.path.join(ROOT,'tools','anim')
+    for f in sorted(glob.glob(os.path.join(A,'pose_fixes_*.py'))):
+        if re.search(rf'"{name}"',open(f,encoding='utf-8').read()):subprocess.run([sys.executable,f,name],cwd=A,check=True,stdout=subprocess.DEVNULL)
 R='rest'
 import math
 def rig(key):return json.load(open(os.path.join(ROOT,'data','rigs_li',key+'.json')))

@@ -1,43 +1,658 @@
 {
  "base": "foe_coil",
- "strike": {"dur": 0.72, "fx": "melee", "still": 0.9, "plant": true, "impact": 0.5, "keys": [
-  {"t": 0.36, "e": "out", "off": [-10, 0], "b": {"neck": -7, "head": -8}},
-  {"t": 0.5, "e": "snap", "off": [30, 0], "b": {"neck": 8, "head": 9}},
-  {"t": 0.76, "e": "out", "off": [20, 0], "b": {"neck": 4.8, "head": 5.4}}
- ]},
- "heavy": {"dur": 0.98, "fx": "melee", "still": 0.9, "plant": true, "impact": 0.6, "keys": [
-  {"t": 0.36, "e": "out", "off": [-14, 0], "b": {"neck": -9.1, "head": -10.4}},
-  {"t": 0.46, "e": "io", "off": [-14, 0], "b": {"neck": -9.8, "head": -11.2}},
-  {"t": 0.6, "e": "snap", "off": [34, 0], "b": {"neck": 10.8, "head": 12.2}},
-  {"t": 0.8, "e": "out", "off": [24, 0], "b": {"neck": 6.5, "head": 7.3}}
- ]},
- "sweep": {"dur": 0.98, "fx": "melee", "still": 0.9, "plant": true, "impact": 0.56, "keys": [
-  {"t": 0.36, "e": "out", "off": [-10, 0], "b": {"neck": -7, "head": -8}},
-  {"t": 0.56, "e": "snap", "off": [30, 0], "b": {"neck": 8, "head": 9}},
-  {"t": 0.8, "e": "out", "off": [20, 0], "b": {"neck": 4.8, "head": 5.4}}
- ]},
- "hex": {"dur": 1, "fx": "hex", "still": 0.9, "plant": true, "release": 0.5, "impact": 0.5, "keys": [
-  {"t": 0.36, "e": "out", "b": {"neck": -6.3, "head": -7.2}},
-  {"t": 0.7, "e": "io", "b": {"neck": -6.3, "head": -7.2}}
- ]},
- "guard": {"dur": 0.8, "fx": "ward", "still": 0.9, "plant": true, "impact": 0.32, "keys": [
-  {"t": 0.32, "e": "io", "off": [-10, 0], "sq": 0.98, "b": {"neck": 4, "head": 4.5}},
-  {"t": 0.74, "e": "io", "off": [-8, 0], "sq": 0.98, "b": {"neck": 4, "head": 4.5}}
- ]},
- "protect": {"dur": 0.8, "fx": "ward", "still": 0.9, "plant": true, "impact": 0.32, "keys": [
-  {"t": 0.32, "e": "io", "off": [-10, 0], "sq": 0.98, "b": {"neck": 4, "head": 4.5}},
-  {"t": 0.74, "e": "io", "off": [-8, 0], "sq": 0.98, "b": {"neck": 4, "head": 4.5}}
- ]},
- "rouse": {"dur": 1, "fx": "buff", "still": 0.9, "plant": true, "impact": 0.45, "keys": [
-  {"t": 0.4, "e": "out", "b": {"neck": -7.7, "head": -8.8}},
-  {"t": 0.7, "e": "io", "b": {"neck": -7.7, "head": -8.8}}
- ]},
- "death": {"dur": 1.6, "hold": true, "still": 1, "keys": [
-  {"t": 0.13, "e": "snap", "off": [-8, 0], "b": {"chest": -4, "neck": -5, "head": -12}},
-  {"t": 0.3, "e": "io", "b": {"chest": 6, "neck": 2, "head": 4, "flipper_fn": -6, "flipper_ff": -6}},
-  {"t": 0.62, "e": "in", "sq": 0.96, "b": {"body": 5, "chest": 12, "neck": 27, "head": 20, "flipper_fn": -30, "flipper_ff": -40, "flipper_fn_2": 4, "tail": -8}, "s": {"flipper_ff": [6, -22], "flipper_fn": [6, -16], "body": [0, 10]}},
-  {"t": 0.69, "e": "out", "sq": 0.98, "b": {"body": 4.65, "chest": 11.16, "neck": 25.11, "head": 18.6, "flipper_fn": -27.9, "flipper_ff": -37.2, "flipper_fn_2": 3.72, "tail": -7.44}, "s": {"flipper_ff": [5.58, -20.46], "flipper_fn": [5.58, -14.88], "body": [0, 9.3]}},
-  {"t": 0.77, "e": "in", "sq": 0.96, "b": {"body": 5, "chest": 12, "neck": 27, "head": 20, "flipper_fn": -30, "flipper_ff": -40, "flipper_fn_2": 4, "tail": -8}, "s": {"flipper_ff": [6, -22], "flipper_fn": [6, -16], "body": [0, 10]}},
-  {"t": 1, "e": "io", "sq": 0.95, "b": {"body": 5.1, "chest": 12.24, "neck": 27.54, "head": 25.5, "flipper_fn": -30.6, "flipper_ff": -40.8, "flipper_fn_2": 4.08, "tail": -8.16}, "s": {"flipper_ff": [6.12, -22.44], "flipper_fn": [6.12, -16.32], "body": [0, 10.2]}}
- ]}
+ "strike": {
+  "dur": 0.72,
+  "keys": [
+   {
+    "t": 0.34,
+    "e": "out",
+    "off": [
+     -12,
+     0
+    ],
+    "b": {
+     "body": -2.0,
+     "chest": -9.0,
+     "neck": -7.0,
+     "head": -9.1,
+     "flipper_fn": 11.0,
+     "flipper_ff": 11.0
+    },
+    "s": {
+     "chest": [
+      -8,
+      0
+     ],
+     "flipper_fn": [
+      0,
+      0
+     ],
+     "flipper_ff": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "snap",
+    "off": [
+     34,
+     0
+    ],
+    "b": {
+     "body": 2.0,
+     "chest": 9.0,
+     "neck": 7.0,
+     "head": 7.0,
+     "flipper_fn": -11.0,
+     "flipper_ff": -11.0
+    },
+    "s": {
+     "chest": [
+      14,
+      4
+     ],
+     "flipper_fn": [
+      0,
+      -24.0
+     ],
+     "flipper_ff": [
+      0,
+      -24.0
+     ]
+    }
+   },
+   {
+    "t": 0.76,
+    "e": "out",
+    "off": [
+     22,
+     0
+    ],
+    "b": {
+     "body": 1.2,
+     "chest": 5.3999999999999995,
+     "neck": 4.2,
+     "head": 4.2,
+     "flipper_fn": -6.6,
+     "flipper_ff": -6.6
+    },
+    "s": {
+     "chest": [
+      8,
+      2
+     ],
+     "flipper_fn": [
+      0,
+      -14.0
+     ],
+     "flipper_ff": [
+      0,
+      -14.0
+     ]
+    }
+   }
+  ],
+  "plant": true,
+  "still": 0.88,
+  "impact": 0.5,
+  "fx": "melee"
+ },
+ "heavy": {
+  "dur": 0.98,
+  "keys": [
+   {
+    "t": 0.34,
+    "e": "out",
+    "off": [
+     -16,
+     0
+    ],
+    "b": {
+     "body": -3.0,
+     "chest": -13.5,
+     "neck": -10.5,
+     "head": -12.6,
+     "flipper_fn": 16.5,
+     "flipper_ff": 16.5
+    },
+    "s": {
+     "chest": [
+      -12,
+      0
+     ],
+     "flipper_fn": [
+      0,
+      0
+     ],
+     "flipper_ff": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.46,
+    "e": "io",
+    "off": [
+     -16,
+     0
+    ],
+    "b": {
+     "body": -3.4,
+     "chest": -15.299999999999999,
+     "neck": -11.9,
+     "head": -14.28,
+     "flipper_fn": 18.7,
+     "flipper_ff": 18.7
+    },
+    "s": {
+     "chest": [
+      -14,
+      0
+     ],
+     "flipper_fn": [
+      0,
+      0
+     ],
+     "flipper_ff": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "snap",
+    "off": [
+     46,
+     0
+    ],
+    "b": {
+     "body": 2.7,
+     "chest": 12.15,
+     "neck": 9.450000000000001,
+     "head": 8.505,
+     "flipper_fn": -14.850000000000001,
+     "flipper_ff": -14.850000000000001
+    },
+    "s": {
+     "chest": [
+      20,
+      8
+     ],
+     "flipper_fn": [
+      0,
+      -35.0
+     ],
+     "flipper_ff": [
+      0,
+      -35.0
+     ]
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "off": [
+     32,
+     0
+    ],
+    "b": {
+     "body": 1.6,
+     "chest": 7.2,
+     "neck": 5.6000000000000005,
+     "head": 5.6000000000000005,
+     "flipper_fn": -8.8,
+     "flipper_ff": -8.8
+    },
+    "s": {
+     "chest": [
+      12,
+      4
+     ],
+     "flipper_fn": [
+      0,
+      -20.0
+     ],
+     "flipper_ff": [
+      0,
+      -20.0
+     ]
+    }
+   }
+  ],
+  "plant": true,
+  "still": 0.88,
+  "impact": 0.6,
+  "fx": "melee"
+ },
+ "sweep": {
+  "dur": 0.98,
+  "keys": [
+   {
+    "t": 0.36,
+    "e": "out",
+    "off": [
+     -12,
+     0
+    ],
+    "b": {
+     "body": -2.2,
+     "chest": -9.9,
+     "neck": -7.700000000000001,
+     "head": -12.320000000000002,
+     "flipper_fn": 12.100000000000001,
+     "flipper_ff": 12.100000000000001
+    },
+    "s": {
+     "chest": [
+      -10,
+      0
+     ],
+     "flipper_fn": [
+      0,
+      0
+     ],
+     "flipper_ff": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.56,
+    "e": "snap",
+    "off": [
+     38,
+     0
+    ],
+    "b": {
+     "body": 2.0,
+     "chest": 9.0,
+     "neck": 7.0,
+     "head": 9.1,
+     "flipper_fn": -11.0,
+     "flipper_ff": -11.0
+    },
+    "s": {
+     "chest": [
+      16,
+      4
+     ],
+     "flipper_fn": [
+      0,
+      -24.0
+     ],
+     "flipper_ff": [
+      0,
+      -24.0
+     ]
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "off": [
+     24,
+     0
+    ],
+    "b": {
+     "body": 1.0,
+     "chest": 4.5,
+     "neck": 3.5,
+     "head": 2.1,
+     "flipper_fn": -5.5,
+     "flipper_ff": -5.5
+    },
+    "s": {
+     "chest": [
+      8,
+      2
+     ],
+     "flipper_fn": [
+      0,
+      -12.0
+     ],
+     "flipper_ff": [
+      0,
+      -12.0
+     ]
+    }
+   }
+  ],
+  "plant": true,
+  "still": 0.88,
+  "impact": 0.56,
+  "fx": "melee"
+ },
+ "hex": {
+  "dur": 1,
+  "fx": "hex",
+  "still": 0.9,
+  "plant": true,
+  "release": 0.5,
+  "impact": 0.5,
+  "keys": [
+   {
+    "t": 0.36,
+    "e": "out",
+    "b": {
+     "neck": -6.3,
+     "head": -7.2
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "io",
+    "b": {
+     "neck": -6.3,
+     "head": -7.2
+    }
+   }
+  ]
+ },
+ "guard": {
+  "dur": 0.8,
+  "fx": "ward",
+  "still": 0.9,
+  "plant": true,
+  "impact": 0.32,
+  "keys": [
+   {
+    "t": 0.32,
+    "e": "io",
+    "off": [
+     -10,
+     0
+    ],
+    "sq": 0.98,
+    "b": {
+     "neck": 4,
+     "head": 4.5
+    }
+   },
+   {
+    "t": 0.74,
+    "e": "io",
+    "off": [
+     -8,
+     0
+    ],
+    "sq": 0.98,
+    "b": {
+     "neck": 4,
+     "head": 4.5
+    }
+   }
+  ]
+ },
+ "protect": {
+  "dur": 0.8,
+  "fx": "ward",
+  "still": 0.9,
+  "plant": true,
+  "impact": 0.32,
+  "keys": [
+   {
+    "t": 0.32,
+    "e": "io",
+    "off": [
+     -10,
+     0
+    ],
+    "sq": 0.98,
+    "b": {
+     "neck": 4,
+     "head": 4.5
+    }
+   },
+   {
+    "t": 0.74,
+    "e": "io",
+    "off": [
+     -8,
+     0
+    ],
+    "sq": 0.98,
+    "b": {
+     "neck": 4,
+     "head": 4.5
+    }
+   }
+  ]
+ },
+ "rouse": {
+  "dur": 1,
+  "fx": "buff",
+  "still": 0.9,
+  "plant": true,
+  "impact": 0.45,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "neck": -7.7,
+     "head": -8.8
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "io",
+    "b": {
+     "neck": -7.7,
+     "head": -8.8
+    }
+   }
+  ]
+ },
+ "death": {
+  "dur": 1.6,
+  "keys": [
+   {
+    "t": 0.13,
+    "e": "snap",
+    "off": [
+     -8,
+     0
+    ],
+    "b": {
+     "body": -1.2,
+     "chest": -5.3999999999999995,
+     "neck": -4.2,
+     "head": -7.5600000000000005,
+     "flipper_fn": 6.6,
+     "flipper_ff": 6.6
+    },
+    "s": {
+     "chest": [
+      0,
+      0
+     ],
+     "flipper_fn": [
+      0,
+      0
+     ],
+     "flipper_ff": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.3,
+    "e": "io",
+    "off": [
+     0,
+     0
+    ],
+    "b": {
+     "body": 0.75,
+     "chest": 5.25,
+     "neck": 3.0,
+     "head": 2.25,
+     "flipper_fn": -7.5,
+     "flipper_ff": -8.5,
+     "flipper_fn_2": 1.5,
+     "tail": -2.0
+    },
+    "s": {
+     "chest": [
+      2.5,
+      7.5
+     ],
+     "flipper_ff": [
+      2.0,
+      -14.375
+     ],
+     "flipper_fn": [
+      2.0,
+      -21.0
+     ]
+    }
+   },
+   {
+    "t": 0.62,
+    "e": "in",
+    "off": [
+     4,
+     0
+    ],
+    "sq": 0.96,
+    "b": {
+     "body": 3.0,
+     "chest": 21.0,
+     "neck": 12.0,
+     "head": 9.0,
+     "flipper_fn": -30.0,
+     "flipper_ff": -34.0,
+     "flipper_fn_2": 6.0,
+     "tail": -8.0
+    },
+    "s": {
+     "chest": [
+      10.0,
+      30.0
+     ],
+     "flipper_ff": [
+      8.0,
+      -20.0
+     ],
+     "flipper_fn": [
+      8.0,
+      -24.0
+     ]
+    }
+   },
+   {
+    "t": 0.69,
+    "e": "out",
+    "off": [
+     4,
+     0
+    ],
+    "sq": 0.98,
+    "b": {
+     "body": 2.79,
+     "chest": 19.53,
+     "neck": 11.16,
+     "head": 8.370000000000001,
+     "flipper_fn": -27.900000000000002,
+     "flipper_ff": -31.62,
+     "flipper_fn_2": 5.58,
+     "tail": -7.44
+    },
+    "s": {
+     "chest": [
+      9.3,
+      27.900000000000002
+     ],
+     "flipper_ff": [
+      7.44,
+      -21.855
+     ],
+     "flipper_fn": [
+      7.44,
+      -27.528
+     ]
+    }
+   },
+   {
+    "t": 0.77,
+    "e": "in",
+    "off": [
+     4,
+     0
+    ],
+    "sq": 0.96,
+    "b": {
+     "body": 3.0,
+     "chest": 21.0,
+     "neck": 12.0,
+     "head": 9.0,
+     "flipper_fn": -30.0,
+     "flipper_ff": -34.0,
+     "flipper_fn_2": 6.0,
+     "tail": -8.0
+    },
+    "s": {
+     "chest": [
+      10.0,
+      30.0
+     ],
+     "flipper_ff": [
+      8.0,
+      -20.0
+     ],
+     "flipper_fn": [
+      8.0,
+      -24.0
+     ]
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "io",
+    "off": [
+     4,
+     0
+    ],
+    "sq": 0.95,
+    "b": {
+     "body": 3.06,
+     "chest": 21.42,
+     "neck": 12.24,
+     "head": 13.26,
+     "flipper_fn": -30.6,
+     "flipper_ff": -34.68,
+     "flipper_fn_2": 6.12,
+     "tail": -8.16
+    },
+    "s": {
+     "chest": [
+      10.2,
+      30.6
+     ],
+     "flipper_ff": [
+      8.16,
+      -20.4
+     ],
+     "flipper_fn": [
+      8.16,
+      -24.48
+     ]
+    }
+   }
+  ],
+  "plant": false,
+  "still": 1.0,
+  "hold": true
+ },
+ "floor_free": [
+  "flipper_fn",
+  "flipper_fn_2",
+  "flipper_ff"
+ ]
 }

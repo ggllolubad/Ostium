@@ -3,6 +3,7 @@
 # what was made better afterwards, in heavy_deaths.py and by hand: left as it is in the file
 LATER={"capstan_gang":["death"],"college_tortoise":["belly","death"],"ice_edge_orca":["death","guard","protect"],"walrus_brute":["death","guard","protect"],"the_broadside":["death"],"the_shrouds":["death"]}
 import json,sys,os
+from dsl import late
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..','data','motions',''); J=lambda k:json.load(open(R+f'foe_{k}.json')); OUT={}
 def K(t,e,pel=None,off=0,lean=0,sq=None,b=None,w=None,o=None,g=None,**x):
     k={'t':t,'e':e}
@@ -136,5 +137,5 @@ for c in ('yard','icicles','haul'):
 for k,d in OUT.items():
     if ONLY and k not in ONLY:continue
     if k in LATER: d.update({c:v for c,v in J(k).items() if c in LATER[k]})
-    json.dump(d,open(R+f'foe_{k}.json','w',newline='\n'),separators=(', ',': '));print(k,end=' ')
+    json.dump(d,open(R+f'foe_{k}.json','w',newline='\n'),separators=(', ',': '));late(k);print(k,end=' ')
 print()
