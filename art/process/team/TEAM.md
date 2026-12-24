@@ -25,6 +25,7 @@
 - Motion sets learned today (notes/motion.md, end): options that keep held things upright, make poles strike with the business end, let things hang plumb with a lag, and the base `foe_grip_twohand`. Anything that hangs needs its own bone.
   A test project needs copies, never links into the work tree. `/home/claude/team/pz.py` poses a foe in seconds.
 - The new fight light (agent `scenelight`) will light figures by the room's measured light and lay their silhouette on the floor: draw what touches the floor clearly, and keep painted glows on figures small.
+- **Nothing drawn or modelled is done until someone other than its maker has graded it blind (Cole, 2026-12-23): maps, things, screens, mockups that go into the game, all of it. A maker's own grade only says it may go to the reviewer.**
 - Independent reviewer: agent `reviewer`. The director sends it your shipped work; its faults come back to you once. Fix what it names, nothing else.
 
 # Ostium art night, 2026-12-22/23: rules for every helper
