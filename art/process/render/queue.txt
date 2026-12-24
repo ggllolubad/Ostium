@@ -5,14 +5,13 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    look events <id>...   an event as the player sees it    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-look rooms barrow_boss barrow_hall barrow_mound barrow_tomb baths_boss baths_cistern baths_furnace
-look rooms baths_pool belfry brine_grotto coast_boss coast_cliffs coast_cove coast_light
-look rooms crypt_stair crypt_vault fleet_boss fleet_deck fleet_hold fleet_ice foundry_boss
-look rooms foundry_floor foundry_mould foundry_roof garden_boss garden_grove garden_heart garden_hedge
-look rooms garden_walk hive_boss hive_brood hive_comb hive_road hive_spires mire_bog
-look rooms mire_boss mire_drown mire_hut nave ossuary pits_boss pits_chapel
-look rooms pits_shaft pits_vent pyre_boss pyre_crypt pyre_nave pyre_stake rime_boss
-look rooms rime_breach rime_crevasse rime_glacier rime_hall silence_boss silence_camp silence_rift
-look rooms silence_shrine silence_tundra sky_boss sky_choir sky_gate sky_ruins sky_throne
-look rooms spire_boss spire_dome spire_orrery spire_stair spire_top stair throne
-look gate as_it_is
+cmd table_still python3 art/abbey_mock/ink3/table_smithy.py still
+cmd table_room python3 art/abbey_mock/ink3/table_smithy.py room
+cmd table_move_a python3 art/abbey_mock/ink3/table_smithy.py move 0 6
+cmd table_move_b python3 art/abbey_mock/ink3/table_smithy.py move 7 13
+cmd table_move_c python3 art/abbey_mock/ink3/table_smithy.py move 14 19
+cmd table_move_d python3 art/abbey_mock/ink3/table_smithy.py move 20 24
+cmd table_things python3 art/abbey_mock/ink3/table_smithy.py things
+cmd table_items_a python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place rack_f,rack_n,tray,stock all
+cmd table_items_b python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place gear_f,gear_n,room_gear all
+cmd table_items_c python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place anvil,room_rack all
