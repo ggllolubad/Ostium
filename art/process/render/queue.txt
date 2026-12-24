@@ -6,17 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-low silence_boss silence_rift
-low belfry rime_glacier
-low baths_boss spire_top
-low coast_light silence_camp
-low silence_tundra silence_shrine
-low garden_walk hive_spires
-low spire_stair spire_dome
-low spire_orrery sky_throne
-low sky_boss garden_grove
-low rime_hall fleet_deck
-low sky_ruins baths_pool
-low hive_boss fleet_ice
-low pyre_stake sky_gate
-low pits_vent pyre_boss
+figures --px 1.5 ship_breaker riven_jarl
+figures --px 2.5 powder_monkey
