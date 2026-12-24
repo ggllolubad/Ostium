@@ -1,7 +1,7 @@
 # The company at rest by the fire
 
 Each hero (9) and each path (27) gets one resting pose for the camp: a rig `rest_<id>` of its own, `<id>` being the standing figure's rig key (`rest_bulwark`, `rest_hexweaver__doomsayer`).
-Drawn so far: `bulwark`, `hexweaver`, `vessel`. The other 33 are listed at the end. Mark to reach: A- by `art/process/GRADING.md`, given by a separate reviewer.
+Drawn so far (first half): `bulwark` and `hexweaver` with their three paths each, `vessel`. State of both halves: `art/process/handover/resting_poses.md`. All poses are listed at the end. Mark to reach: A- by `art/process/GRADING.md`, given by a separate reviewer.
 
 What is asked: true resting. Weary, dignified, not cute. Weight sits, cloth lies, hands do something of their own quietly. The design, colours, face and gear are exactly those of the
 standing figure. A face the design hides (helm, sack, mask, hood, blindfold) stays hidden.
@@ -127,12 +127,12 @@ outline and hands. Percent: height against standing.
 | `pursuivant__arbalester` | on the pack-board laid flat, knees high, crossbow over them (58 %) | runs thumb and finger along the string from end to end |
 | `pursuivant__inquisitor` | upright on a black pack, knees together, long coat closed over it, hat square (76 %) | reads the small book from the belt, its chain hanging; a thumb turns the leaf |
 | `pursuivant__pyrewarden` | on one knee right at the fire, the scorched board still on the back (62 %) | blows on the lit match held in cupped gloves; the censer stands before them |
-| `bulwark__ironwarden` | on the pack under the fur, which falls round it to the ground; the icy door flat, feet on it (72 %) | palms to the fire, the rime on the knuckles wet |
-| `bulwark__last_bastion` | on the ground, the roped door aslant behind them on their pack, arrows still in the back, the banner on the back as in the fight (55 %, the banner higher) | one hand lies open on the ground, the other in the lap on the mace |
-| `bulwark__thornguard` | bent far forward on the pack, the sack almost on the knees, iron ball beside the foot, chain slack in a curve (62 %) | holds one link of the chain and turns it |
+| `bulwark__ironwarden` | on the pack under the fur, which falls round it to the ground; the icy door flat under pack and feet, the mace against the lap (72 %) | palms to the fire, the rime on the knuckles wet |
+| `bulwark__last_bastion` | on the ground, back against the pack, the roped door on its long side behind them as a wall, arrows still in the back, the banner on the back as in the fight (55 %, the banner higher) | one hand lies open on the ground, the other in the lap on the mace |
+| `bulwark__thornguard` | bent far forward on the pack, the spiked door leaning on it behind, the stone beside the foot, the mace put down before the pack, chain slack in a curve (62 %) | holds one link of the chain and turns it |
 | `hexweaver__doomsayer` | on the ground, small under the long black veil: a cone, with only face, hands and toes out (48 %, the staff higher, in the crook of the arm) | polishes the hand bell with a corner of the veil and never lets it ring |
-| `hexweaver__mirrorhex` | on the ground, both legs to one side, green skirt spread in a fan (55 %) | tilts the hand mirror until it throws the fire on their own face |
-| `hexweaver__pactbound` | on the ground, cross-legged, back bent, the forked branch with its dolls on the back (55 %, the branch higher) | presses the headcloth's end on the cut forearm; the knife lies in the lap |
+| `hexweaver__mirrorhex` | on the ground, both legs to one side, green skirt spread in a fan, the shard buckler leaning on the knee (55 %) | tilts the hand mirror until it throws the fire on their own face |
+| `hexweaver__pactbound` | on the ground, cross-legged, back bent, the forked branch with its dolls on the back (55 %, the branch higher) | draws the bandage tight again round the cut forearm; the knife lies in the lap, the poppet behind |
 | `vessel__hearth` | sat back on one hip, the wide mantle opened out on the ground to one side, room for somebody under it (60 %) | one hand holds the mantle's edge up; the other palm down, still |
 | `vessel__mouth` | cross-legged, the lettered scroll run out over the knees and on along the ground (58 %) | a finger follows the line, the lips just parted |
 | `vessel__whole` | knelt upright, not on the heels, mantle over one arm, the beam with its two pans laid on the ground before them (74 %) | sets one pan straight with a finger and waits |

@@ -175,9 +175,10 @@ function mirrorhex() {
 function pactbound() {
   const sd = 7303, f = begin(sd), W = [240, 714], body = { at: Z0.W, to: W, turn: 9 }, H = RA.from(f, path('pactbound'), body), nk = H.P(Z0.NK), head = { at: Z0.NK, to: nk, turn: 20 }, green = '#2b372f', gl = '#6f8068', linen = '#b2a88e', ll = '#e6dcc2';
   const J = { P: [240, 748], W, NK: nk, SN: H.P(Z0.SN), SF: H.P(Z0.SF), HN: [236, 750], KN: [332, 742], AN: [444, 766], HF: [276, 744], KF: [374, 714], AF: [330, 772], EN: [288, 676], WN: [400, 656], EF: [420, 676], WF: [444, 604] };
-  joints(f, J); f.joint('bandage', lerp(J.EN, J.WN, 0.7), 'forearm_n').joint('knife', [330, 716], 'pelvis');
-  R.onGround(f, [[160, 350], [430, 470]], 789);
+  joints(f, J); f.joint('poppet', [124, 780], null).joint('bandage', lerp(J.EN, J.WN, 0.7), 'forearm_n').joint('knife', [330, 716], 'pelvis');
+  R.onGround(f, [[106, 142], [160, 350], [430, 470]], 789);
   H.seat(body).put('torso', 0);
+  H.seat({ at: [427, 424], to: [124, 772], turn: -80 }).put('poppet', 29); H.seat(body);   // the poppet of the fight, laid down behind them
   // far leg folded, its knee up and out
   { const S = X.arm(J.HF, J.KF, J.AF, 24); f.bone('shin_f'); f.part([S.fo(0, 1), S.fo(0.3, 1), S.fo(0.7, 0.9), S.fo(1, 0.8), S.fo(1, -0.8), S.fo(0.6, -1), S.fo(0.2, -1), S.crook], skn(sd, { fill: mix(skin, '#4a3a2a', 0.4) })); X.legWraps(f, { at: (t, v, k = 1) => S.fo(t, v, k) }, 0.12, 0.95, 6, '#5a503e'); }
   // near leg laid across before it: the shin in its wraps along the ground, the foot on its outer edge
