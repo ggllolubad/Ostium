@@ -15,7 +15,8 @@ uniform sampler2D stage_tex : filter_linear, repeat_disable;
 uniform sampler2D floor_tex : filter_linear, repeat_disable;
 uniform sampler2D front_tex : filter_linear, repeat_disable;
 uniform vec4 stage_xf = vec4(0.0, 0.0, 1.0, 1.0);
-uniform vec2 floor_y = vec2(385.0, 480.0);
+uniform vec2 floor_y = vec2(385.0, 632.0);
+uniform float floor_end = 480.0;  // row of the painting where the floor begins to end: 480 as the picture does, 584 where it is drawn on below (StageLight.floor_to)
 uniform float feet_room_y = 424.2;
 uniform float plane_z = 6.3;
 uniform vec4 caster0 = vec4(0.0);
@@ -79,7 +80,8 @@ void fragment() {
 	}
 	float z = 1.2 * 652.0 / (rp.y - 300.0);
 	vec3 p = vec3((rp.x - 740.0) * z / 652.0, 0.0, z);
-	float v = clamp((rp.y - floor_y.x) / (floor_y.y - floor_y.x), 0.05, 0.95), u = rp.x / 1480.0;
+	float hb = 2.0 / float(textureSize(floor_tex, 0).y);   // half a row: the four tiles lie one under the other
+	float v = clamp((rp.y - floor_y.x) / (floor_y.y - floor_y.x), hb, 1.0 - hb), u = rp.x / 1480.0;
 	vec4 f0 = textureLod(floor_tex, vec2(u, v / 4.0), 0.0);
 	vec3 f1 = textureLod(floor_tex, vec2(u, (1.0 + v) / 4.0), 0.0).rgb;
 	vec3 f2 = textureLod(floor_tex, vec2(u, (2.0 + v) / 4.0), 0.0).rgb;
@@ -116,6 +118,6 @@ void fragment() {
 		add = add * (1.0 - w * m.a * 0.6) + mc * w;
 		a = 1.0 - (1.0 - a) * (1.0 - w * m.a * 0.6);
 	}
-	float side = smoothstep(0.0, 60.0, rp.x) * smoothstep(1480.0, 1420.0, rp.x) * smoothstep(372.0, 384.0, rp.y) * (1.0 - smoothstep(480.0, 520.0, rp.y));
+	float side = smoothstep(0.0, 60.0, rp.x) * smoothstep(1480.0, 1420.0, rp.x) * smoothstep(372.0, 384.0, rp.y) * (1.0 - smoothstep(floor_end, floor_end + 40.0, rp.y));
 	COLOR = vec4(add * side, a * side);
 }

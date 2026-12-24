@@ -102,6 +102,10 @@ static func make_floor(view: SubViewport) -> ColorRect:
 	r.visible = false
 	return r
 
+## How far down the floor goes: the picture ends at row 480; where the room is drawn on below it (<room>_low.webp) shadows and reflections run on with it.
+static func floor_to(r: ColorRect, low: bool) -> void:
+	(r.material as ShaderMaterial).set_shader_parameter("floor_end", 584.0 if low else 480.0)
+
 ## The figures' view draws only while a fight is on screen (main.gd: the board's visibility).
 static func wake(r: ColorRect, view: SubViewport, fight: bool) -> void:
 	r.visible = on and fight
