@@ -1519,8 +1519,24 @@ func set_active(hid: int) -> void:
 	if resolving:
 		return
 	active_hero = hid
+	pile_hid = hid
 	cancel_targeting()
 	refresh_all()
+
+## The hero last pointed at in the row below is the one being planned: the ring at their feet, the stroke under their name and the draw deck in the
+## corner always name the same hero (2026-12-24: the deck followed the pointer alone, and the two could name two heroes at once).
+func _follow_hand(hid: int) -> void:
+	if active_hero == hid or resolving:
+		return
+	active_hero = hid
+	for id in unit_views:
+		if is_instance_valid(unit_views[id]):
+			unit_views[id].selected = id == hid
+			unit_views[id].queue_redraw()
+	for c in hand_layer.get_children():
+		if c is HandThing and c.what == "name":
+			c.active = c.hid == hid
+			c.queue_redraw()
 
 ## The bottom of the screen (Cole, 2026-11-25): each hero's drawn cards in a fan, and before it the thing they carry (their
 ## innate skill), their name and Swap (HandThing, 2026-12-23). A queued card leaves its fan for the Ordo.
@@ -1965,6 +1981,7 @@ func _open_hand(hid: int, at_x := -1.0) -> void:
 			light_hero(was, false, "cards")
 		if hid >= 0:
 			light_hero(hid, true, "cards")
+			_follow_hand(hid)
 	_refresh_piles()
 	_hand_anchor = at_x if hid >= 0 else -1.0
 	_layout_hands()
@@ -2014,6 +2031,7 @@ func light_hero(id: int, on: bool, by := "hand") -> void:
 	_lit_by[id] = who
 	if on and by == "hand" and hand_open < 0 and pile_hid != id:
 		pile_hid = id
+		_follow_hand(id)
 		_refresh_piles()
 	var to := 0.0 if who.is_empty() else 1.0
 	if _lit_tw.has(id) and (_lit_tw[id] as Tween).is_valid():

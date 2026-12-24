@@ -93,6 +93,12 @@ func _initialize() -> void:
 	d.name.pressed.emit()
 	await process_frame
 	ok(m.active_hero == hs[1].id and parts(hs[1].id).name.active, "the name chooses the hero")
+	ok(m.pile_hero().id == m.active_hero, "the draw deck is the chosen hero's")
+	m.light_hero(hs[0].id, true, "hand")
+	ok(m.active_hero == hs[0].id and m.pile_hero().id == hs[0].id and parts(hs[0].id).name.active and not parts(hs[1].id).name.active, "pointing at a hero's things moves the stroke, the ring and the deck together")
+	m.light_hero(hs[0].id, false, "hand")
+	m.set_active(hs[1].id)
+	await process_frame
 	for h in hs:
 		h.st.freeze = 1 if h.id == hs[2].id else 0
 	m.s.energy = 0
