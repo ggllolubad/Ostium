@@ -6,11 +6,9 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd int_smithy env SHOP=smithy bash art/process/render/film.sh stills tests/table_look.gd int_smithy 1920x1200
-cmd int_cellarium env SHOP=cellarium bash art/process/render/film.sh stills tests/table_look.gd int_cellarium 1920x1200
-cmd int_almonry env SHOP=almonry bash art/process/render/film.sh stills tests/table_look.gd int_almonry 1920x1200
-cmd int_sacristy env SHOP=sacristy bash art/process/render/film.sh stills tests/table_look.gd int_sacristy 1920x1200
-cmd int_guesthouse env SHOP=guesthouse bash art/process/render/film.sh stills tests/table_look.gd int_guesthouse 1920x1200
-cmd int_chapter env SHOP=chapter bash art/process/render/film.sh stills tests/table_look.gd int_chapter 1920x1200
-cmd int_infirmarium env SHOP=infirmarium bash art/process/render/film.sh stills tests/table_look.gd int_infirmarium 1920x1200
-look gate three
+cmd l2_half python3 art/process/handover/trophies_src/low_shrine.py church /tmp/shots/l2_half low_half half 2.0
+cmd l2_start python3 art/process/handover/trophies_src/low_shrine.py church /tmp/shots/l2_start low_start start 2.0
+cmd l2_full python3 art/process/handover/trophies_src/low_shrine.py church /tmp/shots/l2_full low_full full 2.0
+cmd l3_half python3 art/process/handover/trophies_src/low_shrine.py top /tmp/shots/l3_half half 2.0
+cmd l3_start python3 art/process/handover/trophies_src/low_shrine.py top /tmp/shots/l3_start start 2.0
+cmd l3_full python3 art/process/handover/trophies_src/low_shrine.py top /tmp/shots/l3_full full 2.0
