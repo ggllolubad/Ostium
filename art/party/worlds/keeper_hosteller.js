@@ -7,6 +7,7 @@
 // Sides: facing screen-right, breast turned to us; near arm his right. The book stands on edge between that arm and his ribs, its
 // board to us, so the bare forearm crosses it. Weight on the near leg, the far foot half a step on. Bones as the old rig.
 'use strict';
+const H5 = require('./kit_hand5');
 const Q = require('./kit_brethren');
 const { K, E, B, INK, P, T, T2, KK, V2, cloth, face, neck, locks, digit, plate, keysOn, key, feet, split, side, clipDraw, chain } = Q;
 const { add, sub, mul, lerp, rot, mix, ell, limb, lp, Fig, smooth, norm } = E;
@@ -142,7 +143,7 @@ function build(kind = 'yard') {
     for (const l of [[[330, 384], [344, 378], [357, 375]], [[330, 388], [346, 385], [359, 383]], [[331, 393], [346, 392], [358, 392]]]) f.stroke(l, 1.8, sk.shade, { op: 0.7 });
     for (const q of [[359, 375], [361, 383], [359, 392]]) { f.flat(ell(q, 4, 3.4, 0.2, 8), sk.light, { op: 0.65 }); f.line(ell(q, 4.5, 3.9, 0.2, 10).slice(0, 4), 1, mix(sk.shade, INK, 0.3), { op: 0.8 }); }
     f.stroke([[338, 376], [345, 384], [349, 394]], 2.2, '#f0dcc6', { op: 0.75 }); f.stroke([[339, 375], [346, 383], [350, 393]], 0.9, sk.shade, { op: 0.8 }); } });
-  digit(f, [[330, 379], [342, 369], [353, 361], [364, 356]], 13, 9.6, skin, { nail: true });   // the thumb, flat on the oak
+  H5.re(f, () => digit(f, [[330, 379], [342, 369], [353, 361], [364, 356]], 13, 9.6, skin, { nail: true }), () => require('./kit_foe3').fadeIn(f, [331, 379], [343, 368], () => digit(f, [[326, 383], [340, 371], [353, 361], [364, 356]], 14, 9.6, skin, { nail: true })));   // the thumb, flat on the oak
 
   // ================= neck, head: nothing you would remember
   f.bone('head');

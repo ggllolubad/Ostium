@@ -5,6 +5,7 @@
 // right, seen on his right side: near = his right, the leading stilt; far = his left, stepping back. Weight between the stilts and the pole.
 // Layers: far leg, far arm, tunic, hood, ducks, near leg, belt gear, head, pole and net, hands, near arm.
 'use strict';
+const H5 = require('./kit_hand5');
 const B = require('./kit_mireB');
 const { M, G, W3, E, INK, F2, F3, pal, clip, split, side, rnd, form, fo } = B;
 const { add, sub, mul, lerp, rot, mix, lp, ell, frame, norm } = E;
@@ -142,7 +143,7 @@ function stiltFowler() {
     B.F2.rope(f, F([[44, 20], [54, 44], [44, 74], [50, 104]]), 4, '#8a7850', { fray: true }); { const q = F([[14, -170]])[0]; f.stroke([q, add(q, [16, 8]), add(q, [30, 4])], 5, '#c7bfa2'); f.line([q, add(q, [16, 8]), add(q, [30, 4])], 1, INK, { op: 0.7 }); } }
 
   // =========== the hands on it, then the near arm over all
-  f.bone('hand_f'); B.grasp(f, CF, pa, WF, 40, skF, { ts: 1 });
+  f.bone('hand_f'); H5.re(f, () => B.grasp(f, CF, pa, WF, 40, skF, { ts: 1 }), () => H5.around(f, CF, pa, WF, 38, skF, { E: EF, bar: 8 }));
   { f.bone('forearm_n'); const R = W3.rib([lerp(EN, WN, -0.08), lerp(EN, WN, 0.3), lerp(EN, WN, 0.68), lerp(EN, WN, 1.16)], [18, 20, 14, 11.5], 8); B.flesh(f, R, sk, () => { for (const v of [-0.42, 0.0, 0.36]) f.stroke([R.on(0.34, v), R.on(0.66, v), R.on(1, v * 0.8)], 2.4, sk.dd, { op: 0.6 }); for (const u of [0.72, 0.8]) f.line([R.on(u, -0.7), R.on(u + 0.02, 0), R.on(u, 0.6)], 1.5, sk.dd, { op: 0.6 }); F3.marbling(f, R.on(0.4, 0.2), -0.2, 22, '#4f5a30', 1.8); }); B.blister(f, R.on(0.46, -0.6), 5.4, sk); B.blister(f, R.on(0.56, -0.2), 3.8, sk);
     F3.sleeve(f, SN, EN, lerp(EN, WN, 0.2), [70, 62, 54, 50, 50], wl, ['upperarm_n', 'forearm_n'], { full: 0.6 });
     f.bone('forearm_n'); const a = lerp(EN, WN, 0.2), fr = lp(EN, WN, 0.2, 24), to = lp(EN, WN, 0.2, -24); B.threads(f, [[a[0] + 2, a[1] + 18, 16], [a[0] - 6, a[1] + 22, 12]], wl.l); void fr; void to; }

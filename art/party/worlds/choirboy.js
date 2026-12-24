@@ -9,6 +9,7 @@
 // both pages: the nearer page is on the right.
 // Behind to front: legs, far arm, cassock, surplice, ruff, head, book, far fingers, near arm in its wide sleeve.
 'use strict';
+const H5 = require('./kit_hand5');
 const D = require('./kit_flesh_dA');
 const { K, KI, E, INK, pal, clip, plane, seeded, hatch, open, flesh, cloth, leather, tube, hand, limb2, sleeve, torn, face, marbling, runlet, split, side } = D;
 const { foeBase } = K;
@@ -131,7 +132,13 @@ function drownedChoirboy() {
     f.stroke([L2(0.98, 0.5), add(L2(0.98, 0.5), [12, 10]), add(L2(0.98, 0.5), [9, 34]), add(L2(0.98, 0.5), [13, 54])], 5, INK); f.stroke([L2(0.98, 0.5), add(L2(0.98, 0.5), [12, 10]), add(L2(0.98, 0.5), [9, 34]), add(L2(0.98, 0.5), [13, 53])], 3, '#2c3420');
     X.barnacles([[...add(dn(tp(b2, 0.5)), [4, 0]), 4], [...add(dn(tp(b2, 0.38)), [3, 0]), 3]]); }
   // far fingers over the edge of the far page
-  f.bone('hand_f'); for (let i = 0; i < 4; i++) { const a = [324 + i * 6.6, 590 - i * 12.4], l = [8, 11, 10, 7][i]; f.part(tube([add(a, [-9, 0]), add(a, [-1, -1]), add(a, [l * 0.6, 0]), add(a, [l, 1.6])], [8.6, 9, 8.4, 6.8]), flesh(f, pal('#a9b8be', { d: '#5c6c8c', l: '#dce5df' }), { inkW: 1.1, inkHeavy: 1.9, cast: true, hatch: false, shade: 0.36, maxShade: 3 })); f.flat(ell(add(a, [l + 0.8, 1.6]), 2.5, 2, 0.2, 7), '#5c688e'); f.line([add(a, [-2, -5]), add(a, [0, -2]), add(a, [-1, 1])], 0.9, INK, { op: 0.5 }); }
+  f.bone('hand_f'); H5.re(f, () => { for (let i = 0; i < 4; i++) { const a = [324 + i * 6.6, 590 - i * 12.4], l = [8, 11, 10, 7][i]; f.part(tube([add(a, [-9, 0]), add(a, [-1, -1]), add(a, [l * 0.6, 0]), add(a, [l, 1.6])], [8.6, 9, 8.4, 6.8]), flesh(f, pal('#a9b8be', { d: '#5c6c8c', l: '#dce5df' }), { inkW: 1.1, inkHeavy: 1.9, cast: true, hatch: false, shade: 0.36, maxShade: 3 })); f.flat(ell(add(a, [l + 0.8, 1.6]), 2.5, 2, 0.2, 7), '#5c688e'); f.line([add(a, [-2, -5]), add(a, [0, -2]), add(a, [-1, 1])], 0.9, INK, { op: 0.5 }); } }, () => {
+    // the back of the hand stands behind the boards, only its edge and the row of knuckles show beside the leaves; from there the fingers come over
+    const hp = pal('#a9b8be', { d: '#5c6c8c', dd: '#2e3650', l: '#dce5df' }), hn = [[331, 603], [320, 604], [311, 597], [309, 584], [313, 571], [320, 558], [327, 546], [336, 542], [346, 546], [348, 556], [340, 580]];
+    f.part(hn, flesh(f, hp, { inkW: 1.2, inkHeavy: 2.4, cast: true, hatch: false, shade: 0.42, maxShade: 6 })); for (let i = 0; i < 3; i++) f.stroke([[314 + i * 6.6, 588 - i * 12.4], [320 + i * 6.6, 586 - i * 12.4]], 2, hp.d, { op: 0.7 });
+    for (let i = 0; i < 4; i++) { const a = [324 + i * 6.6, 590 - i * 12.4], l = [8, 11, 10, 7][i], w = [8.6, 9.2, 9.2, 8.2][i];
+      const q = [[-9, -w * 0.32], [-6.4, -w * 0.52], [-1, -w * 0.52 - 0.8], [l * 0.6, -w * 0.45], [l + 1.4, -w * 0.3 + 1.4], [l + 3.6, 2], [l + 1.4, w * 0.36 + 1.6], [l * 0.6, w * 0.46], [-1, w * 0.46 - 0.6], [-6.4, w * 0.46], [-9.4, w * 0.24]].map(z => add(a, z));
+      f.part(q, flesh(f, hp, { inkW: 1.1, inkHeavy: 1.9, cast: true, hatch: false, shade: 0.36, maxShade: 3 })); f.flat(ell(add(a, [-5, -1]), 2.6, 2.4, 0, 8), hp.l, { op: 0.7 }); f.flat(ell(add(a, [l + 0.8, 1.6]), 2.5, 2, 0.2, 7), '#5c688e'); f.line([add(a, [0, -5]), add(a, [2, -1]), add(a, [0.6, 3.4])], 0.9, INK, { op: 0.5 }); } });
 
   // ================================================================ near arm: the wide sleeve hangs from it like a wet sail; the hand under the book
   f.bone('hand_n'); { const G = E.frame(WN, 0.05, 1);   // the thumb, over the foot of the leaves

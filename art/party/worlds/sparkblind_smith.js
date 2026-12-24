@@ -5,6 +5,7 @@
 // Built facing right, seen a little from behind the near shoulder: near = his right. Layers: far arm and tongs, far leg, trunk, near leg,
 // apron, belt, head, visor, hammer, near arm. Bones as before.
 'use strict';
+const H5 = require('./kit_hand5');
 const FX = require('./kit_foefix');
 const G = require('./kit_forge2');
 const { E, INK, F2, F3, P, HOT, pal, clip } = G;
@@ -31,7 +32,9 @@ function sparkblindSmith() {
 
   // ---- far arm: a leather gauntlet to the elbow; the heat of the bar down the front of it
   H(() => FX.limbR(f, SF, EF, WF, [128, 114, 80, 92, 62], far, ['upperarm_f', 'forearm_f'], { after: ({ pu }) => { G.fern(f, pu(0.2, 10), 1.0, 46, 1.8, { depth: 4 }); } }));
-  f.bone('hand_f'); H(() => F2.grip(f, CF, ta, WF, 50, LE(glove, { inkW: 1.8, inkHeavy: 3.4 }), { nails: false, wrist: 24 })); f.bone('tongs'); reins(1); G.rivets(f, T([[L0 - 60, 0]]), 7, P.iron);
+  f.bone('hand_f'); H5.re(f, () => H(() => F2.grip(f, CF, ta, WF, 50, LE(glove, { inkW: 1.8, inkHeavy: 3.4 }), { nails: false, wrist: 24 })), () => H(() => H5.close(f, CF, ta, WF, 78, glove, { side: 'f', view: 'palm', part: 'behind', E: EF, v: [1, 0], nail: false, fat: 1.06 }))); f.bone('tongs'); reins(-1); reins(1); G.rivets(f, T([[L0 - 60, 0]]), 7, P.iron);
+  // both reins run through the shut glove
+  f.bone('hand_f'); H5.re(f, () => 0, () => H(() => H5.close(f, CF, ta, WF, 78, glove, { side: 'f', view: 'palm', part: 'over', E: EF, v: [1, 0], nail: false, fat: 1.06 })));
   f.bone('forearm_f'); { const t = (a, x) => lp(EF, WF, a, x), q = [t(0.18, 58), t(0.5, 47), t(0.8, 40), t(1.06, 38), t(1.06, -38), t(0.8, -42), t(0.5, -50), t(0.12, -62)], d = f.part(q, LE(glove)); clip(f, d, () => { FL([t(0, -80), t(1.1, -60), t(1.1, -10), t(0.6, -16), t(0, -24)], glove.d, 0.8); FL([t(0, -80), t(1.1, -60), t(1.1, -28), t(0, -46)], glove.dd, 0.55); fold([t(0.3, -40), t(0.44, -4), t(0.62, 22)], 9, glove); fold([t(0.6, -36), t(0.74, 0), t(0.84, 26)], 8, glove); fold([t(0.24, 30), t(0.4, 20), t(0.52, 26)], 7, glove); G.heatOn(f, [t(0.4, 34), t(0.7, 26), t(1.1, 24), t(1.1, 60), t(0.4, 60)], 0.5, [t(0.6, 38), t(0.9, 31), t(1.1, 30), t(1.1, 50), t(0.6, 52)]); }); const l = [t(0.18, 58), t(0.26, 10), t(0.12, -62)]; f.line(l, 15, INK); f.line(l, 10, glove.c); f.line(l.map(z => add(z, [2, -2.4])), 2.4, glove.l); const s = [t(0.88, 40), t(0.93, 2), t(0.88, -42)]; f.line(s, 13, INK); f.line(s, 9, '#2f2119'); f.line(s.map(z => add(z, [0, -2.4])), 1.8, '#8c6a48'); }
 
   // ---- far leg

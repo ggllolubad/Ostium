@@ -12,6 +12,7 @@
 // Bones, names and parents as before; the embrace needs the arms' rest angles, so elbows and wrists are where they were.
 // The daughter at her far hip is the Brine Siren herself (worlds/siren.js), smaller, on one bone.
 'use strict';
+const H5 = require('./kit_hand5');
 const D = require('./kit_flesh_dA');
 const { K, KI, E, INK, pal, clip, plane, seeded, heavy, hatch, open, flesh, cloth, leather, tube, hand, limb2, sweep, roundOff, scales, lock, torn, face, marbling, crab, runlet, threads, split, side } = D;
 const { add, sub, mul, lerp, rot, mix, lp, ell, norm, Fig } = E;
@@ -86,7 +87,7 @@ function motherOfBrine() {
   const strong = (k, draw) => heavy(f, k, draw);
   const armF = strong(1.5, () => limb2(f, SF, EF, WF, [196, 170, 116, 148, 82], far, ['upperarm_f', 'forearm_f'], { texOp: 0.1, after: ({ pu, pv, h }) => {
     marbling(f, pv(0.12, 20), -0.7, 46, vein, 2.6); marbling(f, pu(0.6, -10), 0.6, 44, vein, 2.6); plane(f, [pu(0.5, h[1] * 0.5), pu(0.7, h[1] * 0.4), pu(0.98, h[2] * 0.5), pu(1, h[2] * 1.4), pu(0.5, h[1] * 1.4)], livid, 0.35); f.stroke([pv(0.86, -h[4] * 1.1), pv(0.9, 0), pv(0.86, h[4] * 1.1)], 2.4, far.dd, { op: 0.6 }); salt(pv(0.4, -30), 60, 20, 16); } }));
-  f.bone('hand_f'); strong(1.25, () => hand(f, add(WF, [-4, 4]), -0.62, 206, far, { view: 'palm', fl: -1, w1: 2.4, fat: 1.14, spread: 0.2, curls: [0.14, 0.18, 0.26, 0.36], cdir: 1, thumb: [-0.85, 0.35], sq: 0.86, web: '#5f7f8a', webTo: 0.35 }));
+  f.bone('hand_f'); strong(1.25, () => H5.re(f, () => hand(f, add(WF, [-4, 4]), -0.62, 206, far, { view: 'palm', fl: -1, w1: 2.4, fat: 1.14, spread: 0.2, curls: [0.14, 0.18, 0.26, 0.36], cdir: 1, thumb: [-0.85, 0.35], sq: 0.86, web: '#5f7f8a', webTo: 0.35 }), () => H5.hand(f, add(WF, [-4, 4]), -0.62, 206, far, { base: hand, view: 'palm', fl: 1, w1: 2.4, fat: 1.14, spread: 0.26, curls: [0.14, 0.18, 0.26, 0.36], cdir: -1, thumb: [-0.85, 0.35], sq: 0.86, web: '#5f7f8a', webTo: 0.35 })));
   f.bone('hand_f'); { const G = E.frame(add(WF, [-4, 4]), -0.62, 206); crust(G([[-0.02, 0.1], [0.12, 0.12], [0.26, 0.15], [0.4, 0.15]]), 10, 5, 13, 20); splitSkin(G([[0.12, -0.08], [0.24, -0.02], [0.36, -0.03]]), 11, { weep: 40 }); }
   // a shift's sleeve soaked through and stuck to the arm it is on: the shoulder's cap, the biceps and the slack under them all show in its
   // outline; the skin comes grey through it where it clings; every fold is dragged from the armhole down round the arm toward the
@@ -272,7 +273,7 @@ function motherOfBrine() {
     marbling(f, pv(0.1, 26), 2.6, 52, vein, 2.8); marbling(f, pu(0.66, -16), 1.8, 46, vein, 2.8); marbling(f, pv(0.7, 8), 2.9, 30, vein, 2.2); plane(f, [pu(0.5, h[1] * 0.5), pu(0.74, h[1] * 0.42), pu(1.0, h[2] * 0.5), pv(0.2, h[3] * 0.62), pv(0.5, h[3] * 0.7), pv(0.5, h[3] * 1.4), pu(0.5, h[1] * 1.5)], livid, 0.34); for (const t of [0.84, 0.9]) f.stroke([pv(t, -h[4] * 1.1), pv(t + 0.03, 0), pv(t, h[4] * 1.1)], 2.4, skin.dd, { op: 0.6 }); salt(pv(0.4, -34), 60, 24, 20); salt(pu(0.7, -40), 40, 40, 16);
     // three old scars across the forearm: what a woman in labour does to the arm she is given to hold
     for (const [t, l] of [[0.34, 1], [0.4, 1.2], [0.47, 0.9]]) { f.stroke([pv(t, -h[3] * 0.5 * l), pv(t + 0.04, -h[3] * 0.1), pv(t + 0.03, h[3] * 0.36 * l)], 3.4, mix(skin.d, '#7a3a4a', 0.4), { op: 0.8 }); f.stroke([pv(t + 0.014, -h[3] * 0.46 * l), pv(t + 0.054, -h[3] * 0.1), pv(t + 0.044, h[3] * 0.3 * l)], 1.8, skin.l, { op: 0.8 }); } } }));
-  f.bone('hand_n'); { let hn; strong(1.25, () => { hn = hand(f, add(WN, [0, -4]), 1.98, 232, skin, { view: 'back', w1: 2.5, fat: 1.16, spread: 0.3, curls: [0.1, 0.05, 0.1, 0.2], cdir: 1, thumb: [-0.85, 0.4], web: '#5f7f8a', webTo: 0.4, nail: 0.07, nailC: '#4a5254', nailBend: 0.2 }); });
+  f.bone('hand_n'); { let hn; strong(1.25, () => { hn = H5.re(f, () => hand(f, add(WN, [0, -4]), 1.98, 232, skin, { view: 'back', w1: 2.5, fat: 1.16, spread: 0.3, curls: [0.1, 0.05, 0.1, 0.2], cdir: 1, thumb: [-0.85, 0.4], web: '#5f7f8a', webTo: 0.4, nail: 0.07, nailC: '#4a5254', nailBend: 0.2 }), () => H5.hand(f, add(WN, [0, -4]), 1.98, 232, skin, { base: hand, view: 'back', w1: 2.5, fat: 1.16, spread: 0.3, curls: [0.1, 0.05, 0.1, 0.2], cdir: 1, thumb: [-0.85, 0.4], web: '#5f7f8a', webTo: 0.4, nail: 0.07, nailC: '#4a5254', nailBend: 0.2 })); });
     // the skin has parted over the knuckles, and the sea has built there too
     // the wrist: one skin from the forearm over the bone at the wrist to the back of the hand
   { const o = KI.spline([[344, 1111], [306, 1106], [264, 1092], [226, 1090], [194, 1101], [168, 1130], [154, 1160]], 6), q = [...o, [182, 1166], [206, 1142], [250, 1134], [336, 1128]]; f.part(q, flesh(f, skin, { shade: 0, hi: 0, inkW: 0, inkHeavy: 0, hatch: false, cast: false, texOp: 0.1 }));

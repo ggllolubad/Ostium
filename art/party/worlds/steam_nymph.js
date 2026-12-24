@@ -5,6 +5,7 @@
 // across the breast. Under the steam, where the heart is, a scald-pink heat.
 // Sides: faces right, breast turned to us; near (right) hand at the throat, far arm out, palm up. Bones, names and parents as before.
 'use strict';
+const H5 = require('./kit_hand5');
 const FX = require('./kit_foefix');
 const D = require('./kit_flesh_dA');
 const { K, KI, E, INK, pal, clip, plane, seeded, hatch, open, flesh, cloth, tube, hand, limb2, torn, face, runlet } = D;
@@ -54,7 +55,7 @@ function steamNymph() {
   f.bone('veil'); { const v = [h1([0.0, -0.54]), h1([-0.34, -0.44]), h1([-0.5, -0.1]), [262, 250], [238, 320], [226, 400], ...torn(f, [[218, 470], [196, 480], [168, 466]], 22, [0, 1], { step: 13 }), [178, 390], [196, 300], [230, 220], h1([-0.62, -0.36]), h1([-0.3, -0.62])]; f.part(v, cloth(f, lin, { maxShade: 14, inkW: 1.6, inkHeavy: 3 })); clip(f, v, () => { for (const q of [[[270, 190], [234, 280], [206, 380], [196, 470]], [[256, 210], [214, 310], [188, 420]], [[280, 230], [250, 300], [226, 400]]]) V.fold(f, q, 9, lin, { open: true }); }); for (const q of [[204, 500], [182, 492]]) { runlet(f, [q, add(q, [0, 14]), add(q, [-1, 26])], 2, 0.7); } }
   // ================================================================ far arm, held out
   const vap = (p, S, J, W, ws, b, z) => { const k = f.o.ink; FX.limbR(f, S, J, W, ws, p, b, z); };
-  vap(stF, SF, EF, WF, [42, 35, 24, 28, 16], ['upperarm_f', 'forearm_f'], {}); f.bone('hand_f'); hand(f, WF, -0.24, 64, stF, { view: 'palm', fl: -1, spread: 0.2, curls: [0.2, 0.26, 0.36, 0.46], cdir: 1, thumb: [-0.8, 0.3], sq: 0.78 });
+  vap(stF, SF, EF, WF, [42, 35, 24, 28, 16], ['upperarm_f', 'forearm_f'], {}); f.bone('hand_f'); H5.re(f, () => hand(f, WF, -0.24, 64, stF, { view: 'palm', fl: -1, spread: 0.2, curls: [0.2, 0.26, 0.36, 0.46], cdir: 1, thumb: [-0.8, 0.3], sq: 0.78 }), () => H5.hand(f, WF, -0.24, 64, stF, { view: 'palm', fl: 1, spread: 0.2, curls: [0.2, 0.26, 0.36, 0.46], cdir: -1, thumb: [-0.8, 0.3], sq: 0.78 }));
   // ================================================================ trunk
   f.bone('pelvis'); wind(f, [[300, 396], [300, 440], [299, 480], [296, 516]], [46, 54, 57, 44], st, stF, { n: 7, turn: 1.6, ph: 0.3, end: 1.5 });
   f.bone('torso'); { const t = [[296, 246], [278, 262], [252, 276], [244, 304], [250, 344], [258, 380], [254, 414], [300, 428], [350, 412], [346, 378], [358, 340], [366, 308], [358, 280], [330, 264], [318, 246]]; f.part(t, flesh(f, st, { shade: 0, hi: 0, hatch: false, inkW: 0, inkHeavy: 0, gritOp: 0.14 }));

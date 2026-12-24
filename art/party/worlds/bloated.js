@@ -9,6 +9,7 @@
 // Bones, names and parents as before. The gut (belly) is the same drawing as the trunk, cut out by a clip, so nothing shows
 // where it moves. The hole is worlds/unmade.js, long and ragged under the far seam, never a ring.
 'use strict';
+const H5 = require('./kit_hand5');
 const D = require('./kit_flesh_dA');
 const { K, KI, E, INK, pal, clip, plane, seeded, hatch, open, flesh, cloth, leather, tube, hand, limb2, torn, tornTube, face, marbling, crab, runlet, threads, split, side } = D;
 const { foeBase, chain, ragLimb } = K;
@@ -53,7 +54,7 @@ function bloatedCorpse() {
 
   // ================================================================ far arm, pushed out in front, groping
   limb2(f, SF, EF, WF, [76, 68, 47, 54, 31], far, ['upperarm_f', 'forearm_f'], { after: ({ pu, pv, h }) => { for (const t of [0.72, 0.8]) f.stroke([pv(t, -h[3]), pv(t + 0.05, 0), pv(t, h[3])], 1.8, far.dd, { op: 0.6 }); marbling(f, pv(0.1, 4), 0.7, 16, vein, 1.6); } });
-  f.bone('hand_f'); hand(f, add(WF, [-1, -2]), 1.42, 70, far, { view: 'back', fat: 1.32, spread: 0.24, curls: [0.14, 0.18, 0.22, 0.3], cdir: 1, thumb: [-0.7, 0.5], sq: 0.9 });
+  f.bone('hand_f'); H5.re(f, () => hand(f, add(WF, [-1, -2]), 1.42, 70, far, { view: 'back', fat: 1.32, spread: 0.24, curls: [0.14, 0.18, 0.22, 0.3], cdir: 1, thumb: [-0.7, 0.5], sq: 0.9 }), () => H5.hand(f, add(WF, [-1, -2]), 1.42, 70, far, { view: 'palm', fat: 1.32, spread: 0.24, curls: [0.14, 0.18, 0.22, 0.3], cdir: 1, thumb: [-0.7, 0.5], sq: 0.9 }));
   // its sleeve: burst from the armhole down, the cuff a tight ring
   f.bone('upperarm_f'); { const g = tornTube(f, lerp(SF, EF, -0.05), lerp(SF, EF, 0.5), 84, 80, 19, { capK: 0.7 }), p = pal('#4a3322', { d: '#281a10', dd: '#140c08', l: '#75563a' }); f.part(g, cloth(f, p, { cast: false })); clip(f, g, () => { V.fold(f, [lp(SF, EF, 0.0, 34), lp(SF, EF, 0.22, 8), lp(SF, EF, 0.36, -26)], 8, p); V.fold(f, [lp(SF, EF, 0.3, 34), lp(SF, EF, 0.44, 8), lp(SF, EF, 0.6, -20)], 7, p); }); }
 

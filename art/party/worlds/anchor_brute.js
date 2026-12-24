@@ -7,6 +7,7 @@
 //   out at the elbow, goes up behind the far shoulder, over the pad and down his back. The anchor drags on its lower fluke;
 //   its stock is square to the arms, as on a real one, so it points at us. Built facing right; same bones as before.
 'use strict';
+const H5 = require('./kit_hand5');
 const K = require('../kit');
 const Q = require('./kit_foe2');
 const { E, INK, foeBase } = K;
@@ -129,10 +130,19 @@ function anchorBrute() {
   f.bone('chain'); chain(f, [[564, 812], [580, 866], [596, 900], [608, 924]], 14, iron);
   f.bone('hand_f');
   {
+    H5.re(f, () => {
     const g = grip(f, [580, 866], Math.atan2(-60, -20), [555, 790], 72, look(HD, { inkHeavy: 3 }), { back: false, tone: HD, wrist: 29, nail: '#8d8a84', bar: () => chain(f, [[566, 822], [580, 866], [598, 906]], 14, iron) });
     // the wrist: the forearm's skin runs on into the heel of the hand
     const W = [555, 790], v = g.v, u = norm(sub([580, 866], W)), side2 = k => { const a = AFm.at(1.72, k), b = AFm.at(1.72, -k), w = sub(a, b), t = add(W, mul(norm([-u[1], u[0]]), ((-u[1]) * w[0] + u[0] * w[1] > 0 ? 1 : -1) * 28)); return [a, lerp(a, t, 0.6), t, add(t, mul(u, 26))]; };
-    const L1 = side2(1), L2 = side2(-1), [bk, fr] = L1[0][0] < L2[0][0] ? [L1, L2] : [L2, L1]; Q.join(f, bk, fr, HD, look(FR, { fill: mix(FR.c, HD.c, 0.6) }), { lit: 1, in: 0.36, out: 0.7, tint: LV, lOp: 0.3 }); }
+    const L1 = side2(1), L2 = side2(-1), [bk, fr] = L1[0][0] < L2[0][0] ? [L1, L2] : [L2, L1]; Q.join(f, bk, fr, HD, look(FR, { fill: mix(FR.c, HD.c, 0.6) }), { lit: 1, in: 0.36, out: 0.7, tint: LV, lOp: 0.3 });     }, () => {
+    // the wrist: the forearm's skin runs on into the heel of the hand
+    const W = [555, 790], u = norm(sub([580, 866], W)), side2 = k => { const a = AFm.at(1.72, k), b = AFm.at(1.72, -k), w = sub(a, b), t = add(W, mul(norm([-u[1], u[0]]), ((-u[1]) * w[0] + u[0] * w[1] > 0 ? 1 : -1) * 28)); return [a, lerp(a, t, 0.6), t, add(t, mul(u, 26))]; };
+    const L1 = side2(1), L2 = side2(-1), [bk, fr] = L1[0][0] < L2[0][0] ? [L1, L2] : [L2, L1]; Q.join(f, bk, fr, HD, look(FR, { fill: mix(FR.c, HD.c, 0.6) }), { lit: 1, in: 0.36, out: 0.7, tint: LV, lOp: 0.3 }); 
+      // the arm hangs: the four fingers are hooked under the chain's last link, knuckles across the forearm, and the load pulls at them
+      const o = { side: 'f', view: 'palm', E: EF, nail: '#8d8a84', wrist: 25, tip: -0.04, reach: 0.9 }, C = [580, 874];
+      H5.close(f, C, 0.22, [555, 790], 72, HD, { ...o, part: 'behind' }); chain(f, [[572, 838], [580, 872], [598, 912]], 14, iron); H5.close(f, C, 0.22, [555, 790], 72, HD, { ...o, part: 'over' });
+    });
+  }
 
   f.bone('torso');
   const trunk = [[104, 690], [92, 620], [100, 540], [128, 456], [172, 384], [226, 332], [288, 306], [350, 308], [404, 334], [446, 372], [468, 418], [472, 470], [462, 520], [436, 566], [410, 606], [396, 650], [382, 690], [340, 716], [250, 724], [160, 716]];

@@ -4,6 +4,7 @@
 // cloth is pale and the hood dark, so the two slits and what looks out of them are the first thing seen after the candle.
 // Bones, parents and canvas as before (pole in the near hand; the hood on the head).
 'use strict';
+const H5 = require('./kit_hand5');
 const N = require('./kit_pits2');
 const { G, F3, E, B, INK, T, T2, V2, HOT, cloth, clipDraw, digit, plate, cord, split, side, SUL, SKIN, flesh, add, sub, mul, lerp, rot, mix, ell, norm, smooth } = N;
 const D3 = require('./kit_flesh3'), FX = require('./kit_foefix');
@@ -78,8 +79,8 @@ function gasBurner() {
     cloth(f, P, sk, { look: { maxShade: 14, inkHeavy: 4 } }, h => { const q = l => l.map(z => X(...z).slice(0, 2)); h.F(q([[-0.1, -14], [0.24, -2], [0.6, -12]]), 10, { open: 1 }); h.F(q([[-0.06, 4], [0.26, 16], [0.7, 10]]), 11, { open: 1 }); h.F(q([[0.0, 20], [0.3, 28], [0.62, 50]]), 10, { open: 1 }); h.F(q([[0.2, -30], [0.36, -14], [0.4, 6]]), 8, { op: 0.8 }); h.lit(q([[-0.1, -26], [0.2, -29], [0.5, -24], [0.46, -16], [0.1, -18]]), 0.36); f.flat(q([[0.66, -30], [0.9, -30], [0.9, 70], [0.36, 70], [0.44, 46], [0.66, 30]]), '#120c0a', { op: 0.55 }); });
     G.burn(f, [X(0.74, -24), X(0.7, -14), X(0.81, -6), X(0.73, 4)].map(q => q.slice(0, 2)), 1.9, 0.5); G.burn(f, [X(0.79, 39), X(0.68, 43), X(0.64, 60)].map(q => q.slice(0, 2)), 1.9, 0.5); }
   const an = Math.atan2(pd[1], pd[0]);
-  f.bone('hand_n'); B.grip(f, add(WN, mul(pd, 4)), EN, an, 26, ch.c, { shadow: ch.dd, tex: T(f, 'mottle'), texOp: 0.5, maxBend: 60, quiet: true }); { const p = add(WN, mul(pd, 4)); G.burn(f, [add(p, [-12, 2]), add(p, [-4, -5]), add(p, [6, -4])], 2.2, 0.8); G.burn(f, [add(p, [-5, -5]), add(p, [-3, 8])], 1.7, 0.4); }
-  f.bone('hand_f'); B.grip(f, add(WF, mul(pd, 2)), EF, an, 24, chF.c, { shadow: chF.dd, tex: T(f, 'mottle'), texOp: 0.5, maxBend: 60, quiet: true }); { const p = add(WF, mul(pd, 2)); G.burn(f, [add(p, [-10, 1]), add(p, [-2, -5]), add(p, [7, -3])], 2, 0.8); }
+  f.bone('hand_n'); H5.re(f, () => B.grip(f, add(WN, mul(pd, 4)), EN, an, 26, ch.c, { shadow: ch.dd, tex: T(f, 'mottle'), texOp: 0.5, maxBend: 60, quiet: true }), () => H5.close(f, add(WN, mul(pd, 8)), an, WN, 46, ch, { side: 'n', E: EN, nail: false })); { const p = add(WN, mul(pd, 4)); G.burn(f, [add(p, [-12, 2]), add(p, [-4, -5]), add(p, [6, -4])], 2.2, 0.8); G.burn(f, [add(p, [-5, -5]), add(p, [-3, 8])], 1.7, 0.4); }
+  f.bone('hand_f'); H5.re(f, () => B.grip(f, add(WF, mul(pd, 2)), EF, an, 24, chF.c, { shadow: chF.dd, tex: T(f, 'mottle'), texOp: 0.5, maxBend: 60, quiet: true }), () => H5.close(f, add(WF, mul(pd, 6)), an, WF, 42, chF, { side: 'f', E: EF, nail: false })); { const p = add(WF, mul(pd, 2)); G.burn(f, [add(p, [-10, 1]), add(p, [-2, -5]), add(p, [7, -3])], 2, 0.8); }
   return f;
 }
 const strapL = (f, l, w, c) => { f.line(l, w + 2.6, INK); f.line(l, w, c); };

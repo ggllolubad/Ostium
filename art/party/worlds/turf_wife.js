@@ -5,6 +5,7 @@
 // side: near = her right arm, lower on the stick; far = her left, above it. Weight over the near foot. Layers: far leg, stack behind her, far arm,
 // near leg, skirt and apron, body, roots, head and scarf, strap, stick, hands, near arm.
 'use strict';
+const H5 = require('./kit_hand5');
 const B = require('./kit_mireB');
 const { M, G, W3, E, INK, F2, F3, pal, clip, split, side, rnd, form, fo } = B;
 const { add, sub, mul, lerp, rot, mix, lp, ell, frame, norm } = E;
@@ -120,7 +121,7 @@ function turfWife() {
   f.bone('stick');
   { const R = W3.rib([Q0, st(520), st(660), Q1], [8.4, 8.6, 8.4, 7], 9), b = R.band(0, 1, 1, -1, 26); f.part(B.wob(f, ell(add(Q0, [-2, -2]), 14, 11, 0.4, 10), 3), { fill: '#7a6240', shadow: '#3b2d1d', light: '#b89c68', shade: 0.4, inkW: 1.8, inkHeavy: 3.2, hatch: false }); form(f, b, { fill: '#7a6240', shadow: '#3b2d1d', light: '#b89c68', shade: 0.4, maxShade: 5, inkW: 1.9, inkHeavy: 3.6, hatch: false }, () => { FL(R.band(0.5, 1, 1.2, -1.2), '#3d2f22', 0.75); for (let i = 0; i < 44; i++) { const u = f.r(), v = rnd(f, -0.8, 0.8); f.stroke([R.on(u, v), R.on(u + 0.03, v), R.on(u + 0.07, v)], 1.7, i % 3 ? '#271d13' : '#cbb17c', { op: 0.65 }); } FL(R.band(0.86, 1, 1.2, -1.2), '#191310', 0.7); }); for (const [u, s] of [[0.1, 1], [0.38, -1], [0.56, 1], [0.72, -1]]) { const p = R.on(u, s * 0.9), q = R.at(u), e = add(p, add(mul(q.n, s * 9), mul(q.d, -6))); f.flat([add(p, mul(q.d, -7)), [...e, 1], add(p, mul(q.d, 6))], '#5d4930', { stroke: INK, sw: 1.7 }); } B.caked(f, R.on(0.84, 0), Q1, 8, 0, { n: 16, max: GY - 2 }); }
 
-  f.bone('hand_f'); B.grasp(f, CF, qa, WF, 44, skF, { ts: -1 });
+  f.bone('hand_f'); H5.re(f, () => B.grasp(f, CF, qa, WF, 44, skF, { ts: -1 }), () => H5.around(f, CF, qa, WF, 42, skF, { E: EF, bar: 8 }));
   // =========== the near arm: bare from the elbow, thick, brown
   { f.bone('forearm_n'); const R = W3.rib([lerp(EN, WN, -0.02), lerp(EN, WN, 0.32), lerp(EN, WN, 0.7), lerp(EN, WN, 1.16)], [25, 30, 21, 16.5], 8); B.flesh(f, R, sk, () => { for (const v of [-0.4, 0.05, 0.4]) f.stroke([R.on(0.34, v), R.on(0.66, v), R.on(1, v * 0.8)], 2.8, sk.dd, { op: 0.55 }); for (let i = 0; i < 18; i++) { const z = R.on(rnd(f, 0.2, 0.9), rnd(f, -0.7, 0.6)); FL(ell(z, rnd(f, 1, 4), rnd(f, 0.8, 2), 0.4, 6), '#4a3728', 0.6); } }); for (const [u, v, r] of [[0.4, 0.4, 5], [0.5, 0.1, 3.6], [0.72, 0.5, 4]]) B.blister(f, R.on(u, v), r, sk);
     F3.sleeve(f, SN, EN, lerp(EN, WN, 0.2), [84, 78, 68, 66, 62], wl, ['upperarm_n', 'forearm_n'], { full: 0.6 });

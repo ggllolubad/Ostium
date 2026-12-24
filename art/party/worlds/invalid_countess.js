@@ -6,6 +6,7 @@
 // Behind to front: far pole, the footmen's far limbs, the box's inside, the Countess, the box's near side, what spills over the
 // sill, curtains, roof, near pole, basket, the footmen, her ringing arm.
 'use strict';
+const H5 = require('./kit_hand5');
 const D = require('./kit_baths2');
 const { V, SK, vapour, raw, clothLeg, shoe, man, skull, K, KI, E, INK, pal, clip, plane, seeded, hatch, open, flesh, cloth, leather, tube, fist, limb2, sleeve, torn, tornTube, face, split, side } = D;
 const { add, sub, mul, lerp, rot, mix, lp, ell, norm, Fig } = E;
@@ -221,7 +222,7 @@ function invalidCountess() {
   f.bone('bell');
   { const S = pal('#a9aaa6', { d: '#5c5d66', dd: '#2c2c36', l: '#f4f4ea' }), a = 0.24, g = q => q.map(z => { const r = add(cW, rot(z, a)); return z[2] ? [...r, 1] : r; }); f.part(tube(g([[0, 46], [0, 0], [0, -44], [0, -56]]), [11, 13, 13, 9]), wood(OAKd, { cast: false })); f.part(g(ell([0, -60], 10, 9, 0, 12)), leather(f, GILT, { inkW: 1.4, inkHeavy: 2.4, cast: false })); for (let i = 0; i < 6; i++) f.stroke(g([[0, -66], [-8 + i * 3, -80 - (i % 3) * 3], [-20 + i * 6, -78 + i], [-26 + i * 7, -62 + i * 2]]), 3, i % 2 ? '#a0566a' : '#6a3046');
     f.flat(g(ell([2, 98], 8, 8, 0, 10)), S.dd); const b = g([[-9, 42], [9, 42], [16, 50], [20, 66], [28, 82], [38, 91, 1], [36, 97], [-36, 97], [-38, 91, 1], [-28, 82], [-20, 66], [-16, 50]]); f.part(b, leather(f, S, { maxShade: 15, inkHeavy: 3 })); clip(f, b, () => { plane(f, g([[4, 46], [11, 52], [15, 68], [24, 86], [16, 88], [8, 70]]), S.l, 0.9); f.line(g([[-26, 82], [0, 87], [28, 81]]), 1.8, S.dd, { op: 0.8 }); f.line(g([[-18, 62], [0, 66], [20, 61]]), 1.3, S.dd, { op: 0.6 }); }); }
-  f.bone('c_hand'); fist(f, cW, 0.24 - Math.PI / 2, lerp(cW, cE, 0.18), 58, sk, { view: 'back', r: 7, thumbSide: 1, fat: 1.12 });
+  f.bone('c_hand'); H5.re(f, () => fist(f, cW, 0.24 - Math.PI / 2, lerp(cW, cE, 0.18), 58, sk, { view: 'back', r: 7, thumbSide: 1, fat: 1.12 }), () => H5.close(f, cW, 0.24 - Math.PI / 2, lerp(cW, cE, 0.1), 58, sk, { side: 'n', E: cE, fat: 1.05 }));
   return f;
 }
 module.exports = { heroes: [{ key: 'invalid_countess', name: 'The Invalid Countess', tier: 'elite', w: 1700, h: 1400, flip: true, build: invalidCountess }], invalidCountess };

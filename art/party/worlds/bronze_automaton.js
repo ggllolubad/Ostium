@@ -119,7 +119,7 @@ function bronzeAutomaton() {
   f.bone('torso');
   { const c0 = add(SN, [-6, 2]); B([[-66, 8], [-62, -34], [-30, -66], [14, -72], [52, -50], [66, -10], [60, 30], [30, 58], [-14, 62], [-50, 44]].map(q => add(c0, q)), { facet: 13, rim: 4, after: c => { FL([[-80, -30], [-24, -34], [-14, 20], [0, 70], [-80, 70]].map(q => add(c0, q)), c.d, 0.75); FL([[-80, 0], [-44, 4], [-30, 70], [-80, 70]].map(q => add(c0, q)), c.dd, 0.5); FL([[0, -60], [34, -48], [50, -14], [20, -12], [0, -32]].map(q => add(c0, q)), c.l, 0.6); FL([[14, -52], [32, -42], [36, -26], [18, -28]].map(q => add(c0, q)), c.h, 0.42); G.fern(f, add(c0, [-50, 10]), -0.3, 34, 2.8, { metal: true, depth: 4 }); } }); rv(Array.from({ length: 9 }, (_, i) => add(c0, rot([52, 0], i * Math.PI * 2 / 9 + 0.2))), 2.6); f.flat(ell(add(c0, [2, -4]), 17, 17, 0, 6).map(q => [...q, 1]), IR.c, { stroke: INK, sw: 2.6 }); f.flat(ell(add(c0, [5, -8]), 10.6, 10, 0, 6).map(q => [...q, 1]), IR.l); f.line([add(c0, [-7, 0]), add(c0, [10, -8])], 3, INK, { straight: true }); }
   f.bone('hand_n');
-  { const F = frame([742, 404], -Math.PI / 2, 98); G.plateFist(f, F, { s: S, thumb: -1 }); }
+  { const F = frame([742, 404], -Math.PI / 2, 98); G.plateFist(f, F, { s: S, thumb: 1 }); }
   f.bone('arcs'); G.sparks(f, [532, 540], 0.2, 2.6, 10, 26, 74, 1.1); f.bone('hand_n'); G.sparks(f, [806, 404], 0, 1.8, 8, 14, 52, 1.1);
   return f;
 }

@@ -3,6 +3,7 @@
 // and the gas showing yellow through it. The shirt gave up its buttons long ago. He coughs into nothing, one hand to it, and trails the pick.
 // Bones, parents and canvas as before (pick in the near hand).
 'use strict';
+const H5 = require('./kit_hand5');
 const N = require('./kit_pits2');
 const FX = require('./kit_foefix');
 const { G, F3, B, E, INK, T, T2, V2, HOT, SUL, SKIN, cloth, clipDraw, digit, plate, split, side, add, sub, mul, lerp, rot, mix, ell, norm, smooth } = N;
@@ -77,7 +78,7 @@ function gasMiner() {
   FX.limbR(f, SN, EN, WN, [54, 48, 35, 39, 23], S, ['upperarm_n', 'forearm_n'], {});
   f.bone('forearm_n'); { const q = lerp(EN, WN, 0.3); G.burnTree(f, q, 0.6, 26, 2.2); N.blister(f, 258, 482, 4); N.blister(f, 264, 493, 3); }
   f.bone('upperarm_n'); cloth(f, [[242, 330], [262, 316], [286, 322], [296, 346], [292, 380], [292, 410, 1], [282, 400], [276, 418, 1], [264, 404], [252, 420, 1], [242, 404], [228, 412, 1], [228, 380], [230, 350]], sh, { look: { maxShade: 11 } }, h => { h.F([[260, 324], [250, 366], [242, 410]], 11, { open: 1 }); h.F([[280, 330], [276, 370], [276, 414]], 10, { open: 1, op: 0.9 }); h.lit([[272, 324], [288, 336], [288, 370], [278, 370]], 0.32); h.F([[236, 356], [260, 372], [290, 362]], 8, { grow: 0, op: 0.7 }); });
-  f.bone('hand_n'); B.grip(f, [277, 538], EN, Math.atan2(-212, -306), 26, S.c, { shadow: S.d, tex: T(f, 'mottle'), texOp: 0.4, maxBend: 60, quiet: true });
+  f.bone('hand_n'); H5.re(f, () => B.grip(f, [277, 538], EN, Math.atan2(-212, -306), 26, S.c, { shadow: S.d, tex: T(f, 'mottle'), texOp: 0.4, maxBend: 60, quiet: true }), () => H5.close(f, [277, 538], Math.atan2(-212, -306), WN, 46, S, { side: 'n', E: EN }));
   return f;
 }
 const vein = (f, p, a, l, w, d = 0) => { if (d > 2 || l < 6) return; const m = add(p, rot([l * 0.5, (f.r() - 0.5) * l * 0.4], a)), q = add(p, rot([l, 0], a)); f.stroke([p, m, q], w, '#6a4a5a', { op: 0.6 }); vein(f, q, a + (f.r() - 0.5) * 0.7, l * 0.8, w * 0.7, d + 1); vein(f, m, a + 0.8, l * 0.6, w * 0.6, d + 1); };

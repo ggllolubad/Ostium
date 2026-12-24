@@ -4,6 +4,7 @@
 // right, seen on his right side: near = his right arm, folded back, the fist at the shoulder on the sack's twisted neck; far = his left, out in
 // front with the spear. Weight on the heels. Layers: sack, far leg, spear and far arm, shirt, near leg, cage, throat, head, near arm.
 'use strict';
+const H5 = require('./kit_hand5');
 const B = require('./kit_mireB');
 const { M, G, W3, E, INK, F2, F3, pal, clip, split, side, rnd, form, fo } = B;
 const { add, sub, mul, lerp, rot, mix, lp, ell, frame, norm } = E;
@@ -58,7 +59,7 @@ function frogCatcher() {
   // far arm, thin as the pole, sleeve rolled to the elbow
   { f.bone('forearm_f'); const R = W3.rib([lerp(EF, WF, -0.05), lerp(EF, WF, 0.36), lerp(EF, WF, 0.7), lerp(EF, WF, 1.2)], [13, 15, 11.5, 10], 7); B.flesh(f, R, skF); B.blister(f, R.on(0.5, 0.3), 3.6, skF);
     F3.sleeve(f, SF, EF, lerp(EF, WF, 0.24), [54, 50, 46, 44, 42], shF, ['upperarm_f', 'forearm_f'], { full: 0.6 }); f.bone('forearm_f'); const C = W3.rib([lerp(EF, WF, 0.08), lerp(EF, WF, 0.36)], [22, 21], 5); form(f, C.band(0, 1, 1, -1, 5), B.CL(f, shF, { inkHeavy: 3 }), () => f.line([C.on(0.5, 1.1), C.on(0.56, 0), C.on(0.5, -1.1)], 1.6, shF.dd)); }
-  f.bone('hand_f'); B.grasp(f, CF, sa, WF, 30, skF, { ts: 1 });
+  f.bone('hand_f'); H5.re(f, () => B.grasp(f, CF, sa, WF, 30, skF, { ts: 1 }), () => H5.around(f, CF, sa, WF, 29, skF, { E: EF, bar: 8 }));
 
   leg('n', HN, KN, AN, sk, true, 1);
 

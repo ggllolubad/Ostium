@@ -4,6 +4,7 @@
 // right side with the face turned a little to us: near = his right arm, lower; far = his left, held out further and higher. Weight forward on bandy
 // legs. Layers: far leg, far arm and its leeches, near leg, tunic and jerkin, apron, belt and tools, jar, head, teeth, near arm, its leeches.
 'use strict';
+const H5 = require('./kit_hand5');
 const B = require('./kit_mireB');
 const { M, G, W3, E, INK, F2, F3, pal, clip, split, side, rnd, form, fo } = B;
 const { add, sub, mul, lerp, rot, mix, lp, ell, frame, norm } = E;
@@ -101,7 +102,7 @@ function leechBarber() {
 
   // =========== the near arm
   { const R = forearm('n', SN, EN, WN, [25, 27, 18.5, 14.5], sk, hnd, [[0.12, 52, 18, -6], [0.21, 74, 19, 3], [0.3, 48, 16, -4], [0.385, 82, 20, 5], [0.475, 56, 17, -3], [0.56, 70, 19, 4], [0.65, 42, 16, -2], [0.735, 62, 17, 5], [0.82, 40, 14, 2], [0.35, 34, 14, -8, 0.2], [0.6, 36, 14, 8, 0.1]]);
-    f.bone('hand_n'); const d = norm(sub(WN, EN)); W3.fadeIn(f, add(WN, mul(d, -3)), add(WN, mul(d, 12)), () => F3.hand(f, WN, -0.16, 82, hnd, { view: 'palm', sq: 0.82, spread: 0.13, curls: [0.1, 0.16, 0.26, 0.4], cdir: -1, thumb: [-0.9, 0.35], fat: 1.05 }));
+    f.bone('hand_n'); const d = norm(sub(WN, EN)); W3.fadeIn(f, add(WN, mul(d, -3)), add(WN, mul(d, 12)), () => H5.re(f, () => F3.hand(f, WN, -0.16, 82, hnd, { view: 'palm', sq: 0.82, spread: 0.13, curls: [0.1, 0.16, 0.26, 0.4], cdir: -1, thumb: [-0.9, 0.35], fat: 1.05 }), () => H5.hand(f, WN, -0.16, 82, hnd, { view: 'palm', fl: -1, sq: 0.82, spread: 0.13, curls: [0.1, 0.16, 0.26, 0.4], cdir: 1, thumb: [-0.9, 0.35], fat: 1.05 })));
     require('./kit_motionB').clothArm(f, SN, EN, lerp(EN, WN, 0.26), [76, 66, 60, 54, 46], tun, ['upperarm_n', 'forearm_n'], { slack: 0.35, cuff: 0.36 }); f.bone('upperarm_n'); B.patch(f, lp(SN, EN, 0.62, -2), 0.85, 12, 14, M.wool); }
   return W3.tidy(f);
 }

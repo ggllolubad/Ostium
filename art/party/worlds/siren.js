@@ -7,6 +7,7 @@
 // arm is flung back behind her for balance, webbed and clawed. Hair lifts off her as if the sea were still round it.
 // Behind to front: pool, tail's end, far arm, hair, the eel body, trunk, head, jaw, near arm, the lip of the water.
 'use strict';
+const H5 = require('./kit_hand5');
 const D = require('./kit_flesh_dA');
 const { K, KI, E, INK, pal, clip, plane, seeded, hatch, open, flesh, cloth, leather, tube, hand, limb2, sweep, scales, lock, torn, face, marbling, runlet, threads, split, side } = D;
 const { foeBase } = K;
@@ -51,7 +52,7 @@ function brineSiren() {
 
   // ================================================================ far arm: held out to you
   limb2(f, SF, EF, WF, [50, 37, 24, 31, 15], far, ['upperarm_f', 'forearm_f'], { after: ({ pv, h }) => { f.line([pv(0.3, -h[4] * 0.6), pv(0.96, -h[4] * 0.45)], 1.2, far.dd, { op: 0.6 }); marbling(f, pv(0.24, 4), -0.6, 14, '#46508a', 1.3); } });
-  f.bone('hand_f'); hand(f, WF, -0.34, 66, far, { view: 'palm', fl: -1, spread: 0.24, curls: [0.24, 0.3, 0.42, 0.52], cdir: 1, thumb: [-0.8, 0.3], sq: 0.82, web: '#6f929a', webTo: 0.8, nail: 0.13, nailBend: 0.2 });
+  f.bone('hand_f'); H5.re(f, () => hand(f, WF, -0.34, 66, far, { view: 'palm', fl: -1, spread: 0.24, curls: [0.24, 0.3, 0.42, 0.52], cdir: 1, thumb: [-0.8, 0.3], sq: 0.82, web: '#6f929a', webTo: 0.8, nail: 0.13, nailBend: 0.2 }), () => H5.hand(f, WF, -0.34, 66, far, { view: 'palm', fl: 1, spread: 0.24, curls: [0.24, 0.3, 0.42, 0.52], cdir: -1, thumb: [-0.8, 0.3], sq: 0.82, web: '#6f929a', webTo: 0.8, nail: 0.13, nailBend: 0.2 }));
 
   // ================================================================ hair, lifting off her on a current that is not here
   f.bone('hair');
@@ -202,7 +203,7 @@ function brineSiren() {
 
   // ================================================================ near arm, flung back
   limb2(f, SN, EN, WN, [57, 41, 26, 34, 17], skin, ['upperarm_n', 'forearm_n'], { after: ({ pu, pv, h }) => { f.line([pv(0.3, -h[4] * 0.7), pv(0.96, -h[4] * 0.5)], 1.2, skin.dd, { op: 0.6 }); marbling(f, pu(0.8, -6), 2.4, 16, '#46508a', 1.4); for (const q of [0.5, 0.58, 0.66]) f.flat(ell(pv(q, h[3] * 0.4), 3.4, 2, 2.4, 7), tail.c, { op: 0.6 }); } });
-  f.bone('hand_n'); hand(f, WN, 2.62, 70, skin, { view: 'back', fl: -1, spread: 0.34, curls: [0.16, 0.12, 0.16, 0.24], cdir: -1, thumb: [-0.9, 0.35], web: '#7d9ea2', webTo: 0.85, nail: 0.14, nailBend: 0.25 });
+  f.bone('hand_n'); H5.re(f, () => hand(f, WN, 2.62, 70, skin, { view: 'back', fl: -1, spread: 0.34, curls: [0.16, 0.12, 0.16, 0.24], cdir: -1, thumb: [-0.9, 0.35], web: '#7d9ea2', webTo: 0.85, nail: 0.14, nailBend: 0.25 }), () => H5.hand(f, WN, 2.62, 70, skin, { view: 'back', fl: 1, spread: 0.34, curls: [0.16, 0.12, 0.16, 0.24], cdir: 1, thumb: [-0.9, 0.35], web: '#7d9ea2', webTo: 0.85, nail: 0.14, nailBend: 0.25 }));
   X.drip(add(WN, [-62, 62])); X.drip(add(WN, [-40, 74]), 0.8);
 
   // ================================================================ the surface closing round her

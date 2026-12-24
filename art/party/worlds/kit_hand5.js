@@ -63,10 +63,18 @@ function close(f, C, ax, W, s, p, o = {}) {
   return G;
 }
 
+// a far hand shut on a bar that is already drawn: palm toward us, the bar between palm and fingers. o.bar: half the bar's thickness
+function around(f, C, ax, W, s, p, o = {}) {
+  let n = [-Math.sin(ax), Math.cos(ax)]; const w = sub(W, C), u = [Math.cos(ax), Math.sin(ax)]; if (n[0] * w[0] + n[1] * w[1] < 0) n = mul(n, -1);
+  const e = add(C, mul(n, o.bar ?? 8)), q = Object.assign({ side: 'f', view: 'palm' }, o);
+  clip(f, [add(e, mul(u, -s * 4)), add(e, mul(u, s * 4)), add(add(e, mul(u, s * 4)), mul(n, s * 6)), add(add(e, mul(u, -s * 4)), mul(n, s * 6))].map(z => [...z, 1]), () => close(f, C, ax, W, s, p, Object.assign({}, q, { part: 'behind' })));
+  return close(f, C, ax, W, s, p, Object.assign({}, q, { part: 'over' }));
+}
+
 // HAND: as kit_flesh3's, same arguments. The thumb is one with the hand: its two edges are inked, its root is not
 function hand(f, W, ang, L, p, o = {}) {
   const fl = o.fl ?? 1, sq = o.sq ?? 1, fat = o.fat ?? 1, F = q => q.map(z => { const r = add(W, rot([z[0] * L, z[1] * L * sq * fl], ang)); return z[2] ? [r[0], r[1], 1] : r; }), back = (o.view || 'back') === 'back';
-  let over; const line = f.line, part = f.part, th = o.thumb === null ? null : o.thumb || [-0.75, 0.3], w1 = Math.max(0.8, L / 46), iw = o.edgeW || [1.6, 2.4];
+  let over; const line = f.line, part = f.part, th = o.thumb === null ? null : o.thumb || [-0.75, 0.3], w1 = o.w1 || Math.max(0.8, L / 46), old = o.base || D.hand, iw = o.edgeW || [1.6, 2.4];
   // the old hand without its thumb; its thumb-side edge is left open where the thumb leaves it
   const s0 = JSON.stringify(F([[-0.07, -0.135]]).map(q => q.map(x => +x.toFixed(3))));
   if (th) f.line = function (pts, w, col, x) { if (pts.length === 5 && w === 1.6 && JSON.stringify([pts[0].slice(0, 2).map(v => +v.toFixed(3))]) === JSON.stringify(F([[-0.07, -0.135 * (0.7 + 0.3 * fat)]]).map(q => q.map(v => +v.toFixed(3))))) return; return line.call(f, pts, w, col, x); };
@@ -92,9 +100,9 @@ function hand(f, W, ang, L, p, o = {}) {
     else if (back) { const z = Q([0.0, 0]); f.flat(F(ell(z, 0.05, w * 0.32, g.e, 9)), o.nailC || mix(p.c, '#3a4068', 0.42), { op: 0.9 }); f.line(F([add(z, rot([-0.04, -w * 0.24], g.e)), add(z, rot([-0.052, 0], g.e)), add(z, rot([-0.04, w * 0.24], g.e))]), w1 * 0.7, INK, { op: 0.6 }); }
     return F([g.t3])[0]; };
   // tuck: the fingers' ends go away from us round what they hold: no nails, their last joint in the dark
-  if (o.tuck) { const fl0 = f.flat, ln0 = f.line, pt0 = f.part; f.flat = function (q, c, x) { return c === '#nail' ? undefined : fl0.call(f, q, c, x); }; const ln1 = f.line; f.line = function (q, w, c, x) { return w === w1 * 0.7 && x && x.op === 0.6 ? undefined : ln1.call(f, q, w, c, x); }; void ln0; void pt0; try { R = D.hand(f, W, ang, L, p, Object.assign({}, o, { thumb: null, thumbUnder: false, nailC: '#nail' })); } finally { delete f.flat; } }
-  else R = D.hand(f, W, ang, L, p, Object.assign({}, o, { thumb: null, thumbUnder: false })); delete f.line;
+  if (o.tuck) { const fl0 = f.flat, ln0 = f.line, pt0 = f.part; f.flat = function (q, c, x) { return c === '#nail' ? undefined : fl0.call(f, q, c, x); }; const ln1 = f.line; f.line = function (q, w, c, x) { return w === w1 * 0.7 && x && x.op === 0.6 ? undefined : ln1.call(f, q, w, c, x); }; void ln0; void pt0; try { R = old(f, W, ang, L, p, Object.assign({}, o, { thumb: null, thumbUnder: false, nailC: '#nail' })); } finally { delete f.flat; } }
+  else R = old(f, W, ang, L, p, Object.assign({}, o, { thumb: null, thumbUnder: false })); delete f.line;
   if (o.corner) f.line(F([[0.12, 0.185], [0.3, 0.215], [0.44, 0.205], [0.5, 0.155], [0.545, 0.055]].map(q => [q[0], q[1] * (0.7 + 0.3 * fat)])), iw[1], INK);   // the little finger bent away: the hand's own corner is the edge
   if (th) R.tt = thumb(); return R;
 }
-module.exports = { re: re2, close, hand };
+module.exports = { re: re2, close, around, hand };
