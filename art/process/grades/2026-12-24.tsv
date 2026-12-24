@@ -540,3 +540,7 @@ room_and_table_sacristy	shop room and table	B	four questions, old passes withdra
 room_and_table_scriptorium	shop room and table	B	four questions, old passes withdrawn	hands float, leaf broken in two
 room_and_table_smithy	shop room and table	B+	four questions, old passes withdrawn	no shadow under the hands
 room_and_table_chapter	shop room and table	B+	four questions, old passes withdrawn	no shadow under the hands, glow over the left
+bag_held_over_a_place	inventory screen	B+	2	note covers Tooth Charm
+bag_handing_on	inventory screen	B+	2	rosary pale on pale
+bag_screen	inventory screen	B+	2	same words red and green at taking off
+camp_hollow_barrow	camp ground	B	four questions	a skull floats above its shadow
