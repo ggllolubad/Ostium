@@ -1,9 +1,10 @@
 extends SceneTree
 # Any keeper's table in the running game, for the eye (SHOP=<shop> in the environment): "<outdir> stills|film <WxH>", as art/process/render/film.sh calls it.
 # What is pressed for each shop stands in ACTS: piece keys in order; "~" before a word presses the button whose tooltip has it.
-const ACTS := {"guesthouse": ["price:1", "take", "bed:0", "~leave by the gate"], "chapter": ["~charter for 50", "shut:vows", "~Foes have 10", "shut:callings", "~Cunning folk", "#2", "shut:decks", "~Wants to be hit", "#1"],
+const ACTS := {"guesthouse": ["price:1", "take", "bed:2", "bed:0"], "chapter": ["~charter for 50", "shut:vows", "~Foes have 10", "shut:callings", "~Cunning folk", "#2", "shut:decks", "~Wants to be hit", "#1", "~into the charter for 80"],
 	"cellarium": ["buy:food", "buy:light", "buy:medicine", "buy:tools", "food:101"],
 	"almonry": ["price:1", "flask:2", "widen", "arm"],
+	"infirmarium": ["patient:903", "treat:broken_arm", "remedy:ease", "remedy:dread", "remedy:mend"],
 	"sacristy": ["relic:rl_hourglass", "relic:rl_salt_crown", "price:0"],
 	"scriptorium": ["@300,264", "slip", "@300,384", "tab:ledger", "@300,316", "next", "tab:worlds", "@300,264", "tab:truth", "@300,264", "tab:chronicle", "tab:lessons", "@300,300", "tab:bestiary", "@300,264"]}
 var out := ""
@@ -70,6 +71,34 @@ func _seed() -> void:
 		c.id = 900 + d.roster.size()
 		c.key = ["bulwark", "duelist", "elementalist", "alchemist", "vessel"][d.roster.size()]
 		d.roster.append(c)
+	if shop == "infirmarium":
+		for q in [[0, 60, ["torn_tendon"], 1, 0], [1, 34, [], 0, 0], [2, 88, ["broken_ribs"], 0, 0], [3, 146, ["broken_arm", "festering", "shaken"], 2, 2], [4, 12, [], 0, 0]]:
+			var h: Dictionary = d.roster[q[0]]
+			h.stress = q[1]
+			h.injuries = q[2]
+			h.shattered = q[4]
+			for i in q[3]:
+				h.deck.append("dread")
+		var nm := {900 + 3: "Aldith Coyle", 904: "Brother Osric"}
+		for h in d.roster:
+			h.name = nm.get(int(h.id), h.name)
+	if shop == "guesthouse":
+		for i in d.roster.size():
+			d.roster[i].name = ["Osric Half-Hand", "Lisette", "Hesper of Saltmarsh", "Fulke the Burnt", "Leoba"][i]
+		var g: Dictionary = d.roster[0]
+		g.gear = {"weapon": {"id": "w_templar_hammer", "runes": []}, "armor": {"id": "a_thorned_mail", "runes": []}, "trinket1": {"id": "t_kings_ring", "runes": []}, "trinket2": {}}
+		g.stress = 62
+		g.descents = 4
+		g.level = 3
+		g.injuries = [Run.C.injuries.keys()[0]]
+		d.roster[3].shattered = 1
+	if shop == "chapter":
+		d.unlocked = ["lamplighter", "beds"]
+		d.wins = 4
+		d.vows = [Run.C.ascension[1].id]
+		if not d.has("stats"):
+			d.stats = {}
+		d.stats[StarterDecks.task("bulwark:thornguard").key] = 250
 	if shop == "scriptorium":
 		_codex(d)
 	Abbey.save()
