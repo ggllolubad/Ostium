@@ -9,6 +9,7 @@
 // Gear: a tarred linen coat to the shins, belted, with sea boots under it; a boiled-leather hat with a long tail to its brim;
 // ash rod with cord whippings; hand-forged hook a foot long; a gaff through the belt.
 'use strict';
+const H5 = require('./kit_hand5');
 const D = require('./kit_flesh_dA');
 const { K, KI, E, INK, pal, clip, plane, seeded, hatch, open, flesh, cloth, leather, tube, hand, fist, sleeve, limb2, torn, tornTube, face, marbling, crab, runlet, threads, split, side } = D;
 const { foeBase, chain } = K;
@@ -48,7 +49,7 @@ function hooklineFisher() {
   // ================================================================ far arm, up to the rod, elbow hung under it
   sleeve(f, SF, EF, WF, [58, 54, 48, 48, 38], oilF, ['upperarm_f', 'forearm_f'], { full: 0.4 });
   f.bone('forearm_f'); { const c = lerp(EF, WF, 0.94), d = norm(sub(WF, EF)), n = [-d[1], d[0]], q = [add(c, add(mul(n, 24), mul(d, -13))), add(c, add(mul(n, 26), mul(d, 5))), add(c, mul(d, 10)), add(c, add(mul(n, -26), mul(d, 4))), add(c, add(mul(n, -24), mul(d, -13))), add(c, mul(d, -7))]; f.part(q, cloth(f, oilF, { inkW: 1.5, inkHeavy: 2.6 })); f.stitches([add(c, add(mul(n, 24), mul(d, 1))), add(c, mul(d, 6)), add(c, add(mul(n, -24), mul(d, 0)))], oilF.l, 1); }
-  f.bone('hand_f'); fist(f, gF, rodA(tF), WF, 47, skin, { view: 'tips', part: 'behind', r: 7, ww: 0.3 });
+  f.bone('hand_f'); H5.re(f, () => fist(f, gF, rodA(tF), WF, 47, skin, { view: 'tips', part: 'behind', r: 7, ww: 0.3 }), () => 0);
 
   // ================================================================ near leg
   seaBoot(['thigh_n', 'shin_n', 'foot_n'], HN, KN, AN, [70, 54, 40], boot);
@@ -169,9 +170,10 @@ function hooklineFisher() {
     const rg = [q([-24, 66]), q([-10, 72]), q([-4, 84]), q([-9, 102]), [...q([-5, 116]), 1], q([-15, 108]), [...q([-20, 124]), 1], q([-24, 104]), [...q([-31, 110]), 1], q([-27, 88])]; f.part(rg, cloth(f, pal('#7c3a30', { d: '#40201e', dd: '#200e10', l: '#b06a56' }), { inkW: 1.4, inkHeavy: 2.4 })); f.stroke([q([-16, 76]), q([-15, 90]), q([-20, 108])], 3, INK, { op: 0.6 }); f.rivet(q([-10, 96]), 3, '#a89a6a'); X.drip(q([-20, 131])); }
 
   // ================================================================ far fingers over the rod; near arm and its fist
-  f.bone('hand_f'); fist(f, gF, rodA(tF), WF, 47, skin, { view: 'tips', part: 'over', r: 7, thumbSide: -1 });
+  f.bone('hand_f'); H5.re(f, () => fist(f, gF, rodA(tF), WF, 47, skin, { view: 'tips', part: 'over', r: 7, thumbSide: -1 }), () => { const c = lerp(EF, WF, 0.94), d = norm(sub(WF, EF)), n = [-d[1], d[0]], at = (x, y) => add(c, add(mul(n, x), mul(d, y)));   // it comes out of the cuff
+    clip(f, [at(90, 4), at(26, 4), at(0, 9), at(-26, 3), at(-90, 3), at(-90, 160), at(90, 160)].map(q => [...q, 1]), () => H5.close(f, gF, rodA(tF), WF, 45, skin, { side: 'f', view: 'back', E: EF, root: 0.4, fade: 0.05, reach: 0.72 })); });
   sleeve(f, SN, EN, WN, [66, 60, 52, 52, 40], oil, ['upperarm_n', 'forearm_n'], { full: 0.45 });
-  f.bone('hand_n'); fist(f, gN, rodA(tN), WN, 49, skin, { view: 'back', r: 7, ww: 0.3, thumbSide: 1 });
+  f.bone('hand_n'); H5.re(f, () => fist(f, gN, rodA(tN), WN, 49, skin, { view: 'back', r: 7, ww: 0.3, thumbSide: 1 }), () => H5.close(f, gN, rodA(tN), WN, 45, skin, { side: 'n', E: EN }));
   f.bone('forearm_n'); { const c = lerp(EN, WN, 0.95), d = norm(sub(WN, EN)), n = [-d[1], d[0]], q = [add(c, add(mul(n, 26), mul(d, -15))), add(c, add(mul(n, 28), mul(d, 4))), add(c, mul(d, 9)), add(c, add(mul(n, -28), mul(d, 4))), add(c, add(mul(n, -26), mul(d, -15))), add(c, mul(d, -9))]; f.part(q, cloth(f, oil, { inkW: 1.6, inkHeavy: 2.8 })); f.stitches([add(c, add(mul(n, 26), mul(d, 0))), add(c, mul(d, 5)), add(c, add(mul(n, -26), mul(d, 0)))], oil.l, 1); X.drip(add(c, add(mul(n, 30), [0, 8]))); }
   f.bone('root'); X.puddle([276, 789], 180, 0.36);
   return f;

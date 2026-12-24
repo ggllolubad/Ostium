@@ -5,6 +5,7 @@
 // Behind to front: far front of the gown, legs, doublet, far arm, gown's near side, kit at the belt, head, glass, hand, near sleeve.
 // Bones, names and parents as before.
 'use strict';
+const H5 = require('./kit_hand5');
 const D = require('./kit_bathsB');
 const { V, SK, man, skull, clothLeg, shoe, fist, hand, K, KI, E, INK, pal, clip, plane, hatch, open, flesh, cloth, leather, tube, limb2, sleeve, torn, runlet, R, LINEN, BRONZE, HIDE, WOOD, IRON, jag, body, crease, sore, peel, stain, blister, steam, K2 } = D;
 const { add, sub, mul, lerp, rot, mix, lp, ell, norm, Fig } = E;
@@ -76,12 +77,12 @@ function physicOfTheWaters() {
   steam(f, [318, 292], 120, 40, 0.5, -26);
 
   // ================================================================ the glass: thin, the light through it; its water at the boil
-  f.bone('hand_f'); fist(f, NK, Math.PI / 2, WF, 37, far, { view: 'tips', part: 'behind', r: 7, thumbSide: -1, fat: 1.08 });
+  f.bone('hand_f'); H5.re(f, () => fist(f, NK, Math.PI / 2, WF, 37, far, { view: 'tips', part: 'behind', r: 7, thumbSide: -1, fat: 1.08 }), () => H5.close(f, NK, Math.PI / 2, WF, 39, far, { side: 'f', view: 'palm', part: 'behind', E: EF }));
   f.bone('flask');
   { const [bx, by] = BU, G = [[487, 82], [489, 92], [488, 128], [484, 146], [470, 158], [461, 178], [463, 202], [478, 222], [500, 229], [522, 222], [537, 202], [539, 178], [530, 158], [516, 146], [512, 128], [511, 92], [514, 82]]; f.raw('<g opacity="0.62">'); f.flat(G, '#b9ccc8'); f.raw('</g>');
     clip(f, G, () => { const w = [[455, 176], [470, 170], [486, 175], [502, 169], [518, 175], [545, 170], [545, 235], [455, 235]]; f.flat(w, '#b98a34', { op: 0.86 }); plane(f, [[455, 176], [482, 180], [478, 206], [492, 230], [455, 235]], '#6e4a1c', 0.6); plane(f, [[506, 182], [530, 180], [532, 200], [514, 216], [506, 200]], '#f0cf70', 0.7); f.stroke([[460, 175], [484, 178], [504, 173], [540, 174]], 4, '#f8e6a6', { op: 0.85 }); for (const [x, y, r] of [[474, 196, 5], [488, 208, 6.4], [503, 198, 4], [516, 210, 5.4], [496, 220, 3.6], [524, 192, 3], [482, 184, 3.4], [510, 184, 4.6], [496, 188, 2.6]]) { f.flat(ell([x, y], r, r, 0, 9), '#e8c870', { op: 0.75 }); f.flat(ell([x - r * 0.2, y + r * 0.3], r * 0.62, r * 0.55, 0, 8), '#a87828', { op: 0.6 }); f.flat(ell([x + r * 0.35, y - r * 0.4], r * 0.24, r * 0.2, 0, 5), '#fffbe0'); } });
     f.line([...G], 2.6, INK); f.line([[487, 82], [500, 85], [514, 82]], 4.4, INK); f.line([[487, 82], [500, 85], [514, 82]], 1.8, '#e6f2ee'); f.stroke([[525, 162], [533, 180], [530, 200]], 4.6, '#ffffff', { op: 0.95 }); f.stroke([[468, 190], [470, 204], [480, 216]], 2.4, '#eaf6f2', { op: 0.6 }); f.line([[507, 90], [507.4, 128]], 2, '#ffffff', { op: 0.85 }); D.vap(f, [[490, 90], [476, 50], [480, 20], [506, 8], [524, 30], [526, 60], [510, 90]], { op: 0.8, k: 0.2 }); }
-  f.bone('hand_f'); fist(f, NK, Math.PI / 2, WF, 37, far, { view: 'tips', part: 'over', r: 7, thumbSide: -1, fat: 1.08 });
+  f.bone('hand_f'); H5.re(f, () => fist(f, NK, Math.PI / 2, WF, 37, far, { view: 'tips', part: 'over', r: 7, thumbSide: -1, fat: 1.08 }), () => H5.close(f, NK, Math.PI / 2, WF, 39, far, { side: 'f', view: 'palm', part: 'over', E: EF }));
 
   // ================================================================ near hand, resting on the gorget-basket at his belt, scrubbed raw; its forearm inside the wide sleeve
   f.bone('forearm_n'); f.part(tube([EN, lerp(EN, WN, 0.5), WN], [40, 34, 24]), cloth(f, gnF, { maxShade: 9 })); f.bone('hand_n'); hand(f, add(WN, [-10, -8]), 0.42, 66, sk, { view: 'back', fl: 1, spread: 0.1, curls: [0.42, 0.46, 0.5, 0.56], cdir: 1, thumb: [-0.5, 0.35], fat: 1.12, thumbUnder: true });

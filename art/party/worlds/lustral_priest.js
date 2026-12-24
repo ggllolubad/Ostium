@@ -5,6 +5,7 @@
 // Sides: faces right, right side to us; his right arm sprinkles, the left hangs behind him with the pail. Behind to front: far leg, far arm,
 // pail, near leg, trunk, kilt, tablet, neck and head, stole, sprinkler, near arm. Bones, names and parents as before.
 'use strict';
+const H5 = require('./kit_hand5');
 const D = require('./kit_bathsB');
 const { V, SK, man, skull, foot, fist, hand, K, KI, E, INK, pal, clip, plane, hatch, open, flesh, cloth, leather, tube, limb2, torn, runlet, R, LINEN, BRONZE, HIDE, WOOD, IRON, jag, body, crease, sore, peel, stain, blister, steam, copper, K2 } = D;
 const { add, sub, mul, lerp, rot, mix, lp, ell, norm, Fig } = E;
@@ -76,8 +77,8 @@ function lustralPriest() {
   limb2(f, SN, EN, WN, [54, 46, 33, 36, 21], red, ['upperarm_n', 'forearm_n']);
   f.bone('upperarm_n'); { const q = [lp(SN, EN, -0.24, 30), lp(SN, EN, 0.1, 30), lp(SN, EN, 0.02, 10), lp(SN, EN, 0.12, -6), lp(SN, EN, 0.0, -30), lp(SN, EN, -0.3, -30)]; D.KF.fadeIn(f, lp(SN, EN, 0.2, 0), lp(SN, EN, -0.06, 0), () => clip(f, ell(SN, 26, 27, 0, 16), () => f.flat(q, sk.c, { op: 0.8 }))); } sore(f, [lp(SN, EN, 0.4, 2), lp(SN, EN, 0.52, -8), lp(SN, EN, 0.76, -6), lp(SN, EN, 0.82, 6), lp(SN, EN, 0.62, 14), lp(SN, EN, 0.46, 12)], red, { dir: [1, 0.2], amp: 3, c: '#8f3c38' }); peel(f, lp(SN, EN, 0.44, 13), lp(SN, EN, 0.74, 13), 52, sk, { taper: 0.25, lean: -4 }); blister(f, [[...lp(SN, EN, 0.24, -10), 4.4], [...lp(SN, EN, 0.31, -14), 3.2], [...lp(SN, EN, 0.3, -5), 3]], pal('#d98a74', { d: '#7a3438', dd: '#411820', l: '#fbd0b8' }));
   f.bone('forearm_n'); { const bd = pal('#c9bfaa', { d: '#81776a', dd: '#4b433f', l: '#f3ebd6' }); for (const [t, s] of [[0.42, 0.06], [0.54, -0.05], [0.65, 0.06], [0.76, -0.04]]) { const w = 21 - t * 7, q = [lp(EN, WN, t - s, w), lp(EN, WN, t + 0.03, 0), lp(EN, WN, t + s, -w)]; f.part(tube(q, [13, 15, 13]), cloth(f, bd, { inkW: 1.2, inkHeavy: 2.2, castOp: 0.4, maxShade: 4 })); f.stroke([lp(EN, WN, t, w * 0.5), lp(EN, WN, t + 0.03, 0), lp(EN, WN, t + 0.02, -w * 0.6)], 1.8, bd.dd, { op: 0.5 }); } stain(f, [lp(EN, WN, 0.46, 8), lp(EN, WN, 0.6, 12), lp(EN, WN, 0.72, 4), lp(EN, WN, 0.58, -6)], '#a4473c', 0.5); const e = lp(EN, WN, 0.42, 16); f.part(tube([e, add(e, [-3, 18]), add(e, [4, 38])], [9, 9, 6]), cloth(f, bd, { inkW: 1.2, inkHeavy: 2 })); }
-  f.bone('hand_n'); fist(f, G1, Math.atan2(dv[1], dv[0]), WN, 39, red, { view: 'back', r: 5, thumbSide: 1, fat: 1.08, ww: 0.3 });
-  { const F = add(G1, add(mul(dv, 5), mul(nv, 9))); f.part(ell(F, 5, 3.6, Math.atan2(dv[1], dv[0]), 9), leather(f, GILT, { inkW: 1.1, inkHeavy: 1.8, cast: false, hatch: false })); }
+  f.bone('hand_n'); let G5 = null; H5.re(f, () => fist(f, G1, Math.atan2(dv[1], dv[0]), WN, 39, red, { view: 'back', r: 5, thumbSide: 1, fat: 1.08, ww: 0.3 }), () => { G5 = H5.close(f, G1, Math.atan2(dv[1], dv[0]), WN, 40, red, { side: 'n', E: EN, root: 0, fade: 0.1, reach: 0.74 }); });
+  { const F = G5.P(0.27, -0.14); f.part(ell(F, 5, 3.6, Math.atan2(dv[1], dv[0]), 9), leather(f, GILT, { inkW: 1.1, inkHeavy: 1.8, cast: false, hatch: false })); }
   f.bone('torso'); steam(f, [276, 292], 130, 46, 0.55, -12);
   return f;
 }

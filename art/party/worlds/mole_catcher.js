@@ -2,6 +2,7 @@
 // at a fresh hill, listening, both hands on the long spud he pins them with, its iron in the earth. Moleskin waistcoat, hat with a
 // tail in the band; the day's string hangs down his back, and none of it is keeping still. Built facing right.
 'use strict';
+const H5 = require('./kit_hand5');
 const { K, E, INK, T2, split, side, rnd, clipDraw, soft, rib, head, tidy, toadstool, rope } = require('./kit_foe3');
 const GB = require('./kit_gardenB');
 const D = require('./kit_flesh3');
@@ -41,7 +42,9 @@ function moleCatcher() {
   // =========== the far arm: shirt sleeve rolled, the hand high on the haft
   D.sleeve(f, SF, EF, lerp(EF, WF, 0.24), [54, 52, 46, 42, 40], shF, ['upperarm_f', 'forearm_f'], { full: 0.6 });
   f.bone('forearm_f'); { const R = rib([lerp(EF, WF, 0.16), lerp(EF, WF, 0.55), WF], [19, 17, 12], 6), p = R.band(0, 1, 1, -1); f.part(p, D.flesh(f, skinF, { inkW: 1.8, inkHeavy: 3.4, maxShade: 8 })); f.stroke([R.on(0.3, -0.1), R.on(0.7, 0), R.on(1, 0)], 2.4, skinF.dd, { op: 0.55 }); const c = R.band(0, 0.2, 1.3, -1.3, 4); f.part(c, CO(shF, { maxShade: 5 })); }
-  f.bone('hand_f'); GB.grip(f, hu(372), Math.PI / 2 + 0.07, WF, 46, Object.assign({ warm: '#8a5250' }, skinF), { ts: -1 });
+  f.bone('hand_f'); H5.re(f, () => GB.grip(f, hu(372), Math.PI / 2 + 0.07, WF, 46, Object.assign({ warm: '#8a5250' }, skinF), { ts: -1 }), () => { const o = { side: 'f', view: 'palm', E: EF };
+    // the palm lies behind the haft: only what stands out beside it is drawn
+    clipDraw(f, [[300, 200], add(hu(200), [-9, 0]), add(hu(372), [-9, 0]), add(hu(560), [-9, 0]), [300, 560]].map(q => [...q, 1]), () => H5.close(f, hu(372), Math.PI / 2 + 0.07, WF, 46, skinF, { ...o, part: 'behind' })); H5.close(f, hu(372), Math.PI / 2 + 0.07, WF, 46, skinF, { ...o, part: 'over' }); });
 
   // =========== his trunk, bent over the knee: shirt, moleskin waistcoat, the skirts of it behind
   f.bone('torso');

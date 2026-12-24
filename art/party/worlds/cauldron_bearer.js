@@ -6,6 +6,7 @@
 // shoulders; palms are behind it, the fingers come over it toward us. Behind to front: far copper, far arm, legs, trunk, apron, near arm,
 // palms, beam, fingers, pads, neck and head, near copper. Bones, names and parents as before.
 'use strict';
+const H5 = require('./kit_hand5');
 const D = require('./kit_bathsB');
 const { V, SK, man, skull, foot, fist, hand, K, KI, E, INK, pal, clip, plane, hatch, open, flesh, cloth, leather, tube, limb2, torn, runlet, R, LINEN, COP, BRONZE, HIDE, WOOD, IRON, jag, body, crease, sore, peel, stain, blister, steam, copper, K2 } = D;
 const { add, sub, mul, lerp, rot, mix, lp, ell, norm, Fig } = E;
@@ -63,12 +64,12 @@ function cauldronBearer() {
   D.foldArm(f, SN, EN, WN, [152, 106, 108, 66], sk, ['upperarm_n', 'forearm_n']);
   f.bone('forearm_n'); for (const [t, v, l] of [[0.32, -16, 46], [0.5, -28, 34]]) { const p = lp(EN, WN, t, v), e = lp(EN, WN, t + l / 180, v + 8); f.stroke([p, add(lerp(p, e, 0.5), [4, 0]), e], 10, '#e2a690', { op: 0.75 }); f.stroke([add(p, [3, 0]), add(lerp(p, e, 0.5), [6, 0]), e], 3.4, '#fde2d0', { op: 0.75 }); }
   const by = x => { let i = 0; while (i < ym.length - 2 && ym[i + 1][0] < x) i++; const t = (x - ym[i][0]) / (ym[i + 1][0] - ym[i][0]); return ym[i][1] + (ym[i + 1][1] - ym[i][1]) * t; }, GN = [266, by(266)], GF = [806, by(806)];
-  f.bone('hand_f'); fist(f, GF, 0.13, WF, 82, far, { view: 'tips', part: 'behind', r: 19, thumbSide: -1 }); f.bone('hand_n'); fist(f, GN, -0.27, WN, 86, sk, { view: 'tips', part: 'behind', r: 19, thumbSide: 1 });
+  f.bone('hand_f'); H5.re(f, () => fist(f, GF, 0.13, WF, 82, far, { view: 'tips', part: 'behind', r: 19, thumbSide: -1 }), () => 0); f.bone('hand_n'); H5.re(f, () => fist(f, GN, -0.27, WN, 86, sk, { view: 'tips', part: 'behind', r: 19, thumbSide: 1 }), () => 0);
   // ================================================================ the yoke, hewn from one trunk, bowed
   f.bone('yoke');
   { const hw = [15, 18, 23, 30, 25, 18, 14], q = [[104, 486], ...ym.map((z, i) => add(z, [0, -hw[i]])), [1004, 466], ...ym.map((z, i) => add(z, [0, hw[i]])).reverse()]; f.part(q, leather(f, WOOD, { fill: '#61452f', maxShade: 17, tex: null, inkW: 2.2, inkHeavy: 4.6, castOp: 0.7 })); clip(f, q, () => { f.stroke(ym.map((z, i) => add(z, [0, hw[i] * 0.55])), 22, WOOD.dd, { op: 0.5 }); f.stroke(ym.map((z, i) => add(z, [0, -hw[i] * 0.6])), 9, WOOD.l, { op: 0.65 }); for (let i = 0; i < 46; i++) { const x = R(f, 110, 920), l = R(f, 40, 130), v = R(f, -0.85, 0.85), z = u => [u, by(Math.min(985, u)) + v * 20]; f.line([z(x), z(x + l * 0.5), z(x + l)], R(f, 1.2, 2.4), i % 4 ? WOOD.dd : WOOD.l, { op: 0.65 }); } f.stroke([[430, 404], [470, 408], [520, 402]], 4, INK, { op: 0.8 }); });
     for (const x of [196, 902]) { const y = by(x), a = x < 500 ? -0.28 : 0.16; f.part([[-12, -23], [12, -23], [13, 23], [-13, 23]].map(z => [...add([x, y], rot(z, a)), 1]), leather(f, IRON, { inkW: 1.8, inkHeavy: 3.4, castOp: 0.6 })); f.rivet([x, y - 6], 4.6, IRON.c); } }
-  f.bone('hand_f'); fist(f, GF, 0.13, WF, 82, far, { view: 'tips', part: 'over', r: 19, thumbSide: -1 }); f.bone('hand_n'); fist(f, GN, -0.27, WN, 86, sk, { view: 'tips', part: 'over', r: 19, thumbSide: 1 });
+  f.bone('hand_f'); H5.re(f, () => fist(f, GF, 0.13, WF, 82, far, { view: 'tips', part: 'over', r: 19, thumbSide: -1 }), () => H5.close(f, add(GF, [0, 24]), 0.13, WF, 82, far, { side: 'f', view: 'back', E: EF })); f.bone('hand_n'); H5.re(f, () => fist(f, GN, -0.27, WN, 86, sk, { view: 'tips', part: 'over', r: 19, thumbSide: 1 }), () => H5.close(f, add(GN, [0, 24]), -0.27, WN, 86, sk, { side: 'n', view: 'back', E: EN }));
   // rag wads, tied on where it bites
   f.bone('yoke'); for (const [x, w, a] of [[462, 98, -0.1], [698, 84, 0.12]]) { const y = by(x), F = q => q.map(z => add([x, y], rot(z, a))), rg = pal('#9c8f7a', { d: '#5b5148', dd: '#322b2a', l: '#cfc3a8' }), q = F([[-w * 0.5, -22], [-w * 0.3, -38], [w * 0.1, -40], [w * 0.46, -28], [w * 0.52, 4], [w * 0.4, 32], [0, 42], [-w * 0.42, 34], [-w * 0.55, 6]]); f.part(q, cloth(f, rg, { maxShade: 16, inkW: 2, inkHeavy: 4, castOp: 0.7 })); clip(f, q, () => { for (const [z, k] of [[[[-w * 0.5, -8], [-w * 0.1, -16], [w * 0.4, -22]], 12], [[[-w * 0.5, 12], [0, 8], [w * 0.5, -4]], 12], [[[-w * 0.4, 30], [0, 26], [w * 0.4, 18]], 10]]) V.fold(f, F(z), k, rg); stain(f, F([[-10, 6], [20, -4], [30, 20], [6, 34], [-14, 26]]), '#8a3f38', 0.45); }); for (const u of [-0.26, 0.24]) K2.rope(f, F([[u * w, -40], [u * w + 6, 0], [u * w, 40]]), 9); }
 

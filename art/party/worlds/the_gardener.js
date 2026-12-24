@@ -3,6 +3,7 @@
 // apron over a fine old shirt. What hangs from his shoulders is a cape of moss that brackets have grown through in shelves, and it
 // drags on the ground behind. Built facing right.
 'use strict';
+const H5 = require('./kit_hand5');
 const { K, E, INK, T2, split, side, rnd, clipDraw, soft, rib, head, tidy, toadstool, rope, drip } = require('./kit_foe3');
 const GB = require('./kit_gardenB');
 const D = require('./kit_flesh3');
@@ -74,7 +75,7 @@ function theGardener() {
   f.bone('shear_a'); { f.part(ell(PV, 17, 16, 0, 14), { fill: '#8f7a44', shadow: '#40331a', light: '#d8c27e', shade: 0.42, inkW: 2.2, inkHeavy: 4, hatch: false }); f.line([add(PV, [-8, -5]), add(PV, [8, 6])], 4, '#40331a'); }
   GB.elbowSleeve(f, SN, EN, lerp(EN, WN, 0.52), [48, 44, 40, 41, 38], sh, ['upperarm_n', 'forearm_n'], { look: { tex: 'weave1401' } });
   f.bone('forearm_n'); { const R = rib([lerp(EN, WN, 0.3), lerp(EN, WN, 0.66), WN], [28, 25, 19], 7), p = R.band(0, 1, 1, -1); f.part(p, D.flesh(f, skin, { inkW: 2.4, inkHeavy: 4.8, maxShade: 12 })); clipDraw(f, p, () => { D.plane(f, R.band(0, 1, 0.3, 1.2, 6), skin.dd, 0.38); for (const v of [-0.4, 0.1]) f.stroke([R.on(0.3, v), R.on(0.7, v * 0.8), R.on(1, v * 0.5)], 3.6, skin.dd, { op: 0.5 }); }); const c = R.band(0, 0.26, 1.42, -1.42, 5); f.part(c, CO(sh, { maxShade: 10, inkW: 2, inkHeavy: 4.2 })); T2.fold(f, [R.on(0.04, 1.2), R.on(0.16, 0), R.on(0.06, -1.2)], 8, sh.c); }
-  f.bone('hand_n'); GB.grip(f, lerp([604, 760], PV, 0.24), Math.atan2(PV[1] - 760, PV[0] - 604), WN, 74, Object.assign({ warm: '#8f6a78' }, skin), { ts: -1 });
+  f.bone('hand_n'); H5.re(f, () => GB.grip(f, lerp([604, 760], PV, 0.24), Math.atan2(PV[1] - 760, PV[0] - 604), WN, 74, Object.assign({ warm: '#8f6a78' }, skin), { ts: -1 }), () => H5.close(f, lerp([604, 760], PV, 0.24), Math.atan2(PV[1] - 760, PV[0] - 604), WN, 74, skin, { side: 'n', E: EN, nailC: '#4a3f4e' }));
   return tidy(f);
 }
 module.exports = { build: theGardener, heroes: [{ key: 'the_gardener', name: 'The Gardener', tier: 'elite', w: W, h: H, flip: true, build: theGardener }] };

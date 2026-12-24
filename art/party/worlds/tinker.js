@@ -4,6 +4,7 @@
 // Built facing right, seen on his right side. Near = his right, the small hammer in it; far = his left, holding the far strap at the collar bone.
 // Layers: load (back to front: frame, far pots, near pots, runs of metal, comb), lantern, far leg, near leg, coat, straps, apron, far arm, head, near arm, hammer.
 'use strict';
+const H5 = require('./kit_hand5');
 const B = require('./kit_roadB');
 const { R, M, G, W3, E, INK, F2, F3, pal, clip, split, side, rnd, form, fo } = B;
 const { add, sub, mul, lerp, rot, mix, lp, ell, frame, norm } = E;
@@ -96,7 +97,7 @@ function tinker() {
   // =========== the far arm holds the far strap; both straps over the shoulders, biting
   f.bone('torso'); B.band(f, [[420, 470], [444, 496], [450, 524], [428, 552], [388, 578]], 13, R.hideD, { cast: false });
   F3.sleeve(f, SF, EF, lerp(EF, WF, 0.6), [62, 58, 50, 46, 42], coF, ['upperarm_f', 'forearm_f'], { full: 0.6 }); f.bone('forearm_f'); B.flesh(f, W3.rib([lerp(EF, WF, 0.5), WF, lerp(WF, [449, 520], 0.5)], [16, 14, 15], 6), skF, () => B.vein(f, [[446, 530], [436, 546], [424, 556]], 2, 12)); { const c = [lp(EF, WF, 0.44, -22), lp(EF, WF, 0.62, -23), lp(EF, WF, 0.68, 0), lp(EF, WF, 0.62, 23), lp(EF, WF, 0.44, 23)]; form(f, c, B.CL(f, coF, { maxShade: 5 }), () => fo(f, [lp(EF, WF, 0.52, -24), lp(EF, WF, 0.57, 0), lp(EF, WF, 0.52, 24)], 6, coF)); }
-  f.bone('hand_f'); B.band(f, [[436, 482], [448, 504], [453, 530], [460, 566]], 13, R.hide, { cast: false }); { const e = [[454, 560], [466, 558], [468, 574, 1], [460, 570], [457, 577, 1]]; form(f, e, B.LE(f, R.hide, { inkW: 1.4, inkHeavy: 2.4, cast: false })); } F3.fist(f, [450, 518], 1.45, WF, 38, skF, { view: 'back', r: 7, thumbSide: -1, ww: 0.4 });
+  f.bone('hand_f'); H5.re(f, () => 0, () => H5.close(f, [450, 518], 1.45, WF, 40, skF, { side: 'f', view: 'palm', part: 'behind', E: EF })); B.band(f, [[436, 482], [448, 504], [453, 530], [460, 566]], 13, R.hide, { cast: false }); { const e = [[454, 560], [466, 558], [468, 574, 1], [460, 570], [457, 577, 1]]; form(f, e, B.LE(f, R.hide, { inkW: 1.4, inkHeavy: 2.4, cast: false })); } H5.re(f, () => F3.fist(f, [450, 518], 1.45, WF, 38, skF, { view: 'back', r: 7, thumbSide: -1, ww: 0.4 }), () => H5.close(f, [450, 518], 1.45, WF, 40, skF, { side: 'f', view: 'palm', part: 'over', E: EF }));
   f.bone('torso'); B.band(f, [[338, 450], [366, 448], [388, 466], [392, 500], [376, 540], [344, 574]], 16, R.hide, { buckle: 0.7 });
 
   // =========== head: thrust out, teeth locked, soot to the eyes; a leather cap too small for the hair it is lifting on
