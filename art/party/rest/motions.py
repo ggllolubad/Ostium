@@ -43,6 +43,21 @@ SETS.update({
                                 [key(0.0), key(0.25, hand_f=10, head=2.5), key(0.45, hand_f=-7, head=3), key(0.65, hand_f=9, hand_n=-3), key(0.85, hand_f=-3, head=1), key(1.0, hand_f=0, hand_n=0, head=0)], 6.0, 4.2),
 })
 
+SETS.update({
+    # the point of the rapier stays where it is; the pommel goes round between finger and thumb
+    "duelist": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0), key(0.5, torso=-0.5, head=0.9, upperarm_n=0.5, upperarm_f=0.5)],
+                    [key(0.0), key(0.2, rapier=1.1, forearm_n=1.2, hand_n=-3, head=1.5), key(0.4, rapier=-0.9, forearm_n=-1, hand_n=3), key(0.6, rapier=1.1, forearm_n=1.2, hand_n=-3, head=2.5), key(0.8, rapier=-0.6, forearm_n=-0.7, hand_n=2, head=1), key(1.0, rapier=0, forearm_n=0, hand_n=0, head=0)], 4.9, 4.4),
+    # the cloth goes down the blade and comes back
+    "duelist__bladedancer": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0, plume=0), key(0.5, torso=-0.4, head=0.7, upperarm_n=0.4, upperarm_f=0.4, plume=1.6)],
+                    [key(0.0), key(0.35, upperarm_n=-5, forearm_n=1.5, hand_n=3.5, head=2, plume=-2), key(0.5, "out", upperarm_n=-5.5, forearm_n=2, hand_n=3.5, head=2), key(0.85, upperarm_n=1.5, forearm_n=0, hand_n=-1, head=1, plume=1.5), key(1.0, upperarm_n=0, forearm_n=0, hand_n=0, head=0, plume=0)], 4.6, 4.0),
+    # almost nothing: one long breath, the hood sinks against the grip and lifts again
+    "duelist__executioner": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0, noose=-0.8), key(0.5, torso=-0.35, head=0.35, upperarm_n=0.35, upperarm_f=0.35, noose=0.8)],
+                    [key(0.0), key(0.4, head=2.2, noose=1.2), key(0.7, head=2.4, noose=-0.8), key(1.0, head=0, noose=0)], 6.8, 5.4),
+    # three short strokes on the leather
+    "duelist__bloodletter": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0), key(0.5, torso=-0.45, head=0.6, upperarm_n=0.45, upperarm_f=0.45)],
+                    [key(0.0), key(0.14, upperarm_n=2.5, forearm_n=-2, hand_n=-3), key(0.28, "out", upperarm_n=-3, forearm_n=2, hand_n=2, head=1), key(0.42, upperarm_n=2.5, forearm_n=-2, hand_n=-3), key(0.56, "out", upperarm_n=-3, forearm_n=2, hand_n=2, head=1.5), key(0.7, upperarm_n=2.5, forearm_n=-2, hand_n=-3), key(0.84, "out", upperarm_n=-3, forearm_n=2, hand_n=2), key(1.0, upperarm_n=0, forearm_n=0, hand_n=0, head=0)], 4.3, 3.8),
+})
+
 if __name__ == "__main__":
     for k, d in SETS.items():
         if len(sys.argv) < 2 or k in sys.argv[1:]:
