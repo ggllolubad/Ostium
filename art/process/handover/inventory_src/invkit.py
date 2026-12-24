@@ -105,7 +105,11 @@ class Words:
         shape(d, 1.9 * k, (20, 13, 10, 255)); shape(d, 0, (150, 140, 118, 255)); c = {'hp': ((190, 34, 26), (98, 12, 10)), 'stress': ((142, 100, 184), (72, 42, 98))}[kind]; m = Image.new('L', (W, H), 0); shape(ImageDraw.Draw(m), -1.2 * k, 255); e = Image.new('L', (W, H), 0); ImageDraw.Draw(e).rectangle((0, 0, x0 + (x1 - x0) * frac, H), fill=255)
         yy = np.linspace(0, 1, H)[:, None, None]; g = (np.array(c[0]) * (1 - yy) + np.array(c[1]) * yy).repeat(W, 1).astype(np.uint8); g = Image.fromarray(g); L.paste(g, (0, 0), Image.fromarray(np.minimum(np.asarray(m), np.asarray(e)))); d.line((x0 + r, cy - r * .5, x1 - r * 1.4, cy - r * .5), fill=(255, 250, 235, 120), width=int(1.6 * k)); L = L.resize((int(W * s.k / k), int(H * s.k / k)), Image.LANCZOS); s.im.paste(L, (int(x * s.k), int((y - 13) * s.k)), L)
     def hero(s, x, y, key, name, hp, mx, stress, on=False, note='', w=66):
-        p = Image.open(os.path.join(ROOT, 'assets/art/ui/portraits/%s.png' % key)).convert('RGBA'); p = p.resize((int(110 * s.k), int(132 * s.k)), Image.LANCZOS); q = np.asarray(p, np.float32).copy(); q[..., :3] *= (1.0, .93, .82) if on else (.62, .58, .54); p = Image.fromarray(q.astype(np.uint8)); s.im.paste(p, (int(x * s.k), int((y - 26) * s.k)), p); s.vials(x + 110, y, name, hp, mx, stress, on, note, w)
+        p = Image.open(os.path.join(ROOT, 'assets/art/ui/portraits/%s.png' % key)).convert('RGBA'); p = p.resize((int(110 * s.k), int(132 * s.k)), Image.LANCZOS); q = np.asarray(p, np.float32).copy(); q[..., :3] *= (1.0, .93, .82) if on == 1 else ((1.18, 1.06, .88) if on == 2 else (.62, .58, .54)); p = Image.fromarray(np.clip(q, 0, 255).astype(np.uint8))
+        if on == 2:      # the one you point at: gilt corners as on every thing the keys stand on, and light behind
+            g = np.asarray(s.im, np.float32); H, W = g.shape[:2]; yy, xx = np.mgrid[0:H, 0:W]; d_ = np.hypot((xx / s.k - x - 120) / 170, (yy / s.k - y - 30) / 80); s.im = Image.fromarray(np.clip(g * (1 + .9 * np.clip(1 - d_, 0, 1))[..., None] + np.clip(1 - d_, 0, 1)[..., None] * (34, 22, 9), 0, 255).astype(np.uint8)); d = ImageDraw.Draw(s.im); x0, y0, x1, y1 = x - 4, y - 16, x + 262, y + 70
+            for cx, cy, sx, sy in ((x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)): d.line([((cx + 16 * sx) * s.k, cy * s.k), (cx * s.k, cy * s.k), (cx * s.k, (cy + 16 * sy) * s.k)], fill=(232, 191, 98), width=int(2.2 * s.k))
+        s.im.paste(p, (int(x * s.k), int((y - 26) * s.k)), p); s.vials(x + 110, y, name, hp, mx, stress, on, note, w)
     def vials(s, x, y, name, hp, mx, stress, on=False, note='', w=66):
         s.put(name, x + 2, y + 4, 21, 'sc', GOLD if on else CREAM, 'l'); s.vial(x, y + 28, w, hp / mx, 'hp'); s.put('%d/%d' % (hp, mx), x + w + 34, y + 28, 17, 'sc', CREAM, 'l'); s.vial(x, y + 52, w, min(1, stress / 200), 'stress'); s.put('%d' % stress, x + w + 34, y + 52, 17, 'sc', VIO, 'l')
         if note: s.put(note, x + 2, y + 76, 16, 'it', RED, 'l')
@@ -133,9 +137,33 @@ def ghost(im, c, dx, dy, a, sc=1.0, blur=0.0, ang=0.0, k=1.0, tint=(1, 1, 1)):
     return Image.fromarray(np.clip(b, 0, 255).astype(np.uint8))
 
 
+def posed(key, spec='', skip=(), put=None, S=2.0):
+    """the hero's rig with its joints turned ('bone=deg,...'), layers whose names hold a word of `skip` left out, and put = {bone: (picture, its grip in px, its scale, degrees)} drawn in that bone's place.
+    On the canvas of full.webp's proportions, S px to the unit"""
+    import math
+    d = json.load(open(os.path.join(ROOT, 'data/rigs_li/%s.json' % key))); B = d['bones']; rot, sh = {}, {}
+    for t in filter(None, spec.split(',')): b, a = t.split('='); a = [float(v) for v in a.split(':')] + [0, 0]; rot[b] = a[0]; sh[b] = (a[1], a[2])
+    def M(b):
+        p = B[b]['parent']; px, py = B[b]['pivot']; dx, dy = sh.get(b, (0, 0)); t = math.radians(rot.get(b, 0)); c, s = math.cos(t), math.sin(t); m = np.array([[c, -s, px - c * px + s * py + dx], [s, c, py - s * px - c * py + dy], [0, 0, 1]]); return m if p is None else M(p) @ m
+    W, H = d['canvas']; pad = 60; out = np.zeros((int((H + 24) * S), int((W + 2 * pad) * S), 4), np.float32); T0 = np.array([[S, 0, pad * S], [0, S, 0], [0, 0, 1.]]); done = set()
+    def over_(i, m):
+        q = np.asarray(i.convert('RGBA'), np.float32).copy(); q[..., :3] *= q[..., 3:] / 255; k = np.hypot(m[0, 0], m[1, 0]); q = cv2.GaussianBlur(q, (0, 0), .42 / k) if k < .8 else q; w = cv2.warpAffine(q, m[:2].astype(np.float32), (out.shape[1], out.shape[0]), flags=cv2.INTER_LINEAR); out[:] = out * (1 - w[..., 3:] / 255) + w
+    for l in sorted(d['layers'], key=lambda l: l['z']):
+        b = l['bone']; m = M(b) if b in B else np.eye(3)
+        if put and b in put:
+            if b not in done: i, g, k, a = put[b]; done.add(b); t = np.radians(a); c, s = np.cos(t) * k, np.sin(t) * k; p = B[b]['pivot']; over_(i, T0 @ m @ np.array([[c, -s, p[0] - c * g[0] + s * g[1]], [s, c, p[1] - s * g[0] - c * g[1]], [0, 0, 1]]))
+            continue
+        if any(w in l['name'] for w in skip): continue
+        i = Image.open(os.path.join(ROOT, 'assets/art/rigs_li/%s/%s.webp' % (key, l['name']))).convert('RGBA'); f = os.path.join(ROOT, 'assets/art/rigs_li/%s/%s_s.webp' % (key, l['name']))
+        if os.path.exists(f):      # its shading map, with the painted look's key light (shaders/rig_lit.gdshader)
+            g = np.asarray(Image.open(f).convert('RGB').resize(i.size), np.float32) / 255; t = -np.arctan2(m[1, 0], m[0, 0]); kx, ky = -.6 * np.cos(t) + .8 * np.sin(t), -.6 * np.sin(t) - .8 * np.cos(t); lit = np.maximum(.15 + .85 * (g[..., 2] * 1.5 + (g[..., 0] * 2 - 1) * kx + (g[..., 1] * 2 - 1) * ky), .14); q = np.asarray(i, np.float32).copy(); q[..., :3] = np.clip((q[..., :3] / 255) ** 2.2 * lit[..., None], 0, 1) ** (1 / 2.2) * 255; i = Image.fromarray(q.astype(np.uint8))
+        over_(i, T0 @ m @ np.array([[l['size'][0] / i.width, 0, l['pos'][0]], [0, l['size'][1] / i.height, l['pos'][1]], [0, 0, 1]]))
+    a = np.maximum(out[..., 3:], 1e-3); out[..., :3] = np.clip(out[..., :3] / a * 255, 0, 255); return Image.fromarray(out.astype(np.uint8)), d
+
+
 def figure(im, key, x, y, k, flip=False, fire=(800, 545), amb=(.10, .12, .15), warm=(1.35, .95, .60), power=1.4, reach=330, rim=1.1, shadow=.8, gray=.35, al=1.0):
     """a drawn hero (rigs_li/<key>/full.webp) standing or sitting at the stage place of their feet, lit by a fire at `fire`: the side turned to it is bright"""
-    z = im.size[0] / 1600; a = Image.open(os.path.join(ROOT, 'assets/art/rigs_li/%s/full.webp' % key)).convert('RGBA'); b = a.getbbox(); W0 = a.width; a = a.crop((0, 0, W0, b[3])); a = a.transpose(Image.FLIP_LEFT_RIGHT) if flip else a; a = a.resize((int(a.width * k * z), int(a.height * k * z)), Image.LANCZOS)
+    z = im.size[0] / 1600; a = Image.open(os.path.join(ROOT, 'assets/art/rigs_li/%s/full.webp' % key)).convert('RGBA') if isinstance(key, str) else key; b = a.getbbox(); W0 = a.width; a = a.crop((0, 0, W0, b[3])); a = a.transpose(Image.FLIP_LEFT_RIGHT) if flip else a; a = a.resize((int(a.width * k * z), int(a.height * k * z)), Image.LANCZOS)
     q = np.asarray(a, np.float32).copy(); H, W = q.shape[:2]; X = (np.arange(W) / z + x - W / z / 2)[None]; Y = (np.arange(H) / z + y - H / z)[:, None]; d = np.hypot((X - fire[0]) / reach, (Y - fire[1]) / reach); L = 1 / (1 + d ** 2); m = q[..., 3] / 255; n = cv2.GaussianBlur(m, (0, 0), 9 * z); gx, gy = cv2.Sobel(n, cv2.CV_32F, 1, 0), cv2.Sobel(n, cv2.CV_32F, 0, 1)
     ux, uy = (fire[0] - X), (fire[1] - Y); l = np.hypot(ux, uy); side = np.clip(-(gx * ux + gy * uy) / l * 9 * z, -.3, 1); g = q[..., :3].mean(-1, keepdims=True); c = g * gray + q[..., :3] * (1 - gray); lit = np.array(amb) + (power * L)[..., None] * np.array(warm) * .8 + (np.clip(side, 0, 1) * L * rim)[..., None] * np.array(warm); q[..., :3] = np.clip(c * lit, 0, 255)
     if shadow:

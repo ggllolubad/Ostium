@@ -38,9 +38,9 @@ def place(S, k, lit=False):
     m = tk.stitches(np.concatenate([q, q[:1]]), TOP + .0098, .016, .011, .0024 if lit else .0017); S.add(m, 'emit' if lit else 'straw', '#ffc860' if lit else '#b7a578', '#ffb040' if lit else '#7c6c48', (1.5,) if lit else (0, 0, 0), ink=.4)
 
 
-def pouch(S, x, y, rune=None):
+def pouch(S, x, y, rune=None, k=1.0):
     """a socket: a little leather keeper sewn to the cloth beside the thing; the rune stone is thrust into it"""
-    q = P((x - 25, y - 22), (x + 25, y - 24), (x + 27, y + 26), (x - 27, y + 28)); S.add(tk.sheet(tk.ragged(q, .008, .001, int(x)), TOP + .007, .003, lambda a, b: 0 * a + .001, .008, 4, .002), 'leather', '#5a3a22', '#3a2416', shine=.15); S.add(tk.stitches(np.concatenate([q * .86 + q.mean(0) * .14, (q * .86 + q.mean(0) * .14)[:1]]), TOP + .013, .007, .005, .0010), 'straw', '#a8925e', ink=.3)
+    q = P((x - 25 * k, y - 22 * k), (x + 25 * k, y - 24 * k), (x + 27 * k, y + 26 * k), (x - 27 * k, y + 28 * k)); S.add(tk.sheet(tk.ragged(q, .008, .001, int(x)), TOP + .007, .003, lambda a, b: 0 * a + .001, .008, 4, .002), 'leather', '#5a3a22', '#3a2416', shine=.15); S.add(tk.stitches(np.concatenate([q * .86 + q.mean(0) * .14, (q * .86 + q.mean(0) * .14)[:1]]), TOP + .013, .007, .005, .0010), 'straw', '#a8925e', ink=.3)
     if rune: thing(S, rune, x, y, .098, TOP + .012)
 
 
@@ -55,7 +55,7 @@ def her(S, give=False):
         else: w = fk.hand(S, (c[0], c[2]), fwd, left, TOP + .010, SK, 1.0, curl=.42, spread=.8, bony=.75, fat=.96, grime=.5)
         e = (s * .42, 1.36, c[2] + .30); out = fk.forearm(S, w, e, (s * .30, 1.70, c[2] + .52), SK, r=(.0245, .036, .042, .055))
         R = [rope([out(t + .010 * np.sin(a), a, .0035) for a in np.linspace(0, 2 * np.pi, 22)], .0036, 1) for t in ((.10, .135, .17, .36, .40) if left else (.12, .16, .33, .37, .41, .45))]; S.add(add(R), 'straw', '#b39c66', '#7c6a44', ink=.7)
-        sl = lambda u, v: (lambda t, a: tuple(np.moveaxis(np.array([[out(min(1.0, tt), aa, .012 + .016 * tt + .007 * np.sin(aa * 5 + 2)) for tt, aa in zip(r1, r2)] for r1, r2 in zip(t, a)]), -1, 0)))(.66 + .34 * v + .05 * np.sin(u * 40) * (1 - v), u * 2 * np.pi)
+        sl = lambda u, v: (lambda t, a: tuple(np.moveaxis(np.array([[out(min(1.0, tt), aa, .012 + .016 * tt + .007 * np.sin(aa * 5 + 2)) for tt, aa in zip(r1, r2)] for r1, r2 in zip(t, a)]), -1, 0)))((.42 if left else .66) + (.58 if left else .34) * v + .05 * np.sin(u * 40) * (1 - v), u * 2 * np.pi)
         S.add(thick(grid(sl, 40, 7), .004), 'cloth', '#34482f', '#203022', (0, 380, 0, .08), shine=.03)
 
 
@@ -75,16 +75,18 @@ def build(state):
     c = C.at(470, 812, TOP); satchel(S, (c[0], c[2]), TOP, 6, .74)
     for id, x, y, m in SPARE:
         if not (eq and id == 'w_witch_skull'): thing(S, id, x, y, m, TOP + .004)
-    if eq: thing(S, 'w_coffin_nail', 716, 742, .27, TOP + .004); c = C.at(452, 352, TOP + .10); S.hold = lay(S, 'w_witch_skull', (c[0], 0, c[2]), TOP + .10, .262, tilt=-14)
+    for x, y in ((782, 790), (966, 790), (1034, 796), (1262, 790)): pouch(S, x, y, None, .62)
+    eq or pouch(S, 782, 750, None, .62)
+    if eq: pouch(S, 536, 416, None, .8); pouch(S, 536, 372, None, .8); thing(S, 'w_coffin_nail', 716, 742, .27, TOP + .004); c = C.at(452, 352, TOP + .10); S.hold = lay(S, 'w_witch_skull', (c[0], 0, c[2]), TOP + .10, .262, tilt=-14)
     her(S, eq)
     # what everyone lives on, at your left; what the company was given, at your right
     for id, x, y, m in (('food_3', 118, 262, .205), ('light_2', 240, 262, .19), ('medicine_2', 112, 432, .18), ('tools_2', 238, 430, .185)): thing(S, id, x, y, m, TOP + .002)
     q = P((1330, 214), (1540, 212), (1558, 510), (1338, 512)); S.add(tk.sheet(tk.ragged(q, .016, .003, 51), TOP + .001, .003, WOOL(61, .002), .015, 8, .003), 'cloth', '#2b2730', '#1a171e', (0, 620, .2, .05), shine=.02)
     for id, x, y, m in (('rl_drowned_lantern', 1392, 276, .165), ('rl_black_pearl', 1492, 280, .145), ('rl_hourglass', 1396, 412, .155), ('rl_whetstone_psalter', 1500, 412, .155)): thing(S, id, x, y, m, TOP + .008)
-    thing(S, 'purse_open', 1524, 772, .15, TOP + .002); thing(S, 'coins_gold', 1490, 812, .050, TOP + .003)
-    belt(S, 1346, 662, TOP, 3, 78); thing(S, 'fl_heal', 1385, 662, .125, TOP + .014, turn=62); thing(S, 'fl_frost', 1463, 662, .125, TOP + .014, turn=70)
-    for id, x, y in (('r_iron', 1336, 776), ('r_haste', 1420, 780)): thing(S, id, x, y, .10, TOP + .004)
-    S.deck = deck(S, 172, 660, TOP); return S
+    thing(S, 'purse_open', 152, 556, .135, TOP + .002); thing(S, 'coins_gold', 204, 574, .046, TOP + .003)
+    belt(S, 1350, 656, TOP, 3, 62, .82); thing(S, 'fl_heal', 1381, 656, .11, TOP + .014, turn=62); thing(S, 'fl_frost', 1443, 656, .11, TOP + .014, turn=70)
+    for id, x, y in (('r_iron', 1392, 782), ('r_haste', 1488, 784)): thing(S, id, x, y, .10, TOP + .004)
+    S.deck = deck(S, 172, 730, TOP, size=.86); return S
 
 
 def words(im, S, state):
@@ -94,17 +96,17 @@ def words(im, S, state):
     N = [('Coffin Nail', ['+1 Might;', 'begin with 2 Thorns'], BLUE), ("Pilgrim's Robes", ['20% less stress; 1 Ward', 'Salt: 10% less stress'], BLUE), ('Tooth Charm', ['+3 max HP'], CREAM), ('an empty place', [], DIM)]
     if eq: N[0] = ("Witch's Skull", [], GOLD)
     for k, (n, t, c) in enumerate(N): p(n, SLOT[k][0], 490, 22, 'sc', c, a=1 if k == 0 else f); [p(q, SLOT[k][0], 516 + 20 * i, 18, 'it') for i, q in enumerate(t)]
-    if eq: p('Might 0 > +1', 452, 516, 21, 'sc', '#a9d48a', a=1); p('Ward 1 > 3, draw 1 more', 452, 541, 18, 'it', '#a9d48a', a=1); p('Thorns 2 > 0', 452, 565, 18, 'it', RED, a=1)
+    if eq: p('Might +1 > +2', 452, 516, 21, 'sc', '#a9d48a', a=1); p('Ward 0 > 2, draw 1 more', 452, 541, 18, 'it', '#a9d48a', a=1); p('Thorns 2 > 0', 452, 565, 18, 'it', RED, a=1)
     p('in the satchel', 880, 628, 18, 'it', CREAM)
     T = [("Witch's Skull", ['+2 Might, 2 Ward;', 'draw 1 more'], GOLD), ('Drowned Hauberk', ['+1 Armor, +6 max HP'], BLUE), ("Eel's Tooth", ['+1 Might'], BLUE), ('Stormglass Blade', ["only Thibault's"], DIM)]
     if eq: T[0] = ('Coffin Nail', ['back in the satchel'], BLUE)
     for (id, x, y, m), (n, t, c) in zip(SPARE, T): g = 1 if id == SPARE[0][0] else f; p(n, x, 828, 19, 'sc', c, a=g); [p(q, x, 850 + 19 * i, 17, 'it', a=g) for i, q in enumerate(t)]
     for t, x, y in (('6 bread', 118, 326), ('4 light', 240, 326), ('2 linen', 112, 484), ('3 tools', 238, 484)): p(t, x, y, 18, 'sc')
-    p('her deck, 14', 172, 772, 19, 'sc'); p('relics, 4 of 6', 1444, 196, 18, 'sc'); p('145 gold', 1518, 850, 18, 'sc', GOLD)
+    p('her deck, 14', 172, 832, 19, 'sc'); p('relics, 4 of 6', 1444, 196, 18, 'sc'); p('145 gold', 172, 616, 18, 'sc', GOLD)
     for t, x, y in (('Lantern', 1392, 336), ('Pearl', 1492, 336), ('Hourglass', 1398, 472), ('Psalter', 1500, 472)): p(t, x, y, 16, 'sc')
-    p('belt, 2 of 3', 1452, 612, 18, 'sc'); p('Wineskin', 1385, 716, 16, 'sc'); p('Frost', 1466, 716, 16, 'sc'); p('Iron', 1336, 828, 17, 'sc'); p('Haste', 1420, 828, 17, 'sc'); p('two runes', 1378, 850, 16, 'it', DIM)
+    p('belt, 2 of 3', 1444, 602, 18, 'sc'); p('Wineskin', 1376, 706, 16, 'sc'); p('Frost', 1452, 706, 16, 'sc'); p('Iron', 1392, 828, 17, 'sc'); p('Haste', 1488, 828, 17, 'sc'); p('two runes', 1440, 850, 16, 'it', DIM)
     x = 24
-    for key, n, hp, mx, st, on, note in (('bulwark', 'Gunnhild', 35, 42, 20, 0, ''), ('hexweaver', 'Isaut', 17, 34, 70, 1, 'Torn Tendon'), ('vessel', 'Bede', 9, 30, 104, 0, ''), ('duelist', 'Thibault', 31, 36, 45, 0, '')): W.hero(x, 900, key, n, hp, mx, st, on, note); x += 296
+    for key, n, hp, mx, st, on, note in (('bulwark', 'Gunnhild', 35, 42, 20, 0, ''), ('hexweaver', 'Isaut', 17, 34, 70, 1, 'Torn Tendon'), ('vessel', 'Bede', 9, 30, 104, 0 if eq else 2, ''), ('duelist', 'Thibault', 31, 36, 45, 0, '')): W.hero(x, 900, key, n, hp, mx, st, on, note); x += 296
     W.link('Back to the map', 1330, 950); return W.im
 
 
