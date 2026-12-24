@@ -1,7 +1,7 @@
 # The company at rest by the fire
 
 Each hero (9) and each path (27) gets one resting pose for the camp: a rig `rest_<id>` of its own, `<id>` being the standing figure's rig key (`rest_bulwark`, `rest_hexweaver__doomsayer`).
-Drawn so far (first half): `bulwark`, `hexweaver` and `vessel` with their three paths each. State of both halves: `art/process/handover/resting_poses.md`. All poses are listed at the end. Mark to reach: A- by `art/process/GRADING.md`, given by a separate reviewer.
+Drawn: all paths of Bulwark, Hexweaver, Vessel, Duelist, Elementalist, Alchemist and Oracle (28). Missing: Billman and Pursuivant with their paths (8). State of both halves: `art/process/handover/resting_poses.md`. All poses are listed at the end. Mark to reach: A- by `art/process/GRADING.md`, given by a separate reviewer.
 
 What is asked: true resting. Weary, dignified, not cute. Weight sits, cloth lies, hands do something of their own quietly. The design, colours, face and gear are exactly those of the
 standing figure. A face the design hides (helm, sack, mask, hood, blindfold) stays hidden.
@@ -12,6 +12,7 @@ standing figure. A face the design hides (helm, sack, mask, hood, blindfold) sta
 | `kit_rest.js` | the shared tools (below) |
 | `kit_hands.js` | hands built in space (thumb, side and fingers cannot go wrong); start with `held()` |
 | `kit_puppet.js` | the standing legs and gear laid into the new pose; soft shadows of any shape; sashes and straps |
+| `alchemist.js`, `oracle.js` | hold helpers worth taking: `gaunt` (a leather gauntlet), `pot`, `leaf`, `fur`, `raven` with folded wings, `foreOver` (a forearm folded back before the upper arm), `wideArm` |
 | `<calling>.js` | the drawings: `module.exports = { heroes: [{ key: '<id>', name, w: 600, h: 820, build: rest, standing: own }] }`. A calling's paths go in the same file, one entry each |
 | `check.js` | leg lengths against the standing figure |
 | `draft.js` | a quick picture; `--runs <id>` lists the standing figure's numbered runs and its joints |
@@ -117,14 +118,14 @@ outline and hands. Percent: height against standing.
 | `elementalist__accumulator` | drawn. On the ground, back against the brass tank in its frame, which stands higher than the head (55 %, the tank 75 %) | left hand on the tap of the hose, the right palm flat on the warm metal |
 | `elementalist__catalyst` | drawn. On the ground, knees up, forearms on the knees, bent forward (50 %) | lets one spark walk from finger to finger |
 | `elementalist__prismatic` | drawn. On their feet, bent, one foot resting on the other, the star cloak hanging to the ground (90 %) | both hands high on the staff, all the weight there; the ringed light burns low |
-| `alchemist` | on a pack, knees spread under the apron, the copper still set down in front (70 %) | turns the still's tap and catches the drops in the flask |
-| `alchemist__apothecary` | on the ground, legs straight out, basket beside them, staff laid down (50 %) | strips leaves from a stalk into the little cooking pot |
-| `alchemist__plaguewright` | bolt upright on a pack the black coat hides, coat to the ground on both sides (78 %) | cane upright between the feet, both gloves on it; one lifts the pomander to the beak |
-| `alchemist__transmuter` | on one hip, propped on an elbow, fur collar open, the crucible of coals set down before them (45 %) | swirls the alembic and holds it against the light |
-| `oracle` | cross-legged, robe one closed bell on the ground, hood forward (55 %) | hourglass on the open palm in the lap, turned over when it has run out |
-| `oracle__augur` | kneeling on one knee, the birdcage set down open, crooked staff against the shoulder (62 %, the staff higher) | the raven has come down to the wrist; a finger smooths its breast |
-| `oracle__chronomancer` | on the ground against their wicker frame with the gear-wheel, one wrapped leg out, lamp staff laid down (54 %) | holds the clock at the breast to the ear, then lets it hang |
-| `oracle__fatebinder` | sat on the heels, the chained book on the knees as a desk, scroll quiver on the back (62 %) | writes with the quill; the other hand keeps the page flat |
+| `alchemist` | drawn. On the ground, knees up under the apron, the copper still before him on its three folding legs (59 %) | one glove steadies the pipe, the other turns the tap; the flask stands under it and fills |
+| `alchemist__apothecary` | drawn. On the ground, legs straight out, the creel against the back, the staff laid down behind (62 %) | strips leaves from a stalk of meadowsweet into the little cooking pot |
+| `alchemist__plaguewright` | drawn. Bolt upright on a pack the black coat hides, coat to the ground on both sides (80 %) | cane upright between the feet, both gloves on it |
+| `alchemist__transmuter` | drawn. On one hip, the elbow on the low pack, near knee up, far leg out, the crucible on the ground before the gown (54 %) | swirls the alembic and holds it against the light |
+| `oracle` | drawn. Cross-legged, robe one closed bell on the ground, the charted lining over the lap, hood forward (56 %) | hourglass on the open palm, the other hand on the knee |
+| `oracle__augur` | drawn. On one knee, the birdcage set down open, the crook back over the shoulder (66 %, the crook higher) | the raven has come down to the wrist; a finger smooths its breast |
+| `oracle__chronomancer` | drawn. On the ground against the clock frame, one wrapped leg out, pendulum staff laid down behind (54 %) | holds the dial to the ear; the hourglass hangs from the other hand over the knee |
+| `oracle__fatebinder` | drawn. Sat on the heels, the chained ledger open on the knees as a desk, scroll quiver on the back (60 %) | writes with the quill; the other hand keeps the page flat |
 | `billman` | drawn. standing, weight on the near leg, the other foot crossed behind on its toe, the hat sunk against the haft of the grounded bill (92 %, the bill higher) | both hands folded round the haft, one above the other |
 | `billman__breaker` | drawn. on the ground, back against the pack, knees up, visor raised as in the fight; the bill stands buckled to the pack (60 %, the bill higher) | the hammer across the knee, its head in the open left hand: the thumb feels along the broken teeth |
 | `billman__hookman` | drawn. squatting on the heels, the bill in the crook of the near arm, its foot by the heel, the rope off the shoulder in a coil before the feet (60 %, the bill higher) | the rope goes from the raised left hand into finger and thumb of the right; the grapnel hangs plumb at its end |

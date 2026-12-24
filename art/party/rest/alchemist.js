@@ -202,7 +202,7 @@ function transmuter() {
       f.flat([[140, 776], [400, 776], [400, 800], [140, 800]], '#2a1e12', { op: 0.35 }); }); }
   fur(f, [BP([388, 470]), [306, 668], [328, 655], [350, 659], [361, 680], [349, 704], [340, 732], [341, 762], [340, 784]], 15);
   H.seat(body).put('torso', 27, 32); { const S = { at: [240, 486], to: BP([246, 486]), turn: -10 }; R.clip(f, poly(R.where(S), [[251, 470], [300, 470], [300, 560], [251, 560]]), () => H.seat(S).put('pelvis', 28)); } H.seat({ at: [300, 494], to: BP([302, 494]), turn: -10 }).put('pelvis', 29); H.seat({ at: [372, 498], to: BP([372, 494]), turn: -22 }).put('pelvis', 30);
-  H.seat(head).put('head', 39); H.seat(body).put('torso', 40); H.seat(head).put('head', 41); lidDown(f, head, 0.03, 0.42, mix(skin, '#5a3a30', 0.3));
+  H.seat(head).put('head', 39); H.seat(body).put('torso', 40); H.seat(head).put('head', 41); lidDown(f, head, 0.03, 0.26, mix(skin, '#5a3a30', 0.3));
   // the casket set down by the pack; the crucible on the ground, its chains dropped over the rim
   U.soft(f, [[90, 786], [176, 784], [182, 792], [88, 793]], 0.6, 2.4); H.seat({ at: [206, 514], to: [132, 790], turn: 0 }).put('casket', 0);
   { const c = [300, 789]; U.soft(f, [[266, 784], [334, 783], [338, 792], [264, 793]], 0.6, 2.4); f.bone('crucible'); R.clip(f, `M${c[0] - 60},${c[1] - 64}H${c[0] + 70}V820H${c[0] - 60}Z`, () => H.seat({ at: [204, 617], to: c, turn: 0 }).put('crucible', 33)); RA.chain(f, [add(c, [-31, -52]), add(c, [-38, -34]), add(c, [-36, -14]), add(c, [-44, -3]), add(c, [-56, -1])], 4.4); { const e = ell(add(c, [-68, -2]), 13, 4.4, -0.06, 18); f.line([...e, e[0]], 5.4, INK); f.line([...e, e[0]], 3, '#5e6266'); f.line(e.slice(9, 15), 1.1, '#a8acb0', { op: 0.8 }); } }

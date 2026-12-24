@@ -1,44 +1,34 @@
-# Heroes at rest by the camp fire, second half (Duelist, Elementalist, Oracle, Alchemist)
-State of 2026-12-24, when Cole changed chats. The guide is `art/party/rest/README.md`; this is only what stands and what is missing. Picture: `pics/rest_second_half.jpg`.
-Cole has seen and passed the first three ("you can build the other positions"). **He has not seen these eight, and no reviewer has graded them.** Mark to reach: A-.
+# Heroes at rest by the camp fire, second half (Duelist, Elementalist, Alchemist, Oracle)
+State of 2026-12-24, about 09:45. The guide is `art/party/rest/README.md`; this is only what stands and what is missing. Mark to reach: A-, by the reviewer (`/home/claude/team/review/rest.md`, `rest2.md`).
 
 | Figure | State |
 |---|---|
-| `duelist`, `__bladedancer`, `__executioner`, `__bloodletter` | drawn, final pictures, rig data and motions on the branch. Ungraded |
-| `elementalist`, `__accumulator`, `__catalyst`, `__prismatic` | drawn, final pictures, rig data and motions on the branch. Ungraded |
-| `alchemist`, `__apothecary`, `__plaguewright`, `__transmuter` | **not begun** |
-| `oracle`, `__augur`, `__chronomancer`, `__fatebinder` | **not begun** |
+| `duelist`, `__executioner`, `elementalist`, `__accumulator`, `__prismatic` | A-, touch-ups made |
+| `duelist__bladedancer`, `__bloodletter`, `elementalist__catalyst` | were B+; legs, waist and thigh redrawn, back with the reviewer |
+| `alchemist`, `alchemist__plaguewright` | A-, touch-ups made |
+| `alchemist__apothecary`, `alchemist__transmuter` | were B+; far sleeve and legs redrawn, back with the reviewer |
+| `oracle`, `oracle__augur`, `oracle__fatebinder` | A-, touch-ups made |
+| `oracle__chronomancer` | was B+; hand at the dial and staff redrawn, back with the reviewer |
 
-`check.js` passes for all eight (legs and arms). The motions have been written but **never played**: look at each once in the game (hands sliding off what they hold, a tip leaving the ground).
+`check.js` passes for all sixteen. Motions are written for all sixteen (`motions.py`) but **not yet looked at in the game**: hands sliding off what they hold, a tip leaving the ground.
+Not begun by anybody: `billman` and `pursuivant` with their paths.
 
-## Where a pose differs from its README row
-- `duelist`: the rapier is not laid along the leg but hangs from the right hand over the raised knee, point on the ground, held; the dagger lies beside him.
-- `duelist__bladedancer`: the second sword lies sheathed behind, without its hilt showing.
-- `elementalist__accumulator`: the right palm lies on the brass; the left hand is on the tap of the hose, not on the vessel's own valve (out of reach).
-- `elementalist__catalyst`: knees up and boots flat, not soles together.
-- `elementalist__prismatic`: the light in the rings is darkened to an ember by a flat laid over it.
+## Where a pose differs from the first plan (the README's rows are corrected)
+- `alchemist` sits on the ground, not on a pack: from a pack his arms do not reach the tap of a still that stands on the ground. The still has three folding iron legs and its outlet turned to the front.
+- `alchemist__transmuter`: the elbow is on the low pack; the brass-bound casket from his belt stands beside it.
+- `oracle__fatebinder`: the closed ledger of the standing figure is drawn open; its lines are strokes, not letters.
+- `duelist`: the rapier hangs from the hand over the raised knee, point on the ground. `elementalist__catalyst`: knees up, boots flat.
+- Wide ones: Duelist, Accumulator and Transmuter are 450 to 480 units. Give them the inner place or set the places 20 to 30 px farther apart.
 
-## Weakest first
-1. `__bladedancer`: the crossed legs. Boot and thigh are one dark mass; it reads as sitting, not at once as cross-legged. The knee hangs a little above the ground.
-2. `__accumulator`: 480 units wide with the vessel, over the 430 allowed: check its neighbour's place. The coat over the lap is plain beside the rest.
-3. `__bloodletter`: the strop from the belt is thin at camp size; smock and apron meet untidily under the belt.
-4. `elementalist`: from the front the robe falls almost straight from the knees; the squat reads through arms and back more than through legs.
-5. `duelist`: a wide figure (about 480), and his grown shoulder covers the chin.
-
-6. In the company pictures wide figures touch their neighbours: the Duelist's cape lies over the Bulwark's boots, the Prismatic's cloak reaches the Hexweaver's toe, the Elementalist's satchel the Executioner's sword.
-   Give wide ones the inner place or set the places 20 to 30 px farther apart. The Accumulator's loose cord hangs a few units below the ground line.
-
-## The two new kits (use them for the eight that are missing)
-- `kit_hands.js`: `hand(f, at, {...})`, the hand built in space, so thumb, side and finger count cannot go wrong. All options stand in its head. `side: 'R'` is the near arm, `'L'` the far one. Start with
-  `held(f, wrist, {...}, (middle, axis) => ...)`: it says where a held bar must run. Keep `dir` within about 35 degrees of the forearm's own direction, or the wrist looks broken. Look at every hand at 4 to 5 times.
-- `kit_puppet.js`: `limbTo` lays the standing figure's own thigh, shin and boot into the new pose; `stamp` sets any piece down turned; `soft` a soft shadow of any shape; `band` a sash or strap.
+## Tools made here (take them)
+- `kit_hands.js` with `anchor: 'pinch'` and `dry: true` first: put the FINGERS where the thing is and let the wrist follow, then draw the arm to `.wrist`. `back` 100 is a hand from above, 140 to 170 the palm side, 20 the back, -64 an open palm turned up.
+- In `alchemist.js`: `gaunt` (leather gauntlet), `bracer`, `pot`, `leaf`, `fur`. In `oracle.js`: `wideArm`, `foreOver` (a forearm folded up in front of its own upper arm), `raven` (wings folded), `glass`.
 
 ## Traps
-- `H.P()` follows the LAST `H.seat()` or `U.stamp()`. Fix it once: `BP = R.where(body)`, and use `BP` for shoulders, belt and neck.
-- Runs of the duelists' far leg: run 8 (7 in the Bloodletter) also carries loose fold lines of the thigh; leave it out and use the boot run only.
+- `H.P()` follows the LAST `H.seat()` or `U.stamp()`. Fix it once: `BP = R.where(body)`.
+- A run clipped with a box: another piece of the same run may lie in the box's corner and come out as a scrap without an outline (the Bloodletter's smock was in the belt's run).
+- `R.clip` splices what was drawn: never change the bone inside it more than once, and never wrap `leg()` in it. To cut at the ground use `above()` in `duelist.js`.
+- A filter that lightens (`shadeBones` with a pale colour) on the clipped far leg made it transparent. Lay a flat of light over it instead.
+- A flat shadow (`on:` of a hand, `U.soft`) shows on empty air if the hand hangs over an edge.
+- Belts and ropes end as sawn-off rods unless they run on past the outline and are clipped by it, or go under a fold drawn after them.
 - A syntax error in any file here stops `check.js` and `draft.js` for every figure: `node --check` first.
-- A clip cut across cloth in the open shows as a straight edge: end it under another piece.
-- `lid()` needs the head's own frame (middle, angle, height). It differs per path: Elementalist [338,232] 0.4; Accumulator [401.4,267.8] 0.62; Catalyst [312.3,226.1] 0.04; Prismatic [338,232] 0.14; Duelists [296,210] -0.1 (height 96, the others 94).
-
-## Next
-Alchemist, then Oracle, by the README's rows (a still, a birdcage and a wicker frame rest on the ground on their own bottom; nothing sticks in it). Then companies of four in the camp picture, then the reviewer.
