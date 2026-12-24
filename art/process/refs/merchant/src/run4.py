@@ -3,7 +3,7 @@ import os, subprocess as s, sys
 H = os.path.dirname(os.path.abspath(__file__)); D = '/tmp/mk/'; os.makedirs(D, exist_ok=True); sys.path.insert(0, H); w = int(sys.argv[1]); only = sys.argv[2].split(',') if len(sys.argv) > 2 else None; q = float(os.environ.get('Q', 1))
 from comp4 import *; from comp4 import cam as cam_; import comp4, math
 from PIL import Image
-OUT = H + '/../m4/'; L = {21: (-.03, 1.06), 22: (-.01, 1.07), 23: (-.01, 1.09), 24: (-.02, 1.08)}[w]; N = {21: 'M', 22: 'N', 23: 'O', 24: 'P'}[w]
+OUT = H + '/../m4/'; os.makedirs(OUT, exist_ok=True); L = {21: (-.03, 1.06), 22: (-.01, 1.07), 23: (-.01, 1.09), 24: (-.02, 1.08)}[w]; N = {21: 'M', 22: 'N', 23: 'O', 24: 'P'}[w]
 s.check_call(f'g++ -std=c++17 -O3 -march=native -ffast-math -fopenmp -DWHO={w} -I{H}/../../../../../tools/art/events/kit2 -o {D}s{w} {H}/s4.cpp 2>/dev/null', shell=True)
 def march(cam, S, b, dw=0):
     n = f'm{w}_{cam}_{dw}'; e = dict(os.environ, CAM=str(cam), VT='1' if cam > 1 else '0', DW=str(dw), LX=str(L[0]), LY=str(L[1])); r = s.run([f'./s{w}', n, str(S), *map(str, b)], cwd=D, env=e, capture_output=True, text=True); print(r.stderr[-200:]); s.check_call([sys.executable, H + '/ink_full.py', n, n + '.png', str(S), str(b[0]), str(b[1])], cwd=D); ids = [l for l in r.stderr.split('\n') if l.startswith('ids')][0].split(); return n, int(ids[2]), int(ids[4])
