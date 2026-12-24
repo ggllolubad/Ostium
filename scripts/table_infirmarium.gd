@@ -43,7 +43,7 @@ static func goods(k: TableSet, v := {}) -> Array:
 	for i in range(q0, mini(l.size(), q0 + rows)):
 		var on := int(l[i].id) == pick
 		var y: float = B.y + (i - q0) * B.row
-		var at := Vector2(B.x + (8 if on else 0) - 1.2 * (i - q0), y)
+		var at := Vector2(B.x - 1.2 * (i - q0), y)
 		out.append({"key": "patient:%d" % int(l[i].id), "place": "ward", "id": ("ward_on_%d" if on else "ward_%d") % (int(l[i].id) % 4), "at": at,
 			"rect": Rect2(B.own - 34.0, y - B.row / 2.0, B.x + 132.0 - B.own + 34.0, B.row), "hero": int(l[i].id)})
 		if not on:
@@ -145,6 +145,12 @@ func goods_now() -> Array:
 	out.append({"key": "dish", "place": "things", "id": _heap(purse_shown if purse_shown >= 0 else ostia), "rect": Rect2(J.dish[0] - 76, J.dish[1] - 66, 152, 126), "tip": "Your ostia: %d. Lead wafers of the order, the abbey's coin." % ostia})
 	out.append({"key": "till", "place": "things", "id": _till(), "rect": Rect2(J.till[0] - 60, J.till[1] - 62, 120, 90), "tip": "Wenna's old mortar. Too stained to pound in, good enough for ostia."})
 	return out
+
+## A slip that is pressed stays up under the pointer: the words written on it anew go up to it.
+func _dress(p: TablePiece, w: Dictionary) -> void:
+	super._dress(p, w)
+	if p.lift > 0.0:
+		p.pose(u)
 
 ## A patient's slip bears their name, and what ails them in Wenna's signs: her measure of the stress, a stitched gash for every injury, a black drop for
 ## every Dread; the signs go up with it. The words for them are in the tip.

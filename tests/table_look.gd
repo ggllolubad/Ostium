@@ -4,7 +4,7 @@ extends SceneTree
 const ACTS := {"guesthouse": ["price:1", "take", "bed:2", "bed:0"], "chapter": ["~charter for 50", "shut:vows", "~Foes have 10", "shut:callings", "~Cunning folk", "#2", "shut:decks", "~Wants to be hit", "#1", "~into the charter for 80"],
 	"cellarium": ["buy:food", "buy:light", "buy:medicine", "buy:tools", "food:101"],
 	"almonry": ["price:1", "flask:2", "widen", "arm"],
-	"infirmarium": ["patient:902", "patient:903", "treat:broken_arm", "remedy:ease", "remedy:dread", "remedy:mend"],
+	"infirmarium": ["patient:904", "patient:903", "treat:broken_arm", "remedy:ease", "remedy:dread", "remedy:mend"],
 	"sacristy": ["relic:rl_hourglass", "relic:rl_salt_crown", "price:0"],
 	"scriptorium": ["@300,264", "slip", "@300,384", "tab:ledger", "@300,316", "next", "tab:worlds", "@300,264", "tab:truth", "@300,264", "tab:chronicle", "tab:lessons", "@300,300", "tab:bestiary", "!foe:burning_lung", "~The rest of what", "album"]}
 var out := ""
