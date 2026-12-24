@@ -42,7 +42,7 @@ def low(room, test):
     f = ink(b, 2)
     if room in SOFT:
         d = np.fromfile(b + '.deep', np.float32); x = np.arange(len(d)) / RAYS; k = lambda v, sg: cv2.GaussianBlur(v.astype(np.float32).reshape(1, -1), (0, 0), sg * RAYS, borderType=cv2.BORDER_REPLICATE)[0]
-        near = cv2.dilate((d > 0).astype(np.uint8).reshape(1, -1), np.ones((1, int(60 * RAYS) | 1), np.uint8))[0]; wob = k(np.random.RandomState(7).randn(len(d)), 22); wob /= np.abs(wob).max()
+        near = cv2.dilate((d > 0).astype(np.uint8).reshape(1, -1), np.ones((1, int(70 * RAYS) | 1), np.uint8))[0]; wob = k(np.random.RandomState(7).randn(len(d)), 22); wob /= np.abs(wob).max()
         m = np.clip(k(d, 9) / .12, 0, 1); reach = JOIN + 2 + m * (38 + 16 * wob); reach, near, solid = [np.interp((np.arange(5180) + .5) / S, x, v) for v in (reach, near, (d > 0) * 1.)]
         y = A + (np.arange(f.shape[0]) + .5)[:, None] / S; t = np.clip((y - JOIN) / (reach[None] - JOIN), 0, 1); melt = 1 - t * t * (3 - 2 * t); f[..., 3] *= np.where(near[None] > .01, melt, 1)
     f[:ov, :, 3] = np.where(np.arange(ov)[:, None] < ov * .7, fore[..., 3], f[:ov, :, 3]); al = f[..., 3]; has = (al[ov:] > 60).sum() > 400
