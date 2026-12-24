@@ -6,7 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 1.5 best_families the_gardener ladys_fool
-figures --px 1.5 lustral_priest physic_of_the_waters tinker
-figures --px 1.5 mole_catcher hookline
-figures --px 1.5 unburnt_inquisitor cauldron_bearer
+cmd rb1 python3 tools/art/items3d/sheet.py /tmp/shots/rb1 --floor --px 3 --n 6 rx_saint_unending rx_iron_bull rx_confessor rx_cold_star rx_unspoken_bear rx_hearth_grandmother
+cmd rb1r python3 tools/art/items3d/sheet.py /tmp/shots/rb1r --round --sides 4 --px 0.9 rx_saint_unending rx_iron_bull rx_confessor rx_cold_star rx_unspoken_bear rx_hearth_grandmother
