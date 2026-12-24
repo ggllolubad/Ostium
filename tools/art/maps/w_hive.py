@@ -8,7 +8,7 @@ def land(s):
     tp = []
     for x, y, w, h, sd in ((96, 288, 60, 104, 1), (168, 298, 82, 112, 2), (246, 286, 56, 92, 3), (470, 284, 58, 100, 5), (1110, 286, 60, 98, 6), (1262, 298, 88, 110, 7), (1350, 286, 58, 94, 8), (1492, 298, 76, 106, 9)): tp.append(spire(l, x, y, w, h, sd))
     zig(l, (232, 118), tp[1], 1); zig(l, (1196, 118), tp[5], 2); zig(l, (1430, 120), tp[7], 3)
-    comb(l, 1500, 800, 17, 3, .5, 3); wasp(l, 1392, 818, 62, -24)
+    comb(l, 1502, 772, 15, 3, .5, 3); wasp(l, 1372, 800, 58, -24)
     # the plain road, its stones, the cart that did not arrive
     track(l, [(60, 690), (190, 668), (330, 700), (480, 660), (640, 690), (800, 640), (960, 668), (1110, 610), (1260, 640), (1420, 600), (1560, 612)], 10, .62, 1.8)
     track(l, [(640, 690), (690, 760), (660, 838)], 8, .55, 1.6); track(l, [(800, 640), (830, 520), (780, 420), (810, 300)], 8, .55, 1.6)
@@ -27,7 +27,7 @@ def wasppaper(s, sc=1., seed=3):
     th = (hsh(i * 53) - .5) * 1.1; cx = U + np.sin(th) * 118 * sc; cy = V + np.cos(th) * 118 * sc; r = np.hypot(X - cx, Y - cy) + 5 * sc * (s.n(40 * sc, 3, 3) - .5); w = 6.2 * sc * (.8 + .5 * hsh(i * 29)); k = np.floor(r / w); f = r / w - k; tone = hsh(k * 1.37 + i * 311)
     return tone, f, i, r, np.arctan2(X - cx, Y - cy) * 118 * sc, E * 1.6
 def make(S):
-    s = Sheet(-4, 84, 1608, 860, S, 71); s.th = 6; s.side = hexc(0x4a4132)
+    s = Sheet(-30, 84, 1668, 860, S, 71); s.th = 6; s.side = hexc(0x4a4132)
     base = [(30, 118), (300, 110), (640, 116), (980, 108), (1330, 114), (1570, 110), (1578, 330), (1564, 560), (1580, 760), (1566, 900), (1300, 908), (1010, 900), (700, 912), (380, 902), (30, 910), (22, 700), (34, 480), (20, 260)]
     lay_ = [s.poly(outline(base, a, 9, sd, True, .9)) for a, sd in ((7.5, 3), (6.5, 8), (5.5, 14))]
     # three leaves thick: each torn a little further in than the one under it
@@ -53,7 +53,7 @@ def make(S):
     # a burnt stick: it takes on the high side of every strip, and dust falls beside it
     gr = .60 + .62 * sst(.25, .6, .55 * g + .45 * s.n(2.4, 31, 2) + .10 * np.sin(f_ * np.pi)); a = np.clip(a * gr * (.86 + .26 * s.n(18, 32, 2)), 0, 1); dust = np.clip(blur(shift(l.P.a, 1.5 * S, 2.5 * S), 3 * S), 0, 1) * s.n(1.8, 33, 1); s.col = mix(s.col, hexc(0x3a342b), np.clip(dust * .55, 0, .5)); s.col = mix(s.col, hexc(0x4b4334), np.clip(tn * .62 * gr, 0, .7)); s.col = mix(s.col, hexc(0x17130f), a * .95)
     # cells still on the back of it, where the rim is broken: right side and lower left
-    for cx, cy, R_, n_, sd in ((1548, 470, 11.5, 3, 4), (42, 870, 10.5, 3, 7), (1550, 520, 11.5, 2, 9)):
+    for cx, cy, R_, n_, sd in ((1560, 666, 11.5, 3, 4), (30, 872, 10.5, 3, 7), (1564, 716, 11.5, 2, 9)):
         r = rng(sd)
         for a_ in range(-n_, n_ + 1):
             for b_ in range(-n_, n_ + 1):
