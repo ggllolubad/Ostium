@@ -6,5 +6,8 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd coop_a bash art/process/render/coop.sh coop_a
-cmd coop_b bash art/process/render/coop.sh coop_b
+cmd fl_shot1 SHOT_FEW=1 bash art/process/render/look.sh script tests/spoils_shot.gd --all-floors fleet_ice:plain garden_grove:plain garden_hedge:plain garden_walk:plain hive_brood:plain hive_road:plain mire_hut:plain
+cmd fl_shot2 SHOT_FEW=1 bash art/process/render/look.sh script tests/spoils_shot.gd --all-floors pits_chapel:plain pits_shaft:plain pits_vent:plain pyre_crypt:plain pyre_stake:plain rime_glacier:plain sky_gate:plain
+cmd fl_shot3 SHOT_FEW=1 bash art/process/render/look.sh script tests/spoils_shot.gd --all-floors sky_ruins:plain sky_throne:plain spire_dome:plain spire_orrery:plain spire_stair:plain belfry:plain barrow_mound:plain
+cmd fl_shot4 SHOT_FEW=1 bash art/process/render/look.sh script tests/spoils_shot.gd --all-floors brine_grotto:four throne:ruler nave:plain stair:plain ossuary:plain barrow_hall:plain barrow_tomb:plain
+cmd fl_shot5 SHOT_FEW=1 bash art/process/render/look.sh script tests/spoils_shot.gd --all-floors baths_furnace:plain baths_pool:plain coast_cliffs:plain coast_cove:plain fleet_deck:plain fleet_hold:plain foundry_floor:plain foundry_mould:plain
