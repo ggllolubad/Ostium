@@ -454,3 +454,9 @@ camp_strike	camp screen	B+	1	-
 camp_lantern_scene	camp screen	B+	1	things hang over the cloths' upper edge
 camp_fire	camp screen	B	1	nothing burns in it
 camp_forge	camp screen	B	1	socket is a button far below the thing
+trophies_over_door	mockup	B+	3	two rows of slots close together
+trophies_beside_doors	mockup	B	3	whose slots they are is in doubt
+trophies_shrine	mockup	B	3	stands before the doors, apart from them
+table_sacristy	shop table	B+	2	one name runs into the reliquary
+table_cellarium	shop table	B+	3	tinctures two different things
+table_almonry	shop table	B+	3	mace over the cloth's edge
