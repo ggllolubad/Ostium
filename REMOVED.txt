@@ -1,0 +1,16 @@
+assets/art/rigs_li/pump_mule/leg_ff_1_rim.webp.import
+assets/art/rigs_li/pump_mule/leg_ff_2_rim.webp.import
+assets/art/rigs_li/pump_mule/leg_ff_2_rim2.webp.import
+assets/art/rigs_li/pump_mule/leg_ff_3_rim.webp.import
+assets/art/rigs_li/pump_mule/leg_fn_1_rim.webp.import
+assets/art/rigs_li/pump_mule/leg_fn_2_rim.webp.import
+assets/art/rigs_li/pump_mule/leg_fn_2_rim2.webp.import
+assets/art/rigs_li/pump_mule/leg_fn_3_rim.webp.import
+assets/art/rigs_li/pump_mule/leg_hf_1_rim.webp.import
+assets/art/rigs_li/pump_mule/leg_hf_2_rim.webp.import
+assets/art/rigs_li/pump_mule/leg_hf_2_rim2.webp.import
+assets/art/rigs_li/pump_mule/leg_hf_3_rim.webp.import
+assets/art/rigs_li/pump_mule/leg_hn_1_rim.webp.import
+assets/art/rigs_li/pump_mule/leg_hn_2_rim.webp.import
+assets/art/rigs_li/pump_mule/leg_hn_2_rim2.webp.import
+assets/art/rigs_li/pump_mule/leg_hn_3_rim.webp.import
