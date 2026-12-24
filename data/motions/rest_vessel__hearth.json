@@ -43,7 +43,8 @@
     "t": 0.35,
     "e": "io",
     "b": {
-     "mantle": -1.6,
+     "mantle": -0.5,
+     "forearm_f": -0.6,
      "head": 2.5,
      "nimbus": 2.5
     }
@@ -52,7 +53,8 @@
     "t": 0.65,
     "e": "io",
     "b": {
-     "mantle": -1.6,
+     "mantle": -0.5,
+     "forearm_f": -0.6,
      "head": 2.5,
      "nimbus": 2.5
     }
@@ -62,6 +64,7 @@
     "e": "io",
     "b": {
      "mantle": 0,
+     "forearm_f": 0,
      "head": 0,
      "nimbus": 0
     }

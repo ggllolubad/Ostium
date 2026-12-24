@@ -40,7 +40,7 @@ SETS.update({
                                   [key(0.0), key(0.45, head=6, torso=0.4), key(0.6, head=6.5, torso=0.4), key(0.72, "out", head=-1.5, torso=-0.6), key(1.0, head=0, torso=0)], 4.8, 5.0),
     # one link of the chain, turned over
     "bulwark__thornguard": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0), key(0.5, torso=-0.5, head=0.6, upperarm_n=0.5, upperarm_f=0.5)],
-                                [key(0.0), key(0.25, hand_f=10, head=2.5), key(0.45, hand_f=-7, head=3), key(0.65, hand_f=9, hand_n=-3), key(0.85, hand_f=-3, head=1), key(1.0, hand_f=0, hand_n=0, head=0)], 6.0, 4.2),
+                                [key(0.0), key(0.25, hand_f=6, chain=-6, head=2.5), key(0.45, hand_f=-4, chain=4, head=3), key(0.65, hand_f=5, chain=-5, hand_n=-2), key(0.85, hand_f=-2, chain=2, head=1), key(1.0, hand_f=0, chain=0, hand_n=0, head=0)], 6.0, 4.2),   # the chain hangs on the hand: it is turned back by as much, or its ends leave the belt and the stone
 })
 
 SETS.update({
@@ -82,7 +82,7 @@ SETS.update({
                     [key(0.0), key(0.45, head=6), key(0.55, "out", head=1.5), key(0.75, head=-2), key(1.0, head=0)], 6.2, 5.0),
     # the mantle's edge is lifted a hand's breadth, as if for somebody, and let down again
     "vessel__hearth": rest([key(0.0, torso=0, head=0, nimbus=-1.5), key(0.5, torso=-0.3, head=0.5, nimbus=1.5)],
-                           [key(0.0), key(0.35, mantle=-1.6, head=2.5, nimbus=2.5), key(0.65, mantle=-1.6, head=2.5, nimbus=2.5), key(1.0, mantle=0, head=0, nimbus=0)], 6.6, 5.2),
+                           [key(0.0), key(0.35, mantle=-0.5, forearm_f=-0.6, head=2.5, nimbus=2.5), key(0.65, mantle=-0.5, forearm_f=-0.6, head=2.5, nimbus=2.5), key(1.0, mantle=0, forearm_f=0, head=0, nimbus=0)], 6.6, 5.2),
     # the finger goes along the line, the head after it
     "vessel__mouth": rest([key(0.0, torso=0, head=0, nimbus=-1.5), key(0.5, torso=-0.3, head=0.5, nimbus=1.5)],
                           [key(0.0), key(0.12, hand_n=-3), key(0.6, hand_n=5, head=2.5, nimbus=2), key(0.72, hand_n=5, head=2.5, nimbus=2), key(1.0, hand_n=0, head=0, nimbus=0)], 6.2, 5.0),
