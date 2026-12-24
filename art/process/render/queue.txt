@@ -6,5 +6,12 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd campset8 JOBS=2 python3 tools/art/camp_set.py --px 2.0 --out /tmp/shots/campset blanket lantern
-cmd campcarry JOBS=4 python3 tools/art/camp_set.py --px 2.0 --out /tmp/shots/campcarry carried
+cmd fl_m1 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py silence_camp silence_tundra
+cmd fl_m2 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py silence_boss
+cmd fl_m3 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py garden_heart
+cmd fl_m4 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py hive_brood
+cmd fl_m5 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py garden_walk
+cmd fl_m6 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py garden_grove mire_boss
+cmd fl_m7 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py sky_ruins sky_boss
+cmd fl_m8 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py sky_choir sky_throne
+cmd fl_m9 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py silence_shrine silence_rift rime_crevasse barrow_mound
