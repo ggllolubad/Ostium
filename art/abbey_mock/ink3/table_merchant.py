@@ -139,7 +139,7 @@ def anvil():
     b.iron(H(add([box(.024, .046, -.011, .011, -.030, .012, .003), box(.027, .043, -.009, .009, -.046, -.028, .004)])), .05, ('#4c505a', '#402a1e'), .5); return b
 
 
-SCR = {'find': (166, 50, 2), 'find2': (142, 50, 2), 'supply': (134, 54, 3), 'strip': (152, 26, 3), 'price': (86, 30, 4), 'line': (186, 31, 3), 'purse': (102, 40, 1), 'wide': (124, 48, 2)}
+SCR = {'find': (166, 50, 2), 'find2': (142, 50, 2), 'supply': (134, 54, 3), 'strip': (152, 26, 3), 'price': (86, 30, 4), 'line': (186, 31, 3), 'sum': (102, 40, 1), 'wide': (124, 48, 2)}
 def scrap(name, i):
     """a torn slip of rag paper to write on, at the size it is shown"""
     w, h, _ = SCR[name]; b = kit.B(); at = A((800, 560)); r = rng(700 + 13 * i + sum(map(ord, name))); e = lambda: (r.random() - .5) * 3.2

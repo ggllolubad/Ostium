@@ -1,0 +1,9 @@
+# The wandering merchant: pictures to pick from
+
+`merchant3_mockups.jpg` (2026-12-23): six conceptions, with a letter for each feature (1A shape ... 1G what he carries); each one's figure, opening and hands stand beside it. `merchant4_*`: the mixes made after Cole's words below. Sources: `src/` (`run4.py <21..24>` draws M, N, O, P; the earlier six: `s6.cpp`, WHO 11..16).
+
+Cole's words on the six (2026-12-23):
+
+> Can you show me what your mix would look like of the traders? I'm curious to see what you think. I personally like the look of 3 and 5 the most. I like the idea of his interior is like weird wares, but I would maybe include a little bit more like body horror too, that adds confusion and intrigue into like what this character really is. And then I would say that like I think the layering of cloth is really nice to add depth. The door on the back of the carrier is a fun idea. I think that's interesting to give intrigue of how he gets around himself. Maybe he's this like special character that is able to transverse between doors by his own accord without needing to use the doors in the abbey. I like, yeah, the kind of like big tent of 3 is cool, but I also like the slightly humanized 5. I don't know. I think you're starting to pick up what I'm putting down here. So show me your suggested mix, and then see if you can throw together some things based off of what I said I was liking. Make sure we keep this document around so we can go back to the initial references if we need to.
+
+Settled before that: one and the same man in every world; a mysterious, shrouded man, very dark and almost amorphous, who lives in the door worlds and sells what he finds there; strange from the start; not towering; his shroud a little open at the front, mostly darkness, parts of him just visible. On the table only his hands stay in view.
