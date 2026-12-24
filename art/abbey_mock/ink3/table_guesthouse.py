@@ -11,6 +11,8 @@ def at(x, y): q = T.at(x, y); return A((q[0], TOP, q[1]))
 X0, X1, Z0_, Z1 = LAY['board']; CX = (X0 + X1) / 2
 KEEPER = dict(RM.KEEPER, p=(CX - .02, 0, Z1 + .20)); LAMPS = [(RM.FIRE, 2.6), ((-0.1, 1.15, 3.5), .9), ((1.58, 1.06, 4.5), .7), ((-2.6, 3.0, 7.6), .6)]
 SWAP = .68
+_fo = ts.bake.front_of      # a drawn guest nearer than he is hides him too, also where only the floor is behind the guest
+ts.bake.front_of = lambda S, M, zk: _fo(S, M, zk) | ((S.Z < zk) & (S.toC(S.wpf.astype(float))[..., 2] - S.Z > .06))
 RM.TRAV = os.path.join(ts.HERE, 'folk/traveller')      # the four at supper: drawn by tools/art/keepers_dense.py --draw-only, kept here because GitHub has no art/party/out
 OAK_ = ('#5e432b', '#443222')
 
@@ -23,7 +25,7 @@ def build(over=True, things=True, down=1.0):
         if lo[0] > 2.78 and hi[0] < 3.3 and lo[2] > 3.4 and hi[2] < 5.8 and lo[1] > .3: t[0].V[:, 0] += .055
     S.lamps = [l for l in S.lamps if not (abs(l['p'][0] - 2.05) < .02 and abs(l['p'][2] - 4.86) < .02)]
     ts.lamps(S, sys.modules[__name__], T); S.stains += [(CX - .3, TOP, Z0_ + .1, .2, .4, '#17100b'), (CX + .5, TOP, Z1 - .2, .18, .4, '#120d0a'), (1.6, TOP, 4.5, .13, .5, '#120c08')]
-    board(S); lantern(S); book(S); cloth(S); supper(S); rack(S)
+    board(S); lantern(S) if over else None; book(S); cloth(S); supper(S); rack(S)
     if things:
         for f in [slip(k) for k in range(3)] + [key(k) for k in range(3, 6)] + [letter(i) for i in range(3)] + [price(i) for i in range(3)] + [tag('take'), tag('away'), box_(1), dish(5)]: put_in(S, f)
     if os.environ.get('DEMO'): demo(S)
