@@ -6,5 +6,4 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd x1 python3 tools/art/items3d/sheet.py /tmp/shots/x1 --floor --px 1.7 --n 4 --cols 2 --wide 2600 'rx_*'
-cmd s2_c python3 tools/art/items3d/sheet.py /tmp/shots/s2_c rl_reliquary rl_queens_stinger rl_glassblowers_pipe rl_coffin_nail rl_pry_bar_tip medicine medicine_2 t_pearl_of_ysolde fl_acid w_rusted_mace a_padded_jack
+figures --px 1.5 rest_bulwark
