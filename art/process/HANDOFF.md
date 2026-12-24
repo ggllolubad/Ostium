@@ -14,18 +14,22 @@ Then read this page, `art/process/GRADING.md`, and only the handover note of wha
 ## Done
 70 rooms, 290 foes, 68 events, church doors, Abbey, title, album; light on figures; interface pass, four window shapes, keyboard; fifteen maps (all pass the third review); vials and signs; satchel; coins by the price; every hero's own thing under the hand.
 
+**Look at this first: the two-player test fails** (`bash art/process/render/coop.sh <name>` as a `cmd` line on GitHub: host 7, guest 5 failures, the fight never ends in victory). It passed at 19:35 on 2026-12-23; the fight, the strip under the hands and the
+end-of-fight scene changed since. The release gate does not run it: add it.
+
 ## Open: `art/process/handover/` (pictures in `pics/`)
 | What | Note | State |
 |---|---|---|
 | Merchant | merchant.md | decided and built, switched OFF. Draw him once more, show Cole (he has not seen the built one), review, then on |
 | Shop tables | shop_tables.md | Smithy, Cellarium, Almonry in the game (the last two not yet shown to Cole, second review due); five to build |
-| End of a fight | end_of_fight_and_camp.md | live in 4 rooms; all 70 floors drawn, 44 good, the rest to mend; the rulers' things to be laid there |
+| End of a fight | end_of_fight_and_camp.md | live in 17 rooms; all 70 floors drawn, 31 to be looked at with cards on, 23 to mend; the rulers' things to be laid there |
 | Camp by the fire | same note | mockups approved; to build |
 | Resting poses | resting_poses.md, resting_poses_second_half.md, art/party/rest/README.md | 20 of 36 drawn (Bulwark, Hexweaver, Vessel, Duelist, Elementalist, each with paths); only the first three graded; missing: Billman, Pursuivant, Alchemist, Oracle, each with paths. Never seen moving |
 | Things in 3D, rulers' things | things_3d*.md | 131 of 133 and all gear pass, but the game still shows pictures of older models: shoot loot and tables again; rulers 12 of 44 built (7 pass, 5 redone and not graded), plus the crown |
 | Hands of all characters | hands.md, hands_cause1.md, hands_cause2to4.md | Barrow Thane and five Baths foes mended, not graded; 16 A figures wait, then the B list |
 | Strip under the hands | fight_screen.md | in the game; look again by the reviewer; two questions for Cole |
 | **Trophies of slain rulers in the church** | trophies.md | new wish, he likes the idea: mockups and questions first |
+| **Inventory (the Company sheet), immersive** | inventory.md | new wish: it is all parchment and does not work well; ask him what bothers him, then mockups |
 | Small art faults | | capstan_gang, skald, galvanic_beetle, pump_mule, rat_king (gap), powder_ogre, ship_breaker (shoulder), ships_galley (ice) |
 | 3D fighters | refs/trial3d, trial3d | held off by Cole for now ("would love to move toward this in the future") |
 | Before release | | blind review of all new screens, whole gate (`team/render 'look gate <name>'`), both renderers, then store pictures. Never checked here: a real graphics card, real Windows and Mac |
