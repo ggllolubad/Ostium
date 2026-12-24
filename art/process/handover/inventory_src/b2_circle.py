@@ -56,7 +56,7 @@ def ground(where, sc):
 def picture(where, act, sc):
     bg = ground(where, sc); F = (800, 340); mv = MOVE.get(act); lit = {'pass': ('bulwark', 'hexweaver'), 'off': ('duelist',)}.get(act)
     for key, xx, yy, fl in (('bulwark', 206, 364, False), ('hexweaver', 536, 352, False), ('vessel', 1070, 354, True), ('duelist', 1398, 364, True)):
-        on = lit is None or key in lit; amb = (.12, .14, .17) if where == 'fire' else (.30, .34, .38); amb = amb if on else ((.13, .16, .21) if where == 'fire' else (.24, .29, .36)); figure(bg, 'rest_' + key, xx, yy, .66, fl, F, gray=.35 if on else .92, power=(1.45 if where == 'fire' else 1.15) * (1.0 if on and not lit else (1.35 if on else .12)), reach=420 if where == 'fire' else 300, rim=1.1 if on else .3, amb=amb)
+        on = lit is None or key in lit; amb = (.12, .14, .17) if where == 'fire' else (.30, .34, .38); amb = amb if on else ((.44, .50, .58) if where == 'fire' else (.50, .57, .66)); figure(bg, 'rest_' + key, xx, yy, .66, fl, F, gray=.35 if on else .62, power=(1.45 if where == 'fire' else 1.15) * (1.0 if on and not lit else (1.35 if on else .12)), reach=420 if where == 'fire' else 300, rim=1.1 if on else .3, amb=amb)
     S = build(where, act); im = over(bg, S, sc, spp=1.5 if sc > 1 else .6)
     if where == 'way': o_ = np.asarray(S.g['oid']); q = np.asarray(im, np.float32).copy(); pane = (o_ >= S.lant[0]) & (o_ < S.lant[1]) & np.isin(S.ok[np.maximum(o_, 0)], (render.KIND['glass'], render.KIND['emit'])); yy, xx = np.nonzero(pane); d_ = np.clip(np.hypot((xx - xx.mean()) / max(np.ptp(xx) * .55, 1), (yy - yy.min() - np.ptp(yy) * .62) / max(np.ptp(yy) * .75, 1)), 0, 1)[:, None]; q[pane] = np.array((255, 236, 170)) * (1 - d_) ** 1.2 + np.array((206, 112, 34)) * (1 - (1 - d_) ** 1.2); im = Image.fromarray(q.astype(np.uint8))
     L = FIRE if where == 'fire' else WAY
@@ -65,7 +65,7 @@ def picture(where, act, sc):
         for dx, dy, a, an, k in ((-64, -18, .30, 14, .95), (10, 4, .42, 6, 1.0), (66, 4, .55, 0, 1.0)): im = ghost(im, g, dx, dy, a, blur=30, ang=an, k=k)
         im = ghost(im, g, 156, 0, 1.0, k=1.06, tint=(1.15, 1.1, 1.0))
     elif act == 'off':
-        im = dim(im, ((1404, 560, 205, 190), (1398, 260, 180, 180), (800, 600, 170, 170), (1080, 670, 330, 130)), .42); g = cut(CAM, L, 't_salt_pouch', (1290, 690), .30, .25, whole=False)
+        im = dim(im, ((1404, 560, 205, 190), (1398, 260, 180, 180), (800, 600, 170, 170), (1080, 670, 330, 130)), .42); M_, b_ = shoot.parts('t_salt_pouch'); all_ = b_.parts; b_.parts = all_[:5]; g = cut(CAM, L, 't_salt_pouch', (1290, 690), .30, .17); b_.parts = all_      # the pouch alone, without the salt that lies by it
         for dx, dy, a, an, k in ((-60, 34, .30, 10, .95), (-190, 52, .40, 0, 1.0), (-330, 26, .52, -20, 1.0)): im = ghost(im, g, dx, dy, a, blur=30, ang=an, k=k)
         im = ghost(im, g, -470, -92, 1.0, k=1.1, tint=(1.15, 1.1, 1.0))
     return im

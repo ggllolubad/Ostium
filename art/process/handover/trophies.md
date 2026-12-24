@@ -18,6 +18,8 @@ Measured in the church picture (1600 x 1000): a door is about 110 px wide, its o
 | **tro_2 at the foot of each door** | laid down where it came from, in the light, on the way of the eye to the doors; the candle joins those that burn there | the gallery's nine lie on the parapet, before their doors |
 | tro_3 one aumbry beside us | largest, all fifteen at one glance, set out like the doors | not at the doors; hides the left pier and part of the stair |
 Leaned in (tro_4, tro_5): the threshold of that world in its own stone, a red cloth, tags on cords, an outline in the dust for what is missing, the candle at the right dark or lit. A thing pressed comes up and is turned (24 pictures round, see things_3d.md).
+Reviewer 10:19: leaned in A-, tro_2 B+, tro_1 and tro_3 B; mended since (things half as large again, warm edge, missing ones as a pale outline, ledges on the parapet, candle upright). Waiting for Cole: questions in the bank note, repeated here: where; is it right that the things lie across the threshold; what old saves show (ruler known, date and company not).
+For the maker of the things: the barnacles cover letters on the bell's rim (rx_bell_below), and puddles (`b.nofit`) are left out here with `skip`.
 **Maker's recommendation: tro_2.**
 - Clicking: the step and the door lie one over the other. The step needs its own spot (about 95 x 30 px, on a small screen 76 x 24): lift it, name it ("The Drowned Kingdom, two of three") and let the keys and the pad stop there.
 - Draw again on GitHub: `cmd mock_foot python3 art/process/handover/trophies_src/church_ways.py draw foot /tmp/shots/mock_foot` (over, pier alike), then `church_ways.py compose foot <dir> out.jpg`. Leaned in: `leaned.py out.jpg two|turn 2`, a minute here.
