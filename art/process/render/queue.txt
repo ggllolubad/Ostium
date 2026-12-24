@@ -6,5 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd rxA1 python3 tools/art/items3d/four.py /tmp/shots/rxA1 --px 2.6 rx_mire_mother rx_owner rx_powder_mill rx_barrow_king rx_dead_cart
-cmd rxA2 python3 tools/art/items3d/four.py /tmp/shots/rxA2 --px 2.6 rx_rat_king rx_leviathan_ice rx_the_broadside rx_the_shrouds
+cmd rb4 python3 tools/art/items3d/sheet.py /tmp/shots/rb4 --floor --px 3 --n 6 rx_antlered_mother rx_lady_of_the_bower rx_green_lion rx_last_hour rx_stilled_college rx_great_refractor rx_iron_bull
+cmd rb4r python3 tools/art/items3d/sheet.py /tmp/shots/rb4r --round --sides 4 --px 1.0 rx_antlered_mother rx_lady_of_the_bower rx_green_lion rx_last_hour rx_stilled_college rx_great_refractor rx_iron_bull
