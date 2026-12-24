@@ -68,12 +68,14 @@ static H map(v3 p) { H h = room_map(p); if (VIS & 1) { H q = props(p); if (q.d <
 #endif
 #define PIT(q, r) ((r) > 1.02f - PITS * .42f * ss(.12f, .55f, ns((q) * 2.2f + V(1, 0, 6))))   // in patches, never spread evenly
 static float grain(v3 p) { v3 q = V(p.x, 0, p.z); float a = fbm(q * 19.f, 4) * .0042f + .0011f * ns(q * 160); v3 r = V(q.x * .82f + q.z * .57f, 0, q.z * .82f - q.x * .57f); a += .0011f * sinf(r.x * 210 + 9 * ns(q * 7)) * ss(.0f, .4f, ns(q * 3.3f + V(4, 0, 4))); Vo o = voro(q * 62); if (PIT(q, o.r)) a -= .0032f * ss(.34f, .10f, o.a); return a * CLOSE; }
+// how low a point lies, without the tool marks: blood gathers there
+static float hollow(v3 p) { v3 q = V(p.x, 0, p.z); return ss(.10f, -.26f, fbm(q * 19.f, 4) + .25f * ns(q * 70)); }
 static void closeup(Sf &s) { v3 p = s.p; if (s.n.y < .55f || s.wet < 0 || s.id == WATER_ID) return; const float e = .0022f; float g0 = grain(p), gx = (grain(p + V(e, 0, 0)) - g0) / e, gz = (grain(p + V(0, 0, e)) - g0) / e; s.n = nrm(s.n - V(gx, 0, gz) * .85f); v3 q = V(p.x, 0, p.z); float f = fbm(q * 5.f + V(3, 0, 8), 4), m = ns(q * 210);
   s.al = s.al * (1 + CLOSE * (.30f * f + .10f * m)); s.al = mix3(s.al, s.al * V(.46f, .44f, .42f), CLOSE * .75f * ss(.10f, .45f, fbm(q * 2.3f + V(9, 0, 1), 4))); s.al = mix3(s.al, s.al * V(1.28f, 1.26f, 1.20f), CLOSE * .6f * ss(.18f, .5f, fbm(q * 8.f, 3)));
   Vo o = voro(q * 62); if (PIT(q, o.r)) s.al = s.al * (1 - .5f * CLOSE * ss(.30f, .12f, o.a));
   // hair cracks: short, jagged, in a few places only
-  v3 w = q * 2.4f + V(.10f * ns(q * 9) + .05f * ns(q * 31), 0, .10f * ns(q * 9 + V(7, 0, 7)) + .05f * ns(q * 31 + V(3, 0, 1))); Vo c = voro(V(w.x, .5f, w.z)); float cr = c.b - c.a, k = ss(.08f, .30f, ns(q * 2.6f + V(2, 0, 5))); s.ln = fmaxf(s.ln, .75f * CLOSE * k * ss(.013f * k, .003f, cr)); }
-static void bleed(Sf &s, float b) { v3 k = s.al * V(.50f, .10f, .085f) + hex(0x1e0303) * .5f; s.al = mix3(s.al, k, sat(b)); s.wet = mixf(s.wet, .8f, b); s.gl = 34; }
+  v3 w = q * 2.4f + V(.040f * ns(q * 9) + .045f * ns(q * 31) + .022f * ns(q * 90), 0, .040f * ns(q * 9 + V(7, 0, 7)) + .045f * ns(q * 31 + V(3, 0, 1)) + .022f * ns(q * 90 + V(5, 0, 2))); Vo c = voro(V(w.x, .5f, w.z)); float cr = c.b - c.a, k = ss(.08f, .30f, ns(q * 2.6f + V(2, 0, 5))); s.ln = fmaxf(s.ln, .75f * CLOSE * k * ss(.013f * k, .003f, cr)); }
+static void bleed(Sf &s, float b) { v3 k = s.al * V(.36f, .055f, .045f) + hex(0x1a0202) * .5f; s.al = mix3(s.al, k, sat(b)); s.wet = mixf(s.wet, .42f, b); s.gl = 34; }
 static void surf(Sf &s) { v3 p = s.p; int id = s.id;
   if (id == Q_WHITE) { s.al = V(.8f, .8f, .8f); s.ln = 0; return; }
   if (id == Q_SLIV) s.al = mix3(hex(0x2e261b), hex(0x5e523c), .5f + .8f * ns(p * 7));
@@ -84,4 +86,4 @@ static void surf(Sf &s) { v3 p = s.p; int id = s.id;
     return; }
   else if (id == Q_CHIPM) { int v = VIS; VIS = 3; s.id = room_map(V(p.x, p.y - .03f, p.z)).id % 1000; VIS = v; room_surf(s); s.id = id; s.p = p; s.al = s.al * 1.15f; s.ln *= .3f; }
   else { room_surf(s); closeup(s); }
-  if (s.n.y > .4f) { float b = blood(p), low = ss(.0012f, -.0024f, grain(p) / fmaxf(CLOSE, .2f)), ln = s.ln; if (JOINT < .085f && ln > .3f) b = fmaxf(b, ss(.3f, .6f, ln) * ss(.085f, .02f, JOINT)); if (b > 0 || SOAK > 0) { s.al = s.al * mix3(V(1, 1, 1), V(.58f, .46f, .44f), SOAK * (1 - b)); float deep = fmaxf(low, ss(.25f, .6f, ln)); bleed(s, b * (.62f + .38f * deep)); s.al = s.al * (1 - .45f * b * deep); s.wet = s.wet * (.35f + .65f * deep); } } }
+  if (s.n.y > .4f) { float b = blood(p), low = hollow(p), ln = s.ln; if (JOINT < .085f && ln > .3f) b = fmaxf(b, ss(.3f, .6f, ln) * ss(.085f, .02f, JOINT)); if (b > 0 || SOAK > 0) { s.al = s.al * mix3(V(1, 1, 1), V(.58f, .46f, .44f), SOAK * (1 - b)); float deep = fmaxf(low, ss(.25f, .6f, ln)); bleed(s, b * (.62f + .38f * deep)); s.al = s.al * (1 - .45f * b * deep); s.wet = s.wet * (.35f + .65f * deep); } } }
