@@ -1,0 +1,16 @@
+assets/art/rigs_li/rest_vessel__hearth/15_hand_f.webp
+assets/art/rigs_li/rest_vessel__hearth/15_hand_f_s.webp
+assets/art/rigs_li/rest_vessel__hearth/16_forearm_n.webp
+assets/art/rigs_li/rest_vessel__hearth/16_forearm_n_s.webp
+assets/art/rigs_li/rest_vessel__hearth/17_skirt.webp
+assets/art/rigs_li/rest_vessel__hearth/17_skirt_s.webp
+assets/art/rigs_li/rest_vessel__hearth/18_hand_n.webp
+assets/art/rigs_li/rest_vessel__hearth/18_hand_n_s.webp
+assets/art/rigs_li/rest_vessel__hearth/19_stack_fire.webp
+assets/art/rigs_li/rest_vessel__hearth/19_stack_fire_s.webp
+assets/art/rigs_li/rest_vessel__hearth/20_stack_frost.webp
+assets/art/rigs_li/rest_vessel__hearth/20_stack_frost_s.webp
+assets/art/rigs_li/rest_vessel__hearth/21_stack_lightning.webp
+assets/art/rigs_li/rest_vessel__hearth/21_stack_lightning_s.webp
+assets/art/rigs_li/rest_vessel__hearth/22_stack_water.webp
+assets/art/rigs_li/rest_vessel__hearth/22_stack_water_s.webp
