@@ -162,12 +162,12 @@ func _aim(b: Button, w: Dictionary) -> void:
 		sl.set_meta("rubric", true)
 		wd -= t + 6.0
 	var fs := 20
-	while fs > 14 and UiStyle.font_sc.get_string_size(h.name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > wd:
+	while fs > 15 and UiStyle.font_sc.get_string_size(h.name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > wd:
 		fs -= 1
 	_lbl(h.name, o + Vector2(0, 1), Vector2(wd, 25), fs, UiStyle.font_sc, TAG_INK, HORIZONTAL_ALIGNMENT_LEFT, b).clip_text = true
 	var c := Control.new()
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c.position = o + Vector2(0, 27)
+	c.position = o + Vector2(0, 25)
 	c.size = Vector2(B.w - 52.0, 20)
 	var st := int(h.stress)
 	var hurts: int = h.injuries.size()
@@ -180,25 +180,30 @@ static func _signs(c: Control, st: int, hurts: int, dr: int) -> void:
 	var red := Color(0.58, 0.07, 0.04)
 	var f := UiStyle.font_sc
 	var bar := 62.0
-	c.draw_rect(Rect2(0, 5, bar, 9), Color(1, 0.95, 0.8, 0.28))
-	c.draw_rect(Rect2(0, 5, bar * clampf(st / 200.0, 0.0, 1.0), 9), Color(red, 0.85 if st >= 100 else 0.6))
-	c.draw_polyline(PackedVector2Array([Vector2(0, 3), Vector2(0, 14), Vector2(bar, 14), Vector2(bar, 3)]), ink, 1.4, true)
-	c.draw_line(Vector2(bar / 2.0, 14), Vector2(bar / 2.0, 8), ink, 1.2, true)
-	c.draw_string(f, Vector2(bar + 5, 15), str(st), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, red if st >= 100 else ink)
-	var x := bar + 42.0
+	c.draw_rect(Rect2(0, 5, bar, 12), Color(1, 0.95, 0.8, 0.28))
+	c.draw_rect(Rect2(0, 5, bar * clampf(st / 200.0, 0.0, 1.0), 12), Color(red, 0.85 if st >= 100 else 0.6))
+	c.draw_polyline(PackedVector2Array([Vector2(0, 3), Vector2(0, 17), Vector2(bar, 17), Vector2(bar, 3)]), ink, 1.6, true)
+	c.draw_line(Vector2(bar / 2.0, 17), Vector2(bar / 2.0, 9), ink, 1.4, true)
+	c.draw_string(f, Vector2(bar + 5, 18), str(st), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, red if st >= 100 else ink)
+	var x := bar + 44.0
+	var step := 17.0 if hurts < 4 else 12.0
 	for i in hurts:                    # a gash drawn together with three stitches
-		c.draw_line(Vector2(x, 15), Vector2(x + 9, 3), red, 2.6, true)
+		c.draw_line(Vector2(x, 19), Vector2(x + 11, 3), red, 3.2, true)
 		for q in 3:
-			var m := Vector2(x, 15).lerp(Vector2(x + 9, 3), 0.2 + 0.3 * q)
-			c.draw_line(m + Vector2(-3.4, -2.4), m + Vector2(3.4, 2.4), ink, 1.3, true)
-		x += 13.0
+			var m := Vector2(x, 19).lerp(Vector2(x + 11, 3), 0.2 + 0.3 * q)
+			c.draw_line(m + Vector2(-4.4, -3.0), m + Vector2(4.4, 3.0), ink, 1.6, true)
+		x += step
 	if dr > 0:
-		x += 6.0
-		for i in mini(dr, 2):
-			c.draw_colored_polygon(PackedVector2Array([Vector2(x + 4, 1), Vector2(x + 7.4, 8), Vector2(x + 8, 11.5), Vector2(x + 6.4, 14.6), Vector2(x + 4, 15.6), Vector2(x + 1.6, 14.6), Vector2(x, 11.5), Vector2(x + 0.6, 8)]), Color("0c070c"))
-			x += 11.0
-		if dr > 2:
-			c.draw_string(f, Vector2(x + 1, 15), str(dr), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, ink)
+		x += 5.0
+		var shown := mini(dr, 2 if hurts < 3 else 1)
+		for i in shown:
+			var p := PackedVector2Array()
+			for v in [[4, 1], [7.4, 8], [8, 11.5], [6.4, 14.6], [4, 15.6], [1.6, 14.6], [0, 11.5], [0.6, 8]]:
+				p.append(Vector2(x + v[0] * 1.25, v[1] * 1.25))
+			c.draw_colored_polygon(p, Color("0c070c"))
+			x += 13.0
+		if dr > shown:
+			c.draw_string(f, Vector2(x, 18), str(dr), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, ink)
 
 func _over(b: Button, on: bool) -> void:
 	super._over(b, on)
