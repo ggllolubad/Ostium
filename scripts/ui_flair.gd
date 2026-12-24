@@ -124,8 +124,11 @@ static func paper_material() -> ShaderMaterial:
 	return _paper
 
 # ------------------------------------------------------------------ written-in titles and tooltips
-static func _maybe_reveal(l: Label) -> void:
-	if not is_instance_valid(l) or not l.is_inside_tree() or l.material != null or l.has_meta("no_flair"):
+static func _maybe_reveal(n) -> void:   # untyped: a label taken away again before this runs is not an error
+	if not is_instance_valid(n):
+		return
+	var l: Label = n
+	if not l.is_inside_tree() or l.material != null or l.has_meta("no_flair"):
 		return
 	if l.text.strip_edges() == "" or not l.is_visible_in_tree():
 		return

@@ -37,14 +37,19 @@ func _initialize() -> void:
 	quit()
 
 func _wait(cond: Callable, secs: float) -> bool:
+	# by the clock as well as by frames: on a busy machine one copy can run hundreds of frames while the other runs none
 	var t := 0.0
-	while not cond.call() and t < secs:
+	var t0 := Time.get_ticks_msec()
+	while not cond.call() and (t < secs or Time.get_ticks_msec() - t0 < secs * 2000.0):
 		await process_frame
 		t += 1.0 / 60.0
 	return cond.call()
 
 func _frames(n: int) -> void:
+	var t0 := Time.get_ticks_msec()
 	for k in n:
+		await process_frame
+	while Time.get_ticks_msec() - t0 < n * 50:
 		await process_frame
 
 ## Queue the first playable card of the first hero this player owns.
@@ -96,7 +101,7 @@ func _spoils() -> void:
 				continue
 			if ui.may_press(i):
 				if role == "client" and tg.begins_with("card:"):
-					await _frames(40)   # let the host try (and be refused) first
+					await _frames(80)   # let the host try (and be refused) first
 				m.coop.run_click(sr, i, [])
 				pressed = true
 				if tg.begins_with("card:"):
