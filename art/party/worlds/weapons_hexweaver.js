@@ -32,7 +32,7 @@ function ragPoppet() {
   f.line([P(-5, -27), P(4, -25.5), P(13, -27)], 1.7, '#17100c'); for (const x of [-3, 1.5, 6, 10.5]) f.line([P(x, -29.4), P(x, -23)], 1.4, '#17100c', { straight: true });
   f.line([P(-11, -18), P(0, -16), P(12, -18)], 4.6, INK); f.line([P(-11, -18), P(0, -16), P(12, -18)], 2.6, '#a8261c');   // the thread that makes the neck
   // pins, wax heads
-  for (const [a, b, c] of [[[-6, -9], [-19, -25], '#8c1510'], [[8, 12], [22, 1], '#d8cba6'], [[33, -19], [37, -36], '#8c1510']]) { f.line([P(...a), P(...b)], 2.6, INK, { straight: true }); f.line([P(...a), P(...b)], 1.2, '#d0d4d6', { straight: true }); f.part(ell(P(...b), 3, 3, 0, 9), { fill: c, shade: 0.35, ...small }); }
+  for (const [a, b, c] of [[[-6, -9], [-19, -25], '#8c1510'], [[8, 12], [22, 1], '#d8cba6'], [[34, -14], [39, -29], '#8c1510']]) { f.line([P(...a), P(...b)], 2.6, INK, { straight: true }); f.line([P(...a), P(...b)], 1.2, '#d0d4d6', { straight: true }); f.part(ell(P(...b), 3, 3, 0, 9), { fill: c, shade: 0.35, ...small }); }
   f.flat([P(-9, -8), P(-3, -10), P(-2, -4), P(-5, 2), P(-8, -2)], '#6e1410', { op: 0.75 });
   return f;
 }

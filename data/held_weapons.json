@@ -1684,12 +1684,12 @@
      {
       "file": "w_seers_lens_thing",
       "pos": [
-       206.4,
-       109.2
+       211.8,
+       108.6
       ],
       "size": [
-       48.0,
-       119.33
+       45.33,
+       120.67
       ],
       "name": "held_thing",
       "bone": "hand_n",

@@ -117,6 +117,7 @@ function prismRod(k) {
     // the near sides: each a thin veil of its own light over that
     f.flat(S([q(1, nb[0]), q(2, nb[0]), q(2, nb[1]), q(1, nb[1])]), '#c8d8ee', { op: 0.34 }); f.flat(S([q(2, nb[0]), q(3, nb[0]), q(3, nb[1]), q(2, nb[1])]), '#eef4ff', { op: 0.6 }); f.flat(S([q(2, nb[1]), q(3, nb[1]), q(3, nb[2]), q(2, nb[2])]), '#a8bcd8', { op: 0.42 });
     f.flat(S([q(0, nb[0]), q(1, nb[0]), q(1, nb[1]), q(0, nb[1])]), '#a8bcd8', { op: 0.3 }); f.flat(S([q(1, nb[2]), q(2, nb[2]), q(2, nb[3]), q(1, nb[3])]), '#0c1220', { op: 0.42 });
+    { const g = (u0, u1, o) => f.flat(S([Q(u0, nb[0]), Q(u1, nb[0]), Q(u1, nb[1]), Q(u0, nb[1])]), '#1c2436', { op: o }); g(128, 154, 0.3); g(140, 170, 0.22); f.line([Q(141, -W * 0.6), Q(204, -W * 0.46)], 1.2, '#22304a', { op: 0.75, straight: true }); f.line([Q(150, -W * 0.36), Q(170, -W)], 1, '#22304a', { op: 0.55, straight: true }); }   // through the pale side too: a far edge, and the dark of the foot
     f.flat(S([Q(150, nb[1]), Q(166, nb[1]), Q(192, nb[2]), Q(176, nb[2])]), '#dbe7fa', { op: 0.2 }); f.flat(S([Q(172, nb[1]), Q(176, nb[1]), Q(202, nb[2]), Q(198, nb[2])]), '#dbe7fa', { op: 0.3 });   // one light going slantwise through
     // flaws, an old crack
     f.line([Q(146, 1), Q(156, 6), Q(153, 11), Q(163, 14)], 1, '#dfe9fa', { op: 0.55, straight: true }); f.line([Q(156, 6), Q(161, 2)], 0.9, '#dfe9fa', { op: 0.45, straight: true });

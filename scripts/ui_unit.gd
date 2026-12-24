@@ -759,7 +759,7 @@ func play_clip(n: String) -> Dictionary:
 	for h in c.get("hits", []):
 		hits.append(float(h) * float(c.dur))
 	var imp := mp.play(n)
-	return {"clip": n, "impact": imp, "release": mp.release_time(n), "dur": mp.duration(n), "fx": String(c.get("fx", "")), "hits": hits}
+	return {"clip": n, "impact": imp, "release": mp.release_time(n), "dur": mp.duration(n), "fx": String(c.get("fx", "")), "hits": hits, "late": float(mp.late.get(n, 0.0)) / mp.speed}
 
 ## The fall when this unit dies; returns its length (0 when there is none, and the caller just fades it).
 func play_death() -> float:

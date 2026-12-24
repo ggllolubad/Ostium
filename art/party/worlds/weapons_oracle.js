@@ -77,7 +77,7 @@ function lens(f, Q, r) {
 }
 function seersLens() {
   // her own fist, as it held the hourglass's cord: the handle goes across the palm, in at the thumb and out below the little finger
-  const f = fig(7702), A = -104 * Math.PI / 180, G = add(WN, [7, 1]), Q = at(G, A);
+  const f = fig(7702), A = -100 * Math.PI / 180, G = add(WN, [9, 1]), Q = at(G, A);
   f.bone('thing'); lens(f, (u, v) => Q(u + (u > 44 ? 14 : 14 * Math.max(0, u) / 44), v), 25);
   { const p = Q(-50, 0), l = [p, add(p, [-7, 9]), add(p, [-4, 24]), add(p, [3, 25]), add(p, [6, 10]), add(p, [1, 0])]; f.line(l, 3.6, INK); f.line(l, 1.9, '#5c4a7a'); }
   f.bone('hang'); const Qh = at(add(P0, [1, 30]), Math.PI / 2);

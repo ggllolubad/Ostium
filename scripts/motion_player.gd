@@ -632,9 +632,13 @@ func _expand(p: Dictionary, gr: Dictionary = {}) -> Dictionary:
 	return p
 
 ## Clips played in place of others from now on: a weapon too heavy for the quick ones (HeldWeapon).
+var late := {}   # such a clip -> how many seconds later than the quick one it hits: the sound of the swing waits as long
 func stand_in(swap: Dictionary) -> void:
 	if swap.is_empty():
 		return
+	for c in swap:
+		if has_clip(c) and has_clip(swap[c]):
+			late[swap[c]] = maxf(0.0, float(set_d[swap[c]].impact) * float(set_d[swap[c]].dur) - float(set_d[c].impact) * float(set_d[c].dur))
 	set_d = set_d.duplicate()
 	set_d.swap = (set_d.get("swap", {}) as Dictionary).merged(swap, true)
 

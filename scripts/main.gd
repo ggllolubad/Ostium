@@ -3373,7 +3373,10 @@ func _act_anim(ev: Dictionary, v: UiUnit) -> void:
 		var own: String = String(v.mp.set_d.get("intents", {}).get(String(it.get("name", "")), ""))
 		res = v.play_clip(own if own != "" else _intent_slot(it))
 	if not res.is_empty() and String(res.fx) != "":
-		_act_sound(ev, v, kind, effect, elem)
+		if float(res.get("late", 0.0)) > 0.0:   # a heavy weapon: it is heard when it comes down
+			get_tree().create_timer(float(res.late)).timeout.connect(_act_sound.bind(ev, v, kind, effect, elem))
+		else:
+			_act_sound(ev, v, kind, effect, elem)
 		await _motion_fx(res, v, targets, effect, elem)
 		return
 	var strike := v.play_action(kind)
