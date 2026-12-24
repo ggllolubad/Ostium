@@ -1,1 +1,0 @@
-plates_test exit 0 211 s, FAIL lines: 0, script errors: 0
