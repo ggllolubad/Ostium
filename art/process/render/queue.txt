@@ -6,4 +6,20 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd gh_look3 env SHOP=guesthouse bash art/process/render/film.sh stills tests/table_look.gd gh_look3 1920x1200
+cmd sac_still python3 art/abbey_mock/ink3/table_sacristy.py still
+cmd sac_room python3 art/abbey_mock/ink3/table_sacristy.py room
+cmd sac_things python3 art/abbey_mock/ink3/table_sacristy.py things
+cmd sac_itA python3 art/abbey_mock/ink3/table_sacristy.py items relic,tooth,room_tooth,mid_tooth
+cmd sac_itB python3 art/abbey_mock/ink3/table_sacristy.py items room_relic,mid_relic
+cmd sac_flow python3 art/abbey_mock/ink3/table_sacristy.py flow
+cmd sac_mv1 python3 art/abbey_mock/ink3/table_sacristy.py move 1 8
+cmd sac_mv2 python3 art/abbey_mock/ink3/table_sacristy.py move 9 16
+cmd sac_mv3 python3 art/abbey_mock/ink3/table_sacristy.py move 17 24
+cmd alm_still python3 art/abbey_mock/ink3/table_almonry.py still
+cmd alm_room python3 art/abbey_mock/ink3/table_almonry.py room
+cmd alm_mv1 python3 art/abbey_mock/ink3/table_almonry.py move 1 8
+cmd alm_mv2 python3 art/abbey_mock/ink3/table_almonry.py move 9 16
+cmd alm_mv3 python3 art/abbey_mock/ink3/table_almonry.py move 17 24
+cmd cel_room python3 art/abbey_mock/ink3/table_cellarium.py room
+cmd cel_mv1 python3 art/abbey_mock/ink3/table_cellarium.py move 1 8
+cmd cel_mv2 python3 art/abbey_mock/ink3/table_cellarium.py move 9 16
