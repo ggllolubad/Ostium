@@ -1,0 +1,242 @@
+extends SceneTree
+# The end of a fight on the floor of its room (Cole, 2026-12-23; scripts/spoils_view.gd). Whatever a fight pays and asks must come out as it did on the old sheets: every card, skip, strike and
+# Basic swap, gear given or packed, relics up to the cap, runes, talents, callings, upgrades, the camp after a guardian; a reload in the middle loses and doubles nothing.
+var fails := 0
+var m: Node
+var ui: RunUI
+
+func ok(c: bool, what: String) -> void:
+	print(("ok   " if c else "FAIL ") + what)
+	if not c:
+		fails += 1
+
+func _initialize() -> void:
+	SaveIO.dir = "user://test_saves_floor"
+	m = load("res://scenes/main.tscn").instantiate()
+	root.add_child(m)
+	for k in 4:
+		await process_frame
+	Tutor.quiet = true
+	ui = m.run_ui
+	m.hub.visible = false
+	ok(SpoilsView.on("belfry") and not SpoilsView.on("no_such_room"), "a room with its floor uses it, another keeps the sheets")
+	await cards()
+	await loot()
+	await pages()
+	await levels()
+	await reload()
+	await guardian()
+	await ruler()
+	await switched_off()
+	await same_as_sheets()
+	SaveIO.remove(Run.meta_path())
+	print("all ok" if fails == 0 else "%d failed" % fails)
+	quit(1 if fails > 0 else 0)
+
+## A fresh descent whose first room has just been won. `pend`: what it owes, instead of what luck would give.
+func won(tier := "foe", pend: Array = [], gold := 100, floor_on := true) -> void:
+	UiStyle.settings["spoils_floor"] = floor_on
+	if ui.spoils != null:
+		ui.spoils.leave()
+	SaveIO.remove(Run.meta_path())
+	Run.meta_load()
+	ui.visible = true
+	ui.hub_world = "drowned"
+	ui._begin_run()
+	await process_frame
+	Run.move_to(Run.next_nodes()[0])
+	var n: Dictionary = Run.node(Run.r.at)
+	n.type = {"foe": "combat", "elite": "elite", "guardian": "waypoint", "boss": "boss"}[tier]
+	n.tier = tier
+	for i in Data.ENCOUNTERS.size():
+		if String(Data.ENCOUNTERS[i].get("room", "")) == ("throne" if tier == "boss" else "belfry"):
+			n.room = i
+	n.room_name = "The Drowned Belfry"
+	Run.r.resolving = Run.r.at
+	Run.r.gold = gold
+	Run.r.pending = pend.duplicate(true)
+	var sum := {"won": true, "gold": 24, "xp": 4, "levels": [], "injuries": [], "deaths": []}
+	if tier == "guardian":
+		n.guarded = true
+		Run.r.pending.append({"kind": "waypoint"})
+	if floor_on:
+		SpoilsView.open(ui, sum, n)
+	else:
+		ui.show_map()
+	for k in 3:
+		await process_frame
+
+func face_cards() -> Array:
+	return ui.screen.get_children().filter(func(c): return c is UiCard and not c.is_queued_for_deletion())
+
+func button(t: String) -> Button:
+	for b in ui.screen.find_children("*", "Button", true, false):
+		if (b as Button).text.begins_with(t) and not b.is_queued_for_deletion():
+			return b
+	return null
+
+func click(t: String) -> bool:
+	var b := button(t)
+	if b == null or b.disabled:
+		return false
+	b.pressed.emit()
+	for k in 3:
+		await process_frame
+	return true
+
+func take(i: int) -> String:
+	var c: UiCard = face_cards()[i]
+	var id := c.card_id
+	c.reward_cb.call()
+	for k in 3:
+		await process_frame
+	return id
+
+func three() -> Array:
+	return [{"kind": "card", "hero": 0}, {"kind": "card", "hero": 1}, {"kind": "card", "hero": 2}]
+
+func cards() -> void:
+	await won("foe", three())
+	var hs: Array = Run.r.heroes
+	var n: Array = hs.map(func(h): return h.deck.size())
+	ok(ui.spoils != null and face_cards().size() == 3, "three cards for the first hero")
+	ok(ui.spoils.packs.size() == 2, "the others' packs wait face down")
+	var id: String = await take(1)
+	ok(hs[0].deck[-1] == id and hs[0].deck.size() == n[0] + 1, "the card taken is in the deck")
+	ok(face_cards().size() == 3 and ui.spoils.packs.size() == 1, "the next hero's cards are turned over")
+	ok(await click("Take nothing") and hs[1].deck.size() == n[1], "nothing can be taken")
+	ok(await click("Press on") and ui.spoils != null, "Press on asks once while a hero has not chosen")
+	ok(await click("Press on") and ui.spoils == null and Run.r.pending.is_empty() and hs[2].deck.size() == n[2], "pressed again it leaves the cards")
+	ok(ui.screen_kind == "map", "and the chart is next")
+	# a hero who fell in the fight is passed over
+	await won("foe", three())
+	Run.r.heroes[1].dead = true
+	await take(0)
+	ok(int(Run.r.pending[0].hero) == 2, "a fallen hero is not asked")
+
+func loot() -> void:
+	await won("foe", [{"kind": "card", "hero": 0}, {"kind": "gear"}, {"kind": "rune"}, {"kind": "relic"}])
+	var v: SpoilsView = ui.spoils
+	ok(v.loot.size() == 3, "gear, rune and relic lie there")
+	var g: String = String(Run.r.pending.filter(func(p): return p.kind == "gear")[0].id)
+	var rl: String = String(Run.r.pending.filter(func(p): return p.kind == "relic")[0].id)
+	var rn: String = String(Run.r.pending.filter(func(p): return p.kind == "rune")[0].id)
+	await take(0)
+	ok(v.loot.size() == 3 and ui.spoils == v, "they still lie there when the cards are gone")
+	ok(await click("Press on"), "pressing on")
+	ok(Run.r.stash.size() == 1 and Run.r.stash[0].id == g, "gear nobody took is in the pack")
+	ok(Run.r.relics == [rl] and Run.r.runes == [rn], "so are the relic and the rune")
+	ok(ui.spoils == null and Run.r.pending.is_empty(), "nothing is owed any more")
+	# given to a hero from the floor, in the middle of the cards
+	await won("foe", [{"kind": "card", "hero": 0}, {"kind": "gear"}])
+	for t in 30:
+		var p: Dictionary = Run.r.pending[-1]
+		if ui.spoils._fits(p).size() > 0:
+			break
+		await won("foe", [{"kind": "card", "hero": 0}, {"kind": "gear"}])
+	var p: Dictionary = Run.r.pending[-1]
+	var h: Dictionary = ui.spoils._fits(p)[0]
+	ok(await click(String(h.name).get_slice(" ", 0)), "gear can be given at once")
+	ok(Run.SLOTS.any(func(s): return h.gear[s].get("id", "") == p.id) and not Run.r.stash.any(func(i): return i.id == p.id), "and is worn, not packed")
+	ok(Run.r.pending.size() == 1 and Run.r.pending[0].kind == "card" and face_cards().size() == 3, "the cards still wait")
+	# a relic left behind; the cap
+	await won("foe", [{"kind": "relic"}])
+	ok(await click("Leave it here") and Run.r.relics.is_empty() and ui.spoils == null, "a relic can be left lying")
+	await won("foe", [])
+	Run.r.relics = Run.C.relics.keys().slice(0, Run.relic_cap() - 1)
+	Run.r.pending = [{"kind": "relic"}, {"kind": "relic"}]
+	SpoilsView.open(ui, {"won": true, "gold": 0, "xp": 0}, Run.node(Run.r.at))
+	await process_frame
+	ok(Run.r.pending.size() == 1, "only as many relics lie there as can be carried")
+	await click("Press on")
+	ok(Run.r.relics.size() == Run.relic_cap(), "the cap holds")
+
+func pages() -> void:
+	await won("foe", three())
+	var h: Dictionary = Run.r.heroes[0]
+	var n: int = h.deck.size()
+	var v: SpoilsView = ui.spoils
+	var picks: Array = Run.r.pending[0].picks.duplicate()
+	ok(await click("Strike one instead") and ui.spoils == v and Run.r.pending[0].kind == "remove", "striking opens the deck over the floor")
+	ok(await click("Back to the cards") and face_cards().map(func(c): return c.card_id) == picks, "Back shows the same three cards")
+	await click("Strike one instead")
+	await take(0)
+	ok(h.deck.size() == n - 1 and int(Run.r.pending[0].hero) == 1, "a struck card is gone and the next hero chooses")
+	h = Run.r.heroes[1]
+	n = h.deck.size()
+	var b0: int = Run.basics(h).size()
+	ok(await click("Replace a Basic"), "a Basic can give way")
+	if b0 > 1:
+		ok(Run.r.pending[0].kind == "swap" and ui.spoils == v, "which one is asked on a page over the floor")
+		await take(1)
+	ok(h.deck.size() == n and int(Run.r.pending[0].hero) == 2, "the deck does not grow")
+
+func levels() -> void:
+	await won("foe", [{"kind": "card", "hero": 0}, {"kind": "talent", "hero": 1, "level": 5}, {"kind": "subclass", "hero": 2}, {"kind": "upgrade", "hero": 0}, {"kind": "gear"}])
+	ok(button("Press on") != null, "one may go on past the cards")
+	await take(0)
+	ok(Run.r.pending[0].kind == "talent" and button("Press on") == null, "a level is chosen before the company goes on")
+	var t: int = Run.r.heroes[1].talents.size()
+	var name: String = Run.C.talents[Run.r.pending[0].picks[2]].name
+	ok(await click(name) and Run.r.heroes[1].talents.size() == t + 1, "the talent chosen is kept")
+	ok(Run.r.pending[0].kind == "subclass" and ui.spoils != null, "then the calling, on its page over the floor")
+	ok(await click("Become") and Run.r.heroes[2].subclass != "", "the calling is taken")
+	ok(Run.r.pending[0].kind == "upgrade", "then the upgrade")
+	ok(await click("Pass") and Run.r.pending[0].kind == "gear" and ui.spoils.things.visible, "and the floor again, with what is left on it")
+	# pressing on past the cards does not skip a level
+	await won("foe", [{"kind": "card", "hero": 0}, {"kind": "talent", "hero": 1, "level": 5}])
+	await click("Press on")
+	await click("Press on")
+	ok(ui.spoils != null and Run.r.pending.size() == 1 and Run.r.pending[0].kind == "talent", "Press on leaves cards, never a talent")
+
+func reload() -> void:
+	await won("elite", three() + [{"kind": "relic"}, {"kind": "gear"}])
+	await take(0)
+	var was := JSON.stringify(Run.r.pending)
+	var gold: int = Run.r.gold
+	ui.spoils.leave()
+	Run.load_run()
+	ok(JSON.stringify(Run.r.pending) == was, "a reload owes the same")
+	ui.show_map()
+	for k in 3:
+		await process_frame
+	ok(ui.spoils != null and ui.spoils.paid and Run.r.gold == gold and face_cards().size() == 3, "it opens on the floor again and pays no gold twice")
+	ok(ui.spoils.loot.size() == 2, "with the same things lying there")
+
+func guardian() -> void:
+	await won("guardian", [{"kind": "legendary", "hero": 0}, {"kind": "rune"}])
+	for h in Run.r.heroes:
+		h.subclass = Data.HEROES[h.key].subclasses.keys()[0]
+	ok(Run.r.pending[-1].kind == "waypoint", "the camp waits behind the spoils")
+	await click("Take nothing")
+	await click("Press on")
+	ok(ui.spoils == null and button("Leave the Camp") != null and Run.r.runes.size() == 1, "then the camp opens")
+
+func ruler() -> void:
+	await won("boss", [{"kind": "relic"}, {"kind": "gear"}])
+	Run.r.outcome = "victory"
+	ok(ui.spoils != null and Run.r.pending.size() == 2, "a ruler's spoils lie there")
+	await click("Press on")
+	ok(ui.spoils == null and Run.r.relics.size() == 1, "and the descent ends after them")
+
+func switched_off() -> void:
+	await won("foe", three(), 100, false)
+	ok(ui.spoils == null and face_cards().size() == 3 and button("Take nothing") != null, "the setting brings the old sheets back")
+	UiStyle.settings.erase("spoils_floor")
+
+## The same fight on the floor and on the sheets, every choice alike, leaves the same company.
+func same_as_sheets() -> void:
+	var ends := []
+	for floor_on in [true, false]:
+		await won("elite", three() + [{"kind": "gear"}, {"kind": "rune"}], 100, floor_on)
+		var n: Array = Run.r.heroes.map(func(h): return h.deck.size())
+		for k in 3:
+			await take(0)
+		if floor_on:
+			await click("Press on")
+		else:
+			await click("Into the pack")
+			await click("Onward")
+		ends.append([range(3).map(func(i): return Run.r.heroes[i].deck.size() - n[i]), Run.r.stash.size(), Run.r.runes.size(), Run.r.pending.size(), ui.screen_kind])
+	ok(ends[0] == ends[1], "floor and sheets give the same: %s" % [ends])
+	UiStyle.settings.erase("spoils_floor")

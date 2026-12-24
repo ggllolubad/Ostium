@@ -237,6 +237,7 @@ func _coop_banner(who: int) -> void:
 ## not changed is left alone: no ink wipe, no settling in, no title written out again, no bar poured from empty.
 var _place := ""
 var _same := false
+var spoils: SpoilsView = null   # the floor after a fight, while the fight still owes something (scripts/spoils_view.gd)
 var _next_place := ""      # set by the callers that name their own place (the writ, the prepare screen)
 var _bar_was := {}         # what each bar on this place last showed, by where it stands
 
@@ -244,6 +245,8 @@ func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
 	screen_kind = ""
 	if main != null and main.board != null:
 		main.board.visible = false   # the fight's HP plates draw on a high layer; never let them show through a screen
+	if spoils != null and not spoils.stays():
+		spoils.leave()
 	if bgp == "" and not Run.r.is_empty():
 		# inside a run no screen is bare parchment: titled ones are writs, the rest sit on the sheet over the world
 		if title != "":
@@ -281,7 +284,7 @@ func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
 	next_who = 1
 	if _lock():
 		_coop_banner.call_deferred(who)
-	if not bare:
+	if not bare and spoils == null:
 		UiFlair.wipe(get_tree(), "screen:%s|%s|%s" % [title, sub, bgp])
 	var hub := bgp.find("/hub/") != -1 and title == "Ostium"
 	var bg := TextureRect.new()
@@ -298,7 +301,9 @@ func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
 	else:
 		Stage.bleed(bg)
 	screen.add_child(bg)
+	bg.visible = spoils == null   # over the floor after a fight a screen has no ground of its own
 	var veil := ColorRect.new()
+	veil.visible = spoils == null
 	veil.color = Color(0, 0, 0, 0.18) if hub or bare else UiStyle.DIM
 	veil.size = size
 	Stage.bleed(veil)
@@ -1028,7 +1033,7 @@ func _writ(title: String, sub: String, world := "", ink := "") -> void:
 		_place = place   # the next card on the same sheet
 	_next_place = place
 	_screen("", "", bgp, true)
-	if not _calm:
+	if not _calm and spoils == null:
 		UiFlair.wipe(get_tree(), place)
 	var shade := ColorRect.new()
 	shade.color = Color(0.08, 0.05, 0.03, 0.42)
@@ -1969,6 +1974,7 @@ func _fight(n: Dictionary) -> void:
 		setup.foe_hp = float(setup.foe_hp) * 1.1   # the guardian is an elite fight at 1.1x HP, and brings an ally too (Cole, 2026-12-02)
 	if n.get("final", false):
 		setup.foe_hp = float(setup.foe_hp) * 1.15   # a shape's end room (reliquary, gauntlet, cache, gate) is a cut above
+	SpoilsView.want(room)
 	var line: Array = Run.lineup(n, idx)
 	var fseed: int = int(Run.r.seed) + Run.r.nodes_moved * 97
 	main.enter_fight(FightLoad.for_fight(room, line, setup.heroes), func(): main.start_run_fight(idx, setup, fseed, line))
@@ -1983,6 +1989,13 @@ func after_fight(s: Dictionary) -> void:
 	Run.r.resolving = ""
 	Run.save()
 	var where: String = String(n.get("room_name", ""))
+	if sum.won and SpoilsView.on(SpoilsView.room_of(n)):
+		if n.get("type", "") == "waypoint":
+			n.guarded = true
+			Run.r.pending.append({"kind": "waypoint"})   # the camp opens after the guardian's spoils
+			Run.save()
+		SpoilsView.open(self, sum, n)
+		return
 	_writ("Victory" if sum.won else "The Company Is Lost", ("%s  \u00b7  " % where if where != "" else "") + "layer %d" % (Run.current_layer() + 1))
 	if sum.won and n.get("type", "") == "waypoint":
 		n.guarded = true
@@ -3906,6 +3919,10 @@ func _reward_icon(icon_id: String, name: String, text: String) -> void:
 
 func show_reward() -> void:
 	Telemetry.where("descent: reward")
+	if spoils == null:
+		SpoilsView.again(self)
+	if spoils != null and spoils.step():
+		return
 	var p: Dictionary = Run.r.pending[0]
 	if p.kind == "subclass":
 		Tutor.offer.call_deferred("path")

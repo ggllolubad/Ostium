@@ -1,0 +1,913 @@
+class_name SpoilsView
+extends Control
+## The end of a fight, inside the room it was fought in (Cole, 2026-12-23): the camera goes down to the floor and what the fight pays lies there. Cards in the middle, this fight's gear, runes
+## and relics right under them, coins and the purse at the side, the other heroes' cards waiting face down, the company at the picture's foot. No sheet of paper, one place instead of four to seven.
+##
+## It stands under RunUI's own screens and lives for as long as the fight still owes something. RunUI asks it at every step (`step`): what can be chosen on the floor (cards, a guardian's legends,
+## talents) is laid out there with RunUI's own buttons, so co-op, telemetry and the save work as on every screen; what is long to read or a whole deck (a calling, an upgrade, a strike, making room
+## for a card) is still a page, and the page lies over this floor. What nobody picks up goes into the pack with "Press on".
+## Rooms: assets/art/spoils/<room> (tools/art/spoils_floors.py); a room without its floor keeps the old sheets, and so does everything with the setting "spoils_floor" off or --old-spoils.
+
+const DIR := "res://assets/art/spoils/"
+const FALL_S := 0.8
+const CREAM := Color("f3e8cb")
+const SOFT := Color("d6c49e")
+const GILT := Color("f0c672")
+const RED := Color("ef8a74")
+const PAGES := ["swap", "remove", "upgrade", "subclass"]      # long reading, whole decks: a sheet over the floor
+const LOOT := ["relic", "gear", "rune"]
+const WIDE := Rect2(-400, -125, 2400, 1250)                    # what the floor's picture shows
+const CARD_Y := 480.0
+const CARD_W := 0.345
+const PACK_W := 0.148
+const PURSE := Vector2(112, 520)
+const PILE := Vector2(196, 668)
+
+var ui: RunUI
+var room := ""
+var J := {}
+var cam := TableSet.Cam.new()
+var ground := 0.0
+var light := {}
+var li: Image
+var sum := {}
+var going := false             # the camera is on its way
+var building := false
+var sure := false              # "Press on" was pressed once with cards still unchosen
+var held := -1                 # the piece of loot picked up to be given
+var paid := false
+var floor_t: TextureRect
+var fall: SpoilsFall
+var u := 0.0
+var marks: Node2D
+var things: Node2D
+var lying: Node2D
+var words: Control
+var foot: Control
+var packs := {}                # hero index -> [CardLie]
+var cards: Array = []          # the cards laid out now
+var loot := {}                 # the pending entry's key -> SpoilsThing
+var coins: Array = []
+var gold_l: Label
+var busts := {}                # hero index -> where their portrait is
+
+static var _things := {}
+
+# ================================================================== whether, and the way in
+static func on(r: String) -> bool:
+	return r != "" and bool(UiStyle.settings.get("spoils_floor", true)) and not OS.get_cmdline_user_args().has("--old-spoils") and ResourceLoader.exists(DIR + r + "/floor.webp")
+
+static func room_of(n: Dictionary) -> String:
+	return String(Data.ENCOUNTERS[Run.room_for(n)].get("room", "nave"))
+
+## The floor's picture loads while the fight is fought.
+static func want(r: String) -> void:
+	if on(r) and DisplayServer.get_name() != "headless":
+		ResourceLoader.load_threaded_request(DIR + r + "/floor.webp")
+
+## The fight is won: `s` is what Run.after_combat made of it. Returns the view, which then shows its first step by itself.
+static func open(run_ui: RunUI, s: Dictionary, n: Dictionary) -> SpoilsView:
+	var v := SpoilsView.new()
+	v.sum = s
+	v._stand(run_ui, room_of(n))
+	v._fall_in()
+	return v
+
+## After a reload in the middle of the spoils: the floor again, its coins already in the purse.
+static func again(run_ui: RunUI) -> SpoilsView:
+	if Run.r.pending.is_empty() or not Run.r.pending.any(func(p): return p.kind != "waypoint"):
+		return null
+	var n: Dictionary = Run.node(Run.r.at)
+	if not ["combat", "elite", "boss", "waypoint"].has(String(n.get("type", ""))) or not on(room_of(n)):
+		return null
+	var v := SpoilsView.new()
+	v.paid = true
+	v._stand(run_ui, room_of(n))
+	v.floor_t.visible = true
+	v._furnish()
+	return v
+
+func _stand(run_ui: RunUI, r: String) -> void:
+	ui = run_ui
+	room = r
+	size = Vector2(1600, 1000)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	J = Lighting._json(DIR + r + "/floor.json")
+	ground = float(J.ground)
+	cam.read({"cx": J.at[0], "cz": float(J.at[1]) - 0.7264, "E": ground + 1.4256, "FL": 1400.0, "HZ": 500.0, "th": 0.0, "ph": 1.10})
+	var lt: Texture2D = load(DIR + r + "/light.png")
+	li = lt.get_image()
+	if li != null and li.is_compressed():
+		li.decompress()
+	light = {"map": lt, "rect": WIDE, "dir": Vector2(J.dir[0], J.dir[1])}
+	floor_t = TextureRect.new()
+	floor_t.texture = load(DIR + r + "/floor.webp")
+	floor_t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	floor_t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	floor_t.position = WIDE.position
+	floor_t.size = WIDE.size
+	floor_t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	floor_t.visible = false
+	floor_t.set_meta("no_flair", true)
+	add_child(floor_t)
+	_order()
+	for k in 3:
+		var n := Node2D.new()
+		add_child(n)
+	marks = get_child(1)
+	things = get_child(2)
+	lying = get_child(3)
+	things.y_sort_enabled = true
+	words = _layer()
+	# the light falls off toward the picture's foot, so that what is written there reads on any ground
+	var dusk := TextureRect.new()
+	var gr := Gradient.new()
+	gr.set_color(0, Color(0.03, 0.025, 0.03, 0.0))
+	gr.set_color(1, Color(0.03, 0.025, 0.03, 0.62))
+	var gt := GradientTexture2D.new()
+	gt.gradient = gr
+	gt.fill_from = Vector2(0, 0)
+	gt.fill_to = Vector2(0, 1)
+	dusk.texture = gt
+	dusk.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	dusk.position = Vector2(0, 730)
+	dusk.size = Vector2(1600, 270)
+	dusk.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dusk.set_meta("no_flair", true)
+	words.add_child(dusk)
+	Stage.bleed(dusk, Stage.LEFT | Stage.RIGHT | Stage.BOTTOM)
+	foot = _layer()
+	ui.add_child(self)
+	ui.move_child(self, 0)
+	ui.spoils = self
+	ui.visible = true
+
+func _layer() -> Control:
+	var c := Control.new()
+	c.size = size
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(c)
+	return c
+
+## What the fight owes, in the order it is dealt with: choices first, things to carry last, the camp after everything. What lies there is known now, so it can be seen lying there.
+func _order() -> void:
+	var a := []
+	var b := []
+	var c := []
+	for p in Run.r.pending:
+		if p.kind == "waypoint":
+			c.append(p)
+		elif LOOT.has(p.kind):
+			if not p.has("id"):
+				match String(p.kind):
+					"relic":
+						p.id = ""
+						if Run.r.relics.size() + b.filter(func(q): return q.kind == "relic").size() < Run.relic_cap():
+							for t in 24:
+								p.id = Run.relic_drop()
+								if p.id == "" or not b.any(func(q): return q.get("id", "") == p.id):
+									break
+					"gear":
+						p.it = Run.gear_drop(String(p.get("tier", "foe")))
+						p.id = String(p.it.id)
+					"rune":
+						p.id = Run.pick(Run.C.runes.keys())
+			if String(p.id) != "":
+				b.append(p)
+		else:
+			a.append(p)
+	Run.r.pending = a + b + c
+	Run.save()
+
+func _fall_in() -> void:
+	if TableView.still_eye() or ui._lock():      # in co-op every machine must be on the same screen at once
+		_arrive()
+		if DisplayServer.get_name() != "headless":
+			modulate.a = 0.0
+			create_tween().tween_property(self, "modulate:a", 1.0, 0.15)
+		return
+	# the fight without what is written over it, as it stands at this moment
+	going = true
+	var m: Node = ui.main
+	var hid := _bare(m)
+	visible = false
+	if ui.screen != null and is_instance_valid(ui.screen):
+		ui.screen.visible = false
+	m.board.visible = true
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	if not is_inside_tree():
+		return
+	var img := get_viewport().get_texture().get_image()
+	for n in hid:
+		if is_instance_valid(n):
+			n.visible = true
+	m.board.visible = false
+	visible = true
+	if img == null or img.is_empty():
+		_arrive()
+		return
+	img.generate_mipmaps()
+	fall = SpoilsFall.new()
+	fall.shot = ImageTexture.create_from_image(img)
+	fall.shot_rect = Stage.window_in(self)
+	fall.floor_tex = floor_t.texture
+	fall.to = cam
+	fall.ground = ground
+	add_child(fall)
+	fall.setup(m.room_root, self)
+	fall.show_at(0.0)
+	Sfx.play("hub.hero.select")
+
+## Hides everything of the fight that is not the room, its light and the fighters; returns what was hidden.
+func _bare(m: Node) -> Array:
+	var keep := {}
+	for n in [m.room_root, m.room_fore.get_parent(), m.stage_floor, m.figure_view, m.floor_ext, m.ceil_ext, m.stage_shade]:
+		_mark(n, keep)
+	for id in m.unit_views:
+		_mark(m.unit_views[id].body, keep)
+	var hid := []
+	_hide(m, keep, hid)
+	return hid
+
+static func _mark(n: Node, keep: Dictionary) -> void:
+	if n == null:
+		return
+	var p := n
+	while p != null:
+		if not keep.has(p):
+			keep[p] = 1
+		p = p.get_parent()
+	keep[n] = 2
+
+static func _hide(n: Node, keep: Dictionary, hid: Array) -> void:
+	for c in n.get_children():
+		if keep.get(c, 0) == 2:
+			continue
+		if keep.has(c):
+			_hide(c, keep, hid)
+		elif c is CanvasItem and c.visible:
+			c.visible = false
+			hid.append(c)
+
+func _process(dt: float) -> void:
+	if not going or fall == null:
+		return
+	u = minf(1.0, u + minf(dt, 0.05) / FALL_S)
+	fall.show_at(u)
+	if u >= 1.0:
+		_arrive()
+
+## Any press or key on the way ends it at once.
+func _input(ev: InputEvent) -> void:
+	if going and fall != null and (ev is InputEventMouseButton or ev is InputEventKey or ev is InputEventJoypadButton) and ev.is_pressed() and not ev.is_echo():
+		get_viewport().set_input_as_handled()
+		_arrive()
+
+func _arrive() -> void:
+	going = false
+	floor_t.visible = true
+	if fall != null:
+		fall.queue_free()
+		fall = null
+	_furnish()
+	ui.show_map()               # which finds that the fight still owes something, and asks `step`
+
+## Gone: the chart, the camp or the end of the descent is next.
+func leave() -> void:
+	if ui != null and ui.spoils == self:
+		ui.spoils = null
+	queue_free()
+
+## Whether a page that RunUI is about to draw lies over this floor (true) or replaces it.
+func stays() -> bool:
+	return building or (not Run.r.pending.is_empty() and PAGES.has(String(Run.r.pending[0].kind)))
+
+# ================================================================== what lies there
+func _say(t: String, at: Vector2, fs: int, f: FontFile, col := CREAM, al := HORIZONTAL_ALIGNMENT_CENTER, on: Control = null, w := 360.0) -> Label:
+	var l := UiStyle.label(t, fs, f, col)
+	l.add_theme_color_override("font_outline_color", Color(0.03, 0.02, 0.02, 0.86))
+	l.add_theme_constant_override("outline_size", 7)
+	l.horizontal_alignment = al
+	l.set_meta("no_flair", true)
+	(on if on != null else words).add_child(l)
+	l.size = Vector2(w, fs + 8)
+	l.position = at - Vector2(w * 0.5 if al == HORIZONTAL_ALIGNMENT_CENTER else (w if al == HORIZONTAL_ALIGNMENT_RIGHT else 0.0), 0)
+	return l
+
+## A soft dark on the ground under words that must read on snow as well as on slate.
+func _gloom(c: Vector2, sz: Vector2, a := 0.5) -> void:
+	var g := TextureRect.new()
+	g.texture = load("res://assets/art/ui/shop/light.png")
+	g.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	g.size = sz
+	g.position = c - sz * 0.5
+	g.self_modulate = Color(0.02, 0.018, 0.022, a)
+	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	g.set_meta("no_flair", true)
+	ui.screen.add_child(g)
+
+## How the floor lights a thing that lies at this place of the stage.
+func lit(p: Vector2) -> Color:
+	if li == null:
+		return Color(0.8, 0.8, 0.8)
+	var q := (p - WIDE.position) / WIDE.size * Vector2(li.get_size())
+	var c := li.get_pixelv(Vector2i(q).clamp(Vector2i.ZERO, li.get_size() - Vector2i.ONE))
+	return Color(0.24 + 0.66 * c.r, 0.24 + 0.66 * c.g, 0.24 + 0.66 * c.b)
+
+func _thing(id: String, at: Vector2, k := 1.0, turn := 0.0) -> SpoilsThing:
+	var t := SpoilsThing.new()
+	things.add_child(t)
+	t.lay(id, at, k, turn, lit(at), marks)
+	return t
+
+func _furnish() -> void:
+	var n: Dictionary = Run.node(Run.r.at)
+	_say("Of %s  ·  %s" % [Run.world_name(), String(n.get("room_name", ""))], Vector2(24, 14), 24, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_LEFT, null, 900.0)
+	var line := "The ruler is slain." if String(n.get("tier", "")) == "boss" else ("The guardian falls." if String(n.get("tier", "")) == "guardian" else "The room is won.")
+	if int(sum.get("xp", 0)) > 0:
+		line += "   +%d experience" % int(sum.xp)
+	_say(line, Vector2(24, 46), 20, UiStyle.font_it, SOFT, HORIZONTAL_ALIGNMENT_LEFT, null, 900.0)
+	_company()
+	_thing("purse_open", PURSE, 1.0, 32.0)
+	gold_l = _say("", Vector2(PILE.x, 772), 30, UiStyle.font_sc, GILT)
+	if paid:
+		UiFeel.seen("gold", int(Run.r.gold))
+		UiFeel.count(gold_l, "gold", int(Run.r.gold), "%d gold")
+	else:
+		_spill(int(sum.get("gold", 0)))
+	# the cards of those who choose, face down, each hero's own
+	var left := []
+	for p in Run.r.pending:
+		if ["card", "legendary"].has(String(p.kind)) and not Run.r.heroes[p.hero].dead:
+			left.append(int(p.hero))
+	for i in left.size():
+		_pack(left[i], i)
+	var ls := _loot()
+	for i in ls.size():
+		_lay_loot(ls[i], i, ls.size())
+
+func _spot(s: Vector2) -> Vector3:
+	return cam.at(s, ground)
+
+func _pack_at(i: int) -> Array:
+	return [[Vector2(1430, 282), -0.09], [Vector2(1462, 492), 0.10], [Vector2(1430, 702), -0.06], [Vector2(1300, 196), 0.08]][mini(i, 3)]
+
+func _pack(hero: int, i: int) -> void:
+	var at: Array = _pack_at(i)
+	var h: Dictionary = Run.r.heroes[hero]
+	var who: Texture2D = load("res://assets/art/ui/portraits/%s_oval.png" % h.key)
+	var a := []
+	for k in 3:
+		var c := CardLie.new()
+		lying.add_child(c)
+		c.lay(ui.main, "", {"cam": cam, "at": _spot(at[0] + Vector2(k * 1.5, 0)) + Vector3(0, k * 0.0055, 0), "yaw": at[1] + [-0.05, 0.06, 0.0][k], "w": PACK_W, "light": light, "seed": hero * 7 + k, "wear": 0.5}.merged({"whose": who} if k == 2 else {}))
+		a.append(c)
+	packs[hero] = a
+
+# ---------------------------------------------------------------- coins
+## One coin for each gold up to thirty, the rest in stacks of ten.
+func _spill(n: int) -> void:
+	var r := RandomNumberGenerator.new()
+	r.seed = hash(room) + n
+	var stacks := maxi(0, int(ceil((n - 30) / 10.0)))
+	var single := n - stacks * 10
+	for i in stacks:
+		var p := PILE + Vector2(-78 + 52 * (i % 4) + r.randf_range(-5, 5), -36 + 40 * int(i / 4.0) + r.randf_range(-4, 4))
+		coins.append(_thing("coins_gold", p, 1.0, r.randf_range(-8, 8)))
+	for i in single:
+		var t := float(i) / maxf(1.0, single - 1)
+		var p := PILE + Vector2(r.randfn(10.0 * t, 34), -22 + 74 * t + r.randfn(0, 15)) + Vector2(0, 44 if stacks > 0 else 0)
+		p.x = minf(p.x, 300.0)
+		coins.append(_thing("coin_gold_%d" % r.randi_range(1, 4), p, 1.0, r.randf_range(-25, 25)))
+	gold_l.text = "+%d gold" % n
+	if DisplayServer.get_name() == "headless" or n <= 0:
+		paid = true
+		return
+	var tw := create_tween()
+	tw.tween_interval(0.75)
+	tw.tween_callback(_gather)
+
+## They go into the purse, a handful at a time, and the figure rolls from what the company had to what it has.
+func _gather() -> void:
+	if paid:
+		return
+	paid = true
+	var mouth := PURSE + Vector2(74, 62)
+	var had := int(Run.r.gold) - int(sum.get("gold", 0))
+	UiFeel.seen("gold", had)
+	gold_l.text = "%d gold" % had
+	# as many handfuls as the sum has pieces (UiFeel.pieces): each leaves the floor as its coin is seen to fly and is heard to land
+	var lying := coins
+	var lots := maxi(1, UiFeel.money_sound(int(sum.gold)).size())
+	var froms := []
+	for k in lots:
+		froms.append(lying[k % lying.size()].position if not lying.is_empty() else PILE)
+	UiFeel.send(PILE, mouth, int(sum.gold), {"froms": froms, "spread": Vector2(12, 7), "size": 40, "count": [gold_l, "gold", int(Run.r.gold), "%d gold"],
+		"each": func(k):
+			for i in range(k, lying.size(), lots):
+				if is_instance_valid(lying[i]):
+					lying[i].vanish(0.08)})
+	coins = []
+
+# ---------------------------------------------------------------- loot
+func _loot() -> Array:
+	return Run.r.pending.filter(func(p): return LOOT.has(String(p.kind)))
+
+func _key(p: Dictionary) -> String:
+	return "%s:%s" % [p.kind, p.id]
+
+## Where a piece lies: under the cards while there are cards, in the middle once there is nothing else to look at.
+func _loot_at(i: int, n: int) -> Array:
+	var mid := not _choosing()
+	var step := minf(300.0 if mid else 236.0, (980.0 if mid else 860.0) / maxf(1, n))
+	return [Vector2(806.0 + (i - (n - 1) / 2.0) * step, 540.0 if mid else 771.0), mid]
+
+## How large it lies there: as large as its place allows, whatever its shape.
+func _loot_k(id: String, mid: bool, n: int) -> float:
+	var e := SpoilsThing.extent(id)
+	var room_w := (230.0 if mid else 190.0) if n < 5 else 150.0
+	return minf(minf(room_w / e.x, (210.0 if mid else 94.0) / e.y), 1.5 if mid else 1.0)
+
+func _choosing() -> bool:
+	return Run.r.pending.any(func(p): return not LOOT.has(String(p.kind)) and p.kind != "waypoint")
+
+func _lay_loot(p: Dictionary, i: int, n: int) -> void:
+	var a: Array = _loot_at(i, n)
+	loot[_key(p)] = _thing(String(p.id), a[0], _loot_k(String(p.id), a[1], n), [6.0, -5.0, 4.0, -7.0][i % 4])
+
+func _facts(p: Dictionary) -> Array:
+	match String(p.kind):
+		"gear":
+			var g: Dictionary = Run.C.gear[p.id]
+			return [g.name, String(g.text).trim_suffix(".") + ("" if int(g.sockets) == 0 else "  ·  %d socket%s" % [g.sockets, "" if int(g.sockets) == 1 else "s"]), "%s, %s%s" % [String(g.slot).capitalize(), {"C": "common", "U": "uncommon", "R": "rare"}[g.rarity], "" if g.cls == null else ". Only the %s can use it" % Data.HEROES[g.cls].name]]
+		"rune":
+			return [Run.C.runes[p.id].name, String(Run.C.runes[p.id].text).trim_suffix("."), "A rune: set it at the Forge in the Camp"]
+	return [Run.C.relics[p.id].name, String(Run.C.relics[p.id].text).trim_suffix("."), "A relic: it works for the whole company"]
+
+func _fits(p: Dictionary) -> Array:
+	var g: Dictionary = Run.C.gear[p.id]
+	return Run.living().filter(func(h): return g.cls == null or g.cls == h.key)
+
+# ---------------------------------------------------------------- the company
+## The heroes at the picture's foot, on the bare floor: a portrait and two ampoules, blood and stress.
+func _company() -> void:
+	for c in foot.get_children():
+		c.free()
+	var hs: Array = Run.r.heroes
+	for i in hs.size():
+		var h: Dictionary = hs[i]
+		var x := 14.0 + 268.0 * i
+		var o := TextureRect.new()
+		o.texture = load("res://assets/art/ui/portraits/%s.png" % h.key)
+		o.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		o.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		o.size = Vector2(110, 132)
+		o.position = Vector2(x, 874)
+		o.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		o.set_meta("no_flair", true)
+		o.modulate = Color(0.30, 0.28, 0.28) if h.dead else Color(0.66, 0.64, 0.64)
+		foot.add_child(o)
+		busts[i] = Vector2(x + 55, 930)
+		o.name = "bust%d" % i
+		var nm := _say(String(h.name), Vector2(x + 112, 892), 20, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_LEFT, foot, 158.0)
+		nm.clip_text = true
+		nm.name = "name%d" % i
+		if h.dead:
+			_say("Fallen", Vector2(x + 112, 918), 24, UiStyle.font_bl, RED, HORIZONTAL_ALIGNMENT_LEFT, foot, 158.0)
+			continue
+		for b in [["hp", 921.0, float(h.hp) / Run.max_hp(h), "%d/%d" % [int(h.hp), Run.max_hp(h)]], ["stress", 948.0, float(h.stress) / 200.0, str(int(h.stress))]]:
+			var g := Panel.new()               # old glass, pale behind the liquid, as under the fighters
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = Color(0.74, 0.68, 0.55, 0.42)
+			sb.set_corner_radius_all(9)
+			g.add_theme_stylebox_override("panel", sb)
+			g.position = Vector2(x + 114, b[1] + 5)
+			g.size = Vector2(66, 14)
+			g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			g.set_meta("no_flair", true)
+			foot.add_child(g)
+			foot.add_child(InkBar.make(b[0], Vector2(x + 110, b[1]), Vector2(104, 24), b[2], true, b[0] == "hp" and int(h.hp) <= 0))
+			_say(b[3], Vector2(x + 219, b[1]), 17, UiStyle.font_sc, CREAM if b[0] == "hp" else Color("cdb4e4"), HORIZONTAL_ALIGNMENT_LEFT, foot, 62.0)
+		var note := []
+		for t in sum.get("levels", []) + sum.get("injuries", []):
+			if String(t).begins_with(String(h.name)):
+				note.append(String(t).get_slice(": ", 1) if ": " in String(t) else "level %d" % int(h.level))
+		if not note.is_empty():
+			var hurt := (sum.get("injuries", []) as Array).any(func(t): return String(t).begins_with(String(h.name)))
+			_say(", ".join(note), Vector2(x + 112, 973), 16, UiStyle.font_it, RED if hurt else GILT, HORIZONTAL_ALIGNMENT_LEFT, foot, 170.0)
+
+func _turn_of(hero: int) -> void:
+	for i in Run.r.heroes.size():
+		var o: Control = foot.get_node_or_null("bust%d" % i)
+		if o != null and not Run.r.heroes[i].dead:
+			o.create_tween().tween_property(o, "modulate", Color.WHITE if i == hero else Color(0.66, 0.64, 0.64), 0.2)
+		var l: Label = foot.get_node_or_null("name%d" % i)
+		if l != null:
+			l.add_theme_color_override("font_color", GILT if i == hero else CREAM)
+
+# ================================================================== the steps
+## Shows what is owed next, if it can be chosen on the floor. False: RunUI draws it itself (a page over the floor, the camp, the chart).
+func step() -> bool:
+	if going:
+		return true
+	var q: Array = Run.r.pending
+	while not q.is_empty() and q[0].has("hero") and Run.r.heroes[q[0].hero].dead:
+		q.pop_front()
+	if q.is_empty():
+		leave()
+		ui.show_map()
+		return true
+	if q[0].kind == "waypoint":
+		leave()
+		return false
+	var p: Dictionary = q[0]
+	_clear_cards()
+	if PAGES.has(String(p.kind)):
+		_quiet_floor(true)
+		return false
+	_quiet_floor(false)
+	building = true
+	ui.next_who = ui._owner(Run.r.heroes[p.hero]) if p.has("hero") else 1
+	ui._screen("", "", "res://assets/art/paper.png", true)
+	match String(p.kind):
+		"card", "legendary":
+			_offer(p)
+		"talent":
+			_talents(p)
+		_:
+			_turn_of(-1)
+	_loot_words()
+	_foot_buttons(p)
+	building = false
+	return true
+
+func _quiet_floor(on: bool) -> void:
+	for n in [things, marks, lying, words, foot]:
+		n.visible = not on
+
+func _next() -> void:
+	Run.r.pending.pop_front()
+	Run.save()
+	ui.show_map()
+
+func _x(i: int, n: int) -> float:
+	return 806.0 + (i - (n - 1) / 2.0) * (331.0 if n <= 3 else 296.0)
+
+## Three cards for one hero (the Purge deals four). Their pack comes to the middle and is turned over.
+func _offer(p: Dictionary) -> void:
+	var h: Dictionary = Run.r.heroes[p.hero]
+	var kind := String(p.kind)
+	Tutor.offer.call_deferred("rewards")
+	var picks: Array = p.get("picks", [])
+	if picks.is_empty():
+		picks = Run.legendary_choices(h) if kind == "legendary" else Run.card_choices(h)
+		p.picks = picks             # the same after a reload or coming back from a page
+		Run.save()
+	_turn_of(int(p.hero))
+	var n := picks.size()
+	var k := 1.0 if n <= 3 else 0.88
+	var from := Vector2(1426, 296)
+	if packs.has(int(p.hero)):
+		from = cam.see(packs[int(p.hero)][0]._p.at)
+		for c in packs[int(p.hero)]:
+			c.queue_free()
+		packs.erase(int(p.hero))
+	_move_up()
+	var bs := Run.basics(h)
+	var bust: Vector2 = busts.get(int(p.hero), Vector2(70, 930))
+	for i in n:
+		var cid: String = picks[i]
+		var at := Vector2(_x(i, n), CARD_Y + [2.0, 12.0, -2.0, 8.0][i % 4])
+		var yaw: float = [0.045, -0.02, -0.05, 0.03][i % 4]
+		var c := CardLie.new()
+		lying.add_child(c)
+		var still := TableView.still_eye()
+		c.lay(ui.main, cid, {"cam": cam, "at": _spot(at if still else from) + Vector3(0, 0.002, 0), "yaw": yaw, "w": CARD_W * k if still else PACK_W, "light": light, "seed": hash(cid) + i})
+		if not still:
+			c.go(_spot(at) + Vector3(0, 0.002, 0), yaw, CARD_W * k, 0.42, true, 0.07 * i)
+		cards.append(c)
+		var rar := String(Data.CARDS[cid].get("rarity", "C"))
+		var tag := _say({"C": "common", "U": "uncommon", "R": "rare", "L": "legendary", "X": "path card", "N": "neutral", "W": "of this world"}.get(rar, ""), at + Vector2(0, -216 * k - 8), 18, UiStyle.font_sc, GILT if rar in ["R", "L"] else SOFT, HORIZONTAL_ALIGNMENT_CENTER, ui.screen)
+		tag.modulate.a = 0.85
+		# the real card stands ready where this one comes up to: it takes the pointer, and is seen once it is there
+		var sc := 1.75 * k
+		var r := Rect2(at + Vector2(-UiCard.W * sc * 0.5, -UiCard.H * sc * 0.5 - 4), Vector2(UiCard.W, UiCard.H) * sc)
+		r.position.y = minf(r.position.y, 698.0 - r.size.y)
+		var cv := ui._card(cid, r.position + Vector2(0, 18), sc, func():
+			UiFeel.taken({"card": cid}, bust)
+			Telemetry.offer(h, kind, picks, cid)
+			h.deck.append(cid)
+			_next())
+		_ready_card(cv, c, Rect2(r.position, r.size))
+		if not bs.is_empty():
+			var b := ui._btn("Replace a Basic", Vector2(at.x - 80, 704), Vector2(160, 26), func(): ui._swap_for_basic(p, h, kind, picks, cid, _next), null,
+				"Take %s and replace %s with it. The deck stays at %d cards." % [Data.CARDS[cid].name, ("a " + Data.CARDS[bs[0]].name) if bs.size() == 1 else "one Basic card", h.deck.size()])
+			_word_button(b, 17, false)
+
+## The card that lies there and the one that is read are two: this ties them together.
+func _ready_card(cv: UiCard, c: CardLie, up: Rect2) -> void:
+	cv.modulate.a = 0.0
+	cv.set_meta("no_flair", true)
+	var show := func(yes: bool):
+		if not is_instance_valid(c) or not is_instance_valid(cv):
+			return
+		c.z_index = 6 if yes else 0
+		_dim(c if yes else null)
+		var tw := c.raise(up if yes else Rect2(), 0.13 if yes else 0.16)
+		if yes:
+			tw.tween_callback(func(): if is_instance_valid(cv) and cv._hover: cv.modulate.a = 1.0)
+		else:
+			cv.modulate.a = 0.0
+	cv.mouse_entered.connect(func(): show.call(true))
+	cv.mouse_exited.connect(func(): show.call(false))
+
+## The others step back while one is read.
+func _dim(but: Node) -> void:
+	for c in cards:
+		if is_instance_valid(c):
+			c.create_tween().tween_property(c, "modulate", Color(0.62, 0.60, 0.60) if but != null and c != but else Color.WHITE, 0.12)
+	var k := Color(0.72, 0.70, 0.70) if but != null else Color.WHITE
+	things.create_tween().tween_property(things, "modulate", k, 0.12)
+
+func _clear_cards() -> void:
+	for c in cards:
+		if is_instance_valid(c):
+			var tw: Tween = c.create_tween()
+			tw.tween_property(c, "modulate:a", 0.0, 0.16)
+			tw.tween_callback(c.queue_free)
+	cards = []
+	things.modulate = Color.WHITE
+
+## The packs still waiting take the first places.
+func _move_up() -> void:
+	var i := 0
+	for p in Run.r.pending:
+		if packs.has(int(p.get("hero", -1))) and ["card", "legendary"].has(String(p.kind)):
+			var at: Array = _pack_at(i)
+			var a: Array = packs[int(p.hero)]
+			for k in a.size():
+				a[k].go(_spot(at[0] + Vector2(k * 1.5, 0)) + Vector3(0, k * 0.0055, 0), at[1] + [-0.05, 0.06, 0.0][k], PACK_W, 0.3)
+			var nm := String(Run.r.heroes[p.hero].name).get_slice(" ", 0)
+			_say(("%s is next" if i == 0 else "then %s") % nm, at[0] + Vector2(0, 90), 18, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER, ui.screen)
+			i += 1
+
+## A level: three talents, one of them for good. Written on cards of their own and laid where the cards lay.
+func _talents(p: Dictionary) -> void:
+	var h: Dictionary = Run.r.heroes[p.hero]
+	Tutor.offer.call_deferred("talents", {"hero": String(h.name)})
+	var picks: Array = p.get("picks", [])
+	if picks.is_empty():
+		var keys: Array = Run.C.talents.keys().filter(func(k): return not Run.C.talents[k].has("retired"))
+		while picks.size() < 3:
+			var k: String = Run.pick(keys)
+			if not picks.has(k):
+				picks.append(k)
+		p.picks = picks
+		Run.save()
+	_turn_of(int(p.hero))
+	_say("%s reaches level %d:  +4 max HP, and one of these" % [h.name, int(p.level)], Vector2(806, 238), 26, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, ui.screen, 1000.0)
+	for i in 3:
+		var k: String = picks[i]
+		var t: Dictionary = Run.C.talents[k]
+		var at := Vector2(_x(i, 3), CARD_Y + [4.0, 12.0, 0.0][i])
+		var c := CardLie.new()
+		lying.add_child(c)
+		c.lay(ui.main, "", {"cam": cam, "at": _spot(at) + Vector3(0, 0.002, 0), "yaw": [0.04, -0.02, -0.05][i], "w": CARD_W, "light": light, "seed": hash(k), "face": _talent_face(k, t)})
+		cards.append(c)
+		if not TableView.still_eye():
+			c.go(_spot(at) + Vector3(0, 0.002, 0), [0.04, -0.02, -0.05][i], CARD_W, 0.4, true, 0.07 * i)
+		var r := Rect2(at - Vector2(UiCard.W, UiCard.H) * 0.875, Vector2(UiCard.W, UiCard.H) * 1.75)
+		var b := ui._btn(String(t.name), r.position, r.size, func():
+			UiFeel.seal(74.0, Vector2(-1, -1), 0.06)
+			Sfx.play("levelup")
+			h.talents.append(k)
+			if t.has("remove"):
+				Run.r.pending.insert(1, {"kind": "remove", "hero": p.hero})
+			_next(), null, "")
+		_clear_button(b)
+		b.mouse_entered.connect(func(): if is_instance_valid(c): c.z_index = 6; _dim(c); c.raise(r, 0.13))
+		b.mouse_exited.connect(func(): if is_instance_valid(c): c.z_index = 0; _dim(null); c.raise(Rect2(), 0.16))
+
+func _talent_face(k: String, t: Dictionary) -> Control:
+	var f := Panel.new()
+	f.size = Vector2(UiCard.W, UiCard.H)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color("d9c9a2")
+	sb.border_color = Color("5a2a1c")
+	sb.set_border_width_all(3)
+	sb.set_corner_radius_all(3)
+	f.add_theme_stylebox_override("panel", sb)
+	f.set_meta("no_flair", true)
+	var g := TextureRect.new()
+	g.texture = load("res://assets/art/ui/box/leaf_s.png")
+	g.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	g.position = Vector2(7, 7)
+	g.size = Vector2(UiCard.W - 14, UiCard.H - 14)
+	f.add_child(g)
+	f.add_child(UiStyle.icon_rect(k, Vector2(45, 26), 96))
+	for w in [[String(t.name), 134.0, 19, UiStyle.font_sc, UiStyle.RED_D, 44.0], [String(t.text), 182.0, 15, UiStyle.font_rm, UiStyle.INK, 56.0]]:
+		var l := UiStyle.label(w[0], w[2], w[3], w[4])
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		l.position = Vector2(14, w[1])
+		l.size = Vector2(UiCard.W - 28, w[5])
+		l.set_meta("no_flair", true)
+		f.add_child(l)
+	return f
+
+# ---------------------------------------------------------------- the loot's words and buttons
+func _loot_words() -> void:
+	var ls := _loot()
+	var was: int = ui.who
+	ui.who = 1
+	for i in ls.size():
+		var p: Dictionary = ls[i]
+		var a: Array = _loot_at(i, ls.size())
+		var t: SpoilsThing = loot.get(_key(p))
+		if t != null and t.position.distance_to(a[0]) > 2.0:
+			t.glide(a[0], _loot_k(String(p.id), a[1], ls.size()), lit(a[0]))
+		var f := _facts(p)
+		var big: bool = a[1]
+		var y: float = a[0].y + (118.0 if big else 48.0)
+		_gloom(Vector2(a[0].x, y + (44 if big else 30)), Vector2(330, 150) if big else Vector2(270, 104))
+		var nm := _say(f[0], Vector2(a[0].x, y), 26 if big else 20, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, ui.screen, 300.0)
+		var w := 284.0 if big else minf(226.0, 860.0 / maxf(1, ls.size()) - 12.0)
+		var ln := _lines(f[1], Vector2(a[0].x, y + (32 if big else 22)), 19 if big else 17, w, 6 if big else 2)
+		var me := i
+		var give: Array = []
+		if p.kind == "gear":
+			# whose it is to be: names under it, once it is picked up
+			var who := _fits(p)
+			var x: float = a[0].x - 46.0 * (who.size() - 1)
+			for h in who:
+				var hh: Dictionary = h
+				var idx: int = Run.r.heroes.find(hh)
+				var b := ui._btn("Give to " + String(h.name).get_slice(" ", 0), Vector2(x - 45, y + (30 if big else 22)), Vector2(90, 26), func():
+					UiFeel.taken({"icon": p.id, "at": a[0], "px": 150.0}, busts.get(idx, Vector2(-1, -1)))
+					Run.r.stash.append(p.it)
+					ui._toast(Run.equip(hh, p.it))
+					_drop_loot(p)
+					Run.save()
+					ui.show_map())
+				b.text = String(h.name).get_slice(" ", 0)
+				_word_button(b, 18, true)
+				b.visible = false
+				give.append(b)
+				x += 92.0
+		elif p.kind == "relic":
+			var b := ui._btn("Leave it here", Vector2(a[0].x - 60, y + (30 if big else 22)), Vector2(120, 26), func():
+				_drop_loot(p)
+				Run.save()
+				ui.show_map(), null, "The company walks on without it.")
+			_word_button(b, 18, true)
+			b.visible = false
+			give.append(b)
+		var hit := Button.new()
+		hit.focus_mode = Control.FOCUS_NONE
+		_clear_button(hit)
+		var d := 190.0 if big else 128.0
+		hit.position = a[0] - Vector2(d * 0.62, d * 0.62)
+		hit.size = Vector2(d * 1.24, d * 1.0)
+		hit.tooltip_text = "%s\n%s.\n%s.%s" % [f[0], f[1], f[2], "\nPress it to choose who takes it; left alone it goes into the pack." if p.kind == "gear" else ("\nPress it to leave it behind." if p.kind == "relic" else "")]
+		ui.screen.add_child(hit)
+		hit.mouse_entered.connect(func(): if is_instance_valid(t): t.raise(true))
+		hit.mouse_exited.connect(func(): if is_instance_valid(t) and held != me: t.raise(false))
+		if not give.is_empty() and ui._may(1):
+			hit.pressed.connect(func():
+				held = -1 if held == me else me
+				Sfx.play("ui.toggle")
+				ln.visible = held != me
+				for b in give:
+					b.visible = held == me)
+	held = -1
+	ui.who = was
+
+## What a thing does, wrapped to its place. Under the cards two lines are all there is room for: the rest is on its tip, and whole once the cards are gone.
+func _lines(t: String, at: Vector2, fs: int, w: float, most: int) -> Label:
+	var l := UiStyle.label(t, fs, UiStyle.font_it, CREAM)
+	l.add_theme_color_override("font_outline_color", Color(0.03, 0.02, 0.02, 0.86))
+	l.add_theme_constant_override("outline_size", 7)
+	l.add_theme_constant_override("line_spacing", -3)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.max_lines_visible = most
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_WORD_ELLIPSIS
+	l.set_meta("no_flair", true)
+	l.position = at - Vector2(w * 0.5, 0)
+	l.size = Vector2(w, most * (fs + 4))
+	ui.screen.add_child(l)
+	l.size = Vector2(w, most * (fs + 4))
+	return l
+
+func _drop_loot(p: Dictionary) -> void:
+	Run.r.pending.erase(p)
+	var t: SpoilsThing = loot.get(_key(p))
+	if t != null:
+		t.vanish(0.14)
+	loot.erase(_key(p))
+
+func _foot_buttons(p: Dictionary) -> void:
+	var was: int = ui.who
+	if ["card", "legendary"].has(String(p.kind)):
+		var h: Dictionary = Run.r.heroes[p.hero]
+		var picks: Array = p.picks
+		var nb := ui._btn("Take nothing", Vector2(1230, 850), Vector2(150, 34), func(): Telemetry.offer(h, String(p.kind), picks, ""); _next())
+		_word_button(nb, 21, true)
+		if p.kind == "card":
+			var ok := Run.can_strike(h)
+			var sb := ui._btn("Strike one instead", Vector2(1396, 850), Vector2(196, 34), func():
+				Run.r.pending[0] = {"kind": "remove", "hero": p.hero, "instead": picks}
+				Run.save()
+				ui.show_map(), null,
+				"Take no card; remove one card from %s's deck instead." % h.name if ok else "%s's deck is down to %d cards: nothing more can be struck." % [h.name, Run.MIN_DECK])
+			_word_button(sb, 21, true)
+			sb.disabled = sb.disabled or not ok
+	elif p.kind == "talent":
+		return                       # a level is chosen before the company goes on
+	ui.who = 1
+	var go := ui._go("Press on", Vector2(1246, 926), Vector2(318, 56), _press_on)
+	go.add_theme_font_size_override("font_size", 26)
+	ui.who = was
+
+## On: the loot goes into the pack. Cards nobody has chosen from are left lying, after one word about it.
+func _press_on() -> void:
+	var open: Array = Run.r.pending.filter(func(p): return ["card", "legendary"].has(String(p.kind)))
+	if ui._lock():                  # another player's cards are theirs to leave
+		for p in open:
+			var o: int = ui._owner(Run.r.heroes[p.hero])
+			if o != 1 and ui.main.coop.present(o):
+				ui._toast("%s has not chosen yet." % ui.main.coop.slot_name(o))
+				return
+	if not open.is_empty() and not sure:
+		var names: Array = open.map(func(p): return String(Run.r.heroes[p.hero].name).get_slice(" ", 0))
+		ui._toast("%s %s not chosen. Press on again to leave the cards." % [" and ".join(names) if names.size() < 3 else ", ".join(names.slice(0, -1)) + " and " + names[-1], "has" if names.size() == 1 else "have"])
+		sure = true
+		return
+	for p in open:
+		Telemetry.offer(Run.r.heroes[p.hero], String(p.kind), p.get("picks", []), "")
+		Run.r.pending.erase(p)
+	if not paid:
+		_gather()
+	var any := false
+	for p in _loot():
+		match String(p.kind):
+			"relic":
+				if Run.r.relics.size() < Run.relic_cap():
+					Run.r.relics.append(p.id)
+			"gear":
+				Run.r.stash.append(p.it)
+			"rune":
+				Run.r.runes.append(p.id)
+		var t: SpoilsThing = loot.get(_key(p))
+		UiFeel.taken({"icon": p.id, "at": t.position if t != null else Vector2(800, 700), "px": 150.0})
+		_drop_loot(p)
+		any = true
+	Run.save()
+	if any and not TableView.still_eye() and not ui._lock():
+		# a breath, so that what is packed is seen to be packed
+		for b in ui.screen.find_children("*", "Button", true, false):
+			b.disabled = true
+		await get_tree().create_timer(0.45).timeout
+		if not is_inside_tree():
+			return
+	ui.show_map()
+
+# ---------------------------------------------------------------- buttons that are not boxes
+func _clear_button(b: Button) -> void:
+	b.flat = true
+	for st in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_disabled_color", "font_focus_color"]:
+		b.add_theme_color_override(k, Color(0, 0, 0, 0))
+	b.set_meta("no_flair", true)
+	b.set_meta("ink", "link")
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
+## Words on the floor: cream, gilt under the pointer, with an outline that holds on any ground.
+func _word_button(b: Button, fs: int, loud: bool) -> void:
+	_clear_button(b)
+	b.add_theme_font_override("font", UiStyle.font_it)
+	b.add_theme_font_size_override("font_size", fs)
+	b.add_theme_color_override("font_color", CREAM if loud else Color(SOFT, 0.8))
+	b.add_theme_color_override("font_hover_color", GILT)
+	b.add_theme_color_override("font_pressed_color", Color("c9973f"))
+	b.add_theme_color_override("font_disabled_color", Color(SOFT, 0.4))
+	b.add_theme_color_override("font_outline_color", Color(0.03, 0.02, 0.02, 0.86))
+	b.add_theme_constant_override("outline_size", 7)
+	b.add_theme_stylebox_override("hover", _under())
+
+static func _under() -> StyleBox:
+	var s := StyleBoxLine.new()
+	s.color = Color("f0c672", 0.8)
+	s.thickness = 2
+	s.grow_begin = -10.0
+	s.grow_end = -10.0
+	var f := StyleBoxFlat.new()
+	f.draw_center = false
+	f.border_color = Color("f0c672", 0.75)
+	f.border_width_bottom = 2
+	f.expand_margin_left = -8
+	f.expand_margin_right = -8
+	return f

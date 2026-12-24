@@ -1,0 +1,45 @@
+// The face of a card that lies in a scene (scripts/card_lie.gd): the room's light on it, the shade of its warp, a worn rim.
+// COLOR carries the sheet's tilt (r, g) and its height (b).
+shader_type canvas_item;
+uniform sampler2D map : filter_linear, repeat_disable;
+uniform vec4 map_rect = vec4(0.0, 0.0, 1600.0, 1000.0);
+uniform bool mapped = false;
+uniform vec3 plain : source_color = vec3(1.0);
+uniform vec2 dir = vec2(0.6, -0.5);
+uniform float up = 0.0;
+uniform float least = 0.36;       // words stay readable in the darkest room
+uniform vec2 size = vec2(0.33, 0.447);
+uniform vec2 seed = vec2(0.0);
+uniform sampler2D noise : filter_linear, repeat_enable;
+varying vec2 at;
+varying vec4 bent;
+
+void vertex() {
+	at = VERTEX;
+	bent = COLOR;
+}
+
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	vec2 tilt = bent.rg * 2.0 - 1.0;
+	vec3 L = mapped ? texture(map, (at - map_rect.xy) / map_rect.zw).rgb : plain;
+	float g = dot(L, vec3(0.333));
+	// paper takes the colour of the light twice: off the lamp and off the ground beside it
+	L = mix(vec3(g), L, 1.2);
+	L = vec3(least) * mix(vec3(1.0), L / max(g, 0.05), 0.8) + (0.94 - least) * L;
+	// a slope that faces the light is brighter, one that turns away is darker
+	float s = -dot(tilt, normalize(dir + vec2(1e-4)));
+	L *= 1.0 + clamp(s * 1.15, -0.42, 0.20);
+	// its rim: rubbed pale where fingers held it, dirt behind that, small bites
+	vec2 e = min(UV, 1.0 - UV) * size;
+	float d = min(e.x, e.y);
+	float cr = length(max(vec2(0.022) - e, 0.0)) / 0.022;
+	float n = texture(noise, UV * vec2(2.1, 2.8) + seed).r;
+	float n2 = texture(noise, UV * vec2(2.7, 3.6) + seed.yx).r;
+	float rub = smoothstep(0.0036, 0.0006, d - 0.0030 * (n2 - 0.35)) * smoothstep(0.35, 0.62, n + 0.35 * cr);
+	c.rgb = mix(c.rgb, vec3(0.74, 0.67, 0.53) * (0.75 + 0.5 * n2), rub * 0.8 * c.a);
+	c.rgb *= 1.0 - 0.20 * smoothstep(0.02, 0.0, d) * n;
+	c.a *= smoothstep(0.0, max(fwidth(d) * 1.6, 0.0008), d - 0.0010 * smoothstep(0.60, 0.72, n2 + 0.2 * cr) - 0.0018 * max(cr - 0.9, 0.0) * 8.0);
+	c.rgb *= mix(L, vec3(1.0), up);
+	COLOR = c;
+}
