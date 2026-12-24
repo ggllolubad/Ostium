@@ -603,9 +603,9 @@ func _offer(p: Dictionary) -> void:
 			_next())
 		_ready_card(cv, c, Rect2(r.position, r.size))
 		if not bs.is_empty():
-			var b := ui._btn("Replace a Basic", Vector2(at.x - 80, 704), Vector2(160, 26), func(): ui._swap_for_basic(p, h, kind, picks, cid, _next), null,
+			var b := ui._btn("Replace a Basic", Vector2(at.x - 80, 698), Vector2(160, 26), func(): ui._swap_for_basic(p, h, kind, picks, cid, _next), null,
 				"Take %s and replace %s with it. The deck stays at %d cards." % [Data.CARDS[cid].name, ("a " + Data.CARDS[bs[0]].name) if bs.size() == 1 else "one Basic card", h.deck.size()])
-			_word_button(b, 17, false)
+			_word_button(b, 18, true)
 
 ## The card that lies there and the one that is read are two: this ties them together.
 func _ready_card(cv: UiCard, c: CardLie, up: Rect2) -> void:
