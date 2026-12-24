@@ -3,6 +3,7 @@
 // same lamps, sun and shadows as the picture, and writes down for a coarse grid of places on the plane Z = SL_Z (where they stand):
 //   sun      how much of the sun reaches the place (shadows, gobo and all)
 //   (a lamp behind the figure leaves its front dark: .02 of it, where the pen gives a wall .15)
+//   reach    lamp by lamp, for the proof sheet
 //   lamps    what each side of a small cube there receives from the lamps: right, left, up, down, toward us, away from us (colour x strength)
 //   gather   what the cube's sides see: rays all round, each with the facts of what it hits (tools/art/stage_light.py colours them as the pen would)
 //   air      how much sunlit air lies between the eye and the place, and how thick the room's own steam or mist is there
@@ -14,7 +15,7 @@
 #define SL_Z 6.3f
 #endif
 // the front strip is levelled: SL_RY0..SL_RY1 is searched for where the ground at the plane ends, column by column (tools/art/stage_light.py)
-static const int SL_NX = 48, SL_NY = 16, SL_GX = 20, SL_GY = 7, SL_ND = 256, SL_FX = 74, SL_FY = 10; static const float SL_Y0 = 30, SL_Y1 = 446, SL_FY0 = 385, SL_FY1 = 480, SL_RY0 = 380, SL_RY1 = 446, SL_RS = 1.6f;
+static const int SL_NX = 48, SL_NY = 16, SL_GX = 28, SL_GY = 8, SL_ND = 768, SL_FX = 74, SL_FY = 10; static const float SL_Y0 = 30, SL_Y1 = 446, SL_FY0 = 385, SL_FY1 = 480, SL_RY0 = 380, SL_RY1 = 446, SL_RS = 1.6f;
 static v3 sl_at(float ux, float uy, float z) { return V((ux - CX) * z / FL, EYE - (uy - HZ) * z / FL, z); }
 static float sl_sun(v3 p) { v3 L = nrm(SUN_DIR); if (!SUNHIT(p)) return 0; return GOBO(p) * shade(p, L, (SUN_TOP - p.y) / fmaxf(L.y, .05f), SUN_SOFT, .02f); }
 static float sl_fall(const Lamp &l, float r) { return r > l.r ? 0 : l.I * sq(1 - sq(r / l.r)) / (1 + sq(r / l.r * 3)); }
@@ -40,11 +41,16 @@ static void stagelight(char **v) {
     } }
   fwrite(A.data(), 4, A.size(), F);
   // 2. what stands round each place
-  const int NG = 16; std::vector<float> G((size_t)SL_GX * SL_GY * SL_ND * NG, 0.f), D; for (int i = 0; i < SL_ND; i++) { float y = 1 - 2 * (i + .5f) / SL_ND, r = sqrtf(1 - y * y), t = i * 2.39996323f; D.push_back(r * cosf(t)); D.push_back(y); D.push_back(r * sinf(t)); } fwrite(D.data(), 4, D.size(), F);
+  const int NG = 17; std::vector<float> G((size_t)SL_GX * SL_GY * SL_ND * NG, 0.f), D; for (int i = 0; i < SL_ND; i++) { float y = 1 - 2 * (i + .5f) / SL_ND, r = sqrtf(1 - y * y), t = i * 2.39996323f; D.push_back(r * cosf(t)); D.push_back(y); D.push_back(r * sinf(t)); } fwrite(D.data(), 4, D.size(), F);
   #pragma omp parallel for schedule(dynamic, 2)
   for (int k = 0; k < SL_GX * SL_GY; k++) for (int i = 0; i < SL_ND; i++) { VIS = 3; v3 p = sl_at((k % SL_GX + .5f) * W0 / SL_GX, SL_Y0 + (k / SL_GX + .5f) * (SL_Y1 - SL_Y0) / SL_GY, SL_Z), d = {D[i * 3], D[i * 3 + 1], D[i * 3 + 2]}; p.y = fmaxf(p.y, .1f); float *g = &G[((size_t)k * SL_ND + i) * NG], f[NCH] = {0}, t; H h;
       if (march(p, d, .02f, fminf(FARZ, 60), t, h, .012f)) { facts(p, d, t, h, .012f, f, 1); g[0] = 1; } else { skyfact(p, d, f); g[0] = f[4] > 0 ? 2 : 0; t = 99; } VIS = 3;
-      g[1] = f[5]; g[2] = f[6]; g[3] = f[7]; g[4] = f[8]; g[5] = f[9]; g[6] = f[10]; g[7] = f[11]; g[8] = f[12]; g[9] = f[13]; g[10] = f[18]; g[11] = f[19]; g[12] = f[20]; g[13] = f[21]; g[14] = f[22]; g[15] = t; }
+      g[1] = f[5]; g[2] = f[6]; g[3] = f[7]; g[4] = f[8]; g[5] = f[9]; g[6] = f[10]; g[7] = f[11]; g[8] = f[12]; g[9] = f[13]; g[10] = f[18]; g[11] = f[19]; g[12] = f[20]; g[13] = f[21]; g[14] = f[22]; g[15] = t;
+      #if SHAFT
+      // a shaft of lit air is a lamp too: how much of it lies on this ray, in the measure of the picture (main.h lays the mean over Z0..Z1 on each line of sight)
+      { const int M = 9; float T = fminf(t, 9.f), z0 = fminf(SHAFT_Z0, SL_Z - 2.f), sum = 0; for (int j = 0; j < M; j++) { float u = T * (j + h1(k, i, 60 + j)) / M; v3 q = p + d * u; if (q.z < z0 || q.z > SHAFT_Z1 || !SUNHIT(q)) continue; float w = shaftat(q) * GOBO(q); if (w > .01f) sum += w * shade(q, L, (SUN_TOP - q.y) / fmaxf(L.y, .05f), SHAFT_SOFT, .02f); } g[16] = sum / M * T / (SHAFT_Z1 - SHAFT_Z0); }
+      #endif
+      }
   fwrite(G.data(), 4, G.size(), F);
   // 3. the floor about the feet: colour 0-2, wet 3, sun 4, closeness 5, fill 6, distance 7, own light 8, id 9, then each lamp's strength there
   int NQ = 10 + lc; std::vector<float> Q((size_t)SL_FX * SL_FY * NQ, 0.f); const float pxk = 1 / (FL * 2.f);
@@ -57,4 +63,8 @@ static void stagelight(char **v) {
   std::vector<float> R((size_t)RW * RH * 3, 0.f); const float pk = 1 / (FL * SL_RS);
   #pragma omp parallel for schedule(dynamic, 1)
   for (int y = 0; y < RH; y++) for (int x = 0; x < RW; x++) { VIS = 3; v3 d = {((x + .5f) / SL_RS - CX) / FL, (HZ - SL_RY0 - (y + .5f) / SL_RS) / FL, 1}; float l = len(d), t; H h; d = d * (1 / l); v3 o = {0, EYE, 0}; float *r = &R[((size_t)y * RW + x) * 3]; r[0] = 99; if (march(o, d, 3.6f * l, 9.f * l, t, h, pk)) { r[0] = t / l; r[1] = EYE + d.y * t; r[2] = (float)h.id; } }
-  fwrite(R.data(), 4, R.size(), F); fclose(F); printf("%s stage light\n", v[1]); }
+  fwrite(R.data(), 4, R.size(), F);
+  // 5. for the proof (stage_light.py --sources): what each lamp and the sun really give at chest height, column by column, over a body's breadth
+  std::vector<float> Y((size_t)SL_NX * (lc + 1), 0.f);
+  for (int x = 0; x < SL_NX; x++) for (int s = 0; s < 5; s++) { VIS = 3; v3 p = sl_at((x + .5f) * W0 / SL_NX, 300, SL_Z); p.x += .12f * (s - 2); p.y = 1.2f + .12f * ((s * 2) % 5 - 2); Y[(size_t)x * (lc + 1)] += sl_sun(p) / 5; for (int i = 0; i < NLAMP; i++) { const Lamp &l = LAMPS[i]; v3 d = l.p - p; float r = len(d), q = sl_fall(l, r); if (q > .003f && l.sh) q *= shade(p, d * (1 / r), r - .1f, 6, .02f); Y[(size_t)x * (lc + 1) + 1 + i] += q / 5; } }
+  fwrite(Y.data(), 4, Y.size(), F); fclose(F); printf("%s stage light\n", v[1]); }
