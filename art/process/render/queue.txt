@@ -6,8 +6,14 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd mfin_fig python3 tools/art/merchant/man.py final fig
-cmd mfin_table python3 tools/art/merchant/man.py final table
-cmd mfin_dress python3 tools/art/merchant/man.py final dress
-cmd mfin_still python3 art/abbey_mock/ink3/table_merchant.py still
-cmd mfin_arrive python3 art/abbey_mock/ink3/table_merchant.py arrive
+cmd fl_g1 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py garden_walk
+cmd fl_g2 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py garden_hedge
+cmd fl_g3 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py garden_grove
+cmd fl_g4 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py garden_heart
+cmd fl_g5 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py sky_boss sky_choir
+cmd fl_g6 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py sky_ruins sky_throne
+cmd fl_g7 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py silence_camp silence_tundra
+cmd fl_g8 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py silence_shrine rime_crevasse
+cmd fl_g9 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py silence_rift hive_brood
+cmd fl_g10 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py hive_comb rime_boss
+cmd fl_g11 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py silence_boss spire_top
