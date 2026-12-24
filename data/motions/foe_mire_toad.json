@@ -249,6 +249,157 @@
   "impact": 0.5,
   "release": 0.5,
   "still": 0.85,
-  "fx": "hex"
+  "fx": "hex",
+  "plant": false,
+  "free": true
+ },
+ "guard": {
+  "dur": 0.7,
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "snap",
+    "off": [
+     -8,
+     0
+    ],
+    "lean": -0.07,
+    "sq": 0.94,
+    "g": {
+     "head": 6.9,
+     "reach": -16.0,
+     "tail": 10
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "io",
+    "off": [
+     -6,
+     0
+    ],
+    "lean": -0.04,
+    "sq": 0.95,
+    "g": {
+     "head": 5.9,
+     "reach": -14.0,
+     "tail": 8
+    }
+   }
+  ],
+  "impact": 0.3,
+  "still": 0.9,
+  "fx": "ward",
+  "plant": false,
+  "free": true
+ },
+ "protect": {
+  "dur": 0.7,
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "snap",
+    "off": [
+     -8,
+     0
+    ],
+    "lean": -0.07,
+    "sq": 0.94,
+    "g": {
+     "head": 6.9,
+     "reach": -16.0,
+     "tail": 10
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "io",
+    "off": [
+     -6,
+     0
+    ],
+    "lean": -0.04,
+    "sq": 0.95,
+    "g": {
+     "head": 5.9,
+     "reach": -14.0,
+     "tail": 8
+    }
+   }
+  ],
+  "impact": 0.3,
+  "still": 0.9,
+  "fx": "ward",
+  "plant": false,
+  "free": true
+ },
+ "hex": {
+  "dur": 0.9,
+  "keys": [
+   {
+    "t": 0.35,
+    "e": "out",
+    "off": [
+     0,
+     0
+    ],
+    "lean": -0.14,
+    "sq": 1.0,
+    "g": {
+     "head": -11.8,
+     "jaw": 32,
+     "tail": 14
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "snap",
+    "off": [
+     0,
+     0
+    ],
+    "lean": -0.09,
+    "sq": 1.0,
+    "g": {
+     "head": -9.8,
+     "jaw": 36,
+     "reach": 8.0
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "snap",
+    "lean": -0.14,
+    "g": {
+     "head": -12.7,
+     "jaw": 30
+    },
+    "sq": 1.0,
+    "off": [
+     0,
+     0
+    ]
+   },
+   {
+    "t": 0.7,
+    "e": "snap",
+    "lean": -0.09,
+    "g": {
+     "head": -9.8,
+     "jaw": 34
+    },
+    "sq": 1.0,
+    "off": [
+     0,
+     0
+    ]
+   }
+  ],
+  "impact": 0.5,
+  "release": 0.5,
+  "still": 0.85,
+  "fx": "hex",
+  "plant": false,
+  "free": true
  }
 }

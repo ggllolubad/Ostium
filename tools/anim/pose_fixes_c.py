@@ -56,8 +56,8 @@ def allkeys(n, **v):
 tune("unburnt_inquisitor", {"death": {3: dict(lean=95, off=[6, 14], b={"head": 0}), 4: dict(lean=92, off=[6, 12], b={"head": 0}), 5: dict(lean=97, off=[6, 16], b={"head": 0})}})
 tune("gravedigger", {c: {"+": {"foot_to": {"thigh_n": [0, 30]}}} for c in ("strike", "heavy", "sweep")})
 # the Silent Singers go down on their knees against each other
-KN = lambda q: {"a_thigh_n": -29 * q, "a_shin_n": 88 * q, "a_foot_n": 14 * q, "a_thigh_f": 22 * q, "a_shin_f": 46 * q, "a_foot_f": 10 * q, "b_thigh_n": 24 * q, "b_shin_n": -86 * q, "b_foot_n": -12 * q, "b_thigh_f": -14 * q, "b_shin_f": -56 * q, "b_foot_f": -12 * q, "a_tail": 12 * q, "b_tail": -12 * q}
-SK = lambda q: {"a_pelvis": [0, 25 * q ** 1.9], "b_pelvis": [0, 27.5 * q ** 1.9]}   # a crew hangs its shifts on more than one group: this comes to about three times as much
+KN = lambda q: {"a_thigh_n": -29 * q, "a_shin_n": 115 * q, "a_foot_n": -12 * q, "a_thigh_f": 22 * q, "a_shin_f": 79 * q, "a_foot_f": -22 * q, "b_thigh_n": 24 * q, "b_shin_n": -120 * q, "b_foot_n": 18 * q, "b_thigh_f": -14 * q, "b_shin_f": -92 * q, "b_foot_f": 27 * q, "a_tail": 12 * q, "b_tail": -12 * q}   # knees down, toes tucked under
+SK = lambda q: {"a_pelvis": [0, 22 * q ** 2.2], "b_pelvis": [0, 24.5 * q ** 2.2]}   # a crew hangs its shifts on more than one group: this comes to about three times as much
 tune("silent_singers", {"death": {0: dict(b=KN(0), s=SK(0)), 1: dict(pel=[0, 0], b=KN(0.45), s={**SK(0.45), "void": [0, 10]}), 2: dict(pel=[0, 0], b={**KN(1.0), "a_torso": 12, "b_torso": -12, "a_head": 20, "b_head": -20}, s={**SK(1.0), "void": [0, 26]}),
                                   3: dict(pel=[0, 0], b={**KN(0.98), "a_torso": 11, "b_torso": -11, "a_head": 24, "b_head": -24}, s={**SK(0.98), "void": [0, 26]}), "+": {"plant": False, "free": True}}})
 # the Sledge-Hauler throws himself into the strap: the sledge leaps after him to his heels, no further
@@ -114,9 +114,11 @@ tune("galley_cook", {"heavy": {2: dict(pel=[15, 7], o=[52, -16]), 3: dict(pel=[1
 # ------------------------------------------------------------------ beasts, great things, and how they go
 tune("cold_star", {"death": {0: dict(off=[0, 0]), 1: dict(sq=0.96, off=[0, 26], g={"spread": -10}), "+": {"hide": [[0.34, 1, ["*corona"]], [0.5, 1, ["*ring_3"]], [0.64, 1, ["*ring_2", "*tooth"]], [0.76, 1, ["*ring_1"]], [0.88, 1, ["*disc", "*eye", "*lid_u", "*lid_l"]]]}}})
 HOP = {**{c: {0: dict(off=[-11, 0], g={"head": -10, "jaw": -6}), 1: dict(off=[37, 0], sq=1.0, g={"head": 8, "jaw": 26}), 2: dict(off=[28, 0], g={"head": 5, "jaw": 6}), "+": {"plant": False, "free": True}} for c in ("strike", "sweep")},
-       "heavy": {0: dict(off=[-18, 0], g={"head": -13, "jaw": -8}), 1: dict(off=[50, 0], sq=1.0, g={"head": 10, "jaw": 32}), 2: dict(g={"head": 7, "jaw": 12}), 3: dict(g={"head": 4}), "+": {"plant": False, "free": True}}}   # it shoves itself along the floor, its hind legs folded
+       "heavy": {0: dict(off=[-18, 0], g={"head": -13, "jaw": -8}), 1: dict(off=[50, 0], sq=1.0, g={"head": 10, "jaw": 32}), 2: dict(g={"head": 7, "jaw": 12}), 3: dict(g={"head": 4}), "+": {"plant": False, "free": True}},
+       **{c: {0: dict(off=[-8, 0]), 1: dict(off=[-6, 0]), "+": {"plant": False, "free": True}} for c in ("guard", "protect")},
+       **{c: {**{i: dict(sq=1.0, off=[0, 0]) for i in range(4)}, "+": {"plant": False, "free": True}} for c in ("rouse", "hex")}}   # it shoves itself along the floor, its hind legs folded
 tune("brimstone_toad", HOP)
-tune("mire_toad", {**HOP, "rouse": {i: dict(sq=1.0, off=[0, 0]) for i in range(4)}})
+tune("mire_toad", HOP)
 tune("college_tortoise", {"sweep": {1: dict(g={"head": 4, "jaw": 20, "reach": 14}), 3: dict(g={"head": 3, "jaw": 16, "reach": 10})}})
 tune("fen_lurker", {"death": {1: dict(pel=[0, 0], b={"torso": 0}), 2: dict(pel=[0, 0], b={"torso": 0}, g={"head": 2, "jaw": 5}, s={"body": [0, 8]}), 3: dict(pel=[0, 0], sq=1.0, b={"torso": 0}, g={"head": 3, "jaw": 7}, s={"body": [0, 16]}), "+": {"hide": [[0.55, 1, ["*eye"]]]}}}, floor_free=["head", "jaw", "neck", "body"])   # it settles and its eye goes out
 tune("gallery_rats", {"heavy": {0: dict(g={"reach": -30}), 1: dict(off=[0, 0], sq=1.03, g={"reach": 40})}, "death": {1: dict(sq=0.88, g={"reach": 20, "spread": 0}, b={"rat_11": 52}, s={"rat_11": [16, 26]})}})
@@ -131,7 +133,7 @@ tune("ice_fisher", {}, dyn={"line": LOOSE})
 tune("leviathan_ice", {"death": {1: dict(s={"skull": [2, 30], "back": [0, 24]}), 2: dict(s={"skull": [6, 92], "back": [0, 78]}), 3: dict(s={"skull": [6, 90], "back": [0, 76]})}})
 tune("mire_mother", {"death": {2: dict(pel=[0, 0], sq=1.0, s={"head": [0, 34]}), 3: dict(pel=[0, 0], sq=1.0, b={"head": 4}, s={"head": [0, 80]})}})
 tune("mounted_overseer", {"death": {0: dict(), 1: dict(pel=[0, 0], g={"head": -12}), 2: dict(pel=[0, 0], sq=1.0, drop=0.55, b={"torso": 14}, g={"head": 14}), 3: dict(pel=[0, 0], sq=1.0, drop=1.0, b={"torso": 34}, g={"head": 22, "reach": 20})}})
-tune("old_heron", {"death": {1: dict(lean=-4), 2: dict(lean=24), 3: dict(lean=84, off=[0, 110], sq=1.0, b={"neck_1": 20, "neck_2": -12, "head": 16, "wing": -10}), "+": {"off_floor": True, "plant": False}}}, floor_free=["body", "wing"])
+tune("old_heron", {"death": {1: dict(lean=-4), 2: dict(lean=24), 3: dict(lean=84, off=[0, 215], sq=1.0, b={"neck_1": -16, "neck_2": -8, "head": 2, "wing": -10}), "+": {"off_floor": True, "plant": False}}}, floor_free=["body", "wing"])
 LUNGE = lambda q: {"neck_1": 26 * q, "neck_2": 16 * q, "neck_3": -6 * q, "head": -26 * q}
 tune("pit_adder", {"strike": {0: dict(g={"jaw": -6}, b=LUNGE(-0.45)), 1: dict(g={"jaw": 30}, b=LUNGE(1.0)), 2: dict(g={"jaw": 10}, b=LUNGE(0.7))}, "heavy": {0: dict(g={"jaw": -8}, b=LUNGE(-0.6)), 1: dict(g={"jaw": 34}, b=LUNGE(1.35)), 2: dict(g={"jaw": 12}, b=LUNGE(0.9))}})
 tune("talos_sentinel", {"death": {2: dict(pel=[8, 60]), 3: dict(pel=[14, 120], b={"torso": 34})}})
