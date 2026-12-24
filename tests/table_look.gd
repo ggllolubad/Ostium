@@ -1,8 +1,11 @@
 extends SceneTree
 # Any keeper's table in the running game, for the eye (SHOP=<shop> in the environment): "<outdir> stills|film <WxH>", as art/process/render/film.sh calls it.
 # What is pressed for each shop stands in ACTS: piece keys in order; "~" before a word presses the button whose tooltip has it.
-const ACTS := {"cellarium": ["buy:food", "buy:light", "buy:medicine", "buy:tools", "food:101"],
-	"almonry": ["price:1", "flask:2", "widen", "arm"]}
+const ACTS := {"guesthouse": ["price:1", "take", "bed:0", "~leave by the gate"], "chapter": ["~charter for 50", "shut:vows", "~Foes have 10", "shut:callings", "~Cunning folk", "#2", "shut:decks", "~Wants to be hit", "#1"],
+	"cellarium": ["buy:food", "buy:light", "buy:medicine", "buy:tools", "food:101"],
+	"almonry": ["price:1", "flask:2", "widen", "arm"],
+	"sacristy": ["relic:rl_hourglass", "relic:rl_salt_crown", "price:0"],
+	"scriptorium": ["@300,264", "slip", "@300,384", "tab:ledger", "@300,316", "next", "tab:worlds", "@300,264", "tab:truth", "@300,264", "tab:chronicle", "tab:lessons", "@300,300", "tab:bestiary", "@300,264"]}
 var out := ""
 var m
 var hub: Hub
@@ -56,12 +59,32 @@ func _seed() -> void:
 	for id in ["w_templar_hammer", "a_hauberk", "t_kings_ring", "w_stormglass_blade", "a_thorned_mail", "t_grave_moss", "w_bone_dice", "a_oilskin"]:
 		d.armoury.append({"id": id, "runes": []})
 	d.armoury[4].temper = 1
+	if shop == "sacristy":
+		d.cleared = Data.STORY.order.slice(0, 8)
+		for id in ["rl_saints_finger", "rl_drowned_lantern", "rl_salt_crown", "rl_thurible", "rl_kraken_beak", "rl_reliquary", "rl_hourglass", "rl_mourning_veil", "rl_scrying_bowl", "rl_barbed_rosary", "rl_tithe_box", "rl_canary_cage", "rl_weathervane", "rl_rearguard_horn"]:
+			d.relics[id] = "veiled" if id in ["rl_salt_crown", "rl_scrying_bowl", "rl_tithe_box"] else "known"
+		d.carried = ["rl_drowned_lantern"]
+		d.stock.relics = [{"id": "rl_wreckers_lantern", "price": 71}, {"id": "rl_last_rites_oil", "price": 88}]
 	while d.roster.size() < 5:
 		var c: Dictionary = d.roster[0].duplicate(true)
 		c.id = 900 + d.roster.size()
 		c.key = ["bulwark", "duelist", "elementalist", "alchemist", "vessel"][d.roster.size()]
 		d.roster.append(c)
+	if shop == "scriptorium":
+		_codex(d)
 	Abbey.save()
+
+## Some of what is in the Codex after a few descents.
+func _codex(d: Dictionary) -> void:
+	d.doors = ["drowned", Data.STORY.order[1]]
+	d.cleared = [Data.STORY.order[0]]
+	var ks: Array = Data.WORLDS.drowned.foes + Data.WORLDS.drowned.elites + Data.WORLDS.drowned.bosses
+	for i in ks.size():
+		if i % 5 != 4:
+			d.codex.foes[ks[i]] = [5 - i % 4, (3 if i == 1 else i % 3)]
+	d.codex.foes[ks[0]] = [3, 1]
+	for id in Data.CARDS.keys().slice(0, 60):
+		d.codex.cards.append(id)
 
 func fr(n := 3) -> void:
 	for i in n:
@@ -94,10 +117,14 @@ func click() -> void:
 		await fr(2)
 
 func at(k: String) -> Vector2:
+	if k.begins_with("@"):       # a place on the stage
+		return Vector2(float(k.substr(1).get_slice(",", 0)), float(k.get_slice(",", 1)))
 	if k.begins_with("~"):
 		for b in hub.panel.body.find_children("*", "BaseButton", true, false):
 			if b.visible and String(b.tooltip_text).contains(k.substr(1)):
 				return (b as Control).get_global_rect().get_center()
+	if k.begins_with("#"):      # the n-th card that lies there
+		return (hub.panel.words.find_children("*", "UiCard", true, false).filter(func(c): return not c.is_queued_for_deletion())[int(k.substr(1))] as Control).get_global_rect().get_center()
 	for p in hub.panel.pieces:
 		if String(p.key).begins_with(k) and p.hit != null:
 			return (p.hit as Control).get_global_rect().get_center()

@@ -185,3 +185,219 @@ func _do_almonry() -> void:
 	d.ostia = 0
 	P.refresh()
 	ok(not await press("widen"), "without ostia nothing is sold")
+
+func _before_sacristy() -> void:
+	d.cleared = Data.STORY.order.slice(0, 5)
+	d.relics = {}
+	var all: Array = Run.C.relics.keys()
+	for i in 21:
+		d.relics[all[i]] = "veiled" if i in [3, 8, 20] else "known"
+	d.carried = [all[0]]
+	d.stock.relics = [{"id": all[30], "price": 70}, {"id": all[31], "price": 90}]
+	Abbey.save()
+
+func _do_sacristy() -> void:
+	var all: Array = Run.C.relics.keys()
+	ok(count("tooth:") == 5 and P.words.find_children("*", "BaseButton", true, false).filter(func(b): return String(b.tooltip_text).contains("ruler's keeping")).size() == 10, "five Teeth in the lid, ten niches say whose they wait for")
+	ok(count("relic:") == 18, "seventeen in the first tray and one on the cloth (%d)" % count("relic:"))
+	ok(Abbey.carry_cap() == 2 and await press("relic:" + all[1]) and d.carried == [all[0], all[1]], "one is laid on the cloth")
+	ok(await press("relic:" + all[2]) and d.carried.size() == 2 and P.says_l.text.contains("can carry 2"), "and no more than the company can carry")
+	ok(await press("relic:" + all[0]) and d.carried == [all[1]] and words().contains("1 of 2"), "one is taken back to the case")
+	var o := int(d.ostia)
+	var ip := int(Abbey.A.sacristy.identify)
+	ok(P.pieces.any(func(p): return p.key == "relic:" + all[3] and p.id.begins_with("veil_")), "an unknown one lies under its veil")
+	ok(await press("relic:" + all[3]) and d.relics[all[3]] == "known" and int(d.ostia) == o - ip and P.pieces.any(func(p): return p.id == all[3]), "Ide names it for %d" % ip)
+	ok(count("sale:") == 2 and await press("price:0") and d.relics.get(all[30], "") == "known" and int(d.ostia) == o - ip - 70, "one is bought by its price")
+	ok(P.page == 1 and P.pieces.any(func(p): return p.key == "relic:" + all[30]), "and lies in the second tray")
+	ok(count("sale:") == 1 and await press("sale:1") and d.relics.get(all[31], "") == "known" and words().contains("Nothing more"), "the other by taking hold of it")
+	ok(await press("relic:" + all[20]) and d.relics[all[20]] == "known", "a veiled one in the second tray")
+	ok(await press_tip("The page before") and P.page == 0, "back to the first tray")
+	d.ostia = 3
+	d.relics[all[8]] = "veiled"
+	P.refresh()
+	ok(not await press("relic:" + all[8]), "without ostia she names nothing")
+	d.relics = {}
+	d.carried = []
+	P.refresh()
+	await fr(3)
+	ok(words().contains("The case is empty"), "an empty case says so")
+
+# ---------------------------------------------------------------- the Guesthouse (2026-12-24)
+func _before_guesthouse() -> void:
+	d.roster[0].gear.weapon = {"id": "w_templar_hammer", "runes": []}
+	d.roster[0].gear.trinket1 = {"id": "t_grave_moss", "runes": []}
+	d.party = [d.roster[0].id, d.roster[1].id]
+	d.recruits = []
+	for q in [["bulwark", "Debt", 2], ["duelist", "Faith", 1], ["elementalist", "Exile", 1]]:
+		d.recruits.append({"hero": Abbey.make_hero(q[0], q[1], q[2]), "price": 24})
+	Abbey.save()
+
+func _do_guesthouse() -> void:
+	var n: int = d.roster.size()
+	ok(count("bed:") == Abbey.beds() and words().contains("Beds taken: %d of %d" % [n, Abbey.beds()]), "a hook to every bed, %d of them with a name" % n)
+	ok(count("letter:") == 3 and count("price:") == 3 and words().contains(d.recruits[0].hero.name), "three letters, each with its price")
+	ok(count("gear:") == 2 and words().contains("no armour") and words().contains("No wounds that show"), "the chosen guest's gear lies on the cloth, the rest is said to be missing")
+	var o := int(d.ostia)
+	var who: Dictionary = d.recruits[1].hero
+	var stay: Vector2 = P.pieces.filter(func(p): return p.key == "letter:2")[0].spot
+	ok(await press("price:1") and d.roster.size() == n + 1 and int(d.ostia) == o - 24 and P.sel_hero == int(who.id), "one is signed in by the price; the book turns to them")
+	ok(count("letter:") == 2 and P.pieces.filter(func(p): return p.key == "letter:2")[0].spot == stay, "the other letters stay where they lay")
+	ok(await press("take") and d.party.has(who.id) and words().contains("The company: 3 of 4"), "taken into the company")
+	ok(await press("take") and not d.party.has(who.id), "and left behind again")
+	ok(await press("letter:0") and d.roster.size() == n + 2, "one is signed in by the letter itself")
+	ok(await press("bed:0") and P.sel_hero == int(d.roster[0].id) and count("gear:") == 2, "a slip on its hook turns to its guest")
+	ok(await press_tip(Abbey.reason_rule(d.roster[1])) and P.sel_hero == int(d.roster[1].id), "so does a line in the book")
+	P.sel_hero = int(d.roster[0].id)
+	P.refresh()
+	var arm: int = d.armoury.size()
+	n = d.roster.size()
+	ok(await press("away") and d.roster.size() == n - 1 and d.armoury.size() == arm + 2, "sent away, their gear stays")
+	ok(words().contains("Choose a name") and not await press("take"), "nobody is chosen then")
+	d.roster[0].shattered = 2
+	d.party.clear()
+	P.sel_hero = int(d.roster[0].id)
+	P.refresh()
+	ok(words().contains("Shattered: 2 descents") and not await press("take"), "a Shattered guest stays in bed")
+	while d.roster.size() < Abbey.beds():
+		d.roster.append(Abbey.make_hero("bulwark", "Debt"))
+	P.refresh()
+	ok(not await press("letter:") and not await press("price:"), "with every bed taken nobody is signed in")
+	d.unlocked.append("beds")
+	for i in 3:
+		d.roster.append(Abbey.make_hero("duelist", "Debt"))
+		d.recruits.append({"hero": Abbey.make_hero("duelist", "Debt"), "price": 0})
+	P.refresh()
+	ok(count("bed:") == 8 and await press_tip("The next page") and P.page == 1 and count("bed:") == d.roster.size() - 8, "more guests than hooks: a second page")
+	P.page = 0
+	d.recruits.clear()
+	P.refresh()
+	ok(words().contains("No one waits at the gate"), "an empty gate says so")
+	while d.roster.size() > 2:
+		d.roster.pop_back()
+	P.sel_hero = int(d.roster[0].id)
+	P.refresh()
+	ok(not await press("away"), "the abbey cannot spare the last two")
+
+# ---------------------------------------------------------------- the Chapter House (2026-12-24)
+func _before_chapter() -> void:
+	d.unlocked = d.unlocked.filter(func(x): return not Abbey.A.hub_unlocks.has(x) and not Run.C.unlocks.has(x))
+	d.vows = []
+	d.ostia = 900
+	Abbey.save()
+
+func _do_chapter() -> void:
+	ok(count("open:works") == 1 and count("shut:") == 3, "the book of works lies open, three are shut")
+	var o := int(d.ostia)
+	ok(await press_tip("into the charter for 50") and d.unlocked.has("provisioner") and int(d.ostia) == o - 50 and count("seal:") == 1, "a work is signed: its seal lies on the page")
+	ok(words().contains("1 of ") and words().contains("signed"), "the note keeps the count")
+	ok(await press("shut:vows") and count("open:vows") == 1 and count("shut:") == 3 and count("seal:") == 0, "the vows are opened, the works go back to their place")
+	var first: Dictionary = Run.C.ascension[0]
+	var got := await press_tip(first.text)
+	ok(got == (Run.asc_max() > 0) and d.vows.has(first.id) == got, "a vow can be sworn when it may be (%d open)" % Run.asc_max())
+	if got:
+		ok(count("vow:") == 1 and words().contains("1 sworn") and await press_tip(first.text) and d.vows.is_empty(), "and unsworn")
+	ok(words().contains("XV ·"), "all fifteen are written")
+	ok(await press("shut:callings") and words().contains("have come to the abbey"), "the callings")
+	for k in Data.CLASS_ORDER:
+		P.sel = {"kind": "calling", "key": k}
+		P.refresh()
+		ok(words().contains("Paths, chosen") or P._calling_hidden(k), "%s is written there whole" % k)
+	ok(P.words.find_children("*", "UiCard", true, false).filter(func(c): return not c.is_queued_for_deletion()).size() >= 5, "its starting deck lies beside the book")
+	ok(await press("shut:decks") and P.words.find_children("*", "UiCard", true, false).filter(func(c): return not c.is_queued_for_deletion()).is_empty(), "the decks; the cards are taken up again")
+	ok(await press_tip("The next page") and P.page == 1, "a second page of them")
+	P.page = 0
+	var id: String = StarterDecks.all().keys()[0]
+	var t := StarterDecks.task(id)
+	P.sel = {"kind": "deck", "id": id}
+	P.refresh()
+	ok(words().contains(String(StarterDecks.name_of(id))) and words().contains("to go"), "a deck that is not earned says what is left to do")
+	if not d.has("stats"):
+		d.stats = {}
+	d.stats[t.key] = int(t.need)
+	P.refresh()
+	if StarterDecks.task_done(id):
+		o = int(d.ostia)
+		ok(await press_tip("into the charter for %d" % int(StarterDecks.deck(id).cost)) and StarterDecks.owned(id) and int(d.ostia) < o and count("deck:") == 1, "an earned deck is sealed")
+	else:
+		ok(false, "the deck's task can be done in this test")
+
+func _before_scriptorium() -> void:
+	d.ostia = 100
+	d.doors = ["drowned"]
+	var ks: Array = Data.WORLDS.drowned.foes
+	d.codex.foes[ks[0]] = [2, 1]
+	d.codex.foes[ks[1]] = [4, 3]
+	d.codex.foes["burning_lung"] = [9, 9]
+	Abbey.save()
+
+## the line of a list that says `t`
+func _line(t: String) -> bool:
+	for l in P.words.find_children("*", "Label", true, false):
+		if l.text != t or l.is_queued_for_deletion():
+			continue
+		for b in P.words.get_children():
+			if b is Button and not b.is_queued_for_deletion() and b.get_meta("ink", "") == "wash" and (b as Button).get_rect().has_point((l as Label).get_rect().get_center()):
+				b.pressed.emit()
+				await fr(2)
+				return true
+	return false
+
+func _all() -> String:
+	var o := words()
+	for l in P.words.find_children("*", "RichTextLabel", true, false):
+		if not l.is_queued_for_deletion():
+			o += l.get_parsed_text() + "\n"
+	return o
+
+func _do_scriptorium() -> void:
+	var ks: Array = Data.WORLDS.drowned.foes
+	var o := int(d.ostia)
+	ok(count("tab:") == 6 and count("album") == 1 and _all().contains("Bestiary") and _all().contains("entries begun"), "the Codex lies open at the Bestiary, six tongues at its edge, the Album beside it")
+	ok(count("slip") == 0 and _all().contains("Choose an entry"), "nothing chosen: a word of Lucan's, no slip")
+	ok(await _line(Data.ENEMIES[ks[0]].name) and _all().contains("met 2, slain 1") and _all().contains("Moves"), "an entry opens on the right-hand page")
+	ok(_all().contains("courses") and count("slip") == 1, "its courses are unknown: a slip offers a study")
+	ok(await press("slip") and int(d.ostia) == o - 40 and Abbey.codex_depth(ks[0]) == 3 and count("slip") == 0 and _all().contains("Courses:"), "the study is paid (40) and written out")
+	ok(await _line(Data.ENEMIES[ks[1]].name) and count("slip") == 0 and _all().contains("Courses:"), "one slain three times needs none")
+	d.ostia = 10
+	d.codex.foes[ks[2]] = [1, 0]
+	P.refresh()
+	ok(await _line(Data.ENEMIES[ks[2]].name) and count("slip") == 1 and not await press("slip") and _all().contains("Moves seen") and _all().contains("Slay one"), "met but never slain: only the names of its moves; without ostia no study")
+	d.ostia = 100
+	var n0: int = (P as TableScriptorium).pages_n
+	ok(n0 > 1 and count("back") == 0 and await press("next") and count("back") == 1 and _all().contains("leaf 2 of %d" % n0), "a lifted corner turns to the rest of the list (%d leaves)" % n0)
+	ok(await press("back") and count("back") == 0, "and back")
+	# a foe with more to say than a page holds
+	P.sel = {"kind": "foe", "key": "burning_lung"}
+	P.refresh()
+	await fr()
+	var a := _all()
+	ok((P as TableScriptorium).more and await press_tip("over the leaf") and (P as TableScriptorium).over and _all() != a and await press_tip("Turn back") and _all() == a, "a long page goes on over the leaf, and back")
+	var last: Dictionary = Data.ENEMIES.burning_lung.phases.back()
+	await press_tip("over the leaf")
+	ok(_all().contains(String(last.text).left(30)), "to the last of its phases")
+	for t in [["ledger", "cards earned"], ["worlds", "Fifteen doors"], ["truth", "Every Tooth"], ["chronicle", "Descents begun"], ["lessons", "Every tip"]]:
+		ok(await press("tab:" + t[0]) and P.tab == t[0] and _all().contains(t[1]) and P.pieces.any(func(p): return p.key == "tab:%s:on" % t[0]), "the tongue opens %s" % t[0])
+	ok(P.pieces.filter(func(p): return String(p.key).ends_with(":l")).size() == 5, "what was turned past lies at the left")
+	var id: String = Tutor.data().order[0]
+	ok(await _line(Tutor.lesson_of(id).title) and count("slip") == 1, "a tip is read at length")
+	ok(await press("slip") and P.says_l.text.contains("play again"), "and will play again")
+	ok(await press_tip("no tip plays") and not Tutor.enabled(), "tips are turned off here")
+	ok(await press_tip("plays once") and Tutor.enabled(), "and on")
+	await press("tab:ledger")
+	var c: String = Unlocks.ledger("")[0]
+	ok(await _line(Data.CARDS[c].name) and P.words.find_children("*", "", true, false).any(func(x): return x is CardLie), "a deed of the Ledger shows its card lying on the page")
+	ok(await press_tip(String(Data.HEROES[Data.CLASS_ORDER[0]].name)) and P.ledger_cls == Data.CLASS_ORDER[0] and await press_tip("Every calling") and P.ledger_cls == "", "the Ledger is sorted by calling")
+	await press("tab:worlds")
+	ok(await _line("I · %s" % Data.WORLDS.drowned.name) and _all().contains("The road:") and _all().contains("Ruler"), "a world is read")
+	ok(await _line("II · Sealed") and _all().contains("to open it"), "a sealed one says what opens it")
+	await press("tab:truth")
+	ok(await _line("Page I") and _all().contains("ruled and blank"), "a page of the Truth not yet written")
+	d.cleared = ["drowned"]
+	P.refresh()
+	ok(_all().contains(String(Abbey.A.pages.drowned).left(20)), "and written, once its Tooth is home")
+	await press("tab:chronicle")
+	ok(_all().contains(d.roster[0].name), "the Chronicle names the guests")
+	ok(await press("album") and P.album != null, "the Album is opened from the desk")
+	P.album.queue_free()
+	P.album = null
+	await fr(3)

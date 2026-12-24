@@ -1,0 +1,290 @@
+class_name TableGuesthouse
+extends TableView
+## The Hosteller's board. In the middle the guest book lies open: at the left the guests, a press on a line turns to that guest; at the right that guest, whole. Over it a
+## letter from every stranger at the gate, its price pinned to it: a press signs them in. At your left his key-board, a hook to a bed: the key while it is free, the guest's slip
+## when it is taken. At your right, on his travelling-cloth, what the chosen guest wears, and the two slips that take them into the company or send them away.
+## Everything the panel did (ShopPanel._build_guesthouse) is done here.
+
+const PER := 8              # beds to a key-board, lines to a page
+const LETTERS := 3
+
+var seat_of := {}           # a stranger's id -> where their letter lies: it stays there when another is signed
+
+static func goods(k: TableSet, v := {}) -> Array:
+	var J := k.J
+	var out := []
+	var id: int = int(v.get("hero", int(Run.meta.roster[0].id) if not Run.meta.roster.is_empty() else -1))
+	var h := Abbey.hero(id)
+	if not h.is_empty():
+		for i in Run.SLOTS.size():
+			var it: Dictionary = h.gear[Run.SLOTS[i]]
+			if not it.is_empty():
+				var at := Vector2(J.gear.at[i][0], J.gear.at[i][1])
+				out.append({"key": "gear:%s" % Run.SLOTS[i], "ref": it, "place": "gear", "id": it.id, "at": at, "rect": Rect2(at - Vector2(70, 62), Vector2(140, 134))})
+	return out
+
+func _ready() -> void:
+	super._ready()
+	things.y_sort_enabled = false       # a tag lies on its letter: they lie in the order they were laid
+	_settle_shades(self, "price")
+
+func _settle(want: Array) -> void:
+	super._settle(want)
+	_settle_shades(self, "price")
+
+## A thing that lies on another thing throws its shadow on that, not under it.
+static func _settle_shades(v: TableView, key: String) -> void:
+	for p in v.pieces:
+		if String(p.key).begins_with(key) and p.shade != null and p.shade.get_parent() == v.shadows:
+			p.shade.reparent(v.things, false)
+			v.things.move_child(p.shade, p.get_index())
+
+func _pages() -> int:
+	return TableSmithy.pages(maxi(Run.meta.roster.size(), mini(Abbey.beds(), PER)), PER)
+
+func _seats() -> Dictionary:
+	var rec: Array = Run.meta.recruits
+	var now := {}
+	for i in rec.size():
+		var id := int(rec[i].hero.id)
+		if seat_of.has(id):
+			now[id] = seat_of[id]
+	for i in rec.size():
+		var id := int(rec[i].hero.id)
+		if not now.has(id):
+			var s := 0
+			while now.values().has(s):
+				s += 1
+			now[id] = s
+	seat_of = now
+	return now
+
+func goods_now() -> Array:
+	var J := kit.J
+	var out := goods(kit, {"hero": sel_hero})
+	for w in out:
+		w.tip = _item_tip(w.ref) + "\n\nMother Hild fits gear at the anvil."
+	var ostia := int(Run.meta.ostia)
+	var ros: Array = Run.meta.roster
+	var beds: int = Abbey.beds()
+	# the key-board
+	var p0 := clampi(page, 0, _pages() - 1) * PER
+	for k in PER:
+		var hk: Array = J.rack.hooks[k]
+		var r := Rect2(hk[0] - 64, hk[1] - 4, 128, 80)
+		var n := p0 + k
+		if n < ros.size():
+			var h: Dictionary = ros[n]
+			var id := int(h.id)
+			out.append({"key": "bed:%d:%d" % [k, id], "place": "things", "id": "slip_%d" % k, "rect": r, "tip": "%s\nClick to turn to them in the book." % _hero_line(h), "cb": func(): _turn_to(id)})
+		elif n < beds:
+			out.append({"key": "bed:%d" % k, "place": "things", "id": "key_%d" % k, "rect": r, "tip": "The key of a free bed, aired and waiting."})
+	# the strangers' letters
+	var rec: Array = Run.meta.recruits
+	var st := _seats()
+	var q0 := clampi(page2, 0, TableSmithy.pages(rec.size(), LETTERS) - 1) * LETTERS
+	for i in rec.size():
+		var c: Dictionary = rec[i]
+		var h: Dictionary = c.hero
+		var s: int = st[int(h.id)] - q0
+		if s < 0 or s >= LETTERS:
+			continue
+		var at := Vector2(J.letters.at[s][0], J.letters.at[s][1])
+		var sz := Vector2(J.letters.size[0], J.letters.size[1])
+		var ok := Run.class_unlocked(h.key)
+		var tip := "%s\n%s\n%s" % [Data.HEROES[h.key].blurb, Abbey.A.reasons[h.reason].text, Abbey.reason_rule(h)]
+		if not ok:
+			tip += "\nThe Chapter has not sanctioned this calling yet."
+		elif ros.size() >= beds:
+			tip += "\nEvery bed is taken."
+		var off: bool = not ok or ostia < int(c.price) or ros.size() >= beds
+		var idx := i
+		var cb := func(): _sign(idx, s)
+		out.append({"key": "letter:%d" % s, "ref": h, "place": "things", "id": "letter_%d" % s, "rect": Rect2(at - sz / 2.0, sz), "off": off, "tip": "Sign them into the book for %d ostia.\n%s" % [int(c.price), tip], "cb": cb})
+		var t: Array = J.letters.tag
+		var r := Rect2(at.x + t[0], at.y + t[1] - 9, t[2], t[3])
+		out.append({"key": "price:%d" % s, "place": "things", "id": "price_%d" % s, "rect": r, "tag": r, "name": "" if int(c.price) > 0 else "free", "price": int(c.price), "fs": 19, "off": off, "tip": "Sign them into the book for %d ostia.\n%s" % [int(c.price), tip], "cb": cb})
+	# what is done with the chosen guest
+	var h := Abbey.hero(sel_hero)
+	if not h.is_empty():
+		var id := int(h.id)
+		var inp: bool = Run.meta.party.has(h.id)
+		out.append(_slip("take", "Leave behind" if inp else "Take into the company", inp or Abbey.can_descend(h), "The company: %d of %d." % [Run.meta.party.size(), int(Abbey.A.party_max)] if inp or Abbey.can_descend(h) else "%s is Shattered. Sister Wenna must mend them first." % h.name, func(): act(Abbey.toggle_party(id))))
+		out.append(_slip("away", "Send away", ros.size() > int(Abbey.A.party_min), "They leave by the gate. Their gear stays in the armoury.", func(): act(Abbey.dismiss(id))))
+	out.append({"key": "dish", "place": "things", "id": _heap(purse_shown if purse_shown >= 0 else ostia), "rect": Rect2(J.dish[0] - 74, J.dish[1] - 64, 148, 122), "tip": "Your ostia: %d. Lead wafers of the order, the abbey's coin." % ostia})
+	out.append({"key": "till", "place": "things", "id": _till(), "rect": Rect2(J.till[0] - 98, J.till[1] - 116, 196, 190), "tip": "The Hosteller's cash-box. What a bed costs, the order gets."})
+	return out
+
+func _slip(k: String, t: String, on: bool, tip: String, cb: Callable) -> Dictionary:
+	var a: Array = kit.J.tags[k]
+	return {"key": k, "place": "things", "id": k, "rect": Rect2(a[0], a[1] - 2, a[2], a[3] + 4), "tag": Rect2(a[0], a[1] + 1, a[2], a[3] - 2), "name": t, "fs": 20, "off": not on, "tip": tip, "cb": cb}
+
+func _turn_to(id: int) -> void:
+	sel_hero = id
+	refresh()
+
+## Signed: the letter goes into the book, the key leaves its hook, and the book turns to the new guest.
+func _sign(i: int, s: int) -> void:
+	var id := int(Run.meta.recruits[i].hero.id)
+	var n: int = Run.meta.roster.size()
+	for k in ["letter:%d", "price:%d"]:
+		away[k % s] = Vector2(640, 560)
+	away["bed:%d" % (n % PER)] = Vector2(kit.J.hands[0][0], 170)
+	var line := Abbey.recruit(i)
+	if not Abbey.hero(id).is_empty():
+		sel_hero = id
+		page = n / PER
+	act(line)
+
+func _write() -> void:
+	var keep := body
+	body = words          # what the shared helpers lay on the panel belongs to the words here, and goes with them
+	_guests()
+	_guest()
+	_strangers()
+	_wears()
+	body = keep
+
+## The left page: a line to every guest.
+func _guests() -> void:
+	var J := kit.J
+	var lp: Array = J.book.left
+	var ros: Array = Run.meta.roster
+	var pages := _pages()
+	page = clampi(page, 0, pages - 1)
+	var hd := _lbl("The Book of Guests", Vector2(lp[0], lp[1] - 6), Vector2(lp[2], 34), 27, UiStyle.font_bl, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+	hd.set_meta("no_flair", true)
+	var y: float = lp[1] + 32
+	for i in range(page * PER, mini(ros.size(), page * PER + PER)):
+		var h: Dictionary = ros[i]
+		var id := int(h.id)
+		var on := id == sel_hero
+		_row(Vector2(lp[0] - 8, y - 1), Vector2(lp[2] + 14, 46), func(): _turn_to(id), on, Abbey.reason_rule(h))
+		_portrait(h.key, Vector2(lp[0] + 2, y + 2), Vector2(34, 40), false, null, not Abbey.can_descend(h))
+		var st := _status(h)
+		var sw: float = UiStyle.font_it.get_string_size(st[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 4.0
+		var fs := _fit_fs(h.name, lp[2] - 46 - sw - 8, 19, 13)
+		_lbl(h.name, Vector2(lp[0] + 44, y + 1), Vector2(lp[2] - 44 - sw - 4, 25), fs, UiStyle.font_sc, INK)
+		_lbl("%s · level %d · %s" % [String(Data.HEROES[h.key].name).trim_prefix("The "), int(h.level), h.get("reason", "")], Vector2(lp[0] + 44, y + 23), Vector2(lp[2] - 46, 20), 14, UiStyle.font_it, BROWN)
+		_lbl(st[0], Vector2(lp[0] + lp[2] - sw, y + 4), Vector2(sw, 20), 14, UiStyle.font_it, st[1], HORIZONTAL_ALIGNMENT_RIGHT)
+		y += 47
+	if pages > 1:
+		for d in [-1, 1]:
+			var b := _turn(d, page + d >= 0 and page + d < pages, func(): page += d; refresh())
+			b.position = Vector2(lp[0] + (lp[2] - 34 if d > 0 else 0), lp[1] - 14)
+	elif ros.is_empty():
+		_lbl("Nobody sleeps here yet.", Vector2(lp[0], y + 40), Vector2(lp[2], 30), 18, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+
+## A page is turned at its corner, in ink.
+func _turn(d: int, on: bool, cb: Callable) -> Button:
+	var b := _spot_button()
+	b.text = "‹" if d < 0 else "›"
+	b.add_theme_font_override("font", UiStyle.font_sc)
+	b.add_theme_font_size_override("font_size", 34)
+	for k in ["font_color", "font_pressed_color"]:
+		b.add_theme_color_override(k, INK)
+	b.add_theme_color_override("font_hover_color", RUBRIC)
+	b.add_theme_color_override("font_disabled_color", Color(INK, 0.25))
+	b.size = Vector2(34, 44)
+	b.disabled = not on
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.tooltip_text = "The page before." if d < 0 else "The next page."
+	b.pressed.connect(cb)
+	words.add_child(b)
+	return b
+
+## The right page: the chosen guest, whole.
+func _guest() -> void:
+	var rp: Array = kit.J.book.right
+	var x: float = rp[0]
+	var y: float = rp[1]
+	var w: float = rp[2]
+	var h := Abbey.hero(sel_hero)
+	if h.is_empty():
+		_lbl("Choose a name in the book.", Vector2(x, y + 150), Vector2(w, 30), 19, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+		return
+	_portrait(h.key, Vector2(x + 4, y + 6), Vector2(106, 127), true, null, not Abbey.can_descend(h))
+	var tx := x + 126
+	var tw := w - 126
+	var fs := 27
+	while fs > 17 and UiStyle.font_bl.get_string_size(h.name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > tw:
+		fs -= 1
+	_lbl(h.name, Vector2(tx, y + 2), Vector2(tw, 36), fs, UiStyle.font_bl, RUBRIC)
+	_lbl("%s, level %d" % [Data.HEROES[h.key].name, int(h.level)], Vector2(tx, y + 38), Vector2(tw, 24), 17, UiStyle.font_sc, INK)
+	_lbl("%d descent%s" % [int(h.get("descents", 0)), "" if int(h.get("descents", 0)) == 1 else "s"], Vector2(tx, y + 61), Vector2(tw, 22), 16, UiStyle.font_it, BROWN)
+	_lbl("Health %d · Armour %d" % [Run.max_hp(h), max(0, int(Data.HEROES[h.key].armor) + int(Run.stats(h).get("armor", 0)))], Vector2(tx, y + 84), Vector2(tw, 22), 16, UiStyle.font_sc, BROWN)
+	_lbl("Grit %d" % Run.grit(h), Vector2(tx, y + 105), Vector2(tw, 22), 16, UiStyle.font_sc, BROWN)
+	_rich("[i]Reason:[/i] [b]%s[/b]. %s [color=#5a4030]%s[/color]" % [h.reason, Abbey.A.reasons[h.reason].text, Abbey.reason_rule(h)], Vector2(x + 2, y + 152), Vector2(w - 4, 76), 18)
+	_lbl("Stress %d" % int(h.stress), Vector2(x + 2, y + 238), Vector2(96, 26), 18, UiStyle.font_sc, RUBRIC)
+	_bar(Vector2(x + 96, y + 246), w - 104, int(h.stress) / 200.0, Color("8a1a14"))
+	var notes := []
+	for inj in h.injuries:
+		notes.append(Run.C.injuries[inj].name)
+	var dr: int = Run.dread_count(h.deck)
+	if dr > 0:
+		notes.append("%d Dread" % dr)
+	if not Abbey.can_descend(h):
+		notes.append("Shattered: %d descent%s to recover, or Wenna's mending" % [int(h.shattered), "" if int(h.shattered) == 1 else "s"])
+	_lbl(("Wounds: " + ", ".join(notes)) if not notes.is_empty() else "No wounds that show.", Vector2(x + 2, y + 276), Vector2(w - 4, 70), 18, UiStyle.font_it, RUBRIC if not notes.is_empty() else BROWN)
+	var worn := Run.SLOTS.filter(func(s): return not h.gear[s].is_empty()).size()
+	_lbl("%d cards in the deck%s.\nGear worn: %d of 4." % [h.deck.size(), (" · " + Run.C.subclass_text.get(h.subclass, [""])[0]) if h.subclass != "" else "", worn], Vector2(x + 2, y + 350), Vector2(w - 4, 54), 18, UiStyle.font_it, BROWN)
+
+func _strangers() -> void:
+	var L_: Dictionary = kit.J.letters
+	var rec: Array = Run.meta.recruits
+	var pages := TableSmithy.pages(rec.size(), LETTERS)
+	page2 = clampi(page2, 0, pages - 1)
+	_pager(L_.head, "Strangers at the gate", pages, page2, func(d): page2 += d; refresh())
+	if rec.is_empty():
+		_shadow(_lbl("No one waits at the gate. Come back after the next descent.", Vector2(L_.head[0] - 60, 226), Vector2(L_.head[2] + 120, 60), 20, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER))
+	var st := _seats()
+	for c in rec:
+		var h: Dictionary = c.hero
+		var s: int = st[int(h.id)] - page2 * LETTERS
+		if s < 0 or s >= LETTERS:
+			continue
+		var ok := Run.class_unlocked(h.key)
+		var a := Vector2(L_.at[s][0] - L_.size[0] / 2.0 + 14, L_.at[s][1] - L_.size[1] / 2.0 + 14)
+		_portrait(h.key, a + Vector2(2, 6), Vector2(74, 89), true, null, not ok)
+		var x := a.x + 88
+		var w: float = L_.size[0] - 112
+		var l := _lbl(h.name, Vector2(x, a.y), Vector2(w, 46), 18, UiStyle.font_sc, INK)
+		l.add_theme_constant_override("line_spacing", -4)
+		var two := UiStyle.font_sc.get_string_size(h.name, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x > w
+		var y := a.y + (42 if two else 24)
+		_lbl("%s · level %d" % [String(Data.HEROES[h.key].name).trim_prefix("The "), int(h.level)], Vector2(x, y), Vector2(w, 20), 15, UiStyle.font_it, BROWN)
+		_lbl("Reason: %s" % h.reason, Vector2(x, y + 19), Vector2(w, 20), 15, UiStyle.font_it, BROWN)
+		if not ok:
+			_lbl("not yet sanctioned", Vector2(a.x, a.y + 116), Vector2(140, 20), 14, UiStyle.font_it, RUBRIC)
+
+func _wears() -> void:
+	var J := kit.J
+	var R: Dictionary = J.rack
+	_shadow(_lbl("Beds taken: %d of %d" % [Run.meta.roster.size(), Abbey.beds()], Vector2(R.head[0], R.head[1]), Vector2(R.head[2], R.head[3]), 19, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_CENTER))
+	for k in PER:       # the names on the slips
+		var n := page * PER + k
+		if n < Run.meta.roster.size():
+			var h: Dictionary = Run.meta.roster[n]
+			var nm := String(h.name).get_slice(" ", 0)
+			var hk: Array = R.hooks[k]
+			var l := _lbl(nm, Vector2(hk[0] - 54, hk[1] + 22), Vector2(108, 30), _fit_fs(nm, 104, 19, 13), UiStyle.font_sc, RUBRIC if int(h.id) == sel_hero else INK, HORIZONTAL_ALIGNMENT_CENTER)
+			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var G: Dictionary = J.gear
+	var h := Abbey.hero(sel_hero)
+	if h.is_empty():
+		return
+	_shadow(_lbl("What %s wears" % String(h.name).get_slice(" ", 0), Vector2(G.head[0], G.head[1]), Vector2(G.head[2], G.head[3]), 19, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_CENTER))
+	for i in Run.SLOTS.size():
+		var it: Dictionary = h.gear[Run.SLOTS[i]]
+		var at := Vector2(G.at[i][0], G.at[i][1])
+		if it.is_empty():
+			var s: String = SLOT_NAMES[Run.SLOTS[i]]
+			_shadow(_lbl("no %s" % s.to_lower(), at - Vector2(66, 12), Vector2(132, 24), 16, UiStyle.font_it, Color("b9ac92"), HORIZONTAL_ALIGNMENT_CENTER))
+			var b := _spot_button()
+			b.position = at - Vector2(66, 40)
+			b.size = Vector2(132, 80)
+			b.tooltip_text = "%s: empty. Mother Hild fits gear at the anvil." % s
+			words.add_child(b)
+		else:
+			_named(Abbey.item_name(it), at.x, at.y + G.name, G.cell - 4, 16, TableSmithy._rar(it), 13)
+	_shadow(_lbl("The company: %d of %d" % [Run.meta.party.size(), int(Abbey.A.party_max)], Vector2(J.tags.take[0], J.tags.take[1] - 30), Vector2(J.tags.take[2], 26), 18, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER))
