@@ -24,6 +24,7 @@ def look(room, c):
 def draw(room, W):
     c = PL.get(room, {}); f = lambda v: f'{float(v)}f'; b = os.path.join(W, 'c'); x, z = c.get('at', F.conf(room).get('at', [.1, 5.62]))
     s = open(os.path.join(S3, room + '.cpp')).read()
+    if c.get('floor'): c = dict(c, cut=c.get('cut', []) + F.conf(room).get('cut', []), add=c.get('add', []) + F.conf(room).get('add', []))      # what the floors after a fight mended in this room
     for cut in c.get('cut', []): assert cut in s, room + ': cuts what is not there: ' + cut; s = s.replace(cut, '')
     for old, new in c.get('add', []): assert old in s, room + ': adds to what is not there: ' + old; s = s.replace(old, new, 1)
     s, k = re.subn(r'static const Lamp LAMPS\[\] = \{', 'static Lamp LAMPS[] = {\n  {{%.2ff, .46f, %.2ff}, {1.f, .60f, .28f}, 7.5f, 9.f, 1},' % (x, z), s); assert k == 1, room + ': no lamps to add to'
@@ -33,11 +34,13 @@ def draw(room, W):
     for h in glob.glob(os.path.join(S3, '*.h')):
         t = open(h).read()
         for n, old, new in F.NEAR:
-            if n == os.path.basename(h) and n in ('cold.h',): t = t.replace(old, new, 1)
+            if n == os.path.basename(h) and (n == 'cold.h' or c.get('floor')): t = t.replace(old, new, 1)
+        for n, old, new in c.get('heads', []):
+            if n == os.path.basename(h): assert old in t, n + ' has changed: ' + old; t = t.replace(old, new, 1)
         open(os.path.join(W, os.path.basename(h)), 'w').write(t)
     env = dict(os.environ); env.setdefault('OMP_NUM_THREADS', '2'); lk = look(room, c); ims = {}; fire = c.get('fire', 5.0)
     for name, light, fr, rays, px in (('pic', 0, fire, RAYS, PX), ('full', 1, fire, .16, .25), ('half', 1, fire * .5, .16, .25), ('none', 1, 0, .16, .25)):
-        v = dict(MYCELL='.12f' if DRAFT or light else '.08f', LIGHT=light, FX=f(x), FZ=f(z)); v.update({k.upper(): (c[k] if k == 'clear' else f(c[k])) for k in ('soot', 'clear', 'clearh', 'gloss_') if k in c}); o = f'{b}{light}'
+        v = dict(MYCELL='.12f' if DRAFT or light else '.08f', LIGHT=light, FX=f(x), FZ=f(z)); v.update({k.upper(): (c[k] if k == 'clear' else f(c[k])) for k in ('soot', 'clear', 'clearh', 'gloss_', 'loam') if k in c}); o = f'{b}{light}'
         if not os.path.exists(o + '.bin'):
             V = ''.join(f'#undef {k}\n#define {k} {q}\n' for k, q in v.items())
             open(o + '.cpp', 'w').write('#include <map>\n#include <vector>\n#include <algorithm>\n#include <cstring>\n#include <cstdlib>\n#include <cstdio>\n' + s + '\n' + V + f'\n#ifdef SKY_ID\n#define SKYNO SKY_ID\n#else\n#define SKYNO -7\n#endif\n#include "camp.h"\n#include "eng.h"\n')

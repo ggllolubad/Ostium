@@ -33,10 +33,19 @@ static void fl_spots() {}
 static void fl_lay() { VIS = 3; PX = .002f; float m[45], a = 9, b = -9; int n = 0;
   for (int i = 0; i < 9; i++) for (int j = 0; j < 5; j++) { float x = FX - 2.6f + .65f * i, z = FZ - 2.6f + .7f * j, g = groundY(x, z); m[n++] = g; a = fminf(a, g); b = fmaxf(b, g); }
   std::sort(m, m + n); FLY_ = m[n / 2]; if (const char *y = getenv("FLY")) FLY_ = atof(y); CAMO.y = 1.30f + FLY_; LAMPS[0].p = V(FX, FLY_ + .46f, FZ); LAMPS[0].I = getenv("FIRE") ? atof(getenv("FIRE")) : 7.5f; printf("ground %f from %f to %f\n", FLY_, a, b); }
+// LOAM 0..1: earth seen from a man's height sitting: crumbs, small stones and grit in place of the soft bumps the fights' camera needs
+#ifndef LOAM
+#define LOAM 0
+#endif
+static float loam(v3 q, float &peb) { Vo a = voro(q * 21.f), b = voro(q * 47.f), c = voro(q * 7.3f); float h = .0048f * ss(.40f, .05f, a.a) * (a.r > .45f) + .0024f * ss(.42f, .05f, b.a) * (b.r > .3f); peb = 0; if (c.r > .86f) { float r = .10f + .13f * fr(c.r * 91.f); peb = ss(r, r * .72f, c.a); h += .020f * peb * sqrtf(fmaxf(0, 1 - sq(c.a / r))); } return h + .0035f * fbm(q * 9.f, 3); }
 static void surf(Sf &s) { v3 p = s.p; bool own = s.id != SKYNO; room_surf(s); if (!own) return;
   if (s.n.y > .5f) s.wet *= GLOSS_;      // from here a wet floor is one white glare
   float r = len2((p.x - FX) * .92f, p.z - FZ) + .07f * ns(p * 5.f) + .03f * ns(p * 21.f);
   if (s.n.y > .3f && p.y < FLY_ + .3f) { float k = SOOT * ss(.62f, .26f, r); s.al = mix3(s.al, V(.045f, .040f, .038f) * (1 + .5f * ns(p * 60)), .92f * k); s.ln *= 1 - .6f * k; if (k > .5f) s.wet *= .3f; }
+#if !LIGHT
+  if (LOAM > 0 && s.n.y > .45f && p.y < FLY_ + .45f && s.px < .02f) { v3 q = V(p.x, 0, p.z); float e = .0022f, b0, b1, h0 = loam(q, b0), hx = (loam(q + V(e, 0, 0), b1) - h0) / e, hz = (loam(q + V(0, 0, e), b1) - h0) / e, k = LOAM * ss(.02f, .007f, s.px);
+    s.n = nrm(s.n - V(hx, 0, hz) * (.75f * k)); s.al = s.al * (1 + k * (.26f * fbm(q * 6.f, 3) + .16f * ns(q * 85.f) + 9.f * (h0 - .004f))); s.al = mix3(s.al, V(.30f, .28f, .25f) * (.8f + .5f * ns(q * 40.f)), .75f * k * b0); }
+#endif
 #if LIGHT
   s.al = V(.07f, .07f, .07f); s.ln = 0; s.wet = 0; s.em = V(0, 0, 0);
 #endif
