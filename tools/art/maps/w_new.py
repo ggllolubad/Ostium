@@ -1,5 +1,5 @@
 """the eleven maps after the first four, whole. MAKE[world](S) -> Sheet"""
-from lk2 import *
+from lk3 import *
 full = lambda s, c: np.broadcast_to(hexc(c), s.col.shape)
 BASE = [(28, 112), (300, 108), (560, 113), (800, 108), (1080, 113), (1320, 108), (1572, 112), (1569, 330), (1573, 560), (1568, 760), (1572, 908), (1300, 911), (1000, 906), (700, 911), (380, 907), (28, 910), (31, 700), (26, 480), (30, 260)]
 def frame(S, sd, pts=None, amp=2.2, rough=.4, pad=(-8, 84, 1616, 868)):
@@ -8,23 +8,44 @@ def finish(s, col, h, gl=None): s.col = col.astype(F32); s.h = h.astype(F32); s.
 def inkof(l, s, low=.55): q = quiet(s, low); return l.P.a * q, l.t * q
 # ================================================================ the Rotmire: eel skins
 def l_mire(l):
-    pile_house(l, 116, 240, 84); pile_house(l, 236, 252, 104, 1.3); pile_house(l, 372, 244, 78); ripple(l, 240, 262, 360, .9)
-    pile_house(l, 1196, 250, 92, 1.2); pile_house(l, 1330, 240, 70); dead(l, 1424, 250, 100); dead(l, 1504, 256, 120); tuft(l, 1098, 246, 34, 7); tuft(l, 472, 250, 36, 7); tuft(l, 1464, 256, 26); ripple(l, 1250, 262, 300, .9)
-    pile_house(l, 1440, 820, 128, 1.7, True, 9); ripple(l, 1440, 828, 230, 1.)       # the moot-hall on its legs
-    eel(l, 214, 806, 330, 11); punt(l, 660, 818, 84); ripple(l, 690, 826, 170, .8, 2); tuft(l, 764, 822, 34, 7); pond(l, 900, 808, 120, 1.); tuft(l, 980, 818, 34, 7); eel(l, 1238, 812, 200, 8, 1., 9, -1)
-    for x, y, w in ((262, 560, 110), (520, 430, 120), (846, 640, 130), (1010, 360, 110), (1210, 560, 120), (430, 720, 110), (1100, 730, 100), (740, 300, 100)): pond(l, x, y, w); tuft(l, x + w * .52, y + 8, 28, 5)
-    for x, y in ((180, 420), (640, 560), (900, 480), (1330, 460), (560, 640), (1330, 690), (980, 560)): dead(l, x, y, 64)
-    track(l, [(120, 640), (260, 610), (420, 600), (560, 520), (740, 470), (880, 560), (1060, 520), (1240, 440), (1470, 420)], 8, .8, 1.5)
+    # left bank: a hamlet; right bank: the reeve's boathouse; foot: the moot-hall that will walk off
+    oldtree(l, 86, 262, 104, 5); fenhouse(l, 184, 246, 128, 26, 1.15, .34, smoke=True, sd=3); fenhouse(l, 344, 254, 92, -34, .85, .38, sd=8, hip=.0); tuft(l, 446, 258, 38, 8); tuft(l, 474, 262, 28, 5)
+    tuft(l, 1106, 256, 34, 7); fenhouse(l, 1226, 246, 112, -24, 1.0, .30, sd=11, shed=True); oldtree(l, 1424, 262, 124, 8); oldtree(l, 1510, 266, 92, 13); tuft(l, 1476, 266, 26, 5)
+    fenhouse(l, 1374, 822, 138, 22, 1.4, .36, sd=21, hip=.22)
+    eel(l, 230, 812, 290, 13); punt(l, 660, 822, 100); tuft(l, 770, 830, 40, 8); tuft(l, 800, 834, 28, 5); pond(l, 930, 812, 130, 1.); oldtree(l, 1040, 832, 70, 31); tuft(l, 1130, 832, 34, 7)
+    # behind the rooms: little, and each thing once
+    for x, y, w, n in ((300, 556, 120, 6), (890, 640, 140, 7), (1210, 420, 110, 5), (1120, 712, 100, 0)): pond(l, x, y, w); n and tuft(l, x + w * .52, y + 8, 28, n)
+    oldtree(l, 520, 470, 76, 41); oldtree(l, 1000, 470, 66, 44); fenhouse(l, 700, 640, 60, 30, .9, .34, sd=51, ladder=False); ripple(l, 420, 700, 90, .8, 3); ripple(l, 1330, 600, 90, .8, 3); tuft(l, 640, 330, 28, 6)
+# five great water leaves and what is under them: stalk end, tip, half width, how full the tip end is, tone
+LEAVES = [((1010, 540), (2, 508), 196, .75, 1), ((600, 486), (1598, 522), 200, .75, 1), ((985, 352), (6, 212), 176, .8, 0), ((640, 330), (1596, 200), 174, .8, 2), ((1000, 684), (4, 806), 168, .8, 2), ((620, 690), (1597, 806), 170, .8, 0)]
 def mire(S):
-    s, _ = frame(S, 11); r = rng(4); s.al = np.zeros_like(s.h); h = s.al.copy(); col = np.zeros_like(s.col); st = s.al.copy(); y0 = 106; k = 0; seams = []
-    while y0 < 905:
-        w = min(r.uniform(50, 60), 914 - y0 + 6); c = y0 + w / 2 + 4 * np.sin(s.X / 150 + k * 1.7); jx = r.uniform(420, 1180)
-        for part in (0, 1):      # two skins to a row, tail out at either side, lapped and sewn in the middle
-            xe = r.uniform(22, 46) if part == 0 else r.uniform(1556, 1578); d = (s.X - xe) if part == 0 else (xe - s.X); lim = (s.X < jx + 9) if part == 0 else (s.X > jx - 9); hw = w / 2 * np.clip(d / 74, 0, 1) ** .55 * (1 + .04 * np.sin(s.X / 31 + k * 2)); u = (s.Y - c) / np.maximum(hw, .01); m = np.clip((1 - np.abs(u)) * hw * S + .5, 0, 1) * (d > 0) * lim; q = m > .5; up = part == (k % 2)
-            hh = 3 + 4.6 * np.sqrt(np.clip(1 - u ** 2, 0, 1)) + (1.6 if up else 0) * (np.abs(s.X - jx) < 10); hh = np.where((np.abs(s.X - jx) < 9) & (h > hh), h, hh); q2 = q & ((np.abs(s.X - jx) > 9) | up | (s.al < .5)); h = np.where(q2, hh, h); t = np.clip((u + 1) / 2, 0, 1); tn = .88 + .24 * r.random(); cc = mix(full(s, 0x352b1b), hexc(0x574729), sst(.15, .5, t)); cc = mix(cc, hexc(0x8d7548), sst(.72, .97, t)); cc = cc * tn * np.where(np.abs(u + .1) < .045, .55, 1.)[..., None]; col = np.where(q2[..., None], cc, col); s.al = np.maximum(s.al, m)
-        d = s.Y - (c + w / 2 - 1.5); g = ((s.X + r.uniform(0, 9)) % 9.5) / 9.5; st = np.maximum(st, (np.abs(d) < 6.5) * (np.abs(g - .5 + d / 6.5 * .16) < .12) * (s.X > 74) * (s.X < 1530) * (y0 + w < 900)); d = s.X - jx; g = ((s.Y + 3) % 8.5) / 8.5; st = np.maximum(st, (np.abs(d) < 7) * (np.abs(g - .5 + d / 7 * .16) < .13) * (np.abs(s.Y - c) < w / 2 - 4)); y0 += w - 3; k += 1
-    a, b, i, _, _ = cells(s.X, s.Y, 5.2, 3.4, 3); col = col * (.86 + .24 * hsh(i * 31))[..., None] * (1 - .28 * np.exp(-((b - a) / .10) ** 2))[..., None]; col = mix(col, hexc(0x20201a), .62 * sst(.5, .75, s.n(110, 5, 4))); col = mix(col, hexc(0x5e6a3a), .34 * sst(.60, .8, s.n(60, 8, 4))); h += np.clip((b - a) * 2, 0, .3) + 5 * s.n(160, 6, 2) + st * 2.4
-    l = L(s, 3, 1.2); l_mire(l); ia, it = inkof(l, s, .60); w_ = np.clip(ia * (.72 + .46 * s.n(9, 7, 2)), 0, 1); h -= w_ * 1.; col = mix(col, hexc(0x8f8a52), np.clip(it, 0, 1) * .42); col = mix(col, hexc(0xe3d9a6), w_ * .92); col = mix(col, hexc(0xb9a878), st * .85); s.th = 6; return finish(s, col, h, .42 * s.al)
+    s, _ = frame(S, 11); s.al = np.zeros_like(s.h); h = np.zeros_like(s.h); col = np.zeros_like(s.col); r = rng(4); T = s.pen(9); H_ = s.pen(10); rimd = np.zeros_like(h); wob = 16 * (s.n(150, 3, 3) - .5); fine = 3.5 * (s.n(14, 4, 2) - .5)
+    tones = [(0x3f3d20, 0x5d5930), (0x35301c, 0x4c4426), (0x453a20, 0x64542e)]
+    for i, (b0, tp, W, full_, tn) in enumerate(LEAVES):
+        b0, tp = A(*b0), A(*tp); D = tp - b0; L_ = np.hypot(*D); D /= L_; N = A(-D[1], D[0]); X_, Y_ = s.X - b0[0], s.Y - b0[1]; t = (X_ * D[0] + Y_ * D[1]) / L_; bend = (18 if i % 2 else -18) * np.sin(np.clip(t, 0, 1) * np.pi); v = X_ * N[0] + Y_ * N[1] - bend
+        tc = np.clip(t, 0, 1); hw = W * np.clip(tc / .30, 0, 1) ** .62 * np.where(tc > .30, np.clip(1 - (np.maximum(tc - .30, 0) / .70) ** (2.1 + 1.6 * full_), 0, 1) ** .72, 1) + 7 * np.exp(-((tc - 1) / .02) ** 2); d = hw + wob + fine - np.abs(v); d = np.where((t < 0) | (t > 1), -9, d)
+        for q in range(2 if i else 0):      # bitten once or twice at the rim
+            u = r.uniform(.45, .85); sg_ = r.choice((-1, 1)); w_ = np.interp(u, [0, .3, .65, 1], [0, W, W * .92, 0]); c = b0 + D * L_ * u + N * sg_ * w_; k = np.hypot(s.X - c[0], s.Y - c[1]) - r.uniform(7, 13); d = np.minimum(d, k) if c[1] < 150 or c[1] > 885 else d
+        m = sst(-.5, .7, d); inn = np.maximum(d, 0)
+        # its own relief: a trough each side of the midrib, veins that leave it low and run with the rim, cross veins, a rim dried and curling up
+        u = np.clip(np.abs(v) / np.maximum(hw, 1), 0, 1); rib = np.exp(-(v / (6.5 * (1.15 - .7 * tc))) ** 2); a = u ** .62 * 6.; vein = np.exp(-(np.abs(a - np.round(a)) * np.maximum(hw, 1) / 6. / 2.0) ** 2) * (a > .5) * (u < .97); cr_ = (t * L_ / 30 + 1.1 * u + .6 * s.n(60, 20 + i, 2)); cross = np.exp(-(np.abs(cr_ - np.round(cr_)) * 30 / 1.3) ** 2) * (np.abs(a - np.round(a)) > .05)
+        hh = 6 + 3.0 * np.sin(np.clip(inn / 90, 0, 1) * 1.57) + 5.5 * np.exp(-inn / 9) * (.35 + s.n(46, 30 + i, 2)) + 3.6 * rib + .8 * vein + .25 * cross + 9 * s.n(190, 40 + i, 2)
+        c0, c1 = (full(s, tones[tn][0]), hexc(tones[tn][1])); cc = mix(c0, c1, sst(.28, .74, s.n(150, 50 + i, 4))); cc = mix(cc, hexc(0x6d6a3a), .50 * rib + .11 * vein + .03 * cross); cc = cc * (1 - .10 * np.exp(-(np.abs(v) - 9) ** 2 / 60))[..., None]; cc = mix(cc, hexc(0x2a1f12), np.clip(np.exp(-inn / 15) * (.35 + .9 * s.n(38, 60 + i, 3)), 0, .85)); cc = mix(cc, hexc(0x252817), .5 * sst(.56, .8, s.n(84, 70 + i, 4)))
+        for _ in range(7): c = b0 + D * L_ * r.uniform(.2, .9) + N * r.uniform(-.8, .8) * W; q = np.hypot(s.X - c[0], s.Y - c[1]) - r.uniform(5, 15) - 5 * (s.n(10, 80, 2) - .5); cc = mix(cc, hexc(0x2c2113), .5 * sst(2, -3, q))
+        # what it throws on the leaf below; then it lies on top
+        sh = np.clip(blur(shift(m, 7 * S, 8 * S), 5 * S), 0, 1) * (1 - m); col = col * (1 - .62 * sh)[..., None]; h = np.where(m > .5, hh + 3.2 * i, h); col = mix(col, cc, m); s.al = np.maximum(s.al, m); T.a *= 1 - m; H_.a *= 1 - m; s.line = np.maximum(s.line * (1 - m), np.exp(-((d - .6) / 1.1) ** 2) * .55)
+        # its seam: a dozen long stitches of dark cord, only where another leaf lies under it
+        if i:
+            for sg_ in (-1, 1):
+                for u in np.arange(.10, .97, 40 / L_):
+                    w_ = float(W * min(1, u / .30) ** .62 * (max(0, 1 - ((u - .30) / .70) ** (2.1 + 1.6 * full_)) ** .72 if u > .30 else 1)); c = b0 + D * L_ * u + N * (sg_ * w_ + (18 if i % 2 else -18) * np.sin(u * np.pi)); g = lambda q: (min(s.H - 1, max(0, int((q[1] - s.y0) * S))), min(s.W - 1, max(0, int((q[0] - s.x0) * S))))
+                    if not (40 < c[0] < 1560 and 128 < c[1] < 890): continue
+                    o = c + N * sg_ * 14; c2 = c - N * sg_ * 13
+                    if under[g(o)] < .9 or under[g(o + N * sg_ * 18)] < .9: continue
+                    lean = D * r.uniform(-4, 4); T.line([c2 + lean, o - lean], 4.2, 1, .3, .15, step=5); [H_.fill(G.arc(*e, 2.6, 2.6, 0, 360, 10), 1) for e in (c2 + lean, o - lean)]
+        under = s.al.copy()
+    st, ho = np.clip(T.a, 0, 1), np.clip(H_.a, 0, 1); h += 3.0 * np.sqrt(np.clip(blur(st, .8 * S), 0, 1)) - 2 * ho; col = mix(col, hexc(0x110d08), ho * .9); col = mix(col, hexc(0x211a10), st * .95)
+    l = L(s, 3, 1.2); l_mire(l); ia, it = inkof(l, s, .42); w_ = np.clip(ia * (.74 + .42 * s.n(9, 7, 2)), 0, 1) * s.al; h -= w_ * .9; col = mix(col, hexc(0x7f7a48), np.clip(it, 0, 1) * .40); col = mix(col, hexc(0xe3d9a6), w_ * .90); s.th = 5; s.side = hexc(0x1b170d); return finish(s, col, h, .30 * s.al)
 # ================================================================ the Baths: the floor itself
 def l_baths(l):
     dome(l, 196, 252, 120, 118); dome(l, 408, 250, 66, 78, .5, False, 3); aqueduct(l, 1070, 1330, 252, 74, 5); dome(l, 1450, 254, 92, 104)

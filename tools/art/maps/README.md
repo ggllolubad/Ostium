@@ -1,5 +1,5 @@
 # The fifteen maps (2026-12-23)
-Every world's map is a thing of its own (Cole: "its own material and ink"): sail, eel skins, mosaic, slate, bronze, ensign, ice, tapestry, lead, wasps' paper, star vellum, hide, a burnt shift, a leaf, gold leaf.
+Every world's map is a thing of its own (Cole: "its own material and ink"): sail, six great fen leaves, mosaic, slate, bronze, ensign, ice, tapestry, lead, wasps' paper, star vellum, hide, a burnt shift, a leaf, gold leaf.
 What each is made of and why: art/process/team/notes/maps.md. In the game: scripts/world_map.gd, data/world_maps.json, `RunUI.show_map`.
 
     python3 build.py 2.4 <world|all>     assets/art/map/worlds/<world>.webp: the lit sheet with its shadow on clear ground, and <world>.json, its place on the stage (x y w h)
