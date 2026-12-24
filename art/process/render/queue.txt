@@ -6,13 +6,10 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd kitG_s1 python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place rack_f,rack_n,gear_f all
-cmd kitG_s2 python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place gear_n,anvil,stock,tray all
-cmd kitG_s3 python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place room_rack,room_gear,mid_rack,mid_gear all
-cmd kitG_a1 python3 art/abbey_mock/ink3/table_almonry.py items good,room_good,mid_good
-cmd kitG_a2 python3 art/abbey_mock/ink3/table_almonry.py items arm,room_arm,mid_arm
-cmd kitG_a3 python3 art/abbey_mock/ink3/table_almonry.py items flask,room_flask,mid_flask,belt,room_belt,mid_belt
-cmd kitG_c1 python3 art/abbey_mock/ink3/table_cellarium.py items
-cmd kitG_t1 python3 art/abbey_mock/ink3/table_cellarium.py things
-cmd kitG_t2 python3 art/abbey_mock/ink3/table_almonry.py things
-cmd kitG_t3 python3 art/abbey_mock/ink3/table_smithy.py things
+cmd ms5-coast cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 coast
+cmd ms5-barrow cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 barrow
+cmd ms5-garden cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 garden
+cmd ms5-baths cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 baths
+cmd ms5-foundry cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 foundry
+cmd ms5-pyre cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 pyre
+cmd ms5-backs cd tools/art/maps && export INK3_TMP=/tmp && python3 backs.py strip turn
