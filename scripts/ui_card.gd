@@ -431,15 +431,15 @@ func _kw_on(meta: Variant) -> void:
 
 ## What the numbers under the picture say: where the hero must stand, and which places the card reaches.
 static func ranks_tip(c: Dictionary) -> String:
-	var said := func(a: Array) -> String:
+	var said := func(a: Array, all := false) -> String:
 		if a.size() >= 4:
-			return "any rank"
+			return "every rank" if all else "any rank"
 		var w := a.map(func(x): return str(x))
-		return "rank " + (", ".join(w.slice(0, -1)) + " or " + w[-1] if w.size() > 1 else String(w[0] if w.size() == 1 else "-"))
+		return ("ranks " if all and w.size() > 1 else "rank ") + (", ".join(w.slice(0, -1)) + (" and " if all else " or ") + w[-1] if w.size() > 1 else String(w[0] if w.size() == 1 else "-"))
 	var t := "[b]%s[/b]: played by a hero in %s." % [UiStyle._r(c.use), said.call(c.use)]
 	if c.has("hit"):
 		var many := String(c.get("target", "enemy")) == "all_enemies"
-		t = "[b]%s[/b] \u25b8 [b]%s[/b]: played by a hero in %s, on %s in %s." % [UiStyle._r(c.use), UiStyle._r(c.hit), said.call(c.use), ("every foe" if many else "a foe"), said.call(c.hit)]
+		t = "[b]%s[/b] \u25b8 [b]%s[/b]: played by a hero in %s, on %s in %s." % [UiStyle._r(c.use), UiStyle._r(c.hit), said.call(c.use), ("the foes" if many else "a foe"), said.call(c.hit, many)]
 	return t + " Rank 1 is the front."
 
 ## A slip beside the card with a word explained on it.
@@ -448,10 +448,10 @@ func _tip_on(text: String) -> void:
 	_kw_tip = PanelContainer.new()
 	_kw_tip.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(12, 8)))
 	_kw_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var r := UiStyle.rich(14)
+	var r := UiStyle.rich(17)
 	r.text = text
 	r.fit_content = true
-	r.custom_minimum_size = Vector2(240, 0)
+	r.custom_minimum_size = Vector2(300, 0)
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_kw_tip.add_child(r)
 	_kw_tip.top_level = true
