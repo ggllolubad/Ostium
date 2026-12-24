@@ -127,7 +127,7 @@ def codex(S, near=True):
     for cx, cz, sx, sz in ((ox0, oz0, 1, 1), (ox1, oz0, -1, 1), (ox0, oz1, 1, -1), (ox1, oz1, -1, -1)):
         o = [(-.003, -.003), (.085, -.003), (.080, .008), (.055, .013), (.040, .022), (.022, .040), (.013, .055), (.008, .080), (-.003, .085)]; C.append(plate([(cx + a * sx, cz + b * sz) for a, b in o], .0022, .0006).place((0, BOARD + .0022, 0), (1, 0, 0), (0, 0, 1), (0, -1, 0))); C += [ball(.0024, .0018, .0024, 8).move(cx + a * sx, BOARD + .0026, cz + b * sz) for a, b in ((.070, .0035), (.0035, .070), (.010, .010))]
         C.append(add([box(min(cx - .004 * sx, cx + .001 * sx), max(cx - .004 * sx, cx + .001 * sx), 0, BOARD + .002, min(cz, cz + .08 * sz), max(cz, cz + .08 * sz), .001), box(min(cx, cx + .08 * sx), max(cx, cx + .08 * sx), 0, BOARD + .002, min(cz - .004 * sz, cz + .001 * sz), max(cz - .004 * sz, cz + .001 * sz), .001)]))
-    S.add(add(C), 'brass', '#a07a38', '#5a4522', (-.05,), shine=.32, gloss=9)
+    S.add(add(C), 'brass', '#a07a38', '#5a4522', (-.05,), shine=.06, gloss=9)
     # the leaves: gatherings whose edges step out one under another, none quite in line with the next
     for s, w in ((-1, WL), (1, WR)):
         for k in range(7):
@@ -235,7 +235,7 @@ def album():
     m = A(f(.5, .56)); g = [(0, .040), (.010, .014), (.030, 0), (.010, -.014), (0, -.040), (-.010, -.014), (-.030, 0), (-.010, .014)]; b.add(tube([(m[0] + a, m[1], m[2] + c) for a, c in g], .0011, 5, closed=True), 'brass', '#b88c40', '#6e5226', (-.1,), ink=.15, shine=.5); b.add(ball(.0085, .0032, .0085, 14).move(*m), 'brass', '#b88c40', '#6e5226', (-.1,), shine=.8)
     C = []
     for cx, cz, sx, sz in ((x1, z0, -1, 1), (x1, z1, -1, -1)): C.append(plate([(cx + a * sx, cz + c * sz) for a, c in ((-.002, -.002), (.040, -.002), (.030, .008), (.017, .012), (.012, .017), (.008, .030), (-.002, .040))], .0018, .0005).place((0, t + .0018, 0), (1, 0, 0), (0, 0, 1), (0, -1, 0)))
-    zc = (z0 + z1) / 2; C.append(box(x1 - .034, x1 + .003, t - .001, t + .003, zc - .010, zc + .010, .001)); C.append(box(x1 - .001, x1 + .003, .004, t + .002, zc - .010, zc + .010, .001)); b.add(add(C), 'brass', '#a8813c', '#5a4522', (-.05,), shine=.32, gloss=9)
+    zc = (z0 + z1) / 2; C.append(box(x1 - .034, x1 + .003, t - .001, t + .003, zc - .010, zc + .010, .001)); C.append(box(x1 - .001, x1 + .003, .004, t + .002, zc - .010, zc + .010, .001)); b.add(add(C), 'brass', '#a8813c', '#5a4522', (-.05,), shine=.06, gloss=9)
     r = smooth_path([(x0 + .06, .020, z0 + .02), (x0 + .062, .018, z0 - .004), (x0 + .066, .030, -.008), (x0 + .069, .038, -.018), (x0 + .072, .030, -.0365), (x0 + .076, -.020, -.040)], 7); b.add(sweep(r, [(-.0045, -.0005), (.0045, -.0005), (.0045, .0005), (-.0045, .0005)], up=(0, 1, 0)), 'cloth', '#b08a34', '#6e5420', (0, 900, 0, .1), shine=.2, ink=.7)
     a = LAY['album']['tag']; F = _Flat(t + .0004); ts.tag(b, F, *a, (a[0] - 6, a[1] - 14, .004), 3, nail=False); return b
 
