@@ -50,17 +50,31 @@ vec2 on_plane(float x, float y) {   // metres on the figures' plane -> painting 
 	return vec2(740.0 + x * 652.0 / plane_z, 300.0 - (y - 1.2) * 652.0 / plane_z);
 }
 
+// a light nearly overhead: a body is not as flat as its picture, so it leaves a soft pool about the feet, before and behind them, as dark as there is body above
+float pool(vec3 p, vec3 d) {
+	float dz = (p.z - plane_z) / 0.34, s = 0.0;
+	if (abs(dz) > 2.4) {
+		return 0.0;
+	}
+	for (int i = 0; i < 12; i++) {
+		float h = 0.12 + 0.16 * float(i), side = (float(i * 5 % 12) - 5.5) * 0.045;
+		s += fig(on_plane(p.x + d.x / max(d.y, 0.2) * h + side, h)).a;
+	}
+	return smoothstep(0.0, 1.0, s / 9.0) * exp(-dz * dz) * 0.6;
+}
+
 float shadow(vec3 p, vec4 c, float sf, vec3 keep) {
 	if (c.w < 0.5 || min(keep.r, min(keep.g, keep.b)) > 0.985) {   // no such light, or it does not reach this floor
 		return 0.0;
 	}
 	vec3 d = c.w > 1.5 ? c.xyz : c.xyz - p;
-	if (abs(d.z) < 0.02) {
-		return 0.0;
+	float steep = smoothstep(2.5, 6.0, d.y / max(abs(d.z), 0.02)), under = steep > 0.0 ? pool(p, d) * steep : 0.0;
+	if (steep >= 1.0) {
+		return under;
 	}
 	float t = (plane_z - p.z) / d.z, far = length(d) * t;
 	if (far < -0.4 || (c.w < 1.5 && t > 1.0) || p.y + d.y * t > 4.0) {
-		return 0.0;
+		return under;
 	}
 	float r = 0.012 + clamp(far * sf, 0.0, 0.5);   // the shadow's edge, metres
 	float ry = r + min(0.03 * abs(d.y / d.z), 0.3);   // a low sun races up the body from one row of the picture to the next
@@ -70,7 +84,7 @@ float shadow(vec3 p, vec4 c, float sf, vec3 keep) {
 		vec3 q = p + d * max(tt, 0.0);
 		s += tt < 0.0 ? 0.0 : fig(on_plane(q.x + cos(a) * k, max(q.y + sin(a) * k / r * ry, 0.012))).a;
 	}
-	return smoothstep(0.02, 0.8, s / 9.0) * (1.0 - smoothstep(2.0, 4.0, far) * 0.6);
+	return under + smoothstep(0.02, 0.8, s / 9.0) * (1.0 - smoothstep(2.0, 4.0, far) * 0.6) * (1.0 - steep);
 }
 
 void fragment() {
