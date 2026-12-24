@@ -6,8 +6,6 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd mfin_still python3 art/abbey_mock/ink3/table_merchant.py still
-cmd mfin_arrive python3 art/abbey_mock/ink3/table_merchant.py arrive
-cmd mtest_a sed -i 's/const READY := false/const READY := true/' scripts/merchant_table.gd &&  bash art/process/render/tests.sh merch_a 900 merchant_table_test flow_test offer_ui_test
-cmd mtest_b sed -i 's/const READY := false/const READY := true/' scripts/merchant_table.gd &&  bash art/process/render/tests.sh merch_b 900 feel_test stops_test key_walk_test margin_test shape_test
-cmd mtest_coop sed -i 's/const READY := false/const READY := true/' scripts/merchant_table.gd &&  bash art/process/render/coop.sh merch
+cmd dr_front HERO=1 python3 art/process/handover/trophies_src/church_ways2.py still front half /tmp/shots/dr_front a 1.4 380 250 1230 740
+cmd dr_loculi HERO=1 python3 art/process/handover/trophies_src/church_ways2.py still loculi half /tmp/shots/dr_loculi a 1.4 380 250 1230 740
+cmd dr_shrine HERO=1 python3 art/process/handover/trophies_src/church_ways2.py still shrine half /tmp/shots/dr_shrine a 1.4 380 500 1230 990
