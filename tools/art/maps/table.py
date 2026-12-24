@@ -12,7 +12,7 @@ P = dict(
 LIGHT = 'baths foundry fleet rime hive silence pyre sky'.split(); OPEN = dict(baths='wipe', pits='wipe', fleet='wipe', sky='turn', foundry='turn')
 FILM = dict(baths=['e8e4e0', 'b8aca6'], pits=['8a8478', '4c4a46'], fleet=['f4fafc', 'b4ccd6'])
 BURN = [[y, round(1010 + 46 * __import__('math').sin(y / 74.) + 30 * __import__('math').sin(y / 31. + 1) - (y - 500) * .16, 1)] for y in range(100, 921, 20)]
-SHIFT = dict(baths=[(-50, 0), (0, 0)], coast=[(-80, 60), (0, 10)], foundry=[(-15, 0), (0, 32)], pits=[(0, 0), (28, 40)], barrow=[(0, 0), (42, 74)], garden=[(0, 0), (56, -250)], mire=[(-16, -10), (62, 14)], spire=[(0, 0), (42, 8)], hive=[(0, -62), (34, 10)], fleet=[(-8, 0), (0, 0)])      # clear of the marks, the ruler's name and the key
+SHIFT = dict(coast=[(-80, 60), (0, 10)], foundry=[(-15, 0), (0, 32)], pits=[(0, 0), (28, 40)], barrow=[(0, 0), (0, 70)], garden=[(0, 0), (-20, -210)], mire=[(-16, -10), (16, 4)], spire=[(0, 0), (42, 8)], hive=[(0, -62), (0, 0)], fleet=[(-8, 0), (0, 0)])      # clear of the marks, the ruler's name and the key
 out = {'wipe': [[60, 250], [780, 190], [1540, 240], [1500, 400], [800, 420], [70, 440], [110, 610], [820, 600], [1540, 620], [1480, 800], [760, 810], [60, 800]], 'worlds': {}}
 for w, p in P.items():
     d = C(p); d['light'] = w in LIGHT; d['open'] = OPEN.get(w, 'unroll'); o = old.get('worlds', {}).get(w, {})
