@@ -202,11 +202,13 @@ def main(a):
     elif a[0] == 'still':
         S = scene(); boards(S); cloth(S); crumbs(S); im = S.shot(2.4, win, spp=1.5); im = n(wear(im, np.asarray(S.g['oid']) >= 0, CAM, win, 2.4)); cov = np.asarray(S.g['oid']) >= 0; ink = np.asarray(S.inkA); al = np.where(cov, 1., ink); Image.fromarray(np.dstack([np.where(cov[..., None], im, INKC), n(al)])).save(os.path.join(OUT, 'table.webp'), quality=90, method=6); print('still', im.shape)
     elif a[0] == 'arrive':         # the same table, as you come up to it
-        S = scene(); S.cam = tc.Cam(**LAY['room']); boards(S); cloth(S); crumbs(S); w = LAY['arrive']; win = (w[0], w[1], w[0] + w[2], w[1] + w[3]); im = S.shot(2.4, win, spp=1.5); im = n(wear(im, np.asarray(S.g['oid']) >= 0, S.cam, win, 2.4)); cov = np.asarray(S.g['oid']) >= 0; ink = np.asarray(S.inkA); Image.fromarray(np.dstack([np.where(cov[..., None], im, INKC), n(np.where(cov, 1., ink))])).save(os.path.join(OUT, 'arrive.webp'), quality=90, method=6); print('arrive', im.shape)
+        S = scene(); S.cam = tc.Cam(**LAY['room']); S.expo *= 1.4; boards(S); cloth(S); crumbs(S); w = LAY['arrive']; win = (w[0], w[1], w[0] + w[2], w[1] + w[3]); im = S.shot(2.4, win, spp=1.5); im = n(wear(im, np.asarray(S.g['oid']) >= 0, S.cam, win, 2.4)); cov = np.asarray(S.g['oid']) >= 0; ink = np.asarray(S.inkA); Image.fromarray(np.dstack([np.where(cov[..., None], im, INKC), n(np.where(cov, 1., ink))])).save(os.path.join(OUT, 'arrive.webp'), quality=90, method=6); print('arrive', im.shape)
     elif a[0] == 'light':          # how the lamps light a white card anywhere on the table (scripts/card_lie.gd)
         S = scene(); m = grid(lambda u, v: (-2.2 + 4.4 * u, 0 * u + TOP + .014, 2.2 + 2.6 * v), 2, 2); m.T = m.V[:, [0, 2, 1]].copy(); S.add(m, 'plain', '#ffffff', '#ffffff', (0, 0, 0), shine=0, ink=0); im = S.shot(.1, win, spp=3.0, hatch=0); import cv2; Image.fromarray(n(cv2.GaussianBlur(np.asarray(im, np.float32), (0, 0), 3))).save(os.path.join(OUT, 'light.png')); print('light', im.shape, im.mean((0, 1)))
     elif a[0] == 'things':
         import shoot
+        if len(a) == 2 and a[1] in ('room', 'mid'):      # the heaps, the box and the anvil from the camera's other places
+            T = {k: f for k, f in THINGS.items() if k.startswith(('purse_', 'box_', 'anvil'))}; J = dict(LAY, camera=LAY[a[1]]); D = os.path.join(OUT, 'items'); shoot.things(J, T, D, px=2.4 if a[1] == 'room' else 1.7); [os.replace(os.path.join(D, 'things' + e), os.path.join(D, a[1] + '_things' + e)) for e in ('.webp', '_s.webp', '.json')]; return
         T = {k: f for k, f in THINGS.items() if len(a) == 1 or any(k.startswith(q) for q in a[1:])}; shoot.things(LAY, T, OUT if len(a) == 1 else a.pop())
 
 

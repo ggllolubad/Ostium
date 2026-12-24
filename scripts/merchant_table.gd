@@ -16,7 +16,7 @@ const RED := Color("a3201a")
 const PAPER := Color(0.80, 0.78, 0.74)      # his slips are old: they never outshine what lies there
 const READ := 1.62                # a card taken up, against UiCard's own size
 const C_UP := 780.0               # its foot, once up: the price under it stays in sight
-const SIT_S := 0.5
+const SIT_S := 1.05              # from the first sight of him down onto the table
 const LIT := preload("res://shaders/merchant_lit.gdshader")
 const HEAPS := [1, 16, 41, 81, 131, 201, 301, 451]
 const TILL := [1, 40, 90, 150, 220, 300, 400, 520]
@@ -31,6 +31,8 @@ class Kit extends TableSet:
 		shop = "merchant"
 		J = Lighting._json("res://data/merchant_table.json")
 		table.read(J.camera)
+		room.read(J.room)
+		mid.read(J.mid)
 		top = float(J.top)
 
 static var kit: Kit = null
@@ -45,6 +47,10 @@ var building := false
 var lit: ShaderMaterial
 var tint := Color.WHITE
 var root: Node2D                  # what settles as you sit down
+var man: MerchantMan = null
+var u := 1.0                      # where the eye is: 0 it has just come upon him, 1 over the table
+var _far: Node2D                  # the room he sits in
+var _flats: Array = []            # [mesh, its points on the table, uvs, faces]: pictures of the table that follow the eye
 var marks: Node2D
 var shadows: Node2D
 var things: Node2D
@@ -79,24 +85,30 @@ func _stand(run_ui: RunUI) -> void:
 	lit = ShaderMaterial.new()
 	lit.shader = LIT
 	lit.set_shader_parameter("world", Vector3(tint.r, tint.g, tint.b))
+	MerchantMan.light(lit, wk, J.energy.get(wk, ["a2e0c8", "17504c"]))
 	_ground(wk)
 	root = Node2D.new()
 	add_child(root)
-	var still := Sprite2D.new()
-	still.texture = own.tex(HOME + "table.webp")
-	still.centered = false
-	still.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	if MerchantMan.there():
+		_far = _room(wk)
+		root.add_child(_far)
+		man = MerchantMan.new()
+		man.setup(wk, J.energy.get(wk, ["a2e0c8", "17504c"]), Color.WHITE.lerp(tint, 0.42))
+		root.add_child(man)
+		lit.set_shader_parameter("spill", 1.0)
 	var W: Array = J.wide
-	still.position = Vector2(W[0], W[1])
-	still.scale = Vector2(W[2], W[3]) / still.texture.get_size()
-	still.material = lit
-	root.add_child(still)
+	_flat(HOME + "table.webp", Rect2(W[0], W[1], W[2], W[3]), own.table)
+	if man != null and ResourceLoader.exists(HOME + "arrive.webp"):
+		_flat(HOME + "arrive.webp", Rect2(J.arrive[0], J.arrive[1], J.arrive[2], J.arrive[3]), own.room)
 	marks = _layer()
 	shadows = _layer()
 	things = _layer()
 	things.y_sort_enabled = true
 	words = _layer()
 	lying = _layer()
+	if man != null:
+		root.add_child(man.hands)
+		root.move_child(man.hands, marks.get_index() + 1)
 	ui.add_child(self)
 	ui.move_child(self, 0)
 	ui.stall = self
@@ -182,11 +194,65 @@ func step(st: Dictionary) -> void:
 	_mine(want)
 	_settle(want)
 	_leave_links()
+	_eye(1.0)
 	if first:
 		_sat = key
 		_sit_down()
 
-## The eye comes to rest over the table as you sit down. Any press ends it.
+## A picture of the table, drawn from the eye `c`, as a sheet that lies where the table is: it can be seen from anywhere near.
+func _flat(pic: String, r: Rect2, c: TableSet.Cam) -> void:
+	var m := MeshInstance2D.new()
+	m.texture = own.tex(pic)
+	m.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	m.material = lit
+	root.add_child(m)
+	var P := PackedVector3Array()
+	var U := PackedVector2Array()
+	var I := PackedInt32Array()
+	var nx := 20
+	var ny := 14
+	for y in ny + 1:
+		for x in nx + 1:
+			var q := Vector2(float(x) / nx, float(y) / ny)
+			P.append(c.at(r.position + q * r.size, own.top + 0.006))
+			U.append(q)
+			if x < nx and y < ny:
+				var k := y * (nx + 1) + x
+				I.append_array([k, k + 1, k + nx + 1, k + 1, k + nx + 2, k + nx + 1])
+	_flats.append([m, P, U, I, c])
+
+func _lay_flats(c: TableSet.Cam) -> void:
+	for f in _flats:
+		var V := PackedVector2Array()
+		for p in f[1]:
+			V.append(c.see(p))
+		var a := []
+		a.resize(Mesh.ARRAY_MAX)
+		a[Mesh.ARRAY_VERTEX] = V
+		a[Mesh.ARRAY_TEX_UV] = f[2]
+		a[Mesh.ARRAY_INDEX] = f[3]
+		var am := ArrayMesh.new()
+		am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		f[0].mesh = am
+
+## The room of this world behind him, where a fight would see it from.
+func _room(wk: String) -> Node2D:
+	var n := Node2D.new()
+	for l in ["far", "mid"]:
+		var p := "res://assets/art/rooms/%s_%s.webp" % [Data.WORLDS[wk].rooms[1], l]
+		if ResourceLoader.exists(p):
+			var s := Sprite2D.new()
+			s.texture = load(p)
+			s.centered = false
+			var k := 1000.0 / s.texture.get_height()
+			s.scale = Vector2(k, k)
+			s.position = Vector2(800.0 - s.texture.get_width() * k / 2.0, 0)
+			s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+			s.modulate = Color(0.74, 0.74, 0.76)
+			n.add_child(s)
+	return n
+
+## The eye comes upon him and goes down onto the table, about a second. Any press ends it.
 func _sit_down() -> void:
 	if TableView.still_eye():
 		if DisplayServer.get_name() != "headless":
@@ -195,20 +261,62 @@ func _sit_down() -> void:
 		return
 	_eye(0.0)
 	_sit = create_tween()
-	_sit.tween_method(_eye, 0.0, 1.0, SIT_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	if man != null:
+		modulate.a = 0.0
+		_sit.tween_property(self, "modulate:a", 1.0, 0.18)
+		_sit.tween_interval(0.42)
+	_sit.tween_method(_eye, 0.0, 1.0, SIT_S)
 
-func _eye(u: float) -> void:
-	var k := lerpf(0.90, 1.0, u)
-	root.scale = Vector2(k, lerpf(0.72, 1.0, u))
-	root.position = Vector2(800.0 * (1.0 - k), lerpf(300.0, 0.0, u))
-	modulate = Color(u, u, u) * 0.75 + Color(0.25, 0.25, 0.25)
-	modulate.a = 1.0
+func _eye(to: float) -> void:
+	u = to
+	if man == null:                    # no picture of him yet: only a short settling over the table
+		var e := TableSet.ease_in(to)
+		var k := lerpf(0.90, 1.0, e)
+		root.scale = Vector2(k, lerpf(0.72, 1.0, e))
+		root.position = Vector2(800.0 * (1.0 - k), lerpf(300.0, 0.0, e))
+		modulate = Color(e, e, e) * 0.75 + Color(0.25, 0.25, 0.25)
+		modulate.a = 1.0
+	else:
+		_stand_at(to)
 	if ui.screen != null and is_instance_valid(ui.screen):
-		ui.screen.modulate.a = smoothstep(0.7, 1.0, u)
+		ui.screen.modulate.a = smoothstep(0.8, 1.0, to)
+	words.modulate.a = smoothstep(0.72, 1.0, to)
+
+## Everything as it is seen from the place the eye has reached.
+func _stand_at(to: float) -> void:
+	var c: TableSet.Cam = own.table if to >= 1.0 else (own.room if to <= 0.0 else own.between(to))
+	_lay_flats(c)
+	if _flats.size() > 1:
+		_flats[1][0].modulate.a = 1.0 - smoothstep(0.10, 0.34, to)
+	# him: he stands behind the table, upright; his hands lie on it
+	var at := Vector3(0.0, own.top + 0.10, 3.74)
+	for v in [["fig", own.room, 1.0 - smoothstep(0.34, 0.60, to)], ["table", own.table, smoothstep(0.30, 0.52, to)]]:
+		var from: TableSet.Cam = v[1]
+		man.place(v[0], v[2], c.see(at) - from.see(at), c.scale_at(at) / from.scale_at(at), from.see(at))
+	var hz := c.hz - c.fl * tan(c.ph) if c.ph < 1.2 else -9999.0
+	_far.position = Vector2(0, hz - own.room.hz)
+	_far.visible = hz > -400.0
+	_far.modulate.a = 1.0 - smoothstep(0.45, 0.8, to)
+	lit.set_shader_parameter("pool", Vector2(800, 905).lerp(Vector2(760, 500), smoothstep(0.0, 1.0, to)))
+	lit.set_shader_parameter("spill_at", c.see(Vector3(0.0, own.top, 3.70)))
+	lit.set_shader_parameter("spill_reach", Vector2(330, 90).lerp(Vector2(430, 330), smoothstep(0.0, 1.0, to)))
+	for p in pieces.values():
+		p.pose(to, c)
+		for w in p.views:
+			w.spr.material = lit
+	for l in cards.values():
+		l._p.cam = c
+		l._shape()
+	marks.visible = to >= 1.0
+
+func _process(_dt: float) -> void:
+	if man != null and lit != null:
+		lit.set_shader_parameter("clock", man.clock)
 
 func _input(ev: InputEvent) -> void:
 	if _sit != null and _sit.is_valid() and _sit.is_running() and (ev is InputEventMouseButton or ev is InputEventKey) and ev.is_pressed():
 		_sit.kill()
+		modulate = Color.WHITE
 		_eye(1.0)
 
 # ------------------------------------------------------------------ the cards
@@ -365,22 +473,22 @@ func _finds(st: Dictionary, want: Dictionary) -> void:
 	var off := (5 - L.size()) * 92.0
 	for i in L.size():
 		var a: Array = L[i]
-		var at := Vector2(F.x[i] + off, F.y[i])
-		var tag := Vector2(at.x, at.y + F.tag_dy)
+		var tag := Vector2(F.x[i] + off, F.tag_y)
+		var at := _over(tag, "find", a[1])
 		_ware("find%d" % i, "find", a[1], at, tag, "find", i % 2, F.turn[i], a[2], a[3], a[4], a[5], a[6], a[0].get("sold", false), want)
 
 func _side(st: Dictionary, want: Dictionary) -> void:
 	for q in J.supplies:
 		var k: String = q.k
 		var cost := int(st.supplies[k])
-		_ware(k, "supply", k, _v(q.at), _v(q.tag), "supply", hash(k) % 3, [-2.0, 1.5, 1.0, -1.5][J.supplies.find(q)], SUPPLY[k][0], "you carry %d" % int(Run.r.supplies[k]), cost, func(): ui._buy_supply(k, cost), "%s\n%s" % [SUPPLY[k][0], SUPPLY[k][1]], false, want)
+		_ware(k, "supply", k, _over(_v(q.tag), "supply", k), _v(q.tag), "supply", hash(k) % 3, [-0.6, 0.5, 0.4, -0.5][J.supplies.find(q)], SUPPLY[k][0], "you carry %d" % int(Run.r.supplies[k]), cost, func(): ui._buy_supply(k, cost), "%s\n%s" % [SUPPLY[k][0], SUPPLY[k][1]], false, want)
 	for i in st.flasks.size():
 		var f: Dictionary = st.flasks[i]
 		var q: Dictionary = J.flasks[i]
 		var d: Dictionary = Data.CARDS[f.card]
 		_ware("flask%d" % i, "flask", f.card, _v(q.at), _v(q.tag), "find2", i % 2, [-1.5, 1.2][i % 2], d.name, "belt %d of %d" % [Run.r.belt.size(), Run.belt_max()], int(f.price), func(): ui._buy_flask(f), "%s\nA belt flask: any hero may use it in a fight. %d of %d loops are filled.\n%s" % [d.name, Run.r.belt.size(), Run.belt_max(), _plain(d.text)], f.get("sold", false), want)
 	ui.who = 1
-	_ware("cull", "service", "cull", _v(J.strike.at), _v(J.strike.tag), "find2", 0, -1.5, "Strike a card", "from a deck", Run.price(50), func(): ui._pick_removal(Run.price(50), ui.show_merchant), "Strike a card\nRemove one card from a hero's deck, for good.", false, want)
+	_ware("cull", "service", "cull", _over(_v(J.strike.tag), "service", "cull"), _v(J.strike.tag), "find2", 0, -0.5, "Strike a card", "from a deck", Run.price(50), func(): ui._pick_removal(Run.price(50), ui.show_merchant), "Strike a card\nRemove one card from a hero's deck, for good.", false, want)
 	want["anvil"] = ["things", "anvil", Vector2.ZERO]
 	var U: Dictionary = J.upgrade
 	var alive := Run.living()
@@ -401,6 +509,11 @@ func _side(st: Dictionary, want: Dictionary) -> void:
 		b.mouse_entered.connect(func(): _lift("anvil", true))
 		b.mouse_exited.connect(func(): _lift("anvil", false))
 	ui.who = 0
+
+## Where a thing lies so that its foot comes just above its label, whatever its size: a row stands on one line.
+func _over(tag: Vector2, place: String, id: String) -> Vector2:
+	var d: Dictionary = own.sheet(place).map.get(id, {})
+	return tag - Vector2(0, 25.0 + (float(d.o[1]) + float(d.w[1]) if not d.is_empty() else 60.0))
 
 static func _v(a: Array) -> Vector2:
 	return Vector2(a[0], a[1])
@@ -589,9 +702,7 @@ func _settle(want: Dictionary) -> void:
 		things.add_child(p)
 		p.setup(own, a[0], a[1], a[2], shadows)
 		p.pic.material = lit
-		if k == "purse":                    # clear of the prices above it
-			p.spot += _v(J.purse_nudge)
-			p.pose(1.0)
+		p.baked = false
 		pieces[k] = p
 
 ## The copy of a thing that goes from the table into your bag is the thing itself, not its icon.
