@@ -315,6 +315,9 @@ func spread(i: int, over := false) -> void:
 	var b: Array = table()[id]
 	var m := _flat(blanket, load(DIR + id + ".webp"), Rect2(b[0], b[1], b[2], b[3]), near if over else far, _whole, true)
 	var c: Color = CLOTH.get(String(seats[i].hero.key), Color("6a5c48"))
+	if lamp:                              # without a fire's red over them the dyes are duller, and darker
+		var g := c.get_luminance()
+		c = c.lerp(Color(g, g, g), 0.30) * 0.80
 	m.self_modulate = Color(c.r * 1.55, c.g * 1.55, c.b * 1.55)
 	m.set_meta("over", over)
 	cloths[id] = m

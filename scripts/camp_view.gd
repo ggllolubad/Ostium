@@ -164,8 +164,10 @@ func _link(t: String, at: Vector2, cb: Callable, tip := "") -> Button:
 	return b
 
 ## A thing that is pressed: RunUI's button lies unseen over its picture; pointed at, it leaves the cloth a little.
-func _press(t: CampThing, name: String, cb: Callable, tip: String, can := true, grow := 10.0) -> Button:
+func _press(t: CampThing, name: String, cb: Callable, tip: String, can := true, grow := 10.0, most := 0.0) -> Button:
 	var r := t.rect().grow(grow)
+	if most > 0.0 and r.size.x > most:       # never into its neighbour's place
+		r = Rect2(t.position.x - most * 0.5, r.position.y, most, r.size.y)
 	var b := ui._btn(name, r.position, r.size, cb, null, tip)
 	_clear(b)
 	b.disabled = b.disabled or not can
@@ -491,7 +493,7 @@ func tend() -> void:
 		var t := put(ids[i], Vector2(xs[i], 446), true, [1.15, 1.35, 1.12][i])
 		var can: bool = need[i] and gold >= cost[i]
 		var cb: Callable = acts[i]
-		var b := _press(t, "%s, %d gold" % [names[i], cost[i]], func(): _tended(gold, cb.call()), "%s\n%d gold.%s" % [tips[i], cost[i], "" if not need[i] or gold >= cost[i] else " You have %d." % gold], can)
+		var b := _press(t, "%s, %d gold" % [names[i], cost[i]], func(): _tended(gold, cb.call()), "%s\n%d gold.%s" % [tips[i], cost[i], "" if not need[i] or gold >= cost[i] else " You have %d." % gold], can, 10.0, 320.0)
 		t.set_meta("dull", not need[i])
 		_w(names[i], Vector2(xs[i], 624), 29, UiStyle.font_sc, GILT if need[i] else Color(SOFT, 0.7))
 		_w(does[i], Vector2(xs[i], 662), 21, UiStyle.font_it, CREAM if need[i] else Color(SOFT, 0.7), HORIZONTAL_ALIGNMENT_CENTER, 330.0)
@@ -551,21 +553,30 @@ func forge() -> void:
 	for i in Run.SLOTS.size():
 		_gear_piece(h, String(Run.SLOTS[i]), 332.0 + 312.0 * i, not held.is_empty())
 	var kinds := held.keys()
-	var step := minf(196.0, 900.0 / maxf(1, kinds.size()))
+	var many := kinds.size() > 4             # more kinds than fit side by side: two rows, what each does beside it
+	var step := 285.0 if many else 224.0
 	for i in kinds.size():
 		var rn: String = kinds[i]
-		var x := 800.0 + (i - (kinds.size() - 1) / 2.0) * step
-		var t := put(rn, Vector2(x, 698), true, 1.0, [-6.0, 5.0, -3.0, 8.0][i % 4])
+		var x := 190.0 + (i % 4) * step if many else 800.0 + (i - (kinds.size() - 1) / 2.0) * step
+		var y := 645.0 + 98.0 * int(i / 4.0) if many else 698.0
+		var t := put(rn, Vector2(x, y), true, 0.86 if many else 1.0, [-6.0, 5.0, -3.0, 8.0][i % 4])
 		if rune == rn:
 			t.lift = 1.0
 			_ring(t)
-		var b := _press(t, String(Run.C.runes[rn].name), func(): rune = "" if rune == rn else rn; Sfx.play("ui.toggle"); ui.show_forge(), "%s\n%s\n%s" % [Run.C.runes[rn].name, Run.C.runes[rn].text, "Press the gear it goes into." if rune == rn else "Press to take it up."], open > 0, 16.0)
+		var b := _press(t, String(Run.C.runes[rn].name), func(): rune = "" if rune == rn else rn; Sfx.play("ui.toggle"); ui.show_forge(), "%s\n%s\n%s" % [Run.C.runes[rn].name, Run.C.runes[rn].text, "Press the gear it goes into." if rune == rn else "Press to take it up."], open > 0, 8.0 if many else 16.0)
+		if many:                              # its words press it too
+			b.position = Vector2(x - 46.0, y - 46.0)
+			b.size = Vector2(step - 20.0, 92.0)
 		if rune == rn:
 			for c in b.mouse_exited.get_connections():
 				b.mouse_exited.disconnect(c.callable)
-		_w(String(Run.C.runes[rn].name).trim_prefix("Rune of ") + ("  ×%d" % held[rn] if held[rn] > 1 else ""), Vector2(x, 744), 21, UiStyle.font_sc, GILT if rune == rn else CREAM, HORIZONTAL_ALIGNMENT_CENTER, step - 6.0)
-		_w(String(Run.C.runes[rn].text).trim_suffix("."), Vector2(x, 770), 17, UiStyle.font_it, SOFT, HORIZONTAL_ALIGNMENT_CENTER, step + 10.0)
-	put("anvil", Vector2(1396, 712), true, 0.9).tint = Color(0.66, 0.66, 0.72)
+		var al := HORIZONTAL_ALIGNMENT_LEFT if many else HORIZONTAL_ALIGNMENT_CENTER
+		_w(String(Run.C.runes[rn].name).trim_prefix("Rune of ").trim_prefix("the ") + ("  ×%d" % held[rn] if held[rn] > 1 else ""), Vector2(x + 42.0, y - 32.0) if many else Vector2(x, 744), 21, UiStyle.font_sc, GILT if rune == rn else CREAM, al, step - 50.0 if many else step - 6.0)
+		var does := _w(String(Run.C.runes[rn].text).trim_suffix("."), Vector2(x + 42.0, y - 6.0) if many else Vector2(x, 770), 16, UiStyle.font_it, SOFT, al, 196.0 if many else step - 8.0)
+		does.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		does.add_theme_constant_override("line_spacing", -4)
+		does.size.x = 196.0 if many else step - 8.0
+	put("anvil", Vector2(1424 if many else 1396, 712), true, 0.9).tint = Color(0.66, 0.66, 0.72)
 	_to_fire()
 	_go(1.0)
 

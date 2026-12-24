@@ -43,7 +43,7 @@ def rise(x, z):
 def rect(x0, z0, x1, z1): return A([(x0, z0), (x1, z0), (x1, z1), (x0, z1)], float)
 
 
-def blanket(S, Z1=Z1, BX=BX):
+def blanket(S, Z1=Z1, BX=BX, Z0=Z0):
     wd = BX - 1.60
     lo, hi = ('#5a4635', '#3b2c20'), ('#4f1d18', '#32110f')
     S.add(tk.sheet(tk.ragged(rect(-BX, Z0, BX, Z1), .03, .012, 11), .002, .009, rise, .026, 5, .012), 'cloth', *lo, (0, 520, .3, .10), shine=.02)
@@ -56,7 +56,7 @@ def blanket(S, Z1=Z1, BX=BX):
             if r.random() < .07: continue
             l = r.uniform(.055, .105); q = r.normal() * .016; P = [(s * (BX - .015), .016, z), (s * (BX + l * .4), .013, z + q * .4), (s * (BX + l), .006, z + q)]; L.append(tube(smooth_path(P, 4), np.linspace(.0062, .0040, 9), 6)); L.append(ball(.0085, n=8).move(s * (BX + l * .38), .014, z + q * .4))
         S.add(add(L), 'straw', '#8a7550', '#5c4c34', shine=.04, ink=.7)
-    for q, c, sd in (((-1.00, 2.98, -.56, 3.27), ('#66543c', '#46382a'), 3)):      # patches, sewn on
+    for q, c, sd in (((-1.00, 2.98, -.56, 3.27), ('#66543c', '#46382a'), 3),):      # patches, sewn on
         P = tk.ragged(rect(*q) @ A([[1, .07], [-.05, 1]]) + (0, .02), .03, .004, sd); S.add(tk.sheet(P, .0135, .0018, rise, .02, sd), 'cloth', *c, (0, 640, .2, .12), shine=.02); mid = P.mean(0); S.add(tk.stitches(np.concatenate([P, P[:1]]) * .93 + mid * .07, .0172, .020, .013, .0021, rise=rise), 'straw', '#a9966a', '#7a6a48', ink=.7)
     for x, z, a, l in ():      # darns
         S.add(tk.stitches(A([(x - np.cos(a) * l / 2, z - np.sin(a) * l / 2), (x + np.cos(a) * l / 2, z + np.sin(a) * l / 2)]), .0165, .012, .008, .0018, rise=rise), 'straw', '#8a7a58', '#5a4c34', ink=.6)
@@ -214,7 +214,7 @@ def one(id):
 
 def flat(job):
     k, view, x = job; cam, L = (FAR, LIGHT) if view == 'far' else (NEAR, LNEAR); win = (-400, -126, 2000, 1210) if view == 'far' else (-400, -126, 2000, 1126); S = scene(cam, L)
-    if k == 'blanket': blanket(S, Z1 if view == 'far' else 3.74, x or BX); name = 'blanket_' + ('wide' if x else view)
+    if k == 'blanket': blanket(S, Z1 if view == 'far' else 3.74, x or BX, .98 if x else Z0); name = 'blanket_' + ('wide' if x else view)
     else: cloth(S, view, x); name = 'cloth_' + (str(SEATS.index(x)) if view == 'far' else 'near'); win = (x - 240, 500, x + 240, 860) if view == 'far' else win
     p, r = crop(cut_out(S, PX, win), win, PX); save(p, name + '.webp'); print(name, r, flush=True); return name, r
 
