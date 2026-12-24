@@ -39,9 +39,9 @@ static v3 camrot(v3 d) { static const float c = cosf(CAMP), s = sinf(CAMP); retu
     m, k = re.subn(r'v3 d = (\{\(?(?:x0|ux)[^;]*?, 1\});', r'v3 d = camrot(\1);', m); assert k >= 3
     r('v3 o = {0, EYE, 0};', 'v3 o = CAMO;')
     r('return map(V(GB[0] + x * GCELL, GB[2] + y * GCELL, GB[4] + z * GCELL)).d;', 'return room_map(V(GB[0] + x * GCELL, GB[2] + y * GCELL, GB[4] + z * GCELL)).d;')
-    r('static inline float soft(v3 p) { float g = gridd(p); return g > -50 ? g : map(p).d; }', 'static inline float soft(v3 p) { float g = gridd(p); return fminf(g > -50 ? g : room_map(p).d, props(p).d); }')
-    r('float g = gridd(o + d * t); if (g > GCELL * 2.6f)', 'float g = gridd(o + d * t); if (g > -50) g = fminf(g, props(o + d * t).d); if (g > GCELL * 2.6f)')
-    r('setup();', 'setup(); if (getenv("SPOTS")) { spots(); return 0; } lay(); where(v[1]);')
+    r('static inline float soft(v3 p) { float g = gridd(p); return g > -50 ? g : map(p).d; }', 'static inline float soft(v3 p) { float g = gridd(p); return fminf(g > -50 ? g : room_map(p).d, fl_props(p).d); }')
+    r('float g = gridd(o + d * t); if (g > GCELL * 2.6f)', 'float g = gridd(o + d * t); if (g > -50) g = fminf(g, fl_props(o + d * t).d); if (g > GCELL * 2.6f)')
+    r('setup();', 'setup(); if (getenv("SPOTS")) { fl_spots(); return 0; } fl_lay(); where(v[1]);')
     r('__has_include("stage_light.h")', '1'); r('#include "stage_light.h"', 'static void stagelight(char **) {}')
     return m
 
@@ -53,19 +53,22 @@ def look(room, light):
     return L
 
 
-def draw(room, W, light):
-    c = json.load(open(os.path.join(FL, 'rooms.json'))).get(room, {}); f = lambda v: f'{float(v)}f'; b = os.path.join(W, 'l' if light else 'f'); cell = '.12' if DRAFT or light else '.08'
+def draw(key, W, light):
+    c = json.load(open(os.path.join(FL, 'rooms.json'))).get(key, {}); room = c.get('room', key); f = lambda v: f'{float(v)}f'; b = os.path.join(W, 'l' if light else 'f'); cell = '.12' if DRAFT or light else '.08'
     s = open(os.path.join(S3, room + '.cpp')).read(); crop = [str(v) for v in (CROP[0], -c.get('top', 125), *CROP[2:])]
     for cut in c.get('cut', []): assert cut in s, room + ': rooms.json cuts what is not there: ' + cut; s = s.replace(cut, '')
     for old, new in c.get('add', []): assert old in s, room + ': rooms.json adds to what is not there: ' + old; s = s.replace(old, new, 1)
     s = re.sub(r'\bmap\(', 'room_map(', s).replace('static void surf(Sf &s)', 'static void room_surf(Sf &s)').replace('#include "main.h"', '')
-    open(b + '.cpp', 'w').write('#include <map>\n#include <vector>\n#include <algorithm>\n#include <cstring>\n#include <cstdlib>\n#include <cstdio>\n' + s + f'\n#include "floor.h"\n#include "eng.h"\n'); open(os.path.join(W, 'eng.h'), 'w').write(engine())
-    D = [f'-DMYCELL={cell}f', f'-DLIGHT={int(light)}', f"-DFX={f(c.get('at', [1.22, 5.62])[0])}", f"-DFZ={f(c.get('at', [1.22, 5.62])[1])}"] + [f'-D{k.upper()}={c[k]}' for k in ('slivers', 'chips', 'blood', 'top') if k in c] + [f'-D{k.upper()}={f(c[k])}' for k in ('close', 'soaks', 'pits', 'turn', 'size', 'wet', 'sink') if k in c]
-    if 'thing' in c and not light: D.append(f'-DTHING="{c["thing"]}"')
-    subprocess.run(['g++', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-w', *D, '-I', W, '-I', FL, '-I', S3, '-o', b + '.bin', b + '.cpp'], check=True)
+    v = dict(MYCELL=f(cell), LIGHT=int(light), FX=f(c.get('at', [1.22, 5.62])[0]), FZ=f(c.get('at', [1.22, 5.62])[1]))
+    v.update({k.upper(): c[k] for k in ('slivers', 'chips', 'blood', 'top') if k in c}); v.update({k.upper(): f(c[k]) for k in ('close', 'soaks', 'pits', 'turn', 'size', 'wet', 'sink') if k in c})
+    if 'thing' in c and not light: v['THING'] = f'"{c["thing"]}"'
+    V = ''.join(f'#undef {k}\n#define {k} {x}\n' for k, x in v.items())     # after the room's own words, which may be the same
+    open(b + '.cpp', 'w').write('#include <map>\n#include <vector>\n#include <algorithm>\n#include <cstring>\n#include <cstdlib>\n#include <cstdio>\n' + s + '\n' + V + f'\n#include "floor.h"\n#include "eng.h"\n'); open(os.path.join(W, 'eng.h'), 'w').write(engine())
+    subprocess.run(['g++', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-w', '-I', W, '-I', FL, '-I', S3, '-o', b + '.bin', b + '.cpp'], check=True)
     if SPOTS:
         print(room, subprocess.run([b + '.bin', b, '1', '0'], capture_output=True, text=True, env=dict(os.environ, SPOTS='1')).stdout.strip().replace('\n', '  '), flush=True); return None
-    rays, px = (.16, .5) if light else (RAYS, PX); json.dump(look(room, light), open(b + '.json', 'w')); env = dict(os.environ, RK3_GRID=os.path.join(W, f'grid{cell}'))
+    rays, px = (.16, .5) if light else (RAYS, PX if DRAFT or 'top' not in c else 2.0);   # a ruler's floor is seen from nearer at the end
+    json.dump(look(room, light), open(b + '.json', 'w')); env = dict(os.environ, RK3_GRID=os.path.join(W, f'grid{cell}'))
     env.setdefault('OMP_NUM_THREADS', '2'); subprocess.run([b + '.bin', b, str(rays), '01', *crop], check=True, env=env)
     im = None
     for g in '01':
@@ -78,7 +81,10 @@ def draw(room, W, light):
 for room in A:
     t = time.time(); D = os.path.join(OUT, room); SPOTS or os.makedirs(D, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as W:
-        if SPOTS: draw(room, W, True); continue
+        if SPOTS:
+            try: draw(room, W, True)
+            except subprocess.CalledProcessError: print(room, 'does not compile', flush=True)
+            continue
         im, w, c = draw(room, W, False); cv2.imwrite(os.path.join(D, 'floor.webp'), im, [cv2.IMWRITE_WEBP_QUALITY, 90])
         li, _, _ = draw(room, W, True); li = cv2.GaussianBlur(cv2.resize(li, (480, round(480 * li.shape[0] / li.shape[1])), interpolation=cv2.INTER_AREA).astype(np.float32), (0, 0), 7); cv2.imwrite(os.path.join(D, 'light.png'), np.clip(li / 178. * 255, 0, 255).astype(np.uint8))
         k = 1 / max(w[2], .45); json.dump({'at': c.get('at', [1.22, 5.62]), 'ground': round(w[0], 4), 'dir': [round(-w[1] * k, 3), round(-w[3] * k, 3)], 'ruler': 'thing' in c, 'rect': [-400, -c.get('top', 125), 2400, 1125 + c.get('top', 125)]}, open(os.path.join(D, 'floor.json'), 'w'))
