@@ -1,5 +1,5 @@
 """The Drowned Kingdom: three widths of a ship's sail, sewn, roped, painted with lime by the harbour fishers; it has lain under the sea since"""
-from lk import *
+from lk3 import *
 PAL = dict(ink=0x101a1e, fill=0xe9e6d2, red=0xf8744a, redt=0xffa27c, road=0xeeead6, text=0xf1edda, halo=0x142024, patch=0x1c2e31, pk=.55, hw=2.0, a1=.92, a2=.62, rose=0x142024, dark=True, wash=0x8fa79c)
 def land(s):
     l = L(s, 5); P = l.P
@@ -11,14 +11,14 @@ def land(s):
         for c in cs:
             c = c[:, 0].astype(float) / s.S + (s.x0, s.y0)
             if len(c) / s.S > 150: 
-                c = c[::max(1, int(5 * s.S))]; m = (c[:, 0] > s.x0 + 26) & (c[:, 0] < s.x0 + s.w - 26) & (c[:, 1] > s.y0 + 24) & (c[:, 1] < s.y0 + s.h_ - 30)
+                c = c[::max(1, int(5 * s.S))]; m = (c[:, 0] > s.x0 + 26) & (c[:, 0] < s.x0 + s.w - 26) & (c[:, 1] > s.y0 + 24) & (c[:, 1] < 826)
                 for q in np.split(np.arange(len(c)), np.nonzero(~m)[0]):
                     q = q[m[q]]
-                    if len(q) > 5: l.ln(c[q], 1.4 if i % 2 else 2.0, .30 if i % 2 else .42, .4)
+                    if len(q) > 5: l.ln(c[q], 1.4 if i % 2 else 2.0, .22 if i % 2 else .30, .4)
     # the surface, along the top: nothing of the kingdom stands above it but a cross
     waves(l, 60, 545, 172, 30, 3., 1, 2, 12); waves(l, 1058, 1540, 168, 30, 3., 1, 2, 12)
-    for x, y, q, fx in ((88, 262, 46, 1), (142, 270, 54, 1), (210, 262, 44, -1), (262, 268, 58, 1), (420, 262, 50, 1), (478, 268, 44, 1)): house(l, x, y + 4, q * 1.12, .8, fx)
-    tower(l, 352, 280, 40, 80, 66, .8)
+    house3(l, 446, 272, 62, -26, 1.0, sd=6); ruin3(l, 516, 278, 56, 24, sd=4); house3(l, 116, 274, 66, 26, 1.1, sd=3); house3(l, 214, 278, 56, -30, .8, kind='thatch', sd=8, chim=False); [l.ln(tr([(-.5, 0), (-.1, -.34), (.42, 0), (.72, -.24), (.70, .24), (.42, 0), (-.1, .34), (-.5, 0)], 484, 206, 11), 1.7)]
+    tower(l, 330, 280, 42, 84, 66, .8)
     church(l, 1226, 318, 106, .8)
     for x, y, h in ((1130, 316, 84), (1150, 318, 60), (1446, 316, 92), (1464, 318, 60), (62, 280, 70), (300, 286, 44), (520, 280, 66), (532, 283, 48)): l.cv([(x, y), (x - 7, y - h * .3), (x + 6, y - h * .6), (x - 3, y - h)], 3.2, .95); [l.cv([(x + (-3 if i % 2 else 3), y - h * (.15 + .14 * i)), (x + (-13 if i % 2 else 13), y - h * (.24 + .14 * i))], 2.2, .9) for i in range(5)]
     # the great bell where it came to rest, and how far it can be heard
@@ -27,9 +27,8 @@ def land(s):
     bell(l, 1488, 822, 124, .8, 10)
     l.ln([(1400, 834), (1440, 830), (1545, 836)], 2.2)
     # what swims over the drowned streets
-    t = np.linspace(0, 1, 60); c = np.c_[250 + 470 * t, 806 - 17 * np.sin(t * 10.5) - 8 * t]; t2 = np.gradient(c, axis=0); t2 /= np.hypot(*t2.T)[:, None]; n = np.c_[-t2[:, 1], t2[:, 0]]; w = 13. * np.sin(np.clip(t * 1.03 + .03, 0, 1) * np.pi) ** .55; o = np.vstack([c + n * w[:, None], (c - n * w[:, None])[::-1]]); l.form(o, 2.8, .7); l.hat(np.vstack([c + n * w[:, None], c[::-1]]), 70, 4.2, 1.2); [l.ln([c[i] - n[i] * w[i], c[i] - n[i] * (w[i] + 7) + t2[i] * 5], 1.6, .9) for i in range(5, 52, 2)]
-    l.cv([c[-1] + (0, -6), c[-1] + (16, -8), c[-1] + (30, 0), c[-1] + (14, 6), c[-1] + (2, 7)], 2.4); l.ln([c[-1] + (12, 0), c[-1] + (29, 0)], 1.6)
-    for x, y, q in ((1180, 806, 9), (1204, 812, 6), (880, 800, 8), (902, 808, 6), (1010, 812, 7)): l.form(tr(spline([(-1.6, 0), (-.4, -.6), (.8, 0), (-.4, .6)], 5, True), x, y, q), 1.6, .5); l.ln(tr([(-1.5, 0), (-2.4, -.6), (-2.3, .6), (-1.5, 0)], x, y, q), 1.6)
+    eel3(l, 236, 806, 480, 19)
+    for x, y, q in ((1180, 806, 9), (1204, 812, 6), (880, 800, 8), (902, 808, 6), (780, 800, 7), (1010, 812, 7)): l.form(tr(spline([(-1.6, 0), (-.4, -.6), (.8, 0), (-.4, .6)], 5, True), x, y, q), 1.6, .5); l.ln(tr([(-1.5, 0), (-2.4, -.6), (-2.3, .6), (-1.5, 0)], x, y, q), 1.6)
     return l
 def make(S):
     s = Sheet(4, 90, 1592, 836, S, 41); s.th = 5; s.side = hexc(0x1b2322)
@@ -61,12 +60,12 @@ def make(S):
     c0, c1, c2, c3 = map(hexc, (0x3a5856, 0x274043, 0x1a2c31, 0x5f7268)); t = sst(.34, .70, s.n(190, 41, 4)); col = mix(np.broadcast_to(c0, s.col.shape), c1, t * .9); col = mix(col, c2, np.clip(.95 * np.exp(-e / 70) * (.35 + s.n(80, 42, 3)) + .35 * sst(.55, .8, s.n(70, 43, 3)), 0, 1)); col = mix(col, c3, .30 * sst(.58, .82, s.n(48, 44, 3)))
     col = col * (.90 + .20 * weave[..., None]) * (1 + .16 * (s.n((90, 1.6), 45, 1) - .5) + .16 * (s.n((1.6, 90), 46, 1) - .5))[..., None]
     # tide marks: where the water stood and went down, salt left in a line
-    for k, (x, y, r) in enumerate(((1660, 980, 420), (1690, 1010, 560), (-60, 60, 330), (640, 1010, 190), (980, 40, 150))):
+    for k, (x, y, r) in enumerate(((1690, 990, 300), (-60, 60, 230), (640, 1030, 170), (980, 40, 120))):
         d = np.hypot(s.X - x, s.Y - y) + 90 * (s.n(110, 51 + k, 4) - .5) - r; g = s.n(9, 61 + k, 2); rimk = np.exp(-(d / 1.7) ** 2) * (.35 + .9 * g) + .5 * np.exp(-np.clip(-d, 0, 99) / 12) * (d < 0) * g; col = mix(col, hexc(0xc9cdbc), np.clip(rimk, 0, 1) * .55); col = mix(col, c2, .22 * (d < 0) * np.exp(-np.clip(-d, 0, 999) / 160))
     # verdigris run down from the grommets
     s.col = col
     s.ground = None
-    l = land(s); a, tn = l.P.a * quiet(s, .55), l.t * quiet(s, .55)
+    l = land(s); a, tn = l.P.a * quiet(s, .34), l.t * quiet(s, .34)
     # lime paint: it lies on top of the threads and has let go of the high ones
     wear = sst(.18, .62, s.n(30, 71, 3) + .22 * weave - .10 + .1 * s.n(3, 72, 1)); br = sst(.20, .55, .55 * s.n((26, 2.0), 73, 2) + .45 * weave); pa_ = np.clip(a * (.50 + .55 * wear) * (.72 + .34 * br), 0, 1); s.h += a * .55 * wear
     dp = blur(l.deep, 2 * S); s.col = s.col * (1 - .34 * sst(.50, .80, dp) + .16 * sst(.52, .34, dp))[..., None]; tn = np.clip(tn, 0, 1) * (.45 + .5 * br) * (.6 + .5 * wear); s.col = mix(s.col, hexc(0x8ea79c), np.clip(blur(tn, .5 * S) * .62, 0, .62)); s.col = mix(s.col, hexc(0xdadccb), np.clip(pa_ * .86, 0, 1))

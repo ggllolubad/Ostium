@@ -1,18 +1,18 @@
 """The White Silence: a reindeer's hide, scraped, frozen as stiff as a board; the hunters drew on it in soot and fat and sewed the shore with sinew"""
-from lk import *
+from lk3 import *
 PAL = dict(ink=0x14161b, fill=0xf6f6f2, red=0xb3111d, redt=0xa50f1a, road=0x15171c, text=0x14161b, halo=0xe6e9ea, patch=0xe9ecec, pk=.55, hw=2.2, a1=.88, a2=.6, wax=0xd9606a, rose=0xe9ecec)
 LIGHT = dict(amb=.46, fall=1900)
 LAY = dict(reach=1.8, soft=1.4)
 def land(s):
     l = L(s, 21, 1.12); r = rng(5)
     # the black star, its thin light; the ground bends under it
-    sx, sy = 262, 200; l.blk(outline([(sx + 50 * np.cos(a), sy + 50 * np.sin(a)) for a in np.linspace(0, 6.28, 40)[:-1]], .7, 6, 2))
+    sx, sy = 158, 200; l.blk(outline([(sx + 50 * np.cos(a), sy + 50 * np.sin(a)) for a in np.linspace(0, 6.28, 40)[:-1]], .7, 6, 2))
     for i in range(40): a = i / 40 * 6.283 + .04; q0, q1 = (58, 104 if i % 4 == 0 else 84 if i % 2 == 0 else 70); l.ln([(sx + np.cos(a) * q0, sy + np.sin(a) * q0), (sx + np.cos(a) * q1, sy + np.sin(a) * q1)], 2.2 if i % 2 == 0 else 1.5, .95, .2, .9)
     for x, y, w, h, sd in ((1090, 268, 60, 74, 3), (1186, 262, 78, 104, 4), (1296, 268, 66, 84, 6), (1392, 262, 86, 118, 7), (1482, 272, 56, 68, 8)): peak(l, x, y, w, h, sd)
     # the camp nobody left
-    tent(l, 420, 262, 78); tent(l, 494, 270, 62); [l.ln([(x, 272), (x, 244)], 2.) for x in (546, 566, 586)]; l.ln([(540, 246), (592, 246)], 2.); [l.ln([(x, 247), (x + 1, 258)], 2.4, 1, .2) for x in (550, 557, 572, 580)]
+    tent(l, 404, 262, 84); tent(l, 486, 270, 58); [l.ln([(x, 272), (x, 244)], 2.) for x in (546, 566, 586)]; l.ln([(540, 246), (592, 246)], 2.); [l.ln([(x, 247), (x + 1, 258)], 2.4, 1, .2) for x in (550, 557, 572, 580)]
     # her
-    bear(l, 1470, 832, 104); [l.cv([(x, 838 + (i % 2) * 5), (x + 16, 834 + (i % 2) * 5), (x + 34, 839 + (i % 2) * 5)], 1.8, .9) for i, x in enumerate(range(1392, 1556, 26))]
+    bear3(l, 1466, 832, 104); [l.cv([(x, 838 + (i % 2) * 5), (x + 16, 834 + (i % 2) * 5), (x + 34, 839 + (i % 2) * 5)], 1.8, .9) for i, x in enumerate(range(1392, 1556, 26))]
     # what the hunters followed: the herd going right, tracks that stop
     for i, (x, y, q) in enumerate(((560, 822, 40), (616, 812, 44), (672, 824, 42), (722, 814, 38), (846, 520, 36), (900, 510, 40), (1130, 700, 36), (352, 440, 36), (400, 452, 34))): deer(l, x, y, q, 1, .92)
     man(l, 470, 826, 40); man(l, 442, 830, 36); sledge(l, 1030, 818, 44); man(l, 1090, 820, 38, False)
@@ -23,7 +23,7 @@ def land(s):
         if w:
             for k in range(2): l.cv([(x - w * .5 + k * 24, y + k * 13), (x - w * .1 + k * 24, y - w * .11 + k * 13), (x + w * .2 + k * 24, y - w * .02 + k * 13), (x + w * .5 + k * 24, y + 3 + k * 13)], 2.0, .6)
     return l
-SEW = [[(26, 640), (70, 652), (112, 640), (160, 662), (214, 650)], [(1520, 116), (1536, 160), (1524, 214), (1546, 262), (1536, 318)]]
+SEW = [[(1520, 116), (1536, 160), (1524, 214), (1546, 262), (1536, 318)]]
 def make(S):
     s = Sheet(-10, 84, 1620, 906, S, 63); s.th = 5; s.side = hexc(0x8d8a80)
     # the whole skin: forelegs and hind legs still on it at the corners
@@ -31,7 +31,7 @@ def make(S):
     o = outline(o, 1.8, 7, 4); body = s.poly(o); e = s.edge(body); s.al = body
     # frozen stiff: slow heaves, and hard dents where it was carried folded
     h = 13 * s.n(330, 1, 3, .45) + 4. * s.n(120, 2, 2)
-    for k, (a, x, y, m) in enumerate(((68, 520, 500, 2.8), (-64, 1010, 480, -2.6), (84, 1330, 500, 2.2), (12, 800, 610, 1.8), (-18, 300, 640, 2.2))):
+    for k, (a, x, y, m) in enumerate(((68, 520, 500, 1.2), (-64, 1010, 480, -1.0), (84, 1500, 500, 2.2), (12, 800, 610, .8), (-18, 200, 700, 1.2))):
         t = np.radians(a); d = (s.X - x) * np.sin(t) - (s.Y - y) * np.cos(t) - 26 * (s.n(210, 11 + k, 3) - .5); g = (s.X - x) * np.cos(t) + (s.Y - y) * np.sin(t); w = np.exp(-(g / 330) ** 2); h += m * np.exp(-np.abs(d) / 20) * w * 1.6 + m * .30 * np.exp(-(d / 2.2) ** 2) * w
     # grain: pores in families, the net of fine lines skin has
     ca, cb, ci, _, _ = cells(s.X + 3 * s.n(12, 21, 2), s.Y + 3 * s.n(12, 22, 2), 4.6, 3.8, 5); net = np.clip((cb - ca) * 4, 0, 1); h += net * .26
@@ -59,7 +59,7 @@ def make(S):
     for x in range(150, 1500, 190): vein((x + r.uniform(-30, 30), 506), r.choice((-1, 1)) * r.uniform(1.0, 1.6), 190, 3.0, 2)
     col = mix(col, hexc(0x9aa3ae), np.clip(blur(V.a, 1.2 * S), 0, 1) * .38)
     col = col * (.95 + .05 * net)[..., None] * (1 - .25 * pore)[..., None] * (1 + .06 * (s.n(1.4, 46, 1) - .5))[..., None]
-    s.h = h.astype(F32); s.col = col.astype(F32); l = land(s); a = l.P.a * quiet(s, .55)
+    s.h = h.astype(F32); s.col = col.astype(F32); l = land(s); a = l.P.a * quiet(s, .32)
     # soot in fat: soft at the edge, thin where the finger lifted
     thin = .74 + .42 * s.n(24, 51, 3); grain = .82 + .30 * s.n(2.2, 52, 2); a = np.clip(a * thin * grain * (.8 + .2 * net), 0, 1); s.col = mix(s.col, hexc(0x8f9197), np.clip(blur(a, 2.4 * S) * .9, 0, 1) * .30); s.col = mix(s.col, hexc(0x16181c), a * .94)
     # the shore: sinew, over and under
@@ -83,15 +83,19 @@ def make(S):
     s.gl = np.clip(.35 * sst(.5, .75, s.n(80, 71, 3)) + .5 * rime, 0, 1); s.o = o; s.e = e
     return s
 def before(im, s, S):
-    """the hair side shows all round: clumps that stand out from under the rim, tips together, root dark"""
-    r = rng(5); o = s.o; ctr = np.array([800, 510.]); n_ = len(o); P = np.vstack([np.linspace(o[i], o[(i + 1) % n_], 4)[:-1] for i in range(n_)]); D = np.roll(P, -3, 0) - np.roll(P, 3, 0); N = np.c_[D[:, 1], -D[:, 0]]; N /= np.hypot(*N.T)[:, None]; N *= np.where(((P - ctr) * N).sum(1) > 0, 1, -1)[:, None]
-    im = np.ascontiguousarray(im.astype(F32)); sh = np.zeros(im.shape[:2], np.uint8); K = []
-    for row, (L0, step, off) in enumerate(((23, 3, 6), (17, 3, 4), (12, 2, 2))):
-        for i in range(0, len(P), step):
-            g = i * .11; lean = .55 * np.sin(g) + .35 * np.sin(g * 2.7 + row) + r.normal(0, .16); a = np.arctan2(*N[i][::-1]) + lean; d = np.array([np.cos(a), np.sin(a)]); m = np.array([-d[1], d[0]]); L_ = L0 * r.uniform(.7, 1.2); w = r.uniform(2.6, 4.4); q = P[i] - N[i] * off; b = m * r.uniform(-.22, .22) * L_; K.append((row, spline([q - m * w, q - m * w * .8 + d * L_ * .5 + b * .3, q + d * L_ + b, q + m * w * .8 + d * L_ * .5 + b * .3, q + m * w], 4), q, d * L_ + b, m * w, r.random()))
-    for _, p, *_ in K: cv2.fillPoly(sh, [np.round((p + OF + (4, 5)) * S * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
-    im *= (1 - blur(sh.astype(F32) / 255, 3 * S) * .75)[..., None]
-    for row, p, q, d, w, u in K:
-        lt = 1 / (1 + (np.hypot(*(q - (150, 130))) / 1900) ** 2) * .85 + .15; c = hexc((0x77766f, 0xa5a49c, 0xc9c9c3)[row]) * lt * (.80 + .35 * u); I = np.round((p + OF) * S * 16).astype(np.int32); cv2.fillPoly(im, [I], c.tolist(), cv2.LINE_AA, 4); cv2.polylines(im, [I], False, (.10, .095, .10), max(1, int(.8 * S)), cv2.LINE_AA, 4)
-        for k in (-.35, .3): cv2.polylines(im, [np.round((np.array([q + w * k, q + d * .5 + w * k * .7, q + d * .92]) + OF) * S * 16).astype(np.int32)], False, (c * (.62 if k > 0 else 1.22)).tolist(), max(1, int(.7 * S)), cv2.LINE_AA, 4)
+    """the hair side shows all round: long soft hair in tufts that all lie one way, down and to the right, their tips lost in the dark; ice clots some of them"""
+    r = rng(5); o = s.o; ctr = A(800, 510); n_ = len(o); P = np.vstack([np.linspace(o[i], o[(i + 1) % n_], 5)[:-1] for i in range(n_)]); D = np.roll(P, -4, 0) - np.roll(P, 4, 0); N = np.c_[D[:, 1], -D[:, 0]]; N /= np.maximum(np.hypot(*N.T), 1e-6)[:, None]; N *= np.where(((P - ctr) * N).sum(1) > 0, 1, -1)[:, None]
+    im = np.ascontiguousarray(im.astype(F32)); sh = np.zeros(im.shape[:2], np.uint8); T = []
+    for row, (L0, off) in enumerate(((30, 7), (23, 5), (15, 3))):
+        i = 0
+        while i < len(P):
+            fl = N[i] + A(.62, .46) * (.75 + .3 * np.sin(i * .03)); a = np.arctan2(fl[1], fl[0]) + r.normal(0, .10); L_ = L0 * r.uniform(.65, 1.2) * (.75 + .25 * abs(N[i] @ A(np.cos(a), np.sin(a)))); tip = P[i] - N[i] * off + (L_ + off) * A(np.cos(a), np.sin(a)) + r.normal(0, 1.6, 2); ic = r.random() < .10; u = r.uniform(.8, 1.12)
+            for k in range(7): b0 = P[(i + k - 3) % len(P)] - N[i] * off + r.normal(0, .8, 2); e = tip + (b0 - P[i]) * .22 + r.normal(0, 1.4, 2); m = (b0 + e) / 2 + A(-np.sin(a), np.cos(a)) * r.uniform(-1.5, 2.4); T.append((row, spline([b0, m, e], 5), u * r.uniform(.8, 1.15), ic))
+            i += r.integers(4, 8)
+    for _, p, _, _ in T: cv2.polylines(sh, [np.round((p + OF + (4, 6)) * S * 16).astype(np.int32)], False, 255, max(1, int(2.6 * S)), cv2.LINE_AA, 4)
+    im *= (1 - blur(sh.astype(F32) / 255, 3 * S) * .7)[..., None]
+    for row, p, u, ic in sorted(T, key=lambda q: q[0]):
+        lt = (1 / (1 + (np.hypot(*(p[0] - (150, 130))) / 1900) ** 2) * .85 + .15) * u; c = hexc((0x6f6d66, 0x9d9b93, 0xcbcac4)[row]) * lt; q = (p + OF) * S * 16
+        for k in range(3): z = q[len(q) * k // 4:len(q) * (k + 2) // 4 + 1]; cv2.polylines(im, [np.round(z).astype(np.int32)], False, (c * (1. - .26 * k)).tolist(), max(1, int((1.9 - .5 * k) * S)), cv2.LINE_AA, 4)
+        if ic: e = q[-3:]; cv2.polylines(im, [np.round(e).astype(np.int32)], False, (hexc(0xe6eff4) * lt).tolist(), max(1, int(2.6 * S)), cv2.LINE_AA, 4)
     return im

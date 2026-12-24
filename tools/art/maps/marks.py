@@ -28,6 +28,19 @@ for i in range(3):
 n = noise(512, 512, 60, 9, 4); n2 = noise(512, 512, (60, 4), 10, 2); d = np.hypot(xx - 256, yy - 256) / 256 + .20 * (n - .5); a = sst(.98, .52, d) * (.86 + .28 * (n2 - .5)); save(np.dstack([np.ones((N, N, 3), F32), cv2.resize(a, (N, N), interpolation=cv2.INTER_AREA)]), 'rub')
 # one long stroke of a flat brush, for words on a light map: full at the left, running dry at the right
 W_, H_ = 1600, 72; yy, xx = np.mgrid[0:H_, 0:W_].astype(F32); n = lambda c, sd, o=3: noise(W_, H_, c, sd, o); top = 7 + 7 * (n((120, 30), 51) - .5) + 4 * (n((14, 9), 52) - .5); bot = H_ - 7 + 7 * (n((150, 30), 53) - .5) + 4 * (n((14, 9), 54) - .5); a = sst(-1, 1.5, yy - top) * sst(-1, 1.5, bot - yy); hair = n((260, 2.4), 55, 2); lft = 16 + 26 * (n((40, 5), 56, 2) - .3); rgt = W_ - 20 - 60 * n((60, 3), 57, 2); a *= sst(-2, 3, xx - lft) * sst(-3, 5, rgt - xx); a *= 1 - .75 * sst(.60, .76, hair) * sst(W_ * .80, W_, xx); a *= .90 + .10 * n((90, 8), 58); save(np.dstack([np.ones((H_, W_, 3), F32), a]), 'stroke')
+# where the company stands: its lantern, lit. The only mark in its own colours, so that no world's ink and no red of a choice can be taken for it
+s = Sheet(0, 0, 100, 100, 5.12, 77); l = L(s, 9, .7); yy, xx = np.mgrid[0:512, 0:512].astype(F32) / 5.12; an = np.arctan2(yy - 50, xx - 50); d = np.hypot(xx - 50, yy - 50) + .9 * np.sin(an * 3 + 1) + .5 * np.sin(an * 5) + 1.4 * (noise(512, 512, 40, 81, 3) - .5)
+rim = sst(45.5, 44.5, d); disc = sst(39.6, 38.8, d); br = noise(512, 512, (70, 9), 82, 3) - .5; lit = np.clip(np.hypot(xx - 50, (yy - 53) * 1.05) / 40 + .22 * br, 0, 1)[..., None]
+C = lambda h: np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], F32) / 255
+col = C('fffbe2') * (1 - sst(.10, .42, lit)) + C('ffdf78') * sst(.10, .42, lit); col = col * (1 - sst(.45, .98, lit)) + C('f0a21e') * sst(.45, .98, lit)
+for q in ([(50, 24), (44, 17), (50, 10.5), (56, 17), (50, 24)],): l.cv(q, 3.2, 1)
+l.blk(np.array([(45.5, 22), (54.5, 22), (56, 27), (64, 35), (65, 39), (35, 39), (36, 35), (44, 27)])); l.blk(np.array([(33, 71), (67, 71), (70, 76), (70, 81), (30, 81), (30, 76)]))
+[l.ln([(x0, 38), (x1, 72)], w, 1, .9, .9) for x0, x1, w in ((37.5, 35.5, 4.4), (62.5, 64.5, 4.4))]; [l.ln([(q, 39), (q - (50 - q) * .15, 71)], 1.5, 1, .9, .9) for q in (44.5, 55.5)]; l.ln([(37, 46), (63, 46)], 1.5, 1, .9, .9)
+fl = spline([(50, 45), (55, 55), (55.5, 62), (50, 67), (44.5, 62), (45.5, 56), (50, 45)], 8); fm = np.zeros((512, 512), np.uint8); cv2.fillPoly(fm, [np.int32(fl * 5.12)], 255); fm = blur(fm.astype(F32) / 255, 1.2)[..., None]; col = col * (1 - fm) + C('e8620f') * fm; fm = np.zeros((512, 512), np.uint8); cv2.fillPoly(fm, [np.int32((fl * (.56, .60) + (22, 25.6)) * 5.12)], 255); fm = blur(fm.astype(F32) / 255, 1.2)[..., None]; col = col * (1 - fm) + C('fff6c8') * fm
+for k in range(9):
+    q = 2.62 + k * .485 + .05 * (k % 2)
+    if abs(np.sin(q)) < .93 or np.sin(q) < 0: l.ln([(50 + 30 * np.cos(q), 52 + 28 * np.sin(q)), (50 + (35.5 + k % 2) * np.cos(q), 52 + (33 + k % 2) * np.sin(q))], 1.8, .75, .2, .9)
+ink = np.clip(l.P.a, 0, 1)[..., None]; col = col * (1 - ink) + C('1a110a') * ink; col = col * disc[..., None] + C('1a110a') * (1 - disc[..., None]); o = np.dstack([col * rim[..., None], rim]); o = cv2.resize(o, (N, N), interpolation=cv2.INTER_AREA); al = o[..., 3:]; save(np.dstack([np.where(al > .004, o[..., :3] / np.maximum(al, .004), C('1a110a')), al]), 'here')
 T = sorted(os.listdir(D)); im = Image.new('RGB', (7 * 200, 3 * 200), (120, 40, 40))
 for i, f in enumerate(x for x in T if x.endswith('.webp')): q = Image.open(f'{D}/{f}').resize((196, 196)); im.paste(q, ((i % 7) * 200, (i // 7) * 200), q)
 im.save('/tmp/marks.jpg'); print(len(T))

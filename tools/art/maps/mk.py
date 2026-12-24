@@ -170,4 +170,13 @@ def hash(s): return zlib.crc32(s.encode())
 OF = np.array([40., -60.])      # a map is drawn on a sheet of the table from stage (-40, 60)
 def quiet(s, low=.55):
     """the land speaks at the rim and lowers its voice behind the rooms (columns x 150..1450, rows y 235..770)"""
-    dx = np.maximum(np.maximum(118 - s.X, s.X - 1492), 0) / 34; dy = np.maximum(np.maximum(262 - s.Y, s.Y - 762), 0) / 26; q = np.clip(np.hypot(dx, dy), 0, 1); return (low + (1 - low) * q * q * (3 - 2 * q)).astype(F32)
+    dx = np.maximum(np.maximum(118 - s.X, s.X - 1492), 0) / 34; dy = np.maximum(np.maximum(262 - s.Y, s.Y - 762), 0) / 26; q = np.clip(np.hypot(dx, dy), 0, 1); q = np.maximum(q, sst(1312, 1340, s.X) * sst(644, 676, s.Y)); return (low + (1 - low) * q * q * (3 - 2 * q)).astype(F32)
+
+def fld(s):
+    """1 where rooms and roads lie, 0 at the rim; it wanders and has no edge to see"""
+    if getattr(s, '_f', None) is None:
+        n = s.n(150, 901, 3) - .5; m = s.n(150, 902, 3) - .5; dx = np.maximum(np.maximum(190 + 70 * n - s.X, s.X - 1440 - 60 * m), 0) / 105; dy = np.maximum(np.maximum(286 + 30 * m - s.Y, s.Y - 748 - 30 * n), 0) / 66; s._f = (1 - sst(0, 1, np.hypot(dx, dy))).astype(F32)
+    return s._f
+def hold(s, a, k, r=60, mid=None):
+    """the stuff's own noise brought down to k of itself inside the room field; mid: what it settles to"""
+    m = blur(a, r * s.S) if mid is None else mid; f = (1 - (1 - k) * fld(s)); f = f[..., None] if np.ndim(a) == 3 else f; return m + (a - m) * f
