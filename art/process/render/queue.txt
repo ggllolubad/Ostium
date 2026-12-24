@@ -6,11 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd mfin_fig python3 tools/art/merchant/man.py final fig
-cmd mfin_table python3 tools/art/merchant/man.py final table
-cmd mfin_dress python3 tools/art/merchant/man.py final dress
-cmd mfin_still python3 art/abbey_mock/ink3/table_merchant.py still
-cmd mfin_arrive python3 art/abbey_mock/ink3/table_merchant.py arrive
-cmd mfin_things python3 art/abbey_mock/ink3/table_merchant.py things
-cmd mfin_things_room python3 art/abbey_mock/ink3/table_merchant.py things room
-cmd mfin_things_mid python3 art/abbey_mock/ink3/table_merchant.py things mid
+look gate day1
+cmd vials_d bash art/process/render/film.sh stills tests/vials_shot.gd vials_d 1920x1200
