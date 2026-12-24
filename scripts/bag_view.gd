@@ -678,7 +678,7 @@ func _tell(r: Rect2, name_: String, col: Color, lines: Array, fs := 18) -> void:
 	var w := 60.0
 	for q in all:
 		w = maxf(w, minf(390.0, _wide(q[0], q[1], q[2])))
-	var y := 7.0
+	var y := 11.0
 	for q in all:
 		var l := UiStyle.label(q[0], q[1], q[2], q[3])
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -686,13 +686,13 @@ func _tell(r: Rect2, name_: String, col: Color, lines: Array, fs := 18) -> void:
 		l.add_theme_constant_override("line_spacing", -3)
 		l.set_meta("no_flair", true)
 		box.add_child(l)
-		l.position = Vector2(14, y)
+		l.position = Vector2(22, y)
 		l.size = Vector2(w + 4.0, 10)
 		y += l.get_line_count() * (l.get_line_height() - 3.0) + 3.0
-	box.size = Vector2(w + 32.0, y + 7.0)
+	box.size = Vector2(w + 48.0, y + 13.0)
 	var p := Vector2(r.get_center().x - box.size.x * 0.5, r.position.y - box.size.y - 6.0)
 	if r.end.y < 440.0:                    # one of the company: on their own cloth, not over a companion
-		p = Vector2(r.get_center().x - box.size.x * 0.5, 446.0)
+		p = Vector2(r.get_center().x - box.size.x * 0.5, 416.0)
 	elif p.y < 96.0:                       # no room over it: beside it, on the side of the fire
 		p = Vector2(r.end.x + 8.0 if r.get_center().x < 800.0 else r.position.x - box.size.x - 8.0, clampf(r.get_center().y - box.size.y * 0.5, 96.0, 800.0))
 	box.position = Vector2(clampf(p.x, 8.0, 1592.0 - box.size.x), p.y).round()
@@ -1240,12 +1240,12 @@ func _say_change(q: Dictionary, ch: Array, lit: bool) -> void:
 	c.add_child(g)
 	var good := ch.filter(func(w): return w[3]).size()
 	if ch.is_empty() or ch.size() > 2:
-		var tx: String = "no change" if ch.is_empty() else ("better" if good == ch.size() else ("worse" if good == 0 else "better and worse"))
+		var tx: String = "no change" if ch.is_empty() else ("better" if good == ch.size() else ("worse" if good == 0 else "mixed"))
 		say(tx, mid - Vector2(0, 15), 20, UiStyle.font_it, SOFT if ch.is_empty() or (good > 0 and good < ch.size()) else (GOOD if good > 0 else RED), HORIZONTAL_ALIGNMENT_CENTER, c, 200.0)
 		return
 	for k in ch.size():
 		var w: Array = ch[k]
-		var tx := "%s  %s → %s" % [w[0], w[1], w[2]]
+		var tx := "%s  %s → %s" % [w[0], w[1], w[2]] if w[0] != "stress" else "stress  %s" % w[2]      # what it was stands in full where the thing is held over
 		var f := 20
 		while f > 17 and _wide(tx, f, UiStyle.font_sc) > 150.0:
 			f -= 1
@@ -1263,7 +1263,7 @@ func _say_all(q: Dictionary, h: Dictionary, ch: Array) -> void:
 		var goes: String = "back to %s" % first(Run.r.heroes[held.hero]) if held.hero >= 0 and Run.can_wear(Run.r.heroes[held.hero], q.it) else "into the satchel"
 		ls.append(["%s: %s" % [Abbey.item_name(q.it), goes], SOFT])
 	_tell(r, first(h), GILT, ls, 21)
-	_hint.position = Vector2(clampf(r.get_center().x - _hint.size.x * 0.5, 8.0, 1592.0 - _hint.size.x), r.position.y + 112.0).round()
+	_hint.position = Vector2(clampf(r.get_center().x - _hint.size.x * 0.5, 8.0, 1592.0 - _hint.size.x), r.position.y + 134.0).round()       # under the name of what lies there
 
 # ================================================================== mouse, keys, gamepad
 func _input(ev: InputEvent) -> void:
