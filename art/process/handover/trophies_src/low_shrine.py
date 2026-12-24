@@ -166,3 +166,10 @@ if __name__ == '__main__':
     elif a[0] == 'near': near(a[1], float(a[2]), len(a) > 3)
     elif a[0] == 'top_words': top_words(a[1], a[2], a[3])
     elif a[0] == 'near_words': near_words(a[1], a[2] == 'full', a[3])
+    elif a[0] == 'pages':      # <dir with lo_*.png, t_*.jpg, n_*.jpg> <pics>
+        d, p = a[1], a[2]; o = lambda f: Image.open(os.path.join(d, f)).convert('RGB')
+        for f, n in (('lo_1.png', '1_church'), ('lo_2.png', '2_door_chosen'), ('lo_2u.png', '2b_upper_door'), ('t_half.jpg', '3_whole_top'), ('n_half.jpg', '4_near_two_of_three'), ('n_full.jpg', '5_near_all_three'), ('lo_small.png', '7_small_screen_1280x800'), ('lo_wide.png', '8_wide_screen_21_9')): o(f).save(os.path.join(p, 'tro3_%s.jpg' % n), quality=93)
+        s = Image.new('RGB', (1600, 1000), (20, 16, 14)); W_ = Words(s)
+        for i, (st, t) in enumerate((('start', 'at the start'), ('full', 'all brought back'))):
+            x = 8 + i * 796; k = W_.k; c = o('lo_%s.png' % st).crop((400, 480, 1200, 1000)); W_.im.paste(c.resize((788 * k, 512 * k), Image.LANCZOS), (x * k, 40 * k)); c = o('t_%s.jpg' % st).crop((40, 140, 1570, 900)); W_.im.paste(c.resize((788 * k, 391 * k), Image.LANCZOS), (x * k, 600 * k)); W_.put(t, x + 394, 20, 24, 'sc')
+        W_.put('and leaning over it', 800, 575, 21, 'it'); save(W_.im, os.path.join(p, 'tro3_6_start_and_full.jpg'))
