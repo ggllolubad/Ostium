@@ -33,16 +33,31 @@ def cracked(b, m, put, fr=16., w=.05, seed=1, where=None, hot=('#ff7a1e', '#ffc6
 def body(f, lo, hi, res, crease=.35, k=1.0): m = sdf(f, lo, hi, res); m.T = m.V * k; m.crease = crease; return m
 def icicle(p, d, L, r, seed=1):
     q = rng(seed); t = np.linspace(0, 1, 9); d = A(d) / np.linalg.norm(d); return tube(A(p) + d * (t * L)[:, None] + q.normal(size=(9, 3)) * L * .010, r * (1 - t) ** .8 * (1 + .18 * np.sin(t * 21 + seed)) + .0004, 8)
+def crust(b, C, r, seed=1, th=.34, c=SNOW, crumbs=.5):
+    """frost or snow lying on something: C its middles, r how far each reaches. Thin, its edge broken, grain in it, no line round it (white balls with a line are popcorn)"""
+    from scipy.spatial import cKDTree
+    q = rng(seed); C = A(C, float).reshape(-1, 3); rr = np.broadcast_to(r, len(C)) * q.uniform(.62, 1.12, len(C)); R = float(np.max(rr)); o = np.argsort(C[:, 0] + .7 * C[:, 2]); M = []; ps = max(R * .17, .0013)
+    for i in range(0, len(C), 14):                 # a few at a time: a long slanting run would fill a great box
+        S, s = C[o[max(i - 2, 0):i + 14]], rr[o[max(i - 2, 0):i + 14]]; T = cKDTree(S); K = min(5, len(S))
+        def f(p):
+            v = p.reshape(-1, 3); j = T.query(v, K)[1].reshape(len(v), -1); e = (v[:, None] - S[j]) / np.stack([s[j] * 1.25, s[j] * th, s[j] * 1.1], -1); d = (np.linalg.norm(e, axis=2) - 1).min(1); return ((d + .42 * noise(v * (1.0 / R), seed) + .34 * noise(v * (2.6 / R), seed + 1) + .22 * noise(v * (6.5 / R), seed + 2) + .10) * R * th * .8).reshape(p.shape[:-1])
+        try: M.append(body(f, S.min(0) - (R * 1.5, R * th * 1.7, R * 1.5), S.max(0) + (R * 1.5, R * th * 1.7, R * 1.5), ps, crease=.1))
+        except ValueError: pass
+    if M: b.add(low(add(M).one()), 'sheet', *c, (0, 0, 0, .3), shine=.18, gloss=12, ink=0)
+    n = int(len(C) * crumbs * 2); G = [ball(k * 1.2, k * .8, k, 6, k * .3, 5).rot('y', q.random() * 180).move(*(C[i] + (np.cos(a) * w, -R * th * .15, np.sin(a) * w))) for i, a, w, k in zip(q.integers(0, len(C), n), q.random(n) * TAU, R * q.uniform(1.0, 1.7, n), R * q.uniform(.05, .13, n))]
+    if G: b.nofit.append(len(b.parts)); b.add(low(add(G)), 'sheet', *c, (0, 0, 0, .3), shine=.18, ink=0)
 def rime(b, P, r, seed=1, n=None, up_=1.0):
-    """hoar frost sitting on a line of points: a crust that runs together, its edge crumbled; no line in it (lines in snow are hairs)"""
-    q = rng(seed); P = A(P); P = np.concatenate([P] + [P + q.normal(size=P.shape) * r * (.7, .1, .7) for _ in range(2)]); lo, hi = P.min(0) - r * 2.4, P.max(0) + r * 2.4; rr = r * q.uniform(.45, 1.0, len(P)); f = lambda p: np.min([s_ell(p, c, (a * 1.25, a * .55 * up_, a * 1.1)) for c, a in zip(P, rr)], 0) + r * .30 * noise(p * (.9 / r), seed) + r * .16 * noise(p * (2.4 / r), seed + 1); b.add(low(body(f, lo, hi, max(r * .20, .0018))), 'sheet', *SNOW, (0, 0, 0, .3), shine=.25, gloss=14, ink=0)
+    """hoar frost along a line of points, sitting where they are"""
+    P = A(P); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); q = rng(seed); g = np.linspace(0, d[-1], max(3, int(d[-1] / (r * .7)))); C = np.stack([np.interp(g, d, P[:, i]) for i in range(3)], 1); crust(b, C + q.normal(size=C.shape) * r * (.3, .05, .3), r * 1.05, seed, .34 * up_)
 def wet(b, at, r, c='#5a7478', seed=1, **k):
     """water on the floor: the stone is seen through it, no line round it, one light"""
     n = len(b.parts); b.pool(at, r, c, seed, .04, **k); b.clear.append(n); b.body[n] = .34; b.parts[n][5].update(ink=0, shadow=False, shine=.8)
 def lantern(b, c=('#5e5648', '#38322a'), hot='#ffb84a'):
     """a small square lantern, upright, .06 wide; the caller lays it down"""
     b.glow(rbox(.034, .046, .034, .003).move(0, .032, 0), hot, 1.5, ink=0); b.iron(add([rbox(.056, .008, .056, .002).move(0, .004, 0), rbox(.056, .008, .056, .002).move(0, .062, 0), lathe([(.034, .066), (.012, .086), (.0060, .092), (.0001, .093)], 4, crease=.9).rot('y', 45)] + [box(x - .003, x + .003, .006, .062, z - .003, z + .003, .001) for x in (-.024, .024) for z in (-.024, .024)] + [box(-.0014, .0014, .006, .062, -.0215, -.0185, .0005), box(-.022, .022, .032, .035, -.0215, -.0185, .0005)] + [ringy((0, .100, 0), .0085, .0026, 'z', 14)]), .1, c, .4)
-def snow(b, at, r, h=.010, seed=1, n=26): b.grains([(at[0] - r[0] * .6, 0, at[1] - r[1] * .1), (at[0], 0, at[1] + r[1] * .12), (at[0] + r[0] * .6, 0, at[1])], (r[1] * .7, r[1], r[1] * .6), h, ('#f2f8fd', '#a8c0d6'), n, .0030, seed, 'sheet', .5)
+def snow(b, at, r, h=.010, seed=1, n=26):
+    """a drift on the floor: flat, its edge torn"""
+    q = rng(seed); m = max(int(9 * r[0] / r[1]), 12); a = q.random(m) * TAU; k = np.sqrt(q.random(m)); crust(b, np.stack([at[0] + np.cos(a) * k * r[0] * .82, 0 * a + h * .1, at[1] + np.sin(a) * k * r[1] * .75], 1), r[1] * .62, seed, h / r[1] * 1.3, crumbs=.9)
 def moss(b, P, r, seed=1, c=('#8a9c42', '#55682c')):
     q = rng(seed); P = A(P); rr = r * q.uniform(.6, 1.2, len(P)); f = lambda p: (np.min([s_ell(p, c_, (a, a * .55, a * .9)) for c_, a in zip(P, rr)], 0) + .0050 * noise(p * 60, 3) + .0034 * noise(p * 170, 5)) * .8; m = body(f, P.min(0) - r * 1.8, P.max(0) + r * 1.8, max(r * .13, .0022)); lo, hi = split(m, lambda v: noise(v * 34, 7) + .4 * noise(v * 90, 8)); [b.add(low(x), 'fur', *cc, (0, 0, 0), shine=.03, ink=i) for x, cc, i in ((lo, c, .7), (hi, (tone(c[0], .95, .72), tone(c[1], 1, .74)), .1)) if x is not None and len(x.F)]
 def toadstool(b, at, h, r, an=(0, 0), c=('#b98a4e', '#6e4a28'), seed=1):
