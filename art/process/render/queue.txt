@@ -6,9 +6,10 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd hw_du env FRAMES=80 HELD="fight w_notched_rapier - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_stormglass_blade - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_widowmaker - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_widowmaker bladedancer ossuary:49 foundry_floor:75;blow w_widowmaker - foundry_floor:75 thrust" bash art/process/render/film.sh stills tests/held_weapon_shot.gd hw_du 1920x1200
-cmd hw_el env FRAMES=80 HELD="fight w_ash_staff - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_drowned_sceptre - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_prism_rod - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_prism_rod accumulator ossuary:49 foundry_floor:75;blow w_ash_staff - foundry_floor:75 invoke" bash art/process/render/film.sh stills tests/held_weapon_shot.gd hw_el 1920x1200
-cmd hw_al env FRAMES=80 HELD="fight w_cracked_retort - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_brass_alembic - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_philosophers_still - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_philosophers_still plaguewright ossuary:49 foundry_floor:75;blow w_brass_alembic - foundry_floor:75 throw" bash art/process/render/film.sh stills tests/held_weapon_shot.gd hw_al 1920x1200
-cmd hw_or env FRAMES=80 HELD="fight w_bone_dice - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_seers_lens - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_astrolabe - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_astrolabe augur ossuary:49 foundry_floor:75;blow w_bone_dice - foundry_floor:75 turn_glass" bash art/process/render/film.sh stills tests/held_weapon_shot.gd hw_or 1920x1200
-cmd hw_hx env FRAMES=80 HELD="fight w_rag_poppet - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_coffin_nail - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_witch_skull - ossuary:49 silence_tundra:181 foundry_floor:75;fight w_witch_skull pactbound ossuary:49 foundry_floor:75;blow w_coffin_nail - foundry_floor:75 stab" bash art/process/render/film.sh stills tests/held_weapon_shot.gd hw_hx 1920x1200
-cmd hw_bw env FRAMES=100 HELD="blow w_gatebreaker - foundry_floor:75 overhead_heavy;blow w_gatebreaker - foundry_floor:75 wide_swing_heavy" bash art/process/render/film.sh stills tests/held_weapon_shot.gd hw_bw 1920x1200
+cmd l4_half python3 art/process/handover/trophies_src/low_shrine.py church /tmp/shots/l4_half low_half half 2.0
+cmd l4_start python3 art/process/handover/trophies_src/low_shrine.py church /tmp/shots/l4_start low_start start 2.0
+cmd l4_full python3 art/process/handover/trophies_src/low_shrine.py church /tmp/shots/l4_full low_full full 2.0
+cmd l5_half python3 art/process/handover/trophies_src/low_shrine.py top /tmp/shots/l5_half half 2.0
+cmd l5_start python3 art/process/handover/trophies_src/low_shrine.py top /tmp/shots/l5_start start 2.0
+cmd l5_full python3 art/process/handover/trophies_src/low_shrine.py top /tmp/shots/l5_full full 2.0
+cmd l5_near python3 art/process/handover/trophies_src/low_shrine.py near /tmp/shots/l5_near 2.0
