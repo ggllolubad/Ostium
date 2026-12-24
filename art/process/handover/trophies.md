@@ -14,9 +14,21 @@ old saves get (`scripts/run.gd` pays for `s.slain`; `scripts/abbey.gd` line 587 
 - "the trophies at the foot of the door block entry which feels illogical so i think we should find a different method. i  like the cubard the next best but it feels too disconnected".
 - So: nothing before a door, and the things must belong to their doors. Of the leaned-in view (tro_4, tro_5) he said nothing against it: kept.
 - 11:38: "i think the slots above the doors makes the most sense with how churches would store bones and such in stone slots but i also agree it's out of the way so idk i still want to see if you have some other ideas for how to store and present the trophies". So: relics in stone slots in the wall is the idea he believes in; the fault to cure is that they are out of the way. Not decided.
-- Second round in work: `pics/tro2_*.jpg`, source `trophies_src/church_ways2.py`.
 
-## Mockups (2026-12-24): `pics/tro_*.jpg`, sources `trophies_src/` (they import `inventory_src/invkit.py`)
+## Second round (2026-12-24, 12:38): `pics/tro2_*.jpg`, source `trophies_src/church_ways2.py`
+**Correction to round one:** the game lays a sheet over the church (x 112 to 972, y 702 to 988) and its button beside it (1010 to 1490, 736 to 812). My first pictures showed bare floor there. Whatever stands on that floor is hidden. Round two is drawn with a real shot of the screen (`UI` in the script; made by opening the church with ten doors open).
+How real churches did it: relics lay in a chest on a stone base; "foramina" shrines had round openings through which pilgrims touched the tomb; bases had places to kneel (thebecketstory.org.uk/pilgrimage/shrines); aumbries are cupboards let into the wall.
+| | How | Good | Bad |
+|---|---|---|---|
+| **tro2_1 over the doors (recommended)** | the gallery's front already had little arches: they become slots. Six hang right over the lower doors, nine lie at the feet of the upper doors on the outer side of the rail. **The chosen door's slot comes near by itself**, in its world's stone, where the sheet lists the three rulers today | stone slots as he likes them; in the middle of the picture; seen at every choice without a press; 60 to 65 px wide each | the near slot takes the place of the three small portraits of the rulers; the rail is a little higher |
+| tro2_2 beside the doors | three slots over one another in the wall by the jamb, breast height | nearest to a real wall of bones, within reach | only 40 cm of wall between two doors: things are 17 px; whose they are must be learnt (left half: on the left, right half: on the right) |
+| tro2_3 shrine in the nave | fifteen openings, nine over six, the shut door among them | largest of all, all at one glance, one walks up to it | stands where the sheet lies: the sheet would have to wait until a door is chosen; hides the Abbot's feet; again a thing apart from the doors, though both light up together |
+Thrown away: the crypt's stair (another room, seen by few), the altar's front (there is no altar; the sealed door has its place), a stone screen over the sealed door (compartments of 20 px, hides its crown), a camera that glides up to slots above the crowns (a press and a wait for what tro2_1 gives at once).
+**To build tro2_1:** gallery and slots into `room_church.py` (functions `front`, `cell`), the church baked anew; things as pictures laid in the slots by state (15 x 3, two states: there, outline), candle per slot; `slab` once for each world's stone; in `run_ui.show_hub` the rulers' list (from `rx` on) becomes the slab. Pressing it opens the leaned-in view (tro_4, tro_5), where a thing is turned.
+- Outlines are shown only at doors that are open. Draw again on GitHub: `cmd t_front python3 art/process/handover/trophies_src/church_ways2.py draw front /tmp/shots/t_front`, then `church_ways2.py pages front <dir> a.jpg b.jpg` with CHURCH_UI=<shot of the church>.
+- Trap: `plate` with a bevel closes small arches (use .003). A thing must stand at the front edge of its slot, or it seems to hang below it.
+
+## First round, mockups (2026-12-24): `pics/tro_*.jpg`, sources `trophies_src/` (they import `inventory_src/invkit.py`)
 Measured in the church picture (1600 x 1000): a door is about 110 px wide, its opening about 45; six below, nine on the gallery. Three things side by side at a door are 15 to 25 px each: seen as "something lies there", never as which thing. So near is for looking, far is for counting: the lit candle must carry it.
 | | Good | Bad |
 |---|---|---|
@@ -26,7 +38,7 @@ Measured in the church picture (1600 x 1000): a door is about 110 px wide, its o
 Leaned in (tro_4, tro_5): the threshold of that world in its own stone, a red cloth, tags on cords, an outline in the dust for what is missing, the candle at the right dark or lit. A thing pressed comes up and is turned (24 pictures round, see things_3d.md).
 Reviewer 10:53: leaned in A-, tro_2 B+, tro_1 and tro_3 B (the place itself, not a mend); mended (things half as large again, warm edge, missing ones as a pale outline, ledges on the parapet, candle upright). Waiting for Cole: questions in the bank note, repeated here: where; is it right that the things lie across the threshold; what old saves show (ruler known, date and company not).
 For the maker of the things: the barnacles cover letters on the bell's rim (rx_bell_below), and puddles (`b.nofit`) are left out here with `skip`.
-**Maker's recommendation: tro_2.**
+**Maker's recommendation then: tro_2 (Cole refused it).**
 - Clicking: the step and the door lie one over the other. The step needs its own spot (about 95 x 30 px, on a small screen 76 x 24): lift it, name it ("The Drowned Kingdom, two of three") and let the keys and the pad stop there.
 - Draw again on GitHub: `cmd mock_foot python3 art/process/handover/trophies_src/church_ways.py draw foot /tmp/shots/mock_foot` (over, pier alike), then `church_ways.py compose foot <dir> out.jpg`. Leaned in: `leaned.py out.jpg two|turn 2`, a minute here.
 - Trap: a thing a few px wide drawn by the pen at that size is a black blot. `small` draws it large and lays it in small.
