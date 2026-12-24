@@ -6,7 +6,7 @@ Guide: `art/party/rest/README.md` (rules, commands, one line per figure). Sheets
 
 | Figure | State (2026-12-24) | Grade |
 |---|---|---|
-| `bulwark`, `hexweaver`, `vessel` and their nine paths | the reviewer's lists of 08:35 and 09:27 are mended, finals on the branch | A- for eleven; `bulwark__last_bastion` B+ at 09:27, its hand on the mace drawn anew since, handed in again |
+| `bulwark`, `hexweaver`, `vessel` and their nine paths | the reviewer's lists of 08:35 and 09:27 are mended, finals on the branch | A- for all twelve |
 | `billman`, `__breaker`, `__hookman`, `__shieldmate`, `pursuivant`, `__arbalester`, `__inquisitor`, `__pyrewarden` | drawn new, finals and rig data on the branch, clips in `motions_soldier.py`; the reviewer's touch-ups made | A- for all eight |
 
 Nothing in the game loads `rest_*` yet. The camp (`spoils`) falls back to the standing figure while one is missing. The motions have been seen playing in the game (2026-12-24, `tests/rest_strip.gd`: still, breath, five moments of the gesture; on GitHub with `render 'look script tests/rest_strip.gd rest_<id> ...'`): no seam opens, no hand leaves what it holds; the Thornguard's chain and the Hearth's mantle were calmed.
