@@ -600,11 +600,11 @@ class Leaf:
 			for i in N + 1:
 				e = maxf(e, X[i] * s)
 			if e > 0.01:
-				var x := g + d * s * e * w
-				var o := x + d * s * (20.0 + 120.0 * tall)
+				var x: float = g + d * s * e * w
+				var o: float = x + d * s * (20.0 + 120.0 * tall)
 				var dark := Color(0.05, 0.03, 0.02, 0.42 * minf(1.0, tall * 2.0))
 				var none := Color(dark, 0.0)
-				var lim := g + d * s * (w if s > 0 else w2)
+				var lim: float = g + d * s * (w if s > 0 else w2)
 				o = clampf(o, minf(g, lim), maxf(g, lim))
 				draw_polygon(PackedVector2Array([Vector2(g, y0), Vector2(x, y0), Vector2(x, y1), Vector2(g, y1)]), PackedColorArray([dark, dark, dark, dark]))
 				draw_polygon(PackedVector2Array([Vector2(x, y0), Vector2(o, y0), Vector2(o, y1), Vector2(x, y1)]), PackedColorArray([dark, none, none, dark]))

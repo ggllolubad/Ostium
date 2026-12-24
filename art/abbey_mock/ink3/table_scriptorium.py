@@ -219,7 +219,7 @@ def tongue(k, how):
     """the index: a leather tongue glued under its leaf. r: not yet turned to; on: the part that lies open, its tongue drawn out and gilt; l: turned past, at the left"""
     b = kit.B(); t = LAY['tabs']; y, h = t['y'][k], t['h']; left = how == 'l'; w = t['on'] if how == 'on' else t['w'] - 3 * (k % 2); x = BK['x0'] if left else BK['x1']; d = -1 if left else 1; j = 7 if how != 'on' else 9
     q = P((x - d * 14, y + 2), (x + d * (w - 16), y), (x + d * (w - 4), y + 7), (x + d * w, y + h * .5), (x + d * (w - 4), y + h - 7), (x + d * (w - 16), y + h), (x - d * 14, y + h - 2)); o = tk.ragged(q, .010, .0007, 11 + k); e0 = q[0][0]; L = ('#5a3a28', '#3a2418') if how != 'on' else ('#74281c', '#451510')
-    n0 = .036 if how != 'on' else .050; r_ = lambda a, c: n0 - .55 * np.clip(np.abs(a - at(x, y)[0]) - .010, 0, None) * .30 + .0006 * np.sin(c * 90 + k); b.add(tk.sheet(o, 0.0, .0028, r_, .009, 7 + k, .0010), 'leather', *L, shine=.26)
+    n0 = .036 if how != 'on' else .050; r_ = lambda a, c: n0 - .55 * np.clip(np.abs(a - at(x, y)[0]) - .010, 0, None) * .30 + .0006 * np.sin(c * 90 + k); b.add(tk.sheet(o, 0.0, .0028, r_, .009, 7 + k, .0010), 'leather', *L, shine=.05)
     m = P((x + d * 6, y + j), (x + d * (w - 17), y + j - 1), (x + d * (w - 10), y + h * .5), (x + d * (w - 17), y + h - j + 1), (x + d * 6, y + h - j)); c = np.concatenate([np.linspace(m[i], m[i + 1], 8) for i in range(4)]); ln = np.stack([c[:, 0], r_(c[:, 0], c[:, 1]) + .0030, c[:, 1]], 1)
     b.add(tube(ln, .0010, 5), 'brass' if how == 'on' else 'plain', '#c89a48' if how == 'on' else '#a5683c', '#7a5a28', (-.2,) if how == 'on' else (0, 0, 0), ink=.15, shine=.5); return b
 
@@ -227,7 +227,7 @@ def tongue(k, how):
 def album():
     """the Album, shut: morocco gone brown at the edges, gilt corners and a clasp, its ribbon hanging out"""
     b = kit.B(); x, y, w, h = LAY['album']['rect']; q = P((x, y + h), (x + w, y)); x0, z0, x1, z1 = q[0, 0], q[0, 1], q[1, 0], q[1, 1]; t = .046; LE = ('#5c2a1c', '#401a12'); sp = .012
-    b.add(add([box(x0, x1, 0, .005, z0, z1, .002, (8, 1, 10), .0006, 3, long='z'), box(x0 + .001, x1, t - .006, t, z0, z1, .0032, (10, 1, 12), .0008, 4, long='z')]), 'leather', *LE, shine=.10)
+    b.add(add([box(x0, x1, 0, .005, z0, z1, .002, (8, 1, 10), .0006, 3, long='z'), box(x0 + .001, x1, t - .006, t, z0, z1, .0032, (10, 1, 12), .0008, 4, long='z')]), 'leather', *LE, shine=.04)
     b.add(add([box(x0 + .012, x1 - .0055 - .0006 * k, .005 + .0058 * k, .0105 + .0058 * k, z0 + .005 + .0004 * (k % 3), z1 - .005, .0012, (1, 1, 8), .0005, 20 + k) for k in range(6)]), 'hide', '#b3a278', '#8a7850', ink=.45)
     b.add(grid(lambda u, v: (x0 + .010 - .0135 * np.sin(u * np.pi) ** .7, .001 + (t - .002) * u, z0 + (z1 - z0) * v), 12, 24).one(), 'leather', *LE, shine=.14); b.add(add([tube([(x0 + .012 - .0165 * np.sin(u * np.pi) ** .7, .001 + (t - .001) * u, z0 + (z1 - z0) * v) for u in np.linspace(.12, 1, 10)], .0030, 6) for v in (.13, .37, .63, .87)]), 'leather', *LE, shine=.16)
     f = lambda a, c: (x0 + sp + (x1 - x0 - sp) * a, t + .0006, z0 + (z1 - z0) * c); R_ = lambda e: [f(e, e * .8), f(1 - e, e * .8), f(1 - e, 1 - e * .8), f(e, 1 - e * .8)]
@@ -266,7 +266,7 @@ def stand(S):
     pr.wood(S, box(x - h - .006, x + h + .006, y - .012, y, z - .010, z + SDP, .004, (8, 1, 6), .0018, 9), ('#74523a', '#523925'), .3, worn=.12)
 def dish(level):
     """pewter, dented; your ostia"""
-    b = kit.B(); f, y = _lvl(); c = (f[0], y + .001, f[2] + SDP * .48); b.steel(lathe([(.0001, .003), (.056, .003), (.070, .008), (.086, .011), (.090, .010), (.088, .007), (.070, .002), (.0001, 0)], 44, wear=.0012, seed=8).move(*c), .06, ('#8b8f98', '#5e5a55'), ham=9); tk.heap(b, c[0], c[1] + .003, c[2], HEAPS[level], .050 + .010 * min(1, level / 8), 7, .0180, .006); b.lies = 'stand'; return b
+    b = kit.B(); f, y = _lvl(); c = (f[0], y + .001, f[2] + SDP * .48); b.add(lathe([(.0001, .003), (.052, .003), (.060, .006), (.0655, .0125), (.068, .0140), (.086, .0150), (.0895, .0165), (.0915, .0150), (.090, .012), (.070, .008), (.058, .001), (.0001, 0)], 56, wear=.0008, seed=8, crease=.35).move(*c), 'iron', '#8d8f92', '#6b655c', (-.5, 30, .10), shine=.25, gloss=8); tk.heap(b, c[0], c[1] + .003, c[2], HEAPS[level], .050 + .010 * min(1, level / 8), 7, .0180, .006); b.lies = 'stand'; return b
 
 
 def till(level):
