@@ -1,7 +1,7 @@
 """Relics made by hand (2026-12-23): of iron, leather, wood, rope, rush; and the six small flasks the Alchemist brews (no icon: from their cards). See README.md."""
 from kit import *
 from relics import curl, frayed, arc, TAU, shell_of, pot, BRZ
-from supplies import part, sprig, up
+from supplies import part, sprig, up, sit
 from relics_wild import surfy
 
 LT, LT2, CRD = ('#7e4e2a', '#4c2c16'), ('#94592f', '#5a3218'), ('#a08a58', '#6e5c38')
@@ -169,11 +169,12 @@ def _(b):
 def stopped(b, r, y, h, c=('#b48c54', '#7a5a34'), seed=1): b.bone(lathe([(r * .86, y - .004), (r * .95, y + h * .3), (r * 1.10, y + h * .85), (r * .95, y + h), (.0001, y + h * 1.02)], 16, wear=.0008, seed=seed), c)
 
 
-@model('fl_brinejar', stands=True, size=.98)
+@model('fl_brinejar', stands=True, lean=22)
 def _(b):
-    c = ('#c4b492', '#8a7a5a'); b.stone(pot([(.0001, 0), (.034, 0), (.038, .004), (.050, .026), (.050, .044), (.040, .058), (.034, .062), (.036, .066)], .0010, 4, 46), c, shine=.5, gloss=14); m = grid(lambda u, v: (np.cos(u * TAU) * (.0385 * v + .0085 * np.clip(v - .82, 0, 1) / .18 * (1 + .30 * np.sin(u * TAU * 8))), .0745 - .016 * np.clip(v - .80, 0, 1) / .20 * (1 + .15 * np.sin(u * TAU * 8 + 1)) + .0014 * np.sin(v * 5), np.sin(u * TAU) * (.0385 * v + .0085 * np.clip(v - .82, 0, 1) / .18 * (1 + .30 * np.sin(u * TAU * 8)))), 80, 20, wrapu=True); b.wax(thick(m, .0022), '#3c6e74', 9, 0, shine=.5, gloss=16); b.cord(add([ringy((0, .0625, 0), .0405, .0028, 'y', 40), curl([(.004, .063, -.041), (.012, .050, -.052), (.006, .040, -.056)], .0024), curl([(.004, .063, -.041), (-.006, .052, -.051), (-.012, .044, -.053)], .0024)]), CRD)
-    # it weeps: a run of brine down the side and salt where it dried; a wave painted round it
-    q = lambda a, y: (lambda r: (np.sin(a) * r, y, -np.cos(a) * r))(np.interp(y, [.004, .026, .044, .058], [.0385, .0508, .0508, .0408])); b.paint(tube(smooth_path(A([q(a, .032 + .0045 * np.sin(a * 6)) for a in np.linspace(-1.7, 1.7, 40)]), 2), .0016, 5), '#2f5d6c', ink=0); b.add(add([curl([q(.75, .056), q(.80, .040), q(.76, .020), q(.78, .008)], .0026, .0036, 8), ball(.020, .0012, .010, 18).move(.030, .0009, -.044)]), 'glass', '#7fb6bd', None, (.12,), shine=2.2, gloss=30, ink=.5); r = rng(2); b.add(add([rbox(e, e, e, .0008).rot('y', r.random() * 90).move(x, e / 2, z) for x, z, e in ((.056, -.040, .0090), (.004, -.062, .0075))]), 'sheet', '#eef0ee', '#b9c4c8', (0, 0, 0, .1), shine=.7)
+    """sea water kept in a green glass jar: weed and a shell in it, a waxed cloth tied over its mouth, salt dried on its shoulder and the brine still weeping out"""
+    b.add(lathe([(.0001, .005), (.036, .005), (.0445, .020), (.0455, .044), (.0001, .044)], 44), 'glass', '#3f8a8e', None, (.16,), shine=.5, gloss=22, ink=.3); b.weed([(-.018, .008, -.040), (-.022, .022, -.0445), (-.012, .034, -.0455), (-.016, .044, -.0440)], .0075, 3, ('#7a9a4a', '#4a6430')); b.weed([(.004, .008, -.042), (.010, .020, -.0455), (.006, .032, -.0460)], .0060, 5, ('#7a9a4a', '#4a6430')); b.bone(add([lathe([(.0001, .0085), (.0070, .0050), (.0088, .0010), (.0060, 0)], 14).rot('x', -80).move(.022, .017, -.0385)]), ('#ecdcc0', '#a8906c')); b.glass(pot([(.0001, 0), (.036, 0), (.0420, .004), (.0500, .022), (.0505, .044), (.0430, .060), (.0365, .066), (.0365, .074)], .0004, 4, 52), '#a4d0c0', .16)
+    cl = ('#d9cba4', '#988a64'); n = 9; fo = lambda u, v: .0036 * np.sin(u * TAU * n) * np.clip((v - .62) / .3, 0, 1) + .0014 * np.sin(u * TAU * 4 + 2) * np.clip((v - .62) / .3, 0, 1); g = grid(lambda u, v: (np.cos(u * TAU) * (np.interp(v, [0, .70, .80, 1], [0, .0375, .0392, .0520]) + fo(u, v)), np.interp(v, [0, .55, .70, .80, 1], [.0800, .0795, .0765, .0690, .0555]) + .0016 * np.sin(u * TAU * 2 + v * 9) * v * (v < .7) + .0030 * np.sin(u * TAU * n + 1.5) * np.clip((v - .8) / .2, 0, 1), np.sin(u * TAU) * (np.interp(v, [0, .70, .80, 1], [0, .0375, .0392, .0520]) + fo(u, v))), 108, 30, wrapu=True); g.T = g.V[:, [0, 2, 1]].copy(); a, w = split(g, lambda v: np.hypot(v[:, 0] + .006, v[:, 2] - .004) - .024 - .006 * noise(v * 70, 3)); b.cloth(w, cl, 900, .3); b.cloth(a, (tone(cl[0], 1.1, .84), tone(cl[1], 1.1, .8)), 900, .3, ink=.12); b.paint(add([curl([(x0, .0800, z0), ((x0 + x1) / 2 + .003, .0808, (z0 + z1) / 2), (x1, .0790, z1)], .0008, .0003, 4) for x0, z0, x1, z1 in ((-.004, .002, -.028, .012), (.002, -.004, .022, -.022), (.000, .006, .010, .030), (-.006, -.004, -.018, -.026))]), '#7a6a44', ink=0)
+    b.cord(add([ringy((0, .0690 + .0036 * k, 0), .0410, .0026, 'y', 46) for k in range(2)] + [ball(.0056, n=10).move(.006, .070, -.0425), curl([(.006, .070, -.0425), (.018, .056, -.054), (.014, .040, -.0560)], .0024, .0020), curl([(.006, .070, -.0425), (-.004, .058, -.0545), (-.010, .046, -.0545)], .0024, .0020)]), ('#b89858', '#7a6236')); r = lambda a, y: (np.sin(a) * np.interp(y, [.004, .022, .044, .060], [.0428, .0508, .0513, .0440]), y, -np.cos(a) * np.interp(y, [.004, .022, .044, .060], [.0428, .0508, .0513, .0440])); b.paint(add([tube([r(-.62, .056), r(-.66, .040), r(-.58, .020)], [.0004, .0018, .0008], 6), tube([r(-.50, .050), r(-.52, .038)], [.0004, .0011], 5)]), '#f2fffa', ink=0); b.add(add([ball(.0040 * k, .0022 * k, .0030 * k, 8, .001, j).move(*r(a, y)) for j, (a, y, k) in enumerate(((.75, .054, 1), (.86, .049, .8), (.66, .048, .7), (.94, .056, .8)))]), 'sheet', '#f6f8f8', '#c8d4d8', (0, 0, 0, .1), shine=.3, ink=.2); b.pool((.038, -.052), (.017, .008), '#3c7478', 5, .08)
 
 
 @model('fl_draught', stands=True, size=.96)
@@ -204,12 +205,18 @@ def _(b):
     b.add(add(L), 'plain', '#5f7a3a', '#3b4c22', (0, 0, .4), shine=.15); b.add(add(F), 'sheet', '#ece6ee', '#b7a8c4', (0, 0, .2, .4), shine=.1, ink=.7); b.paint(add(Y), '#d8b23a', ink=.2)
 
 
-@model('fl_haste', turn=22, size=1.0)
+@model('fl_haste', turn=18)
 def _(b):
-    """quicksilver: a thick little flask on its side, unstopped, the bright metal run out in beads"""
-    y = .024; M = ('#c4cad4', '#6e7684'); b.add(sdf(lambda p: np.maximum(s_ell(p, (-.030, y, 0), (.0295, .0205, .0265)), p[..., 1] - y - .001), (-.062, 0, -.03), (.004, y + .004, .03), .0022), 'iron', *M, (0, 40, .3), shine=2.4, gloss=30); b.glass(turned([(.0001, -.064), (.016, -.062), (.0245, -.050), (.0260, -.034), (.0215, -.012), (.0110, .002), (.0092, .010), (.0092, .030), (.0125, .032), (.0125, .037), (.0092, .038)], y, 34).scale(1, .96, 1), '#9fb0b4'); r = lambda x, z, k, h=.62: ball(k, k * h, k, 18).move(x, k * h * .92, z)
-    tr = sdf(lambda p: smin(smin(s_ell(p, (.060, .0030, -.004), (.018, .0060, .012)), s_ell(p, (.080, .0028, -.016), (.013, .0055, .0095)), .010), s_cap(p, (.034, .0165, 0), (.050, .0030, -.002), .0040, .0048), .008), (.02, .0001, -.034), (.10, .026, .016), .0016); b.iron(tr, 0, M, .5, shine=2.6, gloss=30); b.iron(add([r(.106, -.034, .0100), r(.088, -.046, .0072), r(.114, -.010, .0080), r(.062, -.036, .0086)]), 0, M, .5, shine=2.6, gloss=30)
-    b.bone(turned([(.0001, 0), (.0096, .0005), (.0112, .012), (.0120, .020), (.0001, .021)], .0118, 16, wear=.0008).rot('y', 62).move(.020, 0, -.050), ('#b48c54', '#7a5a34')); b.leather(add([ringy((.016, y * .97, 0), .0104, .0022, 'x', 22), ringy((.021, y * .97, 0), .0104, .0022, 'x', 22)]), LT)
+    """quicksilver: a thick green-glass flask on its side, unstopped; the metal in it is a mirror, bright above and black below, and it has run out into beads"""
+    y = .0265; M = ('#f2f6fc', '#aab4c4'); K = ('#39414f', '#1c212b')
+    def merc(m, h, up=.55):                     # a mirror in a dark room: a white top, a hard dark horizon, a pale foot
+        top, rest = split(m, lambda v: h * up + h * .10 * np.sin(v[:, 0] * 120) - v[:, 1]); low, mid = split(rest, lambda v: v[:, 1] - h * .20) if rest is not None else (None, None)
+        for q, c, i in ((top, M, .8), (mid, K, .15), (low, ('#a4b0c2', '#6a7486'), .5)):
+            if q is not None: b.steel(q, 0, c, shine=2.0, gloss=26, ink=i)
+    merc(sdf(lambda p: np.maximum(s_ell(p, (-.034, y, 0), (.0325, .0225, .0300)), p[..., 1] - y - .003), (-.070, 0, -.034), (.004, y + .006, .034), .0020), .031, .80); b.glass(turned([(.0001, -.072), (.018, -.070), (.0280, -.057), (.0300, -.038), (.0250, -.014), (.0128, .002), (.0104, .010), (.0104, .030), (.0142, .032), (.0142, .038), (.0104, .040)], y, 42).scale(1, .96, 1), '#8fc4a4', .24); q = rng(3)
+    merc(sdf(lambda p: smin(smin(smin(s_ell(p, (.064, .0040, -.004), (.021, .0085, .014)), s_ell(p, (.086, .0036, -.018), (.015, .0078, .011)), .010), s_cap(p, (.034, .0190, 0), (.052, .0040, -.002), .0046, .0056), .008), s_ell(p, (.066, .0034, -.022), (.010, .0066, .008)), .008), (.02, .0001, -.040), (.108, .030, .018), .0016), .0115)
+    for x, z, r in ((.110, -.036, .0095), (.092, -.048, .0070), (.120, -.012, .0080), (.066, -.044, .0082), (.104, .008, .0056), (.128, -.028, .0048)): merc(ball(r, r * .72, r, 26).move(x, r * .66, z), r * 1.40)
+    b.bone(turned([(.0001, 0), (.0104, .0005), (.0122, .013), (.0132, .022), (.0001, .023)], .0130, 18, wear=.0008).rot('y', 62).move(.016, 0, -.056), ('#c2955c', '#80603a')); b.leather(add([ringy((.0165 + .005 * k, y * .97, 0), .0118, .0024, 'x', 24) for k in range(2)]), LT); W = lambda a0, x0, x1, r_, rr: b.paint(tube(np.array([(x0 + (x1 - x0) * s, y + np.cos(a0) * rr * .96, -np.sin(a0) * rr) for s in np.linspace(0, 1, 9)]), np.sin(np.linspace(.1, 3.04, 9)) * r_, 5), '#f6fffa', ink=0); W(.55, -.054, -.026, .0019, .0302)
 
 
 @model('fl_simple', stands=True, size=.98)

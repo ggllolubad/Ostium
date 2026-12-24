@@ -182,13 +182,11 @@ def bottle(b, at=(0, 0, 0), h=.112, r=.0265, liquid='#8e1f1c', full=.62, lie=Non
         m.move(*at)
 
 
-def roll(b, at=(0, 0, 0), an=0, r=.031, L=.052, seed=1, k=1.0):
-    """a linen bandage rolled up, standing on its edge so that its spiral looks up; the loose end trails out"""
-    n = 200; a = np.linspace(0, 5.3 * TAU, n); rr = .0022 + (r - .0022) * (a / a[-1]) ** .9; a1 = a - a[-1] - 1.75; P = np.stack([np.cos(a1) * rr, np.sin(a1) * rr], 1)
-    U = np.linspace(-L / 2, L / 2, 7); g = np.array([[(p[0], p[1], u + (.0010 * np.sin(i * .21) if abs(u) > L * .49 else 0)) for u in U] for i, p in enumerate(P)]); m = grid(lambda u, v: tuple(np.moveaxis(g[(u * (n - 1)).round().astype(int), (v * 6).round().astype(int)], -1, 0)), n, 7); core = lathe([(.0001, -L * .47), (r * .97, -L * .47), (r * .97, L * .47), (.0001, L * .47)], 30).rot('x', 90)
-    f = grid(lambda u, v: (P[-1, 0] + u * .044, -r + .0022 + .0030 * np.sin(u * 7) * u + (1 - np.minimum(u * 3, 1)) ** 2 * (P[-1, 1] + r), (v - .5) * L * (1 + .06 * np.sin(u * 5))), 18, 5); g_ = lambda m: m.rot('x', 90).scale(k).rot('y', an).move(at[0], at[1] + L * k / 2, at[2])
-    b.add(g_(thick(m, .0013)), 'sheet', '#e8dec2', '#b8aa86', (0, 0, 0, .4), shine=.05); b.add(g_(core), 'sheet', '#7c7058', '#5c523e', (0, 0, 0, .3), shine=.02, ink=.3); b.add(g_(thick(f, .0014)), 'sheet', '#e8dec2', '#b8aa86', (0, 0, 0, .4), shine=.05)
-    b.cord(g_(add([tube([(np.cos(a_) * (r + .0014), np.sin(a_) * (r + .0014), .004 + .0008 * np.sin(a_ * 3)) for a_ in np.linspace(0, TAU, 30)], .0018, 6), ball(.0040, .0034, .0040, 9).move(.006, r + .002, .003), tube([(.006, r + .002, .003), (.016, r * .96 + .004, -.006), (.024, r * .74 + .002, -.010)], .0016, 5)])), ('#a08a50', '#6a5830'))
+def roll(b, at=(0, 0, 0), an=0, r=.037, L=.040, seed=1, k=1.0):
+    """a linen bandage rolled up by hand, standing on its edge: off-white, its turns loose enough to see between, the last one come away and trailing over the table"""
+    c = ('#fbf6e8', '#d6ccb4'); q = rng(seed); g_ = lambda m: m.rot('y', an).scale(k).move(*at); n = 190; T = 3.7; a = np.linspace(0, T * TAU, n); rr = .0050 + (r - .0050) * (a / a[-1]) ** .92 + .0009 * np.sin(a * 2.7 + seed) * (a / a[-1]); a = a - a[-1] - .5; X, Z = np.cos(a) * rr, np.sin(a) * rr; tt = np.linspace(0, 1, 40)[1:]; e, d = A((X[-1], Z[-1])), A((X[-1] - X[-4], Z[-1] - Z[-4])); d /= np.linalg.norm(d); tail = np.stack([e[0] + d[0] * .060 * tt + .012 * tt ** 2, e[1] + d[1] * .060 * tt * (1 - .5 * tt)], 1); X, Z = np.concatenate([X, tail[:, 0]]), np.concatenate([Z, tail[:, 1]]); N = len(X); fall = np.concatenate([np.zeros(n), np.clip(tt * 1.7, 0, 1)]); dx, dz = np.gradient(X), np.gradient(Z); l = np.hypot(dx, dz); nx, nz = -dz / l, dx / l; U = np.linspace(0, 1, 9); up_ = L * (1 + .02 * np.sin(np.arange(N) * .13 + seed))
+    g = np.array([[(X[i] + nx[i] * np.sin(fall[i] * np.pi / 2) * u * L * .96, u * up_[i] * np.cos(fall[i] * np.pi / 2) + .0016 + .0022 * np.sin(i * .5) * fall[i] * (u + .3), Z[i] + nz[i] * np.sin(fall[i] * np.pi / 2) * u * L * .96) for u in U] for i in range(N)]); m = grid(lambda u, v: tuple(np.moveaxis(g[(u * (N - 1)).round().astype(int), (v * 8).round().astype(int)], -1, 0)), N, 9); m.T = np.stack([np.repeat(np.arange(N) * .0016, 9), np.tile(U * L, N), 0 * np.repeat(X, 9)], 1); m.V[:, 1] = np.maximum(m.V[:, 1], .0006); b.cloth(g_(thick(m, .0017)), c, 1100, .06, ink=.75); b.add(g_(lathe([(.0001, L * .30), (r * .93, L * .34)], 30)), 'sheet', '#8c8068', '#6a604c', (0, 0, 0, .3), shine=.02, ink=0)
+    b.cloth(g_(add([tube([(e[0] + d[0] * .060 + .012 + q.normal() * .003, .0012, e[1] + d[1] * .030 + nz[-1] * L * v + q.normal() * .001), (e[0] + d[0] * .060 + .019 + q.normal() * .003, .0010, e[1] + d[1] * .032 + nz[-1] * L * v)], [.0007, .0002], 4) for v in np.linspace(.05, .92, 9)])), c, 900, 0, ink=.2)
 
 
 @model('medicine', stands=True, size=1.04)
@@ -248,8 +246,8 @@ def nail_(L, r=.0036):
 
 @model('tools', turn=0, size=1.08)
 def _(b):
-    chisel(b, (.004, 0, .004), -52, 1.12); chisel(b, (.020, 0, .008), -68, 1.10, handle=False); up(pincers, .013)(b, (-.004, 0, .010), 124, 1.12); up(hammer, .017)(b, (-.004, 0, -.004), 48, 1.02)
-    thong(b, (0, -.002), .046, .026, 6)
+    """a hammer, a pair of pincers and a chisel, laid across one another and tied once"""
+    up(chisel, .001)(b, (.012, 0, .010), -78, 1.16, .0098); up(pincers, .012)(b, (.004, 0, .014), 142, 1.22); up(hammer, .020)(b, (-.004, 0, -.006), 34, 1.08); thong(b, (.004, .004), .046, .024, -8)
 
 
 @model('tools_2', turn=0, size=1.16)

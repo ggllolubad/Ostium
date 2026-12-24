@@ -10,6 +10,15 @@ import geo, props as pr, table_kit as tk
 import shapely, shapely.geometry as sg
 
 MODELS = {}
+_sweep, _tube = geo.sweep, geo.tube
+
+
+def _round(m, r):
+    """geo.sweep measures its marks round the unit section: a thin bar got a hundred lines along it and iron looked like wood. Here they are as long as the bar is thick"""
+    if m is not None and len(m.V): k = float(np.mean(r)) if r is not None else 1.0; m.T[:, 1] *= k
+    return m
+def sweep(P, sec, scale=None, *a, **k): return _round(_sweep(P, sec, scale, *a, **k), scale)
+def tube(P, r, n=9, closed=False, smooth=0, **k): return _round(_tube(P, r, n, closed, smooth, **k), r)
 
 
 def model(id, turn=0.0, size=1.0, stands=False, lean=0.0):
@@ -292,6 +301,9 @@ def slab(pg, h, dome=0.0, rough=.0012, cell=.006, seed=1, bevel=.010):
     m = Mesh(np.concatenate([np.stack([V[:, 0], y, V[:, 1]], 1), np.stack([V[:, 0], 0 * y, V[:, 1]], 1)]), np.concatenate(F), crease=.55)
     f = np.concatenate(F[1:]); 
     return m.one()
+
+
+def curl2(P, r0, r1): P = smooth_path(P, 6); return tube(P, np.linspace(r0, r1, len(P)), 7)
 
 
 def surfy(f, lo, hi, res, k=2.0):

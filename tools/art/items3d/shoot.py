@@ -72,7 +72,7 @@ def lay(S, id, c, y, wide, see=True, lift=0.0, clear=True, turn=None, skip=(), f
     W = V @ R.T; lo, hi = W.min(0), W.max(0)
     s = wide * M['size'] / max(hi[0] - lo[0], (hi[2] - lo[2]) * 1.06, (hi[1] - lo[1]) * 1.32)
     mid = A([(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2]); le = np.radians(M.get('lean', 0) if see or foot else 0); Q = A([[1, 0, 0], [0, np.cos(le), -np.sin(le)], [0, np.sin(le), np.cos(le)]]); bend = (lambda v: over_edge(v, y + lift, *drape)) if drape else (lambda v: v); put = lambda v: bend(((v @ R.T - mid) * s) @ Q.T + (c[0], y + lift + .0006, c[2]))      # leaned back only for the eye, never for the shadow
-    if foot: return [(put(m.V), (m.V @ R.T - mid)[:, 1] * s, m.F) for i, (m, *_) in enumerate(b.parts) if i not in b.flames]
+    if foot: return [(put(m.V), (m.V @ R.T - mid)[:, 1] * s, m.F, i in b.clear) for i, (m, *_) in enumerate(b.parts) if i not in b.nofit]
     whole = (hi[0] - lo[0]) * max(hi[2] - lo[2], (hi[1] - lo[1]) * .8)
     for i, (m, kind, c1, c2, p, k) in enumerate(b.parts):
         q = m.copy(); q.V = put(m.V); q.T = m.T * TS.get(kind, .62); q.crease = m.crease
@@ -115,10 +115,11 @@ def shoot(J, id, pl, px=2.2, lift=.035, seed=11, turn=None, flames=False):
     for q in (r, g): e = np.concatenate([q[2:6, 6:-6].ravel(), q[-6:-2, 6:-6].ravel(), q[6:-6, 2:6].ravel(), q[6:-6, -6:-2].ravel()]); q[:] = np.clip(q / np.clip(np.percentile(e, 30), .7, 1), 0, 1)
     # where it touches: a tight dark line under every foot, whatever the lamps do
     if not isinstance(id, kit.B):
-        M_ = np.zeros(r.shape, np.uint8); tr = lambda P: ((cam.stage(P) - (w2[0], w2[1])) * sp * 16).astype(np.int32)
-        for P, hh, F in lay(new(), id, c, y, wide, turn=turn, foot=True, **more):
+        M_, Mg = np.zeros(r.shape, np.uint8), np.zeros(r.shape, np.uint8); tr = lambda P: ((cam.stage(P) - (w2[0], w2[1])) * sp * 16).astype(np.int32)
+        for P, hh, F, gl_ in lay(new(), id, c, y, wide, turn=turn, foot=True, **more):
             T = F[hh[F].min(1) < .0030]
-            if len(T): cv2.fillPoly(M_, list(tr(np.where((hh < .010)[:, None], P, P)[T].reshape(-1, 3)).reshape(-1, 3, 2)), 255, shift=4) if len(T) < 40000 else None
+            if len(T): cv2.fillPoly(Mg if gl_ else M_, list(tr(P[T].reshape(-1, 3)).reshape(-1, 3, 2)), 255, shift=4)
+        if Mg.any(): M_ = np.maximum(M_, cv2.subtract(Mg, cv2.erode(Mg, np.ones((3, 3), np.uint8))))      # under clear glass the table is seen: only its edge is dark
         d = cv2.dilate(M_, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * max(1, round(1.5 * sp)) + 1,) * 2)).astype(np.float32) / 255; r = r * (1 - .60 * cv2.GaussianBlur(d, (0, 0), .8 * sp)) * (1 - .28 * cv2.GaussianBlur(d, (0, 0), 3.2 * sp))
     # nothing at the rim of the picture, so no edge is ever seen
     h, w = r.shape; e = np.minimum(np.minimum(np.arange(w), w - 1 - np.arange(w))[None], np.minimum(np.arange(h), h - 1 - np.arange(h))[:, None]); e = np.clip(e / 9., 0, 1); r, g = 1 - (1 - r) * e, 1 - (1 - g) * e
