@@ -13,6 +13,7 @@ old saves get (`scripts/run.gd` pays for `s.slain`; `scripts/abbey.gd` line 587 
 ## Cole on the first round (2026-12-24, 11:22)
 - "the trophies at the foot of the door block entry which feels illogical so i think we should find a different method. i  like the cubard the next best but it feels too disconnected".
 - So: nothing before a door, and the things must belong to their doors. Of the leaned-in view (tro_4, tro_5) he said nothing against it: kept.
+- 11:38: "i think the slots above the doors makes the most sense with how churches would store bones and such in stone slots but i also agree it's out of the way so idk i still want to see if you have some other ideas for how to store and present the trophies". So: relics in stone slots in the wall is the idea he believes in; the fault to cure is that they are out of the way. Not decided.
 - Second round in work: `pics/tro2_*.jpg`, source `trophies_src/church_ways2.py`.
 
 ## Mockups (2026-12-24): `pics/tro_*.jpg`, sources `trophies_src/` (they import `inventory_src/invkit.py`)
