@@ -106,6 +106,21 @@ SETS.update({
                     [key(0.0), key(0.14, hand_f=4, forearm_f=-1.2, head=-1), key(0.28, hand_f=-4, forearm_f=1.2), key(0.42, hand_f=4, forearm_f=-1.2, head=-2), key(0.56, hand_f=-3, forearm_f=1), key(0.72, hand_f=0, forearm_f=-1.5, head=-2.5), key(0.88, forearm_f=-1.5, head=-2), key(1.0, forearm_f=0, head=0)], 5.4, 4.8),
 })
 
+SETS.update({
+    # the glass on the palm: the fingers lift it a hair, the head goes down to the sand
+    "oracle": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0), key(0.5, torso=-0.35, head=0.5, upperarm_n=0.35, upperarm_f=0.35)],
+                    [key(0.0), key(0.3, head=3, hand_n=-3), key(0.5, head=3.5, hand_n=-3.5, hand_f=2), key(0.7, head=3.5, hand_n=1.5), key(1.0, head=0, hand_n=0, hand_f=0)], 6.0, 5.0),
+    # the finger goes down the breast twice; the bird leans into it
+    "oracle__augur": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0, raven=0, hourglass=-1.4), key(0.5, torso=-0.35, head=0.5, upperarm_n=0.35, upperarm_f=0.35, raven=0.8, hourglass=1.4)],
+                    [key(0.0), key(0.16, hand_n=-6, raven=-1.5, head=1), key(0.36, "out", hand_n=7, raven=1.5, head=2), key(0.5, hand_n=-6, raven=-1.5), key(0.72, "out", hand_n=7, raven=2, head=2.5), key(0.86, hand_n=1, raven=0.5), key(1.0, hand_n=0, raven=0, head=0)], 5.2, 4.6),
+    # listening: the head goes over to the dial and stays there
+    "oracle__chronomancer": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0, hourglass=-1.8), key(0.5, torso=-0.35, head=0.4, upperarm_n=0.35, upperarm_f=0.35, hourglass=1.8)],
+                    [key(0.0), key(0.24, head=-4.5, hand_n=1.5), key(0.62, head=-5, hand_n=2), key(0.8, "out", head=1, hand_n=0), key(1.0, head=0)], 5.8, 5.4),
+    # three words, and the nib is lifted
+    "oracle__fatebinder": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0, hourglass=-1.2), key(0.5, torso=-0.3, head=0.4, upperarm_n=0.3, upperarm_f=0.3, hourglass=1.2)],
+                    [key(0.0), key(0.12, hand_n=2.5, quill=2, head=1), key(0.22, hand_n=-1.5, quill=-2), key(0.34, hand_n=2.5, quill=2, head=1.5), key(0.44, hand_n=-1.5, quill=-2), key(0.56, hand_n=2.5, quill=2, head=2), key(0.7, forearm_n=-3, hand_n=-2, quill=0, head=-1), key(0.86, forearm_n=-3, hand_n=-2, head=-1), key(1.0, forearm_n=0, hand_n=0, head=0)], 5.4, 4.8),
+})
+
 if __name__ == "__main__":
     for k, d in SETS.items():
         if len(sys.argv) < 2 or k in sys.argv[1:]:
