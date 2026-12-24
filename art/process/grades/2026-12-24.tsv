@@ -1,0 +1,63 @@
+piece	kind	grade	round	main fault
+barrow_thane	character (hands)	A-	2	far wrist lies on the bracer, not in it
+bath_mistress	character (hands)	A-	2	pale hairline across the blouse
+strigil_master	character (hands)	A-	2	stray pink lines beside the far cuff
+boiled_brute	character (hands)	B+	2	far hand begins as a box wider than the forearm
+votive_pilgrim	character (hands)	B+	2	far thumb's root is a square tile
+hypocaust_stoker	character (hands)	B+	2	near wrist bent sideways at a right angle
+rest_bulwark	character (rest)	A-	3	belt and lames cut straight before the lap
+rest_duelist	character (rest)	A-	1	hand only brushes the pommel
+rest_duelist__executioner	character (rest)	A-	1	boot cuff goes through the floor under the knee
+rest_elementalist	character (rest)	A-	1	cord belt ends as a sawn-off rod
+rest_elementalist__accumulator	character (rest)	A-	1	brush hangs through the floor
+rest_elementalist__prismatic	character (rest)	A-	1	crossed foot is a strip; a shadow under nothing
+rest_hexweaver	character (rest)	A-	3	threads under the rags stand like insect legs
+rest_hexweaver__doomsayer	character (rest)	A-	1	staff rests against nothing plain
+rest_hexweaver__mirrorhex	character (rest)	A-	1	skirt an even mound without a knee
+rest_hexweaver__pactbound	character (rest)	A-	1	hem reads as a boat's keel
+rest_vessel	character (rest)	A-	3	one hard stripe along the thigh
+rest_vessel__whole	character (rest)	A-	1	no knees under the hem
+rest_bulwark__thornguard	character (rest)	B+	1	far fist is a second right hand, chain not through it
+rest_bulwark__last_bastion	character (rest)	B+	1	hand on the mace has its thumb on the wrong side
+rest_bulwark__ironwarden	character (rest)	B+	1	door under the feet reads as a sledge
+rest_duelist__bladedancer	character (rest)	B+	1	legs are one dark lump
+rest_duelist__bloodletter	character (rest)	B+	1	skirt gapes open under the sash
+rest_elementalist__catalyst	character (rest)	B+	1	near thigh a bolster
+rest_vessel__hearth	character (rest)	B+	1	far hand holds no cloth
+rest_vessel__mouth	character (rest)	B+	1	no legs under the robe
+table_almonry	shop table	B+	2	armoury cloth too narrow, names run over its edge
+table_cellarium	shop table	B	2	cap: one drawing repeated side by side (bars, loaves, candles)
+hud_vessel_cup	thing (hands)	B+	2	shadow ends in a ruled corner
+hud_hexweaver_poppet	thing (hands)	B+	2	arms equal
+hud_bulwark_door	thing (hands)	B+	2	crossbar as pale as the planks
+hud_oracle	thing (hands)	B+	2	both bulbs hold equal sand
+hud_elementalist	thing (hands)	B+	2	white dot on the burning stone
+hud_pursuivant	thing (hands)	B+	2	string is two lines
+hud_alchemist	thing (hands)	B+	2	coil hangs like a tail
+hud_duelist	thing (hands)	B+	2	dagger point on the rapier
+hud_billman	thing (hands)	A-	2	-
+hud_swap_soles	thing (hands)	B+	2	very pale on ice
+hud_coins	thing (hands)	B+	2	gold coin a blob of wax
+strip_under_hands	interface	B+	2	gold line and draw deck name two heroes
+spoil_burning_lung	ruler's thing	B+	2	cracks look like insects
+spoil_mother_of_brine	ruler's thing	B	2	hair is a bundle of leeks
+spoil_simmering_matron	ruler's thing	B	2	stands upright and hangs above its shadow
+spoil_sleeper_under_the_hold	ruler's thing	D	2	cap: ribs read as something else
+eof_screen	end of fight	B+	1	small words on bright ground
+floor_drowned_belfry	floor	B+	1	blood one even blot
+floor_pest_house	floor	B+	1	flecks stamped evenly
+floor_drowned_king	floor	B+	1	blood trail a string of beads
+floor_barnacle_gate	floor	B+	1	crumbs in the same places as elsewhere
+floor_burial_hall	floor	B+	1	crumbs in the same places as elsewhere
+floor_eel_shallows	floor	B+	1	crumbs in the same places as elsewhere
+floor_frozen_deck	floor	B+	1	crumbs in the same places as elsewhere
+floor_gun_deck	floor	B+	1	crumbs in the same places as elsewhere
+floor_anvil_line	floor	B+	1	crumbs in the same places as elsewhere
+floor_lamps_are_lit	floor	B+	1	small words sink on pale stone
+floor_swollen_nave	floor	B	1	pale discs like confetti
+floor_flooded_stair	floor	B	1	mint light swallows the words
+floor_ossuary_tide	floor	B	1	slabs bulge like cushions
+floor_mould_vault	floor	B	1	slabs bulge like cushions
+floor_under_the_floors	floor	B	1	stone like gold foil
+floor_casting_from_life	floor	B	1	foil on iron, blood across a hole
+floor_tepidarium	floor	B	1	pink like skin with veins
