@@ -310,3 +310,6 @@ trophies_at_the_foot	mockup	B+	1	things not readable from afar
 trophies_over_door	mockup	B	1	upper row covers the painted words
 trophies_aumbry	mockup	B	1	hides the church, things hang in the air
 inventory_B_fire	mockup	B+	3	no answer for more than four spare things
+merchant_first_view	character	B+	1	first pieces of the arms read as crossed legs
+merchant_over_table	character	A-	1	-
+merchant_table	shop table	B+	1	slips and name over things
