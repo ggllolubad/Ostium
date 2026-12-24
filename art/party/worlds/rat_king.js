@@ -75,7 +75,7 @@ function draw(f) {
   // ---- the rings, from the rim in
   let q0 = 0; const ring = (n, r, t0, t1, s, off, dim, o = {}) => { const a = []; for (let i = 0; i < n; i++) { const t = t0 + (t1 - t0) * (i + 0.5) / n + rnd(f, -0.5, 0.5) * (t1 - t0) / n * 0.7; a.push({ t, r: r * rnd(f, 0.92, 1.07), s: s * rnd(f, 0.84, 1.18), n: (i * 5 + off + (f.r() < 0.4 ? 2 : 0)) % 6, k: q0++ }); } for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(f.r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     for (const z of ['mound', 'mass_front', 'crest']) for (const q of a.filter(v => zone(el(v.r, v.t)) === z)) { const p = el(q.r, q.t); if (p[1] > 1850) continue; const cs = Math.cos(q.t), m = Math.abs(cs) < 0.16 ? q.k % 2 === 0 : cs < 0, tw = rnd(f, -0.26, 0.26); const an = Math.atan2(Math.sin(q.t) * RY, Math.cos(q.t) * RX), a2 = (m ? an + Math.PI : an) + tw, dead = q.k % 5 === 2, sh = dim + Math.max(0, (p[1] - 1300) / 2200) + (p[0] < 700 ? 0.1 : 0);
-      put(z, p, a2, q.s, m, q.n, dark(dead ? DEAD : CO[(q.k * 7 + off) % 6], Math.min(0.6, sh)), { dead, rime: Math.abs(Math.sin(a2)) < 0.6 && p[1] < 1250 && q.k % 3 === 0 ? 1 + q.k % 2 : 0, ice: Math.abs(Math.sin(a2)) < 0.45 && q.k % 4 === 1, bubo: q.k % 23 === 9 }); } };
+      put(z, p, a2, q.s, m, q.n, dark(dead ? DEAD : CO[(q.k * 7 + off) % 6], Math.min(0.6, sh)), { dead, rime: Math.abs(Math.sin(a2)) < 0.6 && p[1] < 1250 && q.k % 3 === 0 ? 1 + q.k % 2 : 0, ice: Math.abs(Math.sin(a2)) < 0.45 && q.k % 4 === 1, bubo: q.k % 23 === 9 && 'burst' }); } };
   ring(23, 0.86, -Math.PI - 0.34, 0.34, 0.94, 1, 0.24);
   ring(19, 0.68, -Math.PI - 0.4, 0.4, 1.0, 4, 0.1);
 
