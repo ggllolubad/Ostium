@@ -50,10 +50,16 @@ def build(state):
     lit = state == 'turn'; S = scene(CAM, light(lit)); ground(S); cloth(S); have = list(SPOT) if lit else ['rx_bell_below', 'rx_drowned_king']
     for id in have:
         x, y, m = SPOT[id]
-        if not (lit and id == 'rx_drowned_king'): thing(S, id, x, y, m, TOP + .010)
+        if not (lit and id == 'rx_drowned_king'):      # what had run out of them has long dried
+            c_ = C.at(x, y, TOP); lay(S, id, (c_[0], 0, c_[2]), TOP + .010, m, skip=[i for i in shoot.parts(id)[1].nofit])
     tags(S, have); b = kit.B(); q = C.at(1480, 330, TOP); b.iron(lathe([(.0001, 0), (.062, 0), (.074, .006), (.084, .020), (.080, .021), (.066, .008), (.0001, .006)], 32, wear=.001, seed=3).move(q[0], TOP, q[2]), .2); h, r = .20, .030; b.wax(lathe([(r * 1.1, 0), (r, .012), (r * .96, h * .6), (r * .92, h - .004), (r * .5, h), (.0001, h - .004)], 24).move(q[0], TOP + .004, q[2]), '#d6c69a', h, .5 if lit else 0)
-    if lit: b.flame((q[0], TOP + h + .004, q[2]), .085, 1.2, seed=4); b.lights = []; S.glows.append(((q[0], TOP + h + .05, q[2]), .30, '#ffae58', .5))
+    if lit: b.flame((q[0], TOP + h + .004, q[2]), .085, 1.2, seed=4); b.lights = []; S.glows.append(((q[0] - .06, TOP + h + .05, q[2]), .30, '#ffae58', .5))
     else: b.dark(tube([(q[0], TOP + h, q[2]), (q[0] + .003, TOP + h + .020, q[2])], .0028, 6))
+    x0 = float(C.stage(A((q[0], TOP, q[2])))[0]); zc = q[2]      # it stands upright in the picture, so far out at the side the eye would see it lean
+    for m, *_ in b.parts:
+        want = x0 + (C.stage(A((q[0], TOP, zc)) + (m.V - (q[0], TOP, zc)) * (1, 0, 1))[:, 0] - x0)
+        for _ in range(4): m.V[:, 0] -= (C.stage(m.V)[:, 0] - want) / C.scale(m.V)
+    S.fire = [len(S.obj) + i for i in b.flames]
     put_in(S, b); return S
 
 
@@ -77,6 +83,8 @@ def plain(W, t, x, y, z, f, c):
 
 def main(out, state, sc):
     S = build(state); im = Image.fromarray((np.clip(S.shot(sc, (0, 0, 1600, 1000), spp=1.5 if sc > 1 else .6), 0, 1) * 255 + .5).astype(np.uint8))
+    f_ = np.isin(np.asarray(S.g['oid']), getattr(S, 'fire', [])); q = np.asarray(im, np.float32).copy(); l_ = np.clip((q[f_].max(-1, keepdims=True) - 120) / 135, 0, 1) if f_.any() else 0
+    if f_.any(): q[f_] = np.array((240, 118, 20)) * (1 - l_) + np.array((255, 214, 92)) * l_; im = Image.fromarray(q.astype(np.uint8))      # no green where yellow meets the dark
     if state == 'two': im = outline(im, 'rx_mother_of_brine', sc)
     else:
         im = dim(im, ((800, 470, 430, 330), (1480, 260, 120, 150), (800, 710, 170, 90)), .50); L = light(True); g, o, w = cut(CAM, L, 'rx_drowned_king', (800, 500), TOP + .30, .66, 2.4); s_ = Image.new('L', im.size, 0); z = im.width / 1600; ImageDraw.Draw(s_).ellipse(((800 - 250) * z, 520 * z, (800 + 210) * z, 700 * z), fill=150); im.paste((8, 4, 4), (0, 0), s_.filter(ImageFilter.GaussianBlur(34 * z))); im = ghost(im, (g, o, w), 0, -30, 1.0, tint=(1.12, 1.08, 1.0))

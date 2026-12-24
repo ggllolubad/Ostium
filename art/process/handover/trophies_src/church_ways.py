@@ -20,6 +20,9 @@ def ids(w):
     o = ['rx_' + c['ruler'] for c in RULERS[w]]; have = [i for i in o if i in kit.MODELS]; return (have + have)[:3][:HAVE[w]]
 
 
+def miss(w): return ['rx_' + c['ruler'] for c in RULERS[w]][HAVE[w]:]
+
+
 def light_candle(S, x, y, z, h, on, k=.55, g=.34):
     b = kit.B(); r = .020; b.wax(lathe([(r * 1.1, 0), (r, .01), (r * .9, h), (.0001, h)], 14).move(x, y, z), '#cdbb8c', h, .5 if on else 0); b.iron(lathe([(.0001, 0), (.045, 0), (.052, .010), (.045, .008), (.0001, .006)], 16).move(x, y, z), .2)
     if on: b.flame((x, y + h, z), .10, 1.3); b.lights = []; S.lamp((x, y + h + .06, z - .10), '#ffb45c', k, .03, 5, .9); S.glows.append(((x, y + h + .05, z), g, '#ffae58', .55))
@@ -32,13 +35,20 @@ def small(S, id, c, y, size, tilt):
     S.laid = getattr(S, 'laid', []); S.laid.append((id, (c[0], y, c[2]), size))
 
 
+def shape_of(id):
+    if id not in CUT: q, _, _ = cut(CAMF, LF, id, (800, 640), 0, .60, 1.6); CUT[id] = q.crop(q.getbbox())
+    return CUT[id]
+
+
 def lay_in(S, im, win, sc):
     """the small things into the picture: each where it stands, in the light that falls there"""
+    for id, p, size in getattr(S, 'dust', []):      # the empty place: the shape of what is missing, in dust
+        q = shape_of(id); a = S.stage(A(p)); k = 780 / S.toC(A(p))[2] * size / max(q.width, q.height * 1.05) * sc; w, h = max(2, round(q.width * k)), max(2, round(q.height * k)); X, Y = round((a[0] - win[0]) * sc - w / 2), round((a[1] - win[1]) * sc - h + 2 * sc); m = np.pad(np.asarray(q.resize((w, h), Image.LANCZOS), np.float32)[..., 3] / 255, 4)
+        rim = np.clip(cv2.dilate(m, np.ones((3, 3), np.uint8)) - cv2.erode(m, np.ones((3, 3), np.uint8)), 0, 1); im.paste((196, 180, 152), (X - 4, Y - 4), Image.fromarray(np.clip((rim * .55 + m * .16) * 255, 0, 255).astype(np.uint8)))
     for id, p, size in sorted(getattr(S, 'laid', []), key=lambda t: -t[1][2]):
-        if id not in CUT: q, _, _ = cut(CAMF, LF, id, (800, 640), 0, .60, 1.6); b = q.getbbox(); CUT[id] = q.crop(b)
-        q = CUT[id]; a = S.stage(A(p)); k = 780 / S.toC(A(p))[2] * size / max(q.width, q.height * 1.05) * sc; w, h = max(2, round(q.width * k)), max(2, round(q.height * k)); X, Y = (a[0] - win[0]) * sc - w / 2, (a[1] - win[1]) * sc - h + 2 * sc
+        q = shape_of(id); a = S.stage(A(p)); k = 780 / S.toC(A(p))[2] * size / max(q.width, q.height * 1.05) * sc; w, h = max(2, round(q.width * k)), max(2, round(q.height * k)); X, Y = (a[0] - win[0]) * sc - w / 2, (a[1] - win[1]) * sc - h + 2 * sc
         if X + w < 0 or Y + h < 0 or X > im.width or Y > im.height: continue
-        e = np.asarray(q.resize((w, h), Image.LANCZOS), np.float32).copy(); l = np.asarray(im.crop((int(X - w * .3), int(Y), int(X + w * 1.3), int(Y + h * 1.2))), np.float32).mean() if X > 0 else 40; e[..., :3] = np.clip(e[..., :3] * np.clip(.62 + l / 190, .72, 1.25), 0, 255)
+        e = np.asarray(q.resize((w, h), Image.LANCZOS), np.float32).copy(); l = np.asarray(im.crop((int(X - w * .3), int(Y), int(X + w * 1.3), int(Y + h * 1.2))), np.float32).mean() if X > 0 else 40; e[..., :3] = np.clip(e[..., :3] * np.clip(.80 + l / 170, .95, 1.45), 0, 255); g_ = cv2.GaussianBlur(e[..., 3], (0, 0), max(.6, w * .02)); rim = np.clip(cv2.Sobel(g_, cv2.CV_32F, 0, 1) / 160 - cv2.Sobel(g_, cv2.CV_32F, 1, 0) / 260, 0, 1)[..., None]; e[..., :3] = np.clip(e[..., :3] + rim * np.array((150, 104, 52)), 0, 255)
         s_ = Image.new('L', im.size, 0); ImageDraw.Draw(s_).ellipse((X + w * .02, Y + h - 3 * sc, X + w * .98, Y + h + 2 * sc), fill=170); im.paste((6, 4, 4), (0, 0), s_.filter(ImageFilter.GaussianBlur(1.4 * sc))); q = Image.fromarray(e.astype(np.uint8)); im.paste(q, (round(X), round(Y)), q)
     return im
 
@@ -46,6 +56,7 @@ def lay_in(S, im, win, sc):
 def show(S, w, xs, y, z, size, tilt=-58, k=.12):
     if HAVE[w]: S.lamp((xs[1], y + size * 1.1, z - size * 1.6), '#ffca90', k, .05, 4, 1.4)
     for id, x in zip(ids(w), xs): small(S, id, (x, 0, z), y, size, tilt)
+    for x in (xs[HAVE[w]:] if HAVE[w] and size > .25 else []): S.dust = getattr(S, 'dust', []) + [(miss(w)[xs.index(x) - HAVE[w]], (x, y, z), size)]
 
 
 def over(S):
@@ -60,9 +71,9 @@ def over(S):
 def foot(S):
     """what was brought back is laid down at the door it came from: below on a step before the threshold, above on the parapet; one candle stands by"""
     for w, x in LOWER:
-        z = RZ - .44; S.add(roughen(box(x - .46, x + .46, 0, .15, z - .15, z + .15, .020, (14, 3, 5), .006, 7), .004, 6, 5), 'stone', *RC.STONE[w], (.1, .5, .4)); S.add(tk.sheet(tk.ragged([(x - .36, z - .17), (x + .36, z - .165), (x + .35, z + .11), (x - .35, z + .12)], .03, .006, 9), .151, .005, None, .03, 3), 'cloth', *CLOTH, (0, 300, 0, .1)); show(S, w, (x - .25, x, x + .24), .158, z - .02, .33); light_candle(S, x + .41, .15, z, .13, HAVE[w] == 3)
+        z = RZ - .44; S.add(roughen(box(x - .46, x + .46, 0, .15, z - .15, z + .15, .020, (14, 3, 5), .006, 7), .004, 6, 5), 'stone', *RC.STONE[w], (.1, .5, .4)); S.add(tk.sheet(tk.ragged([(x - .36, z - .17), (x + .36, z - .165), (x + .35, z + .11), (x - .35, z + .12)], .03, .006, 9), .151, .005, None, .03, 3), 'cloth', *CLOTH, (0, 300, 0, .1)); show(S, w, (x - .26, x + .01, x + .27), .158, z - .02, .44); light_candle(S, x + .41, .15, z, .13, HAVE[w] == 3)
     for w, x in UPPER:
-        y = GY + .62; z = GZ + .045; S.add(box(x - .40, x + .40, y, y + .035, z - .14, z + .15, .008, (10, 1, 3), .003, 4), 'stone', *RC.STONE[w], (.1, .5, .4)); S.add(tk.sheet(tk.ragged([(x - .34, z - .15), (x + .34, z - .145), (x + .33, z + .12), (x - .33, z + .12)], .03, .006, 9), y + .036, .005, None, .03, 3), 'cloth', *CLOTH, (0, 300, 0, .1)); show(S, w, (x - .23, x, x + .22), y + .043, z - .02, .31); light_candle(S, x + .37, y + .035, z, .12, HAVE[w] == 3)
+        y = GY + .62; z = GZ + .045; S.add(add([box(x - .46, x + .46, y - .02, y + .035, z - .20, z + .17, .012, (10, 2, 3), .004, 4)] + [box(x + s_ * .30 - .05, x + s_ * .30 + .05, y - .16, y - .02, z - .17, z - .05, .014, (2, 2, 2), .004, 9) for s_ in (-1, 1)]), 'stone', *RC.STONE[w], (.1, .5, .4)); S.add(tk.sheet(tk.ragged([(x - .34, z - .15), (x + .34, z - .145), (x + .33, z + .12), (x - .33, z + .12)], .03, .006, 9), y + .036, .005, None, .03, 3), 'cloth', *CLOTH, (0, 300, 0, .1)); show(S, w, (x - .25, x, x + .25), y + .043, z - .02, .42); light_candle(S, x + .37, y + .035, z, .12, HAVE[w] == 3)
 
 
 PIER = dict(x=-2.95, z=6.30, w=1.16, y=.42, h=2.30)
@@ -73,8 +84,8 @@ def pier(S):
     B += [box(x0 - .02 + i * dx - (.012 if i else 0), x0 + .012 + i * dx + (.012 if i == 3 else 0), y0, y1, z - .02, z + .21, .005, (1, 20, 2), .003, 5 + i, long='y') for i in range(4)] + [box(x0 - .03, x1 + .03, y0 + j * dy - .013, y0 + j * dy + .013, z - .03, z + .21, .006, (12, 1, 2), .004, 11 + j) for j in range(n + 1)] + [box(x0 - .08, x1 + .08, y1 + .02, y1 + .08, z - .07, z + .23, .014, (14, 1, 2), .004, 21), box(x0 - .06, x1 + .06, y0 - .09, y0 - .013, z - .06, z + .23, .012, (14, 1, 2), .004, 22), box(x0 - .02, x1 + .02, 0, y0 - .09, z - .02, z + .21, .010, (14, 3, 2), .006, 23)]; pr.wood(S, add(B), ('#6a4a2c', '#48321f'), .5, .9, worn=.2)
     for k, (w, _) in enumerate(list(UPPER) + list(LOWER)):
         j, i = n - 1 - k // 3, k % 3; cx, y = x0 + (i + .5) * dx, y0 + j * dy + .013; S.add(box(cx - dx * .45, cx + dx * .45, y, y + .006, z - .01, z + .19, .002), 'cloth', *CLOTH, (0, 300, 0, .1)); q = ids(w)
-        for id, (ox, oy, oz, m) in zip(q, ((-.095, 0, .05, .205), (.070, 0, .05, .195), (-.02, .16, .15, .21))):
-            if oy: pr.wood(S, box(cx - dx * .46, cx + dx * .46, y + oy - .012, y + oy, z + .10, z + .20, .003), ('#6a4a2c', '#48321f'), .5)
+        for id, (ox, oy, oz, m) in zip(q, ((-.095, 0, .05, .205), (.070, 0, .05, .195), (-.02, .20, .10, .19))):
+            if oy: pr.wood(S, box(cx - dx * .46, cx + dx * .46, y + oy - .018, y + oy, z + .055, z + .20, .003), ('#6a4a2c', '#48321f'), .5)
             small(S, id, (cx + ox, 0, z + oz), y + oy + .006, m, -56)
         if q: S.lamp((cx, y + .30, z - .16), '#ffca90', .10, .04, 3, 2.2)
         light_candle(S, cx + dx * .38, y + .006, z + .0, .10, HAVE[w] == 3, .14, .16)

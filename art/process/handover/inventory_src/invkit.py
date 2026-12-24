@@ -124,9 +124,12 @@ def warp_on(im, pic, quad, light=None, sc=1.0):
     return Image.fromarray(np.clip(b * (1 - al) + o[..., :3] * al, 0, 255).astype(np.uint8))
 
 
-def cut(cam, light, id, at, y, m, px=2.0):
+def cut(cam, light, id, at, y, m, px=2.0, whole=True):
     """one thing alone on a clear ground, as shoot.py draws it: (picture, its corner in stage px, its size)"""
-    J = dict(camera=cam, light=light); pl = dict(at=list(at), y=y, m=m, ground=['plain', '#4a3c2a', None, [0, 0, 0]]); im, sh, w = shoot.quiet(shoot.shoot, J, id, pl, px); return Image.fromarray(im), (at[0] + w['o'][0], at[1] + w['o'][1]), w['w']
+    J = dict(camera=cam, light=light); pl = dict(at=list(at), y=y, m=m, ground=['plain', '#4a3c2a', None, [0, 0, 0]]); im, sh, w = shoot.quiet(shoot.shoot, J, id, pl, px)
+    if not whole:      # only the thing itself, not what has run out of it
+        n_, lb, st, _ = cv2.connectedComponentsWithStats((im[..., 3] > 60).astype(np.uint8)); k_ = cv2.dilate((lb == 1 + np.argmax(st[1:, 4])).astype(np.uint8), np.ones((3, 3), np.uint8)); im = np.dstack([im[..., :3], im[..., 3] * k_])
+    return Image.fromarray(im), (at[0] + w['o'][0], at[1] + w['o'][1]), w['w']
 
 
 def ghost(im, c, dx, dy, a, sc=1.0, blur=0.0, ang=0.0, k=1.0, tint=(1, 1, 1)):
