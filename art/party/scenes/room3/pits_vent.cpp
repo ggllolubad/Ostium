@@ -69,7 +69,7 @@ static H map(v3 p) { H h = {99, 0};
 static v3 volume(v3 p, float &k) { float n = fbm(V(p.x * .35f, p.y * .55f, p.z * .35f), 4), r = len2(p.x - CX0, p.z - CZ0); k = .055f * ss(4.5f, .3f, p.y + 1.6f * n) * ss(7.5f, 9.5f, p.z) * sat(.7f + n) + .25f * ss(1.5f, .2f, (r - .25f * fmaxf(0, p.y - 4.4f)) + n) * ss(3.8f, 5.f, p.y) + .012f; float g = expf(-sq(r / 4.2f)); return mix3(V(.32f, .24f, .10f), V(1.0f, .62f, .26f), sat(g + .1f)); }
 static const Lamp LAMPS[] = {
   {{CX0, 3.6f, CZ0 - .9f}, {1.f, .70f, .36f}, 11.f, 19, 1},
-  {{-3.9f, 1.5f, 13.9f}, {1.f, .66f, .30f}, 4.0f, 7, 1}, {{5.7f, 1.6f, 13.2f}, {1.f, .66f, .30f}, 2.4f, 6, 1}, {{9.6f, 5.0f, 9.2f}, {.42f, .57f, .80f}, 3.6f, 12, 0}, {{-7.5f, 1.3f, 12.9f}, {1.f, .66f, .30f}, 2.6f, 5, 0},
+  {{-3.9f, 1.5f, 13.9f}, {1.f, .66f, .30f}, 4.0f, 7, 1}, {{5.7f, 1.6f, 13.2f}, {1.f, .66f, .30f}, 2.4f, 6, 1}, {{11.0f, 2.2f, 7.6f}, {.50f, .60f, .74f}, 2.4f, 13, 0}, {{-7.5f, 1.3f, 12.9f}, {1.f, .66f, .30f}, 2.6f, 5, 0},
   {{-5.6f, 4.8f, 16.9f}, {1.f, .74f, .42f}, 2.6f, 3.6f, 0},
   {{.4f, 1.6f, 3.0f}, {.80f, .66f, .42f}, .9f, 12, 0},
 };
@@ -89,6 +89,6 @@ case CHIM: { bool big = fabsf(p.x - CX0) < 1.6f && p.z > 13; float y = p.y - .45
     case HORN: s.al = hex(0xffd382); s.em = V(.05f, .05f, .05f); break;
     case ORE: s.al = mix3(hex(0x6a5a34), hex(0xccb448), ss(-.1f, .4f, ns(p * 8.f))); s.wet = .4f; break;
   }
-  if (s.id != FLAME && s.id != HORN && s.id != SULPH && s.id != WATER) s.al = s.al * mix3(V(1, 1, 1), V(.46f, .60f, .84f), ss(2.8f, 7.5f, p.x + .8f * ns(p * .4f)));   // away from the fire the stone is cold
+  if (s.id != FLAME && s.id != HORN && s.id != SULPH && s.id != WATER) s.al = s.al * mix3(V(1, 1, 1), V(.56f, .64f, .78f), ss(2.8f, 7.5f, p.x + .8f * ns(p * .4f)));   // away from the fire the stone is cold
   s.id = id0; }
 #include "main.h"
