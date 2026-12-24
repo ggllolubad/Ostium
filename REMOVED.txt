@@ -1,0 +1,8 @@
+assets/art/rigs_li/drowned_drummer/41_upperarm_n.webp
+assets/art/rigs_li/drowned_drummer/41_upperarm_n_s.webp
+assets/art/rigs_li/fleet_marine/33_hand_n.webp
+assets/art/rigs_li/fleet_marine/33_hand_n_s.webp
+assets/art/rigs_li/fleet_marine/34_torso.webp
+assets/art/rigs_li/fleet_marine/34_torso_s.webp
+assets/art/rigs_li/fleet_marine/35_upperarm_f.webp
+assets/art/rigs_li/fleet_marine/35_upperarm_f_s.webp
