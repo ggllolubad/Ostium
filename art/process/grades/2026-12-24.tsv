@@ -413,3 +413,44 @@ bulwark_with_templars_hammer	character (weapon)	A-	1	white edge one chalk line
 bulwark_with_rusted_mace	character (weapon)	A-	1	far flange like a wire cage
 bulwark_with_gatebreaker	character (weapon)	B+	1	chain in four loose bits like rungs
 table_chapter_house	shop table	D	1	cap: gloves read as bare dark hands with manacles (the rest B+)
+bulwark_with_gatebreaker	character (weapon)	A-	2	half links stick out as hooks
+bulwark_with_templars_hammer	character (weapon)	A-	2	-
+bulwark_with_rusted_mace	character (weapon)	A-	2	-
+merchant_table	shop table	B+	3	the two flasks and slips in one chain
+camp_barrow_mound	camp ground	B+	1	-
+camp_barrow_tomb	camp ground	B+	1	-
+camp_baths_cistern	camp ground	B+	1	-
+camp_baths_furnace	camp ground	B+	1	-
+camp_coast_cliffs	camp ground	B+	1	-
+camp_coast_cove	camp ground	B+	1	-
+camp_crypt_vault	camp ground	B+	1	-
+camp_fleet_deck	camp ground	B+	1	-
+camp_fleet_hold	camp ground	B+	1	-
+camp_foundry_floor	camp ground	B+	1	-
+camp_foundry_mould	camp ground	B+	1	-
+camp_garden_grove	camp ground	B+	1	like crumpled leather
+camp_garden_walk	camp ground	B+	1	-
+camp_hive_brood	camp ground	B	1	blurred dots, see-through discs
+camp_hive_road	camp ground	B+	1	-
+camp_mire_bog	camp ground	B+	1	-
+camp_mire_hut	camp ground	B+	1	-
+camp_nave	camp ground	B+	1	sand has contour lines
+camp_pits_chapel	camp ground	B+	1	-
+camp_pits_shaft	camp ground	B	1	rows of blurred dark dots
+camp_pyre_crypt	camp ground	B+	1	-
+camp_pyre_stake	camp ground	B+	1	-
+camp_rime_crevasse	camp ground	B+	1	footprints flat grey coins
+camp_rime_hall	camp ground	B+	1	-
+camp_silence_camp	camp ground	B+	1	-
+camp_silence_shrine	camp ground	B	1	patches like a map
+camp_sky_choir	camp ground	B	1	gold like road marking
+camp_sky_ruins	camp ground	B	1	gold like road marking
+camp_spire_stair	camp ground	B+	1	-
+camp_spire_top	camp ground	B+	1	-
+camp_field_and_waypoint	camp screen	B+	1	names far from their people
+camp_tend	camp screen	B+	1	purse stands in the row of remedies
+camp_hone	camp screen	B+	1	Pass and Back to the fire unclear
+camp_strike	camp screen	B+	1	-
+camp_lantern_scene	camp screen	B+	1	things hang over the cloths' upper edge
+camp_fire	camp screen	B	1	nothing burns in it
+camp_forge	camp screen	B	1	socket is a button far below the thing
