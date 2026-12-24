@@ -259,7 +259,7 @@ def wenna(S, down):
 def calm():
     """the things as seen from the door are drawn in the table's own lamp, which is low there: they are brought down to the room's light, or the slips glare"""
     from PIL import Image
-    for n in ('ward', 'own', 'theirs'): f = os.path.join(T.out, 'items/room_%s.webp' % n); a = np.asarray(Image.open(f).convert('RGBA'), np.float32); a = a * ((.74, .70, .64, 1) if n == 'ward' else (.84, .81, .76, 1)); Image.fromarray(a.astype(np.uint8)).save(f, quality=93, method=6)
+    for n in ('ward', 'own', 'theirs'): f = os.path.join(T.out, 'items/room_%s.webp' % n); a = np.asarray(Image.open(f).convert('RGBA'), np.float32); a = a * ((.64, .60, .54, 1) if n == 'ward' else (.84, .81, .76, 1)); Image.fromarray(a.astype(np.uint8)).save(f, quality=93, method=6)
 
 
 if __name__ == '__main__':

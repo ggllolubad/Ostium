@@ -10,6 +10,20 @@ const HURT := Color(0.52, 0.06, 0.03)
 
 var washes := {}             # hurt -> the red over it: it brightens while its slip is under the pointer
 
+static var last := -1        # whose sheet lay here last: it still lies there when the player is back in the room
+
+## Whose sheet lies there: the one laid out last while anything ails them, else the worst off. The room and the table must agree, or it changes as one leans in.
+static func whose() -> int:
+	if Run.meta.roster.is_empty():
+		return -1
+	var h := Abbey.hero(last)
+	return last if not h.is_empty() and need(h) > 0 else int(sick()[0].id)
+
+func _ready() -> void:
+	if focus < 0:
+		focus = whose()
+	super._ready()
+
 static func sick() -> Array:
 	var l: Array = Run.meta.roster.duplicate()
 	l.sort_custom(func(a, b): return need(a) > need(b))
@@ -25,7 +39,7 @@ static func goods(k: TableSet, v := {}) -> Array:
 	var l := sick()
 	var rows := int(B.rows)
 	var q0: int = clampi(int(v.get("page", 0)), 0, maxi(0, (l.size() - 1) / rows)) * rows
-	var pick := int(v.get("hero", l[0].id if not l.is_empty() else -1))
+	var pick := int(v.get("hero", whose()))
 	for i in range(q0, mini(l.size(), q0 + rows)):
 		var on := int(l[i].id) == pick
 		var y: float = B.y + (i - q0) * B.row
@@ -46,7 +60,8 @@ static func own_of(h: Dictionary) -> String:
 
 func _view() -> Dictionary:
 	if Abbey.hero(sel_hero).is_empty() and not Run.meta.roster.is_empty():
-		sel_hero = int(sick()[0].id)
+		sel_hero = whose()
+	last = sel_hero
 	page = clampi(page, 0, maxi(0, (Run.meta.roster.size() - 1) / int(kit.J.board.rows)))
 	return {"page": page, "hero": sel_hero}
 
