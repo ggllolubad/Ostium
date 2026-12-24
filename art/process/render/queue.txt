@@ -6,11 +6,7 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd almB_room python3 art/abbey_mock/ink3/table_almonry.py room
-cmd almB_m1 python3 art/abbey_mock/ink3/table_almonry.py move 1 8
-cmd almB_m2 python3 art/abbey_mock/ink3/table_almonry.py move 9 16
-cmd almB_m3 python3 art/abbey_mock/ink3/table_almonry.py move 17 24
-cmd three_alm env SHOP=almonry bash art/process/render/film.sh stills tests/table_look.gd three_alm 1920x1200 1280x800
-cmd three_cel env SHOP=cellarium bash art/process/render/film.sh stills tests/table_look.gd three_cel 1920x1200 1280x800
-cmd three_smi bash art/process/render/film.sh stills tests/table_film.gd three_smi 1920x1200 1280x800
-look gate three
+cmd mk4f_21 python3 art/process/refs/merchant/src/run4.py 21 table
+cmd mk4f_22 python3 art/process/refs/merchant/src/run4.py 22 table
+cmd mk4f_23 python3 art/process/refs/merchant/src/run4.py 23 table
+cmd mk4f_24 python3 art/process/refs/merchant/src/run4.py 24 table,figure,w0,w1,w2
