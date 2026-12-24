@@ -15,6 +15,12 @@ old saves get (`scripts/run.gd` pays for `s.slain`; `scripts/abbey.gd` line 587 
 - So: nothing before a door, and the things must belong to their doors. Of the leaned-in view (tro_4, tro_5) he said nothing against it: kept.
 - 11:38: "i think the slots above the doors makes the most sense with how churches would store bones and such in stone slots but i also agree it's out of the way so idk i still want to see if you have some other ideas for how to store and present the trophies". So: relics in stone slots in the wall is the idea he believes in; the fault to cure is that they are out of the way. Not decided.
 
+## Cole on the second round (2026-12-24)
+- "the slots above the doors are obscuring the door frames and don't fit very well honestly." In between he thought of a cupboard in the Sacristy, where the relics lie; that is replaced by:
+- 14:06, his last word: "actualy i lied i liked the table in the middle of the church jsut make sure its low enough that its not majorly obscuring the doors and doesnt feel like a blocking presence".
+- So: **the stone shrine in the nave, made low.** Old saves: "in the first days" on the tag (decided by the director, not a question).
+- Third round: `pics/tro3_*.jpg`, source `trophies_src/low_shrine.py`.
+
 ## Second round (2026-12-24, 12:38): `pics/tro2_*.jpg`, source `trophies_src/church_ways2.py`
 **Correction to round one:** the game lays a sheet over the church (x 112 to 972, y 702 to 988) and its button beside it (1010 to 1490, 736 to 812). My first pictures showed bare floor there. Whatever stands on that floor is hidden. Round two is drawn with a real shot of the screen (`UI` in the script; made by opening the church with ten doors open).
 How real churches did it: relics lay in a chest on a stone base; "foramina" shrines had round openings through which pilgrims touched the tomb; bases had places to kneel (thebecketstory.org.uk/pilgrimage/shrines); aumbries are cupboards let into the wall.
