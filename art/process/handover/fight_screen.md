@@ -48,4 +48,4 @@ Everything is on `sharp-4k` (last: b73df34614). Never push to `living-ink`. How 
 - main.gd is everybody's: diff it against the branch before shipping, and ship only your own lines.
 
 ## Cole, 2026-12-24, 00:11
-"yes old and unused things can be deleted": the old plates, the old stage and the unused sign sets may go. The quieter bullseyes were sent to him; his pick is still open.
+"yes old and unused things can be deleted": the old plates, the old stage and the unused sign sets may go. 00:17, on the quieter bullseyes: "i agree with the broken marker 1, looks great and read clearly". Put it in the game (seven pictures), then delete the unused sets.

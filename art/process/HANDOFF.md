@@ -36,7 +36,7 @@ end-of-fight scene changed since. The release gate does not run it: add it.
 
 **Cole's answers (2026-12-24, 00:11):** the old fight plates, the old stage, unused sign sets and other old unused things may be deleted (run the gate with and without them). The Hangman's Knot stays. The Mire Mother's silver tooth goes or is replaced: "we want
 things to remain thematically consistent with lore" (the world's Tooth is never shown; hold every ruler's thing against the lore). The merchant's wrists "kind of taper into nothing when they should be visibly connected to some kind of arms coming out from his stomach/ inner area".
-**Still waiting for him:** which quieter bullseye, if any (pics/fight_quieter_bullseyes.jpg, sent to him 00:12; 1, the broken ring, recommended).
+**Sign for weak, decided (00:17):** quieter bullseye 1, the broken ring: "looks great and read clearly". To do: exchange the seven pictures (handover/quieter_bullseyes.py says how), then the unused sets go. Nothing else is waiting for his answer.
 About 120 leftover `art-renders/*` branches can be deleted by Cole.
 
 ## Interface (Cole, 2026-12-23, 12:47 and 13:31)
