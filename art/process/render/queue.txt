@@ -6,6 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd dr_front HERO=1 python3 art/process/handover/trophies_src/church_ways2.py still front half /tmp/shots/dr_front a 1.4 380 250 1230 740
-cmd dr_loculi HERO=1 python3 art/process/handover/trophies_src/church_ways2.py still loculi half /tmp/shots/dr_loculi a 1.4 380 250 1230 740
-cmd dr_shrine HERO=1 python3 art/process/handover/trophies_src/church_ways2.py still shrine half /tmp/shots/dr_shrine a 1.4 380 500 1230 990
+cmd hcC1 NODE_PATH=$(npm root -g) node art/process/team/hand_crops.js /tmp/shots/hcC1 700 'capstan_gang:840,330,240,210;1080,700,200,175'
+cmd hcC2 NODE_PATH=$(npm root -g) node art/process/team/hand_crops.js /tmp/shots/hcC2 600 'the_shrouds:390,680,240,240;1060,1180,260,260;1200,1380,200,200' 'the_broadside:1390,620,240,240'
