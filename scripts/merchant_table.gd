@@ -426,7 +426,7 @@ func _card(i: int, c: Dictionary, h: Dictionary, at: Vector2, w: float, yaw: flo
 		lying.add_child(cl)
 		cl.lay(ui.main, c.card, {"cam": own.table, "at": _on(at), "yaw": yaw, "w": _wide_at(at, w), "hero": int(c.hero), "seed": hash(c.card) + i,
 			"light": {"map": own.tex(HOME + "light.png"), "rect": Rect2(J.wide[0], J.wide[1], J.wide[2], J.wide[3]), "dir": Vector2(J.dir[0], J.dir[1])}})
-		cl.modulate = Color.WHITE.lerp(tint, 0.52)
+		_shine(1.0, cl, 1.0, 0.0)
 		cl.set_meta("id", c.card)
 		cards[i] = cl
 	var lie: CardLie = cards[i]
@@ -456,7 +456,7 @@ func _card(i: int, c: Dictionary, h: Dictionary, at: Vector2, w: float, yaw: flo
 		lie.z_index = 6 if yes else 0
 		_dim(lie if yes else null)
 		var tw := lie.raise(to if yes else Rect2(), 0.13 if yes else 0.16)
-		lie.modulate = Color.WHITE if yes else Color.WHITE.lerp(tint, 0.52)
+		_shine(1.0, lie, 1.0, 1.0 if yes else 0.0)
 		if yes:
 			tw.tween_callback(func():
 				if is_instance_valid(cv) and cv._hover:
@@ -469,11 +469,19 @@ func _card(i: int, c: Dictionary, h: Dictionary, at: Vector2, w: float, yaw: flo
 	lie.raise(Rect2(), 0.01)
 	hits["card:%d" % i] = cv
 
+## The light on a card: the colour of the world, less of it while another card is up, none once it is in the hand. `u` 0..1 of the way there.
+func _shine(u: float, lie: CardLie, k: float, up: float) -> void:
+	var to := Color.WHITE.lerp(tint, 0.25 * (1.0 - up)) * k
+	var now := (lie.get_meta("shine", to) as Color).lerp(to, u)
+	if u >= 1.0 or not lie.has_meta("shine"):
+		lie.set_meta("shine", to)
+	for m in lie._mats:
+		m.set_shader_parameter("tint", Vector3(now.r, now.g, now.b))
+
 func _dim(but: Node) -> void:
 	for c in cards.values():
 		if is_instance_valid(c) and c != but:
-			c.self_modulate = Color.WHITE
-			c.create_tween().tween_property(c, "modulate", (Color(0.66, 0.64, 0.64) if but != null else Color.WHITE) * Color.WHITE.lerp(tint, 0.52), 0.12)
+			c.create_tween().tween_method(_shine.bind(c, 0.66 if but != null else 1.0, 0.0), 0.0, 1.0, 0.12)
 	var k := Color(0.74, 0.72, 0.72) if but != null else Color.WHITE
 	for n in [things, near, words]:
 		n.create_tween().tween_property(n, "modulate", k, 0.12)

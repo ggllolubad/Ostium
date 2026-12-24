@@ -11,6 +11,7 @@ uniform float least = 0.36;       // words stay readable in the darkest room
 uniform vec2 size = vec2(0.33, 0.447);
 uniform vec2 seed = vec2(0.0);
 uniform sampler2D noise : filter_linear, repeat_enable;
+uniform vec3 tint = vec3(1.0);     // the colour of the place (not the node's modulate: COLOR carries the sheet's tilt)
 varying vec2 at;
 varying vec4 bent;
 
@@ -40,6 +41,6 @@ void fragment() {
 	c.rgb = mix(c.rgb, vec3(0.74, 0.67, 0.53) * (0.75 + 0.5 * n2), rub * 0.8 * c.a);
 	c.rgb *= 1.0 - 0.20 * smoothstep(0.02, 0.0, d) * n;
 	c.a *= smoothstep(0.0, max(fwidth(d) * 1.6, 0.0008), d - 0.0010 * smoothstep(0.60, 0.72, n2 + 0.2 * cr) - 0.0018 * max(cr - 0.9, 0.0) * 8.0);
-	c.rgb *= mix(L, vec3(1.0), up);
+	c.rgb *= mix(L, vec3(1.0), up) * tint;
 	COLOR = c;
 }

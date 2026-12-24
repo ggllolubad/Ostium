@@ -60,6 +60,13 @@ func shoot(ui: RunUI, c: String) -> void:
 	if ui.stall != null:
 		ui.stall.leave()
 	_point(null)
+	for k in 40:
+		n.erase("stock")
+		var ids := {}
+		for q in Run.merchant_stock().cards:
+			ids[q.card] = true
+		if ids.size() == Run.merchant_stock().cards.size():
+			break
 	var st: Dictionary = Run.merchant_stock()      # three finds and two flasks of different kinds: a picture shows no doubles
 	var show := [["w_notched_rapier", 50], ["a_hauberk", 85], ["t_kings_ring", 140]]
 	for i in 3:

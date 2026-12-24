@@ -100,10 +100,10 @@ def keepsakes(S):
         q = P(px)[0]; c, s = np.cos(a), np.sin(a); g = np.linspace(-.05, .05, 9); X, Z = np.meshgrid(q[0] + g, q[1] + g); y = TOP + .0085 + float(np.max(rise(X.ravel(), Z.ravel()))); return lambda u, v, h=0: (q[0] + u * c - v * s, y + h, q[1] + u * s + v * c)
     k = at((470, 250), .5); r = [k(-.030 + .0105 * np.cos(t), .0085 * np.sin(t), .003) for t in np.linspace(0, 6.283, 15)]
     S.add(add([tube(r, .0021, 7), tube([k(-.0195, 0, .003), k(.030, 0, .003)], .0022, 7), tube([k(.028, 0, .003), k(.028, .0105, .003)], .0020, 6), tube([k(.0215, 0, .003), k(.0215, .0080, .003)], .0020, 6)]), 'iron', '#8a867c', '#6a4a30', shine=.35)
-    f = at((770, 258), -.95); t = np.linspace(0, 1, 30); L = .135; bend = lambda u: .014 * np.sin(u * 2.2); V = lambda u: .0165 * np.sin(np.pi * np.clip(u, 0, 1) ** .62) ** .8
-    for sgn, c1, c2 in ((1, '#2a2f40', '#171a26'), (-1, '#3a4156', '#20253a')):
+    f = at((752, 262), -.95); t = np.linspace(0, 1, 30); L = .135; bend = lambda u: .014 * np.sin(u * 2.2); V = lambda u: .0165 * np.sin(np.pi * np.clip(u, 0, 1) ** .62) ** .8
+    for sgn, c1, c2 in ((1, '#12141c', '#0a0c12'), (-1, '#1b1f2b', '#10131c')):
         g = grid(lambda u, v: tuple(np.stack([np.asarray(f(L * (.16 + .84 * a) - .010 * b, sgn * b * V(a) * (1 - .16 * (np.sin(a * 61) > .86)) + bend(a), .0022 + .0030 * b * (1 - b) * 2 + .004 * a * a)) for a, b in zip(np.ravel(u), np.ravel(v))]).T), 60, 5); S.add(g, 'plain', c1, c2, (0, 0, 0), shine=.25, ink=.8)
-    S.add(tube([f(L * u, bend((u - .16) / .84), .0036 + .004 * u * u) for u in t[:28]], .0010, 6), 'straw', '#8a8470', '#5a5648', ink=.6)
+    S.add(tube([f(L * u, bend((u - .16) / .84), .0036 + .004 * u * u) for u in t[:28]], .0009, 6), 'straw', '#4a4840', '#2c2a26', ink=.6)
     o = at((1092, 352), 1.9); S.add(tube([o(-.014, 0, .004), o(-.004, .001, .0045), o(.006, .004, .004), o(.015, .010, .003)], [.0052, .0050, .0036, .0008], 9), 'bone' if 'bone' in getattr(render, 'KINDS', ()) else 'plain', '#b4a684', '#7c6c4c', shine=.3)
     S.add(tube([o(-.013, -.005, .004), o(-.020, -.012, .001), o(-.030, -.010, .001), o(-.040, -.020, .001), o(-.052, -.012, .001), o(-.050, .004, .001), o(-.034, .008, .001), o(-.018, .007, .002), o(-.013, .005, .004)], .0010, 6), 'straw', '#6a4a34', '#4a3424', ink=.6)
 

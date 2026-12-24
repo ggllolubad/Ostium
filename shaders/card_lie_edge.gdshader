@@ -6,6 +6,7 @@ uniform bool mapped = false;
 uniform vec3 plain : source_color = vec3(1.0);
 uniform vec2 dir = vec2(0.6, -0.5);
 uniform float up = 0.0;
+uniform vec3 tint = vec3(1.0);
 varying vec2 at;
 varying vec4 side;
 
@@ -22,5 +23,5 @@ void fragment() {
 	c *= (0.40 + 0.60 * L) * (0.74 + 0.34 * s);
 	c *= 1.0 - 0.75 * smoothstep(0.62, 1.0, UV.y);
 	c *= 1.0 - 0.55 * smoothstep(0.14, 0.0, UV.y);
-	COLOR = vec4(c, side.a * smoothstep(1.0, 0.86, UV.y) * smoothstep(0.7, 2.4, 1.0 / max(fwidth(UV.y), 0.001)));      // thinner than a pixel or two it is no edge but a row of teeth: it fades
+	COLOR = vec4(c * tint, side.a * smoothstep(1.0, 0.86, UV.y) * smoothstep(0.7, 2.4, 1.0 / max(fwidth(UV.y), 0.001)));      // thinner than a pixel or two it is no edge but a row of teeth: it fades
 }
