@@ -2,14 +2,14 @@
 
 ## First half: Bulwark, Hexweaver, Vessel, Billman, Pursuivant (state 2026-12-23, 23:45)
 
-Guide: `art/party/rest/README.md` (rules, commands, one line per figure). Sheet: `pics/rest_first_half.jpg` (each beside its standing figure, companies of four by the fire; below them the pilot three).
+Guide: `art/party/rest/README.md` (rules, commands, one line per figure). Sheets: `pics/rest_billman_pursuivant.jpg` (the eight new ones, 2026-12-24) and, older, `pics/rest_first_half.jpg` (each beside its standing figure, companies of four by the fire; below them the pilot three).
 
 | Figure | State (2026-12-24) | Grade |
 |---|---|---|
-| `bulwark`, `hexweaver`, `vessel` and their nine paths | the reviewer's list of 08:35 (`review/rest.md`) is mended in the scripts and drawn again on GitHub | before the mending: 12 of 20 A-, among ours not `thornguard`, `last_bastion`, `ironwarden`, `hearth`, `mouth` (B+) |
-| `billman`, `__breaker`, `__hookman`, `__shieldmate`, `pursuivant`, `__arbalester`, `__inquisitor`, `__pyrewarden` | drawn new, finals and rig data on the branch, clips in `motions_soldier.py` | handed in 09:40 |
+| `bulwark`, `hexweaver`, `vessel` and their nine paths | the reviewer's lists of 08:35 and 09:27 are mended, finals on the branch | A- for eleven; `bulwark__last_bastion` B+ at 09:27, its hand on the mace drawn anew since, handed in again |
+| `billman`, `__breaker`, `__hookman`, `__shieldmate`, `pursuivant`, `__arbalester`, `__inquisitor`, `__pyrewarden` | drawn new, finals and rig data on the branch, clips in `motions_soldier.py`; the reviewer's touch-ups made | A- for all eight |
 
-Nothing in the game loads `rest_*` yet. The camp (`spoils`) falls back to the standing figure while one is missing. The motions were written but have **not been seen playing**.
+Nothing in the game loads `rest_*` yet. The camp (`spoils`) falls back to the standing figure while one is missing. The motions have been seen playing in the game (2026-12-24, `tests/rest_strip.gd`: still, breath, five moments of the gesture; on GitHub with `render 'look script tests/rest_strip.gd rest_<id> ...'`): no seam opens, no hand leaves what it holds; the Thornguard's chain and the Hearth's mantle were calmed.
 
 **Weak points that stay**
 1. `vessel__mouth`: mirrored on the right of the fire, the two gilt initials on the breast (E, V) stand reversed; best kept on the left.
