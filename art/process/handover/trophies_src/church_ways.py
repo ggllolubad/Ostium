@@ -87,9 +87,10 @@ def draw(way, d, sc=2.0):
     os.makedirs(d, exist_ok=True); picture(way, sc, (0, 0, 1600, 1000))[1].save(os.path.join(d, way + '.jpg'), quality=94); picture(way, sc * 2.6, INSET[way])[1].save(os.path.join(d, way + '_near.jpg'), quality=94)
 
 
+SUB = {'over': (592 + 8, 487, 720, 554), 'foot': (600, 655, 720, 722), 'pier': (118, 520, 238, 587)}
 def compose(way, d, out):
     """over the bare flags in the lower middle: one place nearer, so that it can be judged on a phone"""
-    im = Image.open(os.path.join(d, way + '.jpg')).convert('RGB'); near = Image.open(os.path.join(d, way + '_near.jpg')).convert('RGB'); k = im.width / 1600; x0, y0, x1, y1 = INSET[way]; w, h = (x1 - x0) * 2.6, (y1 - y0) * 2.6; X, Y = 800 - w / 2, 728; R_ = lambda *q: tuple(int(v * k) for v in q)
+    im = Image.open(os.path.join(d, way + '.jpg')).convert('RGB'); near = Image.open(os.path.join(d, way + '_near.jpg')).convert('RGB'); k = im.width / 1600; a = INSET[way]; x0, y0, x1, y1 = SUB[way]; z = near.width / (a[2] - a[0]); near = near.crop(tuple(int(v * z) for v in (x0 - a[0], y0 - a[1], x1 - a[0], y1 - a[1]))); w, h = (x1 - x0) * 3.9, (y1 - y0) * 3.9; X, Y = 800 - w / 2, 728; R_ = lambda *q: tuple(int(v * k) for v in q)
     near = near.resize(R_(w, h), Image.LANCZOS); m = Image.new('L', im.size, 0); ImageDraw.Draw(m).rectangle(R_(X - 10, Y - 10, X + w + 10, Y + h + 10), fill=255); im.paste((8, 6, 5), (0, 0), m.filter(ImageFilter.GaussianBlur(9 * k)).point(lambda v: int(v * .85))); d_ = ImageDraw.Draw(im)
     for a, b in (((x0, y1), (X, Y)), ((x1, y1), (X + w, Y))): d_.line(R_(*a, *b), fill=(150, 118, 62), width=max(1, int(k)))
     im.paste(near, R_(X, Y)); d_.rectangle(R_(X, Y, X + w, Y + h), outline=(120, 92, 56), width=int(2 * k)); d_.rectangle(R_(x0, y0, x1, y1), outline=(214, 173, 82), width=max(1, int(1.4 * k)))
