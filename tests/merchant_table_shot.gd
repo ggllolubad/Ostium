@@ -60,6 +60,15 @@ func shoot(ui: RunUI, c: String) -> void:
 	if ui.stall != null:
 		ui.stall.leave()
 	_point(null)
+	var st: Dictionary = Run.merchant_stock()      # three finds and two flasks of different kinds: a picture shows no doubles
+	var show := [["w_notched_rapier", 50], ["a_hauberk", 85], ["t_kings_ring", 140]]
+	for i in 3:
+		st.gear[i].item.id = show[i][0]
+		st.gear[i].price = show[i][1]
+	st.relic = {"id": "rl_drowned_lantern", "price": 160}
+	st.rune.id = "r_ward"
+	if st.flasks[0].card == st.flasks[1].card:
+		st.flasks[1].card = Run.C.consumables[(Run.C.consumables.find(st.flasks[0].card) + 3) % Run.C.consumables.size()]
 	ui.show_merchant()
 	if state in ["first", "way"]:        # as you come upon him; or the whole way down in steps
 		var q := ui.stall
