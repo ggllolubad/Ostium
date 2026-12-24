@@ -61,3 +61,49 @@ floor_mould_vault	floor	B	1	slabs bulge like cushions
 floor_under_the_floors	floor	B	1	stone like gold foil
 floor_casting_from_life	floor	B	1	foil on iron, blood across a hole
 floor_tepidarium	floor	B	1	pink like skin with veins
+best_families	character (hands)	A-	2	strigil hand's wrist is a cut corner
+simmering_matron	character (hands)	A-	2	bracelets stand off the wrist
+confessor	character (hands)	A-	2	-
+highwayman	character (hands)	A-	2	near thumb too long
+cauldron_bearer	character (hands)	A-	2	both fists one drawing mirrored
+the_gardener	character (hands)	A-	2	-
+ladys_fool	character (hands)	A-	2	near hand without a shadow
+lustral_priest	character (hands)	A-	2	thumb without a nail
+physic_of_the_waters	character (hands)	A-	2	fingers not seen through the glass
+tinker	character (hands)	A-	2	-
+mole_catcher	character (hands)	A-	2	-
+hookline	character (hands)	A-	2	far thumb barely shows
+unburnt_inquisitor	character (hands)	A-	2	-
+rest_alchemist	character (rest)	A-	1	shirt one flat board behind
+rest_alchemist__plaguewright	character (rest)	A-	1	a second limp sleeve behind the near one
+rest_alchemist__apothecary	character (rest)	B+	1	far hand hangs from the chin without a sleeve
+rest_alchemist__transmuter	character (rest)	B+	1	legs are a heap
+inventory_A_blanket	mockup	B+	1	the sum beside the Skull looks wrong
+inventory_B_fire	mockup	B	1	too much, too small, names collide
+inventory_C_tent	mockup	B	1	nothing changes on the figure when dressed
+mother_of_brine	character (hands)	A-	2	loose outline at the far wrist
+pearl_diver	character (hands)	A-	2	rope held by nothing
+gas_burner	character (hands)	A-	2	spark twice the same
+timberman	character (hands)	A-	2	knuckles like beads
+bloated	character (hands)	A-	2	little finger like a second thumb
+anchor_brute	character (hands)	A-	2	-
+bronze_automaton	character (hands)	A-	2	-
+cyclops_smith	character (hands)	A-	2	-
+frog_catcher	character (hands)	A-	2	-
+gas_miner	character (hands)	A-	2	-
+invalid_countess	character (hands)	A-	2	-
+ky_hosteller	character (hands)	A-	2	-
+ky_hosteller_room	character (hands)	A-	2	-
+leech_barber	character (hands)	A-	2	-
+siren	character (hands)	A-	2	-
+steam_nymph	character (hands)	A-	2	-
+choirboy	character (hands)	B+	2	far hand has no wrist
+stilt_hall	character (hands)	B+	2	a third arm under the rail
+rest_billman	character (rest)	A-	1	-
+rest_billman__breaker	character (rest)	A-	1	bill bolt upright beside a small sitter
+rest_billman__hookman	character (rest)	A-	1	skirt a round bag
+rest_billman__shieldmate	character (rest)	A-	1	two scraps without an outline
+rest_pursuivant	character (rest)	A-	1	folded arms one brown
+rest_pursuivant__arbalester	character (rest)	A-	1	coat a smooth sack behind
+rest_pursuivant__inquisitor	character (rest)	A-	1	eye looks over the book
+rest_pursuivant__pyrewarden	character (rest)	A-	1	censer cords stand up in the air
