@@ -97,11 +97,12 @@ static void picture(int c, char **v) {
     if (GROUP == 1) { VIS = 2; bool any = false; float u = NEARZ; for (int i = 0; i < 160 && u < FARZ; i++) { PX = u * pxk; float q = map(o + r * u).d * .8f - w * u; if (q < .01f) { any = true; break; } u += fmaxf(q * STEP, .02f); } VIS = EYEVIS; if (!any) { T0[(size_t)y * TW + x] = FARZ; continue; } }   // no mid thing in this block: nothing to do
     for (int i = 0; i < 200 && t < FARZ; i++) { PX = t * pxk; float q = soft(o + r * t) * .8f - w * t; if (q < .02f) break; t += q * STEP; } T0[(size_t)y * TW + x] = fmaxf(nz, t - .05f); }
   #ifdef LOWVIEW
-  // how far down a near thing may go before the floor hides it: to row 480. A near drift that lies lower than the floor behind it was drawn whole above that row, so it runs on a little and dies away unevenly, or it would be cut off flat
-  std::vector<float> REACH(W, 480.f), DEEP(W, 0.f); if (GROUP == 2) {
+  // LOWSOFT=<file>: rooms whose near snow lies lower than the floor behind it. There it is drawn on whole, and rooms_low.py lets it melt into the ground (cut by depth it ended flat at row 480). The file gets how deep it lies, column by column
+  std::vector<float> DEEP(W, 0.f); std::vector<char> WHOLE(W, 0); if (const char *sf = getenv("LOWSOFT")) if (GROUP == 2) {
     #pragma omp parallel for schedule(dynamic, 8)
     for (int x = 0; x < W; x++) { float ux = x0 + (x + .5f) / S; v3 d = {(ux - CX) / FL, (HZ - 480) / FL, 1}; v3 r = nrm(d); float t, tf; H h; VIS = 4; if (!march(o, r, NEARZ, 9.f, t, h, pxk)) continue; VIS = 1; if (march(o, r, 1.5f, t - .02f, tf, h, pxk)) DEEP[x] = t - tf; VIS = EYEVIS; }
-    int R_ = lrintf(16 * S); for (int x = 0; x < W; x++) { if (DEEP[x] <= 0) continue; float m = 0; int n = 0; for (int k = -R_; k <= R_; k += 2) { int j = x + k; m += j < 0 || j >= W ? DEEP[x] : DEEP[j]; n++; } float ux = x / S; REACH[x] = 482 + sat(m / n / .22f) * (34 + 26 * ns(V(ux * .021f, 3, 1)) + 9 * ns(V(ux * .07f, 3, 2))); } }
+    int R_ = lrintf(30 * S); for (int x = 0; x < W; x++) for (int k = -R_; k <= R_; k++) if (x + k >= 0 && x + k < W && DEEP[x + k] > 0) WHOLE[x] = 1;
+    if (FILE *Q = fopen(sf, "wb")) { fwrite(DEEP.data(), 4, W, Q); fclose(Q); } }
   #endif
   for (int yb = 0; yb < Hh; yb += BAND) { int ye = yb + BAND < Hh ? yb + BAND : Hh; std::fill(A.begin(), A.end(), 0.f); std::fill(B.begin(), B.end(), 0.f);
   #pragma omp parallel for schedule(dynamic, 2)
@@ -111,7 +112,7 @@ static void picture(int c, char **v) {
     #endif
     float *f = &A[((size_t)(y - yb) * W + x) * NCH]; float t; H h; if (GROUP == 1 && T0[(size_t)(y / 8) * TW + x / 8] >= FARZ) continue; if (march(o, r, T0[(size_t)(y / 8) * TW + x / 8], FARZ, t, h, pxk * 1.f)) { if (GROUP == 1 && h.id < 1000) { f[0] = t / l; f[4] = h.id; continue; }   /* the mid layer keeps only its own things */
       #ifdef LOWVIEW
-      if (GROUP == 2 && uy > REACH[x]) { float tf; H hf; VIS = 1; bool fl = march(o, r, 1.5f, t - .02f, tf, hf, pxk * 2); VIS = EYEVIS; if (fl) continue; }   // the floor is before it: what stands near us ends where it meets the ground
+      if (GROUP == 2 && uy > 480 && !WHOLE[x]) { float tf; H hf; VIS = 1; bool fl = march(o, r, 1.5f, t - .02f, tf, hf, pxk * 2); VIS = EYEVIS; if (fl) continue; }   // the floor is before it: what stands near us ends where it meets the ground
       #endif
       facts(o, r, t, h, pxk, f, 1 / l);
       if (h.id == WATER_ID && !B.empty()) { float *g = &B[((size_t)(y - yb) * W + x) * NCH]; v3 p = o + r * t, n = {f[1], f[2], f[3]}, q = nrm(r - n * (2 * dot(r, n))); q.y = fabsf(q.y) + .004f; q = nrm(q); H h2; float t2; if (march(p + V(0, .02f, 0), q, .02f, FARZ, t2, h2, pxk * 2 + t * pxk * .1f)) { facts(p, q, t2, h2, pxk * 2, g, 1); g[0] = f[0] + t2; } else skyfact(p, q, g); } }
