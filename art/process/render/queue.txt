@@ -6,9 +6,22 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd r1_inf_still python3 art/abbey_mock/ink3/table_infirmarium.py still
-cmd r1_inf_room python3 art/abbey_mock/ink3/table_infirmarium.py room
-cmd r1_inf_flow python3 art/abbey_mock/ink3/table_infirmarium.py flow
-cmd r1_inf_move_1_8 python3 art/abbey_mock/ink3/table_infirmarium.py move 1 8
-cmd r1_inf_move_9_16 python3 art/abbey_mock/ink3/table_infirmarium.py move 9 16
-cmd r1_inf_move_17_24 python3 art/abbey_mock/ink3/table_infirmarium.py move 17 24
+cmd s2scr_room python3 art/abbey_mock/ink3/table_scriptorium.py room
+cmd s2scr_still python3 art/abbey_mock/ink3/table_scriptorium.py still
+cmd s2scr_m1 python3 art/abbey_mock/ink3/table_scriptorium.py move 1 8
+cmd s2scr_m2 python3 art/abbey_mock/ink3/table_scriptorium.py move 9 16
+cmd s2scr_m3 python3 art/abbey_mock/ink3/table_scriptorium.py move 17 24
+cmd s2scr_flow python3 art/abbey_mock/ink3/table_scriptorium.py flow
+cmd s2smi_room python3 art/abbey_mock/ink3/table_smithy.py room
+cmd s2smi_still python3 art/abbey_mock/ink3/table_smithy.py still
+cmd s2smi_m1 python3 art/abbey_mock/ink3/table_smithy.py move 1 8
+cmd s2smi_m2 python3 art/abbey_mock/ink3/table_smithy.py move 9 16
+cmd s2smi_m3 python3 art/abbey_mock/ink3/table_smithy.py move 17 24
+cmd s2smi_flow python3 art/abbey_mock/ink3/table_smithy.py flow
+cmd s2cha_room python3 art/abbey_mock/ink3/table_chapter.py room
+cmd s2cha_still python3 art/abbey_mock/ink3/table_chapter.py still
+cmd s2cha_m1 python3 art/abbey_mock/ink3/table_chapter.py move 1 8
+cmd s2cha_m2 python3 art/abbey_mock/ink3/table_chapter.py move 9 16
+cmd s2cha_m3 python3 art/abbey_mock/ink3/table_chapter.py move 17 24
+cmd s2cha_flow python3 art/abbey_mock/ink3/table_chapter.py flow
+cmd s2old_scr env INK3_CACHE=/tmp/ic python3 art/abbey_mock/ink3/bake.py scriptorium
