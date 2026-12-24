@@ -1,0 +1,4 @@
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+     at: initialize (servers/audio_server.cpp:247)
+     at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2556)

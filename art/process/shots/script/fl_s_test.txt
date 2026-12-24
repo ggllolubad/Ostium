@@ -1,0 +1,54 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   a room with its floor uses it, another keeps the sheets
+ok   three cards for the first hero
+ok   the others' packs wait face down
+ok   the card taken is in the deck
+ok   the next hero's cards are turned over
+ok   nothing can be taken
+ok   Press on asks once while a hero has not chosen
+ok   pressed again it leaves the cards
+ok   and the chart is next
+ok   a fallen hero is not asked
+ok   gear, rune and relic lie there
+ok   they still lie there when the cards are gone
+ok   pressing on
+ok   gear nobody took is in the pack
+ok   so are the relic and the rune
+ok   nothing is owed any more
+ok   gear can be given at once
+ok   and is worn, not packed
+ok   the cards still wait
+ok   a relic can be left lying
+ok   only as many relics lie there as can be carried
+ok   the cap holds
+ok   striking opens the deck over the floor
+ok   Back shows the same three cards
+ok   a struck card is gone and the next hero chooses
+ok   a Basic can give way
+ok   which one is asked on a page over the floor
+ok   the deck does not grow
+ok   one may go on past the cards
+ok   a level is chosen before the company goes on
+ok   the talent chosen is kept
+ok   then the calling, on its page over the floor
+ok   the calling is taken
+ok   then the upgrade
+ok   and the floor again, with what is left on it
+ok   Press on leaves cards, never a talent
+ok   a reload owes the same
+ok   it opens on the floor again and pays no gold twice
+ok   with the same things lying there
+ok   the camp waits behind the spoils
+ok   then the camp opens
+ok   a ruler's spoils lie there
+ok   and their thing, if it is drawn
+ok   the view has risen to it
+ok   and the descent ends after them
+ok   the first hero's three cards lie on the crypt's floor
+ok   the card pressed is the card taken, and the next hero's turn comes
+ok   nothing may be taken
+ok   after the last hero the way goes on, once
+ok   the setting brings the old sheets back
+ok   floor and sheets give the same: [[[1, 1, 1], 1, 1, 0, "map"], [[1, 1, 1], 1, 1, 0, "map"]]
+all ok
