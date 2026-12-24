@@ -226,6 +226,9 @@ func world_angle(b: String) -> float:
 func _draw() -> void:
 	if rig.is_empty():
 		return
+	# a Control tells the renderer it fills its own size and no more, and the body's CanvasGroup draws only inside that: every weapon swung
+	# past the resting outline was cut off in a box (the native ones too, 2026-12-24). Let what is drawn say how far it reaches
+	RenderingServer.canvas_item_set_custom_rect(get_canvas_item(), false)
 	_sort_layers()
 	var root := _root()
 	# a layer on no bone is the contact shadow on the floor: it follows the figure across the floor but never leans,

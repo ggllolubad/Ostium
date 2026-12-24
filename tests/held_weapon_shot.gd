@@ -142,6 +142,6 @@ func _fights() -> void:
 			continue
 		var v: UiUnit = m.unit_views[m.s.heroes[0].id]
 		v.mp.play(a[5])
-		for fr in 66:
+		for fr in int(OS.get_environment("FRAMES")) if OS.get_environment("FRAMES") != "" else 66:
 			await process_frame
 			root.get_texture().get_image().save_png(out.path_join("blow_%03d.png" % fr))

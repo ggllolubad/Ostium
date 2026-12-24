@@ -185,7 +185,7 @@ function gatebreaker() {
   // the chain: one chain, made fast to a ring on the grip's collar, wound up the haft (each run over the front ends at the haft's edge,
   // where it goes behind) and hooked to the socket under the ram's jaw. Wound tight: nothing swings
   const u0 = 63, u1 = X - 40, hw = 8.6, runs = 3, pitch = (u1 - u0 + 14) / runs;
-  clip(f, [[...Q(u0 - 6, -hw - 1.6), 1], [...Q(u1 + 8, -hw - 1.6), 1], [...Q(u1 + 8, hw + 1.6), 1], [...Q(u0 - 6, hw + 1.6), 1]], () => {
+  clip(f, [[...Q(u0 - 6, -hw + 0.9), 1], [...Q(u1 + 8, -hw + 0.9), 1], [...Q(u1 + 8, hw - 0.9), 1], [...Q(u0 - 6, hw - 0.9), 1]], () => {
     for (let k = 0; k < runs; k++) {
       const a = Q(u0 + pitch * k - 8, -hw - 2), b = Q(u0 + pitch * (k + 0.8) - 2, hw + 2), L = E.len(sub(b, a)), n = 6, an = Math.atan2(b[1] - a[1], b[0] - a[0]);
       f.line([add(a, [2.5, 3.5]), add(b, [2.5, 3.5])], 8, '#120b08', { straight: true, op: 0.55 });   // its shadow on the wood
