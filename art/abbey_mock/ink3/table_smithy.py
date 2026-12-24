@@ -454,6 +454,19 @@ def with_her(S, im):
     return np.clip(im * (1 - L[..., 3:] / 255 * f) + L[..., :3] * f, 0, 255).astype(np.uint8)
 
 
+def her_outline():
+    """bake.py cuts it from the rig's full.webp, where she stands otherwise than in the room"""
+    from PIL import Image
+    import cv2
+    d = os.path.join(OUT, 'room'); R = json.load(open(os.path.join(d, 'room.json'))); J = json.load(open(os.path.join(HERE, 'table_smithy_keeper.json'))); q = 2; W, H = 1920 * q, 1200 * q; L = R['live']; k = L['box'][2] / J['box'][2]
+    def lay(al, x, y, w, h): return cv2.warpAffine(al.astype(np.float32), np.float32([[w * q / al.shape[1], 0, (x + 160) * q], [0, h * q / al.shape[0], (y + 100) * q]]), (W, H), flags=cv2.INTER_AREA)
+    p = np.asarray(Image.open(os.path.join(HERE, 'table_smithy_keeper.webp')))[..., 3]; h = lay(p, L['box'][0] - J['pad'] * k, L['box'][1] - J['pad'] * k, p.shape[1] / J['px'] * k, p.shape[0] / J['px'] * k)
+    f = lay(np.asarray(Image.open(os.path.join(d, 'front.webp')))[..., 3], *L['front']); m = ((h > 110) & (f < 128)).astype(np.uint8); n, lb, st, _ = cv2.connectedComponentsWithStats(m); m = np.isin(lb, [i for i in range(1, n) if st[i][4] > 900 * q * q]).astype(np.uint8) * 255      # not the scraps of her seen under the bench
+    e = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1)); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, e(5 * q)); m = ((cv2.GaussianBlur(m, (0, 0), 1.6 * q) > 127) * 255).astype(np.uint8); line = np.clip(cv2.dilate(m, e(3 * q)).astype(np.float32) - m, 0, 255); halo = cv2.GaussianBlur(line, (0, 0), 4 * q)
+    al = cv2.resize(np.clip(np.maximum(line, halo * 1.4), 0, 255), (1920, 1200), interpolation=cv2.INTER_AREA); o = np.zeros((1200, 1920, 4), np.uint8); o[..., :3] = 255, 236, 200; o[..., 3] = al; Image.fromarray(o).save(os.path.join(d, 'hover', 'keeper_outline.png'), optimize=True)
+    c = cv2.convexHull(np.argwhere(m[::4, ::4] > 0)[:, ::-1].astype(np.int32))[:, 0]; R['hotspots']['keeper']['poly'] = [[round(float(x) * 4 / q - 160, 1), round(float(y) * 4 / q - 100, 1)] for x, y in c]; json.dump(R, open(os.path.join(d, 'room.json'), 'w'), indent=1); print('outline', len(c))
+
+
 def main(a):
     from PIL import Image
     if a[0] == 'look':
@@ -465,7 +478,7 @@ def main(a):
         S, im = shot(1.0, 2.0, (-400, -125, 2000, 1125), things=False, spp=1.5); Image.fromarray(im).save(os.path.join(OUT, 'table.webp'), quality=93, method=6)
     elif a[0] == 'room':          # the room again with the bench in it, and the keeper's own files (bake.py)
         S, im = shot(0.0, 2.0, spp=1.0); d = os.path.join(OUT, 'room'); os.makedirs(d, exist_ok=True); im = Image.fromarray(im); im.save(os.path.join(d, 'room.webp'), quality=93, method=6)
-        J = json.load(open(os.path.join(HERE, '../../../assets/art/hub/rooms/smithy/room.json'))); json.dump(J, open(os.path.join(d, 'room.json'), 'w')); bake.keeper_files(S, im, sys.modules[__name__], d)
+        J = json.load(open(os.path.join(HERE, '../../../assets/art/hub/rooms/smithy/room.json'))); json.dump(J, open(os.path.join(d, 'room.json'), 'w')); bake.keeper_files(S, im, sys.modules[__name__], d); her_outline()
     elif a[0] == 'move':
         d = os.path.join(OUT, 'move'); os.makedirs(d, exist_ok=True); i0, i1 = (int(a[1]), int(a[2])) if len(a) > 2 else (0, STEPS)
         for i in range(i0, i1 + 1):
@@ -475,6 +488,8 @@ def main(a):
             print('frame', i, flush=True)
     elif a[0] == 'keeper':        # small and quick: her place, the lamps as she sees them and the light where she stands, for tests/keeper_still.gd
         d = a[1]; os.makedirs(d, exist_ok=True); S, im = shot(0.0, .5, spp=.4); json.dump(json.load(open(os.path.join(HERE, '../../../assets/art/hub/rooms/smithy/room.json'))), open(os.path.join(d, 'room.json'), 'w')); bake.keeper_files(S, Image.fromarray(im), sys.modules[__name__], d); light()
+    elif a[0] == 'outline':       # the light round her when the pointer is on her, cut from her as the game shows her (after `room` and keeper_still.gd); a second
+        her_outline()
     elif a[0] == 'flow':          # where everything goes between the pictures: geometry alone, a minute for all
         d = os.path.join(OUT, 'move'); R = {'%02d' % i: flow(i, d) for i in range(STEPS + 1)}
         json.dump(dict(steps=STEPS, reach=R), open(os.path.join(OUT, 'move.json'), 'w'))

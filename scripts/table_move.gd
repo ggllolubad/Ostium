@@ -28,6 +28,7 @@ func show_at(u: float) -> void:
 		var first := i == 0
 		var a: Texture2D = live if first and live != null else (kit.tex(kit.dir() + "room/room.webp") if first else kit.tex(kit.frame_path(i)))
 		_m.set_shader_parameter("a", a)
+		_m.set_shader_parameter("crisp_a", 0.0 if first else 0.6)
 		_m.set_shader_parameter("b", kit.tex(kit.frame_path(i + 1)))
 		_m.set_shader_parameter("fa", kit.tex(kit.flow_path(i)))
 		_m.set_shader_parameter("fb", kit.tex(kit.flow_path(i + 1)))
