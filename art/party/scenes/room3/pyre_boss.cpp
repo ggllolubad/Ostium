@@ -85,7 +85,7 @@ static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; WS w = wall(
     case STALL: s.al = hex(0x1b181a) * (1 + .4f * ns(p * 5.f)); s.wet = .4f; break;
     case LOG: { s.al = mix3(hex(0x1c191b), hex(0x3c383a), .5f + .6f * ns(p * 7.f)); Vo v = voro(p * 11.f); s.ln = .7f * ss(.07f, .02f, v.b - v.a) * (s.px < .012f); s.al = mix3(s.al, hex(0x8c888a), .6f * ss(.35f, .9f, s.n.y) * ss(-.1f, .4f, ns(p * 4.f))); s.wet = .5f; break; }
     case ASHM: s.al = mix3(hex(0x8e8a8c), hex(0xb8b4b6), .5f + .6f * fbm(p * 6.f, 3)); break;
-    case VOIDID: voidSurf(s); break;
+    case VOIDID: { voidSurf(s); float an = atan2f(p.x - AX, p.z - AZ) * AR, f = fbm(V(an * 1.5f, p.y * .55f, 3), 5), g = ns(V(an * 4.f + .8f * f, p.y * .45f, 9)); s.al = mix3(V(.10f, .08f, .15f), V(.62f, .48f, .84f), ss(-.25f, .75f, f + .45f * g + .05f * (p.y - 4.5f))); s.em = V(1e-4f, 1e-4f, 1e-4f); s.sky = 1; break; }      // not a black sheet: a violet dark that moves, paler toward the top
   }
   s.id = id0; }
 #include "main.h"
