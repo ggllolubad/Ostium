@@ -6,14 +6,8 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd table_still python3 art/abbey_mock/ink3/table_smithy.py still
-cmd table_room python3 art/abbey_mock/ink3/table_smithy.py room
-cmd table_move_a python3 art/abbey_mock/ink3/table_smithy.py move 0 6
-cmd table_move_b python3 art/abbey_mock/ink3/table_smithy.py move 7 13
-cmd table_move_c python3 art/abbey_mock/ink3/table_smithy.py move 14 17
-cmd table_move_d python3 art/abbey_mock/ink3/table_smithy.py move 18 20
-cmd table_move_e python3 art/abbey_mock/ink3/table_smithy.py move 21 24
-cmd table_items_a python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place rack_f,rack_n,tray,stock,mid_gear all
-cmd table_items_b python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place gear_f,gear_n,room_gear all
-cmd table_items_c python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --place anvil,room_rack,mid_rack all
-cmd table_things python3 art/abbey_mock/ink3/table_smithy.py things
+low silence_boss
+low silence_rift
+low silence_camp
+low silence_tundra
+low rime_glacier
