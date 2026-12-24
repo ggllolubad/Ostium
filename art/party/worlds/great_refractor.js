@@ -137,7 +137,7 @@ function greatRefractor() {
   leg(HF_, KF, AF, 0.35, 'f');
   // far arm: up under the tube to the focusing collar
   split(f, () => man([[158, 392], [186, 378], [214, 396], [244, 414], [262, 412], [256, 392], [284, 388], [292, 430], [276, 460], [244, 460], [206, 440], [176, 420]], [{ p: [SF, EF], r: [24, 21], h: 1 }, { p: [EF, WF], r: [21, 16], h: 1 }, ...[[[232, 412], [240, 430], [234, 452]], [[252, 414], [262, 432], [262, 458]], [[262, 412], [276, 420], [290, 416]]].map((p, i) => ({ p, r: [4, 6, 4], h: 0.8, add: true, k: i % 2 ? -1 : 1 }))], T.slate.map(c => mix(c, '#141a24', 0.35)), p => p[0] < 176), [['upperarm_f', side(EF, norm(sub(SF, EF)), 22)], ['forearm_f', side(EF, norm(sub(WF, EF)), 22)]]);
-  f.bone('hand_f'); require('./kit_fist').regrasp(f, [[268, 394], [262, 366], -1.35, 32, { thumb: true }], [268, 394], [262, 366], -0.15, 32, SK, { side: 'r', view: 'palm', el: EF, name: 'refractor f', mouth: [[290.3, 392.6], [253.7, 397.5]], auto: true });
+  f.bone('hand_f'); require('./kit_fist').regrasp(f, [[268, 394], [262, 366], -1.35, 32, { thumb: true }], [268, 394], [262, 366], -0.15, 32, SK, { side: 'r', view: 'palm', el: EF, name: 'refractor f', bow: 0, mouth: [[292, 401], [252, 403]], auto: true }); f.bone('forearm_f'); require('./kit_fist').aside(f, () => man([[249, 393], [270, 389], [291, 391], [293, 408], [271, 413], [250, 410]], [{ p: [[250, 401], [292, 400]], r: [11, 11], h: 1 }], T.black.map(c => mix(c, '#141a24', 0.15)), null), 0); f.bone('hand_f');
   leg(HN, KN, AN, 0, 'n');
   // the coat: quilted, belted, split skirts; frost on the side the wind came from
   f.bone('torso');
