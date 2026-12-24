@@ -6,9 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 1.5 frost_selkie galley_cook herald_of_heaven
-figures --px 1.5 jotun_thane firstbreaker mead_bearer
-figures --px 1.5 obsidian_maiden rime_thrall steam_wraith
-figures --px 1.5 barrow_draugr gravedigger the_swollen
-figures --px 1.5 berserker fire_setter barrow_king
-figures --px 1.5 fleet_marine great_refractor clock_jack
+cmd rb22 python3 tools/art/items3d/sheet.py /tmp/shots/rb22 --floor --px 3 --n 6 rx_hive_queen rx_hearth_grandmother rx_antlered_mother
+cmd rb22r python3 tools/art/items3d/sheet.py /tmp/shots/rb22r --round --sides 4 --px 1.0 rx_hive_queen rx_hearth_grandmother rx_antlered_mother
