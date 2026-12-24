@@ -375,6 +375,16 @@ func _do_scriptorium() -> void:
 	ok(await _line(Data.ENEMIES[ks[0]].name) and _all().contains("met 2, slain 1") and _all().contains("Moves"), "an entry opens on the right-hand page")
 	ok(_all().contains("courses") and count("slip") == 1, "its courses are unknown: a slip offers a study")
 	ok(await press("slip") and int(d.ostia) == o - int(Abbey.A.scriptorium.study) and Abbey.codex_depth(ks[0]) == 3 and count("slip") == 0 and _all().contains("Courses:"), "the study is paid (%d) and written out" % int(Abbey.A.scriptorium.study))
+	# the keys and the pad walk over the same buttons as the pointer (KeyWalk)
+	d.codex.foes[ks[2]] = [1, 0]
+	P.sel = {"kind": "foe", "key": ks[2]}
+	P.refresh()
+	await fr(60)        # the door's ink has gone from the screen
+	var walk := root.get_node_or_null("KeyWalk")
+	var reach: Array = walk.things().filter(func(x): return x.has("node")).map(func(x): return x.node) if walk != null else []
+	var miss: Array = P.pieces.filter(func(p): return p.hit != null and not p.hit.disabled and p.hit.mouse_default_cursor_shape == Control.CURSOR_POINTING_HAND and not reach.has(p.hit)).map(func(p): return p.key)
+	var lines: int = P.words.get_children().filter(func(b): return b is Button and b.get_meta("ink", "") == "wash" and not b.is_queued_for_deletion() and not reach.has(b)).size()
+	ok(not reach.is_empty() and miss.is_empty() and lines == 0, "keys and the pad reach every tongue, slip, corner, line and the Album (missed: %s, %d lines)" % [", ".join(miss), lines])
 	ok(await _line(Data.ENEMIES[ks[1]].name) and count("slip") == 0 and _all().contains("Courses:"), "one slain three times needs none")
 	d.ostia = int(Abbey.A.scriptorium.study) - 1
 	d.codex.foes[ks[2]] = [1, 0]
