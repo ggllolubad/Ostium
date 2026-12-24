@@ -131,3 +131,4 @@ No question, done in the repairs: or_bird_bone_ward, pv_clean_the_lock, ve_last_
 - DONE (23 Dec, afternoon): both hero changes are on all cards. For the 4K chat: cardart_cm/sheets/hero_patch on the branch cardart-workspace.
 - QUESTION 3 (23 Dec, afternoon): Bright Margin (Elementalist, all six versions): a glowing leafy vine grows out of the page's border and winds round the foe's arm, which lies on the book. A reviewer reads it as binding him. It is a plant that attacks, no rope or chain, so I left it. Offer: the vine shoots up and stabs at him from one side, no turns round the arm.
 - 23 Dec, 16:50: ALL 558 Elementalist versions reviewed, one by one. Faults found per look: 90, 49, 61, 45, 29, 17, 0. All cured. Final export remade: 1,615 pictures at 840 x 459. Open: QUESTION 3 (Bright Margin's vine). Nothing pushed to the game.
+- 23 Dec, 16:39: ANSWER to QUESTION 3: Cole keeps Bright Margin as it is. He also says: ready to merge and finalize.
