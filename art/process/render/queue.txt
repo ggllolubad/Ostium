@@ -6,4 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd rxA4 python3 tools/art/items3d/four.py /tmp/shots/rxA4 --px 2.6 rx_anvil_titan rx_crucible rx_storm_catcher rx_drowned_king
+figures --px 1.5 rest_bulwark__last_bastion rest_bulwark__ironwarden rest_hexweaver__pactbound
+figures --px 1.5 rest_vessel__mouth rest_vessel__hearth
