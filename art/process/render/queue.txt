@@ -6,9 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd mt3-a cd tools/art/maps && export INK3_TMP=/tmp && python3 things.py drowned garden fleet
-cmd mt3-b cd tools/art/maps && export INK3_TMP=/tmp && python3 things.py rime mire barrow
-cmd mt3-c cd tools/art/maps && export INK3_TMP=/tmp && python3 things.py baths pyre hive
-cmd mt3-d cd tools/art/maps && export INK3_TMP=/tmp && python3 things.py pits foundry coast
-cmd mt3-e cd tools/art/maps && export INK3_TMP=/tmp && python3 things.py spire silence sky
-cmd ms3b-rime cd tools/art/maps && export INK3_TMP=/tmp && python3 build.py 2.4 rime
+cmd spoils_film2 bash art/process/render/film.sh film tests/spoils_film.gd spoils2 1600x1000
+cmd spoils_stills2 bash art/process/render/film.sh stills tests/spoils_film.gd spoils2 1920x1200 1920x1080:vulkan 1440x1080
