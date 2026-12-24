@@ -540,19 +540,6 @@
 ]
 },
 {
-"name": "hand_f_rim",
-"bone": "hand_f",
-"z": 16.6,
-"pos": [
-220.0,
-385.33
-],
-"size": [
-22.0,
-8.0
-]
-},
-{
 "name": "thigh_n_rim",
 "bone": "thigh_n",
 "z": 9.6,
