@@ -179,7 +179,7 @@ func _works() -> void:
 	var us := Abbey.all_unlocks()
 	var ids := us.keys()
 	_heading(J.book.c.left, "Works of the Abbey")
-	_heading(J.book.c.right, "Still to be raised" if ids.any(func(i): return not Run.meta.unlocked.has(i)) else "All is raised")
+	_heading(J.book.c.right, "under the Prior's Seal")
 	for i in ids.size():
 		var id: String = ids[i]
 		var u: Dictionary = us[id]
