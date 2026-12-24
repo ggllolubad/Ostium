@@ -22,7 +22,7 @@ class Open:
     def page(s, side, u, v, up=0.0): x, y = s.leaf(side, 1.0, np.asarray(u, float)); return side * x, y + up + s.wave(side, u, v), (np.asarray(v, float) - .5) * s.h
     def wave(s, side, u, v): u, v = np.asarray(u, float), np.asarray(v, float); return s.t[side] * (.035 * np.sin(v * 5 + side + s.seed) * u + .05 * np.exp(-((1 - u) / .10) ** 2 - ((v - (.0 if side > 0 else 1.)) / .16) ** 2))      # it has lain in a damp house; one corner thumbed up
 
-    def put(s, S, o, c='#4a1e1a', page=('#aa9d80', '#8c7e60'), edge=('#ad9c72', '#7e6d4a'), brass=True, ribbon='#7a1e1c', clasps=True, rules=None, layers=9, ry=0.0):
+    def put(s, S, o, c='#4a1e1a', page=('#aa9d80', '#8c7e60'), edge=('#ad9c72', '#7e6d4a'), brass=True, ribbon='#7a1e1c', tail=.060, clasps=True, rules=None, layers=9, ry=0.0):
         w, h, bt, sq = s.w, s.h, s.bt, s.sq; R = rng(s.seed); P = lambda m: m.rot('y', ry).move(*o); add_ = lambda m, *a, **k: S.add(P(m), *a, **k)
         # the boards, their leather turned over the rim; the back between them
         for d in (-1, 1):
@@ -47,7 +47,7 @@ class Open:
                 e = n - 1; F += [np.array([[e, n + e, 2 * n + e], [e, 2 * n + e, 3 * n + e]])]; F = np.concatenate(F)
                 m = Mesh(V, F if d < 0 else F[:, ::-1], crease=.5); m.T = np.stack([m.V[:, 0] * .3 + m.V[:, 2] * .3, m.V[:, 1] * 5, 0 * m.V[:, 0]], 1); E.append(m)
             add_(add(E), 'straw', *edge, ink=.55, shine=.04)
-            f = lambda u, v, d=d: s.page(d, (u ** 1.6), v, .0008); m = grid(f, 44, 26, T=lambda u, v, d=d: (d * u ** 1.6 * w, (v - .5) * h, 0 * u + d)); m.F = m.F if np.cross(m.V[m.F[0, 1]] - m.V[m.F[0, 0]], m.V[m.F[0, 2]] - m.V[m.F[0, 0]])[1] > 0 else m.F[:, ::-1]; add_(m, 'hide', *page, shine=.05, ink=.8)
+            f = lambda u, v, d=d: s.page(d, (u ** 1.6), v, .0008); m = grid(f, 44, 26, T=lambda u, v, d=d: (d * u ** 1.6 * w + s.seed * 1.7 - 6.8, (v - .5) * h, 0 * u + d)); m.F = m.F if np.cross(m.V[m.F[0, 1]] - m.V[m.F[0, 0]], m.V[m.F[0, 2]] - m.V[m.F[0, 0]])[1] > 0 else m.F[:, ::-1]; add_(m, 'hide', *page, shine=.05, ink=.8)
             # one leaf not lying close: its edge shows a finger's breadth of shadow under the top one
             if rules:      # ruled with a plummet for the hand that writes in it: (u0, u1, v0, v1, lines)
                 u0, u1, v0, v1, n = rules; L = [line(s, d, (u_, u_), (.03, .97)) for u_ in ((u0, u1) if d > 0 else (1 - u1 + .02, 1 - u0 + .02))] + [line(s, d, (.05, .985), (v, v)) for v in (v0, v1)] + ([line(s, d, (u0, u1) if d > 0 else (1 - u1 + .02, 1 - u0 + .02), (v, v)) for v in np.linspace(v0, v1, n + 2)[1:-1]] if n else [])
@@ -58,7 +58,7 @@ class Open:
             for d, q in Q: x, y = s.leaf(d, q, np.array(.004)); L.append((d * float(x), float(y) + .0012, z * (h / 2 + .0006)))
             add_(tube(smooth_path(L, 3), .0017, 6), 'cloth', '#7a2a22', '#c8b27a', (.0052, 500, 0, 0), ink=.7)
         if ribbon:
-            q = [(.001, s.bt + .36 * s.t[1], h * .46), (.0022, s.bt + .37 * s.t[1], 0), (.003, s.bt + .36 * s.t[1], -h * .49), (.006, .012, -h * .5 - .006), (.010, .0016, -h * .5 - sq - .010), (.018, .0014, -h * .5 - sq - .034), (.013, .0014, -h * .5 - sq - .060)]
+            q = [(.001, s.bt + .36 * s.t[1], h * .46), (.0022, s.bt + .37 * s.t[1], 0), (.003, s.bt + .36 * s.t[1], -h * .49), (.006, .012, -h * .5 - .006), (.010, .0016, -h * .5 - sq - .010), (.018, .0014, -h * .5 - sq - .010 - tail * .4), (.013, .0014, -h * .5 - sq - tail)]
             q = smooth_path(q, 5); wd = .0042; V = np.concatenate([q + (-wd, 0, 0), q + (wd, .0002, 0)]); n = len(q); i = np.arange(n - 1); add_(thick(Mesh(V, np.concatenate([np.stack([i, i + 1, i + n + 1], 1), np.stack([i, i + n + 1, i + n], 1)]), crease=-1), .0007), 'cloth', ribbon, geo_mix(ribbon, '#200806', .4), (0, 700, 0, .1), ink=.55, shine=.12)
         if clasps:         # two straps on the right board, let go and lying on the table; their pins on the left one
             x1 = s.t[1] * .75 + w + sq

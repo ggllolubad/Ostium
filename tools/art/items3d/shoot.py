@@ -151,7 +151,14 @@ def shoot(J, id, pl, px=2.2, lift=.035, seed=11, turn=None, flames=False):
 
 def pack(P, f, pad=3, mode='RGBA'):
     """pictures {name: array} on one sheet (shelves, tallest first) -> {name: [x, y, w, h]}"""
-    W = max(256, int(np.ceil(np.sqrt(sum((p.shape[0] + pad) * (p.shape[1] + pad) for p in P.values()) * 1.12) / 64) * 64), max(p.shape[1] for p in P.values()) + 2 * pad); x = y = pad; hh = 0; R = {}
+    W = max(256, int(np.ceil(np.sqrt(sum((p.shape[0] + pad) * (p.shape[1] + pad) for p in P.values()) * 1.12) / 64) * 64), max(p.shape[1] for p in P.values()) + 2 * pad)
+    def high(W):      # how tall the sheet comes out at this width: the best of a few is taken
+        x = y = pad; hh = 0
+        for h, w in sorted((p.shape[:2] for p in P.values()), key=lambda q: -q[0]):
+            if x + w + pad > W: x, y, hh = pad, y + hh + pad, 0
+            x += w + pad; hh = max(hh, h)
+        return y + hh + pad
+    W = min((int(W * k / 4) * 4 for k in np.linspace(1, 1.35, 15)), key=lambda w: w * high(w) if max(w, high(w)) <= 8192 else 1e12); x = y = pad; hh = 0; R = {}
     for k in sorted(P, key=lambda k: -P[k].shape[0]):
         h, w = P[k].shape[:2]
         if x + w + pad > W: x, y, hh = pad, y + hh + pad, 0

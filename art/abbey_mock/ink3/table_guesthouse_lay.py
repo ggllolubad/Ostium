@@ -13,9 +13,9 @@ def slope(u, v, up=0.0):      # metres across from its middle, up its slope, off
     o = C.at(*rk['at'], TOP); a = np.radians(rk['tilt']); return np.array([o[0] + u, TOP + .012 + v * np.sin(a) + up * np.cos(a), o[2] + v * np.cos(a) - up * np.sin(a)])
 hooks = [[round(float(x), 1) for x in C.stage(slope((k % 2 - .5) * rk['cell'][0], rk['h'] - rk['top'] - (k // 2) * rk['cell'][1]))] for k in range(8)]
 J.update(title=[40, 942, 560, 44], says=[430, 10, 740, 52], back=[675, 938, 250, 50], dish=[160, 800], count=[104, 866, 112, 30], till=[1462, 208], hands=[[322, 92], [1276, 92]], lantern=[128, 240],
-         rack=dict(rk, hooks=hooks, head=[40, 288, 296, 26]), letters=dict(head=[560, 130, 480, 28], at=[[540, 254], [801, 250], [1062, 255]], size=[250, 172], tag=[14, 60, 96, 32]),
+         rack=dict(rk, hooks=hooks, head=[40, 288, 296, 26]), letters=dict(head=[560, 130, 480, 28], at=[[540, 254], [801, 250], [1062, 255]], size=[250, 172], tag=[16, 62, 92, 32]),
          book=dict(at=[800, 624], w=.352, h=.462, tl=.030, tr=.036, left=[452, 392, 318, 420], right=[838, 392, 318, 420]),
-         cloth=[1264, 330, 300, 330], gear=dict(head=[1264, 338, 300, 26], at=[[1340, 428], [1488, 428], [1343, 570], [1492, 570]], name=52, cell=140), tags=dict(take=[1262, 690, 300, 42], away=[1306, 748, 212, 38]), mug=[1500, 868], bread=[1376, 872],
+         cloth=[1264, 322, 300, 316], gear=dict(head=[1264, 330, 300, 26], at=[[1340, 414], [1488, 414], [1343, 552], [1492, 552]], name=52, cell=140), tags=dict(take=[1262, 698, 300, 42], away=[1306, 752, 212, 38]), mug=[1500, 872], bread=[1376, 876],
          light=dict(lamps=[[[2.16, 2.02, 4.22], '#ffb870', 1.75, .06, 1.1], [[1.58, 1.06, 4.52], '#ffb468', .34, .012, .13], [[2.9, 2.3, 1.2], '#a8b4d4', .40, .35, .11], [[2.2, 1.75, 3.40], '#ffcf9a', .55, .10, .3]], k0=[.30, .0, .05, .05], dim=.40, vig=.80, focus=[0, .02], focus0=[0, .10], expo=1.35, expo0=1.35, amb=[.034, .036, .044]), breath=[330, 300, 620, '#ffb060', .05, .12])
 A = json.load(open(os.path.join(OUT, 'almonry/table.json')))['places']; P = {}
 for n in ('arm', 'room_arm', 'mid_arm'):

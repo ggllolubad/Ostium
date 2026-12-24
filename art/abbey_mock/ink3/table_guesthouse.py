@@ -24,7 +24,7 @@ def build(over=True, things=True, down=1.0):
         lo, hi = t[0].V.min(0), t[0].V.max(0)
         if lo[0] > 2.78 and hi[0] < 3.3 and lo[2] > 3.4 and hi[2] < 5.8 and lo[1] > .3: t[0].V[:, 0] += .055
     S.lamps = [l for l in S.lamps if not (abs(l['p'][0] - 2.05) < .02 and abs(l['p'][2] - 4.86) < .02)]
-    ts.lamps(S, sys.modules[__name__], T); S.stains += [(CX - .3, TOP, Z0_ + .1, .2, .4, '#17100b'), (CX + .5, TOP, Z1 - .2, .18, .4, '#120d0a'), (1.6, TOP, 4.5, .13, .5, '#120c08')]
+    ts.lamps(S, sys.modules[__name__], T); S.stains += [(CX - .3, TOP, Z0_ + .1, .2, .4, '#17100b'), (CX + .36, TOP, Z1 - .12, .12, .4, '#120d0a'), (1.6, TOP, 4.5, .13, .5, '#120c08')]
     board(S); lantern(S) if over else None; book(S); cloth(S); supper(S); rack(S)
     if things:
         for f in [slip(k) for k in range(3)] + [key(k) for k in range(3, 6)] + [letter(i) for i in range(3)] + [price(i) for i in range(3)] + [tag('take'), tag('away'), box_(1), dish(5)]: put_in(S, f)
@@ -63,7 +63,7 @@ def lantern(S):
 
 
 def book(S):
-    B = LAY['book']; q = at(*B['at']); tb.Open(B['w'], B['h'], B['tl'], B['tr'], seed=4).put(S, (q[0], TOP + .001, q[2]), c='#54321e', ribbon='#46562f', clasps=False, rules=(.085, .945, .075, .895, 0)); S.stains += [(q[0] - .30, TOP + .03, q[2] - .20, .07, .35, '#7a6238'), (q[0] + .33, TOP + .04, q[2] + .19, .06, .3, '#7a6238'), (q[0], TOP + .03, q[2], .045, .5, '#4a3620')]
+    B = LAY['book']; q = at(*B['at']); tb.Open(B['w'], B['h'], B['tl'], B['tr'], seed=4).put(S, (q[0], TOP + .001, q[2]), c='#54321e', ribbon='#46562f', tail=.030, clasps=False, rules=(.085, .945, .075, .895, 0)); S.stains += [(q[0] - .30, TOP + .03, q[2] - .20, .07, .35, '#7a6238'), (q[0] + .33, TOP + .04, q[2] + .19, .06, .3, '#7a6238'), (q[0], TOP + .03, q[2], .045, .5, '#4a3620')]
 
 
 def cloth(S):
@@ -138,7 +138,7 @@ def letter(i):
     def f(X, Z): s, t = (X - c[0]) * u[0] + (Z - c[1]) * u[1], (X - c[0]) * v[0] + (Z - c[1]) * v[1]; z = 0 * s + .0010; z = z + .0030 * np.exp(-np.abs(t - H * .17) / .005) + .0024 * np.exp(-np.abs(t + H * .17) / .004) + .0018 * np.exp(-np.abs(s - W * .04) / .004); return z + .0060 * np.clip((np.abs(t) - H * .36) / (H * .14), 0, 1) ** 2 * (.6 + .4 * np.sin(s * 30 + i)) + .0010 * geo.fbm(np.stack([s * 40, t * 40, 0 * s + i], -1), 5, 2)
     b.add(tk.sheet(o, TOP + .0012, .0009, f, .0065, 8 + i, .0012), 'hide', *(('#a99c80', '#8a7a58'), ('#9e9276', '#7e7050'), ('#b0a07c', '#8c7a54'))[i], shine=.04, ink=.9)
     col = ('#7a1e18', '#33472c', '#5a4a2a')[i]; e = c + v * H * (.462) + u * W * (-.02, .10, .30)[i]; m = lathe([(.0001, .0036), (.008, .0034), (.0115, .0028), (.0135, .0010), (.0125, 0)], 22, wear=.0016, seed=5 + i, cap=False); k = (m.V[:, 0] * (.6 - .3 * i) + m.V[:, 2] + .0014 * np.sin(m.V[:, 0] * 900)) < .003; F = k[m.F].all(1); g = Mesh(m.V.copy(), m.F[F], crease=.4); b.wax(g.move(e[0], TOP + .0085, e[1]), col, .01, 0, shine=.6)      # half of the seal stayed on it
-    r = rng(i + 3); b.wax(add([ball(.0010 + .001 * r.random(), .0008, .0012, 6).move(e[0] + r.normal() * .012, TOP + .0040, e[1] + .012 + .005 * r.random()) for _ in range(5)]), col, .01, 0); return b
+    return b
 
 
 def price(i):

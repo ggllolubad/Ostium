@@ -62,7 +62,7 @@ def board(S):
 def shut(k): b = kit.B(); q = at(*LAY['shelf'][k]); i = list(LEA).index(k); w, h = LAY['shelf']['size']; s = T.table.scale(q); tb.closed(b, (q[0], TOP + .0012, q[2]), w / s, h / s * 1.10, (.036, .030, .040, .034)[i], LEA[k], (2.5, -2, 1.2, -3)[i], 20 + i, dev=DEV[k]); return b
 
 
-def open_(k): b = kit.B(); q = at(*LAY['book']['l' if k in ('callings', 'decks') else 'c']['at']); i = list(LEA).index(k); B = LAY['book']; tb.Open(B['w'], B['h'], B['tl'], B['tr'], seed=(4, 7, 11, 15)[i]).put(b, (q[0], TOP + .0012, q[2]), c=LEA[k], page=(('#aa9d80', '#8c7e60'), ('#a39a84', '#857a62'), ('#ab9b78', '#8c7a58'), ('#a89f86', '#8a8066'))[i], ribbon=('#7a1e1c', '#2a3452', '#46562f', '#7a5a1e')[i], clasps=False, rules=(.085, .945, .075, .895, 0)); return b
+def open_(k): b = kit.B(); q = at(*LAY['book']['l' if k in ('callings', 'decks') else 'c']['at']); i = list(LEA).index(k); B = LAY['book']; tb.Open(B['w'], B['h'], B['tl'], B['tr'], seed=(4, 7, 11, 15)[i]).put(b, (q[0], TOP + .0012, q[2]), c=LEA[k], page=(('#aa9d80', '#8c7e60'), ('#a39a84', '#857a62'), ('#ab9b78', '#8c7a58'), ('#a89f86', '#8a8066'))[i], ribbon=('#7a1e1c', '#2a3452', '#46562f', '#7a5a1e')[i], tail=.034, clasps=False, rules=(.085, .945, .075, .895, 0)); return b
 
 
 @kit.model('wax_0')
@@ -75,7 +75,7 @@ def wax(b, s):
     """the Prior's seal, pressed in red wax: the cross of the order in a ring, the wax squeezed out past the matrix"""
     r = rng(40 + s); n = 60; a = np.linspace(0, 2 * np.pi, n, endpoint=False); ph = r.random(4) * 6; ed = .0185 * (1 + .055 * np.sin(a * 2 + ph[0]) + .045 * np.sin(a * 3 + ph[1]) + .03 * np.sin(a * 5 + ph[2]))
     prof = [(0, .0032), (.56, .0032), (.64, .0034), (.70, .0052), (.80, .0060), (.90, .0052), (.98, .0026), (1.0, 0)]; V = np.concatenate([np.stack([np.cos(a) * ed * max(p, .001), 0 * a + h * (1 + (.12 * np.sin(a * 3 + ph[3]) if p > .65 else 0)), np.sin(a) * ed * max(p, .001)], 1) for p, h in prof]); i = np.arange(n); j = (i + 1) % n; F = np.concatenate([np.concatenate([np.stack([k * n + i, k * n + j, (k + 1) * n + j], 1), np.stack([k * n + i, (k + 1) * n + j, (k + 1) * n + i], 1)]) for k in range(len(prof) - 1)]); m = Mesh(V, F[:, ::-1], crease=-1); n_ = np.cross(m.V[m.F[5, 1]] - m.V[m.F[5, 0]], m.V[m.F[5, 2]] - m.V[m.F[5, 0]])[1]; m.F = m.F if n_ >= 0 else m.F[:, ::-1]
-    C = ('#7c1814', '#86201a', '#741512')[s % 3]; b.wax(m, C, .02, 0, shine=.55); b.wax(add([rbox(.0030, .0016, .0150, .0005).move(0, .0038, 0), rbox(.0110, .0016, .0030, .0005).move(0, .0038, .0018), tube([(np.cos(t) * .0098, .0036, np.sin(t) * .0098) for t in np.linspace(0, 6.283, 31)[:-1]], .0008, 5, closed=True)]).rot('y', (12, -20, 30)[s % 3]), C, .02, 0, shine=.7, ink=.7)
+    C = ('#701512', '#7a1a15', '#691210')[s % 3]; b.wax(m, C, .02, 0, shine=.16, gloss=8); b.wax(add([rbox(.0030, .0016, .0150, .0005).move(0, .0038, 0), rbox(.0110, .0016, .0030, .0005).move(0, .0038, .0018), tube([(np.cos(t) * .0098, .0036, np.sin(t) * .0098) for t in np.linspace(0, 6.283, 31)[:-1]], .0008, 5, closed=True)]).rot('y', (12, -20, 30)[s % 3]), C, .02, 0, shine=.25, gloss=8, ink=.7)
 
 
 # ---------------------------------------------------------------- what lies beside a book of works or vows
@@ -134,11 +134,11 @@ def pen():
     r = rng(8); b.add(add([o(tube([(0, 0, 0), (.0045, .0014, .001), (.009, 0, .002)], .0006, 4), .030 + r.normal() * .014, .046 + r.normal() * .008, r.random() * 360) for _ in range(6)]), 'hide', '#cfc6ac', '#a09372', ink=.5); return b
 
 
-HEAPS = (0, 3, 7, 14, 24, 36, 50, 68, 90)
+HEAPS = (0, 3, 7, 13, 21, 31, 42, 55, 70)
 def dish(level):
     """a pewter offering-plate with the order's cross struck in its rim, and your ostia on it"""
     b = kit.B(); q = at(*LAY['dish']); y = TOP + .001; b.iron(lathe([(.0001, .0030), (.036, .0030), (.041, .0045), (.0445, .0100), (.0570, .0125), (.0600, .0122), (.0590, .0098), (.0460, .0070), (.0400, .0008), (.0001, 0)], 56, wear=.0004, seed=8).move(q[0], y, q[2]), -.3, ('#64676c', '#46484e'), .05, ham=30, shine=.4)
-    b.paint(add([rbox(.0072, .0006, .0016, .0002).rot('y', -np.degrees(t)).move(q[0] + np.cos(t) * .0512, y + .0118, q[2] + np.sin(t) * .0512) for t in (.785, 2.356, 3.927, 5.498)]), '#34353a', ink=0); tk.heap(b, q[0], y + .0035, q[2], HEAPS[level], .030 + .008 * min(1, level / 8), 7, .0118, .005); return b
+    b.paint(add([rbox(.0072, .0006, .0016, .0002).rot('y', -np.degrees(t)).move(q[0] + np.cos(t) * .0512, y + .0118, q[2] + np.sin(t) * .0512) for t in (.785, 2.356, 3.927, 5.498)]), '#34353a', ink=0); tk.heap(b, q[0], y + .0035, q[2], HEAPS[level], .034 + .008 * min(1, level / 8), 7, .0118, .010); return b
 
 
 TILL = (2, 7, 13, 21, 31, 43, 57, 73, 90)
