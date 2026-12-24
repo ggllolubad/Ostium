@@ -10,6 +10,8 @@ standing figure. A face the design hides (helm, sack, mask, hood, blindfold) sta
 | File | What it is |
 |---|---|
 | `kit_rest.js` | the shared tools (below) |
+| `kit_hands.js` | hands built in space (thumb, side and fingers cannot go wrong); start with `held()` |
+| `kit_puppet.js` | the standing legs and gear laid into the new pose; soft shadows of any shape; sashes and straps |
 | `<calling>.js` | the drawings: `module.exports = { heroes: [{ key: '<id>', name, w: 600, h: 820, build: rest, standing: own }] }`. A calling's paths go in the same file, one entry each |
 | `check.js` | leg lengths against the standing figure |
 | `draft.js` | a quick picture; `--runs <id>` lists the standing figure's numbered runs and its joints |
@@ -103,14 +105,14 @@ outline and hands. Percent: height against standing.
 
 | Id | How they sit | What the hands do |
 |---|---|---|
-| `duelist` | on the ground, leaning back on one arm, near knee up, far leg out, cape spread behind (55 %) | the free hand rolls the pommel of one blade, laid flat along the leg |
-| `duelist__bladedancer` | on the ground, cross-legged and upright, the long sash ends lying out behind (58 %) | draws the end of the sash down the blade laid over both knees |
-| `duelist__bloodletter` | low on a small pack, legs apart, elbows on the knees, apron hanging in the gap (70 %) | strops the curved knife on the belt's end; the bone saw lies at the foot |
-| `duelist__executioner` | on one knee, bowed over the great sword stood on its point (65 %) | both hands on the cross-guard, brow almost on them; quite still |
-| `elementalist` | squatting on the heels, robe pooled round, satchel set down (55 %) | book shut on the thighs, inked fingers held out to the fire; no flame in the hand |
-| `elementalist__accumulator` | on the ground, back against the brass tank in its frame, which stands higher than the head (55 %, the tank 75 %) | one hand on the valve, the other palm flat on the warm metal |
-| `elementalist__catalyst` | on the ground, soles together, forearms on the knees, bent forward (50 %) | lets one spark walk from finger to finger |
-| `elementalist__prismatic` | on their feet, bent, one foot resting on the other, the star cloak hanging to the ground (90 %) | both hands high on the staff, all the weight there; the ringed light burns low |
+| `duelist` | drawn. On the ground, leaning back on one arm, near knee up, far leg out, cape spread behind (55 %) | the free hand hangs over the knee and rolls the pommel of the rapier, its point on the ground |
+| `duelist__bladedancer` | drawn. On the ground, cross-legged and upright, the long sash ends lying out behind (58 %) | draws the end of the sash down the blade laid over both knees |
+| `duelist__bloodletter` | drawn. Low on a small pack, legs apart, elbows on the knees, apron hanging in the gap (70 %) | strops the curved knife on the belt's end; the bone saw lies at the foot |
+| `duelist__executioner` | drawn. On one knee, bowed over the great sword stood on its point (65 %) | both hands on the cross-guard, brow almost on them; quite still |
+| `elementalist` | drawn. Squatting on the heels, robe pooled round, satchel set down (55 %) | book shut on the thighs, inked fingers held out to the fire; no flame in the hand |
+| `elementalist__accumulator` | drawn. On the ground, back against the brass tank in its frame, which stands higher than the head (55 %, the tank 75 %) | left hand on the tap of the hose, the right palm flat on the warm metal |
+| `elementalist__catalyst` | drawn. On the ground, knees up, forearms on the knees, bent forward (50 %) | lets one spark walk from finger to finger |
+| `elementalist__prismatic` | drawn. On their feet, bent, one foot resting on the other, the star cloak hanging to the ground (90 %) | both hands high on the staff, all the weight there; the ringed light burns low |
 | `alchemist` | on a pack, knees spread under the apron, the copper still set down in front (70 %) | turns the still's tap and catches the drops in the flask |
 | `alchemist__apothecary` | on the ground, legs straight out, basket beside them, staff laid down (50 %) | strips leaves from a stalk into the little cooking pot |
 | `alchemist__plaguewright` | bolt upright on a pack the black coat hides, coat to the ground on both sides (78 %) | cane upright between the feet, both gloves on it; one lifts the pomander to the beak |
