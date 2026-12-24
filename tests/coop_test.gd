@@ -23,6 +23,8 @@ func _initialize() -> void:
 	for f in ["meta.json", "run.json", "meta.json.bak", "run.json.bak"]:
 		if SaveIO.exists(SaveIO.path(f)):
 			SaveIO.remove(SaveIO.path(f))
+	for e in Data.ENCOUNTERS:
+		e["room"] = "belfry"   # a room whose floor is drawn: the end of the fight is the same screen every time
 	Engine.time_scale = 8.0
 	root.size = Vector2i(1600, 1000)
 	m = load("res://scenes/main.tscn").instantiate()
@@ -52,14 +54,17 @@ func _frames(n: int) -> void:
 	while Time.get_ticks_msec() - t0 < n * 50:
 		await process_frame
 
-## Queue the first playable card of the first hero this player owns.
+## Queue a playable card of the first hero this player owns: a blow if there is one, else a card for the hero.
 func _queue_one() -> bool:
+	return await _queue_kind(["enemy"]) or await _queue_kind(["self"])
+
+func _queue_kind(kinds: Array) -> bool:
 	for h in m.s.heroes:
 		if h.dead or not m.owns_hero(h.id):
 			continue
 		for i in h.hand.size():
 			var c: Dictionary = Data.CARDS[h.hand[i]]
-			if c.target in ["enemy", "self"] and c.cost >= 0 and c.cost <= m.energy_left():
+			if c.target in kinds and c.cost >= 0 and c.cost <= m.energy_left():
 				var n0: int = m.plan.size()
 				m.on_card_clicked(h.id, i)
 				if not m.targeting.is_empty() and not m.valid_targets.is_empty():
@@ -72,6 +77,9 @@ func _queue_one() -> bool:
 func _fight() -> void:
 	var rounds := 0
 	while m.s.outcome == "" and rounds < 8:
+		await _wait(func(): return not m.resolving, 60.0)   # the round counts up while its last events still play: nothing can be queued or agreed till then
+		if m.s.outcome != "":
+			break
 		for e in m.s.enemies:
 			if not e.dead:
 				e.hp = 1
@@ -83,8 +91,12 @@ func _fight() -> void:
 		var said := str(m.plan.map(func(q): return "%s:%s>%s" % [q.get("hero", "?"), q.get("card", q.get("kit", "?")), q.get("target", "?")]))
 		await _frames(5)
 		var t0 := Time.get_ticks_msec()
-		m._commit()   # Ready
-		await _wait(func(): return m.s.round > rnd or m.s.outcome != "", 60.0)
+		# Ready, and again if the other player's card came after it (a changed Ordo has to be agreed again). Never pressed
+		# twice in a row: a second press takes it back, and the two players then miss each other round after round.
+		while m.s.round == rnd and m.s.outcome == "" and Time.get_ticks_msec() - t0 < 90000:
+			if not m.resolving and not m.coop.ready_slots.has(m.coop.my_slot):
+				m._commit()
+			await _frames(10)
 		rounds += 1
 		print("[%s] round %d (now %d, %.1f s): queued %s, plan %s, ready %s, resolving %s, outcome '%s', foes %s" % [role, rnd, m.s.round, (Time.get_ticks_msec() - t0) / 1000.0, mine,
 			said, m.coop.ready_slots, m.resolving, m.s.outcome, m.s.enemies.map(func(e): return "%s hp %s%s" % [e.id, e.hp, " dead" if e.dead else ""])])
@@ -124,6 +136,14 @@ func _spoils() -> void:
 	ok(Run.r.pending.is_empty(), "every spoil is taken or passed")
 	ok(picked, "picks a card for its own hero")
 	ok(refused, "cannot pick a card for the other player's hero")
+
+## While the guest still has cards to choose, the host's Press on must leave them lying.
+func _try_press_on() -> void:
+	var hers: Array = Run.r.pending.filter(func(p): return p.has("hero") and m.coop.owner_of_hero(Run.r.heroes[p.hero]) == 2)
+	if hers.is_empty():
+		return
+	m.run_ui.press("btn:Press on")
+	ok(Run.r.pending.has(hers[0]), "the host cannot go on over the guest's cards")
 
 ## Screenshots for review when SHOTS names a folder (run under xvfb with a real renderer).
 func _shot(name: String) -> void:
@@ -208,9 +228,8 @@ func _host() -> void:
 	ok(await _wait(func(): return m.coop.in_fight, 10.0), "both walk into the fight")
 	await _fight()
 	ok(await _wait(func(): return not m.coop.in_fight and m.run_ui.visible, 20.0), "the spoils screen follows")
-	await _wait(func(): return m.coop.clicks_sent >= 0 and false, 2.0)   # give the guest time to try Onward
-	ok(m.run_ui.press("btn:Onward"), "the host moves the company on")
-	await _frames(20)
+	ok(m.run_ui.spoils != null, "it is the floor of the room")   # the cards lie there at once, one hero's at a time
+	_try_press_on()
 	await _spoils()
 	ok(await _wait(func(): return m.coop.run_checks.get(m.run_ui.serial, {}).size() == 2, 20.0), "the guest is on the same screen")
 	ok(_checks_agree(), "every screen's run checksum agrees")
@@ -268,7 +287,7 @@ func _client() -> void:
 	ok(await _wait(func(): return not m.coop.in_fight and m.run_ui.visible, 20.0), "sees the spoils screen")
 	await _shot("after_fight")
 	var n0: int = m.coop.clicks_sent
-	m.run_ui.press("btn:Onward")
+	m.run_ui.press("btn:Press on")
 	ok(m.coop.clicks_sent == n0, "cannot move the company on")
 	await _wait(func(): return not Run.r.pending.is_empty() or m.run_ui.tags.any(func(t): return String(t).begins_with("node:")), 20.0)
 	await _spoils()

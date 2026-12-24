@@ -3,8 +3,7 @@
 # exports, so a failing test stops a build from reaching players. Run it from the repository root, after an import:
 #   GODOT=/path/to/godot tools/run_tests.sh
 # A test fails the gate if it prints a FAIL line or a script error, prints no passing line at all, or exits with
-# anything but 0 (a crash or a timeout counts). sim_test, ui_play and coop_test are left out (minutes long, or two
-# processes), and dec08_check, which drives the mouse and needs a display.
+# anything but 0 (a crash or a timeout counts). sim_test and ui_play are left out (minutes long), and dec08_check, which drives the mouse and needs a display.
 set -u
 python3 tools/content/check_data.py | tee /tmp/check.txt
 grep -q "^problems: none" /tmp/check.txt || { echo "::error::check_data.py found problems"; exit 1; }
@@ -16,6 +15,16 @@ for t in abbey_test card_test gate3_test map_test map_ways_test shape_test paths
     echo "::error::$t failed (exit code $rc)"; grep -E "FAIL |SCRIPT ERROR|Parse Error|failed|failure" /tmp/$t.log | head -20; fail=1
   else
     echo "ok   $t"
+  fi
+done
+# two copies that play one descent together: a host and its guest
+timeout 1200 "$GODOT" --headless --path . --script res://tests/coop_test.gd -- host > /tmp/coop_host.log 2>&1 &
+sleep 4; timeout 1200 "$GODOT" --headless --path . --script res://tests/coop_test.gd -- client > /tmp/coop_client.log 2>&1; wait
+for w in host client; do
+  if grep -q "^\[$w\] FAILS: 0$" /tmp/coop_$w.log && ! grep -qE "SCRIPT ERROR|Parse Error" /tmp/coop_$w.log; then
+    echo "ok   coop_test ($w)"
+  else
+    echo "::error::coop_test ($w) failed"; grep -E "FAIL |SCRIPT ERROR|Parse Error" /tmp/coop_$w.log | head -20; fail=1
   fi
 done
 exit $fail
