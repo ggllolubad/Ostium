@@ -494,3 +494,6 @@ the_shrouds	character (hands)	A-	3	-
 the_broadside	character (hands)	A-	3	cuff lies apart from the forearm
 table_scriptorium	shop table	B+	1	hands clean and bare, quill held by nobody
 camp_fire_in_motion	camp screen	B+	1	tongues wander along the log
+camp_forge	camp screen	B+	3	-
+camp_fire	camp screen	B+	3	-
+camp_sky_ruins	camp ground	B+	3	near band of gold out of focus
