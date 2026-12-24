@@ -1,13 +1,13 @@
 # The 45 things held against the lore (2026-12-24, rulers2)
 Asked of each: is it truly his (his figure, his bible entry), does it show the world's Tooth, does it contradict the entry. Bible: `art/party/bible/world_*.md`. **yes** = passes. The Tooth is a separate find and is never in these pictures; where the entry sets it into the very thing, its place is empty.
 
-**43 pass, 2 are open** (drowned_king, leviathan_ice; both in rulers_a.py).
+**All 45 pass** (the last two, drowned_king and leviathan_ice, mended on 2026-12-24).
 
 | Ruler | Thing | Verdict |
 |---|---|---|
-| drowned_king | crown, sea-grown gilt branches, green stones | his at once. **Open (rulers1's file):** the Tooth sat in the crown's FRONT setting; nothing shows that one empty. One setting prised open, no stone in it |
+| drowned_king | crown, sea-grown gilt branches, green stones | yes. The Tooth sat in the front setting: it is prised open and empty (mended by rulers1; the drawing in the floor still has a stone there) |
 | bell_below | wall of the bell with VOCO MORTV and a drowned hand, clapper | yes; Tooth not here. The entry's clapper is a bound man: shown is the iron tongue alone, which keeps bodies out |
-| mother_of_brine | her black-green hair in the kerchief, shears, pearls, knotted cord | yes: hair and kerchief are her figure, the shears her trade (midwife); no Tooth. Her neck has gold coins in entry and figure, so a few coins would be truer than the pearls (older piece, already passed: for Cole or the next pass) |
+| mother_of_brine | her black-green hair in the kerchief, shears, the drowned gold coins of her neck on a knotted cord | yes: hair and kerchief are her figure, the shears her trade, the coins are in her entry (pearls are gone); no Tooth |
 | riven_jarl | bearded axe, half rime half fire | yes; Tooth sat in the pommel: its claws are empty |
 | sleeper_under_the_hold | her rib with the timbered adit, pick, obsidian beads | yes (adits between her ribs, black torque, pick are all in the entry); no Tooth |
 | firstbreaker | the pick, frozen at one end and glowing at the other, hoist chain | yes; no Tooth |
@@ -23,7 +23,7 @@ Asked of each: is it truly his (his figure, his bible entry), does it show the w
 | barrow_king | iron crown sprung open, broken long sword | yes (tarnished iron crown, long sword); the Tooth is the seal of his ring: no ring shown |
 | rat_king | knot of tails, gnawed bone, grave goblet | yes; no Tooth |
 | dead_cart | quarter wheel, long hook, tally board, grave linen | yes; no Tooth |
-| leviathan_ice | lure with its cold light, two fangs | the lure is his. **Open (rulers1's file):** all his fangs are CLEAR ice, the only one of pale stone is the Tooth. The two shown are opaque ivory and read as the Tooth: make them clear ice, or leave them out |
+| leviathan_ice | lure with its cold light, two fangs of clear ice, a harpoon | yes. His one fang of pale stone is the Tooth: both shown are clear ice (mended by rulers1) |
 | the_broadside | burst gun, port lid, tarred planks, plug on its cord | yes (the gun burst by ice is in the entry); no Tooth |
 | the_shrouds | fan of rigging, knitted cap, spyglass | yes; no Tooth |
 | thunder_whale | slab of slate hide, three harpoons with burns, rope, float | yes; the Tooth was in the blowhole, which is not shown |
