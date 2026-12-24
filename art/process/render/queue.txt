@@ -6,24 +6,7 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-low barrow_boss barrow_mound barrow_tomb
-low baths_boss baths_cistern baths_pool
-low belfry brine_grotto coast_boss
-low coast_cliffs coast_cove coast_light
-low crypt_stair crypt_vault fleet_boss
-low fleet_deck fleet_hold fleet_ice
-low foundry_boss foundry_floor foundry_mould
-low garden_boss garden_grove garden_heart
-low garden_hedge garden_walk hive_boss
-low hive_brood hive_comb hive_road
-low hive_spires mire_bog mire_boss
-low mire_drown mire_hut nave
-low ossuary pits_boss pits_chapel
-low pits_shaft pyre_crypt pyre_nave
-low pyre_stake rime_boss rime_breach
-low rime_glacier rime_hall silence_boss
-low silence_camp silence_rift silence_shrine
-low silence_tundra sky_boss sky_choir
-low sky_ruins sky_throne spire_boss
-low spire_dome spire_orrery spire_stair
-low spire_top stair throne
+cmd maps-a cd tools/art/maps && export INK3_TMP=/tmp PYTHONUNBUFFERED=1 && (python3 build.py 2.4 drowned mire & python3 build.py 2.4 baths pits & python3 build.py 2.4 foundry coast & wait)
+cmd maps-b cd tools/art/maps && export INK3_TMP=/tmp PYTHONUNBUFFERED=1 && (python3 build.py 2.4 fleet rime & python3 build.py 2.4 barrow hive & python3 build.py 2.4 spire silence & wait)
+cmd maps-c cd tools/art/maps && export INK3_TMP=/tmp PYTHONUNBUFFERED=1 && (python3 build.py 2.4 pyre garden & python3 build.py 2.4 sky & python3 marks.py & wait)
+cmd maps-things cd tools/art/maps && export INK3_TMP=/tmp PYTHONUNBUFFERED=1 && (python3 things.py mire baths pits foundry coast & python3 things.py fleet rime barrow spire garden & python3 things.py sky drowned pyre silence hive & wait)
