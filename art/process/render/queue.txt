@@ -6,5 +6,6 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd sca_look env SHOP=scriptorium bash art/process/render/film.sh stills tests/table_look.gd sca_look 1920x1200
-cmd sca_coop bash art/process/render/coop.sh sca_coop
+cmd lt_half python3 art/process/handover/trophies_src/low_shrine.py top /tmp/shots/lt_half half 2.0
+cmd lt_start python3 art/process/handover/trophies_src/low_shrine.py top /tmp/shots/lt_start start 2.0
+cmd lt_full python3 art/process/handover/trophies_src/low_shrine.py top /tmp/shots/lt_full full 2.0
