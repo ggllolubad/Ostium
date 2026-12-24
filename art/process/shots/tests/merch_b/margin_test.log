@@ -1,0 +1,34 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   prepare
+ok   prepare_road
+ok   map
+ok   event
+ok   merchant
+ok   removal
+ok   fieldcamp
+ok   upgrade
+ok   upgrade_confirm
+ok   waypoint
+ok   forge
+ok   roster
+ok   reward_card
+ok   reward_legendary
+ok   reward_relic
+ok   reward_gear
+ok   reward_rune
+ok   reward_talent
+ok   reward_remove
+ok   reward_subclass
+FAIL victory          then Hesper at [P:(1423,582),S:(78,26)] (safe [P:(106,71),S:(1388,823)])
+FAIL victory          Take nothing at [P:(1230,850),S:(150,56)] (safe [P:(106,71),S:(1388,823)])
+FAIL victory          Strike one instead at [P:(1396,850),S:(196,56)] (safe [P:(106,71),S:(1388,823)])
+FAIL victory          Press on at [P:(1246,916),S:(318,56)] (safe [P:(106,71),S:(1388,823)])
+ok   end
+ok   end_new_cards
+ok   unlock_card
+ok   unlock_card_next
+ok   unlock_sheet_0
+ok   unlock_sheet_1
+ok   unlock_sheet_three
+FAILS: 4

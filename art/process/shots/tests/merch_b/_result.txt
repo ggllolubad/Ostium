@@ -1,0 +1,5 @@
+feel_test exit 0 60 s, FAIL lines: 0, script errors: 0
+stops_test exit 0 2 s, FAIL lines: 0, script errors: 0
+key_walk_test exit 0 62 s, FAIL lines: 0, script errors: 0
+margin_test exit 0 28 s, FAIL lines: 4, script errors: 0
+shape_test exit 0 1 s, FAIL lines: 0, script errors: 0
