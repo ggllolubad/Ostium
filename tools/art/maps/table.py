@@ -8,7 +8,7 @@ P = dict(
  pits='0f1114 ecebe0 ff6a40 ff9a78 f3f2ea f3f2ea 0e1013 1e2127 9a9c9c 3c4148', foundry='140e0a f4e8c8 b80f10 7c0c0c 120d0a 120d0a f0d8a0 d8b878 b09a68 a08048', coast='101418 f0ecde ff6844 ffa080 f1eee0 f3f0e4 0e1418 25323a 9aa6aa 8d9498',
  fleet='101a20 f4f7f5 c4121c a4121c 0f171c 0f171c eaf3f6 dce8ec 90a4ac bcd0d8', rime='17181c f0ece2 c81c1a a01816 17181c 15161a e6e3da d2cfc6 9a9890 a8a49a', barrow='14181a eef0ea ff8048 ffa478 f4f6f2 f4f6f2 0f1416 2a3134 9aa39c 6d7376',
  hive='17130e f4ecd6 b41412 8c0e0d 16120d 16120d efe6d0 e0d8c2 a09478 b0a488', spire='0a1020 e9eef0 ff7e4e ffa884 ecf2f4 eef3f5 070c18 0e1626 86a4b0 8a7a58', silence='16181d f7f7f4 c4111e a50f1a 15171c 14161b f4f6f7 eef1f1 9aa0a6 a8a7a0',
- pyre='1a0e0b ece5d9 b60d16 84090f 1d0f0b 1b0e0a e2dbd0 d6cfc3 a0968a a59d90', garden='12170b f0eed0 ff6a78 ffa0a8 f0efcc f2f1d4 0d1207 1b2410 a8b078 6a7444', sky='140d10 f8ecc8 b00c14 780a10 120c10 120c10 f2d894 dcb868 b89a60 5a3a28')
+ pyre='1a0e0b ece5d9 b60d16 84090f 1d0f0b 1b0e0a e2dbd0 d6cfc3 a0968a a59d90', garden='12170b f0eed0 ff5e50 ffa090 f0efcc f2f1d4 0d1207 1b2410 a8b078 6a7444', sky='140d10 f8ecc8 b00c14 780a10 120c10 120c10 f2d894 dcb868 b89a60 5a3a28')
 LIGHT = 'baths foundry fleet rime hive silence pyre sky'.split(); OPEN = dict(baths='wipe', pits='wipe', fleet='wipe', sky='turn', foundry='turn')
 FILM = dict(baths=['e8e4e0', 'b8aca6'], pits=['8a8478', '4c4a46'], fleet=['f4fafc', 'b4ccd6'])
 BURN = [[y, round(1010 + 46 * __import__('math').sin(y / 74.) + 30 * __import__('math').sin(y / 31. + 1) - (y - 500) * .16, 1)] for y in range(100, 921, 20)]
