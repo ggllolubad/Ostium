@@ -358,3 +358,28 @@ speculum_bearer	character (hands)	A-	2	-
 hearth_grandmother	character (hands)	A-	2	-
 sledge_hauler	character (hands)	A-	2	-
 barrow_thane	character (hands)	A-	3	-
+trophies_leaned_in	mockup	A-	2	barnacles over the bell's word
+trophies_at_the_foot	mockup	B+	2	light turns everything to gold
+trophies_over_door	mockup	B	2	upper row covers the painted words
+trophies_aumbry	mockup	B	2	hides pier and stair
+inventory_B_fire	mockup	B+	4	padded jack reads as trousers
+merchant_table	shop table	B+	2	acid flask reads as a box
+floor_silence_camp	floor	B	2	fine lines still on shaded slopes
+floor_silence_tundra	floor	B	2	fine lines still on shaded slopes
+floor_silence_boss	floor	B	2	cracks are broad blurred bands
+floor_garden_heart	floor	B	2	blurred patches with a line round them
+floor_hive_brood	floor	B	2	blurred patches with a line round them
+floor_silence_shrine	floor	B+	2	rim of prints a dotted line
+floor_rime_crevasse	floor	B+	2	rim of prints a dotted line
+floor_silence_rift	floor	B+	2	-
+floor_sky_choir	floor	B+	2	-
+floor_sky_ruins	floor	B+	2	gold cracks like dried mud
+floor_sky_throne	floor	B+	2	-
+floor_sky_boss	floor	B+	2	-
+floor_garden_hedge	floor	B+	2	ground smooth as a blanket
+floor_garden_grove	floor	B+	2	stones like puzzle pieces
+floor_garden_walk	floor	B+	2	pebbles shine like eggs
+floor_hive_comb	floor	B+	2	-
+floor_spire_top	floor	B+	2	-
+floor_rime_boss	floor	B+	2	-
+rulers_things_on_floors	end of fight	B+	1	bell shard hangs above its shadow
