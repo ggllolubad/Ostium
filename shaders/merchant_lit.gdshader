@@ -17,9 +17,11 @@ void fragment() {
 	vec2 q = (at - pool) / reach;
 	float d = dot(q, q);
 	float k = exp(-d * 0.85);
-	vec3 warm = vec3(1.20, 1.06, 0.90);
+	vec3 warm = vec3(1.10, 1.02, 0.92);
 	vec3 cold = mix(vec3(1.0), world, 0.75) * mix(1.0, 0.42, smoothstep(0.7, 2.4, d));
 	vec3 raw = COLOR.rgb;
 	COLOR.rgb *= mix(cold, warm, k);
-	if (spill > 0.0) { vec2 u = (at - spill_at) / spill_reach; COLOR.rgb += raw * hi * (spill * power_now() * 1.9 * exp(-dot(u, u) * 1.3)); }
+	if (spill > 0.0) { vec2 u = (at - spill_at) / spill_reach; COLOR.rgb += raw * hi * (spill * power_now() * 1.15 * exp(-dot(u, u) * 1.9)); }
+	float m = max(COLOR.r, max(COLOR.g, COLOR.b));      // what is white stays short of white: bone, shell and paper keep their drawing under the lamp
+	if (m > 0.60) COLOR.rgb *= (0.60 + 0.27 * (1.0 - exp(-(m - 0.60) / 0.27))) / m;
 }

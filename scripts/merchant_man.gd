@@ -15,6 +15,9 @@ var look := {}                    # "fig" / "table": {rect, body, front, shade, 
 var mats: Array = []
 var still := false                # no motion of his own
 var clock := 0.0
+var _lift := PackedFloat32Array([0, 0, 0, 0, 0, 0, 0, 0])      # how far each fingertip is off the cloth: left hand 0..3 (first finger to little one), right 4..7
+var _taps: Array = []             # [when, finger, how high]
+var _next := 3.2
 
 static func there() -> bool:
 	return ResourceLoader.exists(DIR + "fig.webp") and ResourceLoader.exists(DIR + "table.webp")
@@ -39,6 +42,15 @@ func setup(w: String, energy: Array, tint: Color) -> MerchantMan:
 		sh.material = sm
 		a.shade = sh
 		a.front = _part(hands, v, r, J, energy, tint, true)
+		var fm: ShaderMaterial = a.front.material
+		var fg: Array = J.get("fingers", [])
+		for q in 3:
+			var P := PackedVector2Array()
+			for f in fg:
+				P.append(Vector2(f[q * 2], f[q * 2 + 1]))
+			P.resize(8)
+			fm.set_shader_parameter(["knuckle", "bend", "tip"][q], P)
+		a.high = 9.0 if v == "table" else 5.0
 		look[v] = a
 	place("fig", 1.0, Vector2.ZERO, 1.0, Vector2.ZERO)
 	place("table", 0.0, Vector2.ZERO, 1.0, Vector2.ZERO)
@@ -86,6 +98,36 @@ func _process(dt: float) -> void:
 	for m in mats:
 		m.set_shader_parameter("clock", clock)
 		m.set_shader_parameter("breath", sin(clock * 1.25))
+	_tap()
+
+## He waits: now and then the fingers of one hand come down one after the other, or the first finger asks twice. Nothing else of him moves while you choose.
+func _tap() -> void:
+	if clock > _next:
+		var h := 4 if randf() < 0.5 else 0
+		if randf() < 0.62:
+			for i in 4:
+				_taps.append([clock + 0.105 * (3 - i), h + i, randf_range(0.75, 1.0)])
+		else:
+			for i in 2:
+				_taps.append([clock + 0.30 * i, h, 0.9])
+		_next = clock + randf_range(4.5, 9.5)
+	if _taps.is_empty():
+		return
+	_lift.fill(0.0)
+	var on := []
+	for t in _taps:
+		var a: float = clock - float(t[0])
+		if a < 0.34:
+			on.append(t)
+		# up slowly, down quickly, and it stays down
+		var k := smoothstep(0.0, 0.20, a) if a < 0.20 else 1.0 - pow(clampf((a - 0.20) / 0.075, 0.0, 1.0), 2.0)
+		_lift[t[1]] = maxf(_lift[t[1]], k * float(t[2]))
+	_taps = on
+	for v in look:
+		var P := PackedFloat32Array()
+		for x in _lift:
+			P.append(x * float(look[v].high))
+		(look[v].front.material as ShaderMaterial).set_shader_parameter("lift", P)
 
 ## One of his pictures: how much of it, how far from its place and how large (about `pivot`, stage px).
 func place(v: String, alpha: float, by: Vector2, k: float, pivot: Vector2) -> void:

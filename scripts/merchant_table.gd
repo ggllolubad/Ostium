@@ -252,7 +252,30 @@ func _room(wk: String) -> Node2D:
 			s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 			s.modulate = Color(0.74, 0.74, 0.76)
 			n.add_child(s)
+			_floor_on(n, s, k)
 	return n
+
+## The floor goes on under the picture's lower edge, toward your feet: the eye passes over it on its way down. Its last strip again, turned over, growing larger and going dark.
+func _floor_on(n: Node2D, s: Sprite2D, k: float) -> void:
+	var T := s.texture.get_size()
+	var x0 := s.position.x
+	var x1 := x0 + T.x * k
+	var m := (x0 + x1) / 2.0
+	const ROWS := [[0.0, 0.0, 1.0], [0.045, 70.0, 0.85], [0.11, 200.0, 0.55], [0.20, 420.0, 0.16], [0.26, 620.0, 0.0]]
+	for i in ROWS.size() - 1:
+		var a: Array = ROWS[i]
+		var b: Array = ROWS[i + 1]
+		var wa := 1.0 + float(a[1]) / 900.0
+		var wb := 1.0 + float(b[1]) / 900.0
+		var p := Polygon2D.new()
+		p.texture = s.texture
+		p.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		p.polygon = PackedVector2Array([Vector2(m + (x0 - m) * wa, 1000.0 + a[1]), Vector2(m + (x1 - m) * wa, 1000.0 + a[1]), Vector2(m + (x1 - m) * wb, 1000.0 + b[1]), Vector2(m + (x0 - m) * wb, 1000.0 + b[1])])
+		p.uv = PackedVector2Array([Vector2(0, T.y * (1.0 - a[0])), Vector2(T.x, T.y * (1.0 - a[0])), Vector2(T.x, T.y * (1.0 - b[0])), Vector2(0, T.y * (1.0 - b[0]))])
+		var ca := Color(0.74, 0.74, 0.76, a[2])
+		var cb := Color(0.74, 0.74, 0.76, b[2])
+		p.vertex_colors = PackedColorArray([ca, ca, cb, cb])
+		n.add_child(p)
 
 ## The eye comes upon him and goes down onto the table, about a second. Any press ends it.
 func _sit_down() -> void:
