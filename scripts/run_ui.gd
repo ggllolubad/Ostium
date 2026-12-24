@@ -75,7 +75,7 @@ func follow_church() -> void:
 		else ("%s is not in the church. This is the descent as they left it; click to suggest." % host)
 	var slip := PanelContainer.new()
 	slip.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 10, Vector2(14, 4)))
-	slip.position = Vector2(60, 940)
+	slip.position = Vector2(60, 963) if church_page == "prepare" else Vector2(60, 124)   # clear of the sheet, and of the title and the chosen door's leaf
 	slip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	slip.add_child(UiStyle.label(tx, 18, UiStyle.font_sc, UiStyle.INK))
 	screen.add_child(slip)
@@ -3329,7 +3329,10 @@ func _pick_upgrade(h: Dictionary, after: Callable, cost := 0, back := Callable()
 	if back.is_valid():
 		_btn("Back", FOOT_L, Vector2(160, 52), back, null, "Back to the last screen. Nothing has been upgraded yet.")
 	# at the market an upgrade is bought one at a time, so passing is going back to the stall
-	_btn("Back to the market" if cost > 0 else "Pass", FOOT_R, Vector2(220, 52), after)
+	if cost > 0:
+		_btn("Back to the market", FOOT_L, Vector2(250, 52), after)
+	else:
+		_btn("Pass", FOOT_R, Vector2(220, 52), after)
 
 ## A small card on a crowded screen (Strike a Card, Upgrade a Card) shows a full-size copy beside it while hovered, so
 ## its text can be read (2026-12-04: up to fifteen cards at half size were hard to read). The copy sits to the right of
@@ -3811,19 +3814,19 @@ func _path_text(h: Dictionary, sk: String, dp: String, area: Rect2) -> void:
 func _basic_pick(h: Dictionary, incoming: String, picked: Callable, back: Callable) -> void:
 	next_who = _owner(h)
 	_writ("Make Room", "%s replaces one Basic card in %s's deck." % [Data.CARDS[incoming].name, h.name])
-	_oval(h, Vector2(SHEET_L + 60, 250), 100)
-	var dk := _lbl("the deck stays at %d" % h.deck.size(), Vector2(SHEET_L + 10, 400), Vector2(210, 24), 17, UiStyle.font_it, UiStyle.BROWN)
+	_oval(h, Vector2(SHEET_L + 40, 250), 110)
+	var dk := _lbl("the deck stays at %d" % h.deck.size(), Vector2(SHEET_L - 10, 414), Vector2(210, 24), 17, UiStyle.font_it, UiStyle.BROWN)
 	dk.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var sc := 1.55
-	var top := 262.0
+	var sc := 1.78
+	var top := 244.0
 	var cw: float = UiCard.W * sc
-	var tk := _lbl("Taking", Vector2(SHEET_L + 250, top - 38), Vector2(cw, 28), 21, UiStyle.font_sc, UiStyle.RED_D)
+	var tk := _lbl("Taking", Vector2(SHEET_L + 220, top - 38), Vector2(cw, 28), 21, UiStyle.font_sc, UiStyle.RED_D)
 	tk.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var inc := _card(incoming, Vector2(SHEET_L + 250, top), sc)
+	var inc := _card(incoming, Vector2(SHEET_L + 220, top), sc)
 	inc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var bs := Run.basics(h)
 	var gap := 36.0
-	var left: float = SHEET_L + 250 + cw + 100
+	var left: float = SHEET_L + 220 + cw + 80
 	var span: float = SHEET_R - left
 	# up to four kinds (a Basic and its upgrade, twice): shrink them to fit beside the incoming card
 	var bsc: float = min(sc, (span - gap * (bs.size() - 1)) / (bs.size() * UiCard.W))
@@ -3855,7 +3858,7 @@ func _strike_pick(h: Dictionary, title: String, sub: String, picked: Callable, p
 	var pts: Array = _grid(ids.size(), Rect2(SHEET_L + 270.0, 190.0, SHEET_R - SHEET_L - 270.0, FOOT_Y - 210.0))
 	for i in ids.size():
 		var cc: String = ids[i]
-		_card(cc, pts[i], pts[-1].x, func(): UiFeel.burn(cc); h.deck.erase(cc); Run.save(); picked.call(cc))
+		_magnify(_card(cc, pts[i], pts[-1].x, func(): UiFeel.burn(cc); h.deck.erase(cc); Run.save(); picked.call(cc)))
 	_btn(pass_label, FOOT_R + Vector2(-60, 0) if pass_label.length() > 14 else FOOT_R, Vector2(280 if pass_label.length() > 14 else 220, 52), pass_cb)
 
 ## Each hero in turn strikes one card (or passes), then `done`. Heroes at the smallest deck are passed over.
