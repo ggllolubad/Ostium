@@ -1,4 +1,45 @@
-# spoils: the end of a fight, inside the room (mockups only, 2026-12-23)
+# spoils: the end of a fight on the floor of its room, and the camp (2026-12-23)
+**Status:** A ("Where They Fell") is BUILT as a pilot for four rooms: belfry (dark), barrow_mound (bright snow), brine_grotto (wet), throne (the Drowned King). The camp ("The Cloth") is MOCKUPS ONLY. The first mockups and the ranking of other screens are at the foot of this file.
+Cole's rulings (2026-12-23): A for fights, B for camps; what is not clicked goes into the pack; one hero at a time; no fallen foe, only a little blood; for rulers one thing of theirs in 3D; the most important thing in the middle and lower middle; no parchment under the heroes; ampoules for health and stress.
+
+## The pilot: how it is made
+- `scripts/spoils_view.gd` the scene and its steps · `spoils_fall.gd` the camera going down (0.8 s, no pictures drawn beforehand: the fight's last frame is stood up in metres and one eye moves) · `spoils_thing.gd` a thing with its shadow · `card_lie.gd` a real card lying in any scene (for the tables too).
+- RunUI asks it at each step (`show_reward` -> `spoils.step()`); its buttons are RunUI's own, so co-op, save and telemetry are unchanged. Long reading (calling) and whole decks (strike, swap, upgrade) are still sheets, laid over the floor.
+- Switch: setting `spoils_floor` false, or `--old-spoils`. A room without `assets/art/spoils/<room>/floor.webp` keeps the old sheets.
+- **A new room:** one line in `art/party/scenes/floors/rooms.json` (spot, grain, chips, how far blood spreads), then `render 'cmd <name> python3 tools/art/spoils_floors.py <room>'`. A room that is redrawn must be drawn again here. A ruler's thing: a header like `crown_drowned_king.h` with thing(), thinglay(), thingsurf().
+- Loot: `python3 tools/art/spoils_things.py <ids>`, from the shared library items3d. **Draw again when solids has finished his redraw of about 46 things.**
+- Coins: `_gather` uses UiFeel.send with `froms` and `each`, so each coin leaves the floor as it is heard to land. Keep it so.
+
+## Checked, and not checked
+- tests/spoils_test.gd (45 checks, in the release gate): every reward, skip, strike, swap, giving, the relic cap, levels, callings, upgrades, reload in the middle, guardian to camp, ruler, the switch, and "the floor gives exactly what the sheets give". Co-op: the two-player test passes with every fight ending on a floor.
+- Found by it: in co-op the host's Press on could leave the other player's cards behind. It now waits for a player who is there.
+- Clicks with three heroes: 4 (three choices and Press on), against 4 to 7 sheets.
+- Cost measured without a graphics card's help: the way down 0.9 ms a frame, a moving card 1.6 ms, printing one card's face 23 ms (so faces are printed a few frames apart). Not measured on a real player's machine.
+- NOT done: the crypt and the Gauntlet (main.gd has its own copy of these screens); the gamepad was not tried by hand; macOS only through the usual export; no independent grade yet.
+- The shared test copy can catch another helper's half-saved file: read a shot's log for ERROR before believing the picture. It happened at 20:58.
+
+## The camp: every part, from the code
+| Where | Part | Costs | On the blanket |
+|---|---|---|---|
+| Field camp | Rest: heal 30% (40% with the Field Kettle), shed 10 stress | 2 food | bedroll |
+| | Talk: shed 25 stress | 2 food | kettle |
+| | Hone: each hero upgrades one card, or passes | 2 food | whetstone; then the deck laid out |
+| | Mend the kit: each hero strikes one card, or passes | 2 food, 1 tools | tool roll; then the deck |
+| | Press on | - | button |
+| Waypoint | Infirmary: heal in full, per hero | 20 gold | linen |
+| | Respite: shed 40 stress, lifts a Dread, per hero | 15 gold | salts |
+| | Treat an injury, per hero | 35 gold or 1 medicine | splint |
+| | Forge: set runes, all heroes | - | anvil, with gear |
+| | The Company: stats, gear, equip from the pack, deck, belt | - | gear on the anvil's blanket; numbers stay a sheet |
+| | Strike a card | 50 gold | sickle, then the deck |
+| | Market | - | the merchant's own table (`market`) |
+| | Leave | - | button |
+Prices are before the vows' and relics' changes. Moving between them: press a thing, the view leans in over the blanket (0.6 s), "Back to the fire" leans out (0.5 s). At most two levels deep, as today.
+**What it needs before it can be built:** sitting or resting poses for nine heroes and their paths (the drafts show fighting poses, and they are the weakest thing in the pictures); a fire that moves; one set for the chapter house and one fire with blanket laid into each room a field camp can stand in.
+**Honestly weaker than today:** the waypoint now shows all heroes with all prices at once; leaned in it is one hero at a time. The ampoules under each hero by the fire make up for part of it.
+
+---
+# Earlier: the first mockups and the ranking (2026-12-23, afternoon)
 Asked by Cole: "end of combat screens could be physicalized ... immersive within the world instead of just a UI element". Pictures: sheets/spoils_mockups.jpg and sheets/spoils_*.jpg (1600 x 1000, text at true size).
 Real: rooms marched from their own room3 files with a second camera, their own lamps, the house pen; cards shot from the game (tests/card_shots.gd); figures cut from running fights with their room light; the game's icons, fonts, tags, portraits.
 Rough: the dead are the standing drawings turned on their side; loot is the side-on icon; numbers and names are made up but follow the code's ranges.
