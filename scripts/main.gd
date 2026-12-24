@@ -137,8 +137,7 @@ func _build_static() -> void:
 	bg.texture = load("res://assets/art/paper.png")
 	bg.self_modulate = UiStyle.PAGE_TINT
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bg.size = Vector2(1600, 1000)
-	Stage.bleed(bg)
+	bg.size = Vector2(1600, 1000)   # the stage only: past a scene's own edges the window falls into shadow (stage.gd), not onto this paper
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	room_root = Control.new()
@@ -573,7 +572,7 @@ func _fit_stage() -> void:
 	var sy := 640.0 + (50.0 if stage_k > 1.0 else 0.0)
 	Stage.rebase(stage_shade, Rect2(0, sy, 1600, 1000.0 - sy))
 	for l in [pile_cap] + pile_labels:
-		(l as Label).position.y = 743.0 if stage_k <= 1.0 else 747.0
+		(l as Label).position.y = 743.0 if stage_k <= 1.0 else 750.0
 	StageLight.fit_view(figure_view, stage_floor, stage_k)
 
 func _room_layer() -> TextureRect:

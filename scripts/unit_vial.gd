@@ -245,8 +245,9 @@ func _draw_marks() -> void:
 			_ink(o[0], Vector2(x, y + 5.0 * z), int(15 * z), CREAM, 5, UiStyle.font_it)
 		else:
 			var k: float = _swell.get(o[0][0], 0.0)
-			var h: float = SETS[signs] * z * (1.0 + 0.3 * k)
-			var item := [o[0], Vector2(x + o[2] * z / 2.0, y), Vector2(h * o[2] / 0.93 / SETS[signs], h), k]
+			var h: float = SETS[signs] * z * (1.0 + 0.24 * k)
+			# it swells upwards from its foot: what is written over the piles stands close below
+			var item := [o[0], Vector2(x + o[2] * z / 2.0, y - (h - SETS[signs] * z) / 2.0), Vector2(h * o[2] / 0.93 / SETS[signs], h), k]
 			if k > 0.01:
 				swollen.append(item)
 			else:
