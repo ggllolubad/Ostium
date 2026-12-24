@@ -6,5 +6,4 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd bag_last CASES="drowned:fire coast:way foundry:over rime:many garden:dead" bash art/process/render/film.sh stills tests/bag_shot.gd bag_last 1280x960 2560x1080 1920x1080:vulkan
-cmd bag_tests3 bash art/process/render/tests.sh bag3 900 bag_test camp_test key_walk_test road_test
+look gate four
