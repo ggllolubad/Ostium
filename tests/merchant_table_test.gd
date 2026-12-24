@@ -224,8 +224,9 @@ func _off_cloth() -> Array:
 			R.append(["slip at %s" % n.position.round(), Rect2(n.position + s.position, s.region_rect.size * s.scale).grow(-2)])
 	var out := []
 	for r in R:
-		for c in [r[1].position, r[1].end, Vector2(r[1].position.x, r[1].end.y), Vector2(r[1].end.x, r[1].position.y)]:
-			if not Geometry2D.is_point_in_polygon(c, P):
+		# (the middle of each side, and the corners a little in: no thing fills the corners of its picture)
+		for c in [Vector2(0, 0.5), Vector2(1, 0.5), Vector2(0.5, 0), Vector2(0.5, 1), Vector2(0.12, 0.12), Vector2(0.88, 0.12), Vector2(0.12, 0.88), Vector2(0.88, 0.88)]:
+			if not Geometry2D.is_point_in_polygon(r[1].position + r[1].size * c, P):
 				out.append(r[0])
 				break
 	return out

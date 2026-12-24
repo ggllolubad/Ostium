@@ -7,7 +7,7 @@ extends Control
 ## and what a purchase does (RunUI._buy_*) are as they were on the writ. The writ comes back with the setting "merchant_table" off or --old-merchant.
 ## Where things lie: data/merchant_table.json. Pictures: art/abbey_mock/ink3/table_merchant.py (table, purse, box, slips), tools/art/items3d/shoot.py (wares).
 
-const READY := false              # until he himself sits there: the table shows with "merchant_table": true in settings.json
+const READY := true               # Cole, 2026-12-24: "good to go". false brings the old writ back; so does "merchant_table": false in settings.json
 const HOME := "res://assets/art/merchant/"
 const CREAM := Color("e9dbba")
 const INK := Color("2a1c12")
