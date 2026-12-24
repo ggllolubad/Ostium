@@ -1,0 +1,93 @@
+{
+ "auto_dyn": false,
+ "floor": [],
+ "floor_props": false,
+ "grips": [],
+ "slots": {},
+ "idle": {
+  "dur": 5.6,
+  "loop": true,
+  "still": 1.0,
+  "keys": [
+   {
+    "t": 0.0,
+    "e": "io",
+    "b": {
+     "torso": 0,
+     "head": 0,
+     "upperarm_n": 0,
+     "upperarm_f": 0
+    }
+   },
+   {
+    "t": 0.48,
+    "e": "io",
+    "b": {
+     "torso": -0.6,
+     "head": 0.8,
+     "upperarm_n": 0.6,
+     "upperarm_f": 0.6
+    }
+   }
+  ]
+ },
+ "gesture": {
+  "dur": 4.4,
+  "still": 1.0,
+  "impact": 0.5,
+  "keys": [
+   {
+    "t": 0.0,
+    "e": "io",
+    "b": {}
+   },
+   {
+    "t": 0.22,
+    "e": "io",
+    "b": {
+     "hand_n": 9,
+     "hand_f": -8,
+     "head": 2
+    }
+   },
+   {
+    "t": 0.4,
+    "e": "io",
+    "b": {
+     "hand_n": -6,
+     "hand_f": 6,
+     "forearm_n": 1.5,
+     "forearm_f": 1.2
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "io",
+    "b": {
+     "hand_n": 8,
+     "hand_f": -6,
+     "forearm_n": 0,
+     "forearm_f": 0,
+     "head": 2.5
+    }
+   },
+   {
+    "t": 0.78,
+    "e": "io",
+    "b": {
+     "hand_n": -3,
+     "hand_f": 3
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "io",
+    "b": {
+     "hand_n": 0,
+     "hand_f": 0,
+     "head": 0
+    }
+   }
+  ]
+ }
+}
