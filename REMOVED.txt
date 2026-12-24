@@ -1,0 +1,10 @@
+assets/art/rigs_li/powder_monkey/28_torso.webp
+assets/art/rigs_li/powder_monkey/28_torso_s.webp
+assets/art/rigs_li/powder_monkey/29_upperarm_n.webp
+assets/art/rigs_li/powder_monkey/29_upperarm_n_s.webp
+assets/art/rigs_li/powder_monkey/30_forearm_n.webp
+assets/art/rigs_li/powder_monkey/30_forearm_n_s.webp
+assets/art/rigs_li/powder_monkey/31_hand_n.webp
+assets/art/rigs_li/powder_monkey/31_hand_n_s.webp
+assets/art/rigs_li/powder_monkey/32_upperarm_n.webp
+assets/art/rigs_li/powder_monkey/32_upperarm_n_s.webp
