@@ -1,4 +1,5 @@
 """The floors of the fight rooms as seen after a fight (scripts/spoils_view.gd): every room3 room has its own, from its own scene, by a second camera that looks down (art/party/scenes/floors).
+    python3 tools/art/spoils_floors.py --spots <room> ...      where that room's floor is flattest and dry (seconds)
     python3 tools/art/spoils_floors.py [--draft] [--rays 1.0] [--out dir] <room> ...
 Writes assets/art/spoils/<room>/floor.webp (3840 x 2000, the stage and 400 px round it at the sides, 125 above and below), light.png (how a white card is lit there, 480 x 250) and floor.json
 {eye: height of the ground, at: the spot, dir: which way shadows fall there}. What differs from room to room stands in floors/rooms.json. A room that is changed must be drawn again here too."""
@@ -6,7 +7,7 @@ import json, os, re, subprocess, sys, tempfile, time
 import cv2, numpy as np
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'); S3 = os.path.join(R, 'art/party/scenes/room3'); FL = os.path.join(R, 'art/party/scenes/floors')
 A = sys.argv[1:]; opt = lambda k, d: (A.pop(A.index(k) + 1), A.remove(k))[0] if k in A else d
-DRAFT = '--draft' in A; A = [a for a in A if a != '--draft']; RAYS = float(opt('--rays', .5 if DRAFT else 1.0)); OUT = opt('--out', os.path.join(R, 'assets/art/spoils')); PX = 1.0 if DRAFT else 1.6
+SPOTS = '--spots' in A; DRAFT = '--draft' in A; A = [a for a in A if a not in ('--draft', '--spots')]; RAYS = float(opt('--rays', .5 if DRAFT else 1.0)); OUT = opt('--out', os.path.join(R, 'assets/art/spoils')); PX = 1.0 if DRAFT else 1.6
 # the ground's height, and from where the light comes: every lamp and the sun, as strong as they are on the spot
 WHERE = '''static void where(const char *o) { char n[700]; snprintf(n, 700, "%s.where", o); FILE *f = fopen(n, "w"); VIS = 3; v3 q = V(FX, FLOOR_Y + .05f, FZ), D = {0, 0, 0}; v3 L = nrm(SUN_DIR);
   if (SUNHIT(q)) D = D + L * (1.6f * L.y * GOBO(q)); for (int i = 0; i < NLAMP; i++) { const Lamp &l = LAMPS[i]; v3 d = l.p - q; float r = len(d); d = d * (1 / r); if (r > l.r || d.y < 0) continue; D = D + d * (d.y * l.I * sq(1 - sq(r / l.r)) / (1 + sq(r / l.r * 3))); }
@@ -28,6 +29,8 @@ def engine():
 #define GCELL MYCELL
 #undef SHAFT_Z0
 #undef SHAFT_Z1
+#undef SHAFT
+#define SHAFT 0
 #define SHAFT_Z0 .1f
 #define SHAFT_Z1 1.7f
 static const float FL = CAMF, CX = 800, HZ = 500; static const int W0 = 1600, H0 = 1000;
@@ -38,7 +41,7 @@ static v3 camrot(v3 d) { static const float c = cosf(CAMP), s = sinf(CAMP); retu
     r('return map(V(GB[0] + x * GCELL, GB[2] + y * GCELL, GB[4] + z * GCELL)).d;', 'return room_map(V(GB[0] + x * GCELL, GB[2] + y * GCELL, GB[4] + z * GCELL)).d;')
     r('static inline float soft(v3 p) { float g = gridd(p); return g > -50 ? g : map(p).d; }', 'static inline float soft(v3 p) { float g = gridd(p); return fminf(g > -50 ? g : room_map(p).d, props(p).d); }')
     r('float g = gridd(o + d * t); if (g > GCELL * 2.6f)', 'float g = gridd(o + d * t); if (g > -50) g = fminf(g, props(o + d * t).d); if (g > GCELL * 2.6f)')
-    r('setup();', 'setup(); lay(); where(v[1]);')
+    r('setup();', 'setup(); if (getenv("SPOTS")) { spots(); return 0; } lay(); where(v[1]);')
     r('__has_include("stage_light.h")', '1'); r('#include "stage_light.h"', 'static void stagelight(char **) {}')
     return m
 
@@ -52,12 +55,17 @@ def look(room, light):
 
 def draw(room, W, light):
     c = json.load(open(os.path.join(FL, 'rooms.json'))).get(room, {}); f = lambda v: f'{float(v)}f'; b = os.path.join(W, 'l' if light else 'f'); cell = '.12' if DRAFT or light else '.08'
-    s = open(os.path.join(S3, room + '.cpp')).read(); s = re.sub(r'\bmap\(', 'room_map(', s).replace('static void surf(Sf &s)', 'static void room_surf(Sf &s)').replace('#include "main.h"', '')
+    s = open(os.path.join(S3, room + '.cpp')).read(); crop = [str(v) for v in (CROP[0], -c.get('top', 125), *CROP[2:])]
+    for cut in c.get('cut', []): assert cut in s, room + ': rooms.json cuts what is not there: ' + cut; s = s.replace(cut, '')
+    for old, new in c.get('add', []): assert old in s, room + ': rooms.json adds to what is not there: ' + old; s = s.replace(old, new, 1)
+    s = re.sub(r'\bmap\(', 'room_map(', s).replace('static void surf(Sf &s)', 'static void room_surf(Sf &s)').replace('#include "main.h"', '')
     open(b + '.cpp', 'w').write('#include <map>\n#include <vector>\n#include <algorithm>\n#include <cstring>\n#include <cstdlib>\n#include <cstdio>\n' + s + f'\n#include "floor.h"\n#include "eng.h"\n'); open(os.path.join(W, 'eng.h'), 'w').write(engine())
-    D = [f'-DMYCELL={cell}f', f'-DLIGHT={int(light)}', f"-DFX={f(c.get('at', [1.22, 5.62])[0])}", f"-DFZ={f(c.get('at', [1.22, 5.62])[1])}"] + [f'-D{k.upper()}={c[k]}' for k in ('slivers', 'chips') if k in c] + [f'-D{k.upper()}={f(c[k])}' for k in ('close', 'soaks', 'pits') if k in c]
+    D = [f'-DMYCELL={cell}f', f'-DLIGHT={int(light)}', f"-DFX={f(c.get('at', [1.22, 5.62])[0])}", f"-DFZ={f(c.get('at', [1.22, 5.62])[1])}"] + [f'-D{k.upper()}={c[k]}' for k in ('slivers', 'chips', 'blood', 'top') if k in c] + [f'-D{k.upper()}={f(c[k])}' for k in ('close', 'soaks', 'pits', 'turn', 'size', 'wet', 'sink') if k in c]
     if 'thing' in c and not light: D.append(f'-DTHING="{c["thing"]}"')
     subprocess.run(['g++', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-w', *D, '-I', W, '-I', FL, '-I', S3, '-o', b + '.bin', b + '.cpp'], check=True)
-    rays, px = (.16, .5) if light else (RAYS, PX); json.dump(look(room, light), open(b + '.json', 'w')); crop = [str(v) for v in CROP]; env = dict(os.environ, RK3_GRID=os.path.join(W, f'grid{cell}'))
+    if SPOTS:
+        print(room, subprocess.run([b + '.bin', b, '1', '0'], capture_output=True, text=True, env=dict(os.environ, SPOTS='1')).stdout.strip().replace('\n', '  '), flush=True); return None
+    rays, px = (.16, .5) if light else (RAYS, PX); json.dump(look(room, light), open(b + '.json', 'w')); env = dict(os.environ, RK3_GRID=os.path.join(W, f'grid{cell}'))
     env.setdefault('OMP_NUM_THREADS', '2'); subprocess.run([b + '.bin', b, str(rays), '01', *crop], check=True, env=env)
     im = None
     for g in '01':
@@ -68,9 +76,10 @@ def draw(room, W, light):
 
 
 for room in A:
-    t = time.time(); D = os.path.join(OUT, room); os.makedirs(D, exist_ok=True)
+    t = time.time(); D = os.path.join(OUT, room); SPOTS or os.makedirs(D, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as W:
+        if SPOTS: draw(room, W, True); continue
         im, w, c = draw(room, W, False); cv2.imwrite(os.path.join(D, 'floor.webp'), im, [cv2.IMWRITE_WEBP_QUALITY, 90])
-        li, _, _ = draw(room, W, True); li = cv2.GaussianBlur(cv2.resize(li, (480, 250), interpolation=cv2.INTER_AREA).astype(np.float32), (0, 0), 7); cv2.imwrite(os.path.join(D, 'light.png'), np.clip(li / 178. * 255, 0, 255).astype(np.uint8))
-        k = 1 / max(w[2], .45); json.dump({'at': c.get('at', [1.22, 5.62]), 'ground': round(w[0], 4), 'dir': [round(-w[1] * k, 3), round(-w[3] * k, 3)], 'ruler': 'thing' in c}, open(os.path.join(D, 'floor.json'), 'w'))
+        li, _, _ = draw(room, W, True); li = cv2.GaussianBlur(cv2.resize(li, (480, round(480 * li.shape[0] / li.shape[1])), interpolation=cv2.INTER_AREA).astype(np.float32), (0, 0), 7); cv2.imwrite(os.path.join(D, 'light.png'), np.clip(li / 178. * 255, 0, 255).astype(np.uint8))
+        k = 1 / max(w[2], .45); json.dump({'at': c.get('at', [1.22, 5.62]), 'ground': round(w[0], 4), 'dir': [round(-w[1] * k, 3), round(-w[3] * k, 3)], 'ruler': 'thing' in c, 'rect': [-400, -c.get('top', 125), 2400, 1125 + c.get('top', 125)]}, open(os.path.join(D, 'floor.json'), 'w'))
     print(room, im.shape, 'light', li.mean(), 'from', w, round(time.time() - t), 's', flush=True)
