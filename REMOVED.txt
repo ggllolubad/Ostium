@@ -1,0 +1,8 @@
+assets/art/rigs_li/ky_godric_room/28_head.webp
+assets/art/rigs_li/ky_godric_room/28_head.webp.import
+assets/art/rigs_li/ky_godric_room/28_head_s.webp
+assets/art/rigs_li/ky_godric_room/28_head_s.webp.import
+assets/art/rigs_li/ky_godric_room/29_torso.webp
+assets/art/rigs_li/ky_godric_room/29_torso.webp.import
+assets/art/rigs_li/ky_godric_room/29_torso_s.webp
+assets/art/rigs_li/ky_godric_room/29_torso_s.webp.import
