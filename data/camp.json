@@ -1,0 +1,18 @@
+{
+ "about": "Where the company camps in each world (scripts/camp_view.gd). field: a night on the road; way: the midpoint camp behind the guardian. room: assets/art/camp/<room> (tools/art/camp_rooms.py). name: over the picture; line: what is said of the midpoint's place.",
+ "drowned": {"field": {"room": "nave", "name": "The Night in the Nave"}, "way": {"room": "crypt_vault", "line": "A dry chapter house the living still hold."}},
+ "rime": {"field": {"room": "rime_crevasse", "name": "The Night in the Crevasse"}, "way": {"room": "rime_hall", "line": "A jarl's hall with its fires still in."}},
+ "foundry": {"field": {"room": "foundry_floor", "name": "The Night by the Furnaces"}, "way": {"room": "foundry_mould", "line": "The moulding shop, banked down between shifts."}},
+ "baths": {"field": {"room": "baths_cistern", "name": "The Night in the Cistern"}, "way": {"room": "baths_furnace", "line": "The furnace room, the one dry place in the Baths."}},
+ "pits": {"field": {"room": "pits_shaft", "name": "The Night in the Shaft"}, "way": {"room": "pits_chapel", "line": "The miners' chapel. Somebody still tends it."}},
+ "pyre": {"field": {"room": "pyre_stake", "name": "The Night among the Stakes"}, "way": {"room": "pyre_crypt", "line": "A crypt the fire never found."}},
+ "spire": {"field": {"room": "spire_top", "name": "The Night at the Spire's Top"}, "way": {"room": "spire_stair", "line": "The foot of the stair, out of the wind."}},
+ "fleet": {"field": {"room": "fleet_deck", "name": "The Night on Deck"}, "way": {"room": "fleet_hold", "line": "A hold with its timbers sound."}},
+ "barrow": {"field": {"room": "barrow_mound", "name": "The Night among the Mounds"}, "way": {"room": "barrow_tomb", "line": "An outer tomb. Its dead keep to their shelves."}},
+ "silence": {"field": {"room": "silence_camp", "name": "The Night among the Tents"}, "way": {"room": "silence_shrine", "line": "A shrine under the ice, out of the wind."}},
+ "coast": {"field": {"room": "coast_cliffs", "name": "The Night on the Strand"}, "way": {"room": "coast_cove", "line": "A wreckers' cove, its keepers gone."}},
+ "hive": {"field": {"room": "hive_road", "name": "The Night by the Road"}, "way": {"room": "hive_brood", "line": "A brood hall, emptied and quiet."}},
+ "sky": {"field": {"room": "sky_ruins", "name": "The Night among the Ruins"}, "way": {"room": "sky_choir", "line": "A choir with its roof still on."}},
+ "mire": {"field": {"room": "mire_bog", "name": "The Night on the Bog"}, "way": {"room": "mire_hut", "line": "A landing among the stilt huts, dry underfoot."}},
+ "garden": {"field": {"room": "garden_grove", "name": "The Night in the Grove"}, "way": {"room": "garden_walk", "line": "The long walk, still swept by somebody."}}
+}
