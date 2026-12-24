@@ -20,7 +20,26 @@ from geo import *
 INKC = (render.INK * 255).astype(np.uint8)
 
 
+_edges, _now = render.ink_edges, [None]
+
+
+def edges(oid, pid, Z, N, P, band, oi, ok, lum, px):
+    """render's lines, but the pieces one body was cut into (kit.split) count as that one body"""
+    G = getattr(_now[0], 'grp', None)
+    if G:
+        rep, best = np.arange(oid.max() + 2, dtype=np.int32), {}
+        for o, g in G.items(): best[g] = o if g not in best or oi[o] > oi[best[g]] else best[g]
+        for o, g in G.items():
+            if o < len(rep): rep[o] = best[g]
+        on = np.isin(oid, list(G)); oid = np.where(oid >= 0, rep[np.maximum(oid, 0)], oid).astype(oid.dtype); pid = np.where(on, -7, pid).astype(pid.dtype)
+    return _edges(oid, pid, Z, N, P, band, oi, ok, lum, px)
+render.ink_edges = edges
+
+
 class Mini(tc.TableScene):
+    def shot(s, *a, **k):
+        _now[0] = s; return super().shot(*a, **k)
+
     def build(s):
         render.Scene.build(s)      # a small scene is built anew each time
 
@@ -77,7 +96,8 @@ def lay(S, id, c, y, wide, see=True, lift=0.0, clear=True, turn=None, skip=(), f
     for i, (m, kind, c1, c2, p, k) in enumerate(b.parts):
         q = m.copy(); q.V = put(m.V); q.T = m.T * TS.get(kind, .62); q.crease = m.crease
         if not clear and i in b.clear or i in skip: continue
-        k = dict(k); sh = k.pop('shadow', True); T = m.V[m.F]; ar = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1).sum() / 8 / whole; k['ink'] = k.get('ink', 1.0) * float(np.clip(.52 + .48 * (ar / .10) ** .7, 0, 1)); S.add(q, kind, c1, c2, p, see=see, shadow=sh, **k)      # a crumb has not the line of a chest
+        k = dict(k); sh = k.pop('shadow', True); T = m.V[m.F]; ar = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1).sum() / 8 / whole; k['ink'] = k.get('ink', 1.0) * float(np.clip(.52 + .48 * (ar / .10) ** .7, 0, 1)); S.add(q, kind, c1, c2, p, see=see, shadow=sh, **k); g_ = {kit.BODY.get(int(u)) for u in np.unique(m.P)} if b.whole else set()      # a crumb has not the line of a chest
+        if len(g_) == 1 and None not in g_: S.grp = getattr(S, 'grp', {}); S.grp[len(S.obj) - 1] = g_.pop()
     for p, col, kk in b.lights if see or lift == 0 else []: S.lamp(tuple(put(A([p]))[0]), col, kk * .5, .006, 3, 9.0)
     return put(np.concatenate([p[0].V for p in b.parts]))
 

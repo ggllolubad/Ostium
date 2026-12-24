@@ -10,6 +10,7 @@ import geo, props as pr, table_kit as tk
 import shapely, shapely.geometry as sg
 
 MODELS = {}
+BODY = {}                 # piece -> the body it was cut from (split)
 _sweep, _tube = geo.sweep, geo.tube
 
 
@@ -44,7 +45,7 @@ def mix(a, b, t): return '#%02x%02x%02x' % tuple(int(round(int(a[i:i + 2], 16) *
 class B:
     """collects parts; the same call names as props.py, without a scene"""
     def __init__(s):
-        s.parts, s.clear, s.lights, s.flames, s.nofit, s.body = [], [], [], [], [], {}      # flames: which parts are fire (shoot.py --flames gives them a picture of their own); nofit: parts that do not count when the thing is brought to size
+        s.parts, s.clear, s.lights, s.flames, s.nofit, s.body, s.whole = [], [], [], [], [], {}, False      # flames: which parts are fire (shoot.py --flames gives them a picture of their own); nofit: parts that do not count when the thing is brought to size
 
     def add(s, m, kind='plain', c1='#808080', c2=None, p=(0, 0, 0, 0), **k):
         if m is not None and len(m.F):
@@ -164,6 +165,10 @@ def split(m, f):
     for side in (False, True):
         w = pos == side; Q = np.concatenate([F[n == (3 if side else 0)], np.stack([a, ab, ac], 1)[w], np.stack([ab, b, c], 1)[~w], np.stack([ab, c, ac], 1)[~w]]); used = np.unique(Q); re = np.zeros(len(V2), int); re[used] = np.arange(len(used))
         out.append(Mesh(V2[used], re[Q], T2[used], crease=m.crease).one() if len(Q) else None)
+    if len(m.P):                      # they stay one body: shoot.py draws no line between them if the thing says b.whole
+        g = BODY.get(int(m.P[0]), int(m.P[0]))
+        for o in out:
+            if o is not None: BODY[int(o.P[0])] = g
     return out
 
 
