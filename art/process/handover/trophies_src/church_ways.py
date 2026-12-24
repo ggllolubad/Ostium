@@ -23,9 +23,9 @@ def ids(w):
 def miss(w): return ['rx_' + c['ruler'] for c in RULERS[w]][HAVE[w]:]
 
 
-def light_candle(S, x, y, z, h, on, k=.55, g=.34):
+def light_candle(S, x, y, z, h, on, k=.55, g=.34, fl=.10):
     b = kit.B(); r = .020; b.wax(lathe([(r * 1.1, 0), (r, .01), (r * .9, h), (.0001, h)], 14).move(x, y, z), '#cdbb8c', h, .5 if on else 0); b.iron(lathe([(.0001, 0), (.045, 0), (.052, .010), (.045, .008), (.0001, .006)], 16).move(x, y, z), .2)
-    if on: b.flame((x, y + h, z), .10, 1.3); b.lights = []; S.lamp((x, y + h + .06, z - .10), '#ffb45c', k, .03, 5, .9); S.glows.append(((x, y + h + .05, z), g, '#ffae58', .55))
+    if on: b.flame((x, y + h, z), fl, 1.3); b.lights = []; S.lamp((x, y + h + .06, z - .10), '#ffb45c', k, .03, 5, .9); S.glows.append(((x, y + h + .05, z), g, '#ffae58', .55))
     put_in(S, b)
 
 
