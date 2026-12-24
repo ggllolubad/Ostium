@@ -517,7 +517,7 @@ func _still_room(room: String) -> void:
 		var L: Dictionary = R.live
 		var bx := Rect2(L.box[0], L.box[1], L.box[2], L.box[3])
 		var mb := Rect2(L.mult[0], L.mult[1], L.mult[2], L.mult[3])
-		world.add_child(LiveKeeper.make(String(L.rig), bx, bool(L.flip), Lighting.tex_at(dir + "mult.png"), mb, L.get("lamps", []), ("table_" if TableSet.has(room) else "abbey_") + room))
+		world.add_child(LiveKeeper.make(String(L.rig), bx, bool(L.flip), Lighting.tex_at(dir + "mult.png"), mb, L.get("lamps", []), ("table_" if TableSet.has(room) else "abbey_") + room, L.get("hide", [])))
 		var fr := Sprite2D.new()
 		fr.centered = false
 		fr.texture = Lighting.tex_at(dir + "front.webp")

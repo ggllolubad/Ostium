@@ -23,7 +23,7 @@ var view: SubViewport
 
 ## `place`: the room whose measured light it takes (StageLight.place); without one it is lit by `lamps` as before.
 ## A keeper over `box` (stage px: the rig canvas's rect as the picture drew it), mirrored if `flip`.
-static func make(rig_key: String, box: Rect2, flip := false, mult: Texture2D = null, mult_box := Rect2(), lamps: Array = [], place := "") -> LiveKeeper:
+static func make(rig_key: String, box: Rect2, flip := false, mult: Texture2D = null, mult_box := Rect2(), lamps: Array = [], place := "", hide: Array = []) -> LiveKeeper:
 	var n := LiveKeeper.new()
 	n.key = rig_key
 	n.t0 = randf() * 20.0
@@ -36,6 +36,8 @@ static func make(rig_key: String, box: Rect2, flip := false, mult: Texture2D = n
 	vp.size = Vector2i(ceili(disp.x + pad.x * 2.0), ceili(disp.y + pad.y * 2.0))
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	var b := BoneRig.new()
+	for l in hide:                    # furniture of their own that is not in this room (Ide's case at her table: room.json live.hide)
+		b.hide_layers[String(l)] = true
 	b.setup(rig_key, disp)
 	b.base_offset = pad
 	b.offset = pad

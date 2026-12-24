@@ -7,7 +7,7 @@ func _initialize() -> void:
 	var L: Dictionary = R.live
 	var bx := Rect2(L.box[0], L.box[1], L.box[2], L.box[3])
 	var mult := ImageTexture.create_from_image(Image.load_from_file(a[0] + "/mult.png"))
-	var k := LiveKeeper.make(L.rig, bx, bool(L.flip), mult, Rect2(L.mult[0], L.mult[1], L.mult[2], L.mult[3]), L.lamps, a[1])
+	var k := LiveKeeper.make(L.rig, bx, bool(L.flip), mult, Rect2(L.mult[0], L.mult[1], L.mult[2], L.mult[3]), L.lamps, a[1], L.get("hide", []))
 	k.t0 = 0.0
 	var px := 2.0
 	var vp := SubViewport.new()

@@ -56,6 +56,13 @@ def put_in(S, b):
     for p, c, k in b.lights: S.lamp(p, c, k, .012, 4)
 
 
+def coins(S, b, over):
+    """puts a dish or a till with wafers in: seen from the door they lie edge-on and a hand high, so there they are pale coins with hardly a line, not a heap of ink"""
+    if not over:
+        b.parts = [(m, kind, '#ded3b4', '#c0b28c', p, dict(k, ink=0)) if c1 == '#c9bd9c' else (m, kind, c1, c2, p, k) for m, kind, c1, c2, p, k in b.parts if c1 != '#8a7548']
+    put_in(S, b)
+
+
 def room_scene(M, T, over):
     """the shop's room as its own script builds it, seen from either camera"""
     class Sc(tc.TableScene):
@@ -94,6 +101,23 @@ def scene(M, t, things):
 
 def shot(M, t, sc, win=(-160, -100, 1760, 1100), things=True, spp=1.0):
     S = scene(M, t, things); return S, (S.shot(sc, win, spp=spp) * 255 + .5).astype(np.uint8)
+
+
+def hidden(M):
+    """a figure drawn with furniture of their own (Ide's case, Wenna's bench) stands at the table without it: M.HIDE names those layers of the rig, here for the drawing, in room.json (live.hide) for the game"""
+    if not getattr(M, 'HIDE', None) or getattr(bake.sil, 'mine', False): return
+    from PIL import Image
+    def sil(mod, box, view):
+        x0, y0, sc, W, H = view; k_ = 'ky_' + base.LIVE[mod.NAME]; J = json.load(open(os.path.join(ROOT, 'data/rigs_li/%s.json' % k_))); k = box[2] / J['canvas'][0] * sc; L = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        for l in J['layers']:
+            if l['name'] in M.HIDE or '_rim' in l['name']: continue
+            im = Image.open(os.path.join(bake.RIGS, k_, l['name'] + '.webp')).convert('RGBA').resize((max(1, round(l['size'][0] * k)), max(1, round(l['size'][1] * k))), Image.LANCZOS); p = Image.new('RGBA', (W, H), (0, 0, 0, 0)); p.paste(im, (round((box[0] - x0) * sc + l['pos'][0] * k), round((box[1] - y0) * sc + l['pos'][1] * k))); L = Image.alpha_composite(L, p)
+        return np.asarray(L, np.float32) / 255
+    sil.mine = True; bake.sil = sil
+
+
+def hide_in(M, d):
+    if getattr(M, 'HIDE', None): f = os.path.join(d, 'room.json'); J = json.load(open(f)); J['live']['hide'] = M.HIDE; json.dump(J, open(f, 'w'), indent=1)
 
 
 def own(M, f): return os.path.join(HERE, 'table_%s_keeper.%s' % (M.NAME, f))
@@ -148,12 +172,12 @@ def flow(M, i, d):
 IMPORT = {'': (.92, 'true'), 'move/m': (.85, 'false'), 'move/f': (None, 'false')}
 def main(M, a):
     from PIL import Image
-    OUT = M.T.out; src = os.path.join(ROOT, 'assets/art/hub/rooms/%s/room.json' % M.NAME); c = a[0]
+    OUT = M.T.out; src = os.path.join(ROOT, 'assets/art/hub/rooms/%s/room.json' % M.NAME); c = a[0]; hidden(M)
     if c == 'look':
         t, f, sc = float(a[1]), a[2], float(a[3]) if len(a) > 3 else .5; win = tuple(float(v) for v in a[4:8]) if len(a) > 7 else (0, 0, 1600, 1000); S, im = shot(M, t, sc, win, os.environ.get('BARE') is None, float(os.environ.get('INK3_SPP', .45))); im = with_keeper(M, S, im) if t <= M.SWAP else im; Image.fromarray(im).save(f, quality=93); print(f, im.shape)
     elif c == 'still': S, im = shot(M, 1.0, 2.0, (-400, -125, 2000, 1125), things=False, spp=1.5); Image.fromarray(im).save(os.path.join(OUT, 'table.webp'), quality=93, method=6)
     elif c == 'room':
-        S, im = shot(M, 0.0, 2.0, spp=1.0); d = os.path.join(OUT, 'room'); os.makedirs(d, exist_ok=True); im = Image.fromarray(im); im.save(os.path.join(d, 'room.webp'), quality=93, method=6); json.dump(json.load(open(src)), open(os.path.join(d, 'room.json'), 'w')); bake.keeper_files(S, im, M, d); outline(M) if os.path.exists(own(M, 'json')) else None
+        S, im = shot(M, 0.0, 2.0, spp=1.0); d = os.path.join(OUT, 'room'); os.makedirs(d, exist_ok=True); im = Image.fromarray(im); im.save(os.path.join(d, 'room.webp'), quality=93, method=6); json.dump(json.load(open(src)), open(os.path.join(d, 'room.json'), 'w')); bake.keeper_files(S, im, M, d); hide_in(M, d); outline(M) if os.path.exists(own(M, 'json')) else None
     elif c == 'move':
         d = os.path.join(OUT, 'move'); os.makedirs(d, exist_ok=True); i0, i1 = (int(a[1]), int(a[2])) if len(a) > 2 else (1, STEPS)
         for i in range(max(i0, 1), i1 + 1):
@@ -163,7 +187,7 @@ def main(M, a):
         import shoot
         for pl in (a[1].split(',') if len(a) > 1 else M.T.lay['places']):
             p = M.T.lay['places'][pl]; ids = [i for i in kit.MODELS if (i in p['ids'] if 'ids' in p else i.startswith(tuple(p['only'])))]; Q = {i: shoot.quiet(shoot.shoot, M.T.lay, i, p, p.get('px', 2.2)) for i in ids}; shoot.write(Q, os.path.join(OUT, 'items'), pl); print(pl, len(Q), flush=True)
-    elif c == 'keeper': d = a[1]; os.makedirs(d, exist_ok=True); S, im = shot(M, 0.0, .5, spp=.4); json.dump(json.load(open(src)), open(os.path.join(d, 'room.json'), 'w')); bake.keeper_files(S, Image.fromarray(im), M, d); light(M)
+    elif c == 'keeper': d = a[1]; os.makedirs(d, exist_ok=True); S, im = shot(M, 0.0, .5, spp=.4); json.dump(json.load(open(src)), open(os.path.join(d, 'room.json'), 'w')); bake.keeper_files(S, Image.fromarray(im), M, d); hide_in(M, d); light(M)
     elif c == 'outline': outline(M)
     elif c == 'flow': d = os.path.join(OUT, 'move'); os.makedirs(d, exist_ok=True); R = {'%02d' % i: flow(M, i, d) for i in range(STEPS + 1)}; json.dump(dict(steps=STEPS, reach=R), open(os.path.join(OUT, 'move.json'), 'w')); print('flow', max(R.values()))
 
