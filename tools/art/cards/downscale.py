@@ -1,4 +1,4 @@
-"""Downscale rendered cards (1120x612) to the card art size (560x306) and build a contact sheet.
+"""Downscale rendered cards (1120x612) to the card art size (840x459) and build a contact sheet.
 Usage: python3 downscale.py <out dir> <list file> samples|sheet
   samples: contact.jpg holds the eight samples, two across, as before.
   sheet:   contact.jpg holds every card in the list, four across, each labelled with its id and composition."""
@@ -9,7 +9,7 @@ out, listfile, mode = sys.argv[1], sys.argv[2], sys.argv[3]
 rows = [l.split("\t") for l in open(listfile).read().splitlines() if l.strip()]
 for fn, cid, desc in rows:
     im = Image.open(os.path.join(out, "_full", fn + ".png")).convert("RGB")
-    im.resize((560, 306), Image.LANCZOS).save(os.path.join(out, fn + ".jpg"), quality=90)
+    im.resize((840, 459), Image.LANCZOS).save(os.path.join(out, fn + ".jpg"), quality=90)
 if mode == "samples":
     SAMPLES = ["bw_mace_blow", "du_two_step", "el_ink_bolt", "bw_brace", "al_plague_flask", "or_stolen_hour", "silver_lie", "el_strike_the_ring"]
     have = [k for k in SAMPLES if os.path.exists(os.path.join(out, k + ".jpg"))]

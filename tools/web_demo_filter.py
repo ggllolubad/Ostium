@@ -108,7 +108,7 @@ WEB_TEXTURES = {"assets/art/cards": 0.8, "assets/art/hub": 0.85, "assets/art/roo
 # no size limit on the abbey: the church still and the yard panorama are placed by their pixel sizes (door shadows, the
 # view). The combat rooms are stored for 4K (tools/art/rooms_render.py): the browser gets them at the size it had before,
 # and the figures, drawn at the size their data gives, may shrink the same way.
-WEB_LIMIT = {"assets/art/rooms": 2960}
+WEB_LIMIT = {"assets/art/rooms": 2960, "assets/art/cards": 560}   # cards: stored 840 wide for 4K since 2026-12-23
 
 
 def web_assets():

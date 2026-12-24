@@ -1,13 +1,14 @@
 extends SceneTree
 ## Card art from the Living Ink rigs and rooms: a room backdrop, the calling's figure (its path variant for path cards)
 ## caught at the moment of the card, its target (a creature of the card's world, an ally, or the company), and an ink
-## effect layer coloured by the card's course. Writes assets/art/cards/<art>.jpg at 560 x 306.
+## effect layer coloured by the card's course. Writes assets/art/cards/<art>.jpg at 840 x 459.
+## (The pictures in the game since 2026-12-23 are drawn in the card workspace, branch cardart-workspace: this older tool would replace them.)
 ## Usage (needs a display: xvfb-run):
 ##   godot --path . --rendering-driver opengl3 --resolution 1120x612 --script res://tools/art/card_art.gd -- [ids=a,b] [cls=bulwark] [force]
 
 const W := 1120
 const H := 612
-const OUT := Vector2i(560, 306)
+const OUT := Vector2i(840, 459)
 const COURSE := {"fire": Color(0.85, 0.32, 0.12), "frost": Color(0.55, 0.78, 0.92), "lightning": Color(0.95, 0.82, 0.3),
 	"water": Color(0.18, 0.42, 0.72), "toxin": Color(0.45, 0.62, 0.2), "void": Color(0.42, 0.2, 0.55),
 	"physical": Color(0.12, 0.09, 0.07), "attuned": Color(0.42, 0.2, 0.55)}
