@@ -497,3 +497,9 @@ camp_fire_in_motion	camp screen	B+	1	tongues wander along the log
 camp_forge	camp screen	B+	3	-
 camp_fire	camp screen	B+	3	-
 camp_sky_ruins	camp ground	B+	3	near band of gold out of focus
+table_infirmarium	shop table	B+	2	line across each wrist
+bag_screen	inventory screen	B+	1	dark crumbs over lantern, satchel, skull
+bag_handing_on	inventory screen	B+	1	who gets it is not said
+bag_cards_and_talents	inventory screen	B+	1	soot behind the words
+bag_seventeen_spare	inventory screen	B+	1	no plain sign that there are more
+bag_held_over_a_place	inventory screen	B	1	held thing a ghost under five lines of numbers
