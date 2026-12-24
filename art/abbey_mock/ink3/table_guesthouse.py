@@ -158,7 +158,7 @@ def letter(i):
     m = lathe([(.0001, .0026), (.0066, .0026), (.0078, .0042), (.0104, .0044), (.0126, .0024), (.0134, 0)], 40, cap=False); an = np.arctan2(m.V[:, 2], m.V[:, 0]); k = np.interp(an, np.append(t, 2 * np.pi) - np.pi, np.append(ed, ed[0])); m.V[:, 0] *= k; m.V[:, 2] *= k; b.wax(m.move(e[0], TOP + .0034, e[1]), col, .01, 0, shine=.2, gloss=8)
     b.wax(tube([(e[0] - .004, TOP + .0064, e[1] - .001), (e[0] + .0045, TOP + .0064, e[1] + .0015)], .0009, 5) if i != 1 else add([tube([(e[0], TOP + .0064, e[1] - .004), (e[0], TOP + .0064, e[1] + .004)], .0009, 5), tube([(e[0] - .003, TOP + .0064, e[1] + .001), (e[0] + .003, TOP + .0064, e[1] + .001)], .0009, 5)]), col, .01, 0, shine=.3)
     if i == 0:      # one corner turned over: its back is paler
-        k = q0[1]; d1, d2 = -u * .024, v * .019; tri = A([k + d1, k + d2, k + d1 + d2 * .92]); b.add(tk.sheet(tk.ragged(tri, .004, .0003, 3), TOP + .0052, .0008, lambda X, Z: 0 * X + .0006, .005, 3, .0006), 'hide', '#c2b494', '#a3936e', shine=.04, ink=.9)
+        k = q0[1]; d1, d2 = -u * .024, -v * .019; tri = A([k + d1, k + d2, k + d1 + d2 * .92]); b.add(tk.sheet(tk.ragged(tri, .004, .0003, 3), TOP + .0052, .0008, lambda X, Z: 0 * X + .0006, .005, 3, .0006), 'hide', '#c2b494', '#a3936e', shine=.04, ink=.9)
     if i == 2:      # somebody set a wet cup on it: part of a ring
         a_ = np.linspace(.4, 3.5, 40); z = c + u * W * .33 - v * H * .02; b.add(tube(np.stack([z[0] + np.cos(a_) * .021, TOP + .0032 + 0 * a_, z[1] + np.sin(a_) * .021], 1), .0011 + .0006 * np.sin(a_ * 5), 4), 'plain', '#7f6a48', ink=0, shine=0, shadow=False)
     return b
