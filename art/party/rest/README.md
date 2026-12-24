@@ -1,7 +1,7 @@
 # The company at rest by the fire
 
 Each hero (9) and each path (27) gets one resting pose for the camp: a rig `rest_<id>` of its own, `<id>` being the standing figure's rig key (`rest_bulwark`, `rest_hexweaver__doomsayer`).
-Drawn so far (first half): `bulwark` and `hexweaver` with their three paths each, `vessel`. State of both halves: `art/process/handover/resting_poses.md`. All poses are listed at the end. Mark to reach: A- by `art/process/GRADING.md`, given by a separate reviewer.
+Drawn so far (first half): `bulwark`, `hexweaver` and `vessel` with their three paths each. State of both halves: `art/process/handover/resting_poses.md`. All poses are listed at the end. Mark to reach: A- by `art/process/GRADING.md`, given by a separate reviewer.
 
 What is asked: true resting. Weary, dignified, not cute. Weight sits, cloth lies, hands do something of their own quietly. The design, colours, face and gear are exactly those of the
 standing figure. A face the design hides (helm, sack, mask, hood, blindfold) stays hidden.
@@ -137,7 +137,7 @@ outline and hands. Percent: height against standing.
 | `hexweaver__pactbound` | on the ground, cross-legged, back bent, the forked branch with its dolls on the back (55 %, the branch higher) | draws the bandage tight again round the cut forearm; the knife lies in the lap, the poppet behind |
 | `vessel__hearth` | sat back on one hip, the wide mantle opened out on the ground to one side, room for somebody under it (60 %) | one hand holds the mantle's edge up; the other palm down, still |
 | `vessel__mouth` | cross-legged, the lettered scroll run out over the knees and on along the ground (58 %) | a finger follows the line, the lips just parted |
-| `vessel__whole` | knelt upright, not on the heels, mantle over one arm, the beam with its two pans laid on the ground before them (74 %) | sets one pan straight with a finger and waits |
+| `vessel__whole` | knelt upright, not on the heels, the beam on the ground with one pan beside it (74 %) | one hand holds the other pan up by its chains, the open palm under it feels the weight |
 
 Look-alikes to watch: `duelist` and `pursuivant` (both low and leaning back: keep the Duelist's knee up and the Pursuivant's board upright); `oracle` and `hexweaver__doomsayer` (two dark bells: the
 Oracle shows the pale lining across the lap, the Doomsayer has the staff). Before drawing, look at the standing figure: `assets/art/rigs_li/<id>/full.webp`. If a row asks for something it does

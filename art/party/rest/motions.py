@@ -80,6 +80,15 @@ SETS.update({
     # on their feet, nearly asleep: the head sinks, and comes up again
     "elementalist__prismatic": rest([key(0.0, torso=0, head=0, upperarm_n=0, upperarm_f=0), key(0.5, torso=-0.3, head=0.6, upperarm_n=0.3, upperarm_f=0.3)],
                     [key(0.0), key(0.45, head=6), key(0.55, "out", head=1.5), key(0.75, head=-2), key(1.0, head=0)], 6.2, 5.0),
+    # the mantle's edge is lifted a hand's breadth, as if for somebody, and let down again
+    "vessel__hearth": rest([key(0.0, torso=0, head=0, nimbus=-1.5), key(0.5, torso=-0.3, head=0.5, nimbus=1.5)],
+                           [key(0.0), key(0.35, mantle=-1.6, head=2.5, nimbus=2.5), key(0.65, mantle=-1.6, head=2.5, nimbus=2.5), key(1.0, mantle=0, head=0, nimbus=0)], 6.6, 5.2),
+    # the finger goes along the line, the head after it
+    "vessel__mouth": rest([key(0.0, torso=0, head=0, nimbus=-1.5), key(0.5, torso=-0.3, head=0.5, nimbus=1.5)],
+                          [key(0.0), key(0.12, hand_n=-3), key(0.6, hand_n=5, head=2.5, nimbus=2), key(0.72, hand_n=5, head=2.5, nimbus=2), key(1.0, hand_n=0, head=0, nimbus=0)], 6.2, 5.0),
+    # the pan is left to swing till it hangs still
+    "vessel__whole": rest([key(0.0, torso=0, head=0, nimbus=-1.5), key(0.5, torso=-0.3, head=0.4, nimbus=1.5)],
+                          [key(0.0), key(0.2, hand_n=4, head=2), key(0.36, hand_n=4, head=2), key(0.7, hand_n=2, head=2), key(1.0, hand_n=0, head=0)], 6.8, 5.6),
 })
 
 if __name__ == "__main__":
