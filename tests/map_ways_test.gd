@@ -45,7 +45,7 @@ func _init() -> void:
 								worst = minf(worst, d)
 								hit = hit or d < NEAR * WorldMap.crowd()
 						for e in [id, l]:
-							if (nodes[e].type == "boss" or nodes[e].get("final", false)) and WorldMap._name_box(WorldMap.place(nodes[e])).has_point(p[i]):
+							if (nodes[e].type == "boss" or nodes[e].get("final", false)) and WorldMap._name_box(WorldMap.place(nodes[e]), nodes).has_point(p[i]):
 								named += 1
 					if hit:
 						through += 1

@@ -15,7 +15,7 @@ things.py (table and the things on it, in the Abbey rooms' own 3D pen), over.py 
 | World | Made of, by whom | Mark; red | Edge, folds, damage | Opened | Land at a glance | On the table |
 |---|---|---|---|---|---|---|
 | **Drowned Kingdom** * | three widths of sail, roped; harbour fishers | lime paint; coral | bolt rope, felled seams, tide lines of salt, barnacles, two clean void holes | unrolled | roofs, steeple and cathedral under the waterline, the fallen bell, an eel | hand bell gone green, sounding lead |
-| Rotmire | eel skins sewn side by side; eel-catchers | bone scratch rubbed with tallow; bog-iron rust | tails left on, twine seams, mould | unrolled | houses on piles, reeds, a punt | eel hook, tallow light |
+| Rotmire | six great water leaves laced with dark twine; eel-catchers | bone scratch rubbed with tallow; bog-iron rust | dried curling rims, few dark lacings (one every 60 px), mould | unrolled | houses on piles, reeds, a punt | eel hook, tallow light |
 | Boiling Baths | the bath house floor in mosaic, lifted on its bed; the temple's masons | dark red stones; cinnabar | rope border, stones fallen out, mortar showing | wiped clear of steam | domed bath house over blue water | strigil, folded towel |
 | Sulphur Pits | mine slate; the overseer's surveyor | chalk, brimstone for the gas; red lead | flaked layers, chipped rim, yellow bloom | wiped with a sleeve | the mine cut through: wheel, shaft, galleries | lamp, lump of chalk |
 | Storm Foundry | hammered bronze sheet; apprentice smiths | graver, blacked; red enamel | rolled hem, rivets, a strike with its heat colours | unrolled (springs open) | chimneys, the long shed, rods | tongs, rivets |
@@ -57,6 +57,16 @@ The eleven corners were only checked at three points each, not over a whole map.
 - Seen on OpenGL at 16:10 (all fifteen), 1280 x 800, 16:9, 21:9 and 4:3 (one or two each), on Vulkan (Sky, Baths, Rime). Building the screen takes as long as before (36 ms against 43). 16 MB more to download.
 - Not seen: a co-op course drawn on a dark map (the pens are lightened there, `WorldMap.coop_ink`), a map at 3840 x 2400.
 - Import settings are in the .import files on purpose: sheets .60 (compared at 1:1, no difference to see), things .75, marks lossless.
+
+## Second pass after the blind review (2026-12-23, night)
+Cole: the Rotmire had too much stitching (now six leaves, sixteen before); all maps reviewed (`notes/maps_review.md`). All fifteen drawn again.
+- **Gate:** `tools/art/maps/check.py` (noise 6, lines 5 %, unscouted road 3 : 1; the Rime's weave may have noise 13). Before: 6 of 15 passed. Now all. And `tests/map_ways_test.gd`.
+- **Where you stand** is a lit lantern in its own amber (`marks/here.webp`), never an ink of the map or the red of a choice. Nothing moves there, so reduced motion loses nothing.
+- **Roads** bend round rooms (`WorldMap._round`: 52 units clear, less on the Long Road, where all marks are drawn at 0.78) and stop at the name's band.
+- **Rulers** in three tones of the map's ink (`map_figure.gdshader`; where dark ends and light begins for each is measured by table.py), the Cold Star cut to the star with rays.
+- No false roads left: railway, galleries, cart roads, midrib and long cracks are gone from the room field. One landmark left, another right.
+- Taken out: a gibbet (Coast) and a tree hung with things (Rotmire): in silhouette they read as a hanging.
+- Table things turned to show what they are: branding iron with its mark in the cloth, a pick for the lamp, a strigil from the side, a towel with folds, a knife with its blade on the leaf.
 
 ## Known faults of the mockups
 Drowned: the bell drawn on the map is a little stiff. Pyre: middle of the map is thin on land. Silence: frost along the foot still looks a little like small firs. Spires: the lightning fern is pale and scratchy.

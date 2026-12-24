@@ -165,8 +165,13 @@ static func _word(ui, text: String, r: Rect2, fs: int, k: Dictionary, parent: No
 	return l
 
 ## Where a name is lettered under its room.
-static func _name_box(c: Vector2) -> Rect2:
-	return Rect2(c + Vector2(-85, 50), Vector2(170, 44))
+static func _name_box(c: Vector2, nodes: Dictionary) -> Rect2:
+	var r := Rect2(c + Vector2(-85, 50), Vector2(170, 44))
+	for id in nodes:      # a room of the column before may lie level with it: the name makes way
+		if r.grow(24.0).has_point(place(nodes[id])):
+			r.position.x += 28.0
+			break
+	return r
 
 static func rect(a: Array) -> Rect2:
 	return Rect2(a[0], a[1], a[2], a[3])
@@ -334,7 +339,7 @@ static func _round(line: PackedVector2Array, nodes: Dictionary, a: String, b: St
 	for id in [a, b]:
 		var m: Dictionary = nodes[id]
 		if (m.revealed or m.visited) and (m.type == "boss" or m.get("final", false)):
-			best = _short_of(best, _name_box(place(m)).grow(10.0), id == a)
+			best = _short_of(best, _name_box(place(m), nodes).grow(10.0), id == a)
 	return best
 
 static func _nearest(p: PackedVector2Array, nodes: Dictionary, a: String, b: String) -> float:
@@ -390,6 +395,16 @@ static func _short_of(p: PackedVector2Array, box: Rect2, leaves: bool) -> Packed
 		out = PackedVector2Array()
 		for q in p:
 			out.append(Vector2(box.position.x - 1.0, q.y) if box.has_point(q) else q)
+		for turn in 2:      # its corner taken off
+			var soft := PackedVector2Array([out[0]])
+			for i in out.size() - 1:
+				soft.append(out[i].lerp(out[i + 1], 0.16))
+				soft.append(out[i].lerp(out[i + 1], 0.84))
+			soft.append(out[out.size() - 1])
+			out = soft
+		for i in out.size():
+			if box.grow(-9.0).has_point(out[i]):
+				out[i].x = box.position.x + 9.0
 	if leaves:
 		out.reverse()
 	return out
@@ -436,7 +451,7 @@ static func _room(ui, chart: Control, wk: String, id: String, n: Dictionary, nex
 		b.modulate.a = 0.0
 		_at(chart, "here", c, 118.0 * crowd())
 	if known and n.get("final", false):
-		_word(ui, String(n.final_name), _name_box(c), 18, k, chart)
+		_word(ui, String(n.final_name), _name_box(c, Run.r.map.nodes), 18, k, chart)
 	if n.type == "boss" and known:
 		var fp := "res://assets/art/rigs_li/%s/full.webp" % ruler
 		if ruler != "" and ResourceLoader.exists(fp):
@@ -461,7 +476,7 @@ static func _room(ui, chart: Control, wk: String, id: String, n: Dictionary, nex
 				chart.add_child(rays)
 			fig.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			fig.material = _mat(k, ruler)
-		_word(ui, Data.ENEMIES[ruler].name if ruler != "" and Data.ENEMIES.has(ruler) else "The ruler", _name_box(c), 18, k, chart)
+		_word(ui, Data.ENEMIES[ruler].name if ruler != "" and Data.ENEMIES.has(ruler) else "The ruler", _name_box(c, Run.r.map.nodes), 18, k, chart)
 
 ## The key along the foot: every sign as it stands on the map, on its own small blot.
 static func _key(ui, chart: Control, wk: String) -> void:
