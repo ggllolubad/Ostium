@@ -6,5 +6,10 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd fl_o1 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py silence_boss
-cmd fl_o2 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py garden_grove
+cmd celb_items python3 art/abbey_mock/ink3/table_cellarium.py items tools,room_tools,mid_tools
+cmd celb_still python3 art/abbey_mock/ink3/table_cellarium.py still
+cmd celb_things python3 art/abbey_mock/ink3/table_cellarium.py things
+cmd celb_room python3 art/abbey_mock/ink3/table_cellarium.py room
+cmd celb_mv1 python3 art/abbey_mock/ink3/table_cellarium.py move 1 8
+cmd celb_mv2 python3 art/abbey_mock/ink3/table_cellarium.py move 9 16
+cmd celb_mv3 python3 art/abbey_mock/ink3/table_cellarium.py move 17 24
