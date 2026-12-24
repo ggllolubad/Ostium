@@ -125,9 +125,9 @@ def leaf(b, m, c=GOLD, seed=1, fr=15., w=.022, bare=.40, **k):
 def ices(b, L, c=('#dceefa', '#7ea6c6')):
     """icicles: [(point, direction, length, radius)]"""
     b.add(low(add([icicle(p, d, l, r, j) for j, (p, d, l, r) in enumerate(L)])), 'sheet', *c, (0, 0, 0, .1), shine=1.2, gloss=20)
-def crust(b, P, r, seed=1, flat=.62):
+def crust(b, P, r, seed=1, flat=.62, line=False):
     """a cap of snow lying along P: soft on top, its edge in scallops, no lumps"""
-    q = rng(seed); P = A(P); rr = r * q.uniform(.75, 1.30, len(P)); lo, hi = P.min(0) - r * 2.2, P.max(0) + r * 2.2
+    q = rng(seed); P = smooth_path(A(P), 3) if line else A(P); rr = r * q.uniform(.75, 1.30, len(P)); lo, hi = P.min(0) - r * 2.2, P.max(0) + r * 2.2
     def f(p):
         d = np.full(p.shape[:-1], 9.)
         for c, a in zip(P, rr): d = smin(d, np.linalg.norm((p - c) / A((1.15, flat, 1.)), axis=-1) - a, r * .75)
@@ -257,11 +257,11 @@ def _(b):
         for a, e_, r in ((d * -l * 1.0, d * l * .7, .0046), (w * -l * .62, w * l * .62, .0046)): L.append(tube(C2(o + a + (e_ - a) * np.linspace(0, 1, 9)[:, None] + (0, .010, 0), .0010), r, 5))
         return add(L)
     b.cloth(add([cross(s, l) for s, l in ((.09, .028), (.50, .026), (.89, .030))]), ('#eee2c4', '#a89468'), 900, 0, ink=.5)
-    b.cloth(add([ribbon(P, .0034, .0012, (.60, 0, .80), .0028, 2, 3, s * .0225, .0016) for s in (-1, 1)]), ('#d8bc6a', '#8a6a30'), 900, 0, ink=.25); FR = []
+    b.cloth(add([ribbon(P, .0034, .0012, (.60, 0, .80), .0028, 2, 3, s * .0225, .0016) for s in (-1, 1)]), ('#cfc4b4', '#7e7468'), 900, 0, ink=.25); FR = []
     for o, d in ((SP[0], SP[0] - SP[2]), (SP[-1], SP[-1] - SP[-3])):
         d = d * (1, 0, 1); d /= np.linalg.norm(d); w = A((.60, 0, .80)); w = w - d * (w @ d); w /= np.linalg.norm(w)
-        for u in np.linspace(-.026, .026, 12): p0 = o + w * u; FR.append(tube([p0, p0 + d * .012 + (0, .001, 0), p0 + d * q.uniform(.018, .032) + w * q.normal() * .003 - (0, .002, 0)], [.0021, .0024, .0010], 5))
-    b.cord(low(add(FR)), ('#d8bc6a', '#8a6a30'))
+        for u in np.linspace(-.026, .026, 12): p0 = o + w * u; FR.append(tube([p0, p0 + d * .007 + (0, .001, 0), p0 + d * q.uniform(.008, .020) + w * q.normal() * .003 - (0, .002, 0)], [.0021, .0026, .0014], 5))
+    b.cord(low(add(FR)), ('#4a4048', '#1e181e'))
     for x, z, h, w, s, l in ((.040, .220, .125, .0185, 3, (.25, .5)), (.090, .150, .095, .0150, 5, (.3, .5)), (-.186, .150, .080, .0125, 7, (-.2, .5)), (-.150, .092, .060, .0100, 12, (-.1, .5))): vflame(b, up_(x, z, -.004), h, w, s, l)
     b.grains([(.05, 0, -.180), (.10, 0, -.215), (.07, 0, -.250)], (.016, .022, .016), .004, ('#4a4648', '#221f24'), 36, .0030, 5, 'stone', .7)
 
@@ -378,14 +378,14 @@ def _(b):
     for k in range(22): a = q.uniform(-1.1, 1.1) + (np.pi if k % 2 else 0); p = C + A((np.cos(a) * .030, .026, np.sin(a) * .030 + .030)); u = A((-np.cos(a) * .3, .9, .25 + q.normal() * .3)); l = q.uniform(.024, .050); t = np.linspace(0, 1, 7); R_.append(tube(p + u * (l * t)[:, None] + A((np.cos(a + 1.5), 0, np.sin(a + 1.5))) * (l * .5 * t ** 2)[:, None] - A((0, 1, 0)) * (l * .5 * t ** 2)[:, None], np.linspace(.0056, .0008, 7), 6))
     b.add(add(R_), 'food', '#efe6d2', '#9c8c74', (.05, .8), shine=.3)
     up_ = lambda x, z, h=-.004: (x, float(T(x, z)) + h, z)
-    for x, z, d, r, k, s, n in ((.140, .046, (.55, .35, -.76), .074, 'violet', 3, (.1, 1, .25)), (.172, .084, (.86, .30, -.40), .080, 'pink', 5, (0, 1, .1)), (.196, .128, (.9, .2, .05), .066, 'yellow', 8, (0, 1, 0)), (-.196, .092, (-.80, .30, -.55), .066, 'yellow', 4, (0, 1, .1)), (-.224, .150, (-.98, .15, .10), .060, 'pink', 9, (0, 1, 0)), (-.080, .062, (.95, .2, .2), .046, 'violet', 2, (0, 1, 0)), (.030, -.110, (.93, .2, -.35), .050, 'yellow', 6, (0, 1, 0))): bracket(b, A(up_(x, z, -.016)) + A(d) * .010, d, r, FUNG[k], s, n)
+    for x, z, d, r, k, s, n in ((.140, .046, (.55, .35, -.76), .074, 'violet', 3, (.1, 1, .25)), (.172, .084, (.86, .30, -.40), .080, 'pink', 5, (0, 1, .1)), (.104, .034, (.35, .30, -.90), .040, 'yellow', 8, (0, 1, .3)), (-.196, .092, (-.80, .30, -.55), .066, 'yellow', 4, (0, 1, .1)), (-.224, .150, (-.98, .15, .10), .060, 'pink', 9, (0, 1, 0)), (-.080, .062, (.95, .2, .2), .046, 'violet', 2, (0, 1, 0)), (.030, -.110, (.93, .2, -.35), .050, 'yellow', 6, (0, 1, 0))): bracket(b, A(up_(x, z, -.010)) + A(d) * .016, d, r, FUNG[k], s, n)
     rose(b, up_(.052, -.040, .004), .036, (.2, 1, -.55), ROSE['dusk'], 3, 3); rose(b, up_(-.040, -.058, .000), .031, (-.3, 1, -.6), ROSE['lilac'], 5, 3); rose(b, up_(.086, .004, .000), .024, (.5, 1, -.3), ROSE['plum'], 7, 2)
     P, N, D_ = [], [], []                 # beard moss, hung over the beams
     for x0, z0, x1, z1, k in ((-.100, .020, -.165, .056, 70), (.092, .022, .146, .062, 56), (-.030, -.150, -.080, -.170, 30)):
         for _ in range(k): u = q.random(); x, z = x0 + (x1 - x0) * u + q.normal() * .006, z0 + (z1 - z0) * u + q.normal() * .008; P.append(up_(x, z, .002)); N.append((0, 1., 0)); D_.append((q.normal() * .16, -.10, -1.))
     G = locks(A(P), A(N), A(D_), q.uniform(.035, .085, len(P)), .0034, 9, 1.3, 1.2, 7, .6)
     for g, c in zip(G, (('#5a6838', '#2a3218'), ('#48562e', '#202814'), ('#6e7c44', '#363f20'))): b.add(low(g), 'hide', *c, shine=.08, ink=.6)
-    moss(b, [up_(-.130, .040, 0), up_(-.110, .030, 0), up_(-.148, .054, 0)], .017, 3, ('#6e7c44', '#3a4524')); moss(b, [up_(.118, .042, 0), up_(.136, .052, 0)], .014, 5, ('#6e7c44', '#3a4524')); b.bone(add([low(ball(.0105, .0095, .0095, 14, .0008, k).move(x, .0100, z)) for k, (x, z) in enumerate(((-.090, -.216), (-.112, -.222), (-.134, -.218), (-.158, -.226), (.056, -.226), (.232, -.120)))]), ('#e6d8b0', '#8e7c54'), shine=.6); b.cord(tube([(-.064, .003, -.212), (-.10, .010, -.219), (-.14, .010, -.222), (-.180, .003, -.232)], .0018, 5), ('#8a7048', '#54422a'))
+    moss(b, [up_(-.130, .040, 0), up_(-.110, .030, 0), up_(-.148, .054, 0), up_(-.160, .056, 0), up_(-.050, -.158, 0), up_(-.036, -.150, 0), up_(-.066, -.162, 0), up_(-.080, -.166, 0)], .016, 3, ('#6e7c44', '#3a4524')); moss(b, [up_(.098, .026, 0), up_(.112, .036, 0), up_(.128, .048, 0), up_(.146, .062, 0)], .015, 5, ('#6e7c44', '#3a4524')); b.bone(add([low(ball(.0105, .0095, .0095, 14, .0008, k).move(x, .0100, z)) for k, (x, z) in enumerate(((-.090, -.216), (-.112, -.222), (-.134, -.218), (-.158, -.226), (.056, -.226), (.232, -.120)))]), ('#e6d8b0', '#8e7c54'), shine=.6); b.cord(tube([(-.064, .003, -.212), (-.10, .010, -.219), (-.14, .010, -.222), (-.180, .003, -.232)], .0018, 5), ('#8a7048', '#54422a'))
 
 
 @model('rx_lady_of_the_bower', turn=0, size=1.12)
@@ -423,10 +423,10 @@ def _(b):
     q = rng(6); d = A((-.86, 0, -.51)); s = A((.51, 0, -.86)); at = lambda l, w, y: d * l + s * w + A((0, y, 0)); toes = [(at(.158 - .014 * abs(k - 1.5) ** 1.6, w, .052), .049 - .003 * abs(k - 1.5)) for k, w in enumerate((-.112, -.038, .038, .112))]
     f0 = lambda p: smin(smin(s_cap(p, at(-.205, 0, .094), at(.010, 0, .078), .086, .076), s_ell(p, at(.060, 0, .056), (.092, .058, .098)), .045), np.min([s_ell(p, c, (r * 1.05, r, r * .84)) for c, r in toes], 0), .006); en = lambda p: p @ d + .196; f = lambda p: smax(f0(p) + .0100 * noise(p * 19, 3) + .0050 * noise(p * 44, 4), -(en(p) + .012 * noise(p * 50, 5)), .004)
     m = low(body(f, (-.275, -.003, -.215), (.270, .195, .235), .0058)); cut, sk = split(m, lambda v: en(v) - .016); b.wood(cut, ('#4a3826', '#1c140c'), 3, .2); b.add(sk, 'food', '#22341e', '#0e180c', (.10, .8), shine=.05, ink=.8)
-    P, N = skin(sk, .0074, 3); mid = d * np.clip(P @ d, -.2, .09)[:, None] + (0, .052, 0); N = N * np.where(np.sum(N * (P - mid), 1) < 0, -1, 1)[:, None]; ok = (P[:, 1] > .005) & (N[:, 1] > -.75) & (noise(P * 13, 21) + .3 * noise(P * 40, 22) < .62); P, N = P[ok], N[ok]; cl = noise(P * 19, 3) + .9 * np.exp(-(np.min([np.abs(P @ s - w_) for w_ in (-.075, 0, .075)], 0) / .012) ** 2) * (P @ d > .085) + .5 * noise(P * 44, 4) - .35 * N[:, 1] + .25 * q.normal(size=len(P)); o = np.argsort(cl); k = len(o); 
+    P, N = skin(sk, .0074, 3); mid = d * np.clip(P @ d, -.2, .09)[:, None] + (0, .052, 0); N = N * np.where(np.sum(N * (P - mid), 1) < 0, -1, 1)[:, None]; ok = (P[:, 1] > .005) & (N[:, 1] > -.75) & (noise(P * 13, 21) + .3 * noise(P * 40, 22) - np.clip((P @ d - .02) / .03, 0, 1) < .62); P, N = P[ok], N[ok]; cl = noise(P * 19, 3) + .9 * np.exp(-(np.min([np.abs(P @ s - w_) for w_ in (-.075, 0, .075)], 0) / .012) ** 2) * (P @ d > .085) + .5 * noise(P * 44, 4) - .35 * N[:, 1] + .25 * q.normal(size=len(P)); o = np.argsort(cl); k = len(o); 
     for a, e, c, i in ((0, .30, ('#7c9a52', '#3e5628'), .55), (.30, .68, ('#567a3e', '#2a4220'), .6), (.68, 1., ('#3a5a30', '#1a2c18'), .6)): j = o[int(a * k):int(e * k)]; b.add(low(leafage(P[j] + N[j] * .002, N[j], .0205, .46, int(a * 100) + 3, .10, .15)), 'food', *c, (.06, .9), shine=.25, gloss=10, ink=i)
     bald = [];                            # where the yew died: twigs
-    P2, N2 = skin(sk, .012, 9); mid = d * np.clip(P2 @ d, -.2, .09)[:, None] + (0, .052, 0); N2 = N2 * np.where(np.sum(N2 * (P2 - mid), 1) < 0, -1, 1)[:, None]; ok = (noise(P2 * 13, 21) + .3 * noise(P2 * 40, 22) > .58) & (P2[:, 1] > .02)
+    P2, N2 = skin(sk, .012, 9); mid = d * np.clip(P2 @ d, -.2, .09)[:, None] + (0, .052, 0); N2 = N2 * np.where(np.sum(N2 * (P2 - mid), 1) < 0, -1, 1)[:, None]; ok = (noise(P2 * 13, 21) + .3 * noise(P2 * 40, 22) - np.clip((P2 @ d - .02) / .03, 0, 1) > .58) & (P2[:, 1] > .02)
     for p, n_ in zip(P2[ok][:90], N2[ok][:90]): u = q.normal(size=3); u -= n_ * (u @ n_); u /= np.linalg.norm(u); bald.append(tube(smooth_path([p - n_ * .004, p + n_ * .006 + u * .008, p + n_ * .012 + u * .020], 3), np.linspace(.0024, .0008, 7), 5))
     b.wood(low(add(bald)), ('#8a6a48', '#46301c'), 3, .3) if bald else None
     CW = []
@@ -476,7 +476,7 @@ def _(b):
     Cl = Cling([rim, sk], .004); 
     for (r0, a0), (r1_, a1), s_ in (((.350, 34), (.215, 14), 3), ((.348, -36), (.190, -40), 5), ((.345, 6), (.250, 18), 8)): bolt(b, Cl, up3(r0, a0, .03), up3(r1_, a1, .03), .0036, s_, (GRN, '#c8ffe4'), 6, p=1.1)
     # the rime that grew in from the rim, white and stiff
-    k = 200; a = -43 + 80 * q.random(k) ** 2.0; r = q.uniform(.288, .316, k); P = A([up3(r_, a_, .026) for r_, a_ in zip(r, a)]); D_ = A([np.r_[C0[0], 0, C0[1]] - (p_[0], 0, p_[2]) for p_ in P]); D_ /= np.linalg.norm(D_, axis=1)[:, None]; D_ = D_ + q.normal(size=(k, 3)) * .22 * (1, .3, 1); fur(b, locks(P, np.tile(A((0, 1., 0)), (k, 1)), D_, np.interp(a, [-43, -24, -12, 0, 37], [.080, .046, .020, .016, .013]), .0040, 7, .25, 1.4, 4), (('#fbfeff', '#c0d2e2'), ('#e2edf6', '#9ab2c8'), ('#bcd0e0', '#7892aa')), tips=.3)
+    k = 210; a = -43 + 44 * q.random(k) ** 1.3; r = q.uniform(.288, .316, k); P = A([up3(r_, a_, .026) for r_, a_ in zip(r, a)]); D_ = A([np.r_[C0[0], 0, C0[1]] - (p_[0], 0, p_[2]) for p_ in P]); D_ /= np.linalg.norm(D_, axis=1)[:, None]; D_ = D_ + q.normal(size=(k, 3)) * .22 * (1, .3, 1); fur(b, locks(P, np.tile(A((0, 1., 0)), (k, 1)), D_, np.interp(a, [-43, -26, -10, 1], [.078, .050, .034, .026]), .0030, 7, .25, 1.4, 4), (('#fbfeff', '#c0d2e2'), ('#e2edf6', '#9ab2c8'), ('#bcd0e0', '#7892aa')), tips=.3)
     gears = len(b.parts)
     for (x, z, R_, n_, tl, rt) in ((.182, -.118, .050, 15, (8, 0, -10), 12), (.236, -.060, .030, 11, (4, 0, 6), 40)):      # two wheels of the works
         th = np.linspace(0, TAU, n_ * 4, endpoint=False); rad = np.where((np.arange(n_ * 4) % 4) < 2, R_, R_ * .84); g = sg.Polygon(np.stack([np.cos(th) * rad, np.sin(th) * rad], 1)); holes = [sg.Polygon([(np.cos(a_) * r_, np.sin(a_) * r_) for a_, r_ in [(c + d_, R_ * .66) for d_ in np.linspace(-.38, .38, 7)] + [(c + .24, R_ * .32), (c - .24, R_ * .32)]]) for c in np.arange(5) * TAU / 5]
@@ -485,7 +485,7 @@ def _(b):
     laid(b, 0, lambda m: None); k1 = len(b.parts); main = b.parts[:gears]
     for p in main: p[0].rot('x', -7).move(0, .024, 0)
     b.iron(low(add([box(-.13, .12, .000, .016, .076, .104, .003, (6, 1, 2)), box(-.075, -.045, .000, .016, -.06, .15, .003, (2, 1, 6)), box(.050, .078, .000, .016, -.06, .15, .003, (2, 1, 6))])), 0, ('#4a4d58', '#2e2a2e'), .4)      # the bars it was hung on
-    T = Top([p[0] for p in b.parts], .005); crust(b, [up3(.350, a, float(T(*up3(.350, a, 0)[::2])) + .002) for a in np.linspace(-34, 38, 30)], .0135, 5); ices(b, [((x, .030, z), (dx, -.10, -1), l, .0062) for x, z, dx, l in ((-.194, .012, -.5, .056), (-.150, -.040, -.3, .066), (-.086, -.100, -.2, .050), (.082, -.104, .1, .052), (.150, -.012, .2, .050))])
+    T = Top([p[0] for p in b.parts], .005); crust(b, [up3(.350, a, float(T(*up3(.350, a, 0)[::2])) + .002) for a in np.linspace(-34, 38, 30)], .0135, 5); ices(b, [((*(lambda p: (p[0], .026, p[1] + .004))(pol(r_, a_)),), (dx, -.12, -1), l, .0066) for r_, a_, dx, l in ((.205, -47, -.15, .056), (.225, -45, -.1, .040), (.185, -44, -.1, .066), (.125, -56, -.1, .044), (.292, -45, -.3, .060), (.310, -46, -.3, .044), (.295, 41, .1, .054), (.275, 43, .1, .040), (.190, 43, .1, .058), (.150, 55, .1, .042))])
     snow(b, (-.150, -.215), (.060, .018), .010, 3, 30); b.brass(add([low(slab(sg.Polygon([(-.016, -.010), (.014, -.014), (.018, .006), (-.004, .014)]), .006, 0, .0003, .005, k, .001).rot('y', k * 77).move(x, .0004, z)) for k, (x, z) in enumerate(((-.086, -.232), (.070, -.228)))]), 0, GOLD)
 
 
@@ -507,13 +507,13 @@ def _(b):
     b.paint(add(LN), '#7a725a', ink=0); ov = lambda x, z, up_=.0008: (x, hgt(x) + .0012 * np.sin(np.abs(x) / W * 14 + (z / 2 / Dp + .5) * 5) + up_, z)
     def flat_on(m, x0, z0):               # letters laid on the curved page
         m.rot('x', 90); m.V[:, 1] -= m.V[:, 1].min(); m.V[:, 0] += x0; m.V[:, 2] += z0 - (m.V[:, 2].max() + m.V[:, 2].min()) / 2; m.V[:, 1] += np.array([ov(x, z)[1] for x, _, z in m.V]) - .0004; return m
-    INKC = '#1e1c26'; b.paint(add([flat_on(sub(letters('AYE', .040, .0012), 1), -W * .52, Dp * .74), flat_on(sub(letters('NAY', .040, .0012), 1), W * .44, -Dp * .36)]), INKC, ink=0, shine=0); TL = []
+    INKC = '#1e1c26'; b.paint(add([flat_on(sub(letters('AYE', .040, .0012), 1), -W * .52, Dp * .74), flat_on(sub(letters('NAY', .040, .0012), 1), W * .37, -Dp * .50)]), INKC, ink=0, shine=0); TL = []
     for r in range(5):                    # the strokes, by fives
         for c in range(4):
             x0, z0 = -.158 + c * .036, .062 - r * .034
             for j in range(4): TL.append(tube([ov(x0 + j * .0062 + q.normal() * .0006, z0 - .0105), ov(x0 + j * .0062 + .0016, z0 + .0105)], [.0014, .0010], 4))
             TL.append(tube([ov(x0 - .0050, z0 - .0065), ov(x0 + .0095, z0), ov(x0 + .0245, z0 + .0070)], [.0008, .0014, .0010], 4))
-    b.paint(add(TL), INKC, ink=0); b.paint(add([tube([ov(x, z) for x in np.linspace(s_ * .014, s_ * (W - .012), 14)], .0006, 4) for s_, z in ((-1, .080), (1, -.074))]), '#8a2a22', ink=0)
+    b.paint(add(TL), INKC, ink=0); b.paint(add([tube([ov(x, z) for x in np.linspace(s_ * .014, s_ * (W - .012), 14)], .0006, 4) for s_, z in ((-1, .080), (1, -.092))]), '#8a2a22', ink=0)
     b.cloth(ribbon([(.004, .040, .128), (.002, .013, .05), (.002, .013, -.06), (.004, .013, -.134), (.012, .003, -.165), (.030, .003, -.196)], .013, .0014, (1, 0, 0), 0, 3, 5), ('#8a2c34', '#4c161c'), 900); laid(b, k0, lambda m: m.rot('y', 7).move(-.016, 0, .052)); k1 = len(b.parts); T = Top([p[0] for p in b.parts], .004)
     # the cap: skull-piece, stiff board, button, tassel, all frozen askew
     CP = ('#2c2f3a', '#12141b'); bd = rbox(.178, .0070, .178, .0026, (12, 1, 12), .0006, 3); bd.V[:, 1] += .010 * (bd.V[:, 0] / .089) * (bd.V[:, 2] / .089); b.cloth(bd.move(0, .052, 0), CP, 700, .05, shine=.25); b.cloth(lathe([(.062, .000), (.0650, .004), (.0640, .034), (.056, .050)], 34, cap=False, wear=.002), ('#23252f', '#0e1016'), 700, .05); b.cloth(add([tube([(s0 * .089 * c0, .0558 + .010 * c0 * s0 * a_ * 0, 0)], .001, 4) for s0 in () for c0 in () for a_ in ()] + [ball(.0085, .0050, .0085, 12).move(0, .0570, 0)]), ('#3a3e4c', '#181a22'), 900)
@@ -532,7 +532,7 @@ def _(b):
     b.iron(low(links([cn(-W - .004, .10), (-.246, .010, .176), (-.280, .010, .120), (-.292, .010, .050), (-.276, .010, -.010)], .0150, .0040)), 0, ('#7c808c', '#4a3a34'), .5); snow(b, (.225, -.050), (.040, .030), .010, 5, 28)
 
 
-@model('rx_great_refractor', turn=0, size=1.12)
+@model('rx_great_refractor', turn=0, size=1.02)
 def _(b):
     """the Great Refractor: the front of the great telescope, torn from its tube: the black dew cap, the object glass cracked across with a piece fallen out, brass and rivets, the finder still strapped to it; hung with ice, the green burns running up to the lens"""
     q = rng(7); y0 = .104; B2 = ('#cc962e', '#6a4616'); T_ = lambda pr, n=56, **k: turned([(r, x) for r, x in pr], y0, n, **k)      # along x: the lens looks to -x
@@ -558,7 +558,7 @@ def _(b):
     for x in (.180, .262): c = A((x, y0, 0)); b.iron(add([hoop(A([(x - .01, yf, zf), (x, yf, zf), (x + .01, yf, zf)]), .0195, 1, 1, .0044, 24), sweep([(x, y0 + .076, -.038), (x, yf - .014, zf + .007)], [(-1, -1), (1, -1), (1, 1), (-1, 1)], .0075, crease=.9)]), 0, I, .5)
     TL = -33.; laid(b, 0, lambda m: m.move(-.180, 0, 0).rot('z', TL).rot('y', -40)); lo_ = min(p[0].V[:, 1].min() for p in b.parts); laid(b, 0, lambda m: m.move(0, -lo_, 0)); W_ = lambda p: tuple(Mesh([p], np.zeros((0, 3), int)).move(-.180, 0, 0).rot('z', TL).rot('y', -40).move(0, -lo_, 0).V[0])
     Cl = Cling([tb], .004); bolt(b, Cl, W_((.350, y0 + .06, -.09)), W_((.125, y0 + .06, -.08)), .0044, 3, (GRN, '#c8ffe4'), 8, .10, p=1.1); bolt(b, Cl, W_((.330, y0 + .09, .05)), W_((.140, y0 + .09, .04)), .0036, 6, (GRN, '#c8ffe4'), 6, .10, p=1.1); bolt(b, Cl, W_((.32, y0 - .03, .1)), W_((.15, y0 - .02, .1)), .0036, 9, (GRN, '#c8ffe4'), 6, .10, p=1.1)
-    crust(b, [W_((x, y0 + .1020, z)) for x, z in ((.012, -.010), (.012, .020), (.030, .004), (.052, -.014), (.054, .022), (.078, .004), (.094, .020))], .0150, 4); crust(b, [W_((x, y0 + .0860, .024 + .008 * np.sin(x * 60))) for x in np.linspace(.135, .300, 9)], .0120, 6); ices(b, [(W_((x, y0 - .096 * np.cos(a), .098 * np.sin(a))), (0, -1, -.10), l, .0066) for x, a, l in ((.004, -.9, .050), (.004, -.5, .066), (.004, -.1, .046), (.004, .4, .060), (.110, -.8, .044), (.110, -.3, .052), (.204, -.9, .036))])
+    crust(b, [W_((x, y0 + .1020, z)) for x, z in ((.010, -.022), (.012, -.004), (.012, .014), (.014, .032), (.030, -.014), (.032, .006), (.034, .026), (.052, -.018), (.054, .002), (.056, .022), (.074, -.008), (.078, .012), (.096, .004), (.098, .022))], .0125, 4); crust(b, [W_((x, y0 + .0860, .024 + .008 * np.sin(x * 60))) for x in np.linspace(.135, .300, 11)], .0105, 6, line=True); ices(b, [(W_((x, y0 - .096 * np.cos(a), .098 * np.sin(a))), (0, -1, -.10), l, .0066) for x, a, l in ((.004, -.9, .050), (.004, -.5, .066), (.004, -.1, .046), (.004, .4, .060), (.110, -.8, .044), (.110, -.3, .052), (.204, -.9, .036))])
     I2 = ('#5a5e6a', '#2e2c32'); sc = W_((.075, y0 - .100, 0)); hh = max(sc[1], .02); b.iron(sub(sweep([(sc[0], 0, sc[2]), (sc[0], hh * .15, sc[2]), (sc[0], hh * .3, sc[2]), (sc[0], hh, sc[2])], [(np.cos(a), np.sin(a)) for a in np.linspace(0, TAU, 21)[:-1]], [[.062, .062], [.056, .056], [.036, .036], [.030, .030]], up=(0, 0, 1), crease=.8), 1), 0, I2, .5, ham=8); b.steel(add([ball(.0068, n=9).move(sc[0] + np.cos(a) * .054, hh * .15 + .004, sc[2] + np.sin(a) * .054) for a in np.linspace(0, TAU, 9)[:-1]]), 0, ('#8a8e9a', '#4a4448'))      # the head of the pier it turned on, broken off with it
     sh = [];                              # what fell out of the glass, and a bent strip of the tube
     for k, (x, z, r) in enumerate(((-.262, -.090, .026), (-.222, -.132, .018), (-.270, -.146, .012), (-.180, -.170, .013))): a = np.sort(q.uniform(0, TAU, 5)) + np.arange(5) * .3; sh.append(low(slab(sg.Polygon(np.stack([np.cos(a), np.sin(a) * .8], 1) * r).convex_hull, .0066, 0, .0002, .0050, k, .0010).rot('z', 4).move(x, .0006, z)))
