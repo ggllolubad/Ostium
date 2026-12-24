@@ -313,3 +313,15 @@ inventory_B_fire	mockup	B+	3	no answer for more than four spare things
 merchant_first_view	character	B+	1	first pieces of the arms read as crossed legs
 merchant_over_table	character	A-	1	-
 merchant_table	shop table	B+	1	slips and name over things
+spoil_barrow_king	ruler's thing	A-	3	trophy: snow still in the air in the gap
+spoil_mother_of_brine	ruler's thing	B+	4	-
+spoil_crucible	ruler's thing	B+	2	-
+spoil_simmering_matron	ruler's thing	B+	4	-
+spoil_leviathan_ice	ruler's thing	B+	2	gum a cap set on
+spoil_drowned_king	ruler's thing	A-	2	-
+spoil_rat_king	ruler's thing	B+	3	ear a smooth pink leaf
+spoil_the_shrouds	ruler's thing	B+	3	-
+spoil_thunder_whale	ruler's thing	B+	2	-
+spoil_storm_catcher	ruler's thing	B+	2	-
+loot_pry_bar_tip	thing	B+	5	bluish, slot of one width
+loot_glass_blowers_pipe	thing	B+	5	-
