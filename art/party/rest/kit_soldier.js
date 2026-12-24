@@ -22,6 +22,14 @@ function glove(f, at, o = {}) {
   if (o.plate !== false && up > 0.3) { const q = [[0.36, 0.165, 0.085], [0.5, 0.17, 0.075], [0.535, 0.06, 0.088], [0.52, -0.06, 0.08], [0.465, -0.165, 0.055], [0.35, -0.155, 0.06], [0.375, 0, 0.09]].map(h.P); f.part(q, { fill: mix(CUFF, '#2a2a33', 0.35), shade: 0.4, inkW: 1.2, inkHeavy: 2, cast: false, hatch: false }); for (const y of [0.1, -0.1]) f.rivet(h.P([0.445, y, 0.09]), 1.9, '#a9afb5'); }
   return h;
 }
+// a steel gauntlet on the same hand: plates over the back and the knuckles, lames down the fingers; from inside, the leather of the palm between the plates' edges. o.steel, o.hide
+function gaunt(f, at, o = {}) {
+  const st = o.steel || '#7b8189', h0 = hand(f, at, Object.assign({ L: 86, glove: true }, o, { dry: true })), up = h0.D([0, 0, 1]) - h0.D([0, 0, 0]), back = up > 0.12; if (o.dry) return h0;
+  const h = hand(f, at, Object.assign({ L: 86, glove: true, skin: back ? st : mix(o.hide || '#5a4232', st, 0.12) }, o)), lt = mix(st, '#f4f8ff', 0.5);
+  if (back) { f.part([[0.03, -0.1, 0.06], [0.03, 0.1, 0.06], [0.2, 0.135, 0.07], [0.37, 0.16, 0.08], [0.39, 0, 0.09], [0.34, -0.14, 0.06], [0.18, -0.12, 0.06]].map(h.P), { fill: st, shade: 0.42, inkW: 1.1, inkHeavy: 1.8, cast: false }); f.line([[0.1, 0.05, 0.08], [0.34, 0.09, 0.09]].map(h.P), 1.2, lt, { op: 0.7 });
+    f.part([[0.35, 0.17, 0.085], [0.5, 0.175, 0.075], [0.54, 0.06, 0.088], [0.525, -0.06, 0.08], [0.465, -0.165, 0.055], [0.34, -0.155, 0.06], [0.375, 0, 0.09]].map(h.P), { fill: mix(st, '#fff', 0.08), shade: 0.4, inkW: 1.2, inkHeavy: 2, cast: false }); for (const y of [0.11, 0, -0.1]) f.rivet(h.P([0.445, y, 0.09]), 1.7, '#a9afb5'); }
+  return h;
+}
 function cuffOn(f, El, W, w = 34, col = CUFF, o = {}) {
   const L = E.len(sub(W, El)), t = x => 1 + x / L, q = [lp(El, W, t(-(o.l || 21)), w * 0.62), lp(El, W, t(-(o.l || 21) * 1.12), 0), lp(El, W, t(-(o.l || 21)), -w * 0.62), lp(El, W, t(-6), -w * 0.47), lp(El, W, t(5), -w * 0.4), lp(El, W, t(8), 0), lp(El, W, t(5), w * 0.4), lp(El, W, t(-6), w * 0.47)];
   f.part(q, { fill: col, shade: 0.42, tex: 'mottle' + f.o.seed, texOp: 0.45, inkW: 1.5, inkHeavy: 2.8 }); const e = [lp(El, W, t(-(o.l || 21) + 4), w * 0.55), lp(El, W, t(-(o.l || 21) * 1.12 + 5), 0), lp(El, W, t(-(o.l || 21) + 4), -w * 0.55)]; f.line(e, 1.1, mix(col, '#e8c89c', 0.45), { op: 0.7 }); f.line([lp(El, W, t(-4), w * 0.42), lp(El, W, t(-2), 0), lp(El, W, t(-4), -w * 0.42)], 1.2, INK, { op: 0.6 });
@@ -51,4 +59,4 @@ function sheet(f, top, hem, col, o = {}) {
   return q;
 }
 const shade = (f, i0, op) => { for (let i = i0; i < f.out.length; i++) { const id = f.id('sd'); f.defs.push(`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%"><feFlood flood-color="#120c12" flood-opacity="${op}" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="d"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge></filter>`); f.out[i] = `<g filter="url(#${id})">${f.out[i]}</g>`; } };
-module.exports = { grip, glove, cuffOn, cop, sheet, shade, softElbow, LEA, CUFF };
+module.exports = { grip, glove, gaunt, cuffOn, cop, sheet, shade, softElbow, LEA, CUFF };
