@@ -97,7 +97,7 @@ def shrine(S):
 # ---------------------------------------------------------------- the slot of the chosen door, come near: it lies where the sheet had its rulers
 SLAB = (344, 300)      # stage px
 def slab(have, d, name, w='drowned', sc=4.0):
-    CW.HAVE.clear(); CW.HAVE.update({q: 0 for q in ALL}); CW.HAVE[w] = have; OPEN.clear(); OPEN.add(w); z = 1.56; S = Set(tc.Cam(cx=0, cz=0, E=0, HZ=500, FL=780, th=0.0, ph=0.0), 5); S.lamp((-.55, .75, .45), '#ffd9ae', 1.5, .06, 8, .9); S.amb, S.expo, S.vig, S.focus, S.soot = (.10, .10, .11), 1.45, 0.0, (0, 0), (9, 10, 0); st = (RC.STONE[w][0], kit.tone(RC.STONE[w][0], .84)); W, H = SLAB[0] / 1000, SLAB[1] / 1000; S.camf = dict(cx=0.0, cz=-2.75, E=1.42, HZ=500.0, FL=1500.0, th=0.0, ph=.40); S.tall = 1.20; S.faint = .8
+    CW.HAVE.clear(); CW.HAVE.update({q: 0 for q in ALL}); CW.HAVE[w] = have; OPEN.clear(); OPEN.add(w); z = 1.56; S = Set(tc.Cam(cx=0, cz=0, E=0, HZ=500, FL=780, th=0.0, ph=0.0), 5); S.lamp((-.55, .75, .45), '#ffd9ae', 1.5, .06, 8, .9); S.amb, S.expo, S.vig, S.focus, S.soot = (.10, .10, .11), 1.45, 0.0, (0, 0), (9, 10, 0); st = (RC.STONE[w][0], kit.tone(RC.STONE[w][0], .84)); W, H = SLAB[0] / 1000, SLAB[1] / 1000; S.camf = dict(cx=0.0, cz=-2.75, E=1.42, HZ=500.0, FL=1500.0, th=0.0, ph=.40); S.tall = 1.20; S.bright = 1.35; S.faint = .8
     ys = [H - .035 - (k + 1) * .182 for k in range(3)]; cx = -W + .150; o = [shell.arch(.235, .150, 'segment' if RC.SHAPE[w] == 'round' else RC.SHAPE[w], 14, cx, y) for y in ys]; m = holed([(-W, -H), (W - .05, -H), (W - .035, -H + .012), (W - .012, -H + .016), (W, -H + .034), (W, H - .05), (W - .016, H - .034), (W - .020, H - .010), (W - .046, H), (-W, H)], o, .06, .004); S.add(roughen(m, .0016, 11, 4).move(0, 0, z), 'stone', *st, (.05, .12, .10)); S.add(box(-W, W, -H, H, z + .17, z + .18, .002), 'plain', '#14100e', ink=.3)
     for k, y in enumerate(ys): S.add(box(cx - .135, cx + .135, y - .012, y, z + .02, z + .17, .002), 'stone', *st, (.2, .5, .5)); S.add(box(cx - .115, cx + .115, y, y + .003, z - .012, z + .16, .002), 'cloth', *CLOTH, (0, 300, 0, .1))
     for y in ys[1:] : S.add(box(-W + .03, W - .03, y + .1635, y + .1655, z - .001, z + .002, .0005), 'plain', kit.tone(st[1], .5), ink=.2)
@@ -170,9 +170,9 @@ def page1(way, d, out, pick='drowned'):
     im = in_game(Image.open(os.path.join(d, 'whole.jpg')).convert('RGB'), os.path.join(d, 'whole_ways.png'), (0, 0, 1600, 1000), 2.0, True, way, pick); ui = Image.open(UI).convert('RGB').resize(im.size, Image.LANCZOS)
     def take(x0, y0, x1, y1): b = tuple(int(v * 2) for v in (x0, y0, x1, y1)); m = Image.new('L', im.size, 0); ImageDraw.Draw(m).rectangle(b, fill=255); im.paste(ui, (0, 0), m.filter(ImageFilter.GaussianBlur(3)))
     if way != 'shrine':
-        take(110, 700, 974, 990); take(1012, 722, 1488, 806); e = im.crop((1912, 1390, 1950, 1984)); im.paste(im.crop((2010, 1390, 2030, 1984)).resize((660, 594)), (1294, 1390)); im.paste(e, (1282, 1390))      # the sheet ends before the stone, with its own torn edge
+        take(110, 700, 974, 990); take(1012, 722, 1488, 806); e = im.crop((1912, 1390, 1950, 1984)); im.paste(im.crop((2010, 1390, 2030, 1984)).resize((660, 594)), (1308, 1390)); im.paste(e, (1296, 1390))      # the sheet ends before the stone, with its own torn edge
     W = Words(im); t, u = TEXT[way]; W.put(t, 40, 38, 32, 'sc', CREAM, 'l'); W.put(u, 42, 70, 21, 'it', CREAM, 'l')
-    if way != 'shrine': slab_on(W, d, 2 if pick == 'drowned' else 3, 668, 697, .97, pick); W.put('Settings', 1105, 944, 23, 'it')
+    if way != 'shrine': slab_on(W, d, 2 if pick == 'drowned' else 3, 675, 697, .95, pick); W.put('Settings', 1105, 944, 23, 'it')
     W.link('Back to the yard', 1290, 944, 24); save(W.im, out); return W.im
 
 
