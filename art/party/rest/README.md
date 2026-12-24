@@ -17,6 +17,8 @@ standing figure. A face the design hides (helm, sack, mask, hood, blindfold) sta
 | `draft.js` | a quick picture; `--runs <id>` lists the standing figure's numbered runs and its joints |
 | `kit_draft.js` | the same for one named file, with a grid; `--sheet` draws every numbered run of the standing figure by itself |
 | `sheet.py` | each resting beside its standing figure, and companies of four by the fire, on one sheet |
+| `kit_soldier.js` | gloves with knuckle plate, steel gauntlets (`gaunt`), cuffs, elbow and knee cops, quilted linen, mail or leather that lies (`sheet`), and `grip()`: works out how a hand must stand so that a bar runs through the fist in a given direction while the wrist stays near the forearm |
+| `motions_soldier.py` | the clips of Billman and Pursuivant (a file of its own: several helpers work on `motions.py`) |
 | `motions.py` | writes `data/motions/rest_<id>.json`: a slow "idle" loop and one "gesture" |
 | `take.py` | puts a finished picture into the work tree |
 | `firelight.py` | the figures in a camp picture, lit by the fire through their own `_s` maps |
@@ -123,14 +125,14 @@ outline and hands. Percent: height against standing.
 | `oracle__augur` | kneeling on one knee, the birdcage set down open, crooked staff against the shoulder (62 %, the staff higher) | the raven has come down to the wrist; a finger smooths its breast |
 | `oracle__chronomancer` | on the ground against their wicker frame with the gear-wheel, one wrapped leg out, lamp staff laid down (54 %) | holds the clock at the breast to the ear, then lets it hang |
 | `oracle__fatebinder` | sat on the heels, the chained book on the knees as a desk, scroll quiver on the back (62 %) | writes with the quill; the other hand keeps the page flat |
-| `billman` | standing, weight on one hip, ankles crossed, head bowed, bill grounded in the crook of the arm (94 %) | both hands folded round the shaft, cheek against them |
-| `billman__breaker` | on the ground, knees up, sallet's visor raised as in the fight, bill laid behind (55 %) | the hammer across the knees; a thumb feels along its notched edge |
-| `billman__hookman` | squatting, the bill leaning on the shoulder, its foot by the heel, the coil of rope off the shoulder between the feet (52 %, the bill higher) | passes the rope hand over hand, looking for the worn place; the grapnel hangs at its end |
-| `billman__shieldmate` | on one knee, leaning on the grounded bill toward the neighbour (68 %, the bill higher) | the small round shield on the raised knee, wiped with the sleeve, round and round |
-| `pursuivant` | on the ground, back against the pack-board, still strapped on, whose foot stands on the ground behind the seat; hat tipped low, ankles crossed (52 %, the board higher) | arms folded over the crossbow in the lap; one finger taps |
-| `pursuivant__arbalester` | on the pack-board laid flat, knees high, crossbow over them (58 %) | runs thumb and finger along the string from end to end |
-| `pursuivant__inquisitor` | upright on a black pack, knees together, long coat closed over it, hat square (76 %) | reads the small book from the belt, its chain hanging; a thumb turns the leaf |
-| `pursuivant__pyrewarden` | on one knee right at the fire, the scorched board still on the back (62 %) | blows on the lit match held in cupped gloves; the censer stands before them |
+| `billman` | drawn. standing, weight on the near leg, the other foot crossed behind on its toe, the hat sunk against the haft of the grounded bill (92 %, the bill higher) | both hands folded round the haft, one above the other |
+| `billman__breaker` | drawn. on the ground, back against the pack, knees up, visor raised as in the fight; the bill stands buckled to the pack (60 %, the bill higher) | the hammer across the knee, its head in the open left hand: the thumb feels along the broken teeth |
+| `billman__hookman` | drawn. squatting on the heels, the bill in the crook of the near arm, its foot by the heel, the rope off the shoulder in a coil before the feet (60 %, the bill higher) | the rope goes from the raised left hand into finger and thumb of the right; the grapnel hangs plumb at its end |
+| `billman__shieldmate` | drawn. on the right knee, one hand on the grounded bill toward the neighbour (72 %, the bill higher) | the buckler on the raised knee, the hand goes round and round on it |
+| `pursuivant` | drawn. on the ground, back against the pack-board, still strapped on, its foot on the ground behind the seat; hat down over the eyes, ankles crossed (64 %) | arms folded over the crossbow in the lap; one hand taps |
+| `pursuivant__arbalester` | drawn. on the pack-board laid flat, knees high, crossbow over them, the crank laid behind (60 %) | finger and thumb go along the string; the left hand holds the fore-end from below |
+| `pursuivant__inquisitor` | drawn. upright on a black pack, knees together, the long robe closed over them to the shoes, the crossbow stood behind against the pack (74 %) | the small book from the belt open in the left hand, its leather tail still knotted there; the right turns a leaf |
+| `pursuivant__pyrewarden` | drawn. on the right knee right at the fire, the scorched board still on the back, the crossbow laid down on the far side (74 %) | blows on the lit match held in cupped gloves; the fire pot stands before them |
 | `bulwark__ironwarden` | on the pack under the fur, which falls round it to the ground; the icy door flat under pack and feet, the mace against the lap (72 %) | palms to the fire, the rime on the knuckles wet |
 | `bulwark__last_bastion` | on the ground, back against the pack, the roped door on its long side behind them as a wall, arrows still in the back, the banner on the back as in the fight (55 %, the banner higher) | one hand lies open on the ground, the other in the lap on the mace |
 | `bulwark__thornguard` | bent far forward on the pack, the spiked door leaning on it behind, the stone beside the foot, the mace put down before the pack, chain slack in a curve (62 %) | holds one link of the chain and turns it |
