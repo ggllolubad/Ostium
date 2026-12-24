@@ -376,7 +376,7 @@
     }
    ],
    "more": [
-    "Beside each hero: a kit skill and Swap, once a round each, and both cost vigour like cards. Swap trades places with the hero next to them. A foe's blow aimed at a rank hits whoever stands there when it lands, so Swap moves a frail hero out of harm."
+    "Before each hand lies the thing that hero carries. Press it to use their own kit skill; the two footprints beside it are Swap. Each can be used once a round, and the coin says what vigour it costs. Pointing at a hand also shows its draw deck on the right. Swap trades places with the hero next to them. A foe's blow aimed at a rank hits whoever stands there when it lands, so Swap moves a frail hero out of harm."
    ]
   },
   "combat_foes": {
@@ -477,7 +477,7 @@
    "more": [
     "{hero}, the Alchemist, sets the table for others: Stable Fire and Water that sit on a foe until someone's Volatile course sets them off, and flasks for the whole company.",
     "Brew (1 vigour) puts a Fire Pot on the belt for next round: 3 damage and 2 Fire, free to throw. Brewed flasks are Fresh and spoil when the fight ends, so use them.",
-    "Belt flasks sit beside the kit skills. They cost no vigour; the hero in rank I uses them, one flask a round. Dosed cards are stronger if a flask was used earlier in the round."
+    "Belt flasks lie in the pile called Belt, on the right. They cost no vigour; the hero in rank I uses them, one flask a round. Dosed cards are stronger if a flask was used earlier in the round."
    ]
   },
   "calling_oracle": {
@@ -647,7 +647,7 @@
     }
    ],
    "more": [
-    "Flasks on the belt sit beside the kit skills. They cost no vigour: the hero in rank I uses them, one flask a round. Hover one to read it. A flask is used up when played; a Fresh one spoils when the fight ends."
+    "Flasks on the belt lie in the pile called Belt, on the right. They cost no vigour: the hero in rank I uses them, one flask a round. Hover one to read it. A flask is used up when played; a Fresh one spoils when the fight ends."
    ]
   },
   "combat_stress": {

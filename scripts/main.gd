@@ -1084,6 +1084,9 @@ func _begin_fight(e: Dictionary, fresh := true) -> void:
 	targeting = {}
 	_hand_seen = {}
 	_hand_round = {}
+	_lit = {}
+	_lit_by = {}
+	HandThing._was = {}
 	if fresh:
 		Combat.start_round(s)
 	active_hero = s.heroes[0].id
@@ -1525,8 +1528,8 @@ func set_active(hid: int) -> void:
 	cancel_targeting()
 	refresh_all()
 
-## The bottom of the screen (Cole, 2026-11-25): one headshot per hero in a row, each hero's drawn cards fanned above
-## their head, kit skill and Swap beside it. A queued card leaves its fan for the Ordo.
+## The bottom of the screen (Cole, 2026-11-25): each hero's drawn cards in a fan, and before it the thing they carry (their
+## innate skill), their name and Swap (HandThing, 2026-12-23). A queued card leaves its fan for the Ordo.
 ## Hands open on hover (Cole, 2026-12-10): every hand rests as a small tight fan; the hand the mouse is on opens out,
 ## card beside card, and its neighbours draw in and step aside just far enough to stay in view, so one sweep of the
 ## mouse along the row opens each hand in turn. Hovering a card in the open hand lifts it to full size. No list and no
@@ -1596,18 +1599,14 @@ func _rebuild_hand() -> void:
 		# hands sit under their heroes: rank I stands rightmost on the board, so its hand is rightmost too
 		var cx := x0 + colw * (n_h - 1 - hi + 0.5)
 		_hand_cards[h.id] = []
-		_headshot(h, hi, Vector2(cx - 112, ROW_Y))
-		# kit skill and Swap beside the head
-		var ky := ROW_Y
-		var kits: Array = h.kit + ["swap"]
+		HandThing.lay_out(self, h, hi, cx, colw, hand_layer)   # the thing they carry, which is their innate skill; name and Swap
 		if not offering.is_empty() and h.id == int(offering.hero):
-			# an Offer card is waiting for its price: where this hero's kit sits, the button that pays its vigour instead
-			kits = []
+			# an Offer card is waiting for its price: where the skill and Swap are named, the button that pays its vigour instead
 			var pb := Button.new()
 			pb.text = "Pay %d vigour" % int(offering.cost)
-			pb.position = Vector2(cx + 40, ky)
-			pb.size = Vector2(min(colw / 2 - 44, 124), 60)
-			pb.add_theme_font_size_override("font_size", 15)
+			pb.position = Vector2(cx - minf(colw, 330.0) / 2.0 + 98.0, ROW_Y + 16.0)
+			pb.size = Vector2(150, 48)
+			pb.add_theme_font_size_override("font_size", 16)
 			pb.focus_mode = Control.FOCUS_NONE
 			pb.disabled = int(offering.cost) > energy_left()
 			pb.tooltip_text = "Pay for %s with vigour and keep your cards." % Data.CARDS[offering.card].name
@@ -1615,28 +1614,6 @@ func _rebuild_hand() -> void:
 			Ink.scroll(pb)   # on the fight's dark ground: a ribbon, not words alone
 			pb.set_meta("offer_pay", true)
 			hand_layer.add_child(pb)
-		for kid in kits:
-			var c: Dictionary = Data.CARDS[kid]
-			var b := Button.new()
-			b.text = "%s · %d" % [c.name, c.cost]
-			b.position = Vector2(cx + 40, ky)
-			b.size = Vector2(min(colw / 2 - 44, 124), 28)
-			b.add_theme_font_size_override("font_size", 14)
-			b.focus_mode = Control.FOCUS_NONE
-			var kp: int = prime_next() if Combat.takes_prime(c) else 0
-			b.tooltip_text = UiStyle.keyword_tip(c, kp) + "\nKit: once per round."
-			if kp > 0:
-				b.text += "  +%d" % kp
-				b.add_theme_color_override("font_color", Color(UiStyle.PRIME_INK))
-				b.add_theme_color_override("font_hover_color", Color(UiStyle.PRIME_INK))
-			var used: bool = _kit_queued(h.id, kid) or h.kit_used.get(kid, false)
-			b.disabled = resolving or used or c.cost > energy_left() or not owns_hero(h.id)
-			var k: String = kid
-			var hid: int = h.id
-			b.pressed.connect(func(): on_kit_clicked(hid, k))
-			b.set_meta("kit", k)
-			hand_layer.add_child(b)
-			ky += 32
 		# the fan: cards still in hand (queued ones have gone up to the Ordo)
 		var idxs := []
 		var taken := _hand_taken(h.id)   # played, or given up to an Offer card: both have left the hand
@@ -1704,8 +1681,8 @@ func _rebuild_hand() -> void:
 	_refresh_piles()
 
 ## How far apart a resting fan's cards sit. While another hand is open the fan draws in further (squeezed).
-## OSTIUM_HAND=wide: resting hands laid open far enough to read each card's name. A trial for Cole (2026-12-23).
-static var HAND_WIDE := OS.get_environment("OSTIUM_HAND") == "wide"
+## Resting hands lie open far enough to read each card's name (Cole, 2026-12-23). OSTIUM_HAND=tight: closed, as before.
+static var HAND_WIDE := OS.get_environment("OSTIUM_HAND") != "tight"
 func _rest_spacing(n: int, squeezed: bool) -> float:
 	var cw := UiCard.W * REST_SCALE
 	var sp: float = min(cw * 0.3, (min(REST_W, _hand_colw * 0.55) - cw) / max(1, n - 1))
@@ -1989,6 +1966,11 @@ func _belt_tick(dt: float) -> void:
 func _open_hand(hid: int, at_x := -1.0) -> void:
 	var was := hand_open
 	hand_open = hid
+	if was != hid:
+		if was >= 0:
+			light_hero(was, false, "cards")
+		if hid >= 0:
+			light_hero(hid, true, "cards")
 	_refresh_piles()
 	_hand_anchor = at_x if hid >= 0 else -1.0
 	_layout_hands()
@@ -2018,65 +2000,39 @@ func _open_hand(hid: int, at_x := -1.0) -> void:
 		if get_viewport().has_method("update_mouse_cursor_state"):
 			get_viewport().call("update_mouse_cursor_state"))   # the card already under a still pointer lifts
 
-## One hero's headshot: portrait, name, HP and stress; frozen heroes say so.
-func _headshot(h: Dictionary, i: int, pos: Vector2) -> void:
-	var b := Button.new()
-	b.position = pos
-	b.size = Vector2(148, 60)
-	b.focus_mode = Control.FOCUS_NONE
-	# a parchment slip like the rest of the hand plates (playtest 2026-12-01: the plate was flat colour), with the hero's
-	# colour as an inked stripe down its edge and their HP and stress as small ink bars
-	var active: bool = h.id == active_hero
-	b.add_theme_stylebox_override("normal", UiStyle.tex_box("slip_sel" if active else "btn_parch", 10, Vector2(4, 4)))
-	b.add_theme_stylebox_override("hover", UiStyle.tex_box("btn_parch_hover", 10, Vector2(4, 4)))
-	b.add_theme_stylebox_override("pressed", UiStyle.tex_box("btn_parch_down", 10, Vector2(4, 4)))
-	var stripe := ColorRect.new()
-	stripe.color = Color(h.get("color", "6f5036")).darkened(0.1)
-	stripe.position = Vector2(3, 6)
-	stripe.size = Vector2(4, 48)
-	stripe.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(stripe)
-	b.tooltip_text = "%s's hand: %d in hand, %d to draw, %d discarded, %d out of the fight.\nClick to play from this hand.%s" % [h.name, h.hand.size(), h.draw.size(), h.discard.size(), h.exhaust.size(), "\nFrozen: kit only this round." if h.st.freeze > 0 else ""]
-	var tr := TextureRect.new()
-	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	tr.texture = hero_face(h)
-	tr.position = Vector2(5, 4)
-	tr.size = Vector2(46, 52)
-	tr.clip_contents = true
-	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(tr)
-	UiFlair.cameo(tr, float(h.hp) / max(1, h.max_hp), h.get("deaths_door", false))
-	var nl := UiStyle.label("%s · %s" % [_roman(i + 1), h.name], 15, UiStyle.font_sc)
-	# the plate has 88 px for the name: a long one is set smaller instead of cut off ("III · ELEMENTA", 2026-12-10)
-	var nfs := 15
-	while nfs > 10 and UiStyle.font_sc.get_string_size(nl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs).x > 88.0:
-		nfs -= 1
-	nl.add_theme_font_size_override("font_size", nfs)
-	if coop_on():
-		# co-op: the name in the ink of the player who plays this hero
-		var ps: int = coop.owner_of_hero(h)
-		nl.add_theme_color_override("font_color", Coop.INKS[(ps - 1) % 4])
-		b.tooltip_text += "\nPlayed by " + coop.slot_name(ps)
-	nl.position = Vector2(56, 4)
-	nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(nl)
-	if h.st.freeze > 0:
-		var sl := UiStyle.label("frozen: kit only", 13, UiStyle.font_it, UiStyle.RED_D)
-		sl.position = Vector2(56, 30)
-		sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(sl)
+## Hand and hero light each other up (Cole, 2026-12-23): pointing at a hero's cards, thing or name lights them on the stage, pointing at them on the stage
+## lights their thing and name. The piles in the corner follow the hand that is pointed at.
+var _lit := {}        # hero id -> 0..1
+var _lit_by := {}     # hero id -> what points at them just now
+var _lit_tw := {}
+func hero_light(id: int) -> float:
+	return _lit.get(id, 0.0)
+
+func light_hero(id: int, on: bool, by := "hand") -> void:
+	var u := Combat.find(s, id)
+	if u.is_empty() or u.side != "hero":
+		return
+	var who: Dictionary = _lit_by.get(id, {})
+	if on:
+		who[by] = true
 	else:
-		# whose hand this is, and how their cards stand (Cole, 2026-12-10): HP, stress and statuses are read on the plate
-		# under the figure, so this one no longer repeats them as small bars and counts the piles instead
-		for row in [["draw %d" % h.draw.size(), 26], ["discard %d" % h.discard.size(), 41]]:
-			var pl := UiStyle.label(String(row[0]), 13, UiStyle.font_it, UiStyle.BROWN)
-			pl.position = Vector2(56, int(row[1]))
-			pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			b.add_child(pl)
-	var hid: int = h.id
-	b.pressed.connect(func(): set_active(hid))
-	hand_layer.add_child(b)
+		who.erase(by)
+	_lit_by[id] = who
+	if on and by == "hand" and hand_open < 0 and pile_hid != id:
+		pile_hid = id
+		_refresh_piles()
+	var to := 0.0 if who.is_empty() else 1.0
+	if _lit_tw.has(id) and (_lit_tw[id] as Tween).is_valid():
+		(_lit_tw[id] as Tween).kill()
+	var tw := create_tween()
+	_lit_tw[id] = tw
+	tw.tween_method(func(k: float):
+		_lit[id] = k
+		if unit_views.has(id) and is_instance_valid(unit_views[id]):
+			unit_views[id].shine(k)
+		for c in hand_layer.get_children():
+			if c is HandThing and c.hid == id:
+				c.queue_redraw(), hero_light(id), to, 0.16).set_trans(Tween.TRANS_SINE)
 
 ## A hero's face (UiFlair.hero_face).
 func hero_face(h: Dictionary) -> Texture2D:
@@ -2741,8 +2697,8 @@ func on_unit_clicked(id: int) -> void:
 	if not u.is_empty() and u.side == "hero":
 		set_active(id)
 
-func on_unit_hover(_id: int, _on: bool) -> void:
-	pass
+func on_unit_hover(id: int, on: bool) -> void:
+	light_hero(id, on, "stage")
 
 func cancel_targeting() -> void:
 	_close_course_pick()   # Esc, right-click and playing the Ordo close the course picker too

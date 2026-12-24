@@ -33,6 +33,12 @@ var sunk: TextureRect       # a creature's second pose while it holds Block (rig
 var body: CanvasGroup        # the rig drawn as one picture, lit by the fight's lights (shaders/unit_lit)
 var body_mat: ShaderMaterial
 var ring: Control            # the ring at the feet
+var _shine := 0.0            # 0..1: this hero's hand is pointed at (main.light_hero)
+func shine(k: float) -> void:
+	_shine = k
+	if ring != null:
+		ring.queue_redraw()
+
 var shadow: ColorRect        # its shadows on the floor (shaders/unit_shadow)
 var shadow_mat: ShaderMaterial
 const UNIT_SH := preload("res://shaders/unit_lit.gdshader")
@@ -635,6 +641,9 @@ func _place_effects() -> void:
 func _draw_ring() -> void:
 	var fy := feet_y()
 	var cx := size.x / 2 + fig_dx
+	if _shine > 0.0:   # their hand is pointed at: a warm light on the floor round them
+		var g := Vector2(maxf(sprite_size.x * 1.25, 210.0), 74.0)
+		ring.draw_texture_rect(HandThing.GLOW, Rect2(Vector2(cx, fy - 2.0) - g / 2.0, g), false, Color(1.0, 0.74, 0.36, 0.72 * _shine))
 	# feet ring: selection / targeting
 	if target_mode == 1 or selected or hovered:
 		var col := UiStyle.RED if target_mode == 1 else (UiStyle.GOLD_D if selected else UiStyle.BROWN)

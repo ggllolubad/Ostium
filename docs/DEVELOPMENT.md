@@ -331,6 +331,17 @@ Cole found the parchment plates bulky: now every fighter has a vial of blood at 
 - The numbers in the vials are set in `OstiumFigures.ttf` (`tools/art/ui/figures.py`): the Fell figures at one height, so that they stand wholly inside the glass.
 - `tests/plates_test.gd` looks at every fighter of every fight (15 minutes, or `-- 10` for every tenth); `tests/vials_shot.gd` takes the pictures.
 
+### What lies under the hands (2026-12-23)
+
+Cole picked it over portraits and parchment: before each hand lies the thing that calling carries, and the thing IS their innate skill.
+
+- `HandThing` (`scripts/hand_thing.gd`), laid out by `main._rebuild_hand`: the thing (a Button with meta `kit`), the name, and Swap (two soles). Prices stand on the line of their word.
+  Used: no coin and the word "used". Too dear: dark coin, no light. Another player's: a pennon by the thing, dark coins. Frozen: in words.
+- `main.light_hero(id, on, by)`: pointing at cards, thing or name lights the hero's floor (`UiUnit.shine`) and turns the draw deck to them; pointing at the hero lights the thing.
+- The note on pointing is its own dark slip, not a tooltip: rule left, keywords right, it widens rather than climb over the vials (`NOTE_TOP`).
+- Pictures: `python3 tools/art/items3d/hands.py [calling ...]` (solids; the Elementalist has six, one a course), `python3 tools/art/ui/foot.py` (coins, soles) -> `assets/art/ui/hands/`.
+- Resting hands lie open; `OSTIUM_HAND=tight` closes them. Tests: `tests/hand_things_test.gd`; pictures: `tests/hands_shot.gd`.
+
 ### A keeper's own table (2026-12-23)
 
 Cole: the shops are "physicalized and ingrained within the world". The Smithy is the first; the others keep their panel until he has seen it. Clicking the keeper sends the camera
