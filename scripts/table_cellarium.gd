@@ -6,6 +6,7 @@ extends TableView
 
 const KEYS := ["food", "light", "medicine", "tools"]
 const USUAL := {"food": 8, "light": 6, "medicine": 2, "tools": 2}
+const WAYS := {"food": 9, "light": 7, "medicine": 6, "tools": 5}      # how many different ones are drawn (provisions.py): no two alike side by side
 const WORKS := {"food": ["provisioner", 2], "light": ["lamplighter", 2], "medicine": ["surgeon", 1]}
 
 var rows := {}               # key -> the pieces bought today, each by its own number: the one that is pressed is the one that goes
@@ -16,6 +17,10 @@ static func works(key: String) -> int:
 
 static func given(key: String) -> int:      # what the abbey sends with every company
 	return int(USUAL[key]) + works(key)
+
+## Which of its kind a piece is: what the abbey sends is counted from the first, what is bought goes on after the last that can be sent.
+static func kind(key: String, no: int) -> int:
+	return (no if no < 100 else no - 100 + int(USUAL[key]) + (int(WORKS[key][1]) if WORKS.has(key) else 0)) % int(WAYS[key])
 
 static func spot(J: Dictionary, i: int, q: int) -> Vector2:
 	var r: Dictionary = J.rows[KEYS[i]]
@@ -35,7 +40,7 @@ static func goods(k: TableSet, v := {}) -> Array:
 		for q in own + nos.size():
 			var no: int = q if q < own else nos[q - own]
 			var at := spot(J, i, q)
-			out.append({"key": "%s:%d" % [key, no], "place": key, "id": "one_%s_%d" % [key, (no * 7 + no / 4) % 4], "at": at, "rect": Rect2(at - sz / 2.0, sz), "good": key, "no": no, "mine": q >= own})
+			out.append({"key": "%s:%d" % [key, no], "place": key, "id": "one_%s_%d" % [key, kind(key, no)], "at": at, "rect": Rect2(at - sz / 2.0, sz), "good": key, "no": no, "mine": q >= own})
 	return out
 
 func _view() -> Dictionary:
