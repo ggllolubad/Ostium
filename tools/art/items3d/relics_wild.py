@@ -141,17 +141,16 @@ def _(b):
 
 
 # ================================================================== glass
-@model('rl_cracked_prism', turn=-24, size=1.0)
+@model('rl_cracked_prism', turn=40, size=1.02)
 def _(b):
-    """a bar of clear glass, three-sided, one face cracked across; beyond the crack the light comes apart into three soft colours"""
-    L, h, w = .062, .060, .040; tri = [(-w, .0006), (w, .0006), (0, h)]
-    P = Mesh([(x, y, z) for x in (-L, L) for z, y in tri], [(0, 2, 1), (3, 4, 5), (0, 1, 4), (0, 4, 3), (1, 2, 5), (1, 5, 4), (2, 0, 3), (2, 3, 5)], crease=.99); F = lambda x, v, o=.0007: (x, .0006 + (h - .0006) * v + o * .55, -w * (1 - v) - o * .85); cx = lambda v: -.010 + .034 * (1 - v) + .006 * np.sin(v * 9); b.add(P, 'glass', '#7ea6a4', None, (.10,), shine=1.5, gloss=26); q = rng(4)
-    # each colour a wedge that widens as it leaves the crack, slantwise; ragged and thin, not ruled
-    for c, v0, a, w0, w1, sh in (('#7a5f9c', .86, -.30, .05, .13, .0008), ('#5d9384', .70, -.34, .06, .17, .0009), ('#b39650', .53, -.36, .05, .15, .0010), ('#a4644a', .40, -.33, .02, .08, .0011)):
-        def g(u, v, v0=v0, a=a, w0=w0, w1=w1, sh=sh): vv = v0 + a * u + (v - .5) * (w0 + (w1 - w0) * u) + .010 * np.sin(u * 7 + v0 * 20); vv = np.clip(vv, .02, .97); x0 = cx(np.clip(v0 + (v - .5) * w0, .02, .97)) + .003; return (x0 + (L - .004 - x0) * u * .96, *F(0, vv, sh)[1:])
-        b.glow(grid(g, 12, 4), c, .46, ink=0)
-    e = lambda P: np.array([F(x, v, .0016) for x, v in P]); b.paint(add([tube(e([(cx(v), v) for v in np.linspace(.99, .01, 16)]), np.linspace(.0020, .0012, 16), 5), tube(e([(cx(.62), .62), (-.022, .50), (-.030, .34)]), [.0012, .0009, .0004], 5), tube(e([(cx(.35), .35), (-.004, .26), (-.010, .12)]), [.0011, .0008, .0004], 5)]), '#f4fbfa', ink=.1); b.paint(add([tube(e([(-.054, .90), (-.040, .16)]), [.0024, .0008], 5), tube(e([(-.046, .86), (-.036, .40)]), [.0012, .0005], 5)]), '#dcefec', ink=0)
-    b.gem(add([Mesh(A([(0, 0, 0), (.020, 0, .003), (.008, 0, .017), (.009, .010, .006)]) + p, [(0, 1, 3), (1, 2, 3), (2, 0, 3), (0, 2, 1)], crease=.99) for p in ((.026, .0004, -.068), (.052, .0004, -.060))]), '#a4c8c8', .15)
+    """a three-sided bar of clear glass, one end toward us; a white crack runs over its long face, and past the crack the light in it has come apart"""
+    L, h, w = .060, .064, .040; tri = [(-w, .0006), (w, .0006), (0, h)]; V = [(x, y, z) for x in (-L, L) for z, y in tri]; b.add(Mesh(V, [(0, 1, 4), (0, 4, 3), (1, 2, 5), (1, 5, 4), (2, 0, 3), (2, 3, 5)], crease=.99), 'glass', '#a9c8c6', None, (.16,), shine=1.2, gloss=26); b.add(Mesh([(-L - .0004, y, z) for z, y in tri] + [(L + .0004, y, z) for z, y in tri], [(0, 2, 1), (3, 4, 5)], crease=.99), 'glass', '#5d8586', None, (.10,), shine=.8, gloss=22)
+    F = lambda x, v, o=.0007: (x, .0006 + (h - .0006) * v + o * .55, -w * (1 - v) - o * .85); cx = lambda v: -.018 + .030 * (1 - v) + .007 * np.sin(v * 8 + .6) + .003 * np.sin(v * 23)
+    for c, a0, a1, sh in (('#8f76b4', .70, .94, .0008), ('#74aa92', .44, .74, .0010), ('#d0a552', .20, .48, .0012)):      # three broad soft bands, fanned from the crack, over each other at their edges
+        def g(u, v, a0=a0, a1=a1, sh=sh): p = a0 + (a1 - a0) * v; f = .52 + (p - .52) * (.62 + .50 * u) + .012 * np.sin(u * 6 + a0 * 9); f = np.clip(f, .05, .96); s = cx(f) + .004; return (s + (L - .003 - s) * u, *F(0, f, sh)[1:])
+        b.glow(grid(g, 16, 5), c, .62, ink=0)
+    e = lambda P: np.array([F(x, v, .0018) for x, v in P]); b.paint(add([tube(e([(cx(v), v) for v in np.linspace(.985, .02, 18)]), np.interp(np.linspace(0, 1, 18), [0, .3, 1], [.0034, .0024, .0014]), 6), tube(e([(cx(.60), .60), (-.030, .50), (-.040, .30)]), [.0018, .0013, .0004], 5)]), '#ffffff', ink=.15); b.paint(tube(np.array([(-L + .004, h - .001, -.0012), (L - .004, h - .001, -.0012)]), .0014, 5), '#eefaf8', ink=0)
+    b.paint(tube(np.array([(-L - .0016, .012, -.024), (-L - .0016, .044, -.006)]), [.0004, .0016], 5), '#d8eeec', ink=0)
 
 
 @model('rl_black_mirror_shard', turn=42, size=1.05)

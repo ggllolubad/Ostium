@@ -38,14 +38,17 @@ def _(b):
     b.iron(add([box(-.0095, .0095, .044, H + th, -D - .0062, -D - .0030, .0008), tube([(np.cos(a) * .0088, .0405 + np.sin(a) * .0125, -D - .0095) for a in np.linspace(-.15, np.pi + .15, 16)], .0026, 8)]), .2, ('#74767f', '#6d3e26')); pg = [(-.0135, .038), (.0135, .038), (.0145, .024), (.0085, .0135), (0, .0095), (-.0085, .0135), (-.0145, .024)]; b.iron(plate(pg, .0075, .0016).move(0, 0, -D - .0135), .25, ('#80838d', '#74442a'), .5); b.paint(add([box(-.0012, .0012, .0175, .0275, -D - .0142, -D - .0132, .0002)]), '#0c0806')
 
 
-@model('rl_grave_dirt_locket', turn=16, size=1.04)
+@model('rl_grave_dirt_locket', turn=10, size=1.04)
 def _(b):
-    """a silver locket sprung open and heaped with black earth from a grave, clods of it spilled over the rim; a splinter of bone in it"""
-    s = ('#b2b8c4', '#666872'); b.steel(pot(shell_of([(.028, 0), (.042, .003), (.050, .009), (.053, .015), (.053, .019)], .004), .0004, 2, 52), .02, s); lid = pot(shell_of([(.022, 0), (.040, .0025), (.050, .008), (.053, .0145)], .0034), .0004, 3, 52); b.steel(lid.rot('x', 118).move(0, .053, .070), .03, s); b.steel(add([turned([(.0050, -.014), (.0050, .014)], 0, 10).move(0, .0195, .0540)]), .05, s); b.steel(add([ringy((0, .0085, -.066), .0110, .0036, 'y', 20), turned([(.0052, -.006), (.0052, .006)], 0, 8).rot('y', 90).move(0, .011, -.054)]), .05, s); q = rng(5); c = ('#40362c', '#211a14')
-    top = lambda x, z: .016 + .022 * np.clip(1 - np.hypot(x - .004, z + .002) / .054, 0, 1) ** .8; m = sdf(lambda p: np.maximum(np.maximum(p[..., 1] - top(p[..., 0], p[..., 2]), np.hypot(p[..., 0], p[..., 2]) - .0485) * .8 + .0050 * noise(p * 62, 3) + .0026 * noise(p * 140, 4), -p[..., 1] + .004), (-.056, .002, -.056), (.056, .052, .056), .0022); m.crease = .5; m.T = m.V * 1.5; b.stone(m, c, shine=.02, ink=.8)
-    def clod(x, y, z, r, s_): e = ball(r * 1.15, r * .82, r, 9, r * .34, s_); e.crease = .86; return e.move(x, y, z)
-    L = [clod(x, top(x, z) + r * .25, z, r, 7 * k) for k, (x, z, r) in enumerate(((.006, -.006, .0125), (-.018, .012, .0100), (.022, .016, .0095), (-.014, -.022, .0090), (.030, -.012, .0100), (-.034, -.004, .0080), (.004, .032, .0085)))] + [clod(x, r * .72, z, r, 5 + 3 * k) for k, (x, z, r) in enumerate(((.062, -.036, .0135), (.050, -.058, .0105), (.082, -.044, .0085), (.074, -.018, .0090), (.030, -.074, .0080)))] + [clod(.050, .017, -.026, .0115, 40)]; b.stone(add(L), c, shine=.02, ink=.8)
-    b.bone(curl([(-.030, .028, -.026), (-.016, .040, -.030), (.000, .045, -.036)], .0044, .0022, 8), ('#e2d6b6', '#a08c62')); b.steel(links([(.0, .008, -.080), (-.018, .005, -.090), (-.044, .004, -.092), (-.070, .004, -.078)], .0086, .0026), .05, s, ink=.6)
+    """a silver locket sprung open, the lower shell heaped with grave earth, some of it spilled over the rim"""
+    s = ('#d4d9e4', '#7c808c'); b.steel(pot(shell_of([(.030, 0), (.046, .003), (.055, .010), (.058, .018), (.058, .023)], .0062), .0004, 2, 56), .0, s); lid = pot(shell_of([(.024, 0), (.044, .0025), (.054, .008), (.058, .016)], .0058), .0004, 3, 56); b.steel(lid.rot('x', 122).move(0, .052, .082), .0, s); i = grid(lambda u, v: (np.cos(u * TAU) * .047 * v, .0072 + .0020 * v ** 4, np.sin(u * TAU) * .047 * v), 48, 6, wrapu=True); i.T = i.V.copy(); b.add(i.rot('x', 122).move(0, .052, .082), 'sheet', '#aab2c0', '#7e8694', (0, 0, 0, .5), shine=.8, gloss=12); b.steel(add([turned([(.0062, -.017), (.0062, .017)], 0, 12).move(0, .0215, .0600)]), .0, s); b.steel(add([ringy((0, .0100, -.076), .0135, .0044, 'y', 22), turned([(.0066, -.007), (.0066, .007)], 0, 10).rot('y', 90).move(0, .0125, -.0600)]), .0, s); q = rng(8)
+    K = [(q.uniform(-.036, .036), q.uniform(-.034, .034), q.uniform(.0085, .0135)) for _ in range(16)]; top = lambda x, z: .019 + .024 * np.clip(1 - np.hypot(x, z) / .055, 0, 1) ** .75
+    def f(p):
+        d = np.maximum(p[..., 1] - top(p[..., 0], p[..., 2]), np.hypot(p[..., 0], p[..., 2]) - .0505) * .8
+        for x, z, r in K: d = smin(d, s_box(p, (x, top(x, z) + r * .15, z), (r, r * .7, r * .85), r * .35), .0025) if np.hypot(x, z) < .044 else d
+        for x, y, z, r in ((.046, .024, -.028, .0130), (.060, .013, -.040, .0140), (.070, .006, -.054, .0135), (.088, .005, -.050, .0095), (.054, .005, -.062, .0090)): d = smin(d, s_box(p, (x, y, z), (r, r * .75, r * .85), r * .35), .0045)
+        return np.maximum(d + .0030 * noise(p * 80, 3) + .0016 * noise(p * 190, 4), -p[..., 1] + .0004)
+    m = sdf(f, (-.058, -.001, -.082), (.104, .062, .056), .0022); m.crease = .62; m.T = m.V * 1.6; b.stone(m, ('#6b5b4a', '#3a3028'), shine=.02, ink=.55)
 
 
 # ================================================================== books and papers
@@ -73,15 +76,20 @@ def _(b):
     h = lambda x, z: .0008 + .0075 * np.exp(-((x - .001) / .006) ** 2) * .55 + .0060 * np.exp(-((z - .004) / .007) ** 2) * .5 + .020 * np.clip((-x - .034) / .022, 0, 1) ** 2 * np.clip((z - .02) / .05, 0, 1) + .012 * np.clip((x - .030) / .024, 0, 1) ** 2 * np.clip((z - .04) / .04, 0, 1)
     ps = page(P, h, 4, .0030); ch, cl = part(ps, lambda v: np.where(v[:, 1] > -1, shapely.distance(bite.boundary, shapely.points(v[:, [0, 2]])), 9) - .0070 - .003 * noise(v * 90, 2)); b.add(cl, 'sheet', '#d3c08e', '#a2885a', (0, 0, 0, .7), shine=.04); ch1, ch2 = part(ch, lambda v: shapely.distance(bite.boundary, shapely.points(v[:, [0, 2]])) - .0032); b.paint(ch1, '#1c120c', shine=.05); b.paint(ch2, '#6e4826', shine=.05, ink=.2) if ch2 is not None else None
     Y = lambda x, z: float(h(np.float64(x), np.float64(z))) + .0016; inside = lambda x, z: pg.buffer(-.009).contains(sg.Point(x, z)); ln = lambda P_, r=.00055: [tube([(x, Y(x, z), z) for x, z in P_], r, 4)] if all(inside(*p) for p in P_) else []; L = []
-    for z in np.linspace(.040, -.062, 10):
-        for x0, x1 in ((-.043, -.026), (-.026, -.008), (.010, .026), (.026, .042)): L += ln([(x0, z), ((x0 + x1) / 2, z), (x1, z)])
-    for x in (-.043, -.0345, -.026, -.017, -.008, .010, .018, .026, .034, .042):
-        for z0 in np.linspace(.040, -.0507, 9): L += ln([(x, z0), (x, z0 - .0113)])
-    b.paint(add(L), '#6e5432', ink=.0); q = rng(5); M = []
-    for z in np.linspace(.040, -.0507, 9):
-        for x in (-.0385, -.030, -.0215, -.0125, .014, .022, .030, .038):
-            if q.random() < .75: zz = z - .0056; w = q.uniform(.0014, .0028); M += ln([(x - w, zz + q.normal() * .0010), (x, zz + q.normal() * .0016), (x + w, zz)], .0008)
-    b.paint(add(M), '#3a2818', ink=0); b.paint(add(sum([ln([(x, .0575 + .0016 * np.sin(k * 2.1)), (x + .0030, .0600 - .0012 * np.cos(k)), (x + .0058, .0566)], .0011) for k, x in enumerate(np.linspace(.010, .036, 5))], [])), '#8c2a1a', ink=0); a = np.linspace(-1.1, 1.1, 12); b.paint(tube([(-.029 + np.cos(t) * .0085 - .004, Y(-.029, .058), .058 + np.sin(t) * .0085) for t in a] + [(-.029 + np.cos(t) * .0058 - .0015, Y(-.029, .058), .058 + np.sin(t) * .0078) for t in a[::-1]], .0009, 4, closed=True), '#2e2014', ink=0)
+    for z in np.linspace(.036, -.062, 9):
+        for x0, x1 in ((-.045, -.026), (-.026, -.006), (.010, .028), (.028, .045)): L += ln([(x0, z), ((x0 + x1) / 2, z), (x1, z)], .0005)
+    for x in (-.045, -.0255, -.006, .010, .0275, .045):
+        for z0 in np.linspace(.036, -.0497, 8): L += ln([(x, z0), (x, z0 - .0123)], .0005)
+    b.paint(add(L), '#a08358', ink=0); q = rng(5); M, H = [], []
+    def hand(x, z, w, h, r, out):                    # a word in a clerk's hand: upright strokes close together, one tall now and then, a foot to some
+        k = x
+        while k < x + w: t = h * (1.55 if q.random() < .22 else 1.0) * q.uniform(.9, 1.1); out += ln([(k, z), (k + h * .22, z + t)], r); out.extend(ln([(k + h * .18, z + t * .96), (k + h * .55, z + t * .5)], r * .8) if q.random() < .4 else []); k += h * q.uniform(.42, .62)
+    for z in np.linspace(.036, -.0497, 8):
+        for x in (-.0435, -.0240, .0120, .0295):
+            if q.random() < .88: hand(x, z - .0056, q.uniform(.0085, .0140), .0036, .00055, M)
+            if q.random() < .75: hand(x, z - .0108, q.uniform(.0050, .0130), .0030, .00050, H if q.random() < .16 else M)
+    b.paint(add(M), '#4a3420', ink=0); hand(.0115, .0575, .030, .0066, .0009, H); hand(.0115, .0445, .026, .0036, .0006, H); b.paint(add(H), '#96301e', ink=0)
+    a = np.linspace(-1.15, 1.15, 14); cr = [(-.030 + np.cos(t) * .0095, .056 + np.sin(t) * .0095) for t in a] + [(-.0345 + np.cos(t) * .0098, .056 + np.sin(t) * .0086) for t in a[::-1]]; b.paint(slab(sg.Polygon(cr).buffer(0), .0010, 0, 0, .003, 2, .0004).move(0, Y(-.022, .056) - .0004, 0), '#3a2818', ink=0)
 
 
 @model('rl_bounty_ribbon', turn=-12, size=1.0)

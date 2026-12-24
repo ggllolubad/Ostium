@@ -245,7 +245,11 @@ def _(b):
 
 @model('rl_smoked_glass', turn=0)
 def _(b):
-    b.dark(ringy((.012, .011, 0), .058, .0085, 'y', 56)); b.dark(ringy((.012, .017, 0), .054, .0030, 'y', 50)); b.gem(lathe([(.0001, .0165), (.040, .0150), (.054, .012)], 48).move(.012, 0, 0), '#454b57', .10, shine=2.2); b.dark(ringy((-.056, .010, 0), .0090, .0030, 'y', 14)); b.leather(curl([(-.060, .008, .004), (-.082, .004, .018), (-.100, .004, -.006), (-.090, .004, -.036), (-.066, .004, -.050)], .0040)); b.paint(curl([(-.018, .0172, -.024), (.004, .0176, -.002), (.040, .0172, .022)], .0011, .0005, 4), '#9aa6b0')
+    """a round glass blackened over a flame to look at the sun by: soot thick on one side, thin and grey on the other, a streak wiped clear; its iron rim is chipped, a thong on it"""
+    I = ('#878a95', '#5c4a42'); a = np.linspace(np.radians(-14), np.radians(338), 60); P = np.stack([.012 + np.cos(a) * .058, 0 * a + .0115, np.sin(a) * .058], 1); b.iron(tube(P, .0092, 12), .05, I, .5); b.iron(ringy((.012, .0190, 0), .0530, .0022, 'y', 54), .0, ('#a6aab6', '#5c4a42'), .5)
+    g = grid(lambda u, v: (.012 + np.cos(u * TAU) * .0530 * v, .0125 + .0035 * (1 - v ** 2), np.sin(u * TAU) * .0530 * v), 60, 26, wrapu=True); g.T = g.V.copy(); cl, so = part(g, lambda v: v[:, 2] - .010 + .45 * (v[:, 0] - .012) - .012 * noise(v * np.array([42, 1, 42]), 5) - .005 * noise(v * np.array([110, 1, 110]), 6)); b.add(cl, 'glass', '#8d97a6', None, (.16,), shine=.9, gloss=24); b.add(so, 'glass', '#2c2e38', None, (.04,), shine=.6, gloss=24, ink=.5)
+    s = lambda x0, z0, x1, z1, w: tube(np.array([(x0 + (x1 - x0) * t, .0168 - .0004 * abs(t - .5), z0 + (z1 - z0) * t) for t in np.linspace(0, 1, 9)]), np.sin(np.linspace(.1, 3.04, 9)) * w, 5); b.paint(add([s(-.028, .000, .034, -.032, .0022), s(-.018, -.016, .016, -.034, .0012)]), '#f2f6fc', ink=0)
+    b.iron(ringy((-.058, .0110, 0), .0105, .0038, 'y', 16), .05, I, .5); b.leather(curl([(-.062, .010, .004), (-.084, .006, .020), (-.106, .005, .000), (-.100, .005, -.034), (-.076, .005, -.054)], .0056), ('#9a6236', '#5e371c'))
 
 
 @model('rl_copper_coil', turn=26)
@@ -255,11 +259,15 @@ def _(b):
     b.brass(rod(-.050, .050, .026, .026, y, 24), .1, ('#8a4a26', '#4e2a18')); t = np.linspace(0, 1, 15 * 22); a = t * 15 * TAU; b.brass(tube(np.stack([-.046 + .092 * t, y + np.cos(a) * .0290, np.sin(a) * .0290], 1), .0033, 7), .22, ('#b8683a', '#4e8070')); b.brass(curl([(.046, y - .028, -.006), (.052, .014, -.044), (.076, .004, -.062), (.094, .003, -.050)], .0033, .0030, 7), .1, ('#b8683a', '#4e8070')); b.glow(add([tube([(.096, .004, -.050), (.106, .006, -.042), (.102, .008, -.036), (.114, .004, -.030)], .0012, 5), ball(.0042, n=8).move(.096, .005, -.050)]), '#a8d8ff', 2.0)
 
 
-@model('rl_lodestone', turn=0)
+@model('rl_lodestone', turn=6)
 def _(b):
-    m = ball(.060, .040, .044, 9, .009, 12); m.crease = .99; m.V[:, 1] = np.maximum(m.V[:, 1] + .033, 0); b.stone(m, ('#686a74', '#3c3d46'), shine=.7, gloss=14); s = ('#c2c6d0', '#7a4a2c')
-    for (x, y, z), an, l in (((-.052, .055, -.018), 18, .062), ((-.020, .076, .010), -14, .056)): b.steel(add([turned([(.0001, -.005), (.0084, -.004), (.0084, 0), (.0040, .001), (.0034, l - .012), (.0001, l)], 0, 9)]).rot('z', -9).rot('y', an).move(x, y, z), .15, s)
+    """a cut lump of grey magnet stone; two clout nails cling flat to it and a third stands off its end; iron filings bristle at both poles"""
+    R = A((.062, .044, .048)); m = ball(.05, n=30); u = m.V / np.linalg.norm(m.V, axis=1)[:, None]; q = rng(7); N = q.normal(size=(15, 3)); N = np.concatenate([N, [(.1, 1, -.35), (-.5, .55, -.7), (.55, .5, -.7)]]); N /= np.linalg.norm(N, axis=1)[:, None]; D = np.concatenate([q.uniform(.82, .93, 15), [.84, .84, .85]]); s = np.min(np.where(u @ N.T > .12, D / np.maximum(u @ N.T, .12), 9), axis=1); m.V = u * R * np.clip(s, .74, 1.0)[:, None]; m.V[:, 1] = np.maximum(m.V[:, 1] + .036, 0); m.crease = .93; m.T = m.V.copy(); b.stone(m, ('#9a9da8', '#666974'), shine=.55, gloss=12)
+    V = m.V; Y = lambda x, z: float(V[np.argsort((V[:, 0] - x) ** 2 + (V[:, 2] - z) ** 2 + 9 * (V[:, 1] < .036))[:3], 1].mean()); S = ('#dfe3ec', '#8a5a3a')
+    def clout(P, r=.0046):
+        P = A(P); d = P[1] - P[0]; d /= np.linalg.norm(d); L = np.linalg.norm(P[1] - P[0]); t = np.linspace(0, 1, 8); up_ = np.cross(np.cross(d, (0, 1., 0)), d); b.steel(tube(P[0] + np.outer(t * L, d), r * np.interp(t, [0, .72, 1], [1, .92, .10]), 9), .05, S, ink=.8); h = turned([(.0001, -.0050), (.0092, -.0044), (.0106, -.0010), (.0050, .0012)], 0, 16); a = np.degrees(np.arctan2(-d[2], d[0])); b.steel(h.rot('z', np.degrees(np.arcsin(d[1]))).rot('y', a).move(*P[0]), .03, S)
+    clout([(-.040, Y(-.040, .010) + .008, .010), (.022, Y(.022, .002) + .005, .002)]); clout([(-.030, Y(-.030, -.030) + .009, -.034), (.020, Y(.020, -.022) + .005, -.022)]); clout([(.094, .056, .012), (.052, .042, .004)], .0040)
     r = rng(4); L = []
-    for cx, cy, cz in ((-.058, .030, -.004), (.056, .034, -.004)):    # filings stand off it in tufts, along the pull
-        for _i in range(34): d = r.normal(size=3) * A((.5, .8, .8)); d[0] = np.sign(cx) * (abs(d[0]) + .55); d[2] -= .25; d /= np.linalg.norm(d); p = A((cx, cy, cz)) + r.normal(size=3) * .0050; L.append(tube([p, p + d * r.uniform(.015, .024)], [.0021, .0008], 5))
-    m = add(L); m.V[:, 1] = np.maximum(m.V[:, 1], .0006); b.steel(m, .1, ('#9a9ea8', '#5e5450'), ink=.7)
+    for cx, cy, cz in ((-.054, .034, -.006), (.050, .030, -.010)):
+        for _i in range(20): d = r.normal(size=3) * A((.4, .8, .8)); d[0] = np.sign(cx) * (abs(d[0]) + .7); d /= np.linalg.norm(d); p = A((cx, cy, cz)) + r.normal(size=3) * .0060; L.append(tube([p, p + d * r.uniform(.012, .019)], [.0030, .0012], 5))
+    k = add(L); k.V[:, 1] = np.maximum(k.V[:, 1], .0006); b.steel(k, .0, ('#b4b8c2', '#74706e'), ink=.35)

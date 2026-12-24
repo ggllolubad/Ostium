@@ -1,5 +1,6 @@
 """Contact sheets: each thing beside its old icon, on the smithy's leather and light (2026-12-23).
-    python3 tools/art/items3d/sheet.py <out folder> [--px 6.9] [--n 12] [--cols 3] [--wide 2100] <ids or prefixes with *> ...
+    python3 tools/art/items3d/sheet.py <out folder> [--px 6.9] [--n 12] [--cols 3] [--wide 2100] [--table] <ids or prefixes with *> ...
+--table: instead <out>/table.jpg, each thing as large as it lies on a table at 4K, on dark cloth and on a dark stone floor.
 Writes <out>/<k>.jpg, n things a sheet, and <out>/<k>_game.jpg, the same at the size of the game. --px: picture points a stage point (2.3 = the game at 4K; 6.9 = three times that).
 On GitHub: a line `cmd <name> python3 tools/art/items3d/sheet.py /tmp/shots/<name> ...` in art/process/render/queue.txt; it comes home as art/process/shots/<name>/."""
 import json, os, sys, traceback
@@ -25,9 +26,27 @@ def cell(a):
     ImageDraw.Draw(d).text((8, 6), NAMES.get(i, i), fill=(236, 222, 190), font=ImageFont.truetype(R + '/assets/fonts/IMFeENsc28P.ttf', max(11, int(s * .055)))); return i, d
 
 
+def bed(k, px, s=132):
+    """a bare patch of dark cloth or of a dark stone floor, drawn in the same light"""
+    p = dict(PL, ground=dict(cloth=['cloth', '#322a38', '#211b26', [0, 620, 0, .2]], stone=['stone', '#41444b', '#2a2c32', [0, .7, 0, 0]])[k]); S = shoot.scene(J); cam = shoot.tc.Cam(**J['camera']); y = p.get('y', .808); c = cam.at(*p['at'], y); at = cam.stage(c); shoot.ground(S, p, c); im = shoot.quiet(S.shot, px, (at[0] - s / 2, at[1] - s / 2, at[0] + s / 2, at[1] + s / 2)); return np.clip(im, 0, 1)
+
+
+def on_table(a):
+    """one thing as large as it lies on a table (4K points), on both beds"""
+    i, beds, px = a; im, sh, w = shoot.quiet(shoot.shoot, J, i, PL, px); o = []
+    for g in beds:
+        c = g.copy(); s = c.shape[0]; L = np.ones((s, s, 1), np.float32); S = np.asarray(Image.fromarray(sh[..., 0]).resize((int(w['sw'][0] * px), int(w['sw'][1] * px)))) / 255.; ox, oy = s // 2 - int((w['o'][0] + w['w'][0] / 2) * px), s // 2 - int((w['o'][1] + w['w'][1] / 2) * px)
+        x, y = ox + int(w['so'][0] * px), oy + int(w['so'][1] * px); x0, y0, x1, y1 = max(x, 0), max(y, 0), min(x + S.shape[1], s), min(y + S.shape[0], s); L[y0:y1, x0:x1, 0] = S[y0 - y:y1 - y, x0 - x:x1 - x]; q = Image.fromarray((c * L * 255).astype(np.uint8)); p = Image.fromarray(im); q.paste(p, (ox + int(w['o'][0] * px), oy + int(w['o'][1] * px)), p); o.append(q)
+    ImageDraw.Draw(o[0]).text((5, 3), NAMES.get(i, i), fill=(236, 222, 190), font=ImageFont.truetype(R + '/assets/fonts/IMFeENsc28P.ttf', 15)); return o
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]; opt = lambda k, d: (a.pop(a.index(k) + 1), a.remove(k))[0] if k in a else d
     px, n, cols, wide, out = float(opt('--px', 6.9)), int(opt('--n', 12)), int(opt('--cols', 3)), int(opt('--wide', 2100)), a[0]; os.makedirs(out, exist_ok=True); ids = [k for k in kit.MODELS if any(k == q or (q.endswith('*') and k.startswith(q[:-1])) for q in a[1:])]; C = []
+    if '--table' in a:
+        beds = [bed(k, 2.3) for k in ('cloth', 'stone')]
+        with Pool(int(os.environ.get('ITEMS_JOBS', os.cpu_count()))) as P: C = P.map(on_table, [(i, beds, 2.3) for i in ids], chunksize=1)
+        h = beds[0].shape[0]; m = min(6, len(C) * 2); o = Image.new('RGB', (m * h, -(-len(C) * 2 // m) * h)); [o.paste(q, ((2 * k + j) % m * h, (2 * k + j) // m * h)) for k, c in enumerate(C) for j, q in enumerate(c)]; o.save(out + '/table.jpg', quality=92); sys.exit()
     with Pool(int(os.environ.get('ITEMS_JOBS', os.cpu_count()))) as P:
         for i, c in P.imap(cell, [(i, px) for i in ids]): print(i, 'ok' if not isinstance(c, str) else 'FAIL\n' + c, flush=True); C += [c] if not isinstance(c, str) else []
     for k in range(0, len(C), n):

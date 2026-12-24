@@ -96,6 +96,8 @@ def shoot(J, id, pl, px=2.2, lift=.035, seed=11, turn=None, flames=False):
         ground(S, pl, c); return S.shot(sp, w2, spp=2.0, hatch=0)
     g0, g1, g2 = fl(False, 0), fl(True, 0), fl(True, lift); k = np.array([.3, .55, .15]); s_ = lambda g: cv2.GaussianBlur((g @ k).astype(np.float32), (0, 0), .8); z = np.maximum(s_(g0), 1e-3)
     r, g = np.clip(s_(g1) / z, 0, 1), np.clip(cv2.GaussianBlur(s_(g2), (0, 0), 2.0) / z, 0, 1)
+    # the ground's own grain is no shadow: what most of the rim shows is full light
+    for q in (r, g): e = np.concatenate([q[2:6, 6:-6].ravel(), q[-6:-2, 6:-6].ravel(), q[6:-6, 2:6].ravel(), q[6:-6, -6:-2].ravel()]); q[:] = np.clip(q / np.clip(np.percentile(e, 30), .7, 1), 0, 1)
     # nothing at the rim of the picture, so no edge is ever seen
     h, w = r.shape; e = np.minimum(np.minimum(np.arange(w), w - 1 - np.arange(w))[None], np.minimum(np.arange(h), h - 1 - np.arange(h))[:, None]); e = np.clip(e / 9., 0, 1); r, g = 1 - (1 - r) * e, 1 - (1 - g) * e
     return im, np.dstack([n(r), n(g), n(g * 0 + 1)]), dict(({'_f': fl_} if fire else {}), o=[round(float(v), 2) for v in a - at], w=[round(im.shape[1] / px, 2), round(im.shape[0] / px, 2)], so=[round(float(w2[0] - at[0]), 2), round(float(w2[1] - at[1]), 2)], sw=[round(w / sp, 2), round(h / sp, 2)])

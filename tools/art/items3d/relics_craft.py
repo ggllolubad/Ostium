@@ -19,13 +19,13 @@ def _(b):
 @model('rl_canary_cage', turn=-26, size=1.04)
 def _(b):
     """fallen on its side, its door hanging open toward us; the bird is gone but for a feather"""
-    n0 = len(b.parts); R, H = .046, .078; c = ('#8a7a58', '#5a4430'); b.iron(pot(shell_of([(.044, 0), (.0505, .002), (.0510, .012), (.0490, .013)], .003), .0008, 3, 44), .25, c, .5); door = lambda a: abs((a + np.pi / 2 + np.pi) % TAU - np.pi) < .62; L = []
-    for a in np.linspace(0, TAU, 13)[:-1] + .26:
-        pr = [(R, .010), (R, H * .55), (R, H)] + [(R * np.cos(t) ** .9, H + np.sin(t) * .036) for t in np.radians((20, 40, 60, 78, 88))]; pr = pr[2:] if door(a) else pr; L.append(tube(smooth_path(np.array([(np.cos(a) * r, y, np.sin(a) * r) for r, y in pr]), 3), .0023, 7))
-    ar = np.linspace(-np.pi / 2 + .66, 1.5 * np.pi - .66, 34); L += [ringy((0, H, 0), R + .0006, .0027, 'y', 44), tube([(np.cos(t) * (R + .0006), .044, np.sin(t) * (R + .0006)) for t in ar], .0024, 7), ringy((0, H + .026, 0), R * .70, .0021, 'y', 34)]; b.iron(add(L), .3, ('#a89468', '#6b5236'), .5); b.iron(add([lathe([(.0060, 0), (.0075, .003), (.0045, .008), (.0001, .010)], 14).move(0, H + .033, 0), ringy((0, H + .053, 0), .0110, .0030, 'z', 20)]), .2, c)
-    for m, *_ in b.parts[n0:]: m.rot('z', -90).rot('x', 38).move(-.058, .0510, 0); m.V[:, 1] = np.maximum(m.V[:, 1], .0004)
-    h = (.012, .0030, -.052); D = lambda u, v: (-.046 + .060 * u, .0055 + .0020 * np.sin(u * 3), -.050 - .034 * v); b.iron(add([tube([D(0, 0), D(1, 0), D(1, 1), D(0, 1), D(0, 0)], .0023, 7)] + [tube([D(0, v), D(1, v)], .0019, 6) for v in (.34, .67)] + [tube([D(.5, 0), D(.5, 1)], .0019, 6)]), .3, ('#a89468', '#6b5236'), .5)
-    f = grid(lambda u, v: (-.030 + u * .066 + 0 * v, .0070 + .012 * np.sin(u * 2.9) + np.abs(v - .5) * .006, -.006 * np.sin(u * 3) + (v - .5) * .019 * np.sin(np.clip(u * 1.06, 0, 1) * np.pi) ** .6), 20, 7); g = lambda m: m.rot('y', 24).move(-.006, .004, -.006); b.add(g(thick(f, .0010)), 'plain', '#f0cc3a', '#c49a20', (0, 0, .3), shine=.2); b.paint(g(tube(smooth_path(np.array([(-.040, .0075, .001), (-.010, .0165, -.004), (.034, .0095, -.002)]), 5), .0012, 5)), '#fbf2c4', ink=.3)
+    n0 = len(b.parts); R, H = .048, .078; c = ('#c09c58', '#7c5c30'); b.brass(pot(shell_of([(.045, 0), (.0525, .002), (.0530, .014), (.0510, .015)], .003), .0008, 3, 48), .12, c, shine=.5); door = lambda a: abs((a + np.pi / 2 + np.pi) % TAU - np.pi) < .60; L = []
+    for a in np.linspace(0, TAU, 10)[:-1] + np.pi / 2 + .35:
+        pr = [(R, .010), (R, H * .55), (R, H)] + [(R * np.cos(t) ** .9, H + np.sin(t) * .038) for t in np.radians((20, 40, 60, 78, 88))]; pr = pr[2:] if door(a) else pr; L.append(tube(smooth_path(np.array([(np.cos(a) * r, y, np.sin(a) * r) for r, y in pr]), 3), .0034, 8))
+    L += [ringy((0, H, 0), R + .0006, .0038, 'y', 44)]; G = ('#dcb870', '#8c6834'); b.brass(add(L), .06, G, shine=.7, ink=.7); b.brass(add([lathe([(.0070, 0), (.0085, .003), (.0050, .009), (.0001, .011)], 14).move(0, H + .035, 0), ringy((0, H + .058, 0), .0125, .0040, 'z', 20)]), .06, G, shine=.7)
+    for m, *_ in b.parts[n0:]: m.rot('z', -90).rot('x', 38).move(-.058, .0530, 0); m.V[:, 1] = np.maximum(m.V[:, 1], .0004)
+    D = lambda u, v: (-.046 + .060 * u, .0055 + .0020 * np.sin(u * 3), -.054 - .036 * v); b.brass(add([tube([D(0, 0), D(1, 0), D(1, 1), D(0, 1), D(0, 0)], .0034, 8)] + [tube([D(u, 0), D(u, 1)], .0028, 7) for u in (.34, .67)]), .06, G, shine=.7, ink=.7)
+    f = grid(lambda u, v: (-.030 + u * .066 + 0 * v, .0070 + .012 * np.sin(u * 2.9) + np.abs(v - .5) * .006, -.006 * np.sin(u * 3) + (v - .5) * .022 * np.sin(np.clip(u * 1.06, 0, 1) * np.pi) ** .6), 20, 7); g = lambda m: m.rot('y', 24).move(-.006, .004, -.006); b.add(g(thick(f, .0010)), 'plain', '#ffd93c', '#d4a820', (0, 0, .3), shine=.2); b.paint(g(tube(smooth_path(np.array([(-.040, .0075, .001), (-.010, .0165, -.004), (.034, .0095, -.002)]), 5), .0012, 5)), '#fffbd8', ink=.3)
 
 
 # ================================================================== leather
