@@ -84,7 +84,7 @@ def mood(S, T, u):
     L = T.lay['light']
     for i, k in enumerate(S.dim0): S.lamps[i]['k'] = k * (1 - (1 - L.get('dim', 1.0)) * u)
     for i, a, b in S.tune: S.lamps[i]['k'] = a + (b - a) * u
-    S.vig, S.focus, S.expo = .55 + (L['vig'] - .55) * u, tuple(A(L.get('focus0', (-.12, .08))) * (1 - u) + A(L['focus']) * u), L.get('expo0', 1.35) * (1 - u) + L['expo'] * u
+    S.vig, S.focus, S.expo = L.get('vig0', .55) + (L['vig'] - L.get('vig0', .55)) * u, tuple(A(L.get('focus0', (-.12, .08))) * (1 - u) + A(L['focus']) * u), L.get('expo0', 1.35) * (1 - u) + L['expo'] * u
     if 'amb' in L: S.amb0 = getattr(S, 'amb0', tuple(S.amb)); S.amb = tuple(A(S.amb0) * (1 - u) + A(L['amb']) * u)
 
 
