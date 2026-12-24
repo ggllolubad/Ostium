@@ -16,7 +16,7 @@ const ICE = ['#f1f8fa', '#c5d8e2', '#8ea9bb', '#557189', '#2a4059'], HOT = ['#8f
 function jotunThane() {
   const f = new SFig(Q.base(801, 1400, { grimeY: 1290, inkW: 2.4, inkHeavy: 5.6, wobble: 2.4 }), [520, GY], 1); Q.texturesB(f);
   const Pv = [440, 830], SN = [452, 420], EN = [404, 700], WN = [596, 868], SF = [716, 430], EF = [846, 640], WF = [900, 846], HN = [398, 850], KN = [520, 1066], AN = [396, 1286], HF_ = [548, 846], KF = [690, 1050], AF = [652, 1282];
-  const HC = [806, 332], hA = 0.1, HH = 226, HF = frame(HC, hA, HH), CL = [1010, 1300], GR = [628, 886];
+  const HC = [806, 332], hA = 0.1, HH = 226, HF = frame(HC, hA, HH), CL = [1010, 1300], GR = [622, 932];
   Q.humanJoints(f, { P: Pv, T: [470, 740], N: [672, 372], SN, EN, WN, SF, EF, WF, HN, KN, AN, HF: HF_, KF, AF });
   f.joint('club', WN, 'hand_n').joint('kilt', [450, 800], 'pelvis').joint('beard', HF([[0.12, 0.36]])[0], 'head').joint('chain', WF, 'hand_f');
   const Z = q => q.map(p => [p[0], p[1], 1]);
@@ -140,7 +140,7 @@ function jotunThane() {
   f.bone('upperarm_n'); f.stroke([[566, 384], [560, 470], [528, 560], [506, 626]], 13, '#101a28', { op: 0.7, taper: 'both' }); f.stroke([[336, 420], [330, 520], [322, 610], [314, 690], [322, 756]], 16, '#101a28', { op: 0.5, taper: 'both' }); f.line([[340, 420], [336, 520], [328, 610], [314, 690], [320, 756]], 4, INK); Q.icicles(f, [[322, 700], [340, 740]], 2, 40, 74); run([380, 660], 90);
   f.bone('forearm_n'); f.stroke([[512, 662], [552, 696], [600, 740], [636, 790]], 7, INK); f.stroke([[404, 700], [452, 672], [506, 664]], 13, '#0a0a0e', { op: 0.75, taper: 'both' }); for (const l of [[[420, 716], [470, 700], [520, 704]], [[398, 736], [436, 744], [476, 736]]]) f.stroke(l, 8, '#0a0a0e', { op: 0.5, taper: 'both' }); boil([560, 800], 2, 9); Q.icicles(f, [[372, 790], [420, 828]], 3, 26, 56); for (const [k, l] of [[60, 40], [20, 52], [-30, 34]]) run(add(add(lerp(EN, WN, 0.4), mul(nnA, k)), [0, 6]), l, 4.4);
   f.bone('forearm_n'); { const v = norm(sub(WN, EN)), n = [-v[1], v[0]], q = (x, y) => add(WN, add(mul(v, x), mul(n, y))); f.stroke([q(-24, -46), q(-14, 0), q(-22, 46)], 12, '#0a0a0e', { op: 0.75, taper: 'both' }); f.stroke([q(-40, -40), q(-32, 0), q(-38, 40)], 7, HOT[1], { op: 0.6, taper: 'both' }); }   // the wrist: two creases
-  f.bone('hand_n'); { const d = norm(sub(CL, GR)); fist(f, WN, GR, Math.atan2(d[1], d[0]), 134, Object.fromEntries([['b', 2], ['l', 1], ['h', 0], ['s', 3], ['d', 4]].map(([n, i]) => [n, mix(HOT[i], '#a58f80', [0.3, 0.3, 0.26, 0.16, 0.05][i])])), { lk: 4.6, over: (dd, G) => split2(f, G([[0.0, -0.7], [0.12, -0.44], [0.0, -0.2], [0.1, 0.0]]), 6, { glowOp: 0.25 }) }); }
+  f.bone('hand_n'); { const d = norm(sub(CL, GR)); require('./kit_fist').regrasp(f, [WN, [628, 886], 0.8253, 134, { lk: 4.6 }], WN, GR, Math.atan2(d[1], d[0]), 118, Object.fromEntries([['b', 2], ['l', 1], ['h', 0], ['s', 3], ['d', 4]].map(([n, i]) => [n, mix(HOT[i], '#a58f80', [0.3, 0.3, 0.26, 0.16, 0.05][i])])), { side: 'l', el: EN, name: 'jotun n', lo: 0.2, near: 0.5, lk: 4.2, over: (dd, G) => split2(f, G([[0.0, -0.7], [0.12, -0.44], [0.0, -0.2], [0.1, 0.0]]), 6, { glowOp: 0.25 }) }); }
 
   f.bone('root'); f.flat([[250, 1372], [420, 1362], [700, 1360], [960, 1366], [1070, 1376], [900, 1388], [560, 1392], [300, 1386]], '#141a26', { op: 0.42 });
   f.part([[470, 1372], [540, 1366], [640, 1370], [700, 1378], [600, 1386], [500, 1384]], { fill: '#8fb2c4', shadow: '#48687f', light: '#e9f4f6', shade: 0.4, maxShade: 4, inkW: 1.4, inkHeavy: 2, hatch: false, cast: false });   // what has run off him

@@ -7,6 +7,7 @@
 //   o.side 'l' | 'r': which hand it is AS THE PLAYER SEES IT (a foe faces left: near = l, far = r). Says so when ha disagrees.
 //   o.flip (default true): the figure is drawn facing right and turned over for the game. A script that draws as shown: false.
 //   o.el the elbow (or any point up the forearm): a wrist nearer to the haft than o.near (0.66 s) is moved back toward it.
+//   o.lo: how far (in s) the wrist must stand behind the haft at least, 0.28; less for a hand that lies slantwise on it (sabre, club, cane: haft nearly in line with the arm).
 //   o.thumb: 'over' (default: across the first finger, ending on the haft) | 'up' (along the haft) | false. o.nails colour | null. o.tuck: how far
 //   the fingers close, 1 a tight fist. o.wr: half the wrist's breadth in s. o.over(d, P) marks on the back or the heel. o.lk line scale.
 // Returns P(u, v): u along the haft toward the thumb, v from the wrist across it, in s.
@@ -49,7 +50,7 @@ function grasp(f, W, c, ha, s, C, o = {}) {
   if (o.out) { if (dot(o.out, v) < 0) v = mul(v, -1); } else if ((Math.abs(off) > 0.12 ? off : dot(fore, v)) < 0) v = mul(v, -1);   // wrist almost on the haft: the forearm says which way the hand looks
   if (o.side) { const left = (u[0] * v[1] - u[1] * v[0] < 0) !== palm !== (o.flip !== false); if (left !== (o.side === 'l')) console.warn(`grasp: ${who} is a ${left ? 'left' : 'right'} hand, not a ${o.side === 'l' ? 'left' : 'right'} one: turn ha by PI or change the view`); }
   const P = (a, b) => add(c, add(mul(u, a * s), mul(v, b * s))), PP = pts => pts.map(p => { const q = P(p[0], p[1]); return p[2] ? [...q, 1] : q; }), loc = p => { const d = sub(p, c); return [dot(d, u) / s, dot(d, v) / s]; };
-  const near = o.near ?? 0.66; let w = loc(W); { const b = o.el ? mul(fore, -1) : norm(sub(W, c)); let n = 0; while ((Math.hypot(w[0], w[1] + 0.12) < near || w[1] > -0.28) && n++ < 60) w = loc(add(P(w[0], w[1]), mul(b, s * 0.03))); }
+  const near = o.near ?? 0.66; let w = loc(W); { const b = o.el ? mul(fore, -1) : norm(sub(W, c)); let n = 0; while ((Math.hypot(w[0], w[1] + 0.12) < near || w[1] > -(o.lo ?? 0.28)) && n++ < 60) w = loc(add(P(w[0], w[1]), mul(b, s * 0.03))); }
   const Lk = x => Object.assign({ fill: C.b, shadow: C.s, light: C.l, shade: 0.2, maxShade: 4 * k, hatch: false, cast: false, inkW: 1.3 * sk, inkHeavy: 2.6 * sk, gritOp: 0.2, k: 0.9 }, x);
   const rl = (d, pts, m) => relief(f, d, E.bbox(pts), m, T5, { step: Math.max(1.4, s / 46), soft: s * 0.06, th: [0.92, 0.73, 0.43, 0.17], hatch: Math.max(5, s / 10), hw: 1.4 * sk, hl: s / 5, noise: 0.03 });
   const U = [0.375, 0.125, -0.125, -0.36], R = [0.135, 0.142, 0.135, 0.118], tk = o.tuck ?? 1, wr = o.wr || 0.29, nail = o.nails === null ? null : o.nails || mix(C.l, '#c8b898', 0.35);

@@ -46,7 +46,7 @@ function herald() {
   // ================= the far arm: comes round the front board, hand at the hip on a sealed roll
   K.bare([SF, EF, WF], [24, 20, 16, 16.5, 9.2], MF, ['upperarm_f', 'forearm_f'], { in: 1 }); K.burn([530, 392], 0.75, 70, 3.4, { bone: 'forearm_f', dep: 2 });
   f.bone('hand_f'); { const c = [622, 462], a = -1.15, R = frame(c, a, 1); gild([...R([[-64, -11], [58, -11]]).map(p => [...p, 1]), ...R([[58, 11], [-64, 11]]).map(p => [...p, 1])], [{ p: R([[-80, 0], [80, 0]]), r: [12, 12], h: 1 }], ['#f4ead0', '#cdbf9f', '#a0917a', '#665a56', '#332c33'], { wear: 0, fine: 2, laps: 0.4 }); { const e = R(ell([58, 0], 4.4, 11, 0, 14)); f.flat(e, '#e8dcc0', { stroke: INK, sw: 1.7 }); f.line(R([[58, -7], [60.5, -2], [58, 3], [56.4, 0], [58, -2.4]]), 1.3, '#5a4d4a'); }
-    for (const x of [-46, 30]) f.line(R([[x, -11.5], [x + 3, 0], [x, 11.5]]), 4, '#8e241b'); const s0 = R([[-46, 8]])[0]; f.line([s0, add(s0, [3, 16]), add(s0, [0, 30])], 3.6, '#8e241b'); f.part(ell(add(s0, [0, 36]), 10, 9.4, 0, 9).map((p, i) => add(p, [(i % 3) - 1, (i % 2) * 1.6])), { fill: '#8e241b', shadow: '#3d0e10', light: '#d0614c', shade: 0.4, maxShade: 4, inkW: 1.4, inkHeavy: 2.6, hatch: false, cast: false }); f.line([add(s0, [-4, 36]), add(s0, [0, 31]), add(s0, [4, 37]), add(s0, [0, 40])], 1.4, '#3d0e10'); fist(f, WF, c, a, 38, skinOf(MF)); }
+    for (const x of [-46, 30]) f.line(R([[x, -11.5], [x + 3, 0], [x, 11.5]]), 4, '#8e241b'); const s0 = R([[-46, 8]])[0]; f.line([s0, add(s0, [3, 16]), add(s0, [0, 30])], 3.6, '#8e241b'); f.part(ell(add(s0, [0, 36]), 10, 9.4, 0, 9).map((p, i) => add(p, [(i % 3) - 1, (i % 2) * 1.6])), { fill: '#8e241b', shadow: '#3d0e10', light: '#d0614c', shade: 0.4, maxShade: 4, inkW: 1.4, inkHeavy: 2.6, hatch: false, cast: false }); f.line([add(s0, [-4, 36]), add(s0, [0, 31]), add(s0, [4, 37]), add(s0, [0, 40])], 1.4, '#3d0e10'); require('./kit_fist').regrasp(f, [WF, c, a, 38], WF, c, a, 37, skinOf(MF), { side: 'r', view: 'palm', el: EF, name: 'herald f' }); }
 
   // ================= the front board: hangs from the shoulder over the lifted breast, belted, falls straight past the thigh
   f.bone('torso');
@@ -102,7 +102,7 @@ function herald() {
   // ================= the near arm, bare from the tabard's cap: upper arm down, forearm up to the tube
   K.bare([SN, EN, WN], [30, 24, 18.5, 19, 9.6], MARB, ['upperarm_n', 'forearm_n'], { ih: 3.4 }); K.burn([536, 330], -0.95, 90, 4.4, { bone: 'forearm_n', dep: 3 });
   f.bone('upperarm_n'); { const o = [[372, 300], [380, 272], [400, 258], [424, 262], [444, 282], [458, 312], [462, 336, 1], [444, 338], [428, 350, 1], [410, 340], [390, 346, 1], [376, 326]]; K.cloth(o, [{ p: [[404, 288], [424, 338]], r: [36, 36], h: 0.95 }], [[[[400, 272], [410, 300], [414, 338]], 6], [[[424, 276], [438, 304], [442, 334]], 6, -1]], ROBE, { ih: 3.6, open: p => p[1] < 284 && p[0] > 396 }); K.hemGilt([[377, 322], [391, 339], [410, 333], [428, 342], [444, 331], [459, 330]], 6.4); }
-  f.bone('hand_n'); fist(f, WN, gp, ta + Math.PI, 40, SKIN);
+  f.bone('hand_n'); require('./kit_fist').regrasp(f, [WN, gp, ta + Math.PI, 40], WN, gp, ta + Math.PI, 40, SKIN, { side: 'l', el: EN, name: 'herald n' });
 
   f.bone('root'); f.flat([[330, 792], [420, 785], [600, 785], [700, 792], [600, 801], [420, 801]], '#0f0c18', { op: 0.42 });
   return H.tidy(f);
