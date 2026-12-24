@@ -150,6 +150,11 @@ func refresh() -> void:
 	more = false
 	pages_n = 1
 	page_at = 0
+	for c in words.get_children():      # a card is printed over some frames: it goes when that is done
+		if c is CardLie:
+			c.reparent(self)
+			c.visible = false
+			c.create_tween().tween_callback(c.queue_free).set_delay(0.5)
 	super.refresh()
 	_settle(goods_now())
 	if u < 1.0:

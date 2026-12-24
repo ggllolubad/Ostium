@@ -356,9 +356,9 @@ func _do_scriptorium() -> void:
 	ok(count("slip") == 0 and _all().contains("Choose an entry"), "nothing chosen: a word of Lucan's, no slip")
 	ok(await _line(Data.ENEMIES[ks[0]].name) and _all().contains("met 2, slain 1") and _all().contains("Moves"), "an entry opens on the right-hand page")
 	ok(_all().contains("courses") and count("slip") == 1, "its courses are unknown: a slip offers a study")
-	ok(await press("slip") and int(d.ostia) == o - 40 and Abbey.codex_depth(ks[0]) == 3 and count("slip") == 0 and _all().contains("Courses:"), "the study is paid (40) and written out")
+	ok(await press("slip") and int(d.ostia) == o - int(Abbey.A.scriptorium.study) and Abbey.codex_depth(ks[0]) == 3 and count("slip") == 0 and _all().contains("Courses:"), "the study is paid (%d) and written out" % int(Abbey.A.scriptorium.study))
 	ok(await _line(Data.ENEMIES[ks[1]].name) and count("slip") == 0 and _all().contains("Courses:"), "one slain three times needs none")
-	d.ostia = 10
+	d.ostia = int(Abbey.A.scriptorium.study) - 1
 	d.codex.foes[ks[2]] = [1, 0]
 	P.refresh()
 	ok(await _line(Data.ENEMIES[ks[2]].name) and count("slip") == 1 and not await press("slip") and _all().contains("Moves seen") and _all().contains("Slay one"), "met but never slain: only the names of its moves; without ostia no study")
@@ -381,8 +381,8 @@ func _do_scriptorium() -> void:
 	var id: String = Tutor.data().order[0]
 	ok(await _line(Tutor.lesson_of(id).title) and count("slip") == 1, "a tip is read at length")
 	ok(await press("slip") and P.says_l.text.contains("play again"), "and will play again")
-	ok(await press_tip("no tip plays") and not Tutor.enabled(), "tips are turned off here")
-	ok(await press_tip("plays once") and Tutor.enabled(), "and on")
+	ok(await press_tip("no tip plays") and d.tutor_off, "tips are turned off here")
+	ok(await press_tip("plays once") and not d.tutor_off, "and on")
 	await press("tab:ledger")
 	var c: String = Unlocks.ledger("")[0]
 	ok(await _line(Data.CARDS[c].name) and P.words.find_children("*", "", true, false).any(func(x): return x is CardLie), "a deed of the Ledger shows its card lying on the page")
