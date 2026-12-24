@@ -282,8 +282,11 @@ func _letter() -> void:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(26, 6)))
 	p.add_child(UiStyle.label("%s   %s" % [k.to_upper(), {"a": "a handful", "b": "one ting", "c": "ting and settle"}[k]], 46, UiStyle.font_sc, UiStyle.RED_D))
-	p.position = Vector2(620, 880)
-	lay.add_child(p)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.position = Vector2(560, 868)
+	var at_ := Node2D.new()      # (a sheet hung on a layer itself is stretched over the stage: Stage._pin)
+	at_.add_child(p)
+	lay.add_child(at_)
 	root.add_child(lay)
 
 ## The stall bought out: eight things one after another, at a player's pace.
