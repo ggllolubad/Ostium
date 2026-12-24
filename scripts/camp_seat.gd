@@ -30,7 +30,9 @@ static func rig_of(h: Dictionary) -> String:
 	return "rest_" + id if BoneRig.has_rig("rest_" + id) else id
 
 ## `fire`: where the fire is from their place, stage px. room: the place's own light, 0..1.
-func setup(h: Dictionary, on_left: bool, fire: Vector2, room: Color) -> CampSeat:
+## lamp: it is a lantern that stands there: less of its light reaches them, and more of the room's.
+func setup(h: Dictionary, on_left: bool, fire: Vector2, room: Color, lamp := false) -> CampSeat:
+	_lamp = lamp
 	hero = h
 	left = on_left
 	key = rig_of(h)
@@ -58,7 +60,7 @@ func setup(h: Dictionary, on_left: bool, fire: Vector2, room: Color) -> CampSeat
 		rig_mat.set_shader_parameter("soft", 0.34)
 		rig_mat.set_shader_parameter("back_k", 1.0)
 		rig_mat.set_shader_parameter("light_height", 105.0 * _dpi)
-		rig_mat.set_shader_parameter("unit_ambient", 0.30)
+		rig_mat.set_shader_parameter("unit_ambient", 0.62 if lamp else 0.30)
 		var g := maxf(maxf(room.r, room.g), maxf(room.b, 0.001))
 		rig_mat.set_shader_parameter("ambient_col", Color(0.34, 0.38, 0.46).lerp(Color(room.r / g, room.g / g, room.b / g) * 0.5, 0.45))
 		var f := foot * k + Vector2(absf(fire.x), fire.y - 62.0) * _dpi
@@ -78,7 +80,7 @@ func setup(h: Dictionary, on_left: bool, fire: Vector2, room: Color) -> CampSeat
 	fig_mat.set_shader_parameter("aspect", sz.x / sz.y)
 	fig_mat.set_shader_parameter("stage_h", sz.y / _dpi)
 	fig_mat.set_shader_parameter("fire", (foot * k + Vector2(absf(fire.x), fire.y - 50.0) * _dpi) / sz)
-	fig_mat.set_shader_parameter("room", Vector3(_room.r, _room.g, _room.b) * 0.5)
+	fig_mat.set_shader_parameter("room", Vector3(_room.r, _room.g, _room.b) * (1.1 if lamp else 0.5))
 	pic.material = fig_mat
 	add_child(pic)
 	var ink: Array = j.get("ink", [0, 0, j.canvas[0], j.canvas[1]])
@@ -93,6 +95,7 @@ func setup(h: Dictionary, on_left: bool, fire: Vector2, room: Color) -> CampSeat
 	return self
 
 var _room := Color(0.7, 0.8, 0.9)
+var _lamp := false
 
 ## The fire burns this high.
 func light(p: float) -> void:
@@ -100,8 +103,8 @@ func light(p: float) -> void:
 		return
 	_was = p
 	if rig_mat != null:
-		rig_mat.set_shader_parameter("light_col", PackedVector4Array([Vector4(1.0, 0.60, 0.30, 3.3 * p), Vector4(_room.r, _room.g, _room.b, 0.16)]))
-	fig_mat.set_shader_parameter("power", p)
+		rig_mat.set_shader_parameter("light_col", PackedVector4Array([Vector4(1.0, 0.60, 0.30, (1.7 if _lamp else 3.3) * p), Vector4(_room.r, _room.g, _room.b, 0.75 if _lamp else 0.16)]))
+	fig_mat.set_shader_parameter("power", p * (0.62 if _lamp else 1.0))
 
 func dim(k: float, dur := 0.2) -> void:
 	create_tween().tween_method(func(v: float): fig_mat.set_shader_parameter("back", v), float(fig_mat.get_shader_parameter("back")) if fig_mat.get_shader_parameter("back") != null else 0.0, k, dur)

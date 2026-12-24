@@ -373,8 +373,8 @@ func way() -> void:
 	for i in rs.size():
 		put(rs[i], Vector2(424 + 38 * i, 752 + 8 * i), false, 1.05, -8.0 + 20.0 * i)
 	if gold > 0:
-		put("purse_open", Vector2(130, 868), false, 1.15).tint = Color(1.75, 1.6, 1.5)
-	var gl := _w("", Vector2(130, 930), 24, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, 220.0)
+		put("purse_open", Vector2(104, 884), false, 0.98).tint = Color(1.75, 1.6, 1.5)
+	var gl := _w("", Vector2(116, 930), 24, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, 220.0)
 	UiFeel.count(gl, "gold", gold, "%d gold")
 	_on("Leave the Camp", func(): ui._done_node(""))
 	_go(0.0)
@@ -455,8 +455,8 @@ func _to_fire(cb: Callable = Callable()) -> void:
 	ui.who = was
 
 func _purse_near() -> void:
-	put("purse_open", Vector2(150, 500), true, 1.0)
-	var gl := _w("", Vector2(150, 640), 26, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, 260.0)
+	put("purse_open", Vector2(1448, 520), true, 1.0)
+	var gl := _w("", Vector2(1448, 640), 26, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, 260.0)
 	UiFeel.count(gl, "gold", int(Run.r.gold), "%d gold")
 
 ## Linen, salts, splint: one hero at a time, whoever is picked at the foot.
@@ -477,7 +477,7 @@ func tend() -> void:
 	_head("Tend the Wounded", "%s:  %d of %d health,  %d stress%s" % [h.name, int(h.hp), most, int(h.stress), ",  " + ", ".join(hurt) if not hurt.is_empty() else ""])
 	_company_foot(func(i): sel = i; tend(), "Turn to them")
 	_purse_near()
-	var xs := [480.0, 812.0, 1144.0]
+	var xs := [458.0, 800.0, 1142.0]
 	var ids := ["medicine", "fl_salts", "splint"]
 	var names := ["Clean Linen", "Salts and Quiet", "Splint and Stitch"]
 	var need := [int(h.hp) < most, int(h.stress) > 0 or dread > 0, not h.injuries.is_empty()]
@@ -555,7 +555,7 @@ func forge() -> void:
 	for i in kinds.size():
 		var rn: String = kinds[i]
 		var x := 800.0 + (i - (kinds.size() - 1) / 2.0) * step
-		var t := put(rn, Vector2(x, 716), true, 1.0, [-6.0, 5.0, -3.0, 8.0][i % 4])
+		var t := put(rn, Vector2(x, 698), true, 1.0, [-6.0, 5.0, -3.0, 8.0][i % 4])
 		if rune == rn:
 			t.lift = 1.0
 			_ring(t)
@@ -563,8 +563,8 @@ func forge() -> void:
 		if rune == rn:
 			for c in b.mouse_exited.get_connections():
 				b.mouse_exited.disconnect(c.callable)
-		_w(String(Run.C.runes[rn].name).trim_prefix("Rune of ") + ("  ×%d" % held[rn] if held[rn] > 1 else ""), Vector2(x, 768), 21, UiStyle.font_sc, GILT if rune == rn else CREAM, HORIZONTAL_ALIGNMENT_CENTER, step - 6.0)
-		_w(String(Run.C.runes[rn].text).trim_suffix("."), Vector2(x, 794), 17, UiStyle.font_it, SOFT, HORIZONTAL_ALIGNMENT_CENTER, step + 10.0)
+		_w(String(Run.C.runes[rn].name).trim_prefix("Rune of ") + ("  ×%d" % held[rn] if held[rn] > 1 else ""), Vector2(x, 744), 21, UiStyle.font_sc, GILT if rune == rn else CREAM, HORIZONTAL_ALIGNMENT_CENTER, step - 6.0)
+		_w(String(Run.C.runes[rn].text).trim_suffix("."), Vector2(x, 770), 17, UiStyle.font_it, SOFT, HORIZONTAL_ALIGNMENT_CENTER, step + 10.0)
 	put("anvil", Vector2(1396, 712), true, 0.9).tint = Color(0.66, 0.66, 0.72)
 	_to_fire()
 	_go(1.0)

@@ -3,6 +3,7 @@ extends Node2D
 ## The camp fire: a ring of stones, logs and embers (tools/art/camp_set.py), flames that move (shaders/camp_flame), sparks, and the light it gives. `power` is how high it burns this moment (about 1);
 ## everything it lights reads it: the ground, the blanket, the company (scripts/camp_scene.gd). `level` is what it is told to burn at: 1 fed, .3 burnt low.
 ## Its place is the middle of the ring on the ground.
+## `lamp`: no fire but the company's lantern, set down in the middle: where they only stop between two rooms and look through their things (Cole, 2026-12-24). A steadier, smaller light.
 
 const DIR := "res://assets/art/camp/set/"
 const FLAME := preload("res://shaders/camp_flame.gdshader")
@@ -10,6 +11,7 @@ const TALL := Vector2(376, 408)       # the flames' sheet, stage px
 
 var power := 1.0
 var level := 1.0
+var lamp := false
 var still := false                     # Interface effects: Subtle. It burns, but hardly moves
 var _mats: Array = []
 var _t := 0.0
@@ -17,9 +19,16 @@ var _glow: Sprite2D
 var _halo: Sprite2D
 var _sparks: CPUParticles2D
 
-func setup(J: Dictionary) -> CampFire:
+func setup(J: Dictionary, lantern := false) -> CampFire:
 	still = not UiFeel.full()
 	_t = 40.0
+	lamp = lantern
+	if lamp:
+		_halo = _light(Vector2(0, -40), 620.0, Color(1.0, 0.62, 0.28, 0.15))
+		_ring(J, "lantern")
+		_glow = _light(Vector2(0, -38), 190.0, Color(1.0, 0.66, 0.26, 0.42))
+		_light(Vector2(0, -30), 62.0, Color(1.0, 0.86, 0.55, 0.55))      # the candle behind the horn
+		return self
 	_halo = _light(Vector2(0, -80), 900.0, Color(1.0, 0.50, 0.18, 0.15))
 	_ring(J, "hearth_back")
 	_sheet(0.0, Vector2(0, -8))
@@ -102,6 +111,8 @@ func burn() -> void:
 	if not still:
 		f = 0.045 * sin(_t * 2.1) + 0.040 * sin(_t * 5.3 + 1.7) + 0.030 * sin(_t * 11.7 + 0.6) * sin(_t * 1.3)
 		f -= 0.10 * pow(maxf(0.0, sin(_t * 0.61 + 2.0)), 18.0)
+		if lamp:
+			f *= 0.4
 	power = level * (1.0 + f)
 	for m in _mats:
 		m.set_shader_parameter("clock", _t)

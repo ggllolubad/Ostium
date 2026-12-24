@@ -75,6 +75,28 @@ func press(t: String) -> void:
 			return
 	print("no button ", t)
 
+## The same circle for the inventory (it is not built here: only the scene, the cloths and some gear): round the lantern in a fight room. world:lantern:party:n:room
+func circle(world: String, tag: String, room: String) -> void:
+	var c := CampScene.new()
+	c.lift = 85.0
+	m.run_ui.visible = false
+	m.run_ui.add_sibling(c)
+	c.pitch_lantern(room if room != "" else String(Data.WORLDS[world].rooms[2]))
+	c.sit(Run.living())
+	for i in Run.living().size():
+		c.spread(i)
+		var x := c.place_of(i).x
+		var k := 0
+		for s in Run.SLOTS:
+			var it: Dictionary = Run.r.heroes[i].gear[s]
+			if not it.is_empty():
+				c.put(it.id, Vector2(x + [-78, 80, -82, 84][k], [500, 498, 636, 636][k]))
+			k += 1
+	c.put("satchel", Vector2(800, 580), false, 1.3)
+	await wait(1.5)
+	await snap(world + "_" + tag + "_" + c.room)
+	c.queue_free()
+
 func shoot(c: String) -> void:
 	var f := c.split(":")
 	var state: String = f[1] if f.size() > 1 else "field"
@@ -82,6 +104,9 @@ func shoot(c: String) -> void:
 	if ui.camp != null:
 		ui.camp.leave()
 	await set_up(f[0], f[2] if f.size() > 2 else "")
+	if state.begins_with("lantern"):
+		await circle(f[0], state, "" if f.size() < 5 else f[4])
+		return
 	var field := state in ["field", "poor", "hone", "honehover", "honesure", "rest1", "lean1"]
 	var n: Dictionary = Run.node(Run.next_nodes()[0])
 	Run.move_to(Run.next_nodes()[0])

@@ -43,13 +43,14 @@ def rise(x, z):
 def rect(x0, z0, x1, z1): return A([(x0, z0), (x1, z0), (x1, z1), (x0, z1)], float)
 
 
-def blanket(S, Z1=Z1):
+def blanket(S, Z1=Z1, BX=BX):
+    wd = BX - 1.60
     lo, hi = ('#5a4635', '#3b2c20'), ('#4f1d18', '#32110f')
     S.add(tk.sheet(tk.ragged(rect(-BX, Z0, BX, Z1), .03, .012, 11), .002, .009, rise, .026, 5, .012), 'cloth', *lo, (0, 520, .3, .10), shine=.02)
     for s in (-1, 1):      # woven bands across both ends, dark threads beside them
-        for a, w, c in ((1.235, .070, hi), (1.125, .012, ('#26211f', '#161312')), (1.345, .012, ('#26211f', '#161312')), (1.045, .022, ('#7d6a48', '#544630'))):
+        for a, w, c in ((q_ + wd, w_, c_) for q_, w_, c_ in ((1.235, .070, hi), (1.125, .012, ('#26211f', '#161312')), (1.345, .012, ('#26211f', '#161312')), (1.045, .022, ('#7d6a48', '#544630')))):
             z = np.arange(Z0 + .010, Z1 - .006, .024); q = rng(int(a * 90) + 7 * s); n = lambda: np.cumsum(q.normal(size=len(z))) * .0007; S.add(tk.sheet(np.concatenate([np.stack([s * a - w + n(), z], 1), np.stack([s * a + w + n(), z], 1)[::-1]]), .0128, .0014, rise, .026, 6), 'cloth', *c, (0, 520, .3, .08), shine=.02, ink=.45)
-        L = [tk.sheet(A([(s * 1.235 - .034, z), (s * 1.235, z - .043), (s * 1.235 + .034, z), (s * 1.235, z + .043)]), .0185, .0010, rise, .02, 3) for z in np.arange(Z0 + .12, Z1 - .08, .152)]; S.add(add(L), 'cloth', '#94804f', '#665534', (0, 520, .3, .10), shine=.02, ink=.4)      # lozenges woven into the band
+        L = [tk.sheet(A([(s * (1.235 + wd) - .034, z), (s * (1.235 + wd), z - .043), (s * (1.235 + wd) + .034, z), (s * (1.235 + wd), z + .043)]), .0185, .0010, rise, .02, 3) for z in np.arange(Z0 + .12, Z1 - .08, .152)]; S.add(add(L), 'cloth', '#94804f', '#665534', (0, 520, .3, .10), shine=.02, ink=.4)      # lozenges woven into the band
         r = rng(40 + s); L = []      # its fringe: knotted cords, some gone
         for z in np.arange(Z0 + .03, Z1 - .02, .034):
             if r.random() < .07: continue
@@ -154,6 +155,28 @@ def satchel(b):
         mat, tone = str(n).split('|'); V = D['V%d' % i].astype(float); m = Mesh(V, D['F%d' % i], crease=.5); m.T = V.copy() * 1.2; kind = {'leather': 'leather', 'rope': 'straw', 'iron': 'iron'}[mat]; c = kit.tone(tone, 1.2, 1.1); b.add(m.one(), kind, c, kit.tone(c, .62), (0, 26, .4) if mat == 'iron' else (0, 0, 0), shine=.22, ink=.45 if mat == 'rope' else .9)
 
 
+class _As:
+    """what the rooms' props are built into, taken for a thing's parts"""
+    def __init__(s, b): s.b, s.glows = b, []
+    def add(s, *a, **k): s.b.add(*a, **k)
+    def lamp(s, *a, **k): pass
+
+
+@model('lantern', stands=True, turn=0)
+def lantern(b):
+    """their lantern, set down in the middle where no fire is lit (inv_B5). Its light is laid on in the game"""
+    import props; props.lantern(_As(b), (0, .150, 0), .335, k=0, s=.86, ry=16)
+    b.parts = [(m, 'emit', '#f29038', None, (1.05,), dict(shine=0, shadow=False, ink=.6)) if kind == 'glass' else (m, kind, c1, c2, p, k) for i, (m, kind, c1, c2, p, k) in enumerate(b.parts) if i != 2]      # 2: the chain it would hang from
+    c = turned([(.0001, -.040), (.020, -.040), (.020, .012), (.0001, .018)], 0, 16).rot('z', 90).move(0, .070, 0); b.wax(c, '#e8cf98')
+
+
+# everything the company can carry, seen from where the eye sits (for the inventory): far_<id>, lying a little propped up as in the approved picture
+CARRY = {'w_': .345, 'a_': .315, 't_': .262, 'r_': .115, 'rl_': .13, 'fl_': .125}
+def carried():
+    import gear, relics, relics_iron, relics_wild, relics_holy, relics_craft, supplies
+    return {'far_' + i: (800, 620, next(CARRY[p] for p in sorted(CARRY, key=len, reverse=True) if i.startswith(p)), -16) for i in kit.MODELS if i.startswith(tuple(CARRY))}
+
+
 def cut_out(S, px, win, spp=1.5):
     im = (np.clip(S.shot(px, win, spp=spp), 0, 1) * 255 + .5).astype(np.uint8); cov = np.asarray(S.g['oid']) >= 0; ink = np.asarray(S.inkA); al = np.where(cov, 1., ink)
     return np.dstack([np.where(cov[..., None], im, (render.INK * 255).astype(np.uint8)), (al * 255).astype(np.uint8)]).astype(np.uint8)
@@ -184,25 +207,27 @@ OVER = {'near_medicine': (480, 420, .30, 0), 'near_fl_salts': (806, 420, .20, 0)
 
 
 def one(id):
-    x, y, m, t = {**PLACES, **OVER}[id]; J = dict(camera=FAR, light=LIGHT) if id in PLACES else dict(camera=NEAR, light=LNEAR); im, sh, w = shoot.quiet(shoot.shoot, J, id if id in PLACES else id[5:], dict(at=[x, y], y=.016, m=m, tilt=t, ground=['plain', '#8a7a66', None, [0, 0, 0]]), 2.4 * PX / 2)
+    x, y, m, t = {**PLACES, **OVER, **(carried() if id.startswith('far_') else {})}[id]; J = dict(camera=FAR, light=LIGHT) if id in PLACES or id.startswith('far_') else dict(camera=NEAR, light=LNEAR); im, sh, w = shoot.quiet(shoot.shoot, J, id if id in PLACES else id.split('_', 1)[1], dict(at=[x, y], y=.016, m=m, tilt=t, ground=['plain', '#8a7a66', None, [0, 0, 0]]), 2.4 * PX / 2)
+    im, sh = (np.asarray(Image.fromarray(q).resize((q.shape[1] * 2 // 3, q.shape[0] * 2 // 3), Image.LANCZOS)) for q in (im, sh)) if id.startswith('far_') else (im, sh)
     save(im, id + '.webp', 92); Image.fromarray(sh, 'RGB').save(os.path.join(OUT, id + '_s.webp'), quality=88, method=5); print(id, w['w'], flush=True); return id, dict({k: w[k] for k in ('o', 'w', 'so', 'sw')}, at=[x, y])
 
 
 def flat(job):
     k, view, x = job; cam, L = (FAR, LIGHT) if view == 'far' else (NEAR, LNEAR); win = (-400, -126, 2000, 1210) if view == 'far' else (-400, -126, 2000, 1126); S = scene(cam, L)
-    if k == 'blanket': blanket(S, Z1 if view == 'far' else 3.74); name = 'blanket_' + view
+    if k == 'blanket': blanket(S, Z1 if view == 'far' else 3.74, x or BX); name = 'blanket_' + ('wide' if x else view)
     else: cloth(S, view, x); name = 'cloth_' + (str(SEATS.index(x)) if view == 'far' else 'near'); win = (x - 240, 500, x + 240, 860) if view == 'far' else win
     p, r = crop(cut_out(S, PX, win), win, PX); save(p, name + '.webp'); print(name, r, flush=True); return name, r
 
 
 def ring(part):
-    J = dict(camera=FAR, light=dict(LIGHT, lamps=[[[0, .24, 4.02], '#ff9040', .75, .12, 2.2], [[0, 1.6, 3.4], '#ffb070', .9, .2, .5], [[0, 1.7, .3], '#ffd0a0', .30, .15, .3]])); c = tc.Cam(**FAR).stage(A(FIRE)); im, sh, w = shoot.quiet(shoot.shoot, J, 'hearth_' + part, dict(at=[float(c[0]), float(c[1])], y=0.0, m=.84, ground=['plain', '#8a7a66', None, [0, 0, 0]]), 2.4 * PX / 2)
-    save(im, f'hearth_{part}.webp', 92); Image.fromarray(sh, 'RGB').save(os.path.join(OUT, f'hearth_{part}_s.webp'), quality=88, method=5); print(part, w, flush=True); return 'hearth_' + part, dict({k: w[k] for k in ('o', 'w', 'so', 'sw')}, at=[round(float(v), 2) for v in c])
+    name = part if part == 'lantern' else 'hearth_' + part; wide = .44 if part == 'lantern' else .84
+    J = dict(camera=FAR, light=dict(LIGHT, lamps=[[[0, .24, 4.02], '#ff9040', .75, .12, 2.2], [[0, 1.6, 3.4], '#ffb070', .9, .2, .5], [[0, 1.7, .3], '#ffd0a0', .30, .15, .3]])); c = tc.Cam(**FAR).stage(A(FIRE)); im, sh, w = shoot.quiet(shoot.shoot, J, name, dict(at=[float(c[0]), float(c[1])], y=0.0, m=wide, ground=['plain', '#8a7a66', None, [0, 0, 0]]), 2.4 * PX / 2)
+    save(im, name + '.webp', 92); Image.fromarray(sh, 'RGB').save(os.path.join(OUT, name + '_s.webp'), quality=88, method=5); print(part, w, flush=True); return name, dict({k: w[k] for k in ('o', 'w', 'so', 'sw')}, at=[round(float(v), 2) for v in c])
 
 
 if __name__ == '__main__':
-    f = os.path.join(OUT, 'set.json'); T = json.load(open(f)) if os.path.exists(f) else {}; T.update(far=FAR, near=NEAR, fire=FIRE); want = ARGS or ['blanket', 'hearth', 'cloths', 'things']; n = int(os.environ.get('JOBS', '1'))
-    flats = ([('blanket', v, 0) for v in ('far', 'near')] if 'blanket' in want else []) + ([('cloth', 'far', x) for x in SEATS] + [('cloth', 'near', 0)] if 'cloths' in want else []); ids = [i for i in (*PLACES, *OVER) if i in want or 'things' in want]
+    f = os.path.join(OUT, 'set.json'); T = json.load(open(f)) if os.path.exists(f) else {}; T.update(far=FAR, near=NEAR, fire=FIRE); want = ARGS or ['blanket', 'hearth', 'lantern', 'cloths', 'things', 'carried']; n = int(os.environ.get('JOBS', '1'))
+    flats = ([('blanket', v, x) for v, x in (('far', 0), ('near', 0), ('far', 2.14))] if 'blanket' in want else []) + ([('cloth', 'far', x) for x in SEATS] + [('cloth', 'near', 0)] if 'cloths' in want else []); ids = [i for i in (*PLACES, *OVER) if i in want or 'things' in want] + (sorted(i for i in carried() if 'carried' in want or i in want) if any(i.startswith(('far_', 'carried')) for i in want) else [])
     with get_context('fork').Pool(n) as p:
-        T.update(dict(p.map(flat, flats, 1))); T.update(dict(p.map(ring, ['back', 'front'] if 'hearth' in want else [], 1))); T.update(dict(p.map(one, ids, 1)))
+        T.update(dict(p.map(flat, flats, 1))); T.update(dict(p.map(ring, (['back', 'front'] if 'hearth' in want else []) + (['lantern'] if 'lantern' in want else []), 1))); T.update(dict(p.map(one, ids, 1)))
     json.dump(T, open(f, 'w'), separators=(',', ':'), sort_keys=True)

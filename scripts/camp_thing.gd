@@ -18,7 +18,7 @@ var _pos := Vector2.ZERO
 var _tw: Tween
 
 static func known(which: String, near: bool) -> bool:
-	return CampScene.table().has(which) if not near else (CampScene.table().has("near_" + which) or SpoilsThing.known(which))
+	return (CampScene.table().has(which) or CampScene.table().has("far_" + which)) if not near else (CampScene.table().has("near_" + which) or SpoilsThing.known(which))
 
 func lay(which: String, near: bool, place: Vector3, eye: TableSet.Cam, size_k: float, turn: float, shadows: Node2D) -> CampThing:
 	id = which
@@ -31,7 +31,10 @@ func lay(which: String, near: bool, place: Vector3, eye: TableSet.Cam, size_k: f
 	var T := CampScene.table()
 	var d: Dictionary = {}
 	var p := ""
-	if T.has(("near_" if near else "") + which):
+	if not near and not T.has(which) and T.has("far_" + which):          # the company's own gear, as the eye at the fire sees it
+		p = CampScene.DIR + "far_" + which
+		d = T["far_" + which]
+	elif T.has(("near_" if near else "") + which):
 		p = CampScene.DIR + ("near_" if near else "") + which
 		d = T[("near_" if near else "") + which]
 	elif SpoilsThing.known(which):

@@ -9,7 +9,10 @@ extends Control
 ##     c.sit(Run.living())                      # who sits where; c.seats[i], c.place_of(i): the stage px where hero i sits
 ##     c.spread(0)                              # hero 0's own cloth before them, in their colour
 ##     c.put("w_coffin_nail", Vector2(500, 600))    # a thing on the ground there, seen from where the eye sits; c.put(id, at, true): for the view from above
-##     await c.lean(1.0)                        # the eye leans over the blanket (0.6 s); lean(0.0): back to the fire
+##     c.lean(1.0, then)                        # the eye leans over the blanket (0.6 s), then `then` is called; lean(0.0): back to the fire
+## Between two rooms no fire burns: their lantern stands in the middle, in the room's own light (Cole, 2026-12-24, inv_B5):
+##     c.lift = 85.0                            # before pitch: the whole view lies this much higher, for more room below (the inventory's own layout)
+##     c.pitch_lantern("belfry")                # any fight room: its own pictures and its measured light (data/rooms/<room>_stage.json)
 ## Metres: x right, y up, z away; the fire burns at set.json's "fire". Two eyes: `far` and `near`; `eye` is where it is now. Everything lies at its place in metres and is laid anew for each eye.
 
 const DIR := "res://assets/art/camp/set/"
@@ -34,6 +37,11 @@ const CLOTH := {"bulwark": Color("4c5a7c"), "duelist": Color("7a2c2a"), "element
 	"vessel": Color("a5987a"), "billman": Color("7a4a26"), "pursuivant": Color("363f52")}
 
 static var _table := {}
+
+var lift := 0.0                         # how much higher everything lies than it is drawn (the inventory: 85), stage px
+var lamp := false                       # a lantern, not a fire
+var room_light := Color(0.5, 0.5, 0.5)  # the place's own light on a white card
+var wide := false                       # the wide mat, from edge to edge of the stage
 
 var far := TableSet.Cam.new()
 var near := TableSet.Cam.new()
@@ -71,19 +79,90 @@ static func there(r: String) -> bool:
 
 # ================================================================== the place
 func pitch(r: String) -> void:
+	_begin(r)
+	J = Lighting._json(PLACES + r + "/place.json")
+	var a: Array = J.get("amb", [0.5, 0.5, 0.5])
+	room_light = Color(a[0], a[1], a[2])
+	var g := maxf(maxf(a[0], a[1]), maxf(a[2], 0.01))
+	tone = Color.WHITE.lerp(Color(a[0] / g, a[1] / g, a[2] / g), 0.30)
+	_fire_map = load(PLACES + r + "/fire.png")
+	var gr: Array = J.get("rect", [-400, -125, 2400, 1335])
+	_whole = Rect2(gr[0], gr[1], gr[2], gr[3])
+	_flat(ground, load(PLACES + r + "/ground.webp"), _whole, far, _whole, false)
+	_furnish()
+
+## Any fight room as it is in the fights, and the company's lantern set down in it.
+func pitch_lantern(r: String) -> void:
+	lamp = true
+	wide = table().has("blanket_wide")
+	_begin(r)
+	room_light = measured(r)
+	var g := maxf(maxf(room_light.r, room_light.g), maxf(room_light.b, 0.01))
+	var hue := Color(room_light.r / g, room_light.g / g, room_light.b / g)
+	tone = Color(0.86, 1.02, 1.24) * hue.lerp(Color.WHITE, 0.45) * clampf(0.62 + 0.45 * g, 0.66, 0.98)
+	tone.a = 1.0
+	_whole = Rect2(-400, -125, 2400, 1335)
+	# the painting, its foot where the fighters stand under the company's own places; at the sides it goes on turned over, for a wide window
+	const Z := 1.10
+	var w := 1480.0 * Z
+	for l in [["low", 468.0, 156.0], ["far", 0.0, 480.0], ["mid", 0.0, 480.0]]:
+		var p := "res://assets/art/rooms/%s_%s.webp" % [r, l[0]]
+		if not ResourceLoader.exists(p):
+			continue
+		for side in [-1, 1, 0]:
+			var m := _flat(ground, load(p), Rect2(800.0 - w * 0.5 + side * (w - 1.0), 457.0 - 446.0 * Z + l[1] * Z, w, l[2] * Z), far, _whole, false, side != 0)
+			m.modulate = Color(0.80, 0.80, 0.82) if side == 0 else Color(0.42, 0.42, 0.44)
+	_furnish()
+	_pool()
+
+## The room's light where the company sits, as it was measured for the fighters.
+static func measured(r: String) -> Color:
+	var d: Dictionary = Lighting._json("res://data/rooms/%s_stage.json" % r)
+	if not d.has("tex"):
+		return Color(0.5, 0.52, 0.56)
+	var t := StageLight._half(d.tex)
+	if t == null:
+		return Color(0.5, 0.52, 0.56)
+	var im := t.get_image()
+	var c := Color(0, 0, 0)
+	var n := 0.0
+	for tile in [0, 1, 2, 4]:                 # from the right, the left, above and before them
+		for k in 6:
+			c += im.get_pixel(int((0.15 + 0.14 * k) * im.get_width()), int((tile + 0.7) * im.get_height() / 8.0))
+			n += 1.0
+	return Color(c.r / n, c.g / n, c.b / n)
+
+## The ground close to the lantern is lit by it, and the room falls away into its own dark.
+func _pool() -> void:
+	for q in [[Vector2(800, 452), Vector2(980, 330), Color(1.0, 0.62, 0.28, 0.30), true], [Vector2(-60, 560), Vector2(900, 900), Color(0.02, 0.02, 0.03, 0.72), false], [Vector2(1660, 560), Vector2(900, 900), Color(0.02, 0.02, 0.03, 0.72), false]]:
+		var t := TextureRect.new()
+		t.texture = load("res://assets/art/ui/shop/light.png")
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.size = q[1]
+		t.position = q[0] - q[1] * 0.5 - Vector2(0, lift)
+		t.self_modulate = q[2]
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		t.set_meta("no_flair", true)
+		if q[3]:
+			var m := CanvasItemMaterial.new()
+			m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+			t.material = m
+		ground.add_child(t)
+
+var _whole := Rect2()
+
+func _begin(r: String) -> void:
 	room = r
 	size = Vector2(1600, 1000)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var T := table()
 	far.read(T.far)
 	near.read(T.near)
-	eye = far
+	_sit = TableSet.Cam.new()
+	_sit.read(T.far)
+	_sit.hz -= lift
+	eye = _sit
 	fire_at = Vector3(T.fire[0], T.fire[1], T.fire[2])
-	J = Lighting._json(PLACES + r + "/place.json")
-	var a: Array = J.get("amb", [0.5, 0.5, 0.5])
-	var g := maxf(maxf(a[0], a[1]), maxf(a[2], 0.01))
-	tone = Color.WHITE.lerp(Color(a[0] / g, a[1] / g, a[2] / g), 0.30)
-	_fire_map = load(PLACES + r + "/fire.png")
 	var dark := ColorRect.new()
 	dark.color = Color(0.02, 0.018, 0.02)
 	dark.size = size
@@ -101,26 +180,32 @@ func pitch(r: String) -> void:
 	above = get_child(6)
 	things.y_sort_enabled = true
 	folk.y_sort_enabled = true
-	var gr: Array = J.get("rect", [-400, -125, 2400, 1335])
-	var whole := Rect2(gr[0], gr[1], gr[2], gr[3])
-	_flat(ground, load(PLACES + r + "/ground.webp"), whole, far, whole, false)
-	_soft_shadow()
-	for v in ["blanket_far", "blanket_near"]:
+
+var _sit := TableSet.Cam.new()          # the eye at the fire: `far`, or the same a little lower in the picture (lift)
+var _mats: Array = []                   # the blanket's two pictures
+
+## The mat and what burns in the middle.
+func _furnish() -> void:
+	var T := table()
+	var mat := "blanket_wide" if wide else "blanket_far"
+	_soft_shadow(mat)
+	for v in [mat, "blanket_near"]:
 		if T.has(v):
 			var b: Array = T[v]
-			_flat(blanket, load(DIR + v + ".webp"), Rect2(b[0], b[1], b[2], b[3]), far if v == "blanket_far" else near, whole, true)
+			_mats.append(_flat(blanket, load(DIR + v + ".webp"), Rect2(b[0], b[1], b[2], b[3]), near if v == "blanket_near" else far, _whole, true))
 	fire = CampFire.new()
 	folk.add_child(fire)
-	fire.setup(T)
+	fire.setup(T, lamp)
 	see(0.0)
 
-func _flat(on: Node2D, tex: Texture2D, r: Rect2, c: TableSet.Cam, whole: Rect2, lit: bool) -> MeshInstance2D:
+func _flat(on: Node2D, tex: Texture2D, r: Rect2, c: TableSet.Cam, whole: Rect2, lit: bool, over := false) -> MeshInstance2D:
 	var m := MeshInstance2D.new()
 	m.texture = tex
 	m.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	var s := ShaderMaterial.new()
 	s.shader = GROUND
-	s.set_shader_parameter("fire_map", _fire_map)
+	if _fire_map != null:
+		s.set_shader_parameter("fire_map", _fire_map)
 	s.set_shader_parameter("share", Vector4((r.position.x - whole.position.x) / whole.size.x, (r.position.y - whole.position.y) / whole.size.y, r.size.x / whole.size.x, r.size.y / whole.size.y) if c == far else Vector4(0.5, 0.62, 0.0, 0.0))
 	s.set_shader_parameter("tone", Vector3(tone.r, tone.g, tone.b) if lit else Vector3.ONE)
 	m.material = s
@@ -134,7 +219,7 @@ func _flat(on: Node2D, tex: Texture2D, r: Rect2, c: TableSet.Cam, whole: Rect2, 
 		for x in nx + 1:
 			var q := Vector2(float(x) / nx, float(y) / ny)
 			P.append(place(r.position + q * r.size, c))
-			U.append(q)
+			U.append(Vector2(1.0 - q.x, q.y) if over else q)
 			if x < nx and y < ny:
 				var k := y * (nx + 1) + x
 				I.append_array([k, k + 1, k + nx + 1, k + 1, k + nx + 2, k + nx + 1])
@@ -152,14 +237,14 @@ func place(s: Vector2, c: TableSet.Cam = null) -> Vector3:
 	return c.eye + d * ((WALL - c.eye.z) / maxf(d.z, 0.01))
 
 ## The blanket's own soft shadow on the ground round it.
-func _soft_shadow() -> void:
-	if not table().has("blanket_far"):
+func _soft_shadow(mat: String) -> void:
+	if not table().has(mat):
 		return
-	var b: Array = table().blanket_far
+	var b: Array = table()[mat]
 	var t := TextureRect.new()
 	t.texture = load("res://assets/art/ui/shop/light.png")
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	t.position = Vector2(b[0] - 60.0, b[1] - 60.0)
+	t.position = Vector2(b[0] - 60.0, b[1] - 60.0 - lift)
 	t.size = Vector2(b[2] + 120.0, b[3] + 160.0)
 	t.self_modulate = Color(0.015, 0.012, 0.015, 0.55)
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -179,7 +264,7 @@ func sit(hs: Array) -> void:
 		var s := CampSeat.new()
 		folk.add_child(s)
 		var f := far.see(fire_at)
-		s.setup(hs[i], spots[i] < 2, f - at, Color(J.get("amb", [0.5, 0.5, 0.5])[0], J.get("amb", [0.5, 0.5, 0.5])[1], J.get("amb", [0.5, 0.5, 0.5])[2]))
+		s.setup(hs[i], spots[i] < 2, f - at, room_light, lamp)
 		s.set_meta("at", place(at))
 		s.position = at
 		seats.append(s)
@@ -219,7 +304,7 @@ static func _orders(a: Array) -> Array:
 	return out
 
 func place_of(i: int) -> Vector2:
-	return SEATS[spots[i]]
+	return SEATS[spots[i]] - Vector2(0, lift)
 
 ## The hero's own cloth before them, in their calling's colour; `over`: the one the eye leans over (cloth_near).
 func spread(i: int, over := false) -> void:
@@ -228,8 +313,7 @@ func spread(i: int, over := false) -> void:
 	if not table().has(id):
 		return
 	var b: Array = table()[id]
-	var gr: Array = J.get("rect", [-400, -125, 2400, 1335])
-	var m := _flat(blanket, load(DIR + id + ".webp"), Rect2(b[0], b[1], b[2], b[3]), near if over else far, Rect2(gr[0], gr[1], gr[2], gr[3]), true)
+	var m := _flat(blanket, load(DIR + id + ".webp"), Rect2(b[0], b[1], b[2], b[3]), near if over else far, _whole, true)
 	var c: Color = CLOTH.get(String(seats[i].hero.key), Color("6a5c48"))
 	m.self_modulate = Color(c.r * 1.55, c.g * 1.55, c.b * 1.55)
 	m.set_meta("over", over)
@@ -250,7 +334,7 @@ func clear_cloth(id := "") -> void:
 func put(id: String, at: Vector2, over := false, k := 1.0, turn := 0.0) -> CampThing:
 	var t := CampThing.new()
 	(above if over else things).add_child(t)
-	t.lay(id, over, place(at, near if over else far), near if over else far, k, turn, shadows)
+	t.lay(id, over, place(at if over else at + Vector2(0, lift), near if over else far), near if over else far, k, turn, shadows)
 	t.set_meta("over", over)
 	laid.append(t)
 	t.see(eye)
@@ -270,7 +354,7 @@ func take_all(over: bool) -> void:
 ## Everything as it is seen from `v` of the way between the fire's side and over the blanket.
 func see(v: float) -> void:
 	u = v
-	eye = far if v <= 0.0 else (near if v >= 1.0 else TableSet.Cam.mix(far, near, v))
+	eye = _sit if v <= 0.0 else (near if v >= 1.0 else TableSet.Cam.mix(_sit, near, v))
 	for f in _flats:
 		var V := PackedVector2Array()
 		for p in f[1]:
@@ -283,10 +367,10 @@ func see(v: float) -> void:
 		var m := ArrayMesh.new()
 		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
 		f[0].mesh = m
-	if _flats.size() > 2:                 # the blanket's two pictures pass into one another on the way
-		_flats[2][0].modulate.a = smoothstep(0.30, 0.72, v)
-		_flats[2][0].visible = v > 0.30
-		_flats[1][0].visible = v < 0.99
+	if _mats.size() > 1:                  # the blanket's two pictures pass into one another on the way
+		_mats[1].modulate.a = smoothstep(0.30, 0.72, v)
+		_mats[1].visible = v > 0.30
+		_mats[0].visible = v < 0.99
 	for k in cloths:
 		cloths[k].modulate.a = smoothstep(0.55, 0.95, v) if cloths[k].get_meta("over") else 1.0 - smoothstep(0.05, 0.5, v)
 	var sh := ground.get_node_or_null("shade") as CanvasItem
