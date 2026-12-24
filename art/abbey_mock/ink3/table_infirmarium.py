@@ -17,6 +17,7 @@ SWAP = .68; NO_SHADOW = True; BLOOD = '#3a100c'
 def build(over=True, things=True, down=1.0):
     S = ts.room_scene(sys.modules[__name__], T, over)
     drop(S, .75, 1.42, -.1, .95, 2.8, 3.4); drop(S, -1.4, -.75, -.1, .25, 3.4, 4.05); drop(S, -.5, .5, .75, .95, 3.2, 3.8); drop(S, .1, .75, 1.6, 3.4, 3.2, 4.0); drop(S, -1.6, 1.7, 2.2, 3.3, 1.6, 4.15); drop(S, -1.35, 1.35, -.1, .03, 2.3, 4.6)      # stool, basin and lantern where the table goes, the herbs in the camera's way, rushes under it
+    drop(S, -.62, .62, 3.1, 4.5, RM.RZ - .3, RM.RZ + .3)      # the round window: from this door only two blue slivers of it show between the beams, a pair of eyes
     away = lambda p: (abs(p[0] - 1.2) < .3 and abs(p[2] - 3.06) < .3) or (abs(p[0] - .42) < .15 and abs(p[2] - 3.62) < .2); S.glows = [g for g in S.glows if not away(g[0])]; S.lamps = [l for l in S.lamps if not away(l['p'])]
     ts.lamps(S, sys.modules[__name__], T); S.stains += [(-.3, TOP, 2.75, .34, .5, '#17100b'), (.75, TOP, 2.9, .30, .4, '#17100b'), (.95, TOP, 3.55, .16, .42, BLOOD), (1.02, TOP, 3.62, .07, .7, BLOOD), (-.55, TOP, 3.92, .14, .42, BLOOD), (.42, TOP, 4.0, .10, .5, BLOOD), (-1.12, TOP, 2.66, .13, .35, BLOOD), (.18, TOP, 2.56, .07, .5, BLOOD), (.24, TOP, 2.52, .03, .6, BLOOD)]
     board(S); cloths(S); sheet(S); pegs(S); odds(S)
@@ -110,13 +111,13 @@ def odds(S):
     ST = ('iron', '#9aa0ac', '#5c5e68', (-.4, 5, .3)); ir = lambda m: S.add(m, *ST, shine=1.0, gloss=18); lea = lambda m: S.add(m, 'leather', '#40281b', '#281710', shine=.2)
     # the saw, a bow of iron with its blade; two hooks and a probe; the forceps; the cautery with its burnt end
     bl = [(-.10 + .20 * i / 26, -.0105 - .0040 * (i % 2)) for i in range(27)]; ir(pl(plate(bl + [(.10, .0030), (-.10, .0030)], .0014, .0004).rot('x', 90), x + 150, y + 42, 5)); ir(pl(tube(smooth_path([(-.103, 0, 0), (-.106, .002, .034), (-.090, .003, .046), (.086, .003, .046), (.104, .002, .034), (.102, 0, 0)], 5), .0036, 7), x + 150, y + 42, 5)); pr.wood(S, pl(lathe([(.0001, 0), (.010, .002), (.0125, .018), (.0105, .038), (.0135, .060), (.011, .074), (.0001, .076)], 16).rot('z', -90).move(.104, 0, .002), x + 150, y + 42, 5), ('#6b4529', '#432a18'), 2., shine=.3)
-    for i, (dy, l) in enumerate(((84, .110), (104, .122), (124, .102))): ir(pl(tube(smooth_path([(-l, 0, 0), (l * .7, 0, 0), (l * .94, .002, .004 if i < 2 else 0), (l * 1.0, .003, .014 if i < 2 else 0)] + ([(l * .93, .003, .019)] if i < 2 else []), 5), np.linspace(.0040, .0016, 21 if i < 2 else 16), 7), x + 128 + 5 * i, y + dy, (2, -1.5, 3)[i])); ir(pl(add([ball(.0056, .0040, .0056, 9).move(-l + .010 * q, 0, 0) for q in range(3)]), x + 128 + 5 * i, y + dy, (2, -1.5, 3)[i]))
-    for s in (-1, 1): ir(pl(tube(smooth_path([(-.078, 0, s * .013), (-.040, 0, s * .010), (.010, .001 * s, s * .002), (.030, .001 * s, -s * .005), (.062, 0, -s * .004), (.074, 0, -s * .001)], 6), .0037, 7), x + 120, y + 160, -3)); ir(pl(tube([(-.078 - .012 * np.cos(a), 0, s * (.013 + 0) + .010 * np.sin(a) + s * .008) for a in np.linspace(0, 6.283, 17)[:-1]], .0031, 6, closed=True), x + 120, y + 160, -3))
+    for i, (dy, l) in enumerate(((84, .110), (104, .122), (124, .102))): ir(pl(tube(smooth_path([(-l, 0, 0), (l * .7, 0, 0), (l * .94, .002, .004 if i < 2 else 0), (l * 1.0, .003, .014 if i < 2 else 0)] + ([(l * .93, .003, .019)] if i < 2 else []), 5), np.linspace(.0040, .0016, 21 if i < 2 else 16), 7), x + 128 + 5 * i, y + dy, (9, -7, 5)[i])); ir(pl(add([ball(.0056, .0040, .0056, 9).move(-l + .010 * q, 0, 0) for q in range(3)]), x + 128 + 5 * i, y + dy, (9, -7, 5)[i]))
+    for s in (-1, 1): ir(pl(tube(smooth_path([(-.078, 0, s * .013), (-.040, 0, s * .010), (.010, .001 * s, s * .002), (.030, .001 * s, -s * .005), (.062, 0, -s * .004), (.074, 0, -s * .001)], 6), .0037, 7), x + 120, y + 160, -9)); ir(pl(tube([(-.078 - .012 * np.cos(a), 0, s * (.013 + 0) + .010 * np.sin(a) + s * .008) for a in np.linspace(0, 6.283, 17)[:-1]], .0031, 6, closed=True), x + 120, y + 160, -9))
     ir(pl(ball(.0052, .0044, .0052, 9), x + 125, y + 160, 0)); ir(pl(tube([(-.055, 0, 0), (.040, 0, 0)], .0044, 8), x + 290, y + 150, 62)); S.add(pl(rbox(.030, .009, .017, .003).move(.052, 0, 0), x + 290, y + 150, 62), 'iron', '#3a3c46', '#6a3420', (.35, 6, .3), shine=.5); pr.wood(S, pl(lathe([(.0001, 0), (.010, .002), (.0115, .03), (.0095, .055), (.0001, .057)], 14).rot('z', 90).move(-.050, 0, 0), x + 290, y + 150, 62), ('#6b4529', '#432a18'), 2., shine=.3)
-    for sx in (x + 70, x + 196):       # the bands that hold them
-        a, b_ = P((sx, y + 74), (sx + 3, y + 178)); lea(tk.sheet(tk.ragged([(a[0] - .009, a[1]), (a[0] + .009, a[1]), (b_[0] + .009, b_[1]), (b_[0] - .009, b_[1])], .012, .0006, 3), TOP + .0150, .0030, lambda u, v: .0012 * np.sin(v * 260), .008, 3))
+    for sx, sl in ((x + 78, -9), (x + 188, 7)):       # the bands that hold them
+        a, b_ = P((sx, y + 72), (sx + sl, y + 180)); lea(tk.sheet(tk.ragged([(a[0] - .009, a[1]), (a[0] + .009, a[1]), (b_[0] + .009, b_[1]), (b_[0] - .009, b_[1])], .012, .0006, 3), TOP + .0150, .0030, lambda u, v: .0012 * np.sin(v * 260), .008, 3))
     # her basin of vinegar and water, a rag over its rim; the daybook is a gathering of rough leaves
-    c = at(1282, 196); m = lathe([(.0001, .004), (.060, .004), (.092, .020), (.112, .046), (.118, .048), (.116, .040), (.096, .014), (.064, 0), (.0001, 0)], 48, wear=.0014, seed=6); S.add(m.move(c[0], TOP + .001, c[1]), 'brass', '#7e828a', '#4a4c54', (.12,), shine=.7, gloss=14); S.add(lathe([(.0001, .030), (.098, .030)], 40, cap=False).move(c[0], TOP + .001, c[1]), 'water', '#5a2a22', '#33140f', shine=1.0, gloss=30, ink=.5)
+    c = at(1282, 196); m = lathe([(.0001, .004), (.060, .004), (.092, .020), (.112, .046), (.118, .048), (.116, .040), (.096, .014), (.064, 0), (.0001, 0)], 48, wear=.0014, seed=6); S.add(m.move(c[0], TOP + .001, c[1]), 'brass', '#7e828a', '#4a4c54', (.12,), shine=.7, gloss=14); S.add(lathe([(.0001, .030), (.098, .030)], 40, cap=False).move(c[0], TOP + .001, c[1]), 'water', '#5c4232', '#35241a', shine=1.0, gloss=30, ink=.5)
     a_ = lambda u, v: (c[0] + .082 + .070 * v * np.cos(.5) - (u - .5) * .066 * np.sin(.5), TOP + .002 + np.maximum(.050 * np.clip(1 - np.abs(v - .32) / .30, 0, 1) ** .6 * (v < .75), .001) + .0035 * np.sin(u * 14 + v * 5), c[1] - .050 - .070 * v * np.sin(.9) * .7 + (u - .5) * -.066 * np.cos(.5)); S.add(thick(grid(a_, 16, 22), .003), 'cloth', '#958c76', '#6a6250', (0, 380, 0, .3), shine=.02)
     x, y, w, h = LAY['book']
     for i in range(3): S.add(tk.sheet(tk.ragged(P((x + 7 + i * 2, y + i), (x + w - 4 - i * 3, y - i), (x + w + 2 - i, y + h - i * 2), (x - 1 + i, y + h + 1 - i * 2)), .012, .0014, 95 + i), TOP + .001 + .0022 * i, .0012, lambda a, b: .0010 * (1 + geo.fbm(np.stack([a * 9, b * 9, 0 * a + i], -1), 29, 2)), .012, 6 + i, .003), 'hide', '#ab9a72', '#85754e', shine=.05)
@@ -243,4 +244,12 @@ def wenna(S, down):
     pr.herbs(S, *f(.150, 1.03, .050), .20, 4, ('#5a6646', '#3a4430'), n=18, spread=.045)
 
 
-if __name__ == '__main__': ts.main(sys.modules[__name__], sys.argv[1:])
+def calm():
+    """the things as seen from the door are drawn in the table's own lamp, which is low there: they are brought down to the room's light, or the slips glare"""
+    from PIL import Image
+    for n in ('ward', 'own', 'theirs'): f = os.path.join(T.out, 'items/room_%s.webp' % n); a = np.asarray(Image.open(f).convert('RGBA'), np.float32); a = a * ((.74, .70, .64, 1) if n == 'ward' else (.84, .81, .76, 1)); Image.fromarray(a.astype(np.uint8)).save(f, quality=93, method=6)
+
+
+if __name__ == '__main__':
+    ts.main(sys.modules[__name__], sys.argv[1:])
+    if sys.argv[1] == 'items': calm()
