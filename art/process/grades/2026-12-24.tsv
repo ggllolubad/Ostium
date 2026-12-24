@@ -107,3 +107,49 @@ rest_pursuivant	character (rest)	A-	1	folded arms one brown
 rest_pursuivant__arbalester	character (rest)	A-	1	coat a smooth sack behind
 rest_pursuivant__inquisitor	character (rest)	A-	1	eye looks over the book
 rest_pursuivant__pyrewarden	character (rest)	A-	1	censer cords stand up in the air
+spoil_iron_bull	ruler's thing	B+	1	letters are loose splinters
+spoil_saint_unending	ruler's thing	B+	1	flames stand in the air before the metal
+spoil_unspoken_bear	ruler's thing	B+	1	cut a flat black disc from behind
+spoil_cold_star	ruler's thing	B	1	reads as a hole in the floor
+spoil_hearth_grandmother	ruler's thing	B	1	a mat, not a coat; needle in two pieces
+inventory_A_blanket	mockup	B+	2	empty rune keepers are brown crumbs
+inventory_B_fire	mockup	B+	2	fist closed, blade flies over the hauberk
+inventory_C_tent	mockup	B+	2	weapon's name far from the hand
+rest_oracle	character (rest)	A-	1	near fingers end on the far wrist
+rest_oracle__augur	character (rest)	A-	1	no knee under the robe
+rest_oracle__fatebinder	character (rest)	A-	1	rump a straight wall before the heel
+rest_oracle__chronomancer	character (rest)	B+	1	hand at the dial lacks its thumb
+rest_bulwark__thornguard	character (rest)	A-	2	-
+rest_bulwark__last_bastion	character (rest)	B+	2	cuff's spike reads as a second thumb
+rest_bulwark__ironwarden	character (rest)	A-	2	frost a dashed line
+rest_vessel__hearth	character (rest)	A-	2	no fold gathered in the hand
+rest_vessel__mouth	character (rest)	A-	2	scrap behind the hip
+rest_bulwark	character (rest)	A-	4	-
+rest_vessel	character (rest)	A-	4	-
+rest_vessel__whole	character (rest)	A-	2	-
+rest_hexweaver	character (rest)	A-	4	-
+rest_hexweaver__doomsayer	character (rest)	A-	2	-
+rest_hexweaver__mirrorhex	character (rest)	A-	2	-
+rest_hexweaver__pactbound	character (rest)	A-	2	hem a row of boulders
+crucible	character (hands)	B	2	gloves without thumbs, one drawing five times
+folk_crone	character (hands)	B+	2	visible patch at the wrist
+folk_digger	character (hands)	B+	2	thumb cut off in the middle of the shaft
+great_copper	character (hands)	A-	2	forearm's flat upper end
+best_families	character (hands)	A-	3	line across the thumb's root
+boiled_brute	character (hands)	A-	3	line across the wrist
+hypocaust_stoker	character (hands)	A-	3	-
+votive_pilgrim	character (hands)	A-	3	cord hardly held
+folk_novice	character (hands)	A-	2	fist sits on the sleeve
+mole_catcher	character (hands)	A-	3	-
+the_gardener	character (hands)	A-	3	-
+turf_wife	character (hands)	A-	2	-
+stilt_fowler	character (hands)	A-	2	-
+spoil_owner	ruler's thing	A-	1	medal a computer gradient
+spoil_dead_cart	ruler's thing	A-	1	snow like popcorn
+spoil_mire_mother	ruler's thing	B+	3	moss like broccoli
+spoil_leviathan_ice	ruler's thing	B+	1	small fang like a match
+spoil_the_broadside	ruler's thing	B+	1	ice a dough with knobs
+spoil_barrow_king	ruler's thing	B	1	crown seen from its edge: a spiked club
+spoil_powder_mill	ruler's thing	B	1	reads as an open hearth
+spoil_rat_king	ruler's thing	B	1	guts with brooms
+spoil_the_shrouds	ruler's thing	B	1	Father Christmas's cap
