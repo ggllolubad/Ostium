@@ -25,24 +25,30 @@ def tiles():
     o['sealed'] = (0.0, v1, c, v2 - v1); return o
 
 
+CLOTHS = {'far': ('#93302a', '#5e1d1a'), 'top': ('#451a18', '#2c100e')}; SEEN = ['top']      # from the church it lies in the dark: the same red needs more there
+GRAIN = dict(drowned=(.30, .10, .5), rime=(0, .05, .7), baths=(0, .16, .3), pits=(.45, .30, .5), pyre=(.10, .02, .3), spire=(.25, .06, .6), barrow=(.55, .20, .6), silence=(0, .02, .2), coast=(.15, .34, .5), hive=(.05, .12, .7), sky=(.10, .05, .5), mire=(.40, .22, .6), garden=(.20, .14, .6))
+def calm(c, k=.36):
+    q = [int(c[i:i + 2], 16) for i in (1, 3, 5)]; g = .3 * q[0] + .55 * q[1] + .15 * q[2]; return '#%02x%02x%02x' % tuple(int(v * (1 - k) + g * f * k) for v, f in zip(q, (1.04, 1.0, .94)))
+
+
 def hole(q, kind, k=1.0): x, v, w, d = q; return shell.arch(w - 2 * SIDE * k, d - (SILL + HEAD) * k, kind, 14, x, v + SILL * k)
 
 
 def place_tile(S, w, q, put, k=1.0, em=True, cloth_t=.075):
     """one place: a frame of its door's stone with an opening of its door's shape, red cloth sunk in it, its door's sign on the sill"""
-    x, v, a, d = q; st = RC.STONE[w] if w in RC.STONE else ('#4a4c56', '#3a3c46'); h = hole(q, RC.SHAPE.get(w, 'segment'), k); r_ = [(x - a / 2 + .0025, v + .0025), (x + a / 2 - .0025, v + .0025), (x + a / 2 - .0025, v + d - .0025), (x - a / 2 + .0025, v + d - .0025)]
-    S.add(put(roughen(plate(r_, .10 * k, .004 * k, [h]), .0012 * k, 14 / k, int(abs(x) * 70 / k) + int(v * 9))), 'stone', *st, (.15, .4, .5), tag='cell_' + w)
+    x, v, a, d = q; st = tuple(calm(c) for c in (RC.STONE[w] if w in RC.STONE else ('#4a4c56', '#3a3c46'))); h = hole(q, RC.SHAPE.get(w, 'segment'), k); r_ = [(x - a / 2 + .0025, v + .0025), (x + a / 2 - .0025, v + .0025), (x + a / 2 - .0025, v + d - .0025), (x - a / 2 + .0025, v + d - .0025)]
+    S.add(put(roughen(plate(r_, .10 * k, .004 * k, [h]), .0012 * k, 14 / k, int(abs(x) * 70 / k) + int(v * 9))), *(('wood', *st, (1.4, .2, .4, .1)) if w == 'fleet' else (('iron', *st, (.16, 16, .2)) if w == 'foundry' else ('stone', *st, GRAIN.get(w, (.2, .1, .5))))), tag='cell_' + w)
     if w == 'sealed':
         n = 7; e = a - 2 * SIDE * k; B = [box(x - e / 2 + i * e / n + .001, x - e / 2 + (i + 1) * e / n - .001, v + (SILL - .01) * k, v + d - HEAD * k, .045 * k, .06 * k, .003 * k) for i in range(n)]; pr.wood(S, put(add(B)), ('#2c2320', '#201c1e'), .5); y0, y1 = v + (SILL + .05) * k, v + d - .16 * k
         pr.iron(S, put(add([chain((x - e * .44, p, .036 * k), (x + e * .44, q_, .036 * k), .040 * k, .0050 * k, 0, i) for i, (p, q_) in enumerate(((y0, y1), (y1, y0)))] + [rbox(.075 * k, .075 * k, .03 * k, .008 * k).move(x, (y0 + y1) / 2, .030 * k)])), .15); return
-    e = np.concatenate([h, h[:1]]); m = tk.sheet(tk.ragged([(px, -py) for px, py in h], .03 * k, .0006, 5), 0, .003 * k, lambda p, r: .0016 * k * (1 + geo.fbm(np.stack([p * 9 / k, r * 11 / k, 0 * p], -1), 41, 2)), .022 * k, 5); V = m.V.copy(); m.V = np.stack([V[:, 0], -V[:, 2], cloth_t * k - V[:, 1]], 1); S.add(put(m), 'cloth', '#451a18', '#2c100e', (0, 560, .2, .05), shine=.03, tag='cloth_' + w)
+    e = np.concatenate([h, h[:1]]); m = tk.sheet(tk.ragged([(px, -py) for px, py in h], .03 * k, .0006, 5), 0, .003 * k, lambda p, r: .0016 * k * (1 + geo.fbm(np.stack([p * 9 / k, r * 11 / k, 0 * p], -1), 41, 2)), .022 * k, 5); V = m.V.copy(); m.V = np.stack([V[:, 0], -V[:, 2], cloth_t * k - V[:, 1]], 1); S.add(put(m), 'cloth', *CLOTHS[SEEN[0]], (0, 560, .2, .05), shine=.03, tag='cloth_' + w)
     if em: G = RC.GLOW[w]; S.add(put(add([plate(A(p, float) * .033 * k, .007 * k, .002 * k) for p in RC.EMB[w]]).scale(1, 1, 1).move(x, v + .080 * k, -.004 * k)), 'plain', RC.mixc(G, .72 if w in OPEN else .34), None, ink=.6)
 
 
 def body(S):
     b = geo.rbox; z1 = Z0 + D * CS; back = H0 + D * SN
-    step = box(-W / 2 - .13, W / 2 + .13, 0, .10, Z0 - .16, z1 + .16, .022, (46, 2, 24), .006, 3)      # the step, hollowed by the knees of those who came here
-    step.V[:, 1] -= .022 * sum(np.exp(-((step.V[:, 0] - q) / .17) ** 2 - ((step.V[:, 2] - Z0 + .07) / .09) ** 2) for q in (-1.02, -.40, .36, .98)) * (step.V[:, 1] > .06); S.add(step, 'stone', *PAL, (.2, .5, .5))
+    step = box(-W / 2 - .035, W / 2 + .035, 0, .10, Z0 - .10, z1 + .06, .022, (46, 2, 24), .006, 3)      # the step, hollowed by the knees of those who came here
+    step.V[:, 1] -= .022 * sum(np.exp(-((step.V[:, 0] - q) / .17) ** 2 - ((step.V[:, 2] - Z0 + .05) / .06) ** 2) for q in (-1.02, -.40, .36, .98)) * (step.V[:, 1] > .06); S.add(step, 'stone', *PAL, (.2, .5, .5))
     core = plate([(Z0 + .07, .09), (z1 - .06, .09), (z1 - .06, back - .10), (Z0 + .07, H0 - .085)], W - .16, .008); V = core.V.copy(); core.V = np.stack([V[:, 2] - (W - .16) / 2, V[:, 1], V[:, 0]], 1); core.F = core.F[:, ::-1]; S.add(core, 'stone', *PAL, (.2, .5, .5))
     rim = plate([(-W / 2, 0), (W / 2, 0), (W / 2, D), (-W / 2, D)], .105, .012, [[(-W / 2 + .07, .06), (W / 2 - .07, .06), (W / 2 - .07, D - .055), (-W / 2 + .07, D - .055)]]); S.add(flat(roughen(rim, .003, 7, 4)), 'stone', '#8a8681', '#6d6a66', (.2, .4, .4))
     S.add(flat(box(-W / 2 + .03, W / 2 - .03, .03, D - .03, .10, .115, .002)), 'stone', *PAL)
@@ -51,12 +57,12 @@ def body(S):
     f = plate([(-W / 2 + .06, y0 - .02), (W / 2 - .06, y0 - .02), (W / 2 - .06, y1 + .012), (-W / 2 + .06, y1 + .012)], .035, .003, A_); S.add(f.move(0, 0, Z0 + .040), 'stone', *PAL, (.2, .4, .5))
 
 
-def votives(S, k=1.0):
+def votives(S, k=1.0, up=False):
     """what people have lit on the step's two ends, in their own wax"""
     r = rng(23); wax = []
     for s in (-1, 1):
         for i in range(5):
-            x, z = s * (W / 2 + .055 - .20 * r.random()) , Z0 - .105 + .05 * r.random() - .0 * i; x = s * (W / 2 + .07 - i * .062); h = .045 + .075 * r.random(); pr.candle(S, x, .098, z, h, .013, lit=i in (0, 2, 3), seed=40 + i + 9 * s); wax.append(lathe([(.0001, .012), (.024, .010), (.036, .002), (.038, -.002)], 12, wear=.01, seed=i, cap=False).move(x, .099, z))
+            z = Z0 - .115 + .05 * r.random(); x = s * (W / 2 + .13 - i * .058); yb = .098 if abs(x) < W / 2 + .03 else 0.0; h = .045 + .075 * r.random(); (stub(S, (x, yb + .006, z), i in (0, 2, 3), .85 + 5 * h) if up else pr.candle(S, x, yb, z, h + (.05 if not yb else 0), .013, lit=i in (0, 2, 3), seed=40 + i + 9 * s)); wax.append(lathe([(.0001, .012), (.024, .010), (.036, .002), (.038, -.002)], 12, wear=.01, seed=i, cap=False).move(x, yb + .001, z))
         S.lamp((s * (W / 2 - .04), .30, Z0 - .20), '#ffb264', .34 * k, .06, 5, 1.1); S.glows.append(((s * (W / 2 - .05), .20, Z0 - .10), .30, '#ffae5c', .10))
     S.add(add(wax), 'food', '#c0b28c', '#98885f', (.05, .6), shine=.4, ink=.6)
 
@@ -68,9 +74,9 @@ def fill(S, real=False):
         if w == 'sealed': continue
         P_, wd = spots(q); n = CW.HAVE.get(w, 0); have = ids(w); lost = miss(w)
         for i, (x, v) in enumerate(P_):
-            m = wd * (.80 if i == 0 else .64); p = on(x, v, .070)
+            m = wd * (.80 if i == 0 else .64); p = on(x, v - (.10 * wd if i == 0 and not real else 0), .070)
             if i < n:
-                if real: c = on(x, v + .10 * wd, .070); n_ = len(S.obj); lay(S, have[i], (c[0], 0, c[2]), on(x, v - m * .22, .062)[1], m, tilt=-12, skip=list(shoot.parts(have[i])[1].nofit)); S.obj[n_:] = [(*o[:5], o[5] * .32, o[6], o[7]) for o in S.obj[n_:]]
+                if real: c = on(x, v + .10 * wd, .070); n_ = len(S.obj); lay(S, have[i], (c[0], 0, c[2]), on(x, v - m * .22, .062)[1], m, tilt=-12, skip=list(shoot.parts(have[i])[1].nofit)); S.stains.append((c[0], c[1], c[2], m * .36, .55, '#140505')); S.obj[n_:] = [(*o[:5], o[5] * .32, o[6], o[7]) for o in S.obj[n_:]]
                 else: small(S, have[i], (p[0], 0, p[2]), p[1], m, 0)
             elif w in OPEN: S.dust = getattr(S, 'dust', []) + [(lost[i - n], tuple(p), m * .95)]
         x, v, a, d = q; c = on(x + a / 2 - .030, v + d - .035); (stub(S, c, n == 3) if real else light_candle(S, c[0], c[1] - .004, c[2], .060, n == 3, .16, .13, .060))
@@ -92,10 +98,10 @@ def stub(S, c, on_, k=1.0):
 def set_state(state): CW.HAVE.clear(); CW.HAVE.update({w: 0 for w in ALL}); CW.HAVE.update(STATE[state][0]); OPEN.clear(); OPEN.update(STATE[state][1])
 
 
-def shrine(S):
+def shrine(S, up=False):
     body(S)
     for w, q in tiles().items(): place_tile(S, w, q, flat)
-    votives(S)
+    votives(S, 1.0, up)
 
 
 GAME = (-160, -100, 1760, 1100)
@@ -103,7 +109,7 @@ def church(d, name, state, sc, win=GAME):
     os.makedirs(d, exist_ok=True); set_state(state); S = RC.build()
     for x, z in ((-2.62, 7.0), (2.38, 7.2)):      # the two iron stands that stood here go: the way past the table is theirs now
         ts.drop(S, x - .36, x + .36, -.1, 1.7, z - .36, z + .36); S.lamps = [l for l in S.lamps if not (abs(l['p'][0] - x) < .1 and abs(l['p'][2] - z) < .1)]; S.glows = [g for g in S.glows if not (abs(g[0][0] - x) < .1 and abs(g[0][2] - z) < .1)]
-    shrine(S); S.camf = dict(cx=0.0, cz=-3.0, E=1.65, HZ=500.0, FL=1500.0, th=0.0, ph=.41); S.faint = .75; S.bright = 1.4; fill(S)
+    SEEN[0] = 'far'; shrine(S); SEEN[0] = 'top'; S.tall = 1.45; S.camf = dict(cx=0.0, cz=-3.0, E=1.65, HZ=500.0, FL=1500.0, th=0.0, ph=.41); S.faint = .75; S.bright = .92; fill(S)
     S.lamp((-.5, 2.3, 4.7), '#ffc890', .80, .12, 6, .30)      # the corona's ends, and what comes from the west door behind us
     for s in (-1, 1): S.stains += [(s * (2.25 + .15 * np.sin(i)), 0, 4.4 + .75 * i, .50, .46, '#94897a') for i in range(12)]      # the way everybody goes: left and right of it, worn pale
     im = S.shot(sc, win, spp=1.0); im = lay_in(S, Image.fromarray((np.clip(im, 0, 1) * 255 + .5).astype(np.uint8)), win, sc); m = Image.fromarray(255 - C2.ways(S)).filter(ImageFilter.GaussianBlur(.35 * sc)); im = im.convert('RGBA'); im.putalpha(m); im.save(os.path.join(d, name + '.png'))
@@ -119,7 +125,7 @@ ph = .94; dd = 2.92; TOPCAM = dict(cx=0.0, cz=Z0 + D / 2 * CS + .02 - dd * np.co
 TOPL = dict(lamps=[[[-.6, 2.7, 6.9], '#ffc48c', 3.3, .08, .55], [[.7, 2.5, 5.0], '#ffd2a0', .9, .15, .30], [[2.4, 2.4, 8.4], '#8fa4d4', .5, .3, .2]], amb=[.034, .036, .046], expo=1.45, vig=.80, focus=[0, .02])
 SHORT = lambda w: json.load(open(os.path.join(ROOT, 'data/worlds.json')))[w]['name'].replace('The ', '')
 def top(d, state, sc):
-    os.makedirs(d, exist_ok=True); set_state(state); S = scene(TOPCAM, TOPL, 1111); RC.floor_(S, rng(3)); shrine(S); S.faint = .7; S.camf = dict(cx=0.0, cz=-1.155, E=2.6, HZ=500.0, FL=1500.0, th=0.0, ph=1.06); fill(S, True)
+    os.makedirs(d, exist_ok=True); set_state(state); S = scene(TOPCAM, TOPL, 1111); RC.floor_(S, rng(3)); shrine(S, True); S.faint = .7; S.camf = dict(cx=0.0, cz=-1.155, E=2.6, HZ=500.0, FL=1500.0, th=0.0, ph=1.06); fill(S, True)
     win = (0, 70, 1600, 1070); im = lay_in(S, Image.fromarray((np.clip(S.shot(sc, win, spp=1.0), 0, 1) * 255 + .5).astype(np.uint8)), win, sc); im.save(os.path.join(d, 'top_%s.jpg' % state), quality=95)
     json.dump({w: [[round(float(v), 1) for v in S.stage(on(q[0], q[1] + .030)) - (0, 70)], round(float(S.stage(on(q[0] + q[2] / 2, q[1]))[0] - S.stage(on(q[0] - q[2] / 2, q[1]))[0]), 1)] for w, q in tiles().items()}, open(os.path.join(d, 'top.json'), 'w')); print('saved top', state)
 
@@ -136,12 +142,12 @@ def top_words(d, state, out, hot=None):
 
 # ------------------------------------------------------------------ one place, near
 K = 3.65; TOP = LN.TOP; C = LN.C; LOW = TOP - .24
-NEAR = (('rx_drowned_king', (800, 258), .53, (672, 386)), ('rx_bell_below', (624, 572), .44, (500, 698)), ('rx_mother_of_brine', (980, 572), .44, (848, 698)))
+NEAR = (('rx_drowned_king', (806, 252), .53, (716, 366)), ('rx_bell_below', (620, 580), .44, (500, 700)), ('rx_mother_of_brine', (980, 572), .44, (848, 698)))
 def near(d, sc, lit=False):
     os.makedirs(d, exist_ok=True); set_state('full' if lit else 'half'); L = LN.light(lit); L['lamps'][2][2] = .35; L['lamps'][1][2] *= 1.55; L['lamps'][0][2] = 2.6 if lit else .8; S = scene(LN.CAM, L); q = tiles()['drowned']; z0 = 2.70; put = lambda m: m.place((0, TOP, z0), (1, 0, 0), (0, 0, 1), (0, -1, 0)); T_ = {w: tuple(p * K for p in (t[0] - q[0], t[1] - q[1], t[2], t[3])) for w, t in tiles().items()}
     for w in ('drowned', 'pits', 'sealed', 'mire', 'sky', 'garden'): place_tile(S, w, T_[w], put, K, True, (TOP - LOW + .036) / K)
     S.add(put(roughen(plate([(-4, -.30), (4, -.30), (4, -.008), (-4, -.008)], .34, .03), .006, 4, 3)), 'stone', '#8a8681', '#6d6a66', (.2, .4, .4)); have = NEAR if lit else NEAR[:2]
-    for id, at, m, tg in have: c_ = C.at(*at, LOW); lay(S, id, (c_[0], 0, c_[2]), LOW, m, skip=list(shoot.parts(id)[1].nofit))
+    for id, at, m, tg in have: c_ = C.at(*at, LOW); lay(S, id, (c_[0], 0, c_[2]), LOW - (.016 if 'king' in id else .004), m, skip=list(shoot.parts(id)[1].nofit)); S.stains.append((c_[0] + (-.05 if 'king' in id else 0), LOW, c_[2] - (.10 if 'king' in id else 0), m * .34, .72, '#120404'))
     c_ = C.at(20, 330, LOW); lay(S, ids('pits')[0], (c_[0], 0, c_[2]), LOW, .56, skip=list(shoot.parts(ids('pits')[0])[1].nofit))      # its neighbour, half in the picture
     for i, (id, at, m, tg) in enumerate(have): b = kit.B(); T = type('T', (), dict(table=C, top=LOW, P=staticmethod(lambda *q, y=None: tk.lay(C, q, LOW if y is None else y)))); ts.tag(b, T, *tg, 256, 100, (at[0] - 30, at[1] + 70, .03), i + 3, .010, nail=False); put_in(S, b)
     c_ = C.at(1172, 322, TOP); stub(S, (c_[0], TOP + .004, c_[2]), lit, 2.2)

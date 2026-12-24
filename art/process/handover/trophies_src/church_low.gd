@@ -62,6 +62,7 @@ func one(state: String, pick: String) -> void:
 		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		s.add_child(r)
 	if pick != "":
+		have.drowned = 0 if state == "start" else 2
 		sheet(pick)
 		ui._go("Prepare the expedition", Vector2(1204, 850), Vector2(372, 70), func(): pass)
 	elif state == "half":      # pointed at: it says what it is
@@ -75,18 +76,19 @@ func one(state: String, pick: String) -> void:
 	Ink.link(setb, false, true)
 	Ink.link(yard, true, true)
 ## the door's sheet as a tall leaf over the pier and the stair: everything the wide one said
+var have := {"drowned": 2, "mire": 3}
 func sheet(wk: String) -> void:
 	var w: Dictionary = Data.WORLDS[wk]
-	var x := 24.0
-	var wd := 384.0
-	var tx := x + 24.0
-	var tw := wd - 46.0
+	var x := 20.0
+	var wd := 330.0
+	var tx := x + 22.0
+	var tw := wd - 40.0
 	var bh := UiStyle.font_rm.get_multiline_string_size(w.blurb, HORIZONTAL_ALIGNMENT_LEFT, tw, 18).y
 	var lh := UiStyle.font_it.get_multiline_string_size("The road: " + w.lead, HORIZONTAL_ALIGNMENT_LEFT, tw, 17).y
 	var hh := 112.0 + bh + lh + 304.0      # as long as what is on it, its foot where the wide one had it
 	var y := 976.0 - hh
 	ui._panel(Vector2(x, y), Vector2(wd, hh))
-	ui._lbl(w.name, Vector2(tx, y + 18), Vector2(tw, 42), 31, UiStyle.font_bl, UiStyle.RED_D)
+	ui._lbl(w.name, Vector2(tx, y + 18), Vector2(tw + 8, 42), 28, UiStyle.font_bl, UiStyle.RED_D)
 	var d: Label = ui._lbl("Door %s \u00b7 %s\n%s and %s%s" % [ui.ROMAN[int(w.story)], w.act_name, w.pair[0].capitalize(), w.pair[1].capitalize(), "  \u00b7  cleared" if Run.meta.cleared.has(wk) else ""], Vector2(tx, y + 60), Vector2(tw, 44), 17, UiStyle.font_it, UiStyle.BROWN)
 	d.add_theme_constant_override("line_spacing", -2)
 	var bl: Label = ui._lbl(w.blurb, Vector2(tx, y + 112), Vector2(tw, 48), 18, UiStyle.font_rm, UiStyle.INK)
@@ -98,7 +100,9 @@ func sheet(wk: String) -> void:
 	ui._lbl("Its rulers", Vector2(tx, y2), Vector2(tw, 26), 19, UiStyle.font_sc, UiStyle.RED_D)
 	for k in w.bosses.size():
 		ui._ruler_thumb(String(w.bosses[k]), Vector2(tx, y2 + 30 + k * 56), Vector2(62, 52))
-		var rn: Label = ui._lbl(Data.ENEMIES[w.bosses[k]].name, Vector2(tx + 76, y2 + 30 + k * 56), Vector2(tw - 76, 52), 18, UiStyle.font_sc, UiStyle.INK)
+		var rn: Label = ui._lbl(Data.ENEMIES[w.bosses[k]].name, Vector2(tx + 76, y2 + 30 + k * 56), Vector2(tw - 76, 28), 18, UiStyle.font_sc, UiStyle.INK)
 		rn.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		var got: bool = k < int(have.get(wk, 0))
+		ui._lbl("brought back" if got else "not yet slain", Vector2(tx + 76, y2 + 54 + k * 56), Vector2(tw - 76, 24), 16, UiStyle.font_it, UiStyle.RED_D if got else UiStyle.BROWN)
 	ui._lbl("and %d kinds of foe within" % (w.foes.size() + w.elites.size()), Vector2(tx, y2 + 202), Vector2(tw, 24), 16, UiStyle.font_it, UiStyle.BROWN)
-	ui._lbl("Ostia %d  \u00b7  doors open %d of 15  \u00b7  cleared %d" % [Run.meta.ostia, Run.meta.doors.size(), Run.meta.cleared.size()], Vector2(tx, y2 + 240), Vector2(tw, 24), 16, UiStyle.font_sc, UiStyle.BROWN)
+	ui._lbl("Ostia %d  \u00b7  doors %d of 15  \u00b7  cleared %d" % [Run.meta.ostia, Run.meta.doors.size(), Run.meta.cleared.size()], Vector2(tx, y2 + 240), Vector2(tw, 24), 16, UiStyle.font_sc, UiStyle.BROWN)
