@@ -233,7 +233,7 @@ static void fl_boots() { static const float W[][5] = {{-330, 940, .50f, 6, 1}, {
 static float fl_print(v3 p) { float best = 0; v3 o = p; p.x += .007f * ns(o * 21.f); p.z += .007f * ns(o * 21.f + V(4, 0, 9)); for (auto &b : BOOTS) { float dx = p.x - b.x, dz = p.z - b.z; if (fabsf(dx) + fabsf(dz) > .30f) continue; float u = (dx * b.c - dz * b.s) * 1.42f, v = (dx * b.s + dz * b.c) * 1.42f; float d = smin(smin(len2((u - .003f) / .050f, (v - .046f) / .088f) - 1, len2(u / .041f, (v + .086f) / .050f) - 1, .5f), len2(u / .039f, (v + .02f) / .11f) - 1, .3f); float in = ss(.16f, -.30f, d) * (.62f + .50f * ss(.02f, -.09f, v) + .10f * ns(o * 60.f) - .16f * ss(.018f, .006f, fabsf(v + .038f))); best += in - (.34f + .40f * ns(o * 48.f)) * ss(.85f, .25f, d) * ss(.03f, .20f, d); } return clampf(best, -.35f, 1.1f); }
 static H map(v3 p) { H h = room_map(p);
 #if FLAGS_
-  if (!LIGHT && p.y < FLOOR_Y + .25f && h.d < .08f) { float o = fl_flag(p); put(h, (p.y - FLOOR_Y - o) * .75f, Q_FLAG); }
+  if (!LIGHT && p.y < FLOOR_Y + .25f && h.d < .08f) { float o = fl_flag(p); put(h, h.d - o * .7f, Q_FLAG); }
 #endif
   if (SILT_ > 0 && !LIGHT && p.y < FLOOR_Y + .25f && h.d < .08f) put(h, (p.y - FLOOR_Y - fl_silt(p)) * .55f, Q_SILT);
 #if POND
