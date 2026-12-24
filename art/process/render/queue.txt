@@ -6,5 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd r3_c python3 tools/art/items3d/sheet.py /tmp/shots/r3_c w_coffin_nail a_brigandine a_pilgrim_robes a_shroud t_grave_moss t_pearl_of_ysolde rl_wall_rivet rl_iron_hinge rl_pry_bar_tip rl_coffin_nail rl_sundial_gnomon rl_rime_glass_lens rl_last_hours_hand rl_bell_clapper rl_queens_stinger rl_cracked_prism rl_scrying_bowl medicine fl_brinejar rl_mourning_veil fl_haste rl_reliquary
-cmd r3_t python3 tools/art/items3d/sheet.py /tmp/shots/r3_t --table food food_2 food_3 light light_2 light_3 medicine medicine_2 medicine_3 tools tools_2 tools_3 ostia cull 'fl_*' 'rl_*' 'w_*' 'a_*' 't_*' 'r_*'
+cmd r4_c python3 tools/art/items3d/sheet.py /tmp/shots/r4_c a_shroud fl_haste rl_coffin_nail rl_mourning_veil rl_bell_clapper rl_pry_bar_tip
+cmd r4_anvil python3 tools/art/items3d/shoot.py assets/art/hub/tables/smithy/table.json --out /tmp/shots/r4_anvil --place anvil a_hauberk a_brigandine a_pilgrim_robes w_witch_skull
