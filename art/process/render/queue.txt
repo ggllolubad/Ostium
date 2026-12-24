@@ -6,7 +6,7 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd s8_a python3 tools/art/items3d/sheet.py /tmp/shots/s8_a rl_lodestone rl_cracked_prism
-cmd s8_t python3 tools/art/items3d/sheet.py /tmp/shots/s8_t --table rl_lodestone rl_cracked_prism
-cmd s8_all python3 tools/art/items3d/sheet.py /tmp/shots/s8_all --px 3.6 --n 200 --cols 10 --wide 4000 food food_2 food_3 light light_2 light_3 medicine medicine_2 medicine_3 tools tools_2 tools_3 ostia cull 'fl_*' 'rl_*'
-cmd s8_big python3 tools/art/items3d/sheet.py /tmp/shots/s8_big --table food food_2 food_3 light light_2 light_3 medicine medicine_2 medicine_3 tools tools_2 tools_3 ostia cull 'fl_*' 'rl_*'
+cmd merchant_still python3 art/abbey_mock/ink3/table_merchant.py still && python3 art/abbey_mock/ink3/table_merchant.py light
+cmd merchant_things python3 art/abbey_mock/ink3/table_merchant.py things
+cmd merchant_finds python3 tools/art/items3d/shoot.py data/merchant_table.json --out assets/art/merchant/items --px 2.4 --place find w_ a_ t_ r_ 'rl_'
+cmd merchant_rest python3 tools/art/items3d/shoot.py data/merchant_table.json --out assets/art/merchant/items --px 2.4 --place flask,supply,service fl_ food light medicine tools cull
