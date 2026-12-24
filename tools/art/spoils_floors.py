@@ -54,7 +54,7 @@ def draw(room, W, light):
     c = json.load(open(os.path.join(FL, 'rooms.json'))).get(room, {}); f = lambda v: f'{float(v)}f'; b = os.path.join(W, 'l' if light else 'f'); cell = '.12' if DRAFT or light else '.08'
     s = open(os.path.join(S3, room + '.cpp')).read(); s = re.sub(r'\bmap\(', 'room_map(', s).replace('static void surf(Sf &s)', 'static void room_surf(Sf &s)').replace('#include "main.h"', '')
     open(b + '.cpp', 'w').write('#include <map>\n#include <vector>\n#include <algorithm>\n#include <cstring>\n#include <cstdlib>\n#include <cstdio>\n' + s + f'\n#include "floor.h"\n#include "eng.h"\n'); open(os.path.join(W, 'eng.h'), 'w').write(engine())
-    D = [f'-DMYCELL={cell}f', f'-DLIGHT={int(light)}', f"-DFX={f(c.get('at', [1.22, 5.62])[0])}", f"-DFZ={f(c.get('at', [1.22, 5.62])[1])}"] + [f'-D{k.upper()}={c[k]}' for k in ('slivers', 'chips') if k in c] + [f'-D{k.upper()}={f(c[k])}' for k in ('close', 'soaks') if k in c]
+    D = [f'-DMYCELL={cell}f', f'-DLIGHT={int(light)}', f"-DFX={f(c.get('at', [1.22, 5.62])[0])}", f"-DFZ={f(c.get('at', [1.22, 5.62])[1])}"] + [f'-D{k.upper()}={c[k]}' for k in ('slivers', 'chips') if k in c] + [f'-D{k.upper()}={f(c[k])}' for k in ('close', 'soaks', 'pits') if k in c]
     if 'thing' in c and not light: D.append(f'-DTHING="{c["thing"]}"')
     subprocess.run(['g++', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-w', *D, '-I', W, '-I', FL, '-I', S3, '-o', b + '.bin', b + '.cpp'], check=True)
     rays, px = (.16, .5) if light else (RAYS, PX); json.dump(look(room, light), open(b + '.json', 'w')); crop = [str(v) for v in CROP]; env = dict(os.environ, RK3_GRID=os.path.join(W, f'grid{cell}'))

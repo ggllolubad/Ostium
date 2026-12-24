@@ -1,0 +1,19 @@
+"""The loot that lies on the floor after a fight (scripts/spoils_view.gd): every thing of items3d seen by the floor's camera, each a picture and its shadows, lit plainly; the game tints them with the room's light.
+    python3 tools/art/spoils_things.py [ids, or families: w_ a_ t_ r_ rl_ coin_ purse_]      nothing named: all
+Writes assets/art/spoils/things/<id>.webp, <id>_s.webp (red: light left at rest, green: when lifted) and things.json {id: {o, w, so, sw}} in stage px round the place it lies at (as shoot.py)."""
+import json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'items3d'))
+import shoot, spoils, kit
+from PIL import Image
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets/art/spoils/things')
+G = ['stone', '#75767a', '#57585c', [0, .7, 0]]
+J = dict(camera=dict(cx=0.0, cz=0.0, E=1.4256, HZ=500, FL=1400, th=0.0, ph=1.10), top=0.0,
+         light=dict(lamps=[[[-1.1, 1.5, 1.5], '#ffffff', 2.6, .16, .16], [[1.4, 1.6, -.6], '#dfe6f2', .6, .5, .16]], amb=[.22, .23, .26], expo=1.0, vig=0.0, focus=[0, .05]))
+WIDE = [('coin', .052), ('purse', .25), ('r_', .118), ('rl_', .19), ('t_', .17), ('w_', .27), ('a_', .25)]     # metres
+f = os.path.join(OUT, 'things.json'); T = json.load(open(f)) if os.path.exists(f) else {}
+want = sys.argv[1:] or [p for p, _ in WIDE]
+for id in kit.MODELS:
+    if not any(id == q or (q.endswith('_') and id.startswith(q)) or (len(sys.argv) < 2 and id.startswith(q)) for q in want): continue
+    m = next(v for p, v in WIDE if id.startswith(p)); im, sh, w = shoot.quiet(shoot.shoot, J, id, dict(at=[800, 640], y=0.0, m=m, ground=G), 2.4)
+    Image.fromarray(im, 'RGBA').save(os.path.join(OUT, id + '.webp'), quality=92, method=6); Image.fromarray(sh, 'RGB').save(os.path.join(OUT, id + '_s.webp'), quality=88, method=6); T[id] = w; print(id, w['w'], flush=True)
+json.dump(T, open(f, 'w'), separators=(',', ':'), sort_keys=True)

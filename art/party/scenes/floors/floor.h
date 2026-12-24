@@ -63,10 +63,14 @@ static H props(v3 p) { H h = {99, 0};
   return h; }
 static H map(v3 p) { H h = room_map(p); if (VIS & 1) { H q = props(p); if (q.d < h.d) h = q; } return h; }
 // the rooms were drawn to be seen from six metres; from one and a half the ground needs its own grain: tooling, pits, hair cracks, grime trodden in
-static float grain(v3 p) { v3 q = V(p.x, 0, p.z); float a = fbm(q * 19.f, 4) * .0042f + .0011f * ns(q * 160); v3 r = V(q.x * .82f + q.z * .57f, 0, q.z * .82f - q.x * .57f); a += .0011f * sinf(r.x * 210 + 9 * ns(q * 7)) * ss(.0f, .4f, ns(q * 3.3f + V(4, 0, 4))); Vo o = voro(q * 62); if (o.r > .86f - .25f * ns(q * 4.5f)) a -= .0032f * ss(.34f, .10f, o.a); return a * CLOSE; }
+#ifndef PITS
+#define PITS 1.f
+#endif
+#define PIT(q, r) ((r) > 1.02f - PITS * .42f * ss(.12f, .55f, ns((q) * 2.2f + V(1, 0, 6))))   // in patches, never spread evenly
+static float grain(v3 p) { v3 q = V(p.x, 0, p.z); float a = fbm(q * 19.f, 4) * .0042f + .0011f * ns(q * 160); v3 r = V(q.x * .82f + q.z * .57f, 0, q.z * .82f - q.x * .57f); a += .0011f * sinf(r.x * 210 + 9 * ns(q * 7)) * ss(.0f, .4f, ns(q * 3.3f + V(4, 0, 4))); Vo o = voro(q * 62); if (PIT(q, o.r)) a -= .0032f * ss(.34f, .10f, o.a); return a * CLOSE; }
 static void closeup(Sf &s) { v3 p = s.p; if (s.n.y < .55f || s.wet < 0 || s.id == WATER_ID) return; const float e = .0022f; float g0 = grain(p), gx = (grain(p + V(e, 0, 0)) - g0) / e, gz = (grain(p + V(0, 0, e)) - g0) / e; s.n = nrm(s.n - V(gx, 0, gz) * .85f); v3 q = V(p.x, 0, p.z); float f = fbm(q * 5.f + V(3, 0, 8), 4), m = ns(q * 210);
   s.al = s.al * (1 + CLOSE * (.30f * f + .10f * m)); s.al = mix3(s.al, s.al * V(.46f, .44f, .42f), CLOSE * .75f * ss(.10f, .45f, fbm(q * 2.3f + V(9, 0, 1), 4))); s.al = mix3(s.al, s.al * V(1.28f, 1.26f, 1.20f), CLOSE * .6f * ss(.18f, .5f, fbm(q * 8.f, 3)));
-  Vo o = voro(q * 62); if (o.r > .86f - .25f * ns(q * 4.5f)) s.al = s.al * (1 - .5f * CLOSE * ss(.30f, .12f, o.a));
+  Vo o = voro(q * 62); if (PIT(q, o.r)) s.al = s.al * (1 - .5f * CLOSE * ss(.30f, .12f, o.a));
   // hair cracks: short, jagged, in a few places only
   v3 w = q * 2.4f + V(.10f * ns(q * 9) + .05f * ns(q * 31), 0, .10f * ns(q * 9 + V(7, 0, 7)) + .05f * ns(q * 31 + V(3, 0, 1))); Vo c = voro(V(w.x, .5f, w.z)); float cr = c.b - c.a, k = ss(.08f, .30f, ns(q * 2.6f + V(2, 0, 5))); s.ln = fmaxf(s.ln, .75f * CLOSE * k * ss(.013f * k, .003f, cr)); }
 static void bleed(Sf &s, float b) { v3 k = s.al * V(.50f, .10f, .085f) + hex(0x1e0303) * .5f; s.al = mix3(s.al, k, sat(b)); s.wet = mixf(s.wet, .8f, b); s.gl = 34; }
