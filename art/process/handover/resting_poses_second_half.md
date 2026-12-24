@@ -3,20 +3,18 @@ State of 2026-12-24, about 09:45. The guide is `art/party/rest/README.md`; this 
 
 | Figure | State |
 |---|---|
-| `duelist`, `__executioner`, `elementalist`, `__accumulator`, `__prismatic` | A-, touch-ups made |
-| `duelist__bladedancer`, `__bloodletter`, `elementalist__catalyst` | were B+; legs, waist and thigh redrawn, back with the reviewer |
-| `alchemist`, `alchemist__plaguewright` | A-, touch-ups made |
-| `alchemist__apothecary`, `alchemist__transmuter` | were B+; far sleeve and legs redrawn, back with the reviewer |
-| `oracle`, `oracle__augur`, `oracle__fatebinder` | A-, touch-ups made |
-| `oracle__chronomancer` | was B+; hand at the dial and staff redrawn, back with the reviewer |
+| all four Alchemists, all four Oracles, all four Elementalists, `duelist`, `__executioner`, `__bloodletter` | **A-**, touch-ups made |
+| `duelist__bladedancer` | twice B+ for the crossed legs; now sat back on the heels, back with the reviewer |
 
-`check.js` passes for all sixteen. Motions are written for all sixteen (`motions.py`) but **not yet looked at in the game**: hands sliding off what they hold, a tip leaving the ground.
+`check.js` passes for all sixteen. The motions were played with `art/party/rest/play.py` (gesture, every key): no hand slides off, no tip leaves the ground. Not yet seen in the game itself.
+Picture: `pics/rest_alchemist_oracle.jpg` (the eight new ones, and two companies by the fire).
 Not begun by anybody: `billman` and `pursuivant` with their paths.
 
 ## Where a pose differs from the first plan (the README's rows are corrected)
 - `alchemist` sits on the ground, not on a pack: from a pack his arms do not reach the tap of a still that stands on the ground. The still has three folding iron legs and its outlet turned to the front.
 - `alchemist__transmuter`: the elbow is on the low pack; the brass-bound casket from his belt stands beside it.
 - `oracle__fatebinder`: the closed ledger of the standing figure is drawn open; its lines are strokes, not letters.
+- `duelist__bladedancer`: kneels, sat back on the heels. Crossed legs in dark boots could not be read.
 - `duelist`: the rapier hangs from the hand over the raised knee, point on the ground. `elementalist__catalyst`: knees up, boots flat.
 - Wide ones: Duelist, Accumulator and Transmuter are 450 to 480 units. Give them the inner place or set the places 20 to 30 px farther apart.
 

@@ -15,6 +15,7 @@ standing figure. A face the design hides (helm, sack, mask, hood, blindfold) sta
 | `alchemist.js`, `oracle.js` | hold helpers worth taking: `gaunt` (a leather gauntlet), `pot`, `leaf`, `fur`, `raven` with folded wings, `foreOver` (a forearm folded back before the upper arm), `wideArm` |
 | `<calling>.js` | the drawings: `module.exports = { heroes: [{ key: '<id>', name, w: 600, h: 820, build: rest, standing: own }] }`. A calling's paths go in the same file, one entry each |
 | `check.js` | leg lengths against the standing figure |
+| `play.py` | a resting hero's own idle or gesture at each key, side by side, without Godot (the finals must be there) |
 | `draft.js` | a quick picture; `--runs <id>` lists the standing figure's numbered runs and its joints |
 | `kit_draft.js` | the same for one named file, with a grid; `--sheet` draws every numbered run of the standing figure by itself |
 | `sheet.py` | each resting beside its standing figure, and companies of four by the fire, on one sheet |
@@ -111,7 +112,7 @@ outline and hands. Percent: height against standing.
 | Id | How they sit | What the hands do |
 |---|---|---|
 | `duelist` | drawn. On the ground, leaning back on one arm, near knee up, far leg out, cape spread behind (55 %) | the free hand hangs over the knee and rolls the pommel of the rapier, its point on the ground |
-| `duelist__bladedancer` | drawn. On the ground, cross-legged and upright, the long sash ends lying out behind (58 %) | draws the end of the sash down the blade laid over both knees |
+| `duelist__bladedancer` | drawn. Sat back on the heels, upright, one boot under the haunch with the sole up, the long sash end lying out behind (62 %) | draws the end of the sash down the blade held over the knees |
 | `duelist__bloodletter` | drawn. Low on a small pack, legs apart, elbows on the knees, apron hanging in the gap (70 %) | strops the curved knife on the belt's end; the bone saw lies at the foot |
 | `duelist__executioner` | drawn. On one knee, bowed over the great sword stood on its point (65 %) | both hands on the cross-guard, brow almost on them; quite still |
 | `elementalist` | drawn. Squatting on the heels, robe pooled round, satchel set down (55 %) | book shut on the thighs, inked fingers held out to the fire; no flame in the hand |

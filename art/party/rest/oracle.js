@@ -134,7 +134,7 @@ function chronomancer() {
   const ST = { KN: [248, 622], AN: [234, 754], KF: [368, 614], AF: [362, 750] };
   const J = { P: [212, 740], W: BP([296, 476]), neck: nk, SN: BP([262, 352]), SF: BP([352, 346]), HN: [218, 748], KN: [330, 724], AN: [420, 752], HF: [230, 738], KF: [330, 660], AF: [346, 752] };
   J.EN = [230, 706]; J.EF = [292, 640]; J.WF = [338, 628];
-  const ck = [180, 594], HN_ = { side: 'R', L: 74, dir: -104, back: -14, skin, flex: [[22, 34, 18], [24, 36, 20], [28, 38, 22], [32, 42, 24]], spread: 4, thumb: { a: 52, t: 14, b1: 6, b2: 6 }, anchor: [0.72, 0, -0.12] }, gn = hand(f, ck, Object.assign({ dry: true }, HN_)); J.WN = gn.wrist;
+  const ck = [180, 594], HN_ = { side: 'R', L: 74, dir: -104, back: -14, skin, flex: [[22, 34, 18], [24, 36, 20], [28, 38, 22], [32, 42, 24]], spread: 4, thumb: { a: 24, t: 22, b1: 4, b2: 4 }, anchor: [0.72, 0, -0.12] }, gn = hand(f, ck, Object.assign({ dry: true }, HN_)); J.WN = gn.wrist;
   joints(f, J); f.joint('frame', [104, 789], null).joint('dial', ck, 'hand_n').joint('hourglass', [392, 652], 'hand_f').joint('staff', [240, 784], null).joint('apron', J.W, 'pelvis');
   R.onGround(f, [[36, 142], [116, 300], [300, 442], [338, 392]], 790, { reach: 20 });
   // the staff on the ground behind everything: the bob at the left, the shaft running away under the knees
