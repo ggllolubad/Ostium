@@ -70,8 +70,8 @@ def stones():
         a = -np.pi + (i + .5) / 12 * 2 * np.pi + r.normal() * .05
         if min(abs(np.angle(np.exp(1j * (a - g)))) for g in GAPS) < .20: continue
         q = .338 + r.normal() * .012; w, h, d = r.uniform(.135, .185), r.uniform(.092, .138), r.uniform(.105, .130); m = ball(w / 2, h / 2, d / 2, 30, .012, 60 + i, .30); V = m.V; fresh = None
-        for k in range(6 + (i % 5 == 1)):      # faces struck off
-            n = r.normal(size=3) + (0, .35, 0); n /= np.linalg.norm(n); c = np.abs(n) @ (w / 2, h / 2, d / 2) * (r.uniform(.66, .84) if k < 6 else .30); t = V @ n - c; V = V - np.maximum(t, 0)[:, None] * n
+        for k in range(6 + (i % 4 == 1)):      # faces struck off
+            n = r.normal(size=3) * (1, .8, 1) + (0, .30, 0) + .55 * A((np.cos(a), 0, np.sin(a))); n /= np.linalg.norm(n); c = np.abs(n) @ (w / 2, h / 2, d / 2) * (r.uniform(.44, .66) if k < 6 else .24); t = V @ n - c; V = V - np.maximum(t, 0)[:, None] * n
             if k == 6: fresh = (n, c)
         m.V = V; roughen(m, .0055, 15, 70 + i, 3); roughen(m, .0018, 60, 90 + i, 2); m.crease = .82; ry, rx = -np.degrees(a) + 90 + r.normal() * 10, r.normal() * 5; m = m.rot('y', ry).rot('x', rx).move(np.cos(a) * q, h * .36, np.sin(a) * q); out.append((np.sin(a), m, i, fresh is not None))
     return out
@@ -225,7 +225,7 @@ def brigandine_open(b):
     try: kit.MODELS['a_brigandine']['f'](b)
     finally: gear.neck = was
     a = np.linspace(0, 2 * np.pi, 41)[:-1]; E = lambda k, z=0: [(np.cos(q) * .033 * k, .110 + z + np.sin(q) * .019 * k) for q in a]; b.cloth(tk.sheet(A(E(1.0)), .024, .002, lambda x, z: -.010 * np.exp(-((z - .098) / .010) ** 2) + .0012 * np.sin(x * 420), .005, 4), ('#b3a07a', '#6e6046'), w=700, stain=.3)
-    b.dark(plate([(x, z - .0105) for x, z in E(.62)], .0008).place((0, .0262, 0), (1, 0, 0), (0, 0, 1), (0, 1, 0)), c=('#3a2c22', '#241a14'), shine=0); b.leather(tube([(x, .030 + .006 * (z > .110), z) for x, z in E(1.06)], .0052, 9, closed=True), ('#6a4a32', '#3e2a1a')); b.cord(tk.stitches(A(E(1.06) + E(1.06)[:1]), .0405, .006, .005, .0008), ('#c9b98c', '#8a7a58'), ink=.3)
+    b.dark(plate([(x, z - .0105) for x, z in E(.62)], .0008).place((0, .0262, 0), (1, 0, 0), (0, 0, 1), (0, 1, 0)), c=('#3a2c22', '#241a14'), shine=0); b.leather(tube([(x, .030 + .006 * (z > .110), z) for x, z in E(1.02)], .0028, 8, closed=True), ('#6a4a32', '#3e2a1a')); b.cord(tk.stitches(A(E(1.02) + E(1.02)[:1]), .0365, .006, .005, .0008), ('#c9b98c', '#8a7a58'), ink=.3)
 
 
 # everything the company can carry, seen from where the eye sits (for the inventory): far_<id>, lying a little propped up as in the approved picture

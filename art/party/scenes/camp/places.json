@@ -27,6 +27,6 @@
  "sky_choir": {"at": [0.5, 5.65], "fire": 4.5, "fall": 0.7, "floor": 1},
  "mire_bog": {"at": [2.4, 5.5], "fire": 4.8, "night": 0.5, "fall": 0.75},
  "mire_hut": {"at": [0.9, 5.5], "fire": 4.5, "fall": 0.7},
- "garden_grove": {"at": [-0.6, 6.2], "fire": 4.5, "night": 0.45, "fall": 0.75, "floor": 1, "loam": 0.8},
+ "garden_grove": {"at": [-0.6, 6.2], "fire": 4.5, "night": 0.45, "fall": 0.75, "floor": 1, "loam": 0.8, "add": [[".012f * ns(V(x * 24, 3, z * 24))", "0.f"], ["voro(V(p.x * 7.f, 1, p.z * 7.f))", "voro(V(p.x * 13.f + .5f * ns(p * 9.f), 1, p.z * 19.f + .5f * ns(p * 8.f)))"], ["s.ln = .40f * ss(.12f, .03f", "s.ln = .20f * ss(.10f, .03f"]]},
  "garden_walk": {"at": [0.7, 5.65], "fire": 4.5, "night": 0.36, "fall": 0.75}
 }
