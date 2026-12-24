@@ -1,0 +1,41 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   the seal on the writ has gone (0 nodes)
+ok   fifty loaves paid for (500 gold)
+ok   never more than one gesture and the one leaving (1)
+ok   nothing left on the layer after fifty purchases (0)
+ok   nothing left in the tree (597 nodes before, 597 after)
+ok   the purse shows the true sum (99490)
+ok   a screen drawn again goes on with the roll (99482, then 99482, to 99480)
+ok   and it ends on the true sum
+ok   the price that cannot be paid shakes
+ok   and nothing else happens
+ok   it comes to rest in its place
+ok   a purchase is not a button's click (["mus.merchant.drowned", "amb.merchant.drowned"])
+ok   shop.gold, as many as it is worth, no take twice in a sum (10: 1 in 0.00 s, 25: 2 in 0.10 s, 45: 4 in 0.26 s, 70: 5 in 0.34 s, 110: 8 in 0.58 s, 160: 10 in 0.73 s, 220: 12 in 0.84 s)
+ok   shop.ostia, as many as it is worth, no take twice in a sum (2: 1 in 0.00 s, 9: 1 in 0.00 s, 26: 3 in 0.18 s, 48: 5 in 0.34 s, 84: 9 in 0.66 s, 160: 12 in 0.84 s)
+ok   110 gold sent: 8 coins seen, 8 heard (8, 8)
+ok   eight purchases in a row, 12 coins, no take twice running (["gold_06.wav", "gold_02.wav", "gold_04.wav", "gold_13.wav", "gold_10.wav", "gold_08.wav", "gold_09.wav", "gold_04.wav", "gold_03.wav", "gold_10.wav", "gold_05.wav", "gold_02.wav"])
+ok   one bag, open all the while (["open"])
+ok   then it is shut and carried off (0)
+ok   a card on its way to the satchel, a seal over the button
+ok   the click reaches the button beneath (1)
+ok   nothing drawn takes the mouse (0)
+ok   the seal lies on the new card
+ok   a click ends it (0)
+ok   a locked button holds when it is pressed
+ok   and stands where it stood
+ok   every act cleans up after itself (0)
+ok   60 gold is five coins on the table (5)
+ok   they land once, the figure says 70 and they lie there
+ok   those not kept are gone again (5 on the table)
+ok   Subtle: nothing crosses, the figure and the landing still come
+ok   ui_effects: nothing flies
+ok   ui_effects: the figure still ends on the true sum
+ok   reduced_motion: nothing flies
+ok   reduced_motion: the figure still ends on the true sum
+ok   another player's press shows nothing here
+ok   our own does
+ok   nothing left after fifty acts in the cellar (0; 720 and 720 nodes)
+ok   the dish shows the true sum (40 ostia)
+PASS

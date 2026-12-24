@@ -1,0 +1,78 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   write a save
+ok   overwrite it
+ok   read back the newest
+ok   no leftovers after a clean write
+WARNING: SaveIO: user://test_saves/io_probe.json was unreadable; recovered from user://test_saves/io_probe.json.bak
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+ok   recover from .bak when the save is missing
+ok   a .bak alone still counts as a save
+ERROR: Parse JSON failed. Error at line 0: Unterminated String
+   at: parse_string (core/io/json.cpp:576)
+WARNING: SaveIO: user://test_saves/io_probe.json was unreadable; recovered from user://test_saves/io_probe.json.bak
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+ok   a torn save falls back to .bak
+ok   remove clears the save and its leftovers
+ok   no save reads as empty
+ok   pack round-trips int keys and types
+ERROR: Condition "CryptoCore::b64_decode(&w[0], buf.size(), &arr_len, (unsigned char *)cstr.get_data(), strlen) != OK" is true. Returning: Vector<uint8_t>()
+   at: base64_to_raw (core/core_bind.cpp:1160)
+ok   a broken blob unpacks to nothing
+ok   meta save carries its version
+ok   a version-0 run is refused and not offered
+ok   a version-1 run is refused and not offered
+ok   a current-version run loads
+ok   an old hero's deck is rebuilt from cards that exist
+WARNING: run.json was written by a newer Ostium (version 4).
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+ok   a run from a newer game is refused, not misread
+ok   playtest off: locked callings stay locked
+ok   playtest on: every calling is unlocked
+ok   debug on: every door is open
+ok   debug on: the book holds a hero of every calling
+ok   debug off: debug heroes leave the book
+ok   debug off: the last door is sealed again
+ok   settings save and load
+ok   descent for the fight tests
+ok   run with a fight reloads
+ok   the saved fight is found
+ok   resumed round 2 matches: hands, intents, rng
+ok   the resumed fight plays out exactly as the original
+ok   a committed Ordo is saved with the round
+ok   replaying the committed Ordo reaches the same state: no re-planning a round
+ok   a saved fight only resumes in its own room
+ok   a finished fight is gone from the save
+ok   plain sale at the sell rate (19)
+ok   tempering spend is recorded (70)
+ok   a tempered item sells for its tempering too (47)
+ok   rune set
+ok   selling returns the rune to the pouch: Fenn takes Masterwork Drowned Hauberk for 47 ostia, and smiles. Rune of Iron goes back in your pouch.
+ok   paid and gone from the armoury
+ok   temper then sell never profits
+ok   older tempered items count at list price
+ok   road-bought gear sells for no more than its gold (14)
+ok   found gear still sells at the full rate
+ok   no merchant gear sells above its gold
+ok   resolve earned in one fight is capped (50)
+ok   resolve never passes 100
+ok   descent for the rank-target tests
+ok   a front intent aims at the hero in front
+ok   after a Swap the front intent aims at the new front hero
+ok   the preview predicts the hero who moved into the front
+ok   a locked intent (blood-scent) keeps its hero
+ok   found a front attack intent to test
+ok   a descent with a fixed seed
+ok   reached a fight on the map
+ok   the fight is on
+ok   the fight header shows the real doom: round i · doom 1, level 0 · foe
+ok   the fight is in the save from its first round
+ok   Leave is locked while the round plays out
+ok   the committed Ordo is in the save before it plays
+ok   Leave unlocked after the round
+ok   between rounds the save holds no Ordo
+ok   left for the abbey
+ok   Continue resumes the same round, hands and foes
+ok   the round resumes with an empty Ordo
+ok   a round committed before a crash replays to the same result
+FAILS: 0

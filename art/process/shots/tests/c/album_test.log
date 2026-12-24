@@ -1,0 +1,35 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   the callings come first, in the house order
+ok   world cards, common stock and afflictions have tabs
+ok   every card is in exactly one section (1057 cards, 0 missing, 0 twice)
+ok   a calling opens on its starting deck and runs in rarity order
+ok   the Vessel's leaves stay sewn shut until it is found
+ok   and open once it is
+ok   a card still to be earned is locked (al_alkahest)
+ok   test cards found: bw_brace, bw_mace_blow
+ok   an open card never carried home is missing
+ok   a card in a hero's own deck is set down
+ok   fights add drawn, played (by hand and Sly, upgraded too) and Block: { "d": 4, "p": 4, "hit": 0, "bl": 14 }
+ok   a simulated fight records nothing
+ok   taking a card counts once; a strike or a pass does not
+ok   descents home: came home twice, won once, first on descent 3: { "d": 4, "p": 4, "hit": 0, "bl": 14, "t": 1, "c": 2, "w": 1, "first": 3 }
+ok   a card that came home is set down
+ok   the tally counts what is set down: [2, 102]
+ok   bw_mace_blow's blow is its own: dealt 6, credited [6, 6, 0, 0]
+ok   nothing is credited once the card has resolved
+ok   bw_brace's Block is credited to it
+ok   a simulated fight credits nothing
+ok   a spread holds eighteen cards (18)
+ok   the first pocket holds the section's first card
+ok   the leaf turns
+ok   the next spread starts at the nineteenth card (bw_hair_shirt)
+ok   and turns back
+ok   a token shows one frame metal alone
+ok   "set down" shows only cards set down (2)
+ok   a tongue opens its section
+ok   a card lifts out
+ok   the arrow moves to the next card
+ok   and it is set back
+ok   the album shuts
+album_test: PASS

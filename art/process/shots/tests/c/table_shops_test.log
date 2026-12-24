@@ -1,0 +1,62 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+---- cellarium
+ok   cellarium has a table
+ok   food: all of it is drawn (4)
+ok   room_food: all of it is drawn (4)
+ok   mid_food: all of it is drawn (4)
+ok   light: all of it is drawn (4)
+ok   room_light: all of it is drawn (4)
+ok   mid_light: all of it is drawn (4)
+ok   medicine: all of it is drawn (4)
+ok   room_medicine: all of it is drawn (4)
+ok   mid_medicine: all of it is drawn (4)
+ok   tools: all of it is drawn (4)
+ok   room_tools: all of it is drawn (4)
+ok   mid_tools: all of it is drawn (4)
+ok   the table opens
+ok   every loaf that goes along lies there (8)
+ok   a loaf is bought and lies on your side
+ok   two more
+ok   the one that is pressed goes back, paid out again
+ok   one of light
+ok   one of medicine
+ok   one of tools
+ok   eight loaves and no more
+ok   the slate keeps the count
+ok   with every work done all of it still has its place
+ok   without ostia nothing comes across
+ok   closed again
+ok   its pictures are let go at the door
+---- almonry
+ok   almonry has a table
+ok   good: all of it is drawn (35)
+ok   room_good: all of it is drawn (35)
+ok   mid_good: all of it is drawn (35)
+ok   arm: all of it is drawn (35)
+ok   room_arm: all of it is drawn (35)
+ok   mid_arm: all of it is drawn (35)
+ok   flask: all of it is drawn (16)
+ok   room_flask: all of it is drawn (16)
+ok   mid_flask: all of it is drawn (16)
+ok   belt: all of it is drawn (16)
+ok   room_belt: all of it is drawn (16)
+ok   mid_belt: all of it is drawn (16)
+ok   the table opens
+ok   5 pieces lie on the baize, each with its price
+ok   one is bought by its price (48) and waits in the armoury
+ok   the others keep their places
+ok   one is bought by taking hold of it
+ok   4 flasks lie in the straw
+ok   two go on the belt
+ok   a full belt takes no more
+ok   a wider belt
+ok   and another, and that is the widest
+ok   eight of the armoury to a page
+ok   and the rest on the next
+ok   Fenn takes one for 19 and its rune comes back
+ok   bare shelves and an empty armoury say so
+ok   without ostia nothing is sold
+ok   closed again
+ok   its pictures are let go at the door
+PASS

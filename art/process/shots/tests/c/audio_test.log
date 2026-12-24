@@ -1,0 +1,60 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   Audio autoload present
+ok   inventory loaded (1323 events)
+ok   every creature has a voice family
+ok   bus Music
+ok   bus Ambience
+ok   bus UI
+ok   bus World
+ok   bus SFX
+ok   bus Voice
+ok   SFX sends through World
+ok   world space applied (drowned reverb)
+ok   generic physical hit falls back to the blunt hit
+ok   hit.blunt has its own sound
+ok   hit.blade has its own sound
+ok   hit.pierce has its own sound
+ok   hit.claw has its own sound
+ok   hit.bite has its own sound
+ok   hit.lash has its own sound
+ok   heroes strike with their weapon class
+ok   a subclass rig falls back to its calling's weapon
+ok   creatures strike with claws and jaws
+ok   every creature has a weapon class
+ok   unknown id is silent
+ok   every ruler has a music id (45)
+ok   every ruler's music resolves
+ok   mus.event.drowned resolves
+ok   mus.merchant.drowned resolves
+ok   mus.shrine.drowned resolves
+ok   mus.camp.drowned resolves
+ok   elite and shop music resolve
+ok   every fight room has an ambience id (70)
+ok   every fight room's ambience resolves
+ok   amb.merchant.hive resolves
+ok   amb.shrine.hive resolves
+ok   amb.camp.hive resolves
+ok   empty id plays nothing
+ok   card.queue plays a rendered file
+ok   all 609 rendered files import
+ok   road and abbey take turns
+ok   fights layer
+ok   shrines and camps let the ambience lead
+ok   a shrine lifts the ambience
+ok   the road starts with its music
+ok   after a while the music waits for a phrase end (24.828)
+ok   then rests and the ambience comes up
+ok   asking for the same piece again leaves the rest alone
+ok   and comes back where it left off
+ok   a fight layers its music over the ambience
+ok   a new Button plays ui.press
+ok   Button metadata overrides its sound
+ok   a fight starts its world's ambience
+ok   a fight starts its music
+  fight events: ["voice.undead.attack", "act.swing", "hit.blade", "voice.hero_male.hurt", "voice.canine.attack", "act.swing", "hit.bite", "voice.hero_male.hurt", "voice.canine.attack", "act.swing", "hit.bite", "voice.hero_male.hurt"]
+ok   foes voice their actions
+ok   actions have wind-up sounds
+ok   effects land with sounds
+ok   physical hits name the striker's weapon class
+audio_test: 0 failure(s)

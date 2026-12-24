@@ -1,0 +1,35 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   the bow starts unspanned
+ok   a Shot cannot be loosed from an unspanned bow
+ok   the Windlass spans the bow
+ok   the bow holds one Span
+ok   the Shot spends the Span
+ok   the Quarrel deals 8 (8)
+ok   Pierce 2 carries into the foe behind (2)
+ok   Shots and Spans are counted
+ok   the Quarrel kills the frail foe
+ok   Pierce 2 plus the 3 past its death reach the foe behind (5)
+ok   Brace of Bows: the bow holds two Spans
+ok   the salamander is immune to Fire
+ok   Ordeal by Fire: it Confesses, immune becomes resists
+ok   and the Fire it lays now takes hold (1)
+ok   Put to the Question: immune steps down to normal
+ok   the Confession lapses after its rounds
+ok   a warded foe slain counts toward the Pursuivant's deed
+ok   Hook the Knee pulls the foe forward a rank
+ok   moving a foe is counted
+ok   Undertow: a moved foe's Stable stack turns Volatile and meets the other course
+ok   Splitter: stripped bare, the foe is Vulnerable
+ok   Shoulder to Shoulder: the hero in front attacks, the Billman's next hit gains 3 (3)
+ok   The Stake: the dead foe's Fire passes behind (4)
+ok   bulwark is open from the start
+ok   duelist is open from the start
+ok   elementalist is open from the start
+ok   alchemist has a deed: Set off 10 Conjunctions
+ok   oracle has a deed: Clear the Drowned Kingdom
+ok   hexweaver has a deed: Win a fight with a hero on Death's Door
+ok   vessel has a deed: Hidden. Something waits past the last door, for one who carries every colour there.
+ok   pursuivant has a deed: Slay 15 warded foes
+ok   billman has a deed: Win a descent with the Bulwark and the Duelist both in the company
+FAILS: 0
