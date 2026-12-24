@@ -208,6 +208,28 @@ func arrives() -> void:
 	UiStyle.settings.erase("ui_effects")
 
 ## Nothing lies on anything else, everything is on the stage, every name fits its slip: in every world, for one hero to four, with the longest names there are.
+## What hangs over the edge of the cloth (its outline: C0 in art/abbey_mock/ink3/table_merchant.py). His box stands against its far edge and is left out.
+func _off_cloth() -> Array:
+	var P := PackedVector2Array()
+	for q in [[-0.735, 3.01], [0.02, 3.004], [0.745, 3.012], [0.758, 3.30], [0.742, 3.55], [0.752, 3.805], [0.35, 3.825], [-0.5, 3.83], [-0.748, 3.808], [-0.738, 3.53], [-0.752, 3.28]]:
+		P.append(T().own.table.see(Vector3(q[0], T().own.top + 0.006, q[1])))
+	var R := []
+	for k in T().pieces:
+		if k != "box":
+			var p: TablePiece = T().pieces[k]
+			R.append([k, Rect2(p.spot + Vector2(p._d.o[0], p._d.o[1]), Vector2(p._d.w[0], p._d.w[1])).grow(-2)])
+	for n in T().words.get_children():
+		if n is Node2D and n.get_child_count() > 1 and n.get_child(1) is Sprite2D:
+			var s: Sprite2D = n.get_child(1)
+			R.append(["slip at %s" % n.position.round(), Rect2(n.position + s.position, s.region_rect.size * s.scale).grow(-2)])
+	var out := []
+	for r in R:
+		for c in [r[1].position, r[1].end, Vector2(r[1].position.x, r[1].end.y), Vector2(r[1].end.x, r[1].position.y)]:
+			if not Geometry2D.is_point_in_polygon(c, P):
+				out.append(r[0])
+				break
+	return out
+
 func layout() -> void:
 	var worst := ""
 	var over := 0
@@ -215,6 +237,7 @@ func layout() -> void:
 	var out := 0
 	var tight := 0
 	var lost := 0
+	var off_cloth := {}
 	for wk in Data.WORLDS:
 		for n in [1, 2, 3, 4]:
 			await sit(wk, n, 9999, "merchant", hash(wk) + n)
@@ -234,10 +257,13 @@ func layout() -> void:
 						over += 1
 						which[[R[i][0], R[j][0]]] = int(which.get([R[i][0], R[j][0]], 0)) + 1
 						worst = "%s %s on %s %s" % [R[i][0], R[i][1], R[j][0], R[j][1]]
+			for q in _off_cloth():
+				off_cloth[q] = true
 			for l in T().words.find_children("*", "Label", true, false):
 				if l.get_theme_font("font").get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x > l.size.x + 2.0:
 					tight += 1
 					worst = l.text
+	ok(off_cloth.is_empty(), "everything he sells and every slip lies wholly on his cloth (%s)" % [off_cloth])
 	ok(over == 0, "nothing lies on another thing (%d; %s; %s)" % [over, worst, which])
 	ok(out == 0, "everything is on the stage (%d; %s)" % [out, worst])
 	ok(tight == 0, "every word fits its slip (%d; %s)" % [tight, worst])
