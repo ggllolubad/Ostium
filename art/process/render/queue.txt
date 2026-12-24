@@ -6,4 +6,4 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd mlast sed -i 's/const READY := false/const READY := true/' scripts/merchant_table.gd && bash art/process/render/tests.sh merch_c 900 merchant_table_test && bash art/process/render/look.sh script tests/merchant_table_shot.gd drowned:full:4 drowned:way:4 drowned:poor:2 && mv /tmp/shots/script /tmp/shots/merch_last
+figures --px 1.5 strand_wife
