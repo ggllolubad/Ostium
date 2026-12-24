@@ -28,11 +28,9 @@ Settings, one line a room: `art/party/scenes/floors/rooms.json`; scene `floor.h`
 - A model that changes must be drawn again: `python3 tools/art/spoils_things.py rx_<key>` (1 minute on GitHub, `JOBS=4` for many), ship `rx_<key>.webp`, `rx_<key>_s.webp`, `things.json`.
 - All loot was drawn again from the present models on 2026-12-24.
 
-## 4. The camp: MOCKUPS ONLY, nothing in the game
-- Pictures `eof_camp_1..6`: arrival field camp, arrival waypoint, tending one hero, arms and runes, honing, the way back. Table of every part with prices: `end_of_fight_and_camp_src/notes_spoils_long.md` ("The camp: every part").
-- Plan: new `scripts/camp_view.gd` beside spoils_view.gd, behind its own setting (old screens stay: `show_field_camp`, `show_waypoint` in run_ui.gd). The company sits at the fire; things on the blanket are pressed: bedroll = rest AT ONCE, kettle = talk AT ONCE, whetstone = hone, tool roll = mend the kit; waypoint: linen, salts, splint, anvil, sickle, merchant's table. View leans in 0.6 s, "Back to the fire" leans out 0.5 s. Healing: one hero at a time, the picked one near, prices written. Use the same Run calls as the old screens so co-op, save and telemetry stay.
-- Exists: clean backgrounds (`src/backgrounds/`: N_nave field camp, N_crypt_vault waypoint, O_crypt_vault leaned in; 1600x1000, made by `mk.py` + `scene.h`), the mockup composer (`camp.gd`, `camp_bg.py`, c1..c6.json; paths inside point to the old machine), models of bedroll and anvil (`camp_things.py`, not yet in items3d). Missing: final backgrounds at 4K, the fire that moves, all code, tests.
-- Resting figures: `handover/resting_poses.md`. Agreed places (feet or seat on the ground, stage px): left 530,528 and 262,548 facing right; right 1080,540 and 1335,548 mirrored; fire's middle 800,545; blanket from y 600 down. Rig `assets/art/rigs_li/rest_<id>`, motions `rest_<id>`; a missing one falls back to the standing figure.
+## 4. The camp: LIVE since 2026-12-24
+Built after Cole's idea B, the blanket by the fire: all about it in `camp.md` beside this file (files, switch, traps, how the inventory uses the scene). His mockups were `pics/eof_camp_1..6`; every part with its price: `end_of_fight_and_camp_src/notes_spoils_long.md`.
+Resting figures: `resting_poses.md`.
 
 ## State of the rooms
 - **68 of 70 floors are live, all graded B+ by the reviewer** (09:37 to 12:50 on 2026-12-24, notes in `/home/claude/team/review/floors.md` of that day). The other two, `hive_road` and `rime_breach`, are drawn, but no encounter in data/encounters.json uses those rooms, so nobody has seen them with cards on: look before adding them to `SEEN` if a fight ever goes there.

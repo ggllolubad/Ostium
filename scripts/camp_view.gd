@@ -7,7 +7,7 @@ extends CampScene
 ## its buttons are RunUI's own, so co-op, telemetry and the save are as they were, and what is done is done by the same calls of Run.
 ## Off: the setting "camp_view" false, --old-camp, or a world whose place is not drawn: then the old sheets.
 
-const READY := false                    # switched on when the reviewer has passed it; before that: "camp_view": true in settings.json, or --camp
+const READY := true                     # passed by the reviewer 2026-12-24; off again: "camp_view": false in settings.json, or --old-camp
 const THINGS_Y := 704.0
 const THINGS_K := 1.14
 const FIELD := [
@@ -187,8 +187,8 @@ func _press(t: CampThing, name: String, cb: Callable, tip: String, can := true, 
 	b.disabled = b.disabled or not can
 	t.set_meta("dull", not can)
 	if not b.disabled:
-		b.mouse_entered.connect(func(): if is_instance_valid(t): t.raise(true))
-		b.mouse_exited.connect(func(): if is_instance_valid(t): t.raise(false))
+		b.mouse_entered.connect(t.raise.bind(true))
+		b.mouse_exited.connect(t.raise.bind(false))
 	return b
 
 func _title(t: String, sub: String, sub2 := "") -> void:
