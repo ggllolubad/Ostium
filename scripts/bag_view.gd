@@ -9,7 +9,7 @@ extends CampView
 ## Taking up, pointing, turning the satchel over and looking at a deck are each player's own and touch nothing. Only what changes the run (_deed) goes through RunUI's acts, so in co-op it reaches every machine,
 ## and only from the player whose hero it is. Off: the setting "bag_view" false, or --old-bag.
 
-const LIVE := false                     # switched on when the reviewer has passed it; before that: "bag_view": true in settings.json, or --bag
+const LIVE := true                      # passed by the reviewer on 2026-12-24 (B+). "bag_view": false in settings.json, or --old-bag: the old sheet
 const UP := 85.0                        # the whole scene lies this much higher than the camp's
 const PER := 10                         # so many spare things lie out at once; the rest wait in the satchel
 const CLOTH_X := [191.0, 547.0, 1052.0, 1408.0]         # the middle of each cloth
@@ -610,7 +610,7 @@ func _runes() -> void:
 		var x: float = 86.0 + i * step if few else 40.0 + (i + 0.5) * step
 		_lay(ks[i], Vector2(x, 868), 1.35 if few else 1.1, [-6.0, 5.0, -3.0, 8.0][i % 4])
 		var nm := String(Run.C.runes[ks[i]].name).trim_prefix("Rune of ").trim_prefix("the ")
-		_named(nm, Vector2(x, 885), step - 2.0, 16, 13)
+		_named(nm, Vector2(x, 885 if few or i % 2 == 0 else 900), step - 2.0 if few else step * 1.7, 16, 14)
 		if n[ks[i]] > 1:
 			_w("×%d" % n[ks[i]], Vector2(x + 17.0, 838), 17, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, 40.0)
 		_look(String(Run.C.runes[ks[i]].name), Rect2(x - step * 0.5, 838, step, 66), [String(Run.C.runes[ks[i]].text), "hammered into gear at the forge"])
@@ -670,7 +670,7 @@ func _tell(r: Rect2, name_: String, col: Color, lines: Array, fs := 18) -> void:
 	box.z_index = 20
 	box.set_meta("no_flair", true)
 	pane.add_child(box)
-	var all := [[name_, 22, UiStyle.font_sc, col]]
+	var all := [] if name_ == "" else [[name_, 22, UiStyle.font_sc, col]]
 	for l in lines:
 		if String(l if l is String else l[0]) != "":
 			var figure: bool = fs > 18 and " → " in String(l if l is String else l[0])
@@ -1034,6 +1034,22 @@ func _glide(o: Dictionary, to: Vector2, k: float, dur: float, high: float) -> vo
 	o.tw.tween_method(way, 0.0, 1.0, dur)
 	o.tw.tween_callback(done)
 
+## A soft dark behind what is held, so that it stands off from whoever it is held before.
+func _backing(t: CampThing, on: bool) -> void:
+	var g := t.get_node_or_null("behind")
+	if on and g == null:
+		var d := Sprite2D.new()
+		d.name = "behind"
+		d.texture = load("res://assets/art/ui/shop/light.png")
+		d.show_behind_parent = true
+		d.position = t.box.position + t.box.size * 0.5
+		d.scale = (t.box.size * 1.7 + Vector2(40, 40)) / d.texture.get_size()
+		d.self_modulate = Color(0.02, 0.015, 0.02, 0.88)
+		t.add_child(d)
+		t.move_child(d, 0)
+	elif not on and g != null:
+		g.free()
+
 ## The thing in the hand goes with the pointer.
 func _carry(quick: float) -> void:
 	if held.is_empty() or not is_instance_valid(held.own.node):
@@ -1055,6 +1071,9 @@ func _process(dt: float) -> void:
 			if c.has_meta("socket"):
 				var b: float = c.get_meta("socket")
 				c.modulate = Color(o.node.pic.modulate.r * b, o.node.pic.modulate.g * b, o.node.pic.modulate.b * b)
+	for o in own:
+		if is_instance_valid(o.node):
+			_backing(o.node, not held.is_empty() and is_same(o, held.own))
 	if not held.is_empty() and is_instance_valid(held.own.node):       # what is in the hand: its edge warm all round
 		held.own.node._lit.set_shader_parameter("edge", 1.5)
 	if u < 0.5 and leaf < 0:
@@ -1239,17 +1258,16 @@ func _say_change(q: Dictionary, ch: Array, lit: bool) -> void:
 	g.set_meta("no_flair", true)
 	c.add_child(g)
 	var good := ch.filter(func(w): return w[3]).size()
-	if ch.is_empty() or ch.size() > 2:
+	var ls := ch.map(func(w): return ["%s  %s → %s" % [w[0], w[1], w[2]], GOOD if w[3] else RED])
+	var long: bool = ls.any(func(q): return _wide(q[0], 18, UiStyle.font_sc) > 112.0)
+	if ch.is_empty() or ch.size() > 2 or (ch.size() == 2 and long):
 		var tx: String = "no change" if ch.is_empty() else ("better" if good == ch.size() else ("worse" if good == 0 else "mixed"))
 		say(tx, mid - Vector2(0, 15), 20, UiStyle.font_it, SOFT if ch.is_empty() or (good > 0 and good < ch.size()) else (GOOD if good > 0 else RED), HORIZONTAL_ALIGNMENT_CENTER, c, 200.0)
 		return
-	for k in ch.size():
-		var w: Array = ch[k]
-		var tx := "%s  %s → %s" % [w[0], w[1], w[2]] if w[0] != "stress" else "stress  %s" % w[2]      # what it was stands in full where the thing is held over
-		var f := 20
-		while f > 17 and _wide(tx, f, UiStyle.font_sc) > 150.0:
-			f -= 1
-		say(tx, mid + Vector2(0, (k - ch.size() * 0.5) * 24.0 - 3.0), f, UiStyle.font_sc, GOOD if w[3] else RED, HORIZONTAL_ALIGNMENT_CENTER, c, 220.0)
+	if long:                                 # its word over its figures, inside the ring
+		ls = [[ch[0][0], ls[0][1]], ["%s → %s" % [ch[0][1], ch[0][2]], ls[0][1]]]
+	for k in ls.size():
+		say(ls[k][0], mid + Vector2(0, (k - ls.size() * 0.5) * 22.0 - 3.0), 18 if ls.size() > 1 else 20, UiStyle.font_sc, ls[k][1], HORIZONTAL_ALIGNMENT_CENTER, c, 220.0)
 
 ## At the place it is held over: everything that would change, on a dark ground of its own beneath the thing.
 func _say_all(q: Dictionary, h: Dictionary, ch: Array) -> void:
@@ -1262,8 +1280,9 @@ func _say_all(q: Dictionary, h: Dictionary, ch: Array) -> void:
 	if not q.it.is_empty():
 		var goes: String = "back to %s" % first(Run.r.heroes[held.hero]) if held.hero >= 0 and Run.can_wear(Run.r.heroes[held.hero], q.it) else "into the satchel"
 		ls.append(["%s: %s" % [Abbey.item_name(q.it), goes], SOFT])
-	_tell(r, first(h), GILT, ls, 21)
-	_hint.position = Vector2(clampf(r.get_center().x - _hint.size.x * 0.5, 8.0, 1592.0 - _hint.size.x), r.position.y + 134.0).round()       # under the name of what lies there
+	_tell(r, "", GILT, ls, 21)               # whose it is stands lit above
+	var aside_ := {1: 34.0, 2: -34.0}.get(spots[seat_of[q.hero]], 0.0) as float      # the two inner ones: over the satchel's side
+	_hint.position = Vector2(clampf(r.get_center().x + aside_ - _hint.size.x * 0.5, 8.0, 1592.0 - _hint.size.x), r.position.y + 134.0).round()       # under the name of what lies there
 
 # ================================================================== mouse, keys, gamepad
 func _input(ev: InputEvent) -> void:

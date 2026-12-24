@@ -1,5 +1,5 @@
-# The inventory: BUILT 2026-12-24 (`scripts/bag_view.gd`), switched off until the reviewer has passed it
-Switch: `LIVE` at the top of `scripts/bag_view.gd`; before that `"bag_view": true` in settings.json or `--bag`. `--old-bag` always gives the old sheet (`RunUI.show_roster`, kept whole).
+# The inventory: BUILT AND ON since 2026-12-24 (`scripts/bag_view.gd`; reviewer B+ in the second round, every picture)
+Switch: `LIVE` at the top of `scripts/bag_view.gd`. `"bag_view": false` in settings.json or `--old-bag` gives the old sheet (`RunUI.show_roster`, kept whole).
 **Every function of the old sheet, and where it is now:** commission, world, second descent, doom, darkness, pilgrim's heart: top middle · gold, food, light, medicine, tools: foot left · relics n of cap: dark cloth · belt: the strap · each hero: name, HP, stress, wounds (else level) under them; calling, xp, grit,
 bonuses on pointing · four places with sockets and runes: their cloth · deck with counts, a card large: press the hero (with talents, path, wounds) · spare gear, equip: before the satchel · Back to the map or the camp. New: take off, hand on, exchange, choose the trinket's place, runes of the pack seen, what would change in figures at the place.
 | Task | Presses before, from the chart | Now |
@@ -17,7 +17,10 @@ bonuses on pointing · four places with sockets and runes: their cloth · deck w
 | `tests/bag_test.gd`, `tests/bag_coop_test.gd` | in tools/run_tests.sh | 
 | `tests/bag_shot.gd` | pictures: `look tests/bag_shot.gd <out> <world>:<state> --bag`, states in its head |
 **Co-op:** taking up, pointing, turning over, reading a deck are each player's own and send nothing. Only `_deed` goes through RunUI's acts ("bag:<hero>", checked by the hero's player). Spare things: only onto one's own heroes. One's own thing may be handed to the other player's hero if they have a free place; nothing of theirs is pushed out.
-**Traps:** a press must never write the screen anew unless the run changed (the number of the screen is what co-op counts) · things are matched by `is_same`, not by content: two Iron Rosaries are two things · the sheet of a hero (`leaf`) is a layer over the same screen · the Abbey's hero sheet (`shop_panel.gd _hero_sheet`) shares nothing with this; `_gear_place` is still used by the old forge.
+**While a thing is held:** the one it is held over is in the light, the rest steps back; the full figures stand on a note there (`_say_all`), the other places say theirs in the ring, or "better", "worse", "mixed" when it is too long (`_say_change`).
+**The fallen:** by today's rule (Abbey.return_home) a dead hero's gear stays theirs and comes home with them; nobody can take it during the run. Said once where their cloth was.
+**Left open:** Vessel, Billman and Pursuivant have no weapon in data/run.json (bare hands, their own bill, their own bow are written there). The Hollow Barrow's floating skull belongs to the camp's ground.
+**Traps:** after drawing anything of camp_set.py anew run `python3 tools/art/bag_set.py crumbs` (specks in the shadow pictures hang in the air) · a press must never write the screen anew unless the run changed (the number of the screen is what co-op counts) · things are matched by `is_same`, not by content: two Iron Rosaries are two things · the sheet of a hero (`leaf`) is a layer over the same screen · the Abbey's hero sheet (`shop_panel.gd _hero_sheet`) shares nothing with this; `_gear_place` is still used by the old forge.
 
 # How it came to this
 ## Cole's wish (, 2026-12-23, 23:48; mockups drawn 2026-12-24, nothing built)
