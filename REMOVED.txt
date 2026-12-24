@@ -1,2 +1,0 @@
-assets/art/rigs_li/great_refractor/forearm_n_rim2.webp
-assets/art/rigs_li/great_refractor/hand_n_rim.webp
