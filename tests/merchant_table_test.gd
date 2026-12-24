@@ -211,7 +211,7 @@ func arrives() -> void:
 ## What hangs over the edge of the cloth (its outline: C0 in art/abbey_mock/ink3/table_merchant.py). His box stands against its far edge and is left out.
 func _off_cloth() -> Array:
 	var P := PackedVector2Array()
-	for q in [[-0.735, 3.01], [0.02, 3.004], [0.745, 3.012], [0.758, 3.30], [0.742, 3.55], [0.752, 3.805], [0.35, 3.825], [-0.5, 3.83], [-0.748, 3.808], [-0.738, 3.53], [-0.752, 3.28]]:
+	for q in [[-0.735, 3.01], [-0.36, 2.992], [0.02, 3.004], [0.40, 2.990], [0.745, 3.012], [0.758, 3.30], [0.742, 3.55], [0.752, 3.805], [0.35, 3.825], [-0.5, 3.83], [-0.748, 3.808], [-0.738, 3.53], [-0.752, 3.28]]:
 		P.append(T().own.table.see(Vector3(q[0], T().own.top + 0.006, q[1])))
 	var R := []
 	for k in T().pieces:

@@ -165,8 +165,8 @@ def gold(b, x, y, z, n, rad, seed=1, r=.0165, bowl=0.0, sx=1.0):
 HEAPS = (0, 3, 7, 13, 21, 31, 44, 60, 80)
 def purse(i):
     import spoils
-    b = kit.B(); q = P(tuple(LAY['purse']))[0]; y = TOP + .013; put(b, 'purse_open', (q[0] - .062, y, q[1] + .004), .36, 8)
-    gold(b, q[0] + .058 + .004 * i, y, q[1] - .002, HEAPS[i], .019 + .0037 * i, 7, sx=1.22); return b
+    b = kit.B(); q = P(tuple(LAY['purse']))[0]; y = TOP + .013; put(b, 'purse_open', (q[0] - .057, y, q[1] + .004), .331, 8)
+    gold(b, q[0] + .0534 + .0037 * i, y, q[1] - .002, HEAPS[i], .0175 + .0034 * i, 7, r=.0152, sx=1.22); return b
 
 
 FILLS = (2, 5, 9, 14, 20, 27, 35, 44, 54)
