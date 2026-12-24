@@ -6,4 +6,7 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd hcA2 NODE_PATH=$(npm root -g) node art/process/team/hand_crops.js /tmp/shots/hcA2 700 firstbreaker mead_bearer
+figures --px 1.5 rest_bulwark rest_bulwark__ironwarden rest_bulwark__last_bastion
+figures --px 1.5 rest_bulwark__thornguard rest_hexweaver rest_hexweaver__doomsayer
+figures --px 1.5 rest_hexweaver__mirrorhex rest_hexweaver__pactbound rest_vessel
+figures --px 1.5 rest_vessel__hearth rest_vessel__mouth rest_vessel__whole
