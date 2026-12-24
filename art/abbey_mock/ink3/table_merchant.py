@@ -16,7 +16,7 @@ LAY = json.load(open(os.path.join(HERE, '../../../data/merchant_table.json')))
 OUT = os.path.join(HERE, '../../../assets/art/merchant')
 CAM = tc.Cam(**LAY['camera'])
 TOP = LAY['top']
-X0, X1, Z0, Z1 = -.93, .94, 2.955, 3.83                    # the boards
+X0, X1, Z0, Z1 = -.93, .94, 2.955, 3.74                    # the boards
 WD = ('#3e2f22', '#2a211a')
 
 
@@ -35,13 +35,13 @@ def scene():
 
 
 # the cloth: it follows the boards, sags into the gaps between them, and has been folded into eight so long that the folds stay
-C0 = [(-.735, 3.01), (-.36, 2.992), (.02, 3.004), (.40, 2.990), (.745, 3.012), (.758, 3.30), (.742, 3.60), (.752, 3.90), (.35, 3.92), (-.1, 3.91), (-.5, 3.925), (-.748, 3.90), (-.738, 3.55), (-.752, 3.28)]
+C0 = [(-.735, 3.01), (-.36, 2.992), (.02, 3.004), (.40, 2.990), (.745, 3.012), (.758, 3.30), (.742, 3.55), (.752, 3.805), (.35, 3.825), (-.1, 3.812), (-.5, 3.830), (-.748, 3.808), (-.738, 3.53), (-.752, 3.28)]
 def rise(x, z):
     q = np.stack([x, z, 0 * x], -1)
     h = .0050 * (1 + geo.fbm(q * (5, 7, 1), 8, 2)) + .0016 * (1 + geo.fbm(q * (16, 5, 1), 3, 2))
     for a, w, k in ((-.372, .0080, .0085), (.004, .0080, .0100), (.379, .0080, .0080)): h = h + k * np.exp(-((x - a - .006 * np.sin(z * 9)) / w) ** 2)
     for a, w, k in ((3.235, .0080, .0070), (3.505, .0080, .0085)): h = h + k * np.exp(-((z - a - .005 * np.sin(x * 7)) / w) ** 2)
-    far_ = np.clip((z - 3.70) / .16, 0, 1)                  # toward him it is no longer laid out: it goes up into what he wears
+    far_ = np.clip((z - 3.63) / .16, 0, 1)                  # toward him it is no longer laid out: it goes up into what he wears
     return h + far_ ** 1.5 * (.028 + .020 * np.sin(x * 13 + 1.2 * np.sin(x * 5)) + .012 * np.sin(x * 31 + z * 9))
 
 
@@ -74,8 +74,8 @@ def wear(im, cov, cam, win, px):
     m *= 1 + .16 * (n0 * on)[..., None] + .05 * n2[..., None]
     for cx, cz, r, k in ((-.50, 3.62, .115, .30), (.30, 3.40, .150, .22), (.62, 3.16, .085, .28), (-.17, 3.12, .070, .26), (-.62, 3.10, .060, .20)):      # something was spilt and dried
         e = np.hypot(x - cx, (z - cz) * 1.1) + .022 * n1 + .030 * n0 - r; m *= 1 - (on * k * (.22 * (1 / (1 + np.exp(np.clip(e / .006, -30, 30)))) + .62 * np.exp(-(e / .0035) ** 2)))[..., None]
-    for cx, cz, r in ((-.245, 3.735, .034), (-.215, 3.700, .034), (.545, 3.50, .030)): e = np.abs(np.hypot(x - cx, z - cz) - r); m *= 1 - (on * .34 * np.exp(-(e / .0022) ** 2) * np.clip(.55 + 1.2 * n0, .1, 1))[..., None]     # a cup stood here
-    zl, zh = np.interp(x, C[:5, 0], C[:5, 1]), 3.905; ds = [x - lo, hi - x, z - zl, zh - z]; e_ = np.min(ds, 0) + .0012 * n1; side = np.argmin(ds, 0); run = np.where(side < 2, z, x)      # a woven border, from the days when it was somebody's good cloth
+    for cx, cz, r in ((-.245, 3.640, .034), (-.215, 3.605, .034), (.545, 3.50, .030)): e = np.abs(np.hypot(x - cx, z - cz) - r); m *= 1 - (on * .34 * np.exp(-(e / .0022) ** 2) * np.clip(.55 + 1.2 * n0, .1, 1))[..., None]     # a cup stood here
+    zl, zh = np.interp(x, C[:5, 0], C[:5, 1]), 3.810; ds = [x - lo, hi - x, z - zl, zh - z]; e_ = np.min(ds, 0) + .0012 * n1; side = np.argmin(ds, 0); run = np.where(side < 2, z, x)      # a woven border, from the days when it was somebody's good cloth
     band = lambda c, w: np.clip((w - np.abs(e_ - c)) / .0008 + .5, 0, 1); thr = np.clip(.62 + .9 * n2 + .5 * n0, .12, 1)
     put_(band(.0385, .0026) * thr * .62, '#7a3e2c'); put_(band(.0725, .0026) * thr * .62, '#7a3e2c'); put_(band(.0330, .0010) * thr * .5, '#8a7a4c'); put_(band(.0780, .0010) * thr * .5, '#8a7a4c')
     u = (run % .052) / .052 - .5; v = (e_ - .0555) / .026; dm = np.abs(np.abs(u) + np.abs(v) * .62 - .30); put_((np.abs(v) < .5) * np.clip((.055 - dm) / .02 + .5, 0, 1) * thr * .55, '#8a7a4c'); put_((np.abs(v) < .5) * np.clip((.045 - np.abs(np.abs(u) - .5)) / .02 + .5, 0, 1) * (np.abs(v) < .22) * thr * .5, '#7a3e2c')
@@ -150,8 +150,8 @@ def gold(b, x, y, z, n, rad, seed=1, r=.0165, bowl=0.0, sx=1.0):
 HEAPS = (0, 3, 7, 13, 21, 31, 44, 60, 80)
 def purse(i):
     import spoils
-    b = kit.B(); q = P(tuple(LAY['purse']))[0]; y = TOP + .013; put(b, 'purse_open', (q[0] - .062, y, q[1] + .004), .40, 8)
-    gold(b, q[0] + .062 + .004 * i, y, q[1] - .004, HEAPS[i], .020 + .0045 * i, 7, sx=1.18); return b
+    b = kit.B(); q = P(tuple(LAY['purse']))[0]; y = TOP + .013; put(b, 'purse_open', (q[0] - .062, y, q[1] + .004), .36, 8)
+    gold(b, q[0] + .058 + .004 * i, y, q[1] - .002, HEAPS[i], .019 + .0037 * i, 7, sx=1.22); return b
 
 
 FILLS = (2, 5, 9, 14, 20, 27, 35, 44, 54)

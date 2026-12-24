@@ -16,7 +16,7 @@ static float ez(float a, float b, float x) { return ss(a, b, x); }
 #define BRIGHT 0
 #endif
 static int PWH_ = (PW = 1600, PH = 1000, 0);
-static const float T = .76f, ZN = 2.965f, ZF = 3.80f, XT = .80f, ZB = 4.12f, FOV = 61.f;
+static const float T = .76f, ZN = 2.965f, ZF = 3.71f, XT = .80f, ZB = 4.22f, FOV = 61.f;
 #include "spots.inc"
 // a purchase, BUY 0..1: three coins hop from your purse to SPOT, his glove comes down on them, draws them to his box
 static v3 gloveAt(v3 home) { if (BUY < 0) return home; v3 o = SPOT + V(.012f, home.y - T - .012f + .02f, .135f); v3 b = BOXP + V(-.03f, home.y - T + .03f, .120f); float up = sinf(PI * ez(.16f, .42f, BUY)) * .06f; v3 p = mix3(home, o, ez(.12f, .42f, BUY)); p = mix3(p, b, ez(.48f, .76f, BUY)); p = mix3(p, home, ez(.82f, 1.f, BUY)); return p + V(0, up + .03f * sinf(PI * ez(.82f, 1.f, BUY)), 0); }
