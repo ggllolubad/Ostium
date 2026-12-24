@@ -6,10 +6,7 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd celB_still python3 art/abbey_mock/ink3/table_cellarium.py still
-cmd celB_room python3 art/abbey_mock/ink3/table_cellarium.py room
-cmd celB_things python3 art/abbey_mock/ink3/table_cellarium.py things
-cmd celB_m1 python3 art/abbey_mock/ink3/table_cellarium.py move 1 6
-cmd celB_m2 python3 art/abbey_mock/ink3/table_cellarium.py move 7 12
-cmd celB_m3 python3 art/abbey_mock/ink3/table_cellarium.py move 13 18
-cmd celB_m4 python3 art/abbey_mock/ink3/table_cellarium.py move 19 24
+cmd mk4d_21 python3 art/process/refs/merchant/src/run4.py 21
+cmd mk4d_22 python3 art/process/refs/merchant/src/run4.py 22
+cmd mk4d_23 python3 art/process/refs/merchant/src/run4.py 23
+cmd mk4d_24 python3 art/process/refs/merchant/src/run4.py 24
