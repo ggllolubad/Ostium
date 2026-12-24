@@ -54,10 +54,26 @@ function stone(f, pts, faces, col = '#5a554e') {
     for (let i = 0; i < 4; i++) { const q = [b[0] + (0.15 + f.r() * 0.7) * (b[2] - b[0]), b[1] + (0.2 + f.r() * 0.4) * (b[3] - b[1])]; f.line([q, add(q, [6 + f.r() * 8, 10 + f.r() * 8]), add(q, [4 + f.r() * 14, 24 + f.r() * 12])], 1.3, INK, { op: 0.6 }); } });
   return d;
 }
-// the shadow a sitting body presses into the ground, and a few crumbs of earth along it. On the root, under everything
-function onGround(f, x0, x1, gy, h = 9) {
-  const m = (x0 + x1) / 2, r = (x1 - x0) / 2; f.bone('root');
-  f.flat(ell([m, gy - 2], r * 1.04, h, 0, 26), '#120d0b', { op: 0.42 }); f.flat(ell([m, gy - 2], r * 0.9, h * 0.6, 0, 26), '#0c0908', { op: 0.45 });
-  for (let i = 0; i < 12; i++) { const x = x0 + f.r() * (x1 - x0), s = 1.6 + f.r() * 3; f.part([[x - s, gy + 1], [x - s * 0.6, gy - s], [x + s * 0.5, gy - s * 0.9], [x + s, gy + 1]], { fill: '#4a3f33', inkW: 1, inkHeavy: 1.4, cast: false, hatch: false }); }
+// the ground under a resting hero, on the root and under everything: a tight dark line where each thing touches (spans: [[x0, x1], ...] of stone, heel, seat, hem), and one long
+// soft shadow falling away from the fire, which is always at the right (a mirrored hero's falls the other way by itself). reach: how far it runs out to the left of x0
+function onGround(f, spans, gy, o = {}) {
+  const x0 = Math.min(...spans.map(s => s[0])), x1 = Math.max(...spans.map(s => s[1])), reach = o.reach ?? 86, id = f.id('sh'); f.bone('root');
+  f.defs.push(`<filter id="${id}" x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="9 3.4"/></filter>`);
+  const long = [[x1 - 30, gy + 3], [x1 - 90, gy - 5], [(x0 + x1) / 2, gy - 9], [x0, gy - 9], [x0 - reach, gy - 5], [x0 - reach - 8, gy], [x0 - reach * 0.4, gy + 6], [(x0 + x1) / 2, gy + 7]];
+  f.raw(`<path d="${E.smooth(long, true)}" fill="#0b0808" opacity="0.5" filter="url(#${id})"/>`);
+  for (const [a, b] of spans) { f.flat(ell([(a + b) / 2, gy + 1], (b - a) / 2 + 5, 5.4, 0, 22), '#0e0a09', { op: 0.5 }); f.flat(ell([(a + b) / 2, gy + 1], (b - a) / 2 + 1, 3, 0, 22), '#070505', { op: 0.85 }); }
+  for (let i = 0; i < 9; i++) { const x = x0 + f.r() * (x1 - x0), s = 1.4 + f.r() * 2.4; f.part([[x - s, gy + 3], [x - s * 0.6, gy + 2 - s], [x + s * 0.5, gy + 2 - s * 0.9], [x + s, gy + 3]], { fill: '#4a3f33', inkW: 1, inkHeavy: 1.4, cast: false, hatch: false }); }
 }
-module.exports = { from, turned, placed, where, clip, spline, rope, stone, onGround, INK };
+// a torn end of cloth LYING on the ground: from its root (two points) out along the ground to a tip, flat, one long fold in it. Never a point standing on the ground line
+function lying(f, a, b, tip, col, o = {}) {
+  const d = norm(sub(tip, lerp(a, b, 0.5))), n = [-d[1], d[0]], m1 = lerp(a, tip, 0.55), m2 = lerp(b, tip, 0.5), w = o.w || 7, up = n[1] < 0 ? 1 : -1;
+  const p = [a, add(m1, mul(n, up * w * 0.5)), add(tip, add(mul(n, up * w * 0.45), mul(d, -8))), [...add(tip, mul(n, up * w * 0.1)), 1], add(tip, add(mul(d, -5), mul(n, -up * w * 0.35))), [...add(tip, add(mul(d, -11), mul(n, -up * w * 0.6))), 1], add(m2, mul(n, -up * w * 0.4)), b], s = f.part(p, Object.assign({ fill: col, tex: 'weave' + f.o.seed, texOp: 0.5, shade: 0.3, maxShade: 5, inkW: 1.2, inkHeavy: 2.6, cast: false }, o.look || {}));
+  clip(f, s, () => { const q = [lerp(a, b, 0.45), add(lerp(m1, m2, 0.5), mul(n, up * 1)), add(tip, mul(d, -10))]; f.stroke(q, w * 0.62, mix(col, '#0c0a10', 0.75), { op: 0.55 }); f.stroke(q.map(v => add(v, [0, -w * 0.42])), w * 0.5, mix(col, '#fff3d8', 0.4), { op: 0.4 }); });
+}
+// the upper lid let down over an eye that is part of the hero's own head. P: where the head has gone (from().P), hf: the standing head's frame, eye: [corner, top, corner] in head units,
+// k: how much of the eye it covers. Then the eye looks down: to the fire, or to the hands
+function lid(f, P, hf, eye, k, skin, w = 1.7) {
+  const at = q => hf([q]).map(P)[0], [a, t, b, low] = eye, m = lerp(t, low, k), e = [at(a), at(add(m, [-0.012, 0])), at(add(m, [0.016, 0.002])), at(b)];
+  f.flat([at(add(a, [-0.008, -0.008])), at(add(t, [-0.02, -0.018])), at(add(t, [0.03, -0.014])), at(add(b, [0.008, -0.01])), ...e.slice().reverse()], skin); f.line([at(add(a, [0, -0.012])), at(add(t, [0, -0.012])), at(add(b, [0, -0.014]))], w * 0.6, mix(skin, '#1a0c0a', 0.6), { op: 0.7 }); f.stroke(e, w * 1.7, INK);
+}
+module.exports = { from, turned, placed, where, clip, spline, rope, stone, onGround, lying, lid, INK };
