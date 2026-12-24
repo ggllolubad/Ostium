@@ -36,7 +36,7 @@ def make(S):
     char = sst(.60, .74, f); brown = sst(.16, .60, f); rim = sst(.935, 1.0, f) 
     # linen: a plain weave, slubs in both ways; the cloth has shrunk and cockled where it was hot
     u = (s.X + 5 * s.n(70, 11, 2)) / 2.3; v = (s.Y + 5 * s.n(70, 12, 2)) / 2.3; ck = (np.floor(u) + np.floor(v)) % 2; fu, fv = u % 1 - .5, v % 1 - .5; sl1 = sst(.62, .85, s.n((70, 2.3), 13, 1)); sl2 = sst(.66, .88, s.n((2.3, 60), 14, 1)); weave = np.where(ck > 0, np.cos(fv * np.pi) * (.7 + .8 * sl1), np.cos(fu * np.pi) * (.7 + .8 * sl2)).astype(F32)
-    h = weave * .50 * (1 - .6 * char) * (1 - .55 * fld(s)) + 6 * s.n(260, 15, 3)
+    h = weave * .50 * (1 - .6 * char) * (1 - .30 * fld(s)) + 6 * s.n(260, 15, 3)
     gyf, gxf = np.gradient(blur(f.astype(F32), 14 * S)); ang = np.arctan2(gyf, gxf)
     h += 4.2 * (s.n(46, 16, 2) - .5) * (.25 + 1.6 * sst(.15, .6, f))
     for k, (an, lo) in enumerate(((.5, 1.), (-.35, .8), (1.25, .7))):      # pulls: long dry creases, each way of its own patch
@@ -48,7 +48,7 @@ def make(S):
     # side seams, unpicked: a line of needle holes and ends of thread; the neck's band
     for x in (74, 1522): d = np.abs(s.X - x - 3 * (s.n(120, 35, 2) - .5)); h -= 1.0 * np.exp(-(d / 1.2) ** 2) * ((s.Y % 7) < 3.4); h += 1.1 * sst(9, 7.5, d)
     d = np.hypot((s.X - 800) / 1.0, (s.Y - 66) / .62) ; h += 2.0 * sst(9, 7, np.abs(d - 102))
-    c0, c1 = hexc(0xd0c9bd), hexc(0xaca69c); col = mix(np.broadcast_to(c0, s.col.shape), c1, sst(.35, .72, s.n(170, 41, 4))); cf = 1 - .82 * fld(s); col = hold(s, col, .55); col = col * (1 + (.13 * weave - .07) * (.35 + .65 * cf))[..., None] * (1 + (.22 * (s.n((80, 2.3), 13, 1) - .5) + .18 * (s.n((2.3, 70), 14, 1) - .5)) * cf)[..., None]
+    c0, c1 = hexc(0xd0c9bd), hexc(0xaca69c); col = mix(np.broadcast_to(c0, s.col.shape), c1, sst(.35, .72, s.n(170, 41, 4))); cf = 1 - .60 * fld(s); col = hold(s, col, .55); col = col * (1 + (.13 * weave - .07) * (.35 + .65 * cf))[..., None] * (1 + (.22 * (s.n((80, 2.3), 13, 1) - .5) + .18 * (s.n((2.3, 70), 14, 1) - .5)) * cf)[..., None]
     col = mix(col, hexc(0xc9c4bb), .5 * sst(.55, .8, s.n(60, 42, 3)))
     # old sweat and tallow, and the smear of a hand in ash
     for k, (x, y, r) in enumerate(((1090, 600, 80), (420, 330, 100), (690, 520, 60))): d = np.hypot(s.X - x, s.Y - y) + 40 * (s.n(50, 45 + k, 3) - .5) - r; col = mix(col, hexc(0x8a7a60), .34 * np.exp(-(d / 2.) ** 2) + .15 * (d < 0))
@@ -58,7 +58,7 @@ def make(S):
     # scorch, over all of it
     s.col = mix(s.col, hexc(0x86643f), .75 * brown * (1 - char)); s.col = mix(s.col, hexc(0x3a2417), .85 * sst(.50, .66, f)); ck_ = hexc(0x17120f) * (.75 + .7 * hsh(ci * 91)[..., None] * .6); s.col = mix(s.col, ck_, char); s.col = mix(s.col, hexc(0x9a9490), char * sst(.80, .95, f) * .55 * sst(.35, .6, s.n(5, 53, 2)))
     # it is still going: no light from it, a violet edge
-    lic = rim * sst(.35, .60, s.n(26, 54, 3)); s.em = (np.clip(lic * sst(.48, .66, s.n(60, 55, 3)), 0, 1)[..., None] * hexc(0x8a54dc) * .85 + np.clip(blur(lic * s.al, 3.4 * S), 0, 1)[..., None] * hexc(0x5a2fa0) * .50) * sst(850, 815, s.Y)[..., None].astype(F32)
+    lic = rim * sst(.35, .60, s.n(26, 54, 3)); s.em = (np.clip(lic * sst(.48, .66, s.n(60, 55, 3)), 0, 1)[..., None] * hexc(0x8a54dc) * .85 + np.clip(blur(lic * s.al, 3.4 * S), 0, 1)[..., None] * hexc(0x5a2fa0) * .50) * (sst(850, 815, s.Y) * sst(1566, 1550, s.X))[..., None].astype(F32)
     s.gl = (char * .55 * pl).astype(F32); s.f = f
     return s
 def before(im, s, S):
@@ -67,7 +67,7 @@ def before(im, s, S):
     if not len(ed): return im
     P = ed[r.choice(len(ed), 520)]; g = np.zeros(im.shape[:2], F32)
     for y, x in P:
-        if y < 832 and r.random() < .5: cv2.circle(g, (int((x + OF[0]) * S), int((y + OF[1]) * S)), int(r.uniform(3, 9) * S), float(r.uniform(.3, 1)), -1)
+        if y < 832 and x < 1552 and r.random() < .5: cv2.circle(g, (int((x + OF[0]) * S), int((y + OF[1]) * S)), int(r.uniform(3, 9) * S), float(r.uniform(.3, 1)), -1)
     g = blur(g, 5 * S) * (.35 + .9 * noise(im.shape[1], im.shape[0], 60 * S, 91, 3)); im += np.clip(g, 0, 1)[..., None] * hexc(0x6a3cc0) * .42
     for y, x in P:
         d = A(x - 800, (y - 510) * 1.7); a = np.arctan2(d[1], d[0]) + r.normal(0, .55); L_ = r.uniform(4, 17); q = A(x, y); e = q + L_ * A(np.cos(a), np.sin(a)); m = (q + e) / 2 + r.normal(0, L_ * .16, 2); cv2.polylines(im, [np.round((spline([q - (e - q) * .4, m, e], 5) + OF) * S * 16).astype(np.int32)], False, (hexc((0x14100f, 0x241c18, 0x3a302a)[r.integers(3)])).tolist(), max(1, int(r.uniform(.8, 1.9) * S)), cv2.LINE_AA, 4)

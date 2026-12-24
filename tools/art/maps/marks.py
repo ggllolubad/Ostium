@@ -40,7 +40,13 @@ fl = spline([(50, 45), (55, 55), (55.5, 62), (50, 67), (44.5, 62), (45.5, 56), (
 for k in range(9):
     q = 2.62 + k * .485 + .05 * (k % 2)
     if abs(np.sin(q)) < .93 or np.sin(q) < 0: l.ln([(50 + 30 * np.cos(q), 52 + 28 * np.sin(q)), (50 + (35.5 + k % 2) * np.cos(q), 52 + (33 + k % 2) * np.sin(q))], 1.8, .75, .2, .9)
-ink = np.clip(l.P.a, 0, 1)[..., None]; col = col * (1 - ink) + C('1a110a') * ink; col = col * disc[..., None] + C('1a110a') * (1 - disc[..., None]); o = np.dstack([col * rim[..., None], rim]); o = cv2.resize(o, (N, N), interpolation=cv2.INTER_AREA); al = o[..., 3:]; save(np.dstack([np.where(al > .004, o[..., :3] / np.maximum(al, .004), C('1a110a')), al]), 'here')
+ink = np.clip(l.P.a, 0, 1)[..., None]
+def put(col, name): col = col * disc[..., None] + C('1a110a') * (1 - disc[..., None]); o = np.dstack([col * rim[..., None], rim]); o = cv2.resize(o, (N, N), interpolation=cv2.INTER_AREA); al = o[..., 3:]; save(np.dstack([np.where(al > .004, o[..., :3] / np.maximum(al, .004), C('1a110a')), al]), name)
+# on a dark map a lit disc would outshine the choices: there only the lantern burns, its ironwork caught by the flame, on a disc as dark as the other rooms
+fa = np.zeros((512, 512), np.uint8); cv2.fillPoly(fa, [np.int32(fl * 5.12)], 255); fa = blur(fa.astype(F32) / 255, 1.2)[..., None]; r_ = np.hypot(xx - 50, (yy - 57))[..., None]; pane = (sst(36.5, 38, xx) * sst(63.5, 62, xx) * sst(38, 40, yy) * sst(72, 70, yy))[..., None]
+dk = np.broadcast_to(C('17110c'), col.shape); dk = dk + (C('6b4416') - C('17110c')) * np.exp(-(r_ / 17) ** 2); dk = dk * (1 - pane) + (C('c98a2e') * np.exp(-(r_ / 15) ** 2) + C('4a2f12') * (1 - np.exp(-(r_ / 15) ** 2))) * pane; dk = dk * (1 - ink) + (C('d9a24a') * np.exp(-(r_ / 34) ** 2) + C('8a6530') * (1 - np.exp(-(r_ / 34) ** 2))) * ink; dk = dk * (1 - fa) + C('ffd978') * fa; edge = (np.exp(-((d - 41.2) / 1.0) ** 2) * (.75 + .5 * br))[..., None]; dk = dk * (1 - edge) + C('a8742c') * edge
+o = np.dstack([dk * rim[..., None], rim]); o = cv2.resize(o.astype(F32), (N, N), interpolation=cv2.INTER_AREA); al = o[..., 3:]; save(np.dstack([np.where(al > .004, o[..., :3] / np.maximum(al, .004), C('1a110a')), al]), 'here_dark')
+put(col * (1 - ink) + C('1a110a') * ink, 'here')
 T = sorted(os.listdir(D)); im = Image.new('RGB', (7 * 200, 3 * 200), (120, 40, 40))
 for i, f in enumerate(x for x in T if x.endswith('.webp')): q = Image.open(f'{D}/{f}').resize((196, 196)); im.paste(q, ((i % 7) * 200, (i // 7) * 200), q)
 im.save('/tmp/marks.jpg'); print(len(T))

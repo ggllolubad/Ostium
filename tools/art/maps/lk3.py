@@ -314,7 +314,7 @@ def barrow3(l, x, y, w, kind='', sd=1, tone=.4):
     else:
         q = [(x - d, y), (x - d * .9, y - d * 2), (x + d * .9, y - d * 2), (x + d, y)]; l.wipe(q); l.doors = getattr(l, 'doors', []) + [q]; l.form(tr(outline([(-1.9, -1.95), (-1.7, -2.7), (1.6, -2.85), (1.9, -2.05)], .06, .5, sd), x, y, d), 2.4, tone * .6); [l.form(tr(outline([(s_ * 1.02, 0), (s_ * .95, -1.95), (s_ * 1.7, -1.95), (s_ * 1.85, 0)], .05, .5, sd + s_ + 2), x, y, d), 2.2, tone * .6) for s_ in (-1, 1)]
     if kind == 'ring': [l.form(tr(outline([(-.5, 0), (-.42, -1.3 * h_), (.05, -1.6 * h_), (.46, -1.2 * h_), (.5, 0)], .05, .3, i), x + u * w, y + v * w, w * .10, t), 2.2, tone * .6) for i, (u, v, h_, t) in enumerate(((-1.12, .04, 1.2, -5), (-.80, .13, 1., 4), (-.42, .17, .9, -3), (.44, .17, 1.05, 6), (.82, .12, .7, 24), (1.14, .03, 1.3, 3)))]
-    if kind == 'road': [(l.ln([(x + u * w, y + v * w), (x + u * w, y + v * w - w * h_)], 3.2, 1, .2, .1), l.blk(spline([(x + u * w - w * .035, y + v * w - w * h_), (x + u * w - w * .02, y + (v - h_ - .13) * w), (x + u * w + w * .03, y + (v - h_ - .20) * w), (x + u * w + w * .04, y + (v - h_ - .02) * w)], 4, True))) for u, v, h_ in ((-.30, .06, .26), (.30, .06, .26), (-.42, .20, .32), (.42, .20, .32))]
+    if kind == 'road': [(l.ln([(x + u * w, y + v * w), (x + u * w, y + v * w - w * h_)], 3.2, 1, .2, .1), l.blk(spline([(x + u * w - w * .035, y + v * w - w * h_), (x + u * w - w * .02, y + (v - h_ - .13) * w), (x + u * w + w * .03, y + (v - h_ - .20) * w), (x + u * w + w * .04, y + (v - h_ - .02) * w)], 4, True))) for u, v, h_ in ((-.30, .0, .26), (.30, .0, .26), (-.50, .02, .30), (.50, .02, .30))]
 def funeral(l, x, y, s):
     """four bent bearers under one coffin, a priest before it, the grave dug"""
     f = lambda p: tr(p, x, y, s)
