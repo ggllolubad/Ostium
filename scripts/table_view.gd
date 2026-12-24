@@ -38,6 +38,7 @@ static func still_eye() -> bool:
 
 func _ready() -> void:
 	size = Vector2(1600, 1000)
+	theme = UiStyle.note_theme()   # notes by the pointer: the dark cloth of the camp, not the pale parchment
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	kit = TableSet.enter(shop)
 	var J := kit.J

@@ -644,6 +644,7 @@ func step() -> bool:
 	building = true
 	ui.next_who = ui._owner(Run.r.heroes[p.hero]) if p.has("hero") else 1
 	ui._screen("", "", "res://assets/art/paper.png", true)
+	ui.screen.theme = UiStyle.note_theme()
 	match String(p.kind):
 		"card", "legendary":
 			_offer(p)

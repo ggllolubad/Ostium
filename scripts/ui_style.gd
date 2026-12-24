@@ -87,6 +87,20 @@ static func add_symbol_fallback() -> void:
 		if not f.fallbacks.has(sym):
 			f.fallbacks = f.fallbacks + [sym]
 
+## Notes by the pointer over the physical scenes (tables, floor after a fight, merchant): dark cloth with pale words, no parchment. Laid on
+## the scene's root; everything else still comes from the game's theme.
+static var _notes: Theme = null
+static func note_theme() -> Theme:
+	if _notes == null:
+		_notes = Theme.new()
+		var b := StyleBoxTexture.new()
+		b.texture = load("res://assets/art/camp/set/note.webp")
+		b.set_texture_margin_all(16)
+		b.set_content_margin_all(12)
+		_notes.set_stylebox("panel", "TooltipPanel", b)
+		_notes.set_color("font_color", "TooltipLabel", CREAM)
+	return _notes
+
 static func make_theme() -> Theme:
 	load_fonts()
 	var t := Theme.new()

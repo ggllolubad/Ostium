@@ -176,6 +176,7 @@ func step(st: Dictionary) -> void:
 	building = true
 	ui.next_who = 0                  # co-op: anyone may buy; a card goes to its hero's player
 	ui._screen("", "", "res://assets/art/paper.png", true)
+	ui.screen.theme = UiStyle.note_theme()
 	building = false
 	hits = {}
 	var key := "%s|%s" % [Run.r.get("seed", ""), Run.r.at]
