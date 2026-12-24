@@ -4,6 +4,7 @@
   camera  cx cz E ph FL [HZ th]        the eye, as in art/abbey_mock/ink3/table_cam.py (stage px 1600 x 1000)
   light   lamps [[x,y,z],colour,strength,radius,fall], amb, expo, vig, focus
   places  {name: {at: [sx, sy] stage px of the middle, y: height of the cloth, m: how wide a thing of size 1 is there (metres), ground: [kind, c1, c2, p]}}
+          k: {id or its beginning: larger or smaller than m says}; tilt: propped up toward us (degrees); patch: four corners [x, y, z] of what it lies on, when that is small; drape: [[id beginnings], [x, z], [x, z]] hangs over the edge between two points
           a place may be seen from another camera (cam: its name in the file) at the same spot of the table (of: [sx, sy] in the first camera's view)
 Writes a sheet a place: <out>/<place>.webp (RGBA), <place>_s.webp (red: how much light is left on the cloth at rest, green: when it is lifted `lift` metres), and
 <place>.json {id: {r: rect in the sheet, s: rect in the shadows' sheet, o: [x, y] of the picture's corner from the place's middle, w: [w, h], so, sw: the same for the shadow, in stage px}}.
@@ -13,7 +14,7 @@ import json, os, sys, time
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import kit, gear, relics, relics_iron, supplies, relics_wild, relics_holy, relics_craft
+import kit, gear, relics, relics_iron, supplies, relics_wild, relics_holy, relics_craft, laid
 import cv2, render, table_cam as tc
 from geo import *
 INKC = (render.INK * 255).astype(np.uint8)
@@ -36,6 +37,7 @@ def ground(S, pl, c, see=True):
     k, c1, c2, p = pl['ground']
     y = pl.get('y', .806)
     m = grid(lambda u, v: (c[0] + (u - .5) * 1.1, 0 * u + y, c[2] + (v - .5) * 1.1), 2, 2)
+    if 'patch' in pl: a, b, d, e = A(pl['patch']); m = grid(lambda u, v: tuple(np.moveaxis((a + (b - a) * u[..., None]) * (1 - v[..., None]) + (e + (d - e) * u[..., None]) * v[..., None], -1, 0)), 12, 6); up = np.cross(m.V[m.F[0, 1]] - m.V[m.F[0, 0]], m.V[m.F[0, 2]] - m.V[m.F[0, 0]])[1]; m.F = m.F if up > 0 else m.F[:, ::-1]      # only as large as what it lies on
     m.T = m.V[:, [0, 2, 1]].copy()
     S.add(m, k, c1, c2, tuple(p), shine=.04, see=see)
 
@@ -49,7 +51,15 @@ def parts(id):
     return _made[id]
 
 
-def lay(S, id, c, y, wide, see=True, lift=0.0, clear=True, turn=None, skip=()):
+def over_edge(v, y, p, q, r=.016, fall=78):
+    """what lies past the line p-q (world x, z) bends round it and hangs down: a coat over an anvil"""
+    p, q = A(p), A(q); d = (q - p) / np.linalg.norm(q - p); n = A((d[1], -d[0])); n = n if n[1] < 0 else -n      # toward us
+    t = (v[:, [0, 2]] - p) @ n; h = v[:, 1] - y; e = np.maximum(t, 0); m = np.radians(fall); a = np.minimum(e / r, m); rest = np.maximum(e - r * m, 0)
+    f = r * np.sin(a) + rest * np.cos(m) + h * np.sin(a); g = -(r * (1 - np.cos(a)) + rest * np.sin(m)) + h * np.cos(a); o = v.copy(); k = t > 0
+    o[k, 1] = y + g[k]; s = np.where(k, f - e, 0); o[:, 0] += n[0] * s; o[:, 2] += n[1] * s; return o
+
+
+def lay(S, id, c, y, wide, see=True, lift=0.0, clear=True, turn=None, skip=(), foot=False, tilt=0.0, drape=None):
     """puts the thing in the scene; returns its corners. id may be a kit.B built where it lies, in the scene's own metres"""
     if isinstance(id, kit.B):
         for i, (m, kind, c1, c2, p, k) in enumerate(id.parts):
@@ -58,13 +68,16 @@ def lay(S, id, c, y, wide, see=True, lift=0.0, clear=True, turn=None, skip=()):
     M, b = parts(id)
     V = np.concatenate([p[0].V for i, p in enumerate(b.parts) if i not in b.nofit])
     a = np.radians(-(M['turn'] if turn is None else turn)); R = A([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
+    if tilt: q = np.radians(tilt); R = A([[1, 0, 0], [0, np.cos(q), -np.sin(q)], [0, np.sin(q), np.cos(q)]]) @ R
     W = V @ R.T; lo, hi = W.min(0), W.max(0)
     s = wide * M['size'] / max(hi[0] - lo[0], (hi[2] - lo[2]) * 1.06, (hi[1] - lo[1]) * 1.32)
-    mid = A([(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2]); put = lambda v: (v @ R.T - mid) * s + (c[0], y + lift + .0006, c[2])
+    mid = A([(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2]); le = np.radians(M.get('lean', 0) if see or foot else 0); Q = A([[1, 0, 0], [0, np.cos(le), -np.sin(le)], [0, np.sin(le), np.cos(le)]]); bend = (lambda v: over_edge(v, y + lift, *drape)) if drape else (lambda v: v); put = lambda v: bend(((v @ R.T - mid) * s) @ Q.T + (c[0], y + lift + .0006, c[2]))      # leaned back only for the eye, never for the shadow
+    if foot: return [(put(m.V), (m.V @ R.T - mid)[:, 1] * s, m.F) for i, (m, *_) in enumerate(b.parts) if i not in b.flames]
+    whole = (hi[0] - lo[0]) * max(hi[2] - lo[2], (hi[1] - lo[1]) * .8)
     for i, (m, kind, c1, c2, p, k) in enumerate(b.parts):
         q = m.copy(); q.V = put(m.V); q.T = m.T * TS.get(kind, .62); q.crease = m.crease
         if not clear and i in b.clear or i in skip: continue
-        k = dict(k); sh = k.pop('shadow', True); S.add(q, kind, c1, c2, p, see=see, shadow=sh, **k)
+        k = dict(k); sh = k.pop('shadow', True); T = m.V[m.F]; ar = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1).sum() / 8 / whole; k['ink'] = k.get('ink', 1.0) * float(np.clip(.52 + .48 * (ar / .10) ** .7, 0, 1)); S.add(q, kind, c1, c2, p, see=see, shadow=sh, **k)      # a crumb has not the line of a chest
     for p, col, kk in b.lights if see or lift == 0 else []: S.lamp(tuple(put(A([p]))[0]), col, kk * .5, .006, 3, 9.0)
     return put(np.concatenate([p[0].V for p in b.parts]))
 
@@ -72,32 +85,41 @@ def lay(S, id, c, y, wide, see=True, lift=0.0, clear=True, turn=None, skip=()):
 def shoot(J, id, pl, px=2.2, lift=.035, seed=11, turn=None, flames=False):
     """-> picture RGBA, shadows RG, where they lie (stage px from the place's middle)"""
     ck = pl.get('cam', 'camera'); cam = tc.Cam(**J[ck]); y = pl.get('y', .808); px = pl.get('px', px)
-    c = tc.Cam(**J['camera']).at(*pl['of'], y) if 'of' in pl else cam.at(*pl['at'], y); at = cam.stage(c); wide = pl.get('m', 1)
+    c = tc.Cam(**J['camera']).at(*pl['of'], y) if 'of' in pl else cam.at(*pl['at'], y); at = cam.stage(c); wide = pl.get('m', 1); fit = max((k for k in pl.get('k', {}) if isinstance(id, str) and id.startswith(k)), key=len, default=None); wide *= pl['k'][fit] if fit else 1
+    more = dict(tilt=pl.get('tilt', 0.0)); more.update(drape=pl['drape'][1:]) if 'drape' in pl and isinstance(id, str) and id.startswith(tuple(pl['drape'][0])) else None
     new = lambda: scene(J, seed, ck); clear = [] if isinstance(id, kit.B) else parts(id)[1].clear
-    S = new(); W = lay(S, id, c, y, wide, turn=turn); q = cam.stage(W); a = np.floor(q.min(0)) - 5; b = np.ceil(q.max(0)) + 5
+    S = new(); W = lay(S, id, c, y, wide, turn=turn, **more); q = cam.stage(W); a = np.floor(q.min(0)) - 5; b = np.ceil(q.max(0)) + 5
     a, b = np.floor(a / 2) * 2, np.ceil(b / 2) * 2
     win = (*a, *b); ground(S, pl, c, see=False); n = lambda im: (np.clip(im, 0, 1) * 255 + .5).astype(np.uint8)
     im = n(S.shot(px, win, spp=1.5)); cov = np.asarray(S.g['oid']) >= 0; ink = np.asarray(S.inkA); first = np.asarray(S.g['oid']).copy()
     if clear:                      # clear glass: what is in it and behind it, then the glass over that
-        oid = np.asarray(S.g['oid']).copy(); gl = np.isin(oid, clear); S = new(); lay(S, id, c, y, wide, clear=False, turn=turn); ground(S, pl, c, see=False); i2 = n(S.shot(px, win, spp=1.5)); c2 = np.asarray(S.g['oid']) >= 0
-        lum = im.max(-1) / 255.; g = np.clip(.26 + .9 * np.clip(lum - .42, 0, 1), 0, 1); g = np.where(gl, np.maximum(g, ink), 1.)[..., None]
+        oid = np.asarray(S.g['oid']).copy(); gl = np.isin(oid, clear); S = new(); lay(S, id, c, y, wide, clear=False, turn=turn, **more); ground(S, pl, c, see=False); i2 = n(S.shot(px, win, spp=1.5)); c2 = np.asarray(S.g['oid']) >= 0
+        lum = im.max(-1) / 255.; bd = np.full(oid.max() + 2, .26); [bd.__setitem__(i, v) for i, v in parts(id)[1].body.items() if i < len(bd)]; g = np.clip(bd[np.maximum(oid, 0)] + .9 * np.clip(lum - .42, 0, 1), 0, 1); g = np.where(gl, np.maximum(g, ink), 1.)[..., None]
         al = np.where(gl, np.maximum(np.maximum(c2, 0) * 1., g[..., 0]), 1.); im = np.where(gl[..., None], (im * g + i2 * c2[..., None] * (1 - g)) / np.maximum(g + c2[..., None] * (1 - g), 1e-3), im); alpha = np.where(cov, al, ink)
     else: alpha = np.where(cov, 1.0, ink)
     im = np.dstack([np.where(cov[..., None], im, INKC).astype(np.uint8), n(alpha)])
     fire = [] if isinstance(id, kit.B) or not flames else parts(id)[1].flames
     if fire:                       # the fire on a picture of its own; the thing again without it (its light stays), clear glass whole
-        o1 = np.asarray(first); on = np.isin(o1, fire); S = new(); lay(S, id, c, y, wide, turn=turn, skip=fire); ground(S, pl, c, see=False); i3 = n(S.shot(px, win, spp=1.5)); c3 = np.asarray(S.g['oid']) >= 0; k3 = np.asarray(S.inkA)
+        o1 = np.asarray(first); on = np.isin(o1, fire); S = new(); lay(S, id, c, y, wide, turn=turn, skip=fire, **more); ground(S, pl, c, see=False); i3 = n(S.shot(px, win, spp=1.5)); c3 = np.asarray(S.g['oid']) >= 0; k3 = np.asarray(S.inkA)
         near = cv2.dilate(on.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0; fl_ = np.dstack([im[..., :3], np.where(near, im[..., 3], 0).astype(np.uint8)]); im = np.where(near[..., None], np.dstack([np.where(c3[..., None], i3, INKC).astype(np.uint8), n(np.where(c3, 1.0, k3))]), im)
     # the shadows, wider than the thing, half as dense
     mg = 34 if ck == 'camera' else 16; w2 = (a[0] - mg, a[1] - mg * .6, b[0] + mg * 1.8, b[1] + mg * 1.8); sp = px / 2
     def fl(see_item, up):
         S = new()
-        if see_item: lay(S, id, c, y, wide, see=False, lift=up, turn=turn)
+        if see_item: lay(S, id, c, y, wide, see=False, lift=up, turn=turn, **more)
         ground(S, pl, c); return S.shot(sp, w2, spp=2.0, hatch=0)
     g0, g1, g2 = fl(False, 0), fl(True, 0), fl(True, lift); k = np.array([.3, .55, .15]); s_ = lambda g: cv2.GaussianBlur((g @ k).astype(np.float32), (0, 0), .8); z = np.maximum(s_(g0), 1e-3)
     r, g = np.clip(s_(g1) / z, 0, 1), np.clip(cv2.GaussianBlur(s_(g2), (0, 0), 2.0) / z, 0, 1)
+    if 'patch' in pl: on = cv2.erode((z > .02).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0; soft_ = cv2.GaussianBlur(on.astype(np.float32), (0, 0), 1.2); r, g = 1 - (1 - r) * soft_ * on, 1 - (1 - g) * soft_ * on
     # the ground's own grain is no shadow: what most of the rim shows is full light
     for q in (r, g): e = np.concatenate([q[2:6, 6:-6].ravel(), q[-6:-2, 6:-6].ravel(), q[6:-6, 2:6].ravel(), q[6:-6, -6:-2].ravel()]); q[:] = np.clip(q / np.clip(np.percentile(e, 30), .7, 1), 0, 1)
+    # where it touches: a tight dark line under every foot, whatever the lamps do
+    if not isinstance(id, kit.B):
+        M_ = np.zeros(r.shape, np.uint8); tr = lambda P: ((cam.stage(P) - (w2[0], w2[1])) * sp * 16).astype(np.int32)
+        for P, hh, F in lay(new(), id, c, y, wide, turn=turn, foot=True, **more):
+            T = F[hh[F].min(1) < .0030]
+            if len(T): cv2.fillPoly(M_, list(tr(np.where((hh < .010)[:, None], P, P)[T].reshape(-1, 3)).reshape(-1, 3, 2)), 255, shift=4) if len(T) < 40000 else None
+        d = cv2.dilate(M_, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * max(1, round(1.5 * sp)) + 1,) * 2)).astype(np.float32) / 255; r = r * (1 - .60 * cv2.GaussianBlur(d, (0, 0), .8 * sp)) * (1 - .28 * cv2.GaussianBlur(d, (0, 0), 3.2 * sp))
     # nothing at the rim of the picture, so no edge is ever seen
     h, w = r.shape; e = np.minimum(np.minimum(np.arange(w), w - 1 - np.arange(w))[None], np.minimum(np.arange(h), h - 1 - np.arange(h))[:, None]); e = np.clip(e / 9., 0, 1); r, g = 1 - (1 - r) * e, 1 - (1 - g) * e
     return im, np.dstack([n(r), n(g), n(g * 0 + 1)]), dict(({'_f': fl_} if fire else {}), o=[round(float(v), 2) for v in a - at], w=[round(im.shape[1] / px, 2), round(im.shape[0] / px, 2)], so=[round(float(w2[0] - at[0]), 2), round(float(w2[1] - at[1]), 2)], sw=[round(w / sp, 2), round(h / sp, 2)])

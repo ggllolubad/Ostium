@@ -13,17 +13,7 @@ def sit(b):
     for m, *_ in b.parts: m.V[:, 1] = np.maximum(m.V[:, 1], .0003)
 
 
-def part(m, f):
-    """cuts a mesh cleanly along f(points) = 0 -> (where f < 0, where f > 0): two stuffs on one body (crust and crumb, rind and cheese)"""
-    V, F, T = m.V, m.F, m.T; s = f(V); s = np.where(np.abs(s) < 1e-7, 1e-7, s); g = s[F] > 0; n = g.sum(1); out = []
-    def cut(tri):                     # turned so that the corner alone on its side comes first
-        q = g[tri]; lone = np.where(q.sum(1) == 1, q.argmax(1), (~q).argmax(1)); f_ = F[tri]; i = np.arange(len(tri)); return f_[i, lone], f_[i, (lone + 1) % 3], f_[i, (lone + 2) % 3]
-    tri = np.where((n == 1) | (n == 2))[0]; a, b, c = cut(tri); N = len(V); e = np.concatenate([np.stack([a, b], 1), np.stack([a, c], 1)]); k = np.sort(e, 1); u, inv = np.unique(k[:, 0] * N + k[:, 1], return_inverse=True); i, j = u // N, u % N
-    t = (s[i] / (s[i] - s[j]))[:, None]; V2 = np.concatenate([V, V[i] + (V[j] - V[i]) * t]); T2 = np.concatenate([T, T[i] + (T[j] - T[i]) * t]); ab, ac = N + inv[:len(a)], N + inv[len(a):]; pos = s[a] > 0
-    for side in (False, True):
-        w = pos == side; Q = np.concatenate([F[n == (3 if side else 0)], np.stack([a, ab, ac], 1)[w], np.stack([ab, b, c], 1)[~w], np.stack([ab, c, ac], 1)[~w]]); used = np.unique(Q); re = np.zeros(len(V2), int); re[used] = np.arange(len(used))
-        out.append(Mesh(V2[used], re[Q], T2[used], crease=m.crease).one() if len(Q) else None)
-    return out
+part = split
 
 
 def crumbs(b, at, n, spread, r=.0056, c=('#d2b478', '#9a7442'), seed=1):

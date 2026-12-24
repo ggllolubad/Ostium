@@ -12,31 +12,49 @@ import shapely, shapely.geometry as sg
 MODELS = {}
 
 
-def model(id, turn=0.0, size=1.0, stands=False):
-    """turn: how it is laid (degrees); size: against the others (1 = as wide as a place on the table allows)"""
+def model(id, turn=0.0, size=1.0, stands=False, lean=0.0):
+    """turn: how it is laid (degrees); size: against the others (1 = as wide as a place on the table allows); laid.py has the last word on both
+    lean: a tall thing is drawn as if tipped back by so many degrees, so that its name-giving side is seen from above; its shadow stays that of the upright thing"""
     def d(f):
-        MODELS[id] = dict(f=f, turn=turn, size=size, stands=stands)
+        MODELS[id] = dict(f=f, turn=turn, size=size, stands=stands, lean=lean)
         return f
     return d
+
+
+def tone(c, sat=1.0, val=1.0, hue=None, k=0.0):
+    """a colour made duller, darker, or drawn k of the way to a hue (degrees)"""
+    import colorsys
+    r, g, b_ = (int(c.lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4)); h, s, v = colorsys.rgb_to_hsv(r, g, b_)
+    if hue is not None and s > .08: h = h + (((hue / 360 - h) + .5) % 1 - .5) * k
+    return '#%02x%02x%02x' % tuple(int(round(np.clip(q, 0, 1) * 255)) for q in colorsys.hsv_to_rgb(h % 1, min(s * sat, 1), min(v * val, 1)))
+
+
+def mix(a, b, t): return '#%02x%02x%02x' % tuple(int(round(int(a[i:i + 2], 16) * (1 - t) + int(b[i:i + 2], 16) * t)) for i in (1, 3, 5))
 
 
 class B:
     """collects parts; the same call names as props.py, without a scene"""
     def __init__(s):
-        s.parts, s.clear, s.lights, s.flames, s.nofit = [], [], [], [], []      # flames: which parts are fire (shoot.py --flames gives them a picture of their own); nofit: parts that do not count when the thing is brought to size
+        s.parts, s.clear, s.lights, s.flames, s.nofit, s.body = [], [], [], [], [], {}      # flames: which parts are fire (shoot.py --flames gives them a picture of their own); nofit: parts that do not count when the thing is brought to size
 
     def add(s, m, kind='plain', c1='#808080', c2=None, p=(0, 0, 0, 0), **k):
         if m is not None and len(m.F):
             s.parts.append((m, kind, c1, c2, p, k))
 
     # ---- what they are made of
-    def iron(s, m, rust=0.0, c=('#6a6e78', '#6a3d26'), bright=.35, **k): s.add(m, 'iron', c[0], c[1], (rust, 30, bright), **{'shine': .55, 'gloss': 12, **k})
-    def steel(s, m, rust=0.0, c=('#a4aab6', '#7a4a2c'), **k): s.add(m, 'iron', c[0], c[1], (rust, 60, .3), **{'shine': 1.1, 'gloss': 20, **k})
-    def dark(s, m, c=('#3c3e48', '#26262e'), **k): s.add(m, 'iron', c[0], c[1], (0, 40, .35), **{'shine': .9, 'gloss': 16, **k})
-    def brass(s, m, t=.1, c=('#a8803a', '#5a4a2c'), **k): s.add(m, 'brass', c[0], c[1], (t,), **{'shine': .8, 'gloss': 14, **k})
-    def verdigris(s, m, t=.3, c=('#94763a', '#4f7566'), **k): s.add(m, 'brass', c[0], c[1], (t,), **{'shine': .55, 'gloss': 12, **k})
-    def wood(s, m, c=('#80573010'[:7], '#5a3e26'), gs=2.0, worn=.4, **k): s.add(m, 'wood', c[0], c[1], (gs, 0, .15, worn), **{'shine': .2, **k})
-    def leather(s, m, c=('#6a4128', '#452818'), **k): s.add(m, 'leather', c[0], c[1], **{'shine': .28, **k})
+    def iron(s, m, rust=0.0, c=('#6a6e78', '#6a3d26'), bright=.35, **k): s.add(m, 'iron', c[0], c[1], (rust, k.pop('ham', 6), bright), **{'shine': .7, 'gloss': 12, **k})
+    def steel(s, m, rust=0.0, c=('#a4aab6', '#7a4a2c'), **k): s.add(m, 'iron', c[0], c[1], (rust, k.pop('ham', 4), .3), **{'shine': 1.1, 'gloss': 20, **k})
+    def dark(s, m, c=('#3c3e48', '#26262e'), **k): s.add(m, 'iron', c[0], c[1], (0, k.pop('ham', 5), .35), **{'shine': .9, 'gloss': 16, **k})
+    def brass(s, m, t=.1, c=('#a8803a', '#5a4a2c'), **k): s.add(m, 'brass', c[0], mix(c[1], c[0], .5), (t * .6 - .32,), **{'shine': .9, 'gloss': 12, **k})      # one colour, one long light: even flecks are camouflage
+    def copper(s, m, c=('#d88a66', '#8c4a38'), **k): s.add(m, 'brass', c[0], mix(c[1], c[0], .4), (-.3,), **{'shine': 1.0, 'gloss': 14, **k})
+    def verdigris(s, m, t=.3, c=('#94763a', '#4f7566'), **k): 
+        """brass the sea has had: green low down and in a few places that run together, clean where hands and sand rub it"""
+        V = m.V; lo, hi = V[:, 1].min(), V[:, 1].max(); R = max(np.ptp(V, axis=0).max(), 1e-6); q = lambda v: noise(v * 2.6 / R + 3.1, 5) + .35 * noise(v * 9 / R, 6) + .55 * ((lo + hi) / 2 - v[:, 1]) / max(hi - lo, 1e-6) - (.62 - t)
+        a, g = split(m, q); s.brass(a, .1, (c[0], mix(c[0], '#3a2a14', .5)), **k) if a is not None else None
+        if g is not None: s.add(g, 'stone', c[1], mix(c[1], '#20302a', .4), (0, .3, 0), **{**k, 'shine': .12, 'ink': k.get('ink', 1.0) * .45})
+
+    def wood(s, m, c=('#80573010'[:7], '#5a3e26'), gs=2.0, worn=.4, **k): s.add(m, 'wood', tone(c[0], .66, 1.0, 34, .5), tone(c[1], .62, .95, 34, .5), (gs, 0, .15, worn), **{'shine': .2, **k})
+    def leather(s, m, c=('#6a4128', '#452818'), **k): s.add(m, 'leather', tone(c[0], .80, .90), tone(c[1], .80, .84), **{'shine': .24, **k})
     def cloth(s, m, c=('#8a7a5c', '#5e5240'), w=420, stain=.15, **k): s.add(m, 'cloth', c[0], c[1], (0, w * 2.4, 0, stain), **{'shine': .05, **k})
     def bone(s, m, c=('#c9bd9a', '#8a7a58'), **k): s.add(m, 'hide', c[0], c[1], **{'shine': .22, 'gloss': 10, **k})
     def cord(s, m, c=('#94804f', '#665534'), **k): s.add(m, 'straw', c[0], c[1], **{'shine': .08, 'ink': .8, **k})
@@ -46,20 +64,44 @@ class B:
     def paint(s, m, c, **k): s.add(m, 'plain', c, None, (0, 0, 0), **{'shine': .12, 'ink': .6, **k})
     def glow(s, m, c, p=1.6, **k): s.add(m, 'emit', c, None, (p,), **{'shadow': False, 'ink': .5, **k})
     def fire(s, m, c, p=1.6, **k): s.flames.append(len(s.parts)); s.glow(m, c, p, **k)      # a flame of another shape or colour
-    def glass(s, m, c='#6f8a86', **k):
+    def glass(s, m, c='#6f8a86', body=.26, **k):
         """clear glass: what lies under it shows through (shoot.py gives it half its body; its ink and its lights stay whole)"""
-        s.clear.append(len(s.parts))
-        s.add(m, 'glass', c, None, (.03,), **{'shine': 2.0, 'gloss': 30, 'shadow': False, **k})
+        s.clear.append(len(s.parts)); s.body[len(s.parts)] = body      # body: how much it hides (.26 clear, .9 sooted)
+        s.add(m, 'glass', c, None, (k.pop('own', .03),), **{'shine': 2.0, 'gloss': 30, 'shadow': False, **k})
 
-    def flame(s, p, h=.05, w=1.0):
-        m = lathe([(.0001, 0), (.16, .10), (.22, .26), (.17, .5), (.085, .78), (.0001, 1.0)], 14, crease=-1).scale(h * 1.05 * w, h, h * 1.05 * w)
-        m.V[:, 0] += .10 * h * np.sin(m.V[:, 1] / h * 3)
-        i = lathe([(.0001, 0), (.10, .08), (.13, .22), (.09, .42), (.0001, .66)], 12, crease=-1).scale(h * 1.05 * w, h, h * 1.05 * w)
-        i.V[:, 0] += .10 * h * np.sin(i.V[:, 1] / h * 3)
-        s.flames += [len(s.parts), len(s.parts) + 1]
-        s.add(m.move(*p), 'emit', '#ff9a34', None, (1.9,), shadow=False, ink=.4)
-        s.add(i.move(p[0], p[1], p[2] - h * .13 * w), 'emit', '#ffe6a4', None, (3.2,), shadow=False, ink=0)
-        s.lights.append(((p[0], p[1] + h * .5, p[2]), '#ffb060', .22))
+    def flame(s, p, h=.05, w=1.0, seed=1, wick=True, cols=('#c8380a', '#ff8418', '#ffd873')):
+        """a small fire on its wick: p is where the wick leaves the wax. No outline: skin, body and heart lie before one another along our line of sight; no two alike.
+        On a layer of its own (shoot.py --flames); it does not count when the thing is brought to size"""
+        q = rng(seed * 7 + 3); bx, bz, tw = q.uniform(-.24, .24), q.uniform(-.06, .06), q.uniform(-1, 1); eye = A((0, .60, -.80)); n0 = len(s.parts)
+        def tongue(hh, r, dx=0.0, dy=0.0, lean=1.0):
+            m = lathe([(.0001, 0), (.055, .02), (.150, .12), (.200, .27), (.182, .42), (.125, .60), (.066, .78), (.024, .92), (.0001, 1.0)], 20, crease=-1); t = m.V[:, 1].copy(); m.V[:, 2] *= .8; m.V[:, [0, 2]] *= r; m.V[:, 0] += (bx * lean * t ** 1.8 + .050 * np.sin(t * 5 + tw * 3) * t) + dx * np.sin(np.clip(t * 1.3, 0, 1) * np.pi / 2); m.V[:, 2] += bz * t ** 2; m.V[:, 1] += dy * (1 - t); m.V[:, :] *= hh * A((w, 1, w)); return m.move(*p)
+        s.fire(tongue(h, 1.0), cols[0], 1.15, ink=0)
+        if q.random() < .75: s.fire(tongue(h * .52, .62, .17 * (1 if bx < 0 else -1), .10, -.7).move(*(eye * h * .02)), cols[0], 1.15, ink=0)
+        s.fire(tongue(h * .80, .74).move(*(eye * h * .17 * w)), cols[1], 1.35, ink=0); s.fire(tongue(h * .50, .50).move(*(eye * h * .30 * w)), cols[2], 1.7, ink=0); s.nofit += list(range(n0, len(s.parts)))
+        if wick: s.nofit.append(len(s.parts)); s.flames.append(len(s.parts)); s.paint(tube(A([p, A(p) + (.0006, h * .12, 0), A(p) + (.0022, h * .22, 0)]) + eye * h * .31 * w - (0, h * .10, 0), [.0022, .0020, .0012], 6), '#1a0d08', ink=0, shadow=False)
+        s.lights.append(((p[0], p[1] + h * .5, p[2]), cols[1] if cols[0] != '#c8380a' else '#ffb060', .26))
+
+    # ---- loose stuff: salt, ash, sand, earth, and what is spilled wet
+    def grains(s, P, w, h, c=('#efede6', '#bdb8ac'), n=60, r=.0016, seed=1, kind='sheet', ragged=.32, wild=2.2):
+        """a run or a heap of something loose along P: highest in the middle, its edge broken, grains thrown wide, hardly any line. w: half width (one number or one a point)"""
+        P = smooth_path(A(P), 8) if len(P) > 1 else np.repeat(A(P), 9, 0) + np.stack([np.linspace(-.25, .25, 9) * w, np.zeros(9), np.zeros(9)], 1); q = rng(seed); ww = np.interp(np.linspace(0, 1, len(P)), np.linspace(0, 1, np.size(w)), np.atleast_1d(w)); L = P[:, [0, 2]]; lo, hi = L.min(0) - ww.max() * 1.7, L.max(0) + ww.max() * 1.7; ce = max(ww.max() * .085, (hi - lo).max() / 110)
+        gx, gz = np.meshgrid(np.arange(lo[0], hi[0], ce), np.arange(lo[1], hi[1], ce), indexing='ij'); X = np.stack([gx, 0 * gx, gz], -1); d = np.full(gx.shape, 9.)
+        for (x, z), wi in zip(L, ww): d = np.minimum(d, np.hypot(gx - x, gz - z) / wi)
+        k = 1 - d - ragged * (.7 * noise(X * 1.6 / ww.max(), seed) + .5 * noise(X * 5 / ww.max(), seed + 1) + .3 * noise(X * 12 / ww.max(), seed + 2)); Y = h * np.clip(k, 0, 1) ** .9 * (1 + .22 * noise(X * 7 / ww.max(), seed + 3)) + ce * .10 * noise(X * 1.1 / ce, seed + 4); V = np.stack([gx, np.maximum(Y, .0002), gz], -1); I = np.arange(gx.size).reshape(gx.shape); a, b_, c_, d_ = I[:-1, :-1].ravel(), I[1:, :-1].ravel(), I[1:, 1:].ravel(), I[:-1, 1:].ravel(); F = np.concatenate([np.stack([a, b_, c_], 1), np.stack([a, c_, d_], 1)]); F = F[(k.ravel()[F] > 0).all(1)]
+        if len(F): u = np.unique(F); re = np.zeros(gx.size, int); re[u] = np.arange(len(u)); s.add(Mesh(V.reshape(-1, 3)[u], re[F], crease=.2), kind, *c, (0, .5, 0, .4), shine=.08, ink=.10)
+        G = []
+        for _ in range(n): i = q.integers(len(P)); e = q.random() * 6.283; rr = ww[i] * (.75 + wild * .5 * q.random() ** 2.2); t = r * q.uniform(.55, 1.35); G.append(rbox(t * 1.7, t * 1.5, t * 1.6, t * .3).rot('y', q.random() * 90).move(P[i, 0] + np.cos(e) * rr, t * .7, P[i, 2] + np.sin(e) * rr))
+        s.nofit.append(len(s.parts)); s.add(add(G), kind, *c, (0, .5, 0, .2), shine=.10, ink=.18)
+
+    def pool(s, at, r, c='#4a6a70', seed=1, own=.06, kind='glass', runs=()):
+        """something wet spilled on the table: thin, flat, its edge its own, with one bent light on it and no hard line. runs: ((x, z), radius) more of it"""
+        q = rng(seed); ph = q.random(4) * 6
+        def f(x, z):
+            d = np.hypot((x - at[0]) / r[0], (z - at[1]) / r[1]) - 1
+            for (x1, z1), r1 in runs: d = smin(d, np.hypot(x - x1, z - z1) / r1 - 1, .5)
+            return d + .10 * np.sin(np.arctan2(z - at[1], x - at[0]) * 3 + ph[0]) + .06 * np.sin(np.arctan2(z - at[1], x - at[0]) * 5 + ph[1])
+        R = max(r[0], r[1]) * 1.6 + max([abs(x1 - at[0]) + abs(z1 - at[1]) + r1 for (x1, z1), r1 in runs] or [0]); g = np.linspace(-R, R, 90); gx, gz = np.meshgrid(at[0] + g, at[1] + g, indexing='ij'); k = -f(gx, gz); V = np.stack([gx, .0004 + .0022 * np.clip(k * 5, 0, 1) ** .6, gz], -1); I = np.arange(gx.size).reshape(gx.shape); a, b_, c_, d_ = I[:-1, :-1].ravel(), I[1:, :-1].ravel(), I[1:, 1:].ravel(), I[:-1, 1:].ravel(); F = np.concatenate([np.stack([a, b_, c_], 1), np.stack([a, c_, d_], 1)]); m, _ = split(Mesh(V.reshape(-1, 3), F, crease=.1), lambda v: f(v[:, 0], v[:, 2]))
+        s.nofit.append(len(s.parts)); s.add(m, kind, c, None, (own,), shine=1.0, gloss=26, ink=.30); t = np.linspace(.35, .95, 14) * np.pi; s.nofit.append(len(s.parts)); s.glow(tube(np.stack([at[0] + np.cos(t) * r[0] * .66, 0 * t + .0030, at[1] + np.sin(t) * r[1] * .62], 1), np.sin(np.linspace(.1, 3.04, 14)) * r[1] * .05, 5), '#cfe2e6', .5, ink=0)
 
     # ---- seaweed and barnacles: what the sea leaves on things
     def weed(s, P, w=.012, seed=1, c=('#3f5a30', '#26391f')):
@@ -83,6 +125,19 @@ class B:
             m.V[:, [0, 2]] *= (1 + .16 * np.cos(np.arctan2(m.V[:, 2], m.V[:, 0]) * 5))[:, None]
             L.append(m.rot('x', q.normal() * 14).rot('z', q.normal() * 14).move(at[0] + np.cos(a) * d * 1.25, at[1] - k_ * .15, at[2] + np.sin(a) * d * .8))
         s.bone(add(L), ('#b4b09e', '#7e7a68'), ink=.75)
+
+
+def split(m, f):
+    """cuts a mesh cleanly along f(points) = 0 -> (where f < 0, where f > 0): two stuffs on one body (crust and crumb, rind and cheese)"""
+    V, F, T = m.V, m.F, m.T; s = f(V); s = np.where(np.abs(s) < 1e-7, 1e-7, s); g = s[F] > 0; n = g.sum(1); out = []
+    def cut(tri):                     # turned so that the corner alone on its side comes first
+        q = g[tri]; lone = np.where(q.sum(1) == 1, q.argmax(1), (~q).argmax(1)); f_ = F[tri]; i = np.arange(len(tri)); return f_[i, lone], f_[i, (lone + 1) % 3], f_[i, (lone + 2) % 3]
+    tri = np.where((n == 1) | (n == 2))[0]; a, b, c = cut(tri); N = len(V); e = np.concatenate([np.stack([a, b], 1), np.stack([a, c], 1)]); k = np.sort(e, 1); u, inv = np.unique(k[:, 0] * N + k[:, 1], return_inverse=True); i, j = u // N, u % N
+    t = (s[i] / (s[i] - s[j]))[:, None]; V2 = np.concatenate([V, V[i] + (V[j] - V[i]) * t]); T2 = np.concatenate([T, T[i] + (T[j] - T[i]) * t]); ab, ac = N + inv[:len(a)], N + inv[len(a):]; pos = s[a] > 0
+    for side in (False, True):
+        w = pos == side; Q = np.concatenate([F[n == (3 if side else 0)], np.stack([a, ab, ac], 1)[w], np.stack([ab, b, c], 1)[~w], np.stack([ab, c, ac], 1)[~w]]); used = np.unique(Q); re = np.zeros(len(V2), int); re[used] = np.arange(len(used))
+        out.append(Mesh(V2[used], re[Q], T2[used], crease=m.crease).one() if len(Q) else None)
+    return out
 
 
 # ---- makers along the x axis (hafts, grips, blades): built round the axis at height y
@@ -237,6 +292,10 @@ def slab(pg, h, dome=0.0, rough=.0012, cell=.006, seed=1, bevel=.010):
     m = Mesh(np.concatenate([np.stack([V[:, 0], y, V[:, 1]], 1), np.stack([V[:, 0], 0 * y, V[:, 1]], 1)]), np.concatenate(F), crease=.55)
     f = np.concatenate(F[1:]); 
     return m.one()
+
+
+def surfy(f, lo, hi, res, k=2.0):
+    m = sdf(f, lo, hi, res); m.T = m.V * k; return m
 
 
 def soft(*limbs, k=.01, res=.0034, lump=.0012, seed=1):

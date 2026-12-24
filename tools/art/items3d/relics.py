@@ -1,6 +1,6 @@
 """The relics (rl_*), by family, each from its icon and its words (data/run.json). See README.md."""
 from kit import *
-from supplies import part, sit
+from supplies import part, sit, wh
 
 TAU = 2 * np.pi
 BRZ, GLD, STL = ('#94763a', '#4f7566'), ('#b98d3c', '#6a4c22'), ('#a4aab6', '#7a4a2c')
@@ -31,22 +31,21 @@ def candle(b, at, r, h, c='#cbb988', lit=.5, seed=1, fl=.07, drips=5):
     if L: b.wax(add(L), c, y + h, lit * .7, ink=.55)
     b.paint(tube([(x, y + h * .92, z), (x + .001, y + h + .010, z), (x + .003, y + h + .018, z)], .0022, 6), '#1c1410')
     if fl: burn(b, (x + .003, y + h + .010, z), fl * 1.35, .95)
-def burn(b, p, h, w=1.0):
-    """a tall flame: red-orange at its skin, yellow within, bent once by the draught; on a layer of its own (shoot.py --flames)"""
-    m = lathe([(.0001, 0), (.15, .06), (.215, .20), (.185, .40), (.105, .66), (.040, .88), (.0001, 1.0)], 18, crease=-1); i = lathe([(.0001, .02), (.085, .08), (.120, .20), (.090, .38), (.030, .58), (.0001, .66)], 14, crease=-1)
-    for q in (m, i): t = q.V[:, 1].copy(); q.scale(h * w, h, h * w); q.V[:, 0] += .075 * h * np.sin(t * 4.2) * t
-    b.nofit += [len(b.parts), len(b.parts) + 1]; b.fire(m.move(*p), '#ff6a14', 1.35, ink=.35); b.fire(i.move(p[0], p[1], p[2] - h * .115 * w), '#ffc24a', 2.1, ink=0); b.lights.append(((p[0], p[1] + h * .5, p[2]), '#ffa850', .22))
-def still(b, c, r, col, own):
-    """still water in a vessel: flat, a pale edge of light along its far side"""
-    m = grid(lambda u, v: (c[0] + np.cos(u * TAU) * r * v, 0 * u + c[1], c[2] + np.sin(u * TAU) * r * v), 48, 6, wrapu=True); m.T = m.V.copy(); b.add(m, 'glass', col, None, (own,), shine=.5, gloss=20); a = np.radians(np.linspace(35, 120, 16)); b.glow(tube(np.stack([c[0] + np.cos(a) * r * .86, 0 * a + c[1] + .0004, c[2] + np.sin(a) * r * .86], 1), np.sin(np.linspace(.1, 3.04, 16)) * r * .022, 5), '#c8dce0', .55, ink=0)
+def burn(b, p, h, w=1.0): b.flame(p, h, w, seed=int(abs(p[0]) * 1e4 + h * 1e4))
+def still(b, c, r, col, own, seed=1, light='#c4d8dc'):
+    """still water in a vessel: darker toward its rim, a few broken rings from the last drop, the room's light lying on it in pieces"""
+    m = grid(lambda u, v: (c[0] + np.cos(u * TAU) * r * v, 0 * u + c[1] + .0005 * np.sin(v * 22) * (1 - v), c[2] + np.sin(u * TAU) * r * v), 56, 30, wrapu=True); m.T = m.V.copy(); a, z = split(m, lambda v: np.hypot(v[:, 0] - c[0], v[:, 2] - c[2]) - r * .80 - r * .06 * noise(v * 3 / r, seed)); b.add(a, 'glass', col, None, (own,), shine=.04, gloss=24, ink=0); b.add(z, 'glass', mix(col, '#0a0c10', .45), None, (own * .5,), shine=.04, gloss=20, ink=0); q = rng(seed); L = []
+    for rr in (.26, .44, .64):
+        for _ in range(3): t0 = q.random() * TAU; t = np.linspace(t0, t0 + q.uniform(.5, 1.3), 12); L.append(tube(np.stack([c[0] + np.cos(t) * r * rr, 0 * t + c[1] + .0006, c[2] + np.sin(t) * r * rr], 1), np.sin(np.linspace(.1, 3.04, 12)) * r * .012, 5))
+    b.glow(add(L), mix(col, light, .55), .34, ink=0); L = []
+    for t0, t1, rr, w in ((40, 88, .85, .030), (96, 112, .83, .018), (62, 80, .70, .014)): t = np.radians(np.linspace(t0, t1, 12)); L.append(tube(np.stack([c[0] + np.cos(t) * r * rr, 0 * t + c[1] + .0007, c[2] + np.sin(t) * r * rr], 1), np.sin(np.linspace(.1, 3.04, 12)) * r * w, 5))
+    b.glow(add(L), light, .62, ink=0)
 def sub(m, n=1):
     """each triangle cut in four, n times: finer, the same shape"""
     for _ in range(n):
         V, F, T = m.V, m.F, m.T; e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]); k = np.sort(e, 1); u, i = np.unique(k[:, 0] * len(V) + k[:, 1], return_inverse=True); a, b = u // len(V), u % len(V); q = i.reshape(3, -1).T + len(V); m = Mesh(np.concatenate([V, (V[a] + V[b]) / 2]), np.concatenate([np.stack([F[:, 0], q[:, 0], q[:, 2]], 1), np.stack([q[:, 0], F[:, 1], q[:, 1]], 1), np.stack([q[:, 2], q[:, 1], F[:, 2]], 1), q]), np.concatenate([T, (T[a] + T[b]) / 2]), crease=m.crease).one()
     return m
-def heap(b, at, r, h, c, seed=1, kind='sheet', p=(0, 0, 0, .7)):
-    """a little pile of ash, sand or salt: peaked, its foot run out unevenly"""
-    m = grid(lambda u, v: (at[0] + np.cos(u * TAU) * r[0] * v * (1 + .06 * np.sin(u * TAU * 3 + seed) + .03 * np.sin(u * TAU * 7)), h * (1 - v) ** 1.15 * (1 + .16 * np.sin(u * TAU * 4 + seed)) + .0004, at[1] + np.sin(u * TAU) * r[1] * v * (1 + .06 * np.sin(u * TAU * 3 + seed) + .03 * np.sin(u * TAU * 7))), 60, 16, wrapu=True); roughen(m, h * .07, 90, seed); m.V[:, 1] = np.maximum(m.V[:, 1], .0003); b.add(m, kind, *c, p, shine=.06)
+def heap(b, at, r, h, c, seed=1, kind='sheet', p=None): b.grains([(at[0] - r[0] * .45, 0, at[1]), (at[0], 0, at[1] + r[1] * .1), (at[0] + r[0] * .45, 0, at[1] - r[1] * .05)], (r[1] * .8, r[1] * 1.15, r[1] * .8), h, c, 46, .0015, seed, kind)
 def surf_y(f, x, z, y0=.09):
     """how high a solid f(p) < 0 reaches at x, z"""
     y = np.linspace(y0, 0, 400); d = f(np.stack([0 * y + x, y, 0 * y + z], -1)); return float(y[np.argmax(d < 0)])
@@ -113,19 +112,16 @@ def _(b):
     b.paint(add(L), '#2b2320', shine=.3); b.glow(add([curl([(x, h(x, z) + .0014, z) for x, z in P], .0032, .0010, 6) for P in ([(.046, .034), (.050, .016), (.058, .004), (.056, -.012)], [(-.050, -.018), (-.056, .000), (-.046, .014)], [(-.020, .042), (-.004, .034), (.010, .040)])]), '#ff6a1c', 1.5)
 
 
-@model('rl_kindling_coal', stands=True, size=.98)
+@model('rl_kindling_coal', turn=8)
 def _(b):
-    """a lump of black coal caught in a cradle of bent iron; one deep crack in it is still alight"""
-    m = ball(.064, .044, .050, 26, .010, 6); u = m.V / np.linalg.norm(m.V, axis=1)[:, None]; q = rng(11); N = q.normal(size=(26, 3)); N /= np.linalg.norm(N, axis=1)[:, None]; D = q.uniform(.80, .97, 26); s = np.min(np.where(u @ N.T > .15, D / np.maximum(u @ N.T, .15), 9), axis=1); m.V = u * A((.064, .046, .052)) * np.clip(s, .78, 1.02)[:, None]; m.V[:, 1] = np.maximum(m.V[:, 1] + .038, 0); m.crease = .90; m.T = m.V.copy()
-    def crack(v):                      # distance from a broken line across the side that faces us (one crack only: two glowing marks are a pair of eyes)
-        d = np.full(len(v), 9.)
-        for P, w in (([(.030, .074, -.020), (.022, .060, -.034), (.034, .046, -.042), (.022, .030, -.048), (.030, .014, -.046)], 1.0),):
-            P = A(P)
-            for a, c in zip(P[:-1], P[1:]): t = np.clip(((v - a) @ (c - a)) / ((c - a) @ (c - a)), 0, 1); d = np.minimum(d, np.linalg.norm(v - (a + t[:, None] * (c - a)), axis=1) * w)
-        return d
-    fine = sub(m, 2); st, hot = part(fine, lambda v: .0068 + .0012 * noise(v * 160, 3) - crack(v)); b.stone(st, ('#4e4c56', '#29272f'), shine=.8, gloss=16); hot, core = part(hot, lambda v: .0034 + .0008 * noise(v * 160, 3) - crack(v)); b.glow(hot, '#b8300c', 1.1, ink=.4); b.glow(core, '#ff8a2a', 1.8, ink=.1); b.lights.append(((.028, .045, -.062), '#ff7a30', .10)); g = lambda P: tube(P, .0040, 8, closed=True); a = np.linspace(0, TAU, 33)[:-1]
-    b.iron(add([g([(np.cos(t) * .0675, .037 + np.sin(t) * .0500, .012 * np.sin(t * 2) - .002) for t in a]), g([(.012 * np.sin(t) - .002, .037 + np.sin(t) * .0500, np.cos(t) * .0560) for t in a]), ringy((0, .094, 0), .0120, .0040, 'z', 18)]), .4, ('#74747e', '#7a4228'), .4)
-    for mm, *_ in b.parts: mm.V[:, 1] = np.maximum(mm.V[:, 1], .0004)
+    """a broken lump of black coal, all sharp shining faces; the fire still runs in it as a net of cracks round one corner, and chips lie about; one thin wire to carry it by"""
+    from scipy.spatial import ConvexHull
+    q = rng(21); P = q.normal(size=(34, 3)); P /= np.linalg.norm(P, axis=1)[:, None]; P = P * A((.066, .044, .052)) * q.uniform(.82, 1.06, 34)[:, None] + (0, .036, 0); P[:, 1] = np.maximum(P[:, 1], 0); m = Mesh(P, ConvexHull(P).simplices, crease=.992); m = sub(m, 4); S = q.normal(size=(60, 3)); S /= np.linalg.norm(S, axis=1)[:, None]; S = S * A((.064, .043, .051)) + (0, .036, 0); C = A((.030, .030, -.040))
+    def crack(v): d = np.sort(np.linalg.norm(v[:, None] - S[None], axis=2), axis=1); return (d[:, 1] - d[:, 0]) / 2 + .085 * np.clip(np.linalg.norm((v - C) * (1, 1.15, 1), axis=1) - .022, 0, 1) + .0009 * noise(v * 190, 3)          # wide at the heart of the fire, thinning to nothing
+    m.T = m.V.copy(); st, hot = split(m, lambda v: .0021 - crack(v)); b.stone(st, ('#3a3942', '#1d1c22'), shine=1.9, gloss=10); hot, core = split(hot, lambda v: .0009 - crack(v)); b.glow(hot, '#c8300a', 1.2, ink=0); b.glow(core, '#ff9a34', 1.8, ink=0) if core is not None else None; b.lights.append(((.045, .040, -.075), '#ff6a24', .16))
+    a = np.linspace(-.35, np.pi + .35, 30); b.dark(tube(np.stack([-.020 + .006 * np.sin(a * 3), np.maximum(.034 + np.sin(a) * .0465, .0018), np.cos(a) * .0545], 1), .0017, 6), ('#8a8a94', '#4a4048')); b.dark(add([curl([(-.018, .080, .000), (-.012, .092, -.004), (-.020, .098, .004), (-.026, .088, .002), (-.020, .080, .000)], .0017, n=6)]), ('#8a8a94', '#4a4048')); n0 = len(b.parts); L = []
+    for x, z, r in ((-.062, -.044, .0095), (-.046, -.062, .0060), (.070, -.030, .0075), (.012, -.072, .0065)): g = q.normal(size=(11, 3)); g /= np.linalg.norm(g, axis=1)[:, None]; g = g * (r, r * .7, r * .9) + (x, r * .5, z); g[:, 1] = np.maximum(g[:, 1], .0003); L.append(Mesh(g, ConvexHull(g).simplices, crease=.992))
+    b.stone(add(L), ('#3a3942', '#1d1c22'), shine=1.9, gloss=10); b.grains([(-.050, 0, -.052), (.000, 0, -.064), (.060, 0, -.040)], .008, .0006, ('#34333a', '#1a191e'), 40, .0011, 5, 'stone', .9); sit(b)
 
 
 # ---- lanterns stand
@@ -151,16 +147,20 @@ def _(b):
     b.lights.append(((.02, .05, -.06), '#d8c060', .16)); b.iron(curl([(-.036, H, 0), (-.050, H - .010, .024), (-.040, H - .020, .058), (0, H - .026, .074), (.040, H - .020, .058), (.050, H - .010, .024), (.036, H, 0)], .0034), .2, c); b.leather(curl([(-.020, H - .025, .070), (0, H - .026, .074), (.020, H - .025, .070)], .0062)); b.paint(add([tube([(-.030, .092, -.0342), (-.012, .074, -.0342), (-.022, .050, -.0342)], .0010, 4), tube([(-.012, .074, -.0342), (.002, .084, -.0342)], .0007, 4)]), '#eef0c4', ink=.2)
 
 
-@model('rl_charnel_lamp', stands=True)
+@model('rl_charnel_lamp', turn=-12, lean=12)
 def _(b):
+    """a man's skull sawn open and made a lamp: broad cheekbones, a full jaw, tall dark sockets that the candle behind only warms along their rims"""
+    c = A((0, .058, .006))
     def f(p):
-        d = s_ell(p, (0, .046, .006), (.046, .042, .054)); d = smin(d, s_ell(p, (0, .026, -.030), (.030, .024, .024)), .014); d = smin(d, s_ell(p, (0, .010, -.036), (.020, .012, .018)), .010); d = smax(d, p[..., 1] - .068, .003); d = smax(d, -s_ell(p, (0, .074, .006), (.036, .026, .043)), .003)
-        for s_ in (-1, 1): d = smax(d, -s_ell(p, (s_ * .0175, .036, -.050), (.0110, .0105, .018)), .003); d = smin(d, s_ell(p, (s_ * .033, .026, -.028), (.009, .006, .014)), .006)
-        return smax(d, -s_ell(p, (0, .0215, -.056), (.0042, .0068, .010)), .002)
-    b.bone(sdf(f, (-.06, 0, -.07), (.06, .08, .07), .0030)); b.paint(add([ball(.009, .0085, .004, 12).move(s_ * .0175, .036, -.040) for s_ in (-1, 1)]), '#3a1808'); b.glow(add([ball(.0055, .0050, .003, 10).move(s_ * .0175, .035, -.0425) for s_ in (-1, 1)]), '#ff8a2c', 1.8); b.bone(add([rbox(.0052, .009, .005, .001).move(-.0135 + .0055 * k, .006, -.0530 + .0010 * abs(k - 2.5)) for k in range(6)]), ('#d6cba8', '#8a7a58'))
-    b.wax(lathe([(.0001, .058), (.030, .058), (.036, .060)], 28), '#b9a878', .06, .5); b.wax(lathe([(.011, .056), (.0105, .078), (.0001, .077)], 18), '#cdbb8a', .078, .6); burn(b, (0, .077, 0), 0.078, .95)
-    for a in (200, 340, 90): q = np.radians(a); b.iron(links([(np.cos(q) * .043, .066, .006 + np.sin(q) * .050), (np.cos(q) * .062, .036, .006 + np.sin(q) * .066), (np.cos(q) * .072, .005, .010 + np.sin(q) * .076), (.040 + np.cos(q) * .034, .004, .092)], .0062, .0018, a), .3, ink=.6)
-    b.iron(ringy((.050, .004, .100), .0110, .0030, 'y', 16), .3)
+        p = p - c; d = s_ell(p, (0, .016, .014), (.050, .050, .057)); d = smin(d, s_ell(p, (0, -.010, -.028), (.036, .036, .028)), .020); d = smin(d, s_ell(p, (0, -.038, -.034), (.025, .020, .024)), .014); d = smin(d, s_cap(p, (-.030, .013, -.041), (.030, .013, -.041), .0085), .010)
+        for s_ in (-1, 1): d = smin(d, s_cap(p, (s_ * .020, -.022, -.046), (s_ * .046, -.014, -.022), .0085), .008); d = smin(d, s_cap(p, (s_ * .042, -.018, -.028), (s_ * .046, -.012, .010), .0065), .008); d = smax(d, -s_ell(p, (s_ * .0190, -.004, -.050), (.0128, .0152, .026)), .003); d = smax(d, -s_ell(p, (s_ * .056, -.034, -.010), (.014, .018, .024)), .008)
+        d = smax(d, -np.minimum(s_ell(p, (-.0036, -.025, -.058), (.0044, .0100, .016)), s_ell(p, (.0036, -.025, -.058), (.0044, .0100, .016))), .002); d = smax(d, p[..., 1] - .034 - .0016 * np.sin(p[..., 0] * 130), .002); return smax(d, -s_ell(p, (0, .036, .012), (.040, .030, .046)), .003)
+    m = sdf(f, (-.064, 0, -.080), (.064, .096, .09), .0028); k = lambda v: np.min([np.abs(np.hypot((v[:, 0] - s_ * .0190) / .0128, (v[:, 1] - .054) / .0152) - 1.02) * .013 for s_ in (-1, 1)], 0) + np.where(v[:, 2] > -.028, .02, 0) + np.where(v[:, 1] > .060, .010, 0); bo, rim = split(m, lambda v: .0022 - k(v)); b.bone(bo, ('#d8ccab', '#8e7e5a')); b.glow(rim, '#c86a2a', .62, ink=0) if rim is not None else None
+    jw = lambda p: smin(smin(s_cap(p - c, (-.021, -.0555, -.046), (.021, -.0555, -.046), .0105), s_cap(p - c, (-.022, -.056, -.044), (-.043, -.030, .000), .0095), .008), s_cap(p - c, (.022, -.056, -.044), (.043, -.030, .000), .0095), .008); jm = sdf(jw, (-.060, -.014, -.07), (.060, .05, .03), .0030); jm.V[:, 1] = np.maximum(jm.V[:, 1], .0005); b.bone(jm, ('#cfc29e', '#86764f'))
+    for y0, z0 in ((.0170, -.0565), (.0090, -.0570)): b.bone(add([rbox(.0062, .0078, .0050, .0014).rot('y', -k * 9).move(k * .0066, y0 + .0004 * (k % 2), z0 + abs(k) ** 2 * .0010) for k in (range(-3, 4) if y0 > .01 else (-3, -2, 0, 1, 2, 3))]), ('#e2dabf', '#a2946e'), ink=.8)
+    b.paint(add([ball(.0118, .0138, .007, 14).move(s_ * .0190, .054, -.026) for s_ in (-1, 1)] + [ball(.006, .0085, .006, 10).move(0, .034, -.044)]), '#0a0504', shine=0, ink=0); b.wax(grid(lambda u, v: (np.cos(u * TAU) * .0385 * v, .0700 + .006 * v ** 4 + .0010 * np.sin(u * TAU * 3) * v, .018 + np.sin(u * TAU) * .043 * v), 44, 10, wrapu=True), '#b9a474', .07, .25, ink=.4); candle(b, (0, .068, .014), .0135, .030, lit=.75, seed=6, fl=0, drips=4); burn(b, (0, .098, .014), .062)
+    for a in (155, 25): q = np.radians(a); b.iron(links([(np.cos(q) * .043, .088, .016 + np.sin(q) * .044), (np.cos(q) * .066, .044, .030 + np.sin(q) * .060), (np.cos(q) * .070, .005, .050 + np.sin(q) * .062), (np.cos(q) * .020, .004, .126)], .0088, .0026), .15, ('#8a8d97', '#744228'), ink=.7)
+    b.iron(ringy((0, .005, .136), .0125, .0036, 'y', 18), .15, ('#8a8d97', '#744228'))
 
 
 @model('rl_thurible', stands=True)
@@ -172,10 +172,12 @@ def _(b):
 
 
 # ================================================================== vessels
-@model('rl_beggars_bowl', stands=True)
+@model('rl_beggars_bowl', stands=True, lean=10)
 def _(b):
-    w = ('#7c4c2a', '#4a2c18'); m = pot(shell_of([(.030, 0), (.052, .008), (.076, .032), (.086, .058), (.087, .062)], .006), .0016, 4, 48); a = np.arctan2(m.V[:, 2], m.V[:, 0]); k = np.clip((m.V[:, 1] - .03) / .03, 0, 1); m.V[:, 1] -= k * .013 * np.exp(-((a + 2.1) / .10) ** 2); m.T = m.V.copy(); b.wood(m, w, 2.4, .45)
-    q = np.radians(-110); d = lambda r, y, o=0: (np.cos(q + o) * r, y, np.sin(q + o) * r); b.paint(curl([d(.0845, .052), d(.0800, .036, .05), d(.066, .020, -.03), d(.054, .009)], .0016, .0006, 6), '#1a0f08'); b.iron(add([curl([d(R - .001, y, -.10), d(R + .004, y, -.05), d(R + .004, y, .05), d(R - .001, y, .10)], .0024, n=6) for R, y in ((.0815, .042), (.072, .026))]), .2, ('#9094a0', '#744228'))
+    """a shallow wooden bowl, turned once and mended since: split from its rim and held with two staples; one coin in it"""
+    w = ('#a88760', '#6a5236'); prof = [(.036, 0), (.040, .003), (.060, .010), (.078, .022), (.0875, .036), (.0885, .040)]; m = pot(shell_of(prof, .0075), .0012, 4, 72); a = np.arctan2(m.V[:, 2], m.V[:, 0]); r = np.hypot(m.V[:, 0], m.V[:, 2]); g = -1.95; k = np.clip((r - .050) / .036, 0, 1); m.V[:, 1] -= k * .0075 * np.exp(-((a - g) / .055) ** 2); m.V[:, 1] += .0016 * np.sin(a * 2 + 1) * k; m.T = np.stack([m.V[:, 0], m.V[:, 1] * 2, m.V[:, 2]], 1); b.wood(m, w, 2.2, .35); q = lambda r_, da, y: (np.cos(g + da) * r_, y, np.sin(g + da) * r_); inn = lambda r_: np.interp(r_, [.030, .053, .071, .0800], [.0078, .0175, .0290, .0400]); b.paint(add([tube([q(.0885, 0, .0335), q(.0800, .015, inn(.080) - .004), q(.070, -.03, inn(.070) + .0008), q(.058, .035, inn(.058) + .0010), q(.046, -.01, inn(.046) + .0010), q(.036, .05, inn(.036) + .0008)], [.0024, .0024, .0018, .0014, .0010, .0003], 6), tube([q(.0890, 0, .034), q(.0850, .02, .028), q(.0720, -.02, .0170), q(.060, .02, .0092)], [.0022, .0018, .0012, .0004], 6)]), '#1a0f08', ink=0)
+    b.iron(add([tube([q(R, -.085, inn(R) - .001), q(R, -.080, inn(R) + .0034), q(R, 0, inn(R) + .0044), q(R, .080, inn(R) + .0034), q(R, .085, inn(R) - .001)], .0023, 7) for R in (.0745, .0590)]), .1, ('#c4c8d2', '#8a5232'), .5); b.paint(add([tube([(np.cos(t) * R, inn(R) + .0006, np.sin(t) * R) for t in np.linspace(t0, t1, 26)], .0006, 4) for R, t0, t1 in ((.066, .2, 2.6), (.050, -1.2, 1.9), (.040, 1.0, 4.0), (.074, -1.2, .4))]), '#5a4128', ink=0)
+    m = lathe([(.0001, 0), (.0150, 0), (.0158, .0012), (.0150, .0030), (.0001, .0030)], 26).rot('z', -8).rot('x', 6).move(.016, .0098, -.008); b.brass(m, 0, ('#b08a5a', '#6a4a2c'), shine=.8); b.paint(add([box(-.0085, .0085, .0128, .0137, -.0010, .0010, .0002), box(-.0010, .0010, .0128, .0137, -.0085, .0085, .0002)]).rot('y', 28).rot('z', -8).move(.0165, .0008, -.008), '#4a3018', ink=0)
 
 
 @model('rl_alms_dish', stands=True, size=1.04)
@@ -185,14 +187,19 @@ def _(b):
     b.wax(add([curl([(-.050, .031 - .0 * k, .070 - .004 * k), (-.040 + .004 * k, .026, .050), (-.034 + .003 * k, .013, .034 - .006 * k)], .0034, .0044, 8) for k in range(3)]), '#cdbb8a')
 
 
-@model('rl_scrying_bowl', stands=True)
+@model('rl_scrying_bowl', stands=True, lean=20)
 def _(b):
-    c = ('#5f7466', '#3f5146'); b.stone(pot(shell_of([(.044, 0), (.046, .008), (.040, .012), (.066, .024), (.084, .044), (.084, .062), (.076, .072), (.080, .078)], .008), .0010, 5, 56), c, shine=.35); still(b, (0, .064, 0), .071, '#141d24', .06)
-    L = []
-    for k, a in enumerate(np.radians(np.arange(-168, -8, 20))):
-        o = [[(0, -.007), (0, .007)], [(0, .007), (.005, .003)]] if k % 3 == 0 else [[(-.003, -.007), (-.003, .007)], [(-.003, .004), (.004, -.007)]] if k % 3 == 1 else [[(0, -.007), (0, .007)], [(-.004, .002), (0, .007)], [(.004, .002), (0, .007)]]
-        for P in o: L.append(tube([(np.cos(a + x / .085) * .0850, .053 + y, np.sin(a + x / .085) * .0850) for x, y in P], .0012, 5))
-    b.paint(add(L), '#1d2620'); b.paint(add([ringy((0, y, 0), .0847, .0009, 'y', 50) for y in (.0435, .0625)]), '#26322a')
+    """an old stone bowl of black water: a moon lies in it that is not in the sky, and past it the edge of a face looking up"""
+    c = ('#7c9080', '#4c6054'); prof = [(.040, 0), (.044, .006), (.038, .011), (.064, .022), (.084, .042), (.086, .058), (.082, .064)]; b.stone(pot(shell_of(prof, .013), .0012, 5, 64), c, shine=.12); yw = .0555; still(b, (0, yw, 0), .0735, '#1b2a38', .05, 4, '#9fb8c8'); T = lambda P, r_, col, p=.7: b.glow(tube(smooth_path(A([(x, yw + .0011, z) for x, z in P]), 5), r_, 5), col, p, ink=0)
+    M = []                             # the moon, cut across by the rings of the last drop
+    for z0, z1, dx in ((-.0150, -.0092, .0016), (-.0082, -.0012, -.0012), (-.0002, .0072, .0010), (.0082, .0150, -.0010)): z = np.linspace(z0, z1, 7); r_ = np.sqrt(np.maximum(.0152 ** 2 - z ** 2, 0)); M.append(Mesh(np.concatenate([np.stack([-r_ + dx, 0 * z, z], 1), np.stack([r_ + dx, 0 * z, z], 1)]), [t for i in range(6) for t in ((i, i + 1, i + 8), (i, i + 8, i + 7))], crease=.1))
+    b.glow(add(M).move(-.030, yw + .0010, .024), '#dfe6da', .80, ink=0)
+    face = [(.070, -.022), (.052, -.036), (.036, -.0400), (.0240, -.0360), (.0190, -.0270), (.0215, -.0180), (.0130, -.0100), (.0185, -.0060), (.0165, -.0010), (.0200, .0020), (.0180, .0070), (.0260, .0140), (.0400, .0170), (.060, .010), (.071, .000)]; Q = smooth_path(A([(x, 0, z) for x, z in face]), 4)[:, [0, 2]]; b.add(tk.sheet(Q, yw + .0004, .0004, None, .004, 2), 'plain', '#3a5060', None, (0, 0, 0), shine=0, ink=0); T(face[2:12], np.concatenate([np.linspace(.0003, .0013, 20), np.linspace(.0013, .0003, 26)]), '#a9c0c8', .62); T([(.0290, -.0205), (.0330, -.0190), (.0375, -.0205)], .0008, '#a9c0c8', .5)
+    L = []; R = .0785                  # signs cut in the top of the rim, half worn away
+    for k, a in enumerate(np.radians(np.arange(8, 360, 24))):
+        if k % 5 == 3: continue
+        o = [[(0, -.0042), (0, .0042)], [(0, .0042), (.0036, .0014)]] if k % 3 == 0 else [[(-.0022, -.0042), (-.0022, .0042)], [(-.0022, .002), (.0030, -.0042)]] if k % 3 == 1 else [[(0, -.0042), (0, .0042)], [(-.0032, .0008), (0, .0042)], [(.0032, .0008), (0, .0042)]]; f = lambda x, r_: (np.cos(a + x / R) * (R + r_), .0652, np.sin(a + x / R) * (R + r_)); L += [tube([f(*p) for p in P], .0010, 5) for P in o]
+    b.paint(add(L), '#1f2a24', ink=0); b.paint(add([tube([(np.cos(a) * r_, y, np.sin(a) * r_) for a, r_, y in ((-1.9, .0872, .058), (-1.84, .0868, .048), (-1.92, .078, .036), (-1.86, .067, .025))], [.0016, .0013, .0010, .0004], 5)]), '#1a211d', ink=0); b.add(add([ball(.0070 * k, .0012, .0050 * k, 10).move(np.cos(a) * .080, .0640, np.sin(a) * .080) for a, k in ((2.3, 1), (.7, .8))]), 'fur', '#6c7f45', '#435028', (0, 0, 0), shine=.05, ink=.3)
 
 
 @model('rl_ash_urn', stands=True)
@@ -219,11 +226,13 @@ def _(b):
     g = ('#c2c6d0', '#7a4c34'); B = smooth_path([(.006, .056, -.046), (-.020, .068, -.054), (-.060, .062, -.050), (-.092, .046, -.030), (-.104, .040, 0), (-.092, .046, .030), (-.060, .062, .050), (-.020, .068, .054), (.006, .056, .046)], 7); b.steel(tube(B, .0044, 9), .08, g); b.steel(add([ball(.0085, .0070, .0060, 12).move(.006, .055, s * .046) for s in (-1, 1)]), .08, g); G = B[22:35]; b.wood(tube(G, np.interp(np.linspace(0, 1, 13), [0, .15, .85, 1], [.0070, .0092, .0092, .0070]), 12), ('#b07a44', '#6e4824'), 3, .5)
 
 
-@model('rl_leech_jar', stands=True, size=1.02)
+@model('rl_leech_jar', turn=14)
 def _(b):
-    b.add(lathe([(.0001, .006), (.048, .006), (.051, .020), (.050, .056), (.0001, .056)], 36), 'glass', '#5a7a36', None, (.16,), shine=.6)
-    b.paint(add([curl(P, r, r * .4, 9) for P, r in (([(-.030, .024, -.041), (-.016, .034, -.0475), (-.004, .026, -.0490), (.008, .032, -.0485)], .0058), ([(.022, .046, -.0440), (.030, .034, -.0390), (.028, .020, -.0405)], .0050))]), '#1e2014'); b.glass(pot([(.0001, 0), (.048, 0), (.055, .006), (.057, .030), (.054, .058), (.044, .068), (.044, .074)], .0003, 2, 44), '#8aa65a')
-    t = grid(lambda u, v: (np.cos(u * TAU) * (.047 * min(1, 1) * v + .010 * np.clip(v - .85, 0, 1) / .15 * (1 + .28 * np.sin(u * TAU * 9))), .078 + .003 * np.cos(v * 3) - .020 * np.clip(v - .82, 0, 1) / .18 * (1 + .12 * np.sin(u * TAU * 9 + 1)), np.sin(u * TAU) * (.047 * v + .010 * np.clip(v - .85, 0, 1) / .15 * (1 + .28 * np.sin(u * TAU * 9)))), 90, 20, wrapu=True); t.T = t.V[:, [0, 2, 1]].copy(); b.cloth(thick(t, .002), ('#d2c6a4', '#968a6a'), 900, .2); b.cord(add([ringy((0, .069, 0), .0520, .0032, 'y', 40), curl([(.006, .069, -.052), (.012, .058, -.060), (.006, .050, -.062)], .0026), curl([(.006, .069, -.052), (.000, .058, -.060), (-.008, .053, -.061)], .0026), ball(.0050, n=10).move(.006, .068, -.055)]))
+    """a leech-seller's jar laid on its side so that they can be counted: three of them on the inside of the glass, green water, a linen cap tied on"""
+    y = .0420; g = lambda r, a, x: (x, y + np.cos(a) * r, -np.sin(a) * r); b.add(sdf(lambda p: np.maximum(np.hypot(p[..., 1] - y, p[..., 2]) - .0375, np.maximum(np.maximum(-.066 - p[..., 0], p[..., 0] - .040), p[..., 1] - y - .013)), (-.070, .002, -.040), (.044, y + .016, .040), .0030), 'glass', '#5d7a3c', None, (.14,), shine=.3, gloss=20, ink=.35); b.glass(turned([(.0001, -.078), (.034, -.077), (.0410, -.069), (.0415, .020), (.0390, .036), (.0300, .046), (.0290, .060)], y, 46), '#c6d8b4', .16)
+    for k, (P, r) in enumerate((([(-.056, .10), (-.042, .52), (-.022, .34), (-.004, .74), (.012, .62)], .0074), ([(-.034, 1.06), (-.018, 1.32), (.004, 1.16), (.022, 1.36)], .0064), ([(.018, -.06), (.026, .22), (.018, .46), (.030, .60)], .0058))):       # (along the jar, round it): one stretched, one looped, one hanging by its sucker
+        Q = smooth_path(A([g(.0395, a, x) for x, a in P]), 7); t = np.linspace(0, 1, len(Q)); w = r * np.interp(t, [0, .06, .45, .88, .96, 1], [.55, .62, 1.0, .62, .80, .50]); b.add(tube(Q, w, 12), 'food', '#33301c', '#17150c', (.3, 1.6), shine=1.1, gloss=20, ink=.7); N = Q - A((0, y, 0)); N[:, 0] = 0; N /= np.linalg.norm(N, axis=1)[:, None]; b.paint(tube(Q + N * (w * .92)[:, None], .0011, 5), '#b0762c', ink=0)
+    cl = turned([(.0001, .0640), (.026, .0635), (.0318, .0600), (.0322, .0500), (.0300, .0455)], y, 60, cap=False); b.cloth(cl, ('#e2d8bc', '#a39776'), 900, .2); sk = grid(lambda u, v: (.0460 - .0135 * v + .0030 * np.sin(u * TAU * 9) * v, y + np.cos(u * TAU) * (.0320 + .0100 * v + .0030 * np.sin(u * TAU * 9 + 1) * v), np.sin(u * TAU) * (.0320 + .0100 * v + .0030 * np.sin(u * TAU * 9 + 1) * v)), 90, 7, wrapu=True); b.cloth(thick(sk, .0014), ('#e2d8bc', '#a39776'), 900, .2); b.cord(add([ringy((.0475 + .0040 * k, y, 0), .0338, .0024, 'x', 40) for k in range(2)] + [ball(.0052, n=10).move(.0495, y + .024, -.0262), curl([(.0495, y + .024, -.0262), (.058, y + .006, -.044), (.054, .012, -.056), (.066, .0026, -.062)], .0022, .0018, 6), curl([(.0495, y + .024, -.0262), (.042, y + .004, -.048), (.040, .010, -.054)], .0022, .0018, 6)]), ('#b89858', '#7a6236')); W = lambda a0, x0, x1, r_: b.paint(tube(np.array([g(.0420, a0 + .02 * np.sin(s * 3), x0 + (x1 - x0) * s) for s in np.linspace(0, 1, 9)]), np.sin(np.linspace(.1, 3.04, 9)) * r_, 5), '#f4fbea', ink=0); W(-.30, -.064, .018, .0024); W(-.42, -.050, -.006, .0011)
 
 
 @model('rl_hourglass', turn=16)
@@ -284,10 +293,17 @@ def _(b):
     b.cord(add([tube([(-.070 + .084 * t, y + np.cos(s_ * t * 5.0 + k * TAU / 6) * .0292, np.sin(s_ * t * 5.0 + k * TAU / 6) * .0292) for t in np.linspace(0, 1, 22)], .0013, 5) for k in range(6) for s_ in (-1, 1)] + [ringy((x, y, 0), .0290, .0022, 'x', 26) for x in (-.071, .015)]), ('#a8925c', '#6e5c38')); b.wax(turned([(.0140, .062), (.0160, .066), (.0175, .092), (.0150, .096), (.0001, .097)], y, 20), '#24543c'); b.barnacles((-.050, .050, -.018), 4, .0085, 5); b.weed([(.020, .054, 0), (.032, .046, -.018), (.030, .010, -.036), (.040, .003, -.052)], .006, 2)
 
 
-@model('fl_heal', stands=True)
+@model('fl_heal', turn=-10)
 def _(b):
-    c = ('#93381f', '#561c10'); b.leather(sdf(lambda p: smax(smin(s_ell(p, (-.004, .036, 0), (.046, .036, .040)), s_cap(p, (0, .060, 0), (.012, .092, 0), .020, .0095), .022) + .0016 * noise(p * 60, 2), -p[..., 1] + .0005, .004), (-.06, 0, -.05), (.05, .110, .05), .0036), c, shine=.5); b.bone(lathe([(.0100, 0), (.0110, .006), (.0078, .010), (.0068, .024), (.0088, .027), (.0088, .032), (.0001, .034)], 18).rot('z', -18).move(.012, .092, 0), ('#d8caa0', '#947e52')); b.cord(add([ringy((.010 + .003 * k, .082 + .005 * k, 0), .0142 - .0008 * k, .0028, 'y', 20) for k in range(3)] + [curl([(.014, .086, -.014), (.020, .062, -.034), (.012, .040, -.043)], .0026), curl([(.014, .086, -.014), (.028, .066, -.030), (.026, .046, -.038)], .0026)]), ('#a8241a', '#6c140f'))
-    b.leather(curl([(.018, .084, .010), (.052, .070, .022), (.068, .034, .012), (.060, .008, -.004), (.034, .008, -.010)], .0042), ('#5a2a18', '#34170c'))
+    """a goatskin of red wine, half drunk and slumped on its side: the leg stumps tied off, the seam sewn along its back, a horn spout with its peg"""
+    c = ('#9a5a3e', '#5c3222')
+    def f(p):
+        x, y, z = p[..., 0], p[..., 1], p[..., 2]; d = smin(s_ell(p, (-.026, .027, .002), (.056, .031, .044)), s_ell(p, (.022, .022, .000), (.036, .023, .030)), .030); d = smin(d, s_cap(p, (.040, .020, 0), (.074, .021, -.004), .0170, .0098), .014)
+        for a, e, r in (((-.058, .024, .026), (-.092, .012, .046), .0125), ((-.056, .022, -.026), (-.086, .010, -.050), .0130), ((.012, .014, -.026), (.022, .008, -.052), .0100)): d = smin(d, s_cap(p, a, e, r, .0062), .010)
+        w = .0042 * np.abs(np.sin(x * 95 + 2.4 * np.sin(z * 40) + y * 60)) * np.exp(-((x - .030) / .030) ** 2) + .0030 * np.sin(z * 130 + x * 60) * np.exp(-((x + .070) / .020) ** 2); return smax(d + w + .0014 * noise(p * 42, 2), -y + .0004, .005)
+    b.leather(surfy(f, (-.106, -.002, -.066), (.090, .066, .062), .0028, 1.4), c, shine=.35, gloss=8); q = lambda x, z: surf_y(f, x, z); b.cord(add([curl([(x, q(x, .003) - .0006, .0030 - .0055), (x + .0016, q(x, .003) + .0024, .0030), (x, q(x, .003) - .0006, .0030 + .0055)], .0014, n=5) for x in np.linspace(-.066, .036, 15)]), ('#d8c48e', '#94804e'), ink=.35); b.paint(curl([(x, q(x, .003) + .0004, .003) for x in np.linspace(-.070, .040, 14)], .0009, n=5), '#3a1a10', ink=0)
+    tie = lambda p, d, r: ringy((0, 0, 0), r, .0024, 'x', 16).rot('y', np.degrees(np.arctan2(-d[1], d[0]))).move(*p); b.cord(add([tie((-.079, .0165, .0385), (-.034, .020), .0098), tie((-.074, .0150, -.0405), (-.030, -.024), .0102), tie((.0185, .0100, -.0440), (.010, -.026), .0084), tie((.056, .0205, -.0015), (1, -.1), .0155), tie((.060, .0205, -.0018), (1, -.1), .0148)]), ('#cdb67c', '#8a7446')); b.bone(sweep(smooth_path([(.066, .021, -.003), (.084, .0215, -.005), (.100, .023, -.007)], 6), circle(16), np.interp(np.linspace(0, 1, 13), [0, .7, .75, 1], [.0088, .0078, .0100, .0096])), ('#e4d8b4', '#9a8658'), shine=.5); b.wood(turned([(.0060, 0), (.0052, .010), (.0078, .013), (.0070, .020), (.0001, .021)], 0, 14).rot('y', 6).rot('z', 6).move(.099, .0230, -.0070), ('#8a6440', '#553a22'), 3, .4)
+    b.leather(sweep(smooth_path([(.054, .030, .008), (.040, .014, .040), (.000, .004, .062), (-.050, .004, .070), (-.090, .006, .054), (-.084, .012, .042)], 7), [(-1, -.3), (1, -.3), (1, .3), (-1, .3)], .0050, up=(0, 1, 0)), ('#6a4a34', '#402a1c')); b.pool((.106, -.030), (.0120, .0075), '#5e141c', 3, .05, runs=[((.098, -.020), .0055)]); sit(b)
 
 
 @model('fl_salts', stands=True)
@@ -336,7 +352,12 @@ def _(b):
     b.brass(tube(P[-5:] + 0, [.0072, .0070, .0066, .0080, .0062], 12), .1); b.brass(ball(.0085, n=12).move(*P[-1]), .1); b.verdigris(add([ringy((0, 0, 0), .0255, .0030, 'x', 24).rot('y', -np.degrees(a[13]) - 90).move(*P[13])]), .4); e = P[0] + d * .012; b.gem(add([curl([e + (0, .010, -.020), e + (-.004, -.010, -.030), e + (-.010, .004 - e[1], -.040)], .0040, .0046, 8), ball(.016, .0024, .010, 16).move(e[0] - .014, .0015, e[2] - .046)]), '#d8901c', .30)
 
 
-@model('fl_steam', stands=True)
+@model('fl_steam', turn=16)
 def _(b):
-    c = ('#8a5a3a', '#5a8a7c'); b.verdigris(pot([(.0001, 0), (.034, 0), (.038, .004), (.041, .030), (.040, .056), (.030, .074), (.018, .084), (.014, .086), (.014, .094), (.0001, .096)], .0006, 4, 44), .42, c); b.brass(add([lathe([(r - .001, y - .003), (r + .0024, y - .003), (r + .0024, y + .003), (r - .001, y + .003)], 36) for y, r in ((.008, .0388), (.056, .0400), (.086, .0160))]), .1); b.brass(add([ringy((0, .032, -.041), .0125, .0032, 'z', 24)] + [ball(.0020, n=8).move(np.cos(a) * .0125, .032 + np.sin(a) * .0125, -.0445) for a in np.arange(0, 6.2, .785)]), .05); b.glow(ball(.0110, .0110, .003, 16).move(0, .032, -.0405), '#8fd0e8', .7)
-    b.verdigris(curl([(-.034, .066, 0), (-.060, .062, 0), (-.066, .038, 0), (-.058, .014, 0), (-.038, .012, 0)], .0050), .3, c); b.brass(add([tube([(0, .094, 0), (0, .108, 0)], .0050, 10), tube([(-.018, .106, 0), (.018, .106, 0)], .0040, 8), ball(.0060, n=10).move(-.019, .106, 0), ball(.0060, n=10).move(.019, .106, 0), curl([(.014, .080, -.004), (.030, .088, -.010), (.042, .086, -.014)], .0055, .0065, 10)]), .1)
+    """a copper steam bottle on its side: riveted bands, a round gauge glass, a spoked valve wheel at its neck, and a thread of steam from the cock"""
+    y = .0365; cu = ('#d08a62', '#7c4632'); br = ('#d2aa50', '#7e6030'); b.copper(turned([(.0001, -.080), (.026, -.079), (.0330, -.073), (.0345, -.060), (.0345, .018), (.0310, .034), (.0200, .046), (.0135, .050), (.0125, .066)], y, 44), cu, shine=1.0); b.add(add([split(turned([(.0349, x0), (.0349, x1)], y, 44, cap=False), lambda v: noise(v * 60, 4) - .10 + .4 * noise(v * 160, 5))[1] or Mesh(np.zeros((3, 3)), [(0, 1, 2)]) for x0, x1 in ((-.076, -.062), (.010, .020))]), 'stone', '#6fa08e', '#456a5e', (0, .3, 0), shine=.1, ink=.15)
+    b.brass(add([turned([(.0340, x - .0045), (.0368, x - .0040), (.0368, x + .0040), (.0340, x + .0045)], y, 44) for x in (-.060, .012)] + [turned([(.0120, .058), (.0158, .060), (.0158, .068), (.0120, .070)], y, 24)]), 0, br); b.brass(add([ball(.0024, n=8).move(x, y + np.cos(a) * .0370, np.sin(a) * .0370) for x in (-.060, .012) for a in np.arange(-2.4, 1.0, .42)]), 0, ('#e8cc84', '#8e6e34'), ink=.5)
+    d = A((0, .74, -.67)); g = lambda m: m.rot('x', -42).move(-.024, y + d[1] * .0345, d[2] * .0345); b.brass(g(lathe([(.0150, -.004), (.0165, .000), (.0165, .0035), (.0128, .0050)], 30, cap=False)), 0, br); b.add(g(lathe([(.0135, .0030), (.0001, .0050)], 26)), 'glass', '#a9d6e4', None, (.35,), shine=1.6, gloss=30, ink=.3); b.paint(g(add([tube([(-.0010, .0054, -.0020), (.0072, .0042, .0062)], [.0011, .0004], 5)] + [tube([(np.cos(a) * .0095, .0044, np.sin(a) * .0095), (np.cos(a) * .0120, .0036, np.sin(a) * .0120)], .0005, 4) for a in np.radians(np.arange(-30, 215, 35))])), '#2a1c14', ink=0)
+    b.brass(turned([(.0052, .066), (.0052, .092)], y, 12), 0, br); wh = add([ringy((0, 0, 0), .0225, .0040, 'x', 30)] + [tube([(0, 0, 0), (0, np.cos(a) * .0225, np.sin(a) * .0225)], .0026, 7) for a in np.radians(np.arange(20, 380, 72))] + [ball(.0065, n=12)]); b.iron(wh.rot('z', 14).move(.090, y, 0), .25, ('#a4584a', '#6a3428'), .3)
+    b.leather(curl([(-.066, y + .010, .030), (-.052, y + .012, .054), (-.010, y + .010, .056), (.010, y + .008, .030)], .0056, n=10), ('#7a5840', '#4a3426')); b.brass(curl([(.034, y + .022, -.012), (.042, y + .030, -.022), (.052, y + .028, -.032)], .0052, .0066, 10), 0, br); n0 = len(b.parts)
+    for k, (P, r_) in enumerate((([(.054, y + .029, -.034), (.066, y + .040, -.046), (.062, y + .056, -.056), (.078, y + .070, -.062), (.074, y + .088, -.070)], (.0030, .0090)), ([(.058, y + .032, -.038), (.074, y + .040, -.050), (.088, y + .046, -.060), (.092, y + .060, -.068)], (.0022, .0065)))): b.nofit.append(len(b.parts)); b.glass(curl(P, r_[0], r_[1], 10), '#e4e8e6', .34, ink=0, shine=0, own=.35)

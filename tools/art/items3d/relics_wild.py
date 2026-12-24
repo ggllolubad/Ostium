@@ -9,16 +9,16 @@ def surfy(f, lo, hi, res, k=2.0):
 
 
 # ================================================================== of beasts
-@model('rl_kraken_beak', turn=-8, size=1.02)
+@model('rl_kraken_beak', turn=-6)
 def _(b):
-    H = ('#4a3f54', '#221c2a')
-    def horn(P, r, seed):
-        P = smooth_path(P, 9); t = np.linspace(0, 1, len(P)); w = r * np.maximum(1 - t ** 1.7, .03); m = sweep(P, circle(20), np.stack([w * .92, w * 1.0], 1) * (1 + .045 * np.sin(t * 46) * (1 - t))[:, None], up=(0, 1, 0), crease=.3); roughen(m, r * .05, 50, seed); m.V[:, 1] = np.maximum(m.V[:, 1], .0008); b.bone(m, H, shine=.95, gloss=18)
-    horn([(.046, .031, .030), (.020, .033, .062), (-.022, .030, .070), (-.056, .022, .046), (-.066, .010, .008)], .031, 2); horn([(.046, .026, -.026), (.018, .025, -.056), (-.020, .021, -.060), (-.050, .013, -.040), (-.056, .006, -.012)], .025, 5)
-    f = lambda p: smin(smin(s_ell(p, (.052, .032, .030), (.030, .031, .034)), s_ell(p, (.050, .026, -.026), (.028, .026, .030)), .018), s_ell(p, (.066, .022, .002), (.026, .022, .034)), .016) + .0032 * noise(p * 42, 3) + .0016 * np.sin(p[..., 2] * 260 + 5 * noise(p * 30, 5))
-    b.add(surfy(lambda p: smax(f(p), -p[..., 1] + .0006, .004), (.006, -.003, -.07), (.11, .075, .075), .0032), 'food', '#a8595c', '#5e2830', (.3, 1.6), shine=.9, gloss=18)
-    # the ragged roots of its arms, cut off short
-    q = rng(3); L = [curl([(.074, .020 + .010 * (k % 2), z), (.094, .020 + .008 * (k % 2), z * 1.12), (.108 + .006 * q.random(), .008, z * 1.20)], .0105 - .001 * (k % 3), .0052, 10) for k, z in enumerate((-.036, -.018, .002, .020, .038))]; b.add(add(L), 'food', '#bd7472', '#6e3038', (.3, 1.6), shine=.9, gloss=18)
+    """a parrot's beak grown as big as a boot: the great upper half hooks down over the lower one, black at the tips, horn-brown where it grew, with torn flesh round its root"""
+    def horn(P, r, flat, seed, y0): 
+        P = smooth_path(A(P), 9); t = np.linspace(0, 1, len(P)); w = r * np.maximum((1 - t) ** .62, .02); m = sweep(P, [(np.cos(a) * (1.0 if np.cos(a) > 0 else .80), np.sin(a)) for a in np.linspace(0, TAU, 27)[:-1]], np.stack([w, w * flat], 1), up=(0, 1, 0), crease=.3); m.V[:, 1] = np.maximum(m.V[:, 1], .0006); tv = np.concatenate([np.repeat(t, 26), [0, 1]]); return m, tv
+    up_, tu = horn([(.052, .030, .016), (.026, .033, .034), (-.014, .034, .040), (-.050, .031, .022), (-.068, .025, -.010), (-.066, .018, -.042)], .040, .80, 2, 0); lo_, tl = horn([(.052, .020, -.030), (.024, .019, -.036), (-.008, .018, -.034), (-.034, .016, -.022), (-.046, .014, -.006)], .027, .72, 4, 0); D, M, Br = ('#3a3440', '#1c1820'), ('#6a4a40', '#38241f'), ('#a8785a', '#6a4430')
+    for m, tv in ((lo_, tl), (up_, tu)):
+        m.T = np.concatenate([m.V * 1.0]); fld = lambda v, m=m, tv=tv: tv[np.argmin(((v[:, None] - m.V[None, ::1]) ** 2).sum(2), 1)] if len(v) < 1500 else np.concatenate([tv[np.argmin(((g[:, None] - m.V[None]) ** 2).sum(2), 1)] for g in np.array_split(v, len(v) // 800)]); a, d = split(m, lambda v: fld(v) - .50 - .06 * noise(v * 60, 3)); b.bone(d, D, shine=1.3, gloss=18, ink=.9); a, e = split(a, lambda v: fld(v) - .22 - .07 * noise(v * 60, 5)); b.bone(e, M, shine=1.0, gloss=16, ink=.5); b.bone(a, Br, shine=.8, gloss=14, ink=.5)
+    f = lambda p: smin(smin(s_ell(p, (.064, .028, .016), (.020, .029, .038)), s_ell(p, (.062, .020, -.026), (.018, .021, .026)), .014), s_ell(p, (.076, .012, -.004), (.016, .013, .040)), .012) + .0050 * noise(p * np.array([30, 70, 70]), 3) + .0026 * np.sin(p[..., 2] * 230 + 6 * noise(p * 30, 5)); b.add(surfy(lambda p: smax(smax(f(p), -p[..., 1] + .0005, .003), p[..., 0] - .082 - .013 * noise(p * np.array([0, 60, 60]) + 3, 6) - .006 * noise(p * np.array([0, 150, 150]), 7), .002), (.030, -.002, -.062), (.108, .068, .070), .0028), 'food', '#9c4a44', '#4c1c20', (.45, 1.4), shine=.8, gloss=16); q = rng(5)
+    b.add(add([curl([(.074, .010 + .030 * q.random(), z), (.092 + .008 * q.random(), .008, z * 1.08 + q.normal() * .004), (.104 + .014 * q.random(), .0022, z * 1.12 + q.normal() * .008)], .0036, .0010, 7) for z in np.linspace(-.040, .046, 8)]), 'food', '#c07a6c', '#6e2c2a', (.3, 1.3), shine=.7, ink=.6); b.pool((.100, -.030), (.016, .010), '#3a1420', 4, .04)
 
 
 @model('rl_leviathan_molar', turn=112, size=1.0)
@@ -34,15 +34,17 @@ def _(b):
     fr = surfy(lambda p: np.maximum(f(p) - .0040 - .0022 * noise(p * 70, 7), np.maximum(.058 + .009 * np.sin(p[..., 2] * 190 + 1) + .006 * noise(p * 60, 9) - p[..., 0], -p[..., 2] - .004)), (.03, -.003, -.02), (.100, .084, .058), .0028); b.add(fr, 'sheet', '#e6eff5', '#b4c6d4', (0, 0, 0, .3), shine=.7, gloss=16)
 
 
-@model('rl_torn_sky_antler', turn=14, size=1.05)
+@model('rl_torn_sky_antler', turn=6)
 def _(b):
-    c = ('#c9bea2', '#84765c'); P = smooth_path([(-.104, .017, -.020), (-.050, .016, -.006), (.010, .018, .002), (.062, .016, .022), (.108, .006, .062)], 9); t = np.linspace(0, 1, len(P)); r = np.interp(t, [0, .06, .5, .8, 1], [.0190, .0155, .0135, .0090, .0012]); m = tube(P, r, 16); a = np.arctan2(m.V[:, 2], m.V[:, 1]); m.V[:, 1] += .0009 * np.sin(a * 7 + m.V[:, 0] * 30); m.V[:, 1] = np.maximum(m.V[:, 1], .0008); b.bone(m, c, shine=.3)
-    b.bone(curl([(.004, .018, .004), (.010, .026, .030), (.034, .026, .056), (.044, .018, .078)], .0100, .0010, 12), c, shine=.3); q = rng(4); L = []                         # the burr, snapped: splinters round a hollow end
-    for k in range(9): a = k / 9 * TAU; L.append(tube([(-.098, .018 + np.cos(a) * .014, -.019 + np.sin(a) * .014), (-.108 - .006 * q.random(), .018 + np.cos(a) * .017, -.021 + np.sin(a) * .017), (-.116 - .014 * q.random(), .018 + np.cos(a) * .0135, -.024 + np.sin(a) * .0135)], [.0062, .0050, .0010], 6))
-    x = add(L); x.V[:, 1] = np.maximum(x.V[:, 1], .0006); b.bone(x, c); b.paint(ball(.004, .0095, .0095, 14).move(-.1035, .018, -.0205), '#5a4a3a')
-    # lightning is still in it
-    i = lambda k: P[int(k * (len(P) - 1))]; V = lambda k, o, y=.0: i(k) + A((0, np.interp(k, t, r) * np.cos(o) * 1.01 + y, -np.interp(k, t, r) * np.sin(o) * 1.01))
-    b.glow(add([tube(smooth_path([V(k, o) for k, o in Q], 3), [.0016] * (3 * (len(Q) - 1)) + [.0006], 5) for Q in ([(.03, .9), (.12, .45), (.20, .95), (.29, .5), (.38, .8), (.47, .30), (.56, .75), (.66, .45), (.76, .8), (.86, .5)], [(.20, .95), (.26, 1.35), (.33, 1.25), (.40, 1.5)], [(.47, .30), (.52, -.1), (.60, .05)])]), '#b48cff', 1.7, ink=.35)
+    """one antler of the beast that was the sky: a curved beam with three tines and the knotted burr it was shed from; lightning still runs in it"""
+    c = ('#d8ccb0', '#8c7c60'); M = smooth_path([(.092, .0190, -.046), (.074, .0220, -.018), (.044, .0230, .010), (.004, .0220, .024), (-.040, .0200, .022), (-.080, .0150, .004), (-.108, .0080, -.030)], 9); t = np.linspace(0, 1, len(M)); r = np.interp(t, [0, .08, .4, .75, 1], [.0150, .0128, .0118, .0084, .0010]); i = lambda k: M[int(k * (len(M) - 1))]; T = [([i(.20), i(.20) + (.018, .010, .016), i(.20) + (.030, .012, .044), i(.20) + (.024, .004, .070)], .0098), ([i(.46), i(.46) + (.004, .012, .020), i(.46) + (.000, .014, .048), i(.46) + (-.014, .006, .074)], .0092), ([i(.70), i(.70) + (-.008, .008, .018), i(.70) + (-.020, .008, .040), i(.70) + (-.040, .000, .056)], .0076)]
+    Q = [(smooth_path(P, 7), np.interp(np.linspace(0, 1, 22), [0, .4, 1], [w * 1.15, w * .80, .0007])) for P, w in T]; caps = [(M[k], M[k + 1], r[k], r[k + 1]) for k in range(0, len(M) - 1)] + [(P[k], P[k + 1], w[k], w[k + 1]) for P, w in Q for k in range(len(P) - 1)]
+    def f(p):
+        d = np.full(p.shape[:-1], 9.)
+        for a, e, ra, rb in caps: d = smin(d, s_cap(p, a, e, ra, rb), .0035)
+        return smax(d + .0011 * np.sin(np.arctan2(p[..., 1] - .02, p[..., 2]) * 9 + p[..., 0] * 70) * np.clip((p[..., 0] + .09) * 20, 0, 1) + .0008 * noise(p * 70, 3), -p[..., 1] + .0004, .002)
+    m = surfy(f, (-.124, -.001, -.068), (.114, .044, .104), .0026, 1.6); b.bone(m, c, shine=.3); q = rng(4); e = M[0]; d = M[0] - M[2]; d /= np.linalg.norm(d); u = np.cross(d, (0, 1, 0)); u /= np.linalg.norm(u); v = np.cross(u, d); b.bone(add([ball(.0056 * k, .0052 * k, .0050 * k, 9).move(*(e + d * .002 + (u * np.cos(a) + v * np.sin(a)) * .0165)) for a, k in zip(np.arange(0, TAU, .48), q.uniform(.8, 1.25, 14))]), ('#c4b594', '#7c6c50'), ink=.8); b.bone(tube([e, e + d * .010, e + d * .016], [.0125, .0115, .0070], 14), ('#b8a27c', '#75603f')); b.paint(ball(.0072, .0072, .0030, 12).rot('y', np.degrees(np.arctan2(d[0], d[2]))).move(*(e + d * .0155)), '#6a4a34', ink=.3)
+    X = lambda P, w, k, a: P[int(k * (len(P) - 1))] + A((0, np.cos(a), -np.sin(a))) * (np.interp(k, np.linspace(0, 1, len(w)), w) + .0006); z = [tube(smooth_path([X(P, w, k, a) for k, a in S], 3), np.linspace(.0019, .0007, 3 * (len(S) - 1) + 1), 5) for P, w, S in ((M, r, [(.05, .9), (.12, .5), (.20, .95), (.29, .45), (.38, .85), (.47, .35), (.56, .8), (.66, .4), (.76, .8), (.88, .5)]), (Q[0][0], Q[0][1], [(.10, .2), (.28, .7), (.44, .2), (.62, .6)]), (Q[1][0], Q[1][1], [(.05, .5), (.24, .1), (.42, .6), (.60, .2), (.78, .5)]))]; b.glow(add(z), '#b48cff', 1.8, ink=.15); b.lights.append(((0, .05, -.03), '#b090ff', .08))
 
 
 @model('rl_gamblers_teeth', turn=0, size=1.08)
@@ -55,11 +57,14 @@ def _(b):
     for at, an, k, g in (((-.030, .022), 20, 1.0, 0), ((.012, .028), -30, 1.05, 1), ((-.050, -.014), 150, .95, 0), ((-.008, -.020), 200, 1.05, 0), ((.040, -.004), 60, 1.0, 1), ((.030, -.040), -15, .95, 0)): tooth(at, an, k, bool(g))
 
 
-@model('rl_queens_stinger', turn=28, size=1.04)
+@model('rl_queens_stinger', turn=24)
 def _(b):
-    y = .0215; n = len(b.parts); f = lambda p: smin(s_ell(p, (.030, y - .004, 0), (.022, .0125, .0125)), s_ell(p, (.006, y - .005, 0), (.016, .0095, .0095)), .006); b.add(surfy(f, (-.02, 0, -.02), (.058, .04, .02), .0016), 'food', '#c47a22', '#6a3410', (.4, 2.0), shine=1.0, gloss=20); b.add(curl([(-.002, y - .005, 0), (-.030, y - .004, .003), (-.058, y - .009, .001)], .0062, .0006, 12), 'food', '#5e2c10', '#2a1208', (.3, 2.0), shine=1.2, gloss=22); b.paint(add([ringy((x, y - .004, 0), r, .0012, 'x', 18) for x, r in ((.020, .0112), (.030, .0126), (.040, .0110))]), '#4a220c')
-    b.glow(ball(.0052, .0036, .0042, 12).move(-.064, y - .013, 0), '#8fe03a', .8); b.add(curl([(-.060, .0055, -.002), (-.070, .0050, .004), (-.076, .0070, .0)], .0040, .0020, 8), 'glass', '#7cc02e', None, (.35,), shine=1.4)
-    b.glass(turned([(.0001, -.088), (.012, -.086), (.0185, -.078), (.0208, -.066), (.0208, .060), (.0190, .068), (.0190, .074), (.0215, .076), (.0215, .080)], y, 30), '#a4b496'); b.bone(turned([(.0170, .066), (.0178, .078), (.0205, .084), (.0200, .098), (.0001, .099)], y, 20, wear=.0012), ('#a87e48', '#6c4c2a')); b.brass(add([ringy((.0715, y, 0), .0205, .0014, 'x', 24)] + [tube([(.071, y + np.cos(a) * .0205, np.sin(a) * .0205), (.088, y + np.cos(a) * .0218, np.sin(a) * .0218), (.1005, y + np.cos(a) * .010, np.sin(a) * .010), (.1015, y, 0)], .0012, 5) for a in np.radians((20, 140, 260))]), .1)
+    """in a stoppered glass tube, a hive queen's sting: the black barbed lance and behind it the swollen yellow sac, a drop at its point"""
+    y = .0240; f = lambda p: smin(s_ell(p, (.030, y - .004, 0), (.024, .0165, .0165)), s_ell(p, (.004, y - .005, .001), (.012, .0090, .0090)), .006) + .0007 * np.sin(p[..., 0] * 330); b.add(surfy(f, (-.012, 0, -.020), (.058, .044, .022), .0017), 'glass', '#f0b81e', None, (.42,), shine=1.2, gloss=22, ink=.9); b.paint(add([ringy((x, y - .004, 0), r_, .0013, 'x', 20) for x, r_ in ((.016, .0140), (.028, .0168), (.040, .0154))]), '#7a4a0c', ink=0); P = smooth_path([(.000, y - .005, .001), (-.026, y - .003, .004), (-.052, y - .007, .001), (-.074, y - .014, -.006)], 8); t = np.linspace(0, 1, len(P)); b.add(tube(P, np.interp(t, [0, .3, 1], [.0068, .0052, .0004]), 12), 'food', '#2a2028', '#0e0a10', (.2, 2.4), shine=1.8, gloss=24); B_ = []
+    for k in range(3, 22, 3):
+        for s_ in (-1, 1): p = P[k]; r_ = np.interp(t[k], [0, .3, 1], [.0068, .0052, .0004]); B_.append(tube([p + (0, .0010, s_ * r_ * .6), p + (.0030, .0014, s_ * (r_ + .0030)), p + (.0078, .0014, s_ * (r_ + .0050))], [.0022, .0016, .0003], 6))
+    b.add(add(B_), 'food', '#2a2028', '#0e0a10', (.2, 2.4), shine=1.8, gloss=24, ink=.6); b.glow(ball(.0050, .0042, .0044, 12).move(-.0785, .0075, -.008), '#c8f04a', .9, ink=.3); b.paint(add([ball(.0030, .0012, .0020, 8).move(.024, y + .0118, -.0055), ball(.0014, .0008, .0010, 7).move(.033, y + .0110, -.0060)]), '#fff6c4', ink=0)
+    b.glass(turned([(.0001, -.096), (.013, -.094), (.0205, -.085), (.0232, -.072), (.0232, .064), (.0212, .071), (.0212, .076), (.0240, .078), (.0240, .083)], y, 40), '#d8ece4', .10); b.bone(turned([(.0188, .066), (.0198, .080), (.0228, .086), (.0222, .102), (.0001, .103)], y, 24, wear=.0012), ('#c49a60', '#80603a')); b.brass(add([ringy((.0735, y, 0), .0226, .0016, 'x', 28)] + [tube([(.073, y + np.cos(a) * .0228, np.sin(a) * .0228), (.091, y + np.cos(a) * .0242, np.sin(a) * .0242), (.1045, y + np.cos(a) * .011, np.sin(a) * .011), (.1055, y, 0)], .0014, 6) for a in np.radians((-20, 100, 220))]), 0); W = lambda a0, x0, x1, r_: b.paint(tube(np.array([(x0 + (x1 - x0) * s, y + np.cos(a0) * .0236, -np.sin(a0) * .0236) for s in np.linspace(0, 1, 9)]), np.sin(np.linspace(.1, 3.04, 9)) * r_, 5), '#f6fffa', ink=0); W(.05, -.080, .050, .0017); W(.95, -.076, -.020, .0010)
 
 
 @model('rl_saints_finger', turn=-12, size=1.02)
@@ -141,20 +146,19 @@ def _(b):
 
 
 # ================================================================== glass
-@model('rl_cracked_prism', turn=52, size=1.02)
+@model('rl_cracked_prism', turn=66, lean=16)
 def _(b):
-    """a three-sided bar of clear glass, one end toward us, its far edges seen through it; a white crack runs over its long face, and past the crack the light in it has come apart"""
-    L, h, w = .058, .062, .042; tri = [(-w, .0006), (w, .0006), (0, h)]; T = lambda x, s=1.0: [(x, h / 3 + (y - h / 3) * s, z * s) for z, y in tri]
-    b.glass(Mesh(T(-L) + T(L), [(0, 1, 4), (0, 4, 3), (1, 2, 5), (1, 5, 4), (2, 0, 3), (2, 3, 5), (0, 2, 1), (3, 4, 5)], crease=.99), '#c4dedb'); E = [T(-L, .965), T(L, .965)]; g_ = lambda P, r, c, ink=0: b.paint(tube(np.array(P), r, 6), c, ink=ink)
-    # what the glass shows of its own back: floor, far wall, and the edges behind, pale
-    b.add(Mesh([A(p) * (.99, 1, .97) + (0, .0004, 0) for p in (E[0][0], E[1][0], E[1][1], E[0][1])], [(0, 1, 2), (0, 2, 3)], crease=.99), 'glass', '#4f7274', None, (.06,), shine=.4, ink=0); b.add(Mesh([E[0][1], E[1][1], E[1][2], E[0][2]], [(0, 1, 2), (0, 2, 3)], crease=.99), 'glass', '#83aaa6', None, (.10,), shine=.4, ink=0)
-    for P in ([E[0][1], E[1][1]], [E[1][0], E[1][1]], [E[1][1], E[1][2]], [E[0][1], E[0][2]], [E[0][0], E[0][1]]): g_(P, .0013, '#e4f4f1')
-    F = lambda x, v, o=.0007: (x, .0006 + (h - .0006) * v + o * .55, -w * (1 - v) - o * .85); cx = lambda v: -.016 + .030 * (1 - v) + .007 * np.sin(v * 8 + .6) + .003 * np.sin(v * 23)
-    for c, a0, a1, sh in (('#a184cc', .70, .93, -.0030), ('#78bfa0', .45, .74, -.0026), ('#e6b04c', .22, .49, -.0022)):      # three soft bands fanned out from the crack, inside the glass
-        def g(u, v, a0=a0, a1=a1, sh=sh): p = a0 + (a1 - a0) * v; f = .52 + (p - .52) * (.55 + .55 * u) + .012 * np.sin(u * 6 + a0 * 9); f = np.clip(f, .08, .93); s = cx(f) + .004; return (s + (L - .006 - s) * u, *F(0, f, sh)[1:])
-        b.glow(grid(g, 16, 5), c, .80, ink=0)
-    e = lambda P: np.array([F(x, v, .0018) for x, v in P]); g_(e([(cx(v), v) for v in np.linspace(.985, .02, 18)]), np.interp(np.linspace(0, 1, 18), [0, .3, 1], [.0036, .0026, .0014]), '#ffffff', .15); g_(e([(cx(.60), .60), (-.030, .50), (-.040, .30)]), [.0018, .0013, .0004], '#ffffff', .1); g_([(-L + .004, h - .001, -.0012), (L - .004, h - .001, -.0012)], .0016, '#f4fffd')
-    for x0, x1, r in ((-.050, -.044, .0024), (-.041, -.036, .0012)): g_(e([(x0, .88), (x1, .22)]), np.linspace(r, r * .3, 2), '#f0fbf9')
+    """a bar of clear glass lying on a long side, its three-cornered end toward us and every edge bright; a crack runs in from one corner; what light goes in comes out on the table in colours"""
+    L, h, w = .050, .066, .046; tri = [(-w, .0008), (w, .0008), (0, h)]; V = lambda x: [A((x, y, z)) for z, y in tri]; N, Fa = V(-L), V(L); b.glass(Mesh(N + Fa, [(0, 1, 4), (0, 4, 3), (1, 2, 5), (1, 5, 4), (2, 0, 3), (2, 3, 5), (3, 4, 5)], crease=.99), '#a8cfca', .20, ink=.8); b.glass(Mesh([v - (.0006, 0, 0) for v in N], [(0, 2, 1)], crease=.99), '#d6efec', .34, ink=.8)
+    e = lambda P, r, col='#f2fffd', ink=0: b.paint(tube(np.array(P), r, 6), col, ink=ink); o = A((-.0012, .0004, 0))
+    for i, j in ((0, 1), (1, 2), (2, 0)): e([Fa[i] * (.985, 1, .97) + (0, .0006, 0), Fa[j] * (.985, 1, .97) + (0, .0006, 0)], .0009, '#8fb6b4')
+    e([N[1], Fa[1]], .0008, '#8fb6b4')
+    for i, j in ((0, 1), (1, 2), (2, 0)): e([N[i] + o, N[j] + o], .0017)
+    e([N[2] + (0, .0008, 0), Fa[2] + (0, .0008, 0)], .0019); e([N[0] + (0, 0, -.0008), Fa[0] + (0, 0, -.0008)], .0014)
+    G = lambda y, z: A((-L - .0016, y, z)); cr = [G(.056, -.0035), G(.046, .004), G(.038, -.004), G(.026, .005), G(.018, .001), G(.006, .010)]; e(cr, np.linspace(.0022, .0010, 6), '#ffffff'); e([cr[2], G(.030, -.014), G(.022, -.016)], [.0013, .0009, .0004], '#ffffff'); e([cr[3], G(.022, .016)], [.0012, .0004], '#ffffff'); S = lambda x, v: A((x, .0008 + (h - .0008) * v + .0009, -w * (1 - v) - .0013)); e([G(.056, -.0035), S(-L + .010, .80), S(-L + .017, .62), S(-L + .013, .44), S(-L + .024, .26)], np.linspace(.0020, .0005, 5), '#ffffff')
+    e([S(.020, .86), S(.028, .30)], [.0024, .0006]); e([S(.029, .84), S(.034, .48)], [.0012, .0004]); n0 = len(b.parts)          # the broken light, thin as a stain, thrown out to one side
+    for k, col in enumerate(('#e0563a', '#f0a03c', '#ecdf62', '#5cc07a', '#4f92e0', '#9a62d8')): g = grid(lambda u, v, k=k: (.004 + (.030 + .0115 * (k + v)) * (.35 + .65 * u) - .040, 0 * u + .0006 + .00005 * k, -w - .006 - u * (.052 + .006 * np.sin(k * 1.7 + v * 2)) - .004 * k * u), 8, 4); b.nofit.append(len(b.parts)); b.glass(g, col, .30, ink=0, shine=0, own=.5)
+    b.gem(add([Mesh(A([(0, 0, 0), (.016, 0, .003), (.007, 0, .014), (.007, .008, .005)]) + p, [(0, 1, 3), (1, 2, 3), (2, 0, 3), (0, 2, 1)], crease=.99) for p in ((-.074, .0004, .010), (-.068, .0004, -.026))]), '#b8dedb', .12)
 
 
 @model('rl_black_mirror_shard', turn=42, size=1.05)
