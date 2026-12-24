@@ -37,9 +37,9 @@ About two to three hours each; the ones with books longer.
 | Shop | Independent grade before the last mends | Mine now |
 |---|---|---|
 | Smithy | B+ | A- |
-| Cellarium | B (08:36), mended since | second look asked 13:05 |
-| Almonry | B+ (08:36), mended since | second look asked 13:05 |
-| Sacristy | **B+ (12:00)**, its touch-ups made | second look asked 13:05 |
+| Cellarium | **B+ (12:41)**, was B | |
+| Almonry | **B+ (12:41)** | |
+| Sacristy | **B+ (12:41)**, second look | |
 
 Cole, 2026-12-24, on the Cellarium and Almonry tables: "no notes on the tables, they look amazing!" Their look and layout are the measure: do not change them.
 
@@ -78,5 +78,5 @@ Books gain least: small text needs a page seen almost straight on. Relics and fl
 - Chalk crosses by the candles bought today sit a little above their candle.
 - Some 300 MB of video memory while in a room (an estimate). Not tried on a real graphics card, Windows or a Mac.
 - `tests/feel_film.gd` still looks for words of the old Almonry panel (a filming script, not a test).
-- **Co-op test fails since tonight, not at a table:** `coop_test` (23:35, host 7, guest 5 fails) stops at "the fight is won together": no victory after 8 rounds. It passed at 19:35 with the Smithy in. Fight and end-of-fight code changed in between (main.gd, combat, spoils_view); which change did it is not traced. The gate does not run this test: run `coop.sh`.
-- The release gate itself passed at 23:30 on 23 December with the first three tables.
+- 2026-12-24, 13:40: release gate passed and `coop.sh` passed (host and guest 0 fails) with Smithy, Cellarium, Almonry and Sacristy as shipped. The co-op test opens no keeper's table: in the Abbey each player trades on their own save, through the same code.
+- Small remarks left by the reviewer at 12:41, none needed to pass: Sacristy: "Foundry Canary Cage" takes two lines and its second touches the reliquary's roof; Last Rites Oil small on its silk. Cellarium: the bottles in the crate and those below the line look like two things. Almonry: the mace stands over the baize's left edge; two flasks stand upright among those that lie.
