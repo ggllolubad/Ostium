@@ -18,7 +18,9 @@ def build(over=True, things=True, down=1.0):
     ts.lamps(S, sys.modules[__name__], T); S.stains += [(-.3, .8, 3.4, .30, .5, '#17100b'), (.6, .8, 2.7, .34, .45, '#17100b'), (-1.0, .8, 2.6, .3, .45, '#120d0a'), (.2, .8, 3.1, .12, .5, '#2a0f0c')]
     counter(S); stores(S); slate(S); odds(S)
     if things:
-        for f in [buy(k, True) for k in KEYS] + [purse(1), dish(5)]: put_in(S, f)
+        for f in [buy(k, True) for k in KEYS]: put_in(S, f)
+        for f in (purse(1), dish(5)): ts.coins(S, f, over)
+        chalked(S)
     if os.environ.get('DEMO'): demo(S)
     if over: godric(S, down)
     return S
@@ -26,12 +28,20 @@ def build(over=True, things=True, down=1.0):
 
 def demo(S):
     """a full order, to judge the lanes by (the game lays the pieces itself)"""
-    for i, (k, n) in enumerate(zip(KEYS, (14, 11, 5, 4))):
-        R_ = LAY['rows'][k]
-        for q in range(n):
-            c = at(LX[i] + R_['at'][0] + (q % R_['cols']) * R_['step'][0], R_['at'][1] + (q // R_['cols']) * R_['step'][1]); b = kit.B(); kit.MODELS['one_%s_%d' % (k, (q * 7 + q // 4) % 4)]['f'](b); V = np.concatenate([p[0].V for p in b.parts]); m = LAY['places'][k]['m'] / (V[:, 0].max() - V[:, 0].min())
-            for p in b.parts: p[0].scale(m).move(c[0], TOP + .003, c[1])
-            put_in(S, b)
+    import shoot
+    for i, (k, n, own) in enumerate(zip(KEYS, (12, 9, 4, 4), (8, 6, 2, 2))):
+        R_, p, W = LAY['rows'][k], LAY['places'][k], pv.WAYS[k]
+        for q in range(n): id = 'one_%s_%d' % (k, q % W); c = at(LX[i] + R_['at'][0] + (q % R_['cols']) * R_['step'][0], R_['at'][1] + (q // R_['cols']) * R_['step'][1], p['y']); shoot.lay(S, id, (c[0], 0, c[1]), p['y'], p['m'] * p.get('k', {}).get(id, 1))
+
+
+def chalked(S):
+    """the count on his slate, as it is seen from the door: what stands there in truth the game writes when the table is near"""
+    x, y, w, h = LAY['slate']; r = rng(31); L = []
+    def word(sx, sy, n): L.append(tk.rule(P(*[(sx + 5.2 * i + 1.6 * r.normal(), sy + (6 if i % 2 else -5) * (.7 + .5 * r.random())) for i in range(n)]), TOP + .0148, .0014))
+    word(x + 42, y + 32, 25)
+    for k, n in enumerate((13, 8, 16, 15)): word(x + 20, y + 71 + 32 * k, n); word(x + w - 42, y + 71 + 32 * k, 3)
+    for k, (a, n) in enumerate(((44, 20), (74, 9), (50, 17), (74, 9), (36, 23), (62, 14))): word(x + a, y + 213 + (0, 25, 61, 86, 130, 157)[k], n)
+    S.add(add(L), 'plain', '#cfcaba', ink=0, shadow=False, shine=0)
 
 
 def counter(S):
