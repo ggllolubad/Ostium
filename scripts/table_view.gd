@@ -263,6 +263,25 @@ func _lbl(text: String, pos: Vector2, sz: Vector2, fs := 17, font: FontFile = nu
 	l.set_meta("no_flair", true)
 	return l
 
+## Words that lie on wood, cloth and stone have an edge of ink all round, so they read on light and dark and in a small window.
+func _shadow(l: Label) -> void:
+	l.add_theme_color_override("font_outline_color", Color("140d08"))
+	l.add_theme_constant_override("outline_size", 7)
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.55))
+	l.add_theme_constant_override("shadow_offset_x", 1)
+	l.add_theme_constant_override("shadow_offset_y", 2)
+	l.add_theme_constant_override("shadow_outline_size", 7)
+
+## The name of a thing under it: as large as goes into two lines of width w, never smaller than `least`.
+func _named(t: String, c: float, y: float, w: float, fs: int, col: Color, least := 14) -> Label:
+	var f := UiStyle.font_sc
+	while fs > least and f.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_CENTER, w, fs).y > f.get_height(fs) * 2.2:
+		fs -= 1
+	var l := _lbl(t, Vector2(c - w / 2.0, y), Vector2(w, 36), fs, f, col, HORIZONTAL_ALIGNMENT_CENTER, words)
+	l.add_theme_constant_override("line_spacing", -5)
+	_shadow(l)
+	return l
+
 ## Brings the table from how it lies to how it should lie: what is the same stays as it is, what has moved goes there, what is new is set down.
 func _settle(want: Array) -> void:
 	var old := pieces

@@ -44,9 +44,11 @@ func _seed() -> void:
 	d.panels_seen = ["smithy"]
 	d.ostia = 186
 	d.armoury = []
-	for id in ["w_templar_hammer", "a_hauberk", "t_kings_ring", "w_stormglass_blade", "a_thorned_mail", "t_grave_moss", "w_brass_alembic", "a_oilskin", "w_bone_dice", "w_witch_skull", "w_widowmaker", "a_saints_plate", "t_hangmans_knot", "w_drowned_sceptre"]:
+	for id in ["w_templar_hammer", "a_hauberk", "t_kings_ring", "w_stormglass_blade", "a_thorned_mail", "t_grave_moss", "w_brass_alembic", "t_pearl_of_ysolde", "a_shroud", "w_witch_skull", "w_widowmaker", "a_saints_plate", "t_hangmans_knot", "w_drowned_sceptre"]:
 		d.armoury.append({"id": id, "runes": []})
 	d.armoury[4].temper = 1
+	d.armoury[7].temper = 2      # the longest names there are
+	d.armoury[8].temper = 2
 	d.runes = ["r_iron", "r_blood", "r_blood", "r_wrath"]
 	d.stock.runes = ["r_thorn", "r_eye", "r_ward"]
 	while d.roster.size() < 4:

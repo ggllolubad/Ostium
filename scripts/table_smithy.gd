@@ -206,9 +206,7 @@ func _write() -> void:
 		var away := not it.is_empty() and is_same(arm[i], it)
 		if away:
 			marks.add_child(TablePiece.mark(kit, "rack_f" if i - q0 < 6 else "rack_n", arm[i].id, Vector2(r.get_center().x, r.position.y + J.rack.mid)))
-		var l := _lbl(Abbey.item_name(arm[i]), Vector2(r.position.x + 1, r.position.y + J.rack.name), Vector2(r.size.x - 2, 34), 14, UiStyle.font_sc, _name_col(arm[i], 0.7 if away else 1.0), HORIZONTAL_ALIGNMENT_CENTER, words)
-		l.add_theme_constant_override("line_spacing", -4)
-		_shadow(l)
+		_named(Abbey.item_name(arm[i]), r.get_center().x, r.position.y + J.rack.name, r.size.x + 2, 17, _name_col(arm[i], 0.7 if away else 1.0))
 	if arm.is_empty():
 		var r := hook(J, 4)
 		_shadow(_lbl("The blanket is bare. Brother Fenn sells gear; the road gives it.", Vector2(r.position.x - 120, r.position.y + 10), Vector2(370, 60), 18, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER, words))
@@ -220,13 +218,13 @@ func _write() -> void:
 	for i in mini(st.size(), J.stock.at.size()):
 		var t := Vector2(J.stock.at[i][0], J.stock.at[i][1])
 		var can := int(Run.meta.ostia) >= sp
-		_shadow(_lbl(_rune_word(st[i]), t + Vector2(-41, J.stock.name), Vector2(82, 20), 15, UiStyle.font_sc, CREAM if can else Color("a3a4aa"), HORIZONTAL_ALIGNMENT_CENTER, words))
+		_shadow(_lbl(_rune_word(st[i]), t + Vector2(-41, J.stock.name), Vector2(82, 20), 17, UiStyle.font_sc, CREAM if can else Color("a3a4aa"), HORIZONTAL_ALIGNMENT_CENTER, words))
 		_price(t + Vector2(0, J.stock.price + 10), sp, can)
 	for i in RUNES.size():
 		var t := Vector2(J.tray.at[i][0], J.tray.at[i][1])
 		var n: int = Run.meta.runes.count(RUNES[i])
 		var nm := _rune_word(RUNES[i])
-		_shadow(_lbl(nm + (" ×%d" % n if n > 1 else ""), t + Vector2(-42, J.tray.name), Vector2(84, 20), 15, UiStyle.font_sc, CREAM if n > 0 else Color("a3a4aa"), HORIZONTAL_ALIGNMENT_CENTER, words))
+		_shadow(_lbl(nm + (" ×%d" % n if n > 1 else ""), t + Vector2(-42, J.tray.name - 1), Vector2(84, 20), 17, UiStyle.font_sc, CREAM if n > 0 else Color("a3a4aa"), HORIZONTAL_ALIGNMENT_CENTER, words))
 		if n > 0:
 			var free: bool = not it.is_empty() and it.get("runes", []).size() < Abbey.sockets(it)
 			_price(t + Vector2(0, J.tray.price + 10), int(Abbey.A.smithy.set.price), free)
@@ -235,7 +233,7 @@ static func _rune_word(id: String) -> String:
 	return String(Run.C.runes[id].name).replace("Rune of ", "").replace("the ", "").capitalize()
 
 func _price(c: Vector2, n: int, lit: bool) -> void:
-	var l := _lbl("%d" % n, c + Vector2(-32, -11), Vector2(28, 22), 16, UiStyle.font_sc, CREAM if lit else Color("b9b2a2"), HORIZONTAL_ALIGNMENT_RIGHT, words)
+	var l := _lbl("%d" % n, c + Vector2(-32, -11), Vector2(28, 22), 17, UiStyle.font_sc, CREAM if lit else Color("b9b2a2"), HORIZONTAL_ALIGNMENT_RIGHT, words)
 	_shadow(l)
 	UiFeel.price(l)
 	var w := TextureRect.new()
@@ -303,7 +301,7 @@ func _hero(h: Dictionary, i: int, it: Dictionary) -> void:
 			continue
 		var kind: String = "trinket" if slot.begins_with("trinket") else slot
 		var room_: bool = fits and String(g.slot) == kind
-		_shadow(_lbl(SLOT_NAMES[slot], q.position + Vector2(-2, q.size.y / 2.0 - 10), Vector2(q.size.x + 4, 20), 14, UiStyle.font_sc, Color("ffd890") if room_ else Color("bfa077"), HORIZONTAL_ALIGNMENT_CENTER, words))
+		_shadow(_lbl(SLOT_NAMES[slot], q.position + Vector2(-2, q.size.y / 2.0 - 10), Vector2(q.size.x + 4, 20), 16, UiStyle.font_sc, Color("ffd890") if room_ else Color("bfa077"), HORIZONTAL_ALIGNMENT_CENTER, words))
 		var e := _spot_button()
 		_aim(e, {"rect": q, "tip": ("Put %s here." % Abbey.item_name(it)) if room_ else "%s: empty" % SLOT_NAMES[slot], "cb": func():
 			if room_:

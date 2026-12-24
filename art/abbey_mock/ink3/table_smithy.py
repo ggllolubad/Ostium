@@ -11,6 +11,7 @@ from base import *
 import base, bake, render, geo, props as pr
 import table_cam as tc
 import table_kit as tk
+import table_folk as fk
 import room_smithy as rs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -377,29 +378,11 @@ SK = ('#a97a5c', '#8a5a44')
 
 
 def hild(S, down=1.0):
-    """she has come round to the anvil: one hand flat on the bench, one on the rim of her till, the leather of her apron behind the horn"""
+    """she has come round to the anvil: a hand flat on the bench to either side of it, broad and knotted as the figure's, the leather of her apron behind the horn"""
     lift = A((0, .34, .20)) * (1 - down) ** 1.5
-    def arm(hand, elbow, sh, y, seed, left):
-        h, e, s_ = A(hand, float) + lift, A(elbow, float) + lift * .8, A(sh, float) + lift * .3
-        w = tk.hand_arm(S, h, e, y, left, SK, .0150, .0028) if y is not None else h
-        ax = (e - w) / np.linalg.norm(e - w)
-        def fa(p):
-            d = s_cap(p, w - ax * .012, w + (e - w) * .35, .0262, .037)
-            d = smin(d, s_cap(p, w + (e - w) * .35, e, .040, .043), .03)
-            d = smin(d, s_ell(p, w + (e - w) * .45 + A((0, .010, 0)), (.046, .046, .060)), .03)
-            return smin(d, s_cap(p, e, s_, .048, .060), .03)
-        lo, hi = np.minimum(np.minimum(w, e), s_) - .09, np.maximum(np.maximum(w, e), s_) + .09
-        S.add(sdf(fa, lo, hi, .0065), 'skin', *SK, shine=.18, ink=.9)
-        up = A((0, 1, 0)) - ax * ax[1]; up /= np.linalg.norm(up); si = np.cross(ax, up)
-        def out(t, an, lift=.0):      # the skin's own place at t along the forearm, an round it
-            c = w + (e - w) * t; d = np.cos(an) * up + np.sin(an) * si
-            r = np.linspace(.01, .09, 41); k = np.argmax(fa(c + r[:, None] * d) > 0); return c + d * (r[k] - .001 + lift)
-        # the leather at her wrist, laced
-        q = np.linspace(0, 2 * np.pi, 23)[:-1]; ts = np.linspace(.03, .36, 7)
-        V = np.array([[out(t, a, .0022 + (.0022 if j in (0, 6) else 0)) for a in q] for j, t in enumerate(ts)]).reshape(-1, 3); n = 22; F_ = []
-        for j in range(6): i = np.arange(n) + j * n; k = (np.arange(n) + 1) % n + j * n; F_ += [np.stack([i, k, k + n], 1), np.stack([i, k + n, i + n], 1)]
-        S.add(thick(Mesh(V, np.concatenate(F_), crease=.3), .003), 'leather', '#4e3120', '#35210f', shine=.25)
-        S.add(add([rope([out(t, a, .0055) for a in np.linspace(0, 2 * np.pi, 20)], .0030, 1) for t in (.09, .19, .29)]), 'straw', '#8a7448', '#5e4e34', ink=.6)
+    def arm(q, fwd, left, seed, **k):
+        w = fk.hand(S, (q[0], q[1] + lift[2]), fwd, left, TOP + .006 + lift[1], SK, 1.20, bony=1.0, fat=1.12, res=.0021, **k); s = 1 if left else -1
+        out = fk.forearm(S, w, (AX + s * .52, 1.16 + lift[1] * .8, q[1] + .38 + lift[2] * .8), (AX + s * .30, 1.50, 5.18), SK, (.0305, .046, .050, .062)); fk.bracer(S, out, .10, .42)
         # the pale branches the lightning left on her
         r = rng(seed); L = []
         def grow(t, an, da, n, th):
@@ -408,15 +391,11 @@ def hild(S, down=1.0):
                 t += .055 + .02 * r.random(); an += da + (r.random() - .5) * .42; p.append(out(min(t, .98), an))
                 if k in (1, 3) and th > .0012: grow(t, an, da + (.5 if r.random() < .5 else -.5), 3, th * .7)
             L.append(tube(A(p) + A((0, .0012, 0)), np.linspace(th, th * .4, len(p)), 5))
-        for a in (-.5, .1, .7): grow(.40, a, (r.random() - .5) * .2, 8, .0017)
+        for a in (-.5, .1, .7): grow(.46, a, (r.random() - .5) * .2, 7, .0017)
         S.add(add(L), 'plain', '#dcb8a2', ink=0, shine=.1, shadow=False)
-    # her right (our left): flat on the corner of the bench, her weight on it, and she looks at what you have brought
-    q = P((556, 96))[0]
-    tk.flat_hand(S, (q[0], q[1] + lift[2]), (-.10, -1), False, TOP + .010 + lift[1], SK)
-    arm((q[0] + .004, TOP + .038, q[1] + .040), (-.60, 1.16, q[1] + .36), (-.40, 1.48, 5.18), None, 5, False)
-    # her left (our right): closed on the rim of her till
-    q = P(tuple(LAY['till']))[0]; c = A((q[0] - .106, TOP + .082, q[1] + .012))
-    arm(c, (q[0] - .150, 1.13, q[1] + .36), (.16, 1.48, 5.16), (.12, .06, 1), 6, True)
+    # her right (our left) on the corner of the hide, her left (our right) between the anvil and her till: her weight on both, and she looks at what you have brought
+    arm(P(tuple(LAY['hands'][0]))[0], (-.16, -1), False, 5, curl=.28, spread=1.15)
+    arm(P(tuple(LAY['hands'][1]))[0], (.10, -1), True, 6, curl=.52, spread=.9)
     def ap(u, v):
         x = AX + .03 + (u - .5) * np.interp(v, [0, .25, 1], [.44, .60, .72])
         z = 4.90 - .10 * np.cos((u - .5) * 2.6) + .022 * np.sin(u * 15 + 1) * np.clip(v * 1.5, 0, 1) + .014 * np.sin(u * 7 + v * 4)
@@ -426,12 +405,9 @@ def hild(S, down=1.0):
     for k in range(9): u, v = A([.12 + .76 * r.random()]), A([.42 + .4 * r.random()]); x, y, z = ap(u, v); H_.append(ball(.006 + .007 * r.random(), .008, .003, 9).move(x[0], y[0], z[0] - .006))
     S.add(add(H_), 'soot', '#0d0907', ink=.5)
     S.add(rope([(AX + .03 + (u - .5) * .62, 1.05 - .012 * np.cos((u - .5) * 3), 4.895 - .10 * np.cos((u - .5) * 2.6) - .014) for u in np.linspace(0, 1, 18)], .011, 2), 'straw', '#8e7a50', '#5e4e34')
-    # her legs under it: hose, wrapped at the knee, and boots
-    for x, z in ((AX - .10, 4.99), (AX + .20, 4.97)):
-        l = tube(smooth_path([(x, .95, z + .06), (x, .55, z + .02), (x, .36, z + .01), (x, .16, z + .02)], 5), np.interp(np.linspace(0, 1, 16), [0, .4, .62, 1], [.090, .074, .078, .062]), 18); roughen(l, .004, 14, int(x * 50) & 63); S.add(l, 'cloth', '#5a5344', '#3c372d', (0, 260, 0, .2))
-        S.add(add([rope([(x + np.cos(a) * r, y + .004 * np.sin(a * 2), z + .012 + np.sin(a) * r) for a in np.linspace(0, 6.2832, 18)], .009, 1) for y, r in ((.50, .080), (.47, .081), (.44, .081))]), 'leather', '#4e3120', '#35210f')
-        f = lambda p, x=x, z=z: smin(smin(s_cap(p, (x, .24, z + .02), (x, .07, z + .02), .066, .060), s_ell(p, (x, .050, z - .075), (.058, .052, .110)), .05), s_box(p, (x, .012, z - .045), (.060, .012, .145), .012), .012)
-        S.add(sdf(f, (x - .10, -.004, z - .22), (x + .10, .32, z + .12), .007), 'leather', '#3c281a', '#261810', shine=.3)
+    # her feet under it: the notched clogs of the figure, turned out, one before the other, her shins wrapped
+    fk.shoe(S, (AX - .115, 4.950), -24, False, 'clog', ('#4c3222', '#2a1a11'), w=1.10, l=1.02, seed=3, shin=('wrap', '#857659', '#57492f', .62))
+    fk.shoe(S, (AX + .185, 4.925), 17, True, 'clog', ('#4c3222', '#2a1a11'), w=1.10, l=1.02, seed=8, shin=('wrap', '#857659', '#57492f', .62))
 
 
 # ================================================================== pictures
