@@ -1,1 +1,0 @@
-merchant_table_test exit 1 52 s, FAIL lines: 1, script errors: 0
