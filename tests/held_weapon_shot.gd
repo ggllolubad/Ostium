@@ -135,12 +135,12 @@ func _fights() -> void:
 	var wh := (OS.get_environment("SHOT_SIZE") if OS.get_environment("SHOT_SIZE") != "" else "1600x900").split("x")
 	root.size = Vector2i(int(wh[0]), int(wh[1]))
 	Tutor.quiet = true
-	UiStyle.settings["held_weapons"] = true
+	UiStyle.settings["held_weapons"] = OS.get_environment("HELD_OFF") == ""
 	var m = load("res://scenes/main.tscn").instantiate()
 	root.add_child(m)
 	await process_frame
 	Tutor.set_enabled(false)
-	UiStyle.settings["held_weapons"] = true   # the game has read its settings file by now
+	UiStyle.settings["held_weapons"] = OS.get_environment("HELD_OFF") == ""   # the game has read its settings file by now
 	if m.hub.title_ui:
 		m.hub.title_ui.queue_free()
 		m.hub.title_ui = null
@@ -173,6 +173,7 @@ func _fights() -> void:
 			print("saved ", room)
 			continue
 		var v: UiUnit = m.unit_views[m.s.heroes[0].id]
+		print("blow ", a[2], " ", a[5])
 		var res := v.play_clip(a[5])
 		m._motion_fx(res, v, [m.unit_views[m.s.enemies[0].id]], "hit", "")
 		for fr in int(OS.get_environment("FRAMES")) if OS.get_environment("FRAMES") != "" else 84:
