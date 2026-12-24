@@ -1,0 +1,34 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+[client] ok   knocks at the gate
+[client] ok   is let in as player 2
+[client] ok   is given a hero
+[client] ok   the host takes the change
+[client] ok   sees the host's change at the cross
+[client] ok   sees the host's preparations in the church
+[client] ok   the shapes are there to suggest
+[client] ok   Descend only suggests setting out
+[client] ok   goes down with the company
+[client] ok   walks into the fight the host chose
+[client] ok   queues a card for its own hero in the shared Ordo
+[client] round 1 (now 2, 1.0 s): queued true, plan ["2:el_sigil_flick>4", "1:du_first_touch>4"], ready [], resolving false, outcome '', foes ["4 hp 1", "5 hp 1"]
+[client] round 2 (now 3, 1.0 s): queued true, plan ["2:el_ink_bolt>4", "1:du_sighting_cut>4"], ready [], resolving false, outcome '', foes ["5 hp 1"]
+[client] round 3 (now 4, 1.0 s): queued true, plan ["2:el_strike_across>5", "1:du_sighting_cut>5"], ready [], resolving false, outcome '', foes ["5 hp 1"]
+[client] round 4 (now 5, 0.5 s): queued true, plan ["1:du_sighting_cut>5"], ready [], resolving false, outcome '', foes ["5 hp 1"]
+[client] round 5 (now 6, 0.5 s): queued true, plan ["1:du_first_touch>5"], ready [], resolving false, outcome '', foes ["5 hp 1"]
+[client] round 6 (now 7, 0.5 s): queued true, plan ["1:du_sighting_cut>5"], ready [], resolving false, outcome '', foes ["5 hp 1"]
+[client] round 7 (now 8, 0.5 s): queued true, plan ["2:el_strike_across>5", "1:du_lunge>5"], ready [], resolving false, outcome '', foes ["5 hp 1"]
+[client] round 8 (now 9, 1.0 s): queued true, plan ["2:el_sigil_flick>5", "1:du_first_touch>5"], ready [], resolving false, outcome '', foes ["5 hp 1"]
+[client] FAIL the fight is won together
+[client] FAIL sees the spoils screen
+[client] ok   cannot move the company on
+[client] ok   every spoil is taken or passed
+[client] FAIL picks a card for its own hero
+[client] FAIL cannot pick a card for the other player's hero
+[client] ok   leaving gives back its own abbey
+[client] ok   is let in again
+[client] FAIL is brought down at the next crossroads
+[client] ok   comes home with the company
+[client] ok   the guest's own saves are untouched
+[client] ok   back in its own abbey
+[client] FAILS: 5
