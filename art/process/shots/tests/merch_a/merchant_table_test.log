@@ -1,0 +1,133 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   the table is there
+ok   eight cards for four heroes lie on the table
+ok   card 0 is bought once, for its price
+ok   card 1 is bought once, for its price
+ok   card 2 is bought once, for its price
+ok   card 3 is bought once, for its price
+ok   card 4 is bought once, for its price
+ok   card 5 is bought once, for its price
+ok   card 6 is bought once, for its price
+ok   card 7 is bought once, for its price
+ok   find0 is bought once (gear, 85 gold)
+ok   find1 is bought once (gear, 50 gold)
+ok   find2 is bought once (relic, 160 gold)
+ok   find3 is bought once (gear, 85 gold)
+ok   find4 is bought once (rune, 60 gold)
+ok   three pieces of gear, a relic and a rune
+ok   food can be bought again and again
+ok   light can be bought again and again
+ok   medicine can be bought again and again
+ok   tools can be bought again and again
+ok   flask 0 goes to the belt
+ok   flask 1 goes to the belt
+ok   what was paid lies in his box (1209 gold, box_8)
+ok   the purse says what is left
+ok   card:0 stays when it cannot be paid
+ok   find0 stays when it cannot be paid
+ok   food stays when it cannot be paid
+ok   flask0 stays when it cannot be paid
+ok   cull stays when it cannot be paid
+ok   upgrade0 stays when it cannot be paid
+ok   nothing left the table
+ok   every price that cannot be paid is struck through (21)
+ok   a full belt costs nothing
+ok   relics up to the cap and no further
+ok   the readable card waits unseen over the lying one
+ok   taken up it is 301 px wide, inside the screen, above its price [P: (564.34, 371.76), S: (301.32, 408.24)]
+ok   and it lies down again
+ok   find0 says in full what it is
+ok   find1 says in full what it is
+ok   find2 says in full what it is
+ok   find3 says in full what it is
+ok   find4 says in full what it is
+ok   food says in full what it is
+ok   light says in full what it is
+ok   medicine says in full what it is
+ok   tools says in full what it is
+ok   flask0 says in full what it is
+ok   flask1 says in full what it is
+ok   cull says in full what it is
+ok   upgrade0 says in full what it is
+ok   upgrade1 says in full what it is
+ok   upgrade2 says in full what it is
+ok   upgrade3 says in full what it is
+ok   the keyboard reaches everything on the table (missed: [])
+ok   striking a card has its page; the table waits
+ok   back at the table, without the arrival
+ok   upgrading has its page too
+ok   leaving lets the pictures go and the map come
+ok   the camp's market leads back to the camp and out of it
+ok   back in the camp
+ok   any press ends that
+ok   none of it when interface effects are subtle
+ok   drowned, 1 heroes: 2 cards
+ok   drowned, 2 heroes: 4 cards
+ok   drowned, 3 heroes: 6 cards
+ok   drowned, 4 heroes: 8 cards
+ok   rime, 1 heroes: 2 cards
+ok   rime, 2 heroes: 4 cards
+ok   rime, 3 heroes: 6 cards
+ok   rime, 4 heroes: 8 cards
+ok   foundry, 1 heroes: 2 cards
+ok   foundry, 2 heroes: 4 cards
+ok   foundry, 3 heroes: 6 cards
+ok   foundry, 4 heroes: 8 cards
+ok   baths, 1 heroes: 2 cards
+ok   baths, 2 heroes: 4 cards
+ok   baths, 3 heroes: 6 cards
+ok   baths, 4 heroes: 8 cards
+ok   pits, 1 heroes: 2 cards
+ok   pits, 2 heroes: 4 cards
+ok   pits, 3 heroes: 6 cards
+ok   pits, 4 heroes: 8 cards
+ok   pyre, 1 heroes: 2 cards
+ok   pyre, 2 heroes: 4 cards
+ok   pyre, 3 heroes: 6 cards
+ok   pyre, 4 heroes: 8 cards
+ok   spire, 1 heroes: 2 cards
+ok   spire, 2 heroes: 4 cards
+ok   spire, 3 heroes: 6 cards
+ok   spire, 4 heroes: 8 cards
+ok   fleet, 1 heroes: 2 cards
+ok   fleet, 2 heroes: 4 cards
+ok   fleet, 3 heroes: 6 cards
+ok   fleet, 4 heroes: 8 cards
+ok   barrow, 1 heroes: 2 cards
+ok   barrow, 2 heroes: 4 cards
+ok   barrow, 3 heroes: 6 cards
+ok   barrow, 4 heroes: 8 cards
+ok   silence, 1 heroes: 2 cards
+ok   silence, 2 heroes: 4 cards
+ok   silence, 3 heroes: 6 cards
+ok   silence, 4 heroes: 8 cards
+ok   coast, 1 heroes: 2 cards
+ok   coast, 2 heroes: 4 cards
+ok   coast, 3 heroes: 6 cards
+ok   coast, 4 heroes: 8 cards
+ok   hive, 1 heroes: 2 cards
+ok   hive, 2 heroes: 4 cards
+ok   hive, 3 heroes: 6 cards
+ok   hive, 4 heroes: 8 cards
+ok   sky, 1 heroes: 2 cards
+ok   sky, 2 heroes: 4 cards
+ok   sky, 3 heroes: 6 cards
+ok   sky, 4 heroes: 8 cards
+ok   mire, 1 heroes: 2 cards
+ok   mire, 2 heroes: 4 cards
+ok   mire, 3 heroes: 6 cards
+ok   mire, 4 heroes: 8 cards
+ok   garden, 1 heroes: 2 cards
+ok   garden, 2 heroes: 4 cards
+ok   garden, 3 heroes: 6 cards
+ok   garden, 4 heroes: 8 cards
+FAIL everything he sells and every slip lies wholly on his cloth ({ "purse": true, "flask1": true, "flask0": true })
+ok   nothing lies on another thing (0; ; {  })
+ok   everything is on the stage (0; )
+ok   every word fits its slip (0; )
+ok   everything he can sell has its own picture (0 without; )
+ok   the longest name is written 15 high (Shroud of the Drowned)
+ok   the old writ is one setting away
+ok   and the table comes back
+1 failed
