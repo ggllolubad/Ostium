@@ -6,7 +6,24 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-low barrow_hall
-low rime_crevasse
-low baths_furnace
-low foundry_roof
+low barrow_boss barrow_mound barrow_tomb
+low baths_boss baths_cistern baths_pool
+low belfry brine_grotto coast_boss
+low coast_cliffs coast_cove coast_light
+low crypt_stair crypt_vault fleet_boss
+low fleet_deck fleet_hold fleet_ice
+low foundry_boss foundry_floor foundry_mould
+low garden_boss garden_grove garden_heart
+low garden_hedge garden_walk hive_boss
+low hive_brood hive_comb hive_road
+low hive_spires mire_bog mire_boss
+low mire_drown mire_hut nave
+low ossuary pits_boss pits_chapel
+low pits_shaft pyre_crypt pyre_nave
+low pyre_stake rime_boss rime_breach
+low rime_glacier rime_hall silence_boss
+low silence_camp silence_rift silence_shrine
+low silence_tundra sky_boss sky_choir
+low sky_ruins sky_throne spire_boss
+low spire_dome spire_orrery spire_stair
+low spire_top stair throne
