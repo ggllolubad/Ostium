@@ -1,5 +1,5 @@
 # A keeper's own table: how one is made (2026-12-24)
-Done: Smithy, Cellarium, Almonry. To do: Infirmarium, Sacristy, Guesthouse, Scriptorium, Chapter House. This page is enough to build one without having seen the others being built; for the picture, open the three in the game first.
+Done: Smithy, Cellarium, Almonry, Guesthouse, Chapter House. To do: Infirmarium, Sacristy, Scriptorium. This page is enough to build one without having seen the others being built; for the picture, open the three in the game first.
 
 **What it is.** Click the keeper: the camera goes in, over and down onto their table in one second (any press ends it), and the trade is done with the things that lie there. The old panel stays behind `-- --old-panels` and `"shop_tables": false`.
 
@@ -48,3 +48,11 @@ Shared: `table_shop.py` (commands, light, tag, candle), `table_folk.py` (hands, 
 
 ## The five to come (plan, not ruled)
 Infirmarium: Wenna's table; the Wound Man stays a sheet of paper on it, instruments and draughts with tags. Sacristy: the vestment chest's top with the relic case open. Guesthouse: a small board with the guest book, keys on hooks for beds, letters for the strangers. Scriptorium: a real sloping desk, today's pages in an open book. Chapter House: the ledger table that stands there, three books in a stack, a chosen deck dealt out as real cards. The three with books gain least: small text needs a page seen almost straight on.
+
+## Learned at the Guesthouse and the Chapter House (2026-12-24)
+- **Books:** `table_book.py` (`Open`, `closed`). A small deep board (1.46 m wide, .87 deep, 1080 stage px a metre) brings the eye nearer and steeper: 15 px writing on the page can be read. The game writes the words; the picture has only the ruling.
+- **A thing on a thing** (tag on letter, seal on page): turn `things.y_sort_enabled` off, and move its shadow up with `TableGuesthouse._settle_shades`.
+- **Cards on a table** (`table_chapter.gd`, `Near`): `CardLie` is made for cards of .33 m. Give it metres multiplied, or bends and shadow swallow a small card.
+- **Keep a ring empty or with a cross in it**: a number and a wafer in a ring made an eye.
+- **Figures drawn flat in the room** (the four at supper) are left out over the table and must hide the keeper (`front_of` in table_guesthouse.py).
+- `table_imports.py <shop>` writes the .import files. A room with a strong moon needs it let down on the way in (`mood` in table_chapter.py).
