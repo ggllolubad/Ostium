@@ -275,8 +275,8 @@ func _letter() -> void:
 	if k == "":
 		return
 	UiFeel.coin_set = k
-	Sfx.set_volume("Music", 0.22, false)
-	Sfx.set_volume("Ambience", 0.22, false)
+	Sfx.set_volume("Music", 0.07, false)
+	Sfx.set_volume("Ambience", 0.07, false)
 	var lay := CanvasLayer.new()
 	lay.layer = 110
 	var p := PanelContainer.new()
