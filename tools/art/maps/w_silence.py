@@ -89,7 +89,7 @@ def before(im, s, S):
     for row, (L0, off) in enumerate(((30, 7), (23, 5), (15, 3))):
         i = 0
         while i < len(P):
-            fl = N[i] + A(.62, .46) * (.75 + .3 * np.sin(i * .03)); a = np.arctan2(fl[1], fl[0]) + r.normal(0, .10); L_ = L0 * r.uniform(.65, 1.2) * (.75 + .25 * abs(N[i] @ A(np.cos(a), np.sin(a)))); tip = P[i] - N[i] * off + (L_ + off) * A(np.cos(a), np.sin(a)) + r.normal(0, 1.6, 2); ic = r.random() < .10; u = r.uniform(.8, 1.12)
+            fl = N[i] + A(.62, .46) * (.75 + .3 * np.sin(i * .03)); a = np.arctan2(fl[1], fl[0]) + r.normal(0, .10); L_ = L0 * r.uniform(.65, 1.2) * (.75 + .25 * abs(N[i] @ A(np.cos(a), np.sin(a)))); tip = P[i] - N[i] * off + (L_ + off) * A(np.cos(a), np.sin(a)) + r.normal(0, 1.6, 2); tip[1] = max(tip[1], 100 + r.uniform(0, 3)); ic = r.random() < .10; u = r.uniform(.8, 1.12)
             for k in range(7): b0 = P[(i + k - 3) % len(P)] - N[i] * off + r.normal(0, .8, 2); e = tip + (b0 - P[i]) * .22 + r.normal(0, 1.4, 2); m = (b0 + e) / 2 + A(-np.sin(a), np.cos(a)) * r.uniform(-1.5, 2.4); T.append((row, spline([b0, m, e], 5), u * r.uniform(.8, 1.15), ic))
             i += r.integers(4, 8)
     for _, p, _, _ in T: cv2.polylines(sh, [np.round((p + OF + (4, 6)) * S * 16).astype(np.int32)], False, 255, max(1, int(2.6 * S)), cv2.LINE_AA, 4)
