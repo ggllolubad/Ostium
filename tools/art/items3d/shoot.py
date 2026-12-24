@@ -59,7 +59,7 @@ def lay(S, id, c, y, wide, see=True, lift=0.0, clear=True, turn=None):
     V = np.concatenate([p[0].V for p in b.parts])
     a = np.radians(-(M['turn'] if turn is None else turn)); R = A([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
     W = V @ R.T; lo, hi = W.min(0), W.max(0)
-    s = wide * M['size'] / max(hi[0] - lo[0], (hi[2] - lo[2]) * .92, (hi[1] - lo[1]) * 1.32)
+    s = wide * M['size'] / max(hi[0] - lo[0], (hi[2] - lo[2]) * 1.06, (hi[1] - lo[1]) * 1.32)
     mid = A([(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2]); put = lambda v: (v @ R.T - mid) * s + (c[0], y + lift + .0006, c[2])
     for i, (m, kind, c1, c2, p, k) in enumerate(b.parts):
         q = m.copy(); q.V = put(m.V); q.T = m.T * TS.get(kind, .62); q.crease = m.crease

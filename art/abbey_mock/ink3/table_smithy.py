@@ -18,13 +18,14 @@ sys.path.insert(0, os.path.join(HERE, '../../../tools/art/items3d'))
 import kit
 OUT = os.path.join(HERE, '../../../assets/art/hub/tables/smithy')
 LAY = json.load(open(os.path.join(OUT, 'table.json')))
-NAME, KEEPER, LAMPS = 'smithy', dict(rs.KEEPER), rs.LAMPS
+NAME, LAMPS = 'smithy', [((-1.3, 1.05, 7.0), 2.3), ((-.12, 2.05, 4.2), .9), ((-1.27, .99, 4.71), .2)]
+KEEPER = dict(p=(-.12, 0, 4.95), ppm=325, flip=False)      # she stands behind her anvil, where her hands are when we look down on it
 ROOM, TABLE = tc.Cam(**LAY['room']), tc.Cam(**LAY['camera'])
 DZ = LAY['anvil_z']                               # how far the anvil has been brought toward us: the piece on it lies in the middle of the picture
 AX, AZ0, AZ, TOP = -0.15, 4.25, 4.25 + DZ, 0.80
 X0, X1, Z0_, Z1, ZR = -1.35, 1.05, 2.855, 4.75, 4.96       # the bench
 B0, B1, BZ = -0.57, 0.27, LAY['bay']                    # the bay the anvil stands in
-SWAP = 0.63                                       # before this moment the keeper stands in her room, after it her hands are at the anvil
+SWAP = 0.70                                       # before this moment the keeper stands in her room, after it her hands are at the anvil
 STEPS = 24                                        # pictures from the room to the table, both ends counted out
 
 
@@ -51,7 +52,9 @@ def drop(S, x0, x1, y0, y1, z0, z1, kinds=None):
     S.meshes = keep
 
 
-def build(over=True, things=True):
+def build(over=True, things=True, down=1.0):
+    """over: we stand over the table and see her hands, not her. down: 0 her hands still in the air .. 1 laid on the bench"""
+    rs.KEEPER = KEEPER
     class Sc(tc.TableScene):
         def __init__(s, cam, seed=1):
             super().__init__(TABLE if over else ROOM, seed)
@@ -89,7 +92,7 @@ def build(over=True, things=True):
         for f in (tool('temper'), tool('socket'), tool('strip'), tool('give'), till(1), dish(5)):
             put_in(S, f)
     if over:
-        hild(S)
+        hild(S, down)
     return S
 
 
@@ -373,10 +376,11 @@ THINGS = {**{'tool_' + k: (lambda k=k: tool(k)) for k in ('temper', 'socket', 's
 SK = ('#a97a5c', '#8a5a44')
 
 
-def hild(S):
+def hild(S, down=1.0):
     """she has come round to the anvil: one hand flat on the bench, one on the rim of her till, the leather of her apron behind the horn"""
+    lift = A((0, .34, .20)) * (1 - down) ** 1.5
     def arm(hand, elbow, sh, y, seed, left):
-        h, e, s_ = A(hand, float), A(elbow, float), A(sh, float)
+        h, e, s_ = A(hand, float) + lift, A(elbow, float) + lift * .8, A(sh, float) + lift * .3
         w = tk.hand_arm(S, h, e, y, left, SK, .0150, .0028) if y is not None else h
         ax = (e - w) / np.linalg.norm(e - w)
         def fa(p):
@@ -408,7 +412,7 @@ def hild(S):
         S.add(add(L), 'plain', '#dcb8a2', ink=0, shine=.1, shadow=False)
     # her right (our left): flat on the corner of the bench, her weight on it, and she looks at what you have brought
     q = P((556, 96))[0]
-    tk.flat_hand(S, (q[0], q[1]), (-.10, -1), False, TOP + .010, SK)
+    tk.flat_hand(S, (q[0], q[1] + lift[2]), (-.10, -1), False, TOP + .010 + lift[1], SK)
     arm((q[0] + .004, TOP + .038, q[1] + .040), (-.60, 1.16, q[1] + .36), (-.40, 1.48, 5.18), None, 5, False)
     # her left (our right): closed on the rim of her till
     q = P(tuple(LAY['till']))[0]; c = A((q[0] - .106, TOP + .082, q[1] + .012))
@@ -422,17 +426,32 @@ def hild(S):
     for k in range(9): u, v = A([.12 + .76 * r.random()]), A([.42 + .4 * r.random()]); x, y, z = ap(u, v); H_.append(ball(.006 + .007 * r.random(), .008, .003, 9).move(x[0], y[0], z[0] - .006))
     S.add(add(H_), 'soot', '#0d0907', ink=.5)
     S.add(rope([(AX + .03 + (u - .5) * .62, 1.05 - .012 * np.cos((u - .5) * 3), 4.895 - .10 * np.cos((u - .5) * 2.6) - .014) for u in np.linspace(0, 1, 18)], .011, 2), 'straw', '#8e7a50', '#5e4e34')
-    S.add(lathe([(.33, .05), (.30, .5), (.24, 1.0), (.22, 1.4)], 24).scale(1, 1, .5).move(AX + .03, 0, 5.06), 'cloth', '#4a463e', '#34302a', (0, 260, 0, .2))
+    # her legs under it: hose, wrapped at the knee, and boots
+    for x, z in ((AX - .10, 4.99), (AX + .20, 4.97)):
+        l = tube(smooth_path([(x, .95, z + .06), (x, .55, z + .02), (x, .36, z + .01), (x, .16, z + .02)], 5), np.interp(np.linspace(0, 1, 16), [0, .4, .62, 1], [.090, .074, .078, .062]), 18); roughen(l, .004, 14, int(x * 50) & 63); S.add(l, 'cloth', '#5a5344', '#3c372d', (0, 260, 0, .2))
+        S.add(add([rope([(x + np.cos(a) * r, y + .004 * np.sin(a * 2), z + .012 + np.sin(a) * r) for a in np.linspace(0, 6.2832, 18)], .009, 1) for y, r in ((.50, .080), (.47, .081), (.44, .081))]), 'leather', '#4e3120', '#35210f')
+        f = lambda p, x=x, z=z: smin(smin(s_cap(p, (x, .24, z + .02), (x, .07, z + .02), .066, .060), s_ell(p, (x, .050, z - .075), (.058, .052, .110)), .05), s_box(p, (x, .012, z - .045), (.060, .012, .145), .012), .012)
+        S.add(sdf(f, (x - .10, -.004, z - .22), (x + .10, .32, z + .12), .007), 'leather', '#3c281a', '#261810', shine=.3)
 
 
 # ================================================================== pictures
 SC = {}
 def shot(t, sc, win=(-160, -100, 1760, 1100), things=True, spp=1.0):
-    over = t > SWAP; k = (over, things)
-    if k not in SC: SC.clear(); SC[k] = build(over, things)
+    over = t > SWAP; d = float(np.clip((t - SWAP) / (.93 - SWAP), 0, 1)); d = round(d * d * (3 - 2 * d), 3) if over else 1.0; k = (over, things, d)
+    if k not in SC: SC.clear(); SC[k] = build(over, things, d)
     S = SC[k]; S.cam = tc.between(ROOM, TABLE, t); mood(S, float(tc.ease(t)))
     im = (S.shot(sc, win, spp=spp) * 255 + .5).astype(np.uint8)
     return S, im
+
+
+def with_her(S, im):
+    """the drawn keeper as the game shows her in this room's light (tests/keeper_still.gd took the picture), hidden by what is nearer"""
+    from PIL import Image
+    J = json.load(open(os.path.join(HERE, 'table_smithy_keeper.json'))); box, zk = bake.place(S, sys.modules[__name__]); x0, y0, sc, W, H = S.view; k = box[2] / J['box'][2]
+    p = Image.open(os.path.join(HERE, 'table_smithy_keeper.webp')).convert('RGBA'); a = np.asarray(p, np.float32); a[..., :3] *= a[..., 3:] / 255; w, h = p.width / J['px'] * k * sc, p.height / J['px'] * k * sc
+    X, Y = (box[0] - J['pad'] * k - x0) * sc, (box[1] - J['pad'] * k - y0) * sc; M = np.float32([[w / a.shape[1], 0, X], [0, h / a.shape[0], Y]]); import cv2
+    L = cv2.warpAffine(cv2.GaussianBlur(a, (0, 0), max(.01, .42 * a.shape[1] / w)), M, (W, H), flags=cv2.INTER_LINEAR); f = cv2.GaussianBlur((~bake.front_of(S, sys.modules[__name__], zk)).astype(np.float32), (0, 0), .7)[..., None]
+    return np.clip(im * (1 - L[..., 3:] / 255 * f) + L[..., :3] * f, 0, 255).astype(np.uint8)
 
 
 def main(a):
@@ -440,7 +459,7 @@ def main(a):
     if a[0] == 'look':
         t, f, sc = float(a[1]), a[2], float(a[3]) if len(a) > 3 else .5; win = tuple(float(v) for v in a[4:8]) if len(a) > 7 else (0, 0, 1600, 1000)
         S, im = shot(t, sc, win, os.environ.get('BARE') is None, float(os.environ.get('INK3_SPP', .45)))
-        if t <= SWAP: im = np.asarray(bake.with_keeper(S, Image.fromarray(im), sys.modules[__name__]))
+        if t <= SWAP: im = with_her(S, im)
         Image.fromarray(im).save(f, quality=93); print(f, im.shape)
     elif a[0] == 'still':         # wider than the room's picture: a 21:9 window sees all of it
         S, im = shot(1.0, 2.0, (-400, -125, 2000, 1125), things=False, spp=1.5); Image.fromarray(im).save(os.path.join(OUT, 'table.webp'), quality=93, method=6)
@@ -451,24 +470,45 @@ def main(a):
         d = os.path.join(OUT, 'move'); os.makedirs(d, exist_ok=True); i0, i1 = (int(a[1]), int(a[2])) if len(a) > 2 else (0, STEPS)
         for i in range(i0, i1 + 1):
             t = i / STEPS; S, im = shot(t, .75)
-            if t <= SWAP: im = np.asarray(bake.with_keeper(S, Image.fromarray(im), sys.modules[__name__]))
-            if i: Image.fromarray(im).save(os.path.join(d, 'm%02d.webp' % i), quality=84, method=6)      # the first is the room's own picture; flow(S, i, d); print('frame', i, flush=True)
+            if t <= SWAP: im = with_her(S, im)
+            if i: Image.fromarray(im).save(os.path.join(d, 'm%02d.webp' % i), quality=84, method=6)      # the first is the room's own picture
+            print('frame', i, flush=True)
+    elif a[0] == 'keeper':        # small and quick: her place, the lamps as she sees them and the light where she stands, for tests/keeper_still.gd
+        d = a[1]; os.makedirs(d, exist_ok=True); S, im = shot(0.0, .5, spp=.4); json.dump(json.load(open(os.path.join(HERE, '../../../assets/art/hub/rooms/smithy/room.json'))), open(os.path.join(d, 'room.json'), 'w')); bake.keeper_files(S, Image.fromarray(im), sys.modules[__name__], d); light()
+    elif a[0] == 'flow':          # where everything goes between the pictures: geometry alone, a minute for all
+        d = os.path.join(OUT, 'move'); R = {'%02d' % i: flow(i, d) for i in range(STEPS + 1)}
+        json.dump(dict(steps=STEPS, reach=R), open(os.path.join(OUT, 'move.json'), 'w'))
     elif a[0] == 'things':
         import shoot
         shoot.things(LAY, THINGS, OUT)
 
 
-def flow(S, i, d):
-    """where each place of frame i goes on the way to the next frame and to the one before: four small numbers a place, so the game can show every moment between two pictures"""
+def light():
+    """data/stage/table_smithy.json: the light where she stands, measured in this room (stage.py)"""
+    import stage
+    me = sys.modules[__name__]; mod = type(sys)('room_table_smithy'); mod.KEEPER, mod.NAME = KEEPER, NAME; ks = rs.keeper_shadow
+    def b():
+        rs.keeper_shadow = lambda *a, **k: None
+        try: S = build(False)
+        finally: rs.keeper_shadow = ks
+        mood(S, 0.0); return S
+    mod.build = b; sys.modules['room_table_smithy'] = mod; o, K_, le = stage.measure('table_smithy'); json.dump(o, open(os.path.join(HERE, '../../../data/stage/table_smithy.json'), 'w')); print('light', o['sat'])
+
+
+def flow(i, d):
+    """where each place of picture i goes on the way to the next one, and where it came from (stage px, a tenth of its size): the game carries the pictures along it"""
     from PIL import Image
-    x0, y0, sc, W, H = S.view; g = 8; X, Y = np.meshgrid(x0 + (np.arange(g / 2, W, g)) / sc, y0 + (np.arange(g / 2, H, g)) / sc); Z = np.asarray(S.Z)[g // 2::g, g // 2::g][:Y.shape[0], :X.shape[1]]
+    t = i / STEPS; over = t > SWAP
+    if (over, True) not in SC: SC.clear(); SC[(over, True)] = build(over, True)
+    S = SC[(over, True)]; S.cam = tc.between(ROOM, TABLE, t); g = S.shot(.1, (-160, -100, 1760, 1100), only_geo=True); Z = np.asarray(g['Z']).copy(); H, W = Z.shape
+    if not over:                  # the drawn keeper stands at her own depth
+        box, zk = bake.place(S, sys.modules[__name__]); A_ = bake.sil(sys.modules[__name__], box, S.view)[..., 3]; Z[(A_ > .4) & (Z > zk)] = zk
+    X, Y = np.meshgrid(-160 + (np.arange(W) + .5) * 10, -100 + (np.arange(H) + .5) * 10)
     P_ = np.array([S.cam['cx'], S.cam['E'], S.cam['cz']]) + S.cam.rays(X, Y).astype(float) * Z[..., None]; o = []
     for j in (i + 1, i - 1):
-        c = tc.between(ROOM, TABLE, min(max(j / STEPS, 0), 1)); q = c.toC(P_); w = np.maximum(q[..., 2], .3); v = np.stack([800 + c['FL'] * q[..., 0] / w - X, c['HZ'] - c['FL'] * q[..., 1] / w - Y], -1); o.append(v)
-    v = np.concatenate(o, -1); R = max(1., float(np.percentile(np.abs(v), 99.7)))
-    # two pictures side by side, forward and back, each red and green about the middle
-    n = np.clip(v / R * .5 + .5, 0, 1); im = np.concatenate([np.dstack([n[..., 0], n[..., 1], n[..., 0] * 0]), np.dstack([n[..., 2], n[..., 3], n[..., 0] * 0])], 1); Image.fromarray((im * 255 + .5).astype(np.uint8)).save(os.path.join(d, 'f%02d.webp' % i), lossless=True, method=6)
-    json.dump(round(R, 2), open(os.path.join(d, 'f%02d.json' % i), 'w'))
+        c = tc.between(ROOM, TABLE, min(max(j / STEPS, 0), 1)); q = c.toC(P_); w = np.maximum(q[..., 2], .3); o.append(np.stack([800 + c['FL'] * q[..., 0] / w - X, c['HZ'] - c['FL'] * q[..., 1] / w - Y], -1))
+    v = np.concatenate(o, -1); R = max(.5, float(np.percentile(np.abs(v), 99.8))); n = np.clip(v / R * .5 + .5, 0, 1)
+    im = np.concatenate([np.dstack([n[..., k], n[..., k + 1], n[..., k] * 0]) for k in (0, 2)], 1); Image.fromarray((im * 255 + .5).astype(np.uint8)).save(os.path.join(d, 'f%02d.webp' % i), lossless=True, method=6); print(i, round(R, 1), flush=True); return round(R, 3)
 
 
 if __name__ == '__main__':
