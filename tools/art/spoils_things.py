@@ -2,7 +2,7 @@
     python3 tools/art/spoils_things.py [ids, or families: w_ a_ t_ r_ rl_ coin_ purse_ rx_]      nothing named: all
 Writes assets/art/spoils/things/<id>.webp, <id>_s.webp (red: light left at rest, green: when lifted) and things.json {id: {o, w, so, sw}} in stage px round the place it lies at (as shoot.py)."""
 import json, os, sys
-from multiprocessing import Pool
+from multiprocessing import get_context
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'items3d'))
 import shoot, spoils, rulers, kit
 from PIL import Image
@@ -30,5 +30,5 @@ def one(id):
 
 
 L = [id for id in kit.MODELS if any(id == q or (q.endswith('_') and id.startswith(q)) or (len(sys.argv) < 2 and id.startswith(q)) for q in want)]
-with Pool(int(os.environ.get('JOBS', '1'))) as pool: T.update(dict(pool.imap_unordered(one, L)))
+with get_context('fork').Pool(int(os.environ.get('JOBS', '1'))) as pool: T.update(dict(pool.imap_unordered(one, L)))
 json.dump(T, open(f, 'w'), separators=(',', ':'), sort_keys=True)
