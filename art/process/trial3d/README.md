@@ -1,0 +1,2 @@
+# Trial: a fighter as a true solid (2026-12-23). Not in the game.
+The Barrow Thane built in code from the drawing's measures. `src/solid.py` the kit (sweeps, lofts, distance fields, plates), `src/thane.py` the man, `src/pen.c` + `src/show.py` the pen (raster, stuffs, tones, hatching, ink line), `src/anim.py` how he moves, `src/room.py` the Burial Hall's measured light, `src/final.py` the pictures. `run.sh stills film` makes them (a few minutes on four cores).

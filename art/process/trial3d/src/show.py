@@ -1,0 +1,67 @@
+"""Draws the solid figure in the game's pen. render(M, pose, cam, light, h) -> RGBA float 0..1"""
+import numpy as np, ctypes, pickle, cv2, os, sys, time
+D=os.path.dirname(os.path.abspath(__file__));lib=ctypes.CDLL(D+'/pen.so');P=lambda a:a.ctypes.data_as(ctypes.c_void_p)
+hx=lambda s:[int(s[i:i+2],16)/255 for i in (1,3,5)]
+PAL={0:['#dbe1d2','#abb4a6','#7c877e','#4c5856','#272f32'],1:['#c9ad96','#8d7060','#5c4840','#382d2b','#1b1818'],2:['#bdb8ae','#87837d','#5a5756','#373538','#1b1a1e'],3:['#d8d6cb','#93908a','#62605f','#3a393b','#19191c'],4:['#e2e2d4','#aaa89a','#74736a','#444541','#232526'],5:['#8f9a8c','#626d62','#424b45','#282f2d','#151a1a'],6:['#a9a28e','#777162','#504d45','#302f2c','#191a1a'],7:['#b59a7a','#7e664f','#544436','#332a24','#1a1614'],8:['#b8b6ac','#7c7b78','#4e4e4f','#2c2d30','#141518'],9:['#f4fafb','#cfe0ea','#9bb6ca','#5f7f9b','#2e465f'],10:['#d3bb98','#9a8062','#6b5641','#40322a','#1f1713'],11:['#f2f4ea','#c3c8bd','#8b908a','#4b5152','#22262a'],12:['#ffffff','#eaf3f5','#c3d6de','#8faab8','#56707f'],13:['#dfe3c8','#b3bd9c','#7f8c6e','#4c5a45','#263026'],14:['#d9cda8','#a99a76','#77694d','#463c2c','#221c16'],15:['#4a4448','#2a2628','#171416','#0e0c0e','#080708'],16:['#c3cba8','#8f9b7a','#626e57','#3b463c','#1d2524']}
+RAMP=np.array([[c for h in reversed(PAL[m]) for c in hx(h)] for m in range(17)],np.float32)
+class Lt(ctypes.Structure): _fields_=[('K',ctypes.c_float*18),('key',ctypes.c_float*3),('kcol',ctypes.c_float*3),('kk',ctypes.c_float),('amb',ctypes.c_float),('gain',ctypes.c_float),('sm_o',ctypes.c_float*3),('sm_u',ctypes.c_float*3),('sm_v',ctypes.c_float*3),('sm_w',ctypes.c_float*3),('sm_s',ctypes.c_float),('sm_n',ctypes.c_int),('sm_bias',ctypes.c_float),('px',ctypes.c_float),('hatch',ctypes.c_float),('grade',ctypes.c_float),('time',ctypes.c_float)]
+# right left above below front behind
+NEUTRAL=dict(K=[[.36]*3,[.98]*3,[1.15]*3,[.34]*3,[.74]*3,[.5]*3],key=(-.55,.66,.55),kcol=(1,1,1),kk=.62,amb=.62,gain=.80,grade=0.)
+def nz(a): a=np.asarray(a,float);return a/np.linalg.norm(a)
+def skin(M,T):
+    if T is None: return M['V'].astype(np.float32),M['N'].astype(np.float32)
+    A=np.stack([T.get(b,np.eye(4)) for b in M['bones']]).astype(np.float32)
+    if 'W4' not in M: i=np.argsort(-M['W'],1)[:,:4];w=np.take_along_axis(M['W'],i,1);M['I4']=i;M['W4']=(w/w.sum(1,keepdims=True)).astype(np.float32)
+    m=(A[M['I4']]*M['W4'][...,None,None]).sum(1);return (np.einsum('nij,nj->ni',m[:,:3,:3],M['V'])+m[:,:3,3]).astype(np.float32),np.einsum('nij,nj->ni',m[:,:3,:3],M['N']).astype(np.float32)
+def turn(a,c=(0,0,0)): a=np.radians(a);R=np.eye(4);R[:3,:3]=[[np.cos(a),0,np.sin(a)],[0,1,0],[-np.sin(a),0,np.cos(a)]];c=np.asarray(c,float);R[:3,3]=c-R[:3,:3]@c;return R
+def noise2(W,H,s,seed): r=np.random.default_rng(seed).random((int(H/s)+3,int(W/s)+3)).astype(np.float32);return cv2.resize(r,(W,H),interpolation=cv2.INTER_CUBIC)-.5
+_n={}
+def nz2(W,H,s,seed):
+    k=(W,H,round(s,2),seed)
+    if k not in _n: _n[k]=noise2(W,H,s,seed)
+    return _n[k]
+DIST=4200.;HCAM=330.
+def render(M,T=None,yaw=0.,px=1.0,box=(-345,215,-22,822),light=NEUTRAL,ss=2,ink=1.,hatch=1.,smn=1600,info=False,raw=False,only=None):
+    """box x0 x1 y0 y1 in units at the figure's plane; px: picture pixels a unit"""
+    Vv,N=skin(M,T)
+    if yaw: R=turn(yaw,(0,0,0))[:3,:3].astype(np.float32);Vv=Vv@R.T;N=N@R.T
+    F=M['F'];x0,x1,y0,y1=box;W=int(round((x1-x0)*px))*ss;H=int(round((y1-y0)*px))*ss;S=px*ss
+    dz=DIST-Vv[:,2];k=DIST/dz;sx=((Vv[:,0]*k-x0)*S).astype(np.float32);sy=((y1-(HCAM+(Vv[:,1]-HCAM)*k))*S).astype(np.float32);iz=(1/dz).astype(np.float32)
+    tri=np.empty((H,W),np.int32);b1=np.empty((H,W),np.float32);b2=b1.copy();dep=b1.copy();lib.raster(len(F),P(F),P(sx),P(sy),P(iz),W,H,P(tri),P(b1),P(b2),P(dep),0)
+    L=Lt();L.K[:]=np.array(light['K'],float).ravel();key=nz(light['key']);L.key[:]=key;L.kcol[:]=light['kcol'];L.kk=light['kk'];L.amb=light['amb'];L.gain=light['gain'];L.px=px;L.hatch=hatch;L.grade=light['grade']
+    u=nz(np.cross((0,1,0),key));v=np.cross(key,u);c=np.array([(x0+x1)/2,400,0.]);r=520.;q=Vv-c.astype(np.float32);s=smn/(2*r);o=c-(u+v)*r;U=((q@u.astype(np.float32)+r)*s).astype(np.float32);VV=((q@v.astype(np.float32)+r)*s).astype(np.float32);Dp=(q@key.astype(np.float32)+2000).astype(np.float32)
+    st=np.empty((smn,smn),np.int32);sm=np.empty((smn,smn),np.float32);lib.raster(len(F),P(F),P(U),P(VV),P(Dp),smn,smn,P(st),None,None,P(sm),0);sm=np.where(st<0,-1e9,sm-2000).astype(np.float32)
+    L.sm_o[:]=o;L.sm_u[:]=u;L.sm_v[:]=v;L.sm_w[:]=key;L.sm_s=s;L.sm_n=smn;L.sm_bias=2.2
+    # D in the shader is measured from sm_o along key; bring both to the same zero
+    sm+=float((c-o)@key);A=np.concatenate([Vv,N,M['V'],M['uv'],M['ao'][:,None],M['tb'][:,None],M['wr'][:,None]],1).astype(np.float32);A=np.ascontiguousarray(A)
+    rgb=np.empty((H,W,3),np.float32);nr=rgb.copy();ps=rgb.copy();tn=np.empty((H,W),np.float32)
+    lib.shade(W,H,P(tri),P(b1),P(b2),P(F),P(A),P(M['obj']),P(M['mat']),P(M['OB']),P(RAMP),P(sm),ctypes.byref(L),P(rgb),P(nr),P(ps),P(tn))
+    # ---- the line
+    cov=tri>=0;ob=np.where(cov,M['obj'][tri],-1);z=np.where(cov,1/np.maximum(dep,1e-9),1e6).astype(np.float32);lw=np.where(cov,M['LW'][ob],0.);gr=np.where(cov,M['G'][ob],-1)
+    wid=np.zeros((H,W),np.float32)
+    for ax in (0,1):
+        a=(slice(None),slice(None,-1)) if ax else (slice(None,-1),slice(None));b=(slice(None),slice(1,None)) if ax else (slice(1,None),slice(None))
+        gap=np.abs(z[a]-z[b]);near=np.where(z[a]<z[b],lw[a],lw[b]);sil=cov[a]!=cov[b];do=ob[a]!=ob[b];dg=gr[a]!=gr[b]
+        w=np.zeros_like(gap);w=np.where(do&~dg,np.interp(gap,[2.2,4.5,16,50],[0,.5,.95,1.6]),w);w=np.where(dg,np.interp(gap,[0,3,10,40,90],[.75,.9,1.15,1.6,1.9]),w)
+        nd=(nr[a]*nr[b]).sum(-1);slope=np.minimum(np.abs(nr[a][...,2]),np.abs(nr[b][...,2]));jump=~do&cov[a]&cov[b]&(gap>5+4/np.maximum(slope,.12)/S);w=np.where(jump,np.interp(gap,[5,20,60],[.8,1.3,2.0]),w);w=np.where(~do&(nd<.62)&~jump,np.maximum(w,.6),w)
+        w=w*near;w=np.where(sil,np.where(near<.3,.25,np.maximum(near,.45)*1.5),w)
+        wid[a]=np.maximum(wid[a],w);wid[b]=np.maximum(wid[b],w)
+    # weight: heavier under and away from the light, thinner where it falls; the hand's own unevenness
+    nv=nz2(W,H,38*S,3)*.75+nz2(W,H,11*S,4)*.5;wid*=np.clip(1.0+nv-.42*np.clip(cv2.blur(tn,(5,5))-.55,-.5,.6),.45,1.7)
+    e=(wid>.05);dist,lab=cv2.distanceTransformWithLabels((~e).astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL)
+    wl=np.zeros(lab.max()+1,np.float32);wl[lab[e]]=wid[e];ww=wl[lab]*ink*S*.60;ik=np.clip(ww-dist+.5,0,1)*np.clip(ww*1.6,0,1);ik[~cov&(dist>S*4)]=0
+    al=np.maximum(cov.astype(np.float32),ik);inkc=np.array([.062,.052,.052],np.float32)*(1 if light['grade']==0 else .8);out=rgb*(1-ik[...,None])+inkc*ik[...,None];out=np.dstack([out*al[...,None],al])
+    # the hand is never quite steady
+    amp=.55*S;mx=np.arange(W,dtype=np.float32)[None]+nz2(W,H,13*S,7)*amp*1.5;my=np.arange(H,dtype=np.float32)[:,None]+nz2(W,H,13*S,8)*amp*1.5;out=cv2.remap(out.astype(np.float32),np.broadcast_to(mx,(H,W)).astype(np.float32),np.broadcast_to(my,(H,W)).astype(np.float32),cv2.INTER_LINEAR)
+    if ss>1: out=cv2.resize(out,(W//ss,H//ss),interpolation=cv2.INTER_AREA)
+    if raw: return out,dict(z=z,ob=ob,ps=ps,nr=nr,tn=tn,V=Vv)
+    return out
+def over(im,bg):
+    b=np.broadcast_to(np.array(bg,np.float32)/255,im.shape[:2]+(3,)) if np.ndim(bg)==1 else bg.astype(np.float32)/255;return np.clip((im[...,:3]+b*(1-im[...,3:]))*255,0,255).astype(np.uint8)
+def save(p,a): cv2.imwrite(p,a[...,::-1])
+if __name__=='__main__':
+    M=pickle.load(open(D+'/../out/thane.pkl','rb'));t=time.time();im=render(M,px=1.5);print('s',time.time()-t);save(D+'/../out/a.png',over(im,(120,112,104)))
+    ref=cv2.imread(D+'/../ref/full_grey.png')[...,::-1];h,w=im.shape[:2];ours=over(im,(120,112,104))
+    # the drawing on the same frame: rig unit x = px-392, ground 822
+    x0,y1=-345,822;c=ref[0:int(844*1.5),int((392+x0)*1.5):int((392+215)*1.5)]
+    H=max(c.shape[0],h);pad=lambda a:np.pad(a,((0,H-a.shape[0]),(0,0),(0,0)),constant_values=112);save(D+'/../out/cmp.png',np.hstack([pad(c),pad(ours)]))
