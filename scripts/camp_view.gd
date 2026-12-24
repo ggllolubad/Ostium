@@ -166,8 +166,8 @@ func _link(t: String, at: Vector2, cb: Callable, tip := "") -> Button:
 ## A thing that is pressed: RunUI's button lies unseen over its picture; pointed at, it leaves the cloth a little.
 func _press(t: CampThing, name: String, cb: Callable, tip: String, can := true, grow := 10.0, most := 0.0) -> Button:
 	var r := t.rect().grow(grow)
-	if most > 0.0 and r.size.x > most:       # never into its neighbour's place
-		r = Rect2(t.position.x - most * 0.5, r.position.y, most, r.size.y)
+	if most > 0.0:                           # never into its neighbour's place
+		r = r.intersection(Rect2(near.see(t.at).x - most * 0.5, r.position.y, most, r.size.y))
 	var b := ui._btn(name, r.position, r.size, cb, null, tip)
 	_clear(b)
 	b.disabled = b.disabled or not can
@@ -558,7 +558,7 @@ func forge() -> void:
 	for i in kinds.size():
 		var rn: String = kinds[i]
 		var x := 190.0 + (i % 4) * step if many else 800.0 + (i - (kinds.size() - 1) / 2.0) * step
-		var y := 645.0 + 98.0 * int(i / 4.0) if many else 698.0
+		var y := 645.0 + 98.0 * int(i / 4.0) if many else 684.0
 		var t := put(rn, Vector2(x, y), true, 0.86 if many else 1.0, [-6.0, 5.0, -3.0, 8.0][i % 4])
 		if rune == rn:
 			t.lift = 1.0
@@ -571,8 +571,8 @@ func forge() -> void:
 			for c in b.mouse_exited.get_connections():
 				b.mouse_exited.disconnect(c.callable)
 		var al := HORIZONTAL_ALIGNMENT_LEFT if many else HORIZONTAL_ALIGNMENT_CENTER
-		_w(String(Run.C.runes[rn].name).trim_prefix("Rune of ").trim_prefix("the ") + ("  ×%d" % held[rn] if held[rn] > 1 else ""), Vector2(x + 42.0, y - 32.0) if many else Vector2(x, 744), 21, UiStyle.font_sc, GILT if rune == rn else CREAM, al, step - 50.0 if many else step - 6.0)
-		var does := _w(String(Run.C.runes[rn].text).trim_suffix("."), Vector2(x + 42.0, y - 6.0) if many else Vector2(x, 770), 16, UiStyle.font_it, SOFT, al, 196.0 if many else step - 8.0)
+		_w(String(Run.C.runes[rn].name).trim_prefix("Rune of ").trim_prefix("the ") + ("  ×%d" % held[rn] if held[rn] > 1 else ""), Vector2(x + 42.0, y - 32.0) if many else Vector2(x, 730), 21, UiStyle.font_sc, GILT if rune == rn else CREAM, al, step - 50.0 if many else step - 6.0)
+		var does := _w(String(Run.C.runes[rn].text).trim_suffix("."), Vector2(x + 42.0, y - 6.0) if many else Vector2(x, 755), 16, UiStyle.font_it, SOFT, al, 196.0 if many else step - 8.0)
 		does.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		does.add_theme_constant_override("line_spacing", -4)
 		does.size.x = 196.0 if many else step - 8.0
@@ -660,7 +660,7 @@ static func grid(n: int, area: Rect2) -> Array:
 	var rows := 1
 	for r in range(1, 6):
 		var cols := ceili(float(n) / r)
-		var w := minf(minf(area.size.x / cols - 16.0, (area.size.y / r - 20.0) * UiCard.W / UiCard.H), 214.0)
+		var w := minf(minf(area.size.x / cols - 16.0, (area.size.y / r - 20.0) * UiCard.W / UiCard.H), 250.0)
 		if w > best + 0.5:
 			best = w
 			rows = r

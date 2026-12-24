@@ -21,11 +21,17 @@ func _initialize() -> void:
 	if OS.get_environment("SHOT_SIZE") != "":
 		var wh := OS.get_environment("SHOT_SIZE").split("x")
 		root.size = Vector2i(int(wh[0]), int(wh[1]))
+	if a.size() > 2 and a[1] == "stills":        # art/process/render/film.sh: the window's shape comes as a word, the cases in CASES
+		var w2 := String(a[2]).split("x")
+		root.size = Vector2i(int(w2[0]), int(w2[1]))
+		a = PackedStringArray([out]) + PackedStringArray(OS.get_environment("CASES").split(" "))
 	m = load("res://scenes/main.tscn").instantiate()
 	root.add_child(m)
 	await process_frame
 	Tutor.quiet = true
 	UiStyle.settings["camp_view"] = true
+	if OS.get_environment("STILL") != "":
+		UiStyle.settings["effects"] = "subtle"
 	for c in a.slice(1):
 		if not c.begins_with("--"):
 			await shoot(c)

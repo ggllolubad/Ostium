@@ -182,6 +182,8 @@ func _begin(r: String) -> void:
 	folk.y_sort_enabled = true
 
 var _sit := TableSet.Cam.new()          # the eye at the fire: `far`, or the same a little lower in the picture (lift)
+var _near_light: Array = []
+var _from_above: TextureRect
 var _mats: Array = []                   # the blanket's two pictures
 
 ## The mat and what burns in the middle.
@@ -196,6 +198,23 @@ func _furnish() -> void:
 	fire = CampFire.new()
 	folk.add_child(fire)
 	fire.setup(T, lamp)
+	# leaned over, the fire itself is above the picture: its light still falls in from there, and moves
+	for q in [[Vector2(800, -40), Vector2(1900, 900), Color(1.0, 0.55, 0.20, 0.34 if not lamp else 0.16), true], [Vector2(-40, 960), Vector2(1100, 1100), Color(0.03, 0.02, 0.02, 0.62), false], [Vector2(1640, 960), Vector2(1100, 1100), Color(0.03, 0.02, 0.02, 0.62), false]]:
+		var t := TextureRect.new()
+		t.texture = load("res://assets/art/ui/shop/light.png")
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.size = q[1]
+		t.position = q[0] - q[1] * 0.5
+		t.self_modulate = q[2]
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		t.set_meta("no_flair", true)
+		if q[3]:
+			var m := CanvasItemMaterial.new()
+			m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+			t.material = m
+			_from_above = t
+		blanket.add_child(t)
+		_near_light.append(t)
 	see(0.0)
 
 func _flat(on: Node2D, tex: Texture2D, r: Rect2, c: TableSet.Cam, whole: Rect2, lit: bool, over := false) -> MeshInstance2D:
@@ -321,6 +340,7 @@ func spread(i: int, over := false) -> void:
 	m.self_modulate = Color(c.r * 1.55, c.g * 1.55, c.b * 1.55)
 	m.set_meta("over", over)
 	cloths[id] = m
+	_light_on_top()
 	see(u)
 
 func clear_cloth(id := "") -> void:
@@ -331,6 +351,11 @@ func clear_cloth(id := "") -> void:
 					_flats.erase(f)
 			cloths[k].queue_free()
 			cloths.erase(k)
+
+## The cloth lies under the light that falls in from the fire.
+func _light_on_top() -> void:
+	for t in _near_light:
+		blanket.move_child(t, -1)
 
 # ================================================================== what lies there
 ## A thing at the stage px `at` of the view it is meant for. Returns the CampThing.
@@ -374,6 +399,9 @@ func see(v: float) -> void:
 		_mats[1].modulate.a = smoothstep(0.30, 0.72, v)
 		_mats[1].visible = v > 0.30
 		_mats[0].visible = v < 0.99
+	for t in _near_light:
+		t.modulate.a = smoothstep(0.45, 0.95, v)
+		t.visible = v > 0.45
 	for k in cloths:
 		cloths[k].modulate.a = smoothstep(0.55, 0.95, v) if cloths[k].get_meta("over") else 1.0 - smoothstep(0.05, 0.5, v)
 	var sh := ground.get_node_or_null("shade") as CanvasItem
@@ -438,6 +466,8 @@ func _process(dt: float) -> void:
 		f[4].set_shader_parameter("power", fire.power)
 	for s in seats:
 		s.light(fire.power)
+	if _from_above != null and _from_above.visible:
+		_from_above.self_modulate.a = (0.34 if not lamp else 0.16) * clampf(1.0 + (fire.power - 1.0) * 1.8, 0.0, 1.4)
 	for t in laid:
 		t.light(tone, fire.power, bool(t.get_meta("dull", false)))
 	# one of them stirs, never two at once
