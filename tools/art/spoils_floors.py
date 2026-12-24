@@ -16,8 +16,11 @@ WHERE = '''static void where(const char *o) { char n[700]; snprintf(n, 700, "%s.
 CROP = [-400, -125, 2000, 1125]
 # some of the rooms' materials were made for six metres and show flat shapes from one and a half: header, what stands there, what the floor's camera gets
 NEAR = [('cold.h', 'if (s.px < .008f && ns(p * 60.f) > .62f) s.al = s.al * .82f;', 's.al = s.al * (1 + .05f * ns(p * 95.f) + .05f * ns(p * 230.f));'),      # snow: loose dashes; now its grain
-        ('mire_things.h', 's.al = s.al * (.82f + .36f * k.r); s.ln = .26f * ss(.10f, .02f, k.b - k.a) * (s.px < .014f) * ss(-.1f, .3f, ns(p * 2.f));',       # moss: flat shards; now small cushions, dark between them
-         's.al = s.al * (1.22f - .62f * ss(.05f, .62f, k.a)) * (.90f + .20f * k.r) * (1 + .16f * ns(p * 120.f) + .10f * ns(p * 260.f)); s.n = nrm(s.n + V(ns(p * 60.f), 0, ns(p * 60.f + V(9, 0, 4))) * .28f);')]
+        ('mire_things.h', 's.al = s.al * (.82f + .36f * k.r); s.ln = .26f * ss(.10f, .02f, k.b - k.a) * (s.px < .014f) * ss(-.1f, .3f, ns(p * 2.f));',       # moss: flat shards; now soft cushions
+         'k = voro(p * 31.f + V(1.1f * ns(p * 7.f), 0, 1.1f * ns(p * 7.f + V(4, 0, 9)))); s.al = s.al * (1.08f - .30f * ss(.12f, .62f, k.a)) * (.92f + .16f * k.r) * (1 + .20f * ns(p * 120.f) + .14f * ns(p * 260.f)); s.n = nrm(s.n + V(ns(p * 60.f), 0, ns(p * 60.f + V(9, 0, 4))) * .28f);'),
+        ('stone.h', 'float e = fminf(ez, ex) + (.010f + .012f * wear) * ns(V(x * 6, 3, z * 6));',       # flags like cushions, with wavy joints; now flat, straight, their edges chipped
+         'float e = fminf(ez, ex) + .0035f * ns(V(x * 3, 3, z * 3)) - .030f * wear * ss(.30f, .66f, ns(V(x * 7.3f, 3, z * 7.3f)) + .25f * ns(V(x * 29, 5, z * 29))) - .004f * wear * fabsf(ns(V(x * 37, 1, z * 37)));'),
+        ('stone.h', 'ss(.004f, .028f, e)) + .003f * ns(V(x * 9, 2, z * 9))', 'ss(.003f, .014f, e)) + .0007f * ns(V(x * 9, 2, z * 9))')]
 
 
 def engine():
@@ -57,6 +60,7 @@ def look(room, light, room_key):
     js = f"const m=require('module'),o=m._load;m._load=function(r,...a){{return r.includes('room_kit3')?{{room:q=>console.log(JSON.stringify(q.look||{{}})),P:()=>[0,0],K:()=>1}}:o.call(this,r,...a)}};require({json.dumps(os.path.abspath(os.path.join(S3, '..', f'bg_{room}.js')))})"
     L = json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1]); L.update(vig=0.0, streaks=None, shaftk=.3 * min(1, L.get('shaftk', 2.6) / 2.6), volk=L.get('volk', 1) * .25, smooth=.62, soft=.46)   # tones run into one another: up close their broken edges read as dots
     if (x := conf(room_key).get('expo')): L.update(sunk=L.get('sunk', 1.5) * x, lampk=L.get('lampk', 1.25) * x, fillk=L.get('fillk', .2) * x, ambk=L.get('ambk', .42) * x ** .62)   # the whole room's light, up or down
+    L['sat'] = conf(room_key).get('sat', L.get('sat', 1.0))
     if light: L.update(shaftk=0, hatch=[2.3, 0], smooth=1.0, edge=0, line=[0, 0])
     return L
 
@@ -71,14 +75,14 @@ def draw(key, W, light):
         s, k = re.subn(r'#define NLAMP (\d+)', lambda m: '#define NLAMP %d' % (int(m[1]) + 1), s); assert k == 1
     s = re.sub(r'\bmap\(', 'room_map(', s).replace('static void surf(Sf &s)', 'static void room_surf(Sf &s)').replace('#include "main.h"', '')
     v = dict(MYCELL=f(cell), LIGHT=int(light), SEED=zlib.crc32(key.encode()) % 97, FX=f(c.get('at', [1.22, 5.62])[0]), FZ=f(c.get('at', [1.22, 5.62])[1]))
-    v.update({k.upper(): c[k] for k in ('slivers', 'chips', 'blood', 'top') if k in c}); v.update({k.upper(): f(c[k]) for k in ('close', 'soaks', 'pits', 'turn', 'size', 'wet', 'sink', 'gloss', 'tread') if k in c})
+    v.update({k.upper(): c[k] for k in ('slivers', 'chips', 'blood', 'top', 'bones', 'barn') if k in c}); v.update({k.upper(): f(c[k]) for k in ('close', 'soaks', 'pits', 'turn', 'size', 'wet', 'sink', 'gloss', 'tread', 'bump', 'puddle', 'mould') if k in c})
     if 'thing' in c and not light: v['THING'] = f'"{c["thing"]}"'
     V = ''.join(f'#undef {k}\n#define {k} {x}\n' for k, x in v.items())     # after the room's own words, which may be the same
     open(b + '.cpp', 'w').write('#include <map>\n#include <vector>\n#include <algorithm>\n#include <cstring>\n#include <cstdlib>\n#include <cstdio>\n' + s + '\n' + V + f'\n#include "floor.h"\n#include "eng.h"\n'); open(os.path.join(W, 'eng.h'), 'w').write(engine())
     for h in glob.glob(os.path.join(S3, '*.h')):       # the room's headers, beside it: they read each other from there
         t = open(h).read()
         for n, old, new in NEAR:
-            if n == os.path.basename(h): assert old in t, n + ' has changed: ' + old[:60]; t = t.replace(old, new)
+            if n == os.path.basename(h): assert old in t, n + ' has changed: ' + old[:60]; t = t.replace(old, new, 1)
         open(os.path.join(W, os.path.basename(h)), 'w').write(t)
     subprocess.run(['g++', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-w', '-I', W, '-I', FL, '-I', S3, '-o', b + '.bin', b + '.cpp'], check=True)
     if SPOTS:
