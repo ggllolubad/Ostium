@@ -7,6 +7,7 @@ import props as pr
 import table_shop as ts, table_kit as tk, table_folk as fk, room_sacristy as RM
 from table_shop import kit, put_in, drop
 import sacristy as sc
+from render import KIND as KIND_
 NAME = 'sacristy'; T = ts.Table(NAME); LAY, TOP, P, at = T.lay, T.top, T.P, T.at
 KEEPER = dict(p=(-0.02, 0, 4.36), ppm=325, flip=False, over=['24_hand_n', '25_forearm_n']); LAMPS = [((-.02, 1.95, 3.60), 1.3), ((0.45, 1.35, 6.6), .7), (RM.LAMP, .35)]
 HIDE = ['00_relic_case']           # the case she stands at in the yard's drawing: here it is the one on the chest
@@ -121,7 +122,7 @@ def odds(S):
     p = LAY['light']['lamps'][1][0]; b = kit.B(); ts.candle(b, (p[0], p[2]), TOP + .002, .118, .0165); put_in(S, b)
     # a key left on the note's corner, the snuffer; the incense boat with its spoon
     c = at(x + w - 26, y + h - 14); a = np.linspace(0, 6.283, 25)[:-1]; k = add([tube([(np.cos(q) * .015, 0, np.sin(q) * .013) for q in a], .0032, 6, closed=True), tube([(0, 0, -.013), (0, 0, -.074)], .0040, 7), rbox(.020, .0035, .0060, .001).move(.011, 0, -.070), rbox(.015, .0035, .0050, .001).move(.009, 0, -.060)]).rot('y', 62).move(c[0], TOP + .0075, c[1]); pr.iron(S, k, .12)
-    c = at(150, 575); g = GOLD; S.add(lathe([(.0001, .004), (.034, .004), (.036, 0), (.040, .003), (.030, .010), (.014, .018), (.012, .030), (.024, .038), (.050, .050), (.062, .066), (.066, .080), (.063, .080), (.058, .066), (.044, .055), (.0001, .046)], 44, wear=.0008, seed=3).scale(1.35, 1, .82).move(c[0], TOP + .001, c[1]), 'brass', *g, (.08,), shine=.9, gloss=18)
+    c = at(174, 575); g = GOLD; S.add(lathe([(.0001, .004), (.034, .004), (.036, 0), (.040, .003), (.030, .010), (.014, .018), (.012, .030), (.024, .038), (.050, .050), (.062, .066), (.066, .080), (.063, .080), (.058, .066), (.044, .055), (.0001, .046)], 44, wear=.0008, seed=3).scale(1.35, 1, .82).move(c[0], TOP + .001, c[1]), 'brass', *g, (.08,), shine=.9, gloss=18)
     r = rng(5); S.add(add([ball(.0052 + .004 * r.random(), .0045, .0050, 7, .0012, i).move(c[0] + r.normal() * .026, TOP + .066 + .008 * np.exp(-(r.random() * 2) ** 2), c[1] + r.normal() * .015) for i in range(60)]), 'food', '#c2923e', '#7c5420', (.1, .8), shine=.7, ink=.5)
     S.add(add([tube(smooth_path([(c[0] - .010, TOP + .078, c[1] + .004), (c[0] + .040, TOP + .096, c[1] - .012), (c[0] + .112, TOP + .098, c[1] - .036)], 5), .0032, 7), ball(.0125, .0040, .0090, 12).move(c[0] - .016, TOP + .075, c[1] + .006)]), 'brass', '#a4a8b0', '#5c5a58', (.05,), shine=1.0, gloss=20)
     for i in range(5): S.add(ball(.0042, .0034, .0040, 7, .001, i).move(c[0] + (.11, .13, -.10, .02, .07)[i], TOP + .003, c[1] + (-.07, -.05, -.06, -.085, -.075)[i]), 'food', '#c2923e', '#7c5420', (.1, .8), shine=.7, ink=.5)
@@ -132,7 +133,7 @@ def odds(S):
 
 def price(i):
     """a slip tied to what she parts with"""
-    b = kit.B(); G = LAY['sale']; x, y = G['at'][i]; t = G['tag']; ts.tag(b, T, x + t[0], y + t[1], t[2], t[3], (x + t[0] + 30, y + 40, .02), i + 1, .007); return b
+    b = kit.B(); G = LAY['sale']; x, y = G['at'][i]; t = G['tag']; ts.tag(b, T, x + t[0], y + t[1], t[2], t[3], (x - 12, y + 16, .030), i + 1, .007, nail=False); return b
 
 
 def palls(n):
@@ -180,17 +181,20 @@ def ide(S, down):
     for j, (q, fwd, left, cu, sp, sk) in enumerate(((T.at(*LAY['hands'][0], h=yh), (.10, -1), False, .42, 1.0, SK), (T.at(*LAY['hands'][1], h=yh), (-.10, -1), True, .38, .55, GLV))):
         s = 1 if left else -1; o = (q[0], q[1] + lift[2]); y = yh + lift[1]; w = fk.hand(S, o, fwd, left, y, sk, 1.0, curl=cu, spread=sp, bony=.95 if not left else 0, fat=.88 if not left else 1.34, nails=('#7f8a96', '#56606c') if not left else GLV)
         if left: S.meshes.pop()          # no nails on a glove
+        else: i_ = S.meshes[-2][1]; q_ = S.obj[i_]; S.obj[i_] = (KIND_['plaster'], q_[1], q_[2], (-9., -9., 0, 0), *q_[4:])      # the pen lays no stain on 'skin': plaster that never flakes takes the cold
         e = (cx + s * .43, yh + .27 + lift[1] * .8, q[1] + .30 + lift[2] * .8); d = A(e) - w; d /= np.linalg.norm(d); w2 = w + d * .085; fk.sleeve(S, w2, e, (cx + s * .27, yh + .60, Z1 + .60), HAB, 5 + s, r=(.072, .098, .115), turnback=('#7d7566', '#544d42'))
         # an under-sleeve bound tight at the wrist
         L = []; up = np.cross(np.cross(d, (0, 1, 0)), d); up /= np.linalg.norm(up); si = np.cross(d, up)
         for k in range(9): c = w + d * (-.004 + .013 * k); a = np.linspace(0, 6.283, 25)[:-1]; L.append(tube([c + (up * np.cos(t) * .030 + si * np.sin(t) * .034) + d * (.006 * np.sin(t + k * 1.9)) for t in a], .0085 + .0012 * (k % 3), 8, closed=True))
         if left: S.add(add([tube([w * 0 + A((o[0], y, o[1])) + np.cross((0, 1, 0), A((fwd[0], 0, fwd[1])) / np.hypot(*fwd)) * -x + A((fwd[0], 0, fwd[1])) / np.hypot(*fwd) * z + (0, .0345 - .02 * abs(z - .045) , 0) for z in np.linspace(.030, .078, 7)], .0011, 4) for x in (-.020, .0, .020)]), 'plain', '#5e574b', ink=0)      # the three seams on the back of a glove
+        if left:      # the glove's hem, drawn over the wraps, and the seam along its thumb
+            H_ = [[w + d * (.006 + .0085 * j) + (up * np.cos(t) * .0425 + si * np.sin(t) * .0465) for t in np.linspace(0, 6.283, 25)[:-1]] for j in range(2)]; S.add(add([tube(q_, .0062, 8, closed=True) for q_ in H_]), 'cloth', '#7c7565', '#4e483c', (0, 420, 0, .1), shine=.03)
         S.add(add(L), 'cloth', '#57525a', '#38343c', (0, 420, 0, .2), shine=.03)
         if not left:       # the cold in her finger ends: grey-blue over the skin, fading at the knuckles
             F = A((fwd[0], 0, fwd[1])); F /= np.linalg.norm(F); X = np.cross((0, 1, 0), F); _, J, T_ = fk.hand_f(cu, sp, .95, .88)
             for b_, m_, n_, e_, r_, dd in J:
-                for p, rr, g in ((e_, .017, .85), (n_, .015, .62), (m_, .014, .28)): v = A(o + () if False else (o[0], y, o[1])) + X * p[0] + A((0, 1., 0)) * p[1] + F * p[2]; S.stains.append((*v, rr, g, '#3e5880'))
-            for p, rr, g in ((T_[3], .017, .8), (T_[2], .013, .35)): v = A((o[0], y, o[1])) + X * p[0] + A((0, 1., 0)) * p[1] + F * p[2]; S.stains.append((*v, rr, g, '#3e5880'))
+                for p, rr, g in ((e_, .034, .92), (n_, .028, .75), (m_, .022, .40)): v = A(o + () if False else (o[0], y, o[1])) + X * p[0] + A((0, 1., 0)) * p[1] + F * p[2]; S.stains.append((*v, rr, g, '#7793b0'))
+            for p, rr, g in ((T_[3], .032, .9), (T_[2], .024, .5)): v = A((o[0], y, o[1])) + X * p[0] + A((0, 1., 0)) * p[1] + F * p[2]; S.stains.append((*v, rr, g, '#7793b0'))
     S.moves = (n0, len(S.obj))
     q = T.at(*LAY['hands'][0], h=yh); q = (q[0] + .004, 0, q[1] - .112); r = rng(41)          # rime on the gilt under her fingers
     for i in range(26): S.stains.append((q[0] + r.normal() * .040, yh - .004, q[2] + r.normal() * .012, .012 + .016 * r.random(), .42 + .3 * r.random(), '#c2d2e0'))

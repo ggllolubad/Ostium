@@ -20,7 +20,8 @@ def build(over=True, things=True, down=1.0):
     ts.lamps(S, sys.modules[__name__], T); S.stains += [(-.5, 1.03, 3.1, .28, .45, '#17100b'), (.4, 1.03, 4.4, .25, .5, '#120d0a'), (-1.1, 1.03, 3.4, .26, .4, '#17100b'), (-.72, 1.035, 4.36, .05, .7, '#0c0a10')]
     counter(S); cloths(S); tray(S); papers(S)
     if things:
-        for f in [price(i) for i in range(5)] + [belt(2), widen(True), board(1), dish(5)]: put_in(S, f)
+        for f in [price(i) for i in range(5)] + [belt(2), widen(True)]: put_in(S, f)
+        for f in (board(1), dish(5)): ts.coins(S, f, over)
     if os.environ.get('DEMO'): demo(S)
     if over: fenn(S, down)
     return S
@@ -45,7 +46,7 @@ def cloths(S):
     # green baize for what he sells, a rubbed hem, two old burns; brown sacking for what you bring him
     x, y, w, h = LAY['cloth']; f = lambda a, b: .0012 * (1 + geo.fbm(np.stack([a * 5, b * 5, 0 * a], -1), 41, 2)); S.add(tk.sheet(tk.ragged(P((x + 8, y), (x + w - 8, y - 2), (x + w + 6, y + h), (x - 4, y + h + 1)), .014, .0025, 31), TOP + .002, .003, f, .016, 5, .003), 'cloth', '#3d4a34', '#2a3426', (0, 420, 0, .16), shine=.03)
     q = P((x + 18, y + 9), (x + w - 18, y + 7), (x + w - 5, y + h - 9), (x + 7, y + h - 8)); S.add(tube(np.stack([q[:, 0], 0 * q[:, 0] + TOP + .0125, q[:, 1]], 1), .0024, 5, closed=True), 'straw', '#8e7a48', '#665632', ink=.4)
-    x, y, w, h = LAY['sack']; g = lambda a, b: .0045 * (1 + geo.fbm(np.stack([a * 4, b * 9, 0 * a], -1), 47, 2)); S.add(tk.sheet(tk.ragged(P((x + 4, y), (x + w - 22, y + 1), (x + w + 8, y + h), (x - 2, y + h + 2)), .02, .005, 37), TOP + .002, .004, g, .016, 9, .003), 'cloth', '#54432f', '#3a2e22', (0, 210, 0, .22), shine=.03)
+    x, y, w, h = LAY['sack']; g = lambda a, b: .0045 * (1 + geo.fbm(np.stack([a * 4, b * 9, 0 * a], -1), 47, 2)); S.add(tk.sheet(tk.ragged(P((x + 12, y), (x + w - 8, y + 1), (x + w + 8, y + h), (x - 2, y + h + 2)), .02, .005, 37), TOP + .002, .004, g, .016, 9, .003), 'cloth', '#54432f', '#3a2e22', (0, 210, 0, .22), shine=.03)
     r = rng(12); F = []; a, b = P((x - 1, y + h + 1), (x + w + 7, y + h - 1))
     for t in np.linspace(.01, .99, 44): c = a + (b - a) * t; l = .020 + .014 * r.random(); s_ = (r.random() - .5) * .014; F.append(tube([(c[0], TOP + .007, c[1] + .004), (c[0] + s_ * .4, TOP + .005, c[1] - l * .5), (c[0] + s_, TOP + .003, c[1] - l)], .0018, 5))
     S.add(add(F), 'straw', '#6a563a', '#463826', ink=.6)

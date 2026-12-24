@@ -57,9 +57,9 @@ def put_in(S, b):
 
 
 def coins(S, b, over):
-    """puts a dish or a till with wafers in: seen from the door they lie edge-on and a hand high, so there they are pale coins with hardly a line, not a heap of ink"""
+    """puts a dish or a till with wafers in: seen from the door they lie edge-on and a hand high, so there they are coins with a thin line and no cross, not a heap of ink"""
     if not over:
-        b.parts = [(m, kind, '#ded3b4', '#c0b28c', p, dict(k, ink=0)) if c1 == '#c9bd9c' else (m, kind, c1, c2, p, k) for m, kind, c1, c2, p, k in b.parts if c1 != '#8a7548']
+        b.parts = [(m, kind, '#cbb98a', '#86734a', p, dict(k, ink=.34, shine=0)) if c1 == '#c9bd9c' else (m, kind, c1, c2, p, k) for m, kind, c1, c2, p, k in b.parts if c1 != '#8a7548']
     put_in(S, b)
 
 
