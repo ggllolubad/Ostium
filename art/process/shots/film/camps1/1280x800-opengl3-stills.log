@@ -19,11 +19,7 @@ WARNING: 2D MSAA is not yet supported for GLES3.
      at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2556)
 saved drowned_field
 saved drowned_way
-saved rime_field
-saved rime_way
-saved foundry_field
-saved foundry_way
-saved baths_field
-saved baths_way
-saved pits_field
-saved pits_way
+saved rime_tend
+saved drowned_rune
+saved drowned_hone
+saved drowned_lantern_belfry
