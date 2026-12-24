@@ -62,27 +62,54 @@ def blanket(S, Z1=Z1, BX=BX, Z0=Z0):
         S.add(tk.stitches(A([(x - np.cos(a) * l / 2, z - np.sin(a) * l / 2), (x + np.cos(a) * l / 2, z + np.sin(a) * l / 2)]), .0165, .012, .008, .0018, rise=rise), 'straw', '#8a7a58', '#5a4c34', ink=.6)
 
 
+GAPS = (-2.62, -.52)            # where the two great logs run out between the stones
 def stones():
+    """field stones: round once, broken by the frost and by the fire: flat faces, two split open; black on the side of the fire"""
     r = rng(12); out = []
-    for i in range(11):
-        a = i / 11 * 2 * np.pi + r.normal() * .06; q = .335 + r.normal() * .012; w, h, d = r.uniform(.150, .190), r.uniform(.088, .128), r.uniform(.105, .130)
-        m = ball(w / 2, h / 2, d / 2, 24, .010, 60 + i, .30); roughen(m, .020, 8, 70 + i, 2); roughen(m, .0022, 46, 90 + i, 2); m.crease = .55; m = m.rot('y', -np.degrees(a) + 90 + r.normal() * 8).rot('x', r.normal() * 5).move(np.cos(a) * q, h * .40, np.sin(a) * q); out.append((np.sin(a), m, i))
+    for i in range(12):
+        a = -np.pi + (i + .5) / 12 * 2 * np.pi + r.normal() * .05
+        if min(abs(np.angle(np.exp(1j * (a - g)))) for g in GAPS) < .20: continue
+        q = .338 + r.normal() * .012; w, h, d = r.uniform(.135, .185), r.uniform(.092, .138), r.uniform(.105, .130); m = ball(w / 2, h / 2, d / 2, 30, .012, 60 + i, .30); V = m.V; fresh = None
+        for k in range(6 + (i % 5 == 1)):      # faces struck off
+            n = r.normal(size=3) + (0, .35, 0); n /= np.linalg.norm(n); c = np.abs(n) @ (w / 2, h / 2, d / 2) * (r.uniform(.66, .84) if k < 6 else .30); t = V @ n - c; V = V - np.maximum(t, 0)[:, None] * n
+            if k == 6: fresh = (n, c)
+        m.V = V; roughen(m, .0055, 15, 70 + i, 3); roughen(m, .0018, 60, 90 + i, 2); m.crease = .82; ry, rx = -np.degrees(a) + 90 + r.normal() * 10, r.normal() * 5; m = m.rot('y', ry).rot('x', rx).move(np.cos(a) * q, h * .36, np.sin(a) * q); out.append((np.sin(a), m, i, fresh is not None))
     return out
 
 
+def charred(b, a, c, r0, seed, side=1):
+    """a log burnt from the middle: grey bark at its end, black scales further in, and the fire still in its cracks"""
+    r = rng(seed); a, c = A(a, float), A(c, float); P = smooth_path([a, (a + c) / 2 + (0, .010, 0), c], 12); m = tube(P, np.linspace(r0, r0 * .78, len(P)), 18); roughen(m, .0062, 17, seed, 3); L = np.linalg.norm(c - a); D = (c - a) / L; u = lambda V: (V - a) @ D / L
+    f = split(m, lambda V: .30 + .05 * np.sin(V[..., 0] * 70 + V[..., 1] * 90) - u(V)); b.wood(f[1], ('#6a543c', '#43311f')) ; b.add(f[0], 'wood', '#2a201c', '#100c0b', (3.0, 0, .5, .3), shine=.14, ink=.7)
+    X = np.cross(D, (0, 1, 0)); X /= np.linalg.norm(X); Y = np.cross(X, D); at = lambda t, w, k=1.0: a + (c - a) * t + (0, .010 * np.sin(t * np.pi), 0) + (X * np.cos(w) + Y * np.sin(w)) * (r0 * (1 - .22 * t) * k)
+    hot, dull = [], []
+    for i in range(9):      # round the log and a little along it, as wood cracks when it burns
+        t = .34 + .60 * (i + r.random() * .6) / 9; w = r.uniform(.2, 1.6) if side > 0 else r.uniform(1.5, 2.9); n = r.integers(4, 7); q = [at(t + .014 * r.normal() + .010 * k * r.choice((-1, 1)), w + .30 * k, 1.015) for k in range(n)]; (hot if t > .55 else dull).append(tube(A(q), np.interp(np.arange(n), [0, n / 2, n - 1], [.0008, .0042 if t > .55 else .0026, .0008]), 5))
+    for i in range(4): t = r.uniform(.45, .8); w = r.uniform(.4, 1.5) if side > 0 else r.uniform(1.6, 2.7); hot.append(tube(A([at(t + .035 * k, w + .10 * r.normal(), 1.012) for k in range(4)]), [.0006, .0030, .0030, .0006], 5))
+    b.glow(add(hot), '#ff8226', 1.5, ink=0); dull and b.glow(add(dull), '#c8380c', 1.0, ink=0)
+    e = turned([(.0001, 0), (r0 * .92, 0), (r0 * .92, .004), (.0001, .006)], 0, 18).rot('z', 0); del e      # (its sawn end is the tube's own)
+
+
+def coals(b, n, hot, R0, seed, front=False):
+    r = rng(seed); G = [[], [], [], []]
+    for i in range(n):
+        a = r.uniform(-np.pi, 0) if front else r.uniform(0, 6.28); q = R0 * np.sqrt(r.random()); k = r.uniform(.009, .022); m = ball(k * 1.3, k * .8, k, 9, .002, seed + i); V = m.V
+        for _ in range(4): nn = r.normal(size=3); nn /= np.linalg.norm(nn); V = V - np.maximum(V @ nn - k * .72, 0)[:, None] * nn
+        m.V = V; m.crease = .9; G[0 if i < n * hot * .5 else 1 if i < n * hot else 2 if i % 3 else 3].append(m.rot('y', r.uniform(0, 360)).move(np.cos(a) * q, .026 + .030 * np.exp(-q * q / .02) + k * .4, np.sin(a) * q))
+    b.glow(add(G[0]), '#ff8a2c', 1.5); b.glow(add(G[1]), '#d8440e', 1.05); b.add(add(G[2]), 'stone', '#2a2422', '#141010', (0, .6, 0), shine=0); b.add(add(G[3]), 'stone', '#8c857a', '#5e5850', (0, .6, 0), shine=0)
+
+
 def hearth(b, part):
-    r = rng(5)
     if part == 'back':
-        P = [((np.cos(a) * k, np.sin(a) * k)) for a in np.linspace(0, 2 * np.pi, 40)[:-1] for k in (.27 + .02 * np.sin(a * 5),)]
-        b.add(tk.sheet(A(P), .004, .012, lambda x, z: .030 * np.exp(-(x * x + z * z) / .03) + .008 * geo.fbm(np.stack([x * 30, 0 * x, z * 30], -1), 3, 3), .012, 4, .01), 'stone', '#3a3634', '#1e1b1a', (0, .9, 0), shine=0, ink=.5)      # ash
-        for (x0, y0, z0), (x1, y1, z1), r0 in (((-.27, .03, -.08), (.14, .125, .06), .034), ((.26, .03, -.10), (-.12, .130, .05), .031), ((-.12, .03, .22), (.05, .150, -.05), .030), ((.15, .03, .20), (-.02, .165, -.04), .028), ((-.02, .035, -.25), (.02, .14, .06), .032)):
-            P = smooth_path([(x0, y0, z0), ((x0 + x1) / 2, (y0 + y1) / 2 + .006, (z0 + z1) / 2 + .008), (x1, y1, z1)], 9); m = tube(P, np.linspace(r0, r0 * .82, len(P)), 13); roughen(m, .007, 16, int(abs(x0) * 900) + 3, 3); u = lambda v: np.hypot(v[..., 0], v[..., 2]) - .165 + .03 * np.sin(v[..., 0] * 60)
-            f = split(m, u); b.add(f[0], 'wood', '#241a16', '#0f0b0a', (2.0, 0, .3, .2), shine=.10, ink=.8); b.wood(f[1], ('#5a4632', '#3c2c1e'))
-        L = []
-        for i in range(34): a, q, k = r.uniform(0, 6.28), .19 * np.sqrt(r.random()), r.uniform(.010, .021); m = ball(k * 1.3, k * .8, k, 8, .003, i); L.append(m.move(np.cos(a) * q, .030 + .035 * np.exp(-q * q / .02) + k * .4, np.sin(a) * q))
-        b.glow(add(L[:16]), '#ff7a24', 1.5); b.glow(add(L[16:27]), '#e8480f', 1.1); b.add(add(L[27:]), 'stone', '#2a2422', '#161211', (0, .6, 0), shine=0)
-    for s, m, i in stones():
-        if (s > -.30) == (part == 'back'): c = (('#6d6a66', '#47433f'), ('#5f5e60', '#3e3c3e'), ('#756c60', '#4c443b'))[i % 3]; b.add(m, 'stone', c[0], c[1], (0, .9, 0), shine=.10)
+        P = [((np.cos(a) * k, np.sin(a) * k)) for a in np.linspace(0, 2 * np.pi, 60)[:-1] for k in (.285 + .018 * np.sin(a * 5) + .010 * np.sin(a * 13),)]
+        b.add(tk.sheet(A(P), .004, .012, lambda x, z: .024 * np.exp(-(x * x + z * z) / .03) + .007 * geo.fbm(np.stack([x * 30, 0 * x, z * 30], -1), 3, 3), .012, 4, .01), 'stone', '#5a5550', '#2a2624', (0, .9, 0), shine=0, ink=.4)      # ash, white where it lies loose
+        coals(b, 46, .55, .23, 300); charred(b, (.16, .035, .27), (-.06, .16, -.02), .036, 5, -1); charred(b, (-.20, .035, .22), (.05, .19, -.01), .033, 6); charred(b, (.02, .04, .10), (.10, .15, .02), .026, 9)
+    else:
+        coals(b, 30, .7, .20, 500, True); charred(b, (-.475, .050, -.255), (.105, .165, .030), .043, 7, -1); charred(b, (.455, .048, -.245), (-.120, .150, -.020), .040, 8, 1); charred(b, (-.075, .035, -.235), (.02, .115, .03), .027, 11)
+    for sn, m, i, fresh in stones():
+        if (sn > -.12) == (part == 'back'):
+            c = (('#77736d', '#4c4844'), ('#66656a', '#424044'), ('#7e7466', '#50483e'))[i % 3]; f = split(m, lambda V: .335 + .022 * np.sin(V[..., 1] * 80 + V[..., 0] * 40) - np.hypot(V[..., 0], V[..., 2]))      # soot where the fire looks at it
+            b.add(f[0], 'stone', *(c if not fresh else ('#968c7c', '#6a6256')), (0, .9, 0), shine=.10); b.add(f[1], 'stone', '#3a3230', '#1a1514', (0, .9, 0), shine=.05)
 
 
 @model('hearth_back')
@@ -106,7 +133,6 @@ def whetstone(b):
     m = rbox(.30, .046, .092, .007, (18, 3, 6), .004, 3); m.V[:, 1] -= .010 * np.exp(-(m.V[:, 0] / .10) ** 2) * (m.V[:, 1] > 0); roughen(m, .0012, 40, 4); b.add(m.move(0, .047, 0), 'stone', '#7e8a8c', '#59646a', (0, .5, 0), shine=.35)
     b.wood(rbox(.35, .026, .118, .006, (8, 1, 3), .003, 5).move(0, .013, 0), ('#5e4228', '#3e2b1b')); [b.wood(rbox(.016, .030, .118, .004).move(x, .037, 0), ('#6a4a2c', '#46301c')) for x in (-.162, .162)]
     L = [q.rot('z', 4).rot('y', -31).move(-.150, .072, -.095) for q in blade_()]; b.steel(L[0], .04); b.dark(L[1]); b.leather(L[2], ('#4a2c1c', '#2c1a10')); b.brass(L[3], .1)
-    P = [(-.235, .010, -.085), (-.262, .012, -.135), (-.215, .012, -.170), (-.165, .012, -.145), (-.175, .010, -.095)]; m = kit.puff(tk.ragged(A([(-.27, -.17), (-.14, -.18), (-.12, -.09), (-.25, -.075)]), .02, .004, 3), .020, 0, .008, 3)[0]; b.cloth(m, ('#8c7f64', '#5e5442'), stain=.6)      # an oily rag
 
 
 def blade_():
@@ -167,7 +193,39 @@ def lantern(b):
     """their lantern, set down in the middle where no fire is lit (inv_B5). Its light is laid on in the game"""
     import props; props.lantern(_As(b), (0, .150, 0), .335, k=0, s=.86, ry=16)
     b.parts = [(m, 'emit', '#f29038', None, (1.05,), dict(shine=0, shadow=False, ink=.6)) if kind == 'glass' else (m, kind, c1, c2, p, k) for i, (m, kind, c1, c2, p, k) in enumerate(b.parts) if i != 2]      # 2: the chain it would hang from
-    c = turned([(.0001, -.040), (.020, -.040), (.020, .012), (.0001, .018)], 0, 16).rot('z', 90).move(0, .070, 0); b.wax(c, '#e8cf98')
+    t = np.linspace(0, 2 * np.pi, 30)[:-1]; w = .088 * .86; fl = [(np.sin(q) * .020 * (1 - .45 * np.cos(q)), .150 - .052 + .040 * (1 - np.cos(q)) * (1.0 + .12 * np.sin(q))) for q in t]      # the flame seen through the horn
+    for k, (col, z) in enumerate((('#ffc868', 1.0), ('#fff0c4', .55))):
+        q = plate([(x * z, (y - .100) * z + .102) for x, y in fl], .0012).move(0, 0, -w * (1.03 + .02 * k)); b.glow(add([q.copy().rot('y', 90 * a + 16) for a in range(4)]), col, 1.2, ink=0)
+
+
+@model('lamp', stands=True, turn=0)
+def lamp(b): lantern(b)
+
+
+@model('socket', turn=0)
+def socket(b):
+    """an empty setting for a rune: an iron frame riveted on, four claws open, a bed of dark felt"""
+    w, h, k = .040, .050, .009; b.cloth(rbox(w * 1.7, .004, h * 1.7, .001).move(0, .003, 0), ('#1c1614', '#120e0d'))
+    b.iron(add([rbox(2 * w + k, .012, k, .003, (6, 1, 1), .001, 3).move(0, .008, s_ * h) for s_ in (-1, 1)] + [rbox(k, .012, 2 * h - k, .003, (1, 1, 6), .001, 5).move(s_ * w, .008, 0) for s_ in (-1, 1)]), .1, bright=.7)
+    for x in (-1, 1):
+        for z in (-1, 1): b.brass(tube(smooth_path([(x * (w + .004), .012, z * (h + .004)), (x * (w - .002), .021, z * (h - .002)), (x * (w - .012), .019, z * (h - .014))], 5), np.linspace(.0052, .0022, 11), 8), .1); b.dark(ball(.0042, .0030, .0042, 9).move(x * (w + .001), .016, 0))
+
+
+@model('nothing', turn=0)
+def nothing(b):
+    """a place where something could lie: a line of stitches in the cloth"""
+    t = np.linspace(0, 2 * np.pi, 70)[:-1]; q = np.stack([np.sign(np.cos(t)) * np.abs(np.cos(t)) ** .7 * .10, np.sign(np.sin(t)) * np.abs(np.sin(t)) ** .7 * .12], 1); b.cord(tk.stitches(np.concatenate([q, q[:1]]), .001, .013, .009, .0016), ('#b0a68e', '#7a725e'), ink=.4)
+
+
+@model('brigandine_open', turn=-5)
+def brigandine_open(b):
+    """the shop's brigandine with its neck seen into: linen lining inside the back, a turned collar round it, instead of a black hole"""
+    import gear
+    was, gear.neck = gear.neck, lambda *a, **k: None
+    try: kit.MODELS['a_brigandine']['f'](b)
+    finally: gear.neck = was
+    a = np.linspace(0, 2 * np.pi, 41)[:-1]; E = lambda k, z=0: [(np.cos(q) * .033 * k, .110 + z + np.sin(q) * .019 * k) for q in a]; b.cloth(tk.sheet(A(E(1.0)), .024, .002, lambda x, z: -.010 * np.exp(-((z - .098) / .010) ** 2) + .0012 * np.sin(x * 420), .005, 4), ('#b3a07a', '#6e6046'), w=700, stain=.3)
+    b.dark(plate([(x, z - .0105) for x, z in E(.62)], .0008).place((0, .0262, 0), (1, 0, 0), (0, 0, 1), (0, 1, 0)), c=('#3a2c22', '#241a14'), shine=0); b.leather(tube([(x, .030 + .006 * (z > .110), z) for x, z in E(1.06)], .0052, 9, closed=True), ('#6a4a32', '#3e2a1a')); b.cord(tk.stitches(A(E(1.06) + E(1.06)[:1]), .0405, .006, .005, .0008), ('#c9b98c', '#8a7a58'), ink=.3)
 
 
 # everything the company can carry, seen from where the eye sits (for the inventory): far_<id>, lying a little propped up as in the approved picture
@@ -193,17 +251,17 @@ SEATS = (194, 548, 1052, 1406)
 def cloth(S, view, x):
     C = S.cam; g = lambda a, b: rise(a, b) * .8 + .002
     if view == 'far': q = tk.lay(C, [(x - 160, 540), (x + 160, 540), (x + 172, 812), (x - 172, 812)], 0.0)
-    else: q = rect(-.74, NEAR['cz'] + .34, .74, NEAR['cz'] + 1.25)
+    else: q = rect(-.74, NEAR['cz'] + .425, .74, NEAR['cz'] + 1.25)
     S.add(tk.sheet(tk.ragged(q, .02, .005, x), .019, .005, g, .02, 7, .005), 'cloth', '#a8a29a', '#77716a', (0, 620, .2, .06), shine=.02); mid = q.mean(0); P = q * .95 + mid * .05; S.add(tk.stitches(np.concatenate([P, P[:1]]), .0245, .014, .012, .0016, rise=g), 'straw', '#8c867c', '#5e5850', ink=.6)
 
 
 # id, stage px of its middle, metres wide, propped up toward us
 PLACES = {'bedroll': (396, 716, .50, 0), 'rl_field_kettle': (668, 706, .335, 0), 'whetstone': (936, 726, .42, -10), 'tools_3': (1206, 728, .36, -12), 'food': (172, 850, .19, -8), 'food_2': (172, 850, .23, -8), 'food_3': (172, 850, .26, -8), 'tools': (1428, 806, .17, -10),
-          'medicine_3': (800, 722, .40, -8), 'anvil': (520, 706, .34, 0), 'cull': (1078, 728, .33, -12), 'rl_wreckers_lantern': (1330, 716, .25, 0), 'satchel': (258, 726, .33, 0), 'r_wrath': (418, 772, .085, -12), 'r_iron': (468, 790, .085, -12), 'purse_open': (1470, 850, .20, 0), 'medicine': (1428, 800, .15, 0)}
+          'medicine_3': (800, 722, .40, -8), 'anvil': (520, 706, .34, 0), 'cull': (1078, 728, .33, -12), 'lamp': (1330, 704, .42, 0), 'satchel': (258, 726, .33, 0), 'r_wrath': (418, 772, .085, -12), 'r_iron': (468, 790, .085, -12), 'purse_open': (1470, 850, .20, 0), 'medicine': (1428, 800, .15, 0)}
 
 
 # the same, seen as one leans over the blanket: near_<id>
-OVER = {'near_medicine': (480, 420, .30, 0), 'near_fl_salts': (806, 420, .20, 0), 'near_splint': (1132, 420, .34, 0), 'near_purse_open': (150, 470, .25, 0), 'near_anvil': (1330, 640, .34, 0)}
+OVER = {'near_medicine': (480, 420, .30, 0), 'near_fl_salts': (806, 420, .20, 0), 'near_splint': (1132, 420, .34, 0), 'near_purse_open': (150, 470, .25, 0), 'near_socket': (800, 420, .078, 0), 'near_nothing': (800, 420, .26, 0), 'near_brigandine_open': (800, 420, .27, 0), 'near_anvil': (1330, 640, .34, 0)}
 
 
 def one(id):
@@ -221,7 +279,7 @@ def flat(job):
 
 def ring(part):
     name = part if part == 'lantern' else 'hearth_' + part; wide = .44 if part == 'lantern' else .84
-    J = dict(camera=FAR, light=dict(LIGHT, lamps=[[[0, .24, 4.02], '#ff9040', .75, .12, 2.2], [[0, 1.6, 3.4], '#ffb070', .9, .2, .5], [[0, 1.7, .3], '#ffd0a0', .30, .15, .3]])); c = tc.Cam(**FAR).stage(A(FIRE)); im, sh, w = shoot.quiet(shoot.shoot, J, name, dict(at=[float(c[0]), float(c[1])], y=0.0, m=wide, ground=['plain', '#8a7a66', None, [0, 0, 0]]), 2.4 * PX / 2)
+    J = dict(camera=FAR, light=dict(LIGHT, lamps=[[[0, .20, 4.00], '#ff8a38', 1.5, .10, 2.6], [[0, 1.6, 3.4], '#ffb070', .9, .2, .5], [[0, 1.7, .3], '#ffd0a0', .30, .15, .3]])); c = tc.Cam(**FAR).stage(A(FIRE)); im, sh, w = shoot.quiet(shoot.shoot, J, name, dict(at=[float(c[0]), float(c[1])], y=0.0, m=wide, ground=['plain', '#8a7a66', None, [0, 0, 0]]), 2.4 * PX / 2)
     save(im, name + '.webp', 92); Image.fromarray(sh, 'RGB').save(os.path.join(OUT, name + '_s.webp'), quality=88, method=5); print(part, w, flush=True); return name, dict({k: w[k] for k in ('o', 'w', 'so', 'sw')}, at=[round(float(v), 2) for v in c])
 
 
