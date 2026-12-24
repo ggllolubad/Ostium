@@ -66,10 +66,11 @@ static var _things := {}
 const SEEN := [
 	"barrow_boss", "barrow_hall", "barrow_mound", "barrow_tomb", "baths_boss", "baths_cistern", "baths_furnace", "baths_pool", "belfry",
 	"brine_grotto", "coast_boss", "coast_cliffs", "coast_cove", "coast_light", "crypt_stair", "crypt_vault", "fleet_boss", "fleet_deck",
-	"fleet_hold", "fleet_ice", "foundry_boss", "foundry_floor", "foundry_mould", "foundry_roof", "garden_boss", "hive_boss", "hive_spires",
-	"mire_bog", "mire_boss", "mire_drown", "mire_hut", "nave", "ossuary", "pits_boss", "pits_chapel", "pits_shaft",
-	"pits_vent", "pyre_boss", "pyre_crypt", "pyre_nave", "pyre_stake", "rime_glacier", "rime_hall", "silence_rift", "sky_gate",
-	"spire_boss", "spire_dome", "spire_orrery", "spire_stair", "stair", "throne"]
+	"fleet_hold", "fleet_ice", "foundry_boss", "foundry_floor", "foundry_mould", "foundry_roof", "garden_boss", "garden_grove", "garden_hedge",
+	"garden_walk", "hive_boss", "hive_comb", "hive_spires", "mire_bog", "mire_boss", "mire_drown", "mire_hut", "nave",
+	"ossuary", "pits_boss", "pits_chapel", "pits_shaft", "pits_vent", "pyre_boss", "pyre_crypt", "pyre_nave", "pyre_stake",
+	"rime_boss", "rime_crevasse", "rime_glacier", "rime_hall", "silence_rift", "silence_shrine", "sky_boss", "sky_choir", "sky_gate",
+	"sky_ruins", "sky_throne", "spire_boss", "spire_dome", "spire_orrery", "spire_stair", "spire_top", "stair", "throne"]
 
 # ================================================================== whether, and the way in
 static func on(r: String) -> bool:
@@ -849,7 +850,7 @@ func _loot_words() -> void:
 		var f := _facts(p)
 		var big: bool = a[1]
 		var y: float = a[0].y + ((86.0 if ruler else 118.0) if big else 48.0)
-		_gloom(Vector2(a[0].x, y + (44 if big else 30)), Vector2(400, 190) if big else Vector2(330, 140), 0.88)
+		_gloom(Vector2(a[0].x, y + (44 if big else 30)), Vector2(430, 200) if big else Vector2(350, 150), 0.96)
 		var nm := _say(f[0], Vector2(a[0].x, y), 26 if big else 20, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, ui.screen, 300.0)
 		var w := 284.0 if big else minf(226.0, 860.0 / maxf(1, ls.size()) - 12.0)
 		var said := String(f[1])
