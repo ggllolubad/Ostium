@@ -301,3 +301,12 @@ floor_spire_top	floor	B	1	two flat sheets
 floor_stair	floor	B+	2	-
 floor_throne	floor	B+	1	-
 floor_throne__drowned_king	floor	B+	2	-
+spoil_hearth_grandmother	ruler's thing	A-	3	knife's handle runs into nothing
+spoil_antlered_mother	ruler's thing	B+	3	snapped tine a clean cut
+spoil_shattered_god	ruler's thing	A-	2	little finger's break a straight cut
+spoil_hive_queen	ruler's thing	B+	3	puddles smooth jelly
+trophies_leaned_in	mockup	A-	1	candle leans, splashes on the cloth
+trophies_at_the_foot	mockup	B+	1	things not readable from afar
+trophies_over_door	mockup	B	1	upper row covers the painted words
+trophies_aumbry	mockup	B	1	hides the church, things hang in the air
+inventory_B_fire	mockup	B+	3	no answer for more than four spare things
