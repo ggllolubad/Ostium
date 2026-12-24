@@ -66,8 +66,19 @@ func _initialize() -> void:
 		hs.append({"run_index": i, "hp": Run.max_hp(h) - 5, "stress": 30, "resolve": 0, "discard": [], "draw": [], "hand": [], "exhaust": [], "deaths_door": false, "id": "h%d" % i})
 	Run.r.pending = []
 	Run.move_to(Run.next_nodes()[0])
+	var floor_was: bool = UiStyle.settings.get("spoils_floor", true)
+	UiStyle.settings["spoils_floor"] = false          # first the parchment sheets, which stay for a room without its floor
 	ui.after_fight({"outcome": "victory", "heroes": hs, "enemies": [], "belt": [], "round": 4, "log": []})
 	await _check(ui, "victory")
+	# then the same spoils on the floor of the room, whatever room it is (scripts/spoils_view.gd)
+	UiStyle.settings["spoils_floor"] = true
+	ui.show_reward()
+	if ui.spoils == null:
+		fails += 1
+		print("FAIL victory_floor    the floor of %s did not open" % SpoilsView.room_of(Run.node(Run.r.at)))
+	await _check(ui, "victory_floor")
+	UiStyle.settings["spoils_floor"] = floor_was
+	Run.r.pending = []
 	Run.r.outcome = "defeat"
 	ui.show_end()
 	await _check(ui, "end")
@@ -100,7 +111,7 @@ func _check(ui, name: String) -> void:
 	# the map is its own composition: a header strip above a wider chart sheet (rule at x 52 / 1548), with a caption
 	# under it; there only the chart's sides are checked, and the header strip is left to its own panel
 	safe = Rect2(52.0 + MARGIN, 100.0, 1548.0 - 52.0 - 2.0 * MARGIN, 900.0) if name == "map" else SAFE
-	if ui.stall != null:      # the merchant's table fills the stage: things may lie anywhere on it, but not over its edge
+	if ui.stall != null or ui.spoils != null:      # the merchant's table and the floor after a fight fill the stage: things may lie anywhere on it, but not over its edge
 		safe = Rect2(0, 0, 1600, 1000)
 	_walk(ui.screen, bad)
 	for b in bad:
