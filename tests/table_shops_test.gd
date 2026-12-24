@@ -324,6 +324,7 @@ func _do_chapter() -> void:
 func _before_scriptorium() -> void:
 	d.ostia = 100
 	d.doors = ["drowned"]
+	d.cleared = []
 	var ks: Array = Data.WORLDS.drowned.foes
 	d.codex.foes[ks[0]] = [2, 1]
 	d.codex.foes[ks[1]] = [4, 3]
