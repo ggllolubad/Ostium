@@ -21,7 +21,8 @@ func _initialize() -> void:
 	if OS.get_environment("SHOT_SIZE") != "":
 		var wh := OS.get_environment("SHOT_SIZE").split("x")
 		root.size = Vector2i(int(wh[0]), int(wh[1]))
-	if a.size() > 2 and a[1] == "stills":        # art/process/render/film.sh: the window's shape comes as a word, the cases in CASES
+	var film := a.size() > 2 and a[1] == "film"
+	if a.size() > 2 and a[1] in ["stills", "film"]:        # art/process/render/film.sh: the window's shape comes as a word, the cases in CASES
 		var w2 := String(a[2]).split("x")
 		root.size = Vector2i(int(w2[0]), int(w2[1]))
 		a = PackedStringArray([out]) + PackedStringArray(OS.get_environment("CASES").split(" "))
@@ -32,10 +33,30 @@ func _initialize() -> void:
 	UiStyle.settings["camp_view"] = true
 	if OS.get_environment("STILL") != "":
 		UiStyle.settings["ui_effects"] = "subtle"
+	if film:
+		await play(String(a[1]))
+		quit()
+		return
 	for c in a.slice(1):
 		if not c.begins_with("--"):
 			await shoot(c)
 	quit()
+
+## film.sh film: the fire burns, the eye leans over to the cards and back, the night is spent.
+func play(c: String) -> void:
+	var f := c.split(":")
+	await set_up(f[0], f[2] if f.size() > 2 else "")
+	Run.move_to(Run.next_nodes()[0])
+	Run.node(Run.r.at).type = "camp"
+	Run.r.resolving = Run.r.at
+	m.run_ui.show_field_camp()
+	await wait(4.5)
+	press("Hone")
+	await wait(2.2)
+	press("Back to the fire")
+	await wait(2.0)
+	press("Rest")
+	await wait(2.2)
 
 func set_up(world: String, party: String) -> void:
 	SaveIO.remove(Run.meta_path())
