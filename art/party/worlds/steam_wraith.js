@@ -55,7 +55,7 @@ function steamWraith() {
     relief(f, d, E.bbox(pts), [{ p: [S, lerp(S, El, 0.5), El], r: [ws[0] * 0.56, ws[0] * 0.5, ws[1] * 0.52], h: 1 }, { p: [El, lerp(El, W, 0.3), W], r: [ws[1] * 0.52, ws[1] * 0.62, ws[2] * 0.52], h: 1 }, { c: a(0.5, 0.35), rx: ws[0] * 0.85, ry: ws[0] * 0.26, a: Math.atan2(u[1], u[0]), h: ws[0] * 0.2, add: true }, { p: [a(0.18, -0.12), a(0.55, -0.2), a(0.86, -0.02)], r: [5, 6, 4], h: 0.9, add: true, k: -1 }, { p: [b(0.0, -0.05), b(0.36, 0.0), b(0.86, 0.06)], r: [4, 5, 4], h: 0.9, add: true, k: -1 }, { p: [b(0.1, -0.62), b(0.5, -0.5), b(0.96, -0.2)], r: [4, 4.4, 4], h: 0.9, add: true }, { c: add(El, mul(norm(add(u, v)), -ws[1] * 0.3)), rx: ws[1] * 0.26, ry: ws[1] * 0.26, h: ws[1] * 0.18, add: true }, { p: [b(0.6, 0.3), b(0.78, 0.36), b(0.97, 0.3)], r: [2.6, 3, 3], h: 1, add: true }], T5, { step: 2, soft: 8, th: [0.92, 0.72, 0.42, 0.16], hatch: 6, hw: 1.6, hl: 15, noise: 0.03 }); if (after) clipDraw(f, d, () => after(a, b));
     edges(f, pts, p => E.len(sub(p, S)) < r || E.len(sub(p, W)) < 7, 1.5, 3); }, [[bones[0], side(El, u, ws[1] * 0.6)], [bones[1], side(El, v, ws[1] * 0.6)]]); };
   armC(SF, EF, WF, [44, 30, 19], CF, ['upperarm_f', 'forearm_f'], 20);
-  f.bone('hand_f'); hand(f, WF, -0.95, 80, CF, { relief: {}, palm: false, flip: true, spread: 0.22, curls: [0.08, 0.14, 0.2, 0.3], cdir: 1, thumb: [-0.95, 0.1], sq: 0.84 });
+  f.bone('hand_f'); require('./kit_fist').openBack(f, WF, -0.95, 80, CF, { fade: 0.07, relief: {}, palm: false, flip: true, spread: 0.22, curls: [0.08, 0.14, 0.2, 0.3], cdir: 1, thumb: [-0.95, 0.1], sq: 0.84 });
   for (const [t, l] of [[0.35, 26], [0.7, 18]]) { f.bone('forearm_f'); run(add(lerp(EF, WF, t), [6, 9]), l, 2.4); }
 
   // ---- the trunk: a starved chest, turned to us; behind and below it gives way to steam
@@ -79,7 +79,7 @@ function steamWraith() {
   armC(SN, EN, WN, [54, 36, 22], C, ['upperarm_n', 'forearm_n'], 30, (a, b) => { split2(f, [a(0.62, 0.2), a(0.84, 0.1), b(0.06, 0.3), b(0.3, 0.2)], 3, { glowOp: 0.2, lipCol: '#ffffff' }); });
   f.bone('upperarm_n'); veil(f, [[[286, 316], [262, 296], [236, 296], [212, 280], [196, 246], [204, 210]], [[256, 356], [234, 338], [212, 332], [190, 304], [174, 262], [180, 220]]], T1, { n: 26, w: 8, wave: 6, fade: [0.35, 0.5] });
   f.bone('forearm_n'); run(add(lerp(EN, WN, 0.12), [2, 18]), 30, 3.2); run(add(lerp(EN, WN, 0.55), [0, 14]), 20, 2.6);
-  f.bone('hand_n'); require('./kit_fist').openPalm(f, add(WN, [3, 0]), -0.2, 88, C, { fade: 0.07, relief: {}, flip: true, spread: 0.2, curls: [0.34, 0.3, 0.26, 0.3], cdir: -1, thumb: [-0.9, 0.3], sq: 0.72 }); run([434, 384], 26, 2.8); run([472, 366], 18, 2.2);
+  f.bone('hand_n'); require('./kit_fist').openPalm(f, add(WN, [3, 0]), -0.2, 88, C, { fade: 0.07, relief: {}, flip: true, spread: 0.2, curls: [0.34, 0.3, 0.26, 0.3], cdir: -1, thumb: [-0.9, 0.3], sq: 0.84 }); run([434, 384], 26, 2.8); run([472, 366], 18, 2.2);
 
   // ---- the head: neck strained, face scalded, lids sealed, hair gone up in steam
   f.bone('head');

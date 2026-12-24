@@ -19,7 +19,7 @@ function build() {
   const ash = pal('#8a7452', { d: '#4d3f2d', dd: '#241d16', l: '#c0a878' }), I = C.steel;
   const PV = [264, 502], TO = [262, 474], N = [366, 336], SN = [312, 372], SF = [372, 380], HN = [286, 510], AN = [432, 660], HF = [252, 506], AF = [122, 730];
   const sB = [474, 712], sT = [520, 176], sa = Math.atan2(sT[1] - sB[1], sT[0] - sB[0]), at = y => lerp(sB, sT, (y - sB[1]) / (sT[1] - sB[1])), CF = at(366), CN = at(452);
-  const WN = add(CN, [-44, 2]), WF = add(CF, [-40, 6]), EN = B.ik(SN, WN, 104, 100, 1), EF = B.ik(SF, WF, 86, 84, 1), KN = B.ik(HN, AN, 152, 142, -1), KF = B.ik(HF, AF, 138, 134, -1);
+  const WN = add(CN, [-44, 2]), WF = add(CF, [-35, 22]), EN = B.ik(SN, WN, 104, 100, 1), EF = B.ik(SF, WF, 86, 84, 1), KN = B.ik(HN, AN, 152, 142, -1), KF = B.ik(HF, AF, 138, 134, -1);
   f.joint('pelvis', PV).joint('torso', TO, 'pelvis').joint('head', N, 'torso').joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n').joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f');
   f.joint('thigh_n', HN, 'pelvis').joint('shin_n', KN, 'thigh_n').joint('foot_n', AN, 'shin_n').joint('thigh_f', HF, 'pelvis').joint('shin_f', KF, 'thigh_f').joint('foot_f', AF, 'shin_f');
   f.joint('spade', WF, 'hand_f').joint('mattock', [282, 356], 'torso').joint('rope', [318, 340], 'torso').joint('sack', [214, 506], 'pelvis').joint('skirt', PV, 'pelvis');
