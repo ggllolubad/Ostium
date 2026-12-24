@@ -281,6 +281,7 @@ def flat(job):
 def ring(part):
     name = part if part == 'lantern' else 'hearth_' + part; wide = .44 if part == 'lantern' else 1.0
     J = dict(camera=FAR, light=dict(LIGHT, lamps=[[[0, .20, 4.00], '#ff8a38', 1.5, .10, 2.6], [[0, 1.6, 3.4], '#ffb070', .9, .2, .5], [[0, 1.7, .3], '#ffd0a0', .30, .15, .3]])); c = tc.Cam(**FAR).stage(A(FIRE)); im, sh, w = shoot.quiet(shoot.shoot, J, name, dict(at=[float(c[0]), float(c[1])], y=0.0, m=wide, ground=['plain', '#8a7a66', None, [0, 0, 0]]), 2.4 * PX / 2)
+    if part != 'lantern': im = np.array(im); nl, lb, st, _ = cv2.connectedComponentsWithStats((im[..., 3] > 8).astype(np.uint8)); im[np.isin(lb, [i for i in range(1, nl) if st[i, 4] < .02 * st[1:, 4].max()])] = 0      # the four crumbs have done their work
     save(im, name + '.webp', 92); Image.fromarray(sh, 'RGB').save(os.path.join(OUT, name + '_s.webp'), quality=88, method=5); print(part, w, flush=True); return name, dict({k: w[k] for k in ('o', 'w', 'so', 'sw')}, at=[round(float(v), 2) for v in c])
 
 
