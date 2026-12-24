@@ -102,22 +102,29 @@ func _build(title: String, sub: String, builds: Array, empty_text: String, histo
 	r.scroll_active = false
 	r.selection_enabled = false
 	r.custom_minimum_size = Vector2(SHEET.x - 190, 0)
+	r.size.x = SHEET.x - 190
 	r.mouse_filter = Control.MOUSE_FILTER_PASS
 	scroll.add_child(r)
 	if builds.is_empty():
 		_push(r, UiStyle.font_it, 19, UiStyle.BROWN, empty_text)
 	for i in builds.size():
 		_write_build(r, builds[i], i == 0 and history)
+	# a short list gets a short sheet: everything under the notes comes up to them
+	var h := clampf(r.get_content_height() + 14.0, 190.0, 430.0)
+	scroll.size.y = h
+	sheet.size.y = SHEET.y - (430.0 - h)
+	sheet.position.y = (size.y - sheet.size.y) / 2.0
+	var by := 652.0 - (430.0 - h)
 	# buttons, centred under the notes
 	if on_download.is_valid():
-		var dl := ShopPanel.make_button(download_label, Vector2(SHEET.x / 2 - 300, 652), Vector2(280, 58), _download, 24)
+		var dl := ShopPanel.make_button(download_label, Vector2(SHEET.x / 2 - 300, by), Vector2(280, 58), _download, 24)
 		UiStyle.red_button(dl)
 		sheet.add_child(dl)
-		var nn := ShopPanel.make_button("Not now", Vector2(SHEET.x / 2 + 20, 652), Vector2(280, 58), _close, 24)
+		var nn := ShopPanel.make_button("Not now", Vector2(SHEET.x / 2 + 20, by), Vector2(280, 58), _close, 24)
 		Ink.link(nn, true)
 		sheet.add_child(nn)
 	else:
-		var ok := ShopPanel.make_button("Got it" if not history else "Close", Vector2(SHEET.x / 2 - 140, 652), Vector2(280, 58), _close, 24)
+		var ok := ShopPanel.make_button("Got it" if not history else "Close", Vector2(SHEET.x / 2 - 140, by), Vector2(280, 58), _close, 24)
 		if history:
 			Ink.link(ok, true)
 		else:

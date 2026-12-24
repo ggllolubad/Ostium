@@ -12,8 +12,8 @@ const ANIM := [["normal", "Normal"], ["fast", "Fast"]]
 const CARD := [["slow", "Slow"], ["normal", "Normal"], ["fast", "Fast"]]
 
 ## Volume sliders (Cole, 2026-12-03): label and the buses each one sets. Voices go with sound effects.
-const VOLUMES := [["Everything", ["Master"]], ["Music", ["Music"]], ["Ambience", ["Ambience"]],
-	["Sound effects", ["SFX", "Voice"]], ["Interface", ["UI"]]]
+const VOLUMES := [["Everything", ["Master"], "all of it together"], ["Music", ["Music"], "the Abbey, the road and the fights"], ["Ambience", ["Ambience"], "wind, water, bells and fire"],
+	["Sound effects", ["SFX", "Voice"], "blows, spells and voices"], ["Interface", ["UI"], "cards, coins, paper and wax"]]
 
 static func anim_speed() -> float:
 	return 1.8 if String(UiStyle.settings.get("anim", "normal")) == "fast" else 1.0
@@ -108,9 +108,11 @@ func _exit_tree() -> void:
 ## The sheet has four pages (2026-12-10: it had outgrown one): Display, Sound, Game and Controls. The page shown is
 ## remembered while the game runs.
 const PAGES := [["display", "Display"], ["sound", "Sound"], ["game", "Game"], ["controls", "Controls"]]
-const SHEET_W := 640.0
-const COL := 44.0                 # left margin of a page's rows
+const SHEET_W := 760.0
+const COL := 56.0                 # left margin of a page's rows
 const ROW_W := SHEET_W - COL * 2  # a full-width row
+const OPT_X := 246.0              # where every row's choices begin, from COL, and how far apart they stand: On, Slow,
+const OPT_W := 100.0              # Normal, 60 and the rest line up down the whole sheet (review 2026-12-23)
 static var page := "display"
 static var capturing := false     # the Controls page is waiting for a key: no shortcut may fire meanwhile
 var _sheet: Panel
@@ -167,18 +169,21 @@ func _lay_sheet() -> void:
 	# the foot of every page: close, the save folder, and which build this is
 	var c := Button.new()
 	c.text = "Close"
-	c.position = Vector2(COL, 806)
-	c.size = Vector2(170, 44)
+	c.position = Vector2(SHEET_W / 2.0 - 120, 800)   # the one thing to press on every page, in the middle
+	c.size = Vector2(240, 48)
 	c.pressed.connect(queue_free)
 	sheet.add_child(c)
+	Ink.scroll(c)
+	c.add_theme_font_size_override("font_size", 21)
 	var sf := Button.new()
-	sf.text = "Open save folder"
+	sf.text = "Save folder"
 	sf.tooltip_text = "Your progress, current descent and settings:\n" + SaveIO.folder()
-	sf.position = Vector2(COL + 190, 800)
-	sf.size = Vector2(ROW_W - 190, 40)
+	sf.position = Vector2(COL, 806)
+	sf.size = Vector2(130, 38)
 	sf.pressed.connect(func(): OS.shell_open(SaveIO.folder()))
 	sf.visible = not Demo.web()   # in a browser the saves live in the browser's own storage
 	sheet.add_child(sf)
+	Ink.link(sf)
 	var ver := UiStyle.label(PatchNotes.version_line(), 15, UiStyle.font_it, UiStyle.BROWN)
 	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ver.position = Vector2(0, 856)
@@ -188,7 +193,7 @@ func _lay_sheet() -> void:
 	sheet.add_child(ver)
 
 ## A choice or tab button in the sheet's style; the chosen one is marked like a selected slip.
-func _slip(text: String, pos: Vector2, sz: Vector2, chosen: bool, fs := 17) -> Button:
+func _slip(text: String, pos: Vector2, sz: Vector2, chosen: bool, fs := 17, left := false) -> Button:
 	# written on the sheet, not boxed (2026-12-17): the chosen word in red ink with a pen stroke under it
 	var b := Button.new()
 	b.set_meta("ink", "choice")
@@ -196,6 +201,8 @@ func _slip(text: String, pos: Vector2, sz: Vector2, chosen: bool, fs := 17) -> B
 	b.position = pos
 	b.size = sz
 	b.clip_text = true
+	if left:
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for st in ["normal", "hover", "pressed", "disabled", "focus", "hover_pressed"]:
@@ -215,42 +222,49 @@ func _slip(text: String, pos: Vector2, sz: Vector2, chosen: bool, fs := 17) -> B
 		ln.default_color = Color(0.62, 0.14, 0.1, 0.95)
 		for j in 9:
 			var t := j / 8.0
-			ln.add_point(Vector2(sz.x / 2.0 - w / 2.0 + t * w, sz.y / 2.0 + (fs + 2) * 0.62 + sin(t * 5.0) * 1.2 - t * 1.4))
+			ln.add_point(Vector2((-3.0 if left else sz.x / 2.0 - w / 2.0) + t * w, sz.y / 2.0 + (fs + 2) * 0.62 + sin(t * 5.0) * 1.2 - t * 1.4))
 		b.add_child(ln)
 	return b
 
 func _head(text: String, y: float) -> float:
 	var r := UiStyle.label(text, 22, UiStyle.font_sc, UiStyle.INK)
+	r.add_theme_color_override("font_color", UiStyle.RED_D)
 	r.position = Vector2(COL, y)
 	r.size = Vector2(ROW_W, 30)
 	_sheet.add_child(r)
-	return y + 38.0
+	var ln := ColorRect.new()
+	ln.color = Color(UiStyle.INK, 0.35)
+	ln.position = Vector2(COL, y + 31)
+	ln.size = Vector2(ROW_W, 1)
+	ln.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sheet.add_child(ln)
+	return y + 42.0
 
 func _hint(text: String, y: float, lines := 1) -> float:
-	var h := UiStyle.label(text, 15, UiStyle.font_it, UiStyle.BROWN)
-	h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var h := UiStyle.label(text, 16, UiStyle.font_it, UiStyle.BROWN)
 	h.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	h.position = Vector2(COL, y)
-	h.size = Vector2(ROW_W, 22 * lines)
+	h.position = Vector2(COL + OPT_X, y)   # under the choices it speaks of
+	h.size = Vector2(ROW_W - OPT_X, 22 * lines)
 	_sheet.add_child(h)
 	return y + 22.0 * lines + 8.0
 
 ## A named row of choices: `opts` are [value, label]; the one equal to `now` is marked. `pick` gets the value chosen.
-func _choices(label: String, opts: Array, now, y: float, pick: Callable, tip := "") -> float:
-	var lw := 200.0
+func _choices(label: String, opts: Array, now, y: float, pick: Callable, tip := "", off := false) -> float:
 	var rl := UiStyle.label(label, 20, UiStyle.font_sc, UiStyle.INK)
 	rl.position = Vector2(COL, y + 8)
-	rl.size = Vector2(lw, 30)
+	rl.size = Vector2(OPT_X - 6, 30)
 	rl.tooltip_text = tip
 	rl.mouse_filter = Control.MOUSE_FILTER_STOP if tip != "" else Control.MOUSE_FILTER_IGNORE
 	_sheet.add_child(rl)
-	var bw: float = (ROW_W - lw - 6.0 * (opts.size() - 1)) / opts.size()
+	var per := 4
 	for i in opts.size():
 		var o: Array = opts[i]
-		var ob := _slip(String(o[1]), Vector2(COL + lw + i * (bw + 6.0), y), Vector2(bw, 42), typeof(o[0]) == typeof(now) and o[0] == now)
+		var ob := _slip(String(o[1]), Vector2(COL + OPT_X + (i % per) * OPT_W, y + int(i / per) * 42.0), Vector2(OPT_W - 4, 42), typeof(o[0]) == typeof(now) and o[0] == now, 17, true)
 		ob.tooltip_text = tip
+		ob.disabled = off
 		var val = o[0]
 		ob.pressed.connect(func(): pick.call(val))
+	y += maxf(0.0, ceil(opts.size() / float(per)) - 1.0) * 42.0
 	return y + 50.0
 
 ## A switch, set out like the rows of choices: its name at the left, On and Off at the right, the one that holds in red.
@@ -259,9 +273,8 @@ func _switch(text: String, tip: String, on: bool, y: float, flip: Callable) -> B
 	var b := _slip(text, Vector2(COL, y), Vector2(ROW_W, 42), false, 18)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.add_theme_font_override("font", UiStyle.font_sc)
-	var bw := (ROW_W - 200.0 - 6.0) / 2.0
 	for i in 2:
-		var word := _slip(["On", "Off"][i], Vector2(COL + 200.0 + i * (bw + 6.0), y), Vector2(bw, 42), on == (i == 0))
+		var word := _slip(["On", "Off"][i], Vector2(COL + OPT_X + i * OPT_W, y), Vector2(OPT_W - 4, 42), on == (i == 0), 17, true)
 		word.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.draw.connect(func(): word.modulate.a = 0.4 if b.disabled else 1.0)
 	b.tooltip_text = tip
@@ -277,37 +290,25 @@ func _put(key: String, val) -> void:
 func _page_display(y: float) -> float:
 	if Demo.web():   # in a browser the page's own fullscreen button does this
 		return _hint("Use the fullscreen button under the game on its itch.io page.", y)
-	y = _head("Window", y)
-	for m in MODES:
-		var b := _slip(m[1], Vector2(COL, y), Vector2(ROW_W, 48), display_mode() == m[0], 20)
-		var mode: String = m[0]
-		b.pressed.connect(func(): SettingsPanel.set_display(mode); _rebuild())
-		y += 54
+	y = _head("Screen", y)
+	y = _choices("Display mode", [["fullscreen", "Fullscreen"], ["windowed", "Windowed"]], display_mode(), y, func(v): SettingsPanel.set_display(v); _rebuild(),
+		"Fullscreen: borderless, at the screen's own resolution.")
 	var keys := "Cmd+Ctrl+F or Option+Enter" if OS.has_feature("macos") else "%s or Alt+Enter" % Keys.name_of("fullscreen")
-	y = _hint(keys + " switches at any time.", y)
+	y = _hint(keys + " switches at any time.", y - 4)
 	# window size: only matters when windowed
-	y = _head("Window size", y + 6)
 	var fits := sizes_that_fit()
 	var opts := [["max", "Maximised"]]
 	for z in fits:
 		opts.append([z, String(z).replace("x", " × ")])
 	var windowed := display_mode() == "windowed"
-	var cols := 3
-	var bw: float = (ROW_W - 6.0 * (cols - 1)) / cols
 	var now := window_size() if fits.has(window_size()) else "max"
-	for i in opts.size():
-		var o: Array = opts[i]
-		var ob := _slip(o[1], Vector2(COL + (i % cols) * (bw + 6.0), y + (i / cols) * 46.0), Vector2(bw, 40), windowed and o[0] == now)
-		ob.disabled = not windowed
-		var val: String = o[0]
-		ob.pressed.connect(func():
-			UiStyle.settings["win_size"] = val
-			UiStyle.save_settings()
-			SettingsPanel.apply_display()
-			_rebuild())
-	y += ceil(opts.size() / float(cols)) * 46.0 + 4.0
-	y = _hint("Sizes are for the windowed mode. The game fits itself to any window, so you can also drag its edge." if windowed else "Choose Windowed to pick a window size. Fullscreen uses the whole screen at its own resolution.", y, 2)
-	y = _head("Frames", y + 6)
+	y = _choices("Window size", opts, now if windowed else "", y + 4, func(v):
+		UiStyle.settings["win_size"] = v
+		UiStyle.save_settings()
+		SettingsPanel.apply_display()
+		_rebuild(), "", not windowed)
+	y = _hint("The game fits itself to any window, so you can also drag its edge." if windowed else "For the windowed mode. Fullscreen uses the whole screen at its own resolution.", y - 2, 2)
+	y = _head("Frames", y + 14)
 	y = _choices("V-sync", [[true, "On"], [false, "Off"]], vsync(), y, func(v): UiStyle.settings["vsync"] = v; UiStyle.save_settings(); SettingsPanel.apply_display(); _rebuild(),
 		"On: frames are shown in step with the screen, with no tearing. Off: frames are shown as soon as they are drawn.")
 	y = _choices("Frame limit", FPS_CAPS, fps_cap(), y, func(v): UiStyle.settings["fps_cap"] = v; UiStyle.save_settings(); SettingsPanel.apply_display(); _rebuild(),
@@ -317,12 +318,16 @@ func _page_display(y: float) -> float:
 # ------------------------------------------------------------------ Sound
 func _page_sound(y: float) -> float:
 	# one slider per kind, applied as it moves, saved when let go
-	y += 6
+	y = _head("How loud", y) + 8.0
 	for row in VOLUMES:
 		var vl := UiStyle.label(row[0], 20, UiStyle.font_sc, UiStyle.INK)
 		vl.position = Vector2(COL, y)
-		vl.size = Vector2(190, 30)
+		vl.size = Vector2(OPT_X - 6, 30)
 		_sheet.add_child(vl)
+		var wl := UiStyle.label(row[2], 16, UiStyle.font_it, UiStyle.BROWN)
+		wl.position = Vector2(COL, y + 28)
+		wl.size = Vector2(OPT_X + 80, 24)
+		_sheet.add_child(wl)
 		var buses: Array = row[1]
 		var s := HSlider.new()
 		s.name = "vol_" + String(buses[0])
@@ -330,11 +335,11 @@ func _page_sound(y: float) -> float:
 		s.max_value = 1.0
 		s.step = 0.01
 		s.value = Sfx.volume(buses[0])
-		s.position = Vector2(COL + 200, y + 4)
-		s.size = Vector2(ROW_W - 200 - 70, 26)
+		s.position = Vector2(COL + OPT_X, y + 2)
+		s.size = Vector2(ROW_W - OPT_X - 70, 26)
 		_style_slider(s)
-		var pct := UiStyle.label("%d%%" % roundi(s.value * 100), 17, UiStyle.font_sc, UiStyle.BROWN)
-		pct.position = Vector2(COL + ROW_W - 60, y + 2)
+		var pct := UiStyle.label("%d%%" % roundi(s.value * 100), 19, UiStyle.font_sc, UiStyle.BROWN)
+		pct.position = Vector2(COL + ROW_W - 54, y)
 		pct.size = Vector2(60, 28)
 		s.value_changed.connect(func(v: float):
 			for b in buses:
@@ -346,7 +351,7 @@ func _page_sound(y: float) -> float:
 				Sfx.play("ui.press"))   # a sample at the new level
 		_sheet.add_child(s)
 		_sheet.add_child(pct)
-		y += 50
+		y += 92
 	return y
 
 # ------------------------------------------------------------------ Game
@@ -377,7 +382,7 @@ func _page_game(y: float) -> float:
 		if fresh:
 			UiStyle.settings.erase("playtest_new")   # marked the first time the page is seen after the saints
 			UiStyle.save_settings()
-		var pt := _switch("Playtest: unlock everything", "Every calling unlocked and every world's door open, to try anything straight away. Saved with your settings; turn it off to play the unlocks normally. Your real progress is untouched.",
+		var pt := _switch("Unlock everything", "Every calling unlocked and every world's door open, to try anything straight away. Saved with your settings; turn it off to play the unlocks normally. Your real progress is untouched.",
 			Run.playtest_all(), y, func():
 				_put("playtest_all", not Run.playtest_all())
 				if not Run.guest:
@@ -396,33 +401,42 @@ func _page_game(y: float) -> float:
 # ------------------------------------------------------------------ Controls
 func _page_controls(y: float) -> float:
 	y = _head("Keys", y)
+	var rank := 0
 	for a in Keys.ACTIONS:
 		var id: String = a[0]
-		var nl := UiStyle.label(String(a[1]), 18, UiStyle.font_sc, UiStyle.INK)
-		nl.position = Vector2(COL, y + 6)
-		nl.size = Vector2(ROW_W - 190, 28)
-		_sheet.add_child(nl)
+		var seat := id.begins_with("hero_")   # the four ranks share a row, a key in each column
+		if not seat or rank == 0:
+			var nl := UiStyle.label("Hero in rank I to IV" if seat else String(a[1]), 19, UiStyle.font_sc, UiStyle.INK)
+			nl.position = Vector2(COL, y + 6)
+			nl.size = Vector2(OPT_X + (0.0 if seat else OPT_W) - 6, 28)
+			nl.clip_text = true
+			_sheet.add_child(nl)
 		var waiting := _capture == id
-		var kb := _slip("press a key" if waiting else Keys.name_of(id), Vector2(COL + ROW_W - 180, y), Vector2(180, 36), waiting, 16)
+		var at := Vector2(COL + OPT_X + (rank * OPT_W if seat else OPT_W), y)
+		var kb := _slip("press a key" if waiting else Keys.name_of(id), at, Vector2(OPT_W - 4 if seat else OPT_W * 2, 38), waiting, 17, true)
 		kb.name = "key_" + id
-		kb.tooltip_text = "Click, then press the new key. Esc leaves it as it is."
+		kb.tooltip_text = String(a[1]) + "\nClick, then press the new key. Esc leaves it as it is."
 		kb.pressed.connect(func():
 			_capture = id
 			SettingsPanel.capturing = true
 			_note = ""
 			_rebuild())
-		y += 40
-	var rs := _slip("Reset keys", Vector2(COL + ROW_W - 180, y + 2), Vector2(180, 34), false, 15)
+		if seat:
+			rank += 1
+			if rank < 4:
+				continue
+		y += 44
+	var rs := _slip("Reset keys", Vector2(COL + OPT_X + OPT_W, y + 2), Vector2(160, 34), false, 17, true)
 	rs.pressed.connect(func(): Keys.reset(); _note = "Every key is back where it started."; _rebuild())
-	var note := UiStyle.label(_note if _note != "" else "Esc, Enter and %s keep their jobs." % ("Cmd+Z" if OS.has_feature("macos") else "Ctrl+Z"), 15, UiStyle.font_it, UiStyle.BROWN)
+	var note := UiStyle.label(_note if _note != "" else "Esc, Enter and %s keep their jobs." % ("Cmd+Z" if OS.has_feature("macos") else "Ctrl+Z"), 16, UiStyle.font_it, UiStyle.BROWN)
 	note.position = Vector2(COL, y + 8)
-	note.size = Vector2(ROW_W - 190, 22)
+	note.size = Vector2(OPT_X + OPT_W - 10, 22)
 	note.clip_text = true
 	_sheet.add_child(note)
-	y += 48
+	y += 60
 	y = _head("Controller", y)
 	y = _choices("Pointer speed", [["slow", "Slow"], ["normal", "Normal"], ["fast", "Fast"]], String(UiStyle.settings.get("pad_speed", "normal")), y, func(v): _put("pad_speed", v))
-	y = _hint("The left stick moves the pointer. A clicks, X is the right click, B and Start are Esc, Y plays the Ordo, the shoulder buttons step from hand to hand, and the right stick scrolls.", y, 3)
+	y = _hint("The left stick moves the pointer. A clicks, X is the right click, B and Start are Esc, Y plays the Ordo, the shoulder buttons step from hand to hand, and the right stick scrolls.", y, 4)
 	return y
 
 ## The Controls page is waiting for a key: the next key pressed becomes the shortcut's key (Esc leaves it).

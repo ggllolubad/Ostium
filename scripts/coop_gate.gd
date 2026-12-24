@@ -59,8 +59,8 @@ func _build() -> void:
 	ip_e = _field(Vector2(630, 352), Vector2(300, 42), "e.g. 192.168.1.20", String(UiStyle.settings.get("coop_ip", "")))
 	knock_b = _button("Knock at the gate", Vector2(630, 430), Vector2(300, 56), _knock)
 	status_l = _lbl("", Vector2(60, 514), Vector2(940, 28), 17, UiStyle.font_it, UiStyle.RED_D, true)
-	_lbl("Port %d. On one network, the address is enough. Over the internet, share a VPN such as Tailscale, or forward the port on the host's router." % Coop.PORT,
-		Vector2(80, 548), Vector2(900, 46), 15, UiStyle.font_it, UiStyle.BROWN, true)
+	_lbl("Port %d. On one network, the address is enough.\nOver the internet, share a VPN such as Tailscale, or forward the port on the host's router." % Coop.PORT,
+		Vector2(130, 540), Vector2(800, 50), 18, UiStyle.font_it, UiStyle.BROWN, true)
 	_button("Close", Vector2(430, 604), Vector2(200, 46), _close)
 	coop.status.connect(_on_status)
 

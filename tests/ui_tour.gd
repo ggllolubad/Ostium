@@ -166,6 +166,10 @@ func _buttons() -> void:
 				b.position = Vector2(60 + i * 240, 72 + r * 70)
 				b.size = Vector2(210, 44)
 				b.set_meta("ink", "none")
+				if kind != "tag":   # as the shops letter them (shop_panel.gd): cream on iron and slate
+					for fc in ["font_color", "font_hover_color", "font_pressed_color"]:
+						b.add_theme_color_override(fc, Color("eadfc6"))
+					b.add_theme_color_override("font_disabled_color", Color("968f83"))
 				for st in ["normal", "hover", "pressed", "disabled"]:
 					var suf: String = {"normal": "", "hover": "_hover", "pressed": "_down", "disabled": "_off"}[st]
 					b.add_theme_stylebox_override(st, InkBox.strip(kind, suf))
@@ -347,6 +351,11 @@ func _to_run() -> void:
 	Run.r.heroes[0].hp = int(Run.max_hp(Run.r.heroes[0]) * 0.6)
 	Run.r.heroes[2].stress = 45
 	Run.r.supplies.tools = 2
+	Run.r.heroes[0].gear.weapon = {"id": "w_templar_hammer", "runes": []}   # gear on two of the three, so its places are seen full and empty
+	Run.r.heroes[0].gear.armor = {"id": "a_brigandine", "runes": ["r_ward"]}
+	Run.r.heroes[1].gear.weapon = {"id": "w_notched_rapier", "runes": []}
+	for h in Run.r.heroes:
+		h.hp = mini(int(h.hp), Run.max_hp(h))
 
 func _prepare() -> void:
 	m.hub.visible = false
@@ -424,9 +433,12 @@ func _end() -> void:
 			cards.append(id)
 		if cards.size() == 14:
 			break
-	ui.show_unlocks(cards, {}, 0)
+	var why := {}   # as a real descent leaves it: what was done to earn each
+	for id in cards:
+		why[id] = String(Unlocks.tasks().get(Unlocks.base_id(id), {}).get("text", ""))
+	ui.show_unlocks(cards, why, 0)
 	await _shot("unlock", 1.6)
-	ui.show_unlock_summary(cards, {})
+	ui.show_unlock_summary(cards, why)
 	await _shot("unlock_all", 1.6)
 	Run.r = {}
 
