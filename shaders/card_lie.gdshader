@@ -22,7 +22,7 @@ void vertex() {
 void fragment() {
 	vec4 c = texture(TEXTURE, UV);
 	vec2 tilt = bent.rg * 2.0 - 1.0;
-	vec3 L = mapped ? texture(map, (at - map_rect.xy) / map_rect.zw).rgb : plain;
+	vec3 L = mapped ? texture(map, (at - map_rect.xy) / map_rect.zw).rgb : plain * bent.a;
 	float g = dot(L, vec3(0.333));
 	// paper takes the colour of the light twice: off the lamp and off the ground beside it
 	L = mix(vec3(g), L, 1.2);

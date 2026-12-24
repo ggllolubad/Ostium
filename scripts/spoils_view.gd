@@ -207,7 +207,6 @@ func _fall_in() -> void:
 	if img == null or img.is_empty():
 		_arrive()
 		return
-	img.generate_mipmaps()
 	fall = SpoilsFall.new()
 	fall.shot = ImageTexture.create_from_image(img)
 	fall.shot_rect = Stage.window_in(self)
@@ -465,6 +464,9 @@ func _company() -> void:
 		o.size = Vector2(110, 132)
 		o.position = Vector2(x, 874)
 		o.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var fm := ShaderMaterial.new()
+		fm.shader = load("res://shaders/foot_fade.gdshader")
+		o.material = fm
 		o.set_meta("no_flair", true)
 		o.modulate = Color(0.30, 0.28, 0.28) if h.dead else Color(0.66, 0.64, 0.64)
 		foot.add_child(o)
@@ -583,7 +585,7 @@ func _offer(p: Dictionary) -> void:
 		var c := CardLie.new()
 		lying.add_child(c)
 		var still := TableView.still_eye()
-		c.lay(ui.main, cid, {"cam": cam, "at": _spot(at if still else from) + Vector3(0, 0.002, 0), "yaw": yaw, "w": CARD_W * k if still else PACK_W, "light": light, "seed": hash(cid) + i})
+		c.lay(ui.main, cid, {"cam": cam, "at": _spot(at if still else from) + Vector3(0, 0.002, 0), "yaw": yaw, "w": CARD_W * k if still else PACK_W, "light": light, "seed": hash(cid) + i, "late": 0 if still else 2 + i * 2})
 		if not still:
 			c.go(_spot(at) + Vector3(0, 0.002, 0), yaw, CARD_W * k, 0.42, true, 0.07 * i)
 		cards.append(c)
@@ -866,6 +868,7 @@ func _press_on() -> void:
 		any = true
 	Run.save()
 	if any and not TableView.still_eye() and not ui._lock():
+		ui.screen.create_tween().tween_property(ui.screen, "modulate:a", 0.0, 0.25)
 		# a breath, so that what is packed is seen to be packed
 		for b in ui.screen.find_children("*", "Button", true, false):
 			b.disabled = true

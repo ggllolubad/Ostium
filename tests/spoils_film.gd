@@ -109,8 +109,11 @@ func ending(c: Array) -> void:
 		s.heroes[i].stress = worn[i][1]
 		s.heroes[i]["was_dd"] = worn[i][2]
 	s.outcome = "victory"
+	tip.visible = false          # a real pointer is not in the fight's last picture
 	ui.after_fight(s)
-	await wait(3.2)
+	await wait(1.0)
+	tip.visible = film
+	await wait(2.2)
 	await snap(c[0] + "_1")
 	var first := true
 	while ui.spoils != null and not Run.r.pending.is_empty() and ["card", "talent"].has(String(Run.r.pending[0].kind)):
