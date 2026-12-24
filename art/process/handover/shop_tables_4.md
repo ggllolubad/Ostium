@@ -18,5 +18,5 @@ How a table is built: shop_tables.md and art/abbey_mock/ink3/TABLES.md. Begun by
 - Veins as tubes get black lines however they are grouped: they are stains in the skin, the sinews are the skin itself raised.
 - `table_infirmarium.py` lets the retort and the chalice stand nearly upright (`lean` 5): from over the table one sees their shoulders; leaned back they looked like front views.
 ## State
-Reviewer, 13:14: **B+, passes** ("the best middle of all the tables"). Six of the seven touch-ups made since (arms, board, signs, instruments, retort, two-line caption). Gate and co-op passed; four window shapes, both renderers looked at.
+Reviewer, 13:14: **B+, passes** ("the best middle of all the tables"); 14:19, after six of the seven touch-ups: B+, nothing worse. Left, small: the line across each wrist could die half way; the stress number a size larger. Gate and co-op passed; four window shapes, both renderers looked at.
 Open: the hover note is the pale parchment one of every table; the reviewer wants the fight's dark note, above the thing. That is one change in table_view.gd for all shops, not made here.
