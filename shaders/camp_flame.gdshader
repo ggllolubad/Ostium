@@ -16,7 +16,7 @@ float n2(vec2 p) {
 	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y) * 2.0 - 1.0;
 }
 // how deep p lies inside one tongue: 1 at its heart, 0 at its edge
-float tongue(vec2 p, float x0, float h, float w, float s, float t) {
+float tongue(vec2 p, float x0, float h, float w, float s, float t, inout float outer, float best) {
 	h *= (0.86 + 0.14 * n2(vec2(t * 1.9 + s * 7.0, s))) * mix(0.42, 1.0, power);
 	float v = p.y / h;
 	if (v < -0.12 || v > 1.35) { return -1.0; }
@@ -24,24 +24,26 @@ float tongue(vec2 p, float x0, float h, float w, float s, float t) {
 	float cx = x0 * (1.0 - 0.45 * u) + w * (1.25 * u * sin(u * 4.4 + s * 3.1 - t * 5.2) + 0.55 * u * n2(vec2(p.y * 9.0 - t * 4.6, s * 3.0)));
 	float r = w * 1.05 * pow(u + 0.05, 0.42) * pow(max(1.0 - u, 0.0), 0.82) * 1.75;
 	r *= 1.0 + 0.24 * n2(vec2(p.y * 17.0 - t * 8.0, s + 4.0)) + 0.10 * n2(vec2(p.y * 46.0 - t * 15.0, s + 9.0));
-	return (r - abs(p.x - cx)) / max(w, 0.001) - 0.06 - smoothstep(0.90, 1.12, v);
+	float d = (r - abs(p.x - cx)) / max(w, 0.001) - 0.06 - smoothstep(0.90, 1.12, v);
+	if (d > best) { outer = (p.x - cx) * (x0 < 0.0 ? -1.0 : 1.0) / max(w, 0.001); }
+	return d;
 }
 void fragment() {
 	vec2 p = vec2((UV.x - 0.5) * 0.92, 1.0 - UV.y) * 0.80;     // metres, nearly: the tallest tongue is .5
 	float t = clock * mix(1.0, 0.22, calm) + seed;
-	float d = -1.0;
+	float d = -1.0, outer = 0.0;          // outer: above 0 on the side turned away from the fire's middle
 	if (front < 0.5) {
-		d = max(d, tongue(p, 0.01, 0.52, 0.056, 1.0, t));
-		d = max(d, tongue(p, -0.105, 0.38, 0.050, 2.4, t));
-		d = max(d, tongue(p, 0.115, 0.43, 0.050, 4.1, t));
-		d = max(d, tongue(p, 0.055, 0.30, 0.044, 5.5, t));
-		d = max(d, tongue(p, -0.050, 0.29, 0.044, 7.2, t));
-		d = max(d, tongue(p, -0.175, 0.20, 0.036, 9.1, t));
-		d = max(d, tongue(p, 0.185, 0.21, 0.036, 0.3, t));
+		d = max(d, tongue(p, 0.01, 0.52, 0.056, 1.0, t, outer, d));
+		d = max(d, tongue(p, -0.105, 0.38, 0.050, 2.4, t, outer, d));
+		d = max(d, tongue(p, 0.115, 0.43, 0.050, 4.1, t, outer, d));
+		d = max(d, tongue(p, 0.055, 0.30, 0.044, 5.5, t, outer, d));
+		d = max(d, tongue(p, -0.050, 0.29, 0.044, 7.2, t, outer, d));
+		d = max(d, tongue(p, -0.175, 0.20, 0.036, 9.1, t, outer, d));
+		d = max(d, tongue(p, 0.185, 0.21, 0.036, 0.3, t, outer, d));
 	} else {
-		d = max(d, tongue(p, -0.075, 0.155, 0.034, 3.3, t));
-		d = max(d, tongue(p, 0.030, 0.20, 0.036, 6.1, t));
-		d = max(d, tongue(p, 0.125, 0.135, 0.030, 8.7, t));
+		d = max(d, tongue(p, -0.075, 0.155, 0.034, 3.3, t, outer, d));
+		d = max(d, tongue(p, 0.030, 0.20, 0.036, 6.1, t, outer, d));
+		d = max(d, tongue(p, 0.125, 0.135, 0.030, 8.7, t, outer, d));
 	}
 	float aa = max(fwidth(d), 0.02) * 1.2;
 	// heat: from the edge inward, and less of it the higher up
@@ -57,7 +59,8 @@ void fragment() {
 	c = mix(c, vec3(1.0, 0.985, 0.90), smoothstep(-a2, a2, heat - 0.76));
 	// the pen's edge: at the tips, where a flame is thin and red; its foot melts into the glow of the logs
 	float ink = smoothstep(0.30, 0.75, up + 0.10 * n2(p * 14.0 + t));
-	c = mix(mix(vec3(0.74, 0.20, 0.04), vec3(0.26, 0.045, 0.014), ink), c, smoothstep(0.03, 0.03 + aa + 0.025, d + 0.03 * n2(p * 90.0)));
+	float line = mix(smoothstep(0.05, 0.45, n2(vec2(p.y * 15.0 - t * 4.0, p.x * 9.0 + seed))), 1.0, smoothstep(-0.25, 0.20, outer));      // broken on the inner side, whole on the outer
+	c = mix(mix(vec3(0.74, 0.20, 0.04), vec3(0.26, 0.045, 0.014), ink), c, max(1.0 - line, smoothstep(0.03, 0.03 + aa + 0.025, d + 0.03 * n2(p * 90.0))));
 	c = mix(vec3(0.90, 0.30, 0.05), c, smoothstep(0.01, 0.15, p.y));       // out of the embers
 	float a = smoothstep(-aa * 0.5, aa * 0.5, d);
 	a *= smoothstep(0.0, 0.05, p.y);
