@@ -7,6 +7,7 @@
 //   each lies over the rump of the one outside it. Shade grows toward the foot and the left. Built facing right.
 // Layers: fur packed in the dark, bone spokes, rim, second ring, grave goods, third ring, knot, heads round the knot, floor things, bucks.
 'use strict';
+const H5 = require('./kit_hand5');
 const B = require('./kit_barrowC');
 const { rat } = require('./crypt_rats');
 const { C, G, W3, E, INK, F2, F3, pal, clip, split, side, rnd, form, fo } = B;
@@ -41,7 +42,11 @@ function draw(f) {
     rat(f, 1, { bone, c, sp, w, head: Object.assign({}, P.head, { s: 100 * rnd(f, 0.92, 1.06), a: P.head.a + rnd(f, -0.16, 0.16), open: o.dead ? 0.3 : P.head.open * rnd(f, 0.7, 1.2), ear: P.head.ear + rnd(f, -0.25, 0.25) }), hind: J(P.hind), hindF: P.hindF, fore: J(P.fore), foreF: P.foreF, tail: null, hackle: P.hackle, hw: rnd(f, 84, 98), glint: o.dead ? '#3f4640' : '#dfe6b8', belly: '#6b6a5c', mange: !o.dead && f.r() < 0.45 ? [[rnd(f, 0.8, 2.6), rnd(f, -0.3, 0.4), rnd(f, 9, 17)]] : null });
     if (o.dead) { B.mould(f, [rnd(f, -90, -30), rnd(f, -50, -10)], rnd(f, 26, 40), rnd(f, 16, 26), { k: 1.9 }); if (f.r() < 0.5) B.mould(f, [40, -14], 18, 14, { k: 1.6 }); }
     if (o.rime) { const top = sp.slice(0, 4).map((q, i) => [q[0], q[1] - w[i] * 0.5]); B.rime(f, o.rime > 1 ? top.slice(0, 3) : top.slice(1), 9.5); }
-    if (o.ice) B.ice(f, [[-110, 84, 30, 7], [96, 84, 24, 6]]); if (o.bubo) B.bubo(f, [54, 24], 27, 17, 0.5, C.skin, { c: '#7f7a5e', d: '#474636', veins: 5, sores: false, inkW: 1.5, inkHeavy: 3 }); if (o.more) o.more(); });
+    if (o.ice) B.ice(f, [[-110, 84, 30, 7], [96, 84, 24, 6]]); if (o.bubo) { const bb = () => B.bubo(f, [54, 24], 27, 17, 0.5, C.skin, { c: '#7f7a5e', d: '#474636', veins: 5, sores: false, inkW: 1.5, inkHeavy: 3 });
+      // on the two large ones in front a whole round boil read as an eye: there it has burst and scabbed over, a ragged bald patch
+      if (o.bubo !== 'burst') bb(); else H5.re(f, bb, () => { const c = [50, 22], p = (l) => l.map(v => add(c, v)); f.flat(p([[-26, 9], [-15, -4], [-3, -3], [8, -12], [25, -11], [30, -3], [14, 3], [8, 11], [-9, 9], [-17, 16]]), '#5e4a42', { op: 0.9 }); f.flat(p([[-19, 7], [-8, 0], [7, -6], [22, -8], [10, 0], [-4, 6]]), '#6e3d38', { op: 0.85 });
+        f.flat(p([[-20, 8], [-9, 0, 1], [-4, 2], [4, -5, 1], [9, -4], [15, -10], [20, -5], [11, 1, 1], [3, 1], [-3, 8, 1], [-11, 6]]), '#3a2a22', { stroke: INK, sw: 1 }); f.stroke(p([[-12, 3], [0, -1], [12, -6]]), 1.6, '#7d6248', { op: 0.7 });
+        }); } if (o.more) o.more(); });
   // a rat coming straight at us: the wedge of its head foreshortened, both eyes, both hands, the body gone behind
   const face = (bone, p, a, s, c, o = {}) => set1(bone, p, a, s, false, () => { const op = o.open ?? 0.6, pk = '#a8796c', j = v => v + rnd(f, -3, 3), E2 = q => q.map(z => [z[0] + (o.turn || 0) * (z[1] > 0 ? z[1] * 0.35 : 0), z[1]].concat(z[2] || []));
     const bd = [[-112, 20], [-122, -40], [-90, -104], [-30, -132], [40, -130], [96, -98], [120, -36], [108, 26], [60, 64], [-60, 66]].map(z => [j(z[0]), j(z[1])]); f.flat(bd.map(q => add(q, [-8, 14])), '#0a0c0d', { op: 0.5 }); form(f, bd, { fill: c.c, shadow: c.d, light: c.l, shade: 0.24, maxShade: 22, inkW: 1.6, inkHeavy: 3.4, hatch: false, k: 0.8 }, () => { const up = [f.L[0] > 0 ? -60 : 60, 20]; FL([[up[0] * 2.4, -140], [up[0] * 0.6, -140], [up[0] * 0.4, 80], [up[0] * 2.4, 80]], c.dd, 0.5); });
@@ -109,7 +114,7 @@ function draw(f) {
   for (let i = 0; i < 26; i++) { const p = [rnd(f, 760, 1420), rnd(f, 1918, 1960)], r = rnd(f, 8, 14); f.flat(ell(add(p, [0, 5]), r, r * 0.46, 0, 10), INK); f.flat(ell(p, r, r * 0.46, 0, 10), i % 3 ? '#8b8a72' : '#a98f4c', { stroke: INK, sw: 1.6 }); f.line(ell(p, r * 0.6, r * 0.26, 0, 9).slice(4, 8), 1.6, '#dcd8b6', { op: 0.8 }); }
   // crawlers on the floor behind the bucks
   put('mound', [470, 1720], 0.02, 1.1, true, 4, dark(CO[0], 0.3)); put('mass_front', [1700, 1716], -0.02, 1.12, false, 1, dark(CO[4], 0.3)); put('mound', [210, 1700], -0.06, 1.0, true, 0, dark(CO[1], 0.2), { rime: 1 }); put('mass_front', [1950, 1690], 0.06, 1.0, false, 3, dark(CO[5], 0.15), { rime: 2 }); put('mound', [420, 1868], 0.02, 0.9, true, 1, dark(CO[4], 0.45)); put('mass_front', [1700, 1880], 0, 0.9, false, 4, dark(CO[2], 0.4)); put('mound', [860, 1880], 0, 0.86, true, 5, dark(CO[2], 0.5)); put('mass_front', [1420, 1890], 0, 0.86, false, 2, dark(CO[1], 0.5)); 
-  for (const i of [2, 3, 0, 1]) { const [x, y, s, m, a, n] = FR[i], b = 'front_' + (i + 1), g = m ? -1 : 1; f.bone(b); put(b, [x, y], m ? -a : a, s, !!m, n, CO[[3, 0, 1, 2][i]], { bubo: i < 2, rime: i < 2 ? 1 + i : 0 }); if (i > 1) { f.bone(b); B.mould(f, [x - g * 90, y - 60], 30, 20, { k: 1.8 }); } }
+  for (const i of [2, 3, 0, 1]) { const [x, y, s, m, a, n] = FR[i], b = 'front_' + (i + 1), g = m ? -1 : 1; f.bone(b); put(b, [x, y], m ? -a : a, s, !!m, n, CO[[3, 0, 1, 2][i]], { bubo: i < 2 && 'burst', rime: i < 2 ? 1 + i : 0 }); if (i > 1) { f.bone(b); B.mould(f, [x - g * 90, y - 60], 30, 20, { k: 1.8 }); } }
   // plague fleas: a dust that hangs about the front
   f.bone('mass_front'); for (let i = 0; i < 90; i++) { const p = [rnd(f, 1460, 2100), rnd(f, 1480, 1880)], r = rnd(f, 1.6, 3.6); f.flat(ell(p, r * 1.3, r, rnd(f, 0, 3), 6), '#14100e', { op: 0.85 }); }
 }

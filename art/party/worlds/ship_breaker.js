@@ -6,6 +6,7 @@
 //   He was prising copper off a hull when it was struck: sheathing and bolts have run and set round both forearms and into the shoulder.
 //   Behind to front: sack of torn copper with the bow saw, far arm and bar, legs, smock, apron, belt of hooks, coil, head, knee, near arm.
 'use strict';
+const H5 = require('./kit_hand5');
 const C = require('./kit_coast2');
 const { E, INK, T, sk5, dim, tint, cap, egg, ridge, cut, folds, solid, clipDraw, man, burn, weld, stiff, part, drips, crust, kelp, rnd, strap, belt, rivet, knitcap } = C;
 const { add, sub, mul, lerp, rot, mix, ell, norm, frame, Fig } = E;
@@ -42,10 +43,12 @@ function breaker() {
 
   // the near arm: a bare forearm out of a sleeve that is set into the smock and bends (blind review, 2026-12-23)
   function armN(t) { f.bone('forearm_n'); solid(f, [cap([J.EN, lerp(J.EN, J.WN, 0.4), J.WN], [52, 56, 36]), ridge([lerp(J.EN, J.WN, 0.1), lerp(J.EN, J.WN, 0.42), lerp(J.EN, J.WN, 0.9)], [16, 22, 10], 0.7)], t, { step: 4, pen: 1.7, soft: 14, open: p => E.len(sub(p, J.WN)) < 24 });
-    const e = lerp(J.EN, J.WN, 0.16); require('./kit_poseA').setIn(f, add(J.SN, [2, 18]), J.EN, e, [60, 59, 56, 50, 48], SM, ['upperarm_n', 'forearm_n'], { slack: 0, step: 4, pen: 1.7, tex: ['weave', 0.4], lap: 36 }); f.bone('forearm_n'); require('./kit_fleet2').cuff(f, e, norm(sub(J.WN, J.EN)), 54, 30, SM, { tex: ['weave', 0.3], pen: 1.7, step: 3.6 }); }
+    const e = lerp(J.EN, J.WN, 0.16); H5.re(f, () => require('./kit_poseA').setIn(f, add(J.SN, [2, 18]), J.EN, e, [60, 59, 56, 50, 48], SM, ['upperarm_n', 'forearm_n'], { slack: 0, step: 4, pen: 1.7, tex: ['weave', 0.4], lap: 36 }), () => require('./kit_poseA').setIn(f, add(J.SN, [8, 10]), J.EN, e, [54, 62, 57, 50, 48], [mix(SM[0], SM[1], 0.8), mix(SM[1], SM[2], 0.5), ...SM.slice(2)], ['upperarm_n', 'forearm_n'], { slack: 0, step: 4, pen: 1.7, tex: ['weave', 0.4], lap: 34 }));
+    // the timber's weight on it: its shadow, and the folds it presses out of the wool, running down to the elbow
+    f.bone('upperarm_n'); H5.re(f, () => 0, () => { f.stroke([[452, 402], [440, 372], [418, 356], [392, 358], [370, 372]], 20, SM[4], { op: 0.5 }); f.stroke([[454, 404], [441, 368], [416, 350], [388, 354]], 9, INK, { op: 0.45 }); for (const [l, w] of [[[[436, 370], [420, 408], [414, 452]], 9], [[[408, 360], [388, 402], [384, 448]], 9], [[[384, 366], [362, 408], [352, 452]], 8]]) { f.stroke(l, w, SM[4], { op: 0.5 }); f.stroke(l.map(p => add(p, [6, -2])), w * 0.6, SM[1], { op: 0.45 }); } }); f.bone('forearm_n'); require('./kit_fleet2').cuff(f, e, norm(sub(J.WN, J.EN)), 54, 30, SM, { tex: ['weave', 0.3], pen: 1.7, step: 3.6 }); }
   // his right hand shut round the timber: the palm behind, four fingers over its face from the far edge, the thumb across them
   function grip(W, t) { const pt = { c: t[2], l: t[0], d: t[3], dd: t[4] }; f.bone('hand_n'); const F = frame(gN, aK, 1); f.flat(F([[-66, 34], [0, 48], [66, 34], [60, -52], [-60, -52]]), INK, { op: 0.42 });
-    const up = Math.sin(aK) < 0 ? aK : aK + Math.PI; require('./kit_poseA').clasp(f, gN, up, lerp(J.EN, W, 0.98), 98, 27, pt, { wrist: 36 }); }
+    const up = Math.sin(aK) < 0 ? aK : aK + Math.PI; H5.re(f, () => require('./kit_poseA').clasp(f, gN, up, lerp(J.EN, W, 0.98), 98, 27, pt, { wrist: 36 }), () => H5.close(f, add(gN, [4, 4]), up, lerp(J.EN, W, 0.98), 88, { c: mix(t[2], t[3], 0.42), l: mix(t[0], t[1], 0.6), d: mix(t[3], t[4], 0.25), dd: t[4] }, { side: 'n', E: J.EN, wrist: 30, len: 0.04 })); }
   // strips of sheathing gone soft and set round the arm, a bolt through each
   function copperOn(b, A, Z, t, r, one) { f.bone(b); const d = norm(sub(Z, A)), n = [-d[1], d[0]], c = lerp(A, Z, t), q = (x, y) => add(c, add(mul(d, x), mul(n, y))), w = r * 0.62, o = [q(-w, -r), q(-w * 0.2, -r * 1.06), q(w * 0.9, -r * 0.94), q(w * 1.3, -r * 0.2), q(w * 1.05, r * 0.5), q(w * 1.2, r * 0.98), q(-w * 0.1, r * 1.05), q(-w * 0.8, r * 0.9), q(-w * 0.45, r * 0.3), q(-w * 0.8, -r * 0.4)], dd = f.part(o, { fill: CU[2], shadow: CU[4], light: CU[0], shade: 0.35, maxShade: 13, inkW: 2, inkHeavy: 4.4, hatch: false, cast: true });
     clipDraw(f, dd, () => { f.stroke([q(-w * 0.2, -r * 0.8), q(w * 0.4, -r * 0.3), q(w * 0.2, r * 0.3)], 9, CU[0], { op: 0.6 }); for (let i = 0; i < 9; i++) f.flat(ell(q(rnd(f, -w, w), rnd(f, -r, r)), rnd(f, 5, 14), rnd(f, 3, 7), f.r() * 3, 8), i % 3 ? '#5a8a7c' : '#1c1214', { op: 0.5 }); f.stroke([q(-w * 0.6, -r), q(-w * 0.3, 0), q(-w * 0.6, r)], 5, CU[4], { op: 0.7 }); });

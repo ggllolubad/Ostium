@@ -4,6 +4,7 @@
 // A length of fuse is tied on the wrist he eats with, and it is lit. What he has swallowed shows where the belly was once burst and sewn.
 // Bones and parents as before (keg in the near hand, belly on the torso, fuse on the far hand).
 'use strict';
+const H5 = require('./kit_hand5');
 const N = require('./kit_pits2');
 const { G, F3, K, E, B, INK, T, T2, V2, HOT, pal, cloth, clipDraw, digit, plate, split, side, SUL, add, sub, mul, lerp, rot, mix, ell, norm, smooth } = N;
 const GY = 1370;
@@ -106,8 +107,8 @@ function draw(f) {
   f.bone('upperarm_n'); for (const l of [[[470, 520], [500, 546], [540, 548]], [[462, 560], [488, 580], [520, 584]]]) f.stroke(l, 3.4, '#8a4a38', { op: 0.8 }); for (const [x, y, r] of [[430, 604, 9], [448, 620, 6.4], [424, 626, 5]]) N.blister(f, x, y, r);
   f.bone('forearm_n'); { const v = norm(sub(WN, EN)), n = [-v[1], v[0]], X = (t, b) => add(lerp(EN, WN, t), mul(n, b)); f.flat([X(0.62, -50), X(0.8, -42), X(1.04, -40), X(1.04, 40), X(0.86, 42), X(0.7, 54), X(0.74, 20), X(0.64, 0), X(0.72, -20)], '#1a1416', { op: 0.6 }); G.burnTree(f, X(0.3, -6), 0.5, 76, 5); for (let i = 0; i < 26; i++) { const p = X(0.2 + f.r() * 0.6, (f.r() - 0.5) * 70); f.line([p, add(p, [6, 7])], 1, '#2a1c18', { op: 0.6 }); }
     const w = [X(0.93, -40), X(0.95, 0), X(0.92, 40)]; f.line(w, 22, INK); f.line(w, 17, HD.c); f.line(w.map(q => add(q, [-4, -2])), 2.4, HD.l, { op: 0.7 }); }
-  f.bone('hand_n'); { const X = (x, y) => add([716, 826], rot([x, y], 0.16)), c = mix(S.c, '#1a1416', 0.34); for (const [y, l] of [[26, 0.86], [8, 1], [-11, 1.02], [-29, 0.92]]) digit(f, [X(34, y), X(34 + 30 * l, y - 6), X(34 + 52 * l, y - 16), X(34 + 58 * l, y - 36)], 25, 19, c, { nail: true });
-    plate(f, [X(-34, -34), X(0, -44), X(32, -42), X(52, -22), X(52, 20), X(32, 40), X(0, 42), X(-34, 34)], c, 0, 7, { shadow: S.dd, w0: 2, w1: 3, inside: () => { V2.plane(f, [X(-20, -22), X(20, -36), X(44, -26), X(28, -4), X(-14, 0)], S, 0.4); for (const y of [-20, 0, 20]) f.stroke([X(-10, y * 0.7), X(18, y), X(44, y)], 4, S.dd, { op: 0.6 }); } }); digit(f, [X(-12, -34), X(10, -62), X(36, -74), X(58, -72)], 28, 21, c, { nail: true }); }
+  f.bone('hand_n'); { const X = (x, y) => add([716, 826], rot([x, y], 0.16)), c = mix(S.c, '#1a1416', 0.52); for (const [y, l] of [[26, 0.86], [8, 1], [-11, 1.02], [-29, 0.92]]) digit(f, [X(34, y), X(34 + 30 * l, y - 6), X(34 + 52 * l, y - 16), X(34 + 58 * l, y - 36)], 25, 19, c, { nail: true });
+    plate(f, [X(-34, -34), X(0, -44), X(32, -42), X(52, -22), X(52, 20), X(32, 40), X(0, 42), X(-34, 34)], c, 0, 7, { shadow: S.dd, w0: 2, w1: 3, inside: () => { V2.plane(f, [X(-20, -22), X(20, -36), X(44, -26), X(28, -4), X(-14, 0)], S, 0.4); for (const y of [-20, 0, 20]) f.stroke([X(-10, y * 0.7), X(18, y), X(44, y)], 4, S.dd, { op: 0.6 }); } }); H5.re(f, () => digit(f, [X(-12, -34), X(10, -62), X(36, -74), X(58, -72)], 28, 21, c, { nail: true }), () => { require('./kit_foe3').fadeIn(f, X(-16, -22), X(2, -50), () => digit(f, [X(-20, -20), X(8, -58), X(36, -74), X(58, -72)], 33, 21, c, { nail: true })); f.stroke([X(-24, -10), X(-8, -24), X(6, -36)], 5, S.dd, { op: 0.35 }); for (let i = 0; i < 30; i++) f.flat(ell(X(-30 + f.r() * 116, -40 + f.r() * 78), 1.2 + f.r() * 2.6, 1 + f.r() * 2, f.r() * 3, 6), '#0d0b0d', { op: 0.75 }); }); }
 
   // ================= the far forearm over the breast, a fist of powder at his mouth, the fuse on the wrist
   { const c = pal('#5e4c44', { d: '#352a28', dd: '#171214', l: '#8c7668' }); f.bone('forearm_f'); clipDraw(f, 'M700 300L920 300L1040 480L1040 730L850 730L846 650L800 560L764 470Z', () => F3.limb2(f, SF, EF, WF, [128, 122, 92, 104, 66], SF_, ['forearm_f', 'forearm_f'], {}));

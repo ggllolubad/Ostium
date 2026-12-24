@@ -6,6 +6,7 @@
 // Behind to front: tail, far legs, barrel, beam, near hind with its haunch, blanket and pad, near fore with its shoulder, neck, head,
 // collar and hames, trace.
 'use strict';
+const H5 = require('./kit_hand5');
 const D = require('./kit_baths2');
 const { V, SK, vapour, raw, K, KI, E, INK, pal, clip, plane, seeded, hatch, open, flesh, cloth, leather, tube, torn, split, side } = D;
 const { add, sub, mul, lerp, rot, mix, lp, ell, norm, Fig } = E;
@@ -72,6 +73,13 @@ function pumpMule() {
       // the flank, bare: ribs under soft wet skin
       bare([[880, 420], [950, 394], [1040, 400], [1120, 420], [1190, 470], [1196, 540], [1160, 610], [1120, 690], [1040, 720], [940, 700], [880, 640], [850, 560], [846, 480]], p => 2.6, { sores: 7, sh: 20 });
       clip(f, [[880, 420], [950, 394], [1040, 400], [1120, 420], [1190, 470], [1196, 540], [1160, 610], [1120, 690], [1040, 720], [940, 700], [880, 640], [850, 560], [846, 480]], () => { for (let i = 0; i < 7; i++) { const x = 905 + i * 43, q = [[x, 414 - Math.sin(i / 6 * 3.1) * 8], [x + 22, 480], [x + 18, 550], [x - 10, 616]]; f.stroke(q, 11, BARE.d, { op: 0.75 }); f.stroke(q.map(z => add(z, [11, -3])), 8, BARE.l, { op: 0.6 }); } plane(f, [[840, 620], [940, 646], [1060, 660], [1200, 620], [1200, 740], [840, 740]], BARE.d, 0.75); plane(f, [[860, 676], [980, 696], [1120, 680], [1200, 650], [1200, 740], [860, 740]], BARE.dd, 0.4); for (const q of [[[900, 640], [960, 668], [1040, 672]], [[1000, 690], [1070, 696], [1130, 676]], [[890, 670], [940, 692]]]) { f.stroke(q, 4, BARE.dd, { op: 0.7 }); f.line(q.map(z => add(z, [0, 5])), 2, BARE.l, { op: 0.6 }); } });
+      // the edge of it: the coat did not stop at a line, it came away in tufts. Hair hangs in over the raw skin, stubble stands behind it, islands are left, the rim is chafed red
+      H5.re(f, () => 0, () => { const Q = E.smooth ? [[880, 420], [950, 394], [1040, 400], [1120, 420], [1190, 470], [1196, 540], [1160, 610], [1120, 690], [1040, 720], [940, 700], [880, 640], [850, 560], [846, 480]] : [], M = [1020, 556], n = Q.length, on = u => { const k = Math.floor(u) % n, t = u - Math.floor(u); return lerp(Q[k], Q[(k + 1) % n], t); };
+        for (let i = 0; i < 46; i++) { const z = on(f.r() * n), a = lerp(z, M, R(0.02, 0.12)); f.flat(ell(a, R(6, 17), R(3, 8), R(0, 3), 8), i % 3 ? BARE.d : '#a8584e', { op: R(0.25, 0.5) }); }
+        for (let i = 0; i < 190; i++) { const z = on(f.r() * n), a = lerp(z, M, Math.pow(f.r(), 1.7) * 0.34); f.line([a, add(a, rot([R(4, 8), 0], 2.6 + R(-0.4, 0.4)))], 1.5, i % 4 ? DUN.dd : DUN.d, { op: 0.6 }); }
+        const tuft = (z, l, w, a) => { const co = mix(DUN.c, DUN.dd, Math.max(0, Math.min(0.72, (z[1] - 548) / 110))), d = [Math.cos(a), Math.sin(a)], k = [-d[1], d[0]], p = (x, y) => add(z, add(mul(d, x * l), mul(k, y * w))); f.flat([p(-0.02, -0.56), p(0.2, -0.62), [...p(0.66, -0.4), 1], p(0.5, -0.16), [...p(1, 0.02), 1], p(0.52, 0.18), [...p(0.72, 0.46), 1], p(0.2, 0.6), p(-0.1, 0.42), p(-0.42, 0.1), p(-0.2, -0.3)], co); f.line([p(0.2, -0.62), [...p(0.66, -0.4), 1], p(0.5, -0.16), [...p(1, 0.02), 1], p(0.52, 0.18), [...p(0.72, 0.46), 1], p(0.2, 0.6)], 1.7, DUN.dd, { op: 0.9 }); f.line([p(-0.1, -0.2), p(0.5, -0.1)], 1.4, DUN.d, { op: 0.8 }); f.line([p(-0.1, 0.2), p(0.42, 0.24)], 1.4, z[1] < 560 ? DUN.l : DUN.d, { op: 0.6 }); };
+        for (let u = 0; u < n; u += R(0.16, 0.42)) { const z = on(u), c = norm(sub(M, z)), a0 = Math.atan2(c[1], c[0]); if (z[1] > 688) continue; tuft(add(z, mul(c, -5)), R(20, 44), R(12, 24), a0 + R(-0.7, 0.7)); }
+        for (const [x, y, k] of [[918, 470, 1], [1130, 520, 0.9], [1088, 640, 0.8], [900, 590, 0.75]]) { tuft([x, y], 30 * k, 19 * k, 2.5); tuft([x + 13 * k, y + 9 * k], 24 * k, 15 * k, 2.8); } });
       f.stroke([[848, 470], [830, 540], [836, 610]], 12, DUN.dd, { op: 0.6 }); });
     f.line(top, 2.6, INK); f.line(und.slice(3), 4.6, INK); }, [['spine_1', side([960, 480], [-1, 0], 230)], ['spine_2', side([960, 480], [1, 0], 230)]]);
 
