@@ -1,0 +1,4 @@
+camp_test exit 0 69 s, FAIL lines: 0, script errors: 0
+bag_test exit 0 112 s, FAIL lines: 0, script errors: 0
+map_test exit 0 2 s, FAIL lines: 0, script errors: 0
+key_walk_test exit 0 64 s, FAIL lines: 0, script errors: 0

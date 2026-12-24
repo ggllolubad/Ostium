@@ -1,0 +1,57 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   title: the keys come in on Enter the abbey (Enter the abbey)
+ok   title: 6 stops, each marked
+ok   title: every line of the menu is reached
+ok   title: Enter opens the patch notes
+ok   patch notes: Esc closes them, back on the title
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+ok   title: Enter opens the settings
+ok   settings: Display opens and the keys stay on it (Display)
+ok   settings display: 14 stops, each marked
+ok   settings: Sound opens and the keys stay on it (Sound)
+ok   settings sound: 11 stops, each marked
+ok   settings: Game opens and the keys stay on it (Game)
+ok   settings game: 17 stops, each marked
+ok   settings: Controls opens and the keys stay on it (Controls)
+ok   settings controls: 20 stops, each marked
+ok   settings: the arrows move a slider
+ok   settings: Esc closes them
+ok   yard: the keys stand on a house
+ok   yard: Enter on the church goes in
+ok   church: the keys come in on Prepare the expedition (Prepare the expedition)
+ok   church: 20 stops, each marked
+ok   church: Enter prepares
+ok   prepare: the keys stand on Descend (Descend)
+ok   prepare: 17 stops, each marked
+ok   prepare: Esc goes back to the doors
+ok   church: Esc goes back to the yard
+ok   prepare: Enter on Descend sets out
+ok   map: the keys come in on a room that can be entered
+ok   map: 5 stops, each marked
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+ok   map: Esc opens the settings, the descent goes on
+ok   and closes them
+ok   map: Enter opens the company
+ok   company: 1 stops, each marked
+ok   company: Esc goes back to the map
+ok   event: the keys come in on the first choice
+ok   event: 3 stops, each marked
+ok   event: Enter chooses, and the keys stand on the way on (Onward)
+ok   reward card: 8 stops, each marked
+ok   reward relic: 2 stops, each marked
+ok   reward gear: 4 stops, each marked
+ok   reward talent: 3 stops, each marked
+ok   reward subclass: 3 stops, each marked
+ok   reward: the keys come in on the first card
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+ok   reward: Esc opens the settings and gives nothing up
+ok   reward: Enter takes the card
+ok   fight: Tab does nothing, the fight has its own keys
+FAILS: 0
