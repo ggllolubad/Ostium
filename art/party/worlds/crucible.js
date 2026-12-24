@@ -147,8 +147,7 @@ G.letters(f, 'VOX', u => [1486 - 100 * u, GY - 160, 1], 12, 12, q => { f.line(q.
     // a gauntlet shut on the bar: the fingers go over the top, each its own height, the thumb comes round against the first; the cuff stands open and the forearm goes up into it
     const gl = (H, far) => H5.re(f, () => gl0(H, far), () => { const n = f.gl5 = (f.gl5 || 0) + 1, V = [[0.05, 1, 'n', 0], [-0.09, 0.95, 'f', 5], [0.1, 1.04, 'n', -4], [-0.03, 0.97, 'f', 3], [0.07, 1.02, 'n', 6]][n % 5], p0 = X(H[0], 0), c = far ? { c: '#4a3422', d: '#281b12', dd: '#120c08', l: '#75543a' } : HD, s = 74 * k * V[1], at = (x, y) => add(p0, mul(rot([x, y], V[0]), k));
       G.drips(f, [[p0[0] - 12 * k, p0[1] + 26, 36, 9]], { col: HD });
-      // its shadow on the arm, then the cuff, wider at its mouth, the rim curling
-      f.flat([at(-36, 74), at(0, 88), at(36, 74), at(32, 104), at(0, 112), at(-32, 102)], '#0c0808', { op: 0.6 });
+      // the cuff, wider at its mouth, the rim curling
       f.part([at(-25, 44), at(-28, 62), at(-38 + V[3], 84), at(-20, 91), at(2, 94), at(24, 91), at(38 + V[3], 83), at(29, 60), at(25, 44)], F3.leather(f, c, { inkW: 4, inkHeavy: 7.5, maxShade: 12, hatch: false })); f.stroke([at(-32 + V[3], 80), at(0, 88), at(32 + V[3], 79)], 7, c.dd || '#120c08', { op: 0.6 }); f.stroke([at(-32 + V[3], 76), at(0, 84), at(32 + V[3], 75)], 3, c.l, { op: 0.6 }); for (const x of [-14 + V[3], 10]) f.stroke([at(x, 48), at(x + 3, 62), at(x - 2, 78)], 6, c.dd || '#120c08', { op: 0.5 });
       const g = H5.close(f, at(0, 14), V[0], at(0, 62), s, c, { side: V[2], view: 'back', nail: false, fat: 1.08, wrist: 25 * k, E: at(0, 130), root: 0.05, fade: 0.05, reach: 0.62, len: 0.06 + 0.02 * (n % 3) });
       // welded: the leather has run round the iron between two of the fingers
