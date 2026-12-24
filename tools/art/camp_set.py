@@ -147,6 +147,14 @@ def splint(b):
     P = [(-.092, .036, .124), (-.050, .018, .142), (-.010, .004, .120), (.030, .003, .136), (.052, .004, .118)]; b.cord(tube(smooth_path(P, 9), .0014, 5), ('#3c3a36', '#22201e')); t = np.linspace(-1.15, 1.15, 18); b.steel(tube(np.stack([.078 + .034 * np.sin(t), .0045 + 0 * t, .150 - .034 * np.cos(t)], -1), np.linspace(.0030, .0008, 18), 7), 0)      # thread and a curved needle
 
 
+@model('satchel', turn=-10)
+def satchel(b):
+    """the satchel the game's coins and cards go into (inventory_src/satchel_mesh.py), as a solid, standing open"""
+    D = np.load(os.path.join(R, 'art/process/handover/inventory_src/satchel.npz')); m = tube(smooth_path([(-.09, .115, .01), (-.02, .128, -.005), (.05, .118, .012)], 8), .030, 14); roughen(m, .006, 24, 3); b.cloth(m, ('#7a6c52', '#54472f'))
+    for i, n in enumerate(D['names']):
+        mat, tone = str(n).split('|'); V = D['V%d' % i].astype(float); m = Mesh(V, D['F%d' % i], crease=.5); m.T = V.copy() * 1.2; kind = {'leather': 'leather', 'rope': 'straw', 'iron': 'iron'}[mat]; c = kit.tone(tone, 1.2, 1.1); b.add(m.one(), kind, c, kit.tone(c, .62), (0, 26, .4) if mat == 'iron' else (0, 0, 0), shine=.22, ink=.45 if mat == 'rope' else .9)
+
+
 def cut_out(S, px, win, spp=1.5):
     im = (np.clip(S.shot(px, win, spp=spp), 0, 1) * 255 + .5).astype(np.uint8); cov = np.asarray(S.g['oid']) >= 0; ink = np.asarray(S.inkA); al = np.where(cov, 1., ink)
     return np.dstack([np.where(cov[..., None], im, (render.INK * 255).astype(np.uint8)), (al * 255).astype(np.uint8)]).astype(np.uint8)
@@ -168,8 +176,8 @@ def cloth(S, view, x):
 
 
 # id, stage px of its middle, metres wide, propped up toward us
-PLACES = {'bedroll': (396, 716, .50, 0), 'rl_field_kettle': (668, 706, .30, 0), 'whetstone': (936, 726, .34, -10), 'tools_3': (1206, 728, .36, -12), 'food': (172, 850, .19, -8), 'food_2': (172, 850, .23, -8), 'food_3': (172, 850, .26, -8), 'tools': (1428, 806, .17, -10),
-          'medicine_3': (800, 722, .40, -8), 'anvil': (520, 706, .34, 0), 'cull': (1078, 728, .33, -12), 'rl_wreckers_lantern': (1330, 716, .25, 0), 'satchel_shut': (258, 726, .36, 0), 'r_wrath': (418, 772, .085, -12), 'r_iron': (468, 790, .085, -12), 'purse_open': (1470, 850, .20, 0), 'medicine': (1428, 800, .15, 0)}
+PLACES = {'bedroll': (396, 716, .50, 0), 'rl_field_kettle': (668, 706, .335, 0), 'whetstone': (936, 726, .42, -10), 'tools_3': (1206, 728, .36, -12), 'food': (172, 850, .19, -8), 'food_2': (172, 850, .23, -8), 'food_3': (172, 850, .26, -8), 'tools': (1428, 806, .17, -10),
+          'medicine_3': (800, 722, .40, -8), 'anvil': (520, 706, .34, 0), 'cull': (1078, 728, .33, -12), 'rl_wreckers_lantern': (1330, 716, .25, 0), 'satchel': (258, 726, .33, 0), 'r_wrath': (418, 772, .085, -12), 'r_iron': (468, 790, .085, -12), 'purse_open': (1470, 850, .20, 0), 'medicine': (1428, 800, .15, 0)}
 
 
 # the same, seen as one leans over the blanket: near_<id>
