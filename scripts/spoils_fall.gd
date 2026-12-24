@@ -14,6 +14,7 @@ var shot_rect: Rect2           # where it lies on the stage
 var floor_tex: Texture2D
 var to: TableSet.Cam           # the eye over the floor
 var ground := 0.0
+var floor_rect := Rect2(-400, -125, 2400, 1250)   # what the floor's picture shows, stage px
 var _k := 1.0                  # stage px a painting unit
 var _o := Vector2.ZERO         # where the painting's corner lies on the stage
 var _wall: MeshInstance2D
@@ -70,7 +71,7 @@ func show_at(u: float) -> void:
 	var on := smoothstep(0.12, 0.5, u)
 	var rim := 1.0 - smoothstep(0.55, 0.95, u)
 	_floor.mesh = _sheet(c, 24, 16, func(a: float, b: float) -> Array:
-		var s := Vector2(-400.0 + 2400.0 * a, -125.0 + 1250.0 * b)
+		var s := floor_rect.position + floor_rect.size * Vector2(a, b)
 		var f := minf(minf(a, 1.0 - a) * 7.0, minf(b, 1.0 - b) * 6.0)      # its rim is soft until it fills the view
 		return [to.at(s, ground), Vector2(a, b), on * lerpf(1.0, clampf(f, 0.0, 1.0), rim)])
 	_wall.modulate = Color(1, 1, 1, 1.0 - smoothstep(0.86, 0.97, u))

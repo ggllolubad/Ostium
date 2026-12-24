@@ -78,7 +78,7 @@ func _new_tween() -> Tween:
 	_tw = create_tween()
 	return _tw
 
-func glide(to: Vector2, size_k: float, light: Color) -> void:
+func glide(to: Vector2, size_k: float, light: Color, dur := 0.35, hop := 1.0) -> void:
 	var a := _at
 	var k0 := k
 	var tw := _new_tween()
@@ -86,9 +86,9 @@ func glide(to: Vector2, size_k: float, light: Color) -> void:
 		_at = a.lerp(to, t)
 		k = lerpf(k0, size_k, t)
 		scale = Vector2(k, k)
-		lift = sin(t * PI)
-		_follow(), 0.0, 1.0, 0.35).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	tw.parallel().tween_property(pic, "modulate", light, 0.35)
+		lift = sin(t * PI) * hop
+		_follow(), 0.0, 1.0, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	tw.parallel().tween_property(pic, "modulate", light, dur)
 
 func vanish(dur := 0.12) -> void:
 	var tw := _new_tween()

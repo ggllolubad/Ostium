@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dw43ema0aadsp"
-path="res://.godot/imported/light.png-ea79e14138a3e28ec063f2bef0a50652.ctex"
+uid="uid://bc5t4who6jac6"
+path="res://.godot/imported/floor.webp-9f6f928d92251a603133b360e4aa3ba3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/spoils/throne/light.png"
-dest_files=["res://.godot/imported/light.png-ea79e14138a3e28ec063f2bef0a50652.ctex"]
+source_file="res://assets/art/spoils/throne__drowned_king/floor.webp"
+dest_files=["res://.godot/imported/floor.webp-9f6f928d92251a603133b360e4aa3ba3.ctex"]
 
 [params]
 

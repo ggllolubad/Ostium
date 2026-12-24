@@ -16,7 +16,9 @@ const GILT := Color("f0c672")
 const RED := Color("ef8a74")
 const PAGES := ["swap", "remove", "upgrade", "subclass"]      # long reading, whole decks: a sheet over the floor
 const LOOT := ["relic", "gear", "rune"]
-const WIDE := Rect2(-400, -125, 2400, 1250)                    # what the floor's picture shows
+const NEARER := 1.4             # and how much nearer it goes
+const THING := Vector2(806, 170)               # where a ruler's thing lies in the floor's picture, stage px
+const LIFT := 185.0             # how far the view rises to a ruler's thing once nothing is left to choose, stage px
 const CARD_Y := 480.0
 const CARD_W := 0.345
 const PACK_W := 0.148
@@ -30,6 +32,10 @@ var cam := TableSet.Cam.new()
 var ground := 0.0
 var light := {}
 var li: Image
+var rect := Rect2(-400, -125, 2400, 1250)      # what the floor's picture shows
+var ruler := false             # a ruler fell here: a thing of theirs lies above the cards, whole and in the light
+var pan := 0.0                 # how far the view has risen
+var purse: SpoilsThing
 var sum := {}
 var going := false             # the camera is on its way
 var building := false
@@ -57,8 +63,15 @@ static var _things := {}
 static func on(r: String) -> bool:
 	return r != "" and bool(UiStyle.settings.get("spoils_floor", true)) and not OS.get_cmdline_user_args().has("--old-spoils") and ResourceLoader.exists(DIR + r + "/floor.webp")
 
+## The floor for this fight: the room's, or for a ruler the one where a thing of theirs lies ("throne__drowned_king").
 static func room_of(n: Dictionary) -> String:
-	return String(Data.ENCOUNTERS[Run.room_for(n)].get("room", "nave"))
+	var e: Dictionary = Data.ENCOUNTERS[Run.room_for(n)]
+	var r := String(e.get("room", "nave"))
+	if String(e.get("tier", "")) == "boss":
+		for k in e.get("enemies", []):
+			if String((Data.ENEMIES.get(String(k), {}) as Dictionary).get("tier", "")) == "boss" and ResourceLoader.exists(DIR + r + "__" + String(k) + "/floor.webp"):
+				return r + "__" + String(k)
+	return r
 
 ## The floor's picture loads while the fight is fought.
 static func want(r: String) -> void:
@@ -94,23 +107,28 @@ func _stand(run_ui: RunUI, r: String) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	J = Lighting._json(DIR + r + "/floor.json")
 	ground = float(J.ground)
+	ruler = bool(J.get("ruler", false))
+	if J.has("rect"):
+		rect = Rect2(J.rect[0], J.rect[1], J.rect[2], J.rect[3])
 	cam.read({"cx": J.at[0], "cz": float(J.at[1]) - 0.7264, "E": ground + 1.4256, "FL": 1400.0, "HZ": 500.0, "th": 0.0, "ph": 1.10})
 	var lt: Texture2D = load(DIR + r + "/light.png")
 	li = lt.get_image()
 	if li != null and li.is_compressed():
 		li.decompress()
-	light = {"map": lt, "rect": WIDE, "dir": Vector2(J.dir[0], J.dir[1])}
+	light = {"map": lt, "rect": rect, "dir": Vector2(J.dir[0], J.dir[1])}
 	floor_t = TextureRect.new()
 	floor_t.texture = load(DIR + r + "/floor.webp")
 	floor_t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	floor_t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	floor_t.position = WIDE.position
-	floor_t.size = WIDE.size
+	floor_t.position = rect.position
+	floor_t.size = rect.size
 	floor_t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	floor_t.visible = false
 	floor_t.set_meta("no_flair", true)
 	add_child(floor_t)
 	_order()
+	if ruler and not _choosing():
+		_risen(LIFT)
 	for k in 3:
 		var n := Node2D.new()
 		add_child(n)
@@ -213,6 +231,7 @@ func _fall_in() -> void:
 	fall.floor_tex = floor_t.texture
 	fall.to = cam
 	fall.ground = ground
+	fall.floor_rect = seen()
 	add_child(fall)
 	fall.setup(m.room_root, self)
 	fall.show_at(0.0)
@@ -306,11 +325,45 @@ func _gloom(c: Vector2, sz: Vector2, a := 0.5) -> void:
 	g.set_meta("no_flair", true)
 	ui.screen.add_child(g)
 
+## The view risen by so much: the floor, its light and the eye over it.
+func _risen(v: float) -> void:
+	pan = v
+	cam.hz = 500.0 + pan
+	light.rect = seen()
+	floor_t.position = light.rect.position
+	floor_t.size = light.rect.size
+
+## Where the floor's picture lies now: as the view rises it also goes nearer to the ruler's thing.
+func seen() -> Rect2:
+	var k := 1.0 + (NEARER - 1.0) * pan / LIFT
+	return Rect2(THING + (rect.position - THING) * k + Vector2(0, pan), rect.size * k)
+
+## Nothing is left to choose: the view rises until the ruler's thing lies in the middle. What lies on the ground goes with it.
+func _rise() -> void:
+	if not ruler or pan > 0.0:
+		return
+	var to := _purse_at(true)
+	if TableView.still_eye():
+		_risen(LIFT)
+		purse.glide(to, purse.k * NEARER, purse.pic.modulate, 0.01)
+		gold_l.position.y += LIFT
+		return
+	var a := gold_l.position.y
+	purse.glide(to, purse.k * NEARER, purse.pic.modulate, 0.5, 0.0)
+	create_tween().tween_method(func(t: float): _risen(LIFT * t); gold_l.position.y = a + LIFT * t, 0.0, 1.0, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+
+## The purse lies at the left edge; with a ruler's thing above the cards a little higher, so that it is still seen when the view has risen.
+func _purse_at(risen: bool) -> Vector2:
+	if not ruler:
+		return PURSE
+	return Vector2(118, PURSE.y - 120.0 + LIFT) if risen else PURSE - Vector2(0, 120)
+
 ## How the floor lights a thing that lies at this place of the stage.
 func lit(p: Vector2) -> Color:
 	if li == null:
 		return Color(0.8, 0.8, 0.8)
-	var q := (p - WIDE.position) / WIDE.size * Vector2(li.get_size())
+	var lies: Rect2 = light.rect
+	var q := (p - lies.position) / lies.size * Vector2(li.get_size())
 	var c := li.get_pixelv(Vector2i(q).clamp(Vector2i.ZERO, li.get_size() - Vector2i.ONE))
 	return Color(0.24 + 0.66 * c.r, 0.24 + 0.66 * c.g, 0.24 + 0.66 * c.b)
 
@@ -328,8 +381,9 @@ func _furnish() -> void:
 		line += "   +%d experience" % int(sum.xp)
 	_say(line, Vector2(24, 46), 20, UiStyle.font_it, SOFT, HORIZONTAL_ALIGNMENT_LEFT, null, 900.0)
 	_company()
-	_thing("purse_open", PURSE, 1.0, 32.0)
-	gold_l = _say("", Vector2(PILE.x, 772), 30, UiStyle.font_sc, GILT)
+	var up := Vector2(0, pan - (120.0 if ruler else 0.0))
+	purse = _thing("purse_open", _purse_at(pan > 0.0), NEARER if pan > 0.0 else 1.0, 32.0)
+	gold_l = _say("", Vector2(PILE.x, 772) + up, 30, UiStyle.font_sc, GILT)
 	if paid:
 		UiFeel.seen("gold", int(Run.r.gold))
 		UiFeel.count(gold_l, "gold", int(Run.r.gold), "%d gold")
@@ -367,16 +421,17 @@ func _pack(hero: int, i: int) -> void:
 # ---------------------------------------------------------------- coins
 ## One coin for each gold up to thirty, the rest in stacks of ten.
 func _spill(n: int) -> void:
+	var up := Vector2(0, pan - (120.0 if ruler else 0.0))
 	var r := RandomNumberGenerator.new()
 	r.seed = hash(room) + n
 	var stacks := maxi(0, int(ceil((n - 30) / 10.0)))
 	var single := n - stacks * 10
 	for i in stacks:
-		var p := PILE + Vector2(-78 + 52 * (i % 4) + r.randf_range(-5, 5), -36 + 40 * int(i / 4.0) + r.randf_range(-4, 4))
+		var p := PILE + up + Vector2(-78 + 52 * (i % 4) + r.randf_range(-5, 5), -36 + 40 * int(i / 4.0) + r.randf_range(-4, 4))
 		coins.append(_thing("coins_gold", p, 1.0, r.randf_range(-8, 8)))
 	for i in single:
 		var t := float(i) / maxf(1.0, single - 1)
-		var p := PILE + Vector2(r.randfn(10.0 * t, 34), -22 + 74 * t + r.randfn(0, 15)) + Vector2(0, 44 if stacks > 0 else 0)
+		var p := PILE + up + Vector2(r.randfn(10.0 * t, 34), -22 + 74 * t + r.randfn(0, 15)) + Vector2(0, 44 if stacks > 0 else 0)
 		p.x = minf(p.x, 300.0)
 		coins.append(_thing("coin_gold_%d" % r.randi_range(1, 4), p, 1.0, r.randf_range(-25, 25)))
 	gold_l.text = "+%d gold" % n
@@ -392,7 +447,7 @@ func _gather() -> void:
 	if paid:
 		return
 	paid = true
-	var mouth := PURSE + Vector2(74, 62)
+	var mouth: Vector2 = purse._at + Vector2(74, 62)
 	var had := int(Run.r.gold) - int(sum.get("gold", 0))
 	UiFeel.seen("gold", had)
 	gold_l.text = "%d gold" % had
@@ -401,8 +456,8 @@ func _gather() -> void:
 	var lots := maxi(1, UiFeel.money_sound(int(sum.gold)).size())
 	var froms := []
 	for k in lots:
-		froms.append(lying[k % lying.size()].position if not lying.is_empty() else PILE)
-	UiFeel.send(PILE, mouth, int(sum.gold), {"froms": froms, "spread": Vector2(12, 7), "size": 40, "count": [gold_l, "gold", int(Run.r.gold), "%d gold"],
+		froms.append(lying[k % lying.size()].position if not lying.is_empty() else mouth + Vector2(80, 90))
+	UiFeel.send(mouth + Vector2(80, 90), mouth, int(sum.gold), {"froms": froms, "spread": Vector2(12, 7), "size": 40, "count": [gold_l, "gold", int(Run.r.gold), "%d gold"],
 		"each": func(k):
 			for i in range(k, lying.size(), lots):
 				if is_instance_valid(lying[i]):
@@ -420,13 +475,13 @@ func _key(p: Dictionary) -> String:
 func _loot_at(i: int, n: int) -> Array:
 	var mid := not _choosing()
 	var step := minf(300.0 if mid else 236.0, (980.0 if mid else 860.0) / maxf(1, n))
-	return [Vector2(806.0 + (i - (n - 1) / 2.0) * step, 540.0 if mid else 771.0), mid]
+	return [Vector2(806.0 + (i - (n - 1) / 2.0) * step, (655.0 if ruler else 540.0) if mid else (800.0 if ruler else 771.0)), mid]
 
 ## How large it lies there: as large as its place allows, whatever its shape.
 func _loot_k(id: String, mid: bool, n: int) -> float:
 	var e := SpoilsThing.extent(id)
 	var room_w := (230.0 if mid else 190.0) if n < 5 else 150.0
-	return minf(minf(room_w / e.x, (210.0 if mid else 94.0) / e.y), 1.5 if mid else 1.0)
+	return minf(minf(room_w / e.x, ((150.0 if ruler else 210.0) if mid else 94.0) / e.y), 1.5 if mid else 1.0)
 
 func _choosing() -> bool:
 	return Run.r.pending.any(func(p): return not LOOT.has(String(p.kind)) and p.kind != "waypoint")
@@ -539,6 +594,7 @@ func step() -> bool:
 			_talents(p)
 		_:
 			_turn_of(-1)
+			_rise()
 	_loot_words()
 	_foot_buttons(p)
 	building = false
@@ -590,8 +646,8 @@ func _offer(p: Dictionary) -> void:
 			c.go(_spot(at) + Vector3(0, 0.002, 0), yaw, CARD_W * k, 0.42, true, 0.07 * i)
 		cards.append(c)
 		var rar := String(Data.CARDS[cid].get("rarity", "C"))
-		var tag := _say({"C": "common", "U": "uncommon", "R": "rare", "L": "legendary", "X": "path card", "N": "neutral", "W": "of this world"}.get(rar, ""), at + Vector2(0, -216 * k - 8), 18, UiStyle.font_sc, GILT if rar in ["R", "L"] else SOFT, HORIZONTAL_ALIGNMENT_CENTER, ui.screen)
-		tag.modulate.a = 0.85
+		_gloom(at + Vector2(0, -216 * k + 4), Vector2(230, 64), 0.72)
+		_say({"C": "common", "U": "uncommon", "R": "rare", "L": "legendary", "X": "path card", "N": "neutral", "W": "of this world"}.get(rar, ""), at + Vector2(0, -216 * k - 10), 20, UiStyle.font_sc, GILT if rar in ["R", "L"] else CREAM, HORIZONTAL_ALIGNMENT_CENTER, ui.screen)
 		# the real card stands ready where this one comes up to: it takes the pointer, and is seen once it is there
 		var sc := 1.75 * k
 		var r := Rect2(at + Vector2(-UiCard.W * sc * 0.5, -UiCard.H * sc * 0.5 - 4), Vector2(UiCard.W, UiCard.H) * sc)
@@ -603,9 +659,10 @@ func _offer(p: Dictionary) -> void:
 			_next())
 		_ready_card(cv, c, Rect2(r.position, r.size))
 		if not bs.is_empty():
+			_gloom(Vector2(at.x, 711), Vector2(250, 62), 0.72)
 			var b := ui._btn("Replace a Basic", Vector2(at.x - 80, 698), Vector2(160, 26), func(): ui._swap_for_basic(p, h, kind, picks, cid, _next), null,
 				"Take %s and replace %s with it. The deck stays at %d cards." % [Data.CARDS[cid].name, ("a " + Data.CARDS[bs[0]].name) if bs.size() == 1 else "one Basic card", h.deck.size()])
-			_word_button(b, 18, true)
+			_word_button(b, 19, true)
 
 ## The card that lies there and the one that is read are two: this ties them together.
 func _ready_card(cv: UiCard, c: CardLie, up: Rect2) -> void:
@@ -668,18 +725,20 @@ func _talents(p: Dictionary) -> void:
 		p.picks = picks
 		Run.save()
 	_turn_of(int(p.hero))
-	_say("%s reaches level %d:  +4 max HP, and one of these" % [h.name, int(p.level)], Vector2(806, 238), 26, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, ui.screen, 1000.0)
+	_say("%s reaches level %d:  +4 max HP, and one of these" % [h.name, int(p.level)], Vector2(806, 346 if ruler else 238), 26, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, ui.screen, 1000.0)
 	for i in 3:
 		var k: String = picks[i]
 		var t: Dictionary = Run.C.talents[k]
-		var at := Vector2(_x(i, 3), CARD_Y + [4.0, 12.0, 0.0][i])
+		var tw := CARD_W * (0.75 if ruler else 1.0)
+		var at := Vector2(806.0 + (i - 1) * (260.0 if ruler else 331.0), (566.0 if ruler else CARD_Y) + [4.0, 12.0, 0.0][i])
 		var c := CardLie.new()
 		lying.add_child(c)
-		c.lay(ui.main, "", {"cam": cam, "at": _spot(at) + Vector3(0, 0.002, 0), "yaw": [0.04, -0.02, -0.05][i], "w": CARD_W, "light": light, "seed": hash(k), "face": _talent_face(k, t)})
+		c.lay(ui.main, "", {"cam": cam, "at": _spot(at) + Vector3(0, 0.002, 0), "yaw": [0.04, -0.02, -0.05][i], "w": tw, "light": light, "seed": hash(k), "face": _talent_face(k, t)})
 		cards.append(c)
 		if not TableView.still_eye():
-			c.go(_spot(at) + Vector3(0, 0.002, 0), [0.04, -0.02, -0.05][i], CARD_W, 0.4, true, 0.07 * i)
-		var r := Rect2(at - Vector2(UiCard.W, UiCard.H) * 0.875, Vector2(UiCard.W, UiCard.H) * 1.75)
+			c.go(_spot(at) + Vector3(0, 0.002, 0), [0.04, -0.02, -0.05][i], tw, 0.4, true, 0.07 * i)
+		var up := 1.45 if ruler else 1.75
+		var r := Rect2(at - Vector2(UiCard.W, UiCard.H) * up * 0.5, Vector2(UiCard.W, UiCard.H) * up)
 		var b := ui._btn(String(t.name), r.position, r.size, func():
 			UiFeel.seal(74.0, Vector2(-1, -1), 0.06)
 			Sfx.play("levelup")
@@ -732,11 +791,11 @@ func _loot_words() -> void:
 			t.glide(a[0], _loot_k(String(p.id), a[1], ls.size()), lit(a[0]))
 		var f := _facts(p)
 		var big: bool = a[1]
-		var y: float = a[0].y + (118.0 if big else 48.0)
+		var y: float = a[0].y + ((86.0 if ruler else 118.0) if big else 48.0)
 		_gloom(Vector2(a[0].x, y + (44 if big else 30)), Vector2(330, 150) if big else Vector2(270, 104))
 		var nm := _say(f[0], Vector2(a[0].x, y), 26 if big else 20, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, ui.screen, 300.0)
 		var w := 284.0 if big else minf(226.0, 860.0 / maxf(1, ls.size()) - 12.0)
-		var ln := _lines(f[1], Vector2(a[0].x, y + (32 if big else 22)), 19 if big else 17, w, 6 if big else 2)
+		var ln := _lines(f[1], Vector2(a[0].x, y + (32 if big else 22)), 19 if big else 17, w, 6 if big else (1 if ruler else 2))
 		var me := i
 		var give: Array = []
 		if p.kind == "gear":
@@ -798,9 +857,9 @@ func _lines(t: String, at: Vector2, fs: int, w: float, most: int) -> Label:
 	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_WORD_ELLIPSIS
 	l.set_meta("no_flair", true)
 	l.position = at - Vector2(w * 0.5, 0)
-	l.size = Vector2(w, most * (fs + 4))
+	l.size = Vector2(w, most * (fs + 7))
 	ui.screen.add_child(l)
-	l.size = Vector2(w, most * (fs + 4))
+	l.size = Vector2(w, most * (fs + 7))
 	return l
 
 func _drop_loot(p: Dictionary) -> void:
