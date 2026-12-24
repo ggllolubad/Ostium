@@ -21,8 +21,8 @@ Then read this page, `art/process/GRADING.md`, and only the handover note of wha
 | Shop tables | shop_tables.md | Smithy, Cellarium, Almonry in the game (the last two not yet shown to Cole, second review due); five to build |
 | End of a fight | end_of_fight_and_camp.md | live in 4 rooms; all 70 floors drawn, 44 good, the rest to mend; the rulers' things to be laid there |
 | Camp by the fire | same note | mockups approved; to build |
-| Resting poses | resting_poses.md, resting_poses_second_half.md, art/party/rest/README.md | 17 of 36 drawn, 14 of them not graded |
-| Things in 3D, rulers' things | things_3d*.md | 133 and gear nearly all pass; rulers 12 of 44 (7 pass), plus the crown |
+| Resting poses | resting_poses.md, resting_poses_second_half.md, art/party/rest/README.md | 20 of 36 drawn (Bulwark, Hexweaver, Vessel, Duelist, Elementalist, each with paths); only the first three graded; missing: Billman, Pursuivant, Alchemist, Oracle, each with paths. Never seen moving |
+| Things in 3D, rulers' things | things_3d*.md | 131 of 133 and all gear pass, but the game still shows pictures of older models: shoot loot and tables again; rulers 12 of 44 built (7 pass, 5 redone and not graded), plus the crown |
 | Hands of all characters | hands.md, hands_cause1.md, hands_cause2to4.md | Barrow Thane and five Baths foes mended, not graded; 16 A figures wait, then the B list |
 | Strip under the hands | fight_screen.md | in the game; look again by the reviewer; two questions for Cole |
 | **Trophies of slain rulers in the church** | trophies.md | new wish, he likes the idea: mockups and questions first |
@@ -30,7 +30,7 @@ Then read this page, `art/process/GRADING.md`, and only the handover note of wha
 | 3D fighters | refs/trial3d, trial3d | held off by Cole for now ("would love to move toward this in the future") |
 | Before release | | blind review of all new screens, whole gate (`team/render 'look gate <name>'`), both renderers, then store pictures. Never checked here: a real graphics card, real Windows and Mac |
 
-**Questions waiting for Cole:** the quieter bullseye (pics/fight_quieter_bullseyes.jpg, the broken ring recommended); may the old plates, stage and unused signs go; the merchant sells the trinket Hangman's Knot, a noose: keep it?
+**Questions waiting for Cole:** the quieter bullseye (pics/fight_quieter_bullseyes.jpg, the broken ring recommended); may the old plates, stage and unused signs go; the merchant sells the trinket Hangman's Knot, a noose: keep it? The Mire Mother's thing shows her silver tooth, though the world's Tooth is never shown: fine, or an empty gold collar?
 About 120 leftover `art-renders/*` branches can be deleted by Cole.
 
 ## Interface (Cole, 2026-12-23, 12:47 and 13:31)
