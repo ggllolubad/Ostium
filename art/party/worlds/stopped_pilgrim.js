@@ -21,7 +21,7 @@ function stoppedPilgrim() {
 
   // ================= the far arm, up; the hand open to the sky
   K.arm([SF, EF, WF], [27, 25, 22, 19, 14], dk(TN, 0.32), ['upperarm_f', 'forearm_f']); f.bone('forearm_f'); solid([[450, 184], [456, 176], [482, 191], [472, 208], [464, 212], [442, 197]], [{ p: [[446, 212], [472, 176]], r: [18, 16], h: 1 }], dk(RG, 0.25), { iw: 1.1, ih: 2.4 }); ice([[362, 302], [410, 284], [448, 226]], 5, 12, 40);
-  f.bone('hand_f'); require('./kit_fist').openPalm(f, [472, 180], -1.02, 62, SK, { relief: {}, palm: true, curls: [0.06, 0.02, 0.08, 0.16], cdir: 1, spread: 0.24, thumb: [-0.95, 0.12], flip: true }); burn([470, 186], 2.2, 76, 3, 2);
+  f.bone('hand_f'); require('./kit_fist').openPalm(f, [472, 180], -1.02, 62, SK, { was: [[472, 180], -1.02, 62, SK, { relief: {}, palm: true, curls: [0.06, 0.02, 0.08, 0.16], cdir: 1, spread: 0.24, thumb: [-0.95, 0.12], flip: true }], relief: {}, palm: true, curls: [0.06, 0.02, 0.08, 0.16], cdir: 1, spread: 0.24, thumb: [-0.95, 0.12], flip: false }); burn([470, 186], 2.2, 76, 3, 2);
 
   // ================= legs: loose hose gathered at the knee, wrapped calves; the near foot just leaving the stair
   const wrap = (k, a, bone, t, n = 8) => { f.bone(bone); const d = norm(sub(a, k)), m = [-d[1], d[0]]; for (let i = 0; i < n; i++) { const u = 0.26 + i * 0.7 / n, c = lerp(k, a, u), w = 20 - u * 6, o = [add(add(c, mul(m, -w)), mul(d, -6)), add(add(c, mul(m, w)), mul(d, -11)), add(add(c, mul(m, w + 1)), mul(d, 6)), add(add(c, mul(m, -w - 1)), mul(d, 11))]; solid(o, [{ p: [add(add(c, mul(m, -w)), mul(d, 2)), add(add(c, mul(m, w)), mul(d, -3))], r: [9, 9], h: 0.7 }, { p: [add(c, mul(d, -30)), add(c, mul(d, 30))], r: [w + 2, w + 2], h: 1 }], t, { iw: 1.1, ih: 2.2 }); } };
