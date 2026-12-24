@@ -79,6 +79,11 @@ static void skyfact(v3 o, v3 r, float *f) { f[4] = 0;
   if (GROUP) return; Sf s; memset(&s, 0, sizeof s); s.p = o + r * FARZ; s.v = -r; s.n = -r; s.id = SKY_ID; s.Z = FARZ; s.px = .02f; surf(s); f[0] = FARZ * 1.2f; f[1] = -r.x; f[2] = -r.y; f[3] = -r.z; f[4] = SKY_ID; f[5] = s.al.x; f[6] = s.al.y; f[7] = s.al.z; f[13] = 1; f[18] = 1e-4f;
   #endif
 }
+#ifdef LOWVIEW   // the floor under the picture (rows 480..624, tools/art/rooms_low.py): rays that look down at our feet have to start nearer than NEARZ, or they start under the ground
+static inline float nearz(float uy) { return GROUP == 2 ? NEARZ : mixf(NEARZ, fminf(NEARZ, 1.7f), sat((uy - 484) / 50)); }
+#else
+#define nearz(uy) NEARZ
+#endif
 static void picture(int c, char **v) {
   float S = atof(v[2]); float x0 = 0, y0 = 0, x1 = W0, y1 = H0; if (c > 7) { x0 = atof(v[4]); y0 = atof(v[5]); x1 = atof(v[6]); y1 = atof(v[7]); }
   EYEVIS = GROUP == 0 ? 1 : GROUP == 1 ? 3 : 4; if (GROUP == 2) GOK = false; else if (!GOK) bake(); int W = lrintf((x1 - x0) * S), Hh = lrintf((y1 - y0) * S); float pxk = 1 / (FL * S); char n[600]; int hd[3] = {W, Hh, NCH};
@@ -88,9 +93,9 @@ static void picture(int c, char **v) {
   // first a coarse look: one fat ray for each 8 x 8 block, stopped before it could touch anything its block sees
   int TW = (W + 7) / 8, TH = (Hh + 7) / 8; std::vector<float> T0((size_t)TW * TH, NEARZ);
   #pragma omp parallel for schedule(dynamic, 1)
-  for (int y = 0; y < TH; y++) for (int x = 0; x < TW; x++) { VIS = EYEVIS; v3 d = {(x0 + (x * 8 + 4) / S - CX) / FL, (HZ - y0 - (y * 8 + 4) / S) / FL, 1}; v3 r = nrm(d); float t = NEARZ, w = 6.2f * pxk;
+  for (int y = 0; y < TH; y++) for (int x = 0; x < TW; x++) { VIS = EYEVIS; v3 d = {(x0 + (x * 8 + 4) / S - CX) / FL, (HZ - y0 - (y * 8 + 4) / S) / FL, 1}; v3 r = nrm(d); const float nz = nearz(y0 + (y * 8 + 4) / S); float t = nz, w = 6.2f * pxk;
     if (GROUP == 1) { VIS = 2; bool any = false; float u = NEARZ; for (int i = 0; i < 160 && u < FARZ; i++) { PX = u * pxk; float q = map(o + r * u).d * .8f - w * u; if (q < .01f) { any = true; break; } u += fmaxf(q * STEP, .02f); } VIS = EYEVIS; if (!any) { T0[(size_t)y * TW + x] = FARZ; continue; } }   // no mid thing in this block: nothing to do
-    for (int i = 0; i < 200 && t < FARZ; i++) { PX = t * pxk; float q = soft(o + r * t) * .8f - w * t; if (q < .02f) break; t += q * STEP; } T0[(size_t)y * TW + x] = fmaxf(NEARZ, t - .05f); }
+    for (int i = 0; i < 200 && t < FARZ; i++) { PX = t * pxk; float q = soft(o + r * t) * .8f - w * t; if (q < .02f) break; t += q * STEP; } T0[(size_t)y * TW + x] = fmaxf(nz, t - .05f); }
   for (int yb = 0; yb < Hh; yb += BAND) { int ye = yb + BAND < Hh ? yb + BAND : Hh; std::fill(A.begin(), A.end(), 0.f); std::fill(B.begin(), B.end(), 0.f);
   #pragma omp parallel for schedule(dynamic, 2)
   for (int y = yb; y < ye; y++) for (int x = 0; x < W; x++) { VIS = EYEVIS; float ux = x0 + (x + .5f) / S, uy = y0 + (y + .5f) / S; v3 d = {(ux - CX) / FL, (HZ - uy) / FL, 1}; float l = len(d); v3 r = d * (1 / l);
@@ -98,6 +103,9 @@ static void picture(int c, char **v) {
     if (GROUP == 1) { static const float mr[4] = {MIDRECT}; if (ux < mr[0] || uy < mr[1] || ux > mr[2] || uy > mr[3]) continue; }
     #endif
     float *f = &A[((size_t)(y - yb) * W + x) * NCH]; float t; H h; if (GROUP == 1 && T0[(size_t)(y / 8) * TW + x / 8] >= FARZ) continue; if (march(o, r, T0[(size_t)(y / 8) * TW + x / 8], FARZ, t, h, pxk * 1.f)) { if (GROUP == 1 && h.id < 1000) { f[0] = t / l; f[4] = h.id; continue; }   /* the mid layer keeps only its own things */
+      #ifdef LOWVIEW
+      if (GROUP == 2 && uy > 480) { float tf; H hf; VIS = 1; bool fl = march(o, r, 1.5f, t - .02f, tf, hf, pxk * 2); VIS = EYEVIS; if (fl) continue; }   // the floor is before it: what stands near us ends where it meets the ground
+      #endif
       facts(o, r, t, h, pxk, f, 1 / l);
       if (h.id == WATER_ID && !B.empty()) { float *g = &B[((size_t)(y - yb) * W + x) * NCH]; v3 p = o + r * t, n = {f[1], f[2], f[3]}, q = nrm(r - n * (2 * dot(r, n))); q.y = fabsf(q.y) + .004f; q = nrm(q); H h2; float t2; if (march(p + V(0, .02f, 0), q, .02f, FARZ, t2, h2, pxk * 2 + t * pxk * .1f)) { facts(p, q, t2, h2, pxk * 2, g, 1); g[0] = f[0] + t2; } else skyfact(p, q, g); } }
     else skyfact(o, r, f);

@@ -7,6 +7,7 @@ for l in open(H + '/queue.txt'):
     w = l.split(); k = w[0]
     if k == 'cmd': name, c = w[1], l.split(None, 2)[2]
     elif k == 'room': name, c = f'room {w[1]}', f'python3 tools/art/rooms_fast.py {w[1]} 3.5'
+    elif k == 'low': name, c = 'low ' + ' '.join(w[1:])[:60], f'python3 tools/art/rooms_low.py {" ".join(w[1:])}'
     elif k == 'figures': o = [x for x in w[1:] if x.startswith('--')]; name, c = 'figures ' + ' '.join(x for x in w[1:] if not x.startswith('-'))[:60], f'python3 tools/art/figures_dense.py --jobs 3 --redrawn {" ".join(w[1:])}'
     elif k == 'keepers': name, c = 'keepers ' + ' '.join(w[1:])[:60], f'python3 tools/art/keepers_dense.py {" ".join(w[1:])}'
     elif k == 'event': name, c = 'event ' + ' '.join(w[1:])[:60], f'tools/art/events/kit2/final {" ".join(w[1:])}'
