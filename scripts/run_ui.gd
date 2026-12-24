@@ -1448,6 +1448,7 @@ func _begin_run() -> void:
 	if hub_obj == "hunt" and not Data.COMMISSIONS.get(hub_world, []).is_empty():
 		Run.r.commission = hub_commission   # only a Hunt is sent after a ruler
 		Run.save()
+	WorldMap.warm(String(Run.r.get("world", "drowned")))
 	UiFeel.forget()
 	UiFeel.seal(104.0, Vector2(-1, -1), 0.06)
 	Sfx.play("door.open")
@@ -1461,6 +1462,7 @@ func _continue_run() -> void:
 		_toast("The save could not be read.")
 		return
 	Telemetry.run_resume()
+	WorldMap.warm(String(Run.r.get("world", "drowned")))
 	if main.coop.session():
 		if main.coop.is_host:
 			main.coop.set_out(true)   # the company goes down again together, where the host left off
@@ -1525,6 +1527,7 @@ func _abandon_ask() -> void:
 
 ## Where a saved descent picks up: the room being resolved, or the map.
 func resume_screen() -> void:
+	WorldMap.warm(String(Run.r.get("world", "drowned")))
 	if Run.r.get("resolving", "") != "":
 		_enter(Run.node(Run.r.resolving))
 	else:
@@ -1572,15 +1575,15 @@ func _ink(id: String) -> Texture2D:
 	return load(p) if ResourceLoader.exists(p) else null
 
 ## A road drawn by hand: a gentle bow between two rooms, a little tremor in the pen, stopping short of each icon.
-func _road(a: Vector2, b: Vector2, seed_s: String) -> PackedVector2Array:
+func _road(a: Vector2, b: Vector2, seed_s: String, clear := 34.0, every := 0.0) -> PackedVector2Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(seed_s)
 	var d := b - a
 	var nrm := Vector2(-d.y, d.x).normalized()
 	var c := (a + b) / 2 + nrm * rng.randf_range(-0.12, 0.12) * d.length()
 	var pts := PackedVector2Array()
-	var t0 := 34.0 / d.length()
-	var steps := 22
+	var t0 := minf(0.4, clear / d.length())
+	var steps := 22 if every <= 0.0 else clampi(int(d.length() * (1.0 - 2.0 * t0) / every), 2, 22)   # a short road is not a shiver
 	for i in steps + 1:
 		var t: float = lerp(t0, 1.0 - t0, float(i) / steps)
 		var q: Vector2 = a.lerp(c, t).lerp(c.lerp(b, t), t)
@@ -1608,6 +1611,11 @@ func _dashes(cv: Control, pts: PackedVector2Array, col: Color, w: float, on: flo
 
 ## The rubric ring a scribe draws round the rooms the company may enter next: a loop that overshoots its start.
 func _ring(cv: Control, c: Vector2, r: float, col: Color, seed_s: String, frac := 1.0) -> void:
+	var pts := _ring_line(c, r, seed_s, frac)
+	if pts.size() > 1:
+		cv.draw_polyline(pts, col, 3.0, true)
+
+func _ring_line(c: Vector2, r: float, seed_s: String, frac := 1.0) -> PackedVector2Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(seed_s)
 	var a0 := rng.randf() * TAU
@@ -1617,8 +1625,7 @@ func _ring(cv: Control, c: Vector2, r: float, col: Color, seed_s: String, frac :
 		var a := a0 + float(i) / 48.0 * TAU * 1.12
 		var rr := r + sin(a * 3.0 + ph) * 2.2 + float(i) / 48.0 * 3.0
 		pts.append(c + Vector2(cos(a), sin(a) * 0.92) * rr)
-	if pts.size() > 1:
-		cv.draw_polyline(pts, col, 3.0, true)
+	return pts
 
 ## Paints a figure in the chart's two inks, so a ruler drawn in colour sits on the sheet as an engraving would.
 func _sepia() -> ShaderMaterial:
@@ -1634,6 +1641,56 @@ void fragment() {
 	var m := ShaderMaterial.new()
 	m.shader = sh
 	return m
+
+## The road just walked is inked in as the screen opens, then the rings after it.
+func _start_quill(roads: Control) -> void:
+	if _quill_tw != null and _quill_tw.is_valid():
+		_quill_tw.kill()
+	if _quill_at == String(Run.r.at):
+		_quill = 1.0   # drawn again before the pen was done: the road and the rings stand finished
+	else:
+		_quill_at = String(Run.r.at)
+		_quill = 0.0
+		_roads = roads   # held here, not in the tween, which can outlive the chart
+		_quill_tw = create_tween()
+		_quill_tw.tween_interval(0.25)
+		_quill_tw.tween_method(func(v: float):
+			_quill = v
+			if is_instance_valid(_roads):
+				_roads.queue_redraw(), 0.0, 1.0, 1.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+## Co-op: anyone may chart a course on the sheet, in their ink (Cole, 2026-12-02); the host moves the company.
+func _lay_ink(chart: Control) -> void:
+	map_ink = _ChartInk.new()
+	map_ink.ui = self
+	map_ink.size = size
+	chart.add_child(map_ink)
+
+## What a room on the map says and does: its words, its sounds, the way there.
+func _room_button(b: TextureButton, id: String, n: Dictionary, ruler: String, live: bool) -> void:
+	var info: Array = TYPE_INFO.get(n.type, ["?", "?", "6f5036"])
+	var shown: bool = n.revealed or n.visited
+	var back_tip: String = "  (back along the road)" if live and int(n.layer) < Run.current_layer() else ""
+	b.tooltip_text = (("The ruler: " + Data.ENEMIES[ruler].name) if n.type == "boss" and ruler != "" and Data.ENEMIES.has(ruler) else "") + ("%s%s%s" % [info[0] if not (n.type == "boss" and ruler != "") else "", (" (%s)" % n.final_name) if n.get("final", false) else "", " · corrupted by the rising water" if n.get("corrupted", false) else ""]) + back_tip if shown else "Unscouted" + back_tip
+	if not b.disabled:
+		_lift(b, 1.14)
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var nid: String = id
+	b.set_meta("sfx_hover", "map.node.hover")
+	b.set_meta("sfx_press", "map.node.select")
+	b.pressed.connect(_act(func(): _enter(Run.move_to(nid)), "node:" + nid))
+
+## The line on the table under the sheet: what to do here.
+func _map_foot(y := 930.0) -> void:
+	var how := "Choose the next room (ringed in red), ahead or back along a road to a room not yet entered. Each step costs food and advances the doom clock; light burns every %s. Scouting reveals %d more columns for %d light." % ["step" if int(Run.shape().get("light_every", 2)) == 1 else "second step", int(Run.shape().get("scout_reveal", 3)), Run.scout_cost()]
+	if _lock():
+		how = "Drag across the chart to draw a course in your ink; right-click to wipe your lines. %s the next room." % ("You choose" if main.coop.is_host else main.coop.slot_name(1) + " chooses")
+	var hl := _lbl(how, Vector2(60, y), Vector2(1480, 40), 18, UiStyle.font_it, Color("e9dcba"))   # on the dark table, not the sheet (brighter and a size up: it read faint)
+	hl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hl.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.02, 0.8))
+	hl.add_theme_constant_override("outline_size", 4)
+	_toast(msg)
+	msg = ""
 
 func show_map() -> void:
 	Telemetry.where("descent: map")
@@ -1664,7 +1721,12 @@ func show_map() -> void:
 	screen_kind = "map"
 	# the table the chart is unrolled on, wider and taller than the stage so any window is filled
 	# (tools/art/inksdf/table.cpp)
-	_tex("res://assets/art/map/table.webp", Vector2(-400, -120), Vector2(2400, 1240))
+	var own := WorldMap.has(wk)   # every world's map is a thing of its own (world_map.gd); below, the one chart of before
+	if own:
+		WorldMap.warm(wk)
+		_tex("res://assets/art/map/table.webp", Vector2(-400, -120), Vector2(2400, 1240)).modulate = Color(0.86, 0.84, 0.86)
+	else:
+		_tex("res://assets/art/map/table.webp", Vector2(-400, -120), Vector2(2400, 1240))
 	var top := _panel(Vector2(16, 8), Vector2(1568, 92))
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_header(screen)
@@ -1678,6 +1740,10 @@ func show_map() -> void:
 	if UiStyle.dark:
 		chart.modulate = Color(0.8, 0.76, 0.7)
 	screen.add_child(chart)
+	if own:
+		WorldMap.lay(self, chart, wk, fresh)
+		_map_foot(937.0)   # clear of what hangs below the sheet: ice, fur, fringe
+		return
 	# the old folded chart, then what its maker inked there for this world: coast, hills and what lives in them
 	# (tools/art/chart/chart.py; the other screens are written on the plain sheet, sheet.png)
 	for pic in ["chart", "land/" + wk]:
@@ -1748,26 +1814,9 @@ func show_map() -> void:
 		for id in nexts:
 			_ring(roads, pos.call(nodes[id]), 38.0, MAP_RUB, String(id), clamp((_quill - 0.55) / 0.45, 0.0, 1.0))
 	)
-	if _quill_tw != null and _quill_tw.is_valid():
-		_quill_tw.kill()
-	if _quill_at == String(Run.r.at):
-		_quill = 1.0   # drawn again before the pen was done: the road and the rings stand finished
-	else:
-		_quill_at = String(Run.r.at)
-		_quill = 0.0
-		_roads = roads   # held here, not in the tween, which can outlive the chart
-		_quill_tw = create_tween()
-		_quill_tw.tween_interval(0.25)
-		_quill_tw.tween_method(func(v: float):
-			_quill = v
-			if is_instance_valid(_roads):
-				_roads.queue_redraw(), 0.0, 1.0, 1.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_start_quill(roads)
 	if _lock():
-		# co-op: anyone may chart a course on the sheet, in their ink (Cole, 2026-12-02); the host moves the company
-		map_ink = _ChartInk.new()
-		map_ink.ui = self
-		map_ink.size = size
-		chart.add_child(map_ink)
+		_lay_ink(chart)
 	var ruler: String = String(Run.r.get("commission", ""))
 	for id in nodes:
 		var n: Dictionary = nodes[id]
@@ -1798,15 +1847,7 @@ func show_map() -> void:
 			b.modulate = Color(1, 1, 1, 0.42)
 		elif not shown:
 			b.modulate = Color(1, 1, 1, 0.7)
-		var back_tip: String = "  (back along the road)" if nexts.has(id) and int(n.layer) < Run.current_layer() else ""
-		b.tooltip_text = (("The ruler: " + Data.ENEMIES[ruler].name) if n.type == "boss" and ruler != "" and Data.ENEMIES.has(ruler) else "") + ("%s%s%s" % [info[0] if not (n.type == "boss" and ruler != "") else "", (" (%s)" % n.final_name) if n.get("final", false) else "", " · corrupted by the rising water" if n.get("corrupted", false) else ""]) + back_tip if shown else "Unscouted" + back_tip
-		if not b.disabled:
-			_lift(b, 1.14)
-			b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		var nid: String = id
-		b.set_meta("sfx_hover", "map.node.hover")
-		b.set_meta("sfx_press", "map.node.select")
-		b.pressed.connect(_act(func(): _enter(Run.move_to(nid)), "node:" + nid))
+		_room_button(b, id, n, ruler, nexts.has(id))
 		chart.add_child(b)
 		if shown and n.get("final", false):
 			# the end of a shape without a ruler: the reliquary, the gauntlet, the deepest cache, the gate
@@ -1858,15 +1899,7 @@ func show_map() -> void:
 		t.position = Vector2(lx + 40, 851)
 		t.size = Vector2(float(e[2]) + 4.0, 26)
 		lx += 34.0 + 6.0 + float(e[2]) + 16.0
-	var how := "Choose the next room (ringed in red), ahead or back along a road to a room not yet entered. Each step costs food and advances the doom clock; light burns every %s. Scouting reveals %d more columns for %d light." % ["step" if int(Run.shape().get("light_every", 2)) == 1 else "second step", int(Run.shape().get("scout_reveal", 3)), Run.scout_cost()]
-	if _lock():
-		how = "Drag across the chart to draw a course in your ink; right-click to wipe your lines. %s the next room." % ("You choose" if main.coop.is_host else main.coop.slot_name(1) + " chooses")
-	var hl := _lbl(how, Vector2(60, 930), Vector2(1480, 40), 18, UiStyle.font_it, Color("e9dcba"))   # on the dark table, not the sheet (brighter and a size up: it read faint)
-	hl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hl.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.02, 0.8))
-	hl.add_theme_constant_override("outline_size", 4)
-	_toast(msg)
-	msg = ""
+	_map_foot()
 	if fresh:
 		UiFlair.unroll(chart, Rect2(20, 104, 1560, 812))   # the chart is taken out and unrolled on the table (2026-12-02)
 
@@ -1946,6 +1979,7 @@ func after_fight(s: Dictionary) -> void:
 	var n := Run.node(Run.r.at)
 	Run.r.belt = s.get("belt", [])
 	var sum := Run.after_combat(s, n)
+	WorldMap.warm(String(Run.r.get("world", "drowned")))   # the map is ready before the spoils are taken
 	Run.r.resolving = ""
 	Run.save()
 	var where: String = String(n.get("room_name", ""))
@@ -4364,6 +4398,7 @@ func show_threshold() -> void:
 
 func show_end() -> void:
 	Telemetry.where("descent: end")
+	WorldMap.forget()
 	var won: bool = Run.r.outcome == "victory"
 	# the browser demo ends when a Drowned ruler falls (Cole, 2026-12-06): checked before end_run() files the result
 	var demo_end := Demo.active() and won and Run.shape_id() == "hunt" and String(Run.r.get("world", "drowned")) == Demo.WORLD
@@ -4712,24 +4747,26 @@ class _ChartInk extends Control:
 				c.queue_free()
 		var co: Coop = ui.main.coop
 		var at := String(Run.r.get("at", ""))
+		var wk := String(Run.r.get("world", "drowned"))
 		for st in co.strokes:
 			if String(st.at) == at and (st.pts as PackedVector2Array).size() > 1:
-				for l in quill(st.pts, co.slot_ink(int(st.slot))):
+				for l in quill(st.pts, WorldMap.coop_ink(wk, co.slot_ink(int(st.slot))), WorldMap.coop_base(wk)):
 					add_child(l)
 	func _redraw_live() -> void:
 		for c in _live_nodes:
 			c.queue_free()
 		_live_nodes = []
+		var wk := String(Run.r.get("world", "drowned"))
 		if live.size() > 1:
-			for l in quill(live, ui.main.coop.slot_ink(ui.main.coop.my_slot)):
+			for l in quill(live, WorldMap.coop_ink(wk, ui.main.coop.slot_ink(ui.main.coop.my_slot)), WorldMap.coop_base(wk)):
 				add_child(l)
 				_live_nodes.append(l)
 	## A quill line, not a digital pen (Cole, 2026-12-02): iron-gall ink tinted with the player's colour; the stroke
 	## swells where the hand moved slowly and pinches where it ran, the nib runs drier along it, the ink bleeds a
 	## little into the paper, and it blots where the nib touched down and lifted. Seeded from the stroke, so it looks
 	## the same on every redraw and on every machine.
-	static func quill(pts: PackedVector2Array, col: Color) -> Array:
-		var ink := col.lerp(Color("2b1d12"), 0.35)
+	static func quill(pts: PackedVector2Array, col: Color, base := Color("2b1d12")) -> Array:
+		var ink := col.lerp(base, 0.35)
 		var rng := RandomNumberGenerator.new()
 		rng.seed = int(pts[0].x * 73.0 + pts[0].y * 131.0) + pts.size()
 		var sm := pts
