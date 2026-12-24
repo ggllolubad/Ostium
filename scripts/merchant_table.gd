@@ -613,7 +613,7 @@ func _mine(want: Dictionary) -> void:
 	hits["gold"] = l
 	if not ui._lock():
 		_line("The Merchant", J.title, 34, UiStyle.font_bl, HORIZONTAL_ALIGNMENT_LEFT)
-	_line("He trades in what comes back from %s." % Run.world_name().replace("The ", "the "), J.says, 19, UiStyle.font_it, HORIZONTAL_ALIGNMENT_CENTER)
+	_line("He trades in what comes back from %s." % Run.world_name().replace("The ", "the "), J.says, 19, UiStyle.font_it, HORIZONTAL_ALIGNMENT_LEFT)
 
 func _line(tx: String, r: Array, fs: int, f: FontFile, al: int) -> void:
 	var l := ui._lbl(tx, Vector2(r[0], r[1]), Vector2(r[2], r[3]), fs, f, CREAM)
