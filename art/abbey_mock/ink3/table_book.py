@@ -81,7 +81,7 @@ def scribble(S, bk, o, L, seed=3):
     for d, u0, u1, v, th, c in L:
         u = u0
         while u < u1 - .02:
-            e = min(u1, u + .05 + .13 * r.random()); n = 9; a = np.linspace(u, e, n); uu = a if d > 0 else 1 - a; x, y, z = bk.page(d, uu, np.full(n, v), .0010); z = z + th * .5 * np.sin(np.arange(n) * 2.4 + r.random() * 6); C.setdefault(c, []).append(tube(np.stack([x, y, z], 1), th, 4)); u = e + .022
+            e = min(u1, u + .05 + .13 * r.random()); n = 9; a = np.linspace(u, e, n); uu = a if d > 0 else 1 - a; x, y, z = bk.page(d, uu, np.full(n, v), .0010); z = z + min(th, .0014) * .5 * np.sin(np.arange(n) * 2.4 + r.random() * 6); C.setdefault(c, []).append(tube(np.stack([x, y, z], 1), th, 4)); u = e + .022
     for c, m in C.items(): S.add(add(m).move(*o), 'plain', c, ink=0, shine=0, shadow=False)
 
 

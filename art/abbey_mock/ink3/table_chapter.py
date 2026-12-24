@@ -172,12 +172,12 @@ def demo(S):
     for i, p in enumerate(((712, 470), (712, 620), (1100, 540))): c = at(*p); shoot.lay(S, 'wax_%d' % i, (c[0], 0, c[2]), LAY['places']['seal']['y'], LAY['places']['seal']['m'])
 
 
-GL = ('#201e22', '#121114'); HAB = ('#7d7364', '#5c5448'); CLO = ('#1e1c21', '#131217'); PALE = ('#b98e76', '#94685a'); THREAD = ('#77705f', '#544e42')
+GL = ('#201e22', '#121114'); HAB = ('#7d7364', '#5c5448'); CLO = ('#1e1c21', '#131217'); PALE = ('#96705c', '#775246'); THREAD = ('#77705f', '#544e42')
 def glove(S, wrist, fwd, left, y, curl, spread, up, k=1.0):
     """a stitched black glove as the figure wears it: blunt ends, a seam down every finger, three ribs on the back, a laced cuff that goes up into the sleeve. Thumb and first finger are cut
     short for turning leaves, and his own pale fingertips stand out of them. up: the way his arm goes. -> where the wrist is"""
     F = A((fwd[0], 0, fwd[1])); F /= np.linalg.norm(F); X = np.cross((0, 1, 0), F) * (-1 if left else 1); f, J, Th = fk.hand_f(curl, spread, .25, 1.02); o = A((wrist[0], y, wrist[1])); put = lambda m: m.scale(k).place(o, X, (0, 1, 0), F); g0 = fk._groove
-    b, m, n, e, r, q = J[0]; tips = [(n + (e - n) * .10, e, r), (Th[2] + (Th[3] - Th[2]) * .15, Th[3], .0100)]; cut = lambda p, c, t, rr: s_cap(p, c + (t - c) * .5, t + (t - c) * 1.3, rr * 1.55)
+    b, m, n, e, r, q = J[0]; tips = [(n + (e - n) * (.50 if left else .10), e, r), (Th[2] + (Th[3] - Th[2]) * .15, Th[3], .0100)]; cut = lambda p, c, t, rr: s_cap(p, c + (t - c) * .5, t + (t - c) * 1.3, rr * 1.55)
     def fg(p):
         d = f(p) - .0017
         for b_, m_, n_, e_, r_, q_ in J[1:]: d = smin(d, s_ell(p, e_ + (0, .0008, 0), (r_ * 1.02, r_ * .98, r_ * 1.05)), .003)      # blunt, with a little air in the end
@@ -186,10 +186,10 @@ def glove(S, wrist, fwd, left, y, curl, spread, up, k=1.0):
     fk._groove = lambda d, *a: d
     try: G = sdf(fg, (-.095, -.004, -.050), (.075, .066, .200), .0021)
     finally: fk._groove = g0
-    S.add(put(G), 'leather', *GL, shine=.26, gloss=7, ink=.95); S.add(put(sdf(lambda p: smax(f(p), np.minimum(*[s_cap(p, c - (t - c) * .3, t + (t - c), rr * 1.45) for c, t, rr in tips]), .001), (-.095, -.004, .040), (.040, .060, .200), .0018)), 'skin', *PALE, shine=.18, ink=.9)
+    S.add(put(G), 'leather', *GL, shine=.11, gloss=5, ink=.95); S.add(put(sdf(lambda p: smax(f(p), np.minimum(*[s_cap(p, c - (t - c) * .3, t + (t - c), rr * 1.45) for c, t, rr in tips]), .001), (-.095, -.004, .040), (.040, .060, .200), .0018)), 'skin', *PALE, shine=.18, ink=.9)
     N = []
     for (c, t, rr), h in zip(tips, (.62, .80)): v = t - c; v /= np.linalg.norm(v); u = np.cross(np.cross(v, (0, 1, 0)), v); u /= np.linalg.norm(u); N.append(ball(rr * .62, .0014, rr * .78, 12).place(t + u * rr * (.64 if h < .7 else .78) + v * rr * .28, np.cross(u, v), u, v))
-    S.add(put(add(N)), 'skin', '#c9a48c', '#a07a68', shine=.5, ink=.8)
+    S.add(put(add(N)), 'skin', '#a68570', '#856254', shine=.3, ink=.8)
     def skin_y(x, z):      # the top of the glove over (x, z)
         ys = np.linspace(.062, .002, 61); p = np.stack([np.full(61, x), ys, np.full(61, z)], 1); fk._groove = lambda d, *a: d
         try: d = fg(p)
@@ -206,7 +206,7 @@ def glove(S, wrist, fwd, left, y, curl, spread, up, k=1.0):
     up = A(up) / np.linalg.norm(up); w0 = o + (X * .001 + F * .012) * k + A((0, .0205, 0)) * k; w1 = o - F * .030 * k + A((0, .0245, 0)) * k; w2 = w1 + up * .115; Pt = smooth_path([w0, w1, w1 + up * .05, w2], 8); nn = len(Pt); D = np.gradient(Pt, axis=0); D /= np.linalg.norm(D, axis=1)[:, None]; U = np.cross(np.cross(D, (0, 1, 0)), D); U /= np.linalg.norm(U, axis=1)[:, None]; Sd = np.cross(D, U); t = np.linspace(0, 1, nn); ra, rb = np.interp(t, [0, .25, 1], [.0345, .0340, .0480]) * k, np.interp(t, [0, .25, 1], [.0235, .0265, .0440]) * k
     surf = lambda j, a, off=0.0: Pt[j] + Sd[j] * np.sin(a) * (ra[j] + off) + U[j] * np.cos(a) * (rb[j] + off)
     def cf(u, v): j = (v * (nn - 1)).round().astype(int); a = u * 2 * np.pi; w = 1 + .025 * np.sin(v * 21 + 2 * np.sin(a)); p = Pt[j] + Sd[j] * (np.sin(a) * ra[j] * w)[..., None] + U[j] * (np.cos(a) * rb[j] * w)[..., None]; return p[..., 0], p[..., 1], p[..., 2]
-    S.add(thick(grid(cf, 44, nn, wrapu=True), .0018), 'leather', *GL, shine=.24, gloss=7, ink=.9); js = np.linspace(nn * .28, nn - 2, 6).astype(int); La = []
+    S.add(thick(grid(cf, 44, nn, wrapu=True), .0018), 'leather', *GL, shine=.10, gloss=5, ink=.9); js = np.linspace(nn * .28, nn - 2, 6).astype(int); La = []
     for j0, j1 in zip(js[:-1], js[1:]): La += [tube([surf(j0, -.17, .0022), (surf(j0, 0, .0040) + surf(j1, 0, .0040)) / 2, surf(j1, .17, .0022)], .0011, 5), tube([surf(j0, .17, .0022), (surf(j0, 0, .0046) + surf(j1, 0, .0046)) / 2, surf(j1, -.17, .0022)], .0011, 5)]
     S.add(add(La), 'straw', *THREAD, ink=.5); return w1
 

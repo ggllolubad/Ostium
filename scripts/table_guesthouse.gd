@@ -117,7 +117,22 @@ func goods_now() -> Array:
 
 func _slip(k: String, t: String, on: bool, tip: String, cb: Callable) -> Dictionary:
 	var a: Array = kit.J.tags[k]
-	return {"key": k, "place": "things", "id": k, "rect": Rect2(a[0], a[1] - 2, a[2], a[3] + 4), "tag": Rect2(a[0], a[1] + 1, a[2], a[3] - 2), "name": t, "fs": 20, "off": not on, "tip": tip, "cb": cb}
+	return {"key": k, "place": "things", "id": k, "rect": Rect2(a[0], a[1] - 2, a[2], a[3] + 4), "tag": Rect2(a[0], a[1] + 1, a[2], a[3] - 2), "name": t, "fs": 20 if k == "take" else 18, "off": not on, "tip": tip, "cb": cb}
+
+## "Send away" is written in red: it is for good.
+func _tag_words(b: Button, w: Dictionary) -> void:
+	super._tag_words(b, w)
+	if w.key == "away" and not b.disabled:
+		_red(b)
+
+func _over(b: Button, on: bool) -> void:
+	super._over(b, on)
+	if b != null and not b.disabled and b.has_meta("piece") and is_instance_valid(b.get_meta("piece")) and (b.get_meta("piece") as TablePiece).key == "away":
+		_red(b)
+
+func _red(b: Button) -> void:
+	for l in b.find_children("*", "Label", true, false):
+		(l as Label).add_theme_color_override("font_color", RUBRIC)
 
 func _turn_to(id: int) -> void:
 	sel_hero = id
@@ -154,20 +169,20 @@ func _guests() -> void:
 	page = clampi(page, 0, pages - 1)
 	var hd := _lbl("The Book of Guests", Vector2(lp[0], lp[1] - 6), Vector2(lp[2], 34), 27, UiStyle.font_bl, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
 	hd.set_meta("no_flair", true)
-	var y: float = lp[1] + 32
+	var y: float = lp[1] + 30
 	for i in range(page * PER, mini(ros.size(), page * PER + PER)):
 		var h: Dictionary = ros[i]
 		var id := int(h.id)
 		var on := id == sel_hero
-		_row(Vector2(lp[0] - 8, y - 1), Vector2(lp[2] + 14, 46), func(): _turn_to(id), on, Abbey.reason_rule(h))
-		_portrait(h.key, Vector2(lp[0] + 2, y + 2), Vector2(34, 40), false, null, not Abbey.can_descend(h))
+		_row(Vector2(lp[0] - 8, y - 1), Vector2(lp[2] + 14, 49), func(): _turn_to(id), on, Abbey.reason_rule(h))
+		_portrait(h.key, Vector2(lp[0] + 2, y + 3), Vector2(35, 42), false, null, not Abbey.can_descend(h))
 		var st := _status(h)
 		var sw: float = UiStyle.font_it.get_string_size(st[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 4.0
-		var fs := _fit_fs(h.name, lp[2] - 46 - sw - 8, 19, 13)
-		_lbl(h.name, Vector2(lp[0] + 44, y + 1), Vector2(lp[2] - 44 - sw - 4, 25), fs, UiStyle.font_sc, INK)
-		_lbl("%s · level %d · %s" % [String(Data.HEROES[h.key].name).trim_prefix("The "), int(h.level), h.get("reason", "")], Vector2(lp[0] + 44, y + 23), Vector2(lp[2] - 46, 20), 14, UiStyle.font_it, BROWN)
+		var fs := _fit_fs(h.name, lp[2] - 46 - sw - 8, 20, 14)
+		_lbl(h.name, Vector2(lp[0] + 45, y + 1), Vector2(lp[2] - 45 - sw - 4, 26), fs, UiStyle.font_sc, INK)
+		_lbl("%s · level %d · %s" % [String(Data.HEROES[h.key].name).trim_prefix("The "), int(h.level), h.get("reason", "")], Vector2(lp[0] + 45, y + 25), Vector2(lp[2] - 47, 22), 15, UiStyle.font_it, BROWN)
 		_lbl(st[0], Vector2(lp[0] + lp[2] - sw, y + 4), Vector2(sw, 20), 14, UiStyle.font_it, st[1], HORIZONTAL_ALIGNMENT_RIGHT)
-		y += 47
+		y += 50
 	if pages > 1:
 		for d in [-1, 1]:
 			var b := _turn(d, page + d >= 0 and page + d < pages, func(): page += d; refresh())
@@ -214,9 +229,9 @@ func _guest() -> void:
 	_lbl("%d descent%s" % [int(h.get("descents", 0)), "" if int(h.get("descents", 0)) == 1 else "s"], Vector2(tx, y + 61), Vector2(tw, 22), 16, UiStyle.font_it, BROWN)
 	_lbl("Health %d · Armour %d" % [Run.max_hp(h), max(0, int(Data.HEROES[h.key].armor) + int(Run.stats(h).get("armor", 0)))], Vector2(tx, y + 84), Vector2(tw, 22), 16, UiStyle.font_sc, BROWN)
 	_lbl("Grit %d" % Run.grit(h), Vector2(tx, y + 105), Vector2(tw, 22), 16, UiStyle.font_sc, BROWN)
-	_rich("[i]Reason:[/i] [b]%s[/b]. %s [color=#5a4030]%s[/color]" % [h.reason, Abbey.A.reasons[h.reason].text, Abbey.reason_rule(h)], Vector2(x + 2, y + 152), Vector2(w - 4, 76), 18)
-	_lbl("Stress %d" % int(h.stress), Vector2(x + 2, y + 238), Vector2(96, 26), 18, UiStyle.font_sc, RUBRIC)
-	_bar(Vector2(x + 96, y + 246), w - 104, int(h.stress) / 200.0, Color("8a1a14"))
+	_rich("[i]Reason:[/i] [b]%s[/b]. %s [color=#5a4030]%s[/color]" % [h.reason, Abbey.A.reasons[h.reason].text, Abbey.reason_rule(h)], Vector2(x + 2, y + 152), Vector2(w - 4, 82), 19)
+	_lbl("Stress %d" % int(h.stress), Vector2(x + 2, y + 246), Vector2(96, 28), 19, UiStyle.font_sc, RUBRIC)
+	_bar(Vector2(x + 100, y + 255), w - 108, int(h.stress) / 200.0, Color("8a1a14"))
 	var notes := []
 	for inj in h.injuries:
 		notes.append(Run.C.injuries[inj].name)
@@ -225,9 +240,9 @@ func _guest() -> void:
 		notes.append("%d Dread" % dr)
 	if not Abbey.can_descend(h):
 		notes.append("Shattered: %d descent%s to recover, or Wenna's mending" % [int(h.shattered), "" if int(h.shattered) == 1 else "s"])
-	_lbl(("Wounds: " + ", ".join(notes)) if not notes.is_empty() else "No wounds that show.", Vector2(x + 2, y + 276), Vector2(w - 4, 70), 18, UiStyle.font_it, RUBRIC if not notes.is_empty() else BROWN)
+	_lbl(("Wounds: " + ", ".join(notes)) if not notes.is_empty() else "No wounds that show.", Vector2(x + 2, y + 288), Vector2(w - 4, 76), 19, UiStyle.font_it, RUBRIC if not notes.is_empty() else BROWN)
 	var worn := Run.SLOTS.filter(func(s): return not h.gear[s].is_empty()).size()
-	_lbl("%d cards in the deck%s.\nGear worn: %d of 4." % [h.deck.size(), (" · " + Run.C.subclass_text.get(h.subclass, [""])[0]) if h.subclass != "" else "", worn], Vector2(x + 2, y + 350), Vector2(w - 4, 54), 18, UiStyle.font_it, BROWN)
+	_lbl("%d cards in the deck%s.\nGear worn: %d of 4." % [h.deck.size(), (" · " + Run.C.subclass_text.get(h.subclass, [""])[0]) if h.subclass != "" else "", worn], Vector2(x + 2, y + 370), Vector2(w - 4, 56), 19, UiStyle.font_it, BROWN)
 
 func _strangers() -> void:
 	var L_: Dictionary = kit.J.letters
@@ -252,10 +267,10 @@ func _strangers() -> void:
 		l.add_theme_constant_override("line_spacing", -4)
 		var two := UiStyle.font_sc.get_string_size(h.name, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x > w
 		var y := a.y + (42 if two else 24)
-		_lbl("%s · level %d" % [String(Data.HEROES[h.key].name).trim_prefix("The "), int(h.level)], Vector2(x, y), Vector2(w, 20), 15, UiStyle.font_it, BROWN)
-		_lbl("Reason: %s" % h.reason, Vector2(x, y + 19), Vector2(w, 20), 15, UiStyle.font_it, BROWN)
+		_lbl("%s · level %d" % [String(Data.HEROES[h.key].name).trim_prefix("The "), int(h.level)], Vector2(x, y), Vector2(w, 21), 16, UiStyle.font_it, Color("4a3222"))
+		_lbl("Reason: %s" % h.reason, Vector2(x, y + 20), Vector2(w, 21), 16, UiStyle.font_it, Color("4a3222"))
 		if not ok:
-			_lbl("not yet sanctioned", Vector2(a.x, a.y + 116), Vector2(140, 20), 14, UiStyle.font_it, RUBRIC)
+			_lbl("not sanctioned", Vector2(a.x + 36, a.y + 116), Vector2(110, 20), 14, UiStyle.font_it, RUBRIC)
 
 func _wears() -> void:
 	var J := kit.J
