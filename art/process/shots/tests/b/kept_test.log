@@ -1,0 +1,29 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   played last in the Ordo, a 'last' card goes back to the deck
+ok   keeps() says so before the card resolves ([false, true])
+ok   played before the end, it exhausts
+ok   alone in the Ordo it is both first and last: kept
+ok   played first, a 'first' card is kept
+ok   played second, it exhausts
+ok   straight after another hero's card, a 'Handoff' card is kept
+ok   first in the Ordo is no Handoff: it exhausts
+ok   after the same hero's own card: it exhausts
+ok   an Exhaust card exhausts and a plain card is discarded, wherever they stand
+ok   two copies: the one played last is kept, the other exhausts
+ok   preview: 'last' first exhausts, Handoff after another hero is kept, 'last' at the end is kept ([-1, 0, 1, 0, 1])
+ok   preview: the chips with burnt edges are the misplaced 'last' card and the plain Exhaust card ([true, false, false, true, false])
+ok   a Rite will exhaust
+ok   a Temporary card will exhaust
+ok   a flask from the belt is used up, not exhausted
+ok   an echo of a card exhausts nothing
+ok   a plain card does not exhaust
+ok   preview: the Duelist's plan leaves 2 exhausted and 2 discarded ({ "hand": -4, "discard": 2, "exhaust": 2 })
+ok   the preview moves nothing in the real fight
+ok   and the round does the same (exhausted ["t_last", "t_burn"], discarded ["t_hand", "t_last"])
+ok   a card counting the exhausted pile after a kept card counts 0 (dealt 0)
+ok   34 Kept cards in the data (34)
+ok   one plain Exhaust rework checked in each calling (7 of 7)
+ok   Sweep first in the Ordo is kept
+ok   Sweep second in the Ordo exhausts
+FAILS: 0

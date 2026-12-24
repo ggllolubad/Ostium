@@ -1,0 +1,13 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   68 events (40 and the 28 new ones): 68
+ok   every event has its own id
+ok   every event has a title, a text and three options whose outcomes, targets and prices the game knows
+ok   an option that needs gold or a supply says so on its label
+ok   every world has at least four events of its own []
+ok   and four more that can turn up anywhere
+ok   all 204 options do what their outcome says []
+ok   The Scales: gold can be weighed for a relic while there is room for one
+ok   with no room for a relic the option is shut, and the page can say why
+ok   the other two options stay open
+FAILS: 0

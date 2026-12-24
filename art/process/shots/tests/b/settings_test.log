@@ -1,0 +1,46 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   shortcuts start on their usual keys
+ok   a shortcut answers its own key only
+ok   and not with Ctrl held: that is another shortcut
+ok   a shortcut moves to a new key
+ok   taking a key another shortcut holds swaps the two
+ok   no two shortcuts share a key
+ok   Esc and Enter cannot be given away
+ok   changed keys are saved with the settings
+ok   and read back at the next launch
+ok   Reset keys puts every key back
+ok   reduced motion is off and the reading size normal until chosen
+ok   (the test's box stands where it was put)
+ok   with reduced motion on, the screen shake does nothing
+ok   with it off, the shake moves the screen
+ok   and comes to rest where it started
+ok   the large reading size is a quarter bigger
+ok   v-sync on, no frame limit and a maximised window until chosen
+ok   the frame limit is applied
+ok   and lifted
+ok   the controller script is loaded with the game
+ok   a stick resting off-centre does not move the pointer
+ok   a full push is full speed
+ok   a half push is slow, for fine aim
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+ok   the Display, Sound, Game and Controls pages all build
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+ok   clicking a key's button waits for the new key
+ok   the next key pressed becomes the shortcut's key
+ok   Esc leaves the key as it was
+ok   the version line names the game, its version and the build: Ostium 0.10.0 · Playtest · local build
+FAILS: 0

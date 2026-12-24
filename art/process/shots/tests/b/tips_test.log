@@ -1,0 +1,23 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   every tip is in the Codex's order
+ok   a new save is welcomed before any tip
+ok   play without tips: none play
+ok   asked once only
+ok   a save that has played is not asked
+ok   a save that knew the Ordo is not taught its parts again
+ok   play with tips: the yard's comes first
+ok   the church: the crypt's offer, no tip over it
+ok   first fight: the first tip
+ok   a click moves a reading step on
+ok   a click does not skip a step to do
+ok   clicking the card moves on
+ok   aiming it moves on
+ok   a course on a foe has its tip (combat_courses)
+ok   then the Conjunction (combat_conj)
+tips seen: ["combat_basics", "combat_order", "combat_ranks", "combat_foes", "combat_swap", "calling_bulwark", "combat_defences", "calling_elementalist", "calling_duelist"]
+ok   never more than one tip a round ([1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0])
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+tips_test: PASS

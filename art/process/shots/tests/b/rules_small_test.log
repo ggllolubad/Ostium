@@ -1,0 +1,12 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   a course that lands gives the Vessel his Tithe
+ok   a course the foe is immune to gives him nothing
+ok   nor one resisted away to nothing
+ok   nor one a Ward takes whole
+ok   one that gets past a Ward in part does
+ok   a fizzled card leaves the Prime for the next action (target is gone)
+ok   which then spends it (4 damage from a 1-damage card)
+ok   a full hand draws no more (10 cards)
+ok   and one short of full draws one
+FAILS: 0

@@ -1,0 +1,28 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   rl_censer_chain is in the pool with its icon
+ok   rl_smoked_glass is in the pool with its icon
+ok   rl_whetstone_psalter is in the pool with its icon
+ok   rl_knotted_cord is in the pool with its icon
+ok   rl_thurible is in the pool with its icon
+ok   rl_warding_salt is in the pool with its icon
+ok   rl_barbed_rosary is in the pool with its icon
+ok   rl_door_wedge is in the pool with its icon
+ok   rl_tithe_box is in the pool with its icon
+ok   rl_beggars_bowl is in the pool with its icon
+ok   Censer Chain: each hero has 1 Thrift (first card costs 1 less)
+ok   Smoked Glass: 1 Dodge
+ok   Whetstone Psalter: Empower 4 on the first hit
+ok   Knotted Cord: 1 more Grit
+ok   Thurible: Prime 1 per hero
+ok   Warding Salt: 1 Ward in round 1
+ok   Barbed Rosary: 2 Riposte
+ok   Door Wedge: round 1 Block kept into round 2
+ok   Door Wedge: gone in round 3
+ok   without it, round 1 Block is gone in round 2
+ok   Tithe Box: +2 vigour on round 1
+ok   Tithe Box: 5 stress
+ok   Beggar's Bowl: 40% more gold
+ok   Beggar's Bowl: 10% more stress
+ok   Beggar's Bowl: 10 stress lands as 11
+relics: 0 failed

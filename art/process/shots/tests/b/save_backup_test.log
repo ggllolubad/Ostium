@@ -1,0 +1,27 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   a first launch with no save makes no backup
+ok   a launch copies a save that reads into backups/, once
+ok   the copy holds the save as it stood
+ERROR: Parse JSON failed. Error at line 0: Expected ']'
+   at: parse_string (core/io/json.cpp:576)
+ERROR: Parse JSON failed. Error at line 0: Expected ']'
+   at: parse_string (core/io/json.cpp:576)
+WARNING: Run.meta_load: Your save could not be read. The abbey has been restored from the last backup that could (meta_20261224_175018_launch). The unreadable file is kept beside your saves as meta.json.unreadable.
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+ok   an unreadable save is replaced from the newest backup (ostia 777)
+ok   the player is told what happened
+ok   the unreadable file is kept beside the saves
+ok   and the save on disk reads again
+ok   the unreadable file was never copied among the backups
+ERROR: Parse JSON failed. Error at line 0: Expected ']'
+   at: parse_string (core/io/json.cpp:576)
+ERROR: Parse JSON failed. Error at line 0: Expected ']'
+   at: parse_string (core/io/json.cpp:576)
+WARNING: Run.meta_load: Your save could not be read and no backup was found, so a new abbey has been begun. The unreadable file is kept beside your saves as meta.json.unreadable.
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+ok   with no backup a new abbey begins, and the notice says so
+ok   the unreadable file is still kept
+ok   the newest 3 launch backups are kept (3)
+ok   a co-op backup is not pushed out by launch backups
+FAILS: 0

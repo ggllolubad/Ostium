@@ -1,0 +1,28 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   without a window the background loading is off
+ok   every listed picture exists []
+ok   the room's three paintings are listed
+ok   each figure's layers are listed { "bulwark": 34, "elementalist": 50, "bog_body": 58, "turf_wife": 58 }
+ok   no picture is listed twice (two bog bodies share one set)
+ok   the art of the heroes' cards is listed (48)
+ok   every picture the built fight holds (203) was on its list []
+ok   pictures asked for in the background arrive (49)
+ok   all of them are held, none still loading
+ok   so the fight's own load() of each is answered from memory
+ok   once the fight is built, everything but what is to be kept is let go
+ok   without a window a fight is built at once, as before
+ok   on the map the company's own pictures are warmed (192)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+ok   a step onto a fight: the map stays up while the ink comes in and nothing is built yet
+ok   the fight's pictures come in and the wait ends
+ok   the ink covered the whole screen when the fight was built
+ok   the fight is built with every figure, and the map is put away
+ok   and saved, so closing the game here resumes it
+ok   afterwards only the company's pictures are still held
+FAILS: 0

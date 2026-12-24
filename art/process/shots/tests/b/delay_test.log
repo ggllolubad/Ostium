@@ -1,0 +1,20 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   a Delayed foe is put off and gains Tenacity
+ok   it takes no action in the round it is Delayed
+ok   next round it holds two places in the queue
+ok   the first shows the owed action (Beta)
+ok   the second its own for the round (Alpha)
+ok   Tenacity turns away a Delay in the round it pays
+ok   and a Stun
+ok   it takes the owed action, then its own (["Beta", "Alpha"])
+ok   after which nothing is owed
+ok   the round after, it can be Delayed again
+ok   over four rounds with two Delays it still takes four actions
+ok   a Stunned foe that owes an action loses one of the two, not both (["Alpha"])
+ok   a foe slain while it owes an action: the other acts once and nothing breaks
+ok   Stopped Clock no longer Delays the same foe two rounds in a row
+ok   the round's own action is not weakened (8)
+ok   the Chronomancer's mastery is read
+ok   an action Stopped Clock put off deals 25% less (6 against 8)
+FAILS: 0

@@ -1,0 +1,63 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ok   103 relics (24 + 79): 103
+ok   every relic has a tier and text
+ok   one hoard relic for each of the 15 worlds
+ok   a relic not yet drawn shows the placeholder icon
+ok   relic drops never give a hoard relic
+ok   calling relics drop only with their calling
+ok   drops lean on Common, then Uncommon, then Rare: { "C": 275, "U": 117, "R": 8 }
+ok   Gambler's Teeth: every foe has 2 Might
+ok   Gambler's Teeth: +1 vigour every round
+ok   Rush Poppet: every foe begins with 2 Hex
+ok   Weathervane: every foe begins with a course
+ok   Notched Hour-Candle: +2 vigour on round 3
+ok   Iron Hinge: Fortified Block grows by 3
+ok   Mason's Plumb-Bob: half kept when the hero did not move
+ok   Water-Clock: 1 Block per unspent Prime, up to 4
+ok   Rearguard Horn: the last rank has Dodge
+ok   Cutpurse's Thimble: rank I draws 1 more
+ok   Wall Rivet: spends half the Block, up to 12, as damage
+ok   Copper Coil: Static ticks at round end
+ok   Tally Stick: 1 unspent vigour carries over
+ok   Martyr's Chain: hits deal 3 more
+ok   Martyr's Chain: no healing in fights
+ok   Lead Ampoule: a foe with 9 Toxin hits for less
+ok   Drum of the Charge: hits go past Block at 8 Momentum
+ok   Grave-Dirt Locket: 50% more at Death's Door
+ok   Cracked Prism: more damage to a foe with 3 courses (10 from 8, Weaken counted)
+ok   Black Mirror Shard and Scold's Bridle: a blow stopped by Block
+ok   Black Mirror Shard: once each round
+ok   Butcher's Hook: Bleed on a Marked foe adds 1
+ok   Toad-Stone: 6 Hex counts as Marked
+ok   Rusted Gate Key: Taunt brings 4 Block
+ok   Sundial Gnomon: a Delayed foe is Vulnerable
+ok   Almanac Page: the first Prime is 2 more, once
+ok   Witch Bottle: a cleanse lays Hex on the foremost foe
+ok   Leech Jar and Pilgrim's Ash Cross: a bleeding foe dies
+ok   Gallows Thread: the others gain 2 Doom
+ok   Hangman's Knot: 1 vigour an Execute, up to 2 a round
+ok   Last Rites Oil: the others shed 10 stress
+ok   Coffin Nail: 2 Might, the first time only
+ok   Rope Pin: a Swap gives both 3 Block
+ok   Spurred Boot: 1 Might, once a round
+ok   Ash Urn, Bone Dice and Charnel Lamp
+ok   Lodestone: 3 Block on a Conjunction
+ok   Twin-Wick Candle: the first Conjunction goes off twice
+ok   Twin-Wick Candle: once a fight
+ok   Lodestone: a foe's Conjunction pays nothing
+ok   Drown: Tenacity turns it away
+ok   Drown: silences a foe without Tenacity
+ok   Drown: the silenced foe gains Tenacity as it loses its action
+ok   The Drowned King's Signet: damage and stress shed
+ok   The Last Hour's Hand: Absolute Zero at 4x
+ok   Black Wick: a Hollow foe's Burn deals 50% more
+ok   Mire Ladle: the pool lasts 5 rounds
+ok   Fence's Thumb-Ring: merchants 20% less
+ok   Moneylender's Scale: double gold, dearer merchants
+ok   Cork Bandolier: the belt holds 1 more
+ok   Pry-Bar Tip: a cache opens without tools
+ok   Shrine Candle Stub: prayer costs no gold
+ok   Field Kettle: rest heals 40%
+ok   the Drowned King's hoard gives his Signet first
+relics2: 0 failed

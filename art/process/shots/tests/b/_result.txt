@@ -1,0 +1,16 @@
+phase_enrage_test exit 0 1 s, FAIL lines: 0, script errors: 0
+review_fixes_test exit 0 1 s, FAIL lines: 0, script errors: 0
+delay_test exit 0 2 s, FAIL lines: 0, script errors: 0
+rules_small_test exit 0 1 s, FAIL lines: 0, script errors: 0
+save_backup_test exit 0 1 s, FAIL lines: 0, script errors: 0
+hand_hover_test exit 0 10 s, FAIL lines: 0, script errors: 0
+settings_test exit 0 2 s, FAIL lines: 0, script errors: 0
+key_walk_test exit 0 62 s, FAIL lines: 0, script errors: 0
+tips_test exit 0 77 s, FAIL lines: 0, script errors: 0
+events_test exit 0 2 s, FAIL lines: 0, script errors: 0
+fight_load_test exit 0 6 s, FAIL lines: 0, script errors: 0
+relics_test exit 0 2 s, FAIL lines: 0, script errors: 0
+relics2_test exit 0 1 s, FAIL lines: 0, script errors: 0
+prime_test exit 0 1 s, FAIL lines: 0, script errors: 0
+kept_test exit 0 2 s, FAIL lines: 0, script errors: 0
+pay_test exit 0 1 s, FAIL lines: 0, script errors: 0
