@@ -90,6 +90,7 @@ static func open(run_ui: RunUI, back_to: Callable, at_camp: bool) -> BagView:
 			v.pitch(room_)
 		else:
 			v.pitch_lantern(here())
+			v._into_the_dark()
 		v._sit_down()
 		if DisplayServer.get_name() != "headless":
 			v.modulate.a = 0.0
@@ -108,6 +109,28 @@ static func here() -> String:
 			return r
 	var all: Array = Data.WORLDS[Run.r.get("world", "drowned")].rooms.filter(func(q): return ResourceLoader.exists("res://assets/art/rooms/%s_far.webp" % q))
 	return "nave" if all.is_empty() else String(all[int(n.get("layer", 0)) % all.size()])
+
+## In a wide window the room goes on to both sides and is lost in the dark, without a seam, and so does its floor beside the mat.
+func _into_the_dark() -> void:
+	for c in ground.get_children():
+		if c is MeshInstance2D and c.modulate.r < 0.5:
+			c.modulate = Color(0.80, 0.80, 0.82)
+	for q in [[Rect2(1560, -130, 460, 1260), Vector2(0, 0), Vector2(1, 0), 0.94], [Rect2(-420, -130, 460, 1260), Vector2(1, 0), Vector2(0, 0), 0.94], [Rect2(-420, 440, 2440, 126), Vector2(0, 0), Vector2(0, 1), 1.0]]:
+		var gr := Gradient.new()
+		gr.set_color(0, Color(0.02, 0.018, 0.02, 0.0))
+		gr.set_color(1, Color(0.02, 0.018, 0.02, q[3]))
+		var gt := GradientTexture2D.new()
+		gt.gradient = gr
+		gt.fill_from = q[1]
+		gt.fill_to = q[2]
+		var t := TextureRect.new()
+		t.texture = gt
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.position = q[0].position
+		t.size = q[0].size
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		t.set_meta("no_flair", true)
+		ground.add_child(t)
 
 func _sit_down() -> void:
 	sit(Run.living())
@@ -365,7 +388,7 @@ func _hero(i: int, want: Array) -> void:
 		x = minf(x, 676.0 - all)
 	elif spots[s] == 2:
 		x = maxf(x, 926.0)
-	_gloom(Vector2(x + all * 0.5, 388), Vector2(all * 1.6, 100), 0.72)
+	_gloom(Vector2(x + all * 0.5, 388), Vector2(all * 1.6, 104), 0.84)
 	var nm := _w(first(h), Vector2(x + w, 362), 24, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_RIGHT, w)
 	nm.clip_text = true
 	_names[i] = nm
@@ -625,7 +648,9 @@ func _tell(r: Rect2, name_: String, col: Color, lines: Array) -> void:
 		y += l.get_line_count() * (l.get_line_height() - 3.0) + 3.0
 	box.size = Vector2(w + 32.0, y + 7.0)
 	var p := Vector2(r.get_center().x - box.size.x * 0.5, r.position.y - box.size.y - 6.0)
-	if p.y < 96.0:                         # no room over it: beside it, on the side of the fire
+	if r.end.y < 440.0:                    # one of the company: on their own cloth, not over a companion
+		p = Vector2(r.get_center().x - box.size.x * 0.5, 446.0)
+	elif p.y < 96.0:                       # no room over it: beside it, on the side of the fire
 		p = Vector2(r.end.x + 8.0 if r.get_center().x < 800.0 else r.position.x - box.size.x - 8.0, clampf(r.get_center().y - box.size.y * 0.5, 96.0, 800.0))
 	box.position = Vector2(clampf(p.x, 8.0, 1592.0 - box.size.x), p.y).round()
 	_hint = box
