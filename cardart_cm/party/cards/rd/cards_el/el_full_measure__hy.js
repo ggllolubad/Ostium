@@ -6,6 +6,7 @@ const P = require('../parts_el10'), { K, A, PV, M, E, E4, E5, E6, hy, f, smooth,
 const { take18: T18 } = require('../parts_el18'); // EJ, 23 Dec: below a hit one crooked bolt or none (was a stick man), no loose frost, long burns
 const N25 = require('../parts_el25'); // EV2, 23 Dec: the courses' effects in single versions
 const N27 = require('../parts_el27'); // VB, 23 Dec: ice, lightning, smoke, spray of single versions
+const N34 = require('../parts_el34'); // WD: ice keeps below the board, frost strikes as a turned burst
 const N30 = require('../parts_el30'); // VF, 23 Dec: no blunt ice blocks, pointed crystals out of one bank of rime
 module.exports = (course = 'fire') => N30.frost30(() => {
   const C = hy.card('el_full_measure', { land: [650, 330], course }), cl = M.CC[course][3], c = P.weighHouse(C, { v: [560, 158], H: 1.85 }), run = course !== 'frost' && course !== 'fire';
@@ -22,8 +23,8 @@ module.exports = (course = 'fire') => N30.frost30(() => {
   else if (course === 'lightning') F.solid(() => { const g = [q(-52, 16), q(26, 2), q(96, -12), q(150, -2), [h[0] - 44, h[1] - 12], h]; N27.bolt24(C, g, 8, { seed: 6, step: 14, w0: 0.6, forks: [[0.2, 1, 0.1], [0.44, -1, 0.12], [0.68, 1, 0.14]] }); N27.bolt24(C, g.map((p, i) => i && i < 5 ? [p[0], p[1] + 15] : p), 3.4, { seed: 11, step: 12, w0: 0.6, forks: [[0.5, 1, 0.12]] }); N27.skitter24(C, [q(-84, 6), q(-20, 20), q(50, 18), q(94, 4)], { seed: 7, w: 2.6, n: 4, dy: 12 }); });
   else if (run) F.solid(() => P.stream10(C, course, [q(-44, 24), q(30, 6), q(98, -6), q(150, 10), [h[0] - 40, h[1] - 6], h], 40, { seed: 6, w0: 0.45, end: 0.75, down: 0.8 }));
   else if (course === 'fire') F.solid(() => { N27.blaze24(C, [q(-84, 14), q(-40, 24), q(10, 22), q(60, 14), q(104, 4)], [[0.05, 20, 0.1, 0.16], [0.18, 46, 0.12, 0.18], [0.32, 24, 0.2, 0.17], [0.47, 62, 0.18, 0.2], [0.62, 32, 0.2, 0.18], [0.78, 52, 0.26, 0.2], [0.94, 26, 0.3, 0.16]], { seed: 6, sparks: 8 }); N27.E9.flame9(C, [q(40, 6), q(96, -10), q(146, -4), [h[0] - 42, h[1] - 10], [h[0], h[1] + 2]], 25, { seed: 6, w0: 0.5, end: 0.85, licks: 9 }); });
-  else F.solid(() => { N27.shards27(C, [q(-70, 14), q(-10, 10), q(60, -4), q(118, -18), q(160, -8), [h[0] - 40, h[1] - 16], [h[0] - 2, h[1] + 2]], 13, 25, { seed: 6, dense: 1.5, fade: 0.2, big: 0.95 }); for (const [x, y, g, z] of [[98, 44, 78, 13], [112, 72, 104, 9], [90, 88, 86, 7]]) N27.crystal27(C, q(x, y), g, z, z * 0.34, { seed: z }); });
-  if (course === 'frost') F.solid(() => N27.rimeHit27(C, h, 56, { seed: 5, a: 8 })); else if (course === 'lightning') F.solid(() => N27.strikeIn27(C, h, 74, { F, seed: 5, w: 6, side: null })); else if (course === 'void') F.solid(() => N27.voidHit27(C, h, 40, { seed: 5 })); else F.solid(() => P.hit10(C, course, h, course === 'fire' ? 66 : 58, { dir: [1, 0.2], seed: 5, avoid: F.keep(70) }));
+  else F.solid(() => { N27.shards27(C, [q(-70, 14), q(-10, 10), q(60, -4), q(118, -18), q(160, -8), [h[0] - 40, h[1] - 16], [h[0] - 2, h[1] + 2]], 13, 25, { seed: 6, dense: 1.5, fade: 0.2, big: 0.95 }); P.plank(C, a, e, 25, { seed: 5, col: '#b48a58' }); m.top('f', ['hand']); m.top('n'); m.veins('n', course, 0.7); for (const [x, y, g, z] of [[98, 44, 78, 13], [112, 72, 104, 9], [90, 88, 86, 7]]) N27.crystal27(C, q(x, y), g, z, z * 0.34, { seed: z }); });
+  if (course === 'frost') N34.burst34(C, [h[0] + 6, h[1] + 8], 60, { seed: 5, g: -165, F, shape: 1, keep: F.eyesAt.map(v => [...v, 42]) }); else if (course === 'lightning') F.solid(() => N27.strikeIn27(C, h, 74, { F, seed: 5, w: 6, side: null })); else if (course === 'void') F.solid(() => N27.voidHit27(C, h, 40, { seed: 5 })); else F.solid(() => P.hit10(C, course, h, course === 'fire' ? 66 : 58, { dir: [1, 0.2], seed: 5, avoid: F.keep(70) }));
   F.eyes();
   return C.svg();
 });
