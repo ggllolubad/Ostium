@@ -196,7 +196,7 @@ static func name_box(id: String, nodes: Dictionary) -> Rect2:
 	var half := 0.0
 	for s in lines:
 		half = maxf(half, _wide(s) / 2.0 + 17.0)
-	var r := Rect2(c + Vector2(-half, 49), Vector2(half * 2.0, 23.0 * lines.size()))
+	var r := Rect2(c + Vector2(-half, 53), Vector2(half * 2.0, 23.0 * lines.size()))
 	var x := _beside(id, nodes, r.position.y - 26.0, r.end.y + 26.0)
 	r.position.x = clampf(maxf(x, x + 24.0 if _lane(id, nodes, true) and x > 0.0 else r.position.x), r.position.x, maxf(r.position.x, 1562.0 - r.size.x))
 	return r
@@ -254,11 +254,8 @@ static func lay(ui, chart: Control, wk: String, fresh: bool) -> void:
 	roads.size = ui.size
 	roads.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	chart.add_child(roads)
-	var ways := {}      # each road's line, found once: the pen draws this again every frame as it goes
-	for id in nodes:
-		for l in nodes[id].links:
-			ways[String(id) + String(l)] = way(ui, nodes, String(id), String(l))
-	roads.draw.connect(func(): _roads(ui, roads, wk, nodes, nexts, at, ways))
+	var lines := ways(ui, nodes)      # found once: the pen draws them again every frame as it goes
+	roads.draw.connect(func(): _roads(ui, roads, wk, nodes, nexts, at, lines))
 	ui._start_quill(roads)
 	if ui._lock():
 		ui._lay_ink(chart)
@@ -293,6 +290,11 @@ static func _strokes(cv: Control, wk: String, p: PackedVector2Array, col: String
 	var acc := 0.0
 	var pen := true
 	var out := []
+	var long := 0.0
+	for i in p.size() - 1:
+		long += p[i].distance_to(p[i + 1])
+	if long < 25.0:      # a short link is one stroke: a dash and a half would be a crumb
+		on = 99.0
 	for i in p.size() - 1:
 		var q := p[i]
 		var r := p[i + 1]
@@ -321,7 +323,7 @@ static func _strokes(cv: Control, wk: String, p: PackedVector2Array, col: String
 	for x in out:
 		cv.draw_polyline(x, Color(Color((road_inks(wk, x[0]) if col == "road" else inks(wk, x[0]))[col]), a), w, true)
 
-static func _roads(ui, cv: Control, wk: String, nodes: Dictionary, nexts: Array, at: String, ways: Dictionary) -> void:
+static func _roads(ui, cv: Control, wk: String, nodes: Dictionary, nexts: Array, at: String, lines: Dictionary) -> void:
 	var open_ones := []
 	for id in nodes:
 		var n: Dictionary = nodes[id]
@@ -329,7 +331,7 @@ static func _roads(ui, cv: Control, wk: String, nodes: Dictionary, nexts: Array,
 		for l in n.links:
 			var m: Dictionary = nodes[l]
 			var known: bool = seen and (m.revealed or m.visited)
-			var p: PackedVector2Array = ways[String(id) + String(l)]
+			var p: PackedVector2Array = lines[String(id) + String(l)]
 			if n.visited and m.visited:
 				if l == at and ui._quill < 1.0:
 					var part := p.slice(0, int(max(2.0, p.size() * ui._quill)))
@@ -352,20 +354,21 @@ static func _roads(ui, cv: Control, wk: String, nodes: Dictionary, nexts: Array,
 		var p: PackedVector2Array = ui._ring_line(c, 47.0 * crowd(), String(id), fr)
 		_line(cv, p, inks(wk, c), "red", 5.0, 1.0, 3.0, 0.95)
 
-## The line of one road, from room a to room b.
-static func way(ui, nodes: Dictionary, a: String, b: String) -> PackedVector2Array:
-	var n: Dictionary = nodes[a]
-	var m: Dictionary = nodes[b]
-	var known: bool = (n.revealed or n.visited) and (m.revealed or m.visited)
-	var clear := (44.0 if known else 32.0) * crowd()
-	var p := _round(ui._road(place(n), place(m), a + b, clear, 15.0), nodes, a, b)
-	if (m.revealed or m.visited) and (m.type == "boss" or m.get("final", false)):
-		var word := name_box(b, nodes).grow(5.0)
-		var pic := pic_box(b, nodes).grow(3.0)
-		for q in p:
-			if word.has_point(q) or (m.type == "boss" and pic.has_point(q)):
-				return _to_seat(ui, nodes, a, b, clear)
-	return p
+## The line of every road, by the names of its two rooms.
+static func ways(ui, nodes: Dictionary) -> Dictionary:
+	var out := {}
+	var last := {}
+	for a in nodes:
+		for b in nodes[a].links:
+			var m: Dictionary = nodes[b]
+			if (m.revealed or m.visited) and (m.type == "boss" or m.get("final", false)):
+				if not last.has(b):
+					last[b] = _last_roads(ui, nodes, String(b))
+				out[String(a) + String(b)] = last[b][String(a)]
+				continue
+			var known: bool = (nodes[a].revealed or nodes[a].visited) and (m.revealed or m.visited)
+			out[String(a) + String(b)] = _round(ui._road(place(nodes[a]), place(m), String(a) + String(b), (44.0 if known else 32.0) * crowd(), 15.0), nodes, String(a), String(b))
+	return out
 
 ## A road goes round any room it does not lead to, and stops short of a name; else it would tell the company a wrong way.
 ## Where the columns stand close (the long road of two worlds) there is less room to give, so it asks for less.
@@ -385,49 +388,103 @@ static func _round(line: PackedVector2Array, nodes: Dictionary, a: String, b: St
 				break
 	return best
 
-## The last road: one soft curve that comes up beside the name, or down beside the picture, and into the room from its left.
-static func _to_seat(ui, nodes: Dictionary, a: String, b: String, clear: float) -> PackedVector2Array:
-	var from := place(nodes[a])
+## Where on the left of the last room each road comes in: spread by the height it comes from, so that no two run into each other.
+static func _door(nodes: Dictionary, a: String, b: String) -> Vector2:
+	var y := place(nodes[a]).y
+	var above := 0
+	var count := 0
+	for id in nodes:
+		if (nodes[id].links as Array).has(b):
+			count += 1
+			above += int(place(nodes[id]).y < y)
+	var turn := (above - (count - 1) / 2.0) * minf(0.56, 1.8 / maxf(1.0, count - 1))
+	return place(nodes[b]) + Vector2(-cos(turn), sin(turn)) * 45.0 * crowd()
+
+## The roads into the last room, all together: each a soft curve into its own place, clear of the name, the picture, the other rooms and one another.
+static func _last_roads(ui, nodes: Dictionary, b: String) -> Dictionary:
 	var c := place(nodes[b])
-	var down := from.y > c.y
-	var box := name_box(b, nodes) if down else pic_box(b, nodes)
-	var s := 1.0 if down else -1.0
-	var gap := _beside(b, nodes, c.y + 24.0 if down else from.y + 30.0, from.y - 30.0 if down else c.y - 24.0)
-	var lane := box.position.x - 9.0 if gap < 0.0 else maxf((gap + box.position.x) / 2.0, box.position.x - 14.0)
-	var end := c + Vector2(-44.0 * crowd(), 14.0 * s)
-	var line := PackedVector2Array()
-	var best := -1.0
-	for soon in [Vector2(3.0, 0.45), Vector2(14.0, 0.22), Vector2(34.0, 0.08), Vector2(60.0, 0.04)]:      # how early it swings out from the room it leaves
-		for by in [0.0, -4.0, 4.0, -8.0, 8.0, -13.0, 13.0, -18.0, 18.0, 24.0, -24.0]:
-			var p1 := Vector2(lane + by + soon.x, lerpf(from.y, c.y, soon.y))
-			var p2 := Vector2(lane + by - 3.0, c.y + 24.0 * s)
-			var fine := PackedVector2Array()
-			var over := 0
-			for i in 61:
-				var q := from.bezier_interpolate(p1, p2, end, i / 60.0)
-				if q.distance_to(from) >= clear:
-					fine.append(q)
-					over += int(box.grow(3.0).has_point(q))
-			var good := minf(_nearest(fine, nodes, a, b), 40.0 * crowd()) - 4.0 * over
-			if line.is_empty() or good > best + 0.5:
-				best = good
-				line = fine
-			if best >= 40.0 * crowd() - 0.5:
+	var word := name_box(b, nodes).grow(4.0)
+	var pic := pic_box(b, nodes).grow(3.0) if nodes[b].type == "boss" else Rect2()
+	var near := {}
+	var ids := []
+	for id in nodes:
+		if place(nodes[id]).x > c.x - 175.0:
+			near[id] = nodes[id]
+		if (nodes[id].links as Array).has(b):
+			near[id] = nodes[id]
+			ids.append(String(id))
+	ids.sort_custom(func(p, q): return absf(place(nodes[p]).y - c.y) < absf(place(nodes[q]).y - c.y))
+	var out := {}
+	var room := 40.0 * crowd()
+	for a in ids:
+		var from := place(nodes[a])
+		var down := from.y > c.y
+		var s := 1.0 if down else -1.0
+		var clear: float = (44.0 if nodes[a].revealed or nodes[a].visited else 32.0) * crowd()
+		var end := _door(nodes, a, b)
+		var box := word if down else pic
+		var gap := _beside(b, nodes, c.y + 24.0 if down else from.y + 30.0, from.y - 30.0 if down else c.y - 24.0)
+		var lane := box.position.x - 6.0 if gap < 0.0 else maxf((gap + box.position.x) / 2.0, box.position.x - 12.0)
+		# the plain road first, leaning to its place; then such as swing out beside the name, sooner or later, a little to either side
+		var straight := _round(ui._road(from, c, a + b, clear, 15.0), nodes, a, b)
+		var by := end - straight[straight.size() - 1]
+		for i in straight.size():
+			straight[i] += by * smoothstep(0.0, 1.0, i / float(straight.size() - 1))
+		var line := straight
+		var best := _worth(straight, near, a, b, word, pic, out)
+		for soon in [Vector2(3.0, 0.45), Vector2(14.0, 0.22), Vector2(34.0, 0.08), Vector2(60.0, 0.04)]:
+			for side in [0.0, -4.0, 4.0, -8.0, 8.0, -13.0, 13.0, -18.0, 18.0, 24.0, -24.0]:
+				if best >= room + 15.5:
+					break
+				var p1 := Vector2(lane + side + soon.x, lerpf(from.y, c.y, soon.y))
+				var p2 := Vector2(lane + side - 3.0, end.y + 12.0 * s)
+				var p := PackedVector2Array()
+				for i in 31:
+					var q := from.bezier_interpolate(p1, p2, end, i / 30.0)
+					if q.distance_to(from) >= clear:
+						p.append(q)
+				var good := _worth(p, near, a, b, word, pic, out) if p.size() > 2 else -999.0
+				if good > best + 0.5:
+					best = good
+					line = p
+		if line != straight:      # the hand sets it down in short steps
+			var rng := RandomNumberGenerator.new()
+			rng.seed = hash(a + b)
+			var fine := line
+			line = PackedVector2Array()
+			var acc := 99.0
+			for i in fine.size():
+				if i > 0:
+					acc += fine[i].distance_to(fine[i - 1])
+				if acc >= 13.0 or i == fine.size() - 1:
+					line.append(fine[i] + Vector2(rng.randf_range(-0.8, 0.8), rng.randf_range(-0.8, 0.8)))
+					acc = 0.0
+		# where there is no room for two, the farther road joins the nearer, as roads do, and they go in as one
+		for i in range(2, line.size()):
+			var meets := false
+			for o in out:
+				meets = meets or _off(line[i], out[o]) < 14.0
+			if meets:
+				line = line.slice(0, i + 1)
 				break
-		if best >= 40.0 * crowd() - 0.5:
-			break
-	# the hand sets it down in short steps
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash(a + b)
-	var out := PackedVector2Array()
-	var acc := 99.0
-	for i in line.size():
-		if i > 0:
-			acc += line[i].distance_to(line[i - 1])
-		if acc >= 13.0 or i == line.size() - 1:
-			out.append(line[i] + Vector2(rng.randf_range(-0.8, 0.8), rng.randf_range(-0.8, 0.8)))
-			acc = 0.0
+		out[a] = line
 	return out
+
+static func _off(q: Vector2, r: PackedVector2Array) -> float:
+	var d := 9999.0
+	for i in r.size() - 1:
+		d = minf(d, Geometry2D.get_closest_point_to_segment(q, r[i], r[i + 1]).distance_to(q))
+	return d
+
+static func _worth(p: PackedVector2Array, near: Dictionary, a: String, b: String, word: Rect2, pic: Rect2, laid: Dictionary) -> float:
+	var w := minf(_nearest(p, near, a, b), 40.0 * crowd()) + 16.0
+	var apart := 16.0
+	for q in p:
+		if word.has_point(q) or pic.has_point(q):
+			w -= 10.0
+		for o in laid:
+			apart = minf(apart, _off(q, laid[o]))
+	return w - 1.5 * (16.0 - apart)
 
 static func _nearest(p: PackedVector2Array, nodes: Dictionary, a: String, b: String) -> float:
 	var d := 9999.0
