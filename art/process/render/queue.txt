@@ -5,9 +5,18 @@
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    look events <id>...   an event as the player sees it    (about 12 minutes: it imports the game first)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 1.5 ships_surgeon ship_breaker the_swollen
-figures --px 1.5 tithe_reeve galley_cook mead_bearer
-figures --px 1.5 riven_jarl jotun_thane
-figures --px 1.5 simmering_matron rat_king
-figures --px 2.5 powder_monkey rime_gulls
-figures --px 1.5 deck_hand frozen_whaler sailmaker
+room sky_boss
+room sky_throne
+room sky_gate
+room sky_ruins
+room sky_choir
+room hive_brood
+room mire_drown
+room pits_vent
+room stair
+room ossuary
+room belfry
+room pyre_boss
+room pyre_crypt
+room silence_shrine
+room brine_grotto
