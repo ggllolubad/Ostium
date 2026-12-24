@@ -6,7 +6,7 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd mk4b_21 python3 art/process/refs/merchant/src/run4.py 21
-cmd mk4b_22 python3 art/process/refs/merchant/src/run4.py 22
-cmd mk4b_23 python3 art/process/refs/merchant/src/run4.py 23
-cmd mk4b_24 python3 art/process/refs/merchant/src/run4.py 24
+cmd r2_a python3 tools/art/items3d/sheet.py /tmp/shots/r2_a rl_sundial_gnomon rl_stilled_astrolabe_hand rl_cracked_prism rl_coffin_nail rl_kindling_coal rl_scrying_bowl rl_charnel_lamp rl_beggars_bowl rl_leech_jar rl_queens_stinger rl_glassblowers_pipe rl_copper_coil rl_bell_clapper rl_reliquary medicine medicine_2 tools
+cmd r2_b python3 tools/art/items3d/sheet.py /tmp/shots/r2_b rl_tithe_penny rl_cartographers_needle rl_knotted_cord rl_wax_seal fl_haste rl_pry_bar_tip fl_heal rl_kraken_beak rl_wall_rivet rl_iron_hinge rl_last_hours_hand fl_frost rl_candle_stub rl_twin_wick_candle rl_black_wick rl_mourning_veil rl_hair_shirt rl_toad_stone rl_rime_glass_lens fl_salts fl_brinejar rl_wreckers_lantern
+cmd r2_g python3 tools/art/items3d/sheet.py /tmp/shots/r2_g w_coffin_nail a_pilgrim_robes a_padded_jack a_shroud w_philosophers_still t_grave_moss w_bone_dice t_salt_pouch a_brigandine w_brass_alembic t_pearl_of_ysolde a_thorned_mail
+cmd r2_t python3 tools/art/items3d/sheet.py /tmp/shots/r2_t --table rl_sundial_gnomon rl_stilled_astrolabe_hand rl_cracked_prism rl_coffin_nail rl_kindling_coal rl_scrying_bowl rl_charnel_lamp rl_beggars_bowl rl_leech_jar rl_queens_stinger rl_glassblowers_pipe rl_copper_coil rl_bell_clapper rl_reliquary medicine medicine_2 tools rl_tithe_penny rl_cartographers_needle rl_knotted_cord rl_wax_seal fl_haste rl_pry_bar_tip fl_heal rl_kraken_beak rl_wall_rivet rl_iron_hinge rl_last_hours_hand fl_frost rl_candle_stub rl_twin_wick_candle rl_black_wick rl_mourning_veil rl_hair_shirt rl_toad_stone rl_rime_glass_lens fl_salts fl_brinejar rl_wreckers_lantern w_coffin_nail a_pilgrim_robes a_padded_jack a_shroud w_philosophers_still t_grave_moss w_bone_dice t_salt_pouch a_brigandine w_brass_alembic t_pearl_of_ysolde a_thorned_mail
