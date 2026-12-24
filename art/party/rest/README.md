@@ -15,6 +15,8 @@ standing figure. A face the design hides (helm, sack, mask, hood, blindfold) sta
 | `<calling>.js` | the drawings: `module.exports = { heroes: [{ key: '<id>', name, w: 600, h: 820, build: rest, standing: own }] }`. A calling's paths go in the same file, one entry each |
 | `check.js` | leg lengths against the standing figure |
 | `draft.js` | a quick picture; `--runs <id>` lists the standing figure's numbered runs and its joints |
+| `kit_draft.js` | the same for one named file, with a grid; `--sheet` draws every numbered run of the standing figure by itself |
+| `sheet.py` | each resting beside its standing figure, and companies of four by the fire, on one sheet |
 | `motions.py` | writes `data/motions/rest_<id>.json`: a slow "idle" loop and one "gesture" |
 | `take.py` | puts a finished picture into the work tree |
 | `firelight.py` | the figures in a camp picture, lit by the fire through their own `_s` maps |
