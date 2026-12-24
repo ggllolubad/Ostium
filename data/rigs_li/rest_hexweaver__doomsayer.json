@@ -430,6 +430,19 @@
 ]
 },
 {
+"name": "21_head",
+"bone": "head",
+"z": 21,
+"pos": [
+230.4,
+279.6
+],
+"size": [
+14.0,
+69.33
+]
+},
+{
 "name": "upperarm_f_rim",
 "bone": "upperarm_f",
 "z": 2.6,

@@ -11,7 +11,7 @@
 "ink": [
 2.67,
 197.33,
-316.0,
+318.67,
 483.33
 ],
 "full_box": [
@@ -216,11 +216,11 @@
 "z": 2,
 "pos": [
 193.2,
-298.2
+279.6
 ],
 "size": [
-121.33,
-180.67
+122.67,
+199.33
 ]
 },
 {
@@ -380,22 +380,9 @@
 ]
 },
 {
-"name": "15_torso",
-"bone": "torso",
-"z": 15,
-"pos": [
-153.6,
-325.2
-],
-"size": [
-25.33,
-32.0
-]
-},
-{
-"name": "16_hand_f",
+"name": "15_hand_f",
 "bone": "hand_f",
-"z": 16,
+"z": 15,
 "pos": [
 263.4,
 290.4
@@ -406,9 +393,9 @@
 ]
 },
 {
-"name": "17_forearm_n",
+"name": "16_forearm_n",
 "bone": "forearm_n",
-"z": 17,
+"z": 16,
 "pos": [
 144.6,
 393.0
@@ -419,9 +406,9 @@
 ]
 },
 {
-"name": "18_skirt",
+"name": "17_skirt",
 "bone": "skirt",
-"z": 18,
+"z": 17,
 "pos": [
 181.2,
 418.2
@@ -432,9 +419,9 @@
 ]
 },
 {
-"name": "19_hand_n",
+"name": "18_hand_n",
 "bone": "hand_n",
-"z": 19,
+"z": 18,
 "pos": [
 184.8,
 417.0
@@ -445,9 +432,9 @@
 ]
 },
 {
-"name": "20_stack_fire",
+"name": "19_stack_fire",
 "bone": "stack_fire",
-"z": 20,
+"z": 19,
 "pos": [
 219.0,
 430.2
@@ -458,9 +445,9 @@
 ]
 },
 {
-"name": "21_stack_frost",
+"name": "20_stack_frost",
 "bone": "stack_frost",
-"z": 21,
+"z": 20,
 "pos": [
 202.8,
 427.2
@@ -471,9 +458,9 @@
 ]
 },
 {
-"name": "22_stack_lightning",
+"name": "21_stack_lightning",
 "bone": "stack_lightning",
-"z": 22,
+"z": 21,
 "pos": [
 187.8,
 420.0
@@ -484,9 +471,9 @@
 ]
 },
 {
-"name": "23_stack_water",
+"name": "22_stack_water",
 "bone": "stack_water",
-"z": 23,
+"z": 22,
 "pos": [
 255.6,
 318.6
