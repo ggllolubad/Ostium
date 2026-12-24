@@ -22,9 +22,9 @@ const NAME_SECS := 2.6       # from the fight's first frame, the ink's draining 
 
 ## The signs of the row: a folder of assets/art/ui/signs (tools/art/ui/signs.py) and the height they are shown at. Any of them can take
 ## another's place; "words" also writes what each group is.
-const SETS := {"burst": 27.0, "numbers": 27.0, "arrows": 25.0, "bodies": 28.0, "words": 23.0, "blood": 26.0}
+const SETS := {"aim": 30.0, "aimring": 30.0, "butt": 30.0, "burst": 27.0, "numbers": 27.0, "arrows": 25.0, "bodies": 28.0, "words": 23.0, "blood": 26.0}
 const GROUP := {"weak": "weak", "resist": "resists", "immune": "immune"}
-static var signs := OS.get_environment("OSTIUM_SIGNS") if SETS.has(OS.get_environment("OSTIUM_SIGNS")) else "words"
+static var signs := OS.get_environment("OSTIUM_SIGNS") if SETS.has(OS.get_environment("OSTIUM_SIGNS")) else "aim"
 
 var unit: UiUnit
 var bar: InkBar

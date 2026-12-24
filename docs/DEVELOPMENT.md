@@ -267,7 +267,7 @@ What a player's act on a screen feels like is in one file, `scripts/ui_feel.gd`:
 | `UiFeel.shop_act(...)` | the Abbey's shops: wafers, then the keeper's own touch (sparks, seal, chalk) |
 
 - **Money anywhere:** `UiFeel.send(from, to, amount, {ostia, on, keep, sound, count, landed, ...})` sends coins or wafers between any two points on any node, by amount, with the landing, its sound and the figure rolling; `keep` leaves them lying there (a purse emptied on a table). `paid` and the shops are built on the same pieces.
-- **What money sounds like:** `UiFeel.money_sound(amount, ostia, delay)`, in one of three sets (`UiFeel.coin_set`: a handful, one ting, a ting and the purse settling), every take different and never the same twice running; within 3 s of the last one softer and smaller. `paid` calls it; do not play `shop.buy` yourself. Takes: `tools/audio/coins.py` (real contact clicks, a true coin's ring).
+- **What money sounds like:** `UiFeel.money_sound(amount, ostia, delay)`: a sum is so many single coins (`UiFeel.pieces`: 1 for 10 gold, 4 for 45, 12 for 220; Ostia by their own prices), landing in a rhythm of its own (`UiFeel.rhythm`), up to about a second and never louder; within 3 s of the last sum, softer and shorter. It returns when each lands. `UiFeel.send` called for the same sum right after keeps that beat, or hears it itself with `heard: true`. Never play `shop.gold` yourself. Takes: `tools/audio/coins.py`.
 - **The satchel** is modelled leather, twelve frames (`art/party/ink3d/panels/satchel.py`): swung in, opened, given to, shut, carried off; it stays open while more is bought.
 - **Figures** that change go through `UiFeel.count(label, key, value, "%d")` (or `count_in` for several in one rich text): they roll from what was last shown under that key, tint for a moment, and end on the true number, also when the screen is drawn again in the middle. `UiFeel.price(label)` marks a price so a refusal finds it.
 - A clicked button that is disabled shakes a little by itself; give it the meta `feel_quiet` if it should not.
@@ -324,7 +324,7 @@ Cole found the parchment plates bulky: now every fighter has a vial of blood at 
 - The row comes from the rules themselves (`Combat.res_of`), always in the order fire, frost, lightning, water, toxin, void, iron. While a card is held or
   aimed, the marks its courses touch swell and the rest step back (`main._tell_held`).
 - Its signs are a set of pictures that can be exchanged whole: `UnitVial.signs`, `assets/art/ui/signs/<set>/` (`tools/art/ui/signs.py`; `courses.py` for the
-  courses' own signs). `OSTIUM_SIGNS=numbers` (arrows, bodies, words, blood, burst) tries another.
+  courses' own signs). `OSTIUM_SIGNS=numbers` (arrows, bodies, words, blood, burst, aimring, butt) tries another; `aim`, a target, a shield and a lock (`foe_signs.py`), is the one shown.
 - The stage: `main.STAGE_K` about `STAGE_PIN`, set by `_fit_stage()` at the start of a fight. `<room>_low.webp` and `<room>_lowfore.webp` carry a room's floor on below
   its frame, down behind the hands (rows 468 to 624 of the painting).
 - The plates and the old stage are still there: `OSTIUM_PLATES=sheets`, or `"fight_plates": "sheets"` in `settings.json`.
