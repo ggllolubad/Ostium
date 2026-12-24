@@ -27,7 +27,8 @@ func _initialize() -> void:
 	await process_frame
 	Tutor.quiet = true
 	for c in a.slice(1):
-		await shoot(c)
+		if not c.begins_with("--"):          # --all-floors is for the view itself
+			await shoot(c)
 	quit()
 func shoot(c: String) -> void:
 	var f := c.split(":")
