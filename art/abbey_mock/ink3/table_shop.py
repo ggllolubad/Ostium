@@ -168,8 +168,8 @@ def main(M, a):
     elif c == 'flow': d = os.path.join(OUT, 'move'); os.makedirs(d, exist_ok=True); R = {'%02d' % i: flow(M, i, d) for i in range(STEPS + 1)}; json.dump(dict(steps=STEPS, reach=R), open(os.path.join(OUT, 'move.json'), 'w')); print('flow', max(R.values()))
 
 
-def tag(b, T, x, y, w, h, to, seed=1):
+def tag(b, T, x, y, w, h, to, seed=1, up=0.0):
     """a paper tag lying at stage (x, y, w, h), its head to the left, tied with twine to the stage point `to`: (sx, sy, height)"""
-    c = 11; P, TOP = T.P, T.top; q = P((x, y + h / 2 - 6), (x + c, y + 1), (x + w * .5, y), (x + w, y + 2), (x + w + 1, y + h * .5), (x + w - 1, y + h), (x + w * .5, y + h - 1), (x + c, y + h - 1), (x, y + h / 2 + 6)); o = tk.ragged(q, .009, .0008, seed); f = lambda a, d: .0012 * (1 + geo.fbm(np.stack([a * 16, d * 16, 0 * a + seed], -1), 5, 2)) + .0035 * np.clip((a - q[3][0] + .018) / .018, 0, 1) ** 2
+    c = 11; P, TOP = T.P, T.top + up; q = P((x, y + h / 2 - 6), (x + c, y + 1), (x + w * .5, y), (x + w, y + 2), (x + w + 1, y + h * .5), (x + w - 1, y + h), (x + w * .5, y + h - 1), (x + c, y + h - 1), (x, y + h / 2 + 6)); o = tk.ragged(q, .009, .0008, seed); f = lambda a, d: .0012 * (1 + geo.fbm(np.stack([a * 16, d * 16, 0 * a + seed], -1), 5, 2)) + .0035 * np.clip((a - q[3][0] + .018) / .018, 0, 1) ** 2
     b.add(tk.sheet(o, TOP + .006, .0011, f, .009, seed, .0016), 'hide', '#c9b588', '#a18a5e', shine=.05, ink=.85); h0 = P((x + 12, y + h / 2))[0]; b.leather(kit.ringy((h0[0], TOP + .0105, h0[1]), .0058, .0018), ('#7a3422', '#4e2016')); e = P((to[0], to[1]))[0]; m = (h0 + e) / 2 + (0, .010)
     b.cord(add([tube(smooth_path([(h0[0], TOP + .010, h0[1]), (m[0], TOP + .013 + to[2] * .4, m[1] + d), (e[0], TOP + to[2], e[1] + d * .4)], 5), .0017, 5) for d in (-.004, .006)]))
