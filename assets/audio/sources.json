@@ -4464,14 +4464,6 @@
   ],
   "synth": []
  },
- "shop.buy": {
-  "sources": [
-   "2015/Varazuvi - California Foley/coins2.wav"
-  ],
-  "synth": [
-   "tools/audio/coins.py"
-  ]
- },
  "shop.cant_afford": {
   "sources": [
    "Sonniss GDC 2026/Cinematic Sound Design - Hybrid Game & UI Elements/Foley Coin Flip Single Fast.wav",
@@ -4479,7 +4471,7 @@
   ],
   "synth": []
  },
- "shop.gold_a.few": {
+ "shop.gold": {
   "sources": [
    "2015/Varazuvi - California Foley/coins2.wav"
   ],
@@ -4487,79 +4479,7 @@
    "tools/audio/coins.py"
   ]
  },
- "shop.gold_a.many": {
-  "sources": [
-   "2015/Varazuvi - California Foley/coins2.wav"
-  ],
-  "synth": [
-   "tools/audio/coins.py"
-  ]
- },
- "shop.gold_a.some": {
-  "sources": [
-   "2015/Varazuvi - California Foley/coins2.wav"
-  ],
-  "synth": [
-   "tools/audio/coins.py"
-  ]
- },
- "shop.gold_b": {
-  "sources": [
-   "2015/Varazuvi - California Foley/coins2.wav"
-  ],
-  "synth": [
-   "tools/audio/coins.py"
-  ]
- },
- "shop.gold_c": {
-  "sources": [
-   "2015/Varazuvi - California Foley/coins2.wav"
-  ],
-  "synth": [
-   "tools/audio/coins.py"
-  ]
- },
- "shop.ostia_a.few": {
-  "sources": [
-   "2015/Varazuvi - California Foley/coins2.wav"
-  ],
-  "synth": [
-   "tools/audio/coins.py"
-  ]
- },
- "shop.ostia_a.many": {
-  "sources": [
-   "2015/Varazuvi - California Foley/coins2.wav"
-  ],
-  "synth": [
-   "tools/audio/coins.py"
-  ]
- },
- "shop.ostia_a.some": {
-  "sources": [
-   "2015/Varazuvi - California Foley/coins2.wav"
-  ],
-  "synth": [
-   "tools/audio/coins.py"
-  ]
- },
- "shop.ostia_b": {
-  "sources": [
-   "2015/Varazuvi - California Foley/coins2.wav"
-  ],
-  "synth": [
-   "tools/audio/coins.py"
-  ]
- },
- "shop.ostia_c": {
-  "sources": [
-   "2015/Varazuvi - California Foley/coins2.wav"
-  ],
-  "synth": [
-   "tools/audio/coins.py"
-  ]
- },
- "shop.sell": {
+ "shop.ostia": {
   "sources": [
    "2015/Varazuvi - California Foley/coins2.wav"
   ],

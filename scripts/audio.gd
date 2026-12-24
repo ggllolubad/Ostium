@@ -12,7 +12,7 @@ const EVENTS_PATH := "res://data/audio_events.json"
 const ROOT := "res://assets/audio/"
 const BUSES := ["Music", "Ambience", "UI", "World", "SFX", "Voice"]
 const SENDS := {"Music": "Master", "Ambience": "Master", "UI": "Master", "World": "Master", "SFX": "World", "Voice": "World"}
-const POOL := {"SFX": 24, "UI": 8, "Voice": 10}
+const POOL := {"SFX": 24, "UI": 16, "Voice": 10}
 const VOLUME_KEYS := {"Master": "vol_master", "Music": "vol_music", "Ambience": "vol_ambience", "SFX": "vol_sfx", "UI": "vol_ui", "Voice": "vol_voice"}
 const VOLUME_DEFAULT := {"Master": 1.0, "Music": 0.8, "Ambience": 0.9, "SFX": 1.0, "UI": 0.9, "Voice": 1.0}
 
@@ -222,7 +222,7 @@ func _stream(file: String) -> AudioStream:
 # --- one-shots ----------------------------------------------------------------------------------------------------
 
 ## Plays an event. opts: pos (Vector2, screen position for stereo placement), vol_db (added), pitch (multiplier),
-## delay (seconds). Returns the player, or null when silent, cooled down or at its voice limit.
+## delay (seconds), take (which of its files). Returns the player, or null when silent, cooled down or at its voice limit.
 func play(id: String, opts := {}) -> Node:
 	if id == "":
 		return null
@@ -261,6 +261,8 @@ func play(id: String, opts := {}) -> Node:
 		idx = randi() % files.size()
 		if idx == int(_last_pick.get(rid, -1)):
 			idx = (idx + 1 + randi() % (files.size() - 1)) % files.size()
+	if opts.has("take"):   # the caller keeps count of what was heard (UiFeel's coins)
+		idx = int(opts.take) % files.size()
 	_last_pick[rid] = idx
 	var st := _stream(String(files[idx]))
 	if st == null:

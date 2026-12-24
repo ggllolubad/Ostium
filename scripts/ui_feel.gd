@@ -18,7 +18,7 @@ extends RefCounted
 const DIR := "res://assets/art/ui/feel/"
 const PURSE_KEYS := ["gold", "ostia"]
 const REPEAT_MS := 1000        # a medium act this soon after another is a repeat, and smaller
-const MONEY_MS := 3000         # a sum this soon after another is heard softer
+const MONEY_S := 3.0           # a sum this soon after another is heard softer
 const LATE_MS := 4000          # a press older than this did not cause what is happening now
 const GOOD := [Color("37602c"), Color("b4dca2")]    # the tint of a figure that rose: on parchment, on a dark ground
 const BAD := [Color("a5231a"), Color("f08a74")]
@@ -37,9 +37,12 @@ static var _groups: Array = []     # the gestures on show
 static var _pack: Node2D           # the satchel, while it is up
 static var _pack_tw: Tween
 static var _bag_end: Tween
-static var coin_set := "a"         # what coins sound like: "a" a handful, "b" one ting, "c" a ting and the purse settling (Cole chooses; 2026-12-23)
 static var _money_n := 0            # sums heard in a row
-static var _money_ms := -100000
+static var _money_t := -100.0       # when, by the game's own clock (so that a film hears what a player hears)
+static var _sum := {}               # the last sum heard: {amount, ostia, at, frame, from: when the first piece leaves, cut: when the next act came, or -1}
+static var _bags := [[], []]        # takes not yet heard, gold and ostia
+static var _bag_last := -1
+static var _clock := 0.0
 static var _hush := -1
 static var _mine := true
 static var _sent := [-1, -1]
@@ -77,6 +80,8 @@ static func full() -> bool:
 class _Watch extends Node:
 	func _ready() -> void:
 		process_mode = Node.PROCESS_MODE_ALWAYS
+	func _process(dt: float) -> void:
+		UiFeel._clock += dt
 	func _input(ev: InputEvent) -> void:
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 			UiFeel._pressed(get_viewport(), (ev as InputEventMouseButton).position)
@@ -150,6 +155,8 @@ static func count(l: Control, key: String, value: int, text: Variant = "%d", goo
 	if from == value or not l.is_inside_tree():
 		return value - old
 	var dur := clampf(0.22 + absi(value - from) / 160.0, 0.22, 0.6) if full() else 0.2
+	if key in PURSE_KEYS and full() and _sum_fresh():
+		dur = maxf(dur, float(_sum.at[-1]) + 0.2)      # it counts as long as the coins run
 	var roll := {"to": value, "now": from, "until": Time.get_ticks_msec() + int((delay + dur) * 1000.0)}
 	_roll[key] = roll
 	put.call(from)
@@ -340,8 +347,20 @@ static func _close(g: Node2D) -> void:
 	if is_instance_valid(g):
 		g.queue_free()
 
+## Pieces of money: hurried, those in the air still land (and are heard), those not yet out of the purse stay in it.
+static func _coin_group(life: float) -> Node2D:
+	var g := _group(life)
+	g.set_meta("sum", _sum if _sum_fresh() else {})
+	return g
+
 static func _hurry(g: Node2D, dur := 0.08) -> void:
 	_groups.erase(g)
+	if is_instance_valid(g) and g.has_meta("sum"):
+		(g.get_meta("sum") as Dictionary)["cut"] = _clock
+		for c in g.get_children():
+			if (c as CanvasItem).modulate.a <= 0.0:
+				c.queue_free()
+		return
 	if not is_instance_valid(g):
 		return
 	if not g.is_inside_tree():
@@ -371,52 +390,62 @@ static func _sprite(g: Node, file: String, at: Vector2, k: float, frames := 1) -
 	return s
 
 ## Money that crosses from any point to any point (a purse on a table, a dish, a hand, a price), for any screen.
-## `amount`: what it is worth; more of it is more pieces. Returns how many were sent. Points are in the space of the node
-## the pieces are laid on. `opts`, all optional:
-##   ostia: true for the order's lead wafers instead of gold     on: the node to lay them on (default: UiFeel's own layer)
-##   n: how many pieces (default by amount, 2 to `most`, 5)      spread: how far apart they land, Vector2
-##   size: a piece's width in px (default 29)                    lift: how high the arc goes (default by distance)
+## `amount`: what it is worth; more of it is more pieces, over a longer time (see money_sound, whose beat they keep when it
+## is called for the same sum just before). Returns how many were sent. Points are in the space of the node the pieces are
+## laid on. `opts`, all optional:
+##   heard: true to have it heard as well (money_sound)          ostia: true for the order's clay wafers instead of gold
+##   on: the node to lay them on (default: UiFeel's own layer)   n: how many pieces, if not by amount
+##   froms: a point for each piece to leave from                 each: a Callable(i) called as piece i leaves
+##   spread: how far apart they land, Vector2                    size: a piece's width in px (default 29)
+##   lift: how high the arc goes (default by distance)           sound: an event id heard as the first one lands
 ##   keep: true and they stay lying where they land; they are then the caller's, in the group "feel_coins" of `on`
-##   sound: an event id heard as the first one lands             landed: a Callable called as the last one lands
+##   landed: a Callable called as the last one lands
 ##   count: [label, key, value, text]: the figure rolls to its new value as they land (or leave, with `leave`: true)
-## With the Subtle setting, or another player's act in co-op, nothing crosses: the sound, the figure and `landed` still come.
+## With the Subtle setting, or another player's act in co-op, nothing crosses: the sound, the figure, `each` and `landed` still come.
 static func send(from: Vector2, to: Vector2, amount: int, opts := {}) -> int:
-	var arrive := 0.36
+	var ostia := bool(opts.get("ostia", false))
+	if opts.get("heard", false):
+		money_sound(amount, ostia)
+	var at := _beat(amount, ostia)
+	if opts.has("n"):
+		at = rhythm(maxi(1, int(opts.n)))
 	var fig: Array = opts.get("count", [])
 	if not fig.is_empty():
-		count(fig[0], fig[1], fig[2], fig[3] if fig.size() > 3 else "%d", 1, 0.0 if opts.get("leave", false) else arrive)
-	var k := _begin()
-	var own := not opts.has("on")
-	var n := int(opts.get("n", clampi(absi(amount) / 14 + 2, 2, int(opts.get("most", 5))))) if k > 0.0 else 0
-	if k > 0.0 and k < 1.0 and not opts.get("keep", false):
-		n = maxi(1, int(n * k))
-	if n > 0:
-		_coins(_group(arrive + 0.05 * n + 0.4) if own else opts.on, from, to, n, bool(opts.get("ostia", false)), opts)
-	if _ensure() and (opts.has("sound") or opts.has("landed")):
+		count(fig[0], fig[1], fig[2], fig[3] if fig.size() > 3 else "%d", 1, 0.0 if opts.get("leave", false) else ARRIVE)
+	var seen_ := _begin() > 0.0 and not at.is_empty()
+	if seen_:
+		_coins(opts.on if opts.has("on") else _coin_group(ARRIVE + at[-1] + 0.4), from, to, at, ostia, opts)
+	if _ensure() and (opts.has("sound") or opts.has("landed") or opts.has("each")):
 		var tw := _tree.create_tween()
-		tw.tween_interval(arrive if n > 0 else 0.01)
+		if opts.has("each"):
+			var go := _tree.create_tween()
+			for i in at.size():
+				go.tween_interval(maxf(0.001, at[i] - (at[i - 1] if i > 0 else 0.0)) if seen_ else 0.001)
+				go.tween_callback(func(): if (opts.each as Callable).is_valid(): (opts.each as Callable).call(i))
+		tw.tween_interval(ARRIVE if seen_ else 0.01)
 		tw.tween_callback(func(): if opts.has("sound"): Sfx.play(String(opts.sound)))
-		tw.tween_interval(0.05 * maxi(n - 1, 0) + 0.01)
+		tw.tween_interval((at[-1] if seen_ else 0.0) + 0.01)
 		tw.tween_callback(func(): if opts.has("landed") and (opts.landed as Callable).is_valid(): (opts.landed as Callable).call())
-	return n
+	return at.size() if seen_ else 0
 
-## The pieces themselves: a low arc, turning, one after the other, and flat where they land.
-static func _coins(g: Node, from: Vector2, to: Vector2, n: int, ostia := false, opts := {}) -> void:
+## The pieces themselves, each leaving at its time in `at`: a low arc, turning, and flat where it lands.
+static func _coins(g: Node, from: Vector2, to: Vector2, at: Array, ostia := false, opts := {}) -> void:
 	var sp: Vector2 = opts.get("spread", Vector2(9, 5))
 	var size := float(opts.get("size", 29.0)) / 72.0
-	for i in n:
-		var a := from + Vector2(randf_range(-5, 5), randf_range(-3, 3))
+	var froms: Array = opts.get("froms", [])
+	for i in at.size():
+		var a: Vector2 = (froms[i] if i < froms.size() else from) + Vector2(randf_range(-5, 5), randf_range(-3, 3))
 		var b := to + Vector2(randf_range(-sp.x, sp.x), randf_range(-sp.y, sp.y))
 		var mid := (a + b) * 0.5 - Vector2(0, float(opts.get("lift", clampf(a.distance_to(b) * 0.16, 26.0, 90.0))) + randf() * 14.0)
 		var s := _sprite(g, "wafer.png" if ostia else "coin.png", a, size, 8)
 		s.modulate.a = 0.0
 		var spin := randi() % 8
 		var tw := s.create_tween()
-		tw.tween_interval(0.05 * i)
-		tw.tween_property(s, "modulate:a", 1.0, 0.03)
-		tw.parallel().tween_method(func(u: float):
+		tw.tween_interval(maxf(0.001, at[i]))
+		tw.tween_callback(func(): s.modulate.a = 1.0)
+		tw.tween_method(func(u: float):
 			s.position = a.lerp(mid, u).lerp(mid.lerp(b, u), u)
-			s.frame = (spin + int(u * 11.0)) % 8, 0.0, 1.0, 0.36).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			s.frame = (spin + int(u * 11.0)) % 8, 0.0, 1.0, ARRIVE).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		tw.tween_callback(func(): s.frame = 0)
 		tw.tween_property(s, "scale", Vector2(size * 0.86, size * 0.76), 0.05)
 		if opts.get("keep", false):
@@ -621,27 +650,92 @@ static func _into_pack(what: Dictionary, r: Rect2) -> void:
 	tw.tween_callback(h.queue_free)
 
 # ------------------------------------------------------------------ what money sounds like
-## Coins (or the order's wafers) heard for a sum: few, some or many of them, six takes of each and never the same twice in a
-## row (audio.gd). Sums that follow within three seconds are heard softer and smaller each time, so buying a stall out is one
-## long murmur and not eight bright rattles. Takes: tools/audio/coins.py.
-static func money_sound(amount: int, ostia := false, delay := 0.0) -> void:
-	var now := Time.get_ticks_msec()
-	_money_n = _money_n + 1 if now - _money_ms < MONEY_MS else 0
-	_money_ms = now
-	var size := (0 if amount <= 15 else (1 if amount <= 60 else 2)) - mini(_money_n, 2)
-	var id := "shop.%s_%s" % ["ostia" if ostia else "gold", coin_set]
-	if coin_set == "a":
-		id += "." + ["few", "some", "many"][maxi(size, 0)]
-	Sfx.play(id,
-		{"vol_db": -2.2 * mini(_money_n, 3), "delay": delay if full() else 0.0})
+## A sum is so many single pieces, and what is heard and what is seen are the same ones: money_sound() says when each lands,
+## and the coins drawn for the same sum in the same moment (send, paid, shop_act) keep that beat. A bigger sum is more
+## pieces and takes longer, never louder. Pieces: shop.gold and shop.ostia, fourteen takes each (tools/audio/coins.py).
+const ARRIVE := 0.36                 # a piece is this long in the air
+const GOLD_PIECES := [[0, 1.0], [12, 1.4], [25, 2.4], [45, 3.7], [70, 5.2], [100, 7.0], [150, 9.6], [220, 12.0]]   # prices run from 10 (bread) to 330 (a rare relic, dear)
+const OSTIA_PIECES := [[0, 1.0], [5, 1.0], [10, 1.6], [20, 2.7], [30, 3.7], [50, 5.3], [70, 7.2], [100, 10.0], [160, 12.0]]   # from 2 (a loaf) to 160 (a starting deck)
+
+static func pieces(amount: int, ostia := false) -> int:
+	amount = absi(amount)
+	if amount == 0:
+		return 0
+	var t: Array = OSTIA_PIECES if ostia else GOLD_PIECES
+	for i in range(1, t.size()):
+		if amount <= t[i][0]:
+			return maxi(1, roundi(remap(amount, t[i - 1][0], t[i][0], t[i - 1][1], t[i][1])))
+	return int(t[-1][1])
+
+## When each of n pieces lands, in seconds after the first: the first ones quick, the last ones slower, no two gaps alike.
+static func rhythm(n: int) -> Array:
+	if n <= 0:
+		return []
+	var at := [0.0]
+	var gaps := []
+	var whole := 0.0
+	for i in n - 1:
+		gaps.append((0.62 + 0.9 * pow(float(i) / maxf(1.0, n - 2), 1.6)) * randf_range(0.8, 1.2))
+		whole += gaps[-1]
+	var span := minf(0.84, 0.095 * pow(maxf(n - 1, 0), 0.93))
+	for g in gaps:
+		at.append(at[-1] + g * span / whole)
+	return at
+
+## Hears a sum paid or gained, and says when its pieces land (seconds after the first; empty for nothing). `delay`: when the
+## first lands (never before a piece could have crossed). Sums within three seconds of one another are softer and shorter
+## each time, so buying a stall out is one long murmur and not eight rattles.
+static func money_sound(amount: int, ostia := false, delay := ARRIVE) -> Array:
+	var n := pieces(amount, ostia)
+	if n == 0 or not _ensure():
+		return []
+	_money_n = _money_n + 1 if _clock - _money_t < MONEY_S else 0
+	_money_t = _clock
+	n = maxi(1, roundi(n * [1.0, 0.7, 0.55, 0.45][mini(_money_n, 3)]))
+	var at := rhythm(n)
+	var first := maxf(delay, ARRIVE) if full() else 0.001
+	var sum := {"amount": absi(amount), "ostia": ostia, "at": at, "frame": Engine.get_process_frames(), "from": _clock + first - ARRIVE, "cut": -1.0}
+	_sum = sum
+	var bag: Array = _bags[1 if ostia else 0]
+	if bag.size() < n:               # those heard longest ago last, so no take comes twice in one sum
+		var heard := range(14).filter(func(t): return not bag.has(t))
+		heard.shuffle()
+		if bag.is_empty() and heard[-1] == _bag_last:
+			heard.push_front(heard.pop_back())
+		_bags[1 if ostia else 0] = heard + bag
+	var tw := _tree.create_tween()
+	tw.tween_interval(first)
+	for i in n:
+		if i > 0:
+			tw.tween_interval(at[i] - at[i - 1])
+		# as many as there are, together no louder than one; the first is the surest, the last two only settle
+		var db := -2.2 * mini(_money_n, 3) - 5.6 * log(n) / log(10.0) + (0.0 if i == 0 else randf_range(-4.0, -1.0)) - (2.0 if n > 3 and i >= n - 2 else 0.0)
+		tw.tween_callback(func():
+			if sum.cut < 0.0 or sum.from + at[i] <= sum.cut:      # what was in the air when the next act came still lands
+				_piece_heard(ostia, db))
+	return at
+
+## One piece landing. The takes are drawn from a shuffled bag, so none comes again before the others have been heard.
+static func _piece_heard(ostia: bool, db: float) -> void:
+	var bag: Array = _bags[1 if ostia else 0]
+	_bag_last = bag.pop_back() if not bag.is_empty() else (_bag_last + 1 + randi() % 13) % 14
+	Sfx.play("shop.ostia" if ostia else "shop.gold", {"vol_db": db, "take": _bag_last})
+
+## The beat of a sum just heard, for the pieces that are drawn for it; a beat of its own when nothing was heard.
+static func _beat(amount: int, ostia: bool) -> Array:
+	if _sum_fresh() and int(_sum.amount) == absi(amount) and bool(_sum.ostia) == ostia:
+		return _sum.at
+	return rhythm(pieces(amount, ostia))
+
+static func _sum_fresh() -> bool:
+	return not _sum.is_empty() and Engine.get_process_frames() - int(_sum.frame) <= 2
 
 # ================================================================== the acts
 ## Bought at a stall: coins from the purse to the price, the thing into the satchel. `what`: {"icon": id} or {"card": id}.
 static func paid(what := {}, purse := "gold") -> void:
 	hush()
-	if not what.is_empty():        # what left the purse since its figure was last shown
-		var has := int(Run.r.get("gold", 0)) if purse == "gold" else int(Run.meta.get("ostia", 0))
-		money_sound(absi(int(_seen.get(purse, has)) - has), purse == "ostia", 0.26)
+	var has := int(Run.r.get("gold", 0)) if purse == "gold" else int(Run.meta.get("ostia", 0))
+	var at := money_sound(int(_seen.get(purse, has)) - has, purse == "ostia")      # what left the purse since its figure was last shown
 	var k := _begin()
 	if k <= 0.0 or not _fresh():
 		return
@@ -651,10 +745,9 @@ static func paid(what := {}, purse := "gold") -> void:
 	await _tree.process_frame
 	if not _ensure():
 		return
-	var g := _group(0.95)
 	var from := _purse(purse)
-	if from.x >= 0.0:
-		_coins(g, from, to, 3 if k == 1.0 else 1, purse == "ostia")
+	if from.x >= 0.0 and not at.is_empty():
+		_coins(_coin_group(ARRIVE + at[-1] + 0.4), from, to, at, purse == "ostia")
 	if not what.is_empty():
 		_into_pack(what, _lies(what, r))
 
@@ -884,12 +977,12 @@ static func shop_act(shop: String, before: int, dish: Vector2, at: Vector2, work
 	var k := _begin()
 	if k <= 0.0:
 		return
-	var g := _group(1.0)
-	var n := clampi(absi(now - before) / 14 + 2, 2, 5) if k == 1.0 else 1
+	var beat := _beat(now - before, true)
+	var g := _coin_group(ARRIVE + beat[-1] + 0.9)
 	if now > before:
-		_coins(g, at, dish, n, true)
+		_coins(g, at, dish, beat, true)
 		return
-	_coins(g, dish, at, n, true)
+	_coins(g, dish, at, beat, true)
 	if k < 1.0 and shop != "smithy":
 		return
 	var after := g.create_tween()
@@ -903,21 +996,23 @@ static func shop_act(shop: String, before: int, dish: Vector2, at: Vector2, work
 			pass                  # the figures and the bar say it; a shelf closes up behind what was sold, so nothing is pressed there
 		_:
 			var d := clampf(minf(_press.rect.size.x, _press.rect.size.y) * 1.12, 46.0, 84.0) if _fresh() else 60.0
+			after.tween_interval(beat[-1])       # when it is all there
 			after.tween_callback(func(): _press_seal(g, at, d, 0.2))
 
-## Ostia brought home: a few wafers drop into the dish while its figure counts up.
-static func earned(dish: Rect2, delay := 0.0) -> void:
-	Sfx.play("reward.ostia", {"delay": delay + 0.2, "vol_db": -3.0})
-	if _begin() <= 0.0:
+## Ostia brought home: wafers drop into the dish, as many as the sum is worth, while its figure counts up.
+static func earned(dish: Rect2, delay := 0.0, amount := 40) -> void:
+	delay = maxf(delay, 0.06)
+	var at := money_sound(amount, true, delay + 0.3)
+	if _begin() <= 0.0 or at.is_empty():
 		return
-	var g := _group(delay + 1.0)
+	var g := _coin_group(delay + at[-1] + 0.8)
 	var c := dish.get_center()
-	for i in 4:
-		var s := _sprite(g, "wafer.png", c + Vector2(randf_range(-16, 16), -110 - 16 * i), 0.4, 8)
+	for i in at.size():
+		var s := _sprite(g, "wafer.png", c + Vector2(randf_range(-16, 16), -110 - 16 * (i % 4)), 0.4, 8)
 		s.modulate.a = 0.0
 		var y := c.y + randf_range(-6, 6)
 		var tw := s.create_tween()
-		tw.tween_interval(delay + 0.09 * i)
+		tw.tween_interval(delay + at[i])
 		tw.tween_property(s, "modulate:a", 1.0, 0.05)
 		tw.parallel().tween_property(s, "position:y", y, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		tw.parallel().tween_property(s, "frame", 7, 0.3)

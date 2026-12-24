@@ -2741,10 +2741,10 @@ func _shrine_act(k: String, c: Dictionary) -> void:
 		"prayer":
 			Sfx.play("heal")
 			var dish := at.call(A.dish) as Vector2
-			var n := 5
-			for i in n:
-				tw.tween_callback(func(): _shrine_coin(Vector2(1362, 58), dish))
-				tw.tween_interval(0.12)
+			# the coins stay in the saint's dish, small, a little apart from one another
+			var given := gold0 - int(Run.r.gold)
+			tw.tween_callback(func(): UiFeel.send(Vector2(1362, 58), dish, given, {"on": screen, "keep": true, "heard": true, "spread": Vector2(14, 4), "size": 26.0, "lift": 80.0}))
+			tw.tween_interval(0.36 + 0.1 * UiFeel.pieces(given))
 			tw.tween_method(func(v: float): c.gold_l.text = "%d gold" % int(round(v)), float(gold0), float(Run.r.gold), 0.6)
 			UiFeel.seen("gold", int(Run.r.gold))   # counted over here: the map does not roll it again
 			for fl in c.dark:
@@ -2838,19 +2838,6 @@ func _shrine_drop(rig: Control, A: Dictionary, path: Array) -> void:
 		rt.tween_property(ring, "modulate:a", 0.0, 0.7)
 		rt.chain().tween_callback(ring.queue_free)
 		d.queue_free())
-
-## A coin from the purse to the saint's dish, in an arc.
-func _shrine_coin(from: Vector2, to: Vector2) -> void:
-	var c := UiStyle.icon_rect("gold", from - Vector2(16, 16), 32)
-	c.pivot_offset = Vector2(16, 16)
-	screen.add_child(c)
-	var mid := (from + to) / 2.0 + Vector2(0, -160)
-	var tw := c.create_tween()
-	tw.tween_method(func(t: float): c.position = from.lerp(mid, t).lerp(mid.lerp(to, t), t) - Vector2(16, 16), 0.0, 1.0, 0.55).set_trans(Tween.TRANS_SINE)
-	# it stays in the dish, small, a little apart from the others
-	tw.tween_callback(func(): Sfx.play("shop.gold_a.few", {"vol_db": -7.0}))
-	tw.tween_property(c, "scale", Vector2(0.55, 0.55), 0.15)
-	tw.parallel().tween_property(c, "position", to - Vector2(16, 16) + Vector2(randf_range(-14, 14), randf_range(-6, 2)), 0.15)
 
 static var _json_cache := {}
 func _json_anchors(p: String) -> Dictionary:
@@ -3231,7 +3218,7 @@ func _spoils_row(gains: Array, pos: Vector2, w: float, from := Vector2(-1, -1), 
 			var up := from - tile.pivot_offset + Vector2(0, -150)
 			var fl := tile.create_tween()
 			fl.tween_interval(i * 0.22)
-			fl.tween_callback(func(): Sfx.play("shop.gold_a.some" if String(g.icon) == "gold" else "relic.gain", {"vol_db": -6.0}))
+			fl.tween_callback(func(): Sfx.play("relic.gain", {"vol_db": -6.0}) if String(g.icon) != "gold" else UiFeel.money_sound(int(String(g.name))))
 			fl.tween_property(tile, "modulate", Color.WHITE, 0.15)
 			fl.parallel().tween_property(tile, "position", up, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			fl.parallel().tween_property(tile, "scale", Vector2(0.55, 0.55), 0.3)
@@ -3242,6 +3229,8 @@ func _spoils_row(gains: Array, pos: Vector2, w: float, from := Vector2(-1, -1), 
 		tile.position.y -= 18.0
 		var tw2 := tile.create_tween().set_parallel(true)
 		tw2.tween_property(tile, "modulate", Color.WHITE, 0.25).set_delay(0.5 + i * 0.15)
+		if String(g.icon) == "gold":
+			UiFeel.money_sound(int(String(g.name)), false, 0.6 + i * 0.15)
 		tw2.tween_property(tile, "position:y", at.y, 0.3).set_delay(0.5 + i * 0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func show_field_camp() -> void:

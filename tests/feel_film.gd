@@ -269,30 +269,38 @@ func _end() -> void:
 	m.run_ui.show_end()
 	await fr(60)
 
-## Which set of coin sounds is heard, lettered on the picture (COIN_SET=a, b or c); the music kept low under it.
-func _letter() -> void:
-	var k := OS.get_environment("COIN_SET")
-	if k == "":
-		return
-	UiFeel.coin_set = k
-	Sfx.set_volume("Music", 0.07, false)
-	Sfx.set_volume("Ambience", 0.07, false)
+## The same loaf at six prices, each said large: how the coins, seen and heard, follow the sum.
+func _sizes() -> void:
+	await _run()
+	Sfx.set_volume("Music", 0.05, false)
+	Sfx.set_volume("Ambience", 0.05, false)
 	var lay := CanvasLayer.new()
 	lay.layer = 110
+	var hold := Node2D.new()      # (a sheet hung on a layer itself is stretched over the stage: Stage._pin)
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(26, 6)))
-	p.add_child(UiStyle.label("%s   %s" % [k.to_upper(), {"a": "a handful", "b": "one ting", "c": "ting and settle"}[k]], 46, UiStyle.font_sc, UiStyle.RED_D))
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	p.position = Vector2(560, 868)
-	var at_ := Node2D.new()      # (a sheet hung on a layer itself is stretched over the stage: Stage._pin)
-	at_.add_child(p)
-	lay.add_child(at_)
+	var l := UiStyle.label("", 46, UiStyle.font_sc, UiStyle.RED_D)
+	p.add_child(l)
+	p.position = Vector2(640, 868)
+	hold.add_child(p)
+	lay.add_child(hold)
 	root.add_child(lay)
+	Run.r.gold = 700
+	UiFeel.seen("gold", 700)
+	for price in [10, 25, 45, 70, 110, 160]:
+		l.text = "%d gold" % price
+		m.run_ui.show_merchant()
+		Run.merchant_stock().supplies["food"] = price
+		m.run_ui.show_merchant()
+		p.reset_size()
+		await fr(12)
+		await click(ware("food"), "%d gold" % price, 5)
+		await fr(82)
 
 ## The stall bought out: eight things one after another, at a player's pace.
 func _buyout() -> void:
 	await _run()
-	_letter()
 	Run.r.gold = 900
 	UiFeel.seen("gold", 900)
 	m.run_ui.show_merchant()

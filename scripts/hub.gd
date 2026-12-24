@@ -773,8 +773,9 @@ func _hud() -> void:
 	l.position = Vector2(1516, 24)
 	l.size = Vector2(80, 40)
 	hud.add_child(l)
-	if UiFeel.count(l, "ostia", int(Run.meta.ostia), "%d", 1, 0.45) > 0:
-		UiFeel.earned(dish.get_global_rect(), 0.45)   # brought home from the road
+	var won := UiFeel.count(l, "ostia", int(Run.meta.ostia), "%d", 1, 0.45)
+	if won > 0:
+		UiFeel.earned(dish.get_global_rect(), 0.45, won)   # brought home from the road
 	dish.tooltip_text = "Ostia: lead badges of the order. The abbey's coin: spent in its rooms, earned by descents."
 	l.tooltip_text = dish.tooltip_text
 	l.mouse_filter = Control.MOUSE_FILTER_PASS

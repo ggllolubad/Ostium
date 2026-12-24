@@ -135,13 +135,36 @@ func _initialize() -> void:
 		_press(_ware(ui, "food"))
 		await wait(3)
 		var ids: Array = a.history.map(func(h): return String(h.id))
-		var paid := ids.filter(func(i): return i.begins_with("shop.gold"))
-		ok(paid.size() == 1 and not ids.has("ui.press"), "a purchase is heard once (%s)" % str(ids))
-		for set in ["a", "b", "c"]:
-			for money in ["gold", "ostia"]:
-				var e: Dictionary = a.resolve("shop.%s_%s" % [money, set] + (".few" if set == "a" else ""))
-				ok(e.get("files", []).size() >= 6 and a._stream(String(e.files[0])) != null, "coin set %s, %s: %d takes" % [set, money, e.get("files", []).size()])
-		# eight in a row: never the same take twice running, each no louder than the last; the bag opens once and stays open
+		var hits := func(ev := "shop.gold") -> Array: return a.history.filter(func(h): return String(h.id) == ev)
+		ok(not ids.has("ui.press"), "a purchase is not a button's click (%s)" % str(ids))
+		# as many coins as the price is worth, in as long: 10 to 220 gold, 2 to 160 ostia
+		await secs(1.2)
+		for money in [["shop.gold", false, [10, 25, 45, 70, 110, 160, 220], [1, 2, 4, 5, 8, 10, 12]], ["shop.ostia", true, [2, 9, 26, 48, 84, 160], [1, 1, 3, 5, 9, 12]]]:
+			var last := -1.0
+			var fine := true
+			var said := []
+			for i in money[2].size():
+				UiFeel._money_t = -100.0
+				a.history.clear()
+				var at: Array = UiFeel.money_sound(money[2][i], money[1])
+				await secs(UiFeel.ARRIVE + at[-1] + 0.25)
+				var heard: Array = hits.call(money[0])
+				fine = fine and at.size() == money[3][i] and heard.size() == at.size() and at[-1] >= last and at[-1] <= 0.9
+				last = at[-1]
+				var files: Array = heard.map(func(h): return h.file)
+				for f in files.size():
+					fine = fine and files.find(files[f]) == f and files[f] != ""
+				said.append("%d: %d in %.2f s" % [money[2][i], heard.size(), at[-1]])
+			ok(fine, "%s, as many as it is worth, no take twice in a sum (%s)" % [money[0], ", ".join(said)])
+		a.history.clear()
+		UiFeel._money_t = -100.0
+		var landed := [0]
+		UiFeel.send(Vector2(100, 100), Vector2(500, 300), 110, {"heard": true, "each": func(_i): landed[0] += 1})
+		await wait(2)
+		var drawn: int = UiFeel._stage.find_children("*", "Sprite2D", true, false).size()
+		await secs(1.8)
+		ok(drawn == 8 and landed[0] == 8 and hits.call().size() == 8, "110 gold sent: 8 coins seen, 8 heard (%d, %d)" % [drawn, hits.call().size()])
+		# eight purchases in a row: each no longer than the last; the bag opens once and stays open
 		await secs(3.2)
 		Run.r.gold = 5000
 		UiFeel.seen("gold", 5000)
@@ -153,11 +176,13 @@ func _initialize() -> void:
 			await secs(0.3)
 			if UiFeel._pack != null:
 				bags[UiFeel._pack.get_instance_id()] = String(UiFeel._pack.get_meta("state"))
-		var files: Array = a.history.filter(func(h): return String(h.id).begins_with("shop.gold")).map(func(h): return String(h.file))
+		await secs(0.5)
+		var files: Array = hits.call().map(func(h): return String(h.file))
+		files = files.filter(func(f): return f != "")      # (two coins landing in the same 4 ms are heard as one)
 		var twice := false
 		for i in range(1, files.size()):
 			twice = twice or files[i] == files[i - 1]
-		ok(files.size() == 8 and not twice and not files.has(""), "eight purchases, eight sounds, no take twice running (%s)" % str(files.map(func(f): return f.get_file())))
+		ok(files.size() >= 8 and files.size() <= 20 and not twice and not files.has(""), "eight purchases in a row, %d coins, no take twice running (%s)" % [files.size(), str(files.map(func(f): return f.get_file()))])
 		ok(bags.size() == 1 and bags.values() == ["open"], "one bag, open all the while (%s)" % str(bags.values()))
 		await secs(1.6)
 		ok(UiFeel._pack == null and UiFeel.alive() == 0, "then it is shut and carried off (%d)" % UiFeel.alive())
