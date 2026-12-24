@@ -49,9 +49,11 @@ def crust(b, C, r, seed=1, th=.34, c=SNOW, crumbs=.5):
 def rime(b, P, r, seed=1, n=None, up_=1.0):
     """hoar frost along a line of points, sitting where they are"""
     P = A(P); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); q = rng(seed); g = np.linspace(0, d[-1], max(3, int(d[-1] / (r * .7)))); C = np.stack([np.interp(g, d, P[:, i]) for i in range(3)], 1); crust(b, C + q.normal(size=C.shape) * r * (.3, .05, .3), r * 1.05, seed, .34 * up_)
-def wet(b, at, r, c='#5a7478', seed=1, **k):
-    """water on the floor: the stone is seen through it, no line round it, one light"""
-    n = len(b.parts); b.pool(at, r, c, seed, .04, **k); b.clear.append(n); b.body[n] = .34; b.parts[n][5].update(ink=0, shadow=False, shine=.8)
+def wet(b, at, r, c='#5a7478', seed=1, runs=(), **k):
+    """water on the floor: thin, run out into arms and drops, the stone seen through it, no line round it; a glint at one end"""
+    q = rng(seed + 90); a = q.random(5) * TAU; R = min(r); runs = tuple(runs) + tuple(((at[0] + np.cos(x) * r[0] * u, at[1] + np.sin(x) * r[1] * u), R * w) for x, u, w in zip(a, q.uniform(.75, 1.25, 5), q.uniform(.30, .75, 5))); n = len(b.parts); b.pool(at, (r[0] * .82, r[1] * .74), c, seed, .04, runs=runs, **k); b.clear.append(n); b.body[n] = .24; b.parts[n][5].update(ink=0, shadow=False, shine=.35); b.parts.pop(); b.nofit.pop()      # pool's one white stroke goes
+    x = at[0] - r[0] * .45; b.nofit.append(len(b.parts)); b.glow(add([tube([(x + i * R * .34, .0030, at[1] + R * (.30 - i * .22)), (x + R * (.35 + i * .3), .0030, at[1] + R * (.42 - i * .24)), (x + R * (.8 + i * .2), .0030, at[1] + R * (.40 - i * .26))], [R * .008, R * .030, R * .006], 5) for i in (0, 1)]), '#c4d8dc', .45, ink=0)
+    b.nofit.append(len(b.parts)); D = [ball(w * 1.2, .0016, w, 12).move(at[0] + np.cos(x) * r[0] * 1.35, .0008, at[1] + np.sin(x) * r[1] * 1.5) for x, w in zip(q.random(4) * TAU, R * q.uniform(.06, .14, 4))]; b.clear.append(len(b.parts)); b.body[len(b.parts)] = .24; b.add(add(D), 'glass', c, None, (.04,), solid=True, shine=.6, gloss=26, ink=0, shadow=False)
 def lantern(b, c=('#5e5648', '#38322a'), hot='#ffb84a'):
     """a small square lantern, upright, .06 wide; the caller lays it down"""
     b.glow(rbox(.034, .046, .034, .003).move(0, .032, 0), hot, 1.5, ink=0); b.iron(add([rbox(.056, .008, .056, .002).move(0, .004, 0), rbox(.056, .008, .056, .002).move(0, .062, 0), lathe([(.034, .066), (.012, .086), (.0060, .092), (.0001, .093)], 4, crease=.9).rot('y', 45)] + [box(x - .003, x + .003, .006, .062, z - .003, z + .003, .001) for x in (-.024, .024) for z in (-.024, .024)] + [box(-.0014, .0014, .006, .062, -.0215, -.0185, .0005), box(-.022, .022, .032, .035, -.0215, -.0185, .0005)] + [ringy((0, .100, 0), .0085, .0026, 'z', 14)]), .1, c, .4)
@@ -193,14 +195,17 @@ def _(b):
         for x0, s in RI: r = np.maximum(r, np.exp(-((x - x0 - s * .30 * (z + .030) - .9 * (z + .03) ** 2 * np.sign(x0)) / .0095) ** 2))
         return np.maximum(h * (.74 + .34 * r) + (.010 * np.sin(x * 46 + z * 60) + .007 * np.sin(z * 95 - x * 38 + 2)) * d * (1 - r) - .034 * np.exp(-((x + .02) / .060) ** 2 - ((z + .075) / .036) ** 2) * d, 0)
     m = tk.sheet(tk.ragged(O, .012, .0030, 5), 0, .0030, hh, .0060, 4); m.crease = .3; m.T = m.V.copy(); m = sub(m, 1); hot = lambda v: di(v[:, 0], v[:, 2]) / .105 + .26 * noise(v * 14, 3) + .16 * noise(v * 38, 4) - .55 * (np.hypot((v[:, 0] - .02) / .22, (v[:, 2] + .06) / .12) - .55); rest = m
-    for th, c, p in ((.10, '#241009', None), (.34, '#54200c', None), (.60, '#9c380c', .62), (.92, '#d65c12', .86), (1.22, '#f58a22', 1.05), (1.46, '#ffb648', 1.25)):
+    for th, c, p in ((.12, '#2a120a', None), (.42, '#6a280e', None), (.78, '#b84c12', .74), (1.24, '#ec8024', 1.0)):
         x, rest = split(rest, lambda v, th=th: hot(v) - th)
         if x is not None and len(x.F): b.add(x, 'food', c, tone(c, 1, .5), (.1, 1.0), shine=1.0, gloss=18) if p is None else b.glow(x, c, p, ink=1)
         if rest is None: break
-    b.glow(rest, '#ffd884', 1.4, ink=1) if rest is not None and len(rest.F) else None; Y = lambda x, z: float(hh(np.array([x]), np.array([z]))[0]) + .0034; RB, VN = [], []
-    for x0, s in RI:
-        Z = np.linspace(-.150, .100, 26); P = [(x0 + s * .30 * (z + .03) + .9 * (z + .03) ** 2 * np.sign(x0), z) for z in Z]; P = [(x, Y(x, z) + .0010, z) for x, z in P if pg.buffer(-.006).contains(sg.Point(x, z))]; RB.append(tube(P, np.sin(np.linspace(.15, 2.99, len(P))) * .0062 + .0008, 8)); q = rng(int(x0 * 1000) + 500)
-        for _ in range(7): i = q.integers(3, len(P) - 3); x, _, z = P[i]; s_ = q.choice((-1, 1)); W = [(x + s_ * (.006 * j) + q.normal() * .003, z + q.normal() * .004 + .003 * j * q.normal()) for j in range(5)]; VN.append(tube([(a, Y(a, c) + .0002, c) for a, c in W], [.0022, .0018, .0014, .0010, .0003], 5))
+    b.glow(rest, '#ffbe58', 1.25, ink=1) if rest is not None and len(rest.F) else None; Y = lambda x, z: float(hh(np.array([x]), np.array([z]))[0]) + .0034; RB, VN = [], []
+    for k_, (x0, s) in enumerate(RI):          # its ribs: two are bent, one is snapped; long cracks run beside them
+        Z = np.linspace(-.150, .100, 40); kn = {1: .016, 4: -.018}.get(k_, 0); xr = lambda z: x0 + s * .30 * (z + .03) + .9 * (z + .03) ** 2 * np.sign(x0) + kn * np.exp(-((z + .055) / .022) ** 2); q = rng(int(x0 * 1000) + 500)
+        for za, zb, dx, lift in (((-.150, -.066, -.006, .012), (-.046, .100, .003, .002)) if k_ == 2 else ((-.150, .100, 0, 0),)):
+            P = [(xr(z) + dx, Y(xr(z) + dx, z) + .0010 + lift * np.clip(1 - min(abs(z - zb), abs(z - za) * 9) / .03, 0, 1) * (za < -.1), z) for z in Z if za <= z <= zb and pg.buffer(-.006).contains(sg.Point(xr(z) + dx, z))]; t_ = np.linspace(0, 1, len(P)); w_ = np.minimum(np.minimum(t_ / .12, 1) if za < -.1 else 1, np.minimum((1 - t_) / .14, 1) if zb > 0 else 1); RB.append(tube(P, (.0044 + .0022 * np.sin(t_ * 7 + k_)) * np.maximum(w_, .12) + .0006, 8))
+        for sd in (-1, 1):
+            z0 = q.uniform(-.130, -.070); L_ = q.uniform(.070, .130); of = q.uniform(.010, .022) * sd; W = [(xr(z0 + L_ * j / 9) + of * (1 - .75 * abs(j / 9 - .5)) + q.normal() * .0022, z0 + L_ * j / 9) for j in range(10)]; W = [w for w in W if pg.buffer(-.010).contains(sg.Point(*w))]; VN.append(tube([(a, Y(a, c) + .0002, c) for a, c in W], np.sin(np.linspace(.1, 3.04, len(W))) * .0021 + .0002, 5)) if len(W) > 3 else None
     b.add(add(RB), 'food', '#3c1a0e', '#160805', (.1, 1.0), shine=.7, gloss=16, ink=.7); b.paint(add(VN), '#5c1c08', ink=0, shine=.2)
     H = [(-.290, .050), (-.250, .000), (-.190, .036), (-.130, .018), (-.070, .062), (.000, .034), (.066, .070), (.140, .030), (.206, .056), (.270, .010), (.296, .080), (.262, .150), (.150, .182), (.010, .176), (-.120, .190), (-.240, .150)]; hp = sg.Polygon(tk.ragged(H, .012, .0044, 7)); q = rng(6); wa = []      # the hide it hung from, torn along its near edge
     while len(wa) < 46:
