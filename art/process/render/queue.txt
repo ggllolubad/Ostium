@@ -6,12 +6,8 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd fl_m1 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py silence_camp silence_tundra
-cmd fl_m2 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py silence_boss
-cmd fl_m3 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py garden_heart
-cmd fl_m4 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py hive_brood
-cmd fl_m5 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py garden_walk
-cmd fl_m6 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py garden_grove mire_boss
-cmd fl_m7 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py sky_ruins sky_boss
-cmd fl_m8 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py sky_choir sky_throne
-cmd fl_m9 OMP_NUM_THREADS=4 python3 tools/art/spoils_floors.py silence_shrine silence_rift rime_crevasse barrow_mound
+cmd mfin_still python3 art/abbey_mock/ink3/table_merchant.py still
+cmd mfin_arrive python3 art/abbey_mock/ink3/table_merchant.py arrive
+cmd mtest_a sed -i 's/const READY := false/const READY := true/' scripts/merchant_table.gd &&  bash art/process/render/tests.sh merch_a 900 merchant_table_test flow_test offer_ui_test
+cmd mtest_b sed -i 's/const READY := false/const READY := true/' scripts/merchant_table.gd &&  bash art/process/render/tests.sh merch_b 900 feel_test stops_test key_walk_test margin_test shape_test
+cmd mtest_coop sed -i 's/const READY := false/const READY := true/' scripts/merchant_table.gd &&  bash art/process/render/coop.sh merch
