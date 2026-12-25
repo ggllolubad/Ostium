@@ -30,3 +30,10 @@ Carried things (gear, runes, relics, flasks) lie on the cloths as `far_<id>`, 16
 
 ## Never checked
 A real graphics card, macOS, a gamepad by hand (its paths are the keyboard's). The shop's own brigandine still has the black neck; only `near_brigandine_open` is mended.
+
+## State 2026-12-24, 18:50 (by `bag`, after the camp's helper left)
+- All 30 grounds drawn anew: `camp_rooms.py` no longer cuts the middle layer along the fight picture's MIDRECT (racks, kegs, wheels and mushrooms were sliced or missing). Hanging things set down in `places.json` ("add"); the camps in baths_cistern and rime_crevasse moved off water and a ledge.
+- Several wounds: "2 wounds" beside the ampoules, their names in the note (`CampView.wounds`).
+- `pitch_lantern` lays each room by `data/lantern_rooms.json`; see inventory.md.
+- Open, small: the crow in barrow_mound has no shadow under its feet; the chipped joint in barrow_tomb looks like a shadow without its thing.
+- After drawing anything of camp_set.py anew: `python3 tools/art/bag_set.py crumbs`.

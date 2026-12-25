@@ -14,6 +14,8 @@ const UP := 85.0                        # the whole scene lies this much higher 
 const PER := 10                         # so many spare things lie out at once; the rest wait in the satchel
 const CLOTH_X := [191.0, 547.0, 1052.0, 1408.0]         # the middle of each cloth
 const AT := {"weapon": Vector2(-72, 502), "armor": Vector2(86, 502), "trinket1": Vector2(-72, 632), "trinket2": Vector2(86, 632)}      # the middle of each place
+## Two of the company rest standing. The seats lie higher here than at the camp, so these are drawn smaller, by their feet, until their heads are in the picture.
+const STANDS := {"rest_billman": 0.87, "rest_elementalist__prismatic": 0.77}
 const SPOT := Vector2(156, 128)         # how large a place is to the pointer
 const SATCHEL := Vector2(800, 636)
 const RARITY := {"C": Color("f3e8cb"), "U": Color("b9cdf2"), "R": Color("f0c672")}
@@ -137,6 +139,11 @@ func _into_the_dark() -> void:
 
 func _sit_down() -> void:
 	sit(Run.living())
+	for s in seats:
+		var k: float = STANDS.get(s.key, 1.0)
+		s.pic.scale *= k
+		s.wide *= k
+		s.top *= k
 	_flat_of = {}
 	for i in seats.size():
 		spread(i)
@@ -173,16 +180,19 @@ static func fit(t: String, w: float, fs: int, least: int, f: FontFile) -> Array:
 	var words := t.get_slice(" of ", 0).split(" ")
 	for i in range(1, words.size()):
 		var q := " ".join(words.slice(i))
-		if q.length() < 4 and i > 0:        # "Bow" names nothing: rather the word before it, "Witch-Finder's"
-			q = words[i - 1]
+		if q.length() < 4:        # "Bow" names nothing: the whole name in two lines, "Witch-Finder's / Bow"
+			q = " ".join(words.slice(0, i)) + "\n" + q
 		for s in range(fs, least - 1, -1):
-			if _wide(q, s, f) <= w:
+			if _wide(q.get_slice("\n", 0), s, f) <= w:
 				return [q, s]
 	return [words[-1], least]
 
 func _named(t: String, at: Vector2, w: float, fs: int, least: int, col := CREAM) -> Label:
 	var q := fit(t, w, fs, least, UiStyle.font_sc)
-	return _w(q[0], at + Vector2(0, (fs - int(q[1])) * 0.5), q[1], UiStyle.font_sc, col, HORIZONTAL_ALIGNMENT_CENTER, w + 30.0)
+	var l := _w(q[0], at + Vector2(0, (fs - int(q[1])) * 0.5 - (3.0 if "\n" in q[0] else 0.0)), q[1], UiStyle.font_sc, col, HORIZONTAL_ALIGNMENT_CENTER, w + 30.0)
+	if "\n" in q[0]:
+		l.add_theme_constant_override("line_spacing", -9)
+	return l
 
 static func count_word(n: int) -> String:
 	return ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][n] if n <= 12 else str(n)
@@ -474,9 +484,10 @@ func _sockets(t: CampThing, it: Dictionary) -> void:
 		var f: Array = at_[k] if k < at_.size() else [0.3 + 0.28 * k, 0.74]
 		var p := t.box.position + t.box.size * Vector2(f[0], f[1])
 		var turn: float = f[2] if f.size() > 2 else float(LEANS.get(it.id, 0.0))
-		_set_on(t, "near_socket", p, 22.0, 1.0 if k < it.runes.size() else 1.5, turn)
+		var big: float = f[3] if f.size() > 3 else 1.0
+		_set_on(t, "near_socket", p, 22.0 * big, 1.0 if k < it.runes.size() else 1.5, turn)
 		if k < it.runes.size():
-			_set_on(t, "far_" + String(it.runes[k]), p, 23.0, 1.0, turn)
+			_set_on(t, "far_" + String(it.runes[k]), p, 23.0 * big, 1.0, turn)
 
 func _set_on(t: CampThing, id: String, p: Vector2, high: float, bright: float, turn: float) -> void:
 	if not ResourceLoader.exists(DIR + id + ".webp"):
@@ -642,7 +653,7 @@ func _relics() -> void:
 		var d: Dictionary = Run.C.relics[id]
 		var x: float = 1402.0 + (i % cols - (cols - 1) / 2.0) * step
 		var y := 784.0 + 92.0 * int(i / float(cols))
-		_centred(id, Vector2(x, y - 14.0), Vector2(step - 6.0, 66.0), 1.55)
+		_centred(id, Vector2(x, y - 14.0), Vector2(step - 6.0, 66.0 if cols > 4 else 78.0), 1.55)
 		_named(short(String(d.name)), Vector2(x, y + 17.0), step - 4.0, 17, 13)
 		_look(String(d.name), Rect2(x - step * 0.5, y - 46.0, step, 84), [String(d.text), "a relic: the whole company's"])
 

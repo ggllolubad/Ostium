@@ -40,6 +40,7 @@ func _initialize() -> void:
 	await layout()
 	await everywhere()
 	seated()
+	await heads()
 	await dead()
 	await off()
 	SaveIO.remove(Run.meta_path())
@@ -470,6 +471,17 @@ func seated() -> void:
 				bad.append("sits in " + BagView.here())
 	Run.node(Run.r.at).erase("room")
 	ok(bad.is_empty() and n > 500, "everybody sits on the floor, in the rooms where it ends too (%d) %s" % [n, str(bad.slice(0, 6))])
+
+## Nobody's head is cut off by the picture's upper edge: who stands is drawn smaller (a pole may reach out of it).
+func heads() -> void:
+	var bad := []
+	for q in [["billman", 398.0], ["elementalist/prismatic", 446.0]]:         # from the foot to the top of helmet and hat, stage px at full size
+		await at(["bulwark", q[0], "vessel", "duelist"], [])
+		var s: CampSeat = bag().seats[1]
+		var top: float = s.position.y - float(q[1]) * absf(s.pic.scale.y) * s._dpi * s.scale.y
+		if top < 0.0:
+			bad.append("%s %.0f" % [q[0], top])
+	ok(bad.is_empty(), "every head is inside the picture %s" % str(bad))
 
 func dead() -> void:
 	await at(["bulwark", "hexweaver", "vessel"], ["a_hauberk"])
