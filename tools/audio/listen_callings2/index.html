@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Billman and Pursuivant sounds</title>
-<meta name="claude:search" content="A listening page for eight game sounds of two heroes, the Billman and the Pursuivant. Each sound has three takes to play, a pick button and a note box, beside what the game plays today. A dark ledger with both heroes drawn at the top; a button plays a whole turn with the chosen takes.">
+<meta name="claude:search" content="A listening page for one card sound shared by every hero and eight sounds of two heroes, the Billman and the Pursuivant. Each sound has three or four takes to play, a pick button and a note box, beside what the game plays today. A dark ledger with both heroes drawn at the top; a button plays a whole turn with the chosen takes.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -22,7 +22,7 @@ h1{font-size:clamp(32px,6vw,50px)}header p{margin:10px 0 0;max-width:62ch}
 #state{color:var(--dim);font-size:15px;margin:14px 0 0}
 </style>
 <header><div><h1>Billman and Pursuivant sounds</h1>
-<p>Eight sounds, three takes each, cut from your weapon, lock, chain and paper recordings. Playing a card now has one sound shared by every hero, so it is not listed. Press Use this on the one you want, or write a note if none is right. Take A is a placeholder until you pick. Use headphones: phone speakers hide the low end.</p>
+<p>The one card sound every hero shares is at the top: A is what the game plays now, B to D are new. Below it are the eight sounds you already picked. Press Use this on the one you want, or write a note if none is right. Use headphones: phone speakers hide the low end.</p>
 <div class="pair"><figure><img src="billman.webp" alt="The Billman with his long bill"><button class="turn" id="turn-Billman">Play his turn</button></figure><figure><img src="pursuivant.webp" alt="The Pursuivant with his crossbow"><button class="turn" id="turn-Pursuivant">Play his turn</button></figure></div>
 <p id="state" role="status">Loading your picks.</p></div></header>
 <style>
@@ -46,7 +46,7 @@ const say=t=>$('#state').textContent=t,id=e=>e.replace(/\./g,'-');
 const wave=w=>`<svg viewBox="0 0 ${w.length*4} 26" preserveAspectRatio="none" aria-hidden="true">${w.map((v,i)=>{const h=Math.max(1,Math.min(1,v/.7)*24);return `<rect x="${i*4}" y="${13-h/2}" width="2.6" height="${h}" fill="currentColor"/>`}).join('')}</svg>`;
 const take=(e,t,old)=>`<div class="take ${old?'old':''}"><button class="play" data-f="${esc(t.file)}" aria-label="Play ${old?'what the game plays now':'take '+t.k}">${old?'Old':t.k}</button><div>${wave(t.wave)}<span>${old?'What the game played before, shared by every hero':esc(t.text)}</span></div>${old?'<i></i>':`<button class="use" data-e="${esc(e.id)}" data-k="${t.k}" aria-pressed="false">Use this</button>`}</div>`;
 function draw(){
- $('#list').innerHTML=['Billman','Pursuivant'].map(w=>`<h2>${w}</h2><div class="set">${T.filter(e=>e.who===w).map(e=>`<article id="a-${id(e.id)}"><h3>${esc(e.name)}</h3><p class="when">Heard ${esc(e.when)}.${e.now?'':' Silent today.'}</p>${e.takes.map(t=>take(e,t)).join('')}${e.now?take(e,e.now,1):''}<label for="n-${id(e.id)}">Note</label><textarea id="n-${id(e.id)}" data-e="${esc(e.id)}" rows="1" placeholder="Too loud, too long, more wood"></textarea></article>`).join('')}</div>`).join('');
+ $('#list').innerHTML=['Every hero','Billman','Pursuivant'].map(w=>`<h2>${w}</h2><div class="set">${T.filter(e=>e.who===w).map(e=>`<article id="a-${id(e.id)}"><h3>${esc(e.name)}</h3><p class="when">Heard ${esc(e.when)}.</p>${e.takes.map(t=>take(e,t)).join('')}${e.now?take(e,e.now,1):''}<label for="n-${id(e.id)}">Note</label><textarea id="n-${id(e.id)}" data-e="${esc(e.id)}" rows="1" placeholder="Too loud, too long, more wood"></textarea></article>`).join('')}</div>`).join('');
  paint();
 }
 function paint(){
@@ -65,8 +65,8 @@ async function run(list,btn){ // list: [file, seconds from the start]
   list.forEach((x,i)=>{const s=ac.createBufferSource();s.buffer=b[i];s.connect(ac.destination);s.start(t0+x[1]);src.push(s);end=Math.max(end,x[1]+b[i].duration)});
   timers.push(setTimeout(()=>btn.classList.remove('on'),end*1000+60))}catch(e){say('That sound did not load. Press it again.')}}
 const chosen=i=>{const e=T.find(x=>x.id===i),k=(P[i]||{}).pick||'A';return (e.takes.find(t=>t.k===k)||e.takes[0]).file};
-const turns={Billman:()=>[['v_card.wav',0],[chosen('act.hook'),.6],['v_card.wav',1.8],[chosen('act.bill'),2.3],['v_grunt.wav',2.32],[chosen('hit.bill'),2.72],[chosen('armor.break'),2.86]],
- Pursuivant:()=>[['v_card.wav',0],[chosen('status.spanned'),.6],['v_card.wav',2],[chosen('act.bolt'),2.5],['v_grunt.wav',2.5],[chosen('hit.bolt'),2.76],[chosen('confess'),3.5]]};
+const turns={Billman:()=>[[chosen('card.play'),0],[chosen('act.hook'),.6],[chosen('card.play'),1.8],[chosen('act.bill'),2.3],['v_grunt.wav',2.32],[chosen('hit.bill'),2.72],[chosen('armor.break'),2.86]],
+ Pursuivant:()=>[[chosen('card.play'),0],[chosen('status.spanned'),.6],[chosen('card.play'),2],[chosen('act.bolt'),2.5],['v_grunt.wav',2.5],[chosen('hit.bolt'),2.76],[chosen('confess'),3.5]]};
 function save(e){P[e]={...(P[e]||{}),event:e,at:new Date().toISOString()};paint();if(!db)return;const v=JSON.parse(JSON.stringify(P[e]));
  chain[e]=(chain[e]||Promise.resolve()).then(()=>db.doc('picks/'+id(e)).set(v)).catch(()=>say('That did not save. Press it again.'))}
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
