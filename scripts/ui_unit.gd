@@ -299,7 +299,7 @@ func _effect_list(u: Dictionary) -> Array:
 	var shot_more: int = int(st.get("shot_dmg", 0)) + int(st.get("shot_dmg_fight", 0))
 	if shot_more > 0:
 		out.append(["", "Next Shot", shot_more, "Next Shot +%d\nYour next Shot deals %d more." % [shot_more, shot_more], UiStyle.GOLD_D])
-	var shot_pi: int = int(st.get("shot_pierce", 0)) + int(st.get("pierce_plus", 0))
+	var shot_pi: int = int(st.get("shot_pierce", 0)) + int(st.get("pierce_plus", 0)) + int(st.get("shot_pierce_fight", 0))
 	if shot_pi > 0:
 		out.append(["", "Shot Pierce", shot_pi, "Pierce +%d\nYour next Shot gains Pierce %d.\n%s" % [shot_pi, shot_pi, Data.KEYWORDS.get("Pierce", "")], UiStyle.GOLD_D])
 	if int(st.get("fouled", 0)) > 0:
