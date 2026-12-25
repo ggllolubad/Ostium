@@ -109,13 +109,11 @@ def copy_desk(S):
     """his own small desk set on the shelf, turned to where he stands. Its near edge runs under his hands as the one in his drawing does (keeper_lucan.js slope()), the board leans a little toward us, the leaf lies on it"""
     za, D, tau = SZ + .070, .225, np.radians(17); a, b = canvas_at(392, 402, za), canvas_at(566, 337.3, za); u = b - a; L_ = np.linalg.norm(u); u /= L_; w = A((0, np.sin(tau), np.cos(tau))); w -= u * (w @ u); w /= np.linalg.norm(w); nn = np.cross(w, u)
     lo = lambda t, v: a + u * (L_ * t) + w * (D * v) - nn * .016; xa, xb = lo(.07, .06)[0], lo(.95, .06)[0]; P_ = []
-    for v in (.06, .90): p, q = lo(.07, v), lo(.95, v); P_.append(plate([(xa, SY), (xb, SY), (xb, q[1]), (xa, p[1])], .013, .002).move(0, 0, p[2]))
+    for v in (.06, .90): p, q = lo(.07, v), lo(.95, v); b_ = plate([(xa, SY), (xb, SY), (xb, q[1]), (xa, p[1])], .013, .002).move(0, 0, p[2]); b_.T = b_.V[:, [1, 0, 2]] * (1, .55, 1) + (3.1 + v, .7, 1.9); P_.append(b_)      # the grain stands upright in its sides
     pr.wood(S, add(P_ + [box(xb - .013, xb, SY + .002, lo(.95, .06)[1] - .004, lo(0, .06)[2] + .012, lo(0, .90)[2] + .004, .003, (1, 5, 3), .002, 81, long='y')]), ('#6e4e34', '#4c3423'), .3); p, q = lo(.07, .06), lo(.95, .06)
     pr.wood(S, plate([(xa + .045, SY + .030), (xb - .045, SY + .030), (xb - .045, q[1] - .055), (xa + .045, p[1] - .030)], .005, .002).move(0, 0, p[2] - .004), ('#5c402a', '#3e2a1c'), .3)
     fr = lambda m: m.place(a, u, nn, w); pr.wood(S, fr(box(-.014, L_ + .006, -.016, -.002, 0, D, .004, (8, 1, 4), .002, 83)), ('#74533a', '#523a27'), .3, worn=.2); pr.wood(S, fr(box(-.020, -.006, -.016, .014, 0, D, .003, (1, 1, 4), .002, 84, long='z')), ('#5e412b', '#422c1e'), .3)
     S.add(fr(tk.sheet(tk.ragged([(.012, .016), (L_ - .012, .014), (L_ - .014, D - .012), (.014, D - .014)], .012, .0014, 7), .0002, .0010, lambda a_, c: .004 * (a_ / L_) ** 2, .02, 3, .003)), 'paper', '#c2b38a', '#7a1e18', (.0125, .055, .12, 0), shine=.05)
-    # his hands and the near forearm, unseen: their shadow lies on the leaf
-    H = [canvas_at(x, y, za + .09) for x, y in ((440, 366), (462, 372), (478, 356), (500, 350), (530, 334))]; S.add(add([ball(.034, .020, .034, 10).move(*h) for h in H] + [tube([tuple(canvas_at(330, 414, za + .12)), tuple(H[0])], [.05, .034], 9)]), 'plain', see=False)
 
 
 # ================================================================== the Codex

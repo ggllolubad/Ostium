@@ -50,6 +50,7 @@ def build():
     pr.ring_of_lights(S, CORONA, 0.56, RH - 0.25, 8, 3, 2.4)
     colours(S, R)
     clutter(S, R)
+    if FOLK: S.meshes = [t for t in S.meshes if not ((t[0].V.min(0) > (1.95, -.01, 7.65)).all() and (t[0].V.max(0) < (2.42, .72, 8.30)).all())]      # a crock of rolled charters: one roll stuck out behind the writer's back like a part of him
     S.lamp((0.3, 2.4, 0.2), '#a8b4d4', 0.55, 0.35, 5)
     S.lamp((0.98, 1.58, 4.0), '#ffc284', 0.55, 0.04, 5)       # the candle on Lucan's desk (he brings it with him)
     keeper_shadow(S, (0.18, 0, 4.1), 1.70, 0.24)
