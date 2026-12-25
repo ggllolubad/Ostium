@@ -9,7 +9,7 @@ const FILE := "res://data/held_weapons.json"
 const ART := "res://assets/art/held/"
 
 static func on() -> bool:
-	return bool(UiStyle.settings.get("held_weapons", false))
+	return bool(UiStyle.settings.get("held_weapons", true))
 
 ## The weapon this hero of the run wears, "" for none.
 static func worn(run_index: int) -> String:

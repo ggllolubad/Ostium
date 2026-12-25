@@ -148,7 +148,7 @@ func _fights() -> void:
 	m.gauntlet = true
 	m.carry = {}
 	m.run_mode = false
-	var cls := String(Data._load_json("res://data/run.json").gear.get(a[2], {}).get("cls", "bulwark"))
+	var cls := String(a[2]).get_slice(":", 1) if String(a[2]).begins_with("own:") else String(Data._load_json("res://data/run.json").gear.get(a[2], {}).get("cls", "bulwark"))
 	m.party = [cls, "vessel", "billman"]
 	for word in a.slice(4, 5 if a[1] == "blow" else a.size()):
 		var room := String(word).get_slice(":", 0)   # room:N takes encounter N
@@ -162,7 +162,7 @@ func _fights() -> void:
 		e.room = room
 		m.encounter_idx = enc
 		m.s = Combat.new_state(m.party, e.enemies, 1000 + enc * 17)
-		Run.r = {"heroes": [{"gear": {"weapon": {"id": a[2], "runes": []}}}]} if a[2] != "own" else {}
+		Run.r = {"heroes": [{"gear": {"weapon": {"id": a[2], "runes": []}}}]} if not String(a[2]).begins_with("own") else {}
 		m.s.heroes[0]["run_index"] = 0
 		m.s.heroes[0]["sub"] = "" if a[3] == "-" else a[3]
 		m._begin_fight(e)
@@ -173,11 +173,14 @@ func _fights() -> void:
 			print("saved ", room)
 			continue
 		var v: UiUnit = m.unit_views[m.s.heroes[0].id]
-		print("blow ", a[2], " ", a[5])
-		var res := v.play_clip(a[5])
-		m._motion_fx(res, v, [m.unit_views[m.s.enemies[0].id]], "hit", "")
-		for fr in int(OS.get_environment("FRAMES")) if OS.get_environment("FRAMES") != "" else 84:
-			await process_frame
-			root.get_texture().get_image().save_jpg(out.path_join("blow_%03d.jpg" % fr), 0.93)
+		for turn in maxi(1, int(OS.get_environment("TIMES"))):   # the same blow again and again in one fight
+			print("blow ", a[2], " ", a[5])
+			var res := v.play_clip(a[5])
+			m._motion_fx(res, v, [m.unit_views[m.s.enemies[0].id]], "hit", "")
+			for fr in int(OS.get_environment("FRAMES")) if OS.get_environment("FRAMES") != "" else 84:
+				await process_frame
+				root.get_texture().get_image().save_jpg(out.path_join("blow_%03d.jpg" % fr), 0.93)
+				if OS.get_environment("SLOW") != "":
+					OS.delay_msec(int(OS.get_environment("SLOW")))   # frames as long as on a weak machine
 	m.queue_free()
 	await process_frame
