@@ -301,9 +301,9 @@
    "rarity": "U",
    "stats": {
     "held": 2,
-    "ward": 1
+    "block": 4
    },
-   "text": "Begin with 1 Ward, holding 2 stacks of a random course.",
+   "text": "Begin with 4 Block, holding 2 stacks of a random course.",
    "cls": "vessel",
    "sockets": 1
   },
@@ -314,9 +314,9 @@
    "stats": {
     "held": 3,
     "held_apart": 1,
-    "ward": 2
+    "block": 6
    },
-   "text": "Begin with 2 Ward, holding 1 stack each of 3 random courses.",
+   "text": "Begin with 6 Block, holding 1 stack each of 3 random courses.",
    "cls": "vessel",
    "sockets": 2
   },

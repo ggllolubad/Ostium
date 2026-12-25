@@ -149,13 +149,13 @@ func vessel() -> void:
 	ok(seen.size() == 6, "and over many fights every course comes (%d of 6)" % seen.size())
 	below(["bulwark", "vessel"], {"vessel": "w_chrism_jar"})
 	var v := one(fight(), "vessel")
-	ok(held(v).size() == 1 and held(v)[0][1] == 2 and int(v.ward) == 1, "Chrism Jar: 2 stacks of one course, 1 Ward")
+	ok(held(v).size() == 1 and held(v)[0][1] == 2 and int(v.block) == 4, "Chrism Jar: 2 stacks of one course, 4 Block")
 	var good := true
 	below(["bulwark", "vessel"], {"vessel": "w_empty_monstrance"})
 	for sd in range(1, 21):
 		v = one(fight(sd), "vessel")
-		good = good and held(v).size() == 3 and held(v).all(func(x): return x[1] == 1) and int(v.ward) == 2
-	ok(good, "Empty Monstrance: 1 stack each of three different courses, 2 Ward")
+		good = good and held(v).size() == 3 and held(v).all(func(x): return x[1] == 1) and int(v.block) == 6
+	ok(good, "Empty Monstrance: 1 stack each of three different courses, 6 Block")
 	ok(one(fight(), "bulwark").held.values().all(func(n): return int(n) == 0), "nobody else holds anything")
 
 func relics() -> void:

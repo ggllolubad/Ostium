@@ -16508,3 +16508,11 @@ tools/art/items3d/shoot.py
 art/process/render/queue.txt
 art/process/handover/new_items.md
 art/process/HANDOFF.md
+art/process/handover/weapons_in_hand.md
+art/process/HANDOFF.md
+art/process/handover/new_items.md
+art/process/handover/trophies.md
+data/run.json
+scripts/shrine.gd
+tests/new_gear_test.gd
+art/process/render/queue.txt

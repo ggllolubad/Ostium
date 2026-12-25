@@ -34,6 +34,12 @@ Shapes from helper `items` (tools/art/items3d/callings.py), so table and hand sh
 - **Vessel:** in the far hand; the near one, with the inks' stacks on it, stays open. `upright`: that hand never leans more than 9 degrees, whatever the arm does, so nothing is spilt. `rest`: an arm turned for good: the Whole reaches out past the chains of the scales, and the monstrance is held lower so that its rays keep off the face.
 - Hands of the Vessel's own colours are in weapons_vessel.js (`grab`, `digit`).
 
+## State of the nine and open points (2026-12-24, 18:55)
+- All 27 drawn, A-, on the branch and switched on. Seen in nine lights on OpenGL, three on Vulkan. held_weapon_test and motion_test pass; two-player test (weapcoop3): 0 fails on both sides.
+- Release gate `weapons2` (branch of 18:11): one failure, not from the weapons: bag_test, "rest_alchemist__plaguewright" does not sit on the floor in coast_cliffs and baths_boss. A later gate (`seatgate2`) was still running: read its log.
+- After the reviewer's last grade only the spanning's hand was raised a little, so that the bell no longer goes through the floor (looked at, not graded again).
+- Not done, optional: the Pursuivant's own bow could use `span_stirrup` too; it is one picture and always looks spanned.
+
 ## Resting figures (camp, round the fire): not touched, what it would take
 Of the 19 figures that show a given weapon, 8 rest with their own in hand: Bulwark, Last Bastion, Duelist, Bladedancer, Prismatic, Transmuter, Oracle, Chronomancer. 4 have it lying or leaning by them: Ironwarden, Thornguard, Hexweaver, Pactbound. The other 7 show none.
 Each pose holds it at another angle, so: 12 figures x 3 weapons = 36 layers, no new hands except for the Prismatic (two on one staff) and the Oracle's dice. Advice: leave them. In the inventory and at the camp the given weapon lies on their cloth before them.
