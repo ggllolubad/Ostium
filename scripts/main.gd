@@ -2212,6 +2212,7 @@ func _show_ordo_full(animate := true) -> void:
 	ordo_slots = []
 	ordo_step = cw + gap
 	ordo_cw = cw
+	hint_l.visible = false   # the notice hangs where these cards now lie
 	add_child(ordo_full)
 	for i in n:
 		var a: Dictionary = plan[i]
@@ -2283,6 +2284,7 @@ func _hide_ordo_full() -> void:
 	if ordo_full != null and is_instance_valid(ordo_full):
 		ordo_full.queue_free()
 	ordo_full = null
+	hint_l.visible = true
 	ordo_slots = []
 	ordo_drag = -1
 
