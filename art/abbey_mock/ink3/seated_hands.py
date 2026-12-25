@@ -9,7 +9,7 @@ DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'folk')
 BIAS = dict(legs=.06, far=-.13, body=.05, near=.36, cloak=.36, top=.36)      # cloak: down over the end of the bench in one piece; top: what lies over the cloak
 
 
-FIT = dict(legs=('hip', 'kneeN', 'kneeF', 'footN', 'footF'), far=('shF', 'elF', 'wrF'), body=('hip', 'shN', 'shF', 'neck', 'head', 'elN'), near=('elN', 'wrN'), cloak=('hip', 'shN', 'shF', 'neck'), top=('hip', 'shN', 'shF', 'neck', 'head', 'elN'))
+FIT = dict({n: ('shN', 'shF', 'neck', 'head', 'elN') for n in ('legs', 'body', 'cloak', 'top')}, far=('shF', 'elF', 'wrF'), near=('elN', 'wrN'))      # trunk, lap, cloak and head are one piece and move as one
 
 
 def layers(S, who, light, bias=None):
@@ -27,8 +27,9 @@ def _layer(path, who, q, o, light, bias):
     q = A(q, float); src = np.atleast_2d(seats.canvas(who, q)); w3 = seats.at(who, q)
     def f(S, out):
         x0, y0, sc, W, H = S.view; dst = (S.stage(w3) - (x0, y0)) * sc; a, b = src, dst
-        if len(a) == 2: n = lambda p, s_: np.vstack([p, p[0] + (A([[0, -s_], [s_, 0]]) @ (p[1] - p[0]))]); a, b = n(src, 1), n(dst, -1 if seats.P[who]['flip'] else 1)
-        M = np.linalg.lstsq(np.c_[a, np.ones(len(a))], b, rcond=None)[0].T; im = Image.open(path).convert('RGBA'); k = np.sqrt(abs(np.linalg.det(M[:, :2]))); w = min(im.width, max(8, round(600 * k * 1.15))); h = round(w * 820 / 600)
+        # turned, scaled and moved, never bent: bent freely to its joints a figure was torn into bars when the eye passed close over it (the way down to the Hosteller's board)
+        m = -1 if seats.P[who]['flip'] else 1; u = (a - a.mean(0)) * (m, 1); v = b - b.mean(0); g = u[:, 0] + 1j * u[:, 1]; h_ = v[:, 0] + 1j * v[:, 1]; q_ = (np.conj(g) @ h_) / (np.conj(g) @ g); R = A([[q_.real * m, -q_.imag], [q_.imag * m, q_.real]]); M = np.c_[R, b.mean(0) - R @ a.mean(0)]
+        im = Image.open(path).convert('RGBA'); k = np.sqrt(abs(np.linalg.det(M[:, :2]))); w = min(im.width, max(8, round(600 * k * 1.15))); h = round(w * 820 / 600)
         im = np.asarray(im.resize((w, h), Image.LANCZOS), np.float32) / 255; im[..., :3] *= im[..., 3:]; M = M.copy(); M[:, :2] *= 600 / w; c = np.array([[0, 0, 1], [w, 0, 1], [w, h, 1], [0, h, 1]]) @ M.T
         i0, j0 = np.maximum(np.floor(c.min(0)).astype(int) - 1, 0); i1, j1 = np.minimum(np.ceil(c.max(0)).astype(int) + 1, (W, H))
         if i1 - i0 < 2 or j1 - j0 < 2: return

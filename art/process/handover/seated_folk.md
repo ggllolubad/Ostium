@@ -12,3 +12,4 @@ Names: soldier, woman, pilgrim, boy (Guesthouse), reader, writer (Scriptorium). 
 - `folk/seated*` and `folk/traveller*` are the old pictures: nothing reads them any more.
 - Draw the bodies at --px 3 before shipping; 1.5 is for drafts.
 - `ship` copies folders and never deletes: when a figure's layers get other names, name the old files in the ship call too, or GitHub draws both (a second head showed behind the soldier's).
+- `_layer`: a figure is only turned, scaled and moved, never bent (an affine fit tore the sleeper into bars when the camera passed over him). After any change look at the way too: moments .15 .3 .4 .5 .58 .66, not only at the room.
