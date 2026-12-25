@@ -171,13 +171,13 @@ func _shape() -> void:
 	var r := RandomNumberGenerator.new()
 	r.seed = _seed
 	var k := float(_p.get("wear", 1.0))
-	var bow := Vector2(r.randf_range(0.0025, 0.007), r.randf_range(0.0015, 0.005)) * k * _w / 0.33
-	var twist := r.randf_range(-0.0065, 0.0065) * k * _w / 0.33
+	var bow := Vector2(r.randf_range(0.002, 0.005), r.randf_range(0.0012, 0.0035)) * k * _w / 0.33
+	var twist := r.randf_range(-0.0035, 0.0035) * k * _w / 0.33
 	var corners := [Vector2(-1, 1), Vector2(1, 1), Vector2(1, -1), Vector2(-1, -1)]
 	var first := r.randi() % 4
-	_bends = [[corners[first], r.randf_range(0.085, 0.13) * _w / 0.33, r.randf_range(0.030, 0.046) * k * _w / 0.33]]
+	_bends = [[corners[first], r.randf_range(0.085, 0.13) * _w / 0.33, r.randf_range(0.011, 0.018) * k * _w / 0.33]]   # Cole, 2026-12-24: higher read as damage
 	if r.randf() < 0.55:
-		_bends.append([corners[(first + 2) % 4], r.randf_range(0.04, 0.07) * _w / 0.33, r.randf_range(0.006, 0.012) * k * _w / 0.33])
+		_bends.append([corners[(first + 2) % 4], r.randf_range(0.04, 0.07) * _w / 0.33, r.randf_range(0.003, 0.006) * k * _w / 0.33])
 	_h.resize((nx + 1) * (ny + 1))
 	_n.resize(_h.size())
 	var low := 9.0
