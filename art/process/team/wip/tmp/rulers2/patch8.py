@@ -1,0 +1,49 @@
+import sys; sys.path.insert(0,'/home/claude/team/tmp/rulers2'); import rp; from rp import *
+line("def crust(b, P, r, seed=1, flat=.62, line=False):",'''def crumbs_(q, X, r):
+    """a strewing of small broken bits at the points X"""
+    return add([low(ball(a, a * .72, a * .86, 6, a * .30, int(q.integers(999))).rot('y', q.uniform(0, 360)).move(*x)) for x, a in zip(X, r)])
+def dust(b, P, w, h, c=('#efede6', '#bdb8ac'), n=60, r=.0016, seed=1, kind='sheet', ragged=.32, wild=2.2, shine=.08):
+    """ash, earth or snow lying loose along P: its edge broken and thin, grains in it and thrown round it, no line round it"""
+    P = smooth_path(A(P), 8); q = rng(seed); ww = np.interp(np.linspace(0, 1, len(P)), np.linspace(0, 1, np.size(w)), np.atleast_1d(w)); L = P[:, [0, 2]]; lo, hi = L.min(0) - ww.max() * 1.7, L.max(0) + ww.max() * 1.7; ce = max(ww.max() * .055, (hi - lo).max() / 170); gx, gz = np.meshgrid(np.arange(lo[0], hi[0], ce), np.arange(lo[1], hi[1], ce), indexing='ij'); W = ww.max()
+    def k(x, z): X = np.stack([x, 0 * x, z], -1); d = np.min(np.hypot(x[..., None] - L[:, 0], z[..., None] - L[:, 1]) / ww, -1); return 1 - d - ragged * (.8 * noise(X * 1.7 / W, seed) + .6 * noise(X * 5 / W, seed + 1) + .45 * noise(X * 13 / W, seed + 2))
+    K = k(gx, gz); X = np.stack([gx, 0 * gx, gz], -1); Y = h * np.clip(K, 0, 1) ** .7 * (1 + .30 * noise(X * 6 / W, seed + 3) + .22 * noise(X * 16 / W, seed + 4)) + .0004; V = np.stack([gx, np.maximum(Y, .0003), gz], -1).reshape(-1, 3); I = np.arange(gx.size).reshape(gx.shape); a, b_, c_, d_ = I[:-1, :-1].ravel(), I[1:, :-1].ravel(), I[1:, 1:].ravel(), I[:-1, 1:].ravel(); m = split(Mesh(V, np.concatenate([np.stack([a, b_, c_], 1), np.stack([a, c_, d_], 1)]), crease=.2), lambda v: k(v[:, 0], v[:, 2]))[1]
+    b.nofit.append(len(b.parts)); b.add(m, kind, *c, (0, .5, 0, .4) if kind == 'stone' else (0, 0, 0, .4), shine=shine, ink=0); i = q.integers(0, len(P), n * 2); e = q.uniform(0, TAU, n * 2); g = ww[i] * (.55 + .42 * wild * q.random(n * 2) ** 1.6); b.nofit.append(len(b.parts)); b.add(crumbs_(q, np.stack([P[i, 0] + np.cos(e) * g, np.full(n * 2, r * .45), P[i, 2] + np.sin(e) * g], 1), r * q.uniform(.35, 1.0, n * 2) ** 1.3), kind, *c, (0, .5, 0, .2) if kind == 'stone' else (0, 0, 0, .3), shine=shine, ink=.22)
+def crust(b, P, r, seed=1, flat=.62, line=False):
+    """snow lying along P: thin and broken at its edge, grainy, no line round it"""
+    q = rng(seed); P = smooth_path(A(P), 3) if line else A(P); rr = r * q.uniform(.60, 1.35, len(P)); lo, hi = P.min(0) - r * 2.4, P.max(0) + r * 2.4
+    def f(p):
+        d = np.full(p.shape[:-1], 9.)
+        for c, a in zip(P, rr): d = smin(d, np.linalg.norm((p - c) / A((1.15, flat, 1.)), axis=-1) - a, r * .5)
+        return (d + r * (.34 * noise(p * (.9 / r), seed) + .20 * noise(p * (2.3 / r), seed + 1) + .10 * noise(p * (5. / r), seed + 2))) * .7
+    m = body(f, lo, hi, max(r * .15, .0018)); b.add(low(m), 'sheet', *SNOW, (0, 0, 0, .35), shine=.12, gloss=10, ink=0); i = q.integers(0, len(P), 30); e = q.uniform(0, TAU, 30); g = r * q.uniform(.95, 1.7, 30); X = P[i] + np.stack([np.cos(e) * g, np.full(30, -r * .05), np.sin(e) * g], 1); j = np.linalg.norm(m.V[:, None, ::2] - X[None, :, ::2], axis=-1).argmin(0); ok = np.linalg.norm(m.V[j][:, ::2] - X[:, ::2], axis=1) < r * .45; X = np.where(ok[:, None], m.V[j], X)[ok]; b.add(crumbs_(q, X, r * q.uniform(.06, .17, len(X))), 'sheet', *SNOW, (0, 0, 0, .3), shine=.12, ink=.2)
+def snow(b, at, r, h=.010, seed=1, n=26): dust(b, [(at[0] - r[0] * .72, 0, at[1] - r[1] * .12), (at[0] - r[0] * .1, 0, at[1] + r[1] * .14), (at[0] + r[0] * .72, 0, at[1] - r[1] * .05)], (r[1] * .60, r[1] * 1.0, r[1] * .55), h * .9, SNOW, n + 14, .0032, seed, 'sheet', .55, 2.4, .12)''',"\ndef on_path(P, s):")
+rep("b.grains(","dust(b, ",0)
+# flames rise out of the thing itself
+rep("def lick(o, hh, ww, foot=.16):","def lick(o, hh, ww, foot=.88):"); rep("[foot, .74, 1, .78, .44, .19, .008]","[foot, .98 if foot > .5 else .74, 1, .78, .44, .19, .008]"); rep("lick(A(at) + A((0 if j == 0","lick(A(at) - A((0, h * .06, 0)) + A((0 if j == 0")
+# fur: no line round a lock; a few strokes along the ends of tufts
+rep("    q = rng(seed); G = [[], [], []]; t = np.linspace(0, 1, n)\n    for i in range(len(P)):","    q = rng(seed); G = [[], [], []]; t = np.linspace(0, 1, n); STROKES.clear()\n    for i in range(len(P)):")
+rep("G[int(q.integers(3))].append(sweep(Q, [(-1, -.4)","(STROKES.append(tube(Q[-4:] + (si * q.choice((-1, 1)) + N[i] * flat * .9) * (w[-4:, None] * .8), np.array([.0002, 1., .8, .2]) * min(ri * .13, .0009), 4)) if q.random() < strokes else None); G[int(q.integers(3))].append(sweep(Q, [(-1, -.4)")
+rep("def locks(P, N, D, L, r, n=7, sag=.35, lift=.5, seed=1, flat=.42):","STROKES = []\ndef locks(P, N, D, L, r, n=7, sag=.35, lift=.5, seed=1, flat=.42, strokes=.30):")
+rep("tips=.16, seed=1):","tips=.0, seed=1):"); rep(", WHITE, tips=.5)",", WHITE)",0); rep(", WHITE, tips=.4)",", WHITE)",0)
+rep("    for x, k in X:\n        if len(x.F): b.add(low(x), kind, *cols[k], (0, 0, 0, .1), shine=.18, gloss=10, ink=.8)","    for x, k in X:\n        if len(x.F): b.add(low(x), kind, *cols[k], (0, 0, 0, .1), shine=.18, gloss=10, ink=.8)\n    if STROKES: b.paint(low(add(list(STROKES))), '#3c4656', ink=0, shine=0); STROKES.clear()")
+# --- saint
+rep("keep = lambda x, z: shapely.contains_xy(pg, x, z) if False else 0","") if False else None
+rep("keep = lambda x, z: shapely.contains_xy(pg.buffer(-.0015), x, z); top = Top([m], .003)","keep = lambda x, z: shapely.contains_xy(pg.buffer(-.0005), x, z) & (shapely.distance(cut.boundary, shapely.points(np.stack([x, z], -1))) > .0070); top = Top([m], .003)")
+rep("rbox(.300, .007, .020, .002).rot('y', y_).move(*o) for y_, o in ((62, (-.040, -.0030, .020)), (-28, (-.030, -.0030, .050)))","rbox(.180, .007, .020, .002).rot('y', y_).move(*o) for y_, o in ((62, (-.070, -.0030, .040)), (-28, (-.040, -.0030, .064)))"); rep("((-.088, -.070), (.010, .110), (-.040, .030), (-.130, .100), (.060, .000))","((-.105, -.026), (-.035, .108), (-.066, .050), (-.106, .096), (.026, .034))")
+rep("for x, z, h, w, s, lx in ((.022, -.028, .120, .0165, 3, .2), (.078, .026, .100, .0145, 4, .35), (-.030, -.100, .092, .0140, 6, -.1), (.142, .052, .074, .0110, 8, .4))","for x, z, h, w, s, lx in ((.012, -.004, .124, .0170, 3, .2), (.072, .046, .104, .0150, 4, .35), (-.042, -.086, .096, .0145, 6, -.1), (.132, .062, .078, .0115, 8, .4))")
+# --- bull: the band speaks; the head is hammered fine, not in facets
+rep("b.iron(m, 0, I, .45, ham=9, shine=.45);","b.iron(m, 0, I, .25, ham=26, shine=.42, gloss=9);")
+a=rp.s.index("; q = rng(4); C2 = Cling([J]); W = []"); e=rp.s.index("    b.paint(add(W), '#b02a22', ink=0);",a)
+rp.s=rp.s[:a]+'''; W = []
+    for t_, o_, h_ in (('AVDIANTVR', .0085, .0175), ('IN FERRO', -.0125, .0150)):      # let them be heard, in iron
+        l = sub(letters(t_, h_, .0010).rot('x', 90), 1); l.V[:, 1] -= l.V[:, 1].min(); l.V[:, 0] -= l.V[:, 0].min(); l.V[:, 2] -= (l.V[:, 2].max() + l.V[:, 2].min()) / 2; n_ = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(JP, axis=0), axis=1))]); l.V[:, 0] = .034 + l.V[:, 0] * min(1.25, (n_[-1] - .060) / np.ptp(l.V[:, 0])); o = np.stack([np.interp(l.V[:, 0], n_, JP[:, i]) for i in range(3)], 1); d = np.stack([np.interp(l.V[:, 0], n_, np.gradient(JP, axis=0)[:, i]) for i in range(3)], 1); d /= np.linalg.norm(d, axis=1)[:, None]; sd = A((.55, 0, 1)); S = sd - d * (d @ sd)[:, None]; S /= np.linalg.norm(S, axis=1)[:, None]; N = np.cross(S, d); N *= np.where(N[:, 1] < 0, -1, 1)[:, None]; l.V = o + S * (l.V[:, 2] + o_)[:, None] + N * (l.V[:, 1] + .0016)[:, None]; W.append(l)
+'''+rp.s[e:]
+rep("('#b09a78', '#6e5a40')","('#bca684', '#776246')")
+# --- bear: claws of their own, void with depth, hair over the bite
+rep("L_ = .098 - .006 * abs(k - 2); t = np.linspace(0, 1, 14); Q = p + u * (r * .55) + u * (L_ * t)[:, None] + A((0, 1, 0)) * (.022 * np.sin(t * 2.3) - .030 * t ** 2 + .006)[:, None];","L_ = (.084, .101, .096, .106, .080)[k]; t = np.linspace(0, 1, 14); Q = p + u * (r * .55) + u * (L_ * t)[:, None] + A((0, 1, 0)) * ((.026, .020, .024, .016, .028)[k] * np.sin(t * 2.3) - .030 * t ** 2 + .006)[:, None] + s * ((-.014, .006, -.004, .012, .020)[k] * t ** 2)[:, None];")
+rep("    b.add(add(C1), 'food', '#4a4c58', '#17181f', (.04, .4), shine=1.5, gloss=20)","    e_ = C1[3].V @ d; br_, C1[3] = split(sub(C1[3], 1), lambda v: np.quantile(e_, .86) + .003 * np.sin(v @ s * 700) - v @ d); br_ = C1[3] if br_ is None else br_; b.add(low(tube([A(np.median(C1[3].V[(C1[3].V @ d) > np.quantile(C1[3].V @ d, .97)], 0)) - d * .003, A(np.median(C1[3].V[(C1[3].V @ d) > np.quantile(C1[3].V @ d, .97)], 0)) + d * .0006], [.0046, .0040], 9)), 'food', '#8a8c9a', '#3a3c48', (.04, .4), shine=.6)\n    b.add(add(C1), 'food', '#4a4c58', '#17181f', (.04, .4), shine=1.5, gloss=20)")
+rep("b.add(bl, 'plain', '#040307', '#020203', (0, 0, 0), shine=0, ink=.7);","dp = lambda v: np.minimum(np.linalg.norm(v - (B1 - d * -r1), axis=1) / (r1 * .80), np.linalg.norm(v - (B2 + s * r2), axis=1) / (r2 * .80)); core, rim_ = split(bl, lambda v: dp(v) - .66 + .10 * noise(v * 40, 5)); mid_, rim_ = split(rim_, lambda v: dp(v) - .86 + .08 * noise(v * 40, 6)) if rim_ is not None else (None, None); [b.add(x, 'plain', c_, '#020203', (0, 0, 0), shine=0, ink=i_) for x, c_, i_ in ((core, '#030206', 0), (mid_, '#120f1c', 0), (rim_, '#231e34', .7)) if x is not None and len(x.F)];")
+rep("ok = (bite(tip) < .002) & (l < .160)","ok = ((bite(tip) < .002) | ((bite(tip) < .016) & (np.sin(l * 900 + w * 700) > .55))) & (l < .160)")
+# --- college
+rep("m.V[:, 1] += np.array([ov(x, z)[1] for x, _, z in m.V]) - .0004; return m","m.V[:, 1] += np.array([ov(x, z)[1] for x, _, z in m.V]) + .0004; return m"); rep("letters('AYE', .040, .0012), 1)","letters('AYE', .040, .0012), 2)"); rep("letters('NAY', .040, .0012), 1)","letters('NAY', .040, .0012), 2)"); rep("Dp * .74), flat_on","Dp * .74), flat_on")
+rp.done()

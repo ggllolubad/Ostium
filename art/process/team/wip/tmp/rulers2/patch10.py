@@ -1,0 +1,8 @@
+import sys; sys.path.insert(0,'/home/claude/team/tmp/rulers2'); import rp; from rp import *
+# true outward normals from the solid's own function
+rep("def locks(P, N, D,","def grad(f, P, e=.0015):\n    \"\"\"which way is out, from the solid's own function\"\"\"\n    N = np.stack([f(P + A(x) * e) - f(P - A(x) * e) for x in ((1., 0, 0), (0, 1., 0), (0, 0, 1.))], 1); return N / np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]\ndef locks(P, N, D,")
+rep("P, N = skin(sk, .0074, 3); mid = d * np.clip(P @ d, -.2, .09)[:, None] + (0, .052, 0); N = N * np.where(np.sum(N * (P - mid), 1) < 0, -1, 1)[:, None];","P = skin(sk, .0074, 3)[0]; N = grad(f0, P);")
+rep("P2, N2 = skin(sk, .012, 9); mid = d * np.clip(P2 @ d, -.2, .09)[:, None] + (0, .052, 0); N2 = N2 * np.where(np.sum(N2 * (P2 - mid), 1) < 0, -1, 1)[:, None];","P2 = skin(sk, .012, 9)[0]; N2 = grad(f0, P2);")
+rep("P, N = skin(sk, .0070, 3); mid = d * np.clip(P @ d, -.24, .10)[:, None] + (0, .045, 0); N = N * np.where(np.sum(N * (P - mid), 1) < 0, -1, 1)[:, None];","P = skin(sk, .0070, 3)[0]; N = grad(f0, P);")
+line("    for x, z, d, r, k, s, n in ((.140, .046, (.55","    for x, z, d, r, k, s, n, o_ in ((.140, .046, (.55, .35, -.76), .072, 'violet', 3, (.1, 1, .25), .008), (.198, .122, (.93, .25, .20), .064, 'pink', 5, (0, 1, .1), .004), (-.190, .088, (-.70, .62, -.34), .050, 'yellow', 4, (.2, 1, .1), .004), (-.226, .150, (-.98, .15, .10), .058, 'pink', 9, (0, 1, 0), .006), (-.086, .076, (.95, .2, .2), .046, 'violet', 2, (0, 1, 0), .002), (.030, -.110, (.93, .2, -.35), .050, 'yellow', 6, (0, 1, 0), .006)): bracket(b, A(up_(x, z, -.010)) + A(d) * o_, d, r, FUNG[k], s, n)")
+rp.done()

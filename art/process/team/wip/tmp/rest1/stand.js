@@ -1,0 +1,2 @@
+module.exports={heroes:[]};
+for(const [m,ks] of [['billman',['billman','billman_breaker','billman_hookman','billman_shieldmate']],['pursuivant',['pursuivant','pursuivant_arbalester','pursuivant_inquisitor','pursuivant_pyrewarden']]])for(const k of ks)module.exports.heroes.push({key:k,w:740,h:820,standing:()=>require('/home/claude/ostium/art/party/worlds/hero_'+m).heroes.find(h=>h.key===k).build()});

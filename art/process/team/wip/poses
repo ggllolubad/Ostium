@@ -1,0 +1,5 @@
+#!/bin/bash
+# poses <outdir> <what> <key>... : every pose of a figure's motions on one sheet, in seconds: no display, no import, no lock (Godot headless
+# works the bones out from the work tree's scripts and data/motions, Python lays the pictures). what: std (the poses of foe_strip.gd), all, or
+# clip:frame:frame,clip...  env H=tile height (420), C=columns (5). Made by motionB, 2026-12-23.
+exec python3 /home/claude/team/tmp/motionB/mini/sheet.py "$@"

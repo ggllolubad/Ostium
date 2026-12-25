@@ -1,0 +1,382 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ERROR: Unable to open file: res://.godot/imported/hand_l.png-75a546026496c06355bb63f4a4523bdd.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/hand_l.png-75a546026496c06355bb63f4a4523bdd.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/ink/hand_l.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Unable to open file: res://.godot/imported/hand_r.png-539125ddf3c1fd650fc4ad00a21c8d67.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/hand_r.png-539125ddf3c1fd650fc4ad00a21c8d67.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/ink/hand_r.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/ink/hand_l.png".
+          at: GDScript::reload (res://scripts/tutor.gd:15)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "HAND_L" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/tutor.gd:15)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/ink/hand_r.png".
+          at: GDScript::reload (res://scripts/tutor.gd:16)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "HAND_R" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/tutor.gd:16)
+ERROR: Unable to open file: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/noise.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "NOISE".
+          at: GDScript::reload (res://scripts/ui_feel.gd:828)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/coop.gd:-1)
+ERROR: Unable to open file: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/noise.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/noise.png".
+          at: GDScript::reload (res://scripts/ui_flair.gd:12)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "NOISE" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_flair.gd:12)
+ERROR: Unable to open file: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/noise.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Unable to open file: res://.godot/imported/back.png-2e1a6eb17974a1cec8624b95cfed039c.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/back.png-2e1a6eb17974a1cec8624b95cfed039c.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/back.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Unable to open file: res://.godot/imported/rubric.png-b170062d254c59792994e59e62e6a513.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/rubric.png-b170062d254c59792994e59e62e6a513.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/rubric.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/noise.png".
+          at: GDScript::reload (res://scripts/ui_card.gd:17)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "NOISE" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_card.gd:17)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/back.png".
+          at: GDScript::reload (res://scripts/ui_card.gd:18)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "BACK" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_card.gd:18)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/rubric.png".
+          at: GDScript::reload (res://scripts/ui_card.gd:19)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "RUBRIC" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_card.gd:19)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/card_album.gd:-1)
+ERROR: Unable to open file: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/noise.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Unable to open file: res://.godot/imported/back.png-2e1a6eb17974a1cec8624b95cfed039c.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/back.png-2e1a6eb17974a1cec8624b95cfed039c.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/back.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Unable to open file: res://.godot/imported/rubric.png-b170062d254c59792994e59e62e6a513.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/rubric.png-b170062d254c59792994e59e62e6a513.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/rubric.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/noise.png".
+          at: GDScript::reload (res://scripts/ui_card.gd:17)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "NOISE" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_card.gd:17)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/back.png".
+          at: GDScript::reload (res://scripts/ui_card.gd:18)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "BACK" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_card.gd:18)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/rubric.png".
+          at: GDScript::reload (res://scripts/ui_card.gd:19)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "RUBRIC" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_card.gd:19)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/ui_feel.gd:-1)
+ERROR: Unable to open file: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/noise.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/noise.png".
+          at: GDScript::reload (res://scripts/ui_flair.gd:12)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "NOISE" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_flair.gd:12)
+ERROR: Unable to open file: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/noise.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Unable to open file: res://.godot/imported/back.png-2e1a6eb17974a1cec8624b95cfed039c.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/back.png-2e1a6eb17974a1cec8624b95cfed039c.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/back.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Unable to open file: res://.godot/imported/rubric.png-b170062d254c59792994e59e62e6a513.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/rubric.png-b170062d254c59792994e59e62e6a513.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/rubric.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/noise.png".
+          at: GDScript::reload (res://scripts/ui_card.gd:17)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "NOISE" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_card.gd:17)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/back.png".
+          at: GDScript::reload (res://scripts/ui_card.gd:18)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "BACK" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_card.gd:18)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/rubric.png".
+          at: GDScript::reload (res://scripts/ui_card.gd:19)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "RUBRIC" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_card.gd:19)
+ERROR: Unable to open file: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/noise.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Unable to open file: res://.godot/imported/back.png-2e1a6eb17974a1cec8624b95cfed039c.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/back.png-2e1a6eb17974a1cec8624b95cfed039c.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/back.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Unable to open file: res://.godot/imported/rubric.png-b170062d254c59792994e59e62e6a513.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/rubric.png-b170062d254c59792994e59e62e6a513.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/rubric.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/noise.png".
+          at: GDScript::reload (res://scripts/ui_card.gd:17)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "NOISE" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_card.gd:17)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/back.png".
+          at: GDScript::reload (res://scripts/ui_card.gd:18)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "BACK" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_card.gd:18)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/rubric.png".
+          at: GDScript::reload (res://scripts/ui_card.gd:19)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "RUBRIC" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_card.gd:19)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/room_light.gd:-1)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/vfx.gd:-1)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/ink_bar.gd:-1)
+ERROR: Unable to open file: res://.godot/imported/hand_l.png-75a546026496c06355bb63f4a4523bdd.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/hand_l.png-75a546026496c06355bb63f4a4523bdd.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/ink/hand_l.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Unable to open file: res://.godot/imported/hand_r.png-539125ddf3c1fd650fc4ad00a21c8d67.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/hand_r.png-539125ddf3c1fd650fc4ad00a21c8d67.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/ink/hand_r.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/ink/hand_l.png".
+          at: GDScript::reload (res://scripts/tutor.gd:15)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "HAND_L" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/tutor.gd:15)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/ink/hand_r.png".
+          at: GDScript::reload (res://scripts/tutor.gd:16)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "HAND_R" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/tutor.gd:16)
+ERROR: Unable to open file: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/noise.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Unable to open file: res://.godot/imported/back.png-2e1a6eb17974a1cec8624b95cfed039c.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/back.png-2e1a6eb17974a1cec8624b95cfed039c.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/back.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Unable to open file: res://.godot/imported/rubric.png-b170062d254c59792994e59e62e6a513.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/rubric.png-b170062d254c59792994e59e62e6a513.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/rubric.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/noise.png".
+          at: GDScript::reload (res://scripts/ui_card.gd:17)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "NOISE" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_card.gd:17)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/back.png".
+          at: GDScript::reload (res://scripts/ui_card.gd:18)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "BACK" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_card.gd:18)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/rubric.png".
+          at: GDScript::reload (res://scripts/ui_card.gd:19)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "RUBRIC" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_card.gd:19)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/shop_panel.gd:-1)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/patch_notes.gd:-1)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/telemetry.gd:-1)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/run.gd:-1)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/unlocks.gd:-1)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/data.gd:-1)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/ui_style.gd:-1)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/audio.gd:-1)
+ERROR: Failed to load script "res://scripts/audio.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2936)
+ERROR: Unable to open file: res://.godot/imported/hand_l.png-75a546026496c06355bb63f4a4523bdd.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/hand_l.png-75a546026496c06355bb63f4a4523bdd.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/ink/hand_l.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Unable to open file: res://.godot/imported/hand_r.png-539125ddf3c1fd650fc4ad00a21c8d67.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/hand_r.png-539125ddf3c1fd650fc4ad00a21c8d67.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/ink/hand_r.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/ink/hand_l.png".
+          at: GDScript::reload (res://scripts/tutor.gd:15)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "HAND_L" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/tutor.gd:15)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/ink/hand_r.png".
+          at: GDScript::reload (res://scripts/tutor.gd:16)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "HAND_R" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/tutor.gd:16)
+ERROR: Unable to open file: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/noise.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/noise.png".
+          at: GDScript::reload (res://scripts/ui_flair.gd:12)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "NOISE" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_flair.gd:12)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/settings_panel.gd:-1)
+ERROR: Unable to open file: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/noise.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Unable to open file: res://.godot/imported/back.png-2e1a6eb17974a1cec8624b95cfed039c.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/back.png-2e1a6eb17974a1cec8624b95cfed039c.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/back.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Unable to open file: res://.godot/imported/rubric.png-b170062d254c59792994e59e62e6a513.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/rubric.png-b170062d254c59792994e59e62e6a513.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/rubric.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/noise.png".
+          at: GDScript::reload (res://scripts/ui_card.gd:17)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "NOISE" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_card.gd:17)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/back.png".
+          at: GDScript::reload (res://scripts/ui_card.gd:18)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "BACK" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_card.gd:18)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/rubric.png".
+          at: GDScript::reload (res://scripts/ui_card.gd:19)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "RUBRIC" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_card.gd:19)
+ERROR: Unable to open file: res://.godot/imported/hand_l.png-75a546026496c06355bb63f4a4523bdd.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/hand_l.png-75a546026496c06355bb63f4a4523bdd.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/ink/hand_l.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Unable to open file: res://.godot/imported/hand_r.png-539125ddf3c1fd650fc4ad00a21c8d67.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/hand_r.png-539125ddf3c1fd650fc4ad00a21c8d67.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/ink/hand_r.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/ink/hand_l.png".
+          at: GDScript::reload (res://scripts/tutor.gd:15)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "HAND_L" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/tutor.gd:15)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/ink/hand_r.png".
+          at: GDScript::reload (res://scripts/tutor.gd:16)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "HAND_R" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/tutor.gd:16)
+ERROR: Unable to open file: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/noise.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/noise.png".
+          at: GDScript::reload (res://scripts/ui_flair.gd:12)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "NOISE" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_flair.gd:12)
+ERROR: Unable to open file: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/noise.png-992813410a26ab5a5e654eb8b0181ee2.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/card/noise.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/card/noise.png".
+          at: GDScript::reload (res://scripts/ui_flair.gd:12)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "NOISE" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/ui_flair.gd:12)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/table_view.gd:-1)
+ERROR: Unable to open file: res://.godot/imported/hand_l.png-75a546026496c06355bb63f4a4523bdd.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/hand_l.png-75a546026496c06355bb63f4a4523bdd.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/ink/hand_l.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Unable to open file: res://.godot/imported/hand_r.png-539125ddf3c1fd650fc4ad00a21c8d67.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:41)
+ERROR: Failed loading resource: res://.godot/imported/hand_r.png-539125ddf3c1fd650fc4ad00a21c8d67.ctex. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+ERROR: Failed loading resource: res://assets/art/ui/ink/hand_r.png. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:283)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/ink/hand_l.png".
+          at: GDScript::reload (res://scripts/tutor.gd:15)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "HAND_L" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/tutor.gd:15)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://assets/art/ui/ink/hand_r.png".
+          at: GDScript::reload (res://scripts/tutor.gd:16)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "HAND_R" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://scripts/tutor.gd:16)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/welcome.gd:-1)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/hub.gd:-1)
+SCRIPT ERROR: Compile Error: 
+          at: GDScript::reload (res://scripts/key_walk.gd:-1)
+ERROR: Failed to load script "res://scripts/key_walk.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2936)

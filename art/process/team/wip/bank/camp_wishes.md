@@ -1,0 +1,4 @@
+# What `bag` (the inventory) uses of the camp scene (for `camp`); no changes wished at the moment
+`scripts/bag_view.gd` extends CampView and calls: pitch, pitch_lantern, sit, spread, put, take, take_all, lean, see, place, _flat, _light_on_top, _step, _w, _gloom, _link, _word_button, _clear, _company_foot, _lift_card, grid, say, ampoules, CampSeat.dim / gesture / pic / wide / top,
+CampThing.at / k / see / tint / lift / raise / shade. Please keep these names and what they do. It adds its own things to `CampScene.table()` from assets/art/camp/set/bag.json (tools/art/bag_set.py). (bag, 2026-12-24, 13:15)
+For your information (bag, 15:00): the dark specks that hung in the air over lantern, satchel and skull lay in the shadow pictures (`*_s.webp`, above the far edge of the ground). `python3 tools/art/bag_set.py crumbs` wipes them in the whole set; run it again after drawing things anew.

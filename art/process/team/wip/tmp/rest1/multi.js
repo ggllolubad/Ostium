@@ -1,0 +1,4 @@
+// several keys side by side: multi.js file out scale key[:x0,y0,x1,y1] ...
+const E=process.argv.slice(2),H=require(E[0]).heroes,s=+E[2];const {chromium}=require('playwright');
+(async()=>{let x=0,o='',d='',hh=0;for(const a of E.slice(3)){const [k,c0]=a.split('@');const h=H.find(q=>q.key===k),c=c0?c0.split(',').map(Number):[0,0,h.w,h.h||820],v=h.build().svg(),w=c[2]-c[0],t=c[3]-c[1];d+=v.defs;o+=`<svg x="${x}" y="0" width="${w*s}" height="${t*s}" viewBox="${c[0]} ${c[1]} ${w} ${t}">${v.body}</svg>`;x+=w*s+6;hh=Math.max(hh,t*s);}
+const b=await chromium.launch(),p=await b.newPage({viewport:{width:Math.ceil(x),height:Math.ceil(hh)}});await p.setContent(`<html><body style="margin:0;background:#706f6c"><svg xmlns="http://www.w3.org/2000/svg" width="${x}" height="${hh}"><defs>${d}</defs>${o}</svg></body></html>`);await p.screenshot({path:E[1],type:'jpeg',quality:92});await b.close();console.log(E[1],x,hh)})().catch(e=>{console.error(e);process.exit(1)});

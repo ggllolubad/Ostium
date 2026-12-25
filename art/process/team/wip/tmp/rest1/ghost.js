@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');const g=require('/home/claude/ostium/art/party/rest/vessel.js').heroes.find(h=>h.key==='vessel__hearth').standing(),R=g.runs(),d=g.sharedDefs()+g.defs.join('\n');
+(async()=>{let o='',x=0;for(const i of [0,12,13,15,19,20,33,34]){o+=`<svg x="${x}" y="0" width="240" height="240" viewBox="150 230 120 120">${R[i].body}<text x="155" y="250" font-size="14" fill="#fff">${i}</text></svg>`;x+=246;}
+const b=await chromium.launch(),p=await b.newPage({viewport:{width:x,height:240}});await p.setContent(`<body style="margin:0;background:#706f6c"><svg xmlns="http://www.w3.org/2000/svg" width="${x}" height="240"><defs>${d}</defs>${o}</svg>`);await p.screenshot({path:'ghost.jpg',type:'jpeg'});await b.close()})()

@@ -126,11 +126,6 @@ func table(shop: String) -> void:
 	m.hub.panel._arrive()
 	await wait(0.8)
 	await snap("table_" + shop)
-	if shop == "smithy":
-		for q in ["w_long_bill", "w_horn_bow", "w_chrism_jar"]:
-			for w in m.hub.panel.goods_now if "goods_now" in m.hub.panel else []:
-				pass
-		await wait(0.1)
 	m.hub.close_panel()
 	await wait(1.4)
 	m.hub.visible = false

@@ -1,0 +1,4 @@
+// World VIII, the Sundered Rime: THE RIVEN GLACIER (boss room, the Riven Jarl). Second drawing, 2026-12-22, built in real space.
+// What stands where: room3/rime_boss.cpp. Ice, snow, black glass, embers, ash clouds: room3/cold.h.
+'use strict';
+require('./room_kit3').room({ room: 'rime_boss', world: 'VIII', boss: { x_from: 814, x_to: 1480 }, look: { sky_id: 7, skyink: .06, quiet: [255, 425, .22], ink: '#08080c', shadow: '#0d1522', air: '#2a2430', airz: [20, 110], airk: .35, sun: '#a9c0d6', sunk: .55, lampk: 1.2, fill: '#5c7088', fillk: .2, amb: '#2c3a4a', ambk: .55, vig: .35, forek: .68, emline: .5, bloom: [.22, 70], streaks: [{ n: 60, emit: [6.4, .3, 18, 2.0], w: .024, col: '#ffa040', a: .85, seed: 2, up: 1, g: 1.4 }, { n: 60, box: [3, 14, .1, 8, 5, 20], fall: [.05, -.07, 0], w: .018, col: '#dbe4ec', a: .55, seed: 3 }] } });

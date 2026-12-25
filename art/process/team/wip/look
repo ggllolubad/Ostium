@@ -1,0 +1,13 @@
+#!/bin/bash
+# look <test script> <outdir> [args...]: syncs the work tree's changed files into the test copy, imports them, runs a Godot shot script.
+# e.g.  look tests/hub_shot.gd /home/claude/team/shots/me panels
+exec 7>/home/claude/team/slots/godot; flock 7
+cd /home/claude/ostium
+base=$(cat /home/claude/team/base0)
+{ git diff --name-only --diff-filter=ACMR $base; git ls-files -o --exclude-standard; } | sort -u | grep -v '^project.godot$' | grep -vxFf /home/claude/team/synced | while read -r f; do [ "$f" -nt "/home/claude/play/$f" ] || [ ! -e "/home/claude/play/$f" ] && { mkdir -p "/home/claude/play/$(dirname "$f")"; cp -p "$f" "/home/claude/play/$f"; }; done
+G=/home/claude/godot/Godot_v4.3-stable_linux.x86_64; cd /home/claude/play
+/home/claude/team/r --godot $G --headless --path . --import 2>&1 | grep -iE "error" | grep -v "main scene" | head -5
+exec 7>&-   # the lock covers only the sync and import; shots run two at a time
+while true; do for i in 1 2; do exec 6>/home/claude/team/slots/shot$i; flock -n 6 && break 2; done; sleep 1; done
+s=$1; o=$2; shift 2; mkdir -p "$o"
+timeout 900 /home/claude/team/r --godot xvfb-run -a -s "-screen 0 1920x1200x24" $G --path . --rendering-driver opengl3 --script res://$s -- "$o" "$@" 2>&1 | grep -vE "^$|WARNING|at: " | tail -15; ls "$o" | tail -40

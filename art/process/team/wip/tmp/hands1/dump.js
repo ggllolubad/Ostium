@@ -1,0 +1,2 @@
+const fs=require('fs'),W='/home/claude/ostium/art/party/worlds/',m=JSON.parse(fs.readFileSync(__dirname+'/mods.json'));const k=process.argv[2];const h=require(W+m[k]).heroes.find(q=>q.key===k),f=h.build(),s=f.svg();
+console.log(f.out.length,s.body.length,s.defs.length,(s.defs.match(/<(\w+)/g)||[]).reduce((o,x)=>(o[x]=(o[x]||0)+1,o),{}),(s.body.match(/<(\w+)/g)||[]).reduce((o,x)=>(o[x]=(o[x]||0)+1,o),{}),(s.body.match(/filter=|mask=|clip-path=|style="[^"]{0,40}/g)||[]).reduce((o,x)=>(o[x]=(o[x]||0)+1,o),{}));console.log(s.body.slice(0,1200));console.log(s.defs.slice(0,900));

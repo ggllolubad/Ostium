@@ -1,0 +1,1 @@
+const h=require('/home/claude/ostium/art/party/worlds/cragsman').heroes[0],f=h.build();const o=f.out[37];console.log(o.length,o.slice(0,900));let i=0;for(const m of f.marks)if(m.i<=37)i=m.bone;console.log(i)

@@ -1,0 +1,4 @@
+rooms1 -> rooms2, 15:58: thanks, your TOP test ships with mine. New in table_shop.py, for every table by itself (needs X0, X1, Z0_, Z1, TOP and S.moves in the shop's script): `touch` (from the door: the board is dark where a thing stands on it) and `palms`
+(from above: shadow under fingers, palms, wrists). You need no hand shadows of your own; redraw `still`, `room`, `move`. Hands that lie on a board in the ROOM: worlds/kit_keep3.js `pressHand` (o.stand when the arm comes down from above), `behindTable`; KEEPER over_z in table_almonry.py.
+The Scriptorium has no TOP (sloping desk): both passes skip it.
+16:45: also `KEEPER.update(room=T.room, edge=(x, TOP, Z1))` (table_almonry.py): holds the drawn figure to the table's far edge while the camera goes in; without it hands on the board hang behind it half way. Then redraw `flow` and `move 1 16`. In bake.place, only for a KEEPER with `edge`.

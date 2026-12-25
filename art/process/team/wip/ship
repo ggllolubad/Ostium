@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""ship -m "message (with Patch-Note: line)" path [path ...]   paths relative to the repo, files or folders.
+Copies them from the work tree /home/claude/ostium into a clean clone, commits, pulls, pushes to sharp-4k. Never living-ink."""
+import sys,subprocess as s,shutil,os,fcntl
+W='/home/claude/ostium/';P='/home/claude/push/'
+a=sys.argv[1:];assert a[0]=='-m';msg=a[1];paths=a[2:];assert paths
+g=lambda *c,**k:s.run(['git','-C',P,*c],text=True,capture_output=True,**k)
+with open('/home/claude/team/slots/push','w') as L:
+    fcntl.flock(L,fcntl.LOCK_EX)
+    g('checkout','-q','sharp-4k');g('reset','-q','--hard','HEAD')
+    r=g('pull','--rebase','origin','sharp-4k')
+    if r.returncode: print(r.stdout,r.stderr);sys.exit(1)
+    for p in paths:
+        p=os.path.relpath(p,W) if os.path.isabs(p) else p
+        assert not p.startswith('..')
+        S,D=W+p,P+p
+        # refuse to overwrite somebody else's newer change
+        base=open('/home/claude/team/base').read().strip()
+        d=g('diff','--name-only',base,'HEAD','--',p).stdout.split()
+        mine=open('/home/claude/team/shipped').read().split() if os.path.exists('/home/claude/team/shipped') else []
+        clash=[x for x in d if x not in mine and not x.endswith('.import')]
+        if clash: print('STOP, changed upstream by another chat since we started, merge by hand:',clash);sys.exit(2)
+        if os.path.isdir(S):
+            if 'rigs_li/' in p and len(p.rstrip('/').split('/'))==5 or p.rstrip('/').startswith('assets/art/rigs_li/'):   # a redrawn figure: its old layers go
+                for x in os.listdir(D) if os.path.isdir(D) else []:
+                    if not os.path.exists(os.path.join(S,x[:-7] if x.endswith('.import') else x)): os.remove(os.path.join(D,x))
+            shutil.copytree(S,D,dirs_exist_ok=True,ignore=lambda d,n:[x for x in n if x.endswith('.import') and (x[:-7] not in n or os.path.exists(os.path.join(D,x)))])
+        elif os.path.exists(S): os.makedirs(os.path.dirname(D),exist_ok=True);shutil.copy2(S,D)
+        else: g('rm','-q','-r',p)
+    for i in range(0,len(paths),400): g('add','-A','--',*[os.path.relpath(p,W) if os.path.isabs(p) else p for p in paths[i:i+400] if os.path.exists(P+(os.path.relpath(p,W) if os.path.isabs(p) else p))])
+    ch=g('diff','--cached','--name-only').stdout.split()
+    if not ch: print('nothing changed');sys.exit(0)
+    r=g('commit','-q','-m',msg);print(r.stdout,r.stderr)
+    for t in range(4):
+        r=g('push','origin','HEAD:sharp-4k')
+        if r.returncode==0: break
+        g('pull','--rebase','origin','sharp-4k')
+    if r.returncode: print('PUSH FAILED',r.stderr);sys.exit(3)
+    open('/home/claude/team/shipped','a').write('\n'.join(ch)+'\n')
+    print('pushed',g('log','-1','--format=%h %s').stdout,len(ch),'files')

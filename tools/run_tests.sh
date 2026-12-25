@@ -8,7 +8,7 @@ set -u
 python3 tools/content/check_data.py | tee /tmp/check.txt
 grep -q "^problems: none" /tmp/check.txt || { echo "::error::check_data.py found problems"; exit 1; }
 fail=0
-for t in abbey_test card_test gate3_test map_test map_ways_test shape_test paths_test unlocks_test starter_decks_test new_cards_test audit_cards_test map_back_test road_test playdata_test tenacity_test abandon_test phase_enrage_test review_fixes_test delay_test rules_small_test save_backup_test hand_hover_test settings_test key_walk_test tips_test events_test fight_load_test relics_test relics2_test prime_test kept_test pay_test burn_test layer2_cards_test offer_ui_test audio_test stops_test ruler_spoils_test album_test flow_test feel_test phase1_test basic_swap_test press_on_test callings_test saints_test lent_test fit_test camp_test bag_test table_view_test table_shops_test held_weapon_test; do
+for t in abbey_test card_test gate3_test map_test map_ways_test shape_test paths_test unlocks_test starter_decks_test new_cards_test audit_cards_test map_back_test road_test playdata_test tenacity_test abandon_test phase_enrage_test review_fixes_test delay_test rules_small_test save_backup_test hand_hover_test settings_test key_walk_test tips_test events_test fight_load_test relics_test relics2_test prime_test kept_test pay_test burn_test layer2_cards_test offer_ui_test audio_test stops_test ruler_spoils_test album_test flow_test feel_test phase1_test basic_swap_test press_on_test callings_test saints_test lent_test fit_test camp_test bag_test table_view_test table_shops_test held_weapon_test new_gear_test shrine_test; do
   timeout 900 "$GODOT" --headless --path . --script res://tests/$t.gd > /tmp/$t.log 2>&1
   rc=$?
   if [ $rc -ne 0 ] || grep -qE "FAIL |SCRIPT ERROR|Parse Error|[1-9][0-9]* (failed|failure)" /tmp/$t.log || ! grep -qE "^ok |PASS|passed|cards exercised" /tmp/$t.log; then
@@ -17,8 +17,8 @@ for t in abbey_test card_test gate3_test map_test map_ways_test shape_test paths
     echo "ok   $t"
   fi
 done
-# two copies that play one descent together: a host and its guest (once more at the camp, and once handing things over)
-for t in coop camp_coop bag_coop; do
+# two copies that play one descent together: a host and its guest (once more at the camp, once handing things over, and once at the stone table in the church)
+for t in coop camp_coop bag_coop shrine_coop; do
   timeout 1200 "$GODOT" --headless --path . --script res://tests/${t}_test.gd -- host > /tmp/${t}_host.log 2>&1 &
   sleep 4; timeout 1200 "$GODOT" --headless --path . --script res://tests/${t}_test.gd -- client > /tmp/${t}_client.log 2>&1; wait
   for w in host client; do

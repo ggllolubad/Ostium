@@ -616,6 +616,7 @@ static func record_fight(s: Dictionary) -> void:
 			met.append(e.key)
 			if e.get("dead", false) or int(e.get("hp", 1)) <= 0:
 				slain.append(e.key)
+	Trophies.record(slain)   # a ruler's thing is brought home: who by, and when (before the Codex counts the kill)
 	for k in met:
 		var f: Array = foes.get(k, [0, 0])
 		f[0] = int(f[0]) + 1
@@ -767,7 +768,7 @@ static func refresh_stocks() -> void:
 		rpool.erase(rn)
 		runes.append(rn)
 	var relics := []
-	var free: Array = Run.C.relics.keys().filter(func(k): return not m.relics.has(k) and String(Run.C.relics[k].get("hoard", "")) == "")
+	var free: Array = Run.C.relics.keys().filter(func(k): return not m.relics.has(k) and String(Run.C.relics[k].get("hoard", "")) == "" and Run.calling_known(Run.C.relics[k].get("cls")))
 	free.shuffle()
 	for id in free.slice(0, int(A.sacristy.relic_stock)):
 		relics.append({"id": id, "price": int(A.sacristy.relic_price[0]) + randi() % (int(A.sacristy.relic_price[1]) - int(A.sacristy.relic_price[0]) + 1)})

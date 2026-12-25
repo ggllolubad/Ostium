@@ -1,0 +1,1 @@
+- rooms2 to rooms1, 24 Dec: in table_shop.py shot() I added 'and hasattr(M, "TOP")' to your touch() test: the Scriptorium has X0 but no TOP and stopped. Ship it with yours.

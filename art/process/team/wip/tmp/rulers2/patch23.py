@@ -1,0 +1,6 @@
+import sys; sys.path.insert(0,'/home/claude/team/tmp/rulers2'); import rp; from rp import *
+line("    for o_, l, r_ in ((-.052, .9, .0085)","""    Cu = Cling([cut], .003); sd_ = np.cross(d[0], (0, 1., 0)); dh = d[0] * (1, 0, 1); dh /= np.linalg.norm(dh)
+    for o_, l, r_, h0 in ((-.050, .9, .0070, .070), (-.028, 1.3, .0050, .046), (-.002, 1.0, .0085, .082), (.026, 1.5, .0046, .040), (.048, .8, .0064, .064)):      # down the face of the cut, and out over the floor
+        ys = np.linspace(h0, .010, 7); fa = Cu(P[0] * (1, 0, 1) - dh * .080 + sd_ * o_ + A((0, 1, 0)) * ys[:, None] + sd_ * (.004 * np.sin(ys * 90 + o_ * 60))[:, None], .0006); e_ = fa[-1] * (1, 0, 1); k = smooth_path(np.concatenate([fa, [e_ + (0, .0022, 0) - dh * .008 * l, e_ + (0, .0016, 0) - dh * .020 * l + sd_ * .003]]), 4); DP.append(tube(k, r_ * np.interp(np.linspace(0, 1, len(k)), [0, .10, .40, .70, .85, 1], [.12, .85, .50, .75, 1.25, .35]), 10))""","\n    b.add(low(add(DP)), 'glass'")
+rep("for x, z, h, w, s, lx in ((.006, .012, .118, .0170, 3, .2), (.070, .066, .098, .0150, 4, .35), (-.052, -.072, .092, .0145, 6, -.1), (.130, .078, .072, .0115, 8, .4))]","for x, z, h, w, s, lx in ((.004, -.036, .120, .0165, 3, .2), (.074, .034, .100, .0145, 4, .35), (-.046, -.096, .094, .0140, 6, -.1), (.128, .054, .074, .0110, 8, .4))]"); rep("(lx, .55), 4, .030)","(lx, .55), 4, .006)")
+rp.done()

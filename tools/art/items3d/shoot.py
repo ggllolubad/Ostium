@@ -90,13 +90,15 @@ def lay(S, id, c, y, wide, see=True, lift=0.0, clear=True, turn=None, skip=(), f
     if tilt: q = np.radians(tilt); R = A([[1, 0, 0], [0, np.cos(q), -np.sin(q)], [0, np.sin(q), np.cos(q)]]) @ R
     W = V @ R.T; lo, hi = W.min(0), W.max(0)
     s = wide * M['size'] / max(hi[0] - lo[0], (hi[2] - lo[2]) * 1.06, (hi[1] - lo[1]) * 1.32)
-    mid = A([(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2]); le = np.radians(M.get('lean', 0) if see or foot else 0); Q = A([[1, 0, 0], [0, np.cos(le), -np.sin(le)], [0, np.sin(le), np.cos(le)]]); bend = (lambda v: over_edge(v, y + lift, *drape, H=(hi[1] - lo[1]) * s)) if drape else (lambda v: v); put = lambda v: bend(((v @ R.T - mid) * s) @ Q.T + (c[0], y + lift + .0006, c[2]))      # leaned back only for the eye, never for the shadow
+    mid = A([(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2]); le = np.radians(M.get('lean', 0) if see or foot else 0); Q = A([[1, 0, 0], [0, np.cos(le), -np.sin(le)], [0, np.sin(le), np.cos(le)]]); ft = W[(W[:, 1] - lo[1]) * s < .0065][:, 2]; sink = max(0., (mid[2] - ft.min()) * s) * np.sin(le)      # tipped back, the front of its foot rose off the table and the thing hovered over its own shadow (reviewer, 2026-12-24): let down until that edge touches again
+    bend = (lambda v: over_edge(v, y + lift, *drape, H=(hi[1] - lo[1]) * s)) if drape else (lambda v: v); put = lambda v: bend(((v @ R.T - mid) * s) @ Q.T + (c[0], y + lift + .0006 - sink, c[2]))      # leaned back only for the eye, never for the shadow
     if foot: return [(put(m.V), (m.V @ R.T - mid)[:, 1] * s, m.F, i in b.clear) for i, (m, *_) in enumerate(b.parts) if i not in b.nofit]
     whole = (hi[0] - lo[0]) * max(hi[2] - lo[2], (hi[1] - lo[1]) * .8)
     for i, (m, kind, c1, c2, p, k) in enumerate(b.parts):
         q = m.copy(); q.V = put(m.V); q.T = m.T * TS.get(kind, .62); q.crease = m.crease
         if not clear and i in b.clear or i in skip: continue
-        k = dict(k); sh = k.pop('shadow', True); T = m.V[m.F]; ar = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1).sum() / 8 / whole; k['ink'] = k.get('ink', 1.0) * float(np.clip(.52 + .48 * (ar / .10) ** .7, 0, 1)); S.add(q, kind, c1, c2, p, see=see, shadow=sh, **k); g_ = {kit.BODY.get(int(u)) for u in np.unique(m.P)} if b.whole else set()      # a crumb has not the line of a chest
+        if k.get('cast') and see: continue      # a part that is only there for the shadow (kit: cast=True): it joins a high thing's shadow to its foot
+        k = dict(k); k.pop('cast', None); sh = k.pop('shadow', True); T = m.V[m.F]; ar = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1).sum() / 8 / whole; k['ink'] = k.get('ink', 1.0) * float(np.clip(.52 + .48 * (ar / .10) ** .7, 0, 1)); S.add(q, kind, c1, c2, p, see=see, shadow=sh, **k); g_ = {kit.BODY.get(int(u)) for u in np.unique(m.P)} if b.whole else set()      # a crumb has not the line of a chest
         if len(g_) == 1 and None not in g_: S.grp = getattr(S, 'grp', {}); S.grp[len(S.obj) - 1] = g_.pop()
     for p, col, kk in b.lights if see or lift == 0 else []: S.lamp(tuple(put(A([p]))[0]), col, kk * .5, .006, 3, 9.0)
     return put(np.concatenate([p[0].V for p in b.parts]))

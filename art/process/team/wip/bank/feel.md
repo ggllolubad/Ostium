@@ -1,0 +1,1 @@
+- Is the strength right? Watch sheets/feel.mp4 (43 s). One place to turn it down or up: UiFeel._coins (how many), _pack_up (the satchel), unseal (length).

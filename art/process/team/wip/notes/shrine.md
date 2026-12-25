@@ -1,0 +1,8 @@
+1. The table stands in the church in the work tree and in /home/claude/play (not shipped: game side goes in ONE step): scripts/trophies.gd, shrine.gd, shrine_view.gd, run_ui.gd (show_hub, _stone_table, _door_leaf), abbey.gd (record), shaders/shrine*.gdshader, tests/shrine_*.gd, tools/run_tests.sh, assets/art/hub/tables/church, assets/art/hub/rooms/church.
+2. Drawn by art/abbey_mock/ink3/shrine.py (shipped). Home: church, mid, top, move, flow, 40 of 45 turn/. Waiting: sht_near_* (15, tag cords tied), turn of crucible storm_catcher saint_unending iron_bull confessor (job shr_turn5 hung).
+3. After fetching: python3 art/abbey_mock/ink3/table_imports.py church; then team/tmp/shrine/gt.sh (copies my files, imports) and sh.sh <out> <WxH> <driver> (shots, SHOTS=...).
+4. Passed here: shrine_test (but for the 5 turns), flow, key_walk, fit, feel. To do: shrine_coop_test, vulkan pictures, ship, `look gate shrine`, reviewer.
+5. First look: bank/shrine_first_look.jpg. No press on the pier's note exists (it is only painted).
+6. 18:20: shrine_coop_test passes (never while another helper runs a coop test: same port). Near views with tied cords are home. Next: pictures on both renderers, reviewer, ship in one step.
+7. 18:25: tmp/shrine/dust.sh redraws only the dust in the near pictures here (2 min each, all 15; done = near_*_bits.webp newer than 18:24). No lavapipe on this machine: vulkan pictures only on GitHub, after shipping.
+8. 18:36: after the third restart. Dust jobs run on by themselves (tmp/shrine/dust1.log, dust2.log). Ordered: shv_church (warm edge on the small things). scripts/abbey.gd in the work tree also holds one unshipped line of `weapons` (calling_known in the relic shop); its function is on the branch.

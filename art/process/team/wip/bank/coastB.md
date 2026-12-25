@@ -1,0 +1,1 @@
+- Cragsman: the bible has him hanging from a rope out of frame, feet on air. The game cannot show that (a figure's height is capped), so he now has his own finger of cliff with a stake in it. Say if you want him on a bare rope again.

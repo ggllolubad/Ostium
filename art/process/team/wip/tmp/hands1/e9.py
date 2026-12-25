@@ -1,0 +1,30 @@
+from ed import *
+import re
+def P(c,s,D,*pts): k=D/(3.6*s); return '[%s]'%', '.join('[%.1f, %.1f]'%(c[0]+1.8*s-x/k, c[1]-1.8*s+y/k) for x,y in pts)
+def m(k,name,c,s,D,a,b): 
+    t="name: '%s'"%name; txt=open(W+k+'.js').read(); assert txt.count(t)==1,(k,name,txt.count(t)); open(W+k+'.js','w').write(txt.replace(t,t+', mouth: '+P(c,s,D,a,b)))
+m('deck_hand','deck_hand n',(216,130),53,421,(185,322),(288,298))
+m('drowned_drummer','drummer n',(329,433),50,421,(318,147),(323,247))
+m('fleet_marine','marine f',(512,531),50,421,(152,159),(272,137))
+m('fleet_marine','marine n',(313,564),52,421,(182,128),(289,173))
+m('frozen_whaler','whaler n',(196,90),55,421,(162,305),(297,270))
+m('barrow_king','king n',(600,1262),114,421,(207,96),(297,142))
+m('the_berserker','berserker f',(812,930),74,421,(150,132),(275,128))
+m('the_berserker','berserker n',(448,936),78,421,(149,122),(284,114))
+m('obsidian_shieldmaiden','maiden n',(278,474),41,421,(240,105),(330,165))
+m('the_fire_setter','setter f',(181,546),37,421,(108,164),(213,119))
+m('clock_jack','jack n',(228,254),36,472,(243,342),(388,217))
+m('great_refractor','refractor f',(262,366),32,472,(120,345),(270,365))
+m('great_refractor','refractor n',(292,494),33,472,(322,145),(308,320))
+m('speculum_bearer','bearer n',(772,668),60,472,(350,247),(275,362))
+ed('clock_jack',("[362, 484], [342, 507], 0.25, 32,","[364, 500], [345, 513], 0.25, 32,"),("name: 'jack f'","name: 'jack f', near: 0.5, mouth: [[375, 499], [350, 491]]"))
+ed('the_swollen',("hand(f, WN, a, 98, { h:","hand(f, add(WN, [-6, 0]), a, 107, { h:"),("sq: 1.02, thumb: [-0.62, 0.3]","sq: 1.16, thumb: [-0.62, 0.3]"))
+ed('ephemeris_clerk',("  f.flat([[412, 350], [420, 345], [424, 350], [416, 356]], '#1a1a24', { op: 0.4 }); ","  f.stroke([[414, 354], [419, 350], [423, 349]], 2.2, '#1a1a24', { op: 0.35 }); "))
+ed('capstan_gang',("const F = frame([872, 462], -0.5, 1), l = F([[-50, 0], [40, -9], [140, 0]])","const F = frame([872, 478], -0.6, 1), l = F([[-14, 0], [44, -9], [140, 0]])"),("f.line(F([[-42, 9], [138, 5]]), 4.6, INK); f.line(F([[-42, 9], [138, 5]]), 2.4","f.line(F([[-8, 9], [138, 5]]), 4.6, INK); f.line(F([[-8, 9], [138, 5]]), 2.4"),("F([[-50, -4], [-36, -4], [-34, 12], [-50, 12]])","F([[-14, -4], [0, -4], [2, 12], [-14, 12]])"),
+ ("[W, F([[-34, 2]])[0], -0.5, 40, { lk: 1 }], W, F([[-34, 2]])[0], -0.5, 38, sk5(t), { side: 'l', auto: true,","[W, [843, 480], -0.5, 40, { lk: 1 }], W, F([[12, 1]])[0], -0.6, 38, sk5(t), { side: 'l', el: [796, 522], lo: 0.15, near: 0.45,"))
+ed('the_shrouds',("name: 'shrouds m7 n'","name: 'shrouds m7 n', lo: 0.08, near: 0.45"))
+# palm hands on bare arms
+s=open(W+'kit_fist.js').read()
+s=s.replace("  return H; }, () => Q.hand(f, W, ang, L, C, o), Math","  if (o.fade) ending(f, m0, add(W, [0, 0]), A[1], L, { el: sub(W, [Math.cos(ang), Math.sin(ang)]), fade: o.fade }); return H; }, () => Q.hand(f, W, ang, L, C, o), Math").replace("function openPalm(f, W, ang, L, C, o = {}) { return aside(f, () => {\n","function openPalm(f, W, ang, L, C, o = {}) { return aside(f, () => { const m0 = f.out.length;\n")
+open(W+'kit_fist.js','w').write(s)
+ed('steam_wraith',("openPalm(f, WN, -0.2, 88, C, { relief: {}, flip: true,","openPalm(f, add(WN, [3, 0]), -0.2, 88, C, { fade: 0.07, relief: {}, flip: true,"))

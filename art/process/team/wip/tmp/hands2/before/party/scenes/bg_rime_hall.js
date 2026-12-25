@@ -1,0 +1,4 @@
+// World VIII, the Sundered Rime: THE JARL'S HALL (The Glass Gate; The Thane's Hall). Second drawing, 2026-12-22, built in real space.
+// What stands where: room3/rime_hall.cpp. Rime, icicles, char, embers, flames: room3/cold.h.
+'use strict';
+require('./room_kit3').room({ room: 'rime_hall', world: 'VIII', look: { ink: '#0b0807', shadow: '#17141a', air: '#4a2c1c', airz: [16, 36], airk: .32, sun: '#c4d8e8', sunk: 1.3, lampk: 1.0, gamma: .72, fill: '#7a8089', fillk: .16, amb: '#4a3c34', ambk: .5, vig: .35, forek: .5, shaft: '#a9c4d6', shaftk: 2.0, emline: .2, bloom: [.28, 80], streaks: [{ n: 46, emit: [0, 1.1, 12.6, 1.0], w: .012, col: '#ffb458', a: .85, seed: 2, up: 1, g: 1.0, floor: 1 }, { n: 26, box: [-5.6, -2.6, .2, 7, 14, 18], fall: [.05, -.07, 0], w: .018, col: '#dbe4ec', a: .55, seed: 3 }] } });

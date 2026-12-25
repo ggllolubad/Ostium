@@ -1,9 +1,9 @@
 """Draws NEW things for every table and place where gear and relics are seen, without drawing the old ones again (2026-12-24).
-    python3 tools/art/items3d/addto.py [--only smithy,almonry,guesthouse,sacristy,merchant,floor,camp,icons] <ids>
+    python3 tools/art/items3d/addto.py [--only smithy,almonry,guesthouse,sacristy,merchant,floor,camp,icons] [--place mid_gear,...] <ids>
 For the shop tables the pictures of all things of a place lie on one sheet (shoot.py): the sheet is taken apart, the named things are drawn and put in, and it is packed anew.
 A place takes a thing if its `only` names the thing's family. An id that is there already is replaced. Runs on GitHub (JOBS=4, one table a line) or here.
 The new thing's sizes: `size` and `lean` in its @model, `k` of the place in the table's json."""
-import json, os, subprocess, sys
+import json, os, subprocess, sys, tempfile
 from multiprocessing import get_context
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + '/../../..'); sys.path.insert(0, H)
 import numpy as np
@@ -12,12 +12,17 @@ import shoot, kit
 TABLES = dict({k: (f'{R}/assets/art/hub/tables/{k}/table.json', f'{R}/assets/art/hub/tables/{k}/items') for k in ('smithy', 'almonry', 'guesthouse', 'sacristy')}, merchant=(f'{R}/data/merchant_table.json', f'{R}/assets/art/merchant/items'))
 
 
+PLACE = sys.argv.pop(sys.argv.index('--place') + 1).split(',') if '--place' in sys.argv else []
+if '--place' in sys.argv: sys.argv.remove('--place')
+
+
 def job(a): J, i, pl = a; return i, shoot.quiet(shoot.shoot, J, i, pl, pl.get('px', 2.2))
 
 
 def table(k, ids, pool):
     f, out = TABLES[k]; J = json.load(open(f))
     for name, pl in J['places'].items():
+        if PLACE and name not in PLACE: continue
         want = [i for i in ids if (i in pl['ids'] if 'ids' in pl else i.startswith(tuple(pl.get('only', ()))))]; g = os.path.join(out, name)
         if not want or not os.path.exists(g + '.json'): continue
         M = json.load(open(g + '.json')); A, S = np.asarray(Image.open(g + '.webp').convert('RGBA')), np.asarray(Image.open(g + '_s.webp').convert('RGB')); F = np.asarray(Image.open(g + '_f.webp').convert('RGBA')) if os.path.exists(g + '_f.webp') else None; T = {}
@@ -25,7 +30,11 @@ def table(k, ids, pool):
         for i, w in M.items():
             if i in want: continue
             T[i] = (cut(A, w['r']), cut(S, w['s']), dict({q: w[q] for q in ('o', 'w', 'so', 'sw')}, **({'_f': cut(F, w['f'])} if 'f' in w and F is not None else {})))
-        T.update(dict(pool.map(job, [(J, i, pl) for i in want], 1))); order = [i for i in (*M, *want)]; T = {i: T[i] for i in dict.fromkeys(order)}; shoot.write(T, out, name); print(k, name, len(want), 'new of', len(T), flush=True)
+        T.update(dict(pool.map(job, [(J, i, pl) for i in want], 1))); order = [i for i in (*M, *want)]; T = {i: T[i] for i in dict.fromkeys(order)}
+        with tempfile.TemporaryDirectory(dir=out, prefix='.new') as d:      # whole or not at all: a stop in the middle once left half a sheet
+            shoot.write(T, d, name)
+            for x in sorted(os.listdir(d)): os.replace(os.path.join(d, x), os.path.join(out, x))
+        print(k, name, len(want), 'new of', len(T), flush=True)
 
 
 def icon(i):

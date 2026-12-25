@@ -1,0 +1,8 @@
+#!/bin/bash
+# strip <outdir> <key>...: the game's own poses of each foe on one sheet (tests/foe_strip.gd). Copies the figures from the work tree into the test copy, imports them, shoots.
+o=$1; shift; exec 7>/home/claude/team/slots/godot; flock 7; cd /home/claude/ostium
+for k in "$@"; do mkdir -p /home/claude/play/assets/art/rigs_li/$k; find /home/claude/play/assets/art/rigs_li/$k -name '*.webp' -delete; cp assets/art/rigs_li/$k/*.webp /home/claude/play/assets/art/rigs_li/$k/; cp data/rigs_li/$k.json /home/claude/play/data/rigs_li/; done
+cp tests/foe_strip.gd /home/claude/play/tests/; cp data/motions/*.json /home/claude/play/data/motions/; cp scripts/motion*.gd scripts/bone_rig.gd /home/claude/play/scripts/
+G=/home/claude/godot/Godot_v4.3-stable_linux.x86_64; cd /home/claude/play
+/home/claude/team/r --godot $G --headless --path . --import > /home/claude/team/tmp/strip_import.log 2>&1; exec 7>&-
+timeout 1500 /home/claude/team/r --godot xvfb-run -a -s "-screen 0 1920x1200x24" $G --path . --rendering-driver opengl3 --script res://tests/foe_strip.gd -- "$o" "$@" 2>&1 | grep "foe_\|NO MOTION\|SCRIPT"

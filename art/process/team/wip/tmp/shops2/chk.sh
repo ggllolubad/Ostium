@@ -1,0 +1,2 @@
+cp /home/claude/ostium/scripts/table_{guesthouse,chapter,set}.gd /home/claude/play/scripts/; cp /home/claude/ostium/tests/table_{look,shops_test}.gd /home/claude/play/tests/
+cd /home/claude/play; for s in table_guesthouse table_chapter table_set; do echo "== $s"; timeout 100 /home/claude/godot/Godot_v4.3-stable_linux.x86_64 --headless --path . --check-only --script res://scripts/$s.gd 2>&1 | grep -A1 "SCRIPT ERROR" | head -8; done
