@@ -163,6 +163,11 @@ const START_CALLINGS := ["bulwark", "duelist", "elementalist"]
 static func class_unlocked(key: String) -> bool:
 	return key in START_CALLINGS or meta.unlocked.has(key) or playtest_all()
 
+## False only for what is made for the Vessel before it has come to the gate: a thing found or sold must not name the secret
+## (as the album keeps its leaves sewn shut). Read from meta, which a co-op guest has from the host: both draw alike.
+static func calling_known(cls) -> bool:
+	return String(cls if cls != null else "") != "vessel" or class_unlocked("vessel") or r.get("heroes", []).any(func(h): return h.key == "vessel")
+
 ## The deed that earns a calling ({} for the starting three).
 static func calling_task(key: String) -> Dictionary:
 	return {} if key in START_CALLINGS else Data.HEROES.get(key, {}).get("unlock", {})
@@ -802,7 +807,7 @@ static func gear_drop(tier := "foe") -> Dictionary:
 	var want := "R" if (tier == "boss" or rnd() < 0.12) else ("U" if rnd() < 0.4 else "C")
 	var cand := []
 	for id in ids:
-		if C.gear[id].rarity == want:
+		if C.gear[id].rarity == want and calling_known(C.gear[id].get("cls")):
 			cand.append(id)
 	return {"id": pick(cand), "runes": []}
 
@@ -1959,7 +1964,7 @@ static func _ruler_hoard() -> int:
 		var hw := String(C.relics[id].get("hoard", ""))
 		if hw == String(r.get("world", "")):
 			own = id   # this world's own hoard relic comes first
-		elif hw == "":
+		elif hw == "" and calling_known(C.relics[id].get("cls")):
 			cand.append(id)   # then any relic the abbey lacks; other worlds' hoard relics wait for their rulers
 	if own != "":
 		cand = [own]
@@ -2001,7 +2006,7 @@ static func _board_payout() -> float:
 			"relic":
 				var cand := []
 				for id in C.relics:
-					if not meta.relics.has(id) and String(C.relics[id].get("hoard", "")) == "":
+					if not meta.relics.has(id) and String(C.relics[id].get("hoard", "")) == "" and calling_known(C.relics[id].get("cls")):
 						cand.append(id)
 				if not cand.is_empty():
 					var id: String = pick(cand)

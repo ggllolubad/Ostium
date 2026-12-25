@@ -39,6 +39,7 @@ func _initialize() -> void:
 	await kept()
 	await layout()
 	await everywhere()
+	seated()
 	await dead()
 	await off()
 	SaveIO.remove(Run.meta_path())
@@ -123,7 +124,7 @@ func shown() -> void:
 	await frames(3)
 	var miss := []
 	for t in [Data.ENEMIES[Run.r.commission].name, Run.world_name(), "doom", "darkness", "77", "gold", "food", "light", "medicine", "tools", "relics, 2 of %d" % Run.relic_cap(), "Hourglass", "Pearl", Data.CARDS.fl_heal.name, "Iron", "×2",
-			"Gunnhild", "Isaut", "Broken Ribs", "11/", "Ash Staff", "for an Elementalist: none is here", "bare\nhands", "no weapon", "Back to the map"]:
+			"Gunnhild", "Isaut", "Broken Ribs", "11/", "Ash Staff", "for an Elementalist: none is here", "no weapon", "Back to the map"]:
 		if not says(t) and not ui.screen.find_children("*", "Button", true, false).any(func(b): return b.text == t):
 			miss.append(t)
 	ok(miss.is_empty(), "everything the old sheet told is there %s" % str(miss))
@@ -434,6 +435,35 @@ func everywhere() -> void:
 	await at(["bulwark"], ["a_hauberk"], "drowned", true)
 	bag().back.call()
 	ok(ui.camp == null or ui.camp.kind == "way", "from the camp back to the camp")
+
+## Nobody sits over the sea (Cole, 2026-12-24, of the lighthouse): in rooms whose floor ends (data/lantern_rooms.json) even the widest of the company is inside it, on each of the four places; and no place of the circle was moved without the table.
+func seated() -> void:
+	var T: Dictionary = Lighting._json("res://data/lantern_rooms.json")
+	var bad := []
+	var n := 0
+	for r in T:
+		if String(r).begins_with("_"):
+			continue
+		if not ResourceLoader.exists("res://assets/art/rooms/%s_far.webp" % r):
+			bad.append("no room " + r)
+		var lie := CampScene.lantern_lie(r)
+		if lie.floor.is_empty():
+			continue
+		var from: float = 800.0 + lie.x + (float(lie.floor[0]) - 740.0) * lie.z
+		var to: float = 800.0 + lie.x + (float(lie.floor[1]) - 740.0) * lie.z
+		for k in Data.HEROES:
+			for s in [""] + Data.HEROES[k].subclasses.keys():
+				var id := CampSeat.rig_of({"key": k, "subclass": s})
+				var j: Dictionary = Data._load_json(BoneRig.path_for(id))
+				var ink: Array = j.get("ink", [0, 0, j.canvas[0], j.canvas[1]])
+				var behind: float = (float(j.canvas[0]) * 0.5 - float(ink[0])) * CampSeat.K
+				var before: float = (float(ink[2]) - float(j.canvas[0]) * 0.5) * CampSeat.K
+				for q in 4:
+					var x: float = CampScene.SEATS[q].x
+					n += 1
+					if x - (behind if q < 2 else before) < from - 6.0 or x + (before if q < 2 else behind) > to + 6.0:
+						bad.append("%s in %s, place %d" % [id, r, q])
+	ok(bad.is_empty() and n > 500, "everybody sits on the floor, in the rooms where it ends too (%d) %s" % [n, str(bad.slice(0, 6))])
 
 func dead() -> void:
 	await at(["bulwark", "hexweaver", "vessel"], ["a_hauberk"])

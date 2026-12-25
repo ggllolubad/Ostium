@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://dheq4pwntqqnx"
+path="res://.godot/imported/mid_relic.webp-d41128aa4687cf7a5c3764cf827bbedb.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/art/hub/tables/sacristy/items/mid_relic.webp"
+dest_files=["res://.godot/imported/mid_relic.webp-d41128aa4687cf7a5c3764cf827bbedb.ctex"]
 
 [params]
 

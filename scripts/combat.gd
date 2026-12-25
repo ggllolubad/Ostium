@@ -56,7 +56,7 @@ static func _blank_unit(s: Dictionary) -> Dictionary:
 			"taunt": 0, "tenacity": 0, "freeze": 0, "freeze_bonus": 0, "neuro": 0, "silence": 0, "blight": 0, "lockdown": 0,
 			"thorns": 0, "dodge": 0, "regen": 0, "hex": 0, "doom": 0, "fortify": 0, "anchor": 0, "cap": 0, "charge": 0, "empower": 0, "thrift": 0, "twice": 0, "telltale": 0,
 			# the Pursuivant and the Billman (2026-12-17): the bow's Span, the next Shot's bonuses, and round flags
-			"spanned": 0, "bow_extra": 0, "fouled": 0, "shot_dmg": 0, "shot_dmg_fight": 0, "shot_pierce": 0, "pierce_plus": 0,
+			"spanned": 0, "bow_extra": 0, "fouled": 0, "shot_dmg": 0, "shot_dmg_fight": 0, "shot_pierce": 0, "shot_pierce_fight": 0, "pierce_plus": 0,
 			"shot_cheap": 0, "stake": 0, "unfallen": 0, "schiltron": 0, "shatterpoint": 0, "shoulder": 0, "auto_da_fe": 0, "bridle": 0, "book_of_names": 0, "net": 0,
 			"notch": 0, "exposed": 0, "lined": 0, "dull": 0},
 		"confess": {},
@@ -149,12 +149,32 @@ static func _apply_start_setup(s: Dictionary, setup: Dictionary) -> void:
 		for k in ["focus", "thorns", "regen", "riposte", "momentum", "dodge"]:
 			if st.get(k, 0) > 0:
 				h.st[k] += int(st[k])
+		if st.get("front_block", 0) > 0:
+			var f := in_front_of(s, h)   # the Billman's Long Bill and Gate Hook; nobody in rank 1 is in front
+			if not f.is_empty():
+				_gain_block(s, f, int(st.front_block))
+		if st.get("held", 0) > 0 and h.get("key", "") == "vessel":
+			_start_held(s, h, int(st.held), int(st.get("held_apart", 0)) > 0)
 		var fxs: Array = setup.get("start", []) + h.get("passives", [])
 		for fx in fxs:
 			var tl: Array = [h]
 			_exec(s, h, {"name": "start", "cat": "physical", "fx": [fx]}, tl, ctx.duplicate(), false)
+		if st.get("spanned", 0) > 0:
+			# the Pursuivant's weapons: the bow is brought to the fight Spanned. Nobody Spans it here (no relic answers it)
+			h.st.spanned = max(int(h.st.spanned), min(span_cap(h), int(h.st.spanned) + int(st.spanned)))
+			h.spanned_start = int(h.st.spanned)
+		h.st.shot_pierce_fight = int(st.get("shot_pierce", 0))   # the Witch-Finder's Bow: waits for the first Shot
 	if s.get("sim", false):
 		s.events = []
+
+## What the Vessel's weapon has it hold as the fight begins: n stacks of one random course, or 1 each of n different ones.
+## Drawn from the fight's own numbers, so every player of a co-op company sees the same.
+static func _start_held(s: Dictionary, v: Dictionary, n: int, apart: bool) -> void:
+	var ring: Array = Data.ELEMENTS.duplicate()
+	for i in (mini(n, ring.size()) if apart else 1):
+		var e: String = ring[_rand(s) % ring.size()]
+		ring.erase(e)
+		_hold(s, v, e, 1 if apart else n)
 
 # ------------------------------------------------------------------ helpers
 ## The fight's random numbers: a 64-bit step, then mixed so that every bit of the result moves (as Run.rnd does).
@@ -1062,6 +1082,7 @@ static func _span(s: Dictionary, h: Dictionary, n: int) -> void:
 		tally(s, "spans", h.st.spanned - before)
 		_ev(s, {"t": "status", "unit": h.id, "text": "Spanned", "sfx": "status.spanned"})
 		_log(s, "%s spans the bow." % h.name)
+		Relics.spanned(s, h)   # Windlass Crank, Splintered Pavise
 
 ## A Shot uses the Span and takes the bonuses waiting for the next Shot.
 static func _shot_begins(s: Dictionary, h: Dictionary, c: Dictionary, targets: Array, ctx: Dictionary, echo: bool) -> void:
@@ -1069,10 +1090,11 @@ static func _shot_begins(s: Dictionary, h: Dictionary, c: Dictionary, targets: A
 	ctx.shot = true
 	if not echo:
 		ctx.first_bonus = int(ctx.get("first_bonus", 0)) + int(h.st.shot_dmg) + int(h.st.shot_dmg_fight)
-		ctx.pierce_bonus = int(h.st.shot_pierce) + int(h.st.pierce_plus)
+		ctx.pierce_bonus = int(h.st.shot_pierce) + int(h.st.pierce_plus) + int(h.st.get("shot_pierce_fight", 0))
 		h.st.shot_dmg = 0
 		h.st.shot_dmg_fight = 0
 		h.st.shot_pierce = 0
+		h.st.shot_pierce_fight = 0
 		h.st.shot_cheap = 0
 		tally(s, "shots")
 	else:
@@ -2946,6 +2968,8 @@ static func _moved_by(s: Dictionary, actor: Dictionary, t: Dictionary, r0: int) 
 	if actor.get("side", "") == "hero":
 		tally(s, "foes_moved")
 		actor.moved_foes = int(actor.get("moved_foes", 0)) + 1
+		if rank_of(s, t) < r0:
+			Relics.pulled(s, actor, t)   # Boarding Grapnel, Eel-Spear
 		Paths.foe_moved(s, actor, t, r0)
 		_rite_fire(s, "move", t, actor.id, "only")   # "the first foe you move each round"
 		_rite_fire(s, "foe_moved", t)                 # "the first time each round a foe is moved"

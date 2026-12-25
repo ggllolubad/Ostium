@@ -614,7 +614,9 @@ const SOCKET_AT := {
 	"w_prism_rod": [[0.58, 0.48], [0.36, 0.68]], "w_brass_alembic": [[0.30, 0.64]], "w_philosophers_still": [[0.27, 0.62], [0.27, 0.91]], "w_seers_lens": [[0.47, 0.57]], "w_astrolabe": [[0.62, 0.58], [0.62, 0.82]],
 	"w_coffin_nail": [[0.33, 0.48]], "w_witch_skull": [[0.50, 0.25], [0.76, 0.36]], "a_hauberk": [[0.42, 0.62]], "a_pilgrim_robes": [[0.745, 0.775]], "a_thorned_mail": [[0.50, 0.47]], "a_saints_plate": [[0.50, 0.52], [0.50, 0.78]],
 	"a_shroud": [[0.32, 0.72], [0.68, 0.72]], "t_eel_tooth": [[0.25, 0.36]], "t_candle_stub": [[0.55, 0.86]], "t_grave_moss": [[0.76, 0.62]], "t_hangmans_knot": [[0.56, 0.34]], "t_pearl_of_ysolde": [[0.48, 0.36], [0.52, 0.86]],
-	"t_kings_ring": [[0.30, 0.80], [0.80, 0.80]]}
+	"t_kings_ring": [[0.30, 0.80], [0.80, 0.80]],
+	"w_long_bill": [[0.489, 0.493, -36.0]], "w_gate_hook": [[0.32, 0.579, -38.0], [0.432, 0.448, -38.0]], "w_horn_bow": [[0.369, 0.62, -36.0]],
+	"w_witch_finders_bow": [[0.271, 0.699, -36.0], [0.447, 0.541, -36.0]], "w_chrism_jar": [[0.76, 0.69, -6.0]], "w_empty_monstrance": [[0.35, 0.905], [0.65, 0.905]]}
 
 ## One piece of a hero's gear, large, its sockets on it: a rune is hammered into the thing itself.
 func _gear_piece(h: Dictionary, slot: String, x: float, any: bool) -> void:
@@ -627,7 +629,9 @@ func _gear_piece(h: Dictionary, slot: String, x: float, any: bool) -> void:
 	var g: Dictionary = Run.C.gear[it.id]
 	var e := SpoilsThing.extent(it.id)
 	var id: String = "brigandine_open" if it.id == "a_brigandine" and CampThing.known("brigandine_open", true) else String(it.id)
-	var t := put(id, Vector2(x, 322), true, minf(minf(276.0 / e.x, 250.0 / e.y), 1.35), [5.0, -3.0, 4.0, -4.0][Run.SLOTS.find(slot)])
+	var size_ := minf(minf(276.0 / e.x, 250.0 / e.y), 1.35)
+	var tall := clampf(-SpoilsThing.mid(it.id) * size_ - 14.0, 0.0, 70.0)        # what stands is seen above its foot: moved down, or it covers the word over it
+	var t := put(id, Vector2(x, 322 + tall), true, size_, [5.0, -3.0, 4.0, -4.0][Run.SLOTS.find(slot)])
 	var free := _open(it)
 	var held := rune != ""
 	if held and free == 0:

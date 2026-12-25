@@ -20,14 +20,14 @@ const RARITY := {"C": Color("f3e8cb"), "U": Color("b9cdf2"), "R": Color("f0c672"
 const RARE := {"C": "common", "U": "uncommon", "R": "rare"}
 const BACK := Color(0.42, 0.42, 0.46)     # out of the light while something is held
 const GOOD := Color("a9d48a")
-const OWN_ARM := {"vessel": "bare\nhands", "billman": "their\nown bill", "pursuivant": "their\nown bow"}      # no gear is made for these hands
 ## How far each thing leans as it lies: its settings lie with it.
 const LEANS := {"w_gatebreaker": -40.0, "w_stormglass_blade": -26.0, "w_widowmaker": -30.0, "w_drowned_sceptre": -34.0, "w_prism_rod": -34.0, "w_seers_lens": -38.0, "w_coffin_nail": 28.0, "t_eel_tooth": -38.0, "a_pilgrim_robes": 5.0, "w_witch_skull": -6.0,
 	"a_shroud": 3.0, "t_grave_moss": 6.0}
 const METAL := ["a_brigandine", "a_hauberk", "a_thorned_mail", "a_saints_plate", "w_rusted_mace", "w_templar_hammer", "w_gatebreaker", "w_notched_rapier", "w_stormglass_blade", "w_widowmaker", "w_coffin_nail", "w_astrolabe",
-	"w_brass_alembic", "w_drowned_sceptre", "w_seers_lens", "t_kings_ring", "t_rosary"]
+	"w_brass_alembic", "w_drowned_sceptre", "w_seers_lens", "w_hedge_bill", "w_long_bill", "w_gate_hook", "w_witch_finders_bow", "w_tin_ewer", "w_empty_monstrance", "t_kings_ring", "t_rosary"]
 const WORDS := [["max_hp", "max HP"], ["hp", "HP"], ["armor", "Armor"], ["might", "Might"], ["grit", "Grit"], ["block", "Block"], ["ward", "Ward"], ["dodge", "Dodge"], ["momentum", "Momentum"], ["focus", "Focus"], ["riposte", "Riposte"],
-	["thorns", "Thorns"], ["regen", "Regen"], ["draw", "extra draw"], ["energy", "vigour"], ["stress_res", "stress"]]
+	["thorns", "Thorns"], ["regen", "Regen"], ["draw", "extra draw"], ["energy", "vigour"], ["front_block", "Block in front"], ["spanned", "Spanned"],
+	["shot_pierce", "first Shot's Pierce"], ["held", "held"], ["stress_res", "stress"]]
 
 static var _bag := {}
 
@@ -173,6 +173,8 @@ static func fit(t: String, w: float, fs: int, least: int, f: FontFile) -> Array:
 	var words := t.get_slice(" of ", 0).split(" ")
 	for i in range(1, words.size()):
 		var q := " ".join(words.slice(i))
+		if q.length() < 4 and i > 0:        # "Bow" names nothing: rather the word before it, "Witch-Finder's"
+			q = words[i - 1]
 		for s in range(fs, least - 1, -1):
 			if _wide(q, s, f) <= w:
 				return [q, s]
@@ -267,6 +269,8 @@ static func brief(it: Dictionary) -> String:
 				"stress_res": out.append("%d%% less stress" % s[w[0]])
 				"draw": out.append("%d more card%s" % [s[w[0]], "" if s[w[0]] == 1 else "s"])
 				"dodge": out.append("Dodge")
+				"spanned": out.append("Spanned")
+				"shot_pierce": out.append("first Shot Pierce +%d" % s[w[0]])
 				"max_hp", "armor", "might", "grit", "energy": out.append("%+d %s" % [s[w[0]], w[1]])
 				_: out.append("%d %s" % [s[w[0]], w[1]])
 	return ", ".join(out)
@@ -442,19 +446,13 @@ func _hero(i: int, want: Array) -> void:
 	for slot in Run.SLOTS:
 		var it: Dictionary = h.gear[slot]
 		var p: Vector2 = Vector2(cx, 0) + AT[slot]
-		var none: bool = slot == "weapon" and it.is_empty() and OWN_ARM.has(h.key)
-		var ring: CampThing = null
-		if not none:
-			ring = _lay("nothing", p)
-			ring.shade.texture = null
+		var ring := _lay("nothing", p)
+		ring.shade.texture = null
 		var rr := Rect2(p.x - SPOT.x * 0.5, p.y - 56.0, SPOT.x, SPOT.y)
-		var q := {"kind": "slot", "hero": i, "slot": slot, "it": it, "rect": rr, "ring": ring, "none": none}
+		var q := {"kind": "slot", "hero": i, "slot": slot, "it": it, "rect": rr, "ring": ring}
 		if not it.is_empty():
 			want.append(_fits(it, p, Vector2(142, 96), 1.05))
 			q.name = _named(Abbey.item_name(it), Vector2(p.x, p.y + 49.0), 150.0, 20, 16, RARITY[Run.C.gear[it.id].rarity])
-		elif none:
-			var l := _w(OWN_ARM[h.key], Vector2(p.x, p.y - 24.0), 18, UiStyle.font_it, Color(SOFT, 0.85), HORIZONTAL_ALIGNMENT_CENTER, 150.0)
-			l.add_theme_constant_override("line_spacing", -4)
 		else:
 			q.name = _w({"weapon": "no weapon", "armor": "no armor"}.get(slot, "free"), Vector2(p.x, p.y - 13.0), 18, UiStyle.font_it, Color(SOFT, 0.85), HORIZONTAL_ALIGNMENT_CENTER, 150.0)
 		q.btn = _spot(String(Abbey.item_name(it)) if not it.is_empty() else "%s, %s" % [first(h), slot], rr, func(): _press_place(q))
@@ -716,8 +714,7 @@ func _tell_place(q: Dictionary) -> void:
 		return
 	var it: Dictionary = q.it
 	if it.is_empty():
-		if not q.get("none", false):
-			_tell(q.rect, {"weapon": "No weapon", "armor": "No armor"}.get(q.slot, "A free place"), SOFT, ["Gear comes from spoils, caches and merchants."])
+		_tell(q.rect, {"weapon": "No weapon", "armor": "No armor"}.get(q.slot, "A free place"), SOFT, ["Gear comes from spoils, caches and merchants."])
 		return
 	var g: Dictionary = Run.C.gear[it.id]
 	var ls := [text_of(it) + "."]

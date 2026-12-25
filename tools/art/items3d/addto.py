@@ -33,7 +33,8 @@ def icon(i):
     import hands
     J, pl = hands.table(); up = kit.MODELS[i]['stands']; pl = dict(pl, m=.185); q = kit.MODELS[i]; size, q['size'] = q['size'], 1.0
     im, sh, w = shoot.quiet(shoot.shoot, J, i, pl, 6.0, turn=q['turn'] if up else (q['turn'] + 16 if q['turn'] > 0 else q['turn'])); q['size'] = size; p = Image.fromarray(im); p = p.crop(p.getbbox()); s = 356 / max(p.size); p = p.resize((round(p.width * s), round(p.height * s)), Image.LANCZOS)
-    o = Image.new('RGBA', (384, 384)); o.paste(p, ((384 - p.width) // 2, (384 - p.height) // 2)); o.save(f'{R}/assets/art/icons/{i}.png'); return i
+    o = Image.new('RGBA', (384, 384)); y = (384 - p.height) // 2; m = np.zeros((384, 384), np.float32); import cv2; cv2.ellipse(m, (192, min(y + p.height - 2, 372)), (int(p.width * .30), 8), 0, 0, 360, .42, -1); m = cv2.GaussianBlur(m, (0, 0), 4.0)      # the old icons' soft shadow under them
+    k = Image.fromarray(np.dstack([np.zeros((384, 384, 3), np.uint8) + (24, 18, 14), (m * 255)]).astype(np.uint8)); o = Image.alpha_composite(k, o); q_ = Image.new('RGBA', (384, 384)); q_.paste(p, ((384 - p.width) // 2, y)); o = Image.alpha_composite(o, q_); o.save(f'{R}/assets/art/icons/{i}.png'); return i
 
 
 if __name__ == '__main__':
@@ -43,4 +44,4 @@ if __name__ == '__main__':
             if k in only: table(k, ids, pool)
         if 'icons' in only: print('icons', pool.map(icon, ids, 1), flush=True)
     if 'floor' in only: subprocess.run([sys.executable, R + '/tools/art/spoils_things.py', *ids], check=True)
-    if 'camp' in only: subprocess.run([sys.executable, R + '/tools/art/camp_set.py', *['far_' + i for i in ids]], check=True)
+    if 'camp' in only: subprocess.run([sys.executable, R + '/tools/art/camp_set.py', *['far_' + i for i in ids]], check=True); subprocess.run([sys.executable, R + '/tools/art/bag_set.py', 'crumbs'], check=True)

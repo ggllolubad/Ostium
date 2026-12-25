@@ -38,7 +38,7 @@ func _init() -> void:
 	assert(err == "", err)
 	# ---- data
 	var R: Dictionary = Run.C.relics
-	ok(R.size() == 103, "103 relics (24 + 79): %d" % R.size())
+	ok(R.size() == 107, "107 relics (24 + 79 + the four of 2026-12-24): %d" % R.size())
 	ok(R.values().all(func(v): return String(v.get("tier", "")) in ["C", "U", "R", "H"] and String(v.get("text", "")) != ""), "every relic has a tier and text")
 	var worlds := {}
 	for id in R:

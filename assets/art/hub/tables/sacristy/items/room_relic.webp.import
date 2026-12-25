@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://bo4gxfyb8g2mo"
+path="res://.godot/imported/room_relic.webp-d29796a7c74c99fe93b1311cdd2afc76.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/art/hub/tables/sacristy/items/room_relic.webp"
+dest_files=["res://.godot/imported/room_relic.webp-d29796a7c74c99fe93b1311cdd2afc76.ctex"]
 
 [params]
 

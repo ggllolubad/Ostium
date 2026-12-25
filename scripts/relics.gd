@@ -252,6 +252,25 @@ static func gave_back(s: Dictionary, v: Dictionary, n: int) -> void:
 	if n > 0 and has(s, "rl_alms_dish"):
 		Combat._gain_block(s, v, n)
 
+# ------------------------------------------------------------------ the Billman and the Pursuivant (2026-12-24)
+## The Billman moved a foe forward by a card or a path.
+static func pulled(s: Dictionary, h: Dictionary, t: Dictionary) -> void:
+	if h.get("key", "") != "billman":
+		return
+	if has(s, "rl_boarding_grapnel") and _once_round(s, "relic_grapnel_%d" % int(h.id)):
+		Combat._gain_block(s, h, 4)
+	if has(s, "rl_eel_spear") and not t.dead:
+		Combat._add_status(s, h, t, "bleed", 1, false)
+
+## The Pursuivant's bow went from slack to Spanned (or took one Span more). A bow brought to the fight Spanned does not count.
+static func spanned(s: Dictionary, h: Dictionary) -> void:
+	if h.get("key", "") != "pursuivant":
+		return
+	if has(s, "rl_windlass_crank") and _once_round(s, "relic_crank_%d" % int(h.id)):
+		h.st.shot_dmg_fight += 3
+	if has(s, "rl_splintered_pavise"):
+		Combat._gain_block(s, h, 3)
+
 # ------------------------------------------------------------------ deaths, Death's Door, healing
 static func can_heal(s: Dictionary, u: Dictionary) -> bool:
 	return not (has(s, "rl_martyrs_chain") and u.get("side", "") == "hero")

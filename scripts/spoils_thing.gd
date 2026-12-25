@@ -18,6 +18,10 @@ var _at := Vector2.ZERO
 static func extent(id: String) -> Vector2:
 	return Vector2(_map[id].w[0], _map[id].w[1]) if known(id) else Vector2(124, 124)
 
+## How far its picture's middle lies above (less than 0) or below the place it stands at, at size 1.
+static func mid(id: String) -> float:
+	return float(_map[id].o[1]) + float(_map[id].w[1]) * 0.5 if known(id) else 0.0
+
 static func known(id: String) -> bool:
 	if _map.is_empty():
 		_map = Lighting._json(DIR + "things.json")

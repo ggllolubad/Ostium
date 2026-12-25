@@ -158,7 +158,7 @@ def _(b):
     # the quarrel
     b.wood(rod(-.008, .146, .0036, .0036, .0480, 8), ('#8c6a44', '#573d24')); b.steel(turned([(.0036, .142), (.0056, .146), (.0044, .152), (.0090, .160), (.0001, .186)], .0480, 4), 0, ('#dfe3e6', '#9aa0a6')); b.paint(add([plate([(-.004, .001), (.026, .001), (.020, .0085), (.000, .0085)], .0012, .0003).rot('x', a).move(0, .0480, 0) for a in (0, 180)]), '#8c1d18', ink=.6)
     # settings, and the writ with its red wax
-    for x in (-.112, -.066): setting(b, x, .0392 if x > -.1 else .0382, 0, .0116)
+    for x in (-.142, -.066): setting(b, x, .0392 if x > -.1 else .0364, 0, .0126)
     g = grid(lambda u, v: (-.200 + .026 * u + .010 * v, .0325 - .029 * np.clip(v * 1.9 - .28, 0, 1) ** .8 + .0022 * np.sin(v * 9) * (v > .4), .004 - .070 * v + .004 * np.sin(u * 3)), 5, 18); b.cloth(thick(g, .0012), ('#d9c9a0', '#a5936a'), 0, 0); b.paint(add([tube([(-.198 + .010 * v + .004, .0325 - .029 * np.clip(v * 1.9 - .28, 0, 1) ** .8 + .0022 * np.sin(v * 9) * (v > .4) + .0018, .004 - .070 * v), (-.198 + .010 * v + .020, .0325 - .029 * np.clip(v * 1.9 - .28, 0, 1) ** .8 + .0022 * np.sin(v * 9) * (v > .4) + .0018, .004 - .070 * v)], .0009, 4) for v in (.62, .71, .80, .89)]), '#4a3a2a', ink=0)
     w = lathe([(.0001, 0), (.0115, 0), (.0128, .0014), (.0108, .0040), (.0070, .0034), (.0001, .0036)], 20, wear=.001, seed=4); b.wax(w.move(-.186, .0318, -.002), '#a01f1a', 0)
     b.dark(tube(smooth_path([(.116, .020, -.012), (.146, .016, -.020), (.160, .012, 0), (.146, .016, .020), (.116, .020, .012)], 5), .0046, 8), S)
@@ -206,12 +206,12 @@ def _(b):
         y = np.linspace(y0, y1, 16); b.gem(tube([Q(a + .035 * np.sin(k * 1.1), h_, -.0008) for k, h_ in enumerate(y)], r_ * np.interp(np.linspace(0, 1, 16), [0, .15, .82, .94, 1], [.5, .62, .62, 1.0, .4]), 9), '#b06a12', .10, ink=.6, shine=1.0)
 
 
-@model('w_empty_monstrance', turn=0, size=1.12, stands=True, lean=38)
+@model('w_empty_monstrance', turn=0, size=1.05, stands=True, lean=27)
 def _(b):
     """a sun of gilt rays on a foot, and where the glass should be a little gate stands open on nothing"""
     G = ('#dba94a', '#8c6430')
     m = lathe([(.0001, 0), (.062, 0), (.064, .004), (.061, .009), (.042, .016), (.023, .024), (.0135, .031), (.0125, .036), (.0190, .041), (.0250, .048), (.0190, .055), (.0120, .060), (.0110, .068), (.0160, .073), (.0110, .078), (.0110, .106)], 60)
-    a = np.arctan2(m.V[:, 2], m.V[:, 0]); k = np.clip((.030 - m.V[:, 1]) / .030, 0, 1); m.V[:, [0, 2]] *= (1 + .12 * k * np.cos(a * 6))[:, None]; b.patina(m, .14, (G[0], '#6c7f5e'), 4)
+    a = np.arctan2(m.V[:, 2], m.V[:, 0]); k = np.clip((.030 - m.V[:, 1]) / .030, 0, 1); m.V[:, [0, 2]] *= (1 + .055 * k * np.cos(a * 6))[:, None]; b.brass(m, .1, G)
     b.brass(add([ball(.0050, n=10).move(np.cos(q) * .0252, .048, np.sin(q) * .0252) for q in np.linspace(0, TAU, 9)[:-1]]), 0, G)
     c = arr(0, .160, 0); up = lambda q, z=0.: q.move(c[0], c[1], c[2] + z)
     # rays: long and short by turns, stout, their ridge to us; one is broken off
@@ -220,10 +220,10 @@ def _(b):
         q = np.pi / 2 + i * TAU / N
         if i == N // 2: continue                                   # the stem comes in here
         cut = i == 14; L = .070 if cut else .124 if i % 2 == 0 else .100; r0 = .048; w = .0105 if i % 2 == 0 else .0078; tip = .0062 if cut else .0012
-        x = sweep([(r0, 0, 0), ((r0 + L) * .5, 0, 0), (L, 0, 0)], [(-1, 0), (0, 1), (1, 0), (0, -1)], [(w, .0062), (w * .84, .0056), (tip, .0012)], up=(0, 0, 1)); b.brass(up(x.rot('z', np.degrees(q))), 0, G)
+        x = sweep([(r0, 0, 0), ((r0 + L) * .5, 0, 0), (L, 0, 0)], [(-1, 0), (0, 1), (1, 0), (0, -1)], [(w, .0062), (w * .84, .0056), (tip, .0012)], up=(0, 0, 1)); b.gem(up(x.rot('z', np.degrees(q))), '#dca43a', .42, shine=.8, gloss=12)      # a light of their own: the lamp stands behind them
     # the frame: an arch like the gate's, thick, beaded, hollow right through
     arc = lambda w, h0, h1: [(-w, h0)] + [(-w * np.cos(t), h1 + w * np.sin(t)) for t in np.linspace(0, np.pi, 21)] + [(w, h0)]
-    fr = plate(arc(.0560, -.058, .006), .022, .0040, holes=[arc(.0410, -.0440, .006)[::-1]]); b.brass(up(fr, -.011), 0, G)
+    fr = plate(arc(.0560, -.058, .006), .022, .0040, holes=[arc(.0410, -.0440, .006)[::-1]]); b.gem(up(fr, -.011), '#cf9634', .34, shine=.8, gloss=12)
     b.brass(up(add([ball(.0040, n=8).move(x, y, 0) for x, y in [(s * .0485, v) for s in (-1, 1) for v in np.linspace(-.048, .002, 5)] + [(-.0485 * np.cos(t), .006 + .0485 * np.sin(t)) for t in np.linspace(.28, np.pi - .28, 9)] + [(v, -.0510) for v in (-.030, -.015, 0, .015, .030)]]), -.0122), 0, ('#eccb7c', '#b48c44'))
     # its two leaves, open wide to either side, strapped like the abbey's
     for s in (-1, 1):
@@ -243,7 +243,7 @@ def _(b):
 @model('rl_boarding_grapnel', turn=34, size=1.05)
 def _(b):
     """four flukes on a short shank, a ring, and what is left of its rope"""
-    I = ('#5f636d', '#8e4f2f'); y0, y1 = .070, .013; s_ = lambda x: np.interp(x, [-.105, .085], [y1, y0])
+    I = ('#5f636d', '#8e4f2f'); y0, y1 = .092, .013; s_ = lambda x: np.interp(x, [-.105, .085], [y1, y0])
     b.iron(tube([(-.105, y1, 0), (.085, y0, 0)], [.0088, .0112], 12), .3, I); b.iron(ball(.0175, .0165, .0165, 14).move(.086, y0, 0), .3, I); b.iron(lathe([(.0125, -.006), (.0165, -.004), (.0165, .004), (.0125, .006)], 18, cap=False).rot('z', -90).rot('z', 16.7).move(.040, s_(.040), 0), .3, I)
     for a in (18, 108, 198, 288):
         P = smooth_path([(-.006, .006, 0), (.020, .020, 0), (.026, .046, 0), (.004, .068, 0), (-.030, .078, 0), (-.060, .078, 0)], 7); t = np.linspace(0, 1, len(P))

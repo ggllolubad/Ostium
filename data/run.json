@@ -212,6 +212,114 @@
    "cls": "hexweaver",
    "sockets": 2
   },
+  "w_hedge_bill": {
+   "name": "Hedge Bill",
+   "slot": "weapon",
+   "rarity": "C",
+   "stats": {
+    "might": 1
+   },
+   "text": "+1 Might.",
+   "cls": "billman",
+   "sockets": 0
+  },
+  "w_long_bill": {
+   "name": "Long Bill",
+   "slot": "weapon",
+   "rarity": "U",
+   "stats": {
+    "might": 1,
+    "front_block": 4
+   },
+   "text": "+1 Might; the hero in front begins with 4 Block.",
+   "cls": "billman",
+   "sockets": 1
+  },
+  "w_gate_hook": {
+   "name": "Gate Hook",
+   "slot": "weapon",
+   "rarity": "R",
+   "stats": {
+    "might": 2,
+    "block": 4,
+    "front_block": 4
+   },
+   "text": "+2 Might; begin with 4 Block, as does the hero in front.",
+   "cls": "billman",
+   "sockets": 2
+  },
+  "w_worm_eaten_arbalest": {
+   "name": "Worm-Eaten Arbalest",
+   "slot": "weapon",
+   "rarity": "C",
+   "stats": {
+    "spanned": 1
+   },
+   "text": "Begin each fight Spanned.",
+   "cls": "pursuivant",
+   "sockets": 0
+  },
+  "w_horn_bow": {
+   "name": "Horn Bow",
+   "slot": "weapon",
+   "rarity": "U",
+   "stats": {
+    "spanned": 1,
+    "might": 1
+   },
+   "text": "+1 Might; begin each fight Spanned.",
+   "cls": "pursuivant",
+   "sockets": 1
+  },
+  "w_witch_finders_bow": {
+   "name": "Witch-Finder's Bow",
+   "slot": "weapon",
+   "rarity": "R",
+   "stats": {
+    "spanned": 1,
+    "might": 2,
+    "shot_pierce": 1
+   },
+   "text": "+2 Might; begin Spanned; the first Shot has Pierce 1 more.",
+   "cls": "pursuivant",
+   "sockets": 2
+  },
+  "w_tin_ewer": {
+   "name": "Tin Ewer",
+   "slot": "weapon",
+   "rarity": "C",
+   "stats": {
+    "held": 1
+   },
+   "text": "Begin each fight holding 1 stack of a random course.",
+   "cls": "vessel",
+   "sockets": 0
+  },
+  "w_chrism_jar": {
+   "name": "Chrism Jar",
+   "slot": "weapon",
+   "rarity": "U",
+   "stats": {
+    "held": 2,
+    "ward": 1
+   },
+   "text": "Begin with 1 Ward, holding 2 stacks of a random course.",
+   "cls": "vessel",
+   "sockets": 1
+  },
+  "w_empty_monstrance": {
+   "name": "Empty Monstrance",
+   "slot": "weapon",
+   "rarity": "R",
+   "stats": {
+    "held": 3,
+    "held_apart": 1,
+    "ward": 2
+   },
+   "text": "Begin with 2 Ward, holding 1 stack each of 3 random courses.",
+   "cls": "vessel",
+   "sockets": 2
+  },
   "a_padded_jack": {
    "name": "Padded Jack",
    "slot": "armor",
@@ -877,6 +985,30 @@
    "text": "Whenever the Vessel gives stacks back, it gains that much Block.",
    "tier": "U",
    "cls": "vessel"
+  },
+  "rl_boarding_grapnel": {
+   "name": "Boarding Grapnel",
+   "text": "The Billman gains 4 Block the first time each round it pulls a foe.",
+   "tier": "C",
+   "cls": "billman"
+  },
+  "rl_eel_spear": {
+   "name": "Eel-Spear",
+   "text": "Whenever the Billman pulls a foe, that foe gains 1 Bleed.",
+   "tier": "U",
+   "cls": "billman"
+  },
+  "rl_windlass_crank": {
+   "name": "Windlass Crank",
+   "text": "The first time each round the bow is Spanned, the Pursuivant's next Shot deals 3 more.",
+   "tier": "C",
+   "cls": "pursuivant"
+  },
+  "rl_splintered_pavise": {
+   "name": "Splintered Pavise",
+   "text": "The Pursuivant gains 3 Block each time the bow is Spanned.",
+   "tier": "U",
+   "cls": "pursuivant"
   },
   "rl_rusted_gate_key": {
    "name": "Rusted Gate Key",
