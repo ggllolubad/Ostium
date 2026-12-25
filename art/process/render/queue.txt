@@ -6,13 +6,16 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd nw_hedge_bill env FRAMES=40 HELD="fight w_hedge_bill - mire_bog foundry_floor ossuary silence_tundra garden_walk hive_comb coast_cliffs pyre_nave sky_choir" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nw_hedge_bill 1920x1200
-cmd nw_long_bill env FRAMES=40 HELD="fight w_long_bill - mire_bog foundry_floor ossuary silence_tundra garden_walk hive_comb coast_cliffs pyre_nave sky_choir" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nw_long_bill 1920x1200
-cmd nw_gate_hook env FRAMES=40 HELD="fight w_gate_hook - mire_bog foundry_floor ossuary silence_tundra garden_walk hive_comb coast_cliffs pyre_nave sky_choir" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nw_gate_hook 1920x1200
-cmd nw_worm_eaten_arbalest env FRAMES=40 HELD="fight w_worm_eaten_arbalest - mire_bog foundry_floor ossuary silence_tundra garden_walk hive_comb coast_cliffs pyre_nave sky_choir" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nw_worm_eaten_arbalest 1920x1200
-cmd nw_horn_bow env FRAMES=40 HELD="fight w_horn_bow - mire_bog foundry_floor ossuary silence_tundra garden_walk hive_comb coast_cliffs pyre_nave sky_choir" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nw_horn_bow 1920x1200
-cmd nw_witch_finders_bow env FRAMES=40 HELD="fight w_witch_finders_bow - mire_bog foundry_floor ossuary silence_tundra garden_walk hive_comb coast_cliffs pyre_nave sky_choir" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nw_witch_finders_bow 1920x1200
-cmd nw_tin_ewer env FRAMES=40 HELD="fight w_tin_ewer - mire_bog foundry_floor ossuary silence_tundra garden_walk hive_comb coast_cliffs pyre_nave sky_choir" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nw_tin_ewer 1920x1200
-cmd nw_chrism_jar env FRAMES=40 HELD="fight w_chrism_jar - mire_bog foundry_floor ossuary silence_tundra garden_walk hive_comb coast_cliffs pyre_nave sky_choir" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nw_chrism_jar 1920x1200
-cmd nw_empty_monstrance env FRAMES=40 HELD="fight w_empty_monstrance - mire_bog foundry_floor ossuary silence_tundra garden_walk hive_comb coast_cliffs pyre_nave sky_choir" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nw_empty_monstrance 1920x1200
-cmd nw_blows env FRAMES=70 HELD="blow w_horn_bow - rime_hall shoot;blow w_gate_hook - foundry_floor hook;blow w_hedge_bill - ossuary hew" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nw_blows 1920x1200
+cmd v1scr_room python3 art/abbey_mock/ink3/table_scriptorium.py room
+cmd v1scr_still python3 art/abbey_mock/ink3/table_scriptorium.py still
+cmd v1scr_m1 python3 art/abbey_mock/ink3/table_scriptorium.py move 1 8
+cmd v1scr_m2 python3 art/abbey_mock/ink3/table_scriptorium.py move 9 16
+cmd v1scr_m3 python3 art/abbey_mock/ink3/table_scriptorium.py move 17 24
+cmd v1scr_flow python3 art/abbey_mock/ink3/table_scriptorium.py flow
+cmd v1sac_room python3 art/abbey_mock/ink3/table_sacristy.py room
+cmd v1sac_still python3 art/abbey_mock/ink3/table_sacristy.py still
+cmd v1sac_m1 python3 art/abbey_mock/ink3/table_sacristy.py move 1 8
+cmd v1sac_m2 python3 art/abbey_mock/ink3/table_sacristy.py move 9 16
+cmd v1sac_m3 python3 art/abbey_mock/ink3/table_sacristy.py move 17 24
+cmd v1sac_flow python3 art/abbey_mock/ink3/table_sacristy.py flow
+cmd v1scr_old env INK3_CACHE=/tmp/ic python3 art/abbey_mock/ink3/bake.py scriptorium
