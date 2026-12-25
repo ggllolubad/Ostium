@@ -164,9 +164,10 @@ func _pose(t: float) -> void:
 			# counting coins on the counter: a tap, a tap, a tap, then a look up
 			var u := fmod(t, 5.0)
 			var tap := absf(sin(u * 5.0)) * (1.0 if u < 3.0 else 0.0)
-			add.call("hand_f", -6.0 * tap)
+			var at_table := key.ends_with("_table")      # there his arms lie on the board and only the hand with the quill moves
+			add.call("hand_f", -(2.2 if at_table else 6.0) * tap)
 			add.call("forearm_f", -2.0 * tap)
-			add.call("head", -2.0 if u < 3.0 else 2.0)
+			add.call("head", (2.0 * sin(t * 0.42)) if at_table else (-2.0 if u < 3.0 else 2.0))
 		"godric":
 			# marking his tally: a stroke of the hand, a glance at the stock
 			var u := fmod(t, 6.5)
@@ -175,11 +176,15 @@ func _pose(t: float) -> void:
 			add.call("hand_f", 6.0 * mk)
 			add.call("head", 3.0 * sin(clampf((u - 2.0) / 3.0, 0.0, 1.0) * PI))
 		"wenna":
-			# working at her table: the near hand grinding in small rounds
-			add.call("forearm_n", 3.0 * sin(t * 2.2))
-			add.call("hand_n", 4.0 * cos(t * 2.2))
-			add.call("forearm_f", 1.5 * sin(t * 2.2 + 1.0))
-			add.call("torso", 0.8 * sin(t * 2.2))
+			if key.ends_with("_table"):
+				# leaning on it with both hands: they stay where they are, and she shifts her weight over them
+				add.call("torso", 0.5 * sin(t * 0.45))
+			else:
+				# working at her table: the near hand grinding in small rounds
+				add.call("forearm_n", 3.0 * sin(t * 2.2))
+				add.call("hand_n", 4.0 * cos(t * 2.2))
+				add.call("forearm_f", 1.5 * sin(t * 2.2 + 1.0))
+				add.call("torso", 0.8 * sin(t * 2.2))
 		"hosteller":
 			# the lantern swaying a little from his hand, the book held to his chest
 			add.call("lantern", 3.5 * sin(t * 1.3))
@@ -198,5 +203,5 @@ func _pose(t: float) -> void:
 			add.call("forearm_n", -6.0 * pg)
 			add.call("hand_n", 10.0 * pg)
 	bone.angles = a
-	bone.squash = 1.0 + 0.004 * sin(t * 1.1)
+	bone.squash = 1.0 + (0.0 if key.ends_with("_table") else 0.004) * sin(t * 1.1)      # hands on a board must not ride up and down on it
 	bone.queue_redraw()

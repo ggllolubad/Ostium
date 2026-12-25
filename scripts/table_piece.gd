@@ -5,6 +5,7 @@ extends Node2D
 
 const RISE := 11.0       # stage px it comes up
 const SHADOW := preload("res://shaders/table_shadow.gdshader")
+const CONTACT := preload("res://shaders/table_contact.gdshader")
 const CHALK := preload("res://shaders/table_chalk.gdshader")
 
 var kit: TableSet
@@ -19,6 +20,10 @@ var world := Vector3.ZERO
 var pic: Sprite2D
 var views: Array = []        # the same thing drawn from the door and from half way: [{cam, spr, d}], for the camera's way
 var shade: Sprite2D
+var touch: Sprite2D = null   # its shadow as seen from the door, close about it
+var _td := {}
+var _tc: TableSet.Cam = null
+var _tk := 1.0               # paper throws less than a bottle
 var lift := 0.0: set = _set_lift
 var trip := Vector2.ZERO     # how far it still is from its spot, while it travels
 var grow := 1.0
@@ -53,11 +58,30 @@ func setup(k: TableSet, plc: String, thing: String, at: Vector2, under: Node) ->
 			var sp := _sprite(k.sheet(vp).tex, d.r)
 			add_child(sp)
 			views.append({"cam": v[1], "spr": sp, "d": d})
+			if v[0] == "room_" and d.has("s") and k.sheet(vp).sh != null:
+				_touch(k.sheet(vp).sh, d, v[1], under)
 	tree_exiting.connect(func():
-		if is_instance_valid(shade):
-			shade.queue_free())
+		for n in [shade, touch]:
+			if is_instance_valid(n):
+				n.queue_free())
 	pose(1.0)
 	return self
+
+## The sheet holds the ground's horizon too, far behind the thing: only what lies within a hand of it is used.
+func _touch(t: Texture2D, d: Dictionary, cam: TableSet.Cam, under: Node) -> void:
+	var px: float = d.s[2] / maxf(d.sw[0], 0.01)      # sheet px a stage px
+	var up := cam.see(world + Vector3(0, 0, 0.2)).y - cam.see(world).y
+	var skip := maxf(0.0, (up - 2.0 - float(d.so[1])) * px)
+	if skip >= float(d.s[3]) - 4.0:
+		return
+	_td = {"o": [d.so[0], float(d.so[1]) + skip / px], "w": [d.sw[0], (float(d.s[3]) - skip) / px], "r": [d.s[0], float(d.s[1]) + skip, d.s[2], float(d.s[3]) - skip]}
+	_tc = cam
+	_tk = 0.4 if place == "ward" else 1.0
+	touch = _sprite(t, _td.r)
+	var m := ShaderMaterial.new()
+	m.shader = CONTACT
+	touch.material = m
+	under.add_child(touch)
 
 static func _sprite(t: Texture2D, r: Array) -> Sprite2D:
 	var s := Sprite2D.new()
@@ -86,6 +110,8 @@ func pose(u: float, c: TableSet.Cam = null) -> void:
 		pic.visible = true
 		visible = true
 		shade.visible = true
+		if touch != null:
+			touch.visible = false
 		for v in views:
 			v.spr.visible = false
 		if hit != null:
@@ -98,6 +124,8 @@ func pose(u: float, c: TableSet.Cam = null) -> void:
 	if baked:
 		visible = false
 		shade.visible = false
+		if touch != null:
+			touch.visible = false
 		return
 	if c == null:
 		c = kit.between(u)
@@ -106,6 +134,11 @@ func pose(u: float, c: TableSet.Cam = null) -> void:
 	shade.position = position + Vector2(_d.so[0], _d.so[1] * st.y) * st.x
 	shade.scale = Vector2(_d.sw[0] / _d.s[2], _d.sw[1] / _d.s[3] * st.y) * st.x
 	pic.modulate.a = 1.0
+	if touch != null:
+		_stand(touch, _td, _tc, c)
+		touch.position += position
+		touch.modulate.a = _tk * (1.0 - smoothstep(0.28, 0.45, u))
+		touch.visible = touch.modulate.a > 0.0
 	if views.size() == 2:
 		# each picture is shown while the eye is near the place it was drawn from; the later one comes in over the earlier
 		var w := [1.0, smoothstep(0.30, 0.40, u), smoothstep(0.60, 0.70, u)]

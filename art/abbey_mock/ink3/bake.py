@@ -20,6 +20,13 @@ OX, OY = render.OX, render.OY
 def place(S, mod):
     """the keeper's picture (human canvas 600 x 820, ground 790) standing at its point in the room, as room.js placed it"""
     k = mod.KEEPER
+    if 'edge' in k:      # their hands lie on a board: while the camera goes in and over (table_shop.py), the picture is held to the far edge of it, or the hands hang behind the table. From the door it is the same as below
+        R, e = k['room'], k['edge']
+        s0 = R['FL'] / R.toC(k['p'])[2] / k.get('ppm', 325)
+        c = (R.stage(e) - R.stage(k['p'])) / s0 + (300, 790)      # where the edge crosses the picture
+        sc = s0 * (S.cam['FL'] / S.toC(e)[2]) / (R['FL'] / R.toC(e)[2])
+        a = S.stage(e) - c * sc
+        return [float(a[0]), float(a[1]), 600 * sc, 820 * sc], float(S.toC((k['p'][0], e[1], k['p'][2]))[2])
     q = S.toC(k['p'])
     p = S.stage(k['p'])
     sc = S.cam['FL'] / q[2] / k.get('ppm', 325)
@@ -58,7 +65,7 @@ def front_of(S, mod, zk):
                 L = Image.fromarray(np.maximum(np.asarray(L), np.asarray(M)))
         m = np.asarray(L.filter(ImageFilter.MaxFilter(int(3 * sc) * 2 + 1))) > (60 if 'over_z' not in mod.KEEPER else 8)
         if 'over_t' in mod.KEEPER: m = np.asarray(L.filter(ImageFilter.MaxFilter(3))) > mod.KEEPER['over_t']      # only the limb itself, not the drawn shadow round it (Sacristy: a scrap of sleeve showed under her palm)
-        f = f & ~m if 'over_z' not in mod.KEEPER else np.where(m, f & (Z < S.toC((mod.KEEPER['p'][0], 0, mod.KEEPER['over_z']))[2]), f)      # over_z: how far from us the arms lie; what stands nearer than that covers them
+        f = f & ~m if 'over_z' not in mod.KEEPER else np.where(m, f & (Z < S.toC((mod.KEEPER['p'][0], mod.KEEPER.get('edge', (0, 0, 0))[1], mod.KEEPER['over_z']))[2]), f)      # over_z: how far from us the arms lie; what stands nearer than that covers them
     return f
 
 

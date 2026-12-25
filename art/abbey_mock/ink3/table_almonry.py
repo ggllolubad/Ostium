@@ -10,6 +10,7 @@ NAME = 'almonry'; T = ts.Table(NAME); LAY, TOP, P, at = T.lay, T.top, T.P, T.at
 base.LIVE[NAME] = 'fenn_table'      # drawn for this table: keeper_fenn.js atTable()
 KEEPER = dict(RM.KEEPER, p=(-0.02, 0, 4.80), over=['arm', 'hand'], over_z=4.37); LAMPS = [(RM.LAMP, 2.6), ((-1.02, 1.25, 4.42), .4), ((2.6, 1.6, 4.2), .35)]
 X0, X1, Z0_, Z1 = -1.46, 1.42, 2.96, 4.66
+KEEPER.update(room=T.room, edge=(KEEPER['p'][0], TOP, Z1))
 SWAP = .68
 
 

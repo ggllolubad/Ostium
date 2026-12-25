@@ -189,12 +189,14 @@ def flow(M, i, d):
     """where each place of picture i goes on the way to the next one, and where it came from (stage px, a tenth of its size): the game carries the pictures along it"""
     from PIL import Image
     t = i / STEPS; S = scene(M, t, True) if t > M.SWAP or i == 0 else scene(M, t, True); g = S.shot(.1, (-160, -100, 1760, 1100), only_geo=True); Z = np.asarray(g['Z']).copy(); H, W = Z.shape
-    if t <= M.SWAP: box, zk = bake.place(S, M); A_ = bake.sil(M, box, S.view)[..., 3]; Z[(A_ > .4) & (Z > zk)] = zk      # the drawn keeper stands at their own depth
-    X, Y = np.meshgrid(-160 + (np.arange(W) + .5) * 10, -100 + (np.arange(H) + .5) * 10); P_ = np.array([S.cam['cx'], S.cam['E'], S.cam['cz']]) + S.cam.rays(X, Y).astype(float) * Z[..., None]; o = []; hd = np.isin(np.asarray(g['oid']), np.arange(*S.moves)) if t > M.SWAP and hasattr(S, 'moves') else None
+    kp = None; X, Y = np.meshgrid(-160 + (np.arange(W) + .5) * 10, -100 + (np.arange(H) + .5) * 10); S.Z = Z.copy(); S.wpf = np.array([S.cam['cx'], S.cam['E'], S.cam['cz']]) + S.cam.rays(X, Y).astype(float) * Z[..., None]
+    if t <= M.SWAP: box, zk = bake.place(S, M); A_ = bake.sil(M, box, S.view)[..., 3]; kp = (A_ > .4) & ~bake.front_of(S, M, zk) if 'edge' in M.KEEPER else None; Z[(A_ > .4) & (Z > zk)] = zk      # the drawn keeper stands at their own depth
+    P_ = np.array([S.cam['cx'], S.cam['E'], S.cam['cz']]) + S.cam.rays(X, Y).astype(float) * Z[..., None]; o = []; hd = np.isin(np.asarray(g['oid']), np.arange(*S.moves)) if t > M.SWAP and hasattr(S, 'moves') else None
     for j in (i + 1, i - 1):
         c = tc.between(M.T.room, M.T.table, min(max(j / STEPS, 0), 1)); Q = P_
         if hd is not None and j / STEPS > M.SWAP: Q = P_ + hd[..., None] * LIFT * ((1 - down_at(M, j / STEPS)) ** 1.5 - (1 - down_at(M, t)) ** 1.5)
         q = c.toC(Q); w = np.maximum(q[..., 2], .3); o.append(np.stack([800 + c['FL'] * q[..., 0] / w - X, c['HZ'] - c['FL'] * q[..., 1] / w - Y], -1))
+        if kp is not None: k0 = S.cam; S.cam = c; b2 = bake.place(S, M)[0]; S.cam = k0; o[-1][kp] = np.stack([b2[0] + (X - box[0]) * b2[2] / box[2] - X, b2[1] + (Y - box[1]) * b2[3] / box[3] - Y], -1)[kp]      # the picture goes as a whole
     v = np.concatenate(o, -1); R = max(.5, float(np.percentile(np.abs(v), 99.8))); n = np.clip(v / R * .5 + .5, 0, 1); im = np.concatenate([np.dstack([n[..., k], n[..., k + 1], n[..., k] * 0]) for k in (0, 2)], 1); Image.fromarray((im * 255 + .5).astype(np.uint8)).save(os.path.join(d, 'f%02d.webp' % i), lossless=True, method=6); return round(R, 3)
 
 

@@ -12,6 +12,7 @@ NAME = 'infirmarium'; T = ts.Table(NAME); LAY, TOP, P, at = T.lay, T.top, T.P, T
 base.LIVE[NAME] = 'wenna_table'      # drawn for this table: keeper_wenna.js draw('table')
 KEEPER = dict(p=(-.22, 0, 4.30), ppm=325, flip=False, over=['hand_f', 'hand_n', 'forearm_n', 'forearm_f'], over_z=3.62); LAMPS = [((-.02, 1.92, 3.60), 1.3), (RM.BRAZ, 1.2), ((-2.4, 2.2, 2.2), .6)]
 X0, X1, Z0_, Z1 = -1.36, 1.33, 2.46, 4.12
+KEEPER.update(room=T.room, edge=(KEEPER['p'][0], TOP, Z1))
 SWAP = .68; NO_SHADOW = True; BLOOD = '#3a100c'
 
 
