@@ -567,3 +567,7 @@ keeper_fenn	character	A-	2	skin over the cuff's fur
 room_infirmarium	shop room	B+	3	sleeper's arm a hose
 table_infirmarium	shop table	B+	3	-
 keeper_wenna	character	B+	2	hands in the room read as feet
+room_smithy	shop room	B+	3	-
+table_smithy	shop table	B+	3	count of pages stands on her hand
+room_chapter	shop room	B+	3	-
+table_chapter	shop table	B+	4	plate touches the book
