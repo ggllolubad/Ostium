@@ -6,5 +6,11 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd z2_sac env SHOP=sacristy bash art/process/render/film.sh stills tests/table_look.gd z2_sac 1920x1200
-look gate rooms2d
+cmd a2gu_room python3 art/abbey_mock/ink3/table_guesthouse.py room
+cmd a2gu_m1 python3 art/abbey_mock/ink3/table_guesthouse.py move 1 8
+cmd a2gu_m2 python3 art/abbey_mock/ink3/table_guesthouse.py move 9 17
+cmd a2gu_flow python3 art/abbey_mock/ink3/table_guesthouse.py flow
+cmd a2scr_room python3 art/abbey_mock/ink3/table_scriptorium.py room
+cmd a2scr_m1 python3 art/abbey_mock/ink3/table_scriptorium.py move 1 8
+cmd a2scr_m2 python3 art/abbey_mock/ink3/table_scriptorium.py move 9 17
+cmd a2scr_flow python3 art/abbey_mock/ink3/table_scriptorium.py flow
