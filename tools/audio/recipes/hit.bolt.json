@@ -1,0 +1,405 @@
+{
+ "event": "hit.bolt",
+ "bus": "sfx",
+ "variants": 3,
+ "seed": 1208,
+ "lufs": -17,
+ "note": "A crossbow bolt striking home: a hard, deep thock, and the shaft shivering.",
+ "takes": [
+  "A hard thock, and the shaft shivers",
+  "Deep and short",
+  "Through mail: links snap, then the thock"
+ ],
+ "layers": [
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "region": [
+    4.35,
+    4.6499999999999995
+   ],
+   "start": 0,
+   "gain_db": 0,
+   "pitch": [
+    -4,
+    -3.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.02,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle2of5/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
+   "region": [
+    6.2,
+    6.8
+   ],
+   "start": 0,
+   "gain_db": -3,
+   "pitch": [
+    0,
+    0.01
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 110
+    },
+    {
+     "fx": "hpf",
+     "hz": 110
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.04,
+     "decay": 0.22,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com - GDC - Game Audio Bundle 3of5/Membrans - Cartoon Arrow Sound Pack 01/Cartoon Arrow 44.wav",
+   "region": [
+    0.24,
+    0.75
+   ],
+   "start": 0.03,
+   "gain_db": -16,
+   "pitch": [
+    -3,
+    -2.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.05,
+     "decay": 0.28,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "region": [
+    3.45,
+    3.75
+   ],
+   "start": 0,
+   "gain_db": 0,
+   "pitch": [
+    -8,
+    -7.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "lpf",
+     "hz": 6500
+    },
+    {
+     "fx": "lpf",
+     "hz": 6500
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.02,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    1
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle2of5/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
+   "region": [
+    12.18,
+    12.78
+   ],
+   "start": 0,
+   "gain_db": -4,
+   "pitch": [
+    0,
+    0.01
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 110
+    },
+    {
+     "fx": "hpf",
+     "hz": 110
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.04,
+     "decay": 0.22,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    1
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2023-GameAudioBundle2of14/InspectorJ - Essentials 04 Chains/CHAINMvmt_InsJ_Chains_Metal_Movement_Distant_Very-Short_03-01.wav",
+   "region": [
+    0.6,
+    0.85
+   ],
+   "start": 0,
+   "gain_db": -5,
+   "pitch": [
+    0,
+    0.01
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 500
+    },
+    {
+     "fx": "hpf",
+     "hz": 500
+    },
+    {
+     "fx": "lpf",
+     "hz": 8000
+    },
+    {
+     "fx": "lpf",
+     "hz": 8000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.03,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    2
+   ]
+  },
+  {
+   "src": "Sonniss.com - GDC - Game Audio Bundle 4of5/Soundopolis - Blades/Knife_Sword_Hit_Multiple_Fienup_003.wav",
+   "region": [
+    0.31,
+    0.5
+   ],
+   "start": 0,
+   "gain_db": -10,
+   "pitch": [
+    -3,
+    -2.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 600
+    },
+    {
+     "fx": "hpf",
+     "hz": 600
+    },
+    {
+     "fx": "lpf",
+     "hz": 8000
+    },
+    {
+     "fx": "lpf",
+     "hz": 8000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.015,
+     "decay": 0.06,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    2
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "region": [
+    2.55,
+    2.8499999999999996
+   ],
+   "start": 0.012,
+   "gain_db": 0,
+   "pitch": [
+    -4,
+    -3.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "lpf",
+     "hz": 6500
+    },
+    {
+     "fx": "lpf",
+     "hz": 6500
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.02,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    2
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle2of5/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
+   "region": [
+    18.17,
+    18.770000000000003
+   ],
+   "start": 0.01,
+   "gain_db": -4,
+   "pitch": [
+    0,
+    0.01
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 110
+    },
+    {
+     "fx": "hpf",
+     "hz": 110
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.04,
+     "decay": 0.22,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    2
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 6,
+   "release": 80
+  }
+ ],
+ "tail": 0.15,
+ "max_len": 0.55,
+ "fade_out": 0.06,
+ "by": "callings2",
+ "locked": true,
+ "kept": [
+  "bolt_01"
+ ]
+}

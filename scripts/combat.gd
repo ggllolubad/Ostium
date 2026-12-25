@@ -1191,7 +1191,7 @@ static func _confess(s: Dictionary, actor: Dictionary, t: Dictionary, e: String,
 	var cur: Dictionary = t.confess.get(e, {})
 	t.confess[e] = {"rounds": max(rounds, int(cur.get("rounds", 0))), "steps": max(steps, int(cur.get("steps", 0))), "fresh": true}
 	tally(s, "confess")
-	_ev(s, {"t": "status", "unit": t.id, "text": "Confesses: " + ("Physical" if e == "physical" else Data.ELEMENT_STATUS[e])})
+	_ev(s, {"t": "status", "unit": t.id, "text": "Confesses: " + ("Physical" if e == "physical" else Data.ELEMENT_STATUS[e]), "sfx": "confess"})
 	_log(s, "%s confesses to %s." % [t.name, e])
 	Paths.confessed(s, actor, t, e)
 

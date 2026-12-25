@@ -34,6 +34,14 @@
     "Buying, choosing and equipping answer with small movements and new coin sounds that grow with the price.",
     "Some cards and foes have new names. Their effects are the same."
    ]
+  },
+  {
+   "name": "Sound",
+   "items": [
+    "The Billman and the Pursuivant have their own sounds: the bill's swing, hook and blow, and the crossbow being spanned, shot and striking home.",
+    "Making a foe Confess and tearing Armor off a foe can now be heard.",
+    "Every card played has the same sound, whoever plays it, and upgraded cards are no longer silent."
+   ]
   }
  ]
 }

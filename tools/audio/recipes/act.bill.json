@@ -1,0 +1,282 @@
+{
+ "event": "act.bill",
+ "bus": "sfx",
+ "variants": 3,
+ "seed": 1201,
+ "lufs": -21,
+ "note": "The bill brought round: a long, heavy pass of a pole through air, with leather or a little steel in it.",
+ "takes": [
+  "Heavy: one big pass, leather creaking under it",
+  "A long wooden pole whipped round",
+  "The edge heard in it: air, then a thin run of steel"
+ ],
+ "layers": [
+  {
+   "src": "Sonniss.com-GDC2023-GameAudioBundle2of14/David Dumais Audio - Melee Weapons Sound Effects Pack 1/SWSH_Swing 3 Large 03_DDUMAIS_NONE.wav",
+   "region": [
+    0.08,
+    0.6
+   ],
+   "start": 0,
+   "gain_db": 0,
+   "pitch": [
+    -4,
+    -3.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.25,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com - GDC - Game Audio Bundle 3of5/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav",
+   "region": [
+    4.02,
+    4.5
+   ],
+   "start": 0,
+   "gain_db": -15,
+   "pitch": [
+    -3,
+    -2.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 250
+    },
+    {
+     "fx": "hpf",
+     "hz": 250
+    },
+    {
+     "fx": "lpf",
+     "hz": 4500
+    },
+    {
+     "fx": "lpf",
+     "hz": 4500
+    },
+    {
+     "fx": "env",
+     "attack": 0.03,
+     "hold": 0.12,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2023-GameAudioBundle3of14/Justsoundeffects - Transition Whooshes Vol. 1/SWSH_Woodstick Swish 03_JSE_TW1.wav",
+   "region": [
+    2.03,
+    2.22
+   ],
+   "start": 0.1,
+   "gain_db": 0,
+   "pitch": [
+    -9,
+    -8.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "lpf",
+     "hz": 6500
+    },
+    {
+     "fx": "lpf",
+     "hz": 6500
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.16,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    1
+   ]
+  },
+  {
+   "src": "Sonniss.com - GDC - Game Audio Bundle 3of5/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav",
+   "region": [
+    7.9,
+    8.2
+   ],
+   "start": 0,
+   "gain_db": -13,
+   "pitch": [
+    -3,
+    -2.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 250
+    },
+    {
+     "fx": "hpf",
+     "hz": 250
+    },
+    {
+     "fx": "lpf",
+     "hz": 4500
+    },
+    {
+     "fx": "lpf",
+     "hz": 4500
+    },
+    {
+     "fx": "env",
+     "attack": 0.03,
+     "hold": 0.08,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    1
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2023-GameAudioBundle2of14/David Dumais Audio - Melee Weapons Sound Effects Pack 1/SWSH_Swing 3 Large 03_DDUMAIS_NONE.wav",
+   "region": [
+    0.1,
+    0.6
+   ],
+   "start": 0,
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    -1.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.2,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    2
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle2of5/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLFric_SWING SCRAPE Swift Melee Weapon Swing With A Long Blade 14_DDUMAIS_MWP2.wav",
+   "region": [
+    0.02,
+    0.5
+   ],
+   "start": 0.06,
+   "gain_db": -13,
+   "pitch": [
+    -5,
+    -4.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 900
+    },
+    {
+     "fx": "hpf",
+     "hz": 900
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.05,
+     "hold": 0.1,
+     "decay": 0.25,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    2
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 6,
+   "release": 80
+  }
+ ],
+ "tail": 0.15,
+ "max_len": 0.6,
+ "fade_out": 0.06,
+ "by": "callings2",
+ "locked": true,
+ "kept": [
+  "bill_01"
+ ]
+}

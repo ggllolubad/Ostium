@@ -1,0 +1,446 @@
+{
+ "event": "act.hook",
+ "bus": "sfx",
+ "variants": 3,
+ "seed": 1202,
+ "lufs": -20,
+ "note": "The hook of the bill catching and hauling: a bite of metal, then a drag.",
+ "takes": [
+  "The hook bites on metal, mail drags",
+  "Caught in cloth and strap, a hard tug",
+  "Steel on steel, then the shaft hauled back"
+ ],
+ "layers": [
+  {
+   "src": "Sonniss.com-GDC2023-GameAudioBundle1of14/344 Audio - Ultimate Chess SFX/Closing Latches 4.wav",
+   "region": [
+    0.29,
+    0.5
+   ],
+   "start": 0,
+   "gain_db": 0,
+   "pitch": [
+    -6,
+    -5.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 180
+    },
+    {
+     "fx": "hpf",
+     "hz": 180
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.03,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2023-GameAudioBundle2of14/InspectorJ - Essentials 04 Chains/CHAINMvmt_InsJ_Chains_Metal_Movement_Distant_Very-Short_03-01.wav",
+   "region": [
+    0.4,
+    0.95
+   ],
+   "start": 0.07,
+   "gain_db": -8,
+   "pitch": [
+    -5,
+    -4.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 4800
+    },
+    {
+     "fx": "lpf",
+     "hz": 4800
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.2,
+     "decay": 0.25,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2023-GameAudioBundle12of14/Sonic Bat - Videogame Foley Essentials Vol. I/SBvfe1_Dragging Metal Plate 012.wav",
+   "region": [
+    2.9,
+    3.6
+   ],
+   "start": 0.1,
+   "gain_db": -7,
+   "pitch": [
+    -4,
+    -3.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 120
+    },
+    {
+     "fx": "hpf",
+     "hz": 120
+    },
+    {
+     "fx": "lpf",
+     "hz": 4000
+    },
+    {
+     "fx": "lpf",
+     "hz": 4000
+    },
+    {
+     "fx": "env",
+     "attack": 0.05,
+     "hold": 0.2,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Climbing Gear Foley Vol. 1/EQUISprt_Climbing Gear, Flicking Carabiner On Rope_344 Audio_Climbing Gear Foley Vol 1.wav",
+   "region": [
+    3.15,
+    3.5
+   ],
+   "start": 0,
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -2.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 220
+    },
+    {
+     "fx": "hpf",
+     "hz": 220
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.1,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    1
+   ]
+  },
+  {
+   "src": "Sonniss.com - GDC - Game Audio Bundle 3of5/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav",
+   "region": [
+    8.6,
+    9.2
+   ],
+   "start": 0.06,
+   "gain_db": -6,
+   "pitch": [
+    -4,
+    -3.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 4500
+    },
+    {
+     "fx": "lpf",
+     "hz": 4500
+    },
+    {
+     "fx": "env",
+     "attack": 0.03,
+     "hold": 0.15,
+     "decay": 0.25,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    1
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "region": [
+    3.45,
+    3.75
+   ],
+   "start": 0.02,
+   "gain_db": -9,
+   "pitch": [
+    -6,
+    -5.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.02,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    1
+   ]
+  },
+  {
+   "src": "Sonniss.com - GDC - Game Audio Bundle 4of5/Soundopolis - Blades/Knife_Sword_Hit_Multiple_Fienup_003.wav",
+   "region": [
+    0.3,
+    0.55
+   ],
+   "start": 0,
+   "gain_db": -4,
+   "pitch": [
+    -6,
+    -5.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 6500
+    },
+    {
+     "fx": "lpf",
+     "hz": 6500
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.03,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    2
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "region": [
+    4.35,
+    4.6499999999999995
+   ],
+   "start": 0.01,
+   "gain_db": -3,
+   "pitch": [
+    -5,
+    -4.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.02,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    2
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2023-GameAudioBundle3of14/Justsoundeffects - Transition Whooshes Vol. 1/SWSH_Woodstick Swish 03_JSE_TW1.wav",
+   "region": [
+    3.92,
+    4.15
+   ],
+   "start": 0.1,
+   "gain_db": -2,
+   "pitch": [
+    -10,
+    -9.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.16,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    2
+   ]
+  },
+  {
+   "src": "Sonniss.com - GDC - Game Audio Bundle 3of5/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav",
+   "region": [
+    8.0,
+    8.5
+   ],
+   "start": 0.16,
+   "gain_db": -10,
+   "pitch": [
+    -4,
+    -3.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 4000
+    },
+    {
+     "fx": "lpf",
+     "hz": 4000
+    },
+    {
+     "fx": "env",
+     "attack": 0.03,
+     "hold": 0.12,
+     "decay": 0.25,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    2
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 6,
+   "release": 80
+  }
+ ],
+ "tail": 0.15,
+ "max_len": 0.75,
+ "fade_out": 0.06,
+ "by": "callings2",
+ "locked": true,
+ "kept": [
+  "hook_03"
+ ]
+}

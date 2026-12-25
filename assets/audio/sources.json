@@ -6,6 +6,15 @@
   ],
   "synth": []
  },
+ "act.bill": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle2of14/David Dumais Audio - Melee Weapons Sound Effects Pack 1/SWSH_Swing 3 Large 03_DDUMAIS_NONE.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle3of14/Justsoundeffects - Transition Whooshes Vol. 1/SWSH_Woodstick Swish 03_JSE_TW1.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLFric_SWING SCRAPE Swift Melee Weapon Swing With A Long Blade 14_DDUMAIS_MWP2.wav"
+  ],
+  "synth": []
+ },
  "act.bite": {
   "sources": [
    "Sonniss GDC 2026/344 Audio - Cinema Experience Vol. 1/FOLYProp_Sitting Down, Creaky Seat, Squeaks 3_344 Audio_CInema Experience.wav",
@@ -17,6 +26,18 @@
   "sources": [
    "2015/Robert Cordova - Base/Chain Link Fence 04.wav",
    "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPArmr_Metal Shield Spin On Floor, Buckler MKH_344 Audio_Medieval Weapons Vol 2.wav"
+  ],
+  "synth": []
+ },
+ "act.bolt": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 2of5/Eiravaein Works - Vaeyan II/FencingFoil,swoosh,roomambience,lively,quick,aggressive.M.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/RDGSFX009 - Twisted Zither/ZITHER String Plucks 10 CNTCT.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 4of5/Secret Source - 001 Boat Pulley/BOAT_042-PU011_Fast_Pulley_Tension_Release_w_Wood_Creaks_Series.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 4of5/Soundopolis - Gore Toolkit HD/Whoosh_Swing_Fishing Pole_Full_Fienup_CLASSIC_001.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle1of14/344 Audio - Ultimate Chess SFX/Closing Latches 4.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHLtch_Click Deep Mechanism Latch Button Nearfield Thunk 02_ESM_HDLM.wav"
   ],
   "synth": []
  },
@@ -47,6 +68,19 @@
   "sources": [
    "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_ClothMovement29_InMotionAudio_FoleyT-Shirt.wav",
    "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_SinglePats04_InMotionAudio_FoleyT-Shirt.wav"
+  ],
+  "synth": []
+ },
+ "act.hook": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 4of5/Soundopolis - Blades/Knife_Sword_Hit_Multiple_Fienup_003.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle12of14/Sonic Bat - Videogame Foley Essentials Vol. I/SBvfe1_Dragging Metal Plate 012.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle1of14/344 Audio - Ultimate Chess SFX/Closing Latches 4.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle2of14/InspectorJ - Essentials 04 Chains/CHAINMvmt_InsJ_Chains_Metal_Movement_Distant_Very-Short_03-01.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle3of14/Justsoundeffects - Transition Whooshes Vol. 1/SWSH_Woodstick Swish 03_JSE_TW1.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Climbing Gear Foley Vol. 1/EQUISprt_Climbing Gear, Flicking Carabiner On Rope_344 Audio_Climbing Gear Foley Vol 1.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav"
   ],
   "synth": []
  },
@@ -1336,6 +1370,17 @@
   ],
   "synth": []
  },
+ "armor.break": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle12of14/Sonic Bat - Videogame Foley Essentials Vol. I/SBvfe1_Dragging Metal Plate 012.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle2of14/InspectorJ - Essentials 04 Chains/CHAINImpt_InsJ_Chains_Metal_Dropping_Close_01-03.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle2of14/InspectorJ - Essentials 04 Chains/CHAINMvmt_InsJ_Chains_Metal_Movement_Distant_Very-Short_03-01.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Climbing Gear Foley Vol. 1/EQUISprt_Climbing Gear, Flicking Carabiner On Rope_344 Audio_Climbing Gear Foley Vol 1.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav"
+  ],
+  "synth": []
+ },
  "armor.gain": {
   "sources": [
    "2015/Mechanical Wave - Foley Session 01/Chain Metal Drop On Floor_VS 02.wav",
@@ -1387,57 +1432,6 @@
  "card.play": {
   "sources": [
    "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/GAMEBoard_Game Play Piece Action Organic Connect Dots Fall Bounce 04_ESM_BG.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav"
-  ],
-  "synth": []
- },
- "card.play.alchemist": {
-  "sources": [
-   "2015/Sound Ex Machina - Kitchen Sounds 1.2/Arranging Glasses 06.wav",
-   "2015/Soundopolis - Underwater/Underwater_Bubbles_Fienup_026.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav"
-  ],
-  "synth": []
- },
- "card.play.bulwark": {
-  "sources": [
-   "2015/Mechanical Wave - Undoing-Computer/Hit Impact Hard Metal Scrap Debris_UC 01.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav"
-  ],
-  "synth": []
- },
- "card.play.duelist": {
-  "sources": [
-   "2015/Soundopolis - Blades/Knife_Sword_Shing_Fienup_001.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav"
-  ],
-  "synth": []
- },
- "card.play.elementalist": {
-  "sources": [
-   "2015/Soundopolis - Foley Plus_Full/Lighter_Blue Flame_E_Light_Fienup_001.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav"
-  ],
-  "synth": []
- },
- "card.play.hexweaver": {
-  "sources": [
-   "2015/RDGSFX009 - Twisted Zither/ZITHER African Shaker Movements 01 U87.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Halloween Game - Haunted House and Horror Audio Scare Kit/DSGNEthr_Jumpscare Vocal Aggressive Whisper Harsh Distortion 02_ESM_HALG.wav"
-  ],
-  "synth": []
- },
- "card.play.oracle": {
-  "sources": [
-   "2015/Soundopolis - Percussion 01/Bell_Waiter_Fienup_001.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav"
-  ],
-  "synth": []
- },
- "card.play.vessel": {
-  "sources": [
-   "2015/Sound Ex Machina - Kitchen Sounds 1.2/Arranging Bottles 01.wav",
    "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav"
   ],
   "synth": []
@@ -1508,6 +1502,16 @@
   "sources": [
    "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
    "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/WATRImpt_Impact Water Deep Submerge Bubble Drown Ship Hit 05_ESM_EMWI.wav"
+  ],
+  "synth": []
+ },
+ "confess": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle1of14/344 Audio - Ultimate Chess SFX/Writing With Pencil 04.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Antique Books/PAPRMisc_Antique Books Slow Page Turns 6_344 Audio_Antiques - Books.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHLtch_Click Deep Mechanism Latch Button Nearfield Thunk 02_ESM_HDLM.wav",
+   "asset:voice/hero_male/cast/cast_01.wav",
+   "asset:voice/hero_male/cast/cast_04.wav"
   ],
   "synth": []
  },
@@ -1804,6 +1808,18 @@
   ],
   "synth": []
  },
+ "hit.bill": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 4of5/Soundopolis - Blades/Knife_Sword_Hit_Multiple_Fienup_003.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 4of5/Soundopolis - Blades/Machete_Hit_Ring_Fienup_001.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle2of14/David Dumais Audio - Melee Weapons Sound Effects Pack 1/SWSH_Sword Slash Impact V2 Assorted 18_DDUMAIS_NONE.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav"
+  ],
+  "synth": []
+ },
  "hit.bite": {
   "sources": [
    "2015/Mattia Cellotto - Crunch Mode/Bread,Curst,Bite,Mouth,Close,Chew,Crunch,Various21.wav",
@@ -1836,6 +1852,16 @@
    "2015/Timothy McHugh - Gorification [HD]/gore - flesh and bone crunch - hard - 5.wav",
    "2015/Timothy McHugh - Gorification [HD]/gore - wood beating flesh wet blood splat - medium - 11.wav",
    "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav"
+  ],
+  "synth": []
+ },
+ "hit.bolt": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Membrans - Cartoon Arrow Sound Pack 01/Cartoon Arrow 44.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 4of5/Soundopolis - Blades/Knife_Sword_Hit_Multiple_Fienup_003.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle2of14/InspectorJ - Essentials 04 Chains/CHAINMvmt_InsJ_Chains_Metal_Movement_Distant_Very-Short_03-01.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav"
   ],
   "synth": []
  },
@@ -4617,6 +4643,18 @@
   "sources": [
    "2015/Soundopolis - Blades/Knife_Sword_Shing_Fienup_001.wav",
    "2015/Timothy McHugh - Gorification [HD]/gore - large metal knife muted ring - 13.wav"
+  ],
+  "synth": []
+ },
+ "status.spanned": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/TheLibrarybyEmptySea - Gateway Part1/wood_door_viewing_slide_speakeasy_open_close_01.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle1of14/344 Audio - Nuts And Bolts/Ratchet Clicking, Spin Once To Slow, Spin Twice To Slow, Spin Intermittent.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle1of14/344 Audio - Ultimate Chess SFX/Closing Latches 4.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle2of14/BluezoneCorp - Forest Textures/Bluezone_BC0279_forest_tree_wood_texture_creaking_016.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHLtch_Click Deep Mechanism Latch Button Nearfield Thunk 02_ESM_HDLM.wav"
   ],
   "synth": []
  },

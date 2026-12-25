@@ -111,14 +111,7 @@ palette.
 |---|---|
 | `card.hover` | Hovering a card: the faintest paper brush, barely there. |
 | `card.pick` | Picking up a card: a soft card lifted off felt, a small paper flex. |
-| `card.play` | A card resolves: the card laid down firmly on wood with a soft paper slap. |
-| `card.play.bulwark` | A Bulwark card: laid down with a heavy iron knock under the paper, a gauntlet set on a shield. |
-| `card.play.duelist` | A Duelist card: laid down with a quick steel whisper, a blade half drawn. |
-| `card.play.elementalist` | An Elementalist card: laid down as a match flares, a scratch and a small whump of flame. |
-| `card.play.alchemist` | An Alchemist card: laid down with a small glass vial clink and a liquid slosh. |
-| `card.play.hexweaver` | A Hexweaver card: laid down with a dry whisper and a bead rattle. |
-| `card.play.oracle` | An Oracle card: laid down with a single soft bell tone. |
-| `card.play.vessel` | A Vessel card: laid down with a low knock on an empty vessel, a short hollow tone. |
+| `card.play` | A card resolves: the card laid down firmly on wood with a soft paper slap. The same for every hero (Cole, 2026-12-24); their weapons, voices and hits tell them apart. |
 | `card.invalid` | A card that can't be played: the card tapped back down twice on wood, dull and short. |
 | `card.unqueue` | A card taken out of the Ordo: the queue sound in reverse, a soft slide off. |
 | `card.reorder` | An Ordo slot moved: a card slid a short way across felt. |
@@ -211,3 +204,19 @@ no idle.
 | `voice.human_female.attack` | A woman foe lashing out: the hard front of an angry yell, a grown woman's shout, no held scream. |
 | `voice.vermin.idle` | Vermin waiting: a tiny squeak and quick dry sniffs, twitchy and small. |
 | `voice.hero_male.cast` | A man casting (the Elementalist): two syllables of a man's voice murmured backwards, low and quick; an incantation, not an effort. |
+
+## 11. The Billman and the Pursuivant (2026-12-25)
+
+Their weapons in place of a sword's and a rapier's, and the events only they had silent. Cut from the bundles in
+`C:\Ostium Audio Files` by `callings2.py`. Voices stay the men's shared set.
+
+| Event | Sound |
+|---|---|
+| `act.bill` | The bill brought round: a long, heavy pass of a pole through air, with leather or a little steel in it. |
+| `act.hook` | The hook of the bill catching and hauling: a bite of metal, then a drag. |
+| `hit.bill` | A heavy polearm blade landing: a chop with weight behind it and a short ring. |
+| `armor.break` | Armor torn loose: a strap gives, metal scrapes or drops. |
+| `status.spanned` | A crossbow spanned: the windlass or lever, a creak of the prod, and the string dropping into the nut. |
+| `act.bolt` | A heavy crossbow let off: the nut turns, the string slams home, the bolt is gone. |
+| `hit.bolt` | A crossbow bolt striking home: a hard, deep thock, and the shaft shivering. |
+| `confess` | A confession taken down: a murmur, a pen, a page, the seal. |
