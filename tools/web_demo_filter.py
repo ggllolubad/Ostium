@@ -24,10 +24,16 @@ import sys
 
 KEEP_WORLDS = {"drowned", "crypt"}
 KEEP_RULER = "drowned_king"      # scripts/demo.gd RULER: the demo's one Hunt
+SHOPKEEPERS = ("godric", "wenna", "ide", "lucan", "hild", "hosteller", "fenn")
+OTHERS = {"alchemist", "oracle", "hexweaver", "vessel", "billman", "pursuivant"}
 KEEP_BUILDING = "church"         # scripts/demo.gd BUILDING: the only building of the abbey the demo opens
 # the last two in every build: the old painted rooms and the old cut-out figures, all replaced by the Living Ink art
 # (2026-12-22: 296 MB nothing could show any more; the files stay in the repository)
 BASE = "tests/*, tools/*, balance/*, art/*, docs/*, build/*, assets/art/rooms/*.png, assets/art/rigs/*"
+
+
+def calling_of(rig):
+    return (rig[5:] if rig.startswith("rest_") else rig).split("__")[0]
 
 
 def size_of(path):
@@ -88,7 +94,7 @@ def main():
     # the big art pass (2026-12-25): every other world's map, camp, floor after a fight, events and trophies; the demo has one ruler
     for w in gone_worlds:
         for q in (f"assets/art/map/worlds/{w}*", f"assets/art/map/worlds/back_{w}*", f"assets/art/map/land/{w}*", f"assets/art/camp/{w}_*",
-                  f"assets/art/spoils/{w}_*", f"assets/art/hub/tables/church/near_{w}*"):
+                  f"assets/art/spoils/{w}_*", f"assets/art/hub/tables/church/near_{w}*", f"assets/art/hub/vistas/{w}_*", f"data/rooms/{w}_*"):
             if any(f.startswith(os.path.basename(q)[:-1]) for f in os.listdir(os.path.dirname(q))):
                 pats.append(q)
     for e in json.load(open("data/run.json"))["events"]:
@@ -100,6 +106,16 @@ def main():
                 pats.append(f"{d}/{q}.*")
                 if os.path.exists(f"{d}/{q}_s.webp"):
                     pats.append(f"{d}/{q}_s.*")
+
+    pats.append("assets/art/ui/panels/*.webp")   # the old painted shop sheets: no script shows them
+    # the shops are shut, so their keepers' figures for the inside of a room are never seen (the small ones in the yard stay)
+    for k in SHOPKEEPERS:
+        pats += [f"assets/art/rigs_li/{d}/*" for d in sorted(os.listdir("assets/art/rigs_li")) if d.startswith(f"ky_{k}_")]
+    # a company in the demo is always the starting three (the Chapter House is shut, the playtest switch is off): the other callings
+    # keep the one whole picture that says who was earned, not the pieces they move with
+    for d in sorted(os.listdir("assets/art/rigs_li")):
+        if calling_of(d) in OTHERS:
+            pats += [f"assets/art/rigs_li/{d}/{n}*" for n in range(10) if any(f.startswith(str(n)) for f in os.listdir(f"assets/art/rigs_li/{d}"))]
 
     left_out = 0
     for p in pats:
@@ -120,19 +136,22 @@ def main():
 
 
 # throwaway checkouts only (see the docstring): the paintings and sound effects packed smaller for the browser
-WEB_TEXTURES = {"assets/art/cards": 0.78, "assets/art/hub/tables": 0.75, "assets/art/hub": 0.85, "assets/art/rooms": 0.85,
+WEB_TEXTURES = {"assets/art/cards": 0.7, "assets/art/hub/tables": 0.7, "assets/art/hub": 0.8, "assets/art/rooms": 0.85,
                 # since the 4K pass (2026-12-25) the rest is stored without loss too, and is most of the pack
-                "assets/art/spoils": 0.78, "assets/art/icons": 0.8, "assets/art/map": 0.8, "assets/art/camp": 0.78, "assets/art/merchant": 0.78,
-                "assets/art/ui": 0.85, "assets/art/events": 0.78, "assets/art/rigs_li": 0.82}
+                "assets/art/spoils": 0.7, "assets/art/icons": 0.72, "assets/art/map": 0.75, "assets/art/camp": 0.7, "assets/art/merchant": 0.7,
+                "assets/art/ui": 0.8, "assets/art/events": 0.72, "assets/art/rigs_li": 0.78}
 KEEP_EXACT = ("mask", "depth", "occ", "norm")   # pictures that are read as numbers: never packed with loss
 # no size limit on the abbey: the church still and the yard panorama are placed by their pixel sizes (door shadows, the
 # view). The combat rooms are stored for 4K (tools/art/rooms_render.py): the browser gets them at the size it had before,
 # and the figures, drawn at the size their data gives, may shrink the same way.
-WEB_LIMIT = {"assets/art/rooms": 2960, "assets/art/cards": 560}   # cards: stored 840 wide for 4K since 2026-12-23
+WEB_LIMIT = {"assets/art/rooms": 2960, "assets/art/cards": 420}   # cards: stored 840 wide for 4K since 2026-12-23
+FAR_CARD = (260, 0.6)   # a card of a calling nobody in the demo plays: seen only small, on the sheet of cards a descent unsealed
 
 
 def web_assets():
     n_tex = n_wav = 0
+    cards = json.load(open("data/cards.json"))
+    far = {str(c.get("art", k)) for k, c in cards.items() if c.get("cls") in OTHERS} - {str(c.get("art", k)) for k, c in cards.items() if c.get("cls") not in OTHERS}
     for root, _, files in os.walk("assets"):
         for f in files:
             if not f.endswith(".import"):
@@ -151,6 +170,9 @@ def web_assets():
                 lim = next((v for d, v in WEB_LIMIT.items() if root == d or root.startswith(d + "/")), 0)
                 if lim:
                     t = re.sub(r"process/size_limit=\d+", f"process/size_limit={lim}", t)
+                if top == "assets/art/cards" and (f.split(".")[0] in far or f.split(".")[0].rsplit("_", 1)[0] in far):
+                    t = re.sub(r"process/size_limit=\d+", f"process/size_limit={FAR_CARD[0]}", t)
+                    t = re.sub(r"compress/lossy_quality=[0-9.]+", f"compress/lossy_quality={FAR_CARD[1]}", t)
                 n_tex += t != old
             elif 'importer="wav"' in t:
                 t = re.sub(r"compress/mode=\d", "compress/mode=2", t)   # QOA: about a fifth of the size

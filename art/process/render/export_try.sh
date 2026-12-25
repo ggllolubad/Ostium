@@ -34,7 +34,7 @@ for p, z, o in E:
         for q in t.split('"'):
             if q.startswith("res://.godot/imported/"): imp[q[6:]] = p[:-7]
 for p, z, o in E:
-    q = imp.get(p.replace("res://", ""), p.replace("res://", "")).replace("res://", ""); d["/".join(q.split("/")[:4]) if q.startswith("assets/art") and q.count("/") > 3 else q.rsplit("/", 1)[0]] += z
+    q = imp.get(p.replace("res://", ""), p.replace("res://", "")).replace("res://", ""); d["/".join(q.split("/")[:3])] += z
 for k, z in d.most_common(26): print("  %6.1f MB %s" % (z / 1e6, k))
 P
 mkdir -p /tmp/runw && cp dist/web/index.pck /tmp/runw/ && (cd /tmp/runw && timeout 60 $G --headless --main-pack index.pck > $O/start_web.log 2>&1); say "demo pack started, errors: $(grep -cE 'SCRIPT ERROR|ERROR: Failed|Cannot open file|No loader' $O/start_web.log)"
