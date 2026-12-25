@@ -6,13 +6,6 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd y1gu_room python3 art/abbey_mock/ink3/table_guesthouse.py room
-cmd y1gu_m1 python3 art/abbey_mock/ink3/table_guesthouse.py move 1 8
-cmd y1gu_m2 python3 art/abbey_mock/ink3/table_guesthouse.py move 9 17
-cmd y1gu_old env INK3_CACHE=/tmp/ic python3 art/abbey_mock/ink3/bake.py guesthouse
-cmd y1scr_room python3 art/abbey_mock/ink3/table_scriptorium.py room
-cmd y1scr_m1 python3 art/abbey_mock/ink3/table_scriptorium.py move 1 8
-cmd y1scr_m2 python3 art/abbey_mock/ink3/table_scriptorium.py move 9 17
-cmd y1scr_old env INK3_CACHE=/tmp/ic python3 art/abbey_mock/ink3/bake.py scriptorium
-cmd y1smi_still python3 art/abbey_mock/ink3/table_smithy.py still
-cmd y1smi_m3 python3 art/abbey_mock/ink3/table_smithy.py move 17 24
+look gate rooms1b
+cmd r4_alm env SHOP=almonry bash art/process/render/film.sh stills tests/table_look.gd r4_alm 1920x1200:vulkan
+cmd r4_inf env SHOP=infirmarium bash art/process/render/film.sh stills tests/table_look.gd r4_inf 1920x1200:vulkan
