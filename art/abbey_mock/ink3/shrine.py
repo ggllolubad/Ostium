@@ -199,7 +199,7 @@ def lay_dust(S, im, win, sc, id, p, size, camf, tall, faint):
 def lay_small(S, im, win, sc, id, p, size, camf, tall, bright):
     q = shape_of(id, camf); a, w, h = size_in(S, q, p, size, tall, sc); X, Y = (a[0] - win[0]) * sc - w / 2, (a[1] - win[1]) * sc - h + 2 * sc
     e = np.asarray(q.resize((w, h), Image.LANCZOS), np.float32).copy(); l = np.asarray(im.crop((int(X - w * .3), int(Y), int(X + w * 1.3), int(Y + h * 1.2))), np.float32).mean(); e[..., :3] = np.clip(e[..., :3] * np.clip(.80 + l / 170, .95, 1.45) * bright, 0, 255)
-    g = cv2.GaussianBlur(e[..., 3], (0, 0), max(.6, w * .02)); rim = np.clip(cv2.Sobel(g, cv2.CV_32F, 0, 1) / 160 - .1, 0, 1)[..., None] * (e[..., 3:] / 255); e[..., :3] = np.clip(e[..., :3] + rim * A((74, 50, 26)), 0, 255)      # a warm edge from the candles
+    g = cv2.GaussianBlur(e[..., 3], (0, 0), max(.6, w * .02)); rim = np.clip(cv2.Sobel(g, cv2.CV_32F, 0, 1) / 160 - cv2.Sobel(g, cv2.CV_32F, 1, 0) / 260, 0, 1)[..., None]; e[..., :3] = np.clip(e[..., :3] + rim * A((92, 62, 30)), 0, 255)      # a warm edge from the candles
     s_ = Image.new('L', im.size, 0); from PIL import ImageDraw; ImageDraw.Draw(s_).ellipse((X + w * .02, Y + h - 3 * sc, X + w * .98, Y + h + 2 * sc), fill=170); im.paste((6, 4, 4), (0, 0), s_.filter(ImageFilter.GaussianBlur(1.4 * sc))); q = Image.fromarray(e.astype(np.uint8)); im.paste(q, (round(X), round(Y)), q); S.smask[max(0, round(Y)):round(Y) + h, max(0, round(X)):round(X) + w] |= np.asarray(q)[..., 3] > 60
 
 
@@ -252,7 +252,7 @@ class Pieces:
         if a is None or not (a[..., 3] > 2).any(): print('  nothing for', name, flush=True); return
         a, (x, y) = cropped(a); s.P[name] = a; s.at[name] = [x / s.sc + s.win[0], y / s.sc + s.win[1], a.shape[1] / s.sc, a.shape[0] / s.sc]
     def write(s, view, **more):
-        os.makedirs(OUT, exist_ok=True); o = sheet_of(s.P, os.path.join(OUT, view + '_bits.webp')); json.dump(dict(more, bits={k: dict(r=o[k], at=[round(float(v), 2) for v in s.at[k]]) for k in sorted(o)}), open(os.path.join(OUT, view + '.json'), 'w')); print('pieces', view, len(o), flush=True)
+        os.makedirs(OUT, exist_ok=True); o = sheet_of(s.P, os.path.join(OUT, view + '_bits.webp'), 94); json.dump(dict(more, bits={k: dict(r=o[k], at=[round(float(v), 2) for v in s.at[k]]) for k in sorted(o)}), open(os.path.join(OUT, view + '.json'), 'w')); print('pieces', view, len(o), flush=True)
 
 
 def poly_mask(P, win, sc, shp, grow=0.0):
@@ -423,13 +423,31 @@ def near_things(S, w, i, thing=True, tag=True):
     return R
 
 
-def dust_near(E, S, w, i, sc, win, n_=None):
-    """not yet slain: dust lies on the cloth but where the thing will lie, so its shape is there before it is"""
+def dust_near(S, w, i, sc, win, n_=None):
+    """not yet slain: dust lies on the cloth but where the thing will lie, so its shape is there before it is (without small holes: ringed with light they would look back at us). A clear layer of its own: where two meet they lie over one another"""
     n_ = n_ or w; id, c, y, m, _ = near_lie(w, i, n_); cam = S.cam; at = cam.stage(A((c[0], y, c[2]))); g, o, sz = cut(NCAM, near_light(True), id, at, y + .012, m, 1.5); a = np.zeros((1000, 1600), np.float32); q = np.asarray(g.resize((int(sz[0]), int(sz[1])), Image.LANCZOS), np.float32)[..., 3] / 255; X, Y = int(o[0]), int(o[1]); y0, x0 = max(0, Y), max(0, X); q = q[y0 - Y:, x0 - X:]; q = q[:max(0, 1000 - y0), :max(0, 1600 - x0)]; a[y0:y0 + q.shape[0], x0:x0 + q.shape[1]] = q
-    x, y_ = o[0] + sz[0] / 2, o[1] + sz[1] / 2; a = cv2.morphologyEx(a, cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8)); a = cv2.GaussianBlur(a, (0, 0), 2.2); a = np.clip((a - .35) / .3, 0, 1); yy, xx = np.mgrid[0:1000, 0:1600]; r = rng(3 + i); n = cv2.resize(r.random((250, 400)).astype(np.float32), (1600, 1000), interpolation=cv2.INTER_CUBIC) * .5 + cv2.resize(r.random((60, 96)).astype(np.float32), (1600, 1000), interpolation=cv2.INTER_CUBIC) * .5
+    x, y_ = o[0] + sz[0] / 2, o[1] + sz[1] / 2; a = cv2.morphologyEx(a, cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8)); ct, hi = cv2.findContours((a > .5).astype(np.uint8), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE); [cv2.drawContours(a, ct, j, 1.0, -1) for j in range(len(ct)) if hi[0][j][3] >= 0 and cv2.contourArea(ct[j]) < 2600]; a = cv2.GaussianBlur(a, (0, 0), 2.2); a = np.clip((a - .35) / .3, 0, 1); yy, xx = np.mgrid[0:1000, 0:1600]; r = rng(3 + i); n = cv2.resize(r.random((250, 400)).astype(np.float32), (1600, 1000), interpolation=cv2.INTER_CUBIC) * .5 + cv2.resize(r.random((60, 96)).astype(np.float32), (1600, 1000), interpolation=cv2.INTER_CUBIC) * .5
     n = n + cv2.GaussianBlur(r.random((1000, 1600)).astype(np.float32) - .5, (0, 0), 1.2) * 1.2; d = np.hypot((xx - x) / (sz[0] * .5 + 62), (yy - y_) / (sz[1] * .5 + 56)); fade = np.clip((1.12 - d) / .5, 0, 1); n = np.clip((n - .35) * 1.5, 0, 1.2); dust = fade ** .7 * (.18 + .62 * n) * (1 - a); rim = cv2.GaussianBlur(np.abs(cv2.Laplacian(a, cv2.CV_32F, ksize=5)), (0, 0), 1.3); rim = np.clip(rim / max(rim.max(), 1e-3) * 1.4, 0, 1) * fade
-    H, Wd = E.shape[:2]; M = np.float32([[sc, 0, -win[0] * sc], [0, sc, -win[1] * sc]]); z = lambda q: cv2.warpAffine(q.astype(np.float32), M, (Wd, H), flags=cv2.INTER_LINEAR)[..., None]; cl = cv2.GaussianBlur(cv2.erode(tag_mask(S, 'cloth_' + n_).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 1.0 * sc)[..., None]
-    b = E.astype(np.float32); b = b * (1 - .55 * z(dust)) + A((176, 158, 132)) * .62 * z(dust) * .75; b = b * (1 - .30 * z(a * fade)); b = b + (A((206, 188, 158)) - b) * z(rim) * .17; b = E * (1 - cl) + b * cl; return np.clip(b, 0, 255).astype(np.uint8), (x, y_ + sz[1] / 2)
+    H, Wd = S.g['oid'].shape; M = np.float32([[sc, 0, -win[0] * sc], [0, sc, -win[1] * sc]]); z = lambda q: cv2.warpAffine(q.astype(np.float32), M, (Wd, H), flags=cv2.INTER_LINEAR)[..., None]; cl = cv2.GaussianBlur(cv2.erode(tag_mask(S, 'cloth_' + n_).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 1.0 * sc)[..., None]
+    al, col_ = np.zeros((H, Wd, 1), np.float32), np.zeros((H, Wd, 3), np.float32)
+    for k, c_ in ((.55 * z(dust), A((176, 158, 132)) * .845), (.30 * z(a * fade), A((0, 0, 0))), (.17 * z(rim), A((206, 188, 158)))): k = k * cl; col_ = col_ * (1 - k) + c_ * k; al = al * (1 - k) + k      # dust, the darker cloth that was covered, the light edge between
+    return np.dstack([np.clip(col_ / np.maximum(al, 1e-3), 0, 255), al * 255 + .5]).astype(np.uint8), (x, y_ + sz[1] / 2)
+
+
+def dusts(P, S, w, i, sc, win, nb):
+    o, m = dust_near(S, w, i, sc, win); P.add('o:' + rulers_of(w)[i], o)
+    for q in nb:
+        b_ = near_lie(w, i, q)[4]
+        if b_[0] + b_[2] > 20 and b_[0] < 1580 and b_[1] + b_[3] > 20 and b_[1] < 980: P.add('o:' + rulers_of(q)[i], dust_near(S, w, i, sc, win, q)[0])
+    return [round(float(v), 1) for v in m]
+
+
+def dust_again(w, sc=2.0):
+    """only the dust of a near picture, into the pieces that are there"""
+    f = os.path.join(OUT, 'near_%s' % w); J = json.load(open(f + '.json')); im = np.asarray(Image.open(f + '_bits.webp').convert('RGBA')); P = Pieces(WIDE, sc); S = near_scene(w); S.shot(sc, WIDE, only_geo=True)
+    for k, b in J['bits'].items():
+        if k[0] != 'o': x, y, ww, h = b['r']; P.P[k] = im[y:y + h, x:x + ww].copy(); P.at[k] = b['at']
+    J['miss'] = [dusts(P, S, w, i, sc, WIDE, neighbours(w)) for i in range(3)]; del J['bits']; P.write('near_' + w, **J)
 
 
 def near_files(w, sc=2.0, spp=1.0):
@@ -437,10 +455,7 @@ def near_files(w, sc=2.0, spp=1.0):
     Z = {o: poly_mask(cam.stage(A([(p[0], TOP, NZ + p[1]) for p in (lambda q: [(q[:, 0].min() - .05, q[:, 1].min()), (q[:, 0].max() + .05, q[:, 1].min()), (q[:, 0].max() + .05, q[:, 1].max() + .10), (q[:, 0].min() - .05, q[:, 1].max() + .10)])(A(near_hole(w, o)))])), win, sc, E.shape) for o in [w] + nb}
     kit, shoot = models(); Q, M = {}, []
     for i in range(3):
-        o, m = dust_near(E, S, w, i, sc, win); P.add('o:' + rulers_of(w)[i], piece(E, o, Z[w], sc, 1.5, 2, 1.5)); info['miss'].append([round(float(v), 1) for v in m])
-        for q in nb:
-            b_ = near_lie(w, i, q)[4]
-            if b_[0] + b_[2] > 20 and b_[0] < 1580 and b_[1] + b_[3] > 20 and b_[1] < 980: P.add('o:' + rulers_of(q)[i], piece(E, dust_near(E, S, w, i, sc, win, q)[0], Z[q], sc, 1.5, 2, 1.5))
+        info['miss'].append(dusts(P, S, w, i, sc, win, nb))
         T = near_scene(w); R = near_things(T, w, i); X = shot(T, sc, win, spp); M.append(own_mask(T, sc)); del T; info['boxes'].append([round(float(v), 1) for v in R[w]])
         for q in [w] + nb: Q['t:' + rulers_of(q)[i]] = (piece(E, X, Z[q], sc, own=M[i], cloth=S.clothm), i)
     add_all(P, Q, M); T = near_scene(w); [near_things(T, w, i, thing=False) for i in range(3)]; X = shot(T, sc, win, spp); tags = own_mask(T, sc); del T      # the tags alone, for when a thing is in the hand
@@ -512,6 +527,7 @@ if __name__ == '__main__':
     elif c == 'mid': over_files(.5, 'mid', float(a[1]) if len(a) > 1 else 1.5, GAME)
     elif c == 'top': over_files(1.0, 'top', float(a[1]) if len(a) > 1 else 2.0, WIDE, 1.0)
     elif c == 'near': near_files(a[1], float(a[2]) if len(a) > 2 else 2.0)
+    elif c == 'dust': [dust_again(w) for w in a[1:]]
     elif c == 'move': move(int(a[1]), int(a[2]))
     elif c == 'flow': flow()
     elif c == 'turn': turn(a[1:] or [r for w in tiles() if w != 'sealed' for r in rulers_of(w)])
