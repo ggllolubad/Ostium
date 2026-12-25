@@ -1,7 +1,7 @@
 # The art pass: start a new chat here (state of 2026-12-24, 16:00)
 
 **First: `bash art/process/team/setup_here.sh`** (clone with push access, branch `sharp-4k`). It lays out /home/claude/{ostium,push,play,team,godot} as every tool expects, and Godot, Python parts, the test copy.
-Then read this page, `art/process/GRADING.md`, and only the handover note of what you work on. Details of older days further down are for looking up.
+New screen of any kind: `art/process/NEW_SCREEN_GUIDE.md`. Then read this page, `art/process/GRADING.md`, and only the handover note of what you work on. Details of older days further down are for looking up.
 
 ## Rules that never change (all Cole's)
 - **Never push to `living-ink` without asking him.** Work on `sharp-4k`; pull before you push: the card chat works in the same branch (heroes' modules, `dirAC*.js`, cards and shared kits are its files).
