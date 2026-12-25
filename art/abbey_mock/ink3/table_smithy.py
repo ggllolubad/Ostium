@@ -421,7 +421,9 @@ def shot(t, sc, win=(-160, -100, 1760, 1100), things=True, spp=1.0):
     over = t > SWAP; d = float(np.clip((t - SWAP) / (.93 - SWAP), 0, 1)); d = round(d * d * (3 - 2 * d), 3) if over else 1.0; k = (over, things, d)
     if k not in SC: SC.clear(); SC[k] = build(over, things, d)
     S = SC[k]; S.cam = tc.between(ROOM, TABLE, t); mood(S, float(tc.ease(t)))
-    import table_shop as ts; me = sys.modules[__name__]; im = S.shot(sc, win, spp=spp); im = ((ts.palms if over else ts.touch)(S, me, im) * 255 + .5).astype(np.uint8)      # dark where a thing, or a hand, meets the bench
+    import table_shop as ts; me = sys.modules[__name__]
+    if S.meshes is not None and hasattr(S, 'moves'): S.solid = np.concatenate([np.concatenate([q[0].V, q[0].V[q[0].F].mean(1)]) for q in S.meshes if S.moves[0] <= q[1] < S.moves[1]])      # for palms()
+    im = S.shot(sc, win, spp=spp); im = ((ts.palms(S, me, im, .9) if over else ts.touch(S, me, im)) * 255 + .5).astype(np.uint8)      # dark where a thing, or a hand, meets the bench
     return S, im
 
 

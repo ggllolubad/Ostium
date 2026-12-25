@@ -6,7 +6,7 @@ H = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(H, '../../../
 TOP, Z0, Z1, CX, W, FL = .86, 3.20, 4.07, 2.05, 1.50, 1560
 cam = ts.solve(TOP, Z0, Z1, 948, 118, 1080, CX, FL=FL); room = dict(cx=1.10, cz=0.5, E=1.62, ph=0.0, FL=700, HZ=700, th=0.045 * float(np.sin(.6)))
 J = dict(shop='chapter', camera=cam, room=room, mid=ts.middle(room, cam), top=TOP, board=[CX - W / 2, CX + W / 2, Z0, Z1])
-J.update(title=[40, 942, 560, 44], says=[430, 10, 740, 52], back=[675, 938, 250, 50], dish=[1262, 236], count=[1186, 286, 152, 30], till=[1462, 214], hands=[[800, 96], [1120, 92]], candle=[668, 194], keeper=2.17,
+J.update(title=[40, 942, 560, 44], says=[430, 10, 740, 52], back=[675, 938, 250, 50], dish=[1262, 236], count=[1186, 286, 152, 30], till=[1462, 214], hands=[[800, 96], [1120, 92]], candle=[681, 194], keeper=2.17,
          shelf=dict(works=[144, 214], vows=[288, 208], callings=[423, 212], decks=[557, 207], size=[112, 162], name=296), names=dict(works='The Works', vows='The Vows', callings='The Callings', decks='The Decks'),
          book=dict(w=.352, h=.462, tl=.030, tr=.036, c=dict(at=[800, 606], left=[452, 374, 318, 424], right=[838, 374, 318, 424]), l=dict(at=[452, 606], left=[90, 374, 322, 424], right=[482, 374, 320, 424])),
          cards=[924, 344, 652, 430], slip=[918, 780, 656, 108], note_l=[28, 364, 314, 300], note_r=[1286, 392, 256, 232], tools=[1412, 776], pen=[190, 800],
