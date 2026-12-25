@@ -594,3 +594,12 @@ scribe_old	character	A-	3	near shoe without a toe
 scribe_young	character	A-	3	far hand in the colour of the wood
 table_guesthouse	shop table	B+	4	-
 table_smithy	shop table	B+	4	lowest thong open
+billman_with_hedge_bill	character (weapon)	A-	2	-
+billman_with_long_bill	character (weapon)	A-	2	plate a little like a mirror
+billman_with_gate_hook	character (weapon)	A-	2	lost on the wall of skulls
+pursuivant_with_horn_bow	character (weapon)	A-	2	-
+pursuivant_with_witch_finders_bow	character (weapon)	A-	2	-
+vessel_with_tin_ewer	character (weapon)	A-	2	-
+vessel_with_chrism_jar	character (weapon)	A-	2	covers the beam's end on the Whole
+vessel_with_empty_monstrance	character (weapon)	A-	2	covers the beam's end on the Whole
+motion_pursuivant_span	motion	B+	2	stirrup hangs above the shoe
