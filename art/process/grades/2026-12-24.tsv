@@ -614,3 +614,18 @@ camp_mire_boss	camp ground	B+	1	heel and toe over the cracks
 camp_silence_boss	camp ground	B+	1	black ice reads as water
 camp_other_67_rooms_seats	camp ground	B+	1	-
 camp_hollow_barrow	camp ground	B+	2	old shadow of the skull left over
+thing_hedge_bill	thing (gear)	B+	1	blade flat brown on dark tables
+thing_long_bill	thing (gear)	B+	1	spike a blunt stick beside the blade
+thing_gate_hook	thing (gear)	B+	1	settings cover half the shaft at the forge
+thing_worm_eaten_arbalest	thing (gear)	B+	1	-
+thing_horn_bow	thing (gear)	B+	1	-
+thing_witch_finders_bow	thing (gear)	B+	1	-
+thing_tin_ewer	thing (gear)	B+	1	-
+thing_chrism_jar	thing (gear)	B+	1	-
+thing_boarding_grapnel	thing (gear)	B+	1	dark on dark in the inventory
+thing_eel_spear	thing (gear)	B+	1	-
+thing_windlass_crank	thing (gear)	B+	1	dark on dark in the inventory
+thing_splintered_pavise	thing (gear)	B+	1	boards without thickness
+thing_empty_monstrance	thing (gear)	B	1	hovers above its shadow
+thing_brass_alembic	thing (gear)	B	later look	hovers above its shadow on the Almonry cloth
+bag_billman_at_camp	inventory screen	B	1	he stands, head cut by the upper edge
