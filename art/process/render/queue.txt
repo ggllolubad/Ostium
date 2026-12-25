@@ -6,6 +6,7 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd items_smithy env JOBS=4 python3 tools/art/items3d/addto.py --only smithy w_hedge_bill w_long_bill w_gate_hook w_worm_eaten_arbalest w_horn_bow w_witch_finders_bow w_tin_ewer w_chrism_jar w_empty_monstrance rl_boarding_grapnel rl_eel_spear rl_windlass_crank rl_splintered_pavise
-cmd items_shops env JOBS=4 python3 tools/art/items3d/addto.py --only almonry,guesthouse,sacristy w_hedge_bill w_long_bill w_gate_hook w_worm_eaten_arbalest w_horn_bow w_witch_finders_bow w_tin_ewer w_chrism_jar w_empty_monstrance rl_boarding_grapnel rl_eel_spear rl_windlass_crank rl_splintered_pavise
-cmd items_merchant env JOBS=4 python3 tools/art/items3d/addto.py --only merchant,floor,camp,icons w_hedge_bill w_long_bill w_gate_hook w_worm_eaten_arbalest w_horn_bow w_witch_finders_bow w_tin_ewer w_chrism_jar w_empty_monstrance rl_boarding_grapnel rl_eel_spear rl_windlass_crank rl_splintered_pavise
+cmd s9gu_room python3 art/abbey_mock/ink3/table_guesthouse.py room
+cmd s9gu_m1 python3 art/abbey_mock/ink3/table_guesthouse.py move 1 8
+cmd s9gu_m2 python3 art/abbey_mock/ink3/table_guesthouse.py move 9 17
+cmd s9gu_old env INK3_CACHE=/tmp/ic python3 art/abbey_mock/ink3/bake.py guesthouse
