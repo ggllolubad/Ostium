@@ -2,7 +2,7 @@
 // The old one: two posts for arms, a white crate with a porthole, mittens like slippers. Now: a broad man caught at the very top of a lift. The arms are
 // locked, the shoulders up round his ears, the ribs thrown forward and the weight hung over the rear heel; the block is a real one, sawn out of wind-packed
 // drift, seen a little from below, so its underside shows, and the heels of both mittens are under its edge with the thumbs up its face. What the void has unmade: one clean
-// round bite out of the block's front upper corner (2026-12-24: it was a hole through its middle, and that read as an eye), one hole through the near forearm. Facing right, his right side near. Order: probe, far leg, far arm, near leg, hood, coat, belt and knife,
+// round bite out of the block's front upper corner (2026-12-24: it was a hole through its middle, and that read as an eye). The small hole in his sleeve is gone for the same reason. Facing right, his right side near. Order: probe, far leg, far arm, near leg, hood, coat, belt and knife,
 // head, far mitten, block, near arm and mitten.
 'use strict';
 const { steady } = require('./kit_motionB'), S = steady(require('./kit_silenceB'));
@@ -82,7 +82,7 @@ function builder() {
   // the coat goes up with the arm: no hem at the shoulder, only the pull of the cloth from the pit of the arm up over it
   { f.bone('torso'); const top = [[199, 634], [208, 612], [226, 600], [250, 597], [276, 592], [298, 574]];
     f.stroke(top.map(q => add(q, [0, -6])), 8, '#343a46', { op: 0.55 }); seam(f, top.map(q => add(q, [1, 6]))); f.line(top, 2.6, INK, { op: 0.9 }); }
-  { const d = norm(sub(J.WN, J.EN)), n = [-d[1], d[0]], at = (t, v) => add(lerp(J.EN, J.WN, t), mul(n, v)); f.bone('forearm_n'); band(f, G, [at(0.7, -27), at(0.68, 0), at(0.7, 27)], 11, [P5.SEAL, P5.HIDE], 0, 'bar'); unmade(f, at(0.34, 2), 9.6, 9); f.bone('upperarm_n'); ici(f, [[204, 468], [214, 474]], 2, 16, 44); G.hoar([[204, 520], [212, 480], [210, 450]], 10, [-0.3, 1]);
+  { const d = norm(sub(J.WN, J.EN)), n = [-d[1], d[0]], at = (t, v) => add(lerp(J.EN, J.WN, t), mul(n, v)); f.bone('forearm_n'); band(f, G, [at(0.7, -27), at(0.68, 0), at(0.7, 27)], 11, [P5.SEAL, P5.HIDE], 0, 'bar'); f.bone('upperarm_n'); ici(f, [[204, 468], [214, 474]], 2, 16, 44); G.hoar([[204, 520], [212, 480], [210, 450]], 10, [-0.3, 1]);
     f.bone('hand_n'); under(J.WN, cN, 0, P5.SEAL); { const F = q => q.map(p => add(cN, rot([-p[0], p[1]], BA))), low = p => p[1] > cN[1] + 6; // the mitten's fingers lie together up the face of the block, the thumb stands off from them
       hide(f, G, F([[-36, 14], [-38, -8], [-34, -32], [-24, -44], [-8, -46], [4, -38], [8, -14], [10, 2], [16, 14]]), [cap(F([[-15, 12], [-16, -26]]), [24, 21], 0.8), fo(F([[-34, -14], [-16, -8], [6, -14]]), [3, 5, 3], -0.8), fo(F([[-32, 2], [-14, 8], [8, 2]]), [3, 5, 3], -0.8)], P5.SEAL, { smooth: true, cast: true, open: low });
       hide(f, G, F([[2, 14], [8, -2], [14, -20], [24, -34], [35, -32], [37, -18], [32, 0], [26, 14]]), [cap(F([[16, 10], [28, -22]]), [13, 10])], P5.SEAL, { smooth: true, cast: true, open: low }); f.stroke(F([[8, 0], [10, 8], [18, 12]]), 2.6, INK, { op: 0.6 }); f.stroke(F([[-28, -34], [-20, -39], [-10, -40]]), 2.6, P5.SEAL[0], { op: 0.8 }); }

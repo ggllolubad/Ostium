@@ -608,9 +608,9 @@ func _write_top() -> void:
 				fs -= 1
 			if _wide(t, UiStyle.font_sc, fs) > wd - 6.0:
 				lines = t.split(" ", false, 1)
-				fs = 16
+				fs = 15
 			for k in lines.size():
-				var l := _say(lines[k], Vector2(nm[0], nm[1] + (k - (lines.size() - 1) * 0.7) * fs * 0.95), fs, UiStyle.font_sc, GOLD if s.all else CREAM, wd + 40)
+				var l := _say(lines[k], Vector2(nm[0], nm[1] + (k - (lines.size() - 1) * 0.42) * fs * 0.92), fs, UiStyle.font_sc, GOLD if s.all else CREAM, wd + 40)
 				l.name = "Name_%s_%d" % [w, k]
 		else:
 			_say("sealed", Vector2(nm[0], nm[1]), 17, UiStyle.font_it, Color("a89c84"), wd + 20)

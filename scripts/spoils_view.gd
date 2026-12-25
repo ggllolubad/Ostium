@@ -542,9 +542,18 @@ func _loot_k(id: String, mid: bool, n: int) -> float:
 func _choosing() -> bool:
 	return Run.r.pending.any(func(p): return not LOOT.has(String(p.kind)) and p.kind != "waypoint")
 
+## Where its foot goes: a tall thing stands lower, so its top stays clear of the words under the cards (2026-12-24).
+func _loot_foot(id: String, a: Array, n: int) -> Vector2:
+	if a[1]:
+		return a[0]
+	var k := _loot_k(id, false, n)
+	var h := SpoilsThing.extent(id).y * k
+	var mid := SpoilsThing.mid(id) * k
+	return a[0] + Vector2(0, clampf(minf(h * 0.5 - mid - 46.0, 44.0 - h * 0.5 - mid), 0.0, 60.0))
+
 func _lay_loot(p: Dictionary, i: int, n: int) -> void:
 	var a: Array = _loot_at(i, n)
-	loot[_key(p)] = _thing(String(p.id), a[0], _loot_k(String(p.id), a[1], n), [6.0, -5.0, 4.0, -7.0][i % 4])
+	loot[_key(p)] = _thing(String(p.id), _loot_foot(String(p.id), a, n), _loot_k(String(p.id), a[1], n), [6.0, -5.0, 4.0, -7.0][i % 4])
 
 func _facts(p: Dictionary) -> Array:
 	match String(p.kind):
@@ -847,8 +856,9 @@ func _loot_words() -> void:
 		var p: Dictionary = ls[i]
 		var a: Array = _loot_at(i, ls.size())
 		var t: SpoilsThing = loot.get(_key(p))
-		if t != null and t.position.distance_to(a[0]) > 2.0:
-			t.glide(a[0], _loot_k(String(p.id), a[1], ls.size()), lit(a[0]))
+		var at := _loot_foot(String(p.id), a, ls.size())
+		if t != null and t.position.distance_to(at) > 2.0:
+			t.glide(at, _loot_k(String(p.id), a[1], ls.size()), lit(at))
 		var f := _facts(p)
 		var big: bool = a[1]
 		var y: float = a[0].y + ((86.0 if ruler else 118.0) if big else 48.0)

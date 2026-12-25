@@ -152,7 +152,7 @@ def shoot(J, id, pl, px=2.2, lift=.035, seed=11, turn=None, flames=False):
         la = max(J['light']['lamps'], key=lambda l: l[2])[0]; v = A(c) - la; v[1] = 0; v = v / max(np.linalg.norm(v), 1e-6) * .02; u = tr(A([c + v]))[0] - tr(A([c]))[0]; u = u / max(np.linalg.norm(u), 1e-6)      # which way its shadow falls: the lit side keeps a clean edge
         sh_ = lambda q, k: cv2.warpAffine(q, np.float32([[1, 0, u[0] * k * sp], [0, 1, u[1] * k * sp]]), q.shape[::-1]); d = cv2.dilate(M_, np.ones((3, 3), np.uint8)).astype(np.float32) / 255; r = r * (1 - .62 * cv2.GaussianBlur(sh_(d, 1.8), (0, 0), .8 * sp)) * (1 - .30 * cv2.GaussianBlur(sh_(d, 5.0), (0, 0), 2.6 * sp))
     # nothing at the rim of the picture, so no edge is ever seen
-    h, w = r.shape; e = np.minimum(np.minimum(np.arange(w), w - 1 - np.arange(w))[None], np.minimum(np.arange(h), h - 1 - np.arange(h))[:, None]); e = np.clip(e / 9., 0, 1); r, g = 1 - (1 - r) * e, 1 - (1 - g) * e
+    from soften import fade; r, g = (fade(q[..., None], dict(o=(a[0], a[1]), w=(b[0] - a[0], b[1] - a[1]), so=(w2[0], w2[1]), sw=(r.shape[1] / sp, r.shape[0] / sp)))[..., 0] for q in (r, g)); h, w = r.shape
     if pl.get('lift'): im = lifted(im, pl['lift'])
     return im, np.dstack([n(r), n(g), n(g * 0 + 1)]), dict(({'_f': fl_} if fire else {}), o=[round(float(v), 2) for v in a - at], w=[round(im.shape[1] / px, 2), round(im.shape[0] / px, 2)], so=[round(float(w2[0] - at[0]), 2), round(float(w2[1] - at[1]), 2)], sw=[round(w / sp, 2), round(h / sp, 2)])
 
