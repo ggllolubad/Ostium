@@ -106,7 +106,7 @@ static func open(run_ui: RunUI, back_to: Callable, at_camp: bool) -> BagView:
 ## The room the company stands in, as it was fought in; before the first fight, and where there was none, one of this world's own. Never asks Run.room_for for a room not yet drawn: that would draw one.
 static func here() -> String:
 	var n: Dictionary = Run.node(String(Run.r.get("at", "")))
-	if n.has("room") and int(n.room) >= 0 and int(n.room) < Data.ENCOUNTERS.size():
+	if n.has("room") and int(n.room) >= 0 and int(n.room) < Data.ENCOUNTERS.size() and String(Data.ENCOUNTERS[int(n.room)].tier) != "boss":      # a ruler's fight ends the descent: nobody sits down there
 		var r := String(Data.ENCOUNTERS[int(n.room)].get("room", ""))
 		if ResourceLoader.exists("res://assets/art/rooms/%s_far.webp" % r):
 			return r

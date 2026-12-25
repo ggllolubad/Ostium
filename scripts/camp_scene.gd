@@ -108,6 +108,8 @@ func pitch_lantern(r: String) -> void:
 	var w := 1480.0 * z
 	for l in [["low", 468.0, 156.0], ["far", 0.0, 480.0], ["mid", 0.0, 480.0]]:
 		var p := "res://assets/art/rooms/%s_%s.webp" % [r, l[0]]
+		if lie.pic != "" and ResourceLoader.exists("%s_%s.webp" % [lie.pic, l[0]]):       # drawn once more for this view (tools/art/lantern_rooms.py)
+			p = "%s_%s.webp" % [lie.pic, l[0]]
 		if not ResourceLoader.exists(p):
 			continue
 		for side in [-1, 1, 0]:
@@ -119,7 +121,7 @@ func pitch_lantern(r: String) -> void:
 ## How this room lies under them: {z, foot, x, floor} (data/lantern_rooms.json, only the few that need their own).
 static func lantern_lie(r: String) -> Dictionary:
 	var d: Dictionary = Lighting._json("res://data/lantern_rooms.json").get(r, {})
-	return {"z": float(d.get("z", 1.10)), "foot": float(d.get("foot", 446.0)), "x": float(d.get("x", 0.0)), "floor": d.get("floor", [])}
+	return {"z": float(d.get("z", 1.10)), "foot": float(d.get("foot", 446.0)), "x": float(d.get("x", 0.0)), "floor": d.get("floor", []), "pic": String(d.get("pic", ""))}
 
 ## The room's light where the company sits, as it was measured for the fighters.
 static func measured(r: String) -> Color:
