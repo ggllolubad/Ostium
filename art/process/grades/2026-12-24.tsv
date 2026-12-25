@@ -629,3 +629,4 @@ thing_splintered_pavise	thing (gear)	B+	1	boards without thickness
 thing_empty_monstrance	thing (gear)	B	1	hovers above its shadow
 thing_brass_alembic	thing (gear)	B	later look	hovers above its shadow on the Almonry cloth
 bag_billman_at_camp	inventory screen	B	1	he stands, head cut by the upper edge
+motion_pursuivant_span	motion	A-	3	bell goes under the ground line
