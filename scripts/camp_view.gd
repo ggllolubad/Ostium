@@ -198,6 +198,11 @@ func _title(t: String, sub: String, sub2 := "") -> void:
 	if sub2 != "":
 		_w(sub2, Vector2(26, 76), 20, UiStyle.font_it, RED, HORIZONTAL_ALIGNMENT_LEFT, 900.0)
 
+## A hero's wounds in the room there is beside the ampoules: one by its name, more by their number.
+static func wounds(h: Dictionary) -> String:
+	var n: int = h.injuries.size()
+	return "" if n == 0 else (String(Run.C.injuries[h.injuries[0]].name) if n == 1 else "%d wounds" % n)
+
 ## Names and ampoules under those who sit there.
 func _under_them() -> void:
 	vials = []
@@ -207,7 +212,7 @@ func _under_them() -> void:
 		var at := place_of(i)
 		# name and ampoules are one block, under the middle of the person: the name ends where the glass begins
 		var said := String(h.name).get_slice(" ", 0)
-		var hurt := ", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name))
+		var hurt := wounds(h)
 		var w := minf(146.0, maxf(UiStyle.font_sc.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x, UiStyle.font_it.get_string_size(hurt, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x) + 4.0)
 		var all := w + 12.0 + 164.0
 		var x := clampf(middle_of(i) - all * 0.5, 10.0, 1590.0 - all)
@@ -219,6 +224,12 @@ func _under_them() -> void:
 		vials.append(ampoules(h, Vector2(x + w + 8.0, 444), ui.screen))
 		if hurt != "":
 			_w(hurt, Vector2(x + w, 472), 17, UiStyle.font_it, RED, HORIZONTAL_ALIGNMENT_RIGHT, w).clip_text = true
+			var note := Control.new()          # pointed at: which they are and what they do
+			note.position = Vector2(x, 445)
+			note.size = Vector2(all, 48)
+			note.mouse_filter = Control.MOUSE_FILTER_PASS
+			note.tooltip_text = "\n".join(h.injuries.map(func(k): return "%s: %s" % [Run.C.injuries[k].name, Run.C.injuries[k].text]))
+			ui.screen.add_child(note)
 
 ## While `b` is pointed at, the ampoules' figures say what it would make of them.
 func _foresee(b: Button, ahead: Array) -> void:
@@ -452,7 +463,7 @@ func _company_foot(pick := Callable(), tip := "") -> void:
 		nm.clip_text = true
 		vials.append(ampoules(h, Vector2(x + 110, 919), ui.screen))
 		if not h.injuries.is_empty():
-			_w(", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name)), Vector2(x + 112, 971), 16, UiStyle.font_it, RED, HORIZONTAL_ALIGNMENT_LEFT, 160.0).clip_text = true
+			_w(wounds(h), Vector2(x + 112, 971), 16, UiStyle.font_it, RED, HORIZONTAL_ALIGNMENT_LEFT, 160.0).clip_text = true
 		if pick.is_valid() and not mine:
 			var k := i
 			var was: int = ui.who

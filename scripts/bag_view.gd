@@ -416,7 +416,7 @@ func _hero(i: int, want: Array) -> void:
 	var s: int = seat_of[i]
 	var cx: float = CLOTH_X[spots[s]]
 	# the name, the wound under it, and the two ampoules: one block over their cloth
-	var hurt := ", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name))
+	var hurt := wounds(h)
 	var sub := hurt if hurt != "" else "level %d" % int(h.level)
 	var w := minf(150.0, maxf(_wide(first(h), 24, UiStyle.font_sc), _wide(sub, 17, UiStyle.font_it)) + 4.0)
 	var all := w + 12.0 + 164.0
@@ -1406,7 +1406,7 @@ func _foot() -> void:
 		nm.clip_text = true
 		ampoules(h, Vector2(x + 110, 919), pane)
 		if not h.injuries.is_empty():
-			_w(", ".join(h.injuries.map(func(q): return Run.C.injuries[q].name)), Vector2(x + 112, 971), 16, UiStyle.font_it, RED, HORIZONTAL_ALIGNMENT_LEFT, 160.0).clip_text = true
+			_w(wounds(h), Vector2(x + 112, 971), 16, UiStyle.font_it, RED, HORIZONTAL_ALIGNMENT_LEFT, 160.0).clip_text = true
 		if mine:
 			continue
 		var to: int = seat_of.keys().filter(func(q): return seat_of[q] == k)[0]

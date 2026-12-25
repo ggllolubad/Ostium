@@ -130,6 +130,11 @@ func shown() -> void:
 	bag()._ptr = aim("hero", 1).rect.get_center()
 	await frames(3)
 	ok(says("level 1") and says("grit") and says("-6 max HP"), "a hero pointed at: calling, level, experience, grit, bonuses, wounds")
+	Run.r.heroes[1].injuries = ["broken_ribs", "festering"]
+	ui.show_roster()
+	await frames(3)
+	var two: Array = ui.screen.find_children("*", "Label", true, false).filter(func(l): return l.text == "2 wounds" and l.is_visible_in_tree())
+	ok(two.size() == 1 and two[0].get_theme_font("font").get_string_size("2 wounds", HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x <= two[0].size.x and says("Broken Ribs (") and says("Festering Wound ("), "two wounds are counted beside the ampoules and named when the hero is pointed at")
 	bag()._ptr = Vector2(-50, -50)
 
 ## Putting a thing on is Run.equip, in no more presses than before, and the trinket's place can be chosen.

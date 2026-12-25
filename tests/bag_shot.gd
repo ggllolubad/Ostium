@@ -81,6 +81,8 @@ func shoot(c: String) -> void:
 		r.relics = []
 		r.runes = []
 		r.supplies.light = 0
+	if OS.get_environment("HURT") != "":
+		r.heroes[0].injuries = ["broken_ribs", "festering"]
 	if state == "dead":
 		r.heroes[2].dead = true
 	ui.show_roster()

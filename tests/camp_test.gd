@@ -250,6 +250,13 @@ func way() -> void:
 	ok(not await click("Clean Linen") and int(Run.r.gold) == 5, "what cannot be paid cannot be pressed")
 	await click("Back to the fire")
 	ok(ui.camp.u == 0.0 and buttons("Leave the Camp").size() == 1, "back at the fire")
+	Run.r.heroes[0].injuries = ["broken_ribs", "festering"]
+	ui.show_waypoint()
+	await frames(2)
+	ok(ui.screen.find_children("*", "Label", true, false).any(func(l): return l.text == "2 wounds" and l.is_visible_in_tree()) and ui.screen.find_children("*", "Control", true, false).any(func(c): return "Broken Ribs:" in c.tooltip_text and "Festering Wound:" in c.tooltip_text), "two wounds are counted, and named in the note")
+	Run.r.heroes[0].injuries = []
+	ui.show_waypoint()
+	await frames(2)
 	await click("The Company")
 	ok(ui.camp is BagView and ui.camp.back_word == "Back to the camp", "the company's things are laid out (scripts/bag_view.gd)")
 	await click("Back to the camp")

@@ -81,7 +81,7 @@ func set_up(world: String, party: String) -> void:
 		h.subclass = String(ps[i]).get_slice("/", 1) if "/" in String(ps[i]) else ""
 		h.name = names[i]
 		h.deck = Data.HEROES[h.key].get("deck", []).duplicate()
-		h.injuries = ["broken_ribs"] if i == 1 else []
+		h.injuries = ["broken_ribs"] if i == 1 else (["broken_ribs", "festering"] if i == 0 and OS.get_environment("HURT") != "" else [])
 		h.gear = {"weapon": {"id": w[h.key], "runes": []} if w.has(h.key) else {}, "armor": {"id": ["a_brigandine", "a_pilgrim_robes", "a_shroud", "a_oilskin"][i], "runes": []}, "trinket1": {"id": ["t_rosary", "t_tooth_charm", "t_grave_moss", "t_salt_pouch"][i], "runes": []}, "trinket2": {}}
 		for s in h.gear:
 			if not h.gear[s].is_empty() and int(Run.C.gear[h.gear[s].id].sockets) > 1:
