@@ -265,7 +265,7 @@ func _calling(k: String, rp: Array) -> void:
 	var rk: Array = ranks.keys()
 	rk.sort()
 	var rtxt := "rank %d" % rk[0] if rk.size() == 1 else "ranks %d to %d" % [rk[0], rk[-1]]
-	_rich("[b]Health[/b] %d\n[b]Armour[/b] %d   [b]Grit[/b] %d\nFights from %s." % [int(hd.hp), int(hd.armor), int(hd.grit), rtxt], Vector2(x + 112, y + 44), Vector2(w - 114, 90), 18)
+	_rich("[b]Health[/b] %d\n[b]Armor[/b] %d   [b]Grit[/b] %d\nFights from %s." % [int(hd.hp), int(hd.armor), int(hd.grit), rtxt], Vector2(x + 112, y + 44), Vector2(w - 114, 90), 18)
 	_rich("[i]%s[/i]" % String(hd.blurb), Vector2(x + 2, y + 154), Vector2(w - 4, 78), 15, BROWN)
 	var kt := []
 	for cid in hd.get("kit", []):

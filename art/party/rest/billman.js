@@ -52,7 +52,7 @@ function lidDown(f, head, k = 0.55) { const hf = E.frame(ST.HC, 0.04, 96); f.bon
 const backPanel = (f, H, body, r) => { const q = [[251, 536], [321, 534], [380, 598], [297, 647], [278, 654], [259, 644], [225, 624]].map(R.where(body)); f.bone('pelvis'); R.clip(f, q, () => H.seat(body).put('pelvis', r.back)); };
 // ---- THE BILLMAN: on his feet, as a sentry rests: weight on the near leg, the other foot crossed behind on its toe, both hands folded round the haft, the chin sunk on them
 function billman() {
-  const f = new Fig(KB.base(1211)), r = RUN.billman, body = { at: ST.P, to: [250, 492], turn: 6 }, H = A.from(f, std('billman'), body), BP = R.where(body), nk = BP(ST.neck), head = { at: ST.neck, to: add(nk, [-6, 13]), turn: 26 };
+  const f = new Fig(KB.base(1211)), r = RUN.billman, body = { at: ST.P, to: [250, 492], turn: 6 }, H = A.from(f, std('billman'), body), BP = R.where(body), nk = BP(ST.neck), head = { at: ST.neck, to: add(nk, [-21, 25]), turn: 22 };
   const J = { P: [250, 492], W: BP([288.4, 509.5]), neck: nk, SN: BP(ST.SN), SF: BP(ST.SF), HN: BP(ST.HN), HF: BP(ST.HF), KN: [252, 632], AN: [266, 763], KF: [292, 634], AF: [196, 730] };
   const foot = [414, 777], a = 91, up = [Math.cos(a * Math.PI / 180), -Math.sin(a * Math.PI / 180)], B = y => add(foot, mul(up, (foot[1] - y) / -up[1])), bill = { at: onBill(0), to: foot, turn: 50 - a };
   const CF = B(352), CN = B(398), gF = Object.assign({ side: 'L' }, S.grip('L', -66, -a, { back: 180 })), gN = Object.assign({ side: 'R' }, S.grip('R', -20, -a, { back: 0 }));

@@ -2751,7 +2751,7 @@ func show_merchant() -> void:
 		_go("Leave", FOOT_R, Vector2(220, 56), func(): _done_node(""))
 	Run.save()
 
-const SLOT_WORD := {"weapon": "weapon", "armor": "armour", "trinket1": "trinket", "trinket2": "trinket", "trinket": "trinket"}
+const SLOT_WORD := {"weapon": "weapon", "armor": "armor", "trinket1": "trinket", "trinket2": "trinket", "trinket": "trinket"}
 
 ## A price written under the card as the merchant would chalk it: the gold coin and the sum over a short ruled line,
 ## red when the purse cannot cover it (2026-12-17: was a parchment plate).

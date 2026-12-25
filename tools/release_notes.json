@@ -1,0 +1,39 @@
+{
+ "_doc": "The notes of one big build, written by hand: tools/patch_notes.py uses them in place of the commits' lines for the build that follows 'after', and never again. Add lines here until the merge.",
+ "after": "cecc97f5b",
+ "groups": [
+  {
+   "name": "New",
+   "items": [
+    "Nine new weapons and four new relics, most of them made for the Pursuivant, the Billman and the Vessel.",
+    "The weapon a hero carries is drawn in that hero's hands in a fight.",
+    "The abbey's shops are tables now: the view leans in over the keeper's table, the goods lie on it, and you click the things themselves.",
+    "The merchant has a scene of his own. He carries his door on his back, and his wares lie on a cloth in front of him.",
+    "After a fight the view drops to the floor of the room, and the cards and finds lie there.",
+    "The camp is a blanket by the fire with the company round it. The company's gear lies on each hero's own blanket: put it on, take it off, or hand it from one hero to another.",
+    "What a ruler leaves behind goes on a low stone table in the church, with a place for all 45.",
+    "Fifteen maps, each on its own material with its own coast and creatures."
+   ]
+  },
+  {
+   "name": "Art",
+   "items": [
+    "Everything is sharp up to 4K.",
+    "All 290 foes, all 70 fight rooms, all 68 event pictures and all nine heroes with their 27 paths are drawn again.",
+    "Every one of the 1,057 cards has its finished picture.",
+    "Characters are lit by the room they stand in.",
+    "The abbey's yard, church, buildings, keepers and title screen are drawn again, and so are the icons for relics, gear, flasks, runes and effects."
+   ]
+  },
+  {
+   "name": "Gameplay and interface",
+   "items": [
+    "Health and stress are glass vials at each fighter's feet, with weaknesses and resistances always in sight under them.",
+    "Each hero's own skill is a thing lying on the ground under the hand: press it to use it.",
+    "Picking a church door leads through it in one movement, and the doors show the new rooms.",
+    "Buying, choosing and equipping answer with small movements and new coin sounds that grow with the price.",
+    "Some cards and foes have new names. Their effects are the same."
+   ]
+  }
+ ]
+}

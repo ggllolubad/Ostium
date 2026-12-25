@@ -227,7 +227,7 @@ func _guest() -> void:
 	_lbl(h.name, Vector2(tx, y + 2), Vector2(tw, 36), fs, UiStyle.font_bl, RUBRIC)
 	_lbl("%s, level %d" % [Data.HEROES[h.key].name, int(h.level)], Vector2(tx, y + 38), Vector2(tw, 24), 17, UiStyle.font_sc, INK)
 	_lbl("%d descent%s" % [int(h.get("descents", 0)), "" if int(h.get("descents", 0)) == 1 else "s"], Vector2(tx, y + 61), Vector2(tw, 22), 16, UiStyle.font_it, BROWN)
-	_lbl("Health %d · Armour %d" % [Run.max_hp(h), max(0, int(Data.HEROES[h.key].armor) + int(Run.stats(h).get("armor", 0)))], Vector2(tx, y + 84), Vector2(tw, 22), 16, UiStyle.font_sc, BROWN)
+	_lbl("Health %d · Armor %d" % [Run.max_hp(h), max(0, int(Data.HEROES[h.key].armor) + int(Run.stats(h).get("armor", 0)))], Vector2(tx, y + 84), Vector2(tw, 22), 16, UiStyle.font_sc, BROWN)
 	_lbl("Grit %d" % Run.grit(h), Vector2(tx, y + 105), Vector2(tw, 22), 16, UiStyle.font_sc, BROWN)
 	_rich("[i]Reason:[/i] [b]%s[/b]. %s [color=#5a4030]%s[/color]" % [h.reason, Abbey.A.reasons[h.reason].text, Abbey.reason_rule(h)], Vector2(x + 2, y + 152), Vector2(w - 4, 82), 19)
 	_lbl("Stress %d" % int(h.stress), Vector2(x + 2, y + 246), Vector2(96, 28), 19, UiStyle.font_sc, RUBRIC)

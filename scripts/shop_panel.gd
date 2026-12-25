@@ -53,7 +53,7 @@ const TITLES := {"guesthouse": ["The Hosteller", "The guest book"], "almonry": [
 	"scriptorium": ["Brother Lucan", "The Codex"], "chapter": ["Prior Aldric", "The charter"], "company": ["The company", "At the cross"]}
 ## The size on the shelf of one of each of the goods (cel_*.png, art/party/ink3d/panels/goods.py), whatever its density.
 const CEL := {"food": Vector2(112, 84), "light": Vector2(60, 120), "medicine": Vector2(70, 130), "tools": Vector2(150, 110)}
-const SLOT_NAMES := {"weapon": "Weapon", "armor": "Armour", "trinket1": "Trinket", "trinket2": "Trinket"}
+const SLOT_NAMES := {"weapon": "Weapon", "armor": "Armor", "trinket1": "Trinket", "trinket2": "Trinket"}
 const ROMAN := ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV"]
 
 func _ready() -> void:
@@ -462,7 +462,7 @@ func _slot(pos: Vector2, d: float, icon: String, cb: Callable, state := "", tip 
 		b.z_index = 0
 		b.create_tween().tween_property(b, "scale", Vector2.ONE, 0.16))
 	var word := tip.split(":")[0] if tip.contains(":") else ""
-	if icon == "" and word in ["Weapon", "Armour", "Trinket"]:
+	if icon == "" and word in ["Weapon", "Armor", "Trinket"]:
 		# an empty gear slot says what goes in it, faintly, like a chalk mark on the peg
 		var g := _lbl(word, Vector2(0, d * 0.34), Vector2(d, d * 0.32), int(d * 0.2), UiStyle.font_sc, Color(0.9, 0.82, 0.68, 0.62), HORIZONTAL_ALIGNMENT_CENTER, b)
 		g.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -710,7 +710,7 @@ func _hero_sheet(rp: Array, hgt: float) -> void:
 	_lbl("%s, level %d · %d descents" % [Data.HEROES[h.key].name, int(h.level), int(h.get("descents", 0))], Vector2(x + 180, y + 52), Vector2(rp[2] - 180, 24), 17, UiStyle.font_sc, INK)
 	_rich("[i]Reason:[/i] [b]%s[/b]. %s [color=#5a4030]%s[/color]" % [h.reason, Abbey.A.reasons[h.reason].text, Abbey.reason_rule(h)], Vector2(x + 180, y + 78), Vector2(rp[2] - 180, 64), 15)
 	var mh := Run.max_hp(h)
-	_lbl("Health %d · Armour %d · Grit %d" % [mh, max(0, int(Data.HEROES[h.key].armor) + int(Run.stats(h).get("armor", 0))), Run.grit(h)], Vector2(x + 180, y + 140), Vector2(rp[2] - 180, 22), 15, UiStyle.font_sc, BROWN)
+	_lbl("Health %d · Armor %d · Grit %d" % [mh, max(0, int(Data.HEROES[h.key].armor) + int(Run.stats(h).get("armor", 0))), Run.grit(h)], Vector2(x + 180, y + 140), Vector2(rp[2] - 180, 22), 15, UiStyle.font_sc, BROWN)
 	_lbl("Stress %d" % int(h.stress), Vector2(x + 180, y + 164), Vector2(100, 20), 15, UiStyle.font_sc, RUBRIC)
 	_bar(Vector2(x + 270, y + 170), rp[2] - 290, int(h.stress) / 200.0, Color("8a1a14"))
 	var notes := []
@@ -891,7 +891,7 @@ func _warden_sheet(rp: Array, h: Dictionary) -> void:
 	_lbl("%s · %s, level 1%s" % [String(h.name).split(" ")[0], Data.HEROES[h.key].name, (" · rank %s" % ROMAN[rank]) if rank >= 0 else ""], Vector2(x + 180, y + 52), Vector2(rp[2] - 180, 24), 17, UiStyle.font_sc, INK)
 	_lbl("Lent by the Prior for one descent. Carries the abbey's own plain deck and arms, and cannot be kept, levelled or rearmed.",
 		Vector2(x + 180, y + 80), Vector2(rp[2] - 190, 84), 15, UiStyle.font_it, BROWN)
-	_lbl("Health %d · Armour %d · Grit %d" % [Run.max_hp(h), max(0, int(Data.HEROES[h.key].armor) + int(Run.stats(h).get("armor", 0))), Run.grit(h)], Vector2(x + 180, y + 140), Vector2(rp[2] - 180, 22), 15, UiStyle.font_sc, BROWN)
+	_lbl("Health %d · Armor %d · Grit %d" % [Run.max_hp(h), max(0, int(Data.HEROES[h.key].armor) + int(Run.stats(h).get("armor", 0))), Run.grit(h)], Vector2(x + 180, y + 140), Vector2(rp[2] - 180, 22), 15, UiStyle.font_sc, BROWN)
 	_lbl("Yours to keep from this descent: every ostia, relic and find, and all progress toward locked cards.",
 		Vector2(x + 18, y + 204), Vector2(rp[2] - 36, 56), 16, UiStyle.font_rm, INK)
 	_lbl("Not kept: the wardens themselves, and anything they learn below.",
@@ -1701,7 +1701,7 @@ func _codex_bestiary() -> void:
 		return
 	_head(e.name, Vector2(rp[0], rp[1] - 4), rp[2], RUBRIC, 34)
 	_lbl("%s · %s · met %d, slain %d" % [Data.WORLDS[e.world].name, {"foe": "foe", "elite": "elite", "boss": "ruler"}.get(e.get("tier", "foe"), "foe"), int(fk[0]), int(fk[1])], Vector2(rp[0], rp[1] + 44), Vector2(rp[2], 24), 16, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
-	_lbl("Health %d · Armour %d%s" % [int(e.hp), int(e.armor), (" · Ward %d" % int(e.ward)) if int(e.get("ward", 0)) > 0 else ""], Vector2(rp[0], rp[1] + 76), Vector2(rp[2], 24), 19, UiStyle.font_sc, INK, HORIZONTAL_ALIGNMENT_CENTER)
+	_lbl("Health %d · Armor %d%s" % [int(e.hp), int(e.armor), (" · Ward %d" % int(e.ward)) if int(e.get("ward", 0)) > 0 else ""], Vector2(rp[0], rp[1] + 76), Vector2(rp[2], 24), 19, UiStyle.font_sc, INK, HORIZONTAL_ALIGNMENT_CENTER)
 	# Lucan's drawing of it, in sepia ink
 	# the living-ink drawing the fight shows, falling back to the older one where a foe has no living-ink rig
 	var fp := "res://assets/art/rigs_li/%s/full.webp" % k
@@ -2060,7 +2060,7 @@ func _calling_sheet(k: String, rp: Array) -> void:
 	for cid in hd.get("kit", []):
 		if Data.CARDS.has(cid):
 			kit.append("[b]%s[/b]: %s" % [Data.CARDS[cid].name, UiStyle.rules_links(String(Data.CARDS[cid].text))])
-	var info := "[b]Health[/b] %d   [b]Armour[/b] %d   [b]Grit[/b] %d\nFights from %s.\n[b]Kit[/b], always in hand: %s" % [int(hd.hp), int(hd.armor), int(hd.grit), rtxt, ", ".join(kit) if not kit.is_empty() else "none"]
+	var info := "[b]Health[/b] %d   [b]Armor[/b] %d   [b]Grit[/b] %d\nFights from %s.\n[b]Kit[/b], always in hand: %s" % [int(hd.hp), int(hd.armor), int(hd.grit), rtxt, ", ".join(kit) if not kit.is_empty() else "none"]
 	_rich(info, Vector2(x + 144, y + 104), Vector2(tw - 134, 130), 15)
 	# the three paths and their riders
 	var pl := []

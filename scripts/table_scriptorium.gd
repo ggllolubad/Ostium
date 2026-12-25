@@ -333,7 +333,7 @@ func _page_bestiary() -> void:
 		var x: float = r[0] + 256
 		var w: float = r[2] - 256
 		var y: float = r[1] + 78
-		var facts := [["Health", int(e.hp)], ["Armour", int(e.armor)]]
+		var facts := [["Health", int(e.hp)], ["Armor", int(e.armor)]]
 		if int(e.get("ward", 0)) > 0:
 			facts.append(["Ward", int(e.ward)])
 		var fx := x

@@ -107,6 +107,22 @@ def section_of(files):
     return max(counts, key=lambda k: (counts[k], -order.index(k)))
 
 
+def written(prev):
+    """The notes written by hand for a big merge (tools/release_notes.json, 2026-12-25), or None.
+
+    A merge of a long-lived branch brings more commits than anybody reads, or than this script looks at. The file names
+    the build it follows ("after"); once a newer build is out it no longer matches, and the commits speak again."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "release_notes.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        return None
+    if not prev or not d.get("after") or not prev.startswith(d["after"]):
+        return None
+    return {g["name"]: list(g["items"]) for g in d["groups"]}
+
+
 def lines_of(message):
     trailers = [m.strip() for m in re.findall(r"^Patch-Note:\s*(.+)$", message, re.M)]
     if trailers:
@@ -143,6 +159,10 @@ def main(out_json, out_md):
             if ln not in groups.setdefault(sec, []):
                 groups[sec].append(ln)
     order = [s[0] for s in SECTIONS]
+    own = written(prev)
+    if own:
+        groups, skipped = own, 0
+        order = list(own)
     build = {
         "commit": SHA,
         "built": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -169,8 +189,7 @@ def nice_date(iso):
 
 def markdown(builds):
     out = ["Download **Ostium.exe** below and run it (Ostium_playtest.zip has the same exe, for browsers that block "
-           ".exe downloads). Saves and settings carry over between builds. Debug mode: the 'Debug: unlock all' "
-           "button on the doors screen.", "", "# Patch notes", ""]
+           ".exe downloads). Saves and settings carry over between builds.", "", "# Patch notes", ""]
     for i, b in enumerate(builds):
         out.append("## %s%s" % (nice_date(b["built"]), "  (this build)" if i == 0 else ""))
         out.append("<sub>%s</sub>" % b["commit"][:8])
