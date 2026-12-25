@@ -551,3 +551,5 @@ guest_soldier	character	B+	1	no lap, body cut off at the bench
 guest_woman	character	A-	1	soldier's beard touches her
 guest_pilgrim	character	A-	1	-
 guest_sleeper	character	B+	1	no lap, body cut off at the bench
+motion_gatebreaker_overhand	motion	B+	1	back to rest in eight frames, no stop at the hit
+weapons_all_18_sheet	character (weapon)	A-	3	-
