@@ -85,6 +85,22 @@ def main():
             if os.path.isdir(os.path.join(top, d)) and d != KEEP_BUILDING:
                 pats.append(f"{top}/{d}/*")
 
+    # the big art pass (2026-12-25): every other world's map, camp, floor after a fight, events and trophies; the demo has one ruler
+    for w in gone_worlds:
+        for q in (f"assets/art/map/worlds/{w}*", f"assets/art/map/worlds/back_{w}*", f"assets/art/map/land/{w}*", f"assets/art/camp/{w}_*",
+                  f"assets/art/spoils/{w}_*", f"assets/art/hub/tables/church/near_{w}*"):
+            if any(f.startswith(os.path.basename(q)[:-1]) for f in os.listdir(os.path.dirname(q))):
+                pats.append(q)
+    for e in json.load(open("data/run.json"))["events"]:
+        if e.get("world") in gone_worlds:
+            pats.append(f"assets/art/events/{e['id']}.*")
+    for k in gone_foes:
+        for d, q in (("assets/art/hub/tables/church/turn", k), ("assets/art/spoils/things", "rx_" + k)):
+            if os.path.exists(f"{d}/{q}.webp"):
+                pats.append(f"{d}/{q}.*")
+                if os.path.exists(f"{d}/{q}_s.webp"):
+                    pats.append(f"{d}/{q}_s.*")
+
     left_out = 0
     for p in pats:
         base = p[:-2] if p.endswith("/*") else None
@@ -104,7 +120,11 @@ def main():
 
 
 # throwaway checkouts only (see the docstring): the paintings and sound effects packed smaller for the browser
-WEB_TEXTURES = {"assets/art/cards": 0.8, "assets/art/hub": 0.85, "assets/art/rooms": 0.85}
+WEB_TEXTURES = {"assets/art/cards": 0.78, "assets/art/hub/tables": 0.75, "assets/art/hub": 0.85, "assets/art/rooms": 0.85,
+                # since the 4K pass (2026-12-25) the rest is stored without loss too, and is most of the pack
+                "assets/art/spoils": 0.78, "assets/art/icons": 0.8, "assets/art/map": 0.8, "assets/art/camp": 0.78, "assets/art/merchant": 0.78,
+                "assets/art/ui": 0.85, "assets/art/events": 0.78, "assets/art/rigs_li": 0.82}
+KEEP_EXACT = ("mask", "depth", "occ", "norm")   # pictures that are read as numbers: never packed with loss
 # no size limit on the abbey: the church still and the yard panorama are placed by their pixel sizes (door shadows, the
 # view). The combat rooms are stored for 4K (tools/art/rooms_render.py): the browser gets them at the size it had before,
 # and the figures, drawn at the size their data gives, may shrink the same way.
@@ -121,6 +141,8 @@ def web_assets():
             t = open(p).read()
             old = t
             if 'importer="texture"' in t:
+                if any(w in f for w in KEEP_EXACT):
+                    continue
                 top = next((d for d in WEB_TEXTURES if root == d or root.startswith(d + "/")), None)
                 if top is None:
                     continue
