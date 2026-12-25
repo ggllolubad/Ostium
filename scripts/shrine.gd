@@ -26,8 +26,8 @@ var lifted := ""               # a ruler whose thing is in the hand: only its ta
 var _m: Array = []             # their materials
 var _t := 0.0
 
-## The switch: off until the table has been reviewed. On for one's own look: "stone_table": true in settings.json, or `-- --stone-table` on the command line.
-const ON := false
+## The switch: on since Cole's word (2026-12-24, 19:05). While it is off, on for one's own look: "stone_table": true in settings.json, or `-- --stone-table` on the command line.
+const ON := true
 static func on() -> bool:
 	return exists() and (ON or bool(UiStyle.settings.get("stone_table", false)) or OS.get_cmdline_user_args().has("--stone-table"))
 

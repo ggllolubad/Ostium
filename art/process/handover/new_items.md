@@ -8,7 +8,7 @@
 | Splintered Pavise | Uncommon, Pursuivant | The Pursuivant gains 3 Block each time the bow is Spanned |
 
 ## Cole must know
-1. **Ward does nothing for the Vessel.** Courses settle on its skin and Ward is never asked, so the 1 Ward of the Chrism Jar and the 2 of the Empty Monstrance are empty words (true of every Ward it gets). Built as approved. Suggestion: 4 and 6 Block instead (data/run.json `stats` and `text`).
+1. **Ward does nothing for the Vessel.** Courses settle on its skin and Ward is never asked, so the 1 Ward of the Chrism Jar and the 2 of the Empty Monstrance are empty words (true of every Ward it gets). **Done, 19:10, with Cole's yes: 4 and 6 Block instead.** Other Ward the Vessel gets (armour, runes, relics) still does nothing.
 2. An Arbalester of level 4 begins Spanned anyway, so all three bows give him only their Might (and the rare one its Pierce), until his mastery lets the bow hold two.
 3. 27 weapons instead of 18 in the same draw: a found weapon fits the company less often than before.
 4. Found missing, larger, not made: the Vessel's three paths have no passives at levels 4, 7, 10 ("no passive"); Billman and Pursuivant have no card sounds of their own (they play the common one) and no voice entry.

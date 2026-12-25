@@ -10,9 +10,9 @@ Proposed to him, and he said (23:26): "Yeah, that sounds like a good idea. We ca
 **First step: mockups and questions, he picks** (his rule for every new screen). Open: how large the niches can be beside the fifteen doors; how the thing turns (24 pictures round from `tools/art/items3d/shoot.py`, or a light live model: see things_3d notes); what
 old saves get (`scripts/run.gd` pays for `s.slain`; `scripts/abbey.gd` line 587 on keeps a Codex level per foe: 2 = slain, so earlier kills are known, without date and company).
 
-## BUILT, SWITCHED OFF (2026-12-24, 18:55): start here
+## BUILT, SWITCHED ON (2026-12-24, 19:20; Cole on the real picture, 19:05: "stone table looks good, can go on"): start here
 Cole on the third round, 15:40: "i think it looks good as now as it clearly too large to be read as an altar. we can add one later to make a clear difference but this is good for now".
-**Everything is in the game and on sharp-4k; the old church screen stays live until the switch is on. The separate reviewer has NOT seen the built version yet, and the full gate has not run on GitHub.**
+**Everything is in the game and on sharp-4k; the switch is on (`const ON` in scripts/shrine.gd). The separate reviewer has NOT seen the built version yet, and the full gate has not run on GitHub.**
 - **Look at it:** `"stone_table": true` in settings.json, or `-- --stone-table` on the command line. **Switch on for all:** `const ON := true` in `scripts/shrine.gd`; then `run_ui.gd` `_show_hub_sheet` (the old screen) and `assets/art/hub/rooms/church` can go.
 - **Files:** `scripts/trophies.gd` (the record, counting, tags, `feats()` and `on_feat` for Steam: "world_<key>" and "all"; no Steam code), `shrine.gd` (what lies there, the switch), `shrine_view.gd` (leaning in, near, in the hand), `run_ui.gd` (`show_hub`, `_stone_table`, `_door_leaf`), `abbey.gd` (one line in `record_fight`), `shaders/shrine*.gdshader`, pictures `assets/art/hub/tables/church` (96 MB, half of it the 45 things from 24 sides) and `assets/art/hub/rooms/church_table`.
 - **The record runs from now on, switch or not:** `meta.trophies = {ruler: {by: [names], on: "2026-12-24"}}`; older kills from the Codex, tag "in the first days". In co-op the shared abbey and the guest's own save both get it.

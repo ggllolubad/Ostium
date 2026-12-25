@@ -21,9 +21,9 @@ Unfinished things of the work tree, the team's notes, reviews, small scripts and
 ## Next, in this order
 | What | Note | State |
 |---|---|---|
-| **1. Full test gate** | `team/render 'look gate evening'` ordered 18:55; read `art/process/shots/gate/evening.log` after fetch.py | not one full gate has been read since the camp grounds, the seats, the new items and the stone table went in. Gate `items` failed only in "everybody sits on the floor" (mire_drown), said to be mended since |
-| **2. Stone table of trophies** | trophies.md, "BUILT, SWITCHED OFF" | complete, tests pass, switched off. Left: dust in nine near views (2 minutes each), pictures on Vulkan and 21:9, reviewer, gate, show Cole, then `const ON := true` in scripts/shrine.gd. Rulers slain are recorded already |
-| **3. New items** | new_items.md | live. Look again: Empty Monstrance (it hovered), Long Bill. **Cole's word needed:** Ward does nothing for the Vessel, so Chrism Jar and Monstrance need another gift (4 and 6 Block?) |
+| **1. Full test gate** | `look gate evening` (18:55, before the table went on) and `look gate night` (19:20, with it): read `art/process/shots/gate/night.log` after fetch.py | not one full gate has been read since the camp grounds, the seats, the new items and the stone table went in. Gate `items` failed only in "everybody sits on the floor" (mire_drown), said to be mended since |
+| **2. Stone table of trophies** | trophies.md, "BUILT, SWITCHED ON" | live since 19:20 on Cole's word. Left: dust in nine near views (2 minutes each), pictures on Vulkan and 21:9, the separate reviewer, gate |
+| **3. New items** | new_items.md | live; Chrism Jar 4 Block, Monstrance 6 Block (Cole, 19:05). Reviewer looks again at the Empty Monstrance (it hovered) and the Long Bill |
 | 4. Small art | | snow_house_builder's ice hole reads as an eye; last_prize's pike crosses a hand; capstan fiddler bows left-handed; the company's things are dark on the Smithy's leather; standing Billman and Prismatic in the inventory not reviewed |
 | 5. Found missing | new_items.md | the Vessel's three paths have no passives; Billman and Pursuivant have no card sounds of their own |
 | 6. Before release | | blind review of all new screens, asking FIRST: head on a neck, hands and seats carried with a shadow, things standing on something, order of depth; whole gate; both renderers; then store pictures, cover, GIF, banner, devlog, on Cole's word only. Never checked: a real graphics card, real Windows and Mac, a gamepad in hand |
