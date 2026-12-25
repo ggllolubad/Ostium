@@ -6,4 +6,4 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd shv_church python3 art/abbey_mock/ink3/shrine.py church 2
+look gate rooms1c
