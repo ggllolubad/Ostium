@@ -107,7 +107,7 @@ def main():
                 if os.path.exists(f"{d}/{q}_s.webp"):
                     pats.append(f"{d}/{q}_s.*")
 
-    pats.append("assets/art/ui/panels/*.webp")   # the old painted shop sheets: no script shows them
+    pats.append("assets/art/ui/panels/*.webp")   # the shops' painted sheets (scripts/shop_panel.gd): the shops are shut
     # the shops are shut, so their keepers' figures for the inside of a room are never seen (the small ones in the yard stay)
     for k in SHOPKEEPERS:
         pats += [f"assets/art/rigs_li/{d}/*" for d in sorted(os.listdir("assets/art/rigs_li")) if d.startswith(f"ky_{k}_")]
