@@ -244,7 +244,7 @@ func _do_guesthouse() -> void:
 	var n: int = d.roster.size()
 	ok(count("bed:") == Abbey.beds() and words().contains("Beds taken: %d of %d" % [n, Abbey.beds()]), "a hook to every bed, %d of them with a name" % n)
 	ok(count("letter:") == 3 and count("price:") == 3 and words().contains(d.recruits[0].hero.name), "three letters, each with its price")
-	ok(count("gear:") == 2 and words().contains("no armour") and words().contains("No wounds that show"), "the chosen guest's gear lies on the cloth, the rest is said to be missing")
+	ok(count("gear:") == 2 and words().contains("no armor") and words().contains("No wounds that show"), "the chosen guest's gear lies on the cloth, the rest is said to be missing")
 	var o := int(d.ostia)
 	var who: Dictionary = d.recruits[1].hero
 	var stay: Vector2 = P.pieces.filter(func(p): return p.key == "letter:2")[0].spot

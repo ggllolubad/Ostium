@@ -136,10 +136,10 @@ def main():
 
 
 # throwaway checkouts only (see the docstring): the paintings and sound effects packed smaller for the browser
-WEB_TEXTURES = {"assets/art/cards": 0.7, "assets/art/hub/tables": 0.7, "assets/art/hub": 0.8, "assets/art/rooms": 0.85,
+WEB_TEXTURES = {"assets/art/cards": 0.7, "assets/art/hub/tables": 0.62, "assets/art/hub": 0.8, "assets/art/rooms": 0.85,
                 # since the 4K pass (2026-12-25) the rest is stored without loss too, and is most of the pack
-                "assets/art/spoils": 0.7, "assets/art/icons": 0.72, "assets/art/map": 0.75, "assets/art/camp": 0.7, "assets/art/merchant": 0.7,
-                "assets/art/ui": 0.8, "assets/art/events": 0.72, "assets/art/rigs_li": 0.78}
+                "assets/art/spoils": 0.7, "assets/art/icons": 0.72, "assets/art/map": 0.75, "assets/art/camp": 0.7, "assets/art/merchant": 0.62,
+                "assets/art/ui": 0.8, "assets/art/events": 0.72, "assets/art/rigs_li": 0.72}
 KEEP_EXACT = ("mask", "depth", "occ", "norm")   # pictures that are read as numbers: never packed with loss
 # no size limit on the abbey: the church still and the yard panorama are placed by their pixel sizes (door shadows, the
 # view). The combat rooms are stored for 4K (tools/art/rooms_render.py): the browser gets them at the size it had before,
