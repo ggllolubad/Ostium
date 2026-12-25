@@ -1,34 +1,39 @@
-# The weapon a hero was given, in the fist, in every fight (trial with the Bulwark, 2026-12-24)
-Cole: "every combat he is holding that hammer and it looks just the same level of quality and integration as his native mace? i think that is awesome". Armour is not drawn on the body (agreed). **State: built, switched off, waits for his answer.** Reviewer 12:13: Rusted Mace, Templar's Hammer, Gatebreaker all A-.
-Pictures: `pics/weap_1_four_in_a_row.jpg`, `weap_2_nine_fights.jpg` (dark ossuary, bright tundra, warm foundry), `weap_3_blow.jpg`, `weap_3_blow.mp4` (Gatebreaker, overhand), `weap_4_paths.jpg`, `weap_5_close.jpg`.
+# The weapon a hero was given, in their hands, in every fight (2026-12-24)
+Cole: "yes do weapons for all. slow the speed like you suggest." **State: all 18 built, reviewer A- on each (12:13, 15:08), switched on for everyone; release gate and two-player test passed with them on.** The nine for Billman, Pursuivant and Vessel: see their own part below. Armour is not drawn on the body (agreed).
+Pictures: `pics/weap_all_18.jpg` (every hero with their three), `weap_six_fights.jpg`, `weap_paths_<hero>.jpg`, `weap_3_blow.mp4` and `.jpg` (the slow Gatebreaker), `weap_4_paths.jpg` (Bulwark's paths), `weap_1_four_in_a_row.jpg`, `weap_2_nine_fights.jpg`, `weap_5_close.jpg` (the trial).
+
+## Who shows them
+Bulwark and his 3 paths · Duelist, Bladedancer · Elementalist, Accumulator, Prismatic · Alchemist and 3 paths · Oracle and 3 paths · Hexweaver, Pactbound. 13 paths in all.
+Keep their own: Executioner, Bloodletter, Catalyst, Doomsayer, Mirrorhex. Billman, Pursuivant and Vessel: base and all three paths, 12 figures.
+- Elementalist: a fist in place of the open hand; the book hangs shut at his belt. Prismatic: his staff is put away, its light sits in the new head.
+- Alchemist: held by the neck; what he throws is a mouthful of it ("gob"), the vessel stays in his fist.
+- Oracle: dice in an open hand, lens in her fist, astrolabe on its ring; her hourglass goes to the rope belt. Her three paths have that hand full: the thing hangs from it by a cord.
+- Hexweaver: poppet and skull in the near hand (the skull in an open one), the nail in the far fist; the other hand keeps its own thing.
 
 ## How it works
-- Drawing: `art/party/worlds/weapons_bulwark.js`, one figure a weapon, one layer on the bone `mace`, on his canvas. u along the haft, v the striking side (goes first when the arm comes down), w to us; `P` tips it so that three sides of a head show. Same engine, inks and hatching as `dirAC.js` (not touched).
-- `python3 tools/art/held_weapons.py [weapon]` (NODE_PATH set; about 40 s each here): the two renders every figure gets, colour and light map, into `assets/art/held/<id>.webp`, `<id>_s.webp`, place in `data/held_weapons.json` (rig px, which rigs, which bone, under which layer). There are no joint rims: `joint_rims.py` makes them for limbs only, the native mace has none either.
-- Game: `scripts/held_weapon.gd` (which weapon: read from the run's gear by the unit's `run_index`, when the figure is made), `BoneRig.hold()` (the native layer keeps its name and gets another picture, corner and z), one line in `UiUnit._setup_bone`. Nothing is written to the fight's state, the save or co-op.
-- **The switch:** `"held_weapons": true` in the settings file (`UiStyle.settings`); absent means off. Not in the settings sheet. To give it to everyone: let `HeldWeapon.on()` return true, and add the pictures to `FightLoad.for_fight` (today they load when the figure is made).
-- The haft runs under the forearm and hand layers: it goes through the palm, on the far side of a right hand seen from its back.
-- Test: `tests/held_weapon_shot.gd` (poses, film, fight, blow; its head says how). Use `--fixed-fps 60` for films.
+- Drawing: `art/party/worlds/weapons_<calling>.js`, tools in `kit_held.js` (the Bulwark's three keep their own copy). A part is a name given with `f.bone()`; the module's `held` table says where each part goes in each rig. The head of `tools/art/held_weapons.py` explains every word of it.
+- `python3 tools/art/held_weapons.py [weapon ...]` (NODE_PATH set, seconds each) writes `assets/art/held/*.webp` with light maps and `data/held_weapons.json`. If a hero's rig is redrawn (layer names, hands, wrists), run it again and look.
+- Game: `scripts/held_weapon.gd` (which weapon: read from the run's gear when the figure is made), `BoneRig.hold`, `UiUnit._setup_bone`, `FightLoad.for_fight` (pictures), `MotionPlayer.stand_in` (other clips) and bones with a "dyn" of their own. Nothing is written to the fight's state, the save or co-op.
+- **Off switch:** `"held_weapons": false` in the settings file. Not in the settings sheet.
+- Tests: `tests/held_weapon_test.gd` (in the release gate), `tests/held_weapon_shot.gd` (pictures; its head says how).
 
-## Motions, looked at with each weapon (nine clips, base and three paths)
-- Fit as they are: Rusted Mace and Templar's Hammer in all; in the blow the hammer's face and the ram go first, pick and block behind.
-- Gatebreaker is too heavy for two of them. `overhead` and `wide_swing` fall in 0.14 s: play them at 0.82 speed (what rulers use, `mp.speed`) and hold the top 0.1 s longer. `taunt` beats twice, 0.1 s a beat: once is enough. `rally` pumps it over his head twice: once. Not changed: his decision first.
-- Death: head and spike end up to 25 rig px under the line of his feet, as far as the door's corner does. It is the motion, the native mace does nearly the same.
-- `wide_swing`, drawn back: the ram's muzzle passes in front of the helm's edge for a moment. No other weapon touches the head.
-- A front foe that leans far in (Pearl Diver, Sledge Hauler) already touches the native mace's place at rest; the hammers reach some 10 px further.
+## The Gatebreaker's weight
+`overhead_heavy`, `wide_swing_heavy`, `rally_heavy`, `taunt_heavy` in `data/motions/hero_bulwark.json`; the weapon's "swap" plays them. A blow takes 1.43 s instead of 1.0, the hit comes about 0.2 s later, effects and damage with it. It stops on the foe, falls, is dragged back; the effect is `Vfx.crush` (dust, sparks), not a blade's cut; the sound of the swing waits as long ("late").
 
-## Found on the way and mended: swings were cut off in a box
-In real fights every weapon that left the figure's resting outline by more than 32 px was cropped, his own mace too (a Control reports its own size to the renderer, the body's CanvasGroup draws only inside that). `BoneRig._draw` now lets the renderer measure what is drawn. It touches every fighter. Seen in the game with the Bulwark, in OpenGL and Vulkan (Forward+); no other figure was looked at. Two-player test, motion_test and fight_load_test pass (switch off).
-It shows a second thing that the crop had hidden: heroes are drawn behind foes, so at the moment a blow lands the weapon's head is behind the foe it hits (seen in the film; his own mace too). Open: draw the one who strikes in front for the length of the blow (`field.move_child` in main.gd). Not done.
-The film plays the motion alone (`mp.play`): no card, no damage, no effects.
+## In front of the foe
+Heroes are drawn behind foes, so the head of a weapon vanished behind the one it struck. `main.gd _strike_in_front`: from the top of a melee or piercing blow until the arm is back the hero who strikes is drawn last, then the line is as it was.
 
-## What the other fifteen would take (counted from the figures at rest, not tried)
-Fifteen drawings of one layer each, and three hands.
-| Hero | Weapons | Fits as it is | Needs a hand | Path that keeps its own |
-|---|---|---|---|---|
-| Duelist | 3 blades | base, Bladedancer (rapier hand) | | Executioner (two hands on a great sword), Bloodletter (saw and lancet) |
-| Elementalist | 3 staffs | Prismatic (his staff's place) | base and Accumulator: a closed far hand in place of the open book (1) | Catalyst (bare hands are what he is) |
-| Alchemist | 3 glasses | base, Apothecary, Plaguewright, Transmuter (flask's place) | | |
-| Oracle | dice, lens, astrolabe | lens and astrolabe: all four (hourglass's place) | dice: a cupped hand (1) | |
-| Hexweaver | poppet, nail, skull | poppet and nail: base, Pactbound | skull: a hand under it (1) | Doomsayer (bell and staff), Mirrorhex (mirror and buckler) |
-So of the 18 paths of these six callings 13 can show it and 5 keep their own. Elementalist: the book is lost while a staff is held, and motions that turn pages must be looked at. Vessel, Billman and Pursuivant have no weapons in data/run.json.
+## Found on the way
+- Swings were cut off in a box (all fighters, since the CanvasGroup): mended in `BoneRig._draw`. **Looked through:** the 22 strips in shots/strips show nothing wrong, but strips are drawn without that group, so they cannot show this change alone. The hung foes were looked at in real fights (foundry_boss, hive_spires, hive_comb): chain and threads run up out of the picture, as they should.
+- A crash (signal 11) in the Alchemist's throw, on GitHub only, when a test rebuilt the whole game four or five times in one process: 1 of 3 runs with the weapons, 1 of 2 without. 40 throws in ONE fight, twice with the Brass Alembic and twice with his own flask: 0 of 4. So not from the weapons, and not seen in a fight as players have it. Cause not found.
+
+## The nine for Billman, Pursuivant and Vessel
+Shapes from helper `items` (tools/art/items3d/callings.py), so table and hand show the same thing. Files: `weapons_billman.js`, `weapons_pursuivant.js`, `weapons_vessel.js`. Reviewer: A- on all nine (18:00) and on the bow's two motions (18:11). Pictures: `pics/weap_new_nine.jpg`, `weap_new_nine_fights.jpg`, `weap_paths_{billman,pursuivant,vessel}.jpg`, `weap_bow.mp4`.
+- **Billman:** only the bill's own layer changes; the haft slides through both hands as his own does. Long Bill's cloth ends and Gate Hook's ring hang on a bone of their own.
+- **Pursuivant:** prod and string are drawn three times (loose, half, drawn), bolt and spanning strap by themselves. The module's `bow` table says what a clip does: "shot" lets the string go at the impact (and spans it first if it was loose), "span" hooks on the strap, pulls, puts the string on the nut, then a bolt. He spans it with `span_stirrup` ("swap"): forward shoe in the stirrup, which is drawn in two halves (`loop_far` lies behind the shoe), the bow held still while his back straightens; the keys were solved so that the hand stays on one spot (if his rig changes, solve again). His own bow still uses `span`, foot beside the stirrup; the same clip would serve it. Layers with `when` are drawn while `BoneRig.showing` holds that word. While a round is planned the bow stands as the Spanned badge says (`string_rests`, from `UiUnit.refresh`). It only looks: no rule asks it. His OWN bow is one picture and stays spanned always, as before.
+- **Vessel:** in the far hand; the near one, with the inks' stacks on it, stays open. `upright`: that hand never leans more than 9 degrees, whatever the arm does, so nothing is spilt. `rest`: an arm turned for good: the Whole reaches out past the chains of the scales, and the monstrance is held lower so that its rays keep off the face.
+- Hands of the Vessel's own colours are in weapons_vessel.js (`grab`, `digit`).
+
+## Resting figures (camp, round the fire): not touched, what it would take
+Of the 19 figures that show a given weapon, 8 rest with their own in hand: Bulwark, Last Bastion, Duelist, Bladedancer, Prismatic, Transmuter, Oracle, Chronomancer. 4 have it lying or leaning by them: Ironwarden, Thornguard, Hexweaver, Pactbound. The other 7 show none.
+Each pose holds it at another angle, so: 12 figures x 3 weapons = 36 layers, no new hands except for the Prismatic (two on one staff) and the Oracle's dice. Advice: leave them. In the inventory and at the camp the given weapon lies on their cloth before them.
