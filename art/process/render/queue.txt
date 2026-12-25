@@ -6,15 +6,14 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd nx_hedge_bill env FRAMES=40 HELD="fight w_hedge_bill - mire_bog foundry_floor ossuary silence_tundra garden_walk hive_comb coast_cliffs pyre_nave sky_choir" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nx_hedge_bill 1920x1200
-cmd nx_long_bill env FRAMES=40 HELD="fight w_long_bill - mire_bog foundry_floor ossuary silence_tundra garden_walk hive_comb coast_cliffs pyre_nave sky_choir" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nx_long_bill 1920x1200
-cmd nx_gate_hook env FRAMES=40 HELD="fight w_gate_hook - mire_bog foundry_floor ossuary silence_tundra garden_walk hive_comb coast_cliffs pyre_nave sky_choir" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nx_gate_hook 1920x1200
-cmd nx_worm_eaten_arbalest env FRAMES=40 HELD="fight w_worm_eaten_arbalest - mire_bog foundry_floor ossuary silence_tundra garden_walk hive_comb coast_cliffs pyre_nave sky_choir" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nx_worm_eaten_arbalest 1920x1200
-cmd nx_horn_bow env FRAMES=40 HELD="fight w_horn_bow - mire_bog foundry_floor ossuary silence_tundra garden_walk hive_comb coast_cliffs pyre_nave sky_choir" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nx_horn_bow 1920x1200
-cmd nx_witch_finders_bow env FRAMES=40 HELD="fight w_witch_finders_bow - mire_bog foundry_floor ossuary silence_tundra garden_walk hive_comb coast_cliffs pyre_nave sky_choir" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nx_witch_finders_bow 1920x1200
-cmd nx_tin_ewer env FRAMES=40 HELD="fight w_tin_ewer - mire_bog foundry_floor ossuary silence_tundra garden_walk hive_comb coast_cliffs pyre_nave sky_choir" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nx_tin_ewer 1920x1200
-cmd nx_chrism_jar env FRAMES=40 HELD="fight w_chrism_jar - mire_bog foundry_floor ossuary silence_tundra garden_walk hive_comb coast_cliffs pyre_nave sky_choir" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nx_chrism_jar 1920x1200
-cmd nx_empty_monstrance env FRAMES=40 HELD="fight w_empty_monstrance - mire_bog foundry_floor ossuary silence_tundra garden_walk hive_comb coast_cliffs pyre_nave sky_choir" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nx_empty_monstrance 1920x1200
-cmd nx_vk env FRAMES=40 HELD="fight w_horn_bow - garden_walk;fight w_empty_monstrance - sky_choir;fight w_long_bill - ossuary" bash art/process/render/film.sh stills tests/held_weapon_shot.gd nx_vk 1920x1200:vulkan
-look gate weapons2
-cmd weapcoop3 bash art/process/render/coop.sh weapcoop3
+cmd r5_inf_still python3 art/abbey_mock/ink3/table_infirmarium.py still
+cmd r5_inf_room python3 art/abbey_mock/ink3/table_infirmarium.py room
+cmd r5_inf_flow python3 art/abbey_mock/ink3/table_infirmarium.py flow
+cmd r5_inf_move_1_8 python3 art/abbey_mock/ink3/table_infirmarium.py move 1 8
+cmd r5_inf_move_9_16 python3 art/abbey_mock/ink3/table_infirmarium.py move 9 16
+cmd r5_inf_move_17_24 python3 art/abbey_mock/ink3/table_infirmarium.py move 17 24
+cmd r5_alm_still python3 art/abbey_mock/ink3/table_almonry.py still
+cmd r5_alm_room python3 art/abbey_mock/ink3/table_almonry.py room
+cmd r5_alm_move_1_8 python3 art/abbey_mock/ink3/table_almonry.py move 1 8
+cmd r5_alm_move_9_16 python3 art/abbey_mock/ink3/table_almonry.py move 9 16
+cmd r5_alm_move_17_24 python3 art/abbey_mock/ink3/table_almonry.py move 17 24
