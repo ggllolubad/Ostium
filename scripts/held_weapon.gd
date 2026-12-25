@@ -2,7 +2,7 @@ class_name HeldWeapon
 extends RefCounted
 ## The weapon a hero was given, seen in their hands in a fight (Cole, 2026-12-24; tools/art/held_weapons.py draws them and writes the table).
 ## It only looks: which weapon it is is read from the run's own gear when the figure is made. Nothing of it is written into the fight's state, the save or
-## what co-op players send each other, and no rule knows of it. Vessel, Billman and Pursuivant have no weapons; five paths keep their own thing in hand.
+## what co-op players send each other, and no rule knows of it. Five paths keep their own thing in hand.
 ## "held_weapons": false in the settings file shows every hero with what they were drawn with.
 
 const FILE := "res://data/held_weapons.json"
@@ -32,6 +32,8 @@ static func entry(id: String, rig_key: String) -> Dictionary:
 	for p in e.put + ([e.thrown] if e.has("thrown") else []):
 		p.file = ART + String(p.file)
 	e.swap = w.get("swap", {})
+	e.bow = w.get("bow", {})
+	e.upright = w.get("upright", {})
 	return e
 
 ## Its pictures, for the fight's loading (FightLoad).

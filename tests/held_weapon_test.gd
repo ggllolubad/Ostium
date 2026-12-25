@@ -1,7 +1,7 @@
 extends SceneTree
 # The weapon a hero was given, in their hands in a fight (scripts/held_weapon.gd): every weapon of data/run.json is drawn for its calling and every path of it
 # but the five that keep their own thing; every part has its picture, its light map and its bone; the clips a heavy one plays exist, and hit when their effects
-# are told they do; switched off, nothing changes; the fight's state and the run know nothing of it; the one who strikes is drawn last, then the line is as it was.
+# are told they do; a given bow is loosed, spanned and shot as its clips say, what a Vessel carries stays upright; switched off, nothing changes; the fight's state and the run know nothing of it; the one who strikes is drawn last, then the line is as it was.
 const KEEP := ["duelist__executioner", "duelist__bloodletter", "elementalist__catalyst", "hexweaver__doomsayer", "hexweaver__mirrorhex"]
 var fails := 0
 func ok(c: bool, t: String) -> void:
@@ -16,6 +16,11 @@ func _initialize() -> void:
 	var gear: Dictionary = Data._load_json("res://data/run.json").gear
 	var n := 0
 	var bad := []
+	for id in T:
+		if not gear.has(id):
+			print("     drawn, but not in data/run.json yet: ", id)
+			for key in T[id].rigs:
+				bad += _figure(id, String(key))
 	for id in gear:
 		if String(gear[id].slot) != "weapon":
 			continue
@@ -32,12 +37,64 @@ func _initialize() -> void:
 			bad.append([id, want, have])
 		for key in have:
 			bad += _figure(id, String(key))
-	ok(n == 18 and bad.is_empty(), "%d weapons, each drawn whole for every figure that shows it %s" % [n, bad])
+	ok(n >= 18 and T.size() == 27 and bad.is_empty(), "%d weapons, each drawn whole for every figure that shows it %s" % [n, bad])
 	ok(KEEP.all(func(k): return gear.keys().all(func(id): return HeldWeapon.entry(id, k).is_empty())), "five paths keep their own thing in hand")
+	_bow()
+	_upright()
 	await _fight()
+	ok(fought, "the fight was fought to its end")
 	print("held_weapon_test: ", "OK" if fails == 0 else "%d failed" % fails)
 	quit(1 if fails > 0 else 0)
 
+func _hold(id: String, key: String) -> Array:
+	var r := BoneRig.new()
+	r.setup(key, Vector2(360, 492))
+	r.hold(HeldWeapon.entry(id, key))
+	var mp := MotionPlayer.new()
+	mp.setup(Motion.set_name_for(key, "hero"), 1.0, 0.0, r)
+	return [r, mp]
+
+## The string: drawn with a bolt on it, loose from the moment of the shot, hooked, pulled and drawn again by the span; a shot with a loose bow spans it first.
+func _bow() -> void:
+	for key in ["pursuivant", "pursuivant__arbalester", "pursuivant__inquisitor", "pursuivant__pyrewarden"]:
+		var h := _hold("w_horn_bow", key)
+		var r: BoneRig = h[0]
+		var mp: MotionPlayer = h[1]
+		var seen := []
+		for c in ["shoot", "span", "span", "heavy_shot", "shoot", "fling"]:
+			mp.play(c)
+			var was := []
+			for fr in int(float(mp.set_d[c].dur) * 60.0) + 4:
+				mp.apply(r, 1.0 / 60.0)
+				if was.is_empty() or was[-1] != "+".join(r.showing):
+					was.append("+".join(r.showing))
+			seen.append(" ".join(was))
+		ok(seen == ["drawn+bolt loose", "loose loose+strap_loose half+strap_half drawn drawn+bolt", "drawn+bolt", "drawn+bolt loose", "loose half drawn drawn+bolt loose", "loose"], "%s: the string follows the clips %s" % [key, seen if key == "pursuivant" else ""])
+		r.string_rests(true)
+		ok(r.showing == ["drawn", "bolt"], "between the rounds it stands as its badge says")
+		mp.play("span")
+		mp.apply(r, 0.4)
+		r.free()
+
+func _upright() -> void:
+	var worst := 0.0
+	for key in ["vessel", "vessel__whole"]:
+		var h := _hold("w_tin_ewer", key)
+		var mp: MotionPlayer = h[1]
+		for c in ["open_hand", "both_palms", "spread", "halt", "bear_it", "give_back", "take_in", "death"]:
+			mp.play(c)
+			for fr in int(float(mp.set_d[c].dur) * 60.0):
+				mp.apply(h[0], 1.0 / 60.0)
+				var a := 0.0
+				var b: Variant = "hand_f"
+				while b != null and h[0].bones().has(b):
+					a += float(h[0].angles.get(b, 0.0))
+					b = h[0].bones()[b].parent
+				worst = maxf(worst, absf(a))
+		h[0].free()
+	ok(worst < 16.0, "what a Vessel carries is never spilt (it leans %.1f degrees at most)" % worst)
+
+var fought := false
 func _figure(id: String, key: String) -> Array:
 	var bad := []
 	var e := HeldWeapon.entry(id, key)
@@ -113,5 +170,6 @@ func _fight() -> void:
 	ok(seen[0] == seen[1], "the fight's state is the same with it and without")
 	UiStyle.settings.erase("held_weapons")
 	ok(HeldWeapon.on(), "it is on unless the settings file says no")
+	fought = true
 	m.queue_free()
 	await process_frame

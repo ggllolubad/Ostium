@@ -680,8 +680,11 @@ func apply(rig: BoneRig, delta: float) -> void:
 	var plant := false
 	var idle_w := 1.0
 	if not act.is_empty():
+		var begins: bool = act.t == 0.0
 		act.t += delta * speed
 		var c: Dictionary = act.clip
+		if not rig.bow.is_empty():
+			rig.string_at(String(act.get("name", "")), minf(1.0, act.t / float(c.dur)), float(c.get("impact", 0.5)), begins)
 		var u: float = act.t / float(c.dur)
 		if u >= 1.0 and c.get("hold", false):
 			u = 1.0   # a fall stays down while the figure fades
@@ -974,19 +977,25 @@ func _far_of(rig: BoneRig, b: String) -> Vector2:
 ## a door-sized shield. The set's "level" map gives how much of the carrier's turn each one cancels (1 = all); a
 ## clip can still turn the bone on purpose (the hourglass flipped over).
 func _level(rig: BoneRig, pose: Dictionary) -> void:
+	for b in rig.rest:
+		pose.b[b] = float(pose.b.get(b, 0.0)) + float(rig.rest[b])
 	var lv: Dictionary = set_d.get("level", {})
-	if lv.is_empty():
-		return
-	var B: Dictionary = rig.bones()
 	for b in lv:
-		if not B.has(b):
-			continue
-		var carried: float = pose.lean
-		var cur: Variant = B[b].parent
-		while cur != null and B.has(cur):
-			carried += float(pose.b.get(cur, 0.0))
-			cur = B[cur].parent
-		pose.b[b] = float(pose.b.get(b, 0.0)) - carried * float(lv[b])
+		if rig.bones().has(b):
+			pose.b[b] = float(pose.b.get(b, 0.0)) - _carried(rig, pose, b) * float(lv[b])
+	for b in rig.upright:
+		var by := _carried(rig, pose, b)
+		var most := float(rig.upright[b])
+		pose.b[b] = clampf(float(pose.b.get(b, 0.0)) + by, -most, most) - by
+
+func _carried(rig: BoneRig, pose: Dictionary, b: String) -> float:
+	var B: Dictionary = rig.bones()
+	var carried: float = pose.lean
+	var cur: Variant = B[b].parent
+	while cur != null and B.has(cur):
+		carried += float(pose.b.get(cur, 0.0))
+		cur = B[cur].parent
+	return carried
 
 # ------------------------------------------------------------------ legs, crews and swarms (2026-12-04)
 ## Which legs this rig plants: the two named legs of a man; every leg chain of three or more bones of a beast (its

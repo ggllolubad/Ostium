@@ -1,7 +1,7 @@
 extends SceneTree
 ## The weapons a hero can be given, in the fist (scripts/held_weapon.gd; the setting is switched on for this test only).
 ##   godot --path . --rendering-driver opengl3 --script res://tests/held_weapon_shot.gd -- <outdir> poses <rig,rig> <weapon,weapon|own>   every motion, one sheet a rig and weapon
-##   ... -- <outdir> film <rig> <weapon> <clip>                    one motion frame by frame at 60 a second, <clip>_NNN.png, on grey
+##   ... -- <outdir> film <rig> <weapon> <clip+clip>                one motion frame by frame at 60 a second, <clip>_NNN.png, on grey
 ##   ... -- <outdir> fight <weapon> <path or -> <room> [room ...]  a real fight in each room, the first hero one of the weapon's calling who wears it
 ##   ... -- <outdir> blow <weapon> <path or -> <room> <clip>       the same fight, that hero's motion frame by frame, with the drawing order and what flies
 var a: PackedStringArray
@@ -124,12 +124,13 @@ func _film(key: String, weapon: String, clip: String) -> void:
 	var mp: MotionPlayer = f[2]
 	for k in 20:
 		mp.apply(f[1], 1.0 / 60.0)
-	mp.play(clip)
-	for fr in int(float(mp.set_d[clip].dur) * 60.0) + 12:
-		mp.apply(f[1], 1.0 / 60.0)
-		await process_frame
-		await process_frame
-		(f[0] as SubViewport).get_texture().get_image().save_png(out.path_join("%s_%03d.png" % [clip, fr]))
+	for part in clip.split("+"):   # several motions one after the other
+		mp.play(part)
+		for fr in int(float(mp.set_d[part].dur) * 60.0) + 12:
+			mp.apply(f[1], 1.0 / 60.0)
+			await process_frame
+			await process_frame
+			(f[0] as SubViewport).get_texture().get_image().save_png(out.path_join("%s_%03d.png" % [part, fr]))
 
 func _fights() -> void:
 	var wh := (OS.get_environment("SHOT_SIZE") if OS.get_environment("SHOT_SIZE") != "" else "1600x900").split("x")
@@ -148,8 +149,8 @@ func _fights() -> void:
 	m.gauntlet = true
 	m.carry = {}
 	m.run_mode = false
-	var cls := String(a[2]).get_slice(":", 1) if String(a[2]).begins_with("own:") else String(Data._load_json("res://data/run.json").gear.get(a[2], {}).get("cls", "bulwark"))
-	m.party = [cls, "vessel", "billman"]
+	var cls := String(a[2]).get_slice(":", 1) if String(a[2]).begins_with("own:") else String(Data._load_json(HeldWeapon.FILE).get(a[2], {"rigs": {"bulwark": 0}}).rigs.keys()[0])
+	m.party = [cls] + ["vessel", "billman", "oracle"].filter(func(c): return c != cls).slice(0, 2)
 	for word in a.slice(4, 5 if a[1] == "blow" else a.size()):
 		var room := String(word).get_slice(":", 0)   # room:N takes encounter N
 		var enc := 3
@@ -164,6 +165,7 @@ func _fights() -> void:
 		m.s = Combat.new_state(m.party, e.enemies, 1000 + enc * 17)
 		Run.r = {"heroes": [{"gear": {"weapon": {"id": a[2], "runes": []}}}]} if not String(a[2]).begins_with("own") else {}
 		m.s.heroes[0]["run_index"] = 0
+		m.s.heroes[0].st.spanned = 1   # a given bow begins a fight Spanned
 		m.s.heroes[0]["sub"] = "" if a[3] == "-" else a[3]
 		m._begin_fight(e)
 		for k in 45:

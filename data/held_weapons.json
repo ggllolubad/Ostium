@@ -718,6 +718,201 @@
    }
   }
  },
+ "w_chrism_jar": {
+  "rigs": {
+   "vessel": {
+    "put": [
+     {
+      "file": "w_chrism_jar_hand",
+      "pos": [
+       265.2,
+       197.4
+      ],
+      "size": [
+       54.67,
+       29.33
+      ],
+      "name": "27_hand_f",
+      "bone": "hand_f",
+      "z": 27
+     },
+     {
+      "file": "w_chrism_jar_thing",
+      "pos": [
+       264.6,
+       163.8
+      ],
+      "size": [
+       61.33,
+       58.0
+      ],
+      "name": "held_thing",
+      "bone": "hand_f",
+      "z": 27.2
+     },
+     {
+      "file": "w_chrism_jar_front",
+      "pos": [
+       260.4,
+       205.2
+      ],
+      "size": [
+       56.67,
+       34.0
+      ],
+      "name": "held_front",
+      "bone": "hand_f",
+      "z": 27.4
+     }
+    ]
+   },
+   "vessel__hearth": {
+    "put": [
+     {
+      "file": "w_chrism_jar_hand",
+      "pos": [
+       265.2,
+       197.4
+      ],
+      "size": [
+       54.67,
+       29.33
+      ],
+      "name": "35_hand_f",
+      "bone": "hand_f",
+      "z": 35
+     },
+     {
+      "file": "w_chrism_jar_thing",
+      "pos": [
+       264.6,
+       163.8
+      ],
+      "size": [
+       61.33,
+       58.0
+      ],
+      "name": "held_thing",
+      "bone": "hand_f",
+      "z": 35.2
+     },
+     {
+      "file": "w_chrism_jar_front",
+      "pos": [
+       260.4,
+       205.2
+      ],
+      "size": [
+       56.67,
+       34.0
+      ],
+      "name": "held_front",
+      "bone": "hand_f",
+      "z": 35.4
+     }
+    ]
+   },
+   "vessel__mouth": {
+    "put": [
+     {
+      "file": "w_chrism_jar_hand",
+      "pos": [
+       265.2,
+       197.4
+      ],
+      "size": [
+       54.67,
+       29.33
+      ],
+      "name": "33_hand_f",
+      "bone": "hand_f",
+      "z": 33
+     },
+     {
+      "file": "w_chrism_jar_thing",
+      "pos": [
+       264.6,
+       163.8
+      ],
+      "size": [
+       61.33,
+       58.0
+      ],
+      "name": "held_thing",
+      "bone": "hand_f",
+      "z": 33.2
+     },
+     {
+      "file": "w_chrism_jar_front",
+      "pos": [
+       260.4,
+       205.2
+      ],
+      "size": [
+       56.67,
+       34.0
+      ],
+      "name": "held_front",
+      "bone": "hand_f",
+      "z": 33.4
+     }
+    ]
+   },
+   "vessel__whole": {
+    "put": [
+     {
+      "file": "w_chrism_jar_hand",
+      "pos": [
+       265.2,
+       197.4
+      ],
+      "size": [
+       54.67,
+       29.33
+      ],
+      "name": "31_hand_f",
+      "bone": "hand_f",
+      "z": 31
+     },
+     {
+      "file": "w_chrism_jar_thing",
+      "pos": [
+       264.6,
+       163.8
+      ],
+      "size": [
+       61.33,
+       58.0
+      ],
+      "name": "held_thing",
+      "bone": "hand_f",
+      "z": 31.2
+     },
+     {
+      "file": "w_chrism_jar_front",
+      "pos": [
+       260.4,
+       205.2
+      ],
+      "size": [
+       56.67,
+       34.0
+      ],
+      "name": "held_front",
+      "bone": "hand_f",
+      "z": 31.4
+     }
+    ],
+    "rest": {
+     "forearm_f": 34,
+     "hand_f": -34
+    }
+   }
+  },
+  "upright": {
+   "hand_f": 9
+  }
+ },
  "w_coffin_nail": {
   "rigs": {
    "hexweaver": {
@@ -1134,6 +1329,373 @@
    }
   }
  },
+ "w_empty_monstrance": {
+  "rigs": {
+   "vessel": {
+    "put": [
+     {
+      "file": "w_empty_monstrance_hand",
+      "pos": [
+       261.0,
+       200.4
+      ],
+      "size": [
+       38.0,
+       38.67
+      ],
+      "name": "27_hand_f",
+      "bone": "hand_f",
+      "z": 27
+     },
+     {
+      "file": "w_empty_monstrance_thing",
+      "pos": [
+       243.0,
+       128.4
+      ],
+      "size": [
+       92.0,
+       124.0
+      ],
+      "name": "held_thing",
+      "bone": "hand_f",
+      "z": 27.2
+     },
+     {
+      "file": "w_empty_monstrance_front",
+      "pos": [
+       264.0,
+       197.4
+      ],
+      "size": [
+       38.0,
+       34.0
+      ],
+      "name": "held_front",
+      "bone": "hand_f",
+      "z": 27.4
+     }
+    ]
+   },
+   "vessel__hearth": {
+    "put": [
+     {
+      "file": "w_empty_monstrance_hand",
+      "pos": [
+       261.0,
+       200.4
+      ],
+      "size": [
+       38.0,
+       38.67
+      ],
+      "name": "35_hand_f",
+      "bone": "hand_f",
+      "z": 35
+     },
+     {
+      "file": "w_empty_monstrance_thing",
+      "pos": [
+       243.0,
+       128.4
+      ],
+      "size": [
+       92.0,
+       124.0
+      ],
+      "name": "held_thing",
+      "bone": "hand_f",
+      "z": 35.2
+     },
+     {
+      "file": "w_empty_monstrance_front",
+      "pos": [
+       264.0,
+       197.4
+      ],
+      "size": [
+       38.0,
+       34.0
+      ],
+      "name": "held_front",
+      "bone": "hand_f",
+      "z": 35.4
+     }
+    ]
+   },
+   "vessel__mouth": {
+    "put": [
+     {
+      "file": "w_empty_monstrance_hand",
+      "pos": [
+       261.0,
+       200.4
+      ],
+      "size": [
+       38.0,
+       38.67
+      ],
+      "name": "33_hand_f",
+      "bone": "hand_f",
+      "z": 33
+     },
+     {
+      "file": "w_empty_monstrance_thing",
+      "pos": [
+       243.0,
+       128.4
+      ],
+      "size": [
+       92.0,
+       124.0
+      ],
+      "name": "held_thing",
+      "bone": "hand_f",
+      "z": 33.2
+     },
+     {
+      "file": "w_empty_monstrance_front",
+      "pos": [
+       264.0,
+       197.4
+      ],
+      "size": [
+       38.0,
+       34.0
+      ],
+      "name": "held_front",
+      "bone": "hand_f",
+      "z": 33.4
+     }
+    ]
+   },
+   "vessel__whole": {
+    "put": [
+     {
+      "file": "w_empty_monstrance_hand",
+      "pos": [
+       261.0,
+       200.4
+      ],
+      "size": [
+       38.0,
+       38.67
+      ],
+      "name": "31_hand_f",
+      "bone": "hand_f",
+      "z": 31
+     },
+     {
+      "file": "w_empty_monstrance_thing",
+      "pos": [
+       243.0,
+       128.4
+      ],
+      "size": [
+       92.0,
+       124.0
+      ],
+      "name": "held_thing",
+      "bone": "hand_f",
+      "z": 31.2
+     },
+     {
+      "file": "w_empty_monstrance_front",
+      "pos": [
+       264.0,
+       197.4
+      ],
+      "size": [
+       38.0,
+       34.0
+      ],
+      "name": "held_front",
+      "bone": "hand_f",
+      "z": 31.4
+     }
+    ],
+    "rest": {
+     "forearm_f": 34,
+     "hand_f": -34
+    }
+   }
+  },
+  "upright": {
+   "hand_f": 9
+  }
+ },
+ "w_gate_hook": {
+  "rigs": {
+   "billman": {
+    "put": [
+     {
+      "file": "w_gate_hook_thing",
+      "pos": [
+       123.6,
+       76.8
+      ],
+      "size": [
+       289.33,
+       306.0
+      ],
+      "name": "21_bill",
+      "bone": "bill",
+      "z": 21
+     },
+     {
+      "file": "w_gate_hook_held_hang",
+      "pos": [
+       330.6,
+       130.8
+      ],
+      "size": [
+       24.0,
+       40.67
+      ],
+      "name": "held_hang",
+      "bone": "held_hang",
+      "z": 21.3
+     }
+    ],
+    "bones": {
+     "held_hang": {
+      "pivot": [
+       341.7,
+       131.28
+      ],
+      "parent": "bill",
+      "dyn": "hang"
+     }
+    }
+   },
+   "billman__breaker": {
+    "put": [
+     {
+      "file": "w_gate_hook_thing",
+      "pos": [
+       123.6,
+       76.8
+      ],
+      "size": [
+       289.33,
+       306.0
+      ],
+      "name": "22_bill",
+      "bone": "bill",
+      "z": 22
+     },
+     {
+      "file": "w_gate_hook_held_hang",
+      "pos": [
+       330.6,
+       130.8
+      ],
+      "size": [
+       24.0,
+       40.67
+      ],
+      "name": "held_hang",
+      "bone": "held_hang",
+      "z": 22.3
+     }
+    ],
+    "bones": {
+     "held_hang": {
+      "pivot": [
+       341.7,
+       131.28
+      ],
+      "parent": "bill",
+      "dyn": "hang"
+     }
+    }
+   },
+   "billman__hookman": {
+    "put": [
+     {
+      "file": "w_gate_hook_thing",
+      "pos": [
+       123.6,
+       76.8
+      ],
+      "size": [
+       289.33,
+       306.0
+      ],
+      "name": "22_bill",
+      "bone": "bill",
+      "z": 22
+     },
+     {
+      "file": "w_gate_hook_held_hang",
+      "pos": [
+       330.6,
+       130.8
+      ],
+      "size": [
+       24.0,
+       40.67
+      ],
+      "name": "held_hang",
+      "bone": "held_hang",
+      "z": 22.3
+     }
+    ],
+    "bones": {
+     "held_hang": {
+      "pivot": [
+       341.7,
+       131.28
+      ],
+      "parent": "bill",
+      "dyn": "hang"
+     }
+    }
+   },
+   "billman__shieldmate": {
+    "put": [
+     {
+      "file": "w_gate_hook_thing",
+      "pos": [
+       123.6,
+       76.8
+      ],
+      "size": [
+       289.33,
+       306.0
+      ],
+      "name": "22_bill",
+      "bone": "bill",
+      "z": 22
+     },
+     {
+      "file": "w_gate_hook_held_hang",
+      "pos": [
+       330.6,
+       130.8
+      ],
+      "size": [
+       24.0,
+       40.67
+      ],
+      "name": "held_hang",
+      "bone": "held_hang",
+      "z": 22.3
+     }
+    ],
+    "bones": {
+     "held_hang": {
+      "pivot": [
+       341.7,
+       131.28
+      ],
+      "parent": "bill",
+      "dyn": "hang"
+     }
+    }
+   }
+  }
+ },
  "w_gatebreaker": {
   "rigs": {
    "bulwark": {
@@ -1214,6 +1776,875 @@
    "wide_swing": "wide_swing_heavy",
    "rally": "rally_heavy",
    "taunt": "taunt_heavy"
+  }
+ },
+ "w_hedge_bill": {
+  "rigs": {
+   "billman": {
+    "put": [
+     {
+      "file": "w_hedge_bill",
+      "pos": [
+       128.4,
+       61.2
+      ],
+      "size": [
+       300.67,
+       317.33
+      ],
+      "name": "21_bill",
+      "bone": "bill",
+      "z": 21
+     }
+    ]
+   },
+   "billman__breaker": {
+    "put": [
+     {
+      "file": "w_hedge_bill",
+      "pos": [
+       128.4,
+       61.2
+      ],
+      "size": [
+       300.67,
+       317.33
+      ],
+      "name": "22_bill",
+      "bone": "bill",
+      "z": 22
+     }
+    ]
+   },
+   "billman__hookman": {
+    "put": [
+     {
+      "file": "w_hedge_bill",
+      "pos": [
+       128.4,
+       61.2
+      ],
+      "size": [
+       300.67,
+       317.33
+      ],
+      "name": "22_bill",
+      "bone": "bill",
+      "z": 22
+     }
+    ]
+   },
+   "billman__shieldmate": {
+    "put": [
+     {
+      "file": "w_hedge_bill",
+      "pos": [
+       128.4,
+       61.2
+      ],
+      "size": [
+       300.67,
+       317.33
+      ],
+      "name": "22_bill",
+      "bone": "bill",
+      "z": 22
+     }
+    ]
+   }
+  }
+ },
+ "w_horn_bow": {
+  "rigs": {
+   "pursuivant": {
+    "put": [
+     {
+      "file": "w_horn_bow_stock",
+      "pos": [
+       169.2,
+       199.2
+      ],
+      "size": [
+       206.67,
+       116.67
+      ],
+      "name": "18_crossbow",
+      "bone": "crossbow",
+      "z": 18
+     },
+     {
+      "file": "w_horn_bow_near_drawn",
+      "pos": [
+       259.2,
+       210.0
+      ],
+      "size": [
+       90.67,
+       40.67
+      ],
+      "when": "drawn",
+      "name": "20_crossbow",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_horn_bow_far_drawn",
+      "pos": [
+       295.2,
+       215.4
+      ],
+      "size": [
+       98.0,
+       22.67
+      ],
+      "when": "drawn",
+      "name": "held_far_drawn",
+      "bone": "crossbow",
+      "z": 17.7
+     },
+     {
+      "file": "w_horn_bow_far_half",
+      "pos": [
+       307.8,
+       214.8
+      ],
+      "size": [
+       92.67,
+       20.0
+      ],
+      "when": "half",
+      "name": "held_far_half",
+      "bone": "crossbow",
+      "z": 17.7
+     },
+     {
+      "file": "w_horn_bow_near_half",
+      "pos": [
+       264.6,
+       210.0
+      ],
+      "size": [
+       85.33,
+       38.67
+      ],
+      "when": "half",
+      "name": "held_near_half",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_horn_bow_far_loose",
+      "pos": [
+       320.4,
+       213.0
+      ],
+      "size": [
+       86.67,
+       19.33
+      ],
+      "when": "loose",
+      "name": "held_far_loose",
+      "bone": "crossbow",
+      "z": 17.7
+     },
+     {
+      "file": "w_horn_bow_near_loose",
+      "pos": [
+       268.8,
+       210.0
+      ],
+      "size": [
+       80.67,
+       36.0
+      ],
+      "when": "loose",
+      "name": "held_near_loose",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_horn_bow_bolt",
+      "pos": [
+       296.4,
+       198.0
+      ],
+      "size": [
+       72.0,
+       38.0
+      ],
+      "when": "bolt",
+      "name": "held_bolt",
+      "bone": "crossbow",
+      "z": 18.2
+     },
+     {
+      "file": "w_horn_bow_strap_loose",
+      "pos": [
+       174.6,
+       213.6
+      ],
+      "size": [
+       156.0,
+       82.0
+      ],
+      "when": "strap_loose",
+      "name": "held_strap_loose",
+      "bone": "crossbow",
+      "z": 20.2
+     },
+     {
+      "file": "w_horn_bow_strap_half",
+      "pos": [
+       174.6,
+       219.0
+      ],
+      "size": [
+       142.67,
+       76.67
+      ],
+      "when": "strap_half",
+      "name": "held_strap_half",
+      "bone": "crossbow",
+      "z": 20.2
+     }
+    ]
+   },
+   "pursuivant__arbalester": {
+    "put": [
+     {
+      "file": "w_horn_bow_stock",
+      "pos": [
+       169.2,
+       199.2
+      ],
+      "size": [
+       206.67,
+       116.67
+      ],
+      "name": "18_crossbow",
+      "bone": "crossbow",
+      "z": 18
+     },
+     {
+      "file": "w_horn_bow_near_drawn",
+      "pos": [
+       259.2,
+       210.0
+      ],
+      "size": [
+       90.67,
+       40.67
+      ],
+      "when": "drawn",
+      "name": "20_crossbow",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_horn_bow_far_drawn",
+      "pos": [
+       295.2,
+       215.4
+      ],
+      "size": [
+       98.0,
+       22.67
+      ],
+      "when": "drawn",
+      "name": "held_far_drawn",
+      "bone": "crossbow",
+      "z": 17.7
+     },
+     {
+      "file": "w_horn_bow_far_half",
+      "pos": [
+       307.8,
+       214.8
+      ],
+      "size": [
+       92.67,
+       20.0
+      ],
+      "when": "half",
+      "name": "held_far_half",
+      "bone": "crossbow",
+      "z": 17.7
+     },
+     {
+      "file": "w_horn_bow_near_half",
+      "pos": [
+       264.6,
+       210.0
+      ],
+      "size": [
+       85.33,
+       38.67
+      ],
+      "when": "half",
+      "name": "held_near_half",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_horn_bow_far_loose",
+      "pos": [
+       320.4,
+       213.0
+      ],
+      "size": [
+       86.67,
+       19.33
+      ],
+      "when": "loose",
+      "name": "held_far_loose",
+      "bone": "crossbow",
+      "z": 17.7
+     },
+     {
+      "file": "w_horn_bow_near_loose",
+      "pos": [
+       268.8,
+       210.0
+      ],
+      "size": [
+       80.67,
+       36.0
+      ],
+      "when": "loose",
+      "name": "held_near_loose",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_horn_bow_bolt",
+      "pos": [
+       296.4,
+       198.0
+      ],
+      "size": [
+       72.0,
+       38.0
+      ],
+      "when": "bolt",
+      "name": "held_bolt",
+      "bone": "crossbow",
+      "z": 18.2
+     },
+     {
+      "file": "w_horn_bow_strap_loose",
+      "pos": [
+       174.6,
+       213.6
+      ],
+      "size": [
+       156.0,
+       82.0
+      ],
+      "when": "strap_loose",
+      "name": "held_strap_loose",
+      "bone": "crossbow",
+      "z": 20.2
+     },
+     {
+      "file": "w_horn_bow_strap_half",
+      "pos": [
+       174.6,
+       219.0
+      ],
+      "size": [
+       142.67,
+       76.67
+      ],
+      "when": "strap_half",
+      "name": "held_strap_half",
+      "bone": "crossbow",
+      "z": 20.2
+     }
+    ]
+   },
+   "pursuivant__inquisitor": {
+    "put": [
+     {
+      "file": "w_horn_bow_stock",
+      "pos": [
+       169.2,
+       199.2
+      ],
+      "size": [
+       206.67,
+       116.67
+      ],
+      "name": "16_crossbow",
+      "bone": "crossbow",
+      "z": 16
+     },
+     {
+      "file": "w_horn_bow_near_drawn",
+      "pos": [
+       259.2,
+       210.0
+      ],
+      "size": [
+       90.67,
+       40.67
+      ],
+      "when": "drawn",
+      "name": "18_crossbow",
+      "bone": "crossbow",
+      "z": 18
+     },
+     {
+      "file": "w_horn_bow_far_drawn",
+      "pos": [
+       295.2,
+       215.4
+      ],
+      "size": [
+       98.0,
+       22.67
+      ],
+      "when": "drawn",
+      "name": "held_far_drawn",
+      "bone": "crossbow",
+      "z": 15.7
+     },
+     {
+      "file": "w_horn_bow_far_half",
+      "pos": [
+       307.8,
+       214.8
+      ],
+      "size": [
+       92.67,
+       20.0
+      ],
+      "when": "half",
+      "name": "held_far_half",
+      "bone": "crossbow",
+      "z": 15.7
+     },
+     {
+      "file": "w_horn_bow_near_half",
+      "pos": [
+       264.6,
+       210.0
+      ],
+      "size": [
+       85.33,
+       38.67
+      ],
+      "when": "half",
+      "name": "held_near_half",
+      "bone": "crossbow",
+      "z": 18
+     },
+     {
+      "file": "w_horn_bow_far_loose",
+      "pos": [
+       320.4,
+       213.0
+      ],
+      "size": [
+       86.67,
+       19.33
+      ],
+      "when": "loose",
+      "name": "held_far_loose",
+      "bone": "crossbow",
+      "z": 15.7
+     },
+     {
+      "file": "w_horn_bow_near_loose",
+      "pos": [
+       268.8,
+       210.0
+      ],
+      "size": [
+       80.67,
+       36.0
+      ],
+      "when": "loose",
+      "name": "held_near_loose",
+      "bone": "crossbow",
+      "z": 18
+     },
+     {
+      "file": "w_horn_bow_bolt",
+      "pos": [
+       296.4,
+       198.0
+      ],
+      "size": [
+       72.0,
+       38.0
+      ],
+      "when": "bolt",
+      "name": "held_bolt",
+      "bone": "crossbow",
+      "z": 16.2
+     },
+     {
+      "file": "w_horn_bow_strap_loose",
+      "pos": [
+       174.6,
+       213.6
+      ],
+      "size": [
+       156.0,
+       82.0
+      ],
+      "when": "strap_loose",
+      "name": "held_strap_loose",
+      "bone": "crossbow",
+      "z": 18.2
+     },
+     {
+      "file": "w_horn_bow_strap_half",
+      "pos": [
+       174.6,
+       219.0
+      ],
+      "size": [
+       142.67,
+       76.67
+      ],
+      "when": "strap_half",
+      "name": "held_strap_half",
+      "bone": "crossbow",
+      "z": 18.2
+     }
+    ]
+   },
+   "pursuivant__pyrewarden": {
+    "put": [
+     {
+      "file": "w_horn_bow_stock",
+      "pos": [
+       169.2,
+       199.2
+      ],
+      "size": [
+       206.67,
+       116.67
+      ],
+      "name": "20_crossbow",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_horn_bow_near_drawn",
+      "pos": [
+       259.2,
+       210.0
+      ],
+      "size": [
+       90.67,
+       40.67
+      ],
+      "when": "drawn",
+      "name": "22_crossbow",
+      "bone": "crossbow",
+      "z": 22
+     },
+     {
+      "file": "w_horn_bow_far_drawn",
+      "pos": [
+       295.2,
+       215.4
+      ],
+      "size": [
+       98.0,
+       22.67
+      ],
+      "when": "drawn",
+      "name": "held_far_drawn",
+      "bone": "crossbow",
+      "z": 19.7
+     },
+     {
+      "file": "w_horn_bow_far_half",
+      "pos": [
+       307.8,
+       214.8
+      ],
+      "size": [
+       92.67,
+       20.0
+      ],
+      "when": "half",
+      "name": "held_far_half",
+      "bone": "crossbow",
+      "z": 19.7
+     },
+     {
+      "file": "w_horn_bow_near_half",
+      "pos": [
+       264.6,
+       210.0
+      ],
+      "size": [
+       85.33,
+       38.67
+      ],
+      "when": "half",
+      "name": "held_near_half",
+      "bone": "crossbow",
+      "z": 22
+     },
+     {
+      "file": "w_horn_bow_far_loose",
+      "pos": [
+       320.4,
+       213.0
+      ],
+      "size": [
+       86.67,
+       19.33
+      ],
+      "when": "loose",
+      "name": "held_far_loose",
+      "bone": "crossbow",
+      "z": 19.7
+     },
+     {
+      "file": "w_horn_bow_near_loose",
+      "pos": [
+       268.8,
+       210.0
+      ],
+      "size": [
+       80.67,
+       36.0
+      ],
+      "when": "loose",
+      "name": "held_near_loose",
+      "bone": "crossbow",
+      "z": 22
+     },
+     {
+      "file": "w_horn_bow_bolt",
+      "pos": [
+       296.4,
+       198.0
+      ],
+      "size": [
+       72.0,
+       38.0
+      ],
+      "when": "bolt",
+      "name": "held_bolt",
+      "bone": "crossbow",
+      "z": 20.2
+     },
+     {
+      "file": "w_horn_bow_strap_loose",
+      "pos": [
+       174.6,
+       213.6
+      ],
+      "size": [
+       156.0,
+       82.0
+      ],
+      "when": "strap_loose",
+      "name": "held_strap_loose",
+      "bone": "crossbow",
+      "z": 22.2
+     },
+     {
+      "file": "w_horn_bow_strap_half",
+      "pos": [
+       174.6,
+       219.0
+      ],
+      "size": [
+       142.67,
+       76.67
+      ],
+      "when": "strap_half",
+      "name": "held_strap_half",
+      "bone": "crossbow",
+      "z": 22.2
+     }
+    ]
+   }
+  },
+  "bow": {
+   "shoot": "shot",
+   "heavy_shot": "shot",
+   "span": "span"
+  }
+ },
+ "w_long_bill": {
+  "rigs": {
+   "billman": {
+    "put": [
+     {
+      "file": "w_long_bill_thing",
+      "pos": [
+       124.2,
+       47.4
+      ],
+      "size": [
+       281.33,
+       335.33
+      ],
+      "name": "21_bill",
+      "bone": "bill",
+      "z": 21
+     },
+     {
+      "file": "w_long_bill_held_hang",
+      "pos": [
+       246.0,
+       228.0
+      ],
+      "size": [
+       18.67,
+       45.33
+      ],
+      "name": "held_hang",
+      "bone": "held_hang",
+      "z": 21.3
+     }
+    ],
+    "bones": {
+     "held_hang": {
+      "pivot": [
+       254.52,
+       233.1
+      ],
+      "parent": "bill",
+      "dyn": "hang"
+     }
+    }
+   },
+   "billman__breaker": {
+    "put": [
+     {
+      "file": "w_long_bill_thing",
+      "pos": [
+       124.2,
+       47.4
+      ],
+      "size": [
+       281.33,
+       335.33
+      ],
+      "name": "22_bill",
+      "bone": "bill",
+      "z": 22
+     },
+     {
+      "file": "w_long_bill_held_hang",
+      "pos": [
+       246.0,
+       228.0
+      ],
+      "size": [
+       18.67,
+       45.33
+      ],
+      "name": "held_hang",
+      "bone": "held_hang",
+      "z": 22.3
+     }
+    ],
+    "bones": {
+     "held_hang": {
+      "pivot": [
+       254.52,
+       233.1
+      ],
+      "parent": "bill",
+      "dyn": "hang"
+     }
+    }
+   },
+   "billman__hookman": {
+    "put": [
+     {
+      "file": "w_long_bill_thing",
+      "pos": [
+       124.2,
+       47.4
+      ],
+      "size": [
+       281.33,
+       335.33
+      ],
+      "name": "22_bill",
+      "bone": "bill",
+      "z": 22
+     },
+     {
+      "file": "w_long_bill_held_hang",
+      "pos": [
+       246.0,
+       228.0
+      ],
+      "size": [
+       18.67,
+       45.33
+      ],
+      "name": "held_hang",
+      "bone": "held_hang",
+      "z": 22.3
+     }
+    ],
+    "bones": {
+     "held_hang": {
+      "pivot": [
+       254.52,
+       233.1
+      ],
+      "parent": "bill",
+      "dyn": "hang"
+     }
+    }
+   },
+   "billman__shieldmate": {
+    "put": [
+     {
+      "file": "w_long_bill_thing",
+      "pos": [
+       124.2,
+       47.4
+      ],
+      "size": [
+       281.33,
+       335.33
+      ],
+      "name": "22_bill",
+      "bone": "bill",
+      "z": 22
+     },
+     {
+      "file": "w_long_bill_held_hang",
+      "pos": [
+       246.0,
+       228.0
+      ],
+      "size": [
+       18.67,
+       45.33
+      ],
+      "name": "held_hang",
+      "bone": "held_hang",
+      "z": 22.3
+     }
+    ],
+    "bones": {
+     "held_hang": {
+      "pivot": [
+       254.52,
+       233.1
+      ],
+      "parent": "bill",
+      "dyn": "hang"
+     }
+    }
+   }
   }
  },
  "w_notched_rapier": {
@@ -2024,6 +3455,201 @@
    }
   }
  },
+ "w_tin_ewer": {
+  "rigs": {
+   "vessel": {
+    "put": [
+     {
+      "file": "w_tin_ewer_hand",
+      "pos": [
+       260.4,
+       201.6
+      ],
+      "size": [
+       37.33,
+       38.0
+      ],
+      "name": "27_hand_f",
+      "bone": "hand_f",
+      "z": 27
+     },
+     {
+      "file": "w_tin_ewer_thing",
+      "pos": [
+       279.6,
+       177.0
+      ],
+      "size": [
+       95.33,
+       88.0
+      ],
+      "name": "held_thing",
+      "bone": "hand_f",
+      "z": 27.2
+     },
+     {
+      "file": "w_tin_ewer_front",
+      "pos": [
+       263.4,
+       198.6
+      ],
+      "size": [
+       36.67,
+       34.0
+      ],
+      "name": "held_front",
+      "bone": "hand_f",
+      "z": 27.4
+     }
+    ]
+   },
+   "vessel__hearth": {
+    "put": [
+     {
+      "file": "w_tin_ewer_hand",
+      "pos": [
+       260.4,
+       201.6
+      ],
+      "size": [
+       37.33,
+       38.0
+      ],
+      "name": "35_hand_f",
+      "bone": "hand_f",
+      "z": 35
+     },
+     {
+      "file": "w_tin_ewer_thing",
+      "pos": [
+       279.6,
+       177.0
+      ],
+      "size": [
+       95.33,
+       88.0
+      ],
+      "name": "held_thing",
+      "bone": "hand_f",
+      "z": 35.2
+     },
+     {
+      "file": "w_tin_ewer_front",
+      "pos": [
+       263.4,
+       198.6
+      ],
+      "size": [
+       36.67,
+       34.0
+      ],
+      "name": "held_front",
+      "bone": "hand_f",
+      "z": 35.4
+     }
+    ]
+   },
+   "vessel__mouth": {
+    "put": [
+     {
+      "file": "w_tin_ewer_hand",
+      "pos": [
+       260.4,
+       201.6
+      ],
+      "size": [
+       37.33,
+       38.0
+      ],
+      "name": "33_hand_f",
+      "bone": "hand_f",
+      "z": 33
+     },
+     {
+      "file": "w_tin_ewer_thing",
+      "pos": [
+       279.6,
+       177.0
+      ],
+      "size": [
+       95.33,
+       88.0
+      ],
+      "name": "held_thing",
+      "bone": "hand_f",
+      "z": 33.2
+     },
+     {
+      "file": "w_tin_ewer_front",
+      "pos": [
+       263.4,
+       198.6
+      ],
+      "size": [
+       36.67,
+       34.0
+      ],
+      "name": "held_front",
+      "bone": "hand_f",
+      "z": 33.4
+     }
+    ]
+   },
+   "vessel__whole": {
+    "put": [
+     {
+      "file": "w_tin_ewer_hand",
+      "pos": [
+       260.4,
+       201.6
+      ],
+      "size": [
+       37.33,
+       38.0
+      ],
+      "name": "31_hand_f",
+      "bone": "hand_f",
+      "z": 31
+     },
+     {
+      "file": "w_tin_ewer_thing",
+      "pos": [
+       279.6,
+       177.0
+      ],
+      "size": [
+       95.33,
+       88.0
+      ],
+      "name": "held_thing",
+      "bone": "hand_f",
+      "z": 31.2
+     },
+     {
+      "file": "w_tin_ewer_front",
+      "pos": [
+       263.4,
+       198.6
+      ],
+      "size": [
+       36.67,
+       34.0
+      ],
+      "name": "held_front",
+      "bone": "hand_f",
+      "z": 31.4
+     }
+    ],
+    "rest": {
+     "forearm_f": 34,
+     "hand_f": -34
+    }
+   }
+  },
+  "upright": {
+   "hand_f": 9
+  }
+ },
  "w_widowmaker": {
   "rigs": {
    "duelist": {
@@ -2140,6 +3766,723 @@
    }
   }
  },
+ "w_witch_finders_bow": {
+  "rigs": {
+   "pursuivant": {
+    "put": [
+     {
+      "file": "w_witch_finders_bow_stock",
+      "pos": [
+       165.6,
+       199.2
+      ],
+      "size": [
+       210.0,
+       128.67
+      ],
+      "name": "18_crossbow",
+      "bone": "crossbow",
+      "z": 18
+     },
+     {
+      "file": "w_witch_finders_bow_near_drawn",
+      "pos": [
+       244.8,
+       211.2
+      ],
+      "size": [
+       104.67,
+       56.67
+      ],
+      "when": "drawn",
+      "name": "20_crossbow",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_witch_finders_bow_far_drawn",
+      "pos": [
+       295.8,
+       215.4
+      ],
+      "size": [
+       86.0,
+       35.33
+      ],
+      "when": "drawn",
+      "name": "held_far_drawn",
+      "bone": "crossbow",
+      "z": 17.7
+     },
+     {
+      "file": "w_witch_finders_bow_far_half",
+      "pos": [
+       307.2,
+       215.4
+      ],
+      "size": [
+       83.33,
+       32.0
+      ],
+      "when": "half",
+      "name": "held_far_half",
+      "bone": "crossbow",
+      "z": 17.7
+     },
+     {
+      "file": "w_witch_finders_bow_near_half",
+      "pos": [
+       249.0,
+       211.2
+      ],
+      "size": [
+       100.67,
+       54.0
+      ],
+      "when": "half",
+      "name": "held_near_half",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_witch_finders_bow_far_loose",
+      "pos": [
+       320.4,
+       215.4
+      ],
+      "size": [
+       76.67,
+       29.33
+      ],
+      "when": "loose",
+      "name": "held_far_loose",
+      "bone": "crossbow",
+      "z": 17.7
+     },
+     {
+      "file": "w_witch_finders_bow_near_loose",
+      "pos": [
+       252.0,
+       211.2
+      ],
+      "size": [
+       98.0,
+       52.0
+      ],
+      "when": "loose",
+      "name": "held_near_loose",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_witch_finders_bow_bolt",
+      "pos": [
+       295.8,
+       197.4
+      ],
+      "size": [
+       73.33,
+       38.67
+      ],
+      "when": "bolt",
+      "name": "held_bolt",
+      "bone": "crossbow",
+      "z": 18.2
+     },
+     {
+      "file": "w_witch_finders_bow_strap_loose",
+      "pos": [
+       175.2,
+       213.0
+      ],
+      "size": [
+       156.0,
+       82.67
+      ],
+      "when": "strap_loose",
+      "name": "held_strap_loose",
+      "bone": "crossbow",
+      "z": 20.2
+     },
+     {
+      "file": "w_witch_finders_bow_strap_half",
+      "pos": [
+       175.2,
+       219.6
+      ],
+      "size": [
+       142.0,
+       76.0
+      ],
+      "when": "strap_half",
+      "name": "held_strap_half",
+      "bone": "crossbow",
+      "z": 20.2
+     },
+     {
+      "file": "w_witch_finders_bow_held_hang",
+      "pos": [
+       187.8,
+       295.2
+      ],
+      "size": [
+       18.0,
+       40.67
+      ],
+      "name": "held_hang",
+      "bone": "held_hang",
+      "z": 18.1
+     }
+    ],
+    "bones": {
+     "held_hang": {
+      "pivot": [
+       196.68,
+       301.56
+      ],
+      "parent": "crossbow",
+      "dyn": "hang"
+     }
+    }
+   },
+   "pursuivant__arbalester": {
+    "put": [
+     {
+      "file": "w_witch_finders_bow_stock",
+      "pos": [
+       165.6,
+       199.2
+      ],
+      "size": [
+       210.0,
+       128.67
+      ],
+      "name": "18_crossbow",
+      "bone": "crossbow",
+      "z": 18
+     },
+     {
+      "file": "w_witch_finders_bow_near_drawn",
+      "pos": [
+       244.8,
+       211.2
+      ],
+      "size": [
+       104.67,
+       56.67
+      ],
+      "when": "drawn",
+      "name": "20_crossbow",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_witch_finders_bow_far_drawn",
+      "pos": [
+       295.8,
+       215.4
+      ],
+      "size": [
+       86.0,
+       35.33
+      ],
+      "when": "drawn",
+      "name": "held_far_drawn",
+      "bone": "crossbow",
+      "z": 17.7
+     },
+     {
+      "file": "w_witch_finders_bow_far_half",
+      "pos": [
+       307.2,
+       215.4
+      ],
+      "size": [
+       83.33,
+       32.0
+      ],
+      "when": "half",
+      "name": "held_far_half",
+      "bone": "crossbow",
+      "z": 17.7
+     },
+     {
+      "file": "w_witch_finders_bow_near_half",
+      "pos": [
+       249.0,
+       211.2
+      ],
+      "size": [
+       100.67,
+       54.0
+      ],
+      "when": "half",
+      "name": "held_near_half",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_witch_finders_bow_far_loose",
+      "pos": [
+       320.4,
+       215.4
+      ],
+      "size": [
+       76.67,
+       29.33
+      ],
+      "when": "loose",
+      "name": "held_far_loose",
+      "bone": "crossbow",
+      "z": 17.7
+     },
+     {
+      "file": "w_witch_finders_bow_near_loose",
+      "pos": [
+       252.0,
+       211.2
+      ],
+      "size": [
+       98.0,
+       52.0
+      ],
+      "when": "loose",
+      "name": "held_near_loose",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_witch_finders_bow_bolt",
+      "pos": [
+       295.8,
+       197.4
+      ],
+      "size": [
+       73.33,
+       38.67
+      ],
+      "when": "bolt",
+      "name": "held_bolt",
+      "bone": "crossbow",
+      "z": 18.2
+     },
+     {
+      "file": "w_witch_finders_bow_strap_loose",
+      "pos": [
+       175.2,
+       213.0
+      ],
+      "size": [
+       156.0,
+       82.67
+      ],
+      "when": "strap_loose",
+      "name": "held_strap_loose",
+      "bone": "crossbow",
+      "z": 20.2
+     },
+     {
+      "file": "w_witch_finders_bow_strap_half",
+      "pos": [
+       175.2,
+       219.6
+      ],
+      "size": [
+       142.0,
+       76.0
+      ],
+      "when": "strap_half",
+      "name": "held_strap_half",
+      "bone": "crossbow",
+      "z": 20.2
+     },
+     {
+      "file": "w_witch_finders_bow_held_hang",
+      "pos": [
+       187.8,
+       295.2
+      ],
+      "size": [
+       18.0,
+       40.67
+      ],
+      "name": "held_hang",
+      "bone": "held_hang",
+      "z": 18.1
+     }
+    ],
+    "bones": {
+     "held_hang": {
+      "pivot": [
+       196.68,
+       301.56
+      ],
+      "parent": "crossbow",
+      "dyn": "hang"
+     }
+    }
+   },
+   "pursuivant__inquisitor": {
+    "put": [
+     {
+      "file": "w_witch_finders_bow_stock",
+      "pos": [
+       165.6,
+       199.2
+      ],
+      "size": [
+       210.0,
+       128.67
+      ],
+      "name": "16_crossbow",
+      "bone": "crossbow",
+      "z": 16
+     },
+     {
+      "file": "w_witch_finders_bow_near_drawn",
+      "pos": [
+       244.8,
+       211.2
+      ],
+      "size": [
+       104.67,
+       56.67
+      ],
+      "when": "drawn",
+      "name": "18_crossbow",
+      "bone": "crossbow",
+      "z": 18
+     },
+     {
+      "file": "w_witch_finders_bow_far_drawn",
+      "pos": [
+       295.8,
+       215.4
+      ],
+      "size": [
+       86.0,
+       35.33
+      ],
+      "when": "drawn",
+      "name": "held_far_drawn",
+      "bone": "crossbow",
+      "z": 15.7
+     },
+     {
+      "file": "w_witch_finders_bow_far_half",
+      "pos": [
+       307.2,
+       215.4
+      ],
+      "size": [
+       83.33,
+       32.0
+      ],
+      "when": "half",
+      "name": "held_far_half",
+      "bone": "crossbow",
+      "z": 15.7
+     },
+     {
+      "file": "w_witch_finders_bow_near_half",
+      "pos": [
+       249.0,
+       211.2
+      ],
+      "size": [
+       100.67,
+       54.0
+      ],
+      "when": "half",
+      "name": "held_near_half",
+      "bone": "crossbow",
+      "z": 18
+     },
+     {
+      "file": "w_witch_finders_bow_far_loose",
+      "pos": [
+       320.4,
+       215.4
+      ],
+      "size": [
+       76.67,
+       29.33
+      ],
+      "when": "loose",
+      "name": "held_far_loose",
+      "bone": "crossbow",
+      "z": 15.7
+     },
+     {
+      "file": "w_witch_finders_bow_near_loose",
+      "pos": [
+       252.0,
+       211.2
+      ],
+      "size": [
+       98.0,
+       52.0
+      ],
+      "when": "loose",
+      "name": "held_near_loose",
+      "bone": "crossbow",
+      "z": 18
+     },
+     {
+      "file": "w_witch_finders_bow_bolt",
+      "pos": [
+       295.8,
+       197.4
+      ],
+      "size": [
+       73.33,
+       38.67
+      ],
+      "when": "bolt",
+      "name": "held_bolt",
+      "bone": "crossbow",
+      "z": 16.2
+     },
+     {
+      "file": "w_witch_finders_bow_strap_loose",
+      "pos": [
+       175.2,
+       213.0
+      ],
+      "size": [
+       156.0,
+       82.67
+      ],
+      "when": "strap_loose",
+      "name": "held_strap_loose",
+      "bone": "crossbow",
+      "z": 18.2
+     },
+     {
+      "file": "w_witch_finders_bow_strap_half",
+      "pos": [
+       175.2,
+       219.6
+      ],
+      "size": [
+       142.0,
+       76.0
+      ],
+      "when": "strap_half",
+      "name": "held_strap_half",
+      "bone": "crossbow",
+      "z": 18.2
+     },
+     {
+      "file": "w_witch_finders_bow_held_hang",
+      "pos": [
+       187.8,
+       295.2
+      ],
+      "size": [
+       18.0,
+       40.67
+      ],
+      "name": "held_hang",
+      "bone": "held_hang",
+      "z": 16.1
+     }
+    ],
+    "bones": {
+     "held_hang": {
+      "pivot": [
+       196.68,
+       301.56
+      ],
+      "parent": "crossbow",
+      "dyn": "hang"
+     }
+    }
+   },
+   "pursuivant__pyrewarden": {
+    "put": [
+     {
+      "file": "w_witch_finders_bow_stock",
+      "pos": [
+       165.6,
+       199.2
+      ],
+      "size": [
+       210.0,
+       128.67
+      ],
+      "name": "20_crossbow",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_witch_finders_bow_near_drawn",
+      "pos": [
+       244.8,
+       211.2
+      ],
+      "size": [
+       104.67,
+       56.67
+      ],
+      "when": "drawn",
+      "name": "22_crossbow",
+      "bone": "crossbow",
+      "z": 22
+     },
+     {
+      "file": "w_witch_finders_bow_far_drawn",
+      "pos": [
+       295.8,
+       215.4
+      ],
+      "size": [
+       86.0,
+       35.33
+      ],
+      "when": "drawn",
+      "name": "held_far_drawn",
+      "bone": "crossbow",
+      "z": 19.7
+     },
+     {
+      "file": "w_witch_finders_bow_far_half",
+      "pos": [
+       307.2,
+       215.4
+      ],
+      "size": [
+       83.33,
+       32.0
+      ],
+      "when": "half",
+      "name": "held_far_half",
+      "bone": "crossbow",
+      "z": 19.7
+     },
+     {
+      "file": "w_witch_finders_bow_near_half",
+      "pos": [
+       249.0,
+       211.2
+      ],
+      "size": [
+       100.67,
+       54.0
+      ],
+      "when": "half",
+      "name": "held_near_half",
+      "bone": "crossbow",
+      "z": 22
+     },
+     {
+      "file": "w_witch_finders_bow_far_loose",
+      "pos": [
+       320.4,
+       215.4
+      ],
+      "size": [
+       76.67,
+       29.33
+      ],
+      "when": "loose",
+      "name": "held_far_loose",
+      "bone": "crossbow",
+      "z": 19.7
+     },
+     {
+      "file": "w_witch_finders_bow_near_loose",
+      "pos": [
+       252.0,
+       211.2
+      ],
+      "size": [
+       98.0,
+       52.0
+      ],
+      "when": "loose",
+      "name": "held_near_loose",
+      "bone": "crossbow",
+      "z": 22
+     },
+     {
+      "file": "w_witch_finders_bow_bolt",
+      "pos": [
+       295.8,
+       197.4
+      ],
+      "size": [
+       73.33,
+       38.67
+      ],
+      "when": "bolt",
+      "name": "held_bolt",
+      "bone": "crossbow",
+      "z": 20.2
+     },
+     {
+      "file": "w_witch_finders_bow_strap_loose",
+      "pos": [
+       175.2,
+       213.0
+      ],
+      "size": [
+       156.0,
+       82.67
+      ],
+      "when": "strap_loose",
+      "name": "held_strap_loose",
+      "bone": "crossbow",
+      "z": 22.2
+     },
+     {
+      "file": "w_witch_finders_bow_strap_half",
+      "pos": [
+       175.2,
+       219.6
+      ],
+      "size": [
+       142.0,
+       76.0
+      ],
+      "when": "strap_half",
+      "name": "held_strap_half",
+      "bone": "crossbow",
+      "z": 22.2
+     },
+     {
+      "file": "w_witch_finders_bow_held_hang",
+      "pos": [
+       187.8,
+       295.2
+      ],
+      "size": [
+       18.0,
+       40.67
+      ],
+      "name": "held_hang",
+      "bone": "held_hang",
+      "z": 20.1
+     }
+    ],
+    "bones": {
+     "held_hang": {
+      "pivot": [
+       196.68,
+       301.56
+      ],
+      "parent": "crossbow",
+      "dyn": "hang"
+     }
+    }
+   }
+  },
+  "bow": {
+   "shoot": "shot",
+   "heavy_shot": "shot",
+   "span": "span"
+  }
+ },
  "w_witch_skull": {
   "rigs": {
    "hexweaver": {
@@ -2234,6 +4577,627 @@
      }
     ]
    }
+  }
+ },
+ "w_worm_eaten_arbalest": {
+  "rigs": {
+   "pursuivant": {
+    "put": [
+     {
+      "file": "w_worm_eaten_arbalest_stock",
+      "pos": [
+       168.6,
+       198.6
+      ],
+      "size": [
+       208.0,
+       122.67
+      ],
+      "name": "18_crossbow",
+      "bone": "crossbow",
+      "z": 18
+     },
+     {
+      "file": "w_worm_eaten_arbalest_near_drawn",
+      "pos": [
+       256.2,
+       210.6
+      ],
+      "size": [
+       96.0,
+       40.0
+      ],
+      "when": "drawn",
+      "name": "20_crossbow",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_worm_eaten_arbalest_far_drawn",
+      "pos": [
+       295.2,
+       215.4
+      ],
+      "size": [
+       80.0,
+       22.67
+      ],
+      "when": "drawn",
+      "name": "held_far_drawn",
+      "bone": "crossbow",
+      "z": 17.7
+     },
+     {
+      "file": "w_worm_eaten_arbalest_far_half",
+      "pos": [
+       306.6,
+       215.4
+      ],
+      "size": [
+       74.67,
+       18.0
+      ],
+      "when": "half",
+      "name": "held_far_half",
+      "bone": "crossbow",
+      "z": 17.7
+     },
+     {
+      "file": "w_worm_eaten_arbalest_near_half",
+      "pos": [
+       259.8,
+       210.6
+      ],
+      "size": [
+       92.0,
+       38.0
+      ],
+      "when": "half",
+      "name": "held_near_half",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_worm_eaten_arbalest_far_loose",
+      "pos": [
+       320.4,
+       215.4
+      ],
+      "size": [
+       68.0,
+       16.0
+      ],
+      "when": "loose",
+      "name": "held_far_loose",
+      "bone": "crossbow",
+      "z": 17.7
+     },
+     {
+      "file": "w_worm_eaten_arbalest_near_loose",
+      "pos": [
+       262.8,
+       210.6
+      ],
+      "size": [
+       88.67,
+       36.0
+      ],
+      "when": "loose",
+      "name": "held_near_loose",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_worm_eaten_arbalest_bolt",
+      "pos": [
+       295.8,
+       197.4
+      ],
+      "size": [
+       72.67,
+       38.0
+      ],
+      "when": "bolt",
+      "name": "held_bolt",
+      "bone": "crossbow",
+      "z": 18.2
+     },
+     {
+      "file": "w_worm_eaten_arbalest_strap_loose",
+      "pos": [
+       174.6,
+       213.6
+      ],
+      "size": [
+       156.0,
+       81.33
+      ],
+      "when": "strap_loose",
+      "name": "held_strap_loose",
+      "bone": "crossbow",
+      "z": 20.2
+     },
+     {
+      "file": "w_worm_eaten_arbalest_strap_half",
+      "pos": [
+       174.6,
+       219.6
+      ],
+      "size": [
+       142.67,
+       75.33
+      ],
+      "when": "strap_half",
+      "name": "held_strap_half",
+      "bone": "crossbow",
+      "z": 20.2
+     }
+    ]
+   },
+   "pursuivant__arbalester": {
+    "put": [
+     {
+      "file": "w_worm_eaten_arbalest_stock",
+      "pos": [
+       168.6,
+       198.6
+      ],
+      "size": [
+       208.0,
+       122.67
+      ],
+      "name": "18_crossbow",
+      "bone": "crossbow",
+      "z": 18
+     },
+     {
+      "file": "w_worm_eaten_arbalest_near_drawn",
+      "pos": [
+       256.2,
+       210.6
+      ],
+      "size": [
+       96.0,
+       40.0
+      ],
+      "when": "drawn",
+      "name": "20_crossbow",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_worm_eaten_arbalest_far_drawn",
+      "pos": [
+       295.2,
+       215.4
+      ],
+      "size": [
+       80.0,
+       22.67
+      ],
+      "when": "drawn",
+      "name": "held_far_drawn",
+      "bone": "crossbow",
+      "z": 17.7
+     },
+     {
+      "file": "w_worm_eaten_arbalest_far_half",
+      "pos": [
+       306.6,
+       215.4
+      ],
+      "size": [
+       74.67,
+       18.0
+      ],
+      "when": "half",
+      "name": "held_far_half",
+      "bone": "crossbow",
+      "z": 17.7
+     },
+     {
+      "file": "w_worm_eaten_arbalest_near_half",
+      "pos": [
+       259.8,
+       210.6
+      ],
+      "size": [
+       92.0,
+       38.0
+      ],
+      "when": "half",
+      "name": "held_near_half",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_worm_eaten_arbalest_far_loose",
+      "pos": [
+       320.4,
+       215.4
+      ],
+      "size": [
+       68.0,
+       16.0
+      ],
+      "when": "loose",
+      "name": "held_far_loose",
+      "bone": "crossbow",
+      "z": 17.7
+     },
+     {
+      "file": "w_worm_eaten_arbalest_near_loose",
+      "pos": [
+       262.8,
+       210.6
+      ],
+      "size": [
+       88.67,
+       36.0
+      ],
+      "when": "loose",
+      "name": "held_near_loose",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_worm_eaten_arbalest_bolt",
+      "pos": [
+       295.8,
+       197.4
+      ],
+      "size": [
+       72.67,
+       38.0
+      ],
+      "when": "bolt",
+      "name": "held_bolt",
+      "bone": "crossbow",
+      "z": 18.2
+     },
+     {
+      "file": "w_worm_eaten_arbalest_strap_loose",
+      "pos": [
+       174.6,
+       213.6
+      ],
+      "size": [
+       156.0,
+       81.33
+      ],
+      "when": "strap_loose",
+      "name": "held_strap_loose",
+      "bone": "crossbow",
+      "z": 20.2
+     },
+     {
+      "file": "w_worm_eaten_arbalest_strap_half",
+      "pos": [
+       174.6,
+       219.6
+      ],
+      "size": [
+       142.67,
+       75.33
+      ],
+      "when": "strap_half",
+      "name": "held_strap_half",
+      "bone": "crossbow",
+      "z": 20.2
+     }
+    ]
+   },
+   "pursuivant__inquisitor": {
+    "put": [
+     {
+      "file": "w_worm_eaten_arbalest_stock",
+      "pos": [
+       168.6,
+       198.6
+      ],
+      "size": [
+       208.0,
+       122.67
+      ],
+      "name": "16_crossbow",
+      "bone": "crossbow",
+      "z": 16
+     },
+     {
+      "file": "w_worm_eaten_arbalest_near_drawn",
+      "pos": [
+       256.2,
+       210.6
+      ],
+      "size": [
+       96.0,
+       40.0
+      ],
+      "when": "drawn",
+      "name": "18_crossbow",
+      "bone": "crossbow",
+      "z": 18
+     },
+     {
+      "file": "w_worm_eaten_arbalest_far_drawn",
+      "pos": [
+       295.2,
+       215.4
+      ],
+      "size": [
+       80.0,
+       22.67
+      ],
+      "when": "drawn",
+      "name": "held_far_drawn",
+      "bone": "crossbow",
+      "z": 15.7
+     },
+     {
+      "file": "w_worm_eaten_arbalest_far_half",
+      "pos": [
+       306.6,
+       215.4
+      ],
+      "size": [
+       74.67,
+       18.0
+      ],
+      "when": "half",
+      "name": "held_far_half",
+      "bone": "crossbow",
+      "z": 15.7
+     },
+     {
+      "file": "w_worm_eaten_arbalest_near_half",
+      "pos": [
+       259.8,
+       210.6
+      ],
+      "size": [
+       92.0,
+       38.0
+      ],
+      "when": "half",
+      "name": "held_near_half",
+      "bone": "crossbow",
+      "z": 18
+     },
+     {
+      "file": "w_worm_eaten_arbalest_far_loose",
+      "pos": [
+       320.4,
+       215.4
+      ],
+      "size": [
+       68.0,
+       16.0
+      ],
+      "when": "loose",
+      "name": "held_far_loose",
+      "bone": "crossbow",
+      "z": 15.7
+     },
+     {
+      "file": "w_worm_eaten_arbalest_near_loose",
+      "pos": [
+       262.8,
+       210.6
+      ],
+      "size": [
+       88.67,
+       36.0
+      ],
+      "when": "loose",
+      "name": "held_near_loose",
+      "bone": "crossbow",
+      "z": 18
+     },
+     {
+      "file": "w_worm_eaten_arbalest_bolt",
+      "pos": [
+       295.8,
+       197.4
+      ],
+      "size": [
+       72.67,
+       38.0
+      ],
+      "when": "bolt",
+      "name": "held_bolt",
+      "bone": "crossbow",
+      "z": 16.2
+     },
+     {
+      "file": "w_worm_eaten_arbalest_strap_loose",
+      "pos": [
+       174.6,
+       213.6
+      ],
+      "size": [
+       156.0,
+       81.33
+      ],
+      "when": "strap_loose",
+      "name": "held_strap_loose",
+      "bone": "crossbow",
+      "z": 18.2
+     },
+     {
+      "file": "w_worm_eaten_arbalest_strap_half",
+      "pos": [
+       174.6,
+       219.6
+      ],
+      "size": [
+       142.67,
+       75.33
+      ],
+      "when": "strap_half",
+      "name": "held_strap_half",
+      "bone": "crossbow",
+      "z": 18.2
+     }
+    ]
+   },
+   "pursuivant__pyrewarden": {
+    "put": [
+     {
+      "file": "w_worm_eaten_arbalest_stock",
+      "pos": [
+       168.6,
+       198.6
+      ],
+      "size": [
+       208.0,
+       122.67
+      ],
+      "name": "20_crossbow",
+      "bone": "crossbow",
+      "z": 20
+     },
+     {
+      "file": "w_worm_eaten_arbalest_near_drawn",
+      "pos": [
+       256.2,
+       210.6
+      ],
+      "size": [
+       96.0,
+       40.0
+      ],
+      "when": "drawn",
+      "name": "22_crossbow",
+      "bone": "crossbow",
+      "z": 22
+     },
+     {
+      "file": "w_worm_eaten_arbalest_far_drawn",
+      "pos": [
+       295.2,
+       215.4
+      ],
+      "size": [
+       80.0,
+       22.67
+      ],
+      "when": "drawn",
+      "name": "held_far_drawn",
+      "bone": "crossbow",
+      "z": 19.7
+     },
+     {
+      "file": "w_worm_eaten_arbalest_far_half",
+      "pos": [
+       306.6,
+       215.4
+      ],
+      "size": [
+       74.67,
+       18.0
+      ],
+      "when": "half",
+      "name": "held_far_half",
+      "bone": "crossbow",
+      "z": 19.7
+     },
+     {
+      "file": "w_worm_eaten_arbalest_near_half",
+      "pos": [
+       259.8,
+       210.6
+      ],
+      "size": [
+       92.0,
+       38.0
+      ],
+      "when": "half",
+      "name": "held_near_half",
+      "bone": "crossbow",
+      "z": 22
+     },
+     {
+      "file": "w_worm_eaten_arbalest_far_loose",
+      "pos": [
+       320.4,
+       215.4
+      ],
+      "size": [
+       68.0,
+       16.0
+      ],
+      "when": "loose",
+      "name": "held_far_loose",
+      "bone": "crossbow",
+      "z": 19.7
+     },
+     {
+      "file": "w_worm_eaten_arbalest_near_loose",
+      "pos": [
+       262.8,
+       210.6
+      ],
+      "size": [
+       88.67,
+       36.0
+      ],
+      "when": "loose",
+      "name": "held_near_loose",
+      "bone": "crossbow",
+      "z": 22
+     },
+     {
+      "file": "w_worm_eaten_arbalest_bolt",
+      "pos": [
+       295.8,
+       197.4
+      ],
+      "size": [
+       72.67,
+       38.0
+      ],
+      "when": "bolt",
+      "name": "held_bolt",
+      "bone": "crossbow",
+      "z": 20.2
+     },
+     {
+      "file": "w_worm_eaten_arbalest_strap_loose",
+      "pos": [
+       174.6,
+       213.6
+      ],
+      "size": [
+       156.0,
+       81.33
+      ],
+      "when": "strap_loose",
+      "name": "held_strap_loose",
+      "bone": "crossbow",
+      "z": 22.2
+     },
+     {
+      "file": "w_worm_eaten_arbalest_strap_half",
+      "pos": [
+       174.6,
+       219.6
+      ],
+      "size": [
+       142.67,
+       75.33
+      ],
+      "when": "strap_half",
+      "name": "held_strap_half",
+      "bone": "crossbow",
+      "z": 22.2
+     }
+    ]
+   }
+  },
+  "bow": {
+   "shoot": "shot",
+   "heavy_shot": "shot",
+   "span": "span"
   }
  }
 }

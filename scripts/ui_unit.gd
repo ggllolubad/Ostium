@@ -268,6 +268,8 @@ func refresh(u: Dictionary, pred: Dictionary, s: Dictionary) -> void:
 	if vial != null:
 		vial.refresh(u, _bars_ready)
 		_bars_ready = true
+	if bone != null and not pred.is_empty() and mp != null and not mp.busy():
+		bone.string_rests(int(u.st.get("spanned", 0)) > 0)   # a given bow, while the round is planned
 	_build_effects(_effect_list(u))
 	queue_redraw()
 

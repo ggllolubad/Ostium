@@ -3537,7 +3537,7 @@ func _motion_impact(fx: String, v: UiUnit, targets: Array, effect: String, elem:
 			"melee":
 				Vfx.slash(fx_layer, to, col, v.facing, true)
 			"crush":
-				Vfx.crush(fx_layer, to, col, v.facing)
+				Vfx.crush(fx_layer, to + Vector2(-0.1 * v.facing, -0.24) * tv.sprite_size, col, v.facing)   # an overhand weight lands on the head and shoulders
 			"quake":
 				# a ruler's blow that lands on the whole line at once (a breach, a broadside, the axe in the floor)
 				Vfx.slash(fx_layer, to, col, v.facing, true)

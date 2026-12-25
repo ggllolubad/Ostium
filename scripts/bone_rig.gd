@@ -83,9 +83,50 @@ func hold(e: Dictionary) -> void:
 		layer_tex[l.name] = _entry(String(l.get("file", l.name)), l)
 	if e.has("thrown"):
 		thrown = _entry(String(e.thrown.file), e.thrown)
+	bow = e.get("bow", {})
+	upright = e.get("upright", {})
+	rest = e.get("rest", {})
 	order = rig.layers.duplicate()
 	order.sort_custom(func(a, b): return a.z < b.z)
 	queue_redraw()
+
+var upright := {}   # bone -> how many degrees it may lean from how it was drawn, whatever the arm does: a full jug on a hand (MotionPlayer._level)
+var rest := {}   # bone -> degrees it is turned for good to carry the thing: an arm held lower
+
+## A bow that is given is drawn loose, half and drawn, its bolt and the strap it is spanned with by themselves; layers with a "when" are seen only while
+## that stands here. A clip of the kind "shot" lets the string go at its impact (and spans it first if it was loose);
+## a "span" hooks the strap on, pulls, and lays a bolt in once the string is on the nut.
+var bow := {}   # clip -> "shot" | "span"
+var showing := ["drawn", "bolt"]
+var _was_loose := false   # how the string stood when the clip began
+func string_at(clip: String, u: float, impact: float, begins: bool) -> void:
+	if not bow.has(clip):
+		if begins and not showing.has("loose"):
+			_show(["drawn", "bolt"])   # a pull broken off by something else
+		return
+	if begins:
+		_was_loose = showing.has("loose")
+	var now := ["drawn", "bolt"]
+	if bow[clip] == "shot":
+		if u >= impact:
+			now = ["loose"]
+		elif _was_loose:
+			var q := u / maxf(impact, 0.01)
+			now = ["loose"] if q < 0.12 else ["half"] if q < 0.3 else ["drawn"] if q < 0.45 else now
+	elif _was_loose:
+		var q := u / maxf(impact, 0.01)
+		now = ["loose"] if q < 0.35 else ["loose", "strap_loose"] if q < 0.82 else ["half", "strap_half"] if q < 1.0 else ["drawn"] if q < 1.3 else now
+	_show(now)
+
+## Between the rounds the bow stands as its badge says.
+func string_rests(spanned: bool) -> void:
+	if not bow.is_empty():
+		_show(["drawn", "bolt"] if spanned else ["loose"])
+
+func _show(now: Array) -> void:
+	if now != showing:
+		showing = now
+		queue_redraw()
 
 static func _nudge(d: Dictionary, k: String, by: Vector2) -> void:
 	d[k] = [float(d[k][0]) + by.x, float(d[k][1]) + by.y]
@@ -267,6 +308,8 @@ func _draw() -> void:
 	for l in order:
 		var lt: Array = layer_tex.get(l.name, [])
 		if lt.is_empty() or lt[0] == null or (hide_layers.has(l.name) and not l.has("file")):
+			continue
+		if l.has("when") and not showing.has(l.when):
 			continue
 		if not skip_bones.is_empty() and _under(String(l.bone), skip_bones):
 			continue
