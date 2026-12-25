@@ -6,13 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd campg0 python3 tools/art/camp_rooms.py nave crypt_vault rime_crevasse
-cmd campg1 python3 tools/art/camp_rooms.py rime_hall foundry_floor foundry_mould
-cmd campg2 python3 tools/art/camp_rooms.py baths_cistern baths_furnace pits_shaft
-cmd campg3 python3 tools/art/camp_rooms.py pits_chapel pyre_stake pyre_crypt
-cmd campg4 python3 tools/art/camp_rooms.py spire_top spire_stair fleet_deck
-cmd campg5 python3 tools/art/camp_rooms.py fleet_hold barrow_mound barrow_tomb
-cmd campg6 python3 tools/art/camp_rooms.py silence_camp silence_shrine coast_cliffs
-cmd campg7 python3 tools/art/camp_rooms.py coast_cove hive_road hive_brood
-cmd campg8 python3 tools/art/camp_rooms.py sky_ruins sky_choir mire_bog
-cmd campg9 python3 tools/art/camp_rooms.py mire_hut garden_grove garden_walk
+figures --px 2 --ss 2 ky_wenna_table ky_fenn_table ky_godric_room
+figures --px 2 --ss 2 ky_godric
