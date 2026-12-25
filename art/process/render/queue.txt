@@ -6,5 +6,11 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-figures --px 2 --ss 2 ky_wenna_table ky_fenn_table ky_godric_room
-figures --px 2 --ss 2 ky_godric
+cmd u1smi_still python3 art/abbey_mock/ink3/table_smithy.py still
+cmd u1smi_m3 python3 art/abbey_mock/ink3/table_smithy.py move 17 24
+cmd u1cha_room python3 art/abbey_mock/ink3/table_chapter.py room
+cmd u1cha_still python3 art/abbey_mock/ink3/table_chapter.py still
+cmd u1cha_m1 python3 art/abbey_mock/ink3/table_chapter.py move 1 8
+cmd u1cha_m2 python3 art/abbey_mock/ink3/table_chapter.py move 9 16
+cmd u1cha_m3 python3 art/abbey_mock/ink3/table_chapter.py move 17 24
+cmd u1cha_flow python3 art/abbey_mock/ink3/table_chapter.py flow
