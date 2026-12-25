@@ -9,7 +9,7 @@
 // Bones and parents as in the first drawing (worlds/keepers.js wenna).
 'use strict';
 const Q = require('./kit_keep2');
-const { pressHand, behindTable } = require('./kit_keep3');
+const { plantHand, behindTable } = require('./kit_keep3');
 const { KK, V2, T2, K, E, B, INK, split, side, T, folds, on, plane, face, flatHand, rope, belt, ropeEnd, hide, wool, breath, stain, shoe, hoseLeg } = Q;
 const { add, sub, mul, lerp, rot, mix, limb, lp, ell, frame, norm, Fig } = E;
 const { clipTo } = T2;
@@ -79,9 +79,9 @@ function draw(room) {
     : { light: [0.6, -0.8], keyTint: '#ffc078', shadowTint: '#1a1e30', rim: '#9fb0d8', rimDir: [-1, -0.25], grimeY: 690 }));
   const H = 96, HC = [390, 246], hA = 0.06;
   // in the ward she stands behind her own treatment table: its far edge at y 524 of this canvas, the patient's sheet from 543 on (art/abbey_mock/ink3/table_infirmarium.py). Both arms
-  // go down straight, elbows locked, and the hands lie on the sheet: HN, HF are where the wrists stand on the board. In the yard she leans on her trestle, whose top is at 466..506
-  const HN = [243, 540], HF = [452, 533];
-  const SN = tbl ? [296, 338] : [300, 336], EN = tbl ? [254, 434] : [334, 426], WN = tbl ? [249, 519] : [396, 492], SF = tbl ? [392, 332] : [392, 330], EF = tbl ? [431, 424] : [416, 414], WF = tbl ? [456, 512] : [462, 478];
+  // go down straight, elbows locked, and the hands lie on the sheet: HN, HF are the wrists. In the yard she leans on her trestle, whose top is at 466..506
+  const HN = [247, 523], HF = [448, 517];
+  const SN = tbl ? [296, 338] : [300, 336], EN = tbl ? [256, 432] : [334, 426], WN = tbl ? [250, 518] : [396, 492], SF = tbl ? [392, 332] : [392, 330], EF = tbl ? [431, 424] : [416, 414], WF = tbl ? [448, 512] : [462, 478];
   const WB = [300, 474], AF = [350, 756], AN = [250, 760];
   f.joint('pelvis', [286, 494]).joint('torso', WB, 'pelvis').joint('head', [348, 300], 'torso').joint('skirt', WB, 'pelvis').joint('robe_back', [280, 316], 'torso').joint('apron', [334, 472], 'torso');
   f.joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n').joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f');
@@ -132,7 +132,7 @@ function draw(room) {
   mask(f, 268, 524);
 
   if (!tbl) table(f, room);
-  if (tbl) { f.bone('hand_f'); pressHand(f, HF, 0.36, 70, mix(SK.skin, SK.shade, 0.08), SK.shade, 1, { tips: FROST, el: 0.36, spread: 1.6, press: 0.5, stand: 0.215 }); }
+  if (tbl) { f.bone('hand_f'); plantHand(f, HF, -1, -1, 19.5, mix(SK.skin, SK.shade, 0.08), SK.shade, { tips: FROST, aw: 15.5, up: 9 }); }
   else f.bone('hand_f'), flatHand(f, [462, 484], -0.05, 68, mix(SK.skin, SK.shade, 0.08), SK.shade, { thumb: 'near', tips: FROST, spread: 1.3, dep: 0.36 });
 
   // ---- head. The vinegar cloth and the wimple's throat are the torso's; the face looks out from them
@@ -159,7 +159,7 @@ function draw(room) {
   T2.bareArm(f, SN, EN, WN, tbl ? [64, 58, 50, 56, 35] : [68, 64, 54, 62, 38], SK.skin, ['upperarm_n', 'forearm_n'], split, side, { swell: true });
   f.bone('upperarm_n'); T2.rolledSleeve(f, SN, EN, 74, 70, 0.6, HAB.c);
   { const p = lp(SN, EN, 0.72, -20), q = lp(SN, EN, 0.84, -12); f.line([p, q], 3.4, INK, { straight: true }); f.line([p, q], 1.7, '#c8ccd0', { straight: true }); f.flat(ell(p, 2.6, 2.6, 0, 8), '#e4e8ea', { stroke: INK, sw: 1.1 }); }
-  if (tbl) { f.bone('hand_n'); pressHand(f, HN, 0.44, 74, SK.skin, SK.shade, -1, { tips: FROST, el: 0.36, spread: 1.6, press: 0.5, fw: 1.05, stand: 0.245 }); }
+  if (tbl) { f.bone('hand_n'); plantHand(f, HN, 1, 3, 21, SK.skin, SK.shade, { tips: FROST, aw: 17.5, up: 9 }); }
   if (!tbl) f.bone('hand_n'), flatHand(f, [WN[0] - 2, 498], -0.05, 74, SK.skin, SK.shade, { thumb: 'far', tips: FROST, spread: 1.6, fw: 1.05, dep: 0.36 });
   if (!room) { f.bone('head'); breath(f, hf([[0.4, 0.27]])[0], [1, 0.0]); }
   return tbl ? behindTable(f, 526, ['hand_n', 'forearm_n', 'hand_f', 'forearm_f'], ['thigh_n', 'thigh_f', 'shin_n', 'shin_f', 'foot_n', 'foot_f']) : f;

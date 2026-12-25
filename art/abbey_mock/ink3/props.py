@@ -791,7 +791,7 @@ def bed(S, o, ux, uz, seed=1, sleeper=None, blanket='#6a3a2c', stripe=None, L=1.
             t = np.clip((a - (e - rnd_)) / rnd_, 0, 1)
             y = np.where(a < e, y - rnd_ * 0.5 * t ** 2, y - rnd_ * 0.5 - (a - e))
             fo = 0.034 * (0.6 + 0.4 * np.sin(x * 7 + sd)) * np.sin(x * 19 + sd + 2 * np.sin(x * 5)) * np.clip((a - e) / 0.2, 0, 1)
-            z = z + np.sign(s) * (fo + 0.012 * np.clip((a - e) / 0.05, 0, 1))
+            z = z + np.sign(s) * (fo + (0.012 + up) * np.clip((a - e) / 0.05, 0, 1))      # what lies over another hangs outside it, or it pokes through
             wr = geo.fbm(np.stack([x * 5.5 + z * 3, z * 6, 0 * x], -1), seed + 3, 3) * 0.020 + 0.010 * np.sin(x * 17 - z * 9 + sd) * np.exp(-((z - lie) / 0.3) ** 2)
             q = x * 1.9 - np.abs(z - lie) * 3.1 + 0.5 * geo.fbm(np.stack([x * 2.2, z * 2.2, 0 * x + 5], -1), seed + 8, 2)      # pulls: from the body out and down to the rails
             wr = wr + 0.022 * (1 - np.abs(np.sin(q * 3.1))) ** 3 * np.clip(np.abs(z - lie) / 0.16, 0, 1)
@@ -802,7 +802,7 @@ def bed(S, o, ux, uz, seed=1, sleeper=None, blanket='#6a3a2c', stripe=None, L=1.
     m = cover(x0, L - 0.035, 0.012, hang, seed)
     covers = [m.copy()]
     S.add(P(thick(m, 0.012)), 'cloth', blanket, stripe, (0.42 if stripe else 0, 150, 0.1, 0.10), tag=tag, shine=0.06)
-    covers.append(cover(x0 - 0.10, x0 + 0.10, 0.026, hang * 0.72, seed + 1)); S.add(P(thick(covers[1].copy(), 0.010)), 'sheet', '#c8c0ac', '#9c8e74', (0, 0, 0.1, 0.3), tag=tag, ink=0.9)
+    covers.append(cover(x0 - 0.10, x0 + 0.10, 0.030, hang * 0.72, seed)); S.add(P(thick(covers[1].copy(), 0.010)), 'sheet', '#c8c0ac', '#9c8e74', (0, 0, 0.1, 0.3), tag=tag, ink=0.9)
     if patch:
         q = grid(lambda u, v: (1.15 + u * 0.17, tp(1.15 + u * 0.17, 0.20 + v * 0.17) + 0.030 + 0.004 * np.sin(u * 7), 0.20 + v * 0.17), 8, 8)
         S.add(P(q), 'cloth', patch, None, (0, 180, 0, 0.1), tag=tag, ink=0.7)
@@ -820,7 +820,7 @@ def bed(S, o, ux, uz, seed=1, sleeper=None, blanket='#6a3a2c', stripe=None, L=1.
         def y(x, z, up=0.0):       # the blanket's own height there, its folds with it
             near = lies[(np.abs(lies[:, 0] - x) < 0.035) & (np.abs(lies[:, 2] - z) < 0.035)]
             return float(np.percentile(near[:, 1], 80)) + 0.012 + up if len(near) else float(tp(A(x), A(z))) + 0.03 + up
-        J = [(0.33, y(.46, -.13) - 0.055, -0.15), (0.46, y(.46, -.18, .026), -0.185), (0.62, y(.62, -.20, .040), -0.205), (0.72, y(.72, -.185, .038), -0.19), (0.82, y(.82, -.10, .030), -0.105), (0.895, y(.89, -.04, .024), -0.040)]
+        J = [(0.34, y(.46, -.13) - 0.050, -0.150), (0.43, y(.46, -.19, .026), -0.200), (0.53, y(.53, -.235, .036), -0.240), (0.585, y(.585, -.235, .034), -0.238), (0.625, y(.625, -.19, .034), -0.195), (0.665, y(.665, -.11, .030), -0.110), (0.70, y(.70, -.035, .026), -0.035)]      # down to the elbow, a bend, and back over the breast
         S.add(P(tube(J, [0.052, 0.054, 0.049, 0.045, 0.039, 0.037], 14, smooth=5)), 'sheet', '#c0b8a4', '#98896e', (0, 0, 0, 0.3), tag=tag)
         d = A(J[-1], float) - A(J[-2], float); an = np.degrees(np.arctan2(d[2], d[0])); f = lambda k: (J[-1][0] + np.cos(np.radians(an)) * k, J[-1][2] + np.sin(np.radians(an)) * k)
         a, b = f(-0.035), f(0.060); S.add(P(tube([(a[0], J[-1][1], a[1]), (b[0], y(*b, .016), b[1])], [0.024, 0.020], 10)), 'skin', skin, tag=tag, ink=0.8)      # the wrist, out of its cuff

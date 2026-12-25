@@ -79,4 +79,31 @@ function behindTable(f, y, over, drop = []) {
   const r0 = f.runs.bind(f); f.defs.push(`<clipPath id="behind${f.o.seed}"><rect x="-400" y="-400" width="1400" height="${400 + y}"/></clipPath>`);
   f.runs = () => r0().filter(r => !drop.includes(r.bone)).map(r => over.includes(r.bone) ? r : Object.assign({}, r, { body: `<g clip-path="url(#behind${f.o.seed})">${r.body}</g>` })); return f;
 }
-module.exports = { nape, pressHand, behindTable };
+// a hand planted on a board with the weight of a straight arm on it, its fingers TOWARD US (turned sideways it is a shin and a foot: reviewer, 2026-12-24). The arm comes down from behind and above;
+// under it the back of the hand slopes to the knuckles, and the fingers fan out over the board, the thumb lying inward.
+// W: the middle of the wrist, canvas; it stands o.up above the board. x: +1 when the thumb is to the picture's right. turn: which way the hand looks (px of its middle finger sideways). s: half its breadth
+function plantHand(f, W, x, turn, s, skin, shade, o = {}) {
+  const dk = mix(skin, '#2a1210', 0.55), lt = mix(skin, '#fff3dc', 0.5), aw = o.aw || s * 0.82, up = o.up || s * 0.5, w = s * 0.5, M = (u, v, c) => { const q = [W[0] + u * s * x + turn * Math.max(0, v), W[1] + (v < 0.8 ? v : 0.8 + (v - 0.8) * 0.9) * s]; return c ? [...q, 1] : q; };
+  // knuckles of index, middle, ring, little (thumb's side first), where their joints and ends lie
+  const K0 = [[0.62, 0.86], [0.2, 1.0], [-0.24, 0.98], [-0.64, 0.82]], K1 = [[0.86, 1.42], [0.26, 1.66], [-0.4, 1.6], [-0.98, 1.26]], K2 = [[0.95, 1.8], [0.3, 2.12], [-0.5, 2.02], [-1.22, 1.55]], K3 = [[0.98, 2.1], [0.31, 2.46], [-0.56, 2.34], [-1.38, 1.76]], KW = [0.94, 1, 0.96, 0.82];
+  const T1 = [[0.62, 0.42], [1.12, 0.72], [1.6, 0.98], [1.98, 1.1]];
+  // the dark it lies in: close under every finger, soft around the whole
+  const pts = [[-0.9, 0.7], ...K3.slice().reverse(), T1[3], [0.8, 0.5]].map(q => M(...q)); Q.soft(f, M(0.05, 1.45), s * 1.75, s * 1.0, '#0c0604', 0.5);
+  f.flat([...pts].map(q => add(q, [0, s * 0.13])), '#0c0604', { op: 0.42 });
+  const fing = (J, k, tip) => { f.stroke(J.slice(1).map(q => add(q, [0, w * 0.44])), w * 0.55, '#0a0504', { op: 0.7 }); inkedFinger(f, J, w * 1.0 * k, w * 0.74 * k, skin, tip); const a = J[3], b = J[2], g = norm(sub(a, b)), c = add(a, mul(g, w * 0.1)), an = Math.atan2(g[1], g[0]); f.flat(ell(c, w * 0.2, w * 0.17, an, 9), mix(mix(tip || skin, '#2a1c14', 0.15), '#d8c4a8', 0.45), { stroke: INK, sw: 0.6 }); };
+  const tips = o.tips;
+  fing(T1.map(q => M(...q)), 1.12, tips);
+  for (const i of [3, 0, 2, 1]) fing([K0[i], K1[i], K2[i], K3[i]].map(q => M(...q)), KW[i], tips);
+  // the back of the hand, one form with the wrist: no higher than the wrist is thick, nothing standing out behind it
+  const bk = [[-aw / s, -up / s], [-aw / s * 0.98, 0.1], [-0.86, 0.5], [-0.92, 0.84], [-0.68, 1.06], [-0.44, 1.02], [-0.24, 1.22], [-0.02, 1.12], [0.2, 1.24], [0.42, 1.06], [0.64, 1.1], [0.9, 0.86], [0.96, 0.62], [aw / s * 1.02, 0.2], [aw / s, -up / s]].map(q => M(...q));
+  const d = f.part(bk, skinLook(f, skin, shade, { inkW: 0, inkHeavy: 0, maxShade: 6 }));
+  clipTo(f, d, () => {
+    plane(f, [[-1.1, 0.0], [-0.72, 0.2], [-0.7, 0.9], [-1.1, 1.1]].map(q => M(...q)), shade, 0.5); plane(f, [[-0.3, 0.0], [0.5, 0.0], [0.6, 0.6], [0.3, 0.9], [-0.3, 0.86]].map(q => M(...q)), lt, 0.3);
+    K0.forEach(([u, v], i) => { f.stroke([M(u * 0.5, 0.06), M(u * 0.8, 0.45), M(u, v - 0.06)], w * 0.17, dk, { op: 0.45 }); f.stroke([M(u * 0.5 + 0.06, 0.1), M(u * 0.8 + 0.07, 0.45), M(u + 0.06, v - 0.1)], w * 0.12, lt, { op: 0.5 }); f.flat(ell(M(u, v + 0.02), w * 0.4, w * 0.3, 0, 9), mix(lt, '#fff6ea', o.press ?? 0.3), { op: 0.6 }); f.line([M(u - 0.15, v + 0.12), M(u, v + 0.2), M(u + 0.15, v + 0.12)], 1.1, INK, { op: 0.5 }); });
+    for (let i = 0; i < 3; i++) { const q = lerp(K0[i], K0[i + 1], 0.5); f.stroke([M(q[0] * 0.92, q[1] - 0.2), M(q[0], q[1] + 0.2)], w * 0.22, dk, { op: 0.6 }); }
+    f.line([M(0.1, 0.0), M(-0.02, 0.28), M(0.12, 0.5), M(0.0, 0.76)], 1.2, '#5c5a78', { op: 0.42 });
+    for (const [v, k] of [[-0.02, 0.62], [0.13, 0.5]]) f.line([M(-k, v - 0.03), M(0, v + 0.05), M(k, v - 0.03)], 1.4, INK, { op: 0.5 });      // the skin folds across the wrist, bent back
+  });
+  f.line(bk.slice(1, 5), 2.2, INK); f.line(bk.slice(11, 14), 1.8, INK);
+}
+module.exports = { nape, pressHand, plantHand, behindTable };

@@ -22,6 +22,8 @@ var views: Array = []        # the same thing drawn from the door and from half 
 var shade: Sprite2D
 var touch: Sprite2D = null   # its shadow as seen from the door, close about it
 var _td := {}
+var _door := Vector2(1, 0)     # places.<place>.door in table.json: how much smaller, and how many stage px further back, it stands seen from the door, where the low eye would lay it over its own price slip
+var _dk := 1.0
 var _tc: TableSet.Cam = null
 var _tk := 1.0               # paper throws less than a bottle
 var lift := 0.0: set = _set_lift
@@ -43,6 +45,8 @@ func setup(k: TableSet, plc: String, thing: String, at: Vector2, under: Node) ->
 	_d = S.map.get(thing, {})
 	spot = Vector2(_d.at[0], _d.at[1]) if _d.has("at") else at
 	var pl: Dictionary = (k.J.places as Dictionary).get(plc, {})
+	if pl.has("door"):
+		_door = Vector2(pl.door[0], pl.door[1])
 	world = k.table.at(spot, float(pl.get("y", k.top + 0.008)))
 	pic = _sprite(S.tex, _d.get("r", []))
 	add_child(pic)
@@ -80,6 +84,7 @@ func _touch(t: Texture2D, d: Dictionary, cam: TableSet.Cam, under: Node) -> void
 	touch = _sprite(t, _td.r)
 	var m := ShaderMaterial.new()
 	m.shader = CONTACT
+	m.set_shader_parameter("spx", px)
 	touch.material = m
 	under.add_child(touch)
 
@@ -129,7 +134,9 @@ func pose(u: float, c: TableSet.Cam = null) -> void:
 		return
 	if c == null:
 		c = kit.between(u)
-	position = c.see(world)
+	var near := smoothstep(0.0, 0.6, u)
+	_dk = lerpf(_door.x, 1.0, near)
+	position = c.see(world) + Vector2(0, _door.y * (1.0 - near))
 	var st := _stand(pic, _d, kit.table, c)
 	shade.position = position + Vector2(_d.so[0], _d.so[1] * st.y) * st.x
 	shade.scale = Vector2(_d.sw[0] / _d.s[2], _d.sw[1] / _d.s[3] * st.y) * st.x
@@ -154,7 +161,7 @@ func pose(u: float, c: TableSet.Cam = null) -> void:
 
 ## A picture drawn from `from`, as it stands seen from `c`: nearer or farther, and flatter the lower the eye is. Returns both factors.
 func _stand(s: Sprite2D, d: Dictionary, from: TableSet.Cam, c: TableSet.Cam) -> Vector2:
-	var k := c.scale_at(world) / from.scale_at(world)
+	var k := c.scale_at(world) / from.scale_at(world) * _dk
 	var q := c.steep(world) / from.steep(world)
 	s.position = Vector2(d.o[0], d.o[1] * q) * k
 	s.scale = Vector2(d.w[0] / d.r[2], d.w[1] / d.r[3] * q) * k
