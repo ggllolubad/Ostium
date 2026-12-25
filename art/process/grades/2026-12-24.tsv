@@ -631,3 +631,5 @@ thing_brass_alembic	thing (gear)	B	later look	hovers above its shadow on the Alm
 bag_billman_at_camp	inventory screen	B	1	he stands, head cut by the upper edge
 motion_pursuivant_span	motion	A-	3	bell goes under the ground line
 keeper_wenna	character	A-	4	hand hardly wider than the wrist
+camp_mire_drown	camp ground	B+	2	-
+camp_barrow_mound	camp ground	B+	2	crow without a shadow
