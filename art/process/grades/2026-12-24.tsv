@@ -589,3 +589,8 @@ vessel_with_chrism_jar	character (weapon)	A-	1	honey is brown sticks
 vessel_with_empty_monstrance	character (weapon)	B+	1	gold leaves have become bundles of wood
 motion_pursuivant_shoot	motion	A-	1	-
 motion_pursuivant_span	motion	B+	1	no foot in the stirrup
+guest_soldier	character	A-	3	collar ends in a knob
+scribe_old	character	A-	3	near shoe without a toe
+scribe_young	character	A-	3	far hand in the colour of the wood
+table_guesthouse	shop table	B+	4	-
+table_smithy	shop table	B+	4	lowest thong open
