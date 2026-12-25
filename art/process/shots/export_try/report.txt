@@ -1,0 +1,44 @@
+[0 min] start, 80G free
+[17 min] imported, 78G free
+850 patterns, 895 MB of source files left out of the web demo
+web demo: 33112 textures and 281 sounds repacked smaller; reimport before exporting
+[31 min] FAIL  web demo pack (itch file limit): 289 MB (limit 199)
+total 317816
+drwxr-xr-x 2 runner runner      4096 Dec 25 07:35 .
+drwxr-xr-x 3 runner runner      4096 Dec 25 07:04 ..
+-rw-rw-rw- 1 runner runner     38624 Dec 25 07:35 index.apple-touch-icon.png
+-rw-rw-rw- 1 runner runner      7298 Dec 25 07:35 index.audio.worklet.js
+-rw-rw-rw- 1 runner runner      4843 Dec 25 07:35 index.html
+-rw-rw-rw- 1 runner runner    287113 Dec 25 07:35 index.icon.png
+-rw-rw-rw- 1 runner runner    331495 Dec 25 07:35 index.js
+-rw-rw-rw- 1 runner runner 289350032 Dec 25 07:35 index.pck
+-rw-rw-rw- 1 runner runner     21443 Dec 25 07:35 index.png
+-rw-rw-rw- 1 runner runner  35376909 Dec 25 07:35 index.wasm
+    57.7 MB assets/art/cards
+    11.1 MB assets/art/ui/panels
+     9.5 MB assets/art/hub/tables
+     7.6 MB assets/art/merchant/items
+     7.2 MB assets/art/icons
+     7.1 MB assets/art/spoils/things
+     6.8 MB assets/art/camp/set
+     6.8 MB data/rooms
+     6.5 MB assets/art/hub/ring
+     5.9 MB assets/art/rooms
+     5.9 MB assets/fonts
+     5.6 MB assets/art/hub/vistas
+     2.5 MB data
+     2.3 MB assets/art/map/land
+     2.3 MB assets/art/rigs_li/drowned_king
+     2.3 MB assets/art/map
+     2.2 MB data/rigs_li
+     2.2 MB .godot
+     2.0 MB assets/art/merchant
+     1.9 MB assets/art/hub/rooms
+     1.8 MB scripts
+     1.6 MB assets/art/map/worlds
+     1.6 MB assets/art/merchant/man
+     1.5 MB assets/art/events
+     1.5 MB data/motions
+     1.5 MB assets/art/map/rulers
+[32 min] demo pack started, errors: 0
+[32 min] done
