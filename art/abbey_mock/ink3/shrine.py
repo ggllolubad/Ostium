@@ -221,9 +221,13 @@ def sheet_of(P, f, q=92, width=2048):
     Image.fromarray(im).save(f, quality=q, method=6, exact=True); return o
 
 
-def piece(E, X, zone, sc, soft=2.2, thr=9, grow=3.0):
-    """what differs between two pictures inside a zone: the second one's own points, its edge soft"""
-    d = np.abs(X.astype(np.int16) - E.astype(np.int16)).max(-1).astype(np.float32); m = (cv2.GaussianBlur(d, (0, 0), .8 * sc) > thr) & zone; m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); r = max(1, int(grow * sc)) * 2 + 1; m = cv2.dilate(cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((r, r), np.uint8)), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r, r)))
+def piece(E, X, zone, sc, soft=2.2, thr=9, grow=3.0, own=None, cloth=None):
+    """what differs between two pictures inside a zone: the second one's own points, its edge soft. own, cloth: only what belongs to the thing: itself, and the shadow round it on the cloth (the stone
+    about it is lit a shade otherwise in every picture)"""
+    d = np.abs(X.astype(np.int16) - E.astype(np.int16)).max(-1).astype(np.float32); m = (cv2.GaussianBlur(d, (0, 0), .8 * sc) > thr) & zone
+    if own is not None:
+        m = (m & cloth) | (own & zone); n, lb = cv2.connectedComponents(cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8))); hit = np.zeros(n, bool); hit[np.unique(lb[own & zone])] = True; hit[0] = False; m &= hit[lb]
+    m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); r = max(1, int(grow * sc)) * 2 + 1; m = cv2.dilate(cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((r, r), np.uint8)), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r, r)))
     if not m.any(): return None
     al = np.clip(cv2.GaussianBlur(m.astype(np.float32), (0, 0), soft * sc * .5) * 1.0, 0, 1) * cv2.GaussianBlur(zone.astype(np.float32), (0, 0), .6 * sc); return np.dstack([X, (al * 255 + .5).astype(np.uint8)])
 
@@ -281,14 +285,21 @@ def rings(P, S):
         e = (cv2.dilate(a, k(2.6)) - cv2.erode(a, k(.6))).astype(np.float32); e = np.clip(cv2.GaussianBlur(e, (0, 0), .5 * sc) + .55 * cv2.GaussianBlur(e, (0, 0), 3.2 * sc) + .16 * a, 0, 1); r = np.zeros((*a.shape, 4), np.uint8); r[..., :3] = 255, 199, 102; r[..., 3] = e * 235; P.add('r:' + w, r)
 
 
-def candles(P, E, L, cam_stage, win, sc, reach):
-    """a candle's flame and the light it throws, as light to be added"""
-    d = np.clip(L.astype(np.int16) - E.astype(np.int16), 0, 255).astype(np.uint8); H, Wd = d.shape[:2]; yy, xx = np.mgrid[0:H, 0:Wd]; at = {w: (A(cam_stage(on(*candle_at(w)) + (0, .05, 0))) - win[:2]) * sc for w in tiles() if w != 'sealed'}
+def candles(P, E, L, SL_, spots_, win, sc, reach):
+    """a burning candle in two pieces: f: itself, its flame and wax, laid over the cold one; c: the light it throws, to be added. SL_: the scene of L; spots_: world -> its flame on the stage"""
+    wax = np.zeros(E.shape[:2], bool)
+    for w in spots_:
+        m = cv2.dilate(tag_mask(SL_, 'candle_' + w).astype(np.uint8), np.ones((int(1.6 * sc) | 1,) * 2, np.uint8)); wax |= m > 0
+        if m.any(): P.add('f:' + w, np.dstack([L, (np.clip(cv2.GaussianBlur(m.astype(np.float32), (0, 0), .45 * sc) * 1.15, 0, 1) * 255).astype(np.uint8)]))
+    d = np.clip(L.astype(np.int16) - E.astype(np.int16), 0, 255).astype(np.uint8); H, Wd = d.shape[:2]; yy, xx = np.mgrid[0:H, 0:Wd]; at = {w: (A(q) - win[:2]) * sc for w, q in spots_.items()}; d = np.where(wax[..., None], cv2.GaussianBlur(np.where(wax[..., None], 0, d), (0, 0), 3 * sc), d).astype(np.uint8)
     near = np.full((H, Wd), 1e9, np.float32); who = np.zeros((H, Wd), np.int16); ws = list(at)
     for i, w in enumerate(ws): r = np.hypot(xx - at[w][0], yy - at[w][1]).astype(np.float32); n = r < near; near[n] = r[n]; who[n] = i
     for i, w in enumerate(ws):      # each keeps what is nearest to it; the seam between two is soft
         own = cv2.GaussianBlur((who == i).astype(np.float32), (0, 0), 5 * sc); r = np.hypot(xx - at[w][0], yy - at[w][1]); k = np.clip((reach * sc - r) / (reach * sc * .5), 0, 1); k = k * k * (3 - 2 * k) * own; q = np.zeros((H, Wd, 4), np.uint8); q[..., :3] = (d * k[..., None]).astype(np.uint8); m = q[..., :3].max(-1) > 1; q[..., 3] = 255 * m
         if m.any(): a, (x, y) = cropped(q); a = a.copy(); a[..., 3] = 255; P.P['c:' + w] = a; P.at['c:' + w] = [x / sc + win[0], y / sc + win[1], a.shape[1] / sc, a.shape[0] / sc]
+
+
+def flames(stage): return {w: stage(on(*candle_at(w)) + (0, .055, 0)) for w in tiles() if w != 'sealed'}
 
 
 def far_files(sc=2.0):
@@ -303,7 +314,7 @@ def far_files(sc=2.0):
     add_all(P, Q, M)
     hv = np.isin(S.ot[np.maximum(np.asarray(S.g['oid']), 0)], [i for i, t in enumerate(S.tags) if t.startswith(('cell_', 'cloth_', 'sign_', 'candle_')) or t in ('rim', 'front')]) & (np.asarray(S.g['oid']) >= 0)
     import bake; lo = cv2.resize(hv.astype(np.float32), (render.SW, render.SH), interpolation=cv2.INTER_AREA); m = (lo > .5).astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8)); ct, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); m = cv2.drawContours(m * 0, [max(ct, key=cv2.contourArea)], -1, 1, -1); q = np.asarray(bake.outline(m.astype(np.float32))); q = cv2.resize(q, (E.shape[1], E.shape[0]), interpolation=cv2.INTER_LINEAR); P.add('hover', q)
-    S = nave_church(True); L = shot(S, sc, GAME); candles(P, E, L, S.stage, GAME, sc, 46); P.write('church')
+    S = nave_church(True); L = shot(S, sc, GAME); candles(P, E, L, S, flames(S.stage), GAME, sc, 46); P.write('church')
 
 
 def nave_church(lit=False):
@@ -327,10 +338,10 @@ def over_files(t, view, sc, win, spp=1.0):
     Q, M = {}, []
     for i in range(3):
         T = nave(t, False, lambda S_, u: lay_real(S_, cam, i)); X = shot(T, sc, win, spp); M.append(own_mask(T, sc)); del T
-        for w in ws: Q['t:' + rulers_of(w)[i]] = (piece(E, X, Z[w], sc), i)
+        for w in ws: Q['t:' + rulers_of(w)[i]] = (piece(E, X, Z[w], sc, own=M[i], cloth=S.clothm), i)
         print('things', view, i, flush=True)
     add_all(P, Q, M)
-    S = nave(t, True); L = shot(S, sc, win, spp); candles(P, E, L, cam.stage, win, sc, 105 if t >= 1 else 70); P.write(view)
+    S = nave(t, True); L = shot(S, sc, win, spp); candles(P, E, L, S, flames(cam.stage), win, sc, 105 if t >= 1 else 70); P.write(view)
 
 
 # ------------------------------------------------------------------ one place, near
@@ -352,8 +363,9 @@ class Turned:
     def lamp(s, *a, **k): pass
 
 
-def near_scene(w, lit=False):
-    S = tc.TableScene(tc.Cam(**NCAM), 5); L = near_light(lit); S.soot = (9, 10, 0); S.stains = []; S.over = S.cam
+def near_scene(w, lit=False, warm=None):
+    """lit: the candles burn; warm: the place itself lies in their light"""
+    S = tc.TableScene(tc.Cam(**NCAM), 5); L = near_light(lit if warm is None else warm); S.soot = (9, 10, 0); S.stains = []; S.over = S.cam
     for p, c, k, r, f in L['lamps']: S.lamp(p, c, k, r, 8, f)
     S.amb, S.expo, S.vig, S.focus = L['amb'], L['expo'], L['vig'], L['focus']; k = near_k(w); g = to_near(w); T = Turned(S, w); keep = globals()['place_tile']
     n = len(S.lamps); body(T); rc().floor_(T, rng(3)); S.lamps = S.lamps[:n]
@@ -405,12 +417,12 @@ def near_things(S, w, i, thing=True, tag=True):
     return R
 
 
-def dust_near(E, S, w, i, sc, win):
+def dust_near(E, S, w, i, sc, win, n_=None):
     """not yet slain: dust lies on the cloth but where the thing will lie, so its shape is there before it is"""
-    id, c, y, m, _ = near_lie(w, i); cam = S.cam; at = cam.stage(A((c[0], y, c[2]))); g, o, sz = cut(NCAM, near_light(True), id, at, y + .012, m, 1.5); a = np.zeros((1000, 1600), np.float32); q = np.asarray(g.resize((int(sz[0]), int(sz[1])), Image.LANCZOS), np.float32)[..., 3] / 255; X, Y = int(o[0]), int(o[1]); a[Y:Y + q.shape[0], X:X + q.shape[1]] = q
+    n_ = n_ or w; id, c, y, m, _ = near_lie(w, i, n_); cam = S.cam; at = cam.stage(A((c[0], y, c[2]))); g, o, sz = cut(NCAM, near_light(True), id, at, y + .012, m, 1.5); a = np.zeros((1000, 1600), np.float32); q = np.asarray(g.resize((int(sz[0]), int(sz[1])), Image.LANCZOS), np.float32)[..., 3] / 255; X, Y = int(o[0]), int(o[1]); y0, x0 = max(0, Y), max(0, X); q = q[y0 - Y:, x0 - X:]; q = q[:max(0, 1000 - y0), :max(0, 1600 - x0)]; a[y0:y0 + q.shape[0], x0:x0 + q.shape[1]] = q
     x, y_ = o[0] + sz[0] / 2, o[1] + sz[1] / 2; a = cv2.morphologyEx(a, cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8)); a = cv2.GaussianBlur(a, (0, 0), 2.2); a = np.clip((a - .35) / .3, 0, 1); yy, xx = np.mgrid[0:1000, 0:1600]; r = rng(3 + i); n = cv2.resize(r.random((250, 400)).astype(np.float32), (1600, 1000), interpolation=cv2.INTER_CUBIC) * .5 + cv2.resize(r.random((60, 96)).astype(np.float32), (1600, 1000), interpolation=cv2.INTER_CUBIC) * .5
     n = n + cv2.GaussianBlur(r.random((1000, 1600)).astype(np.float32) - .5, (0, 0), 1.2) * 1.2; d = np.hypot((xx - x) / (sz[0] * .5 + 62), (yy - y_) / (sz[1] * .5 + 56)); fade = np.clip((1.12 - d) / .5, 0, 1); n = np.clip((n - .35) * 1.5, 0, 1.2); dust = fade ** .7 * (.18 + .62 * n) * (1 - a); rim = cv2.GaussianBlur(np.abs(cv2.Laplacian(a, cv2.CV_32F, ksize=5)), (0, 0), 1.3); rim = np.clip(rim / max(rim.max(), 1e-3) * 1.4, 0, 1) * fade
-    H, Wd = E.shape[:2]; M = np.float32([[sc, 0, -win[0] * sc], [0, sc, -win[1] * sc]]); z = lambda q: cv2.warpAffine(q.astype(np.float32), M, (Wd, H), flags=cv2.INTER_LINEAR)[..., None]; cl = cv2.GaussianBlur(cv2.erode(tag_mask(S, 'cloth_' + w).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 1.0 * sc)[..., None]
+    H, Wd = E.shape[:2]; M = np.float32([[sc, 0, -win[0] * sc], [0, sc, -win[1] * sc]]); z = lambda q: cv2.warpAffine(q.astype(np.float32), M, (Wd, H), flags=cv2.INTER_LINEAR)[..., None]; cl = cv2.GaussianBlur(cv2.erode(tag_mask(S, 'cloth_' + n_).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 1.0 * sc)[..., None]
     b = E.astype(np.float32); b = b * (1 - .55 * z(dust)) + A((176, 158, 132)) * .62 * z(dust) * .75; b = b * (1 - .30 * z(a * fade)); b = b + (A((206, 188, 158)) - b) * z(rim) * .17; b = E * (1 - cl) + b * cl; return np.clip(b, 0, 255).astype(np.uint8), (x, y_ + sz[1] / 2)
 
 
@@ -420,13 +432,15 @@ def near_files(w, sc=2.0, spp=1.0):
     kit, shoot = models(); Q, M = {}, []
     for i in range(3):
         o, m = dust_near(E, S, w, i, sc, win); P.add('o:' + rulers_of(w)[i], piece(E, o, Z[w], sc, 1.5, 2, 1.5)); info['miss'].append([round(float(v), 1) for v in m])
+        for q in nb:
+            b_ = near_lie(w, i, q)[4]
+            if b_[0] + b_[2] > 20 and b_[0] < 1580 and b_[1] + b_[3] > 20 and b_[1] < 980: P.add('o:' + rulers_of(q)[i], piece(E, dust_near(E, S, w, i, sc, win, q)[0], Z[q], sc, 1.5, 2, 1.5))
         T = near_scene(w); R = near_things(T, w, i); X = shot(T, sc, win, spp); M.append(own_mask(T, sc)); del T; info['boxes'].append([round(float(v), 1) for v in R[w]])
-        for q in [w] + nb: Q['t:' + rulers_of(q)[i]] = (piece(E, X, Z[q], sc), i)
-    add_all(P, Q, M); T = near_scene(w); [near_things(T, w, i, thing=False) for i in range(3)]; X = shot(T, sc, win, spp); del T      # the tags alone, for when a thing is in the hand
-    for i in range(3): t = near_tag(w, i); b = info['boxes'][i]; P.add('g:' + rulers_of(w)[i], piece(E, X, poly_mask([(t[0] - 14, t[1] - 4), (t[0] + t[2] + 16, t[1] - 4), (t[0] + t[2] + 16, t[1] + t[3] + 18), (t[0] - 14, t[1] + t[3] + 18)], win, sc, E.shape) | poly_mask([(b[0], b[1] + b[3] * .5), (t[0] + 60, b[1] + b[3] * .5), (t[0] + 60, t[1] + 6), (t[0] - 6, t[1] + 6)], win, sc, E.shape), sc))
-    L_ = near_scene(w, True); L = shot(L_, sc, win, spp); f = lambda a: cv2.resize(cv2.GaussianBlur(a.astype(np.float32) + 3, (0, 0), 14 * sc), (300, 156), interpolation=cv2.INTER_AREA); r = np.clip(f(L) / f(E), 0, 2.5); Image.fromarray((r / 2.5 * 255 + .5).astype(np.uint8)).save(os.path.join(OUT, 'near_%s_lit.png' % w), optimize=True)
-    full = cv2.resize(r, (E.shape[1], E.shape[0]), interpolation=cv2.INTER_LINEAR); hh, ww = E.shape[:2]; yy, xx = np.mgrid[0:hh, 0:ww]      # the flame and the wax round it are laid over what the ratio cannot carry
-    for q in [w] + nb: cx, cv_ = near_candle(w, q); s = (cam.stage(A((cx, TOP + .06, NZ + cv_))) - win[:2]) * sc; k = np.clip(1 - np.hypot((xx - s[0]) / (92 * sc), (yy - s[1] + 14 * sc) / (92 * sc)), 0, 1); k = np.clip(k * 2.2, 0, 1); q_ = np.dstack([L, (k * k * (3 - 2 * k) * 255).astype(np.uint8)]); P.add('c:' + q, q_)
+        for q in [w] + nb: Q['t:' + rulers_of(q)[i]] = (piece(E, X, Z[q], sc, own=M[i], cloth=S.clothm), i)
+    add_all(P, Q, M); T = near_scene(w); [near_things(T, w, i, thing=False) for i in range(3)]; X = shot(T, sc, win, spp); tags = own_mask(T, sc); del T      # the tags alone, for when a thing is in the hand
+    for i in range(3): t = near_tag(w, i); b = info['boxes'][i]; P.add('g:' + rulers_of(w)[i], piece(E, X, poly_mask([(t[0] - 14, t[1] - 4), (t[0] + t[2] + 16, t[1] - 4), (t[0] + t[2] + 16, t[1] + t[3] + 18), (t[0] - 14, t[1] + t[3] + 18)], win, sc, E.shape) | poly_mask([(b[0], b[1] + b[3] * .5), (t[0] + 60, b[1] + b[3] * .5), (t[0] + 60, t[1] + 6), (t[0] - 6, t[1] + 6)], win, sc, E.shape), sc, own=tags, cloth=S.clothm))
+    L = shot(near_scene(w, False, True), sc, win, spp); f = lambda a: cv2.resize(cv2.GaussianBlur(a.astype(np.float32) + 3, (0, 0), 14 * sc), (300, 156), interpolation=cv2.INTER_AREA); r = np.clip(f(L) / f(E), 0, 2.5); Image.fromarray((r / 2.5 * 255 + .5).astype(np.uint8)).save(os.path.join(OUT, 'near_%s_lit.png' % w), optimize=True)
+    C_ = near_scene(w, True, False); C = shot(C_, sc, win, spp); candles(P, E, C, C_, {q: cam.stage(A((near_candle(w, q)[0], TOP + .12, NZ + near_candle(w, q)[1]))) for q in [w] + nb}, win, sc, 150)
     P.write('near_' + w, **info)
 
 
