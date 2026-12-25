@@ -6,4 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd z1sac_i python3 art/abbey_mock/ink3/table_sacristy.py items room_relic,mid_relic
+cmd lantern_md python3 tools/art/lantern_rooms.py mire_drown
+cmd campy python3 tools/art/camp_rooms.py mire_bog barrow_mound
