@@ -1,0 +1,44 @@
+[0 min] start, 80G free
+[16 min] imported, 78G free
+1061 patterns, 924 MB of source files left out of the web demo
+web demo: 33023 textures and 281 sounds repacked smaller; reimport before exporting
+[30 min] OK    web demo pack (itch file limit): 196 MB (limit 199)
+total 227144
+drwxr-xr-x 2 runner runner      4096 Dec 25 08:11 .
+drwxr-xr-x 3 runner runner      4096 Dec 25 07:40 ..
+-rw-rw-rw- 1 runner runner     38624 Dec 25 08:11 index.apple-touch-icon.png
+-rw-rw-rw- 1 runner runner      7298 Dec 25 08:11 index.audio.worklet.js
+-rw-rw-rw- 1 runner runner      4843 Dec 25 08:11 index.html
+-rw-rw-rw- 1 runner runner    287113 Dec 25 08:11 index.icon.png
+-rw-rw-rw- 1 runner runner    331495 Dec 25 08:11 index.js
+-rw-rw-rw- 1 runner runner 196503440 Dec 25 08:11 index.pck
+-rw-rw-rw- 1 runner runner     21443 Dec 25 08:11 index.png
+-rw-rw-rw- 1 runner runner  35376909 Dec 25 08:11 index.wasm
+    37.4 MB assets/art/rigs_li
+    25.7 MB assets/art/cards
+    18.7 MB assets/audio/mus
+    17.0 MB assets/art/hub
+    10.7 MB assets/audio/amb
+    10.1 MB assets/art/merchant
+     9.6 MB assets/art/spoils
+     7.5 MB assets/art/camp
+     7.3 MB assets/art/map
+     7.1 MB assets/art/ui
+     6.5 MB assets/art/icons
+     5.9 MB assets/art/rooms
+     3.0 MB assets/fonts/UnifrakturMaguntia-Book.ttf
+     2.2 MB .godot/uid_cache.bin
+     1.7 MB assets/audio/voice
+     1.4 MB assets/art/held
+     1.4 MB assets/art/cache
+     1.3 MB assets/art/events
+     1.0 MB assets/fonts/IMFeENrm28P.ttf
+     0.9 MB assets/fonts/IMFeENit28P.ttf
+     0.9 MB data/cards.json
+     0.8 MB assets/fonts/IMFeENsc28P.ttf
+     0.8 MB assets/audio/hub
+     0.7 MB assets/audio/conj
+     0.6 MB assets/art/shrine
+     0.6 MB data/audio_events.json
+[31 min] demo pack started, errors: 0
+[31 min] done
