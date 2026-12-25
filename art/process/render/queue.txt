@@ -6,4 +6,10 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-look gate bagfinal2
+cmd hw_t1 env TIMES=40 FRAMES=6 HELD="blow w_brass_alembic - foundry_floor:75 throw" bash art/process/render/film.sh stills tests/held_weapon_shot.gd hw_t1 1920x1200
+cmd hw_t2 env TIMES=40 FRAMES=6 HELD="blow w_brass_alembic - foundry_floor:75 throw" bash art/process/render/film.sh stills tests/held_weapon_shot.gd hw_t2 1920x1200
+cmd hw_t3 env TIMES=40 FRAMES=6 HELD="blow own:alchemist - foundry_floor:75 throw" bash art/process/render/film.sh stills tests/held_weapon_shot.gd hw_t3 1920x1200
+cmd hw_t4 env TIMES=40 FRAMES=6 HELD="blow own:alchemist - foundry_floor:75 throw" bash art/process/render/film.sh stills tests/held_weapon_shot.gd hw_t4 1920x1200
+cmd hw_top env HELD="fight w_gatebreaker - foundry_boss:88 hive_spires:106 hive_comb:113" bash art/process/render/film.sh stills tests/held_weapon_shot.gd hw_top 1920x1200
+look gate weapons1
+cmd weapcoop2 bash art/process/render/coop.sh weapcoop2
