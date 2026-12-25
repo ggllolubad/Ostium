@@ -487,7 +487,10 @@ def flow():
 TCAM = dict(cx=0.0, cz=0.0, E=1.12, HZ=500.0, FL=1400.0, th=0.0, ph=.74); TL = dict(lamps=[[[1.15, 1.25, .75], '#ffbe78', 2.0, .06, .5], [[-.55, 1.6, -.1], '#ffd8a8', 1.25, .12, .3], [[-.7, .9, 2.4], '#7fa6c8', .7, .2, .5]], amb=[.060, .062, .072], expo=1.4, vig=0.0, focus=[0, 0]); SIDES = 24
 def one_side(a):
     r, k = a; kit, shoot = models(); M, b = shoot.parts('rx_' + r)
-    for i in b.nofit: m = b.parts[i][0]; keep = [p[0].V for j, p in enumerate(b.parts) if j not in b.nofit]; m.V = m.V * 1e-6 + np.concatenate(keep).mean(0)      # what ran out of it stays on the floor it lay on
+    mid = np.concatenate([p[0].V for j, p in enumerate(b.parts) if j not in b.nofit]).mean(0)
+    for i in b.nofit:      # what ran out of it stays on the floor it lay on: one crumb inside the thing is left of it (all its corners in one point would take hours)
+        m = b.parts[i][0]
+        if len(m.F) > 1: m.V = mid + np.eye(3) * 1e-5; m.T = m.V.copy(); m.F = np.array([[0, 1, 2]]); m.P = m.P[:1]
     im, sh, w = shoot.quiet(shoot.shoot, dict(camera=TCAM, light=TL), 'rx_' + r, dict(at=[800, 560], y=0.0, m=.55, ground=['plain', '#4a2420', None, [0, 0, 0]]), 1.5, turn=M['turn'] + k * 360.0 / SIDES); return k, im, w
 def turn(ids):
     from multiprocessing import Pool
