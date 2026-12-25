@@ -148,7 +148,7 @@ function emptyMonstrance() {
     const L = (u, y) => Q(s * (.0475 + u * .0225), C + y), lf = [S1(L(0, -.043)), S1(L(1, -.046)), S1(L(1, .049)), ...[[.62, .045], [.3, .034]].map(q => L(...q)), S1(L(0, .018))], cl = s < 0 ? '#c18c3a' : '#a97631';
     f.part(lf, { fill: cl, shade: 0, k: 0.4, hatch: false, inkW: 1.5, inkHeavy: 2.4, cast: false });
     clip(f, lf, () => { f.flat([L(.7, -.06), L(1.1, -.06), L(1.1, .06), L(.7, .06)], '#6e4b20', { op: 0.4 }); f.line([L(.2, -.037), L(.82, -.039), L(.82, .040), L(.55, .036), L(.2, .021), L(.2, -.037)], 1.3, '#5c3c18', { op: 0.85 }); f.line([L(.08, -.04), L(.08, .02)], 1.8, GL, { op: 0.85 }); f.flat(ell(L(.68, -.004), 1.9, 1.9, 0, 8), '#3a2410'); }, 0.4);
-    for (const y of [-.031, .004]) { const h = [Q(s * .0445, C + y - .0052), Q(s * .0445, C + y + .0052)]; f.line(h, 6.4, INK, { straight: true }); f.line(h, 4.2, GL, { straight: true }); }
+    for (const y of [-.031, .004]) { const h = [Q(s * .0445, C + y - .0052), Q(s * .0445, C + y + .0052)]; f.line(h, 6.4, INK, { straight: true }); f.line(h, 4, '#b98d45', { straight: true }); }
   }
   // stem, knop and foot
   const Y = at(Q(0, 0), a - Math.PI / 2, k);
@@ -165,10 +165,10 @@ function emptyMonstrance() {
 }
 
 // how far the forearm is lowered for good, so that what stands on the hand keeps clear of his face when the arm goes up
-const all = (low = 0) => Object.fromEntries([['vessel', 27], ['vessel__hearth', 35], ['vessel__mouth', 33], ['vessel__whole', 31]].map(([r, z]) => [r, { hand: { as: z + '_hand_f' }, thing: { bone: 'hand_f', z: z + 0.2 }, front: { bone: 'hand_f', z: z + 0.4 },
-  ...(r === 'vessel__whole' ? { rest: { upperarm_f: -34, forearm_f: 58, hand_f: -24 } } : low ? { rest: { forearm_f: low, hand_f: -low } } : {}) }]));   // the Whole reaches out past the chains of his scales
+const all = (low = 0, out = 0) => Object.fromEntries([['vessel', 27], ['vessel__hearth', 35], ['vessel__mouth', 33], ['vessel__whole', 31]].map(([r, z]) => [r, { hand: { as: z + '_hand_f' }, thing: { bone: 'hand_f', z: z + 0.2 }, front: { bone: 'hand_f', z: z + 0.4 },
+  ...(r === 'vessel__whole' ? { rest: { upperarm_f: -34 - out, forearm_f: 58 + out * 1.5, hand_f: -24 - out * 0.5 } } : low ? { rest: { forearm_f: low, hand_f: -low } } : {}) }]));   // the Whole reaches out past the chains of his scales
 module.exports = {
   heroes: [{ key: 'w_tin_ewer', name: 'Tin Ewer', build: tinEwer }, { key: 'w_chrism_jar', name: 'Chrism Jar', build: chrismJar }, { key: 'w_empty_monstrance', name: 'Empty Monstrance', build: emptyMonstrance }],
-  held: { w_tin_ewer: all(), w_chrism_jar: all(), w_empty_monstrance: all(15) },
+  held: { w_tin_ewer: all(), w_chrism_jar: all(0, 15), w_empty_monstrance: all(22, 15) },
   upright: { hand_f: 9 },   // what stands in that hand is full, or holy: it stays upright whatever the arm does
 };

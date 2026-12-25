@@ -10,7 +10,7 @@ const Q = at(SOCK, TH), P = at(SOCK, TH, H);
 const fig = (seed, hang) => { const f = K.figure(seed, ['thing'], WN); return hang ? f.joint('held_hang', hang, 'thing') : f; };
 const cut = (f, pts, o) => f.part(pts, { shade: 0.3, k: 0.7, hatch: false, cast: false, ...o });
 // the bright plate a rune is set in, on a haft
-const plate = (f, u, w, h) => { const i = [[u - w, -h], [u + w, -h], [u + w, h], [u - w, h]].map(q => [...Q(...q), 1]); f.flat(i, '#c9ced4', { stroke: INK, sw: 1, k: 0.1 }); f.flat([i[1], i[2], i[3]], '#969da6', { k: 0.1 }); f.line([lerp(i[0], i[2], 0.2), lerp(i[0], i[2], 0.5)], 1.8, '#ffffff', { op: 0.95 }); };
+const plate = (f, u, w, h) => { const i = [[u - w, -h], [u + w, -h], [u + w, h], [u - w, h]].map(q => [...Q(...q), 1]); f.flat(i, '#949ba4', { stroke: INK, sw: 1, k: 0.1 }); f.flat([i[1], i[2], i[3]], '#6a717b', { k: 0.1 }); f.line([lerp(i[0], i[2], 0.2), lerp(i[0], i[2], 0.5)], 1.8, '#ffffff', { op: 0.95 }); };
 // the pen's hatching on a flat of iron, thinner than its shadow side
 function hatch(f, pg, a, d, col = INK, o = 0.34) { const b = E.bbox(pg), c = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], R = Math.hypot(b[2] - b[0], b[3] - b[1]) / 2, u = [Math.cos(a), Math.sin(a)], n = [-u[1], u[0]]; clip(f, pg, () => { for (let k = -R; k < R; k += d) { const m = add(c, mul(n, k + f.r() * 1.2)); f.line([add(m, mul(u, -R)), add(m, [0.6, 0.6]), add(m, mul(u, R))], 0.9, col, { op: o }); } }); }
 const lit = (f, l, w, c = '#eef1f2', o = 1) => f.line(l.map(q => P(...q)), w, c, { op: o });
@@ -119,7 +119,7 @@ function gateHook() {
   f.part(hk.pg, { fill: ir, shade: 0.42, k: 0.6, tex: 'mottle8103', texOp: 0.35, inkW: 1.7, inkHeavy: 3.6, cast: false });
   clip(f, hk.pg, () => {
     const off = (a, b, k) => hk.C.slice(a, b).map((z, i) => add(z, mul(K.nrm(hk.C, i + a), k * W((i + a) / 64))));
-    f.line(off(2, 60, 0.3), 5, '#2f3139', { op: 0.55 }); f.line(off(2, 34, -0.22), 4.4, '#878d97', { op: 0.75 }); f.line(off(3, 26, -0.3), 1.8, '#d3d8de', { op: 0.85 }); f.line(off(40, 58, 0.22), 2.2, '#8f959f', { op: 0.6 });
+    f.line(off(2, 60, 0.3), 5, '#2f3139', { op: 0.55 }); f.line(off(1, 44, -0.2), 6.4, '#98a0ab', { op: 0.8 }); f.line(off(2, 40, -0.31), 3.6, '#dfe4e9', { op: 0.9 }); f.line(off(40, 58, 0.22), 2.2, '#8f959f', { op: 0.6 });
     for (let i = 0; i < 24; i++) { const j = 3 + Math.floor(f.r() * 54), z = add(hk.C[j], mul(K.nrm(hk.C, j), (f.r() - 0.5) * W(j / 64) * 0.8)); f.line([z, add(z, [2 + f.r() * 4, 1 + f.r() * 2])], 1.3, f.r() < 0.55 ? INK : '#9aa0a9', { op: 0.55 }); }
   }, 0.6);
   K.stain(f, hk.pg, M(.17, -.105), 16, 6, RUST, 0.6, 0.5); K.stain(f, hk.pg, M(.06, -.004), 12, 4, RUST, 0.6, 0.45);

@@ -904,9 +904,9 @@
      }
     ],
     "rest": {
-     "upperarm_f": -34,
-     "forearm_f": 58,
-     "hand_f": -24
+     "upperarm_f": -49,
+     "forearm_f": 80.5,
+     "hand_f": -31.5
     }
    }
   },
@@ -1378,8 +1378,8 @@
      }
     ],
     "rest": {
-     "forearm_f": 15,
-     "hand_f": -15
+     "forearm_f": 22,
+     "hand_f": -22
     }
    },
    "vessel__hearth": {
@@ -1428,8 +1428,8 @@
      }
     ],
     "rest": {
-     "forearm_f": 15,
-     "hand_f": -15
+     "forearm_f": 22,
+     "hand_f": -22
     }
    },
    "vessel__mouth": {
@@ -1478,8 +1478,8 @@
      }
     ],
     "rest": {
-     "forearm_f": 15,
-     "hand_f": -15
+     "forearm_f": 22,
+     "hand_f": -22
     }
    },
    "vessel__whole": {
@@ -1528,9 +1528,9 @@
      }
     ],
     "rest": {
-     "upperarm_f": -34,
-     "forearm_f": 58,
-     "hand_f": -24
+     "upperarm_f": -49,
+     "forearm_f": 80.5,
+     "hand_f": -31.5
     }
    }
   },
@@ -1876,11 +1876,11 @@
       "file": "w_horn_bow_stock",
       "pos": [
        169.2,
-       199.2
+       202.8
       ],
       "size": [
        206.67,
-       116.67
+       112.67
       ],
       "name": "18_crossbow",
       "bone": "crossbow",
@@ -2020,6 +2020,20 @@
       "name": "held_strap_half",
       "bone": "crossbow",
       "z": 20.2
+     },
+     {
+      "file": "w_horn_bow_loop_far",
+      "pos": [
+       334.2,
+       199.2
+      ],
+      "size": [
+       41.33,
+       22.67
+      ],
+      "name": "held_loop_far",
+      "bone": "crossbow",
+      "z": 6.6
      }
     ]
    },
@@ -2029,11 +2043,11 @@
       "file": "w_horn_bow_stock",
       "pos": [
        169.2,
-       199.2
+       202.8
       ],
       "size": [
        206.67,
-       116.67
+       112.67
       ],
       "name": "18_crossbow",
       "bone": "crossbow",
@@ -2173,6 +2187,20 @@
       "name": "held_strap_half",
       "bone": "crossbow",
       "z": 20.2
+     },
+     {
+      "file": "w_horn_bow_loop_far",
+      "pos": [
+       334.2,
+       199.2
+      ],
+      "size": [
+       41.33,
+       22.67
+      ],
+      "name": "held_loop_far",
+      "bone": "crossbow",
+      "z": 6.6
      }
     ]
    },
@@ -2182,11 +2210,11 @@
       "file": "w_horn_bow_stock",
       "pos": [
        169.2,
-       199.2
+       202.8
       ],
       "size": [
        206.67,
-       116.67
+       112.67
       ],
       "name": "16_crossbow",
       "bone": "crossbow",
@@ -2326,6 +2354,20 @@
       "name": "held_strap_half",
       "bone": "crossbow",
       "z": 18.2
+     },
+     {
+      "file": "w_horn_bow_loop_far",
+      "pos": [
+       334.2,
+       199.2
+      ],
+      "size": [
+       41.33,
+       22.67
+      ],
+      "name": "held_loop_far",
+      "bone": "crossbow",
+      "z": 5.6
      }
     ]
    },
@@ -2335,11 +2377,11 @@
       "file": "w_horn_bow_stock",
       "pos": [
        169.2,
-       199.2
+       202.8
       ],
       "size": [
        206.67,
-       116.67
+       112.67
       ],
       "name": "20_crossbow",
       "bone": "crossbow",
@@ -2479,6 +2521,20 @@
       "name": "held_strap_half",
       "bone": "crossbow",
       "z": 22.2
+     },
+     {
+      "file": "w_horn_bow_loop_far",
+      "pos": [
+       334.2,
+       199.2
+      ],
+      "size": [
+       41.33,
+       22.67
+      ],
+      "name": "held_loop_far",
+      "bone": "crossbow",
+      "z": 6.6
      }
     ]
    }
@@ -3793,11 +3849,11 @@
       "file": "w_witch_finders_bow_stock",
       "pos": [
        167.4,
-       199.2
+       202.8
       ],
       "size": [
        208.0,
-       122.67
+       118.67
       ],
       "name": "18_crossbow",
       "bone": "crossbow",
@@ -3937,6 +3993,20 @@
       "name": "held_strap_half",
       "bone": "crossbow",
       "z": 20.2
+     },
+     {
+      "file": "w_witch_finders_bow_loop_far",
+      "pos": [
+       333.6,
+       199.8
+      ],
+      "size": [
+       42.0,
+       21.33
+      ],
+      "name": "held_loop_far",
+      "bone": "crossbow",
+      "z": 6.6
      },
      {
       "file": "w_witch_finders_bow_held_hang",
@@ -3970,11 +4040,11 @@
       "file": "w_witch_finders_bow_stock",
       "pos": [
        167.4,
-       199.2
+       202.8
       ],
       "size": [
        208.0,
-       122.67
+       118.67
       ],
       "name": "18_crossbow",
       "bone": "crossbow",
@@ -4116,6 +4186,20 @@
       "z": 20.2
      },
      {
+      "file": "w_witch_finders_bow_loop_far",
+      "pos": [
+       333.6,
+       199.8
+      ],
+      "size": [
+       42.0,
+       21.33
+      ],
+      "name": "held_loop_far",
+      "bone": "crossbow",
+      "z": 6.6
+     },
+     {
       "file": "w_witch_finders_bow_held_hang",
       "pos": [
        187.8,
@@ -4147,11 +4231,11 @@
       "file": "w_witch_finders_bow_stock",
       "pos": [
        167.4,
-       199.2
+       202.8
       ],
       "size": [
        208.0,
-       122.67
+       118.67
       ],
       "name": "16_crossbow",
       "bone": "crossbow",
@@ -4293,6 +4377,20 @@
       "z": 18.2
      },
      {
+      "file": "w_witch_finders_bow_loop_far",
+      "pos": [
+       333.6,
+       199.8
+      ],
+      "size": [
+       42.0,
+       21.33
+      ],
+      "name": "held_loop_far",
+      "bone": "crossbow",
+      "z": 5.6
+     },
+     {
       "file": "w_witch_finders_bow_held_hang",
       "pos": [
        187.8,
@@ -4324,11 +4422,11 @@
       "file": "w_witch_finders_bow_stock",
       "pos": [
        167.4,
-       199.2
+       202.8
       ],
       "size": [
        208.0,
-       122.67
+       118.67
       ],
       "name": "20_crossbow",
       "bone": "crossbow",
@@ -4468,6 +4566,20 @@
       "name": "held_strap_half",
       "bone": "crossbow",
       "z": 22.2
+     },
+     {
+      "file": "w_witch_finders_bow_loop_far",
+      "pos": [
+       333.6,
+       199.8
+      ],
+      "size": [
+       42.0,
+       21.33
+      ],
+      "name": "held_loop_far",
+      "bone": "crossbow",
+      "z": 6.6
      },
      {
       "file": "w_witch_finders_bow_held_hang",
@@ -4610,11 +4722,11 @@
       "file": "w_worm_eaten_arbalest_stock",
       "pos": [
        168.6,
-       198.6
+       203.4
       ],
       "size": [
-       208.0,
-       122.67
+       207.33,
+       118.0
       ],
       "name": "18_crossbow",
       "bone": "crossbow",
@@ -4754,6 +4866,20 @@
       "name": "held_strap_half",
       "bone": "crossbow",
       "z": 20.2
+     },
+     {
+      "file": "w_worm_eaten_arbalest_loop_far",
+      "pos": [
+       333.6,
+       198.6
+      ],
+      "size": [
+       42.67,
+       23.33
+      ],
+      "name": "held_loop_far",
+      "bone": "crossbow",
+      "z": 6.6
      }
     ]
    },
@@ -4763,11 +4889,11 @@
       "file": "w_worm_eaten_arbalest_stock",
       "pos": [
        168.6,
-       198.6
+       203.4
       ],
       "size": [
-       208.0,
-       122.67
+       207.33,
+       118.0
       ],
       "name": "18_crossbow",
       "bone": "crossbow",
@@ -4907,6 +5033,20 @@
       "name": "held_strap_half",
       "bone": "crossbow",
       "z": 20.2
+     },
+     {
+      "file": "w_worm_eaten_arbalest_loop_far",
+      "pos": [
+       333.6,
+       198.6
+      ],
+      "size": [
+       42.67,
+       23.33
+      ],
+      "name": "held_loop_far",
+      "bone": "crossbow",
+      "z": 6.6
      }
     ]
    },
@@ -4916,11 +5056,11 @@
       "file": "w_worm_eaten_arbalest_stock",
       "pos": [
        168.6,
-       198.6
+       203.4
       ],
       "size": [
-       208.0,
-       122.67
+       207.33,
+       118.0
       ],
       "name": "16_crossbow",
       "bone": "crossbow",
@@ -5060,6 +5200,20 @@
       "name": "held_strap_half",
       "bone": "crossbow",
       "z": 18.2
+     },
+     {
+      "file": "w_worm_eaten_arbalest_loop_far",
+      "pos": [
+       333.6,
+       198.6
+      ],
+      "size": [
+       42.67,
+       23.33
+      ],
+      "name": "held_loop_far",
+      "bone": "crossbow",
+      "z": 5.6
      }
     ]
    },
@@ -5069,11 +5223,11 @@
       "file": "w_worm_eaten_arbalest_stock",
       "pos": [
        168.6,
-       198.6
+       203.4
       ],
       "size": [
-       208.0,
-       122.67
+       207.33,
+       118.0
       ],
       "name": "20_crossbow",
       "bone": "crossbow",
@@ -5213,6 +5367,20 @@
       "name": "held_strap_half",
       "bone": "crossbow",
       "z": 22.2
+     },
+     {
+      "file": "w_worm_eaten_arbalest_loop_far",
+      "pos": [
+       333.6,
+       198.6
+      ],
+      "size": [
+       42.67,
+       23.33
+      ],
+      "name": "held_loop_far",
+      "bone": "crossbow",
+      "z": 6.6
      }
     ]
    }

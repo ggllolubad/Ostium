@@ -7,7 +7,7 @@ const { E, INK, at, wire, clip, RUST, small, curve, tube } = K, { add, sub, mul,
 const FS = 0.847 * 96 * 1.055, A = -26 * Math.PI / 180, WN = [360.46, 467.8], cb = [Math.cos(A), Math.sin(A)];
 const TF = at(add(WN, mul(cb, -0.8 * FS)), A), TL = 3.4 * FS, NUT = 2.65 * FS;   // along the stock from its butt, v+ is down
 const PR = TF(TL, 0), SIDE = { near: [-93, 18], far: [90, -3] };
-const STATES = ['drawn', 'half', 'loose'], PARTS = ['far_drawn', 'far_half', 'far_loose', 'stock', 'bolt', 'strap_loose', 'strap_half', 'near_drawn', 'near_half', 'near_loose'];
+const STATES = ['drawn', 'half', 'loose'], PARTS = ['far_drawn', 'far_half', 'far_loose', 'loop_far', 'stock', 'bolt', 'strap_loose', 'strap_half', 'near_drawn', 'near_half', 'near_loose'];
 const fig = (seed, hang) => { const f = K.figure(seed, PARTS, WN); return hang ? f.joint('held_hang', hang, 'stock') : f; };
 const S = (side, [b, q]) => add(add(PR, mul(cb, -b)), mul(SIDE[side], q));   // a point of the prod: b behind its middle, q of its half span out to a side
 const MID = { drawn: TF(NUT - 2, -9), half: TF(TL - 44, -10), loose: TF(TL - 19, -10) };
@@ -37,11 +37,13 @@ function stock(f, pg, col, tex, o = {}) {
 }
 const nut = (f, col) => { f.part(ell(TF(NUT, -6), 8.4, 6.4, A, 12), { fill: col, shade: 0.4, ...small, hatch: false }); f.line([TF(NUT - 1, -12), TF(NUT, -7)], 1.6, INK, { op: 0.8 }); f.rivet(TF(NUT, -4.4), 1.5, '#6a5a44'); };
 const trigger = (f, col = '#2f3236') => { const l = [[NUT - 6, 14], [NUT - 58, 21], [NUT - 108, 27]].map(q => TF(...q)); f.line(l, 6, INK); f.line(l, 4, col); f.line(l.map(q => add(q, [-0.6, -1])), 1.1, '#aeb4ba', { op: 0.6 }); };
-function loop(f, w, col, o = {}) {   // the foot's loop before the nose
-  const c = [[TL + 2, 9], [TL + 26, 21], [TL + 50, 19], [TL + 61, 5], [TL + 54, -9], [TL + 30, -12], [TL + 4, -6]].map(q => TF(...q)), t = tube(c, [w, w], 50);
-  f.part(t.pg, { fill: col, shade: 0.42, k: 0.4, hatch: false, inkW: 1.5, inkHeavy: 2.6, cast: false }); if (o.rope) for (let i = 2; i < 49; i += 2) f.line([t.L[i], t.R[Math.min(50, i + 2)]], 1.2, '#5c4826', { op: 0.85 }); f.line(t.C.slice(22, 47).map(z => add(z, [-0.5, -w * 0.22])), w * 0.26, mix(col, '#fff3d8', 0.6), { op: 0.8 });
+function loop(f, w, col, o = {}) {   // the foot's loop before the nose, in two halves: his shoe goes between them when he spans the bow
+  const half = l => { const t = tube(l.map(q => TF(...q)), [w, w], 30), n = o.rope ? 2 : 0;
+    f.part(t.pg, { fill: col, shade: 0.42, k: 0.4, hatch: false, inkW: 1.5, inkHeavy: 2.6, cast: false }); if (n) for (let i = 1; i < 29; i += 2) f.line([t.L[i], t.R[Math.min(30, i + 2)]], 1.2, '#5c4826', { op: 0.85 }); f.line(t.C.slice(3, 28).map(z => add(z, [-0.5, -w * 0.22])), w * 0.26, mix(col, '#fff3d8', 0.6), { op: 0.8 }); };
+  f.bone('loop_far'); half([[TL + 58, 11], [TL + 61, 2], [TL + 54, -9], [TL + 30, -12], [TL + 4, -6]]);
+  f.bone('stock'); half([[TL + 2, 9], [TL + 26, 21], [TL + 50, 19], [TL + 60, 8], [TL + 61, 0]]);
 }
-const slot = (f, u, v, col, s = 8.5) => { const q = [[-s, -s * 0.8], [s, -s * 0.8], [s, s * 0.8], [-s, s * 0.8]].map(([x, y]) => [...TF(u + x, v + y), 1]); f.part(q, { fill: col, shade: 0.4, inkW: 1.4, inkHeavy: 2.2, cast: false, hatch: false, k: 0.2 }); { const i = q.map(p => [...lerp([p[0], p[1]], TF(u, v), 0.34), 1]); f.flat(i, '#c9ced4', { stroke: INK, sw: 1, k: 0.1 }); f.flat([i[1], i[2], i[3]], '#969da6', { k: 0.1 }); f.line([lerp(i[0], i[2], 0.2), lerp(i[0], i[2], 0.5)], 1.8, '#ffffff', { op: 0.95 }); } f.line([lerp([q[0][0], q[0][1]], TF(u, v), 0.14), lerp([q[1][0], q[1][1]], TF(u, v), 0.14)], 1.3, mix(col, '#fff', 0.6), { op: 0.85 }); };
+const slot = (f, u, v, col, s = 8.5) => { const q = [[-s, -s * 0.8], [s, -s * 0.8], [s, s * 0.8], [-s, s * 0.8]].map(([x, y]) => [...TF(u + x, v + y), 1]); f.part(q, { fill: col, shade: 0.4, inkW: 1.4, inkHeavy: 2.2, cast: false, hatch: false, k: 0.2 }); { const i = q.map(p => [...lerp([p[0], p[1]], TF(u, v), 0.34), 1]); f.flat(i, '#949ba4', { stroke: INK, sw: 1, k: 0.1 }); f.flat([i[1], i[2], i[3]], '#6a717b', { k: 0.1 }); f.line([lerp(i[0], i[2], 0.2), lerp(i[0], i[2], 0.5)], 1.8, '#ffffff', { op: 0.95 }); } f.line([lerp([q[0][0], q[0][1]], TF(u, v), 0.14), lerp([q[1][0], q[1][1]], TF(u, v), 0.14)], 1.3, mix(col, '#fff', 0.6), { op: 0.85 }); };
 function bolt(f, wood, head, vane, L = 100) {
   f.bone('bolt'); const e = NUT + L; f.line([TF(NUT + 2, -12.5), TF(e, -12.5)], 7, INK, { straight: true }); f.line([TF(NUT + 2, -12.5), TF(e, -12.5)], 4.8, wood, { straight: true }); f.line([TF(NUT + 5, -14), TF(e, -14)], 1.2, mix(wood, '#ffe8c0', 0.5), { op: 0.85, straight: true });
   f.part(poly(TF, [[e - 3, -16.5, 1], [e + 3, -16, 1], [e + 5, -20, 1], [e + 24, -12.5, 1], [e + 5, -5, 1], [e + 3, -9, 1], [e - 3, -8.5, 1]]), { fill: head, shade: 0.05, hatch: false, inkW: 1.4, inkHeavy: 2.2, cast: false, k: 0.2 }); f.flat(poly(TF, [[e + 5, -5.6], [e + 22, -12.5], [e + 3, -12.5]]), mix(head, '#20242a', 0.5), { k: 0.2, op: 0.85 }); f.line([TF(e + 6, -17.5), TF(e + 19, -13.2)], 1.4, '#ffffff', { op: 0.9 });
@@ -152,12 +154,13 @@ function witchBow() {
   return f;
 }
 
-const put = (b, hang) => { const n = String(b), q = b + 2, o = { stock: { as: `${n}_crossbow` }, near_drawn: { as: `${q}_crossbow`, when: 'drawn' } };
+const put = (b, hang, foot) => { const n = String(b), q = b + 2, o = { stock: { as: `${n}_crossbow` }, near_drawn: { as: `${q}_crossbow`, when: 'drawn' } };
   for (const s of STATES) { o['far_' + s] = { bone: 'crossbow', z: b - 0.3, when: s }; if (s !== 'drawn') o['near_' + s] = { bone: 'crossbow', z: q, when: s }; }
   o.bolt = { bone: 'crossbow', z: b + 0.2, when: 'bolt' }; for (const s of ['loose', 'half']) o['strap_' + s] = { bone: 'crossbow', z: q + 0.2, when: 'strap_' + s };
+  o.loop_far = { bone: 'crossbow', z: foot - 0.4 };   // behind his forward shoe
   if (hang) o.held_hang = { bone: 'crossbow', z: b + 0.1, hang: 'hang' };
   return o; };
-const all = hang => ({ pursuivant: put(18, hang), pursuivant__arbalester: put(18, hang), pursuivant__inquisitor: put(16, hang), pursuivant__pyrewarden: put(20, hang) });
+const all = hang => ({ pursuivant: put(18, hang, 7), pursuivant__arbalester: put(18, hang, 7), pursuivant__inquisitor: put(16, hang, 6), pursuivant__pyrewarden: put(20, hang, 7) });
 module.exports = {
   heroes: [{ key: 'w_worm_eaten_arbalest', name: 'Worm-Eaten Arbalest', build: arbalest }, { key: 'w_horn_bow', name: 'Horn Bow', build: hornBow }, { key: 'w_witch_finders_bow', name: "Witch-Finder's Bow", build: witchBow }],
   held: { w_worm_eaten_arbalest: all(), w_horn_bow: all(), w_witch_finders_bow: all(1) },
