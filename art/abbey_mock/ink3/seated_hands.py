@@ -55,17 +55,6 @@ def shade(S, who, wide=1.0):
         for t in np.linspace(0, 1.0, 9): q = a + (b - a) * t; S.stains.append((q[0], seats.TH, q[2] - .034, .070 - .020 * t, .55, '#0a0705'))
 
 
-def lap(S, who, coat, cloak, y=.456, seed=1):
-    """what his clothes do on the bench: the skirt of the coat and the fall of the cloak lie over it in folds, so that he sits IN them on the wood and is not cut off along it"""
-    s = -1 if seats.P[who]['flip'] else 1; o = seats.foot(who); n = 90
-    def pile(cx, rx, rz, h, c, sd):
-        def f(u, v):
-            a = u * 2 * np.pi; k = 1 + .10 * np.sin(a * 5 + sd) + .06 * np.sin(a * 11 + sd * 2.3); q = np.sin(v * np.pi / 2); fold = 1 + .28 * np.sin(a * 9 + sd + 1.5 * v) * v
-            return o[0] + s * cx + np.cos(a) * rx * k * q, y + h * (1 - q) ** .75 * fold + .004, o[2] - .03 + np.sin(a) * rz * k * q
-        S.add(grid(f, n, 12), 'cloth', c, None, (0, 220, .05, .15), ink=.9)
-    pile(.06, .20, .165, .042, coat, seed); pile(-.12, .10, .19, .046, cloak, seed + 2)
-
-
 def flat(S, who, side, skin, **k):
     """a hand laid on the wood: side 'N' or 'F'"""
     P = seats.P[who]; w, h = seats.at(who, P['J']['wr' + side]), seats.at(who, P['J']['ha' + side]); left = (side == 'F') != bool(P['flip'])
@@ -110,7 +99,6 @@ def supper(S, light):
     """the four at the guesthouse's long table: what each does with what stands before him"""
     TH = seats.TH; at = lambda w, *q: seats.at(w, q)
     for w in ('woman', 'pilgrim', 'soldier', 'boy'): shade(S, w, 1.1 if w == 'soldier' else 1.0); layers(S, w, light[w])
-    lap(S, 'soldier', '#8e9088', '#8a4a3c', seed=3); lap(S, 'boy', '#8a7c66', '#626c86', seed=5)
     # the soldier: his arm round the bowl, a heel of bread in the near fist, set down on the wood
     b = at('soldier', .372, TH, -.105); fl = lambda p: smax(s_ell(p, (.006, .046, 0), (.041, .058, .036)) + .0022 * noise(p * 70, 3), p[..., 1] - .088 - .3 * p[..., 0] - .005 * noise(p * 120, 6), .002); m = sdf(fl, (-.045, -.002, -.045), (.06, .115, .045), .0028); m.V[:, 1] = np.maximum(m.V[:, 1], .0008); m.V += b; q = m.V[m.F].mean(1) - b; cr = q[:, 1] > .082 + .3 * q[:, 0] - .004
     for k_, c in ((~cr, ('#7a5028', '#4a2e18')), (cr, ('#d0b684', '#a68a5a'))): g = Mesh(m.V.copy(), m.F[k_], crease=-1); g.T = m.T.copy(); S.add(g, 'food', *c, (.25, 1.6), shine=.04, ink=.7)

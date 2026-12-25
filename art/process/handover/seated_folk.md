@@ -4,7 +4,7 @@ Cole: "guests in guest house not interacting with table/ floating". The old figu
 1. `art/abbey_mock/ink3/seats.py`: every sitter as a small skeleton in metres, measured from the table's edge (hips on the bench, elbows, wrists, hands on the wood). Change a pose THERE, then
    `python3 art/abbey_mock/ink3/seats.py` (writes art/party/worlds/seats.json) and `python3 tools/art/seated_draw.py --px 3 <name>` (writes ink3/folk/<name>/).
 2. `art/party/worlds/keeper_seated2.js`: the drawn body along those joints, in layers legs / far / body / near. No hands in it.
-3. `art/abbey_mock/ink3/seated_hands.py`: hands, cups, bread as solids that touch the wood; unseen limbs that throw the shadows (`shade`); dark seams where cloth lies on wood; the clothes on the bench (`lap`).
+3. `art/abbey_mock/ink3/seated_hands.py`: hands, cups, bread as solids that touch the wood; unseen limbs that throw the shadows (`shade`); dark seams where cloth lies on wood.
    Each layer is laid by its joints, so it stays with its hands also while the camera goes down (`_layer`).
 Names: soldier, woman, pilgrim, boy (Guesthouse), reader, writer (Scriptorium). `FOLK = False` in the room's script leaves them out (view over the table).
 ## Traps
