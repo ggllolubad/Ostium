@@ -578,3 +578,14 @@ keeper_lucan	character	A-	2	thumb below the board
 scribe_young	character	A-	2	far hand in the colour of the wood
 scribe_old	character	B+	2	far hand does not come out of its sleeve
 keeper_ide	character	A-	2	cuff fades at the rim
+billman_with_hedge_bill	character (weapon)	A-	1	rust as if dipped
+billman_with_long_bill	character (weapon)	A-	1	plate reads as a black window
+billman_with_gate_hook	character (weapon)	A-	1	plates read as black windows
+pursuivant_with_worm_eaten_arbalest	character (weapon)	A-	1	-
+pursuivant_with_horn_bow	character (weapon)	A-	1	far horn a separate stick
+pursuivant_with_witch_finders_bow	character (weapon)	A-	1	butt plate reads as a hatchet
+vessel_with_tin_ewer	character (weapon)	A-	1	not level
+vessel_with_chrism_jar	character (weapon)	A-	1	honey is brown sticks
+vessel_with_empty_monstrance	character (weapon)	B+	1	gold leaves have become bundles of wood
+motion_pursuivant_shoot	motion	A-	1	-
+motion_pursuivant_span	motion	B+	1	no foot in the stirrup
