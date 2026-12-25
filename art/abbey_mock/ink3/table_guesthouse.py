@@ -207,11 +207,19 @@ def demo(S):
 
 
 SK = ('#b98870', '#93604e'); GREY = ('#4c4f52', '#33353a'); KNIT = ('#54565a', '#3a3c42')
+def wrist(S, h_, w, el, o, fwd, left):
+    """hand and forearm are two solids: over the place where they meet lies one skin, or the pen draws the seam as a line across the wrist"""
+    F = A((fwd[0], 0, fwd[1]), float); F /= np.linalg.norm(F); o, w, el = A(o, float), A(w, float), A(el, float); a, b = o + F * -.055 + (0, .024, 0), o + F * .010 + (0, .0205, 0); d = (el - w) / np.linalg.norm(el - w); c = w + (el - w) * .35
+    f = lambda p: smin(s_cap(p, a, b, .0276, .0266), s_cap(p, w - d * .012, c, .0268, .0388), .026) - np.maximum(.0012 * (1 - (((p - w) @ d - .012) / .046) ** 2), -.004)      # it stands a hair over both and sinks into them at its ends
+    m = sdf(f, np.minimum(w, w + d * .1) - .06, np.maximum(w, w + d * .1) + .06, .0028); m.P[:] = h_[0].P[0]; S.meshes.append((m, h_[1], *h_[2:]))
+
+
 def hosteller(S, down):
     """sleeves shoved up over the elbow, wide forearms; he leans on the board with both hands. A linen half-apron and two rings of keys at his belt, as the figure has them"""
     lift = A((0, .34, .20)) * (1 - down) ** 1.5; cx = KEEPER['p'][0]; n0 = len(S.obj)
     for i, (fwd, left, cu, sp) in enumerate((((.16, -1), False, .34, .95), ((-.20, -1), True, .46, .85))):
         s = 1 if left else -1; q = at(*LAY['hands'][i]); j0 = len(S.meshes); w = fk.hand(S, (q[0], q[2] + lift[2]), fwd, left, TOP + .003 + lift[1], SK, 1.0, curl=cu, spread=sp, bony=.85, fat=1.08); el = A((cx + s * .43, 1.13 + lift[1] * .8, q[2] + .27 + lift[2] * .8)); sh = A((cx + s * .24, 1.44, Z1 + .42)); j1 = len(S.meshes); fk.forearm(S, w, el, sh, SK, (.0268, .043, .047, .060)); h_, fa = S.meshes[j0], S.meshes[j1]; fa[0].P[:] = h_[0].P[0]; h_[0].P[:] = h_[0].P[0]; S.meshes[j1] = (fa[0], h_[1], *fa[2:])
+        wrist(S, h_, w, el, (q[0], TOP + .003 + lift[1], q[2] + lift[2]), fwd, left)
         # the knit sleeve in three thick rolls above the elbow
         d = sh - el; d /= np.linalg.norm(d); u = np.cross(d, (0, 0, 1)); u /= np.linalg.norm(u); v = np.cross(d, u); R_ = [tube([el + d * (.012 + .028 * k) + (u * np.cos(a) + v * np.sin(a)) * (.055 + .003 * k + .002 * np.sin(a * 3 + k)) for a in np.linspace(0, 6.283, 31)[:-1]], .0165, 10, closed=True) for k in range(3)]; S.add(add(R_), 'cloth', *KNIT, (0, 170, 0, .15), shine=.03)
         f = lambda a, t: tuple((el + d * (.08 + .30 * t[..., None]) + (u * np.cos(a * 6.283)[..., None] + v * np.sin(a * 6.283)[..., None]) * (.070 + .022 * t + .005 * np.sin(a * 25 + t * 9))[..., None])[..., j] for j in range(3)); S.add(thick(grid(f, 40, 14, wrapu=True), .004), 'cloth', *GREY, (0, 260, 0, .2), shine=.03)

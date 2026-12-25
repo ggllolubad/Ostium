@@ -17,10 +17,10 @@ def slope(e): return LO + OVER + UP * e
 P = {
   # the soldier: leans in on both forearms, bowl between them, bread in the near fist
   'soldier': dict(room='guesthouse', e=-.80, z=2.98, flip=False, hip=-.36, J=dict(
-      hip=(-.36, .57, 0), kneeN=(.10, .56, -.13), kneeF=(.10, .56, .13), shN=(-.15, 1.04, -.21), shF=(-.10, 1.06, .20), neck=(-.10, 1.13, 0), head=(.00, 1.30, 0),
+      hip=(-.36, .57, 0), kneeN=(.10, .56, -.13), kneeF=(.10, .56, .13), shN=(-.15, 1.04, -.21), shF=(-.10, 1.06, .20), neck=(-.10, 1.13, 0), head=(.01, 1.262, 0),
       elN=(.045, .832, -.28), wrN=(.265, .806, -.17), haN=(.36, .790, -.11), elF=(.06, .822, .27), wrF=(.28, .80, .235), haF=(.37, .80, .20))),
   # the woman: near elbow planted, cup held before her mouth; the far forearm flat on the wood beside her bowl
-  'woman': dict(room='guesthouse', e=-.80, z=4.25, flip=False, hip=-.35, J=dict(
+  'woman': dict(room='guesthouse', e=-.80, z=4.44, flip=False, hip=-.35, J=dict(
       hip=(-.35, .56, 0), kneeN=(.10, .55, -.11), kneeF=(.10, .55, .11), shN=(-.17, 1.03, -.18), shF=(-.12, 1.05, .17), neck=(-.12, 1.115, 0), head=(-.03, 1.28, 0),
       elN=(.055, .815, -.21), wrN=(.150, 1.02, -.10), haN=(.185, 1.09, -.06), elF=(.05, .810, .20), wrF=(.28, .795, .05), haF=(.38, .785, .00))),
   # the old pilgrim: both forearms down, both hands round the cup that stands on the wood
@@ -29,7 +29,7 @@ P = {
       elN=(.050, .822, -.23), wrN=(.255, .808, -.08), haN=(.33, .82, -.04), elF=(.06, .815, .20), wrF=(.26, .805, .08), haF=(.33, .82, .04), cup=(.345, .762, 0))),
   # the boy: gone forward over his folded arms, chest on the edge, cheek on the near forearm
   'boy': dict(room='guesthouse', e=.60, z=2.86, flip=True, hip=-.37, J=dict(
-      hip=(-.37, .56, 0), kneeN=(.08, .55, -.12), kneeF=(.08, .55, .12), shN=(-.02, .93, -.17), shF=(.02, .94, .17), neck=(.05, .97, 0), head=(.175, .945, -.03),
+      hip=(-.37, .56, 0), kneeN=(.08, .55, -.12), kneeF=(.08, .55, .12), shN=(-.02, .93, -.17), shF=(.02, .94, .17), neck=(.05, .97, 0), head=(.175, .928, -.03),
       elN=(.09, .828, -.26), wrN=(.31, .800, -.10), haN=(.39, .785, -.05), elF=(.13, .815, .20), wrF=(.36, .795, .02), haF=(.45, .785, -.02))),
   # the old brother reading: forearms on the slope, a finger under the line, the other hand holding the leaf down. e: the front edge of the carrel
   'reader': dict(room='scriptorium', e=-2.38, z=4.5, flip=True, hip=-.47, J=dict(

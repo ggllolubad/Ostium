@@ -190,6 +190,9 @@ def flow(M, i, d):
     from PIL import Image
     t = i / STEPS; S = scene(M, t, True) if t > M.SWAP or i == 0 else scene(M, t, True); g = S.shot(.1, (-160, -100, 1760, 1100), only_geo=True); Z = np.asarray(g['Z']).copy(); H, W = Z.shape
     kp = None; X, Y = np.meshgrid(-160 + (np.arange(W) + .5) * 10, -100 + (np.arange(H) + .5) * 10); S.Z = Z.copy(); S.wpf = np.array([S.cam['cx'], S.cam['E'], S.cam['cz']]) + S.cam.rays(X, Y).astype(float) * Z[..., None]
+    S.Z = Z      # the seated folk are drawn, not built: their pictures move at their own depth too (seated_hands._layer), or each is seen twice on the way
+    for sp in getattr(S, 'sprites', []):
+        if getattr(sp, 'seat', False): sp(S, np.zeros((H, W, 3), np.float32))
     if t <= M.SWAP: box, zk = bake.place(S, M); A_ = bake.sil(M, box, S.view)[..., 3]; kp = (A_ > .4) & ~bake.front_of(S, M, zk) if 'edge' in M.KEEPER else None; Z[(A_ > .4) & (Z > zk)] = zk      # the drawn keeper stands at their own depth
     P_ = np.array([S.cam['cx'], S.cam['E'], S.cam['cz']]) + S.cam.rays(X, Y).astype(float) * Z[..., None]; o = []; hd = np.isin(np.asarray(g['oid']), np.arange(*S.moves)) if t > M.SWAP and hasattr(S, 'moves') else None
     for j in (i + 1, i - 1):

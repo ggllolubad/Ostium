@@ -6,10 +6,10 @@ import props as pr, seats, table_folk as fk
 
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'folk')
 # how far before its own middle each layer lies: the legs may be hidden by the table, the far sleeve by what stands before it, the near forearm by nothing
-BIAS = dict(legs=.06, far=-.13, body=.05, near=.36)
+BIAS = dict(legs=.06, far=-.13, body=.05, near=.36, cloak=.36, top=.36)      # cloak: down over the end of the bench in one piece; top: what lies over the cloak
 
 
-FIT = dict(legs=('hip', 'kneeN', 'kneeF', 'footN', 'footF'), far=('shF', 'elF', 'wrF'), body=('hip', 'shN', 'shF', 'neck', 'head', 'elN'), near=('elN', 'wrN'))
+FIT = dict(legs=('hip', 'kneeN', 'kneeF', 'footN', 'footF'), far=('shF', 'elF', 'wrF'), body=('hip', 'shN', 'shF', 'neck', 'head', 'elN'), near=('elN', 'wrN'), cloak=('hip', 'shN', 'shF', 'neck'), top=('hip', 'shN', 'shF', 'neck', 'head', 'elN'))
 
 
 def layers(S, who, light, bias=None):
@@ -34,7 +34,7 @@ def _layer(path, who, q, o, light, bias):
         if i1 - i0 < 2 or j1 - j0 < 2: return
         M[:, 2] -= (i0, j0); M[:, 2] += M[:, :2] @ (.5, .5) - .5; im = cv2.warpAffine(im, M.astype(np.float64), (int(i1 - i0), int(j1 - j0)), flags=cv2.INTER_CUBIC, borderValue=0).clip(0, 1); z = float(S.toC((o[0], w3[:, 1].mean(), o[2]))[2]) - bias
         al = im[..., 3] * (S.Z[j0:j1, i0:i1] > z - .02); c = np.clip(im[..., :3] / np.maximum(im[..., 3:], 1e-3), 0, 1) ** 2.2 * A(light) * .85; u = out[j0:j1, i0:i1]; u *= (1 - al)[..., None]; u += c * al[..., None]; S.Z[j0:j1, i0:i1][al > .5] = z
-    return f
+    f.seat = True; return f
 
 
 def shade(S, who, wide=1.0):
@@ -94,11 +94,11 @@ def beaker(S, c, y, r=.034, h=.085, col=('#7a6444', '#4e3a26'), full='#5a3018', 
     S.add(lathe([(r * .86, h * .88), (.0001, h * .885)], 18, cap=False).move(c[0], y, c[1]), 'food', full, None, (.3, .8), shine=.8, ink=.5)
 
 
-SKIN = dict(soldier=('#a87854', '#6e4a38'), woman=('#a88a74', '#745646'), pilgrim=('#a68c78', '#745a4c'), boy=('#c4957a', '#8a6450'))
+SKIN = dict(soldier=('#a87854', '#6e4a38'), woman=('#a88a74', '#745646'), pilgrim=('#a68c78', '#745a4c'), boy=('#e6a878', '#c08258'))
 def supper(S, light):
     """the four at the guesthouse's long table: what each does with what stands before him"""
     TH = seats.TH; at = lambda w, *q: seats.at(w, q)
-    for w in ('woman', 'pilgrim', 'soldier', 'boy'): shade(S, w, 1.1 if w == 'soldier' else 1.0); layers(S, w, light[w])
+    for w in ('woman', 'pilgrim', 'soldier', 'boy'): shade(S, w, 1.1 if w == 'soldier' else 1.0); layers(S, w, light[w], dict(body=.21) if w in ('soldier', 'boy') else None)      # the two in front: their near thigh lies on the bench where one sees it
     # the soldier: his arm round the bowl, a heel of bread in the near fist, set down on the wood
     b = at('soldier', .372, TH, -.105); fl = lambda p: smax(s_ell(p, (.006, .046, 0), (.041, .058, .036)) + .0022 * noise(p * 70, 3), p[..., 1] - .088 - .3 * p[..., 0] - .005 * noise(p * 120, 6), .002); m = sdf(fl, (-.045, -.002, -.045), (.06, .115, .045), .0028); m.V[:, 1] = np.maximum(m.V[:, 1], .0008); m.V += b; q = m.V[m.F].mean(1) - b; cr = q[:, 1] > .082 + .3 * q[:, 0] - .004
     for k_, c in ((~cr, ('#7a5028', '#4a2e18')), (cr, ('#d0b684', '#a68a5a'))): g = Mesh(m.V.copy(), m.F[k_], crease=-1); g.T = m.T.copy(); S.add(g, 'food', *c, (.25, 1.6), shine=.04, ink=.7)
@@ -112,7 +112,7 @@ def supper(S, light):
     c = at('pilgrim', .345, TH, 0); beaker(S, (c[0], c[2]), TH + .001, .035, .090, ('#7e6a48', '#523e28'), seed=3)
     for s_, bk, tr in (('N', -68, -1), ('F', 68, 1)): grip(S, at('pilgrim', *seats.P['pilgrim']['J']['wr' + s_]), (c[0], c[2]), .034, TH + .014, SKIN['pilgrim'], bk, tr, .96, arm=at('pilgrim', *seats.P['pilgrim']['J']['el' + s_]))
     # the boy: both hands gone slack on the wood
-    flat(S, 'boy', 'N', SKIN['boy'], k=.96, curl=.50, spread=.7, bony=.4, fat=1.0); flat(S, 'boy', 'F', SKIN['boy'], k=.96, curl=.42, spread=1.1, bony=.4, fat=1.0)
+    flat(S, 'boy', 'N', SKIN['boy'], k=.90, curl=.34, spread=.7, bony=0, fat=1.12); flat(S, 'boy', 'F', SKIN['boy'], k=.90, curl=.26, spread=1.1, bony=0, fat=1.12)
 
 
 def brothers(S, light):

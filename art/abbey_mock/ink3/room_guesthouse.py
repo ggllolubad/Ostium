@@ -271,7 +271,7 @@ def board(S, R):
     S.add(add(M), 'plain', '#4e3220', ink=0, shadow=False)
     h = TH + 0.002
     B = lambda x, z, k, c=('#6e5236', '#4a3624'): (pr.jar(S, x, h, z, 'bowl', 0.085, 0.062, c[0], c[1], k), S.add(lathe([(0.0001, 0.046), (0.05, 0.046), (0.074, 0.044)], 18, wear=0.003, seed=k, cap=False).move(x, h, z), 'food', ('#7a5228', '#6a5a2c')[k % 2], '#4a3018', (0.4, 1.6), shine=0.8, ink=0.7), pr.wood(S, add([tube([(x + 0.02, h + 0.05, z), (x + 0.09, h + 0.085, z - 0.03), (x + 0.16, h + 0.115, z - 0.06)], [0.008, 0.0055, 0.007], 7, smooth=3)]), pr.PALE, 0.3, 3))
-    B(-0.33, 3.09, 1); B(0.20, 2.42, 2); B(-0.28, 4.16, 3); B(0.10, 4.56, 4); B(0.33, 3.72, 5)
+    B(-0.33, 3.09, 1); B(0.20, 2.42, 2); B(-0.28, 4.33, 3); B(0.10, 4.56, 4); B(0.33, 3.72, 5)
     for x, z in ((-0.33, 3.09), (0.10, 4.56)):        # the sleeper's has gone cold
         S.flames.append(air.smoke((x, h + 0.05, z), 0.045, 0.34, '#b0aaa0', 0.26, int(z * 9), 0.05))
     # staved mugs, a pewter can

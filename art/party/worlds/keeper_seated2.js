@@ -59,14 +59,24 @@ function cloak(f, col, o) {
 const LT = { light: [0.5, -0.85], keyTint: '#ffcf90', shadowTint: '#221618', rim: '#ff9a50', rimDir: [-1, -0.3] };
 // what was drawn upright leans over the table: above the hips (y 600) it is sheared forward and lowered, below them stretched to the
 // near side of the bench. o0: the lean the old drawing had; the shoulders come to rest where seats.json has them
-function bend(f, w, o0, draw) {
+function bend(f, w, o0, draw, low = 1.2) {
   const J = J_[w], old = [343 + o0.lean, 435 + (o0.dy || 0)], now = lerp(J.shN, J.shF, 0.5), t = (now[0] - old[0]) / (600 - old[1]), k = (600 - now[1]) / (600 - old[1]), i0 = f.out.length; draw();
   const body = f.out.splice(i0).join('\n'), a = f.id('bu'), b = f.id('bl'); f.defs.push(`<clipPath id="${a}"><rect x="-200" y="-200" width="1000" height="800.4"/></clipPath><clipPath id="${b}"><rect x="-200" y="600" width="1000" height="400"/></clipPath>`);
-  f.raw(`<g clip-path="url(#${a})"><g transform="matrix(1,0,${(-t).toFixed(4)},${k.toFixed(4)},${(600 * t).toFixed(2)},${(600 * (1 - k)).toFixed(2)})">${body}</g></g><g clip-path="url(#${b})"><g transform="matrix(1,0,0,1.2,0,-120)">${body}</g></g>`);
+  f.raw(`<g clip-path="url(#${a})"><g transform="matrix(1,0,${(-t).toFixed(4)},${k.toFixed(4)},${(600 * t).toFixed(2)},${(600 * (1 - k)).toFixed(2)})">${body}</g></g><g clip-path="url(#${b})"><g transform="matrix(1,0,0,${low},0,${(600 * (1 - low)).toFixed(1)})">${body}</g></g>`);
+}
+// what hangs below the seat (y 600), longer or shorter; above it as drawn
+function drape(f, low, draw) {
+  const i0 = f.out.length; draw(); const body = f.out.splice(i0).join('\n'), a = f.id('du'), b = f.id('dl'); f.defs.push(`<clipPath id="${a}"><rect x="-200" y="-200" width="1000" height="800.4"/></clipPath><clipPath id="${b}"><rect x="-200" y="600" width="1000" height="400"/></clipPath>`);
+  f.raw(`<g clip-path="url(#${a})">${body}</g><g clip-path="url(#${b})"><g transform="matrix(1,0,0,${low},0,${(600 * (1 - low)).toFixed(1)})">${body}</g></g>`);
+}
+// the near thigh on the bench (its underside at y 682: seats.py, where the near leg lies on the wood), from the hip forward and under the table
+function thigh(f, c) {
+  const d = V2.dye(c); cloth(f, [[252, 612], [290, 598], [350, 600], [420, 606], [470, 616], [482, 640], [470, 668], [420, 679], [350, 683], [300, 683], [264, 678], [250, 654]], d, {}, h => {
+    h.lit([[276, 616], [330, 610], [400, 614], [440, 626], [380, 632], [300, 634]], 0.34); h.F([[262, 624], [292, 646], [330, 656]], 13, { open: 1 }); h.F([[272, 672], [300, 658], [322, 636]], 11, { op: 0.9 }); h.F([[340, 612], [350, 640], [342, 676]], 10, { op: 0.7 }); h.dark([[250, 664], [300, 670], [400, 668], [480, 654], [480, 690], [250, 690]], 0.3); });
 }
 function farArm(f, J, c, ws, o = {}) { f.joint('far', J.shF); f.bone('far'); T2.setSleeve(f, J.shF, J.elF, J.wrF, ws, mix(c, '#120c10', 0.24), ['far', 'far'], split, side, Object.assign({ full: 0.35 }, o)); }
 // the near sleeve: the upper arm belongs to the trunk, the forearm to the layer that lies on the wood
-function nearArm(f, J, c, ws, o = {}) { f.joint('near', J.elN); T2.setSleeve(f, J.shN, J.elN, J.wrN, ws, c, ['body', 'near'], split, side, Object.assign({ full: 0.45 }, o)); }
+function nearArm(f, J, c, ws, o = {}, up = 'body') { f.joint('near', J.elN); T2.setSleeve(f, J.shN, J.elN, J.wrN, ws, c, [up, 'near'], split, side, Object.assign({ full: 0.45 }, o)); }
 function band(f, a, w, r, c) { const u = norm(sub(w, a)), n = [-u[1], u[0]], X = (x, y) => add(w, add(mul(u, x), mul(n, y))); f.part([X(-6, -r), X(3, -r + 1), X(5, 0), X(3, r - 1), X(-6, r), X(-3, 0)], { fill: c, shade: 0.35, inkW: 1.3, inkHeavy: 2.2, cast: false, tex: T(f, 'weave'), texOp: 0.4 }); }
 const LS = { light: [0.6, -0.7], keyTint: '#ffcf90', shadowTint: '#1e1a22', rim: '#8fa4d0', rimDir: [-1, -0.3] };
 
@@ -122,16 +132,18 @@ const SEAT = [
     const o = { lean: 4, belly: 6, broad: 10, dy: 2 }, J = J_.soldier, BD = d => bend(f, 'soldier', o, d), s = { tone: 'brown', lid: 0.5, gaunt: 0.2, age: 0.55, brow: 0.014, jaw: 0.02, jowl: 0.2, nose: { l: 0.004, h: 0.018, b: 0.02 }, mouth: 'firm', browCol: '#1e1612', browW: 1.3, look: [0.8, 0.5], noMouth: false };
     const cl = V2.dye('#6a3226', { d: '#3a1a18', l: '#b8705a', dd: '#1e0c0e' }), jk = V2.dye('#6e4c2e'), HC = J.head, N = J.neck, H = 96, hA = 0.3, sk = SK.brown;
     lower(f, '#54402c', { hose: '#4a4036', shoe: '#33241a', wrap: true });
-    farArm(f, J, '#5a5e66', [48, 46, 40, 40, 28], { tex: 'mail', texOp: 0.8 }); band(f, J.elF, J.wrF, 14, '#4a3222'); f.joint('body', [300, 620]); f.bone('body');
+    farArm(f, J, '#5a5e66', [48, 46, 40, 40, 28], { tex: 'mail', texOp: 0.8 }); band(f, J.elF, J.wrF, 14, '#4a3222'); f.joint('body', [300, 620]); f.bone('body'); thigh(f, '#80705a');
     // mail to the elbow and below the jerkin's skirt; the jerkin quilted, laced at the side, its edges gone to felt
     const ml = Object.assign({}, V2.dye('#5e626a')); BD(() => { trunk(f, ml, Object.assign({}, o, { inside: h => { f.flat([[240, 390], [440, 390], [440, 660], [240, 660]], `url(#mail${f.o.seed})`, { op: 0.8 }); } }));
     cloth(f, [[330, 404], [304, 412], [280, 440], [266, 494], [262, 550], [260, 606], [300, 614], [350, 612], [392, 604], [398, 560], [404, 500], [404, 450], [392, 420], [372, 406]], jk, { look: { tex: T(f, 'mottle'), texOp: 0.4 } }, h => {
       for (const [a, b] of [[298, 290], [322, 318], [346, 346], [370, 374]]) { f.stroke([[a, 414], [(a + b) / 2, 500], [b, 612]], 3.4, jk.dd, { op: 0.8 }); f.line([[a - 2.6, 414], [(a + b) / 2 - 2.6, 500], [b - 2.6, 612]], 1.2, jk.l, { op: 0.6 }); } h.lit([[326, 430], [346, 430], [350, 500], [330, 510]], 0.26); h.lit([[374, 440], [392, 450], [394, 510], [378, 510]], 0.22); h.F([[270, 540], [320, 560], [390, 552]], 10, { op: 0.7, grow: 0 }); h.C([[276, 556], [310, 566], [340, 564]], 2.4); f.scratches([350, 480], 30, 9, '#b08a60', 0.9, 0.8); h.dark([[384, 420], [410, 440], [406, 600], [388, 600], [392, 500]], 0.4); });
     { const b = [[260, 576], [300, 586], [352, 584], [400, 572], [399, 586], [352, 599], [300, 600], [260, 590]]; f.part(b, { fill: '#3a271a', shade: 0.35, inkW: 1.5, inkHeavy: 3, tex: T(f, 'mottle'), texOp: 0.4 }); f.part([[356, 579], [374, 577], [375, 600], [357, 602]].map(q => [...q, 1]), { fill: '#6e6a66', light: '#c0bab0', shade: 0.4, inkW: 1.4 }); f.flat([[361, 584], [370, 583], [370.6, 595], [361.6, 596]].map(q => [...q, 1]), '#1e140e'); }
-    cloak(f, cl, o); });
-    nearArm(f, J, '#5a5e66', [62, 60, 50, 48, 33], { tex: 'mail', texOp: 0.85, full: 0.2 }); f.bone('near'); band(f, J.elN, J.wrN, 17, '#5a3e28'); f.bone('body');
+    }, 0.86); f.joint('cloak', [300, 500]); f.bone('cloak'); bend(f, 'soldier', o, () => cloak(f, cl, o), 1.42); f.joint('top', [340, 420]); f.bone('top');
+    nearArm(f, J, '#5a5e66', [62, 60, 50, 48, 33], { tex: 'mail', texOp: 0.85, full: 0.2 }, 'top'); f.bone('near'); band(f, J.elN, J.wrN, 17, '#5a3e28'); f.bone('top');
     BD(() => { cloth(f, [[340, 400], [306, 400], [278, 414], [262, 444], [258, 480], [270, 492], [286, 470], [304, 444], [330, 424], [366, 420], [388, 416], [376, 404]], cl, {}, h => { h.F([[330, 408], [296, 430], [272, 480]], 12, { op: 0.9 }); h.F([[360, 410], [320, 416], [290, 446]], 9, { op: 0.8, grow: 0 }); h.lit([[286, 422], [312, 410], [330, 410], [296, 432], [276, 462]], 0.3); }); f.part(ell([374, 412], 7, 6, 0, 10), { fill: '#7a766e', light: '#d0cabc', shade: 0.4, inkW: 1.4, inkHeavy: 2.2 }); f.line([[368, 416], [380, 408]], 1.6, INK); });
     neck(f, N, HC, H, hA, s, 44);
+    // the cloak's collar, rolled round the foot of the neck
+    { const U = [[-38, -16], [-27, 2], [-6, 12], [16, 9], [31, -5]].map(q => add(N, q)), ws = [13, 19, 21, 18, 12]; f.flat(V2.band(U.map(q => add(q, [1, 6])), ws), '#0e0a0c', { op: 0.4 }); cloth(f, V2.band(U, ws), V2.dye('#7a3c2e'), { look: { maxShade: 7, inkHeavy: 2.8 } }, h => { h.C([add(N, [-20, -8]), add(N, [-15, 6]), add(N, [-18, 18])], 2); h.C([add(N, [6, 0]), add(N, [8, 12]), add(N, [5, 22])], 2); h.lit([add(N, [-24, -4]), add(N, [-4, 5]), add(N, [14, 3]), add(N, [0, 9])], 0.3); }); }
     s.over = (FL, LN, ST) => { ST([[0.02, -0.26], [0.0, -0.1], [-0.03, 0.06], [0.02, 0.2]], 4, '#c89a7a', 0.8); ST([[0.026, -0.26], [0.008, -0.1], [-0.022, 0.06], [0.028, 0.2]], 1.4, '#5a2a22', 0.85); for (const [x, y] of [[0.006, -0.16], [-0.014, -0.02], [-0.014, 0.1]]) LN([[x - 0.028, y + 0.012], [x + 0.03, y - 0.012]], 1.1, '#5a2a22', 0.7); };
     const hf = face(f, HC, H, hA, s), k = H / 98;
     locks(f, hf, [[-0.17, 0.06], [-0.1, 0.22], [0.02, 0.28], [0.13, 0.3], [0.24, 0.33], [0.318, 0.33]], [[-0.18, 0.34], [-0.06, 0.52], [0.08, 0.62], [0.2, 0.66], [0.32, 0.6], [0.37, 0.48]], 30, '#2e221a', { k, w: 0.05, jit: 0.25, curl: 0.14 });
@@ -140,20 +152,20 @@ const SEAT = [
   },
   // ---------------------------------------------------------------- 3. the boy asleep
   f => {
-    const s = { tone: 'ruddy', lid: 1, gaunt: 0.1, age: 0.05, brow: -0.008, chin: -0.012, jaw: -0.004, nose: { l: -0.02, b: -0.01 }, mouth: 'slack', browCol: '#7a5a34', browW: 0.8, ear: false };
+    const s = { tone: 'ruddy', lid: 1, gaunt: 0.1, age: 0.05, brow: -0.008, chin: -0.03, chinL: -0.022, jaw: -0.03, jowl: 0.34, nose: { l: -0.034, b: -0.012, h: -0.006 }, mouth: 'slack', browCol: '#7a5a34', browW: 0.8, ear: false };
     const cl = V2.dye('#3c4254'), tu = V2.dye('#54493c'), J = J_.boy, HC = J.head, H = 88, hA = 0.98, sk = SK.ruddy;
     lower(f, '#4a4036', { hose: '#54483a', shoe: '#3a2a1e' });
     // slumped forward from the bench: back a long low curve, breast against the table's edge, shoulders nearly on the board
-    farArm(f, J, tu.c, [46, 44, 38, 38, 26], { calm: true }); f.joint('body', [300, 620]); f.bone('body');
-    cloth(f, [[440, 470], [412, 456], [376, 456], [336, 472], [300, 500], [272, 540], [256, 590], [256, 640], [300, 650], [360, 648], [398, 636], [404, 606], [420, 574], [446, 546], [466, 524], [462, 492]], tu, {}, h => { h.F([[440, 500], [400, 530], [372, 580]], 12, { op: 0.8 }); h.F([[420, 480], [360, 520], [320, 580]], 12, { op: 0.7 }); h.dark([[440, 530], [420, 580], [402, 640], [370, 640], [390, 570], [420, 530]], 0.45); for (const x of [290, 320, 350, 376]) h.F([[x + 10, 580], [x, 600], [x + 6, 634]], 8, { op: 0.8, grow: -0.4 }); });
+    farArm(f, J, tu.c, [46, 44, 38, 38, 26], { calm: true }); f.joint('body', [300, 620]); f.bone('body'); thigh(f, '#7e6e58');
+    cloth(f, [[440, 470], [412, 456], [376, 456], [336, 472], [300, 500], [272, 540], [256, 590], [255, 632], [300, 641], [360, 640], [398, 630], [404, 606], [420, 574], [446, 546], [466, 524], [462, 492]], tu, {}, h => { h.F([[440, 500], [400, 530], [372, 580]], 12, { op: 0.8 }); h.F([[420, 480], [360, 520], [320, 580]], 12, { op: 0.7 }); h.dark([[440, 530], [420, 580], [402, 640], [370, 640], [390, 570], [420, 530]], 0.45); for (const x of [290, 320, 350, 376]) h.F([[x + 10, 580], [x, 600], [x + 6, 634]], 8, { op: 0.8, grow: -0.4 }); });
     cord(f, [[256, 592], [300, 602], [350, 600], [402, 588]], 5, '#7a6a48', { knot: [330, 603], tails: [[-2, -4, 30], [4, 4, 36]] });
-    cloth(f, [[462, 458], [430, 444], [392, 442], [346, 456], [304, 484], [272, 524], [252, 574], [240, 630], [222, 690], [204, 732, 1], [226, 742], [248, 734], [270, 742], [292, 732, 1], [300, 690], [306, 640], [316, 596], [340, 556], [376, 526], [418, 504], [454, 490], [470, 474]], cl, {}, h => { h.lit([[330, 474], [384, 454], [424, 456], [380, 476], [330, 506], [292, 556], [280, 548], [300, 506]], 0.3); h.F([[440, 456], [360, 486], [304, 550], [270, 660], [246, 736]], 16, { open: 1 }); h.F([[454, 474], [380, 510], [326, 566], [298, 660], [276, 736]], 13, { open: 1, op: 0.9 }); h.F([[380, 450], [320, 480], [276, 550], [250, 650], [226, 738]], 12, { open: 1, op: 0.8 }); h.hem([[208, 724], [226, 733], [248, 726], [270, 733], [290, 724]]); h.mud(206, 294, 742, 26, 14); });
+    f.joint('cloak', [300, 500]); f.bone('cloak'); drape(f, 1.42, () => cloth(f, [[462, 458], [430, 444], [392, 442], [346, 456], [304, 484], [272, 524], [252, 574], [240, 630], [222, 690], [204, 732, 1], [226, 742], [248, 734], [270, 742], [292, 732, 1], [300, 690], [306, 640], [316, 596], [340, 556], [376, 526], [418, 504], [454, 490], [470, 474]], cl, {}, h => { h.lit([[330, 474], [384, 454], [424, 456], [380, 476], [330, 506], [292, 556], [280, 548], [300, 506]], 0.3); h.F([[440, 456], [360, 486], [304, 550], [270, 660], [246, 736]], 16, { open: 1 }); h.F([[454, 474], [380, 510], [326, 566], [298, 660], [276, 736]], 13, { open: 1, op: 0.9 }); h.F([[380, 450], [320, 480], [276, 550], [250, 650], [226, 738]], 12, { open: 1, op: 0.8 }); h.hem([[208, 724], [226, 733], [248, 726], [270, 733], [290, 724]]); h.mud(206, 294, 742, 26, 14); })); f.joint('top', [440, 480]); f.bone('top');
     // hood pushed off, bunched between shoulder and nape
     cloth(f, [[470, 452], [446, 436], [416, 434], [400, 450], [408, 474], [434, 490], [462, 488], [480, 472]], cl, {}, h => { h.F([[466, 458], [436, 452], [412, 462]], 10, { grow: 0 }); h.F([[470, 472], [440, 470], [420, 480]], 9, { grow: 0 }); h.lit([[420, 442], [446, 442], [458, 450], [436, 450], [418, 454]], 0.3); });
     f.part([[430, 470], [456, 440], [490, 470], [478, 516], [440, 510]], { fill: sk.skin, shadow: sk.shade, shade: 0.45, inkW: 1.4, inkHeavy: 2.6, cast: false, tex: T(f, 'mottle'), texOp: 0.3 });
     const hf = face(f, HC, H, hA, s), k = H / 98;
     locks(f, hf, [[0.27, -0.4], [0.12, -0.54], [-0.08, -0.6], [-0.3, -0.54], [-0.46, -0.36], [-0.5, -0.1]], [[0.26, -0.22], [0.12, -0.18], [-0.04, -0.12], [-0.12, 0.08], [-0.24, 0.24], [-0.44, 0.3]], 26, '#8c6a3c', { k, w: 0.075, jit: 0.4, curl: 0.24, cross: 0.1, ink: [[0.27, -0.39], [0.12, -0.55], [-0.08, -0.61], [-0.3, -0.55], [-0.47, -0.37], [-0.51, -0.1], [-0.45, 0.2]] });
-    nearArm(f, J, tu.c, [58, 56, 46, 44, 28], { calm: true }); f.bone('near'); band(f, J.elN, J.wrN, 14, '#8e8266');
+    nearArm(f, J, tu.c, [58, 56, 46, 44, 28], { calm: true }, 'top'); f.bone('near'); band(f, J.elN, J.wrN, 14, '#8e8266');
   },  // ---------------------------------------------------------------- 4. the brother writing (scriptorium)
   f => {
     const o = { lean: 34, belly: -8 }, J = J_.writer, BD = d => bend(f, 'writer', o, d), s = { tone: 'pale', lid: 0.7, gaunt: 0.3, age: 0.3, brow: 0.0, chin: 0.0, nose: { l: 0.004 }, mouth: 'press', browCol: '#3a2c20', ear: false, look: [0.4, 1.4] };
