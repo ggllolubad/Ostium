@@ -61,7 +61,7 @@ func _bow() -> void:
 		var r: BoneRig = h[0]
 		var mp: MotionPlayer = h[1]
 		var seen := []
-		for c in ["shoot", "span", "span", "heavy_shot", "shoot", "fling"]:
+		for c in ["shoot", "span_stirrup", "span", "heavy_shot", "shoot", "fling"]:
 			mp.play(c)
 			var was := []
 			for fr in int(float(mp.set_d[c].dur) * 60.0) + 4:
@@ -78,8 +78,8 @@ func _bow() -> void:
 
 func _upright() -> void:
 	var worst := 0.0
-	for key in ["vessel", "vessel__whole"]:
-		var h := _hold("w_tin_ewer", key)
+	for at in [["w_tin_ewer", "vessel"], ["w_empty_monstrance", "vessel__mouth"], ["w_chrism_jar", "vessel__whole"]]:
+		var h := _hold(at[0], at[1])
 		var mp: MotionPlayer = h[1]
 		for c in ["open_hand", "both_palms", "spread", "halt", "bear_it", "give_back", "take_in", "death"]:
 			mp.play(c)

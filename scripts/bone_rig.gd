@@ -115,7 +115,7 @@ func string_at(clip: String, u: float, impact: float, begins: bool) -> void:
 			now = ["loose"] if q < 0.12 else ["half"] if q < 0.3 else ["drawn"] if q < 0.45 else now
 	elif _was_loose:
 		var q := u / maxf(impact, 0.01)
-		now = ["loose"] if q < 0.35 else ["loose", "strap_loose"] if q < 0.82 else ["half", "strap_half"] if q < 1.0 else ["drawn"] if q < 1.3 else now
+		now = ["loose"] if q < 0.35 else ["loose", "strap_loose"] if q < 0.72 else ["half", "strap_half"] if q < 1.0 else ["drawn"] if q < 1.3 else now
 	_show(now)
 
 ## Between the rounds the bow stands as its badge says.

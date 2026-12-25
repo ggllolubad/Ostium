@@ -41,7 +41,7 @@ function loop(f, w, col, o = {}) {   // the foot's loop before the nose
   const c = [[TL + 2, 9], [TL + 26, 21], [TL + 50, 19], [TL + 61, 5], [TL + 54, -9], [TL + 30, -12], [TL + 4, -6]].map(q => TF(...q)), t = tube(c, [w, w], 50);
   f.part(t.pg, { fill: col, shade: 0.42, k: 0.4, hatch: false, inkW: 1.5, inkHeavy: 2.6, cast: false }); if (o.rope) for (let i = 2; i < 49; i += 2) f.line([t.L[i], t.R[Math.min(50, i + 2)]], 1.2, '#5c4826', { op: 0.85 }); f.line(t.C.slice(22, 47).map(z => add(z, [-0.5, -w * 0.22])), w * 0.26, mix(col, '#fff3d8', 0.6), { op: 0.8 });
 }
-const slot = (f, u, v, col, s = 8.5) => { const q = [[-s, -s * 0.8], [s, -s * 0.8], [s, s * 0.8], [-s, s * 0.8]].map(([x, y]) => [...TF(u + x, v + y), 1]); f.part(q, { fill: col, shade: 0.4, inkW: 1.4, inkHeavy: 2.2, cast: false, hatch: false, k: 0.2 }); f.flat(q.map(p => lerp([p[0], p[1]], TF(u, v), 0.42)), '#17151a', { k: 0.3 }); f.line([lerp([q[0][0], q[0][1]], TF(u, v), 0.14), lerp([q[1][0], q[1][1]], TF(u, v), 0.14)], 1.3, mix(col, '#fff', 0.6), { op: 0.85 }); };
+const slot = (f, u, v, col, s = 8.5) => { const q = [[-s, -s * 0.8], [s, -s * 0.8], [s, s * 0.8], [-s, s * 0.8]].map(([x, y]) => [...TF(u + x, v + y), 1]); f.part(q, { fill: col, shade: 0.4, inkW: 1.4, inkHeavy: 2.2, cast: false, hatch: false, k: 0.2 }); { const i = q.map(p => [...lerp([p[0], p[1]], TF(u, v), 0.34), 1]); f.flat(i, '#c9ced4', { stroke: INK, sw: 1, k: 0.1 }); f.flat([i[1], i[2], i[3]], '#969da6', { k: 0.1 }); f.line([lerp(i[0], i[2], 0.2), lerp(i[0], i[2], 0.5)], 1.8, '#ffffff', { op: 0.95 }); } f.line([lerp([q[0][0], q[0][1]], TF(u, v), 0.14), lerp([q[1][0], q[1][1]], TF(u, v), 0.14)], 1.3, mix(col, '#fff', 0.6), { op: 0.85 }); };
 function bolt(f, wood, head, vane, L = 100) {
   f.bone('bolt'); const e = NUT + L; f.line([TF(NUT + 2, -12.5), TF(e, -12.5)], 7, INK, { straight: true }); f.line([TF(NUT + 2, -12.5), TF(e, -12.5)], 4.8, wood, { straight: true }); f.line([TF(NUT + 5, -14), TF(e, -14)], 1.2, mix(wood, '#ffe8c0', 0.5), { op: 0.85, straight: true });
   f.part(poly(TF, [[e - 3, -16.5, 1], [e + 3, -16, 1], [e + 5, -20, 1], [e + 24, -12.5, 1], [e + 5, -5, 1], [e + 3, -9, 1], [e - 3, -8.5, 1]]), { fill: head, shade: 0.05, hatch: false, inkW: 1.4, inkHeavy: 2.2, cast: false, k: 0.2 }); f.flat(poly(TF, [[e + 5, -5.6], [e + 22, -12.5], [e + 3, -12.5]]), mix(head, '#20242a', 0.5), { k: 0.2, op: 0.85 }); f.line([TF(e + 6, -17.5), TF(e + 19, -13.2)], 1.4, '#ffffff', { op: 0.9 });
@@ -86,11 +86,12 @@ function arbalest() {
 
 // ------------------------------------------------------------------ HORN BOW: a short thick prod of horn bent forward again at its ends, sinew bound, birch bark over it; bone let into pearwood
 function hornBow() {
+  const was = SIDE.far; SIDE.far = [90, -15];   // its far arm shows through the stirrup
   const f = fig(8202), w = '#8a4f2a', horn = '#8a6128', BO = '#d8caa4';
   const C = { drawn: [[0, 0], [5, 0.24], [18, 0.52], [36, 0.76], [42, 0.90], [30, 1.02], [12, 1.07]], half: [[0, 0], [4, 0.25], [13, 0.54], [26, 0.79], [30, 0.93], [18, 1.05], [1, 1.09]], loose: [[0, 0], [2, 0.25], [8, 0.56], [17, 0.82], [19, 0.96], [6, 1.08], [-10, 1.11]] };
   const T0 = 0.20, T1 = 0.60;
   const arm = (side, s) => {
-    const X = limb(f, side, C[s], side === 'near' ? [19, 23, 23, 20, 16, 12, 10] : [15, 15, 14, 12, 10, 8.5, 7.5], horn, { tex: 'mottle', paint: X => {
+    const X = limb(f, side, C[s], side === 'near' ? [19, 23, 23, 20, 16, 12, 10] : [17, 18, 17, 15, 12.5, 10, 8.5], horn, { tex: 'mottle', paint: X => {
       f.flat([...[.6, .7, .8, .9, 1].map(t => X(t, 0.7)), ...[1, .9, .8, .7, .6].map(t => X(t, 0.1))], '#d29a48', { op: 0.55 });
       const ts = [T0, .3, .4, .5, T1]; f.flat([...ts.map(t => X(t, 1.3)), ...ts.slice().reverse().map(t => X(t, -1.3))], '#d2c6a8', { k: 0.2 }); for (let i = 0; i < 9; i++) { const t = T0 + .02 + f.r() * .34, v = -0.2 + f.r() * 0.9; f.line([X(t, v), X(t + .03, v)], 1.3, '#6d5c44', { op: 0.8 }); }   // birch bark and its dashes
     } });
@@ -110,14 +111,15 @@ function hornBow() {
   const inlay = l => { f.flat(poly(TF, l), INK, { k: 0.1 }); const c = l.reduce((a, q) => [a[0] + q[0] / l.length, a[1] + q[1] / l.length], [0, 0]); f.flat(poly(TF, l.map(q => [c[0] + (q[0] - c[0]) * 0.94, c[1] + (q[1] - c[1]) * 0.66])), BO, { k: 0.1 }); };
   inlay([[92, -3.4, 1], [134, -3.8, 1], [134, 0.2, 1], [92, 0.6, 1]]); inlay([[92, 9.4, 1], [134, 7.6, 1], [134, 11.6, 1], [92, 13.4, 1]]); inlay([[168, -4, 1], [212, -4.2, 1], [212, -0.4, 1], [168, 0, 1]]);
   for (const u of [102, 118]) inlay([[u - 6, 5, 1], [u, 1.6, 1], [u + 6, 5, 1], [u, 8.4, 1]]); for (const u of [12, 28]) inlay([[u - 7, 7, 1], [u, 2, 1], [u + 7, 7, 1], [u, 12, 1]]);
-  slot(f, 151, 3, '#a8843e', 10);
+  slot(f, 151, 3, '#a8843e', 11);
   nut(f, BO); bolt(f, '#8a6844', '#a3a8ae', '#d8caa4'); straps(f);
+  SIDE.far = was;
   return f;
 }
 
 // ------------------------------------------------------------------ WITCH-FINDER'S BOW: ebony let with silver, a blue-black prod, a silver bell at each end, a writ sealed to the butt, a silver-headed quarrel
 function witchBow() {
-  const WR = TF(24, 17), f = fig(8203, WR), eb = '#352d38', SI = '#b9bfc5', bl = '#434c68';
+  const WR = TF(24, 15), f = fig(8203, WR), eb = '#352d38', SI = '#b9bfc5', bl = '#434c68';
   const C = { drawn: [[0, 0], [4, 0.29], [15, 0.61], [30, 0.88], [40, 1.03]], half: [[0, 0], [3, 0.30], [11, 0.63], [22, 0.91], [29, 1.07]], loose: [[0, 0], [2, 0.30], [8, 0.65], [15, 0.93], [20, 1.10]] };
   const arm = (side, s) => {
     const n = side === 'near', X = limb(f, side, C[s], n ? [21, 24, 23, 19, 13] : [16, 15, 13, 10.5, 8], bl, { paint: X => f.line([X(.1, .3), X(.5, .34), X(.9, .3)], 3, '#6c789a', { op: 0.55 }) });
@@ -134,12 +136,12 @@ function witchBow() {
   }
   f.bone('stock');
   loop(f, 6.4, '#a7adb4'); trigger(f, '#7d848b');
-  stock(f, [[-4, -10], [30, -9], [TL * 0.36, -11], [TL + 8, -9], [TL + 9, 12], [TL * 0.62, 14], [TL * 0.36, 20], [66, 26], [30, 33], [-4, 38]], eb, 'wood', { texOp: 0.18 });
+  stock(f, [[-4, -10], [30, -9], [TL * 0.36, -11], [TL + 8, -9], [TL + 9, 12], [TL * 0.62, 14], [TL * 0.36, 20], [66, 24], [30, 27], [-4, 29]], eb, 'wood', { texOp: 0.18 });
   f.line([TF(4, -7.6), TF(60, -7.4), TF(TL + 4, -7)], 1.8, '#8d8296', { op: 0.8 });
-  const sl = l => { f.line(l.map(q => TF(...q)), 1.8, '#cdd3d8', { op: 0.95 }); }; sl([[8, 29], [36, 25], [70, 19], [112, 13], [196, 6], [270, 5]]); sl([[90, -3], [270, -3.5]]); sl([[8, -2], [48, -3]]);
+  const sl = l => { f.line(l.map(q => TF(...q)), 1.8, '#cdd3d8', { op: 0.95 }); }; sl([[8, 23], [36, 21], [70, 18], [112, 13], [196, 6], [270, 5]]); sl([[90, -3], [270, -3.5]]); sl([[8, -2], [48, -3]]);
   { const c = [22, 10], q = [[0, -9], [2.6, -2.6], [9, 0], [2.6, 2.6], [0, 9], [-2.6, 2.6], [-9, 0], [-2.6, -2.6]]; f.flat(q.map(p => [...TF(c[0] + p[0] * 1.25, c[1] + p[1] * 1.2), 1]), '#cdd3d8', { stroke: INK, sw: 0.8 }); }
-  f.part(poly(TF, [[-15, -12, 1], [-1, -11, 1], [-1, 39, 1], [-15, 42, 1]]), { fill: SI, shade: 0.42, inkW: 1.6, inkHeavy: 2.8, cast: false, hatch: false, k: 0.2 }); f.line([TF(-11.5, -9), TF(-11.5, 32)], 2, '#f6f8f9', { op: 0.85 });
-  slot(f, 118, 3.4, SI, 9.5); slot(f, 160, 1.4, SI, 9.5);
+  f.part(poly(TF, [[-13, -10.5, 1], [-1, -10, 1], [-1, 29.5, 1], [-13, 30.5, 1]]), { fill: SI, shade: 0.42, inkW: 1.6, inkHeavy: 2.8, cast: false, hatch: false, k: 0.2 }); f.line([TF(-9.5, -7), TF(-9.5, 24)], 2, '#f6f8f9', { op: 0.85 });
+  slot(f, 118, 3.4, '#6f767e', 10.5); slot(f, 160, 1.4, '#6f767e', 10.5);
   nut(f, '#c3c9cf'); bolt(f, '#6d5136', '#dfe4e8', '#8c1d18', 102); straps(f);
   // the writ, hanging by its seal
   f.bone('held_hang');
@@ -159,6 +161,7 @@ const all = hang => ({ pursuivant: put(18, hang), pursuivant__arbalester: put(18
 module.exports = {
   heroes: [{ key: 'w_worm_eaten_arbalest', name: 'Worm-Eaten Arbalest', build: arbalest }, { key: 'w_horn_bow', name: 'Horn Bow', build: hornBow }, { key: 'w_witch_finders_bow', name: "Witch-Finder's Bow", build: witchBow }],
   held: { w_worm_eaten_arbalest: all(), w_horn_bow: all(), w_witch_finders_bow: all(1) },
+  swap: Object.fromEntries(['w_worm_eaten_arbalest', 'w_horn_bow', 'w_witch_finders_bow'].map(w => [w, { span: 'span_stirrup' }])),   // he spans it with a foot in the stirrup
   // what each clip does with the string: shot = it goes at the clip's impact (and is spanned at its start if it was loose), span = he spans it
-  bow: { shoot: 'shot', heavy_shot: 'shot', span: 'span' },
+  bow: { shoot: 'shot', heavy_shot: 'shot', span: 'span', span_stirrup: 'span' },
 };

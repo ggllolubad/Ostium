@@ -9,6 +9,10 @@ const TH = -50 * Math.PI / 180, h = 96 * 1.055, WN = [306, 520], SOCK = add(WN, 
 const Q = at(SOCK, TH), P = at(SOCK, TH, H);
 const fig = (seed, hang) => { const f = K.figure(seed, ['thing'], WN); return hang ? f.joint('held_hang', hang, 'thing') : f; };
 const cut = (f, pts, o) => f.part(pts, { shade: 0.3, k: 0.7, hatch: false, cast: false, ...o });
+// the bright plate a rune is set in, on a haft
+const plate = (f, u, w, h) => { const i = [[u - w, -h], [u + w, -h], [u + w, h], [u - w, h]].map(q => [...Q(...q), 1]); f.flat(i, '#c9ced4', { stroke: INK, sw: 1, k: 0.1 }); f.flat([i[1], i[2], i[3]], '#969da6', { k: 0.1 }); f.line([lerp(i[0], i[2], 0.2), lerp(i[0], i[2], 0.5)], 1.8, '#ffffff', { op: 0.95 }); };
+// the pen's hatching on a flat of iron, thinner than its shadow side
+function hatch(f, pg, a, d, col = INK, o = 0.34) { const b = E.bbox(pg), c = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], R = Math.hypot(b[2] - b[0], b[3] - b[1]) / 2, u = [Math.cos(a), Math.sin(a)], n = [-u[1], u[0]]; clip(f, pg, () => { for (let k = -R; k < R; k += d) { const m = add(c, mul(n, k + f.r() * 1.2)); f.line([add(m, mul(u, -R)), add(m, [0.6, 0.6]), add(m, mul(u, R))], 0.9, col, { op: o }); } }); }
 const lit = (f, l, w, c = '#eef1f2', o = 1) => f.line(l.map(q => P(...q)), w, c, { op: o });
 
 // ------------------------------------------------------------------ HEDGE BILL: a hedger's hook tied to a crooked hazel pole that still has its bark
@@ -30,9 +34,10 @@ function hedgeBill() {
   cut(f, bl, { fill: '#7a746e', shade: 0.4, tex: 'mottle8101', texOp: 0.4, inkW: 1.6, inkHeavy: 3.2 });
   clip(f, bl, () => {
     f.flat([[.02, .02], [.06, .024], [.158, .034], [.21, .02], [.232, -.02], [.21, -.022], [.18, .006], [.12, .010], [.06, .004], [.02, .002]].map(q => M(...q)), '#8d8a86', { op: 0.6 });   // the back's bevel, where the light lies
-    f.flat([[.226, -.03], [.224, -.07], [.205, -.10], [.19, -.108], [.197, -.075], [.205, -.045], [.214, -.03]].map(q => M(...q)), '#6e3d27', { op: 0.7 });
+    for (let i = 0; i < 26; i++) { const t = Math.pow(f.r(), 1.5), c = M(.199 + .018 * Math.sin(t * 2.6) + (f.r() - 0.5) * .014, -.098 + t * .085), a = (1 - t) * 6 + 2.5; f.flat(Array.from({ length: 8 }, (_, j) => { const q = j / 8 * 6.283, m = a * (0.6 + f.r() * 0.7); return add(c, [Math.cos(q) * m, Math.sin(q) * m]); }), RUST[i % 4], { op: 0.6, k: 0.7 }); }   // rust, eating up from the point
     for (let i = 0; i < 22; i++) { const c = M(.04 + f.r() * .17, -.03 + f.r() * .045), a = 2 + f.r() * 4; f.flat(ell(c, a, a * 0.7, f.r() * 3, 7), f.r() < 0.5 ? '#4e4a48' : '#7f7a75', { op: 0.45 }); }   // hammer marks
   });
+  hatch(f, [[.02, .000], [.07, -.004], [.13, -.006], [.18, -.012], [.208, -.045], [.21, -.09], [.185, -.05], [.15, -.03], [.1, -.05], [.05, -.045], [.02, -.012]].map(q => M(...q)), TH + 1.0, 5.4);
   K.stain(f, bl, M(.075, -.030), 22, 7, RUST, 1, 0.55); K.stain(f, bl, M(.15, .012), 24, 6, RUST, 1, 0.45);
   const eg = [[.194, -.100], [.1925, -.082], [.187, -.0605], [.1745, -.0425], [.156, -.0362], [.139, -.0430], [.1145, -.0545], [.082, -.0565], [.0555, -.0465], [.040, -.029]];
   clip(f, bl, () => { f.line(eg.map(([x, z]) => M(x, z + .0055)), 7, '#9b9fa3', { op: 0.8 }); f.line(eg.map(([x, z]) => M(x, z + .0095)), 1, INK, { op: 0.55 }); f.line(eg.slice(0, 5).map(([x, z]) => M(x, z + .0018)), 2.2, '#dfe3e6'); f.line(eg.slice(5).map(([x, z]) => M(x, z + .0018)), 2.2, '#dfe3e6'); });
@@ -61,7 +66,7 @@ function longBill() {
   for (let i = 0; i < 7; i++) for (const v of [-4.6, 5.6]) f.rivet(Q(c0 + 10 + i * 23 + (v > 0 ? 9 : 0), v), 2.5, '#c09a4c');
   // langets up the haft, the rune's place, the socket
   for (const v of [-6.2, 6.2]) { f.part([Q(-96, v - 2.4), Q(6, v - 2.8), Q(6, v + 2.8), Q(-96, v + 2.4)], { fill: '#454954', shade: 0.4, inkW: 1, sharp: true, cast: false }); for (const u of [-86, -58]) f.rivet(Q(u, v), 1.8, '#9aa0a6'); }
-  f.part([Q(-43, -9.5), Q(-19, -9.5), Q(-19, 9.5), Q(-43, 9.5)], { fill: '#454954', shade: 0.42, inkW: 1.4, sharp: true, cast: false }); f.flat([Q(-37.5, -5), Q(-24.5, -5), Q(-24.5, 5), Q(-37.5, 5)], '#1b1a1e', { k: 0.3 }); f.line([Q(-42, -7.6), Q(-20, -7.6)], 1.3, '#a9aeb6', { op: 0.8 });
+  f.part([Q(-43, -9.5), Q(-19, -9.5), Q(-19, 9.5), Q(-43, 9.5)], { fill: '#454954', shade: 0.42, inkW: 1.4, sharp: true, cast: false }); plate(f, -31, 7.6, 5.4); f.line([Q(-42, -7.6), Q(-20, -7.6)], 1.3, '#a9aeb6', { op: 0.8 });
   K.collar(f, Q, -8, 14, 11.5, 12.5, '#454954');
   // the head
   const s = 780, M = (x, z) => P((x - .016) * s + 6, -z * s * 1.02);
@@ -73,6 +78,7 @@ function longBill() {
     f.line([[.024, -.020], [.06, -.028], [.106, -.030], [.136, -.036], [.166, -.062]].map(q => M(...q)), 1.1, INK, { op: 0.5 });   // where the bevel of the edge begins
     f.scratches(M(.07, -.02), 26, 7);
   });
+  hatch(f, [[.018, -.004], [.07, -.012], [.14, -.013], [.15, -.04], [.178, -.074], [.12, -.049], [.06, -.047], [.02, -.026]].map(q => M(...q)), TH + 1.0, 5.2);
   const eg = [[.175, -.0715], [.150, -.0610], [.128, -.0490], [.107, -.0450], [.062, -.0450], [.035, -.0415]];
   clip(f, HL, () => { f.line(eg.map(([x, z]) => M(x, z + .0035)), 7, '#b4bcc5', { op: 0.85 }); f.line(eg.map(([x, z]) => M(x, z + .0010)), 2.6, '#eef2f5'); });
   // the spike: square, one side lit, its ridge to us
@@ -97,7 +103,7 @@ function gateHook() {
   // the strap up the haft, nails, two bands with a rune's place in each
   f.part([Q(-140, -6.4), Q(14, -7), Q(14, 7), Q(-140, 6.4)], { fill: ir, shade: 0.35, inkW: 1.2, cast: false, k: 0.3 }); f.line([Q(-138, -4.4), Q(8, -5)], 1.5, '#b0b5bd', { op: 0.75 });
   for (const u of [-130, -78, -26]) f.rivet(Q(u, 0), 2.6, '#8e949c');
-  for (const u of [-104, -52]) { f.part([Q(u - 14, -11.5), Q(u + 14, -11.5), Q(u + 14, 11.5), Q(u - 14, 11.5)], { fill: D, shade: 0.42, inkW: 1.5, inkHeavy: 2.6, sharp: true, cast: false }); f.flat([Q(u - 7, -5.5), Q(u + 7, -5.5), Q(u + 7, 5.5), Q(u - 7, 5.5)], '#17161a', { k: 0.3 }); f.line([Q(u - 7, 5.8), Q(u + 7, 5.8)], 1.2, '#8d939c', { op: 0.8 }); f.line([Q(u - 13, -9.6), Q(u + 13, -9.6)], 1.5, '#a3a8b0', { op: 0.8 }); }
+  for (const u of [-104, -52]) { f.part([Q(u - 14, -11.5), Q(u + 14, -11.5), Q(u + 14, 11.5), Q(u - 14, 11.5)], { fill: D, shade: 0.42, inkW: 1.5, inkHeavy: 2.6, sharp: true, cast: false }); plate(f, u, 8.6, 6.6); f.line([Q(u - 13, -9.6), Q(u + 13, -9.6)], 1.5, '#a3a8b0', { op: 0.8 }); }
   // behind it: the hinge's knuckle with its pin, and the strap's lily, beaten flat
   const L = (a, b) => M(.092 + a * 1.16, .034 + b * 1.2), F = [[-.008, 0], [-.008, .014], [-.017, .022], [-.030, .016], [-.036, .006, 1], [-.047, .018], [-.043, .036], [-.027, .043], [-.015, .038], [-.013, .047], [-.0195, .062], [-.012, .078], [0, .094, 1], [.012, .078], [.0195, .062], [.013, .047], [.015, .038], [.027, .043], [.043, .036], [.047, .018], [.036, .006, 1], [.030, .016], [.017, .022], [.008, .014], [.008, 0]].map(([x, z, k]) => k ? [...L(x, z), 1] : L(x, z));
   cut(f, F, { fill: ir, shade: 0.36, tex: 'mottle8103', texOp: 0.3, inkW: 1.5, inkHeavy: 2.8, k: 0.9 });

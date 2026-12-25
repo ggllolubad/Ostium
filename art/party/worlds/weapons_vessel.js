@@ -40,7 +40,7 @@ const grab = (O, a) => { const M = (x, y) => add(O, rot([x, y], a)); return {
 
 // ------------------------------------------------------------------ TIN EWER: pewter, from a washstand; a dent, its lid open
 function tinEwer() {
-  const O = [474, 360], a = 0.1, k = 650, f = fig(8301), pw = '#8f9596', B = add(O, rot([0.089 * k, 0.108 * k], a)), Q = (x, y) => add(B, rot([x * k, -y * k], a)), hand = grab(O, a - 0.06);
+  const O = [474, 360], a = 0.015, k = 650, f = fig(8301), pw = '#8f9596', B = add(O, rot([0.089 * k, 0.108 * k], a)), Q = (x, y) => add(B, rot([x * k, -y * k], a)), hand = grab(O, 0.04);
   f.bone('hand'); hand.palm(f);
   f.bone('thing');
   // the spout, behind the belly
@@ -107,8 +107,10 @@ function chrismJar() {
   f.part(sk, { fill: ln, shade: 0.42, k: 0.7, tex: 'weave8302', texOp: 0.5, hatch: false, ...small }); for (const [x, y] of [[-.036, .1075], [-.013, .106], [.012, .106], [.034, .108]]) f.line([Q(x * 0.9, .124), Q(x, y + .004)], 1.4, INK, { op: 0.55 }); for (const x of [-.026, 0, .022]) f.line([Q(x, .122), Q(x * 1.04, .108)], 2, '#d8caa4', { op: 0.55 });
   f.part(cap, { fill: ln, shade: 0.38, k: 0.8, tex: 'weave8302', texOp: 0.5, hatch: false, inkW: 1.4, inkHeavy: 2.4, cast: false }); f.stroke([Q(-.030, .1335), Q(-.008, .1375), Q(.012, .1375)], 3.4, '#e2d6b4', { op: 0.65 });
   for (const y of [.1275, .1228]) { const l = [Q(-.0425, y), Q(-.02, y - .0032), Q(.004, y - .0042), Q(.026, y - .003), Q(.043, y)]; f.line(l, 5, INK); f.line(l, 3, '#a02a20'); f.line(l.slice(0, 3).map(q => add(q, [0, -0.8])), 1.1, '#e07a62', { op: 0.8 }); }
-  // the oil that has run down one side
-  for (const [x0, y0, x1, y1, w] of [[-.030, .107, -.0395, .036, 6.8], [-.040, .104, -.0585, .066, 4.8], [-.019, .102, -.023, .078, 4.2]]) { const l = [Q(x0, y0), Q(x0 * 1.18 + (x1 - x0) * 0.3, y0 + (y1 - y0) * 0.35), Q(x1, y0 + (y1 - y0) * 0.75), Q(x1, y1)], t = tube(l, q => w * (0.8 + 0.5 * Math.max(0, q - 0.75) * 4 * (q < 0.97 ? 1 : 0.6)), 20); f.part([...t.L, add(l[3], [0, w * 0.7]), ...t.R.slice().reverse()], { fill: '#c07c1e', shade: 0.35, k: 0.8, hatch: false, inkW: 1.1, inkHeavy: 1.8, cast: false }); f.line(t.C.slice(2, 17).map(c => add(c, [-w * 0.2, 0])), 1.5, '#ffd98a', { op: 0.9 }); }
+  // the oil that has run down one side: amber, one long run with its drop, two short ones
+  for (const [x0, y0, x1, y1, w] of [[-.046, .100, -.0600, .074, 5], [-.018, .103, -.0215, .083, 4.4], [-.031, .108, -.0405, .034, 8]]) { const l = [Q(x0, y0), Q(x0 * 1.18 + (x1 - x0) * 0.3, y0 + (y1 - y0) * 0.35), Q(x1, y0 + (y1 - y0) * 0.75), Q(x1, y1)], t = tube(l, q => w * (0.72 + 0.25 * Math.exp(-q * 7) + 0.75 * Math.pow(Math.max(0, (q - 0.68) / 0.32), 1.6)), 24), e = l[3];
+    f.part([...t.L, add(e, [-w * 0.6, w * 0.5]), add(e, [0, w * 1.0]), add(e, [w * 0.6, w * 0.5]), ...t.R.slice().reverse()], { fill: '#d98f1e', shade: 0, k: 0.9, hatch: false, inkW: 1.1, inkHeavy: 1.6, cast: false });
+    f.line(t.C.slice(1).map(c => add(c, [w * 0.22, 0])), w * 0.3, '#9a5510', { op: 0.75 }); f.line(t.C.slice(2, 16).map(c => add(c, [-w * 0.16, 0])), w * 0.24, '#ffd987', { op: 0.95 }); f.flat(ell(add(e, [-w * 0.2, -w * 0.1]), w * 0.2, w * 0.3, 0, 8), '#fff8e0', { op: 0.95 }); }
   // the knot and its two ends, by the oil's far side
   for (const l of [[[.012, .123], [.020, .110], [.019, .096], [.024, .083]], [[.010, .123], [.008, .110], [.011, .100]]]) { const p = l.map(q => Q(...q)); f.line(p, 4.6, INK); f.line(p, 2.8, '#a02a20'); f.line(p.map(q => add(q, [-0.8, 0])), 0.9, '#e07a62', { op: 0.7 }); }
   f.part(ell(Q(.011, .1245), 4.2, 3.6, 0, 9), { fill: '#a02a20', shade: 0.42, ...small });
@@ -117,7 +119,7 @@ function chrismJar() {
 
 // ------------------------------------------------------------------ EMPTY MONSTRANCE: a sun of gilt rays, and where the glass should be a little gate stands open on nothing
 function emptyMonstrance() {
-  const O = [476, 358], a = 0.12, k = 600, f = fig(8303), G = '#c79440', GD = '#7a5426', GL = '#f2d48c', Q = (x, y) => add(O, rot([x * k, -(y - .087) * k], a)), hand = grab(O, a), C = .164, R = (r, q) => Q(Math.cos(q) * r, C + Math.sin(q) * r);
+  const O = [476, 358], a = 0.05, k = 600, f = fig(8303), G = '#c79440', GD = '#7a5426', GL = '#f2d48c', Q = (x, y) => add(O, rot([x * k, -(y - .087) * k], a)), hand = grab(O, a), C = .164, R = (r, q) => Q(Math.cos(q) * r, C + Math.sin(q) * r);
   f.bone('hand'); hand.palm(f);
   f.bone('thing');
   const N = 20;
@@ -141,28 +143,32 @@ function emptyMonstrance() {
   f.line([...o, o[0]], 2.2, INK, { k: 0.4 }); f.line([...n, n[0]], 2, INK, { k: 0.4 });
   const bead = (x, y) => { const c = Q(x, C + y); f.flat(ell(c, 2.7, 2.7, 0, 9), INK); f.flat(ell(c, 1.9, 1.9, 0, 9), GL); };
   for (const s of [-1, 1]) for (let i = 0; i < 5; i++) bead(s * .0488, -.047 + i * .0125); for (let i = 0; i < 9; i++) { const t = 0.28 + (Math.PI - 0.56) * i / 8; bead(-.0488 * Math.cos(t), .007 + .0488 * Math.sin(t)); } for (const x of [-.032, -.016, 0, .016, .032]) bead(x, -.052);
-  // the two leaves, open wide to either side
+  // the two leaves, open wide to either side: flat plates of duller gold on the hinges of the frame, highest where they would meet
   for (const s of [-1, 1]) {
-    const L = (u, y) => Q(s * (.0415 + u * .030), C + y + u * (y > -.02 ? .004 : -.006)), lf = [S1(L(0, -.043)), S1(L(1, -.043)), ...[[1, .043], [.8, .040], [.5, .032], [.2, .018]].map(q => L(...q)), L(0, .006)];
-    f.part(lf, { fill: s < 0 ? '#a8742e' : '#8e5f28', shade: 0.35, k: 0.5, hatch: false, inkW: 1.5, inkHeavy: 2.6, cast: false });
-    clip(f, lf, () => { for (const u of [.35, .68]) f.line([L(u, -.05), L(u, .05)], 1.1, INK, { op: 0.65 }); for (const y of [-.030, .000]) { f.line([L(0, y), L(.86, y)], 4.4, INK); f.line([L(0, y), L(.86, y)], 2.6, G); f.line([L(0.05, y + .0012), L(.8, y + .0012)], 1, GL, { op: 0.8 }); } }, 0.5);
+    const L = (u, y) => Q(s * (.0475 + u * .0225), C + y), lf = [S1(L(0, -.043)), S1(L(1, -.046)), S1(L(1, .049)), ...[[.62, .045], [.3, .034]].map(q => L(...q)), S1(L(0, .018))], cl = s < 0 ? '#c18c3a' : '#a97631';
+    f.part(lf, { fill: cl, shade: 0, k: 0.4, hatch: false, inkW: 1.5, inkHeavy: 2.4, cast: false });
+    clip(f, lf, () => { f.flat([L(.7, -.06), L(1.1, -.06), L(1.1, .06), L(.7, .06)], '#6e4b20', { op: 0.4 }); f.line([L(.2, -.037), L(.82, -.039), L(.82, .040), L(.55, .036), L(.2, .021), L(.2, -.037)], 1.3, '#5c3c18', { op: 0.85 }); f.line([L(.08, -.04), L(.08, .02)], 1.8, GL, { op: 0.85 }); f.flat(ell(L(.68, -.004), 1.9, 1.9, 0, 8), '#3a2410'); }, 0.4);
+    for (const y of [-.031, .004]) { const h = [Q(s * .0445, C + y - .0052), Q(s * .0445, C + y + .0052)]; f.line(h, 6.4, INK, { straight: true }); f.line(h, 4.2, GL, { straight: true }); }
   }
   // stem, knop and foot
   const Y = at(Q(0, 0), a - Math.PI / 2, k);
-  const foot = [[0, .062], [.005, .064], [.010, .058], [.016, .042], [.024, .024], [.031, .0145], [.037, .0125]];
-  const fp = [...foot.map(([y, r]) => Q(-r, y)), ...foot.slice().reverse().map(([y, r]) => Q(r, y)), Q(.044, -.004), Q(.022, .001), Q(0, -.006), Q(-.022, .001), Q(-.044, -.004)];
+  // the foot, turned round: a low bell on a step, one ellipse below
+  const ft = [[.004, .062], [.0085, .060], [.0125, .047], [.0185, .029], [.0255, .0185], [.032, .0145], [.038, .013]], El = Array.from({ length: 13 }, (_, i) => { const q = Math.PI * i / 12; return [Math.cos(q), Math.sin(q)]; });
+  const fp = [...ft.map(([y, r]) => Q(-r, y)), ...ft.slice().reverse().map(([y, r]) => Q(r, y)), ...El.map(([c, z]) => Q(c * .063, .002 - z * .0125))];
   f.part([Q(-.013, .036), Q(-.0118, .106), Q(.0118, .106), Q(.013, .036)], { fill: G, shade: 0.45, k: 0.3, hatch: false, inkW: 1.5, inkHeavy: 2.4, cast: false }); f.line([Q(-.004, .04), Q(-.004, .104)], 2.6, GL, { op: 0.8 });
   f.part(fp, { fill: G, shade: 0.42, k: 0.7, hatch: false, inkW: 1.6, inkHeavy: 3.2, cast: false });
-  clip(f, fp, () => { for (const x of [-.036, -.014, .014, .036]) f.line([Q(x * 0.24, .03), Q(x * 0.7, .014), Q(x * 1.15, -.002)], 1.3, INK, { op: 0.6 }); f.line([Q(-.007, .032), Q(-.022, .016), Q(-.046, .006)], 3, GL, { op: 0.8 }); f.line([Q(-.062, .0035), Q(-.03, .000), Q(0, -.0015), Q(.03, .000)], 1.4, GL, { op: 0.7 }); });
+  clip(f, fp, () => { f.flat([Q(.012, .04), Q(.022, .022), Q(.036, .008), Q(.04, -.02), Q(.08, -.02), Q(.08, .04)], GD, { op: 0.6 }); f.stroke([Q(-.006, .036), Q(-.0125, .024), Q(-.026, .0125), Q(-.042, .0055)], 3.6, GL, { op: 0.8 });
+    f.line(El.map(([c, z]) => Q(c * .0615, .0068 - z * .0118)), 1.5, INK, { op: 0.75 }); f.line(El.slice(5, 12).map(([c, z]) => Q(c * .060, .0045 - z * .0118)), 1.5, GL, { op: 0.85 }); f.line(El.map(([c, z]) => Q(c * .0475, .0135 - z * .0085)), 1.2, INK, { op: 0.55 }); });
   turned(f, Y, [[.036, .013], [.041, .019], [.048, .025], [.055, .019], [.060, .013]], G, { hatch: false }); f.line([Q(-.024, .048), Q(0, .0455), Q(.024, .048)], 1.2, INK, { op: 0.8 }); for (const x of [-.018, -.0065, .0065, .018]) { const c = Q(x, .0465); f.flat(ell(c, 3, 3, 0, 9), INK); f.flat(ell(c, 2.1, 2.1, 0, 9), GL); }
   f.bone('front'); hand.fingers(f);
   return f;
 }
 
-const all = () => Object.fromEntries([['vessel', 27], ['vessel__hearth', 35], ['vessel__mouth', 33], ['vessel__whole', 31]].map(([r, z]) => [r, { hand: { as: z + '_hand_f' }, thing: { bone: 'hand_f', z: z + 0.2 }, front: { bone: 'hand_f', z: z + 0.4 },
-  ...(r === 'vessel__whole' ? { rest: { forearm_f: 34, hand_f: -34 } } : {}) }]));   // the Whole holds that arm lower, clear of the end of his scales' beam
+// how far the forearm is lowered for good, so that what stands on the hand keeps clear of his face when the arm goes up
+const all = (low = 0) => Object.fromEntries([['vessel', 27], ['vessel__hearth', 35], ['vessel__mouth', 33], ['vessel__whole', 31]].map(([r, z]) => [r, { hand: { as: z + '_hand_f' }, thing: { bone: 'hand_f', z: z + 0.2 }, front: { bone: 'hand_f', z: z + 0.4 },
+  ...(r === 'vessel__whole' ? { rest: { upperarm_f: -34, forearm_f: 58, hand_f: -24 } } : low ? { rest: { forearm_f: low, hand_f: -low } } : {}) }]));   // the Whole reaches out past the chains of his scales
 module.exports = {
   heroes: [{ key: 'w_tin_ewer', name: 'Tin Ewer', build: tinEwer }, { key: 'w_chrism_jar', name: 'Chrism Jar', build: chrismJar }, { key: 'w_empty_monstrance', name: 'Empty Monstrance', build: emptyMonstrance }],
-  held: { w_tin_ewer: all(), w_chrism_jar: all(), w_empty_monstrance: all() },
+  held: { w_tin_ewer: all(), w_chrism_jar: all(), w_empty_monstrance: all(15) },
   upright: { hand_f: 9 },   // what stands in that hand is full, or holy: it stays upright whatever the arm does
 };

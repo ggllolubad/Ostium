@@ -165,7 +165,7 @@ func _fights() -> void:
 		m.s = Combat.new_state(m.party, e.enemies, 1000 + enc * 17)
 		Run.r = {"heroes": [{"gear": {"weapon": {"id": a[2], "runes": []}}}]} if not String(a[2]).begins_with("own") else {}
 		m.s.heroes[0]["run_index"] = 0
-		m.s.heroes[0].st.spanned = 1   # a given bow begins a fight Spanned
+		m.s.heroes[0].st.spanned = 1 if cls == "pursuivant" else 0   # a given bow begins a fight Spanned
 		m.s.heroes[0]["sub"] = "" if a[3] == "-" else a[3]
 		m._begin_fight(e)
 		for k in 45:
