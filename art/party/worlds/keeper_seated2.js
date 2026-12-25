@@ -15,7 +15,7 @@ function lower(f, c, o) {
   f.joint('legs', [300, 630]); f.bone('legs');
   const d = V2.dye(c), kx = o.kx || 0;
   for (const far of [true, false]) {
-    const dx = far ? 20 : 0, dy = far ? -16 : 7, col = V2.dye(far ? mix(o.hose, '#120c10', 0.35) : o.hose), Kn = [434 + dx + kx, 634 + dy], A = [(far ? 446 : 420) + kx, 752];
+    const dx = far ? 20 : 0, dy = far ? -16 : 7, col = V2.dye(far ? mix(o.hose, '#120c10', 0.35) : o.hose), Kn = [434 + dx + kx, 634 + dy], A = [(far ? (o.robe ? 408 : 446) : o.robe ? 402 : 420) + kx, 752];
     const shin = [[Kn[0] - 25, 626 + dy], [Kn[0] + 14, 612 + dy], [Kn[0] + 27, 628 + dy], [Kn[0] + 24, 656], [A[0] + 26, 700], [A[0] + 17, 750], [A[0] + 16, 766], [A[0] - 16, 766], [A[0] - 16, 744], [A[0] - 22, 700], [Kn[0] - 27, 660]];
     const sh = f.part(shin, { fill: col.c, tex: T(f, 'weave'), texOp: 0.4, shade: 0.36, maxShade: 11, inkHeavy: 3.2 });
     clipDraw(f, sh, () => { V2.plane(f, [[Kn[0] + 4, 630], [Kn[0] + 18, 636], [A[0] + 16, 690], [A[0] + 8, 740], [A[0] - 2, 690]], col, 0.3); V2.fold(f, [[Kn[0] - 24, 650], [Kn[0], 660], [Kn[0] + 24, 646]], 8, col, { grow: 0 }); for (const y of [728, 742]) V2.fold(f, [[A[0] - 24, y], [A[0], y + 6], [A[0] + 24, y - 2]], 6, col, { grow: 0 }); if (o.wrap) for (let y = 664; y < 750; y += 13) { f.line([[A[0] - 34, y + 9], [A[0] + 34, y - 7]], 2.6, INK, { op: 0.75 }); f.line([[A[0] - 34, y + 6.6], [A[0] + 34, y - 9.4]], 1.1, col.l, { op: 0.6 }); } });

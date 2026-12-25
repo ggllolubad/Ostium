@@ -107,7 +107,7 @@ def canvas_at(x, y, z):
 
 def copy_desk(S):
     """his own small desk set on the shelf, turned to where he stands. Its near edge runs under his hands as the one in his drawing does (keeper_lucan.js slope()), the board leans a little toward us, the leaf lies on it"""
-    za, D, tau = SZ + .070, .225, np.radians(29); a, b = canvas_at(392, 402, za), canvas_at(566, 337.3, za); u = b - a; L_ = np.linalg.norm(u); u /= L_; w = A((0, np.sin(tau), np.cos(tau))); w -= u * (w @ u); w /= np.linalg.norm(w); nn = np.cross(w, u)
+    za, D, tau = SZ + .070, .225, np.radians(29); a, b = canvas_at(392, 410, za), canvas_at(566, 345.3, za); u = b - a; L_ = np.linalg.norm(u); u /= L_; w = A((0, np.sin(tau), np.cos(tau))); w -= u * (w @ u); w /= np.linalg.norm(w); nn = np.cross(w, u)
     lo = lambda t, v: a + u * (L_ * t) + w * (D * v) - nn * .016; xa, xb = lo(.07, .06)[0], lo(.95, .06)[0]; P_ = []
     for v in (.06, .90): p, q = lo(.07, v), lo(.95, v); b_ = plate([(xa, SY), (xb, SY), (xb, q[1]), (xa, p[1])], .013, .002).move(0, 0, p[2]); b_.T = b_.V[:, [1, 0, 2]] * (1, .55, 1) + (3.1 + v, .7, 1.9); P_.append(b_)      # the grain stands upright in its sides
     pr.wood(S, add(P_ + [box(xb - .013, xb, SY + .002, lo(.95, .06)[1] - .004, lo(0, .06)[2] + .012, lo(0, .90)[2] + .004, .003, (1, 5, 3), .002, 81, long='y')]), ('#6e4e34', '#4c3423'), .3); p, q = lo(.07, .06), lo(.95, .06)

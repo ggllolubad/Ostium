@@ -9,7 +9,7 @@ from table_shop import kit, put_in, drop
 import sacristy as sc
 from render import KIND as KIND_
 NAME = 'sacristy'; T = ts.Table(NAME); LAY, TOP, P, at = T.lay, T.top, T.P, T.at
-KEEPER = dict(p=(-0.02, -.055, 4.26), ppm=325, flip=False, over=['24_hand_n'], over_t=150); LAMPS = [((-.02, 1.95, 3.60), 1.3), ((0.45, 1.35, 6.6), .7), (RM.LAMP, .35)]
+KEEPER = dict(p=(-0.02, -.055, 4.26), ppm=325, flip=False, over=['24_hand_n', '25_forearm_n'], over_t=150); LAMPS = [((-.02, 1.95, 3.60), 1.3), ((0.45, 1.35, 6.6), .7), (RM.LAMP, .35)]
 HIDE = ['00_relic_case']           # the case she stands at in the yard's drawing: here it is the one on the chest
 X0, X1, Z0_, Z1 = -1.46, 1.42, 2.45, 4.15
 SWAP = .68; NO_SHADOW = True; C = LAY['case']; LID = LAY['lid']; GOLD = ('#b08638', '#5e4420'); WAL = ('#4e3222', '#34221a')
@@ -31,6 +31,7 @@ def build(over=True, things=True, down=1.0):
     if over: ide(S, down)
     else:       # her drawn hand lies on the lid's rim: its dark on the wood
         for u, r_, q in ((.39, .035, .7), (.35, .040, .7), (.30, .045, .7), (.24, .040, .55)): v = lid(ball(.001, n=4), u, LID['d'] - .012, .012).V.mean(0); S.stains.append((*v, r_, q, '#0a0604'))
+        S.add(add([ball(*r_, 12).place(lid(ball(.001, n=4), u, LID['d'] + v, h).V.mean(0), LU, LN, LV) for u, v, h, r_ in ((.24, -.012, .036, (.034, .016, .030)), (.31, -.014, .030, (.046, .014, .032)), (.38, -.016, .026, (.040, .010, .026)))]), 'plain', see=False)
     return S
 
 
@@ -177,9 +178,16 @@ def demo(S):
 
 
 SK = ('#a98676', '#7c5a50'); COLD = ('#8d97a2', '#5b6470'); GLV = ('#8d8677', '#5e574b'); HAB = ('#6f6759', '#4a443a'); SCAP = ('#1f1e26', '#131219')
+_palms = ts.palms
+def palms(S, M, im, k=.92):
+    """her hands lie on the lid's rim, a hand's breadth over the chest: the dark under them is measured from there"""
+    m = type('rim', (), dict(TOP=YH[0], X0=X0, X1=X1, Z0_=Z0_, Z1=Z1)); return _palms(S, m, im, k)
+ts.palms = palms; YH = [1.07]
+
+
 def ide(S, down):
     """thin old hands: the right, bare, its finger ends gone grey with cold, on the rim of the lid, the left gloved in linen by her bell. Between them the black scapular, keys and cord ends"""
-    lift = A((0, .34, .20)) * (1 - down) ** 1.5; cx = KEEPER['p'][0]; n0 = len(S.obj); top = lid(ball(.001, n=4), 0, LID['d'] - .010, .026).V.mean(0); yh = float(top[1]) + .002
+    lift = A((0, .34, .20)) * (1 - down) ** 1.5; cx = KEEPER['p'][0]; n0 = len(S.obj); top = lid(ball(.001, n=4), 0, LID['d'] - .010, .026).V.mean(0); yh = float(top[1]) + .002; YH[0] = yh
     for j, (q, fwd, left, cu, sp, sk) in enumerate(((T.at(*LAY['hands'][0], h=yh), (.10, -1), False, .42, 1.0, SK), (T.at(*LAY['hands'][1], h=yh), (-.10, -1), True, .38, .55, GLV))):
         s = 1 if left else -1; o = (q[0], q[1] + lift[2]); y = yh + lift[1]; w = fk.hand(S, o, fwd, left, y, sk, 1.0, curl=cu, spread=sp, bony=.95 if not left else 0, fat=.88 if not left else 1.34, nails=('#7f8a96', '#56606c') if not left else GLV)
         if left: S.meshes.pop()          # no nails on a glove

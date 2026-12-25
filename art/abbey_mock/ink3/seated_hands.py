@@ -119,10 +119,10 @@ def supper(S, light):
 
 def brothers(S, light):
     """the two at their carrels: one reads with his finger, one writes; each hand on the leaf"""
-    for w in ('writer', 'reader'): shade(S, w, 1.05); layers(S, w, light[w], dict(legs=.24, body=.25))
-    R_, W_ = ('#9c8a7e', '#6c5a52'), ('#a89080', '#765e54')
+    for w in ('writer', 'reader'): shade(S, w, 1.05); layers(S, w, light[w], dict(legs=.24, body=.25, far=-.045))
+    R_, W_ = ('#9c8a7e', '#6c5a52'), ('#d0a68e', '#96705e')
     on_slope(S, 'reader', 'N', R_, .024, k=1.0, curl=.42, spread=.8, bony=.95, fat=.95); on_slope(S, 'reader', 'F', R_, .024, k=1.0, curl=.22, spread=1.1, bony=.95, fat=.95)
     on_slope(S, 'writer', 'N', W_, .024, k=.96, curl=.85, spread=.5, bony=.5); on_slope(S, 'writer', 'F', W_, .024, k=.96, curl=.25, spread=1.0, bony=.5)
-    e = .235; n = A((e, seats.slope(e) + .026, -.085)); t = n + (-.115, .165, -.030); a, b = seats.at('writer', n), seats.at('writer', t); d = b - a; L = np.linalg.norm(d); d /= L; u = np.cross(d, (0, 0, 1.)); u /= np.linalg.norm(u)
+    e = .235; n = A((e, seats.slope(e) + .026, -.085)); t = n + (-.150, .230, -.036); a, b = seats.at('writer', n), seats.at('writer', t); d = b - a; L = np.linalg.norm(d); d /= L; u = np.cross(d, (0, 0, 1.)); u /= np.linalg.norm(u)
     S.add(tube([tuple(a), tuple(a + d * L * .5), tuple(b)], [.0012, .0030, .0016], 6), 'food', '#d8caa4', '#a8946a', ink=.5)
-    f = lambda q, v: tuple((a + d * (L * (.40 + .62 * q))[..., None] + u * ((v - .5) * .034 * np.sin(np.clip(q, 0, 1) ** .6 * np.pi) ** .6)[..., None])[..., j] for j in range(3)); S.add(thick(grid(f, 14, 4), .0012), 'cloth', '#cfc6b0', '#8a8270', (0, 260, 0, .1), ink=.7)
+    f = lambda q, v: tuple((a + d * (L * (.40 + .62 * q))[..., None] + u * ((v - .5) * .040 * np.sin(np.clip(q, 0, 1) ** .6 * np.pi) ** .6)[..., None])[..., j] for j in range(3)); S.add(thick(grid(f, 14, 4), .0012), 'cloth', '#cfc6b0', '#8a8270', (0, 260, 0, .1), ink=.7)
