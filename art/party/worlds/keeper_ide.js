@@ -125,8 +125,8 @@ function draw(room) {
   { const mo = mouth(f, EN, WN, 0.7, 20, 46, HAB, V2.dye('#6a6770')); const p = limb(lerp(EN, WN, 0.4), lerp(EN, WN, 1.0), 27, 21, { steps: 6 }); on(f, p, wool(f, V2.dye('#8a868c'), { maxShade: 6, inkHeavy: 2.4 }), () => folds(f, V2.dye('#8a868c'), [[[lp(EN, WN, 0.76, 13), lp(EN, WN, 0.8, 0), lp(EN, WN, 0.75, -13)], 5, { grow: 0 }], [[lp(EN, WN, 0.9, -12), lp(EN, WN, 0.93, 0), lp(EN, WN, 0.89, 12)], 5, { grow: 0 }]])); mo(); }
   const cuffN = () => { const q = (u, o) => lp(EN, WN, u, o); on(f, [q(0.88, 12.5), q(0.96, 12), q(1.03, 11), q(1.05, 0), q(1.03, -11), q(0.96, -12), q(0.88, -12.5), q(0.9, 0)], wool(f, V2.dye('#8a868c'), { maxShade: 4, inkHeavy: 2.2 }), () => { f.line([q(0.99, 11), q(1.01, 0), q(0.99, -11)], 1.2, '#4a4650', { op: 0.8 }); }); };
   f.bone('hand_n');
-  { const P = flatHand(f, [WN[0] + 2, 443], -0.045, 66, SK.skin, SK.shade, { thumb: 'far', tips: COLD, spread: 1.1, fw: 0.86, dep: 0.26, arch: 1.12 });
-    for (const [u, v] of [[0.98, -0.3], [1.06, -0.09], [0.99, 0.12], [0.84, 0.34]]) { const c = P(u, v, 0); for (let i = 0; i < 7; i++) { const a = -0.5 + i * 0.5 + (f.r() - 0.5) * 0.4, l = 5 + f.r() * 7; f.line([c, add(c, [Math.cos(a) * l, Math.sin(a) * l * 0.34])], 0.9, '#f4fafc', { op: 0.8, straight: true }); } } }   // rime creeping out on the glass from each fingertip
+  { const i0 = f.out.length, P = flatHand(f, [WN[0] + 2, 443], -0.045, 66, SK.skin, SK.shade, { thumb: 'far', tips: COLD, spread: 1.1, fw: 0.86, dep: 0.26, arch: 1.12 }); if (room && f.out[i0].includes('#0c0806')) f.out.splice(i0, 1);   // in her room the case itself takes the hand's shadow
+    for (const [u, v] of [[0.98, -0.3], [1.06, -0.09], [0.99, 0.12], [0.84, 0.34]]) { const c = P(u, v, 0); for (let i = 0; i < 7; i++) { const a = -0.5 + i * 0.5 + (f.r() - 0.5) * 0.4, l = 5 + f.r() * 7; if (!room) f.line([c, add(c, [Math.cos(a) * l, Math.sin(a) * l * 0.34])], 0.9, '#f4fafc', { op: 0.8, straight: true }); } } }   // rime creeping out on the glass from each fingertip (in her room she touches a case's rim: there it read as crumbs)
   f.bone('forearm_n'); cuffN();
 
   // ---- neck, coif, face, band

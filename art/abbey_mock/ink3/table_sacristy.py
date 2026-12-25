@@ -4,12 +4,12 @@ See table_shop.py for the commands; the places are made by table_sacristy_lay.py
 import os, sys
 from base import *
 import props as pr
-import table_shop as ts, table_kit as tk, table_folk as fk, room_sacristy as RM
+import hand_shade, table_shop as ts, table_kit as tk, table_folk as fk, room_sacristy as RM
 from table_shop import kit, put_in, drop
 import sacristy as sc
 from render import KIND as KIND_
 NAME = 'sacristy'; T = ts.Table(NAME); LAY, TOP, P, at = T.lay, T.top, T.P, T.at
-KEEPER = dict(p=(-0.02, 0, 4.36), ppm=325, flip=False, over=['24_hand_n', '25_forearm_n']); LAMPS = [((-.02, 1.95, 3.60), 1.3), ((0.45, 1.35, 6.6), .7), (RM.LAMP, .35)]
+KEEPER = dict(p=(-0.02, -.055, 4.26), ppm=325, flip=False, over=['24_hand_n'], over_t=150); LAMPS = [((-.02, 1.95, 3.60), 1.3), ((0.45, 1.35, 6.6), .7), (RM.LAMP, .35)]
 HIDE = ['00_relic_case']           # the case she stands at in the yard's drawing: here it is the one on the chest
 X0, X1, Z0_, Z1 = -1.46, 1.42, 2.45, 4.15
 SWAP = .68; NO_SHADOW = True; C = LAY['case']; LID = LAY['lid']; GOLD = ('#b08638', '#5e4420'); WAL = ('#4e3222', '#34221a')
@@ -29,6 +29,8 @@ def build(over=True, things=True, down=1.0):
         for f in (dish(5), bowl(1)): ts.coins(S, f, over)
     if os.environ.get('DEMO'): demo(S)
     if over: ide(S, down)
+    else:       # her drawn hand lies on the lid's rim: its dark on the wood
+        for u, r_, q in ((.39, .035, .7), (.35, .040, .7), (.30, .045, .7), (.24, .040, .55)): v = lid(ball(.001, n=4), u, LID['d'] - .012, .012).V.mean(0); S.stains.append((*v, r_, q, '#0a0604'))
     return S
 
 
@@ -176,12 +178,13 @@ def demo(S):
 
 SK = ('#a98676', '#7c5a50'); COLD = ('#8d97a2', '#5b6470'); GLV = ('#8d8677', '#5e574b'); HAB = ('#6f6759', '#4a443a'); SCAP = ('#1f1e26', '#131219')
 def ide(S, down):
-    """thin old hands: the right, bare, its finger ends gone grey with cold, on the rim of the lid, rime growing on the gilt under them; the left gloved in linen by her bell. Between them the black scapular, keys and cord ends"""
+    """thin old hands: the right, bare, its finger ends gone grey with cold, on the rim of the lid, the left gloved in linen by her bell. Between them the black scapular, keys and cord ends"""
     lift = A((0, .34, .20)) * (1 - down) ** 1.5; cx = KEEPER['p'][0]; n0 = len(S.obj); top = lid(ball(.001, n=4), 0, LID['d'] - .010, .026).V.mean(0); yh = float(top[1]) + .002
     for j, (q, fwd, left, cu, sp, sk) in enumerate(((T.at(*LAY['hands'][0], h=yh), (.10, -1), False, .42, 1.0, SK), (T.at(*LAY['hands'][1], h=yh), (-.10, -1), True, .38, .55, GLV))):
         s = 1 if left else -1; o = (q[0], q[1] + lift[2]); y = yh + lift[1]; w = fk.hand(S, o, fwd, left, y, sk, 1.0, curl=cu, spread=sp, bony=.95 if not left else 0, fat=.88 if not left else 1.34, nails=('#7f8a96', '#56606c') if not left else GLV)
         if left: S.meshes.pop()          # no nails on a glove
         else: i_ = S.meshes[-2][1]; q_ = S.obj[i_]; S.obj[i_] = (KIND_['plaster'], q_[1], q_[2], (-9., -9., 0, 0), *q_[4:])      # the pen lays no stain on 'skin': plaster that never flakes takes the cold
+        hand_shade.under(S, o, fwd, left, yh, 1.0, cu, sp, .9, 1.0, .62 * down ** 2)
         e = (cx + s * .43, yh + .27 + lift[1] * .8, q[1] + .30 + lift[2] * .8); d = A(e) - w; d /= np.linalg.norm(d); w2 = w + d * .085; fk.sleeve(S, w2, e, (cx + s * .27, yh + .60, Z1 + .60), HAB, 5 + s, r=(.072, .098, .115), turnback=('#7d7566', '#544d42'))
         # an under-sleeve bound tight at the wrist
         L = []; up = np.cross(np.cross(d, (0, 1, 0)), d); up /= np.linalg.norm(up); si = np.cross(d, up)
@@ -196,8 +199,6 @@ def ide(S, down):
                 for p, rr, g in ((e_, .034, .92), (n_, .028, .75), (m_, .022, .40)): v = A(o + () if False else (o[0], y, o[1])) + X * p[0] + A((0, 1., 0)) * p[1] + F * p[2]; S.stains.append((*v, rr, g, '#7793b0'))
             for p, rr, g in ((T_[3], .032, .9), (T_[2], .024, .5)): v = A((o[0], y, o[1])) + X * p[0] + A((0, 1., 0)) * p[1] + F * p[2]; S.stains.append((*v, rr, g, '#7793b0'))
     S.moves = (n0, len(S.obj))
-    q = T.at(*LAY['hands'][0], h=yh); q = (q[0] + .004, 0, q[1] - .112); r = rng(41)          # rime on the gilt under her fingers
-    for i in range(26): S.stains.append((q[0] + r.normal() * .040, yh - .004, q[2] + r.normal() * .012, .012 + .016 * r.random(), .42 + .3 * r.random(), '#c2d2e0'))
     zf = lambda x, y: Z1 + .52 - np.sqrt(max(0, 1 - ((x - cx) / np.interp(y, [.2, .9, 1.6], [.36, .29, .25])) ** 2)) * np.interp(y, [.2, .9, 1.6], [.27, .21, .18])
     def body(a, v_): t = (a - .5) * 3.3; r_ = np.interp(v_, [0, .45, 1], [.25, .29, .37]) * (1 + .040 * np.sin(a * 40 + 2 * np.sin(v_ * 3)) * np.clip(v_ * 1.8 - .4, 0, 1)); return cx + np.sin(t) * r_, 1.62 - 1.4 * v_, Z1 + .52 - np.cos(t) * r_ * .74
     S.add(thick(grid(body, 130, 56), .006), 'cloth', *HAB, (0, 260, 0, .2), shine=.03)
