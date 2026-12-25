@@ -10,7 +10,7 @@ shapes gets judged as if it were the art, so Cole cannot decide from it.
 ## What to use for what
 | You need | Use | Read |
 |---|---|---|
-| A thing: tooth, chain, lock, book, cup | `tools/art/items3d/` (190 things exist; a new one is a small `@model` function) | its `README.md` |
+| A thing: tooth, chain, lock, book, cup | `tools/art/items3d/` (more than 200 things exist; a new one is a small `@model` function) | its `README.md` |
 | **The fifteen Teeth** | exist: `tooth_00` to `tooth_14` in `tools/art/items3d/sacristy.py`, in the order of `data/story.json`, each its own kind | same |
 | Trophies of the 45 rulers | exist: `rx_<ruler>` | `handover/things_3d.md` |
 | The church, the abbey's rooms | `art/abbey_mock/ink3/room_*.py` (church: `room_church.py`): real rooms, any camera can be set in them | `ink3/TABLES.md` |
@@ -49,5 +49,6 @@ What is good and should stay: the Tooth between two people who each want somethi
   right the hollow in the altar with its warm light. Abbot's hands at the iron, Prior's gloved hands at the hollow. You press iron or hollow, or lay the Tooth there. Under each: its name and the "now" line; "in the end" when pointed at.
 - **All fifteen:** the altar's upright board with fifteen real hollows in the order of the doors: a Tooth clasped in iron, a Tooth lying lit, an empty hollow. Point at one for its words. Courses as six small lamps or seals along the edge that fill, not bars; the sums only in a note.
 - **It must not look like the low stone table** that now lies in the nave for the rulers' trophies (`handover/trophies.md`): that one is knee high, dark, red cloth, fifteen sunk places. No Tooth lies there; no trophy lies on the altar.
+- **One home for the Teeth:** today they stand in the lid of Sister Ide's relic case in the Sacristy (fifteen little arches, see `table_sacristy_table.jpg`). If they move to the altar, that lid needs another use. A question for Cole.
 - **In a fight:** the six course marks under every hero are too many beside the vials; show a mark only when it does something. "Combust, 15 + 6 from its Tooth" is fine.
 - `run_ui.show_hub` and the church are being changed for the stone table today; start from the branch after that is in.
