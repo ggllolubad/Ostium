@@ -7,7 +7,7 @@ lit from below; a knight's tomb and the gallery stair on the left. Moonlight com
 Doorways are left open (transparent) in the picture: each world's moving vista stands behind (scripts/run_ui.gd)."""
 import sys, json
 from base import *
-import base
+import base, shrine
 
 NAME = 'church'
 RX, RZ, RH, RR = 5.6, 14.0, 11.0, 17.5
@@ -201,6 +201,7 @@ def build():
     crypt(S, R)
     tomb(S, R)
     candles(S, R)
+    shrine.shrine(S, getattr(S, 'up', 0.0), getattr(S, 'lit', False))      # the low stone table where the slain rulers' things lie (shrine.py)
     corona(S, (0, 6.85, 9.7), 1.25)
     hangings(S, R)
     # ---- light: the corona, the candles, what comes through the doors, the moon through coloured glass
@@ -211,6 +212,8 @@ def build():
     S.lamp((-1.15, 0.55, RZ - 1.75), '#ffb060', 0.8, 0.05, 5, 0.75)        # the lights the Abbot has set down beside him
     S.lamp((0, 6.6, 9.7), '#ffb060', 0.62, 0.7, 6, 0.16)
     S.lamp((0, 3.4, 1.0), '#7f94c8', 0.022, 0.6, 4)
+    S.lamp((-.5, 2.3, 4.7), '#ffc890', .80, .12, 6, .30)      # on the stone table: the corona's ends, and what comes from the west door behind us
+    shrine.ways_worn(S)
     for x, y, c, k in ((-0.9, 8.4, '#4a70ff', 0.42), (0.9, 8.4, '#ff5a48', 0.26), (0, 10.8, '#5a80ff', 0.55)):
         S.lamp((x, y, RZ - 0.55), c, k, 0.4, 4, 0.30)
     S.moon((-0.80, -0.45, -0.05), k=6.0, ang=0.014, n=8, haze=0.007, box=(-RX, RX, RZ), tint=RX)
@@ -1094,7 +1097,7 @@ def tomb(S, R):
 
 def candles(S, R):
     # the stands before the piers
-    for s, x, z in ((-1, -2.62, 7.0), (1, 2.38, 7.2), (-1, -1.10, RZ - 1.62), (1, 1.02, RZ - 1.62)):
+    for s, x, z in ((-1, -1.10, RZ - 1.62), (1, 1.02, RZ - 1.62)):      # two more stood further out until 2026-12-24: the way past the stone table is theirs who walk there
         far = z > 10
         I = [tube([(x, 0.10, z), (x, 1.02, z)], 0.017, 8), lathe([(0.02, 0.46), (0.034, 0.49), (0.034, 0.51), (0.02, 0.54)], 14).move(x, 0, z)]
         for a in np.radians((100, 220, 340)):
