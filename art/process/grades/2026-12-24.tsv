@@ -603,3 +603,14 @@ vessel_with_tin_ewer	character (weapon)	A-	2	-
 vessel_with_chrism_jar	character (weapon)	A-	2	covers the beam's end on the Whole
 vessel_with_empty_monstrance	character (weapon)	A-	2	covers the beam's end on the Whole
 motion_pursuivant_span	motion	B+	2	stirrup hangs above the shoe
+room_almonry	shop room	B+	4	-
+keeper_wenna	character	A-	3	wrist ends like a sleeve
+room_infirmarium	shop room	B+	4	sleeper's elbow without a point
+keeper_fenn	character	A-	3	-
+keeper_godric	character	A-	3	-
+camp_lighthouse	camp ground	B+	2	lamp gone, bell cut by the edge
+camp_mire_drown	camp ground	B	1	all four sit behind the mat, over water
+camp_mire_boss	camp ground	B+	1	heel and toe over the cracks
+camp_silence_boss	camp ground	B+	1	black ice reads as water
+camp_other_67_rooms_seats	camp ground	B+	1	-
+camp_hollow_barrow	camp ground	B+	2	old shadow of the skull left over
