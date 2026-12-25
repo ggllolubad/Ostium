@@ -571,3 +571,10 @@ room_smithy	shop room	B+	3	-
 table_smithy	shop table	B+	3	count of pages stands on her hand
 room_chapter	shop room	B+	3	-
 table_chapter	shop table	B+	4	plate touches the book
+room_scriptorium	shop room	B+	3	-
+table_scriptorium	shop table	B+	3	-
+table_sacristy	shop table	B+	3	thumbs beyond the rim
+keeper_lucan	character	A-	2	thumb below the board
+scribe_young	character	A-	2	far hand in the colour of the wood
+scribe_old	character	B+	2	far hand does not come out of its sleeve
+keeper_ide	character	A-	2	cuff fades at the rim
