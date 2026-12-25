@@ -6,9 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd s7scr_room python3 art/abbey_mock/ink3/table_scriptorium.py room
-cmd s7scr_still python3 art/abbey_mock/ink3/table_scriptorium.py still
-cmd s7scr_m1 python3 art/abbey_mock/ink3/table_scriptorium.py move 1 8
-cmd s7scr_m2 python3 art/abbey_mock/ink3/table_scriptorium.py move 9 17
-cmd s7scr_m3 python3 art/abbey_mock/ink3/table_scriptorium.py move 18 24
-cmd s7scr_flow python3 art/abbey_mock/ink3/table_scriptorium.py flow
+cmd s8sac_i python3 art/abbey_mock/ink3/table_sacristy.py items room_relic,mid_relic
+look gate rooms2b
