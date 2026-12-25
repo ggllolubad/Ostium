@@ -21,7 +21,7 @@ Unfinished things of the work tree, the team's notes, reviews, small scripts and
 ## Next, in this order
 | What | Note | State |
 |---|---|---|
-| **1. Full test gate** | `look gate evening` (18:55, before the table went on) and `look gate night` (19:20, with it): read `art/process/shots/gate/night.log` after fetch.py | not one full gate has been read since the camp grounds, the seats, the new items and the stone table went in. Gate `items` failed only in "everybody sits on the floor" (mire_drown), said to be mended since |
+| **1. Full test gate** | `gh run view <id> -R ggllolubad/Ostium --log`, grep GATE (fetch.py did not bring these logs home) | `evening` (18:55: everything but the stone table's switch and the Vessel's Block) says GATE PASSED. `night` (19:20, with both) was running: read its verdict |
 | **2. Stone table of trophies** | trophies.md, "BUILT, SWITCHED ON" | live since 19:20 on Cole's word. Left: dust in nine near views (2 minutes each), pictures on Vulkan and 21:9, the separate reviewer, gate |
 | **3. New items** | new_items.md | live; Chrism Jar 4 Block, Monstrance 6 Block (Cole, 19:05). Reviewer looks again at the Empty Monstrance (it hovered) and the Long Bill |
 | 4. Small art | | snow_house_builder's ice hole reads as an eye; last_prize's pike crosses a hand; capstan fiddler bows left-handed; the company's things are dark on the Smithy's leather; standing Billman and Prismatic in the inventory not reviewed |
