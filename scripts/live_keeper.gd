@@ -58,6 +58,8 @@ static func make(rig_key: String, box: Rect2, flip := false, mult: Texture2D = n
 	var m := ShaderMaterial.new()
 	m.shader = INK_SH   # drawn into the picture: its contour and hatching (figure_ink), the room's washes over it
 	n.ink_mat = m
+	if rig_key.ends_with("_table"):
+		m.set_shader_parameter("solid", 0.88)
 	if mult != null:
 		m.set_shader_parameter("mult", mult)
 		m.set_shader_parameter("has_mult", true)

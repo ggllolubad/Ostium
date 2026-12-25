@@ -19,6 +19,7 @@ func _initialize() -> void:
 	d.armoury = []
 	for id in ["w_templar_hammer", "a_hauberk", "t_kings_ring", "w_stormglass_blade", "a_thorned_mail", "t_grave_moss", "w_bone_dice", "a_oilskin"]:
 		d.armoury.append({"id": id, "runes": []})
+	Abbey.save()      # main reads the save again
 	var m = load("res://scenes/main.tscn").instantiate()
 	root.add_child(m)
 	for i in 5:
@@ -34,6 +35,10 @@ func _initialize() -> void:
 		var t0 := Time.get_ticks_msec()
 		while Time.get_ticks_msec() - t0 < 3500:
 			await process_frame
+		for sp in hub.spots:      # the window's own pointer rests in its middle, on the keeper: without the ring one sees what their hands touch
+			if sp.outline != null:
+				sp.outline.visible = false
+		await process_frame
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png(a[0].path_join(s + ".png"))
 		print("saved ", s)

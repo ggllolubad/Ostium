@@ -16,6 +16,7 @@ uniform vec2 hatch_offset = vec2(0.0); // where the picture's hatching lies (sta
 uniform sampler2D mult : filter_linear;
 uniform vec4 mult_rect;                // in this node's own px
 uniform bool has_mult = false;
+uniform float solid = 0.0;             // above 0: only what is at least this opaque has a contour (keepers whose hands lie on a table: their shadow on it has none)
 
 #include "res://shaders/stage_light.gdshaderinc"
 uniform vec4 stage_rect = vec4(0.0, 0.0, 1.0, 1.0);   // where the rig's canvas lies in this picture (UV: offset, size)
@@ -71,7 +72,7 @@ void fragment() {
 		float a = float(i) * 0.5236;
 		am = max(am, texture(TEXTURE, UV + vec2(cos(a), sin(a)) * r).a);
 	}
-	float edge = clamp(am - c.a, 0.0, 1.0);
+	float edge = clamp(am - c.a, 0.0, 1.0) * (solid > 0.0 ? smoothstep(solid, min(1.0, solid + 0.08), am) : 1.0);
 	// the crossed hatching, denser in the figure's darker parts
 	float lum = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
 	float dens = clamp(1.2 - lum * 2.2, 0.15, 1.0) * hatch_op;
