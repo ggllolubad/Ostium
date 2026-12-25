@@ -6,4 +6,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd export_try bash art/process/render/export_try.sh
+figures --px 1.5 rest_billman
+cmd uitour bash art/process/render/uitour.sh 1600x1000 vulkan
