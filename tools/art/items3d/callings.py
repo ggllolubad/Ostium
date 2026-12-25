@@ -39,8 +39,7 @@ def _(b):
     H = [(.022, .012), (.060, .0175), (.112, .0250), (.158, .0265), (.196, .0150), (.219, -.0140), (.223, -.0500), (.210, -.0860), (.194, -.1040), (.195, -.0840), (.190, -.0600), (.176, -.0400), (.156, -.0330), (.138, -.0400), (.114, -.0520), (.082, -.0545), (.054, -.0450), (.036, -.024), (.022, -.012)]
     H = outline(H, .004, .0007, 5); H = [(p[0], p[-1]) for p in np.asarray(H)]
     b.add(flat(H, .0105, y + .004, .0030, .0010, .0036, 4), 'food', '#514b4a', '#201a1a', (.16, 1.0), shine=.34, gloss=10)
-    edge(b, [(.1955, -.098), (.1960, -.080), (.1900, -.0575), (.1755, -.0385), (.1560, -.0318), (.1400, -.0375)], y + .0085, .0028); edge(b, [(.130, -.0440), (.112, -.0505), (.083, -.0528), (.058, -.0445), (.044, -.030)], y + .0085, .0030)
-    b.paint(add([ball(.0030, .0016, .0044, 7).move(x, y + .0082, z) for x, z in ((.122, -.0480), (.094, -.0535))]), '#2a201c', ink=.2)       # two nicks from fence wire and stones
+    for P_ in ([(.1960, -.099), (.1970, -.080), (.1915, -.0580), (.1770, -.0385), (.1560, -.0310), (.1390, -.0375), (.1130, -.0495), (.0830, -.0525), (.0570, -.0440), (.0400, -.026)],): edge(b, P_, y + .0072, .0052, ('#d6dbe2', '#9ea5b0'))      # ground bright from the socket to the beak
     b.iron(turned([(.0118, .016), (.0165, .018), (.0168, .029), (.0120, .031)], y, cap=False), .4, ('#5c5e66', '#8a4c2c'))
     b.cord(wrap(-.024, .014, .0140, .0036, 7, y), ('#b79a5e', '#7c6434')); b.cord(tube(smooth_path([(-.022, .020, -.012), (-.034, .010, -.026), (-.052, .0035, -.030), (-.066, .0035, -.022)], 6), .0030, 6), ('#b79a5e', '#7c6434'))
     # a sprig of the last hedge, still under the lashing
@@ -61,9 +60,9 @@ def _(b):
     for s in (-1, 1): b.dark(box(-.062, .020, y + r * .72 if s > 0 else y - r * 1.1, y + r * 1.16 if s > 0 else y - r * .72, -.0062, .0062, .0018, (8, 1, 1)), ('#454954', '#292b33'))
     b.steel(nails([(x, y + r * 1.22, 0) for x in (-.054, -.036, .012)], .0036)); setting(b, -.012, y + r * 1.08, 0, .0118)
     b.dark(turned([(r * 1.05, -.001), (r * 1.42, .002), (r * 1.42, .012), (r * 1.16, .022), (.0118, .034)], y, 18, cap=False), ('#454954', '#292b33'))
-    H = [(.016, .0115), (.052, .0120), (.064, .0170), (.072, .040), (.074, .062), (.084, .040), (.094, .0180), (.112, .0100), (.160, .0074), (.296, .0004), (.296, -.0004), (.160, -.0074), (.140, -.0110), (.138, -.022), (.152, -.044), (.178, -.074), (.150, -.0640), (.128, -.0520), (.108, -.0480), (.062, -.0480), (.034, -.0440), (.020, -.026), (.016, -.0115)]
+    H = [(.016, .0115), (.052, .0120), (.064, .0170), (.072, .040), (.074, .062), (.084, .040), (.094, .0180), (.108, .0110), (.150, .0060), (.154, 0), (.150, -.0060), (.140, -.0110), (.138, -.022), (.152, -.044), (.178, -.074), (.150, -.0640), (.128, -.0520), (.108, -.0480), (.062, -.0480), (.034, -.0440), (.020, -.026), (.016, -.0115)]
     b.add(flat(H, .0120, y, .0034, .0006, .0034, 2, .0046), 'food', '#596273', '#20242e', (.05, .6), shine=.40, gloss=12)
-    b.steel(sweep([(.110, y + .004, 0), (.170, y + .0045, 0), (.292, y, 0)], [(-1, 0), (0, 1), (1, 0), (0, -1)], [(.0066, .0056), (.0062, .0052), (.0008, .0008)], up=(0, 1, 0)), 0, ('#a9b1bf', '#767d8a'))
+    b.steel(sweep([(.030, y + .0045, 0), (.075, y + .0055, 0), (.130, y + .0050, 0), (.200, y + .0035, 0), (.300, y + .0010, 0)], [(-1, 0), (0, 1), (1, 0), (0, -1)], [(.0050, .0046), (.0100, .0086), (.0112, .0092), (.0080, .0068), (.0005, .0005)], up=(0, 1, 0)), 0, ('#c6cedb', '#8d95a3'), shine=.9, ink=.55)      # the spike: out of the socket, up the middle of the blade, to a point
     edge(b, [(.170, -.0695), (.148, -.0600), (.126, -.0490), (.106, -.0455), (.064, -.0455), (.040, -.0420)], y + .0050, .0028)
 
 
@@ -210,8 +209,7 @@ def _(b):
 def _(b):
     """a sun of gilt rays on a foot, and where the glass should be a little gate stands open on nothing"""
     G = ('#dba94a', '#8c6430')
-    m = lathe([(.0001, 0), (.062, 0), (.064, .004), (.061, .009), (.042, .016), (.023, .024), (.0135, .031), (.0125, .036), (.0190, .041), (.0250, .048), (.0190, .055), (.0120, .060), (.0110, .068), (.0160, .073), (.0110, .078), (.0110, .106)], 60)
-    a = np.arctan2(m.V[:, 2], m.V[:, 0]); k = np.clip((.030 - m.V[:, 1]) / .030, 0, 1); m.V[:, [0, 2]] *= (1 + .055 * k * np.cos(a * 6))[:, None]; b.brass(m, .1, G)
+    b.brass(lathe([(.0001, 0), (.058, 0), (.0600, .003), (.0600, .0085), (.0575, .0110), (.0440, .0125), (.0430, .0180), (.0400, .0205), (.0250, .0250), (.0150, .0315), (.0125, .036), (.0190, .041), (.0250, .048), (.0190, .055), (.0120, .060), (.0110, .068), (.0160, .073), (.0110, .078), (.0110, .106)], 72), 0, G, shine=.45, gloss=9)
     b.brass(add([ball(.0050, n=10).move(np.cos(q) * .0252, .048, np.sin(q) * .0252) for q in np.linspace(0, TAU, 9)[:-1]]), 0, G)
     c = arr(0, .160, 0); up = lambda q, z=0.: q.move(c[0], c[1], c[2] + z)
     # rays: long and short by turns, stout, their ridge to us; one is broken off
@@ -234,16 +232,17 @@ def _(b):
         for g_, col in ((q, ('#a9772f', '#5f4119')), (T, ('#eccb7c', '#b48c44'))):
             if s > 0: g_.V[:, 0] *= -1; g_.F = g_.F[:, ::-1]
             b.brass(up(g_.rot('y', s * -an).move(s * .0430, 0, -.0120)), 0, col, ink=.8)
+    b.paint(lathe([(.0001, .010), (.052, .010), (.046, .050), (.044, .100), (.0001, .108)], 24), '#000000', cast=True)      # never seen: the sun's shadow alone lay apart from the foot and the thing hovered
     # six drops of glass, one for each course; what they stood for is gone out of them
     for i, h_ in zip((3, 2, 1, 19, 18, 17), ('#c4431c', '#7fb2d6', '#e0b02a', '#2f62b0', '#6fa038', '#7a55b8')): q = np.pi / 2 + i * TAU / N; r_ = .106 if i % 2 else .128; b.gem(up(ball(.0090, .0090, .0072, 14).move(np.cos(q) * r_, np.sin(q) * r_, -.0040)), h_, .12)
     b.brass(up(add([ball(.0100, n=12).move(0, .1290, 0), lathe([(.0001, .1580), (.0052, .1470), (.0072, .1400), (.0001, .1370)], 12)])), 0, G)
 
 
 # ================================================================== the relics: two for one who pulls, two for one who winds
-@model('rl_boarding_grapnel', turn=34, size=1.05)
+@model('rl_boarding_grapnel', turn=34, size=1.18)
 def _(b):
     """four flukes on a short shank, a ring, and what is left of its rope"""
-    I = ('#5f636d', '#8e4f2f'); y0, y1 = .092, .013; s_ = lambda x: np.interp(x, [-.105, .085], [y1, y0])
+    I = ('#8d929d', '#9a5a38'); y0, y1 = .092, .013; s_ = lambda x: np.interp(x, [-.105, .085], [y1, y0])
     b.iron(tube([(-.105, y1, 0), (.085, y0, 0)], [.0088, .0112], 12), .3, I); b.iron(ball(.0175, .0165, .0165, 14).move(.086, y0, 0), .3, I); b.iron(lathe([(.0125, -.006), (.0165, -.004), (.0165, .004), (.0125, .006)], 18, cap=False).rot('z', -90).rot('z', 16.7).move(.040, s_(.040), 0), .3, I)
     for a in (18, 108, 198, 288):
         P = smooth_path([(-.006, .006, 0), (.020, .020, 0), (.026, .046, 0), (.004, .068, 0), (-.030, .078, 0), (-.060, .078, 0)], 7); t = np.linspace(0, 1, len(P))
@@ -268,10 +267,10 @@ def _(b):
     b.weed([(.060, y + .006, .058), (.066, y + .008, .036), (.050, y + .009, .010), (.034, y + .009, -.030), (.020, y + .002, -.070), (-.008, .004, -.088), (-.044, .003, -.082)], .0076, 5)
 
 
-@model('rl_windlass_crank', turn=-24, size=1.05)
+@model('rl_windlass_crank', turn=-24, size=1.18)
 def _(b):
     """the winder of a big crossbow without its bow: a drum with two cranks set against each other, cord on it, and the double claw at the cord's end"""
-    I = ('#7b808b', '#6a4028'); y = .036; b.wood(turned([(.0001, -.036), (.0205, -.036), (.0230, -.030), (.0165, -.025), (.0165, .025), (.0230, .030), (.0205, .036), (.0001, .036)], y, 26), ('#9a6a3a', '#5e3f22'))
+    I = ('#9aa0ab', '#7a4c30'); y = .036; b.wood(turned([(.0001, -.036), (.0205, -.036), (.0230, -.030), (.0165, -.025), (.0165, .025), (.0230, .030), (.0205, .036), (.0001, .036)], y, 26), ('#9a6a3a', '#5e3f22'))
     for s in (-1, 1):
         b.iron(tube([(s * .034, y, 0), (s * .062, y, 0), (s * .066, y - s * .0, 0)], .0066, 10), .1, I); b.iron(ball(.0098, n=12).move(s * .066, y, 0), .1, I)
         e = arr(s * .070, y - s * .022, -s * .052); b.iron(tube([(s * .066, y, 0), e], [.0072, .0066], 10), .1, I); b.iron(ball(.0090, n=12).move(*e), .1, I); q = turned([(.0062, .002), (.0100, .006), (.0118, .022), (.0102, .040), (.0112, .046), (.0001, .049)], 0, 16); q.V *= arr(s, 1, 1); q.F = q.F if s > 0 else q.F[:, ::-1]; b.wood(q.move(*e), ('#b98448', '#744c26'))
@@ -283,7 +282,7 @@ def _(b):
 @model('rl_splintered_pavise', turn=-14, size=1.06)
 def _(b):
     """the upper end of a big standing shield, broken across: the gate painted on it, its iron rim, and the quarrel it stopped"""
-    W, Z = .088, .092; rise = lambda x: .010 + .016 * (1 - (x / W) ** 2) + .010 * np.exp(-(x / .018) ** 4)
+    W, Z = .088, .092; rise = lambda x: .004 + .016 * (1 - (x / W) ** 2) + .010 * np.exp(-(x / .018) ** 4)
     top = lambda x: Z - .024 * (x / W) ** 2
     low = lambda x: -.078 + .018 * np.sin(x * 95 + 1) + .010 * np.sin(x * 240) + .006 * np.sin(x * 520 + 2)
     def sk(u, v): x = (u * 2 - 1) * W; return x, rise(x), low(x) + (top(x) - low(x)) * v
@@ -292,15 +291,15 @@ def _(b):
     gate = lambda v: np.maximum(np.abs(v[:, 0]) - .044, np.where(v[:, 2] > .026, np.hypot(v[:, 0], v[:, 2] - .026) - .044, -1.)); field, on_ = split(painted, lambda v: -gate(v)); arch, leaf = split(on_, lambda v: -(gate(v) + .0095)); lf, dk = split(leaf, lambda v: .0020 - np.abs(v[:, 0]))
     b.whole = True
     for q, c in ((raw, ('#a5865c', '#6c5234')), (ch, ('#a5865c', '#6c5234')), (field, ('#35475a', '#26323f')), (arch, ('#c2b28c', '#978761')), (lf, ('#6e2d22', '#4c1c16')), (dk, ('#1d1a1c', '#141214'))):
-        if q is not None: b.add(thick(q, .0030), 'wood', *c, (1.2, 0, .10, .08), shine=.10, ink=.7)
-    y_ = lambda x: rise(x) + .0034
+        if q is not None: b.add(thick(q, .0095), 'wood', *c, (1.2, 0, .10, .08), shine=.10, ink=.7)
+    y_ = lambda x: rise(x) + .0099
     for z in (.030, -.008):
         for s in (-1, 1): b.dark(add([tube([(s * x, y_(s * x), z) for x in np.linspace(.008, .032, 5)], [.0036, .0034, .0032, .0030, .0022], 6)]), ('#4a4e58', '#2c2e36'), ink=.6)      # the straps of its leaves
     E = [(-W, z) for z in np.linspace(low(-W) + .012, top(-W), 7)] + [(x, top(x)) for x in np.linspace(-W, W, 25)[1:-1]] + [(W, z) for z in np.linspace(top(W), low(W) + .020, 7)]
-    b.iron(tube([(x, rise(x) + .0008, z) for x, z in E], .0060, 8), .2, ('#666b76', '#7c4c32')); b.steel(nails([(x * .955, rise(x * .955) + .0030, z - (.0055 if abs(x) < W * .98 else 0)) for x, z in E[1::4]], .0036))
+    b.iron(tube([(x, rise(x) + .0050, z) for x, z in E], .0076, 8), .2, ('#666b76', '#7c4c32')); b.steel(nails([(x * .945, rise(x * .945) + .0100, z - (.0055 if abs(x) < W * .98 else 0)) for x, z in E[1::4]], .0036))
     q = rng(9); L = []
-    for x in np.linspace(-W * .95, W * .95, 15): l = q.uniform(.010, .030); w = q.uniform(.0030, .0056); L.append(plate([(-w, .008), (w, .008), (q.uniform(-.003, .003), -l)], .0040, .0010).rot('x', 90 - q.uniform(0, 8)).move(x, rise(x) + .001, low(x) + .002))
+    for x in np.linspace(-W * .95, W * .95, 15): l = q.uniform(.010, .030); w = q.uniform(.0030, .0056); L.append(plate([(-w, .008), (w, .008), (q.uniform(-.003, .003), -l)], .0085, .0014).rot('x', 90 - q.uniform(0, 5)).move(x, rise(x) + .0090, low(x) + .002))
     b.wood(add(L), ('#d0ae78', '#94703f'), 3.0, 0)
     # the quarrel, in up to its neck, leaning back over the rim
-    p = arr(.060, rise(.060), .010); d = arr(.62, .42, .30); d /= np.linalg.norm(d); e = p + d * .100; b.wood(tube([p - d * .006, e], .0052, 9), ('#b08a56', '#6e5030')); u = np.cross(d, (0, 1, 0)); u /= np.linalg.norm(u); v = np.cross(u, d)
+    p = arr(.060, rise(.060) + .008, .010); d = arr(.62, .42, .30); d /= np.linalg.norm(d); e = p + d * .100; b.wood(tube([p - d * .006, e], .0052, 9), ('#b08a56', '#6e5030')); u = np.cross(d, (0, 1, 0)); u /= np.linalg.norm(u); v = np.cross(u, d)
     for n_ in (u, -u, v): a0, a1 = e - d * .040, e - d * .002; b.leather(thick(Mesh(arr(a0 + n_ * .004, a1 + n_ * .004, a1 + n_ * .0180 - d * .004, a0 + n_ * .0150 + d * .008), [(0, 1, 2), (0, 2, 3)]), .0018), ('#c9bd9c', '#8e8263'))
