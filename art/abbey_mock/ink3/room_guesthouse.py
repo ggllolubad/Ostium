@@ -251,7 +251,7 @@ def board(S, R):
     for k in range(4):
         m = box(TX0 + k * w + .002, TX0 + (k + 1) * w - .002, TH - 0.065, TH + (R.random() - .5) * .003, TZ0 + 0.02 * R.random(), TZ1 + 0.02 * R.random(), 0.009, (4, 1, 24), 0.0035, int(R.integers(1e6)), 5, long='z')
         P.append(m)
-    pr.wood(S, add(P), ('#745537', '#59452f'), 0.35, worn=0.45)
+    pr.wood(S, add(P), ('#745537', '#59452f'), 0.35, worn=0.2)
     L = []
     for z in (TZ0 + 0.32, TZ1 - 0.32):          # trestles, a long rail keyed through them
         for s in (-1, 1):

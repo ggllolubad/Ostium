@@ -112,7 +112,9 @@ def supper(S, light):
     c = at('pilgrim', .345, TH, 0); beaker(S, (c[0], c[2]), TH + .001, .035, .090, ('#7e6a48', '#523e28'), seed=3)
     for s_, bk, tr in (('N', -68, -1), ('F', 68, 1)): grip(S, at('pilgrim', *seats.P['pilgrim']['J']['wr' + s_]), (c[0], c[2]), .034, TH + .014, SKIN['pilgrim'], bk, tr, .96, arm=at('pilgrim', *seats.P['pilgrim']['J']['el' + s_]))
     # the boy: both hands gone slack on the wood
-    flat(S, 'boy', 'N', SKIN['boy'], k=.90, curl=.34, spread=.7, bony=0, fat=1.12); flat(S, 'boy', 'F', SKIN['boy'], k=.90, curl=.26, spread=1.1, bony=0, fat=1.12)
+    n0 = len(S.obj)
+    flat(S, 'boy', 'N', SKIN['boy'], k=.90, curl=.34, spread=.7, bony=0, fat=1.12, nails=SKIN['boy']); flat(S, 'boy', 'F', SKIN['boy'], k=.90, curl=.26, spread=1.1, bony=0, fat=1.12, nails=SKIN['boy'])
+    for i in range(n0, len(S.obj)): o = S.obj[i]; S.obj[i] = (*o[:5], .30, *o[6:])      # a child's hands: hardly a line inside them
 
 
 def brothers(S, light):
