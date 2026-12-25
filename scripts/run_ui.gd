@@ -22,6 +22,12 @@ func _ready() -> void:
 	size = Vector2(1600, 1000)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	Run.meta_load()
+	visibility_changed.connect(func():
+		if not visible:          # out of the church: the stone table and its pictures are let go
+			if shrine != null and is_instance_valid(shrine):
+				shrine.queue_free()
+			shrine = null
+			_let_go_table())
 
 # ================================================================== co-op: screens pressed in lockstep
 ## In a co-op descent (Cole, 2026-12-02) every machine builds the same screens from the same run, so a button is named
@@ -277,6 +283,11 @@ func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
 		screen.queue_free()
 	visible = true
 	main.visible = true
+	if title != "Ostium":      # on to another screen: nobody leans over the church's stone table any more, and its pictures are let go
+		if shrine != null and is_instance_valid(shrine):
+			shrine.queue_free()
+		shrine = null
+		_let_go_table()
 	screen = Control.new()
 	screen.size = size
 	add_child(screen)
@@ -299,9 +310,9 @@ func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
 	bg.self_modulate = Color.WHITE if hub else UiStyle.PAGE_TINT
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.size = size
-	if bgp.ends_with("church_bg.png") or bgp.contains("/rooms/church/"):
+	if bgp.ends_with("church_bg.png") or bgp.contains("/rooms/church"):
 		Stage.centre(bg)   # painted wider than the stage, its doors on the stage's grid
-		if bgp.contains("/rooms/church/"):   # drawn at 2x, shown at half (sharp at 2560 x 1440; room_bake.py PIC)
+		if bgp.contains("/rooms/church"):   # drawn at 2x, shown at half (sharp at 2560 x 1440; room_bake.py PIC)
 			bg.size = bg.texture.get_size() / 2.0
 			bg.position = ((Stage.SIZE - bg.size) * 0.5).round()
 	else:
@@ -314,7 +325,7 @@ func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
 	veil.size = size
 	Stage.bleed(veil)
 	screen.add_child(veil)
-	if bg.size.x > Stage.SIZE.x and bgp.contains("/rooms/church/"):
+	if bg.size.x > Stage.SIZE.x and bgp.contains("/rooms/church"):
 		Stage.shore(screen, Rect2(bg.position, bg.size))
 	if title != "":
 		var t := _lbl(title, Vector2(0, 26), Vector2(1600, 60), 44, UiStyle.font_bl, UiStyle.GOLD if hub else UiStyle.RED_D)
@@ -501,6 +512,222 @@ const ROMAN := ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI
 
 ## The Ostium: fifteen doors laid out along the road (data/story.json), five acts of three.
 func show_hub() -> void:
+	if not Shrine.on():
+		_show_hub_sheet()
+		return
+	Telemetry.where("church: doors")
+	Sfx.ambience("amb.doors")   # the church of doors
+	Sfx.music("mus.doors")
+	if not Run.guest:
+		Abbey.sync_debug_roster()
+	Run.meta_load()
+	if not Run.door_open(hub_world):
+		hub_world = "drowned"
+	var road_open := Run.all_cleared()
+	# the rebuilt church (Cole, 2026-12-05): its nave as one ink picture (art/abbey_mock/room_bake.py church), every
+	# world's door standing open on its world along the east wall, six below and nine on the gallery, the sealed door
+	# among them and the crypt's door in the right wall. Each door is picked where it stands: hover rings it and names it,
+	# the chosen one is ringed in light, a door not yet open is in shadow.
+	var sub := "The chamber of doors. The road runs through them in order; each world points to the next." if not road_open else "The road is walked. Every door stands open; cast lots or choose."
+	if Demo.active():
+		sub = "Demo: only the first door opens here. The other fourteen worlds are in the full game, a free download on itch.io."
+	# a redraw of the church already on show (a door picked, a suggestion come in) keeps what lives on it: the views
+	# behind the doors go on where they are, and the ring and the words pass over instead of cutting
+	var kept := {}
+	var old_words: Control = null
+	var was := ""
+	if screen != null and is_instance_valid(screen) and screen.has_meta("church_doors"):
+		was = String(screen.get_meta("church_doors"))
+		for v in screen.get_children():
+			if v is DoorVista:
+				screen.remove_child(v)
+				kept[v.world] = v
+		old_words = screen.get_node_or_null("DoorWords")
+		if old_words != null:
+			screen.remove_child(old_words)
+	_screen("Ostium", sub, CHURCH_T + "room.webp")
+	screen.set_meta("church_doors", hub_world)
+	for c in screen.get_children():
+		if c is Label:
+			c.set_meta("over_church", true)
+	var C: Dictionary = Data._load_json(CHURCH_T + "room.json")
+	var spots: Dictionary = C.get("spots", {})
+	var order: Array = Data.STORY.order
+	var hover_name := _lbl("", Vector2.ZERO, Vector2(260, 26), 18, UiStyle.font_sc, UiStyle.CREAM)
+	hover_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hover_name.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.95))
+	hover_name.add_theme_constant_override("shadow_outline_size", 6)
+	hover_name.visible = false
+	hover_name.set_meta("over_church", true)
+	var chose := hub_world if leaf_open else ""   # the door whose leaf is up ("" when it has been put away)
+	for i in order.size():
+		var wk: String = order[i]
+		var sp: Dictionary = spots.get("door_" + wk, {})
+		if sp.is_empty():
+			continue
+		var at := Vector2(sp.at[0], sp.at[1])
+		var sz := Vector2(sp.size[0], sp.size[1])
+		var open := Run.door_open(wk)
+		var chosen: bool = wk == chose
+		var w: Dictionary = Data.WORLDS[wk]
+		if not open:
+			# not open yet: the doorway in shadow
+			var sh := _church_img(CHURCH_T + "fill/door_%s.png" % wk, at, sz)
+			sh.modulate = Color(0.02, 0.018, 0.035, 0.94)
+		if sp.has("open"):
+			# the world beyond, alive behind the doorway the picture leaves open (scripts/door_vista.gd)
+			var going: bool = kept.has(wk)
+			var vista: DoorVista = kept[wk] if going else DoorVista.new()
+			kept.erase(wk)
+			vista.position = Vector2(sp.open[0], sp.open[1])
+			screen.add_child(vista)
+			screen.move_child(vista, 0)   # behind the church
+			if not going:
+				vista.setup(wk, Vector2(sp.open[2], sp.open[3]))
+			vista.glow(Color(1.1, 1.08, 1.04) if chosen else Color(0.82, 0.8, 0.78), not going)
+		var rim := _church_img(CHURCH_T + "hover/door_%s.png" % wk, at, sz)
+		rim.visible = chosen
+		if chosen:
+			# the chosen door ringed in candlelight, breathing
+			rim.modulate = Color(1.0, 0.78, 0.4)
+			if was != "" and was != wk:   # just picked: the pale ring of the hover warms to candlelight
+				rim.modulate = Color.WHITE
+				rim.create_tween().tween_property(rim, "modulate", Color(1.0, 0.78, 0.4), 0.45).set_trans(Tween.TRANS_SINE) \
+					.finished.connect(_breathe.bind(rim))
+			else:
+				_breathe(rim)
+		elif wk == was:   # let go: its ring dies down
+			rim.visible = true
+			rim.modulate = Color(1.0, 0.78, 0.4)
+			var out := rim.create_tween()
+			out.tween_property(rim, "modulate:a", 0.0, 0.45).set_trans(Tween.TRANS_SINE)
+			out.tween_callback(func():
+				rim.visible = false
+				rim.modulate = Color.WHITE)
+			rim.set_meta("out", out)
+		var prev := Run.prev_on_road(wk)
+		var tip := "%s\nAct %s · %s\n%s + %s · %s" % [w.name, ROMAN[int(w.act) - 1], w.act_name, w.pair[0].capitalize(), w.pair[1].capitalize(), w.conjunction]
+		if not open:
+			tip += "\n" + (Demo.LOCKED_NOTE if not Demo.world_in_demo(wk) else "Sealed. Clear %s to open it." % Data.WORLDS[prev].name)
+		sugg_key = "door:" + wk
+		sugg_label = w.name
+		var box := _door_box(sp.poly)
+		var hit := _btn("", box.position, box.size, func(): _pick_door(wk), null, tip)
+		hit.flat = true
+		var nm := "%s · %s" % [ROMAN[i], String(w.name).replace("The ", "")]
+		hit.mouse_entered.connect(func():
+			if rim.has_meta("out") and (rim.get_meta("out") as Tween).is_valid():
+				(rim.get_meta("out") as Tween).kill()
+				rim.modulate = Color.WHITE
+			rim.visible = true
+			hover_name.text = nm
+			hover_name.add_theme_color_override("font_color", UiStyle.GOLD if Run.meta.cleared.has(wk) else UiStyle.CREAM)
+			hover_name.position = Vector2(box.get_center().x - 130, box.end.y + 4)
+			hover_name.visible = true)
+		hit.mouse_exited.connect(func():
+			rim.visible = chosen
+			hover_name.visible = false)
+		var sg := _suggested("door:" + wk)
+		if sg != "":
+			# a note pinned to the door: who would take it
+			var pin := PanelContainer.new()
+			pin.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 10, Vector2(8, 2)))
+			pin.position = Vector2(box.get_center().x - 60, box.position.y - 34)
+			pin.custom_minimum_size = Vector2(120, 0)
+			pin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var pl := UiStyle.label(sg.replace("Suggested by ", ""), 14, UiStyle.font_sc, UiStyle.RED_D)
+			pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			pl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			pin.add_child(pl)
+			pin.set_meta("over_church", true)
+			screen.add_child(pin)
+	# the crypt's door in the right wall: down to the combat tutorial, through the church itself (Cole, 2026-12-03)
+	var cs: Dictionary = spots.get("crypt", {})
+	if not cs.is_empty():
+		var crim := _church_img(CHURCH_T + "hover/crypt.png", Vector2(cs.at[0], cs.at[1]), Vector2(cs.size[0], cs.size[1]))
+		crim.visible = false
+		var cbox := _door_box(cs.poly)
+		var chit := _btn("", cbox.position, cbox.size, _go_crypt, null,
+			"The crypt beneath the church\nCombat tutorial: four short fights that teach the Ordo, the kits and the courses, with a fixed company of Bulwark, Duelist and Elementalist." + ("\nNot open to a guest." if Run.guest else ""))
+		chit.flat = true
+		chit.disabled = Run.guest
+		var cn := "Crypt · Tutorial"
+		chit.mouse_entered.connect(func():
+			crim.visible = true
+			hover_name.text = cn
+			hover_name.add_theme_color_override("font_color", UiStyle.GOLD if bool(Run.meta.get("crypt_done", false)) else UiStyle.CREAM)
+			hover_name.position = Vector2(cbox.get_center().x - 130, cbox.end.y + 4)
+			hover_name.visible = true)
+		chit.mouse_exited.connect(func():
+			crim.visible = false
+			hover_name.visible = false)
+	for v in kept.values():
+		v.queue_free()
+	_stone_table(chose, hover_name)
+	hover_name.move_to_front()
+	var from := screen.get_child_count()
+	# the chosen door: a tall leaf over the pier and the foot of the stair, where nothing is pressed (Cole, 2026-12-24: the stone table lies where the
+	# wide sheet was). As long as what is written on it. A second press on the door puts it away.
+	if old_words != null and was == chose:
+		old_words.free()
+	elif old_words != null:   # another door: its leaf goes while the new one is already there
+		old_words.name = "DoorWordsGone"
+	if chose != "":
+		var words := _door_leaf(chose)
+		if old_words != null and was != chose:
+			words.modulate.a = 0.0
+			words.create_tween().tween_property(words, "modulate:a", 1.0, 0.16).set_trans(Tween.TRANS_SINE)
+	if old_words != null and is_instance_valid(old_words) and was != chose:
+		screen.add_child(old_words)
+		old_words.create_tween().tween_property(old_words, "modulate:a", 0.0, 0.26).finished.connect(old_words.queue_free)
+	# one large action, the rest beneath it only when they apply, then the way out set quietly at the foot
+	# (2026-12-04: seven equal buttons crowded this corner; "unlock all" moved to Settings as a playtest option)
+	# a descent saved and left is still going (Cole, 2026-12-08): it is continued or given up from here, and no new one
+	# sets out over it
+	var underway := Run.has_save() and not Run.guest
+	var row := []
+	if underway:
+		_go("Continue the descent", GO_AT.position, GO_AT.size, _continue_run)
+		row.append(["Abandon the descent", _abandon_ask, "Turn back for good. The company comes home more stressed, the descent pays only half its Ostia, and all but one of its finds are left behind. From a fight it is a rout, and costs more."])
+	else:
+		_go("Prepare the expedition", GO_AT.position, GO_AT.size, show_prepare)
+		var sc := screen
+		Tutor.provide("prepare", func(_x: String) -> Rect2:   # the church's tip points at it
+			return Rect2(screen.get_global_transform() * GO_AT.position, GO_AT.size) if is_instance_valid(sc) and sc == screen else Rect2())
+	if road_open and not underway:
+		row.append(["Cast lots", _cast_lots, "Choose a random door."])
+	if OS.is_debug_build():
+		row.append(["Practice a room", _practice, "Development builds only."])
+	var rw: float = (GO_AT.size.x - 10.0 * (row.size() - 1)) / maxf(1.0, row.size())
+	for i in row.size():
+		var b := _btn(String(row[i][0]), Vector2(GO_AT.position.x + i * (rw + 10.0), 776), Vector2(rw, 46), row[i][1], null, String(row[i][2]))
+		b.add_theme_font_size_override("font_size", 16 if row.size() > 2 else (19 if row.size() > 1 else 21))
+	if Run.playtest_all():
+		var pt := _lbl("Playtest: every calling and door unlocked (Settings)", Vector2(GO_AT.position.x, 916), Vector2(GO_AT.size.x, 22), 15, UiStyle.font_it, UiStyle.GOLD)
+		pt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# words on the dark floor, dressed as every other such word in the game: a stroke under the pointer, a hand on the way out
+	var setb := _btn("Settings", Vector2(1204, 938), Vector2(130, 44), func():
+		var sp := SettingsPanel.open(screen)
+		sp.tree_exited.connect(func(): if is_instance_valid(self) and visible: show_hub.call_deferred()))
+	var yard := _btn("Back to the yard", Vector2(1372, 938), Vector2(204, 44), func(): main._show_menu())
+	for q in [setb, yard]:
+		q.add_theme_font_size_override("font_size", 22)
+	Ink.link(setb, false, true)
+	Ink.link(yard, true, true)
+	for i in range(from, screen.get_child_count()):
+		screen.get_child(i).set_meta("over_church", true)
+	if shrine != null and is_instance_valid(shrine):   # somebody leans over the stone table while the doors are drawn again (co-op)
+		move_child(shrine, -1)
+		shrine.church_changed()
+	_toast(msg)
+	msg = ""
+	_send_church("doors")
+	crypt_offer_open = false
+	if Tutor.enabled() and not Run.guest and not bool(Run.meta.get("crypt_offered", false)):
+		_crypt_offer()
+
+## The church without the stone table (Shrine.on): the screen as it was until the table is switched on. Goes when the table stays.
+func _show_hub_sheet() -> void:
 	Telemetry.where("church: doors")
 	Sfx.ambience("amb.doors")   # the church of doors
 	Sfx.music("mus.doors")
@@ -767,6 +994,134 @@ func _practice() -> void:
 	main._show_practice()
 
 const CHURCH := "res://assets/art/hub/rooms/church/"
+const CHURCH_T := "res://assets/art/hub/rooms/church_table/"   # the same church with the low stone table in its nave
+const GO_AT := Rect2(1204, 850, 372, 70)   # the church's red button, right of the stone table
+const LEAF := Vector2(20, 330)             # the chosen door's leaf: its left edge and its width
+const LEAF_FOOT := 976.0
+var leaf_open := true
+var shrine: ShrineView = null              # leaning over the stone table
+var shrine_kit: TableSet = null            # its pictures, held while the church is on show
+
+## The low stone table in the nave (scripts/shrine.gd): what lies on it, the light round the chosen door's place, and a press leans in over it.
+## Everyone may look for themselves, a guest too: nothing is chosen there.
+func _stone_table(chose: String, hover_name: Label) -> void:
+	if not Shrine.exists():
+		return
+	if shrine_kit == null and DisplayServer.get_name() != "headless":
+		shrine_kit = ShrineView.open_kit()
+	var t := Shrine.make("church")
+	t.name = "StoneTable"
+	screen.add_child(t)
+	if chose != "":
+		t.show_ring(chose)
+		if not UiStyle.reduced_motion():
+			_breathe(t.ring)
+	var rim := Shrine.make("church")   # the light round the whole of it, while it is pointed at
+	screen.add_child(rim)
+	rim.bits.visible = false
+	rim.lights.visible = false
+	rim.flames.visible = false
+	rim.ring.mesh = rim._of(["hover"])
+	rim.ring.visible = false
+	var n := Shrine.numbers()
+	var poly := PackedVector2Array(n.outline.map(func(p): return Vector2(p[0], p[1])))
+	var hit := ShrineView.Place.new()
+	hit.name = "StoneTablePress"
+	hit.flat = true
+	hit.focus_mode = Control.FOCUS_NONE
+	hit.set_meta("no_flair", true)
+	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
+		hit.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	var r := Rect2(poly[0], Vector2.ZERO)
+	for p in poly:
+		r = r.expand(p)
+	for p in poly:
+		hit.shape.append(p - r.position)
+	hit.position = r.position
+	hit.size = r.size
+	hit.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	hit.pressed.connect(open_shrine)
+	screen.add_child(hit)
+	hit.mouse_entered.connect(func():
+		rim.ring.visible = true
+		hover_name.text = "Brought back: %d of %d" % [Trophies.count(), Trophies.total()]
+		hover_name.add_theme_color_override("font_color", UiStyle.CREAM)
+		hover_name.position = Vector2(r.get_center().x - 130, r.end.y + 1)
+		hover_name.visible = true)
+	hit.mouse_exited.connect(func():
+		rim.ring.visible = false
+		hover_name.visible = false)
+
+## Its pictures are held only while the church is on show.
+func _let_go_table() -> void:
+	if shrine_kit != null:
+		ShrineView.close_kit(shrine_kit)
+		shrine_kit = null
+
+func open_shrine() -> void:
+	if (shrine != null and is_instance_valid(shrine)) or not Shrine.exists():
+		return
+	Telemetry.where("church: stone table")
+	if shrine_kit == null:
+		shrine_kit = ShrineView.open_kit()
+	shrine = ShrineView.new().setup(self, shrine_kit)
+	shrine.gone.connect(func():
+		shrine = null
+		Telemetry.where("church: doors"))
+	add_child(shrine)
+
+## The leaf of a door: its world, its road, its three rulers and which of them have been brought back.
+func _door_leaf(wk: String) -> Control:
+	var w: Dictionary = Data.WORLDS[wk]
+	var words := Control.new()
+	words.name = "DoorWords"
+	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(words)
+	var x := LEAF.x + 22.0
+	var tw := LEAF.y - 40.0
+	var rulers: Array = w.bosses
+	var bh := UiStyle.font_rm.get_multiline_string_size(w.blurb, HORIZONTAL_ALIGNMENT_LEFT, tw, 18).y
+	var lh := UiStyle.font_it.get_multiline_string_size("The road: " + String(w.lead), HORIZONTAL_ALIGNMENT_LEFT, tw - 4.0, 17).y
+	var hh := 112.0 + bh + lh + 136.0 + 56.0 * rulers.size()
+	var y := LEAF_FOOT - hh
+	_panel(Vector2(LEAF.x, y), Vector2(LEAF.y, hh), words)
+	var fs := 28
+	while fs > 20 and UiStyle.font_bl.get_string_size(w.name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > tw + 4.0:
+		fs -= 1
+	_lbl(w.name, Vector2(x, y + 18), Vector2(tw + 8, 42), fs, UiStyle.font_bl, UiStyle.RED_D, words)
+	var d := _lbl("Door %s · %s\n%s and %s%s" % [ROMAN[int(w.story)], w.act_name, w.pair[0].capitalize(), w.pair[1].capitalize(), "  ·  cleared" if Run.meta.cleared.has(wk) else ""], Vector2(x, y + 60), Vector2(tw, 44), 17, UiStyle.font_it, UiStyle.BROWN, words)
+	d.add_theme_constant_override("line_spacing", -2)
+	_lbl(w.blurb, Vector2(x, y + 112), Vector2(tw, bh + 4), 18, UiStyle.font_rm, UiStyle.INK, words)
+	var ry := y + 112.0 + bh + 8.0
+	_rich("[i][color=#7a2a1a]The road:[/color] %s[/i]" % w.lead, Vector2(x, ry), Vector2(tw, lh + 26.0), 17, words)
+	var y2 := ry + lh + 30.0
+	var hr := ColorRect.new()
+	hr.color = Color(UiStyle.INK, 0.55)
+	hr.position = Vector2(x, y2 - 8)
+	hr.size = Vector2(tw, 1)
+	hr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	words.add_child(hr)
+	_lbl("Its rulers" if rulers.size() > 1 else "Its ruler", Vector2(x, y2), Vector2(tw, 26), 19, UiStyle.font_sc, UiStyle.RED_D, words)
+	for k in rulers.size():
+		var shut: bool = Demo.active() and wk == Demo.WORLD and String(rulers[k]) != Demo.RULER
+		var ky := y2 + 30.0 + k * 56.0
+		_ruler_thumb(String(rulers[k]), Vector2(x, ky), Vector2(62, 52), words)
+		var nm := String(Data.ENEMIES[rulers[k]].name)
+		var nf := 18
+		while nf > 14 and UiStyle.font_sc.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, nf).x > tw - 78.0:
+			nf -= 1
+		_lbl(nm, Vector2(x + 76, ky), Vector2(tw - 76, 28), nf, UiStyle.font_sc, UiStyle.INK if not shut else UiStyle.BROWN, words).vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		var got := Trophies.have(String(rulers[k]))
+		_lbl("full game" if shut else ("brought back" if got else "not yet slain"), Vector2(x + 76, ky + 24), Vector2(tw - 76, 24), 16, UiStyle.font_it, UiStyle.RED_D if got else UiStyle.BROWN, words)
+	var names := []
+	for k in w.foes + w.elites:
+		names.append(Data.ENEMIES[k].name)
+	var y3 := y2 + 34.0 + rulers.size() * 56.0
+	var fl := _lbl("and %d kinds of foe within" % names.size(), Vector2(x, y3), Vector2(tw, 24), 16, UiStyle.font_it, UiStyle.BROWN, words)
+	fl.mouse_filter = Control.MOUSE_FILTER_STOP
+	fl.tooltip_text = ", ".join(names) + "."
+	_lbl("Ostia %d  ·  doors %d of 15  ·  cleared %d" % [Run.meta.ostia, 15 if Run.all_cleared() else Run.meta.doors.size(), Run.meta.cleared.size()], Vector2(x, y3 + 32), Vector2(tw, 24), 16, UiStyle.font_sc, UiStyle.BROWN, words)
+	return words
 
 ## One of the church's baked overlays (a door's rim or its shadow), cut to its own box, in stage px.
 func _church_img(path: String, at: Vector2, sz: Vector2) -> TextureRect:
@@ -786,17 +1141,22 @@ func _door_box(poly: Array) -> Rect2:
 	return r.grow(-2.0)
 
 ## The chosen door's ring, breathing like a candle.
-func _breathe(rim: Control) -> void:
+func _breathe(rim: CanvasItem) -> void:
 	var tw := rim.create_tween().set_loops()
 	tw.tween_property(rim, "modulate:a", 0.55, 1.3).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(rim, "modulate:a", 1.0, 1.3).set_trans(Tween.TRANS_SINE)
 
 func _pick_door(wk: String) -> void:
+	if Shrine.on() and wk == hub_world and leaf_open and Run.door_open(wk):   # the same door again: its leaf is put away
+		leaf_open = false
+		show_hub()
+		return
 	if not Run.door_open(wk):
 		UiFeel.holds()
 		_toast(Demo.LOCKED_NOTE if not Demo.world_in_demo(wk) else "Sealed. Clear %s to open it." % Data.WORLDS[Run.prev_on_road(wk)].name)
 		return
 	hub_world = wk
+	leaf_open = true
 	show_hub()
 
 ## Cast Lots: once the road is walked, a random door (never the last world played), straight to preparation.

@@ -10,6 +10,23 @@ Proposed to him, and he said (23:26): "Yeah, that sounds like a good idea. We ca
 **First step: mockups and questions, he picks** (his rule for every new screen). Open: how large the niches can be beside the fifteen doors; how the thing turns (24 pictures round from `tools/art/items3d/shoot.py`, or a light live model: see things_3d notes); what
 old saves get (`scripts/run.gd` pays for `s.slain`; `scripts/abbey.gd` line 587 on keeps a Codex level per foe: 2 = slain, so earlier kills are known, without date and company).
 
+## BUILT, SWITCHED OFF (2026-12-24, 18:55): start here
+Cole on the third round, 15:40: "i think it looks good as now as it clearly too large to be read as an altar. we can add one later to make a clear difference but this is good for now".
+**Everything is in the game and on sharp-4k; the old church screen stays live until the switch is on. The separate reviewer has NOT seen the built version yet, and the full gate has not run on GitHub.**
+- **Look at it:** `"stone_table": true` in settings.json, or `-- --stone-table` on the command line. **Switch on for all:** `const ON := true` in `scripts/shrine.gd`; then `run_ui.gd` `_show_hub_sheet` (the old screen) and `assets/art/hub/rooms/church` can go.
+- **Files:** `scripts/trophies.gd` (the record, counting, tags, `feats()` and `on_feat` for Steam: "world_<key>" and "all"; no Steam code), `shrine.gd` (what lies there, the switch), `shrine_view.gd` (leaning in, near, in the hand), `run_ui.gd` (`show_hub`, `_stone_table`, `_door_leaf`), `abbey.gd` (one line in `record_fight`), `shaders/shrine*.gdshader`, pictures `assets/art/hub/tables/church` (96 MB, half of it the 45 things from 24 sides) and `assets/art/hub/rooms/church_table`.
+- **The record runs from now on, switch or not:** `meta.trophies = {ruler: {by: [names], on: "2026-12-24"}}`; older kills from the Codex, tag "in the first days". In co-op the shared abbey and the guest's own save both get it.
+- **Tests, both in tools/run_tests.sh, passed here:** `shrine_test` (alone), `shrine_coop_test` (host and client). flow, abbey and key_walk pass too.
+- **The pier's note** is only painted: it was never something to press, so nothing was lost.
+
+**Left, in order**
+1. Dust round missing things: a new layer without cut-off edges and without small ringed holes (they looked like eyes). Done for coast drowned rime foundry pyre hive. Still the old dust: baths pits mire barrow silence garden spire sky fleet: `cd art/abbey_mock/ink3; python3 shrine.py dust baths pits mire barrow silence garden spire sky fleet` (2 minutes each).
+2. Pictures from GitHub on both renderers (this machine has no Vulkan): `render 'cmd shrine_gl bash art/process/render/film.sh stills tests/shrine_shot.gd shrine 1600x1000 1600x1000:vulkan 1280x800 2560x1080:vulkan'`; look at them 1:1. Seen so far: OpenGL only, at 1600x1000, 1280x800 and 1920x823.
+3. Hand in to the reviewer (`team/review/inbox.md`, name shrine, B+), mend, `render 'look gate shrine'`, switch on, `bank/shrine_READY.md`.
+- Mended already in passing: candles under their own stone, foot narrower, "Brought back" only while pointed at, Stormwrack Coast on two lines, tags' cords tied to the thing.
+- **Draw again:** `art/abbey_mock/ink3/shrine.py` (its head lists the commands), then `table_imports.py church`. **Trap:** `bake.py church` now draws the church WITH the table and writes into `rooms/church`: while the switch is off, move the result to `rooms/church_table`.
+- Traps: coop tests of two helpers cannot run at once (one port); thousands of corners squashed into one point make the drawing hang for hours.
+
 ## Cole on the first round (2026-12-24, 11:22)
 - "the trophies at the foot of the door block entry which feels illogical so i think we should find a different method. i  like the cubard the next best but it feels too disconnected".
 - So: nothing before a door, and the things must belong to their doors. Of the leaned-in view (tro_4, tro_5) he said nothing against it: kept.
