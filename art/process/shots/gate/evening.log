@@ -70,16 +70,18 @@ ok   saints_test
 ok   lent_test
 ok   fit_test
 ok   camp_test
-::error::bag_test failed (exit code 1)
-FAIL everybody sits on the floor, in the rooms where it ends too (864) ["rest_alchemist__plaguewright in coast_cliffs, place 0", "rest_alchemist__plaguewright in baths_boss, place 0"]
-1 failed
+ok   bag_test
 ok   table_view_test
 ok   table_shops_test
 ok   held_weapon_test
+ok   new_gear_test
+ok   shrine_test
 ok   coop_test (host)
 ok   coop_test (client)
 ok   camp_coop_test (host)
 ok   camp_coop_test (client)
 ok   bag_coop_test (host)
 ok   bag_coop_test (client)
-GATE FAILED
+ok   shrine_coop_test (host)
+ok   shrine_coop_test (client)
+GATE PASSED
