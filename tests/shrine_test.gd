@@ -84,13 +84,20 @@ func _initialize() -> void:
 	fresh()
 	await _records()
 	m = load("res://scenes/main.tscn").instantiate()
-	UiStyle.settings["stone_table"] = true
 	root.add_child(m)
 	await fr(5)
 	Tutor.quiet = true
 	if m.hub.title_ui:
 		m.hub.title_ui.queue_free()
 		m.hub.title_ui = null
+	if not Shrine.on():      # switched off: the church as it was
+		m.open_church()
+		await fr(4)
+		var scr: Control = m.run_ui.screen
+		ok(scr.get_node_or_null("StoneTable") == null and scr.get_node_or_null("StoneTablePress") == null and says(scr, "worlds cleared") and button(scr, "Prepare the expedition") != null, "switched off, the church is the old one")
+		m._show_menu()
+		await fr(3)
+	UiStyle.settings["stone_table"] = true
 	if not Shrine.exists():
 		ok(false, "the table's pictures are there")
 	else:
@@ -294,7 +301,7 @@ func mouse(p: Vector2, down := -1, by := Vector2.ZERO) -> void:
 	var e: InputEventMouse
 	if down < 0:
 		e = InputEventMouseMotion.new()
-		e.relative = by
+		e.relative = root.get_final_transform().basis_xform(by)   # window px
 		e.button_mask = MOUSE_BUTTON_MASK_LEFT if by != Vector2.ZERO else 0
 	else:
 		e = InputEventMouseButton.new()

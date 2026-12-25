@@ -6,3 +6,4 @@
 6. 18:20: shrine_coop_test passes (never while another helper runs a coop test: same port). Near views with tied cords are home. Next: pictures on both renderers, reviewer, ship in one step.
 7. 18:25: tmp/shrine/dust.sh redraws only the dust in the near pictures here (2 min each, all 15; done = near_*_bits.webp newer than 18:24). No lavapipe on this machine: vulkan pictures only on GitHub, after shipping.
 8. 18:36: after the third restart. Dust jobs run on by themselves (tmp/shrine/dust1.log, dust2.log). Ordered: shv_church (warm edge on the small things). scripts/abbey.gd in the work tree also holds one unshipped line of `weapons` (calling_known in the relic shop); its function is on the branch.
+DONE shipped (1077ee3f99, switched OFF; not reviewed, full gate not run). Where it stands and exact commands: art/process/handover/trophies.md, "BUILT, SWITCHED OFF".

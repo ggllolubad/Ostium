@@ -1,4 +1,4 @@
-# The art pass: start a new chat here (state of 2026-12-24, 16:00)
+# The art pass: start a new chat here (state of 2026-12-24, 19:00)
 
 **First: `bash art/process/team/setup_here.sh`** (clone with push access, branch `sharp-4k`). It lays out /home/claude/{ostium,push,play,team,godot} as every tool expects, and Godot, Python parts, the test copy.
 New screen of any kind: `art/process/NEW_SCREEN_GUIDE.md`. Then read this page, `art/process/GRADING.md`, and only the handover note of what you work on. Details of older days further down are for looking up.
@@ -14,19 +14,22 @@ New screen of any kind: `art/process/NEW_SCREEN_GUIDE.md`. Then read this page, 
 ## Done
 70 rooms, 290 foes, 68 events, church doors, Abbey, title, album; light on figures; interface pass, four window shapes, keyboard; fifteen maps (all pass the third review); vials and signs; satchel; coins by the price; every hero's own thing under the hand.
 
-**State of 2026-12-24, 16:00.** Live on sharp-4k and passed by the reviewer: merchant; weak sign (broken ring); all hands; 36 resting poses; all 45 rulers' things; 68 of 70 end-of-fight floors plus crypt and Gauntlet;
-camp by the fire; the eight keeper tables; the inventory round the fire or lantern; the two-player test (in the release gate). Single tests on GitHub: `cmd <name> bash art/process/render/tests.sh <name> <seconds> <test>...`. Grades: grades/2026-12-24.tsv.
+**State of 2026-12-24, 19:00** (stopped because Cole's usage ran low; every helper has ended, start new ones). Live on sharp-4k and passed by the reviewer: merchant; weak sign; all hands; 36 resting poses; 45 rulers' things; floors after fights; camp; inventory, with everybody on the floor in all 70 rooms;
+the eight shop rooms and tables (Cole's four faults mended, he has the before and after); 27 weapons in the heroes' hands; flatter cards; the two-player test. The repository is now called ggllolubad/Ostium.
+Unfinished things of the work tree, the team's notes, reviews, small scripts and Cole's pictures: branch `art-wip-2026-12-24`, folder `art/process/team/wip/` (a safety copy, never merge it).
 
-## Open (say what is finished in this table when it is)
-| What | Note, helper | State |
+## Next, in this order
+| What | Note | State |
 |---|---|---|
-| **Faults Cole saw in the shop rooms** | shop_tables.md; review/rooms1.md, rooms2.md; `rooms1`, `rooms2` | cellarer without a neck, flasks hanging, Wenna's hands on nothing, guests not at their table. Six rooms' passes withdrawn, being mended. Show him before and after |
-| **Weapons in the heroes' hands** | weapons; `weapons` | all 18 drawn, A-; Gatebreaker slowed; to switch on after the fight pictures and gate. Executioner, Bloodletter, Catalyst, Doomsayer, Mirrorhex keep their own |
-| **Trophies: the low stone table in the nave** | trophies.md, third round; `shrine` | mockup approved by Cole 15:40, being built. A real altar may come later (the Teeth proposal of another chat), then the two must look clearly different |
-| Inventory | inventory.md; `bag` | live; last gate `bagfinal` to be read |
-| Small art faults | | snow_house_builder's ice hole reads as an eye; last_prize's pike crosses a hand; capstan fiddler bows left-handed |
-| 3D fighters | refs/trial3d, trial3d | held off by Cole for now |
-| **Before release** | | blind review of all new screens, asking FIRST: head on a neck, hands and seats carried with a shadow, things standing on something, order of depth (these passed the reviewer and Cole found them); whole gate; both renderers; then store pictures, cover, GIF, banner, devlog, on his word only. Never checked: a real graphics card, real Windows and Mac, a gamepad in hand |
+| **1. Full test gate** | `team/render 'look gate evening'` ordered 18:55; read `art/process/shots/gate/evening.log` after fetch.py | not one full gate has been read since the camp grounds, the seats, the new items and the stone table went in. Gate `items` failed only in "everybody sits on the floor" (mire_drown), said to be mended since |
+| **2. Stone table of trophies** | trophies.md, "BUILT, SWITCHED OFF" | complete, tests pass, switched off. Left: dust in nine near views (2 minutes each), pictures on Vulkan and 21:9, reviewer, gate, show Cole, then `const ON := true` in scripts/shrine.gd. Rulers slain are recorded already |
+| **3. New items** | new_items.md | live. Look again: Empty Monstrance (it hovered), Long Bill. **Cole's word needed:** Ward does nothing for the Vessel, so Chrism Jar and Monstrance need another gift (4 and 6 Block?) |
+| 4. Small art | | snow_house_builder's ice hole reads as an eye; last_prize's pike crosses a hand; capstan fiddler bows left-handed; the company's things are dark on the Smithy's leather; standing Billman and Prismatic in the inventory not reviewed |
+| 5. Found missing | new_items.md | the Vessel's three paths have no passives; Billman and Pursuivant have no card sounds of their own |
+| 6. Before release | | blind review of all new screens, asking FIRST: head on a neck, hands and seats carried with a shadow, things standing on something, order of depth; whole gate; both renderers; then store pictures, cover, GIF, banner, devlog, on Cole's word only. Never checked: a real graphics card, real Windows and Mac, a gamepad in hand |
+| Later, if usage allows (Cole, 16:26) | | screens still on paper, worst first: preparing the expedition; events (68 pictures would need widening); finds and level-ups outside fights; strike or upgrade a card. Mockups first |
+| Teeth and altar (another chat) | NEW_SCREEN_GUIDE.md, last part | its mockups to be redone with the 3D tools; after the stone table, both change the church |
+| 3D fighters | refs/trial3d | held off by Cole |
 
 **Cole's answers (2026-12-24, 00:11):** the old fight plates, the old stage, unused sign sets and other old unused things may be deleted (run the gate with and without them). The Hangman's Knot stays. The Mire Mother's silver tooth goes or is replaced: "we want
 things to remain thematically consistent with lore" (the world's Tooth is never shown; hold every ruler's thing against the lore). The merchant's wrists "kind of taper into nothing when they should be visibly connected to some kind of arms coming out from his stomach/ inner area".
