@@ -48,7 +48,3 @@ ok   the fallen are named and do not sit there
 ok   and the things go to the living
 ok   switched off, the old sheet is there
 1 failed
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-     at: cleanup (core/object/object.cpp:2284)
-ERROR: 10 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:604)
