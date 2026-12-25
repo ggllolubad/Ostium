@@ -463,6 +463,12 @@ func seated() -> void:
 					n += 1
 					if x - (behind if q < 2 else before) < from - 6.0 or x + (before if q < 2 else behind) > to + 6.0:
 						bad.append("%s in %s, place %d" % [id, r, q])
+	for i in Data.ENCOUNTERS.size():          # a ruler's fight ends the descent, so no ruler's room is ever sat down in
+		if String(Data.ENCOUNTERS[i].tier) == "boss" and String(Data.ENCOUNTERS[i].get("world", "drowned")) == String(Run.r.world):
+			Run.node(Run.r.at).room = i
+			if not Data.WORLDS[Run.r.world].rooms.has(BagView.here()):
+				bad.append("sits in " + BagView.here())
+	Run.node(Run.r.at).erase("room")
 	ok(bad.is_empty() and n > 500, "everybody sits on the floor, in the rooms where it ends too (%d) %s" % [n, str(bad.slice(0, 6))])
 
 func dead() -> void:
