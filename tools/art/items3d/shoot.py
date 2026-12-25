@@ -14,7 +14,7 @@ import json, os, sys, time
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import kit, gear, relics, relics_iron, supplies, relics_wild, relics_holy, relics_craft, laid
+import kit, gear, relics, relics_iron, supplies, relics_wild, relics_holy, relics_craft, callings, laid
 import cv2, render, table_cam as tc
 from geo import *
 INKC = (render.INK * 255).astype(np.uint8)

@@ -232,7 +232,7 @@ def brigandine_open(b):
 # everything the company can carry, seen from where the eye sits (for the inventory): far_<id>, lying a little propped up as in the approved picture
 CARRY = {'w_': .345, 'a_': .315, 't_': .262, 'r_': .115, 'rl_': .13, 'fl_': .125}
 def carried():
-    import gear, relics, relics_iron, relics_wild, relics_holy, relics_craft, supplies
+    import gear, relics, relics_iron, relics_wild, relics_holy, relics_craft, supplies, callings
     return {'far_' + i: (800, 620, next(CARRY[p] for p in sorted(CARRY, key=len, reverse=True) if i.startswith(p)), -16) for i in kit.MODELS if i.startswith(tuple(CARRY))}
 
 
