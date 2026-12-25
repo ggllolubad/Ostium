@@ -20,7 +20,7 @@ def build(over=True, things=True, down=1.0):
     drop(S, -1.62, 1.72, -.1, 1.60, 3.80, 4.90); drop(S, -1.95, -1.25, -.1, .7, 3.1, 3.75); drop(S, -1.7, 1.66, -.1, .10, 2.4, 4.9)
     drop(S, -2.4, 2.4, 1.9, 2.95, 3.2, 3.7)      # hams and onions that hung in the camera's way
     S.glows = [g for g in S.glows if not (abs(g[0][0] + 1.24) < .1 and abs(g[0][2] - 4.22) < .15)]; S.lamps = [l for l in S.lamps if not (abs(l['p'][0] + 1.24) < .1 and abs(l['p'][2] - 4.22) < .15)]
-    ts.lamps(S, sys.modules[__name__], T); S.stains += [(-.5, 1.03, 3.1, .28, .45, '#17100b'), (.4, 1.03, 4.4, .25, .5, '#120d0a'), (-1.1, 1.03, 3.4, .26, .4, '#17100b'), (-.72, 1.035, 4.36, .05, .7, '#0c0a10')]
+    ts.lamps(S, sys.modules[__name__], T); S.stains += [(-.5, 1.03, 3.1, .28, .45, '#17100b'), (.4, 1.03, 4.4, .25, .5, '#120d0a'), (-1.1, 1.03, 3.4, .26, .4, '#17100b')]
     counter(S); cloths(S); tray(S); papers(S)
     if things:
         for f in [price(i) for i in range(5)] + [belt(2), widen(True)]: put_in(S, f)

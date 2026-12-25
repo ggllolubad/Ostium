@@ -821,7 +821,8 @@ def bed(S, o, ux, uz, seed=1, sleeper=None, blanket='#6a3a2c', stripe=None, L=1.
             near = lies[(np.abs(lies[:, 0] - x) < 0.035) & (np.abs(lies[:, 2] - z) < 0.035)]
             return float(np.percentile(near[:, 1], 80)) + 0.012 + up if len(near) else float(tp(A(x), A(z))) + 0.03 + up
         J = [(0.34, y(.46, -.13) - 0.050, -0.150), (0.43, y(.46, -.19, .026), -0.200), (0.53, y(.53, -.235, .036), -0.240), (0.585, y(.585, -.235, .034), -0.238), (0.625, y(.625, -.19, .034), -0.195), (0.665, y(.665, -.11, .030), -0.110), (0.70, y(.70, -.035, .026), -0.035)]      # down to the elbow, a bend, and back over the breast
-        S.add(P(tube(J, [0.052, 0.054, 0.049, 0.045, 0.039, 0.037], 14, smooth=5)), 'sheet', '#c0b8a4', '#98896e', (0, 0, 0, 0.3), tag=tag)
+        up_, lo_ = [J[0], J[1], J[2], J[3]], [J[3], J[4], J[5], J[6]]; el = A(J[3], float) + (0.012, 0.006, -0.016)      # upper arm and forearm each by itself, the point of the elbow between them: one hose has no elbow
+        S.add(P(sdf(lambda p: smin(smin(smin(s_cap(p, A(up_[0]), A(up_[1]), .050, .053), s_cap(p, A(up_[1]), A(up_[3]), .053, .041), .02), smin(s_cap(p, A(lo_[0]), A(lo_[1]), .042, .046), s_cap(p, A(lo_[1]), A(lo_[3]), .045, .034), .02), .006), s_cap(p, A(lo_[0]), el, .036, .022), .010) + .0035 * noise(p * 22, seed), np.min(J, 0) - .08, np.max(J, 0) + .08, .009)), 'sheet', '#c0b8a4', '#98896e', (0, 0, 0, 0.3), tag=tag)
         d = A(J[-1], float) - A(J[-2], float); an = np.degrees(np.arctan2(d[2], d[0])); f = lambda k: (J[-1][0] + np.cos(np.radians(an)) * k, J[-1][2] + np.sin(np.radians(an)) * k)
         a, b = f(-0.035), f(0.060); S.add(P(tube([(a[0], J[-1][1], a[1]), (b[0], y(*b, .016), b[1])], [0.024, 0.020], 10)), 'skin', skin, tag=tag, ink=0.8)      # the wrist, out of its cuff
         c = f(0.085)

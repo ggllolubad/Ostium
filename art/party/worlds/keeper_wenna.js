@@ -132,7 +132,7 @@ function draw(room) {
   mask(f, 268, 524);
 
   if (!tbl) table(f, room);
-  if (tbl) { f.bone('hand_f'); plantHand(f, HF, -1, -1, 19.5, mix(SK.skin, SK.shade, 0.08), SK.shade, { tips: FROST, aw: 15.5, up: 9 }); }
+  if (tbl) { f.bone('hand_f'); plantHand(f, HF, -1, -1, 19.5, mix(SK.skin, SK.shade, 0.08), SK.shade, { tips: FROST, aw: 16.6, up: 24 }); }
   else f.bone('hand_f'), flatHand(f, [462, 484], -0.05, 68, mix(SK.skin, SK.shade, 0.08), SK.shade, { thumb: 'near', tips: FROST, spread: 1.3, dep: 0.36 });
 
   // ---- head. The vinegar cloth and the wimple's throat are the torso's; the face looks out from them
@@ -159,7 +159,7 @@ function draw(room) {
   T2.bareArm(f, SN, EN, WN, tbl ? [64, 58, 50, 56, 35] : [68, 64, 54, 62, 38], SK.skin, ['upperarm_n', 'forearm_n'], split, side, { swell: true });
   f.bone('upperarm_n'); T2.rolledSleeve(f, SN, EN, 74, 70, 0.6, HAB.c);
   { const p = lp(SN, EN, 0.72, -20), q = lp(SN, EN, 0.84, -12); f.line([p, q], 3.4, INK, { straight: true }); f.line([p, q], 1.7, '#c8ccd0', { straight: true }); f.flat(ell(p, 2.6, 2.6, 0, 8), '#e4e8ea', { stroke: INK, sw: 1.1 }); }
-  if (tbl) { f.bone('hand_n'); plantHand(f, HN, 1, 3, 21, SK.skin, SK.shade, { tips: FROST, aw: 17.5, up: 9 }); }
+  if (tbl) { f.bone('hand_n'); plantHand(f, HN, 1, 3, 21, SK.skin, SK.shade, { tips: FROST, aw: 18.8, up: 26 }); }
   if (!tbl) f.bone('hand_n'), flatHand(f, [WN[0] - 2, 498], -0.05, 74, SK.skin, SK.shade, { thumb: 'far', tips: FROST, spread: 1.6, fw: 1.05, dep: 0.36 });
   if (!room) { f.bone('head'); breath(f, hf([[0.4, 0.27]])[0], [1, 0.0]); }
   return tbl ? behindTable(f, 526, ['hand_n', 'forearm_n', 'hand_f', 'forearm_f'], ['thigh_n', 'thigh_f', 'shin_n', 'shin_f', 'foot_n', 'foot_f']) : f;

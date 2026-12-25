@@ -250,13 +250,20 @@ def one_skin(S, i, out):
     import render; q = S.obj[o]; S.obj[o] = (render.KIND['plaster'], q[1], q[2], (-9., -9., 0, 0), *q[4:])      # the pen lays no stain on 'skin': plaster that never flakes takes the grey of her finger ends
 
 
+def wrist(S, i, w, e, o, F, k):
+    """over the place where hand and forearm meet lies one skin, or the pen draws the seam as a line across the wrist (as at the Hosteller's); it stands a hair over both and sinks into them at its ends"""
+    w, e, o = A(w, float), A(e, float), A(o, float); a, b = o + F * -.055 * k + (0, .024 * k, 0), o + F * .010 * k + (0, .0205 * k, 0); d = (e - w) / np.linalg.norm(e - w); c = w + (e - w) * .35
+    f = lambda p: smin(s_cap(p, a, b, .0286 * k, .0274 * k), s_cap(p, w - d * .012, c, .0330, .0552), .026) - np.maximum(.0012 * (1 - (((p - w) @ d - .014) / .052) ** 2), -.004)
+    m = sdf(f, np.minimum(w, w + d * .1) - .07, np.maximum(w, w + d * .1) + .07, .0028); h = S.meshes[i]; m.P[:] = h[0].P[0]; h[0].P[:] = h[0].P[0]; S.meshes.append((m, *h[1:]))
+
+
 SK = ('#a0705f', '#784c40'); HAB = ('#4e463d', '#332d27'); APR = ('#8a816c', '#5f5848')
 def wenna(S, down):
     """a surgeon's arms, bare to the elbow, strong, chapped red, the finger ends grey with old stains; between them the apron, bloodied, with what hangs from her cord"""
     lift = A((0, .34, .20)) * (1 - down) ** 1.5; cx = KEEPER['p'][0] + .20; n0 = len(S.obj)
     for q, fwd, left, cu in ((at(*LAY['hands'][0]), (.10, -1), False, .16), (at(*LAY['hands'][1]), (-.16, -1), True, .26)):
         s = 1 if left else -1; y = TOP + .003 + lift[1]; o = (q[0], q[1] + lift[2]); h0 = len(S.meshes); w = fk.hand(S, o, fwd, left, y, SK, 1.14, curl=cu, spread=1.05, bony=1.0, fat=1.10, nails=('#8a8d84', '#565a54'))
-        e = A((cx + s * .47, 1.12 + lift[1] * .8, q[1] + .37 + lift[2] * .8)); sh = (cx + s * .29, 1.48, Z1 + .58); out = fk.forearm(S, w, e, sh, SK, (.0325, .0610, .0660, .0740), res=.0042); one_skin(S, h0, out); veins(S, out); d = A(sh) - e; d /= np.linalg.norm(d)
+        e = A((cx + s * .47, 1.12 + lift[1] * .8, q[1] + .37 + lift[2] * .8)); sh = (cx + s * .29, 1.48, Z1 + .58); out = fk.forearm(S, w, e, sh, SK, (.0325, .0610, .0660, .0740), res=.0042); one_skin(S, h0, out); F_ = A((fwd[0], 0, fwd[1]), float); wrist(S, h0, w, e, (o[0], y, o[1]), F_ / np.linalg.norm(F_), 1.14); veins(S, out); d = A(sh) - e; d /= np.linalg.norm(d)
         fk.sleeve(S, e + (w - e) * .16, e + d * .05, sh, HAB, 5 + s, r=(.078, .086, .105), turnback=('#5c5449', '#3e3830'))
         F = A((fwd[0], 0, fwd[1])); F /= np.linalg.norm(F); X = np.cross((0, 1, 0), F) * (-1 if left else 1); _, J, T_ = fk.hand_f(cu, 1.05, 1.0, 1.10)
         for b_, m_, n_, e_, r_, dd in J:
