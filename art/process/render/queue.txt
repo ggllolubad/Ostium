@@ -6,10 +6,34 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd s3sac_room python3 art/abbey_mock/ink3/table_sacristy.py room
-cmd s3sac_still python3 art/abbey_mock/ink3/table_sacristy.py still
-cmd s3sac_i python3 art/abbey_mock/ink3/table_sacristy.py items relic,room_relic,mid_relic
-cmd s3sac_m1 python3 art/abbey_mock/ink3/table_sacristy.py move 1 8
-cmd s3sac_m2 python3 art/abbey_mock/ink3/table_sacristy.py move 9 16
-cmd s3sac_m3 python3 art/abbey_mock/ink3/table_sacristy.py move 17 24
-cmd s3sac_flow python3 art/abbey_mock/ink3/table_sacristy.py flow
+cmd shr_church python3 art/abbey_mock/ink3/bake.py church 2 && python3 art/abbey_mock/ink3/shrine.py church 2
+cmd shr_mid python3 art/abbey_mock/ink3/shrine.py mid 1.5
+cmd shr_top python3 art/abbey_mock/ink3/shrine.py top 2
+cmd shr_flow python3 art/abbey_mock/ink3/shrine.py flow
+cmd shr_move1 python3 art/abbey_mock/ink3/shrine.py move 1 8
+cmd shr_move2 python3 art/abbey_mock/ink3/shrine.py move 9 16
+cmd shr_move3 python3 art/abbey_mock/ink3/shrine.py move 17 24
+cmd shr_near_pyre python3 art/abbey_mock/ink3/shrine.py near pyre 2
+cmd shr_near_foundry python3 art/abbey_mock/ink3/shrine.py near foundry 2
+cmd shr_near_spire python3 art/abbey_mock/ink3/shrine.py near spire 2
+cmd shr_near_garden python3 art/abbey_mock/ink3/shrine.py near garden 2
+cmd shr_near_mire python3 art/abbey_mock/ink3/shrine.py near mire 2
+cmd shr_near_sky python3 art/abbey_mock/ink3/shrine.py near sky 2
+cmd shr_near_barrow python3 art/abbey_mock/ink3/shrine.py near barrow 2
+cmd shr_near_silence python3 art/abbey_mock/ink3/shrine.py near silence 2
+cmd shr_near_coast python3 art/abbey_mock/ink3/shrine.py near coast 2
+cmd shr_near_hive python3 art/abbey_mock/ink3/shrine.py near hive 2
+cmd shr_near_fleet python3 art/abbey_mock/ink3/shrine.py near fleet 2
+cmd shr_near_pits python3 art/abbey_mock/ink3/shrine.py near pits 2
+cmd shr_near_drowned python3 art/abbey_mock/ink3/shrine.py near drowned 2
+cmd shr_near_rime python3 art/abbey_mock/ink3/shrine.py near rime 2
+cmd shr_near_baths python3 art/abbey_mock/ink3/shrine.py near baths 2
+cmd shr_turn0 python3 art/abbey_mock/ink3/shrine.py turn simmering_matron best_families great_copper mire_mother stilt_hall
+cmd shr_turn1 python3 art/abbey_mock/ink3/shrine.py turn old_heron burning_lung owner powder_mill barrow_king
+cmd shr_turn2 python3 art/abbey_mock/ink3/shrine.py turn rat_king dead_cart drowned_king bell_below mother_of_brine
+cmd shr_turn3 python3 art/abbey_mock/ink3/shrine.py turn riven_jarl sleeper_under_the_hold firstbreaker leviathan_ice the_broadside
+cmd shr_turn4 python3 art/abbey_mock/ink3/shrine.py turn the_shrouds thunder_whale last_prize wind_seller anvil_titan
+cmd shr_turn5 python3 art/abbey_mock/ink3/shrine.py turn crucible storm_catcher saint_unending iron_bull confessor
+cmd shr_turn6 python3 art/abbey_mock/ink3/shrine.py turn cold_star unspoken_bear hearth_grandmother antlered_mother lady_of_the_bower
+cmd shr_turn7 python3 art/abbey_mock/ink3/shrine.py turn green_lion last_hour stilled_college great_refractor shattered_god
+cmd shr_turn8 python3 art/abbey_mock/ink3/shrine.py turn wheel_of_thrones fourfold_beast hive_queen procession cicada_under_the_road
