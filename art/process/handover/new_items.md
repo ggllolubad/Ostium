@@ -23,3 +23,11 @@
 Mended: foot round, shadow joined to it, settings on its two leaves; Long Bill's spike; Hedge Bill's edge; Gate Hook's settings a third smaller; Pavise thicker; grapnel and crank lighter and larger; relics larger in the inventory; "Witch-Finder's Bow" in two lines; Fenn's cloth: hook, monstrance, jar and ewer smaller.
 Open: 1. hand in again: monstrance on the green cloth, floor and forge, Long Bill 1:1 (`/home/claude/team/review/inbox.md`; I had not seen its last shadow in the game myself). 2. The company's things on the Smithy's leather are dark (old and new alike). 3. Gate `items` (on 7bc0533572, before the mends) FAILED on one line only seen so far: camp_test, "everybody sits on the floor", mire_drown, resting figures: the camp grounds, not these items. Order a new `look gate`.
 Not checked: Vulkan, a real card, Windows, Mac; two machines playing with the new weapons. Passed here: new_gear, bag, camp, merchant_table, table_shops, table_view, relics, relics2, abbey, abandon, callings, events, stops (after the last mends only new_gear, bag, camp).
+
+## The Vessel's paths have no passives: a proposal (2026-12-24, 20:00). Cole decides, nothing is built
+Made only of effects the game has; the size of each measured on the other callings' paths.
+| Path | Level 4 | Level 7 | Level 10 |
+|---|---|---|---|
+| Hearth (shelters the others) | Each hero beside you begins each fight with 2 Block | 2 Block more, and you hold 1 Fire | Every other hero gains 4 Block |
+| Mouth (gives courses back) | Begin each fight holding 2 stacks of one course | Your largest held course: 1 stack on the front foe | Hold 2 stacks more; +1 Focus |
+| Whole (carries all six) | Begin each fight holding 1 stack each of 2 courses | 2 courses more | 1 stack of all six, so you begin Whole; draw 1 more on the first round |

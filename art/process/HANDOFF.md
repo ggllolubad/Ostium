@@ -1,4 +1,4 @@
-# The art pass: start a new chat here (state of 2026-12-24, 19:00)
+# The art pass: start a new chat here (state of 2026-12-24, 21:00)
 
 **First: `bash art/process/team/setup_here.sh`** (clone with push access, branch `sharp-4k`). It lays out /home/claude/{ostium,push,play,team,godot} as every tool expects, and Godot, Python parts, the test copy.
 New screen of any kind: `art/process/NEW_SCREEN_GUIDE.md`. Then read this page, `art/process/GRADING.md`, and only the handover note of what you work on. Details of older days further down are for looking up.
@@ -21,11 +21,12 @@ Unfinished things of the work tree, the team's notes, reviews, small scripts and
 ## Next, in this order
 | What | Note | State |
 |---|---|---|
-| **1. Full test gate** | `gh run view <id> -R ggllolubad/Ostium --log`, grep GATE (fetch.py did not bring these logs home) | `evening` (18:55: everything but the stone table's switch and the Vessel's Block) says GATE PASSED. `night` (19:20, with both) was running: read its verdict |
-| **2. Stone table of trophies** | trophies.md, "BUILT, SWITCHED ON" | live since 19:20 on Cole's word. Left: dust in nine near views (2 minutes each), pictures on Vulkan and 21:9, the separate reviewer, gate |
-| **3. New items** | new_items.md | live; Chrism Jar 4 Block, Monstrance 6 Block (Cole, 19:05). Reviewer looks again at the Empty Monstrance (it hovered) and the Long Bill |
-| 4. Small art | | snow_house_builder's ice hole reads as an eye; last_prize's pike crosses a hand; capstan fiddler bows left-handed; the company's things are dark on the Smithy's leather; standing Billman and Prismatic in the inventory not reviewed |
-| 5. Found missing | new_items.md | the Vessel's three paths have no passives; Billman and Pursuivant have no card sounds of their own |
+| 1. Full test gate | `gh run view <id> -R ggllolubad/Ostium --log`, grep GATE | `night` (stone table and Block): GATE PASSED. `xmas` (9b3234a11, 20:23) and the last one of the evening (`xmas2`, after the shadow mends): read their verdicts |
+| 2. Stone table of trophies | trophies.md | dust done in all fifteen; seen on OpenGL and Vulkan, 1600x1000, 1280x800, 21:9: the same. Reviewer 20:30: church and in the hand B+, leaned in and near B (no shadows, pink outlines, a name over its sign): mended by `tools/art/items3d/soften.py`, NOT looked at again. Left: at spire, garden, pits the dust of the top thing is cut by the arch |
+| 3. New items | new_items.md | Long Bill passes. Monstrance and alembic hovered on Fenn's cloth, shadows ended in straight cuts (forge, floor): mended by soften.py on all 68 sheets and 226 floor things, NOT looked at again |
+| 4. Small art | | Mended: ice block (a bite out of its corner, no hole), pike, fiddler (right hand), the company's things on the Smithy's leather (`lift` in table.json). Reviewer on the standing Billman and star-gazer by the fire: B+, not A-: the Billman's neck too long and thrust forward; the star-gazer's fingers end at the staff, no thumb. "Armour" on the Smithy, "Armor" at the Forge |
+| **5. Sounds of the two new callings** | `tools/audio/callings2.py`, page https://claude.ai/artifact/Nrwt7mp6vQpdsFJUS2R74q (slug b1092dac-174c-455b-aad3-036a3ea76266) | Nine sounds, three takes each, Cole picks on the page: read his picks from its database, collection `picks` ({event, pick, note}). **Recordings only, nothing synthesized** (Cole, 20:19). He wants the weapon packages used (20:21): they lie only on his PC, C:\Ostium Audios (Historical Weapons Vol. 2, Melee Weapons, Blades, HD Lock and Mechanism, Boat Pulley): link the PC or let him attach them, then cut the takes from those. To wire in after his picks: card.play.billman, card.play.pursuivant and armor.break are asked for already; act.bill, act.hook (on `pull`), bow.span (on `span`), act.shot, hit.bolt, confess need a line in main.gd. Voices and weapon classes are registered |
+| **5b. The Vessel's passives** | new_items.md, end | proposal waiting for Cole's yes |
 | 6. Before release | | blind review of all new screens, asking FIRST: head on a neck, hands and seats carried with a shadow, things standing on something, order of depth; whole gate; both renderers; then store pictures, cover, GIF, banner, devlog, on Cole's word only. Never checked: a real graphics card, real Windows and Mac, a gamepad in hand |
 | Later, if usage allows (Cole, 16:26) | | screens still on paper, worst first: preparing the expedition; events (68 pictures would need widening); finds and level-ups outside fights; strike or upgrade a card. Mockups first |
 | Teeth and altar (another chat) | NEW_SCREEN_GUIDE.md, last part | its mockups to be redone with the 3D tools; after the stone table, both change the church |
