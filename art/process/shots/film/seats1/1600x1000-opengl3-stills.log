@@ -17,21 +17,21 @@ WARNING: All audio drivers failed, falling back to the dummy driver.
 
 WARNING: 2D MSAA is not yet supported for GLES3.
      at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:2556)
-saved drowned_lantern_barrow_boss
-saved drowned_lantern_barrow_hall
-saved drowned_lantern_barrow_mound
-saved drowned_lantern_barrow_tomb
-saved drowned_lantern_baths_boss
-saved drowned_lantern_baths_cistern
-saved drowned_lantern_baths_furnace
-saved drowned_lantern_baths_pool
-saved drowned_lantern_belfry
-saved drowned_lantern_brine_grotto
-saved drowned_lantern_coast_boss
-saved drowned_lantern_coast_cliffs
-saved drowned_lantern_coast_cove
-saved drowned_lantern_coast_light
-saved drowned_lantern_crypt_stair
-saved drowned_lantern_crypt_vault
-saved drowned_lantern_fleet_boss
-saved drowned_lantern_fleet_deck
+saved drowned_lantern_fleet_hold
+saved drowned_lantern_fleet_ice
+saved drowned_lantern_foundry_boss
+saved drowned_lantern_foundry_floor
+saved drowned_lantern_foundry_mould
+saved drowned_lantern_foundry_roof
+saved drowned_lantern_garden_boss
+saved drowned_lantern_garden_grove
+saved drowned_lantern_garden_heart
+saved drowned_lantern_garden_hedge
+saved drowned_lantern_garden_walk
+saved drowned_lantern_hive_boss
+saved drowned_lantern_hive_brood
+saved drowned_lantern_hive_comb
+saved drowned_lantern_hive_road
+saved drowned_lantern_hive_spires
+saved drowned_lantern_mire_bog
+saved drowned_lantern_mire_boss
