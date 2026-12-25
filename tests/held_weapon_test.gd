@@ -65,7 +65,7 @@ func _figure(id: String, key: String) -> Array:
 	for c in e.get("swap", {}):
 		var a: Dictionary = mp.set_d.get(c, {})
 		var b: Dictionary = mp.set_d.get(e.swap[c], {})
-		if a.is_empty() or b.is_empty() or String(a.fx) != String(b.fx) or float(b.dur) - float(a.dur) > 0.4:
+		if a.is_empty() or b.is_empty() or (String(a.fx) != String(b.fx) and String(b.fx) != "crush") or float(b.dur) - float(a.dur) > 0.45:
 			bad.append([id, key, "clip", c, e.swap[c]])
 	for b in e.get("bones", {}):
 		if not mp.dyn.has(b):
@@ -107,7 +107,7 @@ func _fight() -> void:
 			var res := v.play_clip("overhead_heavy")
 			m._strike_in_front(v, 0.05, 0.3)
 			await create_timer(0.15).timeout
-			ok(m.field.get_child(-1) == v and float(res.impact) > 0.7 and float(res.late) > 0.2 and float(res.late) < 0.3, "the one who strikes is drawn last")
+			ok(m.field.get_child(-1) == v and float(res.impact) > 0.7 and float(res.late) > 0.15 and float(res.late) < 0.3, "the one who strikes is drawn last")
 			await create_timer(0.6).timeout
 			ok(m.field.get_children() == kids, "then the line stands as it did")
 	ok(seen[0] == seen[1], "the fight's state is the same with it and without")

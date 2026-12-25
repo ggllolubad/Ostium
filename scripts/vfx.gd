@@ -219,6 +219,12 @@ static func thrown(layer: Node, from: Vector2, to: Vector2, tex: Texture2D, dur 
 	tw.tween_callback(n.queue_free)
 	await n.get_tree().create_timer(dur).timeout
 
+## A blunt weight lands: no cut, but dust knocked out of the foe and a few sparks off the iron.
+static func crush(layer: Node, pos: Vector2, col: Color, facing: float) -> void:
+	glow(layer, pos, Color(1.0, 0.85, 0.6), 0.6, 220.0, 0.12)
+	burst(layer, pos, Color(0.72, 0.64, 0.52, 0.75), {"amount": 26, "vmin": 40.0, "vmax": 190.0, "life": 0.55, "smin": 0.35, "smax": 1.0, "dir": Vector2(facing, -0.25), "spread": 75.0, "gravity": Vector2(0, 90), "damp": 160.0})
+	burst(layer, pos, Color("ffd890"), {"amount": 12, "vmin": 160.0, "vmax": 420.0, "life": 0.26, "smin": 0.04, "smax": 0.1, "dir": Vector2(facing, -0.5), "spread": 60.0, "gravity": Vector2(0, 700)})
+
 ## Glass bursting on a target.
 static func shatter(layer: Node, pos: Vector2) -> void:
 	burst(layer, pos, Color(0.85, 0.95, 0.9, 0.95), {"amount": 18, "vmin": 90.0, "vmax": 300.0, "life": 0.45, "smin": 0.06, "smax": 0.16, "gravity": Vector2(0, 700), "spread": 180.0})

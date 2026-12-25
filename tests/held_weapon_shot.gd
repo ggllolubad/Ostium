@@ -176,7 +176,10 @@ func _fights() -> void:
 		for turn in maxi(1, int(OS.get_environment("TIMES"))):   # the same blow again and again in one fight
 			print("blow ", a[2], " ", a[5])
 			var res := v.play_clip(a[5])
-			m._motion_fx(res, v, [m.unit_views[m.s.enemies[0].id]], "hit", "")
+			var foe: UiUnit = m.unit_views[m.s.enemies[0].id]
+			m._motion_fx(res, v, [foe], "hit", "")
+			if String(res.fx) in ["melee", "crush", "pierce"]:
+				create_timer(float(res.impact)).timeout.connect(foe.play_hit.bind(String(res.fx) == "crush"))   # as the fight's own events do
 			for fr in int(OS.get_environment("FRAMES")) if OS.get_environment("FRAMES") != "" else 84:
 				await process_frame
 				root.get_texture().get_image().save_jpg(out.path_join("blow_%03d.jpg" % fr), 0.93)

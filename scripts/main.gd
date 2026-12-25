@@ -3464,7 +3464,7 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 	for tv in targets:
 		if (tv as UiUnit).side != v.side:
 			on_own_side = false
-	var hostile := fx in ["melee", "pierce", "hex", "hex_all", "flask", "flask_high", "bolt", "bolt_big", "sand", "sand_big", "sand_wave", "light", "light_big", "light_wave", "wave", "quake"]
+	var hostile := fx in ["melee", "crush", "pierce", "hex", "hex_all", "flask", "flask_high", "bolt", "bolt_big", "sand", "sand_big", "sand_wave", "light", "light_big", "light_wave", "wave", "quake"]
 	if hostile and on_own_side and not targets.is_empty() and fx != "flask_ally":
 		fx = "buff"
 	elif not hostile and not on_own_side and fx in ["buff", "ward", "heal"]:
@@ -3472,7 +3472,7 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 	var col: Color = Vfx.EL.get(elem, Color("c8b8e8")) if elem != "" else UiStyle.CREAM
 	var thrown := fx.begins_with("flask") or fx.begins_with("bolt") or fx.begins_with("sand") or fx.begins_with("light") or fx == "wave"
 	var t0 := 0.0
-	if v.side == "hero" and fx in ["melee", "pierce"]:
+	if v.side == "hero" and fx in ["melee", "crush", "pierce"]:
 		_strike_in_front(v, float(res.impact) * 0.75, float(res.dur) * 0.94)
 	if thrown:
 		await get_tree().create_timer(float(res.release)).timeout
@@ -3536,6 +3536,8 @@ func _motion_impact(fx: String, v: UiUnit, targets: Array, effect: String, elem:
 					Vfx.pierce(fx_layer, to, col, v.facing)
 			"melee":
 				Vfx.slash(fx_layer, to, col, v.facing, true)
+			"crush":
+				Vfx.crush(fx_layer, to, col, v.facing)
 			"quake":
 				# a ruler's blow that lands on the whole line at once (a breach, a broadside, the axe in the floor)
 				Vfx.slash(fx_layer, to, col, v.facing, true)

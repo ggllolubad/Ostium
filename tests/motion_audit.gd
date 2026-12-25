@@ -168,7 +168,7 @@ func _audit(key: String, hero: bool, vp: Node) -> Dictionary:
 						if not at.has("skull"):
 							at["skull"] = "f%d %s" % [i, b]
 			# aim at the moment a blow lands
-			if i == impact_i and String(c.get("fx", "")) in ["melee", "pierce"] and hero:
+			if i == impact_i and String(c.get("fx", "")) in ["melee", "crush", "pierce"] and hero:
 				var body_x: float = r.pivot_now("torso", {}).x if B.has("torso") else j.canvas[0] * 0.5
 				var best := -INF
 				var tips := props.duplicate()
