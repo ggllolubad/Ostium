@@ -104,6 +104,11 @@ def lay(S, id, c, y, wide, see=True, lift=0.0, clear=True, turn=None, skip=(), f
     return put(np.concatenate([p[0].V for p in b.parts]))
 
 
+def lifted(im, k):
+    """a place far from the lamp: the thing itself a little lighter than the light there gives, its ink and brightest spots as they are (the smithy's leather, 2026-12-24)"""
+    im = im.copy(); c = im[..., :3] / 255.; im[..., :3] = ((1 - (1 - c) ** k) * 255 + .5).astype(np.uint8); return im
+
+
 def shoot(J, id, pl, px=2.2, lift=.035, seed=11, turn=None, flames=False):
     """-> picture RGBA, shadows RG, where they lie (stage px from the place's middle)"""
     ck = pl.get('cam', 'camera'); cam = tc.Cam(**J[ck]); y = pl.get('y', .808); px = pl.get('px', px)
@@ -148,6 +153,7 @@ def shoot(J, id, pl, px=2.2, lift=.035, seed=11, turn=None, flames=False):
         sh_ = lambda q, k: cv2.warpAffine(q, np.float32([[1, 0, u[0] * k * sp], [0, 1, u[1] * k * sp]]), q.shape[::-1]); d = cv2.dilate(M_, np.ones((3, 3), np.uint8)).astype(np.float32) / 255; r = r * (1 - .62 * cv2.GaussianBlur(sh_(d, 1.8), (0, 0), .8 * sp)) * (1 - .30 * cv2.GaussianBlur(sh_(d, 5.0), (0, 0), 2.6 * sp))
     # nothing at the rim of the picture, so no edge is ever seen
     h, w = r.shape; e = np.minimum(np.minimum(np.arange(w), w - 1 - np.arange(w))[None], np.minimum(np.arange(h), h - 1 - np.arange(h))[:, None]); e = np.clip(e / 9., 0, 1); r, g = 1 - (1 - r) * e, 1 - (1 - g) * e
+    if pl.get('lift'): im = lifted(im, pl['lift'])
     return im, np.dstack([n(r), n(g), n(g * 0 + 1)]), dict(({'_f': fl_} if fire else {}), o=[round(float(v), 2) for v in a - at], w=[round(im.shape[1] / px, 2), round(im.shape[0] / px, 2)], so=[round(float(w2[0] - at[0]), 2), round(float(w2[1] - at[1]), 2)], sw=[round(w / sp, 2), round(h / sp, 2)])
 
 
