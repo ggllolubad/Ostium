@@ -39,10 +39,11 @@ def draw(room, W):
             if n == os.path.basename(h): assert old in t, n + ' has changed: ' + old; t = t.replace(old, new, 1)
         open(os.path.join(W, os.path.basename(h)), 'w').write(t)
     env = dict(os.environ); env.setdefault('OMP_NUM_THREADS', '2'); lk = look(room, c); ims = {}; fire = c.get('fire', 5.0)
+    # MIDRECT is where the middle layer lies in the fight's picture; from the fire it lies elsewhere, and things were cut off along that rectangle or missing
     for name, light, fr, rays, px in (('pic', 0, fire, RAYS, PX), ('full', 1, fire, .16, .25), ('half', 1, fire * .5, .16, .25), ('none', 1, 0, .16, .25)):
         v = dict(MYCELL='.12f' if DRAFT or light else '.08f', LIGHT=light, FX=f(x), FZ=f(z)); v.update({k.upper(): (c[k] if k == 'clear' else f(c[k])) for k in ('soot', 'clear', 'clearh', 'gloss_', 'loam') if k in c}); o = f'{b}{light}'
         if not os.path.exists(o + '.bin'):
-            V = ''.join(f'#undef {k}\n#define {k} {q}\n' for k, q in v.items())
+            V = '#undef MIDRECT\n' + ''.join(f'#undef {k}\n#define {k} {q}\n' for k, q in v.items())
             open(o + '.cpp', 'w').write('#include <map>\n#include <vector>\n#include <algorithm>\n#include <cstring>\n#include <cstdlib>\n#include <cstdio>\n' + s + '\n' + V + f'\n#ifdef SKY_ID\n#define SKYNO SKY_ID\n#else\n#define SKYNO -7\n#endif\n#include "camp.h"\n#include "eng.h"\n')
             subprocess.run(['g++', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-w', '-I', W, '-I', CH, '-I', S3, '-o', o + '.bin', o + '.cpp'], check=True)
         e = dict(env, RK3_GRID=os.path.join(W, f'grid{light}'), FIRE=str(fr)); e.update({'FLY': str(c['fly'])} if 'fly' in c else {}); r = subprocess.run([o + '.bin', o, str(rays), '01', *map(str, CROP)], check=True, env=e, capture_output=True, text=True)

@@ -27,6 +27,6 @@
  "sky_choir": {"at": [0.5, 5.65], "fire": 4.5, "fall": 0.7, "floor": 1, "heads": [["sky_things.h", "(.16f * ns(p * 27.f) + .10f * ns(p * 70.f))", "(.26f * ns(p * 2.6f) + .05f * ns(p * 60.f))"], ["sky_things.h", "gv = mix3(hex(0x3e2a10), hex(0xa07c38)", "gv = mix3(hex(0x7a5218), hex(0xe0b454)"], ["sky_things.h", ".78f * worn), gr, gone)", ".50f * worn), gr, gone)"]]},
  "mire_bog": {"at": [2.4, 5.5], "fire": 4.8, "night": 0.5, "fall": 0.75},
  "mire_hut": {"at": [0.9, 5.5], "fire": 4.5, "fall": 0.7},
- "garden_grove": {"at": [-0.6, 6.2], "fire": 4.5, "night": 0.45, "fall": 0.75, "floor": 1, "loam": 0.8, "add": [[".012f * ns(V(x * 24, 3, z * 24))", "0.f"], ["voro(V(p.x * 7.f, 1, p.z * 7.f))", "voro(V(p.x * 13.f + .5f * ns(p * 9.f), 1, p.z * 19.f + .5f * ns(p * 8.f)))"], ["s.ln = .40f * ss(.12f, .03f", "s.ln = .20f * ss(.10f, .03f"]]},
+ "garden_grove": {"at": [-0.6, 6.2], "fire": 4.5, "night": 0.45, "fall": 0.75, "floor": 1, "loam": 0.8, "add": [[".012f * ns(V(x * 24, 3, z * 24))", "0.f"], ["voro(V(p.x * 7.f, 1, p.z * 7.f))", "voro(V(p.x * 13.f + .5f * ns(p * 9.f), 1, p.z * 19.f + .5f * ns(p * 8.f)))"], ["s.ln = .40f * ss(.12f, .03f", "s.ln = .20f * ss(.10f, .03f"], ["bracket(q - V(.34f, .30f, -.16f)", "bracket(q - V(.50f, .24f, -.13f)"], ["cone(q, A[i] + V(.12f, .02f, .03f)", "cone(q, A[i] + V(.12f, i == 2 ? -.015f : .02f, i == 2 ? -.045f : .03f)"]]},
  "garden_walk": {"at": [0.7, 5.65], "fire": 4.5, "night": 0.36, "fall": 0.75}
 }
