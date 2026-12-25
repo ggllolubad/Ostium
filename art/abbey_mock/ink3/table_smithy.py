@@ -396,7 +396,7 @@ def hild(S, down=1.0):
     lift = A((0, .34, .20)) * (1 - down) ** 1.5; n0 = len(S.obj)
     def arm(q, fwd, left, seed, **k):
         j0 = len(S.meshes); w = fk.hand(S, (q[0], q[1] + lift[2]), fwd, left, TOP + .006 + lift[1], SK, 1.20, bony=1.15, fat=1.12, res=.0021, **k); s = 1 if left else -1
-        j1 = len(S.meshes); el = (AX + s * .52, 1.16 + lift[1] * .8, q[1] + .38 + lift[2] * .8); out = fk.forearm(S, w, el, (AX + s * .30, 1.50, 5.18), SK, (.0305, .046, .050, .062)); hand_shade.wrist(S, j0, j1, w, el, (q[0], q[1] + lift[2]), TOP + .006 + lift[1], fwd, 1.20, 1.12, (.0305, .046)); fk.strap(S, out) if not left else None; fk.scars(S, out, .26 if not left else .10, seed)
+        j1 = len(S.meshes); el = (AX + s * .52, 1.16 + lift[1] * .8, q[1] + .38 + lift[2] * .8); out = fk.forearm(S, w, el, (AX + s * .30, 1.50, 5.18), SK, (.0305, .046, .050, .062)); hand_shade.wrist(S, j0, j1, w, el, (q[0], q[1] + lift[2]), TOP + .006 + lift[1], fwd, 1.20, 1.12, (.0305, .046)); fk.strap(S, out, (.125, .175, .225)) if not left else None; fk.scars(S, out, .26 if not left else .10, seed)
     # her right (our left) on the corner of the hide, her left (our right) between the anvil and her till: her weight on both, and she looks at what you have brought
     z = P(tuple(LAY['hands'][0]))[0][1]; arm((B0 - .104, z), (-.10, -1), False, 5, curl=.30, spread=1.1, grime=1.35, burn=(.016, .0345, .046))      # whole on the bench, thumb and all
     arm(P(tuple(LAY['hands'][1]))[0] + A((.032, 0)), (.10, -1), True, 6, curl=.55, spread=.9, grime=1.35)
