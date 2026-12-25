@@ -404,16 +404,22 @@ def near_tag(w, i):
     return (c - tw / 2, y, tw, TAG[1])
 
 
+def tie(cam, id, c, y, m, t):
+    """where a tag's cord is tied: a stout place of the thing itself, near the tag's head, never the bare cloth beside it"""
+    s = cam.stage(pts_of(cam, id, c, y, m)); g = 6.0; lo = s.min(0) - 12; n = np.ceil((s.max(0) - lo) / g).astype(int) + 4; H = np.zeros((n[1], n[0]), np.uint8); q = ((s - lo) / g).astype(int); H[q[:, 1], q[:, 0]] = 1; H = cv2.morphologyEx(H, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)); D_ = cv2.distanceTransform(H, cv2.DIST_L2, 3)
+    yy, xx = np.mgrid[0:H.shape[0], 0:H.shape[1]]; X, Y = lo[0] + (xx + .5) * g, lo[1] + (yy + .5) * g; k = np.hypot(X - (t[0] + 62), Y - (t[1] - 70)) - 16 * np.minimum(D_, 3) + 1e6 * (D_ < min(1.9, D_.max())) + 1e3 * (Y > t[1] - 18); j = np.unravel_index(np.argmin(k), k.shape); return (float(X[j]), float(Y[j]), .035)
+
+
 def neighbours(w): cam = tc.Cam(**NCAM); return [o for o in tiles() if o not in ('sealed', w) and (lambda s: s[:, 0].max() > -380 and s[:, 0].min() < 1980 and s[:, 1].max() > -110 and s[:, 1].min() < 1110)(cam.stage(A([(p[0], low(w), NZ + p[1]) for p in near_hole(w, o)])))]
 def near_things(S, w, i, thing=True, tag=True):
     import table_shop as ts
     kit, shoot = models(); R = {}
     for o in [w] + neighbours(w):
-        id, c, y, m, box_ = near_lie(w, i, o); R[o] = box_; n = len(S.obj)
+        id, c, y, m, box_ = near_lie(w, i, o); c = A(c); R[o] = box_; n = len(S.obj)
         if thing: shoot.lay(S, id, c, y, m, skip=list(shoot.parts(id)[1].nofit)); S.stains.append((c[0], y, c[2], m * .34, .72, '#120404')); S.own = getattr(S, 'own', []) + list(range(n, len(S.obj))); print('  near', w, o, id, round(m, 3), [round(float(v)) for v in box_], flush=True)
         if o != w or not tag: continue
         n = len(S.obj)
-        b = kit.B(); L = low(w); C = S.cam; T = type('T', (), dict(table=C, top=L, P=staticmethod(lambda *q, y=None: tk.lay(C, q, L if y is None else y)))); t = near_tag(w, i); ts.tag(b, T, *t, (box_[0] + box_[2] * .42, box_[1] + box_[3] * .74, .03), i + 3, .010, nail=False); ts.put_in(S, b); S.own = getattr(S, 'own', []) + list(range(n, len(S.obj)))
+        b = kit.B(); L = low(w); C = S.cam; T = type('T', (), dict(table=C, top=L, P=staticmethod(lambda *q, y=None: tk.lay(C, q, L if y is None else y)))); t = near_tag(w, i); ts.tag(b, T, *t, tie(C, id, c, y, m, t), i + 3, .010, nail=False); ts.put_in(S, b); S.own = getattr(S, 'own', []) + list(range(n, len(S.obj)))
     return R
 
 
@@ -438,7 +444,7 @@ def near_files(w, sc=2.0, spp=1.0):
         T = near_scene(w); R = near_things(T, w, i); X = shot(T, sc, win, spp); M.append(own_mask(T, sc)); del T; info['boxes'].append([round(float(v), 1) for v in R[w]])
         for q in [w] + nb: Q['t:' + rulers_of(q)[i]] = (piece(E, X, Z[q], sc, own=M[i], cloth=S.clothm), i)
     add_all(P, Q, M); T = near_scene(w); [near_things(T, w, i, thing=False) for i in range(3)]; X = shot(T, sc, win, spp); tags = own_mask(T, sc); del T      # the tags alone, for when a thing is in the hand
-    for i in range(3): t = near_tag(w, i); b = info['boxes'][i]; P.add('g:' + rulers_of(w)[i], piece(E, X, poly_mask([(t[0] - 14, t[1] - 4), (t[0] + t[2] + 16, t[1] - 4), (t[0] + t[2] + 16, t[1] + t[3] + 18), (t[0] - 14, t[1] + t[3] + 18)], win, sc, E.shape) | poly_mask([(b[0], b[1] + b[3] * .5), (t[0] + 60, b[1] + b[3] * .5), (t[0] + 60, t[1] + 6), (t[0] - 6, t[1] + 6)], win, sc, E.shape), sc, own=tags, cloth=S.clothm))
+    for i in range(3): t = near_tag(w, i); k = tie(cam, *(lambda q: (q[0], A(q[1]), q[2], q[3]))(near_lie(w, i)), t); P.add('g:' + rulers_of(w)[i], piece(E, X, poly_mask([(t[0] - 14, t[1] - 4), (t[0] + t[2] + 16, t[1] - 4), (t[0] + t[2] + 16, t[1] + t[3] + 18), (t[0] - 14, t[1] + t[3] + 18)], win, sc, E.shape) | poly_mask([(k[0] - 16, k[1] - 14), (k[0] + 16, k[1] - 14), (max(t[0] + 40, k[0] + 16), t[1] + 6), (min(t[0] - 6, k[0] - 16), t[1] + 6)], win, sc, E.shape), sc, own=tags, cloth=S.clothm))
     L = shot(near_scene(w, False, True), sc, win, spp); f = lambda a: cv2.resize(cv2.GaussianBlur(a.astype(np.float32) + 3, (0, 0), 14 * sc), (300, 156), interpolation=cv2.INTER_AREA); r = np.clip(f(L) / f(E), 0, 2.5); Image.fromarray((r / 2.5 * 255 + .5).astype(np.uint8)).save(os.path.join(OUT, 'near_%s_lit.png' % w), optimize=True)
     C_ = near_scene(w, True, False); C = shot(C_, sc, win, spp); candles(P, E, C, C_, {q: cam.stage(A((near_candle(w, q)[0], TOP + .12, NZ + near_candle(w, q)[1]))) for q in [w] + nb}, win, sc, 150)
     P.write('near_' + w, **info)
