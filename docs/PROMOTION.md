@@ -74,7 +74,7 @@ Over the next three days, check Analytics → "Incoming visits from other sites"
 ### Layout
 - **Description text stays centred.** Cole's choice: it echoes the centred titles on the description pictures and fills the page more evenly. Don't suggest left-aligning it.
 - **Body text is at itch's largest size.** The theme font is the only remaining lever if it needs to read bigger (Crimson Text has short lowercase letters, so it looks smaller than most fonts at the same size).
-- **Headings** are itch's centred H2s, one per section, in this order: Combat: lay out the order; Nine callings, six courses; Paths and card unlocks; Five kinds of descent; Stress, injuries and death carry over; The abbey between descents; Fifteen worlds in five acts; Co-op for up to four; Browser demo and playtest; then the Discord line as a normal paragraph (it was set as a heading by mistake and showed as the biggest text on the page), the controls table and the platform line.
+- **Headings** are itch's centred H2s, one per section, in this order: Combat: lay out the order; Nine callings, six courses; Paths and card unlocks; Five kinds of descent; Camps, merchants and spoils; Stress, injuries and death carry over; The abbey between descents; Fifteen worlds in five acts; Co-op for up to four; Browser demo and playtest; then the Discord line as a normal paragraph (it was set as a heading by mistake and showed as the biggest text on the page), the controls table and the platform line.
 - **The screenshot column is hidden by the page layout**, so every picture goes in the description, one under each section.
 - **The game embed is 1280 x 800.** 960 x 600 made the game too hard to read, and shrinking it did not bring the screenshot column back.
 - **The README mirrors the description.** When the description changes, make the same change in `README.md` (commit with `[skip ci]` and `Patch-Note: none`).
@@ -90,7 +90,7 @@ The page opens with the pitch, then the demo line, then the rating ask, before a
 - Shots come from `tests/shot.gd` (Xvfb, `--rendering-driver opengl3 --resolution 1600x1000`, `NOLESSONS=1`). Useful modes and settings: `combat` with `ENC=<encounter index>` (bosses: 57 Drowned King, 87 Anvil Titan, 208 Shattered God), `map2` with `REVEAL=1` (the whole descent map), `scr` with `SCR=event EVENT=<id> WORLD=<world>` (set WORLD to the event's own world, or the subtitle names the wrong one), `spoils`, `prepare`, `garth`, `paths`.
 - The card fan for Paths and card unlocks shows six path cards with their level-4 rider line, all with different-looking art (two near-identical arts were swapped out), under "PATHS CLAIM THE DECK · <count> CARDS TO UNLOCK".
 - The Stress, injuries and death picture is the Infirmarium's treatment table with a staged hurt company (a stressed hero with injuries, a Shattered one), so the prices and treatments show.
-- Current set (2026-12-12): Combat (or the Drowned King boss shot), Paths card fan, commission screen under Five kinds of descent, Infirmarium under Stress, abbey yard under The abbey, the full descent map under Fifteen worlds. Spoils belongs near the Paths section if used; it read as misplaced under the callings list.
+- Current set (2026-12-24, made for the big update, copies in `docs/media`): the Drowned King fight under Combat, the nine callings in line, six path cards, the commission sheet and the Drowned Kingdom's map under Five kinds, camp / merchant / gear / spoils under Camps, the Infirmarium's table, the yard and the stone table of trophies under The abbey, four worlds' fights, the crypt under Browser demo.
 
 ### Embed background (behind "Run game")
 - Set in Edit theme → Embed BG. Without it the demo is a dark box with one red button, and only 4 of 52 visitors pressed it (2026-12-10).
@@ -100,7 +100,8 @@ The page opens with the pitch, then the demo line, then the rating ask, before a
 - The cover is "The Hand" (`art/cover/paint`, brief in the project doc `art-cover-brief.md`), 630 x 500.
 - **It is an animated GIF, at most 3 MB** (itch's limit). itch shows it still in lists and plays it on hover, so the **first frame must equal the still cover** and **motion must start within the first two frames**, so a quick hover reads as animation.
 - Current animation (3.4 s loop, 15 fps): the left hand lifts its card at once and the card burns away the way the game burns a played card, with sparks; a new card is drawn up into the hand; the King's eyes rise to the viewer, glow pale blue-white, drift in a small circle, his brow knots and his lids narrow a little, then he looks back down at the cards; the right hand breathes (2.5 px, 0.7°); embers drift on a seamless loop. The fan glow is held still: a moving or flickering glow repaints half the frame and breaks the 3 MB limit.
-- **Redrawn 2026-12-23, not on itch until Cole says so:** the King from the front as he is in the game now, the Bulwark's gauntlets, new cards ("Hauled to Judgement" is the card being played: a king pulled off his throne). Finished files: `art/cover/hand2/final`. The one before it is still in `art/cover/the_hand` (scripts `art/cover/paint/c_the_hand.js`, `art/cover/anim`).
+- **How the hands hold the cards (Cole, 2026-12-24):** one thumb in front, the four fingers behind the cards. When the left card burns away, its four fingers show; the right hand only ever shows its thumb.
+- **Redrawn 2026-12-23, goes on itch with the big update:** the King from the front as he is in the game now, the Bulwark's gauntlets, new cards ("Hauled to Judgement" is the card being played: a king pulled off his throne). Finished files: `art/cover/hand2/final`. The one before it is still in `art/cover/the_hand` (scripts `art/cover/paint/c_the_hand.js`, `art/cover/anim`).
 - Build it with `art/cover/hand2` (which card is where: `layout.json`). Run all of it again when the card frame, the card pictures or the figures change:
   ```
   python3 art/cover/hand2/cards.py  <cards> [--game <imported project>] [--ws <checkout of cardart-workspace, until its pictures are in the game>]
@@ -112,7 +113,7 @@ The page opens with the pitch, then the demo line, then the rating ask, before a
   `anim.py` takes as many colours as fit under 3 MB. If that is not enough: fewer embers, a shorter idle tail, then a lower frame rate.
 
 ### Banner
-The card vortex around the abbey door, 1280 wide for the page's column: `art/cover/hand2/banner.py` (2026-12-23: over the game's own yard and church, all nine callings, four rulers behind the roofs; waiting for Cole). The one before it: `art/cover/vortex_banner`. `tools/banner.py` makes the README's banner from the yard.
+The card vortex around the abbey door, 1280 wide for the page's column: `art/cover/hand2/banner.py` (2026-12-23: over the game's own yard and church, all nine callings, four rulers behind the roofs). **Gold is the one for the itch page** (Cole, 2026-12-24); `PALETTE=night` makes the blue and violet one. The one before it: `art/cover/vortex_banner`. `tools/banner.py` makes the README's banner from the yard.
 
 ### Tags and discovery
 - Most visits come from itch's own tag pages (Newest and New & Popular), not outside sites.

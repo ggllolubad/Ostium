@@ -19,74 +19,87 @@
 
 **A free dark fantasy roguelike deckbuilder for one to four players.** Lead a company of two to four heroes through fifteen worlds, see every enemy move before you act, and plan your cards around it. Wounds, stress and the dead come home with you.
 
-**[Play the demo in your browser](https://lemoncarton.itch.io/ostium)**: the crypt tutorial and a Hunt for the Drowned King. The full game is a free download for Windows and Mac, with all fifteen worlds, nine callings and co-op.
+**[Play the demo in your browser](https://lemoncarton.itch.io/ostium)**: the crypt tutorial and a Hunt for the Drowned King. The full game is a free download for Windows and Mac, with all fifteen worlds, nine callings, over 1,000 cards and co-op.
 
 **Played it?** [Rate Ostium on itch.io](https://lemoncarton.itch.io/ostium) and leave a comment, or tell us on the [Discord](https://discord.gg/xHvkPQNhpN) what worked and what didn't. Every rating helps other players find the game, and every note goes into the next build.
 
-Fifteen worlds wait behind the doors of the Abbey of the Threshold: a cathedral kingdom at the bottom of the sea where the bells still ring for the drowned, a forge inside a thunderhead, a heaven torn open by a war of gods. Each one is crowded with things that are no longer human, or never were.
+Fifteen worlds wait behind the doors of the Abbey of the Threshold. There's a cathedral kingdom at the bottom of the sea where the bells still ring for the drowned, a forge inside a thunderhead, and a heaven torn open by a war of gods. Each one is crowded with things that are no longer human, or never were.
 
-Ostium is a turn-based roguelike of planned fights and lasting wounds. Take two to four heroes through a door, and in every fight the foes' moves are laid out before you act: what each will do, how hard, and to whom. You set your cards into that plan and watch it play out sequentially. Whatever the worlds do to your heroes comes home with them, to an abbey that can mend most of it, for a price. Kill a world's ruler, carry its Tooth home, and the next door opens.
+Take your company through a door, and in every fight the foes' moves are laid out before you act. You see what each will do, how hard, and to whom. Kill a world's ruler, carry its Tooth home, and the next door opens.
 
-<p align="center"><img src="docs/media/screenshot_1_combat.jpg" alt="Combat: the company faces the foes, with the Ordo laid out above" width="100%"></p>
+## Combat: lay out the order
 
-## Combat: every enemy move is shown first
+<p align="center"><img src="docs/media/screenshot_1_combat.jpg" alt="Combat with the Drowned King, the order of battle along the top" width="100%"></p>
 
-The foes write their part at the end of the **Ordo**, the round's order of battle. The Anchor Brute means to swing at your front rank. The Weeping Nun means to heal whichever foe you hurt worst. Your cards play first, in the order you lay them: cut down the Nun before her tears land, swap your wounded Duelist back a rank and put the Bulwark where the anchor will fall, have the Oracle Delay the Bell-Ringer's toll to next round. Then play the Ordo and watch it resolve, blow by blow.
+The foes write their part at the end of the **Ordo**, the round's order of battle. The Anchor Brute means to swing at your front rank. The Weeping Nun means to heal whichever foe you hurt worst. Your cards play first, in the order you lay them. Cut down the Nun before her tears land, swap your wounded Duelist back a rank and put the Bulwark where the anchor will fall. Then play the Ordo and watch it resolve, blow by blow.
+
+Every foe's weaknesses, resistances and immunities stay in sight under its health, so you can plan the whole attack at a glance.
 
 ## Nine callings, six courses
 
-Lay two different courses (Fire, Frost, Lightning, Water, Toxin or Void) on one target and they meet in a **Conjunction**. Fire and Toxin Combust; Frost and Water Freeze a foe out of its next action. There are fifteen pairings, and nine callings to work them:
+<p align="center"><img src="docs/media/screenshot_7_callings.jpg" alt="The nine callings" width="100%"></p>
+
+Lay two different courses (Fire, Frost, Lightning, Water, Toxin or Void) on one target and they meet in a **Conjunction**. Fire and Toxin Combust. Frost and Water Freeze a foe out of its next action. There are fifteen pairings, and nine callings to work them.
 
 - **The Bulwark** carries a church door for a shield and stands wherever the blow is going.
 - **The Duelist** builds Momentum by acting twice in a row, then spends it on a Finisher.
-- **The Alchemist** throws Stable Fire and Water for anyone's Volatile to set off.
 - **The Elementalist** lays one course on a foe and strikes another across it.
-- **The Hexweaver** lays Hex that blunts every blow and hands the company's ailments to the foes.
+- **The Alchemist** throws Stable Fire and Water for anyone's Volatile to set off.
 - **The Oracle** reads the foes' intents and Delays the one that would have broken you.
+- **The Hexweaver** lays Hex that blunts every blow and hands the company's ailments to the foes.
+- **The Pursuivant (new)** spans a heavy crossbow, looses bolts that Pierce into the foe behind, and makes foes Confess their resistances away.
+- **The Billman (new)** reaches past the front rank with his bill, hooks foes out of place and breaks their Block.
 - **The Vessel** lets the company's courses settle on its skin, then gives them back where they hurt most.
-- **The Pursuivant** spans a heavy crossbow, looses bolts that Pierce into the foe behind, and makes foes Confess their resistances away.
-- **The Billman** reaches past the front rank with his bill, hooks foes out of place and breaks their Block.
 
-Over 900 cards belong to the callings, and each calling splits into three paths. Three callings are open from the start; the rest are earned by deeds in your descents.
+Three callings are open from the start. The rest are earned by deeds in your descents.
 
 ## Paths and card unlocks
 
-At level 4 a hero's path claims the deck: its cards are upgraded every descent and each gains a rider, a line of its own. Play a deck that matches its path to earn one of 27 masteries at level 10, or cross paths for one of 54 hybrid passives. 506 reward cards start locked and are earned by deeds in your descents; the Ledger shows what each one asks.
+Each calling splits into three paths, and each path has its own look. At level 4 a hero's path claims the deck. Its cards are upgraded every descent, and each gains a line of its own. Play a deck that matches its path to earn one of 27 masteries at level 10, or cross paths for one of 54 hybrid passives.
 
-<p align="center"><img src="docs/media/screenshot_4_spoils.jpg" alt="Spoils after a fight: choosing new cards for a hero" width="100%"></p>
+There are 1,057 cards, and 506 of them start locked. You earn them by deeds in your descents, and Brother Lucan keeps every card you've found in the Album. Add 107 relics and 27 weapons, which your heroes hold in their hands once you equip them.
 
 ## Five kinds of descent
 
-Take a commission from the Prior's board, pack bread and candles, and go down. Only a Hunt opens doors; the other shapes are where you find what a Hunt needs.
+<p align="center"><img src="docs/media/screenshot_5_prepare.jpg" alt="Choosing a commission and company" width="100%"></p>
 
-- **The Hunt**: thirteen layers to a ruler's seat. Its Tooth is the only key to the next door.
-- **The Long Road**: twenty layers of pilgrim road to a sealed reliquary. Few camps, many strangers, and the bread and candles run short long before the end.
-- **The Purge**: ten layers in which nearly every room is a fight, ending in a gauntlet.
-- **The Delve**: the world's underside, with no light but what you carry. Only the next room shows, and every step burns a candle.
-- **The Escort**: a pilgrim shelters behind your rearmost hero for ten layers, and every wound that hero takes costs the pilgrim heart.
+Take a commission from the Prior, pack bread and candles, and go down. Only a Hunt opens doors. The other four are where you find what a Hunt needs.
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/media/screenshot_5_prepare.jpg" alt="Preparing a descent: commission, company and supplies"></td>
-    <td width="50%"><img src="docs/media/screenshot_6_map.jpg" alt="The descent map, drawn in ink"></td>
-  </tr>
-</table>
+- **The Hunt:** thirteen layers to a ruler's seat. Its Tooth is the only key to the next door.
+- **The Long Road:** twenty layers of pilgrim road to a sealed reliquary, with few camps and many strangers.
+- **The Purge:** ten layers in which nearly every room is a fight, ending in a gauntlet.
+- **The Delve:** the world's underside, with no light but what you carry. Only the next room shows.
+- **The Escort:** a pilgrim shelters behind your rearmost hero for ten layers, and that hero's wounds cost the pilgrim heart.
+
+Win with fight still left in the company, and you can press on into a second descent for a bigger reward.
+
+<p align="center"><img src="docs/media/screenshot_6_map.jpg" alt="A descent map" width="100%"></p>
+
+## Camps, merchants and spoils
+
+<p align="center"><img src="docs/media/screenshot_4_spoils.jpg" alt="Camp, merchant, gear and spoils" width="100%"></p>
+
+You do things in the place you're standing. The company camps round a fire with everything they need laid out on a blanket, and each hero's gear lies on their own cloth. When a fight ends, the spoils are on the floor of the room you won it in. In every world you'll meet the same shrouded merchant, with a door on his back and his wares on the table in front of you.
 
 ## Stress, injuries and death carry over
 
-Stress carries over between fights and between descents. At 100 stress a hero's resolve is tested: steady heroes find a virtue, and the rest let the world in, as an affliction in their deck. At no health a hero stands at **Death's Door**, where each further hit spends **Grit** until one more fells them, and reaching the Door at all leaves an injury that lasts until treated. The fallen come home **Shattered** and sit out two descents unless they are mended. Go hungry, and every hero takes stress; let the candles run out, and you walk in the dark, where the foes grow stronger.
-
-Every hero came to the abbey for a reason, with a rule of its own. Vengeance hits harder, but each descent starts with them already strained; a debtor earns ostia every time they come home.
+Stress carries over between fights and between descents. At 100 stress a hero's resolve is tested. Steady heroes find a virtue, and the rest let the world in as an affliction in their deck. At no health a hero stands at **Death's Door**, where each further hit spends **Grit** until one more fells them. The fallen come home **Shattered** and sit out two descents unless they are mended.
 
 ## The abbey between descents
 
-Between descents, the keepers put the company back together. Sister Wenna sets bones and eases stress with vinegar and smoke. Mother Hild tempers gear and sets runes over coal from the Storm Foundry, which never goes out. Spend the order's ostia on the abbey itself, from more beds in the Guesthouse to an altar that lets the company carry another relic.
+<p align="center"><img src="docs/media/screenshot_2_garth.jpg" alt="The abbey yard" width="100%"></p>
 
-<p align="center"><img src="docs/media/screenshot_2_garth.jpg" alt="The abbey courtyard, home between descents" width="100%"></p>
+Eight keepers put the company back together, each at a table of their own. Sister Wenna sets bones and eases stress with vinegar and smoke. Mother Hild tempers gear and sets runes over coal from the Storm Foundry, which never goes out. Sister Ide names the veiled relics you bring back.
+
+Every ruler you slay leaves something behind, and it goes on the stone table in the church, with a place for all 45.
+
+<p align="center"><img src="docs/media/screenshot_8_trophies.jpg" alt="The stone table of what the rulers left" width="100%"></p>
 
 ## Fifteen worlds in five acts
 
-From The Waters Below to The Hollow Heaven, each world leads to the next, and close to 300 foes live between them: brimstone miners who stopped breathing long ago, a war fleet frozen mid-battle with its crews still at their posts, astronomers who tried to stop time and mostly succeeded. When the last door is open, the story comes back to the abbey, and to what waits behind its own high altar.
+<p align="center"><img src="docs/media/screenshot_9_worlds.jpg" alt="Four of the fifteen worlds" width="100%"></p>
+
+From The Waters Below to The Hollow Heaven, 290 foes live between them. There are brimstone miners who stopped breathing long ago, a war fleet frozen mid-battle with its crews still at their posts, and astronomers who tried to stop time and mostly succeeded.
 
 ## Co-op for up to four
 
@@ -94,11 +107,11 @@ Up to four players can share one company. Open your abbey's gate, and friends wa
 
 ## Browser demo and playtest
 
-The browser demo on itch.io is the crypt tutorial and one Hunt in the first world, the Drowned Kingdom. Its progress is kept in your browser; the download starts its own save.
+<p align="center"><img src="docs/media/screenshot_3_crypt.jpg" alt="The crypt beneath the church" width="100%"></p>
 
-Ostium is in active playtesting and changes often. Install it with the [itch app](https://itch.io/app), and it updates itself whenever a new build is out. Your saves are kept outside the game folder, so updates never touch them. New players can learn combat in the crypt beneath the church, and each keeper explains their room the first time you step inside.
+The browser demo is the crypt tutorial and one Hunt in the first world, the Drowned Kingdom. Its progress is kept in your browser, and the download starts its own save. New to deckbuilders? Choose to play with tips, and short ones point at what to click as you go.
 
-<p align="center"><img src="docs/media/screenshot_3_crypt.jpg" alt="The crypt beneath the church, where new players learn combat" width="100%"></p>
+Ostium is in active playtesting and changes often. Install it with the [itch app](https://itch.io/app) and it updates itself whenever a new build is out. Your saves are kept outside the game folder, so updates never touch them.
 
 ## Download
 

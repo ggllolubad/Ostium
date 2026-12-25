@@ -1,5 +1,6 @@
 """The itch page's banner: the card vortex round the abbey door, painted anew over the abbey as it is now (2026-12-23).
-    python3 art/cover/hand2/banner.py <cards dir from cards.py> <out dir>
+    python3 art/cover/hand2/banner.py <cards dir from cards.py> <out dir>            # gold, the one for the itch page (Cole, 2026-12-24)
+    PALETTE=night python3 art/cover/hand2/banner.py <cards> <out>                   # the blue and violet one
 Built like the place is, back to front: the night sky and the whirl; the rulers, giants in it, standing up behind the roofs; the abbey's yard with its
 church (assets/art/hub/ring, the game's own panorama), the great door open and blazing; the nine callings on the grass either side of the path, each in a
 key of its own motions; the deck pouring out of the door and round the church. Light: the door's gold on everything that faces it, the sky's blue behind."""
@@ -9,7 +10,12 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "../../..")); sys.path[:0] = [os.path.join(HERE, "../paint"), HERE]
 import pose as PO
 from scene import blur
-W, H = 3000, 1000; Z = 1.13; Y0 = 78; CX = 1500; DOOR = (1512, 742); HUB = os.path.join(ROOT, "assets/art/hub/ring/yard"); SKY = (118, 150, 255); GOLD = (255, 214, 140); SIZES = [(1280, 427), (2560, 853), (1920, 640), (960, 320)]
+W, H = 3000, 1000; Z = 1.13; Y0 = 78; CX = 1500; DOOR = (1512, 742); HUB = os.path.join(ROOT, "assets/art/hub/ring/yard");  GOLD = (255, 214, 140); 
+PAL = {  # the storm: ramp from its heart outward, the bands of cloud, their dark and bright ink, stars; the light it throws from behind; what the rulers sink into; how it stains the abbey
+    "gold": dict(ramp=[[255, 236, 190], [236, 190, 112], [170, 122, 66], [98, 68, 40], [48, 33, 21], [20, 13, 9]], bands=[(255, 238, 200), (240, 196, 122), (190, 136, 74), (140, 98, 56), (92, 64, 40)], ink=(20, 11, 6, 150), lit=(255, 232, 184, 120), stars=((255, 232, 190), 200), sky=(255, 208, 138), haze=(104, 74, 44), stain=(1.2, 0.95, 0.66), wash=0.72, night=(30, 19, 10)),
+    "night": dict(ramp=[[120, 196, 255], [58, 92, 214], [70, 42, 160], [34, 20, 86], [10, 9, 34], [6, 6, 22]], bands=[(176, 226, 255), (96, 168, 255), (120, 84, 226), (150, 64, 196), (58, 38, 130)], ink=(8, 8, 26, 150), lit=(190, 220, 255, 120), stars=((226, 238, 255), 520), sky=(118, 150, 255), haze=(46, 52, 128), stain=(1.0, 0.98, 1.06), wash=0.0, night=(10, 12, 40)),
+}[os.environ.get("PALETTE", "gold")]; SKY = PAL["sky"]
+SIZES = [(1280, 427), (2560, 853), (1920, 640), (960, 320)]
 
 
 def yard():
@@ -76,18 +82,18 @@ def screen(b, add): a = np.asarray(b)[..., :3].astype(np.float32); return Image.
 
 def whirl():
     """The storm: bands of cloud and light wound round the door, inked like the rest."""
-    R = np.random.default_rng(12); yy, xx = np.mgrid[0:H // 4, 0:W // 4].astype(np.float32) * 4; d = np.hypot((xx - CX) / 1700, (yy - 420) / 760); ramp = np.array([[120, 196, 255], [58, 92, 214], [70, 42, 160], [34, 20, 86], [10, 9, 34], [6, 6, 22]], np.float32); t = np.clip(d * 4.2, 0, 4.999); i = t.astype(int); f = (t - i)[..., None]
-    im = Image.fromarray((ramp[i] * (1 - f) + ramp[np.minimum(i + 1, 5)] * f).astype(np.uint8)).resize((W, H), Image.BICUBIC).convert("RGBA"); cols = [(176, 226, 255), (96, 168, 255), (120, 84, 226), (150, 64, 196), (58, 38, 130)]
+    R = np.random.default_rng(12); yy, xx = np.mgrid[0:H // 4, 0:W // 4].astype(np.float32) * 4; d = np.hypot((xx - CX) / 1700, (yy - 420) / 760); ramp = np.array(PAL['ramp'], np.float32); t = np.clip(d * 4.2, 0, 4.999); i = t.astype(int); f = (t - i)[..., None]
+    im = Image.fromarray((ramp[i] * (1 - f) + ramp[np.minimum(i + 1, 5)] * f).astype(np.uint8)).resize((W, H), Image.BICUBIC).convert("RGBA"); cols = PAL['bands']
     soft = Image.new("RGBA", (W, H)); hard = Image.new("RGBA", (W, H)); ds, dh = ImageDraw.Draw(soft), ImageDraw.Draw(hard)
     def arc(r, a0, l, n=36): return [(CX + math.cos(a0 + l * j / n) * r * (1 - 0.16 * j / n) * 2.05, 430 + math.sin(a0 + l * j / n) * r * (1 - 0.16 * j / n) * 0.94) for j in range(n + 1)]
     for _ in range(330):
         r = 150 + R.random() ** 0.8 * 760; p = arc(r, R.random() * 6.283, 0.35 + R.random()); k = min(0.999, r / 900); c = np.array(cols[min(4, int(k * 5 + R.uniform(-0.8, 0.8)))] if k > 0.05 else cols[0]); dark = R.random() < 0.42; c = c * 0.28 if dark else c * R.uniform(0.7, 1.1); w0 = R.uniform(5, 34) * (0.4 + k)
         for j in range(len(p) - 1): ds.line([p[j], p[j + 1]], fill=tuple(int(min(255, max(0, v))) for v in c) + (int(R.uniform(100, 190)),), width=max(1, int(w0 * math.sin(math.pi * (j + 0.7) / len(p)))))
     for _ in range(210):
-        p = arc(170 + R.random() * 740, R.random() * 6.283, 0.12 + R.random() * 0.4, 18); q = R.random(); c = (8, 8, 26, 150) if q < 0.6 else (190, 220, 255, 120)
+        p = arc(170 + R.random() * 740, R.random() * 6.283, 0.12 + R.random() * 0.4, 18); q = R.random(); c = PAL['ink'] if q < 0.6 else PAL['lit']
         for j in range(len(p) - 1): dh.line([p[j], p[j + 1]], fill=c, width=max(1, int(4 * math.sin(math.pi * (j + 0.7) / len(p)))))
     im.alpha_composite(soft.filter(ImageFilter.GaussianBlur(3.2))); im.alpha_composite(hard.filter(ImageFilter.GaussianBlur(0.7))); d = ImageDraw.Draw(im, "RGBA")
-    for _ in range(520): x, y, r = R.uniform(0, W), R.uniform(0, 640), R.choice([0.8, 1.2, 1.8], p=[0.6, 0.3, 0.1]); d.ellipse([x - r, y - r, x + r, y + r], fill=(226, 238, 255, int(R.uniform(60, 220))))
+    for _ in range(PAL['stars'][1]): x, y, r = R.uniform(0, W), R.uniform(0, 640), R.choice([0.8, 1.2, 1.8], p=[0.6, 0.3, 0.1]); d.ellipse([x - r, y - r, x + r, y + r], fill=PAL['stars'][0] + (int(R.uniform(60, 220)),))
     return im
 
 RULERS = [("barrow_king", "sweep", 1, 0.6, (330, 770), 760, True), ("shattered_god", "shatter", 1, 0.5, (850, 690), 660, True), ("anvil_titan", "full_blow", 1, 0.9, (2110, 860), 900, False), ("drowned_king", None, 0, 1, (2850, 800), 960, False)]
@@ -104,11 +110,11 @@ def main(cards, out):
     os.makedirs(out, exist_ok=True); C = lambda k: os.path.join(cards, k + ".png"); base = whirl(); y, bl = yard(); yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     # the rulers, in the storm behind the roofs: they sink into it toward their feet
     for key, clip, i, amp, at, h, flip in RULERS:
-        f, g = figure(key, clip, i, amp, h, flip); a = np.asarray(f).copy(); r = np.arange(f.height) + at[1] - g[1]; a[..., 3] = (a[..., 3] * np.clip((620 - r) / 190, 0, 1)[:, None]).astype(np.uint8); lay(base, Image.fromarray(a), g, at, 0.95, (46, 52, 128), 0.3, 0.5, 0.7, 5, floor=False)
+        f, g = figure(key, clip, i, amp, h, flip); a = np.asarray(f).copy(); r = np.arange(f.height) + at[1] - g[1]; a[..., 3] = (a[..., 3] * np.clip((620 - r) / 190, 0, 1)[:, None]).astype(np.uint8); lay(base, Image.fromarray(a), g, at, 0.95, PAL['haze'], 0.3, 0.5, 0.7, 5, floor=False)
     for c, x, q, h, r in FAR[5:]: card(base, C(c), (x, q), h, r, smear=h * 0.8, dim=0.8, glow=0.25)
     # the abbey in front of them: all that is not open sky. Between the buildings its own sky and clouds give way to the storm above the wall
     a = np.asarray(y).astype(np.float32); m = np.asarray(bl).astype(np.float32) / 255; wall = 560 + 10 * np.sin(xx / 90); dark = np.clip((yy - wall + 26) / 52, 0, 1); lum = a.mean(2); own = np.maximum(m, dark); own = np.asarray(Image.fromarray((own * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))).astype(np.float32) / 255
-    d = np.hypot((xx - DOOR[0]) / 900, (yy - DOOR[1]) / 420); k = 0.62 + 0.6 * np.exp(-d ** 1.5); a = a * k[..., None] * np.array([1.0, 0.98, 1.06]) + np.array([10, 12, 40]) * (1 - np.clip(k, 0, 1))[..., None]; o = Image.fromarray(np.dstack([np.clip(a, 0, 255), own * 255]).astype(np.uint8)); base.alpha_composite(o)
+    d = np.hypot((xx - DOOR[0]) / 900, (yy - DOOR[1]) / 420); k = 0.62 + 0.6 * np.exp(-d ** 1.5); a = (a * (1 - PAL['wash']) + lum[..., None] * PAL['wash']) * np.array(PAL['stain']) * k[..., None] + np.array(PAL['night']) * (1 - np.clip(k, 0, 1))[..., None]; o = Image.fromarray(np.dstack([np.clip(a, 0, 255), own * 255]).astype(np.uint8)); base.alpha_composite(o)
     # the great door: open on a light with no source
     L = Image.new("L", (W, H)); dr = ImageDraw.Draw(L); hw = 40; dr.polygon([(DOOR[0] - hw, 802), (DOOR[0] - hw, 712), (DOOR[0] - hw * 0.8, 688), (DOOR[0] - hw * 0.4, 668), (DOOR[0], 654), (DOOR[0] + hw * 0.4, 668), (DOOR[0] + hw * 0.8, 688), (DOOR[0] + hw, 712), (DOOR[0] + hw, 802)], fill=255); g = np.zeros((H, W, 3), np.float32)
     for r, c, q in [(1.5, (255, 246, 222), 1.0), (16, (255, 214, 130), 0.9), (60, (255, 176, 80), 1.5), (190, (240, 140, 60), 2.6)]: g += np.asarray(blur(L, r)).astype(np.float32)[..., None] / 255 * np.array(c, np.float32) * q
@@ -121,7 +127,7 @@ def main(cards, out):
     for c, x, q, h, r in NEAR: card(base, C(c), (x, q), h, r, smear=h * 0.6, glow=0.7)
     d = Image.new("RGBA", (W, H)); dr = ImageDraw.Draw(d)
     for _ in range(230):
-        t, r = R.uniform(0, 6.283), R.uniform(80, 1500); x, q = DOOR[0] + math.cos(t) * r * 1.5, DOOR[1] - 120 + math.sin(t) * r * 0.55; u = np.array([-math.sin(t) * 1.5, math.cos(t) * 0.55]); u /= np.hypot(*u); l = R.uniform(8, 30); abs(x - DOOR[0]) < 90 and 620 < q < 830 or dr.line([(x, q), (x - u[0] * l, q - u[1] * l)], fill=((255, 210, 130) if R.random() < 0.7 else (200, 226, 255)) + (int(R.uniform(110, 220)),), width=int(R.integers(2, 5)))
+        t, r = R.uniform(0, 6.283), R.uniform(80, 1500); x, q = DOOR[0] + math.cos(t) * r * 1.5, DOOR[1] - 120 + math.sin(t) * r * 0.55; u = np.array([-math.sin(t) * 1.5, math.cos(t) * 0.55]); u /= np.hypot(*u); l = R.uniform(8, 30); abs(x - DOOR[0]) < 90 and 620 < q < 830 or dr.line([(x, q), (x - u[0] * l, q - u[1] * l)], fill=((255, 210, 130) if R.random() < 0.7 else PAL['stars'][0]) + (int(R.uniform(110, 220)),), width=int(R.integers(2, 5)))
     base.alpha_composite(d.filter(ImageFilter.GaussianBlur(0.8)))
     for key, clip, i, amp, at, h, flip in HEROES: f, g = figure(key, clip, i, amp, h, flip); lay(base, f, g, at, 1.0, w=3, blue=0.42)
     for c, x, q, h, r in FLUNG: card(base, C(c), (x, q), h, r, dof=7, dim=0.8)
