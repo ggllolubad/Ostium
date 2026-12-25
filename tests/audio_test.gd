@@ -35,6 +35,14 @@ func _initialize() -> void:
 		ok(A.resolve("hit." + wc).get("id", "") == "hit." + wc, "hit.%s has its own sound" % wc)
 	ok(A.weapon_of("bulwark") == "blunt" and A.weapon_of("duelist") == "pierce", "heroes strike with their weapon class")
 	ok(A.weapon_of("duelist__no_such_sub") == "pierce", "a subclass rig falls back to its calling's weapon")
+	# the two later callings have the same set of sounds as the first seven, and their weapons' own on top (2026-12-25)
+	for c in ["alchemist", "bulwark", "duelist", "elementalist", "hexweaver", "oracle", "vessel", "billman", "pursuivant"]:
+		ok(A.resolve("card.play." + c).get("id", "") == "card.play." + c and A.hero_voices.has(c) and A.weapons.has(c), "%s has a card sound, a voice and a weapon" % c)
+	for id in ["act.bill", "act.hook", "act.bolt", "hit.bill", "hit.bolt", "armor.break", "status.spanned", "confess"]:
+		ok(A.resolve(id).get("id", "") == id, "%s has its own sound" % id)
+	for c in ["billman", "pursuivant"]:
+		var set_d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/motions/hero_%s.json" % c))
+		ok(load("res://scripts/main.gd").CLIP_SOUNDS[c].keys().all(func(k): return set_d.has(k)), "%s: every motion with its own sound exists" % c)
 	ok(A.weapon_of("crab") == "claw" and A.weapon_of("magma_hound") == "bite", "creatures strike with claws and jaws")
 	ok(Data.ENEMIES.keys().all(func(k): return A.weapons.has(k)), "every creature has a weapon class")
 	ok(A.resolve("no.such.event").is_empty(), "unknown id is silent")
@@ -118,6 +126,25 @@ func _initialize() -> void:
 	ok(ids.any(func(i): return i.begins_with("act.") or i.begins_with("cast")), "actions have wind-up sounds")
 	ok(ids.any(func(i): return i.begins_with("hit.") or i.begins_with("block") or i.begins_with("status.") or i.begins_with("stress")), "effects land with sounds")
 	ok(not ids.has("hit.physical"), "physical hits name the striker's weapon class")
+	# the Billman's bill and the Pursuivant's crossbow are heard in place of a sword and a rapier
+	m.party = ["billman", "pursuivant"]
+	m._start_encounter(0)
+	await wait(3)
+	for r in [["billman", "bm_thrust", ["act.bill", "hit.bill"]], ["pursuivant", "pv_quarrel", ["act.bolt", "hit.bolt"]]]:
+		var h: Dictionary = m.s.heroes.filter(func(x): return x.key == r[0])[0]
+		var foe: Dictionary = m.s.enemies[0]
+		h.st.spanned = 1
+		foe.merge({"hp": 900, "max_hp": 900, "block": 0, "dodge": 0}, true)
+		h.hand.append(r[1])
+		var a := {"hero": h.id, "card": r[1], "source": "hand", "hand_index": h.hand.size() - 1, "target": foe.id, "x": 0, "cost": 1}
+		m.s.energy = 9
+		m.s.events = []
+		A.history.clear()
+		Combat.commit_cards(m.s, [a])
+		Combat.resolve_player_action(m.s, a)
+		await m._play_events()
+		var got: Array = A.history.map(func(x): return String(x.id))
+		ok(got.has("card." + r[1]) and (r[2] as Array).all(func(i): return got.has(i)), "%s plays %s (%s)" % [r[1], r[2], got])
 	Engine.time_scale = 1.0
 	print("audio_test: %d failure(s)" % fails)
 	quit(1 if fails > 0 else 0)

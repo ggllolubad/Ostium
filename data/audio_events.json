@@ -24089,9 +24089,11 @@
   },
   "card.play.pursuivant": {
    "bus": "SFX",
-   "desc": "a pursuivant card resolves (calling signature)",
+   "desc": "A Pursuivant card: laid down as a windlass clicks over and the lock of a crossbow catches.",
    "tier": 2,
-   "files": [],
+   "files": [
+    "card/play/pursuivant/pursuivant_01.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -24099,13 +24101,17 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "draft",
+   "recipe_hash": "6ecdfb75a0"
   },
   "card.play.billman": {
    "bus": "SFX",
-   "desc": "a billman card resolves (calling signature)",
+   "desc": "A Billman card: laid down with the butt of a long bill knocked on boards, and a breath of its steel.",
    "tier": 2,
-   "files": [],
+   "files": [
+    "card/play/billman/billman_01.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -24113,7 +24119,9 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "draft",
+   "recipe_hash": "0e5d3d92d9"
   },
   "card.du_misericorde": {
    "bus": "SFX",
@@ -30974,6 +30982,156 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "amb.drowned"
+  },
+  "act.bill": {
+   "bus": "SFX",
+   "tier": 2,
+   "desc": "The bill brought round: a long, heavy pass of a pole through air, with leather or a little steel in it.",
+   "files": [
+    "act/bill/bill_01.wav"
+   ],
+   "status": "draft",
+   "recipe_hash": "18b286c2c0",
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "act.swing"
+  },
+  "act.hook": {
+   "bus": "SFX",
+   "tier": 2,
+   "desc": "The hook of the bill catching and hauling: a bite of metal, then a drag.",
+   "files": [
+    "act/hook/hook_01.wav"
+   ],
+   "status": "draft",
+   "recipe_hash": "ab8f442d22",
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "act.grab"
+  },
+  "hit.bill": {
+   "bus": "SFX",
+   "tier": 1,
+   "desc": "A heavy polearm blade landing: a chop with weight behind it and a short ring.",
+   "files": [
+    "hit/bill/bill_01.wav"
+   ],
+   "status": "draft",
+   "recipe_hash": "6bb8939e7f",
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "hit.blade"
+  },
+  "armor.break": {
+   "bus": "SFX",
+   "tier": 2,
+   "desc": "Armor torn loose: a strap gives, metal scrapes or drops.",
+   "files": [
+    "armor/break/break_01.wav"
+   ],
+   "status": "draft",
+   "recipe_hash": "4f6f40be3b",
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03
+  },
+  "status.spanned": {
+   "bus": "SFX",
+   "tier": 2,
+   "desc": "A crossbow spanned: the windlass or lever, a creak of the prod, and the string dropping into the nut.",
+   "files": [
+    "status/spanned/spanned_01.wav"
+   ],
+   "status": "draft",
+   "recipe_hash": "3b1232a3bf",
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "status.buff"
+  },
+  "act.bolt": {
+   "bus": "SFX",
+   "tier": 2,
+   "desc": "A heavy crossbow let off: the nut turns, the string slams home, the bolt is gone.",
+   "files": [
+    "act/bolt/bolt_01.wav"
+   ],
+   "status": "draft",
+   "recipe_hash": "c6fbdda932",
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "act.thrust"
+  },
+  "hit.bolt": {
+   "bus": "SFX",
+   "tier": 1,
+   "desc": "A crossbow bolt striking home: a hard, deep thock, and the shaft shivering.",
+   "files": [
+    "hit/bolt/bolt_01.wav"
+   ],
+   "status": "draft",
+   "recipe_hash": "8f2a7f5277",
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "hit.pierce"
+  },
+  "confess": {
+   "bus": "SFX",
+   "tier": 2,
+   "desc": "A confession taken down: a murmur, a pen, a page, the seal.",
+   "files": [
+    "confess/confess_01.wav"
+   ],
+   "status": "draft",
+   "recipe_hash": "b5a2725ab7",
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03
   }
  },
  "hero_voices": {

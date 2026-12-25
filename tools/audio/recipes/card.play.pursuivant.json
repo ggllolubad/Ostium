@@ -1,0 +1,511 @@
+{
+ "event": "card.play.pursuivant",
+ "bus": "sfx",
+ "variants": 3,
+ "seed": 1205,
+ "lufs": -19,
+ "note": "A Pursuivant card: laid down as a windlass clicks over and the lock of a crossbow catches.",
+ "takes": [
+  "Three teeth of the windlass, then the catch",
+  "One solid catch of the lock",
+  "The string touched with a thumb"
+ ],
+ "layers": [
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav",
+   "region": [
+    0,
+    0.17
+   ],
+   "start": 0,
+   "gain_db": -3,
+   "pitch": [
+    -2,
+    -1.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.05,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2023-GameAudioBundle1of14/344 Audio - Nuts And Bolts/Ratchet Clicking, Spin Once To Slow, Spin Twice To Slow, Spin Intermittent.wav",
+   "region": [
+    8.221,
+    8.323
+   ],
+   "start": 0.08,
+   "gain_db": -7,
+   "pitch": [
+    -5,
+    -4.99
+   ],
+   "chain": [
+    {
+     "fx": "width",
+     "amount": 0.5
+    },
+    {
+     "fx": "hpf",
+     "hz": 220
+    },
+    {
+     "fx": "hpf",
+     "hz": 220
+    },
+    {
+     "fx": "lpf",
+     "hz": 4200
+    },
+    {
+     "fx": "lpf",
+     "hz": 4200
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.012,
+     "decay": 0.06,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2023-GameAudioBundle1of14/344 Audio - Nuts And Bolts/Ratchet Clicking, Spin Once To Slow, Spin Twice To Slow, Spin Intermittent.wav",
+   "region": [
+    8.559,
+    8.661
+   ],
+   "start": 0.135,
+   "gain_db": -6,
+   "pitch": [
+    -4,
+    -3.99
+   ],
+   "chain": [
+    {
+     "fx": "width",
+     "amount": 0.5
+    },
+    {
+     "fx": "hpf",
+     "hz": 220
+    },
+    {
+     "fx": "hpf",
+     "hz": 220
+    },
+    {
+     "fx": "lpf",
+     "hz": 4200
+    },
+    {
+     "fx": "lpf",
+     "hz": 4200
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.012,
+     "decay": 0.06,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2023-GameAudioBundle1of14/344 Audio - Nuts And Bolts/Ratchet Clicking, Spin Once To Slow, Spin Twice To Slow, Spin Intermittent.wav",
+   "region": [
+    8.943,
+    9.045
+   ],
+   "start": 0.19,
+   "gain_db": -5,
+   "pitch": [
+    -3,
+    -2.99
+   ],
+   "chain": [
+    {
+     "fx": "width",
+     "amount": 0.5
+    },
+    {
+     "fx": "hpf",
+     "hz": 220
+    },
+    {
+     "fx": "hpf",
+     "hz": 220
+    },
+    {
+     "fx": "lpf",
+     "hz": 4200
+    },
+    {
+     "fx": "lpf",
+     "hz": 4200
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.012,
+     "decay": 0.06,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHLtch_Click Deep Mechanism Latch Button Nearfield Thunk 02_ESM_HDLM.wav",
+   "region": [
+    0,
+    0.2
+   ],
+   "start": 0.25,
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -2.99
+   ],
+   "chain": [
+    {
+     "fx": "width",
+     "amount": 0.5
+    },
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.03,
+     "decay": 0.16,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav",
+   "region": [
+    0,
+    0.17
+   ],
+   "start": 0,
+   "gain_db": -3,
+   "pitch": [
+    -2,
+    -1.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.05,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    1
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHLtch_Click Deep Mechanism Latch Button Nearfield Thunk 02_ESM_HDLM.wav",
+   "region": [
+    0,
+    0.2
+   ],
+   "start": 0.08,
+   "gain_db": 2,
+   "pitch": [
+    -5,
+    -4.99
+   ],
+   "chain": [
+    {
+     "fx": "width",
+     "amount": 0.5
+    },
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.03,
+     "decay": 0.16,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    1
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "region": [
+    3.45,
+    3.75
+   ],
+   "start": 0.085,
+   "gain_db": -5,
+   "pitch": [
+    -7,
+    -6.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.02,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    1
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav",
+   "region": [
+    0,
+    0.17
+   ],
+   "start": 0,
+   "gain_db": -3,
+   "pitch": [
+    -2,
+    -1.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.05,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    2
+   ]
+  },
+  {
+   "src": "Sonniss.com - GDC - Game Audio Bundle 3of5/RDGSFX009 - Twisted Zither/ZITHER String Plucks 10 CNTCT.wav",
+   "region": [
+    0.02,
+    0.6
+   ],
+   "start": 0.08,
+   "gain_db": 0,
+   "pitch": [
+    5,
+    5.01
+   ],
+   "chain": [
+    {
+     "fx": "width",
+     "amount": 0.5
+    },
+    {
+     "fx": "hpf",
+     "hz": 120
+    },
+    {
+     "fx": "hpf",
+     "hz": 120
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.06,
+     "decay": 0.32,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    2
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2023-GameAudioBundle1of14/344 Audio - Nuts And Bolts/Ratchet Clicking, Spin Once To Slow, Spin Twice To Slow, Spin Intermittent.wav",
+   "region": [
+    9.331,
+    9.433
+   ],
+   "start": 0.08,
+   "gain_db": -9,
+   "pitch": [
+    -4,
+    -3.99
+   ],
+   "chain": [
+    {
+     "fx": "width",
+     "amount": 0.5
+    },
+    {
+     "fx": "hpf",
+     "hz": 220
+    },
+    {
+     "fx": "hpf",
+     "hz": 220
+    },
+    {
+     "fx": "lpf",
+     "hz": 4200
+    },
+    {
+     "fx": "lpf",
+     "hz": 4200
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.012,
+     "decay": 0.06,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    2
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 6,
+   "release": 80
+  }
+ ],
+ "tail": 0.15,
+ "max_len": 0.42,
+ "fade_out": 0.06,
+ "by": "callings2"
+}

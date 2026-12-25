@@ -111,12 +111,15 @@ def build():
                   ("bite", "jaws and fangs: a crunching bite"), ("lash", "whip, chain or tentacle: a snapping lash")]:
         E["hit." + wc] = ev("SFX", "physical hit by %s (the striker's weapon class; heavy hits play lower and louder)" % d, 1,
                             fallback="hit.physical")
+    E["hit.bill"] = ev("SFX", "the Billman's bill landing: a heavy polearm chop", 1, fallback="hit.blade")
+    E["hit.bolt"] = ev("SFX", "the Pursuivant's crossbow bolt striking home", 1, fallback="hit.pierce")
     E["hit.blocked"] = ev("SFX", "damage fully absorbed by Block", 1)
     E["hit.zero"] = ev("SFX", "attack that deals nothing (dull thud)", 2)
     for el in ELEMENTS:
         E["hit." + el] = ev("SFX", "%s damage landing" % el, 1)
     E["block.gain"] = ev("SFX", "gaining Block (shield raised, chain/leather)", 1)
     E["armor.gain"] = ev("SFX", "gaining Armor plating", 2)
+    E["armor.break"] = ev("SFX", "a foe loses Armor (a strap snaps, a plate scrapes loose)", 2)
     E["ward.gain"] = ev("SFX", "gaining Ward (holy/arcane hum)", 1)
     E["ward.negate"] = ev("SFX", "Ward negating course stacks", 2)
     E["dodge"] = ev("SFX", "a dodge (whoosh past)", 2)
@@ -155,6 +158,8 @@ def build():
         E["status." + s] = ev("SFX", "%s applied" % s.capitalize(), 3, fallback="status.buff")
     for s in debuffs:
         E["status." + s] = ev("SFX", "%s applied" % s.capitalize(), 3, fallback="status.debuff")
+    E["status.spanned"] = ev("SFX", "the Pursuivant's crossbow Spanned (windlass, string into the nut)", 2, fallback="status.buff")
+    E["confess"] = ev("SFX", "a foe Confesses to a course", 2)
     E["affliction"] = ev("SFX", "a hero breaks under stress (affliction)", 1, max_poly=1)
     E["virtue"] = ev("SFX", "a hero rises to a virtue", 1, max_poly=1)
 
@@ -163,6 +168,9 @@ def build():
     for k in ATTACK_KINDS:
         E["act." + k] = ev("SFX", "%s motion (whoosh/wind-up)" % k, 2)
     E["act.block"] = ev("SFX", "raising a shield", 2)
+    E["act.bill"] = ev("SFX", "the Billman's long bill thrust or brought round (main.gd CLIP_SOUNDS)", 2, fallback="act.swing")
+    E["act.hook"] = ev("SFX", "the Billman's hook catching a foe and hauling", 2, fallback="act.grab")
+    E["act.bolt"] = ev("SFX", "the Pursuivant's crossbow let off", 2, fallback="act.thrust")
     for el in ELEMENTS:
         E["cast." + el] = ev("SFX", "casting a %s spell (charge-up)" % el, 1)
     E["cast"] = ev("SFX", "casting (no course)", 1)

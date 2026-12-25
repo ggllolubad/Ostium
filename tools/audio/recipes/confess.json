@@ -1,0 +1,364 @@
+{
+ "event": "confess",
+ "bus": "sfx",
+ "variants": 3,
+ "seed": 1209,
+ "lufs": -21,
+ "note": "A confession taken down: a murmur, a pen, a page, the seal.",
+ "takes": [
+  "Taken down: a murmur, the pen, the seal set",
+  "Pen and paper only: written, the leaf turned",
+  "Whispered close to the ear"
+ ],
+ "layers": [
+  {
+   "src": "asset:voice/hero_male/cast/cast_01.wav",
+   "region": [
+    0,
+    0.7
+   ],
+   "start": 0,
+   "gain_db": -4,
+   "pitch": [
+    -3,
+    -2.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "lpf",
+     "hz": 3200
+    },
+    {
+     "fx": "lpf",
+     "hz": 3200
+    },
+    {
+     "fx": "env",
+     "attack": 0.04,
+     "hold": 0.4,
+     "decay": 0.25,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2023-GameAudioBundle1of14/344 Audio - Ultimate Chess SFX/Writing With Pencil 04.wav",
+   "region": [
+    2.22,
+    2.68
+   ],
+   "start": 0.3,
+   "gain_db": -6,
+   "pitch": [
+    -2,
+    -1.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 500
+    },
+    {
+     "fx": "hpf",
+     "hz": 500
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.4,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHLtch_Click Deep Mechanism Latch Button Nearfield Thunk 02_ESM_HDLM.wav",
+   "region": [
+    0,
+    0.2
+   ],
+   "start": 0.84,
+   "gain_db": 0,
+   "pitch": [
+    -8,
+    -7.99
+   ],
+   "chain": [
+    {
+     "fx": "width",
+     "amount": 0.5
+    },
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.03,
+     "decay": 0.16,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2023-GameAudioBundle1of14/344 Audio - Ultimate Chess SFX/Writing With Pencil 04.wav",
+   "region": [
+    1.34,
+    1.54
+   ],
+   "start": 0,
+   "gain_db": -2,
+   "pitch": [
+    -2,
+    -1.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.15,
+     "decay": 0.06,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    1
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2023-GameAudioBundle1of14/344 Audio - Ultimate Chess SFX/Writing With Pencil 04.wav",
+   "region": [
+    2.22,
+    2.68
+   ],
+   "start": 0.2,
+   "gain_db": -1,
+   "pitch": [
+    -2,
+    -1.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.4,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    1
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Antique Books/PAPRMisc_Antique Books Slow Page Turns 6_344 Audio_Antiques - Books.wav",
+   "region": [
+    4.8,
+    5.3
+   ],
+   "start": 0.62,
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    -0.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 250
+    },
+    {
+     "fx": "hpf",
+     "hz": 250
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.03,
+     "hold": 0.2,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    1
+   ]
+  },
+  {
+   "src": "asset:voice/hero_male/cast/cast_04.wav",
+   "region": [
+    0,
+    0.8
+   ],
+   "start": 0,
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    -0.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 600
+    },
+    {
+     "fx": "hpf",
+     "hz": 600
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.05,
+     "hold": 0.4,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    2
+   ]
+  },
+  {
+   "src": "asset:voice/hero_male/cast/cast_01.wav",
+   "region": [
+    0,
+    0.7
+   ],
+   "start": 0.12,
+   "gain_db": -7,
+   "pitch": [
+    1,
+    1.01
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 700
+    },
+    {
+     "fx": "hpf",
+     "hz": 700
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.08,
+     "hold": 0.3,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    2
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 6,
+   "release": 80
+  }
+ ],
+ "tail": 0.15,
+ "max_len": 1.1,
+ "fade_out": 0.06,
+ "by": "callings2"
+}

@@ -1,0 +1,458 @@
+{
+ "event": "act.bolt",
+ "bus": "sfx",
+ "variants": 3,
+ "seed": 1207,
+ "lufs": -18,
+ "note": "A heavy crossbow let off: the nut turns, the string slams home, the bolt is gone.",
+ "takes": [
+  "Heavy: a hard clack, a deep string, the bolt gone",
+  "Lighter: a tighter string, a quick hiss of air",
+  "Mostly wood and rope: the tension let go at once"
+ ],
+ "layers": [
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHLtch_Click Deep Mechanism Latch Button Nearfield Thunk 02_ESM_HDLM.wav",
+   "region": [
+    0,
+    0.2
+   ],
+   "start": 0,
+   "gain_db": -2,
+   "pitch": [
+    -2,
+    -1.99
+   ],
+   "chain": [
+    {
+     "fx": "width",
+     "amount": 0.5
+    },
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.03,
+     "decay": 0.16,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "region": [
+    4.35,
+    4.6499999999999995
+   ],
+   "start": 0.002,
+   "gain_db": -4,
+   "pitch": [
+    -4,
+    -3.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "lpf",
+     "hz": 5500
+    },
+    {
+     "fx": "lpf",
+     "hz": 5500
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.02,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com - GDC - Game Audio Bundle 3of5/RDGSFX009 - Twisted Zither/ZITHER String Plucks 10 CNTCT.wav",
+   "region": [
+    0.02,
+    0.7
+   ],
+   "start": 0.004,
+   "gain_db": 0,
+   "pitch": [
+    0,
+    0.01
+   ],
+   "chain": [
+    {
+     "fx": "width",
+     "amount": 0.5
+    },
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "lpf",
+     "hz": 2600
+    },
+    {
+     "fx": "lpf",
+     "hz": 2600
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.07,
+     "decay": 0.34,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com - GDC - Game Audio Bundle 4of5/Soundopolis - Gore Toolkit HD/Whoosh_Swing_Fishing Pole_Full_Fienup_CLASSIC_001.wav",
+   "region": [
+    0.75,
+    0.97
+   ],
+   "start": 0.03,
+   "gain_db": -8,
+   "pitch": [
+    -4,
+    -3.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 6500
+    },
+    {
+     "fx": "lpf",
+     "hz": 6500
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.08,
+     "decay": 0.18,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2023-GameAudioBundle1of14/344 Audio - Ultimate Chess SFX/Closing Latches 4.wav",
+   "region": [
+    0.295,
+    0.45
+   ],
+   "start": 0,
+   "gain_db": -3,
+   "pitch": [
+    -2,
+    -1.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 250
+    },
+    {
+     "fx": "hpf",
+     "hz": 250
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.02,
+     "decay": 0.07,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    1
+   ]
+  },
+  {
+   "src": "Sonniss.com - GDC - Game Audio Bundle 3of5/RDGSFX009 - Twisted Zither/ZITHER String Plucks 10 CNTCT.wav",
+   "region": [
+    0.02,
+    0.6
+   ],
+   "start": 0.004,
+   "gain_db": 0,
+   "pitch": [
+    8,
+    8.01
+   ],
+   "chain": [
+    {
+     "fx": "width",
+     "amount": 0.5
+    },
+    {
+     "fx": "hpf",
+     "hz": 120
+    },
+    {
+     "fx": "hpf",
+     "hz": 120
+    },
+    {
+     "fx": "lpf",
+     "hz": 3800
+    },
+    {
+     "fx": "lpf",
+     "hz": 3800
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.05,
+     "decay": 0.24,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    1
+   ]
+  },
+  {
+   "src": "Sonniss.com - GDC - Game Audio Bundle 2of5/Eiravaein Works - Vaeyan II/FencingFoil,swoosh,roomambience,lively,quick,aggressive.M.wav",
+   "region": [
+    0.05,
+    0.4
+   ],
+   "start": 0.01,
+   "gain_db": -6,
+   "pitch": [
+    -1,
+    -0.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 6500
+    },
+    {
+     "fx": "lpf",
+     "hz": 6500
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.08,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    1
+   ]
+  },
+  {
+   "src": "Sonniss.com - GDC - Game Audio Bundle 4of5/Secret Source - 001 Boat Pulley/BOAT_042-PU011_Fast_Pulley_Tension_Release_w_Wood_Creaks_Series.wav",
+   "region": [
+    0.82,
+    1.3
+   ],
+   "start": 0,
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -2.99
+   ],
+   "chain": [
+    {
+     "fx": "width",
+     "amount": 0.5
+    },
+    {
+     "fx": "hpf",
+     "hz": 110
+    },
+    {
+     "fx": "hpf",
+     "hz": 110
+    },
+    {
+     "fx": "lpf",
+     "hz": 5500
+    },
+    {
+     "fx": "lpf",
+     "hz": 5500
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.12,
+     "decay": 0.25,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    2
+   ]
+  },
+  {
+   "src": "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "region": [
+    0.63,
+    0.9299999999999999
+   ],
+   "start": 0,
+   "gain_db": -3,
+   "pitch": [
+    -7,
+    -6.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.02,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    2
+   ]
+  },
+  {
+   "src": "Sonniss.com - GDC - Game Audio Bundle 4of5/Soundopolis - Gore Toolkit HD/Whoosh_Swing_Fishing Pole_Full_Fienup_CLASSIC_001.wav",
+   "region": [
+    0.03,
+    0.24
+   ],
+   "start": 0.04,
+   "gain_db": -7,
+   "pitch": [
+    -5,
+    -4.99
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 6500
+    },
+    {
+     "fx": "lpf",
+     "hz": 6500
+    },
+    {
+     "fx": "env",
+     "attack": 0.0,
+     "hold": 0.08,
+     "decay": 0.16,
+     "curve": 1.5
+    }
+   ],
+   "only": [
+    2
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 6,
+   "release": 80
+  }
+ ],
+ "tail": 0.15,
+ "max_len": 0.5,
+ "fade_out": 0.06,
+ "by": "callings2"
+}

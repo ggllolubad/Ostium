@@ -211,3 +211,21 @@ no idle.
 | `voice.human_female.attack` | A woman foe lashing out: the hard front of an angry yell, a grown woman's shout, no held scream. |
 | `voice.vermin.idle` | Vermin waiting: a tiny squeak and quick dry sniffs, twitchy and small. |
 | `voice.hero_male.cast` | A man casting (the Elementalist): two syllables of a man's voice murmured backwards, low and quick; an incantation, not an effort. |
+
+## 11. The Billman and the Pursuivant (2026-12-25)
+
+Their signature card sounds, their weapons in place of a sword's and a rapier's, and the events only they had silent. Cut from the bundles in
+`C:\Ostium Audio Files` by `callings2.py`. Voices stay the men's shared set.
+
+| Event | Sound |
+|---|---|
+| `card.play.billman` | A Billman card: laid down with the butt of a long bill knocked on boards, and a breath of its steel. |
+| `act.bill` | The bill brought round: a long, heavy pass of a pole through air, with leather or a little steel in it. |
+| `act.hook` | The hook of the bill catching and hauling: a bite of metal, then a drag. |
+| `hit.bill` | A heavy polearm blade landing: a chop with weight behind it and a short ring. |
+| `armor.break` | Armor torn loose: a strap gives, metal scrapes or drops. |
+| `card.play.pursuivant` | A Pursuivant card: laid down as a windlass clicks over and the lock of a crossbow catches. |
+| `status.spanned` | A crossbow spanned: the windlass or lever, a creak of the prod, and the string dropping into the nut. |
+| `act.bolt` | A heavy crossbow let off: the nut turns, the string slams home, the bolt is gone. |
+| `hit.bolt` | A crossbow bolt striking home: a hard, deep thock, and the shaft shivering. |
+| `confess` | A confession taken down: a murmur, a pen, a page, the seal. |

@@ -3270,14 +3270,24 @@ func _event_sound(ev: Dictionary, v: UiUnit) -> void:
 		"status":
 			Sfx.play(String(ev.get("sfx", "")), at)
 
+## A motion with a sound of its own: the wind-up it plays instead of the generic one, and what its blow sounds like
+## when it lands. The Billman's long bill and the Pursuivant's crossbow; his thrown and spoken cards keep the generic ones.
+const CLIP_SOUNDS := {
+	"billman": {"thrust": ["act.bill", "bill"], "hew": ["act.bill", "bill"], "hook": ["act.hook", "bill"]},
+	"pursuivant": {"shoot": ["act.bolt", "bolt"], "heavy_shot": ["act.bolt", "bolt"], "span": ["act", ""]},   # winding a crossbow is no spell: status.spanned is its sound
+}
+
 ## The acting unit's wind-up: the card's own sound (falling back to its calling's), the motion, a cast, a foe's voice.
-func _act_sound(ev: Dictionary, v: UiUnit, kind: String, effect: String, elem: String) -> void:
+func _act_sound(ev: Dictionary, v: UiUnit, kind: String, effect: String, elem: String, clip := "") -> void:
 	_sfx_elem = elem
 	var actor := Combat.find(s, ev.get("unit", -1))
 	var rk := String(v.rig.get("key", "")) if v != null and is_instance_valid(v) else ""
 	if rk == "":
 		rk = String(actor.get("key", actor.get("cls", "")))
 	_sfx_weapon = Sfx.weapon_of(rk)
+	var own: Array = CLIP_SOUNDS.get(String(actor.get("key", "")).get_slice("__", 0), {}).get(clip, [])
+	if not own.is_empty() and own[1] != "":
+		_sfx_weapon = String(own[1])
 	var at := {"pos": _unit_pos(v)}
 	if ev.has("card") and String(ev.card) != _card_sounded:
 		Sfx.play("card." + String(ev.card), at)   # Echoes and other cards that do not rise from the hand
@@ -3295,11 +3305,13 @@ func _act_sound(ev: Dictionary, v: UiUnit, kind: String, effect: String, elem: S
 		# a hero's voice: men grunt on a physical blow (not when casting); the Oracle and Hexweaver are casters, so their
 		# voice is an incantation, heard on every attack they make (Cole, 2026-12-03)
 		var hv := Sfx.hero_voice(String(u.get("key", "")))
-		if (hv == "hero_female" and effect in ["hit", "spell"]) or (effect == "hit" and kind != "cast"):
+		if (hv == "hero_female" and effect in ["hit", "spell"]) or (effect == "hit" and kind != "cast") or (not own.is_empty() and own[1] != ""):   # a hook that only pulls is still a man's effort
 			Sfx.play("voice.%s.attack" % hv, at)
 		elif effect == "spell" or (effect == "hit" and kind == "cast"):
 			Sfx.play("voice.%s.cast" % hv, at)   # a man casting murmurs his own incantation
-	if effect == "spell" or (effect != "hit" and elem != ""):
+	if not own.is_empty():
+		Sfx.play(String(own[0]), at)
+	elif effect == "spell" or (effect != "hit" and elem != ""):
 		Sfx.play(("cast." + elem) if elem != "" else "cast", at)
 	elif effect == "shield":
 		Sfx.play("act.block", at)
@@ -3376,9 +3388,9 @@ func _act_anim(ev: Dictionary, v: UiUnit) -> void:
 		res = v.play_clip(own if own != "" else _intent_slot(it))
 	if not res.is_empty() and String(res.fx) != "":
 		if float(res.get("late", 0.0)) > 0.0:   # a heavy weapon: it is heard when it comes down
-			get_tree().create_timer(float(res.late)).timeout.connect(_act_sound.bind(ev, v, kind, effect, elem))
+			get_tree().create_timer(float(res.late)).timeout.connect(_act_sound.bind(ev, v, kind, effect, elem, String(res.clip)))
 		else:
-			_act_sound(ev, v, kind, effect, elem)
+			_act_sound(ev, v, kind, effect, elem, String(res.clip))
 		await _motion_fx(res, v, targets, effect, elem)
 		return
 	var strike := v.play_action(kind)
