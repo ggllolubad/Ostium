@@ -29,14 +29,4 @@ saved foundry_floor
 saved ossuary
 saved foundry_floor
 blow w_brass_alembic throw
-ERROR: Condition "det == 0" is true.
-   at: affine_invert (core/math/transform_2d.cpp:51)
-
-================================================================
-handle_crash: Program crashed with signal 11
-Engine version: Godot Engine v4.3.stable.official (77dcf97d82cbfe4e4615475fa52ca03da645dbd8)
-Dumping the backtrace. Please include this when reporting the bug to the project developer.
-[1] /usr/lib/x86_64-linux-gnu/libc.so.6(+0x47dd0) [0x7f1e9c247dd0] (??:0)
--- END OF BACKTRACE --
-================================================================
-Aborted (core dumped)
+blow w_brass_alembic throw
