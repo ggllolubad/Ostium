@@ -1,0 +1,13 @@
+{
+  "_": "How the lantern circle (CampScene.pitch_lantern) lays a fight room under the four who sit in it, where the usual way (z 1.10, foot 446, x 0) would put somebody over water, a pit or a wall. z: scale (the fights: 1.617); foot: the room's row the company sits on; x: stage px to the right; floor: where the floor ends left and right on that row, room px (0..1480). tests/bag_test.gd holds the seats inside it.",
+  "coast_light": {"z": 1.617, "floor": [227, 1254]},
+  "mire_drown": {"z": 1.617, "floor": [232, 1250]},
+  "barrow_tomb": {"z": 1.5, "floor": [180, 1300]},
+  "coast_cliffs": {"z": 1.5, "floor": [190, 1480]},
+  "baths_boss": {"z": 1.5, "floor": [190, 1400]},
+  "fleet_hold": {"z": 1.75, "foot": 478, "floor": [290, 1190]},
+  "mire_bog": {"foot": 506},
+  "silence_rift": {"foot": 504},
+  "rime_hall": {"z": 1.617, "x": -240},
+  "mire_boss": {"z": 1.7}
+}

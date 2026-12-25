@@ -103,17 +103,23 @@ func pitch_lantern(r: String) -> void:
 	tone.a = 1.0
 	_whole = Rect2(-400, -125, 2400, 1335)
 	# the painting, its foot where the fighters stand under the company's own places; at the sides it goes on turned over, for a wide window
-	const Z := 1.10
-	var w := 1480.0 * Z
+	var lie := lantern_lie(r)
+	var z: float = lie.z
+	var w := 1480.0 * z
 	for l in [["low", 468.0, 156.0], ["far", 0.0, 480.0], ["mid", 0.0, 480.0]]:
 		var p := "res://assets/art/rooms/%s_%s.webp" % [r, l[0]]
 		if not ResourceLoader.exists(p):
 			continue
 		for side in [-1, 1, 0]:
-			var m := _flat(ground, load(p), Rect2(800.0 - w * 0.5 + side * (w - 1.0), 457.0 - 446.0 * Z + l[1] * Z, w, l[2] * Z), far, _whole, false, side != 0)
+			var m := _flat(ground, load(p), Rect2(800.0 + lie.x - w * 0.5 + side * (w - 1.0), 457.0 + (l[1] - lie.foot) * z, w, l[2] * z), far, _whole, false, side != 0)
 			m.modulate = Color(0.80, 0.80, 0.82) if side == 0 else Color(0.42, 0.42, 0.44)
 	_furnish()
 	_pool()
+
+## How this room lies under them: {z, foot, x, floor} (data/lantern_rooms.json, only the few that need their own).
+static func lantern_lie(r: String) -> Dictionary:
+	var d: Dictionary = Lighting._json("res://data/lantern_rooms.json").get(r, {})
+	return {"z": float(d.get("z", 1.10)), "foot": float(d.get("foot", 446.0)), "x": float(d.get("x", 0.0)), "floor": d.get("floor", [])}
 
 ## The room's light where the company sits, as it was measured for the fighters.
 static func measured(r: String) -> Color:
