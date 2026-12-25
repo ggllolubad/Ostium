@@ -56,3 +56,14 @@ Infirmarium: Wenna's table; the Wound Man stays a sheet of paper on it, instrume
 - **Keep a ring empty or with a cross in it**: a number and a wafer in a ring made an eye.
 - **Figures drawn flat in the room** (the four at supper) are left out over the table and must hide the keeper (`front_of` in table_guesthouse.py).
 - `table_imports.py <shop>` writes the .import files. A room with a strong moon needs it let down on the way in (`mood` in table_chapter.py).
+
+## The keeper in the ROOM view (2026-12-24, after Cole: "no neck / floating head", "objects floating on table", "hands not resting on anything")
+Four questions for every room picture before anybody else sees it: does the head stand on a neck; what carries each hand, seat and foot, and is there a shadow; does every thing stand on something; is what is nearer in front.
+- **Space first.** Ask the room where the table's edge and the goods are in the figure's own canvas (`stage` of a point, minus the figure's box): then draw arms to that. A figure drawn for another place (`ky_*_room`) never fits a table by itself: Fenn and Wenna have their own (`fenn_table`, `wenna_table` in keepers_yard.js; `base.LIVE[NAME]` in the table's script).
+- **Depth:** `KEEPER over=[bones on the board], over_z=<how far from us they lie>`: things nearer than that cover the arms. `behindTable(f, y, bones)` (worlds/kit_keep3.js) leaves out what is below the board's edge.
+- **The way in:** `KEEPER.update(room=T.room, edge=(x, TOP, Z1))` holds the drawn figure to the table's far edge; without it the hands hang behind the table half way. Then redraw `flow` and `move`.
+- **Hands on a board:** `plantHand` when an arm leans on it (fingers TOWARD us; turned sideways at eye level it is a shin and a foot), `pressHand` for a hand that lies flat. `nape` for necks. In live_keeper.gd bones on a board do not move: a rig whose key ends in `_table`.
+- **Contact:** `table_shop.touch` (room) and `palms` (over the table) darken the board by themselves where something meets it; goods get theirs from `shaders/table_contact.gdshader`. One side only, away from the lamp: dark all round lifts a thing off the board.
+- **Low eye:** seen from the door things cover their own price slips. `door: [size, px back]` at a place in table.json sets them clear and lets them grow to true size on the way in.
+- **Pictures for the eye:** `tests/keeper_rooms.gd <out> <WxH> <shop>...` (no hint ring, 186 ostia).
+

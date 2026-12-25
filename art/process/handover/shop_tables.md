@@ -50,6 +50,9 @@ Cole, 2026-12-24, on the Cellarium and Almonry tables: "no notes on the tables, 
 
 ## Infirmarium: built (`shops4`): see shop_tables_4.md
 
+## 2026-12-24, evening: the room views of Cellarium, Almonry and Infirmarium mended (rooms1)
+Cole found a missing neck, floating flasks and hovering hands in pictures that had passed. What was changed and how to keep it so: TABLES.md, "The keeper in the ROOM view". The near views he liked are the same but for a shadow under the hands and Wenna's hands 14 px further in.
+
 ## The five still to build
 | Shop | Table | What it sells or does |
 |---|---|---|
