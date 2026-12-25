@@ -1,0 +1,50 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ERROR: Condition "!actions.custom_samplers.has(function->arguments[j].tex_builtin)" is true. Continuing.
+   at: _dump_node_code (servers/rendering/shader_compiler.cpp:1283)
+ok   everything the old sheet told is there []
+ok   a hero pointed at: calling, level, experience, grit, bonuses, wounds
+ok   two wounds are counted beside the ampoules and named when the hero is pointed at
+ok   a weapon is put on in 3 presses from the chart (3 before)
+ok   two trinkets, each in its place
+ok   the second one is changed for another, the first stays
+ok   and it is saved at once
+ok   of two things alike each is its own
+ok   handed straight from one to the other, its rune still in it, in 3 presses
+ok   where the place is taken they exchange
+ok   who cannot use it does not get it, and is said why
+ok   pressed again it is put back
+ok   taken off into the satchel; the health above the new limit is gone, as ever
+ok   a spare thing pressed on the satchel stays spare
+ok   what is written beforehand is what happens, for all 44 pieces []
+ok   a thing nobody present can use says so
+ok   and nobody gets it
+ok   a thing given to the wrong place of the right hero goes to its own
+ok   a hand that trembles is not a drag
+ok   pressed and moved, the thing is in the hand
+ok   let go over a place, it is put on
+ok   let go over nothing, it goes back
+ok   let go among the spare things, it is taken off
+ok   a plain press takes it up
+ok   the right button puts it back
+ok   the keyboard and the gamepad reach everything []
+ok   Esc puts back what is held
+ok   and then leads back to the chart
+ok   Esc shuts a hero's deck
+ok   23 spare things turn over in the satchel, ten at a time
+ok   and turning over is nobody else's business (no new step for the others)
+ok   the whole deck lies there as cards, the wound's curse among them
+ok   how many of each
+ok   level, path, talents and wounds beside it
+ok   and from there to the next hero's
+ok   only looking changes nothing, draws no lot and writes no save
+ok   what is done is done by Run's own calls
+ok   no word lies over another, none outside (0) []
+ok   round the fire at the camp, round the lantern between rooms, in all 15 worlds []
+ok   from the camp back to the camp
+FAIL everybody sits on the floor, in the rooms where it ends too (864) ["rest_alchemist__plaguewright in mire_drown, place 0", "rest_alchemist__plaguewright in mire_drown, place 3", "rest_alchemist__plaguewright in coast_cliffs, place 0", "rest_alchemist__plaguewright in baths_boss, place 0", "rest_alchemist__apothecary in fleet_hold, place 0", "rest_alchemist__apothecary in fleet_hold, place 3"]
+ok   what the fallen wore stays with them, said once
+ok   the fallen are named and do not sit there
+ok   and the things go to the living
+ok   switched off, the old sheet is there
+1 failed
