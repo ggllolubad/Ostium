@@ -1,0 +1,196 @@
+{
+"cream": 0,
+"window": [
+-10.0,
+0.0,
+400.0,
+622.0
+],
+"px": 2.4,
+"words": [
+{
+"text": "The Company",
+"box": [
+60.0,
+112.0,
+280.0,
+154.0
+],
+"size": 34,
+"font": "bl"
+},
+{
+"text": "Cole#4821",
+"box": [
+84.0,
+160.0,
+256.0,
+192.0
+],
+"size": 25,
+"font": "sc",
+"pale": 1
+},
+{
+"text": "Private gate  \u00b7  3 of 4",
+"box": [
+56.0,
+193.0,
+284.0,
+218.0
+],
+"size": 17,
+"font": "it"
+},
+{
+"text": "@bulwark",
+"box": [
+241.5,
+240.5,
+274.5,
+273.5
+],
+"size": 33,
+"font": "face"
+},
+{
+"text": "@vessel",
+"box": [
+201.5,
+240.5,
+234.5,
+273.5
+],
+"size": 33,
+"font": "face"
+},
+{
+"text": "Cole",
+"box": [
+68.0,
+230.0,
+196.0,
+262.0
+],
+"size": 26,
+"font": "sc",
+"left": 1
+},
+{
+"text": "in the church",
+"box": [
+68.0,
+259.0,
+196.0,
+284.0
+],
+"size": 18,
+"font": "it",
+"left": 1
+},
+{
+"text": "@oracle",
+"box": [
+241.5,
+313.5,
+274.5,
+346.5
+],
+"size": 33,
+"font": "face"
+},
+{
+"text": "Nell",
+"box": [
+68.0,
+303.0,
+236.0,
+335.0
+],
+"size": 26,
+"font": "sc",
+"left": 1
+},
+{
+"text": "at the Smithy",
+"box": [
+68.0,
+332.0,
+236.0,
+357.0
+],
+"size": 18,
+"font": "it",
+"left": 1
+},
+{
+"text": "@duelist",
+"box": [
+241.5,
+386.5,
+274.5,
+419.5
+],
+"size": 33,
+"font": "face"
+},
+{
+"text": "Brother Odo",
+"box": [
+68.0,
+376.0,
+236.0,
+408.0
+],
+"size": 26,
+"font": "sc",
+"left": 1
+},
+{
+"text": "in the garth",
+"box": [
+68.0,
+405.0,
+236.0,
+430.0
+],
+"size": 18,
+"font": "it",
+"left": 1
+},
+{
+"text": "a place is free",
+"box": [
+60.0,
+449.0,
+280.0,
+505.0
+],
+"size": 19,
+"font": "it",
+"faint": 1
+},
+{
+"text": "House rules",
+"box": [
+42.0,
+562.0,
+158.0,
+604.0
+],
+"size": 20,
+"font": "sc"
+},
+{
+"text": "Close the gate",
+"box": [
+182.0,
+562.0,
+298.0,
+604.0
+],
+"size": 20,
+"font": "sc"
+}
+]
+}
