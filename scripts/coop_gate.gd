@@ -96,8 +96,8 @@ func _ways() -> void:
 		_lbl("Your abbey", Vector2(RX, 352), Vector2(RW, 32), 24, UiStyle.font_sc, UiStyle.RED_D, true)
 		private_b = _button("Private", Vector2(RX + 20, 394), Vector2(145, 44), func(): _choose(false))
 		public_b = _button("Open to all", Vector2(RX + 175, 394), Vector2(145, 44), func(): _choose(true))
-		gate_l = _lbl("", Vector2(RX + 10, 444), Vector2(RW - 20, 26), 17, UiStyle.font_it, UiStyle.BROWN, true)
-		rules_l = _lbl("", Vector2(RX, 474), Vector2(RW, 84), 16, UiStyle.font_it, UiStyle.BROWN, true)
+		gate_l = _lbl("", Vector2(RX + 10, 442), Vector2(RW - 20, 50), 17, UiStyle.font_it, UiStyle.BROWN, true)
+		rules_l = _lbl("", Vector2(RX, 496), Vector2(RW, 64), 16, UiStyle.font_it, UiStyle.BROWN, true)
 		var hr := _button("House rules", Vector2(RX + 70, 566), Vector2(RW - 140, 38), func(): HostRules.open(self, coop, open_to_all, _choose))
 		hr.add_theme_font_size_override("font_size", 17)
 		_choose(open_to_all)
@@ -208,7 +208,7 @@ func _line(tag: String, lobby, mate: bool) -> void:
 	h.add_theme_constant_override("separation", 10)
 	row.add_child(h)
 	var nm := UiStyle.label(tag, 21, UiStyle.font_sc, UiStyle.INK)
-	nm.custom_minimum_size = Vector2(210, 38)
+	nm.custom_minimum_size = Vector2(256, 38)
 	nm.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	nm.clip_text = true
 	h.add_child(nm)

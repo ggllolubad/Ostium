@@ -32,7 +32,7 @@ static func open(host: Control, co: Coop, open_to_all: bool, on_done := Callable
 static func in_short(r: Dictionary) -> String:
 	var o := ["Up to %d players." % int(r.places)]
 	o.append("Guests share your Ostia." if r.spend else "Only you spend Ostia.")
-	o.append("Companions walk straight in." if r.known_in and not r.open else ("" if r.open else "You let each one in."))
+	o.append("Companions walk straight in." if r.known_in and not r.open else "")
 	o.append("Newcomers join mid-descent." if r.late else "Newcomers join between descents.")
 	return " ".join(o.filter(func(t): return t != ""))
 
