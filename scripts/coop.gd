@@ -33,6 +33,7 @@ signal roster_changed
 signal status(text: String)
 signal fight_started
 signal knocks_changed
+signal rules_changed
 
 const PORT := 24565
 const MAX_PLAYERS := 4
@@ -45,6 +46,57 @@ const COLORS := [Color("b8402c"), Color("3f74b0"), Color("4f8a3c"), Color("8a5aa
 const INKS := [Color("7a160e"), Color("173a7a"), Color("1d5526"), Color("561c70")]
 const CALLOUTS := ["I'll Block", "Save vigour", "Conjunction here", "Go ahead"]
 
+## What a host decides (Cole, 2026-12-26), each with what it is at first behind a private gate and an open one. The two
+## are remembered apart, so a night with strangers does not change how friends are let in.
+const RULES := {
+	"places": [4, 4],            # how many players, the host included
+	"spend": [true, false],      # guests spend the abbey's Ostia
+	"part": [true, false],       # guests dismiss heroes, sell gear and change what costs nothing but cannot be undone
+	"gold": [true, true],        # guests spend the company's gold at the merchant on the road
+	"known_in": [false, true],   # companions walk in without the host being asked
+	"late": [true, false],       # newcomers may come in while the company is below
+}
+
+static func rules_for(open: bool) -> Dictionary:
+	var kept = UiStyle.settings.get("coop_rules_open" if open else "coop_rules_private", {})
+	var o := {"open": open}
+	for k in RULES:
+		var v = kept.get(k, RULES[k][1 if open else 0]) if typeof(kept) == TYPE_DICTIONARY else RULES[k][1 if open else 0]
+		o[k] = clampi(int(v), 2, MAX_PLAYERS) if k == "places" else bool(v)
+	return o
+
+static func keep_rules(r: Dictionary) -> void:
+	var k := r.duplicate()
+	k.erase("open")
+	UiStyle.settings["coop_rules_open" if r.open else "coop_rules_private"] = k
+	UiStyle.settings["coop_open"] = r.open
+	UiStyle.save_settings()
+
+## Host: the rules as they are from now on.
+func set_rules(r: Dictionary) -> void:
+	if not is_host:
+		return
+	var was_open := open_gate
+	rules = r.duplicate()
+	if not online:
+		rules.open = false
+	keep_rules(r)
+	_s_rules.rpc(rules)
+	_tell_epic()
+	if open_gate and not was_open:
+		for k in knocks.duplicate():   # whoever stands there walks in
+			answer(int(k.peer), true)
+	if main != null:
+		main.coop_roster_changed()
+
+@rpc("authority", "call_local", "reliable")
+func _s_rules(r: Dictionary) -> void:
+	rules = r
+	rules_changed.emit()
+
+func rule(k: String) -> bool:
+	return bool(rules.get(k, true))
+
 var main: Node
 var peer: MultiplayerPeer = null
 var link: EpicLink               # joining by name
@@ -52,7 +104,9 @@ var online := false              # this session runs through Epic
 var my_tag := ""                 # the host's name tag while an online gate is open
 var _try := 0                    # counts attempts: a step that ends after a newer one began is dropped
 var _ids := {}                   # host: slot -> that player's hidden id
-var open_gate := false           # host, by name: open to anyone, or private
+var rules := {}                  # the host's rules for this gate (RULES), the same on every machine
+var open_gate: bool:             # by name: open to anyone, or private
+	get: return bool(rules.get("open", false))
 var knocks: Array = []           # host: who stands outside, [{peer, name, tag, who}]
 var _let_in := {}                # host: peer -> {name, tag, who}, from the word at the gate until they are inside
 var _barred := {}                # host: hidden ids sent home this session
@@ -145,6 +199,7 @@ static func addresses() -> Array:
 ## works as it does alone.
 func host(name: String) -> String:
 	leave()
+	rules = rules_for(false)
 	var p := ENetMultiplayerPeer.new()
 	var err := p.create_server(PORT, MAX_PLAYERS)   # one more than there are places: a fifth is told that the abbey is full
 	if err != OK:
@@ -166,14 +221,14 @@ func host_online(name: String, open := false) -> String:
 		return "Stopped."
 	if err == "":
 		_hook()
-		err = await link.host(name, build(), MAX_PLAYERS, open)
+		err = await link.host(name, build(), int(rules_for(open).places), open)
 	if t != _try:
 		link.leave()
 		return "Stopped."
 	if err != "":
 		return err
 	online = true
-	open_gate = open
+	rules = rules_for(open)
 	my_tag = link.tag(name)
 	_gate_open(multiplayer.multiplayer_peer, name)
 	return ""
@@ -259,7 +314,7 @@ func _knock_at(lobby, t: int) -> String:
 	if gap != "":
 		return gap
 	if EpicLink.full(lobby):
-		return "That abbey already holds %d players." % MAX_PLAYERS
+		return "That abbey is full."
 	_refusal = ""
 	_answered = false
 	_told_to_wait = false
@@ -274,7 +329,7 @@ func _knock_at(lobby, t: int) -> String:
 	online = true
 	is_host = false
 	peer = multiplayer.multiplayer_peer
-	remember(EpicLink.tag_of(lobby), EpicLink.host_of(lobby))
+	remember(EpicLink.tag_of(lobby), String(lobby.owner_product_user_id))
 	return ""
 
 ## Stops a knock by name that no machine answers.
@@ -299,7 +354,7 @@ func leave() -> void:
 		peer.close()
 	peer = null
 	online = false
-	open_gate = false
+	rules = {}
 	my_tag = ""
 	knocks = []
 	_let_in = {}
@@ -421,10 +476,10 @@ func _hello(id: int, name: String, who: String, their_build: Dictionary) -> void
 		return
 	var back: bool = who != "" and (away.has(who) or _ids.values().has(who))
 	if online and not back:
-		if open_gate and in_run:
-			_refuse(id, "%s's company is below. An open abbey takes in newcomers between descents." % my_name)
+		if in_run and not rule("late"):
+			_refuse(id, "%s's company is below. They take in newcomers between descents." % my_name)
 			return
-		if not open_gate:
+		if not open_gate and not (rule("known_in") and knows(who)):
 			knocks.append(k)
 			_say(id, {"wait": my_name})
 			knocks_changed.emit()
@@ -448,8 +503,8 @@ func _admit(k: Dictionary) -> void:
 	for sl in _ids.keys():
 		if k.who != "" and String(_ids[sl]) == k.who:   # back before the old line was given up: the old one goes first
 			_drop(_peer_of(int(sl)))
-	if players.size() + _let_in.size() >= MAX_PLAYERS:
-		_refuse(int(k.peer), "That abbey already holds %d players." % MAX_PLAYERS)
+	if players.size() + _let_in.size() >= int(rules.get("places", MAX_PLAYERS)):
+		_refuse(int(k.peer), "That abbey is full.")
 		return
 	_let_in[int(k.peer)] = k
 	(multiplayer as SceneMultiplayer).complete_auth(int(k.peer))   # _on_peer_connected follows
@@ -482,23 +537,10 @@ func _s_sent_home() -> void:
 		main.coop_lost()
 		main.coop_told("%s has sent you home." % host_name)
 
-## Host: open to anyone, or private again.
-func set_open(on: bool) -> void:
-	if not is_host or not online or open_gate == on:
-		return
-	open_gate = on
-	_tell_epic()
-	if on:
-		for k in knocks.duplicate():   # whoever stands there walks in
-			answer(int(k.peer), true)
-	roster_changed.emit()
-	if main != null:
-		main.coop_roster_changed()
-
 ## What the list of gates says about this one.
 func _tell_epic() -> void:
 	if is_host and online:
-		link.describe(open_gate, in_run)
+		link.describe(open_gate, in_run and not rule("late"), in_run, int(rules.places))
 
 # ------------------------------------------------------------------ companions: who we have played with, by name tag
 const COMPANIONS_KEPT := 24
@@ -507,12 +549,15 @@ static func companions() -> Array:
 	var v = UiStyle.settings.get("coop_companions", [])
 	return v.filter(func(c): return typeof(c) == TYPE_DICTIONARY and EpicLink.plain_tag(String(c.get("tag", ""))) != "") if typeof(v) == TYPE_ARRAY else []
 
-## Newest first, each figure pair once: a companion who takes another name keeps their place in the list.
-static func remember(tag: String, _name := "") -> void:
+static func knows(id: String) -> bool:
+	return id != "" and companions().any(func(c): return String(c.get("id", "")) == id)
+
+## Newest first. `id` is Epic's for that computer: a companion who takes another name is still the same one.
+static func remember(tag: String, id := "") -> void:
 	if EpicLink.plain_tag(tag) == "":
 		return
-	var l := companions().filter(func(c): return EpicLink.plain_tag(String(c.tag)) != EpicLink.plain_tag(tag))
-	l.push_front({"tag": tag})
+	var l := companions().filter(func(c): return EpicLink.plain_tag(String(c.tag)) != EpicLink.plain_tag(tag) and (id == "" or String(c.get("id", "")) != id))
+	l.push_front({"tag": tag, "id": id})
 	UiStyle.settings["coop_companions"] = l.slice(0, COMPANIONS_KEPT)
 	UiStyle.save_settings()
 
@@ -603,7 +648,7 @@ func _welcome(id: int, k: Dictionary) -> void:
 		owners[h] = slot
 	away.erase(k.who)
 	if k.tag != "":
-		remember(k.tag)
+		remember(k.tag, String(k.who))
 	places[slot] = "the garth" if not in_run else "below"
 	_s_welcome.rpc_id(id, slot, _abbey_pkg())
 	_s_roster.rpc(players, owners, places)
@@ -619,11 +664,12 @@ func _welcome(id: int, k: Dictionary) -> void:
 			_s_note.rpc_id(id, "The company is below. You join it at the next crossroads.")
 
 func _abbey_pkg() -> Dictionary:
-	return {"meta": Run.meta, "ver": meta_ver, "host": my_name, "playtest": 1 if Run.playtest_all() else 0}
+	return {"meta": Run.meta, "ver": meta_ver, "host": my_name, "rules": rules, "playtest": 1 if Run.playtest_all() else 0}
 
 @rpc("authority", "reliable")
 func _s_welcome(slot: int, pkg: Dictionary) -> void:
 	my_slot = slot
+	rules = pkg.get("rules", {})
 	if not Run.guest:
 		Unlocks.own = Run.meta.duplicate(true)   # unlock progress is shared: the guest's own save keeps counting (2026-12-09)
 	Run.guest = true
@@ -798,8 +844,9 @@ func _c_meta(m: Dictionary, base: int) -> void:
 		return
 	if changed.is_empty():
 		return
-	if open_gate and not _harmless(changed, m):
-		_s_meta.rpc_id(id, Run.meta, meta_ver, "In an open abbey only %s spends and changes things." % my_name)
+	var no := _against_the_rules(changed, m, was)
+	if no != "":
+		_s_meta.rpc_id(id, Run.meta, meta_ver, no)
 		return
 	_taking_meta = true
 	for k in changed:
@@ -813,11 +860,18 @@ func _c_meta(m: Dictionary, base: int) -> void:
 	if main != null:
 		main.coop_meta_changed("")
 
-## What a stranger in an open abbey may do to it: order the company, and set their own heroes' things. Nothing that
-## spends, hires or sends away.
-func _harmless(changed: Array, m: Dictionary) -> bool:
-	var who := func(l) -> Array: return l.map(func(h): return int(h.id))
-	return changed.all(func(k): return k in ["party", "roster"]) and typeof(m.get("roster")) == TYPE_ARRAY and who.call(m.roster) == who.call(Run.meta.roster)
+## Host: why a guest's change is not taken, or "". A purchase is a change that costs Ostia. Ordering the company and
+## setting the heroes' courses and gear is always allowed; what else costs nothing (a dismissal, a sale) goes by "part".
+func _against_the_rules(changed: Array, m: Dictionary, was: Dictionary) -> String:
+	var cost := int(was.get("ostia", 0)) - int(m.get("ostia", 0))
+	if cost > 0:
+		return "" if rule("spend") else "%s keeps the purse: only they spend the abbey's Ostia." % my_name
+	if rule("part"):
+		return ""
+	var ids := func(l) -> Array: return l.map(func(h): return int(h.id)) if typeof(l) == TYPE_ARRAY else []
+	if cost < 0 or ids.call(m.get("roster")) != ids.call(was.get("roster")):
+		return "Only %s dismisses heroes and sells gear." % my_name
+	return ""
 
 @rpc("authority", "reliable")
 func _s_meta(m: Dictionary, ver: int, note: String) -> void:

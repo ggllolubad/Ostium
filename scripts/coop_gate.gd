@@ -19,6 +19,7 @@ var copy_b: Button
 var private_b: Button
 var public_b: Button
 var gate_l: Label
+var rules_l: Label
 var list: VBoxContainer
 var look_b: Button
 var mine: Array = []              # what changes with by_name: built again by _ways()
@@ -95,7 +96,10 @@ func _ways() -> void:
 		_lbl("Your abbey", Vector2(RX, 352), Vector2(RW, 32), 24, UiStyle.font_sc, UiStyle.RED_D, true)
 		private_b = _button("Private", Vector2(RX + 20, 394), Vector2(145, 44), func(): _choose(false))
 		public_b = _button("Open to all", Vector2(RX + 175, 394), Vector2(145, 44), func(): _choose(true))
-		gate_l = _lbl("", Vector2(RX + 10, 450), Vector2(RW - 20, 150), 17, UiStyle.font_it, UiStyle.BROWN, true)
+		gate_l = _lbl("", Vector2(RX + 10, 444), Vector2(RW - 20, 26), 17, UiStyle.font_it, UiStyle.BROWN, true)
+		rules_l = _lbl("", Vector2(RX, 474), Vector2(RW, 84), 16, UiStyle.font_it, UiStyle.BROWN, true)
+		var hr := _button("House rules", Vector2(RX + 70, 566), Vector2(RW - 140, 38), func(): HostRules.open(self, coop, open_to_all, _choose))
+		hr.add_theme_font_size_override("font_size", 17)
 		_choose(open_to_all)
 		_lbl("Find a gate", Vector2(LX, 150), Vector2(LW - 130, 30), 24, UiStyle.font_sc, UiStyle.RED_D)
 		look_b = _button("Look again", Vector2(LX + LW - 130, 148), Vector2(130, 36), _look)
@@ -136,11 +140,13 @@ func _other_way() -> void:
 ## Private, or open to all: the choice made is the pressed one, and the line under it says what it means.
 func _choose(all: bool) -> void:
 	open_to_all = all
+	if rules_l != null and is_instance_valid(rules_l):
+		rules_l.text = HostRules.in_short(Coop.rules_for(all))
 	for b in [private_b, public_b]:
 		b.disabled = false
 	(public_b if all else private_b).disabled = true
-	gate_l.text = "Anyone can find your abbey in the list and walk in between descents. Only you can spend its Ostia, and you can send anyone home." if all \
-		else "Only companions who know your name tag can find you, and you let each one in. They share your Ostia."
+	gate_l.text = "Anyone finds your abbey in the list and walks in." if all \
+		else "Only who knows your name tag finds you, and you let each one in."
 
 # ------------------------------------------------------------------ the lists
 func _look() -> void:
@@ -208,7 +214,7 @@ func _line(tag: String, lobby, mate: bool) -> void:
 	h.add_child(nm)
 	var gap := Coop.build_gap(EpicLink.build_of(lobby), Coop.build()) if lobby != null else ""
 	var full: bool = lobby != null and EpicLink.full(lobby)
-	var shut: bool = lobby != null and not mate and EpicLink.is_below(lobby)
+	var shut: bool = lobby != null and not mate and EpicLink.is_shut(lobby)
 	var say := "gate shut"
 	if _found.is_empty():
 		say = "..."
@@ -309,7 +315,8 @@ func _field(pos: Vector2, sz: Vector2, hint: String, text: String) -> LineEdit:
 func _remember() -> void:
 	UiStyle.settings["coop_name"] = name_e.text
 	UiStyle.settings["coop_friend" if by_name else "coop_ip"] = to_e.text
-	UiStyle.settings["coop_open"] = open_to_all
+	if by_name:
+		UiStyle.settings["coop_open"] = open_to_all
 	UiStyle.save_settings()
 
 func _on_status(t: String) -> void:

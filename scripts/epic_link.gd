@@ -93,15 +93,17 @@ func host(name: String, build: Dictionary, places: int, open: bool) -> String:
 	_n("HMultiplayer").display_name = name
 	var ok: bool = await _n("HMultiplayer").host_async({"bucket_id": BUCKET, "max_players": places, "attributes": {
 		"tag": plain_tag(tag(name)), "shown": tag(name), "host": name, "build": String(build.commit), "built": String(build.built),
-		"open": "yes" if open else "no", "below": "no"}})
+		"open": "yes" if open else "no", "below": "no", "shut": "no"}})
 	return "" if ok else _why("HMultiplayer", "Epic's servers did not open the gate. Try again in a moment, or play by address.")
 
-## The host's gate has changed: open or private, the company in the abbey or below.
-func describe(open: bool, below: bool) -> void:
+## The host's gate has changed: open or private, shut to newcomers for now, the company below, how many places.
+func describe(open: bool, shut: bool, below: bool, places: int) -> void:
 	var l = _n("HMultiplayer").lobby if available() else null
 	if l != null:
 		l.set_attribute("open", "yes" if open else "no")
 		l.set_attribute("below", "yes" if below else "no")
+		l.set_attribute("shut", "yes" if shut else "no")
+		l.max_members = maxi(places, l.members.size())
 		await l.update_async()
 
 ## The open gates under a name tag: {"err", "lobbies"}. Usually one; a host whose game crashed can leave an old one
@@ -153,6 +155,10 @@ static func is_open(lobby) -> bool:
 
 static func is_below(lobby) -> bool:
 	return String(lobby.get_attribute_value("below", "no")) == "yes"
+
+## Takes nobody new until the company is home.
+static func is_shut(lobby) -> bool:
+	return String(lobby.get_attribute_value("shut", "no")) == "yes"
 
 static func players_in(lobby) -> int:
 	return maxi(1, int(lobby.max_members) - int(lobby.open_slots))

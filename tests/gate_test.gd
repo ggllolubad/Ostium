@@ -92,6 +92,17 @@ func _host() -> void:
 	var tag := Coop.tag_of(Abbey.party_heroes()[1])
 	m.coop.assign(tag, 2)
 	_word("hero", tag)
+	var r: Dictionary = m.coop.rules.duplicate()
+	ok(r.spend and int(r.places) == 4, "a private gate shares the purse")
+	r.spend = false
+	r.part = false
+	m.coop.set_rules(r)
+	var purse := int(Run.meta.ostia)
+	var roster: int = Run.meta.roster.size()
+	_word("rules")
+	await _heard("tried")
+	ok(int(Run.meta.ostia) == purse and Run.meta.roster.size() == roster, "a guest cannot spend or dismiss against the rules")
+	ok(int(Run.meta.party[0]) == int(await _heard("order")), "but can order the company")
 	ok(await _wait(func(): return m.coop.players.size() == 1, 60.0), "notices the guest leave")
 	ok(int(m.coop.owners[tag]) == 1, "and takes the hero")
 	ok(await _wait(func(): return m.coop.players.size() == 2, 90.0), "the guest comes back under another name")
@@ -100,7 +111,7 @@ func _host() -> void:
 	await _heard("back")
 	if route == "name":
 		ok(m.coop.knocks.is_empty(), "without being asked for again")
-		m.coop.set_open(true)
+		m.coop.set_rules(Coop.rules_for(true))
 		await create_timer(3.0).timeout
 	m.coop.send_home(2)
 	ok(m.coop.players.size() == 1 and int(m.coop.owners[tag]) == 1, "sends the guest home and keeps the hero")
@@ -137,6 +148,23 @@ func _client() -> void:
 	ok(_said("Welcome. You stand in Ann's abbey."), "is welcomed")
 	var tag := await _heard("hero")
 	ok(await _wait(func(): return int(m.coop.owners.get(tag, 0)) == 2, 20.0), "is given a hero")
+	await _heard("rules")
+	ok(await _wait(func(): return not m.coop.rule("spend"), 10.0), "is told the house rules")
+	var purse := int(Run.meta.ostia)
+	Run.meta.ostia = purse - 5
+	Run.meta_save()
+	ok(await _wait(func(): return int(Run.meta.ostia) == purse, 10.0), "its purchase is not taken")
+	var roster: Array = Run.meta.roster
+	var kept := roster.size()
+	Run.meta.roster = roster.slice(0, kept - 1)
+	Run.meta_save()
+	ok(await _wait(func(): return Run.meta.roster.size() == kept, 10.0), "nor is a dismissal")
+	var last := int(Run.meta.party[-1])
+	Abbey.move_party(last, 0)
+	await create_timer(2.0).timeout
+	_word("order", str(last))
+	_word("tried")
+	await create_timer(2.0).timeout
 	m.coop.leave()
 	m.coop_lost()
 	ok(not Run.guest, "leaves, and has its own abbey back")

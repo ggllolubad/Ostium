@@ -872,8 +872,8 @@ func _presence() -> void:
 		if not is_instance_valid(board):
 			return
 		var y := board.position.y + board.size.y - 6
-		var tx := 10.0 + BW - 212.0   # under the board's right end, clear of the Almonry's bread sign below
-		for x in [tx + 40, tx + 160]:
+		var tx := 10.0 + BW - 188.0   # under the board's right end, clear of the Almonry's bread sign below
+		for x in [tx + 36, tx + 150]:
 			_chain(swing, Vector2(x - 8, y), 26)
 		var tag := Button.new()
 		tag.text = "Close the gate" if co.is_host else "Leave the abbey"
@@ -893,9 +893,18 @@ func _presence() -> void:
 		tag.add_theme_constant_override("shadow_offset_x", 1)
 		tag.add_theme_constant_override("shadow_offset_y", 1)
 		tag.position = Vector2(tx, y + 20)
-		tag.size = Vector2(200, 50)
+		tag.size = Vector2(186, 50)
 		tag.pressed.connect(_leave_company)
 		swing.add_child(tag)
+		if co.is_host:
+			for x in [36, 126]:
+				_chain(swing, Vector2(x - 8, y), 26)
+			var hr: Button = tag.duplicate(0)
+			hr.text = "House rules"
+			hr.position = Vector2(12, y + 20)
+			hr.size = Vector2(138, 50)
+			hr.pressed.connect(func(): HostRules.open(main, co, co.open_gate))
+			swing.add_child(hr)
 	hang.call_deferred()
 	# a slow sway on the chains
 	var tw := swing.create_tween().set_loops()
