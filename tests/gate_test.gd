@@ -29,7 +29,9 @@ func _initialize() -> void:
 	root.add_child(m)
 	await process_frame
 	m.coop.status.connect(func(t): notes.append(t); print("[%s]   says: %s" % [role, t]))
-	UiStyle.settings.erase("coop_id")
+	for k in ["coop_id", "coop_rules_open", "coop_rules_private", "coop_companions"]:
+		UiStyle.settings.erase(k)
+	Coop.test_ask = true
 	if role == "host":
 		_plain()
 		await _host()
@@ -80,9 +82,9 @@ func _host() -> void:
 	await _heard("turned_away")
 	ok(m.coop.players.size() == 1, "another build is not let in")
 	_word("now_same")
-	if route == "name":   # a private gate: the host is asked
+	if true:   # a private gate: the host is asked
 		ok(await _wait(func(): return m.coop.knocks.size() == 1, 60.0), "somebody knocks")
-		ok(EpicLink.plain_tag(m.coop.knocks[0].tag).begins_with("ann#") and m.coop.players.size() == 1, "and stands outside, under a tag: %s" % m.coop.knocks[0].tag)
+		ok((route == "address" or EpicLink.plain_tag(m.coop.knocks[0].tag).begins_with("ann#")) and m.coop.players.size() == 1, "and stands outside, under a tag: %s" % m.coop.knocks[0].tag)
 		m.coop.answer(int(m.coop.knocks[0].peer), false)
 		await _heard("refused")
 		ok(await _wait(func(): return m.coop.knocks.size() == 1, 60.0), "knocks again")
@@ -109,8 +111,8 @@ func _host() -> void:
 	ok(int(m.coop.owners[tag]) == 2, "and gets the hero back")
 	ok(String(m.coop.players[-1].name) == "Bo", "with the new name")
 	await _heard("back")
+	ok(m.coop.knocks.is_empty(), "without the host being asked again")
 	if route == "name":
-		ok(m.coop.knocks.is_empty(), "without being asked for again")
 		m.coop.set_rules(Coop.rules_for(true))
 		await create_timer(3.0).timeout
 	m.coop.send_home(2)
@@ -133,14 +135,15 @@ func _client() -> void:
 	Coop.test_build = {"commit": "old", "built": "2026-12-01T00:00:00Z"}
 	var err := await _knock(to, "Ann")
 	await _wait(func(): return err != "" or _said("build"), 40.0)
-	ok(err.contains("another build") or _said("another build"), "is told that the builds differ")
+	ok(err.contains("another build") or _said("another build"), "is told that the builds differ: %s" % err)
 	ok(await _wait(func(): return m.coop.peer == null, 10.0) and not Run.guest, "and stays at home")
 	Coop.test_build = {}
 	_word("turned_away")
 	await _heard("now_same")
-	if route == "name":
+	if true:
 		var no: String = await _knock(to, "Ann")
-		ok(_said("Waiting for Ann") and no.contains("does not open"), "is asked to wait, then turned away: %s" % no)
+		await _wait(func(): return no != "" or _said("does not open"), 40.0)
+		ok(_said("Waiting for Ann") and (no + str(notes)).contains("does not open"), "is asked to wait, then turned away: %s" % no)
 		_word("refused")
 	ok(await _knock(to, "Ann") == "", "knocks again as the same build")
 	ok(await _wait(func(): return m.coop.my_slot == 2 and Run.guest, 60.0), "is let in")

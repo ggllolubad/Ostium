@@ -154,6 +154,7 @@ func _ready() -> void:
 
 ## This copy of the game: {"commit", "built"}. Only copies of one build can play together: every machine works the
 ## fight and the road out for itself.
+static var test_ask := false     # tests: a gate by address asks the host too
 static var test_build := {}      # tests: a copy that says it is another build
 
 static func build() -> Dictionary:
@@ -386,7 +387,8 @@ func _hook() -> void:
 			[multiplayer.connected_to_server, _on_connected], [multiplayer.server_disconnected, _on_server_gone],
 			[multiplayer.connection_failed, _on_failed]]:
 		if not (pair[0] as Signal).is_connected(pair[1]):
-			(pair[0] as Signal).connect(pair[1])
+			# the ends are taken up a moment later: they close the line, which must not happen inside its own poll
+			(pair[0] as Signal).connect(pair[1], CONNECT_DEFERRED if pair[1] in [_on_server_gone, _on_failed] else 0)
 	var api := multiplayer as SceneMultiplayer
 	api.auth_callback = _on_word
 	api.auth_timeout = 0.0   # the host may take a while to come to the gate; the times above end a knock
@@ -410,7 +412,6 @@ func _on_at_the_gate(id: int) -> void:
 	_answered = true
 	var b := build()
 	_say(1, {"hello": my_name, "id": hidden_id(), "commit": b.commit, "built": b.built})
-	(multiplayer as SceneMultiplayer).complete_auth(1)   # for our part we are ready; the host decides
 	var t := _try
 	await get_tree().create_timer(WELCOME_WITHIN, true, false, true).timeout
 	if t == _try and _told_to_wait and not session():
@@ -425,11 +426,13 @@ func _on_word(from: int, bytes: PackedByteArray) -> void:
 		return
 	if is_host and d.has("hello"):
 		_hello(from, clean_name(str(d.hello)), str(d.get("id", "")).left(64), {"commit": str(d.get("commit", "")), "built": str(d.get("built", ""))})
+	elif not is_host and from == 1 and d.has("in"):
+		(multiplayer as SceneMultiplayer).complete_auth(1)   # only now: once one side is done, neither can speak
 	elif not is_host and from == 1 and d.has("wait"):
 		_told_to_wait = true
 		status.emit("You have knocked. Waiting for %s to let you in..." % clean_name(str(d.wait)))
 	elif not is_host and from == 1 and d.has("refused"):
-		_turned_away(str(d.refused).left(300))
+		_turned_away.call_deferred(str(d.refused).left(300))   # not from inside the line's own poll: it is closed there
 
 ## Guest: we do not get in.
 func _turned_away(why: String) -> void:
@@ -475,7 +478,7 @@ func _hello(id: int, name: String, who: String, their_build: Dictionary) -> void
 		_refuse(id, "%s has shut the gate to you." % my_name)
 		return
 	var back: bool = who != "" and (away.has(who) or _ids.values().has(who))
-	if online and not back:
+	if (online or test_ask) and not back:
 		if in_run and not rule("late"):
 			_refuse(id, "%s's company is below. They take in newcomers between descents." % my_name)
 			return
@@ -507,7 +510,8 @@ func _admit(k: Dictionary) -> void:
 		_refuse(int(k.peer), "That abbey is full.")
 		return
 	_let_in[int(k.peer)] = k
-	(multiplayer as SceneMultiplayer).complete_auth(int(k.peer))   # _on_peer_connected follows
+	_say(int(k.peer), {"in": true})
+	(multiplayer as SceneMultiplayer).complete_auth(int(k.peer))   # _on_peer_connected follows when they have done the same
 
 func _drop(id: int) -> void:
 	_on_peer_disconnected(id)
@@ -531,6 +535,9 @@ func send_home(slot: int) -> void:
 
 @rpc("authority", "reliable")
 func _s_sent_home() -> void:
+	_go_home.call_deferred()
+
+func _go_home() -> void:
 	var host_name := slot_name(1)
 	leave()
 	if main != null:

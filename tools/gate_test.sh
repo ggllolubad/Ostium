@@ -7,6 +7,6 @@ timeout 600 "$GODOT" --headless --path . --script res://tests/gate_test.gd -- ho
 sleep 2; timeout 600 "$GODOT" --headless --path . --script res://tests/gate_test.gd -- client $W $D > /tmp/gate_client.log 2>&1; wait
 for w in host client; do
   if grep -q "^\[$w\] FAILS: 0$" /tmp/gate_$w.log && ! grep -qE "SCRIPT ERROR|Parse Error" /tmp/gate_$w.log; then echo "ok   gate_test by $W ($w)"
-  else echo "::error::gate_test by $W ($w) failed"; grep -E "FAIL |says|SCRIPT ERROR|Parse Error|Epic says" /tmp/gate_$w.log | head -30; bad=1; fi
+  else echo "::error::gate_test by $W ($w) failed"; grep -E "FAIL |says|SCRIPT ERROR|Parse Error|Epic says" /tmp/gate_$w.log | head -30; echo '... the last lines:'; tail -25 /tmp/gate_$w.log; bad=1; fi
 done
 exit $bad

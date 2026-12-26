@@ -113,6 +113,9 @@ func find(typed: String) -> Dictionary:
 	if t == "":
 		return {"err": "A name tag is a name and four figures, like Nell#0412.", "lobbies": []}
 	var f := await _search([{"key": "tag", "value": t}])
+	if f.err == "" and f.lobbies.is_empty():   # a gate opened this very moment takes Epic a second or two to list
+		await get_tree().create_timer(2.0, true, false, true).timeout
+		f = await _search([{"key": "tag", "value": t}])
 	if f.err == "" and f.lobbies.is_empty():
 		f.err = "No gate stands open under %s. Check the tag, and that they have opened their abbey." % typed.strip_edges()
 	return f
