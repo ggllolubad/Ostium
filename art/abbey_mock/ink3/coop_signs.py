@@ -210,11 +210,11 @@ def gate_wall(G, zw, opening=None, seed=31, deep=.05):
     G.S.add(shell.on(st, o, (1, 0, 0), (0, 1, 0), n), 'stone', '#6d675d', '#58534c', (.5, .5, .8)); G.S.add(shell.on(bd, o, (1, 0, 0), (0, 1, 0), n), 'mortar', '#3b362f', ink=.6)
 
 
-def wall_lamp(G, x, y0, y, size, k, seed=1, reach=1.1, out=.13):
+def wall_lamp(G, x, y0, y, size, k, seed=1, reach=1.1, out=.13, layer=None):
     """a lantern on a short iron arm: its plate is bolted to the wall at y0, the arm comes out toward us and carries the hook"""
     back = G.Z - G.zw + .036; strap(G, x - 9, y0 - 12, x + 9, y0 + 62, back + .012, seed, [(x, y0 - 3), (x, y0 + 52)])
     q = lambda sy, o: tuple(np.array(G.pt(x, sy, 0)) * (1, 1, 0) + (0, 0, G.Z - o)); iron(G, tube([q(y0 + 34, back + .01), q(y0 + 22, back + .06), q(y0 + 2, out - .02), q(y0 + 4, out + .004), q(y0 + 13, out + .006)], .0085, 9, smooth=5), .08)
-    lamp(G, x, y, out, size, k, y0 + 6, seed, reach, 24)
+    was = G.layer; G.layer = layer or was; lamp(G, x, y, out, size, k, y0 + 6, seed, reach, 24); G.layer = was      # what sways, for the game, is a layer of its own
 
 
 def light_c(G, k=1.0):
@@ -297,13 +297,14 @@ def gate(px, show=None, skip=()):
         plank(G, 588, 710, 1012, 786, .034, .014, OAKS[1], 58, .004, 0, .5)
     G.layer = 'bar'; plank(G, 570, 578, 1030, 646, .070, .018, OAKS[2], 49, .006, 0, .8, 0, .014); G.word('Open the gate', (640, 578, 960, 646), 42, 'bl', press=1)
     G.layer = 'wall'; light_c(G)
-    for x in (536, 1064): wall_lamp(G, x, 40, 204, 1.0, .68, x)
+    for x in (536, 1064): wall_lamp(G, x, 40, 204, 1.0, .68, x, layer=f'lamp{int(x > 800)}')
     rack(G, 36, 466, 'Companions', COMPANIONS, 100); rack(G, 1134, 1564, 'Open abbeys', OPEN, 200)
     def under(L, R, sd):      # hangs from two rings under the rack's sill
-        for x in (L + 34, R - 34): eye(G, x, 780, 7, .012, 2.1, 0); links(G, x, 784, 828, .012, 16, 2.3, x); eye(G, x, 829, 6, .012, 2.0, 60)
+        G.layer = 'wall'; [eye(G, x, 780, 7, .012, 2.1, 0) for x in (L + 34, R - 34)]; G.layer = f'under{int(L > 800)}'
+        for x in (L + 34, R - 34): links(G, x, 784, 828, .012, 16, 2.3, x); eye(G, x, 829, 6, .012, 2.0, 60)
         plank(G, L, 830, R, 938, .032, .016, OAKS[1], sd, .005, 0, .5)
     under(40, 462, 51); G.word('Knock by name tag', (40, 834, 462, 866), 20, 'it')
-    plank(G, 62, 868, 322, 920, .012, .028, PALE_, 52, .0014, 0, .2, 0, .003); G.word('Nell#0412', (78, 868, 312, 920), 27, 'sc', pale=1, left=1); G.layer = 'b_knock'; plank(G, 334, 866, 442, 922, .024, .036, OAKS[2], 53, .003, 0, .6); G.word('Knock', (334, 866, 442, 922), 26, 'sc', press=1); G.layer = 'wall'
+    plank(G, 62, 868, 322, 920, .012, .028, PALE_, 52, .0014, 0, .2, 0, .003); G.word('Nell#0412', (78, 868, 312, 920), 27, 'sc', pale=1, left=1); G.layer = 'b_knock'; plank(G, 334, 866, 442, 922, .024, .036, OAKS[2], 53, .003, 0, .6); G.word('Knock', (334, 866, 442, 922), 26, 'sc', press=1)
     under(1138, 1560, 54); G.word('Two abbeys take you in now', (1138, 834, 1560, 866), 20, 'it'); 
     for a, b, t, G.layer in ((1160, 1340, 'Look again', 'b_look'), (1358, 1538, 'Leave', 'b_leave')): plank(G, a, 868, b, 920, .024, .034, OAKS[2], int(a), .003, 0, .6); G.word(t, (a, 868, b, 920), 25, 'sc', press=1)
     G.layer = 'wall'
@@ -328,18 +329,19 @@ def bolt(G, x0, x1, y, on):
 def rules(px, show=None, skip=()):
     """D: the board of house rules, a bolt to every line; under it the players, each with a tally that sends them home"""
     G = Plane(455, 1000, 470, 9); G.show = show; G.skip = set(skip); G.zw = G.Z + .090; gate_wall(G, G.zw, None, 77); light_c(G); L, R = 420, 1180
-    for x in (330, 1270): wall_lamp(G, x, 92, 290, 1.6, .85, x)
-    for x in (520, 1080): strap(G, x - 11, 6, x + 11, 50, G.Z - G.zw + .048, x, [(x, 14)]); iron(G, tube([G.pt(x, 40, -.05), G.pt(x, 46, -.02), G.pt(x, 40, .004), G.pt(x, 30, .008)], .009, 9, smooth=5), .08); links(G, x, 40, 84, .0, 20, 2.9, x); eye(G, x, 88, 8, .004, 2.4, 60)
+    for x in (330, 1270): wall_lamp(G, x, 92, 290, 1.6, .85, x, layer=f'lamp{int(x > 800)}')
+    for x in (520, 1080): strap(G, x - 11, 6, x + 11, 50, G.Z - G.zw + .048, x, [(x, 14)]); iron(G, tube([G.pt(x, 40, -.05), G.pt(x, 46, -.02), G.pt(x, 40, .004), G.pt(x, 30, .008)], .009, 9, smooth=5), .08); G.layer = 'board'; links(G, x, 40, 84, .0, 20, 2.9, x); eye(G, x, 88, 8, .004, 2.4, 60); G.layer = 'wall'
+    G.layer = 'board'
     P = [(L, 92), (L + 80, 82), (680, 72), (800, 50), (920, 72), (R - 80, 82), (R, 92), (R, 716), (R - 16, 730), (L + 16, 730), (L, 716)]; shaped(G, P, .05, 0, OAKS[1], 40, .007)
     inn = [(800 + (x - 800) * .965, 398 + (y - 398) * .955) for x, y in P]; shaped(G, P, .02, .018, OAKS[0], 41, .006, [inn])
     for x in (L + 13, R - 13): [nail(G, x, y, .019, 6) for y in (112, 400, 704)]
     G.word('House Rules', (L, 72, R, 136), 46, 'bl'); y = 146
     G.word('Players, you included', (L + 44, y, 860, y + 34), 25, 'sc', left=1); G.word('The abbey holds four at most', (L + 44, y + 32, 860, y + 58), 17, 'it', left=1)
-    for i, t in enumerate('234'): x = 934 + i * 72; on = t == '4'; G.layer = 'tile%d%d' % (on, i); plank(G, x, y + 6, x + 58, y + 54, .022, .030 if on else .008, OAKS[2] if on else OAKS[3], 60 + i, .003, 0, .6, 0 if on else .3); G.layer = 'wall'; G.word(t, (x, y + 1, x + 58, y + 47), 28, 'sc', faint=1 - on)
+    for i, t in enumerate('234'): x = 934 + i * 72; on = t == '4'; G.layer = 'tile%d%d' % (on, i); plank(G, x, y + 6, x + 58, y + 54, .022, .030 if on else .008, OAKS[2] if on else OAKS[3], 60 + i, .003, 0, .6, 0 if on else .3); G.layer = 'board'; G.word(t, (x, y + 1, x + 58, y + 47), 28, 'sc', faint=1 - on)
     y += 80
     for i, (t, u, (a, b), on) in enumerate(RULES):
         plank(G, L + 40, y - 10, R - 40, y - 6, .008, .004, OAKS[3], 70 + i, .001, 0, .2, .2, .002)
-        G.word(t, (L + 44, y, 860, y + 34), 25, 'sc', left=1); G.word(u, (L + 44, y + 32, 860, y + 58), 17, 'it', left=1); G.layer = 'bolt%d%d' % (on, i); bolt(G, 916, 1040, y + 30, on); G.layer = 'wall'
+        G.word(t, (L + 44, y, 860, y + 34), 25, 'sc', left=1); G.word(u, (L + 44, y + 32, 860, y + 58), 17, 'it', left=1); G.layer = 'bolt%d%d' % (on, i); bolt(G, 916, 1040, y + 30, on); G.layer = 'board'
         G.word(a, (820, y + 12, 904, y + 48), 22, 'sc', faint=on, right=1); G.word(b, (1052, y + 12, 1152, y + 48), 21, 'sc', faint=1 - on, left=1); y += 82
     y = 760
     for i, (nm, at_) in enumerate((('Nell#0412', 'at the Smithy'), ('Brother Odo#9913', 'in the garth'), ('Bram#2207', 'at the Almonry'))):
@@ -357,7 +359,7 @@ def parts(out, only=None):
     """everything the game lays together itself, each on clear ground: <out>/<name>.webp and <out>/parts.json {name: [x, y, w, h] in stage px}"""
     from PIL import Image
     import os
-    px = 2.4; os.makedirs(out, exist_ok=True); J = {}; T = [f'tally{r}{i}' for r in (1, 2) for i in range(5)]; tog = ['priv0', 'all1']; full = (-400, -100, 2000, 1100)
+    px = 2.4; os.makedirs(out, exist_ok=True); J = {}; T = [f'tally{r}{i}' for r in (1, 2) for i in range(5)]; tog = ['priv0', 'all1']; full = (-400, -100, 2000, 1100); hung = ('lamp0', 'lamp1', 'under0', 'under1')
     def one(name, f, show, win, shadow=0, clip=True, px=px, melt=0):
         if only and name not in only: return      # `only`: these alone, their places in a json of their own
         G, _ = f(show); im = G.S.shot(px, win, spp=1.5); v = (np.clip(im, 0, 1) * 255 + .5).astype(np.uint8); cov = np.asarray(G.S.g['oid']) >= 0; ink = np.asarray(G.S.inkA)
@@ -369,12 +371,13 @@ def parts(out, only=None):
         A8 = (np.clip(a, 0, 1) * 255 + .5).astype(np.uint8); (Image.fromarray(v) if A8.min() == 255 else Image.fromarray(np.dstack([v, A8]))).save(f'{out}/{name}.webp', quality=92, method=5)
         J[name] = [round(float(q), 2) for q in (x0, y0, a.shape[1] / px, a.shape[0] / px)]; json.dump(J, open(f'{out}/parts{"_" + only[0] if only else ""}.json', 'w'), indent=0); print(name, J[name], flush=True)
     g = lambda *skip: (lambda show: gate(px, show, skip))
-    one('gate_wall', g(*T, *tog, 'bar'), 'wall', full, clip=False); one('gate_crest', g(*T, *tog, 'bar'), 'wall', (-400, -860, 2000, 0), clip=False, px=1.2, melt=100)
+    one('gate_wall', g(*T, *tog, 'bar', *hung, 'b_knock', 'b_look', 'b_leave'), 'wall', full, clip=False); one('gate_crest', g(*T, *tog, 'bar', *hung), 'wall', (-400, -860, 2000, 0), clip=False, px=1.2, melt=100)
     one('gate_door', g('bar', *T, *tog), 'door', (560, 470, 1040, 1100), clip=False); one('gate_bar', g(*T, *tog, 'hook'), 'bar', (540, 550, 1060, 690), 5); one('gate_hook', g(*T, *tog, 'bar'), 'hook', (560, 600, 1040, 690), 3); one('gate_say', g(*T, *tog, 'bar'), 'say', (560, 640, 1040, 810), 4)
     for n, l in (('tally_lit0', 0), ('tally_lit1', 1), ('tally_lit2', 2), ('tally_dim0', 3), ('tally_dim1', 4)): one(n, g(*[t for t in T if t != f'tally1{l}'], *tog, 'bar'), f'tally1{l}', (40, 180, 470, 760), 4)
     for n, sk in (('priv1', tog), ('all0', tog), ('priv0', ('priv1', 'all0')), ('all1', ('priv1', 'all0')), ('b_rules', tog), ('b_knock', tog), ('b_look', tog), ('b_leave', tog)): one(n, g(*T, *sk), n, (560, 330, 1040, 420) if n[0] != 'b' or n == 'b_rules' else (300, 840, 1580, 950), 3)
+    for n in hung: one('gate_' + n, g(*T, *tog, 'bar', 'b_knock', 'b_look', 'b_leave'), n, (0, 0, 1600, 1000), 0 if n[0] == 'l' else 5)
     B = [f'bolt{o}{i}' for o in (0, 1) for i in range(6)] + [f'tile{o}{i}' for o in (0, 1) for i in range(3)] + [f'{k}{i}' for k in ('guest', 'home') for i in range(3)]; q = lambda *skip: (lambda show: rules(px, show, skip))
-    one('rules_wall', q(*B, 'b_done'), 'wall', full, clip=False)
+    one('rules_wall', q(*B, 'b_done', 'board', 'lamp0', 'lamp1'), 'wall', full, clip=False); one('rules_board', q(*B, 'b_done'), 'board', (380, 0, 1220, 780), 9); [one('rules_' + n, q(*B, 'b_done'), n, (0, 0, 1600, 1000)) for n in ('lamp0', 'lamp1')]
     for n, l in (('bolt0', 'bolt02'), ('bolt1', 'bolt11'), ('tile0', 'tile01'), ('tile1', 'tile12'), ('guest', 'guest1'), ('home', 'home1'), ('b_done', 'b_done')): one(n, q(*[b for b in B if b != l]), l, (640, 120, 1420, 890), 0 if n == 'b_done' else 3)
     a = lambda n=4, who=None, *skip: (lambda show: sign_a(px, n, who, (show, set(skip)))); w = (-10, -420, 430, 700)
     for n in ('head', 'p0', 'p1', 'p2', 'free', 'lantern'): one('sign_' + n, a(4, None, 'ring'), n, w)
