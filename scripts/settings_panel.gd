@@ -389,14 +389,15 @@ func _page_game(y: float) -> float:
 					Abbey.sync_debug_roster())   # the heroes of every calling join the book now, not at the church
 		pt.disabled = Run.guest
 		y += 52
-	# play data (2026-12-08): anonymous card picks and plays, sent to help balance the cards; on unless turned off.
-	# Its own heading since the playtest switch above it is hidden until found (2026-12-20)
-	y = _head("Play data", y + 10)
-	var sharing := bool(UiStyle.settings.get("share_play_data", true))
-	var pd := _switch("Share anonymous play data", "Helps balance the cards: which cards you are offered, take, play and leave in hand, and how each descent ends, sent once a descent is over. No names and nothing about your computer. Turn it off to keep it all here.",
-		sharing, y, func(): _put("share_play_data", not sharing))
-	pd.disabled = Run.guest
-	return y + 52
+	# play data (2026-12-08): hidden while nothing is collected (Telemetry.COLLECT, 2026-12-26)
+	if Telemetry.COLLECT:
+		y = _head("Play data", y + 10)
+		var sharing := bool(UiStyle.settings.get("share_play_data", true))
+		var pd := _switch("Share anonymous play data", "Helps balance the cards: which cards you are offered, take, play and leave in hand, and how each descent ends, sent once a descent is over. No names and nothing about your computer. Turn it off to keep it all here.",
+			sharing, y, func(): _put("share_play_data", not sharing))
+		pd.disabled = Run.guest
+		y += 52
+	return y
 
 # ------------------------------------------------------------------ Controls
 func _page_controls(y: float) -> float:
