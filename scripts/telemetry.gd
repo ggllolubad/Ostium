@@ -19,6 +19,10 @@ extends RefCounted
 ## machine plays the same lockstep descent, so the host's record already holds every hero; guests still send their
 ## own sessions), and only while "Share anonymous play data" is on in Settings.
 
+## Off until a server is set up to receive the records (Cole, 2026-12-26): nothing is recorded, the first-visit notice
+## and the Settings switch are hidden, and what earlier builds left on disk is deleted at launch. Turning it back on
+## also means deciding whether to ask players first.
+const COLLECT := false
 const RELAY_URL := ""   # the deployed relay's address (tools/playdata/relay/README.md); empty: keep records locally
 const VERSION := 1
 const CURRENT := "playdata/current.json"
@@ -37,7 +41,7 @@ static var _sending := false
 static var _ticker: Node = null
 
 static func on() -> bool:
-	if not force and (not OS.has_feature("template") or DisplayServer.get_name() == "headless"):
+	if not force and (not COLLECT or not OS.has_feature("template") or DisplayServer.get_name() == "headless"):
 		return false
 	return bool(UiStyle.settings.get("share_play_data", true))
 
@@ -72,6 +76,8 @@ static func _to_outbox(rec: Dictionary) -> void:
 ## Called once at launch (main._ready). A session file left by the last launch (closed from the taskbar, crashed,
 ## a browser tab shut) is finished as it was last saved and sent with this one's start.
 static func session_start(tree: SceneTree) -> void:
+	if not COLLECT and not force:
+		forget()
 	if not on():
 		return
 	var left := SaveIO.read_json(SaveIO.path(SESSION))
@@ -89,6 +95,22 @@ static func session_start(tree: SceneTree) -> void:
 	_ticker.name = "PlayDataTicker"
 	tree.root.add_child.call_deferred(_ticker)
 	_save_session()
+
+## Deletes what earlier builds recorded: the records and the random player id. A player's "off" choice is kept.
+static func forget() -> void:
+	var root := SaveIO.path("playdata")
+	for dir in [root.path_join("outbox"), root]:
+		var da := DirAccess.open(dir)
+		if da == null:
+			continue
+		for f in da.get_files():
+			DirAccess.remove_absolute(dir.path_join(f))
+		DirAccess.remove_absolute(dir)
+	var had := false
+	for k in ["player_id", "launches", "play_data_told"]:
+		had = UiStyle.settings.erase(k) or had
+	if had:
+		UiStyle.save_settings()
 
 ## The player moved somewhere: "title", "abbey: garth", "abbey: smithy", "church", "descent: map", "fight: elite" ...
 static func where(p: String) -> void:
