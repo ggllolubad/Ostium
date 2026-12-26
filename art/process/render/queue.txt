@@ -6,7 +6,3 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd coop_a mkdir -p /tmp/shots/coop_a && cd art/abbey_mock/ink3 && python3 coop_signs.py a /tmp/shots/coop_a/a.png --px 2.4
-cmd coop_b mkdir -p /tmp/shots/coop_b && cd art/abbey_mock/ink3 && python3 coop_signs.py b /tmp/shots/coop_b/b.png --px 2.4
-cmd coop_c mkdir -p /tmp/shots/coop_c && cd art/abbey_mock/ink3 && python3 coop_signs.py c /tmp/shots/coop_c/c.png --px 2.4
-cmd coop_d mkdir -p /tmp/shots/coop_d && cd art/abbey_mock/ink3 && python3 coop_signs.py d /tmp/shots/coop_d/d.png --px 2.4
