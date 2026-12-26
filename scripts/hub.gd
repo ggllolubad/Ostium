@@ -586,6 +586,7 @@ func _back_sign() -> void:
 			_go(show_garth))
 
 func _process(dt: float) -> void:
+	_sign_sway(dt)
 	if not still_room or world == null:
 		return
 	var want := Vector2.ZERO
@@ -758,7 +759,7 @@ func _hud_rects() -> Array:
 	var out := [OSTIA_AT]
 	if presence != null and is_instance_valid(presence):
 		var board: Control = presence.get_meta("board")
-		out.append(Rect2(0, 0, board.position.x + board.size.x, board.position.y + board.size.y + 70.0))   # with the tag that hangs under it
+		out.append(Rect2(0, 0, board.position.x + board.size.x, board.position.y + board.size.y))
 	return out
 
 ## The only HUD: the ostia dish, top right, and in a room a quiet reminder that the door leads back out.
@@ -786,15 +787,36 @@ func _hud() -> void:
 	elif still_room:
 		_back_sign()   # a rebuilt room's way out
 
-## Co-op: who is in the abbey and where, painted on a board that hangs from an iron bracket on the garth's wall at the
-## top left (Cole, 2026-12-02: part of the world, not a floating panel). It sways a little on its chains. For the host
-## the board also carries the address companions knock at; a small tag hung beneath it closes the gate (or, for a
-## guest, leaves the abbey).
+## Co-op: who is in the abbey and where. A sign that hangs on chains out of the top of the screen (Cole, 2026-12-26: no
+## post, which would end in mid-air on a wider screen): a carved head with the host's name tag, a plank for each player
+## with their heroes' likenesses, a bare lath while a place is free, and the tags one presses. It is as long as the
+## company is. The host's plank is bound in brass and carries the key. Pictures: scripts/coop_wood.gd.
 var presence: Control = null
-const SIGN := "res://assets/art/ui/tex/"
+var sign_place := ""              # where it was hung last
+var _seen := 0.0                  # which way the view faced a moment ago
+var _drifted := 0.0
 
-func _presence() -> void:
+## The sign hangs before our eyes: it lags as the view turns, and swings on when the view comes to rest (Cole, 2026-12-26).
+func _sign_sway(dt: float) -> void:
+	if presence == null or not is_instance_valid(presence):
+		return
+	var turn := 0.0
+	if ring != null and is_instance_valid(ring):
+		turn = angle_difference(_seen, ring.view_heading()) / maxf(dt, 0.004)
+		_seen = ring.view_heading()
+	elif world != null and is_instance_valid(world):      # a room: the view drifts a little after the pointer
+		turn = (_drifted - world.position.x) / maxf(dt, 0.004) / 300.0
+		_drifted = world.position.x
+	for h in presence.get_children():
+		if h is CoopHang and h.up == null:
+			h.lean = clampf(-0.03 * turn, -0.018, 0.018)
+
+## `fresh`: it comes down on its chains (on arriving in the yard); otherwise it is only written anew.
+func _presence(fresh := false) -> void:
+	var was := Vector2.ZERO      # written anew, it goes on swinging as it did
 	if presence != null and is_instance_valid(presence):
+		var h: CoopHang = presence.get_meta("swing")
+		was = Vector2(h.a, h.v)
 		presence.queue_free()
 	presence = null
 	if main == null or main.coop == null or not main.coop.session():
@@ -802,137 +824,84 @@ func _presence() -> void:
 	var co: Coop = main.coop
 	presence = Control.new()
 	presence.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	presence.position = Vector2(4, 0)
 	hud.add_child(presence)
-	var bracket := TextureRect.new()
-	bracket.texture = load(SIGN + "sign_bracket.png")
-	bracket.position = Vector2(0, 4)
-	bracket.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	presence.add_child(bracket)
-	# everything below the bracket's rings swings together from the arm
-	var swing := Control.new()
-	swing.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	swing.pivot_offset = Vector2(180, 30)
-	presence.add_child(swing)
-	presence.move_child(swing, 0)   # the chains hang behind the bracket's rings
-	const BW := 340.0
-	for x in [60.0, 300.0]:
-		_chain(swing, Vector2(x - 8, 36), 52)
-	var board := PanelContainer.new()
-	var sb := StyleBoxTexture.new()
-	sb.texture = load(SIGN + "sign_board.png")
-	sb.set_texture_margin_all(28)
-	sb.content_margin_left = 26
-	sb.content_margin_right = 26
-	sb.content_margin_top = 20
-	sb.content_margin_bottom = 22
-	board.add_theme_stylebox_override("panel", sb)
-	board.position = Vector2(10, 84)
-	board.custom_minimum_size = Vector2(BW, 0)
-	board.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	swing.add_child(board)
-	presence.set_meta("board", board)
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 0)
-	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	board.add_child(col)
-	# letters cut into the board (Cole, 2026-12-02): blackish-brown, large, each with the wood's lit lip along its lower
-	# edge, as an engraving catches the light; no paint and no colours
-	var head := _engraved("The Company", 34, UiStyle.font_bl)
-	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(head)
-	for p in co.players:
-		var sl := int(p.slot)
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 10)
-		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(_engraved(String(p.name) + (" (host)" if sl == 1 else ""), 27, UiStyle.font_sc))
-		var at := _engraved(String(co.places.get(sl, "the garth")), 22, UiStyle.font_it)
-		at.size_flags_vertical = Control.SIZE_SHRINK_END
-		row.add_child(at)
-		col.add_child(row)
+	var swing := CoopHang.at(presence, Vector2(170, -60))      # each plank hangs from the one above, and trails it a little
+	swing.a = was.x
+	swing.v = was.y
+	presence.set_meta("swing", swing)
+	CoopWood.pic(swing, "sign_head")
+	CoopWood.word(swing, "The Company", Rect2(56, 80, 228, 40), 33, "cut", HORIZONTAL_ALIGNMENT_CENTER, UiStyle.font_bl)
+	var tag := co.my_tag
+	if tag == "":
+		var ips := Coop.addresses()
+		tag = "%s's abbey" % co.slot_name(1) if not co.is_host else (String(ips[0]) if not ips.is_empty() else "your address")
+	var tl := CoopWood.word(swing, tag, Rect2(86, 123, 168, 32), 25, "cut")
 	if co.is_host:
-		var gate: Label
-		if co.online:
-			gate = _engraved(co.my_tag, 27, UiStyle.font_sc)
-			gate.tooltip_text = "Your name tag. Companions type it under Play together on the title. Click to copy it."
-			gate.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-			gate.gui_input.connect(func(ev: InputEvent):
-				if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
-					DisplayServer.clipboard_set(co.my_tag)
-					note("Your name tag is copied: %s." % co.my_tag))
-		else:
-			var ips := Coop.addresses()
-			gate = _engraved("Knock at %s" % (" or ".join(ips.slice(0, 2)) if not ips.is_empty() else "your address"), 20, UiStyle.font_it)
-			gate.tooltip_text = "Companions knock at this address (port %d) from Play together on the title. Over the internet, share a VPN such as Tailscale, or forward the port." % Coop.PORT
-		gate.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		gate.mouse_filter = Control.MOUSE_FILTER_STOP if co.online else Control.MOUSE_FILTER_PASS
-		col.add_child(gate)
-	# the tag hung beneath the board on two short chains, once the board knows its height
-	var hang := func():
-		if not is_instance_valid(board):
-			return
-		var y := board.position.y + board.size.y - 6
-		var tx := 10.0 + BW - 188.0   # under the board's right end, clear of the Almonry's bread sign below
-		for x in [tx + 36, tx + 150]:
-			_chain(swing, Vector2(x - 8, y), 26)
-		var tag := Button.new()
-		tag.text = "Close the gate" if co.is_host else "Leave the abbey"
-		tag.focus_mode = Control.FOCUS_NONE
-		tag.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		for st in [["normal", "sign_tag"], ["hover", "sign_tag_hover"], ["pressed", "sign_tag_down"], ["disabled", "sign_tag"]]:
-			var t := StyleBoxTexture.new()
-			t.texture = load(SIGN + st[1] + ".png")
-			t.set_texture_margin_all(16)
-			tag.add_theme_stylebox_override(st[0], t)
-		tag.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-		tag.add_theme_font_override("font", UiStyle.font_sc)
-		tag.add_theme_font_size_override("font_size", 21)
-		for k in ["font_color", "font_pressed_color", "font_hover_color"]:
-			tag.add_theme_color_override(k, ENGRAVE)
-		tag.add_theme_color_override("font_shadow_color", ENGRAVE_LIP)
-		tag.add_theme_constant_override("shadow_offset_x", 1)
-		tag.add_theme_constant_override("shadow_offset_y", 1)
-		tag.position = Vector2(tx, y + 20)
-		tag.size = Vector2(186, 50)
-		tag.pressed.connect(_leave_company)
-		swing.add_child(tag)
-		if co.is_host:
-			for x in [36, 126]:
-				_chain(swing, Vector2(x - 8, y), 26)
-			var hr: Button = tag.duplicate(0)
-			hr.text = "House rules"
-			hr.position = Vector2(12, y + 20)
-			hr.size = Vector2(138, 50)
-			hr.pressed.connect(func(): HostRules.open(main, co, co.open_gate))
-			swing.add_child(hr)
-	hang.call_deferred()
-	# a slow sway on the chains
-	var tw := swing.create_tween().set_loops()
-	tw.tween_property(swing, "rotation", 0.012, 2.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tw.tween_property(swing, "rotation", -0.012, 2.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-
-const ENGRAVE := Color("1c120a")
-const ENGRAVE_LIP := Color(0.88, 0.74, 0.52, 0.45)
-
-## Text cut into a signboard: blackish-brown, with the lit lip of the cut below and to the right.
-func _engraved(text: String, fs: int, font: FontFile) -> Label:
-	var l := UiStyle.label(text, fs, font, ENGRAVE)
-	l.add_theme_color_override("font_shadow_color", ENGRAVE_LIP)
-	l.add_theme_constant_override("shadow_offset_x", 1)
-	l.add_theme_constant_override("shadow_offset_y", 1)
-	l.add_theme_constant_override("outline_size", 0)
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return l
-
-func _chain(parent: Control, pos: Vector2, length: float) -> void:
-	var c := TextureRect.new()
-	c.texture = load(SIGN + "sign_chain.png")
-	c.stretch_mode = TextureRect.STRETCH_TILE
-	c.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	c.position = pos
-	c.size = Vector2(16, length)
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(c)
+		CoopWood.press(swing, Rect2(74, 122, 192, 33), func():
+			DisplayServer.clipboard_set(tag)
+			note("Copied: %s." % tag), [tl],
+			"Your name tag. Companions type it under Play Together on the title. Click to copy it." if co.online
+			else "Companions knock at this address (port %d). Over the internet, share a VPN such as Tailscale, or forward the port. Click to copy it." % Coop.PORT)
+	var kind := "By address" if co.my_tag == "" and co.is_host else ("Open to all" if co.open_gate else ("Private gate" if co.is_host and co.online else "The company"))
+	CoopWood.word(swing, "%s  \u00b7  %d of %d" % [kind, co.players.size(), int(co.rules.get("places", Coop.MAX_PLAYERS))], Rect2(52, 155, 236, 26), 20, "it")
+	var y := 210.0
+	var n := 0
+	var party: Array = Abbey.party_heroes()
+	var under := func(prev: CoopHang, at_y: float) -> CoopHang:
+		var h := CoopHang.at(presence, Vector2(170, at_y - 23.0), 1.0, false, prev)
+		h.a = was.x
+		return h
+	for p in co.players:
+		swing = under.call(swing, y)
+		var sl := int(p.slot)
+		var part: String = "sign_p0" if sl == 1 else ["sign_p1", "sign_p2"][n % 2]
+		CoopWood.pic(swing, part, Vector2(0, y - {"sign_p0": 210.0, "sign_p1": 297.0, "sign_p2": 384.0}[part]))
+		var mine: Array = party.filter(func(h): return co.owner_of_hero(h) == sl).slice(0, 3)
+		var x := 254.0 if sl == 1 else 266.0
+		for h in mine:
+			CoopWood.face(swing, h, Vector2(x, y + 32))
+			x -= 40.0
+		var w := x + 14.0 - 58.0
+		CoopWood.word(swing, String(p.name), Rect2(58, y + 5, w, 33), 27, "cut", HORIZONTAL_ALIGNMENT_LEFT)
+		CoopWood.word(swing, String(co.places.get(sl, "the garth")), Rect2(58, y + 35, w, 26), 20, "it", HORIZONTAL_ALIGNMENT_LEFT)
+		y += 87.0
+		n += 1
+	var free: int = int(co.rules.get("places", Coop.MAX_PLAYERS)) - co.players.size()
+	if free > 0:
+		swing = under.call(swing, y)
+		CoopWood.pic(swing, "sign_free", Vector2(0, y - 471.0))
+		CoopWood.word(swing, "a place is free" if free == 1 else "%s places are free" % ["", "", "two", "three"][mini(free, 3)], Rect2(58, y, 224, 38), 20, "dim", HORIZONTAL_ALIGNMENT_CENTER, UiStyle.font_it)
+		y += 61.0
+	y += 4.0
+	swing = under.call(swing, y)
+	if co.is_host:
+		CoopWood.button(swing, "sign_tag_l", "House rules", 20, func(): HostRules.open(main, co, co.open_gate), Vector2(0, y - 536.0), "cut", "Who comes in, and what guests may do.", Rect2(34, y, 130, 42))
+		CoopWood.button(swing, "sign_tag_r", "Close the gate", 20, _leave_company, Vector2(0, y - 536.0), "cut", "", Rect2(176, y, 130, 42))
+	else:
+		CoopWood.button(swing, "sign_tag", "Leave the abbey", 20, _leave_company, Vector2(0, y - 449.0), "cut", "", Rect2(86, y, 168, 42))
+	var board := Control.new()      # what it covers, for the houses' plaques to keep clear of (_hud_rects)
+	board.size = Vector2(312, y + 44.0)      # a click on it goes no further, to the house behind
+	presence.add_child(board)
+	presence.move_child(board, 0)
+	presence.set_meta("board", board)
+	CoopWood.pic(CoopHang.at(presence, Vector2(361, -90), 1.0, true), "sign_lantern")
+	if not is_inside_tree():
+		return
+	if sign_place != place:      # through a door: it swings as we come in
+		sign_place = place
+		CoopHang.stir(presence, 0.075)
+	if not fresh or UiStyle.reduced_motion():
+		return
+	presence.position.y = -(y + 60.0)
+	var drop := presence.create_tween()
+	drop.tween_property(presence, "position:y", 0.0, 0.46).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	drop.tween_callback(func():
+		Sfx.play("ui.open")
+		CoopHang.stir(presence, 0.09))
+	drop.tween_property(presence, "position:y", -11.0, 0.12).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	drop.tween_property(presence, "position:y", 3.0, 0.12).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	drop.tween_property(presence, "position:y", 0.0, 0.14).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 ## Out of the game. An open gate is taken down at Epic first, so that nobody finds it standing with no one behind it.
 func _quit_game() -> void:
@@ -1480,15 +1449,18 @@ func _play() -> void:
 	tw.tween_callback(tu.queue_free)
 	var pan := create_tween()
 	pan.tween_method(_set_pan, TITLE_PAN, 0.0, 4.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	pan.tween_callback(func():
-		hud.visible = true
-		# the company board, now: the garth's HUD was built before the gate opened or the host's abbey arrived, so the
-		# board only appeared after a building was entered and left (Cole, 2026-12-08)
-		_presence()
-		if Welcome.due():   # a new save: what this is, and whether to have tips (Cole, 2026-12-23)
-			Welcome.open(self, _arrived)
-		else:
-			_arrived())
+	pan.tween_callback(arrive_in_yard)
+
+## In the yard, by whichever way (down from the title, or through the gate under "Play Together").
+func arrive_in_yard() -> void:
+	hud.visible = true
+	# the company board, now: the garth's HUD was built before the gate opened or the host's abbey arrived, so the
+	# board only appeared after a building was entered and left (Cole, 2026-12-08)
+	_presence(true)
+	if Welcome.due():   # a new save: what this is, and whether to have tips (Cole, 2026-12-23)
+		Welcome.open(self, _arrived)
+	else:
+		_arrived()
 
 ## The yard is the player's: the first tip, or the demo's word about the other buildings.
 func _arrived() -> void:

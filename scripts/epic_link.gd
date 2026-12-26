@@ -26,7 +26,11 @@ var last_code := ""              # Epic's own word for the last failure, for bug
 var _signing := false
 signal _signed
 
+static var test_there := false   # tests and pictures: as if the plugin were in
+
 static func available() -> bool:
+	if test_there:
+		return true
 	var t := Engine.get_main_loop() as SceneTree
 	return t != null and t.root.has_node("HMultiplayer") and t.root.get_node("HMultiplayer").has_method("host_async") \
 		and ClassDB.class_exists("IEOS") and ResourceLoader.exists(SECRET)

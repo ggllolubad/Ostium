@@ -116,6 +116,7 @@ var _told_to_wait := false       # guest: the host has been asked
 var is_host := false
 var my_slot := 0                 # 1..4 once in the company
 var my_name := "Player"
+var host_name := ""             # whose abbey this is
 var players: Array = []          # [{peer, slot, name}]
 var owners := {}                 # hero tag (roster id as text) -> slot; unassigned heroes are the host's
 var places := {}                 # slot -> where that player is ("the garth", "the Smithy", "below")
@@ -677,6 +678,7 @@ func _abbey_pkg() -> Dictionary:
 func _s_welcome(slot: int, pkg: Dictionary) -> void:
 	my_slot = slot
 	rules = pkg.get("rules", {})
+	host_name = String(pkg.get("host", "The host"))
 	if not Run.guest:
 		Unlocks.own = Run.meta.duplicate(true)   # unlock progress is shared: the guest's own save keeps counting (2026-12-09)
 	Run.guest = true

@@ -53,7 +53,7 @@ def main():
     gone_foes = sorted(k for k, e in enemies.items() if e.get("world") not in KEEP_WORLDS
                        or (e.get("tier") == "boss" and e.get("world") == "drowned" and k != KEEP_RULER))
 
-    pats = []
+    pats = ["assets/art/coop/*"]      # no co-op in the browser
     # combat rooms: the drowned rooms have bare names (stair, nave ...), every other world's start with its key
     rooms = "assets/art/rooms"
     for w in gone_worlds:
