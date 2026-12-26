@@ -102,12 +102,20 @@ jobs:
           test -s dist/Ostium_mac.zip
           unzip -l dist/Ostium_mac.zip | tail -3
  
+      # The license agreement, privacy policy and third-party notices travel with every download (the engine and
+      # font licenses require it)
+      - name: Add the legal notices to the downloads
+        run: |
+          mkdir -p dist/notices
+          cp -r EULA.md PRIVACY.md THIRD_PARTY_NOTICES.md legal dist/notices/
+          (cd dist/notices && zip -q -r -9 ../Ostium_playtest.zip . && zip -q -r -9 ../Ostium_mac.zip . && zip -q -r -9 ../Ostium_notices.zip .)
+
       - name: Publish the rolling release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete playtest-latest --cleanup-tag --yes || true
-          gh release create playtest-latest dist/Ostium.exe dist/Ostium_playtest.zip dist/Ostium_mac.zip patch_notes.json \
+          gh release create playtest-latest dist/Ostium.exe dist/Ostium_playtest.zip dist/Ostium_mac.zip dist/Ostium_notices.zip patch_notes.json \
             --target "$GITHUB_SHA" --latest \
             --title "Ostium playtest (latest)" \
             --notes-file "$RUNNER_TEMP/release_notes.md"
@@ -130,6 +138,7 @@ jobs:
           test -s dist/itch/Ostium.pck
           # marks these copies as itch's, so the game's new-build notice points back to itch, never to GitHub
           echo itch > dist/itch/ostium_source.txt
+          cp -r dist/notices/. dist/itch/
           v="$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"
           /tmp/butler/butler push dist/itch lemoncarton/ostium:windows-playtest --userversion "$v" || \
             echo "::warning::itch.io Windows upload failed (see the butler output above); the GitHub release is unaffected"
