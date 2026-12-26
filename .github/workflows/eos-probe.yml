@@ -66,6 +66,8 @@ jobs:
           test -s build/windows/OstiumLinkTest.exe
           test -s build/windows/EOSSDK-Win64-Shipping.dll
           test -s build/OstiumLinkTest_mac.zip
+          ls build/windows
+          unzip -l build/OstiumLinkTest_mac.zip | grep -i dylib
 
       - uses: actions/upload-artifact@v4
         with:
