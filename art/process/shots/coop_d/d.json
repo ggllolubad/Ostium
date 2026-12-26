@@ -1,0 +1,467 @@
+{
+"cream": 1,
+"window": [
+0.0,
+0.0,
+1600.0,
+1000.0
+],
+"px": 2.4,
+"words": [
+{
+"text": "House Rules",
+"box": [
+420.0,
+72.0,
+1180.0,
+136.0
+],
+"size": 46,
+"font": "bl"
+},
+{
+"text": "Players, you included",
+"box": [
+464.0,
+146.0,
+860.0,
+180.0
+],
+"size": 25,
+"font": "sc",
+"left": 1
+},
+{
+"text": "The abbey holds four at most",
+"box": [
+464.0,
+178.0,
+860.0,
+204.0
+],
+"size": 17,
+"font": "it",
+"left": 1
+},
+{
+"text": "2",
+"box": [
+934.0,
+152.0,
+992.0,
+200.0
+],
+"size": 28,
+"font": "sc",
+"faint": 1
+},
+{
+"text": "3",
+"box": [
+1006.0,
+152.0,
+1064.0,
+200.0
+],
+"size": 28,
+"font": "sc",
+"faint": 1
+},
+{
+"text": "4",
+"box": [
+1078.0,
+152.0,
+1136.0,
+200.0
+],
+"size": 28,
+"font": "sc",
+"faint": 0
+},
+{
+"text": "Your gate",
+"box": [
+464.0,
+226.0,
+860.0,
+260.0
+],
+"size": 25,
+"font": "sc",
+"left": 1
+},
+{
+"text": "Who can find it",
+"box": [
+464.0,
+258.0,
+860.0,
+284.0
+],
+"size": 17,
+"font": "it",
+"left": 1
+},
+{
+"text": "Private",
+"box": [
+850.0,
+238.0,
+932.0,
+274.0
+],
+"size": 22,
+"font": "sc",
+"faint": 0,
+"right": 1
+},
+{
+"text": "Open to all",
+"box": [
+1068.0,
+238.0,
+1166.0,
+274.0
+],
+"size": 22,
+"font": "sc",
+"faint": 1,
+"left": 1
+},
+{
+"text": "Guests spend the abbey's Ostia",
+"box": [
+464.0,
+308.0,
+860.0,
+342.0
+],
+"size": 25,
+"font": "sc",
+"left": 1
+},
+{
+"text": "Hiring, buying and upgrades in the abbey",
+"box": [
+464.0,
+340.0,
+860.0,
+366.0
+],
+"size": 17,
+"font": "it",
+"left": 1
+},
+{
+"text": "No",
+"box": [
+850.0,
+320.0,
+932.0,
+356.0
+],
+"size": 22,
+"font": "sc",
+"faint": 1,
+"right": 1
+},
+{
+"text": "Yes",
+"box": [
+1068.0,
+320.0,
+1166.0,
+356.0
+],
+"size": 22,
+"font": "sc",
+"faint": 0,
+"left": 1
+},
+{
+"text": "Guests dismiss heroes and sell gear",
+"box": [
+464.0,
+390.0,
+860.0,
+424.0
+],
+"size": 25,
+"font": "sc",
+"left": 1
+},
+{
+"text": "What cannot be undone",
+"box": [
+464.0,
+422.0,
+860.0,
+448.0
+],
+"size": 17,
+"font": "it",
+"left": 1
+},
+{
+"text": "No",
+"box": [
+850.0,
+402.0,
+932.0,
+438.0
+],
+"size": 22,
+"font": "sc",
+"faint": 0,
+"right": 1
+},
+{
+"text": "Yes",
+"box": [
+1068.0,
+402.0,
+1166.0,
+438.0
+],
+"size": 22,
+"font": "sc",
+"faint": 1,
+"left": 1
+},
+{
+"text": "Guests spend gold at the merchant",
+"box": [
+464.0,
+472.0,
+860.0,
+506.0
+],
+"size": 25,
+"font": "sc",
+"left": 1
+},
+{
+"text": "During a descent",
+"box": [
+464.0,
+504.0,
+860.0,
+530.0
+],
+"size": 17,
+"font": "it",
+"left": 1
+},
+{
+"text": "No",
+"box": [
+850.0,
+484.0,
+932.0,
+520.0
+],
+"size": 22,
+"font": "sc",
+"faint": 1,
+"right": 1
+},
+{
+"text": "Yes",
+"box": [
+1068.0,
+484.0,
+1166.0,
+520.0
+],
+"size": 22,
+"font": "sc",
+"faint": 0,
+"left": 1
+},
+{
+"text": "Companions walk straight in",
+"box": [
+464.0,
+554.0,
+860.0,
+588.0
+],
+"size": 25,
+"font": "sc",
+"left": 1
+},
+{
+"text": "Without your being asked",
+"box": [
+464.0,
+586.0,
+860.0,
+612.0
+],
+"size": 17,
+"font": "it",
+"left": 1
+},
+{
+"text": "No",
+"box": [
+850.0,
+566.0,
+932.0,
+602.0
+],
+"size": 22,
+"font": "sc",
+"faint": 1,
+"right": 1
+},
+{
+"text": "Yes",
+"box": [
+1068.0,
+566.0,
+1166.0,
+602.0
+],
+"size": 22,
+"font": "sc",
+"faint": 0,
+"left": 1
+},
+{
+"text": "Newcomers join mid-descent",
+"box": [
+464.0,
+636.0,
+860.0,
+670.0
+],
+"size": 25,
+"font": "sc",
+"left": 1
+},
+{
+"text": "At the next crossroads",
+"box": [
+464.0,
+668.0,
+860.0,
+694.0
+],
+"size": 17,
+"font": "it",
+"left": 1
+},
+{
+"text": "No",
+"box": [
+850.0,
+648.0,
+932.0,
+684.0
+],
+"size": 22,
+"font": "sc",
+"faint": 0,
+"right": 1
+},
+{
+"text": "Yes",
+"box": [
+1068.0,
+648.0,
+1166.0,
+684.0
+],
+"size": 22,
+"font": "sc",
+"faint": 1,
+"left": 1
+},
+{
+"text": "Nell#0412",
+"box": [
+446.0,
+764.0,
+662.0,
+802.0
+],
+"size": 24,
+"font": "sc",
+"left": 1
+},
+{
+"text": "at the Smithy",
+"box": [
+446.0,
+798.0,
+662.0,
+826.0
+],
+"size": 18,
+"font": "it",
+"left": 1
+},
+{
+"text": "Send home",
+"box": [
+668.0,
+776.0,
+778.0,
+816.0
+],
+"size": 19,
+"font": "sc",
+"light": 1
+},
+{
+"text": "Brother Odo#9913",
+"box": [
+828.0,
+764.0,
+1044.0,
+802.0
+],
+"size": 24,
+"font": "sc",
+"left": 1
+},
+{
+"text": "in the garth",
+"box": [
+828.0,
+798.0,
+1044.0,
+826.0
+],
+"size": 18,
+"font": "it",
+"left": 1
+},
+{
+"text": "Send home",
+"box": [
+1050.0,
+776.0,
+1160.0,
+816.0
+],
+"size": 19,
+"font": "sc",
+"light": 1
+},
+{
+"text": "Done",
+"box": [
+720.0,
+868.0,
+880.0,
+926.0
+],
+"size": 30,
+"font": "it",
+"gold": 1
+}
+]
+}
