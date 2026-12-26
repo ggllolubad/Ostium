@@ -1,0 +1,322 @@
+"""Co-op's signs and screens as solids (2026-12-26): the hanging company sign of the abbey yard (two ways, A and B), the
+gate you stand before under "Play Together" (C) and the board of house rules (D).
+    python3 coop_signs.py <a|b|c|d> <out.png> [--px 2.4] [--n 4]
+Everything is laid out in stage px on one plane that stands square to the eye, so that names and numbers, which the game
+writes itself, are never aslant; boards, irons and chains stand before and behind that plane and show their sides.
+<out>.json says where the game's words go. The sign has a clear ground (RGBA)."""
+import json, sys
+import numpy as np
+from base import *
+import geo, shell, props as pr
+
+OAKS = [('#86623c', '#6c4e31'), ('#6a4c31', '#543c28'), ('#94703f', '#775833'), ('#6b5a48', '#57493b')]      # two near tones each: names have to be read on them
+PALE_ = ('#b39a6c', '#87704a')
+IRON_ = ('#5c5f6a', '#5a3a28')
+BRASS_ = ('#b08a42', '#6a5530')
+
+
+class Plane:
+    """a scene seen square on: pt(sx, sy, out) is the point `out` metres before the plane at that stage pixel"""
+    def __init__(s, U, FL, HZ, seed):
+        s.U, s.Z, s.HZ = U, FL / U, HZ
+        s.S = Scene(dict(cx=0.0, cz=0.0, E=0.0, HZ=HZ, FL=FL), seed)
+        s.words = []
+
+    def m(s, px): return px / s.U
+    def pt(s, sx, sy, out=0.0): return np.array([(sx - 800) / s.U, (s.HZ - sy) / s.U, s.Z - out])
+    def poly(s, P): return [((x - 800) / s.U, (s.HZ - y) / s.U) for x, y in P]
+    def word(s, text, box, size, font='sc', **k): s.words.append(dict(text=text, box=[round(float(v), 1) for v in box], size=size, font=font, **k))
+
+
+def plank(G, x0, y0, x1, y1, th=.05, out=0.0, c=OAKS[0], seed=1, wear=.0035, tilt=0.0, worn=.5, grey=.04, r=.007, along='x', bow=.0):
+    """a board whose face stands at the plane + out; its grain along x, its edges knocked about"""
+    w, h = G.m(x1 - x0), G.m(y1 - y0)
+    if along == 'x': m = rbox(w, h, th, r, (max(3, int(w / .05)), max(2, int(h / .04)), 1), wear, seed, 13, chips=2)
+    else:
+        m = rbox(h, w, th, r, (max(3, int(h / .05)), max(2, int(w / .04)), 1), wear, seed, 13, chips=2); V = m.V.copy(); m.V[:, 0], m.V[:, 1] = -V[:, 1], V[:, 0]
+    if bow: m.V[:, 2] += bow * (m.V[:, 0] / (w / 2)) ** 2
+    if tilt: m.rot('z', tilt)
+    c_ = G.pt((x0 + x1) / 2, (y0 + y1) / 2, out); m.move(c_[0], c_[1], c_[2] + th / 2)
+    G.S.add(m, 'wood', c[0], c[1], (1.15, grey, .16, worn * .5), shine=.14)
+    return m
+
+
+def shaped(G, P, th=.05, out=0.0, c=OAKS[0], seed=1, bevel=.006, holes=(), kind='wood', p=(1.15, .05, .12, .25), **k):
+    m = (holed(G.poly(P), [G.poly(h) for h in holes], th, bevel) if holes else plate(G.poly(P), th, bevel)); m.T = m.V.copy() + rng(seed).random(3) * 9
+    m.move(0, 0, G.Z - out); G.S.add(m, kind, c[0], c[1], p, **{'shine': .14, **k}); return m
+
+
+def iron(G, m, rust=.06, c=IRON_, **k): G.S.add(m, 'iron', c[0], c[1], (rust, 9, .35), **{'shine': .6, 'gloss': 12, **k})
+def brass(G, m, **k): G.S.add(m, 'brass', BRASS_[0], BRASS_[0], (-.4,), **{'shine': .22, 'gloss': 8, **k})
+
+
+def nail(G, x, y, out, r=4.0, seed=1):
+    m = lathe([(.0001, .55), (.45, .5), (.85, .25), (1, 0), (1, -.4)], 9, crease=.4).scale(G.m(r)).rot('x', -90); m.move(*G.pt(x, y, out)); iron(G, m, .1)
+
+
+def strap(G, x0, y0, x1, y1, out, seed=1, nails=(), gilt=False):
+    m = rbox(G.m(x1 - x0), G.m(y1 - y0), .007, .002, (4, 4, 1), .0008, seed, 20); c = G.pt((x0 + x1) / 2, (y0 + y1) / 2, out); (brass if gilt else iron)(G, m.move(c[0], c[1], c[2]))
+    for x, y in nails: nail(G, x, y, out + .003, 3.2)
+
+
+def eye(G, x, y, r=6.0, out=.0, th=1.7, turn=0):
+    a = np.linspace(0, 2 * np.pi, 13)[:-1]; m = tube(np.stack([np.cos(a) * G.m(r), np.sin(a) * G.m(r), 0 * a], 1), G.m(th), 7, closed=True)
+    if turn: m.rot('y', turn)
+    iron(G, m.move(*G.pt(x, y, out)), .08)
+
+
+def links(G, x, y0, y1, out=-.02, link=15.0, th=2.0, seed=1):
+    iron(G, chain(tuple(G.pt(x, y0, out)), tuple(G.pt(x, y1, out)), G.m(link), G.m(th), seed=seed), -.4, ('#5a5d66', '#5a5d66'))
+
+
+def lamp(G, x, y, out, size=1.0, k=1.0, top=None, seed=1, reach=.5, ry=20):
+    """an iron lantern with horn panes, its flame seen in it: the light everything here is seen by"""
+    S = G.S; p = G.pt(x, y, out); w, h = G.m(15 * size), G.m(46 * size); P = []
+    for a in (-1, 1):
+        for b in (-1, 1): P.append(beam((a * w, -h * .5, b * w), (a * w * .92, h * .5, b * w * .92), w * .17, w * .17, .001, .0004))
+    for yy, hh in ((-h * .5, .30), (0, .10), (h * .5, .24)):
+        for a in (-1, 1): P += [beam((-w, yy, a * w), (w, yy, a * w), w * .14, w * hh, .001, .0004), beam((a * w, yy, -w), (a * w, yy, w), w * .14, w * hh, .001, .0004)]
+    P.append(rbox(2.7 * w, w * .22, 2.7 * w, .001).move(0, -h * .5 - w * .2, 0))
+    e = w * 1.42; P.append(lathe([(e * 1.22, h * .5), (e * 1.26, h * .55), (e * .8, h * .74), (e * .34, h * .90), (e * .30, h * 1.0), (e * .38, h * 1.03), (e * .08, h * 1.12)], 4, crease=.9).rot('y', 45))
+    a = np.linspace(0, 2 * np.pi, 13)[:-1]; P.append(tube(np.stack([np.cos(a) * w * .42, h * 1.18 + np.sin(a) * w * .42, 0 * a], 1), w * .085, 6, closed=True))
+    m = add(P).rot('y', ry).move(*p); m.T += 3; iron(G, m, .05, shadow=False)
+    q = [plate([(-w * .92, -h * .48), (w * .92, -h * .48), (w * .86, h * .48), (-w * .86, h * .48)], .0012).move(0, 0, -w * .96).rot('y', 90 * i) for i in range(4)]
+    S.add(add(q).rot('y', ry).move(*p), 'glass', '#f0a848', p=(1.5,), shadow=False, ink=.6)
+    if top is not None: links(G, x, top, y - 46 * size * 1.2, out, 11 * size, 1.5 * size, seed)
+    S.lamp(tuple(p), '#ffc080', k, .012, 8, reach); S.glows.append((tuple(p), .5 * size * 400 / G.U, '#ffa850', .20))
+
+
+def key(G, x, y, out, L=60, turn=0, gilt=False):
+    """an iron key hung by its bow from a nail at (x, y): whoever has it can come in"""
+    w = L * .20; a = np.linspace(0, 2 * np.pi, 15)[:-1]; f = lambda px, py, o=0: G.pt(x + px, y + py, out + o); P = []
+    P.append(tube([f(np.cos(q) * w, w * 1.0 + np.sin(q) * w * .86) for q in a], G.m(L * .040), 7, closed=True))
+    P.append(tube([f(0, w * 1.85), f(0, L * .95)], G.m(L * .046), 8)); P.append(tube([f(-L * .07, w * 2.15), f(L * .07, w * 2.15)], G.m(L * .05), 8))
+    for q, l in ((.70, .20), (.86, .24)): P.append(rbox(G.m(L * l), G.m(L * .085), G.m(L * .05), .0008).move(*f(L * l / 2, L * q)))
+    (brass if gilt else iron)(G, add(P)); nail(G, x, y, out + G.m(L * .03), L * .062)
+
+
+def ringlet(G, x, y, r, out):
+    """an iron ring let into a board, for a hero's likeness"""
+    a = G.m(r); iron(G, lathe([(a * .97, .0), (a * 1.0, .006), (a * 1.13, .0075), (a * 1.24, .004), (a * 1.27, -.004)], 30, crease=.5).rot('x', -90).move(*G.pt(x, y, out)), .04, shine=.8)
+    G.S.add(lathe([(.0001, .0008), (a, .0008), (a, -.002)], 30).rot('x', -90).move(*G.pt(x, y, out)), 'plain', '#16110d', ink=.2, shine=0)
+
+
+TOP = -70      # everything hangs from above the screen (Cole, 2026-12-26): no post, which would end in mid-air on a wider screen. In the game the chain is laid again and again upwards, so a taller one is no trouble either
+
+
+def light_yard(G, k=1.0):
+    S = G.S; S.amb = (.075, .078, .100); S.expo = 1.75; S.vig = 0; S.soot = (90, 100, 0)
+    S.moon((.55, -.62, .80), '#93a8e0', .36 * k, .03, 8, haze=0)
+    S.lamp(tuple(G.pt(420, 330, 1.5)), '#ffb878', .85 * k, .15, 6, .25, gi=True)      # the yard's own lanterns and windows, from below to the right
+
+
+PEOPLE = [('Cole', 'in the church', ['vessel', 'bulwark'], True), ('Nell', 'at the Smithy', ['oracle'], False), ('Brother Odo', 'in the garth', ['duelist'], False), (None, 'a place is free', [], False)]
+
+
+def sign_a(px, n=4):
+    """A: a ladder of planks, one a player, hung from chains under a carved head; it is as long as the company is"""
+    G = Plane(400, 1400, 700, 5); light_yard(G)
+    L, R = 34, 306
+    for x in (70, 270): links(G, x, TOP, 80, -.004, 17, 2.5, x)
+    head = [(L, 92), (L + 26, 88), (L + 44, 74), (L + 80, 70), (L + 104, 60), (170, 54), (R - 104, 60), (R - 80, 70), (R - 44, 74), (R - 26, 88), (R, 92), (R, 176), (R - 12, 186), (L + 12, 186), (L, 176)]
+    inn = [(170 + (x - 170) * .915, 122 + (y - 122) * .84) for x, y in head]
+    shaped(G, head, .040, 0, OAKS[1], 3, .005)
+    shaped(G, head, .016, .014, OAKS[0], 4, .005, [inn])
+    for x, y in ((L + 11, 102), (R - 11, 102), (L + 11, 174), (R - 11, 174)): nail(G, x, y, .016, 4.2)
+    for x in (70, 270): eye(G, x, 84, 6, .0, 2.0, 70)
+    plank(G, 72, 124, 268, 154, .012, .013, PALE_, 9, .0012, -.4, .2, .0, .003)
+    for x in (80, 260): nail(G, x, 139, .014, 3.0)
+    G.word('The Company', (60, 80, 280, 120), 33, 'bl'); G.word('Cole#4821', (84, 124, 256, 154), 25, 'sc', pale=1); G.word('Private gate  ·  3 of 4', (60, 155, 280, 180), 17, 'it')
+    y = 210; H = 64; gap = 23
+    for i, (nm, at, heroes, host) in enumerate(PEOPLE[:n]):
+        for x in (70, 270): links(G, x, y - gap - 5, y + 8, -.016, 13, 1.9, i + x)
+        tl = (-.5, .6, -.3, .5)[i]
+        if nm:
+            plank(G, L + 4, y, R - 4, y + H, .042, .002 + .004 * (i % 2), (OAKS[0], OAKS[2], OAKS[0])[i], 20 + i, .004, tl, .6)
+            for x0, x1 in ((L + 1, L + 15), (R - 15, R - 1)): strap(G, x0, y - 2, x1, y + H + 2, .008 + .004 * (i % 2), i, [((x0 + x1) / 2, y + 13), ((x0 + x1) / 2, y + H - 13)], host)
+            if host: key(G, R + 13, y + 20, .02, 46)
+            w = 0
+            for j, h in enumerate(heroes[::-1]): ringlet(G, R - 40 - j * 40, y + H / 2, 16.5, .004 + .004 * (i % 2)); G.word('@' + h, (R - 56.5 - j * 40, y + H / 2 - 16.5, R - 23.5 - j * 40, y + H / 2 + 16.5), 33, 'face'); w = 40 * (j + 1)
+            G.word(nm, (L + 24, y + 5, R - 24 - w, y + 38), 27, 'sc', left=1); G.word(at, (L + 24, y + 35, R - 24 - w, y + 60), 18, 'it', left=1)
+        else:      # a free place: only the bare lath the next plank will hang from
+            plank(G, L + 12, y + 8, R - 12, y + 34, .020, -.004, OAKS[3], 40, .003, tl, .3, .35); G.word(at, (L + 24, y + 8, R - 24, y + 34), 18, 'it', faint=1); H = 40
+        y += H + gap
+    y += 4
+    for (x0, x1, t) in ((L, 164, 'House rules'), (176, R, 'Close the gate')):
+        for x in (x0 + 18, x1 - 18): links(G, x, y - gap - 10, y + 6, -.014, 11, 1.6, x)
+        c = 9; P = [(x0 + c, y), (x1 - c, y), (x1, y + c), (x1, y + 42 - c), (x1 - c, y + 42), (x0 + c, y + 42), (x0, y + 42 - c), (x0, y + c)]
+        shaped(G, P, .026, .004, OAKS[2], x0, .005); G.word(t, (x0 + 6, y, x1 - 6, y + 42), 20, 'sc')
+    lamp(G, 350, 112, .10, 1.0, .62, TOP, 4, 3.5)
+    return G, (-10, 0, 400, y + 60)
+
+
+def sign_b(px, n=4):
+    """B: one tall board under a little shingled roof, like a wayside shrine; every place has its groove, and a player's slat is slid into it"""
+    G = Plane(400, 1400, 700, 6); light_yard(G); L, R = 36, 304
+    for x in (86, 254): links(G, x, TOP, 74, -.010, 17, 2.5, x)
+    bot = 522
+    for k, (a, b) in enumerate(((L + 8, 104), (105, 172), (173, 238), (239, R - 8))): plank(G, a, 96, b, bot, .022, -.012, OAKS[(k + 1) % 4], 50 + k, .002, 0, .3, .2, .003, along='y')
+    for x0, x1 in ((L, L + 18), (R - 18, R)): plank(G, x0, 84, x1, bot + 10, .060, .022, OAKS[1], int(x0) + 3, .004, 0, .4, .15, .006, along='y')
+    plank(G, L - 6, bot - 4, R + 6, bot + 18, .070, .030, OAKS[0], 61, .004, 0, .5)
+    # the roof: two slopes of split shingles, a ridge, barge boards
+    q = rng(4)
+    for s in (-1, 1):
+        for row in range(5):
+            for k in range(4):
+                a = 4 + row * 31; b = a + 39; ax, bx = 170 + s * a, 170 + s * min(b, 164); ay, by = 40 + a * .42, 40 + min(b, 164) * .42; out = .105 - .052 * k + q.normal() * .002
+                m = rbox(np.hypot(G.m(bx - ax), G.m(by - ay)), .010, .050, .002, (2, 1, 2), .0016, int(q.integers(1e6)), 30); m.rot('z', -s * np.degrees(np.arctan(.42)) + q.normal() * .8); c = G.pt((ax + bx) / 2, (ay + by) / 2 - 5 + row * -.6, out); G.S.add(m.move(*c), 'wood', *(('#5a5048', '#3a342e') if q.random() < .5 else ('#66553f', '#42372a')), (2.0, .4, .2, .2), shine=.12)
+        shaped(G, [(170, 44), (170 + s * 160, 44 + 160 * .42), (170 + s * 160, 44 + 160 * .42 + 15), (170, 61)], .016, .128, OAKS[0], 70 + s, .003)
+    shaped(G, [(L + 14, 98), (170, 48), (R - 14, 98), (R - 14, 158), (L + 14, 158)], .020, .004, OAKS[1], 77, .003)
+    plank(G, 72, 160, 268, 192, .012, .012, PALE_, 9, .0012, .3, .2, .0, .003)
+    for x in (80, 260): nail(G, x, 176, .013, 3.0)
+    G.word('The Company', (60, 112, 280, 154), 34, 'bl'); G.word('Cole#4821', (84, 160, 256, 192), 25, 'sc', pale=1); G.word('Private gate  ·  3 of 4', (56, 193, 284, 218), 17, 'it')
+    y, H = 224, 66
+    for i, (nm, at, heroes, host) in enumerate(PEOPLE):
+        plank(G, L + 16, y + H - 1, R - 16, y + H + 7, .034, .014, OAKS[1], 90 + i, .002, 0, .4, .1, .003)
+        if i < n and nm:
+            plank(G, L + 20, y + 4, R - 20, y + H - 2, .020, .008, OAKS[(i * 2) % 4 if i else 2], 80 + i, .003, (-.25, .3, -.2, .3)[i], .7, .05, .004)
+            w = 0
+            for j, h in enumerate(heroes[::-1]): ringlet(G, R - 46 - j * 40, y + H / 2, 16.5, .009); G.word('@' + h, (R - 62.5 - j * 40, y + H / 2 - 16.5, R - 29.5 - j * 40, y + H / 2 + 16.5), 33, 'face'); w = 40 * (j + 1)
+            G.word(nm, (L + 32, y + 6, R - 28 - w, y + 38), 26, 'sc', left=1); G.word(at, (L + 32, y + 35, R - 28 - w, y + 60), 18, 'it', left=1)
+        else: G.word('a place is free', (L + 24, y + 6, R - 24, y + H - 4), 19, 'it', faint=1)
+        y += H + 7
+    y = bot + 40
+    for (x0, x1, t) in ((L, 164, 'House rules'), (176, R, 'Close the gate')):
+        for x in (x0 + 18, x1 - 18): links(G, x, bot + 14, y + 6, -.004, 11, 1.6, x)
+        c = 9; P = [(x0 + c, y), (x1 - c, y), (x1, y + c), (x1, y + 42 - c), (x1 - c, y + 42), (x0 + c, y + 42), (x0, y + 42 - c), (x0, y + c)]
+        shaped(G, P, .026, .010, OAKS[2], x0, .005); G.word(t, (x0 + 6, y, x1 - 6, y + 42), 20, 'sc')
+    lamp(G, 352, 150, .10, 1.0, .62, TOP, 4, 3.5)
+    return G, (-10, 0, 400, y + 60)
+
+
+# ================================================================== C: before the gate
+def at(G, sx, sy, out):
+    """the point `out` before the plane that is SEEN at that stage pixel"""
+    k = (G.Z - out) / G.Z; return np.array([(sx - 800) / G.U * k, (G.HZ - sy) / G.U * k, G.Z - out])
+
+
+def gate_wall(G, zw, opening=None, seed=31):
+    W, H, y0 = 7.4, 4.2, -2.1; hs = [opening + (W / 2, -y0)] if opening is not None else ()
+    st, bd = shell.masonry(W, H, 'grey', seed, holes=hs); o = (-W / 2, y0, zw); n = (0, 0, -1)
+    G.S.add(shell.on(st, o, (1, 0, 0), (0, 1, 0), n), 'stone', '#6d675d', '#58534c', (.5, .5, .8)); G.S.add(shell.on(bd, o, (1, 0, 0), (0, 1, 0), n), 'mortar', '#3b362f', ink=.6)
+
+
+def lamps_c(G, L, k=1.0):
+    S = G.S; S.amb = (.052, .054, .070); S.expo = 1.75; S.vig = .55; S.focus = (0, .10); S.soot = (90, 100, 0)
+    S.moon((.35, -.75, .6), '#8fa4dc', .10, .05, 6, haze=0)
+    for x, y, o, sz, kk in L: lamp(G, x, y, o, sz, kk * k, -60, int(x), 1.1, 24)
+    S.lamp(tuple(G.pt(800, 760, 1.25)), '#ffb878', .58 * k, .20, 6, .35)      # the porter's own light, at our back
+
+
+COMPANIONS = [('Nell#0412', 'in the abbey  ·  2 of 4', 'Knock'), ('Bram#2207', 'below  ·  3 of 4', 'Knock'), ('Sister Agnes#7750', 'in the abbey  ·  1 of 4', 'Walk in'), ('Odo#9913', 'gate shut', ''), ('Wat#3086', 'gate shut', ''), ('Ysolde#1174', 'gate shut', '')]
+OPEN = [('Hob the Lesser#5521', 'in the abbey  ·  1 of 4', 'Walk in'), ('Marrow#0093', 'in the abbey  ·  3 of 4', 'Walk in'), ('Tamsin#8840', 'below, no newcomers', ''), ('Father Gorse#6612', 'full  ·  4 of 4', '')]
+
+
+def rack(G, x0, x1, title, rows, seed):
+    """a rack of oak on the wall, a tally for every gate; a key hangs by the ones that will open"""
+    y0, y1 = 128, 862
+    for k, x in enumerate(np.linspace(x0 + 6, x1 - 6, 6)[:-1]): plank(G, x, y0 + 40, x + (x1 - x0 - 12) / 5 - 2, y1 - 8, .025, -.045, OAKS[1], seed + k, .003, 0, .3, .12, .004, along='y')
+    for a, b in ((x0 - 4, x0 + 22), (x1 - 22, x1 + 4)): plank(G, a, y0 + 30, b, y1, .070, .000, OAKS[0], seed + int(a), .004, 0, .5, .05, .007, along='y')
+    plank(G, x0 - 14, y1 - 12, x1 + 14, y1 + 20, .085, .008, OAKS[0], seed + 11, .005, 0, .5)
+    c = (x0 + x1) / 2; P = [(x0 - 14, y0 + 16), (x0 + 30, y0 + 10), (c - 110, y0 - 4), (c, y0 - 18), (c + 110, y0 - 4), (x1 - 30, y0 + 10), (x1 + 14, y0 + 16), (x1 + 14, y0 + 62), (x0 - 14, y0 + 62)]
+    shaped(G, P, .060, .012, OAKS[2], seed + 12, .007); [nail(G, x, y0 + 40, .013, 6) for x in (x0 + 8, x1 - 8)]
+    G.word(title, (x0, y0 + 2, x1, y0 + 58), 38, 'bl'); y = y0 + 84; q = rng(seed)
+    for i, (nm, st, go) in enumerate(rows):
+        a, b = x0 + 34, x1 - 34; H = 84; t = q.normal() * .35
+        for x in (a + 26, b - 26): links(G, x, y - 14, y + 8, -.006, 14, 2.0, i + int(x))
+        lit = bool(go); plank(G, a, y, b, y + H, .032, .004, OAKS[2] if lit else OAKS[3], seed + 30 + i, .004, t, .6, .02 if lit else .35)
+        if lit: key(G, b - 34, y + 12, .012, 60, gilt=True)
+        G.word(nm, (a + 18, y + 6, b - 64, y + 46), 27, 'sc', left=1, faint=int(not lit)); G.word(st, (a + 18, y + 45, b - (150 if go else 20), y + 76), 19, 'it', left=1, faint=int(not lit))
+        if go: G.word(go, (b - 168, y + 45, b - 62, y + 76), 21, 'sc', right=1, press=1)
+        y += H + 24
+
+
+def gate(px):
+    """C: the abbey gate from within, shut. On its left the rack of your companions, on its right the open abbeys; on the gate your own name, and the bar you lift to open it"""
+    G = Plane(455, 1000, 470, 8); S = G.S; zw = 2.62; ho = shell.arch(1.42, 2.95, 'pointed', 26, 0, -2.02); gate_wall(G, zw, ho)
+    fr = shell.dressing(ho, .17, 6, .05, .26, .30, sill=False, bevel=.016); S.add(fr.place((0, 0, zw), (1, 0, 0), (0, 1, 0), (0, 0, -1)), 'stone', '#8a8272', '#6f685c', (.4, .5, .5))
+    import shapely.geometry as sg
+    A_ = sg.Polygon(ho).buffer(.03); zd = zw + .24; q = rng(12); e = np.linspace(-.74, .74, 10)
+    for k in range(9):      # the leaves: upright oak, the joint of the two in the middle
+        p = A_.intersection(sg.box(e[k] + .003, -2.1, e[k + 1] - .003, 2)); P = np.array(p.exterior.coords)[:-1][::-1]; m = plate(P, .06, .006); m.T = m.V[:, [1, 0, 2]].copy() + q.random(3) * 9; roughen(m, .0016, 14, k); S.add(m.move(0, 0, zd + q.normal() * .003), 'wood', *OAKS[(k * 3 + 1) % 4 if k % 4 else 1], (1.2, .10, .2, .2), shine=.12)
+    for y, w in ((.52, .60), (-.42, .72), (-1.35, .72)):
+        for s in (-1, 1):
+            t = np.linspace(0, 1, 9); P = [(s * (w - .02), y - .045)] + [(s * (w - .06 - u * (w - .16)), y - .045 + .018 * u) for u in t] + [(s * .045, y)] + [(s * (w - .06 - u * (w - .16)), y + .045 - .018 * u) for u in t[::-1]] + [(s * (w - .02), y + .045)]
+            iron(G, plate(P, .012, .003).move(0, 0, zd - .012), .10)
+            for u in np.linspace(.14, w - .08, 4): m = lathe([(.0001, .006), (.007, .005), (.012, .002), (.013, 0)], 9).rot('x', -90); iron(G, m.move(s * u, y, zd - .013), .1)
+    lamps_c(G, [(526, 236, .02, 1.5, .62), (1074, 236, .02, 1.5, .62)])
+    rack(G, 44, 488, 'Companions', COMPANIONS, 100); rack(G, 1112, 1556, 'Open abbeys', OPEN, 200)
+    # your own board, hung on the gate
+    L, R = 628, 972
+    for x in (690, 910): links(G, x, 168, 226, -.03, 20, 2.8, x); nail(G, x, 166, -.03, 7)
+    P = [(L, 236), (L + 40, 228), (740, 222), (800, 210), (860, 222), (R - 40, 228), (R, 236), (R, 552), (R - 14, 564), (L + 14, 564), (L, 552)]
+    shaped(G, P, .045, 0, OAKS[1], 40, .006); inn = [(800 + (x - 800) * .93, 392 + (y - 392) * .935) for x, y in P]; shaped(G, P, .016, .015, OAKS[0], 41, .005, [inn])
+    G.word('Your name', (L, 236, R, 270), 23, 'sc'); plank(G, L + 40, 274, R - 40, 318, .012, .014, PALE_, 42, .0012, 0, .2, 0, .003); G.word('Cole', (L + 52, 274, R - 52, 318), 28, 'sc', pale=1)
+    G.word('Companions find you as', (L, 322, R, 350), 18, 'it'); G.word('Cole#4821', (L, 346, R, 392), 36, 'sc')
+    for x0, x1, t, on in ((L + 30, 794, 'Private', 1), (806, R - 30, 'Open to all', 0)):
+        plank(G, x0, 408, x1, 454, .022, .026 if on else .006, OAKS[2] if on else OAKS[3], x0, .003, 0, .6, 0 if on else .3); G.word(t, (x0, 408, x1, 454), 23, 'sc', faint=1 - on)
+        if on: [nail(G, x, 431, .027, 4.5) for x in (x0 + 11, x1 - 11)]
+    G.word('Only who knows your tag finds you,', (L, 458, R, 482), 17, 'it'); G.word('and you let each one in.', (L, 480, R, 504), 17, 'it')
+    plank(G, 712, 510, 888, 546, .020, .012, OAKS[2], 47, .003, .3); G.word('House rules', (712, 510, 888, 546), 21, 'sc')
+    # the bar across the gate: lift it and your abbey stands open
+    for x in (572, 1028): m = rbox(G.m(30), G.m(120), .012, .003); c = at(G, x, 634, -.06); iron(G, m.move(*c), .1); m = beam(tuple(at(G, x - 13, 668, .075)), tuple(at(G, x + 13, 668, .075)), .10, .026, .004, .001); iron(G, m, .1); strap(G, x - 13, 616, x + 13, 676, .075)
+    plank(G, 536, 592, 1064, 662, .085, .045, OAKS[2], 49, .007, 0, .8, 0, .014); G.word('Open the gate', (600, 592, 1000, 662), 42, 'bl', press=1)
+    # and the slate for a tag that hangs in no rack
+    L, R = 566, 1034
+    for x in (620, 980): links(G, x, 664, 742, -.03, 20, 2.8, x)
+    plank(G, L, 738, R, 862, .040, .000, OAKS[1], 51, .005, 0, .5); G.word('Knock at another gate, by its name tag', (L, 742, R, 776), 20, 'it')
+    plank(G, L + 26, 780, 868, 836, .012, .014, PALE_, 52, .0014, 0, .2, 0, .003); G.word('Nell#0412', (L + 44, 780, 860, 836), 28, 'sc', pale=1, left=1)
+    plank(G, 884, 778, R - 24, 838, .030, .022, OAKS[2], 53, .003, 0, .6); G.word('Knock', (884, 778, R - 24, 838), 28, 'sc', press=1)
+    G.word('Play Together', (400, 18, 1200, 96), 60, 'bl', gold=1); G.word('Leave', (720, 900, 880, 950), 26, 'it', gold=1)
+    return G, (0, 0, 1600, 1000)
+
+
+# ================================================================== D: the house rules
+RULES = [('Your gate', 'Who can find it', ('Private', 'Open to all'), 0), ('Guests spend the abbey\'s Ostia', 'Hiring, buying and upgrades in the abbey', ('No', 'Yes'), 1), ('Guests dismiss heroes and sell gear', 'What cannot be undone', ('No', 'Yes'), 0), ('Guests spend gold at the merchant', 'During a descent', ('No', 'Yes'), 1),
+         ('Companions walk straight in', 'Without your being asked', ('No', 'Yes'), 1), ('Newcomers join mid-descent', 'At the next crossroads', ('No', 'Yes'), 0)]
+
+
+def bolt(G, x0, x1, y, on):
+    """a door bolt on its plate: shot to the left or to the right"""
+    strap(G, x0, y - 17, x1, y + 17, .010, 1, [(x0 + 8, y - 9), (x0 + 8, y + 9), (x1 - 8, y - 9), (x1 - 8, y + 9)])
+    w = (x1 - x0); a, b = (x0 + w * .46, x1 - 10) if on else (x0 + 10, x0 + w * .54)
+    brass(G, tube([G.pt(a, y, .026), G.pt(b, y, .026)], G.m(8.5), 12)); k = b - 13 if on else a + 13; brass(G, lathe([(.0001, .034), (.010, .032), (.013, .025), (.010, .016), (.006, .012), (.006, 0)], 14).scale(1.0).rot('x', -90).move(*G.pt(k, y, .034)))
+    for x in (x0 + w * .28, x1 - w * .28): t = np.linspace(0, np.pi, 9); iron(G, sweep(np.array([G.pt(x, y + np.cos(q) * 13, .012 + np.sin(q) * .028) for q in t]), [(-.006, -.0015), (.006, -.0015), (.006, .0015), (-.006, .0015)], up=(1, 0, 0)), .06)
+
+
+def rules(px):
+    """D: the board of house rules, a bolt to every line; under it the players, each with a tally that sends them home"""
+    G = Plane(455, 1000, 470, 9); gate_wall(G, 2.62, None, 77); lamps_c(G, [(330, 300, .06, 1.7, .85), (1270, 300, .06, 1.7, .85)]); L, R = 420, 1180
+    for x in (520, 1080): links(G, x, -40, 74, -.02, 24, 3.2, x)
+    P = [(L, 92), (L + 80, 82), (680, 72), (800, 50), (920, 72), (R - 80, 82), (R, 92), (R, 716), (R - 16, 730), (L + 16, 730), (L, 716)]; shaped(G, P, .05, 0, OAKS[1], 40, .007)
+    inn = [(800 + (x - 800) * .965, 398 + (y - 398) * .955) for x, y in P]; shaped(G, P, .02, .018, OAKS[0], 41, .006, [inn])
+    for x in (L + 13, R - 13): [nail(G, x, y, .019, 6) for y in (112, 400, 704)]
+    G.word('House Rules', (L, 72, R, 136), 46, 'bl'); y = 146
+    G.word('Players, you included', (L + 44, y, 860, y + 34), 25, 'sc', left=1); G.word('The abbey holds four at most', (L + 44, y + 32, 860, y + 58), 17, 'it', left=1)
+    for i, t in enumerate('234'): x = 934 + i * 72; on = t == '4'; plank(G, x, y + 6, x + 58, y + 54, .022, .030 if on else .008, OAKS[2] if on else OAKS[3], 60 + i, .003, 0, .6, 0 if on else .3); G.word(t, (x, y + 6, x + 58, y + 54), 28, 'sc', faint=1 - on)
+    y += 80
+    for i, (t, u, (a, b), on) in enumerate(RULES):
+        plank(G, L + 40, y - 10, R - 40, y - 6, .008, .004, OAKS[3], 70 + i, .001, 0, .2, .2, .002)
+        G.word(t, (L + 44, y, 860, y + 34), 25, 'sc', left=1); G.word(u, (L + 44, y + 32, 860, y + 58), 17, 'it', left=1); bolt(G, 940, 1060, y + 30, on)
+        G.word(a, (850, y + 12, 932, y + 48), 22, 'sc', faint=on, right=1); G.word(b, (1068, y + 12, 1166, y + 48), 22, 'sc', faint=1 - on, left=1); y += 82
+    y = 760
+    for i, (nm, at_) in enumerate((('Nell#0412', 'at the Smithy'), ('Brother Odo#9913', 'in the garth'))):
+        x0 = L + 6 + i * 382; x1 = x0 + 366
+        for x in (x0 + 40, x1 - 40): links(G, x, 732, y + 10, -.01, 17, 2.4, x)
+        plank(G, x0, y, x1, y + 72, .036, .003, OAKS[2], 90 + i, .004, (-.3, .3)[i], .6); G.word(nm, (x0 + 20, y + 4, x1 - 130, y + 42), 24, 'sc', left=1); G.word(at_, (x0 + 20, y + 38, x1 - 130, y + 66), 18, 'it', left=1)
+        plank(G, x1 - 124, y + 16, x1 - 14, y + 56, .014, .014, OAKS[1], 95 + i, .002, 0, .4); G.word('Send home', (x1 - 124, y + 16, x1 - 14, y + 56), 19, 'sc', light=1)
+    G.word('Done', (720, 868, 880, 926), 30, 'it', gold=1); return G, (0, 0, 1600, 1000)
+
+
+def draw(which, out, px=2.4, n=4):
+    from PIL import Image
+    G, win = dict(a=sign_a, b=sign_b)[which](px, n) if which in 'ab' else dict(c=gate, d=rules)[which](px)
+    im = G.S.shot(px, win, spp=1.5); v = (np.clip(im, 0, 1) * 255 + .5).astype(np.uint8)
+    if which in 'ab':
+        cov = np.asarray(G.S.g['oid']) >= 0; ink = np.asarray(G.S.inkA); v = np.dstack([np.where(cov[..., None], v, (INK * 255).astype(np.uint8)).astype(np.uint8), (np.where(cov, 1.0, ink) * 255 + .5).astype(np.uint8)])
+    Image.fromarray(v).save(out); json.dump(dict(cream=int(which in 'cd'), window=[float(q) for q in win], px=px, words=G.words), open(out.rsplit('.', 1)[0] + '.json', 'w'), indent=0)
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]; opt = lambda k, d: (a.pop(a.index(k) + 1), a.remove(k))[0] if k in a else d
+    px, n = float(opt('--px', 2.4)), int(opt('--n', 4)); draw(a[0], a[1], px, n)
