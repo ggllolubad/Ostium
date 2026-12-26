@@ -21,3 +21,6 @@ balance/local/*.log
 patch_notes.json
 art/party/revision/out/
 art/process/shots/
+
+# Epic Online Services: fetched by the build (tools/eos/install.py), never committed (2026-12-26)
+addons/

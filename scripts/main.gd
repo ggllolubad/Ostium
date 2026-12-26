@@ -120,6 +120,7 @@ func _ready() -> void:
 	coop = Coop.new()
 	coop.name = "Coop"   # the same path on every machine, for its RPCs
 	coop.main = self
+	coop.knocks_changed.connect(_coop_knocks_changed)
 	add_child(coop)
 	hub = Hub.new()
 	hub.main = self
@@ -4214,6 +4215,78 @@ func coop_note(text: String) -> void:
 		run_ui._toast(text)
 	elif hub != null and hub.visible and hub.title_ui == null:
 		hub.note(text)
+
+## A slip of parchment over whatever screen is up: someone knocks at the host's gate, or a word for a player who is home
+## again. `answers`: [[text, Callable]], none for a word that goes by itself.
+var _gate_slips := {}
+func _gate_slip(key, text: String, answers: Array) -> void:
+	_gate_slip_away(key)
+	var p := PanelContainer.new()
+	p.theme = theme
+	p.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(24, 12)))
+	p.z_index = 96
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	p.add_child(row)
+	row.add_child(UiStyle.label(text, 21, UiStyle.font_it, UiStyle.INK))
+	for a in answers:
+		var b := Button.new()
+		b.text = a[0]
+		b.focus_mode = Control.FOCUS_NONE
+		b.custom_minimum_size = Vector2(130, 42)
+		b.add_theme_font_size_override("font_size", 19)
+		b.pressed.connect(a[1])
+		row.add_child(b)
+	if not answers.is_empty():
+		UiStyle.red_button(row.get_child(1))
+	else:
+		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(p)
+	_gate_slips[key] = p
+	_lay_gate_slips()
+	if answers.is_empty():
+		var tw := p.create_tween()
+		tw.tween_interval(6.0)
+		tw.tween_property(p, "modulate:a", 0.0, 0.6)
+		tw.tween_callback(func(): _gate_slip_away(key))
+
+func _lay_gate_slips() -> void:
+	var y := 18.0
+	for k in _gate_slips:
+		var p: Control = _gate_slips[k]
+		p.size = p.get_combined_minimum_size()
+		p.position = Vector2(roundf(800.0 - p.size.x / 2.0), y)
+		y += p.size.y + 8.0
+
+func _gate_slip_away(key) -> void:
+	if _gate_slips.has(key):
+		if is_instance_valid(_gate_slips[key]):
+			_gate_slips[key].queue_free()
+		_gate_slips.erase(key)
+		_lay_gate_slips()
+
+## Host: someone stands at the gate and has to be let in.
+func coop_knock(k: Dictionary) -> void:
+	var id := int(k.peer)
+	_gate_slip(id, "%s knocks at your gate." % (k.tag if k.tag != "" else k.name),
+		[["Let in", func(): coop.answer(id, true)], ["Turn away", func(): coop.answer(id, false)]])
+
+func _coop_knocks_changed() -> void:
+	for key in _gate_slips.keys():
+		if typeof(key) == TYPE_INT and not coop.knocks.any(func(k): return int(k.peer) == key):
+			_gate_slip_away(key)   # answered, or gone again
+
+func coop_told(text: String) -> void:
+	_gate_slip("word", text, [])
+
+## The host's own gate fell shut (the line to Epic was lost) while the company stood in the abbey: the abbey is theirs alone.
+func coop_gate_fell(text: String) -> void:
+	if hub != null and hub.visible:
+		coop_roster_changed()
+		if hub.title_ui == null:
+			hub.note(text, 7.0)
+	elif run_ui != null and run_ui.visible:
+		run_ui._toast(text)
 
 ## Out of the company (the host closed the gate, or we left): home to our own abbey, at the title.
 func coop_lost() -> void:

@@ -851,11 +851,21 @@ func _presence() -> void:
 		row.add_child(at)
 		col.add_child(row)
 	if co.is_host:
-		var ips: Array = Array(IP.get_local_addresses()).filter(func(a): return String(a).count(".") == 3 and not String(a).begins_with("127.") and not String(a).begins_with("169.254"))
-		var gate := _engraved("Knock at %s" % (" or ".join(ips.slice(0, 2)) if not ips.is_empty() else "your address"), 20, UiStyle.font_it)
+		var gate: Label
+		if co.online:
+			gate = _engraved(co.my_tag, 27, UiStyle.font_sc)
+			gate.tooltip_text = "Your name tag. Companions type it under Play together on the title. Click to copy it."
+			gate.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			gate.gui_input.connect(func(ev: InputEvent):
+				if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+					DisplayServer.clipboard_set(co.my_tag)
+					note("Your name tag is copied: %s." % co.my_tag))
+		else:
+			var ips := Coop.addresses()
+			gate = _engraved("Knock at %s" % (" or ".join(ips.slice(0, 2)) if not ips.is_empty() else "your address"), 20, UiStyle.font_it)
+			gate.tooltip_text = "Companions knock at this address (port %d) from Play together on the title. Over the internet, share a VPN such as Tailscale, or forward the port." % Coop.PORT
 		gate.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		gate.tooltip_text = "Companions knock at this address (port %d) from Play together on the title. Over the internet, share a VPN such as Tailscale, or forward the port." % Coop.PORT
-		gate.mouse_filter = Control.MOUSE_FILTER_PASS
+		gate.mouse_filter = Control.MOUSE_FILTER_STOP if co.online else Control.MOUSE_FILTER_PASS
 		col.add_child(gate)
 	# the tag hung beneath the board on two short chains, once the board knows its height
 	var hang := func():
@@ -914,6 +924,14 @@ func _chain(parent: Control, pos: Vector2, length: float) -> void:
 	c.size = Vector2(16, length)
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(c)
+
+## Out of the game. An open gate is taken down at Epic first, so that nobody finds it standing with no one behind it.
+func _quit_game() -> void:
+	Telemetry.session_end("quit")
+	if main != null and main.coop != null and main.coop.online:
+		get_tree().create_timer(2.0, true, false, true).timeout.connect(get_tree().quit)
+		await main.coop.link.leave()
+	get_tree().quit()
 
 func _leave_company() -> void:
 	var co: Coop = main.coop
@@ -1351,7 +1369,7 @@ func _title_ui() -> void:
 	items.append(["Patch notes", func(): PatchNotes.open_history(title_ui if title_ui != null else self)])   # 2026-12-03
 	items.append(["Settings", func(): SettingsPanel.open(title_ui if title_ui != null else self)])
 	if not Demo.web():   # a browser tab is closed by the player, not by the game
-		items.append(["Leave", func(): Telemetry.session_end("quit"); get_tree().quit()])
+		items.append(["Leave", _quit_game])
 	# two tiers: the ways into the game large, then the utilities smaller and quieter after a gap
 	var primary := (3 if Run.has_save() else 2) - (1 if Demo.web() and not Demo.active() else 0)
 	for i in items.size():

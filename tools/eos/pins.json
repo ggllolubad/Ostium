@@ -1,0 +1,7 @@
+{
+ "bin/windows/EOSSDK-Win64-Shipping.dll": "b3424fefc43acee976e6e507c3d2ab3cdbe3e73ec55175956f05a6baf9622c2d",
+ "bin/windows/libeosg.windows.template_release.x86_64.dll": "a08bf8e35830c4d10d47c353cd19c3961e55751215120a9810c9e32b1787b5d0",
+ "bin/windows/x64/xaudio2_9redist.dll": "0e01f400baa09694cacfd2cfbff0d721c17b56785d2d6e29b6fdd117f70ccc1e",
+ "bin/macos/libeosg.macos.template_release.framework/libeosg.macos.template_release": "1abbe414458c8a449446e5104916505e0741eb3bacdc7817ac08f739235d1842",
+ "bin/macos/libeosg.macos.template_release.framework/libEOSSDK-Mac-Shipping.dylib": "79b466168b3cc5e5ee644f74bc503aa9dc481e9fe3341a6c7e1d96e514b442b1"
+}

@@ -29,4 +29,6 @@ for t in coop camp_coop bag_coop shrine_coop; do
     fi
   done
 done
+# who is let in at the gate and who is turned away (by address; the way by name needs Epic's servers: .github/workflows/link-check.yml)
+bash tools/gate_test.sh address || fail=1
 exit $fail

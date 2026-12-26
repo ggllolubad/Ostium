@@ -356,3 +356,12 @@ over their table in a second (any press or key ends it), and the trade is done w
   the bench run all of them; `keeper` and `tests/keeper_still.gd` renew the keeper's own picture and light.
 - **The next shop:** `art/abbey_mock/ink3/table_shop.py` holds every command and the light, `table_folk.py` the hands, sleeves and feet as they look from above; the shop's own script (`table_cellarium.py`, `table_almonry.py`) says only what stands there. In the game: a `table_<shop>.gd` with `goods`, `goods_now` and `_write`, and its line in `TableSet.SHOPS`. `SHOP=<shop>` with `tests/table_look.gd` shows it; `tests/table_shops_test.gd` presses everything on it.
 - To look at it: `tests/table_film.gd` (stills of every state, or a film). Test: `tests/table_view_test.gd` (in the gate).
+
+## Co-op by name (2026-12-26)
+Two ways to meet, one game after that (`scripts/coop.gd`): by name tag (Nell#0412) through Epic Online Services (`scripts/epic_link.gd`), or by address over ENet.
+- **The plugin is not in the repository.** `tools/eos/install.py` puts EOSG 3.1.0 and the client secret (`EOS_CLIENT_SECRET`, a repository secret) into the checkout, adds its autoloads to `project.godot` and checks the libraries against `tools/eos/pins.json`; `--remove` undoes it. Without it `EpicLink.available()` is false and the sheet offers the address only. Nothing in `scripts/` may name the plugin's classes.
+- **The Windows build is a folder**: Epic's two libraries and `xaudio2_9redist.dll` stand beside `Ostium.exe`.
+- **A tag's four figures** come from Epic's id of the computer, so they stay the same whatever name is typed. No Epic account is needed. Traffic always goes through Epic's relay, so no player learns another's address.
+- **At the gate:** a newcomer waits in Godot's authentication step and hears no RPC until let in. The host's machine checks the build (`Coop.build()`, the commit in `patch_notes.json`), then: private gate, the host is asked; open gate, they walk in between descents. A returning player is known by Epic's id (by address: a random id in the settings) and gets their heroes back.
+- **Open abbeys:** guests may order the company and set the heroes' courses, but only the host spends or hires (`Coop._harmless`). `Coop.send_home` puts a player out for the session.
+- **Tests:** `tools/gate_test.sh address` is in the release gate. `tools/gate_test.sh name` goes through Epic's servers; `.github/workflows/link-check.yml` runs it on pushes to `coop-names`.
