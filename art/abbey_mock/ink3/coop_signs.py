@@ -289,7 +289,12 @@ def gate(px, show=None, skip=()):
             iron(G, sharp(plate(P, .010, .003).move(0, 0, zd - .010)), .12, ('#4a4c55', '#5a3a28'), shine=.14)
             for v in np.linspace(.10, w - .05, 4): iron(G, lathe([(.0001, .005), (.005, .004), (.009, .002), (.010, 0)], 9).rot('x', -90).move(s_ * v, y, zd - .011), .1)
     for x in (622, 978):      # the irons that hold the bar
-        strap(G, x - 13, 556, x + 13, 668, G.Z - zd + .014, x, [(x, 565), (x, 659)]); iron(G, beam(tuple(G.pt(x, 655, -.09)), tuple(G.pt(x, 655, .030)), .055, .014, .003, .001), .1); strap(G, x - 13, 618, x + 13, 660, .036, x)
+        strap(G, x - 13, 556, x + 13, 668, G.Z - zd + .014, x, [(x, 565), (x, 659)]); iron(G, beam(tuple(G.pt(x, 655, -.09)), tuple(G.pt(x, 655, .030)), .055, .014, .003, .001), .1)
+        G.layer = 'door' if show == 'door' else 'hook'; strap(G, x - 13, 618, x + 13, 660, .036, x); G.layer = 'door'      # its lip, before the bar
+    if show == 'say':      # what the gate has to tell you: a plank on two chains from those irons
+        G.layer = 'say'
+        for x in (622, 978): eye(G, x, 664, 6.5, .020, 2.1, 0); links(G, x, 668, 706, .012, 15, 2.2, x); eye(G, x, 709, 6, .012, 2.0, 60)
+        plank(G, 588, 710, 1012, 786, .034, .014, OAKS[1], 58, .004, 0, .5)
     G.layer = 'bar'; plank(G, 570, 578, 1030, 646, .070, .018, OAKS[2], 49, .006, 0, .8, 0, .014); G.word('Open the gate', (640, 578, 960, 646), 42, 'bl', press=1)
     G.layer = 'wall'; light_c(G)
     for x in (536, 1064): wall_lamp(G, x, 40, 204, 1.0, .68, x)
@@ -353,18 +358,19 @@ def parts(out, only=None):
     from PIL import Image
     import os
     px = 2.4; os.makedirs(out, exist_ok=True); J = {}; T = [f'tally{r}{i}' for r in (1, 2) for i in range(5)]; tog = ['priv0', 'all1']; full = (-400, -100, 2000, 1100)
-    def one(name, f, show, win, shadow=0, clip=True, px=px):
-        if only and name not in only: return
+    def one(name, f, show, win, shadow=0, clip=True, px=px, melt=0):
+        if only and name not in only: return      # `only`: these alone, their places in a json of their own
         G, _ = f(show); im = G.S.shot(px, win, spp=1.5); v = (np.clip(im, 0, 1) * 255 + .5).astype(np.uint8); cov = np.asarray(G.S.g['oid']) >= 0; ink = np.asarray(G.S.inkA)
         a = np.where(cov, 1.0, ink); v = np.where(cov[..., None], v, (INK * 255).astype(np.uint8)).astype(np.uint8); x0, y0 = win[:2]
         if shadow:      # its own soft shadow on what it lies on, away from the lamps
             k = cv2.GaussianBlur(np.pad(a.astype(np.float32), 0), (0, 0), shadow * px * .8); k = np.roll(k, int(shadow * px), 0); k[:int(shadow * px)] = 0; k = k * .55 * (1 - a); t = np.maximum(a + k, 1e-4); v = (v * (a / t)[..., None] + np.array([8, 5, 4]) * (k / t)[..., None]).astype(np.uint8); a = a + k
+        if melt: a = a * np.clip((a.shape[0] - np.arange(a.shape[0]) - 1) / (melt * px), 0, 1)[:, None]      # its lower edge fades over what lies below
         if clip: Y, X = np.nonzero(a > .01); y1, y2, x1, x2 = Y.min(), Y.max() + 1, X.min(), X.max() + 1; v, a = v[y1:y2, x1:x2], a[y1:y2, x1:x2]; x0, y0 = x0 + x1 / px, y0 + y1 / px
         A8 = (np.clip(a, 0, 1) * 255 + .5).astype(np.uint8); (Image.fromarray(v) if A8.min() == 255 else Image.fromarray(np.dstack([v, A8]))).save(f'{out}/{name}.webp', quality=92, method=5)
         J[name] = [round(float(q), 2) for q in (x0, y0, a.shape[1] / px, a.shape[0] / px)]; json.dump(J, open(f'{out}/parts{"_" + only[0] if only else ""}.json', 'w'), indent=0); print(name, J[name], flush=True)
     g = lambda *skip: (lambda show: gate(px, show, skip))
-    one('gate_wall', g(*T, *tog, 'bar'), 'wall', full, clip=False); one('gate_crest', g(*T, *tog, 'bar'), 'wall', (-400, -860, 2000, -100), clip=False, px=1.2)
-    one('gate_door', g('bar', *T, *tog), 'door', (560, 470, 1040, 1100), clip=False); one('gate_bar', g(*T, *tog), 'bar', (540, 550, 1060, 690), 5)
+    one('gate_wall', g(*T, *tog, 'bar'), 'wall', full, clip=False); one('gate_crest', g(*T, *tog, 'bar'), 'wall', (-400, -860, 2000, 0), clip=False, px=1.2, melt=100)
+    one('gate_door', g('bar', *T, *tog), 'door', (560, 470, 1040, 1100), clip=False); one('gate_bar', g(*T, *tog, 'hook'), 'bar', (540, 550, 1060, 690), 5); one('gate_hook', g(*T, *tog, 'bar'), 'hook', (560, 600, 1040, 690), 3); one('gate_say', g(*T, *tog, 'bar'), 'say', (560, 640, 1040, 810), 4)
     for n, l in (('tally_lit0', 0), ('tally_lit1', 1), ('tally_lit2', 2), ('tally_dim0', 3), ('tally_dim1', 4)): one(n, g(*[t for t in T if t != f'tally1{l}'], *tog, 'bar'), f'tally1{l}', (40, 180, 470, 760), 4)
     for n, sk in (('priv1', tog), ('all0', tog), ('priv0', ('priv1', 'all0')), ('all1', ('priv1', 'all0')), ('b_rules', tog), ('b_knock', tog), ('b_look', tog), ('b_leave', tog)): one(n, g(*T, *sk), n, (560, 330, 1040, 420) if n[0] != 'b' or n == 'b_rules' else (300, 840, 1580, 950), 3)
     B = [f'bolt{o}{i}' for o in (0, 1) for i in range(6)] + [f'tile{o}{i}' for o in (0, 1) for i in range(3)] + [f'{k}{i}' for k in ('guest', 'home') for i in range(3)]; q = lambda *skip: (lambda show: rules(px, show, skip))
