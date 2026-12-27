@@ -13,3 +13,4 @@ Newest decision on everything, with its date. Wins over older notes.
 - 2026-12-27 (board) Endless mode gets harder through stronger foes, and Cole: "progressively harder and not just like multiplying health and damage but maybe adding on vows and stuff like that [...] save points at every world clear [...] i can explain this in more detail when we cover this." Not designed yet.
 - 2026-12-27 (board) Random descent shuffles world order.
 - 2026-12-27 (board) Yes to pushing branch design-board. PC folder: ask when the PC is connected.
+- 2026-12-27 (board) Vessel passives approved: Hearth and Whole as first proposed, stronger Mouth. Not built yet; Cole: "don't have to start anything yet."

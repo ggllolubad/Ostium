@@ -506,7 +506,7 @@ function go(p){
  if((p.part||0)!==part){part=p.part||0;$('part').value=part;stage(()=>go(p));return}
  if(mv&&p.t==='3d'){spin(false);mv.cameraTarget=p.pos;mv.cameraOrbit=p.orbit;mv.fieldOfView=Math.min(parseFloat(p.fov)||30,16)+'deg'}else if(pic&&p.t==='img')pic.go(p);
 }
-const AREA={Art:'#e79ad0',Balance:'#f0a060',Multiplayer:'#5fc4c0',Story:'#b7a6e0',Sound:'#8fb8ff',Release:'#9fcf7a',Promotion:'#ff9d8a',Features:'#d9c35a',Repo:'#a8b8c8',Tools:'#a8b8c8',Idea:'#8fb8ff'};
+const AREA={Art:'#e79ad0',Balance:'#f0a060',Multiplayer:'#5fc4c0',Story:'#b7a6e0',Sound:'#8fb8ff',Release:'#9fcf7a',Promotion:'#ff9d8a',Features:'#d9c35a',Performance:'#ffd166',Repo:'#a8b8c8',Tools:'#a8b8c8',Idea:'#8fb8ff'};
 const hue=a=>AREA[a]||'#c4b28e';
 const chip=(t,c,line)=>{const x=el('span','chip'+(line?' line':''),t);x.style.setProperty('--c',c);return x};
 function sec(name,c,n){const h=el('h2','sec',name);h.style.setProperty('--c',c[0]==='#'?c:'var(--'+c+')');if(n!=null)h.append(el('b','',n));return h}

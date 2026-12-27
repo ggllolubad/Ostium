@@ -1,0 +1,1 @@
+Frame rate, 2026-12-27. Code reading only, nothing measured. Candidates: yard_life.gd, folk_figure.gd, li_keeper.gd, hub.gd SubViewports are UPDATE_ALWAYS (li_keeper.grade adds a second); project.godot msaa_2d=2; texture imports compress/mode=1 (uncompressed in VRAM); shaders/unit_lit.gdshader screen sampling.
