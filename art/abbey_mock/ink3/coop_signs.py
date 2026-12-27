@@ -312,9 +312,9 @@ def gate(px, show=None, skip=()):
     under(1138, 1560, 54); G.word('Two abbeys take you in now', (1138, 834, 1560, 866), 20, 'it'); 
     for a, b, t, G.layer in ((1160, 1340, 'Look again', 'b_look'), (1358, 1538, 'Leave', 'b_leave')): plank(G, a, 868, b, 920, .024, .034, OAKS[2], int(a), .003, 0, .6); G.word(t, (a, 868, b, 920), 25, 'sc', press=1)
     G.layer = 'wall'
-    P = [(612, 14), (636, 7), (964, 7), (988, 14), (988, 58), (964, 65), (636, 65), (612, 58)]; shaped(G, P, .040, -.060, OAKS[2], 71, .006)
-    for x in (630, 970): strap(G, x - 7, 1, x + 7, 71, -.046, x, [(x, 10), (x, 62)])
-    G.word('Play Together', (640, 7, 960, 65), 44, 'bl', gold=1)
+    P = [(622, 12), (642, 6), (958, 6), (978, 12), (978, 46), (958, 52), (642, 52), (622, 46)]; shaped(G, P, .040, -.060, OAKS[2], 71, .006)
+    for x in (638, 962): strap(G, x - 7, 1, x + 7, 57, -.046, x, [(x, 9), (x, 50)])
+    G.word('Play Together', (650, 6, 950, 56), 38, 'bl', gold=1)
     return G, (0, 0, 1600, 1000) if show is None else dict(wall=(-160, -860, 1760, 1100), door=(500, 440, 1100, 1100), bar=(540, 550, 1060, 670)).get(show, (0, 0, 1600, 1000))
 
 
@@ -387,7 +387,8 @@ def parts(out, only=None):
     one('rules_wall', q(*B, 'b_done', 'board', 'lamp0', 'lamp1'), 'wall', full, clip=False); one('rules_board', q(*B, 'b_done'), 'board', (380, 0, 1220, 830), 9); [one('rules_' + n, q(*B, 'b_done'), n, (0, 0, 1600, 1000)) for n in ('lamp0', 'lamp1')]
     for n, l in (('bolt0', 'bolt02'), ('bolt1', 'bolt11'), ('tile0', 'tile01'), ('tile1', 'tile12'), ('guest', 'guest1'), ('home', 'home1'), ('b_done', 'b_done')): one(n, q(*[b for b in B if b != l]), l, (640, 120, 1420, 940), 0 if n == 'b_done' else 3)
     a = lambda n=4, who=None, *skip: (lambda show: sign_a(px, n, who, (show, set(skip)))); w = (-10, -420, 430, 700)
-    for n in ('head', 'p0', 'p1', 'p2', 'free', 'lantern', 'slip'): one('sign_' + n, a(4, None, 'ring'), n, w)
+    for n in ('head', 'p0', 'p1', 'p2', 'free', 'lantern'): one('sign_' + n, a(4, None, 'ring'), n, w)
+    one('sign_slip', a(4, None, 'ring', 'head', 'p0', 'p1', 'p2', 'free', 'tag34', 'tag176'), 'slip', w)
     one('sign_tag_l', a(), 'tag34', w); one('sign_tag_r', a(), 'tag176', w); one('sign_tag', a(4, GUEST), 'tag86', w); one('sign_ring', a(4, None), 'ring', (240, 300, 306, 364))
 
 
