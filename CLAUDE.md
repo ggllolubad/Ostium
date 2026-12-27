@@ -12,3 +12,9 @@ Applies to all new or changed art, including mockups.
 - Someone other than the maker grades it: characters A-, everything else B+.
 - New screens: mockups and questions first.
 - Never push to living-ink without asking Cole.
+
+## Design board (Cole, 2026-12-27)
+- Read notes/current-decisions.md and notes/plan.md first. Then read the board's verdicts and notes (notes/board.md has the address).
+- Work one category at a time, in rounds. Questions go on the board with two to four choices and your own pick. Money, installing, sharing and deleting wait for Cole's yes.
+- A yes is final. Say what is unfinished or a stand-in. Look at the result before calling it done.
+- Quote Cole word for word in notes. Mark replaced decisions as replaced; do not delete them.

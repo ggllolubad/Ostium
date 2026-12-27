@@ -1,0 +1,25 @@
+{
+ "tab": "q",
+ "cat": "Heroes",
+ "group": "Test",
+ "order": 1,
+ "title": "Example question: does the board work for you?",
+ "text": "A test entry. Either answer is fine.",
+ "more": "It is removed after the test.",
+ "options": [
+  {
+   "v": "yes",
+   "label": "Yes",
+   "note": "Answering works."
+  },
+  {
+   "v": "no",
+   "label": "No",
+   "note": "Write what is wrong in the field below."
+  }
+ ],
+ "rec": "yes",
+ "see": "example-design",
+ "seeword": "See the picture",
+ "rev": 1
+}

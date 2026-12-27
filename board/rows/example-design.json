@@ -1,0 +1,17 @@
+{
+ "name": "Example: Billman",
+ "kind": "Heroes",
+ "state": "look",
+ "about": "Test entry, not a real design question. It uses the game's current Billman picture.",
+ "ask": "Press Yes, Change or No, mark a spot and save a note.",
+ "views": [
+  {
+   "name": "Picture",
+   "file": "img/example-design.jpg"
+  }
+ ],
+ "facts": "Example",
+ "thumb": "img/thumb/example-design.jpg",
+ "rev": 1,
+ "order": 1
+}
