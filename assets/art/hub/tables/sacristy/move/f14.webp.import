@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://7d6be0mdlgm0"
+path="res://.godot/imported/f14.webp-4d7f027f910644edbbdb02ab331e979d.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/art/hub/tables/sacristy/move/f14.webp"
+dest_files=["res://.godot/imported/f14.webp-4d7f027f910644edbbdb02ab331e979d.ctex"]
 
 [params]
 

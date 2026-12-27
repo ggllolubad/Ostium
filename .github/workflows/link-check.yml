@@ -1,0 +1,75 @@
+# Joining by name (scripts/epic_link.gd), tried through Epic's real servers and built for Windows and Mac. It publishes
+# nothing: no release, nothing to itch or Discord. The builds hang on the workflow run for a few days, for playtesting a
+# change to co-op before it goes to living-ink. Runs on pushes to coop-names, or by hand.
+name: Co-op by name
+
+on:
+  push:
+    branches: [coop-names]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: link-check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.3"
+  GODOT_DIR: /home/runner/godot
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Godot and export templates
+        run: |
+          base=https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable
+          mkdir -p $GODOT_DIR ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          wget -q $base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip -O /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d $GODOT_DIR
+          wget -q $base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz -O /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/templates && rm /tmp/templates.tpz
+          mv /tmp/templates/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+          echo "GODOT=$GODOT_DIR/Godot_v${GODOT_VERSION}-stable_linux.x86_64" >> "$GITHUB_ENV"
+
+      # without the plugin, as the repository stands: by address
+      - name: Import
+        run: $GODOT --headless --path . --import > /tmp/import.log 2>&1 || true
+      - name: Co-op by address
+        run: |
+          $GODOT --headless --path . --import > /tmp/import2.log 2>&1 || true
+          bash tools/gate_test.sh address
+
+      - name: Put Epic Online Services in
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EOS_CLIENT_SECRET: ${{ secrets.EOS_CLIENT_SECRET }}
+        run: |
+          gh release download 3.1.0 -R 3ddelano/epic-online-services-godot -p '*.zip' -D /tmp/eosg
+          python3 tools/eos/install.py /tmp/eosg && rm -rf /tmp/eosg
+          $GODOT --headless --path . --import > /tmp/import3.log 2>&1 || true
+
+      - name: Co-op by name, through Epic
+        run: bash tools/gate_test.sh name; r=$?; grep -hE "ok  |FAIL|says|Epic" /tmp/gate_host.log /tmp/gate_client.log; exit $r
+
+      - name: The whole gate
+        run: bash tools/run_tests.sh
+
+      - name: Export
+        run: |
+          echo '{"builds":[{"commit":"'$GITHUB_SHA'","built":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","groups":[]}]}' > patch_notes.json
+          mkdir -p dist/windows dist/mac
+          $GODOT --headless --path . --export-release "Windows Desktop" dist/windows/Ostium.exe
+          $GODOT --headless --path . --export-release "macOS" dist/mac/Ostium_mac.zip
+          ls -la dist/windows dist/mac
+          test -s dist/windows/Ostium.exe && test -s dist/windows/EOSSDK-Win64-Shipping.dll && test -s dist/windows/libeosg.windows.template_release.x86_64.dll
+          unzip -l dist/mac/Ostium_mac.zip | grep libEOSSDK-Mac-Shipping.dylib
+
+      - uses: actions/upload-artifact@v4
+        with: {name: ostium-coop-windows, path: dist/windows, retention-days: 4, compression-level: 1}
+      - uses: actions/upload-artifact@v4
+        with: {name: ostium-coop-mac, path: dist/mac/Ostium_mac.zip, retention-days: 4, compression-level: 0}

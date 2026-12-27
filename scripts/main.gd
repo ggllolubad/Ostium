@@ -120,6 +120,7 @@ func _ready() -> void:
 	coop = Coop.new()
 	coop.name = "Coop"   # the same path on every machine, for its RPCs
 	coop.main = self
+	coop.knocks_changed.connect(_coop_knocks_changed)
 	add_child(coop)
 	hub = Hub.new()
 	hub.main = self
@@ -3999,16 +4000,20 @@ var _coop_ui: Control = null
 
 ## A guest: the host has let us in. Walk into the host's garth (from the title, or from wherever we were).
 func coop_welcomed() -> void:
+	var gate: CoopGate = null
 	for c in get_children():
-		if c is CoopGate:
-			(c as CoopGate).welcomed()
+		if c is CoopGate and not c.is_queued_for_deletion():
+			gate = c
 	_clear_overlay()
 	if board != null:
 		board.visible = false
 	run_mode = false
 	_ensure_run_ui()
 	run_ui.visible = false
-	if hub.title_ui != null:
+	if gate != null:
+		hub.show_garth()   # the host's abbey, behind the gate
+		gate.welcomed()    # which opens, and we walk in
+	elif hub.title_ui != null:
 		hub.show_garth()   # the host's abbey, drawn behind the sky
 		hub._play()   # the view sinks from the sky into the host's garth
 	else:
@@ -4215,6 +4220,106 @@ func coop_note(text: String) -> void:
 	elif hub != null and hub.visible and hub.title_ui == null:
 		hub.note(text)
 
+## A word over whatever screen is up, for a player who is home again, on a slip as the abbey's own notes; it goes by itself.
+var _gate_slips := {}             # "word", or the peer that knocks -> what hangs at the top of the screen
+func _gate_slip(key, text: String) -> void:
+	_gate_slip_away(key)
+	var p := PanelContainer.new()
+	p.theme = theme
+	p.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(24, 12)))
+	p.z_index = 98
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.add_child(UiStyle.label(text, 21, UiStyle.font_it, UiStyle.INK))
+	add_child(p)
+	_gate_slips[key] = p
+	_lay_gate_slips()
+	var tw := p.create_tween()
+	tw.tween_interval(6.0)
+	tw.tween_property(p, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(func(): _gate_slip_away(key))
+
+## What hangs there is pressed first, also when a sheet is opened after it came: the last child of a node takes the click.
+func _raise_gate_slips() -> void:
+	for k in _gate_slips:
+		if is_instance_valid(_gate_slips[k]) and _gate_slips[k].get_parent() == self:
+			move_child(_gate_slips[k], -1)
+
+func _lay_gate_slips() -> void:
+	if not child_entered_tree.is_connected(_on_child):
+		child_entered_tree.connect(_on_child)
+	var y := 18.0
+	var hung := 0
+	for k in _gate_slips:
+		var p: Control = _gate_slips[k]
+		if typeof(k) == TYPE_INT:      # planks hang side by side from the top
+			p.position = Vector2(roundf(800.0 - p.size.x / 2.0 + 300.0 * hung), -6.0)
+			hung += 1
+			y = maxf(y, p.size.y + 8.0)
+			continue
+		p.size = p.get_combined_minimum_size()
+		p.position = Vector2(roundf(800.0 - p.size.x / 2.0), y)
+		y += p.size.y + 8.0
+
+func _gate_slip_away(key) -> void:
+	if _gate_slips.has(key):
+		if is_instance_valid(_gate_slips[key]):
+			_gate_slips[key].queue_free()
+		_gate_slips.erase(key)
+		_lay_gate_slips()
+
+## Host: someone stands at the gate and has to be let in: a plank comes down on its chains, whatever screen is up, with
+## a tally under it for each answer.
+func coop_knock(k: Dictionary) -> void:
+	var id := int(k.peer)
+	_gate_slip_away(id)
+	var p := Control.new()
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.z_index = 98      # over the house rules too
+	add_child(p)
+	var slip := CoopWood.at("sign_slip")      # its chains reach far up, for a taller window
+	var at := Vector2(slip.position.x, 40)      # the plank's own top left
+	var plank := CoopHang.at(p, Vector2(140, -60))
+	CoopWood.pic(plank, "sign_slip", Vector2(-at.x, -20))
+	var tl := CoopWood.at("sign_tag_l")
+	var foot := slip.end.y - 20.0 - 8.0
+	CoopWood.word(plank, k.tag if k.tag != "" else k.name, Rect2(26, 23, 228, 33), 26, "cut")
+	CoopWood.word(plank, "knocks at your gate", Rect2(26, 54, 228, 28), 20, "it")
+	var tags := CoopHang.at(p, Vector2(140, foot), 1.0, false, plank)
+	for w in [["sign_tag_l", "Let in", true, Vector2(-at.x, foot - tl.position.y)], ["sign_tag_r", "Turn away", false, Vector2(-at.x, foot - CoopWood.at("sign_tag_r").position.y)]]:
+		var yes: bool = w[2]
+		var r := Rect2(CoopWood.at(w[0]).position + w[3], CoopWood.at(w[0]).size)
+		CoopWood.button(tags, w[0], w[1], 21, func(): coop.answer(id, yes), w[3], "gilt", "", Rect2(r.position + Vector2(0, r.size.y - 44.0), Vector2(r.size.x, 40)))
+	p.size = Vector2(slip.size.x, foot + tl.size.y)
+	_gate_slips[id] = p
+	Sfx.play("ui.open")
+	_lay_gate_slips()
+	var y := p.position.y
+	p.position.y = -p.size.y
+	var tw := p.create_tween()
+	tw.tween_property(p, "position:y", y, 0.0 if UiStyle.reduced_motion() else 0.55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	CoopHang.stir(p, 0.09)
+
+func _on_child(c: Node) -> void:
+	if c is HostRules or c is SettingsPanel:
+		_raise_gate_slips.call_deferred()
+
+func _coop_knocks_changed() -> void:
+	for key in _gate_slips.keys():
+		if typeof(key) == TYPE_INT and not coop.knocks.any(func(k): return int(k.peer) == key):
+			_gate_slip_away(key)   # answered, or gone again
+
+func coop_told(text: String) -> void:
+	_gate_slip("word", text)
+
+## The host's own gate fell shut (the line to Epic was lost) while the company stood in the abbey: the abbey is theirs alone.
+func coop_gate_fell(text: String) -> void:
+	if hub != null and hub.visible:
+		coop_roster_changed()
+		if hub.title_ui == null:
+			hub.note(text, 7.0)
+	elif run_ui != null and run_ui.visible:
+		run_ui._toast(text)
+
 ## Out of the company (the host closed the gate, or we left): home to our own abbey, at the title.
 func coop_lost() -> void:
 	resolving = false
@@ -4223,5 +4328,8 @@ func coop_lost() -> void:
 	if hub.panel != null:
 		hub.panel.queue_free()
 		hub.panel = null
+	for c in get_children():      # let in, and lost again on the way through the gate
+		if c is CoopGate and c._going or c is HostRules:
+			c.queue_free()
 	_show_menu()
 	hub.show_title()

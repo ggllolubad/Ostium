@@ -57,10 +57,10 @@ jobs:
           python3 tools/patch_notes.py patch_notes.json "$RUNNER_TEMP/release_notes.md" || {
             echo "::warning::patch notes unavailable for this build"
             echo '{"builds":[]}' > patch_notes.json
-            echo "Windows: download Ostium.exe below and run it (Ostium_playtest.zip has the same exe). Mac: download Ostium_mac.zip, unzip it and open Ostium.app." > "$RUNNER_TEMP/release_notes.md"
+            echo "Windows: download Ostium_playtest.zip below, unzip the whole folder and run Ostium.exe. Mac: download Ostium_mac.zip, unzip it and open Ostium.app." > "$RUNNER_TEMP/release_notes.md"
           }
           # point release-page visitors to itch.io first: the itch app keeps the game up to date by itself
-          { printf '%s\n\n' "**Play on itch.io: https://lemoncarton.itch.io/ostium** (install it with the itch app at https://itch.io/app and it updates itself). Or download below: Ostium.exe for Windows, Ostium_mac.zip for Mac."; cat "$RUNNER_TEMP/release_notes.md"; } > "$RUNNER_TEMP/notes.tmp" && mv "$RUNNER_TEMP/notes.tmp" "$RUNNER_TEMP/release_notes.md"
+          { printf '%s\n\n' "**Play on itch.io: https://lemoncarton.itch.io/ostium** (install it with the itch app at https://itch.io/app and it updates itself). Or download below: Ostium_playtest.zip for Windows, Ostium_mac.zip for Mac."; cat "$RUNNER_TEMP/release_notes.md"; } > "$RUNNER_TEMP/notes.tmp" && mv "$RUNNER_TEMP/notes.tmp" "$RUNNER_TEMP/release_notes.md"
 
       - name: Import assets
         run: |
@@ -73,6 +73,17 @@ jobs:
           ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --import || true
           GODOT=~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 bash tools/run_tests.sh
  
+      # Co-op by name (scripts/epic_link.gd): the plugin and the secret go in for the desktop exports only. From here on
+      # the Windows game is a folder: Epic's libraries stand beside the exe, and without them it can join by address only.
+      - name: Put Epic Online Services in
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EOS_CLIENT_SECRET: ${{ secrets.EOS_CLIENT_SECRET }}
+        run: |
+          gh release download 3.1.0 -R 3ddelano/epic-online-services-godot -p '*.zip' -D /tmp/eosg
+          python3 tools/eos/install.py /tmp/eosg && rm -rf /tmp/eosg
+          ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --import || true
+
       # Godot on Linux cannot set the exe's icon or version details itself (that needs rcedit under Wine), so the engine
       # template gets them first with resedit (pure JavaScript) and the export uses it as its custom template
       - name: Brand the Windows template (icon, version details)
@@ -91,8 +102,8 @@ jobs:
         run: |
           mkdir -p dist
           ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --export-release "Windows Desktop" dist/Ostium.exe
-          test -s dist/Ostium.exe
-          cd dist && zip -q -9 Ostium_playtest.zip Ostium.exe && ls -la
+          test -s dist/Ostium.exe && test -s dist/EOSSDK-Win64-Shipping.dll
+          cd dist && zip -q -9 Ostium_playtest.zip Ostium.exe *.dll && ls -la
 
       # macOS: a universal app (Intel and Apple Silicon) in a zip, ad-hoc signed by Godot's built-in signer. Not
       # notarized (that needs a paid Apple developer account), so a browser download needs "Open Anyway" once.
@@ -100,14 +111,14 @@ jobs:
         run: |
           ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --export-release "macOS" dist/Ostium_mac.zip
           test -s dist/Ostium_mac.zip
-          unzip -l dist/Ostium_mac.zip | tail -3
+          unzip -l dist/Ostium_mac.zip | grep libEOSSDK-Mac-Shipping.dylib
  
       - name: Publish the rolling release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete playtest-latest --cleanup-tag --yes || true
-          gh release create playtest-latest dist/Ostium.exe dist/Ostium_playtest.zip dist/Ostium_mac.zip patch_notes.json \
+          gh release create playtest-latest dist/Ostium_playtest.zip dist/Ostium_mac.zip patch_notes.json \
             --target "$GITHUB_SHA" --latest \
             --title "Ostium playtest (latest)" \
             --notes-file "$RUNNER_TEMP/release_notes.md"
@@ -128,6 +139,7 @@ jobs:
           cp "$RUNNER_TEMP/ostium_template.exe" dist/itch/Ostium.exe   # the branded template (icon, version)
           ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --export-pack "Windows Desktop" dist/itch/Ostium.pck
           test -s dist/itch/Ostium.pck
+          cp dist/*.dll dist/itch/   # Epic's libraries, for joining by name
           # marks these copies as itch's, so the game's new-build notice points back to itch, never to GitHub
           echo itch > dist/itch/ostium_source.txt
           v="$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"
@@ -148,6 +160,7 @@ jobs:
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
         run: |
+          python3 tools/eos/install.py --remove   # no co-op in the browser
           python3 tools/web_demo_filter.py --web-assets
           ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --import || true
           mkdir -p dist/web

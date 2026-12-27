@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://u6htkguypl0a"
+path="res://.godot/imported/room_tooth.webp-33490b05b0b5bc48f03d6420f4f965e8.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/art/hub/tables/sacristy/items/room_tooth.webp"
+dest_files=["res://.godot/imported/room_tooth.webp-33490b05b0b5bc48f03d6420f4f965e8.ctex"]
 
 [params]
 

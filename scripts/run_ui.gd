@@ -118,6 +118,12 @@ func _act1(cb: Callable, tag := "") -> Callable:
 	var sr := serial
 	return func(a): main.coop.run_click(sr, i, [a])
 
+## Who buys at the merchant: anyone (0), or the host alone when the house rules say so.
+func buyer(h := {}) -> int:
+	if _lock() and not main.coop.rule("gold"):
+		return 1
+	return 0 if h.is_empty() else _owner(h)
+
 func _may(w: int) -> bool:
 	if not _lock():
 		return true
@@ -2641,7 +2647,7 @@ func show_merchant() -> void:
 		Tutor.offer.call_deferred("merchant")
 		Run.save()
 		return
-	next_who = 0   # co-op: anyone may buy (first click wins); a card goes to its hero's player
+	next_who = buyer()   # co-op: anyone may buy (first click wins); a card goes to its hero's player
 	_writ("The Merchant", "He trades in what %s gives back." % Run.world_name().replace("The ", "the "), "", "merchant")
 	Tutor.offer.call_deferred("merchant")
 	_purse([["gold", Run.r.gold]])
@@ -2685,9 +2691,9 @@ func show_merchant() -> void:
 				sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 				sl.rotation = deg_to_rad(-8)
 			else:
-				who = _owner(h)
+				who = buyer(h)
 				var cv := _card(c.card, Vector2(x, top), sc, func(): _buy_card(cc))
-				who = 0
+				who = buyer()
 				cv.tooltip_text = "Buy for %d gold. It joins %s's deck." % [c.price, h.name]
 				_price_tag(int(c.price), Vector2(x + cw / 2 - 58, top + UiCard.H * sc + 8))
 			x += cw + gap

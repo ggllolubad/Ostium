@@ -188,8 +188,8 @@ def nice_date(iso):
 
 
 def markdown(builds):
-    out = ["Download **Ostium.exe** below and run it (Ostium_playtest.zip has the same exe, for browsers that block "
-           ".exe downloads). Saves and settings carry over between builds.", "", "# Patch notes", ""]
+    out = ["Windows: download **Ostium_playtest.zip** below, unzip the whole folder and run Ostium.exe. Mac: "
+           "**Ostium_mac.zip**, unzip it and open Ostium.app. Saves and settings carry over between builds.", "", "# Patch notes", ""]
     for i, b in enumerate(builds):
         out.append("## %s%s" % (nice_date(b["built"]), "  (this build)" if i == 0 else ""))
         out.append("<sub>%s</sub>" % b["commit"][:8])
