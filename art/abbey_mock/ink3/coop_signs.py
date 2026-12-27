@@ -59,7 +59,7 @@ def nail(G, x, y, out, r=4.0, seed=1):
 
 
 def strap(G, x0, y0, x1, y1, out, seed=1, nails=(), gilt=False):
-    m = rbox(G.m(x1 - x0), G.m(y1 - y0), .011, .003, (4, max(4, int((y1 - y0) / 8)), 1), .0016, seed, 34, chips=2); c = G.pt((x0 + x1) / 2, (y0 + y1) / 2, out); m.move(c[0], c[1], c[2]); G.S.add(m, 'plain', '#8d6a16', None, (0, 0, 0), shine=.55, gloss=12) if gilt else iron(G, m, .16, ('#4a4c55', '#5a3a28'), shine=.16)
+    m = rbox(G.m(x1 - x0), G.m(y1 - y0), .011, .003, (4, max(4, int((y1 - y0) / 8)), 1), .0016, seed, 34, chips=2); c = G.pt((x0 + x1) / 2, (y0 + y1) / 2, out); m.move(c[0], c[1], c[2]); G.S.add(m, 'plain', '#917206', None, (0, 0, 0), shine=.12, gloss=10) if gilt else iron(G, m, .16, ('#4a4c55', '#5a3a28'), shine=.16)
     for x, y in nails: nail(G, x, y, out + .003, 3.2)
 
 
