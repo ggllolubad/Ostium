@@ -16,4 +16,4 @@ Each session: read all verdicts and notes, act on new ones, answer in one senten
 
 Updating the page: publish only the files that changed (patch mode). The picture sheets (board/img/sheets) are not in Git; tools/board_build.py rebuilds them.
 
-Approved designs: none yet.
+Approved: push branch design-board (2026-12-27, done). No designs approved yet.

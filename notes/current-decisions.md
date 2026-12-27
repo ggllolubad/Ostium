@@ -10,3 +10,6 @@ Newest decision on everything, with its date. Wins over older notes.
 - 2026-12-27 Cole: "almost like a visualization and summarization of the github if that makes sense". Built as the Project tab.
 - 2026-12-27 Cole: "add any dedicated tabs for anything that needs its independent tab for the game. two im thinking of is a to do list and an outstanding questions for you to ask me questions"
 - 2026-12-27 Cole: "please use color and design and organization to help with reading and processing speed and efficiency for me [...] try to not have it be walls of the same color of text"
+- 2026-12-27 (board) Endless mode gets harder through stronger foes, and Cole: "progressively harder and not just like multiplying health and damage but maybe adding on vows and stuff like that [...] save points at every world clear [...] i can explain this in more detail when we cover this." Not designed yet.
+- 2026-12-27 (board) Random descent shuffles world order.
+- 2026-12-27 (board) Yes to pushing branch design-board. PC folder: ask when the PC is connected.
