@@ -1,7 +1,12 @@
 Newest decision on everything, with its date. Wins over older notes.
 
 - 2026-12-27 Project: Ostium, a turn-based roguelike. Models for look and feel, Cole's picks: "Slay the Spire,Darkest Dungeon".
-- 2026-12-27 Categories: Heroes, Foes, Cards, Rooms, Events, Relics and gear, Menus. Asked which first, Cole said "all of it". The page needs one "now" category, so Claude chose Heroes (not confirmed by Cole).
+- 2026-12-27 Categories: Heroes, Foes, Cards, Rooms, Events, Relics and gear, Menus. Asked which first, Cole said "all of it". The page needs one "now" category, so Claude chose Heroes (not confirmed by Cole). Replaced 2026-12-27 by the hub: it opens on Home, with no one-category order.
 - 2026-12-27 "Board replaces workshop".
 - 2026-12-27 Save in the cloud and the repo, and on Cole's PC once he connects it.
 - 2026-12-27 Board colours follow the game and itch page (gold on dark brown, from art/cover/hand2/banner.py). Cole: "can you make the color way ostium themed so it matches the rest of the game and itch page?" This replaces "change only settings" for the colours.
+- 2026-12-27 Cole: "i want this to be like a hub for all of the games content and creation and ideas where everytime we work on something i want it to have an entry. basically instead of using chats to organize and present ideas, i want the board to be used to do that."
+- 2026-12-27 Cole: "i'm not going to begin doing independent art reviews of anything yet. i want this to be built as a tool to do art review and other open items for to do list for the game."
+- 2026-12-27 Cole: "almost like a visualization and summarization of the github if that makes sense". Built as the Project tab.
+- 2026-12-27 Cole: "add any dedicated tabs for anything that needs its independent tab for the game. two im thinking of is a to do list and an outstanding questions for you to ask me questions"
+- 2026-12-27 Cole: "please use color and design and organization to help with reading and processing speed and efficiency for me [...] try to not have it be walls of the same color of text"

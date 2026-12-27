@@ -13,8 +13,9 @@ Applies to all new or changed art, including mockups.
 - New screens: mockups and questions first.
 - Never push to living-ink without asking Cole.
 
-## Design board (Cole, 2026-12-27)
-- Read notes/current-decisions.md and notes/plan.md first. Then read the board's verdicts and notes (notes/board.md has the address).
-- Work one category at a time, in rounds. Questions go on the board with two to four choices and your own pick. Money, installing, sharing and deleting wait for Cole's yes.
-- A yes is final. Say what is unfinished or a stand-in. Look at the result before calling it done.
+## Ostium hub, the design board (Cole, 2026-12-27)
+- The hub is where work and ideas are organized and presented (address in notes/board.md). At the start of every session read notes/current-decisions.md and notes/plan.md, then the hub's verdicts, notes, work, entries and cards.
+- Every piece of work gets a journal entry on the hub (entries). Keep the to-do list (work) current. Decisions you need from Cole go in the Questions tab (cards), with two to four choices and your own pick.
+- Refresh the Project tab after repository changes: python3 tools/board_repo.py, then republish board/repo.json.
+- Money, installing, sharing and deleting wait for Cole's yes. A yes is final. Say what is unfinished or a stand-in. Look at the result before calling it done.
 - Quote Cole word for word in notes. Mark replaced decisions as replaced; do not delete them.

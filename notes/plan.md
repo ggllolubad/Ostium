@@ -1,16 +1,10 @@
-Current state (2026-12-27): board is live with all 36 heroes and paths, in Ostium colours. Cole's test passed; examples removed.
+Current state (2026-12-27): the hub is live with Home, Questions, To-do, Ideas, Journal, Project and the library. Tested on a mock at phone width; the new tabs are not yet tried on Cole's phone.
 
-Waiting for Cole:
-- Verdicts on the heroes.
-- Yes or no to pushing branch design-board (the repo is public).
-- Connect the PC and name the folder.
+Waiting for Cole (Questions tab): Vessel passives, endless mode, random descent, pushing branch design-board, PC folder.
 
 Next:
-- Read verdicts and notes, carry out changes.
-- Then foes, cards, rooms, events, relics and gear, menus.
+- Read verdicts, notes and Cole's posts; act on them.
+- Give every new piece of work an entry.
+- Connect the PC and copy the project there.
 
-Ideas and open work carried from the workshop (status not re-checked):
-- "add a random descent option and also an endless mode as you go through worlds until you die" (Cole, 2026-12-27)
-- Co-op lobby (in progress); promotion (in progress)
-- To do: itch tag visibility, Vessel passives (waits for Cole), camp fire figures, paper screens, audio redo, delete art-renders branches, Steam decision
-- On hold: story and finale, chronicle, 3D fighters
+Open work is on the hub's To-do tab (work collection), not in this file.
