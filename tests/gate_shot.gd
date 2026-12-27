@@ -91,6 +91,10 @@ func _initialize() -> void:
 	g._list()
 	g._say("")
 	var hr := HostRules.open(g, m.coop, false, g._choose)
+	g.aside(0.8)
+	hr.position.x = 2400.0 * 0.8
+	hr.set_process(false)
+	await _shot("rules_sliding")
 	await create_timer(1.2).timeout
 	await _shot("rules")
 	hr._close()
@@ -143,6 +147,17 @@ func _initialize() -> void:
 	m.coop_knock({"peer": 7, "name": "Bram", "tag": "Bram#2207"})
 	await create_timer(1.2).timeout
 	await _shot("yard_knock")
+	# the board opened after the knock: the plank is still the one that is pressed
+	hr = HostRules.open(m, m.coop, false)
+	await create_timer(1.0).timeout
+	var tag: Control = m._gate_slips[7].find_children("*", "Button", true, false)[0]
+	root.warp_mouse(tag.get_global_rect().get_center())
+	var mv := InputEventMouseMotion.new()
+	mv.position = tag.get_global_transform_with_canvas() * (tag.size / 2.0)
+	root.push_input(mv)
+	await process_frame
+	print("sway over the knock's tag lies: ", root.gui_get_hovered_control() == tag)
+	hr.queue_free()
 	m._gate_slip_away(7)
 	var esc := InputEventKey.new()
 	esc.keycode = KEY_ESCAPE

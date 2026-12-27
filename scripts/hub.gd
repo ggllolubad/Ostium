@@ -894,7 +894,7 @@ func _presence(fresh := false) -> void:
 		CoopWood.button(swing, "sign_tag", "Close the gate", 20, _close_gate, Vector2(0, y - 449.0), "cut", "", Rect2(86, y, 168, 42))
 	else:
 		CoopWood.button(swing, "sign_tag_l", "Settings", 20, _settings, Vector2(0, y - 536.0), "cut", "Volume, display and pacing. You stay in the company (Esc).", Rect2(34, y, 130, 42))
-		CoopWood.button(swing, "sign_tag_r", "Leave", 20, _leave_company, Vector2(0, y - 536.0), "cut", "Go home to your own abbey.", Rect2(176, y, 130, 42))
+		CoopWood.button(swing, "sign_tag_r", "Leave", 20, _go_home, Vector2(0, y - 536.0), "cut", "Go home to your own abbey.", Rect2(176, y, 130, 42))
 	var board := Control.new()      # what it covers, for the houses' plaques to keep clear of (_hud_rects)
 	board.size = Vector2(312, y + 44.0)      # a click on it goes no further, to the house behind
 	presence.add_child(board)
@@ -929,6 +929,10 @@ func _quit_game() -> void:
 ## With guests in the abbey a second press is asked for: it sends them all home.
 func _close_gate(b: Button) -> void:
 	if main.coop.players.size() < 2 or CoopWood.sure(b, "Send all home?"):
+		_leave_company()
+
+func _go_home(b: Button) -> void:
+	if CoopWood.sure(b, "Leave them?"):
 		_leave_company()
 
 ## The settings, over the abbey, while a company is together (Cole, 2026-12-26: the title, where they stand, would end it).

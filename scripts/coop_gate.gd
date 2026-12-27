@@ -184,6 +184,7 @@ func _stop_all() -> void:
 	_done()
 	if _coming != null:
 		_coming.kill()
+	aside(1.0)
 	for c in get_children():
 		if c is HostRules:
 			c.queue_free()
@@ -195,7 +196,8 @@ func _stop_all() -> void:
 ## The view goes aside to the house rules (host_rules.gd): 1 while the gate stands before us, 0 when they do.
 func aside(k: float) -> void:
 	wall.position.x = -2400.0 * (1.0 - k)
-	leaves.position.x = wall.position.x
+	leaves.across = wall.position.x
+	leaves.queue_redraw()
 
 func _done() -> void:
 	if coop.status.is_connected(_on_status):
@@ -207,7 +209,6 @@ func _walk_in(said := "") -> void:
 		return
 	_stop_all()
 	_place(0.0)
-	aside(1.0)
 	var hub: Hub = main.hub
 	if hub.title_ui != null:
 		hub.title_ui.queue_free()
@@ -227,7 +228,7 @@ func _walk_in(said := "") -> void:
 	tw.tween_method(_swing, 0.0, 1.0, 1.75).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.parallel().tween_method(_step, 0.0, 1.0, 2.4).set_delay(1.0)
 	tw.tween_callback(func():
-		if coop.session():      # else the title is up again (main.coop_lost)
+		if hub.title_ui == null:      # else the company was lost on the way, and the title is up again
 			_near(hub)
 		queue_free())
 
@@ -442,7 +443,10 @@ func _trying() -> bool:
 	return _tries
 
 func _open_gate() -> void:
-	if _going or _tries:
+	if _going:
+		return
+	if _tries:
+		_say("You stand at another gate. Press Stop first.")
 		return
 	if EpicLink.available() and Coop.clean_name(name_e.text) == "":
 		_say("Write your name first: companions find you by it.")
@@ -530,6 +534,7 @@ class GateLeaves extends Control:
 	var d := 0.0                   # how far we have walked
 	var low := 0.0                 # how much lower our eye is
 	var off := 0.0
+	var across := 0.0              # the view gone aside, to the house rules
 	var tex: Texture2D = load(CoopWood.DIR + "gate_door.webp")
 	var stone: Texture2D = load(CoopWood.DIR + "gate_wall.webp")
 
@@ -539,7 +544,7 @@ class GateLeaves extends Control:
 	func _draw() -> void:
 		var r := CoopWood.at("gate_door")
 		if turn < 0.08:      # no light through the joints of a shut gate
-			draw_rect(Rect2(564, TOP + off - 6.0, 472, FOOT - TOP), Color(0.055, 0.035, 0.025, 1.0 - turn / 0.08))
+			draw_rect(Rect2(564 + across, TOP + off - 6.0, 472, FOOT - TOP), Color(0.055, 0.035, 0.025, 1.0 - turn / 0.08))
 		for side in [-1.0, 1.0]:
 			var u0 := 566.0 if side < 0 else 800.0
 			var last: Array = []
@@ -553,7 +558,7 @@ class GateLeaves extends Control:
 					last = []
 					continue
 				var g := 1000.0 / z
-				var here := [Vector2(800.0 + x * g, EYE + off - ((EYE - TOP) * ZW / 1000.0 - low) * g), Vector2(800.0 + x * g, EYE + off - ((EYE - FOOT) * ZW / 1000.0 - low) * g),
+				var here := [Vector2(800.0 + across + x * g, EYE + off - ((EYE - TOP) * ZW / 1000.0 - low) * g), Vector2(800.0 + across + x * g, EYE + off - ((EYE - FOOT) * ZW / 1000.0 - low) * g),
 					Vector2((sx - r.position.x) / r.size.x, (TOP - r.position.y) / r.size.y), Vector2((sx - r.position.x) / r.size.x, (FOOT - r.position.y) / r.size.y)]
 				if not last.is_empty() and absf(here[0].x - last[0].x) > 0.01:
 					var c := Color.WHITE.darkened(0.45 * sin(minf(turn, PI / 2)))
@@ -569,7 +574,7 @@ class GateLeaves extends Control:
 		var r := CoopWood.at("gate_wall")
 		var up := (EYE - TOP) * ZW / 1000.0 - low
 		var down := (EYE - FOOT) * ZW / 1000.0 - low
-		var on := func(x: float, y: float, z: float) -> Vector2: return Vector2(800.0 + x * 1000.0 / z, EYE + off - y * 1000.0 / z)
+		var on := func(x: float, y: float, z: float) -> Vector2: return Vector2(800.0 + across + x * 1000.0 / z, EYE + off - y * 1000.0 / z)
 		var uv := func(x: float, y: float) -> Vector2: return Vector2((x - r.position.x) / r.size.x, (y - r.position.y) / r.size.y)
 		var n := 6
 		for i in n:
@@ -588,6 +593,8 @@ class GateLeaves extends Control:
 					PackedVector2Array([uv.call(u0, 490.0), uv.call(u1, 490.0), uv.call(u1, 1090.0), uv.call(u0, 1090.0)]), stone)
 			if up > 0.02:
 				var v0 := 482.0 - 22.0 * i / n
+				var b0 := HALF + 0.022 * (1.0 - float(i) / n)      # as wide as the stone at either side
+				var b1 := HALF + 0.022 * (1.0 - float(i + 1) / n)
 				var v1 := 482.0 - 22.0 * (i + 1) / n
-				draw_polygon(PackedVector2Array([on.call(-HALF, up, z0), on.call(HALF, up, z0), on.call(HALF, up, z1), on.call(-HALF, up, z1)]), PackedColorArray([c0, c0, c1, c1]),
+				draw_polygon(PackedVector2Array([on.call(-b0, up, z0), on.call(b0, up, z0), on.call(b1, up, z1), on.call(-b1, up, z1)]), PackedColorArray([c0, c0, c1, c1]),
 					PackedVector2Array([uv.call(570.0, v0), uv.call(1030.0, v0), uv.call(1030.0, v1), uv.call(570.0, v1)]), stone)

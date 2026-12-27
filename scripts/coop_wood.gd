@@ -108,8 +108,8 @@ static func button(on: Node, name: String, text: String, fs: int, cb: Callable, 
 ## For what cannot be taken back: the first press asks (`ask` stands on the board a few seconds), the second is a yes.
 static func sure(b: Button, ask: String) -> bool:
 	if b.has_meta("asked"):
-		return true
-	b.set_meta("asked", true)
+		return Time.get_ticks_msec() - int(b.get_meta("asked")) > 400      # the second press of a double click is no yes
+	b.set_meta("asked", Time.get_ticks_msec())
 	var l: Label = b.get_meta("label")
 	var was := l.text
 	fit(l, ask)

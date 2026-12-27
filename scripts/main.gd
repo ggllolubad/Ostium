@@ -4238,7 +4238,15 @@ func _gate_slip(key, text: String) -> void:
 	tw.tween_property(p, "modulate:a", 0.0, 0.6)
 	tw.tween_callback(func(): _gate_slip_away(key))
 
+## What hangs there is pressed first, also when a sheet is opened after it came: the last child of a node takes the click.
+func _raise_gate_slips() -> void:
+	for k in _gate_slips:
+		if is_instance_valid(_gate_slips[k]) and _gate_slips[k].get_parent() == self:
+			move_child(_gate_slips[k], -1)
+
 func _lay_gate_slips() -> void:
+	if not child_entered_tree.is_connected(_on_child):
+		child_entered_tree.connect(_on_child)
 	var y := 18.0
 	var hung := 0
 	for k in _gate_slips:
@@ -4290,6 +4298,10 @@ func coop_knock(k: Dictionary) -> void:
 	var tw := p.create_tween()
 	tw.tween_property(p, "position:y", y, 0.0 if UiStyle.reduced_motion() else 0.55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	CoopHang.stir(p, 0.09)
+
+func _on_child(c: Node) -> void:
+	if c is HostRules or c is SettingsPanel:
+		_raise_gate_slips.call_deferred()
 
 func _coop_knocks_changed() -> void:
 	for key in _gate_slips.keys():

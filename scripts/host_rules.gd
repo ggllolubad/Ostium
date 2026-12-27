@@ -64,8 +64,12 @@ func _draw_sheet() -> void:
 	_line(y, "Players, you included", "The abbey holds four at most")
 	for i in 3:
 		var on: bool = int(rules.places) == i + 2
-		CoopWood.button(sheet, "tile1" if on else "tile0", str(i + 2), 28, func(): _set_rule("places", i + 2), Vector2(72.0 * (i - (2 if on else 1)), 0), "cream" if on else "dim",
-			"", Rect2(934 + i * 72, y + 3, 58, 48)).disabled = live and i + 2 < coop.players.size()      # nobody is turned out by it
+		var b := CoopWood.button(sheet, "tile1" if on else "tile0", str(i + 2), 28, func(): _set_rule("places", i + 2), Vector2(72.0 * (i - (2 if on else 1)), 0), "cream" if on else "dim",
+			"", Rect2(934 + i * 72, y + 3, 58, 48))
+		if live and i + 2 < coop.players.size():      # nobody is turned out by it
+			b.disabled = true
+			b.get_meta("label").modulate.a = 0.35
+			(sheet.get_child(b.get_index() - 2) as Control).modulate = Color(0.55, 0.55, 0.55)
 	y += 80.0
 	_line(y, "Your gate", "Who can find it")
 	_bolt(y, 0, "Private", "Open to all", bool(rules.open), by_address, func(v): _gate(v),
