@@ -312,8 +312,8 @@ def gate(px, show=None, skip=()):
     under(1138, 1560, 54); G.word('Two abbeys take you in now', (1138, 834, 1560, 866), 20, 'it'); 
     for a, b, t, G.layer in ((1160, 1340, 'Look again', 'b_look'), (1358, 1538, 'Leave', 'b_leave')): plank(G, a, 868, b, 920, .024, .034, OAKS[2], int(a), .003, 0, .6); G.word(t, (a, 868, b, 920), 25, 'sc', press=1)
     G.layer = 'wall'
-    P = [(622, 12), (642, 6), (958, 6), (978, 12), (978, 46), (958, 52), (642, 52), (622, 46)]; shaped(G, P, .040, -.060, OAKS[2], 71, .006)
-    for x in (638, 962): strap(G, x - 7, 1, x + 7, 57, -.046, x, [(x, 9), (x, 50)])
+    P = [(622, -2), (642, -8), (958, -8), (978, -2), (978, 46), (958, 52), (642, 52), (622, 46)]; shaped(G, P, .040, -.060, OAKS[2], 71, .006)
+    for x in (638, 962): strap(G, x - 7, -13, x + 7, 57, -.046, x, [(x, -5), (x, 50)])
     G.word('Play Together', (650, 6, 950, 56), 38, 'bl', gold=1)
     return G, (0, 0, 1600, 1000) if show is None else dict(wall=(-160, -860, 1760, 1100), door=(500, 440, 1100, 1100), bar=(540, 550, 1060, 670)).get(show, (0, 0, 1600, 1000))
 
