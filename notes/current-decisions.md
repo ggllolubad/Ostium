@@ -17,3 +17,4 @@ Newest decision on everything, with its date. Wins over older notes.
 
 - 2026-12-27: Play data removed on living-ink (b04087976). Cole: "i want that setting removed and the message gone. we don't have enough players rn for it to be valuable".
 - 2026-12-27: Graphics settings and frame meter on branch fps-meter; settings redesign draft on settings-redesign. Cole: "add more graphic settings to the game to allow players to mix and match their visual fidelity". Neither is on living-ink; waiting on q-settings.
+- 2026-12-27: Cole, on q-settings: "both". Graphics settings and the new settings menu are on living-ink (bc237383b). Replaces "Neither is on living-ink" above.
