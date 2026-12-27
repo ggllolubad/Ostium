@@ -1,0 +1,15 @@
+{
+ "name": "Bulwark",
+ "kind": "Heroes",
+ "state": "look",
+ "about": "Base calling. The figure as it stands in the game on living-ink (Dec 26), shown as a still; not re-graded for this board.",
+ "views": [
+  {
+   "name": "Picture",
+   "file": "img/hero-bulwark.jpg"
+  }
+ ],
+ "thumb": "img/thumb/hero-bulwark.jpg",
+ "rev": 1,
+ "order": 5
+}

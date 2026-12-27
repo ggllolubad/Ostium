@@ -1,0 +1,15 @@
+{
+ "name": "Chronomancer",
+ "kind": "Paths",
+ "state": "look",
+ "about": "A path of the Oracle. The figure as it stands in the game on living-ink (Dec 26), shown as a still; not re-graded for this board.",
+ "views": [
+  {
+   "name": "Picture",
+   "file": "img/hero-oracle__chronomancer.jpg"
+  }
+ ],
+ "thumb": "img/thumb/hero-oracle__chronomancer.jpg",
+ "rev": 1,
+ "order": 23
+}

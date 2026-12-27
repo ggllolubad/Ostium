@@ -1,0 +1,15 @@
+{
+ "name": "Bladedancer",
+ "kind": "Paths",
+ "state": "look",
+ "about": "A path of the Duelist. The figure as it stands in the game on living-ink (Dec 26), shown as a still; not re-graded for this board.",
+ "views": [
+  {
+   "name": "Picture",
+   "file": "img/hero-duelist__bladedancer.jpg"
+  }
+ ],
+ "thumb": "img/thumb/hero-duelist__bladedancer.jpg",
+ "rev": 1,
+ "order": 10
+}

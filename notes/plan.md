@@ -1,13 +1,13 @@
-Current state (2026-12-27): board is set up at https://claude.ai/artifact/4Uq5dUjrC88EabMfdYG7bN with one example design and one example question.
+Current state (2026-12-27): board is live with all 36 heroes and paths, in Ostium colours. Cole's test passed; examples removed.
 
 Waiting for Cole:
-- Open the board, give a verdict and write a note.
+- Verdicts on the heroes.
 - Yes or no to pushing branch design-board (the repo is public).
 - Connect the PC and name the folder.
 
 Next:
-- Read the verdict and note, then remove the examples.
-- Bring the game content from the old workshop onto the board, Heroes first.
+- Read verdicts and notes, carry out changes.
+- Then foes, cards, rooms, events, relics and gear, menus.
 
 Ideas and open work carried from the workshop (status not re-checked):
 - "add a random descent option and also an endless mode as you go through worlds until you die" (Cole, 2026-12-27)

@@ -1,0 +1,15 @@
+{
+ "name": "Ironwarden",
+ "kind": "Paths",
+ "state": "look",
+ "about": "A path of the Bulwark. The figure as it stands in the game on living-ink (Dec 26), shown as a still; not re-graded for this board.",
+ "views": [
+  {
+   "name": "Picture",
+   "file": "img/hero-bulwark__ironwarden.jpg"
+  }
+ ],
+ "thumb": "img/thumb/hero-bulwark__ironwarden.jpg",
+ "rev": 1,
+ "order": 7
+}

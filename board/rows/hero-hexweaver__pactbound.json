@@ -1,0 +1,15 @@
+{
+ "name": "Pactbound",
+ "kind": "Paths",
+ "state": "look",
+ "about": "A path of the Hexweaver. The figure as it stands in the game on living-ink (Dec 26), shown as a still; not re-graded for this board.",
+ "views": [
+  {
+   "name": "Picture",
+   "file": "img/hero-hexweaver__pactbound.jpg"
+  }
+ ],
+ "thumb": "img/thumb/hero-hexweaver__pactbound.jpg",
+ "rev": 1,
+ "order": 18
+}

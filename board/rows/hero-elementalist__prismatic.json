@@ -1,0 +1,15 @@
+{
+ "name": "Prismatic",
+ "kind": "Paths",
+ "state": "look",
+ "about": "A path of the Elementalist. The figure as it stands in the game on living-ink (Dec 26), shown as a still; not re-graded for this board.",
+ "views": [
+  {
+   "name": "Picture",
+   "file": "img/hero-elementalist__prismatic.jpg"
+  }
+ ],
+ "thumb": "img/thumb/hero-elementalist__prismatic.jpg",
+ "rev": 1,
+ "order": 16
+}

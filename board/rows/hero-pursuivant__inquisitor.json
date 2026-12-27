@@ -1,0 +1,15 @@
+{
+ "name": "Inquisitor",
+ "kind": "Paths",
+ "state": "look",
+ "about": "A path of the Pursuivant. The figure as it stands in the game on living-ink (Dec 26), shown as a still; not re-graded for this board.",
+ "views": [
+  {
+   "name": "Picture",
+   "file": "img/hero-pursuivant__inquisitor.jpg"
+  }
+ ],
+ "thumb": "img/thumb/hero-pursuivant__inquisitor.jpg",
+ "rev": 1,
+ "order": 31
+}

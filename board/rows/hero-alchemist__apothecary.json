@@ -1,0 +1,15 @@
+{
+ "name": "Apothecary",
+ "kind": "Paths",
+ "state": "look",
+ "about": "A path of the Alchemist. The figure as it stands in the game on living-ink (Dec 26), shown as a still; not re-graded for this board.",
+ "views": [
+  {
+   "name": "Picture",
+   "file": "img/hero-alchemist__apothecary.jpg"
+  }
+ ],
+ "thumb": "img/thumb/hero-alchemist__apothecary.jpg",
+ "rev": 1,
+ "order": 2
+}

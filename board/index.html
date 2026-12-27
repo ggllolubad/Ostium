@@ -6,7 +6,7 @@
 <title>Design board</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Marcellus&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#1c181b;--top:#3a2630;--panel:#262024;--line:#443a40;--ink:#f1e9e2;--soft:#b9aaa8;--accent:#ff9d80;--yes:#9ccf9a;--no:#f07f86;--stage:#121013}
+:root{color-scheme:dark;--bg:#150e09;--top:#30210f;--panel:#21170f;--line:#624428;--ink:#f3e8cb;--soft:#c4b28e;--accent:#f0c672;--yes:#a9c787;--no:#ef8a74;--stage:#0e0906}
 *{box-sizing:border-box;min-width:0}
 html{height:100%}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
@@ -17,13 +17,13 @@ p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel);cursor:pointer}
 button:hover{border-color:var(--soft)}
-button[aria-pressed=true]{background:var(--ink);color:#1c181b;border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:#140d09;border-color:var(--ink)}
 input,select,textarea{font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
 textarea{width:100%;min-height:92px;resize:vertical;display:block}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
 header{background:var(--top);padding:28px max(4vw,16px) 22px}
-header p{margin-top:8px;max-width:62ch;color:#e3d3d0}
+header p{margin-top:8px;max-width:62ch;color:#e0d2b0}
 #tools{display:flex;flex-wrap:wrap;gap:10px;padding:16px max(4vw,16px);border-bottom:1px solid var(--line)}
 #find{flex:1 1 200px}
 #cats{display:flex;flex-wrap:wrap;gap:8px;padding:16px max(4vw,16px) 0}
@@ -36,7 +36,7 @@ header p{margin-top:8px;max-width:62ch;color:#e3d3d0}
 #cards h2{padding:34px 0 14px}
 .q{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px 40px;padding:26px 0;border-top:1px solid var(--line);scroll-margin-top:12px}
 .q h3,.s h3{font:400 23px/1.18 Marcellus,Georgia,serif;margin:0 0 8px}
-.q .say,.s .say{color:#ded2cc;max-width:58ch}
+.q .say,.s .say{color:#e0d2b0;max-width:58ch}
 .q .more{color:var(--soft);margin-top:10px;max-width:58ch}
 .q .st{margin-bottom:6px;font-weight:700;color:var(--accent)}
 .q.got .st{color:var(--yes)}
@@ -45,12 +45,12 @@ header p{margin-top:8px;max-width:62ch;color:#e3d3d0}
 .opt b{display:block;font-weight:700;font-size:18px}
 .opt span{display:block;color:var(--soft)}
 .opt i{font-style:normal;color:var(--accent);font-size:15px}
-.opt[aria-pressed=true] span,.opt[aria-pressed=true] i{color:#4b3f45}
+.opt[aria-pressed=true] span,.opt[aria-pressed=true] i{color:#4a3320}
 .own{margin-top:10px}
 .own label{display:block;color:var(--soft);margin-bottom:6px}
 .own textarea{min-height:76px}
 .own button,.s button,#top button{min-height:44px}
-.own .go{background:var(--accent);border-color:var(--accent);color:#1c181b;font-weight:700}
+.own .go{background:var(--accent);border-color:var(--accent);color:#140d09;font-weight:700}
 .own .go:disabled{opacity:.5;cursor:default}
 .see{min-height:44px;margin-top:12px}
 .err{color:var(--no)}
@@ -93,30 +93,30 @@ td small{display:block;color:var(--soft);font-size:15px;max-width:56ch;margin-to
 #bar{grid-column:1/-1;display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--top)}
 #bar h2{flex:1;font-size:24px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #stage{position:relative;background:var(--stage);overflow:hidden}
-#stage model-viewer{width:100%;height:100%;--poster-color:transparent;background:radial-gradient(circle at 50% 42%,#4a4145,#1a1719 75%)}
+#stage model-viewer{width:100%;height:100%;--poster-color:transparent;background:radial-gradient(circle at 50% 42%,#4a3622,#140d09 75%)}
 #pic{position:absolute;inset:0;touch-action:none;cursor:grab;overflow:hidden}
 #pic div{position:absolute;left:0;top:0;transform-origin:0 0}
 #pic img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
 .marking,.marking *{cursor:crosshair!important}
-.pin{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:2px solid #1c181b;background:var(--accent);color:#1c181b;font-weight:700;font-size:15px;line-height:1}
+.pin{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:2px solid #140d09;background:var(--accent);color:#140d09;font-weight:700;font-size:15px;line-height:1}
 .pin.new{background:var(--ink)}
 .pin.done{background:var(--soft)}
 #pic .pin{position:absolute;translate:-50% -50%}
 #ctl{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
 #ctl>*{pointer-events:auto}
-#ctl button,#ctl label,#ctl select{background:#262024e6}
+#ctl button,#ctl label,#ctl select{background:#21170fe6}
 #ctl button[aria-pressed=true]{background:var(--ink)}
 #ctl label{display:flex;gap:8px;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px}
 #ctl input{min-height:0;padding:0;width:96px;accent-color:var(--accent)}
-#hint,#load{position:absolute;left:50%;top:14px;translate:-50%;background:#262024e6;padding:6px 14px;border-radius:6px;text-align:center;pointer-events:none;max-width:90%}
-#hint{background:var(--accent);color:#1c181b;font-weight:700}
+#hint,#load{position:absolute;left:50%;top:14px;translate:-50%;background:#21170fe6;padding:6px 14px;border-radius:6px;text-align:center;pointer-events:none;max-width:90%}
+#hint{background:var(--accent);color:#140d09;font-weight:700}
 #side{overflow-y:auto;padding:18px 18px 40px;border-inline-start:1px solid var(--line);display:grid;gap:18px;align-content:start}
 #ask{background:var(--top);padding:12px 14px;border-radius:6px}
 #say{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #say button{padding:0 6px}
 #side label{color:var(--soft);display:block;margin-bottom:6px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-#save{background:var(--accent);border-color:var(--accent);color:#1c181b;font-weight:700}
+#save{background:var(--accent);border-color:var(--accent);color:#140d09;font-weight:700}
 #save:disabled{opacity:.5;cursor:default}
 #notes{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 #notes li{border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:34px 1fr;gap:4px 10px}
