@@ -54,6 +54,7 @@ static func word(on: Node, text: String, r: Rect2, fs: int, how := "cream", alig
 	l.position = r.position
 	l.size = r.size
 	l.clip_text = true
+	l.set_meta("no_flair", true)      # cut and painted long ago, not written in as we look (UiFlair)
 	on.add_child(l)
 	fit(l, text)
 	return l
@@ -62,7 +63,7 @@ static func fit(l: Label, text: String) -> void:
 	l.text = text
 	var f := l.get_theme_font("font")
 	var fs := int(l.get_meta("fs", 20))
-	while fs > 11 and f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > l.size.x - 2.0:
+	while fs > 12 and f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > l.size.x - 2.0:
 		fs -= 1
 	l.add_theme_font_size_override("font_size", fs)
 
@@ -76,7 +77,7 @@ static func press(on: Node, r: Rect2, cb: Callable, shown: Array = [], tip := ""
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for st in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
 		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
-	b.pressed.connect(cb)
+	b.pressed.connect(func(): cb.call(b) if cb.get_argument_count() == 1 else cb.call())
 	on.add_child(b)
 	var home := shown.map(func(n): return n.position)
 	var look := func(lit: float, down: float):
@@ -95,20 +96,36 @@ static func press(on: Node, r: Rect2, cb: Callable, shown: Array = [], tip := ""
 	return b
 
 ## A part that is pressed, with its word on it.
-static func button(on: Node, name: String, text: String, fs: int, cb: Callable, by := Vector2.ZERO, how := "gilt", tip := "", room := Rect2()) -> Button:
+static func button(on: Node, name: String, text: String, fs: int, cb: Callable, by := Vector2.ZERO, how := "gilt", tip := "", room := Rect2(), tight := 10.0) -> Button:
 	var t := pic(on, name, by)
 	var r := room if room.size.x > 0.0 else Rect2(t.position, t.size)
-	var l := word(on, text, r.grow_individual(-10, 0, -10, 0), fs, how)
+	var l := word(on, text, r.grow_individual(-tight, 0, -tight, 0), fs, how)
 	var b := press(on, r, cb, [t, l], tip)
 	b.text = ""
 	b.set_meta("label", l)
 	return b
 
+## For what cannot be taken back: the first press asks (`ask` stands on the board a few seconds), the second is a yes.
+static func sure(b: Button, ask: String) -> bool:
+	if b.has_meta("asked"):
+		return true
+	b.set_meta("asked", true)
+	var l: Label = b.get_meta("label")
+	var was := l.text
+	fit(l, ask)
+	var tw := b.create_tween()
+	tw.tween_interval(3.5)
+	tw.tween_callback(func():
+		b.remove_meta("asked")
+		fit(l, was))
+	return false
+
 ## A hero's likeness in an iron ring about `middle` (the ring's picture has its own dark ground, so it lies under).
-static func face(on: Node, h: Dictionary, middle: Vector2) -> void:
-	var ring := at("sign_ring")
-	pic(on, "sign_ring", middle - ring.get_center())
-	var r := 17.0
+static func face(on: Node, h: Dictionary, middle: Vector2, k := 1.0) -> void:
+	var ring := pic(on, "sign_ring")
+	ring.size *= k
+	ring.position = middle - ring.size / 2.0
+	var r := 17.0 * k
 	var t := TextureRect.new()
 	t.texture = UiFlair.hero_face(h)
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

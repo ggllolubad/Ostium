@@ -93,6 +93,8 @@ func set_rules(r: Dictionary) -> void:
 func _s_rules(r: Dictionary) -> void:
 	rules = r
 	rules_changed.emit()
+	if main != null and not is_host:
+		main.coop_roster_changed()      # a guest's sign says how many there may be
 
 func rule(k: String) -> bool:
 	return bool(rules.get(k, true))

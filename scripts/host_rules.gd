@@ -13,6 +13,7 @@ const LINES := [
 	["late", "Newcomers join mid-descent", "At the next crossroads"],
 ]
 const ROW := 82.0
+const DOWN := 44.0                # the board hangs this much lower than it was first drawn
 
 var coop: Coop
 var rules := {}
@@ -22,6 +23,9 @@ var sheet: Control                # what is written and fixed on the board
 var _shut := false
 
 static func open(host: Control, co: Coop, open_to_all: bool, on_done := Callable()) -> HostRules:
+	for c in host.get_children():      # once is enough
+		if c is HostRules and not c.is_queued_for_deletion():
+			return c
 	var h := HostRules.new()
 	h.coop = co
 	h.done = on_done
@@ -48,22 +52,20 @@ func _build() -> void:
 	_draw_sheet()
 	if coop.session():
 		coop.roster_changed.connect(_draw_sheet)
-	modulate.a = 0.0
-	create_tween().tween_property(self, "modulate:a", 1.0, 0.25)
-	CoopHang.stir(self, 0.05)
+	_aside(1.0, 0.0)
 
 func _draw_sheet() -> void:
 	for c in sheet.get_children():
 		c.queue_free()
 	var live := coop.is_host and coop.session()
 	var by_address := live and not coop.online or not EpicLink.available()
-	CoopWood.word(sheet, "House Rules", Rect2(420, 72, 760, 64), 46, "cream", HORIZONTAL_ALIGNMENT_CENTER, UiStyle.font_bl)
-	var y := 146.0
+	CoopWood.word(sheet, "House Rules", Rect2(420, 72 + DOWN, 760, 64), 46, "cream", HORIZONTAL_ALIGNMENT_CENTER, UiStyle.font_bl)
+	var y := 146.0 + DOWN
 	_line(y, "Players, you included", "The abbey holds four at most")
 	for i in 3:
 		var on: bool = int(rules.places) == i + 2
 		CoopWood.button(sheet, "tile1" if on else "tile0", str(i + 2), 28, func(): _set_rule("places", i + 2), Vector2(72.0 * (i - (2 if on else 1)), 0), "cream" if on else "dim",
-			"", Rect2(934 + i * 72, y + 3, 58, 48))
+			"", Rect2(934 + i * 72, y + 3, 58, 48)).disabled = live and i + 2 < coop.players.size()      # nobody is turned out by it
 	y += 80.0
 	_line(y, "Your gate", "Who can find it")
 	_bolt(y, 0, "Private", "Open to all", bool(rules.open), by_address, func(v): _gate(v),
@@ -83,11 +85,13 @@ func _draw_sheet() -> void:
 			if sl == 1:
 				continue
 			var by := Vector2(255.0 * (i - 1), 0)
-			var on := CoopHang.at(sheet, Vector2(793 + by.x, 731), 0.7)      # its hooks go with the board already
+			var on := CoopHang.at(sheet, Vector2(793 + by.x, 731 + DOWN), 0.7)      # its hooks go with the board already
 			CoopWood.pic(on, "guest", by)
-			CoopWood.word(on, String(p.name), Rect2(695 + by.x, 770, 212, 38), 25, "cream", HORIZONTAL_ALIGNMENT_LEFT)
-			CoopWood.word(on, String(coop.places.get(sl, "the garth")), Rect2(695 + by.x, 812, 104, 32), 19, "it", HORIZONTAL_ALIGNMENT_LEFT)
-			CoopWood.button(on, "home", "Send home", 19, func(): coop.send_home(sl), by, "gilt", "Their heroes pass to you. They cannot come back while this gate stands open.")
+			CoopWood.word(on, String(p.name), Rect2(695 + by.x, 770 + DOWN, 212, 38), 25, "cream", HORIZONTAL_ALIGNMENT_LEFT)
+			CoopWood.word(on, String(coop.places.get(sl, "the garth")), Rect2(695 + by.x, 812 + DOWN, 104, 32), 19, "it", HORIZONTAL_ALIGNMENT_LEFT)
+			CoopWood.button(on, "home", "Send home", 19, func(b: Button):
+				if CoopWood.sure(b, "Sure?"):
+					coop.send_home(sl), by, "gilt", "Their heroes pass to you. They cannot come back while this gate stands open.")
 			i += 1
 
 func _line(y: float, what: String, more: String, idle := false) -> void:
@@ -98,7 +102,7 @@ func _line(y: float, what: String, more: String, idle := false) -> void:
 func _bolt(y: float, row: int, no: String, yes: String, on: bool, fast: bool, cb: Callable, tip := "") -> void:
 	var t := CoopWood.pic(sheet, "bolt1" if on else "bolt0", Vector2(0, ROW * (row - (1 if on else 2))))
 	var a := CoopWood.word(sheet, no, Rect2(820, y + 12, 84, 36), 22, "dim" if on or fast else "cream", HORIZONTAL_ALIGNMENT_RIGHT)
-	var b := CoopWood.word(sheet, yes, Rect2(1052, y + 12, 104, 36), 22, "cream" if on and not fast else "dim", HORIZONTAL_ALIGNMENT_LEFT)
+	var b := CoopWood.word(sheet, yes, Rect2(1054, y + 12, 86, 36), 22, "cream" if on and not fast else "dim", HORIZONTAL_ALIGNMENT_LEFT)
 	if fast:
 		t.modulate = Color(0.75, 0.75, 0.75)
 	var p := CoopWood.press(sheet, Rect2(830, y + 4, 330, 54), func():
@@ -129,11 +133,31 @@ func _close() -> void:
 	_shut = true
 	if done.is_valid():
 		done.call(bool(rules.open))
-	var tw := create_tween()
-	tw.tween_property(self, "modulate:a", 0.0, 0.2)
-	tw.tween_callback(queue_free)
+	_aside(0.0, 1.0)
 
-func _unhandled_input(ev: InputEvent) -> void:
+## We look aside to this stretch of the wall, and back: from the gate the wall goes by, from the yard it comes before us.
+func _aside(from: float, to: float) -> void:
+	var gate := get_parent() as CoopGate
+	var far := 2400.0 if gate != null else -2400.0
+	var go := func(k: float):
+		position.x = far * k
+		if gate != null:
+			gate.aside(k)
+	go.call(from)
+	if UiStyle.reduced_motion() or DisplayServer.get_name() == "headless":
+		go.call(to)
+		if to > 0.0:
+			queue_free()
+		return
+	var tw := create_tween()
+	tw.tween_method(go, from, to, 0.62).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_callback(func():
+		if to > 0.0:
+			queue_free()
+		else:
+			CoopHang.stir(self, 0.05))
+
+func _unhandled_key_input(ev: InputEvent) -> void:
 	if ev is InputEventKey and ev.pressed and ev.keycode == KEY_ESCAPE:
 		_close()
 		get_viewport().set_input_as_handled()

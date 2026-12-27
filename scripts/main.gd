@@ -4227,7 +4227,7 @@ func _gate_slip(key, text: String) -> void:
 	var p := PanelContainer.new()
 	p.theme = theme
 	p.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(24, 12)))
-	p.z_index = 96
+	p.z_index = 98
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_child(UiStyle.label(text, 21, UiStyle.font_it, UiStyle.INK))
 	add_child(p)
@@ -4266,21 +4266,22 @@ func coop_knock(k: Dictionary) -> void:
 	_gate_slip_away(id)
 	var p := Control.new()
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	p.z_index = 96
+	p.z_index = 98      # over the house rules too
 	add_child(p)
-	var at := CoopWood.at("sign_p1").position
-	var plank := CoopHang.at(p, Vector2(140, -20))
-	CoopWood.pic(plank, "sign_p1", -at)
+	var slip := CoopWood.at("sign_slip")      # its chains reach far up, for a taller window
+	var at := Vector2(slip.position.x, 40)      # the plank's own top left
+	var plank := CoopHang.at(p, Vector2(140, -60))
+	CoopWood.pic(plank, "sign_slip", Vector2(-at.x, -20))
 	var tl := CoopWood.at("sign_tag_l")
-	var foot := CoopWood.at("sign_p1").size.y - 8.0
-	CoopWood.word(plank, k.tag if k.tag != "" else k.name, Rect2(26, 300 - at.y, 228, 33), 26, "cut")
-	CoopWood.word(plank, "knocks at your gate", Rect2(26, 331 - at.y, 228, 28), 20, "it")
+	var foot := slip.end.y - 20.0 - 8.0
+	CoopWood.word(plank, k.tag if k.tag != "" else k.name, Rect2(26, 23, 228, 33), 26, "cut")
+	CoopWood.word(plank, "knocks at your gate", Rect2(26, 54, 228, 28), 20, "it")
 	var tags := CoopHang.at(p, Vector2(140, foot), 1.0, false, plank)
 	for w in [["sign_tag_l", "Let in", true, Vector2(-at.x, foot - tl.position.y)], ["sign_tag_r", "Turn away", false, Vector2(-at.x, foot - CoopWood.at("sign_tag_r").position.y)]]:
 		var yes: bool = w[2]
 		var r := Rect2(CoopWood.at(w[0]).position + w[3], CoopWood.at(w[0]).size)
 		CoopWood.button(tags, w[0], w[1], 21, func(): coop.answer(id, yes), w[3], "gilt", "", Rect2(r.position + Vector2(0, r.size.y - 44.0), Vector2(r.size.x, 40)))
-	p.size = Vector2(CoopWood.at("sign_p1").size.x, foot + tl.size.y)
+	p.size = Vector2(slip.size.x, foot + tl.size.y)
 	_gate_slips[id] = p
 	Sfx.play("ui.open")
 	_lay_gate_slips()
@@ -4315,5 +4316,8 @@ func coop_lost() -> void:
 	if hub.panel != null:
 		hub.panel.queue_free()
 		hub.panel = null
+	for c in get_children():      # let in, and lost again on the way through the gate
+		if c is CoopGate and c._going or c is HostRules:
+			c.queue_free()
 	_show_menu()
 	hub.show_title()

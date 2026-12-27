@@ -91,10 +91,10 @@ func _initialize() -> void:
 	g._list()
 	g._say("")
 	var hr := HostRules.open(g, m.coop, false, g._choose)
-	await create_timer(0.6).timeout
+	await create_timer(1.2).timeout
 	await _shot("rules")
 	hr._close()
-	await create_timer(0.4).timeout
+	await create_timer(1.0).timeout
 	# in: stepped by hand, so that a slow machine shows the same frames
 	m.coop.host("Cole")
 	m.coop.online = true
@@ -144,10 +144,33 @@ func _initialize() -> void:
 	await create_timer(1.2).timeout
 	await _shot("yard_knock")
 	m._gate_slip_away(7)
+	var esc := InputEventKey.new()
+	esc.keycode = KEY_ESCAPE
+	esc.pressed = true
+	Input.parse_input_event(esc)
+	await create_timer(0.8).timeout
+	await _shot("yard_settings")
+	print("sway esc: settings open ", is_instance_valid(m.settings_sheet), ", company together ", m.coop.session())
+	var up := esc.duplicate()
+	up.pressed = false
+	Input.parse_input_event(up)
+	await create_timer(0.2).timeout
+	Input.parse_input_event(esc)
+	await create_timer(0.4).timeout
+	print("sway esc again: settings open ", is_instance_valid(m.settings_sheet), ", company together ", m.coop.session())
 	hr = HostRules.open(m, m.coop, false)
-	await create_timer(0.6).timeout
+	await create_timer(1.2).timeout
 	await _shot("rules_live")
-	hr.queue_free()
+	Input.parse_input_event(up)
+	await process_frame
+	Input.parse_input_event(esc)
+	await create_timer(1.2).timeout
+	print("sway esc on the rules: board open ", is_instance_valid(hr), ", settings open ", is_instance_valid(m.settings_sheet), ", company together ", m.coop.session())
+	for h in party:      # every hero with the one of the long name
+		m.coop.owners[Coop.tag_of(h)] = 3
+	hub._presence()
+	await create_timer(0.3).timeout
+	await _shot("yard_sign_long")
 	m.coop.players.append({"peer": 4, "slot": 4, "name": "Agnes"})
 	hub._presence()
 	await create_timer(0.3).timeout

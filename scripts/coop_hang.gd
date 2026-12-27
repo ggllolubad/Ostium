@@ -4,9 +4,10 @@ extends Node2D
 ## at the gate, the board of house rules. Put what hangs on it as a child, where it stood; the hooks are at `top`.
 ## On two chains it keeps level and goes from side to side (a shear, its hooks at rest); on one (`turns`) it turns about its
 ## hook. `up`: it hangs from another of these and follows it a moment late, so a long sign moves like a sign.
-## A weight on a spring: `push` sets it going, `lean` holds it aslant while the view turns. Reduced motion: it hangs still.
+## A weight on a spring: `push` sets it going, `lean` holds it aslant while the view turns. At rest it hardly moves; it
+## answers what the player does, and settles in a second or two (Cole, 2026-12-26). Reduced motion: it hangs still.
 
-const FROM := 0.045               # how far aslant it can ever go, radians
+const FROM := 0.032               # how far aslant it can ever go, radians
 var top := Vector2.ZERO
 var turns := false
 var up: CoopHang = null
@@ -23,7 +24,7 @@ static func at(on: Node, top_: Vector2, own_ := 1.0, turns_ := false, up_: CoopH
 	h.own = own_
 	h.turns = turns_
 	h.up = up_
-	h._w = 2.7 + 0.9 * fposmod(sin(top_.x * 12.9 + top_.y * 7.3) * 437.5, 1.0)      # each its own, or all would keep step
+	h._w = 3.2 + 0.8 * fposmod(sin(top_.x * 12.9 + top_.y * 7.3) * 437.5, 1.0)      # each its own, or all would keep step
 	h._t = fposmod(top_.x * 0.37 + top_.y * 0.11, TAU)
 	on.add_child(h)
 	h.add_to_group("coop_hang")
@@ -53,14 +54,14 @@ func _process(dt: float) -> void:
 		_hang()
 		return
 	_t += dt
-	var rest := (lean + 0.0022 * sin(_t * 0.9) + 0.0013 * sin(_t * 1.7 + 1.0)) * own      # the air is never quite still
+	var rest := (lean + 0.0006 * sin(_t * 0.9) + 0.0004 * sin(_t * 1.7 + 1.0)) * own      # at rest it only just is not still
 	var w := _w
 	if up != null:
 		rest = up.a + 0.3 * rest
 		w = 6.5
 	dt = minf(dt, 0.05)
 	for i in 2:      # in two steps, so that a slow frame does not throw it
-		v += (-w * w * (a - rest) - 0.75 * v * (1.0 if up == null else 4.0)) * dt / 2.0
+		v += (-w * w * (a - rest) - 1.5 * v * (1.0 if up == null else 2.2)) * dt / 2.0
 		a = clampf(a + v * dt / 2.0, -FROM, FROM)
 	_hang()
 

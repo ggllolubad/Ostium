@@ -20,6 +20,7 @@ var leaves: GateLeaves
 var bar: Control
 var name_e: LineEdit
 var to_e: LineEdit
+var as_l: Label
 var tag_l: Label
 var own_l: Label
 var gate_b := {}                  # "priv0", "priv1", "all0", "all1": the two choices, taken and not
@@ -32,12 +33,15 @@ var hook: Control                 # the lips of the irons, before the bar (the l
 var knock_b: Button
 var open_b: Button
 var open_to_all := false
+var _tries := false               # knocking, or opening
+var _nth := 0                     # which attempt: one that was stopped has nothing more to say
 var _asking := false              # an attempt by name is under way: its end is told by the call itself
 var _by_address_next := false     # Epic did not answer: the next press opens the gate by address
 var _found := {}                  # what the last look at Epic's lists brought (EpicLink.browse)
 var _looking := false
 var _off := HIGH
 var _going := false
+var _coming: Tween                # the way down here, while it lasts
 
 static func open(m: Node) -> CoopGate:
 	var g := CoopGate.new()
@@ -54,22 +58,15 @@ func _build() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	leaves = GateLeaves.new()
 	add_child(leaves)
-	var slot := Control.new()      # the bar goes into the wall at the opening's edge
-	slot.clip_contents = true
-	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	slot.position = Vector2(566, 540)
-	slot.size = Vector2(468, 170)
 	wall = Control.new()
 	wall.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(wall)
+	bar = Control.new()      # under the wall's picture, so that it goes in behind the stone of the jamb
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wall.add_child(bar)
 	CoopWood.pic(wall, "gate_wall")
 	CoopWood.pic(wall, "gate_crest")      # over the wall: its foot fades into it
 	Stage.shore(wall, Rect2(-400, -100, 2400, 1200))
-	wall.add_child(slot)
-	bar = Control.new()
-	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bar.position = -slot.position
-	slot.add_child(bar)
 	open_b = CoopWood.button(bar, "gate_bar", "Open the gate", 42, _open_gate, Vector2.ZERO, "gilt", "", Rect2(570, 578, 460, 68))
 	(open_b.get_meta("label") as Label).add_theme_font_override("font", UiStyle.font_bl)
 	hook = CoopWood.pic(wall, "gate_hook")      # the irons it lies in, before it
@@ -82,7 +79,7 @@ func _build() -> void:
 	CoopWood.pic(knocker, "gate_under0")
 	var looker := CoopHang.at(wall, Vector2(1349, 784), 0.7)
 	CoopWood.pic(looker, "gate_under1")
-	CoopWood.word(wall, "Play Together", Rect2(400, 4, 800, 72), 54, "gilt", HORIZONTAL_ALIGNMENT_CENTER, UiStyle.font_bl)
+	CoopWood.word(wall, "Play Together", Rect2(652, 10, 296, 48), 38, "gilt", HORIZONTAL_ALIGNMENT_CENTER, UiStyle.font_bl)
 	CoopWood.word(wall, "Companions", Rect2(50, 130, 402, 56), 38, "cream", HORIZONTAL_ALIGNMENT_CENTER, UiStyle.font_bl)
 	CoopWood.word(wall, "Open abbeys", Rect2(1148, 130, 402, 56), 38, "cream", HORIZONTAL_ALIGNMENT_CENTER, UiStyle.font_bl)
 	for i in 2:
@@ -92,7 +89,7 @@ func _build() -> void:
 		racks.append(r)
 	# your own board, over the doors
 	var online := EpicLink.available()
-	CoopWood.word(wall, "Companions find you as" if online else "Companions find you at", Rect2(620, 236, 360, 26), 18, "it")
+	as_l = CoopWood.word(wall, "", Rect2(620, 236, 360, 26), 18, "it")
 	tag_l = CoopWood.word(wall, "", Rect2(616, 258, 368, 46), 38)
 	CoopWood.press(wall, Rect2(640, 258, 320, 46), _copy_tag, [tag_l], "Click to copy.")
 	CoopWood.word(wall, "Your name", Rect2(620, 308, 92, 38), 22, "cream", HORIZONTAL_ALIGNMENT_LEFT)
@@ -102,8 +99,8 @@ func _build() -> void:
 	for w in [["priv", "Private", false], ["all", "Open to all", true]]:
 		for on in [0, 1]:
 			var all: bool = w[2]
-			gate_b[w[0] + str(on)] = CoopWood.button(wall, w[0] + str(on), w[1], 20, func(): _choose(all), Vector2.ZERO, "gilt" if on else "dim")
-	CoopWood.button(wall, "b_rules", "House rules", 19, func(): HostRules.open(self, coop, open_to_all, _choose))
+			gate_b[w[0] + str(on)] = CoopWood.button(wall, w[0] + str(on), w[1], 20, func(): _choose(all), Vector2.ZERO, "gilt" if on else "dim", "", Rect2(), 20.0 if on else 12.0)
+	CoopWood.button(wall, "b_rules", "House rules", 18, func(): HostRules.open(self, coop, open_to_all, _choose), Vector2.ZERO, "gilt", "", Rect2(), 14.0)
 	own_l = CoopWood.word(wall, "", Rect2(618, 398, 364, 30), 17, "it")
 	# under the racks
 	CoopWood.word(knocker, "Knock by name tag or address" if online else "Knock by address", Rect2(56, 834, 390, 32), 20, "it")
@@ -159,6 +156,7 @@ func _arrive() -> void:
 	Sfx.play("ui.press")
 	var quick := UiStyle.reduced_motion()
 	var tw := create_tween()
+	_coming = tw
 	tw.tween_property(hub.title_ui, "modulate:a", 0.0, 0.5)
 	tw.parallel().tween_method(_place, HIGH, 0.0, 0.6 if quick else 2.9).set_delay(0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.parallel().tween_callback(CoopHang.stir.bind(self, 0.05)).set_delay(0.4 if quick else 2.0)      # as we come to rest before it
@@ -170,16 +168,34 @@ func _close() -> void:
 	if _asking or coop.knocking():
 		coop.leave()   # still knocking, or still opening: stop
 	_remember()
-	_going = true
-	_done()
+	_stop_all()
 	var hub: Hub = main.hub
 	if hub.title_ui == null:
 		queue_free()
 		return
 	var tw := create_tween()
-	tw.tween_method(_place, 0.0, HIGH, 0.5 if UiStyle.reduced_motion() else 1.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_method(_place, _off, HIGH, 0.5 if UiStyle.reduced_motion() else 1.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.parallel().tween_property(hub.title_ui, "modulate:a", 1.0, 0.6).set_delay(0.9)
 	tw.tween_callback(queue_free)
+
+## On the way out or in: nothing here is pressed any more, and nothing else moves the wall.
+func _stop_all() -> void:
+	_going = true
+	_done()
+	if _coming != null:
+		_coming.kill()
+	for c in get_children():
+		if c is HostRules:
+			c.queue_free()
+	var shield := Control.new()
+	shield.size = Stage.SIZE
+	Stage.bleed(shield)
+	add_child(shield)
+
+## The view goes aside to the house rules (host_rules.gd): 1 while the gate stands before us, 0 when they do.
+func aside(k: float) -> void:
+	wall.position.x = -2400.0 * (1.0 - k)
+	leaves.position.x = wall.position.x
 
 func _done() -> void:
 	if coop.status.is_connected(_on_status):
@@ -189,8 +205,9 @@ func _done() -> void:
 func _walk_in(said := "") -> void:
 	if _going:
 		return
-	_going = true
-	_done()
+	_stop_all()
+	_place(0.0)
+	aside(1.0)
 	var hub: Hub = main.hub
 	if hub.title_ui != null:
 		hub.title_ui.queue_free()
@@ -210,7 +227,8 @@ func _walk_in(said := "") -> void:
 	tw.tween_method(_swing, 0.0, 1.0, 1.75).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.parallel().tween_method(_step, 0.0, 1.0, 2.4).set_delay(1.0)
 	tw.tween_callback(func():
-		_near(hub)
+		if coop.session():      # else the title is up again (main.coop_lost)
+			_near(hub)
 		queue_free())
 
 ## The yard far off, as it is seen from before the wall, straight at the church.
@@ -260,15 +278,17 @@ func _choose(all: bool) -> void:
 		b.visible = on
 		b.get_meta("label").visible = on
 		b.get_parent().get_child(b.get_index() - 2).visible = on
-	CoopWood.fit(own_l, "Whoever has this address walks in." if not EpicLink.available() else "Anyone finds your abbey in the list and walks in." if all else "Only who knows your tag finds you, and you let each one in.")
+	CoopWood.fit(own_l, "Whoever has this address walks in." if not EpicLink.available() else "Anyone finds your abbey in the list and walks in." if all else "Only those who know your tag find you, and you let each in.")
 
 ## The player's own tag as they type their name, once Epic has told us its four figures.
 func _show_tag() -> void:
 	if not EpicLink.available():
 		var ips := Coop.addresses()
+		CoopWood.fit(as_l, "Companions find you at")
 		CoopWood.fit(tag_l, String(ips[0]) if not ips.is_empty() else "your address")
 		return
 	var nm := Coop.clean_name(name_e.text)
+	CoopWood.fit(as_l, "Companions find you as" if nm != "" else "")
 	var t: String = coop.link.tag(nm) if nm != "" else ""
 	CoopWood.fit(tag_l, t if t != "" else ("Write your name" if nm == "" else nm + "#...."))
 
@@ -295,6 +315,8 @@ func _look() -> void:
 	_looking = false
 	if is_queued_for_deletion() or _going:
 		return
+	if err == "":
+		_by_address_next = false
 	if err != "":
 		_say(err)
 	else:
@@ -326,8 +348,13 @@ func _list() -> void:
 	var mates := Coop.companions()
 	mates.sort_custom(func(a, b): return _gate_of(a) != null and _gate_of(b) == null)   # whose gate stands open first
 	_fill(0, mates.map(func(c): return [String(c.tag), _gate_of(c), true]), "Knock at a gate once, and whoever opens hangs here from then on.")
-	_fill(1, _found.get("open", []).map(func(l): return [EpicLink.tag_of(l), l, false]), "This copy of the game cannot look for open abbeys. Ask the host for their address." if not EpicLink.available() else "Looking for open gates..." if _looking else "The list could not be reached. Look again in a moment." if _found.is_empty() else "Nobody keeps an open abbey just now. Yours could be the first.")
+	var doors: Array = _found.get("open", []).duplicate()
+	doors.sort_custom(func(a, b): return _rank(a) > _rank(b))      # those that take you in, the fullest first
+	_fill(1, doors.map(func(l): return [EpicLink.tag_of(l), l, false]), "This copy of the game cannot look for open abbeys. Ask the host for their address." if not EpicLink.available() else "Looking for open gates..." if _looking else "The list could not be reached. Look again in a moment." if _found.is_empty() else "Nobody keeps an open abbey just now. Yours could be the first.")
 	_count()
+
+func _rank(l) -> int:
+	return EpicLink.players_in(l) + (10 if _way_in(l, false)[1] != "" else 0)
 
 func _fill(side: int, gates: Array, none: String) -> void:
 	var on: Control = racks[side]
@@ -360,7 +387,7 @@ func _tally(rack: Control, g: Array, i: int, dx: float) -> void:
 	var v: int = (i % 3) if lit else (i % 2)
 	var on := CoopHang.at(rack, Vector2(251 + dx, 206 + i * STEP), 0.55)      # on its two hooks
 	var by := Vector2(dx, (i - (v if lit else 3 + v)) * STEP)
-	var t := CoopWood.pic(on, ("tally_lit%d" if lit else "tally_dim%d") % v, by)
+	var t := CoopWood.pic(on, ("tally_lit%d" if lit else "tally_dim%d") % v + ("_r" if dx > 0.0 else ""), by - Vector2(dx, 0))
 	t.modulate = Color(1, 1, 1).darkened(0.035 * i)      # further from the lantern
 	var y := 214.0 + i * STEP
 	var nm := CoopWood.word(on, g[0], Rect2(110 + dx, y + 6, 254, 40), 27, "cream" if lit else "dim", HORIZONTAL_ALIGNMENT_LEFT)
@@ -368,6 +395,8 @@ func _tally(rack: Control, g: Array, i: int, dx: float) -> void:
 	if lit:
 		var go := CoopWood.word(on, way[1], Rect2(272 + dx, y + 45, 98, 31), 21, "gilt", HORIZONTAL_ALIGNMENT_RIGHT)
 		CoopWood.press(on, Rect2(70 + dx, y, 362, 82), func():
+			if _trying():
+				return
 			to_e.text = g[0]
 			_knock(), [t, nm, go])
 	elif g[2] and g[1] == null:
@@ -404,12 +433,16 @@ func _on_status(t: String) -> void:
 	if coop.peer == null and not _asking:
 		_busy(false)   # no answer, or turned away: try again
 
+## While an attempt lasts the knocker's board stops it.
 func _busy(on: bool) -> void:
-	knock_b.disabled = on
-	open_b.disabled = on
+	_tries = on
+	CoopWood.fit(knock_b.get_meta("label"), "Stop" if on else "Knock")
+
+func _trying() -> bool:
+	return _tries
 
 func _open_gate() -> void:
-	if _going or open_b.disabled:
+	if _going or _tries:
 		return
 	if EpicLink.available() and Coop.clean_name(name_e.text) == "":
 		_say("Write your name first: companions find you by it.")
@@ -420,9 +453,11 @@ func _open_gate() -> void:
 	if EpicLink.available() and not _by_address_next:
 		_busy(true)
 		_asking = true
+		_nth += 1
+		var nth := _nth
 		_say("Lifting the bar...")
 		err = await coop.host_online(name_e.text, open_to_all)
-		if is_queued_for_deletion() or _going:
+		if is_queued_for_deletion() or _going or nth != _nth:
 			return   # left meanwhile: that has stopped the attempt
 		_asking = false
 		_busy(false)
@@ -441,7 +476,18 @@ static func is_address(t: String) -> bool:
 	return not t.contains("#") and (t.is_valid_ip_address() or t == "localhost" or (t.contains(".") and not t.contains(" ")))
 
 func _knock() -> void:
-	if _going or knock_b.disabled:
+	if _going:
+		return
+	if _tries:
+		_nth += 1
+		coop.leave()
+		_asking = false
+		_busy(false)
+		_say("You step back from the gate.")
+		return
+	if Coop.clean_name(name_e.text) == "":
+		_say("Write your name first: the host sees who knocks.")
+		name_e.grab_focus()
 		return
 	_remember()
 	var to := to_e.text.strip_edges()
@@ -453,8 +499,10 @@ func _knock() -> void:
 		err = "This copy of the game knocks by address only, like 192.168.1.20."
 	else:
 		_asking = true
+		_nth += 1
+		var nth := _nth
 		err = await coop.join_online(to, name_e.text)
-		if is_queued_for_deletion():
+		if is_queued_for_deletion() or nth != _nth:
 			return
 		_asking = false
 	if err != "" and not _going:
@@ -465,7 +513,7 @@ func _knock() -> void:
 func welcomed() -> void:
 	_walk_in("%s opens the gate." % coop.host_name)
 
-func _unhandled_input(ev: InputEvent) -> void:
+func _unhandled_key_input(ev: InputEvent) -> void:
 	if ev is InputEventKey and ev.pressed and ev.keycode == KEY_ESCAPE:
 		_close()
 		get_viewport().set_input_as_handled()
@@ -483,6 +531,7 @@ class GateLeaves extends Control:
 	var low := 0.0                 # how much lower our eye is
 	var off := 0.0
 	var tex: Texture2D = load(CoopWood.DIR + "gate_door.webp")
+	var stone: Texture2D = load(CoopWood.DIR + "gate_wall.webp")
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -510,3 +559,35 @@ class GateLeaves extends Control:
 					var c := Color.WHITE.darkened(0.45 * sin(minf(turn, PI / 2)))
 					draw_polygon(PackedVector2Array([last[0], here[0], here[1], last[1]]), PackedColorArray([c, c, c, c]), PackedVector2Array([last[2], here[2], here[3], last[3]]), tex)
 				last = here
+		_depth()
+
+	## The wall's own thickness round the opening, which shows as one walks in: the stone at either side and the beam over it.
+	func _depth() -> void:
+		var e := 0.16 * smoothstep(0.0, 1.0, turn)      # nothing of it is seen while the gate is shut
+		if e < 0.004:
+			return
+		var r := CoopWood.at("gate_wall")
+		var up := (EYE - TOP) * ZW / 1000.0 - low
+		var down := (EYE - FOOT) * ZW / 1000.0 - low
+		var on := func(x: float, y: float, z: float) -> Vector2: return Vector2(800.0 + x * 1000.0 / z, EYE + off - y * 1000.0 / z)
+		var uv := func(x: float, y: float) -> Vector2: return Vector2((x - r.position.x) / r.size.x, (y - r.position.y) / r.size.y)
+		var n := 6
+		for i in n:
+			var z0 := ZW - d + e * i / n
+			var z1 := ZW - d + e * (i + 1) / n
+			if z0 < 0.06:
+				continue
+			var c0 := Color(0.62, 0.58, 0.56).darkened(0.62 * i / n)
+			var c1 := Color(0.62, 0.58, 0.56).darkened(0.62 * (i + 1) / n)
+			for side in [-1.0, 1.0]:
+				var x0: float = side * (HALF + 0.022 * (1.0 - float(i) / n))      # its outer edge lies under the wall's
+				var x1: float = side * (HALF + 0.022 * (1.0 - float(i + 1) / n))
+				var u0: float = 800.0 + side * (246.0 + 50.0 * i / n)
+				var u1: float = 800.0 + side * (246.0 + 50.0 * (i + 1) / n)
+				draw_polygon(PackedVector2Array([on.call(x0, up, z0), on.call(x1, up, z1), on.call(x1, down, z1), on.call(x0, down, z0)]), PackedColorArray([c0, c1, c1, c0]),
+					PackedVector2Array([uv.call(u0, 490.0), uv.call(u1, 490.0), uv.call(u1, 1090.0), uv.call(u0, 1090.0)]), stone)
+			if up > 0.02:
+				var v0 := 482.0 - 22.0 * i / n
+				var v1 := 482.0 - 22.0 * (i + 1) / n
+				draw_polygon(PackedVector2Array([on.call(-HALF, up, z0), on.call(HALF, up, z0), on.call(HALF, up, z1), on.call(-HALF, up, z1)]), PackedColorArray([c0, c0, c1, c1]),
+					PackedVector2Array([uv.call(570.0, v0), uv.call(1030.0, v0), uv.call(1030.0, v1), uv.call(570.0, v1)]), stone)

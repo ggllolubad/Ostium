@@ -795,6 +795,7 @@ var presence: Control = null
 var sign_place := ""              # where it was hung last
 var _seen := 0.0                  # which way the view faced a moment ago
 var _drifted := 0.0
+var _turned := 0.0
 
 ## The sign hangs before our eyes: it lags as the view turns, and swings on when the view comes to rest (Cole, 2026-12-26).
 func _sign_sway(dt: float) -> void:
@@ -807,9 +808,13 @@ func _sign_sway(dt: float) -> void:
 	elif world != null and is_instance_valid(world):      # a room: the view drifts a little after the pointer
 		turn = (_drifted - world.position.x) / maxf(dt, 0.004) / 300.0
 		_drifted = world.position.x
+	turn = clampf(turn, -1.6, 1.6)
+	var jerk := clampf(turn - _turned, -0.5, 0.5)      # it hangs back as the view sets off, and runs on as it stops
+	_turned = turn
 	for h in presence.get_children():
 		if h is CoopHang and h.up == null:
 			h.lean = clampf(-0.03 * turn, -0.018, 0.018)
+			h.push(-0.022 * jerk)
 
 ## `fresh`: it comes down on its chains (on arriving in the yard); otherwise it is only written anew.
 func _presence(fresh := false) -> void:
@@ -817,6 +822,7 @@ func _presence(fresh := false) -> void:
 	if presence != null and is_instance_valid(presence):
 		var h: CoopHang = presence.get_meta("swing")
 		was = Vector2(h.a, h.v)
+		presence.hide()      # at once: it is only gone at the end of the frame
 		presence.queue_free()
 	presence = null
 	if main == null or main.coop == null or not main.coop.session():
@@ -843,7 +849,7 @@ func _presence(fresh := false) -> void:
 			note("Copied: %s." % tag), [tl],
 			"Your name tag. Companions type it under Play Together on the title. Click to copy it." if co.online
 			else "Companions knock at this address (port %d). Over the internet, share a VPN such as Tailscale, or forward the port. Click to copy it." % Coop.PORT)
-	var kind := "By address" if co.my_tag == "" and co.is_host else ("Open to all" if co.open_gate else ("Private gate" if co.is_host and co.online else "The company"))
+	var kind := "By address" if co.my_tag == "" and co.is_host else ("Open to all" if co.open_gate else ("Private gate" if co.online else "By address"))
 	CoopWood.word(swing, "%s  \u00b7  %d of %d" % [kind, co.players.size(), int(co.rules.get("places", Coop.MAX_PLAYERS))], Rect2(52, 155, 236, 26), 20, "it")
 	var y := 210.0
 	var n := 0
@@ -857,13 +863,18 @@ func _presence(fresh := false) -> void:
 		var sl := int(p.slot)
 		var part: String = "sign_p0" if sl == 1 else ["sign_p1", "sign_p2"][n % 2]
 		CoopWood.pic(swing, part, Vector2(0, y - {"sign_p0": 210.0, "sign_p1": 297.0, "sign_p2": 384.0}[part]))
-		var mine: Array = party.filter(func(h): return co.owner_of_hero(h) == sl).slice(0, 3)
-		var x := 254.0 if sl == 1 else 266.0
-		for h in mine:
-			CoopWood.face(swing, h, Vector2(x, y + 32))
-			x -= 40.0
-		var w := x + 14.0 - 58.0
-		CoopWood.word(swing, String(p.name), Rect2(58, y + 5, w, 33), 27, "cut", HORIZONTAL_ALIGNMENT_LEFT)
+		var mine: Array = party.filter(func(h): return co.owner_of_hero(h) == sl)
+		# one or two heroes stand beside the name; more of them, or a long name, and they go small under its end
+		var broad := UiStyle.font_sc.get_string_size(String(p.name), HORIZONTAL_ALIGNMENT_LEFT, -1, 23).x
+		var small := mine.size() > 2 or broad > 210.0 - 40.0 * mine.size()
+		var k := 0.8 if small else 1.0
+		var step := 40.0 * k
+		var x := (272.0 if small else 266.0) - step * maxi(mine.size() - 1, 0)
+		var w := (x - 22.0 * k if not mine.is_empty() else 282.0) - 58.0
+		for h in mine:      # in the order of the company
+			CoopWood.face(swing, h, Vector2(x, y + (47.0 if small else 32.0)), k)
+			x += step
+		CoopWood.word(swing, String(p.name), Rect2(58, y + (1 if small else 5), 226.0 if small else w, 33), 27, "cut", HORIZONTAL_ALIGNMENT_LEFT)
 		CoopWood.word(swing, String(co.places.get(sl, "the garth")), Rect2(58, y + 35, w, 26), 20, "it", HORIZONTAL_ALIGNMENT_LEFT)
 		y += 87.0
 		n += 1
@@ -877,9 +888,13 @@ func _presence(fresh := false) -> void:
 	swing = under.call(swing, y)
 	if co.is_host:
 		CoopWood.button(swing, "sign_tag_l", "House rules", 20, func(): HostRules.open(main, co, co.open_gate), Vector2(0, y - 536.0), "cut", "Who comes in, and what guests may do.", Rect2(34, y, 130, 42))
-		CoopWood.button(swing, "sign_tag_r", "Close the gate", 20, _leave_company, Vector2(0, y - 536.0), "cut", "", Rect2(176, y, 130, 42))
+		CoopWood.button(swing, "sign_tag_r", "Settings", 20, _settings, Vector2(0, y - 536.0), "cut", "Volume, display and pacing. The company stays together (Esc).", Rect2(176, y, 130, 42))
+		y += 67.0      # apart from the others: what ends it
+		swing = under.call(swing, y)
+		CoopWood.button(swing, "sign_tag", "Close the gate", 20, _close_gate, Vector2(0, y - 449.0), "cut", "", Rect2(86, y, 168, 42))
 	else:
-		CoopWood.button(swing, "sign_tag", "Leave the abbey", 20, _leave_company, Vector2(0, y - 449.0), "cut", "", Rect2(86, y, 168, 42))
+		CoopWood.button(swing, "sign_tag_l", "Settings", 20, _settings, Vector2(0, y - 536.0), "cut", "Volume, display and pacing. You stay in the company (Esc).", Rect2(34, y, 130, 42))
+		CoopWood.button(swing, "sign_tag_r", "Leave", 20, _leave_company, Vector2(0, y - 536.0), "cut", "Go home to your own abbey.", Rect2(176, y, 130, 42))
 	var board := Control.new()      # what it covers, for the houses' plaques to keep clear of (_hud_rects)
 	board.size = Vector2(312, y + 44.0)      # a click on it goes no further, to the house behind
 	presence.add_child(board)
@@ -910,6 +925,16 @@ func _quit_game() -> void:
 		get_tree().create_timer(2.0, true, false, true).timeout.connect(get_tree().quit)
 		await main.coop.link.leave()
 	get_tree().quit()
+
+## With guests in the abbey a second press is asked for: it sends them all home.
+func _close_gate(b: Button) -> void:
+	if main.coop.players.size() < 2 or CoopWood.sure(b, "Send all home?"):
+		_leave_company()
+
+## The settings, over the abbey, while a company is together (Cole, 2026-12-26: the title, where they stand, would end it).
+func _settings() -> void:
+	if main.settings_sheet == null or not is_instance_valid(main.settings_sheet):
+		main.settings_sheet = SettingsPanel.open(main, true)
 
 func _leave_company() -> void:
 	var co: Coop = main.coop
@@ -985,23 +1010,18 @@ func _gui_input(ev: InputEvent) -> void:
 			_click(hover_id)
 
 func _unhandled_key_input(ev: InputEvent) -> void:
-	if not visible or not input_on:
+	if not visible or not input_on or (main.settings_sheet != null and is_instance_valid(main.settings_sheet)):
 		return
-	if ev is InputEventKey and ev.pressed and ev.keycode == KEY_ESCAPE:
+	if ev is InputEventKey and ev.pressed and not ev.echo and ev.keycode == KEY_ESCAPE:
 		if panel != null:
 			close_panel()
 		elif place != "garth":
 			_go(show_garth)
 		elif not main.coop.session():
 			back_to_title()   # Esc in the courtyard: the view rises back to the sky and the title (2026-12-03)
-		elif main.coop.is_host and main.coop.players.size() <= 1:
-			# hosting with no one come through the gate yet: close it and go back to the title (Cole, 2026-12-05:
-			# Esc did nothing while the gate stood open and empty)
-			main.coop.leave()
-			_presence()
-			back_to_title()
 		else:
-			note("Your companions are in the abbey. Close the gate (or leave) from the board at the top left first.")
+			_settings()      # in company Esc opens the settings, as in a fight; the gate is closed, or left, from the sign
+			get_viewport().set_input_as_handled()
 
 func _hover(p: Vector2) -> void:
 	var hit := ""
