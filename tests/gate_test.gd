@@ -134,8 +134,10 @@ func _client() -> void:
 		ok(none.contains("No gate stands open"), "no gate, no way in: %s" % none)
 	Coop.test_build = {"commit": "old", "built": "2026-12-01T00:00:00Z"}
 	var err := await _knock(to, "Ann")
-	await _wait(func(): return err != "" or _said("build"), 40.0)
-	ok(err.contains("another build") or _said("another build"), "is told that the builds differ: %s" % err)
+	# two dated builds (a release) say who is behind; without a date (a checkout) only that they differ
+	var differ := func(): return (err + str(notes)).contains("another build of Ostium") or (err + str(notes)).contains("Your Ostium is older than theirs")
+	await _wait(func(): return err != "" or differ.call(), 40.0)
+	ok(differ.call(), "is told that the builds differ: %s" % err)
 	ok(await _wait(func(): return m.coop.peer == null, 10.0) and not Run.guest, "and stays at home")
 	Coop.test_build = {}
 	_word("turned_away")
