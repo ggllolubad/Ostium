@@ -111,7 +111,7 @@ static func spray(layer: Node, pos: Vector2, cols: Array, o := {}) -> CPUParticl
 		return null
 	var p := CPUParticles2D.new()
 	p.position = pos
-	p.amount = int(o.get("n", 24))
+	p.amount = Gfx.particles(int(o.get("n", 24)))
 	p.lifetime = float(o.get("life", 0.7))
 	p.one_shot = true
 	p.explosiveness = float(o.get("explode", 0.9))

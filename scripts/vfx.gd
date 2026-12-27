@@ -37,7 +37,7 @@ static func glow(layer: Node, pos: Vector2, col: Color, I: float, rng: float, du
 static func burst(layer: Node, pos: Vector2, col: Color, o := {}) -> CPUParticles2D:
 	var p := CPUParticles2D.new()
 	p.position = pos
-	p.amount = int(o.get("amount", 28))
+	p.amount = Gfx.particles(int(o.get("amount", 28)))
 	p.lifetime = float(o.get("life", 0.7))
 	p.one_shot = true
 	p.explosiveness = float(o.get("explode", 0.92))

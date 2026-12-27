@@ -78,6 +78,9 @@ static func grade(vp: SubViewport, h: float) -> void:
 		vp.remove_child(c)
 		inner.add_child(c)
 	vp.add_child(inner)
+	for v in [inner, vp]:
+		v.add_to_group("gfx_figure")
+		v.set_meta("gfx_live", true)
 	var r := TextureRect.new()
 	r.texture = inner.get_texture()
 	r.size = Vector2(vp.size)

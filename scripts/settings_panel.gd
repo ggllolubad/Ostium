@@ -105,9 +105,9 @@ func _exit_tree() -> void:
 		Tutor.inst.visible = true
 	_lesson_hidden = false
 
-## The sheet has four pages (2026-12-10: it had outgrown one): Display, Sound, Game and Controls. The page shown is
+## The sheet has five pages (Graphics since 2026-12-27; four from 2026-12-10: it had outgrown one): Display, Sound, Game and Controls. The page shown is
 ## remembered while the game runs.
-const PAGES := [["display", "Display"], ["sound", "Sound"], ["game", "Game"], ["controls", "Controls"]]
+const PAGES := [["display", "Display"], ["graphics", "Graphics"], ["sound", "Sound"], ["game", "Game"], ["controls", "Controls"]]
 const SHEET_W := 760.0
 const COL := 56.0                 # left margin of a page's rows
 const ROW_W := SHEET_W - COL * 2  # a full-width row
@@ -165,6 +165,7 @@ func _lay_sheet() -> void:
 		"sound": y = _page_sound(y)
 		"game": y = _page_game(y)
 		"controls": y = _page_controls(y)
+		"graphics": y = _page_graphics(y)
 		_: y = _page_display(y)
 	# the foot of every page: close, the save folder, and which build this is
 	var c := Button.new()
@@ -313,6 +314,25 @@ func _page_display(y: float) -> float:
 		"On: frames are shown in step with the screen, with no tearing. Off: frames are shown as soon as they are drawn.")
 	y = _choices("Frame limit", FPS_CAPS, fps_cap(), y, func(v): UiStyle.settings["fps_cap"] = v; UiStyle.save_settings(); SettingsPanel.apply_display(); _rebuild(),
 		"The most frames drawn each second. A limit keeps a laptop cooler and quieter.")
+	return y
+
+# ------------------------------------------------------------------ Graphics (scripts/gfx.gd)
+func _page_graphics(y: float) -> float:
+	y = _head("Quality", y)
+	y = _choices("Preset", [["high", "High"], ["medium", "Medium"], ["low", "Low"]], Gfx.preset(), y, func(v): Gfx.use_preset(v); _rebuild(),
+		"Sets all the choices below. High is the game as drawn.")
+	y = _head("Detail", y + 14)
+	for row in [
+			["gfx_aa", "Anti-aliasing", [["4", "4×"], ["2", "2×"], ["off", "Off"]], "Smooths hard edges."],
+			["gfx_floor", "Floor shadows", [["full", "Full"], ["half", "Half rate"], ["off", "Off"]], "Shadows and reflections under the fighters. Half rate draws them every other frame."],
+			["gfx_light", "Figure light", [["full", "Full"], ["simple", "Simple"]], "How finely the room's light is laid round each fighter."],
+			["gfx_abbey", "Abbey figures", [["full", "Full"], ["half", "Half rate"]], "Half rate redraws the Abbey's figures every other frame."],
+			["gfx_fx", "Effects", [["full", "Full"], ["fewer", "Fewer"]], "How many sparks and motes a blow or a spell throws."]]:
+		var key: String = row[0]
+		y = _choices(row[1], row[2], Gfx.value(key), y, func(v): Gfx.put(key, v); _rebuild(), row[3])
+	y = _head("Frame meter", y + 14)
+	y = _choices("Meter", [[false, "Off"], [true, "On"]], bool(UiStyle.settings.get("perf_meter", false)), y, func(v): UiStyle.settings["perf_meter"] = v; UiStyle.save_settings(); get_node("/root/PerfMeter").show_meter(v); _rebuild(),
+		"Shows the frame rate and saves a log of it. F3 switches it too.")
 	return y
 
 # ------------------------------------------------------------------ Sound

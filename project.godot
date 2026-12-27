@@ -17,6 +17,8 @@ UpdateCheck="*res://scripts/update_check.gd"
 StageFit="*res://scripts/stage.gd"
 Pad="*res://scripts/pad.gd"
 KeyWalk="*res://scripts/key_walk.gd"
+GfxTick="*res://scripts/gfx.gd"
+PerfMeter="*res://scripts/perf_meter.gd"
 
 [display]
 
@@ -28,6 +30,13 @@ window/size/window_width_override=1440
 window/size/window_height_override=900
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[shader_globals]
+
+gfx_simple_light={
+"type": "bool",
+"value": false
+}
 
 [rendering]
 
