@@ -357,7 +357,7 @@ function shown(){
  return l;
 }
 const WORK={Home:'#f0c672',Questions:'#ff7a6b','To-do':'#5fc4c0',Ideas:'#8fb8ff',Journal:'#b7a6e0',Project:'#9fcf7a'};
-const LEAD={Home:'What waits for you, what is under way, and what changed last.',Questions:'Decisions Claude is waiting on. Tap an answer or write your own.','To-do':'Set the order with the arrows. Change a status from its menu.',Ideas:'Drop an idea here the moment you have it. Move it to the to-do list when it is worth doing.',Journal:'Every piece of work, newest first. Tap a title to read, answer or approve.',Project:'The game\'s GitHub repository at a glance.'};
+const LEAD={Home:'What waits for you, what is under way, and what changed last.',Questions:'Decisions Claude is waiting on. Tap an answer or write your own.','To-do':'Set the order with the arrows. Change a status or priority from its menu.',Ideas:'Drop an idea here the moment you have it. Move it to the to-do list when it is worth doing.',Journal:'Every piece of work, newest first. Tap a title to read, answer or approve.',Project:'The game\'s GitHub repository at a glance.'};
 const qCards=()=>cards.filter(c=>c.tab==='q').sort((a,b)=>(a.order||0)-(b.order||0));
 const openQ=()=>qCards().filter(c=>!answered(c));
 function nav(){
@@ -512,6 +512,8 @@ const chip=(t,c,line)=>{const x=el('span','chip'+(line?' line':''),t);x.style.se
 function sec(name,c,n){const h=el('h2','sec',name);h.style.setProperty('--c',c[0]==='#'?c:'var(--'+c+')');if(n!=null)h.append(el('b','',n));return h}
 const HEAD=[['doing','In progress'],['todo','Not started'],['hold','On hold'],['done','Finished']];
 const byPriority=(a,b)=>(a.rank??1e9)-(b.rank??1e9)||String(b.created||b.updated||'').localeCompare(String(a.created||a.updated||''));
+const PRI=[['high','High','var(--need)'],['med','Medium','var(--todo)'],['low','Low','var(--idea)']];
+function priChip(w){const p=PRI.find(x=>x[0]===w.pri);return p&&w.status!=='done'?chip(p[1]+' priority'+(w.priBy==='cole'?' (yours)':" (Claude's pick)"),p[2]):null}
 const say=t=>$('addmsg').textContent=t;
 async function saveW(w,change){const {id,...d}={...w,...change,updated:new Date().toISOString()};if(d.rank==null)delete d.rank;try{await db.doc('work/'+id).set(d);say('')}catch(e){console.error(e);say('That was not saved. Please try again.')}}
 let moving=false;
@@ -519,11 +521,13 @@ async function move(list,from,to){if(moving||to<0||to>=list.length)return;moving
 function row(w,list,n){
  const r=el('div','w'+(w.status==='done'?' fixed':'')),b=el('div');r.style.setProperty('--c','var(--'+(w.status||'todo')+')');
  if(w.status!=='done'){const m=el('div','mv');for(const[t,label,to]of[['⤒','Move to top',0],['↑','Move up',n-1],['↓','Move down',n+1]]){const x=el('button','',t);x.setAttribute('aria-label',label);x.disabled=to<0||to>=list.length||to===n;x.onclick=()=>move(list,n,to);m.append(x)}r.append(m)}
- const cl=el('div');if(w.area)cl.append(chip(w.area,hue(w.area)));b.append(cl,el('p','t',w.title),el('small','',w.updated?new Date(w.updated).toLocaleDateString([],{dateStyle:'medium'}):''));
+ const cl=el('div','chips');const pc=priChip(w);if(pc)cl.append(pc);if(w.area)cl.append(chip(w.area,hue(w.area)));b.append(cl,el('p','t',w.title),el('small','',w.updated?new Date(w.updated).toLocaleDateString([],{dateStyle:'medium'}):''));
  if(w.note)b.append(el('p','',w.note));
  for(const id of new Set([...(w.imgs||[]),w.img].filter(x=>/^[\w-]+$/.test(x||'')))){const i=el('img');i.src='/_blob/'+id;i.alt='';i.loading='lazy';b.append(i)}
  const sel=el('select');sel.setAttribute('aria-label','Status of '+w.title);for(const[v,t]of HEAD)sel.append(new Option(t,v,false,v===w.status));sel.onchange=()=>saveW(w,{status:sel.value,rank:null});
- const eb=el('button','',openW.has(w.id)?'Close':'Add a note');eb.style.marginLeft='8px';eb.onclick=()=>{openW.has(w.id)?openW.delete(w.id):openW.add(w.id);renderWork()};b.append(sel,eb);
+ const eb=el('button','',openW.has(w.id)?'Close':'Add a note');eb.style.marginLeft='8px';eb.onclick=()=>{openW.has(w.id)?openW.delete(w.id):openW.add(w.id);renderWork()};b.append(sel);
+ if(w.status!=='done'){const ps=el('select');ps.setAttribute('aria-label','Priority of '+w.title);for(const[v,t]of[['','No priority'],...PRI])ps.append(new Option(t==='No priority'?t:t+' priority',v,false,v===(w.pri||'')));ps.onchange=()=>saveW(w,{pri:ps.value,priBy:'cole'});b.append(' ',ps)}
+ b.append(eb);
  if(openW.has(w.id)){const e=el('div','edit'),t=el('textarea'),s=el('button','go','Save note');t.value=noteDrafts[w.id]||'';t.setAttribute('aria-label','Note for '+w.title);t.id='n-'+w.id;t.oninput=()=>noteDrafts[w.id]=t.value;
   s.onclick=()=>{const x=t.value.trim();if(!x)return;delete noteDrafts[w.id];openW.delete(w.id);saveW(w,{note:[w.note,x].filter(Boolean).join('\n')})};e.append(t,s);b.append(e)}
  r.append(b);return r}
@@ -580,7 +584,7 @@ function renderHub(){
   if(!qs.length&&!need.length)out.push(el('p','','Nothing right now.'));
   for(const c of qs){const d=el('article','e jump'),h=el('h3'),b=el('button','',c.title),m=el('div','chips');d.style.setProperty('--c','var(--need)');b.onclick=()=>{go('Questions');$(c.id)?.scrollIntoView()};h.append(b);m.append(chip('Question','var(--need)'));if(c.group)m.append(chip(c.group,hue(c.group)));d.append(h,m);out.push(d)}
   need.forEach(e=>out.push(entry(e)));
-  const list=(name,c,l,total)=>{out.push(sec(name,c,total));if(!l.length)out.push(el('p','','Nothing.'));l.forEach(w=>{const d=el('article','e'),m=el('div','chips');d.style.setProperty('--c','var(--'+c+')');if(w.area)m.append(chip(w.area,hue(w.area)));d.append(el('h3','',w.title),m);out.push(d)})};
+  const list=(name,c,l,total)=>{out.push(sec(name,c,total));if(!l.length)out.push(el('p','','Nothing.'));l.forEach(w=>{const d=el('article','e'),m=el('div','chips');d.style.setProperty('--c','var(--'+c+')');const pc=priChip(w);if(pc)m.append(pc);if(w.area)m.append(chip(w.area,hue(w.area)));d.append(el('h3','',w.title),m);out.push(d)})};
   list('In progress','doing',now,now.length);list('Next up','todo',next.slice(0,3),next.length);
   const b=el('button','','Open the to-do list');b.onclick=()=>go('To-do');out.push(b);
   const last=all.filter(e=>!needsYou(e));out.push(sec('Latest entries','done'));last.slice(0,4).forEach(e=>out.push(entry(e)));
