@@ -628,14 +628,9 @@ func _set_room(room: String) -> void:
 	StageLight.set_motes(motes)
 	flair_motes.modulate = StageLight.dust_colour()
 	_light_rooms()
-	# slow ambient sway: midground and foreground drift at different rates for depth
-	for pair in [[room_mid, 3.0, 7.0], [room_fore, 6.0, 5.0]]:
-		var r: TextureRect = pair[0]
+	# the near layers stand still on the painted floor (2026-12-27: their slow side-to-side drift read as props sliding)
+	for r in [room_mid, room_fore]:
 		r.position = Vector2(60, 96)
-		var tw := r.create_tween().set_loops()
-		tw.tween_property(r, "position:x", 60.0 + pair[1], pair[2]).set_trans(Tween.TRANS_SINE)
-		tw.tween_property(r, "position:x", 60.0 - pair[1], pair[2] * 2).set_trans(Tween.TRANS_SINE)
-		tw.tween_property(r, "position:x", 60.0, pair[2]).set_trans(Tween.TRANS_SINE)
 
 func _button(text: String, pos: Vector2, sz: Vector2, parent: Node = null) -> Button:
 	var b := Button.new()
