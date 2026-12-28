@@ -286,9 +286,12 @@ static func _close_note() -> void:
 		_note_tw.kill()
 	var n := _note
 	_note = null
-	_note_tw = n.create_tween()
-	_note_tw.tween_property(n, "modulate:a", 0.0, 0.1)
-	_note_tw.tween_callback(n.queue_free)
+	_note_tw = null
+	# the way out is the old note's own tween, never kept in _note_tw: the next note to open kills that one, and a
+	# note left half-way out then stayed over the hand for good (hotfix, 2026-12-27)
+	var out := n.create_tween()
+	out.tween_property(n, "modulate:a", 0.0, 0.1)
+	out.tween_callback(n.queue_free)
 
 ## The skill's name belongs to it: a click there plays it too.
 func _has_point(p: Vector2) -> bool:
