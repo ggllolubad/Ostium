@@ -12,7 +12,7 @@ extends RefCounted
 const WORLD := "drowned"
 const RULER := "drowned_king"   # the one Hunt the demo offers (Cole, 2026-12-06: the church, the crypt and one ruler)
 const BUILDING := "church"      # the only building of the abbey yard the demo opens; the view stays turned to it
-const FULL_GAME := "https://lemoncarton.itch.io/ostium"
+const FULL_GAME := "https://greylanternproductions.itch.io/ostium"
 const DISCORD := "https://discord.gg/xHvkPQNhpN"
 
 static var _on := -1

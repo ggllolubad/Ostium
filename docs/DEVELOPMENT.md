@@ -4,7 +4,7 @@ A turn-based roguelike in Godot 4.3 by Grey Lantern Productions. This repository
 
 ## Branches
 
-- `living-ink`: the current game and the default branch. Every push builds the Windows and Mac playtests, publishes them as the [latest release](https://github.com/ggllolubad/ostium/releases/latest) and uploads them to [itch.io](https://lemoncarton.itch.io/ostium) (`.github/workflows/playtest-build.yml`).
+- `living-ink`: the current game and the default branch. Every push builds the Windows and Mac playtests, publishes them as the [latest release](https://github.com/ggllolubad/ostium/releases/latest) and uploads them to [itch.io](https://greylanternproductions.itch.io/ostium) (`.github/workflows/playtest-build.yml`).
 - `main`: the v0.9.0 game as of 2026-11-23 (phase 1 fixes included), with all assets.
 - `rules-v2`: the Combat Rules v2 draft (fixed vigour, Hex, conjunction changes, virtues, afflictions, enemy traits, summons, upgrades, single kits, XP and deck reset) plus the balance simulators and their results. Every rules change is one diff against `main`.
 

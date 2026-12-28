@@ -7,7 +7,7 @@ extends Node
 
 const REMOTE_NOTES := "https://github.com/ggllolubad/ostium/releases/latest/download/patch_notes.json"
 const RELEASE_PAGE := "https://github.com/ggllolubad/ostium/releases/latest"
-const ITCH_PAGE := "https://lemoncarton.itch.io/ostium"
+const ITCH_PAGE := "https://greylanternproductions.itch.io/ostium"
 
 ## Where this copy came from, so the notice sends players back to the same place (Cole, 2026-12-04): a copy the itch
 ## app installed is updated by the app (never send it to GitHub, whose files would not match the app's); a copy

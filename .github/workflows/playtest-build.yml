@@ -20,6 +20,8 @@ env:
  
 jobs:
   build:
+    outputs:
+      itch_failed: ${{ steps.itch.outputs.failed }}
     runs-on: ubuntu-latest
     concurrency:
       group: playtest-build
@@ -59,7 +61,7 @@ jobs:
             echo "Windows: download Ostium_playtest.zip below, unzip the whole folder and run Ostium.exe. Mac: download Ostium_mac.zip, unzip it and open Ostium.app." > "$RUNNER_TEMP/release_notes.md"
           }
           # point release-page visitors to itch.io first: the itch app keeps the game up to date by itself
-          { printf '%s\n\n' "**Play on itch.io: https://lemoncarton.itch.io/ostium** (install it with the itch app at https://itch.io/app and it updates itself). Or download below: Ostium_playtest.zip for Windows, Ostium_mac.zip for Mac."; cat "$RUNNER_TEMP/release_notes.md"; } > "$RUNNER_TEMP/notes.tmp" && mv "$RUNNER_TEMP/notes.tmp" "$RUNNER_TEMP/release_notes.md"
+          { printf '%s\n\n' "**Play on itch.io: https://greylanternproductions.itch.io/ostium** (install it with the itch app at https://itch.io/app and it updates itself). Or download below: Ostium_playtest.zip for Windows, Ostium_mac.zip for Mac."; cat "$RUNNER_TEMP/release_notes.md"; } > "$RUNNER_TEMP/notes.tmp" && mv "$RUNNER_TEMP/notes.tmp" "$RUNNER_TEMP/release_notes.md"
 
       # The imported art and sound are kept from build to build (2026-12-27: importing from nothing took 17 minutes).
       # Godot reimports only the files that changed. The .import files that are not committed ride along in .godot.
@@ -145,9 +147,10 @@ jobs:
             --notes-file "$RUNNER_TEMP/release_notes.md"
  
 
-      # The same exe goes to itch.io (lemoncarton.itch.io/ostium), where the itch app keeps installs current and
+      # The same exe goes to itch.io (greylanternproductions.itch.io/ostium), where the itch app keeps installs current and
       # downloads only what changed. Skipped until the repo has a BUTLER_API_KEY secret (an itch.io API key).
       - name: Push to itch.io
+        id: itch
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
         run: |
@@ -164,13 +167,13 @@ jobs:
           # marks these copies as itch's, so the game's new-build notice points back to itch, never to GitHub
           echo itch > dist/itch/ostium_source.txt
           v="$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"
-          /tmp/butler/butler push dist/itch lemoncarton/ostium:windows-playtest --userversion "$v" || \
-            echo "::warning::itch.io Windows upload failed (see the butler output above); the GitHub release is unaffected"
+          /tmp/butler/butler push dist/itch greylanternproductions/ostium:windows-playtest --userversion "$v" || \
+            { echo "::warning::itch.io Windows upload failed (see the butler output above); the GitHub release is unaffected"; echo "failed=true" >> "$GITHUB_OUTPUT"; }
           # the Mac app goes up unzipped (Ostium.app with its data inside), so its updates are small too
           mkdir -p dist/itch_mac && unzip -q -o dist/Ostium_mac.zip -d dist/itch_mac
           echo itch > dist/itch_mac/ostium_source.txt   # beside Ostium.app, outside its signed bundle
-          /tmp/butler/butler push dist/itch_mac lemoncarton/ostium:mac-playtest --userversion "$v" || \
-            echo "::warning::itch.io Mac upload failed (see the butler output above); the GitHub release is unaffected"
+          /tmp/butler/butler push dist/itch_mac greylanternproductions/ostium:mac-playtest --userversion "$v" || \
+            { echo "::warning::itch.io Mac upload failed (see the butler output above); the GitHub release is unaffected"; echo "failed=true" >> "$GITHUB_OUTPUT"; }
 
       # Posts this build's patch notes to the Discord server's #patch-notes channel. Skipped until the repo has a
       # DISCORD_WEBHOOK_URL secret (a webhook made in that channel's settings > Integrations); never fails the build.
@@ -179,6 +182,16 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python3 tools/discord_notes.py patch_notes.json || true
+
+  # Turns the run red when itch refused an upload, without holding back the release, Discord or the web demo.
+  itch-check:
+    needs: build
+    if: needs.build.outputs.itch_failed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::itch.io did not receive this build (see the Push to itch.io step)"
+          exit 1
 
   # A job of its own, so the next desktop build does not wait for it; a newer build replaces one still going.
   web:
@@ -250,4 +263,4 @@ jobs:
           if [ "$size" -gt 199000000 ]; then echo "::warning::web demo pck is $size bytes, over itch's 200 MB file limit"; exit 1; fi
           if [ -z "$BUTLER_API_KEY" ]; then echo "No BUTLER_API_KEY secret: skipping the web demo upload"; exit 0; fi
           [ -x /tmp/butler/butler ] || { curl -sSL -o /tmp/butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default; mkdir -p /tmp/butler && unzip -q -o /tmp/butler.zip -d /tmp/butler && chmod +x /tmp/butler/butler; }
-          /tmp/butler/butler push dist/web lemoncarton/ostium:web-demo --userversion "$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"
+          /tmp/butler/butler push dist/web greylanternproductions/ostium:web-demo --userversion "$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"
