@@ -2,14 +2,14 @@
 
 Rules Cole set for how Ostium is presented, collected in one place (2026-12-10 to 2026-12-12). Follow them for every devlog, every change to the itch page, the README, Discord posts and anything else that faces players. Where a rule has a reason, the reason is given so it can be weighed when things change.
 
-- itch page: https://lemoncarton.itch.io/ostium
+- itch page: https://greylanternproductions.itch.io/ostium
 - Discord: https://discord.gg/xHvkPQNhpN
 - Patch notes (built from commit trailers, not written by hand): `tools/patch_notes.py`, see `docs/DEVELOPMENT.md` "Patch notes" and the trailer rules in `CLAUDE.md`.
 
 ## 1. Rules for everything
 
 - **Ask for a rating and feedback, every time.** Every devlog, the itch page, the README, Discord announcements, forum and Reddit posts, video descriptions and the in-game end-of-demo sheet ask people to rate Ostium on itch and leave feedback, not only to view, download or play. Standard wording, cut to fit the place:
-  > **Played it?** Rate Ostium on its [itch.io page](https://lemoncarton.itch.io/ostium) and leave a comment, or tell us on the [Discord](https://discord.gg/xHvkPQNhpN) what worked and what didn't. Every rating helps other players find the game, and every note goes into the next build.
+  > **Played it?** Rate Ostium on its [itch.io page](https://greylanternproductions.itch.io/ostium) and leave a comment, or tell us on the [Discord](https://discord.gg/xHvkPQNhpN) what worked and what didn't. Every rating helps other players find the game, and every note goes into the next build.
 
   One-line form: "Played it? Rate it on itch and tell us what you think on the Discord."
 - **Numbers come from the data, counted fresh.** Card counts, worlds, rulers, events, relics, paths: count them from `data/*.json` on `origin/living-ink` at the time of writing, never from memory or an older post. Last counted 2026-12-17: 945 calling cards (cards whose `cls` is one of the nine callings), 9 callings with 3 paths each (27 paths, 27 masteries, 54 hybrid passives in `data/paths.json`), 15 worlds in 5 acts, 45 rulers (3 per world), 68 events (`data/run.json`), 506 cards locked at the start (`data/card_unlocks.json`).
@@ -32,11 +32,11 @@ Why these rules: the 2026-12-09 post got 84 views and no game page clicks or dow
 
 ### Structure, in this order
 1. **Pitch, two sentences, first thing in the post:**
-   > Ostium is a free dark fantasy roguelike deckbuilder: lead a company of two to four heroes through fifteen worlds, reading your foes' intents and building your deck as you go. **[Play the demo in your browser](https://lemoncarton.itch.io/ostium)** or download the full game free for Windows and Mac.
+   > Ostium is a free dark fantasy roguelike deckbuilder: lead a company of two to four heroes through fifteen worlds, reading your foes' intents and building your deck as you go. **[Play the demo in your browser](https://greylanternproductions.itch.io/ostium)** or download the full game free for Windows and Mac.
 2. **One sentence summing up the update**, naming the one or two biggest changes.
 3. **Headings, always in this order:** New, Changes, Art and effects, Fixes. Leave out any that are empty.
 4. **Closing, three lines:**
-   > **[Play Ostium free in your browser →](https://lemoncarton.itch.io/ostium)**
+   > **[Play Ostium free in your browser →](https://greylanternproductions.itch.io/ostium)**
    > **Played it?** Rate Ostium on its itch page and leave a comment: every rating helps other players find the game.
    > Feedback and bug reports are welcome on the [Discord](https://discord.gg/xHvkPQNhpN).
 

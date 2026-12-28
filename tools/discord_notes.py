@@ -14,7 +14,7 @@ import sys
 import urllib.error
 import urllib.request
 
-ITCH = "https://lemoncarton.itch.io/ostium"
+ITCH = "https://greylanternproductions.itch.io/ostium"
 GOLD = 0xD6AD52
 LIMIT = 4000  # Discord allows 4096 characters in an embed description
 

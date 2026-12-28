@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://lemoncarton.itch.io/ostium"><img alt="Play in your browser on itch.io" src="https://img.shields.io/badge/Play_in_browser-itch.io-8c2a1e?style=for-the-badge&logo=itchdotio&logoColor=e8dcc0&labelColor=1a1410"></a>
+  <a href="https://greylanternproductions.itch.io/ostium"><img alt="Play in your browser on itch.io" src="https://img.shields.io/badge/Play_in_browser-itch.io-8c2a1e?style=for-the-badge&logo=itchdotio&logoColor=e8dcc0&labelColor=1a1410"></a>
   &nbsp;
   <a href="#download"><img alt="Direct download" src="https://img.shields.io/badge/Direct-download-d6ad52?style=for-the-badge&labelColor=1a1410"></a>
   &nbsp;
@@ -19,9 +19,9 @@
 
 **A free dark fantasy roguelike deckbuilder for one to four players.** Lead a company of two to four heroes through fifteen worlds, see every enemy move before you act, and plan your cards around it. Wounds, stress and the dead come home with you.
 
-**[Play the demo in your browser](https://lemoncarton.itch.io/ostium)**: the crypt tutorial and a Hunt for the Drowned King. The full game is a free download for Windows and Mac, with all fifteen worlds, nine callings, over 1,000 cards and co-op.
+**[Play the demo in your browser](https://greylanternproductions.itch.io/ostium)**: the crypt tutorial and a Hunt for the Drowned King. The full game is a free download for Windows and Mac, with all fifteen worlds, nine callings, over 1,000 cards and co-op.
 
-**Played it?** [Rate Ostium on itch.io](https://lemoncarton.itch.io/ostium) and leave a comment, or tell us on the [Discord](https://discord.gg/xHvkPQNhpN) what worked and what didn't. Every rating helps other players find the game, and every note goes into the next build.
+**Played it?** [Rate Ostium on itch.io](https://greylanternproductions.itch.io/ostium) and leave a comment, or tell us on the [Discord](https://discord.gg/xHvkPQNhpN) what worked and what didn't. Every rating helps other players find the game, and every note goes into the next build.
 
 Fifteen worlds wait behind the doors of the Abbey of the Threshold. There's a cathedral kingdom at the bottom of the sea where the bells still ring for the drowned, a forge inside a thunderhead, and a heaven torn open by a war of gods. Each one is crowded with things that are no longer human, or never were.
 
@@ -115,7 +115,7 @@ Ostium is in active playtesting and changes often. Install it with the [itch app
 
 ## Download
 
-**Recommended: [play Ostium on itch.io](https://lemoncarton.itch.io/ostium).** Install it through the [itch app](https://itch.io/app) and it updates itself whenever a new build comes out: no re-downloading, no deleting old copies.
+**Recommended: [play Ostium on itch.io](https://greylanternproductions.itch.io/ostium).** Install it through the [itch app](https://itch.io/app) and it updates itself whenever a new build comes out: no re-downloading, no deleting old copies.
 
 Or download the latest build directly:
 
@@ -127,7 +127,7 @@ Or download the latest build directly:
 - Saves live in `Saved Games\Ostium` on Windows and `~/Library/Application Support/Ostium` on a Mac; **Settings > Open save folder** opens it. Updates never touch them.
 - A hidden playtest switch unlocks every calling and world. It isn't in Settings until you find it, and the saints over the church door know the way.
 - Bugs, feedback and co-op partners: **[join the Ostium Discord](https://discord.gg/xHvkPQNhpN)**, where every build's patch notes are posted too.
-- Enjoying it? A rating and a comment on the [itch.io page](https://lemoncarton.itch.io/ostium) helps other players find the game.
+- Enjoying it? A rating and a comment on the [itch.io page](https://greylanternproductions.itch.io/ostium) helps other players find the game.
 - When a newer build is out, the title screen says so and lists what changed. **Patch notes** on the title screen and the [release page](https://github.com/ggllolubad/ostium/releases/latest) list every build's changes.
 
 ## Controls
