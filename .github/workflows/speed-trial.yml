@@ -1,0 +1,95 @@
+# Builds the Windows and Mac playtests on every push to living-ink and publishes it as the
+# "playtest-latest" release (one rolling release, replaced each time).
+# Download: the repo's Releases page, "Ostium playtest (latest)", Ostium.exe (or the zip).
+name: Build speed trial (publishes nothing)
+ 
+on:
+  push:
+    branches: [ci-speed]
+ 
+permissions:
+  contents: read
+ 
+# A push that lands while a build is running waits for it to finish (2026-12-11). Cancelling a running build could
+# stop it between deleting the old release and creating the new one, which left the next build with no previous
+# notes to read. If several pushes wait, GitHub keeps only the newest; its notes still cover every commit since
+# the last published build.
+env:
+  GODOT_VERSION: "4.3"
+ 
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: speed-trial
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+ 
+      - name: Cache Godot and export templates
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-stable
+ 
+      - name: Install Godot and export templates
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          base=https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable
+          mkdir -p ~/godot ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          wget -q $base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip -O /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d ~/godot
+          wget -q $base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz -O /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/templates
+          mv /tmp/templates/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+ 
+      - name: Write the patch notes
+        # patch_notes.json is packed into the exe (title > Patch notes; its first build stamps the exe, so the game can
+        # tell players a newer build is out) and attached to the release; the release page shows the same notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/patch_notes.py patch_notes.json "$RUNNER_TEMP/release_notes.md" || {
+            echo "::warning::patch notes unavailable for this build"
+            echo '{"builds":[]}' > patch_notes.json
+            echo "Windows: download Ostium_playtest.zip below, unzip the whole folder and run Ostium.exe. Mac: download Ostium_mac.zip, unzip it and open Ostium.app." > "$RUNNER_TEMP/release_notes.md"
+          }
+          # point release-page visitors to itch.io first: the itch app keeps the game up to date by itself
+          { printf '%s\n\n' "**Play on itch.io: https://lemoncarton.itch.io/ostium** (install it with the itch app at https://itch.io/app and it updates itself). Or download below: Ostium_playtest.zip for Windows, Ostium_mac.zip for Mac."; cat "$RUNNER_TEMP/release_notes.md"; } > "$RUNNER_TEMP/notes.tmp" && mv "$RUNNER_TEMP/notes.tmp" "$RUNNER_TEMP/release_notes.md"
+
+      # The imported art and sound are kept from build to build (2026-12-27: importing from nothing took 17 minutes).
+      # Godot reimports only the files that changed. The .import files that are not committed ride along in .godot.
+      - name: Fetch the last import
+        id: imports
+        uses: actions/cache/restore@v4
+        with:
+          path: .godot
+          key: import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'project.godot') }}
+          restore-keys: import-${{ env.GODOT_VERSION }}-
+
+      - name: Import assets
+        run: |
+          [ -f .godot/untracked_imports.tar ] && tar -xf .godot/untracked_imports.tar --skip-old-files
+          ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --import || true
+
+      - name: Keep the import
+        if: steps.imports.outputs.cache-hit != 'true'
+        run: git ls-files -z -o --exclude-standard '*.import' | tar --null -T - -cf .godot/untracked_imports.tar
+
+      - name: Save the import
+        if: steps.imports.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .godot
+          key: ${{ steps.imports.outputs.cache-primary-key }}
+
+      # Nothing is exported or published unless the content checker and the headless tests pass (tools/run_tests.sh).
+      # The second import is quick and makes sure the script class cache from the first is in place.
+      - name: Check the content and run the tests
+        run: |
+          ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --import || true
+          GODOT=~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 bash tools/run_tests.sh
+ 
