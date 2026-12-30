@@ -299,7 +299,7 @@ func _build_static() -> void:
 		["Leave", "", "Return to the abbey. On a descent the fight is kept exactly as it stands: continue it from the church.", _leave],
 		["Chronicle", "log", "What has happened in this fight and, beside it, the order summary: what your Ordo will do this round and what the foes still do after it.", _toggle_log],
 		["Settings", "", "Volume, display and combat pacing, without leaving the fight (Esc).", _open_settings],
-		["Conjunctions", "glossary", "Every pair of courses and what it does when they meet.", _toggle_glossary],
+		["Tips", "glossary", "How courses, Conjunctions and damage are counted, with worked turns and a page to try a sum on.", _toggle_glossary],
 		["Paths", "paths", "Each path's rider and mastery, and the hybrids your company has found.", _toggle_paths],
 		["Deck", "deck", "Every card of each hero's deck, and which of them are out of this fight.", _toggle_deck]]
 	var bx := 1584.0
@@ -2920,14 +2920,14 @@ func _toggle_log() -> void:
 		UiFlair.appear(log_panel)
 		UiFlair.appear(summary_panel)
 
-## The Conjunction glossary (playtest 2026-12-01): all fifteen pairs, their names and what they do, open in a fight.
+## The Tips book (Cole, 2026-12-30; it was the Conjunction glossary): scripts/tips_book.gd, open in a fight.
 var glossary: Control = null
 func _toggle_glossary() -> void:
 	if glossary != null and is_instance_valid(glossary):
 		glossary.queue_free()
 		glossary = null
 		return
-	glossary = FightSheets.conjunctions(self, _toggle_glossary)
+	glossary = TipsBook.open(self, _toggle_glossary)
 	Tutor.event("tips_open")
 
 ## The paths glossary (Cole, 2026-12-09): for each calling in the fight, its paths' riders and masteries, shown from

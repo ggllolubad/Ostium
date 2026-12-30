@@ -658,8 +658,8 @@
      "wait": "queued"
     },
     {
-     "text": "Every pair bursts in its own way. Press *{key_glossary}*, or *Conjunctions* up here, to see all fifteen.",
-     "target": "bar:Conjunctions"
+     "text": "Every pair bursts in its own way. Press *{key_glossary}*, or *Tips* up here: all fifteen, and how each is counted.",
+     "target": "bar:Tips"
     }
    ],
    "more": [
