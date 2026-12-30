@@ -10,6 +10,8 @@ How each hero moves, which every clip of theirs must show:
   Elementalist  a stooped scholar holding something that wants to get away. The hands are never at rest, the head follows the flame; when he truly casts it
                 lifts him off the ground.
 """
+import copy
+
 from fk import arm
 
 
@@ -381,7 +383,24 @@ def elementalist(d):
 SETS = {"duelist": duelist, "bulwark": bulwark, "elementalist": elementalist}
 
 
+def heavier(d, names, late=0.2):
+    """The same moves with a heavy weapon (the Gatebreaker, data/held_weapons.json "swap"): the whole move drags, so the blow lands `late` seconds after
+    the ordinary one, and he sinks further under it."""
+    for n in names:
+        c = copy.deepcopy(d[n])
+        c["dur"] = round(c["dur"] * (1.0 + late / (c["impact"] * c["dur"])), 3)
+        for k in c["keys"]:
+            if "pel" in k:
+                k["pel"][1] = round(k["pel"][1] + 3, 1)
+        if c.get("fx") == "melee":
+            c["fx"] = "crush"
+        d[n + "_heavy"] = c
+
+
 def lay_over(name, d):
     if name in SETS:
         SETS[name](d)
+    if name == "bulwark":
+        heavier(d, ("overhead", "wide_swing", "taunt"))
+        heavier(d, ("rally",), 0.15)   # no more than 0.45 s longer over all (tests/held_weapon_test.gd)
     return d

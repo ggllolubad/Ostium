@@ -18,7 +18,7 @@ Keep their own: Executioner, Bloodletter, Catalyst, Doomsayer, Mirrorhex. Billma
 - Tests: `tests/held_weapon_test.gd` (in the release gate), `tests/held_weapon_shot.gd` (pictures; its head says how).
 
 ## The Gatebreaker's weight
-`overhead_heavy`, `wide_swing_heavy`, `rally_heavy`, `taunt_heavy` in `data/motions/hero_bulwark.json`; the weapon's "swap" plays them. A blow takes 1.43 s instead of 1.0, the hit comes about 0.2 s later, effects and damage with it. It stops on the foe, falls, is dragged back; the effect is `Vfx.crush` (dust, sparks), not a blade's cut; the sound of the swing waits as long ("late").
+`overhead_heavy`, `wide_swing_heavy`, `rally_heavy`, `taunt_heavy` in `data/motions/hero_bulwark.json` (made from the ordinary moves by `heavier()` in `tools/anim/revamp.py`); the weapon's "swap" plays them. The hit comes about 0.2 s later, effects and damage with it. It stops on the foe, falls, is dragged back; the effect is `Vfx.crush` (dust, sparks), not a blade's cut; the sound of the swing waits as long ("late").
 
 ## In front of the foe
 Heroes are drawn behind foes, so the head of a weapon vanished behind the one it struck. `main.gd _strike_in_front`: from the top of a melee or piercing blow until the arm is back the hero who strikes is drawn last, then the line is as it was.
