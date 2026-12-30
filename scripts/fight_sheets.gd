@@ -1,6 +1,6 @@
 class_name FightSheets
 extends RefCounted
-## The sheets read over a fight: the Paths, the Conjunctions and the Chronicle's two leaves (main.gd opens and closes
+## The sheets read over a fight: the Paths, the decks and the Chronicle's two leaves (main.gd opens and closes
 ## them). Each has its title at the head, how to put it away beside it, and its matter in columns.
 
 const PAD := Vector2(38, 28)
@@ -261,33 +261,6 @@ static func course_ink(el: String) -> Color:
 	while c.get_luminance() > 0.13:
 		c = c.darkened(0.08)
 	return c
-
-## The Conjunctions (playtest 2026-12-01): all fifteen pairs, their names and what they do.
-static func conjunctions(host: Node, close: Callable) -> Control:
-	var w := 1300.0
-	var made := _sheet(host, "Conjunctions", "[i]A [color=#a3261b]Volatile[/color] course that lands on a unit carrying a different course sets off their Conjunction at once and spends the stacks: more stacks, more power. If it meets none, it stays Volatile until the round ends. [color=#3f4c58]Stable[/color] courses wait.[/i]", Keys.name_of("glossary"), w, close)
-	var p: Panel = made[0]
-	var keys: Array = Data.REACTIONS.keys()
-	keys.sort_custom(func(a, b): return String(Data.REACTIONS[a].name) < String(Data.REACTIONS[b].name))
-	var gap := 34.0
-	var cw := (w - PAD.x * 2.0 - gap * 2.0) / 3.0
-	var y: float = made[1]
-	for row in range(0, keys.size(), 3):
-		var tall := 0.0
-		for k in mini(3, keys.size() - row):
-			var key := String(keys[row + k])
-			var r: Dictionary = Data.REACTIONS[key]
-			var pair := key.split("+")
-			var x := PAD.x + k * (cw + gap)
-			for e in 2:   # the two courses' own marks, then the name
-				p.add_child(UiStyle.icon_rect("e_" + pair[e], Vector2(x + e * 26.0, y), 30))
-			_label(p, String(r.name), Vector2(x + 66, y + 2), cw - 66.0, 20, UiStyle.font_sc, UiStyle.INK)
-			var t := _rich(p, "[i][color=#%s]%s[/color] and [color=#%s]%s[/color].[/i] %s" % [course_ink(pair[0]).to_html(false), pair[0].capitalize(),
-				course_ink(pair[1]).to_html(false), pair[1].capitalize(), r.desc], Vector2(x, y + 33), cw, 16)
-			tall = maxf(tall, 33.0 + t.size.y)
-		y += tall + 14.0
-	_centre(p, y + PAD.y - 16.0)
-	return p
 
 ## The Chronicle and the order summary, two leaves side by side: a head on each, and no taller than what is written.
 ## Call it each time they are opened, once they are visible and their text is set.

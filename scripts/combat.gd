@@ -257,7 +257,7 @@ static func _ev(s: Dictionary, e: Dictionary) -> void:
 	s.events.append(e)
 
 static func _log(s: Dictionary, text: String) -> void:
-	if not s.sim:
+	if not s.sim or s.get("keep_log", false):   # the Tips book reads the Chronicle of its own sums
 		s.log.append(text)
 
 static func elements_on(u: Dictionary) -> int:

@@ -19,7 +19,7 @@ const REACTIONS := {
 	"frost+lightning": {"name": "Lockdown", "desc": "Target's action is delayed to the end of the queue."},
 	"frost+water": {"name": "Freeze", "desc": "Target loses its next turn. The first physical hit on it shatters for bonus damage."},
 	"frost+toxin": {"name": "Cryo-rot", "desc": "Max HP reduced for the fight."},
-	"frost+void": {"name": "Absolute Zero", "desc": "Executes a weakened foe. A hero is cast to Death's Door."},
+	"frost+void": {"name": "Absolute Zero", "desc": "Executes a weakened foe. On anyone else it deals damage, and on a hero twice as much."},
 	"lightning+water": {"name": "Electrocute", "desc": "Damage chains to every Soaked unit."},
 	"lightning+toxin": {"name": "Neurotoxin", "desc": "Target's next action loses its secondary effects."},
 	"lightning+void": {"name": "Discharge", "desc": "Heavy damage past Block (Armor still soaks it)."},
