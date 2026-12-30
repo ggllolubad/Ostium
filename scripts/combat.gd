@@ -157,6 +157,14 @@ static func _apply_start_setup(s: Dictionary, setup: Dictionary) -> void:
 			_start_held(s, h, int(st.held), int(st.get("held_apart", 0)) > 0)
 		var fxs: Array = setup.get("start", []) + h.get("passives", [])
 		for fx in fxs:
+			# a card's draw and vigour come next round; what a fight begins with is for this one, as its words say (the
+			# Chronomancer's path and the Cracked Hourglass came a round late until 2026-12-30)
+			if fx.t == "draw":
+				_draw(s, h, int(fx.n))
+				continue
+			if fx.t == "energy":
+				s.energy += int(fx.n)
+				continue
 			var tl: Array = [h]
 			_exec(s, h, {"name": "start", "cat": "physical", "fx": [fx]}, tl, ctx.duplicate(), false)
 		if st.get("spanned", 0) > 0:
@@ -175,6 +183,24 @@ static func _start_held(s: Dictionary, v: Dictionary, n: int, apart: bool) -> vo
 		var e: String = ring[_rand(s) % ring.size()]
 		ring.erase(e)
 		_hold(s, v, e, 1 if apart else n)
+
+## Which courses a "hold" effect puts on the Vessel. Rolled from the fight's own numbers, as _start_held is.
+static func _hold_which(s: Dictionary, v: Dictionary, e: String, kinds: int) -> Array:
+	match e:
+		"all":
+			return Data.ELEMENTS.duplicate()
+		"missing":
+			var left: Array = Data.ELEMENTS.filter(func(x): return int(v.held[x]) <= 0)
+			var out := []
+			while out.size() < kinds and not left.is_empty():
+				var pick: String = left[_rand(s) % left.size()]
+				left.erase(pick)
+				out.append(pick)
+			return out
+		"random", "largest":
+			var most := _largest(v, true) if e == "largest" else ""
+			return [most if most != "" else String(Data.ELEMENTS[_rand(s) % Data.ELEMENTS.size()])]
+	return [e]
 
 # ------------------------------------------------------------------ helpers
 ## The fight's random numbers: a 64-bit step, then mixed so that every bit of the result moves (as Run.rnd does).
@@ -1982,6 +2008,8 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 			var ae: String = String(fx.e)
 			if ae == "largest":
 				ae = _largest(ctx.get("main", t), false)
+			elif ae == "held":
+				ae = _largest(actor, true) if actor.has("held") else ""   # the course the Vessel holds most of; what it holds is not spent
 			elif ae == "chosen":
 				ae = _chosen_course(ctx, ctx.get("main", t))
 			if ae != "":
@@ -2003,6 +2031,13 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				hel = "fire"
 			if actor.has("held") and n > 0:
 				_hold(s, actor, hel, n + _course_prime(ctx, actor, actor, hel))   # course stacks: Prime raises them
+		"hold":
+			# the Vessel's path passives (Cole, 2026-12-27): courses it brings to the fight on its own skin. `e` is a course,
+			# "random" (one course), "largest" (adds to what it holds most of; empty-handed, a random one), "all", or
+			# "missing" (1 each of `kinds` courses it does not hold yet)
+			if actor.has("held") and n > 0:
+				for el in _hold_which(s, actor, String(fx.e), int(fx.get("kinds", 1))):
+					_hold(s, actor, el, n)
 		"apply_missing":
 			var left: int = int(fx.get("up_to", 99))   # how many of the missing courses to fill, in ring order
 			for el in Data.ELEMENTS:

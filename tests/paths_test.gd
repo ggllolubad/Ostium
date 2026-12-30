@@ -22,6 +22,27 @@ func walk(h: Dictionary, path: String, mastery := "", hybrid := "") -> void:
 	if hybrid != "":
 		h.rider_paths.append(hybrid.get_slice(">", 0))
 
+## A fight as a run begins it, a Vessel second of four with the first `tiers` passives of a path.
+func begun(path: String, tiers: int) -> Dictionary:
+	var hs := []
+	for k in ["bulwark", "vessel", "oracle", "duelist"]:
+		var ps := []
+		if k == "vessel":
+			for i in tiers:
+				ps += Run.C.subclass_passives[path][i]
+		hs.append({"index": hs.size(), "key": k, "max_hp": 40, "hp": 40, "stress": 0, "deck": Data.HEROES[k].deck.duplicate(), "grit": 2, "armor": 0, "stats": {}, "passives": ps})
+	var s := Combat.new_state_run({"heroes": hs, "energy": 0, "start": [], "round": []}, ["t_dummy", "t_dummy", "t_dummy"], 7)
+	Combat.start_round(s)
+	return s
+
+func held(s: Dictionary) -> Array:
+	var o: Array = Data.ELEMENTS.map(func(e): return int(s.heroes[1].held[e])).filter(func(n): return n > 0)
+	o.sort()
+	return o
+
+func laid(s: Dictionary) -> Array:
+	return s.enemies.map(func(t): return Data.ELEMENTS.reduce(func(n, e): return n + int(t.elements[e]), 0))
+
 func act(s: Dictionary, h: Dictionary, id: String, target := -1) -> void:
 	h.hand.append(id)
 	var a := {"hero": h.id, "card": id, "source": "hand", "hand_index": h.hand.size() - 1, "target": target, "x": 0, "cost": 1}
@@ -236,6 +257,39 @@ func _init() -> void:
 	el.hand = ["el_spark", "el_ward_sigil"]
 	Combat.end_round(s)
 	ok(el.hand.has("el_spark") and not el.hand.has("el_ward_sigil"), "the Catalyst keeps its Volatile cards in hand")
+
+	# --- the Vessel's path passives (Cole, 2026-12-27; built 2026-12-30)
+	Data.ENEMIES["t_dummy"] = {"name": "Dummy", "hp": 500, "armor": 0, "tier": "foe", "art": "", "resist": {},
+		"intents": {"hit": {"name": "Hit", "kind": "attack", "target": "front", "fx": [{"t": "dmg", "n": 3}], "text": ""}},
+		"ai": [{"use": "hit"}]}
+	for sub in ["hearth", "mouth", "whole"]:
+		ok(Run.C.subclass_passives.get(sub, []).size() == 3 and Run.C.subclass_text.get(sub, []).size() == 3, "the %s has its three passives and their words" % sub)
+	s = begun("hearth", 1)
+	ok(int(s.heroes[0].block) == 2 and int(s.heroes[1].block) == 0 and int(s.heroes[2].block) == 2 and int(s.heroes[3].block) == 0, "Hearth 4: 2 Block to each hero beside it, none to itself or further off")
+	s = begun("hearth", 2)
+	ok(int(s.heroes[0].block) == 4 and int(s.heroes[2].block) == 4 and int(s.heroes[1].held.fire) == 1, "Hearth 7: 4 Block beside it, and it holds 1 Fire")
+	s = begun("hearth", 3)
+	ok(s.heroes.reduce(func(n, h): return n + int(h.block), 0) == 20 and int(s.heroes[1].block) == 0, "Hearth 10: 20 Block over the three others")
+	s = begun("mouth", 1)
+	ok(held(s) == [3], "Mouth 4: 3 stacks of one course (%s)" % str(held(s)))
+	s = begun("mouth", 2)
+	ok(held(s) == [3] and laid(s) == [2, 0, 0], "Mouth 7: 2 stacks of it on the front foe, its own kept (%s, %s)" % [str(held(s)), str(laid(s))])
+	s = begun("mouth", 3)
+	ok(held(s) == [5] and laid(s) == [3, 1, 1] and int(s.heroes[1].st.focus) == 1, "Mouth 10: 1 more on every foe, 5 held, 1 Focus kept for its first card (%s, %s)" % [str(held(s)), str(laid(s))])
+	s = begun("whole", 1)
+	ok(held(s) == [1, 1], "Whole 4: 1 stack each of 2 courses")
+	s = begun("whole", 2)
+	ok(held(s) == [1, 1, 1, 1], "Whole 7: 4 courses")
+	s = begun("whole", 3)
+	var plain := begun("whole", 2)
+	ok(held(s) == [1, 1, 2, 2, 2, 2] and Paths.whole(s.heroes[1]), "Whole 10: it begins Whole (%s)" % str(held(s)))
+	ok(s.heroes[1].hand.size() == plain.heroes[1].hand.size() + 1, "Whole 10: 1 more card on the first round (%d, %d)" % [s.heroes[1].hand.size(), plain.heroes[1].hand.size()])
+
+	# what a path or relic gives "on the first round" is there on the first round (it came on the second until 2026-12-30)
+	plain = begun("hearth", 0)
+	s = begun("chronomancer", 3)
+	ok(s.heroes[1].hand.size() == plain.heroes[1].hand.size() + 1 and int(s.energy) == int(plain.energy) + 1 and int(s.bonus_energy) == 0 and int(s.heroes[1].bonus_draw) == 0,
+		"Chronomancer 4 and 10: a card and a vigour more on the first round, none owed to the second")
 
 	print("paths test: %d failed" % fails)
 	quit(1 if fails else 0)
