@@ -9,3 +9,10 @@ Every part is modelled, lit by one light with real shadows, then inked by `pen.c
 `parts.py`: plates on limbs, knees and elbows, sabaton, gauntlet on a haft, sheets, straps. `bulwark.py`, `last_bastion.py`: the figures.
 
 Not in the game yet. Still to do: cut into the rig's layers (one render a bone, plus flat/l/r/u/d light passes), check the motions, a stance of his own for each path.
+
+## Learnt so far (keep these for every hero)
+- Snout of a houndskull: a blunt muzzle that swells out of the whole visor. A drawn point reads as a spike (Cole, 2026-12-30).
+- Fingers: a plate each, narrower than their spacing, or the fist is one ribbed slab. Turn the hand about the haft until the fingers close toward us.
+- Strokes on plate go round the limb; along it they read as bark. Less than half as many as on cloth.
+- The knee's wing sits on the joint, not behind it. Both sides of a leg we can see need plate.
+- When a thing under them is cut away (planks, a sleeve), look for marks left hanging in the air.

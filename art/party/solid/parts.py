@@ -90,7 +90,7 @@ def knee(G,k,dA,dB,front,side,r,bones,wing=True,sc=1.,lames=2,keel=5,mat=STEEL):
     X=lame(-.92,.92,2.2,1.70,b,'cop')
     for row in (X[0],X[-1]): G.tube(row,2.0,mat,b,m=8,lw=.75,name='roll',tb=.06)
     if wing:
-        c=k+sd*(r*1.13+3)-f*r*.10;W=r*1.02
+        c=k+sd*(r*1.10+3)+f*r*.34;W=r*.92
         def wf(U,V_):
             a=U*2*np.pi;R=W*(.80+.17*np.cos(2*a)+.10*np.cos(a+np.pi));R=R*(1-.22*np.exp(-((np.abs(a-np.pi))/.30)**2));q=V_*R;z=8*(1-V_**2)-3.5*V_**6*0+2.6*np.exp(-((np.sin(a)*V_)/.13)**2)*(1-V_)*1.0-6*V_*ss(.2,1,-np.cos(a));return c+f*(np.cos(a)*q)[...,None]*1.0-ax*(np.sin(a)*q)[...,None]+sd*z[...,None]
         X,_=G.sheet(wf,64,10,2.4,mat,b,out=sd,closed=True,lw=1.05,name='wing',uvs=(120,30));G.tube(np.vstack([X[-1],X[-1][:1]]),1.9,mat,b,m=8,lw=.8,name='roll',tb=.06)
@@ -124,14 +124,14 @@ def fist(G,O,a,wr,back,bone,rh,sc=1.,mat=STEEL):
     ax=np.stack([a,w,b]);G.sdf(lambda p:smin(sd_box(p,P(0,15,q+3),ax,(25*sc,18*sc,7*sc),7*sc),sd_cap(p,P(0,26,0),lerp(P(0,26,2),np.asarray(wr,float),.9),15*sc,14*sc),6),O-60*sc,O+60*sc+0*sc,2.2,LEATH,bone,name='glove',lw=.9,tb=-.15)
     for i in range(4):
         x=(1.5-i)*sp;k=[.97,1.05,1.,.88][i];ch=[P(x,1,q+12.5),P(x,-(q+12)*k,q+5.5),P(x*.98,-(q+9.5)*k,-(q+4)),P(x*.96,-1,-(q+10)),P(x*.95,9,-(q+7))]
-        G.tube(spline(np.array(ch),26),R*.80*sc*k,LEATH,bone,m=12,up=a,name='finger',lw=.7,tb=-.12)
+        G.tube(spline(np.array(ch),26),R*.86*sc*k,LEATH,bone,m=12,up=a,name='finger',lw=.7,tb=-.12)
         for j in range(3): # a plate on every joint of the finger, overlapping toward the tip
             p0,p1=ch[j],ch[j+1];m0=lerp(p0,p1,-.10);m1=lerp(p0,p1,.98);dd=nrm(p1-p0);o=perp(lerp(p0,p1,.5)-P(x,0,0),dd);n=9
-            def fn(U,V_,m0=m0,m1=m1,o=o,dd=dd,k=k): an=(U-.5)*np.pi*1.05;rr=(R+3.6+1.3*np.exp(-((V_-.08)/.16)**2)-1.2*V_)*sc*k;return m0+(m1-m0)*V_[...,None]+(o*np.cos(an)[...,None]+a*np.sin(an)[...,None])*rr[...,None]
-            G.sheet(fn,16,n,1.6*sc,mat,bone,out=o,name='fplate',lw=.8,uvs=(18,16),tint=.12)
+            def fn(U,V_,m0=m0,m1=m1,o=o,dd=dd,k=k): an=(U-.5)*np.pi*1.05;rr=(R+3.6+1.3*np.exp(-((V_-.08)/.16)**2)-1.2*V_)*sc*k;return m0+(m1-m0)*V_[...,None]+(o*np.cos(an)[...,None]+a*(.60*np.sin(an))[...,None])*rr[...,None]
+            X,_=G.sheet(fn,18,n,1.6*sc,mat,bone,out=o,name='fplate',lw=1.05,uvs=(18,16),tint=.16);G.tube(X[0],.9*sc,mat,bone,m=6,lw=.5,name='roll',tb=.08)
         kn=P(x,.5,q+17.5);G.ball(kn,(6.6*sc*k,6.4*sc,6.0*sc),mat,bone,ax=ax,name='gadling',lw=.8,tb=.05)
     # thumb: along the haft over the first finger, plated
-    th=[P(24,30,q-5),P(37,19,q-5),P(41,2,q-3),P(42,-14,q-8)];G.tube(spline(np.array(th),18),[8.6*sc,8.2*sc,7.6*sc,6.2*sc],LEATH,bone,m=12,up=b,name='thumb',lw=.85,tb=-.10)
+    th=[P(24,30,q-3),P(36,17,q+1),P(35,-3,q+4),P(29,-(q+13),q-3)];G.tube(spline(np.array(th),18),[8.6*sc,8.2*sc,7.6*sc,6.2*sc],LEATH,bone,m=12,up=b,name='thumb',lw=.85,tb=-.10)
     for j in (0,1,2):
         p0,p1=th[j],th[j+1];dd=nrm(p1-p0);o=perp(a*.8+b*.7,dd);sdw=np.cross(dd,o)
         G.sheet(lambda U,V_,p0=p0,p1=p1:p0+(p1-p0)*(V_*1.05-.03)[...,None]+(o*np.cos((U-.5)*3.3)[...,None]+sdw*np.sin((U-.5)*3.3)[...,None])*((11.6-1.3*j-1.0*V_)*sc)[...,None],16,8,1.6*sc,mat,bone,out=o,name='fplate',lw=.8,uvs=(18,16))

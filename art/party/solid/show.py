@@ -3,13 +3,13 @@ import numpy as np, ctypes, pickle, cv2, os, sys, time
 D=os.path.dirname(os.path.abspath(__file__));lib=ctypes.CDLL(D+'/pen.so');P=lambda a:a.ctypes.data_as(ctypes.c_void_p)
 hx=lambda s:[int(s[i:i+2],16)/255 for i in (1,3,5)]
 PAL={0:['#dbe1d2','#abb4a6','#7c877e','#4c5856','#272f32'],1:['#c9ad96','#8d7060','#5c4840','#382d2b','#1b1818'],2:['#bdb8ae','#87837d','#5a5756','#373538','#1b1a1e'],3:['#d8d6cb','#93908a','#62605f','#3a393b','#19191c'],4:['#e2e2d4','#aaa89a','#74736a','#444541','#232526'],5:['#8f9a8c','#626d62','#424b45','#282f2d','#151a1a'],6:['#a9a28e','#777162','#504d45','#302f2c','#191a1a'],7:['#b59a7a','#7e664f','#544436','#332a24','#1a1614'],8:['#b8b6ac','#7c7b78','#4e4e4f','#2c2d30','#141518'],9:['#f4fafb','#cfe0ea','#9bb6ca','#5f7f9b','#2e465f'],10:['#d3bb98','#9a8062','#6b5641','#40322a','#1f1713'],11:['#f2f4ea','#c3c8bd','#8b908a','#4b5152','#22262a'],12:['#ffffff','#eaf3f5','#c3d6de','#8faab8','#56707f'],13:['#dfe3c8','#b3bd9c','#7f8c6e','#4c5a45','#263026'],14:['#d9cda8','#a99a76','#77694d','#463c2c','#221c16'],15:['#4a4448','#2a2628','#171416','#0e0c0e','#080708'],16:['#c3cba8','#8f9b7a','#626e57','#3b463c','#1d2524'],
- 17:['#dde1e2','#a1a7ae','#6f757e','#434750','#1d1f26'],18:['#a9adb2','#6d7178','#4a4c54','#2e2f36','#15151a'],19:['#c2a983','#937a57','#69553b','#443628','#1f1813'],20:['#e6dcc4','#bfb296','#8d816b','#5a5146','#2b2624'],
+ 17:['#d0d4d6','#9da2a8','#70757d','#484b53','#22242a'],18:['#a6a9ad','#70737a','#50525a','#35363d','#1a1a1f'],19:['#c2a983','#937a57','#69553b','#443628','#1f1813'],20:['#e6dcc4','#bfb296','#8d816b','#5a5146','#2b2624'],
  21:['#c4483a','#96271f','#6b1a17','#431213','#1e0a0c'],22:['#b8916a','#8a6442','#64452d','#3f2a1d','#1c120d'],23:['#ecd79a','#b8985a','#836638','#4f3b23','#211810'],24:['#ffe9a8','#ffd277','#f2b45a','#c0772f','#6a3a18'],25:['#a9a493','#7f7862','#5b5443','#3a342b','#1a1714']}
 NM=max(PAL)+1
 RAMP=np.array([[c for h in reversed(PAL[m]) for c in hx(h)] for m in range(NM)],np.float32)
 class Lt(ctypes.Structure): _fields_=[('K',ctypes.c_float*18),('key',ctypes.c_float*3),('kcol',ctypes.c_float*3),('kk',ctypes.c_float),('amb',ctypes.c_float),('gain',ctypes.c_float),('sm_o',ctypes.c_float*3),('sm_u',ctypes.c_float*3),('sm_v',ctypes.c_float*3),('sm_w',ctypes.c_float*3),('sm_s',ctypes.c_float),('sm_n',ctypes.c_int),('sm_bias',ctypes.c_float),('px',ctypes.c_float),('hatch',ctypes.c_float),('grade',ctypes.c_float),('time',ctypes.c_float)]
 # right left above below front behind
-NEUTRAL=dict(K=[[.36]*3,[.98]*3,[1.15]*3,[.34]*3,[.74]*3,[.5]*3],key=(-.55,.66,.55),kcol=(1,1,1),kk=.62,amb=.62,gain=.80,grade=0.)
+NEUTRAL=dict(K=[[.56]*3,[.98]*3,[1.15]*3,[.44]*3,[.86]*3,[.5]*3],key=(-.55,.66,.55),kcol=(1,1,1),kk=.62,amb=.62,gain=.80,grade=0.)
 def nz(a): a=np.asarray(a,float);return a/np.linalg.norm(a)
 def skin(M,T):
     if T is None: return M['V'].astype(np.float32),M['N'].astype(np.float32)
