@@ -1,0 +1,170 @@
+"""Rough things as solids, for any figure: fur in locks, chain, twisted rope, forged thorns and spikes, rime and icicles, and where a thing lies on what is
+already worn. Made with the Thornguard and the Ironwarden (2026-12-30).
+  lie       points pressed on whatever is already built (from outside, along a direction): chains, cords, bands
+  fur       locks on any surface fn(u,v); hairs one lock at a time through `locks`
+  chain     welded links, each turned through the next, along a path
+  laid      a cord of three strands, even steps, may taper and fray (parts.rope: the plain one)
+  spike     a forged square spike with a collar; briar: two twisted rods with thorns
+  rime      needles growing into the wind; icicle; crust
+  stand     the whole pose at once: sink, lean, bow of the head, for vertices, stains and joints"""
+from parts import *
+from solid import *
+ICE,WHITE,HAIR,HIDE,WOLF=9,12,4,5,6
+def caster(G,bones=None,skip=()):
+    """what is built so far, to be asked where a ray meets it. bones: only parts that belong mostly to these"""
+    from trimesh.ray.ray_pyembree import RayMeshIntersector
+    import trimesh
+    V_=[];F=[];o=0;ix=None if bones is None else [G.B.bn.index(b) for b in ([bones] if isinstance(bones,str) else bones)]
+    for p in G.B.P:
+        if p['name'] in skip or (ix is not None and p['W'][:,ix].sum(1).mean()<.4): continue
+        V_.append(p['V']);F.append(p['F']+o);o+=len(p['V'])
+    return RayMeshIntersector(trimesh.Trimesh(np.vstack(V_),np.vstack(F),process=False))
+def lie(I,P,d,lift=2.,back=90.,sm=2.,closed=False,span=True):
+    """points P pressed along -d (d: outward at each point) on the things in I. sm: how far a tight thing bridges the hollows, in points; what is missed keeps its place"""
+    P=np.asarray(P,float);d=nrm(np.broadcast_to(np.asarray(d,float),P.shape));q=P+d*back;loc,ray,_=I.intersects_location(q,-d,multiple_hits=False);h=np.full(len(P),np.nan);h[ray]=((loc-P[ray])*d[ray]).sum(1)
+    n=len(P);ok=np.isfinite(h)&(h>-back)
+    if not ok.any(): return P+d*lift
+    k=np.arange(n);h=np.interp(k,k[ok],h[ok]);r=h.copy()
+    if sm>0:
+        w=int(sm*3);j=np.arange(-w,w+1);g=np.exp(-(j/sm)**2);ix=(k[:,None]+j)%n if closed else np.clip(k[:,None]+j,0,n-1)
+        for _ in range(3): s=(r[ix]*g).sum(1)/g.sum();r=np.maximum(h,s) if span else s
+    return P+d*(r+lift)[:,None]
+def along(P,step):
+    """a path's points at even distance"""
+    P=np.asarray(P,float);L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];n=max(int(round(L[-1]/step)),1);t=np.linspace(0,L[-1],n+1);return np.stack([np.interp(t,L,P[:,k]) for k in range(3)],1)
+# ---- fur
+def locks(G,p,d,n,L,W,bone,mat=WOLF,tb=0.,parts=24,k=7,m=6,curl=.25,lift=.30,seed=0,lw=.27,name='fur',thick=.55,tint=.10,grp=7100,droop=0.,by=None,tip=.04,fork=3,spread=.62):
+    """one flattened, tapering tuft a root: p root, d the way it lies, n outward (all n x 3), L length, W half width; lift: how far its middle stands off, in lengths.
+    fork: strands a tuft (they part toward the tips); one group, so that ink falls between tufts only where one stands well clear of the next.
+    droop: the tip's pull to the ground. The tufts are dealt out over `parts` parts (by: a number a tuft that sorts them), so that some differ in tone"""
+    r=np.random.default_rng(seed);N_=len(p);p=np.asarray(p,float);n=nrm(n);d=nrm(np.asarray(d,float));d=nrm(d-n*(d*n).sum(1)[:,None]);s=np.cross(d,n);L=np.broadcast_to(L,N_)*1.;W=np.broadcast_to(W,N_)*1.;t=np.linspace(0,1,k);tb=np.broadcast_to(tb,N_);mat=np.broadcast_to(mat,N_);c=r.normal(size=N_)*curl;c2=r.normal(size=N_)*curl*.5
+    if fork>1:
+        j=np.tile(np.arange(fork)-(fork-1)/2,N_);q=np.repeat(np.arange(N_),fork);e=j/((fork-1)/2);h=r.random(N_*fork);p=p[q]+s[q]*(e*W[q]*spread)[:,None]-n[q]*(np.abs(e)*W[q]*.22)[:,None];d=nrm(d[q]+s[q]*(e*.10+r.normal(size=len(q))*.05)[:,None]);n=nrm(n[q]+s[q]*(e*.45)[:,None]);d=nrm(d-n*(d*n).sum(1)[:,None]);s=np.cross(d,n);L=L[q]*(1.04-.30*np.abs(e)*h-.12*h);W=W[q]*(1.22/fork**.72)*(1-.12*np.abs(e));c=c[q]+r.normal(size=len(q))*curl*.25;c2=c2[q];tb=tb[q]+r.normal(size=len(q))*.03;mat=mat[q]
+        if by is not None: by=np.asarray(by,float)[q]
+        if not isinstance(bone,str): bone={b:np.asarray(x)[q] for b,x in bone.items()}
+        N_=len(q)
+    prof=np.interp(t,[0,.10,.42,.70,.88,1],[.85,1.,.94,.66,.32,tip]);off=lift*np.interp(t,[0,.25,.6,1],[-.22,.55,1.,.80])
+    X=p[:,None]+d[:,None]*(t[None]*L[:,None])[...,None]+n[:,None]*(off[None]*L[:,None])[...,None]+s[:,None]*((c[:,None]*t**2+c2[:,None]*np.sin(t*4.5))*L[:,None])[...,None]
+    if droop: X[...,1]-=droop*t[None]**2*L[:,None]
+    T=nrm(np.gradient(X,axis=1));S=nrm(np.cross(T,n[:,None]));U=np.cross(S,T);a=np.linspace(0,2*np.pi,m,endpoint=False);ca,sa=np.cos(a),np.sin(a)
+    Vv=X[:,:,None]+S[:,:,None]*(prof[None,:,None]*W[:,None,None]*ca)[...,None]+U[:,:,None]*(prof[None,:,None]*W[:,None,None]*thick*sa)[...,None]
+    uv=np.stack([np.broadcast_to(ca*W[:,None,None]*1.,(N_,k,m))+r.random(N_)[:,None,None]*90,np.broadcast_to((t[None]*L[:,None])[:,:,None],(N_,k,m))+r.random(N_)[:,None,None]*200],-1);F0=grid_faces(k,m)
+    f=np.cross(Vv[0].reshape(-1,3)[F0[:,1]]-Vv[0].reshape(-1,3)[F0[:,0]],Vv[0].reshape(-1,3)[F0[:,2]]-Vv[0].reshape(-1,3)[F0[:,0]]);o=Vv[0].reshape(-1,3)[F0].mean(1)-np.repeat((X[0,:-1]+X[0,1:])/2,2*m,0);F0=F0 if (f*o).sum()>0 else F0[:,::-1]
+    key=(np.asarray(by,float) if by is not None else np.arange(N_))+r.normal(size=N_)*1e-3;g=np.argsort(np.argsort(key))*parts//N_ if by is not None else r.integers(0,parts,N_);tb=np.broadcast_to(tb,N_);mt=np.broadcast_to(mat,N_)
+    for q in range(parts):
+        for mm in np.unique(mt):
+            i=np.nonzero((g==q)&(mt==mm))[0]
+            if not len(i): continue
+            v=Vv[i].reshape(-1,3);F=(F0[None]+(np.arange(len(i))*k*m)[:,None,None]).reshape(-1,3);w=bone if isinstance(bone,str) else {b:np.repeat(x[i],k*m) for b,x in bone.items()}
+            tt=(np.repeat(tb[i],k*m)+np.tile(np.repeat(np.interp(t,[0,.3,1],[-.17,-.02,.04]),m),len(i)))   # dark at the root, where the next lies over it
+            G.add(v,F,int(mm),w,uv=uv[i].reshape(-1,2),tb=tt,lw=lw,name=name,tint=tint,grp=grp)
+def fur(G,fn,nu,nv,L,W,bone,out,mat=WOLF,tb=0.,seed=0,jit=.42,flow=0.,down=0.,var=.28,u=(0,1),v=(0,1),weight=None,keep=None,**k):
+    """locks in rows over fn(U,V) (v runs the way the hair lies), out(P)->rough outward. L, W, tb: numbers or functions of (u,v). flow: sideways part; down: pull to the ground"""
+    r=np.random.default_rng(seed);UU,VV=np.meshgrid((np.arange(nu)+.5)/nu,(np.arange(nv)+.5)/nv);UU=UU+(np.arange(nv)%2)[:,None]*.5/nu;UU=(UU+r.normal(size=UU.shape)*jit/nu*.6).ravel();VV=(VV+r.normal(size=VV.shape)*jit/nv*.6).ravel();UU=u[0]+(u[1]-u[0])*np.clip(UU,0,1);VV=v[0]+(v[1]-v[0])*np.clip(VV,0,1)
+    if keep is not None: q=keep(UU,VV);UU,VV=UU[q],VV[q]
+    e=.006;p=fn(UU,VV);a=fn(np.clip(UU+e,0,1),VV)-fn(np.clip(UU-e,0,1),VV);b=fn(UU,np.clip(VV+e,0,1))-fn(UU,np.clip(VV-e,0,1));n=nrm(np.cross(a,b));o=out(p) if callable(out) else np.broadcast_to(out,p.shape);n=np.where((n*o).sum(1)[:,None]<0,-n,n)
+    d=nrm(b)+nrm(a)*((flow(UU,VV) if callable(flow) else flow)+.26*np.sin(p[:,0]*.041+p[:,1]*.027+p[:,2]*.033+seed)+.16*np.sin(p[:,0]*.09-p[:,1]*.06+seed*2)+r.normal(size=len(p))*.07)[:,None]-UP*down;ev=lambda x:x(UU,VV) if callable(x) else np.full(len(p),float(x));s=np.exp(r.normal(size=len(p))*var);bn=bone if isinstance(bone,str) else {q:w(UU,VV) for q,w in bone.items()}
+    if k.get('by',0) is None: k['by']=np.sin(p[:,0]*.055+p[:,1]*.031+seed)+np.sin(p[:,1]*.047-p[:,2]*.05+seed*3)+r.normal(size=len(p))*.55
+    locks(G,p,d,n,ev(L)*s**.6,ev(W)*s**.5,bn,mat=mat(UU,VV,r) if callable(mat) else mat,tb=ev(tb)+r.normal(size=len(p))*.03,seed=seed+1,**k)
+# ---- iron: chains, thorns
+def link(G,c,T,n,l,w,r,bone,mat=IRON,lw=.7,name='chain',tb=0.,m=8):
+    """one welded link: T along it, n square to its face, l half length, w half width (to the middle of the wire)"""
+    T=nrm(T);n=perp(n,T);s=np.cross(T,n);a=np.linspace(0,2*np.pi,23);q=np.sign(np.cos(a))*np.abs(np.cos(a))**.75;h=np.sign(np.sin(a))*np.abs(np.sin(a))**.75;P=np.asarray(c,float)+np.outer(q*l,T)+np.outer(h*w,s);G.tube(P,r,mat,bone,m=m,up=n,cap=False,lw=lw,name=name,tb=tb,tint=.10)
+def chain(G,path,bone,r=2.6,l=9.5,w=6.0,n=None,mat=IRON,twist=0.,lw=.7,tb=0.,sag=0.,name='chain',first=0,flat=.62):
+    """links through one another along a path. n: square to the face of every other link (outward of what it lies on); on a body they lie at a slant (flat), as links do.
+    returns the links' middles"""
+    P=along(path,2*(l-r*1.15));k=len(P);C=(P[1:]+P[:-1])/2;T=nrm(np.diff(P,axis=0))
+    for i,(c,t) in enumerate(zip(C,T)):
+        o=perp(n[min(int(i/len(C)*len(n)),len(n)-1)] if n is not None and np.ndim(n)>1 else (n if n is not None else (V(0,0,1) if abs(t[2])<.8 else UP)),t);s=np.cross(t,o);q=twist*i+(flat if (i+first)%2 else -flat if n is not None else flat+np.pi/2);link(G,c,t,o*np.cos(q)+s*np.sin(q),l,w,r,bone,mat,lw,name,tb)
+    return C
+def spike(G,p,d,l,r,bone,mat=IRON,collar=True,seed=0,lw=.95,tb=.06,ref=None,bend=0.,name='spike',mark=True):
+    """hammered square, drawn to a point; its foot on a square rove. p where it leaves the face"""
+    d=nrm(d);a=perp(ref if ref is not None else (UP if abs(d[1])<.8 else V(1,0,0)),d);b=np.cross(d,a);q=np.random.default_rng(seed+int(abs(p[0]*7+p[1]*3))).random(3);an=np.pi/4+(q[0]-.5)*.5;t=np.array([-.06,0,.30,.62,.86,1.]);w=np.array([1.,1.,.80,.50,.22,.02])*r;c=np.array([p+d*l*x+a*bend*l*x*x+b*(q[1]-.5)*.10*l*x*x for x in t]);R=np.stack([a*np.cos(an+j*np.pi/2)+b*np.sin(an+j*np.pi/2) for j in range(4)])
+    Vv=(c[:,None]+R[None]*(w*1.25)[:,None,None]).reshape(-1,3);F=[]
+    for i in range(len(t)-1):
+        for j in range(4): e,f,g,h=i*4+j,i*4+(j+1)%4,(i+1)*4+j,(i+1)*4+(j+1)%4;F+=[[e,f,h],[e,h,g]]
+    F+=[[0,2,1],[0,3,2]];F=orient(Vv-Vv.mean(0),np.array(F));v,f,N,_=autosmooth(Vv,F,30);G.add(v,f,mat,bone,N=N,uv=np.stack([v@a,v@d],1),name=name,lw=lw,tb=tb,tint=.14)
+    if collar: G.sdf(lambda x:sd_box(x,p+d*r*.35,np.stack([R[0]*.7071+R[1]*.7071,R[1]*.7071-R[0]*.7071,d]),(r*1.65,r*1.65,r*.45),r*.25),p-r*3,p+r*3,max(r*.32,.8),mat,bone,name='rove',lw=lw*.8,tb=tb-.03)
+    if mark: return p+d*l
+def laid(G,P,r,bone,mat=HEMP,lay=5.2,lw=.62,tb=0.,name='rope',closed=False,taper=None,fray=0,seed=0,up=(0,0,1)):
+    """three strands laid round each other: a cord that shows its twist. lay: length of a turn in radii"""
+    P=along(P,r*.62);n=len(P);T=nrm(np.gradient(P,axis=0));u=np.empty_like(P);q=perp(up if abs(T[0]@nrm(up))<.95 else UP+.1,T[0])
+    for i in range(n): q=perp(q,T[i]);u[i]=q
+    s=np.cross(T,u);L=np.arange(n)*r*.62;k=np.ones(n) if taper is None else np.interp(np.linspace(0,1,n),np.linspace(0,1,len(taper)),taper)
+    turns=max(1,round(L[-1]/(lay*r))) if closed else L[-1]/(lay*r)
+    for j in range(3): a=L/L[-1]*turns*2*np.pi+j*2.0944;G.tube(P+(u*np.cos(a)[:,None]+s*np.sin(a)[:,None])*(r*.50*k)[:,None],r*.60*k,mat,bone,m=7,up=u,lw=lw,name=name,tb=tb+(j-1)*.03,tint=.05,cap=not closed)
+    g=np.random.default_rng(seed)
+    for j in range(fray): a=j*2.4;o=(u[-1]*np.cos(a)+s[-1]*np.sin(a));e=P[-1]+o*r*.4;l=r*(2.2+2.5*g.random());G.tube(np.array([e-T[-1]*r,e+T[-1]*l*.5+o*l*.18,e+T[-1]*l-UP*l*.2+o*l*.45*g.random()]),[r*.34,r*.26,r*.10],mat,bone,m=5,name='fray',lw=.45,tb=tb+.08)
+    return P
+def briar(G,P,r,bone,out,step=17.,l=13.,mat=IRON,seed=0,lw=.7,tb=.02,both=True,tr=None):
+    """two rods twisted together, thorns set between them: out(P) the way away from what it is wound round. returns the thorns' tips"""
+    P0=np.asarray(P,float);P=along(P0,r*.8);T=nrm(np.gradient(P,axis=0))
+    if callable(out): o=nrm(out(P))
+    elif np.ndim(out)>1: o=nrm(np.stack([np.interp(np.linspace(0,1,len(P)),(lambda l:l/l[-1])(np.r_[0,np.cumsum(np.linalg.norm(np.diff(P0,axis=0),axis=1))]),np.asarray(out)[:,k]) for k in range(3)],1))
+    else: o=nrm(np.broadcast_to(out,P.shape))
+    o=nrm(o-T*(o*T).sum(1)[:,None]);s=np.cross(T,o);L=np.arange(len(P))*r*.8
+    for j in (0,1): a=L/(r*7.5)*2*np.pi+j*np.pi;G.tube(P+(o*np.cos(a)[:,None]+s*np.sin(a)[:,None])*r*.72,r*.80,mat,bone,m=7,up=o,lw=lw,name='briar',tb=tb+j*.05,tint=.05)
+    g=np.random.default_rng(seed);tips=[];x=step*.4;i=0
+    while x<L[-1]-step*.25:
+        q=int(x/(r*.8));sg=1 if i%2 else -1;d=nrm(o[q]*(.55+.35*g.random())+s[q]*sg*(.75 if both else .35)+T[q]*(g.random()-.5)*.8);tips.append(spike(G,P[q]+d*r*.3,d,l*(.8+.4*g.random()),tr or r*1.15,bone,mat,collar=False,seed=i,lw=.75,bend=.12*sg));x+=step*(.8+.4*g.random());i+=1
+    return np.array(tips)
+# ---- cold
+def needles(G,p,d,L,r,bone,mat=WHITE,name='rime',lw=.35,tb=0.,parts=4,seed=0,k=3,grp=0):
+    """thin spines, one a point: four-sided, broadest a third of the way out"""
+    g=np.random.default_rng(seed);N_=len(p);d=nrm(d);L=np.broadcast_to(L,N_);r=np.broadcast_to(r,N_);a=nrm(np.cross(d,g.normal(size=(N_,3))));b=np.cross(d,a);t=np.array([-.12,.30,1.]);w=np.array([.55,1.,.04]);an=np.arange(4)*np.pi/2;R=a[:,None]*np.cos(an)[None,:,None]+b[:,None]*np.sin(an)[None,:,None]
+    Vv=p[:,None,None]+d[:,None,None]*(t[None,:,None]*L[:,None,None])[...,None]+R[:,None]*(w[None,:,None]*r[:,None,None])[...,None];F0=grid_faces(3,4);v0=Vv[0].reshape(-1,3);F0=orient(v0-v0.mean(0),F0);q=g.integers(0,parts,N_)
+    for j in range(parts):
+        i=np.nonzero(q==j)[0]
+        if len(i): G.add(Vv[i].reshape(-1,3),(F0[None]+(np.arange(len(i))*12)[:,None,None]).reshape(-1,3),mat,bone,uv=np.zeros((len(i)*12,2)),name=name,lw=lw,tb=tb,tint=.12,grp=grp)
+def rime(G,p,n,wind,bone,L=11.,r=1.5,per=5,spread=.35,seed=0,mats=(WHITE,ICE),grp=0,lw=.35):
+    """hoar grown into the wind at the points p (n outward there): tufts of needles, thick where the wind strikes square, none in the lee"""
+    g=np.random.default_rng(seed);p=np.asarray(p,float);n=nrm(np.broadcast_to(n,p.shape));w=nrm(np.asarray(wind,float));f=np.clip(n@w,0,1);k=g.random(len(p))<f**.7;p,n,f=p[k],n[k],f[k]
+    if not len(p): return
+    q=np.repeat(np.arange(len(p)),per);d=nrm(w*.9+n[q]*.5+g.normal(size=(len(q),3))*spread);s=np.exp(g.normal(size=len(q))*.35)*(.55+.6*f[q]);h=g.normal(size=(len(q),3))*L*.18;h-=n[q]*(h*n[q]).sum(1)[:,None];i=g.random(len(q))<.86
+    for m_,j in ((mats[0],i),(mats[1],~i)): 
+        if j.any(): needles(G,p[q][j]+h[j],d[j],L*s[j],r*(.7+.5*s[j]),bone,m_,seed=seed+3,grp=grp,lw=lw,tb=.16)
+def icicle(G,p,l,r,bone,seed=0,lw=.7,mat=ICE,lean=0.):
+    """hangs plumb from p, thick at its root, a swelling or two, a blunt tip"""
+    g=np.random.default_rng(seed+int(abs(p[0]*13+p[2]*5+l*3)));t=np.linspace(0,1,12);G.tube(np.array([p+UP*r*.5-UP*l*x+V(lean*l*x*x,0,0) for x in t]),r*(1.12*(1-t)**.72+.10)*(1+.13*np.sin(t*19+g.random()*6)*(1-t)),mat,bone,m=8,up=(0,0,1),name='icicle',lw=lw,tb=.16,tint=.10)
+def crust(G,P,out,w,h,bone,seed=0,mat=WHITE,lw=.6,name='snow',tb=0.):
+    """what lies on a ledge: a low uneven bank along P (w half its depth, h its height), broken here and there"""
+    g=np.random.default_rng(seed);P=along(P,3.);n=len(P);q=np.interp(np.linspace(0,1,n),np.linspace(0,1,max(n//5,4)),g.random(max(n//5,4)));k=np.clip(q*1.5-.25,0,1)*np.sin(np.linspace(0,1,n)*np.pi)**.35
+    j=k>.10;i=0
+    while i<n:
+        if not j[i]: i+=1;continue
+        e=i
+        while e<n and j[e]: e+=1
+        if e-i>3: a=k[i:e]*np.sin(np.linspace(.06,.94,e-i)*np.pi)**.5;G.tube(P[i:e]+UP*(h*.45*a)[:,None],np.maximum(w*(.6+.4*a),.6),mat,bone,rb=np.maximum(h*.75*a,.4),up=UP,m=9,name=name,lw=lw,tb=tb)
+        i=e
+# ---- the pose
+UPPER=('torso','head','upperarm_f','forearm_f','hand_f','upperarm_n','forearm_n','hand_n','mace','bedroll','back','collar')
+def drop_parts(G,start,names=None,bones=None,keep=()):
+    """takes out parts added since `start` by name and/or bone (a shared builder made them, this figure does not wear them)"""
+    bn=G.B.bn;P=G.B.P;o=P[:start]
+    for p in P[start:]:
+        b=bn[int(p['W'].sum(0).argmax())];hit=(names is None or p['name'] in names) and (bones is None or b in bones) and p['name'] not in keep
+        if not hit: o.append(p)
+    G.B.P[:]=o
+def stand(M,sink=0.,lean=0.,bow=0.,still=('stone',),neck=None,z0=315.):
+    """the body sinks on its legs, leans from the hips and bows its head: for the mesh, the stains and the joints (M['PIV']). neck: where the head turns (before)"""
+    b=list(M['bones']);W=M['W'];legs=[i for i,n in enumerate(b) if n.split('_')[0] in ('thigh','shin','foot','door')+tuple(still)];up=[b.index(n) for n in UPPER if n in b];hd=b.index('head');nk=np.asarray(neck if neck is not None else M['J']['head'],float)
+    def rot(p,a,c): x,y=p[...,0]-c[0],p[...,1]-c[1];return np.stack([np.cos(a)*x-np.sin(a)*y+c[0],np.sin(a)*x+np.cos(a)*y+c[1],p[...,2]],-1)
+    def move(p,wl,wu,wh): p=rot(p,-np.radians(bow)*wh,nk) if bow else p.copy();p[...,1]-=sink*(1-wl);k=np.where(p[...,1]<z0-5,0,wu)*ss(z0-10,z0+95,p[...,1]);return rot(p,-np.radians(lean)*k,(0.,z0)),k
+    wl,wu,wh=W[:,legs].sum(1),W[:,up].sum(1),W[:,hd];Q,k=move(M['V'].astype(float),wl,wu,wh);n=M['N'].astype(float);n=rot(n,-np.radians(bow)*wh,(0.,0.));n=rot(n,-np.radians(lean)*k,(0.,0.));M['V']=Q.astype(np.float32);M['N']=n.astype(np.float32)
+    f=lambda p,w:move(np.asarray(p,float)[None],np.array([w[0]]),np.array([w[1]]),np.array([w[2]]))[0][0]
+    for q,p in M['J'].items():
+        s=q.split('_')[0]
+        if s in ('thigh','shin','foot','door') or q in still: continue
+        M['PIV'][q]=f(p,(0.,1. if q in UPPER else 0.,0.))
+    for q in list(M['PIV0']) if 'PIV0' in M else []: M['PIV'][q]=f(M['PIV0'][q],(0.,1.,0.))
+    # a stain goes with the surface it was put on
+    from scipy.spatial import cKDTree
+    if len(M['ST0']): 
+        T=cKDTree(M['REST']);_,i=T.query(np.array([r[1:4] for r in M['ST0']]))
+        for r,j in zip(M['ST0'],i): r[1:4]=list(f(r[1:4],(wl[j],wu[j],wh[j])))
+def turn_about(G,start,bones,o,deg):
+    """parts added since `start` on these bones turned in the picture's plane about o (a weapon carried steeper than the shared one)"""
+    a=np.radians(deg);R=np.array([[np.cos(a),-np.sin(a),0],[np.sin(a),np.cos(a),0],[0,0,1]])
+    for p in G.B.P[start:]:
+        if G.B.bn[int(p['W'].sum(0).argmax())] in bones: p['V']=(p['V']-o)@R.T+o;p['N']=p['N']@R.T
+    return lambda q:(np.asarray(q,float)-o)@R.T+o

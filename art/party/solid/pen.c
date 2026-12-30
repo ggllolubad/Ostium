@@ -126,10 +126,10 @@ void shade(int W,int H,const i32*tri,const f*b1,const f*b2,const i32*F,const f*A
     if(wr<0){f k=cl(-wr,0,1);mixc(c,c[0]*.60f,c[1]*.62f,c[2]*.68f,k*.75f);f g=1.9f;i32 X=(i32)floorf(rx/g),Y=(i32)floorf(ry/g),Z=(i32)floorf(rz/g);f px=(X+.5f+.6f*(h1(X,Y,Z)-.5f))*g-rx,py=(Y+.5f+.6f*(h1(X,Y,Z+91)-.5f))*g-ry;f q=1-ss(.30f,.62f,sqrtf(px*px*2.2f+py*py*.6f));mixc(c,.10f,.085f,.085f,q*k*.62f);}
     f n1=fb(rx*.05f,ry*.05f,rz*.05f+12);mixc(c,.33f*z,.21f*z,.15f*z,ss(.60f,.70f,n1)*.22f);
     f G_=2.1f;i32 X=(i32)floorf(rx/G_),Y=(i32)floorf(ry/G_),Z=(i32)floorf(rz/G_);if(h1(X,Y,Z+700)>.982f){f px=(X+.5f)*G_-rx,py=(Y+.5f)*G_-ry;mixc(c,.30f*z,.16f*z,.12f*z,(1-ss(.20f,.45f,sqrtf(px*px+py*py)))*.35f);}}
-  if(LTHR||m==36||m==30){f n1=fb(rx*.05f+3,ry*.05f,rz*.05f+rnd);mixc(c,c[0]*.66f,c[1]*.64f,c[2]*.62f,ss(.57f,.63f,n1)*(m==36?.20f:m==30?.25f:m==39?.16f:.32f));}
+  if(LTHR||m==36||m==30){f n1=fb(rx*.05f+3,ry*.05f,rz*.05f+rnd);mixc(c,c[0]*.66f,c[1]*.64f,c[2]*.62f,ss(.57f,.63f,n1)*(m==36?.20f:m==30?.25f:m==39?.16f:.20f));}
   if(m==35||m==37){f n1=fb(rx*.04f+3,ry*.04f,rz*.04f+rnd);mixc(c,c[0]*.74f,c[1]*.70f,c[2]*.64f,ss(.57f,.63f,n1)*(m==37?.20f:.24f));}
   if(LTHR){ // rubbed: the brown comes through on edges and high places (wr)
-    f k=ss(.68f,.73f,fb(rx*.085f+rnd*5,ry*.085f,rz*.085f)+wr*.34f);f z=cl(.34f+tn*.95f,.28f,1.25f);mixc(c,(m==39?.60f:.44f)*z,(m==39?.45f:.335f)*z,(m==39?.31f:.25f)*z,k*(m==39?.30f:.50f));}
+    f k=ss(.68f,.73f,fb(rx*.085f+rnd*5,ry*.085f,rz*.085f)+wr*.34f);f z=cl(.34f+tn*.95f,.28f,1.25f);mixc(c,(m==39?.60f:.44f)*z,(m==39?.45f:.335f)*z,(m==39?.31f:.25f)*z,k*.32f);}
   if(m==4){mixc(c,.42f,.38f,.31f,ss(.57f,.63f,fb(rx*.03f,ry*.02f,rz*.03f+4))*.35f);}
   if(m==9){ // ice: clear, the iron in it, white cracks
     f fr=mx(N[2],0);mixc(c,.30f,.22f,.20f,ss(.72f,.9f,fr+(nz)*.35f)*.55f*cl(wr*2,0,1));f g=fabsf(vn(rx*.075f,ry*.075f,rz*.075f+rnd*50)-.5f);mixc(c,.93f,.97f,1.f,(1-ss(.008f,.02f,g))*.75f*cl(wr*2,0,1));}

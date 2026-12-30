@@ -1,0 +1,563 @@
+"""The people kit: heads with a skull under them, hair and beards, bare and gloved hands, cloth that hangs, boots. Units and axes as in parts.py.
+Skin is material 26 (tan), 27 (fair), 28 (brown); its vertex number `wr` is blood under it (+: nose, cheeks, ears, knuckles) or stubble (-)."""
+import numpy as np
+from parts import *
+TAN,FAIR,BROWN,DLEATH,BWOOL,HBLACK,HBROWN,HGREY,EYEW,WOOL,VELVET,WHITE,LIP,BOOTL=range(26,40)
+def _lin(x,a,b): return np.clip((x-a)/(b-a),0,1)
+# ====================================================================================================================== head
+FACE0=dict(fem=0.,age=.35,jaw=1.,chin=1.,brow=1.,nose=1.,nose_w=1.,hump=.35,cheek=1.,hollow=.5,lips=1.,open=1.,frown=.25,mouth=0.,neck=1.,crook=0.)
+class Head:
+    """a head. C: the point between the eyes' level and the ears; yaw as fwd(); pitch + looks up; roll + leans to his right.
+    Local axes: x out of the face, y up, z to his right (toward us when he faces right). About 100 high at sc=1, chin -50, crown +50, eyes at y -1.
+    face numbers, see FACE0: fem age jaw chin brow nose nose_w hump cheek hollow lips open(eyes) frown mouth(+ up) neck crook(broken nose)"""
+    def __init__(s,G,C,yaw=20.,pitch=0.,roll=0.,sc=.95,bone='head',skin=TAN,**face):
+        s.G,s.C,s.sc,s.bone,s.skin=G,np.asarray(C,float),sc,bone,skin;s.f=dict(FACE0,**face);f=fwd(yaw);r=rgt(yaw);p=np.radians(pitch);u=UP
+        f,u=f*np.cos(p)+u*np.sin(p),u*np.cos(p)-f*np.sin(p);q=np.radians(roll);r,u=r*np.cos(q)-u*np.sin(q),u*np.cos(q)+r*np.sin(q);s.F,s.U,s.R=f,u,r;s.A=np.stack([f,u,r]);s._w={}
+    def P(s,x,y,z): x,y,z=np.broadcast_arrays(*(np.asarray(q,float) for q in (x,y,z)));return s.C+(x[...,None]*s.F+y[...,None]*s.U+z[...,None]*s.R)*s.sc
+    def loc(s,p): return (np.asarray(p,float)-s.C)@s.A.T/s.sc
+    # ---- the solid, local units
+    def skull(s,p):
+        """the bald head without its features: what hair, caps and hoods lie on"""
+        f=s.f;q=np.stack([p[...,0],p[...,1],np.sqrt(p[...,2]**2+1.)],-1);E=lambda c,r:sd_ell(q,c,np.eye(3),r);fe=f['fem']
+        d=E((-7,15,0),(40,35,33.5-1.5*fe));d=smin(d,E((12,14,0),(29,31,29.5-fe)),8);d=smin(d,E((-20,2,0),(26,26,28)),10)
+        d=smin(d,E((16,-14,0),(22,28,24.5-2.*fe)),9);return d
+    def base(s,p):
+        f=s.f;fe=f['fem'];jw=f['jaw']*(1-.17*fe);q=np.stack([p[...,0],p[...,1],np.sqrt(p[...,2]**2+1.)],-1);E=lambda c,r:sd_ell(q,c,np.eye(3),r);K=lambda a,b,ra,rb=None:sd_cap(q,a,b,ra,rb)
+        d=s.skull(p)
+        d=smin(d,K((-2,-21,24.5*jw),(25,-42,10.5*jw),7.8,7.),9);d=smin(d,K((-3,-10,26*jw),(-2,-21,24.5*jw),7.,7.8),8)                                  # jaw
+        d=smin(d,E((27,-34,0),(12.5,12,14*jw)),7);d=smin(d,E((31.5+2*f['chin'],-43.5,0),(8.-1.2*fe,7.*f['chin'],(11.5-3.5*fe)*jw)),5)      # muzzle, chin
+        d=smin(d,E((21,-11.5,20.5),(12.,6.4,8.8*f['cheek'])),7)                                 # cheekbone
+        d=smin(d,K((12,-10,27.),(-4,-8,29.),3.,2.5),9)                                               # its arch to the ear
+        d=-smin(-d,E((25,-27,29.5),(12,11,(5.2+3*f['hollow'])*(1-.55*fe)+.01)),6)                                # hollow under it
+        d=-smin(-d,E((20,14,36),(13,12,6.)),7)                                                   # temple
+        b=f['brow']*(1-.6*fe);d=smin(d,K((37.5,5.4,4),(28.5,7.4,22),3.6+1.9*b,3.4+1.1*b),4.5)       # brow ridge
+        for z in (1,): d=-smin(-d,E((40.,-2.2,14.4),(11.,6.8,9.2)),3.6)                              # socket
+        return d
+    def face(s,p,fine=True):
+        f=s.f;fe=f['fem'];nl=f['nose'];z0=p[...,2]-f['crook']*np.exp(-((p[...,1]+8)/7)**2);p=np.stack([p[...,0],p[...,1],z0],-1);d=s.base(p);q=np.stack([p[...,0],p[...,1],np.sqrt(z0**2+.35)],-1);E=lambda c,r:sd_ell(q,c,np.eye(3),r);K=lambda a,b,ra,rb=None:sd_cap(q,a,b,ra,rb);nw=f['nose_w']*(1-.18*fe)
+        # nose: bridge, tip, wings, nostrils
+        tx=46.5+4.5*nl-1.5*fe;ty=-16.8-7*(nl-1);d=smin(d,K((36.5,3,0),(41.+.8*f['hump'],-6,0),3.4*nw,3.7*nw),4);n=K((40.5+1.6*f['hump'],-5,0),(tx-3,ty+1,0),3.5*nw,4.3*nw);n=smin(n,E((tx-3.4,ty,0),(4.9,4.2,4.6*nw)),3)
+        n=smin(n,E((tx-9.5,ty-1.8,5.6*nw),(5.,3.7,3.2*nw)),2.2);n=smin(n,K((38,ty-3,0),(tx-6,ty-3,0),4.5*nw,3.4*nw),3);d=smin(d,n,2.6);d=-smin(-d,E((tx-7.2,ty-5.6,3.6*nw),(3.4,2.6,1.7*nw)),.9)
+        d=-smin(-d,K((tx-13.5,ty+1.,9.2*nw),(tx-10,ty-4.2,9.1*nw),1.1,1.0),1.6)
+        # the fold from the nose's wing to the mouth, deeper with years; a pouch beside the mouth
+        a=f['age'];d=-smin(-d,K((36,-19.5,13.),(33.5,-31.5,17.5),.35+1.55*a,.25+1.25*a),2.2)
+        # lips
+        m=f['mouth'];L=f['lips']*(1+.25*fe);my=-29.;d=smin(d,K((39.6,my+2.5,0),(38.4,my+2.9,3.4),2.5*L,2.4*L),2.);d=smin(d,K((38.6,my+2.7,3.),(32.5,my+.8+2.5*m,12.),2.4*L,.9*L),2.);d=smin(d,K((39.4,my-3.,0),(33.5,my-1.5+2*m,10.5),2.9*L,1.2*L),2.2)
+        d=-smin(-d,K((43.4,my-.1,0),(40.6,my+.2,5.5),.55,.55),.7);d=-smin(-d,K((40.6,my+.2,5.5),(33.6,my+.2+3*m,13.2),.6,.75),.7);d=-smin(-d,K((41.6,-23.2,0),(42.5,-25.,0),.9,1.2),1.6);d=-smin(-d,E((41.,my-8.5,0),(3.6,2.4,8)),2.5)
+        # eyes: lids over a ball, cut open
+        ey=s.eye(1);c=V(ey[0],ey[1],ey[2]);r=s.er;d=smin(d,E(c-V(.6,0,0),(r+1.35,r+1.1,r+2.6)),2.4)
+        if a>0: d=-smin(-d,K((36.5,-9.6,8.6),(30.5,-9.0,21.),.35+.8*a,.3+.5*a),1.8)                      # bag under it
+        S=q[...,2]-c[2];y=q[...,1]-c[1];t=np.clip(1-(S/6.9)**2,0,1);up=(3.1*f['open'])*t**.62+.10*S;lo=-2.2*(.55+.45*f['open'])*t**.8+.10*S
+        cr=np.abs(y-(up+2.1+.4*f['open']))-.32;d=-smin(-d,np.maximum(np.maximum(cr,np.abs(S)-7.4),(c[0]+2-q[...,0])),.9)
+        cut=np.maximum(np.maximum(lo-y,y-up),np.maximum(np.abs(S)-6.8,c[0]+.5-q[...,0]));d=np.maximum(d,-cut)
+        # a frown between the brows, lines on the forehead and at the eyes' corners
+        fr=f['frown'];d=-smin(-d,K((41.5,2.,3.6),(38.8,11,4.6),.25+1.1*fr,.2+.5*fr),1.6)
+        return d
+    er=6.7
+    def eye(s,side): return np.array([29.4,-1.6,14.2*side])
+    def necked(s,base,r=22.):
+        """local distance of the neck from under the skull to `base` (world: behind the pit between the collarbones)"""
+        b=s.loc(base);r=r*s.f['neck'];top=V(-13,-12,0);fe=s.f['fem']
+        def fn(p):
+            q=np.stack([p[...,0],p[...,1],np.sqrt(p[...,2]**2+.5)],-1);d=sd_cap(q,top,b,r*.96,r*1.10);d=smin(d,sd_cap(q,V(-7,-15,26),b+V(13,-1,4),4.6,3.8),4);d=smin(d,sd_cap(q,V(-26,-4,9),b+V(-14,-4,16),9.,12.),8)   # the cord to the collarbone, the nape's muscle
+            c=lerp(V(8,-30,0),b+V(12,0,0),.45);return smin(d,sd_ell(q,V(c[0]+r*.22-14*fe,c[1],0),np.eye(3),(3.6-2*fe,6,4)),5)
+        return fn,b
+    def meshed(s,h=1.15,cut=None,name='face',neck=None,r=22.,**k):
+        """the face as one skin; blood and stubble as vertex numbers. beard: how far a shaved beard shows (0..1)"""
+        G=s.G;beard=k.pop('beard',0.);lo=V(-50,-54,-36);hi=V(58,53,36);fc=s.face
+        if neck is not None: nf_,b_=s.necked(neck,r);fc=lambda p:smin(s.face(p),nf_(p),3.);lo=np.minimum(lo,b_-V(30,0,36));hi=np.maximum(hi,b_+V(10,0,10))
+        fn=fc if cut is None else (lambda p:np.maximum(fc(p),cut(p)));Vv,F,N=mesh_sdf(fn,lo,hi,h);x,y,z=Vv.T;az=np.abs(z)
+        w=.42*np.exp(-((x-48)/7)**2-((y+17)/6)**2-(z/8)**2)+.24*np.exp(-((x-27)/12)**2-((y+13)/8)**2-((az-21)/9)**2)+.55*np.exp(-((x-38)/7)**2-((y+29)/3.6)**2-(z/10.5)**4)+.10*np.exp(-((y-16)/9)**2)*(x>15)
+        w+=.30*np.exp(-((x-34)/6)**2-((y+1.6)/4.6)**2-((az-14)/8)**2)
+        if beard: w=w-beard*s.beard_mask(Vv)*1.
+        tb=-.05*np.exp(-((x-36)/7)**2-((y+1)/7)**2-((az-14)/9)**2)*(1+.6*s.f['age'])
+        uv=np.stack([np.arctan2(z,x+4)*36,y],1)*s.sc;G.add(s.C+(Vv*s.sc)@s.A,F,s.skin,s.bone,N=N@s.A,uv=uv,name=name,wr=w,tb=tb+k.pop('tb',0.),lw=k.pop('lw',.95),tint=.03,rnd=.5,**k)
+    def stroke(s,P,w=.8,k=-.35,mat=LIP,n=16,off=.34,fn=None,**kw):
+        """a pen line in the skin (a wrinkle, the mouth's slit, a scar's edge): local points, laid on the face, swelling and thinning"""
+        if w<.2: return
+        Q=s.out(spline(np.asarray(P,float),n),off,fn or s.face);u=np.linspace(0,1,n);s.G.tube(s.C+(Q*s.sc)@s.A,(np.sin(u*np.pi)**.6*w+.12)*s.sc,mat,s.bone,rb=.45*s.sc,up=nrm(Q-V(-2,2,0))@s.A,m=6,lw=0,name=kw.pop('name','line'),tint=0,tb=k,**kw)
+    def lines(s,brow=1.,eyes=1.,fold=1.,mouth=1.):
+        """the drawn lines of a face, by its age; the slit of the mouth"""
+        a=max(s.f['age']-.12,0)*1.14;m=s.f['mouth'];g=s.f['frown']
+        for z in (1,-1):
+            s.stroke([(41.5,-29.1,0),(39.5,-28.8,z*5.),(35.6,-29.+1.6*m,z*10.2),(32.6,-29.4+3.2*m,z*13.6)],1.05*mouth,-.42)
+            if fold*a>.05: s.stroke([(38.5,-17.5,z*9.6),(36,-22,z*13.4),(33.5,-28.5,z*16.4),(31,-34,z*17.4)],.35+.9*a*fold,-.16)
+            if eyes*a>.05:
+                s.stroke([(37.5,-6.2,z*7.6),(36,-8.4,z*12),(33,-8.6,z*17.5)],.3+.6*a*eyes,-.12)
+                for d in (-1,0,1): s.stroke([(27.5,-1.2+d*1.4,z*22.8),(24.5,-1.4+d*2.8,z*25.6),(21,-1.6+d*4.2,z*27.6)],.10+.6*a*eyes,-.10)
+            if g>.25: s.stroke([(41,3.,z*3.4),(41,7.5,z*3.6),(39.5,12,z*4.8)],.2+1.*g,-.18)
+        if brow*a>.05:
+            for y,l,dy in ((15.5,16,1.2),(21,18,.6),(26.5,13,-.4)): s.stroke([(40,y-1.4,-l),(42,y+dy,-l*.5),(43,y-dy*.8,0),(42,y+dy,l*.55),(40,y-1.8,l)],.12+.6*a*brow,-.06,n=26)
+    def brows(s,mat=HBLACK,w=1.,lift=0.,frown=None,n=13,seed=4,gap=0):
+        """eyebrows of short locks. lift: raised (+); frown: how far their inner ends are drawn down"""
+        r=np.random.default_rng(seed);g=s.f['frown'] if frown is None else frown
+        for z in (1,-1):
+            for i in range(n):
+                u=i/(n-1);Z=4.6+20.*u;y=6.4+lift+4.6*np.sin(min(u*1.35,1)*np.pi*.62)-3.2*g*(1-u)**1.5-3.8*u**3+r.normal()*.35;l=(4.+3.2*np.sin(u*np.pi)+r.random()*1.4);d=nrm(V(0,.95-1.25*u,.45+.9*u));o=V(48-8*u,y-1.2,z*Z);P=np.array([o,o+d*V(1,1,z)*l*.5,o+d*V(1,1,z)*l]);P=s.out(spline(P,7),np.linspace(.2,1.0,7))
+                s.lock(P,[.75*w,1.25*w,.95*w,.15],[.7,1.0,.8,.2],mat,m=6,lw=.25,grp=930,name='brow',tint=.10)
+    def beard_mask(s,p,cheek=0.,soft=2.5,gap=1.):
+        """1 where a beard grows: along the jaw from the ear, up to the mouth's corners, over the lip"""
+        x,y,z=p[...,0],p[...,1],np.abs(p[...,2]);line=np.interp(x,[-2,5,9,14,22,31,38,60],[8,2,-12,-19,-23.5,-23.,-20.5,-20.5])+cheek;m=ss(soft,-soft,y-line)*ss(-6,1,x)
+        lip=np.exp(-(((x-39)/6)**4+((y+29.+1.4*(gap-1)*2)/(4.2*gap))**4+(z/(12.5+1.5*(gap-1)))**4));soul=np.exp(-((z/9)**4+((y+37)/3.)**4))*0;nose=ss(43,47,x)*ss(-22,-19,y);return np.clip(m-lip-nose-soul,0,1)
+    def eyes(s,look=(0.,0.),iris=HBROWN,itb=0.,glint=True,lash=True):
+        """look: degrees to his right, up"""
+        G=s.G;r=s.er
+        for sd in (1,-1):
+            c=s.eye(sd);G.ball(s.P(*c),r*s.sc*.985,EYEW,s.bone,ax=s.A,nu=30,nv=22,lw=0,name='eye',tint=0,tb=.04);a,b=np.radians(look[0]),np.radians(look[1]);d=V(np.cos(a)*np.cos(b),np.sin(b),np.sin(a)*np.cos(b));g=nrm(d@s.A);u=perp(s.U,g);ax=np.stack([np.cross(u,g),u,g]);o=s.P(*c)
+            G.ball(o+g*(r*s.sc*.90),(3.05*s.sc,3.05*s.sc,1.2*s.sc),iris,s.bone,ax=ax,nu=26,nv=12,lw=.25,name='iris',tint=0,tb=itb);G.ball(o+g*(r*s.sc*1.03),(1.65*s.sc,1.65*s.sc,.7*s.sc),BLACK,s.bone,ax=ax,nu=18,nv=8,lw=0,name='pupil',tint=0,tb=-.6)
+            if glint: G.ball(o+g*(r*s.sc*1.13)+ax[1]*1.1*s.sc-s.R*1.2*s.sc,.62*s.sc,WHITE,s.bone,nu=8,nv=6,lw=0,name='glint',tint=0,tb=.9)
+            if lash:
+                S=np.linspace(-6.9,7.2,18);t=np.clip(1-(S/7.2)**2,0,1);y=3.1*s.f['open']*t**.62+.10*S+.35;x=np.sqrt(np.maximum((r+1.1)**2-S**2*.62-y**2,1.));Q=s.P(c[0]+x-.1,c[1]+y,sd*(14.2+S));G.tube(Q,np.interp(np.linspace(0,1,18),[0,.25,.7,1],[.25,.62,.78,.25])*s.sc,HBLACK,s.bone,m=6,lw=.2,name='lash',tint=0,tb=-.3)
+    def ears(s,ring=0,tb=0.):
+        """ring: 1 a ring in his right ear, -1 left"""
+        G=s.G
+        for sd in (1,-1):
+            a=np.radians(24);n=V(np.sin(a)*-.0+.30,.06,1.);n=nrm(n);b=nrm(V(-1,.22,.30)-n*(V(-1,.22,.30)@n));u=np.cross(n,b);u=u if u[1]>0 else -u;O=V(-6.5,-6.,31.);A=np.stack([b,u,n])
+            t=lambda x,y,z=0.:O+b*x+u*y+n*z;hx=spline(np.array([t(-3.2,1.5,2.2),t(-1.8,7,3.4),t(2.8,11.6,3.8),t(8.2,9.2,4.),t(9.8,3.2,3.8),t(7.6,-4.,3.2),t(3.2,-9.6,2.6)]),14);ah=spline(np.array([t(3.6,7.2,2.6),t(5.8,2.,3.2),t(3.8,-4.4,3.),t(.4,-6.6,2.6)]),8)
+            def fn(p):
+                q=np.stack([p[:,0],p[:,1],p[:,2]*sd],1);d=sd_ell(q,t(3.,1.,-.4),A,(7.6,11.2,2.2))
+                for P,r0,r1,k in ((hx,1.7,2.0,1.),(ah,1.3,1.4,1.2)):
+                    d=smin(d,np.min([sd_cap(q,P[i],P[i+1],r0+(r1-r0)*i/len(P)) for i in range(len(P)-1)],0),k)
+                d=smin(d,sd_ell(q,t(-.2,-10.2,1.6),A,(3.9,4.2,2.3)),2.);d=smin(d,sd_cap(q,t(-4.,-.5,1.5),t(-3.6,-3.6,1.8),1.9,1.6),1.5);d=-smin(-d,sd_ell(q,t(.6,-1.2,3.4),A,(3.3,4.4,3.)),1.);return smin(d,sd_cap(q,t(-4,3,-2),t(-4,-6,-3),3.,2.6),2.5)
+            m=O*V(1,1,sd);Vv,F,N=mesh_sdf(fn,m-V(16,18,10),m+V(14,18,10),.75);w=.38+0*Vv[:,0];G.add(s.C+(Vv*s.sc)@s.A,F,s.skin,s.bone,N=N@s.A,name='ear',wr=w,lw=.8,tint=.03,rnd=.5,tb=tb-.02);
+            if ring==sd: G.ring(s.P(*(t(-.4,-15.,2.2)*V(1,1,sd))),s.F*.35+s.R*.2,3.6*s.sc,3.6*s.sc,.85*s.sc,BRASS,s.bone,n=26,m=7,lw=.6,name='earring',tb=.1)
+    def neck(s,base,r=22.,bone='head',bone2='torso',beard=0.,tb=-.06):
+        """from under the jaw to `base` (world: the pit between the collarbones, a little behind); r its half width in local units"""
+        G=s.G;b=s.loc(base);r=r*s.f['neck'];top=V(-9,-20,0);fe=s.f['fem'];d_=nrm(b-top)
+        def fn(p):
+            q=np.stack([p[:,0],p[:,1],np.sqrt(p[:,2]**2+.5)],1);d=sd_cap(q,top,b,r*.93,r*1.12);d=smin(d,sd_cap(q,V(-6,-16,27),b+V(12,-2,4),5.,4.),4)      # the cord from ear to collarbone
+            c=lerp(top,b,.56);d=smin(d,sd_ell(q,V(c[0]+r*.86,c[1],0),np.eye(3),(4.5*(1-.8*fe),6,4.5)),4);return np.minimum(d,1e9)
+        lo=np.minimum(top,b)-V(34,14,36);hi=np.maximum(top,b)+V(36,6,36);hi[1]=-14;Vv,F,N=mesh_sdf(lambda p:np.maximum(fn(p),p[:,1]+16),lo,hi,1.7);w=ss(-22,-50,Vv[:,1]);bb=bone if bone==bone2 else {bone:1-w,bone2:w};wr=.12-(beard*ss(-52,-40,Vv[:,1])*ss(0,10,Vv[:,0]) if beard else 0)
+        G.add(s.C+(Vv*s.sc)@s.A,F,s.skin,bb,N=N@s.A,uv=np.stack([np.arctan2(Vv[:,2],Vv[:,0]+4)*24,Vv[:,1]],1)*s.sc,name='neck',wr=wr,tb=tb,lw=1.,tint=.03,rnd=.5)
+    # ---- hair. Every lock is a flat tapered body that follows the skull
+    def out(s,p,off,fn=None,c=None):
+        """points of space moved along the ray from inside the head until they stand `off` over the solid (local)"""
+        fn=fn or s.base;c=V(-2,2,0) if c is None else c;d=nrm(p-c);a=np.full(len(p),5.);b=np.full(len(p),95.);off=np.broadcast_to(off,(len(p),))
+        for _ in range(24): m=(a+b)/2;ins=fn(c+d*m[:,None])<off;a=np.where(ins,m,a);b=np.where(ins,b,m)
+        return c+d*((a+b)/2)[:,None]
+    def lock(s,P,w,t,mat,n=None,m=9,bone=None,tb=0.,lw=.6,grp=0,tint=.16,exp=2.4,c=None,**k):
+        """P local path; w half width, t half thickness (arrays along it)"""
+        P=np.asarray(P,float);o=nrm(P-(V(-2,2,0) if c is None else c));u=np.linspace(0,1,len(P));w=np.interp(u,np.linspace(0,1,len(np.atleast_1d(w))),np.atleast_1d(w));t=np.interp(u,np.linspace(0,1,len(np.atleast_1d(t))),np.atleast_1d(t));s.G.tube(s.C+(P*s.sc)@s.A,w*s.sc,mat,bone or s.bone,rb=t*s.sc,up=o@s.A,m=m,exp=exp,name=k.pop('name','lock'),lw=lw,tb=tb,grp=grp,tint=tint,**k)
+    def comb(s,starts,end,off,w,t,mat,n=22,bow=0.,tuck=.0,grp=910,seed=1,wob=.8,fn=None,tb=0.,end_w=.5,**k):
+        """locks combed from many starts to one place (a queue's tie, a parting's end). starts (n,3) local; end (3,) or (n,3)"""
+        r=np.random.default_rng(seed);starts=np.asarray(starts,float);end=np.broadcast_to(np.asarray(end,float),starts.shape);u=np.linspace(0,1,n)
+        for i,(a,b) in enumerate(zip(starts,end)):
+            q=lerp(a,b,u[:,None]);ph=r.random()*6;q=q+V(0,1,0)*np.sin(u*np.pi)[:,None]*bow;q=q+np.cross(nrm(b-a),nrm(lerp(a,b,.5)))*(np.sin(u*5+ph)*wob*np.sin(u*np.pi))[:,None];o=np.interp(u,[0,.10,.85,1],[-.6,off,off,off*tuck+(1-tuck)*off])+r.random()*.9
+            s.lock(s.out(q,o,fn),np.array([.35,.9,1.,1.,.9,end_w])*w*(.8+.4*r.random()),np.array([.4,1,1,1,.9,.7])*t,mat,grp=grp,tb=tb+r.normal()*.05,**k)
+    def cap(s,mat,edge,off=1.6,h=1.7,name='scalp',tb=-.08,fn=None,to=None,**k):
+        """hair as a close body over the skull where edge(p)<0 (local signed distance of the region); strands run toward `to` (local)"""
+        fn=fn or s.base;f=lambda p:np.maximum(np.maximum(fn(p)-(off(p) if callable(off) else off),-(fn(p)+3.)),edge(p));Vv,F,N=mesh_sdf(f,V(-56,-56,-44),V(56,62,44),h);to=V(-38,-14,0) if to is None else np.asarray(to,float);d=Vv-to;ax=nrm(V(0,2,0)-to);a=np.arctan2(d@V(0,0,1),d@np.cross(ax,V(0,0,1)));s.G.add(s.C+(Vv*s.sc)@s.A,F,mat,s.bone,N=N@s.A,uv=np.stack([a*30,np.linalg.norm(d,axis=1)],1),name=name,tb=tb,lw=k.pop('lw',.9),**k)
+    # ---- ready growths
+    def hair_edge(s,p,line=None,peak=2.5):
+        """<0 where hair grows on a head: over the brow, back at the temples, round the ear, down the nape"""
+        x,y,z=p[...,0],p[...,1],np.abs(p[...,2]);L=np.interp(x,[-60,-33,-18,-13,-9,3,6,12.5,14.5,19,27,36,60],[-26,-24,-15,-4,8,9,-5,-6,13,23,29,27,27]) if line is None else np.interp(x,*line);return (L-peak*np.exp(-(z/6)**2)*ss(20,34,x)-y)*.8
+    def slick(s,mat,tie,off=1.8,n=34,w=3.4,seed=3,line=None,rows=3,tb=0.,**k):
+        """hair combed hard back from the hairline to a tie at the nape (local)"""
+        s.cap(mat,lambda p:s.hair_edge(p,line),off=lambda p:.4+off*ss(0,-9,s.hair_edge(p,line)),to=tie,tb=tb-.10)
+        L=([-26,-24,-15,-4,8,9,-5,-6,13,23,29,27,27]);r=np.random.default_rng(seed);S=[]
+        for i in range(n):   # along the hairline from ear over the brow to ear; then again from higher up
+            a=(i+.5)/n*2-1;t=abs(a);sg=np.sign(a);S.append(V(*[np.interp(t,[0,.25,.45,.6,.72,.85,1],q) for q in ([39,35,26,17,11,7,-10],[26,29,27,17,2,-4,9])],sg*np.interp(t,[0,.25,.45,.6,.72,.85,1],[0,12,22,26,28,29,32])))
+        for q in range(1,rows): S+= [lerp(p,V(-8,52,0)*V(1,1,0)+V(0,0,p[2]*.55),.33*q)+r.normal(size=3)*1.5 for p in S[:n][::2] if p[1]>5]
+        S+=[V(-14,-8,z*31) for z in (1,-1)]+[V(-22,-20,z*25) for z in (1,-1)]+[V(-30,-24,z*14) for z in (1,-1)]
+        s.comb(S,tie,off,w,1.15,mat,seed=seed,tb=tb,lw=.5,**k)
+    def beard(s,mat,length=9.,point=7.,cheek=0.,thick=3.2,n=150,seed=5,grey=None,full=1.,tb=0.,lipgap=1.):
+        """a beard: length of its locks on the jaw, how much longer the chin's are (point). grey: a second stuff for some locks at the chin"""
+        fn=s.face;mk=lambda p:s.beard_mask(p,cheek,gap=lipgap);r=np.random.default_rng(seed)
+        f=lambda p:(lambda m,d:np.maximum(np.maximum(d-.55*thick*m**.6-(.9*point*np.exp(-((p[...,0]-34)/9)**2-(p[...,2]/9)**2-((p[...,1]+47)/7)**2)*full),-(d+3)),(.12-m)*6))(mk(p),fn(p));Vv,F,N=mesh_sdf(f,V(-8,-66,-37),V(54,8,37),1.25)
+        s.G.add(s.C+(Vv*s.sc)@s.A,F,mat,s.bone,N=N@s.A,uv=np.stack([np.arctan2(Vv[:,2],Vv[:,0]-12)*22,Vv[:,1]+.4*Vv[:,0]],1),name='beard',tb=tb-.12,lw=.8)
+        A=[]
+        for i in range(n):
+            u=r.random();v=r.random()**.8;th=(u*2-1)*1.75;c=V(9+22*np.cos(th)**1. if np.cos(th)>0 else 9+16*np.cos(th),-20-26*v,np.sin(th)*27);A.append((c,abs(th),v))
+        A.sort(key=lambda q:q[0][1])
+        for c,t,v in A:
+            q=s.out(c[None],0.,fn,V(8,-22,0))[0]
+            if mk(q[None])[0]<.35: continue
+            ch=np.exp(-(t/.55)**2);l=(length*(.95+.45*v)+point*ch*v)*(.75+.5*r.random());d=nrm(V(.55-.45*ch,-1.,-.10*np.sign(q[2])*(1-ch))+r.normal(size=3)*.10);P=np.array([q,q+d*l*.35,q+d*l*.7,q+d*l]);P=spline(P,9);o=np.interp(np.linspace(0,1,9),[0,.3,1],[.25,.85,1.15])*thick*(.9+.35*r.random())
+            base=s.out(P[:5],o[:5],fn,V(8,-22,0));P=np.vstack([base,base[-1]+(P[5:]-P[4])+0*P[5:]]);m=grey if grey is not None and v>.42 and .2<t<.62 and r.random()<.6 else mat
+            g_=m is grey;s.lock(P,np.array([.6,1.3,1.35,.9,.12])*(.6 if g_ else 1.),[.7,1.2,1.1,.8,.2],m,m=6,lw=.24,grp=920,name='beard lock',tb=tb+r.normal()*.08-(.30 if g_ else 0),c=V(8,-22,0),tint=.14)
+    def moustache(s,mat,w=15.,curl=2.,thick=1.8,n=8,seed=6,tb=.10):
+        """two wings from under the nose; w how far out, curl how far their tips turn up"""
+        r=np.random.default_rng(seed)
+        for z in (1,-1):
+            for i in range(n):
+                v=i/(n-1);a=V(43.5,-22.2-2.4*v,z*(1.+1.2*v));b=V(41,-24.6-3.*v,z*6.);c=V(36.,-28.6-2.2*v,z*(w*.78));e=V(32.5,-29.+curl*(1.6-.6*v)-1.2*v,z*(w+2.+curl*.7-2*v))
+                P=spline(np.array([a,b,c,e]),12);o=np.interp(np.linspace(0,1,12),[0,.4,.75,1],[.8,thick*1.3,thick*1.5,thick*2.2]);Q=s.out(P,o,s.face,V(10,-24,0));Q[-3:]+=V(.0,.0,z*.5);s.lock(Q,[.7,1.9,1.7,1.0,.15],[.7,1.5,1.4,.8,.2],mat,m=7,lw=.42,grp=940+(z>0),name='moustache',tb=tb+r.normal()*.06,c=V(10,-24,0),tint=.12)
+    def coif(s,mat=LINEN,ties=True,off=2.6,tb=0.):
+        """a linen cap that covers the hair and the ears and ties under the chin"""
+        ed=lambda p:(lambda x,y,z:(np.interp(y,[-40,-26,-14,2,14,26,34,60],[-6,2,9,13,20,27,60,80])-x+1.2*np.sin(y*.3))*-1.*.9)(p[...,0],p[...,1],np.abs(p[...,2]));low=lambda p:(-30+.25*np.abs(p[...,0]+10)*(p[...,0]<-10)-p[...,1])*.9
+        cr=lambda p:.9*np.exp(-(np.sin(p[...,0]*.16+np.abs(p[...,2])*.10+p[...,1]*.05)/.35)**2)
+        body=lambda p:smin(s.base(p),sd_ell(np.stack([p[...,0],p[...,1],np.abs(p[...,2])],-1),(-7,-6,31),np.eye(3),(11,14,6)),6)
+        f=lambda p:np.maximum(np.maximum(body(p)-off-cr(p),-(body(p)+1.)),np.maximum(ed(p),low(p)));Vv,F,N=mesh_sdf(f,V(-60,-40,-48),V(50,62,48),1.3);d=Vv-V(-46,-10,0);s.G.add(s.C+(Vv*s.sc)@s.A,F,mat,s.bone,N=N@s.A,uv=np.stack([np.arctan2(Vv[:,2],Vv[:,1]+10)*34,Vv[:,0]],1)*s.sc,name='coif',tb=tb,lw=1.05)
+        for z in (1,-1): # its turned rim, a seam over the crown, the strings
+            q=spline(np.array([(-2.,-29,z*30),(8.5,-14,z*31),(12.5,2,z*31),(19.5,14,z*28),(26.5,26,z*21),(35.,33.,z*11),(38.5,34.6,0)]),30);q=s.out(q,off+.9,body);s.G.tube(s.C+(q*s.sc)@s.A,1.25*s.sc,mat,s.bone,m=7,lw=.6,name='hem',tb=tb+.10)
+        q=s.out(spline(np.array([(37,34,0),(18,52,0),(-14,56,0),(-46,30,0),(-46,-8,0)]),40),off+.9,body);s.G.tube(s.C+(q*s.sc)@s.A,.8*s.sc,mat,s.bone,m=6,lw=.45,name='seam',tb=tb+.06)
+        if ties:
+            for z in (1,-1): q=spline(np.array([(0,-28,z*29),(8,-40,z*22),(14,-49,z*8),(16,-52,0)]),18);s.lock(q,1.7,.6,mat,name='string',lw=.7,tb=tb,exp=4,c=V(4,-10,0))
+            o=V(17,-53,3)
+            for d in ((8,-3,9),(-7,-5,7)): q=spline(np.array([o,o+V(*d)*.7+V(0,3,0),o+V(*d)*1.1-V(0,2,0),o+V(*d)*.35-V(0,3.5,0),o]),16);s.G.tube(s.C+(q*s.sc)@s.A,1.1*s.sc,mat,s.bone,rb=.6*s.sc,m=7,lw=.6,name='bow',tb=tb)
+            for d in ((3,-17,3),(-3,-13,4)): s.G.tube(s.C+(spline(np.array([o,o+V(d[0],d[1]*.5,d[2]),o+V(*d)]),10)*s.sc)@s.A,1.2*s.sc,mat,s.bone,rb=.6*s.sc,m=7,lw=.6,name='bow',tb=tb)
+    def sackhood(s,mat=BWOOL,off_=4.5,holes=True,tb=0.,slack=2.6):
+        """a headsman's hood: cloth close over the whole head, sewn down the middle, two holes for the eyes; the face goes under it (draw it first). Its cape is drape()d apart"""
+        nz_=lambda p:sd_cap(p,V(38,-4,0),V(45,-16,0),5.,6.)
+        def fn(p):
+            x,y,z=p[...,0],p[...,1],np.abs(p[...,2]);d=smin(s.skull(p),sd_ell(p,V(22,-24,0),np.eye(3),(20,30,24)),14);d=smin(d,nz_(p),8);d=smin(d,sd_cap(p,V(37,6,-20),V(37,6,20),5.,5.),9);d=smin(d,sd_cap(p,V(-4,-6,0),V(-14,-80,0),34,47),16);a=np.arctan2(p[...,2],x+6);lo=ss(8,-50,y);off=off_-.62*off_*np.exp(-((z-15)/13)**2-((y+1)/11)**2)*ss(10,24,x)
+            f=3.4*lo*np.sin(a*8+.6*np.sin(y*.06)+1.)+2.*lo*np.sin(a*13+y*.03);g=np.abs(np.sin(y*.11+x*.05+1.5*np.sin(a*2)))**.7;return d-off-f-slack*g*ss(4,-20,y)*.8-1.6*np.sin(x*.10+z*.18+y*.04)*ss(4,30,y)-.9*np.exp(-(p[...,2]/1.2)**2)*ss(50,30,x)
+        def full(p):
+            d=fn(p);d=np.maximum(d,-(d+2.4));
+            if holes:
+                q=p-V(0,s.eye(1)[1]+.6,0);z=np.abs(p[...,2])-16.4;h=np.maximum(np.sqrt((z/10.4)**2+((q[...,1]-.20*z)/(5.2+.5*np.sin(z*1.7)))**2)-1,(20-p[...,0])*.2)*4.;d=np.maximum(d,-h)
+            return np.maximum(d,-70-p[...,1])
+        Vv,F,N=mesh_sdf(full,V(-70,-74,-60),V(66,66,60),1.5);s.G.add(s.C+(Vv*s.sc)@s.A,F,mat,s.bone,N=N@s.A,uv=np.stack([np.arctan2(Vv[:,2],Vv[:,0]+4)*42,Vv[:,1]],1)*s.sc,name='hood',tb=tb,lw=1.15)
+        if holes: # the holes' worn rims
+            a=np.linspace(0,2*np.pi,34)
+            for z in (1,-1): q=s.out(np.stack([np.full(34,46.),s.eye(1)[1]+.6+5.5*np.sin(a)+.20*10.6*np.cos(a),z*(16.4+10.6*np.cos(a))],1),-.3,fn,V(5,-2,z*12.));s.G.tube(s.C+(q*s.sc)@s.A,1.05*s.sc,mat,s.bone,m=7,lw=.5,name='hem',tb=tb+.22,cap=False)
+        return fn
+    def cowl(s,T,mat,lining=BLACK,front=30.,deep=60.,wide=43.,high=62.,low=-58.,point=8.,seed=1,tb=0.,rim=2.2,fall=None,bone=None):
+        """an open hood round the face, its rim thick and turned, the crown falling back in folds. T: the Trunk it comes down to (None: ends at `low`). front: how far its rim stands out (local x)"""
+        r=np.random.default_rng(seed);j=r.random(4)*6
+        def fn(U,V_,o=0.):
+            a=(U*2-1)*2.62;t=V_;x=front-4*np.cos(a)+10*np.abs(np.sin(a*.5))**3-(front+deep*.93)*t**.92;w=(wide+o)*np.interp(t,[0,.15,.5,.8,1],[.93,1.,.98,.72,.10]);h=(high+o)*np.interp(t,[0,.12,.45,.8,1],[.96,1.,1.0,.80,.52]);c=np.cos(a);y=np.where(c>0,np.maximum(c,0)**.92*h,c*np.abs(low)*1.15*np.interp(t,[0,.5,1],[1.,1.05,.7]));z=np.sign(np.sin(a))*np.abs(np.sin(a))**.72*w*np.where(c<0,1.0+.10*c,1.);f=1.8*np.sin(a*5+j[0]+t*4)*t*(1-t)*4*.7+1.5*np.sin(t*15+a*2+j[1])*ss(-.2,-1,c)+2.2*np.abs(np.sin(t*9+np.abs(a)*2.4+j[2]))**.6*ss(.1,.4,t)*ss(1.,.8,t);n=1+f/np.maximum(np.hypot(w,h),8)
+            return s.C+(x[...,None]*s.F+(y*n-point*t**2*3)[...,None]*s.U+(z*n)[...,None]*s.R)*s.sc
+        out=lambda p:p-s.C-np.outer((p-s.C)@s.F,s.F)*.6-s.U*0
+        X,_=s.G.sheet(fn,110,46,rim,mat,bone or s.bone,out=out,name='cowl',uvs=(230,120),lw=1.15,tb=tb);s.G.sheet(lambda U,V_:fn(U,V_*.98+.012,-rim-1.2),80,34,1.,lining,bone or s.bone,out=lambda p:-out(p),name='cowl lining',uvs=(230,120),lw=.6,tb=tb-.12);s.G.tube(X[0],rim*.95,mat,bone or s.bone,m=9,lw=.8,name='hem',tb=tb+.07)
+        return X
+    def queue(s,mat,P,w=6.,bone='hair_queue',n=9,tie=RED,seed=8,ends=9.,tb=0.):
+        """a tail of hair along the path P (local) from its tie, with its ribbon"""
+        r=np.random.default_rng(seed);P=spline(np.asarray(P,float),26);T=nrm(np.gradient(P,axis=0));X=nrm(np.cross(T,V(0,0,1)+0*T));Z=np.cross(X,T);u=np.linspace(0,1,26);R=w*np.interp(u,[0,.08,.3,.7,1],[.55,.8,1.,.72,.22])
+        for i in range(n):
+            a=2*np.pi*i/n+.3;k=.62;q=P+(X*np.cos(a+u[:,None]*1.1)+Z*np.sin(a+u[:,None]*1.1))*(R*k)[:,None];e=q[-1]+T[-1]*ends*(.3+.8*r.random())+r.normal(size=3)*1.2;q=np.vstack([q,e]);s.lock(q,np.r_[R*.62,.15],np.r_[R*.55,.15],mat,bone=bone,m=8,lw=.55,grp=950,name='queue',tb=tb+r.normal()*.07,c=P[8]+X[8]*30)
+        if tie is not None:
+            for d in (0.,1.9,3.8): c=P[1]+T[1]*d;s.G.ring(s.P(*c),T[1]@s.A,(w*.62+1.)*s.sc,(w*.62+1.)*s.sc,1.15*s.sc,tie,bone,n=22,m=7,lw=.6,name='tie')
+            for z,l in ((1,15),(-1,11)): o=P[2]-X[2]*0+V(0,0,w*.7);q=spline(np.array([o,o+V(-2,-l*.4,3+z),o+V(-1-z*2,-l,2+z)]),10);s.G.tube(s.C+(q*s.sc)@s.A,np.array([1.,2.2,1.9])*s.sc,tie,bone,rb=.5*s.sc,up=s.R,m=8,exp=4,lw=.6,name='ribbon')
+# ====================================================================================================================== hands and bare arms
+def _chain(p,c,k=1.6,knot=1.10):
+    d=np.min([sd_cap(p,a,b,ra,rb) for (a,ra),(b,rb) in zip(c[:-1],c[1:])],0)
+    for a,r in c[1:-1]: d=smin(d,np.linalg.norm(p-a,axis=1)-r*knot,k)
+    return d
+def _handmesh(G,chains,thumb,palmfn,wr,ax,mat,bone,sc,nails,h=.8,creases=True,tb=0.,seams=True):
+    """fingers, thumb and palm each its own solid, so that the pen runs round every finger. ax rows: toward the thumb, toward the wrist, out of the back"""
+    r_,w,b=ax;bare=mat in (0,TAN,FAIR,BROWN)
+    for i,c in enumerate([None]+chains+[thumb]):
+        fn=palmfn if c is None else (lambda p,c=c:_chain(p,c));P=np.array([a for a,_ in (c or sum(chains,[])[::4]+[thumb[0],(np.asarray(wr,float),0)])]);m=(14 if c is None else 9)*sc+2;lo,hi=P.min(0)-m,P.max(0)+m
+        if c is None: lo=lo-6*sc;hi=hi+6*sc
+        Vv,F,N=mesh_sdf(fn,lo,hi,h*(1.35 if c is None else 1.));wb=.10+0*Vv[:,0]
+        if bare:
+            for a,_ in ([q[0] for q in chains] if c is None else c[1:-1]): wb+=.32*np.exp(-np.linalg.norm(Vv-a,axis=1)**2/(5*sc)**2)
+        else: wb=wb*0+.12*np.sum([np.exp(-np.linalg.norm(Vv-a,axis=1)**2/(5.5*sc)**2) for a,_ in ([q[0] for q in chains] if c is None else c)],0)
+        G.add(Vv,F,mat,bone,N=N,uv=np.stack([(Vv-wr)@r_,(Vv-wr)@w],1),name=('palm' if c is None else 'thumb' if i==5 else 'finger'),lw=.85,tint=.04,rnd=.5,wr=wb,tb=tb+(-.03 if c is None else 0.),grp=9700+G.B.bn.index(bone)%2 if c is None else 0)
+        if c is None: continue
+        L=c[-1][0]-c[-2][0];d=nrm(L);o=nrm(perp(c[-2][0]-lerp(c[-3][0],c[-1][0],.5),d));R=c[-1][1]
+        if bare and nails: G.ball(c[-1][0]+d*R*.30+o*R*.80,(R*.62,R*.80,R*.30),FAIR if mat!=BROWN else TAN,bone,ax=np.stack([np.cross(d,o),d,o]),nu=18,nv=10,name='nail',lw=.42,tint=0,tb=.02)
+        if creases: # the skin or the leather folds over every joint
+            for (a,r0),(q0,_),(q1,_) in zip(c[1:-1],c[:-2],c[2:]):
+                o=nrm(perp(a-lerp(q0,q1,.5),nrm(q1-q0)));s_=nrm(np.cross(nrm(q1-q0),o));t=nrm(q1-q0)
+                for e in (-.26,.26): u=np.linspace(-.62,.62,9);G.tube(a+t*r0*e+np.outer(np.cos(u),o)*(r0*1.15)+np.outer(np.sin(u),s_)*(r0*1.15),np.cos(u*2.2)*.38*sc+.10,LIP if bare else BLACK,bone,m=5,lw=0,name='crease',tint=0,tb=.06 if bare else 0.)
+    if not bare and seams: # three points sewn on a glove's back
+        for i in range(3):
+            a=lerp(chains[i][0][0],chains[i+1][0][0],.5);u=np.linspace(.12,.72,12);P=lerp(a,wr,u[:,None])*1.;lo=np.zeros(12);hi=np.full(12,30.)
+            for _ in range(18): m_=(lo+hi)/2;q=palmfn(P+b*m_[:,None])<0;lo=np.where(q,m_,lo);hi=np.where(q,hi,m_)
+            G.tube(P+b*(lo+.3)[:,None],np.r_[.2,np.full(10,.75),.2]*sc,mat,bone,m=6,lw=.4,name='point',tb=.10)
+FING=[(-1,.97,.95),(0,1.05,1.),(-1,1.,.97),(-3.5,.84,.86)]     # first to little finger: how far back the knuckle sits, length, thickness
+def grip(G,O,a,wr,back,bone,rh,sc=1.,mat=TAN,ob=0.,finger='round',thumb='over',nails=True,tb=0.,sp=9.4,R=5.1,**k):
+    """a hand shut on a hilt or a haft that runs through O. a: along it, toward the thumb; wr: the wrist's place; back: out of the hand's back; rh: the haft's radius.
+    ob: degrees the haft lies aslant in the palm (a sword held in line with the arm: 25..45). finger 'over': the first finger laid over a cross-guard;
+    thumb 'over' (closed on the fingers) or 'along' (laid on the haft)"""
+    O=np.asarray(O,float);wr=np.asarray(wr,float);a=nrm(a);w0=perp(wr-O,a);b=perp(perp(back,a),w0);q=rh/sc;P=lambda x,y,z:O+(a*x+w0*y+b*z)*sc;t=np.radians(ob);ct,st=np.cos(t),np.sin(t)
+    K=lambda x,y,z:P(x*ct-y*st,y*ct+x*st*.55,z)            # the palm's own frame, turned about the back
+    Q=q+R;chains=[]
+    for i,(bk,l,th) in enumerate(FING):
+        x=(1.5-i)*sp;r=R*th;kn=K(x,2.5-bk*.6,Q+2.2);x2=x*ct*.96-(1.5 if ob else 0)*st*4
+        c=[(kn,r*1.12),(P(x2+1*st*4,-(Q+.6)*l,2.2),r*1.04),(P(x2,-(Q*.72)*l,-Q*.86),r*.97),(P(x2-.6,3.2*l,-Q*1.04-.4),r*.86)]
+        if i==0 and finger=='over': c=[(kn,r*1.12),(P(x+13,-(Q+1.),3.5),r*1.04),(P(x+17,-(Q-1.),-5.5),r*.95),(P(x+13,-2,-Q-1),r*.84)]
+        chains.append([(np.asarray(e),f*sc) for e,f in c])
+    x=1.5*sp;T0=K(x-3,27,-1)
+    if thumb=='over': th=[(T0,7.6),(K(x+4.5,14,-(q+3.5)),6.4),(P(x*ct+2.5,-1,-(Q+5.8)),5.9),(P(x*ct-9,-6.5,-(Q+6.6)),5.)]
+    else: th=[(T0,7.6),(K(x+6,13,q*.4+1),6.4),(P(x*ct+17,3.,q+4.6),5.7),(P(x*ct+29,.5,q+4.4),4.8)]
+    th=[(np.asarray(e),f*sc) for e,f in th];u=nrm(wr-K(0,30,0)) if np.linalg.norm(wr-K(0,30,0))>4 else nrm(K(0,40,0)-K(0,0,0));r_=nrm(K(1,0,0)-K(0,0,0));W=wr
+    def palm(p):
+        d=None
+        for i,c in enumerate(chains):
+            e=sd_cap(p,c[0][0]-b*1.*sc,K((1.5-i)*sp*.66,30,1.5),5.4*sc,6.6*sc);d=e if d is None else smin(d,e,4.5*sc);d=smin(d,np.linalg.norm(p-c[0][0],axis=1)-5.9*sc*FING[i][2],2.*sc)
+        d=smin(d,sd_cap(p,K(-1.3*sp,8,-q*.2),K(-.9*sp,27,0),5.6*sc,7.*sc),5*sc);d=smin(d,sd_cap(p,T0,th[1][0],7.8*sc,6.2*sc),5*sc)
+        for z in (-3.6,3.6): d=smin(d,sd_cap(p,K(z*1.3,31,.8),W+r_*z*sc,7.*sc,6.8*sc),5*sc)
+        return d
+    _handmesh(G,chains,th,palm,W,np.stack([r_,nrm(W-O),b]),mat,bone,sc,nails,tb=tb,**k);return dict(P=P,K=K,palm=palm,chains=chains,thumb=th)
+def hand(G,W,m,back,side,bone,sc=1.,mat=TAN,flex=((12,18,10),)*4,spread=(8,2,-4,-11),thumb=((35,20),14,12),nails=True,tb=0.,sp=9.2,R=5.,**k):
+    """a hand by its joints. W wrist, m from the wrist to the knuckles, back out of its back, side +1 right hand, -1 left. flex: three bends (degrees) a finger, first to little;
+    spread: degrees toward the thumb; thumb: ((out to the side, toward the palm), bend, bend). Returns the finger ends and P(x toward the thumb, y toward the fingers, z out of the back)"""
+    W=np.asarray(W,float);m=nrm(m);b=perp(back,m);r=np.cross(b,m)*side;P=lambda x,y,z:W+(r*x+m*y+b*z)*sc;chains=[]
+    for i,(bk,l,th) in enumerate(FING):
+        x=(1.5-i)*sp;c=[(P(x,36+bk,2.6*np.cos((i-1.2)*.8)),R*1.12*th*sc)];s=np.radians(spread[i]);d0=nrm(m*np.cos(s)+r*np.sin(s));an=0;p=c[0][0]
+        for f,L,q in zip(flex[i],(17.5*l,11.*l,8.2*l),(1.03,.95,.82)): an+=np.radians(f);p=p+(d0*np.cos(an)-b*np.sin(an))*L*sc;c.append((p,R*q*th*sc))
+        chains.append(c)
+    (ts,tp),t1,t2=thumb;a,e=np.radians(ts),np.radians(tp);d=nrm(m*np.cos(a)*np.cos(e)+r*np.sin(a)*np.cos(e)-b*np.sin(e));p0=P(10.5,9,-3);p1=p0+d*17*sc;fl=nrm(-r*.75-b*.35+m*.35)
+    d2=nrm(d*np.cos(np.radians(t1))+perp(fl,d)*np.sin(np.radians(t1)));p2=p1+d2*13*sc;d3=nrm(d2*np.cos(np.radians(t2))+perp(fl,d2)*np.sin(np.radians(t2)));th=[(p0,7.6*sc),(p1,6.2*sc),(p2,5.7*sc),(p2+d3*10*sc,4.7*sc)]
+    def palm(p):
+        q=None
+        for i,c in enumerate(chains):
+            e=sd_cap(p,c[0][0]-b*1.*sc,P((1.5-i)*sp*.66,7,0),5.4*sc,6.6*sc);q=e if q is None else smin(q,e,4.5*sc);q=smin(q,np.linalg.norm(p-c[0][0],axis=1)-5.7*sc*FING[i][2],2*sc)
+        q=smin(q,sd_cap(p,P(-1.2*sp,28,-4),P(-.9*sp,9,-3),5.*sc,6.6*sc),5*sc);q=smin(q,sd_cap(p,p0,p1,7.8*sc,6.*sc),5*sc)
+        for z in (-3.6,3.6): q=smin(q,sd_cap(p,P(z*1.3,6,0),P(z,-5,0),7.*sc,6.8*sc),5*sc)
+        return q
+    _handmesh(G,chains,th,palm,P(0,-6,0),np.stack([r,-m,b]),mat,bone,sc,nails,tb=tb,**k);return dict(P=P,palm=palm,chains=chains,thumb=th)
+def bare_arm(G,S,E,W,sfx,out,mat=TAN,rs=(31,25,19,20,12.5),upper=True,fore=True,tb=0.,h=1.7,veins=True):
+    """a bare arm: shoulder cap, biceps over triceps, the elbow's point, a forearm fullest just below it. out: away from the body. rs: deltoid, middle of the upper arm, elbow, forearm, wrist"""
+    S,E,W=(np.asarray(q,float) for q in (S,E,W));u=nrm(E-S);f=nrm(W-E);fl=nrm(S-E)+nrm(W-E);fl=perp(out,u) if np.linalg.norm(fl)<.12 else nrm(fl);iu=perp(fl,u);jf=perp(fl,f);o=np.asarray(out,float);Lu=np.linalg.norm(E-S);Lf=np.linalg.norm(W-E);d_,m_,e_,g_,w_=rs
+    def up(p):
+        d=sd_cap(p,S+u*4,E,m_*.92,e_*.92);d=smin(d,sd_cap(p,S+perp(o,u)*3+u*2,S+u*Lu*.42+perp(o,u)*4,d_*.93,d_*.42),9);d=smin(d,sd_ell(p,S+u*Lu*.56+iu*m_*.34,np.stack([u,iu,np.cross(u,iu)]),(Lu*.30,m_*.80,m_*.80)),6);d=smin(d,sd_ell(p,S+u*Lu*.50-iu*m_*.36,np.stack([u,iu,np.cross(u,iu)]),(Lu*.36,m_*.76,m_*.84)),6);return smin(d,np.linalg.norm(p-(E-nrm(fl)*e_*.30),axis=1)-e_*.72,5)
+    def fo(p):
+        s=np.cross(f,jf);s=s if s@o>0 else -s;d=sd_cap(p,E,W,e_*.90,w_*.95);d=smin(d,sd_ell(p,E+f*Lf*.30+s*g_*.22+jf*g_*.10,np.stack([f,jf,s]),(Lf*.38,g_*.94,g_*1.0)),8);d=smin(d,sd_ell(p,E+f*Lf*.26-jf*g_*.18-s*g_*.15,np.stack([f,jf,s]),(Lf*.33,g_*.86,g_*.90)),7)
+        for z in (-3.2,3.2): d=smin(d,sd_cap(p,E+f*Lf*.62+s*z,W+s*z*1.1+f*2,w_*.98,w_*.90),5)
+        return smin(d,np.linalg.norm(p-(E-nrm(fl)*e_*.36),axis=1)-e_*.62,5)
+    for go,fn,a,b,bone in ((upper,up,S,E,'upperarm_'+sfx),(fore,fo,E,W,'forearm_'+sfx)):
+        if not go: continue
+        m=max(rs)+12;Vv,F,N=mesh_sdf(fn,np.minimum(a,b)-m,np.maximum(a,b)+m,h);G.add(Vv,F,mat,bone,N=N,uv=np.stack([(Vv-a)@np.cross(nrm(b-a),iu),(Vv-a)@nrm(b-a)],1),name='arm',lw=1.05,tint=.04,rnd=.5,grp=9700+G.B.bn.index('hand_'+sfx)%2,wr=.10+.30*np.exp(-(np.linalg.norm(Vv-(E-nrm(fl)*e_*.8),axis=1)/11)**2),tb=tb)
+    if veins and fore:
+        def lay(P): # onto the forearm
+            c=E+np.outer((P-E)@f,f);d=nrm(P-c);lo=np.zeros(len(P));hi=np.full(len(P),45.)
+            for _ in range(16): q=(lo+hi)/2;i=fo(c+d*q[:,None])<0;lo=np.where(i,q,lo);hi=np.where(i,hi,q)
+            return c+d*(lo+.45)[:,None]
+        s=np.cross(f,jf);s=s if s@o>0 else -s
+        for z0,z1,t0,t1 in ((.5,-.4,.30,.95),(-.6,.5,.45,.98)): t=np.linspace(0,1,14);P=E+np.outer(t0+(t1-t0)*t,f)*Lf+s*20+np.outer((z0+(z1-z0)*t+.25*np.sin(t*9+z0*5))*14,jf);G.tube(lay(P),np.sin(t*np.pi)**.5*.9+.1,mat,'forearm_'+sfx,m=6,lw=.0,name='vein',tb=tb+.03,rnd=.5,tint=.04)
+    return up,fo
+# ====================================================================================================================== cloth
+def body_sdf(parts,k=6.):
+    """a body for cloth to lie on: parts = [('cap',a,b,ra,rb) | ('ell',c,axes,r) | function(points)]; joined with softness k"""
+    def fn(p):
+        d=None
+        for q in parts: e=q(p) if callable(q) else sd_cap(p,*q[1:]) if q[0]=='cap' else sd_ell(p,*q[1:]);d=e if d is None else smin(d,e,k)
+        return d
+    return fn
+def drape(X,pin,body=None,lift=2.,steps=110,iters=16,g=.40,closed=False,ru=None,rv=None,bend=.10,shear=.35,damp=.965,wind=None,fric=.35,seed=1,ruffle=.25,smooth_=.7,target=None,after=None):
+    """cloth let fall: X (rows, columns, 3) as it is held up; pin (rows, columns) bool: held there (or carried to `target`). The cloth's own size: ru (rows, columns) lengths between
+    columns, rv (rows, columns) between rows; None = as X stands. ru larger than X makes folds. body: distance function it lies on. wind: push. closed: a tube or skirt. Folds come of themselves"""
+    r=np.random.default_rng(seed);X=np.array(X,float);nv,nu=X.shape[:2];nx=lambda A:np.roll(A,-1,1)
+    Lu=np.linalg.norm(nx(X)-X,axis=2) if ru is None else np.broadcast_to(ru,(nv,nu)).astype(float);Lv=np.linalg.norm(X[1:]-X[:-1],axis=2) if rv is None else np.broadcast_to(rv,(nv-1 if np.ndim(rv)==2 and np.shape(rv)[0]==nv-1 else nv,nu))[:nv-1].astype(float)
+    X+=r.normal(size=X.shape)*ruffle*(~pin)[...,None];J=np.arange(nu if closed else nu-1);P0=X.copy();V_=np.zeros_like(X);w=(~pin).astype(float);T0=X.copy();E3=np.eye(3)*.7
+    def con(i0,j0,i1,j1,L,k):
+        a,b=X[i0,j0],X[i1,j1];d=b-a;l=np.linalg.norm(d,axis=-1)+1e-9;wa,wb=w[i0,j0],w[i1,j1];s_=wa+wb;c=(k*(l-L)/l/np.maximum(s_,1e-9)*(s_>0))[...,None]*d;X[i0,j0]=a+c*wa[...,None];X[i1,j1]=b-c*wb[...,None]
+    I=np.arange(nv);sets=[]
+    for o in (0,1):
+        j=J[o::2]
+        if closed and nu%2 and o==0: j=j[:-1] if j[-1]==nu-1 else j
+        ii,jj=np.meshgrid(I,j,indexing='ij');sets.append((ii,jj,ii,(jj+1)%nu,Lu[ii,jj],1.))
+        i=I[:-1][o::2];ii,jj=np.meshgrid(i,np.arange(nu),indexing='ij');sets.append((ii,jj,ii+1,jj,Lv[ii,jj],1.))
+    if closed and nu%2: ii=I;jj=np.full(nv,nu-1);sets.append((ii,jj,ii,0*jj,Lu[ii,jj],1.))
+    for o in (0,1):
+        ii,jj=np.meshgrid(I[:-1][o::2],J,indexing='ij');D=np.hypot(Lu[ii,jj],Lv[ii,jj]);sets.append((ii,jj,ii+1,(jj+1)%nu,D,shear));sets.append((ii,(jj+1)%nu,ii+1,jj,D,shear))
+    for o in range(4):
+        i=I[:-2][o::4]
+        if len(i): ii,jj=np.meshgrid(i,np.arange(nu),indexing='ij');sets.append((ii,jj,ii+2,jj,Lv[ii,jj]+Lv[np.minimum(ii+1,nv-2),jj],bend))
+        j=np.arange(nu if closed else nu-2)[o::4]
+        if closed: j=j[j<nu-(nu%4 if nu%4 else 0)] if nu%4 else j
+        if len(j): ii,jj=np.meshgrid(I,j,indexing='ij');sets.append((ii,jj,ii,(jj+2)%nu,Lu[ii,jj]+Lu[ii,(jj+1)%nu],bend))
+    for t in range(steps):
+        q=min(1.,t/(steps*.35));tg=T0 if target is None else T0*(1-q)+target*q;fall=V(0,-g,0)+(0 if wind is None else (wind(X,t) if callable(wind) else np.asarray(wind,float)));V_=(V_+fall*w[...,None])*damp;P0=X.copy();X+=V_;X[pin]=tg[pin]
+        for it in range(iters):
+            for c in sets: con(*c)
+            if body is not None and it%3==2 or it==iters-1 and body is not None:
+                p=X.reshape(-1,3);d=body(p)-lift;h=np.nonzero((d<0)&(w.ravel()>0))[0]
+                if len(h):
+                    e=np.stack([body(p[h]+E3[k])-body(p[h]-E3[k]) for k in range(3)],1);n=nrm(e);q_=p[h]-n*d[h][:,None];mv=q_-P0.reshape(-1,3)[h];tm=mv-(mv*n).sum(1)[:,None]*n;p[h]=q_-tm*fric
+        if after is not None: after(X)
+        V_=(X-P0);sp=np.linalg.norm(V_,axis=2,keepdims=True);V_*=np.minimum(1,9./np.maximum(sp,1e-6))
+    if smooth_:
+        from scipy.ndimage import gaussian_filter1d as gf
+        for ax,md in ((0,'nearest'),(1,'wrap' if closed else 'nearest')): Y=gf(X,smooth_,axis=ax,mode=md);X=np.where(pin[...,None],X,Y)
+    return X
+def press_out(P,body,lift,it=3):
+    """points moved out of a body (distance function) until they stand `lift` over it"""
+    P=np.array(P,float);sh=P.shape;p=P.reshape(-1,3);E3=np.eye(3)*.7
+    for _ in range(it):
+        d=body(p)-lift;h=np.nonzero(d<0)[0]
+        if not len(h): break
+        n=nrm(np.stack([body(p[h]+E3[k])-body(p[h]-E3[k]) for k in range(3)],1));p[h]-=n*d[h][:,None]
+    return p.reshape(sh)
+def pleat(X,out,n,depth,top=.35,seed=1,closed=False,twist=.0):
+    """cloth held up in n uneven pipes: X moved in and out along `out` (rows, columns, 3); depth at the hem, top: how much of it at the held edge"""
+    r=np.random.default_rng(seed);nv,nu=X.shape[:2];w=.6+.8*r.random(n);c=np.r_[0,np.cumsum(w)]/w.sum();u=np.linspace(0,1,nu,endpoint=not closed);v=np.linspace(0,1,nv)[:,None];a=.65+.7*r.random(n+1);a[-1]=a[0] if closed else a[-1]
+    q=np.interp(u[None]+twist*v,np.r_[c-1,c[1:],c[1:]+1] if closed else c,np.r_[np.arange(n+1)-n,np.arange(1,n+1),np.arange(1,n+1)+n] if closed else np.arange(n+1));A=np.interp(q%n,np.arange(n+1),a);s_=np.cos(q*2*np.pi);s_=np.sign(s_)*np.abs(s_)**.8;return X+np.broadcast_to(out,X.shape)*(depth*(top+(1-top)*v**.75)*A*s_)[...,None]
+def smoothgrid(X,nu,nv,closed=False):
+    """the draped grid as a smooth surface fn(U,V) for Fig.sheet"""
+    from scipy.ndimage import map_coordinates
+    n,m=X.shape[:2];A=np.concatenate([X[:,-4:],X,X[:,:4]],1) if closed else X;o=4 if closed else 0
+    if not closed: # mirrored edges pull the rim in: carry the cloth on straight beyond its own edge instead
+        A=np.concatenate([2*A[:,:1]-A[:,3:0:-1],A,2*A[:,-1:]-A[:,-2:-5:-1]],1);o=3
+    A=np.concatenate([2*A[:1]-A[3:0:-1],A,2*A[-1:]-A[-2:-5:-1]],0)
+    def fn(U,V_): c=[V_*(n-1)+3,U*(m if closed else m-1)+o];return np.stack([map_coordinates(A[...,k],c,order=3,mode='nearest') for k in range(3)],-1)
+    return fn
+def cloth(G,X,th,mat,bone,out,closed=False,up=2,uvs=None,lining=None,edge=None,**k):
+    """a draped grid drawn as a sheet with thickness; lining: the stuff of its inner side; edge: (radius, stuff) of a rolled or bound hem along the last row. bone: a name or fn(points)->{bone: weights}"""
+    n,m=X.shape[:2];nu,nv=(m*up if closed else (m-1)*up+1),(n-1)*up+1;fn=smoothgrid(X,nu,nv,closed);L=np.linalg.norm(np.diff(X,axis=0),axis=2).sum(0).mean();W=np.linalg.norm(np.diff(X,axis=1),axis=2).sum(1).max();uvs=uvs or (W,L)
+    u=np.linspace(0,1,nu,endpoint=not closed);v=np.linspace(0,1,nv);UU,VV=np.meshgrid(u,v,indexing='xy');P=fn(UU,VV);b=bone if isinstance(bone,str) else bone(P.reshape(-1,3));k.setdefault('name','cloth')
+    Y,N=G.sheet(fn,nu,nv,th,mat,b,out=out,closed=closed,uvs=uvs,**k)
+    if lining is not None: Q=Y-N*(th+.5);G.sheet(smoothgrid(Q[::up,::up],nu,nv,closed) if up>1 else (lambda U,V_:Q),nu,nv,.6,lining,b,out=(lambda p:-(out(p) if callable(out) else np.asarray(out,float)+0*p)),closed=closed,uvs=uvs,name=k['name']+' lining',lw=k.get('lw',1.)*.5,tb=k.get('tb',0.)-.05)
+    if edge is not None: q=Y[-1];q=np.vstack([q,q[:1]]) if closed else q;G.tube(q,edge[0],edge[1],b if isinstance(b,str) else {z:np.repeat(w[-nu:],7) if len(np.shape(w)) else w for z,w in b.items()} if False else (bone if isinstance(bone,str) else max(b,key=lambda z:np.mean(b[z]))),m=7,lw=.55,name='hem',tb=.05,cap=not closed)
+    return Y,N
+class Trunk:
+    """a body or a garment's block as rounds by height: h heights; W half breadth, D half depth, x z the middle, yaw where its front looks (as fwd). ph: 0 its front, pi/2 its right side (toward us), pi the back"""
+    def __init__(s,h,W,D,x=0.,z=0.,yaw=0.,ex=2.2,Db=None):
+        from scipy.interpolate import PchipInterpolator as PI
+        n=len(h);g=lambda v:PI(h,np.broadcast_to(np.asarray(v,float),n));s.h=np.asarray(h,float);s.W,s.D,s.Db,s.x,s.z,s.y=g(W),g(D),g(D if Db is None else Db),g(x),g(z),g(yaw);s.ex=ex
+    def c(s,h): h=np.clip(h,s.h[0],s.h[-1]);return np.stack([s.x(h),np.asarray(h,float)+0.,s.z(h)],-1)
+    def pt(s,ph,h,off=0.):
+        ph,h,off=np.broadcast_arrays(*(np.asarray(q,float) for q in (ph,h,off)));H=np.clip(h,s.h[0],s.h[-1]);c,q=np.cos(ph),np.sin(ph);c2=np.sign(c)*np.abs(c)**(2/s.ex);q2=np.sign(q)*np.abs(q)**(2/s.ex);a=np.radians(s.y(H));f=c2*(np.where(c>0,s.D(H),s.Db(H))+off);r=q2*(s.W(H)+off)
+        return np.stack([s.x(H)+np.cos(a)*f-np.sin(a)*r,h,s.z(H)+np.sin(a)*f+np.cos(a)*r],-1)
+    def ax(s,ph,h,off=0.):
+        """rows: round it, up, out"""
+        e=.02;t=s.pt(ph+e,h,off)-s.pt(ph-e,h,off);m=s.pt(ph,h+1.,off)-s.pt(ph,h-1.,off);n=nrm(np.cross(t,m));n=n if n@(s.pt(ph,h,off)-s.c(h))>0 else -n;u=perp(m,n);return np.stack([np.cross(u,n),u,n])
+    def out(s,P): return P-s.c(P[:,1])
+    def sd(s,p):
+        """rough distance, for cloth to lie on (good near its sides)"""
+        H=np.clip(p[:,1],s.h[0],s.h[-1]);a=np.radians(s.y(H));x=p[:,0]-s.x(H);z=p[:,2]-s.z(H);f=np.cos(a)*x+np.sin(a)*z;r=-np.sin(a)*x+np.cos(a)*z;D=np.where(f>0,s.D(H),s.Db(H));W=s.W(H);k=(np.abs(f/D)**s.ex+np.abs(r/W)**s.ex)**(1/s.ex);d=(k-1)*np.minimum(D,W);return np.maximum(d,np.abs(p[:,1]-H))
+def creases(X,C,L,made,seed=1):
+    """folds pressed into a tube of cloth X (rows, round, 3) with middle line C and length L, for what a fall alone does not give. made: list of
+    ('bend', where 0..1, direction of the inside of the bend, depth, how many) short folds that fan out from the crook of a joint and fade on its outside;
+    ('ring', from, to, depth, how many) slack folds that lie across the tube, broken and uneven (a boot's ankle, a pushed-up sleeve);
+    ('pull', from, to, direction, depth, turn) a long fold drawn from one place to another, turning round the tube by `turn` radians"""
+    r=np.random.default_rng(seed);nv,nu=X.shape[:2];D=X-C[:,None];R=np.linalg.norm(D,axis=2,keepdims=True);O=D/np.maximum(R,1e-6);R0=float(R.mean());s=np.linspace(0,1,nv)[:,None]*L;off=np.zeros((nv,nu));an=np.linspace(0,2*np.pi,nu,endpoint=False)
+    where=lambda v,d:an[int(np.argmax(O[int(np.clip(v,0,1)*(nv-1))]@nrm(d)))];wrap_=lambda a:np.angle(np.exp(1j*a));pr=lambda x,w:-np.exp(-(x/w)**2)+.75*np.exp(-((np.abs(x)-2.1*w)/(1.15*w))**2)
+    for m in made:
+        if m[0]=='bend':
+            _,v,d,dep,n=m;a0=where(v,d);A=wrap_(an-a0)[None]
+            for i in range(n):
+                k=i-(n-1)/2;s0=v*L+k*R0*.20;tilt=k*.17+r.normal()*.05;y=s-s0-tilt*np.abs(A)*R0*.9-.10*R0*np.sin(A*2+r.random()*6);l=1.75-.16*abs(k)+.3*r.random();off+=dep*(1-.13*abs(k))*pr(y,R0*.062)*ss(l,l*.35,np.abs(A))
+        elif m[0]=='ring':
+            _,v0,v1,dep,n=m
+            for i in range(n):
+                s0=L*(v0+(v1-v0)*(i+.5+.5*(r.random()-.5))/n);a0=r.random()*6.28;t=(.30+.35*r.random())*r.choice([-1,1]);l=1.1+1.5*r.random();A=wrap_(an-a0)[None];y=s-s0-t*R0*np.sin(A*.5)*1.1-.10*R0*np.sin(A*2+a0);off+=dep*(.7+.6*r.random())*pr(y,R0*(.075+.04*r.random()))*ss(l,l*.35,np.abs(A))
+        elif m[0]=='pull':
+            _,v0,v1,d,dep,turn=m;a0=where(v0,d);q=np.clip((s/L-v0)/(v1-v0),0,1);A=wrap_(an[None]-a0-turn*q-.12*np.sin(q*5+a0))*R0;off+=dep*pr(A,R0*(.075+.05*q))*np.sin(np.pi*np.clip((s/L-v0)/(v1-v0),0,1))**.6
+    return X+O*np.maximum(off,-.35*R0)[...,None]
+def on_tube(G,X,C,u,v,wu,wv,mat,bone,lift=1.4,th=1.2,seed=1,stitch=BLACK,tb=0.,name='patch',closed=True):
+    """a patch sewn on a draped tube: u, v its middle (0..1 round and along), wu, wv its half sizes in the same; uneven, with coarse stitches"""
+    nv,nu=X.shape[:2];f=smoothgrid(X,nu,nv,closed);r=np.random.default_rng(seed);j=r.random(4)*6
+    mid=lambda V_:np.stack([np.interp(V_*(nv-1),np.arange(nv),C[:,k]) for k in range(3)],-1)
+    def fn(U,V_): a=U*2-1;b=V_*2-1;uu=u+wu*(a*(1+.10*np.sin(b*2+j[0]))+.06*np.sin(b*3+j[1]));vv=v+wv*(b*(1+.10*np.sin(a*2+j[2]))+.06*np.sin(a*3+j[3]));P=f(uu,np.clip(vv,0,1));return P+nrm(P-mid(np.clip(vv,0,1)))*lift
+    Y,N=G.sheet(fn,22,22,th,mat,bone,out=lambda p:p-C[np.argmin(((p[:,None]-C[None])**2).sum(2),1)],name=name,lw=.9,tb=tb,uvs=(30,30));e=[(i,0,0,1) for i in range(1,21,4)]+[(i,21,0,-1) for i in range(1,21,4)]+[(0,i,1,0) for i in range(3,21,4)]+[(21,i,-1,0) for i in range(3,21,4)]
+    for i,k,di,dk in e: n=N[k,i];a=Y[k+2*dk,i+2*di]+n*1.;o=nrm(Y[k,i]-Y[k+2*dk,i+2*di]);G.tube(np.array([a,Y[k,i]+n*1.3,Y[k,i]+o*3.2+n*.2]),.75,stitch,bone,m=5,lw=.15,name='stitch',tint=0)
+def sleeve(G,P,r,bones,cuts,mat,ease=1.12,slack=1.10,body=None,nu=52,nv=44,th=1.8,round_=.30,up=V(0,.02,1),steps=80,g=.30,folds=1.5,seed=1,name='sleeve',lw=1.05,grp=0,made=(),up2=2,both=(True,True),ends=(1.,1.),over=2,wind=None,**k):
+    """a sleeve or a trouser leg: a tube of cloth on the bent line P (shoulder, elbow, wrist), wider (ease) and longer (slack) than the limb of radii r (along it), held at both ends and let fall,
+    so that it folds at the bend and bags where it is loose. bones with cuts: where along it (0..1) one bone's piece ends and the next begins; the pieces share a group, no line between"""
+    from scipy.ndimage import gaussian_filter1d as gf
+    P=np.asarray(P,float);L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];t=np.linspace(0,L[-1],nv);C=np.stack([np.interp(t,L,P[:,i]) for i in range(3)],1);C=np.vstack([C[:1],gf(C,nv*round_*.22,axis=0,mode='nearest')[1:-1],C[-1:]]);u=t/L[-1];R=np.interp(u,np.linspace(0,1,len(r)),r) if len(r)<4 else smooth(r,u)
+    T,S_,U=frames(C,up);ph=np.linspace(0,2*np.pi,nu,endpoint=False);D=S_[:,None]*np.cos(ph)[None,:,None]+U[:,None]*np.sin(ph)[None,:,None];e=np.interp(u,[0,.12,.88,1],[ends[0],ease,ease,ends[1]]);rg=np.random.default_rng(seed);q=u[:,None]*nv*.42+.8*np.sin(ph+rg.random()*6)[None]+rg.random()*6;X=C[:,None]+D*(R*e)[:,None,None]
+    ru=(2*np.pi*R*np.maximum(e,1.)/nu)[:,None]*np.ones((1,nu));rv=np.linalg.norm(np.diff(X,axis=0),axis=2)*slack;X=X+D*(folds*np.sin(q)*np.sin(np.pi*u)[:,None]**.5)[...,None]*(both[0] or both[1]);pin=np.zeros((nv,nu),bool);pin[0]=both[0];pin[-1]=both[1]
+    lim=[('cap',C[i],C[min(i+4,nv-1)],R[i]*.94,R[min(i+4,nv-1)]*.94) for i in range(0,nv-1,4)];b=body_sdf(lim+(body or []),4.);X=drape(X,pin,b,lift=.8,closed=True,ru=ru,rv=rv,steps=steps,g=g,bend=.16,seed=seed,wind=wind);X=creases(X,C,L[-1],made,seed);c=[0]+[int(round(q*(nv-1))) for q in cuts]+[nv-1];grp=grp or 9800+seed
+    out=lambda p:p-C[np.argmin(((p[:,None]-C[None])**2).sum(2),1)]
+    for i,bn in enumerate(bones): a=max(c[i]-(over if i else 0),0);z=min(c[i+1]+(over if i<len(bones)-1 else 0),nv-1);cloth(G,X[a:z+1]+(0 if i==0 else 0),th,mat,bn,out,closed=True,up=up2,name=name,lw=lw,grp=grp,rnd=.5,uvs=(2*np.pi*R.mean(),L[-1]*(z-a)/nv),**k)
+    for i,q in enumerate(c[1:-1]): G.ball(C[q],R[q]*.985,mat,bones[i],nu=30,nv=20,lw=lw,name=name+' joint',grp=grp,rnd=.5,**{z:w for z,w in k.items() if z in ('tb','tint')})   # what a bent joint would leave open
+    return X,C
+def glove_cuff(G,E,W,bone,l=34.,r0=14.,r1=24.,mat=DLEATH,th=2.4,scallop=2.5,start=.0,fringe=False,up=V(0,.02,1),tb=0.,seam=True,**k):
+    """a gauntlet's flared cuff from the wrist W back over the forearm toward E"""
+    E,W=np.asarray(E,float),np.asarray(W,float);d=nrm(E-W);f=perp(up,d);s=np.cross(d,f);ph=2*np.pi;c=W-d*4
+    fn=lambda U,V_:c+d*((l+4+scallop*np.cos(U*ph*2+.6))*V_)[...,None]+(f*np.cos(U*ph)[...,None]+s*np.sin(U*ph)[...,None])*(r0+(r1-r0)*V_**1.5+.8*np.sin(U*ph*3+V_*4)*V_)[...,None]
+    X,_=G.sheet(fn,56,18,th,mat,bone,out=lambda P:P-(c+np.outer((P-c)@d,d)),closed=True,name='cuff',uvs=(ph*r1,l),lw=1.05,tb=tb,wr=np.repeat(np.linspace(-.1,.35,18),56) if False else .05,**k)
+    e=X[-1];G.tube(np.vstack([e,e[:1]]),1.5,mat,bone,m=7,name='hem',lw=.5,tb=tb+.10,wr=.5,cap=False)
+    if seam: q=X[-4]+nrm(X[-4]-(c+np.outer((X[-4]-c)@d,d)))*1.;[G.tube(q[[i,i+1]],.6,mat,bone,m=5,lw=.2,name='stitch',tb=tb+.35) for i in range(0,55,2)]
+    return X
+def boot(G,K,A,yaw,sfx,out,h0=.10,r=(27,29,25,18.5,17.5),mat=LEATH,tb=-.10,cuff=26.,cuff_out=9.,foot=1.,toe_up=0.,heel=True,strap_=True,slack=1.06,seed=3,pitch=0.,made=None,**k):
+    """a soft boot: leg of leather that slumps in creases at the ankle, foot with its instep, sole and heel, the top turned down (cuff its depth, 0 none). K knee, A ankle, yaw where the toe looks;
+    pitch: heel lifted (degrees)"""
+    K,A=np.asarray(K,float),np.asarray(A,float);d=fwd(yaw);s=rgt(yaw);sc=foot;q=np.radians(pitch);f=d*np.cos(q)-UP*np.sin(q);u=UP*np.cos(q)+d*np.sin(q);ft='foot_'+sfx;sh='shin_'+sfx
+    a0=lerp(K,A,h0);B=A-u*14*sc+f*3;g=A-u*(A[1]-4) if pitch==0 else A-u*46*sc   # g: under the ankle on the sole
+    g_=9900+G.B.bn.index(ft)%2;X,C=sleeve(G,[a0,A+UP*4,B],r,(sh,),(),mat,ease=1.04,slack=slack,nu=56,nv=60,th=2.2,round_=.16,seed=seed,folds=1.,name='boot',tb=tb,steps=50,g=.4,ends=(1.02,.98),grp=g_,made=made or (('ring',.60,.97,2.6,6),('bend',.88,f,3.0,4),('ring',.15,.55,1.3,3)),**k)
+    P=lambda x,y,z:g+f*x*sc+u*y*sc+s*z*sc;ax=np.stack([f,u,s])
+    def fo(p):
+        v=(p-g)@ax.T/sc;x,y,z=v.T;w=sd_ell(v,(-10,17,0),np.eye(3),(21,20,18));w=smin(w,sd_cap(v,V(-4,40,0),V(-7,56,0),16.5,14.5),10);w=smin(w,sd_cap(v,V(6,28,1),V(48,13,3),20,12.5),12);w=smin(w,sd_ell(v,(52,10,4),np.eye(3),(33,11.5,18.5)),9)
+        w=w+1.5*np.sin(x*.42+z*.10)*np.exp(-((x-47)/13)**2)*ss(6,18,y)+1.6*np.sin(y*.50+x*.35)*np.exp(-((y-40)/13)**2-((x-2)/26)**2);w=np.maximum(w,3.-y+toe_up*np.maximum(x-50,0)**2*.004);return np.maximum(w*sc,(y-58)*sc)
+    c=np.array([P(-40,-4,-34),P(96,-4,-34),P(-40,62,34),P(96,62,34),P(-40,62,-34),P(96,-4,34)]);Vv,F,N=mesh_sdf(fo,c.min(0),c.max(0),1.8);v=(Vv-g)@ax.T/sc;G.add(Vv,F,mat,ft,N=N,uv=np.stack([v[:,2]*sc,v[:,0]*sc],1),name='shoe',lw=1.1,tb=tb-.14*ss(20,5,v[:,1]),wr=.35*np.exp(-((v[:,0]-72)/14)**2)+.25*np.exp(-((v[:,0]+28)/8)**2),grp=g_,rnd=.5)
+    t=np.linspace(0,2*np.pi,44,endpoint=False);x=np.where(np.cos(t)>0,28+60*np.cos(t),28+61*np.cos(t));zz=np.interp(x,[-33,-22,-4,14,48,72,84,88],[8,15,16.5,15.5,22,16,8,1])*np.sign(np.sin(t))*np.abs(np.sin(t))**.55
+    def slab(y0,y1,xm,nm,tbb,grow=1.5): # a sole's layer
+        o=np.array([P(min(a,xm),0,b+3*np.exp(-((a-52)/22)**2)+grow*np.sign(b)) for a,b in zip(x,zz)]);Vv=np.vstack([o+u*y0*sc,o+u*y1*sc,[P(10 if xm>50 else -18,y0,0),P(10 if xm>50 else -18,y1,0)]]);n=len(o);F=[]
+        for j in range(n): i=(j+1)%n;F+=[[j,i,n+i],[j,n+i,n+j],[2*n,i,j],[2*n+1,n+j,n+i]]
+        F=orient(Vv-Vv.mean(0),np.array(F));vv,ff,nn,_=autosmooth(Vv,F);G.add(vv,ff,DLEATH,ft,N=nn,name=nm,lw=.95,tb=tbb)
+    slab(1.5,5.5,99,'sole',-.12)
+    if heel: slab(-4.,2.,-6,'heel',-.20,.6)
+    if cuff:
+        T=nrm(A-K);n=64;ph=2*np.pi;L0=a0;fr=perp(np.asarray(out,float),T);sd=np.cross(T,fr);rg=np.random.default_rng(seed);p1,p2=rg.random(2)*6;r0=r[0]*1.03
+        def cf(U,V_): a=U*ph;w=1+.16*np.sin(a*2+p1)+.10*np.sin(a*5+p2);h=-9*np.sin(np.minimum(V_/.22,1)*np.pi*.5)*1.+(cuff+9)*np.maximum(V_-.22,0)/.78*w;o=np.interp(V_,[0,.12,.3,1],[-1.,3.5,5.5,cuff_out])+2.0*np.sin(a*4+p2)*V_;return L0+T*(h)[...,None]+(fr*np.cos(a)[...,None]+sd*np.sin(a)[...,None])*(r0+o)[...,None]
+        Y,_=G.sheet(cf,n,20,2.2,mat,sh,out=lambda p:p-L0-np.outer((p-L0)@T,T)*1.-0*T,closed=True,name='boot top',uvs=(ph*r0,cuff),lw=1.1,tb=tb+.10,wr=.12);e=Y[-1];G.tube(np.vstack([e,e[:1]]),1.3,mat,sh,m=7,name='hem',lw=.45,tb=tb+.2,wr=.6,cap=False)
+    if strap_: # over the instep and under the sole
+        w=np.linspace(-.35,1.35,26)*np.pi/1.;q=[]
+        for a_ in np.linspace(-.10,1.10,30)*np.pi:
+            di=nrm(s*np.cos(a_)+(u*.86-f*.5)*np.sin(a_));o=P(14,16,1);lo,hi=2.,60.
+            for _ in range(16): m_=(lo+hi)/2;lo,hi=(m_,hi) if fo((o+di*m_)[None])[0]<0 else (lo,m_)
+            q.append(o+di*(lo+1.4))
+        q=np.array(q);G.tube(q,4.2*sc,DLEATH,ft,rb=1.5,up=q-P(14,16,1),exp=5,m=12,name='strap',lw=.8);i=4;n_=nrm(q[i]-P(14,16,1));t_=nrm(q[i+1]-q[i-1]);buckle(G,q[i]+n_*1.6,np.stack([t_,np.cross(n_,t_),n_]),ft,5,6)
+    return X,C,P
+def around(T,h0,h1,off,body=None,**k):
+    """fn(U,V) for Fig.sheet: a band round a Trunk from height h0 to h1 (numbers or functions of the angle)"""
+    f=lambda q:(q if callable(q) else (lambda a:q));return lambda U,V_:(lambda a:T.pt(a,f(h0)(a)+(f(h1)(a)-f(h0)(a))*V_,f(off)(a)))(U*2*np.pi)
+def sash(G,T,h0,h1,bone,mat=RED,off=5.,knot=2.2,tails=((118,20,0.),(88,17,.8)),body=None,wind=(-.10,0,.0),seed=2,folds=4,tilt=0.,tb=0.,fringe=0.,tail_bone=None):
+    """a long scarf wound round the waist: bunched folds that run round it, a knot at angle `knot`, tails that hang. h0 top, h1 foot"""
+    ph=2*np.pi;r=np.random.default_rng(seed);tl=lambda a:tilt*np.cos(a-knot)
+    def fn(U,V_): a=U*ph;v=V_+.10*np.sin(a*2+1)+.05*np.sin(a*5+2);pin=np.exp(-((np.angle(np.exp(1j*(a-knot))))/.45)**2);h=(h0+h1)/2+tl(a)+(h0-h1)*(.5-V_)*(1-.38*pin);f=np.abs(np.sin(v*np.pi*folds+.6*np.sin(a*3)));return T.pt(a,h,off*np.sqrt(np.clip(1-(V_*2-1)**2*.86,0,1))+3.4*f**.6-1.)
+    G.sheet(fn,200,44,2.,mat,bone,out=T.out,closed=True,name='sash',uvs=(300,h0-h1),lw=1.1,tb=tb)
+    A=T.ax(np.array(knot),np.array((h0+h1)/2.));c=T.pt(np.array(knot),np.array((h0+h1)/2.+tl(knot)),off+4)
+    def kn(p): q=(p-c)@A.T;d=sd_ell(p,c,A,(11.5,(h0-h1)*.42,8.5));return d+1.1*np.sin(q[:,1]*.75+q[:,0]*.35)
+    G.sdf(kn,c-22,c+22,1.3,mat,bone,name='knot',lw=1.05,tb=tb);G.tube(spline(np.array([c+A[1]*(h0-h1)*.42-A[2]*2,c+A[1]*3+A[2]*9+A[0]*2,c-A[1]*(h0-h1)*.40+A[2]*2]),14),[6.,7.,5.],mat,bone,rb=3.,up=A[2],m=12,exp=3,name='knot',lw=.9,tb=tb+.05)
+    for i,(l,w,ph0) in enumerate(tails):
+        nu,nv=11,46;u=np.linspace(-1,1,nu);v=np.linspace(0,1,nv);sg=1 if i%2 else -1;o=c-A[1]*(h0-h1)*.22+A[2]*2.5+A[0]*sg*3.;X=np.stack([o+np.outer(u*w*.5*np.interp(t,[0,.12,.4,1],[.40,.62,1.,1.08]),A[0])-UP*l*t+A[0]*sg*t*l*.10+A[2]*(3*np.sin(t*2.)) for t in v]);X=pleat(X,A[2],2,3.2,.9,seed=seed+i);pin=np.zeros((nv,nu),bool);pin[0]=1;pin[1]=1
+        X=drape(X,pin,body or T.sd,lift=2.5,wind=wind,steps=90,g=.35,seed=seed+i,bend=.2);cloth(G,X,1.6,mat,tail_bone or bone,A[2],up=3,name='tail',lw=1.05,tb=tb,edge=None)
+        if fringe:
+            e=smoothgrid(X,26,2)(np.linspace(0,1,15)[None],np.ones((1,15)))[0]
+            for q in e: G.tube(np.array([q+UP*2,q-UP*fringe*.5+r.normal(size=3)*.8,q-UP*fringe*(.8+.4*r.random())+r.normal(size=3)*1.2]),[1.1,1.2,.5],mat,tail_bone or bone,m=6,lw=.4,name='fringe',tb=tb+.1)
+    return c
+def collar(G,T,h,mat=LINEN,bone='torso',drop=20.,off=2.,flare=11.,gap=.30,point=9.,th=1.8,tb=0.,stand=8.,seed=1,edge=None,over=None):
+    """a shirt's collar standing round the neck and folded down over the coat: open in front by `gap` (radians), its corners drawn to points. over: a distance function it must lie on (a sleeve's top)"""
+    def fn(U,V_): a=gap+(2*np.pi-2*gap)*U;fr=np.exp(-(np.minimum(U,1-U)/.10)**2);b=ss(.28,.42,V_);d=np.maximum(V_-.34,0)/.66;y=h+stand*np.sin(np.minimum(V_/.34,1)*np.pi/2)-d*(drop+stand+point*fr)+1.2*np.sin(a*5+seed)*d;o=off+np.interp(V_,[0,.2,.34,.5,1],[-2.5,-.5,1.5,4.5,flare])+1.6*np.sin(a*7+seed*2)*d;P=T.pt(a,np.minimum(y,h+stand),o);return P if over is None else press_out(P,over,2.6)
+    X,_=G.sheet(fn,120,26,th,mat,bone,out=lambda P:T.out(P)+UP*6,name='collar',uvs=(170,38),lw=1.05,tb=tb)
+    if edge is not None: G.tube(X[-1],1.1,edge,bone,m=6,lw=.4,name='hem',tb=tb+.05)
+    return X
+def tunic(G,T,h0,h1,mat,bone='torso',off0=3.,off1=9.,ease=1.12,slack=1.10,n=16,depth=3.,nu=150,nv=50,seed=1,body=None,name='shirt',steps=70,open_=None,th=1.8,pin1=True,**k):
+    """a loose shirt or smock's body: cloth round a Trunk from height h0 down to h1 where a belt holds it (pin1), longer than the way there, so that it bags over the belt. open_: (angle, half width, h at the foot of the opening) a neck left open"""
+    a=np.linspace(0,2*np.pi,nu,endpoint=False);v=np.linspace(0,1,nv);X=np.stack([T.pt(a,h0(a)+(h1-h0(a))*t if callable(h0) else h0+(h1-h0)*t,off0+(off1-off0)*np.sin(t*np.pi*.5)) for t in v]);o=nrm((X-T.c(X[...,1].ravel()).reshape(X.shape))*V(1,0,1));lu=np.linalg.norm(np.roll(X,-1,1)-X,axis=2)*(1+(ease-1)*np.sin(v*np.pi*.75+.3)[:,None]);lv=np.linalg.norm(X[1:]-X[:-1],axis=2)*slack;X=pleat(X,o,n,depth,.10,seed=seed,closed=True);pin=np.zeros((nv,nu),bool);pin[0]=1;pin[-1]=pin1
+    X=drape(X,pin,body or T.sd,lift=1.8,closed=True,ru=lu,rv=lv,steps=steps,g=.35,bend=.15,seed=seed)
+    if open_ is None: cloth(G,X,th,mat,bone,T.out,closed=True,name=name,**k)
+    else: # rolled so that the opening is the grid's edge, its two sides drawn apart
+        c,w,hf=open_;i=int(round((c%(2*np.pi))/(2*np.pi)*nu));Y=np.roll(X,-i,1);Y=np.concatenate([Y,Y[:,:1]],1);n_=np.interp(Y[:,0,1],[hf,h0(np.array([c]))[0] if callable(h0) else h0],[0,1]);j=np.arange(nu+1);A=np.minimum(j,nu-j)/nu*2*np.pi;s_=np.where(j<nu/2,1,-1);shift=(w*n_[:,None]*np.exp(-(A[None]/.55)**2))*s_;an=j/nu*2*np.pi+c
+        for r_ in range(nv): q=np.argsort(np.r_[an]);Y[r_]=np.stack([np.interp(an+shift[r_],an,Y[r_,:,k_]) for k_ in range(3)],1)
+        cloth(G,Y,th,mat,bone,T.out,name=name,**k);X=Y
+    return X
+def skirt(G,T,h0,h1,mat,bone='pelvis',off0=6.,flare=26.,n=14,depth=8.,top=.35,nu=170,nv=60,seed=1,body=None,wind=None,arc=None,ragged=0.,name='skirt',steps=80,g=.35,th=1.8,bias=None,**k):
+    """what hangs from a belt or the shoulders: a robe's, smock's or apron's skirt from height h0 to h1 (number or function of the angle). arc: (from, to) angles for an open panel (an apron, a front), None all round.
+    ragged: how deep its hem is torn. bias: push of the hem, a vector"""
+    cl=arc is None;a=np.linspace(0,2*np.pi,nu,endpoint=False) if cl else np.linspace(arc[0],arc[1],nu);v=np.linspace(0,1,nv);H=(lambda q:q(a) if callable(q) else np.full(nu,float(q)));A,B=H(h0),H(h1)
+    if ragged: r=np.random.default_rng(seed+9);z=r.random(int(nu/5)+2);B=B+ragged*np.interp(np.arange(nu)/5,np.arange(len(z)),z)**1.6*(1+0*a)
+    if ragged and cl: B[-6:]=lerp(B[-6:],B[0],np.linspace(0,1,6))
+    X=np.stack([T.pt(a,np.maximum(A+(B-A)*t,T.h[0]) if False else A+(B-A)*t,off0+flare*t**1.1)+(0 if bias is None else np.asarray(bias,float)*t**1.4) for t in v]);o=nrm((X-T.c(X[...,1].ravel()).reshape(X.shape))*V(1,0,1));X=pleat(X,o,n,depth,top,seed=seed,closed=cl);pin=np.zeros((nv,nu),bool);pin[0]=1
+    X=drape(X,pin,body or T.sd,lift=2.2,closed=cl,steps=steps,g=g,bend=.18,seed=seed,wind=wind);cloth(G,X,th,mat,bone,T.out,closed=cl,name=name,**k);return X
+def rolled(G,E,W,t,r,bone,mat,w=11.,n=3,up=V(0,.02,1),seed=1,tb=0.,**k):
+    """a sleeve's end rolled up above the wrist: n uneven turns at t (0..1) from E to W; r the arm's radius there"""
+    E,W=np.asarray(E,float),np.asarray(W,float);d=nrm(W-E);f=perp(up,d);s=np.cross(d,f);c=lerp(E,W,t);g=np.random.default_rng(seed);a=np.linspace(0,2*np.pi,60)
+    for i in range(n): o=c-d*(w*.72*i)+0;R=r+2.2+1.4*(1 if i==1 else .5);p=g.random()*6;P=o+(f*np.cos(a)[:,None]+s*np.sin(a)[:,None])*R+d*(1.8*np.sin(a*2+p)+1.*np.sin(a*3+p*2))[:,None];G.tube(P,w*.50,mat,bone,rb=3.6,up=P-o,m=14,exp=2.6,name='roll',lw=.9,tb=tb,cap=False,**k)
+def beret(H,mat,cord=BRASS,r=60.,tilt=-13.,back=8.,h0=21.,lean=(-4.,0.),tb=0.,n=22,seed=2):
+    """a soft velvet cap: gathered into a band round the brow, its crown wide and slack; tilt: degrees, lower on his left"""
+    G=H.G;rg=np.random.default_rng(seed);j=rg.random(n);t=np.radians(tilt);b=np.radians(back);prof=np.array([(35.5,h0-3),(36.5,h0+4),(38.,h0+8),(47,h0+9.5),(r*.96,h0+13),(r,h0+20),(r*.93,h0+27),(r*.66,h0+32),(r*.3,h0+34.5),(.5,h0+35)]);vv=np.linspace(0,1,len(prof));from_=lambda V_:(np.interp(V_,np.linspace(0,1,60),spline(prof[:,0],60)) if False else np.interp(V_,np.linspace(0,1,80),spline(prof,80)[:,0]),np.interp(V_,np.linspace(0,1,80),spline(prof,80)[:,1]))
+    def pt(a,V_):
+        q,y=from_(V_);pk=ss(.22,.34,V_)*ss(.80,.45,V_);w=1+.055*pk*np.sin(a*n+1.2*np.sin(a*3))+.05*ss(.35,.55,V_)*np.sin(a*3+1)+.03*ss(.35,.6,V_)*np.sin(a*7);y=y+1.8*pk*np.cos(a*n*.5)+4.*ss(.4,.7,V_)*np.sin(a*2+.6)*ss(1.,.7,V_);e=ss(.2,.5,V_);x=q*w*np.cos(a)*1.10+lean[0]*0-1+e*lean[0];z=q*w*np.sin(a)*(.93)+e*lean[1];y0=y-h0
+        z,y0=z*np.cos(t)-y0*np.sin(t),z*np.sin(t)*-1+y0*np.cos(t);x,y0=x*np.cos(b)-y0*np.sin(b),x*np.sin(b)+y0*np.cos(b);return H.P(x,y0+h0,z)
+    X,_=G.sheet(lambda U,V_:pt(U*2*np.pi,V_),180,60,1.6,mat,H.bone,out=lambda p:p-H.P(-2,h0+12,0),closed=True,name='cap',uvs=(300,110),lw=1.15,tb=tb)
+    a=np.linspace(0,2*np.pi,90)
+    if cord is not None:
+        for v,rr in ((.09,1.5),(.17,1.2)): q=pt(a,np.full(90,v));q=q+nrm(q-H.P(-2,h0,0))*1.;G.tube(q,rr*H.sc,cord,H.bone,m=8,lw=.5,name='cord',cap=False,tb=.05)
+    return pt
+def plume(G,P,bone,w=17.,mat=WHITE,n=70,seed=3,tb=0.,curl=1.,side=None):
+    """an ostrich feather along the world path P: a quill, and soft barbs that droop from it"""
+    r=np.random.default_rng(seed);P=spline(np.asarray(P,float),n);T=nrm(np.gradient(P,axis=0));S=nrm(np.cross(T,V(0,0,1)));Z=np.cross(S,T)
+    for i in range(3,n):
+        u=i/(n-1);l=w*np.interp(u,[0,.12,.5,.85,1],[.35,.8,1.,.85,.55])*(.85+.3*r.random())
+        for sg in (1,-1):
+            o=P[i]+Z[i]*r.normal()*.6;d=nrm(S[i]*sg*(1-.55*u)+T[i]*(.55+.5*u)+Z[i]*r.normal()*.25);g=V(0,-1,0)*curl;q=np.array([o,o+d*l*.4+g*l*.02,o+d*l*.78+g*l*.14,o+d*l*.98+g*l*.36]);G.tube(spline(q,8),np.array([.8,1.9,1.8,.25]),mat,bone,rb=np.array([.4,.8,.7,.2]),up=Z[i],m=6,lw=.26,grp=960,name='barb',tb=tb+r.normal()*.07-.10*(sg<0),tint=.08)
+    G.tube(P,np.linspace(1.3,.5,n),BONE,bone,m=7,lw=.35,name='quill',tb=.1)
+def flat(G,O,ax,outline,t,mat,bone,bevel=None,name='blade',lw=1.,**k):
+    """a flat thing cut from a sheet of metal or leather: outline (n,2) in the plane of ax[0], ax[1]; t half its thickness; bevel: how far in the edge is ground (units), None square"""
+    from trimesh.creation import triangulate_polygon
+    import shapely.geometry as sg
+    ax=np.asarray(ax,float);pg=sg.Polygon(np.asarray(outline,float)).buffer(0);pg=max(pg.geoms,key=lambda g:g.area) if hasattr(pg,'geoms') else pg;o=np.array(sg.polygon.orient(pg).exterior.coords)[:-1];inn=None
+    n=len(o);nx=np.roll(o,-1,0)-np.roll(o,1,0);nx=np.stack([-nx[:,1],nx[:,0]],1);nx/=np.maximum(np.linalg.norm(nx,axis=1,keepdims=True),1e-9);b=0. if bevel is None else bevel;b=np.broadcast_to(b,(n,));i=o+nx*b[:,None];e=.25 if bevel is not None else t
+    R=[np.c_[o,np.full(n,-e)],np.c_[o,np.full(n,e)],np.c_[i,np.full(n,t)],np.c_[i,np.full(n,-t)]];Vv=np.vstack(R);F=[]
+    for a_,b_ in ((0,1),(1,2),(3,0)):
+        for j in range(n): q=(j+1)%n;F+=[[a_*n+j,a_*n+q,b_*n+q],[a_*n+j,b_*n+q,b_*n+j]]
+    import mapbox_earcut as me;tr=me.triangulate_float64(i,np.array([n],np.uint32)).reshape(-1,3);e1,e2=i[tr[:,1]]-i[tr[:,0]],i[tr[:,2]]-i[tr[:,0]];c=e1[:,0]*e2[:,1]-e1[:,1]*e2[:,0];tr=np.where((c<0)[:,None],tr[:,::-1],tr);F=np.vstack([np.array(F),tr+2*n,tr[:,::-1]+3*n]);W_=Vv@ax;v,f,N,_=autosmooth(W_,orient(W_-W_.mean(0),F),24);return G.add(np.asarray(O,float)+v,f,mat,bone,N=N,uv=np.stack([v@ax[1],v@ax[0]],1),name=name,lw=lw,**k)
