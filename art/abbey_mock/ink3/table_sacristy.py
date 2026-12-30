@@ -1,5 +1,5 @@
 """Sister Ide's cope chest (2026-12-24): on its top the relic case lies open, six by three between gilt rims on crimson, the fifteen Teeth in the arcade of its lid; before it the
-altar cloth for what goes down with you; at your right what she will part with, at your left the note and your ostia. She is blind: the silver bowl tells her by its ring what was paid.
+altar cloth for what goes down with you; at your right what she will part with, at your left your ostia. She is blind: the silver bowl tells her by its ring what was paid.
 See table_shop.py for the commands; the places are made by table_sacristy_lay.py."""
 import os, sys
 from base import *
@@ -121,11 +121,10 @@ def cloths(S):
 
 
 def odds(S):
-    x, y, w, h = LAY['note']; o = tk.ragged(P((x + 8, y), (x + w - 2, y + 2), (x + w, y + h), (x, y + h - 3)), .010, .0022, 51); f = lambda a, b: .0016 * (1 + geo.fbm(np.stack([a * 9, b * 9, 0 * a], -1), 23, 2)); S.add(tk.sheet(o, TOP + .001, .0012, f, .011, 6, .010), 'hide', '#b09a6c', '#8a744c', shine=.06)
     p = LAY['light']['lamps'][1][0]; b = kit.B(); ts.candle(b, (p[0], p[2]), TOP + .002, .118, .0165); put_in(S, b)
-    # a key left on the note's corner, the snuffer; the incense boat with its spoon
-    c = at(x + w - 26, y + h - 14); a = np.linspace(0, 6.283, 25)[:-1]; k = add([tube([(np.cos(q) * .015, 0, np.sin(q) * .013) for q in a], .0032, 6, closed=True), tube([(0, 0, -.013), (0, 0, -.074)], .0040, 7), rbox(.020, .0035, .0060, .001).move(.011, 0, -.070), rbox(.015, .0035, .0050, .001).move(.009, 0, -.060)]).rot('y', 62).move(c[0], TOP + .0075, c[1]); pr.iron(S, k, .12)
-    c = at(174, 575); g = GOLD; S.add(lathe([(.0001, .004), (.034, .004), (.036, 0), (.040, .003), (.030, .010), (.014, .018), (.012, .030), (.024, .038), (.050, .050), (.062, .066), (.066, .080), (.063, .080), (.058, .066), (.044, .055), (.0001, .046)], 44, wear=.0008, seed=3).scale(1.35, 1, .82).move(c[0], TOP + .001, c[1]), 'brass', *g, (.08,), shine=.9, gloss=18)
+    # a key left lying (the note under it went on 2026-12-30: Cole, nobody needs the case explained); the incense boat with its spoon
+    c = at(236, 356); a = np.linspace(0, 6.283, 25)[:-1]; k = add([tube([(np.cos(q) * .015, 0, np.sin(q) * .013) for q in a], .0032, 6, closed=True), tube([(0, 0, -.013), (0, 0, -.074)], .0040, 7), rbox(.020, .0035, .0060, .001).move(.011, 0, -.070), rbox(.015, .0035, .0050, .001).move(.009, 0, -.060)]).rot('y', 62).move(c[0], TOP + .0075, c[1]); pr.iron(S, k, .12)
+    c = at(172, 508); g = GOLD; S.add(lathe([(.0001, .004), (.034, .004), (.036, 0), (.040, .003), (.030, .010), (.014, .018), (.012, .030), (.024, .038), (.050, .050), (.062, .066), (.066, .080), (.063, .080), (.058, .066), (.044, .055), (.0001, .046)], 44, wear=.0008, seed=3).scale(1.35, 1, .82).move(c[0], TOP + .001, c[1]), 'brass', *g, (.08,), shine=.9, gloss=18)
     r = rng(5); S.add(add([ball(.0052 + .004 * r.random(), .0045, .0050, 7, .0012, i).move(c[0] + r.normal() * .026, TOP + .066 + .008 * np.exp(-(r.random() * 2) ** 2), c[1] + r.normal() * .015) for i in range(60)]), 'food', '#c2923e', '#7c5420', (.1, .8), shine=.7, ink=.5)
     S.add(add([tube(smooth_path([(c[0] - .010, TOP + .078, c[1] + .004), (c[0] + .040, TOP + .096, c[1] - .012), (c[0] + .112, TOP + .098, c[1] - .036)], 5), .0032, 7), ball(.0125, .0040, .0090, 12).move(c[0] - .016, TOP + .075, c[1] + .006)]), 'brass', '#a4a8b0', '#5c5a58', (.05,), shine=1.0, gloss=20)
     for i in range(5): S.add(ball(.0042, .0034, .0040, 7, .001, i).move(c[0] + (.11, .13, -.10, .02, .07)[i], TOP + .003, c[1] + (-.07, -.05, -.06, -.085, -.075)[i]), 'food', '#c2923e', '#7c5420', (.1, .8), shine=.7, ink=.5)

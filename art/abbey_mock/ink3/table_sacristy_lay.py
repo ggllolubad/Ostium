@@ -21,7 +21,7 @@ plain = ['plain', '#4a2224', None, [0, 0, 0]]
 def views(n, p): return {n: p, 'room_' + n: dict({k: v for k, v in p.items() if k != 'at'}, cam='room', of=p['at'], px=2.4), 'mid_' + n: dict({k: v for k, v in p.items() if k != 'at'}, cam='mid', of=p['at'], px=1.8)}
 b = NW * .5; patch = [list(np.round(on_lid(u, v, .004), 4)) for u, v in ((-.3, -.1), (.3, -.1), (.3, .4), (-.3, .4))]
 J = dict(shop='sacristy', camera=cam, room=room, mid=ts.middle(room, cam), top=TOP, title=[40, 942, 560, 44], says=[560, 10, 480, 52], back=[675, 938, 250, 50], dish=[168, 800], count=[112, 866, 112, 32], till=[1452, 196],
-    case=dict(zb=zb, zf=zf, w=W, rim=RIM, div=DIV, cw=cw, cd=cd, floor=FLOOR, cx=CX), head=[560, 268, 480, 28], cells=cells, lid=dict(LID, nw=NW), niche=niche, note=[68, 262, 236, 178],
+    case=dict(zb=zb, zf=zf, w=W, rim=RIM, div=DIV, cw=cw, cd=cd, floor=FLOOR, cx=CX), head=[560, 268, 480, 28], cells=cells, lid=dict(LID, nw=NW), niche=niche,
     cloth=dict(rect=[352, 742, 896, 176], head=[500, 704, 600, 28], at=[[800 + 162 * k, 796] for k in (0, -1, 1, -2, 2)], text=[70, 154]),
     sale=dict(rect=[1326, 284, 250, 584], head=[1326, 291, 246, 26], at=[[1449, 402], [1451, 668]], tag=[-46, 60, 92, 32], name=[97, 226], text=[121, 222]),
     hands=[[572, 103], [1030, 101]],

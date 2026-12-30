@@ -128,6 +128,130 @@ static func paths(host: Node, heroes: Array, close: Callable) -> Control:
 	_centre(p, foot + PAD.y - 6.0)
 	return p
 
+## Every card a hero has in this fight, one of each with how many, and how many of them are out of it. In name order, so
+## it never says which are left to draw.
+static func deck_of(h: Dictionary) -> Array:
+	var all := {}
+	for pile in ["draw", "hand", "discard", "next_hand", "exhaust"]:
+		for cid in h.get(pile, []):
+			var id := String(cid)
+			if not all.has(id):
+				all[id] = {"id": id, "n": 0, "out": 0}
+			all[id].n += 1
+			if pile == "exhaust":
+				all[id].out += 1
+	var out: Array = all.values()
+	out.sort_custom(func(a, b):
+		var x := String(Data.CARDS[a.id].name)
+		var y := String(Data.CARDS[b.id].name)
+		return a.id < b.id if x == y else x.naturalnocasecmp_to(y) < 0)
+	return out
+
+## A hero's deck, laid out as cards (Cole, 2026-12-29). The company's portraits stand down the left; a card pointed at
+## is shown large beside itself.
+static func deck(host: Node, id: int, close: Callable) -> Control:
+	var h: Dictionary = Combat.find(host.s, id)
+	var rows := deck_of(h)
+	var total := 0
+	var gone := 0
+	for r in rows:
+		total += int(r.n)
+		gone += int(r.out)
+	var w := 1500.0
+	var says := "[i]%d cards, in the order of their names.%s[/i]" % [total, " %d exhausted: out of this fight, and back in the deck after it." % gone if gone > 0 else ""]
+	var made := _sheet(host, "%s's deck" % h.name, says, Keys.name_of("deck"), w, close)
+	var p: Panel = made[0]
+	var top: float = made[1]
+	var foot := 900.0
+	var y := top + 4.0
+	for o in host.s.heroes:
+		var on: bool = int(o.id) == id
+		var b := Button.new()
+		b.flat = true
+		b.focus_mode = Control.FOCUS_NONE
+		b.set_meta("ink", true)
+		b.position = Vector2(PAD.x, y)
+		b.size = Vector2(112, 134)
+		b.tooltip_text = "" if on else "%s's deck." % o.name
+		b.mouse_default_cursor_shape = Control.CURSOR_ARROW if on else Control.CURSOR_POINTING_HAND
+		for st in ["normal", "hover", "pressed", "focus", "disabled"]:
+			b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+		p.add_child(b)
+		var ov := "res://assets/art/ui/portraits/%s_oval.png" % o.key
+		if ResourceLoader.exists(ov):
+			var tr := TextureRect.new()
+			tr.texture = load(ov)
+			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tr.position = Vector2(16, 0)
+			tr.size = Vector2(80, 96)
+			tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			tr.modulate = Color.WHITE if on else Color(0.72, 0.68, 0.62)
+			b.add_child(tr)
+			b.mouse_entered.connect(func(): tr.modulate = Color.WHITE)
+			b.mouse_exited.connect(func(): tr.modulate = Color.WHITE if on else Color(0.72, 0.68, 0.62))
+		var l := _label(b, String(o.name).get_slice(" ", 0), Vector2(0, 100), 112.0, 18, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		if not on:
+			var oid := int(o.id)
+			b.pressed.connect(func(): Sfx.play("ui.press"); host.turn_deck(oid))
+		y += 146.0
+	_line(p, Vector2(PAD.x + 128.0, top), foot - top - PAD.y, true)
+	var area := Rect2(PAD.x + 146.0, top, w - PAD.x * 2.0 - 146.0, foot - top - PAD.y)
+	var g := CampView.grid(maxi(1, rows.size()), area)
+	var k: float = float(g[1]) / UiCard.W
+	for i in rows.size():
+		var r: Dictionary = rows[i]
+		var at: Vector2 = g[0][i] - Vector2(UiCard.W, UiCard.H) * k / 2.0
+		var cv := UiCard.new()
+		cv.setup(host, -1, -1, r.id)
+		cv.scale = Vector2(k, k)
+		cv.position = at
+		cv.base_y = at.y
+		cv.reward_cb = func(): pass
+		cv.set_meta("walk_skip", true)
+		p.add_child(cv)
+		if int(r.out) >= int(r.n):
+			cv.modulate = Color(0.5, 0.46, 0.42)
+		_beside(p, cv)
+		var words := []
+		if int(r.n) > 1:
+			words.append("×%d" % int(r.n))
+		if int(r.out) > 0:
+			words.append("exhausted" if int(r.out) >= int(r.n) else "%d exhausted" % int(r.out))
+		if not words.is_empty():
+			var l := _label(p, " · ".join(words), Vector2(at.x, at.y + UiCard.H * k - 2.0), UiCard.W * k, 18, UiStyle.font_sc, UiStyle.RED_D)
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_centre(p, foot)
+	return p
+
+## A small card pointed at is shown at reading size beside itself.
+static func _beside(p: Control, cv: UiCard) -> void:
+	if cv.scale.x >= 0.95:
+		return   # it is at reading size where it lies
+	var big := [null]
+	cv.mouse_entered.connect(func():
+		if is_instance_valid(big[0]):
+			big[0].queue_free()
+		var m := UiCard.new()
+		m.setup(cv.main, -1, -1, cv.card_id)
+		m.scale = Vector2(1.3, 1.3)
+		var sz := Vector2(UiCard.W, UiCard.H) * 1.3
+		var r := Rect2(cv.position, Vector2(UiCard.W, UiCard.H) * cv.scale.x)
+		var x := r.end.x + 14.0 if r.end.x + 14.0 + sz.x < p.size.x - 12.0 else r.position.x - 14.0 - sz.x
+		m.position = Vector2(x, clampf(r.get_center().y - sz.y / 2.0, 12.0, p.size.y - sz.y - 12.0))
+		m.base_y = m.position.y
+		m.z_index = 5
+		p.add_child(m)
+		RunUI._no_mouse(m)
+		RunUI._no_mouse.call_deferred(m)   # the card builds its parts when it enters the tree
+		big[0] = m)
+	var away := func():
+		if is_instance_valid(big[0]):
+			big[0].queue_free()
+		big[0] = null
+	cv.mouse_exited.connect(away)
+	cv.tree_exiting.connect(away)
+
 static func _upper(t: String) -> String:
 	return t if t == "" else t.substr(0, 1).to_upper() + t.substr(1)
 
