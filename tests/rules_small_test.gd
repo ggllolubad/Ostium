@@ -60,5 +60,24 @@ func _init() -> void:
 	Combat._draw(s, h, 3)
 	ok(h.hand.size() == int(Combat.RULES.hand_cap) and h.draw.size() == 2, "and one short of full draws one")
 
+	# ---- Toxin holds Armor back for the round, not from each hit (Cole, 2026-12-30)
+	var soaks := func(tox: int, hits: Array, side := "enemies") -> int:
+		var q := Combat.new_state(["bulwark", "duelist", "elementalist"], ["t_plain"], 11)
+		Combat.start_round(q)
+		var t: Dictionary = q[side][0]
+		t.hp = 300
+		t.max_hp = 300
+		t.block = 0
+		t.armor = 4
+		t.plate = 12
+		t.elements.toxin = tox
+		for n in hits:
+			Combat._hurt(q, null, t, n, {})
+		return hits.reduce(func(a, b): return a + b, 0) - (300 - int(t.hp))
+	for side in ["enemies", "heroes"]:
+		ok(soaks.call(3, [18], side) == 3 and soaks.call(3, [6, 6, 6], side) == 3, "4 Armor under 3 Toxin soaks 3, from one hit or from three (%s)" % side)
+		ok(soaks.call(0, [18], side) == 12 and soaks.call(0, [6, 6, 6], side) == 12, "and 12 with no Toxin (%s)" % side)
+	ok(soaks.call(6, [6, 6]) == 0, "more Toxin than Armor leaves nothing to soak, and adds no harm")
+
 	print("FAILS: %d" % fails)
 	quit(1 if fails > 0 else 0)

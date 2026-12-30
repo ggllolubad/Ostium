@@ -114,6 +114,14 @@ Every hero's hand rests as a small tight fan under its hero (`REST_SCALE` 0.5). 
 
 - The merchant is met like a keeper of the abbey: `MerchantTable.before` is true while one stands before him, `sit_down()` / `step_back()` move the eye, and the ways on (Leave, Back to the camp) are only there before him. Tests that want the table call `ui.stall.sit_down(true)`. His ring of light is made by `tools/art/merchant/ring.py`.
 
+## The Tips book (2026-12-30)
+
+- `scripts/tips_book.gd`, opened in a fight with G or the word Tips (it replaced the Conjunctions sheet). Tabs and their pages are listed in `sections()`; a page is a function that writes on one leaf.
+- Its numbers are worked by `scripts/tip_sums.gd`, which plays the steps through `Combat` on a made-up foe. Never type a result into a page: change the rule and the page follows. Only the words in `TipsBook.CONJ` are by hand, and `tests/tips_book_test.gd` checks them against the rules, and that every page stays on its leaves.
+- It says how things work and leaves the reader to draw from it (Cole, 2026-12-30): no page tells a player what they did wrong.
+- The book is drawn: `art/abbey_mock/ink3/table_tips.py still` (about a minute here) writes `assets/art/ui/tips/book.webp`, `open.webp` (the tongues drawn out) and `nets` writes `laid.json`. The pages are written flat and lie on the leaves through `scripts/laid_ink.gd`, as on the keepers' tables.
+- Everything on a page is pen work: marks (`assets/art/ui/tips/marks`, made by `tools/art/ui/page_marks.py`), tally strokes for amounts, ruled lines, rubrics, card pictures as miniatures, heroes in brown ink. No boxes, bars, lit rings or framed icons.
+
 ## Settings, keys and controllers (2026-12-10)
 
 The settings sheet (`scripts/settings_panel.gd`) has four pages: Display, Sound, Game and Controls. Everything is saved in `settings.json` through `UiStyle.settings`.
