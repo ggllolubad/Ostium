@@ -902,5 +902,352 @@
     "You have earned a card the order had locked away. From now on it can be offered in rewards. Every locked card and the deed that earns it is in the Ledger, in my Codex."
    ]
   }
+ },
+ "crypt": {
+  "_doc": "The crypt's own lessons (Cole, 2026-12-30: it should fully teach combat, hand held). One a round, named by data/crypt.json (lessons), over hands it lays out so that the card spoken of is there. They hold the screen until each thing is done. covers: the ordinary tips a finished lesson stands for, so they are not told again below. Taught afresh each time the crypt is entered.",
+  "crypt_strike": {
+   "title": "Strike and Guard",
+   "group": "Combat",
+   "speaker": "abbot",
+   "covers": [
+    "combat_basics",
+    "combat_answer"
+   ],
+   "steps": [
+    {
+     "text": "This is the *Ordo*, the plan for the round. Foes write their part first: here is everything they will do.",
+     "target": "intents"
+    },
+    {
+     "text": "*{hp}→{left}*: what this round will do to {hero} if you do nothing. Let us do something.",
+     "target": "unit:{hero_id}"
+    },
+    {
+     "text": "First, strike. *Click Mace Blow*.",
+     "target": "card:bw_mace_blow",
+     "wait": "card_clicked"
+    },
+    {
+     "text": "*Click the rats*.",
+     "target": "foe:crypt_rats",
+     "wait": "queued"
+    },
+    {
+     "text": "Cards cost *vigour*, the coin in their corner. You had 2 and have 1 left. It does not keep, so spend it.",
+     "target": "vigour"
+    },
+    {
+     "text": "Now guard. *Click Brace*. It gives 6 *Block*, and Block stops physical blows this round.",
+     "target": "card:bw_brace",
+     "wait": "queued"
+    },
+    {
+     "text": "*{hp}*, and no arrow: the blow is stopped. Look at this number every round before you play.",
+     "target": "unit:{hero_id}"
+    },
+    {
+     "text": "*Play the Ordo*. Your cards go first, from left to right. Then the foes.",
+     "target": "commit",
+     "wait": "ordo_played"
+    }
+   ]
+  },
+  "crypt_read": {
+   "title": "Reading a Card",
+   "group": "Combat",
+   "speaker": "abbot",
+   "covers": [
+    "combat_order"
+   ],
+   "steps": [
+    {
+     "text": "Do not know a word? *Underlined words* explain themselves. Rest the pointer on one.",
+     "target": "card:bw_brace"
+    },
+    {
+     "text": "The breastplate is *Armor*. It soaks 6 damage of any kind, and is whole again every round.",
+     "target": "unit:{hero_id}"
+    },
+    {
+     "text": "Two vigour: two cards. Strike twice, or strike and guard? *Right-click* a card in the Ordo to take it back. Then *play*.",
+     "target": "commit",
+     "wait": "ordo_played",
+     "free": true,
+     "hand": false
+    }
+   ]
+  },
+  "crypt_momentum": {
+   "title": "The Duelist",
+   "group": "Callings",
+   "speaker": "abbot",
+   "covers": [
+    "calling_duelist"
+   ],
+   "steps": [
+    {
+     "text": "The *Duelist* joins you. Each hero brings 2 vigour, so now you have 4 to share.",
+     "target": "vigour"
+    },
+    {
+     "text": "The Duelist wins by *Momentum*: small cards first, all in a row, then one big one. *Click First Touch*.",
+     "target": "card:du_first_touch",
+     "wait": "card_clicked"
+    },
+    {
+     "text": "*Click the Grub*. This card is free and gives 1 Momentum.",
+     "target": "foe:ossuary_grub",
+     "wait": "queued"
+    },
+    {
+     "text": "*Click Sighting Cut*. Acting twice in a row gives 1 more Momentum, and the cut *Marks* the foe.",
+     "target": "card:du_sighting_cut",
+     "wait": "card_clicked"
+    },
+    {
+     "text": "*The Grub again*.",
+     "target": "foe:ossuary_grub",
+     "wait": "queued"
+    },
+    {
+     "text": "Now the big one. *Click Close the Measure*. A *Finisher* spends all Momentum, and this one strikes a Marked foe twice.",
+     "target": "card:du_close_the_measure",
+     "wait": "card_clicked"
+    },
+    {
+     "text": "*Finish it on the Grub*.",
+     "target": "foe:ossuary_grub",
+     "wait": "queued"
+    },
+    {
+     "text": "Three cards, one hero, in a row. Another hero’s card between them would break the chain. *Drag* cards here to reorder them.",
+     "target": "ordo"
+    },
+    {
+     "text": "One vigour left: strike the rats. The Grub will hurt the Duelist this round, and next round you will stop it. *Play*.",
+     "target": "commit",
+     "wait": "ordo_played",
+     "free": true,
+     "hand": false
+    }
+   ]
+  },
+  "crypt_guard": {
+   "title": "The Bulwark",
+   "group": "Callings",
+   "speaker": "abbot",
+   "covers": [
+    "calling_bulwark"
+   ],
+   "steps": [
+    {
+     "text": "The Grub comes up under whoever stands *last*. That is the Duelist, who has no Armor.",
+     "target": "intents"
+    },
+    {
+     "text": "The thing before each hand is that hero’s own *skill*. The Bulwark’s costs nothing. *Click Bar the Door*.",
+     "target": "kitof:bw_k_bar_the_door",
+     "wait": "kit_clicked"
+    },
+    {
+     "text": "*Click the Duelist*. The Bulwark now takes every blow meant for them.",
+     "target": "hero:duelist",
+     "wait": "queued"
+    },
+    {
+     "text": "That blow needs stopping too. *Click Brace*.",
+     "target": "card:bw_brace",
+     "wait": "queued"
+    },
+    {
+     "text": "*Click Overhand*. It adds half the Bulwark’s Block to the blow, so Brace had to come first.",
+     "target": "card:bw_over_the_rim",
+     "wait": "card_clicked"
+    },
+    {
+     "text": "*Click the Grub*.",
+     "target": "foe:ossuary_grub",
+     "wait": "queued"
+    },
+    {
+     "text": "Guard, then strike with what the guard gave you: that is the Bulwark. Spend what is left, and *play*.",
+     "target": "commit",
+     "wait": "ordo_played",
+     "free": true,
+     "hand": false
+    }
+   ]
+  },
+  "crypt_ranks": {
+   "title": "Where They Stand",
+   "group": "Combat",
+   "speaker": "abbot",
+   "covers": [
+    "combat_ranks",
+    "combat_swap"
+   ],
+   "steps": [
+    {
+     "text": "The numbers under the art are *ranks*. Left of the arrow, where this hero must stand. Right of it, which foes it reaches.",
+     "target": "card:du_lunge"
+    },
+    {
+     "text": "Rank 1 is the front, where most blows land. Lunge *Advances*: it steps the Duelist forward one rank as it strikes.",
+     "target": "heroes"
+    },
+    {
+     "text": "*Swap* trades two neighbours. If a hero cannot play a card, or stands where a blow will land, move them.",
+     "target": "swap"
+    },
+    {
+     "text": "*Parry* is the Duelist’s guard: it dodges the next hit and strikes back. The rest is yours. Then *play*.",
+     "target": "commit",
+     "wait": "ordo_played",
+     "free": true,
+     "hand": false
+    }
+   ]
+  },
+  "crypt_course": {
+   "title": "The Elementalist",
+   "group": "Callings",
+   "speaker": "abbot",
+   "covers": [
+    "calling_elementalist",
+    "combat_foes"
+   ],
+   "steps": [
+    {
+     "text": "The *Elementalist* joins, and lays *courses*: fire, frost, lightning, water, toxin and void. They stay on a foe and harm it.",
+     "target": "unit:{hero_id}"
+    },
+    {
+     "text": "Signs under a foe: a *red ring* is a weakness, a *lock* an immunity. Fire does nothing to the Skull. Water does more.",
+     "target": "foe:votive_lamp"
+    },
+    {
+     "text": "The Elementalist holds Fire now. *Click the Signet* to change it.",
+     "target": "kitof:el_turn_the_ring",
+     "wait": "course_asked"
+    },
+    {
+     "text": "*Choose Water*.",
+     "target": "course:water",
+     "wait": "kit:el_turn_the_ring"
+    },
+    {
+     "text": "*Click Ink Bolt*. *Attuned* means it lays the course the Elementalist holds: 2 Water, and more on a foe weak to it.",
+     "target": "card:el_ink_bolt",
+     "wait": "card_clicked"
+    },
+    {
+     "text": "*Click the Skull*.",
+     "target": "foe:votive_lamp",
+     "wait": "queued"
+    },
+    {
+     "text": "Four vigour left. The bats hit everyone, softly. Build Momentum, guard, or strike. Then *play*.",
+     "target": "commit",
+     "wait": "ordo_played",
+     "free": true,
+     "hand": false
+    }
+   ]
+  },
+  "crypt_conj": {
+   "title": "Conjunctions",
+   "group": "Combat",
+   "speaker": "abbot",
+   "covers": [
+    "combat_courses",
+    "combat_conj"
+   ],
+   "steps": [
+    {
+     "text": "The Water stayed: it is *Soaked*, and its flame cannot light again. Stacks fade by 1 each round. Rest the pointer on them.",
+     "target": "stacks:{foe_id}"
+    },
+    {
+     "text": "Two different courses on one foe burst: a *Conjunction*. Water and Frost make *Freeze*. *Click the Signet*.",
+     "target": "kitof:el_turn_the_ring",
+     "wait": "course_asked"
+    },
+    {
+     "text": "*Choose Frost*.",
+     "target": "course:frost",
+     "wait": "kit:el_turn_the_ring"
+    },
+    {
+     "text": "One of the two must be *Volatile*. This card’s is. *Click Sigil Flick*.",
+     "target": "card:el_sigil_flick",
+     "wait": "card_clicked"
+    },
+    {
+     "text": "*Click the Skull*.",
+     "target": "foe:votive_lamp",
+     "wait": "queued"
+    },
+    {
+     "text": "*Freeze*: the Skull loses its turn, and its line here says so. There are fifteen pairs, each with its own effect.",
+     "target": "intents"
+    },
+    {
+     "text": "Spend the rest as you like. Then *play*.",
+     "target": "commit",
+     "wait": "ordo_played",
+     "free": true,
+     "hand": false
+    }
+   ]
+  },
+  "crypt_ward": {
+   "title": "Ward",
+   "group": "Combat",
+   "speaker": "abbot",
+   "covers": [
+    "combat_defences"
+   ],
+   "steps": [
+    {
+     "text": "Foes lay courses too. The Skull will spit *Fire* on the Elementalist, and Block does not stop a course.",
+     "target": "intents"
+    },
+    {
+     "text": "*Ward* does: each Ward cancels one stack. *Click Ward Sigil*.",
+     "target": "card:el_ward_sigil",
+     "wait": "card_clicked"
+    },
+    {
+     "text": "*Click the Elementalist*.",
+     "target": "hero:elementalist",
+     "wait": "queued"
+    },
+    {
+     "text": "Blows: *Block*. Courses: *Ward*. Any damage: *Armor*. Now finish them, and *play*.",
+     "target": "commit",
+     "wait": "ordo_played",
+     "free": true,
+     "hand": false
+    }
+   ]
+  },
+  "crypt_alone": {
+   "title": "Your Own Fight",
+   "group": "Combat",
+   "speaker": "abbot",
+   "covers": [],
+   "steps": [
+    {
+     "text": "This last fight is yours. Read their plan, look at the numbers, spend your vigour.",
+     "target": "intents"
+    },
+    {
+     "text": "Lost, now or later? *Click {tips}*, or press {key_glossary}, in any fight. {tips_say}",
+     "target": "bar:{tips}",
+     "wait": "tips_open",
+     "free": true
+    }
+   ]
+  }
  }
 }

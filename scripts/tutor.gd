@@ -73,7 +73,7 @@ static func data() -> Dictionary:
 	return _data
 
 static func lesson_of(id: String) -> Dictionary:
-	return data().get("lessons", {}).get(id, {})
+	return data().get("lessons", {}).get(id, data().get("crypt", {}).get(id, {}))
 
 static func speaker(key: String) -> String:
 	return String(data().get("speakers", {}).get(key, key))
@@ -164,7 +164,13 @@ static func event(name: String) -> void:
 	if w == "":
 		return
 	w = inst._fill(w)
+	if name == "aim_dropped":   # Esc or a right-click let go of the card: ask for it again
+		if inst.step > 0 and (w == "queued" or w.begins_with("kit:")) and String(inst.lesson.steps[inst.step - 1].get("wait", "")) in ["card_clicked", "kit_clicked", "course_asked"]:
+			inst.step -= 1
+			inst._show()
+		return
 	if name == w or (w.ends_with("*") and name.begins_with(w.trim_suffix("*"))):
+		inst.recent.clear()   # spent, with all that led up to it: a next step only takes what comes after (a self-aimed card is clicked, then queued)
 		inst._advance.call_deferred()
 	elif bool(inst._cur().get("free", false)) and (name == "ordo_played" or name.begins_with("room:") or name.begins_with("place:")):
 		inst._finish(true)   # the player went on without it: the tip does not follow them
@@ -317,6 +323,10 @@ func _finish(_skipped: bool) -> void:
 		Telemetry.event("lesson_ended" if _skipped else "lesson_done", "%s@%d" % [lesson_id, step])   # where players give up on a lesson
 	if lesson_id != "" and not done_list().has(lesson_id):
 		done_list().append(lesson_id)
+		if not _skipped:   # a lesson of the crypt, heard out, stands for the ordinary tips it covers
+			for id in lesson.get("covers", []):
+				if not done_list().has(id):
+					done_list().append(id)
 		Run.meta_save()
 	lesson_id = ""
 	lesson = {}

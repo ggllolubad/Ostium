@@ -68,12 +68,27 @@ func _initialize() -> void:
 	for id in d.order:
 		for st in d.lessons[id].steps:
 			var who := String(st.get("target", "")).get_slice(":", 0)
-			if who != "" and not ["card", "unit", "stacks", "foes", "ordo", "intents", "commit", "swap", "belt", "kitof", "bar", "hub", "prepare", "table", "company", "run"].has(who):
+			if who != "" and not ["card", "unit", "stacks", "foes", "ordo", "intents", "commit", "swap", "belt", "kitof", "bar", "foe", "hero", "course", "heroes", "vigour", "hub", "prepare", "table", "company", "run"].has(who):
 				ok(false, "%s: nobody answers for the target %s" % [id, who])
 	for f in Data.CRYPT.fights:
 		for id in f.teach:
 			if not d.lessons.has(id):
 				ok(false, "crypt names a missing tip: " + id)
+		for id in f.lessons.values():
+			if not d.crypt.has(id):
+				ok(false, "crypt names a missing lesson: " + id)
+				continue
+			for st in d.crypt[id].steps:
+				if String(st.text).split(" ").size() > 25 or String(st.text).count("*") % 2 != 0 or not st.has("target"):
+					ok(false, "%s: over 25 words, a star without its pair, or pointing at nothing: %s" % [id, st.text])
+			for c in d.crypt[id].covers:
+				if not d.lessons.has(c):
+					ok(false, "%s covers a missing tip: %s" % [id, c])
+		for rd in f.hands:   # every card laid in a hand is in that hero's starting deck, as often as it is laid
+			for k in f.hands[rd]:
+				for c in f.hands[rd][k]:
+					if f.hands[rd][k].count(c) > Data.HEROES[k].deck.count(c):
+						ok(false, "%s round %s: %s has too few of %s" % [f.name, rd, k, c])
 	m = load("res://scenes/main.tscn").instantiate()
 	root.add_child(m)
 	await wait(3)
@@ -112,77 +127,37 @@ func _initialize() -> void:
 			break
 		await process_frame
 	await wait(20)
-	ok(tip() == "combat_basics", "first fight: the first tip")
+	ok(tip() == "crypt_strike", "first fight: the crypt's first lesson")
 	await shot("4_fight_foes")
 	await read_on()
 	ok(Tutor.inst.step == 1, "a click moves a reading step on")
 	await read_on()
-	ok(Tutor.inst.step == 1, "a click does not skip a step to do")
+	await read_on()
+	ok(Tutor.inst.step == 2, "a click does not skip a step to do")
 	await shot("5_fight_card")
-	var cid: String = Tutor.inst.ctx.card_id
-	for h in m.s.heroes:
-		if h.hand.has(cid):
-			m.on_card_clicked(h.id, h.hand.find(cid))
-			break
+	var him: Dictionary = m.s.heroes[0]
+	m.on_card_clicked(him.id, him.hand.find("bw_mace_blow"))
 	await wait(3)
-	ok(Tutor.inst.step == 2, "clicking the card moves on")
+	ok(Tutor.inst.step == 3, "clicking the card moves on")
+	m.cancel_targeting()   # Esc
+	await wait(3)
+	ok(Tutor.inst.step == 2, "letting go of the card asks for it again")
+	m.on_card_clicked(him.id, him.hand.find("bw_mace_blow"))
+	await wait(3)
 	await shot("6_fight_aim")
 	m.on_unit_clicked(m.valid_targets[0])
 	await wait(3)
-	ok(Tutor.inst.step == 3, "aiming it moves on")
+	ok(Tutor.inst.step == 4, "aiming it moves on")
 	await shot("7_fight_play")
-	var seen := {"combat_basics": true}
-	var per_round := []
-	for fight in 4:
-		for rd in 4:
-			if m.s.outcome != "":
-				break
-			m._commit()
-			var t0 := Time.get_ticks_msec()
-			while m.resolving and m.s.outcome == "" and Time.get_ticks_msec() - t0 < 60000:
-				await process_frame
-			await wait(5)
-			if m.s.outcome != "":
-				break
-			var got := []
-			if tip() == "":   # the Ordo's tip waits for a card in it
-				for h in m.s.heroes:
-					for i in h.hand.size():
-						if m.plan.is_empty() and Data.CARDS[h.hand[i]].target == "enemy":
-							m.on_card_clicked(h.id, i)
-							if not m.valid_targets.is_empty():
-								m.on_unit_clicked(m.valid_targets[0])
-				await wait(3)
-			for g in 6:
-				if tip() == "":
-					break
-				if not got.has(tip()):
-					got.append(tip())
-					await shot("f%d_r%d_%s" % [fight + 1, int(m.s.round), tip()])
-				var was: int = Tutor.inst.step
-				if String(Tutor.inst._cur().get("wait", "")).begins_with("kit:"):
-					Tutor.inst._finish(true)
-				elif String(Tutor.inst._cur().get("wait", "")) != "":
-					Tutor.inst._advance()
-				else:
-					await read_on()
-				await wait(2)
-			per_round.append(got.size())
-			for id in got:
-				seen[id] = true
-		if fight < 3:
-			Tutor.inst._finish(true)
-			m._crypt_next()
-			var t1 := Time.get_ticks_msec()
-			while Time.get_ticks_msec() - t1 < 40000:
-				await process_frame
-				if m.crypt_pos == fight + 1 and not m.s.is_empty() and m.s.outcome == "" and int(m.s.round) == 1 and not m.resolving and tip() != "":
-					break
-			await wait(20)
-			if tip() != "":
-				await shot("f%d_r1_%s" % [fight + 2, tip()])
-				seen[tip()] = true
-				Tutor.inst._finish(true)
+	Tutor.inst._finish(false)
+	ok(Tutor.is_done("combat_basics") and Tutor.is_done("combat_answer"), "a lesson heard out stands for the ordinary tips it covers")
+	# the whole crypt, lesson by lesson: tests/crypt_walk_test.gd. Here its last fight, where the ordinary tips take over
+	m.crypt_pos = 3
+	Tutor.done_list().append("crypt_alone")
+	Tutor.done_list().append_array(["combat_order", "combat_ranks", "combat_foes", "calling_bulwark", "calling_elementalist"])
+	m._start_crypt_fight()
+	await wait(30)
+	Tutor.inst._finish(true)
 	# a course on a foe, then a card that would meet it: each has its tip, a round apart
 	for id in ["combat_courses", "combat_conj", "calling_duelist"]:
 		Tutor.done_list().erase(id)
@@ -203,8 +178,6 @@ func _initialize() -> void:
 		await wait(3)
 		ok(tip() == "combat_conj", "then the Conjunction (%s)" % tip())
 		await shot("9_conj")
-	print("tips seen: ", seen.keys())
-	ok(per_round.max() <= 1, "never more than one tip a round (%s)" % str(per_round))
 	Tutor.inst._finish(true)
 	# the settings switch
 	m.crypt = false

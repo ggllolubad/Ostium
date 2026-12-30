@@ -935,7 +935,9 @@ func start_crypt() -> void:
 	crypt_pos = 0
 	carry = {}
 	attempt = 0
-	party = ["bulwark", "duelist", "elementalist"]
+	_ensure_run_ui()
+	for id in Tutor.data().get("crypt", {}):   # the crypt teaches afresh each time it is entered
+		Tutor.done_list().erase(id)
 	_start_crypt_fight()
 
 ## Entering a fight without freezing the screen (2026-12-10). The fight's pictures (`paths`, from FightLoad) load on
@@ -986,6 +988,7 @@ func warm_company() -> void:
 
 func _start_crypt_fight() -> void:
 	var f0: Dictionary = Data.CRYPT.fights[crypt_pos]
+	party = f0.heroes.duplicate()   # the company grows a hero at a time, front rank first
 	var foes := []
 	for o in f0.enemies:
 		foes.append(o.key)
@@ -1026,7 +1029,6 @@ func _build_crypt_fight() -> void:
 		"world": "crypt"})
 
 func _crypt_next() -> void:
-	carry = {}
 	for h in s.heroes:
 		var deck: Array = h.deck.duplicate()
 		if spoils.has(h.key):
@@ -1035,6 +1037,26 @@ func _crypt_next() -> void:
 	attempt = 0
 	crypt_pos += 1
 	_start_crypt_fight()
+
+## The cards a crypt lesson speaks of are in hand when it speaks (data/crypt.json, "hands"): each named hero's hand is
+## laid from their own deck, in that order. With tips off the hands are drawn as in any fight.
+func _crypt_hands() -> void:
+	if not crypt or not Tutor.enabled():
+		return
+	var want: Dictionary = Data.CRYPT.fights[crypt_pos].get("hands", {}).get(str(int(s.round)), {})
+	for h in s.heroes:
+		if not want.has(h.key):
+			continue
+		var pool: Array = h.draw + h.hand   # what is not in the hand lies on the draw pile; what was played stays played
+		var hand := []
+		for cid in want[h.key]:
+			for from in [pool, h.discard]:
+				if from.has(cid):
+					from.erase(cid)
+					hand.append(cid)
+					break
+		h.hand = hand
+		h.draw = pool
 
 ## The crypt is done: the Abbot's thanks the first time, back up to the church. A tip whose moment never came waits for
 ## the first real fight.
@@ -1093,6 +1115,8 @@ func resume_run_fight(f: Dictionary) -> void:
 func _begin_fight(e: Dictionary, fresh := true) -> void:
 	_fit_stage()
 	board.visible = true
+	if hub != null:
+		hub.visible = false   # the demo comes to the crypt straight from the title
 	if run_ui != null:
 		run_ui.visible = false
 	for v in unit_views.values():
@@ -1110,6 +1134,7 @@ func _begin_fight(e: Dictionary, fresh := true) -> void:
 	HandThing._was = {}
 	if fresh:
 		Combat.start_round(s)
+		_crypt_hands()
 	active_hero = s.heroes[0].id
 	resolving = false
 	title_l.text = "Of %s · %s" % [Data.WORLDS.get(e.get("world", "drowned"), Data.WORLDS.drowned).name.replace("The ", "the "), e.name]
@@ -2606,6 +2631,7 @@ func on_kit_clicked(hid: int, kid: String) -> void:
 	if c.cost > energy_left():
 		_hint("Not enough vigour.")
 		return
+	Tutor.event("kit_clicked")
 	_begin_action({"hero": hid, "card": kid, "source": "kit", "hand_index": -1, "target": -1, "x": 0, "cost": c.cost})
 
 var course_pick: Control = null
@@ -2662,6 +2688,7 @@ func _pick_course(a: Dictionary) -> void:
 		b.focus_mode = Control.FOCUS_NONE
 		b.disabled = bar_now and i == now
 		var ci := i
+		b.set_meta("course", el)
 		b.pressed.connect(func():
 			_close_course_pick()
 			var a2 := a.duplicate()
@@ -2688,6 +2715,7 @@ func _pick_course(a: Dictionary) -> void:
 	course_pick = p   # held so a pick, Cancel, or Esc closes it
 	p.reset_size()
 	p.position = Vector2((1600.0 - p.size.x) / 2.0, 430.0)
+	Tutor.event("course_asked")
 
 func _begin_action(a: Dictionary) -> void:
 	var c: Dictionary = Data.CARDS[a.card]
@@ -2744,9 +2772,13 @@ func on_unit_hover(id: int, on: bool) -> void:
 	light_hero(id, on, "stage")
 
 func cancel_targeting() -> void:
+	if course_pick != null and is_instance_valid(course_pick) and not course_pick.is_queued_for_deletion():
+		Tutor.event("aim_dropped")
 	_close_course_pick()   # Esc, right-click and playing the Ordo close the course picker too
 	if targeting.is_empty() and offering.is_empty():
 		return
+	if not resolving:
+		Tutor.event("aim_dropped")   # a tip that was asking for the target asks for the card again
 	targeting = {}
 	valid_targets = []
 	offering = {}
@@ -2896,6 +2928,7 @@ func _toggle_glossary() -> void:
 		glossary = null
 		return
 	glossary = FightSheets.conjunctions(self, _toggle_glossary)
+	Tutor.event("tips_open")
 
 ## The paths glossary (Cole, 2026-12-09): for each calling in the fight, its paths' riders and masteries, shown from
 ## the start, and its six hybrids, each hidden until that deck-into-path pairing has been walked once.
@@ -3063,6 +3096,7 @@ func _commit() -> void:
 				_coop_ui.queue_free()   # the callouts and the Ready roll belong to the fight
 		return
 	Combat.start_round(s)
+	_crypt_hands()
 	Sfx.play("round.start")
 	Sfx.play("card.draw", {"delay": 0.15})
 	if run_mode:
@@ -3908,8 +3942,23 @@ func _tutor_targets() -> void:
 				return c.get_global_rect()
 		return Rect2())
 	Tutor.provide("unit", func(id: String) -> Rect2:
-		var v = unit_views.get(int(id))
-		return v.frame_rect() if v != null and is_instance_valid(v) else Rect2())
+		return _tip_at(int(id)))
+	Tutor.provide("foe", func(key: String) -> Rect2:   # by what it is, the first of them still standing
+		for e in s.get("enemies", []):
+			if e.key == key and not e.dead:
+				return _tip_at(int(e.id))
+		return Rect2())
+	Tutor.provide("hero", func(key: String) -> Rect2:
+		for h in s.get("heroes", []):
+			if h.key == key:
+				return _tip_at(int(h.id))
+		return Rect2())
+	Tutor.provide("course", func(el: String) -> Rect2:   # a course on the sheet that asks for one
+		if course_pick != null and is_instance_valid(course_pick):
+			for b in course_pick.find_children("*", "Button", true, false):
+				if String(b.get_meta("course", "")) == el:
+					return b.get_global_rect()
+		return Rect2())
 	Tutor.provide("foes", func(_x: String) -> Rect2: return _units_rect(s.get("enemies", [])))
 	Tutor.provide("heroes", func(_x: String) -> Rect2: return _units_rect(s.get("heroes", [])))
 	Tutor.provide("ordo", func(_x: String) -> Rect2: return (timeline_plan.get_parent() as Control).get_global_rect())
@@ -3929,10 +3978,8 @@ func _tutor_targets() -> void:
 				r = r.merge((c as Control).get_global_rect())
 		return r)
 	Tutor.provide("bar", func(word: String) -> Rect2:   # a word of the bar over the fight
-		for c in get_children():
-			if c is Button and c.text == word and c.is_visible_in_tree():
-				return c.get_global_rect()
-		return Rect2())
+		var c := _bar_word(word)
+		return c.get_global_rect() if c != null and c.is_visible_in_tree() else Rect2())
 	TutorSpots.install(self)
 	Tutor.provide("vigour", func(_x: String) -> Rect2: return energy_view.get_global_rect())
 	Tutor.provide("commit", func(_x: String) -> Rect2: return commit_btn.get_global_rect())
@@ -3961,6 +4008,21 @@ func _tutor_targets() -> void:
 				r = r.merge(c.get_global_rect())
 		return r)
 
+## The fighter a tip rings. While it waits for them to be clicked, anywhere in the ring will do (ui_unit.gd _has_point):
+## the Skull floats over its cart, and a click between the two is a click on the Skull to whoever was told to click it.
+var _tip_unit := -1
+var _tip_unit_frame := -9
+func _tip_at(id: int) -> Rect2:
+	var v = unit_views.get(id)
+	if v == null or not is_instance_valid(v):
+		return Rect2()
+	_tip_unit = id
+	_tip_unit_frame = Engine.get_process_frames()
+	return v.frame_rect()
+
+func tip_asks_for(id: int) -> bool:
+	return id == _tip_unit and Engine.get_process_frames() - _tip_unit_frame <= 2 and not targeting.is_empty()
+
 func _units_rect(units: Array) -> Rect2:
 	var r := Rect2()
 	for u in units:
@@ -3977,6 +4039,8 @@ func _tutor_combat() -> void:
 		return
 	_order_tip = false
 	if Tutor.busy():
+		return
+	if crypt and _crypt_lesson():
 		return
 	# one tip a round (2026-12-23), whichever matters most now; the rest keep until a later round. Each is [id, context]
 	var due := []
@@ -4052,6 +4116,30 @@ func _tutor_combat() -> void:
 			else:
 				Tutor.offer(d[0], d[1])
 			return
+
+func _bar_word(word: String) -> Button:
+	for c in fight_root.get_children() if fight_root != null else get_children():
+		if c is Button and c.text == word:
+			return c
+	return null
+
+## The crypt's own lesson for this round (data/crypt.json, "lessons"), about the newest hero of the fight.
+func _crypt_lesson() -> bool:
+	var id := String(Data.CRYPT.fights[crypt_pos].get("lessons", {}).get(str(int(s.round)), ""))
+	if id == "" or Tutor.is_done(id):
+		return false
+	var h: Dictionary = s.heroes[0]
+	for x in s.heroes:
+		if x.key == Data.CRYPT.fights[crypt_pos].heroes[-1]:
+			h = x
+	var laid: Dictionary = s.enemies[0]
+	for e in s.enemies:
+		if Data.ELEMENTS.any(func(el): return e.elements[el] > 0):
+			laid = e
+	Tutor.offer(id, {"hero": h.name, "hero_id": h.id, "hp": int(h.hp), "left": unit_views[h.id].pred_hp, "foe": laid.name, "foe_id": laid.id,
+		"tips": "Tips" if _bar_word("Tips") != null else "Conjunctions",
+		"tips_say": "Every rule is in it." if _bar_word("Tips") != null else "All fifteen pairs are in it."})   # the book's name on the bar, once it is there
+	return true
 
 ## A Block card this hero can play on themselves when the round is about to cost them something, or "".
 func _guard_card(h: Dictionary) -> String:

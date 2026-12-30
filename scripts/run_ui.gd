@@ -1227,7 +1227,7 @@ func show_prepare() -> void:
 		var sh: Dictionary = Data.SHAPES.shapes[k]
 		var on: bool = k == hub_obj
 		var kk: String = k
-		var tip: String = "%s\n%s\nBest for: %s." % [sh.name, sh.text, sh.focus]
+		var tip: String = "%s\n%s\nBest for: %s." % [sh.name, String(sh.text).replace("Thirteen layers", "Eight layers") if Demo.active() else sh.text, sh.focus]
 		if board.has(k):
 			tip += "\nPosted by the Prior: " + String(Data.SHAPES.board.bonuses[board[k]].long)
 		sugg_key = "shape:" + k
@@ -1236,7 +1236,7 @@ func show_prepare() -> void:
 		Ink.row(sb, on)   # a line of the Prior's list, not a plate (review 2026-12-17)
 		_lbl(sh.name, Vector2(124, sy + 5), Vector2(260, 26), 19, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var sg := _suggested("shape:" + k)
-		_lbl(sg if sg != "" else (("%s · %s" % [sh.short, sh.focus]) if String(sh.short).to_lower().contains("layers") else "%s · %d layers · %s" % [sh.short, int(sh.layers), sh.focus]), Vector2(124, sy + 30), Vector2(420, 22), 16, UiStyle.font_sc if sg != "" else UiStyle.font_it, UiStyle.RED_D if sg != "" else UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_lbl(sg if sg != "" else (("%s · %s" % [sh.short, sh.focus]) if String(sh.short).to_lower().contains("layers") else "%s · %d layers · %s" % [sh.short, Run.layers_of(k), sh.focus]), Vector2(124, sy + 30), Vector2(420, 22), 16, UiStyle.font_sc if sg != "" else UiStyle.font_it, UiStyle.RED_D if sg != "" else UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		if board.has(k):
 			var post := _lbl("Posted: " + String(Data.SHAPES.board.bonuses[board[k]].text), Vector2(330, sy + 6), Vector2(212, 22), 15, UiStyle.font_sc, UiStyle.RED_D)
 			post.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -4789,7 +4789,7 @@ func show_threshold() -> void:
 		var sb := _btn("", Vector2(sx, sy), Vector2(SIDE, 52), func(): thr_shape = kk; show_threshold(), null, "%s\n%s\nBest for: %s." % [sh.name, sh.text, sh.focus])
 		Ink.row(sb, on)
 		_lbl(String(sh.name), Vector2(sx + 18, sy + 3), Vector2(SIDE - 30, 24), 19, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_lbl("%d layers \u00b7 %s" % [int(sh.layers), sh.focus], Vector2(sx + 18, sy + 27), Vector2(SIDE - 30, 20), 16, UiStyle.font_it, UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_lbl("%d layers \u00b7 %s" % [Run.layers_of(k), sh.focus], Vector2(sx + 18, sy + 27), Vector2(SIDE - 30, 20), 16, UiStyle.font_it, UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		sy += 58
 	var coms: Array = Data.COMMISSIONS.get(thr_world, [])
 	if thr_shape == "hunt" and not coms.is_empty():

@@ -9,7 +9,7 @@ func _init() -> void:
 			for sd in N:
 				var keys := []
 				for o in f.enemies: keys.append(o.key)
-				var s = Combat.new_state(["bulwark", "duelist", "elementalist"], keys, 4000 + i * 17 + sd * 131)
+				var s = Combat.new_state(f.heroes, keys, 4000 + i * 17 + sd * 131)
 				s.no_enrage = true
 				s.sim = false
 				s.foe_dmg = float(f.get("dmg", 0.6))
@@ -33,6 +33,6 @@ func _init() -> void:
 					Combat.end_round(s)
 				var hp1 := 0
 				for h in s.heroes: hp1 += h.hp
-				won += int(s.outcome == "victory"); rn += r; lost += hp0 - hp1; dead += 3 - s.heroes.size(); mx = max(mx, r)
+				won += int(s.outcome == "victory"); rn += r; lost += hp0 - hp1; dead += f.heroes.size() - s.heroes.size(); mx = max(mx, r)
 			print("%s fight %d %s: won %d/%d, rounds %.1f (most %d), cards %.0f, hp lost %.0f, deaths %.2f" % [lv, i + 1, f.name, won, N, rn / N, mx, acts / N, lost / N, dead / N])
 	quit()

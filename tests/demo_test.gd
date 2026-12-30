@@ -36,15 +36,21 @@ func _init() -> void:
 	Run.meta = {}
 	Run.meta_load()
 	Demo._on = 0
+	Run.meta.cleared = ["drowned"]   # a new player is spared it in the full game as well, until a world is won
 	var hard := rooms(1)
 	ok(hard.has(Demo.NOT_FIRST[0]), "the full game may open on %s" % Demo.NOT_FIRST[0])
+	Run.meta.cleared = []
+	ok(not rooms(1).has(Demo.NOT_FIRST[0]), "but not on a player's first descents")
 	descend(7)
+	ok(Run.layers() == 13, "the full game's Hunt is 13 layers")
 	var full := [hp_at(1), hp_at(12)]
 	Demo._on = 1
+	ok(Run.layers() == 13, "a demo descent saved before keeps the length of its map")
 	var soft := rooms(1)
 	ok(not soft.is_empty() and not soft.has(Demo.NOT_FIRST[0]), "the demo does not (%s)" % str(soft.keys()))
 	descend(7)
-	var eased := [hp_at(1), hp_at(12)]
+	ok(Run.layers() == Demo.LAYERS and Run.r.map.layers.size() == Demo.LAYERS, "the demo's is %d" % Demo.LAYERS)
+	var eased := [hp_at(1), hp_at(Demo.LAYERS - 1)]
 	ok(is_equal_approx(eased[0] / full[0], Demo.EASE_FROM) and is_equal_approx(eased[1] / full[1], Demo.EASE_TO), "foes start gentler and rise to the King (%.2f, %.2f)" % [eased[0] / full[0], eased[1] / full[1]])
 	Run.meta.demo_done = true
 	ok(is_equal_approx(hp_at(1), full[0]), "once the King has fallen it plays as the full game does")
@@ -54,7 +60,7 @@ func _init() -> void:
 	for f in Data.CRYPT.fights:
 		for e in f.enemies:
 			ok(not Data.ENEMIES[e.key].get("flags", []).has("swarm"), "%s: %s takes a card's full damage" % [f.name, e.key])
-	ok(Data.CRYPT.fights[0].teach.slice(0, 2) == ["combat_basics", "combat_answer"], "the second thing taught is what the round will cost")
+	ok(Data.CRYPT.fights.map(func(f): return f.heroes.size()) == [1, 2, 3, 3], "the crypt's company grows a hero at a time")
 	SaveIO.remove(Run.meta_path())
 	SaveIO.remove(Run.run_path())
 	print("demo_test: %s" % ("PASS" if fails == 0 else "%d failed" % fails))

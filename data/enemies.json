@@ -35881,16 +35881,22 @@
 },
 "intents": {
 "spit": {
-"name": "Spit Wax",
+"name": "Spit Embers",
 "kind": "attack",
 "target": "back",
 "fx": [
 {
 "t": "dmg",
-"n": 4
+"n": 3
+},
+{
+"t": "apply",
+"n": 2,
+"e": "fire",
+"attr": "stable"
 }
 ],
-"text": "4 to the rearmost hero"
+"text": "3 and 2 Burn to the rearmost hero"
 },
 "flare": {
 "name": "Flare",
@@ -35907,11 +35913,11 @@
 },
 "ai": [
 {
-"use": "flare",
-"every": 2
+"use": "spit",
+"if": "round>2"
 },
 {
-"use": "spit"
+"use": "flare"
 }
 ],
 "traits": [

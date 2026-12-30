@@ -12,6 +12,7 @@ extends RefCounted
 const WORLD := "drowned"
 const RULER := "drowned_king"   # the one Hunt the demo offers (Cole, 2026-12-06: the church, the crypt and one ruler)
 const BUILDING := "church"      # the only building of the abbey yard the demo opens; the view stays turned to it
+const LAYERS := 8               # its Hunt is shorter than the full game's 13 (Cole, 2026-12-30)
 const FULL_GAME := "https://greylanternproductions.itch.io/ostium"
 const DISCORD := "https://discord.gg/xHvkPQNhpN"
 
