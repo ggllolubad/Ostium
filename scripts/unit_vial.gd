@@ -324,7 +324,9 @@ func point(on: bool) -> void:
 			_slip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			_slip.z_index = 45      # over a lifted card
 			_slip.modulate.a = 0.0
+			_slip.set_meta("note", "fighter's slip")
 			unit.main.add_child(_slip)
+			NoteWatch.hold(_slip, unit)
 		_fill_slip()
 		_slip_tw = _slip.create_tween()
 		_slip_tw.tween_interval(0.12)   # passing over a fighter on the way to another opens nothing

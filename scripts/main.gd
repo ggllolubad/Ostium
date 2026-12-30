@@ -451,6 +451,30 @@ func _build_static() -> void:
 	log_panel.add_child(log_r)
 	_layout_overlay(tl)
 	ordo_strip = tl
+	_gather_fight()
+
+## Everything a fight is drawn with hangs from one node, shown only while the fight itself is on show (its board is up).
+## It used to lie on the main scene for good, merely covered by the other screens: for any frame that nothing covered it
+## (the abbey between two rooms, the chart going) the last fight's room, title and hands flashed up (Cole, 2026-12-29).
+## Whatever a later screen leaves open now shows the dark (`night`), never a fight that is over.
+var fight_root: Control
+func _gather_fight() -> void:
+	fight_root = Control.new()
+	fight_root.name = "Fight"
+	fight_root.size = Vector2(1600, 1000)
+	fight_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var parts := get_children().filter(func(c): return c is CanvasItem and c != get_child(0))   # the first is the night
+	add_child(fight_root)
+	StageLight.mark(fight_root)
+	for c in parts:
+		c.reparent(fight_root, false)
+	board.visibility_changed.connect(func(): fight_root.visible = board.visible)
+	board.visible = false
+
+## The fight is what the player sees and plays: its keys answer only then. `s` keeps the last fight after it is over.
+func fight_on_show() -> bool:
+	return board != null and board.visible and not s.is_empty() and overlay == null \
+		and (hub == null or not hub.visible) and (run_ui == null or not run_ui.visible)
 
 ## Every panel sits over the world (Cole, 2026-11-25): a thin title line, the Ordo across the top, the hand fans and
 ## headshots at the foot, and the two piles, vigour and Play in the bottom-right corner.
@@ -2352,6 +2376,7 @@ func _ordo_drag_tick() -> void:
 
 var ordo_hover_t := -1.0
 func _process(dt: float) -> void:
+	NoteWatch.sweep(dt)
 	RoomLight.tick()   # the effects' lights (the fight's bolts, bursts and held flames) follow and fade
 	_hand_hover_tick(dt)
 	_belt_tick(dt)
@@ -2896,6 +2921,8 @@ func _open_settings() -> void:
 func _unhandled_input(ev: InputEvent) -> void:
 	if settings_sheet != null and is_instance_valid(settings_sheet):
 		return   # Enter or Space on the sheet must never play the Ordo underneath
+	if not fight_on_show():
+		return   # a fight that is over or left answers no key in the abbey, the church or on the chart (Cole, 2026-12-29)
 	if ev is InputEventKey and ev.pressed and not ev.echo and not s.is_empty() and overlay == null and ev.keycode == KEY_ESCAPE \
 			and (glossary == null or not is_instance_valid(glossary)) and targeting.is_empty():
 		_open_settings()   # Esc with nothing to close or cancel opens the settings
@@ -3182,6 +3209,9 @@ func _play_events() -> void:
 				if v != null:
 					Vfx.blood(fx_layer, v.position + v.body_point(), 50)
 					unit_views.erase(ev.unit)
+					v.mouse_filter = Control.MOUSE_FILTER_IGNORE   # the fallen are pointed at no more: their slip (its last words on Grit) goes with them
+					if v.vial != null:
+						v.vial.point(false)
 					var fall := v.play_death()   # the knees go and the body sinks while it fades
 					var tw := v.create_tween()
 					tw.tween_interval(fall * 0.45)

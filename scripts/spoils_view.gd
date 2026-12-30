@@ -16,6 +16,7 @@ const GILT := Color("f0c672")
 const RED := Color("ef8a74")
 const PAGES := ["swap", "remove", "upgrade", "subclass"]      # long reading, whole decks: a sheet over the floor
 const LOOT := ["relic", "gear", "rune"]
+const UNDER_CARDS := 756.0        # the foot of the buttons under the cards ("Replace a Basic")
 const NEARER := 1.4             # and how much nearer it goes
 const THING := Vector2(806, 170)               # where a ruler's thing lies in the floor's picture, stage px
 const LIFT := 185.0             # how far the view rises to a ruler's thing once nothing is left to choose, stage px
@@ -230,10 +231,12 @@ func _fall_in() -> void:
 	# the fight without what is written over it, as it stands at this moment
 	going = true
 	var m: Node = _main()
-	var hid := _bare(m)
-	visible = false
+	# the page from before the fight (the chart) goes for good: it was asked for after _bare had already hidden RunUI, so
+	# it never went, and lay over the whole way down to the floor (Cole, 2026-12-28: "map flashes at combat end")
 	if ui.visible and ui.screen != null and is_instance_valid(ui.screen):
 		ui.screen.visible = false
+	var hid := _bare(m)
+	visible = false
 	m.board.visible = true
 	await get_tree().process_frame
 	await RenderingServer.frame_post_draw
@@ -904,6 +907,9 @@ func _loot_words() -> void:
 		var d := 190.0 if big else 128.0
 		hit.position = a[0] - Vector2(d * 0.62, d * 0.62)
 		hit.size = Vector2(d * 1.24, d * 1.0)
+		if not big:     # from under the buttons of the cards down over its own name: it took the presses meant for "Replace a Basic" (Cole, 2026-12-29)
+			hit.position.y = UNDER_CARDS
+			hit.size.y = y + 21.0 - UNDER_CARDS
 		hit.tooltip_text = "%s\n%s.\n%s.%s" % [f[0], f[1], f[2], "\nPress it to choose who takes it; left alone it goes into the pack." if p.kind == "gear" else ("\nPress it to leave it behind." if p.kind == "relic" else "")]
 		ui.screen.add_child(hit)
 		hit.mouse_entered.connect(func(): if is_instance_valid(t): t.raise(true))
