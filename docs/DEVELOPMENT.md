@@ -112,6 +112,8 @@ Every hero's hand rests as a small tight fan under its hero (`REST_SCALE` 0.5). 
 - A note that opens on hover and lives outside the thing it explains must call `NoteWatch.hold(note, thing)` (`scripts/note_watch.gd`) and set the meta `note`. It is taken away once the pointer is off that thing or the thing is out of view.
 - Release tests: `tests/stuck_notes_test.gd` (a fight under a wandering pointer; any note left on the screen fails the gate) and `tests/screens_test.gd` (nothing of a fight under the abbey, church or chart; Esc does one thing).
 
+- The merchant is met like a keeper of the abbey: `MerchantTable.before` is true while one stands before him, `sit_down()` / `step_back()` move the eye, and the ways on (Leave, Back to the camp) are only there before him. Tests that want the table call `ui.stall.sit_down(true)`. His ring of light is made by `tools/art/merchant/ring.py`.
+
 ## Settings, keys and controllers (2026-12-10)
 
 The settings sheet (`scripts/settings_panel.gd`) has four pages: Display, Sound, Game and Controls. Everything is saved in `settings.json` through `UiStyle.settings`.

@@ -2651,7 +2651,8 @@ func show_merchant() -> void:
 		if stall == null:
 			MerchantTable.open(self)
 		stall.step(st)
-		Tutor.offer.call_deferred("merchant")
+		if not stall.before:      # his tip waits until one sits down with him (MerchantTable.sit_down)
+			Tutor.offer.call_deferred("merchant")
 		Run.save()
 		return
 	next_who = buyer()   # co-op: anyone may buy (first click wins); a card goes to its hero's player
