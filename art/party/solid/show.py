@@ -23,6 +23,24 @@ def nz2(W,H,s,seed):
     k=(W,H,round(s,2),seed)
     if k not in _n: _n[k]=noise2(W,H,s,seed)
     return _n[k]
+def pen_line(tri,dep,obj,M,nr,tn,S,ink=1.,sil_k=1.5):
+    """how strongly the ink line covers each pixel: by the gap in depth, at the outline and at creases"""
+    H,W=tri.shape
+    # ---- the line
+    cov=tri>=0;ob=np.where(cov,obj[tri],-1);z=np.where(cov,1/np.maximum(dep,1e-9),1e6).astype(np.float32);lw=np.where(cov,M['LW'][ob],0.);gr=np.where(cov,M['G'][ob],-1)
+    wid=np.zeros((H,W),np.float32)
+    for ax in (0,1):
+        a=(slice(None),slice(None,-1)) if ax else (slice(None,-1),slice(None));b=(slice(None),slice(1,None)) if ax else (slice(1,None),slice(None))
+        gap=np.abs(z[a]-z[b]);near=np.where(z[a]<z[b],lw[a],lw[b]);sil=cov[a]!=cov[b];do=ob[a]!=ob[b];dg=gr[a]!=gr[b]
+        w=np.zeros_like(gap);w=np.where(do&~dg,np.interp(gap,[2.2,4.5,16,50],[0,.5,.95,1.6]),w);w=np.where(dg,np.interp(gap,[0,3,10,40,90],[.75,.9,1.15,1.6,1.9]),w)
+        nd=(nr[a]*nr[b]).sum(-1);slope=np.minimum(np.abs(nr[a][...,2]),np.abs(nr[b][...,2]));jump=~do&cov[a]&cov[b]&(gap>5+4/np.maximum(slope,.12)/S);w=np.where(jump,np.interp(gap,[5,20,60],[.8,1.3,2.0]),w);w=np.where(~do&(nd<.62)&~jump,np.maximum(w,.6),w)
+        w=w*near;w=np.where(sil,np.where(near<.01,0,np.maximum(near,.45)*sil_k),w)
+        wid[a]=np.maximum(wid[a],w);wid[b]=np.maximum(wid[b],w)
+    # weight: heavier under and away from the light, thinner where it falls; the hand's own unevenness
+    nv=nz2(W,H,38*S,3)*.75+nz2(W,H,11*S,4)*.5;wid*=np.clip(1.0+nv-.42*np.clip(cv2.blur(tn,(5,5))-.55,-.5,.6),.45,1.7)
+    e=(wid>.05);dist,lab=cv2.distanceTransformWithLabels((~e).astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL)
+    wl=np.zeros(lab.max()+1,np.float32);wl[lab[e]]=wid[e];ww=wl[lab]*ink*S*.60;ik=np.clip(ww-dist+.5,0,1)*np.clip(ww*1.6,0,1);ik[~cov&(dist>S*4)]=0
+    return cov,ob,z,ik
 DIST=4200.;HCAM=330.
 def render(M,T=None,yaw=0.,px=1.0,box=(-345,215,-22,822),light=NEUTRAL,ss=2,ink=1.,hatch=1.,smn=1600,info=False,raw=False,only=None):
     """box x0 x1 y0 y1 in units at the figure's plane; px: picture pixels a unit"""
@@ -39,20 +57,7 @@ def render(M,T=None,yaw=0.,px=1.0,box=(-345,215,-22,822),light=NEUTRAL,ss=2,ink=
     sm+=float((c-o)@key);A=np.concatenate([Vv,N,M['V'],M['uv'],M['ao'][:,None],M['tb'][:,None],M['wr'][:,None]],1).astype(np.float32);A=np.ascontiguousarray(A)
     rgb=np.empty((H,W,3),np.float32);nr=rgb.copy();ps=rgb.copy();tn=np.empty((H,W),np.float32)
     lib.shade(W,H,P(tri),P(b1),P(b2),P(F),P(A),P(M['obj']),P(M['mat']),P(M['OB']),P(RAMP),P(sm),ctypes.byref(L),P(rgb),P(nr),P(ps),P(tn))
-    # ---- the line
-    cov=tri>=0;ob=np.where(cov,M['obj'][tri],-1);z=np.where(cov,1/np.maximum(dep,1e-9),1e6).astype(np.float32);lw=np.where(cov,M['LW'][ob],0.);gr=np.where(cov,M['G'][ob],-1)
-    wid=np.zeros((H,W),np.float32)
-    for ax in (0,1):
-        a=(slice(None),slice(None,-1)) if ax else (slice(None,-1),slice(None));b=(slice(None),slice(1,None)) if ax else (slice(1,None),slice(None))
-        gap=np.abs(z[a]-z[b]);near=np.where(z[a]<z[b],lw[a],lw[b]);sil=cov[a]!=cov[b];do=ob[a]!=ob[b];dg=gr[a]!=gr[b]
-        w=np.zeros_like(gap);w=np.where(do&~dg,np.interp(gap,[2.2,4.5,16,50],[0,.5,.95,1.6]),w);w=np.where(dg,np.interp(gap,[0,3,10,40,90],[.75,.9,1.15,1.6,1.9]),w)
-        nd=(nr[a]*nr[b]).sum(-1);slope=np.minimum(np.abs(nr[a][...,2]),np.abs(nr[b][...,2]));jump=~do&cov[a]&cov[b]&(gap>5+4/np.maximum(slope,.12)/S);w=np.where(jump,np.interp(gap,[5,20,60],[.8,1.3,2.0]),w);w=np.where(~do&(nd<.62)&~jump,np.maximum(w,.6),w)
-        w=w*near;w=np.where(sil,np.where(near<.01,0,np.maximum(near,.45)*1.5),w)
-        wid[a]=np.maximum(wid[a],w);wid[b]=np.maximum(wid[b],w)
-    # weight: heavier under and away from the light, thinner where it falls; the hand's own unevenness
-    nv=nz2(W,H,38*S,3)*.75+nz2(W,H,11*S,4)*.5;wid*=np.clip(1.0+nv-.42*np.clip(cv2.blur(tn,(5,5))-.55,-.5,.6),.45,1.7)
-    e=(wid>.05);dist,lab=cv2.distanceTransformWithLabels((~e).astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL)
-    wl=np.zeros(lab.max()+1,np.float32);wl[lab[e]]=wid[e];ww=wl[lab]*ink*S*.60;ik=np.clip(ww-dist+.5,0,1)*np.clip(ww*1.6,0,1);ik[~cov&(dist>S*4)]=0
+    cov,ob,z,ik=pen_line(tri,dep,M['obj'],M,nr,tn,S,ink)
     al=np.maximum(cov.astype(np.float32),ik);inkc=np.array([.062,.052,.052],np.float32)*(1 if light['grade']==0 else .8);out=rgb*(1-ik[...,None])+inkc*ik[...,None];out=np.dstack([out*al[...,None],al])
     # the hand is never quite steady
     amp=.55*S;mx=np.arange(W,dtype=np.float32)[None]+nz2(W,H,13*S,7)*amp*1.5;my=np.arange(H,dtype=np.float32)[:,None]+nz2(W,H,13*S,8)*amp*1.5;out=cv2.remap(out.astype(np.float32),np.broadcast_to(mx,(H,W)).astype(np.float32),np.broadcast_to(my,(H,W)).astype(np.float32),cv2.INTER_LINEAR)

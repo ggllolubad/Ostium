@@ -24,6 +24,7 @@ sys.argv, _a = [sys.argv[0], "x", "x", "1", "0", "/dev/null"], sys.argv
 # how deep shoes stand in the ground, units of the painting (1.6 of them are 1.5 cm there): snow, mud, shingle, else flags and boards
 SINK = [(r"rime_(?!hall)|silence_(?!shrine)|barrow_mound|fleet_ice", 3.2), (r"mire_|brine_|garden_(walk|grove)", 2.4), (r"coast_(cove|cliffs)|hive_road|pyre_stake", 1.6)]
 PLACES = (371, 500, 670, 850, 993, 1132)   # where three heroes and three foes stand, painting units
+BEAM = 2.6   # how much of a shaft just behind the figures falls on them
 TINT = .8   # how much of the walls' strength of colour their light carries (1: as painted; light that went from wall to wall twice carries more)
 LOOK = {}
 _src = open(SC + "room3/ink.py").read(); exec(re.search(r"^LOOK = dict\(.*?^\s+glow=.*?\)\s*(#[^\n]*)?$", _src, re.S | re.M)[0], LOOK); LOOK = LOOK["LOOK"]
@@ -87,6 +88,11 @@ def bake(room, d):
     # and drawn with its own pen (tests: card.py) is the measure, so the sum is brought to the pen's `amb`; from which side and in what colour is measured
     hue = lambda C, k: (lambda h: h / lum(h)[..., None])(np.maximum(C / np.maximum(lum(C), 1e-4)[..., None], .05) ** k)
     tint = hue(E, TINT); al_ = .86 * lum(amb); A = al_ * (np.clip(lum(E) / lum(mean), .2, 4) ** .75)[..., None] * tint
+    # a drawn shaft that falls just behind the plane (P 25): whoever stands before it stands in it, to the eye; it goes on down to the floor
+    if P[..., 25].max() > .02:
+        P = P.copy(); b_ = P[..., 25].copy()
+        for y_ in range(1, ny): b_[y_] = np.maximum(b_[y_], b_[y_ - 1] * .98)
+        P[..., 0] = np.maximum(P[..., 0], np.clip(b_ * BEAM, 0, 1))
     P[..., :20] = np.stack([cv2.GaussianBlur(P[..., i].astype(np.float32), (0, 0), .6) for i in range(20)], -1); lamp = P[..., 1:19].reshape(ny, nx, 6, 3) * L["lampk"]; sv = P[..., 0]; Kf = np.zeros((ny, nx, 6, 3))
     # the pen's grey `fill` and the painters' lamps without shadows on our side of the stage stand for that same light: they keep their strength and take its colour
     # How much bounce in all: 1.4 times what one look gives (light goes from wall to wall more than once), but never so much that what faces us stands out from the
@@ -168,7 +174,7 @@ def bake(room, d):
     seen = np.clip(see[hit == 1], 0, 1); ls = lum(seen); black = rgb(L["ink"]) * .6 + .04 * seen[ls <= np.percentile(ls, 8)].mean(0) + rgb(L["shadow"]) * .05; sat = float(np.mean((seen.max(-1) - seen.min(-1)) / np.maximum(seen.max(-1), .02)))
     # `fall`: snow or rain that comes down over the whole stage, near the eye too (a narrow box is only a drip in a corner)
     out = dict(room=room, made_by="tools/art/stage_light.py", z=round(float(zf), 3), y=[float(hf[1]), float(hf[2])], fy=[float(hf[3]), float(hf[4])], ry=[-8., round(fh / rs - 8, 3)], grid=[nx, ny], fgrid=[fx_, fr_], fall=[{k: v for k, v in q.items() if k in ("n", "fall", "col", "a", "w", "up")} for q in L.get("streaks") or [] if "box" in q and q["box"][4] <= 6.5 and q["box"][1] - q["box"][0] > 10], gamma=g, expo=round(expo, 3), ink=[round(float(v), 4) for v in black], paint_ink=[round(float(v), 4) for v in rgb(L["ink"])], sink=sink, sat=round(sat, 3), outdoor=outdoor, casters=casters, wet=round(float(wet[mid][:, stage].mean()), 3), water=round(float(Fd[..., 9][mid][:, stage].mean()), 3))
-    out["src"] = dict(sun=[round(float(v), 3) for v in S], sunk=L["sunk"], lampk=L["lampk"], lamps=[[round(float(v), 2) for v in q[:6]] + [int(q[8])] for q in d["lamps"]], at=[[u, *[round(float(v), 3) for v in d["reach"][int(u / 1480 * nx)]]] for u in PLACES])
+    out["src"] = dict(sun=[round(float(v), 3) for v in S], sunk=L["sunk"], sunc=[round(float(v), 3) for v in sun], suna=round(float(np.clip(P[..., 0], 0, 1).max(0).mean()), 3), lampk=L["lampk"], lamps=[[round(float(v), 2) for v in q[:6]] + [int(q[8])] for q in d["lamps"]], at=[[u, *[round(float(v), 3) for v in d["reach"][int(u / 1480 * nx)]]] for u in PLACES])
     A4 = lambda c, al_=None: np.concatenate([c, np.ones(c.shape[:2] + (1,)) if al_ is None else al_[..., None]], -1)
     tiles = [A4(r), A4(l), A4(u), A4(dn), A4(fr), A4(back), A4(np.stack([q[..., 0], q[..., 1], sv], -1)), A4(air, aa)]
     assert all(np.isfinite(t_).all() for t_ in tiles) and np.isfinite(floor).all(), "broken numbers"

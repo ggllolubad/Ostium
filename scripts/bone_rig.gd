@@ -45,7 +45,7 @@ func setup(k: String, display_size: Vector2) -> void:
 	for l in rig.layers:
 		layer_tex[l.name] = _entry(String(l.name), l)
 	if relit():
-		material = RoomLight.material(RIG_LIT)   # lit by the scene's lights (shaders/rig_lit.gdshader)
+		material = RoomLight.material(RIG_SOLID if solid() else RIG_LIT)   # lit by the scene's lights (shaders/rig_lit.gdshader)
 
 ## The weapon a hero was given, in their hands (HeldWeapon.entry; tools/art/held_weapons.py says what each part is). A part takes the place of a layer of
 ## the rig and keeps its name, so the motions' own draw order still finds it, or is a layer of its own, on a bone of the rig or on one that hangs from it.
@@ -132,10 +132,15 @@ static func _nudge(d: Dictionary, k: String, by: Vector2) -> void:
 	d[k] = [float(d[k][0]) + by.x, float(d[k][1]) + by.y]
 
 const RIG_LIT := preload("res://shaders/rig_lit.gdshader")
+const RIG_SOLID := preload("res://shaders/rig_solid.gdshader")
 
 ## Relit rigs (Cole, 2026-12-07) store flat colour layers with a shading map beside each (tools/art/import_living_ink.py).
 func relit() -> bool:
 	return bool(rig.get("relit", false))
+
+## A figure built as a solid (Cole, 2026-12-30; art/party/solid/rig_out.py): layers without any light, with maps of where they look and what shades them.
+func solid() -> bool:
+	return bool(rig.get("solid", false))
 
 ## The layer pictures may be denser than the rig's own grid (since 2026-12-22, for 4K screens; tools/art/figures_dense.py),
 ## or thinner (the browser demo). Every number in a rig's data and in the motions is on the grid, so a picture is always
@@ -178,8 +183,20 @@ func _layer_texture(file: String) -> Texture2D:
 	ct.diffuse_texture = t
 	# a layer without a map (a variant imported before its relight passes) is lit evenly, not by the default normal
 	# texture, whose blue read as half again as much light
+	if solid():
+		if ResourceLoader.exists(at + "_n.webp"):
+			ct.normal_texture = load(at + "_n.webp")
+			ct.specular_texture = load(at + "_v.webp")
+			return ct
+		ct.specular_texture = _no_solid()   # a given weapon drawn the older way
 	ct.normal_texture = load(sp) if ResourceLoader.exists(sp) else _neutral()
 	return ct
+
+static var _no_solid_tex: ImageTexture
+static func _no_solid() -> ImageTexture:
+	if _no_solid_tex == null:
+		_no_solid_tex = ImageTexture.create_from_image(Image.create(1, 1, false, Image.FORMAT_RGBA8))
+	return _no_solid_tex
 
 static var _neutral_tex: ImageTexture
 static func _neutral() -> ImageTexture:
@@ -319,13 +336,21 @@ func _draw() -> void:
 			draw_set_transform_matrix(root * bone_xform(String(l.bone), cache))
 		else:
 			draw_set_transform_matrix(floor_xf)
+		# a solid's parts carry the shadows of its limbs as it stands at rest; where the limb that throws one swings away, the shadow goes with it
+		# (rig_out.py MOVES; shaders/rig_solid reads red: how much of it is left, green 0: this layer has both)
+		var tell := Color.WHITE
+		if l.has("shade") and not l.has("file"):
+			var far := 0.0
+			for b in l.shade:
+				far = maxf(far, absf(float(angles.get(b, 0.0))))
+			tell = Color(1.0 - smoothstep(5.0, 38.0, far), 0.0, 1.0)
 		var over := float(l.get("top", -INF)) - (lt[1] as Vector2).y   # what lies above "top" belonged to a thing put away for a given weapon (hold)
 		if over > 0.0:
 			var tw := Vector2((lt[0] as Texture2D).get_size())
 			var part := over / (lt[2] as Vector2).y
-			draw_texture_rect_region(lt[0], Rect2((lt[1] as Vector2) + Vector2(0.0, over), (lt[2] as Vector2) - Vector2(0.0, over)), Rect2(0.0, tw.y * part, tw.x, tw.y * (1.0 - part)))
+			draw_texture_rect_region(lt[0], Rect2((lt[1] as Vector2) + Vector2(0.0, over), (lt[2] as Vector2) - Vector2(0.0, over)), Rect2(0.0, tw.y * part, tw.x, tw.y * (1.0 - part)), tell)
 		else:
-			draw_texture_rect(lt[0], Rect2(lt[1], lt[2]), false)
+			draw_texture_rect(lt[0], Rect2(lt[1], lt[2]), false, tell)
 		if to_top.has(l.name):
 			_draw_up(lt, to_top[l.name])
 	draw_set_transform_matrix(Transform2D.IDENTITY)

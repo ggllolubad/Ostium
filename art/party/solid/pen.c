@@ -40,6 +40,16 @@ static inline void mixc(f*o,f r,f g,f b,f k){o[0]=lp(o[0],r,k);o[1]=lp(o[1],g,k)
 // stains: kind (0 blood, 1 mud, 2 soot), place in rest coordinates, reach, how far it runs down
 static f ST[400][8];static int nST=0; void stains(int n,const f*a){nST=n>400?400:n;memcpy(ST,a,sizeof(f)*8*nST);}
 #define METAL (m==3||m==17||m==18||m==23)
+// The unlit picture for the game (rig_out.py): BK gets ten numbers a pixel: own colour (rgb, as at the second lightest tone), what the stuff adds to
+// the tone, how dark it must be for a pen stroke to be laid here (0..1, 1 never), openness, the normal with its small dents, metal or not.
+#define LT0 .62f
+static f*BK=0; void baketo(f*p){BK=p;}
+// how much of a distant light reaches each point (shadow map as in shade); adds to out
+void vis(long n,const f*pos,const f*nr,const f*smap,const f*o,const f*u,const f*v,const f*w,f s,int N,f bias,f k,f*out){
+ #pragma omp parallel for schedule(static) num_threads(2)
+ for(long i=0;i<n;i++){const f*p=pos+3*i,*q=nr+3*i;f a[3]={p[0]+q[0]*2-o[0],p[1]+q[1]*2-o[1],p[2]+q[2]*2-o[2]};f U=(a[0]*u[0]+a[1]*u[1]+a[2]*u[2])*s,V=(a[0]*v[0]+a[1]*v[1]+a[2]*v[2])*s,D=a[0]*w[0]+a[1]*w[1]+a[2]*w[2];
+  f h=0;int X0=(int)floorf(U-.5f),Y0=(int)floorf(V-.5f);f fx=U-.5f-X0,fy=V-.5f-Y0;for(int dy=0;dy<2;dy++)for(int dx=0;dx<2;dx++){int X=X0+dx,Y=Y0+dy;f l=(X<0||Y<0||X>=N||Y>=N)?1:(smap[(long)Y*N+X]>D+bias?0:1);h+=l*(dx?fx:1-fx)*(dy?fy:1-fy);}
+  out[i]+=h*k;}}
 // attributes per vertex A[14]: wx wy wz  nx ny nz  rx ry rz(rest)  u v  ao tb wr ; per face: obj, mat ; per object: OB[4]= rnd, tint, hatch angle, spare
 void shade(int W,int H,const i32*tri,const f*b1,const f*b2,const i32*F,const f*A,const i32*obj,const i32*mat,const f*OB,const f*RAMP,const f*smap,const Lt*L,f*rgb,f*nrm,f*pos,f*tone){
  const f IK[3]={.075f,.062f,.06f};
@@ -76,11 +86,14 @@ void shade(int W,int H,const i32*tri,const f*b1,const f*b2,const i32*F,const f*A
     sh=s/c;sh=ss(.3f,.7f,sh);}
   f kl=mx(nd,0)*sh*L->kk;f occ=lp(1,powf(ao,.62f),.88f);
   f lum=(am[0]*.3f+am[1]*.55f+am[2]*.15f)*L->amb*occ+kl*lp(1,ao,.35f);
-  f lt=lum*L->gain;
+  f lt=BK?LT0:lum*L->gain;if(BK)sh=1;
   f tn=lt*(1+pat*.75f)+pat*.16f+tb*.6f+tb*lt*.6f+(rnd-.5f)*tint+nz*.17f+nf*.07f;
   if(METAL){ // what plate mirrors: the bright sky over it, the dark line of the walls, the floor's faint return
    f R1=2*N[2]*N[1],R0=2*N[2]*N[0],R2=2*N[2]*N[2]-1;f env=.17f*ss(.18f,.50f,R1-.18f*R0)*(1-.5f*ss(.78f,.97f,R1))-.24f*(1-ss(.05f,.26f,fabsf(R1+.05f)))+.09f*ss(-.25f,-.6f,R1);
-   f hl=ss(.90f,.965f,R0*L->key[0]+R1*L->key[1]+R2*L->key[2])*sh;tn+=(env*lp(.35f,1,sh)*lp(.3f,1,ao)+hl*.40f)*1.f*(m==18?.55f:m==23?.8f:1.f);tn-=wr*.10f+(m==17?.13f:.04f);tn-=.30f*ss(.62f,.25f,ao);}
+   f hl=ss(.90f,.965f,R0*L->key[0]+R1*L->key[1]+R2*L->key[2])*sh;tn+=(env*lp(.35f,1,sh)*lp(.3f,1,ao)+(BK?0:hl*.40f))*1.f*(m==18?.55f:m==23?.8f:1.f);tn-=wr*.10f+(m==17?.13f:.04f);tn-=.30f*ss(.62f,.25f,ao);}
+  if(BK){f*g=BK+10*i;g[3]=m==24?1.f:tn-LT0;g[5]=ao;g[6]=N[0];g[7]=N[1];g[8]=N[2];g[9]=METAL?1:0;}
+  f hd=ss(.50f,.18f,tn)*L->hatch*(m==8||m==12||m==13||m==9||m==15||m==24?0:METAL?.38f:m==20?.16f:m==4?.45f:1);
+  if(BK)tn=.74f;
   // --- colour
   const f*R=RAMP+15*m;f c[3];if(m==24)tn=1.1f;f soft=m==9?.035f:m==0?.03f:.022f;ramp(R,tn,soft+.6f/ (L->px*12),c);
   f sp=0;
@@ -106,9 +119,11 @@ void shade(int W,int H,const i32*tri,const f*b1,const f*b2,const i32*F,const f*A
    else{f k=(1-ss(.45f,1.05f,d))*T[6];f z=cl(.35f+tn,.25f,1.2f);if(kd==1)mixc(c,.30f*z,.225f*z,.15f*z,k);else mixc(c,.10f*z,.09f*z,.09f*z,k);}}
   if(METAL||m==22||m==7){f k=ss(.66f,.30f,ao+(fb(rx*.09f,ry*.09f,rz*.09f)-.5f)*.5f)*.55f;f z=cl(.35f+tn,.25f,1.1f);mixc(c,.20f*z,.155f*z,.12f*z,k);}
   // hatching: strokes across the form, in the dark tones only, broken like a pen's
-  f hd=ss(.50f,.18f,tn)*L->hatch*(m==8||m==12||m==13||m==9||m==15||m==24?0:METAL?.38f:m==20?.16f:m==4?.45f:1);
-  if(hd>.01f){if(METAL)ha+=1.5708f;f ca=cosf(ha),sa=sinf(ha);f s=(u*ca+v*sa),q=(v*ca-u*sa);f sc=3.3f;s+=1.3f*(vn(q*.09f,s*.05f,rnd*40)-.5f)*2;f k=s/sc;f id=floorf(k);f e=fabsf(k-id-.5f)*2;f br=vn(q*.075f+h1(id,3,5)*40,id*1.7f,1);f wd=hd*.62f*ss(.30f,.5f,br);ink=mx(ink,(1-ss(wd-.18f,wd+.12f,e))*ss(0,.12f,wd)*.72f);}
+  if(BK){f hk=L->hatch*(m==8||m==12||m==13||m==9||m==15||m==24?0:METAL?.38f:m==20?.16f:m==4?.45f:1),H=1;
+   if(hk>.01f){if(METAL)ha+=1.5708f;f ca=cosf(ha),sa=sinf(ha);f s=(u*ca+v*sa),q=(v*ca-u*sa);f sc=3.3f;s+=1.3f*(vn(q*.09f,s*.05f,rnd*40)-.5f)*2;f k=s/sc;f id=floorf(k);f e=fabsf(k-id-.5f)*2;f br=vn(q*.075f+h1(id,3,5)*40,id*1.7f,1);H=cl(e/(hk*.62f*ss(.30f,.5f,br)+1e-3f),0,1);}
+   BK[10*i+4]=H;}
+  else if(hd>.01f){if(METAL)ha+=1.5708f;f ca=cosf(ha),sa=sinf(ha);f s=(u*ca+v*sa),q=(v*ca-u*sa);f sc=3.3f;s+=1.3f*(vn(q*.09f,s*.05f,rnd*40)-.5f)*2;f k=s/sc;f id=floorf(k);f e=fabsf(k-id-.5f)*2;f br=vn(q*.075f+h1(id,3,5)*40,id*1.7f,1);f wd=hd*.62f*ss(.30f,.5f,br);ink=mx(ink,(1-ss(wd-.18f,wd+.12f,e))*ss(0,.12f,wd)*.72f);}
   f ka[3]={am[0]*L->amb*occ+L->kcol[0]*kl,am[1]*L->amb*occ+L->kcol[1]*kl,am[2]*L->amb*occ+L->kcol[2]*kl};f kq=ka[0]*.3f+ka[1]*.55f+ka[2]*.15f+1e-4f;
-  for(int k=0;k<3;k++){f q=lp(c[k],IK[k],cl(ink,0,1));q=lp(q,q*ka[k]/kq,L->grade);rgb[3*i+k]=q;nrm[3*i+k]=N0[k];pos[3*i+k]=k==0?rx:k==1?ry:rz;}
+  for(int k=0;k<3;k++){f q=lp(c[k],IK[k],cl(ink,0,1));if(!BK)q=lp(q,q*ka[k]/kq,L->grade);else BK[10*i+k]=q;rgb[3*i+k]=q;nrm[3*i+k]=N0[k];pos[3*i+k]=k==0?rx:k==1?ry:rz;}
   tone[i]=tn;}
 }

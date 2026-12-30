@@ -56,6 +56,13 @@ static func push(m: ShaderMaterial) -> void:
 	m.set_shader_parameter("stage_xf", Vector4(inv.origin.x, inv.origin.y, inv.x.x, inv.y.y))
 	m.set_shader_parameter("stage_y", Vector2(data.y[0], data.y[1]))
 	m.set_shader_parameter("room_ink", _c(data.ink))
+	var src: Dictionary = data.get("src", {})
+	if src.has("sunc"):   # a shaft of sun on the fighters' plane (shaders/rig_solid): from where, and its colour
+		m.set_shader_parameter("stage_sun_dir", _c(src.sun))
+		# a shaft in a dim place stands out by itself; where the whole stage lies in the sun it is already the place's own light
+		m.set_shader_parameter("stage_sun_col", _c(src.sunc) * lerpf(1.0, 0.12, smoothstep(0.15, 0.6, float(src.get("suna", 0.0)))))
+	else:
+		m.set_shader_parameter("stage_sun_col", Vector3.ZERO)
 	m.set_shader_parameter("room_sat", float(data.sat))
 	m.set_shader_parameter("front_tex", front_tex)
 	m.set_shader_parameter("front_y", Vector2(FEET_ROOM_Y + data.ry[0], FEET_ROOM_Y + data.ry[1]))

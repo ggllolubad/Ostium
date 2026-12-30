@@ -8,7 +8,8 @@ Every part is modelled, lit by one light with real shadows, then inked by `pen.c
 `OUT=<dir> python3 bulwark.py base|last_bastion 2.2` draws one (about 30 s). `zoom.py` close-ups, `two.sh` both side by side.
 `parts.py`: plates on limbs, knees and elbows, sabaton, gauntlet on a haft, sheets, straps. `bulwark.py`, `last_bastion.py`: the figures.
 
-Not in the game yet. Still to do: cut into the rig's layers (one render a bone, plus flat/l/r/u/d light passes), check the motions, a stance of his own for each path.
+`OUT=<dir> python3 rig_out.py base|last_bastion .9` cuts one into the game's layers without any light (about 60 s); `room_sim.py` shows it in a room's light without the game; `tests/solid_shot.gd` walks it through a room in the game, `SIDE=hero tests/foe_strip.gd` shows every motion.
+How the light works: `shaders/rig_solid.gdshader`, and PLAN_3D.md, Rules.
 
 ## Learnt so far (keep these for every hero)
 - Snout of a houndskull: a blunt muzzle that swells out of the whole visor. A drawn point reads as a spike (Cole, 2026-12-30).
@@ -18,7 +19,7 @@ Not in the game yet. Still to do: cut into the rig's layers (one render a bone, 
 - When a thing under them is cut away (planks, a sleeve), look for marks left hanging in the air.
 - The snout again (Cole, 2026-12-30): shorter still; `sn=41`.
 
-## Contrast (Cole is exploring it, 2026-12-30; nothing decided)
+## Contrast (Cole, 2026-12-30: the middle one, no bold border)
 He likes the heroes' high contrast, wonders about a middle ground (foes up a little, heroes down a little) and about a bold dark border as in Borderlands; it must sit with the backgrounds.
 Measured, light between the 10th and 90th percentile on 0-255: heroes 111-125, foes 97-148, the 70 rooms 94 in the middle (half of them 80-134).
 `FIG_PUNCH=0.5|1 node render_rig.js ...` redraws any old figure with more (engine.js, 0 by default): it moves plain foes (Thorn Knight 97 to 112), hardly the detailed ones. The border changes the look most.

@@ -92,7 +92,7 @@ def knee(G,k,dA,dB,front,side,r,bones,wing=True,sc=1.,lames=2,keel=5,mat=STEEL,w
     if wing:
         c=k+sd*(r*1.10+3)+f*r*.34;W=r*.92
         def wf(U,V_):
-            a=U*2*np.pi;R=W*(.80+.17*np.cos(2*a)+.10*np.cos(a+np.pi));R=R*(1-.22*np.exp(-((np.abs(a-np.pi))/.30)**2));q=V_*R;z=8*(1-V_**2)-3.5*V_**6*0+2.6*np.exp(-((np.sin(a)*V_)/.13)**2)*(1-V_)*1.0-6*V_*ss(.2,1,-np.cos(a));return c+f*(np.cos(a)*q)[...,None]*1.0-ax*(np.sin(a)*q)[...,None]+sd*z[...,None]
+            a=U*2*np.pi;R=W*(.80+.17*np.cos(2*a)+.10*np.cos(a+np.pi));R=R*(1-.22*np.exp(-((np.abs(a-np.pi))/.30)**2));q=V_*R;z=8*(1-V_**2)-3.5*V_**6*0+2.6*np.exp(-((np.sin(a)*V_)/.13)**2)*(1-V_)*1.0+5.*V_**2*ss(.0,.9,-np.cos(a));return c+f*(np.cos(a)*q)[...,None]*1.0-ax*(np.sin(a)*q)[...,None]+sd*z[...,None]
         X,_=G.sheet(wf,64,10,2.4,mat,b,out=sd,closed=True,lw=1.05,name='wing',uvs=(120,30));G.tube(np.vstack([X[-1],X[-1][:1]]),1.9,mat,b,m=8,lw=.8,name='roll',tb=.06)
         G.ball(c+sd*11.2,(6.2,6.2,4.2),mat,b,ax=np.stack([f,ax,sd]),nu=28,nv=14,lw=.85,name='boss',tb=.05,grp=777)
         for a in (.0,2.35,-2.35): q=c+f*np.cos(a)*W*.52-ax*np.sin(a)*W*.52+sd*6.2;G.ball(q,(2.2,2.2,1.6),BRASS,b,ax=np.stack([f,ax,sd]),lw=.5,name='rivet')
@@ -130,7 +130,7 @@ def fist(G,O,a,wr,back,bone,rh,sc=1.,mat=STEEL):
             def fn(U,V_,m0=m0,m1=m1,o=o,dd=dd,k=k): an=(U-.5)*np.pi*1.05;rr=(R+3.6+1.3*np.exp(-((V_-.08)/.16)**2)-1.2*V_)*sc*k;return m0+(m1-m0)*V_[...,None]+(o*np.cos(an)[...,None]+a*(.60*np.sin(an))[...,None])*rr[...,None]
             X,_=G.sheet(fn,18,n,1.6*sc,mat,bone,out=o,name='fplate',lw=1.05,uvs=(18,16),tint=.16)
         tp=ch[2];td=nrm(ch[3]-ch[2]);G.ball(tp+td*2*sc,(6.6*sc*k,7.6*sc,7.6*sc),mat,bone,ax=np.stack([a,td,np.cross(a,td)]),name='tip',lw=.95,tb=-.04)
-        kn=P(x,.5,q+17.5);G.ball(kn,(6.6*sc*k,6.4*sc,6.0*sc),mat,bone,ax=ax,name='gadling',lw=.8,tb=.05)
+        kn=P(x,-1.5,q+16.5);G.ball(kn,(6.3*sc*k,5.6*sc,5.4*sc),mat,bone,ax=ax,name='gadling',lw=.8,tb=.05)
     # thumb: along the haft over the first finger, plated
     th=[P(20,27,q+1),P(33,14,q+7),P(47,4,q+9),P(61,-2,q+7)];G.tube(spline(np.array(th),18),[8.8*sc,8.4*sc,7.8*sc,7.0*sc],LEATH,bone,m=12,up=b,name='thumb',lw=.85,tb=-.10)
     for j in (0,1,2):
@@ -139,8 +139,24 @@ def fist(G,O,a,wr,back,bone,rh,sc=1.,mat=STEEL):
     G.ball(th[3],(9.6*sc,8.2*sc,8.*sc),mat,bone,ax=np.stack([nrm(th[3]-th[2]),np.cross(b,nrm(th[3]-th[2])),b]),name='tip',lw=.95)
     # the back of the hand: one domed plate from the knuckles to the wrist, a raised line for each tendon
     def bk(U,V_):
-        x=(U-.5)*2;wd=lerp(31.5,25,V_)*1.0;y=5+34*V_;z=q+14.5+7.5*np.cos(x*1.2)-1.5*V_+3.2*np.sin(V_*np.pi)*np.cos(x*1.3)+1.3*np.cos(x*wd/sp*2*np.pi+np.pi)*(1-V_)**1.2-17*np.abs(x)**5;return P(0,0,0)+(a*(x*wd)[...,None]+w*y[...,None]+b*z[...,None])*sc
+        x=(U-.5)*2;wd=lerp(31.5,25,V_)*1.0;y=5.5+33.5*V_;z=q+16.5+7.5*np.cos(x*1.2)-1.5*V_+3.2*np.sin(V_*np.pi)*np.cos(x*1.3)+1.3*np.cos(x*wd/sp*2*np.pi+np.pi)*(1-V_)**1.2-17*np.abs(x)**5;return P(0,0,0)+(a*(x*wd)[...,None]+w*y[...,None]+b*z[...,None])*sc
     X,_=G.sheet(bk,40,16,2.2*sc,mat,bone,out=b,name='metacarpal',lw=1.05,uvs=(60,34));G.tube(X[0],1.5*sc,mat,bone,m=6,lw=.6,name='roll',tb=.06)
     return P
 def cuff(G,L,s0,s1,off0,off1,bone,mat=STEEL):
     X,_=plate(G,L,s0,s1,-np.pi*.98,np.pi*.98,off0,bone,mat,prof=lambda v:(off1-off0)*v**1.6,nu=60,nv=16,roll1=2.0,name='cuff',lw=1.05);return X
+
+def wrap(G,L,t,ph,bone,lift=2.,skip=(),smooth_=5,reach=140.):
+    """where a band tied round a limb really lies: over whatever is already worn there (plates, straps, buckles), found by looking inward from outside.
+    A band drawn at a guessed distance cuts into the plate (Cole, 2026-12-30: the Last Bastion's shin). t, ph: along and round, arrays; returns points"""
+    from trimesh.ray.ray_pyembree import RayMeshIntersector
+    import trimesh
+    V_=[];F=[];o=0;i=G.B.bn.index(bone)
+    for p in G.B.P:
+        if p['name'] in skip or p['W'][:,i].mean()<.4: continue
+        V_.append(p['V']);F.append(p['F']+o);o+=len(p['V'])
+    I=RayMeshIntersector(trimesh.Trimesh(np.vstack(V_),np.vstack(F),process=False));t,ph=np.broadcast_arrays(np.asarray(t,float),np.asarray(ph,float));c=L.c(t);d=nrm(L.pt(t,ph)-c);q=c+d*reach
+    loc,ray,_=I.intersects_location(q,-d,multiple_hits=False);r=np.linalg.norm(L.pt(t,ph)-c,axis=-1);r[ray]=np.linalg.norm(loc-c[ray],axis=1)
+    # cloth pulled tight spans the hollows between two high places: never under what is there, and smooth
+    n=len(r);k=np.arange(-smooth_*2,smooth_*2+1);w=np.exp(-(k/smooth_)**2);R=r.copy()
+    for _ in range(3): R=np.maximum(r,np.array([(R[(j+k)%n]*w).sum()/w.sum() for j in range(n)]))
+    return c+d*(R+lift)[...,None],R

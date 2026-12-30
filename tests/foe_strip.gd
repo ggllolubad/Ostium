@@ -36,7 +36,7 @@ func _one(out: String, key: String) -> void:
 	r.offset = r.base_offset
 	vp.add_child(r)
 	var mp := MotionPlayer.new()
-	var sn := Motion.set_name_for(key, "foe")
+	var sn := Motion.set_name_for(key, OS.get_environment("SIDE") if OS.get_environment("SIDE") != "" else "foe")   # SIDE=hero for the heroes
 	if not mp.setup(sn, -1.0, 0.0, r):
 		print("NO MOTION SET ", key)
 		vp.queue_free()

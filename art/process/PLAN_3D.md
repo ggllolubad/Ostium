@@ -1,11 +1,15 @@
 # The 3D art pass (started 2026-12-30). Branch `art-3d`
 **Cole, 2026-12-30:** "I want to do the full 3D turned in 2D space ... anything else is just going to be a Band-Aid fix." Every figure is built as a solid, lit, then drawn in ink from the fight's angle. The game shows pictures and stays side-on. The designs stay; the old drawing is the blueprint. Several weeks of usage are fine. "Work from what you see the most to what you see the least."
-Status: PROPOSED to Cole 2026-12-30, 13:00. Update this line with his answer.
+Status: GO (Cole, 2026-12-30, 12:58). Stage 0 running: the Bulwark and the Last Bastion stand in fights, lit by the room.
 
 ## Rules
 - All work on `art-3d` (made from `hero-solids`, which came from `sharp-4k`). Never push to living-ink without asking him. Bring living-ink in regularly.
 - Bar: heroes and paths A+, all else A, graded by someone who did not make it, in groups and beside the Bulwark. Past 8 attempts it goes to Cole.
 - Materials read as the material; equipment works; middle contrast (heroes a touch down, foes a touch up); no bold border.
+- **No light in the drawing (Cole, 2026-12-30).** "We can't go back to what we originally did, where we lit everybody within the render." `rig_out.py` writes a figure's own colour, which way each point looks, and what shades it from each side; `shaders/rig_solid.gdshader` lays the room's measured light on it at the place it stands and only then draws tones and hatching. A sun shaft lights whoever stands in it, the room's colour falls on everyone. Judge a figure in rooms, never only on grey.
+- Show Cole every picture; he grades along with the reviewer. Check foes against their native rooms now and then.
+- **Animations are made at the same time in another chat (branch `motion-revamp`).** Keep every bone's name, parent and place, and what each hand holds. Its new Bulwark set was tried on the solid one on 2026-12-30: no errors. Tell that chat before a stance changes much.
+- Things tied round a limb: `parts.wrap` finds where they lie. Never a guessed distance (it clips).
 - Track in the Ostium Hub. Report milestones only.
 
 ## Order
@@ -22,9 +26,10 @@ Status: PROPOSED to Cole 2026-12-30, 13:00. Update this line with his answer.
 Rooms: the 70 fight rooms are already built as solids. Grade each world's rooms beside its new foes; mend the near and middle layers there (hub item `room-layer-art`).
 
 ## Open risks
-- Neither rebuilt hero has reached A+ yet (B+ after pass 2; pass 3 not graded), and none has moved in the game.
-- The game moves figures as cut parts on a flat rig, so a drawn shadow travels with its part. The pilot shows whether large moves need extra renders.
-- Size: the Windows file was 1,904 MB on 2026-12-24, the limit is 2,147. New parts replace old ones (411 MB of rigs now). No baked film frames.
+- Neither rebuilt hero has reached A+ yet.
+- Shadows of a limb leave with it (two sets of shading a layer, `shade` in the rig, BoneRig._draw). A shoulder plate still turns with the whole arm on the highest swings.
+- Not done for the two in the game: portraits (`full.webp`), resting poses, given weapons on a solid rig, Vulkan, the release gate, speed on a weak graphics card.
+- Size: the Windows file was 1,904 MB on 2026-12-24, the limit is 2,147 (Cole: own website or Steam are ways out). New parts replace old ones (411 MB of rigs now). No baked film frames.
 - Fur, skin, plants and ghosts are not in the pen's materials yet.
 
 ## Moving to a new chat

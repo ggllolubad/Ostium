@@ -12,7 +12,7 @@ func _initialize() -> void:
 	root.add_child(m)
 	await process_frame
 	Tutor.quiet = true
-	m.party = ["bulwark", "hexweaver", "vessel"]
+	m.party = Array(OS.get_environment("PARTY").split(",")) if OS.get_environment("PARTY") != "" else ["bulwark", "hexweaver", "vessel"]
 	for w in a.slice(1):
 		var room: String = w.get_slice(":", 0)
 		var enc := -1

@@ -14,6 +14,9 @@
 #ifndef SL_Z
 #define SL_Z 6.3f
 #endif
+#ifndef SL_DEEP
+#define SL_DEEP 2.7f
+#endif
 // the front strip is levelled: SL_RY0..SL_RY1 is searched for where the ground at the plane ends, column by column (tools/art/stage_light.py)
 static const int SL_NX = 48, SL_NY = 16, SL_GX = 28, SL_GY = 8, SL_ND = 768, SL_FX = 74, SL_FY = 26; static const float SL_Y0 = 30, SL_Y1 = 446, SL_FY0 = 385, SL_FY1 = 632, SL_RY0 = 380, SL_RY1 = 446, SL_RS = 1.6f;
 // the floor is measured down to row 632 of the painting, 26 rows of 9.5: the larger stage shows it below the picture (rooms_low.py, rows 468..624). Down there the eye looks at its own feet, so its rays start nearer than NEARZ
@@ -36,6 +39,8 @@ static void stagelight(char **v) {
       #if SHAFT
       // and the drawn shafts of light on the way through the room, as main.h lays them over the picture: a figure standing in one has part of it before it
       if (s % 3 == 1) { int M = 24; for (int i = 0; i < M; i++) { float zz = (SHAFT_Z0 + (SHAFT_Z1 - SHAFT_Z0) * (i + h1(k, s, 40 + i)) / M); if (zz > SL_Z + .2f) break;   /* what is behind them is behind them */ v3 q = o + e * (zz / p.z); float w = SUNHIT(q) ? shaftat(q) * GOBO(q) : 0; if (w > .01f && soft(q) > 0) a[24] += w * shade(q, L, (SUN_TOP - q.y) / fmaxf(L.y, .05f), SHAFT_SOFT, .02f) / (M * 3); } }
+      // a shaft that falls just behind them: on the picture they stand IN it (Cole, 2026-12-30), so it lights them. The strongest sun along the eye's line, down to SL_DEEP metres behind the plane
+      { float b = 0; const int M = 14; for (int i = 0; i < M; i++) { v3 q = o + e * ((SL_Z + SL_DEEP * (i + h1(k, s, 80 + i)) / M) / p.z); if (q.y < .04f || !SUNHIT(q)) continue; b = fmaxf(b, sat(shaftat(q)) * GOBO(q) * shade(q, L, (SUN_TOP - q.y) / fmaxf(L.y, .05f), SHAFT_SOFT, .02f)); } a[25] += b / S; }
       #endif
       #ifdef VOLUME
       for (int i = 0; i < 4; i++) { v3 q = p; q.z = SL_Z - 1.f + .5f * i; float kk = 0; PX = .03f; v3 c = volume(q, kk); if (kk > 0) { a[20] += c.x * kk / (4 * S); a[21] += c.y * kk / (4 * S); a[22] += c.z * kk / (4 * S); a[23] += kk / (4 * S); } }

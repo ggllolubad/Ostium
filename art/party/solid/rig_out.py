@@ -1,0 +1,100 @@
+"""A solid figure as the game's cut-out layers, WITHOUT any light of its own (Cole, 2026-12-30: the room lights them, where they stand).
+
+python3 rig_out.py <base|last_bastion> [px a rig unit]     needs OUT=<dir with <name>.pkl>; writes OUT/rig_<name>/...
+
+Each bone gives one layer (or two, where it passes both behind and before another), and each layer three pictures:
+  <layer>.webp      its own colour, ink lines in it, alpha
+  <layer>_n.webp    rg: which way the surface looks (screen right, screen down); b: what the stuff adds to the tone; a: how dark it must get before the
+                    pen hatches here (lower half: other stuffs, upper half: metal)
+  <layer>_v.webp    how much light reaches here from the right (r), the left (g), above (b), and from the front and below (a): real shadows of the whole solid
+shaders/rig_solid.gdshader puts the room's light on it and draws the tones and the hatching from that."""
+import sys,os,json,pickle,numpy as np,cv2,ctypes
+import show
+from show import lib,P,Lt,RAMP,DIST,HCAM,nz,nz2,NEUTRAL
+OX,GY=270.,790.          # the canvas: x = OX + x, y = GY - y, in rig units (600 x 820)
+RS=.6                    # the game's stored units
+INK=np.array([.062,.052,.052],np.float32)
+def shadow(M,d,smn,F=None):
+    """a shadow map toward d, of the faces F"""
+    Vv=M['V'];F=M['F'] if F is None else F;key=nz(d);u=nz(np.cross((0,1,0),key) if abs(key[1])<.98 else np.cross((0,0,1),key));v=np.cross(key,u);c=np.array([50.,350,0.]);r=540.;q=Vv-c.astype(np.float32);s=smn/(2*r);o=c-(u+v)*r
+    U=((q@u.astype(np.float32)+r)*s).astype(np.float32);W=((q@v.astype(np.float32)+r)*s).astype(np.float32);D=(q@key.astype(np.float32)+2000).astype(np.float32);st=np.empty((smn,smn),np.int32);sm=np.empty((smn,smn),np.float32)
+    lib.raster(len(F),P(F),P(U),P(W),P(D),smn,smn,P(st),None,None,P(sm),0);sm=np.where(st<0,-1e9,sm-2000+float((c-o)@key)).astype(np.float32);return [a.astype(np.float32) for a in (o,u,v,key)]+[float(s),sm]
+def cone(d,n,deg,seed=3):
+    r=np.random.default_rng(seed);d=nz(d);a=nz(np.cross(d,(0,1,.3)));b=np.cross(d,a);t=np.tan(np.radians(deg));o=[]
+    for i in range(n): q=np.sqrt((i+.5)/n)*t;f=i*2.39996+r.random()*.2;o.append(nz(d+a*np.cos(f)*q+b*np.sin(f)*q))
+    return o
+SIDES=[(.90,.28,.42),(-.90,.28,.42),(0,.88,.48)]
+def maps(M,n=10,deg=11,smn=2200,F=None): return [[shadow(M,d,smn,F) for d in cone(D,n,deg)] for D in SIDES]
+def reach(pos,nr,mp,cov):
+    f=np.ascontiguousarray(pos[cov],np.float32);g=np.ascontiguousarray(nr[cov],np.float32);o=np.zeros(cov.shape+(3,),np.float32)
+    for k,l in enumerate(mp):
+        a=np.zeros(len(f),np.float32)
+        for q in l: lib.vis(ctypes.c_long(len(f)),P(f),P(g),P(q[5]),P(q[0]),P(q[1]),P(q[2]),P(q[3]),ctypes.c_float(q[4]),q[5].shape[0],ctypes.c_float(2.4),ctypes.c_float(1/len(l)),P(a))
+        o[...,k][cov]=a
+    return o
+def bake(M,keep,px,box,mp,ss=2,ink=.85,sil=1.25,under=None,alone=None):
+    """the faces `keep` (mask) as channels: rgb a | nx ny bias hatch | right left above open (picture not premultiplied)"""
+    F=np.ascontiguousarray(M['F'][keep]);obj=np.ascontiguousarray(M['obj'][keep]);mat=np.ascontiguousarray(M['mat'][keep]);Vv=M['V'];N=M['N'];x0,x1,y0,y1=box;W=int(round((x1-x0)*px))*ss;H=int(round((y1-y0)*px))*ss;S=px*ss
+    k=DIST/(DIST-Vv[:,2]);sx=((Vv[:,0]*k-x0)*S).astype(np.float32);sy=((y1-(HCAM+(Vv[:,1]-HCAM)*k))*S).astype(np.float32);iz=(k/DIST).astype(np.float32);tri=np.empty((H,W),np.int32);b1=np.empty((H,W),np.float32);b2=b1.copy();dep=b1.copy();lib.raster(len(F),P(F),P(sx),P(sy),P(iz),W,H,P(tri),P(b1),P(b2),P(dep),0)
+    zz=np.where(tri>=0,1/np.maximum(dep,1e-9),1e6).astype(np.float32)
+    if under is not None: # what lies inside a layer drawn before this one (a sleeve's end in the chest) is not drawn at all, or it would lie on top of it
+        hid=(under<zz-1.5)&(tri>=0);tri[hid]=-1;dep[hid]=0;np.minimum(under,np.where(hid,1e6,zz),out=under)
+    L=Lt();L.K[:]=np.array(NEUTRAL['K'],float).ravel();L.key[:]=nz(NEUTRAL['key']);L.kcol[:]=(1,1,1);L.kk=.6;L.amb=.6;L.gain=1;L.px=px;L.hatch=1;L.grade=0;L.sm_n=0
+    # what grime and dark a hollow has of its own must not come from a limb that will swing away: colour and tone from the figure without it
+    A=np.ascontiguousarray(np.concatenate([Vv,N,Vv,M['uv'],(M['ao'] if alone is None else alone[1])[:,None],M['tb'][:,None],M['wr'][:,None]],1).astype(np.float32));rgb=np.empty((H,W,3),np.float32);nr=rgb.copy();ps=rgb.copy();tn=np.empty((H,W),np.float32);bk=np.zeros((H,W,10),np.float32)
+    lib.baketo(P(bk));lib.shade(W,H,P(tri),P(b1),P(b2),P(F),P(A),P(obj),P(mat),P(M['OB']),P(RAMP),None,ctypes.byref(L),P(rgb),P(nr),P(ps),P(tn));lib.baketo(None)
+    cov,ob,z,ik=show.pen_line(tri,dep,obj,M,nr,np.clip(tn,0,1),S,ink,sil);al=np.maximum(cov.astype(np.float32),ik);v=reach(ps,nr,mp,cov)
+    if alone is not None: # the same without the limbs that will move away: (shadow maps, openness a vertex)
+        A2=A.copy();A2[:,11]=M['ao'];bk2=np.zeros_like(bk);lib.baketo(P(bk2));t2=np.empty_like(tn);q1,q2,q3=rgb.copy(),nr.copy(),ps.copy();lib.shade(W,H,P(tri),P(b1),P(b2),P(F),P(A2),P(obj),P(mat),P(M['OB']),P(RAMP),None,ctypes.byref(L),P(q1),P(q2),P(q3),P(t2));lib.baketo(None);v2=np.dstack([reach(ps,nr,alone[0],cov),bk[...,5]]);bk[...,5]=bk2[...,5]
+    c=rgb*(1-ik[...,None])+INK*ik[...,None];hat=np.clip(bk[...,4],0,1)*.47;hat=np.where(bk[...,9]>.5,hat+.53,hat);hat=np.where(ik>.5,.47,hat)
+    ch=np.dstack([c*al[...,None],al,bk[...,6],-bk[...,7],np.where(ik>.6,0,bk[...,3]),hat,v,bk[...,5]]+([v2] if alone is not None else [])).astype(np.float32);nc=ch.shape[2]
+    if cov.any(): # beyond the edge the surface goes on, so that nothing bleeds in when the picture is scaled
+        d,lab=cv2.distanceTransformWithLabels((~cov).astype(np.uint8),cv2.DIST_L2,3,labelType=cv2.DIST_LABEL_PIXEL);ys,xs=np.nonzero(cov);ix=np.zeros(lab.max()+1,np.int64);ix[lab[ys,xs]]=ys*W+xs;ch[...,4:]=ch[...,4:].reshape(-1,nc-4)[ix[lab]]
+    amp=.55*S;mx=np.broadcast_to(np.arange(W,dtype=np.float32)[None]+nz2(W,H,13*S,7)*amp*1.5,(H,W)).astype(np.float32);my=np.broadcast_to(np.arange(H,dtype=np.float32)[:,None]+nz2(W,H,13*S,8)*amp*1.5,(H,W)).astype(np.float32)
+    ch=np.dstack([cv2.remap(ch[...,i:i+4],mx,my,cv2.INTER_LINEAR) for i in range(0,nc,4)]);z=cv2.remap(np.where(cov,z,1e6).astype(np.float32),mx,my,cv2.INTER_NEAREST)
+    if ss>1: ch=np.dstack([cv2.resize(ch[...,i:i+4],(W//ss,H//ss),interpolation=cv2.INTER_AREA) for i in range(0,nc,4)]);z=z[ss//2::ss,ss//2::ss]
+    ch[...,:3]/=np.maximum(ch[...,3:4],1e-4);return ch,z
+def bone_of(M,prefer=('shin_f','shin_n','forearm_n','forearm_f')):
+    """each object's bone: the one that holds most of it; a joint's plate goes with the lower bone"""
+    b=list(M['bones']);n=len(M['G']);w=np.zeros((n,len(b)));vo=np.zeros(len(M['V']),int);vo[M['F'].ravel()]=np.repeat(M['obj'],3);np.add.at(w,vo,M['W']);w+=np.array([1e-3*w.sum(1).max() if q in prefer else 0 for q in b])*(w>0);return np.array(b)[w.argmax(1)]
+def compose(layers,chs):
+    H,W=chs[0].shape[:2];o=np.zeros((H,W,12),np.float32);o[...,7]=.47
+    for c in chs: a=c[...,3:4];o[...,:3]=c[...,:3]*a+o[...,:3]*(1-a);o[...,4:]=c[...,4:]*a+o[...,4:]*(1-a);o[...,3:4]=a+o[...,3:4]*(1-a)
+    o[...,:3]/=np.maximum(o[...,3:4],1e-4);return o
+# ---- the figures: their layers from back to front, (name, bone). Names stay those of the old drawing, for held weapons and the motions' own draw order
+ORDER=dict(base=[('00_upperarm_f','forearm_f'),('00_shoulder_f','upperarm_f'),('03_foot_f','foot_f'),('01_thigh_f','thigh_f'),('02_shin_f','shin_f'),('06_foot_n','foot_n'),('04_thigh_n','thigh_n'),('05_shin_n','shin_n'),('07_bedroll','bedroll'),('08_torso','torso'),('09_pelvis','pelvis'),('11_head','head'),('12_door','door'),('13_upperarm_n','upperarm_n'),('14_forearm_n','forearm_n'),('15_mace','mace'),('16_hand_n','hand_n')],
+ last_bastion=[('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('00_banner','back'),('08_torso','torso'),('09_pelvis','pelvis'),('11_head','head'),('12_door','door'),('13_upperarm_n','upperarm_n'),('15_forearm_n','forearm_n'),('16_mace','mace'),('17_hand_n','hand_n')])
+RIGBONE=dict(back='bedroll')   # the banner rides where the bedroll did
+KEY=dict(base='bulwark',last_bastion='bulwark__last_bastion')
+G=os.path.abspath(os.path.dirname(__file__)+'/../../..')+'/'
+# who goes together, and which bones, turned, take a limb's shadow away from whom (scripts/bone_rig.gd _draw blends the two)
+GROUP=dict(torso='body',pelvis='body',head='body',bedroll='body',back='body',upperarm_n='arm',forearm_n='arm',hand_n='arm',mace='arm',upperarm_f='far',forearm_f='far',hand_f='far',door='door',thigh_n='near leg',shin_n='near leg',foot_n='near leg',thigh_f='far leg',shin_f='far leg',foot_f='far leg')
+MOVES={'body':(['body'],['upperarm_n','forearm_n']),'arm':(['arm'],['upperarm_n','forearm_n']),'far leg':(['far leg','body','near leg'],['thigh_f','shin_f','door']),'door':(['door'],['door','upperarm_n'])}
+def openness(M,keep,n=36,dist=110.):
+    """as bulwark.ao, but with only the faces `keep` standing"""
+    from bulwark import ao
+    F=M['F'][keep];u,iv=np.unique(F.ravel(),return_inverse=True);m=dict(V=M['V'][u],N=M['N'][u],F=iv.reshape(-1,3).astype(np.int32));ao(m,n,dist);o=M['ao'].copy();o[u]=np.maximum(m['ao'],o[u]);return o.astype(np.float32)
+def write(M,w,px=.9,ss=3,root=G,check=None):
+    """px: picture pixels a rig unit (.6 stored units: .9 is one and a half a stored unit, as the old layers)"""
+    show.lib.stains(len(M['ST']),P(np.ascontiguousarray(M['ST'],np.float32)));mp=maps(M);b=bone_of(M)[M['obj']];box=(-270.,390.,-30.,790.);key=KEY[w];D=root+f'assets/art/rigs_li/{key}/';J=json.load(open(G+f'data/rigs_li/{key}.json'));old=set(os.listdir(D));new=set();L=[];chs=[]
+    enc=lambda a:np.clip(a*255+.5,0,255).astype(np.uint8)
+    H=int(round((box[3]-box[2])*px))*ss;W=int(round((box[1]-box[0])*px))*ss;under=np.full((H,W),1e6,np.float32)
+    gr=np.array([GROUP[q] for q in b]);al={}
+    for q in {GROUP[k] for _,k in ORDER[w]}&set(MOVES): keep=np.isin(gr,MOVES[q][0]);al[q]=(maps(M,F=np.ascontiguousarray(M['F'][keep])),openness(M,keep))
+    for z,(name,bone) in enumerate(ORDER[w]):
+        ch,_=bake(M,b==bone,px,box,mp,ss,under=under,alone=al.get(GROUP[bone]));chs.append(ch[...,:12]);a=ch[...,3];ys,xs=np.nonzero(a>.004);x0,x1,y0,y1=max(xs.min()-2,0),xs.max()+3,max(ys.min()-2,0),ys.max()+3;q=ch[y0:y1,x0:x1];h_,w_=q.shape[:2]
+        im=np.dstack([q[...,2],q[...,1],q[...,0],q[...,3]]);n=np.dstack([q[...,6]*.5+.5,q[...,5]*.5+.5,q[...,4]*.5+.5,np.maximum(q[...,7],.03)]);v=np.dstack([q[...,10],q[...,9],q[...,8],np.maximum(q[...,11],.03)])   # never quite 0: a picture's colours are thrown away where its alpha is nothing
+        if q.shape[2]>12: v=np.hstack([v,np.dstack([q[...,14],q[...,13],q[...,12],np.maximum(q[...,15],.03)])])   # beside it: without the limb that moves
+        for e,i,Q in (('',im,92),('_n',n,92),('_v',v,80)): cv2.imwrite(D+name+e+'.webp',enc(i),[cv2.IMWRITE_WEBP_QUALITY,Q]);new.add(name+e+'.webp')
+        s=RS/px;L.append(dict(name=name,bone=RIGBONE.get(bone,bone),z=z,pos=[round((x0/px+box[0]+OX)*RS,2),round((y0/px+GY-box[3])*RS,2)],size=[round(w_*s,2),round(h_*s,2)],**({'shade':MOVES[GROUP[bone]][1]} if GROUP[bone] in al else {})))
+    for l in L: assert l['bone'] in J['bones'],l
+    J.update(layers=L,solid=True,relit=True,px=round(px/RS,3));A=np.max([c[...,3] for c in chs],0);ys,xs=np.nonzero(A>.02);J['ink']=[round((xs.min()/px+box[0]+OX)*RS,2),round((ys.min()/px+GY-box[3])*RS,2),round((xs.max()/px+box[0]+OX)*RS,2),round((ys.max()/px+GY-box[3])*RS,2)]
+    pv=lambda p:[round((OX+p[0])*RS,2),round((GY-p[1])*RS,2)]
+    for q,p in M['J'].items():
+        if q in J['bones']: J['bones'][q]['pivot']=pv(p)
+    for q,p in M.get('PIV',{}).items(): J['bones'][q]['pivot']=pv(p)
+    for f in old-new:
+        if f.split('.')[0]!='full' and f.removesuffix('.import') not in new: os.remove(D+f)
+    c=compose(L,chs);json.dump(J,open(root+f'data/rigs_li/{key}.json','w'),indent=0);return c,chs,box
+if __name__=='__main__':
+    O=os.environ['OUT']+'/';w=sys.argv[1];M=pickle.load(open(O+w+'.pkl','rb'));c,_,box=write(M,w,float(sys.argv[2]) if len(sys.argv)>2 else .9);np.save(O+w+'_layers.npy',c)

@@ -53,9 +53,10 @@ static func paths(room: String, units: Array, cards: Array = []) -> Array:
 				var p := "res://assets/art/rigs_li/%s/%s.webp" % [k, String(l.name)]
 				if ResourceLoader.exists(p):
 					out.append(p)
-				var sp := "res://assets/art/rigs_li/%s/%s_s.webp" % [k, String(l.name)]
-				if relit and ResourceLoader.exists(sp):
-					out.append(sp)
+				for e in (["_n", "_v"] if rig.get("solid", false) else ["_s"]):
+					var sp := "res://assets/art/rigs_li/%s/%s%s.webp" % [k, String(l.name), e]
+					if relit and ResourceLoader.exists(sp):
+						out.append(sp)
 		else:
 			var rp := "res://data/rigs/%s.json" % k
 			if FileAccess.file_exists(rp):
