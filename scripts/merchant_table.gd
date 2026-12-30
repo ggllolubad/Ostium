@@ -174,7 +174,7 @@ static func done() -> void:
 # ================================================================== the step
 func step(st: Dictionary) -> void:
 	building = true
-	ui.next_who = 0                  # co-op: anyone may buy; a card goes to its hero's player
+	ui.next_who = ui.buyer()                  # co-op: anyone may buy; a card goes to its hero's player
 	ui._screen("", "", "res://assets/art/paper.png", true)
 	ui.screen.theme = UiStyle.note_theme()
 	building = false
@@ -438,10 +438,10 @@ func _card(i: int, c: Dictionary, h: Dictionary, at: Vector2, w: float, yaw: flo
 		r = r.expand(q)
 	var up := Vector2(UiCard.W, UiCard.H) * READ
 	var to := Rect2(Vector2(clampf(at.x - up.x / 2.0, 8.0, 1592.0 - up.x), float(C_UP) - up.y), up)
-	ui.who = ui._owner(h)
+	ui.who = ui.buyer(h)
 	var cc := c
 	var cv := ui._card(c.card, r.position, r.size.x / UiCard.W, func(): ui._buy_card(cc))
-	ui.who = 0
+	ui.who = ui.buyer()
 	cv.tooltip_text = "Buy for %d gold. It joins %s's deck." % [int(c.price), h.name]
 	cv.modulate.a = 0.0
 	cv.set_meta("no_flair", true)
@@ -557,7 +557,7 @@ func _side(st: Dictionary, want: Dictionary) -> void:
 			ui._pick_upgrade(h, ui.show_merchant, cost), "Upgrade one copy of one card in %s's deck.\nSee every copy, hover to preview, confirm before paying." % h.name)
 		b.mouse_entered.connect(func(): _lift("anvil", true))
 		b.mouse_exited.connect(func(): _lift("anvil", false))
-	ui.who = 0
+	ui.who = ui.buyer()
 
 ## Where a thing lies so that its foot comes just above its label, whatever its size: a row stands on one line.
 func _over(tag: Vector2, place: String, id: String) -> Vector2:

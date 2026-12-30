@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://b55tir7dv44ry"
+path="res://.godot/imported/tooth.webp-dbd73583fa5f376be0e55b41e2cadba5.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/art/hub/tables/sacristy/items/tooth.webp"
+dest_files=["res://.godot/imported/tooth.webp-dbd73583fa5f376be0e55b41e2cadba5.ctex"]
 
 [params]
 

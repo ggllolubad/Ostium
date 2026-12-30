@@ -84,6 +84,7 @@ static func make_view(host: Control) -> SubViewport:
 	v.canvas_cull_mask = LAYER
 	v.gui_disable_input = true
 	v.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	v.add_to_group("gfx_floor")
 	host.add_child(v)
 	v.canvas_transform = Transform2D(0.0, Vector2(SCALE, SCALE), 0.0, -VIEW.position * SCALE)
 	return v
@@ -118,8 +119,13 @@ static func floor_to(r: ColorRect, low: bool) -> void:
 
 ## The figures' view draws only while a fight is on screen (main.gd: the board's visibility).
 static func wake(r: ColorRect, view: SubViewport, fight: bool) -> void:
-	r.visible = on and fight
-	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS if on and fight else SubViewport.UPDATE_DISABLED
+	var how: String = Gfx.value("gfx_floor")   # the player's graphics setting (scripts/gfx.gd)
+	var live := on and fight and how != "off"
+	view.set_meta("floor", r)
+	view.set_meta("fight", fight)
+	view.set_meta("live", live)
+	r.visible = live
+	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS if live and how == "full" else (SubViewport.UPDATE_ONCE if live else SubViewport.UPDATE_DISABLED)
 
 static func set_floor(r: ColorRect, view: SubViewport) -> void:
 	wake(r, view, true)

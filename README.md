@@ -103,7 +103,7 @@ From The Waters Below to The Hollow Heaven, 290 foes live between them. There ar
 
 ## Co-op for up to four
 
-Up to four players can share one company. Open your abbey's gate, and friends walk into your courtyard, take heroes and plan a single Ordo with you.
+Up to four players can share one company. Open your abbey's gate, and friends walk into your courtyard, take heroes and plan a single Ordo with you. Friends find you by name tag (like Nell#0412), on Windows and Mac alike, with no account and nothing to set up. Keep your abbey private, or open it to anyone who is looking for a company.
 
 ## Browser demo and playtest
 
@@ -121,7 +121,7 @@ Or download the latest build directly:
 
 | Platform | Download | First launch |
 |---|---|---|
-| **Windows** | [Ostium.exe](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium.exe) (or [Ostium_playtest.zip](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium_playtest.zip) if your browser blocks .exe files) | If Windows warns the app is unrecognised, choose **More info**, then **Run anyway**. |
+| **Windows** | [Ostium_playtest.zip](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium_playtest.zip), unzip the whole folder and run Ostium.exe | If Windows warns the app is unrecognised, choose **More info**, then **Run anyway**. |
 | **Mac** (Intel and Apple Silicon) | [Ostium_mac.zip](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium_mac.zip), unzip and open Ostium.app | The app is not notarized, so the first launch is blocked: open **System Settings > Privacy & Security** and click **Open Anyway** beside Ostium (on macOS 14 and older, right-click Ostium.app and choose **Open**). |
 
 - Saves live in `Saved Games\Ostium` on Windows and `~/Library/Application Support/Ostium` on a Mac; **Settings > Open save folder** opens it. Updates never touch them.

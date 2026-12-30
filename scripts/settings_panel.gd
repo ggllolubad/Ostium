@@ -105,14 +105,35 @@ func _exit_tree() -> void:
 		Tutor.inst.visible = true
 	_lesson_hidden = false
 
-## The sheet has four pages (2026-12-10: it had outgrown one): Display, Sound, Game and Controls. The page shown is
+## The sheet has five pages (Graphics since 2026-12-27; four from 2026-12-10: it had outgrown one): Display, Sound, Game and Controls. The page shown is
 ## remembered while the game runs.
-const PAGES := [["display", "Display"], ["sound", "Sound"], ["game", "Game"], ["controls", "Controls"]]
-const SHEET_W := 760.0
-const COL := 56.0                 # left margin of a page's rows
-const ROW_W := SHEET_W - COL * 2  # a full-width row
+const PAGES := [["display", "Display"], ["graphics", "Graphics"], ["sound", "Sound"], ["game", "Game"], ["controls", "Controls"]]
+const SHEET_W := 978.0
+const SHEET_H := 920.0
+const RAIL := 182.0               # the index tongues down the left
+const COL := 270.0                # left margin of a page's rows
+const ROW_W := 648.0              # a full-width row
 const OPT_X := 246.0              # where every row's choices begin, from COL, and how far apart they stand: On, Slow,
 const OPT_W := 100.0              # Normal, 60 and the rest line up down the whole sheet (review 2026-12-23)
+const SAYS := {
+	"Display mode": "Fullscreen fills the screen. Windowed lets you size it.",
+	"V-sync": "Stops tearing by drawing in step with the screen.",
+	"Frame limit": "A limit keeps a laptop cooler and quieter.",
+	"Preset": "Sets everything under Detail at once.",
+	"Anti-aliasing": "Smooths jagged edges.",
+	"Floor shadows": "Shadows and reflections under the fighters.",
+	"Figure light": "How finely light falls round each fighter.",
+	"Abbey figures": "How often the Abbey's people are redrawn.",
+	"Effects": "Sparks and motes from blows and spells.",
+	"Meter": "Frame rate in the corner, saved to a log. F3 toggles it.",
+	"Attack animations": "How fast the fight plays out.",
+	"Played cards": "How long a played card stays over its hero.",
+	"Reading size": "Large makes cards and tooltips a quarter bigger.",
+	"Tips": "Short hints the first time you meet something.",
+	"Reduced motion": "No screen shake or judder.",
+	"Interface effects": "Coins and seals when you buy or sign.",
+	"Unlock everything": "Every calling and door open. Real progress is untouched.",
+}
 static var page := "display"
 static var capturing := false     # the Controls page is waiting for a key: no shortcut may fire meanwhile
 var _sheet: Panel
@@ -136,40 +157,62 @@ func _lay_sheet() -> void:
 	var sheet := Panel.new()
 	_sheet = sheet
 	sheet.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14))
-	sheet.position = Vector2((1600 - SHEET_W) / 2.0, 50)
-	sheet.size = Vector2(SHEET_W, 900)
+	sheet.position = Vector2((1600 - SHEET_W) / 2.0, 40)
+	sheet.size = Vector2(SHEET_W, SHEET_H)
 	add_child(sheet)
 	# ruled as a scribe rules a page: a double red frame inset from the edge (review 2026-12-17: a flat panel)
 	for r in [[16.0, 1.6, 0.7], [22.0, 0.8, 0.5]]:
 		var fr := Line2D.new()
 		var m: float = r[0]
-		fr.points = PackedVector2Array([Vector2(m, m), Vector2(SHEET_W - m, m), Vector2(SHEET_W - m, 900 - m), Vector2(m, 900 - m)])
+		fr.points = PackedVector2Array([Vector2(m, m), Vector2(SHEET_W - m, m), Vector2(SHEET_W - m, SHEET_H - m), Vector2(m, SHEET_H - m)])
 		fr.closed = true
 		fr.width = r[1]
 		fr.default_color = Color(0.55, 0.12, 0.09, r[2])
 		sheet.add_child(fr)
 	var t := UiStyle.label("Settings", 38, UiStyle.font_bl, UiStyle.RED_D)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	t.position = Vector2(0, 30)
-	t.size = Vector2(SHEET_W, 50)
+	t.position = Vector2(44, 34)
+	t.size = Vector2(RAIL + 20, 50)
 	sheet.add_child(t)
-	# the page slips
-	var tw: float = (ROW_W - 6.0 * (PAGES.size() - 1)) / PAGES.size()
-	for i in PAGES.size():
-		var pg: Array = PAGES[i]
-		var tb := _slip(pg[1], Vector2(COL + i * (tw + 6.0), 90), Vector2(tw, 42), page == pg[0], 19)
+	var pt := UiStyle.label(String(PAGES.filter(func(pg): return pg[0] == page)[0][1]), 34, UiStyle.font_sc, UiStyle.INK)
+	pt.position = Vector2(COL, 40)
+	pt.size = Vector2(ROW_W, 44)
+	sheet.add_child(pt)
+	var spine := ColorRect.new()
+	spine.color = Color(0.55, 0.12, 0.09, 0.45)
+	spine.position = Vector2(COL - 30, 112)
+	spine.size = Vector2(1.5, 640)
+	spine.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sheet.add_child(spine)
+	# the index down the left
+	for k in PAGES.size():
+		var pg: Array = PAGES[k]
+		var tb := Button.new()
+		tb.set_meta("ink", "choice")
+		tb.text = pg[1]
+		tb.position = Vector2(40, 116 + k * 64)
+		tb.size = Vector2(RAIL, 50)
+		tb.focus_mode = Control.FOCUS_NONE
+		sheet.add_child(tb)
+		if page == pg[0]:
+			Ink.banner(tb)
+			tb.add_theme_font_size_override("font_size", 24)
+		else:
+			Ink.link(tb)
+			tb.add_theme_font_override("font", UiStyle.font_sc)
+			tb.add_theme_font_size_override("font_size", 24)
 		var id: String = pg[0]
 		tb.pressed.connect(func(): SettingsPanel.page = id; _rebuild())
-	var y := 150.0
+	var y := 102.0
 	match page:
 		"sound": y = _page_sound(y)
 		"game": y = _page_game(y)
 		"controls": y = _page_controls(y)
+		"graphics": y = _page_graphics(y)
 		_: y = _page_display(y)
 	# the foot of every page: close, the save folder, and which build this is
 	var c := Button.new()
 	c.text = "Close"
-	c.position = Vector2(SHEET_W / 2.0 - 120, 800)   # the one thing to press on every page, in the middle
+	c.position = Vector2(COL + ROW_W / 2.0 - 120, SHEET_H - 96)   # the one thing to press on every page, in the middle
 	c.size = Vector2(240, 48)
 	c.pressed.connect(queue_free)
 	sheet.add_child(c)
@@ -178,7 +221,7 @@ func _lay_sheet() -> void:
 	var sf := Button.new()
 	sf.text = "Save folder"
 	sf.tooltip_text = "Your progress, current descent and settings:\n" + SaveIO.folder()
-	sf.position = Vector2(COL, 806)
+	sf.position = Vector2(56, SHEET_H - 90)
 	sf.size = Vector2(130, 38)
 	sf.pressed.connect(func(): OS.shell_open(SaveIO.folder()))
 	sf.visible = not Demo.web()   # in a browser the saves live in the browser's own storage
@@ -186,8 +229,8 @@ func _lay_sheet() -> void:
 	Ink.link(sf)
 	var ver := UiStyle.label(PatchNotes.version_line(), 15, UiStyle.font_it, UiStyle.BROWN)
 	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	ver.position = Vector2(0, 856)
-	ver.size = Vector2(SHEET_W, 22)
+	ver.position = Vector2(COL, SHEET_H - 44)
+	ver.size = Vector2(ROW_W, 22)
 	ver.tooltip_text = "Which build of Ostium this is. Quote it when you report a bug."
 	ver.mouse_filter = Control.MOUSE_FILTER_STOP
 	sheet.add_child(ver)
@@ -201,8 +244,6 @@ func _slip(text: String, pos: Vector2, sz: Vector2, chosen: bool, fs := 17, left
 	b.position = pos
 	b.size = sz
 	b.clip_text = true
-	if left:
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for st in ["normal", "hover", "pressed", "disabled", "focus", "hover_pressed"]:
@@ -215,15 +256,20 @@ func _slip(text: String, pos: Vector2, sz: Vector2, chosen: bool, fs := 17, left
 	b.add_theme_color_override("font_hover_color", UiStyle.RED_D)
 	_sheet.add_child(b)
 	if chosen:
-		var w: float = min(sz.x - 8.0, UiStyle.font_it.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs + 2).x + 6.0)
-		var ln := Line2D.new()
-		ln.width = 2.2
-		ln.antialiased = true
-		ln.default_color = Color(0.62, 0.14, 0.1, 0.95)
-		for j in 9:
-			var t := j / 8.0
-			ln.add_point(Vector2((-3.0 if left else sz.x / 2.0 - w / 2.0) + t * w, sz.y / 2.0 + (fs + 2) * 0.62 + sin(t * 5.0) * 1.2 - t * 1.4))
-		b.add_child(ln)
+		# a red plaque edged in gold, short enough to leave the line under the row clear
+		var box := StyleBoxFlat.new()
+		box.bg_color = Color(0.46, 0.08, 0.06)
+		box.border_color = Color(0.72, 0.56, 0.26)
+		box.set_border_width_all(2)
+		box.set_corner_radius_all(3)
+		box.expand_margin_top = -3
+		box.expand_margin_bottom = -3
+		box.shadow_color = Color(0.1, 0.04, 0.02, 0.35)
+		box.shadow_size = 3
+		for st in ["normal", "hover", "pressed", "disabled", "focus", "hover_pressed"]:
+			b.add_theme_stylebox_override(st, box)
+		for k in ["font_color", "font_pressed_color", "font_focus_color", "font_hover_color", "font_hover_pressed_color"]:
+			b.add_theme_color_override(k, Color(0.98, 0.92, 0.76))
 	return b
 
 func _head(text: String, y: float) -> float:
@@ -265,7 +311,17 @@ func _choices(label: String, opts: Array, now, y: float, pick: Callable, tip := 
 		var val = o[0]
 		ob.pressed.connect(func(): pick.call(val))
 	y += maxf(0.0, ceil(opts.size() / float(per)) - 1.0) * 42.0
-	return y + 50.0
+	return _says(label, y + 42.0)
+
+## What a row does, written small under it. Returns where the next row starts.
+func _says(label: String, y: float) -> float:
+	if not SAYS.has(label):
+		return y + 8.0
+	var d := UiStyle.label(SAYS[label], 16, UiStyle.font_it, UiStyle.BROWN)
+	d.position = Vector2(COL, y)
+	d.size = Vector2(ROW_W, 22)
+	_sheet.add_child(d)
+	return y + 30.0
 
 ## A switch, set out like the rows of choices: its name at the left, On and Off at the right, the one that holds in red.
 ## The whole row is one button; a click anywhere on it flips it.
@@ -279,6 +335,7 @@ func _switch(text: String, tip: String, on: bool, y: float, flip: Callable) -> B
 		b.draw.connect(func(): word.modulate.a = 0.4 if b.disabled else 1.0)
 	b.tooltip_text = tip
 	b.pressed.connect(func(): flip.call())
+	_says(text, y + 42.0)
 	return b
 
 func _put(key: String, val) -> void:
@@ -313,6 +370,25 @@ func _page_display(y: float) -> float:
 		"On: frames are shown in step with the screen, with no tearing. Off: frames are shown as soon as they are drawn.")
 	y = _choices("Frame limit", FPS_CAPS, fps_cap(), y, func(v): UiStyle.settings["fps_cap"] = v; UiStyle.save_settings(); SettingsPanel.apply_display(); _rebuild(),
 		"The most frames drawn each second. A limit keeps a laptop cooler and quieter.")
+	return y
+
+# ------------------------------------------------------------------ Graphics (scripts/gfx.gd)
+func _page_graphics(y: float) -> float:
+	y = _head("Quality", y)
+	y = _choices("Preset", [["high", "High"], ["medium", "Medium"], ["low", "Low"]], Gfx.preset(), y, func(v): Gfx.use_preset(v); _rebuild(),
+		"Sets all the choices below. High is the game as drawn.")
+	y = _head("Detail", y + 14)
+	for row in [
+			["gfx_aa", "Anti-aliasing", [["4", "4×"], ["2", "2×"], ["off", "Off"]], "Smooths hard edges."],
+			["gfx_floor", "Floor shadows", [["full", "Full"], ["half", "Half rate"], ["off", "Off"]], "Shadows and reflections under the fighters. Half rate draws them every other frame."],
+			["gfx_light", "Figure light", [["full", "Full"], ["simple", "Simple"]], "How finely the room's light is laid round each fighter."],
+			["gfx_abbey", "Abbey figures", [["full", "Full"], ["half", "Half rate"]], "Half rate redraws the Abbey's figures every other frame."],
+			["gfx_fx", "Effects", [["full", "Full"], ["fewer", "Fewer"]], "How many sparks and motes a blow or a spell throws."]]:
+		var key: String = row[0]
+		y = _choices(row[1], row[2], Gfx.value(key), y, func(v): Gfx.put(key, v); _rebuild(), row[3])
+	y = _head("Frame meter", y + 14)
+	y = _choices("Meter", [[false, "Off"], [true, "On"]], bool(UiStyle.settings.get("perf_meter", false)), y, func(v): UiStyle.settings["perf_meter"] = v; UiStyle.save_settings(); get_node("/root/PerfMeter").show_meter(v); _rebuild(),
+		"Shows the frame rate and saves a log of it. F3 switches it too.")
 	return y
 
 # ------------------------------------------------------------------ Sound
@@ -366,10 +442,10 @@ func _page_game(y: float) -> float:
 		"Large: the card under the pointer and every tooltip are a quarter bigger.")
 	_switch("Tips", "Short tips play the first time you meet something new. The Codex in the Scriptorium keeps them all to read again.",
 		Tutor.enabled(), y, func(): Tutor.set_enabled(not Tutor.enabled()); _rebuild()).disabled = Tutor.quiet or Run.guest
-	y += 52
+	y += 72
 	_switch("Reduced motion", "The screen does not shake, struck figures do not judder and the cards in your hand hold still.",
 		UiStyle.reduced_motion(), y, func(): _put("reduced_motion", not UiStyle.reduced_motion()))
-	y += 52
+	y += 72
 	y = _choices("Interface effects", [["full", "Full"], ["subtle", "Subtle"]], String(UiStyle.settings.get("ui_effects", "full")), y, func(v): _put("ui_effects", v),
 		"Full: coins, seals and the like when you buy, sign or take something. Subtle: figures roll and prices redden, nothing else moves.")
 	# every calling and door unlocked (was a button on the church screen; moved here 2026-12-04); not in the browser
@@ -388,15 +464,16 @@ func _page_game(y: float) -> float:
 				if not Run.guest:
 					Abbey.sync_debug_roster())   # the heroes of every calling join the book now, not at the church
 		pt.disabled = Run.guest
+		y += 72
+	# play data (2026-12-08): hidden while nothing is collected (Telemetry.COLLECT, 2026-12-26)
+	if Telemetry.COLLECT:
+		y = _head("Play data", y + 10)
+		var sharing := bool(UiStyle.settings.get("share_play_data", true))
+		var pd := _switch("Share anonymous play data", "Helps balance the cards: which cards you are offered, take, play and leave in hand, and how each descent ends, sent once a descent is over. No names and nothing about your computer. Turn it off to keep it all here.",
+			sharing, y, func(): _put("share_play_data", not sharing))
+		pd.disabled = Run.guest
 		y += 52
-	# play data (2026-12-08): anonymous card picks and plays, sent to help balance the cards; on unless turned off.
-	# Its own heading since the playtest switch above it is hidden until found (2026-12-20)
-	y = _head("Play data", y + 10)
-	var sharing := bool(UiStyle.settings.get("share_play_data", true))
-	var pd := _switch("Share anonymous play data", "Helps balance the cards: which cards you are offered, take, play and leave in hand, and how each descent ends, sent once a descent is over. No names and nothing about your computer. Turn it off to keep it all here.",
-		sharing, y, func(): _put("share_play_data", not sharing))
-	pd.disabled = Run.guest
-	return y + 52
+	return y
 
 # ------------------------------------------------------------------ Controls
 func _page_controls(y: float) -> float:

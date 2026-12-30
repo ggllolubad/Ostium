@@ -2,6 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://dw1gc42x8ommb"
+path="res://.godot/imported/m06.webp-2a92f1fb963c714b0ce2855f48dbe818.ctex"
 metadata={
 "vram_texture": false
 }
@@ -9,6 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/art/hub/tables/scriptorium/move/m06.webp"
+dest_files=["res://.godot/imported/m06.webp-2a92f1fb963c714b0ce2855f48dbe818.ctex"]
 
 [params]
 

@@ -47,13 +47,14 @@ var title := 0.0:
 	set(v):
 		title = v
 		view_fl = lerpf(FL, TITLE_FL, v)
-		view_eye = Vector2(800, 600).lerp(TITLE_EYE, v)
+		view_eye = Vector2(800, 600).lerp(Vector2(800, TITLE_EYE.y) if ahead else TITLE_EYE, v)
 		lift = TITLE_LIFT * v
 		if _mat:
 			_push()
+var ahead := false                # from the title's distance, but straight at the church: through the gate (coop_gate.gd)
 ## the way the view looks: the player's heading, or the title's
 func view_heading() -> float:
-	return lerp_angle(heading, TITLE_HEAD, title)
+	return heading if ahead else lerp_angle(heading, TITLE_HEAD, title)
 var _vel := 0.0
 var _drag := false
 var _rect: ColorRect

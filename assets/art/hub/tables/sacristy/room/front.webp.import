@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://2tkfgx7xbq38"
+path="res://.godot/imported/front.webp-91cdcdff4397a0bb0bb4db2d56d14d66.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/art/hub/tables/sacristy/room/front.webp"
+dest_files=["res://.godot/imported/front.webp-91cdcdff4397a0bb0bb4db2d56d14d66.ctex"]
 
 [params]
 

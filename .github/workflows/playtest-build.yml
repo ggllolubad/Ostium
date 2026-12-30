@@ -15,16 +15,17 @@ permissions:
 # stop it between deleting the old release and creating the new one, which left the next build with no previous
 # notes to read. If several pushes wait, GitHub keeps only the newest; its notes still cover every commit since
 # the last published build.
-concurrency:
-  group: playtest-build
-  cancel-in-progress: false
- 
 env:
   GODOT_VERSION: "4.3"
  
 jobs:
   build:
+    outputs:
+      itch_failed: ${{ steps.itch.outputs.failed }}
     runs-on: ubuntu-latest
+    concurrency:
+      group: playtest-build
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
  
@@ -57,15 +58,37 @@ jobs:
           python3 tools/patch_notes.py patch_notes.json "$RUNNER_TEMP/release_notes.md" || {
             echo "::warning::patch notes unavailable for this build"
             echo '{"builds":[]}' > patch_notes.json
-            echo "Windows: download Ostium.exe below and run it (Ostium_playtest.zip has the same exe). Mac: download Ostium_mac.zip, unzip it and open Ostium.app." > "$RUNNER_TEMP/release_notes.md"
+            echo "Windows: download Ostium_playtest.zip below, unzip the whole folder and run Ostium.exe. Mac: download Ostium_mac.zip, unzip it and open Ostium.app." > "$RUNNER_TEMP/release_notes.md"
           }
           # point release-page visitors to itch.io first: the itch app keeps the game up to date by itself
-          { printf '%s\n\n' "**Play on itch.io: https://greylanternproductions.itch.io/ostium** (install it with the itch app at https://itch.io/app and it updates itself). Or download below: Ostium.exe for Windows, Ostium_mac.zip for Mac."; cat "$RUNNER_TEMP/release_notes.md"; } > "$RUNNER_TEMP/notes.tmp" && mv "$RUNNER_TEMP/notes.tmp" "$RUNNER_TEMP/release_notes.md"
+          { printf '%s\n\n' "**Play on itch.io: https://greylanternproductions.itch.io/ostium** (install it with the itch app at https://itch.io/app and it updates itself). Or download below: Ostium_playtest.zip for Windows, Ostium_mac.zip for Mac."; cat "$RUNNER_TEMP/release_notes.md"; } > "$RUNNER_TEMP/notes.tmp" && mv "$RUNNER_TEMP/notes.tmp" "$RUNNER_TEMP/release_notes.md"
+
+      # The imported art and sound are kept from build to build (2026-12-27: importing from nothing took 17 minutes).
+      # Godot reimports only the files that changed. The .import files that are not committed ride along in .godot.
+      - name: Fetch the last import
+        id: imports
+        uses: actions/cache/restore@v4
+        with:
+          path: .godot
+          key: import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'project.godot') }}
+          restore-keys: import-${{ env.GODOT_VERSION }}-
 
       - name: Import assets
         run: |
+          [ -f .godot/untracked_imports.tar ] && tar -xf .godot/untracked_imports.tar --skip-old-files
           ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --import || true
- 
+
+      - name: Keep the import
+        if: steps.imports.outputs.cache-hit != 'true'
+        run: git ls-files -z -o --exclude-standard '*.import' | tar --null -T - -cf .godot/untracked_imports.tar
+
+      - name: Save the import
+        if: steps.imports.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .godot
+          key: ${{ steps.imports.outputs.cache-primary-key }}
+
       # Nothing is exported or published unless the content checker and the headless tests pass (tools/run_tests.sh).
       # The second import is quick and makes sure the script class cache from the first is in place.
       - name: Check the content and run the tests
@@ -73,6 +96,17 @@ jobs:
           ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --import || true
           GODOT=~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 bash tools/run_tests.sh
  
+      # Co-op by name (scripts/epic_link.gd): the plugin and the secret go in for the desktop exports only. From here on
+      # the Windows game is a folder: Epic's libraries stand beside the exe, and without them it can join by address only.
+      - name: Put Epic Online Services in
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EOS_CLIENT_SECRET: ${{ secrets.EOS_CLIENT_SECRET }}
+        run: |
+          gh release download 3.1.0 -R 3ddelano/epic-online-services-godot -p '*.zip' -D /tmp/eosg
+          python3 tools/eos/install.py /tmp/eosg && rm -rf /tmp/eosg
+          ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --import || true
+
       # Godot on Linux cannot set the exe's icon or version details itself (that needs rcedit under Wine), so the engine
       # template gets them first with resedit (pure JavaScript) and the export uses it as its custom template
       - name: Brand the Windows template (icon, version details)
@@ -91,8 +125,8 @@ jobs:
         run: |
           mkdir -p dist
           ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --export-release "Windows Desktop" dist/Ostium.exe
-          test -s dist/Ostium.exe
-          cd dist && zip -q -9 Ostium_playtest.zip Ostium.exe && ls -la
+          test -s dist/Ostium.exe && test -s dist/EOSSDK-Win64-Shipping.dll
+          cd dist && zip -q -9 Ostium_playtest.zip Ostium.exe *.dll && ls -la
 
       # macOS: a universal app (Intel and Apple Silicon) in a zip, ad-hoc signed by Godot's built-in signer. Not
       # notarized (that needs a paid Apple developer account), so a browser download needs "Open Anyway" once.
@@ -100,14 +134,14 @@ jobs:
         run: |
           ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --export-release "macOS" dist/Ostium_mac.zip
           test -s dist/Ostium_mac.zip
-          unzip -l dist/Ostium_mac.zip | tail -3
+          unzip -l dist/Ostium_mac.zip | grep libEOSSDK-Mac-Shipping.dylib
  
       - name: Publish the rolling release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete playtest-latest --cleanup-tag --yes || true
-          gh release create playtest-latest dist/Ostium.exe dist/Ostium_playtest.zip dist/Ostium_mac.zip patch_notes.json \
+          gh release create playtest-latest dist/Ostium_playtest.zip dist/Ostium_mac.zip patch_notes.json \
             --target "$GITHUB_SHA" --latest \
             --title "Ostium playtest (latest)" \
             --notes-file "$RUNNER_TEMP/release_notes.md"
@@ -116,6 +150,7 @@ jobs:
       # The same exe goes to itch.io (greylanternproductions.itch.io/ostium), where the itch app keeps installs current and
       # downloads only what changed. Skipped until the repo has a BUTLER_API_KEY secret (an itch.io API key).
       - name: Push to itch.io
+        id: itch
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
         run: |
@@ -128,16 +163,85 @@ jobs:
           cp "$RUNNER_TEMP/ostium_template.exe" dist/itch/Ostium.exe   # the branded template (icon, version)
           ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --export-pack "Windows Desktop" dist/itch/Ostium.pck
           test -s dist/itch/Ostium.pck
+          cp dist/*.dll dist/itch/   # Epic's libraries, for joining by name
           # marks these copies as itch's, so the game's new-build notice points back to itch, never to GitHub
           echo itch > dist/itch/ostium_source.txt
           v="$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"
           /tmp/butler/butler push dist/itch greylanternproductions/ostium:windows-playtest --userversion "$v" || \
-            echo "::warning::itch.io Windows upload failed (see the butler output above); the GitHub release is unaffected"
+            { echo "::warning::itch.io Windows upload failed (see the butler output above); the GitHub release is unaffected"; echo "failed=true" >> "$GITHUB_OUTPUT"; }
           # the Mac app goes up unzipped (Ostium.app with its data inside), so its updates are small too
           mkdir -p dist/itch_mac && unzip -q -o dist/Ostium_mac.zip -d dist/itch_mac
           echo itch > dist/itch_mac/ostium_source.txt   # beside Ostium.app, outside its signed bundle
           /tmp/butler/butler push dist/itch_mac greylanternproductions/ostium:mac-playtest --userversion "$v" || \
-            echo "::warning::itch.io Mac upload failed (see the butler output above); the GitHub release is unaffected"
+            { echo "::warning::itch.io Mac upload failed (see the butler output above); the GitHub release is unaffected"; echo "failed=true" >> "$GITHUB_OUTPUT"; }
+
+      # Posts this build's patch notes to the Discord server's #patch-notes channel. Skipped until the repo has a
+      # DISCORD_WEBHOOK_URL secret (a webhook made in that channel's settings > Integrations); never fails the build.
+      # Runs only when the release above was published, so a failed or stopped build posts nothing.
+      - name: Post patch notes to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python3 tools/discord_notes.py patch_notes.json || true
+
+  # Turns the run red when itch refused an upload, without holding back the release, Discord or the web demo.
+  itch-check:
+    needs: build
+    if: needs.build.outputs.itch_failed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::itch.io did not receive this build (see the Push to itch.io step)"
+          exit 1
+
+  # A job of its own, so the next desktop build does not wait for it; a newer build replaces one still going.
+  web:
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: web-demo
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+ 
+      - name: Cache Godot and export templates
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-stable
+ 
+      - name: Install Godot and export templates
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          base=https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable
+          mkdir -p ~/godot ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          wget -q $base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip -O /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d ~/godot
+          wget -q $base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz -O /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/templates
+          mv /tmp/templates/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+ 
+      - name: Fetch this build's patch notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download playtest-latest -p patch_notes.json || echo '{"builds":[]}' > patch_notes.json
+
+      # The imported art and sound are kept from build to build (2026-12-27: importing from nothing took 17 minutes).
+      # Godot reimports only the files that changed. The .import files that are not committed ride along in .godot.
+      - name: Fetch the last import
+        id: imports
+        uses: actions/cache/restore@v4
+        with:
+          path: .godot
+          key: import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'project.godot') }}
+          restore-keys: import-${{ env.GODOT_VERSION }}-
+
+      - name: Import assets
+        run: |
+          [ -f .godot/untracked_imports.tar ] && tar -xf .godot/untracked_imports.tar --skip-old-files
+          ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --import || true
 
       # The browser demo (scripts/demo.gd): the church, the crypt and one Hunt in the first world, played in the itch.io
       # page. Last, because it repacks the paintings and sound effects smaller in this throwaway checkout (itch takes
@@ -148,6 +252,7 @@ jobs:
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
         run: |
+          python3 tools/eos/install.py --remove   # no co-op in the browser
           python3 tools/web_demo_filter.py --web-assets
           ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --import || true
           mkdir -p dist/web
@@ -159,11 +264,3 @@ jobs:
           if [ -z "$BUTLER_API_KEY" ]; then echo "No BUTLER_API_KEY secret: skipping the web demo upload"; exit 0; fi
           [ -x /tmp/butler/butler ] || { curl -sSL -o /tmp/butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default; mkdir -p /tmp/butler && unzip -q -o /tmp/butler.zip -d /tmp/butler && chmod +x /tmp/butler/butler; }
           /tmp/butler/butler push dist/web greylanternproductions/ostium:web-demo --userversion "$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"
-
-      # Posts this build's patch notes to the Discord server's #patch-notes channel. Skipped until the repo has a
-      # DISCORD_WEBHOOK_URL secret (a webhook made in that channel's settings > Integrations); never fails the build.
-      # Runs only when the release above was published, so a failed or stopped build posts nothing.
-      - name: Post patch notes to Discord
-        env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: python3 tools/discord_notes.py patch_notes.json || true

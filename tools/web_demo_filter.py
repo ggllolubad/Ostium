@@ -53,7 +53,7 @@ def main():
     gone_foes = sorted(k for k, e in enemies.items() if e.get("world") not in KEEP_WORLDS
                        or (e.get("tier") == "boss" and e.get("world") == "drowned" and k != KEEP_RULER))
 
-    pats = []
+    pats = ["assets/art/coop/*"]      # no co-op in the browser
     # combat rooms: the drowned rooms have bare names (stair, nave ...), every other world's start with its key
     rooms = "assets/art/rooms"
     for w in gone_worlds:
@@ -88,7 +88,7 @@ def main():
     pats.append("assets/art/hub/int/*")
     for top in ("assets/art/hub/rooms", "assets/art/hub/tables", "assets/audio/mus/abbey", "assets/audio/amb/abbey"):
         for d in sorted(os.listdir(top)):
-            if os.path.isdir(os.path.join(top, d)) and d != KEEP_BUILDING:
+            if os.path.isdir(os.path.join(top, d)) and d not in (KEEP_BUILDING, KEEP_BUILDING + "_table"):   # the church with its stone table is the one shown (run_ui.gd CHURCH_T)
                 pats.append(f"{top}/{d}/*")
 
     # the big art pass (2026-12-25): every other world's map, camp, floor after a fight, events and trophies; the demo has one ruler

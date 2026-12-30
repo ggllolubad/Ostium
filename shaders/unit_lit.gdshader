@@ -5,6 +5,7 @@ shader_type canvas_item;
 render_mode unshaded;
 
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_linear;
+global uniform bool gfx_simple_light;   // the "Figure light: Simple" graphics setting: fewer reads about each pixel
 uniform vec4 light_pos[24];
 uniform vec4 light_col[24];
 uniform int light_count = 0;
@@ -59,17 +60,25 @@ void fragment() {
 		vec2 uv = vec2(rp.x / 1480.0, clamp((rp.y - stage_y.x) / (stage_y.y - stage_y.x), 0.032, 0.968));
 		vec4 air = tile(uv, 7.0);
 		vec2 cpx = SCREEN_PIXEL_SIZE / vec2(max(abs(dFdx(world.x)), 1e-4), max(abs(dFdy(world.y)), 1e-4));   // one canvas px
-		float rt = 1.0 - 0.5 * (textureLod(screen_texture, SCREEN_UV + vec2(cpx.x * 8.0, 0.0), 0.0).a + textureLod(screen_texture, SCREEN_UV + vec2(cpx.x * 19.0, 0.0), 0.0).a);
-		float lt = 1.0 - 0.5 * (textureLod(screen_texture, SCREEN_UV - vec2(cpx.x * 8.0, 0.0), 0.0).a + textureLod(screen_texture, SCREEN_UV - vec2(cpx.x * 19.0, 0.0), 0.0).a);
+		float rt;
+		float lt;
+		if (gfx_simple_light) {
+			rt = 1.0 - textureLod(screen_texture, SCREEN_UV + vec2(cpx.x * 13.0, 0.0), 0.0).a;
+			lt = 1.0 - textureLod(screen_texture, SCREEN_UV - vec2(cpx.x * 13.0, 0.0), 0.0).a;
+		} else {
+			rt = 1.0 - 0.5 * (textureLod(screen_texture, SCREEN_UV + vec2(cpx.x * 8.0, 0.0), 0.0).a + textureLod(screen_texture, SCREEN_UV + vec2(cpx.x * 19.0, 0.0), 0.0).a);
+			lt = 1.0 - 0.5 * (textureLod(screen_texture, SCREEN_UV - vec2(cpx.x * 8.0, 0.0), 0.0).a + textureLod(screen_texture, SCREEN_UV - vec2(cpx.x * 19.0, 0.0), 0.0).a);
+		}
 		vec2 px = cpx * rim_px;
 		vec2 dirv = vec2(0.0);
 		float open = 0.0;
-		for (int i = 0; i < 8; i++) {
+		int step_k = gfx_simple_light ? 2 : 1;
+		for (int i = 0; i < 8; i += step_k) {
 			float a = float(i) * 0.7853982 + 0.39;
 			vec2 q = vec2(cos(a), sin(a));
 			float h = 1.0 - textureLod(screen_texture, SCREEN_UV + q * px * (i % 2 == 0 ? 1.0 : 0.5), 0.0).a;
-			dirv += q * h;
-			open += h;
+			dirv += q * h * float(step_k);
+			open += h * float(step_k);
 		}
 		vec3 o = stage_finish(c.rgb, uv, feet_room_y - rp.y, rt, lt, dirv, open * 0.125, c.a);
 		// the lit air between the eye and the figure

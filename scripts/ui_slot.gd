@@ -127,9 +127,13 @@ func mark_gone() -> void:
 	edge.draw_center = false
 	edge.position = Vector2(-2, -2)
 	edge.size = size + Vector2(4, 4)
-	edge.z_index = 1
 	edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(edge)
+	# no z_index here: a raised edge drew over the screens that cover the fight (the chart, the title) and stayed
+	# on them as an empty burnt frame (Cole, 2026-12-27). The +N of Prime is moved back above it instead.
+	var primed := get_node_or_null("Primed")
+	if primed != null:
+		move_child(primed, -1)
 	if not tooltip_text.begins_with("Kept") and not tooltip_text.begins_with("Exhausts"):
 		tooltip_text = "Exhausts when played.\n" + tooltip_text
 

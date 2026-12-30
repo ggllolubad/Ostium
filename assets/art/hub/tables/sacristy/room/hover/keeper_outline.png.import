@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://ebx6hm4voyu8"
+path="res://.godot/imported/keeper_outline.png-26524f76ac242f6510d43bda53c0c19e.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/art/hub/tables/sacristy/room/hover/keeper_outline.png"
+dest_files=["res://.godot/imported/keeper_outline.png-26524f76ac242f6510d43bda53c0c19e.ctex"]
 
 [params]
 
