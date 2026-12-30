@@ -457,8 +457,9 @@ static func combat_setup() -> Dictionary:
 	# a world's own difficulty (worlds.json "difficulty", default 1): evens out worlds that are easier or harder than the
 	# rest at every Threat, on foe HP and damage alike (2026-12-03, from sweep v8 averaged over doors 1, 4, 7, 10, 13)
 	var wdiff := float(Data.WORLDS.get(r.get("world", ""), {}).get("difficulty", 1.0))
-	foe_hp *= wdiff
-	foe_dmg *= wdiff
+	var eased := Demo.ease_at(current_layer(), layers() - 1)   # the browser demo's first Hunt (demo.gd); 1 everywhere else
+	foe_hp *= wdiff * eased
+	foe_dmg *= wdiff * eased
 	return {"heroes": hs, "world": r.get("world", ""), "belt": r.belt.duplicate(), "relics": r.relics.duplicate(), "energy": energy, "start": start, "round": round_fx, "stress_res": res, "foe_hp": foe_hp, "tier_hp": tier_hp, "foe_might": foe_might, "foe_dmg": foe_dmg,
 		"boss_hp": 1.15 if has_asc("a_boss") else 1.0}
 
@@ -1123,6 +1124,8 @@ static func room_for(n: Dictionary) -> int:
 		if tier == "foe":
 			var hard: bool = e.enemies.size() >= 3
 			if L < 4 and hard and i > first + 2:
+				continue
+			if L < 3 and Demo.easing() and Demo.NOT_FIRST.has(String(e.name)):
 				continue
 		cand.append(i)
 	if tier == "boss" and String(r.get("commission", "")) != "":

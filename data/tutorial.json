@@ -26,6 +26,7 @@
   "prepare",
   "map",
   "combat_basics",
+  "combat_answer",
   "combat_order",
   "combat_ranks",
   "combat_swap",
@@ -69,7 +70,7 @@
      "target": "hub:church",
      "wait": "place:church",
      "free": true,
-     "demo": "This demo opens the church, the crypt beneath it and one Hunt. The other buildings are in the full game. *Click the church*."
+     "demo": "The doors to other worlds stand inside the church, and the crypt lies under it. *Click the church*."
     }
    ],
    "more": [
@@ -86,7 +87,8 @@
      "text": "Every door is a world, and winning a Hunt opens the next. The Drowned Kingdom comes first: *prepare the expedition*.",
      "target": "prepare",
      "wait": "place:prepare",
-     "free": true
+     "free": true,
+     "demo": "Every door is a world. This demo opens the first, the Drowned Kingdom. *Prepare the expedition*."
     }
    ],
    "more": [
@@ -355,6 +357,30 @@
     "Your company stands on the left, the foes on the right. Rank I is the front of each line, where most blows land.",
     "This is the Ordo. The foes' moves for the round are already written at its end: what each will do, how hard, and to whom. Hover a foe to read its move and its traits.",
     "Each hero draws 4 cards a round. Cards cost vigour, the company's shared energy: 2 for every hero, fresh each round. Vigour you do not spend is lost, and cards you do not play are discarded at the end of the round."
+   ]
+  },
+  "combat_answer": {
+   "title": "What It Will Cost",
+   "group": "Combat",
+   "speaker": "abbot",
+   "steps": [
+    {
+     "text": "*{hp}→{left}*: if nothing changes, this round takes {hero} from {hp} health to {left}.",
+     "target": "unit:{hero_id}"
+    },
+    {
+     "text": "*Click {card}*. Its Block stops physical blows.",
+     "target": "card:{card_id}",
+     "wait": "queued"
+    },
+    {
+     "text": "Now {hero} loses less. Look here each round, then choose: strike, or guard.",
+     "target": "unit:{hero_id}"
+    }
+   ],
+   "more": [
+    "The number under each fighter shows what the round will do to them: 48→38 means ten health lost if the Ordo is played as it stands. It is written anew with every card you lay, for the foes too.",
+    "Block stops physical blows and clears at the start of the next round, so raise it in the round the blow is coming. When nothing much is coming, spend the vigour on striking."
    ]
   },
   "combat_order": {

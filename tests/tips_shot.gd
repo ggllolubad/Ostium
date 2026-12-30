@@ -135,6 +135,10 @@ func _descent() -> void:
 			["cache", func(): ui.show_cache(n)], ["camp", func(): ui.show_field_camp()], ["waypoint", func(): ui.show_waypoint()]]:
 		if on(t[0]):
 			(t[1] as Callable).call()
+			if t[0] == "merchant" and ui.stall != null:   # he is met first: his tip comes at his table
+				await create_timer(1.0).timeout
+				ui.stall.sit_down(true)
+				await create_timer(1.0).timeout
 			await steps(t[0], {}, 0, 2.2)
 
 func _spoils() -> void:

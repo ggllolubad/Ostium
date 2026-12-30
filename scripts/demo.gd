@@ -34,6 +34,21 @@ const LOCKED_NOTE := "In the full game. This demo covers the first world, the Dr
 const ABBEY_NOTE := "The abbey's buildings are in the full game, a free download. This demo is the church, the crypt beneath it and one Hunt in the first world."
 const RULER_NOTE := "The demo sends you after one ruler. The full game has two more here, and three in every other world."
 
+## The demo's first Hunt is gentler (2026-12-30). Most people who open it have never played, have no
+## Guesthouse to sign a fourth hero at, and leave for good when it goes badly: the balance
+## bots' beginner lost every one of 24. Foe health and damage are both multiplied by EASE_FROM in the first room,
+## rising step by step to EASE_TO at the King. Off once the King has fallen: the demo then plays as the full game does.
+const EASE_FROM := 0.55
+const EASE_TO := 0.8
+## Kept out of the first rooms: two armoured foes that shrug off steel, 18 rounds for a beginner where the others take 5.
+const NOT_FIRST := ["The Barnacle Gate"]
+
+static func easing() -> bool:
+	return active() and not Run.guest and not bool(Run.meta.get("demo_done", false))
+
+static func ease_at(layer: int, last: int) -> float:
+	return lerpf(EASE_FROM, EASE_TO, clampf(float(layer - 1) / maxi(1, last - 1), 0.0, 1.0)) if easing() else 1.0
+
 ## Opens the full game's page (a new tab in the browser).
 static func open_full_game() -> void:
 	OS.shell_open(FULL_GAME)

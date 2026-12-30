@@ -1220,6 +1220,9 @@ func show_prepare() -> void:
 	var sy := 222.0
 	if Demo.active():
 		hub_obj = "hunt"   # the demo is one Hunt
+		for rh in Run.meta.roster:   # and its King, like half of his court, is weak to lightning: nobody is told to change from fire
+			if Data.HEROES[rh.key].has("attuned") and not rh.has("attuned"):
+				rh.attuned = Data.ELEMENTS.find("lightning")
 	for k in (["hunt"] if Demo.active() else Data.SHAPES.order):
 		var sh: Dictionary = Data.SHAPES.shapes[k]
 		var on: bool = k == hub_obj
@@ -4856,6 +4859,9 @@ func show_end() -> void:
 		opens.append("At the edge of the torn sky the Prismatic stops, and the six inks run up the skin and do not fuse. Something comes home that is not quite the one who left. [b]The Vessel joins the order.[/b]")
 	for ck in Run.r.get("new_callings", []):
 		# a calling earned by its deed (2026-12-17): its first recruit is already at the gate
+		if Demo.active():   # the demo has no Guesthouse gate for them to wait at
+			opens.append("[b]You have earned a new calling: %s.[/b] They can be recruited in the full game." % Data.HEROES[ck].name)
+			continue
 		opens.append("[b]A new calling comes to the abbey: %s.[/b] %s" % [Data.HEROES[ck].name, String(Data.HEROES[ck].get("arrival", "One of them waits at the Guesthouse gate."))])
 	var fresh: Array = Run.r.get("new_cards", [])
 	if not fresh.is_empty():
@@ -4910,6 +4916,8 @@ func show_end() -> void:
 			# one at a time with how each was earned, or all of them laid out at once (Cole, 2026-12-21)
 			_go("See each new card  \u203a", Vector2(580, FOOT_Y - 6), Vector2(440, 62), func(): Run.r = {}; show_unlocks(seen, why, 0))
 			_btn("Take them all", Vector2(1080, FOOT_Y - 8), Vector2(280, 52), func(): Run.r = {}; show_unlock_summary(seen, why), null, "Lay every new card out on one sheet.")
+	if Demo.active() and not won:   # most of the demo's players never see its last sheet: the way on is here too
+		_btn("Get the full game (free)", Vector2(200, FOOT_Y - 8), Vector2(320, 52), Demo.open_full_game, null, "All fifteen worlds, the rest of the abbey, nine callings and co-op. Free, for Windows and Mac.")
 	if demo_end:
 		if not bool(Run.meta.get("demo_done", false)):
 			Run.meta.demo_done = true
@@ -5115,6 +5123,7 @@ func _demo_complete() -> void:
 		+ "and the next door with the thirteen after it: rulers, foes and world cards you have not met, the rest of the story, "
 		+ "the callings you have not unlocked yet, and co-op for up to four players. It is free to download for Windows and Mac, "
 		+ "and the itch app keeps it up to date.\n\n"
+		+ "Did you enjoy it? A rating on its itch page helps other players find it.\n\n"
 		+ "[i]Your progress here stays in this browser. The download starts its own save.[/i][/center]", Vector2(350, 270), Vector2(900, 300), 20))
 	var close := func(): _sink(parts)
 	parts.append(_go("Get the full game (free)", Vector2(370, 600), Vector2(420, 70), Demo.open_full_game))

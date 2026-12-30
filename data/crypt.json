@@ -1,5 +1,5 @@
 {
- "_doc": "The crypt beneath the church (Cole, 2026-12-03): a guided first descent against harmless foes, offered at the first visit to the church, skippable, replayable from the church. A fixed company (Bulwark, Duelist, Elementalist); foes are its own creatures (enemies.json, world crypt: never in a descent's pools), hp per fight here; damage x dmg. Full health between fights, card spoils carry. Finishing it the first time gives gift Ostia. teach (per fight): the tips that may come from that fight on, in order, one a round, so each fight has one idea; a tip whose moment never came, or the lot if the crypt is skipped, waits for the first real fight.",
+ "_doc": "The crypt beneath the church (Cole, 2026-12-03): a guided first descent against gentle foes, offered at the first visit to the church, skippable, replayable from the church. A fixed company (Bulwark, Duelist, Elementalist); foes are its own creatures (enemies.json, world crypt: never in a descent's pools), hp per fight here; damage x dmg, or a fight's own dmg: each fight has a blow worth stopping, since foes that cannot hurt teach that guarding is wasted (2026-12-30). Full health between fights, card spoils carry. Finishing it the first time gives gift Ostia. teach (per fight): the tips that may come from that fight on, in order, one a round, so each fight has one idea; a tip whose moment never came, or the lot if the crypt is skipped, waits for the first real fight.",
  "gift": 30,
  "dmg": 0.6,
  "fights": [
@@ -7,18 +7,20 @@
    "name": "The Steps Down",
    "desc": "Rats in the dark at the foot of the stair.",
    "room": "crypt_stair",
+   "dmg": 1.8,
    "enemies": [
     {
      "key": "crypt_rats",
-     "hp": 14
+     "hp": 24
     },
     {
      "key": "crypt_rats",
-     "hp": 14
+     "hp": 24
     }
    ],
    "teach": [
     "combat_basics",
+    "combat_answer",
     "combat_order",
     "combat_ranks"
    ]
@@ -27,10 +29,11 @@
    "name": "The Ossuary",
    "desc": "Something burrows among the bones, and it comes up under whoever stands at the back.",
    "room": "crypt_stair",
+   "dmg": 1.4,
    "enemies": [
     {
      "key": "crypt_rats",
-     "hp": 14
+     "hp": 18
     },
     {
      "key": "ossuary_grub",
@@ -48,14 +51,15 @@
    "name": "The Candle Vault",
    "desc": "A skull of candles that lights itself again, unless it is soaked.",
    "room": "crypt_vault",
+   "dmg": 1.4,
    "enemies": [
     {
      "key": "undercroft_bats",
-     "hp": 16
+     "hp": 22
     },
     {
      "key": "votive_lamp",
-     "hp": 18
+     "hp": 20
     }
    ],
    "teach": [
@@ -68,10 +72,11 @@
    "name": "The Sexton's Corner",
    "desc": "The one who kept the crypt, and the rats he kept.",
    "room": "crypt_vault",
+   "dmg": 1.7,
    "enemies": [
     {
      "key": "crypt_rats",
-     "hp": 12
+     "hp": 10
     },
     {
      "key": "old_sexton",
@@ -79,7 +84,7 @@
     },
     {
      "key": "crypt_rats",
-     "hp": 12
+     "hp": 10
     }
    ],
    "teach": [

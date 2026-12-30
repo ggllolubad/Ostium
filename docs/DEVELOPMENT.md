@@ -45,6 +45,8 @@ It is the "Web demo" export preset (Web, single-threaded, custom feature `demo`)
 
 To try demo mode in the editor or a desktop build, pass `-- --demo`.
 
+Its first Hunt is gentler than the full game's (`Demo.ease_at`, 2026-12-30): foe health and damage start at 55% and rise to 80% at the King, and The Barnacle Gate, a long fight against two armoured foes, is kept out of the first two layers. Once the King has fallen (`meta.demo_done`) the demo plays as the full game does. To measure it, run the balance bots with the switch: `balance/descent.gd -- --demo door=1 party=bulwark,duelist,elementalist:lightning planner=casual ruler=drowned_king`. `tests/demo_test.gd` keeps the rules. A lost descent offers the full game too, since most demo players never reach the last sheet.
+
 ## Play data
 
 Exported builds record anonymous play data (`scripts/telemetry.gd`, Cole 2026-12-08): one record per descent (cards offered and taken, cards drawn, played, left unplayed, kept and played by Sly in each fight, upgrades, removals, decks and outcome) and one per launch (time per place, active and idle, the path between places, where the session ended, lessons left early). Only the solo player or co-op host records descents; the editor, tests and sims never record; players can turn it off in Settings ("Share anonymous play data").
@@ -108,6 +110,7 @@ Every hero's hand rests as a small tight fan under its hero (`REST_SCALE` 0.5). 
   FAIL when one points at something that is not there.
 - Every step of a tip names a `target`; one without lies over the middle of the screen, on the very thing it speaks of
   (`tips_test` fails). Targets outside a fight are found in `scripts/tutor_spots.gd`. A tip waits while the camera moves.
+- Each crypt fight has its own `dmg` in `data/crypt.json`, so that every fight has a blow worth stopping, and its foes take a card's full damage (no Swarm). `balance/crypt_sim.gd` plays the four with the balance bots. The tip `combat_answer` teaches the 48→38 under a hero: what the round will cost.
 - A won fight in the crypt goes straight to the cards on the floor (`main._show_result`), like any other.
 - Hands are drawn in while the Ordo plays out.
 - `main.hand_pointer` is a seam for tests: set it and the row takes that as the pointer. Test: `tests/hand_hover_test.gd` (three heroes, four heroes with six cards, a hand of ten).

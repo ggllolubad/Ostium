@@ -88,6 +88,10 @@ static func done_list() -> Array:
 		Run.meta.tutor_v = 2
 		if Run.meta.tutor_done.has("combat_basics"):
 			Run.meta.tutor_done.append_array(["combat_order", "combat_ranks", "combat_swap"])
+	if int(Run.meta.tutor_v) < 3:
+		Run.meta.tutor_v = 3   # what a round will cost has its own tip since 2026-12-30: not news to a save that has fought
+		if Run.meta.tutor_done.has("combat_basics"):
+			Run.meta.tutor_done.append("combat_answer")
 	return Run.meta.tutor_done
 
 static func is_done(id: String) -> bool:

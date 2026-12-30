@@ -1001,7 +1001,7 @@ func _build_crypt_fight() -> void:
 		keys.append(o.key)
 	s = Combat.new_state(party, keys, 4000 + crypt_pos * 17 + attempt * 131)
 	s.no_enrage = true   # the crypt teaches: a slow learner is never punished for taking their time
-	s.foe_dmg = float(Data.CRYPT.get("dmg", 0.6))
+	s.foe_dmg = float(f.get("dmg", Data.CRYPT.get("dmg", 0.6)))
 	for i in s.enemies.size():
 		var o: Dictionary = f.enemies[i]
 		var u: Dictionary = s.enemies[i]
@@ -3710,7 +3710,7 @@ func _crypt_result(win: bool, y: int) -> void:
 		_crypt_finish()
 		var t := "The crypt is quiet. You know the Ordo now; the doors above are the real thing."
 		if first:
-			t += "\nThe Abbot sends the order's thanks: %d Ostia, enough to sign a recruit." % int(Data.CRYPT.get("gift", 30))
+			t += "\nThe Abbot sends the order's thanks: %d Ostia%s." % [int(Data.CRYPT.get("gift", 30)), "" if Demo.active() else ", enough to sign a recruit"]
 		var done := UiStyle.label(t, 22, UiStyle.font_sc, UiStyle.GREEN)
 		done.position = Vector2(0, y)
 		done.size = Vector2(1600, 70)
@@ -3963,6 +3963,13 @@ func _tutor_combat() -> void:
 				pick = h.hand[0]
 	if pick != "" and not Tutor.is_done("combat_basics"):
 		due.append(["combat_basics", {"card": Data.CARDS[pick].name, "card_id": pick}])
+	if plan.is_empty():   # a blow a card in hand can blunt: the number under the hero, then the card, then the number again
+		for h in s.heroes:
+			var guard := _guard_card(h)
+			if guard != "":
+				due.append(["combat_answer", {"hero": h.name, "hero_id": h.id, "hp": int(h.hp), "left": unit_views[h.id].pred_hp,
+					"card": Data.CARDS[guard].name, "card_id": guard}])
+				break
 	var tier: String = Data.ENCOUNTERS[encounter_idx].tier if encounter_idx >= 0 and encounter_idx < Data.ENCOUNTERS.size() else "foe"
 	if tier == "elite":
 		due.append(["combat_elite", {}])
@@ -4014,6 +4021,17 @@ func _tutor_combat() -> void:
 			else:
 				Tutor.offer(d[0], d[1])
 			return
+
+## A Block card this hero can play on themselves when the round is about to cost them something, or "".
+func _guard_card(h: Dictionary) -> String:
+	var v = unit_views.get(h.id)
+	if v == null or not is_instance_valid(v) or int(v.pred_hp) <= 0 or int(h.hp) - int(v.pred_hp) < 3:
+		return ""
+	for c in h.hand:
+		var card: Dictionary = Data.CARDS[c]
+		if card.target == "self" and String(card.fx[0].t) == "block" and Combat.cost_of(s, h, c) <= energy_left():
+			return c
+	return ""
 
 ## A card in hand that would lay a different, Volatile course on this foe: [card id, its course], or [].
 func _conj_card(e: Dictionary, held: String) -> Array:
