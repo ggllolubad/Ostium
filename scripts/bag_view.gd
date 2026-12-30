@@ -402,7 +402,7 @@ func _top() -> void:
 		what += ": " + Data.ENEMIES[Run.r.commission].name
 	_gloom(Vector2(800, 36), Vector2(1100, 190), 0.55)
 	_w(what, Vector2(800, 8), 24, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_CENTER, 700.0)
-	_w(Run.world_name() + ("  ·  second descent" if Run.pressed_on() else "") + "  ·  doom %d (level %d)" % [int(Run.r.doom), Run.doom_level()], Vector2(800, 38), 18, UiStyle.font_it, SOFT, HORIZONTAL_ALIGNMENT_CENTER, 800.0)
+	_w(Run.world_name() + ("  ·  " + EndlessUi.where() if Endless.on() else ("  ·  second descent" if Run.pressed_on() else "")) + "  ·  doom %d (level %d)" % [int(Run.r.doom), Run.doom_level()], Vector2(800, 38), 18, UiStyle.font_it, SOFT, HORIZONTAL_ALIGNMENT_CENTER, 800.0)
 	var more := []
 	if int(Run.r.supplies.light) <= 0:
 		more.append("darkness: foes +1 Might")

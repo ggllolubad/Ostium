@@ -234,6 +234,8 @@ func descent(party: Array, door: int, seed: int) -> Dictionary:
 		return stats
 	if arg("shape", "hunt") == "hunt":
 		Run.r.commission = ruler
+	if Endless.on():
+		return endless(seed)
 	walk()
 	# press=on (2026-12-16): a won first descent presses on into a second, a Hunt through the door it opened (or the same
 	# world's again), as a player would at the threshold; stats.first holds the first descent's result
@@ -253,6 +255,52 @@ func descent(party: Array, door: int, seed: int) -> Dictionary:
 	for h in Run.r.heroes:
 		stats.heroes.append({"key": h.key, "level": h.level, "hp": h.hp, "max": Run.max_hp(h), "stress": h.stress, "dead": h.dead,
 			"deck": h.deck.size(), "build": h.get("build", ""), "plan_cards": _plan_count(h, 1), "core_cards": _plan_count(h, 3), "aff": h.deck.filter(func(c): return String(c).begins_with("aff_") or c == "dread").size()})
+	return stats
+
+## shape=endless (2026-12-30): world after world until the company falls, or worlds=N of them are cleared. At each mark
+## vow=0|1|2 swears the light, hard or grievous one, vow=mix goes round them, vow=none goes on without one (to measure the
+## worlds alone). first=/next= override the worlds' lengths. stats.marks: one row a world, with how its ruler was met.
+func endless(seed: int) -> Dictionary:
+	stats.marks = []
+	var most := int(arg("worlds", "5"))
+	var len1 := int(arg("first", "0"))
+	var len2 := int(arg("next", "0"))
+	if len1 > 0:
+		Run.r.endless.layers = len1
+		Run._gen_map()
+	while true:
+		var f0: int = stats.fights.size()
+		stats.ruler = Run.r.commission
+		walk()
+		var fs: Array = stats.fights.slice(f0)
+		var bf: Array = fs.filter(func(x): return x.tier == "boss")
+		var row := {"world": Run.r.world, "ruler": Run.r.commission, "threat": Run.r.threat, "layers": Run.layers(), "won": Run.r.outcome == "victory", "layer": Run.current_layer(),
+			"met_ruler": not bf.is_empty(), "ruler_rounds": bf[0].rounds if not bf.is_empty() else 0, "ruler_hp_lost": bf[0].hp_lost if not bf.is_empty() else 0,
+			"alive": Run.living().size(), "deck": 0, "up": 0, "relics": Run.r.relics.size(), "levels": Run.r.heroes.map(func(h): return h.level), "vows": Run.r.asc.duplicate()}
+		for h in Run.r.heroes:
+			row.deck += h.deck.size()
+			row.up += h.deck.filter(func(c): return String(c).ends_with("+")).size()
+		stats.marks.append(row)
+		if Run.r.outcome != "victory" or stats.marks.size() >= most:
+			break
+		Run.r.pending = []
+		Endless.reach_mark()
+		var v := arg("vow", "mix")
+		var i: int = (stats.marks.size() - 1 + seed) % 3 if v == "mix" or v == "none" else int(v)
+		var gave: String = Endless.d().offer[i].vow
+		if v == "none":
+			Endless.d().offer[i].reward = {"kind": "purse"}
+		if Endless.go_on(i) != "":
+			break
+		if v == "none":
+			Run.r.asc.erase(gave)
+		if len2 > 0:
+			Run.r.endless.layers = len2
+			Run._gen_map()
+	stats.outcome = Run.r.outcome if Run.r.outcome != "" else "stalled"
+	stats.worlds = stats.marks.filter(func(m): return m.won).size()
+	Run.end_run()
+	stats.result = Run.r.endless.result
 	return stats
 
 ## One descent's map walked to its end (a second one, after pressing on, too).

@@ -513,6 +513,7 @@ var hub_obj := "hunt"
 var hub_commission := ""
 var hub_asc: Array = []
 var hub_world := "drowned"
+var hub_endless := false   # the Prepare screen is for an endless descent (scripts/endless.gd), not for a door
 
 const ROMAN := ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV"]
 
@@ -696,10 +697,12 @@ func show_hub() -> void:
 		_go("Continue the descent", GO_AT.position, GO_AT.size, _continue_run)
 		row.append(["Abandon the descent", _abandon_ask, "Turn back for good. The company comes home more stressed, the descent pays only half its Ostia, and all but one of its finds are left behind. From a fight it is a rout, and costs more."])
 	else:
-		_go("Prepare the expedition", GO_AT.position, GO_AT.size, show_prepare)
+		_go("Prepare the expedition", GO_AT.position, GO_AT.size, func(): hub_endless = false; show_prepare())
 		var sc := screen
 		Tutor.provide("prepare", func(_x: String) -> Rect2:   # the church's tip points at it
 			return Rect2(screen.get_global_transform() * GO_AT.position, GO_AT.size) if is_instance_valid(sc) and sc == screen else Rect2())
+	if not underway and Endless.open() and not main.coop.session():
+		row.append(["Endless descent", func(): hub_endless = true; show_prepare(), String(Data.SHAPES.shapes[Endless.SHAPE].text)])
 	if road_open and not underway:
 		row.append(["Cast lots", _cast_lots, "Choose a random door."])
 	if OS.is_debug_build():
@@ -1170,6 +1173,7 @@ func _cast_lots() -> void:
 	if not Run.all_cleared():
 		return
 	hub_world = Run.cast_lots()
+	hub_endless = false
 	msg = "The lots fall on %s." % Data.WORLDS[hub_world].name
 	show_prepare()
 
@@ -1182,6 +1186,9 @@ func show_prepare() -> void:
 	var bgp := "res://assets/art/rooms/%s_far.webp" % room
 	if not ResourceLoader.exists(bgp):
 		bgp = "res://assets/art/rooms/%s_far.png" % room
+	var endless: bool = hub_endless and Endless.open() and not main.coop.session()
+	if endless:
+		bgp = CHURCH_T + "room.webp"   # no one world waits behind this sheet
 	_next_place = "prepare:" + bgp
 	_screen("", "", bgp, true)
 	UiFlair.wipe(get_tree(), "prepare:" + bgp)
@@ -1194,15 +1201,15 @@ func show_prepare() -> void:
 	_tex("res://assets/art/map/sheet.png", Vector2(46, 22), Vector2(1508, 940))
 	# header cartouche: the world, its door and its two courses
 	_tex("res://assets/art/map/cartouche.png", Vector2(470, 40), Vector2(660, 94))
-	var t := _lbl(w.name, Vector2(470, 50), Vector2(660, 70), 40, UiStyle.font_bl, UiStyle.RED_D)
+	var t := _lbl(String(Data.SHAPES.shapes[Endless.SHAPE].name) if endless else String(w.name), Vector2(470, 50), Vector2(660, 70), 40, UiStyle.font_bl, UiStyle.RED_D)
 	if _same:
 		t.set_meta("no_flair", true)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var sub := _lbl("Door %s  ·  %s  ·  %s and %s, the %s" % [ROMAN[int(w.story)], w.act_name, String(w.pair[0]).capitalize(), String(w.pair[1]).capitalize(), w.conjunction],
+	var sub := _lbl("Every world in shuffled order, for as far as the company can go" if endless else "Door %s  ·  %s  ·  %s and %s, the %s" % [ROMAN[int(w.story)], w.act_name, String(w.pair[0]).capitalize(), String(w.pair[1]).capitalize(), w.conjunction],
 		Vector2(300, 136), Vector2(1000, 26), 17, UiStyle.font_it, UiStyle.BROWN)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var cols := [[110, 440, "The Prior's Commission"], [596, 452, "The Company"], [1094, 400, "Vows and Provisions"]]
+	var cols := [[110, 440, "The Endless Road" if endless else "The Prior's Commission"], [596, 452, "The Company"], [1094, 400, "Vows and Provisions"]]
 	if not Data.SHAPES.shapes.has(hub_obj):
 		hub_obj = "hunt"
 	for c in cols:
@@ -1220,7 +1227,7 @@ func show_prepare() -> void:
 	var sy := 222.0
 	if Demo.active():
 		hub_obj = "hunt"   # the demo is one Hunt
-	for k in (["hunt"] if Demo.active() else Data.SHAPES.order):
+	for k in ([] if endless else (["hunt"] if Demo.active() else Data.SHAPES.order)):
 		var sh: Dictionary = Data.SHAPES.shapes[k]
 		var on: bool = k == hub_obj
 		var kk: String = k
@@ -1245,7 +1252,9 @@ func show_prepare() -> void:
 		coms = coms.filter(func(c): return String(c.ruler) == Demo.RULER)
 	var qy := sy + 40
 	var writ := []   # [head, words, facts], set in the right column
-	if hub_obj == "hunt" and not coms.is_empty():
+	if endless:
+		writ = EndlessUi.prepare(self, 110, 226, 440)
+	elif hub_obj == "hunt" and not coms.is_empty():
 		_lbl("Which ruler", Vector2(110, sy + 8), Vector2(440, 26), 18, UiStyle.font_sc, UiStyle.BROWN)
 		var known := false
 		for c in coms:
@@ -1337,7 +1346,7 @@ func show_prepare() -> void:
 	var py: int = max(vy + 14, 350)
 	_lbl("Carried down", Vector2(1094, py), Vector2(400, 26), 17, UiStyle.font_sc, UiStyle.BROWN)
 	# what the company actually goes down with: the order's issue plus anything bought, less what vows take
-	var sd: Dictionary = Run.start_supplies_detail(vows, hub_obj)
+	var sd: Dictionary = Run.start_supplies_detail(vows, Endless.SHAPE if endless else hub_obj)
 	var tot: Dictionary = sd.total
 	var items := [["fl_heal", max(1, p.belt.size()), "flask", ""], ["rl_reliquary", Run.meta.carried.size(), "relic", ""],
 		["food", tot.food, "bread", "food"], ["light", tot.light, "candles", "light"], ["medicine", tot.medicine, "tinctures", "medicine"], ["tools", tot.tools, "tools", "tools"]]
@@ -1821,11 +1830,12 @@ func _begin_run() -> void:
 		if not missing.is_empty():
 			_toast("%s has no hero yet. Give every player one at the company cross." % " and ".join(missing))
 			return
-	var err := Abbey.start_descent(hub_obj, hub_world, int(Time.get_unix_time_from_system()) % 1000000)
+	var endless: bool = hub_endless and Endless.open() and not co.session()
+	var err := Abbey.start_descent(Endless.SHAPE if endless else hub_obj, hub_world, int(Time.get_unix_time_from_system()) % 1000000)
 	if err != "":
 		_toast(err)
 		return
-	if hub_obj == "hunt" and not Data.COMMISSIONS.get(hub_world, []).is_empty():
+	if not endless and hub_obj == "hunt" and not Data.COMMISSIONS.get(hub_world, []).is_empty():
 		Run.r.commission = hub_commission   # only a Hunt is sent after a ruler
 		Run.save()
 	WorldMap.warm(String(Run.r.get("world", "drowned")))
@@ -1857,6 +1867,9 @@ func _abandon_ask() -> void:
 	if loaded_here and not Run.load_run():
 		_toast("The save could not be read.")
 		return
+	if Endless.on() and String(Run.r.get("outcome", "")) == "victory":
+		show_map()   # at a mark there is nothing to give up: it offers the way home itself
+		return
 	var rout := Run.in_fight()
 	var found: Array = [] if rout else Run.finds()
 	var keep := [0 if not found.is_empty() else -1]   # which find comes home (boxed, so the buttons below share it)
@@ -1874,9 +1887,12 @@ func _abandon_ask() -> void:
 		body = "The company is in a fight, and leaving it is a rout. The foes strike as it flees: every blow they are about to deal lands first. Any hero left at Death's Door comes home Shattered, and one who falls stays fallen. Every hero who lives comes home with %d more stress, and everything found below is left behind.\n\nThe order pays %d%% of the Ostia the descent would have paid and Fenn gives half for its gold. No vow is honoured. What the heroes learned stays with them." % [int(ab.get("rout_stress", 35)), pct]
 	else:
 		body = "The company turns back and climbs home. The descent ends as a loss: nothing more is won below, and every hero who went comes home with %d more stress. Of everything found below, one thing comes home and the rest is left behind.\n\nThe order pays %d%% of the Ostia the descent would have paid and Fenn gives half for its gold. No vow is honoured. What the heroes learned stays with them, and those who fell stay fallen." % [int(ab.get("stress", 20)), pct]
-	if Run.pressed_on():
+	if Endless.on():
+		body = body.replace("everything found below", "everything found since the last waystone").replace("The descent ends as a loss: nothing", "Nothing").replace("the Ostia the descent would have paid", "what this world has earned")
+		body += "\n\n[color=#9c3d2b]What was banked at the last waystone comes home whole.[/color]"
+	elif Run.pressed_on():
 		body += "\n\n[color=#9c3d2b]This is the second descent: the first one's Ostia are halved too. Its Tooth and doors are kept.[/color]"
-	parts.append(_rich("[center]%s[/center]" % body, Vector2(410, 340), Vector2(780, 230), 17 if Run.pressed_on() else 19))
+	parts.append(_rich("[center]%s[/center]" % body, Vector2(410, 340), Vector2(780, 230), 17 if Run.pressed_on() or Endless.on() else 19))
 	var close := func(): _sink(parts)
 	if not found.is_empty():
 		# one find comes home: the button names it, and each press moves on to the next
@@ -1921,11 +1937,13 @@ func _header(parent: Control, at := Vector2(60, 20)) -> void:
 	var extra := ""
 	if obj.has("pilgrim"):
 		extra = " · pilgrim heart %d of %d" % [int(r.pilgrim), int(obj.pilgrim)]
+	if Endless.on():
+		extra = " · " + EndlessUi.where()
 	if Run.pressed_on():
 		extra += " · [color=#9c3d2b]second descent[/color]"
 	var I := func(k: String) -> String: return UiStyle.icon_tag(k, 26)
 	var line := _rich("[b]%s[/b] · %s%s\n%s gold [b]%d[/b]   %s food [b]%d[/b]   %s light [b]%d[/b]   %s medicine [b]%d[/b]   %s tools [b]%d[/b]   ·   doom [b]%d[/b] (level %d)%s" %
-		[(obj.name + ": " + Data.ENEMIES[r.commission].name) if Run.shape_id() == "hunt" and String(r.get("commission", "")) != "" and Data.ENEMIES.has(r.commission) else obj.name, Run.world_name(), extra, I.call("gold"), r.gold, I.call("food"), sup.food, I.call("light"), sup.light, I.call("medicine"), sup.medicine, I.call("tools"), sup.tools, r.doom, Run.doom_level(), "   ·   [color=#9c3d2b]darkness: foes +1 Might[/color]" if sup.light <= 0 else ""],
+		[Data.ENEMIES[r.commission].name if Endless.on() else ((obj.name + ": " + Data.ENEMIES[r.commission].name) if Run.shape_id() == "hunt" and String(r.get("commission", "")) != "" and Data.ENEMIES.has(r.commission) else obj.name), Run.world_name(), extra, I.call("gold"), r.gold, I.call("food"), sup.food, I.call("light"), sup.light, I.call("medicine"), sup.medicine, I.call("tools"), sup.tools, r.doom, Run.doom_level(), "   ·   [color=#9c3d2b]darkness: foes +1 Might[/color]" if sup.light <= 0 else ""],
 		at, Vector2(1100, 60), 17, parent)
 	UiFeel.count_in(line, {"gold": ["gold [b]%d[/b]", r.gold], "food": ["food [b]%d[/b]", sup.food], "light": ["light [b]%d[/b]", sup.light],
 		"medicine": ["medicine [b]%d[/b]", sup.medicine], "tools": ["tools [b]%d[/b]", sup.tools]}, 0.35)
@@ -2081,6 +2099,9 @@ func show_map() -> void:
 		# the end screen; they used to be queued and then skipped
 		if Run.r.outcome == "victory" and not Run.r.pending.is_empty():
 			show_reward()
+			return
+		if Endless.on() and Run.r.outcome == "victory":
+			EndlessUi.mark(self)   # a ruler down on the endless road: home, or a vow and the next world
 			return
 		if Run.can_press_on() and not main.coop.session():
 			show_threshold()   # a won first descent: home, or press on (co-op goes home for now)
@@ -4580,7 +4601,7 @@ func show_roster() -> void:
 	var what: String = Run.shape().name
 	if Run.shape_id() == "hunt" and Data.ENEMIES.has(String(Run.r.get("commission", ""))):
 		what += ": " + Data.ENEMIES[Run.r.commission].name
-	_writ("The Company", what + "  \u00b7  " + Run.world_name() + ("  \u00b7  second descent" if Run.pressed_on() else ""))
+	_writ("The Company", what + "  \u00b7  " + Run.world_name() + ("  \u00b7  " + EndlessUi.where() if Endless.on() else ("  \u00b7  second descent" if Run.pressed_on() else "")))
 	_stores(Vector2(SHEET_L, 180))
 	var back := func(): (show_waypoint() if Run.node(Run.r.at).type == "waypoint" and Run.r.get("resolving", "") != "" else show_map())
 	_btn("Back", FOOT_L, Vector2(160, 52), back)
@@ -4826,10 +4847,14 @@ func show_end() -> void:
 	var o := Run.end_run()
 	var turned := String(Run.r.outcome) == "abandoned"
 	_screen("The Door Closes Behind You" if won else ("The Company Turns Back" if turned else "The Deep Keeps Them"), "%s · depth %d of %d · %d %s won" % [(Run.shape().name + ": " + Data.ENEMIES[Run.r.commission].name) if Run.shape_id() == "hunt" and String(Run.r.get("commission", "")) != "" and Data.ENEMIES.has(Run.r.commission) else Run.shape().name, depth, Run.layers() - 1, Run.r.fights_won, "fight" if int(Run.r.fights_won) == 1 else "fights"])
+	if Endless.on():
+		_screen(EndlessUi.end_title(won, turned), EndlessUi.end_sub())
 	# Two lists (review 2026-12-23: one centred column of a dozen lines in four colours). `home`: what came back and what
 	# became of the heroes; `opens`: what the descent has unlocked, and the last words of the road.
 	var home := []
 	var opens := []
+	if Endless.on():
+		home += EndlessUi.end_lines()
 	var first: Dictionary = Run.r.get("first", {})
 	if not first.is_empty():
 		# pressed on (2026-12-16): the first descent's part of the homecoming
