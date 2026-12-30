@@ -65,12 +65,12 @@ static func on() -> bool:
 static func d() -> Dictionary:
 	return Run.r.get("endless", {})
 
-## Open once the abbey has sent one company down, won or lost: the story's first door teaches the game, and nobody has to
-## win it to come here. Not in the browser demo (one world), nor for a guest.
+## Open once the first world is cleared (Cole, 2026-12-30): the Drowned Kingdom teaches the game first. Not in the browser
+## demo (one world), nor for a guest.
 static func open() -> bool:
 	if Demo.active() or Run.guest:
 		return false
-	return Run.playtest_all() or int(Run.meta.get("runs", 0)) >= 1
+	return Run.playtest_all() or not Run.meta.get("cleared", []).is_empty()
 
 static func at_mark() -> bool:
 	return on() and bool(d().get("at_mark", false))

@@ -711,6 +711,12 @@ func show_hub() -> void:
 	for i in row.size():
 		var b := _btn(String(row[i][0]), Vector2(GO_AT.position.x + i * (rw + 10.0), 776), Vector2(rw, 46), row[i][1], null, String(row[i][2]))
 		b.add_theme_font_size_override("font_size", 16 if row.size() > 2 else (19 if row.size() > 1 else 21))
+	if not row.is_empty() and String(row[0][0]) == "Endless descent":
+		var es := screen
+		Tutor.provide("endless", func(_x: String) -> Rect2:
+			return Rect2(screen.get_global_transform() * Vector2(GO_AT.position.x, 776), Vector2(rw, 46)) if is_instance_valid(es) and es == screen else Rect2())
+		if not Run.meta.get("cleared", []).is_empty():
+			Tutor.offer.call_deferred("endless")
 	if Run.playtest_all():
 		var pt := _lbl("Playtest: every calling and door unlocked (Settings)", Vector2(GO_AT.position.x, 916), Vector2(GO_AT.size.x, 22), 15, UiStyle.font_it, UiStyle.GOLD)
 		pt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1396,7 +1402,8 @@ func show_prepare() -> void:
 	_toast(msg)
 	msg = ""
 	_send_church("prepare")
-	Tutor.offer.call_deferred("prepare")
+	if not endless:   # its words are about the Prior's list, which an endless descent has not
+		Tutor.offer.call_deferred("prepare")
 
 ## A writ that follows another of the same kind (the next unsealed card, Cole 2026-12-21: the ink wipe, the whole sheet
 ## settling and the title written out again, every card, was a burst of things at once and grated when clicked
@@ -4872,6 +4879,10 @@ func show_end() -> void:
 		if not Demo.world_in_demo(wk):
 			continue   # the demo's next door stays shut; the end-of-demo sheet says why
 		opens.append("[b]A door unseals: %s.[/b]\n[i]%s[/i]" % [Data.WORLDS[wk].name, UiFlair.initial(Data.WORLDS[wk].lead, 38)])
+	if Endless.open() and not bool(Run.meta.get("endless_told", false)):
+		Run.meta.endless_told = true   # said once, at the homecoming that opens it; the church's tip then shows where it is
+		Run.meta_save()
+		opens.append("[b]A new mode opens: the Endless Descent.[/b] Choose it in the church.")
 	if Run.r.get("road_done", false):
 		opens.append("[b]The road is walked. Every door now stands open, and you may cast lots.[/b]\n[i]%s[/i]" % UiFlair.initial(Data.STORY.finale, 38))
 	if Run.r.get("vessel_unlocked", false):

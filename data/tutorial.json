@@ -56,6 +56,7 @@
   "event",
   "cache",
   "waypoint",
+  "endless",
   "ledger"
  ],
  "lessons": {
@@ -828,6 +829,23 @@
    ],
    "more": [
     "The waypoint is guarded: beat its guardian, take a Legendary, and the chapter house beyond is the one safe room midway. For gold: a full heal, a respite from stress that also lifts Dread, an injury treated, runes set at the forge, the market, or a card struck from a hero's deck."
+   ]
+  },
+  "endless": {
+   "title": "The Endless Descent",
+   "group": "The Descent",
+   "speaker": "abbot",
+   "steps": [
+    {
+     "text": "The *Endless Descent* is unlocked: world after world, as far as the company can go. Choose it here, whenever you like.",
+     "target": "endless"
+    }
+   ],
+   "more": [
+    "Clearing the first world unlocks the Endless Descent. It runs through every world in shuffled order, with a ruler at the end of each.",
+    "Every ruler slain is a save point. Go home from there with everything, or swear one of three vows, take the reward beside it and go on.",
+    "A fall costs what was found since the last save point, and the fallen come home Shattered. The Ostia is always paid, and grows with every room and world cleared.",
+    "It wins no Teeth and opens no doors. The story goes on through the doors of the church."
    ]
   },
   "ledger": {

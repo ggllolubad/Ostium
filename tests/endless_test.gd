@@ -15,7 +15,6 @@ func _fresh(seed: int) -> void:
 	SaveIO.remove(Run.run_path())
 	Run.r = {}
 	Run.meta_load()
-	Run.meta.runs = 1
 	var err := Abbey.start_descent(Endless.SHAPE, "drowned", seed)
 	ok(err == "", "an endless descent starts " + err)
 
@@ -45,9 +44,10 @@ func _init() -> void:
 	SaveIO.dir = "user://test_saves"
 	SaveIO.remove(Run.meta_path())
 	Run.meta_load()
-	ok(not Endless.open(), "shut before the abbey's first descent")
-	Run.meta.runs = 1
-	ok(Endless.open(), "open once a company has gone down, won or lost")
+	Run.meta.runs = 3
+	ok(not Endless.open(), "shut until the first world is cleared, however many descents were lost")
+	Run.meta.cleared = ["drowned"]
+	ok(Endless.open(), "open once it is")
 
 	# --- the first world
 	_fresh(4242)

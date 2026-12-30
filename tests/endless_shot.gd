@@ -53,10 +53,19 @@ func _initialize() -> void:
 	Tutor.quiet = true
 	Run.meta_load()
 	Run.meta.runs = 1
+	Run.meta.cleared = ["drowned"]
+	Run.meta.doors = ["drowned", "mire"]
 	Run.meta.crypt_offered = true
 	Run.meta_save()
 	m.hub.visible = false
 	m.run_ui.visible = true
+	m.run_ui.show_hub()
+	Tutor.quiet = false
+	Tutor.done_list().append("church")
+	m.run_ui.show_hub()
+	await snap("0_tip")
+	Tutor.shelve()
+	Tutor.quiet = true
 	m.run_ui.show_hub()
 	await snap("1_church")
 	ok(press("Endless descent"), "the church offers the endless descent")
