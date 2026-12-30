@@ -1,6 +1,6 @@
 extends SceneTree
 ## Pictures of the wandering merchant's table (scripts/merchant_table.gd):
-##   godot --path . --script res://tests/merchant_table_shot.gd -- <out dir> <case> [case ...]      case: world[:state[:heroes]]   state: first (as you come upon him), way (the camera's way), full, hover, sold, poor, camp, ware, arrive
+##   godot --path . --script res://tests/merchant_table_shot.gd -- <out dir> <case> [case ...]      case: world[:state[:heroes]]   state: first (as you come upon him), point (pointed at), leave (the mouse on Leave), way (the camera's way), full, hover, sold, poor, camp, ware, arrive
 ## SHOT_SIZE=3840x2160 sets the window (give xvfb-run a screen that large).
 var m: Node
 var out := ""
@@ -77,17 +77,32 @@ func shoot(ui: RunUI, c: String) -> void:
 	if st.flasks[0].card == st.flasks[1].card:
 		st.flasks[1].card = Run.C.consumables[(Run.C.consumables.find(st.flasks[0].card) + 3) % Run.C.consumables.size()]
 	ui.show_merchant()
-	if state in ["first", "way"]:        # as you come upon him; or the whole way down in steps
+	if state in ["first", "point", "leave", "camp"] and ui.stall.man != null:
+		Run.meta.panels_seen = ["merchant"]
+		ui.stall.man.clock = 7.0
+		await wait(0.5)
+		if state in ["point", "camp"]:
+			_point(ui.stall.hits.him)
+		elif state == "leave":
+			_point(ui.stall.hits["btn:Leave"])
+		await wait(0.5)
+		await snap("%s_%s" % [f[0], state])
+		if state != "camp":
+			_point(null)
+			return
+	if ui.stall != null and ui.stall.man != null and state != "way":
+		ui.stall.sit_down()
+	if state in ["way"]:        # as you come upon him; or the whole way down in steps
 		var q := ui.stall
 		if q._sit != null:
 			q._sit.kill()
 		q.modulate = Color.WHITE
 		if q.man != null:
 			q.man.clock = 7.0
-		for k in ([0.0] if state == "first" else [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]):
+		for k in [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]:
 			q._eye(k)
 			await wait(0.35)
-			await snap("%s_%s%s" % [f[0], state, "" if state == "first" else str(int(k * 100))])
+			await snap("%s_%s%s" % [f[0], state, str(int(k * 100))])
 		return
 	if state == "arrive":
 		for k in 4:

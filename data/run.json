@@ -2090,6 +2090,107 @@
      "to": "all_enemies"
     }
    ]
+  ],
+  "hearth": [
+   [
+    {
+     "t": "block",
+     "n": 2,
+     "to": "adjacent"
+    }
+   ],
+   [
+    {
+     "t": "block",
+     "n": 2,
+     "to": "adjacent"
+    },
+    {
+     "t": "hold",
+     "e": "fire",
+     "n": 1,
+     "to": "self"
+    }
+   ],
+   [
+    {
+     "t": "block",
+     "n": 4,
+     "to": "allies_other"
+    }
+   ]
+  ],
+  "mouth": [
+   [
+    {
+     "t": "hold",
+     "e": "random",
+     "n": 3,
+     "to": "self"
+    }
+   ],
+   [
+    {
+     "t": "apply",
+     "e": "held",
+     "n": 2,
+     "attr": "stable",
+     "to": "front_enemy"
+    }
+   ],
+   [
+    {
+     "t": "apply",
+     "e": "held",
+     "n": 1,
+     "attr": "stable",
+     "to": "all_enemies"
+    },
+    {
+     "t": "hold",
+     "e": "largest",
+     "n": 2,
+     "to": "self"
+    },
+    {
+     "t": "status",
+     "s": "focus",
+     "n": 1,
+     "to": "self"
+    }
+   ]
+  ],
+  "whole": [
+   [
+    {
+     "t": "hold",
+     "e": "missing",
+     "kinds": 2,
+     "n": 1,
+     "to": "self"
+    }
+   ],
+   [
+    {
+     "t": "hold",
+     "e": "missing",
+     "kinds": 2,
+     "n": 1,
+     "to": "self"
+    }
+   ],
+   [
+    {
+     "t": "hold",
+     "e": "all",
+     "n": 1,
+     "to": "self"
+    },
+    {
+     "t": "draw",
+     "n": 1
+    }
+   ]
   ]
  },
  "subclass_text": {
@@ -2212,6 +2313,21 @@
    "The front foe begins each fight with 1 less Armor.",
    "+1 Might.",
    "Every foe loses 1 Armor."
+  ],
+  "hearth": [
+   "Each hero beside you begins each fight with 2 Block.",
+   "2 more Block for each of them, and you begin holding 1 Fire.",
+   "Every other hero gains 4 Block."
+  ],
+  "mouth": [
+   "Begin each fight holding 3 stacks of one course.",
+   "2 stacks of the course you hold most of on the front foe. You keep yours.",
+   "1 stack of it on every foe; hold 2 more, and 1 Focus."
+  ],
+  "whole": [
+   "Begin each fight holding 1 stack each of 2 courses.",
+   "2 more courses.",
+   "1 more stack of all six, so you begin Whole; draw 1 more on the first round."
   ]
  },
  "events": [

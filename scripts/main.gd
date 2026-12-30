@@ -300,7 +300,8 @@ func _build_static() -> void:
 		["Chronicle", "log", "What has happened in this fight and, beside it, the order summary: what your Ordo will do this round and what the foes still do after it.", _toggle_log],
 		["Settings", "", "Volume, display and combat pacing, without leaving the fight (Esc).", _open_settings],
 		["Conjunctions", "glossary", "Every pair of courses and what it does when they meet.", _toggle_glossary],
-		["Paths", "paths", "Each path's rider and mastery, and the hybrids your company has found.", _toggle_paths]]
+		["Paths", "paths", "Each path's rider and mastery, and the hybrids your company has found.", _toggle_paths],
+		["Deck", "deck", "Every card of each hero's deck, and which of them are out of this fight.", _toggle_deck]]
 	var bx := 1584.0
 	for e in bar:
 		var word: String = e[0]
@@ -370,6 +371,10 @@ func _build_static() -> void:
 	# the two piles, each with a few words to its right: whose deck and how long it lasts; what the other pile is
 	pile_draw = UiPile.new("draw", PILE_K)
 	add_child(pile_draw)
+	pile_draw.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	pile_draw.gui_input.connect(func(ev: InputEvent):
+		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+			_toggle_deck())
 	pile_exhaust = UiPile.new("exhaust", PILE_K)
 	add_child(pile_exhaust)
 	pile_belt = UiPile.new("belt", PILE_K)
@@ -451,6 +456,30 @@ func _build_static() -> void:
 	log_panel.add_child(log_r)
 	_layout_overlay(tl)
 	ordo_strip = tl
+	_gather_fight()
+
+## Everything a fight is drawn with hangs from one node, shown only while the fight itself is on show (its board is up).
+## It used to lie on the main scene for good, merely covered by the other screens: for any frame that nothing covered it
+## (the abbey between two rooms, the chart going) the last fight's room, title and hands flashed up (Cole, 2026-12-29).
+## Whatever a later screen leaves open now shows the dark (`night`), never a fight that is over.
+var fight_root: Control
+func _gather_fight() -> void:
+	fight_root = Control.new()
+	fight_root.name = "Fight"
+	fight_root.size = Vector2(1600, 1000)
+	fight_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var parts := get_children().filter(func(c): return c is CanvasItem and c != get_child(0))   # the first is the night
+	add_child(fight_root)
+	StageLight.mark(fight_root)
+	for c in parts:
+		c.reparent(fight_root, false)
+	board.visibility_changed.connect(func(): fight_root.visible = board.visible)
+	board.visible = false
+
+## The fight is what the player sees and plays: its keys answer only then. `s` keeps the last fight after it is over.
+func fight_on_show() -> bool:
+	return board != null and board.visible and not s.is_empty() and overlay == null \
+		and (hub == null or not hub.visible) and (run_ui == null or not run_ui.visible)
 
 ## Every panel sits over the world (Cole, 2026-11-25): a thin title line, the Ordo across the top, the hand fans and
 ## headshots at the foot, and the two piles, vigour and Play in the bottom-right corner.
@@ -1842,7 +1871,8 @@ func pile_hero() -> Dictionary:
 	return s.heroes[0] if not s.heroes.is_empty() else {}
 
 ## The two piles in the bottom-right corner: the draw deck and the exhausted cards of pile_hero(). They say how many
-## and how long the deck lasts, never which cards (Cole, 2026-12-11: what is left to draw is for the player to know).
+## and how long the deck lasts, never which cards are left to draw (Cole, 2026-12-11: that is for the player to know).
+## A click on the draw deck opens the whole deck in name order (Cole, 2026-12-29), which does not tell either.
 func _refresh_piles() -> void:
 	if pile_draw == null:
 		return
@@ -1864,7 +1894,7 @@ func _refresh_piles() -> void:
 		dt += "\nEmpty: the %d discarded are shuffled back in at the next draw." % h.discard.size()
 	else:
 		dt += "\nIt lasts %d more %s of drawing; then the discarded cards (%d now) are shuffled back in." % [left, "round" if left == 1 else "rounds", h.discard.size()]
-	pile_draw.tooltip_text = dt
+	pile_draw.tooltip_text = dt + "\nClick to see every card of the deck (%s)." % Keys.name_of("deck")
 	var et := "%s's exhausted cards: %d, out of the fight until it ends." % [h.name, h.exhaust.size()]
 	var soon: int = int(preview.get("state", {}).get("planned_out", {}).get(h.id, {}).get("exhaust", 0)) if not resolving else 0
 	if soon > 0:
@@ -2350,6 +2380,7 @@ func _ordo_drag_tick() -> void:
 
 var ordo_hover_t := -1.0
 func _process(dt: float) -> void:
+	NoteWatch.sweep(dt)
 	RoomLight.tick()   # the effects' lights (the fight's bolts, bursts and held flames) follow and fade
 	_hand_hover_tick(dt)
 	_belt_tick(dt)
@@ -2874,6 +2905,25 @@ func _toggle_paths() -> void:
 		return
 	paths_sheet = FightSheets.paths(self, s.get("heroes", []), _toggle_paths)
 
+## A hero's whole deck (Cole, 2026-12-29): the hero whose hand is open first, the others by their portraits.
+var deck_sheet: Control = null
+func _toggle_deck() -> void:
+	if deck_sheet != null and is_instance_valid(deck_sheet):
+		deck_sheet.queue_free()
+		deck_sheet = null
+		return
+	if s.is_empty() or s.get("heroes", []).is_empty():
+		return
+	cancel_targeting()
+	var h := pile_hero()
+	deck_sheet = FightSheets.deck(self, int(h.id) if not h.is_empty() else int(s.heroes[0].id), _toggle_deck)
+
+## The deck sheet turned to another hero.
+func turn_deck(id: int) -> void:
+	if deck_sheet != null and is_instance_valid(deck_sheet):
+		deck_sheet.queue_free()
+	deck_sheet = FightSheets.deck(self, id, _toggle_deck)
+
 func _input(ev: InputEvent) -> void:
 	if entering_fight and (ev is InputEventKey or ev is InputEventMouseButton):
 		get_viewport().set_input_as_handled()   # the ink is coming in over the map: no key or click acts on it
@@ -2894,8 +2944,10 @@ func _open_settings() -> void:
 func _unhandled_input(ev: InputEvent) -> void:
 	if settings_sheet != null and is_instance_valid(settings_sheet):
 		return   # Enter or Space on the sheet must never play the Ordo underneath
+	if not fight_on_show():
+		return   # a fight that is over or left answers no key in the abbey, the church or on the chart (Cole, 2026-12-29)
 	if ev is InputEventKey and ev.pressed and not ev.echo and not s.is_empty() and overlay == null and ev.keycode == KEY_ESCAPE \
-			and (glossary == null or not is_instance_valid(glossary)) and targeting.is_empty():
+			and (glossary == null or not is_instance_valid(glossary)) and (deck_sheet == null or not is_instance_valid(deck_sheet)) and targeting.is_empty():
 		_open_settings()   # Esc with nothing to close or cancel opens the settings
 		get_viewport().set_input_as_handled()
 		return
@@ -2914,6 +2966,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				_toggle_glossary()
 			if paths_sheet != null and is_instance_valid(paths_sheet):
 				_toggle_paths()
+			if deck_sheet != null and is_instance_valid(deck_sheet):
+				_toggle_deck()
 			cancel_targeting()
 		elif Keys.pressed(ev, "log"):
 			_toggle_log()
@@ -2921,6 +2975,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 			_toggle_glossary()
 		elif Keys.pressed(ev, "paths"):
 			_toggle_paths()
+		elif Keys.pressed(ev, "deck"):
+			_toggle_deck()
 
 ## Backspace or Ctrl+Z: the last card this player queued comes back out of the Ordo (in co-op, never a partner's).
 ## Replaces the old "strike the last" button (Cole, 2026-12-03); right-click on a slot takes back any one card.
@@ -2940,6 +2996,8 @@ func _commit() -> void:
 		coop.toggle_ready()   # co-op: Ready; the round plays when every player is ready
 		return
 	cancel_targeting()
+	if deck_sheet != null and is_instance_valid(deck_sheet):
+		_toggle_deck()   # the round is seen, not read over
 	if run_mode:
 		Run.save_fight(encounter_idx, s.duplicate(true), plan.duplicate(true))
 	resolving = true
@@ -3141,9 +3199,9 @@ func _play_events() -> void:
 				if v != null:
 					Vfx.element(fx_layer, v.position + v.body_point(), ev.e)
 					if ev.get("vol", false):
-						# Volatile lands with its own look (playtest 2026-12-01): a crackling spark ring, then it settles
+						# Volatile lands with its own look (playtest 2026-12-01): a crackling spark ring, and stays live until the round ends
 						Vfx.ring(fx_layer, v.position + v.body_point(), Data.ELEMENT_COLOR[ev.e].lightened(0.35), 6, 70, 0.32, 3)
-						_float(v, "+%d %s · Volatile, settles" % [ev.n, Data.ELEMENT_STATUS[ev.e]], Data.ELEMENT_COLOR[ev.e], 20, 80)
+						_float(v, "+%d %s · Volatile" % [ev.n, Data.ELEMENT_STATUS[ev.e]], Data.ELEMENT_COLOR[ev.e], 20, 80)
 					else:
 						_float(v, "+%d %s" % [ev.n, Data.ELEMENT_STATUS[ev.e]], Data.ELEMENT_COLOR[ev.e], 20, 80)
 				_sync_views()
@@ -3180,6 +3238,9 @@ func _play_events() -> void:
 				if v != null:
 					Vfx.blood(fx_layer, v.position + v.body_point(), 50)
 					unit_views.erase(ev.unit)
+					v.mouse_filter = Control.MOUSE_FILTER_IGNORE   # the fallen are pointed at no more: their slip (its last words on Grit) goes with them
+					if v.vial != null:
+						v.vial.point(false)
 					var fall := v.play_death()   # the knees go and the body sinks while it fades
 					var tw := v.create_tween()
 					tw.tween_interval(fall * 0.45)
@@ -4133,13 +4194,26 @@ func _coop_build_ui() -> void:
 	roll.custom_minimum_size = Vector2(150, 0)
 	roll.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	slip.add_child(roll)
-	var y := 162.0
+	# the callouts lie folded under one word (Cole, 2026-12-27): a press opens them, and saying one folds them away again
+	var says := Control.new()
+	says.name = "Says"
+	says.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	says.visible = false
+	_coop_ui.add_child(says)
+	var head := _button("Call out", Vector2(20, 162), Vector2(170, 30), _coop_ui)
+	head.name = "SaysHead"
+	head.add_theme_font_size_override("font_size", 14)
+	head.tooltip_text = "Say a word to the company. Alt+click a foe, card or Ordo slot to point at it."
+	head.pressed.connect(func(): says.visible = not says.visible)
+	var y := 196.0
 	for i in Coop.CALLOUTS.size():
-		var b := _button(Coop.CALLOUTS[i], Vector2(20, y), Vector2(170, 30), _coop_ui)
+		var b := _button(Coop.CALLOUTS[i], Vector2(20, y), Vector2(170, 30), says)
 		b.add_theme_font_size_override("font_size", 14)
-		b.tooltip_text = "Say it to the company. Alt+click a foe, card or Ordo slot to point at it."
+		b.tooltip_text = "Say it to the company."
 		var k: int = i
-		b.pressed.connect(func(): coop.callout(k))
+		b.pressed.connect(func():
+			says.visible = false
+			coop.callout(k))
 		y += 34
 	coop_refresh_ready()
 

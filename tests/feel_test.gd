@@ -85,6 +85,8 @@ func _initialize() -> void:
 	# --- fifty purchases, a frame or two apart, then one at leisure: nothing is left on the layer, nor in the tree
 	Run.r.gold = 100000
 	ui.show_merchant()
+	if ui.stall != null:      # from before him to his table
+		ui.stall.sit_down(true)
 	await secs(1.2)
 	_press(_ware(ui, "food"))   # the first one, for the count of nodes to stand on
 	await secs(2.2)
@@ -105,6 +107,8 @@ func _initialize() -> void:
 	await wait(3)
 	var mid := int(_gold_label(ui).text)
 	ui.show_merchant()
+	if ui.stall != null:      # from before him to his table
+		ui.stall.sit_down(true)
 	ok(int(_gold_label(ui).text) >= int(Run.r.gold) and int(_gold_label(ui).text) <= mid, "a screen drawn again goes on with the roll (%d, then %s, to %d)" % [mid, _gold_label(ui).text, int(Run.r.gold)])
 	await secs(1.2)
 	ok(_gold_label(ui).text == str(int(Run.r.gold)), "and it ends on the true sum")
@@ -112,6 +116,8 @@ func _initialize() -> void:
 	# --- a refusal: the price shakes and comes to rest where it was; nothing is drawn, nothing is paid
 	Run.r.gold = 0
 	ui.show_merchant()
+	if ui.stall != null:      # from before him to his table
+		ui.stall.sit_down(true)
 	await secs(1.6)
 	var b := _ware(ui, "food")
 	var br := b.get_global_rect()
@@ -130,6 +136,8 @@ func _initialize() -> void:
 	if a != null:
 		Run.r.gold = 500
 		ui.show_merchant()
+		if ui.stall != null:      # from before him to his table
+			ui.stall.sit_down(true)
 		await wait(3)
 		a.history.clear()
 		_press(_ware(ui, "food"))
@@ -169,6 +177,8 @@ func _initialize() -> void:
 		Run.r.gold = 5000
 		UiFeel.seen("gold", 5000)
 		ui.show_merchant()
+		if ui.stall != null:      # from before him to his table
+			ui.stall.sit_down(true)
 		a.history.clear()
 		var bags := {}
 		for i in 8:
@@ -261,6 +271,8 @@ func _initialize() -> void:
 		Run.r.gold = 500
 		UiFeel.seen("gold", 500)
 		ui.show_merchant()
+		if ui.stall != null:      # from before him to his table
+			ui.stall.sit_down(true)
 		await wait(2)
 		_press(_ware(ui, "food"))
 		await wait(3)

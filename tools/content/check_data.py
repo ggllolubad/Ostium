@@ -33,7 +33,7 @@ ROOMS = {f[:-5] for f in os.listdir(os.path.join(ROOT, "data", "rooms")) if f.en
 FX = {"dmg", "coup", "dmg_per_element", "block", "self_block", "block_target", "armor", "ward", "status", "self_status", "clear",
       "apply", "apply_x", "apply_attuned", "apply_next", "apply_missing", "react", "attune", "attune_to", "push", "pull", "advance",
       "retreat", "to_front", "swap", "guard", "guard_weakest", "prime", "bash_stun", "heal", "stress", "self_stress", "self_dmg",
-      "draw", "energy", "bank", "add", "consume", "purge", "keep_held", "hold_choice", "lose_vigour", "double", "spread", "convert", "cleanse", "transfer", "execute", "delay", "turn",
+      "draw", "energy", "bank", "add", "consume", "purge", "keep_held", "hold_choice", "hold", "lose_vigour", "double", "spread", "convert", "cleanse", "transfer", "execute", "delay", "turn",
       "steal_block", "omen", "cap", "grit", "kill_self_hp", "stress_take",
       "brew", "refill", "improve", "unbind", "discard_random", "lose_armor", "summon", "take", "give", "even", "lose_hp",
       "span", "pierce", "confess", "stress_take_one", "copy_courses"}   # the Pursuivant and the Billman (2026-12-17)
@@ -105,7 +105,9 @@ def check_fx(where, fxs, enemy=False):
             err(where, f"unknown quantity '{f['times_per']}'")
         if t in ("status", "self_status", "clear") and f.get("s") not in STATUS:
             err(where, f"unknown status '{f.get('s')}'")
-        if t in ("apply", "consume", "double", "spread", "convert", "take", "give") and f.get("e") and f["e"] not in ELS | {"all", "largest", "attuned", "chosen"}:
+        if t == "hold" and f.get("e") not in ELS | {"all", "largest", "random", "missing"}:   # the Vessel's path passives
+            err(where, f"unknown course {f.get('e')} to hold")
+        if t in ("apply", "consume", "double", "spread", "convert", "take", "give") and f.get("e") and f["e"] not in ELS | {"all", "largest", "attuned", "chosen"} | ({"held"} if t == "apply" else set()):   # held: what the Vessel holds most of
             err(where, f"unknown course '{f['e']}'")
         if "to" in f and f["to"] not in TO:
             err(where, f"unknown 'to' target '{f['to']}'")
@@ -415,6 +417,17 @@ for cls, H in HEROES.items():
         legs = [k for k, c in CARDS.items() if c.get("rarity") == "L" and c.get("cls") == cls and c.get("sub") == sub and not k.endswith("+")]
         if legs and all(k in UNLOCKS for k in legs):
             err("unlocks", f"every {sub} legendary is locked; the midpoint guardian needs one open")
+
+# every path has its three start-of-fight passives and a line for each (the Vessel's had none until 2026-12-30)
+_run = load("run.json")
+for sub, cls in SUBS.items():
+    tiers, lines = _run["subclass_passives"].get(sub, []), _run["subclass_text"].get(sub, [])
+    if len(tiers) != 3 or not all(tiers) or len(lines) != 3:
+        err(sub, "needs three passive tiers and three lines of text")
+    for tier in tiers:
+        check_fx(sub, tier)
+    for line in lines:
+        check_text(sub, "passive text", line)
 
 # ------------------------------------------------------------------ report
 rows = budget.report({k: c for k, c in CARDS.items() if k not in WIP_CARDS})

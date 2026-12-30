@@ -395,7 +395,7 @@ static func full_deck(h: Dictionary) -> Array:
 static func passives(h: Dictionary) -> Array:
 	if h.subclass == "":
 		return []
-	var tiers: Array = C.subclass_passives.get(h.subclass, [[], [], []])   # the Vessel's paths have no passive yet
+	var tiers: Array = C.subclass_passives.get(h.subclass, [[], [], []])
 	var lv := Paths.passive_level(h)   # a hero whose deck matches its path runs a tier ahead (2026-12-09)
 	var o := []
 	for i in 3:

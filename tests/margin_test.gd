@@ -44,7 +44,8 @@ func _initialize() -> void:
 	var screens := {
 		"map": func(): ui.show_map(),
 		"event": func(): ui.show_event(n),
-		"merchant": func(): ui.show_merchant(),
+		"merchant_before": func(): ui.show_merchant(),
+		"merchant": func(): ui.show_merchant(); ui.stall.sit_down(true),
 		"removal": func(): ui._pick_removal(50, ui.show_map),
 		"fieldcamp": func(): ui.show_field_camp(),
 		"upgrade": func(): ui._pick_upgrade(Run.r.heroes[0], ui.show_map),

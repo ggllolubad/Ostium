@@ -284,7 +284,9 @@ func _effect_list(u: Dictionary) -> Array:
 	for e in Data.ELEMENTS:
 		if u.elements[e] > 0:
 			var nm: String = Data.ELEMENT_STATUS[e]
-			out.append(["e_" + e, nm, u.elements[e], "%s %d (%s)\n%s\nSits Stable: a Volatile course landing on it sets off a Conjunction." % [nm, u.elements[e], e.capitalize(), Data.KEYWORDS.get(nm, "")], Data.ELEMENT_COLOR[e]])
+			var live := Combat.live_of(u, e)
+			var how := "Sits Stable: a Volatile course landing on it sets off a Conjunction." if live <= 0 else "%s Volatile until the round ends: the next different course to land here sets off their Conjunction." % ("It is" if live >= int(u.elements[e]) else "%d of it is" % live)
+			out.append(["e_" + e, nm, u.elements[e], "%s %d (%s)\n%s\n%s" % [nm, u.elements[e], e.capitalize(), Data.KEYWORDS.get(nm, ""), how], Data.ELEMENT_COLOR[e], live > 0])
 	var st: Dictionary = u.st
 	const FLAGS := ["stun", "taunt", "freeze", "neuro", "silence", "lockdown", "anchor", "fortify", "twice", "telltale"]
 	for k in ["bleed", "stun", "mark", "vulnerable", "might", "focus", "momentum", "riposte", "thorns", "dodge", "regen", "hex", "doom", "taunt", "fortify", "anchor", "freeze", "neuro", "silence", "blight", "lockdown", "twice", "telltale"]:
@@ -376,7 +378,7 @@ func _status_tip(k: String, nm: String, u: Dictionary) -> String:
 
 ## Lays the effect chips out above the head: centred rows as wide as the figure, wrapping upward, kept below the Ordo.
 func _build_effects(list: Array) -> void:
-	var sig := JSON.stringify(list.map(func(x): return [x[0], x[1], x[2]]))
+	var sig := JSON.stringify(list.map(func(x): return [x[0], x[1], x[2], x.size() > 5 and x[5]]))
 	if sig == _fx_sig:
 		_place_effects()
 		return
@@ -394,7 +396,7 @@ func _build_effects(list: Array) -> void:
 			# an icon on a small bone token, its stack count at the foot like a die's pip (review, 2026-12-23: the
 			# parchment tabs hid the heads they stood over)
 			chip = Panel.new()
-			chip.add_theme_stylebox_override("panel", _roundel(true))
+			chip.add_theme_stylebox_override("panel", _roundel(true) if x.size() < 6 or not x[5] else _live_ring())
 			chip.custom_minimum_size = Vector2(38, 38)
 			var tr := TextureRect.new()
 			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE   # before the size, or the texture's own size wins
@@ -438,10 +440,23 @@ func _build_effects(list: Array) -> void:
 			chip.custom_minimum_size = Vector2(0, 38)
 			chip.add_child(l)
 		chip.tooltip_text = x[3]
-		chip.mouse_filter = Control.MOUSE_FILTER_PASS
+		# the sign is pointed at by itself, not together with the figure it hangs over: one note at a time (Cole,
+		# 2026-12-28). A press on it still means the figure.
+		chip.mouse_filter = Control.MOUSE_FILTER_STOP
+		chip.gui_input.connect(_gui_input)
 		effects.add_child(chip)
 		chips.append(chip)
 	_place_effects()
+
+## The same token while its course is still Volatile: a rubric rim that glows, as the word is red on the cards.
+static func _live_ring() -> StyleBoxFlat:
+	var b: StyleBoxFlat = _roundel(true).duplicate()
+	b.border_color = Color("e0452f")
+	b.set_border_width_all(3)
+	b.shadow_color = Color(1.0, 0.42, 0.2, 0.75)
+	b.shadow_size = 7
+	b.shadow_offset = Vector2.ZERO
+	return b
 
 ## A bone token under an icon (its ink lines and dark iron need a pale ground), a dark pill under a word.
 static var _rd: StyleBoxFlat

@@ -121,6 +121,8 @@ func _merchant() -> void:
 	Run.r.gold = 620
 	UiFeel.seen("gold", 620)
 	m.run_ui.show_merchant()
+	if m.run_ui.stall != null:      # from before him to his table
+		m.run_ui.stall.sit_down(true)
 	await fr(50)
 	await click(on(cards(m.run_ui.screen)[1]), "buy a card")
 	await fr(36)
@@ -140,6 +142,8 @@ func _merchant() -> void:
 	Run.r.gold = 9
 	UiFeel.seen("gold", 9)
 	m.run_ui.show_merchant()
+	if m.run_ui.stall != null:      # from before him to his table
+		m.run_ui.stall.sit_down(true)
 	await fr(20)
 	await click(ware("tools"), "cannot pay")
 	await fr(24)
@@ -291,8 +295,12 @@ func _sizes() -> void:
 	for price in [10, 25, 45, 70, 110, 160]:
 		l.text = "%d gold" % price
 		m.run_ui.show_merchant()
+		if m.run_ui.stall != null:      # from before him to his table
+			m.run_ui.stall.sit_down(true)
 		Run.merchant_stock().supplies["food"] = price
 		m.run_ui.show_merchant()
+		if m.run_ui.stall != null:      # from before him to his table
+			m.run_ui.stall.sit_down(true)
 		p.reset_size()
 		await fr(12)
 		await click(ware("food"), "%d gold" % price, 5)
@@ -304,6 +312,8 @@ func _buyout() -> void:
 	Run.r.gold = 900
 	UiFeel.seen("gold", 900)
 	m.run_ui.show_merchant()
+	if m.run_ui.stall != null:      # from before him to his table
+		m.run_ui.stall.sit_down(true)
 	await fr(45)
 	await click(on(cards(m.run_ui.screen)[1]), "1 card")
 	await fr(16)
