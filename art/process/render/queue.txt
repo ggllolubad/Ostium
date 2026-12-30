@@ -6,4 +6,8 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd coop_parts python3 art/abbey_mock/ink3/coop_signs.py parts /tmp/shots/coop_parts   # after the second review
+cmd sac_still python3 art/abbey_mock/ink3/table_sacristy.py still
+cmd sac_room python3 art/abbey_mock/ink3/table_sacristy.py room
+cmd sac_move1 python3 art/abbey_mock/ink3/table_sacristy.py move 1 8
+cmd sac_move2 python3 art/abbey_mock/ink3/table_sacristy.py move 9 16
+cmd sac_move3 python3 art/abbey_mock/ink3/table_sacristy.py move 17 24

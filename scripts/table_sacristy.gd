@@ -209,5 +209,3 @@ func _write() -> void:
 			marks.add_child(TablePiece.mark(kit, "relic", gone[s], Vector2(G.at[s][0], G.at[s][1])))
 	if st.is_empty():
 		_shadow(_lbl("Nothing more until the next descent.", Vector2(G.head[0] + 10, 520), Vector2(G.head[2] - 20, 60), 18, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER, words))
-	var t: Array = J.note
-	_lbl("They come home as they were found, tied in a veil. Ide must hold a thing before anyone carries it. She asks %d ostia, and she is never wrong." % ip, Vector2(t[0] + 20, t[1] + 16), Vector2(t[2] - 38, t[3] - 28), 17, UiStyle.font_it, TAG_INK, HORIZONTAL_ALIGNMENT_LEFT, words)
