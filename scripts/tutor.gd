@@ -338,8 +338,15 @@ func _target() -> Rect2:
 			return r
 	return Rect2()
 
+## A provider calls this when the thing it stands for is outlined where it stands: the tip then draws no box round it and
+## leaves the rest of the screen unshaded. The rect it returns still says where the tip and the hand go.
+static var _traced := -9
+static func traced() -> void:
+	_traced = Engine.get_process_frames()
+
 func _place() -> void:
 	var hole := _target()
+	var drawn: bool = _traced == Engine.get_process_frames() and bool(_cur().get("free", false))   # a step that holds the screen keeps its box
 	var late: bool = hole.size == Vector2.ZERO and String(_cur().get("target", "")) != "" and Time.get_ticks_msec() - shown_ms < (LATEST if hole == SOON else LATE)
 	if hole == SOON:
 		hole = Rect2()
@@ -347,7 +354,7 @@ func _place() -> void:
 		shown_ms = Time.get_ticks_msec() if hole.size != Vector2.ZERO else shown_ms   # it can be read from now on
 	held_back = late
 	box.visible = not late
-	shade.visible = not late
+	shade.visible = not late and not drawn
 	if hole.size != Vector2.ZERO:
 		hole = hole.intersection(EDGE) if hole.intersects(EDGE) else hole
 	shade.hole = hole

@@ -63,6 +63,9 @@ var _meta: Dictionary
 var _mask: Image
 var _hover := ""
 var _hover_amt := 0.0
+var _point := ""           # the building a tip points at (point_at), ringed on its own outline until the tip is gone
+var _point_frame := -9
+var _ringed := ""          # whose outline the shader is drawing
 var _plaque: PanelContainer
 var _plaque_name: Label
 var _plaque_sub: Label
@@ -196,11 +199,22 @@ func hover_at(p: Vector2) -> void:
 	if k != _hover:
 		_hover = k
 		if k != "":
-			var col: Array = _meta.buildings[k].colour
-			_mat.set_shader_parameter("hover_col", Vector3(col[0] / 255.0, col[1] / 255.0, col[2] / 255.0))
+			_ring_on(k)
 			_plaque_name.text = NAMES.get(k, [k, ""])[0]
 			_plaque_sub.text = NAMES.get(k, [k, ""])[1] if lock == "" or k == lock else "In the full game"
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if _hover != "" else Control.CURSOR_ARROW
+
+func _ring_on(k: String) -> void:
+	_ringed = k
+	var col: Array = _meta.buildings[k].colour
+	_mat.set_shader_parameter("hover_col", Vector3(col[0] / 255.0, col[1] / 255.0, col[2] / 255.0))
+
+## A tip points at a building: the same gold ring as under the pointer, on the building's own outline, slowly swelling.
+## Asked for again every frame the tip is up; under the pointer another building still answers as always.
+func point_at(key: String) -> void:
+	if _meta.get("buildings", {}).has(key):
+		_point = key
+		_point_frame = Engine.get_process_frames()
 
 func _place_plaque() -> void:
 	_plaque.visible = _hover != "" and _hover_amt > 0.02
@@ -283,12 +297,38 @@ func _process(dt: float) -> void:
 	heading = wrapf(heading, -PI, PI)
 	if live and _mouse_seen and not _drag and absf(_vel) > 0.001:
 		hover_at(get_local_mouse_position())
-	_hover_amt = move_toward(_hover_amt, 1.0 if _hover != "" else 0.0, dt * 6.0)
+	var pointing := _hover == "" and _point != "" and Engine.get_process_frames() - _point_frame <= 2
+	if pointing and _ringed != _point:
+		_ring_on(_point)
+	var beat := 0.95 if UiStyle.reduced_motion() else 0.88 + 0.12 * sin(Time.get_ticks_msec() / 1000.0 * 3.4)
+	_hover_amt = move_toward(_hover_amt, 1.0 if _hover != "" else (beat if pointing else 0.0), dt * 6.0)
 	_mat.set_shader_parameter("hover_amt", _hover_amt)
 	_place_plaque()
 	_push()
 
-## Where a building stands on the stage at the current heading (around its plaque's anchor, down to the ground), or an
+## A building's own extent on the panorama, from the hover mask: [azimuth left of its middle, right of it, its top row].
+var _extents := {}
+func _extent(key: String) -> Array:
+	if _extents.has(key):
+		return _extents[key]
+	var b: Dictionary = _meta.buildings[key]
+	var mw := _mask.get_width()
+	var mh := _mask.get_height()
+	var out := [0.0, 0.0, float(b.v)]
+	var mid := fposmod(float(b.az) / TAU, 1.0) * mw
+	var half := int(0.75 / TAU * mw)
+	for dx in range(-half, half + 1, 2):
+		var x := posmod(int(mid) + dx, mw)
+		for y in range(0, mh, 2):
+			var c := _mask.get_pixel(x, y)
+			if absf(c.r * 255.0 - b.colour[0]) < 20 and absf(c.g * 255.0 - b.colour[1]) < 20 and absf(c.b * 255.0 - b.colour[2]) < 20:
+				var a := float(dx) / mw * TAU
+				out = [minf(out[0], a), maxf(out[1], a), minf(out[2], float(y) / mh * float(_meta.get("height", 1244)))]
+				break
+	_extents[key] = out
+	return out
+
+## Where a building stands on the stage at the current heading (its whole front, from its roof down to the ground), or an
 ## empty rect when it is behind the player: lessons point at buildings with it (hub.gd)
 func rect_of(key: String) -> Rect2:
 	var b: Dictionary = _meta.get("buildings", {}).get(key, {})
@@ -297,11 +337,13 @@ func rect_of(key: String) -> Rect2:
 	var rel := wrapf(float(b.az) - heading, -PI, PI)
 	if absf(rel) > 0.75:
 		return Rect2()
+	var ex := _extent(key)
+	var x0 := 800.0 + FL * tan(maxf(rel + ex[0], -1.2))
+	var x1 := 800.0 + FL * tan(minf(rel + ex[1], 1.2))
 	var t := tan(rel)
-	var x := 800.0 + FL * t
-	var top := 600.0 + lift + (float(b.v) - float(_meta.hz)) * FL / float(_meta.fl) * sqrt(1.0 + t * t)
+	var top: float = 600.0 + lift + (ex[2] - float(_meta.hz)) * FL / float(_meta.fl) * sqrt(1.0 + t * t)
 	var foot := 600.0 + 90.0
-	return Rect2(x - 130.0, top, 260.0, max(80.0, foot - top))
+	return Rect2(x0, top, maxf(80.0, x1 - x0), maxf(80.0, foot - top))
 
 ## Turn smoothly to face a building (a lesson pointing at it)
 var _facing := ""

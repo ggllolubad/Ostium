@@ -47,6 +47,9 @@ func _ready() -> void:
 			var r := ring.rect_of(key)
 			if r.size == Vector2.ZERO and ring.has_method("face"):
 				ring.face(key)   # turn to it; the next placement finds it in view
+			elif r.size != Vector2.ZERO:
+				ring.point_at(key)   # ringed along its own roofs and walls (Cole, 2026-12-30): a box never fits a church
+				Tutor.traced()
 			return get_global_transform() * r if r.size != Vector2.ZERO else Rect2()
 		for sp in spots:
 			if sp.id == want:

@@ -99,6 +99,8 @@ func _initialize() -> void:
 	welcome()._choose(true)
 	await create_timer(0.5).timeout
 	ok(tip() == "abbey_garth", "play with tips: the yard's comes first")
+	var church: Rect2 = m.hub.ring.rect_of("church")
+	ok(church.size.x > 500.0 and not Tutor.inst.shade.visible and m.hub.ring._ringed == "church", "the church is ringed on its own outline, not boxed (%s)" % str(church))
 	await shot("2_yard")
 	m.open_church()
 	await wait(4)
