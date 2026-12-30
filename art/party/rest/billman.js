@@ -52,18 +52,18 @@ function lidDown(f, head, k = 0.55) { const hf = E.frame(ST.HC, 0.04, 96); f.bon
 const backPanel = (f, H, body, r) => { const q = [[251, 536], [321, 534], [380, 598], [297, 647], [278, 654], [259, 644], [225, 624]].map(R.where(body)); f.bone('pelvis'); R.clip(f, q, () => H.seat(body).put('pelvis', r.back)); };
 // ---- THE BILLMAN: on his feet, as a sentry rests: weight on the near leg, the other foot crossed behind on its toe, both hands folded round the haft, the chin sunk on them
 function billman() {
-  const f = new Fig(KB.base(1211)), r = RUN.billman, body = { at: ST.P, to: [250, 492], turn: 6 }, H = A.from(f, std('billman'), body), BP = R.where(body), nk = BP(ST.neck), head = { at: ST.neck, to: add(nk, [-37, 33]), turn: 17 };
-  const J = { P: [250, 492], W: BP([288.4, 509.5]), neck: nk, SN: BP(ST.SN), SF: BP(ST.SF), HN: BP(ST.HN), HF: BP(ST.HF), KN: [252, 632], AN: [266, 763], KF: [292, 634], AF: [196, 730] };
+  const f = new Fig(KB.base(1211)), r = RUN.billman, body = { at: ST.P, to: [250, 492], turn: 6 }, H = A.from(f, std('billman'), body), BP = R.where(body), nk = BP(ST.neck), head = { at: ST.neck, to: add(nk, [-43, 15]), turn: 14 };
+  const J = { P: [250, 492], W: BP([288.4, 509.5]), neck: nk, SN: BP(ST.SN), SF: BP(ST.SF), HN: BP(ST.HN), HF: BP(ST.HF), KN: [252, 632], AN: [266, 763], KF: [292, 634], AF: [198, 720] };
   const foot = [414, 777], a = 91, up = [Math.cos(a * Math.PI / 180), -Math.sin(a * Math.PI / 180)], B = y => add(foot, mul(up, (foot[1] - y) / -up[1])), bill = { at: onBill(0), to: foot, turn: 50 - a };
-  const CF = B(352), CN = B(398), gF = Object.assign({ side: 'L' }, S.grip('L', -66, -a, { back: 180 })), gN = Object.assign({ side: 'R' }, S.grip('R', -20, -a, { back: 0 }));
-  J.WF = wristOf(f, CF, Object.assign({ bar: 0.085 }, gF)); J.WN = wristOf(f, CN, Object.assign({ bar: 0.085 }, gN)); J.EF = [388, 420]; J.EN = [272, 424];
+  const CF = B(336), CN = B(402), gF = Object.assign({ side: 'L' }, S.grip('L', -82, -a, { back: 180 })), gN = Object.assign({ side: 'R' }, S.grip('R', -20, -a, { back: 0 }));
+  J.WF = wristOf(f, CF, Object.assign({ bar: 0.085 }, gF)); J.WN = wristOf(f, CN, Object.assign({ bar: 0.085 }, gN)); J.EF = [394, 446]; J.EN = [272, 424];
   joints(f, J); f.joint('bill', foot, null);
   R.onGround(f, [[212, 232], [246, 326], [406, 422]], 790, { reach: 60 });
   backPanel(f, H, body, r);
   sleeve(f, J, 'f', FAR, { cop: true });
   leg(f, H, 'f', J, r, 40, { dark: 0.22, cop: true }); U.limbTo(f, H, 'thigh_f', [r.pf], ST.HF, ST.KF, J.HF, J.KF);
   leg(f, H, 'n', J, r, 0, { cop: true }); U.limbTo(f, H, 'thigh_n', [r.pn], ST.HN, ST.KN, J.HN, J.KN);
-  trunk(f, H, body, r); H.seat(body).put('head', r.neck).put('torso', r.collar).put('pelvis', r.belt);
+  trunk(f, H, body, r); H.seat({ at: ST.neck, to: add(nk, [-34, 10]), turn: 10 }).put('head', r.neck); H.seat(body).put('torso', r.collar).put('pelvis', r.belt);
   H.seat(bill).put('bill', r.bill);
   const seg = c => haft(f, H, bill, r, c);
   f.bone('hand_f'); onHaft(f, CF, gF, seg(CF));
